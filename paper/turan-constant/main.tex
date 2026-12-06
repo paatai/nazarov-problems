@@ -5,6 +5,7 @@
 \usepackage[russian,english]{babel}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
 \hypersetup{pdftitle={On the sharp constant in Tur\'an's lemma for exponential sums},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -581,7 +582,7 @@ $n$ & $r$ & coefficients $a_0,\dots,a_{n-2}$; $b$\\
 \caption{Coefficients of the examples of Table~\ref{tab:cert} with $\eps=10^{-5}$ and $\phi=0$.}\label{tab:coef}
 \end{table}
 
-In all these examples $n-1$ frequencies coalesce and one frequency is far away, and the polynomial value is exceeded by less than $14\%$. For $n=3$ and $r=1.06$ the distance of the far frequency is $\Lambda|J|=11.38<4\pi$, so Proposition~\ref{prop:outlier} does not apply; for $n=3$ and $r=1.015$ it does. The scripts used in this paper are in the directory \texttt{code} accompanying it, together with their outputs: \texttt{certify\_counterexamples.py} (Table~\ref{tab:cert}); \texttt{check\_constants.py}, which checks in ball arithmetic every numerical constant used in Sections~\ref{sec:A}, \ref{sec:outlier} and~\ref{sec:H}; \texttt{check\_prop\_H.py}, a ball-arithmetic check of Lemma~\ref{lem:ph} for $h\in\{0.0065,0.003,0.001\}$ and of the inequality in the proof of Proposition~H(b) for $2\le m\le60$; \texttt{check\_theorem\_B.py}, a floating-point illustration of Theorem~B with mpmath; and \texttt{find\_examples.py}, the search described above.
+In all these examples $n-1$ frequencies coalesce and one frequency is far away, and the polynomial value is exceeded by less than $14\%$. For $n=3$ and $r=1.06$ the distance of the far frequency is $\Lambda|J|=11.38<4\pi$, so Proposition~\ref{prop:outlier} does not apply; for $n=3$ and $r=1.015$ it does. The scripts used in this paper are in the directory \texttt{code} accompanying it, together with their outputs: \texttt{certify\_counterexamples.py} (Table~\ref{tab:cert}); \texttt{check\_constants.py}, which checks in ball arithmetic every numerical constant used in Sections~\ref{sec:A}, \ref{sec:outlier} and~\ref{sec:H} and the new constants in Section~\ref{sec:intro} and Appendix~\ref{app:turan}; \texttt{check\_prop\_H.py}, a ball-arithmetic check of Lemma~\ref{lem:ph} for $h\in\{0.0065,0.003,0.001\}$ and of the inequality in the proof of Proposition~H(b) for $2\le m\le60$; \texttt{check\_theorem\_B.py}, a floating-point illustration of Theorem~B with mpmath; and \texttt{find\_examples.py}, the search described above.
 
 \section{Open questions}\label{sec:open}
 
@@ -622,27 +623,64 @@ For $n=2$ the identity holds for all $r\ge1$ (Proposition~\ref{prop:two}), and f
 
 \appendix
 
-\section{Tur\'an's inequality and the bounds \texorpdfstring{$4e$}{4e} and \texorpdfstring{$2e$}{2e}}\label{app:turan}
+\section{Tur\'an's first main theorem and the classical bounds}\label{app:turan}
 
 Nazarov \cite[\S1.1]{Na2} states the following inequality, attributes it to Tur\'an \cite{Tu1}, and sketches Tur\'an's algebraic proof. Let $z_1,\dots,z_n\in\CC$ with $|z_j|\ge1$, $b_1,\dots,b_n\in\CC$, and $S_k=\sum_{j=1}^nb_jz_j^k$. Then for every integer $m\ge0$
 \begin{equation}\label{eq:powersums}
 |S_0|\le n\Bigl\{\frac{2e(m+n-1)}n\Bigr\}^{n-1}\max_{m<k\le m+n}|S_k|\le\Bigl\{\frac{4e(m+n-1)}n\Bigr\}^{n-1}\max_{m<k\le m+n}|S_k| .
 \end{equation}
-Let $n\ge2$, $p\in\cE_n$, $J=[\alpha,\beta]\subset I$ with $|I|=r|J|$, and $x_0\in I\setminus J$; by symmetry let $x_0>\beta$. Let $m\ge0$ be the integer with $m+1=\lceil(n-1)(x_0-\beta)/|J|\rceil$, put $\delta=(x_0-\beta)/(m+1)\le|J|/(n-1)$ and $t_k=x_0-k\delta$. Then $t_{m+1}=\beta$ and $t_{m+n}=\beta-(n-1)\delta\ge\alpha$, so $t_{m+1},\dots,t_{m+n}\in J$. With $z_j=e^{-i\lambda_j\delta}$ and $b_j=c_je^{i\lambda_jx_0}$ we have $S_k=p(t_k)$. Moreover
-\[
-m+n-1<(n-1)\frac{x_0-\beta}{|J|}+n-1\le(n-1)r,
-\]
-because $x_0-\beta\le|I|-|J|$. So \eqref{eq:powersums} gives
-\[
-|p(x_0)|\le n(2er)^{n-1}\sup_J|p|\qquad\text{and}\qquad|p(x_0)|\le(4er)^{n-1}\sup_J|p| .
-\]
-The second inequality is Tur\'an's lemma \eqref{eq:turan} with $A=4e$ (this is the derivation indicated in \cite[\S1.1]{Na2}); the first gives $A_n\le2e\,n^{1/(n-1)}$, hence $A_\infty\le2e$.
-
-The first main theorem of Tur\'an's book \cite[Satz~VII]{Tu1}, as quoted in \cite[p.~1]{Ge}, states: for $b_j,z_j\in\CC$ and an integer $m\ge0$ there is an integer $\nu\in[m+1,m+n]$ with
+The first main theorem of Tur\'an's book \cite[Satz~VII]{Tu1}, as quoted in \cite[p.~1]{Ge}, states: for $b_j,z_j\in\CC$ and an integer $m\ge-1$ there is an integer $\nu\in[m+1,m+n]$ with
 \[
 \Bigl|\sum_jb_jz_j^\nu\Bigr|\ge\Bigl(\frac n{2e(m+n)}\Bigr)^n\Bigl|\sum_jb_j\Bigr|\min_j|z_j|^\nu .
 \]
-With the same choices, $m+n<(n-1)r+1\le nr$, and so $|p(x_0)|\le(2er)^n\sup_J|p|$. This bound has the exponent $n$; it gives $\limsup_nM_n(r)^{1/(n-1)}\le2er$ for each fixed $r$, but not an inequality of the form~\eqref{eq:turan} with $A=2e$, uniformly in $r$. We did not check the page numbers in \cite{Tu1}, nor whether~\eqref{eq:powersums} appears there in this form.
+Dancs \cite{Da} replaced the factor $(n/(2e(m+n)))^n$ by $(2e)^{-1}(n/(2e(m+n)))^{n-1}$, and Makai \cite{Ma} and de Bruijn \cite{dB} found independently the best possible factor, $1/P_{m,n}$ with $P_{m,n}$ as in~\eqref{eq:Pmn}. We quote these results from \cite[p.~1]{Ge}. When $|z_j|\ge1$, each of them bounds $|S_0|$ by a factor times $\max_{m<k\le m+n}|S_k|$.
+
+\subsection*{Discretization}
+Let $n\ge2$, $p\in\cE_n$, $J=[\alpha,\beta]\subset I$ with $|I|=r|J|$, and $x_0\in I\setminus J$; by symmetry let $x_0>\beta$. Let $m\ge0$ be the integer with $m+1=\lceil(n-1)(x_0-\beta)/|J|\rceil$, put $\delta=(x_0-\beta)/(m+1)\le|J|/(n-1)$ and $t_k=x_0-k\delta$. Then $t_{m+1}=\beta$ and $t_{m+n}=\beta-(n-1)\delta\ge\alpha$, so $t_{m+1},\dots,t_{m+n}\in J$. With $z_j=e^{-i\lambda_j\delta}$ and $b_j=c_je^{i\lambda_jx_0}$ we have $|z_j|=1$ and $S_k=p(t_k)$; in particular $S_0=p(x_0)$. Since $x_0-\beta\le|I|-|J|$,
+\begin{equation}\label{eq:mbound}
+m+1\le\lceil(n-1)(r-1)\rceil\qquad\text{and}\qquad m+n-1<(n-1)\frac{x_0-\beta}{|J|}+n-1\le(n-1)r .
+\end{equation}
+
+\subsection*{The bounds \texorpdfstring{$4e$}{4e} and \texorpdfstring{$2e$}{2e}}
+By~\eqref{eq:powersums} and~\eqref{eq:mbound},
+\[
+|p(x_0)|\le n(2er)^{n-1}\sup_J|p|\qquad\text{and}\qquad|p(x_0)|\le(4er)^{n-1}\sup_J|p| .
+\]
+The second inequality is Tur\'an's lemma \eqref{eq:turan} with $A=4e$ (this is the derivation indicated in \cite[\S1.1]{Na2}); the first gives $A_n\le2e\,n^{1/(n-1)}$, hence $A_\infty\le2e$. Since $m+n<(n-1)r+1\le nr$, Satz~VII gives $|p(x_0)|\le(2er)^n\sup_J|p|$; this has the exponent $n$ and is not of the form~\eqref{eq:turan} uniformly in $r$. The form of Dancs gives $|p(x_0)|\le2e(2er)^{n-1}\sup_J|p|$, hence $A_n\le(2e)^{n/(n-1)}$ and again $A_\infty\le2e$.
+
+\subsection*{The sharp factor}
+The theorem of Makai and de Bruijn gives $|p(x_0)|\le P_{m,n}\sup_J|p|$. As $P_{m,n}$ increases with $m$, \eqref{eq:mbound} gives
+\begin{equation}\label{eq:MP}
+M_n(r)\le P_{m(r),n},\qquad m(r)=\lceil(n-1)(r-1)\rceil-1\qquad(r>1).
+\end{equation}
+For $j\le n-1$ we have $\binom{m+j}j\le\binom{m+n-1}{n-1}\le(m+n-1)^{n-1}/(n-1)!$, so~\eqref{eq:mbound} gives $M_n(r)<2^n((n-1)r)^{n-1}/(n-1)!$. Hence
+\[
+A_n\le c_n:=\frac{2^{n/(n-1)}(n-1)}{((n-1)!)^{1/(n-1)}}<2e,
+\]
+because $(n-1)!\ge\sqrt{2\pi(n-1)}\,((n-1)/e)^{n-1}$ and $2\pi(n-1)>4$. Together with Lemma~\ref{lem:poly} this proves~\eqref{eq:range}. For example $c_2=c_3=4$, $c_{10}<4.69$ and $c_{100}<5.30$, and $c_n<5.431$ for $2\le n\le4307$ (script \texttt{check\_constants.py}).
+
+\subsection*{Two and three terms}
+We have $P_{m,2}=2m+3$ and $P_{m,3}=2m^2+8m+7=T_2(m+2)$. For $n=2$, \eqref{eq:MP} gives $M_2(r)\le2\lceil r\rceil-1$. This equals $2r-1$ when $r$ is an integer, in agreement with Proposition~\ref{prop:two}; for other $r$ it is larger, and it gives only $A_2\le3$. For $n=3$, let $k\ge1$ be an integer and $1+\frac{k-1}2<r\le1+\frac k2$. Then $m(r)=k-1$, so $M_3(r)\le T_2(k+1)$, and equality holds at $r=1+\frac k2$ by Lemma~\ref{lem:poly}. Moreover $M_3(r)^{1/2}/r<2T_2(k+1)^{1/2}/(k+1)<2\sqrt2$, so $A_3\le2\sqrt2$, and $A_3=2\sqrt2$ by Lemma~\ref{lem:poly}.
+
+\subsection*{Ratios at most \texorpdfstring{$2$}{2}}
+Let $1<r\le2$, $K=n-1$ and $s=m+1$. By~\eqref{eq:mbound}, $1\le s\le\lceil K(r-1)\rceil\le K$ and $s<K(r-1)+1$. Since $2^j\le2^K$ for $j\le K$ and $\sum_{j=0}^K\binom{m+j}j=\binom{m+K+1}K=\binom{K+s}K$,
+\[
+|p(x_0)|\le P_{m,n}\sup_J|p|\le2^K\binom{K+s}K\sup_J|p| .
+\]
+Moreover $\binom{K+s}K\le(1+\frac sK)^K(1+\frac Ks)^s$. Here $(1+\frac sK)^K<(r+\frac1K)^K\le e\,r^K$, and $(1+\frac Ks)^s\le2^K$ because $x\mapsto(1+\frac Kx)^x$ is increasing on $(0,\infty)$ and $s\le K$. Hence $|p(x_0)|\le e(4r)^{n-1}\sup_J|p|$. This proves~\eqref{eq:rle2}; the case $r=1$ is trivial.
+
+\subsection*{A fixed ratio}
+Let $r>1$ be fixed and $s_*=K(r-1)+1$. The same estimates, without the restriction $s\le K$, give $M_n(r)\le2^K(r+\frac1K)^K(1+\frac K{s_*})^{s_*}$, and hence
+\begin{equation}\label{eq:fixedr}
+\limsup_{n\to\infty}M_n(r)^{1/(n-1)}\le\frac{2r^r}{(r-1)^{r-1}} .
+\end{equation}
+The right-hand side is less than $4r$ for $r<2$ and less than $2er$ for every $r$. It exceeds $\rho(r)$ for every $r>1$: with $a=r-1$,
+\[
+\frac{\rho(r)}r=\Bigl(1+\sqrt{\tfrac a{1+a}}\Bigr)^2\le\frac{2(1+2a)}{1+a}<2\Bigl(1+a\log\bigl(1+\tfrac1a\bigr)\Bigr)\le2\Bigl(1+\frac1a\Bigr)^a=\frac{2r^{r-1}}{(r-1)^{r-1}} ,
+\]
+where the strict inequality is $\log(1+u)>u/(1+u)$ with $u=1/a$.
+
+We did not check the page numbers in \cite{Tu1}, nor whether~\eqref{eq:powersums} appears there in this form.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -651,9 +689,13 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[BE]{BE} P.~Borwein and T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math. Ann. \textbf{316} (2000), no.~1, 39--60.
 
+\bibitem[Da]{Da} I.~Dancs, \emph{On an extremal problem}, Acta Math. Acad. Sci. Hungar. \textbf{9} (1958), no.~3--4, 309--313.
+
+\bibitem[dB]{dB} N.~G.~de Bruijn, \emph{On Tur\'an's first main theorem}, Acta Math. Acad. Sci. Hungar. \textbf{11} (1960), no.~3--4, 213--216.
+
 \bibitem[Fr]{Fr} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
 
-\bibitem[Ge]{Ge} J.~M.~Geijsel, \emph{On generalized sums of powers of complex numbers}, Report ZW 1968-013, Mathematisch Centrum, Amsterdam, 1968.
+\bibitem[Ge]{Ge} J.~M.~Geijsel, \emph{On generalized sums of powers of complex numbers}, Report ZW 1968-013, Mathematisch Centrum, Amsterdam, 1968 (the name is spelled Geysel on the title page).
 
 \bibitem[Iv]{Iv} Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}, companion preprint, 2026.
 
@@ -661,13 +703,19 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[Le]{Le} B.~Ya.~Levin, \emph{Lectures on Entire Functions}, Translations of Mathematical Monographs, vol.~150, Amer. Math. Soc., Providence, RI, 1996.
 
+\bibitem[Ma]{Ma} E.~Makai, \emph{The first main theorem of P.~Tur\'an}, Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), no.~3--4, 405--411.
+
 \bibitem[Na1]{Na1} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (New York) \textbf{78} (1996), no.~2, 195--198.
 
 \bibitem[Na2]{Na2} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
 
+\bibitem[TY]{TY} S.~Tikhonov and P.~Yuditskii, \emph{Sharp Remez inequality}, Constr. Approx. \textbf{52} (2020), no.~2, 233--246.
+
 \bibitem[Tu1]{Tu1} P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Budapest, 1953.
 
 \bibitem[Tu2]{Tu2} P.~Tur\'an, \emph{On a New Method of Analysis and its Applications}, New York, 1984.
+
+\bibitem[Zh]{Zh} R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, preprint, arXiv:2607.10501 (2026).
 
 \end{thebibliography}
 

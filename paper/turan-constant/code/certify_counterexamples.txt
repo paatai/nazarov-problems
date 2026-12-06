@@ -39,6 +39,16 @@ n = 3, x0 = 1.03, r = 1.015, eps = 0.00001, Lam = 22.26, phi = 0
    T_2(x0) = 1.12180000000 (exact rational)
    certified: sup_I|q| / (T_2(x0) sup_J|q|) >= 1.040940   [ratio > 1: True]
 
+n = 3, x0 = 1.05, r = 1.025, eps = 0.00001, Lam = 15.77, phi = 0
+   a_0..a_1 = [('0.002156', '-0.010559'), ('0.887305', '0.181166')],  b = ('-0.072481', '0.354992')
+   frequencies: 0*eps, 1*eps, Lam
+   Lip <= 6.6194, N = 66194 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 0.99999972
+   certified: sup_J |q| <= 1.00009972
+   certified: |q(x0)| >= 1.24845650
+   T_2(x0) = 1.20500000000 (exact rational)
+   certified: sup_I|q| / (T_2(x0) sup_J|q|) >= 1.035960   [ratio > 1: True]
+
 n = 3, x0 = 1.1, r = 1.05, eps = 0.00001, Lam = 9.12, phi = 0
    a_0..a_1 = [('0.010819', '-0.036250'), ('0.975615', '0.291165')],  b = ('-0.130220', '0.436332')
    frequencies: 0*eps, 1*eps, Lam
@@ -68,6 +78,16 @@ n = 4, x0 = 1.03, r = 1.015, eps = 0.00001, Lam = 35.91, phi = 0
    certified: |q(x0)| >= 1.40966215
    T_3(x0) = 1.28090800000 (exact rational)
    certified: sup_I|q| / (T_3(x0) sup_J|q|) >= 1.100406   [ratio > 1: True]
+
+n = 4, x0 = 1.05, r = 1.025, eps = 0.00001, Lam = 23.1, phi = 0
+   a_0..a_2 = [('-0.575658', '-0.136328'), ('0.006752', '-0.028513'), ('1.648117', '0.390307')],  b = ('0.427263', '0.101184')
+   frequencies: 0*eps, 1*eps, 2*eps, Lam
+   Lip <= 13.5595, N = 135595 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000299
+   certified: sup_J |q| <= 1.00010299
+   certified: |q(x0)| >= 1.59929109
+   T_3(x0) = 1.48050000000 (exact rational)
+   certified: sup_I|q| / (T_3(x0) sup_J|q|) >= 1.080125   [ratio > 1: True]
 
 n = 4, x0 = 1.1, r = 1.05, eps = 0.00001, Lam = 16.48, phi = 0
    a_0..a_2 = [('-0.577957', '-0.115649'), ('0.015284', '-0.076382'), ('1.806353', '0.361452')],  b = ('0.465752', '0.093197')

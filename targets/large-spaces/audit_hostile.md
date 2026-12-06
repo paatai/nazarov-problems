@@ -48,8 +48,9 @@ assessment in §6.4 of Nazarov's Remark-1 example.
   C' > C". Define "cl K large" as largeness of the Banach space span(cl K) with the gauge norm (cl K is a Banach disk).
 - F6 (Thm 5.1, cosmetic): rename the cut points M_n (they clash with the constant M). Reword Remark (1): Step 2(i) also
   uses the ℓ²-smallness of F_{n−1}'s spill-over onto *later* coordinates.
-- F7 (§6.4): replace with the facts. In Nazarov's example, d = n^{-1/2} and L ≥ 1/sin(π/2n) ≥ 2n/π, so
-  L·d ≍ √n → ∞ and L·d² → 2/π. The ellipsoid bound L ≤ d^{-2} of 2.2(b) is sharp up to the constant.
+- F7 (§6.4): replace with the facts. In Nazarov's example, rigorously (2/π)n^{-1/2} ≤ d ≤ n^{-1/2} and
+  L ≥ 1/sin(π/2n) ≥ 2n/π. So L·d ≥ (4/π²)√n → ∞ and 8/π³ ≤ L·d² ≤ 1 (numerically d = n^{-1/2} and L·d² → 2/π).
+  The ellipsoid bound L ≤ d^{-2} of 2.2(b) is sharp up to the constant.
 - F8 (NOTE, not constructor): (a) §4(c) — "(D_c) ⟺ domination of c·a by a convex combination of |v|'s" is exact
   only in finite dimensions (Lemma 4.2); for infinite I it holds up to ℓ²-closure. (b) Ledger C3(b) — "finitely
   φ(c)-large" should read "finitely C-large for every C > φ(c)" (φ nonincreasing). (c) The N141 problem sheet still
@@ -152,11 +153,12 @@ constant (3π/2)^{1−2/p}β^{-2} ≤ 5β^{-2} is right) gives L ≤ 5d^{-2}.
 Novelty: (b), (c) are immediate corollaries of Nazarov's theorems (KNOWN in substance; only d ≤ min_j‖ψ_j‖_q is added).
 
 **Remark after Prop. 2.2 ("L·d can be ≍ 1/d", Nazarov's Remark 1). VALID — and §6.4 contradicts it (fix §6.4).**
-In src L335–370 the body is K = {(⟨x,u_j⟩/√n)_j : |x| ≤ 1}, u_j = (cos πj/n, sin πj/n), a rank-2 ellipsoid. Exactly:
-d(K) = 1/√n (≤ by b → e_1; ≥ since averaging x over the circle gives (2/π)Σb_j/√n and the max over x of the exact
-function equals 1/√n numerically), and L(K) ≥ 1/sin(π/2n) ≥ 2n/π (uniform a: some u_j is within angle π/2n of x^⊥).
+In src L335–370 the body is K = {(⟨x,u_j⟩/√n)_j : |x| ≤ 1}, u_j = (cos πj/n, sin πj/n), a rank-2 ellipsoid.
+Rigorously: (2/π)n^{-1/2} ≤ d(K) ≤ n^{-1/2}. The upper bound comes from b = e_1. For the lower bound, averaging x over
+the unit circle gives (2/π)Σ_jb_j/√n, and Σb_j ≥ Σb_j² = 1. Also L(K) ≥ 1/sin(π/2n) ≥ 2n/π: for the uniform a, some
+u_j lies within angle π/2n of x^⊥. Hence L·d ≥ (4/π²)√n → ∞, and 8/π³ ≤ L·d² ≤ 1, the last by 2.2(b).
 Numerics (/tmp, n = 4…64): d = n^{-1/2} to 4 digits, L(a_unif) = 2.61, 5.13, 10.20, 20.41, 40.81 (≈ 2n/π),
-L·d ≈ 0.64√n → ∞, L·d² → 2/π. So L·d is unbounded already for ellipsoids and L ≍ d^{-2} is sharp there.
+L·d ≈ 0.64√n, L·d² → 2/π. So L·d is unbounded already for ellipsoids, and L ≍ d^{-2} is sharp there.
 Constructor §6.4 says "L·d unbounded only if d ≍ β in that example — not checked (the two-function examples on
 T = {1,2} that I tried give L·d = O(1))": this is wrong/stale and must be replaced by the computation above
 (d ≍ β ≍ n^{-1/2}, L ≍ n). It does not affect any [proved] claim.
@@ -288,11 +290,11 @@ Searches (2026-12-06/07): zbMATH Open API `ci:0908.42002` (works citing the sour
 source's zbMATH record (review by S. V. Kislyakov); arXiv API (abs:"coefficient problem" AND abs:Bessel;
 abs:Kahane AND abs:Katznelson AND abs:"de Leeuw"; abs:plank AND abs:"Fourier coefficients"; all:"Bang solution of the
 coefficient problem"); Crossref; web searches (duality conjecture; finite subsystems; Kislyakov massive sets; Olevskii /
-Kashin coefficient results; cotype-2 plank question). OpenAlex and Semantic Scholar were rate-limited at search time
-(see the addendum at the end of §8 if a later OpenAlex pass was possible). Full texts read: the source; Kislyakov,
+Kashin coefficient results; cotype-2 plank question). OpenAlex and a second citation index were rate-limited at
+search time (see the addendum at the end of §8 for the later OpenAlex pass). Full texts read: the source; Kislyakov,
 Ann. Inst. Fourier 38 (1988) 147–183; K. Ball, "Convex geometry and functional analysis", Handbook of the Geometry of
 Banach Spaces I (2001) 161–194 (archived preprint `handall.pdf`); W. Verreault's plank survey (arXiv:2203.05540);
-M. Saucedo–S. Tikhonov (arXiv:2503.14133, J. Anal. Math. 2025); A. Kulikov–M. Saucedo–S. Tikhonov, "Fourier
+M. Saucedo–S. Tikhonov (arXiv:2503.14133; J. Anal. Math. 158 (2026) 779–800); A. Kulikov–M. Saucedo–S. Tikhonov, "Fourier
 coefficients of continuous functions with sparse spectrum" (arXiv:2605.06025, an unrefereed 2026 preprint).
 Not inspected (paywalled / blocked): F. Lust-Piquard, J. Funct. Anal. 149 (1997) 352–376 (its zbMATH review says it
 "also provides a very general version of the coefficient problem" — flagged for the literature role); S. V. Bochkarev,
@@ -310,15 +312,19 @@ Findings.
    K = {(φ(x_i))_i : φ ∈ B_{Y*}}. The upper-2-estimate gives K ⊂ M·B_{ℓ²}; K is weak*-compact image, hence ℓ²-closed,
    so the Q4 issue disappears; and sup_{φ∈B_{Y*}}Σb_i|φ(x_i)| = max_ε‖Σε_ib_ix_i‖_Y ≥ C_2(Y)^{-1}‖b‖_2 when Y has
    cotype 2 and ‖x_i‖ = 1, i.e. (D) holds. Hence **a positive answer to FD-Q3 would answer Ball's cotype-2 question
-   affirmatively**, and Ball's question is a special case of (the positive direction of) Q3 for dual spaces with
-   weak*-closed balls. In general (D) for the system (x_i) is exactly "max over signs ‖Σε_ib_ix_i‖_{X*} ≥ c‖b‖_2" —
-   a lower 2-estimate of the ψ_j in X* in max-over-signs form — which is a useful reformulation the constructor
-   does not state. A counterexample to FD-Q3 would have to avoid cotype-2 behaviour of the dual span (and is not
-   excluded by Ball's guess, since (D) is weaker than cotype 2 of the whole space). Ball also records, for his ℓ¹
-   plank theorem (Theorem 11 there), that "the infinite-dimensional version does not follow formally from the
-   finite-dimensional, except in reflexive spaces where there is weak-compactness", and circumvents this by a
-   "quadratic control" that makes the finite solutions uniformly summable — the exact analogue of the Q4 difficulty
-   and a candidate tool for Q4.
+   affirmatively**. Ball's question is the special case of the positive direction of Q3 in which X = Y* is a dual
+   space and the ψ_j are weak*-continuous (x_i ↔ ψ_j, φ ↔ f), so that the ball is weak*-closed.
+   Back in our notation, (D_c) for (X, {ψ_j}) has the following equivalent sup form: for all b ∈ S_+,
+   sup_{ε∈{±1}^I} ‖Σ_j ε_j b_j ψ_j‖_{X*} ≥ c, where ψ_j acts on X by f ↦ (f, ψ_j). In words, the functionals
+   ψ_j|_X satisfy a lower 2-estimate in X* in max-over-signs form (the "M-cotype" form; e.g. V. Kadets,
+   arXiv:math/0312131, uses the same identity sup_{x*∈S}Σp_m|x*(x_m)| = sup_γ‖Σγ_mp_mx_m‖ in a plank-type
+   context). The constructor does not state this reformulation, and it is useful. A counterexample to FD-Q3 would
+   have to avoid cotype-2 behaviour of the dual span. Ball's guess does not exclude one, since (D) is weaker than
+   cotype 2 of the whole space. Ball also records, for his plank theorem in Banach spaces (Theorem 11 there:
+   Σw_i < 1, functionals of norm 1, a point of B_X is wanted), that "the infinite-dimensional version does not
+   follow formally from the finite-dimensional, except in reflexive spaces where there is weak-compactness". He
+   gets around this with a "quadratic control" (Theorem 14 there) that makes the finite solutions uniformly
+   summable. This is the exact analogue of the Q4 difficulty and a candidate tool for Q4.
 3. **Kislyakov's "massive sets"** (Ann. Inst. Fourier 1988, Introduction; notion attributed to a question of
    J.-P. Kahane): E is X-massive if every (a_γ) ∈ ℓ²(E) is majorized by |f̂| on E with f̂ = 0 off E and
    ‖f‖_X ≤ K‖a‖_2 — the uniform constant is built into the definition, and the spectral restriction f̂ = 0 off E is
@@ -331,8 +337,13 @@ Findings.
 5. Kislyakov's 1988 duality argument (Part II, Lemma 3 / Theorem 4) is a separation argument for the KKdL
    decomposition F = G + H, not a duality characterization of largeness. Olevskii (1963/1975), Bochkarev (2021) and
    Kashin-type results concern complete orthonormal systems and divergence / Carleman-type phenomena; nothing there
-   bears on Q3/Q4. Saucedo–Tikhonov (2025) extend KKdL to smoothness spaces (another "large" space), citing the source
-   and Kislyakov 2024; no discussion of Q3/Q4.
+   bears on Q3/Q4. Saucedo–Tikhonov (arXiv 2025, journal 2026) extend KKdL to smoothness spaces (another "large"
+   space), citing the source and Kislyakov 2024; no discussion of Q3/Q4.
+6. zbMATH full-text search ("coefficient problem" Nazarov; "Kahane-Katznelson-de Leeuw") returns only the source,
+   Ball 2001, Lust-Piquard 1997 and Saucedo–Tikhonov 2026. Lust-Piquard's paper is a noncommutative (matrix-space)
+   KKdL theorem by Nazarov's method. Its "very general version of the coefficient problem" could not be read: the
+   publisher returns 403, there is no archived or repository copy, and neither Crossref nor zbMATH has an abstract.
+   It is the one item a literature pass with library access should check against Q3/FD-Q3.
 
 Novelty verdicts (summary).
 | Claim | Novelty |
