@@ -1,0 +1,37 @@
+J = 0.0117015339, m1 = 7.757846e-02, m1/J = 6.6298
+
+kappa = 1.02: beta = log2 kappa = 0.0286; bound B = 30.146; regime kappa^(2M)>=2 needs M >= 17.5
+  rho in (2^-8, 2^-2]: pairs =  7443, max ratio = 19.9777
+  rho in (2^-14, 2^-8]: pairs =  6316, max ratio = 14.0727
+  rho in (2^-20, 2^-14]: pairs =  5300, max ratio = 12.1785
+  rho in (2^-26, 2^-20]: pairs =  4386, max ratio = 11.0679
+  rho in (2^-32, 2^-26]: pairs =  3146, max ratio = 10.4394
+  rho in (2^-38, 2^-32]: pairs =  2114, max ratio = 10.0163
+  ||x'(1-h)|| * h^beta for h = 2^-4, 2^-8, ..., 2^-36: [0.0056 0.0064 0.0069 0.0073 0.0076 0.0079 0.0081 0.0083 0.0085]
+
+kappa = 1.05: beta = log2 kappa = 0.0704; bound B = 53.920; regime kappa^(2M)>=2 needs M >= 7.1
+  rho in (2^-8, 2^-2]: pairs =  7443, max ratio = 20.7225
+  rho in (2^-14, 2^-8]: pairs =  6316, max ratio = 15.4101
+  rho in (2^-20, 2^-14]: pairs =  5300, max ratio = 13.9963
+  rho in (2^-26, 2^-20]: pairs =  4386, max ratio = 13.3422
+  rho in (2^-32, 2^-26]: pairs =  3146, max ratio = 13.0369
+  rho in (2^-38, 2^-32]: pairs =  2114, max ratio = 12.8457
+  ||x'(1-h)|| * h^beta for h = 2^-4, 2^-8, ..., 2^-36: [0.0055 0.0061 0.0064 0.0066 0.0067 0.0068 0.0069 0.0069 0.007 ]
+
+kappa = 1.1: beta = log2 kappa = 0.1375; bound B = 92.964; regime kappa^(2M)>=2 needs M >= 3.6
+  rho in (2^-8, 2^-2]: pairs =  7443, max ratio = 22.0073
+  rho in (2^-14, 2^-8]: pairs =  6316, max ratio = 17.5280
+  rho in (2^-20, 2^-14]: pairs =  5300, max ratio = 16.6636
+  rho in (2^-26, 2^-20]: pairs =  4386, max ratio = 16.4676
+  rho in (2^-32, 2^-26]: pairs =  3146, max ratio = 16.3955
+  rho in (2^-38, 2^-32]: pairs =  2114, max ratio = 16.3726
+  ||x'(1-h)|| * h^beta for h = 2^-4, 2^-8, ..., 2^-36: [0.0054 0.0057 0.0059 0.0059 0.006  0.006  0.006  0.006  0.006 ]
+
+kappa = 1.19: beta = log2 kappa = 0.2510; bound B = 179.233; regime kappa^(2M)>=2 needs M >= 2.0
+  rho in (2^-8, 2^-2]: pairs =  7443, max ratio = 24.3420
+  rho in (2^-14, 2^-8]: pairs =  6316, max ratio = 20.9808
+  rho in (2^-20, 2^-14]: pairs =  5300, max ratio = 20.6849
+  rho in (2^-26, 2^-20]: pairs =  4386, max ratio = 20.6656
+  rho in (2^-32, 2^-26]: pairs =  3146, max ratio = 20.6604
+  rho in (2^-38, 2^-32]: pairs =  2114, max ratio = 20.6070
+  ||x'(1-h)|| * h^beta for h = 2^-4, 2^-8, ..., 2^-36: [0.0052 0.0053 0.0054 0.0054 0.0054 0.0054 0.0054 0.0054 0.0054]

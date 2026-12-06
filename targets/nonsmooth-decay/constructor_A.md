@@ -19,15 +19,23 @@ $L^2_{loc}$ solutions as in NZ. Hypothesis (H$_\gamma$): $\mathcal G(0)=0$, $\|\
   indefinite kinetic multiplier $\xi_1/(1+|\xi|^2)^{1/2}$).
 - **Theorem 3** [proved, §4]. Dense version: for $A=\mathrm{diag}(2^{-n})$ a solution that is non-differentiable at every point of a
   dense subset of $(1,2)$, hence Lipschitz (and $C^1$) on no subinterval of $(1,2)$; it is differentiable a.e. (as every $H^1_{loc}$ curve).
-- **Proposition 5** [proved, §5]. Closed range $\Rightarrow$ every bounded solution is Lipschitz on $(0,\infty)$; boundedly invertible
-  $\Rightarrow C^{1,1}_{loc}$. Elementary examples: not $C^2$ with $A=I$; not $C^1$ when $\ker A\neq0$.
-  **Corollary 6** (characterisation): for $\sigma(A)\cap(0,\infty)\neq\emptyset$, "all bounded solutions locally Lipschitz for all small
-  $\gamma$" $\iff$ $\mathrm{Ran}\,A$ closed; for injective $A$, "all $C^1$" $\iff$ $A$ boundedly invertible.
-- **Theorem 7** [proved modulo the cited vector-valued Calderón–Zygmund theorem, §6]. For each $p\in[2,\infty)$ there is $\gamma_p>0$,
-  independent of $A$, such that under (H$_\gamma$) with $\gamma\le\min\{\frac14,\gamma_p\}$ every bounded weak solution has
-  $x'\in L^p_{loc}((0,\infty);\mathbb H)$. Together with Theorem 1: $W^{1,p}_{loc}$ for small $\gamma$ is the best one can say for each
-  fixed $p<\infty$; $W^{1,\infty}_{loc}$ fails for every $\gamma>0$.
-- Remark 8 [proved, §7]: the spiral of `paper/backward-uniqueness` Thm 1.1 is $C^1$ but not $C^2$.
+- **Proposition 5** [proved, §5]. Closed range, $\mathrm{Lip}(\mathcal G)<1$ $\Rightarrow$ every bounded weak solution is (a.e. equal
+  to) a Lipschitz function on $(0,\infty)$; boundedly invertible $\Rightarrow C^{1,1}$. **Lemma 5.2** [proved]: $A\le0$ $\Rightarrow$ the
+  only bounded solution is $0$. **Examples 5.1** [proved]: not $C^2$ with $A=I$ (embeddable into any $A$); not $C^1$ when $\ker A\neq0$.
+  **Corollary 6** (characterisation) [proved]: for $\sigma(A)\cap(0,\infty)\neq\emptyset$, "all bounded solutions locally Lipschitz,
+  for some/all small $\gamma$" $\iff$ $\mathrm{Ran}\,A$ closed; for injective $A$, "all $C^1$" $\iff$ $A$ boundedly invertible.
+- **Theorem 7** [proved modulo the classical vector-valued Calderón–Zygmund theorem of Benedek–Calderón–Panzone, §6]. For each
+  $p\in(2,\infty)$ there is $\gamma_p>0$, independent of $A$, such that under (H$_\gamma$), $\gamma\le\gamma_p$, every bounded weak
+  solution has $x'\in L^p((\delta,\infty);\mathbb H)$ for all $\delta>0$ (so $x\in C^{0,1-1/p}_{loc}$); $\gamma_p\gtrsim1/p$.
+- **Theorem 9** [proved, §8]. For $A=\mathrm{diag}(2^{-n})$ and each $\gamma\in(0,1]$: a bounded decaying solution with
+  $\|x'(t)\|\ge c|t-1|^{-\beta}$, $\beta\ge c_*\gamma^2$; so $x'\notin L^p_{loc}$ for $p\ge1/(c_*\gamma^2)$.
+  **Corollary 10** [proved modulo the same CZ theorem]: the optimal threshold satisfies $c/p\le\gamma_p^{\rm opt}\le C/\sqrt p$.
+- Remark 8 [proved; $C^{1,1}$ part sketched, §7]: the spiral of `paper/backward-uniqueness` (Theorem `thm:main`) is $C^{1,1}$ but
+  not $C^2$.
+- §9: open problems. Main gap: $C^1$ nonlinearities. Lemma 9.1 [proved] shows the forcing of Theorem 1 is $o(1)$-Lipschitz along the
+  trajectory near the singular point, so the data form a $C^1$ Whitney jet with derivative $\to0$ there; the **missing lemma** is a
+  dimension-free $C^1$ Kirszbraun–Whitney extension (Lemma M), which would give non-$C^1$ solutions for $\mathcal G\in C^1$ with
+  $\sup\|D\mathcal G\|\le C\gamma$.
 
 ## 1. Conventions and the reduction lemma
 
@@ -51,7 +59,8 @@ $(0,\infty)$ is the classical one (integrate by parts against test functions), s
 $L^2_{loc}$. The zero function is a solution because $\mathcal G(0)=0$. $\square$
 
 (Conversely, (1.1) is necessary for $x$ to be a solution for some $\Lambda$-Lipschitz $\mathcal G$; this is the characterisation of
-`paper/backward-uniqueness`, Lemma 2.2, there stated for curves vanishing after a finite time.)
+`paper/backward-uniqueness`, Lemma `lem:reduction` (§2 there), stated for curves vanishing after a finite time. Labels like
+`lem:reduction` refer to `paper/backward-uniqueness/main.tex`.)
 
 **Lemma S (termwise differentiation)** [proved]. Let $(u_n)$ be orthonormal, $f_n\in C^1(I)$ on an interval $I$, with
 $\sum_n\sup_I|f_n|^2<\infty$ and $\sum_n\sup_I|f_n'|^2<\infty$. Then $F:=\sum_nf_nu_n\in C^1(I;\mathbb H)$ and $F'=\sum_nf_n'u_n$.
@@ -494,12 +503,58 @@ $\le2^{11/4}e\,m_1\Lambda/a=\gamma_0$. This proves the chord condition for all $
 $\tau_m(t)\in[1,3]$ and $|\zeta_m'(t)|=\Lambda_mJe^{-\tau_m(t)}\ge\Lambda_mJe^{-3}$ (one-sided derivatives at the shell endpoints), so
 $\|x'(t)\|^2\ge\Lambda^2J^2e^{-6}\kappa^{2\lfloor\log_2(1/h)\rfloor}\ge\Lambda^2J^2e^{-6}\kappa^{-2}h^{-2\beta}$. Similarly, Step 7 of Theorem 1 (with
 $\Lambda_m$ in place of $\Lambda$) gives $\|x(1\pm h)-x(1)\|^2\ge(1-e^{-1})^2e^{-4}J^2h^2\Lambda^2\kappa^{2\lfloor\log_2(1/h)\rfloor}\ge c^2h^{2-2\beta}$, with
-$c:=(1-e^{-1})e^{-2}J\Lambda\kappa^{-1}$. $\square$
+$c:=e^{-3}J\Lambda\kappa^{-1}\le(1-e^{-1})e^{-2}J\Lambda\kappa^{-1}$ serving for both bounds. $\square$
 
 **Remark 9.1.** The construction exploits that the chord condition is relative: near $t=1$ the earlier shells make $x$ move at speed
 $\asymp(\sum_{m\le n}\Lambda_m^2)^{1/2}$, which permits a forcing of size $\asymp\gamma\times$ that speed in the next shell. Each shell
 amplifies the speed by the factor $\sqrt{1+O(\gamma^2)}$, hence the exponent $\beta\asymp\gamma^2$ (with our constants $c_*$ is tiny,
 $\approx10^{-5}$). Whether $\beta$ can be taken $\asymp\gamma$, which would make Corollary 10 sharp, is open.
+
+**Numerics 9.2** [numerical] (`code_A/check_power.py`, output `code_A/check_power_output.txt`; shell part only, $\Lambda_n=\kappa^n$,
+50 modes, 30000 random pairs down to $|t-1|\approx2^{-38}$). For $\kappa=1.02,1.05,1.1,1.19$ the maximal chord ratio
+$\|g(s)-g(t)\|/\|x(s)-x(t)\|$ stabilises with depth at $10.0,\ 12.8,\ 16.4,\ 20.6$, below the proved bounds
+$2\sqrt2e^2\kappa^5(m_1/J)\sqrt{1-\kappa^{-2}}=30.1,\ 53.9,\ 93.0,\ 179.2$; and $\|x'(1-h)\|\,h^{\log_2\kappa}$ is nearly constant for
+$h=2^{-4},\dots,2^{-36}$ (e.g. $0.0052$–$0.0054$ for $\kappa=1.19$).
+
+## 9. Open problems and the smallest missing lemma
+
+**(O1) $C^1$ nonlinearities.** Theorems 1–3 and 9 use a merely Lipschitz $\mathcal G$ (Kirszbraun). NZ, Remark 1.4, asserts without
+proof that $\mathcal G\in C^r$ (with NZ's other hypotheses) gives $C^{r-1}_{loc}$ solutions; if so, our examples cannot have
+$\mathcal G\in C^2$, and $\mathcal G\in C^1$ with $\sup\|D\mathcal G\|$ small is the borderline. Evidence that $C^1$ is possible:
+
+*Lemma 9.1* [proved]. In Theorem 1, if $s\ne t$ and $\rho:=\max\{|s-1|,|t-1|\}\le\frac1{16}$, then
+$$\|g(s)-g(t)\|\le\frac{m_1e^2}{J\sqrt{\log_2(1/\rho)-3}}\;\|x(s)-x(t)\|.$$
+*Proof.* This is the case $\kappa=1$ of (8.1) together with $\|g(s)-g(\tilde t)\|\le\Lambda m_1(\tilde t-s)$ from (2.2): with
+$\tilde\rho=1-s\le\rho$ (for $s<1$; if $s\ge1$ the left side is $0$), $\|x(s)-x(t)\|\ge\Lambda Je^{-2}(\tilde t-s)\sqrt{\lfloor\log_2(1/\tilde\rho)\rfloor-2}$,
+and $\lfloor\log_2(1/\tilde\rho)\rfloor-2\ge\log_2(1/\rho)-3\ge1$. $\square$
+
+So along the trajectory, $\mathcal G$ is $o(1)$-Lipschitz near the singular point $x(1)$. Let $S:=x([0,\infty))\cup\{0\}$ (compact, a
+homeomorphic image of $[0,\infty]$ since the clock coordinate is injective), $f(x(t)):=g(t)$, and
+$D(x(t)):=\|x'(t)\|^{-2}\,g'(t)\otimes x'(t)$ (the rank-one map $u\mapsto\langle u,x'(t)\rangle g'(t)/\|x'(t)\|^2$) for $t\ne1$, $D(x(1)):=0$,
+$D(0):=0$. Then $D(x(t))x'(t)=g'(t)$, $\|D\|\le\Lambda m_1e/a=\gamma_0$, $\|D(x(t))\|\le\Lambda m_1/\|x'(t)\|\to0$ as $t\to1$ (Theorem 1(6)), and
+$(f,D)$ is a $C^1$ Whitney jet on $S$: $\|f(p)-f(q)-D(q)(p-q)\|=o(\|p-q\|)$ uniformly on $S$ [proved, sketch: near $x(1)$ both terms are
+$o(\|p-q\|)$ by Lemma 9.1 and $\|D\|\to0$; elsewhere $x,g$ are $C^1$ in $t$ with $\|x'\|\ge ae^{-1}$ on $[0,1]$, $f=D=0$ on
+$x([1,\infty))\cup\{0\}$, and the time-lower bound $\|x(s)-x(t)\|\ge a(e^{-s}-e^{-t})$ makes the first-order Taylor expansion in $t$ uniform].
+
+**Missing Lemma M** ($C^1$ Kirszbraun–Whitney extension, the smallest concrete gap). *Let $S\subseteq\mathbb H$ be compact (it suffices:
+a compact arc), $f:S\to\mathbb H$ with $\mathrm{Lip}(f)\le\gamma$, and $D:S\to\mathcal L(\mathbb H)$ continuous with $\|D\|\le\gamma$, such that
+$(f,D)$ is a $C^1$ Whitney jet. Then there is $F\in C^1(\mathbb H;\mathbb H)$ with $F|_S=f$, $DF|_S=D$ and $\sup_{\mathbb H}\|DF\|\le C\gamma$,
+$C$ absolute.* Lemma M plus Lemma 9.1 would give Theorem 1 with $\mathcal G\in C^1$, $\sup\|D\mathcal G\|\le C\gamma$: a bounded decaying
+solution that is not $C^1$ for a $C^1$ nonlinearity with small derivative (the same for Theorems 2, 3; for Theorem 9 the analogue of
+Lemma 9.1 fails, since there the forcing is of size $\asymp\gamma\times$speed). Known: Kirszbraun (Lipschitz case); $C^{1,1}$ Whitney-type
+extension of real-valued jets in Hilbert space (Wells 1973; Le Gruyer 2009). The vector-valued $C^1$ case with a dimension-free
+derivative bound is not available to us; in finite dimension the classical $C^1$ Whitney extension gives $F$ but with
+$\sup\|DF\|$ controlled only by dimension-dependent constants.
+
+**(O2) Exponent gap.** $c/p\le\gamma_p^{\rm opt}\le C/\sqrt p$ (Corollary 10). Is the amplification exponent $\beta\asymp\gamma^2$ of Theorem 9
+optimal, or can a construction reach $\beta\asymp\gamma$ (matching Theorem 7), or can the rank-one structure of $M(t)$ in the proof of
+Theorem 7 be exploited to improve $C_p$-type bounds to $\gamma_p\gtrsim p^{-1/2}$?
+
+**(O3) Size of the singular set.** Theorem 3 gives a countable dense set of non-differentiability points; differentiability a.e. is
+forced. Can the non-differentiability set be uncountable (e.g. a Cantor set of measure zero)?
+
+**(O4)** NZ's literal question for their specific smooth bilinear nonlinearity (the $L^\infty$-control question of NZ §5) is not addressed:
+our nonlinearities are constructed, Lipschitz, and unrelated to the collision operator.
 
 *Proof.* (i)⇒(ii): Prop. 5. (ii)⇒(iii): trivial. (iii)⇒(i): if the range is not closed, Theorem 2 with $\gamma$ gives a bounded
 solution that is not Lipschitz near $t_0$; it is continuous, and any function equal to it a.e. and Lipschitz near $t_0$ would coincide

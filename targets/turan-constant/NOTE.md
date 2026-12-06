@@ -69,5 +69,22 @@ conjecture of the author. We attack the interval case, real frequencies.
 - TC4 [numerical] EC for $n=3,4,5$ on grids of frequencies and ratios.
 - TC5 [open] Regime C; smallest missing lemma to be isolated by constructor A.
 
-## 7. Ledger updates
-(none yet)
+## 7. Ledger updates (2026-12-06, constructor A; all proofs in constructor_A.md, audit pending)
+- TC1 → [proved] (constructor_A.md §1): $M_2(r)=2r-1$, $A_2=2$. Extremal: $\sin(\omega t/2)$ with $\omega|J|\to0$.
+- TC2 → [proved] (constructor_A.md §2, Theorem A + Corollary A1). For all $n$, $r$ and $\theta\in(0,\frac12]$:
+  $\sup_I|p|\le(4r)^{n-1}\exp\{6.4\theta(n-1)+\Lambda|I|(2.3+\frac2\pi\log(1+\frac1{4\theta}))\}\sup_J|p|$.
+  Hence $A_n(\kappa)\le4\exp\{\kappa(8.7+\frac2\pi\log(1+\frac1{4\kappa}))\}$ and $\lim_{\kappa\to0}A_\infty(\kappa)=4$. This
+  answers S2. The bound beats $2e$ when $\Lambda|I|\le0.03(n-1)$.
+- TC2′ [proved] (constructor_A.md §3, Theorem A′). For each fixed $r>1$:
+  $\lim_{\kappa\to0}\limsup_nM_n(r;\kappa)^{1/(n-1)}=2r-1+2\sqrt{r^2-r}$, the sharp Remez growth rate for every ratio.
+- TC3 → [proved] (constructor_A.md §4, Theorem B). For fixed $n$, $V(\lambda;x)\le T_{n-1}(x)-\gamma_n(x)\sigma^2+O(\sigma^3)$
+  with $\gamma_n(x)=x(x^2-1)U_{n-2}(x)/(2n(n+1))$. Hence EC holds whenever $\sigma(\lambda)|J|\le\epsilon_0(n,r)$.
+- TC4 → [numerical] (constructor_A.md §5). EC holds in every run for $n=3,4,5,6$ and $r\in\{1.1,2,5\}$. At fixed spread the
+  best ratio decreases as the spread grows. At large spread the optimum is "cluster + one outlier".
+- TC5 [proved, partial] (constructor_A.md §6.1, Proposition 6.1): one far outlier ($\omega|J|\ge(2n-1)\pi+\delta|J|$) costs
+  nothing.
+- TC5 [open]: the regime $\Lambda|I|\ge\kappa(n-1)$. The best bound there is still Turán's $2e$.
+  - Smallest open case: Lemma O (constructor_A.md §6.2), one outlier at intermediate distance.
+  - General missing statement: Lemma Z (§6.3), a Remez inequality for the class $\mathcal Z_m(\Lambda)$ defined by
+    Langer's strip count and the vertical-argument bound. Theorem A is Lemma Z restricted to $\Lambda|I|\le\kappa m$.
+- Status of S1: still open, $4\le A_\infty\le2e$. S3 (EC): open, supported by TC3 and TC4.

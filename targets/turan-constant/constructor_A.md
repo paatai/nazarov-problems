@@ -21,11 +21,15 @@ $\rho(r)=2r-1+2\sqrt{r^2-r}$ (so $T_m(2r-1)\le\rho(r)^m\le 2T_m(2r-1)$ and $\rho
   $\sigma(\lambda)|J|\le\varepsilon_0(n,r)$.
 - **TC4** [numerical, §5]: EC holds in all exact-extremal computations for $n\le6$; at fixed spread the best ratio
   decreases as the spread grows.
-- **Gap** (§6): the regime $\Lambda|I|\ge\kappa(n-1)$. The precise missing statement is Lemma Z (§6.2). The proof of
-  Theorem A establishes Lemma Z only when $\Lambda|I|\le\kappa m$.
-- The proof of Theorem A uses only order $\le1$, Langer's strip count and the vertical-argument bound. So it applies
-  verbatim to the class $\mathcal Z_m(\Lambda)$ of §6.2, which includes exponential sums with polynomial coefficients
-  of total order $m+1$.
+- **Proposition 6.1** [proved, §6.1]: an $(n-1)$-cluster plus one outlier at distance $\omega$ with
+  $\omega|J|\ge(2n-1)\pi+\delta|J|$ costs nothing beyond the cluster.
+- **Gap** (§6): the regime $\Lambda|I|\ge\kappa(n-1)$.
+  - Smallest open case: Lemma O (§6.2), one outlier at intermediate distance, $\kappa n\lesssim\omega|I|\lesssim rn$.
+  - General missing statement: Lemma Z (§6.3), a Remez inequality for entire functions whose zeros have
+    discrepancy $\le m$ in vertical strips.
+- The proofs of Theorems A and A′ use only order $\le1$, Langer's strip count and the vertical-argument bound. So they
+  apply verbatim to the class $\mathcal Z_m(\Lambda)$ of §6.3, which contains the exponential sums with polynomial
+  coefficients of total order $m+1$.
 
 ## 1. The case n = 2 (TC1) [proved]
 Let $p=c_1e^{i\lambda_1t}+c_2e^{i\lambda_2t}$, $\omega=\lambda_2-\lambda_1>0$ (if $c_1c_2=0$, $|p|$ is constant). Replacing $p$
@@ -104,7 +108,7 @@ $$\mathrm{osc}_I\log|R|\le\frac{\Sigma_W}{1-\theta}\cdot2\int_0^{L/2}x\,dx=\frac
 Let $\eta\in(0,W)$ and pick $x_*\in(-\eta,\eta)$ such that the line $\mathrm{Re}\,z=x_*$ contains no zero of $p$ (zeros are
 countable). For $\omega>0$ consider the segment $\sigma=\{x_*+is:|s|\le\omega\}$. Along $\sigma$:
 $\Delta\arg p=\Delta\arg e^{\beta z}+\Delta\arg Q+\Delta\arg R$ with $\Delta\arg e^{\beta z}=2\omega\,\mathrm{Re}\,\beta$;
-$|\Delta\arg Q|<\pi N$ (each factor $z-z_j$, $z_j\notin\sigma$, turns by less than $\pi$);
+$|\Delta\arg Q|\le\pi N$ (each factor $z-z_j$, $z_j\notin\sigma$, turns by less than $\pi$);
 $|\Delta\arg R|\le\int_{-\omega}^{\omega}|R'/R(x_*+is)|\,ds\le\frac{\Sigma_W}{1-\eta/W}\int_{-\omega}^{\omega}(\eta+|s|)ds$ by (2.2) with $W'=\eta$;
 and $|\Delta\arg p|\le\pi(n-1)$ by (L′). Letting $\eta\to0$ ($\beta$ does not depend on $x_*$):
 $$2\omega|\mathrm{Re}\,\beta|\le\pi(n-1+N)+\Sigma_W\,\omega^2\quad\forall\omega>0\ \Longrightarrow\ |\mathrm{Re}\,\beta|\le\sqrt{\pi(n-1+N)\Sigma_W}.$$
@@ -266,8 +270,9 @@ Why the method of Theorem A fails here.
 - $P+ce^{i\Omega z}$ has about $\omega L/2\pi$ zeros near $I$. They lie on the curve $|P(z)|=|c|e^{-\Omega\,\mathrm{Im}z}$,
   which is near the real axis when $|c|\approx|P|$ on $J$, with spacing $2\pi/\omega$.
 - Zero-by-zero charging costs $\gtrsim\omega L$.
-- Their true joint effect is $\log|1+(c/P)e^{i\Omega t}|=O(1)$ on the set where $|c|\le|P|$. So a proof must treat this
-  regular zero sequence collectively, together with $e^{\beta z}$ and the far zeros, as a sine-type factor.
+- Their true joint contribution on $\mathbb R$ is $\log|1+(c/P)e^{i\Omega t}|$, which is $\le\log2$ where $|c|\le|P|$.
+  So a proof must treat this regular zero sequence collectively, together with $e^{\beta z}$ and the far zeros, as a
+  sine-type factor.
 
 ### 6.3 The general missing statement
 Let $\mathcal Z_m(\Lambda)$ be the class of entire functions $F\not\equiv0$ of order $\le1$ such that:

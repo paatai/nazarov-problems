@@ -130,7 +130,7 @@ Then ⟨w⟩_{J_k} = b_k, ⟨v⟩_{J_k} = a_k (0 ≤ k ≤ L), and
 - (T0-2) holds with constant 16;
 - (1.2) fails at J_0 with LHS/⟨w⟩_{J_0} = 8(1−η)²(1 − (1−η/2)^L)/η;
 - (T0-1) at J_0: LHS/⟨w⟩_{J_0} ≥ 8(1−η)⁴(3−2η)(2−η)^{−3}(1 − (1−η/2)^L)/η.
-With η = 1/L both failing quantities are ≥ c L (c > 0 absolute, e.g. c = 1 for L ≥ 4), the others stay bounded, and
+With η = 1/L and L ≥ 4: (1.2)/⟨w⟩ at J_0 is ≥ L and (T0-1)/⟨w⟩ at J_0 is ≥ 0.3 L, the others stay bounded, and
 ⟨v⟩_{[0,1)} = ⟨w⟩_{[0,1)} = 1, so by Lemma 3.1 the glued pair satisfies (1.1), (1.3), (T0-2) and violates (1.2), (T0-1).
 
 Proof. Averages: (b_{k+1} + ηb_k)/2 = ((2−η) + η)b_k/2 = b_k, and (a_{k+1} + a_k(3−2η)/(2−η))/2 = a_k(1 + 3 − 2η)/(2(2−η)) = a_k.
@@ -147,8 +147,10 @@ G ≤ Σ_{k≥n} g_{J_k} ≤ 4(1−η)²(2−η)^{−1} a_n Σ_{j≥0}(2−η)^{
 (T0-1) at J_0, keeping only the diagonal term I = J_m on R_m: f_{J_m} = |p||Δw| = (2(1−η)/(2−η))·2(1−η)b_m, so
 ∫_{J_0}F²v ≥ Σ_{m<L} |R_m| v|_{R_m} f_{J_m}² = Σ_m 2^{−m−1} a_m (3−2η)(2−η)^{−1}·16(1−η)⁴(2−η)^{−2} b_m²
 = 8(1−η)⁴(3−2η)(2−η)^{−3} Σ_{m<L}(1−η/2)^m, which is the stated bound (⟨w⟩_{J_0} = 1).
-With η = 1/L: 1 − (1−1/(2L))^L ≥ 1 − e^{−1/2} > 0.39, so (1.2)/⟨w⟩ ≥ 8·0.39·(1−1/L)² L ≥ L for L ≥ 4 and (T0-1) is
-≥ 8·(3/4)^4... ≥ c L similarly. ∎
+With η = 1/L: 1 − (1−1/(2L))^L ≥ 1 − e^{−1/2} > 0.39, so for L ≥ 4 (then 1−η ≥ 3/4, 3−2η ≥ 5/2, (2−η)^{−3} ≥ 1/8):
+(1.2)/⟨w⟩ ≥ 8·0.39·(3/4)²·L > 1.7 L ≥ L, and (T0-1)/⟨w⟩ ≥ 8·(3/4)⁴·(5/2)·(1/8)·0.39·L > 0.30 L. ∎
+(Exact values from code_A/check_examples.py, L = 4, 8, 12, 16, η = 1/L, depth N = L+2: sup (1.2) = 7.4487, 19.7607, 32.2613,
+44.8076 = the closed form above; sup (T0-1) = 11.80, 44.41, 80.50, 117.44; (1.1) = 1; (1.3) ≤ 1.26; (T0-2) ≤ 13.31.)
 
 Corollary 4.2. {(1.1),(1.3),(T0-2)} ⇏ (1.2) and {(1.1),(1.3),(T0-2)} ⇏ (T0-1); symmetrically
 {(1.1),(1.2),(T0-1)} ⇏ (1.3), (T0-2). (Strengthens [N]'s "(1.1) ⇏ (1.2)".) [proved]

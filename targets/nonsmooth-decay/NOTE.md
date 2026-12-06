@@ -63,19 +63,32 @@ some $t_0$; (S4) nowhere locally Lipschitz (non-differentiable on a dense set). 
 4. Positive side: closed range $\Rightarrow$ Lipschitz; $W^{1,p}_{loc}$ for small $\gamma$ via the operator-valued Mikhlin theorem.
 
 ## 5. Forbidden / false routes
-- No example of (S2)–(S4) with $\mathcal G\in C^2$ with bounded derivatives (NZ Remark 1.4), nor with closed-range $A$ (then $x$ is
-  Lipschitz, N4), nor with $A\le0$ (then the only bounded solution is $0$, NZ step 1).
+- No example of (S2)–(S4) with $\mathcal G\in C^2$ with bounded derivatives [conditional on NZ Remark 1.4, stated there without
+  proof], nor with closed-range $A$ (then $x$ is Lipschitz, N4), nor with $A\le0$ (then the only bounded solution is $0$;
+  constructor_A Lemma 5.2, via NZ Lemma 2.3).
 - Non-differentiability on a set of positive measure is impossible ($H^1_{loc}$, Radon–Nikodým property of $\mathbb H$).
 - Spirals/transport bumps of the backward-uniqueness paper are $C^1$; they give only (S1).
 - The chord condition must hold for all pairs, including $t=\infty$ (the point $0$).
 
 ## 6. Claims ledger
+(All "[proved]" below = complete proof written in `constructor_A.md`, audit pending.)
 - N0 [proved, NZ] $H^1_{loc}$ + exponential decay under (H$_{1/4}$).
-- N1 [to prove] Main theorem: $A=\mathrm{diag}(2^{-n})_{n\ge0}$; for all $\gamma,\varepsilon>0$ an explicit solution, $\sup\|x\|\le\varepsilon$,
-  $\|x(t)\|\le Ce^{-t}$, $C^\infty$ on $(0,\infty)\setminus\{1\}$, with $\|x(1\pm h)-x(1)\|\ge c\,h\sqrt{\log_2(1/h)}$.
-- N2 [to prove] Same for every bounded self-adjoint $A$ with non-closed range and $\sigma(A)\cap(0,\infty)\neq\emptyset$.
-- N3 [to prove] Dense version (S4).
-- N4 [to prove] Closed range $\Rightarrow$ bounded solutions Lipschitz; boundedly invertible $\Rightarrow C^{1,1}$; examples of (S1), (S2).
-- N5 [to prove / conditional on the operator-valued Mikhlin theorem] $W^{1,p}_{loc}$ for $\gamma\le\gamma_p$, $\gamma_p$ independent of $A$.
-- N6 [to check] the spiral of the backward-uniqueness paper is $C^1$ but not $C^2$.
-- Open (to record): $\mathcal G\in C^1$ with $\sup\|D\mathcal G\|$ small — must $x$ be $C^1$? For fixed $\gamma$, is $x'\in L^p_{loc}$ for all $p<\infty$?
+- N1 [proved, constructor_A §2, Theorem 1; numerics `code_A/check_shells.py`] Main theorem: $A=\mathrm{diag}(2^{-n})_{n\ge0}$; for all
+  $\gamma,\varepsilon>0$ an explicit $x$ and $\mathcal G$ with (H$_\gamma$), $\|x(t)\|\le\varepsilon e^{-t}$, equation at every $t$,
+  $C^\infty$ on $[0,\infty)\setminus\{1\}$, $\|x(1\pm h)-x(1)\|\ge c\,h\sqrt{\lfloor\log_2(1/h)\rfloor}$: not differentiable at $1$, not
+  Lipschitz near $1$, not $C^1$; $\|x'(t)\|\asymp\sqrt{\log(1/|t-1|)}$.
+- N2 [proved, constructor_A §3, Theorem 2] Same for every bounded self-adjoint $A$ with non-closed range and
+  $\sigma(A)\cap(0,\infty)\neq\emptyset$ (spectral pieces; negative spectrum via time-reversed shells).
+- N3 [proved, constructor_A §4, Theorem 3] Dense version (S4): non-differentiable on a dense subset of $(1,2)$.
+- N4 [proved, constructor_A §5, Prop. 5, Lemma 5.2, Examples 5.1, Cor. 6] Closed range $\Rightarrow$ Lipschitz; boundedly invertible
+  $\Rightarrow C^{1,1}$; $A\le0\Rightarrow x=0$; (S1)/(S2) toy examples; characterisation of $A$ (Q-B).
+- N5 [proved modulo the Benedek–Calderón–Panzone vector-valued CZ theorem, constructor_A §6, Theorem 7] $x'\in L^p_{loc}$ for
+  $\gamma\le\gamma_p$, $\gamma_p\gtrsim1/p$ independent of $A$.
+- N6 [proved, constructor_A §7, Remark 8; $C^{1,1}$ part sketched] the backward-uniqueness spiral is $C^{1,1}$ but not $C^2$.
+- N7 [proved, constructor_A §8, Theorem 9; numerics `code_A/check_power.py`] power-law blow-up $\|x'(t)\|\ge c|t-1|^{-\beta}$,
+  $\beta\ge c_*\gamma^2$; Corollary 10: $c/p\le\gamma_p^{\rm opt}\le C/\sqrt p$ (lower bound modulo the same CZ theorem).
+- N8 [proved, constructor_A §9, Lemma 9.1] along the Theorem 1 trajectory the forcing is $o(1)$-Lipschitz near $x(1)$; the data form a
+  $C^1$ Whitney jet with derivative $\to0$ at $x(1)$ [Whitney property: proved, sketch].
+- Open: (O1) $\mathcal G\in C^1$ with small $\sup\|D\mathcal G\|$ — missing Lemma M (dimension-free $C^1$ Kirszbraun–Whitney extension
+  on a compact arc), which with N8 would give non-$C^1$ solutions; (O2) exponent gap $p^{-1}$ vs $p^{-1/2}$; (O3) uncountable singular
+  sets; (O4) NZ's literal bilinear question.

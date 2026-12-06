@@ -1745,7 +1745,7 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: the sharp constant 4 in the regime of small frequency spread (Λ|I| = o(n)); full question open (4 ≤ A_∞ ≤ 2e)'
   openness_file: catalog/openness/E1_uncertainty.md
 - id: N130
   slug: one-sided-uncertainty-principle-for-decay-in-dis

@@ -165,3 +165,68 @@ $\le CRe^{-2R}$ for $R\ge3$, and for $1\le R<3$ the bound exceeds $Ce^{-6}>1$. $
 Thm 1.5. (b) The exponent $2R$ is the limit of the method: a sink of depth $K$ costs only $e^{-2K}$ (a nearby second zero), and
 $\mathbb P(\tau_0>t)=e^{-2t}$; Cauchy–Schwarz cannot tell a drop of $U$ concentrated near the sink from a drop spread along the curve.
 (c) Window now: $2R-\log R-C\le\Lambda(R)\le CR^{8/5}$.
+
+## 3. Reduction of the upper bound to deep sublevel sets [proved]
+
+For $L\ge1$, $M>0$ let $\mathrm{SL}_{M,L}$ be the event that some gradient curve contains an arc of length $\ge L$ contained in
+$\bar D(0,2L)\cap\{U\le-M\}$.
+
+### Proposition 3 [proved]
+$\mathbb P(\ell_0>2L)\le e^{-L^2/M}+e^{-e^{2M}}+\mathbb P^*(\mathrm{SL}_{M,L})$ ($\mathbb P^*$ = outer probability).
+
+*Proof.* Work on $\{f\in\mathcal P,\ 0\text{ in a basin},\ \ell_0>2L\}$. Let $p=0$ if $U(0)\le-M$, else the first point of $\Gamma_0$ with
+$U(p)=-M$ (it exists, $U\to-\infty$ at $a_0$). If the arc $0\to p$ has length $>L$, Lemma 2.3 gives $L^2<\tau_0(U(0)+M)$, so
+$\tau_0>L^2/(2M)$ or $U(0)>M$, of probabilities $e^{-L^2/M}$ (Lemma 2.2) and $e^{-e^{2M}}$. Otherwise $|p|\le L$, the arc
+$p\to a_0$ has length $>L$ and lies in $\{U\le-M\}$, and its initial sub-arc of length $L$ lies in $\bar D(0,2L)$. $\square$
+
+### Corollary 3.1 [conditional on Lemma SL of §7]
+If $\mathbb P^*(\mathrm{SL}_{M,L})\le C\exp(-cLM/(\log L)^{C})$ for $M=\sqrt L$, then $\Lambda(R)\ge cR^{3/2}/(\log R)^{C}$.
+
+*Remarks.* (a) This is the length analogue of the NSV §8.2 decomposition (there: first point at level $-R^\delta$, then
+[NSV, Thm 4.3] for the deep part). For a deep arc of *large diameter* Thm 4.3 already gives what is needed: an arc of diameter
+$\ge\beta\rho$ in $\rho^4\mathbb D\cap\{U<-M\}$ costs $e^{-c\rho M^{3/2}}$ ($\log^2\rho\le M\le\rho^2$), which is $\le e^{-cLM}$ once
+$\rho\ge L/\sqrt M$. So Lemma SL is only needed for *winding* deep arcs: length $L$, diameter $\le L/\sqrt M$.
+(b) Without Lemma SL, Proposition 3 with $\mathbb P^*(\mathrm{SL}_{M,L})\le1$ gives nothing; Theorem 1 is the best proved bound.
+
+## 4. Mechanisms for long gradient curves: cost accounting [heuristic]
+
+Throughout, "cost" means $-\log$ of the probability, up to constant factors unless stated. Three ingredients, all visible in
+[NSV §9] (source labels `lemma8.2`, `lemma8.3`, i.e. the lower bound in Thm 1.5):
+
+1. **Crest with drift.** If, in a strip of width $\asymp1$ around a curve $\Sigma$, $-\nabla U$ points out of the strip on its two
+   boundary curves (size $\ge1$) and has tangential component in $[v/2,2v]$, then the set of points whose gradient curves run along
+   the whole strip (length $L$, time $T\asymp L/v$) has area $\ge e^{-CL/v}$ (NSV flux argument: the area beyond a cross-section is
+   half the flux through it, $A(s)\asymp v\,h(s)$, $|A'(s)|\lesssim h(s)$, so $A(s)\ge A(0)e^{-Cs/v}$). By stationarity this costs
+   $\asymp L/v$; it matches the Liouville law $\mathbb P(\tau>T)=e^{-2T}$.
+2. **Depth.** Along the crest $U$ drops by $vL$ in total (the drift is $v$). The depth must be paid for: for a *thin* region at
+   depth $M$ the cost per unit length is $\asymp M^{3/2}$ ([NSV, Thm 4.3] and `lemma8.3`: pinning $\asymp R\sqrt M$ Taylor coefficients
+   at precision $e^{-M}$); for a *fat* region (width $\gg\sqrt M$) at depth $D(z)$ varying slowly, the cost is
+   $\approx\frac2\pi\int D\,dm_2$. Reason: the $k$-th Taylor coefficient of $f$ governs $|z|\approx\sqrt k$, and
+   $|f-g|e^{-|z|^2/2}\lesssim e^{-D}$ near $|z|=\sqrt k$ forces $|\xi_k-c_k|\lesssim e^{-D(\sqrt k)}$, of cost $2D(\sqrt k)$; summing,
+   $\sum_k2D(\sqrt k)\approx\int2D(\rho)\,2\rho\,d\rho=\frac2\pi\int D\,dm_2$. A boundary layer at depth $M$ adds $\asymp(\text{length})M^{3/2}$.
+3. **Structure.** Pinning the shape (precision $\eta$ relative) costs $\asymp\log(1/\eta)$ per unit area of the configuration.
+
+**Straight crest (NSV).** Length $R$, drift $v$, depth $M=vR$ on a thin region: cost $\asymp RM^{3/2}+R/v=R^{1+3\delta/2}+R^{2-\delta}$
+($v=R^{\delta-1}$), optimal at $\delta=\frac25$: $R^{8/5}$. This is sharp for the *distance* $|a_0|$ [NSV, Thm 1.5].
+
+**Spiral crest (new).** Wind a crest of length $L$ into an Archimedean spiral with arm spacing $g$ in a disc of radius $r$,
+$\pi r^2\approx gL$; the curve enters at the outer end and spirals inwards, the depth $D=vs$ growing with the arclength $s$ from the
+outer end. The deep region is now *fat* (the arms fill the disc), with no deep boundary layer (the outer arm is shallow). Cost:
+$$\tfrac2\pi\!\int D\,dm_2+\tfrac{2L}{v}+O(gL\log L)=\tfrac{g}{\pi}vL^2+\tfrac{2L}{v}+O(gL\log L),$$
+using $\int D\,dm_2=v\int_0^r\frac{\pi(r^2-\rho^2)}{g}2\pi\rho\,d\rho=\frac{\pi^2v}{2g}r^4=\frac{v\,gL^2}{2}$. Optimum
+$v=\sqrt{2\pi/(gL)}$, cost $\approx2\sqrt{2g/\pi}\,L^{3/2}$.
+The arm spacing is limited below by interference: with coherent-state arms (§5) the neighbouring arm changes $U$ near a crest by
+$\approx2e^{-g^2}\cos(2gx)$ (exact for straight parallel crests, a theta function), and inside the strip $|y|\le g/4$ the induced
+tangential slope is $\lesssim2ge^{-g^2/2}$, which must be $\le v/2$: $g\asymp\sqrt{\log L}$. Adjacent turns differ in depth by
+$2\pi\rho v\le2\pi rv\approx2\pi\sqrt2=O(1)\ll g^2$, so the deeper arm is not swamped. Net heuristic cost:
+$$\Lambda(L)\lesssim L^{3/2}(\log L)^{1/4}.$$
+
+**Why not cheaper.** Let the curve have length $2L$ and travel time $T$ (cost $2T$, Lemma 2.2). By Proposition 3, if $T<L^2/(2M)$
+then (up to the negligible event $U(0)>M$) a sub-arc of length $L$ lies in $\{U\le-M\}$. If arcs of one gradient curve cannot be
+packed at mutual distance $\ll1$ inside a deep sublevel set, that sub-arc forces a region of area $\gtrsim L$ at depth $\ge M$,
+of cost $\gtrsim LM$ (item 2). Hence cost $\gtrsim\min_M\max(L^2/M,\,LM)=L^{3/2}$. The two unproved inputs (the packing claim
+and the area×depth cost) together make up Lemma SL (§7).
+
+### Conjecture 4.1 [heuristic]
+$\Lambda(R)=-\log\mathbb P(\ell_z>R)=R^{3/2+o(1)}$; more precisely $cR^{3/2}(\log R)^{-C}\le\Lambda(R)\le CR^{3/2}(\log R)^{C}$.
+In particular the length tail is much heavier than the distance tail: $\mathbb P(\ell_z>R)\gg\mathbb P(|z-a_z|>R)\approx e^{-R^{8/5}}$.
