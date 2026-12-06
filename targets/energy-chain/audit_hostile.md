@@ -150,7 +150,7 @@ I maximized the **true** production $L+R-D/2$ of one window, subject to **exact*
   - The largest one-step increment of $G$ is $+1.4\cdot10^{-14}$, i.e. round-off. The rate of $\sqrt{1+\mathcal S}$ reaches $1.0000$ (zero data, $f\equiv1$).
   - The largest one-step increment of $H$ is $-2.6\cdot10^{-5}$. The largest rate of $\Psi$ is $1.0985$, from the extremal state, including the forced-boundary variant; the perturbed states reach $1.0446$.
   - For data in $[0,1]$: $\Psi\le0.6145$ with rate $\le0.6132$, $\mathcal S\le1.4854$, and $M\le1.4461$. All three agree with B's E2/E5 and the killer.
-  - Margins of the pointwise bounds: $1+t-M$, $\Lambda(t)-M$ and $\frac1{1-t}-M$ reach $0$ only at $t=0$; the B2 bound minus $M$ is $\ge0.4557$.
+  - Margins of the pointwise bounds: $1+t-M$, $\Lambda(t)-M$ and $\frac1{1-t}-M$ reach $0$ only at $t=0$. On $t\in(0,6]$ over the data-in-$[0,1]$ cases: $(1+t-M)/t^2\ge0.155$, $(\frac1{1-t}-M)/t^2\ge1.50$ and $\Lambda-M\ge0.046$. The B2 bound minus $M$ is $\ge0.4557$.
   - **No inequality is violated.**
 
 ## 5. Fixes

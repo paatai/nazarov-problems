@@ -13,4 +13,17 @@ for γ ≥ 10^8, 1 ≤ T ≤ 10^{−4}γ^{1/2}, some time near T has ||ρ||_∞ 
   Corollary A3 needs t_0 ≥ 1. Verdict: **VALID** (all three claims).
 
 ## Hostile audit (+ literature)
-- Pending (`audit_hostile.md`).
+- Agent: fresh subagent, 2026-12-06 01:46 PT. File: `audit_hostile.md`.
+- (1) **VALID** — the disproof matches the survey exactly (same equation, potential (4.11), dimension 2, L¹→L^∞, universal C, t ≥ 1,
+  general data); every step and constant re-derived.
+- (2) **VALID WITH FIXES** — Cor A3 needs "t_0 ≥ 1, or γ > (K/2.4·10^{−4})²" (false for t_0 < 1 if K may grow with γ); "γ-free inside
+  |x| < r_1" holds only at fixed depth δ (distance δ from the rim), with constant 40δ^{−2} (Prop C).
+- (3) **VALID** under Theorem B's hypotheses (upper half of B′ rests on the survey's Theorem 1.1).
+- Independent solver matches the constructor's peaks within 0.1% (ring data up to γ = 10^6, point data up to 3·10^4): γ^{1/4} growth for
+  radial data, γ^{1/2}× slowly growing factor for point data.
+- Novelty: (1), Cor A3 and (3) NEW AS FAR AS WE CAN TELL; Prop C standard.
+
+## Conclusion
+Hostile (1) VALID, (2) VALID WITH FIXES, (3) VALID + blind VALID (all) ⇒ **verified (passed hostile audit and blind reconstruction)**,
+2026-12-06 03:40 PT: the γ-free L¹→L^∞ bound of KNRY Remark 6.3 is false (lower bounds ≳ γ^{1/2}/T general, ≳ γ^{1/4}T^{−1/2} radial);
+γ-free bounds can hold only for t ≳ γ^{1/2} (Cor A3 with the corrected hypothesis); radial Q1 lower bound τ_C ≳ L²/γ in a nonempty regime.

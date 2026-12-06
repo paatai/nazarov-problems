@@ -339,3 +339,9 @@ The general-data analogue needs (E2) in 2D, together with the angular law of the
 - Ikeda–Watanabe, *Stochastic differential equations and diffusion processes*, Ch. VI (comparison theorem).
 - Bogachev–Krylov–Röckner–Shaposhnikov, *Fokker–Planck–Kolmogorov equations*, AMS 2015, Ch. 9 (uniqueness).
 - Göing-Jaeschke–Yor, A survey and some generalizations of Bessel processes, Bernoulli 9 (2003). The law of $T_0$, used only as a cross-check in (E1); (E1) proves it directly.
+
+
+## Post-audit fixes (coordinator, 2026-12-06 03:40 PT; from audit_hostile.md)
+- Cor A3: add the hypothesis "t_0 ≥ 1, or γ > (K/2.4·10^{−4})²".
+- Replace "the bound is γ-free inside |x| < r_1" by: for every fixed δ > 0, sup_{|x| ≤ r_1 − δ} ρ(t,x) ≤ 40δ^{−2}||ρ_0||_1 for t ≥ 1 (Prop C);
+  the supremum over the open disk itself equals the global peak numerically.
