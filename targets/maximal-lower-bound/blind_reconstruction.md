@@ -254,4 +254,70 @@ Hence $c_n(p)\le p/(p-1)$ for $n=1,2$, and with §1, **$c_1(p)=c_2(p)=p/(p-1)$**
   boundary layers (§5).
 * Not claimed: whether the infimum is attained.
 
-<!-- PHASE2 -->
+---
+
+## Phase 2 — comparison with `constructor_A.md` (read only after Phase 1 above was written)
+
+Version compared: `constructor_A.md`, first pass dated 2026-12-06 (Theorem I.8 for M1, Theorem II.8 for M2).
+
+### M1: verdict **VALID** (level 1)
+* **A's route.** A uses a hierarchical set $E_{m,K}$: two children per cluster and gaps of length $L_i/m$, with no extra
+  scale separation. The proof rests on the exact level-set identity $|\{M1_E>s\}|=2|E|/s-|A_s|$, obtained from
+  $M=\max(M_L,M_R)$, the rising sun lemma with equality, and inclusion–exclusion. It is completed by the covering bound
+  $|A_s|\ge|E|/d_i$ on $[t_{i+1},t_i)$ and the layer-cake formula.
+* **Checked line by line, no error found:**
+  * Lemmas I.1–I.6 and Corollary I.3. In Lemma I.6(i) the strict bound $>\rho d_j$ is right, using the interval up to the
+    far end of the adjacent cluster.
+  * Proposition I.7. The levels $[t_{i+1},t_i)$ partition $[\rho d_K,1)$, and $1/d_i\ge\rho/s$.
+  * Theorem I.8. The bound is $(2-\rho)+\rho\theta^{p-1}$, $2-\rho=1+\frac1{m+1}$, and $d_K\le e^{-K/(2m+1)}$.
+* **Agreement with my reconstruction.** The mechanism is the same: a sparse multiscale set whose two one-sided level sets
+  coincide outside a set of relative size $\to0$, plus a far tail of size about $d^{p-1}/(p-1)$. A's Proposition I.9
+  (excess at least $d^{p-1}/(p-1)$) matches my numerically observed far tail ($0.254\to0.25$ at $p=2$). A's proof is
+  shorter, needs no scale separation (it bounds $|A_s|$ from below instead of bounding $M$ pointwise from above) and gives
+  an explicit rate.
+
+### M2: verdict **VALID** (level 1)
+* **A's route differs from mine.**
+  * A uses diagonal functions $G=g(y-x)$, i.e. strips at 45°, with $M_SG=Tg(y-x)$, where $T$ is the supremum over
+    trapezoid kernels and $T=\max(M,K_L,K_R)$.
+  * Localization by truncating along the diagonal (Lemma II.3).
+  * The bound $T\le\frac32M$ (Lemma II.4).
+  * Sharp density envelopes $\psi$ and $\rho'\psi$ (Lemmas II.5–II.6).
+  * The bound $T1_E\le(1+\eta_m)M1_E$ on the hull (Lemma II.7), combined with the Part I level sets (Theorem II.8).
+* **Checked, no error found:**
+  * II.1, both directions, including the choice of $c$.
+  * II.2: the plateau/ramp mixture weights.
+  * II.3:
+    * the Jacobian is 1;
+    * the slab bound uses $F_n\le G$;
+    * $\iota(x,y)=(n-y,n-x)$ preserves $F_n$, rectangles and $u$, and maps $\Omega_+$ to $\Omega_-$;
+    * the bound $\Gamma$ holds: sections of $D_n$ have length $\le w$, the distance argument is right, and $|Q\cap D_n|\le w(n+w)$;
+    * regions I/II/III cover $\Omega_-$ because $R>w/4$;
+    * every off-slab integral is $o(n)$ for all $p>1$, including the corner term $w^p(n+w)^{2-p}/(2(p-1)^2)$.
+  * II.4: identity $(*)$ gives $s(1+\frac a{2b})\le\frac32s$.
+  * II.5: the induction is right; $h$ is nonincreasing and $h(L_{K-1})=0$.
+  * II.6: the three cases of (a) and the index count in (b).
+  * II.7:
+    * after (Z), Cases 1–3 cover every $a\le b$;
+    * $1/(\rho\rho')=1+\frac2m$;
+    * in Case 2, $F(w)\ge\varphi_j(w-r)$ needs $w-r\le L_j$, which $a\le r+L_j$ guarantees;
+    * the inequality $w-\rho'(w-r)_+\le r+(1-\rho')w$ holds;
+    * the last step is Bernoulli's inequality, $(1+\frac1{2m})^{3+\log_2m}\ge1+\frac3{2m}$.
+  * II.8: off the hull, $|\{M>s\}\setminus H|\le2(1-\rho)|E|/s$; with $K=m^2$ the bound tends to $p/(p-1)$.
+* **Comparison.** The constructions differ but rest on the same principle. Every horizontal and vertical line meets the set
+  in a 1D near-extremal pattern (no "crossings", unlike products), and rectangles beat line averages only by a factor
+  $\to1$. In A, line slices are reflected copies of $E$ and the rectangle excess is the trapezoid-versus-interval comparison
+  (II.7). In mine, slices are the 1D Swiss cheese and all rectangles are handled by the counting lemma (Lemma A). A's rate is
+  explicit, $O(\log m/m)+O((3/2)^p(\frac1m+d_K^{p-1}))$; mine is not explicit, since it needs scale separation.
+
+### Remarks for the coordinator (not affecting the verdicts)
+* No error found in A's M1/M2 proofs. Minor: A's (A12), $c_n(p)=p/(p-1)$ for $n\ge3$, is tagged conditional on an
+  $n$-dimensional localization lemma (L$_n$). The construction of this file (§6: holes $a_1+\dots+a_n\equiv0\pmod m$)
+  appears to give $c_n(p)=p/(p-1)$ for every $n$ *without* localization. The modifications are routine (lines of cells in
+  the direction of the longest side in Lemma A; density $2n(g-2t)^{n-1}$; $K_{n,p}$), but this is a sketch here and should
+  be written out and audited before it is upgraded.
+* Neither A nor I checked novelty. The source asks whether $(p/(p-1))^{1/p}$ is optimal; both routes say yes for $n=2$
+  (and, by a linear change of variables, for parallelograms).
+
+**Final verdicts (level 1): M1 — VALID. M2 — VALID.** Independent reconstruction succeeded for both, by a different 2D
+construction, and agrees with constructor A's conclusions; A's written proofs were checked and no gap was found.

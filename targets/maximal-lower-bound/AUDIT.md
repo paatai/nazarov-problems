@@ -15,4 +15,14 @@ trapezoid-kernel operator T); consequence c_n ≤ (p/(p−1))^{⌈n/2⌉} (Corol
   conditional (its hull lemma is only sketched).
 
 ## Blind reconstruction (level 1)
-- Pending (`blind_reconstruction.md`).
+- Agent: fresh subagent, 2026-12-06 01:26 PT. File: `blind_reconstruction.md` (code in `blind_code/`).
+- M1: VALID (A's hierarchical-set proof checked step by step; shorter than the blind proof; explicit rate).
+- M2: VALID — proved blind by a different construction (2D "Swiss cheese" with diagonal holes in every cell, so every horizontal and
+  vertical line loses the same fraction); all of A's lemmas incl. localization checked; common idea: every axis-parallel line meets the
+  set in a 1D near-extremal pattern. The Swiss-cheese construction appears to extend to all n (sketch only).
+
+## Conclusion
+M1 and M2: hostile VALID + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 03:10 PT:
+c_1(p) = c_2(p) = p/(p−1) — Lerner's constant (p/(p−1))^{1/p} is sharp on R and for axis-parallel rectangles in R² (answers the
+question of Ivanisvili–Jaye–Nazarov for n = 1, 2). Corollary c_n ≤ (p/(p−1))^{⌈n/2⌉} verified (hostile VALID; blind did not object).
+n ≥ 3: conditional / sketched (round-2 constructor launched).
