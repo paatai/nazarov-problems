@@ -18,4 +18,12 @@ Claims (constructor_A.md, all [proved — audit pending]):
   cite Pólya peaks.
 
 ## Blind reconstruction (level 2)
-- Launched 2026-12-06 11:50 PT (bc-b207f3c0…, `blind_reconstruction.md`). Pending.
+- Launched 2026-12-06 11:50 PT; finished 12:42 PT (`blind_reconstruction.md`).
+- (A) Theorem A: **VALID** — independent proof with C = 43 (≈ 33 with an asymmetric zero split; the reconstructor's own constants, not
+  independently checked); the claimed 85.2 is plausible (cruder bookkeeping gives 78–100) — the hostile audit recomputed 85.19.
+- (B) Theorem B: **VALID** for every ρ < 1 (the bound exp(−3.85/ρ − 3.5) holds with a factor ≥ e^{1.93} to spare). (C) order-zero corollary: **VALID**.
+- Notes on the lemma chain as summarised in the coordinator's prompt (the per-circle near/far terms must be O(1/(KN′)) with far zeros controlled
+  separately; the averaging must use a truncated ratio) — constructor_A's actual Lemma 3.2 and Theorem A proof have these forms (hostile audit).
+## Verdict (2026-12-06 12:44 PT)
+- **VERIFIED (hostile + blind): Theorem A — κ*(ρ) ≥ 1 − 86ρ, hence κ*(ρ) → 1 as ρ → 0 (the NS04 conjecture is true); Theorem B (κ*(ρ) < 1 for
+  every ρ ∈ (0,1), explicit bound); the multiplicative order-zero corollary.** Fixes from the hostile audit to be applied in the paper.

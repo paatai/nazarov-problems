@@ -53,9 +53,9 @@ isometry) are rejected.
 | $F_{\rm bary}(5,30)$ | 150 | 5 | SAT | 0.4 s | VALID |
 | $F_{\rm unit}(7,7)$ | 49 cells | 7 | UNSAT | 1.2 s | DRAT proof VERIFIED (drat-trim) |
 | $F_{\rm bary}(7,42)$ | 294 tiles | 7 | UNSAT | 164 s | DRAT proof VERIFIED (Section 7) |
-| $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | see Section 7 |
-| $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | see Section 7 |
-| $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | see Section 7 |
+| $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | DRAT proof VERIFIED; independent encoding UNSAT (Section 7) |
+| $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | DRAT proof VERIFIED (Section 7) |
+| $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT proof VERIFIED (Section 7) |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
 within seconds (C4 of NOTE.md). The found 5-piece dissection has Patrakeev's structure: whole cells plus 3-tile
@@ -69,7 +69,7 @@ New finite results (solver output; certificates: see Section 7):
   42 = 6·7 (7-tile pieces on side 7).
 These are NOT results about $7\in S$ or $42\in S$.
 
-**Proposition 4.1 (side 7)** [proved, computer; certification status in Section 7]. For every $n\mid 6\cdot7^2=294$
+**Proposition 4.1 (side 7)** [proved, computer; all four cases DRAT-certified, Section 7]. For every $n\mid 6\cdot7^2=294$
 whose squarefree part is not in $\{1,2,3,5,6,10,15,30\}$ — i.e. $n\in\{7,14,21,42\}$ — the family $F_{\rm bary}(7,n)$ is
 empty: the side-7 triangle cannot be cut into $n$ congruent unions of barycentric tiles moved by symmetries of the
 triangular grid. (The other divisors $1,2,3,6,49,98,147,294$ are trivially realised.)
@@ -141,7 +141,7 @@ records the md5 of the CNF, so a referee can regenerate and re-check. Status:
 | $F_{\rm bary}(7,42)$ | UNSAT, 191 s | 139 MB | VERIFIED (351 s) |
 | $F_{\rm bary}(7,7)$ | UNSAT, 267 s | 174 MB | VERIFIED (373 s) |
 | $F_{\rm bary}(7,14)$ | UNSAT, 610 s | 384 MB | VERIFIED (988 s) |
-| $F_{\rm bary}(7,21)$ | (running) | | |
+| $F_{\rm bary}(7,21)$ | UNSAT, 522 s | 342 MB | VERIFIED (1060 s) |
 
 A DRAT certificate certifies the CNF, not the encoding; the encoding is covered by Lemma 2.1 and by (ii).
 

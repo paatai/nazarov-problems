@@ -17,3 +17,4 @@
 7-iamond tri L=63 C3: interrupted after ~27 min CPU (unresolved)
 5-iamond tri L=30 C3: True
 5-iamond tri L=30 C3: True
+7-iamond tri L=84 C3: None

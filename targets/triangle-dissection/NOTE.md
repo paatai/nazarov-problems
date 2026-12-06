@@ -102,8 +102,8 @@ defined finite search families.
 - C1 [proved, computer; DRAT-certified] $F_{\rm unit}(7,7)=\emptyset$.
 - C2 [proved, computer] $F_{\rm bary}(7,n)=\emptyset$ for $n\in\{7,14,21,42\}$: the side-7 triangle with its 294
   barycentric tiles has no partition into 7, 14, 21 or 42 congruent unions of tiles moved by grid symmetries. DRAT
-  proofs checked by drat-trim for $n=7,14,42$ ($n=21$: see constructor_A.md Section 7); $n=7$ also confirmed by an
-  independent encoding with a different solver.
+  proofs checked by drat-trim for all four $n$; $n=7$ also confirmed by an independent encoding with a different
+  solver.
 - C2' [proved, computer; solver only] $120^\circ$-symmetric (orbit type $1+3+3$) and mirror-symmetric 7-piece
   dissections of the side-14 barycentric grid do not exist; the tilted lattice triangles $T_v$ (vertices $0,v,Rv$) of
   area 7 ($n=7,14,21,42$), 13 ($n=13,26$), 19 ($n=19$) and 21 ($n=21$) cells admit no dissection into $n$ congruent

@@ -122,7 +122,8 @@ measurable Ω simultaneously**,
 
 *Proof.*
 
-**Polynomials.** Apply Lemma 3 with K = K(s) → ∞ and M = Φ = 0. Then δ(s) ≤ V/λ² → 0, so D(X) → 0.
+**Polynomials** (degree d ≥ 1). With K(s) = s/(1 + max|a_k|) → ∞, every zero is near, so M = Φ = 0. Lemma 3 (τ ↓ 0) gives
+δ(s) ≤ V/λ² = 4K(K+1)²/((K²−1)K²d) → 0, so D(X) → 0.
 
 **Transcendental f.** Now n(t) → ∞. Let L = log K and ν(x) = log n(e^x), and pick X\* with n(e^{X\*−L}) ≥ 1. Define the bad set
 𝔅 = {x ≥ X\* : ∃ h ≥ 2L with ν(x − L + h) − ν(x − L) > γh}. It is measurable: by right-continuity the supremum over h may be taken over
@@ -139,8 +140,8 @@ yields δ(s) ≤ A₁ M/N + A₂/N, where A₂ = 4K(1 + Kφ₀)/((K²−1)λ₀�
 - (i) The chord bound for the convex function min{1, A₁(e^y − 1)} on [0, log(1 + 1/A₁)] gives min{1, A₁(e^y − 1)} ≤ c·y. Also
   ∫_{X₀}^{X₁} y = ∫_{X₁−L}^{X₁+L} ν − ∫_{X₀−L}^{X₀+L} ν ≤ 2L(ν(X₁+L) − ν(X₀−L)). So this part contributes at most 2Lcρ₁.
 - (ii) Fix ε' > 0 and put η = (ρ₁+ε')/(γ − ρ₁ − ε'). For X₀ large, ν(X) ≤ (ρ₁ + ε')X for X ≥ X₀ − L. Then h ≥ ηX₁ is impossible in the
-  definition of 𝔅, because ν(x−L+h) − ν(x−L) ≤ (ρ₁+ε')(X₁ + h) ≤ γh. Lemma 4 on [X₀ − L, (1+η)X₁] then gives
-  |𝔅 ∩ [X₀, X₁]| ≤ γ^{−1}(ν((1+η)X₁) − ν(X₀ − L)), whose mean is at most (1+η)ρ₁/γ = ρ₁/(γ − ρ₁ − ε').
+  definition of 𝔅, because ν(x−L+h) − ν(x−L) ≤ (ρ₁+ε')(X₁ + h) ≤ γh. Applying Lemma 4 on [X₀ − L, (1+η)X₁] to x − L, the measure of
+  𝔅 ∩ [X₀, X₁] is ≤ γ^{−1}(ν((1+η)X₁) − ν(X₀ − L)). Its mean is at most (1+η)ρ₁/γ = ρ₁/(γ − ρ₁ − ε').
 - (iii) A₂/n(e^{x−L}) → 0.
 
 Hence limsup mean(b) ≤ 2Lcρ₁ + ρ₁/(γ − ρ₁). Lemma 5 and (1.1) finish the proof. ∎
@@ -168,7 +169,7 @@ complementary sector, this also gives A(r,S,f) ≤ (α + 2πε)/2π at the same 
 
 ## 4. Proof of (B) (Fryntov-type example)
 Let P(z) = ∏_{k≥1}(1 − z/T^k)^{m_k} with m_k = ⌊T^{kρ}⌋ and ρ ∈ (0,1), and f = 1 + P. Since Σ m_k T^{−k} < ∞ and n_P(t) ≍ t^ρ, P is a
-genus-0 canonical product of order ρ, and so is f.
+genus-0 canonical product of order ρ. Since |M(r,f) − M(r,P)| ≤ 1, f also has order exactly ρ.
 
 **Smallness of P on D_j.** Let D_j = {|z − T^j| < ϱT^j}. For z ∈ D_j:
 - for k < j, log|1 − z/T^k| ≤ log(1 + (1+ϱ)T^{j−k});
