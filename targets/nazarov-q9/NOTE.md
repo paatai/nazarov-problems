@@ -127,3 +127,6 @@ reconstruction pending** (ROLES.md).
   C1–C7 VALID (C5 with a one-line padding fix) ⇒ **verified (passed hostile audit and blind reconstruction)**: the answer to Q is NO.
   New claim F1 (hostile auditor, `audit_hostile.md` §6): C(K) ≥ 1.9·10⁻⁸ ln K − 10⁻⁵, hence C(K) ≍ log K — audit and blind reconstruction
   launched. If F1 holds, C9 and the "log log K" heuristic (status bullet, §4(c), §4(e), §5) are superseded.
+- 2026-12-06 06:22 PT — F1 hostile audit VALID WITH FIXES (cosmetic decimals) + blind VALID ⇒ **C(K) ≍ log K verified**; span order log log Λ.
+  C9 and the log log K heuristic are superseded. Paper additions (ϑ^{±k} criterion, ℝ^d, second construction, sharpened submultiplicativity,
+  explicit constants) under hostile audit + blind reconstruction.

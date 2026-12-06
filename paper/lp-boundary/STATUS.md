@@ -19,3 +19,5 @@
 - Status: Section 7 (T2, T4, F3) verified by the level-2 blind reconstruction (targets/lp-boundary/AUDIT.md); two independent paper audits running.
   (targets/lp-boundary/blind_reconstruction_2.md reports T2, T4 (level 2) and F3a, F3b (level 1) VALID; AUDIT.md does not record
   this yet.)
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 06:22 PT; l. 437 and l. 48: the bound 4n³D·LK and the removal of the log in GPZ Thm 1.3(b)
+  come from Theorem A plus the trace bound of Corollary 7.13, not from Theorem A alone or 'the energy method'). Paper audit 2: running.

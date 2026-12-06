@@ -41,4 +41,15 @@ blind reconstruction.
 - Minor: two sixth-digit roundings in audit_hostile.md §6 (its bound P(E¹) ≥ 0.07158 still holds); constructor A's log log K remarks are false.
 
 ## Hostile audit
-- Pending (`audit_hostile_F1.md`).
+- Agent: fresh subagent, launched 2026-12-06 05:45 PT; file `audit_hostile_F1.md`.
+- F1 **VALID WITH FIXES**: the hindsight (terminal) diagonal is legitimate since M(x) is a supremum at each x separately; (3.1)–(3.2),
+  Lemma 3.1 and the computation of Lemma 3.2(i) hold pointwise for every integer offset (cite that computation, not Lemma 3.2's statement,
+  which assumes an adapted offset); no hidden independence, conditioning or selection bias (P(G_k) ≥ 0.0536 computed directly; EN ≥ pm with
+  N ≤ m gives P(N ≥ pm/2) ≥ p/2; at most 2^{6m+29} labels). Cosmetic fixes: 1.0567 → 0.99 + 1/15; "= 0.072388" → "≥ 0.0723879";
+  1.34·10⁻⁸ → 1.339·10⁻⁸. The bound C(K) ≥ 1.9·10⁻⁸ ln K − 10⁻⁵ stands. Span version: C_span(Λ) ≥ 1.56·10⁻⁸ log₂log₂Λ − 5.5·10⁻⁷.
+  Numerics (evidence): P(G_k) = 0.28–0.41 at the real parameters; the terminal diagonal gains ≈ 0.32 per phase.
+
+## Conclusion (F1), 2026-12-06 06:22 PT
+F1 and F1′: hostile VALID WITH FIXES + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**:
+**C(K) ≍ log K** (c ln K − C′ ≤ C(K) ≤ C_HL(1 + (4/3) ln 4K)), and for λ_max/λ_min ≤ Λ the best constant is ≍ log log Λ. This settles the order
+of growth (constructor A's open item C9 and its log log K heuristic are superseded).
