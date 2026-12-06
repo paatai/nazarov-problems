@@ -61,14 +61,14 @@ in Section 7. R2 makes the sharpness claim in Remark 3.3(iii) rigorous.
 ### R1. Table 1, Section 6 and Section 7: replace the values that are histogram noise
 
 *What is wrong.* `percircle.py` counts the J sample points whose value F_s(θ_i) mod 2π falls in each of B bins. With
-n(s) = 200–450 windings, J = 2²¹–2²² and B = 256 or 512, each bin is filled during about n(s) separate passes. Each pass has
+n(s) ≈ 200–440 windings, J = 2²¹–2²² and B = 256 or 512, each bin is filled during about n(s) separate passes. Each pass has
 a rounding error of up to one sample, and taking the minimum over the B bins turns these errors into a spurious deficiency of
 order 10⁻³.
 
 The first regular circle (ρ = 0.05, s = 200.37²⁰) shows this clearly:
 
-- The histogram gives 0.00183 at the midpoints with J = 2²¹ (the shipped value), 0.00293 at the points 2πi/J, and 0.00122
-  with J = 2²².
+- The histogram gives 0.00183 at the midpoints (i + ½)2π/J with J = 2²¹ (the shipped value), 0.00293 at the points 2πi/J
+  with J = 2²¹, and 0.00122 at the points 2πi/J with J = 2²².
 - The exact bin masses give less than 5·10⁻⁶ for J = 2²¹, 2²² and 2²³, and for B = 256 and 4096.
 
 I used the same zero sets as the shipped scripts (same seed, same order of random draws). My histogram values reproduce the
@@ -310,7 +310,7 @@ the lower bound (2.8) and the upper bound (1.3), with D(r) in place of C_Aρ + �
 
 **4.5.4 Fryntov's function, T = 10, ρ = 1/2.** Here Γ = 2.8029, e^{−Γ} = 0.0606 and c = 3.27·10⁻⁵.
 
-- *Flat discs.* The largest disc around T^k on which |P| < sin(α/2) has relative radius 0.45, 0.39 and 0.36 for k = 3, 4
+- *Flat discs.* The largest disc around T^k on which |P| < sin(α/2) has relative radius 0.43, 0.39 and 0.36 for k = 3, 4
   and 5 (α = 4π/256), against σ < 0.061 in the proof.
 - *Area fractions.* I computed A(r, S_α, f) for 10^{3.6} ≤ r ≤ 10^{5.4} from exact bin masses on about 2500 circles. Its
   minimum is 0.0361, 0.0126 and 0.00655 for α/2π = 0.0313, 0.0078 and 0.00195, attained just before the next flat disc.

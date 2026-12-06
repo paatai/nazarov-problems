@@ -110,3 +110,6 @@ outputs exactly.
 - 2026-12-06 12:16 PT: paper audit 1: PASS WITH MINOR REVISIONS (cite Nayar–Rutkowski 2023 and reword the 'direct proof' claims for p = 3/2;
   Remark 5.3 weaker than known sharp isoperimetric inequalities — say so or delete; mark the cut in the [IV20] quote; fix 'interlacing' for
   [IV17, Lemma 7]; \texorpdfstring in two section titles). Revisions to be applied together with audit 2's list.
+- 2026-12-06 14:09 PT: paper audit 2: PASS WITH MINOR REVISIONS (no errors; 6,720 two-point and 6,735 cube tests clean). Required: cite Nayar–Rutkowski
+  2023 (earlier short direct proof of the p = 3/2 case), reword the abstract and 'direct proof' lines, check their text before claiming Theorem 1.3 new
+  for b ≠ 0; [IV17, Lemma 7] states monotonicity of zeros, not interlacing. Writer resumed with both lists plus the comparison caveat.
