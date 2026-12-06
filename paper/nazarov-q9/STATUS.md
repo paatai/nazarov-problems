@@ -137,4 +137,5 @@ The audits it mentions have returned, and every listed item was verified (`targe
   Paper audit 2: PASS WITH MINOR REVISIONS (R1: state the order-log K and order-log log Λ bounds among the main theorems; optional O1–O5).
   Both audits' items are applied (`REVISIONS.md`); awaiting confirmation by both auditors.
 - Paper audit 1 re-review: **PASS** (2026-12-06 08:15 PT; all 18 changed passages correct; P(Ω_k) ≥ 0.0534 chain and downstream constants
-  checked; checkers reproduce). Paper audit 2 re-review: running.
+  checked; checkers reproduce). Paper audit 2 re-review: **PASS** (2026-12-06 08:17 PT).
+- Status: **FINAL** (passed two independent paper audits).

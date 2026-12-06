@@ -166,3 +166,4 @@
 - 2026-12-06 08:04 PT — nazarov-q9 paper: revisions from both audits applied (Theorem C now states C(K) ≍ log K and log log Λ; 19 pp.); both auditors re-reviewing.
 - 2026-12-06 08:11 PT — mps paper: audit 1 PASS WITH MINOR REVISIONS (false Remark 2.1, rounding direction in tables, references); both lists sent to the writer.
 - 2026-12-06 08:12 PT — smooth-backward-uniqueness paper: revisions applied (16 pp.; Theorem L credited to Lyubič / Agmon–Nirenberg / companion paper); both auditors re-reviewing.
+- 2026-12-06 08:17 PT — SIXTEENTH FINAL PAPER: paper/nazarov-q9 (19 pp.) — the negative answer to Nazarov's problem 9 (fancy maximal function), C(K) ≍ log K, ϑ^{±k}, ℝ^d — passed two independent paper audits (both re-reviews PASS). N237 updated (paper final).

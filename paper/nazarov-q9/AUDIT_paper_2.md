@@ -366,3 +366,160 @@ phases, so the mean ν/m is 0.32–0.34. On Ω_k the phase gain averages 0.44–
 | `ia_constants.py` | interval arithmetic |
 | `code_copy/` | the paper's scripts, rerun |
 | `compile/` | the independent build |
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+The revision applies R1 and all of O1–O5 correctly. It also applies the two items of audit 1 as REVISIONS.md describes
+them; I did not read `AUDIT_paper_1.md`. No new error was found. The rounder Step 2 chain of Theorem 8.1 holds in
+interval arithmetic, and every downstream constant still follows from it, because Steps 3–4 and Corollary 8.2 use only
+P(Ω_k) ≥ ρ = 0.05. The exact probabilities and standard errors added to §9 are right. All checkers in `code/` were
+rerun, and their outputs are byte-identical to the recorded ones. A copy compiles cleanly to 19 pages. No further
+revision is needed.
+
+Versions compared: the audited `main.tex` (md5 `21ca60d2…`, 740 lines) and the revised one (md5
+`5340fcebc5a77008be3348b6044c13bc`, 749 lines; `main.pdf` md5 `93e2e278314b8f10c37bba979933fc46`), as listed in
+REVISIONS.md. The diff has 18 hunks, and I read each one in the source and in the extracted PDF text. Line numbers below
+refer to the revised file.
+
+### R.1 The requested items
+
+| item | where | status |
+|---|---|---|
+| R1 | lines 93–107, 132, 135, 392, 434, 534, 647–649, 685 | applied |
+| O1 | line 106; one check added to `verify_constants_extra.py` | applied |
+| O2 | lines 611, 621, 623, 660; checks in `verify_constants_F1.py` | applied |
+| O3 | line 664; new `code/block_exact.py` | applied |
+| O4 (same as audit 1, item 2) | line 128 | applied |
+| O5 | usage line of `code/cascade_mc.py` | applied |
+| audit 1, item 1 | line 652; `terminal_toy.py` prints six decimals | applied |
+
+- **R1.** Theorem C now has three parts:
+  - (i) C(K) ≥ 1.9·10⁻⁸ ln K − 10⁻⁵ for K ≥ 2, of order log K by Theorem B(i);
+  - (ii) for Λ ≥ 2, the best constant in Theorem B(ii) is at least 1.56·10⁻⁸ log₂log₂Λ − 5.5·10⁻⁷, of order
+    log log Λ;
+  - (iii) the old Theorem C, word for word.
+
+  Theorem B(ii) (line 89) concerns the best constant in (1.1) over configurations with λ_k ∈ [λ_*, Λλ_*]. That is the
+  C^span(Λ) of Corollary 8.2, so part (ii) is exactly Corollary 8.2. The final sentence of Theorem C says that the
+  bounds of (i) and (iii) are realized with λ_t = 2^{−t}, 0 ≤ t ≤ K−1. For (i) this follows from the new proof
+  (lines 647–649): the configuration has T + 1 ≤ 2^{6m+29} ≤ K, and for log₂K < 245 the bound is negative. For (iii) it
+  holds as before (Corollaries 5.1 and 6.4).
+
+  The old prose paragraph (old lines 111–112) is replaced by two sentences after Theorem C (line 106), which agree with
+  Theorem 8.1. The cross-references now cite the right parts: the Organization paragraph (line 135), the title of
+  Section 5 (line 392), the proof headings (lines 434 and 534), §1.4 (line 132) and Question 10.1 (line 685).
+  Theorem 8.1 still states the bound as its last assertion (line 590), and the new proof of C(i) cites it; this is
+  consistent.
+- **O1.** The added sentence (line 106) is correct. The first bound of (iii) is positive only for
+  ln ln K > 10⁻⁴/(6.1·10⁻⁶) = 16.3934…. There the second bound is at least 0.11297, and the difference of the two
+  bounds increases with ln ln K (slope 3/344 − 6.1·10⁻⁶ > 0).
+- **O2 and O3.** Checked in R.2 and R.3 below.
+- **O4.** W_k = (3k+1)2^{3k+1} (line 128) equals r_k2^{r_k} with r_k = 3k+1, as defined at line 462.
+- **O5.** The usage line now reads w_i = c·sqrt((N−i+1)/2), as in the code (its line 13) and at line 666. The other
+  docstring edits in `cascade_mc.py` and `block_mc.py` are also correct: the equation they cite, (2.1), is the
+  definition of 𝒮.
+- **Audit 1, item 1.** Remark 8.3 (line 652) now gives the totals 1.01, 1.33, 1.66 and 1.99. The rerun gives 1.014507,
+  1.331977, 1.655045 and 1.988501, so each printed total is one correct rounding.
+
+### R.2 The other changed passages
+
+- **Step 2 of Theorem 8.1 (lines 611–621).** The new chain is valid.
+  - Var Ξ_k ∈ [0.99, 0.99 + 1/15]·n_k², since phase k′ > k contributes n_{k′}² = 16^{−(k′−k)} n_k². Similarly,
+    d_k ∈ [0.99, 0.99 + 1/3]·n_k.
+  - After standardization, the window has length at least 1/√(0.99 + 1/15) = 0.97282 > 0.97, and all its points have
+    modulus at most (0.99 + 1/3 + 0.5)/√0.99 = 1.83252 ≤ 1.8326.
+  - Since φ decreases in |t|, the Gaussian mass is at least 0.97·φ(1.8326) = 0.072179 ≥ 0.0721.
+  - With s_k ≥ 2000, the Berry–Esseen error is at most 2·0.7975/1989.9 = 0.00080155 < 0.000802. Hence
+    P(ℰ_k) ≥ 0.071298 ≥ 0.0712.
+  - ℰ_k and ℰ′_k depend on disjoint sets of digits, so P(Ω_k) ≥ 0.75·0.0712 = 0.0534 exactly.
+
+  The two small margins noted in O2 (6.5·10⁻⁷ and 4.3·10⁻⁷) are now 2.8·10⁻³ and 7.9·10⁻⁵.
+- **Downstream.** Step 3 (line 623) needs 0.0534 ≥ ρ = 0.05, with slack 0.0034. From there on only ρ and γ enter:
+  - P(ν ≥ ρm/2) ≥ 1/40, 𝒮 ≥ 7.5·10⁻⁶ m and M ≥ 3.75·10⁻⁶ m (Step 3);
+  - C(T+1) ≥ 9.375·10⁻⁸ m, and C(K) ≥ 1.93·10⁻⁸ ln K for log₂K ≥ 245 (Step 4, lines 625–627);
+  - the lower bound 1.5625·10⁻⁸ log₂log₂Λ − 5.46875·10⁻⁷ of Corollary 8.2 (lines 640–642).
+
+  These passages are unchanged, and I rechecked all their constants (R.3). None of the superseded numbers (0.0536,
+  0.07158, 0.972816, 0.0723879, "1.02", "W_k ≈ 8^k", "first part") remains in the source.
+- **The new proof of Theorem C(i) and (ii) (lines 647–649)** is correct. For log₂K < 245,
+  1.9·10⁻⁸ ln K − 10⁻⁵ < 3.3·10⁻⁶ − 10⁻⁵ < 0. Otherwise, Step 4 uses the configuration with m phases, where m is the
+  largest integer with 2^{6m+29} ≤ K, so T ≤ K − 1.
+- **§9, line 660.** `verify_constants_F1.py` prints the exact P(ℰ_k) as 0.24431 (m = 1), and 0.19045 and 0.24418
+  (m = 2). So "between 0.19 and 0.25" is right, and the bound cited is now 0.0712, as in the proof.
+- **§9, line 664.**
+  - Standard errors: √(f(1−f)/120) for f = 2/120, 7/120 and 9/120 gives 0.01169, 0.02140 and 0.02404, which round to
+    0.012, 0.021 and 0.024.
+  - Exact probabilities, recomputed in rational arithmetic: C(1024,528)/2¹⁰²⁴ = 0.01513, C(256,136)/2²⁵⁶ = 0.03027
+    and C(64,36)/2⁶⁴ = 0.06065. In each phase exactly one value of the number of 1-digits lands in the window. These
+    round to 0.015, 0.030 and 0.061.
+  - The event: `block_exact.py` evaluates the success test of `block_mc.py`, |y| ≤ ε n_{k+1}, or
+    |y| ≤ ε⌊√L⌋ = ε√L = 1.6 after the last phase. That is the event described in the text. The central diagonal starts
+    at relative position 0 because the weights 2s_k and L are even, and the probabilities are the same for a start at
+    ±1/2.
+  - Consistency: the recorded frequencies agree with the exact values. The binomial probabilities of at least 2, 7
+    and 9 successes out of 120 are 0.54, 0.073 and 0.30.
+
+  The conclusion that γ = 3·10⁻⁴ and q₀ = 1/450 ≈ 0.0022 are very pessimistic still holds.
+- **Code.** `verify_constants.py` is byte-identical to the audited version. The other changes are those listed in
+  REVISIONS.md:
+  - the O1 check;
+  - the new Step 2 checks, with the import of `Fraction` they need;
+  - the six-decimal total in `terminal_toy.py`;
+  - the docstrings and `README.txt`;
+  - the new `block_exact.py`.
+
+### R.3 Interval arithmetic
+
+mpmath `iv` at 60 digits; exact decimal identities in `fractions.Fraction`. Script
+`/tmp/audit2/rerev/ia_revision.py`: 34 checks, 0 failures.
+
+| claim (line) | computed | stated | result |
+|---|---|---|---|
+| 1/√(0.99 + 1/15) (621) | 0.9728166… | > 0.97 | OK |
+| (0.99 + 1/3 + 0.5)/√0.99 (621) | 1.8325189… | ≤ 1.8326 | OK |
+| 0.97·φ(1.8326) (621) | 0.0721787… | ≥ 0.0721 | OK |
+| 2000·√0.99 (621) | 1989.9748… | ≥ 1989.9 | OK |
+| 2·0.7975/1989.9 (621) | 0.00080154… | < 0.000802 | OK |
+| 0.0721 − 0.000802 (621) | 0.071298 (exact) | ≥ 0.0712 | OK |
+| 0.75·0.0712 (621, 623) | 0.0534 (exact) | = 0.0534 ≥ ρ = 0.05 | OK |
+| η/33.06 (606) | 3.02480…·10⁻⁴ | > 3.02·10⁻⁴ > γ | OK |
+| ρ/2, γρ/2, half of it, divided by 40 (623–625) | 1/40, 7.5·10⁻⁶, 3.75·10⁻⁶, 9.375·10⁻⁸ (exact) | as stated | OK |
+| 1.9·10⁻⁸·245·ln 2 (625) | 3.2266…·10⁻⁶ | < 3.3·10⁻⁶ < 10⁻⁵ | OK |
+| (x − 35)/6 ≥ x/7 for x ≥ 245 (625) | equality at x = 245 (exact) | as used | OK |
+| 9.375·10⁻⁸/7 (627) | 1.33928…·10⁻⁸ | ≥ 1.339·10⁻⁸ | OK |
+| 1.339·10⁻⁸/ln 2 (627) | 1.93176…·10⁻⁸ | ≥ 1.93·10⁻⁸ ≥ 1.9·10⁻⁸ | OK |
+| 1.56·10⁻⁸·35 (640) | 5.46·10⁻⁷ (exact) | < 5.5·10⁻⁷ | OK |
+| 9.375·10⁻⁸/6 and its product with 35 (642) | 1.5625·10⁻⁸, 5.46875·10⁻⁷ (exact) | ≥ 1.56·10⁻⁸, ≤ 5.5·10⁻⁷ | OK |
+| O1: 10⁻⁴/(6.1·10⁻⁶), and the second bound there (106) | 16.39344…, 0.112966… | > 0.11 | OK |
+| §9 exact probabilities (664) | 0.01513, 0.03027, 0.06065 | 0.015, 0.030, 0.061 | OK |
+| §9 standard errors (664) | 0.01169, 0.02140, 0.02404 | 0.012, 0.021, 0.024 | OK |
+| Remark 8.3 totals (652) | 1.014507, 1.331977, 1.655045, 1.988501 | 1.01, 1.33, 1.66, 1.99 | OK |
+
+### R.4 Checkers and experiments, rerun
+
+A copy of `code/` in `/tmp/audit2/rerev/code` was run on at most 2 cores.
+
+| script | result | compared with the recorded output |
+|---|---|---|
+| `verify_constants.py` | 371 checks, ALL OK | byte-identical |
+| `verify_constants_extra.py` | 37 checks, ALL OK | byte-identical |
+| `verify_constants_F1.py` | 23 checks, ALL OK | byte-identical |
+| `block_exact.py` | 0.01513, 0.03027, 0.06065 | byte-identical |
+| `terminal_toy.py 4 m 256 400 1`, m = 3, 4, 5, 6 | totals 1.014507, 1.331977, 1.655045, 1.988501 | byte-identical |
+
+### R.5 Compilation and writing rules
+
+- **Compilation.** Three pdflatex passes on a copy in `/tmp/audit2/rerev/compile` give no warnings, no undefined
+  references or citations, and no overfull or underfull boxes. The PDF has 19 letter-size pages and no "??". Its
+  extracted text is identical to that of the repository `main.pdf` (md5 `93e2e278…`, as in REVISIONS.md).
+- **Author.** The sole author is still Paata Ivanisvili: line 40 and the PDF Author field.
+- **Disclosure.** The permitted disclosure sentence is still the only mention of the agents. It is at line 698
+  (Acknowledgments), the last line of the text before the references.
+- **Company names.** The search finds none in `main.tex`, `code/` or REVISIONS.md. In the PDF text, the only other hit
+  is the same extraction false positive as before, on page 13 (Theorem 6.3).
+
+New scratch files are in `/tmp/audit2/rerev/`: `main_old.tex`, `main_new.tex`, `main.diff`, `ia_revision.py` with its
+output, the rerun outputs, `code/` and `compile/`. As in the first round, I did not read `AUDIT_paper_1.md` or
+STATUS.md, edited no other file, and used no git write command.

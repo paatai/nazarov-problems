@@ -33,7 +33,7 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~9
 (anchor \texttt{\#pr9}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q9.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); negative answer: no absolute constant, even for $\lambda_k=2^{-k}$; the best constant for $K$ functions grows like $\log K$; paper in preparation. See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); negative answer: no absolute constant, even for $\lambda_k=2^{-k}$; the best constant for $K$ functions grows like $\log K$; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -110,7 +110,7 @@ If $\lambda_k\in[\lambda_*,\Lambda\lambda_*]$ for all $k$, with $\Lambda\ge1$, t
 \end{quote}
 Mechanism: for $f_t=\mathbf 1_{E_t}$ and $\lambda_t=2^{-t}$ one has $M(x)\ge\frac12\sup_{a\in\Z}\sum_{j\ge0}|E_{j-a}\cap D_j(x)|/|D_j(x)|$ on $[0,1)$, where $D_j(x)$ is the dyadic interval of length $2^{-j}$ containing $x$. The sets $E_t=\{\tau=t\}$ are the level sets of a weighted sum $\tau(x)=\sum_iw_ib_i(x)$ of the binary digits of $x$, with weights decreasing over $m$ phases; in each phase, with conditional probability at least $1/450$, one fixed diagonal $a$ follows the conditional law of $\tau$ and gains at least $3\cdot10^{-4}$, and long runs of such phases occur with probability tending to $1$ as $m\to\infty$. The constants are tiny and the configurations in (1) use astronomically many functions, which is consistent with the numerical ratios below $1.52$ reported in Section~\ref{sec:prev}.
 
-Audit record: \texttt{targets/nazarov-q9/AUDIT.md}. Paper in preparation: \texttt{paper/nazarov-q9/}.
+Audit record: \texttt{targets/nazarov-q9/AUDIT.md}. Paper: P.~Ivanisvili, \emph{The fancy maximal function is not of weak type $(1,1)$: an answer to a question of F.~Nazarov} (\texttt{paper/nazarov-q9/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
