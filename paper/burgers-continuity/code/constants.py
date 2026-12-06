@@ -59,3 +59,31 @@ for thv, Mv in [(0.5, 1.0), (0.5, 4.0), (0.3, 10.0)]:
         a2 = float(A2.subs({th: thv, M: Mv, r: rv}))
         ld = float(lead.subs({M: Mv, r: rv}))
         print(f"   theta={thv}, M={Mv:<4}, r={rv}: (1+1/M)^(1+2r)={ld:.4f}, A1={a1:.4f}, A2={a2:.4f}")
+
+# Section 9.1: minimise K(theta, M) = (1+1/M)^(1+2r) + (A1 + A2)/2 over 0 < theta < 1, M >= theta
+from scipy.optimize import minimize
+Kf = sp.lambdify((th, M, r), K_general, "math")
+
+
+def K_opt(rv):
+    best = None
+    for th0 in (0.2, 0.35, 0.5, 0.65):
+        for M0 in (0.5, 1.0, 2.0):
+            # theta = 1/(1+e^-a), M = theta + e^b
+            f = lambda p: Kf(1 / (1 + mp.e ** -p[0]), 1 / (1 + mp.e ** -p[0]) + mp.e ** p[1], rv)
+            p0 = [float(mp.log(th0 / (1 - th0))), float(mp.log(max(M0 - th0, 1e-3)))]
+            res = minimize(lambda p: float(f(p)), p0, method="Nelder-Mead",
+                           options={"xatol": 1e-10, "fatol": 1e-12, "maxiter": 20000})
+            if best is None or res.fun < best.fun:
+                best = res
+    a, b = best.x
+    thv = 1 / (1 + float(mp.e) ** -a)
+    return best.fun, thv, thv + float(mp.e) ** b
+
+
+print("\nOptimising theta and M in Theorem 7.1 (with E_1, E_2 <= C(u_0)/2):")
+print("   r       K_r        min K(theta,M)   at theta, M         relative decrease")
+for rv in [0.1, 0.2, 0.3, 0.4, 0.45, 0.49, 0.499]:
+    Kr = float(K_claim.subs(r, rv))
+    Km, thv, Mv = K_opt(rv)
+    print(f"   {rv:<6} {Kr:10.4f}   {Km:10.4f}       {thv:.3f}, {Mv:.3f}        {1 - Km / Kr:.3f}")

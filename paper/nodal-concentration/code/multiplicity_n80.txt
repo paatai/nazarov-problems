@@ -1,0 +1,31 @@
+# multiplicity.py  n=80  samples=8  seed=3  grid=960x1920  net=80425
+# per sample: N/n^2, tree defect, max K0, min s_A, max log(S36/s_A)
+0.0647  0  3  0.5285  2.026
+0.0556  0  3  0.4066  2.232
+0.0600  0  3  0.4700  2.210
+0.0572  0  3  0.3343  2.232
+0.0556  0  3  0.5341  2.005
+0.0556  0  3  0.3819  2.285
+0.0653  0  3  0.5229  1.951
+0.0587  0  3  0.3413  2.287
+mean N/n^2                  0.0591  (sd 0.0040)
+tree defects                [0, 0, 0, 0, 0, 0, 0, 0]
+disks D(z,2/n) examined     643400
+mean K0                     1.2277
+P(K0 >= 1)                 9.995e-01  (643104 disks)
+P(K0 >= 2)                 2.247e-01  (144584 disks)
+P(K0 >= 3)                 3.429e-03  (2206 disks)
+P(K0 >= 4)                 0.000e+00  (0 disks)
+theta=1e-03: T/n^2 in [0.0033, 0.0033] (greedy mean, top-k mean); greedy max 0.0033; theta*log(e/theta) = 0.0079
+theta=3e-03: T/n^2 in [0.0093, 0.0094] (greedy mean, top-k mean); greedy max 0.0094; theta*log(e/theta) = 0.0204
+theta=1e-02: T/n^2 in [0.0245, 0.0300] (greedy mean, top-k mean); greedy max 0.0269; theta*log(e/theta) = 0.0561
+theta=3e-02: T/n^2 in [0.0516, 0.0591] (greedy mean, top-k mean); greedy max 0.0547; theta*log(e/theta) = 0.1352
+theta=1e-01: T/n^2 in [0.0591, 0.0591] (greedy mean, top-k mean); greedy max 0.0653; theta*log(e/theta) = 0.3303
+P(s_A <= 0.2)              0.000e+00  (0 disks)
+P(s_A <= 0.3)              0.000e+00  (0 disks)
+P(s_A <= 0.4)              1.554e-05  (10 disks)
+P(s_A <= 0.5)              1.337e-04  (86 disks)
+P(s_A <= 0.6)              4.989e-04  (321 disks)
+s_A quantiles 1e-4,1e-2,0.5 0.4916 0.9062 1.9907
+log(S36/s_A): median 0.596, 0.9999-quantile 1.949, max 2.287
+log(S36/s_A) on disks with K0 >= 3: min 0.101, median 0.798, max 1.996

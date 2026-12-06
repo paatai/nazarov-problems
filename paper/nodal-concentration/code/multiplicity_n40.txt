@@ -1,0 +1,43 @@
+# multiplicity.py  n=40  samples=20  seed=2  grid=480x960  net=20106
+# per sample: N/n^2, tree defect, max K0, min s_A, max log(S36/s_A)
+0.0625  0  3  0.4404  2.110
+0.0575  0  3  0.5189  1.867
+0.0600  0  3  0.6140  1.880
+0.0750  0  3  0.6053  1.905
+0.0575  0  3  0.5361  1.855
+0.0600  0  3  0.4969  2.080
+0.0788  0  3  0.5354  1.757
+0.0625  0  3  0.4307  2.082
+0.0475  0  3  0.5178  2.179
+0.0750  0  3  0.6008  1.828
+0.0663  0  3  0.5806  1.963
+0.0525  0  3  0.6491  1.861
+0.0750  0  3  0.6128  1.775
+0.0625  0  3  0.5486  1.752
+0.0675  0  3  0.5719  1.758
+0.0675  0  3  0.6899  1.733
+0.0788  0  3  0.7019  1.843
+0.0650  0  3  0.6259  1.791
+0.0525  0  3  0.2500  2.643
+0.0700  0  3  0.6489  1.859
+mean N/n^2                  0.0647  (sd 0.0089)
+tree defects                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+disks D(z,2/n) examined     402120
+mean K0                     1.2447
+P(K0 >= 1)                 9.997e-01  (401994 disks)
+P(K0 >= 2)                 2.410e-01  (96892 disks)
+P(K0 >= 3)                 4.026e-03  (1619 disks)
+P(K0 >= 4)                 0.000e+00  (0 disks)
+theta=1e-03: T/n^2 in [0.0037, 0.0037] (greedy mean, top-k mean); greedy max 0.0037; theta*log(e/theta) = 0.0079
+theta=3e-03: T/n^2 in [0.0094, 0.0094] (greedy mean, top-k mean); greedy max 0.0094; theta*log(e/theta) = 0.0204
+theta=1e-02: T/n^2 in [0.0263, 0.0300] (greedy mean, top-k mean); greedy max 0.0300; theta*log(e/theta) = 0.0561
+theta=3e-02: T/n^2 in [0.0549, 0.0647] (greedy mean, top-k mean); greedy max 0.0638; theta*log(e/theta) = 0.1352
+theta=1e-01: T/n^2 in [0.0647, 0.0647] (greedy mean, top-k mean); greedy max 0.0788; theta*log(e/theta) = 0.3303
+P(s_A <= 0.2)              0.000e+00  (0 disks)
+P(s_A <= 0.3)              2.238e-05  (9 disks)
+P(s_A <= 0.4)              6.466e-05  (26 disks)
+P(s_A <= 0.5)              1.144e-04  (46 disks)
+P(s_A <= 0.6)              3.606e-04  (145 disks)
+s_A quantiles 1e-4,1e-2,0.5 0.4838 0.9258 2.0399
+log(S36/s_A): median 0.583, 0.9999-quantile 2.013, max 2.643
+log(S36/s_A) on disks with K0 >= 3: min 0.079, median 0.767, max 1.867

@@ -25,13 +25,16 @@ def run(m, M, d, L, J=1 << 22, B=64):
 if __name__ == "__main__":
     lines = ["%5s %4s %8s %3s %10s %11s %11s %13s %10s %8s" % ("m", "M", "d", "L", "mu/(2+mu)", "dobs(J,64)",
                                                               "dobs(2J,64)", "dobs(2J,4096)", "exc(2J,64)", "bound")]
+    change_J = 0.0
     for m, M, d, L in [(200, 10, 1e-4, 5), (200, 20, 1e-4, 5), (400, 40, 1e-4, 5), (200, 20, 1e-3, 5), (200, 20, 1e-2, 5)]:
         res, d_b = run(m, M, d, L)
         mu = M / m
-        lines.append("%5d %4d %8.0e %3d %10.4f %11.4f %11.4f %13.4f %10.4f %8.4f"
+        change_J = max(change_J, abs(res[0][0] - res[1][0]))
+        lines.append("%5d %4d %8.0e %3d %10.4f %11.6f %11.6f %13.6f %10.6f %8.4f"
                      % (m, M, d, L, mu / (2 + mu), res[0][0], res[1][0], res[2][0], res[1][1], d_b))
         print(lines[-1])
     lines.append("J = 2^22, B = 64; theta_j as in Proposition 3.4, whose hypothesis (L - 1) M < m - 1/2 holds in every row")
+    lines.append("largest change of dobs(., 64) from J to 2J points: %.1e" % change_J)
     text = "\n".join(lines)
     with open("aligned.txt", "w") as fh:
         fh.write(text + "\n")
