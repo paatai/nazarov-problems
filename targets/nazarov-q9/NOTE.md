@@ -72,8 +72,9 @@ These come from the openness block and the catalogue ("mine" there). No literatu
   - vector-valued Calderón–Zygmund arguments from L^q(ℓ¹) → L^q;
   - restricted weak type for families of disjoint indicators;
   - the "local exponential integrability" (Lemma L) route of constructor_A §5.
-- Small-K numerics are uninformative. The obstruction is a log log K effect, driven by the longest run of "successful phases"
-  (constructor_A §3). The constants in the proof are tiny (γ ≈ 1.5·10⁻⁴ per phase, success probability ≥ 1/420).
+- Small-K numerics are uninformative. The proved obstruction is a log log K effect, driven by the longest run of
+  "successful phases" (constructor_A §3). The constants in the proof are tiny (gain γ = 3·10⁻⁴ per phase, success
+  probability ≥ 1/450).
   - Exact dyadic LP optima reach only 1.69, 1.75 and 1.80 at depths 6, 8 and 10 (C8).
   - The 1.52 of the openness check is consistent with this.
 - Superseded routes, explored before the counterexample: the Calderón–Zygmund reduction to bounded data, the LP duality,
@@ -91,10 +92,13 @@ reconstruction pending** (ROLES.md).
   unions of dyadic intervals such that, with f_t = 1_{E_t} and λ_t = 2^{−t}, |{x ∈ [0,1) : M(x) > A}| ≥ 1/2.
   - Construction: labels τ(x) = Σ_i w_i b_i(x), a weighted sum of the binary digits of x, and E_t = {τ = t}.
   - Weights: m phases with n_k = s_k² digits of weight 2s_k, where s_k = 1000·2^{2m−k}; then L = (18 s_1)² digits of weight 1.
-  - Mechanism: in each phase, with conditional probability ≥ 1/420, the conditional law of τ moves with one fixed
-    diagonal. That diagonal then gains ≥ 1.5·10⁻⁴. Long runs of such phases occur with probability → 1 as m → ∞.
-  - Tools: Berry–Esseen (C₀ ≤ 0.56), an elementary binomial local bound, and Kolmogorov's maximal inequality.
-- **C4** [proved — §4.1] C(K) ≥ c ln ln K − C′, with c ≥ 3·10⁻⁶.
+  - Mechanism: in each phase, with conditional probability ≥ 1/450, the conditional law of τ moves with one fixed
+    diagonal. That diagonal then gains ≥ 3·10⁻⁴. Long runs of such phases occur with probability → 1 as m → ∞.
+  - Tools: Berry–Esseen with C₀ ≤ 0.7975 (van Beek 1972; any C₀ ≤ 1 suffices for the local bound), an elementary
+    binomial local bound, and Kolmogorov's maximal inequality.
+  - Every numerical inequality in constructor_A §3–4 is machine-checked by `code_A/verify_constants.py` (371 checks,
+    output in `code_A/verify_constants_out.txt`). This checks the arithmetic only, not the logic.
+- **C4** [proved — §4.1] C(K) ≥ c ln ln K − C′, with c = 6·10⁻⁶. The bound is non-vacuous only for astronomically large K.
 - **C5** [proved — §4.2] C3 also holds:
   - for λ_t = 2^{−Lt}, any L ≥ 1, via base-2^L digits;
   - inside any family of λ's containing infinitely many powers of 2 (for example λ_k = k).
@@ -102,8 +106,9 @@ reconstruction pending** (ROLES.md).
   which already fails.)
 - **C7** [proved — §5] Dichotomy for the local dyadic quantity.
   - Define W(s) = sup |{𝒮_Q > s}|/|Q| over labelled partitions of dyadic Q.
-  - Then W(s+1+t) ≤ W(s)W(t) for s ≥ 1. Hence either W ≡ 1 on [1,∞), or sup ⨍_Q 𝒮_Q < ∞.
+  - Then W(s+1+t) ≤ W(s)W(t) for all s, t ≥ 0. Hence either W ≡ 1, or sup ⨍_Q 𝒮_Q < ∞.
   - The proof of C3 shows W ≡ 1.
+  - With at most K labels: |{𝒮 > s}| ≤ 2·2^{−s/(3 + (8/3) ln 4K)} (constructor_A §7).
 - **C8** [numerical — §6]
   - Exact dyadic LP and alternating search (`code_A/dyadic_lp.py`, `search2.py`, `search3.py`): best weak ratios 1.691 (D=6),
     1.748 (D=8), 1.800 (D=10).

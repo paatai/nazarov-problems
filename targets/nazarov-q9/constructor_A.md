@@ -357,7 +357,11 @@ counterexample follows from unboundedness of ⨍ 𝒮 alone. This is what the Mo
 All scripts are in `code_A/`. These results are evidence only and are not used in any proof.
 
 **Exact dyadic linear programs** (`dyadic_lp.py`, `search2.py`, `search3.py`; HiGHS).
-- Model: for fixed labels at depth D, a linear program in the input weights; alternating search over the labels.
+- Model: the dyadic fancy maximal function at depth D, max_n Σ_{a=0}^{D} 2^{n+a} μ_a(D_{n+a}(x)), for nonnegative masses
+  μ_a that are constant on the leaves.
+  - For a fixed "time" function n = τ(x), a linear program minimises Σ_a μ_a([0,1)) subject to coverage ≥ 1 at every
+    leaf.
+  - This alternates with τ := argmax, from many initialisations; the true weak ratio of each LP optimum is recorded.
 - Best weak-type ratios found for the dyadic model: 1.691 (D=6), 1.748 (D=8), 1.800 (D=10, three seeds: 1.7997, 1.8003,
   1.7973).
 - These depths are far too small to see the log log growth. Compare the openness check's continuous point-mass maximum of

@@ -1,0 +1,948 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem},pdfauthor={Paata Ivanisvili}}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lo}{\operatorname{lo}}
+\newcommand{\hi}{\operatorname{hi}}
+\newcommand{\dn}{\operatorname{dn}}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\Wlow}{W^{\mathrm{low}}}
+\newcommand{\Wup}{W^{\mathrm{up}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{On the Gaussian constant of a Bellman function\\ associated with the Chang--Wilson--Wolff theorem}
+\author{Paata Ivanisvili}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\BB(x)$ be the largest possible measure of the set $\{f\ge x\}$ over functions $f$ on $[0,1]$ with mean zero
+whose dyadic square function is bounded by $1$. Nazarov, Vasyunin and Volberg proved that $\BB=c\Phi$ on
+$[\sqrt3,\infty)$, where $\Phi(x)=\int_x^\infty e^{-y^2/2}\,dy$ and $c$ is a constant ``whose exact value remains
+unknown'', found $\BB$ on $[0,1]$, and wrote that they had no clear idea of $\BB$ between $1$ and $\sqrt3$. Their
+results and the Chang--Wilson--Wolff inequality give $1.2572\le c\le 2.1382$. We prove $c\ge 1.286112477243$ by a
+computer-assisted argument in interval arithmetic that uses only those parts of their work that are proved without a
+computer, and we construct an explicit function $W$ on $[1,\infty)$, piecewise linear in the variable $\Phi(x)$, with
+$W\le\BB$. We also show, without a computer, that $\BB$ coincides with a function $\alpha\Phi+\beta$ on no subinterval
+of $(0,\sqrt3)$; hence $\BB/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$ and $\sqrt3$ is the smallest threshold
+beyond which $\BB=c\Phi$. \emph{Conditionally} on their computer-assisted identity $\BB=1-\mathcal A^{-1}$ on $[0,1]$,
+we prove $c\le 1.286114748407$, together with $W(x)\le\BB(x)\le W((1-2^{-21})x)$ for all $x$ (with $W=\BB$ on
+$(-\infty,1]$), so that $\BB$ is determined on the whole line to within $3.72\cdot10^{-7}$. The exact value of $c$
+remains open. Numerically $c\approx 1.2861124774$, and the computed lower solution suggests that on $(1,\sqrt3)$ the
+function $\BB$ is assembled from intervals with long-jump extremal splittings, joined by cascades of
+suspension-bridge type.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+
+Let $I=[0,1]$ with Lebesgue measure $\mu$, let $\D$ be the family of dyadic subintervals of $I$, and for $J\in\D$ let
+$h_J$ be the Haar function that equals $-1$ on the left half $J_-$ of $J$, $+1$ on its right half $J_+$, and $0$
+outside $J$. Every $f\in L^1(I)$ with $\int_I f=0$ has the Haar expansion $f=\sum_{J\in\D}a_Jh_J$,
+$a_J=\mu(J)^{-1}\int_I fh_J$, and its dyadic square function is $Sf=(\sum_{J\in\D}a_J^2\chi_J)^{1/2}$. Following
+Nazarov, Vasyunin and Volberg~\cite{NVV} we consider
+\begin{equation}\label{eq:B}
+\BB(x)=\sup\Big\{\mu\{f\ge x\}:\ \int_I f=0,\ \|Sf\|_{L^\infty}\le 1\Big\},\qquad x\in\R .
+\end{equation}
+The Chang--Wilson--Wolff theorem~\cite{CWW} says that a bounded square function forces Gaussian distribution tails; for
+the dyadic square function on $I$, \cite[Theorem~3.1]{CWW} gives $\BB(x)\le e^{-x^2/2}$ for $x\ge0$ (see
+also~\cite[(1.3)]{IT}). The aim of~\cite{NVV} is to find $\BB$ exactly. Let
+\[
+\Phi(x)=\int_x^\infty e^{-y^2/2}\,dy\qquad\big(\text{so } \Phi(0)=\sqrt{\pi/2},\ \Phi(-\infty)=\sqrt{2\pi}\big).
+\]
+Among other things,~\cite{NVV} proves that $\BB$ is continuous and non-increasing, equals $1$ on $(-\infty,0]$ and is
+strictly decreasing on $[0,\infty)$; that $\BB=1-\cA^{-1}$ on $[0,1]$, where $\cA\colon[0,\frac12]\to[0,1]$ is the
+``dyadic suspension bridge'' recalled in Section~\ref{sec:prelim}; and that $\BB=c\Phi$ on $[\sqrt3,\infty)$ for a
+constant $c>0$. The summary of results in Section~1 (``Level~1: Setup and main results'') of~\cite{NVV} ends with the
+following item and comment (page~4 of the arXiv version; their $\mathcal B$ is our $\BB$):
+\begin{quote}
+``There exists a positive constant $c$ (whose exact value remains unknown to us) such that $\mathcal B(x)=c\Phi(x)$ for
+all $x\ge\sqrt 3$ where $\Phi$ is the Gaussian `error function', i.\,e., $\Phi(x)=\int_x^\infty e^{-y^2/2}\,dy$.''
+
+``Shortly put, this means that we know $\mathcal B$ exactly for $x\le 1$, know it up to an absolute constant factor
+for $x\ge \sqrt 3$ and do not have any clear idea about what $\mathcal B$ may be between $1$ and $\sqrt 3$.''
+\end{quote}
+Thus there are two problems: the value of $c$, and the behaviour of $\BB$ on $(1,\sqrt3)$. Since
+$c=\BB(\sqrt3)/\Phi(\sqrt3)$, the first one is the second one at the single point $\sqrt3$. Sharp estimates for
+martingales with uniformly bounded square function with respect to general filtrations are obtained
+in~\cite{SVZZ}; the dyadic problem~\eqref{eq:B} is different.
+
+\subsection{Known bounds for $c$}\label{sec:known}
+The following bounds are immediate from~\cite{NVV} and~\cite{CWW}. Since $\BB(1)=\frac12$ and $\BB/\Phi$ is
+non-decreasing~\cite[\S\S2.4, 2.7]{NVV}, $c\ge \BB(1)/\Phi(1)=1/(2\Phi(1))=1.25726\ldots$. Since $\BB(x)\le
+1/(1+x^2)$ for $x\ge 0$~\cite[\S2.5]{NVV}, $c\le 1/(4\Phi(\sqrt3))=2.39563\ldots$, and \cite[Theorem~3.1]{CWW} improves
+this to $c\le e^{-3/2}/\Phi(\sqrt3)=2.13815\ldots$. We are not aware of other bounds in the literature.
+
+\subsection{Results}
+Let $\Psi=\Phi^{-1}\colon(0,\sqrt{2\pi})\to\R$. For a function $B$ on $\R$ we write $V_B=B\circ\Psi$, that is, $B$ in
+the variable $t=\Phi(x)$; by~\cite[\S2.4]{NVV}, $V_\BB$ is concave. Theorem~\ref{thmA} and Proposition~\ref{propB}
+use only those results of~\cite{NVV} that are proved there without computer assistance; they are listed in
+Section~\ref{sec:nvv}.
+
+\begin{mainthm}\label{thmA}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $c\ge 1.286112477243$.
+\item Let $N=3034$, and let $1=x_0<x_1<\dots<x_N=x_v:=1.7310625$ and
+$\frac12=\omega_0\ge\omega_1\ge\dots\ge\omega_N>0$ be the nodes and values of Section~\ref{sec:Wstar} (binary64
+numbers, determined by the data file \code{rf2f.npz}). Let $W_*\colon[1,\infty)\to\R$ be the function with
+$W_*(x_k)=\omega_k$ for all $k$, with $V_{W_*}$ affine on each interval $[\Phi(x_{k+1}),\Phi(x_k)]$, and with
+$W_*=c_W\Phi$ on $[x_v,\infty)$, where $c_W=\omega_N/\Phi(x_v)=1.28611247724332935\ldots$. Then $V_{W_*}$ is concave
+on $(0,\Phi(1)]$ and
+\[
+W_*(x)\le\BB(x)\qquad\text{for all }x\ge1 .
+\]
+\end{enumerate}
+The proof is computer-assisted (ball arithmetic and directed rounding); see Section~\ref{sec:lower}.
+\end{mainthm}
+Sample values of the lower bound $W_*$ are listed in Table~\ref{tab:lower}. Part~(i) follows from~(ii): since $\BB/\Phi$
+is non-decreasing, $c\ge\BB(x_v)/\Phi(x_v)\ge\omega_N/\Phi(x_v)=c_W$.
+
+\begin{mainprop}\label{propB}
+There are no nondegenerate interval $J\subset(0,\sqrt3)$ and no $\alpha,\beta\in\R$ such that $\BB=\alpha\Phi+\beta$
+on $J$. Consequently:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\BB/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$;
+\item $\BB(x)<c\Phi(x)$ for every $x<\sqrt3$;
+\item if $\BB=c'\Phi$ on $[x_0,\infty)$ for some $x_0\in\R$ and $c'>0$, then $x_0\ge\sqrt3$ and $c'=c$.
+\end{enumerate}
+\end{mainprop}
+Proposition~\ref{propB} is proved without a computer in Section~\ref{sec:propB}. Equivalently, $V_\BB$ is affine on no
+subinterval of $(\Phi(\sqrt3),\Phi(0))$. Since $\alpha\Phi+\beta$ is the general solution of the differential Bellman
+equation $xB'+B''=0$~\cite[\S2.4]{NVV}, Proposition~\ref{propB} also says that there is no subinterval of $(0,\sqrt3)$ on
+which $\BB$ is of class $C^2$ and satisfies this equation.
+
+\subsection{A conditional upper bound}\label{sec:introC}
+The identity $\BB=1-\cA^{-1}$ on $[0,1]$ is proved in~\cite[\S2.7]{NVV}. The inequality $\BB\ge1-\cA^{-1}$ is proved
+there by hand. The reverse inequality is reduced, through~\cite[\S\S3.2, 3.3]{NVV} and the hand computation
+of~\cite[\S5]{NVV}, to four elementary inequalities for the nonlinear mean $M$ of Section~\ref{sec:prelim}, whose
+proofs in~\cite[\S\S4.3--4.6]{NVV} are computer-assisted: they are non-negativity tests for polynomials with rational
+coefficients, carried out by exact symbolic manipulation of rational functions and integer
+arithmetic~\cite[\S\S0.2, 4.2]{NVV}. Hand proofs of the inequalities of~\cite[\S\S4.3, 4.4, 4.6]{NVV} are given
+in~\cite{Iv}; we do not know a hand proof of the inequality of~\cite[\S4.5]{NVV}. The next theorem assumes the identity.
+
+\begin{mainthm}[conditional]\label{thmC}
+Assume that $\BB=1-\cA^{-1}$ on $[0,1]$. Let $W=\BB$ on $(-\infty,1]$ and $W=W_*$ on $[1,\infty)$, and let
+$\lambda=1-2^{-21}$. Then $U(x)=W(\lambda x)$ is a supersolution in the sense of~\cite[\S2.3]{NVV}. Consequently:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $W(x)\le\BB(x)\le W(\lambda x)$ for all $x\in\R$, and $0\le\BB(x)-W(x)<3.72\cdot10^{-7}$;
+\item $c\le 1.286114748407$.
+\end{enumerate}
+\end{mainthm}
+Under the hypothesis of Theorem~\ref{thmC}, $W$ is explicit on the whole line, and together with Theorem~\ref{thmA},
+\[
+1.286112477243\le c\le 1.286114748407,\qquad 0.1342143200\le\BB(\sqrt3)\le 0.1342145571 .
+\]
+The proof (Section~\ref{sec:upper}) uses the hypothesis only through the $2^{13}+1$ inequalities
+$\BB(\cA(j2^{-14}))\le1-j2^{-14}$, $0\le j\le2^{13}$. Section~\ref{sec:upper} is not used elsewhere in the paper.
+
+\subsection{Numerical picture and open problems}
+The exact value of $c$, and a description of $\BB$ on $(1,\sqrt3)$, remain open. In Section~\ref{sec:numerics} we
+report, as numerical evidence only, what the lower solution $W_*$ suggests. Its extremal splittings exhibit a few
+intervals on which the best splitting $(x_-,x_+)$ of $x$ jumps far (the largest: on $[1.4053,1.4077]$ one has $x_-=1$
+and $x_+\in[2.595,2.648]$), connected by cascades of kinks located, to the accuracy of the computation, at the points
+of nonlinear-mean recursions of suspension-bridge type between the ends of these intervals. Chains of such
+splittings give lower bounds for $c$ whose numerical values saturate at $1.28611247743893$, and we believe that
+$c\approx1.2861124774$. Questions are collected in Section~\ref{sec:questions}.
+
+\subsection{Methods}
+\emph{Lower bound.} Every application of the Bellman inequality~\eqref{eq:bellman} to known lower bounds for $\BB$
+produces a new lower bound. We work with finitely many nodes carrying lower values: one sweep applies at each node the
+Bellman inequality with a fixed finite set of splittings, uses the concavity of $V_\BB$ to bound $\BB$ from below at
+the landing points of the splittings and at the nodes (a concave-hull step), and uses the monotonicity of $\BB$. Because
+these interpolations rest on properties of the exact function $\BB$, every number produced is a proven lower bound once
+rounding is controlled; there is no discretization error to estimate. Rounding is controlled by ball arithmetic and
+directed rounding (Section~\ref{sec:rounding}).
+
+\emph{Upper bound.} By~\cite[\S2.3]{NVV}, every supersolution is an upper bound for $\BB$. We take the dilation
+$U(x)=W(\lambda x)$ of the lower solution. The dilation produces a margin of order $(1-\lambda)\tau^2$ for splittings
+with small parameter $\tau$; this is exactly what is needed to overcome the failure of the Bellman inequality for
+$\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$, the mechanism behind Proposition~\ref{propB}. Small $\tau$ is then
+handled by an explicit lemma, and the remaining compact region by an interval-arithmetic subdivision.
+
+\subsection{Computations}
+All computer-assisted steps are replayed by the script \code{replay.sh} in the ancillary directory \code{code/}, which
+also records the outputs (\code{out\_*.txt}) and run times (\code{timings.txt}); see Sections~\ref{sec:replayA}
+and~\ref{sec:replayC}. On an 8-core machine the certificate of Theorem~\ref{thmA} is replayed in about $13$ seconds
+and the verification of Theorem~\ref{thmC} takes about $9$ seconds.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Splittings, supersolutions, the dyadic suspension bridge}
+For $a,b\in\R$ the nonlinear mean is $M[a,b]=(a+b)/\sqrt{4+(a-b)^2}$~\cite[\S2.1.1]{NVV}. For $x\in\R$ and
+$\tau\in(-1,1)$ let $X(x,\tau)=(x+\tau)/\sqrt{1-\tau^2}$. Three numbers satisfy $x_\pm=X(x,\pm\tau)$ for some
+$\tau\in(-1,1)$ if and only if $x=M[x_-,x_+]$, and then $\tau=(x_+-x_-)/\sqrt{4+(x_+-x_-)^2}$~\cite[\S2.3]{NVV}; we
+call $(x_-,x,x_+)$ a \emph{triple} with splitting parameter $\tau$. A function $B$ satisfies the \emph{Bellman
+inequality} at $(x,\tau)$ if
+\begin{equation}\label{eq:bellman}
+B(x)\ge\tfrac12\big[B(X(x,-\tau))+B(X(x,\tau))\big].
+\end{equation}
+A \emph{supersolution}~\cite[\S2.3]{NVV} is a non-increasing, non-negative, continuous function $B$ on $\R$ with $B=1$
+on $(-\infty,0]$ that satisfies~\eqref{eq:bellman} for all $x\in\R$ and $\tau\in(-1,1)$.
+
+Let $D_n=\{k2^{-n}:0\le k\le 2^{n-1}\}$ for $n\ge1$. The dyadic suspension bridge~\cite[\S2.1.2]{NVV} is defined by
+$\cA(0)=0$, $\cA(\frac12)=1$ and $\cA(t)=M[\cA(t-2^{-n}),\cA(t+2^{-n})]$ for $t\in D_n\setminus D_{n-1}$, $n\ge2$; it
+extends to a continuous strictly increasing map of $[0,\frac12]$ onto $[0,1]$.
+
+We write $\gamma(x)=e^{-x^2/2}$, so that $\Phi'=-\gamma$. Note that $\Phi$ maps $\R$ decreasingly onto
+$(0,\sqrt{2\pi})$, so $B$ is non-increasing if and only if $V_B$ is non-decreasing.
+
+\subsection{Results of~\cite{NVV} that we use}\label{sec:nvv}
+The following facts are proved in~\cite{NVV}; (N1)--(N6) without computer assistance.
+\begin{enumerate}[label=(N\arabic*),leftmargin=3.2em]
+\item\label{N1} \cite[\S2.2]{NVV} $\BB$ is continuous and non-increasing on $\R$, and $\BB=1$ on $(-\infty,0]$; in
+\eqref{eq:B} one may restrict to finite linear combinations $f$ of Haar functions with $\|Sf\|_{L^\infty}<1$.
+\item\label{N2} \cite[\S2.3]{NVV} (a) $\BB$ satisfies~\eqref{eq:bellman} for all $x\in\R$, $\tau\in(-1,1)$;
+equivalently, $\BB(x)\ge\frac12[\BB(x_-)+\BB(x_+)]$ for every triple. (b) $\BB$ is the least supersolution: $\BB\le B$
+for every supersolution $B$. (c) If $B$ is non-increasing with $B=1$ on $(-\infty,0]$, then $B$
+satisfies~\eqref{eq:bellman} at all $(x,\tau)$ as soon as it satisfies $B(x)\ge\frac12[B(x_-)+B(x_+)]$ for all triples
+with $x_-,x,x_+\ge0$.
+\item\label{N3} \cite[\S2.4]{NVV} $V_\BB$ is concave on $(0,\sqrt{2\pi})$, and $\BB/\Phi$ is non-decreasing on $\R$.
+(The proof mollifies $\BB$ and uses~\ref{N1}; the limit in the last line of~\cite[\S2.4]{NVV} should read
+$\delta\to0$.)
+\item\label{N4} \cite[\S\S2.5, 3.1]{NVV} $\BB(x)\le1/(1+x^2)$ for $x\ge0$, and $\BB$ is strictly decreasing on
+$[0,\infty)$. In particular $V_\BB(t)\to0$ as $t\to0^+$; we set $V_\BB(0)=0$, so that $V_\BB$ is concave and
+continuous on $[0,\sqrt{2\pi})$.
+\item\label{N5} \cite[\S2.7, first paragraph]{NVV} $\BB(1)=\frac12$; the inequality $\BB(1)\ge\frac12$ comes from the
+test function $f=h_I$.
+\item\label{N6} \cite[\S2.6]{NVV} For $x\ge\sqrt3$ and $\tau\in(-1,1)$, the function $\Phi$ satisfies~\eqref{eq:bellman}.
+Consequently, with $c:=\BB(\sqrt3)/\Phi(\sqrt3)$, $\BB=c\Phi$ on $[\sqrt3,\infty)$ and $\BB\le c\Phi$ on $\R$.
+\item\label{N7} \cite[\S2.7]{NVV}, \emph{computer-assisted}: $\BB=1-\cA^{-1}$ on $[0,1]$.
+\end{enumerate}
+Theorem~\ref{thmA} uses \ref{N1}--\ref{N5}; Proposition~\ref{propB} uses \ref{N2}--\ref{N4} and \ref{N6}. Only
+Theorem~\ref{thmC} uses \ref{N7}.
+
+\subsection{Three lemmas}
+\begin{lemma}[{\cite[\S2.7]{NVV}}]\label{lem:bridge}
+For $n\ge1$ and $t\in D_n$, $\BB(\cA(t))\ge1-t$.
+\end{lemma}
+\begin{proof}
+For $n=1$ this is $\BB(0)=1$ and $\BB(1)\ge\frac12$~\ref{N5}. If it holds on $D_{n-1}$ and $t\in D_n\setminus D_{n-1}$,
+then $(\cA(t-2^{-n}),\cA(t),\cA(t+2^{-n}))$ is a triple and~\ref{N2}(a) gives
+$\BB(\cA(t))\ge\frac12[(1-t+2^{-n})+(1-t-2^{-n})]=1-t$.
+\end{proof}
+
+\begin{lemma}\label{lem:chord}
+Let $V$ be concave on an interval $L$, let $t_2<t_1$ be points of $L$, and let $\ell$ be the affine function with
+$\ell(t_i)=v_i$. If $v_i\le V(t_i)$ for $i=1,2$, then $V\ge\ell$ on $[t_2,t_1]$. If $v_i=V(t_i)$ for $i=1,2$, then
+$V\le\ell$ on $L\setminus(t_2,t_1)$. In particular, an affine function that coincides with $V$ on a nondegenerate
+subinterval of $L$ dominates $V$ on $L$.
+\end{lemma}
+This is standard. We use it for $V=V_\BB$ on $L=[0,\sqrt{2\pi})$ and, in Section~\ref{sec:upper}, for $V=V_W$.
+
+\begin{lemma}\label{lem:hprime}
+Let $y>0$ and $\eps\ge0$, and for $0\le\tau<1$ put $m=y(1+\eps\tau^2)^{-1/2}$, $a=X(y,-\tau)$, $b=X(y,\tau)$ and
+\[
+h(\tau)=\Phi(m)-\tfrac12\big[\Phi(a)+\Phi(b)\big].
+\]
+Then $h(0)=0$ and $h'(\tau)=y\tau\,e^{-y^2/2}P(\tau)$, where
+\[
+P(\tau)=\eps\,e^{(y^2-m^2)/2}(1+\eps\tau^2)^{-3/2}
+-e^{-\rho}\,\tau^2(1-\tau^2)^{-5/2}\Big[\cosh q-\frac{y^2\,\vartheta(q)}{3(1-\tau^2)^2}\Big],
+\]
+$\rho=\tau^2(1+y^2)/(2(1-\tau^2))$, $q=y\tau/(1-\tau^2)$, and
+$\vartheta(q)=3(q\cosh q-\sinh q)/q^3=\sum_{n\ge1}6n\,q^{2n-2}/(2n+1)!$, $\vartheta(0)=1$. In particular $\vartheta\ge1$.
+\end{lemma}
+\begin{proof}
+We have $m'=-y\eps\tau(1+\eps\tau^2)^{-3/2}$, $a'=(y\tau-1)(1-\tau^2)^{-3/2}$ and $b'=(y\tau+1)(1-\tau^2)^{-3/2}$.
+Since $a^2=(y^2+\tau^2-2y\tau)/(1-\tau^2)$ and $b^2=(y^2+\tau^2+2y\tau)/(1-\tau^2)$, we get $\gamma(a)=Ee^{q}$ and
+$\gamma(b)=Ee^{-q}$ with $E=\exp(-\frac{y^2+\tau^2}{2(1-\tau^2)})=\gamma(y)e^{-\rho}$. Hence
+\[
+h'=\gamma(m)\,y\eps\tau(1+\eps\tau^2)^{-3/2}+(1-\tau^2)^{-3/2}E\,\big[y\tau\cosh q-\sinh q\big].
+\]
+As $y\tau=q(1-\tau^2)$, we have $y\tau\cosh q-\sinh q=(q\cosh q-\sinh q)-q\tau^2\cosh q=-q\tau^2\big[\cosh
+q-q^2\vartheta(q)/(3\tau^2)\big]$, and $q^2/\tau^2=y^2/(1-\tau^2)^2$. Substituting $q=y\tau/(1-\tau^2)$,
+$\gamma(m)=\gamma(y)e^{(y^2-m^2)/2}$ and $E=\gamma(y)e^{-\rho}$ gives the formula. The series follows from
+$q\cosh q-\sinh q=\sum_{n\ge1}2n\,q^{2n+1}/(2n+1)!$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{propB}}\label{sec:propB}
+Suppose that $\BB=\alpha\Phi+\beta$ on an open interval $J\subset(0,\sqrt3)$. Since $\BB$ is strictly decreasing on
+$[0,\infty)$~\ref{N4} and $\Phi$ is decreasing, $\alpha>0$. Fix $x_0\in J$ and apply Lemma~\ref{lem:hprime} with
+$y=x_0$ and $\eps=0$. Then
+\[
+P(\tau)=-e^{-\rho}\tau^2(1-\tau^2)^{-5/2}\Big[\cosh q-\frac{x_0^2\,\vartheta(q)}{3(1-\tau^2)^2}\Big],
+\]
+and the bracket tends to $1-x_0^2/3>0$ as $\tau\to0^+$. Hence $h'<0$ on some interval $(0,\tau_1)$, so $h(\tau)<0$ for
+$0<\tau<\tau_1$. For $\tau$ small, $X(x_0,\pm\tau)\in J$, and the Bellman inequality~\ref{N2}(a) for $\BB$ at
+$(x_0,\tau)$ reads $\alpha\Phi(x_0)+\beta\ge\frac12[\alpha\Phi(X(x_0,-\tau))+\alpha\Phi(X(x_0,\tau))]+\beta$, that is,
+$\alpha h(\tau)\ge0$. This contradiction proves the main statement. (For $\Phi$ itself, this computation is the one
+in~\cite[\S2.6]{NVV} showing that $\Phi$ violates~\eqref{eq:bellman} for small $\tau$ when $0\le x<\sqrt3$.)
+
+(a) On $(-\infty,0]$, $\BB/\Phi=1/\Phi$ is strictly increasing. On $[0,\sqrt3]$, $\BB/\Phi$ is non-decreasing
+by~\ref{N3}; if it took the same value $\kappa$ at two points $x_1<x_2$ of $[0,\sqrt3]$, then $\BB=\kappa\Phi$ on
+$(x_1,x_2)$, which is impossible. (b) By (a), $\BB(x)/\Phi(x)<\BB(\sqrt3)/\Phi(\sqrt3)=c$ for $x<\sqrt3$. (c) If
+$x_0>\sqrt3$, then $c'=c$ by~\ref{N6}. If $x_0\le\sqrt3$, then $c'=\BB(\sqrt3)/\Phi(\sqrt3)=c$, and $\BB(x_0)=c\Phi(x_0)$
+forces $x_0=\sqrt3$ by (b). \qed
+
+\section{Proof of Theorem~\ref{thmA}}\label{sec:lower}
+
+\subsection{Arithmetic conventions}\label{sec:rounding}
+All computations use IEEE~754 binary64 floating-point numbers with rounding to nearest, and the midpoint-radius ball
+arithmetic of Arb~\cite{Joh} (through python-flint 0.9.0) with a working precision of 128 bits in this section and 106
+bits in Section~\ref{sec:upper}. A ball $[\mathrm{mid}\pm\mathrm{rad}]$ is guaranteed to contain the exact value of
+the real number it represents; all operations and elementary functions ($\sqrt{\cdot}$, $\exp$, $\cosh$,
+$\operatorname{erfc}$, with $\Phi(x)=\sqrt{\pi/2}\,\operatorname{erfc}(x/\sqrt2)$) return balls containing the exact
+results. For a ball $A$ let $\lo(A)$ (resp.\ $\hi(A)$) be the binary64 number obtained by converting the lower (resp.\
+upper) endpoint of $A$ to binary64 and then moving to the next binary64 number below (resp.\ above). For binary64
+numbers $u,v$ and $\circ\in\{+,-,\times,/\}$ let $\dn(u\circ v)$ be the binary64 predecessor of the round-to-nearest
+result $\fl(u\circ v)$, and $\mathrm{up}(u\circ v)$ its successor. Then
+\[
+\lo(A)\le\alpha\le\hi(A)\ \ (\alpha\in A),\qquad \dn(u\circ v)\le u\circ v\le \mathrm{up}(u\circ v).
+\]
+Indeed, if $\fl(z)\le z$ the predecessor of $\fl(z)$ is $<z$; if $\fl(z)>z$, then $z$ lies between $\fl(z)$ and its
+predecessor, because rounding to nearest (indeed any faithful rounding) never skips a binary64 number. No overflow
+occurs. Nodes, splitting parameters and stored values are binary64 numbers, i.e.\ exact rationals. They were produced
+by non-rigorous floating-point computations (a value iteration for a discretized problem, refinement of the grid near
+the kinks of the computed solution, and selection at each node of the twelve splitting parameters with the largest
+floating-point right-hand sides); no property of that process is used: any choice of these data gives a valid bound.
+
+\subsection{The certificate}\label{sec:cert}
+The file \code{rf2f.npz} contains:
+\begin{enumerate}[label=(\alph*)]
+\item the bridge level $n_b=12$; the \emph{bridge nodes} are $\xi_0=0$ and $\xi_k=\lo(\cA(k2^{-12}))$,
+$1\le k\le2^{11}$, where $\cA(k2^{-12})$ is computed as a ball from the recursion of Section~\ref{sec:prelim} (the
+script checks that they are strictly increasing; $\xi_{2048}=1-2^{-53}$);
+\item $5600$ \emph{grid nodes} in $[1.0004375,\,2.4]$, of which $4073$ lie in $(1,\sqrt3)$, with spacing between
+$1.3\cdot10^{-6}$ and $4.4\cdot10^{-4}$;
+\item for every grid node, $12$ splitting parameters $\tau\in[0,0.636]$;
+\item stored values $w_k$ at all nodes.
+\end{enumerate}
+Together, $0=\xi_0<\xi_1<\dots<\xi_K=2.4$ with $K=7648$. Let $T_k=\Phi(\xi_k)$, and let $T_k^{\mathrm{lo}}\le T_k\le
+T_k^{\mathrm{hi}}$ be the binary64 enclosures $\lo,\hi$ of the $128$-bit balls for $T_k$. We add a virtual node
+$\xi_{K+1}=+\infty$ with $T_{K+1}=0$ and value $w_{K+1}=0$. A vector of values $(w_k)_{0\le k\le K}$ satisfies the
+\emph{invariant} if
+\begin{equation}\label{eq:inv}
+\tag{I}
+0\le w_k\le\BB(\xi_k)\ \ (0\le k\le K),\qquad w_0\ge w_1\ge\dots\ge w_K .
+\end{equation}
+The \emph{initial values} are $w_k=1-k2^{-12}$ at the bridge nodes and $w_k=0$ at the grid nodes. They satisfy
+\eqref{eq:inv}: $\xi_k\le\cA(k2^{-12})$, so $\BB(\xi_k)\ge\BB(\cA(k2^{-12}))\ge1-k2^{-12}$ by~\ref{N1} and
+Lemma~\ref{lem:bridge}.
+
+\subsection{Landing}
+\begin{lemma}\label{lem:landing}
+Assume~\eqref{eq:inv}. Let $\bar X$ be a binary64 number.
+\begin{enumerate}[label=(\alph*)]
+\item If $\bar X\le0$, then $\BB(X)\ge w_0=1$ for all $X\le\bar X$.
+\item If $\bar X>0$, let $k$ be the index with $\xi_k\le\bar X<\xi_{k+1}$ and
+$\lambda=(\Phi(\bar X)-T_{k+1})/(T_k-T_{k+1})\in(0,1]$. If $0\le\lambda'\le\lambda$ and $0\le\mu'\le1-\lambda'$, then
+$\BB(X)\ge\lambda'w_k+\mu'w_{k+1}$ for all $X\le\bar X$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is~\ref{N1}. (b) $\BB(X)\ge\BB(\bar X)=V_\BB(\Phi(\bar X))$ and $\Phi(\bar X)=\lambda T_k+(1-\lambda)T_{k+1}$ with
+$T_{k+1}<\Phi(\bar X)\le T_k$. By~\ref{N3}, \ref{N4} and Lemma~\ref{lem:chord}, $V_\BB(\Phi(\bar X))\ge\lambda
+V_\BB(T_k)+(1-\lambda)V_\BB(T_{k+1})\ge\lambda w_k+(1-\lambda)w_{k+1}$ (for $k=K$ this uses $V_\BB(0)=0=w_{K+1}$).
+Since $w_k\ge w_{k+1}\ge0$, $\lambda w_k+(1-\lambda)w_{k+1}\ge\lambda'w_k+(1-\lambda')w_{k+1}\ge\lambda'w_k+\mu'w_{k+1}$.
+\end{proof}
+For each grid node $\xi$, each of its splitting parameters $\tau$ and each sign, the script computes once
+$\bar X_\pm=\hi\big((\xi\pm\tau)/\sqrt{1-\tau^2}\big)\ge X(\xi,\pm\tau)$ and the \emph{landing data}
+$(k,\lambda',\mu')$ of Lemma~\ref{lem:landing}: $k$ by binary search, $\lambda'=\lo(\Lambda)$ clipped to $[0,1]$, where
+$\Lambda$ is the ball for $\lambda$ (for $k=K$: for $\Phi(\bar X)/T_K$), and $\mu'=\lo(1-\lambda')$ clipped at $0$ (for
+$k=K$: $\mu'=0$). The landing data depend on the nodes and splittings only, not on the values.
+
+\subsection{Sweeps}
+A \emph{sweep} transforms values $(w_k)$ satisfying~\eqref{eq:inv} as follows.
+\begin{enumerate}[label=(S\arabic*)]
+\item \emph{Bellman step.} For every grid node $\xi_i$ and each of its splitting parameters, let
+$L_\pm=\dn\big(\dn(\lambda'_\pm w_{k_\pm})+\dn(\mu'_\pm w_{k_\pm+1})\big)$ from the landing data of $\bar X_\pm$, and
+$R=\dn\big(\tfrac12\dn(L_++L_-)\big)$. Replace $w_i$ by the maximum of $w_i$ and of these $R$. All $R$ are computed
+from the values before this step.
+\item \emph{Monotone step.} Replace $w_k$ by $\max_{j\ge k}w_j$.
+\item \emph{Hull step.} Compute (in floating point; this is only a choice) the upper concave hull of the points
+$(\frac12(T_k^{\mathrm{lo}}+T_k^{\mathrm{hi}}),w_k)$, $0\le k\le K+1$. For every $k$ that is not a hull vertex, let
+$j<k<l$ be the neighbouring hull vertices, $\nu=\dn(T_k^{\mathrm{lo}}-T_l^{\mathrm{hi}})$,
+$\delta=\mathrm{up}(T_j^{\mathrm{hi}}-T_l^{\mathrm{lo}})$; if $\nu>0$, $\delta>0$ and $w_j\ge w_l$, let
+$\lambda'=\min\{\dn(\nu/\delta),1\}$ and replace $w_k$ by the maximum of $w_k$ and
+$\dn\big(\dn(\lambda'w_j)+\dn(w_l\,\dn(1-\lambda'))\big)$. All values on the right are those before this step.
+\item \emph{Monotone step} again.
+\end{enumerate}
+
+\begin{lemma}\label{lem:sweep}
+If $(w_k)$ satisfies~\eqref{eq:inv}, then so do the values after each of the steps (S1)--(S4).
+\end{lemma}
+\begin{proof}
+(S1) By~\ref{N2}(a), Lemma~\ref{lem:landing} and the rounding conventions (all quantities are non-negative, so each
+$\dn$ only decreases), $\BB(\xi_i)\ge\frac12[\BB(X(\xi_i,\tau))+\BB(X(\xi_i,-\tau))]\ge\frac12(L_++L_-)\ge R$. After
+(S1) the values are lower bounds but need not be monotone. (S2) $\max_{j\ge k}w_j\le\max_{j\ge k}\BB(\xi_j)=\BB(\xi_k)$
+since $\BB$ is non-increasing; the result is monotone. (S3) We have $0<\nu\le T_k-T_l$ and $\delta\ge T_j-T_l>0$, so
+$\lambda'\le\lambda^*:=(T_k-T_l)/(T_j-T_l)\in(0,1)$. By Lemma~\ref{lem:chord} (with $V_\BB(0)=0$ if $l=K+1$),
+$\BB(\xi_k)=V_\BB(T_k)\ge\lambda^*w_j+(1-\lambda^*)w_l\ge\lambda'w_j+(1-\lambda')w_l$, as $w_j\ge w_l\ge0$, and the new
+value is at most the last expression. The hull step needs only the lower-bound property; (S4) restores monotonicity as
+in (S2).
+\end{proof}
+
+\subsection{The bound for $c$}\label{sec:cbound}
+The script \code{check\_lower.py} rebuilds the nodes, the enclosures $T_k^{\mathrm{lo}},T_k^{\mathrm{hi}}$ and the
+landing data from items (a)--(c) and the recursion for $\cA$ (and checks that the node set equals the stored one),
+starts from the initial values, and applies sweeps until a sweep changes no value; this happens at the $191$st sweep.
+By Lemma~\ref{lem:sweep} and induction, the resulting values $w^{\mathrm{rep}}_k$ satisfy~\eqref{eq:inv}. The script
+then checks that the stored values satisfy $w_k\le w_k^{\mathrm{rep}}$ for all $k$; hence the stored values
+satisfy~\eqref{eq:inv} too. For every node with $\xi_k\le\sqrt3$, \ref{N3} gives
+\[
+c=\frac{\BB(\sqrt3)}{\Phi(\sqrt3)}\ge\frac{\BB(\xi_k)}{\Phi(\xi_k)}\ge\frac{w_k}{T^{\mathrm{hi}}_k}\ge
+\dn\Big(\frac{w_k}{T_k^{\mathrm{hi}}}\Big).
+\]
+The largest of these numbers is attained at $\xi_k=x_v=1.7310625$ and equals $1.286112477243329\ldots$, both for the
+replayed and for the stored values. This proves Theorem~\ref{thmA}(i). (The script takes the maximum over all nodes,
+including those beyond $\sqrt3$, for which $w_k/\Phi(\xi_k)\le c$ by~\ref{N6}; the maximum is attained below $\sqrt3$.)
+
+\subsection{The function $W_*$}\label{sec:Wstar}
+The nodes of Theorem~\ref{thmA}(ii) are selected by the function \code{prepare\_W} of \code{upper\_verify.py}. Start
+with $x_0=1$, $\omega_0=\frac12$, and all grid nodes $\xi\in(1,x_v]$ with their stored values ($4072$ nodes). Let
+$s_k=(\omega_{k+1}-\omega_k)/(\Phi(x_{k+1})-\Phi(x_k))$ be the slope of $V_{W_*}$ on $[\Phi(x_{k+1}),\Phi(x_k)]$ and
+$c_W=\omega_N/\Phi(x_v)$. In $106$-bit ball arithmetic, check the strict inequalities
+\begin{equation}\label{eq:slopes}
+s_0<s_1<\dots<s_{N-1}<c_W ;
+\end{equation}
+if some inequality $s_{k-1}<s_k$ (or $s_{N-1}<c_W$) cannot be certified, delete node $x_k$ (resp.\ $x_{N-1}$), never
+the first or last node and never two adjacent nodes in one round, and repeat. The procedure stops with $N+1=3035$
+nodes ($1037$ deleted) for which~\eqref{eq:slopes} is certified. Since $\Phi$ is decreasing, \eqref{eq:slopes} says
+that the slopes of $V_{W_*}$ decrease as $t$ increases, including at the junction $t=\Phi(x_v)$ with the linear piece
+$c_Wt$; thus $V_{W_*}$ is concave on $(0,\Phi(1)]$. Also $s_0\ge0$ since $\omega_1\le\omega_0$.
+
+\begin{proof}[Proof of Theorem~\ref{thmA}\textup{(ii)}]
+Concavity was just shown. All $\omega_k$ satisfy $\omega_k\le\BB(x_k)$: for $k=0$ by~\ref{N5}, for $k\ge1$ by
+Section~\ref{sec:cbound}. If $x\in[x_k,x_{k+1}]$, then $t=\Phi(x)$ lies between $\Phi(x_{k+1})$ and $\Phi(x_k)$, and
+$V_{W_*}(t)$ is the value at $t$ of the chord through $(\Phi(x_k),\omega_k)$ and $(\Phi(x_{k+1}),\omega_{k+1})$, two
+points on or below the graph of the concave function $V_\BB$; by Lemma~\ref{lem:chord}, $W_*(x)\le\BB(x)$. If $x\ge
+x_v$, then by~\ref{N3}, $W_*(x)=\frac{\omega_N}{\Phi(x_v)}\Phi(x)\le\frac{\BB(x_v)}{\Phi(x_v)}\Phi(x)\le\BB(x)$.
+\end{proof}
+Note that $W_*\le\BB$ does not depend on the deletion procedure: deleting nodes replaces two chords by one chord whose
+endpoints are still on or below the graph of $V_\BB$. The deletions are needed only for the concavity of $V_{W_*}$,
+which is used in Section~\ref{sec:upper}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+$x$ & $\BB(x)\ge$ & $\BB(x)/\Phi(x)\ge$ & $x$ & $\BB(x)\ge$ & $\BB(x)/\Phi(x)\ge$\\
+\midrule
+1.00 & 0.5 (exact) & 1.25726148 & 1.40 & 0.2600733223 & 1.28477633\\
+1.05 & 0.4637180124 & 1.25968888 & 1.45 & 0.2369426199 & 1.28556209\\
+1.10 & 0.4292885149 & 1.26237422 & 1.50 & 0.2153063104 & 1.28571155\\
+1.15 & 0.3966960065 & 1.26534229 & 1.55 & 0.1952296515 & 1.28585748\\
+1.20 & 0.3658957028 & 1.26854683 & 1.60 & 0.1766489704 & 1.28601558\\
+1.25 & 0.3368512583 & 1.27197820 & 1.65 & 0.1594862264 & 1.28611099\\
+1.30 & 0.3095623245 & 1.27579422 & 1.70 & 0.1436703849 & 1.28611232\\
+1.35 & 0.2839838093 & 1.28003298 & 1.73 & 0.1348038873 & 1.28611247\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds $W_*(x)\le\BB(x)$ of Theorem~\ref{thmA}, rounded down (output of \code{enclosure\_table.py}; $x$
+is the binary64 number nearest to the decimal shown).}\label{tab:lower}
+\end{table}
+
+\subsection{Replay}\label{sec:replayA}
+In the directory \code{code/}:
+\begin{verbatim}
+python3 check_lower.py rf2f.npz
+\end{verbatim}
+runs in $13$ seconds on one core and prints (file \code{out\_check\_lower.txt})
+\begin{verbatim}
+precompute 1.4s, nodes 7649, grid 5600, moves 67200
+replayed 191 sweeps; stored w dominated by replay: True
+certified: c >= 1.286112477243329 (replay), 1.286112477243329 (stored values),
+           node x = np.float64(1.7310625)
+\end{verbatim}
+The concavity certificate~\eqref{eq:slopes} is part of every run of \code{upper\_verify.py} (Section~\ref{sec:replayC})
+and of the scripts that build $W_*$; it reports $3035$ nodes. Table~\ref{tab:lower} is produced by
+\code{python3 enclosure\_table.py rf2f.npz 21} (its lower-bound columns do not depend on the parameter $21$).
+
+\section{Proof of Theorem~\ref{thmC} (conditional on~\ref{N7})}\label{sec:upper}
+Throughout this section $W=\BB$ on $(-\infty,1]$ and $W=W_*$ on $[1,\infty)$, and $\lambda=1-2^{-p}$,
+$\eps=\lambda^{-2}-1$ with $p=21$. Hypothesis~\ref{N7} is used only in Lemma~\ref{lem:pointwise}(d), as indicated.
+
+\subsection{Properties of $W$}
+\begin{lemma}\label{lem:Wprop}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $V_W$ is concave and non-decreasing on $(0,\sqrt{2\pi})$.
+\item $V_W(t)\le c_Wt$ for all $t$, and all one-sided derivatives of $V_W$ lie in $[0,c_W]$.
+\item $W$ is continuous and non-increasing, $W=1$ on $(-\infty,0]$, $0<W\le1$, and $W\le\BB$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) On $[\Phi(1),\sqrt{2\pi})$, $V_W=V_\BB$ is concave~\ref{N3} and non-decreasing; on $(0,\Phi(1)]$, $V_W=V_{W_*}$ is
+concave with slopes in $[s_0,c_W]\subset[0,c_W]$ (Section~\ref{sec:Wstar}). Both pieces equal $\frac12$ at
+$t_0=\Phi(1)$~\ref{N5}. At $t_0$ the left derivative of $V_W$ is $s_0=(\frac12-\omega_1)/(t_0-\Phi(x_1))$, and since
+$\omega_1\le V_\BB(\Phi(x_1))$ and $V_\BB$ is concave,
+\[
+s_0\ge\frac{V_\BB(t_0)-V_\BB(\Phi(x_1))}{t_0-\Phi(x_1)}\ge (V_\BB)'_-(t_0)\ge(V_\BB)'_+(t_0)=(V_W)'_+(t_0).
+\]
+A function that is concave on both sides of a point, continuous there, and whose left derivative there is at least its
+right derivative, is concave. (b) $V_W(t)=c_Wt$ on $(0,\Phi(x_v)]$; by concavity, the one-sided derivatives are at most
+$c_W$ and $V_W(t)\le c_Wt$ everywhere; they are non-negative by (a). (c) follows from (a), \ref{N1} and
+Theorem~\ref{thmA}(ii).
+\end{proof}
+\noindent This lemma does not use~\ref{N7}: at the junction only the value $\BB(1)=\frac12$ is needed.
+
+\subsection{Reduction}
+\begin{lemma}\label{lem:reduction}
+For $y>0$ and $0\le\tau<1$ let $m=y/\sqrt{1+\eps\tau^2}$, $a=X(y,-\tau)$, $b=X(y,\tau)$ and
+\begin{equation}\label{eq:D}
+D(y,\tau)=W(m)-\tfrac12\big[W(a)+W(b)\big].
+\end{equation}
+If $D(y,\tau)\ge0$ whenever $y>0$ and $0<\tau<\min\{1,y\}$ or $0<\tau=y<1$, then $U(x)=W(\lambda x)$ is a
+supersolution.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:Wprop}(c), $U$ is continuous, non-increasing, non-negative and $U=1$ on $(-\infty,0]$. By~\ref{N2}(c)
+it suffices to prove $U(x)\ge\frac12[U(x_-)+U(x_+)]$ for triples with $x_-,x,x_+\ge0$; by symmetry let $x_-\le x_+$.
+Put $a=\lambda x_-$ and $b=\lambda x_+$. If $a=b$ there is nothing to prove. Otherwise let $y=M[a,b]$ and
+$\tau=(b-a)/\sqrt{4+(b-a)^2}\in(0,1)$, so that $a=X(y,-\tau)$, $b=X(y,\tau)$; then $y>0$, and $a\ge0$ means $\tau\le y$.
+With $s=\sqrt{1-\tau^2}$ we have $a+b=2y/s$ and $b-a=2\tau/s$, hence
+\[
+\lambda x=\lambda M\Big[\frac a\lambda,\frac b\lambda\Big]=\frac{a+b}{\sqrt{4+(b-a)^2/\lambda^2}}
+=\frac{y}{\sqrt{1-\tau^2+\tau^2/\lambda^2}}=\frac{y}{\sqrt{1+\eps\tau^2}}=m .
+\]
+So $U(x)=W(m)$ and $\frac12[U(x_-)+U(x_+)]=\frac12[W(a)+W(b)]$.
+\end{proof}
+
+\begin{lemma}[automatic regions]\label{lem:auto}
+$D(y,\tau)\ge0$ if $0<y\le1$, $0<\tau\le y$, $\tau<1$, and if $y\ge\sqrt3$, $0<\tau<1$.
+\end{lemma}
+\begin{proof}
+Since $m\le y$ and $W$ is non-increasing, $W(m)\ge W(y)$. If $y\le1$, then $W(y)=\BB(y)\ge\frac12[\BB(a)+\BB(b)]\ge
+\frac12[W(a)+W(b)]$ by~\ref{N2}(a) and $W\le\BB$. If $y\ge\sqrt3>x_v$, then $W(y)=c_W\Phi(y)\ge\frac{c_W}2[\Phi(a)+
+\Phi(b)]\ge\frac12[W(a)+W(b)]$ by~\ref{N6} and Lemma~\ref{lem:Wprop}(b).
+\end{proof}
+It remains to show $D(y,\tau)\ge0$ for $1<y<\sqrt3$ and $0<\tau<1$ (then $\tau<y$ automatically). We cover
+$[1,x^*]\times(0,1)$, where $x^*=1.7320508075688774$ is the binary64 successor of the binary64 number nearest to
+$\sqrt3$, so $x^*>\sqrt3$.
+
+\subsection{Small splittings}
+\begin{lemma}\label{lem:jensen}
+If $h(\tau)=\Phi(m)-\frac12[\Phi(a)+\Phi(b)]\ge0$, then $D(y,\tau)\ge0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:Wprop}(a) and Jensen's inequality,
+$\frac12[W(a)+W(b)]=\frac12[V_W(\Phi(a))+V_W(\Phi(b))]\le V_W(\frac12[\Phi(a)+\Phi(b)])\le V_W(\Phi(m))=W(m)$.
+\end{proof}
+
+\begin{lemma}\label{lem:smalltau}
+Let $1\le y_0\le y_1$, $0<\tau_h<1$, $q_h=y_1\tau_h/(1-\tau_h^2)$, and assume
+\begin{equation}\label{eq:smalltau}
+\eps(1+\eps\tau_h^2)^{-3/2}>\tau_h^2(1-\tau_h^2)^{-5/2}\max\{0,\ \cosh q_h-y_0^2/3\}.
+\end{equation}
+Then $D(y,\tau)\ge0$ for all $y\in[y_0,y_1]$ and $\tau\in(0,\tau_h]$.
+\end{lemma}
+\begin{proof}
+Fix $y\in[y_0,y_1]$ and use Lemma~\ref{lem:hprime}. For $0<\tau\le\tau_h$: $e^{(y^2-m^2)/2}\ge1$ and
+$(1+\eps\tau^2)^{-3/2}\ge(1+\eps\tau_h^2)^{-3/2}$; since $\vartheta\ge1$, $(1-\tau^2)^{-2}\ge1$ and $q\le q_h$, the
+bracket in $P$ is at most $\cosh q_h-y_0^2/3$; and $0<e^{-\rho}\le1$, $\tau^2(1-\tau^2)^{-5/2}\le
+\tau_h^2(1-\tau_h^2)^{-5/2}$. Hence $P(\tau)$ is at least the left side of~\eqref{eq:smalltau} minus its right side,
+so $P>0$ and $h'>0$ on $(0,\tau_h]$. Thus $h(\tau)>h(0)=0$, and Lemma~\ref{lem:jensen} applies.
+\end{proof}
+For $y<\sqrt3$ the bracket in $P$ tends to $1-y^2/3>0$ as $\tau\to0$, so~\eqref{eq:smalltau} holds for
+$\tau_h\lesssim(\eps/(1-y_0^2/3))^{1/2}$; this is where the dilation is indispensable. In each strip $[y_0,y_1]$ the
+script takes for $\tau_0=\tau_0(y_0,y_1)$ the largest multiple of $2^{-30}$ (found by doubling and bisection) for
+which~\eqref{eq:smalltau} with $\tau_h=\tau_0$ is certified in ball arithmetic; the bracket is replaced by the upper
+endpoint of its ball, rounded up and clipped at $0$.
+
+\subsection{Pointwise bounds for $W$}
+Let $n=14$, $\cA_j=\cA(j2^{-n})$ and $v_j=1-j2^{-n}$ for $0\le j\le m_b:=2^{n-1}$, computed as balls; let $\ell^B_j$
+($0\le j<m_b$) be the affine function of $t$ with $\ell^B_j(\Phi(\cA_j))=v_j$ and $\ell^B_j(\Phi(\cA_{j+1}))=v_{j+1}$;
+let $\ell^W_k$ ($0\le k<N$) be the affine function equal to $V_W$ on $[\Phi(x_{k+1}),\Phi(x_k)]$, and $\ell^W_N(t)=c_Wt$.
+All slopes and intercepts are computed as $106$-bit balls.
+
+\begin{lemma}\label{lem:pointwise}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $V_W\le\ell^W_k$ on $(0,\sqrt{2\pi})$ for $0\le k\le N$, and $W\le1$.
+\item If $0\le z\le1$ and $\cA_j\le z\le\cA_{j+1}$, then $W(z)\ge\ell^B_j(\Phi(z))$. If $0\le z<\cA_j$, then
+$W(z)\ge v_j$.
+\item If $(t_1,u_1)$, $(t_2,u_2)$ with $t_2<t_1$ are on or below the graph of $V_W$, the chord through them is $\le V_W$
+on $[t_2,t_1]$. The points $(\Phi(x_k),\omega_k)$, $(\Phi(z),c_W\Phi(z))$ for $z\ge x_v$, and $(\Phi(\cA_j),v_j)$ are
+such points.
+\item \textup{(uses~\ref{N7})} $V_W(\Phi(\cA_j))=v_j$ for all $j$. Hence $V_W\le\ell^B_j$ on
+$(0,\Phi(\cA_{j+1})]\cup[\Phi(\cA_j),\sqrt{2\pi})$, and $W(z)\le v_j$ if $z>\cA_j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Lemma~\ref{lem:Wprop}(a) and Lemma~\ref{lem:chord}. (b) and (c): $W=\BB$ on $[0,1]$, Lemma~\ref{lem:bridge},
+monotonicity, Lemma~\ref{lem:Wprop}(a) and Lemma~\ref{lem:chord}. (d) By~\ref{N7}, $\BB(\cA_j)=v_j$, i.e.\ the points
+$(\Phi(\cA_j),v_j)$ lie on the graph of $V_\BB$, which coincides with $V_W$ on $[\Phi(1),\sqrt{2\pi})$. By
+Lemma~\ref{lem:chord}, $V_\BB\le\ell_j^B$ outside $(\Phi(\cA_{j+1}),\Phi(\cA_j))$, and $V_W\le V_\BB$ everywhere.
+Finally $W(z)\le W(\cA_j)=v_j$ for $z>\cA_j$.
+\end{proof}
+
+For a binary64 number $z$ the script computes balls $\Wlow(z)\le W(z)\le\Wup(z)$: for $z\le0$ both equal $1$; for $z\ge1$
+both are the explicit value ($\ell^W_k(\Phi(z))$ for $z\in[x_k,x_{k+1}]$, or $c_W\Phi(z)$ for $z\ge x_v$). For $0<z<1$
+the script decides from the binary64 enclosures of the $\cA_j$ whether $z$ certainly lies in a cell
+$[\cA_j,\cA_{j+1}]$. If so, $\Wlow(z)=\ell^B_j(\Phi(z))$ (Lemma~\ref{lem:pointwise}(b)) and $\Wup(z)$ is the smaller of
+$\ell^B_{j-1}(\Phi(z))$ (if $j\ge1$) and $\ell^B_{j+1}(\Phi(z))$ (if $j+1<m_b$; otherwise $\ell^W_0(\Phi(z))$)
+(Lemma~\ref{lem:pointwise}(d), (a)). If not, $\Wlow(z)=v_{j'}$ for the first $j'$ with $\cA_{j'}>z$ certified, and
+$\Wup(z)=v_{j''}$ for the last $j''$ with $\cA_{j''}<z$ certified (Lemma~\ref{lem:pointwise}(b), (d)).
+
+\subsection{Box tests}
+A box is $Q=[y_0,y_1]\times[t_0,t_1]$ with $1\le y_0<y_1\le x^*$ and $0<t_0<t_1\le1$; we consider $(y,\tau)\in Q$ with
+$\tau<1$.
+
+\begin{lemma}[ranges]\label{lem:ranges}
+For $(y,\tau)\in Q$: $m\in[m(y_0,t_1),m(y_1,t_0)]$; $b\ge X(y_0,t_0)$, and $b\le X(y_1,t_1)$ if $t_1<1$;
+$a\le\max\{X(y_1,-t_0),X(y_1,-t_1)\}$ if $t_1<1$; $a\ge\sqrt{y_0^2-1}$, and $a\ge\min\{X(y_0,-t_0),X(y_0,-t_1)\}$ if
+$1/y_0\notin[t_0,t_1]$.
+\end{lemma}
+\begin{proof}
+$m$ is increasing in $y$ and non-increasing in $\tau$; $b$ is increasing in both; $a$ is increasing in $y$, and
+$\partial_\tau a=(y\tau-1)(1-\tau^2)^{-3/2}$, so $\tau\mapsto a(y,\tau)$ decreases on $(0,1/y]$ and increases on
+$[1/y,1)$, with minimum $a(y,1/y)=\sqrt{y^2-1}$.
+\end{proof}
+The script evaluates these endpoints as balls and rounds them outward; it uses $\sqrt{y_0^2-1}$ whenever
+$t_0y_0\le1+10^{-9}$ and $t_1y_0\ge1-10^{-9}$ (in floating point), which is safe since $\sqrt{y_0^2-1}$ is always a
+lower bound. Let $[m_{\mathrm{lo}},m_{\mathrm{hi}}]$, $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$, $[b_{\mathrm{lo}},
+b_{\mathrm{hi}}]$ be the resulting ranges. A box is \emph{certified} if one of the following tests succeeds; each
+implies $D\ge0$ on $Q$.
+\begin{enumerate}[label=(\Alph*)]
+\item \emph{Monotone test:} the lower endpoint of the ball
+$\Wlow(m_{\mathrm{hi}})-\frac12[\Wup(a_{\mathrm{lo}})+\Wup(b_{\mathrm{lo}})]$ is $\ge0$. Valid since $W$ is
+non-increasing.
+\item \emph{Taylor test} ($t_1<1$): choose affine functions $\ell_L\le V_W$ on $\Phi([m_{\mathrm{lo}},m_{\mathrm{hi}}])$
+and $\ell_A\ge V_W$, $\ell_B\ge V_W$ on $\Phi([a_{\mathrm{lo}},a_{\mathrm{hi}}])$, $\Phi([b_{\mathrm{lo}},
+b_{\mathrm{hi}}])$, and let
+\begin{equation}\label{eq:g}
+g(y,\tau)=\ell_L(\Phi(m))-\tfrac12\big[\ell_A(\Phi(a))+\ell_B(\Phi(b))\big]\le D(y,\tau)\quad\text{on }Q.
+\end{equation}
+With center $(y_c,t_c)$, half-widths $R_y,R_t$, and balls $H_{yy},H_{yt},H_{tt}$ containing the second derivatives of
+$g$ on all of $Q$, the test succeeds if
+\[
+g(y_c,t_c)-|g_y(y_c,t_c)|R_y-|g_\tau(y_c,t_c)|R_t-\tfrac12\big(|H_{yy}|R_y^2+2|H_{yt}|R_yR_t+|H_{tt}|R_t^2\big)\ge0,
+\]
+with $|H|$ the upper bound of the absolute value of the ball $H$. Valid by Taylor's formula with Lagrange remainder.
+\item \emph{Min-of-lines test} ($t_1<1$): if (B) fails with the chord $\ell_L$, let $\ell_1,\dots,\ell_r$ ($r\le6$) be
+the functions $\ell^B_j$, $\ell^W_k$ of all cells meeting $[m_{\mathrm{lo}},m_{\mathrm{hi}}]$ (with $\ell^W_N$ if
+$m_{\mathrm{hi}}\ge x_v$); the test succeeds if the bound of (B) is $\ge0$ for $g$ built with each $\ell_i$ in place of
+$\ell_L$. Valid since $V_W(\Phi(z))\ge\ell_{i(z)}(\Phi(z))$ for the cell $i(z)$ containing $z$
+(Lemma~\ref{lem:pointwise}(b), exactness on $[1,\infty)$).
+\end{enumerate}
+\emph{Choice of lines.} $\ell_L$ is the chord through a point of the kind listed in Lemma~\ref{lem:pointwise}(c) to
+the left of $m_{\mathrm{lo}}$ and one to the right of $m_{\mathrm{hi}}$ (nearest node, bridge point, or
+$(\Phi(m_{\mathrm{hi}}),c_W\Phi(m_{\mathrm{hi}}))$ if $m_{\mathrm{hi}}>x_v$). For a range $[z_{\mathrm{lo}},
+z_{\mathrm{hi}}]$ of $a$ or $b$: if $z_{\mathrm{hi}}\le0$, the constant $1$; if $z_{\mathrm{lo}}\ge1$, the function
+$\ell^W_k$ of the segment containing the midpoint of the range, or $\ell^W_N$ if the midpoint is $\ge x_v$
+(Lemma~\ref{lem:pointwise}(a)); if $z_{\mathrm{lo}}<1$, the candidate with the smallest value at the midpoint among
+$\ell^W_0$ (Lemma~\ref{lem:pointwise}(a)), $\ell^B_{j-1}$ for the last $j$ with $\cA_j\le z_{\mathrm{lo}}$ certified,
+and, if $z_{\mathrm{hi}}<1$, $\ell^B_{j}$ for the first $j$ with $\cA_j\ge z_{\mathrm{hi}}$ certified
+(Lemma~\ref{lem:pointwise}(d)). Any other valid choice would do.
+
+\emph{Derivatives.} With $u=1+\eps\tau^2$ and $w=1-\tau^2$,
+\begin{gather*}
+m_y=u^{-1/2},\quad m_\tau=-y\eps\tau u^{-3/2},\quad m_{yy}=0,\quad m_{y\tau}=-\eps\tau u^{-3/2},\quad
+m_{\tau\tau}=-y\eps\big(u^{-3/2}-3\eps\tau^2u^{-5/2}\big),\\
+a_y=b_y=w^{-1/2},\quad a_\tau=(y\tau-1)w^{-3/2},\quad b_\tau=(1+y\tau)w^{-3/2},\quad a_{yy}=b_{yy}=0,\quad
+a_{y\tau}=b_{y\tau}=\tau w^{-3/2},\\
+a_{\tau\tau}=(y-3\tau+2y\tau^2)w^{-5/2},\qquad b_{\tau\tau}=(y+3\tau+2y\tau^2)w^{-5/2},
+\end{gather*}
+and for $z\in\{m,a,b\}$ and an affine $\ell(t)=\alpha t+\beta$, $\partial_i\ell(\Phi(z))=-\alpha\gamma(z)z_i$ and
+$\partial_i\partial_j\ell(\Phi(z))=\alpha\gamma(z)\,(z\,z_iz_j-z_{ij})$. The Hessian balls are obtained by evaluating
+these expressions with $y$ and $\tau$ replaced by the balls $[y_0,y_1]$ and $[t_0,t_1]$.
+
+\emph{Subdivision.} In each strip $[y_0,y_1]$ the range $[\tau_0,1]$ is cut at $\tau_0,2\tau_0,4\tau_0,\dots$ (up to
+$\frac12$) and at $\frac34,\frac78,\frac{15}{16},\frac{31}{32}$. Each box is tested by (A), then (B), then (C); if all
+fail it is bisected, in the coordinate with the larger first-order term of (B) (in $y$ if $y_1-y_0>4(1-t_0)$, else in
+$\tau$, for boxes with $t_1=1$, where only (A) is available). A box at depth $>60$, or any box after $2\cdot10^6$ boxes
+in a strip, is recorded as a failure. The verification succeeds if there is no failure.
+
+\subsection{The computation}\label{sec:replayC}
+The interval $[1,x^*]$ is divided into $192$ strips of equal width (in binary64). The command
+\begin{verbatim}
+python3 upper_verify.py rf2f.npz 21 14 192
+\end{verbatim}
+(arguments: certificate, $p$, bridge level $n$, number of strips; $8$ worker processes) takes $9$ seconds
+($24$ seconds in an earlier run on a busier machine) and prints, besides one line per strip (file
+\code{out\_upper\_verify\_p21.txt}),
+\begin{verbatim}
+PL nodes: 3035  xv = 1.7310625  cW = [1.286112477243329356760405287625 +/- 7.76e-31]
+                                    xstar = 1.7320508075688774
+candidate bound: c <= 1.286114748407
+TOTAL {'nbox': 329369, 'nmono': 1090, 'ntay': 164900, 'fails': 0}  time 8.4s
+VERIFIED: U = W(lam x) is a supersolution; rigorous upper bound  c <= 1.286114748407
+\end{verbatim}
+Thus $329{,}369$ boxes were examined, $1{,}090$ certified by (A) and $164{,}900$ by (B) or (C) (the others were
+bisected), with no failure. The values of $\tau_0$ range from $0.00120$ in the first strip to $0.01424$ in the last;
+the deepest subdivision (depth $59$) occurs in the first strip, near $y=1$, where $D(y,\tau)\to0$ as $y\to1^+$,
+$\tau\to1^-$.
+
+\emph{Where~\ref{N7} enters.} Only through Lemma~\ref{lem:pointwise}(d), i.e.\ through the upper bounds $\Wup(z)$ for
+$0<z<1$ and the candidates $\ell_j^B$ in the choice of $\ell_A,\ell_B$; these use exactly the inequalities
+$\BB(\cA_j)\le v_j$, $0\le j\le 2^{13}$. The lower bounds, $\ell_L$, the min-of-lines test, the line $\ell^W_0$,
+Lemmas~\ref{lem:Wprop}--\ref{lem:smalltau} and the automatic regions do not use~\ref{N7}.
+
+\subsection{Proof of Theorem~\ref{thmC}}
+By Lemma~\ref{lem:reduction} it suffices to show $D\ge0$ on the region described there. Lemma~\ref{lem:auto} covers
+$y\le1$ and $y\ge\sqrt3$. For $1\le y\le x^*$, every $y$ lies in a strip $[y_0,y_1]$; the parameters $\tau\in(0,\tau_0]$
+are covered by Lemma~\ref{lem:smalltau} and the parameters $\tau\in[\tau_0,1)$ by the certified boxes. Hence $U$ is a
+supersolution and $\BB\le U$ by~\ref{N2}(b).
+
+(i) $W\le\BB$ is Theorem~\ref{thmA}(ii) on $[1,\infty)$ and the definition of $W$ on $(-\infty,1]$. For $x\le0$,
+$W(\lambda x)=W(x)=1$. For $x>0$, $W$ is locally Lipschitz (Lemma~\ref{lem:Wprop}(a)), and $|W'(s)|=V_W'(\Phi(s))
+\gamma(s)\le c_W\gamma(s)$ for almost every $s$ by Lemma~\ref{lem:Wprop}(b). Hence
+\[
+0\le\BB(x)-W(x)\le W(\lambda x)-W(x)\le c_W(1-\lambda)x\,e^{-\lambda^2x^2/2}\le\frac{c_W(1-\lambda)}{\lambda\sqrt e}
+=3.7196\ldots\cdot10^{-7}<3.72\cdot10^{-7}.
+\]
+(ii) Since $\lambda\sqrt3>x_v$ and $W$ is non-increasing, $c=\BB(\sqrt3)/\Phi(\sqrt3)\le W(\lambda\sqrt3)/\Phi(\sqrt3)\le
+c_W\Phi(z)/\Phi(\sqrt3)$ with $z=\lo(\lambda\sqrt3)\ge x_v$. In ball arithmetic the right side is at most
+$1.2861147484065887<1.286114748407$. \qed
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+\toprule
+$x$ & $\BB(x)\le$ & $\BB(x)/\Phi(x)\le$ & $x$ & $\BB(x)\le$ & $\BB(x)/\Phi(x)\le$\\
+\midrule
+1.00 & 0.5000001716 & 1.25726192 & 1.40 & 0.2600736307 & 1.28477786\\
+1.05 & 0.4637183666 & 1.25968985 & 1.45 & 0.2369429303 & 1.28556378\\
+1.10 & 0.4292888666 & 1.26237527 & 1.50 & 0.2153066087 & 1.28571334\\
+1.15 & 0.3966963540 & 1.26534340 & 1.55 & 0.1952299371 & 1.28585937\\
+1.20 & 0.3658960455 & 1.26854803 & 1.60 & 0.1766492430 & 1.28601757\\
+1.25 & 0.3368515941 & 1.27197947 & 1.65 & 0.1594864859 & 1.28611309\\
+1.30 & 0.3095626522 & 1.27579559 & 1.70 & 0.1436706307 & 1.28611453\\
+1.35 & 0.2839841279 & 1.28003443 & 1.73 & 0.1348041250 & 1.28611475\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds $\BB(x)\le W(\lambda x)$ of Theorem~\ref{thmC} (conditional on~\ref{N7}), rounded up
+(output of \code{enclosure\_table.py}). Together with Table~\ref{tab:lower} they determine $\BB(x)$ to within
+$3.6\cdot10^{-7}$ at these points (the largest difference, $3.54\cdot10^{-7}$, is at $x=1.05$) and $\BB(x)/\Phi(x)$ to
+within $2.3\cdot10^{-6}$.}\label{tab:upper}
+\end{table}
+
+\begin{remark}
+The width $1.286114748407-1.286112477243=2.27\cdot10^{-6}$ of the enclosure for $c$ is, to three digits, the cost
+$c\,(1-\lambda)\sqrt3\,e^{-3/2}/\Phi(\sqrt3)=2.2712\cdot10^{-6}$ of the dilation at $\sqrt3$ (computed by
+\code{constants.py}); it is limited by the size of the dilation, not by $W$. With the same $W$ the verification does not
+succeed for $p=22$ (Section~\ref{sec:controls}).
+\end{remark}
+
+\subsection{Controls and cross-checks}\label{sec:controls}
+The following runs are evidence that the verifier is not vacuous and that its formulas are implemented correctly; they
+are not part of the proof.
+
+\emph{A provably false claim is rejected.} For $x\in(1,\sqrt2)$ let $Y_1(x)=\big((1+x^2)-2x\sqrt{2-x^2}\big)/(x^2-1)$,
+the smaller root of $M[1,Y]=x$. If $Y_1(x)\ge\sqrt3$, then~\ref{N2}(a), \ref{N5}, \ref{N6} and Theorem~\ref{thmA} give
+$\BB(x)\ge\frac14+\frac c2\Phi(Y_1(x))\ge\frac14+\frac{c_W}2\Phi(Y_1(x))$. The script \code{negclaim.py} compares this
+lower bound with the upper bound $\Wup(\lo(\lambda x))\ge W(\lambda x)$, in ball arithmetic, at the midpoints $x$ of
+the cells of $W_*$ inside $(1.4054,1.4076)$, and prints the largest difference. For $p=34$ it is
+$+2.264\cdot10^{-10}>0$; then $\BB(x)>W(\lambda x)$, so $W(\lambda\,\cdot)$ is not a supersolution (by~\ref{N2}(b)),
+and indeed the verifier, run by \code{negtest\_full.py} at $p=34$ with $3\cdot10^4$ boxes per strip, reports failures
+in $191$ of the $192$ strips. For $p=21$ and $p=30$ the difference is $-3.07\cdot10^{-7}$ and $-3.59\cdot10^{-10}$, so
+this test gives no contradiction there.
+
+\emph{The verifier does not certify $p=22$.} With $p=22$ the candidate bound would be $c\le1.286113612825$, but five
+strips contain failed boxes: one near $(y,\tau)=(1.0011,0.0011)$ (depth limit) and four that exhaust the box budget
+near $(1.0416,0.0425)$, $(1.1076,0.0228)$, $(1.1307,0.0468)$ and $(1.1544,0.0240)$, which are kinks of $W_*$ together
+with their extremal splitting parameters (Section~\ref{sec:numerics}). Whether $W(\lambda\,\cdot)$ is a supersolution
+for $p=22$ is not decided.
+
+\emph{Floating-point cross-checks.} \code{upper\_selftest.py}: on $3000$ random boxes, the bound of test (B) never
+exceeds the sampled minimum of $g$, and the chosen lines satisfy their inequalities at all sample points; a dense
+sampling ($1199\times6000$ points) of $D$ on $[1,x^*]\times[\tau_0,0.999]$ with an independent implementation of $W$
+gives $\min D=5.09\cdot10^{-13}>0$ at $(1.00122,0.00120)$, and $\min h/\tau^2=9.44\cdot10^{-8}>0$ on samples of the
+small-$\tau$ region. It also prints four warnings that sampled values of $m,a,b$ exceed the computed ranges by more
+than $10^{-15}$; these occur for $\tau>0.92$, where $|b|\approx7$ and the floating-point evaluation of the samples has
+errors of that size, and \code{range\_recheck.py} re-evaluates those samples with $40$ significant digits and finds all
+of them inside the computed ranges. \code{upper\_selftest2.py} and \code{upper\_selftest3.py} compare $g$, the
+first-order terms and the Hessian enclosures with $40$-digit numerical differentiation (on an earlier, coarser
+certificate \code{lr\_u3200.npz} with $p=16$), and check the identity of Lemma~\ref{lem:hprime} at $20$ random points
+(relative error $<10^{-20}$). \code{upper\_selftest4.py} checks test (C): $2243$ random ranges, $2832$ Taylor bounds,
+no violation.
+
+\section{Numerical structure of $\BB$ on $(1,\sqrt3)$ (evidence only)}\label{sec:numerics}
+Everything in this section is numerical observation about the lower solution $W_*$ of Theorem~\ref{thmA}, except
+Lemma~\ref{lem:chain}. The data are produced by \code{structure\_survey.py} and \code{chain\_value.py}
+(Section~\ref{sec:replay}).
+
+\subsection{Extremal splittings}
+For each interior node $x_k$ of $W_*$ we computed in floating point the splitting parameter $\tau$ that maximizes
+$\frac12[W(X(x_k,-\tau))+W(X(x_k,\tau))]$, using the piecewise linear interpolation of $V_W$. Of the $3033$ interior
+nodes, $1605$ have a best splitting with $\tau\ge0.01$ (``jumps''), and the others have small $\tau$, onto nearby nodes.
+Proposition~\ref{propB} shows that small splittings cannot be extremal for $\BB$ throughout an interval, and we regard
+the small-$\tau$ nodes as the discretization of the parts of $\BB$ between the features described below.
+
+\emph{Long-jump intervals.} The jump nodes with large kinks of $V_W$ form six intervals (Table~\ref{tab:jumps}). On the
+first one, $J_1$, the best splitting is $(1,x_+)$ with $x_+\in[\sqrt3,\infty)$; this suggests that
+$\BB(x)=\frac14+\frac c2\Phi(Y_1(x))$ on an interval around $1.406$, with $Y_1$ as in Section~\ref{sec:controls}. (The
+inequality $\ge$ holds wherever $Y_1(x)\ge\sqrt3$.) On $J_3$ and $J_5$ the left point $x_-$ is close to the right end of
+the previous primary interval ($J_1$, resp.\ $J_3$), while $x_+$ moves.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+interval & $x_-$ & $x_+$ & $\tau$\\
+\midrule
+$J_1=[1.40534,1.40764]$ & $1$ & $[2.5954,2.6471]$ & $[0.624,0.636]$\\
+$J_2=[1.50658,1.50764]$ & $1.4076$ & $[1.6230,1.6255]$ & $[0.107,0.108]$\\
+$J_3=[1.61940,1.63358]$ & $1.4075$ & $[1.9472,2.0000]$ & $[0.261,0.284]$\\
+$J_4=[1.66763,1.66880]$ & $1.6335$ & $[1.7038,1.7063]$ & $[0.035,0.036]$\\
+$J_5=[1.70056,1.70950]$ & $1.6334$ & $[1.7764,1.7970]$ & $[0.071,0.082]$\\
+$J_6=[1.72494,1.72734]$ & $1.7095$ & $[1.7408,1.7458]$ & $[0.016,0.018]$\\
+\bottomrule
+\end{tabular}
+\caption{Intervals of long-jump extremal splittings of $W_*$ (numerical).}\label{tab:jumps}
+\end{table}
+
+\emph{Cascades.} Between $1$ and the left end $q_1\approx1.4053$ of $J_1$, the largest kinks of $V_W$ are located at
+points $x=M[x_-,x_+]$ whose extremal splittings $(x_-,x_+)$ are, to the accuracy of the grid, earlier points of the
+same list, as in the construction of $\cA$ (Table~\ref{tab:cascade}). The kink sizes (jumps of the slope of $V_W$)
+decrease by roughly a factor $10$ from one level to the next. Similar cascades appear between the right end of $J_1$
+and $J_2$ (points $1.4554$, then $1.4311$ and $1.4805$) and between $J_2$ and $J_3$ (points $1.5612$, then $1.5338$
+and $1.5897$). The one-sided slopes of $V_W$ at $\Phi(1)$ are $0.5933$ (last bridge chord) and $1.2270$ (first segment
+of $W_*$), which suggests that $\BB$ has a corner at $x=1$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+level & point $x$ & splitting $(x_-,x_+)$ & kink of $V_W$\\
+\midrule
+1 & $1.17879$--$1.17884$ & $(1,\ 1.4056)$ & $2.7\cdot10^{-3}$\\
+2 & $1.08507$; $1.28388$ & $(1,\ 1.1788)$; $(1.1788,\ 1.4054)$ & $2.5\cdot10^{-4}$; $4.4\cdot10^{-4}$\\
+3 & $1.0416$; $1.1307$; $1.2297$; $1.3421$ & neighbours in levels $\le2$ & $2.7$--$6.3\cdot10^{-5}$\\
+4 & $1.0206$; $1.0631$; $1.1076$; $1.1544$; & neighbours in levels $\le3$ & $3.1$--$8.5\cdot10^{-6}$\\
+  & $1.2039$; $1.2563$; $1.3125$; $1.3731$ & & \\
+\bottomrule
+\end{tabular}
+\caption{The cascade between $1$ and $q_1\approx1.4053$ (numerical). For example $1.0416\approx M[1,1.0851]$ and
+$1.3731\approx M[1.3421,1.4053]$.}\label{tab:cascade}
+\end{table}
+
+\subsection{Chains of splittings and the numerical value of $c$}
+\begin{lemma}\label{lem:chain}
+Let $m\ge2$ and $y_2,\dots,y_m\ge\sqrt3$; put $a_1=1$, $a_k=M[a_{k-1},y_k]$ for $2\le k\le m$, and
+$D_m=\Phi(a_m)-\sum_{k=2}^m2^{k-m-1}\Phi(y_k)$. If $D_m>0$, then $c\ge2^{-m}/D_m$.
+\end{lemma}
+\begin{proof}
+By induction, $\BB(a_k)\ge2^{-k}+c\sum_{i=2}^k2^{i-k-1}\Phi(y_i)$: for $k=1$ this is~\ref{N5}, and $(a_{k-1},a_k,y_k)$
+is a triple, so~\ref{N2}(a) and~\ref{N6} give $\BB(a_k)\ge\frac12\BB(a_{k-1})+\frac c2\Phi(y_k)$. Now use
+$\BB(a_m)\le c\Phi(a_m)$~\ref{N6}.
+\end{proof}
+The best chains we found (by floating-point optimization) are listed in Table~\ref{tab:chain}: $y_2,\dots,y_6$ are
+close to the upper ends of the $x_+$-ranges of $J_1,J_3,J_5,J_6$, and $a_2,\dots,a_5$ close to the right ends of these
+intervals. The chain values, evaluated with $50$ significant digits but not in interval arithmetic, saturate at
+$1.28611247743893$ for $m\ge7$; this is $1.96\cdot10^{-10}$ above the bound of Theorem~\ref{thmA}. We take this as
+evidence that $c\approx1.2861124774$, but we have not certified these values, and we do not know whether chains can
+reach $c$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$m$ & $y_m$ & $a_m$ & $2^{-m}/D_m$\\
+\midrule
+2 & 2.64385025 & 1.40750651849947 & 1.285427777780938\\
+3 & 1.99926818 & 1.63338930049245 & 1.286109865584691\\
+4 & 1.79695936 & 1.70946672567991 & 1.286112474499208\\
+5 & 1.74586858 & 1.72738155844905 & 1.286112477436773\\
+6 & 1.73472176 & 1.73104000102122 & 1.286112477438928\\
+7 & 1.73267513 & 1.73185698671398 & 1.28611247743893\phantom{0}\\
+8--10 & 1.73220387, 1.73208450, 1.73205916 & $\to\sqrt3$ & 1.28611247743893\phantom{0}\\
+\bottomrule
+\end{tabular}
+\caption{Chain values of Lemma~\ref{lem:chain} (numerical, $50$-digit floating point; \code{chain\_value.py}).}
+\label{tab:chain}
+\end{table}
+
+\section{Open questions}\label{sec:questions}
+\begin{question}
+What is the exact value (a closed form) of $c$? Numerically $c\approx1.2861124774$.
+\end{question}
+\begin{question}
+Let $c_{\mathrm{ch}}$ be the supremum of the chain values $2^{-m}/D_m$ of Lemma~\ref{lem:chain} over all $m$ and all
+$y_2,\dots,y_m\ge\sqrt3$. Is $c=c_{\mathrm{ch}}$? More generally, is $\BB(\sqrt3)$ attained by finite trees of
+splittings whose leaves lie in $\{1\}\cup[\sqrt3,\infty)$?
+\end{question}
+\begin{question}
+Is $\BB(x)=\frac14+\frac c2\Phi(Y_1(x))$ on a nondegenerate interval around $1.406$? Is $\BB$ on $[1,q_1]$ given by a
+suspension-bridge construction from its values at $1$ and at $q_1$, as Table~\ref{tab:cascade} suggests? Is $\BB$
+non-differentiable at $x=1$?
+\end{question}
+\begin{question}
+Can Theorem~\ref{thmC} be proved without~\ref{N7}, for instance from a hand proof of the inequality
+of~\cite[\S4.5]{NVV}, or from upper bounds for $\BB$ on $[0,1]$ that do not use~\ref{N7}?
+\end{question}
+
+\section{Replay of the computations}\label{sec:replay}
+The directory \code{code/} contains the data file \code{rf2f.npz} ($0.86$\,MB; nodes, stored values, enclosures of
+$\Phi$ at the nodes, grid, splitting parameters, bridge level), the scripts, their outputs \code{out\_*.txt}, the run
+times \code{timings.txt}, and \code{MD5SUMS.txt}. The script \code{bash replay.sh} reruns everything; it requires
+Python~3 with NumPy, SciPy, mpmath and python-flint (tested with Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0,
+python-flint 0.9.0) and $8$ cores for the two parallel scripts. Table~\ref{tab:replay} lists the steps.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.43\textwidth}p{0.09\textwidth}p{0.42\textwidth}@{}}
+\toprule
+command & time & result\\
+\midrule
+\code{check\_lower.py rf2f.npz} & 13 s & Theorem~\ref{thmA}(i): $191$ sweeps, stored values dominated, $c\ge
+1.286112477243329$\\
+\code{upper\_verify.py rf2f.npz 21 14 192} & 9 s & Theorem~\ref{thmC}: $3035$ nodes, $329{,}369$ boxes, $0$ failures,
+$c\le1.286114748407$\\
+\code{structure.py rf2f.npz 21} & 3 s & kinks of $V_W$; enclosure table (nearest rounding)\\
+\code{enclosure\_table.py rf2f.npz 21} & $<1$ s & Tables~\ref{tab:lower} and~\ref{tab:upper} (outward rounding)\\
+\code{constants.py} & $<1$ s & constants of Sections~\ref{sec:known}, \ref{sec:introC}, \ref{sec:upper}\\
+\code{negclaim.py rf2f.npz} $p$, $p=21,30,34$ & 1 s & $-3.07\cdot10^{-7}$, $-3.59\cdot10^{-10}$, $+2.26\cdot10^{-10}$\\
+\code{negtest\_full.py rf2f.npz 34 192 30000} & 198 s & failures in $191$ of $192$ strips\\
+\code{upper\_selftest.py rf2f.npz 21 14} & 4 s & no violation; $4$ range warnings\\
+\code{range\_recheck.py out\_selftest1.txt rf2f.npz 21 14} & $<1$ s & the $4$ warnings are rounding artefacts\\
+\code{upper\_selftest2.py}, \code{upper\_selftest3.py} & 3 s & formulas confirmed\\
+\code{upper\_selftest4.py rf2f.npz 21 14} & 2 s & no violation\\
+\code{structure\_survey.py rf2f.npz 0.01} & 7 s & Tables~\ref{tab:jumps}, \ref{tab:cascade}\\
+\code{chain\_value.py} & $<1$ s & Table~\ref{tab:chain}\\
+\code{upper\_verify.py rf2f.npz 22 14 192} & 562 s & $5$ strips with failures\\
+\bottomrule
+\end{tabular}
+\caption{The steps of \code{replay.sh} (each command preceded by \code{python3}); times are wall-clock times of one
+replay on an 8-core machine.}\label{tab:replay}
+\end{table}
+
+\section*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{CWW} S.-Y. A. Chang, J. M. Wilson, T. H. Wolff, Some weighted norm inequalities concerning the Schr\"odinger
+operators, \emph{Comment.\ Math.\ Helv.} \textbf{60} (1985), no.~1, 217--246.
+
+\bibitem{Iv} P. Ivanisvili, Short, computer-free proofs of three nonlinear-mean inequalities of Nazarov, Vasyunin and
+Volberg, unpublished note, October 2026.
+
+\bibitem{IT} P. Ivanisvili, S. Treil, Superexponential estimates and weighted lower bounds for the square function,
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{372} (2019), no.~2, 1139--1157; arXiv:1711.07084.
+
+\bibitem{Joh} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans.\
+Comput.} \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem{NVV} F. Nazarov, V. Vasyunin, A. Volberg, On a Bellman function associated with the Chang--Wilson--Wolff
+theorem: a case study, \emph{St.\ Petersburg Math.\ J.} \textbf{33} (2022), no.~4, 633--659; arXiv:2204.01336.
+
+\bibitem{SVZZ} D. Stolyarov, V. Vasyunin, P. Zatitskiy, I. Zlotnikov, Sharp moment estimates for martingales with
+uniformly bounded square functions, \emph{Math.\ Z.} \textbf{302} (2022), no.~1, 181--217.
+
+\end{thebibliography}
+\end{document}
