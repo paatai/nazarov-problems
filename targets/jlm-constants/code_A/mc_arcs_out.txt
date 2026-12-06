@@ -1,0 +1,21 @@
+R=8.0: samples=3000, M=32768, mean(n-R^2)=-0.0183 (se 0.0309), Var n/R=0.3588 (c1=0.3685), skew=+0.0262, exkurt=-0.0718
+   L=  1.000: mean delta=-0.0023, Var delta/L=1.5439 (2 pi c1=2.3152), 4th cumulant/L=+1.5062
+   L=  2.000: mean delta=-0.0047, Var delta/L=1.9148 (2 pi c1=2.3152), 4th cumulant/L=-2.1641
+   L=  4.001: mean delta=-0.0147, Var delta/L=2.1198 (2 pi c1=2.3152), 4th cumulant/L=-4.9192
+   L=  8.000: mean delta=-0.0294, Var delta/L=2.2168 (2 pi c1=2.3152), 4th cumulant/L=-5.4531
+   L= 15.999: mean delta=-0.0587, Var delta/L=2.2445 (2 pi c1=2.3152), 4th cumulant/L=-3.7818
+   L= 32.000: mean delta=-0.1736, Var delta/L=2.3172 (2 pi c1=2.3152), 4th cumulant/L=+1.4893
+R=16.0: samples=3000, M=131072, mean(n-R^2)=+0.0050 (se 0.0443), Var n/R=0.3673 (c1=0.3685), skew=+0.0048, exkurt=+0.0501
+   L=  1.000: mean delta=+0.0002, Var delta/L=1.5418 (2 pi c1=2.3152), 4th cumulant/L=+1.4739
+   L=  2.000: mean delta=+0.0004, Var delta/L=1.9028 (2 pi c1=2.3152), 4th cumulant/L=-2.2664
+   L=  4.000: mean delta=+0.0008, Var delta/L=2.0920 (2 pi c1=2.3152), 4th cumulant/L=-4.1675
+   L=  8.000: mean delta=+0.0029, Var delta/L=2.1981 (2 pi c1=2.3152), 4th cumulant/L=-4.4333
+   L= 16.000: mean delta=+0.0058, Var delta/L=2.2442 (2 pi c1=2.3152), 4th cumulant/L=-3.6663
+   L= 32.000: mean delta=+0.0115, Var delta/L=2.2831 (2 pi c1=2.3152), 4th cumulant/L=+8.3071
+R=24.0: samples=3000, M=262144, mean(n-R^2)=-0.0350 (se 0.0533), Var n/R=0.3547 (c1=0.3685), skew=+0.0176, exkurt=+0.1851
+   L=  1.000: mean delta=-0.0015, Var delta/L=1.5393 (2 pi c1=2.3152), 4th cumulant/L=+1.4453
+   L=  2.000: mean delta=-0.0030, Var delta/L=1.9058 (2 pi c1=2.3152), 4th cumulant/L=-2.2370
+   L=  4.000: mean delta=-0.0066, Var delta/L=2.1077 (2 pi c1=2.3152), 4th cumulant/L=-4.2697
+   L=  8.000: mean delta=-0.0082, Var delta/L=2.2107 (2 pi c1=2.3152), 4th cumulant/L=-5.2635
+   L= 16.000: mean delta=-0.0165, Var delta/L=2.2537 (2 pi c1=2.3152), 4th cumulant/L=-5.0711
+   L= 32.000: mean delta=-0.0119, Var delta/L=2.2966 (2 pi c1=2.3152), 4th cumulant/L=-9.2435

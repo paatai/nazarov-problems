@@ -1,7 +1,8 @@
-"""Independent check of the double edge in GEF sample 201963 (no patches): direct series summation of
+"""Independent check of a double edge in a GEF sample (no patches): direct series summation of
 f = sum xi_n z^n / sqrt(n!), critical points refined in 30-digit arithmetic, separatrices re-traced with an
 adaptive Runge-Kutta solver on h = f'/f evaluated from the series in double precision.
-Usage: python3 verify_double.py"""
+Usage: python3 verify_double.py [SEED s1x s1y s2x s2y mx my m1x m1y m2x m2y ax ay bx by]   (default: sample 201963)
+(s1, s2: the two saddles; m: lens maximum; m1, m2: the other maxima of s1, s2; a, b: the two zeros)"""
 import os
 import sys
 
@@ -15,7 +16,7 @@ import mpmath as mp
 from scipy.integrate import solve_ivp
 from scipy.special import gammaln
 
-SEED, K = 201963, 1100
+SEED, K = (int(sys.argv[1]) if len(sys.argv) > 1 else 201963), 1100
 rng = np.random.default_rng(SEED)
 x = rng.standard_normal(2 * K)
 xi = (x[0::2] + 1j * x[1::2]) / math.sqrt(2.0)
@@ -106,10 +107,15 @@ def trace(z0, sign, targets, rc, smax=30.0):
 
 
 if __name__ == "__main__":
-    s_in = [complex(-4.760226417864, -14.756922830), complex(-4.700756974638, -14.904910842)]
-    m_in = [complex(-4.72337606704655, -14.840218430032634), complex(-5.858178233857272, -13.702048227171774),
-            complex(-5.679035344608999, -16.87711243939018)]
-    z_in = [complex(-5.641852856919965, -15.525672158799274), complex(-3.5222847387787524, -14.039181314128527)]
+    if len(sys.argv) > 2:
+        v = [float(t) for t in sys.argv[2:16]]
+        pts = [complex(v[2 * i], v[2 * i + 1]) for i in range(7)]
+        s_in, m_in, z_in = pts[0:2], pts[2:5], pts[5:7]
+    else:
+        s_in = [complex(-4.760226417864, -14.756922830), complex(-4.700756974638, -14.904910842)]
+        m_in = [complex(-4.72337606704655, -14.840218430032634), complex(-5.858178233857272, -13.702048227171774),
+                complex(-5.679035344608999, -16.87711243939018)]
+        z_in = [complex(-5.641852856919965, -15.525672158799274), complex(-3.5222847387787524, -14.039181314128527)]
     out = dict(seed=SEED, K=K, saddles=[], maxima=[], zeros=[])
     S = [refine(s) for s in s_in]
     Mx = [refine(m) for m in m_in]
@@ -134,8 +140,8 @@ if __name__ == "__main__":
         ends.append(e)
     out["separatrix_ends"] = ends
     out["note"] = ("ends: [target index, arc length]; descending targets = zeros a,b (indices 0,1); ascending targets "
-                   "= maxima [m (lens), m_up, m_down] (indices 0,1,2); -1 = not reached within the arc length limit")
+                   "= maxima [m (lens), m1, m2] (indices 0,1,2); -1 = not reached within the arc length limit")
     print(json.dumps(out, indent=1))
     here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "results", "double_201963_independent.json"), "w") as fh:
+    with open(os.path.join(here, "results", f"double_{SEED}_independent.json"), "w") as fh:
         json.dump(out, fh, indent=1)

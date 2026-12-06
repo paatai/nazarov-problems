@@ -133,7 +133,13 @@ $$C'=\cot^2\alpha,\qquad C=\frac1{2\sin^2(\alpha/2)}=\frac1{1-\cos\alpha},\qquad
 
 - $\mathrm{Out}\le8(\log c+\frac32)/c$, from the three ranges $[0,1]$, $[1,c]$, $[c,\infty)$.
 - $\mathrm{In}\ge\sqrt\pi(1-e^{-c})^2\operatorname{erf}(\sqrt c)\,e^{2c}c^{-3/2}$, using restriction to $[c/2,c]$, $c^2-w^2\le2c(c-w)$ and the substitution $s=u^2/2$.
-- Case $c\ge2$: $(1-e^{-2})^2\operatorname{erf}\sqrt2=0.71363$; $h(2)=1.55079$; $h'<0$ for $c>e^{1/2}$; $\frac8{\sqrt\pi}\cdot\frac{1.56}{0.71}=9.917$.
+- Dividing the two bounds gives the constructor's bound
+$$1-\lambda_0(c)\le B(c):=\frac8{\sqrt\pi}\cdot\frac{(\log c+\frac32)\sqrt c\,e^{-2c}}{(1-e^{-c})^2\operatorname{erf}\sqrt c}.$$
+- Case $c\ge2$, with $h(c):=(\log c+\frac32)/\sqrt c$. The four checks:
+  - $(1-e^{-2})^2\operatorname{erf}\sqrt2=0.71363$;
+  - $h(2)=1.55079$;
+  - $h'(c)=c^{-3/2}(\frac14-\frac12\log c)<0$ for $c>e^{1/2}$;
+  - $\frac8{\sqrt\pi}\cdot\frac{1.56}{0.71}=9.917$.
 
 **Size of the Kaiser–Bessel defect** (my derivation).
 
@@ -229,8 +235,13 @@ $$C'(E,\Sigma)\le\frac{2(1+\delta)(1+2\delta)}{\delta^2}\cdot\frac{L}{a^2}\cdot\
 **Its proof.**
 
 - Symmetrize: $Q(t)=\frac12(R(t)+R(-t))$ lies in the class with parameter $2s$. Apply the even case at the point $0$, then shift.
-- The even case at $0$ is inequality (1.1) of Erdélyi's 1992 paper (complex coefficients, $s\in(0,2\pi)$).
-- The arXiv text writes "then $R\in\mathcal T_n^c(2s)$" where $Q$ is meant. This misprint is harmless.
+- The even case at $0$ is inequality (1.1): $|Q(0)|\le T_{2n}(\sec(s/4))$ for $s\in(0,2\pi)$.
+- Erdélyi's text is inconsistent about where (1.1) comes from.
+  - His introduction credits the complex case to his 1992 paper.
+  - His Lemmas 3.1–3.2 credit only the real case to that paper, and prove the complex extension in 2019.
+- The proof has two harmless misprints:
+  - "then $R\in\mathcal T_n^c(2s)$", where $Q$ is meant;
+  - "for every even $R$" in (4.8), where every $R$ is meant.
 
 ### 3.3 Proof re-derivation: correct
 
@@ -304,11 +315,14 @@ Hence, for every $\eta>0$, $C(E,\Sigma),C'(E,\Sigma)\le A_\eta e^{(\pi+\eta)L}$ 
 - **G3.** Constructor §12.6, last sentence, and the `NOTE.md` ledger entry of 2026-12-06 00:12. Current text: "exponent 2π unconditionally …; sharp π conditional on an unrefereed 2026 preprint". Replace with: "exponent $\pi+\eta$ unconditionally (sharp); the $O((1+L)e^{\pi L})$ form conditional on the preprint".
 - **G4.** `literature.md` V6.
   - Retag Erdélyi as [read] and add Tikhonov–Yuditskii.
-  - Record that Erdélyi's 1992 paper (T. Erdélyi, *Remez-type inequalities on the size of generalized polynomials*, J. London Math. Soc. 45 (1992) 255–264) already contains two relevant results. The first is inequality (1.1), the even complex case at the point $0$, from which Theorem 2.3 follows in two lines. The second, per Erdélyi's 2019 remark, is the real-coefficient case of Theorem 2.3; his text says "Theorem 2.2", evidently a misprint, since the remark concerns $R$ and $s\in(0,\pi)$.
+  - Record that Erdélyi's 1992 paper already contains the real-coefficient case of Theorem 2.3. The paper is T. Erdélyi, *Remez-type inequalities on the size of generalized polynomials*, J. London Math. Soc. 45 (1992) 255–264.
+  - The source for this is Erdélyi's 2019 remark. His text there says "Theorem 2.2", evidently a misprint, because the remark concerns $R$ and $s\in(0,\pi)$.
+  - Whether the 1992 paper also covers complex coefficients is unclear (§3.2).
+  - The real case suffices for AB3's exponent $2\pi$, by applying it to $|p|^2$ (G5).
   - This bears on folklore risk (§4.2).
 - **G5** (optional).
   - Relax $\beta<\frac12$ to $\beta<1$ when Tikhonov–Yuditskii is used.
-  - Note that applying a Remez inequality to the real trigonometric polynomial $|p|^2$, of degree $n-1$, gives the same exponents and avoids the half-integer degree bookkeeping of step 6.
+  - Note the alternative of applying a Remez inequality to $|p|^2$, a real trigonometric polynomial of degree $n-1$. This gives the same exponents, with $n-1$ in place of $n$. It needs only the real-coefficient case of Erdélyi's Theorem 2.3, and it avoids the half-integer degree bookkeeping of step 6.
 
 ---
 
@@ -357,7 +371,7 @@ I looked for an explicit exponent below $w\approx10.59$ when one set is an inter
 **Opinion.**
 
 - **NEW AS FAR AS WE CAN TELL**, both for $2\pi$ and for the upgraded $\pi$.
-- **Folklore risk for $2\pi$: moderate to high.** Replacing the Turán lemma by a Remez inequality when the lattice frequencies are consecutive is natural, and the needed inequality is in Erdélyi's 1992 paper.
+- **Folklore risk for $2\pi$: moderate to high.** Replacing the Turán lemma by a Remez inequality when the lattice frequencies are consecutive is natural, and the needed inequality is in Erdélyi's 1992 paper (in its real-coefficient form, applied to $|p|^2$).
 - **Folklore risk for $\pi$: moderate.** It needs the 2020 sharp Remez inequality, and it settles the one-interval case of the corrected conjecture with the sharp exponent. This is the result worth writing up.
 
 ---

@@ -13,4 +13,18 @@ conjectured C ≤ A_δ e^{(π/2+δ)|E||Σ|} is false (also for C′). (AB3, unco
   (C ≤ 2e^{πT}+3/2; exponent π²/2+δ) are NOT yet audited.
 
 ## Hostile audit
-- Pending (`audit_hostile.md`).
+- Agent: fresh subagent, 2026-12-06 00:12 PT. File: `audit_hostile.md`.
+- AB1: **VALID** (two-projection identity, scaling c = (π/2)|E||Σ|, Kaiser–Bessel bound, harmonic-measure bound all re-derived;
+  mpmath numerics confirm all constants for c ∈ [1, 50]; the refuted inequality also appears in the published 1993 paper).
+  NOVELTY/FOLKLORE RISK: HIGH — follows from Nazarov's own angle formulas + Fuchs (1964); Kulikov (arXiv:2603.07407) already points out
+  the factor-of-two gap. Present as a remark.
+- AB3 (unconditional, exponent 2π+η when one set is an interval): **VALID WITH FIXES** (correct whichever set is the interval; Erdélyi's
+  theorem quoted exactly). Main fix/observation: the exponent π+η (stated as conditional on an unrefereed preprint) is in fact
+  unconditional by Tikhonov–Yuditskii (Constr. Approx. 2020) and sharp. Novelty: nothing below Nazarov's 10.59 found in the literature;
+  folklore risk moderate-to-high for 2π, moderate for π.
+
+## Conclusion
+- AB1: hostile VALID + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 00:55 PT — to be presented
+  as a remark (high folklore risk; cf. Kulikov 2026).
+- AB3 (2π): hostile VALID WITH FIXES + blind VALID ⇒ **verified**, 2026-12-06 00:55 PT.
+- AB3′ (sharp π when one set is an interval, via Tikhonov–Yuditskii 2020): **claimed, audit pending** (separate verification launched).

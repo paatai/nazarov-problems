@@ -25,3 +25,23 @@ Lipschitz G with small Lipschitz constant (answers Nazarov–Zumbrun 2022, §5, 
 Both the hostile audit and the blind reconstruction rate Theorem B1 VALID. Status: **verified (passed hostile audit and blind
 reconstruction)**, 2026-12-05 23:20 PT.
 
+
+---
+
+# Further claims of constructor_B.md (alternative constructions and positive results)
+Claims: (C1) counterexample with A = multiplication by s on L²(0,1) (and variants: compact diagonal A, indefinite kinetic A = ξ₁/⟨ξ⟩);
+(C2) A ≤ 0 ⇒ backward uniqueness for small-Lipschitz G; (C3) A ≥ 0 and G linear (small norm) or a C² gradient map ⇒ backward uniqueness.
+
+## Blind reconstruction (level 1)
+- Agent: fresh subagent, 2026-12-05 23:57 PT. File: `blind_reconstruction_B.md`.
+- (C1) VALID: same counterexample built independently (bump moving toward s = 0 in log s + Lipschitz extension); constructor's identity,
+  constants and endpoint case checked; numerically worst Lipschitz ratio ≈ 0.13γ.
+- (C2) VALID: same energy argument; Lip(G) < 1 suffices.
+- (C3-linear) VALID: constructor's proof assumes A injective (not in the claim); the reconstructor's proof needs neither injectivity nor
+  A ≥ 0 — norm < 1 suffices for any bounded self-adjoint A.
+- (C3-gradient) VALID: constructor's proof assumes A injective and C¹ solutions (only obtained for C^∞ G); the reconstructor's version
+  drops both (NZ's H¹ smoothing holds for any small-Lipschitz G; C² G suffices).
+- Note: the constructor's proofs of (C3) are correct but narrower than the stated claim.
+
+## Hostile audit
+- Pending (`audit_hostile_B.md`).

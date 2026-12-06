@@ -1770,7 +1770,7 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the literal π/2 conjecture fails (exponent π for intervals; close to folklore) and exponent 2π+δ when one set is an interval'
   openness_file: catalog/openness/E1_uncertainty.md
   target: abn-constant
 - id: N132

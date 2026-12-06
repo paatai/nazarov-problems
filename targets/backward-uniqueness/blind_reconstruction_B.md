@@ -185,4 +185,39 @@ gradient G: the non-symmetric transport term −κe^{−v}φ' pushes mass toward
 (C3-linear) proved with Laplace transform and Phragmén–Lindelöf; needs only ‖L‖ < 1, any self-adjoint A.
 (C3-gradient) proved with a frequency function, using A ≥ 0, DG locally Lipschitz (G ∈ C²), γ < 1, and L^∞ solutions.
 
-<!-- CONTINUE -->
+## 5. Phase 2 — comparison with `constructor_B.md` (written after reading it)
+
+**(C1) ↔ constructor T1, C4.1.** It is the same mechanism: a bump in u = log s moving linearly toward s = 0 with amplitude e^{−τ} at
+the local decay rate, with transport speed μ = δ² (my κ) and width δ = √κ, followed by a Kirszbraun extension. Checked line by line:
+formula (3.2) for Ug (agrees with my (4.2) under v ↦ −v); C¹ regularity across t' (needs 1/μ > 1); Lemma 3.2, the exact identity
+‖f − aTf‖² = (1−a)²‖f‖² + a‖f − Tf‖², which is a cleaner, exact form of my cosh(h/κ) inequality; Lemma 3.3, including the end point
+τ₂ = ∞; and Lemmas 3.4–3.5 with (P1), (P2). Numerical spot check (evidence only): the formula for R(c) holds to 7.6·10⁻¹²;
+min ρ(c)/min(c²,1) = 1.25 ≥ 1/3; ‖Γ̃‖ = 1.81 ≤ 1.94 and ‖Γ̃'‖ = 5.70 ≤ 7.17; the exact sup of the Lipschitz ratio is 0.133, 0.0328, 0.0065
+for γ = 1, 1/4, 1/20, always ≤ γ. Kirszbraun–Valentine is used correctly. C4.1's isometry V is correct (for fixed ξ_⊥, ξ₁ ↦ a maps
+(0,∞) onto (0,1); my Section 4 used a needlessly smaller range, which is harmless). **Verdict (C1): VALID.**
+
+**(C2) ↔ constructor P4.2.** Identical energy argument, γ < 1, no smallness of the solutions needed. **Verdict (C2): VALID.**
+
+**(C3)-linear ↔ constructor P5.2.** Their route: A ≥ 0 **injective**, the form k(y,z) = ⟨(I−L)A^{-1/2}y, A^{-1/2}z⟩ on V = Ran A^{1/2},
+an m-sectorial operator, a holomorphic semigroup (Kato VI.2.1, IX.1.24) and the Lions–Magenes lemma. Under its hypotheses the argument
+is correct; the hypotheses of the cited results are met. Scope gap: the claim does not assume A injective, and for non-injective A
+the step A^{1/2}x(a) = 0 ⇒ x(a) = 0 fails. My Section 2 (Laplace transform plus Phragmén–Lindelöf) closes the gap and also removes the
+sign condition: ‖L‖ < 1 suffices for every bounded self-adjoint A. **Verdict (C3-linear): VALID** (for the claim; the written proof
+only covers injective A, and Section 2 here is the complete proof).
+
+**(C3)-gradient ↔ constructor Lemma 5.3′ / P5.3.** Same frequency-function idea (N = D/E with Cauchy–Schwarz for ⟨A·,·⟩). The written
+proof assumes (i) A **injective** (used for "E > 0 iff e ≠ 0") and (ii) **C¹ solutions** with P ∈ C¹ in operator norm. It reaches
+weak L^∞ solutions only "for G as in NZ's main theorem" (C^∞ with bounded derivatives). So for G merely a C² gradient map, as in the
+claim, the written proof does not cover the stated solution class. Both gaps are closed in my Section 3:
+(i) T* := inf{τ : e = 0 a.e. on (τ,∞)} together with (0.3) gives E > 0 on (0,T*) with no injectivity;
+(ii) Lemma R (NZ Steps 1–2 hold for any Lipschitz G with γ < 1) gives x_i ∈ H¹_loc, and the H¹ version of the computation bounds the
+remainder by 2C_K(|x₁'|+|x₂'|)|e|², which is integrable. This needs only D²G continuous, so bounded on the compact trajectory set, and
+no global derivative bounds. **Verdict (C3-gradient): VALID** (for the claim; the written proof covers injective A and C¹ solutions,
+and Section 3 here is the complete proof).
+
+**Items outside (C1)–(C3)** (T4.3, P5.1, R5.4/ML, P5.5) were not part of this reconstruction and were not audited. Nothing in them
+conflicts with Sections 1–4.
+
+**Summary (level 1):** (C1) VALID; (C2) VALID; (C3) VALID, both parts. The constructor's written (C3) proofs need two specified scope
+fixes: drop injectivity of A, and handle weak L^∞ solutions for C² gradient G. Both fixes are written out in Sections 2–3. The linear
+case holds without any sign condition on A.
