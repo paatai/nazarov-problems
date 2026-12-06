@@ -1,2 +1,3 @@
 [model] s=13 n=13 mode=bary units=1014 piece size=78 |G'|=4614 (4.4s)
 [cnf] /tmp/tri/sym_s13_n13_bary_m_1.cnf vars=2325634 (8.3s)
+[cadical] exit=0 status=UNKNOWN time=1200.5s

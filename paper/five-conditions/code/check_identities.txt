@@ -14,7 +14,7 @@ OK    (D_I v)(D_I w)-term: |D v||D w| = 4|xy| s, sg=-1
 OK    B(a,b,K) = b(3s/4 + (K - s)^2/(4s))
 OK    (1.2) increment: (D_I w)^2 <v>_I = 4 y^2 s b
 OK    constant of Theorem 3.2: (16/3)(Q + T/4 + 5T/16) = (16/3)Q + 3T
-OK    Corollary 3.3: (16/3)Q + 3(sqrt T' + 4 sqrt Q)^2 = (160/3)Q + 24 sqrt(QT') + 3T'
+OK    Corollary 3.3 (Ts = strict (T1) constant): (16/3)Q + 3(sqrt Ts + 4 sqrt Q)^2 = (160/3)Q + 24 sqrt(Q Ts) + 3Ts
 == Section 4: the dyadic logarithm
 OK    <W>_{J_k} = sum_{i>=0} (k+1+i) 2^(-i-1) = k+2
 OK    int_0^1 W = sum_{k>=0} (k+1) 2^(-k-1) = 2
@@ -35,7 +35,7 @@ OK    (1.2) at J_n: 4(1-eta)^2 sum_{i<L-n} (1-eta/2)^i = 8(1-eta)^2(1-(1-eta/2)^
 OK    (1.3) series bound: 4(1-eta)^2(2-eta)^-2 / (1 - 1/(2(2-eta))) = 8(1-eta)^2/((2-eta)(3-2eta))
 OK    (T2) series: 4(1-eta)^2/(2-eta) * sum_j (2-eta)^-j = 4(1-eta)
 OK    (T1) diagonal: 16(1-eta)^4/(2-eta)^2 * (3-2eta)/(2-eta) * (1/2) * sum_m (1-eta/2)^m = 16(1-eta)^4(3-2eta)(2-eta)^-3 (1-(1-eta/2)^L)/eta
-== Section 7 (under verification): identities
+== Section 7: identities
 OK    (7.1): E_w f(child) - E_v f(child) = ((y-x)/2)(f(I-) - f(I+))
 OK    Lemma 7.3: E_w Phi(child) - Phi = D - ell, sg=1
 OK    Lemma 7.3: E_v Phi(child) - Phi = D' - ell, sg=1

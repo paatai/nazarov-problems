@@ -46,11 +46,25 @@ trees: 4446, of which compared with the brute-force evaluation: 3300
 exact identities checked: 513102, exact inequalities checked: 3471030; no failure
 largest ratio C12/((16/3)Q+3T) per family: uniform 0.41682, heavy 0.34764, one-weight 0.11885, spikes 0.74677, cascade 0.53383, spine-random 0.68324
 
-Remark 3.4, extremal spine family (c = 1/9, y = 1 - 2^-40 on the left spine):
-  N= 4: C12/((16/3)Q+3T) = 0.744485   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.744485)
-  N= 6: C12/((16/3)Q+3T) = 0.781710   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.781710)
-  N= 8: C12/((16/3)Q+3T) = 0.791016   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.791016)
-  N=10: C12/((16/3)Q+3T) = 0.793342   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.793342)
+Remark 3.4, extremal spine family on [0, 1) (c = 1/9, y = 1 - 2^-40 on the left spine); sup over dyadic J in [0, 1):
+  N= 4: C12/((16/3)Q+3T) = 0.744485, attained at [0,1)   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.744485)
+  N= 6: C12/((16/3)Q+3T) = 0.781710, attained at [0,1)   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.781710)
+  N= 8: C12/((16/3)Q+3T) = 0.791016, attained at [0,1)   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.791016)
+  N=10: C12/((16/3)Q+3T) = 0.793342, attained at [0,1)   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.793342)
+
+Remark 3.4 itself, on windows [0, 2^m), eps = 2^-30.  Checked exactly: P/b at J_k = [0, 2^-k) equals 4(2^n - 2^k)/(1 + 2^-k eps)
+  for -m <= k <= n, Q = (1-c)(2^n + eps), T = 8c^2 2^n/(1 + 2^(1-n) eps).  Sup over dyadic J in [0, 2^m):
+  c=1/9 n= 2 m= 0: C12/((16/3)Q+3T) = 0.595588, attained at [0,1)   ((27/34)(1-2^-(n+m)) = 0.595588)
+  c=1/9 n= 2 m= 6: C12/((16/3)Q+3T) = 0.791016, attained at [0,64)   ((27/34)(1-2^-(n+m)) = 0.791016)
+  c=1/9 n= 2 m=12: C12/((16/3)Q+3T) = 0.794066, attained at [0,4096)   ((27/34)(1-2^-(n+m)) = 0.794069)
+  c=1/9 n= 6 m= 0: C12/((16/3)Q+3T) = 0.781710, attained at [0,1)   ((27/34)(1-2^-(n+m)) = 0.781710)
+  c=1/9 n= 6 m= 3: C12/((16/3)Q+3T) = 0.792567, attained at [0,8)   ((27/34)(1-2^-(n+m)) = 0.792567)
+  c=1/9 n= 6 m= 6: C12/((16/3)Q+3T) = 0.793924, attained at [0,64)   ((27/34)(1-2^-(n+m)) = 0.793924)
+  c=1/9 n= 6 m= 8: C12/((16/3)Q+3T) = 0.794069, attained at [0,256)   ((27/34)(1-2^-(n+m)) = 0.794069)
+  c=0   n= 2 m= 0: T = 0, C12/Q = 3.000000, attained at [0,1)   (4(1-2^-(n+m)) = 3.000000)
+  c=0   n= 2 m=12: T = 0, C12/Q = 3.999741, attained at [0,4096)   (4(1-2^-(n+m)) = 3.999756)
+  c=0   n= 6 m= 0: T = 0, C12/Q = 3.937500, attained at [0,1)   (4(1-2^-(n+m)) = 3.937500)
+  c=0   n= 6 m= 8: T = 0, C12/Q = 3.999755, attained at [0,256)   (4(1-2^-(n+m)) = 3.999756)
 
 Remark 3.4, c = 0 (T = 0): C12/Q
   N= 4: T = 0, C12/Q = 3.750000   (4(1-2^-N) = 3.750000)

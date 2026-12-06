@@ -10,9 +10,9 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem*{thmone}{Theorem 1}
-\newtheorem*{thmtwo}{Theorem 2}
-\newtheorem*{propthree}{Proposition 3}
+\newtheorem*{thmone}{Theorem A}
+\newtheorem*{thmtwo}{Theorem B}
+\newtheorem*{propthree}{Proposition C}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -42,16 +42,16 @@
 \title[Length of the gradient curve to the sink]{Tails of the length of the gradient curve to the sink for the Gaussian entire function potential}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
-\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60F10}
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60F10, 60G60}
 \keywords{Gaussian entire function, gradient flow, travel time, Palm measure, mass transport, large deviations}
 
 \begin{abstract}
 Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg proved that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$, and asked for the order of decay of $\P\{\ell_z>R\}$, where $\ell_z$ is the length of the gradient curve from $z$ to the zero $a_z$ at which it terminates. We prove that $\P\{\ell_z>R\}\le CR^4e^{-4R}$ for $R\ge1$, with $C=1.5\cdot10^6$. Together with $\ell_z\ge|z-a_z|$ and their theorem on the distance to the sink, this gives
 \[
-4R-4\log R-15\ \le\ -\log\P\{\ell_z>R\}\ \le\ C_0R^{8/5}\qquad(R\ge1),
+4R-4\log R-\log(1.5\cdot10^6)\ \le\ -\log\P\{\ell_z>R\}\ \le\ C_0R^{8/5}\qquad(R\ge1),
 \]
 with an absolute constant $C_0$.
-The proof combines three facts. The travel time $\tau_z$ from $z$ to $a_z$ is exponential with mean $\frac12$, as stated by Nazarov, Sodin and Volberg. The travel time from the origin is independent of the landscape $U(a_0+\cdot)$ seen from its sink. The depth of the sink, measured on a small disc on which the gradient deviates from the radial direction by an angle of at most $\pi/3$, has a tail of order $e^{-2K}$ under the Palm law of the zeros. By the Cauchy--Schwarz inequality, $\ell_0-1$ is at most the square root of the travel time times the drop of $U$ before the disc. A long travel time and a deep sink are independent costs that must occur together, and the cheapest way to pay for them costs $\min_{x>0}(2x+2R^2/x)=4R$. We also show that $\E\ell_z=\pi/4$. The order of decay remains open.
+The proof combines three facts. The travel time $\tau_z$ from $z$ to $a_z$ is exponential with mean $\frac12$, as stated by Nazarov, Sodin and Volberg. The travel time from the origin is independent of the landscape $U(a_0+\cdot)$ seen from its sink. The depth of the sink, measured on a small disc on which the gradient deviates from the radial direction by an angle of at most $\pi/3$, has a tail at most $14620\,e^{-2K}$ under the Palm law of the zeros. By the Cauchy--Schwarz inequality, $\ell_0-1$ is at most the square root of the travel time times the drop of $U$ before the disc. A long travel time and a deep sink are independent costs that must occur together, and the cheapest way to pay for them costs $\min_{x>0}(2x+2R^2/x)=4R$. We also show that $\E\ell_z=\pi/4$. The order of decay remains open.
 \end{abstract}
 
 \maketitle
@@ -84,7 +84,7 @@ Given $z$, consider the gradient curve $\Gamma_z$ that passes through the point 
 An interesting characteristic of the ``random landscape'' of the potential $U$ is the time $\tau_z$ needed for the point $z$ to roll down to the sink $a_z$ along the gradient curve $\Gamma_z$. By analogy with some models from astrophysics, Michael Douglas asked us about the \emph{order of decay of the tails $\P\{\tau_z>t\}$ as $t\to\infty$}. Since $\operatorname{div}(\nabla U)=-2$ everywhere on $\C\setminus\cZ_f$, one can show using Liouville's theorem that this probability \emph{equals} $e^{-2t}$ (cf.\ Section~8). The length $l$ measured along the gradient curve and the travel time $\tau$ are connected by relation $\frac{dl}{d\tau}=|\nabla U|$. Since we know the distribution of the gradient field (recall that $\nabla U=\overline{\frac{f'(z)}{f(z)}}-z$), it looks tempting to use this information to simplify the proofs of our main results and to achieve a better understanding of the properties of the random partition.
 \end{quote}
 
-Precisely, if $z$ lies in a basin and is not a zero, and $Z_z(\tau)$ is the gradient curve with $Z_z(0)=z$, then $\tau_z$ is the time at which $Z_z$ reaches $a_z$ and
+In the quotation, Section~8 refers to \cite[\S8]{NSV07}. Precisely, if $z$ lies in a basin and is not a zero, and $Z_z(\tau)$ is the gradient curve with $Z_z(0)=z$, then $\tau_z$ is the time at which $Z_z$ reaches $a_z$ and
 \[
 \ell_z=\int_0^{\tau_z}|\nabla U(Z_z(\tau))|\,d\tau .
 \]
@@ -110,12 +110,12 @@ There is an absolute constant $C_0$ such that for $R\ge1$
 \end{corollary}
 
 \begin{proof}
-The lower bound is Theorem~1. A curve is at least as long as the distance between its endpoints, so $\ell_z\ge|z-a_z|$, and the upper bound follows from the lower bound in \eqref{eq:nsv-distance}.
+The lower bound is Theorem~A. A curve is at least as long as the distance between its endpoints, so $\ell_z\ge|z-a_z|$, and the upper bound follows from the lower bound in \eqref{eq:nsv-distance}.
 \end{proof}
 
 Thus $\Lambda(R)$ grows at least linearly and at most like $R^{8/5}$. We do not know its order, and Question~12.2 remains open; Section~\ref{sec:gap} discusses what is missing.
 
-The proof of Theorem~1 rests on a property of the travel time. Let $a_0$ be the zero whose basin contains the origin and $\tau_0$ the travel time from $0$ to $a_0$. For $w\in\C$ put $T_wf(z)=f(z+w)e^{-z\bar w-|w|^2/2}$. Then $U_{T_wf}(z)=U_f(z+w)$, so $T_{a_0}f$ describes, up to a unimodular constant factor, the landscape $U(a_0+\cdot)$ seen from the sink. A function $\varphi$ on the space $H$ of entire functions is \emph{phase invariant} if $\varphi(cg)=\varphi(g)$ whenever $|c|=1$.
+The proof of Theorem~A rests on a property of the travel time. Let $a_0$ be the zero whose basin contains the origin and $\tau_0$ the travel time from $0$ to $a_0$. For $w\in\C$ put $T_wf(z)=f(z+w)e^{-z\bar w-|w|^2/2}$. Then $U_{T_wf}(z)=U_f(z+w)$, so $T_{a_0}f$ describes, up to a unimodular constant factor, the landscape $U(a_0+\cdot)$ seen from the sink. A function $\varphi$ on the space $H$ of entire functions is \emph{phase invariant} if $\varphi(cg)=\varphi(g)$ whenever $|c|=1$.
 
 \begin{thmtwo}
 \begin{itemize}
@@ -132,23 +132,23 @@ Equivalently, $\tau_0$ is independent of the $\sigma$-algebra generated by the r
 For every $z\in\C$, $\E\ell_z=\pi/4$ and $\E\tau_z=\frac12$.
 \end{propthree}
 
-\emph{Novelty and related work.} Theorem~2(a) is stated in \cite[\S12.2]{NSV07}, quoted above, with a reference to the area identity $\frac{dA}{dt}=-2A$ of \cite[\S8.1]{NSV07}. The same Liouville computation gives the exponential law of the travel time in gravitational allocation \cite[\S4]{CPPR10a}, \cite[Lemma~4.2]{CPPR10b}, \cite[Lemma~12]{HPZ21}. We include a proof because Theorem~2(b) is proved in the same way. Theorem~2(b) is new as far as we can tell. It follows from the Liouville identity in each basin (Lemma~\ref{lem:liouville}) and the mass transport principle, in the spirit of \cite[Lemma~12 and identity~(1.8)]{HPZ21}, and it is what makes the exponent $4$ in Theorem~1 possible. Proposition~3 is the planar analogue of the identity \cite[(1.8)]{HPZ21}, which equates the mean flow length with a multiple of the mean force for gravitational allocation on the sphere, and of the computation behind \cite[Proposition~6]{HPZ21}, where the bound $\sqrt\pi/4$ for the mean allocation distance to the zeros of the spherical Gaussian polynomial at unit density is obtained in this way. After rescaling to unit density, our value $\pi/4$ becomes $\sqrt\pi/4$. Theorem~1 and the lower bound in Corollary~\ref{cor:window} are new as far as we can tell: we found no bound on the tail of $\ell_z$ in \cite{NSV07}, in the survey \cite{NS10}, or in the works citing \cite{NSV07} that we examined. The upper bound in Corollary~\ref{cor:window} is a direct consequence of \eqref{eq:nsv-distance}. The companion papers \cite{Iva,Iva2} treat Questions~12.3 and~12.4 of \cite{NSV07}, on the number of neighbouring basins; we use the measurability results, the mass transport principle and the identification of the law seen from the sink with the Palm law from \cite{Iva}.
+\emph{Novelty and related work.} Theorem~B(a) is stated in \cite[\S12.2]{NSV07}, quoted above, with a reference to the area identity $\frac{dA}{dt}=-2A$ of \cite[\S8.1]{NSV07}. The same Liouville computation gives the exponential law of the travel time in gravitational allocation \cite[\S4]{CPPR10a}, \cite[Lemma~4.2]{CPPR10b}, \cite[Lemma~12]{HPZ21}. We include a proof because Theorem~B(b) is proved in the same way. Theorem~B(b) does not seem to have been stated before; it is a short consequence of the Liouville identity in each basin (Lemma~\ref{lem:liouville}) and the mass transport principle, in the spirit of \cite[Lemma~12 and identity~(1.8)]{HPZ21}, and it is what makes the exponent $4$ in Theorem~A possible. The mechanism of the proof of Theorem~A, a bound for the travel time combined with the Cauchy--Schwarz inequality along the curve, is that of the length and area estimate \cite[Proposition~8.2]{NSV07} and of the upper bounds in \cite[\S4]{CPPR10b}; see the comparison after Lemma~\ref{lem:terminal}. Proposition~C is the planar analogue of the identity \cite[(1.8)]{HPZ21}, which equates the mean flow length with a multiple of the mean force for gravitational allocation on the sphere, and of the computation behind \cite[Proposition~6]{HPZ21}, where the bound $\sqrt\pi/4$ for the mean allocation distance to the zeros of the spherical Gaussian polynomial at unit density is obtained in this way. After rescaling to unit density, our value $\pi/4$ becomes $\sqrt\pi/4$. Theorem~A and the lower bound in Corollary~\ref{cor:window} are new as far as we can tell: we found no bound on the tail of $\ell_z$ in \cite{NSV07}, in the survey \cite{NS10}, or in the works citing \cite{NSV07} that we examined. The upper bound in Corollary~\ref{cor:window} is a direct consequence of \eqref{eq:nsv-distance}. The companion papers \cite{Iva,Iva2} treat Questions~12.3 and~12.4 of \cite{NSV07}, on the number of neighbouring basins; we use the measurability results, the mass transport principle and the identification of the law seen from the sink with the Palm law from \cite{Iva}.
 
 \subsection{Ideas of the proofs}
-All three results rest on a deterministic fact (Lemma~\ref{lem:liouville}). In each basin $B(a)$, the set of points whose travel time exceeds $t$ has area exactly $\pi e^{-2t}$, whatever the shape of the basin, because the time-$t$ map of the flow maps it onto $B(a)\setminus\{a\}$ with Jacobian $e^{2t}$. A mass transport argument, in which each zero $a$ sends mass $\varphi(T_af)\,dz$ to the points $z\in B(a)$ with $\tau_z>t$, turns this into Theorem~2(b). Heuristically, given the landscape seen from the sink, the origin is a uniform point of a basin of area $\pi$, and the travel time from a uniform point of any basin is exponential with mean $\frac12$; we prove only the averaged statement~(b).
+All three results rest on a deterministic fact (Lemma~\ref{lem:liouville}). In each basin $B(a)$, the set of points whose travel time exceeds $t$ has area exactly $\pi e^{-2t}$, whatever the shape of the basin, because the time-$t$ map of the flow maps it onto $B(a)\setminus\{a\}$ with Jacobian $e^{2t}$. A mass transport argument, in which each zero $a$ sends mass $\varphi(T_af)\,dz$ to the points $z\in B(a)$ with $\tau_z>t$, turns this into Theorem~B(b). In fact, given the landscape seen from the sink, the origin is a uniform point of the basin of the sink, which has area $\pi$ (Remark~\ref{rem:uniform}), and the travel time from a uniform point of any basin is exponential with mean $\frac12$.
 
-For Theorem~1 we use the Cauchy--Schwarz inequality along a gradient curve. Since $\frac{d}{d\tau}U(Z)=-|\nabla U(Z)|^2$ and the speed is $|\nabla U(Z)|$, the squared length of an arc is at most its duration times the drop of $U$ along it (Lemma~\ref{lem:cs}). The drop of $U$ along the curve from $0$ is infinite, because $U=-\infty$ at the sink. We therefore stop when the curve reaches the closed disc $\bar D(a_0,\rho(a_0))$, where $\rho(a_0)\le\frac12$ is the largest dyadic radius such that on this disc the gradient deviates from the radial direction by an angle of at most $\pi/3$. The rest of the curve has length at most $1$, and $U\ge-\Dep(a_0)$ on the boundary circle, so that
+For Theorem~A we use the Cauchy--Schwarz inequality along a gradient curve. Since $\frac{d}{d\tau}U(Z)=-|\nabla U(Z)|^2$ and the speed is $|\nabla U(Z)|$, the squared length of an arc is at most its duration times the drop of $U$ along it (Lemma~\ref{lem:cs}). The drop of $U$ along the curve from $0$ is infinite, because $U=-\infty$ at the sink. We therefore stop when the curve reaches the closed disc $\bar D(a_0,\rho(a_0))$, where $\rho(a_0)\le\frac12$ is the largest dyadic radius such that on this disc the gradient deviates from the radial direction by an angle of at most $\pi/3$. The rest of the curve has length at most $1$, and $U\ge-\Dep(a_0)$ on the boundary circle, so that
 \[
 \ell_0\le\sqrt{\tau_0\,\big(U(0)+\Dep(a_0)\big)_+}+1
 \]
-(Lemma~\ref{lem:terminal}). Here $U(0)=\log|\xi_0|$ has a doubly exponential tail and $\tau_0$ is exponential with mean $\frac12$. For the depth we use the Palm law: by a Kac--Rice computation and the identification of the law seen from $a_0$ with the Palm law \cite{Iva}, $T_{a_0}f$ has the law of $\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$ with $|\xi_1|^2$ size-biased (Corollary~\ref{cor:sink}). A deep sink forces $|\xi_1|^2\lesssim e^{-K}$, an event of size-biased probability $\lesssim e^{-2K}$ (Lemma~\ref{lem:deptail}). A union bound over the three events $\{\tau_0$ large$\}$, $\{U(0)$ large$\}$ and $\{\Dep(a_0)$ large$\}$ gives the exponent $2$ (Proposition~\ref{prop:warmup}). The exponent $4$ uses Theorem~2(b): $\tau_0$ is independent of $\Dep(a_0)$, so that, up to polynomial factors,
+(Lemma~\ref{lem:terminal}). Here $U(0)=\log|\xi_0|$ has a doubly exponential tail and $\tau_0$ is exponential with mean $\frac12$. For the depth we use the Palm law: by a Kac--Rice computation and the identification of the law seen from $a_0$ with the Palm law \cite{Iva}, $T_{a_0}f$ has the law of $\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$ with $|\xi_1|^2$ size-biased (Corollary~\ref{cor:sink}). A deep sink forces $|\xi_1|^2\lesssim e^{-K}$, an event of size-biased probability $\lesssim e^{-2K}$ (Lemma~\ref{lem:deptail}). Conversely, a second zero at distance of order $e^{-K/2}$ from the sink makes the sink deep, and this order is attained (Lemma~\ref{lem:deplower}). A union bound over the three events $\{\tau_0$ large$\}$, $\{U(0)$ large$\}$ and $\{\Dep(a_0)$ large$\}$ gives the exponent $2$ (Proposition~\ref{prop:warmup}). The exponent $4$ uses Theorem~B(b): $\tau_0$ is independent of $\Dep(a_0)$, so that, by Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}, up to polynomial factors and for large $R$,
 \[
 \P\{\tau_0\Dep(a_0)>R^2\}\approx\sup_{K>0}e^{-2R^2/K}e^{-2K}=e^{-4R}.
 \]
-A long travel time and a deep sink are independent costs that must occur together; the best split of $R^2$ between them costs $4R$, and this is the limit of the method (Remark~\ref{rem:limit}).
+A long travel time and a deep sink are independent costs that must occur together; the best split of $R^2$ between them costs $4R$, and by Lemma~\ref{lem:deplower} no bound obtained by estimating $\tau_0$, $U(0)$ and $\Dep(a_0)$ alone can do better (Remark~\ref{rem:limit}).
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects notation and results from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:time} proves Theorem~2 and Proposition~3, Section~\ref{sec:depth} contains the estimates for the depth of the sink, and Section~\ref{sec:proof} proves Theorem~1. Section~\ref{sec:numerics} reports numerical evidence, which is not used in the proofs, and Section~\ref{sec:gap} discusses the gap in Corollary~\ref{cor:window}.
+Section~\ref{sec:prelim} collects notation and results from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:time} proves Theorem~B and Proposition~C, Section~\ref{sec:depth} contains the estimates for the depth of the sink, and Section~\ref{sec:proof} proves Theorem~A. Section~\ref{sec:numerics} reports numerical evidence, which is not used in the proofs, and Section~\ref{sec:gap} discusses the gap in Corollary~\ref{cor:window}. Numbers of theorems, lemmas, sections and equations in \cite{NSV07}, \cite{CPPR10a}, \cite{CPPR10b}, \cite{HPZ21} and \cite{HP05} refer to the arXiv versions math/0510654v3, math/0611886v2, 0903.4647v1, 1704.08238v2 and math/0306402v4.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -236,7 +236,7 @@ The set $E_t(a)$ is the intersection of the open set $B^*(a)$ with the open set 
 and the change of variables $w=\Phi^t(z)$ gives \eqref{eq:liouville}. For $h\equiv1$, (P2) gives $m_2(E_t(a))=e^{-2t}m_2(B^*(a))=\pi e^{-2t}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~2]
+\begin{proof}[Proof of Theorem~B]
 Fix a Borel phase-invariant $\varphi\ge0$ and $t\ge0$. For $f\in\cP$ define a measure on $\C\times\C$ by
 \[
 \mu_f(E)=\int_{\cB_f}\one\{\tau_z>t\}\,\one_E(a_z,z)\,\varphi(T_{a_z}f)\,dz .
@@ -269,15 +269,15 @@ For $f\in\cP$ let
 \[
 \nu_f(E)=\int_{\cB_f}\one\{\tau_z>t\}\,\one_E(z,\Phi^t(z))\,g(T_{\Phi^t(z)}f)\,dz .
 \]
-As in the proof of Theorem~2, $f\mapsto\nu_f(B_1\times B_2)$ is measurable, now also by Lemma~\ref{lem:meas}(a), and $\nu_f$ is covariant, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-k}T_kf=cT_{\Phi^t_f(z)}f$. By Lemma~\ref{lem:liouville} and $m_2(\C\setminus\cB_f)=0$,
+As in the proof of Theorem~B, $f\mapsto\nu_f(B_1\times B_2)$ is measurable, now also by Lemma~\ref{lem:meas}(a), and $\nu_f$ is covariant, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-k}T_kf=cT_{\Phi^t_f(z)}f$. By Lemma~\ref{lem:liouville} and $m_2(\C\setminus\cB_f)=0$,
 \[
 \nu_f(\C\times Q)=\sum_{a\in\cZ_f}\int_{E_t(a)}\one_Q(\Phi^t(z))\,g(T_{\Phi^t(z)}f)\,dz=e^{-2t}\int_Qg(T_wf)\,dw,
 \]
 whose expectation is $e^{-2t}\E g(f)$, because $T_w$ preserves $\gamma$. For fixed $z$, the integrand of $\nu_f(Q\times\C)=\int_Q\one\{z\in\cB_f,\ \tau_z>t\}\,g(T_{\Phi^t(z)}f)\,dz$ equals $G(T_zf)$, where $G(h)=\one\{0\in\cB_h,\ \tau_0(h)>t\}\,g(T_{\Phi^t_h(0)}h)$, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-z}T_zf=cT_{\Phi^t_f(z)}f$. Hence $\E\nu_f(Q\times\C)$ is the left-hand side of \eqref{eq:push}, and Lemma~\ref{lem:mtp} completes the proof.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~3]
-By Theorem~2(a), $\E\tau_z=\int_0^\infty e^{-2t}\,dt=\frac12$. The function $g(h)=|h'(0)/h(0)|$ (with $g(h)=\infty$ if $h(0)=0$) is Borel and phase invariant. For $f(w)\ne0$ we have $(T_wf)(0)=f(w)e^{-|w|^2/2}$ and $(T_wf)'(0)=(f'(w)-\bar wf(w))e^{-|w|^2/2}$, so
+\begin{proof}[Proof of Proposition~C]
+By Theorem~B(a), $\E\tau_z=\int_0^\infty e^{-2t}\,dt=\frac12$. The function $g(h)=|h'(0)/h(0)|$ (with $g(h)=\infty$ if $h(0)=0$) is Borel and phase invariant. For $f(w)\ne0$ we have $(T_wf)(0)=f(w)e^{-|w|^2/2}$ and $(T_wf)'(0)=(f'(w)-\bar wf(w))e^{-|w|^2/2}$, so
 \[
 \frac{(T_wf)'(0)}{(T_wf)(0)}=\frac{f'(w)}{f(w)}-\bar w=\overline{\nabla U_f(w)},\qquad g(T_wf)=|\nabla U_f(w)| .
 \]
@@ -289,7 +289,19 @@ For a standard complex Gaussian $\xi$, $|\xi|^2$ is exponential with mean $1$, s
 \end{proof}
 
 \begin{remark}\label{rem:time}
-Lemma~\ref{lem:push} with $g\equiv1$ is another proof of Theorem~2(a). It uses only that almost every point lies in a basin, not that the basins have equal areas, whereas Theorem~2(b) uses the areas, through Lemma~\ref{lem:liouville} and Proposition~\ref{prop:palm}.
+Theorem~B does not depend on the areas of the basins. Lemma~\ref{lem:push} with $g\equiv1$ is another proof of Theorem~B(a), and it uses only that almost every point lies in a basin. In the proof of Theorem~B, \eqref{eq:liouville} with $h\equiv1$ gives $m_2(E_t(a))=e^{-2t}m_2(B(a))$, hence
+\[
+\E\big[\varphi(T_{a_0}f)\,\one\{\tau_0>t\}\big]=e^{-2t}\,\E\sum_{a\in\cZ_f\cap Q}\varphi(T_af)\,m_2(B(a))\qquad(t\ge0)
+\]
+without using the areas or Proposition~\ref{prop:palm}, and the case $t=0$ identifies the last expectation with $\E\varphi(T_{a_0}f)$; compare \cite[Lemma~14]{HP05}. The equal areas enter through Proposition~\ref{prop:palm}, which identifies the law of $T_{a_0}f$ with the Palm law; we use it in Corollary~\ref{cor:sink} and in Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}.
+\end{remark}
+
+\begin{remark}\label{rem:uniform}
+The same argument gives more. Let $F:H\times\C\to[0,\infty]$ be Borel with $F(cg,x)=F(g,x)$ for $|c|=1$, and for $g\in\cP$ let $B_g(0)$ be the basin of $0$ for $g$, empty if $g(0)\ne0$. Lemma~\ref{lem:mtp}, applied as in the proof of Theorem~B to $\mu_f(E)=\int_{\cB_f}\one_E(a_z,z)\,F(T_{a_z}f,z-a_z)\,dz$, gives the first identity in
+\[
+\E F(T_{a_0}f,-a_0)=\E\sum_{a\in\cZ_f\cap Q}\int_{B_{T_af}(0)}F(T_af,x)\,dx=\frac1\pi\,\E\int_{B_{T_{a_0}f}(0)}F(T_{a_0}f,x)\,dx,
+\]
+and the second is Proposition~\ref{prop:palm}. For $F(g,x)=\varphi(g)$ the first identity is Proposition~\ref{prop:palm} itself. Since $B_{T_{a_0}f}(0)=B(a_0)-a_0$ has area $\pi$, the second identity says that, given $T_{a_0}f$ up to a unimodular factor, the point $-a_0$ is uniformly distributed on $B(a_0)-a_0$. As $\tau_0(f)=\tau_{-a_0}(T_{a_0}f)$, the choice $F(g,x)=\varphi(g)\one\{x\in\cB_g,\ \tau_x(g)>t\}$ and Lemma~\ref{lem:liouville} give Theorem~B(b) again. For balanced allocations of stationary point processes, the analogue of the first identity is \cite[Lemma~14]{HP05}, from which \cite[Theorem~13]{HP05} follows.
 \end{remark}
 
 \section{The depth of the sink}\label{sec:depth}

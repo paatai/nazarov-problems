@@ -1,7 +1,8 @@
-"""Checks for Section 7 (statements under independent verification).
+"""Checks for Section 7.
 
-Run: python3 check_pending.py > check_pending.txt
-Part 1 (Example 7.1) is a floating-point check; Part 2 (Lemma 7.4, Propositions 7.5, 7.7, Corollary 7.8) is exact.
+Run: python3 check_section7.py > check_section7.txt
+Part 1 (Example 7.1) is a floating-point check; Part 2 (Lemma 7.4, Propositions 7.5, 7.7, Corollary 7.8) and
+Part 3 (Remark 7.6(i)) are exact.
 """
 import random
 from fractions import Fraction as Fr
@@ -136,9 +137,18 @@ def part_strict():
         assert J["t1s"] == eps / 2
         assert max(nd["t2s"] for nd in nodes.values()) == J["t2s"] == eps ** 2 / 2
         assert max(nd["t1"] for nd in nodes.values()) == eps == max(nd["t2"] for nd in nodes.values())
-        print(f"   eps = {str(eps):9s}: V = (1-eps)^2 = {float(Vs[(0, 0)]):.6f};  strict (T1) at J = eps/2;"
-              f"  strict (T2) constant = eps^2/2;  ratio = {J['t1s'] / J['t2s']} = 1/eps;"
-              f"  inclusive constants: (T1) = (T2) = eps")
+        V = Vs[(0, 0)]
+        ratio = J["t1s"] / J["t2s"]
+        assert ratio == 1 / eps
+        # Proposition 7.5 in the strict reading would give ratio <= 1 + sqrt(2V) + 4V; decide ratio > that exactly
+        fails = ratio - 1 - 4 * V > 0 and (ratio - 1 - 4 * V) ** 2 > 2 * V
+        assert fails == (eps < Fr(1, 2)), "expected failure exactly for the small eps in this list"
+        print(f"   eps = {str(eps):9s}: V = (1-eps)^2 = {float(V):.6f};  strict (T1) at J = eps/2;"
+              f"  strict (T2) constant = eps^2/2;  ratio = {ratio} = 1/eps;"
+              f"  inclusive constants: (T1) = (T2) = eps;"
+              f"  ratio > 1 + sqrt(2V) + 4V: {fails}")
+    print("   (1 + sqrt(2V) + 4V < 5 + sqrt 2 for V < 1, so the strict reading of Proposition 7.5 fails"
+          " for every eps < 1/(5 + sqrt 2) = 0.1559...)")
 
 
 if __name__ == "__main__":

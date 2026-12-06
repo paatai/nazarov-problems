@@ -1,0 +1,661 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T2A,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the sharp constant in Tur\'an's lemma for exponential sums},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{corollaryA}{Corollary A1}
+\newtheorem*{theoremAprime}{Theorem A$'$}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{propositionH}{Proposition H}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\arccosh}{arccosh}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\raggedbottom
+
+\begin{document}
+
+\title[The sharp constant in Tur\'an's lemma]{On the sharp constant in Tur\'an's lemma for exponential sums}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A05; Secondary 41A17, 30D15, 26D05}
+\keywords{Tur\'an's lemma, exponential sums, Remez inequality, Chebyshev polynomials, Langer's lemma}
+
+\begin{abstract}
+Let $p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$ with real $\lambda_k$, and let $J\subset I$ be intervals. Tur\'an's lemma gives $\sup_I|p|\le(A|I|/|J|)^{n-1}\sup_J|p|$ with $A=4e$, while algebraic polynomials show that no constant below $4\cdot2^{-1/(n-1)}$ works. Nazarov remarked that the sharp constant is unknown even for two intervals. We prove the following. For $n=2$ the best ratio $\sup_I|p|/\sup_J|p|$ is $2|I|/|J|-1$, and we compute it exactly for every frequency gap. If the spread $\Lambda$ of the frequencies satisfies $\Lambda|I|\le\kappa(n-1)$ with $\kappa\le\frac12$, the inequality holds with $A=4\exp\{\kappa(8.7+\frac2\pi\log(1+\frac1{4\kappa}))\}$ for all $n$ and all ratios $|I|/|J|$; thus in this regime the asymptotically sharp constant tends to $4$ as $\kappa\to0$, and for each fixed ratio $r$ the sharp growth rate is $2r-1+2\sqrt{r^2-r}$. Near the polynomial limit the polynomial value $T_{n-1}(2|I|/|J|-1)$ is optimal, with an explicit second-order deficit. On the other hand, this value is not the sharp constant in general: for every $n\ge3$ it is exceeded when $|I|/|J|$ is close to $1$. We give an analytic proof of this and computer-assisted examples for $n=3,4,5$. We also treat a cluster of frequencies together with one far frequency. Whether the asymptotically sharp constant equals $4$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $n\ge1$ let $\cE_n$ be the set of exponential sums
+\[
+p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt},\qquad c_k\in\CC,\ \lambda_k\in\R .
+\]
+Tur\'an's lemma \cite{Tu1} (see also the English edition \cite{Tu2}), in the form recalled by Nazarov \cite[p.~117]{Na1}, \cite[\S1.1]{Na2}, states that
+\begin{equation}\label{eq:turan}
+\sup_I|p|\le\Bigl(\frac{A|I|}{|J|}\Bigr)^{n-1}\sup_J|p|
+\end{equation}
+with $A=4e$, for every $p\in\cE_n$ and all bounded intervals $J\subset I\subset\R$; here $|\cdot|$ denotes length. In the note \cite{Na1}, Nazarov recalls this lemma in the first of three questions put to him by V.~P.~Havin (may $J$ be replaced by an arbitrary measurable set $E\subset I$ of positive measure?). He announces a positive answer, proved in \cite[Theorem~1.5]{Na2} with $A=316$, and then discusses complex frequencies. On p.~119 of the Russian original he writes, in the sentence that introduces his inequality~$(*)$:
+
+\begin{quote}
+\foreignlanguage{russian}{Основным препятствием к доказательству неулучшаемого (если не интересоваться точным значением постоянной, а она неизвестна даже для двух отрезков) неравенства}
+\[
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}e^{|I|\max_j|\im\lambda_j|}\sup_E|p|\qquad(*)
+\]
+\foreignlanguage{russian}{является отсутствие такой же полной информации о комплексных нулях $p(z)$, какую в случае $\lambda_j\in\mathbb R$ доставляет лемма Лангера.}
+\end{quote}
+
+\noindent In translation: ``The main obstacle to proving the unimprovable (if one is not interested in the exact value of the constant, which is unknown even for two intervals) inequality $(*)$ is the lack of the same complete information about the complex zeros of $p(z)$ that Langer's lemma provides in the case $\lambda_j\in\R$.'' In $(*)$ the frequencies may be complex and $E\subset I$ is measurable. We quote the Russian original; an English translation of the note appeared in 1996 (see \cite{Na1}).
+
+When $E=J$ is an interval and the frequencies are real, $(*)$ is Tur\'an's inequality~\eqref{eq:turan}. So the remark says that the optimal constant in~\eqref{eq:turan} is unknown, and this is the question we study. The remark does not say whether the constant is meant for each fixed $n$ or for large $n$; we consider both.
+
+\subsection{Notation and known bounds}
+An element $p\neq0$ of $\cE_n$ has a unique representation with distinct frequencies and nonzero coefficients, with at most $n$ terms. We call its frequencies the \emph{active frequencies} of $p$, and we denote by $\Lambda(p)$ their spread, i.e.\ the largest minus the smallest. For $n\ge2$, $r\ge1$ and $\kappa>0$ let
+\[
+M_n(r)=\sup\Bigl\{\frac{\sup_I|p|}{\sup_J|p|}:\ p\in\cE_n\setminus\{0\},\ J\subset I\text{ bounded intervals},\ |I|=r|J|\Bigr\},
+\]
+and let $M_n(r;\kappa)$ be the same supremum restricted to sums with $\Lambda(p)\,|I|\le\kappa(n-1)$. Put
+\[
+A_n=\sup_{r\ge1}\frac{M_n(r)^{1/(n-1)}}{r},\qquad A_n(\kappa)=\sup_{r\ge1}\frac{M_n(r;\kappa)^{1/(n-1)}}{r},\qquad A_\infty=\limsup_{n\to\infty}A_n,\qquad A_\infty(\kappa)=\limsup_{n\to\infty}A_n(\kappa).
+\]
+Thus $A_n$ is the least constant in~\eqref{eq:turan} for sums of $n$ terms. Let $T_m$ and $U_m$ be the Chebyshev polynomials of the first and second kind, and for $r\ge1$ let
+\begin{equation}\label{eq:rho}
+\rho(r)=2r-1+2\sqrt{r^2-r},\qquad\text{so that}\qquad T_m(2r-1)=\tfrac12\bigl(\rho(r)^m+\rho(r)^{-m}\bigr).
+\end{equation}
+
+Tur\'an's lemma gives $A_n\le4e$. Exponential sums with frequencies $0,\eps,\dots,(n-1)\eps$ approximate every algebraic polynomial of degree at most $n-1$ uniformly on compact sets as $\eps\to0$. Hence $M_n(r;\kappa)\ge T_{n-1}(2r-1)$ for every $\kappa>0$, and $A_n(\kappa)\ge4\cdot2^{-1/(n-1)}$ (Lemma~\ref{lem:poly}). So the classical statements give
+\begin{equation}\label{eq:range}
+4\cdot2^{-1/(n-1)}\le A_n\le4e\quad(n\ge2),\qquad 4\le A_\infty\le4e.
+\end{equation}
+Nazarov \cite[(1.2)]{Na2} states Tur\'an's inequality for power sums in a form, recalled in~\eqref{eq:powersums} below, whose first part gives $A_n\le2e\,n^{1/(n-1)}$ and hence $A_\infty\le2e$. We include the short derivation in Appendix~\ref{app:turan}, since we did not find this consequence stated explicitly. The first main theorem of Tur\'an's book \cite[Satz~VII]{Tu1}, as quoted in \cite[p.~1]{Ge}, has the exponent $n$ instead of $n-1$. By itself it gives $\sup_I|p|\le(2er)^n\sup_J|p|$, which is not of the form~\eqref{eq:turan} uniformly in $r$ (Appendix~\ref{app:turan}). For measurable $E$ and real frequencies, Nazarov \cite[Theorem~1.5]{Na2} proved $(*)$ with $A=316$. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable inequality and states that ``no sharpness is claimed for the absolute constant in the algebraic base''. We are not aware of any improvement of~\eqref{eq:range} or of $A_\infty\le2e$.
+
+\subsection{Results}
+The case of two terms is elementary and is settled completely.
+
+\begin{proposition}[two exponentials]\label{prop:two}
+Let $r\ge1$, let $J\subset I$ be intervals with $|I|=r|J|$, and let $p\in\cE_2$ have two active frequencies at distance $\Lambda>0$. Then $\sup_I|p|\le g_r(\Lambda|J|/4)\sup_J|p|$, where
+\[
+g_r(\omega)=\begin{cases}\dfrac{\sin((2r-1)\omega)}{\sin\omega},&(2r-1)\omega\le\frac\pi2,\\[1.5ex] \dfrac{1}{\sin\omega},&\omega<\frac\pi2<(2r-1)\omega,\\[1.5ex] 1,&\omega\ge\frac\pi2.\end{cases}
+\]
+Equality holds for $p(t)=\sin(\Lambda(t-a)/2)$, where $a$ is the centre of $J$, if $J$ and $I$ have a common endpoint. The function $g_r$ is nonincreasing, $g_r(0+)=2r-1$, and $g_r(\omega)<2r-1$ for $\omega>0$ and $r>1$. Consequently $M_2(r)=2r-1$, the supremum is approached only as $\Lambda|J|\to0$, and $A_2=2$.
+\end{proposition}
+
+So for $n=2$ the lower bound in~\eqref{eq:range} is attained: $A_2=4\cdot2^{-1}$. Our first main result says that the constant $4$ is asymptotically sharp in the \emph{polynomial-like regime} $\Lambda(p)|I|=o(n)$, uniformly in the ratio $|I|/|J|$.
+
+\begin{theoremA}
+Let $n\ge2$, $p\in\cE_n$ and $\Lambda=\Lambda(p)$, and let $J\subset I$ be intervals with $|I|=r|J|$. For every $\theta\in(0,\frac12]$,
+\[
+\sup_I|p|\le(4r)^{n-1}\exp\Bigl\{6.4\,\theta\,(n-1)+\Lambda|I|\Bigl(2.3+\frac2\pi\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr)\Bigr\}\sup_J|p|.
+\]
+\end{theoremA}
+
+\begin{corollaryA}
+Let $0<\kappa\le\frac12$ and $A(\kappa)=4\exp\{\kappa(8.7+\frac2\pi\log(1+\frac1{4\kappa}))\}$. If $p\in\cE_n$, $n\ge2$, $J\subset I$ are intervals with $|I|=r|J|$, and $\Lambda(p)|I|\le\kappa(n-1)$, then
+\[
+\sup_I|p|\le\bigl(A(\kappa)\,r\bigr)^{n-1}\sup_J|p|.
+\]
+Hence $4\cdot2^{-1/(n-1)}\le A_n(\kappa)\le A(\kappa)$ for all $n\ge2$, and $\lim_{\kappa\to0}A_\infty(\kappa)=4$.
+\end{corollaryA}
+
+The constant $A(\kappa)$ is smaller than $4e$ for $\kappa\le0.105$. With a different choice of $\theta$, Theorem~A gives a constant below $5.431<2e$ when $\Lambda(p)|I|\le0.057(n-1)$ (Remark~\ref{rem:compare}). For a fixed ratio we obtain the sharp growth rate.
+
+\begin{theoremAprime}
+For every $r>1$,
+\[
+\lim_{\kappa\to0}\ \limsup_{n\to\infty}M_n(r;\kappa)^{1/(n-1)}=\rho(r).
+\]
+\end{theoremAprime}
+
+By~\eqref{eq:rho}, $T_{n-1}(2r-1)^{1/(n-1)}\to\rho(r)$; so for every fixed ratio the best constant grows, in this regime, like that of algebraic polynomials. Note that $\rho(r)/r=(1+\sqrt{1-1/r})^2$ increases to $4$ as $r\to\infty$.
+
+Next we compare exponential sums with polynomials of the same dimension. For distinct real $\lambda_1,\dots,\lambda_n$ let $E_\lambda=\mathrm{span}\{e^{i\lambda_kt}\}$, $\bar\lambda=\frac1n\sum_k\lambda_k$, $\sigma(\lambda)^2=\sum_k(\lambda_k-\bar\lambda)^2$, and for real $x$
+\[
+V(\lambda;x)=\sup\bigl\{|f(x)|:\ f\in E_\lambda,\ \sup_{[-1,1]}|f|\le1\bigr\}.
+\]
+
+\begin{theoremB}
+Let $n\ge2$.
+\begin{enumerate}
+\item[(a)] For every compact set $K\subset(1,\infty)$, as $\sigma(\lambda)\to0$,
+\[
+V(\lambda;x)=T_{n-1}(x)-\gamma_n(x)\,\sigma(\lambda)^2+O\bigl(\sigma(\lambda)^3\bigr),\qquad \gamma_n(x)=\frac{x(x^2-1)U_{n-2}(x)}{2n(n+1)}>0,
+\]
+uniformly for $x\in K$.
+\item[(b)] For every $r>1$ there is $\eps_0(n,r)>0$ with the following property. Let $p\in\cE_n\setminus\{0\}$ and let $J\subset I$ be intervals with $|I|=r|J|$. If the vector $\lambda'$ of active frequencies of $p$ satisfies $\sigma(\lambda')|J|\le\eps_0(n,r)$, then $\sup_I|p|\le T_{n-1}(2r-1)\sup_J|p|$.
+\end{enumerate}
+\end{theoremB}
+
+The remainder in (a) is in fact $O(\sigma^4)$ (Remark~\ref{rem:sigma4}). Thus near the polynomial limit the value $T_{n-1}(2r-1)$, attained by polynomials, is the exact extremal value, and to second order the deficit depends on the frequencies only through $\sigma^2$. One may ask whether $M_n(r)=T_{n-1}(2r-1)$ for all $n$ and $r$. This is true for $n=2$ by Proposition~\ref{prop:two}, but Nazarov does not suggest it, and it is false for every $n\ge3$.
+
+\begin{propositionH}
+\begin{enumerate}
+\item[(a)] For $0<h\le0.0065$, $M_3(1+\frac h2)\ge1+\frac34h^{2/3}>T_2(1+h)$.
+\item[(b)] For every $n\ge3$ and $1<r<1+0.08(n-1)^{-6}$, $M_n(r)>T_{n-1}(2r-1)$.
+\end{enumerate}
+\end{propositionH}
+
+In particular $M_3(r)-1\ge1.19\,(r-1)^{2/3}$ for $1<r\le1.00325$, so $M_3$ is not Lipschitz at $r=1$, whereas $T_2(2r-1)-1=O(r-1)$. Computer-assisted examples, certified in ball arithmetic, show that the polynomial value is also exceeded for ratios that are not infinitesimally close to~$1$ (Table~\ref{tab:cert}). For instance, $M_3(1.06)\ge1.0078\,T_2(1.12)$, $M_4(1.05)\ge1.0057\,T_3(1.1)$ and $M_5(1.005)\ge1.1348\,T_4(1.01)$.
+
+In all these examples $n-1$ frequencies form a polynomial-like cluster and one frequency is far away. For this configuration we prove (Proposition~\ref{prop:outlier}): if the distance $\omega$ from the far frequency $\Omega$ to every frequency of the cluster satisfies $\omega|J|\ge2(n-1)\pi$, then the coefficient $c$ of $e^{i\Omega t}$ satisfies $|c|\le\sup_J|p|$, and $\sup_I|p|\le B\sup_J|p|+(B+1)|c|$, where $B$ is the ratio for the cluster alone; the coefficient $B+1$ cannot be lowered. The intermediate distances are open (Section~\ref{sec:open}).
+
+The main question, whether $A_\infty=4$, remains open. By Corollary~A1 the answer is positive in the regime $\Lambda(p)|I|=o(n)$. For $\Lambda(p)|I|\ge\kappa(n-1)$ we know nothing better than the bounds derived from Tur\'an's inequality, and Proposition~H shows that the extremal sums are not polynomial-like in general. Section~\ref{sec:open} formulates the smallest open case and a stronger statement about entire functions with controlled zeros.
+
+\subsection{Novelty and related work}
+As far as we can tell, Theorems~A, A$'$ and~B and Proposition~H are new. Proposition~\ref{prop:two} and Proposition~\ref{prop:outlier} are elementary. The proof of Theorem~A refines Case~1 of Nazarov's proof of \cite[Theorem~1.5]{Na2}, where the spread of the frequencies is at most $n-1$ and the interval has unit length. That argument combines the Hadamard factorization, Langer's lemma, a bound for the argument increment along vertical segments and Cartan's lemma, and gives the constant $154$ for measurable sets in that case. For intervals we replace Cartan's lemma by Chebyshev's inequality and let the factorization window grow like $|I|/\theta$. This makes every loss other than $(4r)^{n-1}$ small when $\Lambda(p)|I|=o(n)$. Remez- and Nikolskii-type inequalities for sums of real exponentials, a different class, were obtained by Borwein and Erd\'elyi \cite{BE}. A companion preprint \cite{Iv} studies another constant from the same circle of results of Nazarov, the exponent in the Amrein--Berthier--Nazarov uncertainty inequality, which is the subject of Havin's second question in \cite{Na1}.
+
+\subsection*{Organization} Section~\ref{sec:prelim} collects the tools. Proposition~\ref{prop:two} is proved in Section~\ref{sec:two}, Theorems~A and~A$'$ in Section~\ref{sec:A}, and Theorem~B in Section~\ref{sec:B}. Section~\ref{sec:outlier} treats one far frequency, Section~\ref{sec:H} proves Proposition~H and presents the certified examples, and Section~\ref{sec:open} lists open questions. Appendix~\ref{app:turan} derives the bounds that follow from Tur\'an's inequality.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}[Chebyshev's inequality]\label{lem:cheb}
+Let $m\ge1$, let $y_j=-\cos(j\pi/m)$ for $0\le j\le m$, and let $\ell_0,\dots,\ell_m$ be the Lagrange basis polynomials of these nodes. For $x>1$,
+\begin{equation}\label{eq:signs}
+\sgn\ell_j(x)=T_m(y_j)=(-1)^{m-j}\qquad\text{and}\qquad\sum_{j=0}^m|\ell_j(x)|=T_m(x).
+\end{equation}
+Consequently, if $P$ is a polynomial of degree at most $m$ with complex coefficients and $J=[a-\frac\ell2,a+\frac\ell2]$, then $|P(x)|\le T_m(2|x-a|/\ell)\sup_J|P|$ for $|x-a|\ge\ell/2$. In particular $\sup_I|P|\le T_m(2r-1)\sup_J|P|$ whenever $J\subset I$ and $|I|=r|J|$.
+\end{lemma}
+
+\begin{proof}
+For $x>1$ the numerator $\prod_{i\ne j}(x-y_i)$ of $\ell_j(x)$ is positive, and the denominator $\prod_{i\ne j}(y_j-y_i)$ has the sign $(-1)^{m-j}$ because $y_0<y_1<\dots<y_m$. Also $T_m(y_j)=(-1)^m\cos(j\pi)=(-1)^{m-j}$. Hence $\sum_j|\ell_j(x)|=\sum_jT_m(y_j)\ell_j(x)=T_m(x)$, by Lagrange interpolation of $T_m$. If $\sup_{[-1,1]}|P|\le1$ and $x>1$, then $|P(x)|=|\sum_jP(y_j)\ell_j(x)|\le\sum_j|\ell_j(x)|=T_m(x)$. The case $x<-1$ follows by considering $P(-x)$, and the general case by an affine change of variable. If $J\subset I$ and $|I|=r|J|$, every $x\in I$ satisfies $|x-a|\le|I|-\ell/2=(r-\frac12)\ell$, and $T_m$ is increasing on $[1,\infty)$.
+\end{proof}
+
+By~\eqref{eq:rho}, for $r\ge1$ and $m\ge0$,
+\begin{equation}\label{eq:rhobounds}
+\tfrac12\rho(r)^m\le T_m(2r-1)\le\rho(r)^m,\qquad\rho(r)\le4r-2\le4r.
+\end{equation}
+
+\begin{lemma}[polynomial limits]\label{lem:poly}
+For $\eps>0$ let $u_\eps(t)=(e^{i\eps t}-1)/(i\eps)$. For real $t$, $|u_\eps(t)-t|\le\eps t^2/2$ and $|u_\eps(t)|\le|t|$, and $u_\eps^k$ is a linear combination of $e^{ij\eps t}$, $0\le j\le k$. Hence, for every polynomial $P$ of degree at most $n-1$, $P(u_\eps)\in\cE_n$, $\Lambda(P(u_\eps))\le(n-1)\eps$, and $P(u_\eps)\to P$ uniformly on compact subsets of $\R$ as $\eps\to0$. Consequently $M_n(r;\kappa)\ge T_{n-1}(2r-1)$ for all $n\ge2$, $r\ge1$ and $\kappa>0$, and $A_n\ge A_n(\kappa)\ge4\cdot2^{-1/(n-1)}$.
+\end{lemma}
+
+\begin{proof}
+We have $u_\eps(t)-t=\int_0^t(e^{i\eps s}-1)\dd s$ with $|e^{i\eps s}-1|\le\eps|s|$, and $|u_\eps(t)|=|2\sin(\eps t/2)/\eps|\le|t|$. The third claim is the binomial theorem. Take $J=[-1,1]$, $I=[-1,2r-1]$ and $P=T_{n-1}$. Then $\sup_J|P|=1$ and $P(2r-1)=T_{n-1}(2r-1)$, while $\Lambda(P(u_\eps))|I|\le2r(n-1)\eps\le\kappa(n-1)$ for small $\eps$; letting $\eps\to0$ gives the bound for $M_n(r;\kappa)$. Finally, by~\eqref{eq:rhobounds}, $A_n(\kappa)\ge\sup_{r}2^{-1/(n-1)}\rho(r)/r=4\cdot2^{-1/(n-1)}$, since $\rho(r)/r=(1+\sqrt{1-1/r})^2$ increases to $4$.
+\end{proof}
+
+Every $p\in\cE_n$ extends to an entire function $p(z)=\sum_kc_ke^{i\lambda_kz}$ with $|p(x+iy)|\le\sum_k|c_k|e^{\max_k|\lambda_k||y|}$, hence of order at most~$1$. We use two classical facts about the zeros.
+
+\begin{lemma}[Langer]\label{lem:langer}
+Let $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}$ with $n\ge2$, all $c_k\ne0$ and $\lambda_1<\dots<\lambda_n$, and let $\Lambda=\lambda_n-\lambda_1$.
+\begin{enumerate}
+\item[(a)] Every open vertical strip $\{x_0<\re z<x_0+\Delta\}$ contains at most $n-1+\Lambda\Delta/(2\pi)$ zeros of $p$, counted with multiplicity. Hence, for $a\in\R$ and $x>0$, the closed strip $\{|\re z-a|\le x\}$ contains at most $n-1+\Lambda x/\pi$ zeros.
+\item[(b)] If the vertical segment $\{x_*+is:\ s_1\le s\le s_2\}$ contains no zero of $p$, then a continuous branch of $\arg p(x_*+is)$ changes by at most $\pi(n-1)$ in absolute value over $[s_1,s_2]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (a) is Langer's lemma \cite{La} in the form of \cite[Lemma~1.3]{Na2} (multiplication by $e^{-i\lambda_1z}$ does not change the zeros); for the second sentence apply it to strips of width $2x+2\eta$ and let $\eta\to0$. Part (b) is proved in \cite[proof of Lemma~1.3]{Na2}; we repeat the argument. Let $\xi=p(x_*+is_1)/|p(x_*+is_1)|$ and $q(s)=\im(\bar\xi p(x_*+is))=\sum_k\im(\bar\xi c_ke^{i\lambda_kx_*})e^{-\lambda_ks}$, a real exponential sum with $n$ distinct exponents and $q(s_1)=0$. If $q\equiv0$, the values $p(x_*+is)$ lie on the line $\xi\R$ and avoid $0$, so $\arg p$ is constant. Otherwise $q$ has at most $n-1$ real zeros, counted with multiplicity. (Induction on the number of terms: if $f(s)=\sum_{k=1}^Na_ke^{\mu_ks}\not\equiv0$, then $(e^{-\mu_1s}f)'$ has at most $N-1$ terms, and Rolle's theorem bounds the number of zeros of $f$ by one plus that of $(e^{-\mu_1s}f)'$, unless the latter vanishes identically, in which case $f=a_1e^{\mu_1s}$ has no zeros.) These zeros, one of which is $s_1$, divide $[s_1,s_2]$ into at most $n-1$ closed intervals. On each of them $p(x_*+is)$ stays in one closed half-plane bounded by $\xi\R$ and avoids $0$, so $\arg p$ changes by at most $\pi$ there.
+\end{proof}
+
+\emph{Hadamard factorization.} An entire function $f\not\equiv0$ of order at most $1$ can be written as
+\begin{equation}\label{eq:hadamard}
+f(z)=z^{m_0}e^{\alpha+\beta_0z}\prod_jE_1(z/z_j),\qquad E_1(u)=(1-u)e^u,
+\end{equation}
+where the $z_j$ are the nonzero zeros of $f$, repeated according to multiplicity, $\sum_j|z_j|^{-2}<\infty$, and the product converges absolutely and locally uniformly \cite{Le}. (If the zeros have genus $0$, then $\prod_jE_0(z/z_j)=e^{-z\sum_j1/z_j}\prod_jE_1(z/z_j)$, so the form~\eqref{eq:hadamard} holds in all cases.)
+
+\section{Two exponentials: proof of Proposition~\ref{prop:two}}\label{sec:two}
+
+Let $p=c_1e^{i\lambda_1t}+c_2e^{i\lambda_2t}$ with $c_1c_2\ne0$ and $\lambda_2-\lambda_1=\Lambda>0$. Multiplying by $e^{-i(\lambda_1+\lambda_2)t/2}$ does not change $|p|$, so we may assume $p=\alpha e^{-i\Lambda t/2}+\beta e^{i\Lambda t/2}$. Fix $x_0\in I$ with $p(x_0)\ne0$ and $|\xi|=1$ with $\xi p(x_0)=|p(x_0)|$. Then $q=\re(\xi p)$ is a real trigonometric polynomial of frequency $\Lambda/2$, so $q(t)=R\cos(\Lambda t/2-\phi)$ with $R>0$ and $\phi\in\R$; moreover $|q|\le|p|$ on $\R$ and $q(x_0)=|p(x_0)|$. Hence
+\[
+\frac{|p(x_0)|}{\sup_J|p|}\le\frac{|q(x_0)|}{\sup_J|q|}\le\frac{\sup_I|q|}{\sup_J|q|}.
+\]
+The substitution $v=\Lambda t/2-\phi$ maps $J\subset I$ onto intervals $V_J\subset V_I$ of lengths $2\omega$ and $2r\omega$, where $\omega=\Lambda|J|/4$. So it suffices to prove
+\begin{equation}\label{eq:cos}
+\sup_{V_I}|\cos|\le g_r(\omega)\sup_{V_J}|\cos| .
+\end{equation}
+Let $d(v)=\mathrm{dist}(v,\frac\pi2+\pi\Z)\in[0,\frac\pi2]$; then $|\cos v|=\sin d(v)$, and $d$ is $1$-Lipschitz. If $\omega\ge\frac\pi2$, then $V_J$ has length at least $\pi$, contains a point of $\pi\Z$, and both sides of~\eqref{eq:cos} equal $1$. Let $\omega<\frac\pi2$ and $w=\sup_{V_J}d$, so that $\sup_{V_J}|\cos|=\sin w$. The set $\{d<\omega\}$ is a union of open intervals of length $2\omega$, none of which contains the closed interval $V_J$ of length $2\omega$; hence $w\ge\omega$. Every $v\in V_I$ lies within distance $2(r-1)\omega$ of $V_J$, so $d(v)\le\min\{w+c,\frac\pi2\}$ with $c=2(r-1)\omega$. Thus the ratio in~\eqref{eq:cos} is at most $F(w)=\sin(\min\{w+c,\frac\pi2\})/\sin w$. On $\{w+c\le\frac\pi2\}$ we have $F'(w)=-\sin c/\sin^2w\le0$, and on $\{w+c>\frac\pi2\}$ we have $F(w)=1/\sin w$. So $F$ is nonincreasing on $(0,\frac\pi2]$, and the ratio is at most $F(\omega)=\sin(\min\{(2r-1)\omega,\frac\pi2\})/\sin\omega=g_r(\omega)$. This proves the inequality. (If $c_1c_2=0$, then $|p|$ is constant.)
+
+For $p(t)=\sin(\Lambda(t-a)/2)$ with $a$ the centre of $J$, we have $\sup_J|p|=\sin(\min\{\omega,\frac\pi2\})$. If $I$ extends $J$ on one side, the point of $I$ farthest from $a$ is at distance $(r-\frac12)|J|$ from it, and $\sup_I|p|=\sin(\min\{(2r-1)\omega,\frac\pi2\})$; so equality holds.
+
+Let $s=2r-1>1$. On $(0,\frac\pi{2s}]$ the derivative of $\sin(s\omega)/\sin\omega$ has the sign of $s\cos(s\omega)\sin\omega-\sin(s\omega)\cos\omega=\cos\omega\cos(s\omega)\,(s\tan\omega-\tan(s\omega))\le0$, because $\tan x/x$ is nondecreasing on $(0,\frac\pi2)$. On $[\frac\pi{2s},\frac\pi2)$, $g_r=1/\sin\omega$ is decreasing, and $g_r=1$ on $[\frac\pi2,\infty)$; the three pieces agree at the junctions, so $g_r$ is nonincreasing. Also $g_r(0+)=s$. For $\omega>0$: $\sin(s\omega)<s\sin\omega$ when $0<s\omega\le\frac\pi2$, because $\sin x/x$ is strictly decreasing on $(0,\pi]$; when $\omega<\frac\pi2<s\omega$, Jordan's inequality gives $\sin\omega\ge2\omega/\pi>1/s$; and $1<s$. Hence $g_r(\omega)<2r-1$. Therefore $M_2(r)=\sup_{\Lambda>0}g_r(\Lambda|J|/4)=2r-1$, the supremum being approached only as $\Lambda|J|\to0$, and $A_2=\sup_{r\ge1}(2r-1)/r=2$. \qed
+
+\section{The polynomial-like regime: proof of Theorems~A and~A$'$}\label{sec:A}
+
+\subsection{Reductions}
+Multiplying $p$ by $e^{-i\lambda t}$ and translating the variable changes neither $|p|$ on $\R$ nor $\Lambda(p)$, and moves the zeros by a real translation. The right-hand side of Theorem~A is nondecreasing in $n$. So we may assume that $p$ has exactly $n\ge2$ active frequencies $0=\lambda_1<\dots<\lambda_n=\Lambda$, with all $c_k\ne0$, and that $I=[-\frac L2,\frac L2]$ and $J=[a-\frac\ell2,a+\frac\ell2]\subset I$, where $L=|I|=r\ell$. (If $p$ has one active frequency, $|p|$ is constant.) Fix $\theta\in(0,\frac12]$ and put $W=L/(2\theta)\ge L$.
+
+\subsection{Factorization}
+Let $(z_j)$ be the zeros of $p$, repeated according to multiplicity, and let $\cN=\{j:|\re z_j|\le W\}$ and $\cF=\{j:|\re z_j|>W\}$. By Lemma~\ref{lem:langer}(a),
+\begin{equation}\label{eq:N}
+N:=\#\cN\le n-1+\frac{\Lambda W}\pi .
+\end{equation}
+In~\eqref{eq:hadamard} we group the factors with $j\in\cN$, using $E_1(z/z_j)=-z_j^{-1}(z-z_j)e^{z/z_j}$ for $z_j\ne0$, and obtain
+\begin{equation}\label{eq:factor}
+p(z)=Ce^{\beta z}Q(z)R(z),\qquad Q(z)=\prod_{j\in\cN}(z-z_j),\qquad R(z)=\prod_{j\in\cF}E_1(z/z_j),
+\end{equation}
+with $C\ne0$ and $\beta\in\CC$. The function $R$ has no zeros in the strip $|\re z|\le W$. Let $G=Ce^{\beta z}R$. For real $x$, $\log|G(x)|=\log|C|+x\re\beta+\log|R(x)|$. Since $\sup_I|p|\le\sup_I|Q|\sup_I|G|$ and $\sup_J|p|\ge\sup_J|Q|\inf_I|G|$,
+\begin{equation}\label{eq:split}
+\frac{\sup_I|p|}{\sup_J|p|}\le\frac{\sup_I|Q|}{\sup_J|Q|}\exp\bigl\{|\re\beta|\,L+\osc_I\log|R|\bigr\},
+\end{equation}
+where $\osc_I\varphi=\sup_I\varphi-\inf_I\varphi$.
+
+\subsection{The far zeros}
+\begin{lemma}\label{lem:far}
+$\Sigma_W:=\sum_{j\in\cF}|\re z_j|^{-2}\le\dfrac{n-1}{W^2}+\dfrac{2\Lambda}{\pi W}$.
+\end{lemma}
+
+\begin{proof}
+Let $\cN(x)=\#\{j:|\re z_j|\le x\}$, so that $\cN(x)\le n-1+\Lambda x/\pi$ by Lemma~\ref{lem:langer}(a). For $X>W$, integration by parts for Stieltjes integrals gives
+\[
+\int_{(W,X]}x^{-2}\dd\cN(x)=\frac{\cN(X)}{X^2}-\frac{\cN(W)}{W^2}+\int_W^X\frac{2\cN(x)}{x^3}\dd x
+\le\frac{n-1}{X^2}+\frac{\Lambda}{\pi X}+(n-1)\Bigl(\frac1{W^2}-\frac1{X^2}\Bigr)+\frac{2\Lambda}\pi\Bigl(\frac1W-\frac1X\Bigr).
+\]
+Let $X\to\infty$.
+\end{proof}
+
+If $|\re z|\le W'<W$ and $j\in\cF$, then $|z_j|\ge|\re z_j|$ and $|z-z_j|\ge|\re z_j|-W'\ge(1-W'/W)|\re z_j|$. Differentiating the product termwise, which is legitimate because it converges locally uniformly away from its zeros, we get
+\begin{equation}\label{eq:logder}
+\Bigl|\frac{R'(z)}{R(z)}\Bigr|=\Bigl|\sum_{j\in\cF}\frac{z}{z_j(z-z_j)}\Bigr|\le\frac{|z|\,\Sigma_W}{1-W'/W}\qquad(|\re z|\le W'<W).
+\end{equation}
+We take $W'=L/2=\theta W$ and integrate along $I$ from $0$. By Lemma~\ref{lem:far} and $L=2\theta W$,
+\begin{equation}\label{eq:R}
+\osc_I\log|R|\le\frac{\Sigma_W}{1-\theta}\cdot2\int_0^{L/2}x\dd x=\frac{\theta^2W^2\Sigma_W}{1-\theta}\le\frac{\theta^2}{1-\theta}(n-1)+\frac{\theta}{1-\theta}\cdot\frac{\Lambda L}\pi .
+\end{equation}
+
+\subsection{The exponential factor}
+Let $0<\eta<W$ and choose $x_*\in(-\eta,\eta)$ such that the line $\re z=x_*$ contains no zero of $p$; this is possible because the zeros are countable. For $y>0$ consider the segment $\{x_*+is:|s|\le y\}$. Along it, $\arg e^{\beta z}$ increases by $2y\re\beta$. Each factor $z-z_j$ of $Q$ turns by less than $\pi$, so $|\Delta\arg Q|\le\pi N$. By~\eqref{eq:logder} with $W'=\eta$,
+\[
+|\Delta\arg R|\le\int_{-y}^y\Bigl|\frac{R'}{R}(x_*+is)\Bigr|\dd s\le\frac{\Sigma_W}{1-\eta/W}\int_{-y}^y(\eta+|s|)\dd s,
+\]
+and $|\Delta\arg p|\le\pi(n-1)$ by Lemma~\ref{lem:langer}(b). Since $\beta$ does not depend on $\eta$, letting $\eta\to0$ gives $2y|\re\beta|\le\pi(n-1+N)+\Sigma_Wy^2$ for every $y>0$, and therefore
+\[
+|\re\beta|\le\bigl(\pi(n-1+N)\,\Sigma_W\bigr)^{1/2}.
+\]
+Put $u=n-1$ and $v=\Lambda W/\pi=\Lambda L/(2\pi\theta)$. Then $N\le u+v$ by~\eqref{eq:N} and $W^2\Sigma_W\le u+2v$ by Lemma~\ref{lem:far}. Since $L=2\theta W$, the inequality between the geometric and arithmetic means gives
+\begin{equation}\label{eq:beta}
+|\re\beta|\,L\le2\theta\bigl(\pi(2u+v)(u+2v)\bigr)^{1/2}\le3\sqrt\pi\,\theta\,(u+v)=3\sqrt\pi\,\theta\,(n-1)+\frac{3}{2\sqrt\pi}\Lambda L .
+\end{equation}
+
+\subsection{The zeros in the window}
+For $j\in\cN$ let $d_j=|\re z_j-a|$, where $a$ is the centre of $J$. Split $\cN=\cN_1\cup\cN_2$ with $\cN_1=\{j\in\cN:d_j<\ell\}$, write $Q=Q_1Q_2$ accordingly, and let $N_1=\#\cN_1$; by Lemma~\ref{lem:langer}(a), $N_1\le n-1+\Lambda\ell/\pi$. By Lemma~\ref{lem:cheb} and~\eqref{eq:rhobounds}, $\sup_I|Q_1|\le T_{N_1}(2r-1)\sup_J|Q_1|\le(4r)^{N_1}\sup_J|Q_1|$. For $j\in\cN_2$, $x\in I$ and $y\in J$ we have $|y-z_j|\ge d_j-\ell/2\ge d_j/2$ and $|x-y|\le L$, so
+\[
+\frac{|x-z_j|}{|y-z_j|}\le1+\frac{|x-y|}{|y-z_j|}\le\min\Bigl\{1+2r,\ 1+\frac{2L}{d_j}\Bigr\}.
+\]
+Since $\sup_J|Q|\ge\sup_J|Q_1|\inf_J|Q_2|$, we get $\sup_I|Q|/\sup_J|Q|\le(4r)^{N_1}\prod_{j\in\cN_2}\min\{1+2r,1+2L/d_j\}$. Order the numbers $d_j$, $j\in\cN$, increasingly as $d_{(1)}\le\dots\le d_{(N)}$; then $\cN_1$ corresponds to the first $N_1$ indices. The closed strip $|\re z-a|\le d_{(i)}$ contains at least $i$ zeros, so Lemma~\ref{lem:langer}(a) gives $d_{(i)}\ge\pi(i-n+1)/\Lambda$. We charge $\log(4r)\ge\log(1+2r)$ to each index $i\le\max\{N_1,n-1\}$, and $\log(1+2\Lambda L/(\pi(i-n+1)))$ to each index $i>\max\{N_1,n-1\}$. With $b=2\Lambda L/\pi$ this gives
+\[
+\log\frac{\sup_I|Q|}{\sup_J|Q|}\le(n-1)\log(4r)+(N_1-n+1)^+\log(4r)+\sum_{k=1}^{N-n+1}\log\Bigl(1+\frac bk\Bigr).
+\]
+First, $(N_1-n+1)^+\log(4r)\le\frac{\Lambda\ell}\pi\log(4r)=\frac{\Lambda L}\pi\cdot\frac{\log(4r)}r\le\frac{\log4}\pi\Lambda L$, because $\log(4r)/r$ is decreasing on $[1,\infty)$. Next, $N-n+1\le M:=\Lambda W/\pi$ by~\eqref{eq:N}, and $M/b=W/(2L)=1/(4\theta)$. Since $\log(1+b/x)$ is decreasing in $x$,
+\[
+\sum_{k=1}^{N-n+1}\log\Bigl(1+\frac bk\Bigr)\le\int_0^M\log\Bigl(1+\frac bx\Bigr)\dd x=M\log\Bigl(1+\frac bM\Bigr)+b\log\Bigl(1+\frac Mb\Bigr)\le b\Bigl(1+\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr).
+\]
+Hence
+\begin{equation}\label{eq:Q}
+\log\frac{\sup_I|Q|}{\sup_J|Q|}\le(n-1)\log(4r)+\Lambda L\Bigl(\frac{\log4+2}\pi+\frac2\pi\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr).
+\end{equation}
+
+\subsection{Conclusion}
+We insert~\eqref{eq:R}, \eqref{eq:beta} and~\eqref{eq:Q} into~\eqref{eq:split} and use $\theta^2/(1-\theta)\le\theta$ and $\theta/(1-\theta)\le1$ for $\theta\le\frac12$:
+\[
+\log\frac{\sup_I|p|}{\sup_J|p|}\le(n-1)\log(4r)+(3\sqrt\pi+1)\,\theta\,(n-1)+\Lambda L\Bigl(\frac{\log4+3}\pi+\frac{3}{2\sqrt\pi}+\frac2\pi\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr).
+\]
+Since $3\sqrt\pi+1<6.32$ and $(\log4+3)/\pi+3/(2\sqrt\pi)<2.25$, this proves Theorem~A. For Corollary~A1 take $\theta=\kappa$ and use $\Lambda L\le\kappa(n-1)$: the exponent is at most $(n-1)\kappa(6.4+2.3+\frac2\pi\log(1+\frac1{4\kappa}))$. The lower bound for $A_n(\kappa)$ is Lemma~\ref{lem:poly}, and $A(\kappa)\to4$ as $\kappa\to0$. \qed
+
+\begin{remark}\label{rem:compare}
+The function $\kappa\mapsto\kappa\log(1+\frac1{4\kappa})$ is increasing, so $A(\kappa)$ increases with $\kappa$, and $A(0.105)<4e$; so Corollary~A1 improves Tur\'an's constant $4e$ when $\kappa\le0.105$. Taking $\theta$ different from $\kappa$ improves the constant further. If $\Lambda(p)|I|\le0.057(n-1)$, Theorem~A with $\theta=0.00555$ gives the exponent
+\[
+(n-1)\Bigl(6.4\,\theta+0.057\Bigl(2.3+\frac2\pi\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr)\Bigr)<0.3056\,(n-1)<(1-\log2)(n-1),
+\]
+so $\sup_I|p|\le(5.431\,r)^{n-1}\sup_J|p|$. As $5.431<2e$, in this regime Theorem~A also improves the bound $A_n\le2e\,n^{1/(n-1)}$ of Appendix~\ref{app:turan}, for every $n$. The numerical constants in Section~\ref{sec:A} are checked in ball arithmetic by the script \texttt{check\_constants.py} (Section~\ref{subsec:code}).
+\end{remark}
+
+\begin{remark}
+For $\theta\in(\frac12,1]$ the inequality of Theorem~A also holds, by Tur\'an's lemma, since $(4r)^{n-1}e^{6.4\theta(n-1)}\ge(4er)^{n-1}$ when $6.4\theta\ge1$.
+\end{remark}
+
+\subsection{Proof of Theorem~A$'$}
+Fix $r>1$, let $0<\kappa\le\frac14$, and let $p$ satisfy $\Lambda(p)|I|\le\kappa(n-1)$; after the reductions above, $\Lambda L\le\kappa(n-1)$. Put $s=\max\{1,\frac12+\frac r{\rho(r)-1}\}$ and repeat the argument of the previous subsection with $\cN_1=\{j\in\cN:d_j<s\ell\}$, so that $N_1\le n-1+\Lambda s\ell/\pi$. By Lemma~\ref{lem:cheb} and~\eqref{eq:rhobounds}, $\sup_I|Q_1|\le\rho(r)^{N_1}\sup_J|Q_1|$. For $j\in\cN_2$ we have $d_j\ge s\ell\ge\ell$, hence $|y-z_j|\ge d_j-\ell/2\ge(s-\frac12)\ell$ and $|y-z_j|\ge d_j/2$ for $y\in J$, so
+\[
+\frac{|x-z_j|}{|y-z_j|}\le\min\Bigl\{1+\frac{r}{s-1/2},\ 1+\frac{2L}{d_j}\Bigr\}\le\min\Bigl\{\rho(r),\ 1+\frac{2L}{d_j}\Bigr\}\qquad(x\in I,\ y\in J).
+\]
+Charging $\log\rho(r)$ to each index $i\le\max\{N_1,n-1\}$ and estimating the remaining indices as before, we get
+\[
+\log\frac{\sup_I|Q|}{\sup_J|Q|}\le(n-1)\log\rho(r)+\frac{\Lambda s\ell}\pi\log\rho(r)+\frac{2\Lambda L}\pi\Bigl(1+\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr).
+\]
+Together with~\eqref{eq:split}, \eqref{eq:R}, \eqref{eq:beta} and $\Lambda L\le\kappa(n-1)$ this gives
+\[
+\log M_n(r;\kappa)\le(n-1)\bigl(\log\rho(r)+6.4\,\theta+\kappa\,c(r,\theta)\bigr),\qquad c(r,\theta)=\frac3\pi+\frac3{2\sqrt\pi}+\frac{s\log\rho(r)}{\pi r}+\frac2\pi\log\Bigl(1+\frac1{4\theta}\Bigr).
+\]
+We take $\theta=\sqrt\kappa\le\frac12$. Then $6.4\sqrt\kappa+\kappa\,c(r,\sqrt\kappa)\to0$ as $\kappa\to0$. On the other hand, $M_n(r;\kappa)\ge T_{n-1}(2r-1)\ge\frac12\rho(r)^{n-1}$ by Lemma~\ref{lem:poly} and~\eqref{eq:rhobounds}. Hence
+\[
+\rho(r)\le\limsup_{n\to\infty}M_n(r;\kappa)^{1/(n-1)}\le\rho(r)\exp\bigl\{6.4\sqrt\kappa+\kappa\,c(r,\sqrt\kappa)\bigr\},
+\]
+and Theorem~A$'$ follows. \qed
+
+\section{Local optimality of the polynomial extremal: proof of Theorem~B}\label{sec:B}
+
+Fix $n\ge2$ and write $m=n-1$, $T=T_m$, $J=[-1,1]$. Let $y_j=-\cos(j\pi/m)$ $(0\le j\le m)$ be the extremal points of $T$ in $J$, let $\ell_j$ be the Lagrange basis polynomials of these nodes, let $L[f]$ denote the polynomial of degree at most $m$ that interpolates $f$ at the nodes, and let
+\[
+\omega(t)=\prod_{j=0}^m(t-y_j)=2^{1-m}(t^2-1)U_{m-1}(t);
+\]
+the interior nodes are the zeros of $T'=mU_{m-1}$, and $U_{m-1}$ has leading coefficient $2^{m-1}$. For $\lambda\in\R^n$ we have $E_{\lambda+c\mathbf 1}=e^{ict}E_\lambda$, so $V(\lambda+c\mathbf1;x)=V(\lambda;x)$, and $\sigma$ is translation invariant too. Hence we may and do assume $\sum_k\lambda_k=0$; then $\sigma(\lambda)=|\lambda|$, the Euclidean norm.
+
+\subsection*{Step 1: weights}
+For $\lambda\in\CC^n$ and $t\in\CC$ let $\varphi_i^\lambda(t)$ be the divided difference of the function $\mu\mapsto e^{i\mu t}$ at the nodes $\lambda_1,\dots,\lambda_i$ $(1\le i\le n)$. By the Hermite--Genocchi formula these are entire functions of $(\lambda,t)$; for distinct $\lambda$ they form a basis of $E_\lambda$, since they are related to $e^{i\lambda_1t},\dots,e^{i\lambda_nt}$ by a triangular matrix with nonzero diagonal; and $\varphi_i^0(t)=(it)^{i-1}/(i-1)!$. The matrix $G(\lambda)=(\varphi_i^\lambda(y_j))_{i,j}$ is invertible at $\lambda=0$ (a Vandermonde matrix with rescaled rows), hence for $|\lambda|\le\eps_1$, for some $\eps_1\in(0,1]$. For such $\lambda$ let $w(\lambda;t)=G(\lambda)^{-1}\Phi^\lambda(t)$, where $\Phi^\lambda=(\varphi_1^\lambda,\dots,\varphi_n^\lambda)^{\mathsf T}$. Then $w$ is analytic in $(\lambda,t)$, $w_j(0;t)=\ell_j(t)$, and for distinct $\lambda$
+\begin{equation}\label{eq:reproduce}
+\sum_{j=0}^mw_j(\lambda;t)f(y_j)=f(t)\qquad(f\in E_\lambda,\ t\in\CC).
+\end{equation}
+Consequently, for real $x$,
+\begin{equation}\label{eq:S}
+V(\lambda;x)\le S(\lambda;x):=\sum_{j=0}^m|w_j(\lambda;x)| .
+\end{equation}
+
+\subsection*{Step 2: an approximate basis}
+Let $D=d/dt$ and $L_\lambda=\prod_k(D-i\lambda_k)$, so that $E_\lambda=\ker L_\lambda$ for distinct $\lambda$. Since $\sum_k\lambda_k=0$ and $\sum_{j<k}\lambda_j\lambda_k=-\sigma^2/2$,
+\begin{equation}\label{eq:L}
+L_\lambda=D^n+\frac{\sigma^2}2D^{n-2}+\sum_{k=3}^na_kD^{n-k},\qquad|a_k|\le2^n\sigma^k .
+\end{equation}
+For a polynomial $P(t)=\sum_{k=0}^{m}p_kt^k$ let $\|P\|=\max_k|p_k|$ and
+\[
+R_P(t)=-\frac{p_{n-2}}{n(n-1)}t^n-\frac{p_{n-1}}{n(n+1)}t^{n+1},
+\]
+so that $D^nR_P=-D^{n-2}P$. As $D^nP=0$, \eqref{eq:L} gives $L_\lambda(P+\frac{\sigma^2}2R_P)=\frac{\sigma^4}4D^{n-2}R_P+\sum_{k\ge3}a_kD^{n-k}(P+\frac{\sigma^2}2R_P)$, a polynomial whose coefficients are $O(\sigma^3\|P\|)$. Fix a compact set $K\subset(1,\infty)$, choose $X\ge\max K$, and let $U=\{z\in\CC:\mathrm{dist}(z,[-X,X])\le1\}$, a convex set. Let $f_P\in E_\lambda$ be the solution of $L_\lambda f=0$ with the same derivatives of orders $0,\dots,n-1$ at $0$ as $P+\frac{\sigma^2}2R_P$. Writing the equation for $f_P-P-\frac{\sigma^2}2R_P$ as a first-order system with bounded coefficients and applying Gr\"onwall's inequality along segments from $0$, we obtain
+\begin{equation}\label{eq:fP}
+f_P=P+\frac{\sigma^2}2R_P+O(\sigma^3\|P\|)\qquad\text{uniformly on }U.
+\end{equation}
+Here and below the implied constants depend only on $n$, $K$ and $X$.
+
+\subsection*{Step 3: expansion of the weights}
+Let $t\in U$ and write $w_j(\lambda;t)=\ell_j(t)+\delta'_j(\lambda;t)$, so that $\delta'\to0$ as $\lambda\to0$, uniformly on $U$. Insert $f_P$ into~\eqref{eq:reproduce}. Using~\eqref{eq:fP} at $t$ and at the nodes, the boundedness of $w$, and the identities $\sum_j\ell_j(t)P(y_j)=P(t)$ and $\sum_j\ell_j(t)R_P(y_j)=L[R_P](t)$, we get
+\[
+\sum_j\delta'_jP(y_j)=\frac{\sigma^2}2\bigl(R_P(t)-L[R_P](t)\bigr)-\frac{\sigma^2}2\sum_j\delta'_jR_P(y_j)+O(\sigma^3\|P\|).
+\]
+Taking $P=\ell_k$, we obtain first $\delta'=O(\sigma^2)$ and then
+\begin{equation}\label{eq:weights}
+w_j(\lambda;t)=\ell_j(t)+\frac{\sigma^2}2\delta_j(t)+O(\sigma^3)\qquad\text{uniformly for }t\in U,
+\end{equation}
+where $\delta_j=R_{\ell_j}-L[R_{\ell_j}]$. By linearity, $\sum_j\delta_j(t)P(y_j)=R_P(t)-L[R_P](t)$ for every polynomial $P$ of degree at most $m$, and the $\delta_j$ are real on $\R$.
+
+\subsection*{Step 4: the upper bound}
+For $P=T$ we have $p_{n-1}=2^{n-2}$ and $p_{n-2}=0$ (by parity), so $R_T=-2^{n-2}t^{n+1}/(n(n+1))$. The polynomial $t^{n+1}-L[t^{n+1}]$ has degree $n+1$ and vanishes at the $n$ nodes, so it equals $\omega(t)(t+c)$; comparing the coefficients of $t^n$ gives $c=\sum_jy_j=0$. Hence
+\begin{equation}\label{eq:g}
+g(t):=R_T(t)-L[R_T](t)=-\frac{2^{n-2}}{n(n+1)}\,t\,\omega(t)=-\frac{t(t^2-1)U_{n-2}(t)}{n(n+1)}=-2\gamma_n(t).
+\end{equation}
+For $x\in K$, \eqref{eq:signs} gives $\sgn\ell_j(x)=T(y_j)$ and $\sum_j|\ell_j(x)|=T(x)$, and $\min_{j,\,x\in K}|\ell_j(x)|>0$. Since $|\alpha+z|=|\alpha|+\sgn(\alpha)\re z+O(|z|^2)$ for real $\alpha$ bounded away from $0$ and small complex $z$, \eqref{eq:weights} gives
+\begin{equation}\label{eq:Sexp}
+S(\lambda;x)=T(x)+\frac{\sigma^2}2\sum_jT(y_j)\delta_j(x)+O(\sigma^3)=T(x)+\frac{\sigma^2}2g(x)+O(\sigma^3)=T(x)-\gamma_n(x)\sigma^2+O(\sigma^3),
+\end{equation}
+uniformly for $x\in K$. With~\eqref{eq:S} this is the upper bound in~(a). Also $\gamma_n>0$ on $(1,\infty)$, since $U_{n-2}(x)>0$ for $x>1$.
+
+\subsection*{Step 5: the lower bound}
+Let $f_\lambda(t)=\sum_jw_j(\lambda;t)T(y_j)$. By~\eqref{eq:reproduce} it is the element of $E_\lambda$ that interpolates $T$ at the nodes, and by~\eqref{eq:weights} and~\eqref{eq:g},
+\begin{equation}\label{eq:flambda}
+f_\lambda=T+\frac{\sigma^2}2g+e\quad\text{on }U,\qquad e=O(\sigma^3)\text{ uniformly on }U,\qquad e(y_j)=0.
+\end{equation}
+By Cauchy's estimate, $e'=O(\sigma^3)$ on $J$. As $T$ and $g$ are real on $\R$, $\im f_\lambda=\im e=O(\sigma^3)$ on $J$. Let $F=\re f_\lambda$. Then $F-T$ vanishes at the nodes and $(F-T)'=\frac{\sigma^2}2g'+\re e'=O(\sigma^2)$ on $J$, so
+\begin{equation}\label{eq:FT}
+|F(t)-T(t)|\le C\sigma^2|t-y_j|\qquad(t\in J,\ 0\le j\le m).
+\end{equation}
+Fix $u_0>0$ small. Near an interior node $y_j$ we have $T(y_j)=\pm1$, $T'(y_j)=0$ and $T''(y_j)=-m^2T(y_j)/(1-y_j^2)\ne0$, so $|T(y_j+u)|\le1-\alpha u^2$ for $|u|\le u_0$ with some $\alpha>0$, and by~\eqref{eq:FT}, $|F(y_j+u)|\le1-\alpha u^2+C\sigma^2|u|\le1+C^2\sigma^4/(4\alpha)$. Near $t=1$ we have $T(1)=1$ and $T'(1)=m^2$, so $\frac12\le T(t)\le1-\frac{m^2}2(1-t)$ on $[1-u_0,1]$; by~\eqref{eq:FT} with $y_m=1$, $0<F(t)\le1-(\frac{m^2}2-C\sigma^2)(1-t)\le1$ there, for $\sigma$ small. The endpoint $t=-1$ is symmetric. On the rest of $J$, $|T|\le1-c(u_0)$ with $c(u_0)>0$, so $|F|<1$ for $\sigma$ small. Therefore $\sup_J|F|\le1+O(\sigma^4)$, and
+\[
+\sup_J|f_\lambda|\le\bigl((1+O(\sigma^4))^2+O(\sigma^6)\bigr)^{1/2}=1+O(\sigma^4).
+\]
+For $x\in K$, \eqref{eq:flambda} and~\eqref{eq:g} give $\re f_\lambda(x)=T(x)-\gamma_n(x)\sigma^2+O(\sigma^3)$, hence
+\[
+V(\lambda;x)\ge\frac{|f_\lambda(x)|}{\sup_J|f_\lambda|}\ge\bigl(T(x)-\gamma_n(x)\sigma^2+O(\sigma^3)\bigr)\bigl(1-O(\sigma^4)\bigr).
+\]
+This is the lower bound in~(a), and (a) is proved.
+
+\begin{remark}\label{rem:sigma4}
+The remainder in Theorem~B(a) is $O(\sigma^4)$. Indeed, for real $x$ and real $\lambda$, complex conjugation maps $E_\lambda$ onto $E_{-\lambda}$ and fixes the real nodes, so the uniqueness of the weights in~\eqref{eq:reproduce} gives $w_j(-\lambda;x)=\overline{w_j(\lambda;x)}$, first for distinct $\lambda$ and then for all small $\lambda$ by continuity. Hence $S(\cdot;x)$ is even. For $x\in K$ the $w_j(\lambda;x)$ are real-analytic in $(\lambda,x)$ and do not vanish near $\lambda=0$, because $w_j(0;x)=\ell_j(x)\ne0$. So $S$ is real-analytic in $(\lambda,x)$ near $\{0\}\times K$, and even in $\lambda$ on the hyperplane $\sum_k\lambda_k=0$. Its Taylor expansion in $\lambda$ has no odd terms; comparing with~\eqref{eq:Sexp}, the quadratic term is $-\gamma_n(x)\sigma^2$ and the remainder is $O(\sigma^4)$, uniformly for $x\in K$. In the same way $f_{-\lambda}=\overline{f_\lambda}$ on $\R$, so $\re f_\lambda(x)=T(x)-\gamma_n(x)\sigma^2+O(\sigma^4)$, and the lower bound of Step~5 becomes $T(x)-\gamma_n(x)\sigma^2-O(\sigma^4)$. Numerically, for $n=3,4,5$, $x\in\{1.5,3\}$ and $\sigma=0.05$, the quotient $(T-S)/(\gamma_n\sigma^2)$ differs from $1$ by less than $4\cdot10^{-4}$, the lower bound of Step~5 agrees with $S$ to within $2\cdot10^{-8}$, and $(T-S-\gamma_n\sigma^2)/\sigma^4$ is nearly constant for $\sigma\in\{0.2,0.1,0.05\}$ (script \texttt{check\_theorem\_B.py}).
+\end{remark}
+
+\subsection*{Proof of (b)}
+Consider first $p$ with exactly $n$ active frequencies, and normalize $J=[-1,1]$ by an affine change of variable; this multiplies the frequencies, and $\sigma$, by $|J|/2$, so the condition becomes $\sigma(\lambda')\le\eps_0/2$. Then $I\subset[-x_0,x_0]$ with $x_0=2r-1$, and by the symmetry $t\mapsto-t$, which replaces $\lambda$ by $-\lambda$ and preserves $\sigma$, it suffices to show $V(\lambda;x)\le T(x_0)$ for $1<x\le x_0$. Choose $\eta>0$ with $1+\eta<x_0$, so that $T(1+\eta)<T(x_0)$. On $[1+\eta,x_0]$, \eqref{eq:Sexp} with $K=[1+\eta,x_0]$ and $\min_K\gamma_n>0$ gives $S(\lambda;x)\le T(x)\le T(x_0)$ for small $\sigma$. On $(1,1+\eta]$, $S$ is continuous on $\{|\lambda|\le\eps_1\}\times[1,1+\eta]$ and $S(0;x)=T(x)\le T(1+\eta)$, so $S(\lambda;x)<T(x_0)$ for small $\sigma$. With~\eqref{eq:S} this proves (b) for such $p$, with some constant $\eps_0'(n,r)>0$. In general, let $p$ have $k$ active frequencies. If $k=1$, $|p|$ is constant. If $2\le k\le n$, the case already proved gives $\sup_I|p|\le T_{k-1}(2r-1)\sup_J|p|\le T_{n-1}(2r-1)\sup_J|p|$ provided $\sigma(\lambda')|J|\le\eps_0'(k,r)$. So $\eps_0(n,r)=\min_{2\le k\le n}\eps_0'(k,r)$ works. \qed
+
+The constant $\eps_0(n,r)$ is not explicit, and Theorem~B is a local statement only: by Proposition~H, $M_n(r)>T_{n-1}(2r-1)$ for every $n\ge3$ and all $r$ close to $1$.
+
+\section{A cluster and one far frequency}\label{sec:outlier}
+
+\begin{proposition}\label{prop:outlier}
+Let $n\ge2$, $p=q+ce^{i\Omega t}$ with $c\in\CC$ and $q\in\cE_{n-1}$, and let $J\subset I$ be intervals with $|I|=r|J|$. Assume that $|\Omega-\lambda||J|\ge2(n-1)\pi$ for every active frequency $\lambda$ of $q$. Then
+\begin{enumerate}
+\item[(i)] $|c|\le\sup_J|p|$;
+\item[(ii)] $\sup_J|q|\le2\sup_J|p|$;
+\item[(iii)] $\sup_I|p|\le B\sup_J|p|+(B+1)|c|\le(2B+1)\sup_J|p|$, where $B=\sup_I|q|/\sup_J|q|$ $(B=1$ if $q\equiv0)$.
+\end{enumerate}
+The assumption holds if the active frequencies of $q$ lie in $[\lambda_c-\delta,\lambda_c+\delta]$ and $|\Omega-\lambda_c||J|\ge(2n-1)\pi+\delta|J|$. The coefficient $B+1$ in~(iii) cannot be replaced by a smaller number (Example~\ref{ex:sharp}).
+\end{proposition}
+
+\begin{proof}
+An affine change of variable lets us assume $J=[-1,1]$; then $\xi_k:=|\Omega-\lambda_k|\ge(n-1)\pi$ for the active frequencies $\lambda_1,\dots,\lambda_{n'}$ of $q$, $n'\le n-1$. Let $a_k=\pi/\xi_k\le1/(n-1)$, $\chi_k=(2a_k)^{-1}\mathbf 1_{[-a_k,a_k]}$ and $K=\chi_1*\dots*\chi_{n'}$. Then $K\ge0$, $\int K=1$, $\supp K\subset[-\sum_ka_k,\sum_ka_k]\subset J$, and $\hat K(\xi):=\int K(t)e^{-i\xi t}\dd t=\prod_k\frac{\sin(a_k\xi)}{a_k\xi}$ vanishes at $\xi=\pm\xi_k$. Hence
+\[
+\int_Jp(t)e^{-i\Omega t}K(t)\dd t=\sum_kc_k\hat K(\Omega-\lambda_k)+c=c,
+\]
+where $c_k$ are the coefficients of $q$, and $|c|\le\int_J|p|K\le\sup_J|p|$. This is (i). Then $\sup_J|q|\le\sup_J|p|+|c|\le2\sup_J|p|$, which is (ii), and $\sup_I|p|\le\sup_I|q|+|c|=B\sup_J|q|+|c|\le B(\sup_J|p|+|c|)+|c|$, which with (i) gives (iii). Under the cluster assumption, $|\Omega-\lambda|\ge|\Omega-\lambda_c|-\delta\ge(2n-1)\pi/|J|$ for every active frequency $\lambda$ of $q$.
+\end{proof}
+
+\begin{example}\label{ex:sharp}
+Let $c=0.04$, $\Omega=15\pi/2$, $J=[-1,1]$, $I=[-1,1.4]$ and $p(t)=t+ce^{i\Omega(t-1.4)}$. Here $q(t)=t$ is a limit of elements of $\cE_2$ (Lemma~\ref{lem:poly}) and $B=1.4$. Since $0.4\,\Omega=3\pi$, we have $p(1.4)=1.44$ and $p(1)=1-c$. For $t=1-u$ with $0\le u\le0.08$, $|p(t)|^2=(1-u)^2-2c(1-u)\cos(\Omega u)+c^2$, and with $1-(1-u)\cos(\Omega u)\le\frac{\Omega^2u^2}2+u$,
+\[
+|p(1-u)|^2-(1-c)^2\le u\bigl(-2+u+2c+c\,\Omega^2u\bigr)\le u\bigl(-2+4c+2c^2\Omega^2\bigr)<0\qquad(0<u\le2c),
+\]
+because $-2+4c+2c^2\Omega^2<-0.063$. As $2.4\,\Omega=18\pi$, the same computation applies near $t=-1$, and $|p(t)|\le|t|+c\le1-c$ for $|t|\le1-2c$. Hence $\sup_J|p|=0.96$ and
+\[
+\sup_I|p|=1.44=B\sup_J|p|+(B+1)|c|>B\sup_J|p|+|c|=1.384 .
+\]
+Replacing $t$ by $u_\eps(t)$ gives sums in $\cE_3$ satisfying the assumption of Proposition~\ref{prop:outlier}, for which $\sup_I|p|>B\sup_J|p|+\kappa|c|$ for any fixed $\kappa<B+1$ once $\eps$ is small.
+\end{example}
+
+\begin{corollary}\label{cor:outlier}
+Let $n\ge3$ and $0<\kappa\le\frac12$. Under the assumption of Proposition~\ref{prop:outlier}, if moreover $\Lambda(q)|I|\le\kappa(n-2)$, then $\sup_I|p|\le3(A(\kappa)r)^{n-2}\sup_J|p|$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~A1 applied to $q\in\cE_{n-1}$, $B\le(A(\kappa)r)^{n-2}$, and $2B+1\le3B$.
+\end{proof}
+
+Thus a single frequency at distance at least $2(n-1)\pi/|J|$ from a polynomial-like cluster changes the bound of Corollary~A1 by at most a factor $3$, and so does not affect $A_\infty(\kappa)$. It does affect the exact value of the extremal ratio: in Proposition~H the cluster is linear, so $B\le T_1(1+h)=1+h$, while the ratio is at least $1+\frac34h^{2/3}$.
+
+\section{The polynomial value is exceeded near $r=1$}\label{sec:H}
+
+\subsection{Proof of Proposition~H}
+For $0<h\le0.0065$ put
+\[
+\Omega=5h^{-2/3},\qquad G=\tfrac34h^{2/3},\qquad s=\tfrac23-h,\qquad p_h(t)=\Bigl(\frac23+G\Bigr)-s(1+h-t)+\frac13e^{i\Omega(t-1-h)}.
+\]
+This is a polynomial of degree $1$ plus one exponential. By Lemma~\ref{lem:poly}, replacing $t$ by $u_\eps(t)$ in the linear part gives sums $p_{h,\eps}\in\cE_3$, with frequencies $0,\eps,\Omega$, that converge to $p_h$ uniformly on compact sets.
+
+\begin{lemma}\label{lem:ph}
+$\sup_{[-1,1]}|p_h|\le1$ and $p_h(1+h)=1+G$.
+\end{lemma}
+
+\begin{proof}
+For $t\in[-1,1]$ put $u=1+h-t\in[h,2+h]$ and $a(u)=\frac23+G-su$, a real decreasing function of $u$. Then $|p_h|^2=a^2+\frac{2a}3\cos(\Omega u)+\frac19$.
+
+If $u\ge u_0:=G/s$, then $a\le\frac23$ and $a\ge a(2+h)=-\frac23+G+\frac43h+h^2>-\frac23$, so $|p_h|\le|a|+\frac13\le1$.
+
+If $h\le u<u_0$, write $a=\frac23+\delta$ with $0<\delta\le G$, and $\vartheta=\Omega u$. Then
+\[
+1-|p_h|^2=\Bigl(\frac49+\frac{2\delta}3\Bigr)(1-\cos\vartheta)-2\delta-\delta^2 ,
+\]
+and since $2\delta+\delta^2\le\frac92\delta(\frac49+\frac{2\delta}3)$, it suffices to show $1-\cos\vartheta\ge\frac92\delta$. Here $\vartheta\in[\Omega h,\Omega G/s)=[5h^{1/3},\frac{15}{4s})$, and $\frac{15}{4s}<5.681<2\pi$ because $s\ge\frac23-0.0065$. If $\vartheta\le\pi$, then $1-\cos\vartheta=2\sin^2(\vartheta/2)\ge2\vartheta^2/\pi^2\ge\frac{50}{\pi^2}h^{2/3}>\frac{27}8h^{2/3}=\frac92G\ge\frac92\delta$. If $\pi<\vartheta<\frac{15}{4s}$, then $1-\cos\vartheta>1-\cos(5.681)>0.175$, while $\delta=G-s\vartheta/\Omega<h^{2/3}(\frac34-\frac{\pi s}5)$ and $\frac92h^{2/3}(\frac34-\frac{\pi s}5)<0.0526$; the last expression increases with $h$, and we evaluated it at $h=0.0065$.
+
+Finally $p_h(1+h)=\frac23+G+\frac13=1+G$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~H]
+(a) Let $J=[-1,1]$ and $I=[-1,1+h]$, so that $|I|/|J|=1+\frac h2$. By Lemma~\ref{lem:ph}, $\sup_I|p_{h,\eps}|/\sup_J|p_{h,\eps}|\to\sup_I|p_h|/\sup_J|p_h|\ge1+G$ as $\eps\to0$, so $M_3(1+\frac h2)\ge1+\frac34h^{2/3}$. Moreover $T_2(1+h)=1+4h+2h^2$, and $\frac34h^{2/3}>4h+2h^2$ is equivalent to $4h^{1/3}+2h^{4/3}<\frac34$. The left side increases with $h$, and equality holds at $h_1=0.0065276\ldots$; so the inequality holds for $h\le0.0065$.
+
+(b) Let $m=n-1\ge2$ and $h=2(r-1)$, so $0<h<0.16\,m^{-6}\le0.0025$. Since $\cosh\sqrt{2h}\ge1+h$, we have $\arccosh(1+h)\le\sqrt{2h}$; and $m\sqrt{2h}<\sqrt{0.32}\,m^{-2}<0.1415$. Using $\cosh x-1\le\frac{x^2}2\cosh x$,
+\[
+T_m(1+h)-1=\cosh\bigl(m\arccosh(1+h)\bigr)-1\le\cosh(m\sqrt{2h})-1\le m^2h\cosh(0.1415)<1.0101\,m^2h .
+\]
+Finally, $1.0101\,m^2h<\frac34h^{2/3}$ is equivalent to $h<(0.75/1.0101)^3m^{-6}$, and $(0.75/1.0101)^3>0.409>0.16$. Since $\cE_3\subset\cE_n$, part~(a) gives $M_n(r)\ge M_3(1+\frac h2)\ge1+\frac34h^{2/3}>T_m(1+h)=T_{n-1}(2r-1)$.
+\end{proof}
+
+From (a), $M_3(r)-1\ge\frac34(2(r-1))^{2/3}\ge1.19(r-1)^{2/3}$ for $1<r\le1.00325$.
+
+\subsection{Certified examples}\label{subsec:code}
+Proposition~H concerns $r$ extremely close to $1$. The examples below show that the polynomial value is exceeded on a larger range. Let $J=[-1,1]$, $x_0>1$, $I=[-1,x_0]$ and $r=(1+x_0)/2$, so that $2r-1=x_0$. For an integer $n\ge3$, exact decimal numbers $a_0,\dots,a_{n-2},b\in\CC$, and $\eps,\Lambda>0$, $\phi\in\R$, let
+\[
+q(t)=\sum_{k=0}^{n-2}a_k\,u_\eps(t)^k+b\,e^{i(\Lambda t+\phi)},\qquad u_\eps(t)=\frac{e^{i\eps t}-1}{i\eps}.
+\]
+By Lemma~\ref{lem:poly}, $q\in\cE_n$, with frequencies $0,\eps,\dots,(n-2)\eps,\Lambda$. All computations use ball arithmetic (the Arb library, through python-flint~0.9), in which every computed quantity is an interval that provably contains the exact value. To bound $\sup_J|q|$ from above, $J$ is divided into $N$ cells of half-width $1/N$; $|q|$ is evaluated at the midpoints, and $\mathrm{Lip}/N$ is added, where
+\[
+\mathrm{Lip}=\sum_kk|a_k|+\Lambda|b|\ge\sup_J|q'|,
+\]
+because $|u_\eps(t)|\le|t|$ and $|u_\eps'(t)|=1$. We take $N=\lceil10^4\,\mathrm{Lip}\rceil$, so that $\mathrm{Lip}/N\le10^{-4}$. A lower bound for $\sup_I|q|$ is $|q(x_0)|$, and $T_{n-1}(x_0)$ is a rational number. The coefficients were found by maximizing $|P(x_0)+be^{i\Lambda x_0}|$ subject to $|P+be^{i\Lambda t}|\le1$ on a grid of $J$, over polynomials $P$ of degree at most $n-2$ (a second-order cone program, solved in floating point), and then rounded. This search plays no role in the verification.
+
+The first example has $n=3$, $\eps=10^{-3}$, $a_0=-0.13i$, $a_1=1$, $b=0.29$, $\Lambda=22$ and $\phi=1.58$, that is,
+\[
+q(t)=999.87\,i-1000\,i\,e^{it/1000}+0.29\,e^{1.58i}e^{22it},\qquad J=[-1,1],\quad I=[-1,1.05].
+\]
+For it, $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$; hence $M_3(1.025)\ge1.0175\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cccccccc}
+$n$ & $r$ & $x_0$ & $\Lambda$ & $\sup_J|q|\le$ & $|q(x_0)|\ge$ & $T_{n-1}(x_0)$ & $\dfrac{\sup_I|q|}{T_{n-1}(x_0)\sup_J|q|}\ge$\\[1.2ex]
+\hline
+3 & 1.015 & 1.03 & 22.26 & 1.000101 & 1.167844 & 1.1218 & 1.0409\\
+3 & 1.025 & 1.05 & 22 & 1.089247 & 1.335605 & 1.205 & 1.0175\\
+3 & 1.05 & 1.10 & 9.12 & 1.000101 & 1.439901 & 1.42 & 1.0139\\
+3 & 1.06 & 1.12 & 5.69 & 1.000101 & 1.520721 & 1.5088 & 1.0078\\
+4 & 1.015 & 1.03 & 35.91 & 1.000102 & 1.409662 & 1.280908 & 1.1004\\
+4 & 1.05 & 1.10 & 16.48 & 1.000102 & 2.035776 & 2.024 & 1.0057\\
+5 & 1.005 & 1.01 & 100.46 & 1.000104 & 1.321139 & 1.16403208 & 1.1348\\
+5 & 1.025 & 1.05 & 30.63 & 1.000108 & 2.036805 & 1.90405 & 1.0696
+\end{tabular}
+\medskip
+\caption{Certified bounds (script \texttt{certify\_counterexamples.py}). In every row the last column exceeds $1$, so $M_n(r)>T_{n-1}(2r-1)$.}\label{tab:cert}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{ccl}
+$n$ & $r$ & coefficients $a_0,\dots,a_{n-2}$; $b$\\
+\hline
+3 & 1.015 & $0.000926-0.005288i$,\ \ $0.845162+0.147994i$;\ \ $-0.057078+0.325957i$\\
+3 & 1.05 & $0.010819-0.036250i$,\ \ $0.975615+0.291165i$;\ \ $-0.130220+0.436332i$\\
+3 & 1.06 & $0.036390-0.069282i$,\ \ $1.019526+0.535505i$;\ \ $0.293616-0.559004i$\\
+4 & 1.015 & $-0.632328-0.118511i$,\ \ $0.003315-0.017689i$,\ \ $1.620717+0.303754i$;\ \ $0.362846+0.068004i$\\
+4 & 1.05 & $-0.577957-0.115649i$,\ \ $0.015284-0.076382i$,\ \ $1.806353+0.361452i$;\ \ $0.465752+0.093197i$\\
+5 & 1.005 & $0.000220-0.001365i$,\ \ $-2.058075-0.332549i$,\ \ $0.001292-0.007982i$,\ \ $3.008282+0.485380i$;\\
+ & & $0.053427-0.332230i$\\
+5 & 1.025 & $-0.003742+0.018544i$,\ \ $-1.788032-0.355626i$,\ \ $0.010933-0.055179i$,\ \ $3.032428+0.606198i$;\\
+ & & $0.096533-0.478481i$
+\end{tabular}
+\medskip
+\caption{Coefficients of the examples of Table~\ref{tab:cert} with $\eps=10^{-5}$ and $\phi=0$.}\label{tab:coef}
+\end{table}
+
+In all these examples $n-1$ frequencies coalesce and one frequency is far away, and the polynomial value is exceeded by less than $14\%$. For $n=3$ and $r=1.06$ the distance of the far frequency is $\Lambda|J|=11.38<4\pi$, so Proposition~\ref{prop:outlier} does not apply; for $n=3$ and $r=1.015$ it does. The scripts used in this paper are in the directory \texttt{code} accompanying it, together with their outputs: \texttt{certify\_counterexamples.py} (Table~\ref{tab:cert}); \texttt{check\_constants.py}, which checks in ball arithmetic every numerical constant used in Sections~\ref{sec:A}, \ref{sec:outlier} and~\ref{sec:H}; \texttt{check\_prop\_H.py}, a ball-arithmetic check of Lemma~\ref{lem:ph} for $h\in\{0.0065,0.003,0.001\}$ and of the inequality in the proof of Proposition~H(b) for $2\le m\le60$; \texttt{check\_theorem\_B.py}, a floating-point illustration of Theorem~B with mpmath; and \texttt{find\_examples.py}, the search described above.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:main}
+Is $A_\infty=4$? Equivalently, is $M_n(r)\le e^{o(n)}(4r)^{n-1}$ as $n\to\infty$, uniformly in $r\ge1$?
+\end{question}
+
+By Corollary~A1 the answer is positive for sums with $\Lambda(p)|I|=o(n)$. The open regime is $\Lambda(p)|I|\ge\kappa(n-1)$ with $\kappa>0$ fixed; there the best known bounds are $A_n\le4e$ and $A_n\le2e\,n^{1/(n-1)}$ (Appendix~\ref{app:turan}). Proposition~H and Table~\ref{tab:cert} show that the extremal sums are not polynomial-like in general, so a proof cannot rest on comparison with $T_{n-1}$ alone. The violations we know are small, however, compared with the gap between $4$ and $2e$. The first configurations outside Corollary~A1 consist of a cluster and one outlier: $p=q+ce^{i\Omega t}$ with $q\in\cE_{n-1}$, the active frequencies of $q$ in $[\lambda_c-\delta,\lambda_c+\delta]$, and $\omega=|\Omega-\lambda_c|$. Corollary~A1 covers $\omega|I|\le\frac\kappa2(n-1)$ when $\delta|I|\le\frac\kappa2(n-1)$, and Corollary~\ref{cor:outlier} covers $\omega|J|\ge(2n-1)\pi+\delta|J|$. Between these two ranges we know nothing better than Tur\'an's bounds.
+
+\begin{question}[one outlier at intermediate distance]\label{q:O}
+For every $\eps>0$, are there $\kappa>0$ and $n_0$ such that $\sup_I|p|\le((4+\eps)r)^{n-1}\sup_J|p|$ for all $n\ge n_0$, all intervals $J\subset I$ with $|I|=r|J|$, and all $p=q+ce^{i\Omega t}$ as above with $2\delta|I|\le\kappa(n-2)$ and $\frac\kappa2(n-1)\le\omega|I|\le r\bigl((2n-1)\pi+\delta|J|\bigr)$?
+\end{question}
+
+A positive answer to Question~\ref{q:main} implies a positive answer to Question~\ref{q:O}. In this window $p$ typically has about $\omega|I|/(2\pi)$ zeros whose real parts lie in $I$; they lie on the curve $|q(z)|=|c|e^{-\Omega\im z}$, which is close to the real axis when $|c|$ is comparable to $\sup_J|q|$. Charging these zeros one by one, as in the proof of Theorem~A, costs a factor of order $e^{C\omega|I|}$, whereas on $\R$ their joint effect is that of the factor $1+(c/q)e^{i\Omega t}$, whose logarithm is at most $\log2$ where $|c|\le|q|$. So an answer seems to require treating this regular sequence of zeros collectively.
+
+A more general formulation concerns entire functions with controlled zeros. For $m\in\mathbb N$ and $\Lambda>0$ let $\cZ_m(\Lambda)$ be the class of entire functions $F\not\equiv0$ of order at most $1$ such that
+\begin{enumerate}
+\item[(Z1)] every open vertical strip of width $\Delta$ contains at most $m+\Lambda\Delta/(2\pi)$ zeros of $F$, and
+\item[(Z2)] along every vertical segment free of zeros of $F$, a continuous branch of $\arg F$ changes by at most $\pi m$.
+\end{enumerate}
+By Lemma~\ref{lem:langer}, every $p\in\cE_{m+1}\setminus\{0\}$ with $\Lambda(p)\le\Lambda$ belongs to $\cZ_m(\Lambda)$. Apart from the initial reductions and elementary estimates, the proof of Theorem~A in Section~\ref{sec:A} uses only the Hadamard factorization and the two properties in Lemma~\ref{lem:langer}.
+
+\begin{question}[a Remez inequality for $\cZ_m(\Lambda)$]\label{q:Z}
+For every $\eps>0$, is there $m_0$ such that $\sup_I|F|\le((4+\eps)r)^m\sup_J|F|$ for all $m\ge m_0$, $\Lambda>0$, $F\in\cZ_m(\Lambda)$ and intervals $J\subset I$ with $|I|=r|J|$?
+\end{question}
+
+By the inclusion $\cE_{m+1}\subset\cZ_m(\Lambda)$ and Lemma~\ref{lem:poly}, a positive answer to Question~\ref{q:Z} would give $A_\infty=4$. We know of no counterexample.
+
+Finally, Theorem~B and Proposition~H suggest asking where the polynomial value is the exact extremal value.
+
+\begin{question}\label{q:EC}
+Is there an absolute constant $r_*$ such that $M_n(r)=T_{n-1}(2r-1)$ for all $n\ge2$ and $r\ge r_*$?
+\end{question}
+
+Proposition~H shows that $M_n(r)>T_{n-1}(2r-1)$ for $1<r<1+0.08(n-1)^{-6}$, and Table~\ref{tab:cert} shows that such an $r_*$ would have to exceed $1.06$.
+
+\appendix
+
+\section{Tur\'an's inequality and the bounds $4e$ and $2e$}\label{app:turan}
+
+Nazarov \cite[\S1.1]{Na2} states the following inequality, attributes it to Tur\'an \cite{Tu1}, and sketches Tur\'an's algebraic proof. Let $z_1,\dots,z_n\in\CC$ with $|z_j|\ge1$, $b_1,\dots,b_n\in\CC$, and $S_k=\sum_{j=1}^nb_jz_j^k$. Then for every integer $m\ge0$
+\begin{equation}\label{eq:powersums}
+|S_0|\le n\Bigl\{\frac{2e(m+n-1)}n\Bigr\}^{n-1}\max_{m<k\le m+n}|S_k|\le\Bigl\{\frac{4e(m+n-1)}n\Bigr\}^{n-1}\max_{m<k\le m+n}|S_k| .
+\end{equation}
+Let $n\ge2$, $p\in\cE_n$, $J=[\alpha,\beta]\subset I$ with $|I|=r|J|$, and $x_0\in I\setminus J$; by symmetry let $x_0>\beta$. Let $m\ge0$ be the integer with $m+1=\lceil(n-1)(x_0-\beta)/|J|\rceil$, put $\delta=(x_0-\beta)/(m+1)\le|J|/(n-1)$ and $t_k=x_0-k\delta$. Then $t_{m+1}=\beta$ and $t_{m+n}=\beta-(n-1)\delta\ge\alpha$, so $t_{m+1},\dots,t_{m+n}\in J$. With $z_j=e^{-i\lambda_j\delta}$ and $b_j=c_je^{i\lambda_jx_0}$ we have $S_k=p(t_k)$. Moreover
+\[
+m+n-1<(n-1)\frac{x_0-\beta}{|J|}+n-1\le(n-1)r,
+\]
+because $x_0-\beta\le|I|-|J|$. So \eqref{eq:powersums} gives
+\[
+|p(x_0)|\le n(2er)^{n-1}\sup_J|p|\qquad\text{and}\qquad|p(x_0)|\le(4er)^{n-1}\sup_J|p| .
+\]
+The second inequality is Tur\'an's lemma \eqref{eq:turan} with $A=4e$ (this is the derivation indicated in \cite[\S1.1]{Na2}); the first gives $A_n\le2e\,n^{1/(n-1)}$, hence $A_\infty\le2e$.
+
+The first main theorem of Tur\'an's book \cite[Satz~VII]{Tu1}, as quoted in \cite[p.~1]{Ge}, states: for $b_j,z_j\in\CC$ and an integer $m\ge0$ there is an integer $\nu\in[m+1,m+n]$ with
+\[
+\Bigl|\sum_jb_jz_j^\nu\Bigr|\ge\Bigl(\frac n{2e(m+n)}\Bigr)^n\Bigl|\sum_jb_j\Bigr|\min_j|z_j|^\nu .
+\]
+With the same choices, $m+n<(n-1)r+1\le nr$, and so $|p(x_0)|\le(2er)^n\sup_J|p|$. This bound has the exponent $n$; it gives $\limsup_nM_n(r)^{1/(n-1)}\le2er$ for each fixed $r$, but not an inequality of the form~\eqref{eq:turan} with $A=2e$, uniformly in $r$. We did not check the page numbers in \cite{Tu1}, nor whether~\eqref{eq:powersums} appears there in this form.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{Na2}
+
+\bibitem[BE]{BE} P.~Borwein and T.~Erd\'elyi, \emph{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}, Math. Ann. \textbf{316} (2000), no.~1, 39--60.
+
+\bibitem[Fr]{Fr} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, preprint, arXiv:2606.24823 (2026).
+
+\bibitem[Ge]{Ge} J.~M.~Geijsel, \emph{On generalized sums of powers of complex numbers}, Report ZW 1968-013, Mathematisch Centrum, Amsterdam, 1968.
+
+\bibitem[Iv]{Iv} Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov uncertainty inequality}, companion preprint, 2026.
+
+\bibitem[La]{La} R.~E.~Langer, \emph{On the zeros of exponential sums and integrals}, Bull. Amer. Math. Soc. \textbf{37} (1931), no.~4, 213--239.
+
+\bibitem[Le]{Le} B.~Ya.~Levin, \emph{Lectures on Entire Functions}, Translations of Mathematical Monographs, vol.~150, Amer. Math. Soc., Providence, RI, 1996.
+
+\bibitem[Na1]{Na1} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. (New York) \textbf{78} (1996), no.~2, 195--198.
+
+\bibitem[Na2]{Na2} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem[Tu1]{Tu1} P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Budapest, 1953.
+
+\bibitem[Tu2]{Tu2} P.~Tur\'an, \emph{On a New Method of Analysis and its Applications}, New York, 1984.
+
+\end{thebibliography}
+
+\end{document}

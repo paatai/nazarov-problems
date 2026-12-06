@@ -22,7 +22,10 @@ truncated at 30 + |z|^2 + 12|z| terms (at most 200).  rho is found by
 testing the cone condition for 2^-j, j = 1, 2, ..., on a staggered polar
 grid (8 radii x 48 angles) together with the winding number of f on the
 circle (192 points); Dep is minus the minimum of U on the circle |z-a| = rho
-(128 grid points refined by golden-section search).
+(128 grid points refined by golden-section search).  These are grid
+approximations: the test can accept a radius at which the cone condition
+fails between grid points.  They are phase-invariant functions of T_a f,
+computed by the same routine for the flow and the Palm samples.
 
 Run as:  python3 sim_flow.py 8000000 8000000 > sim_flow.txt
 (arguments: number of curves, number of Palm samples; about 15 minutes on
@@ -334,7 +337,7 @@ def report(F, P, tf, tp):
           f"{int(((st == 0) & ~np.isfinite(F[:, 6])).sum())}; time {tf:.0f} s")
     print(f"[flow] max |Z| along all curves {mx.max():.3f}")
 
-    print("\n== travel time tau_0 (Theorem 2(a): Exp(2)) ==")
+    print("\n== travel time tau_0 (Theorem B(a): Exp(2)) ==")
     se = tau.std(ddof=1) / math.sqrt(n)
     print(f"mean {tau.mean():.5f} +- {se:.5f} (1/2),  variance {tau.var(ddof=1):.5f} (1/4)")
     ks = stats.kstest(tau, lambda t: 1 - np.exp(-2 * t))
@@ -345,7 +348,7 @@ def report(F, P, tf, tp):
         q = math.exp(-2 * t)
         print(f" {t:<4} {p:.4e}  {q:.4e}  {(p - q) / math.sqrt(q * (1 - q) / n):+.2f}")
 
-    print("\n== length ell_0 (Proposition 3: E ell = pi/4) ==")
+    print("\n== length ell_0 (Proposition C: E ell = pi/4) ==")
     se = ell.std(ddof=1) / math.sqrt(n)
     print(f"mean {ell.mean():.5f} +- {se:.5f},  pi/4 = {math.pi / 4:.5f}, "
           f"z-score {(ell.mean() - math.pi / 4) / se:+.2f}")
@@ -357,7 +360,7 @@ def report(F, P, tf, tp):
         lp = -math.log(p) if p > 0 else float("inf")
         print(f" {R:<4} {p:.4e}  {q:.4e}  {lp:.2f}")
 
-    print("\n== cone radius rho(a_0) ==")
+    print("\n== cone radius rho(a_0) (8 x 48 grid test) ==")
     for j in range(1, 8):
         r = 0.5 ** j
         print(f" rho = 2^-{j}: flow {int((rho == r).sum()):8d}   "
@@ -365,7 +368,8 @@ def report(F, P, tf, tp):
     print(f" rho < 2^-7: flow {int((rho < 0.5 ** 7).sum())}   Palm {int((P[:, 0] < 0.5 ** 7).sum())}")
 
     depP = P[np.isfinite(P[:, 1]), 1]
-    print(f"\n== depth Dep(a_0) (Lemma 4.6: P(Dep>K) <= 14620 e^(-2K)); Palm samples "
+    print(f"\n== depth Dep(a_0) (Lemma 4.6: P(Dep>K) <= 14620 e^(-2K); Lemma 4.7: "
+          f"P(Dep>K) >= e^(-2K)/600 for K >= 9); Palm samples "
           f"{len(P)}, time {tp:.0f} s ==")
     ks2 = stats.ks_2samp(dep, depP)
     print(f"two-sample KS, Dep at the sink of 0 vs Palm model: D = {ks2.statistic:.2e}, "
@@ -383,7 +387,7 @@ def report(F, P, tf, tp):
     ks3 = stats.kstest(s1, stats.gamma(2.0).cdf)
     print(f"KS test against Gamma(2,1): D = {ks3.statistic:.2e}, p = {ks3.pvalue:.3f}")
 
-    print("\n== independence of tau_0 and the landscape at the sink (Theorem 2(b)) ==")
+    print("\n== independence of tau_0 and the landscape at the sink (Theorem B(b)) ==")
     print(f"Pearson corr(tau, Dep) = {np.corrcoef(tau, dep)[0, 1]:+.4f},  "
           f"Spearman = {stats.spearmanr(tau, dep).statistic:+.4f}")
     print(f"Pearson corr(tau, rho) = {np.corrcoef(tau, rho)[0, 1]:+.4f}")

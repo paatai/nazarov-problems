@@ -5,7 +5,7 @@ The absolute value |xy| is handled by checking both signs: |xy| = sg * x * y wit
 """
 import sympy as sp
 
-a, b, m, eta, h, Q, T, Tp = sp.symbols("a b m eta h Q T Tp", positive=True)
+a, b, m, eta, h, Q, T, Ts = sp.symbols("a b m eta h Q T Ts", positive=True)
 x, y, d, f1, f2, tau, tm, tp = sp.symbols("x y d f1 f2 tau tm tp", real=True)
 s = a * b
 results = []
@@ -54,9 +54,9 @@ check("B(a,b,K) = b(3s/4 + (K - s)^2/(4s))", B(a, b, Kf) - b * (sp.Rational(3, 4
 check("(1.2) increment: (D_I w)^2 <v>_I = 4 y^2 s b", (2 * b * y) ** 2 * a - 4 * y ** 2 * s * b)
 check("constant of Theorem 3.2: (16/3)(Q + T/4 + 5T/16) = (16/3)Q + 3T",
       sp.Rational(16, 3) * (Q + T / 4 + sp.Rational(5, 16) * T) - (sp.Rational(16, 3) * Q + 3 * T))
-check("Corollary 3.3: (16/3)Q + 3(sqrt T' + 4 sqrt Q)^2 = (160/3)Q + 24 sqrt(QT') + 3T'",
-      sp.Rational(16, 3) * Q + 3 * (sp.sqrt(Tp) + 4 * sp.sqrt(Q)) ** 2
-      - (sp.Rational(160, 3) * Q + 24 * sp.sqrt(Q * Tp) + 3 * Tp))
+check("Corollary 3.3 (Ts = strict (T1) constant): (16/3)Q + 3(sqrt Ts + 4 sqrt Q)^2 = (160/3)Q + 24 sqrt(Q Ts) + 3Ts",
+      sp.Rational(16, 3) * Q + 3 * (sp.sqrt(Ts) + 4 * sp.sqrt(Q)) ** 2
+      - (sp.Rational(160, 3) * Q + 24 * sp.sqrt(Q * Ts) + 3 * Ts))
 
 print("== Section 4: the dyadic logarithm")
 i, j, k, n = sp.symbols("i j k n", integer=True, nonnegative=True)
@@ -100,7 +100,7 @@ check("(T1) diagonal: 16(1-eta)^4/(2-eta)^2 * (3-2eta)/(2-eta) * (1/2) * sum_m (
       sp.simplify(16 * (1 - eta) ** 4 / (2 - eta) ** 2 * (3 - 2 * eta) / (2 - eta) / 2 * (1 - r ** Lm) / (1 - r)
                   - 16 * (1 - eta) ** 4 * (3 - 2 * eta) * (2 - eta) ** (-3) * (1 - r ** Lm) / eta))
 
-print("== Section 7 (under verification): identities")
+print("== Section 7: identities")
 group = "Section 7"
 check("(7.1): E_w f(child) - E_v f(child) = ((y-x)/2)(f(I-) - f(I+))",
       (1 + y) / 2 * f1 + (1 - y) / 2 * f2 - (1 + x) / 2 * f1 - (1 - x) / 2 * f2 - (y - x) / 2 * (f1 - f2))
