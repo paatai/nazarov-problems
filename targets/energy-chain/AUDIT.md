@@ -58,3 +58,17 @@ C1 (geometric weights; general non-increasing weights with ratios in [1/2, 1] ho
 wording), C4(a)(b): hostile + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 04:01 PT.
 C5, C6, C2′, C4(c)(d), ML-T: hostile VALID only — blind reconstruction launched before they may be called verified.
 The uniform bound asked by Nazarov remains open.
+
+## Blind reconstruction of C2′, C4(c), C4(d), C5, C6, ML-T (level 1)
+- Agent: fresh subagent, launched 2026-12-06 04:05 PT. File: `blind_reconstruction_C2.md` (Phase 1 written before opening target files).
+- C2′ **VALID** — missing steps: extend the rescaled forcing past τ = QT (e.g. by 0) before applying C2 (stated for all t ≥ 0); k must be
+  an integer in the consequence.
+- C4(c) **VALID** — write out the boundary term at k = K of the truncated weight; it is absorbed because σ_{K+1} ≥ σ_{K−1}/2.
+- C4(d) **VALID** — say that u_k′ is C¹ under constant forcing and justify termwise differentiation of the series.
+- C5 **VALID** — no fix (the records constant can be improved from U²/16 to U²/8; not audited, not used).
+- C6 **VALID** — the C¹ assumption on φ_j can be dropped (the order reduces to a sign orthant); give explicit data in [0,1]^ℕ (blind §5).
+- ML-T **VALID** — no fix.
+
+## Conclusion (all round-3 items), 2026-12-06 04:26 PT
+C1, C2 (incl. C2′), C3 (with F1), C4(a)–(d), C5, C6, ML-T: hostile + blind VALID ⇒ **verified (passed hostile audit and blind
+reconstruction)**. The paper must incorporate F1, E1, E3, E4, E6, E7 and the blind's missing steps above. The uniform bound remains open.

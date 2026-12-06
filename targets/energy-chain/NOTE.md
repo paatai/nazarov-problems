@@ -59,3 +59,7 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
   C7 retagged [heuristic]. Blind (`blind_reconstruction_C.md`) C2, C3, C4 VALID, sharper u_k ≤ 2^{−1/2} + √((e/2)(k+5/3)).
   ⇒ C1, C2, C3, C4(a)(b) **verified (passed hostile audit and blind reconstruction)**. C5, C6, C2′, C4(c)(d), ML-T: hostile only;
   blind reconstruction launched. Paper `paper/energy-chain/` launched (partial results; the uniform bound remains open).
+- 2026-12-06 04:26 PT — blind reconstruction of C2′, C4(c)(d), C5, C6, ML-T (`blind_reconstruction_C2.md`): all VALID (small missing steps
+  listed in AUDIT.md). ⇒ all round-3 items **verified (passed hostile audit and blind reconstruction)**; the paper's 'Further structural
+  facts' section no longer needs to be separable.
+

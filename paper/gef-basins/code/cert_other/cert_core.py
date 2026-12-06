@@ -471,6 +471,74 @@ def _sector_ok(B):
     return float(lo.lower()) > 2 * rad
 
 
+# ---------------- grid covers of polygonal regions ----------------
+def _seg_meets_square(p, q, x0, x1, y0, y1):
+    """exact: the closed segment [p, q] meets the closed square [x0, x1] x [y0, y1] (Fractions).
+    Separating axes of a segment and a square: the two coordinate axes and the normal of pq."""
+    if max(p[0], q[0]) < x0 or min(p[0], q[0]) > x1 or max(p[1], q[1]) < y0 or min(p[1], q[1]) > y1:
+        return False
+    s = [_orient(p, q, c) for c in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    return not (min(s) > 0 or max(s) < 0)
+
+
+def polygon_cells(V, h):
+    """exact selection of the grid squares [k h, (k+1) h] x [j h, (j+1) h] (h a power of 2) that meet the closed
+    region bounded by the simple closed polygon V (float vertices).  These are the squares that meet an edge,
+    and the squares whose centre has odd crossing number; a square that meets no edge lies in one component of
+    the complement of V, so its parity is constant.  Crossings with the horizontal ray through the centre are
+    computed in exact rational arithmetic (half-open rule).  Returns (edge squares, interior squares) as (k, j)."""
+    n = len(V)
+    P = [_fr(z) for z in V]
+    H = Fraction(h)
+    edge = set()
+    for i in range(n):
+        p, q = P[i], P[(i + 1) % n]
+        for k in range(math.floor(min(p[0], q[0]) / H) - 1, math.floor(max(p[0], q[0]) / H) + 2):
+            for j in range(math.floor(min(p[1], q[1]) / H) - 1, math.floor(max(p[1], q[1]) / H) + 2):
+                if (k, j) not in edge and _seg_meets_square(p, q, k * H, (k + 1) * H, j * H, (j + 1) * H):
+                    edge.add((k, j))
+    k0 = math.floor(min(p[0] for p in P) / H) - 1
+    k1 = math.floor(max(p[0] for p in P) / H) + 1
+    j0 = math.floor(min(p[1] for p in P) / H) - 1
+    j1 = math.floor(max(p[1] for p in P) / H) + 1
+    inner = []
+    for j in range(j0, j1 + 1):
+        yc = (j + Fraction(1, 2)) * H
+        xs = [p[0] + (yc - p[1]) * (q[0] - p[0]) / (q[1] - p[1])
+              for p, q in ((P[i], P[(i + 1) % n]) for i in range(n)) if (p[1] > yc) != (q[1] > yc)]
+        for k in range(k0, k1 + 1):
+            if (k, j) in edge:
+                continue
+            xc = (k + Fraction(1, 2)) * H
+            if sum(1 for x in xs if x > xc) % 2 == 1:
+                inner.append((k, j))
+    return sorted(edge), inner
+
+
+def cover_cells(F, cells, h, maxdepth=4):
+    """f != 0 and grad U_f != 0 on every grid square (k, j) of side h, for every f in F_eps.  A square is enclosed
+    in its circumscribed disk D(c, rho) and certified by Fam.cell (f-enclosure bounded away from 0 and
+    |G(c)| > (1 + sup|psi|) rho); otherwise it is split into four squares, up to maxdepth.
+    Returns (ok, number of pieces evaluated, first failing square or None)."""
+    npieces = 0
+
+    def piece(x0, y0, s, depth):
+        nonlocal npieces
+        npieces += 1
+        _, clean = F.cell(C(complex(x0 + s / 2, y0 + s / 2)), s / math.sqrt(2) * (1 + 1e-9))
+        if clean:
+            return True
+        if depth >= maxdepth:
+            return False
+        t = s / 2
+        return all(piece(x0 + a * t, y0 + b * t, t, depth + 1) for a in (0, 1) for b in (0, 1))
+
+    for k, j in cells:
+        if not piece(k * h, j * h, h, 0):
+            return False, npieces, (k, j)
+    return True, npieces, None
+
+
 # ---------------- tubes for separatrices ----------------
 def build_wall(F, p0, sign, side, alpha_w, target, rT, cstep=0.25, dsmax=0.01, maxsteps=200000):
     """float construction of a polygonal wall: integrate dz/ds = e^{i side alpha_w} W/|W|, W = sign V."""

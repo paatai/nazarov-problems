@@ -1,12 +1,19 @@
 """Certificate for the N-configuration (two distinct saddles joining the same two zeros).
 
 g_N(z) = (z^2 - d^2)(z^4 + r^4),  d = 287/200,  r = 3/2.
-Claim: for every entire f with sup_{|z| <= R0+1} |f - g_N| <= eps  (R0 = 5/2, eps = 2^-30),
+Claim: for every entire f with sup_{|z| <= R0+1} |f - g_N| <= eps, that is sup_{|z| <= 7/2} |f - g_N| <= 2^-30
+(R0 = 5/2, eps = 2^-30; every enclosure lies in the certified region |z| < R0 = 5/2),
   * U_f has exactly one critical point sigma_f in the square X (centre i*y_s, radius rho_s), a saddle;
-  * its descending separatrix leaving through the right exit ends at the unique zero b_f in D(d, r_T);
-  * the disk D(d, r_T) is trapping, contains no critical point, and exactly one zero.
+  * the disk D(d, r_T) is trapping, contains no critical point, and exactly one zero b_f;
+  * the closed tube T bounded by the entrance segment T0, the two walls and the chord T_K inside D(d, r_T)
+    is a simple polygon; the flow crosses T0 and the walls into T; f != 0 on the boundary of T and its winding
+    number there is 0; and f != 0, grad U_f != 0 on every grid square that meets T and is not contained in the
+    open disk D(d, r_T);
+  * hence the descending separatrix of sigma_f leaving through the right exit enters T, stays in
+    T u D(d, r_T), a compact set without critical points whose only zero is b_f, and terminates at b_f.
 By the symmetries z -> -conj(z) and z -> conj(z) of g_N (which map F_eps to itself), the same holds for
 the left branch (ending at a_f in D(-d, r_T)) and for the conjugate saddle conj-sigma.
+Usage: python3 cert_N.py [alpha beta kappa alpha_w r_T wall_margin [h]]  (defaults 0.03 0.03 0.5 0.04 0.1 0.002 2^-7)
 """
 import sys
 import time
@@ -26,6 +33,7 @@ kappa = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
 alpha_w = float(sys.argv[4]) if len(sys.argv) > 4 else 0.04
 rT = float(sys.argv[5]) if len(sys.argv) > 5 else 0.1
 wmargin = float(sys.argv[6]) if len(sys.argv) > 6 else 0.002
+HC = float(sys.argv[7]) if len(sys.argv) > 7 else 2.0 ** -7
 
 log = {}
 t0 = time.time()
@@ -105,6 +113,18 @@ okW, tot, npc = winding_zero(F, poly)
 print('winding number of f along the polygon = 0: %s  (arg change in [%.3e, %.3e], %d pieces)  (%.1fs)' % (
     okW, float(tot.lower()), float(tot.upper()), npc, time.time() - t0))
 assert okW
+# grad U != 0 and f != 0 on the closed tube outside the open target disk (inside it: clean_disk above)
+assert HC > 0 and math.frexp(HC)[0] == 0.5, 'grid h must be a power of 2'
+Ec, Ic = polygon_cells(poly, HC)
+cells = [(k, j) for k, j in Ec + Ic
+         if not all(in_disk_exact(complex(x, y), bt, rT) for x in (k * HC, (k + 1) * HC) for y in (j * HC, (j + 1) * HC))]
+print('tube cover: grid h = 2^%d, %d squares meet an edge, %d interior squares, %d inside the open disk D(b, rT) omitted' % (
+    math.frexp(HC)[1] - 1, len(Ec), len(Ic), len(Ec) + len(Ic) - len(cells)))
+okV, npieces, badc = cover_cells(F, cells, HC)
+print('grad U != 0 and f != 0 on every square meeting the tube outside int D(b, rT): %s  (%d squares, %d pieces, fail_at=%s)  (%.1fs)' % (
+    okV, len(cells), npieces, badc, time.time() - t0))
+log['cover'] = dict(h=HC, edge=len(Ec), interior=len(Ic), certified=len(cells), pieces=npieces, ok=okV)
+assert okV
 # block-disjointness of walls (not needed for the argument, reported)
 mind = min(abs(z - s_t) for z in Lw + Rw)
 print('min distance of wall vertices to sigma: %.4f' % mind)
