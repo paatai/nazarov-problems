@@ -1,0 +1,7 @@
+1000 zeros 10 conf 0 69s
+1001 zeros 10 conf 0 59s
+1002 zeros 10 conf 0 60s
+1003 zeros 10 conf 0 47s
+1004 zeros 10 conf 0 49s
+1005 zeros 11 conf 0 52s
+1006 zeros 11 conf 0 46s

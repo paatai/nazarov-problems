@@ -169,6 +169,7 @@ def main():
     cells_inside = [tuple(c) for c, f in zip(cc, inside) if f]
     print("cover: %d boundary cells, %d interior cells (of %d non-boundary candidates)" % (
         len(cells_boundary), len(cells_inside), len(cand_centers)), flush=True)
+    np.save("cells_D.npy", np.array(cells_boundary + cells_inside))
     st = {}
     okT = True
     for c in cells_boundary + cells_inside:

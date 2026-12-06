@@ -137,6 +137,7 @@ def main():
     inside = alib.crossing_parity(0.5 * (cc[:, 0] + cc[:, 1]), 0.5 * (cc[:, 2] + cc[:, 3]), poly)
     ins = [tuple(c) for c, f in zip(cc, inside) if f]
     print("cover: %d boundary cells, %d interior cells" % (len(bnd), len(ins)), flush=True)
+    np.save("cells_B.npy", np.array(bnd + ins))
     st = {}
     okT = True
     for c in bnd + ins:

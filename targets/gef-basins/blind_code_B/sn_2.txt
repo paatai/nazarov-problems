@@ -1,0 +1,8 @@
+1400 zeros 11 conf 0 67s
+1401 zeros 11 conf 0 59s
+1402 zeros 10 conf 0 59s
+1403 zeros 11 conf 0 48s
+1404 zeros 12 conf 0 44s
+1405 zeros 11 conf 0 51s
+1406 zeros 12 conf 0 47s
+1407 zeros 10 conf 0 50s

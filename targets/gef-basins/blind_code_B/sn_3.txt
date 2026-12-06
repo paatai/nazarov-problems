@@ -1,0 +1,7 @@
+1600 zeros 12 conf 0 66s
+1601 zeros 9 conf 0 60s
+1602 zeros 9 conf 0 60s
+1603 zeros 12 conf 0 52s
+1604 zeros 11 conf 0 48s
+1605 zeros 11 conf 0 50s
+1606 zeros 10 conf 0 45s

@@ -97,9 +97,22 @@ address the continuum.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction). The project's claim that this construction yields continuum
-many pairwise affinely non-equivalent convex non-elliptic planar bodies homothetic to their convex bodies of flotation
-(target \texttt{flotation-continuum}) passed both checks; details will be added by the coordinator.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Theorem.} Let $l=4k+1\ge5$. There is $s_0>0$ such that for every $s\in(0,s_0]$ the parameter $\alpha=\alpha(s)$ in the construction
+of \S4 is uniquely determined near $\alpha_l$, the map $s\mapsto K_s$ is Lipschitz in the Hausdorff metric, every $K_s$ is a convex,
+non-elliptic planar body homothetic to its convex body of flotation, and for $s\ne s'$ the bodies $K_s$ and $K_{s'}$ are not affinely
+equivalent. In particular there is a continuous family, of cardinality continuum, of pairwise affinely non-equivalent solutions.
+\end{quote}
+The proof closes two gaps of \S4 (uniqueness and continuity of $\alpha(s)$; reflections and isotropic normalization in the affine step):
+new Lipschitz estimates for the floating-body map in the parameters, monotonicity of the error function in $\alpha$, and a strictly
+increasing similarity invariant (the ratio of the $l$-th to the $0$-th Fourier component of the radial function). An alternative
+topological argument (Poincar\'e--Miranda and Whyburn's crossing lemma) gives continuum many affine classes without uniqueness.
+
+Audit record: \texttt{targets/flotation-continuum/AUDIT.md}. Paper: P.~Ivanisvili, \emph{A continuous family of pairwise affinely
+non-equivalent planar bodies homothetic to their convex bodies of flotation} (\texttt{paper/flotation-continuum/main.pdf}; passed two
+independent paper audits).
 
 \begin{thebibliography}{ANRSY26}
 \bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the

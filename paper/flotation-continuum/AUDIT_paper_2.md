@@ -267,3 +267,78 @@ These values confirm the paper's remark "α(s) − α_5 ≈ 34.3 s², m_s ≈ 0.
 - To the right, the zeros are α_25 ≈ 1.54122, α_45 ≈ 1.55437, α_65 ≈ 1.55943, and so on, accumulating at π/2.
 - So dF_α restricted to C_5′ is invertible exactly for α away from these angles. Fact 4.1 can hold only on a J_0 with η_0 < α_25 − α_5 ≈ 0.1196, which is the reason for O3.
 - On my scan window [α_5 − 0.05, α_5 + 0.05], min_{m≠1} |μ_{5m}| ≈ 0.0149, attained by μ_10 at the right end. μ_10 stays positive on the whole interval.
+
+---
+
+## Re-review of revised version
+
+### FINAL VERDICT: PASS
+
+Both of my required changes are correctly addressed, and the new proof of the 4/π bound is correct. I found no new error. The paper compiles cleanly and still meets the writing rules.
+
+**Scope.** I read `REVISIONS.md` and every changed passage of the revised `main.tex`. To see exactly what changed, I compared it with the version I audited using a read-only `git diff` against HEAD. That diff has 29 hunks. Every one of them is listed in `REVISIONS.md`, and nothing else in the file changed. I did not read `AUDIT_paper_1.md` or anything under `targets/`.
+
+### My two required changes
+
+1. **Where Lemma 5.1 is used (line 416): fixed.** The sentence now reads: "Estimate (e) is the expansion of [ANRSY, p. 107]; estimates (a) and (c) are the new information. Lemma 5.1 is used only to bound 𝔐 in the proof of (a), and that bound is reused in (c)."
+   - I re-traced every use of Lemma 5.1. It is invoked only at line 397, to bound 𝔐 in the proof of Proposition 6.1(a).
+   - Part (c) reuses that bound through the term Π_l𝔐. No other proof uses the lemma.
+   - The sentence now agrees with §8.2(1).
+
+2. **The 4/π bound (line 138): fixed, and the new proof is correct.** The passage now reads: "… (cf. [ANRSY, p. 104]). Since ∫_T|cos lθ|dθ = 4, we have |Π_l f| ≤ (4/π)‖f‖, hence ‖P‖ ≤ 1 + 4/π < 3; the bound ‖P‖ ≤ 3 is the one stated in [ANRSY, p. 104]."
+   - |cos lθ| has period π/l, and its integral over one period is 2/l. Over [0, 2π] there are 2l periods, so the integral is 4 for every integer l ≥ 1.
+   - Hence |Π_l f| ≤ (1/π)·‖f‖·4 = (4/π)‖f‖.
+   - Then ‖Pf‖ ≤ ‖f‖ + |Π_l f|·‖cos lθ‖ ≤ (1 + 4/π)‖f‖ ≈ 2.27‖f‖ < 3‖f‖.
+   - ANRSY p. 104 defines C_l, C_l′ and P and states only "‖P‖_{C_l→C_l} ≤ 3 regardless of l". Both citations are now accurate.
+   - Later uses are unaffected: the 4/π factor in Lemma 4.2 and Proposition 6.1(c),(d), and the 3 in L_1 = 3M_S L_0.
+
+### Other changes, checked for correctness
+
+**My optional suggestions that were adopted:**
+- **O1.** The inverse of δ(α) is now α̂, and δ′(α) is now written dδ/dα. I checked dα̂/dδ = 1/(2 sin²α) at δ = δ(α).
+- **O3.** A new paragraph after Proposition 6.2 explains why uniqueness is local. Its values α_25 ≈ 1.54122 and α_45 ≈ 1.55437 match my computations, and both angles lie in (π/2 − π/10, π/2).
+  - μ_25(α_25) = μ_45(α_45) = 0 by Lemma 2.4, which applies because 25 ≡ 45 ≡ 1 (mod 4).
+  - cos 25θ and cos 45θ are even, 2π/5-periodic and orthogonal to cos 5θ, so they lie in C_5′. Hence dF_α has a kernel in C_5′ at these angles.
+  - The conclusion η_0 < α_25 − α_5 = 0.11956 is correct.
+- **O4.** §8.1 now states that Proposition 6.1(b), (d) and (e) hold on [0, s_2], and the counting argument takes s_* ∈ (0, s_2]. I verified this. The proofs need only ‖φ″‖ ≤ s″, which follows from 2L_1 s_2^{1/2} ≤ 1, and ‖ρ − 1‖ ≤ min{2s̄, s_1 + r_1} < γ_0.
+- **O5.** The Crandall–Rabinowitz attribution now goes through ANRSY. ANRSY p. 102 says verbatim: "We use the basic technique from bifurcation theory that we borrowed from [3, Theorem 3.2, p. 171]."
+- **O6** ("only yields an upper bound") and **O7** ("Γ_0 ≤ ¼ (so that ρ ≥ ¾)") were adopted and are correct.
+- **O2** (overloaded symbols) was not adopted. It was optional, and that is acceptable.
+
+**Changes made in response to the other report:**
+- **Lemma 5.1, Step 5** is now restricted to δ = δ(α).
+  - Positivity holds: Step 2(b) and κΓ_0 ≤ ⅛ cos α* give t(θ) ≥ cos α* − κΓ ≥ ½ cos α* > 0.
+  - The minimum is attained because t is continuous and positive and the quotient tends to ∞ as |θ − φ| → π/2.
+  - The localization argument is unchanged.
+- **Lemma 5.1, Step 4** now justifies the C¹ property of each of the two functions separately. Both justifications are correct; for the second, α ↦ T_α f(θ) is C¹ for continuous f, and α̂ is smooth.
+- **Line 378:** the right-hand side of (5.1) increases with Γ and Λ, and the hypotheses Γ ≤ 2s ≤ Γ_0 and Λ ≤ C_Λ√s ≤ Λ_0 hold for s ≤ s_3.
+- **§1.4 and (G1)** now describe uniqueness as monotonicity on J together with a lower bound for |E| on J_0∖J. This matches Proposition 6.2(a),(b).
+- **(G2)** now says ANRSY's claim holds as an existence statement. That is correct: composing a reflection-similarity with the axis symmetry of K_s gives a rotation–dilation.
+- **Remark 7.4** now proves ‖ρ_{s″}‖ ≥ ½. The chain is s″ ≤ s_0 ≤ s_1 < γ_0 ≤ ¼, from (3.1) and §2.3. Lemma 4.2 then gives ‖ρ_{s″} − 1‖ ≤ 2s″ ≤ ½. The contradiction follows because (s′−s″)/(2s″) > 2(s′−s″) when s″ < ¼.
+- **Other edits, all correct:**
+  - There is now one sup-norm notation, defined in §1.3 before Theorem 1.1.
+  - Line 65 now restricts D to a compact interval, and ANRSY's Theorem 1.1 does begin "For every compact interval I ⊂ (0, ½) …".
+  - Line 517 now covers any zero from the intermediate value theorem in a neighborhood inside J_0.
+  - The crossing lemma now assumes a < b and c < d, and the counting argument takes 0 < s′ ≤ s_*/2.
+  - The §8.2(2) wording is accurate.
+  - The citation [Wh, Ch. I, (9.3)] is correct. The bibliography entry no longer names the publisher, but the series and place still identify the book.
+
+**Optional nit (does not block PASS).** Line 539 says the proofs of (b), (d), (e) "use only (2.5) and (3.2)". They also use (E1) and Lemma 3.1(a). "Use (2.5), (3.2), (E1) and Lemma 3.1(a), but not Lemma 5.1" would be exact.
+
+### Compilation and writing rules
+
+- **Build.** I copied the directory to `/tmp/audit2_rev`, deleted the audit files from the copy unread, and deleted the shipped PDF and auxiliary files. Then I ran `latexmk -pdf -g -interaction=nonstopmode -halt-on-error`.
+  - It exited 0 after 3 pdflatex runs, producing 12 pages (413745 bytes).
+  - The log has no warnings, no overfull or underfull boxes and no undefined references, and the output contains no "??".
+- **Shipped PDF.** The text of the rebuilt PDF is identical to the shipped `main.pdf`.
+- **Rendering.** Pages 3 and 10, which contain the revised passages, render cleanly.
+- **Writing rules.**
+  - The only author is "Paata Ivanisvili", in both `\author` and the PDF metadata. Creator and Producer are empty.
+  - A search of `main.tex` and the PDF text for company names finds only the final acknowledgment line (line 559): "This work was done with Grok Bot and Cursor agents."
+  - "Princeton Univ. Press" no longer appears.
+
+### Erratum to my first report
+
+My first report used two wrong equation numbers; no finding changes.
+- Where it wrote "(2.4)" for the sup-norm estimate (§1 and O6), the compiled number is (2.5).
+- Where it wrote "(2.2)" for the T_α-difference identity (§2 and Step 4), the compiled number is (2.4).

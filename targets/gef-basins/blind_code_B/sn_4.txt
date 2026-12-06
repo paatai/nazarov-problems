@@ -1,0 +1,7 @@
+1800 zeros 9 conf 0 68s
+1801 zeros 10 conf 0 59s
+1802 zeros 11 conf 0 60s
+1803 zeros 11 conf 0 51s
+1804 zeros 11 conf 0 47s
+1805 zeros 10 conf 0 50s
+1806 zeros 13 conf 0 46s

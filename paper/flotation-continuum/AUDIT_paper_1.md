@@ -333,3 +333,114 @@ The directory was copied with `cp -r` to `/tmp/audit_paper1` and, for a fresh re
 - `main.log` contains no LaTeX or package warnings, no overfull or underfull boxes, and no undefined references or citations.
 - The PDF has 12 pages.
 - The `pdftotext` output is identical to that of the shipped `main.pdf`.
+
+---
+
+# Re-review of revised version
+
+## FINAL VERDICT: PASS
+
+All eight required changes (R1–R8) are made correctly. The new proof of the 4/π bound is correct. I found no new error in any changed passage. The revised paper compiles cleanly to 12 pages, and the shipped `main.pdf` matches the source. One optional wording suggestion is given below; it does not affect any statement.
+
+What was reviewed:
+
+- The revised `main.tex`, as committed in `7e43e67` and identical to the working tree. I compared it with the version of my first report (`f318abb`) and read all 31 changed passages in context.
+- `REVISIONS.md`.
+- ANRSY p. 104 (in `data/pdf/P144.txt`), for the ‖P‖ ≤ 3 sentence.
+- The HathiTrust scan of Whyburn's book, for (9.3).
+
+## Required changes
+
+**R1 (line 416). Fixed.** The text now says that estimates (a) and (c) are the new information and that Lemma 5.1 is used only to bound 𝔐 in the proof of (a), a bound reused in (c). This matches the proofs: Lemma 5.1 is applied only at line 397, with its constants fixed at line 378. It also matches §8.2(1).
+
+**R2 (Step 5, lines 359–363). Fixed.**
+- The min formula is now stated only for δ = δ(α) with α ∈ I, and t = t_ρ(·, δ).
+- Positivity is justified: Step 2(b) gives t ≥ cos α^* − κΓ, and κΓ₀ ≤ ⅛ cos α^* (line 292), so t ≥ ½ cos α^* > 0.
+- The minimum is attained because t is continuous and positive. (The ratio t(θ)/cos(θ−φ) tends to +∞ at the ends of the interval.)
+- The localization argument that follows uses the same bound t(φ) ≥ ½ cos α^* and is unchanged.
+
+**R3 (Step 4, line 357). Fixed.**
+- C¹ dependence of δ ↦ t_ρ(θ, δ) on [δ'', δ'] now comes from Step 2(b), applied at every α ∈ [α'', α'].
+- The second function is C¹ by the formula for (d/dα)T_α f in Step 3 and the smoothness of α̂, which holds since dδ/dα = 2 sin²α > 0.
+- The inverse of δ(·) is renamed α̂ (lines 327, 329, 347, 357). I re-derived the derivative at line 347: with dα̂/dδ = 1/(2 sin²α), the derivative in (3d) is −1/(2 sin α) − cos α T_α f/(2 sin³α) + (r₊⁰ + r₋⁰)/(4 sin³α), as stated.
+
+**R4 (lines 107 and 201). Fixed.** Both passages now say that uniqueness comes from monotonicity on J together with a lower bound for |𝓔(s,·)| on J₀∖J. That is exactly the structure of Proposition 6.2. "Monotonicity is not implied by 𝓔 = μ_l s + O(s^{3/2})" is correct.
+
+**R5 (Remark 7.4, lines 523–527). Fixed.**
+- The new sentence is "Since s'' ≤ s₀ < γ₀ ≤ ¼, Lemma 4.2 gives ‖ρ_{s''} − 1‖ ≤ 2s'' ≤ ½, so ‖ρ_{s''}‖ ≥ ½."
+- The chain checks out: s₀ ≤ s₃ ≤ s₂ ≤ s₁ (lines 421, 378, 257), s₁ < γ₀ by (3.1), and γ₀ ≤ ¼ is assumed in §2. Lemma 4.2 holds on [0, s₂] × J₀.
+- The closing contradiction needs 1/(2s'') > 2, that is s'' < ¼, which is what line 527 says.
+
+**R6. Fixed.** ‖f‖ = sup|f| is now defined in §1.3 (line 83) and recalled in §2.1 (line 116). No ‖·‖_∞ remains: the only `\infty` left in the source is in "C < ∞", "(0, ∞)" and "‖S_α‖ < ∞".
+
+**R7 (line 138). Fixed, with a proof.** The proof is checked below. The attribution is now accurate: ANRSY p. 104 says "∥P∥_{C_l→C_l} ≤ 3 regardless of l (just because P can be written as the identity operator minus the projection to the l-th frequency, and the norm of the latter is not greater than 2)". The paper states its 4/π bound as its own and attributes only ‖P‖ ≤ 3 to ANRSY.
+
+**R8 (line 541; bibliography, line 594). Fixed, and checked independently.**
+- The citation now reads "[Wh58, Ch. I, (9.3)]".
+- I read the public-domain, full-view scan at HathiTrust: item `mdp.49015000696162`, Whyburn, *Topological analysis*, Princeton, N.J., 1958, xii+119 pp. Page image 28 is book p. 12, with running head "CHAP. I INTRODUCTORY TOPOLOGY". It lies in §9, just before "10. Continua".
+- Item (9.3) there reads, word for word: "If A and B are disjoint closed subsets of a compact set K such that no component of K intersects both A and B, there exists a separation K = K_a + K_b, where K_a and K_b are disjoint compact sets containing A and B, respectively."
+- The paper uses it within its hypotheses: K = Z = f⁻¹(0), compact; A = Z ∩ ({a}×[c,d]) and B = Z ∩ ({b}×[c,d]), which are closed, and disjoint because a < b. The author's locator (Ch. I, §9, p. 12) is correct, so the "unverified" entry for [Wh] in §4 of my first report is resolved.
+
+## The new proof of the 4/π bound (line 138): correct
+
+- For f ∈ C(𝕋), |Π_l f| = (1/π)|∫_𝕋 f cos lθ dθ| ≤ (1/π)‖f‖ ∫_𝕋 |cos lθ| dθ.
+- For every integer l ≥ 1, ∫₀^{2π} |cos lθ| dθ = (1/l)∫₀^{2πl} |cos u| du = 4. Hence |Π_l f| ≤ (4/π)‖f‖.
+- Then ‖Pf‖ ≤ ‖f‖ + |Π_l f|·‖cos lθ‖ ≤ (1 + 4/π)‖f‖, and 1 + 4/π ≈ 2.273 < 3.
+- This is consistent with ANRSY's "not greater than 2", since 4/π < 2.
+- Both later uses are covered: L₁ = 3M_S L₀ in Lemma 3.1 uses ‖P‖ ≤ 3, and the bound |𝓔| ≤ (4/π)‖F_α(ρ) − F_α(1)‖ in the proof of Lemma 4.2 (line 264) uses |Π_l f| ≤ (4/π)‖f‖.
+
+## Other changes: no new error
+
+**New paragraph after Proposition 6.2 (line 434). Correct.**
+- I recomputed the angles from (2.3): α₅ = 1.421666, α₂₅ = 1.541223, α₄₅ = 1.554370, and α₂₅ − α₅ = 0.119557. μ₂₅(α₂₅) and μ₄₅(α₄₅) vanish to machine precision.
+- By (2.3), α_k = π/2 − β_k/k with β_k ∈ (0, π/2), so both angles lie in (π/2 − π/50, π/2), inside (π/2 − π/10, π/2). Since 25 = 4·6+1 and 45 = 4·11+1, Lemma 2.4 applies with l = 25 and l = 45 and gives μ₂₅(α₂₅) = μ₄₅(α₄₅) = 0.
+- cos 25θ and cos 45θ lie in C₅', and dF_α cos kθ = μ_k(α) cos kθ. So dF_α has a kernel on C₅' at these angles. The conclusion of Fact 2.3 fails there, and J₀, which line 177 chooses to satisfy it, cannot contain them. Hence η₀ < α₂₅ − α₅ ≈ 0.1196.
+- A sign scan of μ_{5m} for 2 ≤ m ≤ 80 on (π/2 − π/10, π/2) finds no zero below α₅; the zeros nearest α₅ are those for k = 25 and k = 45, as `REVISIONS.md` says.
+- *Optional wording.* The paragraph proves that J₀ must be local, since it cannot reach α₂₅. It does not prove that zeros fail to be unique on larger intervals. "The interval J₀, and with it the uniqueness statement, is necessarily local in α" would say exactly what is proved.
+
+**§8.1 (lines 539 and 547). Correct.**
+- For s ≤ s₂ ≤ s₁, Lemmas 3.1 and 4.2 give ‖ρ_{s,α} − 1‖ ≤ min{2s, s₁ + r₁} < γ₀. So (2.5) and (3.2) apply, and the proofs of Proposition 6.1(b), (d) and (e) go through on [0, s₂] without Lemma 5.1.
+- In the counting step, 0 < s' ≤ s_*/2 puts Q inside [0, s₂] × J₀, and |m_{s,α}| ≤ 2L₁(2s')^{3/2} ≤ 2L₁ s_*^{3/2} = ε on Q.
+
+**Remaining edits, all correct:**
+- Line 65 now restricts D to a compact subinterval of (0, ½). This matches ANRSY's Theorem 1.1 ("K^D = λK for some D ∈ I", with I ⊂ (0, ½) compact), and D is defined at line 59.
+- Line 72 attributes the bifurcation technique to CR73 through ANRSY p. 102. That page says "the basic technique from bifurcation theory that we borrowed from [3, Theorem 3.2, p. 171]".
+- (G2), line 203: composing with the symmetry of K_s in the first axis turns a similarity that includes a reflection into a rotation followed by a dilation. The missing step, that every affine bijection is a similarity, is now correctly attributed to Lemma 7.1.
+- Line 122 now writes dδ/dα.
+- Line 292: Γ₀ ≤ ¼ gives ρ ≥ ¾.
+- Line 378: the right side of (5.1) is increasing in Γ and Λ.
+- Line 517: the neighbourhood of α_l is taken inside J₀.
+- Line 541: the crossing lemma now assumes a < b and c < d.
+- Line 554 now reads "consistent with". The symmetry argument holds: rotation by π/l preserves C_l, commutes with F_α, S_α and P, and changes the sign of Π_l.
+- The [Wh] entry (line 594) is unchanged apart from the publisher name, which was removed.
+
+## Writing rules (re-checked)
+
+- **Author.** The only author is "Paata Ivanisvili": `\author`, the running heads and the PDF Author field. The Creator and Producer fields are empty.
+- **Company names.** In `main.tex` and in the PDF text, company names appear only in the last line of the Acknowledgments (`main.tex` line 559), which reads exactly "This work was done with Grok Bot and Cursor agents."
+- **Publisher.** The publisher name has been removed from [Wh] (O10).
+
+## Compilation
+
+The directory was copied with `cp -r` to `/tmp/audit_paper1_rereview`, and the old build files were deleted. Command: `latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex`.
+
+- latexmk exited with status 0.
+- `main.log` has no LaTeX or package warnings, no overfull or underfull boxes, and no undefined references or citations.
+- The PDF has 12 pages.
+- The `pdftotext` output is identical to that of the shipped `main.pdf` (413,745 bytes), so the shipped PDF is current.
+- All 11 bibliography entries are cited, every `\ref` has a label, and no label is duplicated.
+
+## Erratum to my first report
+
+My first report numbered some results by their source labels rather than their compiled numbers. The correct numbers are:
+
+- the result I called "Fact 2.3" (ANRSY Lemma 2.3) is Fact 2.2, and the one I called "Fact 2.2" (ANRSY Claim 4.1) is Fact 2.3;
+- the T_α-difference identity I called "(2.3)" is (2.4), and the sup-norm form I called "(2.4)" is (2.5);
+- "Lemma 3.3" should read Lemma 3.2;
+- "Proposition 7.3" (also "Prop. 7.3") should read Proposition 7.2;
+- "Lemma 7.4" should read Lemma 7.3;
+- "Remark 7.5" should read Remark 7.4.
+
+No finding depends on these numbers, and `REVISIONS.md` matched every item correctly.
+
+**Independence.** I did not read `AUDIT_paper_2.md`; I read only `REVISIONS.md`, which answers both reports. I ran no git write commands. The only repository file I changed is this one, by appending this section; temporary files are under `/tmp`.

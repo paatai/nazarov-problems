@@ -1,0 +1,7 @@
+2000 zeros 12 conf 0 69s
+2001 zeros 11 conf 0 59s
+2002 zeros 13 conf 0 60s
+2003 zeros 10 conf 0 48s
+2004 zeros 12 conf 0 46s
+2005 zeros 10 conf 0 51s
+2006 zeros 11 conf 0 49s
