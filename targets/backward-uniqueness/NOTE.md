@@ -51,3 +51,8 @@ $\sum T_n\approx\sum\alpha_n/L<\infty$, so $x$ reaches $0$ at finite $t'$. Energ
   key estimate $\|g'\|\le 3k\,(-\tfrac{d}{dt}\|x\|)$ which yields the global Lipschitz bound because $\|x\|$ is strictly decreasing.
   Hostile audit and blind reconstruction (level 1) launched.
 - B3 [partial]: spiral mechanisms cannot give $C^{1,\alpha}$ or bounded $D^2\mathcal G$; $C^1$ extension open (one lemma).
+- 2026-12-05 23:10 PT — Literature (`literature.md`): B1 NEW AS FAR AS WE CAN TELL; closest prior work Miller (LNM 316, 1973; ARMA 54,
+  1974): after $x=(-\Delta)^{1/2}u$ his parabolic example gives the linear time-dependent version $(Ax)'=-x-M(t)x$; B1 adds an autonomous
+  globally Lipschitz $\mathcal G$. Also Pliś 1963, Del Santo–Prizzi. No works cite Nazarov–Zumbrun yet.
+- B4 [suggested, unverified] P134-Q2 sub-case $A\ge0$, $D\mathcal G$ self-adjoint: backward uniqueness may follow from Lions–Malgrange +
+  NZ smoothing (flagged by literature role; not pursued yet).

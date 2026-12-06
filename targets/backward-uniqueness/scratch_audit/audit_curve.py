@@ -13,8 +13,10 @@ import mpmath as mp
 import numpy as np
 from scipy.optimize import minimize
 
-mp.mp.dps = 50
+mp.mp.dps = 40
 rng = np.random.default_rng(20261206)
+# Jacobi-Anger: sin(z cos u) = 2 sum_m (-1)^m J_{2m+1}(z) cos((2m+1)u), z = pi/2
+JA = [2 * (-1)**m * mp.besselj(2 * m + 1, mp.pi / 2) / (2 * m + 1) for m in range(45)]
 
 
 class Spiral:
@@ -26,6 +28,19 @@ class Spiral:
         self.eps = mp.mpf(eps)
         self.tprime = self.T / self.k
         self._dur = {}
+        self._base = {0: mp.mpf(0)}
+
+    def I_closed(self, l):
+        """int_0^l (cos^2 phi + q sin^2 phi) ds = l - k int_0^l sin^2 phi, sin^2 phi = (1 - sin((pi/2) cos u))/2."""
+        U = mp.pi * l / self.L
+        S = sum(c * mp.sin((2 * m + 1) * U) for m, c in enumerate(JA))
+        return l - self.k * (l / 2 - self.L / (2 * mp.pi) * S)
+
+    def base(self, n):
+        """tau(nL) as a sum of quadrature-computed epoch durations (independent of Lemma T)."""
+        if n not in self._base:
+            self._base[n] = self.base(n - 1) + self.dur(n - 1)
+        return self._base[n]
 
     def phi(self, l):
         return mp.pi / 4 * (1 - mp.cos(mp.pi * l / self.L))
@@ -48,20 +63,18 @@ class Spiral:
 
     def tau(self, Th):
         n = int(mp.floor(Th / self.L))
-        base = sum(self.dur(j) for j in range(n))
-        return base + mp.quad(lambda l: self.AEE(n * self.L + l), [0, Th - n * self.L])
+        return self.base(n) + self.q**n * self.I_closed(Th - n * self.L)
 
     def Theta_of_t(self, t):
         assert t < self.tprime
-        n, acc = 0, mp.mpf(0)
-        while acc + self.dur(n) <= t:
-            acc += self.dur(n)
+        n = 0
+        while self.base(n + 1) <= t:
             n += 1
         lo, hi = n * self.L, (n + 1) * self.L
         Th = (lo + hi) / 2
-        for _ in range(200):            # safeguarded Newton on tau(Th) = t, tau' = <AE,E> > 0
+        for _ in range(300):            # safeguarded Newton on tau(Th) = t, tau' = <AE,E> > 0
             f = self.tau(Th) - t
-            if abs(f) < mp.mpf(10)**(-mp.mp.dps + 8):
+            if abs(f) < mp.mpf(10)**(-mp.mp.dps + 8) * self.q**n:
                 break
             if f > 0:
                 hi = Th
@@ -108,16 +121,18 @@ print("=== A. epoch durations (quadrature of <AE,E>) vs q^n T, and t' ===")
 for gamma0 in [1, mp.mpf(1) / 2, mp.mpf(1) / 10]:
     S = Spiral(gamma0)
     errs = [abs(S.dur(n) / (S.q**n * S.T) - 1) for n in [0, 1, 5, 20, 60]]
-    partial = sum(S.dur(n) for n in range(400))
+    partial = S.base(61)                                    # sum of 61 quadrature durations
+    resid = S.tprime - partial - S.q**61 * S.T / S.k        # remaining geometric tail
+    ierr = max(abs(S.I_closed(l) - mp.quad(lambda s: S.AEE(s), [0, l])) for l in [S.L / 7, S.L / 2, S.L * 0.93])
     print(f"gamma0={float(gamma0):.3f}: max rel err dur_n/(q^n T)-1 = {float(max(errs)):.2e}; "
-          f"t'={float(S.tprime):.6f}; sum_(n<400) dur_n = {float(partial):.6f}; "
-          f"doc t'={float(16*mp.pi**2/mp.mpf(gamma0)**2*(1-mp.mpf(gamma0)/16)):.6f}")
+          f"t'={float(S.tprime):.6f} (doc {float(16*mp.pi**2/mp.mpf(gamma0)**2*(1-mp.mpf(gamma0)/16)):.6f}); "
+          f"t' - sum_(n<=60) dur_n - q^61 T/k = {mp.nstr(resid, 3)}; closed-form vs quad = {mp.nstr(ierr, 3)}")
 
 # ---------------------------------------------------------------- B
 print("\n=== B. g = d/dt(Ax) + x by real-time central differences vs eps e^-Theta Gamma ===")
 
 
-def g_fd(S, t, N, hrel=mp.mpf(10)**-15):
+def g_fd(S, t, N, hrel=mp.mpf(10)**-12):
     Th = S.Theta_of_t(t)
     n = int(mp.floor(Th / S.L))
     h = S.q**n * S.T * hrel                         # h relative to the current epoch length
@@ -231,7 +246,7 @@ for n in [0, 1, 4, 12, 40]:
     for frac in [mp.mpf('0.02'), mp.mpf('0.2'), mp.mpf('0.45'), mp.mpf('0.6'), mp.mpf('0.97')]:
         Th = (n + frac) * S.L
         t = S.tau(Th)
-        h = S.q**n * S.T * mp.mpf(10)**-15
+        h = S.q**n * S.T * mp.mpf(10)**-12
         N = n + 3
 
         def gdoc_t(tt):

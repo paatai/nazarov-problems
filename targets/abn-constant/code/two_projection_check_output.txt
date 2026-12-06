@@ -1,0 +1,1 @@
+200 random pairs of projections: max relative discrepancy = 4.806e-14

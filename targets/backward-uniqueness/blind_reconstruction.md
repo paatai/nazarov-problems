@@ -116,7 +116,8 @@ F_v=p\,\mu_j\sin\theta_j\cos\theta_j+\omega_j\,(1-p\cos^2\theta_j).
 $$
 Consequently:
 
-* (i) $g$ is continuous on $(0,t')$, $C^\infty$ on each closed $[T_j,T_{j+1}]$, and $g(T_j)=0$ for all $j$;
+* (i) $g$ is continuous on $(0,t')$, $C^\infty$ on each closed $[T_j,T_{j+1}]$ (for $j=0$, via the interval-0 formula, which extends
+  to $t=0$), and $g(T_j)=0$ for all $j\ge1$, with $g(t)\to0$ as $t\downarrow0$;
 * (ii) $\|F_j\|\le|F_u|+|F_v|\le\omega_j(1+p/2)+p\mu_j/2$;
 * (iii) $g(t)\to0$ as $t\uparrow t'$.
 
@@ -250,7 +251,9 @@ The zero function is also a weak solution and agrees with $x$ on $[t',\infty)$. 
    that $0$ is accumulated by eigenvalues forming a geometric sequence with ratio $q=1-\gamma/4$, close to $1$. The rotation plane moves
    from $\mathrm{span}(e_j,e_{j+1})$ to $\mathrm{span}(e_{j+1},e_{j+2})$, and the forcing along the curve vanishes exactly at the junctions.
 3. **Regularity.** $x\in C^1((0,\infty);H)$. On $[T_j,T_{j+1}]$, $\|x'\|\le\frac{R(T_j)}{a_j}\cdot\frac43\sqrt{1+W^2}\le1.35\,\varepsilon\,(e^{-\kappa}/q)^j\to0$,
-   since $e^{-\kappa}<q$, so $x'(t)\to0=x'(t'^+)$. $G$ is only Lipschitz: it is a Kirszbraun extension, and along the curve $g$ is piecewise
+   since $e^{-\kappa}<q$, so $x'(t)\to0=x'(t'^+)$ as $t\uparrow t'$. By the mean value inequality,
+   $\|x(t)-x(t')\|/(t'-t)\le\sup_{[t,t')}\|x'\|\to0$, so the left derivative at $t'$ exists and equals $0$.
+   $G$ is only Lipschitz: it is a Kirszbraun extension, and along the curve $g$ is piecewise
    $C^\infty$ with possible jumps of $g'$ at the junctions.
 4. **Consistency with the source.**
    * The main theorem of the source assumes $G\in C^\infty$ with bounded derivatives and $\|DG\|\le1/4$. Its conclusions (smoothness and
@@ -268,4 +271,110 @@ The zero function is also a weak solution and agrees with $x$ on $[t',\infty)$. 
 
 **Claim ledger (Phase 1).** Theorem: [proved]. Lemmas 1–6: [proved]. Remark 1: [proved] (one-line computation).
 Remark 3: [proved]. Remark 6: [numerical].
+
+---
+
+## Phase 2 — comparison and verdict
+
+**Level used: level 1.** `constructor_A.md` was opened only after the Phase 1 section above was written. No other file of the target
+folder (`NOTE.md`, `AUDIT.md`, the other constructor's file, scratch code) was opened.
+
+### What `constructor_A.md` claims
+
+* **Theorem B1** is the claimed theorem, in a slightly stronger form. The data are $H=\ell^2$, $A=\mathrm{diag}(q^n)$, $q=1-k$,
+  $k=\gamma_0/8$, $\gamma_0=\min\{\gamma,1\}$. The conclusions are $\mathrm{Lip}(\mathcal G)\le\frac38\gamma_0$,
+  $t'=\frac{16\pi^2}{\gamma_0^2}(1-\frac{\gamma_0}{16})$, $x,Ax\in C^1([0,\infty);H)$, the equation at every $t\ge0$, and $\|x(0)\|=\varepsilon$
+  with $\|x(t)\|$ strictly decreasing to $0$ at $t'$.
+* **Extras beyond the claimed theorem:**
+  * Prop N: no extension of the B1 data is Fréchet differentiable at $0$.
+  * Prop V: with variable ratios $k_n=3/(n+N_0)$ there is an extension, Lipschitz with constant at most $\frac78\gamma$, that is strictly
+    differentiable at $0$ with modulus $\le17(\log\frac{\varepsilon}{r})^{-1/2}$.
+  * Lemma S: a segment-gluing lemma.
+  * Prop H: every spiral of its "type $\mathcal C$" forces $\int_0\beta^2\,dr/r=\infty$, hence no $C^{1,\alpha}$ and no bounded $D^2\mathcal G$.
+  * Missing Lemma C1, tagged [open].
+
+### Line-by-line check of Theorem B1 (all items re-derived by hand)
+
+| Item in `constructor_A.md` | Check | Status |
+|---|---|---|
+| Thm KV (§2.1) | Hypotheses correctly stated: arbitrary subset, arbitrary real Hilbert spaces, same constant. Same theorem I used in Lemma 5. | correct |
+| Lemma R (§2.2) | Well-definedness follows from (R), so injectivity is indeed not needed. $g=0$ on $(t',\infty)$, and $g(t')=0$ by continuity, so $0\in S$ and $\mathcal G_0(0)=0$. Weak derivative: test-function argument with continuous classical derivative. | correct |
+| Parameters (§3.1) | $L=\pi^2/(4k)=2\pi^2/\gamma_0$, $T=L(1-k/2)$, $t'=T/k=\frac{16\pi^2}{\gamma_0^2}(1-\frac{\gamma_0}{16})$. $A$ is positive, compact, injective, with $\|Ae_n\|\to0$. | correct |
+| Profile facts (§3.2) | $\phi(0)=0$, $\phi(L)=\frac\pi2$, $0\le\eta\le k$, $\eta(0)=\eta(L)=0$, $\lvert\eta'\rvert\le4k^2/\pi$, $\sigma'=\eta\cos2\phi$, $a'=-2k\sigma\eta$, $\phi(L-\ell)=\frac\pi2-\phi(\ell)$. | correct |
+| Lemma P (P1)–(P5) | Formulas for $dF_i/d\ell$ re-derived. Arithmetic checked: $\frac87\cdot\frac{23}{6}=\frac{92}{21}$, $\frac{64}{49}\cdot\frac32\cdot\frac18=\frac{12}{49}$, sum $\frac{680}{147}$; $\frac{680\sqrt2}{1176}=0.8177<0.818$; $\frac{12}{7}+0.818<3$. (P5) at $\ell=L/2$. | correct |
+| Lemma E | $\dot E=\eta E^\perp$, and $\dot E=0$ at the nodes from both sides, so $E\in C^1$. $\Gamma$ is continuous (it is $0$ at the nodes). | correct |
+| Lemma I, identity (3.2) | Re-derived both coefficients. It is exactly $g=x+Ax'$ after the time change $dt=\langle AE,E\rangle\,d\Theta$. | correct |
+| Lemma T | Epoch length $q^nL(1-k/2)$, using $\int_0^L\sin^2\phi=\frac L2$ from the symmetry of the profile; $t'=T/k$. $C^1$ inverse because $\dot\tau>0$ is continuous. | correct |
+| Lemma 4.1 (a)–(f) | (e): differentiability of $Ax$ at $t'$ by the mean value inequality with $\lVert(Ax)'\rVert\le(1+\frac{12}{7}k)\lVert x\rVert$. (f): $(e^{-L}/q)^n\to0$. | correct |
+| Prop L (global Lipschitz) | $\dot G=\varepsilon e^{-\Theta}(\dot\Gamma-\Gamma)$, so $\lVert\dot G\rVert\le3k\,\lvert\frac{d}{d\Theta}\lVert y\rVert\rvert$ by (P4). Radial monotonicity gives $\lVert y(\Theta_1)-y(\Theta_2)\rVert\ge\varepsilon(e^{-\Theta_1}-e^{-\Theta_2})$. Finitely many nodes between $\Theta_1,\Theta_2$, with $G$ continuous there. Cases: same epoch, different epochs, $t\ge t'$ (limit $\Theta_2\to\infty$), both $\ge t'$. | correct |
+| §4.3 assembly | Prop L gives (R) with $\Lambda=3k$; Lemma R then gives the equation at every $t$, $\mathcal G(0)=0$, $\mathrm{Lip}\le\frac38\gamma_0\le\gamma$. | correct |
+
+Independent numerical re-implementation of A's formulas [numerical, evidence only]:
+
+* $\sup\|P\|/k=1.550$, $\sup\|dP/d\ell\|/k=0.229$, $\sup\|P-dP/d\ell\|/k=1.591$ and $\|P(L/2)\|/k=1.535$ for $k=\frac18$, all within the written
+  bounds $1.714$, $0.818$, $3$ and $\ge0.5$.
+* The empirical Lipschitz ratio along A's curve over three epochs, including pairs with $0$, is $0.197\gamma_0$ against the proven
+  $0.375\gamma_0$. This matches A's own reported $\approx0.19$–$0.20\gamma_0$.
+
+**Conclusion on B1: the written proof is correct and complete.** It establishes every item of the claimed theorem: $H$ separable;
+$A$ bounded, self-adjoint, injective, not boundedly invertible; $\mathcal G$ Lipschitz on all of $H$ with $\mathcal G(0)=0$ and
+$\mathrm{Lip}\le\frac38\gamma_0\le\gamma$; a weak solution with $\sup\|x\|=\varepsilon$, nonzero on $(0,t')$ and $0$ on $[t',\infty)$.
+The two points the task singled out are handled correctly:
+
+* **Global Lipschitz bound on the domain.** All pairs are treated, including different epochs and pairs with $0$, via the derivative bound
+  against the radial speed plus radial monotonicity.
+* **Extension to all of $H$.** It uses Kirszbraun–Valentine with the same constant, and $G(0)=0$ is preserved because $0$ lies in the domain.
+
+### Errors found
+
+**None in Theorem B1.** Observations that are not errors:
+
+1. The bound (P3) is loose (true value $\approx0.23k$ versus the written $0.818k$), and so is (P4) ($\approx1.59k$ versus $3k$).
+   This is harmless: only upper bounds are used.
+2. Items outside the claimed theorem were checked, but not exhaustively and not by blind reconstruction. I found no error in:
+   * Prop N (node/midpoint argument, and the mismatch of one-sided derivatives at the nodes);
+   * Prop V (bound $\alpha_n\le(N_0/(n+N_0))^3$, finiteness of $t'$, $3k_N$-Lipschitz tails, the gluing estimate $3+6+12=21$,
+     Lemma S, and the modulus constant $18\pi/\sqrt{12}\approx16.3\le17$);
+   * Prop H (Steps 0–5, including the dyadic-drop argument for $\sum b_n=\infty\Rightarrow\int\beta^2dr/r=\infty$).
+
+   These items are **not covered** by the verdict below.
+3. Missing Lemma C1 and the smooth-$\mathcal G$ question (P134-Q2) are correctly tagged [open]. A's §5.5 claims about flat profiles are
+   tagged "[proved, routine]" or "[not written out]"; they are not part of B1.
+
+### Agreement with the Phase 1 reconstruction
+
+**Same mechanism, found independently.** The differences are only in parametrization and constants.
+
+| Feature | Phase 1 (this file) | Constructor A |
+|---|---|---|
+| Operator | $A=\mathrm{diag}(q^j)$, $q=1-\gamma/4$ | $A=\mathrm{diag}(q^n)$, $q=1-\gamma_0/8$ |
+| Geometry | rotation $e_j\to e_{j+1}$ in consecutive coordinate planes | same |
+| Angle profile | smoothstep $3\sigma^2-2\sigma^3$ in normalized *time*, epoch $j$ lasting $\kappa q^j$, $\kappa=6\pi/\gamma$ | $\frac\pi4(1-\cos\frac{\pi\ell}{L})$ in *log-radius* $\Theta$, epoch of $\Theta$-length $L=2\pi^2/\gamma_0$ |
+| Flat junctions | $\beta'(0)=\beta'(1)=0$, so the forcing vanishes at the junctions | $\eta(0)=\eta(L)=0$, same effect |
+| Radial rate | $R'/R=-1/b$, $b=a_j(1-p\sin^2\theta)=\langle Au_j,u_j\rangle$ | $d\Theta/dt=1/\langle AE,E\rangle$ (identical) |
+| Forcing along the curve | $g=R(F_uu+F_vv)$ (Lemma 2) | $G=\varepsilon e^{-\Theta}\Gamma$, (3.1)/(3.2); identical, since A's $\eta/a$ is my $\omega$ and A's $1/a$ is my $\mu$ |
+| Global Lipschitz | $\lVert g'\rVert\le L\lVert x'\rVert$ plus chord–arc factor $\sqrt{1+W^2}$ | $\lVert\dot G\rVert\le3k\,\lvert d\lVert y\rVert\rvert$ plus radial monotonicity (no extra factor; slightly sharper) |
+| Extension | Kirszbraun–Valentine | Kirszbraun–Valentine |
+| Constants | $\mathrm{Lip}\le0.429\gamma$, $t'=24\pi/\gamma^2$ | $\mathrm{Lip}\le0.375\gamma_0$, $t'=\frac{16\pi^2}{\gamma_0^2}(1-\frac{\gamma_0}{16})$ |
+| Empirical Lip [numerical] | $\approx0.25\gamma$ | $\approx0.197\gamma_0$ |
+
+My Lemma 3 also gives $\|g'\|\le(\|F\|+a_j\|F'\|)\,|R'|$ directly, so the factor $\sqrt{1+W^2}$ in my Lemma 4 could be dropped in the same way.
+This changes nothing of substance.
+
+The two reconstructions agree on both delicate points:
+
+* **Necessary design features:** eigenvalue ratio close to $1$, rotation speed vanishing at junctions, and decay rate interpolating
+  continuously between $1/a_j$ and $1/a_{j+1}$.
+* **Global argument:** the curve is almost radial, so $\|x(s)-x(t)\|\ge\|x(s)\|-\|x(t)\|$ controls the arc length and hence all pairs at once.
+
+### Verdict
+
+**VALID (level 1).** The independent reconstruction succeeded (Phase 1, complete proof with $\mathrm{Lip}(G)\le0.429\gamma$). Constructor A's
+written proof of Theorem B1, which is the claimed theorem, is correct, and it uses the same mechanism as the reconstruction.
+
+* **Scope:** Theorem B1 only. Props N, V, H and Lemma S were spot-checked with no error found, but they are outside the level-1 statement
+  and are not certified here.
+* **Ledger suggestion for the coordinator:** B1 [proved] — blind reconstruction VALID (level 1); still requires the hostile audit per
+  ROLES.md before final status. Per the task instructions this verdict is recorded in this file; transcription into `AUDIT.md` is left to
+  the coordinator.
 

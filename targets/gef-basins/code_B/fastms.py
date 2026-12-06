@@ -165,6 +165,53 @@ def trace_all(F, z0, sign, zeros, crit, ds=0.01, nmax=6000, rz=0.03, rc=0.03, bo
     return end, z
 
 
+def trace_all2(F, z0, sign, zeros, crit, ds=0.01, dtmax=0.25, nmax=20000, rz=0.03, rc=0.03, box=None):
+    """Like trace_all but in natural time with step dt = min(ds/|grad|, dtmax): stable near stiff
+    (nearly degenerate) critical points, where unit-speed RK4 oscillates."""
+    z = np.array(z0, dtype=complex)
+    z_start = z.copy()
+    n = len(z)
+    alive = np.ones(n, bool)
+    end = [("n",)] * n
+    left = np.zeros(n, bool)
+
+    for it in range(nmax):
+        idx = np.nonzero(alive)[0]
+        if len(idx) == 0:
+            break
+        q = z[idx]
+        G = F.grad(q)
+        dt = np.minimum(ds / np.maximum(np.abs(G), 1e-300), dtmax)
+
+        def v(p):
+            return sign * F.grad(p)
+        k1 = v(q); k2 = v(q + 0.5 * dt * k1); k3 = v(q + 0.5 * dt * k2); k4 = v(q + dt * k3)
+        qn = q + dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+        bad = ~np.isfinite(qn)
+        qn[bad] = q[bad]
+        z[idx] = qn
+        left[idx] |= np.abs(qn - z_start[idx]) > 2 * rc
+        if sign < 0 and len(zeros):
+            d = np.abs(qn[:, None] - zeros[None, :])
+            j = d.argmin(1)
+            hit = d[np.arange(len(qn)), j] < rz
+            for t in np.nonzero(hit)[0]:
+                end[idx[t]] = ("z", int(j[t])); alive[idx[t]] = False
+        if len(crit):
+            d = np.abs(qn[:, None] - crit[None, :])
+            j = d.argmin(1)
+            hit = (d[np.arange(len(qn)), j] < rc) & left[idx]
+            for t in np.nonzero(hit)[0]:
+                if alive[idx[t]]:
+                    end[idx[t]] = ("c", int(j[t])); alive[idx[t]] = False
+        if box is not None:
+            out = (np.abs(qn.real) > box) | (np.abs(qn.imag) > box)
+            for t in np.nonzero(out)[0]:
+                if alive[idx[t]]:
+                    end[idx[t]] = ("o",); alive[idx[t]] = False
+    return end, z
+
+
 def morse_smale(F, B, Bt, delta=1e-5, zeros=None, h=0.1, **kw):
     crit, Lp = crit_points(F, B, h=h)
     zer = zeros_of(F, B + 1.0) if zeros is None else np.asarray(zeros, dtype=complex)

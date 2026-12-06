@@ -1,6 +1,6 @@
 import sys
 import numpy as np
-from fastms import Field, gef, crit_points, zeros_of, trace_all
+from fastms import Field, gef, crit_points, zeros_of, trace_all, trace_all2
 
 seed, t = int(sys.argv[1]), float(sys.argv[2])
 rng = np.random.default_rng(seed)
@@ -21,3 +21,5 @@ for ds in [0.002, 0.0005]:
     st = np.array([s + 1e-7 * asc, s - 1e-7 * asc])
     end, fin = trace_all(F, st, +1, zer, z, ds=ds, nmax=int(40 / ds), rz=0.01, rc=0.002, box=5.5)
     print(ds, end, np.round(fin, 4))
+    end, fin = trace_all2(F, st, +1, zer, z, ds=ds, nmax=int(40 / ds), rz=0.01, rc=0.002, box=5.5)
+    print("natural-time", ds, end, np.round(fin, 4))

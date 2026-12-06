@@ -83,3 +83,8 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   gradient curve theorem, orientation-free) + mass transport; A3 by Rice's formula (agrees with Abreu 2022 Thm 1; Abreu's subsequent
   remark is off by a factor $\pi$). Cited, not proved: joint $C^1$ dependence of local unstable manifolds on parameters.
   Hostile audit + blind reconstruction (level 1) launched.
+- 2026-12-05 23:12 PT — Literature (`literature.md`, 159 citing works screened): C1 densities KNOWN (Abreu 2022 Thm 1;
+  Haimi–Koliander–Romero 2022 §6.8). C2 (no saddle connections a.s.) NEW as far as we can tell (closest: deterministic Kupka–Smale /
+  Peixoto genericity, prevalence results). C3 heuristic KNOWN (NSV §12.3, Nazarov–Sodin ICM 2010, Abreu's identities, Codis–Pogosyan–Pichon
+  2018), rigorous multiplicity version NEW (mass transport routine: Last–Thorisson Ex. 4.9). Theorem B NEW (all prior works assume
+  equality). Context: Doye–Massen 2005 observe ~30% fewer edges than transition states in deterministic energy landscapes.
