@@ -80,3 +80,6 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 - The order of decay in Question 12.2: the gap is between 4R − 4 log R and R^{8/5} in the exponent.
 - Whether P(Dep(a_0) > K) is of exact order e^{−2K} (numerically supported; not proved; only needed for Remark 5.2).
 - Paper audits 1 and 2: not yet run.
+
+## Audits
+- 2026-12-06 12:12 PT: paper audit 1 (bc-97bb028e…) and paper audit 2 (bc-1fcf428e…) launched.

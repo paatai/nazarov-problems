@@ -24,8 +24,8 @@ nry-constant (14), smooth-backward-uniqueness (16).
   Cor 10, C¹ corollary). Paper writer running (bc-198bdbb6…). When it returns, resume it with the second blind's fixes: vector-valued CZ
   theorem with the Hörmander kernel condition; Johanis–Zajíček 'Theorem 34 (arXiv v2 numbering)', (LA1) constant not explicit; reduction
   lemma variant for decaying curves on (0,∞); drop the 'pending confirmation' labels. Do NOT add the unverified C_p ≍ √p.
-- gradient-curve-tail (P037-Q2): Theorem 1′ P(ℓ_z > R) ≤ C R⁴ e^{−4R}, Lemma I, E ℓ_0 = π/4 VERIFIED (11:25 PT); paper writer running
-  (bc-3c8d8b23…).
+- gradient-curve-tail (P037-Q2): Theorem 1′ P(ℓ_z > R) ≤ C R⁴ e^{−4R}, Lemma I, E ℓ_0 = π/4 VERIFIED (11:25 PT); paper written (12 pp.);
+  paper audits 1, 2 running (bc-97bb028e…, bc-1fcf428e…).
 
 ## Fourth wave (launched 09:10 PT)
 - salem-lp (W001-Q4): found SOLVED in the literature (Bonami–Révész 2009). Closed.
