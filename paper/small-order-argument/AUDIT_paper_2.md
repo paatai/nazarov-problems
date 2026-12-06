@@ -408,7 +408,7 @@ I checked every step.
 
 - **Setting.** Since 1/K ≤ ½ < 1 − d < 1, every a_j is a middle zero. Hence N' = m, Φ = 0 and 1 ∉ E. The hypothesis
   (L−1)M < m − ½ is equivalent to (2L−1)M + 1 < 2v, that is, to θ_M < 2π.
-- **Branch.** By (2.4) and (3.1), F_1' = m + Σ_j ½(1 + P_q(θ − θ_j)) = v + ½Σ_j P_q(θ − θ_j). Since G_d(0) = 0 and
+- **Branch.** By (2.3) and (3.1), F_1' = m + Σ_j ½(1 + P_q(θ − θ_j)) = v + ½Σ_j P_q(θ − θ_j). Since G_d(0) = 0 and
   G_d' = F_1', we have G_d = F_1 − F_1(0). X is an infimum over all measurable Ω, so it is invariant under this rotation.
 - **Pointwise limit.** Let θ ≠ θ_j. The interval [−θ_j, θ − θ_j] lies in (−2π, 2π) at positive distance from ±2π, and it
   contains a neighbourhood of 0 exactly when θ > θ_j. P_q → 0 uniformly away from 2πℤ and has integral 2π over a period, so

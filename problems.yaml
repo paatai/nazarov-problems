@@ -1183,7 +1183,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R⁴ e^{−4R} (so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}); the travel time τ_z ~ Exp(2) is independent of the sink environment; exact order open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R⁴ e^{−4R} (so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}); the travel time τ_z ~ Exp(2) is independent of the sink environment; exact order open; paper final'
   progress: partial
   result: partial
   short_title: Tail of the gradient-curve length to the sink

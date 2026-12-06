@@ -154,3 +154,5 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 - 2026-12-06 14:32 PT: audit 1 re-review: **PASS** (R1–R6 resolved; new Lemma 4.7 correct and complete — exact constant ≈ 1/583; Remark 3.4 correct).
   Awaiting audit 2's confirmation and the blind check of Lemma 4.7.
 - 2026-12-06 14:52 PT: blind check of Lemma 4.7: **VALID** (constant 1/347 ≥ 1/600). Lemma 4.7 verified (audit 1 + blind). Awaiting audit 2's re-review.
+- 2026-12-06 14:56 PT: audit 2 re-review: **PASS** (Lemma 4.7 checked step by step and by 40,000 conditioned samples; importance sampling gives
+  e^{2K}P{Dep > K} ≈ 4.9–5.7). **FINAL**: both paper audits PASS on the current version (13 pp.); Lemma 4.7 also passed a blind check.
