@@ -69,3 +69,5 @@ Script labels use the paper's notation (ℓ, Δ, m, Λ).
 ## Unresolved
 - The order of decay in Question 12.4 (gap √N (log N)^{3/2} versus ½N² log N in the exponent).
 - Remark 4.3 (generalised Krishnapur bound) and the estimates (M1), (M2) are unproved and labelled as such.
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 09:10 PT; l. 122 '≈ −0.9n²' → '= −0.9n² + O(n)'; Remark 3.8(i): cite the proof of
+  Lemma 5.1 for the N+1 basins (diameter ≥ ½√(N+1)) instead of Remark 5.3(ii); constants 22735, 63009 match the record). Paper audit 2: running.
