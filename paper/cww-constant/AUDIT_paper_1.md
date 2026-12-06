@@ -291,3 +291,173 @@ They behave as stated (lines 752–771).
   acknowledgment line (line 950). That line is the last line of the text before the bibliography.
 - **Compilation.** A copy compiled in `/tmp` (three `pdflatex` runs) gives 17 pages with no warnings and no undefined
   references. Its extracted text is identical to that of the committed `main.pdf`.
+
+## Re-review of the revision
+
+This section reviews the revised `main.tex` (md5 `99941d6d…`, 1006 lines), `main.pdf` (md5 `2febe8b3…`) and `code/`
+against `REVISIONS.md`. Line numbers in this section refer to the revised `main.tex`. I did not open `AUDIT_paper_2.md`.
+
+### Final verdict: PASS WITH MINOR REVISIONS
+
+Both required revisions of the first report are made correctly. The new treatment of $p=22$ is correct, and both of
+its claims are proved. First, $W(\lambda\,\cdot)$ is a supersolution for no $\lambda\in[1-2^{-22},1]$, and this needs
+no (N7). Second, the failure in the first strip is an artefact of the small-$\tau$ test. `p22_failure.py` reproduces
+its stored output byte for byte from a clean copy, and my independent evaluation confirms the counterexample. A full
+replay with at most 4 worker processes reproduces every stored output apart from run times, and the paper compiles
+cleanly. One new sentence states a conditional conclusion without its hypothesis (R3); it needs a one-phrase fix. I
+found no other new error.
+
+### Required revision
+
+**R3. Lines 789–790.** "Together with Theorem~\ref{thmC}, $p=21$ is the largest exponent for which
+$W((1-2^{-p})\,\cdot)$ is a supersolution."
+
+- The half "not for $p\ge22$" is proved in this paragraph without (N7).
+- The half "for $p=21$" is Theorem C, which assumes (N7).
+- This is the only place in the paper where a consequence of Theorem C is stated without its hypothesis.
+
+Suggested wording: "Together with Theorem~\ref{thmC}, and conditionally on~\ref{N7}, $p=21$ is the largest integer
+$p$ for which …". The word "integer" matters because non-integer $p\in(21,22)$ is not decided.
+
+### 1. The two required revisions of the first report
+
+- **R1, now lines 302–305.** The remark now says "$0<x<\sqrt3$". It adds three points: NVV state the remark for
+  $0\le x<\sqrt3$; at $x=0$ the coefficient of $\tau^3$ vanishes; and there $\Phi$ satisfies the Bellman inequality
+  with equality, because $\Phi(-u)+\Phi(u)=\sqrt{2\pi}=2\Phi(0)$. Correct.
+- **R2, now lines 144–152.** The text now describes NVV §2.7 accurately.
+  - The reverse inequality is proved by checking that a certain function is a supersolution: $1$ on
+    $(-\infty,0]$, $1-\mathcal A^{-1}$ on $[0,1]$ and $1/(1+x^2)$ on $[1,\infty)$.
+  - Through §§3.2, 3.3 and the hand computation of §5, this check reduces to three inequalities for $M$ (§§4.3,
+    4.4, 4.6) and one inequality involving $1/(1+x^2)$ (§4.5), used directly in Case 3 of §2.7.
+
+  This matches the NVV source (TeX lines 611, 704, 881, 905, 997, 1011). NVV §5 ("Level 5") is a single numerical
+  inequality that NVV verify by hand (TeX line 1910), so "hand computation" is right. Correct.
+
+### 2. The new treatment of $p=22$ (lines 777–800; Remark, lines 754–759)
+
+**Claim 1: $W(\lambda\,\cdot)$ is a supersolution for no $\lambda\in[1-2^{-22},1]$.**
+
+- *Argument.* At $(y,\tau)=(1.1306860061,0.0468089860)$ the points $a$, $m$ and $b$ lie in $(1,x_v)$, so only $W_*$
+  is involved. Put $x_-=a/\lambda$ and $x_+=b/\lambda$. The identity $\lambda M[a/\lambda,b/\lambda]=m$ from the proof
+  of Lemma 5.2 gives $x=M[x_-,x_+]=m/\lambda$. Hence $D(y,\tau)=U(x)-\frac12[U(x_-)+U(x_+)]$, so $D<0$ means that $U$
+  violates the Bellman inequality. (N7) is not used, since $W=W_*$ on $[1,\infty)$ by definition. Correct.
+- *Code.* I read `p22_failure.py` in full.
+  - The points are entered as decimal strings, so the 200-bit balls contain the exact decimals.
+  - $\lambda=1-2^{-22}$ and $\varepsilon=\lambda^{-2}-1$ are computed in ball arithmetic.
+  - Each of $a$, $m$ and $b$ is certified to lie strictly inside one cell $[x_k,x_{k+1}]\subset[1,x_v]$. $W_*$ is
+    evaluated there by its definition: affine in $\Phi$ between the two nodes.
+  - "$D<0$" is an arb comparison, which holds only if the whole ball is negative.
+
+  Correct.
+- *Independent check.* I evaluated the Bellman defect $U(x)-\frac12[U(x_-)+U(x_+)]$ at the triple
+  $(a/\lambda,\,M[a/\lambda,b/\lambda],\,b/\lambda)$ with mpmath at 60 digits. This used my own implementation of
+  $W_*$ from the nodes.
+  - For $p=22$ the defect agrees with the script to the printed digits at all four points: $-2.820672\cdot10^{-10}$,
+    $-7.565666\cdot10^{-11}$, $-4.318460\cdot10^{-11}$ and $-3.278936\cdot10^{-11}$.
+  - For $p=21$ it is positive at all four points.
+  - The identity $\lambda M[a/\lambda,b/\lambda]=m$ holds to $10^{-50}$.
+  - The defect decreases further for $p=23$, $p=30$ and $\lambda=1$.
+- *Monotonicity in $\lambda$.* Fix $(y,\tau)$.
+  - $a=X(y,-\tau)$ and $b=X(y,\tau)$ do not involve $\lambda$.
+  - $\varepsilon=\lambda^{-2}-1$ decreases with $\lambda$, so $m=y/\sqrt{1+\varepsilon\tau^2}$ increases with
+    $\lambda$.
+  - $W$ is non-increasing, so $W(m)$, and hence $D(y,\tau)$, does not increase with $\lambda$.
+
+  So the same $(y,\tau)$ gives a violating triple for every $\lambda\in[1-2^{-22},1]$. Correct. For $\lambda=1$ this
+  says that $W$ itself is not a supersolution, which is consistent with the need for a dilation.
+- *The other three points.* They lie in strips 11, 29 and 41, and the first point lies in strip 35. These are
+  exactly the four strips whose box budget is exhausted in `out_upper_verify_p22.txt`.
+  - The quoted locations $(1.0416,0.0425)$, $(1.1076,0.0228)$, $(1.1307,0.0468)$ and $(1.1544,0.0240)$ match the
+    failed boxes printed there.
+  - The four $y$-values are kinks of levels 3 and 4 in the cascade table (lines 874–875).
+  - The bound $D\le-3.27\cdot10^{-11}$ holds at all three points; the largest of the three values is
+    $-3.2789\cdot10^{-11}$.
+
+**Claim 2: the failure in the first strip is an artefact of the small-$\tau$ test.**
+
+- *Derivation.* In the proof of Lemma 5.5 the explicit factor $\tau^2$ appears only in the negative term of $P$.
+  All other factors are bounded uniformly for $0<\tau\le\tau_h$.
+  - Keeping $\sigma^2$ gives $P(\sigma)\ge\kappa_0-\kappa_1\sigma^2$.
+  - Integrating $h'(\sigma)=y\sigma e^{-y^2/2}P(\sigma)$ from $0$ gives
+    $h(\tau)\ge\frac12y\tau^2e^{-y^2/2}(\kappa_0-\frac12\kappa_1\tau_h^2)$ for $0<\tau\le\tau_h$.
+  - This lower bound is positive under the halved condition.
+
+  Correct. The halved condition is monotone in $\tau_h$: its left side decreases and its right side increases. So its
+  certification at $\tau_0'=0.00119604$ also covers the quoted $\tau_h=0.001196$.
+- *Coverage.* `verify_strip` processes its stack until it is empty and records every box that reaches the depth
+  limit or the box budget. So `fails` is the complete set of uncertified boxes.
+  - At $p=22$ the first strip used $39{,}309$ boxes, far below the budget.
+  - All $51$ failed boxes lie in $[1.00084867,1.00105743]\times[0.00084903,0.00105799]$, inside the strip and below
+    $\tau_0'$.
+
+  Hence $D\ge0$ on the whole first strip at $p=22$, and "artefact" is justified.
+
+### 3. Other changed passages
+
+I compared the revised `main.tex` line by line with the audited version and found no new error. Besides the items
+above, the changes are:
+
+- the abstract, lines 58–60 ("saturate at $1.2861124774$"). This agrees with lines 175–176 and 895–897, where the
+  uncertified chain values saturate at $1.28611247743893$;
+- "lower solution" replaced by "lower bound" (lines 59, 171, 188 and 816, and in code comments);
+- the grammar at lines 129–130;
+- the role of (N6) at lines 243–244. This is correct: Theorem A uses (N6) only to identify $c$;
+- my optional items O1 (line 362), O2 (lines 377–379), O3 (the Remark), O5 (the abstract and Question 1), O7 and O8;
+- lines 704–705, which match `out_selftest1.txt` (sampled minimum $D=5.09\cdot10^{-13}$ at $(1.00122,0.00120)$);
+- line 925, "three full runs" of the box verifier: $p=21$, the $p=34$ control and $p=22$;
+- Table 6, whose times all match the stored `timings.txt`;
+- the NVV translation note (lines 999–1000).
+
+O6 (certifying the chain bound) was not taken up. That is acceptable, because the chain values are clearly marked as
+uncertified. [Iv] still has no URL, which is also acceptable.
+
+In the code:
+
+- `upper_verify.py`, `negtest_full.py` and `structure_survey.py` changed only in docstrings and comments, apart from
+  two additions: `assert math.isfinite(bu)` in `lemma_tau0`, and the optional `nproc` argument of `negtest_full.py`.
+- `replay.sh` gained one step, for `p22_failure.py`.
+
+None of these changes alters a computed result.
+
+### 4. Replay
+
+- On a clean copy in `/tmp`, `md5sum -c MD5SUMS.txt` reports all 19 files OK. The md5s of `main.tex`, `main.pdf`,
+  `MD5SUMS.txt`, `out_p22_failure.txt` and `timings.txt` agree with `REVISIONS.md`.
+- `p22_failure.py rf2f.npz`, run on its own from the clean copy, reproduces `out_p22_failure.txt` byte for byte
+  (md5 `0b49735d…`) in about 5 s.
+- I replayed all 16 steps of the revised `replay.sh` on a clean copy with at most 4 worker processes
+  (`upper_verify.py … 0 2 4` and `negtest_full.py … 30000 4`).
+  - Twelve outputs are byte-identical to the stored ones.
+  - The other four differ only in run times: `check_lower`, `upper_verify` for $p=21$ and for $p=22$, and
+    `negtest_p34`.
+  - For $p=21$ the verifier reports $329{,}369$ boxes, 0 failures and "VERIFIED … $c\le1.286114748407$".
+  - For $p=22$ it reports the same five failing strips and $8{,}530{,}460$ boxes in total.
+  - After the replay, the md5s of the scripts, the data and `replay.sh` equal the stored `MD5SUMS.txt`.
+
+### 5. Compilation and writing rules
+
+- I compiled a copy of `main.tex` in `/tmp` with three `pdflatex` runs. The result has 17 pages, no warnings, no
+  undefined references and all fonts embedded. Its extracted text is identical to that of the committed `main.pdf`.
+- The sole author is Paata Ivanisvili. Company and product names occur only on the project's standard acknowledgment
+  line (now line 982), and nowhere in `code/`.
+
+### 6. Correction to the first report
+
+In Section 3 of the first report I listed [CWW] as "no. 1 … Correct", following Crossref. That was wrong.
+
+- The publisher's online listing puts all of volume 60 (pp. 1–655) under a single "Issue 1", so the issue number
+  there carries no information.
+- In the same listing, book notices on p. 172 close the first printed issue.
+- Pages 336 and 496 are missing from the page sequence; they mark the ends of the second and third issues.
+- So pp. 217–246 lie in no. 2. This agrees with the printed code 0010-2571/85/020217-30 and with MR0800004, both as
+  cited in `REVISIONS.md`. (The scan itself was not accessible to me.)
+
+The revised "no. 2" is correct.
+
+### Optional suggestions
+
+- Line 781: "The first four failures are genuine" can be read as the failures in the first four strips. In strip
+  order, though, the first failing strip is the artefact. "These four failures are genuine" avoids the ambiguity.
+- Lines 763–764 say that the runs of the controls subsection "are not part of the proof". The $p=22$ paragraph now
+  contains a certified statement. It is still not used in the proofs of the theorems, and saying so in one clause
+  would prevent confusion.

@@ -45,7 +45,7 @@ Jaming–Kellay–Saba–Wang §1, because the publisher's copy of the original 
 with their weights 1/(j+1), which gives C(Δ) ≥ 1/244 in the paper's normalization.
 
 ## Status
-awaiting two independent paper audits; the 1/(2π) remark pending its check.
+awaiting two independent paper audits; §5 (C_Z ≤ 1/π, C(Δ) ≤ 1/(2π)) verified (targets/mps-inequality/AUDIT.md, check_hardy_bound.md).
 
 Update (2026-12-06, after the paper was compiled): `targets/mps-inequality/check_hardy_bound.md` now contains Phase 1 (blind) and
 Phase 2 (hostile check of the auditor's derivation), with final verdict VALID for both C_Z ≤ 1/π and C(Δ) ≤ 1/(2π) on [1, 2).
