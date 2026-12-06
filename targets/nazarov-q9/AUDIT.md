@@ -30,3 +30,15 @@ C1, C2, C3, C4, C5 (with the padding fix), C6, C7: hostile + blind VALID ⇒ **v
 **Nazarov's problem 9 (fancy maximal function) has a negative answer**: no absolute constant exists, already for λ_t = 2^{−t} and indicators
 of a partition of [0,1); quantitatively c log log K − C′ ≤ C(K) ≤ C log K. The sharper C(K) ≍ log K (finding F1) awaits its own audit and
 blind reconstruction.
+
+# Finding F1 (C(K) ≍ log K)
+## Blind reconstruction (level 1)
+- Agent: fresh subagent, launched 2026-12-06 05:45 PT; file `blind_reconstruction_F1.md` (Phase 1 before reading audit_hostile.md).
+- F1 **VALID**: constructor A's partition with, for each x, the diagonal chosen with hindsight at the endpoint of the walk after the last
+  phase; each phase is good with probability ≥ 0.0816, and linearity of expectation (no independence between phases needed) puts 4% of the
+  phases to work on a set of measure ≥ 0.04, giving C(K) ≥ 5.7·10⁻⁸ ln K − 1.4·10⁻⁶. Monte Carlo: about 30% of phases good at every m.
+- F1′ **VALID** (the span version: the best constant is ≍ log log Λ; written out in full, the original was a one-line sketch).
+- Minor: two sixth-digit roundings in audit_hostile.md §6 (its bound P(E¹) ≥ 0.07158 still holds); constructor A's log log K remarks are false.
+
+## Hostile audit
+- Pending (`audit_hostile_F1.md`).
