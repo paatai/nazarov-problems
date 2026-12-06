@@ -771,13 +771,11 @@ The solutions of \cite[Theorem~1.2]{Iv1} are also $C^1$, by the statement of tha
 
 \section{Open problems}\label{s:open}
 
-\emph{Smooth nonlinearities.} The problem quoted in Section~\ref{ss:problem} remains open: for $\cG$ satisfying \eqref{eq:NZhyp}, for instance the bilinear model in a region where it satisfies \eqref{eq:NZhyp}, are there bounded decaying solutions that are not small in $H^1$? Our constructions do not address it. By \cite[Remark~1.4]{NZ}, a nonlinearity of class $C^2$ with bounded derivatives and small first derivative gives $C^1$ solutions, so the curves of Theorems~\ref{thm:A}--\ref{thm:C} are not solutions for any such $\cG$.
+\emph{The bilinear model.} The problem quoted in Section~\ref{ss:problem} remains open: for a fixed bounded bilinear map $B$ and $\cG(x)=B(x,x)$, are there bounded decaying solutions of \eqref{eq:main} that are not small in $H^1$, that is, backward extensions of the stable manifold of \cite{PZ1}? For the class \eqref{eq:NZhyp} as a whole the corresponding question is trivial: the class contains $\cG\equiv0$, for which $x(t)=Me^{-t}e_0$ is a bounded decaying solution with $H^1$ norm $M$ when $A$ is as in Theorem~\ref{thm:A}, and it is invariant under $\cG\mapsto\lambda\cG(\cdot/\lambda)$. For the bilinear model, \cite[Theorem~1.3]{NZ} applies to solutions of small supremum norm, but not directly to solutions whose values reach the region where $\|D\cG\|>\frac14$. Our constructions, which produce nonlinearities that are only Lipschitz or $C^1$, do not address this problem.
 
-\emph{Intermediate regularity.} Is there, for some $\alpha\in(0,1)$, a nonlinearity $\cG\in C^{1,\alpha}$ with small $\sup\|D\cG\|$ and a bounded solution that is not Lipschitz near some time? (For $\cG\in C^1$ see Section~\ref{s:C1}.)
+\emph{Intermediate regularity.} Let $0<\gamma\le\frac14$. Is there, for some $\alpha\in(0,1)$, a nonlinearity $\cG\in C^1(\HH;\HH)$ with $D\cG$ H\"older continuous of order $\alpha$, $\cG(0)=0$ and $\sup_{z\in\HH}\|D\cG(z)\|\le\gamma$, together with a bounded self-adjoint operator $A$ and a bounded decaying solution of \eqref{eq:main} that is not Lipschitz on any neighbourhood of some time $t_0>0$? For $\cG\in C^1$ such solutions exist, for every $\gamma>0$ (Corollary~\ref{cor:C1}). For $\cG\in C^2(\HH;\HH)$ with $\cG(0)=0$, $\sup\|D\cG\|\le\frac14$ and $\sup\|D^2\cG\|<\infty$, \cite[Remark~1.4]{NZ}, which is stated there without a separate proof, gives $C^1$ solutions; granting it, there are no such solutions for these $\cG$, and in particular the curves of Theorems~\ref{thm:A}--\ref{thm:C} are not solutions for any of them.
 
 \emph{The singular set.} Theorem~\ref{thm:C} gives solutions whose set of non-Lipschitz times is residual in an interval. Which closed null sets $F\subset(0,\infty)$ are exactly the set of times near which some bounded solution is not Lipschitz? Can such sets have positive Hausdorff dimension, or be prescribed for a given operator $A$ with non-closed range?
-
-\emph{Large solutions.} In the Lipschitz class, solutions of every size exist by scaling. For the bilinear model, the question of \cite{NZ} is about solutions whose values leave the region where \eqref{eq:NZhyp} holds, and then neither \cite[Theorem~1.3]{NZ} nor our methods apply.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
@@ -818,7 +816,7 @@ F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay o
 A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), no.~1, 1--36; arXiv:1607.03028 (numbering of statements as in arXiv version~2).
 
 \bibitem{PZ2}
-A.~Pogan and K.~Zumbrun, \emph{Reverse norms and $L^\infty$ exponential decay for a class of degenerate evolution systems arising in kinetic theory}, preprint, arXiv:1701.04443, 2017.
+A.~Pogan and K.~Zumbrun, \emph{Reverse norms and $L^\infty$ exponential decay for a class of degenerate evolution systems arising in kinetic theory}, J. Math. Anal. Appl. \textbf{475} (2019), no.~1, 190--202; arXiv:1701.04443.
 
 \bibitem{RRT}
 J.~L.~Rubio de Francia, F.~J.~Ruiz and J.~L.~Torrea, \emph{Calder\'on--Zygmund theory for operator-valued kernels}, Adv. Math. \textbf{62} (1986), no.~1, 7--48.
