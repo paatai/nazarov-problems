@@ -11,9 +11,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   `problems/REVIEW_NOTES.md` still TO DO.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 22
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 23
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), chemotaxis-bound (13), cww-constant (17), energy-chain (23),
-flotation-continuum (12), gef-basins (23), gef-normality (18), jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21),
+five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21),
 maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9 (19), nazarov-q11 (14), nodal-variance (12), nonsmooth-decay (19),
 nry-constant (14), smooth-backward-uniqueness (16).
 
@@ -32,10 +32,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
   false for n ≥ 3, h < 0.0065). Paper written (14 pp.); paper audits 1, 2 running (bc-5896408b…, bc-151ea5d2…). Also consider N234 (W001-Q6) with Theorem A′.
 - nodal-concentration (P040-Q1): VERIFIED (14:08 PT): Theorem C c(ε) = c_γ ε^{3+γ}, Var N ≤ n^{10/3+γ} (Lemma 7 blind-checked). Paper writer
   running (bc-88792aac…).
-- five-conditions (P011-Q2): N005 ANSWERED (11:48 PT): round 2 verified — the five NTV conditions are NOT independent ((1.1) + (T0-1) ⇒ (1.2),
-  constant (16/3)Q + 3T; mirror). Paper writer running (bc-84a15a1c…); blind check of the auditor's five extra table cells and the (N3)
-  reductions: table 13/7/12, Lemma 3.1, Prop 3.3 VERIFIED (blind C, 12:08 PT); Prop 3.2 VERIFIED (12:35 PT, inclusive reading).
-  Paper written (15 pp.); paper audits 1, 2 running (bc-340dfa7f…, bc-9f9e8f36…).
+- five-conditions (P011-Q2): N005 ANSWERED; paper FINAL (14:15 PT).
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
 ## Fifth wave (launched 10:52 PT)

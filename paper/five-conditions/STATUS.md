@@ -169,3 +169,5 @@ Run each script with `python3 <script>.py > <script>.txt` from `code/`. `check_t
   sharpened Remark 3.4 and the new citations ([NV] full text not accessed by the writer).
 - 2026-12-06 14:13 PT: audit 2 re-review: **PASS** (sharpened Remark 3.4 confirmed by exact code; gluing proof correct; journal quote verbatim,
   p. 926, §5; scripts byte-identical). Awaiting audit 1's confirmation.
+- 2026-12-06 14:15 PT: audit 1 re-review: **PASS** (R1–R4 correct; sharpened Remark 3.4 correct — 27/34 approached, never attained; [CHMPW], [VV]
+  accurate; [NV] cited only through [VV]). **FINAL**: both paper audits PASS on the current version (15 pp.).
