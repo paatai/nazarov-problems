@@ -2,7 +2,7 @@
 
 Mechanism assigned: computer search over grid families with the piece shape as a variable (SAT), exact verification,
 plus structural lemmas. All code in `code_A/`. Status labels: [proved], [proved, computer] (exhaustive solver result;
-see the caveats in Section 6), [numerical], [failed], [to prove].
+see the certification status and caveats in Section 7), [numerical], [failed], [to prove].
 
 (Work log is incremental; latest results at the end of each section.)
 
@@ -52,24 +52,24 @@ isometry) are rejected.
 | $F_{\rm bary}(5,15)$ | 150 | 10 | SAT | 2.0 s | VALID |
 | $F_{\rm bary}(5,30)$ | 150 | 5 | SAT | 0.4 s | VALID |
 | $F_{\rm unit}(7,7)$ | 49 cells | 7 | UNSAT | 1.2 s | DRAT proof VERIFIED (drat-trim) |
-| $F_{\rm bary}(7,42)$ | 294 tiles | 7 | UNSAT | 164 s | DRAT: see Section 6 |
-| $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | DRAT: see Section 6 |
-| $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | DRAT: see Section 6 |
-| $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT: see Section 6 |
+| $F_{\rm bary}(7,42)$ | 294 tiles | 7 | UNSAT | 164 s | DRAT proof VERIFIED (Section 7) |
+| $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | see Section 7 |
+| $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | see Section 7 |
+| $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | see Section 7 |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
 within seconds (C4 of NOTE.md). The found 5-piece dissection has Patrakeev's structure: whole cells plus 3-tile
 "propellers" (alternate tiles of a cell); all five isometries preserve cell orientation (rotations by
 $0^\circ,240^\circ,240^\circ,120^\circ$ and one reflection).
 
-New finite results (solver output; certificates: see Section 6):
+New finite results (solver output; certificates: see Section 7):
 - $F_{\rm unit}(7,7)=\emptyset$: no dissection of the side-7 triangle into 7 congruent unions of unit cells moved by grid
   symmetries.
 - $F_{\rm bary}(7,42)=\emptyset$: the naive analogue of Guzenko's 30 (= 6·5, 5-tile pieces on side 5) fails for
   42 = 6·7 (7-tile pieces on side 7).
 These are NOT results about $7\in S$ or $42\in S$.
 
-**Proposition 4.1 (side 7)** [proved, computer; DRAT certificates in progress]. For every $n\mid 6\cdot7^2=294$
+**Proposition 4.1 (side 7)** [proved, computer; certification status in Section 7]. For every $n\mid 6\cdot7^2=294$
 whose squarefree part is not in $\{1,2,3,5,6,10,15,30\}$ — i.e. $n\in\{7,14,21,42\}$ — the family $F_{\rm bary}(7,n)$ is
 empty: the side-7 triangle cannot be cut into $n$ congruent unions of barycentric tiles moved by symmetries of the
 triangular grid. (The other divisors $1,2,3,6,49,98,147,294$ are trivially realised.)

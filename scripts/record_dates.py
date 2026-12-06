@@ -3,8 +3,9 @@
 
 `recorded` is the time (PT) of the first commit that records the result as verified: either problems.yaml with
 `our_status` starting "verified" for that id, or the target's AUDIT.md containing a VERIFIED verdict; the earlier of
-the two is used. Only committed history is read, so run it after the commit that records a new verified result.
-Existing values are kept."""
+the two is used. If the entry's `progress` was later raised (partial -> full), the date is that of the first commit
+recording the current `progress`, and AUDIT.md is not used. Only committed history is read, so run it after the commit
+that records a new verified result. Existing values are kept (delete them to recompute)."""
 import os
 import re
 import subprocess
@@ -37,12 +38,21 @@ def main():
     if not todo:
         print("nothing to fill")
         return
-    first = {}
+    want = {p["id"]: p.get("progress") for p in todo}
+    first, raised = {}, {}
     for h, ct in history("problems.yaml"):
         snap = yaml.safe_load(git("show", f"{h}:problems.yaml")) or {}
         for q in snap.get("problems", snap if isinstance(snap, list) else []):
-            if str(q.get("our_status", "")).startswith("verified") and q["id"] not in first:
-                first[q["id"]] = (ct, h)
+            i = q["id"]
+            if i not in want or not str(q.get("our_status", "")).startswith("verified"):
+                continue
+            if i not in first:
+                first[i] = (ct, h)
+            prog = q.get("progress")
+            if prog is not None and prog != want[i]:
+                raised[i] = None
+            elif prog == want[i] and i in raised and raised[i] is None:
+                raised[i] = (ct, h)
     audit = {}
     for p in todo:
         t = p.get("target")
@@ -54,7 +64,10 @@ def main():
                     audit[t] = (ct, h)
                     break
     for p in todo:
-        cands = [c for c in (first.get(p["id"]), audit.get(p.get("target"))) if c]
+        if p["id"] in raised:
+            cands = [raised[p["id"]]] if raised[p["id"]] else []
+        else:
+            cands = [c for c in (first.get(p["id"]), audit.get(p.get("target"))) if c]
         if not cands:
             print(f"{p['id']}: no committed verified record yet")
             continue

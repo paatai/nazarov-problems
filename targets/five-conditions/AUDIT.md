@@ -38,3 +38,19 @@ only. N2, N3 open; constructor B running.
   before constructor B's result; they still list (N2) as open), so constructor B's proof was not seen; the level-2 hint (the function Ψ)
   was given by design. Blindness judged intact.
 - Hostile audit of round 2: running (bc-f760e0d8…). If it passes, N005 is fully answered (the conditions are not independent).
+
+## Round 2 — hostile audit (+ literature), finished 2026-12-06 11:46 PT (`audit_hostile_B.md`)
+- Theorem 1 ((1.1) + (T0-1) ⇒ (1.2) with constant (16/3)Q + 3T; mirror (1.1) + (T0-2) ⇒ (1.3)): **VALID** (the slack of the step inequality is an
+  exact sum of nonnegative terms; worst case 0.787 of the constant on 800 exact random trees and an adversarial search).
+- Lemma 0, Lemma 1, Corollary 2, §3 (Lemma 3.1, Props 3.2–3.3, Cor 3.4): **VALID**. §2 table: VALID WITH FIXES — five cells marked open are
+  realised (block E1: v ≡ 1, w = (3/4)x^{−1/4} on [0,1) has fail-set {1.1, 1.2}; mirror E1'; three unions by gluing): corrected tally
+  13 realised, 7 impossible, 12 open (auditor's own claim; not yet independently checked).
+- Novelty: Theorem 1 and the answer 'not independent' NEW AS FAR AS WE CAN TELL. Side finding: NTV Lemma 3.3 (α = 1) has a correct published
+  proof (Vasyunin–Volberg 2007).
+- Fixes F1–F5 (minor): ⊊-reading constant (304/3)Q + 6T' (or (160/3)Q + 3T' + 24√(QT')); corrected table; two cosmetic constant/wording fixes;
+  optional: all eight truth patterns of ((1.1), (T0-1), (T0-2)) occur.
+
+## Verdict, round 2 (2026-12-06 11:55 PT)
+- **VERIFIED (hostile + blind): the five NTV conditions are NOT independent** — Theorem 1 and its mirror; the list reduces to (1.1), (T0-1), (T0-2),
+  which are mutually independent (round-1 verified examples). With round 1, problem N005 (P011-Q2) is answered (negatively).
+- Hostile only, under a blind check launched 11:55 PT: the five extra realised cells (E1, E1', unions) and the §3 reductions of (N3).
