@@ -25,8 +25,8 @@ polynomial limit, with second-order deficit); a single far frequency costs nothi
 - Consequence: lim_{κ→0} A_∞(κ) = 4, optimal: **VALID**; for fixed r the limit is (1 + √(1 − 1/r))² < 4 (this is Theorem A′ normalised by r).
 - Citation to fix: 'Turán's 2e' — the classical statement gives 4e for every n; A_∞ ≤ 2e is the asymptotic consequence of the first form of
   Turán's discrete inequality (n^{1/(n−1)} → 1). State it that way.
-## Verdict (2026-12-06 12:45 PT)
+## Verdict (2026-12-06 12:40 PT)
 - **VERIFIED (hostile + blind):** TC1 (A_2 = 2), Theorem A and Corollary A1 (lim_{κ→0} A_∞(κ) = 4 in the polynomial-like regime Λ|I| ≤ κ(n−1)),
   Theorem A′ (sharp growth rate for each fixed ratio).
-- Hostile only, blind check launched 12:45 PT: Theorem B (local exactness), Proposition 6.1 (far outlier), and the auditor's Proposition H
+- Hostile only, blind check launched 12:41 PT: Theorem B (local exactness), Proposition 6.1 (far outlier), and the auditor's Proposition H
   (EC fails for every n ≥ 3 near r = 1).

@@ -32,9 +32,9 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - beckner-cube: VERIFIED (see above).
 - nonsmooth-decay: core VERIFIED (see above).
 - gradient-curve-tail (P037-Q2): VERIFIED through rate 4 (see Papers in progress).
-- turan-constant (P004-Q5): hostile VALID (Thm A: lim A_∞(κ) = 4 for small spread; A′, B, Prop 6.1); EC conjecture false for n ≥ 3 (auditor's
-  Prop H, needs its own check); blind reconstruction running (bc-7ace7a75…). Then fixes + paper; also consider N234 (W001-Q6, Turán with
-  exponent B(|E|)n) using Theorem A′.
+- turan-constant (P004-Q5): VERIFIED partial (12:40 PT): TC1, Theorem A / Cor A1 (lim_{κ→0} A_∞(κ) = 4), Theorem A′. Blind check of Theorem B,
+  Prop 6.1 and the auditor's Prop H (EC false for n ≥ 3) running (bc-3ee3a5d5…); constructor applying fixes (bc-f7d86cf6…). Then the paper.
+  Also consider N234 (W001-Q6) with Theorem A′.
 - nodal-concentration (P040-Q1): hostile VALID WITH FIXES (Thm A power 9, Thm C power 3+γ, Cor 13 Var ≤ n^{10/3+γ}); blind running
   (bc-1d7ce5cf…).
 - five-conditions (P011-Q2): N005 ANSWERED (11:48 PT): round 2 verified — the five NTV conditions are NOT independent ((1.1) + (T0-1) ⇒ (1.2),

@@ -1,0 +1,58 @@
+Random trees (exact arithmetic).  Columns: family, depth, trees, largest C12/((16/3)Q+3T), largest local ratio R12(J)/((16/3)Q_J+3T_J)
+  uniform       N=3  trees=300  ratio=0.41682  local=0.42957  (brute force = recursion at every node)
+  heavy         N=3  trees=300  ratio=0.34764  local=0.39507  (brute force = recursion at every node)
+  one-weight    N=3  trees=300  ratio=0.11885  local=0.18925  (brute force = recursion at every node)
+  spikes        N=3  trees=300  ratio=0.64646  local=0.64646  (brute force = recursion at every node)
+  cascade       N=3  trees=300  ratio=0.43251  local=0.54041  (brute force = recursion at every node)
+  spine-random  N=3  trees=300  ratio=0.66793  local=0.66793  (brute force = recursion at every node)
+  uniform       N=4  trees=200  ratio=0.33586  local=0.40089  (brute force = recursion at every node)
+  heavy         N=4  trees=200  ratio=0.29828  local=0.46550  (brute force = recursion at every node)
+  one-weight    N=4  trees=200  ratio=0.10733  local=0.18925  (brute force = recursion at every node)
+  spikes        N=4  trees=200  ratio=0.67062  local=0.67062  (brute force = recursion at every node)
+  cascade       N=4  trees=200  ratio=0.33855  local=0.53306  (brute force = recursion at every node)
+  spine-random  N=4  trees=200  ratio=0.68324  local=0.68324  (brute force = recursion at every node)
+  uniform       N=5  trees= 50  ratio=0.24622  local=0.48413  (brute force = recursion at every node)
+  heavy         N=5  trees= 50  ratio=0.19366  local=0.39513  (brute force = recursion at every node)
+  one-weight    N=5  trees= 50  ratio=0.10594  local=0.18925  (brute force = recursion at every node)
+  spikes        N=5  trees= 50  ratio=0.71931  local=0.71931  (brute force = recursion at every node)
+  cascade       N=5  trees= 50  ratio=0.22631  local=0.47671  (brute force = recursion at every node)
+  spine-random  N=5  trees= 50  ratio=0.32664  local=0.69769  (brute force = recursion at every node)
+  uniform       N=6  trees=120  ratio=0.23075  local=0.51074
+  heavy         N=6  trees=120  ratio=0.23624  local=0.55859
+  one-weight    N=6  trees=120  ratio=0.11289  local=0.18925
+  spikes        N=6  trees=120  ratio=0.73624  local=0.73624
+  cascade       N=6  trees=120  ratio=0.53383  local=0.57510
+  spine-random  N=6  trees=120  ratio=0.62516  local=0.62679
+  uniform       N=7  trees= 50  ratio=0.18601  local=0.50534
+  heavy         N=7  trees= 50  ratio=0.12115  local=0.56047
+  one-weight    N=7  trees= 50  ratio=0.09496  local=0.20892
+  spikes        N=7  trees= 50  ratio=0.74499  local=0.74499
+  cascade       N=7  trees= 50  ratio=0.15725  local=0.58098
+  spine-random  N=7  trees= 50  ratio=0.60133  local=0.67249
+  uniform       N=8  trees= 16  ratio=0.07604  local=0.43395
+  heavy         N=8  trees= 16  ratio=0.07657  local=0.48974
+  one-weight    N=8  trees= 16  ratio=0.08020  local=0.18925
+  spikes        N=8  trees= 16  ratio=0.74677  local=0.74677
+  cascade       N=8  trees= 16  ratio=0.16373  local=0.51478
+  spine-random  N=8  trees= 16  ratio=0.55739  local=0.56181
+  uniform       N=9  trees=  5  ratio=0.09407  local=0.48369
+  heavy         N=9  trees=  5  ratio=0.14553  local=0.54471
+  one-weight    N=9  trees=  5  ratio=0.05827  local=0.18925
+  spikes        N=9  trees=  5  ratio=0.74420  local=0.74420
+  cascade       N=9  trees=  5  ratio=0.13849  local=0.52959
+  spine-random  N=9  trees=  5  ratio=0.20099  local=0.59846
+
+trees: 4446, of which compared with the brute-force evaluation: 3300
+exact identities checked: 513102, exact inequalities checked: 3471030; no failure
+largest ratio C12/((16/3)Q+3T) per family: uniform 0.41682, heavy 0.34764, one-weight 0.11885, spikes 0.74677, cascade 0.53383, spine-random 0.68324
+
+Remark 3.4, extremal spine family (c = 1/9, y = 1 - 2^-40 on the left spine):
+  N= 4: C12/((16/3)Q+3T) = 0.744485   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.744485)
+  N= 6: C12/((16/3)Q+3T) = 0.781710   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.781710)
+  N= 8: C12/((16/3)Q+3T) = 0.791016   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.791016)
+  N=10: C12/((16/3)Q+3T) = 0.793342   (limit 27/34 = 0.794118; (27/34)(1-2^-N) = 0.793342)
+
+Remark 3.4, c = 0 (T = 0): C12/Q
+  N= 4: T = 0, C12/Q = 3.750000   (4(1-2^-N) = 3.750000)
+  N= 8: T = 0, C12/Q = 3.984375   (4(1-2^-N) = 3.984375)
+  N=12: T = 0, C12/Q = 3.999023   (4(1-2^-N) = 3.999023)

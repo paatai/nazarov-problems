@@ -2376,6 +2376,8 @@ problems:
   - uncertainty principle
   openness_file: catalog/openness/E1_uncertainty.md
   target: turan-constant
+  recorded: 2026-12-06 12:40 PT
+  recorded_commit: da2ced9
 - id: N130
   slug: one-sided-uncertainty-principle-for-decay-in-dis
   title: One-sided uncertainty principle for decay in distribution
