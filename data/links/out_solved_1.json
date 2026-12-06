@@ -200,12 +200,6 @@
   "id": "N042",
   "refs": [
    {
-    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, The two weight inequality for Hilbert transform, coronas, and energy conditions, arXiv:1108.2319 (2011)",
-    "url": "https://arxiv.org/abs/1108.2319",
-    "kind": "arxiv",
-    "check": "Crossref bibliographic search: no published version; arXiv API: title match, authors Lacey, Sawyer, Shen, Uriarte-Tuero (the citation omits Shen), no journal_ref; abs page 200, title match. Its source only restates, without proof, the pivotal-failing example of arXiv:1001.4043 (next ref)"
-   },
-   {
     "label": "M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)",
     "url": "https://doi.org/10.1016/j.jfa.2012.04.019",
     "kind": "doi",

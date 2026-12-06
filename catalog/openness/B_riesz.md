@@ -296,7 +296,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 ### P069-Q1: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
 - Statement: if \(H_\mu:L^2(\mu)\to L^2(\nu)\) is bounded, must the pivotal condition \(\sum_\alpha P_{I_\alpha}(\chi_{I\setminus I_\alpha}\mu)^2\nu(I_\alpha)\le P\mu(I)\) (and its dual) hold?
 - Status: SOLVED (negative).
-- Evidence: Lacey–Sawyer–Uriarte-Tuero, "The two weight inequality for Hilbert transform, coronas, and energy conditions", arXiv:1108.2319, show the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.
+- Evidence: Lacey–Sawyer–Uriarte-Tuero, "A two weight inequality for the Hilbert transform assuming an energy hypothesis", J. Funct. Anal. 263 (2012), DOI 10.1016/j.jfa.2012.04.019, arXiv:1001.4043: a counterexample shows that the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead. (Correction 2026-12-06, link check: this was earlier attributed to arXiv:1108.2319, which is a different paper by Lacey–Sawyer–Shen–Uriarte-Tuero and does not contain the counterexample.)
 - Most recent confirmation of openness: n/a.
 - Best known results now: complete characterization (P069-Q2).
 - Searches done: OpenAlex citing P069 (89); zbMATH "two weight Hilbert transform" (161, the main items checked); WebSearch; 2026-12-06.

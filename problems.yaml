@@ -765,12 +765,10 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 2010
   literature_status: SOLVED
-  solution_citation: Lacey–Sawyer–Uriarte-Tuero, "The two weight inequality for Hilbert transform, coronas, and energy conditions", arXiv:1108.2319, show the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.
+  solution_citation: 'Lacey–Sawyer–Uriarte-Tuero, "A two weight inequality for the Hilbert transform assuming an energy hypothesis", J. Funct. Anal. 263 (2012), DOI 10.1016/j.jfa.2012.04.019, arXiv:1001.4043: a counterexample shows that the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.'
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
   solution_refs:
-  - label: M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, The two weight inequality for Hilbert transform, coronas, and energy conditions, arXiv:1108.2319 (2011)
-    url: https://arxiv.org/abs/1108.2319
   - label: M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)
     url: https://doi.org/10.1016/j.jfa.2012.04.019
     locator: Section 'A Counterexample to the Pivotal Conditions' (§10 in arXiv:1001.4043v7)
@@ -3512,7 +3510,7 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: transfer of the DKNPS steps to self-avoiding walks; in d = 2 with top-value probability ≥ 0.99 the question reduces to a site-percolation statement (Sat); full question open (two missing lemmas); target paused'
   openness_file: catalog/openness/G_prob_comb.md
   target: saw-maximal-paths
 - id: N211
@@ -3823,7 +3821,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — negative answer: explicit counterexample on the circle and on the line'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — negative answer: explicit counterexample on the circle and on the line; paper final'
   progress: full
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q11

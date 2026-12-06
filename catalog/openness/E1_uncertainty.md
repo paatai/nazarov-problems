@@ -93,9 +93,9 @@
   - Only special classes are known. Nazarov's unpublished 1995 preprint, "Summability of large powers of logarithm of classic lacunary series and its simplest consequences" (on the author's preprint page), Theorem 2:
     - if R(Λ) < ∞ and the difference set DΛ is a Λ(p)-set, then C(E) ≤ exp{B/μ(E)^{4/p+ε}}, hence f has uniform log^{p/4−ε}-integrability;
     - the author adds that the power −4/p−ε "cannot be replaced by −1/(2p−1)+ε".
-  - A refereed proof of that theorem is Theorem 2.6 and Appendix B of A. Sartori, "Asymptotic nodal length and log-integrability of toral eigenfunctions", Comm. Math. Phys. (2023), arXiv:2101.06985, DOI 10.1007/s00220-023-04752-3. The hypothesis is on DΛ, not on Λ, and the exponent p/4 is far from (p−2)/2.
+  - A refereed proof of that theorem is Theorem 4.3 and Appendix A of A. Sartori, "Asymptotic nodal length and log-integrability of toral eigenfunctions", Comm. Math. Phys. (2023), arXiv:2101.06985, DOI 10.1007/s00220-023-04752-3. The hypothesis is on DΛ, not on Λ, and the exponent p/4 is far from (p−2)/2.
   - Mikheev's theorem (1975) gives only finiteness of C(E, Λ) for each E when Λ is a Λ(p)-set (p > 2), with no uniformity.
-- Most recent confirmation of openness: No paper restating the conjecture was found. Sartori 2023 (Theorem 2.6) still needs the difference-set hypothesis, which indicates that no implication from the Λ(p) property alone was available.
+- Most recent confirmation of openness: No paper restating the conjecture was found. Sartori 2023 (Theorem 4.3) still needs the difference-set hypothesis, which indicates that no implication from the Λ(p) property alone was available.
 - Best known results now:
   - R(Λ) < ∞ and DΛ ∈ Λ(p) imply uniform log^{p/4−ε}-integrability.
   - Zygmund spectra, a special Λ(4) class: log^{1/2−ε} (P005).
@@ -115,9 +115,9 @@
   - Hadamard-lacunary spectra: Nazarov's 1995 preprint (see P004-Q3) proves C(E) ≤ exp{B log^{10}(2/μ(E))} for "classic lacunary series" and deduces that every power of log(1 + 1/|f|) is integrable.
     - Verbatim: "it was conjectured that any (arbitrarily large) power of log|f| is integrable … The following modification of theorem 1 allows to prove this conjecture".
     - Also: "The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs E".
-  - Spectra with R(Λ) < ∞ and DΛ ∈ Λ(p), p > 4: uniform log^{p/4−ε}-integrability (same preprint, Theorem 2; reproved in Sartori, CMP 2023, Theorem 2.6). Since p/4 > 1, log|f| ∈ L¹, so Havin's question has a positive answer for this class.
+  - Spectra with R(Λ) < ∞ and DΛ ∈ Λ(p), p > 4: uniform log^{p/4−ε}-integrability (same preprint, Theorem 2; reproved in Sartori, CMP 2023, Theorem 4.3). Since p/4 > 1, log|f| ∈ L¹, so Havin's question has a positive answer for this class.
   - General Zygmund spectra: only log^{1/2−ε} is known (P005, Corollary IV).
-- Most recent confirmation of openness: Sartori, arXiv:2101.06985 (CMP 2023), proves log-integrability only under the extra hypothesis on DΛ (Theorem 2.6). No paper proving log|f| ∈ L¹ for all Zygmund spectra was found.
+- Most recent confirmation of openness: Sartori, arXiv:2101.06985 (CMP 2023), proves log-integrability only under the extra hypothesis on DΛ (Theorem 4.3). No paper proving log|f| ∈ L¹ for all Zygmund spectra was found.
 - Best known results now:
   - For general R(Λ) < ∞, ∫ log^{1/2−ε}(1 + 1/|f|) < ∞, via C(E) ≤ exp{B/μ(E)^{2+ε}}. Log-integrability would need C(E) ≤ exp{B/μ(E)^β} with β < 1.
   - Mandelbrojt-type examples show that C(E) cannot be better than exp{B/μ(E)^{1−ε}} on arcs, which does not rule log-integrability out.
@@ -214,9 +214,9 @@
 - Status: STILL OPEN.
 - Evidence:
   - Λ_1 ∪ Λ_2 is a Λ(4)-set, so Mikheev's theorem gives C(E, Λ) < ∞ for each E, with no uniformity in E or Λ.
-  - The union need not satisfy R(Λ) < ∞ (for Λ_2 = Λ_1 + 1 the difference 1 occurs infinitely often; my remark). So P005 Theorem 3.6, the 1995 preprint and Sartori's Theorem 2.6, which all assume R(Λ) < ∞, do not apply.
+  - The union need not satisfy R(Λ) < ∞ (for Λ_2 = Λ_1 + 1 the difference 1 occurs infinitely often; my remark). So P005 Theorem 3.6, the 1995 preprint and Sartori's Theorem 4.3, which all assume R(Λ) < ∞, do not apply.
   - No later work was found.
-- Most recent confirmation of openness: none found. The latest related result (Sartori, CMP 2023, Theorem 2.6) again assumes R(Λ) < ∞.
+- Most recent confirmation of openness: none found. The latest related result (Sartori, CMP 2023, Theorem 4.3) again assumes R(Λ) < ∞.
 - Best known results now: for a single Zygmund spectrum, C(E, Λ) ≤ exp{B(ε, R)/μ(E)^{2+ε}} (P005 Theorem 3.6). For the union, only qualitative finiteness.
 - Searches done (all 2026-12-06):
   - WebSearch "Lambda(p) set logarithm integrable union of two lacunary sequences" (5).
@@ -234,7 +234,7 @@
     - 4/p + ε when DΛ ∈ Λ(p) (the author notes that −4/p−ε "cannot be replaced by −1/(2p−1)+ε");
     - log^{10}(2/μ(E)) instead of a power for Hadamard gaps.
   - No improvement of β* ≤ 2 for the whole Zygmund class was found.
-- Most recent confirmation of openness: No paper states it. Sartori (CMP 2023, Theorem B.1) reproduces the bound exp(C/ρ(U)^{4/p′+ε}) under the hypothesis DΛ ∈ Λ(p′), again a result for a subclass.
+- Most recent confirmation of openness: No paper states it. Sartori (CMP 2023, Theorem 4.3, proved in Appendix A) reproduces the bound exp(C/ρ(U)^{4/p′+ε}) under the hypothesis DΛ ∈ Λ(p′), again a result for a subclass.
 - Best known results now:
   - 1 ≤ β* ≤ 2.
   - β ≤ 4/p + ε when R(Λ) < ∞ and DΛ ∈ Λ(p).
@@ -496,3 +496,5 @@
   - WebSearch "Remez type inequality exponential sums real frequencies exp(c n sqrt(epsilon))" (5, nothing relevant); one further WebSearch on the P017 title (paraphrased, 3).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for (i) in the form e^{A(n−1)√ε}; key difficulty=complex exponentials are not a Chebyshev system;
   suggested angle=combine Nazarov's argument on 𝕋 (q = 2) with periodization of I and the algebraic Remez extremal near the endpoints.
+
+- Correction (2026-12-06, link check): Sartori's locators are Theorem 4.3 and Appendix A in arXiv:2101.06985 (latest version, 2022); the earlier 'Theorem 2.6 / Appendix B / Theorem B.1' did not match it.

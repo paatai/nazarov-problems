@@ -1,0 +1,16 @@
+[model] s=7 n=14 mode=bary units=294 piece size=21 |G'|=1230 (0.4s)
+[solve] vars=219322 clauses=883066 solver=cadical195
+Traceback (most recent call last):
+  File "/workspace/targets/triangle-dissection/code_A/sat_model.py", line 182, in <module>
+    ok, sol, dt = M.solve(solver=solver, time_limit=tl)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/triangle-dissection/code_A/sat_model.py", line 141, in solve
+    ok = S.solve_limited(expect_interrupt=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/pysat/solvers.py", line 1083, in solve_limited
+    return self.solver.solve_limited(assumptions, expect_interrupt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/pysat/solvers.py", line 2761, in solve_limited
+    self.status = pysolvers.cadical195_solve_lim(self.cadical,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pysolvers.error: Caught keyboard interrupt

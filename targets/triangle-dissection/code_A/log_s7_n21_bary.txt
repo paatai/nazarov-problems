@@ -1,0 +1,2 @@
+[model] s=7 n=21 mode=bary units=294 piece size=14 |G'|=1230 (0.3s)
+[solve] vars=232426 clauses=909274 solver=cadical195
