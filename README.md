@@ -96,9 +96,9 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 
 | ID | Problem | Source (year) | Literature status | Our progress | PDF |
 |---|---|---|---|---|---|
-| N081 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | (pending) |
-| N082 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | (pending) |
-| N083 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | (pending) |
+| N081 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.pdf) |
+| N082 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N082-can-the-quasiconformal-map-in-f-u-h-be-chosen-bi/problem.pdf) |
+| N083 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.pdf) |
 | N084 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | Nazarov–Polterovich–Sodin (2004) | UNCLEAR | No progress yet. | (pending) |
 | N086 | Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | (pending) |
 | N087 | Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | Nazarov–Sodin (2007) | STILL OPEN | No progress yet. | (pending) |
@@ -203,16 +203,16 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N179 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | (pending) |
 | N180 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
 | N181 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
-| N182 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | Nazarov–Zumbrun (2022) | STILL OPEN | claimed, audit pending | (pending) |
+| N182 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | Nazarov–Zumbrun (2022) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | (pending) |
 | N183 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
 
 ### Probability, combinatorics and the Hamming cube
 
 | ID | Problem | Source (year) | Literature status | Our progress | PDF |
 |---|---|---|---|---|---|
-| N185 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | Holtz–Nazarov–Peres (2008) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N186 | Bernoulli factories with a finite α-th moment of the number of tosses | Holtz–Nazarov–Peres (2008) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N187 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | Nazarov–Oberlin–Thiele (2009) | STILL OPEN | No progress yet. | (pending) |
+| N185 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | Holtz–Nazarov–Peres (2008) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N185-bernoulli-factory-rate-n-for-integer-zygmund-cas/problem.pdf) |
+| N186 | Bernoulli factories with a finite α-th moment of the number of tosses | Holtz–Nazarov–Peres (2008) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N186-bernoulli-factories-with-a-finite-th-moment-of-t/problem.pdf) |
+| N187 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | Nazarov–Oberlin–Thiele (2009) | STILL OPEN | No progress yet. | [PDF](problems/N187-uniformly-bounded-orthonormal-basis-of-span-e-i/problem.pdf) |
 | N188 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | Nazarov–Peres–Shmerkin (2009) | PARTIALLY SOLVED | No progress yet. | (pending) |
 | N189 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | Nazarov–Peres–Shmerkin (2009) | STILL OPEN | No progress yet. | (pending) |
 | N190 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | Nazarov–Peres–Shmerkin (2009) | STILL OPEN | No progress yet. | (pending) |

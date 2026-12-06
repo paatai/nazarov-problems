@@ -42,7 +42,7 @@ $\sum T_n\approx\sum\alpha_n/L<\infty$, so $x$ reaches $0$ at finite $t'$. Energ
 - B3 [optional] Can $\mathcal G$ be taken $C^{1}$ or $C^{1,\alpha}$? What obstruction appears (relation to P134-Q2)?
 
 ## 6. Forbidden / false routes
-- Finite-dimensional examples are impossible (paper's remark); do not try them.
+- Finite-dimensional examples are impossible for injective $A$ (cataloguer's remark, not stated in the paper); do not try them.
 - The Lipschitz bound must hold for ALL pairs $s,t$ (global), not only infinitesimally; check far-apart pairs and the pair with $x=0$.
 
 ## 7. Ledger updates
@@ -56,3 +56,5 @@ $\sum T_n\approx\sum\alpha_n/L<\infty$, so $x$ reaches $0$ at finite $t'$. Energ
   globally Lipschitz $\mathcal G$. Also Pliś 1963, Del Santo–Prizzi. No works cite Nazarov–Zumbrun yet.
 - B4 [suggested, unverified] P134-Q2 sub-case $A\ge0$, $D\mathcal G$ self-adjoint: backward uniqueness may follow from Lions–Malgrange +
   NZ smoothing (flagged by literature role; not pursued yet).
+- 2026-12-05 23:20 PT — B1 **[proved — verified]**: hostile audit VALID + blind reconstruction (level 1) VALID (see AUDIT.md).
+  Next: paper under `paper/backward-uniqueness/`.

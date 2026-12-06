@@ -1,0 +1,145 @@
+% Nazarov problem collection, problem N081 (catalog id P034-Q1).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N081. Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/\allowbreak ajm.2005.0030.
+Section~1 (Introduction): paragraph before Theorem~1.4, Theorem~1.4, and the footnote to the sentence introducing
+Theorem~1.5 (p.~3 of the arXiv v2 PDF); discussion in Section~7.1 (p.~30). Theorem numbers follow arXiv v2.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+If in formula (1.2) one replaces a single component $U$ by the whole set $S_+(\lambda)$, the right hand side changes its
+behavior: instead of a negative power of $\lambda$, it becomes $(\log \lambda)^{-1}(\log\log\lambda)^{-1/2}$. Moreover,
+we will show that even for the standard spherical metric it cannot be better than $(\log{\lambda})^{-1}$. We believe that
+the double logarithm factor reflects a deficiency in our method (see discussion in Section~7.1). The precise formulations
+follow.
+
+\textbf{Theorem 1.4} Let $S$ be a compact connected surface endowed with a smooth Riemannian metric $g$, and let
+$f_{\lambda},\; \lambda \geq 3$, be an eigenfunction of the Laplace-Beltrami operator. Assume that the set
+$S_+(\lambda):= \{f_{\lambda}> 0\}$ intersects a metric disc $\frac{1}{2}D$. Then
+\[
+\frac{\operatorname{Area}(S_+(\lambda) \cap D)}{\operatorname{Area}(D)} \geq \frac{a}{\log \lambda\cdot \sqrt{\log\log\lambda}}
+\]
+where the constant $a>0$ depends only on $g$.
+
+[Footnote:] It is worth mentioning that on ``microscopic scales'', when the radii of discs $D$ are less than
+$(\lambda \log\log \lambda)^{-1/2}$, our approach gives an optimal bound
+\[
+\frac{\operatorname{Area}(S_+(\lambda) \cap D)}{\operatorname{Area}(D)} \geq \frac{a}{\log\lambda}\,.
+\]
+\end{quote}
+\hfill --- \cite[\S1, p.~3]{NPS}
+
+\noindent Formula (1.2) of \cite{NPS} is the Donnelly--Fefferman local Courant bound
+$\operatorname{Volume}(U)/\operatorname{Volume}(D)\ge a\lambda^{-k}$ for a component $U$ of $S_+(\lambda)\cap D$ with
+$U\cap\frac12D\ne\varnothing$; here $\frac12D$ is the concentric disc of half the radius, and all radii are below the
+injectivity radius.
+
+\subsection*{Precise restatement}
+Let $(S,g)$ be a compact connected surface with a $C^\infty$ Riemannian metric, and let $\Delta_g f_\lambda+\lambda
+f_\lambda=0$, $f_\lambda\not\equiv0$, $S_+(\lambda)=\{f_\lambda>0\}$.
+\begin{conjecture*}[Nazarov--Polterovich--Sodin]
+There is $a=a(g)>0$ such that for every $\lambda\ge3$, every eigenfunction $f_\lambda$ and every metric disc $D$ with
+$S_+(\lambda)\cap\frac12D\ne\varnothing$,
+\[
+\operatorname{Area}\bigl(S_+(\lambda)\cap D\bigr)\ \ge\ \frac{a}{\log\lambda}\,\operatorname{Area}(D).
+\]
+\end{conjecture*}
+By Theorem~1.5 of \cite{NPS} the order $1/\log\lambda$ would be optimal. Companion form for Schr\"odinger equations
+(the intermediate step of \cite{NPS}): let $\Delta F+qF=0$ in the unit disc $\mathbb D$, with $q$ smooth,
+$\|q\|_\infty<\varepsilon_0$ ($\varepsilon_0$ a small absolute constant), $F\not\equiv0$, $F(0)=0$; put
+\[
+\beta(D,F)=\log\frac{\max_D|F|}{\max_{\frac12D}|F|},\qquad \beta(F)=\sup_{D\subset\mathbb D}\beta(D,F),\qquad
+\beta^*=\max(\beta,3).
+\]
+Theorem~3.2 of \cite{NPS} gives $\operatorname{Area}\{F>0\}\ge c/(\log\beta^*(F)\sqrt{\log\log\beta^*(F)})$; the desired
+improvement is $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$, which is known for harmonic $F$ (Theorem~2.2 of
+\cite{NPS}).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Lower bounds} \cite{NPS}: Theorem~1.4 gives the ratio $\ge a/(\log\lambda\sqrt{\log\log\lambda})$ for
+every disc $D$ such that $S_+(\lambda)$ meets $\frac12D$; the footnote gives the optimal bound $a/\log\lambda$ for discs
+of radius $<(\lambda\log\log\lambda)^{-1/2}$.
+\item \emph{Sharpness} \cite[Thm.~1.5]{NPS}: on the round $\mathbb S^2$ there are spherical harmonics $f_i$ with
+eigenvalues $\lambda_i\to\infty$ and discs $D_i$ centred at zeros of $f_i$ with
+$\operatorname{Area}(S_+(\lambda_i)\cap D_i)/\operatorname{Area}(D_i)\le C/\log\lambda_i$. The radii of the $D_i$ decay very
+rapidly (whether this can happen at wavelength scale is problem N083).
+\item \emph{Harmonic functions} \cite[Thms.~1.8, 2.2, 6.1]{NPS}: if $u\not\equiv0$ is harmonic in $\mathbb D$ and
+$u(0)=0$, then $\operatorname{Area}(\{u>0\})\ge c_0/\log\beta^*(\mathbb D,u)$; this is sharp (harmonic polynomials
+$\operatorname{Re}P_N$ with $\deg P_N=N$, $P_N(0)=0$, $\operatorname{Area}(\{\operatorname{Re}P_N>0\}\cap\mathbb D)\le
+c/\log N$), and the Nadirashvili constant satisfies $\mathcal N_d\asymp1/\log d$.
+\item \emph{Origin of the loss}: Lemma~3.4 of \cite{NPS} factors $F=\varphi\cdot(U\circ h)$ with $U$ harmonic, $\varphi>0$
+and $h$ a $K$-quasiconformal homeomorphism of $\mathbb D$, $K\le1+c_2\|q\|$. Mori's theorem ($h$ is $1/K$-H\"older)
+and Astala's area distortion $\operatorname{Area}(h(E))\le c_3\operatorname{Area}(E)^{1/K}$ \cite{Ast} give Lemma~3.9:
+$\operatorname{Area}\{F>0\}\ge c_4(\log\beta^*(F))^{-1-c_2\|q\|}$, and rescaling gives Theorem~3.2. In the words of
+\cite[p.~5]{NPS}: ``The double logarithm term is the price we pay for the fact that the transition from the
+eigenfunction $f_\lambda$ to the approximating harmonic function $u$ is given by a quasiconformal homeomorphism, which in
+general is only H\"older.'' Logunov--Malinnikova \cite{LM19} also attribute the loss to the method. A bi-Lipschitz
+factorization (problem N082) would remove it \cite[\S7.1]{NPS}.
+\item \emph{Fixed scale}: for a fixed radius $r$ the ratio is $\ge\mathrm{const}(r)$ for real-analytic metrics
+(Donnelly--Fefferman \cite{DF88}, Nadirashvili \cite{Nad91}). For smooth metrics on closed surfaces, quasi-symmetry at a
+fixed radius is announced by Logunov--Nazarov \cite{LN} (cited as ``to appear'' in \cite{MW26}); it is a different
+statement from the scale-uniform bound above.
+\item \emph{No improvement found}: none of the 55 works citing \cite{NPS} (OpenAlex, complete list, checked Dec~6, 2026)
+removes the double logarithm; arXiv and zbMATH searches gave nothing new. Muirhead--Wigman \cite{MW26} treat random
+eigenfunctions only. In the related planar Landis problem (N097), Kukavica--Xu \cite{KX26} (unrefereed) claim that the
+analogous $\sqrt{\log}$ loss caused by quasiconformal maps is genuine; this does not decide the present question.
+\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, arXiv:2604.22567 v2 (21 May 2026) \cite{MW26}:
+``For $d=2$, Nazarov-Sodin-Polterovich posed the question at what scales the quasi-symmetry persists, and proved
+[\ldots] $\ge a/(\log\lambda_j\cdot\sqrt{\log\log\lambda_j})$ [\ldots] The lower bound [\ldots] is sharp up to the factor
+$\sqrt{\log\log\lambda_j}$''.
+\item \emph{What is open}: the bound $a/\log\lambda$ for all discs of radius $\ge(\lambda\log\log\lambda)^{-1/2}$ on a
+general smooth surface (and the corresponding Schr\"odinger form).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412.
+\bibitem{Ast} K.~Astala, \emph{Area distortion of quasiconformal mappings}, Acta Math.\ \textbf{173} (1994), 37--60.
+\bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\
+\textbf{93} (1988), 161--183.
+\bibitem{Nad91} N.~Nadirashvili, \emph{Metric properties of eigenfunctions of the Laplace operator on manifolds}, Ann.\
+Inst.\ Fourier \textbf{41} (1991), 259--265.
+\bibitem{LM19} A.~Logunov, E.~Malinnikova, \emph{Review of Yau's conjecture on zero sets of Laplace eigenfunctions},
+Current Developments in Mathematics 2018, International Press; arXiv:1908.01639.
+\bibitem{LN} A.~Logunov, F.~Nazarov, forthcoming work on quasi-symmetry of eigenfunctions on smooth closed surfaces,
+cited as ``to appear'' in \cite{MW26}.
+\bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
+equations}, arXiv:2611.33801 (2026).
+\end{thebibliography}
+\end{document}

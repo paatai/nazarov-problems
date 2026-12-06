@@ -59,5 +59,12 @@ if __name__ == "__main__":
               f"s zeros {d['s_zeros']} deg_m={d['deg_m']} M_m={d['M_m']} face={d['face_edges']}")
     print("n pairs", len(res), " linked:", sum(d["s_to_nearest_max"] for d in res),
           " deg_m distribution:", np.bincount([d["deg_m"] for d in res]).tolist())
-    with open("/tmp/young_pairs.json", "w") as fh:
-        json.dump(res, fh)
+    hist = np.bincount([d["deg_m"] for d in res], minlength=16).tolist()
+    summary = dict(seed0=seed0, nseeds=nseeds, DMAX=DMAX, window=RW, n_pairs=len(res),
+                   n_linked=int(sum(d["s_to_nearest_max"] for d in res)),
+                   n_saddle_loop=int(sum(d["s_zeros"][0] == d["s_zeros"][1] for d in res)),
+                   n_M_lt_deg=int(sum(d["M_m"] < d["deg_m"] for d in res)), deg_hist=hist,
+                   closest=[{k: d[k] for k in ("seed", "s", "D_s", "dist", "D_m", "deg_m", "M_m")} for d in res[:10]])
+    outdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    with open(os.path.join(outdir, "young_pairs.json"), "w") as fh:
+        json.dump(summary, fh, indent=1)

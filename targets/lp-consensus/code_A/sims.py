@@ -106,7 +106,7 @@ def broom_run(n, k1, L, p, eps, seed, max_steps, hub0):
     Returns (tau, hub value at tau, number of hub updates)."""
     np.random.seed(seed)
     N = n + 1 + L
-    cap = 4096
+    cap = 512
     vals = np.zeros(cap)
     cnt = np.zeros(cap, np.int64)
     vals[0] = 0.0
@@ -207,7 +207,8 @@ if __name__ == "__main__":
             mp, sp, cp = star_stats(n, 3.0, eps, runs)
             print(f"{n:7d} (ii) {m2:.3f}+-{s2:.3f}  {mp:.3f}+-{sp:.3f}  {cp:.3f}  {mp/m2:.2f}", flush=True)
     elif what == "broom":
-        n = int(sys.argv[2]); L = int(sys.argv[3]); rho = float(sys.argv[4]); runs = int(sys.argv[5])
+        n = int(sys.argv[2]); rho = float(sys.argv[4]); runs = int(sys.argv[5])
+        L = int(sys.argv[3]) if sys.argv[3] != "sqrt" else int(np.ceil(np.sqrt(n)))
         hub0 = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
         eps = float(sys.argv[7]) if len(sys.argv) > 7 else 0.25
         p2 = float(sys.argv[8]) if len(sys.argv) > 8 else 3.0

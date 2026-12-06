@@ -2436,7 +2436,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: claimed, audit pending
+  our_status: verified (passed hostile audit and blind reconstruction)
   openness_file: catalog/openness/F_operators_pde.md
   target: backward-uniqueness
 - id: N183

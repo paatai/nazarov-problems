@@ -1,0 +1,112 @@
+% Nazarov problem collection, problem N083 (catalog id P034-Q3).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N083. At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/\allowbreak ajm.2005.0030.
+Section~7.2 ``At which scale does quasisymmetry break?'' (p.~31 of the arXiv v2 PDF). Theorem numbers follow arXiv v2.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Recall that Theorem~1.5 establishes the existence of a sequence of spherical harmonics $\{f_i\}$ on the 2-sphere
+corresponding to eigenvalues $\lambda_i \to \infty$ and a sequence of discs $D_i \subset \mathbb{S}^2$ such that each $f_i$
+vanishes at the center of $D_i$ and
+\[
+\frac{\operatorname{Area}(S_+(\lambda_i) \cap D_i)}{\operatorname{Area}(D_i)} \leq \frac{C}{\log \lambda_i}\,.
+\]
+In our proof, the radii $r_i$ of the discs $D_i$ decay very rapidly as the eigenvalues $\lambda_i$ tend to infinity. It
+would be interesting to explore what is the optimal (that is, the slowest) possible rate of decay of the $r_i$'s for
+which the inequality above is still valid. For instance, can this happen on the wave-length scale
+$r_i \sim 1/\sqrt{\lambda_i}\;$? Let us emphasize that the sequence $r_i$ must converge to zero in view of the fact that
+spherical harmonics enjoy quasisymmetry
+\[
+\frac{\operatorname{Area}(S_+(\lambda_i) \cap D)}{\operatorname{Area}(D)} \geq \operatorname{const}(r)\,
+\]
+for any disc $D$ of radius $\geq r$ (this follows from \cite{DF88} and \cite{Nad91} since the spherical metric is real
+analytic).
+\end{quote}
+\hfill --- \cite[\S7.2, p.~31]{NPS}
+
+\noindent Here $S_+(\lambda)=\{f_\lambda>0\}$ for an eigenfunction $f_\lambda$ with eigenvalue $\lambda$.
+
+\subsection*{Precise restatement}
+Work on $\mathbb S^2$ with the round metric; the eigenvalues are $\lambda=n(n+1)$ and the eigenfunctions are the
+spherical harmonics of degree $n$.
+\begin{question*}
+(a) Determine the slowest rate of decay of radii $r_i\to0$ for which there exist spherical harmonics $f_i$ with
+eigenvalues $\lambda_i\to\infty$ and discs $D_i$ of radius $r_i$ centred at zeros of $f_i$ such that
+$\operatorname{Area}(\{f_i>0\}\cap D_i)\le C\operatorname{Area}(D_i)/\log\lambda_i$ for a constant $C$.
+
+\noindent(b) In particular: is this possible at wavelength scale, i.e.\ with $K^{-1}\lambda_i^{-1/2}\le r_i\le
+K\lambda_i^{-1/2}$ for some fixed $K\ge1$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The known examples} \cite[Thms.~1.5, 6.1]{NPS}: harmonic polynomials $P_N$ of degree $N$, $P_N(0)=0$, with
+$\operatorname{Area}(\{\operatorname{Re}P_N>0\}\cap\mathbb D)\le c/\log N$, are built from the double exponential $\exp\exp
+z$ and then ``transplanted'' to a small chart at the north pole of $\mathbb S^2$ and turned into spherical harmonics. The
+radii $r_i$ obtained this way decay very rapidly.
+\item \emph{Lower bounds at every scale} \cite[Thm.~1.4]{NPS}: the ratio is $\ge a/(\log\lambda\sqrt{\log\log\lambda})$
+for every disc $D$ such that $\{f_\lambda>0\}$ meets $\frac12D$, and $\ge a/\log\lambda$ for radii
+$<(\lambda\log\log\lambda)^{-1/2}$ (footnote on p.~3). Hence $1/\log\lambda$ is the smallest possible order of the
+ratio, up to the factor $\sqrt{\log\log\lambda}$ (problem N081).
+\item \emph{Fixed radius}: for discs of radius $\ge r$ the ratio is $\ge\mathrm{const}(r)>0$ (Donnelly--Fefferman
+\cite{DF88} with Nadirashvili \cite{Nad91}; real-analytic metrics), so necessarily $r_i\to0$.
+\item \emph{Constraint at wavelength scale} (recorded in the catalog as a consequence of \cite[Thm.~3.2]{NPS}): a ratio
+$\le C/\log\lambda$ on a disc of radius $\asymp\lambda^{-1/2}$ forces the doubling exponent of the rescaled eigenfunction
+to be $\ge\lambda^{c/\sqrt{\log\log\lambda}}$. This is compatible with the Donnelly--Fefferman bound
+$\beta(D,f_\lambda)\le a\sqrt\lambda$ \cite{DF88}, so no obstruction to (b) is known.
+\item \emph{Random eigenfunctions}: Muirhead--Wigman \cite{MW26} prove that random spherical harmonics are sign-balanced
+at small scales; this is typical, not extremal, behaviour and does not address (a) or (b).
+\item \emph{No construction or obstruction found}: none of the 55 works citing \cite{NPS} (OpenAlex, complete list) and
+no arXiv, zbMATH or web search (Dec~6, 2026) gives a construction at slower scales or an obstruction.
+\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, arXiv:2604.22567 v2 (May 2026) \cite{MW26}:
+``Nazarov-Sodin-Polterovich posed the question at what scales the quasi-symmetry persists''.
+\item \emph{Difficulty} (catalog assessment, not a result): at $r\asymp\lambda^{-1/2}$ the Bessel modes
+$J_m(\sqrt\lambda\,r)e^{im\theta}$ differ from $r^me^{im\theta}$ by $O(1)$ for small $m$, so the $\exp\exp$ sign pattern
+of the examples would have to survive this distortion.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412.
+\bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\
+\textbf{93} (1988), 161--183.
+\bibitem{Nad91} N.~Nadirashvili, \emph{Metric properties of eigenfunctions of the Laplace operator on manifolds}, Ann.\
+Inst.\ Fourier \textbf{41} (1991), 259--265.
+\bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\end{thebibliography}
+\end{document}

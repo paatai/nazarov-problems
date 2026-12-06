@@ -212,6 +212,23 @@ def trace_all2(F, z0, sign, zeros, crit, ds=0.01, dtmax=0.25, nmax=20000, rz=0.0
     return end, z
 
 
+def morse_smale2(F, B, Bt, delta=1e-6, zeros=None, h=0.1, **kw):
+    """morse_smale with the natural-time tracer trace_all2."""
+    crit, Lp = crit_points(F, B, h=h)
+    zer = zeros_of(F, B + 1.0) if zeros is None else np.asarray(zeros, dtype=complex)
+    sad = np.abs(Lp) > 1
+    S = crit[sad]
+    al = np.angle(Lp[sad])
+    asc = np.exp(-0.5j * al)
+    desc = 1j * asc
+    endd, _ = trace_all2(F, np.concatenate([S + delta * desc, S - delta * desc]), -1, zer, crit, box=Bt, **kw)
+    enda, _ = trace_all2(F, np.concatenate([S + delta * asc, S - delta * asc]), +1, zer, crit, box=Bt, **kw)
+    ns = len(S)
+    return dict(crit=crit, Lp=Lp, sad=sad, zeros=zer, S=S,
+                desc=[(endd[i], endd[i + ns]) for i in range(ns)],
+                asc=[(enda[i], enda[i + ns]) for i in range(ns)])
+
+
 def morse_smale(F, B, Bt, delta=1e-5, zeros=None, h=0.1, **kw):
     crit, Lp = crit_points(F, B, h=h)
     zer = zeros_of(F, B + 1.0) if zeros is None else np.asarray(zeros, dtype=complex)

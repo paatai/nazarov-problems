@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N187. Uniformly bounded orthonormal basis of $\operatorname{span}\{e^{i\xi_j x}\}$ after a bounded change of density}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: exponential sums, Nikolskii-type inequalities, time--frequency analysis).\\
+\textbf{Source:} F.~Nazarov, R.~Oberlin, C.~Thiele, \emph{A Calder\'on--Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~3, 529--545; arXiv:0912.3010, DOI 10.4310/MRL.2010.v17.n3.a11 \cite{NOT}. Section~1 (Introduction), paragraph after Theorem~1.1 (p.~2 of arXiv v1).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The exponents of $N$ in this theorem are optimal. The condition (5) means that the functions $f_I$ and $f_I-b_I$ induce the same linear functional on the subspace $H$ of $L^2(I)$ spanned by the functions $e^{i\xi_jx}$. The Riesz representation theorem then provides the optimal choice of $f_I-b_I$ as an element in $H$. The desired bounds for $f_I-b_I$ follow from an elegant estimate by Borwein and Erdelyi [BE]. A different approach to proving these bounds is to find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$. We are able to construct such a basis in the well separated case that is thoroughly discussed in [D], namely $\xi_j-\xi_{j-1}>|I|^{-1}$ for all $j$, and in the well localized case when $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}|I|^{-1}$. However, we do not know a construction for such a basis in general, and the strength of the argument by Borwein and Erdelyi is to circumvent the need for it.
+\end{quote}
+\noindent --- \cite[Section~1, p.~2]{NOT}; [BE] $=$ \cite{BE}, [D] $=$ \cite{Dem}.
+
+\noindent\emph{Context (Theorem~1.1 of \cite{NOT}).} There is a universal $C$ such that for all real $\xi_1<\dots<\xi_N$, $f\in L^1(\R)$ and $\lambda>0$ one can write $f=g+\sum_{I\in\mathcal I}b_I$ with disjoint intervals $I$, $\sum_I|I|\le CN^{1/2}\|f\|_1\lambda^{-1}$, $\|g\|_2^2\le C\|f\|_1N^{1/2}\lambda$, $\|f_I\|_1\le C|I|\lambda$, $\|f_I-b_I\|_2\le C|I|^{1/2}\lambda N^{1/2}$, $\operatorname{supp}b_I\subset 3I$ (the concentric interval of triple length), and the cancellation conditions
+\[
+\int b_I(x)e^{i\xi_jx}\,dx=0,\qquad 1\le j\le N. \tag{5}
+\]
+
+\subsection*{Precise restatement}
+Let $H=H(\xi_1,\dots,\xi_N)=\operatorname{span}\{e^{i\xi_jx}:1\le j\le N\}$ with real $\xi_1<\dots<\xi_N$. By scaling we may take $I=[0,1]$, so $3I=[-1,2]$. The paper does not fix the class of admissible ``perturbations of the inner product''; the natural reading is a bounded change of density.
+
+\begin{question*}
+Is there an absolute constant $C$ such that for every $N$ and every choice of real $\xi_1<\dots<\xi_N$ there exist a weight $w$ on $\R$ with
+\[
+C^{-1}\mathbf 1_{I}\le w\le C\,\mathbf 1_{3I}
+\]
+and a basis $u_1,\dots,u_N$ of $H$ that is orthonormal in $L^2(w)$ and satisfies $\|u_j\|_{L^\infty(I)}\le C$ for all $j$? (More generally one may allow any inner product $\langle\cdot,\cdot\rangle_*$ on $H$ with $C^{-1}\|v\|^2_{L^2(I)}\le\langle v,v\rangle_*\le C\|v\|^2_{L^2(3I)}$.)
+\end{question*}
+
+\noindent\emph{Why such a basis suffices.} If $v=\sum_j\langle v,u_j\rangle_*u_j\in H$, then by Cauchy--Schwarz, for $x\in I$,
+$|v(x)|\le(\sum_j|u_j(x)|^2)^{1/2}\langle v,v\rangle_*^{1/2}\le C^{3/2}N^{1/2}\|v\|_{L^2(3I)}$; after rescaling this is the Nikolskii-type bound $\|v\|_{L^\infty(I)}\le C'N^{1/2}|I|^{-1/2}\|v\|_{L^2(3I)}$, which is what the proof of Theorem~1.1 needs.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Special cases (in the source; proofs not included).} The authors state that they can construct such a basis (i) in the well separated case $\xi_j-\xi_{j-1}>|I|^{-1}$ for all $j$ (the case treated by Demeter \cite{Dem}), and (ii) in the well localized case $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}|I|^{-1}$.
+\item \textbf{General frequencies: only the Nikolskii-type bound.} Borwein and Erd\'elyi \cite{BE} prove, for every $v\in H$,
+\[
+\|v\|_{L^\infty(I)}\le N^{1/2}|I|^{-1/2}\|v\|_{L^2(3I)},
+\]
+which is inequality (9) of \cite{NOT} (arXiv v1), with constant $1$; its short proof is sketched in Section~2 of \cite{NOT}. It gives exactly the estimate that a uniformly bounded basis would give and suffices for Theorem~1.1, which is why the basis question is not needed in \cite{NOT}.
+\item \textbf{Searches for later work.} None of the 34 works citing \cite{NOT} listed by OpenAlex constructs such a basis or mentions the question; the arXiv texts of the closest ones (Bernicot, arXiv:1211.5218; Guo--Zorin-Kranich, arXiv:2010.00812; Zorin-Kranich, arXiv:1902.10577; Di Plinio--Ou, arXiv:1510.06433; Di Plinio, arXiv:2611.02768) were searched for ``orthonormal basis'', ``uniformly bounded'' and ``Borwein'' without result. The October 2026 solutions of a problem of Rudin on uniformly bounded orthonormal bases (Gon\c{c}alves--Ferreira--Radziwi\l\l{} \cite{GFR}; Wang--Zhang--Zhu \cite{WZZ}) concern homogeneous polynomials on complex spheres, a different setting.
+\item \textbf{Most recent confirmation of openness.} No later paper restates the question. The published version of \cite{NOT} says that the needed estimate would follow from an ``(almost) orthonormal basis \ldots{} or an appropriate perturbation of the Hilbert space'', proves only the special cases above, and uses the Borwein--Erd\'elyi inequality instead (openness check of December 2026).
+\item \textbf{What is open.} An absolute constant for \emph{arbitrary} frequency configurations, where clusters of close frequencies behave like polynomials and large gaps like separated exponentials. The question is ``semi-precise'': the admissible class of inner products must be fixed (the weighted reading above is the natural one).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NOT} F.~Nazarov, R.~Oberlin, C.~Thiele, \emph{A Calder\'on--Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~3, 529--545; arXiv:0912.3010.
+\bibitem{BE} P.~Borwein, T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invariant function spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{134} (2006), no.~11, 3243--3246.
+\bibitem{Dem} C.~Demeter, \emph{On some maximal multipliers in $L^p$}, Rev.\ Mat.\ Iberoam.\ \textbf{26} (2010), no.~3, 947--964.
+\bibitem{GFR} F.~Gon\c{c}alves, J.~P.~Ferreira, M.~Radziwi\l\l, preprint, arXiv:2610.14160 (Oct 2026).
+\bibitem{WZZ} P.~Wang, F.~Zhang, Z.~Zhu, preprint, arXiv:2610.29946 (Oct 2026).
+\end{thebibliography}
+\end{document}

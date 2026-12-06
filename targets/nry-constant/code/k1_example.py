@@ -104,12 +104,52 @@ def verify(name, Q, apex, slope, ell, y0):
     return d
 
 
+def hand_check_example1():
+    """Exact rational comparison for Example 1 without ball arithmetic: rational bounds for the three square
+    roots (checked by squaring), then a rational lower bound for c_p - c_a - 1/12."""
+    r10001 = (Fr(100004999, 10 ** 6), Fr(100005, 10 ** 3))        # sqrt(10001)
+    r1000001 = (Fr(10000004999, 10 ** 7), Fr(10000005, 10 ** 4))  # sqrt(1000001)
+    r1210001 = (Fr(1100000454, 10 ** 6), Fr(1100000455, 10 ** 6))  # sqrt(1210001)
+    for (lo, hi), N in ((r10001, 10001), (r1000001, 1000001), (r1210001, 1210001)):
+        assert lo > 0 and lo * lo < N < hi * hi
+    # edges: (length coefficient on each root or constant, midpoint x)
+    # L1 = sqrt(1000001)/100, x=-199/200; L2 = 79/100, x=-119/200; L3 = sqrt(10001)/5, x=-1/10; L4 = 100, x=0;
+    # L5 = (99/100) sqrt(10001), x=-99/200; L6 = sqrt(1210001)/100, x=-199/200
+    def bounds(which):
+        i = 0 if which == 'lo' else 1
+        L = [r1000001[i] / 100, Fr(79, 100), r10001[i] / 5, Fr(100), Fr(99, 100) * r10001[i], r1210001[i] / 100]
+        return L
+    X = [Fr(-199, 200), Fr(-119, 200), Fr(-1, 10), Fr(0), Fr(-99, 200), Fr(-199, 200)]
+    Llo, Lhi = bounds('lo'), bounds('hi')
+    # c_p = sum L_i X_i / sum L_i with X_i <= 0: c_p >= (sum Lhi_i X_i) / (sum Llo_i)
+    cp_lower = sum(l * x for l, x in zip(Lhi, X)) / sum(Llo)
+    A, ca = area_centroid_x([(Fr(-1), Fr(10)), (Fr(-99, 100), Fr(0)), (Fr(-1, 5), Fr(0)), (Fr(0), Fr(20)),
+                             (Fr(0), Fr(120)), (Fr(-99, 100), Fr(21))])
+    gap = cp_lower - ca - Fr(1, 12)
+    print("hand check of Example 1: c_p >= %s (= %.12f); c_a = %s; c_p - c_a - 1/12 >= %.10f > 0: %s" % (
+        cp_lower, float(cp_lower), ca, float(gap), gap > 0))
+    assert gap > 0
+
+
 if __name__ == "__main__":
     # Example 1 (s=1, t=1/5, ell=100, left side replaced by a vertex): integers up to /100
     Q1 = [(Fr(-1), Fr(10)), (Fr(-99, 100), Fr(0)), (Fr(-1, 5), Fr(0)), (Fr(0), Fr(20)), (Fr(0), Fr(120)),
           (Fr(-99, 100), Fr(21))]
     d1 = verify("Example 1 (hexagon, ell = 100)", Q1, apex=(Fr(1), Fr(170)), slope=Fr(100), ell=Fr(100), y0=Fr(20))
     assert d1 > arb(1) / 12
+    hand_check_example1()
+    # Example 1' : as Example 1 but the vertex (-1/5,0) moved to (-1/5,1/10); then L'(0-) = 99.5 < 100 = U'(0-),
+    # so E_0 is the unique longest vertical chord of Omega
+    Q1b = [(Fr(-1), Fr(10)), (Fr(-99, 100), Fr(0)), (Fr(-1, 5), Fr(1, 10)), (Fr(0), Fr(20)), (Fr(0), Fr(120)),
+           (Fr(-99, 100), Fr(21))]
+    d1b = verify("Example 1' (hexagon, ell = 100, unique longest chord)", Q1b, apex=(Fr(1), Fr(170)), slope=Fr(100),
+                 ell=Fr(100), y0=Fr(20))
+    assert d1b > arb(1) / 12
+    # uniqueness of the longest chord: chord length 100 + (1/2) x < 100 on [-1/5, 0), and smaller elsewhere
+    Om = Q1b[:4] + [(Fr(1), Fr(170))] + Q1b[4:]
+    xs = sorted(set(v[0] for v in Om))
+    assert all(chord_at(Om, x)[1] - chord_at(Om, x)[0] < 100 for x in xs if x != 0)
+    print("  Example 1': chord lengths at all vertex abscissae x != 0 are < 100 (chord length is concave, so E_0 is the unique maximum)")
     # Example 2 (s=21/20, t=11/50, ell=1000): beats the unsheared wide-limit value (2-sqrt3)/3
     s, t, ell, dl = Fr(21, 20), Fr(11, 50), Fr(1000), Fr(1, 1000)
     a = 1 - s * (1 - t)
