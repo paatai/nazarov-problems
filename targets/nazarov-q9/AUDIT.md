@@ -53,3 +53,15 @@ blind reconstruction.
 F1 and F1′: hostile VALID WITH FIXES + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**:
 **C(K) ≍ log K** (c ln K − C′ ≤ C(K) ≤ C_HL(1 + (4/3) ln 4K)), and for λ_max/λ_min ≤ Λ the best constant is ≍ log log Λ. This settles the order
 of growth (constructor A's open item C9 and its log log K heuristic are superseded).
+
+# Paper additions (Theorem D(ii), Remark 5.2, Section 6, Proposition 7.1, Corollary 5.1)
+## Blind reconstruction (level 1)
+- Agent: fresh subagent, launched 2026-12-06 06:21 PT; file `blind_reconstruction_additions.md`.
+- (D2) **VALID** (own proof: base-2^q copy of the construction plus a ratio-window transfer M ≥ 𝒮′/(2θ); the paper's argument differs and is
+  correct; the ϑ^{±k} cases check). (Rd) **VALID** for balls and cubes (Remark 5.2's simpler argument also correct). (S34) **VALID** (follows from
+  constructor A's runs lemma for any proportion below 1; the paper's §6 construction checked line by line). (SM) **VALID exactly as stated**
+  (no +1 shift needed). (C51) **VALID** (at depth m exactly T_m + 1 labels, between 2^{6m+28} and 2^{6m+29}).
+- Paper discrepancies cosmetic. (The flag about the acknowledgment line is not an issue: that line is the one required by the brief.)
+
+## Hostile audit
+- Pending (`audit_hostile_additions.md`).

@@ -321,5 +321,5 @@ neighbouring basins are "petals" of a flower of radius $\approx\frac12$. The cos
 of radius $\frac12$; the choice of $\varepsilon_N$ (polynomially small relative to $r^{N+1}$) only affects the $O(N^2)$ term.
 (ii) The proof gives more: on the same event, $S(o)\ge N$ and $o$ is joined to $N$ distinct zeros by saddle connections through $N$ distinct
 saddles, all within $\bar D(0,\frac12)$.
-(iii) The radius $r=\frac12$ was fixed for convenience. Any fixed $r\in(0,1)$ works with the same proof and constants depending on $r$; the
-leading term $\frac12N^2\log N$ does not depend on $r$.
+(iii) The radius $r=\frac12$ was fixed for convenience. [heuristic, not checked] Other fixed $r\in(0,1)$ should work with the same proof
+and $r$-dependent margins; the leading term $\frac12N^2\log N$ would not change.

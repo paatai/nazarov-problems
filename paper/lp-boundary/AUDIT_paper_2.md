@@ -8,23 +8,23 @@ I found no mathematical error. I checked every proof line by line against outlin
 
 The required revisions concern the precision of three statements and one credit attribution. A fourth item is housekeeping in the source.
 
-**R1. "Fixed threshold" statements (lines 103 and 137).**
-- Line 103, last sentence: "All lower bounds of~\cite{GPZ,ANP} for $p\ge2$ are at a fixed error threshold." This is imprecise. The converse in [GPZ, Proposition 1.6], quoted at lines 100–101, $\E\tau_2(\epsilon)\ge\max\{\frac12(1-\epsilon)t_B|I|,|I|H_{|I|}\}$, holds for *every* $\epsilon\in(0,1)$; what is true is that it does not grow as $\epsilon\to0$. Suggested replacement: "For $p\ge2$, none of the lower bounds in~\cite{GPZ,ANP} grows as $\epsilon\to0$: they are stated at a fixed threshold or, like the converse in~\cite[Proposition~1.6]{GPZ}, are bounded in $\epsilon$."
-- Line 137, last sentence: "The previously known lower bounds for $p\ge2$ hold at a fixed threshold." This is too broad. For example, Elboim–Peres–Peretz (the claim in their subsection "A lower bound for the consensus time with i.i.d. initial opinions") prove $\E\tau_\epsilon\ge c\,\epsilon^{-4}\log^2n$ for $n^{-1/9}\le\epsilon<\frac12$ for $p=2$ consensus on the cycle with i.i.d. Gaussian initial opinions. That is an $\epsilon$-dependent lower bound with $p=2$, although for random, unbounded data and without boundary. Suggested replacement: "For worst-case data, the previously known lower bounds for $p\ge2$~\cite{ANP,GPZ} do not grow as $\epsilon\to0$."
+**R1. "Fixed threshold" statements (lines 104 and 138).**
+- Line 104, last sentence: "All lower bounds of~\cite{GPZ,ANP} for $p\ge2$ are at a fixed error threshold." This is imprecise. The converse in [GPZ, Proposition 1.6], quoted earlier on the same line, $\E\tau_2(\epsilon)\ge\max\{\frac12(1-\epsilon)t_B|I|,|I|H_{|I|}\}$, holds for *every* $\epsilon\in(0,1)$; what is true is that it does not grow as $\epsilon\to0$. Suggested replacement: "For $p\ge2$, none of the lower bounds in~\cite{GPZ,ANP} grows as $\epsilon\to0$: they are stated at a fixed threshold or, like the converse in~\cite[Proposition~1.6]{GPZ}, are bounded in $\epsilon$."
+- Line 138, last sentence: "The previously known lower bounds for $p\ge2$ hold at a fixed threshold." This is too broad. For example, Elboim–Peres–Peretz (the claim in their subsection "A lower bound for the consensus time with i.i.d. initial opinions") prove $\E\tau_\epsilon\ge c\,\epsilon^{-4}\log^2n$ for $n^{-1/9}\le\epsilon<\frac12$ for $p=2$ consensus on the cycle with i.i.d. Gaussian initial opinions. That is an $\epsilon$-dependent lower bound with $p=2$, although for random, unbounded data and without boundary. Suggested replacement: "For worst-case data, the previously known lower bounds for $p\ge2$~\cite{ANP,GPZ} do not grow as $\epsilon\to0$."
 
-**R2. Credit for the $p=2$ consequences of Section 7 (lines 105 and 436).** [GPZ, Section 1.4] converts [EPP, Theorem 2.1(b)] into the display
-$\E[\tau_2^{\rm cons}(\epsilon)]\le8N|E|\Diam(G)\lceil\log_2(1/\epsilon)\rceil\le4N^3D\lceil\log_2(1/\epsilon)\rceil$ (consensus without boundary, $N=|V|$, $D$ the average degree). Line 105 quotes only the first inequality. Corollary 7.13 (lines 681–689), announced at line 436, gives exactly the boundary-value analogues: $4|V|^3D_G\LK$, $4n^3D\LK$ and $4n|E|\Diam(G)\LK$. Please (a) complete the quotation at line 105 with "$\le4N^3D_G\LK$", and (b) add after the sentence at line 436, or after Corollary 7.13: "For consensus without boundary, the corresponding bounds $8N|E|\Diam(G)\LK\le4N^3D_G\LK$ are displayed in~\cite[Section~1.4]{GPZ}, as a consequence of~\cite[Theorem~2.1(b)]{EPP}." The novelty claim at line 436 (removing the logarithm in [GPZ, Theorem 1.3(b)] and in the bound of [GPZ, Question 6.2] *with* boundary) stays correct.
+**R2. Credit for the $p=2$ consequences of Section 7 (lines 106 and 437).** [GPZ, Section 1.4] converts [EPP, Theorem 2.1(b)] into the display
+$\E[\tau_2^{\rm cons}(\epsilon)]\le8N|E|\Diam(G)\lceil\log_2(1/\epsilon)\rceil\le4N^3D\lceil\log_2(1/\epsilon)\rceil$ (consensus without boundary, $N=|V|$, $D$ the average degree). Line 106 quotes only the first inequality. Corollary 7.13 (lines 681–689), announced at line 437, gives exactly the boundary-value analogues: $4|V|^3D_G\LK$, $4n^3D\LK$ and $4n|E|\Diam(G)\LK$. Please (a) complete the quotation at line 106 with "$\le4N^3D_G\LK$", and (b) add after the sentence at line 437, or after Corollary 7.13: "For consensus without boundary, the corresponding bounds $8N|E|\Diam(G)\LK\le4N^3D_G\LK$ are displayed in~\cite[Section~1.4]{GPZ}, as a consequence of~\cite[Theorem~2.1(b)]{EPP}." The novelty claim at line 437 (removing the logarithm in [GPZ, Theorem 1.3(b)] and in the bound of [GPZ, Question 6.2] *with* boundary) stays correct.
 
-**R3. Abstract, line 48.** "In a separate section we use the energy method … to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ … and that $\E\tau_2(\epsilon)\le4n^3D\LK$". The second bound is not proved by the energy method. It is Theorem A combined with the Green-function estimate of Lemma 3.1(c), as in the proof of Corollary 7.13 (line 691). Suggested: "… to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ for $p\ge2$, uniformly in the boundary; from the $p=2$ bound we also deduce $\E\tau_2(\epsilon)\le4n^3D\LK$, where …".
+**R3. Abstract, line 48.** "In a separate section we use the energy method … to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ … and that $\E\tau_2(\epsilon)\le4n^3D\LK$". The second bound is not proved by the energy method. It is Theorem A combined with the Green-function estimate of Lemma 3.1(c), as in the proof of Corollary 7.13 (line 692). Suggested: "… to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ for $p\ge2$, uniformly in the boundary; from the $p=2$ bound we also deduce $\E\tau_2(\epsilon)\le4n^3D\LK$, where …".
 
 **R4. Housekeeping before posting (lines 47, 49, 165, 167, 420, 700).** Delete the six scaffolding comment lines `% --- begin/end of … Section 7 … ---` and keep the text between them. They do not affect the PDF, but the source is distributed together with the code (line 704).
 
 **Optional suggestions.**
 - O1 (line 160). "(as noted in~\cite[p.~1]{GPZ})": GPZ, p. 1, say the dynamics "are linear whenever every interior vertex has degree at most 2". The statement that they "coincide for all $p$" is the paper's own (correct) consequence, via Lemma 2.1(d). Possible wording: "because at a vertex of degree at most $2$ the update is the average for every $p$ (Lemma~\ref{lem:pmean}(d); cf.~\cite[p.~1]{GPZ})".
-- O2 (lines 160 and 280). "which we reprove" / "we reprove the converse": consider "whose short proof we include for completeness". The proof of Proposition 3.3 follows the GPZ argument.
-- O3 (lines 508–514; used at line 576). The hypotheses of Lemma 7.6 are labelled (c) and (d), with no (a) or (b), via `\setcounter{enumi}{2}`. Either say "(labelled as in~\cite[Lemma~3.8]{GPZ})" or relabel them (i), (ii) and update line 576.
+- O2 (lines 160 and 281). "which we reprove" / "we reprove the converse": consider "whose short proof we include for completeness". The proof of Proposition 3.3 follows the GPZ argument.
+- O3 (lines 508–514, with the counter set at line 511; used at line 578). The hypotheses of Lemma 7.6 are labelled (c) and (d), with no (a) or (b), via `\setcounter{enumi}{2}`. Either say "(labelled as in~\cite[Lemma~3.8]{GPZ})" or relabel them (i), (ii) and update line 578.
 - O4 (line 826). [Iva] is listed as "preprint in preparation (2026)". The companion paper exists in this project with final status; update the entry when it is posted.
-- O5 (line 768, caption of Table 3). "For the trees the maximum is attained at $k=0$" holds for the instances simulated, but not for every random leaf assignment. In my runs (§4.4), 5 of 6 random depth-3 instances, and every depth-4 and depth-5 instance tested, had the maximum at $k=0$. One depth-3 instance had $\max_kS^+(2^{-k})/S^+(1)=1.032\pm0.006$ at $k=2$ for $p=4$. Suggest "For the tree instances simulated, …". The headline bound of 1.108 (line 755) and the 11% statement at line 418 are unaffected.
+- O5 (line 769, caption of Table 3). "For the trees the maximum is attained at $k=0$" holds for the instances simulated, but not for every random leaf assignment. In my runs (§4.4), 5 of 6 random depth-3 instances, and every depth-4 and depth-5 instance tested, had the maximum at $k=0$. One depth-3 instance had $\max_kS^+(2^{-k})/S^+(1)=1.032\pm0.006$ at $k=2$ for $p=4$. Suggest "For the tree instances simulated, …". The headline bound of 1.108 (line 755) and the 11% statement at line 418 are unaffected.
 - O6 (outside the paper). `paper/lp-boundary/STATUS.md` still lists Section 7 as pending.
 
 ---
@@ -73,26 +73,26 @@ For the lower bound I would use Wilson's method on $Y_t=\langle\psi,G_t\rangle$,
 
 ## 3. Line-by-line check against the outlines
 
-**Preliminaries (lines 170–216).** Lemma 2.1(a)–(d), Lemma 2.2 (the variational existence argument; truncation gives $\min\phi\le h\le\max\phi$), and Lemma 2.3(a)–(f) are correct. Part (c) uses that $m_v$ does not depend on $f(v)$, plus monotonicity. Part (d)'s identity $\tau^-(\epsilon;\phi)=\tau^+(\epsilon;1-\phi)$ follows from Lemma 2.1(c) with $a=-1$, $b=1$.
+**Preliminaries (lines 170–215).** Lemma 2.1(a)–(d), Lemma 2.2 (the variational existence argument; truncation gives $\min\phi\le h\le\max\phi$), and Lemma 2.3(a)–(f) are correct. Part (c) uses that $m_v$ does not depend on $f(v)$, plus monotonicity. Part (d)'s identity $\tau^-(\epsilon;\phi)=\tau^+(\epsilon;1-\phi)$ follows from Lemma 2.1(c) with $a=-1$, $b=1$.
 
-**Theorem A, upper bound (lines 218–279).** This matches my outline step by step.
+**Theorem A, upper bound (lines 216–279).** This matches my outline step by step.
 - Lemma 3.1(b) proves $\cG(v,v)=\deg(v)(L_I^{-1})_{vv}=\deg(v)\rho(v)$ by Cauchy–Schwarz in the $L_I$ inner product. This avoids network language and is equivalent to the effective-resistance formula.
 - Lemma 3.1(c): $\cG(v,v)\le1+d_I(v)$ if $k_v\ge1$, and $\cG(v,v)\le d_I(v)\dist(v,B)$ otherwise; correct. (d) $\Tr\cG\le n^3$ and $t_B\le\Tr\cG\le nt_B$; correct.
 - Lemma 3.2 is correct.
 - Step 2: $N_t=M_{t\wedge T}+\frac{t\wedge T}{2n}$ is a nonnegative supermartingale; monotone convergence gives $\E T\le2n\Tr\cG$.
 - Step 3: the restart uses linearity, the coupling, and Lemma 2.3(e).
 
-**Theorem A, lower bound (lines 280–317).** This is identical to my outline.
+**Theorem A, lower bound, and Remarks 3.6–3.7 (lines 281–324).** This is identical to my outline.
 - Proposition 3.3: $T=\E[\sigma\wedge t]+\E[\1_{\sigma>t}a(Y_t)]\le t+T\Prob(\sigma>t)$; then $\Prob(\tau>t)\ge1-t/((1-\epsilon)T)$, and the sum is at least the integral because the summand is nonincreasing.
 - Lemma 3.4 (counting $\sum_K\deg(z)u(z)$) is correct.
 - Lemma 3.5's formula $t_B=(m-1)+(L+1)(m(m-1)+L+1)$ agrees with my linear-algebra values for all lollipops in §4.2 (9, 16, 29, 88, 592, 4384, 4929, 33856).
-- With $m=\lceil n/2\rceil$ and $L=\lfloor n/2\rfloor$, $t_B\ge n^3/8$. "Factor 64" (line 317) is correct: $2n^4$ versus $n^4/32$.
+- With $m=\lceil n/2\rceil$ and $L=\lfloor n/2\rfloor$, $t_B\ge n^3/8$. "Factor 64" (line 316) is correct: $2n^4$ versus $n^4/32$.
 - Remark 3.6: the spider has $\cG(u_i,u_i)=2i$ ($i<k$) and $\cG(u_k,u_k)=k$, so $\Tr\cG=jk^2$, $t_B=k^2$, and the ratio is $j/2$; correct, and confirmed numerically (§4.2).
 - Remark 3.7 is correct: the degree-weighted potential gives $2n^2(2|E_I|+|\partial E|)\LK$.
 
-**Theorem B and Remark 4.2 (lines 326–346).** Lemma 4.1's block traces are $m^2$ (one end) and $\frac{m(m+2)}2$ or $\frac{(m+1)^2}2$ (both ends), all at most $m^2$; correct. The coincidence of the dynamics for every $p$, including $p=\infty$, and the uniqueness of the infinity-harmonic extension [ANP, Fact 1.6] are correct. In Remark 4.2, $K_4$ with $n=2$ gives $2n^3\LK=16\LK$; correct. The segment remark at line 344 matches [ANP, Theorem 1.7]: the segment with interior $\{1,\dots,n-1\}$ there has length $n+1$ in their notation for our $n$.
+**Theorem B and Remark 4.2 (lines 326–344).** Lemma 4.1's block traces are $m^2$ (one end) and $\frac{m(m+2)}2$ or $\frac{(m+1)^2}2$ (both ends), all at most $m^2$; correct. The coincidence of the dynamics for every $p$, including $p=\infty$, and the uniqueness of the infinity-harmonic extension [ANP, Fact 1.6] are correct. In Remark 4.2, $K_4$ with $n=2$ gives $2n^3\LK=16\LK$; correct. The segment remark at line 344 matches [ANP, Theorem 1.7]: the segment with interior $\{1,\dots,n-1\}$ there has length $n+1$ in their notation for our $n$.
 
-**Theorem C and Corollary 5.2 (lines 347–400).** This is identical to my outline. Lemma 5.1 (concavity; $Lg(v)\le g(v)/m_v$) is correct. Every constant was recomputed:
+**Theorem C and Corollary 5.2 (lines 346–400).** This is identical to my outline. Lemma 5.1 (concavity; $Lg(v)\le g(v)/m_v$) is correct. Every constant was recomputed:
 
 | step | claim | check |
 |---|---|---|
@@ -149,7 +149,7 @@ Exact $\E\tau_2(2^{-k})$ from rational law propagation, against Monte Carlo (400
 
 A coupon-collector check (star, $n=64$, 20 seeds × $10^5$ runs) gave mean z-score $-0.15\pm0.22$. A 40-seed overdispersion test gave z-score variance 0.88. The generator shows no bias.
 
-### 4.2 Theorem A ($p=2$, $\phi=0$, $f_0=\1_I$; 2000–20000 runs)
+### 4.2 Theorem A ($p=2$, $\phi=0$, $f_0=\1_I$; lollipops with 20000 runs for $n\le5$, then 4000, 1000, 400, 400 and 100 runs for $n=8,16,32,33,64$)
 
 The lollipops are exactly the graphs of the lower-bound proof ($m=\lceil n/2\rceil$, $L=\lfloor n/2\rfloor$). "Upper ratio" is $\max_{k\in\{1,2,4,8\}}\E\tau(2^{-k})/(2n\Tr\cG\,k)$, which must be ≤ 1. "Lower ratio" is $\min_k\E\tau/((1-\epsilon)n^4/16)$, which must be ≥ 1:
 
@@ -167,10 +167,10 @@ The lollipops are exactly the graphs of the lower-bound proof ($m=\lceil n/2\rce
 The lower bound of Proposition 3.3, $(1-\epsilon)nt_B/2$, holds with margin at least 2.79. The lollipop bound $(1-\epsilon)n^4/16$ is respected with a margin decreasing slowly towards about 2.9; the true constant is $\E\tau_2(\frac12)/n^4\approx0.090$ at $n=64$, against $1/32$.
 
 Other graphs:
-- **Paths with boundary at both ends**, $n=16,32,64$: worst-case upper ratio 0.287, 0.285, 0.284 (at $\epsilon=\frac12$) and 0.22 at $2^{-8}$.
+- **Paths with boundary at both ends**, $n=16,32,64$ (2000, 800, 200 runs): worst-case upper ratio 0.287, 0.285, 0.284 (at $\epsilon=\frac12$) and 0.22 at $2^{-8}$.
 - **Star with boundary centre**: $\E\tau=nH_n$ for all $\epsilon$; for $n=64$, $303.45\pm0.10$ over $6\cdot10^5$ runs, against 303.61.
-- **Spiders**, $n=32$: neither Theorem A nor the bound (2) of GPZ dominates, as Remark 3.6 says. At $\epsilon=2^{-4}$, $j=2$ gives 131072 (Thm A) vs 205426 (GPZ), while $j=16$ gives 16384 vs 3210.
-- **Uniformity in $|B|$**: a path with $n=16$, with up to 1000 extra boundary neighbours per vertex ($|B|=16002$). $\Tr\cG$ falls from 96 to 16, and $\E\tau(2^{-8})$ falls from 3030 to 54, always below the bound.
+- **Spiders**, $n=32$ (2000 runs): neither Theorem A nor the bound (2) of GPZ dominates, as Remark 3.6 says. At $\epsilon=2^{-4}$, $j=2$ gives 131072 (Thm A) vs 205426 (GPZ), while $j=16$ gives 16384 vs 3210.
+- **Uniformity in $|B|$** (2000 runs each): a path with $n=16$, with up to 1000 extra boundary neighbours per vertex ($|B|=16002$). $\Tr\cG$ falls from 96 to 16, and $\E\tau(2^{-8})$ falls from 3030 to 54, always below the bound.
 
 ### 4.3 Theorem C (pinned cycle; $n=33,40,64,128$ with 4000, 3000, 1000, 300 runs)
 
@@ -232,17 +232,17 @@ All $|z|\le1$. The LB and UB columns were recomputed and are identical, includin
 ## 5. Quotations, novelty and credit, bibliography
 
 **ANP** (`data/src/P142/main.tex`, compiled; page numbers from the PDF):
-- The block quote at lines 74–84 is verbatim, modulo TeX formatting. It is in Section 6, p. 41, with eq. (133), "Question 6.2", "subsection 1.6" and "dynamics (1)".
-- Also verified: the $K_4$ paragraph after Question 6.2 (lines 86 and 341); no edges inside $B$ (§1.2; line 57); Fact 1.6 (lines 66 and 337); Theorem 1.2 and $\beta_p$ (line 72); Theorem 1.7, with $1+2n^3\log\frac{ne}\epsilon$ and $\tau_\infty(\frac12)\ge cn^3$ on a segment (lines 105 and 344).
+- The block quote at lines 73–84 is verbatim, modulo TeX formatting. It is in Section 6, p. 41, with eq. (133), "Question 6.2", "subsection 1.6" and "dynamics (1)".
+- Also verified: the $K_4$ paragraph after Question 6.2 (lines 86 and 341); no edges inside $B$ (§1.2; line 57); Fact 1.6 (lines 65 and 337); Theorem 1.2 and $\beta_p$ (line 71); Theorem 1.7, with $1+2n^3\log\frac{ne}\epsilon$ and $\tau_\infty(\frac12)\ge cn^3$ on a segment (lines 106, 129 and 344).
 
 **GPZ** (arXiv:2512.05424v2 source and PDF). The following are verbatim and correctly numbered:
-- Theorem 1.2 (lines 94–96).
-- "For $p\ge2$ and fixed $\epsilon$, they match up to the logarithmic factor in the upper bound." (line 97; p. 2).
-- The long quotation at line 97 ("Our notation $n=|V|$ … larger than the interior."; p. 2, page confirmed).
-- Theorem 1.3 and Corollary 1.4 (line 99).
-- Proposition 1.6, upper bound and converse (lines 100–103).
-- The Remark 5.6 quotation (p. 47).
-- The Question 6.2 derivation $8|I||E|\Diam(G)\log(n/\epsilon)$ and the question text.
+- Theorem 1.2 (lines 94–98).
+- "For $p\ge2$ and fixed $\epsilon$, they match up to the logarithmic factor in the upper bound." (line 98; p. 2).
+- The long quotation at line 98 ("Our notation $n=|V|$ … larger than the interior."; p. 2, page confirmed).
+- Theorem 1.3 and Corollary 1.4 (line 100).
+- Proposition 1.6, upper bound and converse (lines 100–104).
+- The Remark 5.6 quotation (line 104; p. 47).
+- The Question 6.2 derivation $8|I||E|\Diam(G)\log(n/\epsilon)$ and the question text (line 104).
 
 Further references, all correct: Fact 1.1, §1.4, §2.2, Proposition 3.2, Claims 3.4–3.5, Lemma 3.8, Proposition 3.9, Theorem 4.2 (single boundary vertex), Proposition 4.4, Theorem 1.2(a) (line 788), and the p. 1 "linear when every interior vertex has degree at most 2" (line 160; see O1).
 

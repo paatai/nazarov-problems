@@ -305,3 +305,166 @@ Remarks.
 | C51 | [proved] for all K ≥ 2; W(m) uses exactly T_m + 1 ∈ (2^{6m+28}, 2^{6m+29}) labels | BB, its constants γ and q₀, the label count |
 
 Phase 1 saved before any forbidden file was opened.
+
+# Phase 2 — comparison with the paper (read only after Phase 1 was saved)
+
+**What was read.** From `paper/nazarov-q9/main.tex`:
+- §1, the statements of Theorems A–D;
+- §2, the transfer lemma;
+- §3, the summation lemma;
+- §4, the construction, the bound (Tsize) T + 1 ≤ 2^{6m+29} and the lemma on runs;
+- §5: Corollary 5.1 (C(K) ≳ ln ln K), the proofs of Theorem D(i)–(iii), and Remark 5.2 (higher dimensions);
+- §6: Lemmas 6.1–6.2, Theorem 6.3 and Corollary 6.4;
+- §7: Proposition 7.1 and Corollary 7.2;
+- the open questions.
+
+Theorem-like environments share one counter per section, so Corollary 5.1 is the ln ln K corollary, Remark 5.2 is the
+higher-dimension remark, and Proposition 7.1 is the submultiplicativity proposition. The audit files and the other
+blind reconstructions were still not opened.
+
+The claims map to the paper as follows: D2 ↔ Theorem D(ii) and its proof in §5; Rd ↔ Remark 5.2; S34 ↔ Theorem 6.3;
+SM ↔ Proposition 7.1; C51 ↔ Corollary 5.1 (first bound of Theorem C).
+
+## D2 ↔ Theorem D(ii)
+
+**The paper's proof.**
+- It first proves D(i): Theorem A with λ_t = 2^{−qt} and 2^q-adic intervals. The labels are Σ_i w_i c_i, with c_i the
+  leading bit of the i-th base-2^q digit (the same sets E′_t as in my Phase 1). The paper states that §§4.2–4.6 "apply
+  verbatim" with 𝓕^{(q)}_j, because only the i.i.d. fair-bit property under normalised measure on atoms is used.
+- D(ii) then follows from D(i) applied at level θA, together with the comparison A(f,x,h) ≥ (h′/h)A(f,x,h′) for
+  0 < h′ ≤ h. Taking h′ = c_T2^{−qt}s ≤ h = λ_{k_t}s, this gives M ≥ M′/θ pointwise on R, where M′ is the maximal
+  function of the exact-ratio configuration.
+
+**Checks.**
+- Every step checked. The comparison is correct, since h′/h ≥ 1/θ by the upper window bound.
+- The "verbatim" claim holds: Y_j(a), the increments ξ, the conditioning on atoms in Lemma 4.4(ii)–(iii), and the
+  𝓕-measurability of a_r all carry over to 𝓕^{(q)}.
+- The applications to λ_k = ϑ^{−k} and ϑ^k use half-open intervals of endpoint ratio ϑ ≤ 2^q, each containing exactly
+  one power. These intervals are pairwise disjoint, so the indices are distinct and ≥ 1. Checked. λ_k = k is also
+  correct.
+
+**Comparison with my Phase 1.**
+- The routes differ but are equivalent. I reduced to the binary model as a black box: Lemma 1.2 shows that 𝒮′ and 𝒮
+  are the same function Φ of a uniform bit vector, so the runs lemma transfers without re-reading its proof. I then
+  transferred directly, M ≥ 𝒮′/(2θ).
+- The paper's comparison M ≥ M′/θ is shorter. My Lemma 1.2 could replace the word "verbatim" in the proof of D(i) if a
+  referee asks for it; this is optional.
+- My index choices for ϑ^{±k} differ (c_T = ϑ^{−2}, k_t = 1 + ⌈ρt⌉) but are also valid.
+
+**Discrepancies:** none that affect validity. **Verdict (level 1): VALID.**
+
+## Rd ↔ Remark 5.2
+
+**The paper's argument.**
+- F_t = E_t × [0,1)^{d−1}. For x ∈ [0,1)^d, the dyadic cube Q_j(x) of side 2^{−j} satisfies
+  Q_j(x) ⊂ B(x, √d 2^{−j}) and |F_t ∩ Q_j(x)| = |E_t ∩ D_j(x_1)|2^{−j(d−1)}.
+- With s = √d 2^{−a} this gives M_d(x) ≥ 𝒮(x_1)/(ω_d d^{d/2}), with ω_d = |B(0,1)|. For cubes, with s = 2^{−a}, the
+  factor is 2^{−d}.
+- Checked: both inclusions and both constants are correct. The total measure is exactly 1, and
+  {M_d > A} ⊃ {x ∈ [0,1)^d : 𝒮(x_1) > Aω_d d^{d/2}}, which has measure ≥ ½ by the runs lemma.
+
+**Comparison with my Phase 1.**
+- I used a slab E′_t × [0,N)^{d−1} with boundary loss and a final rescaling. That route is longer but has better
+  constants: ½ for cubes, and κ_d = (V_{d−1}/(2V_d))(3/4)^{(d−1)/2} for balls, against the paper's 2^{−d} and
+  (ω_d d^{d/2})^{−1}. This is irrelevant for the qualitative claim.
+- I also covered every sequence as in D2. The paper's remark is stated for λ_t = 2^{−t} only, although its argument
+  extends the same way.
+
+**Discrepancies (cosmetic).**
+- The remark uses the symbol ω_d for the volume of the unit ball, while ω denotes the distribution function in §7.
+- The open question on the d-dependence of the constants could mention that the slab argument already gives the
+  better factors above.
+
+**Verdict (level 1): VALID.**
+
+## S34 ↔ §6 (Theorem 6.3)
+
+**The paper's proof.** The paper uses a different construction: labels are the level sets of a stopping time made of
+n stages (block length r_k = 3k + 1, geometric durations G_k, W_k = r_k2^{r_k}). It gives
+|{M > A}| ≥ 1 − 0.115 − 0.05 > ¾ with n = ⌈3e^{86A}⌉ and N = 12W_n. Line-by-line check:
+- *Lemma 6.1.* Diagonals a = 1 − v, averaged over v ∈ [W, 2W); the range condition j ≤ N − v holds. Correct.
+- *Lemma 6.2(i).* Disjoint digit blocks, so the G_k are independent geometric variables and Eτ ≤ (8/7)W_n. Correct.
+- *Lemma 6.2(ii).*
+  - The decomposition τ − j = ℓ + rG′ + H on {χ = 1} is correct.
+  - The product formula on disjoint positions is correct, and P_I(χ = 1) ≥ ½.
+  - The window G′ ∈ [2^r, 3·2^{r−1} − 2] gives ℓ + rG′ ∈ [W, 3W/2), with probability ≥ e^{−1} − e^{−11/8} = 0.11504
+    > 0.115.
+  - Markov's inequality gives P(H < W/2) ≥ 5/7.
+  - The product is ≥ 1/40. Correct.
+- *Theorem 6.3.*
+  - Step 1 gives M ≥ G_k/(80·2^{r_k}) on {τ ≤ N − 2W_n}; the summation range covers [σ_k, σ_{k−1}).
+  - P(τ > N − 2W_n) ≤ 8/70 < 0.115.
+  - P(G_k > g*_k) ≥ e^{−(16/15)·80A} ≥ e^{−86A}, and (1 − e^{−86A})^n ≤ e^{−3} < 0.05.
+  - All correct.
+- *Corollary 6.4* (not one of my claims), also checked: N(A) + 1 ≤ 2^{4n_A+5}, since 25(3n+1) ≤ 2^{n+5} for n ≥ 3;
+  log₂(N(A)+1) ≤ 21e^{86A}; and the constant 0.0234 ≥ (3/344)(ln ln 2 + ln 21) = 0.02335.
+
+**Comparison with my Phase 1.** I proved S34 differently: from the runs lemma for the §4 construction, taking m large
+enough that the failure probability is ≤ ¼. The two proofs are independent and both correct. The paper's proof avoids
+Berry–Esseen. Mine shows that Theorem A's own construction already gives any proportion 1 − δ. The paper notes this
+only implicitly, at the end of the proof of Proposition 7.1.
+
+**Discrepancies:** none. **Verdict (level 1): VALID.**
+
+## SM ↔ Proposition 7.1
+
+**The paper's statement and proof.**
+- Proposition 7.1 states exactly the shift-free form ω(λ + λ′) ≤ ω(λ)ω(λ′) for all λ, λ′ ≥ 0, and the same for ω_K.
+- The proof splits the diagonal sum at j = J*, using V_{J*−1} ≤ λ and the fact that 𝒮_Q counts the level of Q.
+- This is identical to my Phase 1 proof. My version is stated for every restriction-closed class, which includes
+  ω_K and the finite-union classes.
+- The definitions agree. The paper restricts to Q ⊂ [0,1) and reduces to Q = [0,1) by the affine map with the
+  diagonal change a ↦ a − q (checked). This is equivalent to my definitions over all dyadic Q.
+- Alternative (b), ω ≡ 1, is derived from the runs lemma, as in my Phase 1.
+
+**Relation to the task's "verified version".** The task cites W(s+1+t) ≤ W(s)W(t), constructor_A's Proposition 5.1.
+That version is weaker; the shift was an artefact of splitting after the stopping level. Both versions are correct,
+and the paper states the stronger one.
+
+**Corollary 7.2** (outside the claim list), also checked:
+- 𝒮 ≤ Σ_t M^d 1_{E_t}, by injectivity of j ↦ j − a;
+- the summation lemma gives ω_K(λ) ≤ (1 + (4/3)ln 4K)/λ, so ω_K(λ_K) ≤ ½;
+- Proposition 7.1 then gives ω_K(λ) ≤ 2^{−⌊λ/λ_K⌋} ≤ 2·2^{−λ/λ_K}. Correct.
+
+**Discrepancy (cosmetic).** Alternative (a) should say λ₁ > 0. This is automatic, since ω(0) = 1 (𝒮_Q > 0 on Q), but
+⌊λ/λ₁⌋ needs it.
+
+**Verdict (level 1): VALID.**
+
+## C51 ↔ Corollary 5.1
+
+**The paper's proof.** It follows the same chain as my Phase 1:
+- m is the largest integer with 2^{6m+29} ≤ K;
+- ℓ = ⌊ln m/(2 ln 450)⌋, with q₀^ℓ⌊m/ℓ⌋ ≥ (e/2)ln 450 > ln 2 (using √m/ln m ≥ e/2 for m > 1, correct);
+- C(K) ≥ γℓ/4, and the constants 7.5·10⁻⁵/12.22 = 6.1375·10⁻⁶ and 7.5·10⁻⁵(1 + 1.58/12.22) = 8.47·10⁻⁵ ≤ 10⁻⁴.
+
+Small K is handled by two vacuity checks: log₂K < 245, where the positive term is < 4·10⁻⁵, and ℓ = 0, where it is
+< 8.4·10⁻⁵. Both are correct (3.13·10⁻⁵ and 8.32·10⁻⁵). My single check, m(K) < 450², is equivalent.
+
+**Label count.** The paper uses only (Tsize), T + 1 ≤ 2^{6m+29}, with an integer-rounding argument. I computed the
+exact count: T_m + 1 = (2·10⁹/7)(64^m − 8^m) + 81·10⁶·16^m + 1. All labels 0,…,T_m are nonempty, and
+2^{6m+28} < T_m + 1 < 2^{6m+29}, so (Tsize) is sharp up to a factor < 2. The configuration has exactly T_m + 1 ≤ K
+nonzero functions, with λ_t = 2^{−t} and t ≤ K − 1, as the paper says.
+
+**Discrepancy (cosmetic).** The sentence "The bound is non-trivial only for K ≥ 2^{6·450²}" is true as stated, but it
+understates the threshold:
+- 6.1·10⁻⁶ ln ln K − 10⁻⁴ is negative until ln ln K > 16.39 (log₂K > 1.9·10⁷);
+- it exceeds the trivial bound C(K) ≥ C(1) = C_HL ≈ 1.5675 only for ln ln K > 2.57·10⁵.
+
+**Verdict (level 1): VALID.**
+
+## Other observation (outside the five claims)
+
+The Acknowledgments sentence of `main.tex` names software products and their makers. The repository writing rule in
+`targets/ROLES.md` forbids this in any file, so the coordinator may want neutral wording there. The names are not
+repeated here.
+
+## Final verdicts (level 1)
+
+| claim | paper location | Phase 1 | Phase 2 verdict | discrepancies |
+|---|---|---|---|---|
+| D2 | Theorem D(ii), proof in §5 | [proved] (different route: black-box law equality + window transfer) | **VALID** | none |
+| Rd | Remark 5.2 | [proved] (slab argument; any (λ_k) as in D2) | **VALID** | cosmetic: ω_d symbol clash; better constants are available |
+| S34 | Theorem 6.3 (§6) | [proved] (from the runs lemma; any 1 − δ) | **VALID** (the §6 proof was also checked line by line) | none |
+| SM | Proposition 7.1 | [proved] in the exact shift-free form, for every restriction-closed class | **VALID**; the exact form holds, the shift +1 is unnecessary | cosmetic: λ₁ > 0 in (a) |
+| C51 | Corollary 5.1 | [proved]; exact label count T_m + 1 ∈ (2^{6m+28}, 2^{6m+29}) | **VALID** | cosmetic: the "non-trivial only for …" sentence understates the threshold |
