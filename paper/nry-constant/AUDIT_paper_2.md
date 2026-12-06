@@ -132,3 +132,68 @@ I compiled NRY's TeX (after dropping the unused `ulem` package) and compared the
 ## (6) Compilation
 
 `cp -r` to `/tmp`, then `latexmk -pdf`. The build is clean: 13 pages, with no errors, warnings, undefined references or overfull boxes in the log. The text is identical to the shipped `main.pdf` (pdftotext comparison).
+
+---
+
+## Re-review of revised version
+
+### FINAL VERDICT: PASS
+
+The required change R1 is done correctly. `certificate.py` now runs Step 2, and every other range bound, entirely in exact rational arithmetic. All eight programs reproduce their stored outputs, and the theorem, the constant and every number in the paper are unchanged. The other edits introduce no error, and the paper compiles cleanly. I have no remaining required changes.
+
+I worked from `REVISIONS.md`, a diff of the revised `main.tex` and `code/` against my saved copy of the original, and a fresh temporary copy at `/tmp/referee2_nry_q7x3/rev`. I did not read `targets/` or `AUDIT_paper_1.md`.
+
+**1. Step 2 now runs in exact arithmetic.** I confirmed this three ways.
+
+- **Code inspection.** The three Step-2 calls (lines 80, 85 and 87) now pass `(Fr(0), Fr(0))`, and no integer box remains. Every input to `lower()` is a `Fraction`:
+  - the coefficients, via `Fr(int(q.p), int(q.q))`;
+  - K_L and K_H, from `Fraction` bisection;
+  - every box endpoint.
+
+  Since a float or an integer midpoint would make the final bound a non-`Fraction`, the new `assert isinstance(lb, Fr)` at the end of `lower()` is a complete guard.
+- **Instrumentation.** All 841 calls of `lower()` return a `Fraction`; the original returned 118 floats. The exact smallest bounds are D'' ≥ 15.72, D ≥ 2.978·10⁻⁴, b ≥ 0.3346, β ≥ 5.941·10⁻⁴ and 12α − β² ≥ 7.725·10⁻⁶. These match §5.3.
+- **Guard test.** I put the integer pair `(0, 0)` back into one call in a scratch copy. The certificate then stops with an `AssertionError` from the new guard, so this class of bug can no longer pass silently.
+
+The new assertion for the expanded form of D also passes.
+
+**2. Re-run of all programs.** Every program exits with status 0 and writes nothing to stderr.
+
+| program | result | processor time here |
+|---|---|---|
+| `certificate.py` | byte-identical to the stored output | 1.0 s |
+| `certificate_tests.py` (new) | byte-identical | 9.2 s |
+| `algebra.py` | byte-identical | 0.6 s |
+| `example.py` | byte-identical | < 0.1 s |
+| `shear_algebra.py` | byte-identical | 0.6 s |
+| `shear_certificate.py` | byte-identical | 1.6 s |
+| `branch_bound_1.py` | identical except the CPU-time line (28.3 s here, 28.9 s stored) | 28.8 s |
+| `branch_bound_2.py` | identical except the CPU-time line (26.9 s here, 27.6 s stored) | 27.3 s |
+
+The branch-and-bound box counts are unchanged: 113,105 rest, 1,929 slab and 32 in B for the first program; 143,665 certified, 2,532 discarded and 64 in B for the second. The appendix times are consistent with these measurements.
+
+Compared with the original version, the only other code changes are:
+- comments and docstrings ("alternative argument");
+- `time.process_time()` in the branch-and-bound programs;
+- in `shear_certificate.py`, a Sturm-count assertion and print in place of the Descartes line.
+
+**3. The paper's claims are unchanged.** No hunk of the diff touches the statement of a theorem, corollary, lemma or proposition, or any proof in §§2–6. Theorem 1.1, Corollary 1.2, κ, the polynomial S, the example values, the gaps in §6.3 and the margins in §5.3 are as before. All of them were independently confirmed in my first report.
+
+**4. The other edits are correct.**
+- The abstract and §1.3 now call the branch-and-bound the independent confirmation, and Remark 8.3 a sketch. "A few explicit polynomials in one or two variables on explicit intervals and rectangles" is accurate.
+- The new statement about the height ("J₀ does not involve the height; of the constraints the height imposes on (w,h) we keep only h > 0") is accurate, in §1.3 and Remark 3.3.
+- §1.1: "(numbered (1) in the arXiv version of [NRY])" is correct; I checked it in my compiled copy of NRY's source.
+- Definition 3.1: "w nonincreasing" is correctly dropped, since w = (w+h) − h is nonincreasing minus nondecreasing.
+- §5.3 now describes the code exactly.
+  - `algebra.py` does check the two identities of Step 1: M + A/2 = (s(1−t)²(1+2t) + c)/12, and the formula for c_p + 1/2.
+  - `certificate_tests.py` is described correctly: three mutations, and 841 × 158 = 132,878 exact evaluations. I reviewed its logic.
+  - The `branch_bound_1.py` paragraph is correct. (1−t)Φ is a polynomial in (m, t, c) that vanishes on {m = 0, t = 1}. Certifying it on [0,1]³ covers F ∩ {t < 1}, which is dense in F, so the continuity step is valid.
+  - The paragraph that no longer counts the shear argument as a confirmation is accurate.
+- §6.3: "Rigorous enclosures computed by example.py" is accurate, since the program uses exact rationals with `isqrt` square-root brackets.
+- §6.4: the note on Lang's monic hypothesis is correct. 360⁵S(k/360) is monic in ℤ[k], has the same splitting field, and has discriminant 360²⁰·disc(S). Because 360 is invertible mod 13 and 23, its factorization patterns there are the same as those of S.
+- Remark 8.1: "among the functions h that vanish on (−1,−t\*), this is the largest one" is correct.
+- Remark 8.3: the new justification of m ∈ (−1/2, 0) is correct. Chebyshev's inequality gives c_a ≥ −1/2. Writing φ = (1+x)ψ, ψ is nonincreasing because φ is concave and φ(−1) ≥ 0; then Chebyshev's inequality for the measure (1+x)dx gives c_a ≤ −1/3. `shear_algebra.py` indeed checks the generator identities and 12x³Ψ = P, as now stated.
+- Appendix A: the software versions are stated and the times are labeled as processor times. The listing prints the corrected `certificate.py`, and its output comes directly from `certificate_output.txt`.
+
+**5. Compilation.** `cp -r` to `/tmp`, then `latexmk -pdf`, which exits 0. The result is 14 pages, and the log has no errors, warnings, undefined references, or overfull or underfull boxes. The text is identical to the shipped `main.pdf`. The PDF metadata contains only the title and the author.
+
+**6. Writing rules.** These still hold. The author is "Paata Ivanisvili" only, and the only company names in the source, the PDF and all code files, including the new test program, are in the acknowledgment line "This work was done with Grok Bot and Cursor agents."

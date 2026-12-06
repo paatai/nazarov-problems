@@ -102,7 +102,25 @@ above; the project's openness check (December 2026) found no discussion of (**) 
 \end{itemize}
 
 \section{Our progress}
-No progress yet. This section will be completed by the project coordinator (target \texttt{nry-constant}).
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Theorem.} The best constant in the auxiliary inequality $(**)$ is
+\[
+\kappa=0.0902865829580702\ldots,
+\]
+the unique positive root of $360k^6+1992k^5+3876k^4-1890k^3+129k^2+34k-3$ (whose Galois group is $S_6$, so $\kappa$ is not expressible in
+radicals). The value $\kappa$ is not attained; it is approached by very tall pentagon/hexagon configurations. In particular the suspected
+value $1/12$ is not the best constant: an explicit admissible hexagon (left part of an admissible heptagon with support slope $100$) gives
+$c_p-c_a=0.0887471\ldots>1/12$.
+\end{quote}
+Method: every admissible set is lifted to a wide-limit problem with the same value (for every length of the longest chord and every
+slope of the parallel support lines), a Markov--Krein moment reduction leaves a three-variable rational function, and its maximum is
+certified by a branch-and-bound computation in exact rational arithmetic (two independent certificates by different methods were run
+during the audit).
+
+Audit record: \texttt{targets/nry-constant/AUDIT.md}. Paper: P.~Ivanisvili, \emph{The best constant in an auxiliary inequality of
+Nazarov, Ryabogin and Yaskin on centers of mass} (\texttt{paper/nry-constant/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{MRTY26}
 \bibitem[MRTY26]{MRTY26} S.~Myroshnychenko, D.~Ryabogin, K.~Tatarko, V.~Yaskin, \emph{The sharp bound on the distance

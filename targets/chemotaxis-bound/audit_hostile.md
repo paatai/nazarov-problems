@@ -206,9 +206,11 @@ The deconvolution $T_0=T_1+S$ is right. The Chebyshev window satisfies $J\subset
 | 1e4 | 0.8842 / 0.8844 | 0.88421 | 10.225 | 10.23 | 0.6145 |
 | 3e4 | — | — | 19.1415 | 19.14 | — |
 | 1e5 | 1.4738 / 1.4746 | 1.4736 | — | 38.02 | — |
-| 1e6 | PENDING | 2.5364 | — | 140.3 | — |
+| 1e6 | 2.5517 (coarse: $dt=0.04\sigma$, $h_{\rm far}=2\gamma^{-1/2}$) | 2.5364 | — | 140.3 | — |
 
-In the ring entries, the two values come from two independent runs: the auditor's earlier refinement study ($dt=0.01\sigma$), and a later run with $dt=0.02\sigma$ and $h_{\rm far}=\gamma^{-1/2}$. They differ by at most 0.05%. The equilibrium maxima agree with the constructor's (0.570 and 0.615 at $10^3$ and $10^4$). At γ = 400 the auditor's equilibrium max is 0.5346, and the constructor's ring peak is 0.5347: no burst is visible yet at that γ.
+In the ring entries for $10^4$ and $10^5$, the two values come from two independent runs: the auditor's earlier refinement study ($dt=0.01\sigma$), and a later run with $dt=0.02\sigma$ and $h_{\rm far}=\gamma^{-1/2}$. They differ by at most 0.05%.
+
+At $10^6$ only a coarse run was affordable on the shared machine. It is 0.6% above the constructor's value, which is converged to $10^{-4}$ (2.53641/2.53668/2.53665 under refinement). The excess is consistent with time-step error: at $10^5$, halving $dt$ moved the auditor's value from 1.4746 to 1.4738, against the constructor's 1.4736. The equilibrium maxima agree with the constructor's (0.570 and 0.615 at $10^3$ and $10^4$). At γ = 400 the auditor's equilibrium max is 0.5346, and the constructor's ring peak is 0.5347: no burst is visible yet at that γ.
 
 **Table N2: scaling.**
 
@@ -219,9 +221,9 @@ In the ring entries, the two values come from two independent runs: the auditor'
 | 1e4 | 0.0884 | 0.1023 |
 | 3e4 | — | 0.1105 |
 | 1e5 | 0.0829 | — |
-| 1e6 | PENDING | — |
+| 1e6 | 0.0807 (constructor: 0.0802) | — |
 
-- Ring: the local exponents are 0.176 (from $10^3$ to $10^4$) and 0.222 (from $10^4$ to $10^5$). They increase towards 1/4, and the ratio decreases towards the model constant 0.0771. This is consistent with (A2)'s $\gamma^{1/4}$ being the true radial rate.
+- Ring: the local exponents are 0.176 (from $10^3$ to $10^4$), 0.222 (from $10^4$ to $10^5$) and 0.238 (from $10^5$ to $10^6$; 0.236 with the constructor's value). They increase towards 1/4, and the ratio decreases towards the model constant 0.0771. This is consistent with (A2)'s $\gamma^{1/4}$ being the true radial rate.
 - Point: the local exponent from $10^3$ to $3\cdot10^4$ is 0.569. This is consistent with $\gamma^{1/2}$ times a slowly growing factor (the constructor's $\log$ model fits). The numerics alone cannot separate $\gamma^{1/2}\log\gamma$ from $\gamma^{0.57}$; the constructor says this too, and tags Conjecture D [numerical].
 - In all runs the peak is at the rim, $r\in[0.707,0.711]$ (0.7070–0.7075 for $\gamma\ge10^4$), at time $t\approx T+(0.3$–$1)\sigma$.
 

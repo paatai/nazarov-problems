@@ -85,4 +85,18 @@ Ambiguities: "$\Phi$" is the unnormalized tail above (the value of $c$ depends o
 - C5 [to prove] elementary: $\mathbb B(x)\le e^{-x^2/2}$ (exponential supermartingale), hence $c\le e^{-3/2}/\Phi(\sqrt3)=2.13815\ldots$.
 
 ## 7. Ledger updates
-(none yet)
+2026-12-06, constructor A (`constructor_A.md`; code and certificates in `code_A/`). Nothing is audited yet.
+- C1 → [proved] (Prop. 2.2): localized §2.6 computation via an explicit formula for $\partial_\tau$. Corollaries [proved]:
+  - $\mathbb B/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$;
+  - $\mathbb B<c\Phi$ on $(-\infty,\sqrt3)$;
+  - $\sqrt3$ is the least threshold for $\mathbb B=c\Phi$.
+- C2 → [proved, computer-assisted] $c\ge1.286112477243$. Interval-arithmetic certificate `rf2f.npz`, replayed by `check_lower.py`. Uses only §2.3–§2.6 (no computer-assisted paper input).
+- C3 → [proved, computer-assisted; conditional on the paper's computer-assisted §2.7 identity $\mathbb B=1-\mathcal A^{-1}$ on $[0,1]$] $c\le1.286114748407$.
+  The explicit supersolution is $U(x)=W((1-2^{-21})x)$, where $W$ is the certified lower solution; verified by `upper_verify.py rf2f.npz 21 14 192`.
+- Enclosure: $1.286112477243\le c\le1.286114748407$ (width $2.3\cdot10^{-6}$).
+- C4 → [proved, computer-assisted; same condition as C3] $W\le\mathbb B\le W((1-2^{-21})\,\cdot)$, so $\mathbb B$ is known to within $3.72\cdot10^{-7}$ on $\mathbb R$. The structure on $(1,\sqrt3)$ is [numerical]:
+  - long-jump intervals, e.g. $[1.4053,1.4076]$ with splitting $(1,\,Y\in[2.595,2.647])$, $[1.6194,1.6336]$, $[1.7006,1.7095]$;
+  - between them, suspension-bridge cascades of M-means;
+  - no local regime (consistent with C1).
+- C5 → [proved] $\mathbb B(x)\le e^{-x^2/2}$, $c\le2.13815$.
+- Exact value of $c$ (closed form): open. The smallest missing lemmas are listed in `constructor_A.md` §8.

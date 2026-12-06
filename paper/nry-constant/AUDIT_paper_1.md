@@ -353,3 +353,165 @@ I copied the paper with `cp -r` to `/tmp/audit1/compile` and ran `latexmk -pdf` 
 - `pdftotext` of the rebuilt PDF is identical to that of the shipped `main.pdf`. The files differ only in 68 bytes of timestamps and ID.
 - The appendix listing is pulled from `code/certificate.py` by `\lstinputlisting`, and the output block printed there is identical to the program's output.
 - The numbering of lemmas and sections matches the references in the code docstrings.
+
+---
+
+## Re-review of revised version
+
+### Final verdict: PASS
+
+The revision resolves all three required changes (R1–R3) and applies all eleven recommended ones (C1–C11). It also fixes the floating-point defect in Step 2 of `certificate.py` that the second report found. I found no new error.
+
+In a fresh copy, all eight programs reproduce their stored outputs. The main certificate is now exact, as the paper says. The paper compiles cleanly to 14 pages.
+
+What I re-reviewed:
+- `main.tex` (sha256 `dea771f38fb28678…`, 572 lines) and `main.pdf` (`cc583163862998ac…`, 14 pages);
+- `code/`, including `certificate.py` (`fe5467b87835241a…`) and the new `certificate_tests.py` (`64b30a4dc349af64…`);
+- `REVISIONS.md`.
+
+I diffed every file against the version of my first report and read every changed passage. I did not read `AUDIT_paper_2.md`. All runs used copies under `/tmp/audit1r/`.
+
+### Correction to my first report
+
+My first report was wrong about Step 2 of the old `certificate.py`. In §3.2 I wrote "All decisions are made in `fractions.Fraction`; no floating-point number enters any decision", and the summary called the certificate "exact rational arithmetic".
+
+- **The defect.** Step 2 called `lower()` with the integer s-interval `(0, 0)`, so the centre `sc = (0 + 0)/2` was the float `0.0`. Every Taylor coefficient and every bound of Step 2 was then a float.
+- **Confirmation.** An instrumented copy of the old program shows that 118 of its 841 range bounds were floats, all of them in Step 2: 64 for D″ on I\*, 26 for D and 28 for b. The 723 bounds of Step 3 were exact.
+- **Consequence.** The conclusions of the old Step 2 were true, because its margins (15.7, 3.0·10⁻⁴ and 0.33, now recomputed exactly) exceed double-precision rounding error by many orders of magnitude. But the old Step 2 was not the rigorous certificate the paper described. My point-evaluation checks in §3.5 could not reveal this.
+
+The revision fixes it; see "Exactness of the revised `certificate.py`" below.
+
+### Required changes
+
+**R1 is resolved.**
+- Line 106 now reads "Our near-extremal bodies (Section 6.3) are tall …".
+- The caption of Figure 1(a), at line 147, now reads "… of the near-extremal bodies of Section 6.3 …".
+- No other passage claims anything about all near-extremal bodies. The two other occurrences, at lines 110 and 508, refer to the paper's own family.
+
+**R2 is resolved.**
+- The abstract (line 47) and §1.3 (line 151) now name only the branch-and-bound as an independent confirmation, and they call the shear argument a sketch.
+- §5.3 (line 426) says that "the reduction itself is only sketched, so we do not count this argument as a confirmation".
+- Remark 8.3 is retitled "An alternative argument by averaging over shears". It opens with "We only sketch it: several steps below are stated without proof, and the argument is not used elsewhere in the paper". Line 508 adds that "the other steps of the reduction are not checked by computer".
+- The gap about m is closed at line 500, and I checked the argument:
+  - φ is nondecreasing, so c_a ≥ −½;
+  - φ(−1) ≥ 0, so φ/(1+x) is nonincreasing, and Chebyshev's inequality gives c_a ≤ −⅓;
+  - hence m = c_a + κ ∈ (−½, 0).
+- `shear_algebra.py` does exactly what line 508 now says; I read it line by line.
+
+**R3 is resolved.**
+- Line 25 of `certificate.py` asserts the expanded form of D.
+- §5.3 item 1 (line 413) now lists exactly what the program checks.
+- Line 411 assigns the Step 1 identities to `algebra.py`, where they are at lines 26–29.
+- Line 411 also says that "the program checks that every range bound it computes is a rational number". This is the new `assert isinstance(lb, Fr)` in `lower()`, at line 72.
+
+### Recommended changes (all applied)
+
+| item | where | change |
+|---|---|---|
+| C1 | line 422 | `certificate_tests.py` is now shipped and described. |
+| C2 | line 520 and the table | Times are processor times and are called indicative. |
+| C3 | line 445 | "Rigorous enclosures computed by `example.py`". |
+| C4 | line 408 | "checked by the computation, in exact rational arithmetic". |
+| C5 | line 151 | "a few explicit polynomials in one or two variables". |
+| C6 | abstract | "the left parts (hexagons) of tall, sheared admissible heptagons". |
+| C7 | line 480, Remark 8.1 | The qualifier was added. |
+| C8 | line 209 | The remark was kept and is now marked as a consequence ("hence …"). |
+| C9 | line 424 | "hence on F by continuity". |
+| C10 | line 67 | "numbered (1) in the arXiv version of [NRY]". |
+| C11 | line 8 | `\pdfsuppressptexinfo` was added; the PDF has no PTEX keys. |
+
+### New material checked for errors
+
+- **Line 448, the Galois group.** Applying Dedekind's theorem to the monic integer polynomial 360⁵S(k/360) is correct:
+  - it has the same splitting field as S;
+  - its discriminant is 360²⁰·disc(S), and 360 = 2³·3²·5 is prime to 13 and 23;
+  - it has the same factorization patterns mod 13 and mod 23, because 360 is invertible modulo both primes.
+- **Line 424, `branch_bound_1`.** The description matches the code, and the argument is sound:
+  - (1−t)Φ vanishes on {m = 0, t = 1};
+  - the decomposition (1−t)Φ = (1−t)Φ₁ + mΦ₂ is asserted in the code;
+  - positivity of Φ₁ and Φ₂ for m ≤ 2⁻¹¹ gives Φ ≥ 0 on F ∩ {t < 1};
+  - the gradient of (1−t)Φ in (m, t) vanishes at p\*, so the small-box argument applies to this polynomial.
+- **Line 422, `certificate_tests.py`.** I read the code.
+  - Each mutation is required to fail inside the subdivision, through the depth-limit assertion.
+  - Each mutation makes a certified statement false:
+    - lowering κ by 10⁻⁴: J(p\*) = κ;
+    - lowering D by 10⁻³: at t = 0.212, an endpoint of an interval that Step 2 must certify, D = 9.66·10⁻⁴ < 10⁻³ and b = −4.18 < 0;
+    - lowering β by 1/20: at p\*, α = 0 and β − 1/20 < 0, so Φ < 0 for small c > 0.
+  - The range-bound test makes 841 × (8 corners + 150 random rational points, with random rational k in [K_L, K_H]) = 132,878 exact evaluations, as stated.
+  - It is a test, not part of the proof, and the paper says so.
+- **Lines 520–539, the appendix.**
+  - The stated software versions match the environment of my re-runs.
+  - The output listing is now `\lstinputlisting{code/certificate_output.txt}` inside a `minipage`, which replaces the earlier inline copy. The contents are identical.
+  - The appendix lists the revised `certificate.py`.
+- **Numbering.** The lemma and section numbers cited in all docstrings match the compiled `.aux`: Lemma 5.2, §5.3, §6.3, §7, Remark 8.3, and Steps 1–3.
+- **Unchanged material.**
+  - The theorem, lemmas and proofs are otherwise unchanged.
+  - No mathematical constant in `main.tex` changed. I compared every number in the old and new source. The only removals are the inline output copy and "121,500". The only additions are software versions, test counts, and 360 in the Galois remark.
+  - The stored outputs of `certificate.py`, `algebra.py`, `example.py` and `shear_algebra.py` are byte-identical to those of my first report.
+
+### Re-runs
+
+I ran the programs in `/tmp/audit1r/paper/code`, a copy of the revised `code/`, with Python 3.12.3, SymPy 1.14.0, mpmath 1.3.0 and python-flint 0.9.0. Times are user plus system CPU; the two branch-and-bound programs ran at the same time.
+
+| program | exit | output compared with stored `*_output.txt` | CPU |
+|---|---|---|---|
+| `certificate.py` | 0 | identical | 0.9 s |
+| `certificate_tests.py` | 0 | identical | 9.5 s |
+| `algebra.py` | 0 | identical | 0.7 s |
+| `example.py` | 0 | identical | <0.1 s |
+| `shear_algebra.py` | 0 | identical | 0.7 s |
+| `shear_certificate.py` | 0 | identical | 1.6 s |
+| `branch_bound_1.py` | 0 | identical apart from the CPU-time figure | 28.4 s |
+| `branch_bound_2.py` | 0 | identical apart from the CPU-time figure | 27.3 s |
+
+- **Changes from the stored outputs of my first report.**
+  - In `shear_certificate`, one line changed on purpose: "Descartes sign changes of S(k): 3" became "positive roots of S (Sturm count): 1". The new line is backed by an `assert`.
+  - The branch-and-bound outputs differ only in their timing lines.
+- **Box counts, unchanged.**
+  - `branch_bound_1`: rest 113,105, slab 1,929 and inB 32, with B certified by 302 sub-boxes.
+  - `branch_bound_2`: 143,665 certified, 2,532 discarded and 64 inB.
+- **Times.** All times agree with the table in Appendix A (lines 521–533).
+
+### Exactness of the revised `certificate.py`
+
+- **What changed in the code.**
+  - Step 2 uses `Fr(0)` endpoints (lines 80, 85 and 87).
+  - `lower()` asserts `isinstance(lb, Fr)` (line 72).
+  - D is checked against its display (line 25).
+  - The program has no float literals and no `float(...)` calls. Its only import from `math` is `comb`, which works on integers.
+- **Type checks.** My instrumented copy also asserts, on each of the 841 calls, that every box endpoint, centre, half-width, Taylor coefficient d_ij and interval bound inside `lower()` is a `Fraction`.
+  - Every check passes, and all 841 results are `Fraction`s.
+  - The same instrumentation applied to the old program finds 118 float results.
+- **Smallest certified bounds.** All are exact positive rationals, and they match §5.3 item 4:
+
+| polynomial | where | smallest bound | certifications |
+|---|---|---|---|
+| D″ | on I\* | 15.72 | 64 |
+| D | off I\* | 2.978·10⁻⁴ | 13 |
+| b | off I\* | 0.3346 | 2 |
+| β | C1 leaves | 5.941·10⁻⁴ | 65 |
+| 12α−β² | C2 leaves | 7.725·10⁻⁶ | 127 |
+
+- **Coverage.**
+  - Step 2: the 15 intervals and the 64 pieces of I\* tile [0,1], and t_L < t\* < t_H lies inside I\*.
+  - Step 3: the 203 leaves have total area exactly 16, and each of the 11 empty-fibre leaves satisfies s₀(1−t₁) > 1.
+- **κ and S.**
+  - κ is enclosed by 160 exact bisections of p₆, which is increasing on [0,1] with p₆(0) = −4 and p₆(1) = 36.
+  - K_H − K_L < 10⁻⁴⁸.
+  - S has exactly one positive root, checked by a Sturm count at line 35.
+
+The statement at line 411, "exact arithmetic only … no rounding occurs", is therefore now true. Lemma 5.2 is certified rigorously by `certificate.py`, and independently by both branch-and-bound programs.
+
+### Compilation and writing rules
+
+I copied the paper with `cp -r` to `/tmp/audit1r/compile` and ran `latexmk -pdf` (Latexmk 4.83, pdfTeX, TeX Live 2023).
+- Exit code 0; 14 pages.
+- No warnings, no undefined references, and no overfull or underfull boxes.
+- `pdftotext` of the rebuilt PDF is identical to that of the shipped `main.pdf`.
+- Metadata: Author "Paata Ivanisvili", Creator and Producer empty, no PTEX keys.
+
+The writing rules are still satisfied:
+- The only author is Paata Ivanisvili (line 41).
+- The only company names in `main.tex`, the PDF text and `code/` are on the acknowledgment line, now line 514: "This work was done with Grok Bot and Cursor agents."
+
+No further changes are required.
