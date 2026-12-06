@@ -83,7 +83,11 @@ verified (passed hostile audit and blind reconstruction)
 \[
 \E[\tau^*_2(\epsilon)]\le2n\,\mathrm{Tr}(\mathcal G)\,\lceil\log_2(1/\epsilon)\rceil\le2n^4\lceil\log_2(1/\epsilon)\rceil,
 \]
-with no factor $\log n$ and uniformly in $B$. Moreover $\mathrm{Tr}(\mathcal G)\le2n^2D$ and $\mathrm{Tr}(\mathcal G)\le2|E|\operatorname{Diam}(G)$, so $\E[\tau^*_2(\epsilon)]\le4n^3D\lceil\log_2(1/\epsilon)\rceil$ and $\E[\tau^*_2(\epsilon)]\le4n|E|\operatorname{Diam}(G)\lceil\log_2(1/\epsilon)\rceil$. Since $n^3D\le N^3D_G$, the first of these replaces $\log(N/\epsilon)$ by $\lceil\log_2(1/\epsilon)\rceil$ in the $p=2$ case $C\,N^3D_G\log(N/\epsilon)$ of \cite[Theorem~1.3(b)]{GPZ}, the question raised in \cite[Remark~5.6]{GPZ}; the second does the same for the bound $8n|E|\operatorname{Diam}(G)\log(N/\epsilon)$ displayed in \cite[Question~6.2]{GPZ}. At fixed $\epsilon$ the orders $n^4$ and $n^3D$ are attained, by the lower bounds of \cite{GPZ}.
+with no factor $\log n$ and uniformly in $B$. Moreover $\mathrm{Tr}(\mathcal G)\le2n^2D$ and $\mathrm{Tr}(\mathcal G)\le2|E|\operatorname{Diam}(G)$, so
+\[
+\E[\tau^*_2(\epsilon)]\le4n^3D\lceil\log_2(1/\epsilon)\rceil\qquad\text{and}\qquad\E[\tau^*_2(\epsilon)]\le4n|E|\operatorname{Diam}(G)\lceil\log_2(1/\epsilon)\rceil .
+\]
+Since $n^3D\le N^3D_G$, the first of these replaces $\log(N/\epsilon)$ by $\lceil\log_2(1/\epsilon)\rceil$ in the $p=2$ case $C\,N^3D_G\log(N/\epsilon)$ of \cite[Theorem~1.3(b)]{GPZ}, the question raised in \cite[Remark~5.6]{GPZ}; the second does the same for the bound $8n|E|\operatorname{Diam}(G)\log(N/\epsilon)$ displayed in \cite[Question~6.2]{GPZ}. At fixed $\epsilon$ the orders $n^4$ and $n^3D$ are attained, by the lower bounds of \cite{GPZ}.
 \item[(2)] (Interior degrees at most $2$.) If every interior vertex has degree at most $2$ in $G$ (boundary neighbours included), then for every $p\in(1,\infty)$, every $f_0$ and every $\epsilon\in(0,1)$, $\E[\tau^*_p(\epsilon)]\le2n^3\lceil\log_2(1/\epsilon)\rceil$. So the conjectured bound holds on such graphs, without $\log n$. With ``at most two interior neighbours'' in place of ``degree at most $2$'' this fails for $p\in(1,2)$, by the example in the quoted statement.
 \item[(3)] (A joint lower bound.) Let $G$ be the cycle $C_{n+1}$ with one boundary vertex $b$, $f_0(b)=0$ and $f_0=1$ on $V$. For every $p\in(1,\infty)$, every $n\ge33$ and every $\epsilon\in(0,\frac14]$ with $\log\frac1{2\epsilon}\le\frac{n^2}{1510}$,
 \[

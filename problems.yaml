@@ -954,7 +954,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal); paper final'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N071
@@ -969,7 +969,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal); paper final'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N072
@@ -984,7 +984,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answered by interpretation: L^p yes (liminf R^{−2/p}σ > 0 suffices); weak L^p yes under R^{−2/p}σ → ∞, which is sharp; Besov B^α_{∞,∞} no'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered by interpretation: L^p yes (liminf R^{−2/p}σ > 0 suffices); weak L^p yes under R^{−2/p}σ → ∞, which is sharp; Besov B^α_{∞,∞} no; paper final'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N073
