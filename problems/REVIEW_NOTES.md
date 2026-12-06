@@ -7,3 +7,12 @@
 - N084: Wang's hypothesis "harmonic on 4B" (openness file) vs "B(p,1)" (ATT file) — check arXiv:2609.11444.
 - N086: doubling-index conjecture not found in NPS 2005 itself; attributed through a later review.
 - N092: reading (i) unverified. N093: source uses \bar\nu for ν. N097: Landis survey author order differs. N100: attribution to Lin unconfirmed.
+
+## b3 (random zeros)
+- ICM hole constant misprint 3e²/4 → e²/4 used with footnote (N063, N076).
+- Catalog theorem numbers for NSV are one lower than arXiv v3 (cited); P031 "Theorem 4" is Theorem 1.5.
+- N063: yaml STILL OPEN vs openness block UNCLEAR (the 𝒮 part is solved) — CHECK status.
+- ICM Theorem 1.4 omits the centring (noted by Tsirelson). N076: uniformity of constants for α=2, α∈(4/3,2) not stated anywhere.
+- N065/N067/N066 (gef-basins problems): "Our progress" sections must be rewritten by the coordinator from AUDIT.md — currently
+  Theorem A is under audit and Theorem B is NOT yet claimed; do not state E N_z < 8/3 as a result until verified.
+- N080: source misprints the example's θ-set. Nishry's 2025 survey chapter not accessed.

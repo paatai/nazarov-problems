@@ -1,0 +1,70 @@
+% Nazarov problem collection -- N178
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N178. Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441, DOI 10.4171/JEMS/1247 \cite{KNRY}. Location: \S1, paragraph right after the Remarks to Theorem~1.1, p.~5 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We believe that, possibly up to a logarithmic in $\gamma$ correction, the result of Theorem~1.1 is sharp. It provides an indication that the presence of chemotaxis can significantly improve reaction rates if $\gamma\gg\log(M_0\epsilon)$. In particular, in the framework of (1.4), one can expect chemotaxis to provide significant improvement only if $\gamma$ is sufficiently large.
+\end{quote}
+\hfill --- \cite[\S1, p.~5]{KNRY}
+
+\subsection*{Precise restatement}
+System (1.4) of \cite{KNRY} in $\R^2$:
+\[
+\partial_t\rho_1-\Delta\rho_1+\chi\nabla\cdot\bigl(\rho_1\nabla(-\Delta)^{-1}\rho_2\bigr)=-\epsilon\rho_1\rho_2,\qquad \partial_t\rho_2=-\epsilon\rho_1\rho_2,
+\]
+with $\rho_2(x,0)=\theta\eta(x)$, $\eta\in C_0^\infty$ radial, $0\le\chi_{B_1}\le\eta\le1$ and $\eta$ close to $\chi_{B_1}$ in $L^1$; $\rho_1(\cdot,0)\ge0$ smooth, rapidly decaying, with $\int_{|x|\le L}\rho_1(x,0)\,dx\ge M_0$ and $\int_{|x|\le1}\rho_1(x,0)\,dx\ll M_0$ (1.5). Set $\gamma=\theta\chi$. The half-time $\tau_C$ (resp.\ $\tau_D$ when $\chi=0$) is the time by which the mass of $\rho_2$ has decreased by $\pi\theta/2$. Theorem~1.1: for radial data with $\chi\gamma/\epsilon\ge c>0$ and
+\[
+M_0\epsilon/\gamma,\ \gamma,\ M_0/\theta\ \ge B\qquad(1.6)
+\]
+($B=B(c)$ large), $\tau_C\lesssim L^2/\gamma+\log\gamma$; and if $\chi=0$ and $\rho_1(\cdot,0)$ is supported in $\{|x|\ge L/2\}$, then $\tau_D\gtrsim L^2/\log(\epsilon M_0)$.
+\begin{problem*}
+In the radial setting of Theorem~1.1, with $\rho_1(\cdot,0)$ located at distance $\sim L$ (e.g.\ supported in $\{|x|\ge L/2\}$) and under (1.6), prove the matching lower bound $\tau_C\gtrsim L^2/\gamma$, possibly up to a factor $\log\gamma$. More generally, is $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ up to lower-order terms, i.e.\ does chemotaxis give a substantial gain only when $\gamma\gg\log(M_0\epsilon)$?
+\end{problem*}
+The class of data and the meaning of ``sharp'' are not fixed in \cite{KNRY}; the above is the natural reading.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Upper bounds} \cite{KNRY}: $\tau_C\lesssim L^2/\gamma+\log\gamma$ (Theorem~1.1); a quarter of the initial mass of $\rho_2$ reacts by time $C_1L^2/\gamma$, with no $\log\gamma$ (Theorem~7.3); a remark after Theorem~7.3 sketches (without proof) how to get more than half after an additional time $\sim1$. The heuristics of \S2.2 give $\tau_C\sim L^2/\gamma$.
+\item \emph{Lower bounds} are known only without chemotaxis: $\tau_D\gtrsim L^2/\log(\epsilon M_0)$ \cite[Theorem~1.1, \S2.1]{KNRY}. No lower bound for $\tau_C$ has been proved.
+\item \emph{Follow-up papers} give only upper bounds or treat other models: Gong--Kiselev \cite{GK} (one dimension); De Andrade--Kiselev \cite{DAK} (a single density with fractional diffusion); An--Kiselev--Yao \cite{AKY} (flux-limited chemotaxis).
+\item \emph{Difficulty.} $\rho_2$, hence the drift, evolves in time, so a lower bound needs comparison with the strongest admissible radial drift (e.g.\ via the radial mass comparison principle, Proposition~4.2 of \cite{KNRY}).
+\item \emph{Most recent confirmation of openness.} The published version \cite{KNRY} (2023) keeps the sentence ``We believe that, possibly up to a logarithmic in $\gamma$ correction, the result of Theorem~1.1 is sharp''; no later statement or lower bound was found among the 17 citing works (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNRY} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), 2641--2696; arXiv:2004.06441.
+\bibitem{GK} Y.~Gong, A.~Kiselev, \emph{Chemotactic reaction enhancement in one dimension}, Commun.\ Math.\ Sci.\ \textbf{22} (2024); arXiv:2103.14623.
+\bibitem{DAK} C.~L.~De Andrade, A.~Kiselev, \emph{Chemotaxis and reactions in anomalous diffusion dynamics}, arXiv:2412.19940 (SIAM J.\ Math.\ Anal., 2026).
+\bibitem{AKY} J.~An, A.~Kiselev, Y.~Yao, \emph{Reaction enhancement by flux-limited chemotaxis}, J.\ Math.\ Biol.\ \textbf{92} (2026), article 57; arXiv:2508.13704.
+\end{thebibliography}
+\end{document}

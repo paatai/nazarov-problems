@@ -1,0 +1,128 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N116. The planar Barker--Larman problem}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
+proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S7,
+Problem~5, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from J.~A.~Barker, D.~G.~Larman,
+Discrete Math. \textbf{241} (2001), 79--96 \cite{BL01}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S7, p.~22]{ANRY23}:
+\begin{quote}
+Problem 5. ([BL]). Do there exist two convex bodies $K_1, K_2\subset\mathbb R^2$ containing the disc of radius 1 in their
+interiors such that for every $e\in S^1$,
+\[
+\mathrm{length}(K_1\cap(e^\perp+e)) = \mathrm{length}(K_2\cap(e^\perp+e))
+\]
+but $K_1\neq K_2$?
+
+We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
+\end{quote}
+Here [BL] $=$ \cite{BL01}.
+
+\subsection*{Precise restatement}
+Let $K_1,K_2\subset\R^2$ be convex bodies containing the closed unit disc $B$ in their interiors. For $e\in S^1$ the line
+$e^\perp+e=\{x:\langle x,e\rangle=1\}$ is tangent to the unit circle at $e$; let $\ell_{K}(e)$ be the length of the chord
+$K\cap(e^\perp+e)$.
+\begin{problem*}
+If $\ell_{K_1}(e)=\ell_{K_2}(e)$ for all $e\in S^1$, must $K_1=K_2$? (Equivalently: is there a counterexample?) The
+question is open also for bodies close to a disc.
+\end{problem*}
+Barker and Larman posed the question in every dimension: if convex bodies $K,L\subset\R^n$ contain $tB^n$ in their
+interiors and $\mathrm{vol}_{n-1}(K\cap H)=\mathrm{vol}_{n-1}(L\cap H)$ for every hyperplane $H$ tangent to $tB^n$, is
+$K=L$? In terms of the parallel section function $A_{K,\theta}(s)=\mathrm{vol}_{n-1}(K\cap(\theta^\perp+s\theta))$ the
+condition reads $A_{K,\theta}(t)=A_{L,\theta}(t)$ for all $\theta\in S^{n-1}$ \cite{FRSY26}.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{One body a disc.} A planar convex body all of whose chords on lines supporting a disc have the same length
+must be a disc \cite{BL01} (as recalled in \cite{YZ17}); the case where $K_2$ is a centred disc was proved in 1951 by
+Santal\'o \cite{San51}, who also proved an analogue for convex bodies on the sphere $S^2$ \cite{HR26}.
+\item \textbf{Barker--Larman's variants} \cite{BL01} (as summarized in \cite{HR26,FRSY26}): in dimension $2$ the bodies are
+equal if the condition holds for all lines at distance between $1-\varepsilon$ and $1$ from the origin; a similar result
+holds in odd dimensions; for sections by subspaces of codimension larger than $1$ the problem is solved affirmatively;
+in odd dimensions, equality of the parallel section functions for infinitely many values of $t$ implies $K=L$.
+\item \textbf{Special classes.} Polytopes in $\R^n$: positive answer, Yaskin \cite{Yas11}. Two discs: in $\R^2$ the answer is
+positive if the condition holds for two discs, neither contained in the other (Yaskin--Zhang \cite{YZ17}). Dimension $3$
+with $K_2=rB^3$ and equal volumes: Yaskin--Yaskina \cite{YY15}. A polygon is uniquely determined by the lengths of its
+sections by lines supporting a piecewise-analytic hedgehog in its interior (Matthews \cite{Mat26}).
+\item \textbf{Many distances.} Fish--Ryabogin--Sun--Yaskin \cite[Theorem~6.2]{FRSY26}: if $K,L\subset\R^n$, $n\ge2$, contain
+the origin in their interiors, $a=\min_{u\in S^{n-1}}\min\{\rho_K(u),\rho_L(u)\}$, and $A_{K,\theta}(t)=A_{L,\theta}(t)$
+for all $\theta$ and all $t$ in an infinite set $T\subset(-a,a)$ with an accumulation point in $(-a,a)$, then $K=L$.
+This answers Barker--Larman's question for even dimensions.
+\item \textbf{Constant sections in $\R^4$.} Haddad--Ryabogin \cite{HR26}: a symmetric convex body of revolution in $\R^4$
+containing $B^4$ whose sections by hyperplanes tangent to $B^4$ have constant area $A$ is a ball, provided
+$\frac1\pi\arctan((3A/(4\pi))^{1/3})$ satisfies certain continued-fraction conditions; the set of such $A$ has positive
+Hausdorff dimension. Haddad \cite{Had26} gives an approximate counterexample in $\R^4$: for $\lambda_0=4\sqrt3\,\pi$ there
+are convex bodies $K_{\lambda,N}$ whose tangent sections have area within $c|\lambda-\lambda_0|^{N+1}$ of $\lambda$ while
+outradius minus inradius exceeds $C|\lambda-\lambda_0|$; for instance a body with outradius and inradius differing by more
+than $0.176$ whose section areas oscillate by less than $3\times10^{-7}$. Convergence as $N\to\infty$ is left open.
+\item \textbf{Linearization at a disc} (catalogue remark): for bodies close to the disc of radius $R>1$, the linearized
+operator is $f\mapsto f(\theta+\beta)+f(\theta-\beta)$ with $\cos\beta=1/R$; its multiplier on frequency $m$ is
+$2\cos(m\beta)$. It is invertible if $\beta/\pi=p/q$ with $q$ odd, has an infinite kernel if $q$ is even, and has small
+divisors if $\beta/\pi$ is irrational.
+\item \textbf{Most recent confirmation of openness:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
+following problem, posed by Barker and Larman [7], remains open even in the plane.'' Haddad--Ryabogin \cite[\S1]{HR26}
+(May 2026): ``Despite its simple formulation this problem remains open in general.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{FRSY26}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[BL01]{BL01} J.~A.~Barker, D.~G.~Larman, \emph{Determination of convex bodies by certain sets of sectional volumes},
+Discrete Math. \textbf{241} (2001), 79--96, DOI 10.1016/S0012-365X(01)00111-X.
+\bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
+section functions}, arXiv:2610.10229 (2026).
+\bibitem[Had26]{Had26} J.~Haddad, \emph{An approximate counterexample to the Barker--Larman problem in dimension $4$},
+arXiv:2609.10257 (2026).
+\bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, arXiv:2605.00299
+(2026).
+\bibitem[Mat26]{Mat26} B.~Matthews, \emph{Hedgehog reconstruction of polygons: non-central sections and slabs}, Canad.
+Math. Bull. (2026), DOI 10.4153/S0008439526102355.
+\bibitem[San51]{San51} L.~A.~Santal\'o, \emph{Dos propiedades caracter\'isticas de los c\'irculos sobre la superficie
+esf\'erica}, Math. Notae \textbf{11} (1951), 73--78.
+\bibitem[Yas11]{Yas11} V.~Yaskin, \emph{Unique determination of convex polytopes by non-central sections}, Math. Ann.
+\textbf{349} (2011), 647--655, DOI 10.1007/s00208-010-0538-y.
+\bibitem[YY15]{YY15} V.~Yaskin, M.~Yaskina, \emph{Thick sections of convex bodies}, Adv. in Appl. Math. \textbf{71}
+(2015), 174--189, DOI 10.1016/j.aam.2015.09.010.
+\bibitem[YZ17]{YZ17} V.~Yaskin, N.~Zhang, \emph{Non-central sections of convex bodies}, Israel J. Math. \textbf{220}
+(2017), 763--790, DOI 10.1007/s11856-017-1532-9; arXiv:1509.08174.
+\end{thebibliography}
+\end{document}

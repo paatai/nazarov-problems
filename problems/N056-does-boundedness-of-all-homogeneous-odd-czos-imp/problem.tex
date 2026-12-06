@@ -1,0 +1,71 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N056. Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016); \S1 Introduction, p.~3 \cite{JN16}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Together with Maria Carmen Reguera and Xavier Tolsa \cite{JNRT20}, we recently showed that the Mateu-Prat-Verdera characterization for the boundedness of the Riesz transform continues to hold in the case $s\in(d-1,d)$. It is an open problem whether the boundedness of the $s$-Riesz transform is equivalent to the Wolff energy condion [sic] [$\mathcal W_2(\mu,Q)\le C\mu(Q)$] if $s\in(1,d-1)\setminus\N$. An interesting intermediate problem would be to show that the $L^2(\mu)$ boundedness of all \emph{homogeneous} CZOs is enough to conclude that [$\mathcal W_2(\mu,Q)\le C\mu(Q)$] holds.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~3]{JN16}
+
+\subsection*{Precise restatement}
+Fix $d\ge1$ and $s\in(0,d)$. In \cite{JN16}, a smooth $s$-dimensional CZ kernel is an odd $K:\R^d\setminus\{0\}\to\R$ with $|K(x)|\le|x|^{-s}$ and $|\nabla K(x)|\le|x|^{-s-1}$; all such operators are bounded in $L^2(\mu)$ if for some $C$ and every such $K$, $\sup_{\varepsilon>0}\int\bigl|\int_{\R^d\setminus B(x,\varepsilon)}K(x-y)f(y)\,d\mu(y)\bigr|^2d\mu(x)\le C\|f\|^2_{L^2(\mu)}$ for all $f\in L^2(\mu)$. The Wolff energy of a cube $Q$ is
+\[\mathcal W_2(\mu,Q)=\int_Q\int_0^\infty\Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigr)^2\frac{dr}{r}\,d\mu(x).\]
+\begin{problem*}
+Let $d\ge3$, $s\in(1,d-1)\setminus\Z$, and let $\mu$ be a non-atomic locally finite Borel measure on $\R^d$. Suppose that the above bound holds, with one constant $C$, for every \emph{homogeneous} kernel $K(x)=\Omega(x/|x|)\,|x|^{-s}$, $\Omega\in C^1(S^{d-1})$ odd, normalized so that $K$ is a smooth $s$-dimensional CZ kernel. Must $\mathcal W_2(\mu,Q)\le C'\mu(Q)$ hold for every cube $Q\subset\R^d$?
+\end{problem*}
+(For $s\in(0,1)$ and $s\in(d-1,d)$ the answer is yes, since the homogeneous class contains the Riesz kernel $x/|x|^{s+1}$; see below.)
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{All smooth odd kernels:} Jaye--Nazarov \cite[Theorem~1.1]{JN16}: for $s\notin\Z$ and non-atomic $\mu$, all $s$-dimensional CZOs are bounded in $L^2(\mu)$ if and only if $\mathcal W_2(\mu,Q)\le C\mu(Q)$ for all cubes $Q$. Sufficiency is essentially due to Mateu--Prat--Verdera \cite{MPV05} (see also \cite{ENV10}). The proof of necessity uses non-homogeneous, scale-localized kernels, so it does not answer the homogeneous question; with homogeneous kernels only, blow-up limits are measures reflectionless for every odd homogeneous kernel, and these would have to be classified.
+\item \emph{The Riesz kernel alone:} boundedness of the $s$-Riesz transform implies the Wolff energy bound for $s\in(0,1)$ (Mateu--Prat--Verdera \cite{MPV05}) and for $s\in(d-1,d)$ (Jaye--Nazarov--Reguera--Tolsa \cite{JNRT20}). This is open for $s\in(1,d-1)\setminus\Z$ (problem N041).
+\item \emph{Another intermediate class:} Jaye--Nazarov--Tolsa \cite[Theorem~1.3]{JNT18}: for $s\notin\Z$, boundedness of all singular integrals with Mattila--Preiss kernels $K(x)=\frac{x}{|x|^{s+1}}\psi(|x|)$, $|\psi^{(k)}(t)|\le C_kt^{-k}$, already implies the Wolff energy bound. This class meets the homogeneous class only in the Riesz kernel.
+\item \emph{Most recent confirmation of openness:} the source \cite{JN16}; the only work citing it in OpenAlex, Hoffman--Jaye \cite{HJ25}, does not address the question (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016).
+\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293.
+\bibitem{MPV05} J.~Mateu, L.~Prat, J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J.\ Reine Angew.\ Math.\ \textbf{578} (2005), 201--223.
+\bibitem{ENV10} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc.\ London Math.\ Soc.\ (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{HJ25} J.~Hoffman, B.~Jaye, \emph{On singular integrals and quantitative rectifiability in parabolic space and the Heisenberg group}, arXiv:2510.26934 (2025, revised 2026).
+\end{thebibliography}
+\end{document}

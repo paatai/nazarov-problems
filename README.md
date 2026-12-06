@@ -33,16 +33,16 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N020 | the one-sided (separated) bump conjecture | Nazarov–Reznikov–Volberg (2013) | UNCLEAR | No progress yet. | [PDF](problems/N020-the-one-sided-separated-bump-conjecture/problem.pdf) |
 | N021 | can the ε-integrability restriction in Theorem 3.1 be removed? | Nazarov–Reznikov–Volberg (2013) | UNCLEAR | No progress yet. | [PDF](problems/N021-can-the-integrability-restriction-in-theorem-3-1/problem.pdf) |
 | N022 | does the Bellman function B with properties (27) exist? | Nazarov–Reznikov–Volberg (2013) | STILL OPEN | No progress yet. | [PDF](problems/N022-does-the-bellman-function-b-with-properties-27-e/problem.pdf) |
-| N023 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | Ivanisvili–Jaye–Nazarov (2013) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N024 | is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | Ivanisvili–Jaye–Nazarov (2013) | STILL OPEN | No progress yet. | (pending) |
-| N026 | does allowing multipliers \(\|\varepsilon_J\|\le1\) instead of \(\pm1\) change the weighted weak-type norm? | Nazarov–Reznikov–Vasyunin–Volberg (2015) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N027 | a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | Nazarov–Reznikov–Vasyunin–Volberg (2015) | STILL OPEN | No progress yet. | (pending) |
-| N028 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | Lerner–Nazarov (2015) | UNCLEAR | No progress yet. | (pending) |
-| N029 | the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\) | Ivanisvili–Jaye–Nazarov (2016) | STILL OPEN | No progress yet. | (pending) |
-| N031 | better matrix-weighted estimates for (positive) sparse operators | Nazarov–Petermichl–Treil–Volberg (2017) | STILL OPEN | No progress yet. | (pending) |
-| N032 | does scalar sparse domination imply convex body domination? | Nazarov–Petermichl–Treil–Volberg (2017) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N033 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | Nazarov–Vasyunin–Volberg (2022) | STILL OPEN | No progress yet. | (pending) |
-| N034 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | Nazarov–Vasyunin–Volberg (2022) | STILL OPEN | No progress yet. | (pending) |
+| N023 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | Ivanisvili–Jaye–Nazarov (2013) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N023-lerner-s-inequality-for-the-centered-maximal-fun/problem.pdf) |
+| N024 | is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | Ivanisvili–Jaye–Nazarov (2013) | STILL OPEN | No progress yet. | [PDF](problems/N024-is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu/problem.pdf) |
+| N026 | does allowing multipliers \(\|\varepsilon_J\|\le1\) instead of \(\pm1\) change the weighted weak-type norm? | Nazarov–Reznikov–Vasyunin–Volberg (2015) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N026-does-allowing-multipliers-j-1-instead-of-1-chang/problem.pdf) |
+| N027 | a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | Nazarov–Reznikov–Vasyunin–Volberg (2015) | STILL OPEN | No progress yet. | [PDF](problems/N027-a-bellman-function-for-the-weighted-weak-type-es/problem.pdf) |
+| N028 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | Lerner–Nazarov (2015) | UNCLEAR | No progress yet. | [PDF](problems/N028-what-information-is-lost-when-calder-n-zygmund-o/problem.pdf) |
+| N029 | the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\) | Ivanisvili–Jaye–Nazarov (2016) | STILL OPEN | No progress yet. | [PDF](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf) |
+| N031 | better matrix-weighted estimates for (positive) sparse operators | Nazarov–Petermichl–Treil–Volberg (2017) | STILL OPEN | No progress yet. | [PDF](problems/N031-better-matrix-weighted-estimates-for-positive-sp/problem.pdf) |
+| N032 | does scalar sparse domination imply convex body domination? | Nazarov–Petermichl–Treil–Volberg (2017) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N032-does-scalar-sparse-domination-imply-convex-body/problem.pdf) |
+| N033 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | Nazarov–Vasyunin–Volberg (2022) | STILL OPEN | No progress yet. | [PDF](problems/N033-the-exact-constant-c-in-b-c-on-3-chang-wilson-wo/problem.pdf) |
+| N034 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | Nazarov–Vasyunin–Volberg (2022) | STILL OPEN | No progress yet. | [PDF](problems/N034-what-is-b-on-1-3/problem.pdf) |
 
 ### Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
 
@@ -60,14 +60,14 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N049 | Hofmann's local Tb problem without buffering, super-duality range | Hytönen–Nazarov (2012) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N049-hofmann-s-local-tb-problem-without-buffering-sup/problem.pdf) |
 | N050 | Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version | Nazarov–Tolsa–Volberg (2012) | STILL OPEN | No progress yet. | [PDF](problems/N050-rectifiability-from-a-bounded-n-riesz-transform/problem.pdf) |
 | N051 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | Jaye–Nazarov (2013) | STILL OPEN | No progress yet. | [PDF](problems/N051-flatness-of-ad-regular-reflectionless-measures-f/problem.pdf) |
-| N052 | Classification of reflectionless measures for the \(s\)-Riesz transform | Jaye–Nazarov (2013) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N053 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | Jaye–Nazarov (2013) | STILL OPEN | No progress yet. | (pending) |
-| N054 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | Jaye–Nazarov (2014) | STILL OPEN | No progress yet. | (pending) |
-| N055 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | Jaye–Nazarov (2015) | STILL OPEN | No progress yet. | (pending) |
-| N056 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | Jaye–Nazarov (2016) | STILL OPEN | No progress yet. | (pending) |
-| N058 | Direct proof of the implications between square-function and SIO boundedness | Jaye–Nazarov–Tolsa (2016) | UNCLEAR | No progress yet. | (pending) |
-| N059 | Structure of \(\varphi\)-symmetric measures | Jaye–Nazarov–Tolsa (2016) | STILL OPEN | No progress yet. | (pending) |
-| N060 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | Jaye–Nazarov–Reguera–Tolsa (2016) | STILL OPEN | No progress yet. | (pending) |
+| N052 | Classification of reflectionless measures for the \(s\)-Riesz transform | Jaye–Nazarov (2013) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N052-classification-of-reflectionless-measures-for-th/problem.pdf) |
+| N053 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | Jaye–Nazarov (2013) | STILL OPEN | No progress yet. | [PDF](problems/N053-an-ad-regular-purely-unrectifiable-measure-with/problem.pdf) |
+| N054 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | Jaye–Nazarov (2014) | STILL OPEN | No progress yet. | [PDF](problems/N054-measures-in-c-whose-principal-value-cauchy-trans/problem.pdf) |
+| N055 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | Jaye–Nazarov (2015) | STILL OPEN | No progress yet. | [PDF](problems/N055-growth-at-infinity-of-nonzero-reflectionless-mea/problem.pdf) |
+| N056 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | Jaye–Nazarov (2016) | STILL OPEN | No progress yet. | [PDF](problems/N056-does-boundedness-of-all-homogeneous-odd-czos-imp/problem.pdf) |
+| N058 | Direct proof of the implications between square-function and SIO boundedness | Jaye–Nazarov–Tolsa (2016) | UNCLEAR | No progress yet. | [PDF](problems/N058-direct-proof-of-the-implications-between-square/problem.pdf) |
+| N059 | Structure of \(\varphi\)-symmetric measures | Jaye–Nazarov–Tolsa (2016) | STILL OPEN | No progress yet. | [PDF](problems/N059-structure-of-symmetric-measures/problem.pdf) |
+| N060 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | Jaye–Nazarov–Reguera–Tolsa (2016) | STILL OPEN | No progress yet. | [PDF](problems/N060-full-description-of-reflectionless-measures-for/problem.pdf) |
 
 ### Random analytic functions and random zeros
 
@@ -87,10 +87,10 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N072 | Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$ | Nazarov–Sodin (2010) | STILL OPEN | No progress yet. | [PDF](problems/N072-normality-for-h-c-l-2-0-1-0/problem.pdf) |
 | N073 | Zeros as weakly correlated perturbations of the lattice | Nazarov–Sodin (2010) | STILL OPEN | No progress yet. | [PDF](problems/N073-zeros-as-weakly-correlated-perturbations-of-the/problem.pdf) |
 | N076 | Exact constants in the Jancovici–Lebowitz–Manificat law | Nazarov–Sodin (2010) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N076-exact-constants-in-the-jancovici-lebowitz-manifi/problem.pdf) |
-| N077 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | Nazarov–Sodin (2010) | STILL OPEN | No progress yet. | (pending) |
-| N078 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | Nazarov–Sodin (2010) | STILL OPEN | No progress yet. | (pending) |
-| N079 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | Nazarov–Nishry–Sodin (2013) | UNCLEAR | No progress yet. | (pending) |
-| N080 | Sharp exponent in the distributional inequality for Rademacher Fourier series | Nazarov–Nishry–Sodin (2013) | STILL OPEN | No progress yet. | (pending) |
+| N077 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | Nazarov–Sodin (2010) | STILL OPEN | No progress yet. | [PDF](problems/N077-tsirelson-s-moderate-deviations-under-the-natura/problem.pdf) |
+| N078 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | Nazarov–Sodin (2010) | STILL OPEN | No progress yet. | [PDF](problems/N078-large-and-huge-deviations-for-smooth-linear-stat/problem.pdf) |
+| N079 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | Nazarov–Nishry–Sodin (2013) | UNCLEAR | No progress yet. | [PDF](problems/N079-range-of-gaussian-taylor-series-in-the-critical/problem.pdf) |
+| N080 | Sharp exponent in the distributional inequality for Rademacher Fourier series | Nazarov–Nishry–Sodin (2013) | STILL OPEN | No progress yet. | [PDF](problems/N080-sharp-exponent-in-the-distributional-inequality/problem.pdf) |
 
 ### Nodal sets, eigenfunctions and unique continuation
 
@@ -125,14 +125,14 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N106 | symmetric Mahler conjecture | Nazarov–Petrov–Ryabogin–Zvavitch (2009) | UNCLEAR | No progress yet. | [PDF](problems/N106-symmetric-mahler-conjecture/problem.pdf) |
 | N107 | fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | Fish–Nazarov–Ryabogin–Zvavitch (2010) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N107-fixed-and-periodic-points-of-the-intersection-bo/problem.pdf) |
 | N108 | fixed points of the projection body operator | Fish–Nazarov–Ryabogin–Zvavitch (2010) | STILL OPEN | No progress yet. | [PDF](problems/N108-fixed-points-of-the-projection-body-operator/problem.pdf) |
-| N109 | Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | Nazarov–Ryabogin–Zvavitch (2011) | STILL OPEN | No progress yet. | (pending) |
-| N110 | constant maximal sections together with constant projections | Nazarov–Ryabogin–Zvavitch (2011) | STILL OPEN | No progress yet. | (pending) |
-| N112 | the fifth Busemann–Petty problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2021) | STILL OPEN | No progress yet. | (pending) |
-| N113 | the eighth Busemann–Petty problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2021) | STILL OPEN | No progress yet. | (pending) |
-| N114 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | (pending) |
-| N115 | Gardner's Problem 7.6 (uniqueness) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | (pending) |
-| N116 | the planar Barker–Larman problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | (pending) |
-| N118 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | (pending) |
+| N109 | Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | Nazarov–Ryabogin–Zvavitch (2011) | STILL OPEN | No progress yet. | [PDF](problems/N109-bonnesen-klee-uniqueness-from-maximal-sections-a/problem.pdf) |
+| N110 | constant maximal sections together with constant projections | Nazarov–Ryabogin–Zvavitch (2011) | STILL OPEN | No progress yet. | [PDF](problems/N110-constant-maximal-sections-together-with-constant/problem.pdf) |
+| N112 | the fifth Busemann–Petty problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2021) | STILL OPEN | No progress yet. | [PDF](problems/N112-the-fifth-busemann-petty-problem/problem.pdf) |
+| N113 | the eighth Busemann–Petty problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2021) | STILL OPEN | No progress yet. | [PDF](problems/N113-the-eighth-busemann-petty-problem/problem.pdf) |
+| N114 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N114-gardner-s-problem-7-6-existence-constant-perimet/problem.pdf) |
+| N115 | Gardner's Problem 7.6 (uniqueness) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N115-gardner-s-problem-7-6-uniqueness/problem.pdf) |
+| N116 | the planar Barker–Larman problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N116-the-planar-barker-larman-problem/problem.pdf) |
+| N118 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf) |
 | N120 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | (pending) |
 | N121 | other size functionals and other pairs of centers (A25 in general) | Nazarov–Ryabogin–Yaskin (2023) | PARTIALLY SOLVED | No progress yet. | (pending) |
 | N122 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | Arman et al. (2024) | STILL OPEN | No progress yet. | (pending) |
@@ -149,19 +149,19 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N129 | Sharp constant in Turán's lemma | Nazarov (1992) | STILL OPEN | No progress yet. | [PDF](problems/N129-sharp-constant-in-tur-n-s-lemma/problem.pdf) |
 | N130 | One-sided uncertainty principle for decay in distribution | Nazarov (1992) | STILL OPEN | No progress yet. | [PDF](problems/N130-one-sided-uncertainty-principle-for-decay-in-dis/problem.pdf) |
 | N131 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | Nazarov (1993) | STILL OPEN | No progress yet. | [PDF](problems/N131-sharp-exponent-in-the-amrein-berthier-nazarov-in/problem.pdf) |
-| N132 | Quantitative Zygmund theorem for a union of two Zygmund spectra | Nazarov (1993) | STILL OPEN | No progress yet. | (pending) |
-| N133 | Optimal exponent β* in the quantitative Zygmund theorem | Nazarov (1993) | STILL OPEN | No progress yet. | (pending) |
-| N134 | Semi-one-sided uniqueness without the logarithmic factor | Nazarov (1993) | STILL OPEN | No progress yet. | (pending) |
-| N135 | Can L_λ/log²λ converge for a polygon with an irrational slope? | Nazarov–Podkorytov (1995) | STILL OPEN | No progress yet. | (pending) |
-| N136 | Do the almost-sure liminf and limsup coincide (ω = Ω)? | Nazarov–Podkorytov (1995) | STILL OPEN | No progress yet. | (pending) |
-| N137 | Discrete versus continuous Dirichlet kernels for convex domains | Nazarov–Podkorytov (1995) | STILL OPEN | No progress yet. | (pending) |
-| N138 | Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1 | Nazarov (1995) | STILL OPEN | No progress yet. | (pending) |
-| N139 | Is U(𝕋) large for Bessel systems with ∫\|ψ_j\| ≥ β? | Nazarov (1997) | STILL OPEN | No progress yet. | (pending) |
-| N140 | Is H^∞(𝔻) large in H²(𝔻)? | Nazarov (1997) | STILL OPEN | No progress yet. | (pending) |
-| N141 | Duality characterization of large spaces (believed false by the author) | Nazarov (1997) | STILL OPEN | No progress yet. | (pending) |
-| N142 | Is largeness determined by finite subsystems? | Nazarov (1997) | STILL OPEN | No progress yet. | (pending) |
-| N143 | Bounding the Bang degree by the degree or by the Bernstein degree | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | (pending) |
-| N144 | Calculus of the Bang degree | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | (pending) |
+| N132 | Quantitative Zygmund theorem for a union of two Zygmund spectra | Nazarov (1993) | STILL OPEN | No progress yet. | [PDF](problems/N132-quantitative-zygmund-theorem-for-a-union-of-two/problem.pdf) |
+| N133 | Optimal exponent β* in the quantitative Zygmund theorem | Nazarov (1993) | STILL OPEN | No progress yet. | [PDF](problems/N133-optimal-exponent-in-the-quantitative-zygmund-the/problem.pdf) |
+| N134 | Semi-one-sided uniqueness without the logarithmic factor | Nazarov (1993) | STILL OPEN | No progress yet. | [PDF](problems/N134-semi-one-sided-uniqueness-without-the-logarithmi/problem.pdf) |
+| N135 | Can L_λ/log²λ converge for a polygon with an irrational slope? | Nazarov–Podkorytov (1995) | STILL OPEN | No progress yet. | [PDF](problems/N135-can-l-log-converge-for-a-polygon-with-an-irratio/problem.pdf) |
+| N136 | Do the almost-sure liminf and limsup coincide (ω = Ω)? | Nazarov–Podkorytov (1995) | STILL OPEN | No progress yet. | [PDF](problems/N136-do-the-almost-sure-liminf-and-limsup-coincide/problem.pdf) |
+| N137 | Discrete versus continuous Dirichlet kernels for convex domains | Nazarov–Podkorytov (1995) | STILL OPEN | No progress yet. | [PDF](problems/N137-discrete-versus-continuous-dirichlet-kernels-for/problem.pdf) |
+| N138 | Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1 | Nazarov (1995) | STILL OPEN | No progress yet. | [PDF](problems/N138-littlewood-type-l-inequality-for-1-separated-rea/problem.pdf) |
+| N139 | Is U(𝕋) large for Bessel systems with ∫\|ψ_j\| ≥ β? | Nazarov (1997) | STILL OPEN | No progress yet. | [PDF](problems/N139-is-u-large-for-bessel-systems-with-j/problem.pdf) |
+| N140 | Is H^∞(𝔻) large in H²(𝔻)? | Nazarov (1997) | STILL OPEN | No progress yet. | [PDF](problems/N140-is-h-large-in-h/problem.pdf) |
+| N141 | Duality characterization of large spaces (believed false by the author) | Nazarov (1997) | STILL OPEN | No progress yet. | [PDF](problems/N141-duality-characterization-of-large-spaces-believe/problem.pdf) |
+| N142 | Is largeness determined by finite subsystems? | Nazarov (1997) | STILL OPEN | No progress yet. | [PDF](problems/N142-is-largeness-determined-by-finite-subsystems/problem.pdf) |
+| N143 | Bounding the Bang degree by the degree or by the Bernstein degree | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | [PDF](problems/N143-bounding-the-bang-degree-by-the-degree-or-by-the/problem.pdf) |
+| N144 | Calculus of the Bang degree | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | [PDF](problems/N144-calculus-of-the-bang-degree/problem.pdf) |
 | N145 | Invariance of the Bang degree under real-analytic diffeomorphisms | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | (pending) |
 | N146 | Level sets of logarithmic potentials and the "ideal" bound \|E\|^c | Borichev–Nazarov–Sodin (2003) | STILL OPEN | No progress yet. | (pending) |
 | N147 | Disc version with capacity | Borichev–Nazarov–Sodin (2003) | UNCLEAR | No progress yet. | (pending) |
@@ -190,17 +190,17 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 
 | ID | Problem | Source (year) | Literature status | Our progress | PDF |
 |---|---|---|---|---|---|
-| N164 | Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | Kiselev–Nazarov–Volberg (2006) | STILL OPEN | No progress yet. | (pending) |
-| N165 | Sharpness of the KNV double-exponential gradient bound for critical SQG | Kiselev–Nazarov–Volberg (2006) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N166 | The WAT conjecture | Nazarov–Shapiro (2007) | STILL OPEN | No progress yet. | (pending) |
-| N167 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | Nazarov–Shapiro (2007) | STILL OPEN | No progress yet. | (pending) |
-| N169 | Finite-time blow-up for inviscid SQG from smooth data | Kiselev–Nazarov–Shterenberg (2008) | STILL OPEN | No progress yet. | (pending) |
-| N170 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | Kiselev–Nazarov–Shterenberg (2008) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N171 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | Kiselev–Nazarov–Shterenberg (2008) | STILL OPEN | No progress yet. | (pending) |
-| N174 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | Frazier–Nazarov–Verbitsky (2014) | STILL OPEN | No progress yet. | (pending) |
-| N177 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | Gordon–Moroz–Nazarov (2019) | UNCLEAR | No progress yet. | (pending) |
-| N178 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | (pending) |
-| N179 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | (pending) |
+| N164 | Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | Kiselev–Nazarov–Volberg (2006) | STILL OPEN | No progress yet. | [PDF](problems/N164-global-regularity-or-blow-up-for-supercritical-d/problem.pdf) |
+| N165 | Sharpness of the KNV double-exponential gradient bound for critical SQG | Kiselev–Nazarov–Volberg (2006) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N165-sharpness-of-the-knv-double-exponential-gradient/problem.pdf) |
+| N166 | The WAT conjecture | Nazarov–Shapiro (2007) | STILL OPEN | No progress yet. | [PDF](problems/N166-the-wat-conjecture/problem.pdf) |
+| N167 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | Nazarov–Shapiro (2007) | STILL OPEN | No progress yet. | [PDF](problems/N167-characterize-the-strongly-asymptotically-toeplit/problem.pdf) |
+| N169 | Finite-time blow-up for inviscid SQG from smooth data | Kiselev–Nazarov–Shterenberg (2008) | STILL OPEN | No progress yet. | [PDF](problems/N169-finite-time-blow-up-for-inviscid-sqg-from-smooth/problem.pdf) |
+| N170 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | Kiselev–Nazarov–Shterenberg (2008) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N170-uniqueness-of-rough-data-l-p-solutions-of-the-cr/problem.pdf) |
+| N171 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | Kiselev–Nazarov–Shterenberg (2008) | STILL OPEN | No progress yet. | [PDF](problems/N171-continuity-at-t-0-in-h-r-0-r-12-for-the-critical/problem.pdf) |
+| N174 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | Frazier–Nazarov–Verbitsky (2014) | STILL OPEN | No progress yet. | [PDF](problems/N174-a-probabilistic-proof-of-the-conditional-gauge-u/problem.pdf) |
+| N177 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | Gordon–Moroz–Nazarov (2019) | UNCLEAR | No progress yet. | [PDF](problems/N177-a-uniform-upper-bound-for-the-extremal-solution/problem.pdf) |
+| N178 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | [PDF](problems/N178-sharpness-of-the-chemotactic-half-time-bound-c-l/problem.pdf) |
+| N179 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | [PDF](problems/N179-free-l-1-l-bound-for-the-fokker-planck-flow-with/problem.pdf) |
 | N180 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
 | N181 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
 | N182 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | Nazarov–Zumbrun (2022) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | (pending) |
@@ -232,25 +232,25 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N207 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | Ivanisvili–Nazarov–Volberg (2017) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N207-best-constants-c-p-t-p-in-the-l-p-poincar-sobole/problem.pdf) |
 | N209 | Is the two-point Bellman condition necessary for gradient inequalities on the cube? | Ivanisvili–Nazarov–Volberg (2017) | STILL OPEN | No progress yet. | [PDF](problems/N209-is-the-two-point-bellman-condition-necessary-for/problem.pdf) |
 | N210 | Exponentially many maximal self-avoiding paths (non-directed case) | Duminil-Copin et al. (2018) | STILL OPEN | No progress yet. | [PDF](problems/N210-exponentially-many-maximal-self-avoiding-paths-n/problem.pdf) |
-| N211 | Countable value sets and unbounded weights | Duminil-Copin et al. (2018) | STILL OPEN | No progress yet. | (pending) |
-| N212 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | Ivanisvili–Nazarov (2019) | UNCLEAR | No progress yet. | (pending) |
-| N213 | Heat smoothing conjecture (Mendel–Naor), real-valued case | Ivanisvili–Nazarov (2019) | STILL OPEN | No progress yet. | (pending) |
-| N214 | Uniqueness of global solutions (one force, one solution) in weak disorder | Hurth–Khanin–Lameda–Nazarov (2021) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N215 | Factorization formula in the fully continuous setting | Hurth–Khanin–Lameda–Nazarov (2021) | STILL OPEN | No progress yet. | (pending) |
-| N216 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | Hurth–Khanin–Lameda–Nazarov (2021) | PARTIALLY SOLVED | No progress yet. | (pending) |
-| N217 | Monotonicity in p of the ε-consensus time (absolute constant) | Amir–Nazarov–Peres (2025) | STILL OPEN | No progress yet. | (pending) |
-| N218 | Convergence time to the p-harmonic extension with boundary | Amir–Nazarov–Peres (2025) | PARTIALLY SOLVED | No progress yet. | (pending) |
+| N211 | Countable value sets and unbounded weights | Duminil-Copin et al. (2018) | STILL OPEN | No progress yet. | [PDF](problems/N211-countable-value-sets-and-unbounded-weights/problem.pdf) |
+| N212 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | Ivanisvili–Nazarov (2019) | UNCLEAR | No progress yet. | [PDF](problems/N212-weissler-s-conjecture-on-the-hamming-cube-comple/problem.pdf) |
+| N213 | Heat smoothing conjecture (Mendel–Naor), real-valued case | Ivanisvili–Nazarov (2019) | STILL OPEN | No progress yet. | [PDF](problems/N213-heat-smoothing-conjecture-mendel-naor-real-value/problem.pdf) |
+| N214 | Uniqueness of global solutions (one force, one solution) in weak disorder | Hurth–Khanin–Lameda–Nazarov (2021) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N214-uniqueness-of-global-solutions-one-force-one-sol/problem.pdf) |
+| N215 | Factorization formula in the fully continuous setting | Hurth–Khanin–Lameda–Nazarov (2021) | STILL OPEN | No progress yet. | [PDF](problems/N215-factorization-formula-in-the-fully-continuous-se/problem.pdf) |
+| N216 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | Hurth–Khanin–Lameda–Nazarov (2021) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N216-tails-of-ln-z-and-growth-of-the-moments-of-z/problem.pdf) |
+| N217 | Monotonicity in p of the ε-consensus time (absolute constant) | Amir–Nazarov–Peres (2025) | STILL OPEN | No progress yet. | [PDF](problems/N217-monotonicity-in-p-of-the-consensus-time-absolute/problem.pdf) |
+| N218 | Convergence time to the p-harmonic extension with boundary | Amir–Nazarov–Peres (2025) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N218-convergence-time-to-the-p-harmonic-extension-wit/problem.pdf) |
 
 ### Problems from Nazarov's own problem page
 
 | ID | Problem | Source (year) | Literature status | Our progress | PDF |
 |---|---|---|---|---|---|
-| N227 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | Nazarov (web page) (2008) | UNCLEAR | No progress yet. | (pending) |
-| N228 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N229 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and \|f\|\|g\| integrable? | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N230 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N231 | Almost periodicity at the centre from almost periodicity on the circle | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N232 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
+| N227 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | Nazarov (web page) (2008) | UNCLEAR | No progress yet. | [PDF](problems/N227-the-positivity-set-of-a-harmonic-polynomial-in-r/problem.pdf) |
+| N228 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N228-joel-shapiro-s-question-z-n-f-z-n-0-for-self-map/problem.pdf) |
+| N229 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and \|f\|\|g\| integrable? | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N229-does-f-0-hold-for-integrable-f-g-with-disjoint-s/problem.pdf) |
+| N230 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N230-dividing-an-equilateral-triangle-into-n-congruen/problem.pdf) |
+| N231 | Almost periodicity at the centre from almost periodicity on the circle | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N231-almost-periodicity-at-the-centre-from-almost-per/problem.pdf) |
+| N232 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N232-the-salem-ingham-inequality-in-l-p-0-p-2-for-spe/problem.pdf) |
 | N233 | Uniform Zygmund-type inequality for random sparse spectra, \|A\| = n^p, 1/2<p<1 | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
 | N234 | Turán's lemma with exponent B(\|E\|)n, B(0+)=0, when E has small measure | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
 | N235 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |

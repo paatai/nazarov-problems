@@ -1,0 +1,81 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N033. The exact constant $c$ in $\mathbb B=c\,\Phi$ on $[\sqrt3,\infty)$ (Chang--Wilson--Wolff Bellman function)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336. Location: ``Level 1: Setup and main results'' (\S1), last item of the summary of results, p.~4 (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+There exists a positive constant $c$ (whose exact value remains unknown to us) such that $\mathcal B(x)=c\Phi(x)$ for all $x\ge\sqrt 3$ where $\Phi$ is the Gaussian ``error function'', i.\,e., $\displaystyle \Phi(x)=\int_x^\infty\!\! e^{-y^2/2}\,dy$.
+\end{quote}
+\hfill --- \cite{NVV}, \S1, p.~4. (The function $\mathcal B$ of the source is written $\mathbb B$ below.)
+
+\subsection*{Precise restatement}
+Let $I=[0,1]$ with Lebesgue measure $\mu$, and for a dyadic interval $J\subset I$ let $h_J$ equal $-1$ on the left half of $J$, $+1$ on the right half, and $0$ off $J$. For $f=\sum_Ja_Jh_J$ (so $\int_If=0$) put $Sf=(\sum_Ja_J^2\chi_J)^{1/2}$ and
+\[
+\mathbb B(x)=\sup\{\mu\{f\ge x\}:\ \|Sf\|_{L^\infty}\le1\},\qquad x\in\R .
+\]
+By \cite{NVV}, \S2.3, $\mathbb B$ is the least non-increasing, non-negative, continuous $B$ with $B=1$ on $(-\infty,0]$ and
+\[
+B(x)\ge\tfrac12\bigl[B(X(x,\tau))+B(X(x,-\tau))\bigr]\quad\text{for all }\tau\in(-1,1),\qquad X(x,\tau)=\frac{x+\tau}{\sqrt{1-\tau^2}} .
+\]
+By \cite{NVV}, \S2.6, $\mathbb B=c\,\Phi$ on $[\sqrt3,\infty)$ with $c=\mathbb B(\sqrt3)/\Phi(\sqrt3)$.
+\begin{question*}
+Determine $c$: a closed form, or a characterization from which it can be computed exactly.
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source} \cite{NVV}: $\Phi$ satisfies the Bellman inequality for $x\ge\sqrt3$ and fails it for small $\tau$ when $0\le x<\sqrt3$ (\S2.6); $\mathbb B/\Phi$ is non-decreasing (\S2.4); $\mathbb B\le1/(1+x^2)$ (\S2.5, Level~3); $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, with $\mathfrak A$ the ``dyadic suspension bridge'' function (\S2.7). The tail bound $\mu\{f\ge x\}\le c\,\Phi(x)$ for $x\ge\sqrt3$ sharpens the Chang--Wilson--Wolff estimate \cite{CWW}.
+\item \emph{Rigorous bounds.} From these facts and $\mathbb B(1)=\frac12$ (\cite{NVV}, \S2.7) one gets elementarily
+\[
+1.2573\approx\frac1{2\Phi(1)}\le c\le\frac{1/4}{\Phi(\sqrt3)}\approx2.3956 .
+\]
+\item \emph{Numerics (non-rigorous, from the project's openness check, not a literature result):} value iteration gives $c\approx1.286$ ($1.2839$, then $1.2859$, as the grid step went from $\sqrt3/1200$ to $\sqrt3/4800$) and $\mathbb B(\sqrt3)\approx0.1342$.
+\item \emph{Nearby results on different problems:} sharp moment and exponential estimates for martingales with bounded square function in general filtrations \cite{SVZZ}; best constants in martingale Khintchine-type inequalities \cite{Ka}; a unified approach to Chang--Wilson--Wolff-type tails \cite{Wu}; multi-parameter and flag square functions with non-sharp constants \cite{LPW,HLWW}. None determines $c$.
+\item \emph{Most recent confirmation of openness:} the source itself, quoted above; no work citing \cite{NVV} was found (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
+\bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities for the Schr\"odinger operator}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
+\bibitem{Ka} G.~A. Karagulyan, \emph{On the best constants in Khintchine type inequalities for martingales}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154} (2026), 267--281; DOI 10.1090/proc/17420; arXiv:2401.16153.
+\bibitem{Wu} L.~Wu, \emph{From Hoeffding's inequality to Chang--Wilson--Wolff theorem---a unified approach}, J. Geom.\ Anal.\ \textbf{35} (2025), no.~9, 261; DOI 10.1007/s12220-025-02097-y.
+\bibitem{LPW} J.~Li, J.~Pipher and L.~Wu, \emph{Chernoff--Hoeffding inequalities, almost orthogonality and bounded multi-parameter square functions}, preprint (2026), arXiv:2611.39239.
+\bibitem{HLWW} Y.~Han, J.~Li, B.~D. Wick and L.~Wu, \emph{Chang--Wilson--Wolff and Hoeffding inequalities for flag square functions}, preprint (2026), arXiv:2611.39778.
+\end{thebibliography}
+\end{document}

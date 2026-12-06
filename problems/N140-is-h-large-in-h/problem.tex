@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+
+\title{N140. Is $H^\infty(\mathbb D)$ large in $H^2(\mathbb D)$?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~5, ``Concluding remarks (written a year later)'', last sentence of the first paragraph.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Moreover, even a simpler question about ``largeness'' of $X=H^\infty(\D)$ in $H=H^2(\D)$ remains unanswered.
+\end{quote}
+\noindent --- \cite[Part~5]{N97}. The preceding sentences (see N139) report that the largeness of $U(\T)$ for Bessel systems with $\int_\T|\psi_j|\,d\mu\ge\beta$ is still unproved.
+
+\subsection*{Precise restatement}
+In \cite{N97} a space $X$ continuously embedded in a Hilbert space $H$ (with $\|f\|_H\le\|f\|_X$) is \emph{large} with respect to a system $\{\psi_j\}\subset H$ if for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|(F,\psi_j)_H|\ge a_j$ for all $j$. The a priori assumption is $\|\sum_jc_j\psi_j\|_H\le(\sum_j|c_j|^2)^{1/2}$, and the trivial necessary condition is $\|\psi_j\|_{X^*}\ge\beta>0$ \cite[Part~2]{N97}. The source does not spell out the hypotheses for $H^\infty$; the natural reading (catalog restatement) is:
+\begin{problem*}
+Let $\psi_j\in H^2(\D)$ satisfy $\|\sum_jc_j\psi_j\|_{H^2}\le(\sum_j|c_j|^2)^{1/2}$ and
+\[
+\|\psi_j\|_{(H^\infty)^*}:=\sup\{|(f,\psi_j)_{H^2}|:f\in H^\infty(\D),\ \|f\|_\infty\le1\}\ge\beta>0
+\]
+for all $j$. Is it true that for every positive $(a_j)$ with $\sum_ja_j^2=1$ there is $F\in H^\infty(\D)$ with $|(F,\psi_j)_{H^2}|\ge a_j$ for all $j$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{The real-variable analogue is solved} \cite{N97}: $L^\infty(T)$ (indeed $L^p(T)$, $2\le p\le\infty$) is large in $L^2(T)$ for every Bessel system with $\int|\psi_j|\ge\beta$ (resp.\ $\|\psi_j\|_q\ge\beta$), with $\|F\|_p\le5\beta^{-2}$, and $C(T)$ is large as well. The proof maximizes Bang's functional over random-sign sums $\sum_j\varepsilon_ja_j\psi_j$ and uses the metric projection of $L^2$ onto the ball $sB_{L^\infty}$, which is explicit (truncation).
+\item \textbf{Obstruction.} For $H^\infty(\D)\subset H^2(\D)$ there is no comparably explicit projection onto the ball, and the source records no partial result for $H^\infty$ (catalog assessment of \cite{N97}).
+\item \textbf{Related open question.} N139 asks the same for $U(\T)$; there a weaker statement with a logarithmic loss is proved in \cite[Part~3]{N97}. No analogous partial result for $H^\infty$ is known to us.
+\item \textbf{Most recent confirmation of openness.} No work on the coefficient problem in $H^\infty$ for general Bessel systems was found; Verreault's survey \cite{Ver} (\S5.3) discusses \cite{N97} without reporting progress (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
+\bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\end{thebibliography}
+\end{document}

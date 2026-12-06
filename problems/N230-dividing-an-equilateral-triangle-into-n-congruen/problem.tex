@@ -1,0 +1,118 @@
+% Nazarov problem collection, problem N230 (catalog id W001-Q2).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N230. Dividing an equilateral triangle into $n$ congruent (possibly disconnected) polygons}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~2
+(anchor \texttt{\#pr2}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q2.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{2) Divide a triangle into congruent pieces}
+
+\smallskip
+For which integer $n$ is it possible to divide an equilateral triangle into $n$ congruent polygons (not necessarily
+connected)?
+\end{quote}
+\hfill --- \cite[problem~2]{Naz}
+
+\subsection*{Precise restatement}
+Let $\Delta\subset\R^2$ be a closed equilateral triangle. Call an integer $n\ge1$ \emph{admissible} if
+$\Delta=P_1\cup\dots\cup P_n$, where the sets $P_i$ have pairwise disjoint interiors, each $P_i$ is a finite union of
+closed polygons (not necessarily connected), and $P_i=\varphi_i(P_1)$ for some isometries $\varphi_i$ of the plane (one
+isometry moves a whole piece). Let $S$ be the set of admissible $n$.
+\begin{problem*}
+Determine $S$. In particular, is $7\in S$?
+\end{problem*}
+\noindent Trivially $k^2,2k^2,3k^2,6k^2\in S$ for every $k\ge1$ (cut $\Delta$ into $k^2$ equilateral triangles and each of
+these into $2$, $3$ or $6$ congruent triangles), and $n\in S$ implies $nk^2\in S$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Constructions with non-triangular or disconnected pieces.}
+\begin{itemize}
+\item M.~A.~Patrakeev \cite{Pat} (2017) cut an equilateral triangle into $5$ congruent pieces; the pieces are not
+connected. Hence $5k^2$ and $10k^2$ are admissible \cite{MSE}.
+\item P.~Guzenko (answer of 2020 in \cite{MSE}): $15$ and $30$ congruent pieces.
+\item A MathOverflow thread cited in \cite{MSE} (answer of 2021) gives dissections into $5k^2$ congruent simply connected
+quadrilaterals for every $k\ge6$, and reports an unpublished claim of M.~Reid of a dissection into $7k^2$ congruent
+trapezoids for some $k$.
+\end{itemize}
+\item \emph{Results for triangular pieces only} (they do not settle the question for polygonal or disconnected pieces):
+\begin{itemize}
+\item Laczkovich \cite[Thm.~3.3]{Lac}: if $x,y$ are non-zero integers with $x+2y\ne0\ne y+2x$, then for some positive
+integer $k$ the equilateral triangle can be dissected into $|xy(x+2y)(y+2x)|\,k^2$ congruent triangles. The squarefree
+parts of these numbers include $5,6,10,13,14,15,21,30,35,39,\dots$ \cite{MSE}.
+\item Feng, Liu, Pan and Tian \cite{FLPT} recall that an integer $n>3$ is a \emph{tiling number} (the equilateral triangle
+can be dissected into $nk^2$ congruent triangles for some integer $k$) if and only if at least one of the elliptic curves
+$\pm ny^2=x(x-1)(x+3)$ has positive Mordell--Weil rank, and study the curves for squarefree $n\equiv3,7\pmod{24}$.
+\item Beeson \cite{Bee1}: no triangle can be cut into $7$ or into $11$ congruent triangles. Beeson \cite{Bee2} (v4, Nov
+2026; all theorems formalized in Lean): an equilateral triangle cannot be cut into $N$ congruent triangles when $N>3$ is
+prime. Beeson \cite{Bee3} (2026): no isosceles triangle can be cut into a prime number $N>3$ of congruent triangles. See
+also Beeson, Laczkovich and Zhang \cite{BLZ} (2026), who classify the triangles that can be tiled only into a square number
+of congruent triangles (Erd\H{o}s Problem~633).
+\end{itemize}
+\item \emph{Most recent confirmation of openness:} G.~Dam\'asdi \cite{Dam} (15 May 2025): ``The natural question is if we
+can cut an equilateral triangle into n equal pieces for any n. The question is already open for n=7. I tried running a SAT
+solver to find solutions but no luck so far.'' The latest answer in \cite{MSE} (2 Aug 2025) only gives new $6$-piece
+dissections.
+\item \emph{Best known results now:} $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:\ k\ge1\}$ (and, by
+Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above). Among $n\le20$ the undecided values are
+$7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). No impossibility result is
+known for polygonal or disconnected pieces; for triangular pieces, primes $N>3$ are impossible \cite{Bee2}.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{Pat} M.~A.~Patrakeev, \emph{Dissection of an equilateral triangle into five congruent open sets}, Amer.\ Math.\
+Monthly \textbf{124} (2017), no.~6, 547; DOI~10.4169/amer.math.monthly.124.6.547.
+\bibitem{MSE} Math.\ Stack Exchange question 1838617, \emph{Dividing an equilateral triangle into N equal (possibly
+non-connected) parts} (asked by Grigory M, 2016; answers 2019--2025),
+\url{https://math.stackexchange.com/questions/1838617}.
+\bibitem{Lac} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math.\ \textbf{140} (1995), no.~1--3, 79--94;
+DOI~10.1016/0012-365X(93)E0176-5.
+\bibitem{FLPT} K.~Feng, Q.~Liu, J.~Pan, Y.~Tian, \emph{Quadratic twists of tiling number elliptic curves},
+arXiv:2405.11132 (2024).
+\bibitem{Bee1} M.~Beeson, \emph{No triangle can be cut into seven congruent triangles}, arXiv:1811.09723 (2018).
+\bibitem{Bee2} M.~Beeson, \emph{Tiling an equilateral triangle}, arXiv:1812.07014 (2018; v4, 2026).
+\bibitem{Bee3} M.~Beeson, \emph{No prime tiling of an isosceles triangle}, arXiv:2607.19572 (2026).
+\bibitem{BLZ} M.~Beeson, M.~Laczkovich, Y.~X.~Zhang, \emph{Solution of Erd\H{o}s Problem 633}, arXiv:2604.03609 (2026).
+\bibitem{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025,
+\url{https://gabordamasdi.wordpress.com/2025/05/15/unusual-tilings/}.
+\end{thebibliography}
+\end{document}

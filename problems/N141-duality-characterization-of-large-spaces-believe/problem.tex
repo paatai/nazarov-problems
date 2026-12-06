@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N141. Duality characterization of large spaces (believed false by the author)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~1 (``Possible introduction''), after the definition of large spaces.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Which spaces are large and which are not? There exists the following Conjecture: \emph{$X$ is large iff there is a constant $c>0$ such that for every sequence $\{b_j\}$ of positive numbers satisfying $\sum_jb_j^2=1$ one can find $f\in X$ such that
+\[
+\|f\|_X=1\quad\text{and}\quad\sum_jb_j|(f,\psi_j)|\ge c.
+\]}
+The conjecture means that the set of sequences $\{\{|(f,\psi_j)|\}:f\in X,\ \|f\|_X\le1\}$ (which is star-like with respect to the origin, but by no means convex) can be treated up to a certain extent as a convex set and one may switch from the problem to its dual and back. \ldots
+
+Despite the conjecture above is quite old, there has been found no evidence of that the fact so general should hold. So, a lot of people now (me among them) believe that it is false.
+\end{quote}
+\noindent --- \cite[Part~1]{N97}.
+
+\subsection*{Precise restatement}
+Let $(T,\mu)$ be a probability space, $\{\psi_j\}$ a real orthonormal system in $L^2(T)$ (or a Bessel system: $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$), and $X\subset L^2(T)$ a normed space with $\|f\|_2\le\|f\|_X$. $X$ is \emph{large} if for every positive $(a_j)$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|(F,\psi_j)|\ge a_j$ for all $j$ \cite[Part~1]{N97}. Say that $X$ satisfies the \emph{dual condition} (D) if there is $c>0$ such that for every positive $(b_j)$ with $\sum_jb_j^2=1$ some $f\in X$ with $\|f\|_X=1$ has $\sum_jb_j|(f,\psi_j)|\ge c$.
+\begin{problem*}
+Is every space satisfying (D) large? (The author and others expect a counterexample.)
+\end{problem*}
+\noindent The implication ``large $\Rightarrow$ (D)'' is elementary: \cite[Part~1]{N97} shows that a large space admits solutions with $\|F\|_X\le C$, $C$ independent of $(a_j)$; taking $a_j=b_j$ gives $\sum_jb_j|(F,\psi_j)|\ge1$, so $f=F/\|F\|_X$ works with $c=1/C$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source} \cite[Part~1]{N97}. In most cases where $X$ is known to be large (including $L^p$, $2\le p\le\infty$, and $C(T)$, added in \cite{N97}) it is very easy to find the element solving the dual problem. The exception is $U(\T)$ (uniformly convergent Fourier series), where checking the dual condition ``is only a very little bit easier'' than solving the coefficient problem itself (see N139).
+\item \textbf{Status of the converse.} The converse holds in every case where largeness is known, simply because those spaces are large; no space satisfying (D) and known not to be large has been found (openness check).
+\item \textbf{Most recent confirmation of openness.} No later work on this conjecture was found; Verreault's survey of plank theorems \cite{Ver} (\S5.3) discusses \cite{N97} but not this conjecture (openness check of 6 December 2026). Neither a proof nor a counterexample is known.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
+\bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\end{thebibliography}
+\end{document}

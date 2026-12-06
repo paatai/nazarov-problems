@@ -1,0 +1,119 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N118. The Koldobsky--Paouris--Zymonopoulou conjecture\\(Busemann's inequality for $k$-intersection bodies)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
+proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S4
+(Example~2), p.~11, inequality~(5) (page numbers of the authors' preprint) \cite{ANRY23}. The question is from
+A.~Koldobsky, G.~Paouris, M.~Zymonopoulou, J. Funct. Anal. \textbf{261} (2011), arXiv:1105.2629, \S6, Question~3
+\cite{KPZ11}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S4, p.~11]{ANRY23}:
+\begin{quote}
+Let $K$ and $L$ be origin-symmetric star-shaped bodies in $\mathbb R^n$ and let $k$ be an integer, $1\le k\le n-1$. We say
+that $L$ is the $k$-intersection body of $K$ if $\mathrm{vol}_k(L\cap H)=\mathrm{vol}_{n-k}(K\cap H^\perp)$ for every
+$k$-dimensional subspace $H$ of $\mathbb R^n$. [\ldots] It has been conjectured (see [KPZ]) that an analogue of
+Busemann's intersection inequality holds for $k$-intersection bodies when $k\le\frac n2$, i.e., that if $L$ is a
+$k$-intersection body of $K$, then
+\[
+\mathrm{vol}_n(L)^k\le C_{n,k}\,\mathrm{vol}_n(K)^{n-k}, \qquad (5)
+\]
+where $C_{n,k}>0$ is the constant that turns (5) into an equality when $K$ is a ball.
+\end{quote}
+Here [KPZ] $=$ \cite{KPZ11}. The original question \cite[\S6, Question~3]{KPZ11}: ``Is it true that if $K$ is a
+symmetric star body of volume 1, $1\leqslant k\leqslant n-1$ and if $I_k(K)$ exists, then
+$|I_k(K)|\leqslant|I_k(D_n)|$?'' (there $D_n$ is the Euclidean ball of volume~$1$).
+
+\subsection*{Precise restatement}
+For an origin-symmetric star body $K\subset\R^n$ and $1\le k\le n-1$, the $k$-intersection body $I_kK$ (when it exists; for
+$k>1$ it need not) is the origin-symmetric star body $L$ with $\mathrm{vol}_k(L\cap H)=\mathrm{vol}_{n-k}(K\cap H^\perp)$
+for all $H\in G(n,k)$. Taking $K=B_2^n$ gives $C_{n,k}=\kappa_n^{2k-n}\kappa_{n-k}^n/\kappa_k^n$, where $\kappa_p$ is the
+volume of the unit ball of $\R^p$.
+\begin{conjecture*}
+For $1\le k<n/2$ and every origin-symmetric star body $K\subset\R^n$ whose $k$-intersection body exists,
+$\mathrm{vol}_n(I_kK)^k\le C_{n,k}\,\mathrm{vol}_n(K)^{n-k}$, with equality for centred balls (and, by linear invariance,
+centred ellipsoids).
+\end{conjecture*}
+Analytically, $\rho_L^k=b_{n,k}R_k[\rho_K^{n-k}]$ with $R_k$ the spherical $k$-Radon transform, and (5) becomes
+$\bigl(\int_{S^{n-1}}R_k[\rho_K^{n-k}]^{n/k}\,d\sigma_{n-1}\bigr)^k\le\bigl(\int_{S^{n-1}}\rho_K^n\,d\sigma_{n-1}\bigr)^{n-k}$,
+almost the statement that $\|R_k\|_{L^{n/(n-k)}(S^{n-1})\to L^{n/k}(S^{n-1})}\le1$ on even positive functions
+\cite[\S4, (6)]{ANRY23}.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{$k=1$.} Since $I_1K=\frac12IK$, the case $k=1$ is Busemann's intersection inequality \cite{Bus53}:
+$\mathrm{vol}_n(IK)\le\frac{\kappa_{n-1}^n}{\kappa_n^{n-2}}\mathrm{vol}_n(K)^{n-1}$, with equality if and only if $K$ is a
+centred ellipsoid \cite[Corollary~9.4.5]{Gar06}.
+\item \textbf{$k=n/2$.} Here $R_k$ is an isometry of $L^2_{\mathrm{even}}(S^{n-1})$ and (5) is an equality for every $K$
+(Parseval) \cite[p.~12]{ANRY23}, \cite{Yas24}. Since $K$ is the $(n-k)$-intersection body of $L$, for $n/2<k<n$ the
+reverse inequality is expected \cite{Yas24}.
+\item \textbf{Isomorphic bound.} KPZ \cite[Theorem~1.3]{KPZ11}: if $|K|=|B_2^n|$ and $I_kK$ exists, then
+$(|I_kK|/|I_kB_2^n|)^{1/n}\ge L_{B_2^n}/L_K$ ($L$ = isotropic constant), with equality only for ellipsoids; if moreover
+$I_kK$ is convex, then $(|I_kK|/|I_kB_2^n|)^{1/n}\le c\log(1+d_{BM}(I_kK,B_2^n))\le c\min\{\log n,k\log k\}$ with an
+absolute constant $c$.
+\item \textbf{Bound without convexity.} Yaskin \cite[Theorem~3 and the Remark after it]{Yas24}: if $|K|=|B_2^n|$,
+$0<k<n/2$ and $I_kK$ exists, then $(|I_kK|/|I_kB_2^n|)^{1/n}\le\sqrt{n/(2k)}$; this improves the KPZ bound when
+$k>cn/\log^2n$.
+\item \textbf{Local version.} Yaskin \cite[Theorem~5]{Yas24}, in the more general form with a real parameter
+$0<p<n/2$ replacing $k$: the inequality holds for all origin-symmetric star bodies sufficiently close to the Euclidean
+ball in the Banach--Mazur distance, with equality only for centred ellipsoids. The survey \cite[\S4]{ANRY23} presents
+the proof, giving one key estimate only for even $n$ and referring to \cite{Yas24} for odd $n$.
+\item \textbf{Most recent confirmation of openness:} the abstract of the published local result \cite{Yas24} (2024):
+``Koldobsky, Paouris, and Zymonopoulou asked if there is a similar result for $k$-intersection bodies. We solve this
+problem for star bodies that are close to the Euclidean ball in the Banach-Mazur distance.'' The global case for
+$1<k<n/2$ is not treated there; the project's openness check (December 2026) found no later work on it among the papers
+citing \cite{KPZ11}.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{ANRY23}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3}
+(1953), 1--12, DOI 10.2140/pjm.1953.3.1.
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+Cambridge Univ. Press, Cambridge, 2006.
+\bibitem[KPZ11]{KPZ11} A.~Koldobsky, G.~Paouris, M.~Zymonopoulou, \emph{Isomorphic properties of intersection bodies},
+J. Funct. Anal. \textbf{261} (2011), 2697--2716, DOI 10.1016/j.jfa.2011.07.011; arXiv:1105.2629 (theorem and question
+numbers refer to the arXiv version).
+\bibitem[Yas24]{Yas24} V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal.
+\textbf{287} (2024), no.~8, 110561, DOI 10.1016/j.jfa.2024.110561; arXiv:2208.03882 (theorem numbers refer to the
+arXiv version).
+\end{thebibliography}
+\end{document}

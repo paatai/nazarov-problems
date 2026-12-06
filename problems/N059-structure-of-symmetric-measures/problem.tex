@@ -1,0 +1,74 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N059. Structure of $\varphi$-symmetric measures}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S5 ``The structure of $\varphi$-symmetric measures'', p.~15 \cite{JNT18}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+A measure $\mu$ is called \emph{$\varphi$-symmetric} if
+\[\int_{\R^d}(x-y)\varphi\Bigl(\frac{|x-y|}{t}\Bigr)d\mu(y)=0 \text{ for every }x\in\operatorname{supp}(\mu)\text{ and }t>0.\]
+[\dots] The reader may want to keep in mind the following example of a $\varphi$-symmetric measure: For a linear subspace $V$ of dimension $k\in\{0,\dots,d\}$, a uniformly discrete set $E$ with $E\cap V=\{0\}$ that is symmetric about each of its points (that is, if $x\in E$, and $y\in E$, then $2y-x\in E$), and a non-negative symmetric function $f$ on $E$ (symmetry here means that if $x,y\in E$, then $f(x)=f(2y-x)$), form the measure
+\[\mu=\sum_{x\in E}f(x)\mathcal H^k|_{V+x}.\]
+Then $\mu$ is $\varphi$-symmetric. Provided that $\varphi$ is reasonably `non-degenerate', we expect that every $\varphi$-symmetric measure (with $0\in\operatorname{supp}(\mu)$) takes the above form, but we do not explore this too much here.
+\end{quote}
+\noindent\hfill --- \cite[\S5, p.~15]{JNT18}
+
+\subsection*{Precise restatement}
+In \cite{JNT18}, $\varphi\in C^\infty([0,\infty))$ is non-negative and non-increasing, with $\varphi\equiv1$ on $[0,1)$ and $\operatorname{supp}\varphi\subset[0,2)$; it is the bump function defining the square function of problem N058, and $\varphi$-symmetric measures are exactly the measures for which no square-function constituent is non-zero in any cube. Mattila's \emph{symmetric} measures correspond to $\varphi=\chi_{[0,1)}$: $\int_{B(x,r)}(x-y)\,d\mu(y)=0$ for all $x\in\operatorname{supp}\mu$, $r>0$.
+\begin{conjecture*}
+For every such (reasonably non-degenerate) $\varphi$, every locally finite $\varphi$-symmetric measure $\mu$ on $\R^d$ with $0\in\operatorname{supp}\mu$ is of the form $\mu=\sum_{x\in E}f(x)\mathcal H^k|_{V+x}$ with $V$, $E$, $f$ as in the quotation.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source:} \cite[\S5]{JNT18} proves only the partial structure results on $\varphi$-symmetric measures needed for its main theorems (growth and flatness properties), not the conjectured description.
+\item \emph{All odd test functions:} Jaye--Nazarov \cite[\S9]{JN16} prove exactly this description for \emph{smoothly reflectionless} measures, i.e.\ measures for which $\varphi*\mu$ is constant on $\operatorname{supp}\mu$ for \emph{every} compactly supported odd Lipschitz function $\varphi$; ``It turns out that smoothly reflectionless measures are rather easy to describe.'' The conjecture asks for the same conclusion from a single radial family.
+\item \emph{Classical symmetric measures ($\varphi=\chi_{[0,1)}$):} in the plane, Mattila \cite{Mat95} characterized symmetric measures up to discrete ones: ``Every non-discrete symmetric measure is either a constant multiple of the two-dimensional Lebesgue measure, or a constant multiple of the one-dimensional Lebesgue measure on a line, or a countable sum of constant multiples of the one-dimensional Lebesgue measures on parallel lines'' \cite{Mat23}; discrete configurations are not classified. In $\R^n$, AD-regular symmetric measures are flat (Mattila--Preiss \cite{MP95}), and nothing comparable is known without AD-regularity.
+\item \emph{Variants:} for odd bi-Lipschitz $\Omega:S^1\to S^1$ with constant close to $1$, Villa \cite{Vil21} shows that AD-$1$-regular $\Omega$-symmetric measures in the plane are flat.
+\item \emph{Most recent confirmation of openness:} Mattila's survey \cite{Mat23}, on symmetric measures in $\R^n$: ``We could not say very much about them, except that the AD-$m$-regular symmetric measures are flat.'' No work addresses the single-$\varphi$ expectation of \cite{JNT18} (openness check of the 9 works citing it, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016).
+\bibitem{Mat95} P.~Mattila, \emph{Cauchy singular integrals and rectifiability in measures of the plane}, Adv.\ Math.\ \textbf{115} (1995), no.~1, 1--34.
+\bibitem{MP95} P.~Mattila, D.~Preiss, \emph{Rectifiable measures in $\R^n$ and existence of principal values for singular integrals}, J.\ London Math.\ Soc.\ (2) \textbf{52} (1995), no.~3, 482--496.
+\bibitem{Vil21} M.~Villa, \emph{$\Omega$-symmetric measures and related singular integrals}, Rev.\ Mat.\ Iberoam.\ \textbf{37} (2021), no.~5, 1669--1715. DOI~10.4171/rmi/1245.
+\bibitem{Mat23} P.~Mattila, \emph{Rectifiability; a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\end{thebibliography}
+\end{document}

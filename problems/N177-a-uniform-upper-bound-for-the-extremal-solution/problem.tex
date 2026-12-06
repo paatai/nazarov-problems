@@ -1,0 +1,72 @@
+% Nazarov problem collection -- N177
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N177. A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} P.~V.~Gordon, V.~Moroz, F.~Nazarov, \emph{Gelfand-type problem for turbulent jets}, J.\ Differential Equations \textbf{269} (2020), no.~7, 5959--5996; arXiv:1905.11504, DOI 10.1016/j.jde.2020.04.026 \cite{GMN}. Location: \S1, paragraph before Theorem~1.3, p.~3 of arXiv v1.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+While Proposition 1.1 ensures that extremal solutions of problem (1.1) are bounded, the establishment of a reasonable uniform upper bound appeared to be a difficult task. However, in case of sufficiently regular non-linearities or non-linearities with sufficiently fast growth at infinity we have the following result.
+
+\textbf{Theorem 1.3.} Assume that there exist constants $0<c_0<1$, $c_1>1$ and $t_0>0$ such that
+\[
+f(t_2)\ge c_1f(t_1),\quad t_2>t_1>t_0,
+\]
+implies
+\[
+(1-c_0)f'(t_2)\ge f'(t_1).
+\]
+Then, $u^*_\alpha(0)\le cA$, where $A$ is the solution of $f'(A)=c\log\alpha$ and $c>0$ is some constant independent of $\alpha$. [\dots]
+\end{quote}
+\hfill --- \cite[\S1, p.~3]{GMN}
+
+\subsection*{Precise restatement}
+Problem (1.1) of \cite{GMN}: on the unit disc $B\subset\R^2$,
+\[
+-\Delta u-\alpha r\varphi(r)\,\partial_ru=\lambda\psi(r)f(u)\ \text{ in }B,\qquad u>0\ \text{ in }B,\qquad u=0\ \text{ on }\partial B,
+\]
+with parameters $\lambda,\alpha>0$; $f:[0,\infty)\to(0,\infty)$ is $C^1$, convex, non-decreasing, with $K:=\int_0^\infty ds/f(s)<\infty$; $\varphi,\psi$ are non-negative, non-increasing, Lipschitz on $[0,1]$, $\varphi(0)=\psi(0)=1$, $\varphi>0$ on $[0,1)$, and $\int_0^1\max_{[0,s]}(\psi/\varphi)\,ds<\infty$. By Proposition~1.1 there is $\lambda^*(\alpha)\in(0,\infty)$ such that minimal classical solutions exist for $\lambda<\lambda^*$, none for $\lambda>\lambda^*$, and the extremal solution $u^*_\alpha=\lim_{\lambda\uparrow\lambda^*}u_{\lambda,\alpha}$ is classical, radial, strictly decreasing and semi-stable; so $\|u^*_\alpha\|_\infty=u^*_\alpha(0)$.
+\begin{problem*}
+Find a reasonable upper bound for $u^*_\alpha(0)$, uniform as $\alpha\to\infty$, for \emph{every} admissible $f$: is it true that $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$ (for $\alpha\ge\alpha_0$, with constants depending on $f,\varphi,\psi$ but not on $\alpha$), without the growth-regularity hypothesis of Theorem~1.3? Is there a matching lower bound?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source} \cite{GMN}: $\lambda^*(\alpha)\sim2K\alpha/\log\alpha$ (Theorem~1.1); $u^*_\alpha(0)\to\infty$ while $u^*_\alpha\to0$ on $B\setminus\{0\}$ (Theorem~1.2); Theorem~1.3 under its hypothesis, which holds for $e^u$, $(1+u)^p$ ($p>1$), and $C^2$ functions with $f',f''>0$ and $f''$ strictly increasing (Remark~1.1). For $f=e^u$: $u^*_\alpha(0)=O(\log\log\alpha)$ (Remark~1.2), with the lower bound $\frac12\log\log\alpha-c\le u^*_\alpha(0)$ (Lemma~5.3). For general $f$, semi-stability controls $f'(u^*_\alpha)$ at $r=\alpha^{-1/2}$; the missing step was the inner region $r\le\alpha^{-1/2}$.
+\item \emph{Claimed solution.} A.~Czemerinski, A.~Mikheyenko, N.~Tannas, P.~Yao \cite{CMTY} (July 2026, an undergraduate research project; the authors thank Gordon and Nazarov for guidance). Abstract: ``Our main result closes the gap in [GMN], where the question of finding an explicit sharp bound for the $L^\infty$ norm of the extremal solution in the asymptotic limit of strong flows was left partially unresolved. Namely, we obtain the matching upper and lower bounds under no additional assumptions on the nonlinear reaction rate.'' Their Theorem~1.1: for any admissible $\varphi,\psi,f$ there are $\alpha_0,c,C$ with $u^*_\alpha(0)\le cA$, $f'(A)=C\log\alpha$, for all $\alpha\ge\alpha_0$; Theorem~1.2: $u^*_\alpha(0)\ge\tilde c\tilde A$ with $f'(\tilde A)=\tilde C\log\alpha$. The upper bound uses semi-stability with a logarithmic cutoff in the inner region plus convexity; the openness checker read this part of the proof (Lemmas~3.1--3.4) and found no gap.
+\item \emph{Why it is not counted as solved.} (i) The original item is borderline as a posed question (a ``difficult task'' rather than an explicit question); (ii) the only source is a single unrefereed student preprint (v1 only, no citing works, no journal version), and the lower bound (Theorem~1.2) has not been independently checked. It should become SOLVED once the preprint is refereed.
+\item \emph{Claimed best bounds.} $u^*_\alpha(0)\asymp A$ with $f'(A)\asymp\log\alpha$ for every admissible $f$; for $f=e^u$, $u^*_\alpha(0)\asymp\log\log\alpha$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{GMN} P.~V.~Gordon, V.~Moroz, F.~Nazarov, \emph{Gelfand-type problem for turbulent jets}, J.\ Differential Equations \textbf{269} (2020), 5959--5996; arXiv:1905.11504.
+\bibitem{CMTY} A.~Czemerinski, A.~Mikheyenko, N.~Tannas, P.~Yao, \emph{Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions}, arXiv:2607.22306 (2026).
+\end{thebibliography}
+\end{document}

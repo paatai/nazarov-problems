@@ -1,0 +1,78 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N031. Better matrix-weighted estimates for (positive) sparse operators}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S6 ``Some remarks'', item (i), p.~22 (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+There are several speculations here.
+\begin{enumerate}
+\item Estimates are very rough, they do not use any intricacies of the matrix case. We do not use any matrix Carleson embedding theorems here. But we still cannot get a better estimate even for a simple sparse operator (like $V^{1/2}L W^{1/2}$, where $L$ is the usual scalar sparse operator).
+\end{enumerate}
+\end{quote}
+\hfill --- \cite{NPTV}, \S6, item (i), p.~22.
+
+\subsection*{Precise restatement}
+A family $\mathcal S$ of dyadic cubes in $\R^N$ is sparse if each $Q\in\mathcal S$ contains a set $E_Q$ with $|E_Q|\ge\frac12|Q|$, the $E_Q$ pairwise disjoint. The sparse operator $L_{\mathcal S}f=\sum_{Q\in\mathcal S}\langle f\rangle_Q\mathbf 1_Q$ acts coordinatewise on $\C^d$-valued $f$. For a $d\times d$ matrix weight $W$ let $[W]_{\mathbf A_2}=\sup_Q\|\langle W\rangle_Q^{1/2}\langle W^{-1}\rangle_Q^{1/2}\|^2$ and $\|f\|_{L^2(W)}^2=\int\langle Wf,f\rangle$.
+\begin{question*}
+Is $\sup_{\mathcal S}\|L_{\mathcal S}\otimes I_d\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}^{\alpha}$ for some $\alpha<3/2$, ideally $\alpha=1$?
+\end{question*}
+\noindent Two-weight form in the source: \cite{NPTV}, Lemma~5.6, gives (with the scalar $A_\infty$ characteristics defined there)
+\[
+\|V^{1/2}LW^{1/2}\|_{L^2\to L^2}\lesssim[W,V]^{1/2}_{\mathbf A_2}([W]^{sc}_{A_\infty})^{1/2}([V]^{sc}_{A_\infty})^{1/2},
+\]
+which gives $\alpha=3/2$; one may ask for the ``sum'' form $[W,V]^{1/2}_{\mathbf A_2}\bigl(([W]^{sc}_{A_\infty})^{1/2}+([V]^{sc}_{A_\infty})^{1/2}\bigr)$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Upper bound $3/2$.} Bickel and Wick \cite{BW}, Theorem~1.4 (arXiv numbering); Isralowitz, Kwon and Pott \cite{IKP}; \cite{NPTV}, Lemma~5.6.
+\item \emph{Lower bound $1$.} Scalar weights with one power singularity already give linear growth for a simple sparse operator (\cite{NPTV}, \S6(ii)). So $[W]_{\mathbf A_2}\lesssim\sup_{\mathcal S}\|L_{\mathcal S}\otimes I_d\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{3/2}$.
+\item \emph{Simple sparse families.} If each cube of $\mathcal S$ has at most one $\mathcal S$-child, the sum form and the linear bound hold (\cite{NPTV}, \S5.3, Lemma~5.7). Petermichl's survey \cite{Pe}: simple sparse operators ``enjoy linear matrix weighted bounds''.
+\item \emph{The $3/2$ examples do not concern $L_{\mathcal S}\otimes I_d$.} Domelevo, Petermichl, Treil and Volberg \cite{DPTV} prove $\|T\|_{L^2(W)}\gtrsim[W]_{\mathbf A_2}^{3/2}$ for $2\times2$ weights for the Hilbert transform, a Haar shift and a sparse paraproduct built on a sparse collection that ``just fails to be simple'' \cite{Pe}; the paraproduct is cancellative, not positive. Treil and Volberg \cite{TV}, Theorem~2.4, prove a $cQ^{3/2}$ lower bound for the weighted sparse-type operator $\widetilde L_{E,W}f=\sum_I\langle W^{-1}\rangle_I\langle Wf\rangle_I\mathbf 1_{E_I}$, not for $L_{\mathcal S}\otimes I_d$; Cruz-Uribe's survey \cite{CU} calls $3/2$ ``also the best possible for sparse operators: see Treil and Volberg'', which refers to $\widetilde L_{E,W}$.
+\item \emph{Most recent confirmation of openness:} Treil and Volberg \cite{TV} (2025), on the related maximal function $\widetilde M_W$: ``The upper bound is an open question, but we suspect that it is $\lesssim[W]^{3/2}$'' and ``To get the upper bound for $\widetilde M_W$ it is sufficient to estimate the linear operators $\widetilde L_{E,W}$, which, unfortunately, we are not able to do at the moment.'' No 2024--2026 paper gives a lower bound $\gg[W]_{\mathbf A_2}$ or an upper bound $\ll[W]_{\mathbf A_2}^{3/2}$ for $L_{\mathcal S}\otimes I_d$ (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907.
+\bibitem{BW} K.~Bickel and B.~D. Wick, \emph{A study of the matrix Carleson embedding theorem with applications to sparse operators}, J. Math.\ Anal.\ Appl.\ \textbf{435} (2016), no.~1, 229--243; DOI 10.1016/j.jmaa.2015.10.023; arXiv:1503.06493.
+\bibitem{IKP} J.~Isralowitz, H.-K. Kwon and S.~Pott, \emph{Matrix weighted norm inequalities for commutators and paraproducts with matrix symbols}, J. Lond.\ Math.\ Soc.\ \textbf{96} (2017), no.~1, 243--270; DOI 10.1112/jlms.12053.
+\bibitem{Pe} S.~Petermichl, \emph{The matrix $\mathbf A_2$ conjecture}, in: Proceedings of the 9th European Congress of Mathematics, EMS Press, 2026; DOI 10.4171/9ecm/29.
+\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, preprint (2024), arXiv:2402.06961.
+\bibitem{TV} S.~Treil and A.~Volberg, \emph{Matrix weights and a maximal function with exponent $3/2$}, Adv.\ Nonlinear Stud.\ \textbf{25} (2025), no.~2, 285--297; DOI 10.1515/ans-2023-0170.
+\bibitem{CU} D.~Cruz-Uribe, \emph{Recent results on matrix weighted norm inequalities}, preprint (2025), arXiv:2508.13352.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,106 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N115. Gardner's Problem 7.6 (uniqueness)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
+proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S7,
+Problem~4, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from R.~J.~Gardner,
+\emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S7, p.~22]{ANRY23}:
+\begin{quote}
+Problem 4. (Gardner [Ga, Problem 7.6]). Let $K_1$ and $K_2$ be two origin-symmetric convex bodies in $\mathbb R^3$ whose
+central sections have equal perimeters. Does it follow that $K_1 = K_2$?
+
+[\ldots] We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
+\end{quote}
+Here [Ga] $=$ \cite{Gar06}; the last sentence follows Problem~5 of the survey and refers to all five problems.
+
+\subsection*{Precise restatement}
+For an origin-symmetric convex body $K\subset\R^3$ and $u\in S^2$, let $\mathrm{per}_K(u)$ be the perimeter of the planar
+convex set $K\cap u^\perp$; in terms of the radial function,
+$\mathrm{per}_K(u)=\int_{S^2\cap u^\perp}\sqrt{\rho_K^2+(\partial_\tau\rho_K)^2}\,d\theta$, with $\partial_\tau$ the
+derivative along the great circle $S^2\cap u^\perp$.
+\begin{problem*}
+If $K_1,K_2\subset\R^3$ are origin-symmetric convex bodies with $\mathrm{per}_{K_1}(u)=\mathrm{per}_{K_2}(u)$ for every
+$u\in S^2$, must $K_1=K_2$? The question is open also when both bodies are close to the unit ball.
+\end{problem*}
+Ryabogin and Yaskin state the problem in the same form \cite[Question~1.1]{RY13}, and Ryabogin--Yaskin--Zvavitch
+\cite[Question~1]{RYZ12} pose the general version: for $1\le i\le k\le n-1$, do $V_i(K\cap H)=V_i(L\cap H)$ for all
+$H\in G(n,k)$ imply $K=L$ for origin-symmetric convex bodies $K,L\subset\R^n$? ($V_i$ is the $i$-th intrinsic volume;
+Gardner's problem is $n=3$, $k=2$, $i=1$.) For $i=k=n-1$ (volumes of central hyperplane sections) the answer is
+positive by Funk's theorem \cite[Corollary~7.2.7]{Gar06}.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} solved the problem in the class of
+$C^1$ star bodies of revolution (as reported in \cite{RYZ12}).
+\item \textbf{Infinitesimal version.} Rusu \cite{Rus08} settled the case in which one of the bodies is the Euclidean ball
+and the other is a one-parameter analytic deformation of it (as reported in \cite{RYZ12}).
+\item \textbf{Polytopes.} Yaskin \cite{Yas10}: the answer is affirmative in the class of origin-symmetric convex
+polytopes in $\R^n$, where for $n\ge4$ the perimeter is replaced by the surface area of the central hyperplane sections.
+\item \textbf{Without symmetry.} Ryabogin--Yaskin \cite{RY13}: the question has a negative answer in the class of general
+(not necessarily origin-symmetric) convex bodies containing the origin in their interiors.
+\item \textbf{Local version.} Open \cite[\S7]{ANRY23}; the perimeter involves derivatives of $\rho_K$, so the problem
+near the ball is not a small perturbation of the (injective on even functions) spherical Radon transform.
+\item \textbf{Most recent confirmation of openness:} Gardner's update \cite{Gar26} (Version 3.0, September 14, 2026),
+report on Problem~7.6: ``The problem as stated, in all its versions, is still open.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{ANRY23}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+Cambridge Univ. Press, Cambridge, 2006.
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Determining starlike bodies by the perimeters
+of their central sections}, preprint.
+\bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University
+of South Carolina, 2008.
+\bibitem[RY13]{RY13} D.~Ryabogin, V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex
+bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874, DOI 10.1090/S0002-9939-2013-11539-X; arXiv:1201.0544.
+\bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
+geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat., Springer, New York,
+2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
+\bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371}
+(2010), 447--453, DOI 10.1016/j.jmaa.2010.05.050.
+\end{thebibliography}
+\end{document}

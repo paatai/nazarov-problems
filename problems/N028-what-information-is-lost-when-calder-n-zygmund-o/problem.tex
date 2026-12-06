@@ -1,0 +1,81 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N028. What information is lost when Calder\'on--Zygmund operators are replaced by sparse operators?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639. Location: \S14 ``Elementary weighted theory of sparse multilinear forms'', opening paragraph, p.~42 (arXiv PDF).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The result of the previous section shows that, when building the theory of weighted norm inequalities for Calder\'on-Zygmund operators, we can (at least, as a first approximation) forget about the Calder\'on-Zygmund theory altogether and just consider sparse operators ${\mathcal A}_{\mathcal S,m}$ instead. How much information will be lost on this way? This question is still awaiting its answer because the fit is pretty tight but not perfectly tight. At this point we prefer to abstain from discussing this issue in the hope that more light will be shed on it in the near future.
+\end{quote}
+\hfill --- \cite{LN}, \S14, p.~42.
+
+\subsection*{Precise restatement}
+By \cite{LN}, Theorem~13.2, an $m$-linear Calder\'on--Zygmund operator $T$ on $\R^n$ satisfies the pointwise bound
+\[
+|T[f_1,\dots,f_m]|\le C(T)\sum_{j=1}^{3^n}\mathcal A_{\mathcal S_j,m}[|f_1|,\dots,|f_m|],\qquad
+\mathcal A_{\mathcal S,m}[f_1,\dots,f_m]=\sum_{Q\in\mathcal S}\prod_{i=1}^m\langle f_i\rangle_Q\,\chi_Q ,
+\]
+with sparse families $\mathcal S_j$ in $3^n$ dyadic lattices.
+\begin{question*}
+Which properties of $T$ (two-weight boundedness, endpoint and weak-type behaviour, cancellation, sharp constants with scalar or matrix weights) are not captured by this domination, i.e.\ for which estimates is the bound for $T$ strictly better than, or not equivalent to, the bound for the dominating sparse operators? This is a programmatic question, not a single statement.
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Two-weight boundedness is lost.} Reguera and Scurry \cite{RS}, Theorem~1.9: a two-weight setting in which the Hilbert transform is bounded but the maximal function $M$ is not; sparse operators (over all sparse families) dominate $M$, so they cannot detect the boundedness of $H$. Hoang and Moen \cite{HM}: a pair $(u,v)$ with $M$ bounded from $L^p(v)$ to $L^p(u)$ and from $L^{p'}(u^{1-p'})$ to $L^{p'}(v^{1-p'})$ while a dyadic sparse operator is unbounded; also a single weight for which the weak-type endpoint fails for sparse operators.
+\item \emph{Cancellation is lost by positive sparse forms.} Conde-Alonso, Lorist and Rey \cite{CLR} (preprint, 2026) introduce cancellative sparse domination (a sparse characterization of the martingale $H^1$ norm, and weighted bounds on $H^p$); the survey of Duarte \cite{Du} and \cite{CLR} treat cancellation as the main thing positive sparse domination misses.
+\item \emph{Matrix weights: a quantified loss.} Domelevo and Petermichl \cite{DP} (preprint, 2026): for real $2\times2$ weights a scalar dyadic martingale multiplier has $L^2(W)$ norm at most $CQ\sqrt{1+\log Q}$ ($Q$ the dyadic matrix $A_2$ characteristic), attained by one multiplier, while from $3\times3$ on the order jumps to $Q^{3/2}$. The convex-body sparse bound is $Q^{3/2}$ \cite{NPTV}, and sparse-type operators attain it (a sparse paraproduct in \cite{DPTV}; a weighted sparse-type operator in \cite{TV25}). So for $2\times2$ weights the domination loses a factor of order $Q^{1/2}/\sqrt{\log Q}$.
+\item \emph{No loss} in the scalar one-weight sharp-constant problems (the $A_2$ theorem; the weak $A_1$ growth $Q\log Q$, sharp for $H$ by Lerner, Nazarov and Ombrosi \cite{LNO}), or for the matrix Hilbert transform (exponent $3/2$ for both \cite{DPTV}).
+\item \emph{When does pointwise sparse domination hold:} characterized by Lerner, Lorist and Ombrosi \cite{LLO}.
+\item \emph{Why UNCLEAR.} The question has no precise target; nobody claims a full answer, and the items above are partial answers.
+\item \emph{Most recent confirmation of openness:} not applicable (no precise statement); \cite{Du} (2024) and \cite{CLR} (2026) are the latest discussions found (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639.
+\bibitem{RS} M.~C. Reguera and J.~Scurry, \emph{On joint estimates for maximal functions and singular integrals on weighted spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), no.~5, 1705--1717; DOI 10.1090/S0002-9939-2012-11474-1; arXiv:1109.2027.
+\bibitem{HM} C.~Hoang and K.~Moen, \emph{Muckenhoupt--Wheeden conjectures for sparse operators}, preprint (2016), arXiv:1609.03889.
+\bibitem{CLR} J.~M. Conde-Alonso, E.~Lorist and G.~Rey, \emph{Cancellative sparse domination}, preprint (2026), arXiv:2603.08446.
+\bibitem{Du} R.~Duarte, \emph{An introduction to pointwise sparse domination}, Expo.\ Math.\ \textbf{42} (2024), no.~6, 125605; DOI 10.1016/j.exmath.2024.125605.
+\bibitem{DP} K.~Domelevo and S.~Petermichl, \emph{A surprising bound for the $2\times2$ matrix weighted martingale multiplier}, preprint (2026), arXiv:2611.29784.
+\bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; arXiv:1701.01907.
+\bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, preprint (2024), arXiv:2402.06961.
+\bibitem{TV25} S.~Treil and A.~Volberg, \emph{Matrix weights and a maximal function with exponent $3/2$}, Adv.\ Nonlinear Stud.\ \textbf{25} (2025), no.~2, 285--297; DOI 10.1515/ans-2023-0170.
+\bibitem{LNO} A.~K. Lerner, F.~Nazarov and S.~Ombrosi, \emph{On the sharp upper bound related to the weak Muckenhoupt--Wheeden conjecture}, Anal.\ PDE \textbf{13} (2020), no.~6, 1939--1954; DOI 10.2140/apde.2020.13.1939; arXiv:1710.07700.
+\bibitem{LLO} A.~K. Lerner, E.~Lorist and S.~Ombrosi, \emph{Operator-free sparse domination}, Forum Math.\ Sigma \textbf{10} (2022), e15; DOI 10.1017/fms.2022.8.
+\end{thebibliography}
+\end{document}

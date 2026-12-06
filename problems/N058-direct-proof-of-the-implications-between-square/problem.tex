@@ -1,0 +1,79 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N058. Direct proof of the implications between square-function and SIO boundedness}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S1.3 ``Singular integrals and square functions'', discussion after Theorem~1.3, p.~6 \cite{JNT18}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+That (iii) implies (iv), is merely a restatement of Theorems 1.1 and 1.2, while Theorems B and D imply that (iv) implies (i). That (i) implies (ii) is trivial as every SIO of Mattila-Preiss type is a SIO with smooth odd kernel. Thus we only need to show that (ii) implies (iii). This is a standard argument, already present in \cite{DS91, MP95}. [\dots]
+
+Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)
+\end{quote}
+\noindent\hfill --- \cite[\S1.3, p.~6]{JNT18}
+
+\subsection*{Precise restatement}
+Fix $0<s<d$ and a non-atomic locally finite Borel measure $\mu$ on $\R^d$. Fix $\varphi\in C^\infty([0,\infty))$ non-negative, non-increasing, $\operatorname{supp}\varphi\subset[0,2)$, $\varphi\equiv1$ on $[0,1)$, and let
+\[\mathcal S_\mu f(x)=\Bigl(\int_0^\infty\Bigl|\int\frac{x-y}{t^{s+1}}\varphi\Bigl(\frac{|x-y|}{t}\Bigr)f(y)\,d\mu(y)\Bigr|^2\frac{dt}{t}\Bigr)^{1/2}.\]
+Theorem~1.3 of \cite{JNT18} states that the following are equivalent:
+(i) all SIOs with smooth odd $s$-dimensional kernels are bounded in $L^2(\mu)$;
+(ii) all SIOs of Mattila--Preiss type, with kernels $K(x)=\frac{x}{|x|^{s+1}}\psi(|x|)$, $\psi\in C^\infty([0,\infty))$, $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$, are bounded in $L^2(\mu)$;
+(iii) $\mathcal S_\mu$ is bounded in $L^2(\mu)$;
+(iv) for $s\notin\Z$, the Wolff energy condition $\mathcal W(\mu,Q)=\int_Q\int_0^\infty\bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\bigr)^2\frac{dr}{r}\,d\mu(x)\le C\mu(Q)$ for all cubes $Q$; for $s\in\Z$, the growth bound $\mu(B(x,r))\le Cr^s$ and the Jones energy condition $\mathcal J(\mu,Q)=\int_Q\int_0^\infty\beta_{\mu|_Q}(B(x,r))^2\bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\bigr)^2\frac{dr}{r}\,d\mu(x)\le C\mu(Q)$, with the $\beta$-numbers of Azzam--Tolsa \cite{AT15}.
+\begin{problem*}
+Give a proof of (iii)$\Rightarrow$(ii), or of (ii)$\Rightarrow$(i), that does not pass through the geometric energy conditions (iv).
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The known route} \cite[Theorem~1.3]{JNT18}: (iii)$\Rightarrow$(iv) is \cite[Theorems~1.1 and~1.2]{JNT18}; (iv)$\Rightarrow$(i) is due to Mateu--Prat--Verdera for $s\notin\Z$ (\cite{MPV05}; proof in the required generality in \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on for $s\in\Z$ \cite{GS19}, who combined the techniques of Azzam--Tolsa \cite{AT15} (Cauchy transform: boundedness iff growth and Jones energy) and Tolsa \cite{Tol04}; (i)$\Rightarrow$(ii) is trivial; (ii)$\Rightarrow$(iii) is a direct random-sign argument going back to David--Semmes \cite[\S3]{DS91} and Mattila--Preiss \cite{MP95}. So the only missing direct arguments are the converse directions.
+\item \emph{Why UNCLEAR:} the question asks for a new proof of known implications, so it cannot be solved or refuted by a theorem in the usual sense, and no later source discusses it. None of the 9 works citing \cite{JNT18} (OpenAlex) gives a direct proof, and Mattila's survey \cite{Mat23} presents the implications only through \cite{JNT18} (openness check, 2026-12-06).
+\item \emph{Most recent confirmation of openness:} not available (methodological question; the latest statement is the source).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{DS91} G.~David, S.~Semmes, \emph{Singular integrals and rectifiable sets in $\R^n$: Beyond Lipschitz graphs}, Ast\'erisque \textbf{193} (1991).
+\bibitem{MP95} P.~Mattila, D.~Preiss, \emph{Rectifiable measures in $\R^n$ and existence of principal values for singular integrals}, J.\ London Math.\ Soc.\ (2) \textbf{52} (1995), no.~3, 482--496.
+\bibitem{MPV05} J.~Mateu, L.~Prat, J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J.\ Reine Angew.\ Math.\ \textbf{578} (2005), 201--223.
+\bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+\bibitem{GS19} D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\R^d$}, J.\ Anal.\ Math.\ \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.
+\bibitem{AT15} J.~Azzam, X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part~II}, Geom.\ Funct.\ Anal.\ \textbf{25} (2015), no.~5, 1371--1412.
+\bibitem{Tol04} X.~Tolsa, \emph{$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calder\'on--Zygmund operators associated to odd kernels}, Publ.\ Mat.\ \textbf{48} (2004), no.~2, 445--479.
+\bibitem{Mat23} P.~Mattila, \emph{Rectifiability; a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\end{thebibliography}
+\end{document}

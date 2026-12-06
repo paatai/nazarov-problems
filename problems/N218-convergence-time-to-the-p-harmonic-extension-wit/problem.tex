@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N218. Convergence time to the $p$-harmonic extension with boundary}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics (topic: nonlinear opinion dynamics on graphs; $p$-harmonic extensions).\\
+\textbf{Source:} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025) \cite{ANP}. Section~6 ``Open problems and concluding remarks'', eq.~(133), Question~6.2 and the following paragraphs, p.~41 of arXiv v1.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+It is natural to ask how quickly the dynamics converge towards the unique $p$-harmonic extension $h_p$. To this end, we define the $\epsilon$-approximation time by:
+\[
+\tau_p^*(\epsilon):= \min\{t\geq 0 :\, \|f_t -h_p\|_\infty \leq \epsilon\}\, . \tag{133}
+\]
+\textbf{Question 6.2.} Given $1<p<\infty$, what can be said about the asymptotics of $\tau_p^*(\epsilon)$?
+
+For $p>2$, we expect that there are absolute constants $C_p,\beta^*_p$ such that for every connected graph $G=(V\cup B,E)$ with $|V|=n$ inner vertices, every initial profile $f_0:V\cup B \rightarrow [0,1]$ and every $\epsilon>0$,
+\[
+\mathbb{E}[\tau_p^*(\epsilon) ] < C_p n^{\beta^*_p} \log\frac{1}{\epsilon}\, ;
+\]
+we conjecture that this holds with $\beta^*_p=\beta_p$.
+
+For $1<p<2$, a simple examples with $|V|=|B|=2$ shows that the dependence on $\epsilon$ is not logarithmic: Let $G$ be the complete graph on 4 vertices, and suppose that $f_0(b)=1$ for one vertex $b \in B$ while $f_0$ vanishes on the other three vertices. Then a direct calculation shows that
+\[
+\forall p \in (1,2), \quad \tau_p^*(\epsilon) \ge c_p \epsilon^{\frac{p-2}{p-1}} \, ,
+\]
+where $c_p>0$ depends only on $p$.
+\end{quote}
+\noindent --- \cite[Section~6, p.~41]{ANP}.
+
+\subsection*{Precise restatement}
+Let $G=(V\cup B,E)$ be a finite connected graph with interior vertices $V$, $|V|=n$, and boundary vertices $B\ne\emptyset$. Let $f_0:V\cup B\to[0,1]$. At each step $t\ge1$ a uniformly random interior vertex $v_t\in V$ is updated by
+\[
+f_t(v_t)=\operatorname*{argmin}_{y\in\R}\sum_{w\sim v_t}|f_{t-1}(w)-y|^p,
+\]
+the sum running over all neighbours, interior or boundary. All other values, in particular those on $B$, are unchanged. Then $f_t\to h_p$, the $p$-harmonic extension of $f_0|_B$, i.e.\ the minimizer of $\sum_{\{u,v\}\in E}|f(u)-f(v)|^p$ with $f=f_0$ on $B$. Here $\tau^*_p(\epsilon)$ is defined by (133), and $\beta_p=\max\{\frac{2p}{p-1},3\}$ is the sharp exponent for consensus without boundary.
+
+\begin{conjecture*}[ANP]
+For $p>2$ there is $C_p$ such that $\E[\tau^*_p(\epsilon)]<C_pn^{\beta_p}\log(1/\epsilon)$ for all such $G$ and $f_0$ and all $\epsilon\in(0,1/2]$.
+\end{conjecture*}
+\noindent More generally (Question~6.2): determine the asymptotics of $\tau^*_p(\epsilon)$ for every $1<p<\infty$. For $1<p<2$ the example above shows that the $\epsilon$-dependence is at least $\epsilon^{-(2-p)/(p-1)}$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} For $p=\infty$ (Lipschitz learning) with boundary, Theorem~1.7 of \cite{ANP} gives $\E[\tau^*(\epsilon)]\le1+2n^3\log(ne/\epsilon)$ ($|V|=n$). Conversely, $\tau^*(1/2)\ge cn^3$ on a segment, for any sequence of update vertices. Without boundary, the sharp bound $C_pn^{\beta_p}\log(n/\epsilon)$ holds for all $1<p<\infty$ (Theorems~1.2 and~1.9).
+\item \textbf{Partial solution.} Gan--Peres--Zuo \cite{GPZ} (v1 Dec 2025; v2 3 Nov 2026, unrefereed) let $n=|V\cup B|$ count \emph{all} vertices. Theorem~1.2: for $f_0:V\cup B\to[0,1]$ and $\epsilon\in(0,1/2]$,
+\[
+\E[\tau^*_p(\epsilon)]\le C_pn^{\beta_p}\epsilon^{-\frac{2-p}{p-1}}\quad(1<p<2),\qquad \E[\tau^*_p(\epsilon)]\le C_pn^{\beta_p}\log(n/\epsilon)\quad(p\ge2).
+\]
+Matching lower bounds: for $N\ge C^*_p$ there are graphs with at most $N$ vertices and profiles $f_0$ such that $\tau^*_p(\epsilon)\ge c_pN^{\beta_p}\epsilon^{-(2-p)/(p-1)}$ for $1<p<2$ and every $\epsilon\in(0,1/2]$, and $\tau^*_p(1/2)\ge c_pN^{\beta_p}$ for $p\ge2$, for every sequence of update vertices. Theorem~1.3 refines this in terms of the average degree (jointly sharp in size, degree and accuracy for $1<p<2$). By Corollary~1.4, for $1<p<2$ the $\epsilon$-dependence improves to $\log(1/\epsilon)$ when $f_0|_B$ is constant. The authors: ``in the regime $|B|=O(|I|)$, we have $n=\Theta(|I|)$, and Theorem~1.2 verifies their conjectured polynomial exponent, with the logarithmic factor displayed above. We do not claim an $|I|$-only bound when the boundary can be arbitrarily larger than the interior'' ($I$ is the interior). Per the v2 acknowledgement, almost all results were obtained without AI and appeared in v1. An AI tool was used only for a logarithmic improvement at $p=3$ and for the $\epsilon$-dependence of the lower bound for $p\in(1,2)$.
+\item \textbf{Most recent confirmation of openness.} \cite{GPZ} (Nov 2026), after Theorem~1.2: ``For $p\ge2$ and fixed $\epsilon$, they match up to the logarithmic factor in the upper bound.'' End of Section~5: ``The optimal graph-dependent approximation time on general graphs remains open.''
+\item \textbf{What remains open.} For $p>2$ the conjecture as stated, with $n^{\beta_p}\log(1/\epsilon)$: the known bound has $\log(n/\epsilon)$ instead of $\log(1/\epsilon)$. It also counts all vertices, so no bound in terms of the interior size alone is known when $|B|\gg|V|$. Beyond worst-case bounds, the graph-dependent asymptotics of $\tau^*_p(\epsilon)$ for every $1<p<\infty$ (Question~6.2) remain open.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{ANP} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025).
+\bibitem{GPZ} C.~Gan, Y.~Peres, J.~Zuo, \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values}, arXiv:2512.05424 (v1 Dec 2025, v2 Nov 2026).
+\end{thebibliography}
+\end{document}

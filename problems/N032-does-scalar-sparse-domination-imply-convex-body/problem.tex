@@ -1,0 +1,68 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N032. Does scalar sparse domination imply convex body domination?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S1 ``Motivations, definitions and results'', p.~3 (arXiv PDF).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+And essentially, our first result is that if a scalar operator can be dominated by a sparse operator, then its vector version (i.e., its tensor product with the identity $\mathbf I_d$ in $\mathbb F^d$) can be dominated by our \emph{convex body valued} sparse operator.
+
+We were not able to prove the result in such generality, but we have proved it for all scalar operators that are known to admit domination by sparse operators, i.e., for $\omega$-Calder\'on--Zygmund operators with the modulus of continuity satisfying the Dini condition, and for a wide class of martingale operators, including the so-called \emph{big Haar shifts} and \emph{paraproducts}, see the definitions in Section~3.3 below.
+\end{quote}
+\hfill --- \cite{NPTV}, \S1, p.~3.
+
+\subsection*{Precise restatement}
+Here $d$ is the vector dimension, $\R^N$ the ambient space and $\mathbb F=\R$ or $\C$. For $f\colon\R^N\to\mathbb F^d$ and a cube $Q$, the convex body average is $\langle\!\langle f\rangle\!\rangle_Q=\{\langle\varphi f\rangle_Q:\ \varphi\colon Q\to\mathbb F,\ \|\varphi\|_\infty\le1\}$, and $\mathbf L_{\mathcal S}f(x)=\sum_{Q\in\mathcal S}\langle\!\langle f\rangle\!\rangle_Q\mathbf 1_Q(x)$ (Minkowski sum). A scalar operator $T$ has sparse domination if $|Tf|\le C\sum_{j}\mathcal A_{\mathcal S_j}|f|$, $\mathcal A_{\mathcal S}f=\sum_{Q\in\mathcal S}\langle f\rangle_Q\mathbf 1_Q$, for sparse families $\mathcal S_j$ in finitely many dyadic lattices.
+\begin{question*}
+Is there an abstract principle by which every such $T$ (or every $T$ with a suitably localized sparse bound, or with a sparse form bound) has convex body domination $(T\otimes\mathbf I_d)f(x)\in C'\sum_j\mathbf L_{\mathcal S'_j}f(x)$, or the corresponding convex-body sparse form bound, with $C'$ depending only on $C$, $d$, $N$? What is the optimal dependence of $C'$ on $d$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source.} Proved for Dini Calder\'on--Zygmund operators (\cite{NPTV}, Theorem~3.4) and for big Haar shifts and paraproducts (\S3.3, Theorem~3.7), through the abstract reduction Lemma~3.2 (\S3.1).
+\item \emph{Pointwise version under localized hypotheses.} Hyt\"onen \cite{Hy}: an abstract framework in which a localized scalar sparse estimate implies convex body domination, with a $d^{3/2}$-type loss (Proposition~4.6, Corollary~5.4).
+\item \emph{Form version in general.} Laukkarinen and Lorist \cite{LL} (preprint, August 2026, unrefereed), Theorem~A: for $1\le r,s<\infty$ with $1/r+1/s>1$, an $(r,s)$-sparse form bound for $T$ with constant $C_{\mathrm{Sp}}$ (sparseness $\eta$) implies an $(r,s)$-convex-body sparse form bound for the $\C^d$-valued extension, with constant $\lesssim d^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}$ and a $1/(2\cdot3^N)$-sparse family (in our notation); the dyadic versions are Theorems~2.6 and 2.8; the proof is by randomization. They write: ``It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] \dots\ In this paper we provide a proof of the full general statement.'' Here [35]${}=$\cite{NPTV} and [18]${}=$\cite{Hy}.
+\item \emph{What remains.} (i) The pointwise-to-pointwise statement, known only under Hyt\"onen's localized hypotheses; (ii) the optimal power of $d$: the best constant for forms is $d^{1+1/r+1/s}$, i.e.\ $d^3$ for $(1,1)$ forms; (iii) the general form result rests on an unrefereed preprint.
+\item \emph{Most recent confirmation of openness:} \cite{LL} (2026) treats the form version as the conjecture and does not claim a pointwise-to-pointwise statement (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907.
+\bibitem{Hy} T.~P. Hyt\"onen, \emph{Some remarks on convex body domination}, J. Math.\ Anal.\ Appl.\ \textbf{529} (2024), no.~2, 127565; DOI 10.1016/j.jmaa.2023.127565; arXiv:2301.00617.
+\bibitem{LL} A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, preprint (2026), arXiv:2608.24802.
+\end{thebibliography}
+\end{document}

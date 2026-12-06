@@ -1,0 +1,116 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N080. Sharp exponent in the distributional inequality for Rademacher Fourier series}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
+random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl.\ St.\ Petersburg Math.\ J.\
+\textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.2, Theorem~1.1
+and the remark after it (p.~3 of the arXiv v1 PDF); the example is in Section~4 ``An example'' (p.~18).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+By $L^2_{\tt RF}\subset L^2(Q)$ we denote the closed subspace whose elements are the Rademacher Fourier series (i.e., the closed
+linear span of $\xi_ke^{2\pi{\rm i}k\theta}$), and $\|f\|_2$ always stands for the $L^2(Q)$-norm. [\dots]
+
+\textbf{Theorem 1.1.} \emph{For each $f\in L^2_{\tt RF}$ and each set $E\subset Q$ of positive measure,
+\[
+\int_Q|f|^2\,{\rm d}\mu\le e^{C\log^6(\frac2{\mu(E)})}\int_E|f|^2\,{\rm d}\mu\,.
+\]}
+The power $6$ on the RHS is not the best possible, but we will show that it cannot be replaced by any number less than~$2$.
+Note that this does not contradict the possibility that the distributional inequality can be improved if one is ready to
+discard an event of small probability.
+\end{quote}
+\noindent\hfill--- Nazarov--Nishry--Sodin~\cite[Section~1.2]{NNS14}.
+
+\subsection*{Precise restatement}
+Let $\xi_k$ ($k\in\Z$) be independent Rademacher signs on $(\Omega,\mathcal P)$, $\mathbb T=\R/\Z$ with normalized Lebesgue
+measure $m$, $Q=\Omega\times\mathbb T$ and $\mu=\mathcal P\times m$; $L^2_{\tt RF}$ consists of the series
+$f(\theta)=\sum_k\xi_ka_ke^{2\pi{\rm i}k\theta}$ with $\{a_k\}\in\ell^2(\Z)$.
+
+\begin{problem*}
+Let $\kappa^*$ be the infimum of those $\kappa>0$ for which there is $C_\kappa<\infty$ such that
+\[
+\int_Q|f|^2\,d\mu\le\exp\Bigl(C_\kappa\log^\kappa\frac2{\mu(E)}\Bigr)\int_E|f|^2\,d\mu
+\]
+for all $f\in L^2_{\tt RF}$ and all $E\subset Q$ with $\mu(E)>0$. Theorem~1.1 and the example below give
+$2\le\kappa^*\le6$. Determine $\kappa^*$; at least, prove the inequality with some exponent $\kappa<6$.
+\end{problem*}
+\noindent Variant suggested by the last sentence of the quote: a stronger inequality may hold after discarding an event of
+small probability in $\Omega$. The source does not conjecture a value of $\kappa^*$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Upper bound $\kappa^*\le6$} \cite[Theorem~1.1]{NNS14}; the same exponent appears in the extension
+  \cite[Theorem~2.1]{NNS14}, $\int_Q|f|^2\,d\mu\le\exp(C\log^6(2/\mu(E)))\int_E|f-b|^2\,d\mu$ for random constants
+  $b\in L^\infty(\Omega)$ with $\|b\|_\infty<\frac1{20}\|f\|_2$, which is used for the range theorem \cite[Theorem~1.3]{NNS14}.
+  The proof uses the Tur\'an-type lemma for exponential polynomials, $\max_J|p|\le(Cm(J)/m(E))^n\sup_E|p|$ for
+  $p(t)=\sum_{k=0}^na_ke^{i\lambda_kt}$, and the technique of small shifts, both from Nazarov~\cite[Chapters~I and~III]{Na93}.
+  The authors do not say which smaller exponent their method could give.
+\item \emph{Log-integrability} \cite[Corollary~1.2]{NNS14}: for $f\in L^2_{\tt RF}$ with $\|f\|_2=1$ and $p\ge1$,
+  $\int_Q|\log|f||^p\,d\mu\le(Cp)^{6p}$; ``even the case $p=1$ of this corollary is already non-trivial and new.'' An
+  exponent $\kappa$ in place of $6$ would give $(Cp)^{\kappa p}$.
+\item \emph{Lower bound $\kappa^*\ge2$} \cite[Section~4]{NNS14}: let $g_N(\theta)=(\sin2\pi\theta)^{2N}=\sum_{|n|\le N}a_n
+  e(2n\theta)$, so that $|g_N(\theta)|\le e^{-cN^2}$ for $|\theta|\le e^{-CN}$; put $f_N=\sum_{|n|\le N}\xi_na_ne(2n\theta)$ and
+  $E_N=\{\xi_n=+1\ \forall|n|\le N\}\times\{|\theta|\le e^{-CN}\}$.\footnote{The source writes the $\theta$-set as
+  $[-e^{CN},e^{CN}]$, evidently a misprint for $[-e^{-CN},e^{-CN}]$.} Then $\mu(E_N)\ge e^{-CN}$,
+  $\int_{E_N}|f_N|^2\,d\mu\le e^{-cN^2}$ and $\int_Q|f_N|^2\,d\mu=\int_{\mathbb T}|g_N|^2\,dm\ge c/N$, so no exponent less
+  than $2$ is possible. The same example, normalized and with $N\asymp p$, shows that $(Cp)^{6p}$ in the corollary cannot be
+  replaced by anything smaller than $(cp)^{2p}$ (a direct computation, not stated in the source).
+\item \emph{Later work still uses exponent 6:} Nazarov--Nishry--Sodin \cite[Lemma~1]{NNS16} ($(Cp)^{6p}$ and tail
+  $C\exp(-c\lambda^{1/6})$); Li--Wang--Yao--Ye \cite{LWYY24} (error terms with $\log^6$); Kawada \cite[Theorem~3.4]{Ka26}
+  ($(C_{\rm NNS}\,p)^{6p}$).
+\item \emph{What remains:} any exponent $\kappa<6$, and the exact value of $\kappa^*\in[2,6]$.
+\item \emph{Most recent confirmation of openness:} implicit only: the source's remark quoted above, and Kawada's 2026 preprint
+  \cite{Ka26}, which still uses $(Cp)^{6p}$. No improvement of the exponent was found (OpenAlex citations of \cite{NNS14},
+  arXiv, zbMATH, MathOverflow and web searches, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Ka26} S.~Kawada, \emph{Universal radial laws for random polynomials: Erd\H{o}s Problem \#522 and non-universal
+fluctuations}, preprint (2026); arXiv:2610.11324.
+\bibitem{LWYY24} H.~Li, J.~Wang, X.~Yao and Z.~Ye, \emph{Inequalities concerning maximum modulus and zeros of random entire
+functions}, Proc.\ Edinb.\ Math.\ Soc.\ \textbf{67} (2024), no.~1, 57--78; arXiv:2012.07453.
+\bibitem{Na93} F.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the
+uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66; St.\ Petersburg Math.\ J.\ \textbf{5} (1994),
+663--717.
+\bibitem{NNS14} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
+random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; St.\ Petersburg Math.\ J.\ \textbf{25}
+(2014), no.~3, 467--494; arXiv:1301.0529.
+\bibitem{NNS16} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Distribution of zeroes of Rademacher Taylor series}, Ann.\ Fac.\ Sci.\
+Toulouse Math.\ (6) \textbf{25} (2016), no.~4, 759--784; arXiv:1507.02340.
+\end{thebibliography}
+\end{document}

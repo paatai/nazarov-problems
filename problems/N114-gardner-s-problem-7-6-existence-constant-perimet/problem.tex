@@ -1,0 +1,112 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N114. Gardner's Problem 7.6 (existence): constant perimeters of central sections}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball:
+proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv.
+Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; no arXiv version; \S7,
+Problem~3, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}. The problem is from R.~J.~Gardner,
+\emph{Geometric Tomography}, 2nd ed., Problem~7.6, p.~289 \cite{Gar06}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S7, p.~22]{ANRY23}:
+\begin{quote}
+Problem 3. (Gardner [Ga, Problem 7.6]). Does there exist an origin-symmetric convex body $K\subset\mathbb R^3$ such that
+all perimeters of central sections of $K$ have the same length but $K$ is not a ball?
+
+[\ldots] We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
+\end{quote}
+Here [Ga] $=$ \cite{Gar06}; the last sentence follows Problem~5 of the survey and refers to all five problems.
+
+\subsection*{Precise restatement}
+For an origin-symmetric convex body $K\subset\R^3$ and $u\in S^2$, let $\mathrm{per}_K(u)$ be the perimeter (length of the
+relative boundary) of the planar convex set $K\cap u^\perp$. In terms of the radial function $\rho_K$,
+\[
+\mathrm{per}_K(u)=\int_{S^2\cap u^\perp}\sqrt{\rho_K(\theta)^2+\bigl(\partial_\tau\rho_K(\theta)\bigr)^2}\,d\theta,
+\]
+where $\partial_\tau$ is the derivative along the great circle $S^2\cap u^\perp$ and $d\theta$ is arc length.
+\begin{problem*}
+Does there exist an origin-symmetric convex body $K\subset\R^3$ that is not a Euclidean ball but has $\mathrm{per}_K(u)$
+independent of $u\in S^2$? The question is open also for bodies close to the unit ball.
+\end{problem*}
+The uniqueness counterpart (do equal perimeters of central sections force $K_1=K_2$?) is problem N115. By contrast,
+origin-symmetric star bodies are determined by the areas of their central sections (Funk's theorem, see
+\cite[Corollary~7.2.7]{Gar06}).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} solved the uniqueness problem in
+the class of $C^1$ star bodies of revolution (as reported in \cite{RYZ12}). Comparing with a ball of the same constant
+perimeter, there is no non-spherical $C^1$ star body of revolution with constant perimeters of central sections.
+\item \textbf{Infinitesimal version.} Rusu \cite{Rus08} settled the infinitesimal version, in which one body is the
+Euclidean ball and the other is a one-parameter analytic deformation of it (as reported in \cite{RYZ12}).
+\item \textbf{Polytopes.} Yaskin \cite{Yas10} proved that origin-symmetric convex polytopes in $\R^n$ are determined (among
+such polytopes) by the perimeters of their central sections, for $n\ge4$ by the surface areas of their central
+hyperplane sections.
+\item \textbf{Without symmetry.} Ryabogin and Yaskin \cite{RY13} showed that the uniqueness question has a negative answer
+for general (not necessarily origin-symmetric) convex bodies containing the origin in their interiors.
+\item \textbf{Local version.} Open: ``We do not know the answer to any of these questions even in a small neighborhood of
+the unit ball'' \cite[\S7]{ANRY23}. A catalogue remark explains the difficulty: the linearization at the ball is the
+spherical Radon transform (injective on even functions), but the perimeter involves derivatives of $\rho_K$, so a body
+close to the ball in the Hausdorff metric is not a small perturbation for the equation.
+\item \textbf{Most recent confirmation of openness:} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition:
+Corrections and Update}, Version 3.0 (September 14, 2026), report on Problem~7.6 \cite{Gar26}: ``The problem as stated,
+in all its versions, is still open.'' Also Ryabogin--Yaskin \cite[\S1]{RY13}: ``The problem has attracted a lot of
+attention, but at the moment it is still open''.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{ANRY23}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+Cambridge Univ. Press, Cambridge, 2006.
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Determining starlike bodies by the perimeters
+of their central sections}, preprint.
+\bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University
+of South Carolina, 2008.
+\bibitem[RY13]{RY13} D.~Ryabogin, V.~Yaskin, \emph{On counterexamples in questions of unique determination of convex
+bodies}, Proc. Amer. Math. Soc. \textbf{141} (2013), 2869--2874, DOI 10.1090/S0002-9939-2013-11539-X; arXiv:1201.0544.
+\bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
+geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat., Springer, New York,
+2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
+\bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371}
+(2010), 447--453, DOI 10.1016/j.jmaa.2010.05.050.
+\end{thebibliography}
+\end{document}

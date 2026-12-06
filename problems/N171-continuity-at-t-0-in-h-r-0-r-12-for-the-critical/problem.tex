@@ -1,0 +1,67 @@
+% Nazarov problem collection -- N171
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Sm}{\mathbb{S}}
+
+\title{N171. Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location: Remark~1 after Theorem~5.3, end of \S5, p.~31 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\emph{Remark} 1. If $u_0\in H^s$ for some $s>1/2$ then $u$ converges to $u_0$ in the $H^s$ norm as well. However, the question whether we have convergence in $H^r$ norm if $u_0\in H^r$, $0<r<1/2$, is still open. For the case $r=1/2$ the answer is positive (see Section 6).
+\end{quote}
+\hfill --- \cite[\S5, Remark~1, p.~31]{KNS}
+
+\subsection*{Precise restatement}
+Consider the critical fractal Burgers equation on the circle,
+\[
+u_t=uu_x-(-\Delta)^{1/2}u,\qquad u(x,0)=u_0(x),
+\]
+with real, mean-zero $u_0\in H^r(\Sm^1)$, $0<r<\frac12$. By Sobolev embedding $u_0\in L^p$ with $p=2/(1-2r)$, so Theorem~5.3 of \cite{KNS} gives a solution $u$, real analytic for $t>0$, with $\|u(t)-u_0\|_{L^p}\to0$ and $t^{1/p}\|u(t)\|_{L^\infty}\le C(\|u_0\|_{L^p})$ for $0<t\le1$.
+\begin{question*}
+Is it true that $\|u(\cdot,t)-u_0\|_{H^r}\to0$ as $t\to0^+$, i.e.\ $u\in C([0,T],H^r)$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source} \cite{KNS}: continuity in $H^s$ for $u_0\in H^s$, $s>\frac12$ (local theory, Theorem~2.5 there); global solutions in $C([0,\infty),H^s)$ for $s\ge\frac12$, including the critical space $H^{1/2}$ (\S6 there, Theorem~6.2); continuity in $L^p$ for every $u_0\in L^p$, $1<p<\infty$ (Theorem~5.3).
+\item \emph{Critical spaces.} Global well-posedness for data in $H^{1/2}$ (Dong--Du--Li \cite{DDL}) and in $\dot B^{1/p}_{p,1}$ (Miao--Wu \cite{MW}), with continuity at $t=0$ in these spaces.
+\item The study of local well-posedness and ill-posedness of fractal Burgers equations in homogeneous Sobolev spaces by X.~Xu \cite{Xu} does not cover this question.
+\item \emph{The obstruction.} $H^r$ with $r<\frac12$ is below the scaling-critical space $H^{1/2}$. The natural $H^r$ energy estimate bounds the trilinear term by $\|u\|_{L^\infty}\|u\|_{\dot H^{r+1/2}}^2$, while only $\|u(t)\|_\infty\le Ct^{-1/p}$ is available near $t=0$; so the estimates do not close.
+\item No $H^r$ ($r<\frac12$) continuity result and no norm-inflation result for this equation is known.
+\item \emph{Most recent confirmation of openness.} Only \cite{KNS} itself; no later statement was found (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNS} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), 211--240; arXiv:0804.3549.
+\bibitem{DDL} H.~Dong, D.~Du, D.~Li, \emph{Finite time singularities and global well-posedness for fractal Burgers equations}, Indiana Univ.\ Math.\ J.\ \textbf{58} (2009), 807--822.
+\bibitem{MW} C.~Miao, G.~Wu, \emph{Global well-posedness of the critical Burgers equation in critical Besov spaces}, J.\ Differential Equations \textbf{247} (2009), 1673--1693; arXiv:0805.3465.
+\bibitem{Xu} X.~Xu, \emph{Local well-posedness and ill-posedness for the fractal Burgers equation in homogeneous Sobolev spaces}, Math.\ Methods Appl.\ Sci.\ \textbf{32} (2009), 359--370.
+\end{thebibliography}
+\end{document}

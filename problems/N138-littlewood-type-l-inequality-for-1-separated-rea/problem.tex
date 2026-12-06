@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N138. Littlewood-type $L^1$ inequality for 1-separated real frequencies on an interval of length exactly 1}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Littlewood conjecture and non-harmonic Fourier series).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275; no arXiv version \cite{N95}. (The author's draft is titled ``Some remarks on the Smith--Pigno--McGehee proof of Littlewood's conjecture''.) \S1 (``Smith--Pigno--McGehee inequality for `well-separated' exponents''), first paragraphs.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+It was conjectured by Littlewood that $\displaystyle\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Ne^{2\pi im_jt}\biggr|\,dt\ge c\,\log N$, where $m_1<m_2<\dots\in\mathbb Z$ are arbitrary different integers. It was proved independently by Koniagin [1] and Smith, Pinio and McGehee [2]. In [2] essentially more general result was obtained:
+\[
+\int_{-1/2}^{1/2}\biggl|\sum_{j=1}^Na_je^{2\pi im_jt}\biggr|\,dt\ge c\sum_{j=1}^N\frac{|a_j|}{j}\qquad(a_j\in\mathbb C)
+\]
+We are going to show that the same inequality is true for arbitrary exponential polynomial $\displaystyle p(t)=\sum_{j=1}^Na_je^{2\pi i\lambda_jt}$ with real exponents $\lambda_j\in\mathbb R$ satisfying $\lambda_{j+1}-\lambda_j\ge1$ if we replace the integral over $[-1/2,1/2]$ by that over $I=[-\Delta/2,\Delta/2]$ with any $\Delta>1$, the constant $c$ in the right hand part depending on $\Delta$ only (unfortunately I don't know whether it is possible to take $\Delta=1$).
+\end{quote}
+\noindent --- \cite[\S1]{N95}; [1] $=$ \cite{Kon}, [2] $=$ \cite{MPS}.
+
+\subsection*{Precise restatement}
+\begin{problem*}
+Is there an absolute constant $c>0$ such that
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je^{2\pi i\lambda_jt}\Bigr|\,dt\ge c\sum_{j=1}^N\frac{|a_j|}j
+\]
+for all $N$, all real $\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge1$, and all $a_j\in\C$? In particular, is $\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt\ge c\log N$ for such $\lambda_j$?
+\end{problem*}
+\noindent By rescaling, this is the case $T\gamma=1$ of the inequality on an interval of length $T$ for $\gamma$-separated frequencies, the critical length in Ingham's $L^2$ theory.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Integer frequencies.} The inequality holds on $[-1/2,1/2]$ when all $\lambda_j\in\Z$ (McGehee--Pigno--Smith \cite{MPS}; Konyagin \cite{Kon} independently proved the bound $c\log N$).
+\item \textbf{In the source.} For every $\Delta>1$ the inequality holds on $[-\Delta/2,\Delta/2]$ with $c=c(\Delta)>0$ \cite[\S1]{N95}. The proof uses a smooth cutoff supported in $(-\delta/2,\delta/2)$, $\delta=\Delta-1$, and the constant obtained degenerates as $\Delta\to1$.
+\item \textbf{Explicit constants.} Jaming--Kellay--Saba \cite{JKS}: $\frac1T\int_{-T/2}^{T/2}|\sum_ka_ke^{2\pi i\lambda_kt}|\,dt\ge C(T)\sum_k\frac{|a_k|}{k+1}$ for 1-separated real $\lambda_k$, with $C(T)=1/122$ for $T\ge72$ \cite[Theorem~1.1(iii)]{JKS}; they write that ``the question of the validity of this result when $T=1$ is open.'' For $1<T\le2$ the constant obtained is of order $(T-1)^{15/2}$, and the survey \cite{JS} notes that $\delta^{15/2}$ ($\delta=T-1$) can be replaced by $\delta^{7+\eta}$.
+\item \textbf{Survey question.} Jaming--Saba \cite[\S5, Question~2]{JS}: ``Is the condition $T>1$ necessary in Nazarov's Theorem. If yes, what is the right behaviour of the constants.'' In view of Ingham's $L^2$ counterexample at the critical length \cite{Ing}, they find it ``tempting to conjecture that $T>1$ is requested''.
+\item \textbf{Integer case, recent claim.} An unrefereed preprint of December 2026 \cite{Als} claims $\|\widehat{\mathbf 1_A}\|_1\ge(\frac4{\pi^2}-o(1))\log N$ for $A\subset\Z$, $|A|=N$. It concerns integer frequencies only.
+\item \textbf{Most recent confirmation of openness.} Jaming--Kellay--Saba--Wang \cite{JKSW} (2024/2025): ``Also its validity for $T=1/\gamma$ is an open question''; and \cite[Question~2]{JS}. Best known now: $C(T)>0$ for every $T>1$, with the explicit forms above; for $T=1$ and real frequencies nothing is known (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N95} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275.
+\bibitem{MPS} O.~C.~McGehee, L.~Pigno, B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann.\ of Math.\ (2) \textbf{113} (1981), no.~3, 613--618.
+\bibitem{Kon} S.~V.~Konyagin, \emph{On the Littlewood problem}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{45} (1981), no.~2, 243--265 (Russian).
+\bibitem{Ing} A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the theory of series}, Math.\ Z.\ \textbf{41} (1936), 367--379.
+\bibitem{JKS} P.~Jaming, K.~Kellay, C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math.\ Ann.\ \textbf{389} (2024), no.~2, 1939--1961, DOI 10.1007/s00208-023-02692-w, arXiv:2303.10919.
+\bibitem{JKSW} P.~Jaming, K.~Kellay, C.~Saba, Y.~Wang, \emph{On $L^1$-norms for non-harmonic trigonometric polynomials with sparse frequencies}, J.\ Fourier Anal.\ Appl.\ \textbf{31} (2025), Paper No.~23, DOI 10.1007/s00041-025-10156-9, arXiv:2409.07093.
+\bibitem{JS} P.~Jaming, C.~Saba, \emph{From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities}, Adv.\ Pure Appl.\ Math.\ \textbf{15} (2024), no.~3, 12--76, arXiv:2311.17714.
+\bibitem{Als} A.~E.~Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, arXiv:2612.03970 (2026), unrefereed preprint.
+\end{thebibliography}
+\end{document}

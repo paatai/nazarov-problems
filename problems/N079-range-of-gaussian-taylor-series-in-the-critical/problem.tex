@@ -1,0 +1,126 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N079. Range of Gaussian Taylor series in the critical regime (Question 1.4)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
+random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl.\ St.\ Petersburg Math.\ J.\
+\textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.3 ``The range
+of random Taylor series in the unit disk'', Question~1.4 (p.~4 of the arXiv v1 PDF) and the remark after it (p.~5).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Curiously enough, even in the case when $\zeta_k=\xi_ka_k$ with the standard complex Gaussian $\xi_k$'s, the question when
+$F(\mathbb D)=\mathbb C$ almost surely is not completely settled. Recall that in~\cite{Mu81a} Murai proved Paley's conjecture,
+which states that if $F$ is a (non-random) Taylor series with Hadamard gaps and with the radius of convergence $1$, then $F$
+assumes every complex value infinitely often, provided that $\sum_{k\ge0}|a_k|=+\infty$. Therefore, the same holds for random
+Taylor series with Hadamard gaps. Even the case of sequences $a_k$ with a regular behaviour remains open:
+
+\textbf{Question 1.4.} \emph{Suppose that the non-random sequence $\{a_k\}$ is decaying regularly and satisfies
+\begin{equation}\tag{1.1}
+\sum_{k\ge0}|a_k|^2<\infty\,,\qquad\sum_{k\ge0}\Bigl|\frac{a_k}{\sqrt k}\Bigr|=\infty\,,
+\end{equation}
+and suppose that $\xi_k$ are independent standard Gaussian complex-valued random variables. Does the range of the random Taylor
+series $F(z)=\sum_{k\ge0}\xi_ka_kz^k$ fill the whole complex plane $\mathbb C$ {\rm a.s.}?}
+
+Note that convergence of the first series in (1.1) yields that, a.s., the function $F$ belongs to all Hardy spaces $H^p$ with
+$p<\infty$. Moreover, by the Paley-Zygmund theorem~\cite[Chapter~5]{Ka85}, a.s., we have $e^{\lambda|\widehat F|^2}\in
+L^1(\mathbb T)$ for every positive $\lambda$, where $\widehat F$ denotes the non-tangential boundary values of $F$ on
+$\mathbb T$. On the other hand, by Fernique's theorem~\cite[Chapter~15]{Ka85}, divergence of the second series in (1.1)
+yields that, a.s., $F$ is unbounded in $\mathbb D$.
+\end{quote}
+\noindent\hfill--- Nazarov--Nishry--Sodin~\cite[Section~1.3]{NNS14}.
+
+\subsection*{Precise restatement}
+\begin{question*}
+Let $a_k\ge0$ be a regularly decaying sequence, for instance $a_k=k^{-1/2}(\log(k+1))^{-\beta}\omega(\log(k+1))$ with
+$\beta\in[\frac12,1]$ and $\omega$ slowly varying at infinity, such that $\sum_ka_k^2<\infty$ and $\sum_ka_k/\sqrt k=\infty$.
+Let $\xi_k$ be i.i.d.\ standard complex Gaussian random variables and $F(z)=\sum_{k\ge0}\xi_ka_kz^k$. Is
+$F(\mathbb D)=\C$ almost surely?
+\end{question*}
+\noindent The source does not define ``decaying regularly''; the example class is the one treated in \cite{NP24}. The question
+is a special case of Kahane's dichotomy question \cite[Section~10]{Ka92}, as quoted in \cite{NP24}: ``Is it true that either such
+a series represents a.s.\ a continuous function on the closed disk $|z|\le1$, or that it maps a.s.\ onto the whole plane
+$\mathbb C$?''
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The case $\sum|a_k|^2=\infty$} is settled \cite[Theorem~1.3]{NNS14}: if $\zeta_k$ are independent symmetric
+  random variables with $\limsup_k|\zeta_k|^{1/k}=1$ and $\sum_k|\zeta_k|^2=+\infty$ a.s., then a.s.\
+  $\sum_{w:\,F(w)=b}(1-|w|)=\infty$ for every $b\in\C$. Earlier: Offord \cite{Of72} (coefficients uniform on the circle; the
+  proof also works for Gaussian coefficients, see \cite[Section~12.3]{Ka85}), and, for Rademacher coefficients, Murai
+  \cite{Mu81b} ($\liminf|a_k|>0$) and Jacob--Offord \cite{JO83} ($\liminf_N\frac1{\log N}\sum_{k\le N}|a_k|^2>0$). If
+  $\sum|a_k|^2<\infty$, then $F\in H^2$ and its $b$-points satisfy the Blaschke condition, so a finer mechanism is needed.
+\item \emph{Hadamard gaps:} covered by Murai's proof of Paley's conjecture \cite{Mu81a} (see the quote).
+\item \emph{Dense image} (Nishry--Paquette \cite[Theorem~1.1]{NP24}, preprint): if the $\zeta_n$ are i.i.d.\ rotation-invariant
+  with $\E|\zeta_n|^2=1$, $\sum a_n^2<\infty$, $\limsup a_n^{1/n}=1$, and $F$ is a.s.\ unbounded on $\mathbb D$, then,
+  almost surely, $F(\mathbb D)$ is dense.
+\item \emph{Claimed answer for critical-regular coefficients} (\cite[Definition~1.3, Theorem~1.4, Remark~1.5]{NP24}, preprint):
+  a GAF with $a_n=n^{-1/2}(\log(n+1))^{-\beta}\omega(\log(n+1))$, $\beta\in[\frac12,1]$, $\omega$ slowly varying, is called
+  critical-regular; Theorem~1.4 states that every unbounded critical-regular GAF satisfies $F(\mathbb D)=\C$ a.s. Remark~1.5
+  works under $\sum_mm^{-2\beta}\omega^2(m)<\infty$ and $\sum_mm^{-\beta}\omega(m)=\infty$; comparing dyadic blocks, these are
+  the two conditions in (1.1) for this class. The authors write that this ``answers a long-standing open question of
+  J.-P.~Kahane, with sufficient regularity''. Their method encodes $F$ by blocks
+  $X_k=\sum_{2^{L(k-1)}\le n<2^{Lk}}\zeta_na_nz^n$ as an approximate spatial branching random walk.
+\item \emph{Why the status is UNCLEAR rather than SOLVED:} the answer is in an unrefereed arXiv preprint (v2, 2024-05-23); no
+  journal version and no citing work were found (OpenAlex, 2026-12-06). Also, ``decaying regularly'' is not defined in the
+  source, so it is not clear whether the critical-regular class covers what was intended.
+\item \emph{What remains:} irregular coefficient sequences (Kahane's general dichotomy) and the Rademacher analogue
+  \cite[Question~1.9]{NP24}: ``For an unbounded Rademacher analytic function $F:\mathbb D\to\mathbb C$ with
+  $\sum a_n^2<\infty$, is $F(\mathbb D)=\mathbb C$?'' Related: \cite[Question~1.6]{NP24} (coverage within a Stolz sector).
+\item \emph{Most recent confirmation of openness:} Nishry--Paquette (2024) \cite{NP24}, which settles only the critical-regular
+  Gaussian case and poses the questions above. No other later paper addressing Question~1.4 was found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{JO83} M.~Jacob and A.~C.~Offord, \emph{The distribution of the values of a random power series in the unit disk},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{94} (1983), 251--263.
+\bibitem{Ka85} J.-P.~Kahane, \emph{Some Random Series of Functions}, 2nd edition, Cambridge Univ.\ Press, Cambridge, 1985.
+\bibitem{Ka92} J.-P.~Kahane, \emph{Some continuations of the work of Paley and Zygmund on random trigonometric series}, in:
+Probabilistic and Stochastic Methods in Analysis, with Applications, 1992, 481--515.
+\bibitem{Mu81a} T.~Murai, \emph{The value-distribution of lacunary series and a conjecture of Paley}, Ann.\ Inst.\ Fourier
+(Grenoble) \textbf{31} (1981), 135--156.
+\bibitem{Mu81b} T.~Murai, \emph{The value-distribution of random Taylor series in the unit disk}, J.\ London Math.\ Soc.\ (2)
+\textbf{24} (1981), 480--494.
+\bibitem{NNS14} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
+random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; St.\ Petersburg Math.\ J.\ \textbf{25}
+(2014), no.~3, 467--494; arXiv:1301.0529.
+\bibitem{NP24} A.~Nishry and E.~Paquette, \emph{The image of random analytic functions: coverage of the complex plane via
+branching processes}, preprint (2024); arXiv:2403.19380.
+\bibitem{Of72} A.~C.~Offord, \emph{The distribution of values of a random function in the unit disk}, Studia Math.\
+\textbf{41} (1972), 71--106.
+\end{thebibliography}
+\end{document}

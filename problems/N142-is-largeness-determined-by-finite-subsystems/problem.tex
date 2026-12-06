@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N142. Is largeness determined by finite subsystems?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~3, subsection ``From boundedness to continuity''.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Indeed, if the set $\{\psi_j\}$ is finite, all we need is to take the new function $F'\in C(T)$ sufficiently close to $F$ in $L^2$-norm. We can do it for any finite system with uniform estimate for the norm, the space $C(T)$ is complete and therefore $\dots$ nothing follows! One of many strange things connected with the problem is that nobody can prove or disprove the result that general (namely, it is not known whether it is always enough to check that $X$ is large with respect to all finite subsystems of the system $\{\psi_j\}$ (which you may assume even exactly orthogonal) with uniform estimate for the norm to conclude that $X$ is large).
+\end{quote}
+\noindent --- \cite[Part~3, ``From boundedness to continuity'']{N97}.
+
+\subsection*{Precise restatement}
+Let $(T,\mu)$ be a probability space and $X$ a Banach space continuously embedded in $L^2(T)$ with $\|f\|_2\le\|f\|_X$. $X$ is \emph{large} with respect to a system $\{\psi_j\}$ if for every positive $(a_j)$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|(F,\psi_j)|\ge a_j$ for all $j$ \cite[Part~1]{N97}.
+\begin{problem*}
+Let $\{\psi_j\}$ be an orthonormal system in $L^2(T)$. Suppose there is $C<\infty$ such that for every finite set $J$ of indices and every positive $(a_j)_{j\in J}$ with $\sum_{j\in J}a_j^2=1$ some $F\in X$ with $\|F\|_X\le C$ satisfies $|(F,\psi_j)|\ge a_j$ for $j\in J$. Must $X$ be large with respect to the whole system $\{\psi_j\}$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{$C(T)$, by hand} \cite[Part~3]{N97}. For $X=C(T)$ (with $C(T)$ dense in $L^2(T)$) and Bessel systems with $\int|\psi_j|\ge\beta$, largeness is proved directly: the truncation ball $sB_{L^\infty}$ is approximated in $L^2$ by convex hulls $B(\delta)$ of finitely many continuous functions, and Bang's functional is replaced by the weighted sum $\Phi=\sum_k\frac1{k(k+1)}\Phi_{B(\delta_k)}$ with $\delta_k\to0$. This gives $|(F,\psi_j)|\ge\frac{\beta^2}{16}\,a_j/k(a_j)$ with $k(a)\to\infty$ arbitrarily slowly, which suffices. The author stresses that no general principle is available.
+\item \textbf{Spaces with $L^2$-closed balls} (remark in the project's openness check, re-derived here). If the unit ball of $X$ is closed in $L^2(T)$ (e.g.\ $L^p(T)$, $2\le p\le\infty$, or $H^\infty$), the answer is yes. Take $F_N$ for $J=\{1,\dots,N\}$ and the normalized truncation of $(a_j)$. Then $\|F_N\|_2\le C$, so a subsequence converges weakly in $L^2$ to some $F$. The ball $C\,B_X$ is convex and $L^2$-closed, hence weakly closed, so $F\in C\,B_X$, and $|(F,\psi_j)|\ge a_j$ for every $j$. Hence the question concerns only spaces such as $C(T)$, $U(\T)$ or the disc algebra, whose balls are not $L^2$-closed.
+\item \textbf{Most recent confirmation of openness.} No later work on this question was found; Verreault's survey of plank theorems \cite{Ver} (\S5.3) does not mention it (openness check of 6 December 2026). Best known: yes for $C(T)$ \cite{N97} and for spaces with $L^2$-closed balls; open in general (e.g.\ for $U(\T)$ and the disc algebra).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
+\bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\end{thebibliography}
+\end{document}

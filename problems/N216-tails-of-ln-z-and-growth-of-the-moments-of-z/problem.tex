@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N216. Tails of $\Phi=-\ln Z^\infty$ and growth of the moments of $Z^\infty$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability (topic: directed polymers in weak disorder; limiting partition function).\\
+\textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1, concluding remark~3, p.~3 of arXiv v1.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+3. It is interesting to study the probability distribution for the limiting partition function $Z := Z_{x,s}^{\infty}$ and for $\Phi=-\ln{Z}$. Although these probability distributions are not universal, we believe that the tail distributions have many universal features. We conjecture that in the case when the probability distribution of $\xi$ has compact support, the left tail of the density for $\Phi$ behaves like $\exp{[-\Phi^{1+d/2}]}$ and the right tail decays like $\exp{[-\Phi^{1+d}]}$. A related conjecture concerns the moments $m(l) :=\langle Z^l\rangle$ of $Z$, which we conjecture to grow as $\exp{[l^{1+2/d}]}$ in the limit $l\to \infty$. If the disorder $\xi$ is Gaussian, then for any $\beta>0$ only a finite number of moments for $Z$ is finite. Thus, one can expect exponential decay of the left tail for $\Phi$.
+\end{quote}
+\noindent --- \cite[Section~1, p.~3]{HKNN}.
+
+\subsection*{Precise restatement}
+Let $\gamma$ be simple random walk on $\Z^d$, $d\ge3$, and let $\xi(x,t)$, $(x,t)\in\Z^d\times\Z$, be i.i.d.\ with $c(\beta)=\langle e^{\beta\xi}\rangle<\infty$. Let $Z^t_{x,s}=c(\beta)^{-(t-s+1)}\E_{x,s}\exp(\beta\sum_{j=s}^t\xi(\gamma_j,j))$, so that $\langle Z^t_{x,s}\rangle=1$. In the source's regime $\alpha_d\lambda<1$, with $\alpha_d=\sum_{t\ge1}\sum_z\P_{0,0}(\gamma_t=z)^2$ and $\lambda=c(2\beta)/c(\beta)^2-1$, Theorem~2.1 of \cite{HKNN} gives $Z^t_{x,s}\to Z:=Z^\infty_{x,s}$ in $L^2$ and almost surely. Put $\Phi=-\ln Z$. Read on the logarithmic scale (constants unspecified), the conjecture for compactly supported $\xi$ is:
+\begin{itemize}
+\item[(L)] left tail: $-\ln\P(\Phi<-u)\asymp u^{1+d/2}$ as $u\to\infty$;
+\item[(R)] right tail: $-\ln\P(\Phi>u)\asymp u^{1+d}$ as $u\to\infty$;
+\item[(M)] moments: $\ln\langle Z^l\rangle\asymp l^{1+2/d}$ as $l\to\infty$.
+\end{itemize}
+(L) and (M) are Legendre-dual to each other, since $\int e^{lu-u^{1+d/2}}\,du=\exp(c\,l^{1+2/d}(1+o(1)))$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} $\langle Z\rangle=1$ and $\sup_t\langle(Z^t_{x,s})^2\rangle<\infty$ when $\alpha_d\lambda<1$ (Theorem~2.1), and correlation asymptotics for the field $Z^\infty_{x,s}$ (Theorem~2.4). No tail results.
+\item \textbf{The left tail and the moments: the conjecture is false.} Junk and Lacoin \cite{JL25} consider i.i.d.\ environments with exponential moments of all orders, compactly supported ones included. They write $W_n$ for the normalized point-to-line partition function and $W_\infty$ for its limit, and set $p^*(\beta)=\inf\{p>0:\sup_n\E[W_n^p]=\infty\}$. Their Theorem~2.1: whenever weak disorder holds, $\P(W_\infty>u)\asymp u^{-p^*(\beta)}$, i.e.\ up to multiplicative constants for large $u$. By Corollary~2.8, $p^*(\beta)\ge1+2/d$, and $p^*(\beta)<\infty$ (abstract: $p^*(\beta)\in[1+\frac2d,\infty)$). In the source's regime $p^*(\beta)\ge2$, since $\sup_n\E[W_n^2]<\infty$ there. The source's $Z$ equals $c(\beta)^{-1}e^{\beta\xi(x,s)}$ times an independent copy of $W_\infty$, and for bounded $\xi$ this prefactor is bounded above and below. Hence $\P(Z>u)\asymp u^{-p^*(\beta)}$. Consequently $\langle Z^l\rangle=\infty$ for all $l\ge p^*(\beta)$, so (M) fails. Also $\P(\Phi<-u)\asymp e^{-p^*(\beta)u}$, an exponential left tail, so (L) fails. The source's remark for Gaussian $\xi$ (only finitely many finite moments, exponential left tail) thus holds for all these environments. The value of $p^*(\beta)$ is known only in special cases: $p^*(\beta_2)=2$ at the $L^2$ threshold; for upper-bounded environments, $p^*(\beta_c)=1+2/d$ (\cite[Remark~2.2]{JL25}).
+\item \textbf{The right tail.} Only Gaussian-type upper bounds $\P(\Phi>u)\le Ce^{-u^2/C}$ are known, for Gaussian environments. They come from the concentration method of Carmona--Hu \cite{CH}. In the semi-discrete Gaussian model, Theorem~5 of \cite{HKN26} gives $Q(Z^{y,t}_{0}<e^{-u})<ce^{-u^2/c}$ for all $t,u>0$, so the limiting partition function has all negative moments. That paper adds that ``lower tail estimates in the general case were recently obtained by St.~Junk and H.~Lacoin''. A heuristic (not in the literature) supports the lower bound $\P(\Phi>u)\ge e^{-Cu^{1+d}}$. Set $\xi$ to its minimum on a space-time box of side $\asymp u$ around the starting point. Staying in the box for a time $\asymp u$ and escaping it then both cost the polymer $\asymp u$ in $\ln Z$, while the box has probability $e^{-Cu^{d+1}}$.
+\item \textbf{Most recent confirmation of openness (right tail).} No paper addresses the prediction $\exp[-\Phi^{1+d}]$ (searches of December 2026, including the three works citing \cite{HKNN}).
+\item \textbf{What remains open.} (R): both the upper bound $\P(\Phi>u)\le e^{-cu^{1+d}}$, which needs a lower-tail large-deviation estimate for $Z$ far beyond concentration bounds, and a rigorous matching lower bound. Also the value of $p^*(\beta)$, which governs the true left tail.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
+\bibitem{JL25} S.~Junk, H.~Lacoin, \emph{The tail distribution of the partition function for directed polymer in the weak disorder phase}, Comm.\ Math.\ Phys.\ \textbf{406} (2025), Paper No.~48; DOI 10.1007/s00220-025-05246-0; arXiv:2405.04335.
+\bibitem{CH} P.~Carmona, Y.~Hu, \emph{On the partition function of a directed polymer in a Gaussian random environment}, Probab.\ Theory Related Fields \textbf{124} (2002), no.~3, 431--457.
+\bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, arXiv:2605.23222 (2026).
+\end{thebibliography}
+\end{document}

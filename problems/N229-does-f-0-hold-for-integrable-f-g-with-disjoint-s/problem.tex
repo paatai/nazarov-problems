@@ -1,0 +1,96 @@
+% Nazarov problem collection, problem N229 (catalog id W001-Q11).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N229. Does $\int f\bar g=0$ hold for integrable $f,g$ with disjoint spectra and $|f||g|$ integrable?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~11
+(anchor \texttt{\#pr11}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q11.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{11) Product of two integrable functions with disjoint spectra}
+
+\smallskip
+Let $f$ and $g$ be two integrable functions on the unit circumference such that $|f||g|$ is integrable and the spectra of
+$f$ and $g$ are disjoint. Is it true that the integral of $f$ times $g$-bar over the unit circumference with respect to
+the Lebesgue measure must be $0$?
+\end{quote}
+\hfill --- \cite[problem~11]{Naz}
+
+\subsection*{Precise restatement}
+Let $\mathbb T$ be the unit circle with normalized Lebesgue measure $m$. For $h\in L^1(\mathbb T)$ let
+$\hat h(n)=\int_{\mathbb T}h(\zeta)\,\zeta^{-n}\,dm(\zeta)$ and $\operatorname{spec}h=\{n\in\Z:\hat h(n)\ne0\}$.
+\begin{problem*}
+Let $f,g\in L^1(\mathbb T)$ with $f\bar g\in L^1(\mathbb T)$ and $\operatorname{spec}f\cap\operatorname{spec}g=\varnothing$
+(that is, $\hat f(n)\,\hat g(n)=0$ for every $n\in\Z$). Must $\int_{\mathbb T}f\,\bar g\,dm=0$?
+\end{problem*}
+\noindent Formally $\int_{\mathbb T}f\bar g\,dm=\sum_n\hat f(n)\overline{\hat g(n)}$, and every term of this series
+vanishes; the question is whether this weak form of Parseval's identity can fail for a pair of $L^1$ functions whose
+product is integrable.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Literature.} No work on this question was found (searches of 6~Dec 2026 in arXiv, MathOverflow, Math.SE and
+OpenAlex full text; the literature found under ``disjoint spectra'' concerns other questions). The question appears only
+on Nazarov's page.
+\item \emph{Known special cases} (standard arguments, recorded in this project's openness check):
+\begin{itemize}
+\item \emph{$f\in L^p(\mathbb T)$ and $g\in L^{p'}(\mathbb T)$ for some $1\le p\le\infty$, $\frac1p+\frac1{p'}=1$: yes.}
+The Fej\'er means $\sigma_Nf$ satisfy $\int\sigma_Nf\,\bar g\,dm=\sum_{|n|\le N}\bigl(1-\frac{|n|}{N+1}\bigr)\hat
+f(n)\overline{\hat g(n)}=0$, and $\sigma_Nf\to f$ in $L^p$ (weak-$*$ if $p=\infty$) \cite{Kat}.
+\item \emph{A cut separates the spectra, e.g.\ $\operatorname{spec}f\subset[a,\infty)$ and
+$\operatorname{spec}g\subset(-\infty,a)$: yes.} Multiplying $f$ and $g$ by $\zeta^{-a}$ we may take $a=0$. Then $f\in
+H^1$, and $\bar g\in H^1$ with $\bar g(0)=0$, so $f\bar g$ lies in the Smirnov class $N^+$; since its boundary values are
+integrable, $f\bar g\in H^1$ by Smirnov's theorem \cite[Thm.~2.11]{Dur}, and $\int f\bar g\,dm=(f\bar g)(0)=0$.
+\item \emph{Arithmetic separations such as $\operatorname{spec}f\subset2\Z$, $\operatorname{spec}g\subset2\Z+1$: yes},
+because $f\bar g$ is then odd under $\zeta\mapsto-\zeta$.
+\end{itemize}
+\item \emph{A natural shape for a counterexample} (openness check): $f=1/\bar g$ with $g,1/g\in L^1(\mathbb T)$ and
+$\operatorname{spec}g\cap\bigl(-\operatorname{spec}(1/g)\bigr)=\varnothing$. Then $\operatorname{spec}f=-\operatorname{spec}
+(1/g)$ is disjoint from $\operatorname{spec}g$, $f\bar g\equiv1$, and $\int f\bar g\,dm=1$. No such $g$ is known.
+\item \emph{Most recent confirmation of openness:} none available; the question appears only on the page (2006--2010).
+\item \emph{Best known results now:} the special cases above. In general neither a summation method nor a cut between the
+spectra is available, and the question is open.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{Dur} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, New York, 1970.
+\bibitem{Kat} Y.~Katznelson, \emph{An Introduction to Harmonic Analysis}, 3rd ed., Cambridge University Press, 2004.
+\end{thebibliography}
+\end{document}

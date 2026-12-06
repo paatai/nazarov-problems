@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N215. Factorization formula in the fully continuous setting}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability (topic: directed polymers in weak disorder; Brownian polymers).\\
+\textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1, concluding remark~2, p.~3 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+2. We believe that a similar factorization formula can be proved in the fully continuous case. For this, one would need to assume that the correlations of the disorder field $\{\xi(x,t): x\in \mathbb{R}^d, t \in \mathbb{R}\}$ are decaying sufficiently fast.
+\end{quote}
+\noindent --- \cite[Section~1, p.~3]{HKNN}.
+
+\subsection*{Precise restatement}
+\emph{The discrete result.} Let $\gamma$ be simple random walk on $\Z^d$, $d\ge3$, and $q^z_t=\P_{0,0}(\gamma_t=z)$. Let $\xi(x,t)$, $(x,t)\in\Z^d\times\Z$, be i.i.d.\ with $c(\beta)=\langle e^{\beta\xi}\rangle<\infty$. Set
+\[
+Z^{y,t}_{x,s}=c(\beta)^{-(t-s+1)}\,q^{y-x}_{t-s}\,\E^{y,t}_{x,s}\exp\Bigl(\beta\sum_{j=s}^t\xi(\gamma_j,j)\Bigr),
+\]
+where $\E^{y,t}_{x,s}$ is the random-walk bridge expectation. Let $Z^\infty_{x,s}$ and $Z^{y,t}_{-\infty}$ be the limits of the forward and backward point-to-line partition functions $\sum_yZ^{y,t}_{x,s}$ ($t\to\infty$) and $\sum_xZ^{y,t}_{x,s}$ ($s\to-\infty$). Let $\alpha_d=\sum_{t\ge1}\sum_z(q^z_t)^2$ and $\lambda=c(2\beta)/c(\beta)^2-1$. Theorem~2.3 of \cite{HKNN}: if $\alpha_d\lambda<1$, then for every $\sigma\in(0,1)$ there is $\theta(\sigma)>0$ such that
+\[
+Z^{y,t}_{x,s}=q^{y-x}_{t-s}\bigl(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s}\bigr),\qquad \lim_{t-s\to\infty}(t-s)^\theta\sup_{\|x-y\|<(t-s)^\sigma}\langle|\delta^{y,t}_{x,s}|\rangle=0 .
+\]
+
+\begin{question*}
+Let $B$ be Brownian motion in $\R^d$, $d\ge3$, with heat kernel $p_t$. Let $\xi(x,t)$, $(x,t)\in\R^d\times\R$, be a stationary random field whose correlations decay sufficiently fast. Let $Z^{y,t}_{x,s}$ be $p_{t-s}(y-x)$ times the Brownian-bridge expectation $\E^{y,t}_{x,s}\exp(\beta\int_s^t\xi(B_r,r)\,dr)$, suitably normalized as in Kifer's continuous model \cite{Kif}, and define $Z^\infty_{x,s}$, $Z^{y,t}_{-\infty}$ as above. Is it true that, for small $\beta$ (weak disorder) and every $\sigma<1$, the same factorization holds with $p$ in place of $q$, i.e.\ with $(t-s)^\theta\sup_{\|x-y\|<(t-s)^\sigma}\langle|\delta^{y,t}_{x,s}|\rangle\to0$ for some $\theta=\theta(\sigma)>0$?
+\end{question*}
+\noindent The hypotheses (regularity and decay of correlations of $\xi$, the precise disorder regime) are not specified in the source. The remark just before it claims that in the discrete case the formula ``can be extended to the full sub-ballistic regime $\|y-x\|=o(t-s)$''.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Diffusive scale.} Sinai \cite{Sin} proved the discrete formula for $\|y-x\|=O(\sqrt{t-s})$, and Kifer \cite[Theorem~6.1]{Kif} extended it to the continuous setting at the same scale. This remains the only fully continuous result.
+\item \textbf{Discrete space-time beyond the diffusive scale.} Theorem~2.3 of \cite{HKNN} (above), for $\|x-y\|<(t-s)^\sigma$, any $\sigma<1$.
+\item \textbf{Semi-discrete (continuous time, discrete space).} Hurth, Khanin and Navarro Lameda \cite{HKN26b} (10 May 2026) consider continuous-time simple random walk on $\Z^d$, $d\ge3$, in a potential given by two-sided Wiener processes, at high temperature. They prove $L^2$ and almost sure convergence of the point-to-line partition functions, positivity of the limits, and a factorization formula ``valid up to any sub-ballistic scale''. It is used in \cite{HKN26} to prove uniqueness of global solutions (see N214).
+\item \textbf{Full weak-disorder phase (discrete).} Junk and Lacoin \cite{JL26} prove the factorization (local limit theorem) for $|x|=O(\sqrt n)$ throughout the weak-disorder phase, including $\beta_c$. They state as a conjecture that it should hold as soon as $|x|=o(n)$.
+\item \textbf{Most recent confirmation of openness.} \cite{HKN26} (May 2026): ``We certainly believe that our results and methods can be extended to the continuous-space setting, and plan to address this problem in the future.''
+\item \textbf{What remains open.} Any factorization in continuous space beyond the diffusive scale, with the hypotheses on $\xi$ to be identified. The expected difficulty is replacing the discrete local estimates by heat-kernel estimates for a correlated (e.g.\ mollified) noise.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
+\bibitem{Sin} Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund.\ Math.\ \textbf{147} (1995), no.~2, 173--180.
+\bibitem{Kif} Yu.~Kifer, \emph{The Burgers equation with a random force and a general model for directed polymers in random environments}, Probab.\ Theory Related Fields \textbf{108} (1997), no.~1, 29--65.
+\bibitem{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, arXiv:2605.09377 (2026).
+\bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, arXiv:2605.23222 (2026).
+\bibitem{JL26} S.~Junk, H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the full weak disorder regime}, arXiv:2611.02998 (2026).
+\end{thebibliography}
+\end{document}

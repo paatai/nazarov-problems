@@ -324,6 +324,40 @@ def run_trajectory(indptr, indices, f0, p, tsteps, seed):
     return f, osc
 
 
+@njit(cache=True)
+def run_snapshots(indptr, indices, f0, p, times, seed):
+    """Profiles f_t at the sorted step counts `times` (same vertex sequence as run_once)."""
+    st = np.empty(4, np.uint64)
+    rng_seed(st, seed)
+    n = f0.size
+    f = f0.copy()
+    maxdeg = 1
+    for v in range(n):
+        d = indptr[v + 1] - indptr[v]
+        if d > maxdeg:
+            maxdeg = d
+    buf = np.empty(maxdeg)
+    ones = np.ones(maxdeg)
+    out = np.empty((times.size, n))
+    j = 0
+    while j < times.size and times[j] <= 0:
+        out[j] = f
+        j += 1
+    t = 0
+    while j < times.size:
+        t += 1
+        v = rng_below(st, n)
+        a = indptr[v]
+        k = indptr[v + 1] - a
+        for i in range(k):
+            buf[i] = f[indices[a + i]]
+        f[v] = pmean_buf(buf, ones, k, p, f[v])
+        while j < times.size and times[j] == t:
+            out[j] = f
+            j += 1
+    return out
+
+
 # ---------------------------------------------------------------------------------------------
 # Star K_{1,n} (centre + n leaves) with grouped leaves: a leaf always copies the centre, so leaf
 # values are among {initial values} U {past centre values}; leaves with equal history are

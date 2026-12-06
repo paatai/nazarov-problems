@@ -1,0 +1,79 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N026. Does allowing multipliers $|\varepsilon_J|\le1$ instead of $\pm1$ change the weighted weak-type norm?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP]. Location: \S3.4 ``A small improvement: from 1/5 to 2/7'', p.~16 (arXiv PDF).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Suppose that we are allowed to transform the martingale not just by $\varepsilon_J=\pm 1$ but by any $|\varepsilon_j|\le 1$ (it is not clear whether this is the same for weak norm estimate, probably yes).
+\end{quote}
+\hfill --- \cite{NRVV15}, \S3.4, p.~16.
+
+\subsection*{Precise restatement}
+Let $\mathcal D$ be the dyadic intervals, $h_J$ the $L^2$-normalized Haar functions, and $T_\varepsilon\varphi=\sum_{J\in\mathcal D}\varepsilon_J(\varphi,h_J)h_J$. A weight $w$ is dyadic $A_1$ with $[w]_{A_1}=\sup_J\langle w\rangle_J/\inf_Jw$. For $Q\ge1$ put
+\[
+C_{\pm}(Q)=\sup_{[w]_{A_1}\le Q}\ \sup_{\varepsilon_J\in\{-1,1\}}\|T_\varepsilon\|_{L^1(w)\to L^{1,\infty}(w)},\qquad
+C_{[-1,1]}(Q)=\sup_{[w]_{A_1}\le Q}\ \sup_{|\varepsilon_J|\le1}\|T_\varepsilon\|_{L^1(w)\to L^{1,\infty}(w)} .
+\]
+Clearly $C_\pm(Q)\le C_{[-1,1]}(Q)$.
+\begin{question*}
+Is $C_{[-1,1]}(Q)=C_{\pm}(Q)$ for every $Q$? (Weaker form: are they comparable with absolute constants?)
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Comparability.} Every $\varepsilon_J\in[-1,1]$ is $\sum_{k\ge1}2^{-k}\varepsilon_{k,J}$ with $\varepsilon_{k,J}=\pm1$, so $T_\varepsilon=\sum_k2^{-k}T_{\varepsilon_k}$. The Stein--Weiss lemma \cite{SW} ($\|\sum c_jg_j\|_{L^{1,\infty}}\le2(K+2)$ if $g_j\ge0$, $\|g_j\|_{L^{1,\infty}}\le1$, $\sum c_j=1$, $K=\sum c_j\log\frac1{c_j}$) gives
+\[
+\sup_{|\varepsilon_J|\le1}\|T_\varepsilon\|_{L^{1,\infty}}\le2\Bigl(2+\log2\sum_{k\ge1}k2^{-k}\Bigr)\sup_{\varepsilon_J=\pm1}\|T_\varepsilon\|_{L^{1,\infty}}=4(1+\log2)\sup_{\varepsilon_J=\pm1}\|T_\varepsilon\|_{L^{1,\infty}}
+\]
+(\cite{NRVV18}, \S2.6, stated for Lebesgue measure). The lemma holds on any measure space, so the same bound holds with $w\,dx$: $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$.
+\item \emph{Growth.} Both are $\asymp Q\log(e+Q)$: the upper bound $cQ\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP} (as stated in \cite{NRVV18}, Theorem~1.2); the lower bound for $\pm1$ transforms is Os\k{e}kowski's \cite{Os21}: if $w\{T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w$ for all signs, then $\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432$. (The source's motivation, upgrading its exponent $2/7$ to $\pm1$ transforms, is therefore moot.)
+\item \emph{Exact equality without weights} ($w\equiv1$): \cite{NRVV18}, Corollary~2.7, via the exact Bellman function (``the fact of this coincidence is absolutely not evident''); see also Reznikov and Volberg \cite{RV}.
+\item \emph{What remains (why PARTIALLY SOLVED).} Exact equality $C_{[-1,1]}(Q)=C_\pm(Q)$ in the weighted case.
+\item \emph{Most recent confirmation of openness:} none; no paper after 2019 addresses exact equality with weights (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
+\bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of martingale transform}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
+\bibitem{SW} E.~M. Stein and N.~J. Weiss, \emph{On the convergence of Poisson integrals}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{140} (1969), 35--54.
+\bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.
+\bibitem{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math.\ Z. \textbf{298} (2021), 1727--1734; DOI 10.1007/s00209-020-02656-9.
+\bibitem{RV} A.~Reznikov and A.~Volberg, \emph{The weak type estimates of two different martingale transforms coincide}, in: Analysis of Operators on Function Spaces, Trends in Mathematics, Birkh\"auser, 2019, 259--274; DOI 10.1007/978-3-030-14640-5\_11.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,71 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N054. Measures in $\C$ whose principal-value Cauchy transform vanishes a.e.\ on the measure}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638, DOI~10.1007/s11854-018-0047-6; arXiv:1409.8556; Introduction, closing remarks of \S1.2, p.~4 \cite{JN18}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We conclude the introduction by making several remarks about previous literature where objects similar to (what we call) reflectionless measures have been considered. [\dots] The description of finite measures $\nu$ on $\C$ for which the corresponding Cauchy transform $C(\nu)$ (understood in the principal value sense) vanishes $\nu$-almost everywhere has also attracted the attention of many authors. The full characterization of them is still unknown, though partial progress has been made by Tolsa and Verdera \cite{TV06}, and Melnikov, Poltoratski, and Volberg \cite{MPoV08}.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~4]{JN18}
+
+\subsection*{Precise restatement}
+For a finite complex Borel measure $\nu$ on $\C$ and $\varepsilon>0$ let $C_\varepsilon(\nu)(z)=\int_{|z-\xi|>\varepsilon}\frac{d\nu(\xi)}{z-\xi}$, and let $C(\nu)(z)=\lim_{\varepsilon\to0}C_\varepsilon(\nu)(z)$ wherever the limit exists.
+\begin{problem*}
+Characterize the finite (positive or complex) measures $\nu$ on $\C$ such that $C(\nu)(z)$ exists and equals $0$ for $|\nu|$-almost every $z$. In particular, under which conditions on $\nu$ does this force $\nu=0$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Origin:} Melnikov and Volberg asked whether $C(\mu)=0$ $\mu$-a.e.\ on $\operatorname{supp}\mu$ implies $\mu=0$ (see \cite{TV06}).
+\item \emph{Tolsa--Verdera} \cite{TV06}: the answer is positive if $\mu=f\,dA$ with $f\in L^1(dA)$. For positive $\mu$ with Menger curvature $c^2(\mu)<\infty$ and $\int(M_1\mu)^2\,d\mu<\infty$, where $M_1\mu(z)=\sup_{r>0}\mu(D(z,r))/r$, they prove
+\[\|C(\mu)\|_{L^2(\mu)}^2=\lim_{\varepsilon\to0}\|C_\varepsilon(\mu)\|_{L^2(\mu)}^2=\frac{\pi^2}{3}\int\theta_\mu(z)^2\,d\mu(z)+\frac16c^2(\mu),\qquad \theta_\mu(z)=\lim_{r\to0}\frac{\mu(D(z,r))}{r},\]
+so the answer is positive under these two conditions. They conjectured a positive answer except for measures with point masses (zbMATH review, Zbl~1099.30026).
+\item \emph{Melnikov--Poltoratski--Volberg} \cite{MPoV08}: contrary to that expectation, there is a large set of non-trivial non-atomic measures $\mu$ with $C(\mu)=0$ $\mu$-a.e. A positive example is the harmonic measure of $[-1,1]$ with pole at infinity, $d\mu=\frac1\pi(1-x^2)^{-1/2}\chi_{[-1,1]}(x)\,dx$, whose principal-value Cauchy transform vanishes on $\operatorname{supp}\mu$ (recalled from \cite{MPoV08} in \cite[Remark~10.3]{JN19}). They also prove a uniqueness theorem: if $\mu$ is non-atomic, $C(\mu)$ exists and vanishes $\mu$-a.e., and the maximal Cauchy transform $\sup_{\varepsilon>0}|C_\varepsilon(\mu)|$ is integrable (in the sense of \cite{MPoV08}), then $\mu\equiv0$; this is sharp in some sense, and they give a partial geometric description of such measures.
+\item \emph{Relation to reflectionless measures:} the arcsine measure above is \emph{not} reflectionless in the sense of Jaye--Nazarov \cite[Remark~10.3]{JN19}, so the two notions differ.
+\item \emph{What remains:} a full characterization. Note that the sub-question ``must a positive such $\nu$ be $0$?'' recorded in our catalog is answered negatively by the arcsine example.
+\item \emph{Most recent confirmation of openness:} the statement in \cite{JN18} (2018) is the latest found; Tolsa's ICM 2026 survey does not mention the problem, and none of the works citing \cite{JN18} gives a characterization (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{TV06} X.~Tolsa, J.~Verdera, \emph{May the Cauchy transform of a non-trivial finite measure vanish on the support of the measure?}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{31} (2006), no.~2, 479--494.
+\bibitem{MPoV08} M.~Melnikov, A.~Poltoratski, A.~Volberg, \emph{Uniqueness theorems for Cauchy integrals}, Publ.\ Mat.\ \textbf{52} (2008), no.~2, 289--314.
+\bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+\end{thebibliography}
+\end{document}

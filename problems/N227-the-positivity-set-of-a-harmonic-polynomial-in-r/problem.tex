@@ -1,0 +1,121 @@
+% Nazarov problem collection, problem N227 (catalog id W001-Q1).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N227. The positivity set of a harmonic polynomial in $\R^3$ is not polynomially small}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~1
+(anchor \texttt{\#pr1}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q1.
+Related: the question of Nazarov--Polterovich--Sodin \cite[\S7.4]{NPS} on the positivity volume of harmonic functions,
+catalog id P034-Q4 (problem N084 of this collection).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{1) Set of positive values of a harmonic polynomial cannot be too small}
+
+\smallskip
+Let $P$ be a harmonic polynomial of degree $N>0$ in $\R^{3}$ such that $P(0)>0$. Is it true that, for every $d>0$,
+there exists $c_{d}>0$ such that the measure of the set of points $x$ in the unit ball satisfying $P(x)>0$ is at least
+$c_{d}N^{-d}$?
+\end{quote}
+\hfill --- \cite[problem~1]{Naz}
+
+\subsection*{Precise restatement}
+Let $B=\{x\in\R^3:|x|<1\}$, let $|\cdot|$ denote Lebesgue measure on $\R^3$, and for $N\ge1$ put
+\[
+m_N=\inf\bigl\{\,|\{x\in B:\ P(x)>0\}|\ :\ P\ \text{a harmonic polynomial on }\R^3,\ \deg P=N,\ P(0)>0\,\bigr\}.
+\]
+\begin{problem*}
+Is it true that for every $d>0$ there is $c_d>0$ such that $m_N\ge c_dN^{-d}$ for all $N\ge1$? Equivalently (since
+$m_N>0$ for every $N$, see Section~\ref{sec:prev}), is $\log(1/m_N)=o(\log N)$, i.e.\ $m_N\ge N^{-o(1)}$, as
+$N\to\infty$?
+\end{problem*}
+\noindent This is the polynomial, three-dimensional case of the question of Nazarov, Polterovich and Sodin on the optimal
+lower bound for the volume of the positivity set of a harmonic function in terms of its doubling exponent
+(\cite[\S7.4]{NPS}; catalog id P034-Q4, problem N084 of this collection).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The general harmonic question.} Nazarov, Polterovich and Sodin \cite[\S7.4]{NPS}: ``Let $u$ be a non-zero
+harmonic function on $\mathbb B$ vanishing at the origin. What is the optimal bound for $\operatorname{Vol}(\{u>0\})$ in
+terms of its doubling exponent $\beta(\mathbb B,u)$? Using Carleman's method or otherwise, one can easily show that
+$\operatorname{Vol}(\{u>0\})\ge c/(\beta(\mathbb B,u))^{n-1}$. However, we believe that this estimate is very far from
+being sharp.'' Here $\mathbb B\subset\R^n$, $n\ge3$, is the unit ball and
+$\beta(D,u)=\log\bigl(\max_D|u|/\max_{\frac12D}|u|\bigr)$. In the plane they prove
+$\operatorname{Area}(\{u>0\})\ge c_0/\log\max(\beta(\mathbb D,u),3)$ for harmonic $u$ on the unit disc $\mathbb D$ with
+$u(0)=0$, and harmonic polynomials show that the order $1/\log\beta$ is sharp \cite[Thms.~2.2 and 6.1]{NPS}.
+\item \emph{Refereed bound: the exponent $d=2$.} The following reduction is recorded in the catalog of this project (it
+is not stated in the literature). If $P>0$ on $B(0,\frac18)$, then $|\{P>0\}\cap B|\ge|B(0,\frac18)|$. Otherwise $P$ has
+a zero $p$ with $|p|<\frac18$. On every line through $p$ the restriction of $P$ is a polynomial of degree at most $N$, so
+Chebyshev's inequality gives $\max_{B(p,1/8)}|P|\le T_N(2)\max_{B(p,1/16)}|P|$ with $T_N(2)\le(2+\sqrt3)^N$, i.e.\
+$\beta(B(p,\frac18),P)\le N\log(2+\sqrt3)$. The bound of \cite[\S7.4]{NPS} with $n=3$, rescaled to
+$B(p,\frac18)\subset B$, then gives
+\[
+|\{x\in B:\ P(x)>0\}|\ \ge\ c\,N^{-2}
+\]
+with an absolute $c>0$. Thus the inequality asked for holds with $d=2$ (hence for all $d\ge2$); the question is open in
+the refereed literature for $0<d<2$.
+\item \emph{Claimed solution (the reason for the status UNCLEAR).} Zhehui Wang \cite{Wang}, arXiv:2609.11444 (v1 10~Sep
+2026, v2 22~Sep 2026), claims: for $n\ge3$, a ball $B'=B(p,1)\subset\R^n$ and every non-zero harmonic $u:4B'\to\R$ with
+$u(p)=0$,
+\[
+\mathcal H^n\bigl(\{u>0\}\cap\tfrac12B'\bigr)\ \ge\ c\,\bigl(\log(1+\mathcal N)\bigr)^{1-n},\qquad
+\mathcal N=\log_2\frac{\sup_{B'}|u|}{\sup_{\frac12B'}|u|},
+\]
+with $c=c(n)>0$, and that the logarithmic order is optimal. Combined with the reduction above (take $B'=B(p,\frac18)$
+after rescaling; then $\mathcal N\le N\log_2(2+\sqrt3)$), this would give $|\{P>0\}\cap B|\ge c(\log N)^{-2}$ for
+$N\ge2$, a positive answer for every $d>0$ in a much stronger form. The application to Nazarov's question is a remark of
+this project's openness check, not a statement of \cite{Wang}. Not counted as solved: the 43-page preprint is
+unrefereed, it discloses AI assistance (``principally an AI tool''; the author states that he verified all proofs), and as
+of 6~Dec 2026 it has no citations, no zbMATH review and no independent check. For the same reason P034-Q4 (problem N084)
+has the status UNCLEAR.
+\item \emph{Work on polynomials.} No work specific to harmonic polynomials was found (searches of 6~Dec 2026 in OpenAlex
+full text and arXiv; the works citing \cite{NPS} were scanned in the openness check of P034-Q4).
+\item \emph{Most recent confirmation of openness:} \cite[\S7.4]{NPS}, ``we believe that this estimate is very far from
+being sharp'' (for general harmonic functions); nothing later is specific to polynomials.
+\item \emph{Best known results now:} refereed, $|\{P>0\}\cap B|\ge c\,N^{-2}$; claimed (unrefereed, AI-assisted),
+$|\{P>0\}\cap B|\ge c\,(\log N)^{-2}$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/ajm.2005.0030.
+\bibitem{Wang} Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions},
+arXiv:2609.11444 (2026), unrefereed preprint.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N214. Uniqueness of global solutions (one force, one solution) in weak disorder}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability (topic: directed polymers; stochastic heat equation; random Hamilton--Jacobi equation).\\
+\textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1 (Introduction), pp.~2--3 of arXiv v1.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The main conjecture about the asymptotic behavior of the solutions to the random Hamilton-Jacobi equation can be formulated in the following way. For a fixed value of the average velocity $b=\langle \nabla \Phi (x, \cdot)\rangle$, which is preserved by the equation, with probability one there exists a unique (up to an additive constant) global solution. This means that solutions starting from two different initial conditions $\Phi_1(x,0)=b\cdot x +\Psi_1(x,0)$, $\Phi_2(x,0)=b\cdot x +\Psi_2(x,0)$ approach each other up to an additive constant as $t\to \infty$, provided $\Psi_1(x,0)$ and $\Psi_2(x,0)$ are functions of sublinear growth in $\|x\|$ ([BK07]).
+
+In terms of the stochastic heat equation, a similar uniqueness statement up to a multiplicative constant conjecturally holds for two initial conditions of the form $Z_1(x,0)=\exp[-b\cdot x -\Psi_1(x,0)]$ and $Z_2(x,0)=\exp[-b\cdot x -\Psi_2(x,0)]$.
+
+In order to be able to prove the above conjecture in the weak-disorder case one has to extend the factorization formula (1.1) to a much larger scale. [\ldots] However, in order to prove the uniqueness conjecture for the stochastic heat equation in the weak-disorder regime, one needs to consider the parabolic Anderson model, which is discrete in space and continuous in time. The proof of the factorization formula in this semi-discrete setting, which is based on similar ideas but technically more involved, will be published elsewhere. The proof of the uniqueness conjecture itself will be published separately as well.
+\end{quote}
+\noindent --- \cite[Section~1, pp.~2--3]{HKNN}; [BK07] $=$ \cite{BK07}.
+
+\subsection*{Precise restatement}
+Let $\xi^\omega(x,t)$ be a space-time stationary random potential, and consider the stochastic heat equation and the random Hamilton--Jacobi equation
+\[
+\partial_tZ=\tfrac12\Delta Z+\xi^\omega Z,\qquad \partial_t\Phi+\tfrac12|\nabla\Phi|^2=\tfrac12\Delta\Phi-\xi^\omega,
+\]
+related by $\Phi=-\ln Z$. A \emph{global solution} is a solution defined for all $t\in\R$. Weak disorder means $d\ge3$ and small coupling (inverse temperature) $\beta$, the regime where the associated directed polymers are diffusive.
+\begin{conjecture*}
+In weak disorder, for every $b\in\R^d$, almost surely: there is a global solution $\Phi$ with average velocity $b$, unique up to an additive constant. Any two solutions with initial data $\Phi_i(x,0)=b\cdot x+\Psi_i(x)$, where $\Psi_1,\Psi_2$ have sublinear growth in $\|x\|$, approach each other up to an additive constant as $t\to\infty$. Equivalently, for $Z$: the solutions with $Z_i(x,0)=\exp[-b\cdot x-\Psi_i(x)]$ agree asymptotically up to a multiplicative constant.
+\end{conjecture*}
+\noindent The factorization formula (1.1) is $Z^{y,t}_{x,s}=q^{y-x}_{t-s}(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s})$, where $Z^{y,t}_{x,s}$ is the normalized point-to-point partition function, $q$ the random-walk kernel and $Z^\infty_{x,s}$, $Z^{y,t}_{-\infty}$ are limiting point-to-line partition functions. The error $\delta$ must be small far beyond the diffusive scale.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} Theorem~2.3 of \cite{HKNN}, the key input: the factorization formula in discrete space-time, for i.i.d.\ potentials, $d\ge3$, in the $L^2$ region $\alpha_d\lambda<1$, uniformly for $\|x-y\|<(t-s)^\sigma$ with any $\sigma<1$, with $\langle|\delta|\rangle=o((t-s)^{-\theta})$. Sinai \cite{Sin} had the diffusive range. In $d=1$ uniqueness was proved by a completely different mechanism (Bakhtin--Cator--Khanin \cite{BCK}; Bakhtin--Li \cite{BL1,BL2}).
+\item \textbf{Earlier weak-disorder result.} Kifer \cite{Kif} (continuous space-time) proved uniqueness in a weak sense: solutions converge to the unique $L^2$-stationary global solution when the initial condition is itself $L^2$-stationary (as summarized in \cite{HKN26}).
+\item \textbf{Partial solution (2026).} Hurth, Khanin and Navarro Lameda \cite{HKN26} (22 May 2026, unrefereed) treat the semi-discrete equation $\partial_tu(y,t)=\Delta_yu(y,t)+\beta u(y,t)\dot W^y_t$ on $\Z^d$. Here $d\ge3$, $\beta$ is small and the $W^y$ are independent two-sided Wiener processes. Their Theorem~2: for initial data $f$ with $|\ln f(x)|\le c\|x\|^{1-\epsilon}$, the ratios $u_f(y,t)/u_f(0,t)$ approach those of the global solution $Z^{y,t}_{-\infty}$ in probability. Their Theorem~3: time-stationary global solutions $Z$ with $\ln Z(y,0)=o(\|y\|^{1-\epsilon})$ are unique up to a rescaling at the origin. The proof uses the semi-discrete factorization formula of \cite{HKN26b}, valid up to any sub-ballistic scale.
+\item \textbf{Most recent confirmation of openness.} \cite{HKN26} (May 2026) on the general conjecture (stated by Bakhtin--Khanin \cite{BK18}, Conjecture~1): ``At present there are only few mathematical results supporting this conjecture.'' On the continuous case: ``We certainly believe that our results and methods can be extended to the continuous-space setting, and plan to address this problem in the future.'' On $b\ne0$: ``Extension to all $b\in\R^d$ is relatively straightforward and also will be done in the future.''
+\item \textbf{What remains open.} The random Hamilton--Jacobi equation and the stochastic heat equation in continuous space. The case $b\ne0$, which the authors call relatively straightforward. Initial data with merely sublinear (rather than $\|x\|^{1-\epsilon}$) growth of $\Psi$. The whole weak-disorder phase beyond small $\beta$. Non-Gaussian or correlated forcing: \cite{HKN26} uses Gaussianity for a lower-tail bound obtained via Talagrand's method.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
+\bibitem{BK07} J.~Bec, K.~Khanin, \emph{Burgers turbulence}, Phys.\ Rep.\ \textbf{447} (2007), no.~1, 1--66.
+\bibitem{Sin} Ya.~G.~Sinai, \emph{A remark concerning random walks with random potentials}, Fund.\ Math.\ \textbf{147} (1995), no.~2, 173--180.
+\bibitem{BCK} Yu.~Bakhtin, E.~Cator, K.~Khanin, \emph{Space-time stationary solutions for the Burgers equation}, J.\ Amer.\ Math.\ Soc.\ \textbf{27} (2014), 193--238.
+\bibitem{BL1} Yu.~Bakhtin, L.~Li, \emph{Thermodynamic limit for directed polymers and stationary solutions of the Burgers equation}, Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), no.~3, 536--619.
+\bibitem{BL2} Yu.~Bakhtin, L.~Li, \emph{Zero temperature limit for directed polymers and inviscid limit for stationary solutions of stochastic Burgers equation}, J.\ Stat.\ Phys.\ \textbf{172} (2018), no.~5, 1358--1397.
+\bibitem{Kif} Yu.~Kifer, \emph{The Burgers equation with a random force and a general model for directed polymers in random environments}, Probab.\ Theory Related Fields \textbf{108} (1997), no.~1, 29--65.
+\bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, arXiv:2605.23222 (2026).
+\bibitem{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, arXiv:2605.09377 (2026).
+\bibitem{BK18} Yu.~Bakhtin, K.~Khanin, \emph{On global solutions of the random Hamilton--Jacobi equations and the KPZ problem}, Nonlinearity \textbf{31} (2018), no.~4, R93--R121.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,83 @@
+% Nazarov problem collection -- N169
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N169. Finite-time blow-up for inviscid SQG from smooth data}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Sources} (the same problem is stated in two papers):\\
+(1) A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}; \S1, paragraph after Theorem~1.4, p.~4 of arXiv v1.\\
+(2) A.~Kiselev, F.~Nazarov, \emph{A simple energy pump for the surface quasi-geostrophic equation}, in: Nonlinear Partial Differential Equations, The Abel Symposium 2010, Abel Symp.\ \textbf{7}, Springer, 2012, 175--179; arXiv:1106.4591, DOI 10.1007/978-3-642-25361-4\_9 \cite{KN}; \S1, third paragraph, p.~1 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Existence of blow up in the non-viscous quasi-geostrophic equation remains a challenging open question (see e.g.\ [Cord1]).
+\end{quote}
+\hfill --- \cite[\S1, p.~4]{KNS}
+\begin{quote}
+In mathematical literature, the SQG equation was introduced for the first time by Constantin, Majda and Tabak in [CMT], where a parallel between the structure of the conservative SQG equation and 3D Euler equation was drawn. Numerical experiments carried out in [CMT] showed steep growth of the gradient of solution in the saddle point scenario for the initial data, and suggested the possibility of singularity formation in finite time. Subsequent numerical experiments [OY] suggested the solutions stay regular. Later, Cordoba [Cord1] ruled out singularity formation in the scenario suggested by [CMT]. Despite significant effort by many researchers, whether blow up for the solutions of (1) can happen in a finite time remains open.
+\end{quote}
+\hfill --- \cite[\S1, p.~1]{KN}; (1) is the inviscid SQG equation; [CMT] $=$ \cite{CMT}, [OY] $=$ \cite{OY}, [Cord1] $=$ \cite{Cor98}.
+
+\subsection*{Precise restatement}
+\begin{problem*}
+Consider the inviscid surface quasi-geostrophic (SQG) equation
+\[
+\theta_t+u\cdot\nabla\theta=0,\qquad u=\nabla^\perp(-\Delta)^{-1/2}\theta,
+\]
+on $\T^2$ or on $\R^2$. Does there exist a smooth initial datum $\theta_0$ (periodic, or compactly supported with finite energy) whose classical solution develops a singularity in finite time, i.e.\ $\limsup_{t\uparrow T^*}\|\theta(t)\|_{H^s}=\infty$ for some $T^*<\infty$ and $s>2$? Or are all such solutions global and smooth?
+\end{problem*}
+This is the endpoint $\alpha=0$ of the dissipative family of problem N164.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Local theory and excluded scenarios.} Local well-posedness in $H^s$, $s>2$ \cite{CMT}. C\'ordoba \cite{Cor98} excludes blow-up by collapse of a simple hyperbolic saddle (the scenario of the numerics in \cite{CMT}).
+\item \emph{Growth without blow-up.} Kiselev--Nazarov \cite{KN}: the zero solution is strongly unstable in $H^s$, $s\ge11$ (arbitrarily large, but finite, growth from data with $\|\theta_0\|_{H^s}\le1$). He--Kiselev \cite{HK}: on $\T^2$, exponential-in-time growth of $\|\nabla^2\theta\|_\infty$ unless the solution blows up.
+\item \emph{Blow-up for related models} (none is smooth-data SQG): half-plane patches of modified SQG (Kiselev--Ryzhik--Yao--Zlato\v{s} \cite{KRYZ}); half-plane gSQG solutions for $\alpha\in(0,\frac14]$, in the normalization where SQG is $\alpha=\frac12$ (Zlato\v{s} \cite{Z}); touching gSQG patches on the plane, $\alpha\in(0,\frac16]$ (Jeon--Zlato\v{s} \cite{JZ}); self-similar gSQG patches forming a corner for $\alpha\in(\frac74,2)$, in the normalization where SQG is $\alpha=1$, with a formally verified proof (G\'omez-Serrano--Pasquariello \cite{GSP}); forced gSQG for $\gamma\in(0,1)$, with SQG ($\gamma=0$) excluded, from smooth compactly supported data with a force $F\in L^1([0,1];H^\kappa)$ (C\'ordoba--Dom\'inguez--Lucas-Manch\'on--Mart\'inez-Zoroa \cite{CDLM}); self-similar blow-up of a one-dimensional reduction of gSQG with infinite energy (Hou--Qin--Sire--Wu \cite{HQSW}).
+\item \emph{Global smooth solutions} exist for nontrivial data (Castro--C\'ordoba--G\'omez-Serrano \cite{CCG}; Castro--Faraco--Mengual--Solera \cite{CFMS}).
+\item \emph{Most recent confirmation of openness.} Chen--Miao--Xie \cite{CMX} (October 2026): ``It remains open whether solutions of the inviscid SQG equation with smooth initial data can become singular in finite time.'' C\'ordoba et al.\ \cite{CDLM} (August 2026): ``For the inviscid SQG equation ($\gamma=0$), and more generally for the range $\gamma\in(-1,1)$, the existence of smooth initial data leading to finite-time blow-up remains one of the central open problems.'' Castro--Faraco--Mengual--Solera \cite{CFMS} (2026): ``Whether the SQG equation develops finite-time singularities remains an outstanding open problem''.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNS} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), 211--240; arXiv:0804.3549.
+\bibitem{KN} A.~Kiselev, F.~Nazarov, \emph{A simple energy pump for the surface quasi-geostrophic equation}, Abel Symp.\ \textbf{7}, Springer, 2012, 175--179; arXiv:1106.4591.
+\bibitem{CMT} P.~Constantin, A.~J.~Majda, E.~Tabak, \emph{Formation of strong fronts in the 2-D quasigeostrophic thermal active scalar}, Nonlinearity \textbf{7} (1994), 1495--1533.
+\bibitem{OY} K.~Ohkitani, M.~Yamada, \emph{Inviscid and inviscid-limit behavior of a surface quasigeostrophic flow}, Phys.\ Fluids \textbf{9} (1997), 876--882.
+\bibitem{Cor98} D.~C\'ordoba, \emph{Nonexistence of simple hyperbolic blow-up for the quasi-geostrophic equation}, Ann.\ of Math.\ \textbf{148} (1998), 1135--1152.
+\bibitem{HK} S.~He, A.~Kiselev, \emph{Small scale creation for solutions of the SQG equation}, Duke Math.\ J.\ \textbf{170} (2021), 1027--1041; arXiv:1903.07485.
+\bibitem{KRYZ} A.~Kiselev, L.~Ryzhik, Y.~Yao, A.~Zlato\v{s}, \emph{Finite time singularity for the modified SQG patch equation}, Ann.\ of Math.\ \textbf{184} (2016), 909--948.
+\bibitem{Z} A.~Zlato\v{s}, \emph{Local regularity and finite time singularity for the generalized SQG equation on the half-plane}, Duke Math.\ J.\ \textbf{174} (2025), 3493--3533; arXiv:2305.02427.
+\bibitem{JZ} J.~Jeon, A.~Zlato\v{s}, \emph{Well-posedness and finite time singularity for touching g-SQG patches on the plane}, arXiv:2509.01687 (2025).
+\bibitem{GSP} J.~G\'omez-Serrano, M.~Pasquariello, \emph{Self-similar solutions for the gSQG patch equations}, arXiv:2610.32857 (2026).
+\bibitem{CDLM} D.~C\'ordoba, \'O.~Dom\'inguez, J.~Lucas-Manch\'on, L.~Mart\'inez-Zoroa, \emph{Blow-up at finite time for the generalized SQG equations in the Sobolev well-posedness regime}, arXiv:2608.17192 (2026).
+\bibitem{HQSW} T.~Y.~Hou, X.~Qin, Y.~Sire, Y.~Wu, \emph{Self-similar blow-up profile for the one-dimensional reduction of generalized SQG with infinite energy}, arXiv:2603.11301 (2026).
+\bibitem{CCG} A.~Castro, D.~C\'ordoba, J.~G\'omez-Serrano, \emph{Global smooth solutions for the inviscid SQG equation}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1292.
+\bibitem{CFMS} \'A.~Castro, D.~Faraco, F.~Mengual, M.~Solera, \emph{Unstable vortices, sharp non-uniqueness with forcing, and global smooth solutions for the SQG equation}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{250} (2026); DOI 10.1007/s00205-026-02252-x.
+\bibitem{CMX} Q.~Chen, C.~Miao, Y.~Xie, \emph{Instantaneous gap loss of Sobolev regularity for the surface quasi-geostrophic equation}, arXiv:2610.12011 (2026).
+\end{thebibliography}
+\end{document}

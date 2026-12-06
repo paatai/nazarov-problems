@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N217. Monotonicity in $p$ of the $\epsilon$-consensus time (absolute constant)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics (topic: nonlinear opinion dynamics on graphs; asynchronous $\ell^p$-energy minimization).\\
+\textbf{Source:} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025) \cite{ANP}. Section~6 ``Open problems and concluding remarks'', Question~6.1, p.~41 of arXiv v1. Also stated, with attribution to \cite{ANP} and a partial answer, in C.~Gan, \emph{Consensus time for asynchronous $\ell^p$ relaxation: graph dependence}, arXiv:2609.03856 (2026) \cite{Gan}, Section~9 ``Conclusion and open problems''.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The upper and lower bounds in our main theorems suggest that the $\epsilon$-consensus time should be monotone decreasing in $p$.
+
+\noindent\textbf{Question 6.1.} Is there an absolute constant $C$ such that for every choice of integer $n> 1$, connected graph $G$ with $n$ vertices, initial profile $f_0$ and $\epsilon>0$, for every $1<p_1<p_2<\infty$, we have
+\[
+\mathbb{E}[\tau_{p_2}(\epsilon)]\leq C\,\mathbb{E}[\tau_{p_1}(\epsilon)]\, ?
+\]
+\end{quote}
+\noindent --- \cite[Section~6, p.~41]{ANP}. The attributing text in \cite[Section~9]{Gan}:
+\begin{quote}
+For every $2\le p<\infty$, Corollary~4.6 gives $\mathsf T_p(G,\epsilon)\le C_p\log(\frac{en}{\epsilon})\,\mathsf T_2(G,\epsilon)$, $0<\epsilon\le\frac12$. This compares independently maximized worst-profile times. It is therefore a partial answer to [1, Question~6.1], which asks for a comparison for each common initial profile.
+\end{quote}
+\noindent Here [1] $=$ \cite{ANP}.
+
+\subsection*{Precise restatement}
+Let $G=(V,E)$ be a finite connected simple graph with $|V|=n$, and let $f_0:V\to[0,1]$. For $1<p<\infty$ the asynchronous $\ell^p$-energy minimization dynamics choose, at each step $t\ge1$, a vertex $v_t\in V$ uniformly at random, independently of the past. They set
+\[
+f_t(v_t)=\operatorname*{argmin}_{y\in\R}\sum_{w\sim v_t}|f_{t-1}(w)-y|^p,\qquad f_t(v)=f_{t-1}(v)\ (v\ne v_t);
+\]
+the minimizer is unique by strict convexity. Let $\operatorname{osc}(f)=\max_Vf-\min_Vf$ and $\tau_p(\epsilon)=\min\{t\ge0:\operatorname{osc}(f_t)\le\epsilon\}$. The question asks for an absolute constant $C$ such that $\E[\tau_{p_2}(\epsilon)]\le C\,\E[\tau_{p_1}(\epsilon)]$ for all $n>1$, $G$, $f_0$, $\epsilon>0$ and $1<p_1<p_2<\infty$. The same $f_0$ and $\epsilon$ are used on both sides.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source (worst-case evidence).} Theorem~1.2 of \cite{ANP}: $\E[\tau_p(\epsilon)]\le C_pn^{\beta_p}\log(n/\epsilon)$ with $\beta_p=\max\{\frac{2p}{p-1},3\}$, and the exponent $\beta_p$ is optimal. The lower bounds come from the barbell graph ($p\le3$) and the cycle ($p\ge3$). Theorem~1.9 gives matching rates in terms of $n$ and the average degree. Since $\beta_p$ is non-increasing in $p$, the worst-case bounds are consistent with monotonicity. On the cycle the dynamics coincide for all $p>1$ (each update averages the two neighbours). For $p=\infty$ (Lipschitz learning), Theorem~1.3 gives $\E[\tau_\infty(\epsilon)]\le n(\log n+1)(\operatorname{diam}G+1)^2\log(2/\epsilon)$.
+\item \textbf{Worst-profile comparison.} Gan \cite[Corollary~4.6]{Gan}: for every finite connected graph, every $2\le p<\infty$ and every $0<\epsilon\le1/2$,
+\[
+\mathsf T_p(G,\epsilon)\le C_p\log\Bigl(\frac{en}{\epsilon}\Bigr)\mathsf T_2(G,\epsilon),\qquad \mathsf T_p(G,\epsilon):=\sup_{f_0\in[-1,1]^V}\E\,\tau_p(\epsilon;f_0).
+\]
+Gan also obtains graph-dependent estimates for boxes and trees. For conductance expanders, $\mathsf T_p(G,1/2)=\Theta_{p,h_0}(n\log n)$ for every fixed $p\in(1,\infty)$, where $h_0$ is a lower bound on the volume conductance.
+\item \textbf{Boundary analogue.} Gan--Peres--Zuo \cite[Section~6]{GPZ} (v2, Nov 2026): ``As conjectured in [3] for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$'' ([3] $=$ \cite{ANP}). Their Question~6.1 is the worst-profile version with boundary values, with a constant $C_{p_1,p_2}$.
+\item \textbf{Most recent confirmation of openness.} Gan \cite{Gan} (Sep 2026), quoted above: the worst-profile result is only ``a partial answer''. No work treats the same-profile comparison (searches of 6 December 2026).
+\item \textbf{What remains open.} The same-profile comparison asked for, with an absolute constant. Also the weaker forms with $C=C(p_1,p_2)$ or with fixed $\epsilon$. On the worst-profile side: comparisons for $p_1\ne2$ or $p<2$, and without the factor $\log(en/\epsilon)$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet. This problem is an active target of the collection (\texttt{targets/lp-consensus}); this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{ANP} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025).
+\bibitem{Gan} C.~Gan, \emph{Consensus time for asynchronous $\ell^p$ relaxation: graph dependence}, arXiv:2609.03856 (2026).
+\bibitem{GPZ} C.~Gan, Y.~Peres, J.~Zuo, \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values}, arXiv:2512.05424 (v1 Dec 2025, v2 Nov 2026).
+\end{thebibliography}
+\end{document}

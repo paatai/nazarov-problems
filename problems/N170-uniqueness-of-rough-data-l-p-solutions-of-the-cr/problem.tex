@@ -1,0 +1,80 @@
+% Nazarov problem collection -- N170
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Sm}{\mathbb{S}}
+
+\title{N170. Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location (arXiv v1): \S1, p.~4; Theorem~5.3 and Remark~2 after it, end of \S5, p.~31.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In Section~5, we prove existence of solutions with rough initial data, $u_0\in L^p$, $1<p<\infty$, when $\alpha=1/2$ (the case $\alpha>1/2$ is similar). These solutions become smooth immediately for $t>0$, however the behavior near zero may be quite singular. The uniqueness for such solutions is not known and remains an interesting open problem. (p.~4)
+
+\textbf{Theorem 5.3.} Let $u_0\in L^p$ for some $p\in(1,\infty)$. Then there exists a solution $u(x,t)$ of the equation (79) such that $u$ is real analytic for $t>0$,
+\[
+\|u(\cdot,t)-u_0(\cdot)\|_{L^p}\to0\ \text{ as } t\to0;\qquad
+t^{1/p}\|u(\cdot,t)\|_{L^\infty}\le C(\|u_0\|_{L^p}),\ 0<t\le1;\qquad
+F(t)^{-1}\|u(\cdot,t)\|_{W^1_\infty}\le C(\|u_0\|_{L^p}),\ 0<t\le1;
+\]
+Here $F$ is defined in (85).
+
+[\dots] \emph{Remark} 2. Another interesting open question is the uniqueness of the solution from Theorem~5.3. Due to the highly singular nature of estimates as $t$ approaches zero, the usual uniqueness argument based on some sort of Gronwall inequality does not seem to go through. (p.~31)
+\end{quote}
+\hfill --- \cite[\S1, p.~4; \S5, p.~31]{KNS}
+
+\subsection*{Precise restatement}
+Equation (79) of \cite{KNS} is the critical fractal Burgers equation on the circle $\Sm^1$:
+\[
+u_t=uu_x-(-\Delta)^{1/2}u,\qquad u(x,0)=u_0(x)\in L^p(\Sm^1),\quad 1<p<\infty.
+\]
+In Theorem~5.3, $F(t)=\bigl(\int_0^tG(s)\,ds\bigr)^{-1}$ (eq.\ (85)), where $G(t)=\inf_{0\le\omega(x)\le Ct^{-1/p}}\omega(x)/x$, $\omega$ is the concave modulus of continuity used in the critical case, and $C$ is the constant in $t^{1/p}\|u\|_\infty\le C$.
+\begin{question*}
+Is the solution of Theorem~5.3 unique, and in which class? In particular: is every distributional solution $v\in C([0,T];L^p(\Sm^1))$ with $v(0)=u_0$ equal to the solution of Theorem~5.3?
+\end{question*}
+The class is not specified in \cite{KNS}. For data $u_0\in H^s$, $s>3/2-2\alpha$, they prove uniqueness in $C([0,T],H^s)$ and among weak solutions in $C([0,T],L^2)\cap L^{3/(2\delta)}([0,T],H^\delta)$, $1\ge\delta>\frac12$ (Theorem~2.8 there); these classes do not contain general $L^p$ data at $\alpha=\frac12$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Uniqueness in the natural class} (recorded by the openness check of 2026-12-06; we found no paper stating it explicitly for $L^p$ data at critical order). Let $u,v$ be solutions that are classical on $(0,T]$ and attain $u_0$ in $L^1$ (the solution of Theorem~5.3 is one). Then $w=u-v$ solves $w_t=(\frac{u+v}2w)_x-(-\Delta)^{1/2}w$, and the Kato-type inequality $\int\eta'(w)(-\Delta)^{1/2}w\ge0$ for convex $\eta$ gives $\|w(t)\|_{L^1}\le\|w(s)\|_{L^1}\to0$ as $s\to0^+$. This $L^1$-contraction argument is not of Gronwall type, so it avoids the obstruction of Remark~2.
+\item \emph{Entropy and kinetic theory.} The same uniqueness follows from the theory of entropy solutions of fractal conservation laws: Alibaud \cite{Al} ($L^\infty$ data) and Alibaud--Andreianov--Ou\'edraogo \cite{AAO} (well-posedness of kinetic solutions with $L^1$ data, all dissipation orders in $(0,2)$). These works are on $\R^N$; the periodic adaptation is routine.
+\item \emph{Critical spaces} (strict subspaces of $L^p$): global well-posedness and uniqueness for data in $H^{1/2}$ (Dong--Du--Li \cite{DDL}) and in $\dot B^{1/p}_{p,1}$ (Miao--Wu \cite{MW}).
+\item \emph{Non-uniqueness} of weak (distributional) solutions is known only for dissipation order $\lambda\in(0,1)$ (Alibaud--Andreianov \cite{AA}); the critical order $\lambda=1$ is not covered.
+\item \emph{What remains.} Unconditional uniqueness among distributional solutions in $C([0,T];L^p)$ at the critical order $\lambda=1$: such a solution need not satisfy entropy inequalities, and it is not known whether the critical dissipation forces it to be smooth for $t>0$.
+\item \emph{Most recent confirmation of openness.} For the remaining part, only \cite{KNS} itself (``The uniqueness for such solutions is not known''); no later statement was found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNS} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), 211--240; arXiv:0804.3549.
+\bibitem{Al} N.~Alibaud, \emph{Entropy formulation for fractal conservation laws}, J.\ Evol.\ Equ.\ \textbf{7} (2007), 145--175.
+\bibitem{AAO} N.~Alibaud, B.~Andreianov, A.~Ou\'edraogo, \emph{Nonlocal dissipation measure and $L^1$ kinetic theory for fractional conservation laws}, Comm.\ Partial Differential Equations \textbf{45} (2020), 1213--1251.
+\bibitem{DDL} H.~Dong, D.~Du, D.~Li, \emph{Finite time singularities and global well-posedness for fractal Burgers equations}, Indiana Univ.\ Math.\ J.\ \textbf{58} (2009), 807--822.
+\bibitem{MW} C.~Miao, G.~Wu, \emph{Global well-posedness of the critical Burgers equation in critical Besov spaces}, J.\ Differential Equations \textbf{247} (2009), 1673--1693; arXiv:0805.3465.
+\bibitem{AA} N.~Alibaud, B.~Andreianov, \emph{Non-uniqueness of weak solutions for the fractal Burgers equation}, Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire \textbf{27} (2010), 997--1016; arXiv:0907.3695.
+\end{thebibliography}
+\end{document}

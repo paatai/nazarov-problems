@@ -1,0 +1,70 @@
+% Nazarov problem collection -- N179
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N179. $\gamma$-free $L^1\to L^\infty$ bound for the Fokker--Planck flow with the flat-top logarithmic potential}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441, DOI 10.4171/JEMS/1247 \cite{KNRY}. Location: Remark~6.3, \S6 (after the proof of Theorem~6.2), pp.~32--33 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The appearance of $\log\gamma$ in the definition of $t_1$ is likely not optimal. In fact, as far as pure transport of the density goes (without estimate on the rate of convergence to equilibrium), in Section 7 we outline a different method that yields a bound on transport without extra delay terms. In the context of convergence to equilibrium estimates, this extra correction comes from the $\gamma^2$ factor in $Z_1$ and $Z_2$, which is due to the $\gamma$ factor in our $L^\infty$ estimate of $\rho$ in Theorem~3.1
+\[
+\|\rho(\cdot,t)\|_\infty\le C\gamma\|\rho_0\|_1\ \text{ for all } t\ge1.
+\]
+Such a bound would be optimal if we had $H=(-\Delta)^{-1}\chi_{B(0,1)}$, and our argument can also be adapted to this case. But for the weight $e^H$ in (5.2), the top is flat and $\|e^H\|_1\sim\|e^H\|_\infty$, which suggests that there should not be a $\gamma$ factor, and we should have
+\[
+\|f(\cdot,t)e^H\|_{L^\infty}\le C\|f_0e^H\|_1\ \text{ for } t\ge1.
+\]
+We can not show this and settle here for the $\log\gamma$ correction that in most situations is not very significant.
+\end{quote}
+\hfill --- \cite[Remark~6.3, pp.~32--33]{KNRY}
+
+\subsection*{Precise restatement}
+Let $\gamma\gg1$ and let $H$ be the flat-top potential (4.11) of \cite{KNRY} on $\R^2$, $H=(-\Delta)^{-1}\bigl(\gamma(\chi_{B_1}-\chi_{B_{1/\sqrt2}})\bigr)$, i.e.\ with $r=|x|$,
+\[
+H=\tfrac{\gamma}{8}(1-\log2)\ \ (r<\tfrac1{\sqrt2}),\qquad H=\tfrac{\gamma}{4}(\log r+1-r^2)\ \ (\tfrac1{\sqrt2}\le r<1),\qquad H=-\tfrac{\gamma}{4}\log r\ \ (r\ge1),
+\]
+so $\Delta H=-\gamma$ on the annulus $\frac1{\sqrt2}<r<1$ and $\Delta H=0$ elsewhere. Consider the Fokker--Planck equation (5.1) $\partial_t\rho-\Delta\rho+\nabla\cdot(\rho\nabla H)=0$; then $f=\rho e^{-H}$ solves (5.3) $\partial_tf-\Delta f-\nabla H\cdot\nabla f=0$, and $fe^H=\rho$.
+\begin{problem*}
+(a) Is there a constant $C$ independent of $\gamma$ such that $\|\rho(\cdot,t)\|_{L^\infty}\le C\|\rho_0\|_{L^1}$ for all $t\ge1$ and all $\rho_0\in L^1(\R^2)$? More generally, what is the optimal exponent $\beta$ in $\sup_{t\ge1}\|\rho(t)\|_\infty\le C\gamma^\beta\|\rho_0\|_1$?\\
+(b) Can the $\log\gamma$ in the delay $t_1=C(1+\log\sigma^{-1}+\log\gamma)$ of the convergence-to-equilibrium estimate (Theorem~6.2 of \cite{KNRY}) be removed, and with it the $+\log\gamma$ in the half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ (problem N178)?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source} \cite{KNRY}: Theorem~3.1 (if $\Delta\Phi\ge-\gamma$, solutions of $\partial_t\rho-\Delta\rho+\nabla\cdot(\rho\nabla\Phi)=0$ in $\R^d$ satisfy $\|\rho(t)\|_\infty\le C(d)\max\{t^{-d/2},\gamma^{d/2}\}\|\rho_0\|_1$) gives $\beta\le1$ for this $H$. With this bound, the convergence-to-equilibrium results (Theorems~6.2, 6.4, 6.7) incur the delay $C(1+\log\sigma^{-1}+\log\gamma)$. Section~7 (Theorem~7.1, Corollary~7.2, Theorem~7.3) gives a transport estimate without the delay, but without equilibrium information.
+\item No later work on this question was found; the published version keeps Remark~6.3 unchanged.
+\item \emph{A heuristic against (a)} (from the project's catalog; unverified, not a literature result). Outside $B_1$ the drift is $-(\gamma/4)x/|x|^2$, and $|X|^2/2$ is a squared Bessel process of negative dimension $2-\gamma/4$, with an explicit (inverse-gamma) hitting-time law. Mass started at distance $\approx\sqrt{\gamma/2}$ reaches the rim $r=1/\sqrt2$ of the plateau at time $\approx1$ within a window of length $\sim\gamma^{-1/2}$, and it cannot leave the plateau again. This suggests $\sup_{t\ge1}\|\rho(t)\|_\infty\gtrsim\gamma^{1/4}\|\rho_0\|_1$ for radial data, and $\gamma^{1/2}$ (up to logarithms) for general data, i.e.\ that (a) fails as literally stated. A rough numerical run did not confirm the exponent.
+\item \emph{Most recent confirmation of openness.} \cite[Remark~6.3]{KNRY} in the published version (2023): ``We can not show this and settle here for the $\log\gamma$ correction''; no later work was found among the 17 citing works (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNRY} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), 2641--2696; arXiv:2004.06441.
+\end{thebibliography}
+\end{document}

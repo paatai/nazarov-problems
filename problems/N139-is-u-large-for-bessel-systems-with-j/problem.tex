@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N139. Is $U(\mathbb T)$ large for Bessel systems with $\int|\psi_j|\ge\beta$?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~3, subsection ``How about $U(\T)$?'', and Part~5, ``Concluding remarks (written a year later)''.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+This paper was written about a year ago. I intentionally delayed with its publication hoping that someone would be able to combine Bang's approach with some other idea (say, with the classical Kahane--Katznelson--de-Leeuw technique) and to get the result that $U(\T)$ is large with respect to a system $\{\psi_j\}$ satisfying the same a priori assumption $\|\sum_ja_j\psi_j\|_2\le\bigl(\sum_ja_j^2\bigr)^{1/2}$ and the trivial necessary condition $\int_\T|\psi_j|\,d\mu\ge\beta>0$. Despite the paper has got quite famous during that year and despite all my own efforts, this has not happened yet.
+\end{quote}
+\noindent --- \cite[Part~5]{N97}; and
+\begin{quote}
+For a while I thought that I knew how to get the result that the space $U(\T)$ (i.e.\ the space of functions defined on the unit circumference $\T$ for which their Fourier series with respect to the standard base $z^j$ converges uniformly with norm defined as the supremum of $L^\infty$-norms of partial sums) is large under the same assumptions about $\psi_j$ as before, but then I discovered that I made quite rough (though very hard to notice) mistake in my reasoning.
+\end{quote}
+\noindent --- \cite[Part~3, ``How about $U(\T)$?'']{N97}.
+
+\subsection*{Precise restatement}
+Let $\mu$ be normalized Lebesgue measure on $\T$. A space $X\subset L^2(\T)$ with $\|f\|_2\le\|f\|_X$ is \emph{large} with respect to a system $\{\psi_j\}\subset L^2(\T)$ if for every sequence of positive numbers $a_j$ with $\sum_ja_j^2=1$ there is $F\in X$ with $|(F,\psi_j)|\ge a_j$ for every $j$, where $(F,\psi)=\int_\T F\psi\,d\mu$ \cite[Part~1]{N97}. Let $U(\T)$ be the space of functions with uniformly convergent Fourier series, $\|f\|_{U}=\sup_{n\le m}\|\sum_{k=n}^m\hat f(k)z^k\|_\infty$.
+\begin{problem*}
+Let real-valued $\psi_j\in L^2(\T)$ satisfy $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$ for all finitely supported real $(c_j)$, and $\int_\T|\psi_j|\,d\mu\ge\beta>0$ for all $j$. Is $U(\T)$ large with respect to $\{\psi_j\}$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Main theorems of the source} \cite[Parts~2--3]{N97}. Under the same Bessel assumption, $L^p(T)$, $2\le p\le\infty$, is large as soon as $\|\psi_j\|_q\ge\beta$ ($\frac1p+\frac1q=1$), with $\|F\|_p\le(\frac{3\pi}2)^{1-2/p}\beta^{-2}\le5\beta^{-2}$; and $C(T)$ is large when $\int|\psi_j|\ge\beta$ (for topological $T$ with $C(T)$ dense in $L^2(T)$). The proof runs Bang's plank argument with the metric projection onto a ball of $L^\infty$ (truncation).
+\item \textbf{Partial result for $U(\T)$} \cite[Part~3, Proposition]{N97}: if $a_j\in(0,\frac12)$ and $\sum_ja_j^2|\log a_j|^\gamma<\infty$ for some $\gamma>2$, then there is $F\in U(\T)$ with $|(F,\psi_j)|\ge a_j$ for all $j$. Equivalently, for every $(a_j)$ with $\sum a_j^2=1$ one gets $|(F,\psi_j)|\ge a_j/|\log a_j|^{\gamma/2}$. The proof combines the $C(T)$ argument with Kislyakov's correction theorem (as stated in \cite{N97}: if $\|f\|_\infty\le1$ and $\delta\in(0,\frac12)$, there is $g\in U(\T)$ with $\|f-g\|_2\le\delta$ and $\|g\|_U\le C\log\frac1\delta$), whose logarithmic loss produces the factor $|\log a_j|^{\gamma/2}$.
+\item \textbf{Orthonormal bounded systems.} $U(\T)$ is large with respect to any orthonormal system with $\sup_j\|\psi_j\|_\infty<\infty$ \cite[Part~1]{N97} (de Leeuw--Kahane--Katznelson-type random-sign technique).
+\item \textbf{Most recent confirmation of openness.} Verreault's survey of plank theorems \cite{Ver} (\S5.3) discusses Bang's lemma and Nazarov's solution of the coefficient problem but reports no progress on this question. No later work on the coefficient problem for $U(\T)$ was found (openness check of 6 December 2026). Best known: the $|\log a_j|^{\gamma/2}$ loss above.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
+\bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\end{thebibliography}
+\end{document}

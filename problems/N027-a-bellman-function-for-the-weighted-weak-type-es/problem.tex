@@ -1,0 +1,93 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N027. A Bellman function for the weighted weak-type estimate (sharp supersolution; Monge--Amp\`ere problem for $\mathbf B_Q$)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\sloppy
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} (two sources, the same problem)\\
+(a) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710 [math.AP]. Location: \S4 ``Bellman function and the estimate of weighted weak norm from above in $A_1$ case'', end of the section, p.~17 (arXiv PDF).\\
+(b) F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of martingale transform}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958. Location: \S3.2 ``The goal and the idea of the proof'', p.~16; also \S1.3 ``Plan of the paper'', p.~4 (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\fussy
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+It is left to find our $\mathbb{B}$ to have a sharp estimate from above in $A_1$ problem.
+\end{quote}
+\hfill --- \cite{NRVV15}, \S4, p.~17.
+\begin{quote}
+It would be natural now to solve the corresponding boundary value problem for the Monge--Amp\`ere equation, to find the function $\mathbf B$, as it was done in the unweighted case, and then to find the constant we are interested in:
+\[
+C(Q)=\sup\Big\{\frac{|x_2|\mathbf B(x)}{x_3}\colon x_2<0,\; x_3\ge|x_1|x_5,\; x_5\le x_4\le Qx_5\Big\}\,.
+\]
+However for now this task is too difficult for us. [\dots] After such a candidate was found we have proved that it coincides with the required Bellman function. Now we cannot find a candidate and we will work with the abstractly defined Bellman function whose smoothness is unknown.
+\end{quote}
+\hfill --- \cite{NRVV18}, \S3.2, p.~16; compare \S1.3, p.~4: ``in Section 3 we are unable to find exactly the corresponding Bellman function, we just managed to estimate this difficult object.''
+
+\subsection*{Precise restatement}
+Dyadic martingale transforms $T_\varepsilon\varphi=\sum_J\varepsilon_J(\varphi,h_J)h_J$, $|\varepsilon_J|\le1$; dyadic $A_1$ weights with $[w]_{A_1}=\sup_J\langle w\rangle_J/\inf_Jw\le Q$; $C(Q)$ is the best constant in
+\[
+\frac1{|I|}\sup_\varepsilon w\Big\{t\in I:\sum_{J\in\mathcal D(I)}\varepsilon_J(\varphi,h_J)h_J(t)\ge\lambda\Big\}\le C(Q)\frac{\langle|\varphi|w\rangle_I}{\lambda}.
+\]
+\emph{(a) Supersolution (source (a)).} With $V=(F,f,\lambda,w,m)$, $F=\langle|\varphi|w\rangle_I$, $f=\langle\varphi\rangle_I$, $\lambda$ the level, $w=\langle w\rangle_I$, $m=\inf_Iw$, find $B(V)\ge0$ that dominates the one-step quantity $N_0$, satisfies $B(V)\ge\frac12(B(V_+)+B(V_-))$ whenever $V=\frac12(V_++V_-)$ and $|y_{1+}-y_{1-}|=|y_{2+}-y_{2-}|$ for $y_1=\lambda+f$, $y_2=\lambda-f$ (``bi-concavity''), and has the sharp size $B\lesssim Q\log Q\cdot F/\lambda$. By the induction scheme of \cite{NRVV15}, \S4, this would give a Bellman-function proof of $C(Q)\lesssim Q\log Q$.
+
+\emph{(b) Exact function (source (b)).} On $\Omega=\{x\in\R^5: x_3\ge|x_1|x_5,\ 0<x_5\le x_4\le Qx_5\}$ let
+\[
+\mathbf B_Q(x)=\sup\frac1{|I|}w(\{t\in I:\psi(t)\ge0\}),
+\]
+the supremum over dyadic martingales $\varphi$ started at $x_1$, martingales $\psi$ started at $x_2$ and differentially subordinate to $\varphi$, and dyadic $A_1$ weights with $[w]_{A_1}\le Q$, $\langle w\rangle_I=x_4$, $\inf_Iw=x_5$, $\langle|\varphi|w\rangle_I=x_3$.
+\begin{problem*}
+Find $\mathbf B_Q$ explicitly (e.g.\ by solving the associated homogeneous Monge--Amp\`ere boundary value problem) and compute $C(Q)$ from it; or at least construct a supersolution as in (a) of the sharp size $Q\log Q$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Size of $C(Q)$, by non-Bellman methods.} $C(Q)\le cQ\log Q$ (Lerner, Ombrosi and P\'erez \cite{LOP}; \cite{NRVV18}, Theorem~1.2). Lower bounds: $C(Q)\ge\frac1{515}Q(\log Q)^{1/3}$ (\cite{NRVV18}, Theorem~1.1), and $C(Q)\gtrsim Q\log Q$ with constant $1/432$ for $\pm1$ transforms (Os\k{e}kowski \cite{Os21}). So $C(Q)\asymp Q\log Q$; what is open is the Bellman function.
+\item \emph{Known about $\mathbf B_Q$.} \cite{NRVV18}, \S3.1: seven properties (boundary conditions, homogeneity, a special form of concavity, monotonicity in $x_5$, monotonicity of $t\mapsto\frac1t\mathcal B(x_1,tx_3,tx_4)$, concavity of the reduced function $\mathcal B$, symmetry); with Aleksandrov's theorem they give the $(\log Q)^{1/3}$ bound. In the unweighted case the exact Bellman function is found (\S2.5, Theorem~2.4; found independently by Os\k{e}kowski, Remark~2.5); it is a boundary value for $\mathbf B_Q$.
+\item \emph{Related Bellman functions with other targets.} Os\k{e}kowski \cite{Os18} (a dual Fefferman--Stein-type weighted weak-type bound for Haar multipliers); Holmes Fay, Rey and \v{S}kreb \cite{HRS} and Holmes Fay, Pence, Small and Zhou \cite{HPSZ} (level sets of sparse operators, unweighted); the monograph of Vasyunin and Volberg \cite{VV}. None constructs either object above.
+\item \emph{Most recent confirmation of openness:} the source \cite{NRVV18} (2018): ``for now this task is too difficult for us''. No 2023--2026 statement and no construction were found (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
+\bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of martingale transform}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
+\bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.
+\bibitem{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math.\ Z. \textbf{298} (2021), 1727--1734; DOI 10.1007/s00209-020-02656-9.
+\bibitem{Os18} A.~Os\k{e}kowski, \emph{A weighted weak-type bound for Haar multipliers}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{148} (2018), no.~3, 643--658; DOI 10.1017/S0308210517000415.
+\bibitem{HRS} I.~Holmes Fay, G.~Rey and K.~A. \v{S}kreb, \emph{Sharp restricted weak-type estimates for sparse operators}, J. Funct.\ Anal.\ \textbf{288} (2025), no.~11, 110854; DOI 10.1016/j.jfa.2025.110854; arXiv:2403.06751.
+\bibitem{HPSZ} I.~Holmes Fay, Z.~H. Pence, J.~F. Small and X.~Zhou, \emph{The Bellman function for level sets of sparse operators}, Int.\ Math.\ Res.\ Not.\ IMRN (2026); DOI 10.1093/imrn/rnag044; arXiv:2506.12315.
+\bibitem{VV} V.~Vasyunin and A.~Volberg, \emph{The Bellman Function Technique in Harmonic Analysis}, Cambridge Univ.\ Press, 2020; DOI 10.1017/9781108764469.
+\end{thebibliography}
+\end{document}

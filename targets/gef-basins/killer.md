@@ -206,8 +206,11 @@ Why real-symmetric constructions of loop saddles fail [heuristic + numerical]:
 
 Other families tried (all **[failed]** to produce a loop):
 - exp1, $ze^{cz^3/3}$: the outer real saddle's separatrices escape to $\infty$.
-- exp2, $ze^{\alpha z+\beta z^2/2}$: <EXP2>.
-- exp5, threefold $z\exp(H(z^3))$ with prescribed max–saddle–max profile: <EXP5>.
+- exp2, $ze^{\alpha z+\beta z^2/2}$ ($|\beta|<1$; at most 4 critical points): no loop saddle at the zero in any of
+  the 462 scanned configurations with two saddles.
+- exp5, threefold $z\exp(H(z^3))$ with prescribed max–saddle–max profile on the ray $\arg z=0$: the vertical
+  separatrix of the middle critical point is confined to the sector $0<\arg z<\pi/3$, where $0$ is the only zero, and
+  it never ended at $0$ for any design on the grid.
 - exp12, $z(z-b)e^{cz+dz^3}$ with an island-plus-ring design: 400 configurations, 34 dips; every separatrix escaped
   through the cubic's sectors.
 

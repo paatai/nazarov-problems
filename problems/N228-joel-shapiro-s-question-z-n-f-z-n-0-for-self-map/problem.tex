@@ -1,0 +1,125 @@
+% Nazarov problem collection, problem N228 (catalog id W001-Q10).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N228. Joel Shapiro's question: $[z^n]\,f(z)^n\to0$ for self-maps of the disc (WAT conjecture, $k=0$)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~10
+(anchor \texttt{\#pr10}; credited on the page to Joel H.~Shapiro); catalog id W001-Q10. The question is the main-diagonal
+case $k=0$ of the WAT conjecture of F.~Nazarov and J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators},
+Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), no.~2--3, 193--210, DOI~10.1080/17476930601065342, \S2, statement after
+Proposition~2.1 (catalog id P044-Q1; problem N166 of this collection).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{10) Joel Shapiro's question about an analytic function in the unit disk}
+
+\smallskip
+Let $f$ be an analytic function in the unit disk such that $|f(z)|\le1$ for all $z$ in the unit disk and $f$ is not the
+identity function. Is it true that the integrals of $f(z)^{n}z^{-n}$ over the unit circumference with respect to the
+Lebesgue measure tend to $0$ as $n$ tends to infinity?
+\end{quote}
+\hfill --- \cite[problem~10]{Naz}
+
+\subsection*{Precise restatement}
+Let $\mathbb D=\{z\in\C:|z|<1\}$, $\mathbb T=\partial\mathbb D$, and let $m$ be normalized Lebesgue measure on $\mathbb
+T$. An analytic $f:\mathbb D\to\overline{\mathbb D}$ has radial limits $f(\zeta)$ for $m$-a.e.\ $\zeta\in\mathbb T$, and
+\[
+c_n(f)=\int_{\mathbb T}f(\zeta)^n\,\zeta^{-n}\,dm(\zeta)=\widehat{f^n}(n)=[z^n]\,f(z)^n
+\]
+is the $n$-th Taylor coefficient of $f^n$. In terms of the composition operator $C_fg=g\circ f$ on the Hardy space $H^2$
+and the shift $S$, $c_n(f)=\langle C_fz^n,z^n\rangle=\langle S^{*n}C_fS^n1,1\rangle$.
+\begin{problem*}
+Let $f:\mathbb D\to\overline{\mathbb D}$ be analytic and not a rotation $z\mapsto\omega z$, $|\omega|=1$. Is it true that
+$c_n(f)\to0$ as $n\to\infty$?
+\end{problem*}
+\noindent The page excludes only the identity. The rotations $z\mapsto\omega z$ with $\omega\ne1$ give $c_n=\omega^n$,
+which does not tend to $0$, so they must be excluded too, as in the published conjecture. The WAT conjecture \cite{NS}
+asks more generally that $\widehat{f^n}(n-k)\to0$ for every fixed $k\in\Z$, i.e.\ that $S^{*n}C_fS^n\to0$ in the weak
+operator topology ($C_f$ is \emph{weakly asymptotically Toeplitz} with asymptotic symbol $0$); Shapiro's question is the
+main diagonal $k=0$. The full conjecture is problem N166 of this collection (catalog id P044-Q1).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The published conjecture} \cite[\S2]{NS}: ``\textbf{WAT Conjecture.} If $\varphi$ is neither a rotation nor
+the identity map, then $C_\varphi$ is weakly asymptotically Toeplitz with asymptotic symbol $\equiv0$.''
+\item \emph{Cases with a positive answer} \cite{NS}: $f(0)=0$ (Prop.~2.1; then $c_n(f)=f'(0)^n$ and $|f'(0)|<1$ by
+Schwarz's lemma); $C_f$ compact; $|f|<1$ a.e.\ on $\mathbb T$ (Prop.~3.1; for $k=0$ this also follows by dominated
+convergence); $|f|=1$ on an open set $V\subset\mathbb T$ and $|f|<1$ a.e.\ on $\mathbb T\setminus V$ (Prop.~2.3); $f$
+inner with singular set of measure zero (Cor.~2.4).
+\item \emph{Mean versions.} Every $C_f$ is mean weakly asymptotically Toeplitz, with asymptotic symbol $\equiv0$ unless
+$f$ is the identity \cite[Thm.~2.2]{NS}; in particular the Ces\`aro means of $c_n(f)$ tend to $0$ for every $f$ other than
+the identity. In the proof, with $E=\{\zeta\in\mathbb T:|f(\zeta)|=1\}$ and $\psi(\zeta)=\bar\zeta f(\zeta)$, one has
+$c_n(f)=\int_E\psi^n\,dm+o(1)$, so up to $o(1)$ the numbers $c_n(f)$ are Fourier coefficients of the push-forward measure
+$\psi_*(m|_E)$; this measure has no atoms (boundary uniqueness), and Wiener's theorem on atoms gives the Ces\`aro
+convergence. Absolute continuity of $\psi_*(m|_E)$ would give $c_n(f)\to0$ by the Riemann--Lebesgue lemma
+\cite[\S2]{NS}. Shapiro \cite{Sh07} extended the mean convergence to $(C,\alpha)$ means for every $\alpha>0$.
+\item \emph{Quantitative mean decay.} Put $b_{n,n-k}=\int_Ef^n\zeta^{k-n}\,dm$; then $c_n(f)-b_{n,n}\to0$. Shayya
+\cite{Shayya}: $\sum_n|b_{n,n}|^2/n<\infty$ and $\frac1N\sum_{n=M}^{M+N}|b_{n,n}|^2\le C/\log(N/\pi)$ (with versions on
+the torus). Abi-Khuzam \cite{AK18,AK19}: uniformly in $k\in\Z$ and $M$,
+\[
+\frac1{N+3}\sum_{n=M}^{M+N}|b_{n,n-k}|^2\ \le\ \frac{C'}{\log(N+3)\,\log\bigl[\log(N+4)/\log4\bigr]},
+\]
+where $C'$ depends only on $f(0)$.
+\item \emph{A reformulation} (remark of this project's openness check). By Lagrange inversion,
+$\sum_{n\ge0}w^n[z^n]f(z)^n=1/(1-wf'(z(w)))$, where $z(w)$ solves $z=wf(z)$ near $w=0$. If $f(0)\ne0$ this equals
+$wz'(w)/z(w)$, hence $c_n(f)=n\,[w^n]\log\bigl(z(w)/w\bigr)$ for $n\ge1$: the question asks whether the Taylor
+coefficients of $\log(z(w)/w)$ are $o(1/n)$.
+\item \emph{Shape of a counterexample.} By the results above, a counterexample must have $f(0)\ne0$, $m(E)>0$, and a
+push-forward $\psi_*(m|_E)$ whose Fourier coefficients do not tend to $0$.
+\item \emph{Most recent confirmation of openness:} Abi-Khuzam \cite[\S1]{AK19} (2019): ``At present, it is not known if
+(1.1) is true, even when $k=0$'', where (1.1) is $\lim_nb_{n,n-k}=0$; Shayya \cite{Shayya} (2011) also states the
+one-dimensional conjecture as open. A recheck in December 2026 of the 21 works citing \cite{NS} (OpenAlex) found no proof
+and no counterexample, for $k=0$ or in general.
+\item \emph{Best known results now:} the special cases and the mean versions above; the strongest quantitative statement
+is the decay of order $1/(\log N\log\log N)$ of the averages of $|b_{n,n-k}|^2$, uniformly in $k$ \cite{AK18,AK19}.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{NS} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic
+Equ.\ \textbf{52} (2007), no.~2--3, 193--210; DOI~10.1080/17476930601065342.
+\bibitem{Sh07} J.~H.~Shapiro, \emph{Every composition operator is (mean) asymptotically Toeplitz}, J.\ Math.\ Anal.\
+Appl.\ \textbf{333} (2007), no.~1, 523--529; DOI~10.1016/j.jmaa.2006.10.054.
+\bibitem{Shayya} B.~Shayya, \emph{The WAT conjecture on the torus}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{139} (2011),
+no.~10, 3633--3643; DOI~10.1090/S0002-9939-2011-10867-0.
+\bibitem{AK18} F.~F.~Abi-Khuzam, \emph{Decay estimates for the arithmetic means of coefficients connected with composition
+operators}, Anal.\ Math.\ Phys.\ \textbf{9} (2019), no.~4, 1753--1760 (online 2018); DOI~10.1007/s13324-018-0272-2.
+\bibitem{AK19} F.~F.~Abi-Khuzam, \emph{Decay estimates connected with Toeplitzness of composition operators},
+arXiv:1909.06634 (2019).
+\end{thebibliography}
+\end{document}
