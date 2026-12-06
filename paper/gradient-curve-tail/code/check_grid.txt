@@ -1,0 +1,15 @@
+check_grid.py: cone radius of the Palm model, 8 x 48 grid (sim_flow.py) vs 32 x 256 grid
+Palm samples 1000000 (the first 1000000 Palm samples of sim_flow.py); numba threads 8; time 346 s
+rho = 1/2: 8 x 48 grid 0.6898,  32 x 256 grid 0.6881
+coarse radius larger than fine radius: 1878 samples (0.188%), max ratio 2
+coarse radius smaller than fine radius: 11 samples (0.001%)
+mean Dep(coarse) - Dep(fine) where the coarse radius is larger: -0.352
+ K     P(Dep>K), 8 x 48   P(Dep>K), fine
+ 0     9.8984e-01         9.8984e-01
+ 1     4.3551e-01         4.3607e-01
+ 2     9.4560e-02         9.4628e-02
+ 3     1.3786e-02         1.3826e-02
+ 4     1.7240e-03         1.7260e-03
+ 5     2.0500e-04         2.0500e-04
+ 6     3.6000e-05         3.6000e-05
+ 7     5.0000e-06         5.0000e-06

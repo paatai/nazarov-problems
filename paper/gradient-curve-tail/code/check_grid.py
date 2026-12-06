@@ -6,7 +6,7 @@ first Palm samples of sim_flow.py (same seeds), decides C(0, 2^-j) again on a st
 of 32 radii x 256 angles with 1024 points for the winding number, and compares the two cone
 radii and the depths computed from them.  The finer test is still a grid test.
 
-Run as:  python3 check_grid.py 1000000 > check_grid.txt   (a few minutes on 8 threads)
+Run as:  python3 check_grid.py 1000000 > check_grid.txt   (about 6 minutes on 8 threads)
 """
 import math
 import sys

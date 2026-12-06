@@ -312,3 +312,120 @@ The counts quoted in §6 and §7.3 match the outputs:
   - The examples state which reading is verified: conditions that hold are checked in the \(\subseteq\) reading, and conditions that fail are shown to fail in the \(\subsetneq\) reading.
   - §6 and §7.3 are clearly labelled as evidence only.
   - Remaining presentation points are R2, R4, O1 and O7.
+
+---
+
+## Re-review
+
+**Scope.** I re-audited the revised `main.tex` (758 lines) and `main.pdf` (15 pages), together with `REVISIONS.md` and `code/`. I compared the revised source with the version I audited by a word diff and read all 247 changed hunks. Besides R1–R4, the substantive changes are:
+
+- the sharpened Remark 3.4 and the new numbers in §6;
+- new sentences in §1.1, §1.3, and Remarks 2.2, 2.3(ii), 5.3(i) and 7.6(i);
+- the citation after Proposition 7.7;
+- the bibliography entries [CHMPW], [NTV97] and [NV];
+- "-ize" spelling throughout.
+
+### Final verdict: PASS
+
+All four required changes are implemented correctly, and I found no new mathematical or citation error. I checked the sharpened Remark 3.4 by hand and in exact arithmetic, and it is correct. The build, metadata and writing rule are clean, and the shipped scripts reproduce their outputs. Three optional wording touch-ups are listed at the end; none of them is needed for acceptance.
+
+### Status of R1–R4
+
+**R1 (preprint versus journal): resolved.**
+
+- **Bibliography.** There are now separate entries: [NTV97] (arXiv:math/9711209, with the title without "The") and [NTV99] (J. Amer. Math. Soc. 12 (1999), no. 4, 909–928).
+- **Preprint locators.** All 22 bracketed locators attached to [NTV97] exist in the preprint with that numbering: Section 1, Theorems 0.2 and 0.3, Theorems 3.1 and 3.2, Lemma 3.3, equation (3.1), and Section 7 with (7.1)–(7.3). So do the two locators given in the text: Section 10, item 2, p. 35, and the Remark after Theorem 5.1.
+- **Journal locators.** The eight locators attached to [NTV99] are all journal-specific. I checked each one against the published PDF (20 pages, pp. 909–928, from an archived copy of the publisher's file):
+  - §2 states the dyadic Sawyer theorem in the local form and recalls the original whole-line form (p. 914).
+  - §2.1 contains the relaxed conditions (p. 915).
+  - §4 starts on p. 923, and conditions (1), (2\(_w\)), (2\(_v\)) are displayed on p. 924.
+  - §4.3 defines \(\widetilde T_0f=\sum_Ja_JA^{(w)}_JA^{(v)}_J\langle f\rangle_J\chi_J\) with \(A^{(w)}_J=\Delta_Jw/\langle w\rangle_J\) (p. 926). The journal's \(\Delta_J\) is half of the paper's. So for \(a_J=1\) the coefficient is \(\pm x_Jy_J\), which is \(\pm\frac14\alpha_J/|J|\). "Corresponds to \(T_0\)" is therefore accurate, and the journal's §5 itself calls \(\widetilde T_0\) an operator "with positive kernel".
+  - §5 "Concluding remarks" is on p. 926, and the quotation is verbatim. It joins the last sentence of one paragraph to the first two sentences of the next, which is harmless.
+- **Correction to my first report.** In R1 I described the journal's Introduction and Concluding remarks as unnumbered. That came from a text extraction. The published PDF numbers them "0. Introduction" and "5. Concluding remarks", so the writer's locator [NTV99, Section 5, p. 926] is correct.
+
+**R2 (integer translations and the gluing argument): resolved.**
+
+- **Remark 2.3(iv).** It now uses the increasing affine map \(\theta\) of \(J\) onto \(J'\). This map does send \(\mathcal D(J)\) onto \(\mathcal D(J')\) and halves onto halves, and it preserves averages and length ratios. So the five normalized quantities and their strict versions are transported unchanged. The example \([0,2)\mapsto[1,3)\notin\mathcal D\) is correct.
+- **Proof of Lemma 4.2.** I re-checked it line by line.
+  - Translation by \(-j\) maps \(\mathcal D([j,j+1))\) onto \(\mathcal D([0,1))\). This gives the lower bounds.
+  - An interval with \(|J|\le1\) lies in a single unit interval, which is either a block or background.
+  - Suppose \(|J|\ge2\). Every \(I\in\mathcal D(J)\) with \(|I|\ge1\) has \(a_I=b_I=1\), and \(\Delta_I=0\) when \(|I|\ge2\). So \(s_J=1\), and the sums at \(J\) are the averages, over the unit intervals \(U\subseteq J\), of the values at \(U\). The interval \(J\) itself contributes nothing, so the strict values at \(J\) are the same averages.
+  - Both bounds follow, in both readings.
+- **Shipped check.** The exact gluing check in the shipped code (three blocks on \([1,4)\)) reproduces.
+
+**R3 (prior partial results, and NTV's insufficiency statement): resolved.**
+
+- **§1.3 matches [VV, §0].** [VV] write that (1) alone does not suffice ("This is not the case; see [N]"). They add that "(1) and (2\(_u\)) together are not sufficient, as another Bellman function (actually, its tending to infinity) shows; see [NV]". Here [VV]'s \(u\) is the paper's \(w\), so (2\(_u\)) is (1.2).
+- **The deduction from Theorem C is correct.** A pair with fail-set \(\{1.3,\mathrm T_2\}\) satisfies (1.1) and (1.2), but (1.3) is necessary for uniform boundedness. A pair with fail-set \(\{1.2,\mathrm T_1\}\) gives the symmetric statement.
+- **Remark 5.3(ii) is correct, including the new "if and only if".** By Corollary B, a pair that satisfies (1.1)–(1.3) is unbounded exactly when its fail-set is a nonempty subset of \(\{\mathrm T_1,\mathrm T_2\}\). The three such sets are exactly the undecided ones in Table 1.
+- **[NV].** I could not reach its full text either: it is behind a paywall, and I found no open copy. Its bibliographic data agree with [VV]'s own reference list and with Nazarov's list of collected works. The paper now attributes to [NV] only what [VV] say about it, and it states "We know of no example showing this". That accurately describes the state of knowledge, so the confirmation I asked for in R3 is no longer needed for acceptance.
+
+**R4 (notation in Corollary 3.3): resolved.** The corollary now uses \(T^{\subsetneq}\), with constant \(\frac{160}3Q+24\sqrt{QT^{\subsetneq}}+3T^{\subsetneq}\). The symbol \(T'\) again denotes only the constant of (T2).
+
+### Other changed passages
+
+**Remark 3.4 (sharpened): correct.**
+
+- **By hand.**
+  - With \(\Delta_If=\langle f\rangle_{I_-}-\langle f\rangle_{I_+}\), we get \(x_{J_{n-1}}=-c\). Also \(b_{J_k}=\varepsilon+2^k\) for \(k\le n\), and \(\Delta_{J_k}w=2^{k+1}\) for \(k<n\). Hence
+    \[P_{J_{-j}}/b_{J_{-j}}=\frac{2^{-j}}{\varepsilon+2^{-j}}\sum_{k=-j}^{n-1}4\cdot2^k=\frac{4(2^n-2^{-j})}{1+2^j\varepsilon}.\]
+  - The list of values of \(s_I\) is complete. Since \(\frac34(2^n+\varepsilon)-(2^{n-1}+\varepsilon)=2^{n-2}-\frac{\varepsilon}4>0\), we have \(Q=(1-c)(2^n+\varepsilon)\).
+  - \(f_{J_{n-1}}=c2^{n+1}\), and \(M_I/b_I=8c^22^n/(|I|b_I)\) for \(I\supseteq J_{n-1}\). So the exact constant is \(T=8c^22^n/(1+2^{1-n}\varepsilon)\le8c^22^n\).
+  - The two limits are as stated. The expression \(\frac{16}3(1-c)+24c^2\) is minimized at \(c=\frac19\), where it equals \(\frac{136}{27}\), and \(4\cdot\frac{27}{136}=\frac{27}{34}\). At \(c=0\) we have \(T=0\), which gives \(\alpha\ge4\).
+- **The value \(\frac{27}{34}\) is a supremum that is not attained.**
+  - Put \(\delta=2^{-n}\varepsilon\le\frac14\). With the exact \(T\), the denominator equals \(2^n\bigl[\frac{16}3(1-c)(1+\delta)+24c^2/(1+2\delta)\bigr]\).
+  - The minimum of this over \(c\) is \(2^n\bigl[\frac{136}{27}+\frac{\delta}{27}(112-40\delta-16\delta^2)\bigr]\), which is larger than \(\frac{136}{27}2^n\).
+  - Every \(P_J/b_J\) is below \(4\cdot2^n\). So for every pair of this form the ratio is strictly below \(\frac{27}{34}\), and \(\frac{27}{34}\) is its supremum. This is consistent with the sentence "stayed below \(\frac{27}{34}\approx0.79412\)".
+- **In exact arithmetic.**
+  - **Method.** I wrote an independent evaluator (scratch only, not in the repository). It computes \(s_J\), \(P_J/b_J\) and \(M_J/b_J\) from the definitions at every node of a dyadic window. I cross-checked it against my earlier brute-force code on random trees.
+  - **The paper's cases.** These are \(c=\frac19\) and \(\varepsilon=2^{-30}\), with \(n=6\), \(m=0,3,6,8\), and with \(n=2\), \(m=12\) (up to \(2^{14}\) leaves). Every stated claim holds exactly:
+    - the formula for \(P_{J_{-j}}/b_{J_{-j}}\) for \(0\le j\le m\);
+    - the window suprema \(Q\) and \(8c^22^n/(1+2^{1-n}\varepsilon)\);
+    - the largest ratios 0.781710, 0.792567, 0.793924, 0.794069 and 0.794066, each attained at \([0,2^m)\).
+  - **81 further cases.** These take \(n\in\{2,3,5\}\), \(c\in\{0,\frac19,\frac14\}\), \(\varepsilon\in\{1,\frac12,2^{-10}\}\) and \(m\in\{0,2,5\}\). In all of them the identification of \(Q\) and \(T\) holds, the remark's lower bound holds for every \(j\le m\), and the ratio is below \(\frac{27}{34}\).
+  - **The extremal family of §6.** It gives 0.744485, 0.781710, 0.791016 and 0.793342 for \(n=4,6,8,10\), each attained at \([0,1)\), as the paper now states.
+  - **Shipped check.** The shipped `check_theorem1.py` contains the same window check, and its output matches mine.
+
+**Remark 2.2.** The preprint introduces (7.1)–(7.3) under "euristic considerations", so "heuristic computations" is fair. The preprint's (7.1) has \(K_J\) where the exact identity has \(K_J+m_J\), as the remark now says.
+
+**Remark 2.3(ii).** The journal's §2 does give both forms: Verbitsky's local form, and Sawyer's original form with integrals over the whole line.
+
+**Remark 5.3(i).** The preprint's proof of Theorem 3.1 uses \(A_\infty\) only through the [FKP] summation inequality, displayed there as (3.1). It applies this to \(v\) together with (1.2), and the case \(w\in A_\infty\) is symmetric. So the new deduction is valid: in a pair as in Problem 5.2, neither weight satisfies (3.1).
+
+**Remark 7.6(i).**
+
+- For \(V<1\) we have \(1+\sqrt{2V}+4V<5+\sqrt2\). In the example the ratio of the two constants is at least \(1/\varepsilon\), while \(V=(1-\varepsilon)^2<1\).
+- Both new sentences follow.
+- The shipped exact check confirms the threshold: there is no failure at \(\varepsilon=\frac12\), and failure at \(\varepsilon=10^{-1}\), \(10^{-3}\) and \(10^{-6}\).
+
+**After Proposition 7.7.** [VV], Theorem 2, proves that \(\sup_I\langle u\rangle_I\langle v\rangle_I\le M^2\) implies \(\frac1{|J|}\sum_{I\subset J}|\Delta_Iu||\Delta_Iv||I|\le16M\langle u\rangle_J^{1/2}\langle v\rangle_J^{1/2}\). That is \(K_I\le C(Q)\sqrt{s_I}\) with \(C(Q)=16\sqrt Q\), so citing [VV] first is right.
+
+**[CHMPW].**
+
+- **Bibliographic data.** The authors, the title, J. Geom. Anal. 35 (2025), no. 6, article 173, and arXiv:2303.14556 all agree with the DOI record (10.1007/s12220-025-02011-6) and with the arXiv listing.
+- **Theorem 1.** It characterizes the uniform boundedness of the \(t\)-Haar multipliers from \(L^2(u)\) to \(L^2(v)\) by four conditions of the NTV form: a joint condition, two Carleson conditions, and the boundedness of a positive operator.
+- **The remark after it.** It says: "When restricting to the case \(u=v\) and \(t\notin(0,1)\), condition (iv) in Theorem 1 is implied by conditions (i)–(iii)".
+- So the paper's sentence is accurate.
+
+**[VV], bibliographic data.** Algebra i Analiz 18 (2006), no. 2, 24–56 agrees with the journal's record. I checked the translation data in my first report.
+
+**Spelling.** The paper uses "-ize" throughout, and no "-ise" forms remain.
+
+**Optional items.** O1 and O4–O8 are done as suggested. I accept the writer's reasons for leaving O2 and O3 aside; both were optional.
+
+### Build, metadata, code and writing rule
+
+- **Build.** Three LaTeX passes in /tmp give a clean log: no warnings, no overfull or underfull boxes, and no undefined references or citations.
+  - The output has 15 pages and 418,063 bytes. Its text is identical to that of the shipped `main.pdf`, and the two files differ only in the CreationDate, ModDate and /ID fields.
+  - Metadata: Title is the paper title, and Author is "Curated by Paata Ivanisvili". Creator, Producer, Subject and Keywords are empty.
+- **Code.** I reran all four scripts from a copy in /tmp: `check_identities`, `check_examples`, `check_section7` and `check_theorem1` (110 s). All four reproduce the shipped `.txt` files byte for byte.
+- **Writing rule and hygiene.** I searched `main.tex`, the PDF text, `REVISIONS.md`, `STATUS.md` and `code/`. The only company or product names are in the single permitted acknowledgment sentence, which appears once in the source and once in the PDF. The directory contains no third-party sources.
+
+### Optional wording touch-ups (not required)
+
+1. **§1.1, the locator sentence.** Eight locators now refer explicitly to [NTV99], so the sentence is too absolute. Suggested wording:
+   > Unless~\cite{NTV99} is cited, theorem, section, equation and page numbers of the work of Nazarov, Treil and Volberg refer to the arXiv preprint~\cite{NTV97}, which is longer than the journal version and numbered differently.
+2. **Remark 2.3(iv), last sentence.** Translation by \(2\) preserves \([0,2)\), so "integer translations preserve only the dyadic intervals of length at most 1" is slightly too strong. Suggested wording:
+   > The dilations $t\mapsto2^jt$ preserve $\D$, but integer translations need not: translation by $1$ maps $[0,2)$ onto $[1,3)\notin\D$.
+3. **§1.3, the [CHMPW] sentence.** The problem in [CHMPW] has three weights \((u,v,w)\), so "the two weights of the problem" is ambiguous. Suggested replacement for "when the two weights of the problem coincide and $t\notin(0,1)$":
+   > in the one-weight case $u=v$ (in the notation of~\cite{CHMPW}) with $t\notin(0,1)$
