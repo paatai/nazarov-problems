@@ -83,3 +83,4 @@ Script labels use the paper's notation (ℓ, Δ, m, Λ).
   Lemma 5.1 for the N+1 basins (diameter ≥ ½√(N+1)) instead of Remark 5.3(ii); constants 22735, 63009 match the record). Paper audit 2:
   PASS WITH MINOR REVISIONS (R1 stress-test claim, R2 = Remark 3.8(i), R3 omitted passage). **Revisions applied, awaiting
   confirmation by both auditors.**
+- Paper audit 2 re-review: **PASS** (2026-12-06 10:25 PT; its tracer reproduces the new stress test at N = 40, 100). Paper audit 1 re-review: running.

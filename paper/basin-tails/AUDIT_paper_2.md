@@ -340,3 +340,128 @@ explained by the paper's sharper factor |1−P| (O3). All margins are positive f
 - The tools used are named only in the acknowledgment sentence on line 531, the last line of the text before the
   bibliography, as required. No other company or product name appears in `main.tex`, the PDF text or the `code/` directory.
 - All files in `code/` are small (92 KB in total).
+
+---
+
+## Re-review of the revision
+
+**Final verdict: PASS.**
+
+I re-reviewed the revised `paper/basin-tails/main.tex` (560 lines, md5 `c07ae1ea89dd331f0809ebce532eda1e`; `main.pdf`,
+13 pages, md5 `ff190abec22d2e35337714e3265b263e`; both match `REVISIONS.md`). I compared it with the audited version
+(commit `a1c7f12`, md5 `c8ace7e1...`) using a word diff. There are nine changed hunks, all listed in `REVISIONS.md`. Nothing
+else changed, so the proof verification in Sections 2–4 above still applies. Line numbers below refer to the revised file.
+All three required revisions are resolved, the changed passages contain no new errors, and every new number that I could
+check against code, data or a source is correct. I have three optional remarks, none of which needs a revision.
+
+### The required revisions
+
+**R1 (lines 485, 487 and 499): resolved.**
+- **Line 485.** The unsupported sentence is gone. The text now says that there is one random perturbation per column and
+  that the normalisation by Σ_k|h_k| overestimates the size of h. It gives the measured sup norms (between 0.22 and
+  0.33·sε_N on the closed unit disc, and between 0.007 and 0.031·sε_N on |z| = 0.47) and states the conclusion for N = 100
+  only. I regenerated the six perturbations of Table 1 (the same random stream as `sim_flower.py`) and evaluated them with my
+  own code on 2^16 points of each circle. On the unit circle I get 0.3276, 0.3199, 0.2634, 0.2540, 0.2699 and 0.2274; on
+  |z| = 0.47 I get 0.0207, 0.0304, 0.0087, 0.0143, 0.0079 and 0.0094. These agree with `stress_flower.txt`, Part 1, and give
+  682ε_N for the column N = 100, s = 3000 ("about 680ε_N").
+- **Line 499.** The caption now says "Σ_k|h_k| = sε_N, so that sup_{|z|≤1}|h| ≤ sε_N", as requested.
+- **Line 487 (new stress test).** I read `code/stress_flower.py`, and it is correct:
+  - h is normalised by its sup norm on |z| = 1, computed by FFT.
+  - The Taylor coefficients of the Blaschke factor are −a and a^{n−1}(1−a²).
+  - The model saddle a solves ∂_xW_g = 0 on the real axis.
+  - The zeros in |z| < 0.9 are found by Newton's method from both the model zeros and the companion-matrix roots, and
+    their number is checked to be N+1.
+  - The success criterion is that of Table 1, with o the zero of smallest modulus.
+
+  I then ran the same 57 perturbations through my independent tracer, which has its own integrator, zero finder and saddle
+  solver (`/tmp/audit_bt2/replicate_stress.py`, output `replicate_stress.txt`):
+  - **N = 100:** all 19 perturbations keep all 100 saddles successful, and |o| is the same as theirs in every case
+    (0.150 for the constants).
+  - **N = 40:** the counts are identical in all 19 cases: 40/40 for the constants; 40, 32, 35, 40, 40, 40, 35, 32 for
+    the Blaschke factors; 40/40 for the random polynomials. |o| is also identical in every case (0.375 for the constants).
+  - **N = 20:** the counts are identical in the 14 cases where the zero of smallest modulus is unique. In the other five
+    cases (the constants with θ = 0, π/2, π, 3π/2, and the Blaschke factor with θ = 0), f has a reflection symmetry and two
+    zeros share the smallest modulus. For example, they are −0.4595 ± 0.0615i for the Blaschke factor with θ = 0. The count
+    then depends on which of the two is taken as o: I get 4, 3, 3, 3 and 1 where `stress_flower.txt` has 3, 4, 4, 4 and 2.
+  - **Conclusions.** All qualitative statements on line 487 are reproduced. These are: no failures at N = 100; 4 of the 8
+    Blaschke perturbations fail at N = 40; all constants and 5 of the 8 Blaschke perturbations fail at N = 20; and |o| =
+    0.150, 0.375 and 0.49. At N = 20 the linear prediction sr/(100N) = 0.75 exceeds r, and indeed no zero remains near the
+    origin, as the text says.
+  - **Agreement with Section 5.1.** The paragraph matches my own results above: at N = 20, 4/20 for the constants and 2/20
+    for the Blaschke factor at the saddle; at N = 40, 31/40 for the Blaschke factor at the saddle; no failures for N ≥ 60.
+    The sentence "the factor 3000 is specific to N = 100" now states exactly what the evidence supports, which is what R1
+    asked for.
+
+**R2 (line 367): resolved.** The new sentence is the argument I proposed, and I checked each step:
+- The N+1 basins are pairwise disjoint, because o, b_0, …, b_{N−1} are distinct zeros (Proposition 3.7).
+- They have area π, because f ∈ P_0 is now assumed.
+- 0 ∈ B(o), because D_0 ⊂ B(o).
+- s_k lies in both closures. Each descending separatrix of s_k is a gradient curve terminating at o or at b_k, so it lies in
+  B(o) or in B(b_k), and s_k is a limit point of it.
+
+With ρ the largest of the N+1 diameters, the proof of Lemma 5.1 (line 440) gives (N+1)π ≤ 4πρ², so ρ ≥ ½√(N+1). The
+cross-reference on line 122 now reads "Remarks 3.8(i) and 5.3(ii)", and both remarks support "which the flower has as well".
+
+**R3 (line 69): resolved.**
+- The quoted sentence matches `data/src/P037/section12.tex` (lines 52–53) word for word, and it is indeed the first
+  sentence of the passage replaced by "[…]".
+- The reference [Iva, §1.4] is correct: §1.4 of `paper/gef-basins/main.tex` is "Where the word 'Clearly' fails". That
+  subsection shows that the sentence fails at a double edge, and it cites its Theorem B(i) for positive probability.
+- Lemma 2.1 is rightly called the corrected statement.
+- The new text claims only a sufficient condition for the failure, which is accurate; the companion leaves open whether
+  loop saddles occur.
+
+### The other changed passages
+
+- **Abstract (lines 47–49).** The phrase "for absolute constants c, C > 0", with the lower bound written as
+  c√N(log N)^{3/2} − log C, is consistent with Theorem 2.
+- **Line 118.** The bound "with probability at least exp(−½N² log N − 4N²)" is Lemma 4.1, and the link to Krishnapur
+  correctly points to Remark 4.3.
+- **Remark 4.2(i) (line 422) and line 505.** The value 1.206N² at N = 10⁶ matches `code/lemmaG_check.txt` (1.2058, with
+  m = 1099996) and my own value (1.2058). I re-derived the limit 2 log 2 − ¼:
+  - m − N equals (2N log 2/log N)(1 + O(1/log N)).
+  - Stirling's formula for Σ_{k≤m} log k! then gives (excess)/N² = 2 log 2 − ¼ + O(1/log N).
+  - The data agree with this: (excess/N² − 1.1363)·log N is 1.03 at N = 10⁴ and 0.96 at N = 10⁶.
+
+  So "a correction of order 1/log N" is right.
+- **Line 503 (O3).** The new clause about the factor |1−P| is correct, since E = (zh' − h(1−P))/f, and it makes the quoted
+  margins reproducible from the text.
+- **Line 509 (O2).** The value 1.736·10⁻⁵ = 20/1,152,023 and the standard error 0.39·10⁻⁵ match
+  `paper/gef-basins/code/montecarlo/analyze_output.txt` (line 11, "1.736e-05±3.9e-06 (20)"; 1,152,023 zeros in total). The
+  standard error of the logarithm is 0.39/1.736 ≈ 0.22. The second differences are −1.85 and −1.66, so "about −1.8 and −1.7,
+  the latter uncertain by about ±0.2" is accurate.
+- **(M1), line 524, citing [HOR25].** I checked this against the preprint arXiv:2510.06821 (A. Haimi, L. Odelius and J. L.
+  Romero).
+  - Its Theorem 1.1, equation (1.8), states E[N^{c,+}_ρ(N^{c,+}_ρ − 1)] ≍ ρ⁷ for 0 < ρ < 1, where ≍ means bounded above
+    and below by positive constants.
+  - By its (1.17)–(1.19), N^{c,+}_ρ counts the saddle points of e^{−|z|²/2}|G| = e^U in the disc of radius ρ. These are the
+    saddles of U.
+  - So "of order ρ⁷" is accurate, and so is the caveat that this concerns pair correlations in small discs and does not
+    give (M1).
+  - The same theorem gives ρ⁶ for zeros (its (1.6)), so "a strong local repulsion consistent with this analogy" is a fair
+    description.
+- **Bibliography (lines 536–541).**
+  - The HKPV09 publisher was added correctly.
+  - The HOR25 entry has the right authors, title, year and arXiv number, and the list is still in alphabetical order.
+  - The NS10 entry is unchanged. O1 was optional, and the entry is adequate as it stands.
+- **Writing rules.** The tools are still named only in the acknowledgment (line 533). A search finds no company names in
+  `main.tex` or in `code/`, including the new `stress_flower.py` and `stress_flower.txt`. The author line is unchanged.
+
+### Optional remarks (no revision required)
+
+- **(a) Line 487.** At N = 20, "leaving between 2 and 10 of the 20 saddles successful" depends on the tie-breaking
+  described under R1; with the other choice of o the lower end is 1. Saying "at most 10" would avoid the dependence.
+- **(b) Line 122.** This line says the second differences are "of about −1.8", while line 509 says "about −1.8 and −1.7".
+  The two places could use the same wording.
+- **(c) An observation.** In the four Blaschke cases at N = 40 that fail the success criterion, every ring zero is still
+  joined to o by a saddle, according to my tracer. The failing saddles fail only the box test. So Lemma 2.1 would still give
+  40 neighbours of B(o), provided 0 ∈ B(o). The same holds at N = 20 for θ = π/2 and 3π/2. The wording "break the
+  configuration" is accurate for the criterion used, so this is not a correction.
+
+### Compilation
+
+I copied the revised `main.tex` (md5 `c07ae1ea...`) and `code/fig_flower.pdf` to `/tmp/audit_bt2/compile2` and ran pdflatex
+three times. There were no errors or warnings (no undefined references or citations, and no overfull or underfull boxes).
+The output has 13 pages, and its `pdftotext` output is identical to that of the repository `main.pdf`.
+
+**Final verdict: PASS.**

@@ -1,0 +1,244 @@
+[
+ {
+  "id": "N173",
+  "refs": [
+   {
+    "label": "S. He, A. Kiselev, Small-scale creation for solutions of the SQG equation, Duke Math. J. 170 (2021)",
+    "url": "https://doi.org/10.1215/00127094-2020-0064",
+    "kind": "doi",
+    "locator": "Theorem 1.1",
+    "check": "crossref: title/author/year match (Duke Math. J. 170(5), 1027–1041, 2021); doi.org -> projecteuclid.org (200, but the body is a bot-check page; the final URL equals the Crossref resource URL); arXiv:1903.07485 journal-ref agrees; Theorem 1.1 (modified SQG, all 0<α<1) checked in arXiv text"
+   },
+   {
+    "label": "T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Twisting in Hamiltonian flows and perfect fluids, Invent. Math. 238 (2024)",
+    "url": "https://doi.org/10.1007/s00222-024-01285-x",
+    "kind": "doi",
+    "locator": "Theorem 3.10",
+    "check": "crossref: title/author/year match (Invent. Math. 238(1), 331–370, 2024); DOI taken from arXiv:2305.09582 metadata; doi.org -> link.springer.com (200, but the body is a bot-challenge page); Theorem 3.10 checked in arXiv v2 (Aug 2024; it is Theorem 4.5 in v1)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N175",
+  "refs": [
+   {
+    "label": "A. B. Aleksandrov, V. V. Peller, Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals, Bull. London Math. Soc. 49 (2017)",
+    "url": "https://doi.org/10.1112/blms.12034",
+    "kind": "doi",
+    "locator": "Theorems 3.1 (m=3) and 4.1",
+    "check": "crossref: title/author/year match (Bull. LMS 49(3), 463–479, 2017); doi.org -> onlinelibrary.wiley.com (403 to automated requests; accepted on the Crossref match); arXiv:1603.04910 lists the same DOI; Theorems 3.1 and 4.1 checked in arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N176",
+  "refs": [
+   {
+    "label": "A. B. Aleksandrov, F. L. Nazarov, V. V. Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Adv. Math. 295 (2016)",
+    "url": "https://doi.org/10.1016/j.aim.2016.02.030",
+    "kind": "doi",
+    "locator": "referee's construction (journal version only)",
+    "check": "crossref: title/author/year match (Adv. Math. 295, 1–52, 2016); doi.org -> linkinghub.elsevier.com (200, meta-refresh to www.sciencedirect.com/science/article/pii/S0001870816000906; sciencedirect.com itself answers 403 to automated requests); the construction itself was not viewed (journal text behind a bot check; arXiv:1505.07173 has only v1)"
+   },
+   {
+    "label": "A. B. Aleksandrov, V. V. Peller, Functions of perturbed pairs of noncommuting contractions, Izv. Math. 84 (2020)",
+    "url": "https://doi.org/10.1070/IM8876",
+    "kind": "doi",
+    "check": "crossref: title/author match; Crossref and Math-Net.ru give Izv. Math. 84(4), 659–682 (2020), not '83 (2019)' as cited; doi.org -> www.mathnet.ru (200, page title matches); arXiv:1808.08566 title/authors agree"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N184",
+  "refs": [
+   {
+    "label": "G. Zhang, A positive solution to the Busemann–Petty problem in R^4, Ann. of Math. 149 (1999)",
+    "url": "https://doi.org/10.2307/120974",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. of Math. 149(2), 535, 1999; JSTOR DOI); doi.org -> www.jstor.org/stable/120974 (200, but the body is a bot-challenge page); arXiv:math/9903205 journal-ref agrees (535–543)"
+   },
+   {
+    "label": "R. J. Gardner, A. Koldobsky, T. Schlumprecht, An analytic solution to the Busemann–Petty problem on sections of convex bodies, Ann. of Math. 149 (1999)",
+    "url": "https://doi.org/10.2307/120978",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. of Math. 149(2), 691, 1999; JSTOR DOI); doi.org -> www.jstor.org/stable/120978 (200, but the body is a bot-challenge page); arXiv:math/9903200 journal-ref agrees (691–703)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N192",
+  "refs": [
+   {
+    "label": "M. Hochman, On self-similar sets with overlaps and inverse theorems for entropy, Ann. of Math. 180 (2014)",
+    "url": "https://doi.org/10.4007/annals.2014.180.2.7",
+    "kind": "doi",
+    "locator": "Theorem 1.6",
+    "check": "crossref: title/author/year match (Ann. of Math. 180(2), 773–822, 2014); DOI taken from arXiv:1212.1873 metadata; doi.org -> annals.math.princeton.edu (200, page title matches); Theorem 1.6 checked in arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N195",
+  "refs": [
+   {
+    "label": "A. Marks, A determinacy approach to Borel combinatorics, J. Amer. Math. Soc. 29 (2016)",
+    "url": "https://doi.org/10.1090/jams/836",
+    "kind": "doi",
+    "check": "crossref: title/author match (J. Amer. Math. Soc. 29(2), 579–600; online 2015, issue 2016); DOI taken from arXiv:1304.3830 metadata; doi.org -> www.ams.org (403 to automated requests; accepted on the Crossref match)"
+   },
+   {
+    "label": "C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, Hyperfiniteness and Borel combinatorics, J. Eur. Math. Soc. 22 (2020)",
+    "url": "https://doi.org/10.4171/JEMS/935",
+    "kind": "doi",
+    "check": "crossref: title/author match (J. Eur. Math. Soc. 22(3), 877–892; online 2019-11-26, volume year 2020); DOI taken from arXiv:1611.02204 metadata; doi.org -> ems.press (200, page title matches)"
+   },
+   {
+    "label": "G. Kun, The measurable Hall theorem fails for treeings, arXiv:2106.02013 (2021)",
+    "url": "https://arxiv.org/abs/2106.02013",
+    "kind": "arxiv",
+    "check": "arXiv API: title/author match (v3, Oct 2024, no journal-ref); no Crossref record (title search); arxiv.org/abs (200, title matches)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N198",
+  "refs": [
+   {
+    "label": "D. Gamarnik, M. Sudan, Limits of local algorithms over sparse random graphs, Ann. Probab. 45 (2017)",
+    "url": "https://doi.org/10.1214/16-AOP1114",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. Probab. 45(4), 2353–2376, 2017; found by bibliographic search, unambiguous for the journal; the 2014 ITCS proceedings version is a separate record); doi.org -> projecteuclid.org (200, but the body is a bot-check page; the final URL equals the Crossref resource URL); arXiv:1304.1831 title/authors agree"
+   },
+   {
+    "label": "M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)",
+    "url": "https://doi.org/10.1214/16-AOP1094",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. Probab. 45(3), 1543–1577, 2017; found by bibliographic search, unambiguous); doi.org -> projecteuclid.org (200, but the body is a bot-check page; the final URL equals the Crossref resource URL); the cited arXiv:1402.0258 is an unrelated paper (index coding): the correct id is arXiv:1402.0485, whose journal-ref and DOI agree"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N208",
+  "refs": [
+   {
+    "label": "P. Durcik, P. Ivanisvili, J. Roos, X. Xie, Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent, arXiv:2602.20462 (2026)",
+    "url": "https://arxiv.org/abs/2602.20462",
+    "kind": "arxiv",
+    "locator": "Theorem 1.1 and (1.4)",
+    "check": "arXiv API: title/authors match (v1, 24 Feb 2026); no Crossref record (title search); arxiv.org/abs (200, title matches); Theorem 1.1 and (1.4) checked in arXiv text"
+   },
+   {
+    "label": "P. Durcik, P. Ivanisvili, J. Roos, Sharp isoperimetric inequalities on the Hamming cube near the critical exponent, Adv. Math. 503 (2026)",
+    "url": "https://doi.org/10.1016/j.aim.2026.111264",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Adv. Math. 503, 111264, 2026); arXiv:2407.12674v2 journal-ref and DOI agree; doi.org -> linkinghub.elsevier.com (200, meta-refresh to www.sciencedirect.com/science/article/pii/S0001870826004858; sciencedirect.com itself answers 403 to automated requests)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N220",
+  "refs": [
+   {
+    "label": "A. Bernshteyn, Measurable versions of the Lovász Local Lemma and measurable graph colorings, Adv. Math. 353 (2019)",
+    "url": "https://doi.org/10.1016/j.aim.2019.06.031",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Adv. Math. 353, 153–223, 2019; found by bibliographic search, unambiguous); arXiv:1604.07349 journal-ref agrees; doi.org -> linkinghub.elsevier.com (200, meta-refresh to www.sciencedirect.com/science/article/pii/S0001870819303147; sciencedirect.com itself answers 403 to automated requests)"
+   },
+   {
+    "label": "M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)",
+    "url": "https://doi.org/10.1214/16-AOP1094",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. Probab. 45(3), 1543–1577, 2017; found by bibliographic search, unambiguous); doi.org -> projecteuclid.org (200, but the body is a bot-check page; the final URL equals the Crossref resource URL); the cited arXiv:1402.0258 is an unrelated paper (index coding): the correct id is arXiv:1402.0485, whose journal-ref and DOI agree"
+   },
+   {
+    "label": "A. Bernshteyn, Borel fractional colorings of Schreier graphs, Ann. Henri Lebesgue 5 (2022)",
+    "url": "https://doi.org/10.5802/ahl.145",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. Henri Lebesgue 5, 1151–1160, 2022); doi.org -> ahl.centre-mersenne.org (200, page title matches); arXiv:2105.11557 title/author agree"
+   },
+   {
+    "label": "A. Marks, Erratum to 'Measurable graph combinatorics' (Proc. ICM 2022), author's web page",
+    "url": "https://math.berkeley.edu/~marks/errata/icm_errata.html",
+    "kind": "other",
+    "check": "official erratum page on the author's university site; 200; heading 'Erratum -- Measurable Graph Combinatorics' and text match the citation (the HTML title tag is left over from another errata page); the survey itself is Crossref DOI 10.4171/icm2022/157"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N221",
+  "refs": [
+   {
+    "label": "P. Mozolyako, A. Volberg, Essential differences of potential theories on a tree and on a bi-tree, C. R. Math. Acad. Sci. Paris 360 (2022)",
+    "url": "https://doi.org/10.5802/crmath.362",
+    "kind": "doi",
+    "locator": "third counterexample",
+    "check": "crossref: title/author/year match (C. R. Math. 360, 1039–1048, 2022); doi.org -> comptes-rendus.academie-sciences.fr (200, page title matches); arXiv:2109.00021 has the earlier title 'Differences between the potential theories on a tree and on a bi-tree'"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N222",
+  "refs": [
+   {
+    "label": "V. Chousionis, L. Prat, X. Tolsa, Square functions of fractional homogeneity and Wolff potentials, Int. Math. Res. Not. IMRN 2016",
+    "url": "https://doi.org/10.1093/imrn/rnv202",
+    "kind": "doi",
+    "locator": "Theorem 1.1",
+    "check": "crossref: title/author/year match (IMRN 2016(8), 2295–2319); doi.org -> academic.oup.com (403 to automated requests; accepted on the Crossref match); Theorem 1.1 and the Nazarov attribution checked in arXiv:1410.5272"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N224",
+  "refs": [
+   {
+    "label": "M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)",
+    "url": "https://doi.org/10.1353/ajm.2019.0019",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Amer. J. Math. 141(3), 593–610, 2019); doi.org -> muse.jhu.edu (200, but the body is a 'Verification required' bot page for /article/724166, the Crossref resource; accepted on the Crossref match); arXiv:1506.00778 title/authors agree"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N226",
+  "refs": [
+   {
+    "label": "G. Livshyts, Maximal surface area of a convex set in R^n with respect to exponential rotation invariant measures, J. Math. Anal. Appl. 404 (2013)",
+    "url": "https://doi.org/10.1016/j.jmaa.2013.03.014",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (J. Math. Anal. Appl. 404(2), 231–238, 2013; found by bibliographic search, unambiguous); arXiv:1606.02129 journal-ref agrees; doi.org -> linkinghub.elsevier.com (200, meta-refresh to www.sciencedirect.com/science/article/pii/S0022247X13002072; sciencedirect.com itself answers 403 to automated requests)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N236",
+  "refs": [
+   {
+    "label": "T. W. Körner, The behavior of power series on their circle of convergence, Lecture Notes in Math. 995 (1983)",
+    "url": "https://doi.org/10.1007/BFb0061888",
+    "kind": "doi",
+    "locator": "Theorem 6.2",
+    "check": "crossref: title/author/year match (book chapter, 1983, pp. 56–94; zbMATH 0518.30005 gives Lect. Notes Math. 995, 54–94, with this DOI); doi.org -> link.springer.com (200, but the body is a bot-challenge page)"
+   }
+  ],
+  "unresolved": [
+   {
+    "paper": "S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH 0386.42002)",
+    "reason": "no DOI, arXiv id or publisher page: no Crossref record (author and title searches); Math-Net.ru's page for this issue lists no papers (its archive of the journal covers 1967 and 1982 on); the zbMATH record has no full-text link, and its web page answers 403 to automated requests"
+   }
+  ]
+ }
+]

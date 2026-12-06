@@ -1,16 +1,26 @@
 # Constructor A — nodal-concentration (P040-Q1 = P067-Q15): reducing the power 15
 
 Author role: constructor A (first pass, 2026-12-06). Mechanism: re-derive the Nazarov–Sodin (NS) proof while tracking every
-power of ε, and remove two of the three losses: (i) stability on disks of radius $R/n$ is replaced by a *local* stability lemma
-around each nodal component; (ii) the $\delta^{-1/2}$ Hessian loss in the exceptional-set estimate is replaced by Lipschitz–Gaussian
-concentration of a local-amplitude functional (cost: a logarithm). The third loss (multiplicity: one bad cell is charged with all
-components near it) is isolated as the smallest missing lemma.
+power of ε, and remove all three losses. (i) Stability on disks of radius $R/n$ is replaced by a *local* stability lemma around each
+nodal component. (ii) The $\delta^{-1/2}$ Hessian loss in the exceptional-set estimate is replaced by Lipschitz–Gaussian concentration
+of a local-amplitude functional, at the cost of a logarithm. (iii) The multiplicity loss (one bad cell is charged with all
+components near it) is removed by a local Bezout bound (Jensen's formula for the analytic continuation along small circles) plus a
+small-ball estimate fed to Lévy's inequality. The result is the exponent $3+\gamma$ for every $\gamma>0$, which is the limit of
+this one-sided architecture.
 
 Tags: **[proved — audit pending]** = complete proof written below, not yet audited; [conditional on X]; [numerical]; [heuristic];
 [open].
 
 ## 0. Results of this pass (summary)
-- **Theorem A [proved — audit pending].** There are absolute constants $c_0>0$ and $C_\ast$ such that for every $n\ge1$ and every
+- **Theorem C (main) [proved — audit pending]** (§7). For every $m\ge3$ there are $c_m>0$, $C'_m$ such that for all $n\ge1$, $\varepsilon\in(0,1)$,
+  $$\mathbb P\Big\{\Big|\frac{N(f)}{n^2}-a_n\Big|>\varepsilon\Big\}\le C'_m\exp\Big(-c_m\frac{\varepsilon^{3+6/m}}{\log^5(e/\varepsilon)}\,n\Big).$$
+  Hence NS Theorem 1.1 holds with $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$ for every $\gamma>0$: **the power 15 is reduced to $3+\gamma$.**
+  New ingredients: Lemma 7 (local Bezout bound $K_0(z)\le C+C\log(\sup_{\bar D(z,36/n)}|u|/\sup_{\rm annulus}|u|)$), Lemma 8 (small ball on the
+  annulus, via Mehler–Heine and strict positive definiteness of $J_0(|x-y|)$), Lemmas 9–10 (Lévy and Gaussian concentration),
+  Proposition 11 (multiplicity lemma: outside probability $3e^{-c_m\theta^{3+6/m}n}$, every set of $\theta n^2$ cells meets
+  $\le C_m\theta\log(e/\theta)n^2$ components).
+- **Corollary 13 [proved — audit pending, given Theorem C].** $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$, which improves the project's $n^{7/2}$.
+- **Theorem A [proved — audit pending]** (§6, a self-contained intermediate step that uses only Lemmas 2–6). There are absolute constants $c_0>0$ and $C_\ast$ such that for every $n\ge1$ and every
   $\varepsilon\in(0,1)$,
   $$\mathbb P\Big\{\Big|\frac{N(f)}{n^2}-a_n\Big|>\varepsilon\Big\}\le C_\ast\exp\Big(-c_0\,\frac{\varepsilon^{9}}{\log^{2}(e/\varepsilon)}\,n\Big),$$
   $a_n$ a median of $N(f)/n^2$. Consequently NS Theorem 1.1 holds with $c(\varepsilon)=c_0'\varepsilon^9/\log^2(e/\varepsilon)$: the power $15$
@@ -19,10 +29,10 @@ Tags: **[proved — audit pending]** = complete proof written below, not yet aud
 - Ingredients, each **[proved — audit pending]**: Lemma 2 (local stability), Lemma 3 (counting: $\theta n^2$ bad cells destroy
   $\le C\theta^{1/3}n^2$ components), Lemma 4 (bad cells of a perturbation), Proposition 5 (exceptional set with exponent
   $\delta^3/\log^2(e/\delta)$), Lemma 6 (main stability lemma).
-- **Theorem B [conditional on ML(q,κ)]** (§6): a multiplicity lemma "θn² cells meet $\le C\theta^{\kappa}n^2$ components outside
-  probability $Ce^{-c\theta^q n}$" gives $c(\varepsilon)\gtrsim\varepsilon^{\max(3,q)/\kappa}/\log^2$. With $\kappa=1$ (up to logs), $q\le3$: power $3+o(1)$.
-- [heuristic] The one-sided route used here and by NS cannot go below power $3$ (§7).
-- [numerical] evidence for ML (§8) — see that section for what was run.
+- [heuristic] The one-sided route used here and by NS cannot go below power $3$ (§8). Remaining gap to the conjectured truth
+  ($c(\varepsilon)\simeq\varepsilon^{1/2}$?) is untouched.
+- [numerical] (§9) Typical local multiplicity is bounded: in $1.6\cdot10^6$ sampled disks $D(z,2/n)$ ($n\le120$), no disk met more than 3
+  components; the worst $\theta n^2$ cells meet $\approx2.5$–$3\,\theta n^2$ components.
 
 ## 1. Where NS lose powers of ε (audit of NS 2009, §4; TeX `data/src/P040/main.tex` lines 500–790)
 NS Lemma 4.1: for $f\notin E$ and $\|g\|\le\rho$, $N(f+g)\ge N(f)-\varepsilon n^2$; Lévy then gives $c(\varepsilon)\simeq\min(\rho^2,\tau^2)$,
@@ -43,7 +53,9 @@ $m=\min(\rho^2,\tau^2)\simeq\varepsilon^{15}$. Decomposition of the 15 (my bookk
   $\delta^{-1/2}$ Hessian loss. **[removed below, at the cost of $\log(1/\delta)$]**
 - $\rho^2\simeq\varepsilon^3\alpha^2$: multiplicity again (bad cells of $g$ are charged with $R^2$ components). Total: $\varepsilon^3(\varepsilon^6)^2=\varepsilon^{15}$.
 After removing the Hessian loss: $\alpha\simeq\delta/\log(1/\delta)\simeq\varepsilon^3/\log$, so $\rho^2\simeq\varepsilon^3\alpha^2\simeq\varepsilon^9/\log^2$, and the exceptional set costs
-$\tau^2\simeq\delta^3/\log^2\simeq\varepsilon^9/\log^2$. Hence $9+o(1)$.
+$\tau^2\simeq\delta^3/\log^2\simeq\varepsilon^9/\log^2$. Hence $9+o(1)$ (Theorem A). After also removing the multiplicity loss (§7), the bad fraction
+may be $\theta\simeq\varepsilon/\log$, so $\rho^2\simeq\theta\alpha^2\simeq\varepsilon^3/\log^5$, $\tau^2\simeq\varepsilon^3/\log^5$, and the multiplicity event costs
+$\theta^{3+6/m}$. Hence $3+6/m+o(1)$ (Theorem C).
 
 ## 2. Notation and cited tools
 $\mathcal H_n$, $\sigma$ ($\sigma(\mathbb S^2)=1$), $\|\cdot\|=\|\cdot\|_{L^2(\sigma)}$, $f=\sum_k\xi_kY_k$ with $\xi_k$ i.i.d. $N(0,\frac1{2n+1})$, as in NS. $d$ = spherical
@@ -260,14 +272,10 @@ is $\le k\log(M/m)/(\omega_0\log2)$. $\square$
 
 **Lemma 7 (local Bezout bound) [proved — audit pending].** There are absolute $n_0,C_{10},C_{11}$ such that for $n\ge n_0$, $u\in\mathcal H_n\setminus E_{\rm sing}$,
 $z\in\mathbb S^2$ and $r\in[2/n,3/n]$ with $m_r:=\max_{\partial D(z,r)}|u|>0$:
-$$K_0(u;z)\le C_{10}+C_{11}\log\Big(\sup_{D(z,36/n)}|u|\,\big/\,m_r\Big).$$
-In particular, choosing $r$ with $m_r=s_A(u;z)$: $K_0(u;z)\le C_{10}+C_{11}\log(\sup_{D(z,36/n)}|u|/s_A(u;z))$.
+$$K_0(u;z)\le C_{10}+C_{11}\log\Big(\sup_{\bar D(z,36/n)}|u|\,\big/\,m_r\Big).$$
+In particular, choosing $r$ with $m_r=s_A(u;z)$: $K_0(u;z)\le C_{10}+C_{11}\log(\sup_{\bar D(z,36/n)}|u|/s_A(u;z))$.
 
-*Proof.* (i) *Components inside the disk.* If a component $\Gamma$ lies in $D(z,r)$, the component of $\mathbb S^2\setminus\Gamma$ not containing the connected set
-$\mathbb S^2\setminus D(z,r)$ ("inner side") lies in $D(z,r)$ and contains a nodal domain $\Omega_\Gamma$ adjacent to $\Gamma$. The map $\Gamma\mapsto\Omega_\Gamma$ is
-injective: if $\Omega_\Gamma=\Omega_{\Gamma'}=\Omega$ with $\Gamma\neq\Gamma'$, then $\Gamma'\subset\bar\Omega$ lies in the inner side of $\Gamma$, so the inner side of $\Gamma'$
-is contained in that of $\Gamma$ and misses $\Gamma$; as $\Omega$ is connected, disjoint from $\Gamma'$, and adjacent to $\Gamma'$ from inside, $\Omega$ lies in the inner
-side of $\Gamma'$, whose closure misses $\Gamma$, contradicting $\Gamma\subset\partial\Omega$. By (FK) and (2.1) there are at most $\frac94c_{FK}^{-1}$ such $\Gamma$.
+*Proof.* (i) *Components inside the disk.* By Lemma 3(i) and (2.1), at most $\sigma(D(z,r))n^2/c_{FK}\le\frac94c_{FK}^{-1}$ components lie in $D(z,r)$.
 (ii) *Components crossing the circle.* Every other component meeting $D(z,2/n)\subset D(z,r)$ is connected and not contained in $D(z,r)$, so it
 meets $\partial D(z,r)$; distinct components are disjoint, so their number is at most $Z_r:=\#(Z(u)\cap\partial D(z,r))$.
 (iii) *Analytic continuation along the circle.* Let $P$ be the homogeneous harmonic polynomial of degree $n$ on $\mathbb R^3$ with $P|_{\mathbb S^2}=u$. With an
@@ -278,8 +286,8 @@ $|y|=\sin r\,|\sinh\varphi_2|<0.061/n$ and $|x-\gamma(\varphi_1)|=\sin r(\cosh\v
 in $\mathbb R^3$ [Evans, *PDE*, §2.2, Thm 7] give $|\partial_e^kP(x)|\le(48k/\rho)^k\sup_{B(x,\rho)}|P|$ for unit $e$ and $k\ge1$. By the exact Taylor expansion
 $P(x+iy)=\sum_{k\le n}\frac{i^k}{k!}\partial_y^kP(x)$ and $k^k/k!\le e^k$, $|P(x+iy)|\le\sum_k(48e|y|/\rho)^k\sup_{B(x,\rho)}|P|\le2\sup_{B(x,\rho)}|P|$ for
 $\rho=16/n$ (as $48e\cdot0.061<8$). A point of $B(x,16/n)$ is $t\omega$ with $\omega\in\mathbb S^2$, $|t-1|\le17/n$, $d(\omega,\gamma(\varphi_1))\le33/n$
-($n\ge n_0$), so $|P(t\omega)|=t^n|u(\omega)|\le e^{17}|u(\omega)|$ and $d(\omega,z)\le36/n$. Thus $\sup_{\mathcal A}|G|\le2e^{17}\sup_{D(z,36/n)}|u|$, and Lemma J
-gives $Z_r\le C_J\log(2e^{17}\sup_{D(z,36/n)}|u|/m_r)$. Adding (i) and (ii): $C_{10}=\frac94c_{FK}^{-1}+C_J(17+\log2)$, $C_{11}=C_J$. $\square$
+($n\ge n_0$), so $|P(t\omega)|=t^n|u(\omega)|\le e^{17}|u(\omega)|$ and $d(\omega,z)\le36/n$. Thus $\sup_{\mathcal A}|G|\le2e^{17}\sup_{\bar D(z,36/n)}|u|$, and Lemma J
+gives $Z_r\le C_J\log(2e^{17}\sup_{\bar D(z,36/n)}|u|/m_r)$. Adding (i) and (ii): $C_{10}=\frac94c_{FK}^{-1}+C_J(17+\log2)$, $C_{11}=C_J$. $\square$
 
 *Remark.* Deterministically $K_0$ can be $\simeq n$ (perturbed sectoral harmonics have $\simeq n$ nodal arcs through a disk of radius $2/n$); Lemma 7
 says this forces $|u|$ to be exponentially small on the annulus relative to $D(z,36/n)$, which is rare and robust (Lemmas 8–9).
@@ -306,7 +314,7 @@ $\sum_iH^{(4)}_h(z_i)^2\le M_4n^2\|h\|^2$; so $\#\{i:\max_{\bar D(z_i,3/n)}|h|\g
 $\ge\theta'n^2/2$ indices with $s_A(u;z_i)\le\eta$ we get $s_A(u+h;z_i)\le2\eta$. So $(E_{\rm small})_{+\tau}\subset U$, and (Lévy) applies. $\square$
 
 **Lemma 10 (few cells with a large local maximum) [proved — audit pending].** Let $R=38$, $\theta'\in(0,1]$, $K_3(\theta')=R(1+2\sqrt{\log(45/\theta')})$,
-$B_{\rm big}(u)=\{i:\sup_{D(z_i,36/n)}|u|\ge C_0K_3(\theta')\}$, $E_{\rm big}(\theta')=\{u:\#B_{\rm big}(u)\ge\theta'n^2\}$. Then
+$B_{\rm big}(u)=\{i:\sup_{\bar D(z_i,36/n)}|u|\ge C_0K_3(\theta')\}$, $E_{\rm big}(\theta')=\{u:\#B_{\rm big}(u)\ge\theta'n^2\}$. Then
 $\mathbb P(E_{\rm big}(\theta'))\le e^{-\theta'n/(100\pi^2)}$.
 
 *Proof* (as Step 1 of Proposition 5). Write $K=K_3(\theta')$. By (2.2), $i\in B_{\rm big}$ implies $H^{(37)}_u(z_i)\ge K$, hence $H^{(R)}_u\ge K$ on $D(z_i,1/n)$.
@@ -317,9 +325,9 @@ $\mathbb E\Psi\le\frac R{\sqrt2}e^{-(K-R)^2/(4R^2)}\le\frac R{\sqrt2}\cdot\frac{
 $\mathbb P(E_{\rm big})\le\exp(-(2n+1)\theta'K^2/(200\pi^2R^2))\le e^{-\theta'n/(100\pi^2)}$. $\square$
 
 **Proposition 11 (multiplicity lemma ML with $\kappa=1$) [proved — audit pending].** Let $m\ge1$, $n\ge\max(n_0,n_m)$, $\theta\in(0,\frac12]$, and
-$E_{\rm ML}(\theta)=E_{\rm small}(\theta^3)\cup E_{\rm big}(\theta^3)\cup E_{\rm sing}$. Then $\mathbb P(E_{\rm ML}(\theta))\le3\exp(-c_m\theta^{3+6/m}n)$, and for every
+$E_{\rm ML}(\theta)=E_{\rm small}(\theta^3)\cup E_{\rm big}(\theta^3)\cup E_{\rm sing}$. Then $\mathbb P(E_{\rm ML}(\theta))\le3\exp(-c^{\rm ML}_m\theta^{3+6/m}n)$, and for every
 $u\notin E_{\rm ML}(\theta)$ and every $S\subset I$ with $|S|\le\theta n^2$,
-$$\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z_i)<2/n\text{ for some }i\in S\}\le C_m'\,\theta\log(e/\theta)\,n^2 .$$
+$$\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z_i)<2/n\text{ for some }i\in S\}\le C^{\rm ML}_m\,\theta\log(e/\theta)\,n^2 .$$
 
 *Proof.* Let $\theta'=\theta^3$ and $\mathrm{Bad}=\{i:s_A(u;z_i)\le\eta\}\cup B_{\rm big}(u)$, so $|\mathrm{Bad}|<2\theta^3n^2$. For $i\in S\setminus\mathrm{Bad}$, Lemma 7 gives
 $K_0(u;z_i)\le C_{10}+C_{11}\log(C_0K_3(\theta^3)/\eta)=:k_0$, and $k_0\le C''_m\log(e/\theta)$ since $\eta=\frac12(\theta^3/(16\pi^2C_m))^{1/m}$ and
@@ -331,15 +339,15 @@ $\tau^2=\theta^3\eta^2/(2M_4C_0^2)=c'_m\theta^{3+6/m}$, and Lemma 10. $\square$
 $$\mathbb P\Big\{\Big|\frac{N(f)}{n^2}-a_n\Big|>\varepsilon\Big\}\le C'_m\exp\Big(-c_m\frac{\varepsilon^{3+6/m}}{\log^5(e/\varepsilon)}\,n\Big).$$
 Consequently, for every $\gamma>0$, NS Theorem 1.1 holds with $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$.
 
-*Proof.* Take $\theta=\varepsilon/(A\log(e/\varepsilon))$ with $A=A(m)\ge2$ so large that $C'_m\theta\log(e/\theta)\le\varepsilon$ (possible since
+*Proof.* Take $\theta=\varepsilon/(A\log(e/\varepsilon))$ with $A=A(m)\ge2$ so large that $C^{\rm ML}_m\theta\log(e/\theta)\le\varepsilon$ (possible since
 $\log(e/\theta)\le(2+\log A)\log(e/\varepsilon)$). Put $\delta=\theta/2$, $\alpha=\alpha_\ast(\delta)$, $\rho=\alpha(\theta/(2M_0C_0^2))^{1/2}$,
 $E=E_{\rm nd}(\alpha,\delta)\cup E_{\rm ML}(\theta)$.
 *Stability:* if $f\notin E$ and $\|g\|\le\rho$ then $N(f+g)\ge N(f)-\varepsilon n^2$. Indeed, as in Lemma 6, $|B|<\theta n^2$, every component at distance
 $\ge2/n$ from $\{z_i\}_{i\in B}$ yields a distinct component of $Z(f+g)$ (Lemma 2), and by Proposition 11 (with $S=B$) at most
-$C'_m\theta\log(e/\theta)n^2\le\varepsilon n^2$ components are within $2/n$ of $\{z_i\}_{i\in B}$.
+$C^{\rm ML}_m\theta\log(e/\theta)n^2\le\varepsilon n^2$ components are within $2/n$ of $\{z_i\}_{i\in B}$.
 *Concentration:* exactly as in the proof of Theorem A, $\mathbb P\{|N/n^2-a_n|>\varepsilon\}\le4e^{-c_L\rho^2n/4}+4\mathbb P(E)$. Here
 $\rho^2\ge c\theta^3/\log^2(e/\theta)\ge c_m\varepsilon^3/\log^5(e/\varepsilon)$; $\mathbb P(E_{\rm nd})\le3\exp(-c\delta^3n/\log^2(e/\delta))$ (Proposition 5); and
-$\mathbb P(E_{\rm ML})\le3\exp(-c_m\theta^{3+6/m}n)$ with $\theta^{3+6/m}\ge c_m\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$ for $m\ge3$. This gives the bound for
+$\mathbb P(E_{\rm ML})\le3\exp(-c^{\rm ML}_m\theta^{3+6/m}n)$ with $\theta^{3+6/m}\ge A^{-5}\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$ for $m\ge3$. This gives the bound for
 $n\ge\max(n_0,n_m)$; for smaller $n$ take $C'_m\ge e^{c_m\max(n_0,n_m)}$. Given $\gamma>0$ choose $m>6/\gamma$; pass from $a_n$ to $a$ as in Theorem A. $\square$
 
 **Corollary 13 (variance) [proved — audit pending, given Theorem C].** For every $\gamma>0$, $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$.
@@ -350,4 +358,36 @@ $\varepsilon_0=(5\log n/(cn))^{1/p}$: $\operatorname{Var}N\lesssim n^{4-2/p}(\lo
 
 This improves the project's $n^{7/2}$ (`paper/nodal-variance/`) to $n^{10/3+\gamma}$, which is still far from the conjectured $\asymp n^2$.
 
-<!-- CONTINUE -->
+*Remarks.* (1) Letting $m=m(\varepsilon)$ grow in Theorem C would need explicit control of $C_m$ and $n_m$ in Lemma 8 (Gram determinants of $J_0$ at
+$m$ points of a circle). This is not pursued; plausibly it gives $c(\varepsilon)=\varepsilon^{3+o(1)}$.
+(2) Lemma 7 is where analyticity enters. It is a quantitative "local Bezout" bound: nodal multiplicity near $z$ is controlled by a doubling-type
+ratio, so the only obstruction to $O(\log)$ multiplicity is $|f|$ being anomalously small on an annulus, which is a perturbation-robust,
+small-ball event and can therefore be fed to Lévy's inequality.
+
+## 8. Limits of the method [heuristic unless tagged]
+(a) *Exponent 3 is the limit of the one-sided route.* With $\theta n^2$ bad cells allowed and $\ge$ one component per near-critical cell, one
+needs $\theta\lesssim\varepsilon$. The exceptional event "$\ge\theta n^2$ cells contain an α-critical point" with $\alpha\simeq\theta$ is a Lévy-type event whose
+natural exponent is $\tau^2\simeq\theta\cdot\alpha^2\simeq\varepsilon^3$ (count $\times$ squared level). The perturbation radius is $\rho^2\simeq\theta\alpha^2\simeq\varepsilon^3$ for the same
+reason ($g$ must stay below α on all but $\theta n^2$ cells). So both terms are $\simeq\varepsilon^3$; Theorem C is optimal for this architecture up to $\varepsilon^{o(1)}$.
+(b) *Why α cannot exceed θ.* Under the Gaussian measure the density of α-critical cells is $\simeq\alpha$ (one constraint on $|f|$ times a 2D
+constraint on $\nabla f$, scaled with the Hessian bound $K$: the measure of $\{|f|\le A,|\nabla f|\le Bn\}$ is $\simeq AB^2$, and Step 5 of
+Proposition 5 needs $AB^2\lesssim\delta\gamma^2$). Beating 3 needs a *two-sided* argument, e.g. a martingale/Efron–Stein-type decomposition, or
+an analysis of the components that the perturbation actually *creates*, not only those it may destroy.
+(c) *True order.* The zonal-cap construction (NOTE §5) suggests $c(\varepsilon)\lesssim\varepsilon^{1/2}$; nothing here addresses that gap.
+
+## 9. Numerical evidence [numerical]
+Script `code_A/multiplicity.py` (grid $12n\times24n$, 8/4-connectivity for $\{f>0\}/\{f<0\}$, seam and pole identifications; components =
+adjacent positive/negative domain pairs; net = $\lfloor4\pi n^2\rceil$ Fibonacci points; $K_0$ with the geodesic radius $2/n$). Outputs
+`code_A/ml_n*_s*_seed*.json` (each < 2 kB). The tree identity "#domains − 1 = #components" held exactly in all 33 samples.
+
+| $n$ | samples | $N/n^2$ (mean) | $\mathbb P(K_0\ge2)$ | $\mathbb P(K_0\ge3)$ | $\max K_0$ | $T(10^{-2})/n^2$ greedy / top-$k$ |
+|---|---|---|---|---|---|---|
+| 40 | 20 | 0.0647 | 0.241 | 0.0040 | 3 | 0.0263 / 0.0300 |
+| 80 | 8 | 0.0591 | 0.225 | 0.0034 | 3 | 0.0245 / 0.0300 |
+| 120 | 3 | 0.0625 | 0.230 | 0.0037 | 3 | 0.0250 / 0.0300 |
+
+Here $T(\theta)=\max_{|S|=\lceil\theta n^2\rceil}\#\{\Gamma:d(\Gamma,\{z_i\}_{i\in S})<2/n\}$, bracketed by greedy max-coverage (lower) and the sum of the
+$\lceil\theta n^2\rceil$ largest $K_0$ (upper). For $\theta\in[10^{-3},10^{-2}]$: $T(\theta)\approx2.5$–$3\,\theta n^2$, versus Lemma 3's worst case $C_7\theta^{1/3}n^2$
+($\approx0.22\,C_7n^2$ at $\theta=10^{-2}$). Not one of the $1.6\cdot10^6$ disks $D(z,2/n)$ sampled ($n=20,40,80,120$) met 4 or more components. This is consistent with
+Proposition 11 (typical multiplicity $O(1)$, worst-case $O(\log)$ only on exponentially rare events). Grid artefacts can only occur at nearly
+degenerate saddles; they did not affect the tree identity.

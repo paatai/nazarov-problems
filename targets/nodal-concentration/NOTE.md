@@ -74,10 +74,15 @@ We attack:
   $\delta$ costs $\approx e^{-C\delta n}$ and lowers $N/n^2$ by $\asymp\delta^2$, suggesting $c(\varepsilon)\lesssim\sqrt\varepsilon$ for the lower tail.
 
 ## 6. Claims ledger (first pass; details and proofs in `constructor_A.md`)
-- C1 [to prove] Local stability lemma: components of $Z(f)$ whose $\mu/\nu$-neighbourhood contains no point with $|f|\le\mu,|\nabla f|\le\nu$
-  and on which $|g|<\mu$ generate distinct components of $Z(f+g)$.
-- C2 [to prove] Counting lemma: components meeting the $2/n$-neighbourhood of $m=\theta n^2$ points number $\le C\theta^{1/3}n^2$.
-- C3 [to prove] Exceptional set: $\mathbb P\{\#\text{(α,α)-near-degenerate }1/n\text{-disks}\ge\delta n^2\}\le 3\exp(-c\delta^3n/\log^2(e/\delta))$ for $\alpha=c\delta/\log(e/\delta)$.
-- C4 [to prove] **Theorem A:** Theorem 1.1 holds with $c(\varepsilon)\ge c_0\varepsilon^{9}/\log^{2}(e/\varepsilon)$ (power $15\to9+o(1)$).
-- C5 [to prove] Theorem B (conditional on a multiplicity lemma ML): $c(\varepsilon)\ge c_0\varepsilon^{3}/\log^{k}(e/\varepsilon)$.
-- C6 [open] ML itself (the smallest missing lemma); [numerical] evidence planned.
+Status after constructor A, pass 1: full proofs written for C1–C7, **not yet audited** ("claimed" below; not [proved] until audit).
+- C1 [claimed, audit pending — A §3, Lemma 2] Local stability lemma: components of $Z(f)$ whose $\mu/\nu$-neighbourhood contains no point
+  with $|f|\le\mu,|\nabla f|\le\nu$ and on which $|g|<\mu$ generate distinct components of $Z(f+g)$.
+- C2 [claimed, audit pending — A §4, Lemma 3] Counting lemma: components meeting the $2/n$-neighbourhood of $m=\theta n^2$ points number $\le C\theta^{1/3}n^2$.
+- C3 [claimed, audit pending — A §5, Prop. 5] Exceptional set: $\mathbb P\{\#\text{(α,α)-near-degenerate }1/n\text{-disks}\ge\delta n^2\}\le 3\exp(-c\delta^3n/\log^2(e/\delta))$ for $\alpha=c\delta/\log(e/\delta)$.
+- C4 [claimed, audit pending — A §6] **Theorem A:** Theorem 1.1 holds with $c(\varepsilon)\ge c_0\varepsilon^{9}/\log^{2}(e/\varepsilon)$ (power $15\to9+o(1)$).
+- C5 [claimed, audit pending — A §7, Lemma 7, Lemma J, Lemmas 8–10, Prop. 11] Multiplicity lemma: outside probability $3e^{-c_m\theta^{3+6/m}n}$, every set of
+  $\theta n^2$ net cells meets $\le C_m\theta\log(e/\theta)n^2$ nodal components (local Bezout bound via Jensen + small-ball estimate + Lévy).
+- C6 [claimed, audit pending — A §7, Theorem C] **Theorem C:** for every $\gamma>0$, Theorem 1.1 holds with $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$ (power $15\to3+\gamma$).
+- C7 [claimed, audit pending, given C6 — A §7, Cor. 13] $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ (improves the project's $n^{7/2}$).
+- C8 [heuristic — A §8] Power 3 is the limit of the one-sided (NS-type) route; going below needs a two-sided argument.
+- C9 [numerical — A §9] Typical local multiplicity: no disk $D(z,2/n)$ met $\ge4$ components in $1.6\cdot10^6$ samples ($n\le120$).

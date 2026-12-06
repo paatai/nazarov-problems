@@ -274,3 +274,76 @@ The zeta1.5 row ($I=\infty$) shows a competitor $A_n$ that grows faster than lin
 - **Corollary 1.1 (104–106):** add "Proof: combine Theorem A and Proposition B."
 - **Line 656:** "For every law ... This is consistent with Theorem A" includes sqrtexp and poly3, which are outside Theorem A. The next sentence makes this clear, but "for every law of Theorem A" would be more precise.
 - **Line 102:** the example law $\Prob(\omega_0\ge k)=e^{-\sqrt k}$ has $I<\infty$. Pointing this out would make the "order $n$" heuristic correct as it stands for that example (see required revision 1).
+
+---
+
+## Re-review of the revision
+
+Revised `main.tex`: md5 `c480fb802a4800d0100c69cc351f6b09`, 791 lines. Shipped `main.pdf`: md5 `5e9dd9872235a6c22e9b7775f91e1f6d`, 21 pp. Line numbers in this section refer to the revised `main.tex`. I compared it with the audited version (md5 `8e9b6cd179862f61f95ba8fb16872d4b`) using `diff`. There are exactly ten changed passages: lines 53, 67, 102, 108–112, 121, 130, 507, 660, 710 and 783–787. All of them are listed in `REVISIONS.md`, and I read each in full. Nothing else in `main.tex` changed. The only new file is `code/RUNS.txt`; the scripts and outputs are unchanged. I did not read the first audit and know its requests only from `REVISIONS.md`.
+
+### Final verdict: PASS
+
+All three required revisions are made correctly. The other changes are accurate, and none introduces an error. They are the restriction of "(M) implies (T2)", the corrected account of how Lemma 6.2 replaces the gap, and the optional fixes. The revised paper compiles cleanly. Nothing further is required.
+
+### My three required revisions
+
+1. **Order of the large weights (line 102).** The paragraph now says that the total weight of the competing paths "is of order $n$ when $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$, and its mean is at most of order $n^d$ in general; in each case, without an exponential upper moment, such weights are not exponentially unlikely along a sequence of scales". This matches the proof of Proposition B, where $c_k\to0$ in both cases:
+   - When $I<\infty$, $\E A\le C_1(n+1)$ (line 587), and the proof uses $\Prob(\omega_0>s_k)\ge e^{-c_ks_k}$.
+   - When $I=\infty$, $\E A\le C_2(n+1)^d$ (line 592), and the proof uses $\Prob(\omega_0>s_k)\ge e^{-c_ks_k^{1/d}}$.
+
+   "At most of order $n^d$" is the right formulation; "of order $n^d$" would overstate. For $\Prob(\omega_0\ge k)=(k+1)^{-3/2}$ in $d=2$, the median of $A_n/n$ in my simulation (Section 6.3) grows only from 5.65 to 16.6 between $n=50$ and $n=800$. The example $\Prob(\omega_0\ge k)=e^{-\sqrt k}$ now notes that the integral is finite ($\sum_k e^{-\sqrt k/d}<\infty$), so "weights of order $n$ suffice" is correct for it. The abstract (line 53) never gave an order for the weights, so it needs no change on this point. **Resolved.**
+2. **The $d-1$ staircase corners (lines 53 and 102).** The abstract now says "a few large weights (one for paths of length $n$, and $d-1$ for paths from the origin to a point) force a unique maximal path". Line 102 begins "The mechanism is a bounded number of large weights: one at the end of a straight path for (i), and one at each of the $d-1$ corners of a staircase path for (ii)". Both match the proof, which pins the $d-1$ corners of a staircase for (ii) (lines 573–583; the factor $\Prob(\omega_0>a)^{d-1}$ is at line 583). The phrase "a single large weight" no longer occurs. **Resolved.**
+3. **Where the lower exponential moment enters (line 112).** The sentence now reads "used in our proof only through Proposition 3.1, that is, in Corollary 3.3 (every maximal path has a positive density of turns) and, for (T1), in Section 7". This agrees with Remark 3.4. It also agrees with the proof of Proposition 7.1, where Proposition 3.1 supplies $\mu$ (line 555) and so controls event (a), $W^{(n)}_{\max}<\mu(n-1)$ (line 557). **Resolved.**
+
+### Other changed passages
+
+- **"(M) implies (T2)", now restricted (line 710, Remark 10.2; line 112).** The claim is now made only for purely atomic, non-degenerate laws with $\E e^{t_0\omega_0^+}<\infty$. I found the unrestricted statement correct in the first round (Section 4). The restricted one is weaker, so it remains correct, and the unchanged "Indeed, …" justification still covers it. It is consistent with Question 10.1 and with the end of the remark (line 716: "(M) under $\E e^{t_0\omega_0^+}<\infty$ and $\E\omega_0^-<\infty$"). Line 112 states the same restricted version.
+- **The gap of DKNPS (line 121, item (U4); line 507, after Lemma 6.2).** Both passages now say that the gap $c$ is used in both parts of the proof of DKNPS Lemma 10, which is correct. In the source (`data/src/P121/exponentially-many-paths-finite5.tex`), the bound of at most $\delta n/c+1$ sites with weight below 1 (line 576) is used twice:
+  - For $x\notin C_\beta$, it bounds the probability of a near-maximal path (equation (lj), line 579).
+  - For $x\in C_\beta$, it bounds the number of modified sites ($\varepsilon=p^{\delta n/c+1}$ and the bound on $|\mathcal T(\omega')|$, lines 591–601).
+
+  The replacements described also match the proof of Lemma 6.2. Part (i) uses $\eta_0$ and $\rho_0=\Prob(\omega_0>1-\eta_0)<1$ (lines 483 and 485). Part (ii) uses the event $H_\eta$, with $\Prob(H_\eta^c)\le e^{-s_1n}$ by Lemma 2.1(a) (lines 487, 494 and 502).
+- **Proof of Corollary 1.1 (lines 108–110).** Correct. Since one of $\omega_0^\pm$ vanishes, $e^{s|\omega_0|}\le e^{s\omega_0^+}+e^{s\omega_0^-}$. With $s$ the smaller of the two exponents, $\E e^{s|\omega_0|}<\infty$, so Theorem A applies. The corollary's hypothesis $\E|\omega_0|<\infty$ is exactly what Proposition B needs for the "only if" part.
+- **Related work (lines 67 and 130).**
+  - [CPV] (arXiv:0707.0818) counts "$\rho$-open" paths, meaning that "the proportion of 1s in it is at least $\rho$" (p. 2 of the preprint).
+  - [KS] (arXiv:0706.3626) counts directed paths with at least $\alpha n$ special sites in a Bernoulli environment.
+  - So "paths with a prescribed density of open sites" fits both, and "open paths" is now attributed only to [GGM] and [Lac].
+  - The new description of [Lac] matches its abstract: for $d\ge5$ and spread-out models, $Z_N/p^N=Z_N/\E Z_N$ decays exponentially for $p\in(p_c,p_c^{(2)})$, which is an intermediate phase.
+- **[Zha] (line 130; bibliography, lines 784–787).** The arXiv record for arXiv:1905.12819 shows a single version (v1, 30 May 2019), a sole author (Yu Zhang), the cited title, and no journal reference. Its theorem concerns first-passage percolation on $\Z^2$ with $F(0)=p_c=\frac12$: with high probability the number of optimal paths lies between $\exp(n^{c_1})$ and $\exp(n^{c_2})$, where $1<c_1\le c_2<2$. So "studied the number of optimal paths on $\Z^2$ in the critical case, where a passage time vanishes with probability $p_c=\frac12$" is accurate. The entry is correct and in alphabetical order, and it does not affect the novelty statement.
+- **Numerics (line 660).** The "six laws covered by Theorem A" are bern, geom, twosided, nonatomsup, acc0.2 and acc0.5. sqrtexp and poly3 are correctly described as not covered. This settles my optional suggestion.
+- **`code/RUNS.txt` (new).** It agrees with the scripts' argument parsing and with the stored outputs:
+  - 7 laws × 300 = 2100 validation boxes, with seed 7;
+  - per-job seeding in `count_paths.py` and `surgery_check.py`;
+  - seed 20261206 in `propB_mechanism.py`;
+  - 6 laws × 5000 or 2000 instances in `surgery_output.txt`.
+
+  I reran two commands on one core in `/tmp/audit2/rerun`. `python3 count_paths.py validate` reproduces `validate_output.txt` byte for byte, and `python3 count_paths.py bern,poly3 50 4000 2026` reproduces the two corresponding lines of `counts_output.txt`. I did not rerun the surgery checks, which use a 6-process pool.
+- **Not applied: the footnote at line 71.** Leaving it unchanged is fine. It attributes the quotation and the numbering to arXiv:1801.05777v1, which I confirmed in the first round (Section 5).
+
+### Compilation and writing rules
+
+- I compiled a copy in `/tmp/audit2/compile_rev` with three `pdflatex` passes. It gives 21 pages, with no LaTeX warnings and no undefined references or citations. Its `pdftotext` output is identical to that of the shipped `main.pdf`.
+- The sole author is still Paata Ivanisvili, in `\author` (line 46) and in the PDF metadata (line 8), and `pdfinfo` agrees.
+- The disclosure line permitted by `BRIEF.md` (line 26) is unchanged. It is now at line 729 and is still the last line of text before the references.
+- A case-insensitive search of `main.tex` and `code/` (including `RUNS.txt`) for company or product names and e-mail domains finds nothing else.
+
+### Optional (no action needed)
+
+- Line 67: "studied in [GGM, Lac] and [CPV, KS]" would read more clearly with "respectively".
+
+---
+
+## Re-review, round 2
+
+Current `main.tex`: md5 `d9144b76b47a3dd3c80de217464749e8`, 791 lines. Shipped `main.pdf`: md5 `bcaba6123c1bbc08719dabbcc2c886e8`, 21 pp. Line numbers refer to this version.
+
+### Final verdict: PASS
+
+- **Only one sentence changed.** I compared this version with the one passed in the previous section (md5 `c480fb802a4800d0100c69cc351f6b09`). `diff` finds one changed line, 102, and within it only the third sentence. The rest of the paragraph, including the example $\Prob(\omega_0\ge k)=e^{-\sqrt k}$, is unchanged. The commit that made the change touched no file in `code/`, and `RUNS.txt` still has md5 `4441ece00cbb182eca83efa13d98b482`.
+- **The new sentence is correct.** It reads: "That total weight is of order $n$ when $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$, and otherwise its mean is at most of order $n^d$; such weights are not exponentially unlikely along a sequence of scales, in the first case because there is no exponential upper moment, and in the second because the integral is infinite."
+  - Both orders match the proof of Proposition B: $\E A\le C_1(n+1)$ when $I<\infty$ (line 587), and $\E A\le C_2(n+1)^d$ when $I=\infty$ (line 592).
+  - The two reasons are exactly the two consequences stated at line 570. Without an exponential upper moment, the bound $\Prob(\omega_0>s)\le e^{-cs}$ fails for arbitrarily large $s$, for every $c>0$. If $I=\infty$, the bound $\Prob(\omega_0>s)\le e^{-cs^{1/d}}$ fails for arbitrarily large $s$, for every $c>0$.
+  - The proof uses the first consequence for $I<\infty$, with weights above $2C_1(n+1)$ (line 587). It uses the second for $I=\infty$, with weights above $2C_2(n+1)^d$ (line 592).
+  - The previous wording cited only the missing exponential moment, which by itself gives only the first case. The new wording names the reason for each case, so it is more precise. My item 1 remains resolved.
+- **Compilation.** I compiled a copy in `/tmp/audit2/compile_r2` with three `pdflatex` passes. It gives 21 pages, with no LaTeX warnings and no undefined references or citations. Its `pdftotext` output is identical to that of the shipped `main.pdf`. Compared word by word with the PDF I passed, the only differences are the words of the changed sentence; everything else is reflow.
+- **Writing rules.** The author is unchanged. A search of `main.tex` for company or product names finds only the permitted disclosure line (line 729).
