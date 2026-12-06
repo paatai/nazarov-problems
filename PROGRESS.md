@@ -230,3 +230,4 @@
 - 2026-12-06 14:56 PT — TWENTY-SIXTH FINAL PAPER: paper/gradient-curve-tail (13 pp., 'Tails of the length of the gradient curve to the sink for the Gaussian entire function potential'; now with the matching depth-tail lower bound, Lemma 4.7, verified) passed two independent paper audits.
 - 2026-12-06 14:58 PT — TWENTY-SEVENTH FINAL PAPER: paper/small-order-argument (13 pp., 'On the coarse equidistribution of the argument of entire functions of small order'; Nazarov–Sodin's conjecture κ(ρ) → 1 with κ*(ρ) ≥ 1 − 86ρ) passed two independent paper audits.
 - 2026-12-06 15:31 PT — TWENTY-EIGHTH FINAL PAPER: paper/nodal-concentration (19 pp., 'Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^{3+γ}') passed two independent paper audits.
+- 2026-12-06 15:44 PT — TWENTY-NINTH FINAL PAPER: paper/turan-constant (16 pp., 'On the sharp constant in Turán's lemma for exponential sums') passed two independent paper audits.

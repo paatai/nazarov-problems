@@ -119,3 +119,5 @@ reproduce their stored outputs byte for byte.
   r ≤ 2 proved in the paper; Theorem A new only for r > 2, Theorem A′ new for every r; n = 2 does not follow from the classical results (they give
   M_2(r) = 2r − 1 only at integer r). Confirmations requested from audit 1 (bc-5896408b…) and audit 2 (bc-151ea5d2…).
 - 2026-12-06 15:37 PT: audit 1 re-review: **PASS** (new e(4r)^{n−1} proof checked; A_3 = 2√2 holds; novelty claims accurate incl. n = 2). Awaiting audit 2.
+- 2026-12-06 15:44 PT: audit 2 re-review: **PASS** (the r ≤ 2 bound checked exactly to n = 400; n = 2 claim holds; new examples certify independently).
+  **FINAL**: both paper audits PASS on the current version (16 pp.).

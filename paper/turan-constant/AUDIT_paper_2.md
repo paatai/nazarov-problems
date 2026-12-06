@@ -432,3 +432,181 @@ All scratch files are in `/tmp/aud2` and are not committed:
 - `build/`: rebuild of the committed paper;
 - `patch/`: the test build with the proposed edits;
 - `*.txt`: all outputs.
+
+## Re-review
+
+**Version reviewed.** `main.tex` (726 lines) and `main.pdf` (16 pages) as committed in `0b097f2`. I compared them line by line with the version I audited (`864bbac`, 662 lines). I read `REVISIONS.md`; I did not read the other audit. Scratch work for the re-review is in `/tmp/aud2/rev`, `/tmp/aud2/rle2` and `/tmp/aud2/rebuild2`.
+
+### Summary
+
+Both of my required changes are applied correctly. The new material survives independent checking, and I found no mathematical error in any changed passage. The new material is:
+
+- the Makai–de Bruijn range (1.4) and A_3 = 2√2;
+- the new bound (1.5) for |I| ≤ 2|J|;
+- the fixed-ratio bound (A.4);
+- the n = 2 discussion;
+- the Zhang and Tikhonov–Yuditskii citations;
+- the two new certified examples.
+
+The paper builds cleanly in two passes, and all five scripts reproduce their committed outputs byte for byte. One sentence in §1.2 is imprecise; I list it as an optional suggestion (O-R1).
+
+**FINAL VERDICT (re-review): PASS.**
+
+### R.1 My required changes
+
+- **R1(a).** Done. The misattributed lead-in "So the classical statements give" is gone. (1.4) is now introduced by "Applied to the values of p at equally spaced points, the sharp factor gives (Appendix A)" (l. 103).
+- **R1(b)** (§1.2, l. 99–111). Done, in expanded form, and correct:
+  - Dancs, Makai and de Bruijn are credited; the word "independently" matches [Ge, p. 1].
+  - (1.4) reads 4·2^{−1/(n−1)} ≤ A_n ≤ c_n < 2e and 4 ≤ A_∞ ≤ 2e.
+  - M_3(1 + k/2) = T_2(k + 1) and A_3 = 2√2 are stated.
+  - The paragraph ends "We are not aware of any improvement of A_∞ ≤ 2e."
+- **R1(c)** (l. 141). Done, reworded: "for each fixed n ≤ 4307, however, the classical bound for A_n in (1.4) is itself below 5.431". This is correct, since c_4307 < 5.431 < c_4308. The added "smaller than 2e for κ ≤ 0.0303" is also correct: A(κ) = 2e at κ ≈ 0.030335.
+- **R1(d), R1(e)** (Remark 4.2, l. 335–339). Done, reworded. "A(0.105) < 4e and A(0.0303) < 2e" is correct. So is "for a fixed n Theorem A improves c_n only if c_n > 5.431, i.e. only for n ≥ 4308".
+- **R1(f)** (§8, l. 597). Done; the statement is now also restricted to r > 2.
+- **R1(g)** (Appendix A). Done, and split into subsections. I re-derived every step (see R.4).
+- **R1(h)** (bibliography). Done; [Da], [dB] and [Ma] now carry "no. 3–4". Volumes, issues, pages and years agree with the DOI metadata of 10.1007/BF02020259, 10.1007/BF02024505 and 10.1007/BF02020939.
+- **R2** (l. 636). Done: Satz VII is quoted with m ≥ −1, as in [Ge, p. 1].
+
+A text search finds no stale statement: no "4 ≤ A_∞ ≤ 4e", no "A_n ≤ 2e n^{1/(n−1)}" given as the best bound, and no "Turán's bounds" as the best known bounds.
+
+### R.2 The new bound (1.5): sup_I|p| ≤ e(4r)^{n−1} sup_J|p| for r ≤ 2
+
+**The proof** (Appendix A, "Ratios at most 2", l. 669–674) is correct. Write K = n − 1 and s = m + 1.
+
+- By (A.2), 1 ≤ s ≤ ⌈K(r − 1)⌉ ≤ K, using r ≤ 2, and s < K(r − 1) + 1.
+- The hockey-stick identity Σ_{j=0}^{K} C(m+j, j) = C(m+K+1, K) = C(K+s, K) is right, so P_{m,n} ≤ 2^K C(K+s, K).
+- C(K+s, K) ≤ (1 + s/K)^K (1 + K/s)^s is the standard entropy bound.
+- (1 + s/K)^K < (r + 1/K)^K = r^K (1 + 1/(rK))^K ≤ e^{1/r} r^K ≤ e r^K.
+- The map x ↦ (1 + K/x)^x is increasing, because its logarithmic derivative log(1 + K/x) − K/(x + K) is positive. Hence (1 + K/s)^s ≤ 2^K for s ≤ K.
+- So P_{m,n} ≤ e(4r)^K, and (A.3) gives (1.5).
+
+The consequence drawn from it is also right. By (1.5), sup_{r≤2} M_n(r)^{1/(n−1)}/r ≤ 4e^{1/(n−1)} → 4, so the question whether A_∞ = 4 concerns only r > 2.
+
+**Exact check** (`rle2/exact_rle2.py`). On the range 1 + m/K < r ≤ 1 + (m+1)/K the bound (A.3) is the constant P_{m,n}, so the worst r is r ↓ 1 + m/K.
+
+- In exact integer arithmetic, using e > 2.71828, P_{m,n} ≤ e(4(1 + m/K))^K holds for all 2 ≤ n ≤ 400 and 0 ≤ m ≤ K − 1.
+- Each link of the proof's chain also holds at these worst points for n ≤ 200.
+- The factor e is far from tight. The maximum of P_{m,n}/(4(1 + m/K))^K is 3/4, at n = 2, m = 0, and it decreases with n: 0.472 at n = 3, 0.209 at n = 10, 0.062 at n = 100 and 0.031 at n = 400.
+
+**Direct test on exponential sums** (`rle2/socp_rle2.py`). I tested n = 2, 3, 4, 5 and r ∈ {1.01, 1.1, 1.5, 1.75, 2}, with J = [−1, 1] and I = [−1, 2r − 1].
+
+- Each case uses 38 frequency sets: 28 random sets with spreads up to 80, 6 sets with a cluster and one far frequency, and 4 equally spaced sets. For each set I took three points x_0 ∈ I \ J.
+- For each set and point, a convex programme maximises |p(x_0)| subject to |p| ≤ 1 on a 1201-point grid of J, in an orthonormalized basis. sup_J|p| and sup_I|p| are then re-evaluated on fine grids.
+
+Results:
+
+- In every case the largest ratio sup_I|p|/sup_J|p| found is at most the sharp classical bound P_{m(r),n}, and far below e(4r)^{n−1}.
+- For n = 5, r = 2 the largest ratio is 571.7, against T_4(3) = 577, P_{3,5} = 769 and e·8^4 = 11134.
+- For n = 3, r = 1.5 it is 6.9993, against T_2(2) = P_{0,3} = 7, consistent with M_3(3/2) = 7.
+- Near r = 1 the polynomial value is exceeded, as Proposition H predicts, but the ratio stays far below the bound. For n = 3, r = 1.01 it is 1.1181, against T_2(1.02) = 1.0808 and P_{0,3} = 7.
+
+### R.3 The n = 2 claim: the classical results give M_2(r) = 2r − 1 only at integer r
+
+The claim is correct, and the paper states it carefully (§1.4, l. 185; Appendix A, l. 666–667).
+
+- P_{m,2} = 2m + 3 and m(r) = ⌈r⌉ − 2, so (A.3) gives M_2(r) ≤ 2⌈r⌉ − 1. This equals 2r − 1 exactly when r is an integer, and there, with Lemma 2.2, it gives M_2(r) = 2r − 1.
+- For non-integer r the bound is larger. Since sup_r (2⌈r⌉ − 1)/r = 3, approached as r ↓ 1, this route gives only A_2 ≤ 3.
+- **The limitation does not depend on the particular discretization** (`rle2/n2_classical.py`). I minimised the sharp factor over all admissible equally spaced discretizations: every x_0 − β ∈ (0, r − 1] and every m that admits a valid step δ. The best bound obtainable is still 2⌈r⌉ − 1. I checked this at r = 1.01, 1.5, 2, 2.01, 2.5, 3, 3.5, 4 and 4.3.
+- The paper calls Proposition 1.1 elementary and claims no novelty for it. Its statement is accurate in the intended sense: the identity for non-integer r, the value A_2 = 2 and the exact ratio for each frequency gap "do not follow from" the sharp factor.
+
+### R.4 Other changed passages
+
+I checked all of them and found no errors.
+
+**Abstract** (l. 52). The new sentences are accurate: a constant below 2e for every n; 2√2 for n = 3; the bound e(4|I|/|J|)^{n−1} for |I| ≤ 2|J|; and the open question now concerns ratios above 2.
+
+**§1.2** (l. 99–111). Accurate, including:
+
+- the factor of Satz VII, (2e(m+n)/n)^n, for |z_j| ≥ 1;
+- Dancs's factor, 2e(2e(m+n)/n)^{n−1};
+- the Makai–de Bruijn factor P_{m,n}.
+
+One sentence is imprecise (O-R1).
+
+**Appendix A**, subsection by subsection:
+
+- *Discretization.* Unchanged in substance; (A.2) is correct.
+- *The bounds 4e and 2e.* Correct. Satz VII gives (2er)^n because m + n < nr, and Dancs's form gives A_n ≤ (2e)^{n/(n−1)}.
+- *The sharp factor.* (A.3) holds because P_{m,n} increases with m. The bound M_n(r) < 2^n((n − 1)r)^{n−1}/(n − 1)! is correct, and so is c_n < 2e via Stirling's formula and 2π(n − 1) > 4. The values are right: c_2 = c_3 = 4 exactly, c_10 = 4.6878 and c_100 = 5.2997.
+- *Two and three terms.* Correct. On the range 1 + (k−1)/2 < r ≤ 1 + k/2 we have m(r) = k − 1, and T_2(k+1) < 2(k+1)^2 gives M_3(r)^{1/2}/r < 2√2.
+- *A fixed ratio.* (A.4), limsup M_n(r)^{1/(n−1)} ≤ 2r^r/(r−1)^{r−1}, follows from the same chain with s < s_* = K(r − 1) + 1.
+  - Writing a = r − 1, the chain ρ(r)/r ≤ 2(1+2a)/(1+a) < 2(1 + a log(1 + 1/a)) ≤ 2(1 + 1/a)^a is correct at each step. The three steps use (1 + √x)^2 ≤ 2(1 + x), log(1 + u) > u/(1 + u) and e^y ≥ 1 + y.
+  - Numerically (`rle2/fixedr.py`), the chain holds at 20 000 points r ∈ (1, 101]. On that grid the ratio (2r^r/(r−1)^{r−1})/ρ(r) is at least 1.359, and it tends to e/2.
+  - P_{m(r),n}^{1/(n−1)} increases to the stated limit. At n = 3000 it is 5.1883, 7.9867 and 13.4778 for r = 1.5, 2 and 3, against the limits 5.1962, 8 and 13.5.
+  - The claims "less than 4r for r < 2" and "less than 2er" are correct.
+
+**After Theorem A′ (l. 150), novelty paragraph (l. 185), and §8 (l. 597–599).**
+
+- The comparison with 2r^r/(r−1)^{r−1} is right: at r = 2 the values are 8 and 3 + 2√2.
+- "For large n, (1.5) is stronger than Theorem A and Corollary A1" is right, because their extra factor is exponential in n.
+- "Theorem A′ is new for every r > 1" is justified by (A.4) and the chain above.
+
+**[Zh].** arXiv:2607.10501 exists, by Ruizhe Zhang, with the cited title.
+
+- Its Theorem 1.1 gives |g(x)| ≲ k e^{4k arcosh x} ‖g‖_{L²[−1,1]} for x ≥ 1. Its Proposition 4.3 shows that the exponent is optimal up to a constant factor.
+- The paper's consequence M_n(r) ≤ C′n ρ(r)^{4n} is right, because e^{arcosh(2r−1)} = ρ(r) and ‖g‖_{L²[−1,1]} ≤ √2 sup_J|g|.
+- The rate ρ(r)^4 beats 2r^r/(r−1)^{r−1} exactly when r < 1.00865, so "for r very close to 1" is accurate. It does not improve A_∞ ≤ 2e.
+
+**[TY].** The abstract of arXiv:1809.09726 matches the paper's description: the sharp Remez inequality for algebraic polynomials bounded on a subset of the unit circle of given measure. The reference Constr. Approx. 52 (2020), no. 2, 233–246 agrees with the DOI metadata (printed 2020, online 2019).
+
+**[Ge] remark.** The title page of the report reads "J.M. Geysel", "Z.W. 1968-013", "July 1968", so the added remark about the spelling is accurate.
+
+**Proposition 6.1, Corollary 6.3 and Question 8.2.**
+
+- The cluster condition 2(n − 1)π + δ|J| (my O6) is used consistently: in the statement and proof, l. 180, l. 488, §8 and Question 8.2.
+- Corollary 6.3 inherits the assumption of Proposition 6.1.
+- The added "already for n = 3" (my O7) is correct, and Example 6.2 now uses τ.
+
+**Questions 8.1 and 8.2, and the note after Question 8.4.**
+
+- "By (1.5) … it suffices to consider r > 2" and "For r ≤ 2 the answer is positive by (1.5)" are correct, since e ≤ (1 + ε/4)^{n−1} for large n, uniformly in r ≤ 2.
+- The note that the identity holds for n = 3 at r ∈ {3/2, 2, 5/2, …} is correct.
+
+**§7.2 and Tables 1–2: the new rows at r = 1.025 for n = 3 and n = 4.** I certified both rows with my own interval code (`certify_rev.py`: mpmath interval arithmetic with a second-order covering), independently of the paper's script.
+
+| n | Λ | certified sup_J\|q\| ≤ | certified \|q(1.05)\| ≥ | certified ratio ≥ |
+|---|---|---|---|---|
+| 3 | 15.77 | 1.00000170 | 1.24845650 | 1.036062 |
+| 4 | 23.1 | 1.00000447 | 1.59929110 | 1.080232 |
+
+- These agree with the table entries (1.000100, 1.248456, 1.0359 and 1.000103, 1.599291, 1.0801); the paper's script uses a cushion of 10^{−4}, hence its slightly weaker bounds. They also agree with the text's "M_3(1.025) ≥ 1.0359 T_2(1.05)".
+- The writer's n = 3 optimum (Λ = 15.77, ratio 1.0361) is slightly better than the one I gave in O5.
+- The statement that the polynomial value is exceeded by less than 14% still holds.
+
+**Cosmetic changes** (l. 80, l. 318, l. 347, and the `bookmark` package). Fine.
+
+### R.5 Scripts
+
+All reruns are in `/tmp/aud2/rev/code`:
+
+- **`check_constants.py`** (0.2 s). Output byte-identical to the committed `.txt`. The new checks are rigorous: Arb balls at 128 bits, log Γ for c_n, and exact integers for P_{m,2} and P_{m,3}. Its check of P_{m,n} ≤ e(4(1 + m/K))^K for n ≤ 80 agrees with my check up to n = 400.
+- **`certify_counterexamples.py`** (7.4 s). Byte-identical; all 10 examples are certified.
+- **`find_examples.py`** (7 min 10 s on one core). Byte-identical. The seven old cases are unchanged, and the two new cases give the Table 2 coefficients.
+- **`check_prop_H.py` and `check_theorem_B.py`** (unchanged scripts). Byte-identical.
+
+### R.6 Build, metadata, writing rule
+
+- **Build.** A fresh build in an empty directory needs two pdflatex passes. After the second pass the log has no warnings or errors, no overfull or underfull boxes and no undefined references, and a third pass leaves the `.aux` file unchanged.
+- **Output.** 16 pages and 525 463 bytes, the same size as the committed `main.pdf`; its pdftotext output is identical to the committed PDF's.
+- **Metadata.** Title "On the sharp constant in Turán's lemma for exponential sums"; Author "Curated by Paata Ivanisvili"; Creator and Producer empty.
+- **Author line.** Unchanged and exact.
+- **Writing rule.** Company and product names appear only in the required acknowledgment line (l. 690). That line is unchanged and is still the last line before the bibliography. The changed scripts and `REVISIONS.md` contain no such names.
+
+### R.7 Optional suggestions (not required)
+
+- **O-R1** (§1.2, l. 99). The sentence "Turán's lemma is a consequence of his first main theorem on power sums [Satz VII]" is true for the exponent-n form of the lemma. In this paper, however, "Turán's lemma" means (1.1), with exponent n − 1. Appendix A (l. 653) says correctly that Satz VII as quoted gives only (2er)^n, which is not of the form (1.1), and it derives (1.1) from (A.1). For consistency the sentence could read:
+
+```
+Tur\'an's lemma is derived from power-sum inequalities of the type of his first main theorem \cite[Satz~VII]{Tu1} (Appendix~\ref{app:turan}).
+```
+
+- **O-R2** ((1.5)). The factor e is generous: the exact maximum of P_{m(r),n}/(4r)^{n−1} over 1 < r ≤ 2 is 3/4 for n ≤ 400. So (1.5) holds with the factor 1 at least for these n. No change is needed.
+- **O-R3** (n = 2, §1.4 and Appendix A). "do not follow from it" could read "are not obtained from it". That is what was verified: no equally spaced discretization gives better than 2⌈r⌉ − 1. The present wording is clear enough.
+
+### R.8 Final verdict
+
+**PASS.**
+
+- All of my required changes (R1(a)–(h) and R2) are made correctly.
+- The new material is correct, as checked analytically and numerically: the bound for |I| ≤ 2|J|, the fixed-ratio bound and its comparison with ρ(r), the n = 2 discussion, the new citations and the new certified examples.
+- The build, metadata, scripts and writing rule are in order.
