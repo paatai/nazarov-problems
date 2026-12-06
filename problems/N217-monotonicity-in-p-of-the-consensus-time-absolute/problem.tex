@@ -63,7 +63,21 @@ Gan also obtains graph-dependent estimates for boxes and trees. For conductance 
 \end{itemize}
 
 \section{Our progress}
-No progress yet. This problem is an active target of the collection (\texttt{targets/lp-consensus}); this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no.} (Theorem A) On the star $K_{1,n}$ with $f_0$ the indicator of one leaf, for $\epsilon=\tfrac14$ and $p_2=1+c\ln n$
+($c\ge1/\ln3$), or for $p_2=3$ and $\epsilon=1/(2\sqrt n)$, one has $\mathbb E\tau_2(\epsilon)\le1.0002\,N$ and $\mathbb E\tau_{p_2}(\epsilon)\ge0.1\,N\ln n$
+($N=n+1$, $n\ge1000$). (Theorem B) Even for the fixed triple $(p_1,p_2,\epsilon)=(2,3,\tfrac14)$ there is no constant: on brooms (a hub with
+$n$ leaves, a fixed fraction of them initially at $1$, plus a path of length $\lceil\sqrt n\rceil$) one has
+$\mathbb E\tau_2(\tfrac14)\le N(\ln n+3)$ and $\mathbb E\tau_3(\tfrac14)\ge0.0038\,N\sqrt n$ for $n\ge4\cdot10^{10}$.
+\end{quote}
+Mechanism: for $p=2$ the hub settles at the mean $\approx0.22<\frac14$, so consensus is fast; for $p=3$ the hub's $p$-mean is $\approx0.35$ while the far
+end of the path stays near $0$, and equilibration along the path is slow. Simulations (numerical evidence only) suggest the ratio grows like a
+power of $n$; the reverse comparison also fails numerically.
+
+Audit record: \texttt{targets/lp-consensus/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Consensus times of asynchronous $\ell^p$-energy
+minimization are not monotone in $p$} (\texttt{paper/lp-consensus/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{ANP} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025).
