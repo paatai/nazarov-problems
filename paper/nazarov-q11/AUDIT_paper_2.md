@@ -172,3 +172,41 @@ I found no source that gives an admissible weight for which {e_n} is not heredit
 - `pdftotext` output is identical to the shipped `main.pdf`.
 - Metadata: Author "Paata Ivanisvili", Creator and Producer empty.
 - Company names appear only in the final acknowledgment line, verbatim.
+
+---
+
+## Re-review, round 2
+
+Files checked: `main.tex` (md5 `7f56c11f…`, 661 lines), `main.pdf` (13 pages) and `REVISIONS.md` §H. I compared `main.tex` with my kept copy of the version from the previous re-review (md5 `bc6086a8…`). The diff shows exactly the five passages and two bibliography entries listed in §H, and nothing else changed. I did not read `AUDIT_paper_1.md` or `targets/`.
+
+### FINAL VERDICT: PASS
+
+Every change is applied correctly, the two new references are accurate, the compile is clean, and no new error was introduced. Nothing further is required.
+
+### The changes
+
+- **R1 (Miamee sentence, required last round).**
+  - Applied verbatim at the end of the second paragraph of §1.1.
+  - All four cross-references resolve: Section 6, Lemma 6.2, Theorem 6.4, Remark 6.5.
+  - The gloss "strong M-basis (that is, are hereditarily complete)" agrees with the definition at the start of Section 6.
+- **R2 (Remark 6.6, optional).** Applied verbatim. It matches the proof of Theorem 6.3, which puts f = h and g = hw (line 417). With p = w^{1/2}h this gives f = w^{−1/2}p = pψ and g = w^{1/2}p = pφ, the reverse of the roles in Remark 6.6.
+- **Abstract credit to PRY.** The new parenthesis reads "(one direction also follows from a characterization of woven completeness due to Pai, Rocha and Yu)". This is correct. The direction meant is "identity ⇒ hereditary completeness", which follows from [PRY, Theorem 3.7] via h ↦ w^{1/2}h, as I checked last round. The parenthesis agrees with the sentence after Theorem C and with §1.1.
+- **"see also [BBB2, Section 1.6]. None of these constructions is a system of integer exponentials in a weighted space."** Both parts are accurate.
+  - **The section number.** I used arXiv:1309.6915v2, revised 3 Feb 2015, the last revision before GAFA publication on 13 Mar 2015. Its §1.6 is "Strong M-bases in the general setting". It covers Markus (1970); Nikolski, Dovbysh and Sudakov; and Larson–Wogen, Azoff–Shehada and Katavolos–Lambrou–Papadakis, whose systems are tridiagonal matrices applied to the standard basis of ℓ².
+  - **BBB §1.** It adds Hamburger's operator, Nikolski (1969), and exponentials e^{iλt} with non-integer frequencies in unweighted L²(−a,a).
+  - **Full texts checked.** I read Dovbysh–Nikolski, Zap. Nauchn. Sem. LOMI 65 (1976), 183–188. Its two methods are an abstract projection theorem and block-matrix deformations of an orthonormal basis. I also read Dovbysh–Nikolski–Sudakov, Zap. Nauchn. Sem. LOMI 73 (1977), 52–69, which works with pairs of subspaces and uniform minimality. Neither involves exponentials.
+- **"the main results of this note are new".** Accurate, and properly hedged: the PRY exception remains, and standard facts are not claimed as new.
+
+### New bibliography entries
+
+- **[Mi]** A. G. Miamee, *On basicity of exponentials in L^p(dμ) and general prediction problems*, Period. Math. Hungar. 26 (1993), no. 2, 115–124. Verified with Crossref (DOI 10.1007/BF01876313) and zbMATH (Zbl 0844.60019).
+- **[BBB2]** A. Baranov, Yu. Belov and A. Borichev, *Spectral synthesis in de Branges spaces*, Geom. Funct. Anal. 25 (2015), no. 2, 417–452. Verified with Crossref (DOI 10.1007/s00039-015-0322-y).
+- Both entries are in alphabetical order. The label [BBB2] is no wider than the declared widest label HMW, so the list alignment is unchanged.
+
+### Compilation
+
+- I copied `main.tex` to `/tmp/audit2_rev2` and ran `latexmk -pdf`. Exit status 0, 13 pages.
+- `main.log` has no warnings, no undefined references or citations, and no over- or underfull boxes.
+- `pdftotext` output is identical to the shipped `main.pdf`, and every new passage typesets correctly.
+- Metadata: Author "Paata Ivanisvili", Creator and Producer empty.
+- Company names appear only in the final acknowledgment line, verbatim.
