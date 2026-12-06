@@ -151,3 +151,5 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 - 2026-12-06 14:20 PT: revisions applied (REVISIONS.md; 13 pp.). The writer added a NEW Lemma 4.7 (P{Dep(a_0) > K} ≥ e^{−2K}/600 for K ≥ 9) and a new
   Remark 3.4; both are new mathematics: blind check of Lemma 4.7 launched (bc-ba17f457…), and both auditors asked to confirm the revisions with full
   checks of Lemma 4.7 and Remark 3.4 (bc-97bb028e…, bc-1fcf428e…). If Lemma 4.7 fails, revert to the upper bound only.
+- 2026-12-06 14:32 PT: audit 1 re-review: **PASS** (R1–R6 resolved; new Lemma 4.7 correct and complete — exact constant ≈ 1/583; Remark 3.4 correct).
+  Awaiting audit 2's confirmation and the blind check of Lemma 4.7.

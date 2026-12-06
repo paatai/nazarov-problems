@@ -1,20 +1,22 @@
 """Growth of the Gagliardo seminorm for the equation (B) itself (Section 10, evidence only).
 
-u_t + u u_x + Lambda u = 0 (nu = 0) with u0 = 7 sin(2 pi x), on two grids n = 16384 and 32768.
+u_t + u u_x + Lambda u = 0 (nu = 0) with u0 = A sin(2 pi x), on two grids (default A = 7, n = 16384 and 32768).
 At t = k ts/20, k = 20, ..., 30 (ts = 1/(2 pi A)), prints the relative spectral tail
 max_{k >= n/4} |uhat(k)| / max_k |uhat(k)|, t max_x u_x and [u(t)]_r^2 / [u0]_r^2.
 
 Run: OMP_NUM_THREADS=2 python3 inviscid.py > inviscid_A7.txt
+     OMP_NUM_THREADS=2 python3 inviscid.py 10 8192 16384 > inviscid_A10.txt
 """
+import sys
 import numpy as np
 from burgers import Solver, hr_seminorm_fourier, wavenumbers
 
-A = 7.0
+A = float(sys.argv[1]) if len(sys.argv) > 1 else 7.0
+grids = [int(s) for s in sys.argv[2:4]] if len(sys.argv) > 3 else [16384, 32768]
 rs = [0.3, 0.4, 0.45, 0.48, 0.49]
 ts = 1.0 / (2 * np.pi * A)
 ks = np.arange(20, 31)
 times = [0.0] + list(ks * ts / 20)
-grids = [16384, 32768]
 
 print(f"u0 = {A:g} sin(2 pi x), nu = 0; ts = 1/(2 pi A) = {ts:.6f}; times t = k ts/20, k = 20..30")
 res = {}
