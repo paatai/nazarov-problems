@@ -3061,7 +3061,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — negative answer: explicit counterexample on the circle and on the line'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q11
 - id: N230

@@ -14,4 +14,18 @@ complementary spectra, f, g ∈ L^p for all p < 2, f\bar g = 1 + sgn cos t, ∫ 
 - Verdict: **VALID** for claims (1), (2), (3). Claims (4), (5) not covered.
 
 ## Hostile audit (+ literature)
-- Pending (`audit_hostile.md`).
+- Agent: fresh subagent, 2026-12-06 01:53 PT. File: `audit_hostile.md`.
+- (1) **VALID** with the principal branch of (1+z)^{−1/2} (= 1 at 0): coefficients, complementary spectra, L^p for p < 2 and
+  f\bar g = 1 + sgn cos t verified symbolically and numerically (> 45 digits); flipping the branch on a half-circle breaks it.
+- (2) **VALID**, but the summary in the NOTE ledger is inverted: pairs with f\bar g ≡ 1 exist iff 1/p + 1/q > 1; ∫ f\bar g = 0 is forced
+  iff 1/p + 1/q ≤ 1.
+- (3), (4), (5) **VALID**. Fixes: state the branch; correct the inverted ledger line; fix the one-cut proof sketch in NOTE; tag
+  constructor_A §9.1's classification as heuristic. Strengthening: a real, even counterexample exists.
+- Novelty: NEW AS FAR AS WE CAN TELL (an unrefereed 2026 preprint contains a remark refuted by the weight from the equivalence; Kazarian
+  1987 and Nikolski's 2019 chapter not read in full — residual risk).
+
+## Conclusion
+Claims (1), (2), (3): hostile VALID (fixes recorded) + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**,
+2026-12-06 02:32 PT: the answer to Nazarov's problem 11 is negative on the circle and on the line. Claims (4) (equivalence with
+hereditary completeness of exponentials in weighted L²) and (5) (positive results for eventually periodic spectra): hostile VALID only;
+blind reconstruction launched.

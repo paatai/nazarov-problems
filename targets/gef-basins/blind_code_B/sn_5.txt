@@ -5,3 +5,13 @@
 2004 zeros 12 conf 0 46s
 2005 zeros 10 conf 0 51s
 2006 zeros 11 conf 0 49s
+2007 zeros 11 conf 0 54s
+2008 zeros 11 conf 0 56s
+2009 zeros 12 conf 0 56s
+2010 zeros 9 conf 0 53s
+2011 zeros 13 conf 0 68s
+2012 zeros 10 conf 0 62s
+2013 zeros 11 conf 0 64s
+2014 zeros 13 conf 0 62s
+2015 zeros 13 conf 0 64s
+2016 zeros 10 conf 0 52s

@@ -5,3 +5,13 @@
 1004 zeros 10 conf 0 49s
 1005 zeros 11 conf 0 52s
 1006 zeros 11 conf 0 46s
+1007 zeros 9 conf 0 53s
+1008 zeros 12 conf 0 57s
+1009 zeros 10 conf 0 58s
+1010 zeros 12 conf 0 53s
+1011 zeros 10 conf 0 67s
+1012 zeros 10 conf 0 62s
+1013 zeros 12 conf 0 65s
+1014 zeros 13 conf 0 61s
+1015 zeros 11 conf 0 64s
+1016 zeros 11 conf 0 53s

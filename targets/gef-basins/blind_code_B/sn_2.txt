@@ -6,3 +6,12 @@
 1405 zeros 11 conf 0 51s
 1406 zeros 12 conf 0 47s
 1407 zeros 10 conf 0 50s
+1408 zeros 12 conf 0 55s
+1409 zeros 10 conf 0 58s
+1410 zeros 11 conf 0 53s
+1411 zeros 11 conf 0 67s
+1412 zeros 11 conf 0 63s
+1413 zeros 10 conf 0 62s
+1414 zeros 11 conf 0 61s
+1415 zeros 12 conf 0 65s
+1416 zeros 10 conf 0 51s

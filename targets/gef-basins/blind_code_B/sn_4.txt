@@ -5,3 +5,13 @@
 1804 zeros 11 conf 0 47s
 1805 zeros 10 conf 0 50s
 1806 zeros 13 conf 0 46s
+1807 zeros 11 conf 0 51s
+1808 zeros 11 conf 0 57s
+1809 zeros 12 conf 0 58s
+1810 zeros 11 conf 0 55s
+1811 zeros 11 conf 0 68s
+1812 zeros 10 conf 0 62s
+1813 zeros 11 conf 0 66s
+1814 zeros 12 conf 0 61s
+1815 zeros 13 conf 0 64s
+1816 zeros 10 conf 0 53s

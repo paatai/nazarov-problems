@@ -105,7 +105,8 @@ minus one, so the variance is the same).
   (Ann. Probab. 48(6) (2020) 2845–2893) to Beliaev–McAuley–Muirhead. The authors are **Beliaev–Muirhead–Rivera** (BMR),
   arXiv:1811.08169; the constructor cites it correctly.
 - **BMR.** The formula is proved on manifolds for stratified sets. The applications are strong mixing and lower concentration, including the Kostlan ensemble
-  on $\mathbb S^d$, restricted to hemispheres because of the antipodal degeneracy. There is no variance bound for spherical harmonics.
+  on $\mathbb S^d$. Their strong-mixing corollary is stated for sets in an open hemisphere because of the antipodal degeneracy. There is no
+  variance bound for spherical harmonics.
 - **BMM 2022 (PMP).** Planar lower bounds only ($R^2$ generically, $R^3$ for the RPW at non-zero levels).
 - **BMM 2025** (arXiv:2303.07823). Planar and stationary. Thm `t:vub` gives $R^{7/2}$ for the RPW, improving Priya's
   $R^{4-1/8}$ (TeX line 457). The sphere appears only through NS 2020 (TeX line 311).
@@ -169,7 +170,8 @@ lookup by id (arXiv:2511.02784, nodal counts of random-matrix eigenvectors) was 
 | BMR 2020 | W2900881716 | 23 |
 
 The citers are McAuley 2026 (two papers), McAuley–Muirhead, BMM 2022/2024, Sartori, Sartori–Wigman, Gayet, Beliaev's survey, Alon et al.
-(graphs and matrices), Peccati–Stecconi, Maini, the percolation papers, and others. None is spherical-variance.
+(graphs and matrices), Peccati–Stecconi, Maini, the percolation papers, and others. None of them bounds the variance of the nodal count
+on the sphere.
 
 **General web search**, 4 queries, verbatim:
 
@@ -316,8 +318,9 @@ correct. So $7/2$ is the limit of any termwise ($|JJK|$) argument, exactly as fo
   $3\le n\le30$. This affects only the explicit A(iii) at small $n$ (R3), not A(i)–(ii).
 - **"For all $n$" in A(i)** is justified. For $n<n_0$, $\operatorname{Var}N\le\mathbb EN^2\le n^4\le n_0^{1/2}n^{7/2}$ by Courant
   ($N\le n^2$, since the eigenvalue $n(n+1)$ first occurs at position $n^2+1$). For $n\ge n_0$, §7 applies with $R=40$. So
-  $C=\max\{n_0^{1/2},\,\frac94C_{40}+0.2426\cdot(3/2)^{7/2}\}$ is finite but **not effective** (Fix 3). This uses
-  $(n+\frac12)^2\le\frac94n^{7/2}$ and $(n+\frac12)^{7/2}\le(\frac32)^{7/2}n^{7/2}$ for $n\ge1$. The cases $n=1,2$ ($D<6$, so (ND$_n$) is
+  $C=\max\{n_0^{1/2},\,\frac94C_{40}+0.2426\cdot(3/2)^{7/2}\}$ is finite but **not effective** (Fix 3). Here $C_{40}\nu^2$ is the sum
+  of the first two terms of the §4.5 bound at $R=40$, and I used $\nu^2\le(n+\frac12)^2\le\frac94n^{7/2}$ and
+  $(n+\frac12)^{7/2}\le(\frac32)^{7/2}n^{7/2}$ for $n\ge1$. The cases $n=1,2$ ($D<6$, so (ND$_n$) is
   undefined) are covered by Courant. For $n=1$, in fact $N\equiv1$.
 - **The constant $1/(\pi\sqrt2)$** is correct as an upper bound for the $\limsup$:
   $\frac{2^{5/3}}{4\pi}\cdot\frac{4^{1/6}}{\sqrt2}=\frac{2^{3/2}}{4\pi}=\frac1{\pi\sqrt2}$, with $\nu^4/\sqrt{2n+1}\le(n+\frac12)^{7/2}/\sqrt2$.
@@ -378,7 +381,10 @@ What this shows:
 - The sample variances agree with the constructor's Monte Carlo: $\operatorname{Var}N/n^2\approx$ MC6_V ($n=6$) and $0.113$ ($n=10$; the constructor reports $0.115$ at $n=10$).
 
 This is a sanity check of the constants only, not a proof. Grid artefacts can bias $\mathbb E(\Delta N)^2$ either way: an unresolved
-narrow neck hides a true jump, and a spurious local change adds one. RES80_SENTENCE
+narrow neck hides a true jump, and a spurious local change adds one. I reran the first 3000 $n=6$ samples (same seed) on a grid
+twice as fine ($80n\times160n$). It gave $\mathbb E(\Delta N)^2=0.2640$ and $0.5120$ at $1-t=10^{-4}$ and $4\cdot10^{-4}$, against
+$0.2640$ and $0.5200$ on the standard grid, and the mean and variance of $N$ agreed to three digits. The resolution bias is therefore
+about $2\%$ at most, and it does not affect the conclusion that the ratio is below 1.
 
 ---
 

@@ -159,3 +159,5 @@ reconstruction pending** (ROLES.md).
   L²(w), w, 1/w ∈ L¹ (novelty unchecked); positive results for eventually periodic A with nested end patterns; open: e.g.
   A_III = {n ≥ 0: 3|n} ∪ {n < 0: 3∤n}. Hostile audit (+literature: hereditary completeness, Baranov–Belov–Borichev) and blind
   reconstruction launched.
+- 2026-12-06 02:32 PT — CORRECTION (hostile audit): the family statement is: pairs with f\bar g ≡ 1 (f ∈ L^p, g ∈ L^q) exist iff
+  1/p + 1/q > 1, and ∫ f\bar g = 0 is forced iff 1/p + 1/q ≤ 1. Branch: principal branch of (1+z)^{−1/2}. Claims (1)–(3) **verified**.
