@@ -1,0 +1,373 @@
+OK   m=1 (3.0) T+1 <= 2^(6m+29)
+OK   m=1 100 | n_k, L even
+OK   m=1 k=1 (3.4) sqrt V' >= 0.994 n_k
+OK   m=1 k=1 (3.4) sqrt V <= 1.033 n_k 1.000010125
+OK   m=1 k=1 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=1 k=1 0.91 n_k <= sqrt(V_j)
+OK   m=1 k=1 u_k <= sqrt(L)/9
+OK   m=1 s_m >= 2000
+OK   m=2 (3.0) T+1 <= 2^(6m+29)
+OK   m=2 100 | n_k, L even
+OK   m=2 k=1 (3.4) sqrt V' >= 0.994 n_k
+OK   m=2 k=1 (3.4) sqrt V <= 1.033 n_k 1.03077702
+OK   m=2 k=1 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=2 k=1 0.91 n_k <= sqrt(V_j)
+OK   m=2 k=1 u_k <= sqrt(L)/9
+OK   m=2 k=2 (3.4) sqrt V' >= 0.994 n_k
+OK   m=2 k=2 (3.4) sqrt V <= 1.033 n_k 1.000010125
+OK   m=2 k=2 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=2 k=2 0.91 n_k <= sqrt(V_j)
+OK   m=2 k=2 u_k <= sqrt(L)/9
+OK   m=2 s_m >= 2000
+OK   m=3 (3.0) T+1 <= 2^(6m+29)
+OK   m=3 100 | n_k, L even
+OK   m=3 k=1 (3.4) sqrt V' >= 0.994 n_k
+OK   m=3 k=1 (3.4) sqrt V <= 1.033 n_k 1.032669516
+OK   m=3 k=1 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=3 k=1 0.91 n_k <= sqrt(V_j)
+OK   m=3 k=1 u_k <= sqrt(L)/9
+OK   m=3 k=2 (3.4) sqrt V' >= 0.994 n_k
+OK   m=3 k=2 (3.4) sqrt V <= 1.033 n_k 1.03077702
+OK   m=3 k=2 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=3 k=2 0.91 n_k <= sqrt(V_j)
+OK   m=3 k=2 u_k <= sqrt(L)/9
+OK   m=3 k=3 (3.4) sqrt V' >= 0.994 n_k
+OK   m=3 k=3 (3.4) sqrt V <= 1.033 n_k 1.000010125
+OK   m=3 k=3 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=3 k=3 0.91 n_k <= sqrt(V_j)
+OK   m=3 k=3 u_k <= sqrt(L)/9
+OK   m=3 s_m >= 2000
+OK   m=10 (3.0) T+1 <= 2^(6m+29)
+OK   m=10 100 | n_k, L even
+OK   m=10 k=1 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=1 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=10 k=1 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=1 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=1 u_k <= sqrt(L)/9
+OK   m=10 k=2 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=2 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=10 k=2 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=2 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=2 u_k <= sqrt(L)/9
+OK   m=10 k=3 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=3 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=10 k=3 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=3 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=3 u_k <= sqrt(L)/9
+OK   m=10 k=4 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=4 (3.4) sqrt V <= 1.033 n_k 1.032795557
+OK   m=10 k=4 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=4 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=4 u_k <= sqrt(L)/9
+OK   m=10 k=5 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=5 (3.4) sqrt V <= 1.033 n_k 1.032795528
+OK   m=10 k=5 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=5 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=5 u_k <= sqrt(L)/9
+OK   m=10 k=6 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=6 (3.4) sqrt V <= 1.033 n_k 1.032795067
+OK   m=10 k=6 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=6 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=6 u_k <= sqrt(L)/9
+OK   m=10 k=7 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=7 (3.4) sqrt V <= 1.033 n_k 1.032787682
+OK   m=10 k=7 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=7 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=7 u_k <= sqrt(L)/9
+OK   m=10 k=8 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=8 (3.4) sqrt V <= 1.033 n_k 1.032669516
+OK   m=10 k=8 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=8 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=8 u_k <= sqrt(L)/9
+OK   m=10 k=9 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=9 (3.4) sqrt V <= 1.033 n_k 1.03077702
+OK   m=10 k=9 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=9 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=9 u_k <= sqrt(L)/9
+OK   m=10 k=10 (3.4) sqrt V' >= 0.994 n_k
+OK   m=10 k=10 (3.4) sqrt V <= 1.033 n_k 1.000010125
+OK   m=10 k=10 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=10 k=10 0.91 n_k <= sqrt(V_j)
+OK   m=10 k=10 u_k <= sqrt(L)/9
+OK   m=10 s_m >= 2000
+OK   m=50 (3.0) T+1 <= 2^(6m+29)
+OK   m=50 100 | n_k, L even
+OK   m=50 k=1 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=1 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=1 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=1 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=1 u_k <= sqrt(L)/9
+OK   m=50 k=2 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=2 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=2 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=2 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=2 u_k <= sqrt(L)/9
+OK   m=50 k=3 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=3 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=3 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=3 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=3 u_k <= sqrt(L)/9
+OK   m=50 k=4 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=4 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=4 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=4 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=4 u_k <= sqrt(L)/9
+OK   m=50 k=5 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=5 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=5 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=5 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=5 u_k <= sqrt(L)/9
+OK   m=50 k=6 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=6 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=6 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=6 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=6 u_k <= sqrt(L)/9
+OK   m=50 k=7 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=7 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=7 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=7 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=7 u_k <= sqrt(L)/9
+OK   m=50 k=8 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=8 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=8 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=8 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=8 u_k <= sqrt(L)/9
+OK   m=50 k=9 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=9 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=9 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=9 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=9 u_k <= sqrt(L)/9
+OK   m=50 k=10 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=10 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=10 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=10 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=10 u_k <= sqrt(L)/9
+OK   m=50 k=11 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=11 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=11 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=11 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=11 u_k <= sqrt(L)/9
+OK   m=50 k=12 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=12 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=12 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=12 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=12 u_k <= sqrt(L)/9
+OK   m=50 k=13 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=13 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=13 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=13 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=13 u_k <= sqrt(L)/9
+OK   m=50 k=14 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=14 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=14 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=14 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=14 u_k <= sqrt(L)/9
+OK   m=50 k=15 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=15 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=15 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=15 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=15 u_k <= sqrt(L)/9
+OK   m=50 k=16 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=16 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=16 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=16 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=16 u_k <= sqrt(L)/9
+OK   m=50 k=17 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=17 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=17 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=17 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=17 u_k <= sqrt(L)/9
+OK   m=50 k=18 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=18 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=18 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=18 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=18 u_k <= sqrt(L)/9
+OK   m=50 k=19 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=19 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=19 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=19 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=19 u_k <= sqrt(L)/9
+OK   m=50 k=20 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=20 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=20 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=20 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=20 u_k <= sqrt(L)/9
+OK   m=50 k=21 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=21 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=21 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=21 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=21 u_k <= sqrt(L)/9
+OK   m=50 k=22 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=22 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=22 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=22 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=22 u_k <= sqrt(L)/9
+OK   m=50 k=23 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=23 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=23 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=23 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=23 u_k <= sqrt(L)/9
+OK   m=50 k=24 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=24 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=24 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=24 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=24 u_k <= sqrt(L)/9
+OK   m=50 k=25 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=25 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=25 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=25 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=25 u_k <= sqrt(L)/9
+OK   m=50 k=26 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=26 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=26 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=26 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=26 u_k <= sqrt(L)/9
+OK   m=50 k=27 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=27 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=27 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=27 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=27 u_k <= sqrt(L)/9
+OK   m=50 k=28 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=28 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=28 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=28 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=28 u_k <= sqrt(L)/9
+OK   m=50 k=29 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=29 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=29 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=29 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=29 u_k <= sqrt(L)/9
+OK   m=50 k=30 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=30 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=30 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=30 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=30 u_k <= sqrt(L)/9
+OK   m=50 k=31 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=31 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=31 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=31 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=31 u_k <= sqrt(L)/9
+OK   m=50 k=32 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=32 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=32 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=32 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=32 u_k <= sqrt(L)/9
+OK   m=50 k=33 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=33 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=33 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=33 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=33 u_k <= sqrt(L)/9
+OK   m=50 k=34 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=34 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=34 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=34 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=34 u_k <= sqrt(L)/9
+OK   m=50 k=35 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=35 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=35 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=35 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=35 u_k <= sqrt(L)/9
+OK   m=50 k=36 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=36 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=36 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=36 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=36 u_k <= sqrt(L)/9
+OK   m=50 k=37 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=37 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=37 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=37 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=37 u_k <= sqrt(L)/9
+OK   m=50 k=38 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=38 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=38 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=38 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=38 u_k <= sqrt(L)/9
+OK   m=50 k=39 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=39 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=39 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=39 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=39 u_k <= sqrt(L)/9
+OK   m=50 k=40 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=40 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=40 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=40 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=40 u_k <= sqrt(L)/9
+OK   m=50 k=41 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=41 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=41 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=41 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=41 u_k <= sqrt(L)/9
+OK   m=50 k=42 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=42 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=42 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=42 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=42 u_k <= sqrt(L)/9
+OK   m=50 k=43 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=43 (3.4) sqrt V <= 1.033 n_k 1.032795559
+OK   m=50 k=43 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=43 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=43 u_k <= sqrt(L)/9
+OK   m=50 k=44 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=44 (3.4) sqrt V <= 1.033 n_k 1.032795557
+OK   m=50 k=44 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=44 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=44 u_k <= sqrt(L)/9
+OK   m=50 k=45 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=45 (3.4) sqrt V <= 1.033 n_k 1.032795528
+OK   m=50 k=45 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=45 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=45 u_k <= sqrt(L)/9
+OK   m=50 k=46 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=46 (3.4) sqrt V <= 1.033 n_k 1.032795067
+OK   m=50 k=46 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=46 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=46 u_k <= sqrt(L)/9
+OK   m=50 k=47 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=47 (3.4) sqrt V <= 1.033 n_k 1.032787682
+OK   m=50 k=47 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=47 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=47 u_k <= sqrt(L)/9
+OK   m=50 k=48 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=48 (3.4) sqrt V <= 1.033 n_k 1.032669516
+OK   m=50 k=48 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=48 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=48 u_k <= sqrt(L)/9
+OK   m=50 k=49 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=49 (3.4) sqrt V <= 1.033 n_k 1.03077702
+OK   m=50 k=49 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=49 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=49 u_k <= sqrt(L)/9
+OK   m=50 k=50 (3.4) sqrt V' >= 0.994 n_k
+OK   m=50 k=50 (3.4) sqrt V <= 1.033 n_k 1.000010125
+OK   m=50 k=50 (3.5) sqrt L / sqrt V' < 0.0091
+OK   m=50 k=50 0.91 n_k <= sqrt(V_j)
+OK   m=50 k=50 u_k <= sqrt(L)/9
+OK   m=50 s_m >= 2000
+OK   binomial: e^{-1-2/36000}/sqrt2 >= 0.26
+OK   binomial exact L=2500: min Pr*sqrtL >= 0.25 0.4839737038
+OK   binomial exact L=10000: min Pr*sqrtL >= 0.25 0.4839495142
+OK   binomial exact L=40000: min Pr*sqrtL >= 0.25 0.4839434654
+OK   phi(1.0091) >= 0.2397 0.2397688516
+OK   0.7975/9 <= 0.0887
+OK   (0.2397-0.0887)/4 >= 0.0377
+OK   0.0377 >= 1/32
+OK   C0<=1 suffices: (0.2397-1/9)/4 > 1/32
+OK   (i) 32*1.033 <= 33.06
+OK   (i) 0.01/33.06 > 3.02e-4 >= gamma
+OK   (ii) eta/0.64 = 0.015625
+OK   (iii) centre < 1.909574 1.909571849
+OK   (iii) half-width in (0.025125, 0.025126) 0.02512594538
+OK   (iii) farthest < 1.9347 1.934697794
+OK   (iii) phi(1.9347) >= 0.061392 0.06139231723
+OK   (iii) mass > 0.003084
+OK   (iii) sqrt(0.99)*2000 >= 1989.9
+OK   (iii) 2*C0/1989.9 < 0.000802
+OK   (iii) 0.003084-0.000802 >= 0.002282
+OK   (iii) 0.984375*0.002282 > 0.002246 > 1/450
+info: exact worst Gaussian window mass 0.0032386472
+OK   2 ln 450 <= 12.22
+OK   ln m >= lnlnK - (ln 7 + ln ln 2) with ln 7 + ln ln 2 <= 2 1.579397228
+OK   sqrt(m) ln450 / ln m >= ln 2 for m in [2, 1e12]
+OK   7.5e-5/12.22 >= 6.1e-6
+OK   7.5e-5*2/12.22 + 7.5e-5 <= 1e-4
+ALL OK

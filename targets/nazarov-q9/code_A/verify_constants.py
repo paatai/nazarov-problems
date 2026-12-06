@@ -72,7 +72,7 @@ from mpmath import ncdf
 print("info: exact worst Gaussian window mass", mp.nstr(ncdf(hi) - ncdf(lo), 8))
 # Corollary 4.1
 check("2 ln 450 <= 12.22", 2 * log(450) <= mpf("12.22"))
-check("ln ln 2 + ln 7 <= 2", -log(log(2)) + log(7) <= 2)
+check("ln m >= lnlnK - (ln 7 + ln ln 2) with ln 7 + ln ln 2 <= 2", log(7) + log(log(2)) <= 2, log(7) + log(log(2)))
 check("sqrt(m) ln450 / ln m >= ln 2 for m in [2, 1e12]",
       all(sqrt(mm) * log(450) / log(mm) >= log(2) for mm in [2, 3, 5, 10, 100, 10 ** 6, 10 ** 12]))
 check("7.5e-5/12.22 >= 6.1e-6", mpf("7.5e-5") / mpf("12.22") >= mpf("6.1e-6"))

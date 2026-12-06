@@ -984,7 +984,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answered by interpretation: L^p yes; weak L^p sharp condition; Besov B^α_{∞,∞} no'
+  our_status: 'answered by interpretation — verified (passed hostile audit and blind reconstruction): Besov B^α_{∞,∞} reading false; weak-L^p sharpness example; L^p yes under R^{−2/p}σ → ∞. Passed the hostile audit, blind check pending: L^p with liminf R^{−2/p}σ > 0 and the positive weak-L^p statement'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N073
