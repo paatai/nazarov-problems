@@ -20,7 +20,7 @@ DISK_TEXT = {"solved": "solved by this project", "partial": "partial progress by
 
 
 def disk_img(kind):
-    return f'<img src="assets/status/{kind}.svg" width="14" alt="{kind}">'
+    return f'<img src="assets/status/{kind}.svg" width="42" alt="{kind}">'
 
 
 def disk(p):
@@ -76,18 +76,53 @@ def paper_title(target):
     return " ".join(t.split())
 
 
-def our_paper_link(p):
+def paper_info(p):
     target = p.get("target")
     if not target or p.get("our_status", "").startswith("No progress"):
-        return ""
+        return None
     pdf = os.path.join("paper", target, "main.pdf")
     if not os.path.exists(os.path.join(ROOT, pdf)):
-        return ""
-    title = paper_title(target) or "paper"
+        return None
     status_file = os.path.join(ROOT, "paper", target, "STATUS.md")
     final = os.path.exists(status_file) and "FINAL" in open(status_file).read()
+    return paper_title(target) or "paper", pdf, final
+
+
+def our_paper_link(p):
+    info = paper_info(p)
+    if not info:
+        return ""
+    title, pdf, final = info
     tag = "paper (final)" if final else "paper (in preparation)"
     return f" — {tag}: [{link_label(title)}]({pdf}) (Curated by Paata Ivanisvili)"
+
+
+def results_section(probs):
+    """Problems with a verified result of this project (green or half disk), newest first by `recorded`."""
+    rows = [p for p in probs if disk(p) in ("solved", "partial")]
+    for p in rows:
+        missing = [k for k in ("short_title", "keywords", "result", "recorded") if not p.get(k)]
+        if missing or len(p.get("keywords") or []) < 5:
+            print(f"WARNING: results table entry {p['id']} lacks {missing or ['five keywords']}", file=sys.stderr)
+    rows.sort(key=lambda q: q["id"])
+    rows.sort(key=lambda q: str(q.get("recorded") or ""), reverse=True)
+    out = [f"## Results of this project ({len(rows)})", "",
+           "Problems on which this project recorded a verified argument (passed the hostile audit and the blind reconstruction): "
+           "solved, disproved or partial. Newest first; *Recorded* is the time of the first commit that records the result as "
+           "verified (git history of `problems.yaml` or of the target's `AUDIT.md`; filled by `scripts/record_dates.py`).", "",
+           "| Recorded | ID | Problem | Keywords | Result | Paper | Status |", "|---|---|---|---|---|---|:-:|"]
+    for p in rows:
+        info = paper_info(p)
+        if info:
+            title, pdf, final = info
+            paper = f"[{link_label(title)}]({pdf}) ({'final' if final else 'in preparation'})"
+        elif p.get("target") and os.path.isdir(os.path.join(ROOT, "paper", p["target"])):
+            paper = "in preparation"
+        else:
+            paper = "—"
+        out.append(f"| {esc(p.get('recorded'))} | {p['id']} | {esc(p.get('short_title') or p['title'])} | "
+                   f"{esc('; '.join(p.get('keywords') or []))} | {esc(p.get('result'))} | {paper} | {disk_img(disk(p))} |")
+    return out + [""]
 
 
 def main():
@@ -115,6 +150,7 @@ def main():
     lines.append("Status: " + " · ".join(f"{disk_img(k)} {DISK_TEXT[k]}" for k in ("solved", "partial", "open", "known"))
                  + " (only results that passed the hostile audit and the blind reconstruction count; claims under audit count as open).")
     lines.append("")
+    lines += results_section(probs)
     lines.append(f"## Open, partially solved and unclear problems ({len(nonsolved)})")
     lines.append("")
     for area in areas:

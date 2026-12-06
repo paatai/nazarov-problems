@@ -103,8 +103,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (1.1) does not follow from the other four conditions (explicit weights, sharp constants 12 and 96 ln 2 − 48); 8 of 32 fail-patterns realised; the remaining two non-implications open'
   progress: partial
+  result: partial
+  short_title: Independence of the five NTV two-weight conditions for Haar multipliers
+  keywords:
+  - two-weight inequalities
+  - Haar multipliers
+  - dyadic martingale transforms
+  - Bellman function
+  - testing conditions
+  - weights
   openness_file: catalog/openness/A1_bellman.md
   target: five-conditions
+  recorded: 2026-12-06 10:32 PT
+  recorded_commit: 426a8aa
 - id: N006
   slug: are-the-green-potential-sufficient-conditions-fo
   title: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
@@ -338,8 +349,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate
   progress: full
+  result: disproved
+  short_title: Bumping only one weight in two-weight inequalities
+  keywords:
+  - two-weight inequalities
+  - bump conditions
+  - Orlicz bumps
+  - Calderón–Zygmund operators
+  - weighted norm inequalities
+  - counterexample
   openness_file: catalog/openness/A1_bellman.md
   target: mini-observations
+  recorded: 2026-12-06 01:48 PT
+  recorded_commit: 1a36a78
 - id: N019
   slug: how-can-one-bump-general-non-absolutely-continuo
   title: how can one bump general (non-absolutely-continuous) measures?
@@ -458,8 +480,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES, (p/(p−1))^{1/p} is sharp in every dimension (c_n(p) = p/(p−1) for all n); paper final'
   progress: full
+  result: solved
+  short_title: Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function
+  keywords:
+  - uncentered maximal function
+  - Hardy–Littlewood maximal operator
+  - Lerner inequality
+  - lower operator norm
+  - sharp constants
+  - parallelepipeds
   openness_file: catalog/openness/A2_weights.md
   target: maximal-lower-bound
+  recorded: 2026-12-06 02:07 PT
+  recorded_commit: ec61b8d
 - id: N025
   slug: is-w-a-1-w-a-1-sharp-for-the-weighted-weak-type
   title: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)?
@@ -616,8 +649,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper''s computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final'
   progress: partial
+  result: partial
+  short_title: Exact constant in the Chang–Wilson–Wolff Bellman function
+  keywords:
+  - Chang–Wilson–Wolff inequality
+  - Bellman function
+  - square function
+  - dyadic martingales
+  - computer-assisted bounds
+  - sharp constants
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
+  recorded: 2026-12-06 04:14 PT
+  recorded_commit: bdf1f9c
 - id: N034
   slug: what-is-b-on-1-3
   title: what is \(\mathbb B\) on \((1,\sqrt3)\)?
@@ -631,8 +675,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper''s computer-assisted identity); structure (long jumps, bridge cascades) numerical; paper final'
   progress: partial
+  result: partial
+  short_title: The Chang–Wilson–Wolff Bellman function on (1, √3)
+  keywords:
+  - Bellman function
+  - Chang–Wilson–Wolff inequality
+  - square function
+  - dyadic martingales
+  - explicit sub- and supersolutions
+  - threshold
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
+  recorded: 2026-12-06 04:14 PT
+  recorded_commit: bdf1f9c
 - id: N035
   slug: principal-values-for-general-czos-on-nonhomogene
   title: Principal values for general CZOs on nonhomogeneous spaces
@@ -1114,8 +1169,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R e^{−2R} (so 2R − log R − C ≤ Λ(R) ≤ C R^{8/5}); P(τ_z > t) = e^{−2t} (known); exact order open; an improvement to rate 4 is under audit'
   progress: partial
+  result: partial
+  short_title: Tail of the gradient-curve length to the sink
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - gradient flow
+  - gravitational allocation
+  - tail estimates
+  - curve length
   openness_file: catalog/openness/C1_random_zeros.md
   target: gradient-curve-tail
+  recorded: 2026-12-06 11:07 PT
+  recorded_commit: 26a856d
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -1131,12 +1197,23 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, E N_z < 8/3; the correct identity E S = 8/3 holds with multiplicity; paper final'
   progress: full
+  result: disproved
+  short_title: Mean number of neighbouring basins (is it 8/3?)
+  keywords:
+  - Gaussian entire function
+  - gradient flow
+  - basins of attraction
+  - random zeros
+  - Palm measure
+  - gravitational allocation
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
   status_refs:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the 8/3 identity open
     url: https://doi.org/10.1007/s00041-022-09979-7
     locator: Thm 1; Remark 6
+  recorded: 2026-12-05 23:31 PT
+  recorded_commit: 8d89eb6
 - id: N066
   slug: tails-of-the-number-n-z-of-neighbouring-basins
   title: Tails of the number $N_z$ of neighbouring basins
@@ -1150,8 +1227,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open; paper final'
   progress: partial
+  result: partial
+  short_title: Tails of the number of neighbouring basins
+  keywords:
+  - Gaussian entire function
+  - gradient flow
+  - basins of attraction
+  - random zeros
+  - tail estimates
+  - large deviations
   openness_file: catalog/openness/C1_random_zeros.md
   target: basin-tails
+  recorded: 2026-12-06 08:03 PT
+  recorded_commit: f712092
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -1166,12 +1254,23 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails); tail question open; paper final
   progress: partial
+  result: partial
+  short_title: 'Basins meeting at a local maximum: mean 8 and tails'
+  keywords:
+  - Gaussian entire function
+  - gradient flow
+  - local maxima
+  - basins of attraction
+  - Palm measure
+  - random zeros
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
   status_refs:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
     url: https://doi.org/10.1007/s00041-022-09979-7
     locator: Thm 1; Remark 6
+  recorded: 2026-12-05 23:31 PT
+  recorded_commit: 8d89eb6
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -1214,8 +1313,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal); paper final'
   progress: full
+  result: solved
+  short_title: Asymptotic normality of linear statistics of GEF zeros for C¹ test functions
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - linear statistics
+  - central limit theorem
+  - asymptotic normality
+  - cumulants
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
+  recorded: 2026-12-06 03:33 PT
+  recorded_commit: ef14cfe
 - id: N071
   slug: is-r-r-h-sufficient-for-normality-when-h-c-0
   title: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$?
@@ -1230,8 +1340,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal); paper final'
   progress: full
+  result: solved
+  short_title: Normality for Hölder test functions when R^α σ → ∞
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - linear statistics
+  - central limit theorem
+  - Hölder test functions
+  - variance growth
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
+  recorded: 2026-12-06 03:33 PT
+  recorded_commit: ef14cfe
 - id: N072
   slug: normality-for-h-c-l-2-0-1-0
   title: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$
@@ -1246,8 +1367,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answered by interpretation: L^p yes (liminf R^{−2/p}σ > 0 suffices); weak L^p yes under R^{−2/p}σ → ∞, which is sharp; Besov B^α_{∞,∞} no; paper final'
   progress: full
+  result: solved
+  short_title: Normality for rough test functions of negative smoothness
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - linear statistics
+  - central limit theorem
+  - Besov spaces
+  - L^p test functions
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
+  recorded: 2026-12-06 03:53 PT
+  recorded_commit: '2994394'
 - id: N073
   slug: zeros-as-weakly-correlated-perturbations-of-the
   title: Zeros as weakly correlated perturbations of the lattice
@@ -1309,6 +1441,15 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact constant −δ²/(2c_1) for α ∈ (1/2,1) (Gaussian moderate deviations)'
   progress: partial
+  result: partial
+  short_title: Exact constants in the Jancovici–Lebowitz–Manificat law
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - Jancovici–Lebowitz–Manificat law
+  - moderate deviations
+  - charge fluctuations
+  - exact constants
   openness_file: catalog/openness/C1_random_zeros.md
   target: jlm-constants
   status_refs:
@@ -1321,6 +1462,8 @@ problems:
   - label: F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008); exponents only (up to r^{±ε})
     url: https://doi.org/10.1007/s00220-008-0646-7
     locator: Thm 1
+  recorded: 2026-12-06 01:15 PT
+  recorded_commit: 7e43e67
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -1646,8 +1789,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: Var N(f_n) ≤ C n^{7/2} (improves n^{4−2/15})'
   progress: partial
+  result: partial
+  short_title: Variance of the number of nodal domains of random spherical harmonics
+  keywords:
+  - random spherical harmonics
+  - nodal domains
+  - nodal components
+  - variance
+  - Bogomolny–Schmit conjecture
+  - Gaussian random fields
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-variance
+  recorded: 2026-12-06 01:39 PT
+  recorded_commit: f6638e5
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -2032,8 +2186,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
   progress: full
+  result: solved
+  short_title: Sharp constant in the Nazarov–Ryabogin–Yaskin auxiliary inequality
+  keywords:
+  - convex geometry
+  - planar convex bodies
+  - sharp constants
+  - Markov–Krein moment problem
+  - computer-assisted proof
+  - extremal configurations
   openness_file: catalog/openness/D_convex.md
   target: nry-constant
+  recorded: 2026-12-05 23:53 PT
+  recorded_commit: f74d560
 - id: N121
   slug: other-size-functionals-and-other-pairs-of-center
   title: other size functionals and other pairs of centers (A25 in general)
@@ -2090,8 +2255,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
   progress: full
+  result: solved
+  short_title: A continuum of non-elliptic bodies homothetic to their bodies of flotation
+  keywords:
+  - convex bodies
+  - floating bodies
+  - bodies of flotation
+  - homothety conjecture
+  - affine invariance
+  - planar convexity
   openness_file: catalog/openness/D_convex.md
   target: flotation-continuum
+  recorded: 2026-12-05 23:03 PT
+  recorded_commit: 426b313
 - id: N125
   slug: zeros-of-exponential-sums-with-bounded-complex-f
   title: Zeros of exponential sums with bounded complex frequencies in discs of radius δl
@@ -2213,8 +2389,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: sharp exponent π when one set is an interval (corollary of Tikhonov–Yuditskii 2020); the π/2 conjecture fails for intervals (essentially known: Reznikov 2010)'
   progress: partial
+  result: partial
+  short_title: Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle
+  keywords:
+  - uncertainty principle
+  - Amrein–Berthier–Nazarov inequality
+  - Fourier transform
+  - annihilating pairs
+  - sharp exponents
+  - Remez inequality
   openness_file: catalog/openness/E1_uncertainty.md
   target: abn-constant
+  recorded: 2026-12-05 23:51 PT
+  recorded_commit: fc14f00
 - id: N132
   slug: quantitative-zygmund-theorem-for-a-union-of-two
   title: Quantitative Zygmund theorem for a union of two Zygmund spectra
@@ -2306,8 +2493,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (question open): C(1) = lim_{Δ↓1} C(Δ), so the question is equivalent to Nazarov''s constants staying bounded as Δ ↓ 1; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2) (dilated near-extremizers of Hardy''s inequality; C_Z ≤ 1/π for integers; also 2/π² via arithmetic progressions); Nazarov''s diagonal-dominance step provably fails at Δ = 1 (bounded windows); paper final'
   progress: partial
+  result: partial
+  short_title: Littlewood-type L¹ inequality for 1-separated frequencies
+  keywords:
+  - exponential sums
+  - Littlewood conjecture
+  - L¹ norms
+  - separated frequencies
+  - Ingham-type inequalities
+  - sharp constants
   openness_file: catalog/openness/E1_uncertainty.md
   target: mps-inequality
+  recorded: 2026-12-06 06:33 PT
+  recorded_commit: a397360
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
@@ -2422,8 +2620,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — the ideal bound fails even up to constants (κ(c)=0); the exponent c+ε version remains open
   progress: partial
+  result: partial
+  short_title: Level sets of logarithmic potentials and the ideal bound |E|^c
+  keywords:
+  - logarithmic potentials
+  - level sets
+  - quasianalytic functions
+  - Remez-type inequalities
+  - potential theory
+  - counterexample
   openness_file: catalog/openness/E1_uncertainty.md
   target: mini-observations
+  recorded: 2026-12-06 01:48 PT
+  recorded_commit: 1a36a78
 - id: N147
   slug: disc-version-with-capacity
   title: Disc version with capacity
@@ -2946,8 +3155,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime; paper final'
   progress: partial
+  result: partial
+  short_title: Sharpness of the chemotactic half-time bound
+  keywords:
+  - chemotaxis
+  - Fokker–Planck equation
+  - logarithmic potential
+  - relaxation time
+  - lower bounds
+  - parabolic PDE
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
+  recorded: 2026-12-06 02:33 PT
+  recorded_commit: a320335
 - id: N179
   slug: free-l-1-l-bound-for-the-fokker-planck-flow-with
   title: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
@@ -2961,8 +3181,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial); paper final'
   progress: full
+  result: disproved
+  short_title: γ-free L¹ → L^∞ bound for the flat-top logarithmic Fokker–Planck flow
+  keywords:
+  - Fokker–Planck equation
+  - logarithmic potential
+  - chemotaxis
+  - L¹ → L^∞ estimates
+  - heat kernel bounds
+  - counterexample
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
+  recorded: 2026-12-06 02:33 PT
+  recorded_commit: a320335
 - id: N180
   slug: bounded-decaying-solutions-of-ax-x-g-x-that-are
   title: Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$
@@ -2976,8 +3207,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; with closed range bounded solutions are Lipschitz; the smooth case of the source (condition (1.2)) remains open'
   progress: partial
+  result: partial
+  short_title: Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth
+  keywords:
+  - degenerate evolution equations
+  - Boltzmann shock profiles
+  - Lipschitz nonlinearity
+  - regularity
+  - Kirszbraun extension
+  - stable manifold
   openness_file: catalog/openness/F_operators_pde.md
   target: nonsmooth-decay
+  recorded: 2026-12-06 10:43 PT
+  recorded_commit: 97fd27e
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
@@ -2991,8 +3233,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; general C^∞ case open; paper final'
   progress: partial
+  result: partial
+  short_title: Backward uniqueness for (Ax)′ = −x + 𝒢(x) with smooth 𝒢
+  keywords:
+  - backward uniqueness
+  - degenerate evolution equations
+  - real-analytic nonlinearities
+  - Boltzmann equation
+  - Hilbert space
+  - self-adjoint operators
   openness_file: catalog/openness/F_operators_pde.md
   target: smooth-backward-uniqueness
+  recorded: 2026-12-06 06:20 PT
+  recorded_commit: e385339
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
@@ -3006,8 +3259,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
   progress: full
+  result: disproved
+  short_title: Failure of backward uniqueness for Lipschitz 𝒢
+  keywords:
+  - backward uniqueness
+  - degenerate evolution equations
+  - Lipschitz nonlinearity
+  - finite-time extinction
+  - Kirszbraun extension
+  - Boltzmann equation
   openness_file: catalog/openness/F_operators_pde.md
   target: backward-uniqueness
+  recorded: 2026-12-05 22:39 PT
+  recorded_commit: eabddae
 - id: N183
   slug: existence-of-large-amplitude-boltzmann-shock-pro
   title: Existence of large-amplitude Boltzmann shock profiles (the "structure problem")
@@ -3412,8 +3676,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2)'
   progress: full
+  result: solved
+  short_title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2)
+  keywords:
+  - Hamming cube
+  - Beckner inequality
+  - Poincaré inequality
+  - Bellman function
+  - Hermite functions
+  - two-point inequality
   openness_file: catalog/openness/G_prob_comb.md
   target: beckner-cube
+  recorded: 2026-12-06 11:07 PT
+  recorded_commit: 26a856d
 - id: N205
   slug: sharp-constant-in-the-l-p-poincar-inequality-on
   title: Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2
@@ -3529,8 +3804,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — DKNPS theorems (exponentially many maximal paths with probability ≥ 1 − e^{−δn}) extended to countable atomic weights with E e^{t|ω|} < ∞; an exponential upper tail is necessary for this rate (for integrable weights); lower-tail condition open; paper final
   progress: partial
+  result: partial
+  short_title: Many maximal paths in last-passage percolation with countable or unbounded weights
+  keywords:
+  - last-passage percolation
+  - maximal paths
+  - directed polymers
+  - i.i.d. weights
+  - exponential moments
+  - random environment
   openness_file: catalog/openness/G_prob_comb.md
   target: lpp-weights
+  recorded: 2026-12-06 08:39 PT
+  recorded_commit: 46235b5
 - id: N212
   slug: weissler-s-conjecture-on-the-hamming-cube-comple
   title: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
@@ -3622,8 +3908,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
   progress: full
+  result: disproved
+  short_title: Monotonicity in p of the consensus time of ℓ^p-energy minimization
+  keywords:
+  - ℓ^p-energy minimization
+  - consensus time
+  - asynchronous dynamics
+  - graphs
+  - p-harmonic functions
+  - random updates
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-consensus
+  recorded: 2026-12-05 23:46 PT
+  recorded_commit: f06984b
 - id: N218
   slug: convergence-time-to-the-p-harmonic-extension-wit
   title: Convergence time to the p-harmonic extension with boundary
@@ -3637,12 +3934,23 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no |B| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a per-scale lemma. interior-only bound C_p n³D^{θ_p} log(2n/ε) for p ≥ 2, uniform in |B|; constant data: log n → log D; at p = 2 also 4n³D⌈log₂(1/ε)⌉, removing the logarithm asked about in Gan–Peres–Zuo Remark 5.6. Conjecture open; paper final'
   progress: partial
+  result: partial
+  short_title: Convergence time to the p-harmonic extension with boundary
+  keywords:
+  - p-harmonic functions
+  - ℓ^p-relaxation
+  - graphs with boundary
+  - convergence time
+  - asynchronous updates
+  - Dirichlet problem
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-boundary
   status_refs:
   - label: C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound up to a log n factor (n = all vertices)
     url: https://arxiv.org/abs/2512.05424
     locator: Thm 1.2
+  recorded: 2026-12-06 04:33 PT
+  recorded_commit: 416597a
 - id: N219
   slug: endpoint-0-local-smoothing-for-the-wave-equation
   title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
@@ -3826,8 +4134,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — negative answer: explicit counterexample on the circle and on the line; paper final'
   progress: full
+  result: disproved
+  short_title: Parseval identity for functions with disjoint spectra
+  keywords:
+  - Fourier analysis
+  - disjoint spectra
+  - Parseval identity
+  - integrable functions
+  - hereditary completeness
+  - prediction theory
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q11
+  recorded: 2026-12-06 01:33 PT
+  recorded_commit: 50b5ca2
 - id: N230
   slug: dividing-an-equilateral-triangle-into-n-congruen
   title: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
@@ -3855,8 +4174,19 @@ problems:
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — the literal question is false (limit-periodic construction); the natural bounded version remains open
   progress: partial
+  result: partial
+  short_title: Almost periodicity at the centre from almost periodicity on the circle
+  keywords:
+  - almost periodic sequences
+  - bounded analytic functions
+  - outer functions
+  - limit-periodic construction
+  - unit disc
+  - Hardy spaces
   openness_file: catalog/openness/W001_unsolved_page.md
   target: mini-observations
+  recorded: 2026-12-06 01:48 PT
+  recorded_commit: 1a36a78
 - id: N232
   slug: the-salem-ingham-inequality-in-l-p-0-p-2-for-spe
   title: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
@@ -3914,8 +4244,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² contraction; uniform bound open; paper final'
   progress: partial
+  result: partial
+  short_title: Uniform L^∞ bound for the forced dyadic chain
+  keywords:
+  - dyadic models
+  - shell models
+  - nonlinear ODE systems
+  - forced dynamics
+  - global existence
+  - growth bounds
   openness_file: catalog/openness/W001_unsolved_page.md
   target: energy-chain
+  recorded: 2026-12-06 02:49 PT
+  recorded_commit: f098716
 - id: N236
   slug: is-every-f-subset-of-the-circle-a-set-of-converg
   title: Is every F_σδ subset of the circle a set of convergence of a power series?
@@ -3946,5 +4287,16 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: for every A a partition of [0,1) into sets E_t with f_t = 1_{E_t}, λ_t = 2^{−t} gives |{M > A}| ≥ 1/2 while Σ‖f_t‖₁ = 1; the best constant for K functions is C(K) ≍ log K (≍ log log Λ for scale span Λ); also negative for λ_k = ϑ^{±k} (any ϑ > 1) and in ℝ^d; paper final'
   progress: full
+  result: disproved
+  short_title: Weak (1,1) bound for the fancy maximal function
+  keywords:
+  - maximal functions
+  - weak type (1,1)
+  - averaging operators
+  - dilations
+  - counterexample
+  - harmonic analysis
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q9
+  recorded: 2026-12-06 05:42 PT
+  recorded_commit: 925040e

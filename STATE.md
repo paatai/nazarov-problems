@@ -66,6 +66,11 @@ green / half red-half green only if our_status starts with "verified" (hostile a
 `full` / `partial`; red otherwise (no progress, `progress: none`, claims under audit). Whenever an entry becomes verified, set
 `progress` in the same edit and rebuild (the build warns if it is missing). Literature links: `solution_refs` / `status_refs`,
 each verified with scripts/check_links.py and scripts/check_link_authors.py before merging.
+Disks are rendered at width 42 everywhere (legend included). README section "Results of this project": every entry with a
+green/half disk, newest first by `recorded`; each such entry needs `result` (solved/disproved/partial), `short_title`, `keywords`
+(at least five) and `recorded` (+ `recorded_commit`). Set the first three when the entry becomes verified; after committing,
+run scripts/record_dates.py (fills `recorded` from git: first commit recording it as verified in problems.yaml or AUDIT.md) and
+rebuild. Never type dates by hand.
 
 ## Git
 Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
