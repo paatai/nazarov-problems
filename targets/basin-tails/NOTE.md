@@ -81,3 +81,8 @@ lines 46–80):
     whose petals are thin wedges (constructor A §6 (S1)). The correct statement: if $a_0$ and the $N$ neighbour sinks lie in a disc of
     fixed radius, the cost is $e^{-\frac12N^2\log N(1+o(1))}$ [conditional on Krishnapur]. Beating $N^2\log N$ requires the sinks (or the
     saddles of (F1)) to spread over a region whose radius grows with $N$.
+
+## Ledger update (coordinator, 2026-12-06 08:02 PT)
+- Hostile audit + blind reconstruction: lower bound exp(−½N² log N − 4N²) and upper bound C exp(−c√N (log N)^{3/2}) **verified (passed hostile
+  audit and blind reconstruction)**. Correction: NSV numbering in this note is off by one (long gradient curves = NSV Theorem 1.4; basin area =
+  Theorem 1.2). Krishnapur optimality remark: hostile only (with caveats). Paper launched (paper/basin-tails/). N066 updated.

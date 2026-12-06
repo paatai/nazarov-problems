@@ -1,7 +1,8 @@
-"""Monte Carlo for the local dual quantity S(p) = max_a sum_{j>=0} dens({tau = j - a}, D_j(p)) on [0,1),
-for weighted digit-sum labellings tau(x) = round(sum_i w_i eps_i(x)), eps_i = 2 b_i - 1 (b_i binary digits).
-E_p S(p) is the integral in "Lemma L" (full partition of [0,1)).  Exact up to weight discretisation (grid 1/G).
-Usage: python3 cascade_mc.py N c npaths [mode]   mode: sqrt (w_i = c*sqrt((N-i)/2)), const (w_i = c)
+"""Monte Carlo for the dyadic-model quantity S(p) = max_a sum_{j>=0} dens({tau = j - a}, D_j(p)) on [0,1)
+(equation (2.1) of the paper), for weighted digit-sum labellings tau(x) = round(sum_i w_i eps_i(x)), eps_i = 2 b_i - 1
+(b_i binary digits).  The mean over random p estimates the integral of S over [0,1) (Section 9, Table 1).
+Exact up to weight discretisation (grid 1/G).
+Usage: python3 cascade_mc.py N c npaths [mode]   mode: sqrt (w_i = c*sqrt((N-i+1)/2)), const (w_i = c)
 """
 import numpy as np, sys
 

@@ -56,7 +56,7 @@ def main():
     per = ' '.join(f'{g:.3f}({e:.3f})' for g, e in zip(gains.mean(axis=0), se))
     q1, q2, q3 = np.quantile(tot, [0.25, 0.5, 0.75])
     print(f's={s} L={L} depth={D} paths={npaths} seed={seed}: mean gain of a* per phase: {per}; '
-          f'total: mean {tot.mean():.3f} ({tot.std() / np.sqrt(npaths):.3f}), quartiles {q1:.3f} {q2:.3f} {q3:.3f}, '
+          f'total: mean {tot.mean():.6f} ({tot.std() / np.sqrt(npaths):.3f}), quartiles {q1:.3f} {q2:.3f} {q3:.3f}, '
           f'min {tot.min():.3f}')
 
 

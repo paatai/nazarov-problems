@@ -58,6 +58,12 @@ check("log2 K < 245: 6.1e-6 ln(245 ln 2) < 1e-4", mpf("6.1e-6") * log(245 * log(
 check("m < 450^2: 6.1e-6 ln((6*450^2 + 29) ln 2) < 1e-4",
       mpf("6.1e-6") * log((6 * 450 ** 2 + 29) * log(2)) < mpf("1e-4"), mpf("6.1e-6") * log((6 * 450 ** 2 + 29) * log(2)))
 check("m >= log2(K)/7 when log2 K >= 245: (x-35)/6 >= x/7 at x = 245", (245 - 35) / mpf(6) >= mpf(245) / 7)
+y0 = mpf("1e-4") / mpf("6.1e-6")
+check("Theorem C(iii): 6.1e-6 y - 1e-4 > 0 only for y = ln ln K > 1e-4/6.1e-6 = 16.39..., and there it is below "
+      "(3/344) y - 0.03 (the difference has positive slope 3/344 - 6.1e-6 and is positive at y0)",
+      mpf(3) / 344 - mpf("6.1e-6") > 0
+      and (mpf(3) / 344 * y0 - mpf("0.03")) - (mpf("6.1e-6") * y0 - mpf("1e-4")) > 0,
+      y0, mpf(3) / 344 * y0 - mpf("0.03"))
 thr = exp(mpf("1e-4") / mpf("6.1e-6")) / log(2)
 check("remark after Cor 5.1: 6.1e-6 ln ln K - 1e-4 > 0 iff log2 K > exp(1e-4/6.1e-6)/ln 2, which is > 1.9e7",
       thr > mpf("1.9e7") and mpf("6.1e-6") * log(mpf("1.9e7") * log(2)) - mpf("1e-4") < 0, thr)

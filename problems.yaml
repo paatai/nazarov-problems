@@ -896,7 +896,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (upper bound via the NSV long-gradient-curve theorem); exact order open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open'
   openness_file: catalog/openness/C1_random_zeros.md
   target: basin-tails
 - id: N067

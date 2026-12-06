@@ -91,12 +91,19 @@ Consequently the answer to Nazarov's question is negative. We note three feature
 \end{mainthm}
 
 \begin{mainthm}[lower bounds]\label{thm:C}
-For every $K\ge2$,
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $K\ge2$, $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$. Thus, by Theorem~\ref{thm:B}\textup{(i)}, $C(K)$ is of order $\log K$.
+\item For every $\Lambda\ge2$, the best constant in Theorem~\ref{thm:B}\textup{(ii)} is at least $1.56\cdot10^{-8}\log_2\log_2\Lambda-5.5\cdot10^{-7}$. Thus, by Theorem~\ref{thm:B}\textup{(ii)}, it is of order $\log\log\Lambda$.
+\item For every $K\ge2$,
 \[
 C(K)\ge6.1\cdot10^{-6}\ln\ln K-10^{-4}\qquad\text{and}\qquad C(K)\ge\tfrac3{344}\ln\ln K-0.03 .
 \]
-Both bounds are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$. Consequently, for $\Lambda\ge4$ the best constant in Theorem~\ref{thm:B}\textup{(ii)} is at least $\frac3{344}\ln\ln\log_2\Lambda-0.03$.
+Consequently, for $\Lambda\ge4$ the best constant in Theorem~\ref{thm:B}\textup{(ii)} is at least $\frac3{344}\ln\ln\log_2\Lambda-0.03$.
+\end{enumerate}
+The lower bounds for $C(K)$ in \textup{(i)} and \textup{(iii)} are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$.
 \end{mainthm}
+
+Parts (i) and (ii) are proved in Section~\ref{sec:order}: choosing the diagonal of the dyadic model with hindsight, we show that the configuration of Theorem~\ref{thm:A} with $m$ phases satisfies $|\{M\ge3.75\cdot10^{-6}\,m\}|\ge\frac1{40}$, while it uses at most $2^{6m+29}$ functions. Part (iii) follows directly from the constructions of Sections~\ref{sec:main} and~\ref{sec:stages}. Its first bound is weaker than the second wherever it is positive; we keep it as the explicit bound given by the construction of Theorem~\ref{thm:A} (Corollary~\ref{cor:loglog}).
 
 \begin{mainthm}[other sequences, $L^p$ estimates]\label{thm:D}
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -108,8 +115,6 @@ Both bounds are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K
 
 In Section~\ref{sec:dichotomy} we show that in the dyadic model behind Theorem~\ref{thm:A} the worst-case distribution function of the relevant maximal quantity is submultiplicative. Hence either its averages over $[0,1)$ are bounded uniformly over all labelled partitions, with exponential tails, or for every level $\lambda$ there are partitions for which it exceeds $\lambda$ on sets of measure arbitrarily close to~$1$; the proof of Theorem~\ref{thm:A} shows that the second alternative holds. The examples also give a negative answer in $\R^d$ for every $d$ (Remark~\ref{rem:dim}).
 
-In Section~\ref{sec:order} we revisit the configurations of Theorem~\ref{thm:A}. Choosing the diagonal of the dyadic model with hindsight, we show that the configuration with $m$ phases satisfies $|\{M\ge3.75\cdot10^{-6}\,m\}|\ge\frac1{40}$, while it uses at most $2^{6m+29}$ functions. Hence $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$ for every $K\ge2$, so that $C(K)$ is of order $\log K$ by Theorem~\ref{thm:B}(i), and the best constant in Theorem~\ref{thm:B}(ii) is of order $\log\log\Lambda$ (Theorem~\ref{thm:order} and Corollary~\ref{cor:orderspan}).
-
 \subsection{The mechanism}
 
 \emph{Dyadic model.} Let $f_t=\1_{E_t}$ with $E_t\subset[0,1)$ and $\lambda_t=2^{-t}$. For the dilation $s=2^{-a}$ the label $t$ is averaged over the interval of radius $2^{-(t+a)}$ centred at $x$, which contains the dyadic interval $D_{t+a}(x)$ of length $2^{-(t+a)}$ that contains $x$. Hence $M(x)\ge\frac12\cS(x)$, where
@@ -120,14 +125,14 @@ In Section~\ref{sec:order} we revisit the configurations of Theorem~\ref{thm:A}.
 
 \emph{Labels.} The sets $E_t$ are the level sets $\{\tau=t\}$ of $\tau(x)=\sum_iw_ib_i(x)$, a weighted sum of the binary digits $b_i(x)$ of $x$. Given the first $j$ digits, $\tau$ equals the known part $\mu_j(x)=\sum_{i\le j}w_ib_i(x)$ plus a sum of independent random terms, so $\dens(E_t,D_j(x))$ is a nearly Gaussian profile in $t$ with standard deviation $\sigma_j$ and height of order $1/\sigma_j$. Relative to the centre of this profile, diagonal $a$ moves by one unit per level, while the centre moves by $\pm w_{j+1}/2$. The weights come in $m$ phases, followed by a tail of digits of weight~$1$ that smooths the profile at the integer scale; phase $k$ consists of $n_k=s_k^2$ digits of weight $2s_k$, and $s_k$ halves from phase to phase. In phase $k$ the profile has width $\sigma_j\asymp n_k$. During the first $n_k/100$ levels of the phase a diagonal that starts near the centre stays within one standard deviation with probability at least $0.98$ (Kolmogorov's inequality), and then it collects at least $\gamma=3\cdot10^{-4}$ (Berry--Esseen gives the pointwise lower bound for the profile). Over the whole phase its random displacement has standard deviation $s_k\sqrt{n_k}=n_k$, comparable to the width; so with probability at least $1/450$ it ends the phase close to the centre of the next, four times narrower, profile. A run of $\ell$ consecutive successful phases gives $\cS\ge\gamma\ell$, and among $m$ phases such runs of length $\ell\asymp\log m$ occur with high probability. Since $\cS$ is a supremum over diagonals, one successful run suffices.
 
-\emph{Second construction.} In Section~\ref{sec:stages} the labels are level sets of a stopping time made of independent stages with geometric durations at scales $W_k\approx8^k$. Averaging over a window of diagonals reduces everything to the probability that the remaining time lies in an interval $[W_k,2W_k)$, which is bounded below during stage $k$; a long stage then gives a large value, and by independence some stage is long with high probability.
+\emph{Second construction.} In Section~\ref{sec:stages} the labels are level sets of a stopping time made of independent stages with geometric durations at scales $W_k=(3k+1)2^{3k+1}$. Averaging over a window of diagonals reduces everything to the probability that the remaining time lies in an interval $[W_k,2W_k)$, which is bounded below during stage $k$; a long stage then gives a large value, and by independence some stage is long with high probability.
 
 \subsection{Relation to other work}
 
-We are not aware of earlier work on Nazarov's question. His maximal function lies between two classical objects: for a single function it is controlled by $\MHL$, and with independent dilation parameters for the different functions it becomes $\sum_k\MHL f_k$, whose weak type constant grows like $\log K$. Theorems~\ref{thm:A} and~\ref{thm:C} show that the coupling through one parameter does not give a bound independent of $K$. By Theorem~\ref{thm:order} it does not even improve the order of growth. The case of equal $\lambda_k$ is the Hardy--Littlewood maximal theorem with Melas's sharp constant~\cite{Mel}; Lemma~\ref{lem:sum} is a version of the lemma of Stein and N.~Weiss~\cite{SW}.
+We are not aware of earlier work on Nazarov's question. His maximal function lies between two classical objects: for a single function it is controlled by $\MHL$, and with independent dilation parameters for the different functions it becomes $\sum_k\MHL f_k$, whose weak type constant grows like $\log K$. Theorems~\ref{thm:A} and~\ref{thm:C} show that the coupling through one parameter does not give a bound independent of $K$. By Theorem~\ref{thm:C}(i) it does not even improve the order of growth. The case of equal $\lambda_k$ is the Hardy--Littlewood maximal theorem with Melas's sharp constant~\cite{Mel}; Lemma~\ref{lem:sum} is a version of the lemma of Stein and N.~Weiss~\cite{SW}.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} fixes notation and proves the comparison with the dyadic model. Section~\ref{sec:upper} proves Theorem~\ref{thm:B}. Theorem~\ref{thm:A} is proved in Section~\ref{sec:main}, and Theorems~\ref{thm:C} and~\ref{thm:D} in Sections~\ref{sec:cons} and~\ref{sec:stages}. Section~\ref{sec:dichotomy} contains the dichotomy for the dyadic model. Section~\ref{sec:order} proves the lower bound of order $\log K$. Section~\ref{sec:numerics} describes the verification of the numerical constants and some numerical experiments, and Section~\ref{sec:open} lists open questions.
+Section~\ref{sec:prelim} fixes notation and proves the comparison with the dyadic model. Section~\ref{sec:upper} proves Theorem~\ref{thm:B}. Theorem~\ref{thm:A} is proved in Section~\ref{sec:main}, and Theorem~\ref{thm:D} and part (iii) of Theorem~\ref{thm:C} in Sections~\ref{sec:cons} and~\ref{sec:stages}. Section~\ref{sec:dichotomy} contains the dichotomy for the dyadic model. Section~\ref{sec:order} proves parts (i) and (ii) of Theorem~\ref{thm:C}, the lower bounds of order $\log K$ and $\log\log\Lambda$. Section~\ref{sec:numerics} describes the verification of the numerical constants and some numerical experiments, and Section~\ref{sec:open} lists open questions.
 
 \section{Preliminaries and the dyadic model}\label{sec:prelim}
 
@@ -384,7 +389,7 @@ Let $A>0$ and $\ell=\lfloor2A/\gamma\rfloor+1$, so that $\gamma\ell>2A$. Choose 
 All numerical inequalities of this section were also checked in $40$-digit arithmetic; see Section~\ref{sec:numerics}. The checks concern the arithmetic only; the inequalities that depend on $m$ were proved above for all $m$.
 \end{remark}
 
-\section{\texorpdfstring{Consequences: proofs of Theorems~\ref{thm:C} (first part) and~\ref{thm:D}}{Consequences: proofs of Theorems C (first part) and D}}\label{sec:cons}
+\section{\texorpdfstring{Consequences: proofs of Theorem~\ref{thm:D} and of part of Theorem~\ref{thm:C}(iii)}{Consequences: proofs of Theorem D and of part of Theorem C(iii)}}\label{sec:cons}
 
 \begin{corollary}\label{cor:loglog}
 For every $K\ge2$, $C(K)\ge6.1\cdot10^{-6}\ln\ln K-10^{-4}$, and the bound is realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$.
@@ -426,7 +431,7 @@ For $\lambda_k=k$ take $q=1$, $\theta=1$, $c_T=2^T$ and $k_t=2^{T-t}$. For $\lam
 In Theorem~\ref{thm:A}, $\sum_tf_t=\1_{[0,1)}$, so $\|\sum_tf_t\|_{L^p}=1$. On the other hand, $|\{M>A\}|\ge\frac12$ gives $\|M\|_{L^{p,\infty}}=\sup_{y>0}y\,|\{M>y\}|^{1/p}\ge2^{-1/p}A$ for $p<\infty$, and $\|M\|_{L^\infty}\ge A$. Let $A\to\infty$.
 \end{proof}
 
-\begin{proof}[Proof of the last assertion of Theorem~\ref{thm:C}]
+\begin{proof}[Proof of the last assertion of Theorem~\ref{thm:C}\textup{(iii)}]
 Let $\Lambda\ge4$ and $K=\lfloor\log_2\Lambda\rfloor+1\ge3$. The configurations giving the lower bounds for $C(K)$ (Corollaries~\ref{cor:loglog} and~\ref{cor:stages}) use $\lambda_t=2^{-t}$ with $t\le K-1=\lfloor\log_2\Lambda\rfloor$, so all their $\lambda$'s lie in $[\lambda_*,\Lambda\lambda_*]$ with $\lambda_*=2^{-(K-1)}$. Hence the best constant in Theorem~\ref{thm:B}(ii) is at least $\frac3{344}\ln\ln K-0.03\ge\frac3{344}\ln\ln\log_2\Lambda-0.03$, since $K>\log_2\Lambda\ge2$.
 \end{proof}
 
@@ -526,7 +531,7 @@ C(K)\ge\tfrac34A=\tfrac3{344}\bigl(\ln\ln K-\ln\ln2-\ln21\bigr)\ge\tfrac3{344}\l
 The configuration uses $\lambda_t=2^{-t}$ with $t\le N(A)\le K-1$. If $2\le K\le2^{21}$, then $\frac3{344}\ln\ln K\le\frac3{344}\ln(21\ln2)<0.0234$, and the claim is trivial.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:C}]
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(iii)}]
 Combine Corollaries~\ref{cor:loglog} and~\ref{cor:stages}; the last assertion was proved in Section~\ref{sec:cons}.
 \end{proof}
 
@@ -603,7 +608,7 @@ On $\Omega_k$, for every $j\in[J_k,h_k]$ the integer $z=j-a^*-\mu_j$ satisfies $
 \cS(x)\ge\gamma\,\nu(x),\qquad\nu=\sum_{k=1}^m\1_{\Omega_k}.
 \]
 
-\emph{Step 2: $\Prob(\Omega_k)\ge0.0536$ for each $k$.} Fix $k$. For $0\le i\le\eta n_k$ let $Z_i=\sum_{J_k<i'\le J_k+i}\xi_{i'}$, and let $\Xi_k=\sum_{h_k<i'\le J_{m+1}}\xi_{i'}$ and $d_k=J_{m+1}-h_k$. By Step~0, for $j=J_k+i$ with $0\le i\le\eta n_k$,
+\emph{Step 2: $\Prob(\Omega_k)\ge0.0534$ for each $k$.} Fix $k$. For $0\le i\le\eta n_k$ let $Z_i=\sum_{J_k<i'\le J_k+i}\xi_{i'}$, and let $\Xi_k=\sum_{h_k<i'\le J_{m+1}}\xi_{i'}$ and $d_k=J_{m+1}-h_k$. By Step~0, for $j=J_k+i$ with $0\le i\le\eta n_k$,
 \[
 Y_j(a^*)=-d_k-\Xi_k-(\eta n_k-i)-(Z_{\eta n_k}-Z_i).
 \]
@@ -613,9 +618,9 @@ The variable $\Xi_k$ is a sum of independent symmetric steps: $0.99\,n_k$ steps 
 \[
 \Var\Xi_k=0.99\,n_k^2+\sum_{k'>k}n_{k'}^2\in\bigl[0.99,\ 0.99+\tfrac1{15}\bigr]\,n_k^2,\qquad d_k=0.99\,n_k+\sum_{k'>k}n_{k'}\in\bigl[0.99,\ 0.99+\tfrac13\bigr]\,n_k .
 \]
-The event $\cE_k$ says that $\Xi_k$ lies in the window $[-d_k-0.5\,n_k,\,-d_k+0.5\,n_k]$. After division by $\sqrt{\Var\Xi_k}$, the window has length at least $1/\sqrt{0.99+1/15}>0.972816$, and all its points have modulus at most $(0.99+\frac13+0.5)/\sqrt{0.99}\le1.8326$. Its Gaussian mass is therefore at least $0.972816\,\varphi(1.8326)\ge0.0723879$. For Lemma~\ref{lem:BE}, $\sum\E|\xi|^3\le s_k\Var\Xi_k$ (all steps have size at most $s_k$), so $\sigma^{-3}\sum\E|\xi|^3\le s_k/(\sqrt{0.99}\,n_k)=1/(\sqrt{0.99}\,s_k)\le1/1989.9$, and the error is at most $2\cdot0.7975/1989.9<0.000802$. Hence $\Prob(\cE_k)\ge0.0723879-0.000802\ge0.07158$ and $\Prob(\Omega_k)\ge0.75\cdot0.07158\ge0.0536$.
+The event $\cE_k$ says that $\Xi_k$ lies in the window $[-d_k-0.5\,n_k,\,-d_k+0.5\,n_k]$. After division by $\sqrt{\Var\Xi_k}$, the window has length at least $1/\sqrt{0.99+1/15}>0.97$, and all its points have modulus at most $(0.99+\frac13+0.5)/\sqrt{0.99}\le1.8326$. Its Gaussian mass is therefore at least $0.97\,\varphi(1.8326)\ge0.0721$. For Lemma~\ref{lem:BE}, $\sum\E|\xi|^3\le s_k\Var\Xi_k$ (all steps have size at most $s_k$), so $\sigma^{-3}\sum\E|\xi|^3\le s_k/(\sqrt{0.99}\,n_k)=1/(\sqrt{0.99}\,s_k)\le1/1989.9$, and the error is at most $2\cdot0.7975/1989.9<0.000802$. Hence $\Prob(\cE_k)\ge0.0721-0.000802\ge0.0712$ and $\Prob(\Omega_k)\ge0.75\cdot0.0712=0.0534$.
 
-\emph{Step 3: a counting argument.} By Step~2, $\E\nu\ge0.0536\,m\ge\rho m$. Since $0\le\nu\le m$, we have $\E\nu\le\frac{\rho m}2+m\,\Prob(\nu\ge\frac{\rho m}2)$, so $\Prob(\nu\ge\frac{\rho m}2)\ge\frac\rho2=\frac1{40}$. By Step~1, $\cS\ge\gamma\rho m/2=7.5\cdot10^{-6}\,m$ on $\{\nu\ge\rho m/2\}$, and by Lemma~\ref{lem:transfer}, $M\ge3.75\cdot10^{-6}\,m$ there.
+\emph{Step 3: a counting argument.} By Step~2, $\E\nu\ge0.0534\,m\ge\rho m$. Since $0\le\nu\le m$, we have $\E\nu\le\frac{\rho m}2+m\,\Prob(\nu\ge\frac{\rho m}2)$, so $\Prob(\nu\ge\frac{\rho m}2)\ge\frac\rho2=\frac1{40}$. By Step~1, $\cS\ge\gamma\rho m/2=7.5\cdot10^{-6}\,m$ on $\{\nu\ge\rho m/2\}$, and by Lemma~\ref{lem:transfer}, $M\ge3.75\cdot10^{-6}\,m$ there.
 
 \emph{Step 4: the bound for $C(K)$.} The configuration has total mass $1$ and $T+1\le2^{6m+29}$ functions, and $y|\{M>y\}|\ge y/40$ for every $y<3.75\cdot10^{-6}\,m$; hence $C(T+1)\ge3.75\cdot10^{-6}\,m/40=9.375\cdot10^{-8}\,m$. Let $K\ge2$. If $\log_2K<245$, then $1.9\cdot10^{-8}\ln K<1.9\cdot10^{-8}\cdot245\ln2<3.3\cdot10^{-6}$ and there is nothing to prove. Otherwise let $m$ be the largest integer with $2^{6m+29}\le K$; as in the proof of Corollary~\ref{cor:loglog}, $m\ge\log_2K/7$, and therefore
 \[
@@ -639,8 +644,12 @@ The upper bound is Theorem~\ref{thm:B}(ii). If $\log_2\log_2\Lambda<35$, the lef
 which is at least the left-hand side.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(i)} and~\textup{(ii)}]
+Part~(i) is the last assertion of Theorem~\ref{thm:order}. For $\log_2K<245$ the bound is negative; otherwise, by Step~4 of the proof of Theorem~\ref{thm:order}, it comes from the configuration with $m$ phases, where $m$ is the largest integer with $2^{6m+29}\le K$, and this configuration uses $\lambda_t=2^{-t}$ with $t\le T\le K-1$. Part~(ii) is Corollary~\ref{cor:orderspan}.
+\end{proof}
+
 \begin{remark}
-In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, and a run of good phases is needed because a diagonal that leaves the bulk of the profile is lost. The terminal diagonal $a^*$ is not adapted, but its relative position during the first $\eta n_k$ levels of phase $k$ is determined by the digits of the phases $k,k+1,\dots,m$, whose displacements decrease geometrically. So for each phase separately it stays near the centre of the profile with probability bounded below, and linearity of expectation replaces the search for runs. The numerical constants of this section were checked as described in Section~\ref{sec:numerics}. In exact computations at toy sizes (phases with $s_k=4\cdot2^{m-k}$, a tail of $256$ unit digits, $400$ random points; script \texttt{terminal\_toy.py}), the terminal diagonal gained on average between $0.31$ and $0.36$ in every phase, and its total gain was on average $1.02$, $1.33$, $1.66$ and $1.99$ for $m=3$, $4$, $5$ and $6$. This is evidence only.
+In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, and a run of good phases is needed because a diagonal that leaves the bulk of the profile is lost. The terminal diagonal $a^*$ is not adapted, but its relative position during the first $\eta n_k$ levels of phase $k$ is determined by the digits of the phases $k,k+1,\dots,m$, whose displacements decrease geometrically. So for each phase separately it stays near the centre of the profile with probability bounded below, and linearity of expectation replaces the search for runs. The numerical constants of this section were checked as described in Section~\ref{sec:numerics}. In exact computations at toy sizes (phases with $s_k=4\cdot2^{m-k}$, a tail of $256$ unit digits, $400$ random points; script \texttt{terminal\_toy.py}), the terminal diagonal gained on average between $0.31$ and $0.36$ in every phase, and its total gain was on average $1.01$, $1.33$, $1.66$ and $1.99$ for $m=3$, $4$, $5$ and $6$. This is evidence only.
 \end{remark}
 
 \section{Verification of constants and numerical experiments}\label{sec:numerics}
@@ -648,11 +657,11 @@ In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, a
 Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper.
 
 \emph{Constants.} The script \texttt{verify\_constants.py} checks, in $40$-digit arithmetic, the numerical inequalities of Section~\ref{sec:main} ($371$ checks, all passed): the divisibility conditions and~\eqref{eq:Tsize} for $m\in\{1,2,3,10,50\}$; for every phase $k$ of these $m$, the inequalities~\eqref{eq:varbounds}, \eqref{eq:tailratio}, $0.91\,n_k\le\sqrt{V_j}$ and $u_k\le\sqrt L/9$; the constants $0.26$, $\varphi(1.0091)\ge0.2397$, $0.7975/9\le0.0887$ and $0.0377\ge\frac1{32}$ of Lemma~\ref{lem:local}, with an exact evaluation of the binomial local bound for $L\in\{2500,10^4,4\cdot10^4\}$; the constants $33.06$, $\gamma$, $\eta/0.64$, the window centre, half-width and endpoint, $\varphi(1.9347)$, $0.003084$, $1989.9$, $0.000802$, $0.002282$ and the final product of Lemma~\ref{lem:phase}; and some constants of Corollary~\ref{cor:loglog}. Its labels follow an earlier numbering, translated in the file \texttt{README.txt}; its line ``C0$<$=1 suffices'' concerns Lemma~\ref{lem:local} only (Remark~\ref{rem:C0}). The script \texttt{verify\_constants\_extra.py} checks the $m$-independent forms of~\eqref{eq:Tsize}, \eqref{eq:varbounds} and~\eqref{eq:tailratio}, the threshold $c^*$ of Remark~\ref{rem:C0}, all constants of Corollary~\ref{cor:loglog} including the two small-$K$ cases, and every constant of Section~\ref{sec:stages}.
-The script \texttt{verify\_constants\_F1.py} checks the constants of Section~\ref{sec:order}, including those of Corollary~\ref{cor:orderspan}, and evaluates, at the real parameters for $m=1,2$, the exact probability of the event $\cE_k$ of Step~2 (between $0.19$ and $0.25$, against the bound $0.07158$ used in the proof). These scripts check arithmetic only.
+The script \texttt{verify\_constants\_F1.py} checks the constants of Section~\ref{sec:order}, including those of Corollary~\ref{cor:orderspan}, and evaluates, at the real parameters for $m=1,2$, the exact probability of the event $\cE_k$ of Step~2 (between $0.19$ and $0.25$, against the bound $0.0712$ used in the proof). These scripts check arithmetic only.
 
 \emph{Small configurations in a dyadic model.} Consider masses $\mu_0,\dots,\mu_D\ge0$ on $[0,1)$ that are constant on the dyadic intervals of length $2^{-D}$, and the dyadic analogue $\max_{n\in\Z}\sum_{a=0}^D2^{n+a}\mu_a(D_{n+a}(x))$ of $M$ for $\lambda_a=2^{-a}$ (for $n+a<0$, $D_{n+a}(x)$ is read as the dyadic interval of length $2^{-(n+a)}$ containing $[0,1)$; for $n+a>D$, the masses are spread uniformly on the intervals of length $2^{-D}$). Alternating between a linear program for the masses and the choice of the maximizing $n$ at each point, from several starting points, the largest weak type ratios we found were about $1.70$ for $D=6$, $1.76$ for $D=8$ and $1.80$ for $D=10$ (the search is heuristic, and repeated runs found slightly different values); for one function the dyadic maximal operator has ratio~$1$. The coupling thus increases the constant, but at these sizes only slightly.
 
-\emph{The phase construction at toy size.} For three phases with $s=(32,16,8)$ and a tail of $L=256$ unit digits ($120$ random points, exact label laws), the mean over the points of $\max_a\sum_{j\le D}\pi_j(j-a-\mu_j)$ was $2.09$. The diagonal that is central at the start of a phase collected on average about $0.34$ during that phase, and it ended the phase close to the centre (within $\varepsilon n_{k+1}$, and within $\varepsilon\sqrt L$ after the last phase) with frequencies $0.017$, $0.058$ and $0.075$ in the three phases. The constants $\gamma=3\cdot10^{-4}$ and $q_0=1/450$ of Lemma~\ref{lem:phase} are thus very pessimistic.
+\emph{The phase construction at toy size.} For three phases with $s=(32,16,8)$ and a tail of $L=256$ unit digits ($120$ random points, exact label laws), the mean over the points of $\max_a\sum_{j\le D}\pi_j(j-a-\mu_j)$ was $2.09$. The diagonal that is central at the start of a phase collected on average about $0.34$ during that phase, and it ended the phase close to the centre (within $\varepsilon n_{k+1}$, and within $\varepsilon\sqrt L$ after the last phase) with frequencies $0.017$, $0.058$ and $0.075$ in the three phases (standard errors $0.012$, $0.021$ and $0.024$). The exact probabilities of these three events are $0.015$, $0.030$ and $0.061$ (script \texttt{block\_exact.py}). The constants $\gamma=3\cdot10^{-4}$ and $q_0=1/450$ of Lemma~\ref{lem:phase} are thus very pessimistic.
 
 \emph{Square-root cascades.} For labels $\tau=\mathrm{round}(\sum_{i\le N}w_i(2b_i-1))$ with $w_i=\sqrt{(N-i+1)/2}$ (weights rounded to multiples of $\frac18$), the quantity $\cS$ was computed exactly at $150$ random points, including the levels below the leaves. As a check of the program, Monte Carlo means over $4000$ points agree with exhaustive enumeration of all leaves to within $0.012$, for $N=8$ with these weights and for $N=10$ with the weights multiplied by $0.5$ and by $2$. Table~\ref{tab:cascade} shows that the mean of $\cS$ grows slowly with $N$.
 
@@ -673,7 +682,7 @@ $\Prob(\cS>2)$ & $0.49$ & $0.66$ & $0.69$ & $0.80$ & $0.79$\\
 \section{Open questions}\label{sec:open}
 
 \begin{question}[the constant in $C(K)\asymp\log K$]
-By Theorems~\ref{thm:B} and~\ref{thm:order}, $1.9\cdot10^{-8}\ln K-10^{-5}\le C(K)\le\CHL(1+\frac43\ln4K)$. Does $\lim_{K\to\infty}C(K)/\ln K$ exist, and what is its value? The two bounds differ by a factor of order $10^8$.
+By Theorems~\ref{thm:B} and~\ref{thm:C}, $1.9\cdot10^{-8}\ln K-10^{-5}\le C(K)\le\CHL(1+\frac43\ln4K)$. Does $\lim_{K\to\infty}C(K)/\ln K$ exist, and what is its value? The two bounds differ by a factor of order $10^8$.
 \end{question}
 
 \begin{question}[which sequences $(\lambda_k)$]
