@@ -1,0 +1,11 @@
+== Block E1: v = 1, w = (3/4) t^(-1/4) on [0,1) (floating point)
+   (1.2) at [0,2^-k) equals 2^(k/4) times its value at [0,1) (homogeneity); predicted value at [0,1): 1/2
+   levels <  8: |J|^-1 sum (D_I w)^2 <v>_I |I| / <w>_J at J = [0,1): 0.46829365
+   levels < 12: |J|^-1 sum (D_I w)^2 <v>_I |I| / <w>_J at J = [0,1): 0.49207338
+   levels < 16: |J|^-1 sum (D_I w)^2 <v>_I |I| / <w>_J at J = [0,1): 0.49801835
+   levels < 20: |J|^-1 sum (D_I w)^2 <v>_I |I| / <w>_J at J = [0,1): 0.49950459
+   levels < 24: |J|^-1 sum (D_I w)^2 <v>_I |I| / <w>_J at J = [0,1): 0.49987615
+   strict (1.2) at [0,h) >= (1/2) 2^(1/4) x (1.2) at [0,h/2): both unbounded as h -> 0; (1.3), (T0-1), (T0-2) vanish since D_I v = 0
+
+== Lemma 7.2, Propositions 7.3-7.4, Corollary 7.5 on random trees (exact arithmetic)
+   trees: 1608; exact checks: 682800; no failure

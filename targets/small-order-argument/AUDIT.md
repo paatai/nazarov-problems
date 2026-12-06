@@ -9,7 +9,13 @@ Claims (constructor_A.md, all [proved — audit pending]):
 - Open: the true rate of 1 − κ*(ρ) (between e^{−C/ρ} and 86ρ; heuristic ρ²).
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 11:50 PT (bc-ae8015e7…, `audit_hostile.md`). Pending.
+- Launched 2026-12-06 11:50 PT; finished 12:18 PT (`audit_hostile.md`). No fatal error.
+- Theorem A (κ*(ρ) ≥ 1 − 86ρ): VALID WITH FIXES; Lemma 3.2: VALID WITH FIXES; Lemma 3.1, Corollaries 5.1–5.3, §6, Lemma 7.1, Theorem B: VALID.
+  C_A recomputed: 85.19. Own numerics: no violations.
+- Novelty: Theorem A and Corollaries 5.1–5.2 NEW AS FAR AS WE CAN TELL (NS04 has no citing works in OpenAlex or zbMATH). Theorem B's κ* < 1 is
+  implicit in NS04; only the explicit bound exp(−3.85/ρ − 3.5) is new (elementary).
+- Required fixes (minor): correct Lemma 3.2's full-circle remark; prove measurability of s ↦ X(s); state C_A ≈ 85.19; apply Jensen to n − m;
+  cite Pólya peaks.
 
 ## Blind reconstruction (level 2)
 - Launched 2026-12-06 11:50 PT (bc-b207f3c0…, `blind_reconstruction.md`). Pending.

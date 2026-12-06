@@ -10,8 +10,8 @@ import time
 import threading
 from pysat.formula import IDPool
 from pysat.card import CardEnc, EncType
-from pysat.solvers import Solver
 import kgrid as K
+from ext_solver import run_cadical
 from polyiamond_tiling import cell_verts, region_tri, straight
 
 
@@ -81,19 +81,11 @@ def solve_c3(tile, L, label, time_limit=None, d3=False):
     print(f"[{label}] cells={len(cells)} placements={len(places)} orbits={len(orbits)} vars={pool.top} "
           f"clauses={len(cl)}", flush=True)
     t0 = time.time()
-    with Solver(name="cadical195", bootstrap_with=cl) as S:
-        if time_limit:
-            tm = threading.Timer(time_limit, lambda: S.interrupt())
-            tm.start()
-            ok = S.solve_limited(expect_interrupt=True)
-            tm.cancel()
-        else:
-            ok = S.solve()
-        print(f"[{label}] result={ok} time={time.time()-t0:.1f}s", flush=True)
-        if ok:
-            mdl = set(l for l in S.get_model() if l > 0)
-            chosen = [list(p) for i, o in enumerate(orbits) if y[i] in mdl for p in o]
-            return True, (cells, chosen)
+    ok, mdl = run_cadical(cl, pool.top, time_limit)
+    print(f"[{label}] result={ok} time={time.time()-t0:.1f}s", flush=True)
+    if ok:
+        chosen = [list(p) for i, o in enumerate(orbits) if y[i] in mdl for p in o]
+        return True, (cells, chosen)
     return ok, None
 
 

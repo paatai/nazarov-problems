@@ -1,0 +1,1 @@
+[7-iamond tri L=84 C3] cells=7056 placements=19683 orbits=6551 vars=137063 clauses=391542

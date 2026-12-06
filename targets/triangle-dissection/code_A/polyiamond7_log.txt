@@ -134,3 +134,10 @@ poly7#12 (U=2,D=5) tri L=49: False  cells=[('U', 0, 0), ('D', 0, 0), ('D', -1, 0
 poly7#13 (U=3,D=4) tri L=49: False  cells=[('U', 0, 0), ('D', 0, 0), ('D', -1, 0), ('D', 0, -1), ('U', 1, 0), ('D', 1, 0), ('U', 2, 0)]
 poly7#14 (U=3,D=4) tri L=49: False  cells=[('U', 0, 0), ('D', 0, 0), ('D', -1, 0), ('D', 0, -1), ('U', 1, 0), ('D', 1, 0), ('U', 1, 1)]
 poly7#15 (U=3,D=4) tri L=49: False  cells=[('U', 0, 0), ('D', 0, 0), ('D', -1, 0), ('D', 0, -1), ('U', 1, 0), ('D', 1, -1), ('U', 2, -1)]
+poly7#22 tri L=7: False
+poly7#22 tri L=49: False
+poly7#22 tri L=56: False
+poly7#22 tri L=63: False
+poly7#22 tri L=70: False
+poly7#22 tri L=77: False
+poly7#22 tri L=84: False

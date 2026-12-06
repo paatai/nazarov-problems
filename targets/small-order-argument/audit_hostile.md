@@ -70,8 +70,8 @@ I checked each step:
   2πN-periodic ω, and V over one period equals V_circle;
 - V(1/F′) ≤ V(F′)/λ².
 
-Sanity checks: F = Nθ gives W ≡ 1 against the bounds 1 − 1/N (arc version) and 1 (period version); a half-period arc gives a
-negative, hence trivial, bound. **VALID.**
+Sanity checks: F = Nθ gives W ≡ 1 against the bounds 1 − 1/N (arc version, J = [0,2π]) and 1 (period version). On an arc
+J it gives the bound |J|/2π − 1/N, against the true value |J|/2π + O(1/N). **VALID.**
 
 ### Lemma 3.2
 - **Step 1** (Chebyshev): |B|/2π ≤ μ/η. If G = ∅ then δ ≥ 1, so the claim is trivial.
@@ -133,37 +133,46 @@ negative, hence trivial, bound. **VALID.**
 - (P1): the right derivative of ψ₁ at a maximum point on [U,∞) is ≤ 0. (P2) is immediate.
 - Cor. 6.2: N′(s) ≥ n(t₀) because s/K > t₀, and H(Ks) ≤ H(K²Tt₀) ≤ (K²T)^{ρ₁}H(t₀). The inner disc costs T^{−2}.
   With T = ρ^{−1/2} one gets ℓ* ≈ (ρ/2)log(1/ρ) ≤ ℓ₀ for small ρ, and the asymptotic (C₁/2 + o(1))ρ log(1/ρ) is correct.
-- **Verdict:** VALID. Lemma 6.1 is the classical Pólya-peak device (Edrei; Edrei–Fuchs; NS04 §4 itself maximizes
-  n(r)/r^δ), which should be cited (F7).
+- **Verdict:** VALID. Lemma 6.1 is the classical Pólya-peak device (A. Edrei, J. Analyse Math. 14 (1965); NS04 §4 itself
+  maximizes n(r)/r^δ), which should be cited (F7).
 
 ### §7 Theorem B
 - **Order.** n_P(t) ≤ t^ρ/(1 − T^{−ρ}) and n_P(T^k) ≥ T^{kρ} − 1. P is a genus-0 canonical product of order ρ (Borel), and
   |M(r,f) − M(r,P)| ≤ 1. Correct. Note m_k ≥ 1 because T^{kρ} > 1.
-- **Lemma 7.1.** For j < k: 1 + (3/2)T^{k−j} ≤ 2T^{k−j}, since T^{k−j} ≥ 2. For j > k: 1 + x ≤ e^{2x}. Then
-  m_k log ϱ ≤ (T^{kρ} − 1)log ϱ, and both geometric sums give Γ. Correct for every ρ ∈ (0,1), not only ρ ≤ 1/2.
+- **Lemma 7.1.** For j < k: 1 + (3/2)T^{k−j} ≤ 2T^{k−j}, since T^{k−j} ≥ 2. For j > k:
+  1 + (3/2)T^{k−j} ≤ exp(2T^{k−j}). Then m_k log ϱ ≤ (T^{kρ} − 1)log ϱ because log ϱ < 0, and m_j ≤ T^{jρ} turns both sums
+  into T^{kρ}Γ. Correct for every ρ ∈ (0,1), not only ρ ≤ 1/2. P is holomorphic, so the sup over D_k is attained on ∂D_k;
+  that is what I tested numerically.
 - **Theorem B.** The disc {|w − 1| < sin(α/2)} lies in S_α. The D_k are disjoint because (3/2)T^k < (1/2)T^{k+1}. Choosing
-  k maximal with (1+ϱ)T^k ≤ r gives A(r,S_α,f) > c for all large r. The complement S′_α has opening 2π − α, which is
-  allowed since α ∈ (0, 2π]; if one insists on openings ≤ π, split S′_α into two sectors with the same conclusion.
-  Letting α → 0 gives κ ≤ 1 − c. Correct.
+  k maximal with (1+ϱ)T^k ≤ r gives A(r,S_α,f) > c for all large r. The complement S′_α has opening 2π − α. NS04's
+  definition (θ₁ < arg w < θ₂) allows this, and NS04 itself applies its lower bound to the complementary sector C∖S. If
+  one insists on openings ≤ π, split S′_α into two sectors; the conclusion is the same, because κ* asks for all sectors at
+  the same r. Letting α → 0 gives κ ≤ 1 − c. Correct.
 - **Explicit bound** (exact arithmetic):
-  - Γ(e^{1/ρ}, ρ) ≤ 0.92068/ρ + 1.5674 holds on ρ ∈ [0.001, 1/2]. It is tight at ρ = 1/2: 3.408699 ≤ 3.40876.
-  - Γ ≥ 1.84 there, so e^{−Γ} < 1/2.
-  - log c₀(T = e^{1/ρ}) ≥ −3.8414/ρ − 3.43 ≥ −3.85/ρ − 3.5 at every tested ρ.
-  - The limiting constant of this family is 2·min_x[x e^{−x}/(1−e^{−x})² + x] = 3.8387, consistent with "≈ 3.84".
+  - Γ(e^{1/ρ}, ρ) ≤ 0.92068/ρ + 1.5674 holds analytically for ρ ≤ 1/2: the constant part is
+    (log 2 + 2)e^{−1}/(1−e^{−1}) = 1.56735, and T^{−(1−ρ)} ≤ e^{−1}. I also checked it at 11 values ρ ∈ [0.001, 1/2]. It is
+    tight at ρ = 1/2: 3.408696 ≤ 3.40876.
+  - Γ ≥ 0.92067/ρ ≥ 1.84 there, so e^{−Γ} < 1/2.
+  - log c₀(T = e^{1/ρ}) ≥ −3.8414/ρ − 3.43 ≥ −3.85/ρ − 3.5 at every tested ρ. Analytically the bound is
+    −2(0.92068/ρ + 1.5674) − 2/ρ − 2 log(1 + e^{−1.84}) = −3.84136/ρ − 3.4296.
+  - Taking T = e^{x/ρ} and optimizing over x, the limiting constant is 2·min_x[x e^{−x}/(1−e^{−x})² + x] = 3.8387
+    (at x = 1.037), consistent with "log c₀ ≈ −3.84/ρ".
 - **Verdict:** VALID.
 
 ### §8–§9
 - §8 is correctly labelled heuristic. I checked the cage density analytically: the coefficients σ̂(n) = N(−1)^{n+1}R^n give
   log-potential −N log|z| + const in |z − 1| < R, and positivity holds iff p > 2NR/(1 − R).
-- cage.py, aligned.py and constants.py rerun to outputs identical to the saved files.
+- cage.py and aligned.py rerun to outputs identical to cage_out.txt and aligned_out.txt. constants.py reproduces the
+  numbers quoted in §5.1 and §7: refined C_A = 85.134, and ρ·log c₀ = −3.913 at ρ = 0.1 and −3.846 at ρ = 0.01.
 - Cosmetic: the rows of percircle_out.txt labelled "aligned m=… d=…" use equally spaced angles 2πj/m and are not the aligned
   construction. The §9 table correctly takes its "aligned jumps" rows from aligned_out.txt (F8).
 
 ## 2. Attacks attempted (all failed to break the proof)
-- **Mid zeros just outside the circle, where F′ is very negative.** Those θ fall in B. Measured deficiency ≤ μ/2 against a
-  bound ≥ C₁μ.
+- **Mid zeros just outside the circle, where F′ is very negative.** Those θ fall in B. Measured deficiency ≤ μ/2, against a
+  lemma bound of at least 11μ for every admissible K and η.
 - **Reflection pairs, where E_mid is constant with M ≥ 1.** These are handled by the case split; δ_obs = 0.
-- **A single near zero at q = s/K.** The true deficiency is q, against a bound ≈ 4K/((K²−1)(1−η−β)²). Consistent.
+- **A single zero (m = 0) at |a| = qs.** The true deficiency is exactly q. The lemma's bound is 4K/((K²−1)(1−η−β)²) with
+  K < 1/q, which is at least 4q. Consistent; this is the case where the lemma is tightest (ratio 0.22).
 - **Huge far sums Φ.** These enter through β and V₀; in Theorem A they are controlled by KΦ/N′ ≤ e^ℓ.
 - **Irregular n(t) with huge jumps.** Bad circles sit in log-windows of width 2 log K around the jumps. ψ is large only where
   φ′₊ ≈ 1, and there it is truncated by min{1,·} and charged to φ′₊, whose log-average is ≤ ρ.
@@ -173,12 +182,16 @@ negative, hence trivial, bound. **VALID.**
 - **percircle_audit.py** is my own implementation of Lemma 3.2's setting. It computes an exact continuous branch, the
   push-forward of the piecewise-linear interpolant with exact splitting across bin boundaries, and the minimum of the
   lemma's δ over K ∈ [2, 200] and η.
-  - 22 adversarial configurations: single near zeros, coincident near zeros, large Φ, mid zeros outside with d = 10^{−3},
-    10^{−4}, reflection pairs, aligned jumps with N′ = 20–110.
+  - 22 adversarial configurations: single zeros (m = 0), coincident zeros, large Φ, mid zeros just outside the circle
+    (d = 10^{−3}, 10^{−4}, 0.2), reflection pairs, and aligned jumps with m = 20–100.
   - 60 random mixed configurations.
-  - **No violation.** The worst ratio δ_obs/δ_lemma is 0.043 (aligned jumps: δ_obs ≈ 0.95·μ/2).
-- **smallrho_check.py** is a non-vacuous regime: ρ = 0.002, 700 zeros at log|a_k| = (log k)/ρ plus jitter, with 8 tight
-  6-zero clusters, and 24 circles with N′ = 248–444.
+  - **No violation.** The worst ratio δ_obs/δ_lemma overall is 0.22: a single zero at |a| = 0.05s with m = 0 gives
+    δ_obs = 0.0500 against 0.229.
+  - With mid zeros present, the worst ratio is 0.043 (aligned jumps, where δ_obs ≈ 0.95–0.97·μ/2). Among the random
+    configurations it is 0.035.
+- **smallrho_check.py** is a non-vacuous regime: ρ = 0.002, 700 zeros at log|a_k| = (log k)/ρ plus N(0, 0.3) jitter, with
+  random arguments. It adds 8 groups of 6 zeros with nearly equal moduli (spread 0.002 in log-radius), and uses 24 circles
+  with N′ = 248–444.
   - δ_obs ≤ 0.0095 (mean 0.0005), against Lemma 3.2 bounds of 0.0024–0.32 (all satisfied).
   - The mean of the Step-1 bound min{1, C₃ℓ} + min{1, C₂/N′} is 0.187, against C_Aρ = 0.170. So the averaging
     bookkeeping of Theorem A is of the right size.
@@ -208,7 +221,8 @@ negative, hence trivial, bound. **VALID.**
 - **F6** (2.2). Add one sentence: total variation is lower semicontinuous under pointwise convergence, so V(E_far) is at
   most the sum of the variations of its terms.
 - **F7.**
-  - §6: cite Pólya peaks (A. Edrei 1965; Edrei–Fuchs 1963) for Lemma 6.1.
+  - §6: cite Pólya peaks for Lemma 6.1: A. Edrei, "Sums of deficiencies of meromorphic functions", J. Analyse Math. 14
+    (1965), 79–107.
   - §7 Remarks: state that κ*(ρ) < 1 also follows, for ρ > 1/2, from NS04's other example (f → 1 uniformly in an angle)
     combined with the same complementary sector. So only the explicit rate, and the fact that one construction covers all
     ρ ∈ (0,1), are new.
@@ -216,19 +230,17 @@ negative, hence trivial, bound. **VALID.**
 
 ## 5. Literature (searches done 2026-12-06)
 - **Citations of NS04.**
-  - OpenAlex: the record W1769431056 (arXiv version; there is no separate journal record) has cited_by_count 0, and the
-    filter cites:W1769431056 returns 0 works.
-  - A second scholarly citation index lists 1 citing record, an unrelated departmental "Faculty publications" list.
-  - zbMATH Open API: Zbl 1076.30031 (review by M. Jarnicki, restating the three theorems). The query ci:1076.30031 returns
-    no citing documents; I validated the syntax on Zbl 0115.06203, which returns 17.
-- **arXiv API.**
-  - all:"coarse equidistribution" and abs:"argument of entire functions" each return only math/0410341.
-  - abs:"argument of an entire function" returns 0.
-  - Combinations of argument/entire/sector/"small order" return nothing relevant.
+  - OpenAlex: the only record is W1769431056 (2004, arXiv; a title search finds no separate journal record). It has
+    cited_by_count 0, and the filter for works referencing it returns 0.
+  - A second scholarly citation index lists 1 citing record, which is unrelated to the problem.
+  - zbMATH Open API: Zbl 1076.30031, reviewed by M. Jarnicki; the review only restates the results. The query
+    ci:1076.30031 returns no citing documents; I validated the syntax on Zbl 0115.06203, which returns 17.
+- **arXiv API.** all:"coarse equidistribution" and abs:"argument of entire functions" each return only math/0410341
+  (NS04 itself).
 - **Web searches** (English and Russian) on the distribution of arg f for small-order and order-zero functions, value
   distribution in sectors, Fryntov's example, cos πρ/Kjellberg/Barry, Edrei–Fuchs, Drasin, Eremenko and Hayman:
-  - Goldberg–Ostrovskii (2008 English edition): Ch. VI, "distribution of values with respect to arguments", concerns
-    a-points in angles (Krein, Edrei, Ostrovskii), not areas of preimages of sectors under arg f.
+  - Goldberg–Ostrovskii, *Value distribution of meromorphic functions*: Ch. VI concerns the distribution of a-points in
+    angles, not areas of preimages of sectors under arg f.
   - Hayman–Lingham, *Research Problems in Function Theory* (2019): no problem on areas of sector preimages.
   - The Eremenko–Langley survey (2008) and Eremenko's 2003 progress list: nothing.
   - The cos πρ literature, including a 2021 paper "On subharmonic and entire functions of small order: after Kjellberg":

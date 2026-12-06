@@ -1,0 +1,15 @@
+[('U', 0, 0), ('D', 0, 0), ('D', -1, 0), ('U', 1, 0), ('U', -1, 1), ('D', 1, -1), ('D', -2, 1)]
+[poly7#22 tri L=7] cells=49 tiles needed=7.0 placements=96 vars=716 clauses=1866
+[poly7#22 tri L=7] result=False time=0.0s
+[poly7#22 tri L=49] cells=2401 tiles needed=343.0 placements=12696 vars=99164 clauses=259410
+[poly7#22 tri L=49] result=False time=0.1s
+[poly7#22 tri L=56] cells=3136 tiles needed=448.0 placements=16854 vars=131693 clauses=344523
+[poly7#22 tri L=56] result=False time=0.2s
+[poly7#22 tri L=63] cells=3969 tiles needed=567.0 placements=21600 vars=168828 clauses=441690
+[poly7#22 tri L=63] result=False time=0.2s
+[poly7#22 tri L=70] cells=4900 tiles needed=700.0 placements=26934 vars=210569 clauses=550911
+[poly7#22 tri L=70] result=False time=0.3s
+[poly7#22 tri L=77] cells=5929 tiles needed=847.0 placements=32856 vars=256916 clauses=672186
+[poly7#22 tri L=77] result=False time=0.3s
+[poly7#22 tri L=84] cells=7056 tiles needed=1008.0 placements=39366 vars=307869 clauses=805515
+[poly7#22 tri L=84] result=False time=0.4s
