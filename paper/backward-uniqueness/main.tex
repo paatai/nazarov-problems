@@ -32,7 +32,7 @@
 \keywords{Backward uniqueness, degenerate evolution equation, finite-time extinction, Lipschitz nonlinearity, Kirszbraun--Valentine theorem}
 
 \begin{abstract}
-We consider the degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a separable Hilbert space, where $A$ is bounded, self-adjoint, injective and not boundedly invertible, and $\cG(0)=0$. Nazarov and Zumbrun proved instantaneous smoothing and exponential decay of bounded solutions when $\cG$ is smooth with small derivative. They observed that forward uniqueness of small bounded solutions holds when $\cG$ is Lipschitz with small Lipschitz constant, and asked whether backward uniqueness can fail in this class. We show that it does fail. For every $\gamma>0$ and $\eps>0$ there are a positive, compact, injective diagonal operator $A$ on $\ell^2$, a map $\cG$ with $\cG(0)=0$ and Lipschitz constant at most $\gamma$, and a $C^1$ solution $x$ with $\sup_t\|x(t)\|=\eps$ that vanishes identically after a finite time but is nonzero at every earlier time. Together with the zero solution, this violates backward uniqueness. The solution turns slowly through consecutive eigendirections of $A$ while decaying at the natural rate, and $\cG$ is obtained from the Kirszbraun--Valentine extension theorem. We also show that no nonlinearity for which this function is a solution can be differentiable at the origin, and that solutions of this spiral type are incompatible with $C^{1,\alpha}$ nonlinearities. The smooth case of the question remains open.
+We consider the degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a separable Hilbert space, where $A$ is bounded, self-adjoint, injective and not boundedly invertible, and $\cG(0)=0$. Nazarov and Zumbrun proved instantaneous smoothing and exponential decay of bounded solutions when $\cG$ is smooth with small derivative. They observed that forward uniqueness of small bounded solutions holds when $\cG$ is Lipschitz with small Lipschitz constant, and asked whether backward uniqueness can fail in this class. We show that it does fail. For every $\gamma>0$ and $\eps>0$ there are a positive, compact, injective diagonal operator $A$ on $\ell^2$, a map $\cG$ with $\cG(0)=0$ and Lipschitz constant at most $\gamma$, and a $C^1$ solution $x$ with $\sup_t\|x(t)\|=\eps$ that vanishes identically after a finite time but is nonzero at every earlier time. Together with the zero solution, this violates backward uniqueness. The solution turns slowly through consecutive eigendirections of $A$ while decaying at the natural rate, and $\cG$ is obtained from the Kirszbraun--Valentine extension theorem. We also show that no continuous nonlinearity for which this function is a solution can be differentiable at the origin, and that spirals of this type that vanish in finite time are incompatible with $C^{1,\alpha}$ nonlinearities. To our knowledge, the smooth case of the question remains open.
 \end{abstract}
 
 \maketitle
@@ -44,7 +44,7 @@ Let $\HH$ be a separable Hilbert space, let $A\colon\HH\to\HH$ be a bounded self
 \begin{equation}\label{eq:main}
 \frac{d}{dt}(Ax)=-x+\cG(x),\qquad t>0 .
 \end{equation}
-A \emph{weak $L^2_{\loc}$ solution} of \eqref{eq:main} is a function $x\in L^2_{\loc}((0,\infty);\HH)$ such that $Ax\in H^1_{\loc}((0,\infty);\HH)$ and \eqref{eq:main} holds in $L^2_{\loc}((0,\infty);\HH)$. The case of interest in \cite{NZ} is that of an operator $A$ that is one-to-one but not boundedly invertible. Then \eqref{eq:main} cannot be written as an ordinary differential equation for $x$, and the definition gives no a priori regularity of $x$ itself. This is the situation of the steady Boltzmann equation, which motivated \cite{NZ}. There $A$ is the operator of multiplication by $\xi_1/\langle\xi\rangle$ on a weighted $L^2$ space in the velocity variable $\xi$, and after some reductions the equation takes the form \eqref{eq:main} with $\cG(x)=B(x,x)$ for a bounded bilinear map $B$ \cite{MZ,PZ}; see \cite[\S4]{NZ}.
+A \emph{weak $L^2_{\loc}$ solution} of \eqref{eq:main} is a function $x\in L^2_{\loc}((0,\infty);\HH)$ such that $Ax\in H^1_{\loc}((0,\infty);\HH)$ and \eqref{eq:main} holds in $L^2_{\loc}((0,\infty);\HH)$. The case of interest in \cite{NZ} is that of an operator $A$ that is one-to-one but not boundedly invertible. Then \eqref{eq:main} cannot be written as an ordinary differential equation for $x$, and the definition gives no a priori regularity of $x$ itself. This is the situation of the steady Boltzmann equation, which motivated \cite{NZ}. There $A$ is the operator of multiplication by $\xi_1/(1+|\xi|^2)^{1/2}$ on a weighted $L^2$ space in the velocity variable $\xi$, and after some reductions the equation takes the form \eqref{eq:main} with $\cG(x)=B(x,x)$ for a bounded bilinear map $B$ \cite{MZ,PZ}; see \cite[\S4]{NZ}.
 
 The main result of \cite{NZ} (Theorem~1.3 there) is the following. Let $\cG\in C^\infty$ satisfy
 \begin{equation}\label{eq:NZhyp}
@@ -52,7 +52,7 @@ The main result of \cite{NZ} (Theorem~1.3 there) is the following. Let $\cG\in C
 \end{equation}
 Then every weak $L^2_{\loc}$ solution of \eqref{eq:main} lying in $L^\infty(0,\infty)$ is $C^\infty$ on $(0,\infty)$ and decays exponentially, together with all its derivatives. By \cite[Remark~1.2]{NZ}, the constant $\frac14$ may be replaced by any $\gamma<1$.
 
-In the last section of \cite{NZ}, the authors single out the question of backward uniqueness for \eqref{eq:main}, ``i.e., whether $L^\infty(0,+\infty)$ solutions agreeing on $t\geq t'>0$ must agree on $t>0$''. They then write \cite[\S5]{NZ}:
+In Section~5 of \cite{NZ}, the authors single out the question of backward uniqueness for \eqref{eq:main}, ``i.e., whether $L^\infty(0,+\infty)$ solutions agreeing on $t\geq t'>0$ must agree on $t>0$''. They then write:
 \begin{quote}
 We note that forward uniqueness of small $L^\infty(0,+\infty)$ solutions holds for $\mathcal{G}$ Lipschitz with small Lipschitz norm, by essentially the same argument as in step 1 of the proof of Theorem 1.3 applied to the error equation governing $e:=x_1-x_2$, where $x_1$ and $x_2$ are two solutions with $x_1(0)=x_2(0)$. This extends the result of forward uniqueness of $H^1(0,+\infty)$ solutions following from the $H^1$ stable manifold results of \cite{PZ}. Thus, an interesting preliminary question is whether backward uniqueness of small $L^\infty(0,+\infty)$ solutions can fail for the same class of Lipschitz $\mathcal{G}$ with small Lipschitz norm.
 \end{quote}
@@ -65,7 +65,7 @@ Let $\gamma>0$ and $\eps>0$. Put $\gamma_0:=\min\{\gamma,1\}$ and
 \[
 t':=\frac{16\pi^2}{\gamma_0^2}\Bigl(1-\frac{\gamma_0}{16}\Bigr).
 \]
-There exist a bounded, self-adjoint, positive, compact and injective operator $A$ on $\HH=\ell^2$ (which is therefore not boundedly invertible), a map $\cG\colon\HH\to\HH$ with $\cG(0)=0$ and
+There exist a bounded, self-adjoint, positive, compact and injective operator $A$ on the real Hilbert space $\HH=\ell^2$ (which is therefore not boundedly invertible; see Remark~\ref{rem:variants}(c) for complex scalars), a map $\cG\colon\HH\to\HH$ with $\cG(0)=0$ and
 \[
 \|\cG(u)-\cG(v)\|\le\tfrac38\gamma_0\,\|u-v\|\le\gamma\|u-v\|\qquad(u,v\in\HH),
 \]
@@ -81,18 +81,18 @@ In particular, $x_1:=x$ and $x_2:\equiv0$ are weak $L^2_{\loc}$ solutions of \eq
 Thus backward uniqueness of small $L^\infty(0,+\infty)$ solutions fails for Lipschitz $\cG$ with arbitrarily small Lipschitz constant, which answers the question quoted above. The operator is explicit: $A=\diag(1,q,q^2,\dots)$ with $q=1-\gamma_0/8$. For $\gamma\le\frac23$ the Lipschitz constant $\frac38\gamma$ is at most $\frac14$, the constant in \eqref{eq:NZhyp}. The extinction time $t'$ can be changed at will by rescaling $A$, and one operator $A$ can serve all values of $\gamma$; see Remark~\ref{rem:variants}.
 
 \subsection{Idea of the construction}
-We prescribe the solution first. Given a curve $x$ with $Ax\in C^1$, put $g:=(Ax)'+x$. A map $\cG$ with Lipschitz constant at most $\Lambda$ for which $x$ is a solution exists if and only if
+We prescribe the solution first. Given a continuous curve $x$ that vanishes for all large $t$, with $Ax\in C^1$, put $g:=(Ax)'+x$. A map $\cG$ with Lipschitz constant at most $\Lambda$ for which $x$ is a solution exists if and only if
 \begin{equation}\label{eq:chord-intro}
-\|g(s)-g(t)\|\le\Lambda\,\|x(s)-x(t)\|\qquad\text{for all } s,t .
+\|g(s)-g(t)\|\le\Lambda\,\|x(s)-x(t)\|\qquad\text{for all } s,t ,
 \end{equation}
-Necessity is obvious, and sufficiency follows from the Kirszbraun--Valentine theorem (Lemma~\ref{lem:reduction}). So the task is to find a curve that reaches $0$ in finite time and satisfies \eqref{eq:chord-intro} with a small $\Lambda$. In other words, the curve must solve the free equation $Ax'=-x$ up to a relative error of size $\Lambda$, and this error must be Lipschitz along the curve in the global sense \eqref{eq:chord-intro}.
+and then $\cG(0)=0$ automatically. Necessity is obvious, and sufficiency follows from the Kirszbraun--Valentine theorem (Lemma~\ref{lem:reduction}). So the task is to find a curve that reaches $0$ in finite time and satisfies \eqref{eq:chord-intro} with a small $\Lambda$. In other words, the curve must solve the free equation $Ax'=-x$ up to a relative error of size $\Lambda$, and this error must be Lipschitz along the curve in the global sense \eqref{eq:chord-intro}.
 
 Let $A=\diag(q^n)$ with $q=1-k$ close to $1$. The free equation damps the coordinate along $e_n$ at the rate $q^{-n}$, so it pushes the state towards the slower modes. Our solution has the form $x=\|x\|E$. The unit vector $E$ turns slowly from $e_n$ to $e_{n+1}$, then from $e_{n+1}$ to $e_{n+2}$, and so on, while $\|x\|$ decays at the natural rate $1/\ip{AE}{E}$. A rotation at angular speed $\eta/\ip{AE}{E}$ costs a forcing of relative size about $\eta$. The mismatch between the decay rates of $e_n$ and $e_{n+1}$ costs about $k$. With $\eta\le k$ the forcing is $O(k)$. Each turn takes a fixed number $L\asymp 1/k$ of $e$-foldings of $\|x\|$, and the $n$-th turn lasts a time $\asymp q^nL$. These times are summable, so $x$ passes through all the eigendirections and reaches $0$ at a finite time $t'$.
 
 The global bound \eqref{eq:chord-intro} rests on two facts (Proposition~\ref{prop:lip}). Along the curve, $\|dg\|\le 3k\,\bigl|d\|x\|\bigr|$. Moreover, $\|x(s)-x(t)\|\ge\bigl|\|x(s)\|-\|x(t)\|\bigr|$. Since $\|x\|$ is strictly decreasing, these two facts give \eqref{eq:chord-intro} with $\Lambda=3k$ at once for nearby pairs, for pairs many turns apart, and for pairs involving the extinction point $x=0$.
 
 \subsection{Discussion and related work}
-\emph{Forward uniqueness.} As recalled above, forward uniqueness holds in the Lipschitz class \cite[\S5]{NZ}. If $\Lip(\cG)\le\gamma<1$ and $e=x_1-x_2$, then
+\emph{Forward uniqueness.} As recalled above, forward uniqueness holds in the Lipschitz class \cite[\S5]{NZ}. If $\Lip(\cG)\le\gamma<1$ and $e=x_1-x_2$, then the identity $\frac{d}{dt}\ip{Ae}{e}=2\ip{(Ae)'}{e}$ for weak solutions \cite[Lemma~2.3]{NZ} gives
 \[
 \tfrac{d}{dt}\ip{Ae}{e}=-2\|e\|^2+2\ip{\cG(x_1)-\cG(x_2)}{e}\le-2(1-\gamma)\|e\|^2 ,
 \]
@@ -100,19 +100,19 @@ so the energy $\ip{Ae}{e}$ is nonincreasing and its decrease controls $\int\|e\|
 
 \emph{Degeneracy of $A$.} If $A$ has closed range, for instance if $\dim\HH<\infty$ or if $A$ is boundedly invertible, then backward uniqueness holds whenever $\Lip(\cG)<1$ (Proposition~\ref{prop:closed}). So a counterexample must be infinite-dimensional, and $0$ must be an accumulation point of the spectrum of $A$. In Theorem~\ref{thm:main} the spectrum of $A$ is $\{q^n:n\ge0\}\cup\{0\}$.
 
-\emph{Smoothness.} The map $\cG$ in Theorem~\ref{thm:main} is not smooth, and this cannot be repaired by modifying $\cG$ off the trajectory. No continuous map for which $x$ is a solution is differentiable at $0$. More generally, for every solution of the spiral type used here, no admissible nonlinearity is of class $C^{1,\alpha}$ near the origin (Proposition~\ref{prop:smooth}). Theorem~\ref{thm:main} therefore does not settle backward uniqueness under the hypotheses \eqref{eq:NZhyp} of \cite[Theorem~1.3]{NZ}. That question remains open (Section~\ref{ss:open}).
+\emph{Smoothness.} The map $\cG$ in Theorem~\ref{thm:main} is not smooth, and this cannot be repaired by modifying $\cG$ off the trajectory. No continuous map for which $x$ is a solution is differentiable at $0$. More generally, for every spiral (Definition~\ref{def:spiral}) that vanishes in finite time, no nonlinearity for which it is a solution is of class $C^{1,\alpha}$ near the origin (Proposition~\ref{prop:smooth}). Theorem~\ref{thm:main} therefore does not settle backward uniqueness under the hypotheses \eqref{eq:NZhyp} of \cite[Theorem~1.3]{NZ}. To our knowledge, that question remains open (Section~\ref{ss:open}).
 
 \emph{Classical backward uniqueness.} Backward uniqueness theorems for abstract parabolic equations go back to Lions and Malgrange \cite{LM} and to the logarithmic convexity method of Agmon and Nirenberg \cite{AN1,AN2}; see also Bardos and Tartar \cite{BT}, Ghidaglia \cite{Gh}, Kukavica \cite{Ku}, and Escauriaza, Seregin and \v{S}ver\'ak \cite{ESS} for a version in half-spaces motivated by the regularity theory of the Navier--Stokes equations. These results concern equations $u'+\mathcal A(t)u=f$ with a symmetric principal part $\mathcal A(t)$ that is regular in $t$ (for instance Lipschitz) and a perturbation $f$ of lower order. Let $A>0$, let $K=A^{-1}$, and let $x_1,x_2$ be two solutions of \eqref{eq:main}. Then $w=A^{1/2}(x_1-x_2)$ satisfies, formally, $w'=-K^{1/2}(I-M(t))K^{1/2}w$, where $M(t)$ is any operator with $\|M(t)\|\le\Lip(\cG)$ and $M(t)(x_1-x_2)=\cG(x_1)-\cG(x_2)$. The perturbation $K^{1/2}M(t)K^{1/2}$ is of the same order as the principal part. It is not symmetric in general, and for Lipschitz $\cG$ it has no regularity in $t$. So those theorems do not apply, and Theorem~\ref{thm:main} shows that in this generality backward uniqueness indeed fails.
 
 \emph{Cascades.} Our mechanism, a cascade through infinitely many modes in finite time, has a long history in non-uniqueness constructions. Pli\'s \cite{Pl} constructed a uniformly elliptic equation with H\"older continuous coefficients without unique continuation. Miller \cite{Mi1,Mi2,Mi3} constructed uniformly parabolic equations in self-adjoint divergence form,
 \[
-u_t=\operatorname{div}\bigl((I+P(t,\zeta))\nabla u\bigr),\qquad \zeta\in\R^2,
+u_t=\operatorname{div}\bigl((I+Q(t,\zeta))\nabla u\bigr),\qquad \zeta\in\R^2,
 \]
-whose coefficients are smooth in $\zeta$ and H\"older continuous in $t$, and whose ellipticity ratio can be taken arbitrarily close to $1$. These equations have smooth solutions that vanish identically for $t\ge T$ but are nonzero before. The solutions and coefficients are $2\pi$-periodic in $\zeta_1$ and $\zeta_2$, and in the $n$-th of infinitely many time steps of summable lengths, the solution passes from a multiple of $\cos(\lambda_n\zeta_1)e^{-\lambda_n^2t}$ to a multiple of $\cos(\lambda_{n+1}\zeta_2)e^{-\lambda_{n+1}^2t}$ \cite{Mi2}. Related constructions are due to Mandache \cite{Ma} and Filonov \cite{Fi} for elliptic equations in divergence form. Del Santo and Prizzi \cite{DP1} showed that Osgood continuity in time of the coefficients is the sharp condition for backward uniqueness of parabolic operators; see also \cite{DP2}.
+whose coefficients are smooth in $\zeta$ and H\"older continuous in $t$, and whose ellipticity ratio can be taken arbitrarily close to $1$. These equations have smooth solutions that vanish identically for $t\ge T_*$ but are nonzero before. The solutions and coefficients are $2\pi$-periodic in $\zeta_1$ and $\zeta_2$, and in the $n$-th of infinitely many time steps of summable lengths, the solution passes from a multiple of $\cos(\lambda_n\zeta_1)e^{-\lambda_n^2t}$ to a multiple of $\cos(\lambda_{n+1}\zeta_2)e^{-\lambda_{n+1}^2t}$ \cite{Mi2}. Related constructions are due to Mandache \cite{Ma} and Filonov \cite{Fi} for elliptic equations in divergence form. Del Santo and Prizzi \cite{DP1} showed that Osgood continuity in time of the coefficients is the sharp condition for backward uniqueness of parabolic operators; see also \cite{DP2}.
 
-Miller's example can be written in the form considered here. The mean of $u$ over the torus $\mathbb T^2=(\R/2\pi\mathbb Z)^2$ is conserved and $u$ vanishes for $t\ge T$, so $u(t)$ lies in the space $L^2_0(\mathbb T^2)$ of mean-zero functions. On this space, let $K=-\Delta$, $A=K^{-1}$ and $x=K^{1/2}u$. The map $U=\nabla K^{-1/2}$ is an isometry from $L^2_0(\mathbb T^2)$ into $L^2(\mathbb T^2;\R^2)$, and $U^*=-K^{-1/2}\operatorname{div}$. A short computation then turns Miller's equation into
+Miller's example can be written in the form considered here. (As the title of \cite{Mi1} indicates, Miller also treated ordinary differential equations in Hilbert space; the reformulation below, with a fixed operator $A$, is the one adapted to \eqref{eq:main}.) The mean of $u$ over the torus $\mathbb T^2=(\R/2\pi\mathbb Z)^2$ is conserved and $u$ vanishes for $t\ge T_*$, so $u(t)$ lies in the space $L^2_0(\mathbb T^2)$ of mean-zero functions. On this space, let $K=-\Delta$, $A=K^{-1}$ and $x=K^{1/2}u$. The map $U=\nabla K^{-1/2}$ is an isometry from $L^2_0(\mathbb T^2)$ into $L^2(\mathbb T^2;\R^2)$, and $U^*=-K^{-1/2}\operatorname{div}$. A short computation then turns Miller's equation into
 \[
-\tfrac{d}{dt}(Ax)=-x-M(t)x,\qquad M(t)=U^*P(t)\,U,\qquad \|M(t)\|\le\sup_\zeta\|P(t,\zeta)\| ,
+\tfrac{d}{dt}(Ax)=-x-M(t)x,\qquad M(t)=U^*Q(t)\,U,\qquad \|M(t)\|\le\sup_\zeta\|Q(t,\zeta)\| ,
 \]
 with $A$ positive, compact, injective and not boundedly invertible. So the \emph{linear, non-autonomous} analogue of the question of Nazarov and Zumbrun already has a negative answer by Miller's work. What Theorem~\ref{thm:main} adds is an \emph{autonomous} nonlinearity $\cG$, globally Lipschitz with small constant. By Lemma~\ref{lem:reduction}, such a $\cG$ exists exactly when the trajectory satisfies the global chord condition \eqref{eq:chord-intro}. We do not know whether Miller's solutions satisfy it; our trajectory is designed so that it does. The extension step uses Kirszbraun's theorem \cite{Ki} in the Hilbert-space form due to Valentine \cite{Va}; see \cite[Chapter~1]{BL}. We are not aware of earlier examples of backward non-uniqueness for an autonomous equation of the form \eqref{eq:main} with a globally Lipschitz nonlinearity of small Lipschitz constant.
 
@@ -124,7 +124,7 @@ All Hilbert spaces are separable, and $\ip{\cdot}{\cdot}$ denotes the inner prod
 Let $H_1,H_2$ be real Hilbert spaces, let $S\subseteq H_1$ be nonempty, and let $f\colon S\to H_2$ satisfy $\|f(u)-f(v)\|\le\Lambda\|u-v\|$ for all $u,v\in S$. Then there is $F\colon H_1\to H_2$ with $F|_S=f$ and $\|F(u)-F(v)\|\le\Lambda\|u-v\|$ for all $u,v\in H_1$.
 \end{theorem}
 
-Kirszbraun \cite{Ki} proved this for $H_1=H_2=\R^n$, and Valentine \cite{Va} for arbitrary Hilbert spaces; see also \cite[Chapter~1]{BL}. No regularity of $S$ is required, and the Lipschitz constant is preserved; both facts are used below. A complex Hilbert space is a real Hilbert space for the inner product $\operatorname{Re}\ip{\cdot}{\cdot}$, with the same norm, so Theorem~\ref{thm:KV} also yields Lipschitz extensions between complex Hilbert spaces.
+Kirszbraun \cite{Ki} proved this for finite-dimensional Euclidean spaces, and Valentine \cite{Va} for arbitrary Hilbert spaces; see also \cite[Chapter~1]{BL}. No regularity of $S$ is required, and the Lipschitz constant is preserved; both facts are used below. A complex Hilbert space is a real Hilbert space for the inner product $\operatorname{Re}\ip{\cdot}{\cdot}$, with the same norm, so Theorem~\ref{thm:KV} also yields Lipschitz extensions between complex Hilbert spaces.
 
 \begin{lemma}[Reduction]\label{lem:reduction}
 Let $A$ be a bounded operator on $\HH$ and let $t'>0$. Let $x\colon[0,\infty)\to\HH$ be continuous, with $x(t)=0$ for $t\ge t'$ and $Ax\in C^1([0,\infty);\HH)$, and put $g:=(Ax)'+x$. Suppose that for some $\Lambda\ge0$
@@ -180,8 +180,7 @@ For all $\ell\in[0,L]$:
 \item[(a)] $P(0)=P(L)=0$;
 \item[(b)] $|P(\ell)|\le\frac{12}7k$;
 \item[(c)] $|P'(\ell)|\le\frac{85}{147}k$;
-\item[(d)] $|P(\ell)-P'(\ell)|\le\frac{337}{147}k<3k$;
-\item[(e)] $|P(L/2)|\ge k$.
+\item[(d)] $|P(\ell)-P'(\ell)|\le\frac{337}{147}k<3k$.
 \end{enumerate}
 \end{lemma}
 
@@ -204,11 +203,6 @@ As in (b), the first term has norm at most $\eta(k\sigma+\eta)\le\frac32k^2$. Th
 \]
 
 (d) By (b) and (c), $|P-P'|\le(\frac{12}7+\frac{85}{147})k=\frac{337}{147}k$.
-
-(e) At $\ell=L/2$ we have $\phi=\frac\pi4$, $\sigma=\frac12$ and $\eta=k$. Since $a\le1$,
-\[
-|P|^2\ge|W|^2=\tfrac12\bigl(\tfrac k2+k\bigr)^2+\tfrac12\bigl(\tfrac k2+qk\bigr)^2\ge\tfrac98k^2\ge k^2. \qedhere
-\]
 \end{proof}
 
 \subsection{The curve}
@@ -311,16 +305,16 @@ For all $s,t\ge0$,
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: derivative bound against the radial speed.} The function $h$ is continuous on $[0,\infty)$ and $C^1$ on each $J_n$, with $\dot h=\eps e^{-\Theta}(\dot\Gamma-\Gamma)$. By Lemma~\ref{lem:curve}(b), $\|\dot h(\Theta)\|\le3k\eps e^{-\Theta}$. Let $0\le\Theta_1\le\Theta_2<\infty$. The interval $[\Theta_1,\Theta_2]$ meets only finitely many $J_n$, so the fundamental theorem of calculus on each piece gives
+\emph{Step 1: derivative bound against the radial speed.} The function $h$ is continuous on $[0,\infty)$ and $C^1$ on each $J_n$, with $\dot h=\eps e^{-\Theta}(\dot\Gamma-\Gamma)$. By Lemma~\ref{lem:curve}(b), $\|\dot h(\Theta)\|\le3k\eps e^{-\Theta}$. Let $0\le\theta_1\le\theta_2<\infty$. The interval $[\theta_1,\theta_2]$ meets only finitely many $J_n$, so the fundamental theorem of calculus on each piece gives
 \begin{equation}\label{eq:radial}
-\|h(\Theta_2)-h(\Theta_1)\|\le\int_{\Theta_1}^{\Theta_2}3k\eps e^{-\Theta}\,d\Theta=3k\bigl(\eps e^{-\Theta_1}-\eps e^{-\Theta_2}\bigr).
+\|h(\theta_2)-h(\theta_1)\|\le\int_{\theta_1}^{\theta_2}3k\eps e^{-\Theta}\,d\Theta=3k\bigl(\eps e^{-\theta_1}-\eps e^{-\theta_2}\bigr).
 \end{equation}
 
 \emph{Step 2: all pairs.} Let $s<t$.
 
-If $t<t'$, put $\Theta_1=\Theta(s)<\Theta_2=\Theta(t)$. By Lemma~\ref{lem:regularity}(a),(c), \eqref{eq:radial} and the triangle inequality,
+If $t<t'$, put $\theta_1=\Theta(s)<\theta_2=\Theta(t)$. By Lemma~\ref{lem:regularity}(a),(c), \eqref{eq:radial} and the triangle inequality,
 \[
-\|g(s)-g(t)\|=\|h(\Theta_1)-h(\Theta_2)\|\le3k\bigl(\|x(s)\|-\|x(t)\|\bigr)\le3k\,\|x(s)-x(t)\| .
+\|g(s)-g(t)\|=\|h(\theta_1)-h(\theta_2)\|\le3k\bigl(\|x(s)\|-\|x(t)\|\bigr)\le3k\,\|x(s)-x(t)\| .
 \]
 This covers pairs in the same epoch and pairs arbitrarily many epochs apart.
 
@@ -342,9 +336,9 @@ Suppose that $A$ has closed range, and that $\Lip(\cG)<1$. Let $x_1,x_2$ be weak
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal K:=\ker A$ and $\mathcal R:=\mathcal K^\perp=\operatorname{ran}A$, with orthogonal projections $P_{\mathcal K}$ and $P_{\mathcal R}$. The restriction $A_{\mathcal R}$ of $A$ to $\mathcal R$ is a bounded bijection of $\mathcal R$ with bounded inverse. Let $x$ be a weak solution, and write $x=u+v$ with $u=P_{\mathcal R}x$ and $v=P_{\mathcal K}x$. Since $Ax=A_{\mathcal R}u$ takes values in $\mathcal R$, we have $u=A_{\mathcal R}^{-1}Ax\in H^1_{\loc}((0,\infty);\mathcal R)$. So $u$ has an absolutely continuous representative, and $P_{\mathcal K}(Ax)'=0$.
+Let $\mathcal K:=\ker A$ and $\mathcal R:=\mathcal K^\perp=\operatorname{ran}A$, with orthogonal projections $\Pi_{\mathcal K}$ and $\Pi_{\mathcal R}$. The restriction $A_{\mathcal R}$ of $A$ to $\mathcal R$ is a bounded bijection of $\mathcal R$ with bounded inverse. Let $x$ be a weak solution, and write $x=u+v$ with $u=\Pi_{\mathcal R}x$ and $v=\Pi_{\mathcal K}x$. Since $Ax=A_{\mathcal R}u$ takes values in $\mathcal R$, we have $u=A_{\mathcal R}^{-1}Ax\in H^1_{\loc}((0,\infty);\mathcal R)$. So $u$ has an absolutely continuous representative, and $\Pi_{\mathcal K}(Ax)'=0$.
 
-Applying $P_{\mathcal K}$ to \eqref{eq:main} gives $v=P_{\mathcal K}\cG(u+v)$ almost everywhere. For each $u\in\mathcal R$, the map $v\mapsto P_{\mathcal K}\cG(u+v)$ is a contraction of $\mathcal K$. Its fixed point $\psi(u)$ depends on $u$ in a Lipschitz way, with constant $\Lip(\cG)/(1-\Lip(\cG))$, and $v=\psi(u)$ almost everywhere. Since $Ax=A_{\mathcal R}u$ with $A_{\mathcal R}$ bounded, $(Ax)'=A_{\mathcal R}u'$. Applying $P_{\mathcal R}$ to \eqref{eq:main} therefore gives $u'=\Phi(u):=A_{\mathcal R}^{-1}\bigl(-u+P_{\mathcal R}\cG(u+\psi(u))\bigr)$ almost everywhere, where $\Phi$ is Lipschitz.
+Applying $\Pi_{\mathcal K}$ to \eqref{eq:main} gives $v=\Pi_{\mathcal K}\cG(u+v)$ almost everywhere. For each $u\in\mathcal R$, the map $v\mapsto \Pi_{\mathcal K}\cG(u+v)$ is a contraction of $\mathcal K$. Its fixed point $\psi(u)$ depends on $u$ in a Lipschitz way, with constant $\Lip(\cG)/(1-\Lip(\cG))$, and $v=\psi(u)$ almost everywhere. Since $Ax=A_{\mathcal R}u$ with $A_{\mathcal R}$ bounded, $(Ax)'=A_{\mathcal R}u'$. Applying $\Pi_{\mathcal R}$ to \eqref{eq:main} therefore gives $u'=\Phi(u):=A_{\mathcal R}^{-1}\bigl(-u+\Pi_{\mathcal R}\cG(u+\psi(u))\bigr)$ almost everywhere, where $\Phi$ is Lipschitz.
 
 For the two given solutions, $d:=u_1-u_2$ is absolutely continuous and vanishes on $[t',\infty)$. Hence $\|d(t)\|\le\Lip(\Phi)\int_t^{t'}\|d\|$ for $0<t\le t'$, so $d=0$ by Gronwall's inequality. Then $x_i=u_i+\psi(u_i)$ almost everywhere gives $x_1=x_2$.
 \end{proof}
@@ -379,26 +373,30 @@ Let $\eps>0$ and $\alpha_0>0$. For $n\ge0$ let $k_n\in(0,1)$ and $L_n>0$ with $\
 \end{definition}
 
 \begin{proposition}\label{prop:smooth}
-Let $x$ be a spiral with $t'<\infty$, and let $\cF\colon\ell^2\to\ell^2$ be a continuous map such that $\frac{d}{dt}(Ax)=-x+\cF(x)$ almost everywhere on $(0,t')$. Suppose that $\cF$ is Fr\'echet differentiable at $0$, and put $M:=D\cF(0)$ and $\beta(r):=\sup_{0<\|z\|\le r}\|\cF(z)-Mz\|/\|z\|$. Then:
+Let $x$ be a spiral with $t'<\infty$, and let $\cF\colon\ell^2\to\ell^2$ be a continuous map such that $\frac{d}{dt}(Ax)=-x+\cF(x)$ almost everywhere on $(0,t')$. Suppose that $\cF$ is Fr\'echet differentiable at $0$, and put $M_0:=D\cF(0)$ and $\beta(r):=\sup_{0<\|z\|\le r}\|\cF(z)-M_0z\|/\|z\|$. Then:
 \begin{enumerate}
 \item[(a)] $k_n\le6\beta(r_n)$ for every $n$; in particular $k_n\to0$;
 \item[(b)] $\int_0^\delta\beta(r)^2\,\frac{dr}{r}=\infty$ for every $\delta>0$.
 \end{enumerate}
-Consequently, if $\inf_nk_n>0$, as for the solution of Theorem~\ref{thm:main}, then no continuous $\cF$ for which $x$ is a solution is differentiable at $0$. In general, no such $\cF$ satisfies $\|\cF(z)-Mz\|\le C\|z\|\bigl(\log\frac1{\|z\|}\bigr)^{-p}$ near $0$ with $p>\frac12$; for no $\alpha>0$ is such an $\cF$ of class $C^{1,\alpha}$ near $0$; and no such $\cF$ has a bounded second derivative near $0$.
+Consequently, if $\inf_nk_n>0$, as for the solution of Theorem~\ref{thm:main}, then no continuous $\cF$ for which $x$ is a solution is differentiable at $0$. In general, no such $\cF$ satisfies $\|\cF(z)-M_0z\|\le C\|z\|\bigl(\log\frac1{\|z\|}\bigr)^{-p}$ near $0$ with $p>\frac12$; for no $\alpha>0$ is such an $\cF$ of class $C^{1,\alpha}$ near $0$; and no such $\cF$ has a bounded second derivative near $0$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 0.} On $J_n$ the vectors $E$ and $\dot E$ lie in $\operatorname{span}\{e_n,e_{n+1}\}$, on which $A$ acts as $\alpha_n\diag(1,q_n)$, and $\ip{AE}{E}\ge\alpha_{n+1}>0$. The proofs of Lemma~\ref{lem:curve}(a),(c), of the statements about $\Theta(\cdot)$ in Lemma~\ref{lem:time}, and of Lemma~\ref{lem:regularity}(b),(c) on $[0,t')$ used only these facts and $\phi'=0$ at the endpoints. They therefore apply with $(k,q,\phi,q^n)$ replaced by $(k_n,q_n,\phi_n,\alpha_n)$ on $J_n$. Thus $x\in C^1([0,t');\ell^2)$, and $(Ax)'+x=\eps e^{-\Theta}\Gamma(\Theta)$ at $\Theta=\Theta(t)$, where on $J_n$ the vector $\Gamma$ is given by \eqref{eq:E} and \eqref{eq:P} with $(k,q,\phi)$ replaced by $(k_n,q_n,\phi_n)$. The two sides of $\cF(x(t))=(Ax)'(t)+x(t)$, which holds almost everywhere, are continuous on $[0,t')$. Hence
+\emph{Step 0.} On $J_n$ put $\eta:=\phi_n'(\ell)$, $\sigma:=\sin\phi_n\cos\phi_n$ and $a:=1-k_n\sin^2\phi_n\in[q_n,1]$, and define $W$, $P$ and $\Gamma$ by \eqref{eq:P} and \eqref{eq:E} with $(k,q,\phi)$ replaced by $(k_n,q_n,\phi_n)$. The vectors $E$ and $\dot E$ lie in $\operatorname{span}\{e_n,e_{n+1}\}$, on which $A$ acts as $\alpha_n\diag(1,q_n)$. The computations in the proof of Lemma~\ref{lem:curve} use only this and the boundary values of $\phi_n$ and $\phi_n'$, so they give the following facts: $E\in C^1([0,\infty);\ell^2)$, with $\dot E=\eta E_n^\perp$ on $J_n$ (part (a)); and $\ip{AE}{E}=\alpha_na\in[\alpha_{n+1},\alpha_n]$ on $J_n$, together with identity \eqref{eq:key} (part (c)). Hence $\tau$ is a $C^1$ bijection of $[0,\infty)$ onto $[0,t')$ with $C^1$ inverse $\Theta(\cdot)$. The chain rule, as in the proof of Lemma~\ref{lem:regularity}(b),(c) on $[0,t')$, gives $x\in C^1([0,t');\ell^2)$ and $(Ax)'+x=\eps e^{-\Theta}\Gamma(\Theta)$ at $\Theta=\Theta(t)$. The two sides of $\cF(x(t))=(Ax)'(t)+x(t)$, which holds almost everywhere, are continuous on $[0,t')$. Hence
 \[
 \cF\bigl(\eps e^{-\Theta}E(\Theta)\bigr)=\eps e^{-\Theta}\Gamma(\Theta)\qquad\text{for all }\Theta\ge0 .
 \]
 At the nodes $\Gamma=0$, so $\cF(r_ne_n)=0$. Since $r_n\to0$ and $\cF$ is continuous, $\cF(0)=0$. The function $\beta$ is nondecreasing, and $\beta(r)\to0$ as $r\downarrow0$.
 
-\emph{Step 1 (lower bound).} On $J_n$ we have $\eta=\phi_n'\ge0$ and $\sigma\ge0$, so $0\le k_n\sigma+q_n\eta\le k_n\sigma+\eta$. As in the proof of Lemma~\ref{lem:P}(b), $\|\Gamma\|=|W|/a\ge|W|\ge k_n\sigma+q_n\eta$.
-
-\emph{Step 2 (upper bound).} We have $\|Me_n\|=\|\cF(r_ne_n)-Mr_ne_n\|/r_n\le\beta(r_n)$, and similarly $\|Me_{n+1}\|\le\beta(r_{n+1})\le\beta(r_n)$. For $\Theta\in J_n$ the point $y=\eps e^{-\Theta}E(\Theta)$ satisfies $\|y\|\le r_n$, so
+\emph{Step 1 (lower bound).} On $J_n$ we have $\eta=\phi_n'\ge0$ and $0\le\phi_n\le\frac\pi2$, so $\sigma\ge0$ and $k_n\sigma+\eta\ge k_n\sigma+q_n\eta\ge0$. Hence
 \[
-\|\Gamma(\Theta)\|=\frac{\|\cF(y)\|}{\|y\|}\le\|ME(\Theta)\|+\beta(r_n)\le\|Me_n\|+\|Me_{n+1}\|+\beta(r_n)\le3\beta(r_n).
+|W|^2=\sin^2\phi_n\,(k_n\sigma+\eta)^2+\cos^2\phi_n\,(k_n\sigma+q_n\eta)^2\ge(k_n\sigma+q_n\eta)^2 ,
+\]
+and, since $a\le1$, $\|\Gamma\|=|P|=|W|/a\ge k_n\sigma+q_n\eta$.
+
+\emph{Step 2 (upper bound).} We have $\|M_0e_n\|=\|\cF(r_ne_n)-M_0r_ne_n\|/r_n\le\beta(r_n)$, and similarly $\|M_0e_{n+1}\|\le\beta(r_{n+1})\le\beta(r_n)$. For $\Theta\in J_n$ the point $y=\eps e^{-\Theta}E(\Theta)$ satisfies $\|y\|\le r_n$, so
+\[
+\|\Gamma(\Theta)\|=\frac{\|\cF(y)\|}{\|y\|}\le\|M_0E(\Theta)\|+\beta(r_n)\le\|M_0e_n\|+\|M_0e_{n+1}\|+\beta(r_n)\le3\beta(r_n).
 \]
 
 \emph{Proof of (a).} At a point of $J_n$ where $\phi_n=\frac\pi4$ we have $\sigma=\frac12$, and Steps 1 and 2 give $\frac{k_n}2\le3\beta(r_n)$.
@@ -416,21 +414,27 @@ L_n\ge\frac{\pi q_n}{6\,\beta(r_n)}\ge\frac{\pi}{12\,\beta(r_n)}\ge\pi .
 \]
 Let $D:=\{n\ge n_*:\ b_{n+1}<b_n/2\}$, with elements $n_1<n_2<\cdots$. Then $b_{n_{i+1}}\le b_{n_i+1}<b_{n_i}/2$, so $\sum_{n\in D}b_n\le2b_{n_1}<\infty$. Hence $\sum_{n\ge N,\,n\notin D}b_n=\infty$ for every $N\ge n_*$. For $n\notin D$ we have $b_{n+1}^2/b_n\ge b_n/4$. Summing over $n\ge N$ with $n\notin D$ gives $\int_0^{r_N}\beta(r)^2\,dr/r=\infty$ for every $N\ge n_*$, and (b) follows since $r_N\to0$.
 
-\emph{Consequences.} If $\inf k_n>0$, then (a) contradicts $\beta(r)\to0$. Next, $\int_0^\delta(\log\frac1r)^{-2p}\frac{dr}r<\infty$ for $p>\frac12$ and $\delta<1$, so the logarithmic bound would contradict (b). If $\|D\cF(z)-D\cF(0)\|\le C\|z\|^\alpha$ near $0$, then $\cF(z)-Mz=\int_0^1(D\cF(sz)-D\cF(0))z\,ds$ gives $\beta(r)\le Cr^\alpha$, which again contradicts (b). A bounded second derivative on a ball gives this with $\alpha=1$.
+\emph{Consequences.} If $\inf k_n>0$, then (a) contradicts $\beta(r)\to0$. Next, $\int_0^\delta(\log\frac1r)^{-2p}\frac{dr}r<\infty$ for $p>\frac12$ and $\delta<1$, so the logarithmic bound would contradict (b). If $\|D\cF(z)-D\cF(0)\|\le C\|z\|^\alpha$ near $0$, then $\cF(z)-M_0z=\int_0^1(D\cF(sz)-D\cF(0))z\,ds$ gives $\beta(r)\le Cr^\alpha$, which again contradicts (b). A bounded second derivative on a ball gives this with $\alpha=1$.
 \end{proof}
 
 \begin{remark}[Scope]\label{rem:scope}
-Proposition~\ref{prop:smooth} shows that the smoothness required by \cite[Theorem~1.3]{NZ} fails for the solution of Theorem~\ref{thm:main}, and for every spiral. It does not say that every counterexample to backward uniqueness must be non-smooth. A smooth counterexample, if one exists, would need a genuinely different geometry. Note also that Steps~0 and~1 of the proof do not use differentiability. They show that every continuous $\cF$ for which a spiral is a solution satisfies $\|\cF(y)-\cF(0)\|\ge\frac{k_n}2\|y\|$ at the points $y=\eps e^{-\Theta}E(\Theta)$ with $\phi_n(\Theta-\Theta_n)=\frac\pi4$. Hence $\Lip(\cF)\ge\sup_nk_n/2$, so a spiral with a small Lipschitz constant needs eigenvalue ratios $q_n$ close to $1$.
+Proposition~\ref{prop:smooth} shows that the smoothness required by \cite[Theorem~1.3]{NZ} fails for the solution of Theorem~\ref{thm:main}, and for every spiral with $t'<\infty$. It does not say that every counterexample to backward uniqueness must be non-smooth. A smooth counterexample, if one exists, would need a genuinely different geometry. Note also that the identity in Step~0 and the bound in Step~1 of the proof use neither differentiability nor $t'<\infty$. They show that every continuous $\cF$ for which a spiral is a solution satisfies $\|\cF(y)-\cF(0)\|\ge\frac{k_n}2\|y\|$ at the points $y=\eps e^{-\Theta}E(\Theta)$ with $\phi_n(\Theta-\Theta_n)=\frac\pi4$. Hence $\Lip(\cF)\ge\sup_nk_n/2$, so a spiral with a small Lipschitz constant needs eigenvalue ratios $q_n$ close to $1$. For the solution of Theorem~\ref{thm:main} this gives $\Lip(\cG)\ge k/2=\gamma_0/16$, so the constant $\frac38\gamma_0$ there is optimal for this trajectory up to a factor $6$.
 \end{remark}
 
 \begin{remark}[Variable ratios]\label{rem:variable}
-The obstruction in (a) disappears when $k_n\to0$ slowly. For instance, take $k_n=3/(n+N_0)$ with $N_0=\lceil72/\gamma\rceil$, $0<\gamma\le1$, $L_n=\pi^2/(4k_n)$, and cosine profiles. Then $\alpha_n\le(N_0/(n+N_0))^3$ and $L_n\asymp n$, so $t'<\infty$. The argument of Proposition~\ref{prop:lip} shows that the data along the tail $\{x(t):\Theta(t)\ge\Theta_N\}\cup\{0\}$ are $3k_N$-Lipschitz. Gluing Kirszbraun--Valentine extensions of these tails by a partition of unity in $\|z\|$ subordinate to the annuli $r_{N+1}\le\|z\|\le r_N$ produces a map $\cF$ for which $x$ is a solution, with $\Lip(\cF)\le\frac78\gamma$, $D\cF(0)=0$ and $\|\cF(z)\|\le17\bigl(\log\frac\eps{\|z\|}\bigr)^{-1/2}\|z\|$ near $0$. Thus the exponent $2$ in Proposition~\ref{prop:smooth}(b) cannot be improved within the family of spirals. We omit the details.
+The obstruction in (a) disappears when $k_n\to0$ slowly. Let $0<\gamma\le1$, $\alpha_0:=1$, $N_0:=\lceil72/\gamma\rceil$, $k_n:=3/(n+N_0)\le\gamma/24$ and $L_n:=\pi^2/(4k_n)=\pi^2(n+N_0)/12$, with cosine profiles $\phi_n(\ell)=\frac\pi4(1-\cos\frac{\pi\ell}{L_n})$. Then $\alpha_n\le(N_0/(n+N_0))^3$, so $t'<\infty$. One can show that there is a map $\cF$ for which $x$ is a solution, with $\Lip(\cF)\le\frac78\gamma$ and $\|\cF(z)\|\le17\bigl(\log\frac\eps{\|z\|}\bigr)^{-1/2}\|z\|$ for $\|z\|\le r_1$; in particular $D\cF(0)=0$. Thus the exponent $2$ in Proposition~\ref{prop:smooth}(b) cannot be improved within the family of spirals.
+
+We sketch the construction. Lemma~\ref{lem:P} applies on each $J_n$ with $(k,L)=(k_n,L_n)$. So the argument of Proposition~\ref{prop:lip} shows that the data on the $N$-th tail $\{x(t):\Theta(t)\ge\Theta_N\}\cup\{0\}$, which consists of $0$ and all trajectory points with $\|z\|\le r_N$, are $3k_N$-Lipschitz. Let $\cF_N$ be a Kirszbraun--Valentine extension of these data, so that $\cF_N(0)=0$. Let $\lambda_N$ be the affine function on $[r_{N+1},r_N]$ with $\lambda_N(r_N)=0$ and $\lambda_N(r_{N+1})=1$. Put $\cF:=\cF_0$ on $\{\|z\|\ge r_1\}$, $\cF(0):=0$, and
+\[
+\cF(z):=\cF_{N-1}(z)+\lambda_N(\|z\|)\bigl(\cF_N(z)-\cF_{N-1}(z)\bigr)\qquad\text{for }r_{N+1}\le\|z\|\le r_N,\ N\ge1 .
+\]
+The definitions agree on the spheres $\|z\|=r_N$. Equivalently, $\cF=\sum_N\psi_N(\|z\|)\cF_N$ for a partition of unity in which $\psi_0$ is supported in $\{\|z\|\ge r_2\}$ and $\psi_N$, for $N\ge1$, in the annulus $r_{N+2}\le\|z\|\le r_N$; consecutive annuli overlap. On the annulus $r_{N+1}\le\|z\|\le r_N$ only $\cF_{N-1}$ and $\cF_N$ are used, and both interpolate the data at the trajectory points there. Hence $\cF$ interpolates all the data, and $x$ is a solution for $\cF$. On that annulus $\Lip(\cF_N-\cF_{N-1})\le6k_{N-1}$, $\|\cF_N-\cF_{N-1}\|\le6k_{N-1}r_N$ and $\Lip\lambda_N\le2/r_N$ (as $r_{N+1}\le r_N/2$), so $\cF$ is $21k_{N-1}$-Lipschitz there. Splitting a segment at the finitely many spheres $\|z\|=r_N$ that it crosses (or at $0$) gives $\Lip(\cF)\le21k_0\le\frac78\gamma$. Finally, on that annulus $\|\cF(z)\|\le3k_{N-1}\|z\|\le\frac{18}{N+N_0}\|z\|$ and $\log\frac\eps{\|z\|}\le\Theta_{N+1}\le\frac{\pi^2}{12}(N+N_0)^2$. This gives the bound on $\|\cF(z)\|$, since $18\pi/\sqrt{12}<17$.
 \end{remark}
 
 \subsection{Open problems}\label{ss:open}
-\emph{The smooth case.} Let $A$ be bounded, self-adjoint, injective and not boundedly invertible, and let $\cG\in C^\infty$ satisfy \eqref{eq:NZhyp}. Must two solutions of \eqref{eq:main} in $L^\infty(0,\infty)$ that agree on $[t',\infty)$ agree on $(0,\infty)$? This is the question of backward uniqueness raised in \cite[\S5]{NZ}, and it remains open. By Proposition~\ref{prop:smooth}, spirals cannot answer it negatively. In the smooth case, the difference $e=x_1-x_2$ of two bounded solutions satisfies $\frac{d}{dt}(Ae)=-e+M(t)e$ with $M(t)=\int_0^1D\cG(x_2+s e)\,ds$. By \cite[Theorem~1.3]{NZ}, $M$ is $C^1$ in $t$ on $[t_0,\infty)$ for every $t_0>0$. However, $M(t)$ need not be self-adjoint, and $A$ need not be positive; in the Boltzmann application the multiplier $\xi_1/\langle\xi\rangle$ takes both signs. So the classical results \cite{LM,AN1,AN2,BT,Gh,Ku} do not apply directly.
+\emph{The smooth case.} Let $A$ be bounded, self-adjoint, injective and not boundedly invertible, and let $\cG\in C^\infty$ satisfy \eqref{eq:NZhyp}. Must two solutions of \eqref{eq:main} in $L^\infty(0,\infty)$ that agree on $[t',\infty)$ agree on $(0,\infty)$? This is the question of backward uniqueness raised in \cite[\S5]{NZ}, and to our knowledge it remains open. By Proposition~\ref{prop:smooth}, it cannot be answered negatively by a spiral that vanishes in finite time, paired with the zero solution. In the smooth case, the difference $e=x_1-x_2$ of two bounded solutions satisfies $\frac{d}{dt}(Ae)=-e+M(t)e$ with $M(t)=\int_0^1D\cG(x_2+s e)\,ds$. By \cite[Theorem~1.3]{NZ}, $M$ is $C^1$ in $t$ on $[t_0,\infty)$ for every $t_0>0$. However, $M(t)$ need not be self-adjoint, and $A$ need not be positive; in the Boltzmann application the multiplier $\xi_1/(1+|\xi|^2)^{1/2}$ takes both signs. So the classical results \cite{LM,AN1,AN2,BT,Gh,Ku} do not apply directly.
 
-\emph{Intermediate regularity.} Can backward uniqueness fail for $\cG\in C^1$ with $\sup\|D\cG\|\le\gamma<1$? For spirals with $\inf_nk_n>0$ this is excluded by Proposition~\ref{prop:smooth}. One may try to combine slowly decaying $k_n$, as in Remark~\ref{rem:variable}, with profiles all of whose derivatives vanish at the endpoints, which makes $\Theta\mapsto\eps e^{-\Theta}\Gamma(\Theta)$ smooth. We do not know whether the resulting data admit a $C^1$ extension with small derivative.
+\emph{Intermediate regularity.} Can backward uniqueness fail for $\cG\in C^1$ with $\sup\|D\cG\|\le\gamma<1$? A counterexample built from a spiral that vanishes in finite time and has $\inf_nk_n>0$ is excluded by Proposition~\ref{prop:smooth}. One may try to combine slowly decaying $k_n$, as in Remark~\ref{rem:variable}, with profiles all of whose derivatives vanish at the endpoints, which makes $\Theta\mapsto\eps e^{-\Theta}\Gamma(\Theta)$ smooth. We do not know whether the resulting data admit a $C^1$ extension with small derivative.
 
 \emph{Prescribed operators.} Our operator depends on $\gamma$ only through the ratio $1-\gamma_0/8$ of consecutive eigenvalues, and by Remark~\ref{rem:scope}, spirals need such ratios close to $1$. Whether backward uniqueness can fail, with a small Lipschitz constant, for a prescribed operator, for example one with lacunary spectrum such as $\diag(2^{-n})$, or the indefinite multiplication operator of the Boltzmann application, is not addressed here.
 
@@ -446,7 +450,7 @@ S.~Agmon and L.~Nirenberg, \emph{Properties of solutions of ordinary differentia
 S.~Agmon and L.~Nirenberg, \emph{Lower bounds and uniqueness theorems for solutions of differential equations in a Hilbert space}, Comm. Pure Appl. Math. \textbf{20} (1967), 207--229.
 
 \bibitem{BT}
-C.~Bardos and L.~Tartar, \emph{Sur l'unicit\'e r\'etrograde des \'equations paraboliques et quelques questions voisines}, Arch. Rational Mech. Anal. \textbf{50} (1973), 10--25.
+C.~Bardos and L.~Tartar, \emph{Sur l'unicit\'e r\'etrograde des \'equations paraboliques et quelques questions voisines}, Arch. Ration. Mech. Anal. \textbf{50} (1973), 10--25.
 
 \bibitem{BL}
 Y.~Benyamini and J.~Lindenstrauss, \emph{Geometric Nonlinear Functional Analysis, Vol.~1}, Amer. Math. Soc. Colloq. Publ. \textbf{48}, Amer. Math. Soc., Providence, RI, 2000.
@@ -488,7 +492,7 @@ K.~Miller, \emph{Non-unique continuation for certain ODE's in Hilbert space and 
 K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in selfadjoint divergence form with H\"older continuous coefficients}, Bull. Amer. Math. Soc. \textbf{79} (1973), 350--354.
 
 \bibitem{Mi3}
-K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch. Rational Mech. Anal. \textbf{54} (1974), 105--117.
+K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch. Ration. Mech. Anal. \textbf{54} (1974), 105--117.
 
 \bibitem{NZ}
 F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet. Relat. Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862.

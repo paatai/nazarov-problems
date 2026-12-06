@@ -95,3 +95,11 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   independently found the same Melnikov/Mergelyan non-degeneracy mechanism (convergent evidence).
 - 2026-12-06 00:45 PT — Theorem A **[proved — verified]** (hostile VALID WITH FIXES applied + blind VALID). Theorem B pending (constructor B,
   computation, killer still running).
+- 2026-12-06 00:55 PT — Killer (`killer.md`): K1 double adjacency REALIZED: g_δ = (z²+1)e^{−(1/2+δ)z²+z⁴} has a degree-2 maximum at 0 with
+  saddles ±√δ each joined to both zeros ±i; robust under small perturbations ⇒ positive probability for the GEF ⇒ E N_0 < 8/3 (one step,
+  continuity of strong unstable manifolds, cited). Loop saddles: OPEN (none in 13,108 GEF saddles; consistent local model exists).
+  K2: densities, no saddle connections (proof must use COMPLEX perturbation coefficients — with real coefficients connections occur:
+  76 in 150 real-coefficient samples), ascending separatrices end at maxima, mass transport, N ≤ S, M ≤ deg: all SURVIVE.
+  KILLED inference: "similarly E^0 M < 8" does NOT follow from double adjacency (it never gives M < deg). REPAIR: skeleton loops (a saddle
+  whose two ascending separatrices reach the same maximum; e.g. g = z e^{cz}) force M ≤ deg − 1 at the outer maximum; observed at ~8% of
+  maxima. So Theorem B should be stated as: E N_0 < 8/3 (via double adjacency) and Palm E M < 8 (via skeleton loops).

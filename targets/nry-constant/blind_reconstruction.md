@@ -251,3 +251,101 @@ explicit (Lemma B). The Cauchy–Crofton average over shears (Lemma C) then remo
 ## Phase 2: comparison with `constructor_A.md`
 
 (Written after Phase 1 above was complete.)
+
+**Verdict: VALID. Level 1.** My independent reconstruction proves the same theorem (same constant, same sextic, not
+attained, 1/12 not best) with a different mechanism. Every analytic step of constructor A that I checked by hand is
+correct. All of A's explicit numbers reproduce with my own code. The conclusion of A's computer-assisted Lemma F
+follows from my own one-dimensional certificate.
+
+### P2.1 Statement and precise problem
+* Both write-ups solve the same problem: the supremum of c_p − c_a over the sets Ω₀ of admissible Ω.
+* A's class 𝒬 (strip condition) equals my 𝒦. By A's Lemma 0(a), the strip condition says that E₀ is a longest chord.
+  For a concave profile that means ℓ is nondecreasing.
+* A's Lemma 0(c) is my Lemma 0(b): attach a thin triangle on the right.
+* Both remove the vertical left side of the extremal pentagons by passing to hexagons.
+* κ agrees in all 32 digits I printed, and the polynomial is identical.
+
+### P2.2 Mechanisms compared
+1. *From finite height to the limit problem.*
+   * A uses the pointwise lifting identity R1. The finite width ε = 1/ℓ is absorbed into
+     h = ½(g₋(u) + g₊(λ)) > 0.
+   * I average over vertical shears (Lemma C, a Cauchy–Crofton identity) and bound each tall measure.
+   * A's "wide limit" (ℓ = |E₀| → ∞) is my "tall limit" (vertical dilation H → ∞).
+   * A's class 𝒞 is exactly my tall data, with w = ℓ′ and h = e/2. As ε → 0, h → α⁻ + β⁻. A's conditions
+     "h nondecreasing, w + h nonincreasing" are my Lemma A.
+   * Conversely, every (w, h) ∈ 𝒞 is the tall data of the body with u′ = −h, v′ = −(w + h). This is the equality
+     case of my Lemma B. Its tall functional equals A's J₀(w, h). I checked this symbolically for the whole family
+     behind A's formula (4.1).
+2. *Solving the limit problem.*
+   * A moves unused kinks of W to x = 0 (R2) and applies the Markov–Krein two-atom bound (R3). This leaves a
+     3-parameter rational function J(s, t, c), and A certifies J ≤ κ by 3D branch-and-bound (Lemma F, two
+     certificates).
+   * I solve the inner maximization over shears exactly for each profile (Lemma B: the value is
+     Φ(ℓ) = p*(ℓ)/2 − c_ℓ). I then prove Φ ≤ κ by linear-programming duality over the generators 1 and h_s. This
+     leaves one polynomial inequality in one variable, P ≥ 0, which I certify with exact algebra and ball arithmetic.
+3. *Origin of the sextic.* The same polynomial appears in three ways:
+   * in A, as the elimination of the critical point of J(s, t, 0) through p₆;
+   * in mine, as the double-root condition disc_z P = 23887872·κ⁸·S(κ);
+   * in mine, as a factor of the critical-value resultant κ⁵(9κ² − 12κ + 1)S(κ) of the pentagon family.
+4. *Non-attainment.*
+   * A: equality in F and R3, together with the form n′ = m_h + βδ₁ from R2, forces h = s*·1_{[−t*,0)}. This
+     contradicts h > 0.
+   * Mine: Lemma B is strict for steep shears, i.e. for θ near π/2.
+   * Both arguments are valid and independent.
+
+### P2.3 Independent confirmation of A's computer-assisted step
+* Every point (s, t, c) of A's domain F is J₀(w, h) for some (w, h) ∈ 𝒞, namely w = c + s·1_{(−1,−t)} and
+  h = s·1_{(−t,0)}, as A notes after (4.1).
+* So my Lemmas B and D give J ≤ κ on F without any 3D search. That is, the inequality in A's Lemma F follows from my
+  1D certificate.
+* My argument does not cover the uniqueness part of Lemma F (equality only at (s*, t*, 0)), which A uses for
+  non-attainment. Non-attainment itself is proved independently in my Part 1.
+* Combining A's R1 with my Lemmas B and D also gives a short complete proof. Since h > 0 everywhere, Lemma B is
+  strict, which yields the strict bound F(K) < κ directly.
+* I also reran A's `code/certify_bb.py` and `code/certify_bb2.py` without modifying them. Both exit with status 0
+  and reproduce A's logs:
+  * certificate 1: 113,105 boxes plus 1,929 slab boxes, smallest lower bound 4.9·10⁻¹⁰, Hessian region on 302
+    sub-boxes;
+  * certificate 2: 143,665 boxes.
+  * They took about 125 s and 131 s here, not the "about 30 s" A states. I did not audit their code line by line.
+
+### P2.4 Hand checks of A's analytic steps (all correct)
+* **R1.**
+  * Identity: w + 2h = √(ε²+u²) + √(ε²+λ²).
+  * h is nondecreasing, and w + h = ½(g₊(u) + g₋(λ)) is nonincreasing.
+  * w ≥ 0 is exactly the strip condition.
+* **R2.**
+  * The moment identities for 1 − A, M_a + ½, ∫w, H and X, including ∫_{−1}^{r−1}(1−x²)dx = r² − r³/3.
+  * μ_w ≥ μ_h follows from w + h being nonincreasing.
+  * 2r² ≤ r²(3−r) and r² ≤ r on [0, 1], and H and X do not see the atom at r = 1.
+* **R3.**
+  * Moments 0, 1 and 2 match.
+  * β′ ≥ 0 by Cauchy–Schwarz.
+  * (r − r₀)²(r − 1) ≤ 0 on [0, 1].
+  * ∂Ψ/∂m₃ = 1/(6A) > 0.
+  * The equality case is support on {r₀, 1}.
+* **F(i).** J(s, 1, c) = c(4−3c−2s)/(12(1+s)(2−c)) ≤ c(4−3c)/(12(2−c)). The maximum (2−√3)/3 is attained at
+  c = 2 − 2/√3.
+* **F(ii).**
+  * c_a ≥ −½ follows from m₃ ≤ m₂.
+  * The numerator (1 − A) + t·s(1 − t) is at most 3/2.
+  * The bound s ≤ 16 holds on {st ≤ 8} ∩ F because st ≥ s − 1 there.
+* **§6.2.** The equality chain forces n′ = s*·δ_{1−t*}.
+* **§6.3.** The bound ‖h − s·1_{(−t,0)}‖_∞ ≤ ε holds.
+
+### P2.5 Numbers reproduced with my own code (`blind_code/phase2_check_A.py`)
+* A's Examples 1, 1′, 2 and 3 agree in every digit printed (0.0887471484…, 0.0886507478…, 0.0901416404…,
+  0.0901876894…). For Example 1, c_a = −79301/203700.
+* The task's "explicit hexagon ≈ 0.08875" is A's Example 1. My own explicit example gives 0.0888776….
+* A's pentagon face J(s, t, 0) equals my F(k, τ) identically, and A's full formula (4.1) equals my tall functional.
+* A's t* (the root of p₆) equals my τ* = −s₀, and σ(t*) equals my k*.
+* A's optimizer table (c_a*, c_p*, A*/ℓ, P*/ℓ, a*) is reproduced from my extremal profile ℓ₀ to 30 digits.
+* c_p* = p₀/2 exactly, as the equality case of Lemma B predicts.
+* A's minimal polynomials of s* and a* vanish at my k* and a* (residuals below 10⁻⁴³).
+
+### P2.6 Minor remarks (no effect on validity)
+* A's Example 3 and the pentagons P_ℓ have a vertical left side, so they lie in 𝒬 but not in the paper's class. A says
+  so, and states sharpness for the paper's class through the hexagon modification.
+* The Galois group claim (S₆) is computational and marked "not used". I did not check it.
+* A's statement that "(**) concerns exactly 𝒬" is a reading of the paper's proof. The precise problem and its answer
+  do not depend on it, because A's Lemma 0(d) and my Lemma 0 give the same supremum over the paper's class.

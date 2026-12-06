@@ -451,3 +451,30 @@ and the fact that $K(\cdot)$ is non-increasing, so loss phases never precede loc
 * `code_A/check_constants.py` — checks Prop. 2.11 and the $p=2$ bounds of Theorem A on a dense grid ($10^3\le n\le10^7$, plus spot values
   up to $10^{12}$).
 * `code_A/check_L2.py` — checks (C2a), (C2b), (C3a) and $P_3$ of Theorem B for $n\in[10^9,10^{16}]$ (all hold from $4\cdot10^{10}$ on).
+
+
+## Post-audit fix (applied by the coordinator, 2026-12-06 00:50 PT; verbatim from audit_hostile.md §4)
+
+**F1 (required, minor, fully specified).** In §3.5, replace the sentence "$B$, the (C2b) left side over $N$, the loss in (C3a), $40/k$,
+$N/T\approx1/(\theta\sqrt n)$ and $e^{-L^2N/(4T)}\le e^{-\sqrt n/(4\theta)}$ are all decreasing in $n$ on this range". As written it is
+false: $B(n)=\lceil0.22n\rceil/n+0.02+\lceil8\ln n\rceil\lceil\sqrt n\rceil/(n+1)$ and $N/T=N/\lfloor\theta N\sqrt n\rfloor$ have
+ceiling and floor jumps. Replace it with these monotone majorants, valid for all $n\ge4\cdot10^{10}$:
+
+| Quantity | Monotone majorant |
+|---|---|
+| $B$ | $\le0.24+\frac1n+\frac{(8\ln n+1)(\sqrt n+1)}{n+1}$, decreasing for $n\ge10$ |
+| $2T/(N\sqrt n)$ | $\le2\theta$ |
+| $N/T$ | $\le1/(\theta\sqrt n-1/N)$ |
+| $40/k$ | $\le40/(0.22n)$ |
+| $e^{-L^2N/(4T)}$ | $\le e^{-\sqrt n/(4\theta)}$ |
+| (C2b) LHS$/N$ | $\le\big[\frac{e^{-0.0008\sqrt n}}{1-e^{-0.0008}}+2.85(\sqrt n+1)^{0.97}n^{-4}\big]\big[(n+\sqrt n+1)(\sqrt n+2)\big(\ln(16(\sqrt n+2)(n+\sqrt n+1))+1\big)+1\big]$ |
+
+Each majorant is monotone in $n$. At $n=4\cdot10^{10}$ they give the following, with every displayed digit unchanged from the reported
+values (for $B$, the reported 0.24098 is the exact value; the majorant is $1.5\cdot10^{-6}$ larger):
+* $B\le0.2409815$;
+* $a_T\ge0.2601933$;
+* $P_3\ge0.0763434$;
+* (C2b) LHS$/N\le4.99\cdot10^{-20}$.
+
+I evaluated all of them on a geometric grid (ratio $1.05$) from $4\cdot10^{10}$ to $10^{24}$, and every condition held. Beyond that,
+each majorant tends monotonically to its limit: $B\to0.24$, $a_T\to ae^{-0.1}=0.26543$, $P_3\to0.086443$, and (C2b) LHS $\to0$.

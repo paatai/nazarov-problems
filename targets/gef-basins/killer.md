@@ -202,15 +202,17 @@ Why real-symmetric constructions of loop saddles fail [heuristic + numerical]:
   (median 0.57).
 - exp11 tried pushing the end pair onto the axis, which would turn the separatrix into a loop if the dip survived.
   In 36/36 attempts the dip was destroyed (it is the pair's own dip).
-- exp4: 0 loops among 1062 real dips of the real GEF.
+- exp4: 0 loops among 1 071 real dips of the real GEF (every upper separatrix ended at a non-real zero; no
+  inconclusive traces).
 
 Other families tried (all **[failed]** to produce a loop):
 - exp1, $ze^{cz^3/3}$: the outer real saddle's separatrices escape to $\infty$.
 - exp2, $ze^{\alpha z+\beta z^2/2}$ ($|\beta|<1$; at most 4 critical points): no loop saddle at the zero in any of
   the 462 scanned configurations with two saddles.
-- exp5, threefold $z\exp(H(z^3))$ with prescribed max–saddle–max profile on the ray $\arg z=0$: the vertical
-  separatrix of the middle critical point is confined to the sector $0<\arg z<\pi/3$, where $0$ is the only zero, and
-  it never ended at $0$ for any design on the grid.
+- exp5/exp5b, threefold $z\exp(H(z^3))$, $H$ cubic, with prescribed critical points $x_m<x_s<x_2$ on the ray
+  $\arg z=0$, $x_s$ a dip: the vertical separatrix of $x_s$ is confined to the sector $0<\arg z<\pi/3$, where $0$ is
+  the only zero. In all 1 311 designs it escaped to $\infty$ (only 11 designs make both $x_m,x_2$ genuine maxima; in
+  the others they are saddles, which does not matter for the loop property).
 - exp12, $z(z-b)e^{cz+dz^3}$ with an island-plus-ring design: 400 configurations, 34 dips; every separatrix escaped
   through the cubic's sectors.
 
@@ -316,15 +318,17 @@ $\xi_j$ does.
 | exp | what | result |
 |---|---|---|
 | 3, 7 | pitchfork double adjacency $g_\delta$; detector validation; perturbations | double adjacency for $\delta=10^{-3},3\cdot10^{-3},10^{-2}$; robust whenever the 3 critical points survive |
-| 4 | real GEF ($N=160$), real dips $q>1$ | 0 loops / 1062 dips |
+| 4 | real GEF ($N=160$), real dips $q>1$; 9 runs (seeds 1, 11–18) | 0 loops / 1 071 dips |
 | 6 | complex GEF, 800 samples | 13 108 saddles, 3 266 max; 0 loops, 0 double adjacencies; densities match C1 |
 | 8 | real GEF saddle connections | 76 in 150 samples (C2 fails for real coefficients) |
 | 9 | $ze^{cz}$ | skeleton loop, enclosed area $\pi$ to $2\cdot10^{-6}$ |
 | 10 | complex GEF, full graph ($S,N,\deg,M$); 200 samples, statistics in $\lvert z\rvert<3$, critical points in $\lvert z\rvert<4.6$; only zeros/maxima with complete polygons counted | 1 797 zeros: mean $S=2.6633$ ($8/3=2.6667$), $N=S$ always; $S$-distribution $\{1:45,2:716,3:839,4:193,5:4\}$. 48 skeleton loops (0.080 per maximum). 464 complete maxima: 15 with $M<\deg$ (degrees 10–20; 14 at a detected skeleton loop). 0 loop saddles, 0 double adjacencies. Densities 0.4239 / 0.1054 |
 | 11, 11b | push conjugate pair to the axis | 0/36; dips always captured by their own pair |
-| 1, 2, 5, 12 | designed families | no loop saddle |
+| 1, 2, 5/5b, 12 | designed families | no loop saddle (exp2: 462 two-saddle configurations; exp5b: 1 311 designs, all escape) |
 
-Precision: DOP853 with rtol $10^{-10}$ to $10^{-11}$; zeros identified by Newton to $10^{-13}$.
+Precision: DOP853 with rtol $10^{-10}$ to $10^{-11}$; zeros identified by Newton to $10^{-13}$. In exp10, 4 of
+roughly 11 000 ascending traces (all saddles in $|z|<4.6$) failed to reach a maximum; the zeros and maxima whose
+polygons involve them fail the completeness checks and were excluded.
 Truncation at $N=160$–$170$ terms: the relative error of $f$ is below $10^{-40}$ on $|z|\le4.6$ (where critical points
 are located) and below $10^{-8}$ on $|z|\le9$ (the tracing cut-off). Numerics are evidence only.
 
@@ -337,3 +341,9 @@ are located) and below $10^{-8}$ on $|z|\le9$ (the tracing cut-off). Numerics ar
 3. Do not claim loop saddles exist (OPEN). Do not quote numerical gaps for $8/3-\mathbb E N_0$ beyond "positive, below
    about $10^{-3}$ numerically".
 4. In C2 state explicitly that complex coefficient perturbations are used. The real-coefficient analogue is false.
+5. Cross-check with `computation.md` (independent code): it also finds no loop and no double edge (about
+   $1.5\times10^6$ saddles), pendant zeros $\mathbb P(S=1)=0.02545$ (exp10: $45/1797=0.025$), and the same model
+   $ze^{\beta z}$ for what it calls bridges (= skeleton loops here). Its suggestion to prove that the zero–saddle graph
+   is a.s. simple is **false for double edges** by Lemma K3. That configuration needs a near-pitchfork (perturbation
+   tolerance about $\delta^{3/2}$), so its probability is presumably tiny, which is consistent with both null counts
+   **[heuristic]**. Only the loop half of that suggestion is still viable.

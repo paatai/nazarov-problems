@@ -1,0 +1,275 @@
+\begin{thebibliography}{10}
+
+\bibitem{at07}
+R.~J. Adler and J.~E. Taylor.
+\newblock {\em Random fields and geometry}.
+\newblock Springer Monographs in Mathematics. Springer, New York, 2007.
+
+\bibitem{bbks86}
+J.~M. Bardeen, J.~R. Bond, N.~Kaiser, and A.~S. Szalay.
+\newblock The statistics of peaks of {G}aussian random fields.
+\newblock {\em Astrophys. J.}, 304:15--61, 1986.
+
+\bibitem{bg17}
+V.~Beffara and D.~Gayet.
+\newblock Percolation of random nodal lines.
+\newblock {\em Publ. Math. Inst. Hautes \'{E}tudes Sci.}, 126:131--176, 2017.
+
+\bibitem{bmm20}
+D.~Beliaev, M.~McAuley, and S.~Muirhead.
+\newblock On the number of excursion sets of planar {G}aussian fields.
+\newblock {\em Probab. Theory Related Fields}, 178(3-4):655--698, 2020.
+
+\bibitem{bmm20a}
+D.~Beliaev, M.~McAuley, and S.~Muirhead.
+\newblock Smoothness and monotonicity of the excursion set density of planar
+  {G}aussian fields.
+\newblock {\em Electron. J. Probab.}, 25:Paper No. 93, 37, 2020.
+
+\bibitem{bmm22}
+D.~Beliaev, M.~McAuley, and S.~Muirhead.
+\newblock Fluctuations of the number of excursion sets of planar {G}aussian
+  fields.
+\newblock {\em Probab. Math. Phys.}, 3(1):105--144, 2022.
+
+\bibitem{bmm23}
+D.~Beliaev, M.~McAuley, and S.~Muirhead.
+\newblock A central limit theorem for the number of excursion set components of
+  {G}aussian fields.
+\newblock {\em Ann. Probab.}, 52(3):882--922, 2024.
+
+\bibitem{bmr20}
+D.~Beliaev, S.~Muirhead, and A.~Rivera.
+\newblock A covariance formula for topological events of smooth {G}aussian
+  fields.
+\newblock {\em Ann. Probab.}, 48(6):2845--2893, 2020.
+
+\bibitem{bgt87}
+N.~H. Bingham, C.~M. Goldie, and J.~L. Teugels.
+\newblock {\em Regular variation}, volume~27 of {\em Encyclopedia of
+  Mathematics and its Applications}.
+\newblock Cambridge University Press, Cambridge, 1987.
+
+\bibitem{bgh01}
+S.~G. Bobkov, F.~G{\"{o}}tze, and C.~Houdr{\'{e}}.
+\newblock On {G}aussian and {B}ernoulli covariance representations.
+\newblock {\em Bernouilli}, 7(3):439--451, 2001.
+
+\bibitem{bs02}
+E.~Bogomolny and C.~Schmit.
+\newblock Percolation model for nodal domains of chaotic wave functions.
+\newblock {\em Phys. Rev. Lett.}, 88(11):114102, 2002.
+
+\bibitem{cac82}
+T.~Cacoullos.
+\newblock On upper and lower bounds for the variance of a function of a random
+  variable.
+\newblock {\em Ann. Probab.}, 10(3):799--809, 1982.
+
+\bibitem{cha08}
+S.~Chatterjee.
+\newblock Chaos, concentration, and multiple valleys.
+\newblock {\em arXiv preprint, arXiv:0810.4221}, 2008.
+
+\bibitem{cha14}
+S.~Chatterjee.
+\newblock {\em Superconcentration and related topics}.
+\newblock Springer Monographs in Mathematics. Springer, 2014.
+
+\bibitem{che82}
+L.~H.~Y. Chen.
+\newblock An inequality for the multivariate normal distribution.
+\newblock {\em J. Multivariate Anal.}, 12(2):306--315, 1982.
+
+\bibitem{cg84}
+J.~T. Cox and S.~Grimmett.
+\newblock Central limit theorems for associated random variables and the
+  percolation model.
+\newblock {\em Ann. Probab.}, 12(2):514--528, 1984.
+
+\bibitem{edwards1971}
+R.~D. Edwards and R.~C. Kirby.
+\newblock Deformations of spaces of imbeddings.
+\newblock {\em Ann. of Math.}, 93:63--88, 1971.
+
+\bibitem{eli85}
+A.~I. Elizarov.
+\newblock On the variance of the number of stationary points of a homogeneous
+  {G}aussian field.
+\newblock {\em Theory Probab. Appl.}, 29(3):569--570, 1985.
+
+\bibitem{ef16}
+A.~Estrade and J.~Fournier.
+\newblock Number of critical points of a {G}aussian random field: condition for
+  a finite variance.
+\newblock {\em Statist. Probab. Lett.}, 118:94--99, 2016.
+
+\bibitem{el16}
+A.~Estrade and J.~R. Le\'{o}n.
+\newblock A central limit theorem for the {E}uler characteristic of a
+  {G}aussian excursion set.
+\newblock {\em Ann. Probab.}, 44(6):3849--3878, 2016.
+
+\bibitem{gm88}
+M.~Goresky and R.~MacPherson.
+\newblock {\em Stratified {M}orse theory}, volume~14 of {\em Results in
+  Mathematics and Related Areas}.
+\newblock Springer-Verlag, Berlin, 1988.
+
+\bibitem{js17}
+S.~R. Jain and R.~Samajdar.
+\newblock Nodal portraits of quantum billiards: domains, lines, and statistics.
+\newblock {\em Rev. Modern Phys.}, 89(4):045005, 66, 2017.
+
+\bibitem{kv18a}
+M.~Kratz and S.~Vadlamani.
+\newblock Central limit theorem for {L}ipschitz-{K}illing curvatures of
+  excursion sets of {G}aussian random fields.
+\newblock {\em J. Theoret. Probab.}, 31(3):1729--1758, 2018.
+
+\bibitem{kl01}
+M.~F. Kratz and J.~R. Le\'{o}n.
+\newblock Central limit theorems for level functionals of stationary {G}aussian
+  processes and fields.
+\newblock {\em J. Theoret. Probab.}, 14(3):639--672, 2001.
+
+\bibitem{kw18}
+P.~Kurlberg and I.~Wigman.
+\newblock Variation of the {N}azarov-{S}odin constant for random plane waves
+  and arithmetic random waves.
+\newblock {\em Adv. Math.}, 330:516--552, 2018.
+
+\bibitem{led95}
+M.~Ledoux.
+\newblock L'alg{\`{e}}bre de {L}ie des gradients it{\'{e}}r{\'{e}}s d'un
+  g{\'{e}}n{\'{e}}rateur {M}arkovien -- d{\'{e}}v{\'{e}}loppements de moyennes
+  et entropies.
+\newblock {\em Ann. Sci. Ecole. Norm. Sup.}, 28(4):435--460, 1995.
+
+\bibitem{mrw20}
+D.~Marinucci, M.~Rossi, and I.~Wigman.
+\newblock The asymptotic equivalence of the sample trispectrum and the nodal
+  length for random spherical harmonics.
+\newblock {\em Ann. Inst. Henri Poincar\'{e} Probab. Stat.}, 56(1):374--390,
+  2020.
+
+\bibitem{mat73}
+J.~N. Mather.
+\newblock Stratifications and mappings.
+\newblock In {\em Dynamical systems}, pages 195--232. Academic Press, New
+  York-London, 1973.
+
+\bibitem{mrv23}
+S.~Muirhead, A.~Rivera, and H.~Vanneuville.
+\newblock The phase transition for planar {G}aussian percolation models without
+  {FKG}.
+\newblock {\em Ann. Probab.}, 51(5):1785--1829, 2023.
+\newblock With an appendix by L. K\"{o}hler-Schindler.
+
+\bibitem{mul17}
+D.~M\"{u}ller.
+\newblock A central limit theorem for {L}ipschitz-{K}illing curvatures of
+  {G}aussian excursions.
+\newblock {\em J. Math. Anal. Appl.}, 452(2):1040--1081, 2017.
+
+\bibitem{an17}
+G.~Naitzat and R.~J. Adler.
+\newblock A central limit theorem for the {E}uler integral of a {G}aussian
+  random field.
+\newblock {\em Stoch. Proc. Appl.}, 127(6):2036--2067, 2017.
+
+\bibitem{ns16}
+F.~Nazarov and M.~Sodin.
+\newblock Asymptotic laws for the spatial distribution and the number of
+  connected components of zero sets of {G}aussian random functions.
+\newblock {\em J. Math. Phys. Anal. Geom.}, 12(3):205--278, 2016.
+
+\bibitem{ns20}
+F.~Nazarov and M.~Sodin.
+\newblock Fluctuations in the number of nodal domains.
+\newblock {\em J. Math. Phys.}, 61(12):123302, 39, 2020.
+
+\bibitem{nic11}
+L.~Nicolaescu.
+\newblock {\em An invitation to {M}orse theory}.
+\newblock Universitext. Springer, New York, second edition, 2011.
+
+\bibitem{npr19}
+I.~Nourdin, G.~Peccati, and M.~Rossi.
+\newblock Nodal statistics of planar random waves.
+\newblock {\em Comm. Math. Phys.}, 369(1):99--151, 2019.
+
+\bibitem{pen01}
+M.~D. Penrose.
+\newblock A central limit theorem with applications to percolation, epidemics
+  and {B}oolean models.
+\newblock {\em Ann. Probab.}, 29(4):1515--1546, 2001.
+
+\bibitem{pit96}
+V.~I. Piterbarg.
+\newblock {\em Asymptotic methods in the theory of {G}aussian processes and
+  fields}, volume 148 of {\em Translations of Mathematical Monographs}.
+\newblock American Mathematical Society, Providence, RI, 1996.
+
+\bibitem{pra19}
+P.~Pranav et~al.
+\newblock Unexpected topology of the temperature fluctuations in the cosmic
+  microwave background.
+\newblock {\em A\&A}, 627:A163, 2019.
+
+\bibitem{pri20}
+L.~Priya.
+\newblock Concentration for nodal component count of {G}aussian {L}aplace
+  eigenfunctions.
+\newblock {\em Ann. Inst. Henri Poincar\'{e} Probab. Stat. (to appear)}.
+
+\bibitem{rv19}
+A.~Rivera and H.~Vanneuville.
+\newblock Quasi-independence for nodal lines.
+\newblock {\em Ann. Inst. Henri Poincar\'{e} Probab. Stat.}, 55(3):1679--1711,
+  2019.
+
+\bibitem{slu94}
+E.~V. Slud.
+\newblock M{WI} representation of the number of curve-crossings by a
+  differentiable {G}aussian process, with applications.
+\newblock {\em Ann. Probab.}, 22(3):1355--1380, 1994.
+
+\bibitem{tan15}
+K.~Tanguy.
+\newblock Some superconcentration inequalities for extrema of stationary
+  {G}aussian processes.
+\newblock {\em Statist. Probab. Lett.}, 106:239--246, 2015.
+
+\bibitem{tv20}
+V.~Tassion and H.~Vanneuville.
+\newblock Noise sensitivity of percolation via differential inequalities.
+\newblock {\em Proc. Lond. Math. Soc. (3)}, 126(4):1063--1091, 2023.
+
+\bibitem{van19}
+H.~{Vanneuville}.
+\newblock Reading group on random nodal lines at {ETH} {Z}urich.
+\newblock
+  \url{https://metaphor.ethz.ch/x/2019/hs/401-4600-69L/Reading_group_nodal_1_2.pdf},
+  2019.
+\newblock Accessed on 25/01/23.
+
+\bibitem{wen05}
+H.~Wendland.
+\newblock {\em Scattered data approximation}, volume~17 of {\em Cambridge
+  Monographs on Applied and Computational Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2005.
+
+\bibitem{wor96}
+K.~J. Worsley et~al.
+\newblock A unified statistical approach for determining significant signals in
+  images of cerebral activation.
+\newblock {\em Human Brain Mapping}, 4(1):58--73, 1996.
+
+\bibitem{zha01}
+Y.~Zhang.
+\newblock A martingale approach in the study of percolation clusters on the
+  {$\mathbb{Z}^d$} lattice.
+\newblock {\em J. Theoret. Probab.}, 14(1):165--187, 2001.
+
+\end{thebibliography}

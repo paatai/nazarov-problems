@@ -134,6 +134,45 @@ def analyze(X, p2, p4, p6, box=3.2, Rmax=4.5):
     return res
 
 
+def quick(X, p2, p4, p6, y1, y2, Rmax=6.0):
+    """By the symmetries z -> -conj(z) and z -> conj(z), the saddles +-i y1 both join -X and +X iff the descending
+    separatrix of i y1 that leaves to the right ends at +X."""
+    M = Model(X, p2, p4, p6)
+    s = complex(0.0, y1)
+    hp = M.hp(s)
+    A = np.exp(-0.5j * np.angle(hp))
+    v = 1j * A
+    if v.real < 0:
+        v = -v
+    k, sol = M.trace(s + 1e-7 * v, -1, [complex(X, 0), complex(-X, 0)], [0.02, 0.02], Rmax)
+    D = dict(D_s=1 - abs(hp) ** 2, D_0=1 - abs(M.hp(0j)) ** 2, D_top=1 - abs(M.hp(complex(0, y2))) ** 2)
+    return k, D, sol
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "quick":
+    rows = []
+    grid = ((1.2, 1.4, 1.6, 1.8, 2.0, 2.2), (-1.5, -1.0, -0.5), (0.5, 0.7, 0.9, 1.2, 1.5), (1.3, 1.6, 1.9, 2.3, 2.7))
+    if len(sys.argv) > 2 and sys.argv[2] == "cusp":
+        grid = ((0.7, 0.85, 1.0, 1.2, 1.4), (-0.02, -0.05, -0.1, -0.2), (0.04, 0.08, 0.15, 0.25), (0.6, 0.9, 1.2, 1.6))
+    for X, c0, y1, y2 in itertools.product(*grid):
+        if y2 < y1 + 0.3:
+            continue
+        p2, p4, p6 = design(X, c0, y1, y2)
+        if p6 <= 0:
+            continue
+        a, b, c = upp(X, p2, p4, p6, 0.0), upp(X, p2, p4, p6, y1), upp(X, p2, p4, p6, y2)
+        if not (-1.99 < a < -0.005 and b > 0.005 and -1.99 < c < -0.005):
+            continue
+        k, D, sol = quick(X, p2, p4, p6, y1, y2)
+        rows.append(dict(X=X, c0=c0, y1=y1, y2=y2, p2=p2, p4=p4, p6=p6, end=k, upp=[a, b, c], **D))
+        print(f"X={X} c0={c0} y1={y1} y2={y2} p=({p2:.4f},{p4:.4f},{p6:.5f}) u''=({a:.2f},{b:.2f},{c:.2f}) "
+              f"D_s={D['D_s']:.3f} D_0={D['D_0']:.3f} D_top={D['D_top']:.3f} -> end {k} "
+              f"({'+X: DOUBLE EDGE' if k == 0 else ('-X' if k == 1 else 'escape')})", flush=True)
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "results", "search_lens_quick.json"), "w") as fh:
+        json.dump(rows, fh, indent=0)
+    sys.exit(0)
+
 if __name__ == "__main__":
     cands = []
     for X, c0, y1, y2 in itertools.product((1.2, 1.4, 1.6, 1.8, 2.0), (-1.5, -1.0, -0.5), (0.6, 0.9, 1.2, 1.5),
