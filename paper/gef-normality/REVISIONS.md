@@ -163,3 +163,7 @@ Theorem 1.4(a) work.
 - All proofs, apart from the constant bookkeeping in Lemma 3.4 and the notation changes in R3.
 - The acknowledgment line, which remains the last line of text before the bibliography. A search of `main.tex` finds no other
   company or product name.
+
+## Correction to this log (coordinator, 2026-12-06 06:08 PT)
+Audit 1's re-review notes that two statements were reworded without change of content: Theorem 1.3 and Lemma 6.5(i). The earlier sentence
+"no statement changed" should be read as "no statement changed in content".

@@ -385,3 +385,146 @@ There is no overclaiming:
   - 18 pages; the extracted text is identical to the provided `main.pdf`.
 - I inspected rendered pages 1, 7 and 10: formulas, the sans-serif label sets $\mathsf P$ and $\mathsf Z$, and the quotation blocks render
   correctly. Plain-text extraction garbles the sums in the statement of Lemma 3.6, but the rendered page is fine.
+
+---
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+All three required revisions are made correctly. I re-derived the corrected proof of Lemma 3.4: it is complete, and its constants
+match the unchanged statement. None of the other changed passages introduces an error. A copy compiles cleanly in `/tmp`, and its
+text is identical to the provided `main.pdf`. No revision remains required.
+
+### R.1 What was compared
+
+- Revised `main.tex`: 910 lines, md5 `025cc9aab9de4b61b1ba08b9df1b79fd`. Revised `main.pdf`: 18 pages, md5
+  `754a2fbeb22d4bb97e49931d28f3e8b6`. Both match `REVISIONS.md`.
+- Audited `main.tex`: read from the repository history (commit `e7dc6cc`, read-only access), 909 lines, md5
+  `921e95abd7687171b12a868d31942b52`, as stated in `REVISIONS.md`.
+- A full diff has 17 hunks, at new l.71, 104, 147, 154, 156, 159, 169, 190 (inserted), 458, 466, 468, 699, 761, 813, 817, 830–831
+  and 843. Each is an item of `REVISIONS.md`; there is no other change.
+- I compiled both versions. All 51 labels have the same numbers in both; only some page numbers shift by one.
+- `REVISIONS.md` says that no statement was changed. Strictly, two statements were reworded, as requested and without change of
+  content: the "in particular" sentence of Theorem 1.3 (l.104) and the name of the constant in Lemma 6.5(i) (l.761).
+
+### R.2 The three required revisions
+
+**Revision 1 (credit for the Hölder step, l.154 and l.156): made correctly.**
+- l.154 now credits "Hölder's inequality in a base point (Lemma 3.6)". This describes the proof of Lemma 3.6: translate by $y_1$,
+  then apply Hölder in $y_1$.
+- I checked l.156 against [NS12] (`data/src/P063/main.tex`, l.1164–1316):
+  - For $g=0$ we have $\mu^T=\rho^T$ and $\mathcal N\equiv1$. Lemma 3.4 is then the analogue of Claim 4.1 (decay of truncated
+    correlations), and Lemma 3.5 is the analogue of Claim 4.3 (cumulant expansion).
+  - Claim 4.2 is $\sup_{z_k}\int_{\mathbb C^{k-1}}|\rho^T_k|<\infty$, as described.
+  - Claim 4.4 is $|s_k(h)|\le C_k\|h\|_\infty^kA(\operatorname{spt}h)$. Its proof bounds $|h|^{p_j}$ by $\|h\|_\infty^{p_j}\mathbf 1_G$ and
+    applies Claim 4.2. There is no Hölder inequality.
+- The quantitative comparison is correct.
+  - In the proof of Theorem 1.4(a) (l.607–617), $T=R^{2/p}$ and $\phi_R=h^{\le}(\cdot/R)$. So $\|\phi_R\|_\infty\le R^{2/p}$ and
+    $|\operatorname{spt}\phi_R|\le R^2|\operatorname{spt}h|$.
+  - Under the hypothesis $\sigma\ge cR^{2/p}$, Claim 4.4 gives
+    $|\kappa_k|\le C_kR^{2+2k/p}|\operatorname{spt}h|\le C_kc^{-k}|\operatorname{spt}h|\,R^2\sigma^k$. This bound is of exact order
+    $R^2\sigma^k$ when $\sigma\asymp R^{2/p}$ and $\|\phi_R\|_\infty=R^{2/p}$, while (J) needs $o(\sigma^k)$.
+- The case $\sigma\asymp R^{2/p}$ does occur.
+  - The line part $h_0$ of §6 lies in $L^p$ for $p=4/(1+2b)$, because $p<1/b$ is equivalent to $b<\frac12$.
+  - It has $\sigma(R,h_0)\asymp R^{1/2+b}=R^{2/p}$. The lower bound is in the proof of Lemma 6.4, the upper bound in the proof of
+    Lemma 6.5(ii).
+- There is no overclaim. The Hölder step is not called new, and the paper still credits [NS12, Claim 3.3] and [NS12, Claims 4.1
+  and 4.3].
+
+**Revision 2 (constants in Lemma 3.4, l.458–468): made correctly.** My re-derivation uses three constants:
+$K=\max(1,\max_{j+m\le n}K_{j,m})$, $K^\circ_n=\sum_{\pi\in\Pi([n])}(|\pi|-1)!K^{|\pi|}$ and
+$K''_n=D_{2n}\sum_\pi(|\pi|-1)!\,|\pi|\,K^{2|\pi|}$.
+1. *Crude bound.* Each block of $\pi\in\Pi(Y)$ has $j_B+m_B\le n$, so Lemma 3.1 gives $|\mu(Y_B)|\le K\mathcal N(Y_B)$. With (3.1) and
+   (3.2), $|\mu^T(Y)|\le\sum_\pi(|\pi|-1)!K^{|\pi|}\prod_B\mathcal N(Y_B)\le K^\circ_n\mathcal N(Y)$.
+2. *The case $n=1$.* Here $K'_1=K^\circ_1=K$. Since $\operatorname{diam}Y=0$, (b) says the same as (a); $c_n$ is needed only for
+   $n\ge2$.
+3. *The case $n\ge2$, $r^*_n(d)\le\frac14$.* Each $\pi$ telescopes into $|\pi|$ terms.
+   - The factor at $B_0$ is bounded by Lemma 3.3. Here $D_{2|B_0|}\le D_{2n}$ and $\nu\le K\mathcal N$. Also
+     $r^*_{|B_0|}(d')\le r^*_n(d)\le\frac14$, because $C^*$ and $\Delta^*$ are non-decreasing in $n$ and $r^*$ is non-increasing in
+     $d$.
+   - The other factors are bounded by $K\mathcal N$ or by $K^2\mathcal N\mathcal N$, using $K\ge1$, $\mu(\emptyset)=1$ and
+     $\mathcal N(\emptyset)=1$.
+   - The majorants run over a partition of $Y$, so (3.2) applies. Hence $|\mu^T(Y)|\le K''_nr^*_n(d)\mathcal N(Y)$.
+4. *The case $r^*_n(d)>\frac14$.* By step 1, $|\mu^T(Y)|\le K^\circ_n\mathcal N(Y)\le4K^\circ_nr^*_n(d)\mathcal N(Y)$. This removes the
+   old circular use of $K'_n$.
+5. *Both cases together.* $|\mu^T(Y)|\le\max(K''_n,4K^\circ_n)\,r^*_n(d)\,\mathcal N(Y)$.
+6. *Gaussian factor.*
+   - The inequality $(a-b)_+^2\ge\frac12a^2-b^2$ holds for $a,b\ge0$. If $a\ge b$, then $(a-b)^2-\frac12a^2+b^2=\frac12(a-2b)^2\ge0$.
+     If $a<b$, then $\frac12a^2-b^2<0$.
+   - Take $a=d$ and $b=\Delta^*_n$. Here $b\ge0$, because (D) has $\Delta_k\ge0$ (l.265).
+   - Then $r^*_n(d)\le2C^*_ne^{(\Delta^*_n)^2/2}e^{-d^2/4}$.
+7. *Diameter.* The disconnected graph gives $d\ge D/(n-1)$, so $e^{-d^2/4}\le e^{-D^2/(4(n-1)^2)}=e^{-c_n\operatorname{diam}(Y)^2}$. Hence
+   (b) holds with $K'_n=2C^*_ne^{(\Delta^*_n)^2/2}\max(K''_n,4K^\circ_n)$.
+8. *Part (a) with the same constant.* Since $C^*_n\ge1$ (l.404), $K'_n\ge8K^\circ_n\ge K^\circ_n$, and (a) follows from step 1. This
+   matches the statement (l.450–454, unchanged), which uses one constant for both parts.
+9. *Later use.* Lemma 3.5 uses (a), and Lemma 3.6 uses (b) with $K'_n$; both are consistent. The old slip "$a=D/(n-1)$" is gone.
+
+**Revision 3 (notation clashes): made correctly.**
+- *The exponent $\eta$.*
+  - l.699 now says "every negative power of $R_k$ is summable in $k$". This is true, since $R_k\ge2^{2^{k-1}}$.
+  - Lemma 6.5(ii) also uses the stronger fact that the tail $\sum_{k'>k}R_{k'}^{\beta a-1}$ is dominated by its first term. This
+    holds for the same reason and is not affected.
+  - $\eta$ now occurs only at l.701 and l.715, both times as the one-variable cut-off of §6.
+- *The cut-off in §7.1.*
+  - The undefined two-dimensional cut-off $\eta_T$ is replaced by $\psi_T=\psi(\cdot/T)$. Here $\psi$ is the function of Theorem
+    1.4(c): $\psi\in C^\infty_c$, $0\le\psi\le1$, and $\psi=1$ on $D(0,\frac12)$.
+  - For $q\in\{1,\operatorname{Re}z,\operatorname{Im}z\}$, $\Delta(q\psi_T)=q\Delta\psi_T+2\nabla q\cdot\nabla\psi_T$.
+  - This function is supported in $\{T/2\le|x_1|\le\varrho T\}$, where $\operatorname{spt}\psi\subset D(0,\varrho)$. It is
+    $O(T\cdot T^{-2}+T^{-1})=O(1/T)$, as the sketch states.
+- *The constant $c_1$.*
+  - $c_1$ now occurs only at l.527, 532 and 560 (Lemma 4.1 and the proof of Theorem 1.1).
+  - The second constant is now $c_5$, used only at l.761, 813 and 817. The constant $c_0$ of Lemma 6.4 is a separate constant.
+  - The family $c_n=1/(4(n-1)^2)$ of Lemma 3.4 is always written with the subscript $n$, so it does not collide with $c_2$ of §4.
+    No action is needed.
+
+### R.3 Other changed passages
+
+- **l.71 (footnote).** The sentence now matches [NS11, footnote 1] (`data/src/P064/main.tex`, l.318–324): using the variance
+  estimate, the Sodin–Tsirelson result extends to $W^2_2$.
+- **l.104.** The tautology is gone. The new sentence follows from the first one and agrees with l.69 and the abstract.
+- **l.147 (the norm in [NS11]).**
+  - [NS11, Lemma 4.1] (l.1053–1089) states $\|h_H\|_\infty\lesssim\|h\|_{C^\alpha}R^{-\alpha}$ and
+    $\|\Delta h_L\|_\infty\lesssim\|h\|_{C^\alpha}R^{2-\alpha}$, with the full Hölder norm.
+  - The paper's Lemma 4.1 (l.529–532) has $c_1[h]_\alpha$ and $c_2[h]_\alpha$ for $\alpha\in(0,1]$.
+  - The new sentence is therefore accurate. It also corrects the old text, which attributed the seminorm form to [NS11].
+- **l.159 (ZG26).** All three assertions are correct:
+  - [ZG26] contains no central limit theorem;
+  - [KY26, Theorem 4.5] assumes $\operatorname{Var}\ge CL^{-2\alpha+\varepsilon}$;
+  - neither paper addresses Q1–Q3.
+
+  The paper leaves out the extra assertion in my suggested wording; nothing is lost.
+- **l.169 ($\Pi(\emptyset)=\{\emptyset\}$).** The convention is consistent with every use:
+  - (3.6) when $S_\mathsf Z=\emptyset$;
+  - the expansion of $\tilde\mu$ when $B\cap I$ or $B\cap J$ is empty, which gives $\mu(\emptyset)=1$, as set at l.317;
+  - the bijection in Lemma 3.5.
+
+  It does not conflict with (2.1) and (2.2), which concern non-empty sets. The first formula of (3.1) is never applied to an empty
+  configuration, because configurations have $n\ge1$ points.
+- **l.190 (Janson).** The sentence is correct. Convergence in distribution as $R\to\infty$ is equivalent to convergence along every
+  sequence $R_j\to\infty$. In the proofs of Theorem 1.4(a),(b), the hypotheses of (J) hold along every such sequence.
+- **§7.1 (l.830–831).** The title now ends with "(sketch)". The first sentence says that the argument is not used elsewhere and is
+  not given in full. Both statements are accurate:
+  - the only reference to §7.1 is the pointer at l.156, which now says "a second route";
+  - §7.2 uses only Theorem 1.1 and [NS12, Claim 4.4].
+
+### R.4 Compilation and writing rules
+
+- I copied the revised `main.tex` to `/tmp/gefnorm_rr1/build` and ran `pdflatex` three times. The second pass reported a changed
+  bookmark file, which is routine. The final log has no errors, no warnings, no undefined references or citations, and no overfull
+  or underfull boxes.
+- The PDF has 18 pages. Its extracted text is identical to that of the provided `main.pdf`.
+- Rendered pages 3, 10 and 17 display correctly. They contain l.147–156, Lemma 3.4 and §7.1.
+- The PDF author field is Paata Ivanisvili; the creator and producer fields are empty.
+- A case-insensitive search of the revised `main.tex` for company, product, AI and tool names finds only the prescribed one-sentence
+  acknowledgment. It is now at l.865, the last line of text before the bibliography.
+- The paper folder contains no third-party sources and no auxiliary files.
+
+### R.5 Items not applied, and remaining points
+
+- Optional item 9 (publisher names) was not applied, for the reason given in `REVISIONS.md`. I accept this; the item was optional.
+- The note on theorem numbering concerns `targets/gef-normality/AUDIT.md`, not the paper, and remains for the coordinator. The
+  record says "Theorem 1.5" and "Theorem 1.3"; the paper has Theorems 1.6 and 1.4.
+- Optional style point: at l.154, "Hölder's inequality with respect to a base point" would read more smoothly than "in a base
+  point".
+- No revision remains required.

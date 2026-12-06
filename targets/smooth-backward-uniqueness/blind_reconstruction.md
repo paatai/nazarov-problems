@@ -419,3 +419,139 @@ Checklist for Phase 2: points any written proof must get right.
 ---
 
 <!-- Phase 2 below was written after Phase 1 above was saved. -->
+
+## Phase 2 — comparison with `constructor_A.md`
+
+Read only after Phase 1 was saved.
+
+What I read and ran:
+
+- I read all 390 lines of `constructor_A.md`.
+- I ran `code_A/check_constants.py` from a copy in `/tmp/sbu_check/`, writing nothing to the repository. Every check passed:
+  - $\zeta(3/2)=2.61238$.
+  - $\Phi(1/16)/(1/16)=9.9717\le10$.
+  - $\max_k(k/(k-1))^{2k-1}=8$ and $\sup_k(k/(k-1))^{2k-3}=e^2$.
+  - Induction-step constant $0.46413<0.5625$.
+  - Composition-sum ratio $\le0.2623$ for $j\le22$.
+  - (Q1)–(Q4) hold on the grid.
+- I did not read `NOTE.md`, `AUDIT.md`, or the other projects' files that the constructor cites. None of them is used in the proofs of
+  Theorem A, Corollaries B, B′, C or Theorem L; they are cited only in §5–§6.
+
+### P2.1 Claim (TA) versus constructor Theorem A (§1–§2)
+
+| constructor item | my counterpart | check |
+|---|---|---|
+| Theorem NZ citation (qualitative content only: $C^\infty$, exponential decay of every derivative) | §0, (Q0) | matches the TeX; hypotheses checked correctly (global (1.2) with $1/4$, no sign of $A$) |
+| (1.3) differentiated equation, valid at every $t$ | (Q0)(a) | ✓ |
+| Lemma F (Faà di Bruno in Taylor-coefficient form) | Lemma 1.3 + counting | ✓ The formula $\frac1{l!}\sum_{\mathrm{Comp}(k,l)}D^l\mathcal G[c_{a_1},\dots]$ is my $\frac{m!}{l!}\sum/\prod j_i!$; the proof via uniqueness of the Taylor polynomial of $h\mapsto\mathcal G(x(t+h))$ is correct |
+| Lemma E (NZ `techlem`+`techcor` on a half-line) | Lemma 1.1 | ✓ It assumes $z(T)\to0$ instead of $h,y\in L^2$; NZ supplies both. Sign-free |
+| Lemma E′, (1.6) | (2.1) (index shifted by one) | ✓ |
+| Lemma P | Lemma 1.2 | ✓ |
+| base point $t_0>0$, $s=t-t_0$ (§2.1) | *not used*: I take NZ's $t^{-k}$ bounds near $0$ for finiteness | different but both valid. The constructor's device makes every a priori quantity (including $N$) finite from smoothness on $[t_0,\infty)$ and decay alone. The constants do not depend on $t_0$, and $t_0\downarrow0$ at the end. Slightly more economical than mine |
+| Step 1: $\iota_1\le K\varepsilon s^{-1/2}$ | Step 2: $A_1\le\bar A_1$ | ✓ identical ($\varepsilon K=\bar A_1$) |
+| Lemma S | Lemma 1.4 | ✓ identical bound $l^3\zeta^{l-1}j^{-2}$ |
+| Lemma R | Lemma 2.2 | ✓ Same mechanism: $L^2$ on the largest part, sup norm on the others (indices $\le j/2$), weights $k^{-2}$ ($L^2$) and $k^{-3/2}$ (sup). Their $\theta=\sqrt2\zeta\varepsilon K/(\rho\sqrt Q)$ is my $\eta$, with the same normalization $b=\sqrt2\bar A_1/\sqrt Q$ |
+| (Q1)–(Q4) | (2.8)–(2.9) | ✓ Checked by hand: (Q2) $\iff Q\ge512\zeta^2K^2\varepsilon^2/\rho^2$; (Q3) $\iff Q\ge12800\zeta^2K^2\varepsilon^2C_{\mathcal G}^2/\rho^4$; (Q4) follows from (Q3) since $12800\zeta^2\ge256\cdot16/9$ |
+| Step $k=2$ (absorption with $N$) | Step 3 | ✓ Re-derived $r_2\le2C_{\mathcal G}\rho^{-2}b_1^{3/2}N^{1/2}u^{-3/2}$, then $(1-\gamma)^2N^2\le\alpha N+\beta$, then $N\le\varepsilon KQ/4=b_2$ via (Q4) and (Q1) (the last step needs $Q\ge8\sqrt2K\approx18.9$) |
+| Step $k\ge3$ with $t''=t-s/k$ | Step 5 with $t'=kt/(k+1)$ | ✓ Same choice. Index ranges: $(H_a)$ is needed only for $a\le\max(k-1,\lfloor k/2\rfloor+1)=k-1$. Re-derived $e^2[2\eta^2+32((1+\gamma)^2+\eta^2)/Q^2]\le0.4642<9/16$, using $(k/(k-1))^{2k-1}\le8$ and $(k/(k-1))^{2k-3}\le e^2$ (the latter increases to $e^2$) |
+| §2.4: pointwise bound, radius $t/(4Q)$ | Step 6, Lemma 1.5(a) | ✓ ($Q\lvert h\rvert/\sigma\le0.252$) |
+| Remark (i): $Q$ independent of $A$ | Remark 1 after Thm 2.1 | ✓ Agreement: in both write-ups NZ enters only through finiteness and decay. So $Q$ and the prefactor are independent of $A$ (and of $\lVert A\rVert$), depending only on $\gamma$, $\varepsilon/\rho$ and $C_{\mathcal G}\varepsilon/\rho^2$ |
+
+Discrepancies. None affects validity.
+
+- **(a) Range of $\gamma$.** Constructor Theorem A assumes $\gamma\le1/4$, which is NZ Thm 1.3 literally; (TA) as posed also mentions
+  "$\le\gamma<1$". For $1/4<\gamma<1$ both write-ups would need the qualitative $C^\infty$ claim of NZ Remark 1.2, which NZ assert but
+  do not prove in detail. The constructor's numerics ($(1-\gamma)^2\ge9/16$, $K\le5/3$, $Q\ge40$) would also have to be redone. The
+  constructor does not claim this range, so there is no error. Suggested one-line remark: "for $1/4<\gamma<1$ the same proof works,
+  conditional on NZ Remark 1.2, with $Q$ adjusted."
+- **(b) Hypothesis ball.** The constructor assumes (2.1) on the centred ball $\{\lVert z\rVert\le\lVert x\rVert_\infty\}$, whereas the
+  claim allows any ball containing the values. The proof uses (2.1) only at the points $x(\sigma)$ (stated explicitly in the proof of
+  Lemma R), so the general form follows verbatim. Cosmetic.
+- **(c) Constants.** The constructor's $Q=40+12800\zeta^2K^2(\varepsilon/\rho)^2(1+C_{\mathcal G}/\rho)^2$ is far sharper than my
+  $Q_0$ in (2.9). The dependence is on the same dimensionless groups.
+
+### P2.2 Claim (CB) versus Lemma I and Corollary B (and B′)
+
+Identical argument: the set where all derivatives agree is closed and open in the connected set $(0,\infty)$. Lemma I is applied to
+the difference, which is again real-analytic because the difference of two norm-convergent power series is one. Both write-ups
+require analyticity at **every** point of $(0,\infty)$, which Theorem A provides.
+
+Corollary B′ (local version) is not among the claims, but I checked it. Every step of Theorem A at a base point $t_0$ uses $x$ only on
+$[t_0,\infty)$, and for $t_0>T_*$ the trajectories stay in $\{\lVert z\rVert\le r\}$, so Theorem A holds on $(t_0,\infty)$ with
+$\varepsilon$ replaced by $\sup_{t\ge t_0}\lvert x\rvert$. It is valid.
+
+### P2.3 Claim (CC) versus Corollary C
+
+The constructor's precise statement is more general than mine: $\mathcal G_0$ analytic near $0$ with $\ell_0=\lVert D\mathcal G_0(0)\rVert<1/4$,
+covering bilinear and polynomial $\mathcal G_0$. The threshold is $r_1=\min(r_0/2,(\tfrac14-\ell_0)\rho^2/(12C_{\mathcal G}))$, which equals
+$1/(48\lVert B\rVert)$ for $B(x,x)$.
+
+The factor $48=4\cdot12$ comes from the cut-off $\tilde{\mathcal G}=Lz+\chi(\lVert z\rVert^2/r_1^2)\mathcal N(z)$ with
+$\lvert\chi'\rvert\le\tfrac12$. With $c:=C_{\mathcal G}\rho^{-2}$:
+$$\lVert D\tilde{\mathcal G}\rVert\le\ell_0+\tfrac{2}{r_1}\,c(2r_1)^2+2c(2r_1)=\ell_0+12c\,r_1 .$$
+I re-derived the rest:
+
+- Taylor bounds for $\mathcal N$ on the convex ball. ✓
+- Smoothness across $\lVert z\rVert=r_0$, where $r_1$ is shrunk if $2r_1=r_0$. ✓
+- Bounded derivatives of all orders. ✓
+- $\tilde{\mathcal G}=\mathcal G_0$ on the open ball of radius $r_1$, so the $x_i$ are weak solutions for $\tilde{\mathcal G}$, and (2.1) holds on
+  $\{\lVert z\rVert\le\varepsilon\}$. Corollary B then applies. ✓
+
+Discrepancy: my Theorem 4.1 obtains $1/(8\lVert B\rVert)$, six times better, using the 1-Lipschitz radial retraction $\psi$ with
+$\tilde{\mathcal G}=B(\psi,\psi)$, still within NZ Thm 1.3 as stated. The constructor's $1/(48\lVert B\rVert)$ is correct but not
+optimal. Optional improvement for Corollary C: put $\tilde{\mathcal G}(z):=Lz+\mathcal N(\psi(z))$, with $\psi$ the smooth 1-Lipschitz
+retraction onto a ball of radius $R'<r_0$. Then $\lVert D\tilde{\mathcal G}\rVert\le\ell_0+2C_{\mathcal G}\rho^{-2}R'$, so any
+$r_1<\min(r_0,(\tfrac14-\ell_0)\rho^2/(2C_{\mathcal G}))$ works; this is $1/(8\lVert B\rVert)$ in the bilinear case. It is not needed
+for validity.
+
+### P2.4 Claim (TL) versus Theorem L
+
+The routes differ. The constructor's proof runs as follows:
+
+1. Localize to $w=\psi e$, supported in $[a,t']$.
+2. Take the Fourier–Laplace transform $\hat w$, which is entire, and obtain $(I+i\zeta A-L)\hat w=\hat f$ with
+   $\operatorname{supp}f\subset[a,2a]$.
+3. Use the resolvent bound $(\lvert\cos\arg\zeta\rvert-\ell)^{-1}$ on the double sector $S_\delta$, which follows from normality of
+   $I+i\zeta A$.
+4. Apply Phragmén–Lindelöf to $V=e^{2ia\zeta}\hat w$ in the complementary closed sector $\Sigma$, of opening $\pi-2\phi_1<\pi$.
+5. Conclude with Liouville for $\hat W_+$ and Plancherel.
+
+I re-derived each step. In particular the two points flagged in the task are handled correctly:
+
+- **Transforms.** Only compactly supported $L^2$ functions ($w$ and $f$) are transformed. No transform of a merely bounded or merely
+  $L^2_{loc}$ function occurs.
+- **Phragmén–Lindelöf growth hypothesis.** $V$ has exponential type, i.e. order $\alpha=1<\beta=\pi/(\pi-2\phi_1)$. It is bounded by
+  $\lVert f\rVert_{L^1}/\delta$ on $\partial\Sigma\subset S_\delta$ and continuous up to the boundary. The scalarization through
+  $\langle V,h\rangle$ is legitimate. The self-contained sketch with $e^{-\epsilon z^{\alpha'}}$, $1<\alpha'<\beta$, is correct, since
+  $\operatorname{Re}z^{\alpha'}\ge\lvert z\rvert^{\alpha'}\cos(\alpha'\pi/(2\beta))>0$ on the rotated sector.
+- **Other steps.** On $\operatorname{Im}\zeta\ge0$, $\lvert\hat W_-\rvert\le\lVert W_-\rVert_{L^1}$, and on $\operatorname{Im}\zeta\le0$,
+  $\lvert\hat W_+\rvert\le\lVert W_+\rVert_{L^1}$. ✓ Complexification preserves $\lVert L\rVert$. ✓ The equation $(Aw)'+(I-L)w=\psi'Ae$
+  holds, using that the continuous representative of $Ae$ vanishes on $[t',\infty)$. ✓
+
+The constructor's Theorem L is **stronger** than (TL): it covers all weak $L^2_{loc}$ solutions, with no boundedness. Mine additionally
+gives real-analyticity of bounded solutions, with $Q_L=e(1+\gamma)/(1-\gamma)$, for every $\gamma<1$. Note that the constructor's
+Theorem A with $C_{\mathcal G}=0$ gives this only for $\gamma\le1/4$, through NZ. The conclusions agree.
+
+### P2.5 Content outside the four claims
+
+§5–§6 (novelty, constraints on $C^\infty$ counterexamples, ML$_\infty$, Conjecture D, quasi-analytic heuristics) rely on project files I
+did not read, and I did not assess them. Two exceptions:
+
+- §6.1(a)–(c) follow directly from NZ Thm 1.3 and Corollary B′ as stated, and I saw no error in them.
+- In Remark (ii) of Theorem A, the sharpness of $k!t^{-k}$ via $A=M_s$ is correct. Remark (iii) uses the crude polarization constant
+  $l^l/l!$; this is true but unused (in real Hilbert space a symmetric multilinear form attains its norm on the diagonal).
+
+### Verdicts (level 1)
+
+| claim | verdict | notes |
+|---|---|---|
+| (TA) | **VALID** | Independent reconstruction succeeded and agrees (same mechanism, same weights, same absorption step). Stated and proved for $\gamma\le1/4$; the version for $1/4<\gamma<1$ is conditional on NZ Remark 1.2 in both write-ups, and the constructor does not claim it |
+| (CB) | **VALID** | identical identity-theorem argument; local version B′ also checked |
+| (CC) | **VALID** | threshold $1/(48\lVert B\rVert)$ correct; optionally improvable to $1/(8\lVert B\rVert)$ by a 1-Lipschitz radial retraction |
+| (TL) | **VALID** | Different, independent proofs agree. The constructor's Fourier–Laplace/Phragmén–Lindelöf proof is correct, with growth hypotheses met, and stronger (no boundedness needed) |
+
+Fixes needed for validity: none. Optional improvements:
+
+1. Add a remark that the case $1/4<\gamma<1$ is conditional on NZ Remark 1.2, with $Q$ adjusted.
+2. Allow any ball containing the values in (2.1).
+3. Sharpen $r_1$ in Corollary C as described in P2.3.

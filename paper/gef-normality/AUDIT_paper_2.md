@@ -439,3 +439,111 @@ So \(R^{-s}\sigma(R,h_s)\to c_s\in(0,\infty)\), with \(c_{0.5}\approx0.514\) and
 - O2. Line 147: "Nazarov and Sodin showed …" is accurate, but NS11 Lemma 4.1 is stated with the full norm \(\|h\|_{C^\alpha}\) and proved there
   only for \(\alpha>1\) ("the other case is very similar"). The pointer "re-proved with the seminorm in Lemma 4.1" could be added.
 - O3. Record keeping: align the theorem numbers in `targets/gef-normality/AUDIT.md` with the compiled paper (see the numbering note above).
+
+## Re-review of the revision
+
+**Date:** 2026-12-06. **Revised files:** `main.tex` (910 lines, md5 `025cc9aab9de4b61b1ba08b9df1b79fd`) and `main.pdf` (18 pp., md5
+`754a2fbeb22d4bb97e49931d28f3e8b6`). Both md5s match `REVISIONS.md`. I did not read `AUDIT_paper_1.md`.
+
+### Final verdict: PASS
+
+Both required revisions were made as requested and are correct. I checked every other changed passage and found no new error. A
+fresh build is clean. Two cosmetic remarks remain (O4 and O5 below); neither is required.
+
+### Method
+- The audited version was recovered read-only from commit e7dc6cc. Its md5 `921e95abd7687171b12a868d31942b52` matches the log.
+- `diff` of the old and new `main.tex` gives 17 hunks, at new l.71, 104, 147, 154, 156, 159, 169, 190, 458, 466, 468, 699, 761, 813,
+  817, 830–831 and 843. Each is listed in `REVISIONS.md`, and there is no other change.
+- Line numbers below refer to the revised `main.tex`. Each changed passage was read in context and checked against its source:
+  `data/src/P063` (NS12), `data/src/P064` (NS11) and the text of the ZG26 preprint.
+
+### The two required revisions
+1. **Credit for the \(L^k\) bound (l.154 and l.156). Fixed.**
+   - l.154 now reads "Hölder's inequality in a base point (Lemma 3.6) gives the bound in terms of \(L^k\) norms."
+   - Every claim in the new paragraph at l.156 is accurate. NS12 (`P063/main.tex`, l.1164–1316) numbers its claims with the
+     theorem counter within sections, and no other numbered item precedes Claim 4.1 in §4. There:
+     - Claim 4.1 is the decay of \(\rho^T_k\);
+     - Claim 4.2 is \(\sup_{z_k}\int_{\mathbb C^{k-1}}|\rho^T_k|<\infty\);
+     - Claim 4.3 is the cumulant expansion;
+     - the proof of Claim 4.4 bounds \(|h|^{p_j}\) by \(\|h\|_\infty^{p_j}\mathbf 1_G\) and then applies Claim 4.2, with no Hölder step.
+
+     So "Lemmas 3.4 and 3.5 correspond to Claims 4.1 and 4.3" is correct, and so are the descriptions of Claims 4.2 and 4.4.
+   - The quantitative sentence is also correct.
+     - In the proof of Theorem 1.4(a) (l.607–611), \(\phi_R=h^{\le}(\cdot/R)\) with \(T=R^{2/p}\). The bound of Claim 4.4 is therefore at
+       most \(C_k|\operatorname{spt}h|R^{2+2k/p}\).
+     - Under the hypothesis \(\sigma\ge cR^{2/p}\), this is \(O(R^2\sigma^k)\), and that is all it gives when \(\sigma\asymp R^{2/p}\).
+     - This case occurs. The line part \(h_0\) of §6 lies in \(L^p\) for \(p=4/(1+2b)\), and \(\sigma(R,h_0)\asymp R^{1/2+b}=R^{2/p}\) by the
+       proofs of Lemmas 6.4 and 6.5(ii).
+     - Lowering the truncation height to \(\delta R^{2/p}\) does not help, because the factor \(R^2\) remains. The \(L^k\) refinement is
+       therefore genuinely needed.
+2. **Section 7.1 (l.830–831 and l.156). Fixed.**
+   - The title is now "A second route to Theorem 1.1 through sum rules (sketch)".
+   - The opening now reads "We sketch an independent argument for Theorem 1.1 that avoids mixed configurations. It is not used
+     elsewhere in the paper, and we do not give full details."
+   - l.156 now says "sketches a second route".
+
+### Other changed passages
+- **Lemma 3.4 (l.458, 466 and 468). Correct.** I re-derived the bookkeeping.
+  - The bound \(|\mu^T|\le K^\circ_n\mathcal N\) follows from (3.1), Lemma 3.1 and (3.2). For \(n=1\), part (b) is part (a), since
+    \(\operatorname{diam}Y=0\).
+  - If \(r^*_n(d)>\frac14\), then \(K^\circ_n\le4K^\circ_nr^*_n(d)\). This replaces the old appeal to part (a), whose constant was still
+    being defined at that point.
+  - The definition at l.406 is \(r^*_n(d)=2C^*_n\exp(-\frac12((d-\Delta^*_n)_+)^2)\). Together with \((a-b)_+^2\ge\frac12a^2-b^2\) and
+    \(d\ge D/(n-1)\), it gives \(r^*_n(d)\le2C^*_ne^{(\Delta^*_n)^2/2}e^{-d^2/4}\le2C^*_ne^{(\Delta^*_n)^2/2}e^{-c_nD^2}\).
+  - Both cases then give (b) with \(K'_n=2C^*_ne^{(\Delta^*_n)^2/2}\max(K''_n,4K^\circ_n)\).
+  - By definition (l.404), \(C^*_n\ge1\), so \(K'_n\ge8K^\circ_n\). One constant therefore serves both (a) and (b), as the unchanged
+    statement (l.450–455) says, and Lemma 3.6 (l.503) uses this \(K'_n\).
+  - A random-sample check of both inequalities (\(10^6\) points) found no violation; the ratio approaches 1 at \(a=2b\).
+- **The constant \(c_5\) (l.761, 813 and 817). Consistent.**
+  - From \(\sigma(R_k,h_k)\ge c_5A_k\) the proof gets \(\sigma(R_k,h)\ge\frac12c_5A_k\), and then
+    \(|V_k|\le C_JA_k\Lambda_k^{-J}/(\frac12c_5A_k)=2C_J\Lambda_k^{-J}/c_5\).
+  - The named constants are now \(c_0\) (Lemma 6.4), \(c_1,c_2\) (Lemma 4.1), \(c_3,c_4\) (proof of Theorem 1.1) and \(c_5\) (§6). None is reused.
+- **The removed exponent \(\eta\) (l.699). Correct.**
+  - "Every negative power of \(R_k\) is summable in \(k\)" holds because \(R_k=R_1^{Q^{k-1}}\).
+  - It covers every use: Lemma 6.3 (\(A_k\Lambda_k^{-J}=R_k^{\beta a-J(\beta-1)}\)), l.705 (\(R_k^{\beta a-1}\) and \(R_k^{\beta a-2}\)), Lemma 6.4
+    (\(R_k^{-1}\)) and Lemma 6.5(ii) (\(R_{k'}^{\beta a-1}\)). In Lemma 6.5(ii), bounding the tail by its first term uses the super-geometric
+    growth of \(R_k\), as before.
+  - \(\eta\) now denotes only the cut-off (l.701 and 715).
+- **The cut-off in §7.1 (l.843). Correct.** The \(\psi\) of Theorem 1.4(c) (l.117) is smooth, compactly supported, and equal to 1 on
+  \(D(0,\frac12)\). Hence \(\Delta(q\psi_T)=q\Delta\psi_T+2\nabla q\cdot\nabla\psi_T=O(1/T)\), and it is supported in
+  \(\{T/2\le|x_1|\le\varrho T\}\).
+- **Janson's theorem along sequences (l.190). Correct.** Convergence in distribution as \(R\to\infty\) is equivalent to convergence along
+  every sequence \(R_j\to\infty\), and the hypotheses of (J) hold along each such sequence.
+- **The ZG26 sentence (l.159). Accurate.** I checked it against the preprint text.
+  - Its results are Theorem 1.1 (the pointwise marginal identity), Corollary 1.2, and Theorem 1.3 (a criterion for simple point
+    processes). It contains no central limit theorem.
+  - Its introduction says Theorem 1.1 verifies the marginal hypothesis "subject to the remaining hypotheses of [KY26, Theorems 4.3
+    and 4.5]", and KY26 Theorem 4.5 keeps the margin. The revision rightly does not assert the combined central limit theorem.
+  - The mention of ZG26 in §7.1 (l.855) is unchanged and correct.
+- **l.71. Correct.** It matches NS11 footnote 1 (`P064/main.tex`, l.318–324), which says that with the variance estimate "one readily
+  extends this result to the functions \(h\) in the Sobolev space \(W_2^2\)".
+- **l.147 (my O2). Correct.** NS11 Lemma 4.1 (`P064/main.tex`, l.1053–1062) uses \(\|h\|_{C^\alpha}\), with \(g=\Delta h_L\) (l.1051). The
+  paper's Lemma 4.1 (l.530–534) uses \([h]_\alpha\).
+- **l.104 (Theorem 1.3). Correct.**
+  - By l.69, \(C^1_0\) is the class of compactly supported Lipschitz functions, so the old second sentence only repeated the first.
+  - The new wording is a genuine special case and matches Q1.
+  - Bookkeeping note: this is a wording change inside a theorem statement, whereas `REVISIONS.md` says no statement was changed. The
+    mathematical content is unchanged.
+- **l.169. Correct.** \(\Pi(\emptyset)=\{\emptyset\}\) gives \(\mu(Y_\emptyset)=1\) (an empty product), which the definition of
+  \(\tilde\mu\) in Lemma 3.4 uses.
+
+### Compilation and writing rules
+- A fresh copy was compiled in `/tmp/audit2/rebuild/` with three pdflatex passes, all with exit code 0.
+  - The final log has no warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - The PDF has 18 pages. Its author field is Paata Ivanisvili, and the creator and producer fields are empty.
+- The `pdftotext` output of the fresh build is identical to that of the committed `main.pdf`.
+- Pages 3, 10 and 17, which contain the changed passages, were rendered and inspected. The new symbols \(K^\circ_n\) and \(\psi_T\) display
+  correctly.
+- The sole author is unchanged. The only company or product name is still in the acknowledgement sentence (now l.865), and there are
+  no publisher names.
+- The numerics of §8 are unaffected, because nothing they test was changed.
+
+### Remaining remarks (optional, not required)
+- O4. The symbol \(c_5\) is also the \(j=5\) member of the family \(c_j=2^{-j-1}\sqrt{j!}\,r^{-j}\) in the proof of Lemma 6.6 (l.809), and that
+  proof sits between Lemma 6.5 and the proof of Theorem 1.5.
+  - It is also the \(n=5\) member of \(c_n\) in Lemma 3.4(b).
+  - This is harmless in context, and the old \(c_1\) had the same overlap.
+  - Renaming the family in Lemma 6.6 (e.g. to \(t_j\)) would remove it.
+- O5. l.156 says the \(L^k\) refinement "is what makes Theorem 1.4(a) work". It is also needed in Theorem 1.4(b) and for the
+  high-frequency part of Theorem 1.1, so "is needed, for instance, in Theorem 1.4(a)" would be more precise. The sentence is not wrong.
+- O1 was declined with a stated reason, which I accept.
