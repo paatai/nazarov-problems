@@ -40,10 +40,12 @@ def main():
     ypath = os.path.join(ROOT, "problems.yaml")
     old = yaml.safe_load(open(ypath)) if os.path.exists(ypath) else {}
     old_probs = (old or {}).get("problems", [])
-    by_ids = {tuple(p["catalog_ids"]): p for p in old_probs}
+    by_ids = {p["catalog_ids"][0]: p for p in old_probs}
     used_ids = {p["id"] for p in old_probs}
     out = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "catalog", "openness", "*.md"))):
+    files = sorted(glob.glob(os.path.join(ROOT, "catalog", "openness", "*.md")),
+                   key=lambda f: (os.path.basename(f).startswith(("ATT", "W001")), f))
+    for f in files:
         key = os.path.basename(f).split("_")[0]
         area = AREA.get(key, "Other")
         for block in re.split(r"(?m)^(?=### )", open(f).read()):
@@ -56,6 +58,14 @@ def main():
                 continue
             title = re.sub(r"^.*?:\s*", "", head, count=1) if ":" in head else head
             title = title.strip().strip("*")
+            paper_ids = {i for i in ids if not i.startswith("ATT")}
+            twin = next((e for e in out if paper_ids & set(e["catalog_ids"])), None)
+            if twin is not None and key in ("ATT", "W001"):
+                seen = {j for e in out for j in e["catalog_ids"]}
+                for i in ids:
+                    if i not in seen:
+                        twin["catalog_ids"].append(i)
+                continue
             st = re.search(r"(?m)^- Status:\s*\**\s*(.*)", block)
             status = "UNCLEAR"
             if st:
@@ -75,7 +85,7 @@ def main():
                 source, source_short, year = "F. Nazarov, Unsolved problems (web page, archived 2006–2010)", "Nazarov (web page)", 2008
             else:
                 source, source_short, year = "attributed to Nazarov; see catalog/attributed/", "attributed", ""
-            prev = by_ids.get(tuple(ids))
+            prev = by_ids.get(ids[0])
             entry = {
                 "id": prev["id"] if prev else None,
                 "slug": prev["slug"] if prev else slugify(title),

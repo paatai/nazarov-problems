@@ -629,42 +629,51 @@ $\mathbb E^0_{\max}[\deg]:=\frac1{\lambda_M}\mathbb E\sum_{m\in M_f\cap Q}\deg_f
 
 ### 6.2 Measurability
 
-**Lemma 6.2 [proved; routine].** Let $G$ be a Borel set of full measure on which the conclusions of Prop. 4.1 and R5 hold.
-On $G$ the following are Borel:
+**Lemma 6.2 [proved; routine].** Let $P$ be the set of $f$ satisfying (a)–(d) of Prop. 4.1 and the conclusion of R5 (all
+basins have area $\pi$ and cover $\mathbb C$ up to a null set). These are properties of $U_f$, so $P$ is invariant under
+every $T_w$ and under $f\mapsto cf$ with $|c|=1$; and $P$ contains a Borel set of full measure. There are Borel functions on
+$H$, respectively $\mathbb C\times H$, that coincide **at every $f\in P$** with:
 
 * (a) $f\mapsto\mu^{SZ}_f(E):=\sum_{s\in S_f}\sum_{a\in Z_f}n_f(s,a)\mathbf 1_E(s,a)$ and
   $f\mapsto\mu^{SM}_f(E):=\sum_s\sum_{m\in M_f}n'_f(s,m)\mathbf 1_E(s,m)$, for Borel $E\subset\mathbb C^2$;
 * (b) $f\mapsto\#(K_f\cap B)$ and $f\mapsto\sum_{x\in K_f\cap B}\varphi(T_xf)$, for $K\in\{Z,S,M\}$, Borel $B$ and Borel
   $\varphi\ge0$;
-* (c) the set $\{(z,f):z\in\bigcup_aB_f(a)\}$, and the map $(z,f)\mapsto a_z(f)$ on it;
+* (c) the indicator of $\{(z,f):z\in\bigcup_aB_f(a)\}$, and the map $(z,f)\mapsto a_z(f)$ on that set;
 * (d) $f\mapsto\sum_{a\in Z_f\cap B_1}\varphi(T_af)\operatorname{Leb}(B_f(a)\cap B_2)$.
 
-*Proof.*
+Because $P$ is translation invariant, the Borel versions can be evaluated at $T_wf$ for $f\in P$. For example,
+$g\mapsto S_g(0)\mathbf 1_{Z_g}(0)$ has a Borel version $\varphi$ with $\varphi(T_af)=S_f(a)$ for all $f\in P$ and $a\in Z_f$.
+Below, "on $P$" refers to these versions.
+
+*Proof.* Every formula below is a countable combination of indicators of open sets, continuous maps, and pointwise limits
+taken where they exist (and $0$ elsewhere). So each is Borel on all of $H$. The text explains why each formula agrees with the
+intended quantity at every $f\in P$.
 
 *Points.* For a rational disc $D$ let $O^Z_D=\{f\ne0$ on $\partial D$, exactly one zero in $D$ with multiplicity$\}$, with located
 zero $x^Z_D(f)=\frac1{2\pi i}\oint_{\partial D}zf'/f\,dz$. Let $O^S_D$, $O^M_D$ be defined as in (O1), requiring a unique saddle,
 resp. a unique maximum. These sets are open and the located point is continuous (Lemma 3.1, Step 1). Enumerate the discs and
 let $J^K_j(f)$ be the indicator that $D_j$ captures a point not captured by any $D_i$ with $i<j$, i.e. equality of located
-points. This is Borel. On $G$, $\#(K_f\cap B)=\sum_jJ^K_j(f)\mathbf 1_B(x^K_{D_j}(f))$ and similarly with weights
+points. This is Borel. For $f\in P$ (all zeros simple, all critical points nondegenerate, so every point of $K_f$ is captured
+by some disc), $\#(K_f\cap B)=\sum_jJ^K_j(f)\mathbf 1_B(x^K_{D_j}(f))$ and similarly with weights
 $\varphi(T_{x}f)$; $(w,f)\mapsto T_wf$ is continuous. This proves (b).
 
 *Branches.* A branch type is $\rho=(D,e,\sigma,\epsilon)$ with $\epsilon\in\mathbb Q_{>0}$. On $O_\rho$ (an open subset of
 $O^S_D$ where $\langle v_u,e\rangle\ne0\ne\langle v_s,e\rangle$) let $b_\rho$ and $b'_\rho$ be the selected descending and
 ascending separatrices. Let $P_{\rho,k}(f)$ be the point of $b_\rho(f)$ at level $U_f(s)-k$. Let $P'_{\rho,k}(f)$ be
 $\Phi^{-k}_f$ of the point of $b'_\rho(f)$ at level $U_f(s)+\epsilon$. As in Lemma 3.1(i), these are defined and continuous on
-open sets. On $G$, by Prop. 4.1, $P_{\rho,k}\to E_\rho(f)$, the terminal zero of $b_\rho$; and $P'_{\rho,k}\to E'_\rho(f)$, the
+open sets. For $f\in P$, by Prop. 4.1, $P_{\rho,k}\to E_\rho(f)$, the terminal zero of $b_\rho$; and $P'_{\rho,k}\to E'_\rho(f)$, the
 maximum at which $b'_\rho$ starts, whenever $b'_\rho$ reaches level $U(s)+\epsilon$. Taking first captures over an enumeration
 of branch types counts each pair (saddle, branch) once. Equality of branches at a common saddle is equality of
 $\operatorname{sign}(\sigma\langle v_u,e\rangle)$, which is locally constant. Then
 $\mu^{SZ}_f(E)=\sum_jI_j(f)\mathbf 1_E(x^S_{D_j}(f),E_{\rho_j}(f))$, and similarly for $\mu^{SM}$. This proves (a).
 
 *Basins.* The set $\{(z,f):z\notin Z_f\cup\operatorname{Crit}(f)\}$ is open in $\mathbb C\times H$. Let $Q_k(z,f)$ be the point
-of the trajectory through $z$ at level $U_f(z)-k$, defined and continuous on an open set $W_k$. On $G$, $z$ lies in a basin
+of the trajectory through $z$ at level $U_f(z)-k$, defined and continuous on an open set $W_k$. For $f\in P$, $z$ lies in a basin
 iff $(z,f)\in\bigcap_kW_k$: otherwise the trajectory terminates at a saddle and $U$ stays bounded below. In that case
 $a_z(f)=\lim_kQ_k(z,f)$ by Lemma 2.2. This proves (c).
 
-(d) The quantity equals $\int_{B_2}\mathbf 1\{z\in\cup B_f\}\mathbf 1_{B_1}(a_z(f))\varphi(T_{a_z(f)}f)\,dz$ on $G$, which is Borel by
-Tonelli. $\square$
+(d) For $f\in P$ the quantity equals $\int_{B_2}\mathbf 1\{z\in\cup B_f\}\mathbf 1_{B_1}(a_z(f))\varphi(T_{a_z(f)}f)\,dz$ (basins are
+disjoint). The integrand has a Borel version in $(z,f)$ by (c), so this is Borel by Tonelli. $\square$
 
 ### 6.3 The mass transport principle used
 
@@ -695,8 +704,9 @@ In words: the law of $U(a_0+\cdot)$ is the Palm law of the zero process.
 *Proof.* Let $\mu_f(E):=\sum_{a\in Z_f}\varphi(T_af)\int\mathbf 1_E(a,z)\mathbf 1_{B_f(a)}(z)\,dz$. It is covariant: use §1.4, R1
 ($T_{a-w}T_w=cT_a$ with $|c|=1$) and phase invariance of $\varphi$. It is measurable by Lemma 6.2(d).
 
-On $G$, every basin has area $\pi$ (R5), so $\mu_f(Q\times\mathbb C)=\pi\sum_{a\in Z_f\cap Q}\varphi(T_af)$. Also, a.e. $z\in Q$
-lies in a basin, so $\mu_f(\mathbb C\times Q)=\int_Q\varphi(T_{a_z(f)}f)\,dz$.
+For $f\in P$ every basin has area $\pi$ (R5), so $\mu_f(Q\times\mathbb C)=\pi\sum_{a\in Z_f\cap Q}\varphi(T_af)$. Also, a.e.
+$z\in Q$ lies in a basin, so $\mu_f(\mathbb C\times Q)=\int_Q\varphi(T_{a_z(f)}f)\,dz$. On the null event that $0$ lies in no
+basin, set $\varphi(T_{a_0}f):=0$.
 
 For each fixed $z$, $a_0(T_zf)=a_z(f)-z$ and $T_{a_0(T_zf)}T_zf=c\,T_{a_z(f)}f$, so
 $\mathbb E\varphi(T_{a_z(f)}f)=\mathbb E\varphi(T_{a_0(f)}f)$ by invariance of $\gamma$. Tonelli then gives
@@ -712,8 +722,8 @@ balanced.)
 
 **Theorem A2 [proved].** $\mathbb E\,S_f(a_0(f))=\frac83$ and $\mathbb E^0_{\max}[\deg]=8$.
 
-*Proof.* (1) Let $\varphi(g):=S_g(0)$ if $0\in Z_g$ and $\varphi(g)=0$ otherwise. Then $\varphi(T_af)=S_f(a)$ for $a\in Z_f$
-(covariance), and $\varphi(T_{a_0}f)=S_f(a_0)$. By Prop. 6.4,
+*Proof.* (1) Let $\varphi$ be the Borel version (Lemma 6.2) of $g\mapsto S_g(0)\mathbf 1_{Z_g}(0)$. It is phase invariant, and
+for $f\in P$ we have $\varphi(T_af)=S_f(a)$ for $a\in Z_f$ (covariance) and $\varphi(T_{a_0}f)=S_f(a_0)$. By Prop. 6.4,
 $$\mathbb ES_f(a_0)=\pi\,\mathbb E\sum_{a\in Z_f\cap Q}S_f(a)=\pi\,\mathbb E\mu^{SZ}_f(\mathbb C\times Q).$$
 The random measure $\mu^{SZ}_f$ is covariant (§1.4) and measurable (Lemma 6.2(a)). Lemma 6.3 and Prop. 4.1(iii) give
 $$\mathbb E\mu^{SZ}_f(\mathbb C\times Q)=\mathbb E\mu^{SZ}_f(Q\times\mathbb C)=\mathbb E\sum_{s\in S_f\cap Q}\sum_an_f(s,a)=2\,\mathbb E\#(S_f\cap Q)=2\lambda_S .$$
