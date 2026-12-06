@@ -1,1 +1,2 @@
 D=8 rep 0: ratio 1.7092  (72s)
+D=8 rep 1: ratio 1.6623  (140s)

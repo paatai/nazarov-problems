@@ -33,7 +33,7 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~9
 (anchor \texttt{\#pr9}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q9.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); negative answer: no absolute constant exists, even for $\lambda_k=2^{-k}$; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -86,7 +86,29 @@ special cases above.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no.} Let $C(K)$ be the best constant in the inequality of the problem over configurations with at most $K$ nonzero $f_k$ (arbitrary $\lambda_k$ and arbitrary masses $\|f_k\|_1$), and let $C_{HL}=(11+\sqrt{61})/12$ be the weak $(1,1)$ constant of the centred Hardy--Littlewood maximal operator on $\R$ \cite{Mel}.
+\begin{itemize}
+\item[(1)] (Main theorem.) For every $A>0$ there are an integer $T\ge1$ and a partition $[0,1)=E_0\sqcup E_1\sqcup\dots\sqcup E_T$, each $E_t$ a finite union of dyadic intervals, such that, with $f_t=\mathbf 1_{E_t}$ and $\lambda_t=2^{-t}$ for $0\le t\le T$ (and $f_t=0$ for $t>T$),
+\[
+\bigl|\{x\in[0,1):\ M(x)>A\}\bigr|\ge\frac12,\qquad\text{while}\qquad\sum_t\|f_t\|_{L^1(\R)}=1 .
+\]
+The sequence $\lambda_t=2^{-t}$ is the same for every $A$, so there is no such constant even if it is allowed to depend on the sequence $(\lambda_k)$.
+\item[(2)] (Other sequences.) The same holds for $\lambda_t=2^{-Lt}$, for every integer $L\ge1$, and for every sequence $(\lambda_k)$ that contains, for arbitrarily large $T$, numbers $c_T2^{T-t}$ ($0\le t\le T$) with some $c_T>0$; for example $\lambda_k=k$.
+\item[(3)] (Bounded data.) In (1), $\sum_tf_t=\mathbf 1_{[0,1)}$. Hence, for every $1\le p\le\infty$, the ratio $\|M\|_{L^{p,\infty}}/\|\sum_kf_k\|_{L^p}$ is unbounded over finite configurations: the inequality fails even for indicators of pairwise disjoint sets, and even in the restricted weak type sense.
+\item[(4)] (Growth.) There is an absolute constant $C'$ such that
+\[
+6\cdot10^{-6}\ln\ln K-C'\ \le\ C(K)\ \le\ C_{HL}\Bigl(1+\frac43\ln(4K)\Bigr)\qquad(K\ge3).
+\]
+If $\lambda_k\in[\lambda_*,\Lambda\lambda_*]$ for all $k$, with $\Lambda\ge1$, then the best constant is at most $2C(\lfloor\log_2\Lambda\rfloor+1)=O(\log\log\Lambda)$, for any number of functions.
+\end{itemize}
+\emph{Open:} the order of growth of $C(K)$, which lies between $\log\log K$ and $\log K$ (an argument for $C(K)\ge c\log K$ has been found, but it has not yet passed its own audit and blind reconstruction and is not claimed here); and the sequences $\lambda_k=\theta^{-k}$ with $\log_2\theta$ irrational (for example $\theta=3$).
+\end{quote}
+Mechanism: for $f_t=\mathbf 1_{E_t}$ and $\lambda_t=2^{-t}$ one has $M(x)\ge\frac12\sup_{a\in\Z}\sum_{j\ge0}|E_{j-a}\cap D_j(x)|/|D_j(x)|$ on $[0,1)$, where $D_j(x)$ is the dyadic interval of length $2^{-j}$ containing $x$. The sets $E_t=\{\tau=t\}$ are the level sets of a weighted sum $\tau(x)=\sum_iw_ib_i(x)$ of the binary digits of $x$, with weights decreasing over $m$ phases; in each phase, with conditional probability at least $1/450$, one fixed diagonal $a$ follows the conditional law of $\tau$ and gains at least $3\cdot10^{-4}$, and long runs of such phases occur with probability tending to $1$ as $m\to\infty$. The constants are tiny and the configurations in (1) use astronomically many functions, which is consistent with the numerical ratios below $1.52$ reported in Section~\ref{sec:prev}.
+
+Audit record: \texttt{targets/nazarov-q9/AUDIT.md}. Paper in preparation: \texttt{paper/nazarov-q9/}.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

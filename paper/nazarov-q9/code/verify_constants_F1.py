@@ -4,6 +4,7 @@ Also prints, for information, the exact probability of the event E^1_k of Step 2
 m = 1 and m = 2 (all k), computed from binomial laws; the proof only uses the lower bound 0.07158.
 Usage: python3 verify_constants_F1.py
 """
+from fractions import Fraction
 from mpmath import mp, mpf, sqrt, exp, log, pi
 import numpy as np
 from scipy.stats import binom
@@ -20,7 +21,8 @@ def check(name, cond, *vals):
 
 
 C0, eta, gamma, rho = mpf("0.7975"), mpf(1) / 100, mpf("3e-4"), mpf("0.05")
-check("Step 1: 0.5 + 0.01 + 0.2 + 0.2 = 0.91", mpf("0.5") + eta + mpf("0.2") + mpf("0.2") == mpf("0.91"))
+check("Step 1: 0.5 + 0.01 + 0.2 + 0.2 = 0.91 (exact rationals)",
+      Fraction(1, 2) + Fraction(1, 100) + Fraction(1, 5) + Fraction(1, 5) == Fraction(91, 100))
 check("Step 2 (Kolmogorov): eta/0.2^2 = 0.25", eta / mpf("0.04") == mpf("0.25"))
 check("Step 2: sum_{q>=1} 16^-q = 1/15, sum_{q>=1} 4^-q = 1/3",
       (mpf(1) / 16) / (1 - mpf(1) / 16) == mpf(1) / 15 and (mpf(1) / 4) / (1 - mpf(1) / 4) == mpf(1) / 3)
@@ -29,12 +31,14 @@ check("Step 2: window length n_k/sqrt(Var Q_k) >= 1/sqrt(0.99 + 1/15) >= 0.97281
       1 / sqrt(vmax))
 far = (mpf("0.99") + mpf(1) / 3 + mpf("0.5")) / sqrt(mpf("0.99"))
 check("Step 2: farthest standardised point (0.99 + 1/3 + 0.5)/sqrt(0.99) <= 1.8326", far <= mpf("1.8326"), far)
-check("Step 2: phi(1.8326) >= 0.074419", phi(mpf("1.8326")) >= mpf("0.074419"), phi(mpf("1.8326")))
-check("Step 2: 0.97281 * phi(1.8326) >= 0.072388", mpf("0.97281") * phi(mpf("1.8326")) >= mpf("0.072388"),
+check("Step 2: phi(1.8326) >= 0.074411", phi(mpf("1.8326")) >= mpf("0.074411"), phi(mpf("1.8326")))
+check("Step 2: 0.97281 * phi(1.8326) >= 0.072387", mpf("0.97281") * phi(mpf("1.8326")) >= mpf("0.072387"),
       mpf("0.97281") * phi(mpf("1.8326")))
+check("Step 2: [correction] 0.97281 * phi(1.8326) < 0.072388 (the value 0.072388 of the first write-up is rounded up)",
+      mpf("0.97281") * phi(mpf("1.8326")) < mpf("0.072388"))
 check("Step 2 (Berry-Esseen): sqrt(0.99)*2000 >= 1989.9 and 2 C0/1989.9 <= 0.000802",
       sqrt(mpf("0.99")) * 2000 >= mpf("1989.9") and 2 * C0 / mpf("1989.9") <= mpf("0.000802"))
-check("Step 2: 0.072388 - 0.000802 >= 0.07158", mpf("0.072388") - mpf("0.000802") >= mpf("0.07158"))
+check("Step 2: 0.072387 - 0.000802 >= 0.07158", mpf("0.072387") - mpf("0.000802") >= mpf("0.07158"))
 check("Step 2: 0.75 * 0.07158 >= 0.0536 > rho = 0.05", mpf("0.75") * mpf("0.07158") >= mpf("0.0536") > rho)
 check("Step 4: gamma rho^2 / 8 = 9.375e-8", gamma * rho ** 2 / 8 == mpf("9.375e-8"))
 check("Step 4: 9.375e-8 / (7 ln 2) >= 1.93e-8", mpf("9.375e-8") / (7 * log(2)) >= mpf("1.93e-8"),

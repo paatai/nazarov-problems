@@ -152,3 +152,97 @@ The squared-Bessel facts attributed to [GJY] are correct: |X|²/2 is BESQ of dim
 For δ ≥ 0.01 the differences of up to about 0.3% come from where the cell centres fall relative to r₁−δ in the steep boundary layer; at (10⁵,1) they change by up to 1% between my two meshes. The open-disk supremum (δ = 0) agrees with the global peak to within 0.06%, confirming the paper's 0.1% claim.
 
 **Conclusion of the numerics.** They support all qualitative and quantitative claims of Section 8 except the three presentational points in revisions 2, 3 and 7. As the paper itself says, these computations cannot reach γ ≥ 10⁸ and play no role in the proofs.
+
+## Re-review of the revision
+
+**Final verdict: PASS.** This supersedes the verdict at the top of this file, which applied to the original version. All seven required revisions are correctly made, and the changed passages introduce no error that affects any statement. Every number I re-ran from `code/` reproduces to all printed digits, and the revised paper compiles cleanly. One last-digit inconsistency in Table 2 remains (remark 1 of Section 5 below); fixing it is optional.
+
+**What was reviewed.** I reviewed:
+- the revised `main.tex` (644 lines, md5 cd217b8db8b79aa53f00f86ea55e2697), compared word by word with the version audited above;
+- `REVISIONS.md`;
+- the whole of `code/`: README, both solvers, drivers and outputs.
+
+`AUDIT_paper_1.md` and `/workspace/targets/` were not consulted, including the two `targets/` files that `code/README.txt` names as provenance. The diff shows that no theorem, lemma, proposition, proof or constant changed, so the mathematical verification above stands.
+
+### 1. The seven required revisions
+
+| # | Required change | Revised text and check | Status |
+|---|---|---|---|
+| 1 | Qualify the Theorem D claim in the abstract | l. 43: "… for the chemotactic half-time when εM₀L² < 20πγe^{γ/8} (in their notation)". Since ω = ‖η‖₁/π ≥ 1, this implies the hypothesis εM₀L² < 4π(ω+4)γe^{γ/8} of Theorem D(i). It is also the paper's own condition (4) (l. 219). | Done, correct |
+| 2 | State the true time window of Table 2 | l. 545: supremum over T/2 ≤ t ≤ T+10s_T, with the ratio to the global peak defined. Item (f), l. 565, now reads "does not exceed the equilibrium level … consistent with … Proposition C" and adds the values over T+30s_T and T+100s_T: 0.6294 and 0.6295. My first-audit values were 0.62945 and 0.62953. | Done, correct (see remark 1) |
+| 3 | Widen the peak-time range in item (d) | l. 563: τ ∈ [0.2, 0.4] for point data and τ ∈ [0.8, 2] for ring data, with extremes 1.6 (γ = 10³) and 2.0 ((γ,T) = (10⁵,16)), and r ∈ [0.707, 0.712]. I checked every run with γ ≥ 10³ in the output files: ring τ runs from 0.82 to 1.97, point τ from 0.22 to 0.36, and radii from 0.7070 to 0.7112. My own runs (ring 1.63, 1.18, 1.94; point 0.36, 0.33) also fall inside. Excluding γ = 400 is necessary: its ring peak is at τ = 3.51 and its point peak at r = 0.7135. | Done, correct |
+| 4 | Section 9.1: "up to the factor log γ" | l. 587, verbatim. | Done |
+| 5 | Remove the y₀ notation clash | l. 522: "its hitting time of 0, started from ℓ²/2, has the law of ℓ²/(4Γ)". Rechecked: Y = \|X\|²/2 satisfies dY = (2−γ/4)dt + 2√Y dW, so Y is a squared Bessel process of dimension 2−γ/4, and its hitting time of 0 from y has the law y/(2Γ_{γ/8}). | Done, correct |
+| 6 | Move the [KNRY, (5.4)] citation | l. 121: the citation now follows Z(t), and f̄ is defined after it. | Done |
+| 7 | Specify the solver (II) far-field mesh | l. 522 now specifies solver (II) completely (Section 2 below). It explains what I observed: the far-field fluxes are central wherever the cell Péclet number is at most 1.8, which removes the numerical diffusion I measured. The paper says that with exponentially fitted fluxes everywhere the peak would be 0.35% and 1.3% low; my own measurement was 0.36% and 1.35%. | Done, correct |
+
+### 2. The new and changed passages
+
+- **Solver (II), l. 522.** Every stated parameter matches the code in `radial_fp.py`, `point_fp.py` and `inside_rim.py`:
+  - a disk of radius ℓ+10+4√T with a no-flux boundary;
+  - a rim cell width of 0.05γ^{-1/2}, a growth factor of 1.03, and width caps 0.004, 0.002, 0.005 and h_far;
+  - central fluxes where r > 3/2 and the jump of log r + H between neighbouring cells is at most 1.8;
+  - Alexander's two-stage L-stable SDIRK, with mass conserved to 10⁻¹¹ (the outputs show at most 6.7·10⁻¹²);
+  - ⌈7V^{-1/2}⌉ angular modes (⌈6V^{-1/2}⌉ at γ = 3·10⁴), which gives K = 45, 71, 120 and 168, as in the outputs;
+  - the per-run time steps, values of h_far, and time windows.
+
+  The accuracy claims agree with `out_mesh_study_II.txt` and `out_mesh_study_1e6_II.txt`:
+  - for γ ≤ 10⁵, refinement changes the values by at most 0.014%;
+  - h_far = 2γ^{-1/2} lowers them by 0.147% (γ = 10⁴) and 0.210% (γ = 10⁵);
+  - at γ = 10⁶, halving h_far raises the value by 0.239% and halving dt lowers it by 0.162%.
+
+  At γ = 10⁶ the reported value therefore relies on two errors partly cancelling, which the paper discloses. A rough extrapolation, assuming second-order convergence in time, gives about 2.536 for the converged solver (II) value, consistent with solver (I)'s 2.5364.
+- **Code paragraph, l. 524.** Accurate. `README.txt` maps every number of Sections 8 and 9 to a command and an output file, and every number I spot-checked is where it says. The paragraph contains no names.
+- **Table 1.** Every entry equals the corresponding output to the printed digits. Item (a) holds: the largest difference between the two solvers is 0.09%, for point data at γ = 10³ (2.7703 against 2.7678).
+- **Table 2.** The caption is correct and the entries equal `out_table2_II.txt`. The one last-digit inconsistency is described in remark 1 of Section 5.
+- **Item (f).** Correct. Over the long windows the δ = 0.3 suprema level off at the discrete equilibrium of the scheme. I re-ran it: 0.6145105 and 0.6295303, against the exact values 0.6145069 and 0.6295291. These exceed the exact values by a few 10⁻⁶. The paper's "does not exceed" refers to the Table 2 window and four-digit values, where it is true.
+- **Section 9.1 additions, ll. 572–587.** All numbers verified:
+  - c_rad = 0.077103 and max F = 1.021137;
+  - the ring factors are 1.3589, 1.1468, 1.0748 and 1.0403, printed as 1.36, 1.15, 1.07 and 1.04;
+  - the point model exceeds the computed point peaks by 11.1–12.8%;
+  - the computed peak divided by γ^{1/2} log γ/(16π^{3/2}) falls monotonically from 1.130 to 0.905.
+
+  I recomputed the point-model maxima with my own code (integration in log u, independent of `model_check.py`): 3.0860, 11.5334, 42.708 and 156.011 at γ = 10³, …, 10⁶, matching to 5 digits. The new sentence saying that the constants of Conjecture 9.1 come from the model alone is accurate, and is the right way to present them.
+- **Other edits.** These are accurate and introduce no error:
+  - l. 59: the quotations are verbatim "up to punctuation at the end of displayed formulas";
+  - l. 193: "conjecturally log γ";
+  - l. 572: "captures the trends";
+  - l. 602: "grows at least like γ^{1/2}", supported by item (g).
+
+### 3. Re-runs from `code/`
+
+I copied `code/` to `/tmp/audit2_bc8165/rr/code`, deleted the cached `__pycache__` kernels, and ran it with numba 0.68.1, numpy 2.5.5 and scipy 1.18.1. Every value agrees with the shipped output files to all printed digits.
+
+| Command | Result |
+|---|---|
+| `run_equilibrium_II.py`, `run_discrete_equilibrium_II.py` | 0.53459 … 0.63437; discrete equilibria 0.6145105 and 0.6295303 |
+| `run_table1_ring_II.py 1e3 1e4` | 0.58930 (τ = 1.61) and 0.88428 (τ = 1.00); \|mass−1\| ≤ 5.9·10⁻¹² |
+| `run_table1_point_II.py 2 1e3 3e3` | 2.7678 (K = 45, τ = 0.35, r = 0.7112) and 5.1497 (K = 71) |
+| `inside_rim.py 1e4` | Table 2 row (10⁴,1): 0.8844, 0.8838, 0.8650, 0.8295, 0.7270, 0.6144 |
+| `radial_fp.simulate`, five mesh-study cases | γ = 10⁴ with exponentially fitted fluxes everywhere: 0.88113 (h_far = γ^{-1/2}) and 0.87238 (2γ^{-1/2}); γ = 10⁴ hybrid: 0.88298 (2γ^{-1/2}) and 0.88424 (dt halved); γ = 10⁵ hybrid with 2γ^{-1/2}: 1.47068 |
+| `run_table1_I.py ring`, `extra`, `point` | all 15 solver (I) peaks with their peak times and radii: ring 0.53471 … 2.53641; extra runs 0.69871, 1.35396, 0.78995; point 2.77031 … 140.28143 |
+| `run_refinement_I.py` | largest change 1.7·10⁻⁴ (point data, γ = 10⁴, grid halved) |
+| `model_check.py` | every line as shipped |
+
+At γ = 10⁶ solver (I) prints a numpy overflow warning in `expm1`. It is harmless: x/(eˣ−1) then evaluates to 0, which is the correct limit for very large x.
+
+### 4. Compilation and writing rules
+
+I compiled a copy of `main.tex` in `/tmp/audit2_bc8165/rr/build` with `latexmk -pdf`:
+- three pdflatex passes, exit status 0;
+- no LaTeX warnings, no overfull or underfull boxes, and no undefined references;
+- 13 pages;
+- PDF metadata: Author "Paata Ivanisvili", with Creator and Producer empty;
+- the pdftotext output of my build is identical to that of the shipped `main.pdf`.
+
+The only author is Paata Ivanisvili. The only company names are in the acknowledgment line "This work was done with Grok Bot and Cursor agents." (l. 614).
+
+### 5. Remaining remarks (optional, none blocking)
+
+1. **Last digit of one Table 2 entry.** At (γ,T) = (10⁵,1), δ = 0.3, the printed 0.6145 is the value 0.614459 at the run's last time step, t = 1.089521. That step lies 0.39 of a time step (0.008 s_T) beyond T+10s_T = 1.089452. The cause is that `inside_rim.py` takes ⌈(T+10s_T)/dt⌉ steps and masks only t ≥ T/2.
+   - Over the caption's window exactly, the value is 0.614378 (`out_table2_windows_II.txt` and my re-run), which prints as 0.6144. The supremum is still rising at the window end, by 8·10⁻⁵ per step.
+   - The gap is one unit in the fourth decimal, below the table's stated time-step accuracy. The ratio (0.417) and item (f) are unchanged.
+   - To fix it, print 0.6144, or say that the window ends at the first time step at or after T+10s_T.
+   - `REVISIONS.md`'s statement that 0.614378 reproduces the printed 0.6145 is off by this digit. The other two δ = 0.3 entries, 0.6144 and 0.6295, are the same under both conventions.
+2. **Window in "Data and reported quantity."** That paragraph gives the window [T−8s_T, T+30s_T] without saying that it applies to solver (I). The windows of solver (II) are stated later, in the solvers paragraph. Every peak lies inside all of these windows, so no number depends on this; "(solver (I))" could be added.
+3. **README provenance.** `code/README.txt` (lines 24 and 28) points to files under `targets/` that do not accompany the code folder. If the folder is published, these pointers will be dead links.
