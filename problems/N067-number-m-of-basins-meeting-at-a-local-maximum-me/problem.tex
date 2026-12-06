@@ -37,7 +37,9 @@ Section~12.3 ``Statistics of the basins'', paragraph after Question~12.4 (p.~52 
 Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
 (p.~14 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} claimed, audit pending
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a) answered negatively,
+$\E^0M<8$, while the Palm mean of the number of boundary curves ending at the maximum is exactly $8$; (b) open; paper in
+preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -99,8 +101,29 @@ its Palm probability and expectation (the law seen from a typical local maximum)
 \end{itemize}
 
 \section{Our progress}
-claimed, audit pending. A project target (\texttt{gef-basins}) contains a claimed argument concerning part~(a), now under
-audit; this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Part (a): the expected value $8$ fails.} For a local maximum $m$ of $U$ let $\deg(m)$ be the number of ascending
+separatrices of saddles that end at $m$, counted with multiplicity (a saddle with both ascending separatrices at $m$ counts
+twice); these are the boundary curves of the basins that end at $m$, and they cut a neighbourhood of $m$ into $\deg(m)$ sectors.
+\begin{itemize}
+\item[(A)] Almost surely $U$ has no saddle--saddle connection. Hence every ascending separatrix, traced upward, ends at a local
+maximum, and $\E^0\deg=2\cdot\frac{4/(3\pi)}{1/(3\pi)}=8$; this is the identity behind the prediction.
+\item[(B)] Always $M(m)\le\deg(m)$. With positive probability $U$ has a \emph{bridge}: a saddle both of whose ascending
+separatrices end at the same local maximum $m$. Almost surely $M(m)\le\deg(m)-1$ at the maximum of every bridge, i.e.\ some
+basin occupies two of its sectors. Consequently $\E^0M<8$.
+\end{itemize}
+\textbf{Part (b)} (the decay of $\P^0\{M>m\}$) remains open; nothing is proved there.
+\end{quote}
+Mechanism: (A) is proved as in problem N065, by perturbing $f$ along polynomial directions (a Melnikov-type integral shows that
+saddle connections form a null event) followed by mass transport. For (B), the bridge of $g_B(z)=ze^z$ (a saddle near $-0.618$
+whose two ascending separatrices end at the maximum near $1.618$) persists, as certified in ball arithmetic, for every entire
+$f$ with $\sup_{|z|\le3.5}|f-g_B|\le10^{-7}$, and this event has positive probability. Simulations (numerical evidence only,
+not proof) give $\E^0M\approx7.922$, the deficit coming from bridges (about $2\%$ of the saddles), and an empirical tail
+$\P^0\{M>20\}\approx7\cdot10^{-4}$, with $\P^0\{M>m+1\}/\P^0\{M>m\}$ decreasing slowly, from $0.56$ to $0.49$ for $m=15,\dots,20$.
+
+Audit record: \texttt{targets/gef-basins/AUDIT.md}. Paper in preparation: \texttt{paper/gef-basins/}.
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\

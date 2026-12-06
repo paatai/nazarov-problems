@@ -37,7 +37,9 @@ Int.\ Math.\ Res.\ Not.\ IMRN 2011, no.~24, 5720--5759; arXiv:1003.4251; DOI 10.
 Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.3.3 ``Comments and questions''
 (p.~6 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, every real compactly supported
+Lipschitz $h\not\equiv0$, in particular every non-zero $h\in C^1_0$, is asymptotically normal; paper in preparation. See the
+section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,7 +107,29 @@ Does $n(R,h)$ have asymptotically normal fluctuations for every real $h\in C^1_0
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes.} (i) Let $0<\alpha\le1$ and let $h$ be real, bounded, measurable and compactly supported with
+$[h]_\alpha:=\sup_{x\ne y}|h(x)-h(y)|/|x-y|^\alpha<\infty$. For $R\ge1$ and every $k\ge3$ the cumulants satisfy
+\[
+|\kappa_k(n(R,h))|\le C_k\,[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2,
+\]
+with $C_k$ depending only on $k$. Hence $R^\alpha\sigma(R,h)\to\infty$ implies asymptotic normality (method of moments).
+(ii) Every real compactly supported Lipschitz function $h\not\equiv0$, in particular every non-zero real $h\in C^1_0(\R^2)$, has
+asymptotically normal fluctuations. If $h\notin W^2_2$, then $R\sigma(R,h)\to\infty$ by the variance formula and (i) applies with
+$\alpha=1$. If $h\in W^2_2$, then $R\sigma(R,h)$ has a finite positive limit and normality is proved separately; this case also
+follows from \cite{ST04} and \cite[footnote~1]{NS11}. In particular the two test cases listed in Section~\ref{sec:prev} are
+asymptotically normal.
+\end{quote}
+Mechanism: as in \cite{NS11}, $h$ is split at frequency $R$ into a low-frequency part, whose statistic is a linear functional of
+the random potential $\log|F(z)|-\frac12|z|^2$, and a bounded high-frequency part. A new clustering lemma bounds all joint
+cumulants of the two pieces by $L^k$ norms without loss, and the two-sided $L^2$ estimates of \cite{NS11} turn these norms into
+$\sigma(R,h)^2$ times powers of $[h]_\alpha R^{-\alpha}$. No block decomposition is needed, and the power gain $R^\varepsilon$
+required in \cite[Theorem~1.2]{NS11} disappears. The blind reconstruction proved the cumulant bound by a different route (sum
+rules for the cumulants of the zero process).
+
+Audit record: \texttt{targets/gef-normality/AUDIT.md}. Paper in preparation: \texttt{paper/gef-normality/}.
 
 \begin{thebibliography}{99}
 \bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},

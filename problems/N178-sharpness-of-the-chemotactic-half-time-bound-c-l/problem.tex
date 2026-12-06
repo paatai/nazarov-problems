@@ -24,7 +24,9 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441, DOI 10.4171/JEMS/1247 \cite{KNRY}. Location: \S1, paragraph right after the Remarks to Theorem~1.1, p.~5 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result: for radial data
+$\tau_C>L^2/(100\gamma)$ in an explicit regime, so $\tau_C\asymp L^2/\gamma$ on a nonempty part of the regime of Theorem~1.1;
+paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -58,7 +60,30 @@ The class of data and the meaning of ``sharp'' are not fixed in \cite{KNRY}; the
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Partial result (radial data).} Let $\rho_2(\cdot,0)=\theta\eta$, where $\eta$ is smooth and radial, $0\le\eta\le1$,
+$\eta=1$ on $B_1$ and $\operatorname{supp}\eta\subset\overline{B_{R_\eta}}$ with $1\le R_\eta\le\frac{11}{10}$; let
+$\rho_1(\cdot,0)\ge0$ be radial, of mass $M_0$, supported in $\{|x|\ge L/2\}$; and let $\gamma=\theta\chi\ge20$. If
+\[
+L^2\ge250R_\eta^2\qquad\text{and}\qquad\frac{\epsilon M_0L^2}{\gamma}<25\pi e^{2.11\gamma},
+\]
+then $\tau_C>L^2/(100\gamma)$. If moreover $\operatorname{supp}\rho_1(\cdot,0)\subset\{L/2\le|x|\le L\}$, the hypotheses of
+Theorem~1.1 hold and $L^2\ge\max\{303,\gamma\log\gamma\}$, then Theorem~1.1 gives the matching upper bound and
+$\tau_C\asymp L^2/\gamma$, with no logarithmic correction. This regime is nonempty for every large $\gamma$: for example
+$\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$ and $\max\{303,\gamma\log\gamma\}\le L^2<78e^{2.11\gamma}/B$.
+
+\textbf{Open:} non-radial data; the two-sided form $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ outside the regime
+above; and whether the additive term $\log\gamma$ in the upper bound of Theorem~1.1 is ever needed.
+\end{quote}
+Mechanism: since $\rho_2$ only decreases, the attracting drift felt by $\rho_1$ is at most that of the potential
+$\gamma(-\Delta)^{-1}\eta$; by the radial mass comparison principle of \cite[Proposition~4.2]{KNRY} (re-proved here by a pathwise
+comparison of radial diffusions) $\rho_1$ is dominated by the flow with this fixed potential. Outside $B_{R_\eta}$ the squared
+radius of the associated diffusion is a squared Bessel process of negative dimension, and its hitting-time tail bounds the mass
+that can reach the support of $\rho_2$, and hence react, before time $L^2/(100\gamma)$.
+
+Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md}. Paper in preparation: \texttt{paper/chemotaxis-bound/}.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

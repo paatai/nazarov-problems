@@ -33,7 +33,7 @@
 (a) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no arXiv id or DOI). Location: panel ``Conclusions and Questions'', second bullet.\\
 (b) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895. Location: \S1.2 ``Other maximal functions'', after Corollary~1, p.~3; Remark~4.1, p.~9 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, $(p/(p-1))^{1/p}$ is sharp on $\R$ and for parallelepipeds in every dimension; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,7 +69,27 @@ M_Rf(x)=\sup_{b>x}\frac1{b-x}\int_x^bf,\qquad t\,|\{M_Rf>t\}|=\int_{\{M_Rf>t\}}f
 \end{itemize}
 
 \section{Our progress}
-No progress yet. Project targets exist for this problem (\texttt{targets/maximal-lower-bound} and \texttt{targets/mini-observations}); this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes.} For every $n\ge1$ and every $1<p<\infty$,
+\[
+\inf_{0\le f\in L^p(\R^n),\ f\ne0}\frac{\|M_{\mathcal Q}f\|_p^p}{\|f\|_p^p}=\frac{p}{p-1},
+\]
+where $\mathcal Q$ is the family of parallelepipeds with sides parallel to $n$ fixed linearly independent vectors (for $n=1$,
+the uncentered Hardy--Littlewood maximal function on $\R$). Thus the constant $(p/(p-1))^{1/p}$ of Lerner \cite{Le10} and of
+\cite[Corollary~1]{IJN17} cannot be improved in any dimension. A linear change of variables reduces $\mathcal Q$ to axis-parallel
+boxes; for boxes the near-extremizers can be taken to be indicators of finite unions of cubes, and one explicit sequence of
+such sets $E_j$ satisfies $\|M_{\mathcal Q}\mathbf 1_{E_j}\|_p^p/|E_j|\to p/(p-1)$ for all $p\in(1,\infty)$ simultaneously,
+uniformly on compact subsets of $(1,\infty)$. Whether the infimum is attained is not part of the verified result.
+\end{quote}
+Mechanism: the lower bound is Lerner's one-dimensional inequality plus slicing. For the upper bound we use an $n$-dimensional
+``Swiss cheese'': in $k$ nested levels each surviving cube is cut into $m^n$ subcubes, and those whose indices satisfy
+$a_1+\dots+a_n\equiv0\pmod m$ are removed. Every axis-parallel line then meets each cell in exactly one removed subcube, so it sees
+the one-dimensional near-extremal pattern. A counting lemma, obtained by integrating along the longest side of a box, shows that
+boxes of any aspect ratio gain nothing. A second, independent proof uses diagonal slabs over a one-dimensional near-extremal set.
+
+Audit record: \texttt{targets/maximal-lower-bound/AUDIT.md}. Paper in preparation: \texttt{paper/maximal-lower-bound/}.
 
 \begin{thebibliography}{99}
 \bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013.

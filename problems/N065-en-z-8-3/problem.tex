@@ -39,7 +39,9 @@ Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS1
 (3) Attributed in L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier
 Anal.\ Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721~\cite{Ab22}, Section~1 and Remark~6.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} claimed, audit pending
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: no, $\E N_z<8/3$; the value $8/3$ is
+the exact mean of the saddle--sink incidences counted with multiplicity; paper in preparation. See the section \emph{Our
+progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,8 +107,32 @@ Prove that $\E N_z=8/3$ \textup{(}or determine $\E N_z$\textup{)}.
 \end{itemize}
 
 \section{Our progress}
-claimed, audit pending. A project target (\texttt{gef-basins}) contains a claimed argument concerning this question, now under
-audit; this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no; $\E N_z=8/3$ is false.} Let $a_0$ be the sink of the basin containing the origin and $N_0=N(a_0)$, so that
+$N_0$ has the law of $N_z$. For a zero $a$ let $S(a)$ be the number of descending separatrices of saddles that end at $a$,
+counted with multiplicity (a saddle with both descending separatrices at $a$ counts twice).
+\begin{itemize}
+\item[(A)] Almost surely $U$ has no saddle--saddle connection. Hence every descending separatrix ends at a zero, and
+$\E S(a_0)=2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$ (the heuristic identity, with multiplicity; the saddle intensity is from
+\cite{Ab22}).
+\item[(B)] With positive probability $a_0$ is an endpoint of a \emph{double edge}: two distinct saddles each of which has one
+descending separatrix ending at $a$ and the other ending at $b$, for two distinct zeros $a\ne b$. Since $N(a)\le S(a)$ always,
+and $N(a_0)\le S(a_0)-1$ at a double edge, $\P(N_0<S_0)>0$ and $\E N_z=\E N_0<\frac83$ for every $z$.
+\end{itemize}
+The exact value of $\E N_z$ remains open, and so does the question whether \emph{loop saddles} (both descending separatrices of
+one saddle ending at the same zero) occur with positive probability.
+\end{quote}
+Mechanism: (A) perturbs $f$ along lines $f+th$ with polynomial $h$. A Melnikov-type integral governs the splitting of a
+connection, Walsh's approximation theorem gives an $h$ for which it is non-zero, and quasi-invariance of the Gaussian law under
+polynomial shifts makes connections a null event; the identity then follows by mass transport from the area-$\pi$ theorem of
+\cite{NSV07}. (B) is computer-assisted: the double edge of $g_D(z)=(z^2-\frac{41}{20})e^{z^4/5}$ persists, as certified in ball
+arithmetic, for every entire $f$ with $\sup_{|z|\le3}|f-g_D|\le10^{-7}$, and this event has positive probability.
+Simulations (numerical evidence only, not proof) find about $8\cdot10^{-7}$ double edges per saddle, suggesting
+$\frac83-\E N_z\approx2\cdot10^{-6}$, and no loop saddle among $2.5$ million saddles.
+
+Audit record: \texttt{targets/gef-basins/AUDIT.md}. Paper in preparation: \texttt{paper/gef-basins/}.
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\

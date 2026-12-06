@@ -37,7 +37,9 @@ Int.\ Math.\ Res.\ Not.\ IMRN 2011, no.~24, 5720--5759; arXiv:1003.4251; DOI 10.
 Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.3.3 ``Comments and questions''
 (p.~6 of the arXiv v1 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, for every $0<\alpha\le1$ and
+real $h\in C^\alpha_0$, $R^\alpha\sigma(R,h)\to\infty$ implies asymptotic normality; paper in preparation. See the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -96,7 +98,35 @@ contains problem N070.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes.} Let $0<\alpha\le1$ and let $h$ be real, bounded, measurable and compactly supported with
+$[h]_\alpha:=\sup_{x\ne y}|h(x)-h(y)|/|x-y|^\alpha<\infty$. For $R\ge1$ and every $k\ge3$,
+\[
+|\kappa_k(n(R,h))|\le C_k\,[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2,\qquad\text{equivalently}\qquad
+\Bigl|\kappa_k\Bigl(\frac{n(R,h)-\E n(R,h)}{\sigma(R,h)}\Bigr)\Bigr|\le C_k\Bigl(\frac{[h]_\alpha}{R^\alpha\sigma(R,h)}\Bigr)^{k-2},
+\]
+with $C_k$ depending only on $k$. Consequently:
+\begin{itemize}
+\item every real $h\in C^\alpha_0$ with $R^\alpha\sigma(R,h)\to\infty$ has asymptotically normal fluctuations;
+\item the same argument with $\alpha=0$ shows that every real bounded compactly supported measurable $h$ with
+$\sigma(R,h)\to\infty$ is asymptotically normal, which for the zeros of the GEF removes the power-growth assumption of
+\cite{NS12};
+\item for $\alpha=1$ this gives normality for every real compactly supported Lipschitz $h\not\equiv0$ (problem N070; the case
+$h\in W^2_2$, where $R\sigma$ stays bounded, needs a separate argument).
+\end{itemize}
+The hypothesis cannot be weakened to $R^\alpha\sigma(R,h)\ge c>0$: for $h_\alpha=|x|^\alpha\psi$, $0<\alpha<1$, one has
+$R^\alpha\sigma(R,h_\alpha)\simeq1$ and the fluctuations are not normal \cite[Section~1.6]{NS11}.
+\end{quote}
+Mechanism: as in \cite{NS11}, $h$ is split at frequency $R$ into a low-frequency part, whose statistic is a linear functional of
+the random potential $\log|F(z)|-\frac12|z|^2$, and a bounded high-frequency part. A new clustering lemma bounds all joint
+cumulants of the two pieces by $L^k$ norms without loss, and the two-sided $L^2$ estimates of \cite{NS11} turn these norms into
+$\sigma(R,h)^2$ times powers of $[h]_\alpha R^{-\alpha}$; no block decomposition is needed, so no power gain $R^\varepsilon$ is
+lost. The blind reconstruction proved the cumulant bound by a different route (sum rules for the cumulants of the zero
+process).
+
+Audit record: \texttt{targets/gef-normality/AUDIT.md}. Paper in preparation: \texttt{paper/gef-normality/}.
 
 \begin{thebibliography}{99}
 \bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and

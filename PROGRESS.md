@@ -96,3 +96,4 @@
 - 2026-12-06 04:15 PT — chemotaxis paper: audit 2 PASS WITH MINOR REVISIONS (7 expository/numerics fixes; own solver matches the paper's peaks within 0.15%). Both audits minor; reviser launched (then confirmations).
 - 2026-12-06 04:16 PT — maximal-lower-bound paper written (12 pp., "Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions"); two independent paper audits launched.
 - 2026-12-06 04:16 PT — gef-basins paper: audit 1 PASS WITH MINOR REVISIONS (no mathematical error; all certification scripts reproduce; 7 local fixes incl. a missing ∇U ≠ 0 cover in check (d)). Revisions wait for audit 2.
+- 2026-12-06 04:20 PT — gef-basins paper: audit 2 PASS WITH MINOR REVISIONS (independent Kac–Rice, Melnikov and Monte Carlo checks agree; walls regenerate bit for bit). Reviser launched for both lists (adding the missing ∇U ≠ 0 tube cover to cert_N.py).
