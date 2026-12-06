@@ -33,6 +33,14 @@ def main():
             n, status = "", "pending"
         link = f"arXiv:{it['arxiv']}" if it.get("arxiv") else (f"doi:{it['doi']}" if it.get("doi") else "")
         rows.append(f"| {it['id']} | {it['year']} | {short_authors(it['authors'])} | {it['title'].replace('|', '/')} | {link} | {status} | {n} |")
+    known = {it["id"] for it in items}
+    extra = sorted(f for f in glob.glob(os.path.join(ROOT, "catalog", "papers", "*.md"))
+                   if os.path.basename(f)[:-3] not in known)
+    extra_bodies = []
+    for f in extra:
+        body = open(f).read().strip()
+        total += len(re.findall(r"^###\s+\S+-Q\d+", body, flags=re.M))
+        extra_bodies.append(body.replace("\n## ", "\n#### ").replace("# ", "## ", 1).replace("\n### ", "\n##### "))
     att = sorted(glob.glob(os.path.join(ROOT, "catalog", "attributed", "*.md")))
     lines = [
         "# CATALOG — open problems stated in Fedor Nazarov's papers",
@@ -55,6 +63,9 @@ def main():
         "",
     ]
     lines += [b + "\n" for b in bodies]
+    if extra_bodies:
+        lines += ["## Nazarov's own problem lists (non-paper sources)", ""]
+        lines += [b + "\n" for b in extra_bodies]
     lines += ["## Problems attributed to Nazarov in later papers", ""]
     idx = os.path.join(ROOT, "catalog", "ATTRIBUTED_INDEX.md")
     if os.path.exists(idx):
