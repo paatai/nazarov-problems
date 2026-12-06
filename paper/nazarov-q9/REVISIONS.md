@@ -8,7 +8,7 @@ All requested items and all optional items O1–O5 are applied. No proof and no 
 
 | version | `main.tex` md5 | lines | `main.pdf` md5 | pages |
 |---|---|---|---|---|
-| audited (git HEAD) | `21ca60d21fc49f892add1dbe3eeb5427` | 740 | `48748d40b80ee4a9a164e329bd7a8694` | 19 |
+| audited (commits 8096516 to 370cc33) | `21ca60d21fc49f892add1dbe3eeb5427` | 740 | `48748d40b80ee4a9a164e329bd7a8694` | 19 |
 | revised | `5340fcebc5a77008be3348b6044c13bc` | 749 | `93e2e278314b8f10c37bba979933fc46` | 19 |
 
 "Old l." refers to the audited `main.tex` and "new l." to the revised one.
