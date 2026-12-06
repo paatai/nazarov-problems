@@ -17,8 +17,8 @@ $A(m)$ of the maxima). Under the a.s. hypotheses (C2, no escape) these are dual 
 
 | configuration | in $G^*$ | in $G$ | effect |
 |---|---|---|---|
-| loop saddle (both descending separatrices at one zero) | loop | bridge | $N<S$ at that zero; $M<\deg$ at the far end of the bridge |
-| double adjacency (two saddles joining the same two zeros) | multiple edge | 2-edge cut | $N<S$ at both zeros; **no** effect on $M$ |
+| loop saddle (both descending separatrices at one zero) | loop | bridge | $N<S$ at that zero; $M<\deg$ at the maximum on the outer side of the loop |
+| double adjacency (two saddles joining the same two zeros) | multiple edge | 2-edge cut | $N<S$ at both zeros; **no** effect on $M$ by itself |
 | **skeleton loop** (both ascending separatrices of a saddle at one maximum) | bridge | loop | **$M<\deg$** at that maximum; no direct effect on $N$ (but see Lemma K1(4)) |
 
 Exact criteria [proved here, §2.5]: $N(a)<S(a)$ iff $a$ carries a loop or a multiple edge of $G^*$;
@@ -136,7 +136,7 @@ and $\varepsilon$. Then:
 
 So double adjacencies have positive intensity, hence $\mathbb P^0(N<S)>0$.
 
-### 1.3 Loop saddles: forced in some configurations, but rare
+### 1.3 Loop saddles: forced by some configurations, never observed
 
 **Lemma K1 (skeleton loops)** [proved here; uses NSV Lemma 7.3, a.s. boundedness of ascending basins from the
 proof of NSV Thm 1.1 (all curves meeting a compact $K$ stay in a compact $\tilde K$), and C2].
@@ -174,8 +174,8 @@ Claims:
   - $j=2$: the sectors read $B(b)\,|\,B(c)\,|\,B(b)$, so $s'$ and $s''$ both join $b$ and $c$. $\square$
 
 So an obstruction to loop saddles would imply the following odd rule: at every skeleton-loop maximum, each side
-carries either no extra separatrices or at least two. Similarly, absence of double adjacencies would mean never
-exactly two. Numerically, the 15 maxima with $M<\deg$ in exp10 have degree 10–20, and 14 of them carry a detected
+carries either no extra separatrices or at least two. (Exactly two, from different saddles, would give a double
+adjacency.) Numerically, the 15 maxima with $M<\deg$ in exp10 have degree 10–20, and 14 of them carry a detected
 skeleton loop. The basin $B(b)$ wraps around the island $B(a)$, so the maximum sits on a long boundary and has high
 degree, far above 3 or 4. That explains why loops and double adjacencies are invisible while skeleton loops are
 common. **[numerical]**

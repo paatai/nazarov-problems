@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N213. Heat smoothing conjecture (Mendel--Naor), real-valued case}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: heat semigroup on tail spaces; Bernstein--Markov inequalities).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359, DOI 10.1093/imrn/rnaa363 \cite{IN}. Section~1.3 ``Applications'', after Corollary~1.1, p.~3 of arXiv v3. The question goes back to Mendel--Naor \cite{MN}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Corollary 1.1.} For each $p>1$, there exist finite $c_{1},c_{2}, c_{3}>0$ depending on $p$ such that for all $f = \sum_{S\subset \{1,\ldots, n\}, \; |S|\geq d} a_{S}w_{S}$ and all $n\geq d$, we have
+\[
+\|e^{-t\Delta}f\|_{p} \leq c_{1} e^{-c_{2} d \min\{t,t^{\frac{1}{2-\alpha_{p}}}\}}\|f\|_{p} \quad \text{for all} \quad t\geq 0, \tag{1.4}
+\]
+and hence
+\[
+\|\Delta f\|_{p} \geq c_{3} d^{2-\alpha_{p}} \|f\|_{p}. \tag{1.5}
+\]
+In [13] Mendel and Naor showed that if $f$ takes values in a K-convex Banach space $X$, i.e., $a_{S} \in X$ for all $S \in \{1, \ldots, n\}$, then inequality (1.4) holds with some $\alpha_{p}(X) \in (0,1)$. They asked if $\alpha_{p}(X)$ in the inequalities (1.4) and (1.5) can be replaced by $1$. The question is open even for $X=\mathbb{R}$ and is known as the ``heat smoothing conjecture'' (see [8], where the case $d=1$ has been resolved, and [4], where the conjecture has been resolved for functions with ``narrow'' spectrum).
+\end{quote}
+\noindent --- \cite[Section~1.3, p.~3]{IN}; [13] $=$ \cite{MN}, [8] $=$ \cite{HMO}, [4] $=$ \cite{EI}.
+
+\subsection*{Precise restatement}
+For $f:\{-1,1\}^n\to\R$ write $f=\sum_Sa_Sw_S$, $w_S(x)=\prod_{j\in S}x_j$. Let $D_jf(x)=\frac12(f(x)-f(x_1,\dots,-x_j,\dots,x_n))$ and $\Delta=\sum_{j=1}^nD_j$, so that $\Delta w_S=|S|w_S$ and $e^{-t\Delta}f=\sum_Se^{-t|S|}a_Sw_S$. Let $\|f\|_p=(\E|f|^p)^{1/p}$, and let $\alpha_p=1+\frac2\pi\arctan\frac{|p-2|}{2\sqrt{p-1}}\in[1,2)$. Call $f$ a \emph{tail function of level $d$} if $a_S=0$ whenever $|S|<d$.
+
+\begin{conjecture*}[heat smoothing, real case]
+For each $p\in(1,\infty)$ there are $c,C>0$, depending only on $p$, such that for all $n\ge d\ge1$, all real tail functions $f$ of level $d$ on $\{-1,1\}^n$ and all $t\ge0$,
+\[
+\|e^{-t\Delta}f\|_p\le C\,e^{-c\,d\,t}\|f\|_p .
+\]
+\end{conjecture*}
+\noindent This implies the weaker conjecture $\|\Delta f\|_p\ge c'\,d\,\|f\|_p$ for the same $f$; some authors state the main inequality with $C=1$ \cite{Zh}. For $p=2$ both are immediate from orthogonality.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} Corollary~1.1, with the exponents $t^{1/(2-\alpha_p)}$ and $d^{2-\alpha_p}$ ($2-\alpha_p\in(0,1]$, with $2-\alpha_p=1$ only at $p=2$). It follows from Eskenazis--Ivanisvili \cite{EI} and complex hypercontractivity, and was known for $p\in(1,3/2)\cup(3,\infty)$ before \cite{IN}. Meyer \cite{Mey}: for $p\ge2$, $\|e^{-t\Delta}f\|_p\le e^{-c_pd\min\{t,t^2\}}\|f\|_p$ and $\|\Delta f\|_p\ge C_pd^{1/2}\|f\|_p$. This is better than Corollary~1.1 when $\alpha_p>3/2$, i.e.\ $p>4+2\sqrt2$. The case $d=1$ is due to Heilman--Mossel--Oleszkiewicz \cite{HMO}, and functions with ``narrow'' spectrum are treated in \cite{EI}.
+\item \textbf{Later partial results.}
+\begin{itemize}
+\item Domelevo, Durcik, Fragkiadaki, Klein, Oliveira e Silva, Slav\'ikov\'a and Wr\'obel \cite{DDF}, Proposition~1.8. Let $p_\varepsilon=p+\varepsilon$ for $p\ge2$ and $p_\varepsilon=p-\varepsilon$ for $1<p<2$. For tail functions of level $d$ and suitable $\theta=\theta(p,\varepsilon)\in(0,1)$, $\|e^{-t\Delta}f\|_p\le\exp(-c(p,\varepsilon)td)\|f\|_2^{1-\theta}\|f\|_{p_\varepsilon}^{\theta}$. Consequently, for $p\ge2$, $\|e^{-t\Delta}f\|_p\le\exp(-c(p,\varepsilon)td)\|f\|_{p+\varepsilon}$. This ``establishes a weaker version of the heat smoothing conjecture''.
+\item Volberg \cite{Vol} proves, for $K$-convex $X$, a result that ``falls a bit short of the conjecture''.
+\item H.~Zhang \cite{Zh} proves sharp noncommutative analogues and writes that the question ``was first asked by Mendel and Naor [MN14, Remark 5.5] in the vector-valued setting, but the scalar case still remains open''.
+\end{itemize}
+\item \textbf{Most recent confirmation of openness.} \cite{DDF} (Studia Math.\ 2025), quoted above; no proof was found in searches of December 2026.
+\item \textbf{What remains open.} The conjecture for every $p\ne2$, already for real scalars, and even the weaker inequality $\|\Delta f\|_p\ge c'd\|f\|_p$. The best known exponents are $\min\{t,t^{1/(2-\alpha_p)}\}$ and $d^{2-\alpha_p}$ from \cite{IN}, and Meyer's $d^{1/2}$ for $p\ge2$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{IN} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359.
+\bibitem{MN} M.~Mendel, A.~Naor, \emph{Nonlinear spectral calculus and super-expanders}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{119} (2014), 1--95; arXiv:1207.4705.
+\bibitem{HMO} S.~Heilman, E.~Mossel, K.~Oleszkiewicz, \emph{Strong contraction and influences in tail spaces}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{369} (2017), no.~7, 4843--4863; arXiv:1406.7855.
+\bibitem{EI} A.~Eskenazis, P.~Ivanisvili, \emph{Polynomial inequalities on the Hamming cube}, Probab.\ Theory Related Fields \textbf{178} (2020), 235--287.
+\bibitem{Mey} P.-A.~Meyer, \emph{Transformations de Riesz pour les lois gaussiennes}, in: S\'eminaire de Probabilit\'es XVIII, Lecture Notes in Math.\ \textbf{1059}, 1984, 179--193.
+\bibitem{DDF} K.~Domelevo, P.~Durcik, V.~Fragkiadaki, O.~Klein, D.~Oliveira e Silva, L.~Slav\'ikov\'a, B.~Wr\'obel, \emph{Dimension-free estimates for low degree functions on the Hamming cube}, Studia Math.\ \textbf{280} (2025), no.~2, 161--173; arXiv:2401.07699.
+\bibitem{Vol} A.~Volberg, \emph{Tail spaces estimates on Hamming cube and Bernstein--Markov inequality}, J.\ Math.\ Anal.\ Appl.\ \textbf{529} (2024), no.~2, Paper No.~127597; arXiv:2208.00472.
+\bibitem{Zh} H.~Zhang, \emph{Heat-smoothing for holomorphic subalgebras of free group von Neumann algebras}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{151} (2023); arXiv:2205.12833.
+\end{thebibliography}
+\end{document}

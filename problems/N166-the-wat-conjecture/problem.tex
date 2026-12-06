@@ -1,0 +1,76 @@
+% Nazarov problem collection -- N166
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N166. The WAT conjecture}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), no.~2--3, 193--210; DOI 10.1080/17476930601065342 (no arXiv version) \cite{NS}. Location (pages of the author preprint dated December 1, 2005): Abstract, p.~1; Introduction, p.~2; \S2 ``Weak Asymptotic Toeplitzness'', WAT Conjecture after Proposition~2.1, p.~8; remark after the proof of Theorem~2.2, p.~10. Also recorded as Shapiro's question (problem~10) on Nazarov's ``Unsolved problems'' web page \cite{Nweb}, and studied by Shayya \cite{Sh} and Abi-Khuzam \cite{AK1,AK2}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Section 2, by contrast, raises the possibility that all composition operators, except those induced by rotations, may be weakly asymptotically Toeplitz. While we cannot as yet prove this, we are able to show that for every composition operator $C_\varphi$ the arithmetic means of the sequence $\{S^{*n}C_\varphi S^n\}$ converge in the weak operator topology (Theorem 2.2). (p.~2)
+
+\textbf{WAT Conjecture.} If $\varphi$ is neither a rotation nor the identity map, then $C_\varphi$ is weakly asymptotically Toeplitz with asymptotic symbol $\equiv0$.
+
+We already know the conjecture holds (trivially) for maps $\varphi$ that induce compact composition operators, and by Proposition 2.1 it holds also for maps that fix the origin. [\dots] (p.~8)
+
+Note that if we can prove $\nu\psi^{-1}$ to be absolutely continuous with respect to Lebesgue measure, then, by the Riemann-Lebesgue Lemma, we will have established the truth of the WAT Conjecture. (p.~10)
+\end{quote}
+\hfill --- \cite{NS}; on p.~10, $\psi(\zeta)=\bar\zeta\varphi(\zeta)$ on $\partial U$, $E=\{\zeta\in\partial U:|\varphi(\zeta)|=1\}$, $d\mu=\zeta^{\alpha-\beta}dm$, $\nu=\mu|_E$.
+
+\subsection*{Precise restatement}
+Let $U$ be the unit disc, $m$ normalized arc length on $\partial U=\T$, $\varphi:U\to U$ holomorphic, $C_\varphi f=f\circ\varphi$ on $H^2$, and $S$ the forward shift. An operator $T$ is \emph{weakly asymptotically Toeplitz} (WAT) if $S^{*n}TS^n$ converges in the weak operator topology (the limit is a Toeplitz operator, whose symbol is the asymptotic symbol). Since $\langle S^{*n}C_\varphi S^nz^j,z^i\rangle=\widehat{\varphi^{n+j}}(n+i)$, the conjecture says:
+\begin{conjecture*}[Nazarov--Shapiro]
+If $\varphi$ is not of the form $\varphi(z)=\omega z$ with $|\omega|=1$ (rotations and the identity), then for every fixed $k\in\Z$
+\[
+\widehat{\varphi^n}(n-k)=\int_{\T}\varphi(\zeta)^n\,\bar\zeta^{\,n-k}\,dm(\zeta)\longrightarrow0\qquad(n\to\infty).
+\]
+\end{conjecture*}
+Equivalently, with $E=\{|\varphi|=1\}\subset\T$ and $b_{n,n-k}=\int_E\varphi^n\zeta^{k-n}\,dm$, one needs $b_{n,n-k}\to0$; this is a Rajchman-type property of the push-forward of $\zeta^k\mathbf 1_E\,dm$ under $\zeta\mapsto\bar\zeta\varphi(\zeta)$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Special cases} \cite{NS}: the conjecture holds if $\varphi(0)=0$ (Prop.~2.1); if $C_\varphi$ is compact; if $|\varphi|<1$ a.e.\ on $\T$ (Prop.~3.1, even strong asymptotic Toeplitzness); if $|\varphi|=1$ exactly on an open arc set and $|\varphi|<1$ a.e.\ elsewhere (Prop.~2.3); if $\varphi$ is inner with singular set of measure zero (Cor.~2.4).
+\item \emph{Mean versions.} Every $C_\varphi$ is mean-WAT: the Ces\`aro means of $S^{*n}C_\varphi S^n$ converge weakly, with symbol $0$ unless $\varphi$ is the identity (\cite[Thm.~2.2]{NS}, via Wiener's theorem on atoms, since $\nu\psi^{-1}$ has no atoms). Shapiro \cite{Shap} extends this to $(C,\alpha)$ means for every $\alpha>0$.
+\item \emph{Quantitative bounds.} Shayya \cite{Sh} (as summarized in \cite{AK1}; he works on the torus $\T^d$): $\sum_n|b_{n,n-k}|^2/n<\infty$, and $\frac1N\sum_{n=M}^{M+N}|b_{n,n}|^2\le C/\log\frac N\pi$ for $M\ge1$, $N\ge2$, with $C$ essentially depending on $\varphi(0)$. Abi-Khuzam \cite[Thm.~1]{AK1} (stated on $\T^d$; the disc case is $d=1$), for $\varphi(0)\ne0$ and $C=\log\bigl(16/|\varphi(0)|^4\bigr)$: $\sum_{m\ne N}|b_{m,m-k}|^2/|m-N|\le C$ for every $N\in\Z$; $\frac1{p+1}\sum_{m=M}^{M+p}|b_{m,m-k}|^2\le C/\log(p+1)$ for $M,p\ge1$; and for each fixed $q\ge1$ there is $C'=C'(q,C)$ with $\frac1p\sum_{m=M}^{M+p}|b_{m,m-k}|^2<C'/(\log p\cdot\log\log p\cdots\log_{q+1}p)$ for all large $p$, uniformly in $k\in\Z$. See also \cite{AK2}.
+\item \emph{A related route is closed.} A positive answer to the Nazarov--Shapiro question whether $C_\varphi^*$ is strongly asymptotically Toeplitz would have implied WAT, but \v{C}u\v{c}kovi\'c--Nikpour \cite{CN} answered it negatively for non-rotation automorphisms.
+\item A counterexample would need $\varphi(0)\ne0$, $m(\{|\varphi|=1\})>0$, and a non-Rajchman push-forward measure.
+\item \emph{Most recent confirmation of openness.} Abi-Khuzam \cite{AK1}: ``At present, it is not known if (1.1) is true, even when $k=0$'', where (1.1) is $\lim_nb_{n,n-k}=0$. None of the 21 works citing \cite{NS} (including those of 2023--2026) claims the conjecture (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NS} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), 193--210.
+\bibitem{Nweb} F.~Nazarov, \emph{Unsolved problems}, web page (archived 2008), problem~10: ``Joel Shapiro's question about an analytic function in the unit disk''.
+\bibitem{Shap} J.~H.~Shapiro, \emph{Every composition operator is (mean) asymptotically Toeplitz}, J.\ Math.\ Anal.\ Appl.\ \textbf{333} (2007), 523--529.
+\bibitem{Sh} B.~Shayya, \emph{The WAT conjecture on the torus}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{139} (2011), 3633--3643.
+\bibitem{AK1} F.~F.~Abi-Khuzam, \emph{Decay estimates connected with Toeplitzness of composition operators}, arXiv:1909.06634 (2019).
+\bibitem{AK2} F.~F.~Abi-Khuzam, \emph{Decay estimates for the arithmetic means of coefficients connected with composition operators}, Anal.\ Math.\ Phys.\ \textbf{9} (2019), 1753--1760.
+\bibitem{CN} \v{Z}.~\v{C}u\v{c}kovi\'c, M.~Nikpour, \emph{On the Toeplitzness of the adjoint of composition operators}, J.\ Math.\ Anal.\ Appl.\ \textbf{408} (2013), 541--546.
+\end{thebibliography}
+\end{document}

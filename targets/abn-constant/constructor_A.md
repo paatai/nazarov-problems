@@ -37,6 +37,13 @@ So $\frac1L\log C\to\pi$ and $\frac1L\log C'\to\pi$ along intervals. Nazarov's c
 | B5 | Unions of ≤3 intervals never beat intervals | [numerical] | §12.5 |
 | B6 | Improvement of $w\approx10.59$ for general sets | [failed] | §12.6 |
 
+Novelty (details in `literature.md`):
+
+- A1 is known (Nazarov §2.2).
+- A4 is known in substance with a sharper power for $c\ge10\pi$ (unrefereed 2026 preprint).
+- A5 is known in substance (another unrefereed 2026 preprint).
+- A6, the refutation and the sharp interval exponent $\pi$, is new as far as we can tell, but it follows immediately from A1 and Fuchs's 1964 asymptotics.
+
 ---
 
 ## 1. Notation and precise definitions

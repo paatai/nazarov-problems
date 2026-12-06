@@ -156,6 +156,7 @@ def wpmean(v, w, k, p, guess):
     R = 1.0
     dx = 1.0
     dxold = 1.0
+    lastbis = False
     for it in range(400):
         m, SL, SR, TL, TR, hit = _sums(v, w, k, y, e, mode)
         if SL > SR:
@@ -179,34 +180,47 @@ def wpmean(v, w, k, p, guess):
                 if den > 0.0 and np.isfinite(den):
                     dn = -m * (SL - SR) / den
         if abs(dn) <= 1e-15:
-            y = y + dn
             if q >= 1.0:
+                y = y + dn
                 break
             # p < 2: psi'' is unbounded near data points; confirm the root by a sign change
-            a = y - 2e-15
-            c = y + 2e-15
-            if a > L and c < R:
-                _, SLa, SRa, _, _, _ = _sums(v, w, k, a, e, mode)
-                _, SLc, SRc, _, _, _ = _sums(v, w, k, c, e, mode)
-                if SLa <= SRa and SLc >= SRc:
+            if L == y:
+                c = y + 4e-15
+                if c >= R:
+                    y = y + dn
                     break
-                if SLa > SRa:
-                    R = a
-                if SLc < SRc:
-                    L = c
+                _, SLc, SRc, _, _, _ = _sums(v, w, k, c, e, mode)
+                if SLc >= SRc:
+                    y = y + dn
+                    break
+                L = c
+            else:
+                a = y - 4e-15
+                if a <= L:
+                    y = y + dn
+                    break
+                _, SLa, SRa, _, _, _ = _sums(v, w, k, a, e, mode)
+                if SLa <= SRa:
+                    y = y + dn
+                    break
+                R = a
             dxold = dx
             dx = 0.5 * (R - L)
             y = L + dx
+            lastbis = True
             continue
-        # rtsafe rule: bisect if Newton leaves the bracket or does not halve the step size
-        if y + dn <= L or y + dn >= R or abs(dn) > 0.5 * abs(dxold):
+        # safeguarded Newton: bisect if Newton leaves the bracket, or (unless the previous
+        # step was a bisection) if it does not halve the step before last
+        if y + dn <= L or y + dn >= R or (abs(dn) > 0.5 * abs(dxold) and not lastbis):
             dxold = dx
             dx = 0.5 * (R - L)
             y = L + dx
+            lastbis = True
         else:
             dxold = dx
             dx = dn
             y = y + dn
+            lastbis = False
     res = lo + rng * y
     if res < lo:
         res = lo

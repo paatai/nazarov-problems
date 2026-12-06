@@ -1,0 +1,129 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N078. Large and huge deviations for smooth linear statistics ($t\gtrsim r$)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237;
+DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations for smooth linear statistics'', last sentence
+(p.~9 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Theorem 1.4.} \emph{Let $h\in C^2_0$. Then
+\[
+\log\mathbb P\bigl\{rn(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}
+=(1+o(1))\log\Bigl(\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\,{\rm d}x\Bigr)
+\]
+and
+\[
+\log\mathbb P\bigl\{rn(r,h)<-t\sigma\|\Delta h\|_{L^2}\bigr\}
+=(1+o(1))\log\Bigl(\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\,{\rm d}x\Bigr)\,,
+\]
+as $r\to\infty$, $t>0$, and $t\tfrac{\log^2r}{r}\to0$. Here, $\sigma^2=\frac{\zeta(3)}{16\pi}$ (cf.~(1.1)).}
+
+[\dots] To the best of our knowledge, until now, there have been no results about large or huge deviations for smooth linear
+statistics of random complex zeroes when $t$ is comparable or much larger than $r$.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1.4.4]{NS10}; Theorem~1.4 is due to Tsirelson~\cite{Ts08,Ts19}.
+
+\subsection*{Precise restatement}
+Let $\mathcal Z$ be the zero set of the Gaussian entire function $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$, let
+$n(r,h)=\sum_{a\in\mathcal Z}h(a/r)$, $\E n(r,h)=\frac{r^2}{\pi}\int_{\R^2}h$, and $\bar n(r,h)=n(r,h)-\E n(r,h)$ (the centring
+intended in Theorem~1.4, cf.\ \cite[footnote~4]{Ts19}). For $h\in C^2_0$ the standard deviation of $\bar n(r,h)$ is
+$(\sigma+o(1))\|\Delta h\|_{L^2}/r$, so the event $\{r\bar n(r,h)>t\sigma\|\Delta h\|_{L^2}\}$ is a deviation of the linear
+statistic by $\lambda=t\sigma\|\Delta h\|_{L^2}/r$; the regime $t\asymp r$ means $\lambda\asymp1$, and $t\asymp r^3$ means a
+macroscopic deviation $\lambda\asymp r^2\asymp\E n(r,h)$.
+
+\begin{problem*}
+Let $h\in C^2_0$ be real-valued and not identically zero. Determine the order of magnitude, and ideally the exact asymptotics
+(rate function), of
+\[
+\log\P\bigl\{r\,\bar n(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}\quad\text{and}\quad
+\log\P\bigl\{r\,\bar n(r,h)<-t\sigma\|\Delta h\|_{L^2}\bigr\}
+\]
+as $r\to\infty$, (a) when $t\asymp r$ (large deviations) and (b) when $t/r\to\infty$ (huge deviations).
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Moderate deviations.} Tsirelson's theorem above (detailed proof in \cite{Ts19}, formula (1.6)) gives Gaussian
+  asymptotics $-(\frac12+o(1))t^2$ for $1\ll t\ll r/\log^2r$; the gap $r/\log^2r\lesssim t\ll r$ is the subject of N077.
+\item \emph{Offord-type upper bound.} Sodin \cite[Theorem~3]{So00}: for every $\lambda>0$,
+  $\P\{|\bar n(r,h)|\ge\lambda\}\le3e^{-2\pi\lambda/\|\Delta h\|_{L^1}}$ (stated for $C^\infty_0$ test functions; the
+  $L^1$ norm of the Laplacian is invariant under the scaling $z\mapsto z/r$). In the normalization above this is
+  $\exp\bigl(-2\pi\sigma\frac{\|\Delta h\|_{L^2}}{\|\Delta h\|_{L^1}}\,\frac tr\bigr)$ up to the factor $3$: an upper bound
+  only, with exponent linear in $t/r$. It predates the survey; no matching lower bound or sharp rate is known.
+\item \emph{Conditional deviation inequalities} (Ghosh--Nishry \cite{GN19}). Let $\mathfrak D(\varphi)=\|\nabla\varphi
+  \|_{L^2}^2$. For fixed $C'>0$, large $r$ and $\lambda\in(0,C'r^2)$, \cite[Theorem~3]{GN19} gives, conditionally on the hole
+  event $H_r=\{n(r)=0\}$,
+  \[
+  \P_{H_r}\Bigl[\Bigl|n(r,\varphi)-r^2\!\int\varphi\,d\mu_{Z_0}\Bigr|\ge\lambda\Bigr]
+  \le\exp\Bigl(-\frac{C}{\mathfrak D(\varphi)}\lambda^2+C_\varphi r^2\log^2r\Bigr),
+  \]
+  where $\mu_{Z_0}=\frac1\pi\mathbf 1_{\{|w|\ge\sqrt e\}}\,dm+e\,m_{\{|w|=1\}}$ is the limiting conditional zero measure.
+  \cite[Theorem~8]{GN19} gives the same bound (with constants $C_p$) conditionally on $\{n(r)\le pr^2\}$, $p\in[0,1)$, or on
+  $\{n(r)\ge pr^2\}$, $p>1$, with the corresponding limit measures $\mu_{Z_p}$. These are conditional statements, non-trivial
+  only for $\lambda\gg r\log r$. The project's openness check reads their truncated-polynomial method as strongly suggesting
+  speed $r^4$ for macroscopic deviations ($\lambda\asymp r^2$), but no unconditional statement of this kind is in the
+  literature.
+\item \emph{Indicator statistics.} For $n(r)$ (i.e.\ $h=\mathbf 1_{\mathbb D}$, not smooth) the exponents of large and huge
+  deviations are known: the Jancovici--Lebowitz--Manificat law \cite{NSV08}, \cite[Theorem~1.3]{NS10}. They do not transfer to
+  $h\in C^2_0$, whose fluctuations are of order $1/r$ rather than $\sqrt r$.
+\item \emph{What remains:} everything for $t\gtrsim r$: no unconditional lower bounds and no upper bounds beyond the
+  Offord-type estimate.
+\item \emph{Most recent confirmation of openness:} the survey sentence quoted above. No later unconditional large or huge
+  deviation result for smooth linear statistics of GEF zeros was found (GN 2019, the Ghosh--Nishry survey \cite{GN18}, OpenAlex,
+  arXiv, zbMATH and web searches, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
+gases}, Constr.\ Approx.\ \textbf{48} (2018), 101--136; arXiv:1810.03268.
+\bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
+Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019), 3--62; arXiv:1609.00084.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random
+complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
+\bibitem{So00} M.~Sodin, \emph{Zeros of Gaussian analytic functions}, Math.\ Res.\ Lett.\ \textbf{7} (2000), 371--381;
+arXiv:math/0007030.
+\bibitem{Ts08} B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint (2008);
+arXiv:0801.1050.
+\bibitem{Ts19} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ V}, preprint (2019);
+arXiv:1909.03238.
+\end{thebibliography}
+\end{document}

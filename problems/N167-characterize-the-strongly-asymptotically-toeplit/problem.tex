@@ -1,0 +1,64 @@
+% Nazarov problem collection -- N167
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N167. Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), no.~2--3, 193--210; DOI 10.1080/17476930601065342 (no arXiv version) \cite{NS}. Location (pages of the author preprint dated December 1, 2005): Introduction, outline paragraph, p.~2; \S3 ``Strong Asymptotic Toeplitzness'', paragraph before Theorem~3.3, p.~13.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Strong asymptotic toeplitzness, the original concept introduced by Barr\'{\i}a and Halmos, is the subject of Section 3. Here initial results, proved under the hypothesis $\varphi(0)=0$, suggest that the requirement ``$|\varphi|<1$ a.e.\ on $\partial U$'' might characterize the strongly asymptotically Toeplitz composition operators. The extreme case (inner functions) provides further support (Theorem 3.3), but, somewhat to our surprise, the conjecture turns out to be false in general (Theorem 3.4), and we have no simple alternative to offer. (p.~2)
+
+Propositions 3.1 and 3.2 lead one to suspect that the hypothesis ``$|\varphi|=1$ a.e.\ on a subset of $\partial U$ having positive measure'' might always disqualify $C_\varphi$ from being strongly asymptotically Toeplitz. The next two results show that this embryonic conjecture is in part true, but in larger part false. (p.~13)
+\end{quote}
+\hfill --- \cite[pp.~2, 13]{NS}
+
+\subsection*{Precise restatement}
+Let $U$ be the unit disc, $\varphi:U\to U$ holomorphic, $C_\varphi f=f\circ\varphi$ on $H^2$, and $S$ the forward shift. $C_\varphi$ is \emph{strongly asymptotically Toeplitz} (SAT; Barr\'{\i}a--Halmos) if $S^{*n}C_\varphi S^n$ converges in the strong operator topology, i.e.\ $\|S^{*n}C_\varphi S^nf-Af\|_{H^2}\to0$ for every $f\in H^2$ and some bounded $A$ (necessarily Toeplitz; $A=0$ unless $\varphi$ is the identity).
+\begin{problem*}
+Find a necessary and sufficient condition on a holomorphic self-map $\varphi$ of $U$ with $\varphi(0)\ne0$ for $C_\varphi$ to be strongly asymptotically Toeplitz on $H^2$.
+\end{problem*}
+For $\varphi(0)=0$, $\varphi\ne\mathrm{id}$, the answer is known: $C_\varphi$ is SAT if and only if $|\varphi|<1$ a.e.\ on $\partial U$ \cite[Props.~3.1--3.2]{NS}.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Results of the source} \cite{NS}: if $|\varphi|<1$ a.e.\ on $\partial U$, then $C_\varphi$ is SAT (Prop.~3.1); for $\varphi(0)=0$ the converse holds (Prop.~3.2); an inner function $\varphi\ne\mathrm{id}$ never induces an SAT operator (Thm.~3.3); but if $\varphi$ extends continuously to a closed arc $J\subset\partial U$ mapped into $\partial U$, $|\varphi|<1$ a.e.\ on $\partial U\setminus J$, and $\|\varphi'\|_\infty<1$, then $C_\varphi$ is SAT (Thm.~3.4). Thus ``$|\varphi|<1$ a.e.'' is sufficient but not necessary when $\varphi(0)\ne0$.
+\item \emph{Reduction.} Given weak asymptotic Toeplitzness (the WAT conjecture, problem N166), SAT is equivalent to $\lim_n\sum_{k\ge n}|\widehat{\varphi^n}(k)|^2=0$ (catalog analysis of \cite{NS}).
+\item \emph{Later work does not characterize SAT for $\varphi(0)\ne0$.} \v{C}u\v{c}kovi\'c--Nikpour \cite{CN} treat adjoints ($C_\varphi^*$ is not SAT for non-rotation automorphisms); Duna--Gagne--Gu--Shapiro \cite{DGGS} treat products of composition operators and their adjoints; Lindstr\"om--Miihkinen--Mleczko--Norrbo \cite{LMMN} give function-theoretic characterizations of uniformly and mean weakly asymptotically Toeplitz weighted composition operators, and the abstract says only ``We also investigate strong and weak asymptotic Toeplitzness''. Further 2017--2026 papers (on Dirichlet series spaces, weighted Bergman spaces, inner projections) concern other settings.
+\item \emph{Most recent confirmation of openness.} No explicit restatement of the problem after 2013 was found; the 2023 paper \cite{LMMN} is consistent with SAT being uncharacterized (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NS} F.~Nazarov, J.~H.~Shapiro, \emph{On the Toeplitzness of composition operators}, Complex Var.\ Elliptic Equ.\ \textbf{52} (2007), 193--210.
+\bibitem{CN} \v{Z}.~\v{C}u\v{c}kovi\'c, M.~Nikpour, \emph{On the Toeplitzness of the adjoint of composition operators}, J.\ Math.\ Anal.\ Appl.\ \textbf{408} (2013), 541--546.
+\bibitem{DGGS} C.~Duna, M.~Gagne, C.~Gu, J.~Shapiro, \emph{Toeplitzness of products of composition operators and their adjoints}, J.\ Math.\ Anal.\ Appl.\ \textbf{410} (2014), 577--584.
+\bibitem{LMMN} M.~Lindstr\"om, S.~Miihkinen, P.~Mleczko, D.~Norrbo, \emph{The Toeplitzness of weighted composition operators on Banach spaces of holomorphic functions}, Complex Var.\ Elliptic Equ.\ \textbf{69} (2024), 1195--1213; published online 2023.
+\end{thebibliography}
+\end{document}

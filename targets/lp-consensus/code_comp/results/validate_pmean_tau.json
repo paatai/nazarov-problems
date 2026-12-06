@@ -4,7 +4,7 @@
   "trials": 60
  },
  "pmean_tests": 350,
- "pmean_worst_rel_err_(err/range)": 9.53894525009586e-15,
+ "pmean_worst_rel_err_(err/range)": 8.906374723264001e-15,
  "pmean_worst_abs_err_tiny_range": 5.551115123125783e-17,
  "pmean_closed_form_err": 1.3627987627273797e-14
 }

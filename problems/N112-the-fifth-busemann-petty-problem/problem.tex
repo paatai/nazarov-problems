@@ -1,0 +1,126 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N112. The fifth Busemann--Petty problem}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} (1) M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
+Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
+10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~5, p.~1 of the arXiv version \cite{ANRY21}. (2)
+M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs,
+counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal.
+Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 (page numbers of the
+authors' preprint) \cite{ANRY23}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S1, p.~1]{ANRY21}:
+\begin{quote}
+In 1956, Busemann and Petty [BP] posed ten problems about symmetric convex bodies, of which only the first one has been
+solved (see [K]). Their fifth and eighth problems are as follows.
+
+Problem 5. If for an origin-symmetric convex body $K\subset{\mathbb R^n}$, $n \geq 3$, we have
+\[
+h_K(\theta)\, \mathrm{vol}_{n-1}(K\cap\theta^{\perp})=C\qquad\forall\theta\in S^{n-1}, \tag{1}
+\]
+where the constant $C$ is independent of $\theta$, must $K$ be an ellipsoid?
+\end{quote}
+\cite[\S5, p.~15]{ANRY23}:
+\begin{quote}
+Busemann and Petty in [BP] asked the following question. Let $K$ be an origin-symmetric convex body in $\mathbb R^n$.
+Suppose that for every $(n-1)$-dimensional subspace $H\subset\mathbb R^n$, the volume of the cone of the largest volume
+with base $K\cap H$ contained in $K$ does not depend on $H$. Does it follow that $K$ is an ellipsoid?
+
+The equivalent analytic reformulation of the question assumption is that the product
+$h_K(e)\,\mathcal R[\varrho_K^{n-1}](e) = \mathrm{const}$ on $S^{n-1}$, or, equivalently,
+$h_K(e) = c\,(\mathcal R[\varrho_K^{n-1}](e))^{-1}$. (8)
+\end{quote}
+Here [BP] $=$ \cite{BP56}, [K] $=$ \cite{Kol05}.
+
+\subsection*{Precise restatement}
+Let $n\ge3$ and let $K\subset\R^n$ be an origin-symmetric convex body with support function $h_K$ and radial function
+$\varrho_K$; $\mathcal R$ is the spherical Radon transform, so that
+$\mathrm{vol}_{n-1}(K\cap\theta^\perp)=\frac1{n-1}\mathcal R[\varrho_K^{n-1}](\theta)$ up to the normalization of
+$\mathcal R$. If $C_{K,H}$ is the cone with base $K\cap H$ and apex on a support hyperplane of $K$ parallel to the
+hyperplane $H=\theta^\perp$, then $\mathrm{vol}_n(C_{K,H})=\frac1n\mathrm{vol}_{n-1}(K\cap\theta^\perp)\,h_K(\theta)$, so
+(1) says that $\mathrm{vol}_n(C_{K,H})$ does not depend on $H$; this is the original formulation of Busemann and Petty
+\cite[\S2]{ANRY21}. Since $h_K=1/\varrho_{K^\circ}$ and $\mathrm{vol}_{n-1}(K\cap\theta^\perp)=\varrho_{IK}(\theta)$, (1)
+is equivalent to $IK=C\,K^\circ$, i.e.\ $(IK)^\circ=C^{-1}K$, where $IK$ is the intersection body of $K$. Condition (1) is
+$GL(n)$-invariant: if $K$ satisfies (1), then $TK$ satisfies it with constant $C|\det T|$; hence all ellipsoids satisfy
+(1).
+\begin{problem*}[Busemann--Petty Problem 5]
+Let $n\ge3$. If an origin-symmetric convex body $K\subset\R^n$ satisfies (1), must $K$ be an ellipsoid?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Dimension $2$:} the answer is negative. There are convex bodies satisfying (1) that are not ellipses but are
+arbitrarily close to the unit disc; their boundaries are Radon curves \cite{Day47} (as recalled in \cite[\S1]{ANRY21}).
+\item \textbf{Local result} \cite[Theorem~1]{ANRY21}: for $n\ge3$, if an origin-symmetric convex body satisfies (1) and is
+sufficiently close to the Euclidean ball in the Banach--Mazur metric, then it is an ellipsoid. A simplified version of
+the argument is given in \cite[\S5]{ANRY23}.
+\item \textbf{No global result.} Milman--Shabelman--Yehudayoff \cite{MSY25}, who classified the solutions of
+$I^2K=cK$, state that their method does not extend to Problem~5 (quotation below). According to the openness check, the
+works citing \cite{ANRY21} contain no global result. A related planar reformulation: by Zawalski \cite{Zaw25}, for
+origin-symmetric planar bodies at density $1/2$, the homothety question for bodies of flotation is equivalent to the
+planar Problem~5.
+\item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
+\cite{ANRY21}.
+\item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
+Busemann and Petty [16], whose equivalent formulation (see [47, Open Problem 12.6]) asks whether the only
+(origin-symmetric) convex bodies satisfying $(IK)^*=cK$ for some $c>0$ are centered ellipsoids; this is known to be false
+in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our results in this direction.'' ([16] $=$
+\cite{BP56}, [47] $=$ \cite{Lut93}.)
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{ANRY21}
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
+Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
+10.1016/j.aim.2021.107920; arXiv:2101.08384.
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
+\textbf{62} (1947), 320--337.
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
+Math. Soc., Providence, RI, 2005.
+\bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry,
+North-Holland, Amsterdam, 1993, 151--176.
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body
+operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
+\bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
+on a plane}, arXiv:2507.11850 (2025).
+\end{thebibliography}
+\end{document}

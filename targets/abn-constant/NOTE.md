@@ -28,3 +28,11 @@ constant is $\pi$, not $\pi/2$; the conjectured inequality is false. Same for $C
   non-asymptotic lower bound for $\lambda_0(c)$, e.g. Bonami–Jaming–Karoui 2021, or an explicit test function and an explicit estimate).
 - AB2 [to check] Novelty: is this observation in the literature (Jaming 2007; Bonami–Jaming–Karoui; surveys on Nazarov's UP)?
 - AB3 [open, stretch] Corrected conjecture $C\le A_\delta e^{(\pi+\delta)|E||\Sigma|}$; any improvement of $w\approx10.59$ for general sets.
+
+## 4. Ledger updates
+- 2026-12-06 00:12 PT — constructor A [claimed, audit pending]: AB1 with explicit bounds for intervals, L = |E||Σ| ≥ 4/π:
+  e^{πL}/(5πL) ≤ C ≤ 39(1+πL/2)e^{πL} (two-projection identity with attainment; Kaiser–Bessel trial function: 1−λ_0 ≤ 10c e^{−2c},
+  c ≥ 2; harmonic-measure upper bound); same for C′. AB2: new as far as we can tell but close to folklore (follows from Nazarov's own
+  angle formula + Fuchs 1964; closest: Kulikov arXiv:2603.07407 Rem. 6.2; Jaming 2007 habilitation). AB3: if one set is an interval,
+  exponent 2π unconditionally (via Erdélyi's Remez-type inequality); sharp π conditional on an unrefereed 2026 preprint.
+  Hostile audit + blind reconstruction launched.

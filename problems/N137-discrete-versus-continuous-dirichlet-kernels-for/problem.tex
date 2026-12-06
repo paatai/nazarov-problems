@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N137. Discrete versus continuous Dirichlet kernels for convex domains}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums).\\
+\textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. Final paragraph of \S6 (``What to do with an arbitrary polygon''), after Proposition~2.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In particular we obtain that for large $\lambda\ge\lambda_0(W)$
+\[
+c\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\,dt\,ds\le\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|\,dt\,ds\le C\iint_{[-1/2,1/2]}|\widetilde{\mathcal D}_\lambda|\,dt\,ds
+\]
+with some absolute constants $c$ and $C$.
+
+An interesting unsolved problem is whether the same is true for arbitrary not very bad (convex, say) domains $W$, not only for polygons.
+\end{quote}
+\noindent --- \cite[end of \S6]{NP}. (The last integral is also over the square $[-1/2,1/2]^2$.)
+
+\subsection*{Precise restatement}
+For a compact domain $W\subset\R^2$ with the origin in its interior let $\mathcal D_\lambda(t,s)=\sum_{(m,n)\in\Z^2\cap\lambda W}e^{2\pi i(mt+ns)}$ be the Dirichlet kernel (so $L_\lambda(W)=\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|$ is the Lebesgue constant of the partial sums over $\lambda W$) and $\widetilde{\mathcal D}_\lambda(t,s)=\iint_{\lambda W}e^{2\pi i(mt+ns)}\,dm\,dn$ its continuous analogue (the Fourier transform of $\mathbf 1_{\lambda W}$).
+\begin{problem*}
+Are there absolute constants $0<c\le C<\infty$ such that for every convex $W$ as above there is $\lambda_0(W)$ with
+\[
+c\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\le\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|\le C\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\qquad(\lambda\ge\lambda_0(W))?
+\]
+\end{problem*}
+\noindent The source asks this for ``not very bad'' domains in general; convexity is the case named explicitly.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Polygons} \cite[\S6, Proposition~2]{NP}: the inequality holds for every polygon (not necessarily convex), with absolute constants; for polygons both sides are of order $\log^2\lambda$. When all slopes are rational, even $\iint|\mathcal D_\lambda-\widetilde{\mathcal D}_\lambda|\le C(W)\log\lambda$ \cite[\S0, item 2)]{NP}. For irrational slopes $L_\lambda$ exceeds $\iint|\widetilde{\mathcal D}_\lambda|$ by a term of order $\log^2\lambda$ along a subsequence, so the comparison cannot be improved to an asymptotic equality.
+\item \textbf{Disc.} Both sides are of order $\lambda^{1/2}$ (classical growth of the Lebesgue constants of circular partial sums; direct computation for the continuous side), as recorded in the project's openness check.
+\item \textbf{Test cases.} Podkorytov \cite{Pod} constructed convex domains with intermediate growth rates of the Lebesgue constants; according to the project's openness check these are the natural test cases, where lattice-point discrepancy and the continuous oscillatory integral may decouple.
+\item \textbf{Later work.} Kolomoitsev--Lomako \cite{KL18} treat polyhedra only. Liflyand--Podkorytov--Skopina \cite{LPS} (2026) use the continuous integral as a model and write: ``In many cases, the $L^1$ norm of the Dirichlet kernel is equivalent to the $L^1$ norm of the Fourier transform of the indicator of the corresponding set $B$. Therefore, it is meaningful to study \ldots'' (quotation taken from the project's openness check), with no general theorem.
+\item \textbf{Most recent confirmation of openness.} Liflyand--Podkorytov--Skopina (J.\ Math.\ Sci., published 22 October 2026), quoted above, still use the equivalence only as a heuristic valid ``in many cases''. No comparison theorem for general convex domains was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NP} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680.
+\bibitem{Pod} A.~N.~Podkorytov, \emph{Intermediate rates of growth of Lebesgue constants in the two-dimensional case}, J.\ Soviet Math.\ \textbf{36} (1987), no.~2, 276--282, DOI 10.1007/BF01091808.
+\bibitem{KL18} Yu.~Kolomoitsev, T.~Lomako, \emph{On the growth of Lebesgue constants for convex polyhedra}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{370} (2018), no.~10, 6909--6932, DOI 10.1090/tran/7225, arXiv:1801.00608.
+\bibitem{LPS} E.~Liflyand, A.~Podkorytov, M.~Skopina, \emph{Matrix summation of Fourier series}, J.\ Math.\ Sci.\ (N.Y.), published online 22 October 2026, DOI 10.1007/s10958-026-08673-z.
+\end{thebibliography}
+\end{document}

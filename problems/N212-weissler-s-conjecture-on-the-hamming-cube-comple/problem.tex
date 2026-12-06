@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N212. Weissler's conjecture on the Hamming cube (complex hypercontractivity, $p<q$)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: complex hypercontractivity; two-point inequalities).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359, DOI 10.1093/imrn/rnaa363 \cite{IN}. Section~1.1 ``Complex hypercontractivity'', Conjecture and the paragraph after it, p.~1 of arXiv v3; see also Section~1.2, p.~2.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Weissler [17] made the following
+
+\noindent\textbf{Conjecture.} Let $1\leq p \leq q <\infty$, and let $z \in \mathbb{C}$. We have
+\[
+\sup_{\|f\|_{p}=1, \, n\geq 1} \|T_{z} f\|_{q} = C(p,q,z) <\infty
+\]
+if and only if
+\[
+|p-2-z^{2}(q-2)|\leq p-|z|^{2}q. \tag{1.2}
+\]
+Moreover, $C(p,q,z)<\infty$ implies $C(p,q,z) = 1$, i.e., that $T_{z}$ is contractive.
+
+In this paper we prove Weissler's conjecture for $p=q$. We intend to settle the general case in an upcoming manuscript. Our argument for the case $p<q$ requires checking the positivity of two polynomials with large integer coefficients, which is currently hard to present in a human verifiable way.
+\end{quote}
+\noindent --- \cite[Section~1.1, p.~1]{IN}; [17] $=$ \cite{W79}.
+
+\subsection*{Precise restatement}
+For $f:\{-1,1\}^n\to\C$ write $f=\sum_{S\subset\{1,\dots,n\}}a_Sw_S$ with $w_S(x)=\prod_{j\in S}x_j$. Let $\|f\|_p=(\E|f|^p)^{1/p}$, where $\E$ is the uniform average, and for $z\in\C$ set $T_zf=\sum_Sz^{|S|}a_Sw_S$. By Lemma~2.1 of \cite{IN} (tensor power trick), for fixed $1\le p\le q<\infty$ and $z\in\C$ the following are equivalent: $\sup_{n,\|f\|_p=1}\|T_zf\|_q<\infty$; $T_z$ is an $L^p\to L^q$ contraction for every $n$; and the two-point inequality
+\[
+\Bigl(\frac{|a+zb|^q+|a-zb|^q}{2}\Bigr)^{1/q}\le\Bigl(\frac{|a+b|^p+|a-b|^p}{2}\Bigr)^{1/p}\qquad\text{for all }a,b\in\C. \tag{1.3}
+\]
+\begin{conjecture*}[Weissler, 1979]
+For $1\le p\le q<\infty$ and $z\in\C$, \textup{(1.3)} holds if and only if \textup{(1.2)} holds.
+\end{conjecture*}
+\noindent Necessity of (1.2) is known (Section~2.2 of \cite{IN}). After \cite{IN} the open cases were the strict off-diagonal ranges $2<p<q<3$ and $3/2<p<q<2$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Before the source.} Real hypercontractivity is due to Bonami \cite{Bon} and Beckner \cite{Bec}. Weissler \cite{W79} proved the conjecture except when $2<p\le q<3$ and $3/2<p\le q<2$. The Gaussian counterpart was proved in 1989 by a method that does not yield (1.3) (see \cite[Section~1.2]{IN}). The source says (p.~2): ``Since 1979 no progress has been made on Weissler's conjecture.''
+\item \textbf{In the source.} The diagonal case $p=q$ for every $p>1$ (new for $p\in(3/2,2)\cup(2,3)$); there (1.2) defines a lens domain. A computer-assisted argument for $p<q$ was announced (see the quote above); the 2026 abstract quoted below still lists these cases as open.
+\item \textbf{What is claimed, and by whom.} Yi~C.~Huang and P.~Ivanisvili \cite{HI} (v1 22 Jul 2026, v2 18 Sep 2026; AI tools acknowledged): ``We prove the remaining strict off-diagonal cases through the corresponding two-point inequality. Our argument gives a self-contained proof for every $2<p\le q<\infty$ and, by duality, for every $1<p\le q<2$, including the previously known diagonal cases. The proof is based on a flow argument.'' The authors state: ``All mathematical arguments and proofs in the final manuscript were checked and written by the authors.''
+\item \textbf{Why it is not counted as solved.} The preprint is recent, AI-assisted and unrefereed; its arXiv page carries no journal reference (December 2026). No independent verification was found. The flow argument is short, so checking it would settle the status.
+\item \textbf{Most recent confirmation of openness (before the claim).} The abstract of \cite{HI}: the conjecture ``remained open in the ranges $2<p\le q<3$ and $\frac32<p\le q<2$''.
+\item \textbf{Related recent work.} Wu \cite{Wu} treats the reversed range $1<q<p<\infty$ of the two-point operator: for $1<q<p<2$ the second-order necessary condition $|(p-2)-(q-2)\omega^2|\le p-q|\omega|^2$ is also sufficient, and by duality the same holds for $2<q<p<\infty$. Ivanisvili--Kalantzopoulos \cite{IK} characterize $(P,Q)$ complex hypercontractivity in Gauss space.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{IN} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359.
+\bibitem{W79} F.~B.~Weissler, \emph{Two-point inequalities, the Hermite semigroup, and the Gauss--Weierstrass semigroup}, J.\ Funct.\ Anal.\ \textbf{32} (1979), 102--121.
+\bibitem{Bon} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann.\ Inst.\ Fourier \textbf{20} (1970), 335--402.
+\bibitem{Bec} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann.\ of Math.\ \textbf{102} (1975), no.~1, 159--182.
+\bibitem{HI} Yi~C.~Huang, P.~Ivanisvili, \emph{The missing two-point inequality in Weissler's conjecture}, arXiv:2607.19769 (v1 Jul 2026, v2 Sep 2026).
+\bibitem{Wu} D.~Wu, \emph{The two-point inequality for $p>q$}, arXiv:2611.00835 (2026).
+\bibitem{IK} P.~Ivanisvili, P.~Kalantzopoulos, \emph{$(P,Q)$ complex hypercontractivity}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154} (2026), no.~4, 1557--1575; arXiv:2407.18053.
+\end{thebibliography}
+\end{document}

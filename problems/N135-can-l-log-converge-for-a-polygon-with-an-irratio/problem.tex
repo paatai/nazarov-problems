@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N135. Can $L_\lambda/\log^2\lambda$ converge for a polygon with an irrational slope?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums over polygons).\\
+\textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S0 (Introduction), end of item~3).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In this paper this uncertainty will be partly overcome: we shall prove that $L_\lambda$ is always essentially greater than $\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\,dt\,ds$ unless all the slopes of sides of $W$ are rational, but the question whether the limit $\lim_{\lambda\to\infty}\frac{L_\lambda}{\log^2\lambda}$ may exist for some polygon $W$ with irrational slopes of sides, remains open. As the authors have different opinions of it, we give no conjecture here.
+\end{quote}
+\noindent --- \cite[\S0, item 3)]{NP}.
+
+\subsection*{Precise restatement}
+Let $W\subset\R^2$ be a bounded closed polygon with the origin inside. Put $\mathcal D_\lambda(t,s)=\sum_{(m,n)\in\lambda W}e^{2\pi i(mt+ns)}$, $L_\lambda=L_\lambda(W)=\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|\,dt\,ds$, and $\widetilde{\mathcal D}_\lambda(t,s)=\iint_{\lambda W}e^{2\pi i(mt+ns)}\,dm\,dn$. For the triangle $W_\alpha=\{(u,v):0\le v\le\alpha u\le\alpha\}$ and
+\[
+I_\lambda(\alpha)=\int_0^1\Bigl|\sum_{0\le v\le\lambda}\{\alpha v\}e^{2\pi ivt}\Bigr|\,dt
+\]
+one has $L_\lambda(W_\alpha)=\iint|\widetilde{\mathcal D}_\lambda|+I_\lambda(\alpha)+O(\log\lambda\log\log\lambda)$ with $\iint|\widetilde{\mathcal D}_\lambda|\sim\frac6{\pi^3}\log^2\lambda$ (earlier result recalled in \cite[\S0, item 3)]{NP}).
+\begin{problem*}
+Is there a polygon $W$ with at least one side of irrational slope for which $\lim_{\lambda\to\infty}L_\lambda(W)/\log^2\lambda$ exists? For $W=W_\alpha$: is there an irrational $\alpha$ for which $\lim_{\lambda\to\infty}I_\lambda(\alpha)/\log^2\lambda$ exists?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Background recalled in the source} \cite[\S0]{NP}. For every polygon, $c(W)\log^2\lambda\le L_\lambda\le C(W)\log^2\lambda$. If all slopes are rational, $\iint|\mathcal D_\lambda-\widetilde{\mathcal D}_\lambda|\le C(W)\log\lambda$, and $\iint|\widetilde{\mathcal D}_\lambda|\sim c(W)\log^2\lambda$ with $c(W)=\frac2{\pi^3}\cdot\#\{\text{sides}\}$ when $W$ has no parallel sides; so the limit exists for rational slopes. For some very special $\alpha$ the ratio $L_\lambda(W_\alpha)/\log^2\lambda$ was already known to have no limit.
+\item \textbf{Main Proposition} \cite[\S2]{NP}. (1) $\alpha=p/q$: $\sup_{\lambda\ge2}I_\lambda(\alpha)/\log\lambda\le C\log q$. (2) $\alpha\notin\mathbb Q$: $c\le\varlimsup I_\lambda(\alpha)/\log^2\lambda\le C$ with absolute $c,C$. (3) $\varliminf I_\lambda(\alpha)/\log^2\lambda>0$ iff $\alpha$ is not a Liouville number. (4) If $|\alpha-p/q|\le q^{-M}$ for some $M>2$ and infinitely many $p/q$, then $\lim I_\lambda(\alpha)/\log^2\lambda$ does not exist. (5) $I_\lambda(\alpha)$ is concentrated on a set of measure $\le e^{-\sqrt{\log\lambda}}$: outside it the integral is $\le C\log^{3/2}\lambda$. Thus the limit fails for every $\alpha$ as in (4), in particular for a residual set; the question concerns, e.g., almost every $\alpha$ and badly approximable $\alpha$.
+\item \textbf{Arbitrary polygons} \cite[\S6, Proposition~2]{NP}: $L_\lambda=\iint|\widetilde{\mathcal D}_\lambda|+\sum_j\mathcal M_{\alpha_j}I'_\lambda(\alpha_j)+o(\log^2\lambda)$, where the quantities $I'_\lambda(\alpha_j)$ satisfy analogues of (1)--(5); $\varlimsup(L_\lambda-\iint|\widetilde{\mathcal D}_\lambda|)/\log^2\lambda>0$ unless all slopes are rational.
+\item \textbf{Later work.} Kolomoitsev--Lomako \cite{KL18} (rational slopes, no parallel sides): $L(nW)=\frac{2s}{\pi^3}\log^2n+O(\log n)$ ($s$ the number of sides; attributed to Skopina), and ``if $W$ has irrational slopes of sides, then asymptotics (1.2) does not hold in general (see [13], [15])'', where [13] is \cite{NP}. Only the negative direction is known.
+\item \textbf{Relation to N136.} If the almost-sure values $\omega\le\Omega$ of $\varliminf$ and $\varlimsup$ of $I_\lambda(\alpha)/\log^2\lambda$ coincide, then the limit exists for almost every $\alpha$, which answers the present question positively.
+\item \textbf{Most recent confirmation of openness.} Kolomoitsev--Liflyand \cite{KLi21} (2021): ``The study of exactly when this is the case, as well as of the possible upper and lower limits seriously involves number theory methods and is far from being final''; ``even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers $\omega$ and $\Omega$ are equal or not.'' No later answer was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NP} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680.
+\bibitem{KL18} Yu.~Kolomoitsev, T.~Lomako, \emph{On the growth of Lebesgue constants for convex polyhedra}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{370} (2018), no.~10, 6909--6932, DOI 10.1090/tran/7225, arXiv:1801.00608.
+\bibitem{KLi21} Yu.~Kolomoitsev, E.~Liflyand, \emph{Asymptotics of the Lebesgue constants for a $d$-dimensional simplex}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{149} (2021), no.~7, 2911--2926, DOI 10.1090/proc/15438, arXiv:2004.12236.
+\end{thebibliography}
+\end{document}
