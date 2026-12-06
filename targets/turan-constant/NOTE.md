@@ -73,7 +73,8 @@ conjecture of the author. We attack the interval case, real frequencies.
 - Nazarov 1993, Thm 1.5: measurable $E$, constant 316; Case 1 of its proof ($\Lambda|I|\le n-1$) gives 154 via Hadamard
   factorisation + Langer + Cartan. Thm 1.4: integer frequencies on $\mathbb T$, $16e/\pi$.
 - Friedland, arXiv:2606.24823 (2026): measurable inequality with sharp exponent; "No sharpness is claimed for the absolute constant".
-- Best known before this target: $4\le\liminf A_n\le A_\infty\le2e$; $A_n\le 4e$ for all $n$.
+- Best known before this target: $4\le\liminf A_n\le A_\infty\le2e$. For every $n$: $A_n\le4e$ (classical Turán lemma) and
+  $A_n\le2e\,n^{1/(n-1)}$ (first form of (1.2)).
 
 ## 4. Case split / sub-questions
 - Regime A (polynomial-like): $\Lambda|I|=o(n)$. Tractable: refine Nazarov's Case 1 (Hadamard + Langer), replacing Cartan by
@@ -97,7 +98,7 @@ conjecture of the author. We attack the interval case, real frequencies.
   with explicit $\varepsilon(\kappa)\to0$, uniformly in $r$; hence $\lim_{\kappa\to0}A_\infty(\kappa)=4$ (answers S2).
 - TC3 [to prove/compute] Polynomials are local maximisers: second-order perturbation of the extremal value away from the
   polynomial limit is negative.
-- TC4 [numerical] EC for $n=3,4,5$ on grids of frequencies and ratios.
+- TC4 [numerical] EC for $n=3,4,5$ on grids of frequencies and ratios. (Superseded: EC is false for every $n\ge3$; see §2 (S3) and §7.)
 - TC5 [open] Regime C; smallest missing lemma to be isolated by constructor A.
 
 ## 7. Ledger updates (2026-12-06, constructor A; all proofs in constructor_A.md, audit pending)

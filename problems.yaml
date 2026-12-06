@@ -3075,6 +3075,8 @@ problems:
   - Oleinik estimate
   openness_file: catalog/openness/F_operators_pde.md
   target: burgers-continuity
+  recorded: 2026-12-06 12:50 PT
+  recorded_commit: 591019a
 - id: N172
   slug: is-the-lipschitz-double-operator-integral-bounde
   title: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture)
