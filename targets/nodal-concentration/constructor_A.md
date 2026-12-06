@@ -369,10 +369,10 @@ small-ball event and can therefore be fed to Lévy's inequality.
 needs $\theta\lesssim\varepsilon$. The exceptional event "$\ge\theta n^2$ cells contain an α-critical point" with $\alpha\simeq\theta$ is a Lévy-type event whose
 natural exponent is $\tau^2\simeq\theta\cdot\alpha^2\simeq\varepsilon^3$ (count $\times$ squared level). The perturbation radius is $\rho^2\simeq\theta\alpha^2\simeq\varepsilon^3$ for the same
 reason ($g$ must stay below α on all but $\theta n^2$ cells). So both terms are $\simeq\varepsilon^3$; Theorem C is optimal for this architecture up to $\varepsilon^{o(1)}$.
-(b) *Why α cannot exceed θ.* Under the Gaussian measure the density of α-critical cells is $\simeq\alpha$ (one constraint on $|f|$ times a 2D
-constraint on $\nabla f$, scaled with the Hessian bound $K$: the measure of $\{|f|\le A,|\nabla f|\le Bn\}$ is $\simeq AB^2$, and Step 5 of
-Proposition 5 needs $AB^2\lesssim\delta\gamma^2$). Beating 3 needs a *two-sided* argument, e.g. a martingale/Efron–Stein-type decomposition, or
-an analysis of the components that the perturbation actually *creates*, not only those it may destroy.
+(b) *Why α cannot exceed θ (up to logs).* A cell contains $O(1)$ critical points and their values have bounded density, so a cell contains an
+α-critical point with probability $\simeq\alpha$; hence $E_{\rm nd}(\alpha,\delta)$ is typical unless $\alpha\lesssim\delta\simeq\theta$. Beating 3 needs a *two-sided*
+argument, e.g. a martingale/Efron–Stein-type decomposition, or an analysis of the components that the perturbation actually *creates*, not only
+those it may destroy.
 (c) *True order.* The zonal-cap construction (NOTE §5) suggests $c(\varepsilon)\lesssim\varepsilon^{1/2}$; nothing here addresses that gap.
 
 ## 9. Numerical evidence [numerical]
@@ -387,7 +387,8 @@ adjacent positive/negative domain pairs; net = $\lfloor4\pi n^2\rceil$ Fibonacci
 | 120 | 3 | 0.0625 | 0.230 | 0.0037 | 3 | 0.0250 / 0.0300 |
 
 Here $T(\theta)=\max_{|S|=\lceil\theta n^2\rceil}\#\{\Gamma:d(\Gamma,\{z_i\}_{i\in S})<2/n\}$, bracketed by greedy max-coverage (lower) and the sum of the
-$\lceil\theta n^2\rceil$ largest $K_0$ (upper). For $\theta\in[10^{-3},10^{-2}]$: $T(\theta)\approx2.5$–$3\,\theta n^2$, versus Lemma 3's worst case $C_7\theta^{1/3}n^2$
-($\approx0.22\,C_7n^2$ at $\theta=10^{-2}$). Not one of the $1.6\cdot10^6$ disks $D(z,2/n)$ sampled ($n=20,40,80,120$) met 4 or more components. This is consistent with
-Proposition 11 (typical multiplicity $O(1)$, worst-case $O(\log)$ only on exponentially rare events). Grid artefacts can only occur at nearly
-degenerate saddles; they did not affect the tree identity.
+$\lceil\theta n^2\rceil$ largest $K_0$ (upper). For $\theta\in[10^{-3},10^{-2}]$: $T(\theta)\le3\lceil\theta n^2\rceil$ in every sample (as $\max K_0=3$), and greedy
+attains $\approx2.5\lceil\theta n^2\rceil$ at $\theta=10^{-2}$. Compare Lemma 3's worst case $C_7\theta^{1/3}n^2$ ($\approx0.22\,C_7n^2$ at $\theta=10^{-2}$). Not one
+of the $1.6\cdot10^6$ disks $D(z,2/n)$ sampled ($n=20,40,80,120$) met 4 or more components. This is consistent with Proposition 11 (typical
+multiplicity $O(1)$; larger multiplicity only on exponentially rare events). Grid artefacts are expected only near nearly degenerate saddles;
+none showed up in the tree identity.
