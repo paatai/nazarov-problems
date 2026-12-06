@@ -62,3 +62,6 @@
 1061 zeros 11 conf 0 14s
 1062 zeros 11 conf 0 13s
 1063 zeros 10 conf 0 12s
+1064 zeros 12 conf 0 12s
+1065 zeros 11 conf 0 15s
+1066 zeros 13 conf 0 44s
