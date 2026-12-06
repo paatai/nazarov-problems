@@ -1,0 +1,26 @@
+(1) F_k(t) = 1 + C2 t^2 + C4 t^4 + O(t^6) with
+    C2 = -p*(p - 1)/2   [claim: -p(p-1)/2]  ok: True
+    C4 = -p*(p - 2)*(p - 1)**2/8   [claim: p(p-1)^2(2-p)/8]  ok: True
+    (C0 = 1 and no odd powers: True True )
+    G(a) = g2 a^2 + g4 a^4 + O(a^6) with g2 = 0  and g4 = -p*(p - 2)*(p - 1)*(4*p - 9)/12
+    claim g4 = p(p-1)(2-p)(8p-18)/24  ok: True
+    (the O(t^6) term of F_k only contributes O(a^6) to G)
+
+(2) G(a)/a^4 = [(M_p(1+a,a) + M_p(1-a,a))/2 - 1]/a^4  versus  g4(p)
+     p         k         a=0.05         a=0.01        a=0.002          g4(p)
+   1.5       2.0     -0.0937497       -0.09375       -0.09375       -0.09375
+   1.9    1.1111    -0.01989293    -0.01994771    -0.01994991       -0.01995
+  2.05   0.95238    0.007140947    0.007173626    0.007174945       0.007175
+   2.1   0.90909     0.01148228     0.01154726     0.01154989        0.01155
+   2.2   0.83333    0.008683629    0.008795272    0.008799811         0.0088
+  2.24   0.80645     0.00210112    0.002217148    0.002221883     0.00222208
+  2.26   0.79365    -0.00258628   -0.002472758   -0.002468114    -0.00246792
+   2.3   0.76923    -0.01505088    -0.01495416    -0.01495017       -0.01495
+   2.5   0.66667     -0.1558576     -0.1562344     -0.1562494       -0.15625
+    (G > 0 means E M_p(f,|grad f|) > (E f)^p: the cube inequality fails for this f)
+
+(3) second differences of g(tau) = M_p(1, sqrt(tau)) on tau in [1e-4, 1e2] (max must be < 0)
+   p= 2.05: max second difference quotient -0.0002598
+   p=  2.1: max second difference quotient -0.0006093
+   p=  2.2: max second difference quotient -0.001664
+   p= 2.24: max second difference quotient -0.002257

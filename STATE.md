@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-06 11:20 PT (= 19:20 UTC; hour ~15 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-06 11:30 PT (= 19:30 UTC; hour ~15.5 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
 
 ## Phases
@@ -19,15 +19,18 @@ nry-constant (14), smooth-backward-uniqueness (16).
 
 ## Papers in progress
 - beckner-cube (P117-Q1, VERIFIED full answer for all p ∈ (1,2)): paper writer running (agent bc-ddbc8a5f…).
-- nonsmooth-decay (P134-Q1, Lipschitz version; Thms 1–3, Prop 5, Cor 6 VERIFIED): paper writer running (bc-198bdbb6…); Thm 7, Thm 9,
-  Cor 10 and the C¹ corollary are under a second blind check (bc-9e193e0b…) — remove them from the paper if that check fails.
+- nonsmooth-decay (P134-Q1, Lipschitz version): ALL claims now VERIFIED (Thms 1–3, Prop 5, Cor 6; second blind 11:21 PT: Thm 7, Thm 9,
+  Cor 10, C¹ corollary). Paper writer running (bc-198bdbb6…). When it returns, resume it with the second blind's fixes: vector-valued CZ
+  theorem with the Hörmander kernel condition; Johanis–Zajíček 'Theorem 34 (arXiv v2 numbering)', (LA1) constant not explicit; reduction
+  lemma variant for decaying curves on (0,∞); drop the 'pending confirmation' labels. Do NOT add the unverified C_p ≍ √p.
+- gradient-curve-tail (P037-Q2): Theorem 1′ P(ℓ_z > R) ≤ C R⁴ e^{−4R}, Lemma I, E ℓ_0 = π/4 VERIFIED (11:25 PT); paper writer running
+  (bc-3c8d8b23…).
 
 ## Fourth wave (launched 09:10 PT)
 - salem-lp (W001-Q4): found SOLVED in the literature (Bonami–Révész 2009). Closed.
 - beckner-cube: VERIFIED (see above).
 - nonsmooth-decay: core VERIFIED (see above).
-- gradient-curve-tail (P037-Q2): Theorem 1 P(ℓ_z > R) ≤ C R e^{−2R} VERIFIED (with fixes); auditor's Lemma I + Theorem 1′ (rate 4) under blind
-  check (bc-5b34ef6d…); paper after that.
+- gradient-curve-tail (P037-Q2): VERIFIED through rate 4 (see Papers in progress).
 - turan-constant (P004-Q5): hostile VALID (Thm A: lim A_∞(κ) = 4 for small spread; A′, B, Prop 6.1); EC conjecture false for n ≥ 3 (auditor's
   Prop H, needs its own check); blind reconstruction running (bc-7ace7a75…). Then fixes + paper; also consider N234 (W001-Q6, Turán with
   exponent B(|E|)n) using Theorem A′.

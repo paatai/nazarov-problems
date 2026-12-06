@@ -1167,7 +1167,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R e^{−2R} (so 2R − log R − C ≤ Λ(R) ≤ C R^{8/5}); P(τ_z > t) = e^{−2t} (known); exact order open; an improvement to rate 4 is under audit'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R⁴ e^{−4R} (so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}); the travel time τ_z ~ Exp(2) is independent of the sink environment; exact order open'
   progress: partial
   result: partial
   short_title: Tail of the gradient-curve length to the sink
@@ -3205,7 +3205,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; with closed range bounded solutions are Lipschitz; the smooth case of the source (condition (1.2)) remains open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative; with closed range bounded solutions are Lipschitz; the smooth case of the source (condition (1.2)) remains open'
   progress: partial
   result: partial
   short_title: Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth

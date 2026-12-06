@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Probability, combinatorics (topic: last-passage percolation; number of optimal paths).\\
 \textbf{Source:} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777, DOI 10.1214/19-AOP1419 \cite{DKNPS}. Section~1 (Introduction), paragraph after the proof strategy, p.~2 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} claimed, audit pending (nothing has been audited) --- partial: transfer of the steps of \cite{DKNPS} to self-avoiding paths; in $d=2$ with $\P(\omega_0=\max\Theta)\ge0.99$ the conjecture reduces to a site-percolation statement (Sat); the full conjecture is open (two missing lemmas); target paused. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -59,7 +59,39 @@ For every such law of $\omega_0$ there is $\delta>0$ such that, for all $n$ larg
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+claimed, audit pending. Nothing below has been audited, and none of it is claimed as proved.
+
+\begin{quote}
+\textbf{Claimed partial results} (first-pass notes, unaudited). A turn $x=\pi_i$ of $\pi\in\mathrm{SAW}_n$ is \emph{free} if
+$x^*=\pi_{i-1}+\pi_{i+1}-\pi_i\notin\pi$. If $\pi$ is maximal, replacing $x$ by $x^*$ gives another path in $\mathrm{SAW}_n$, so
+$\omega_x\ge\omega_{x^*}$; a free turn is a \emph{bifurcation} if $\omega_x=\omega_{x^*}$.
+\begin{itemize}
+\item[(i)] \emph{The steps of \cite{DKNPS} that do not use directedness transfer.} For large $n$, except with probability $e^{-\kappa_0n}$,
+every maximal self-avoiding path has at least $\kappa_0n$ turns; a maximal path with $k$ bifurcations gives
+$|\Pi^{(n)}_{\max}|\ge2^{\lceil k/(2d+1)\rceil}$; the multi-valued map principle and the counting lemma (Lemmas~6 and~8 of \cite{DKNPS}), and
+the reduction of the near-saturated case to the saturated case (Lemma~10 there), carry over.
+\item[(ii)] \emph{Reduction for a dominant top value in $d=2$.} Call a site $x$ open if $\omega_x=\max\Theta$, and a path open if all its
+sites are open. If $d=2$ and $\P(\omega_0=\max\Theta)\ge0.99$, the conjecture is equivalent to the site-percolation statement (Sat): there is
+$\delta>0$ such that for all large $n$
+\[
+\P\bigl(\text{some path in }\mathrm{SAW}_n\text{ is open, but at most }2^{\delta n}\text{ of them are}\bigr)\le e^{-\delta n}.
+\]
+\end{itemize}
+\textbf{Open:} the conjecture itself, in every dimension $d\ge2$. The notes reduce it, conditionally and unaudited, to (Sat) and two missing
+lemmas (\texttt{targets/saw-maximal-paths/constructor\_A.md}, \S6): (ML-A) abundance: away from the near-saturated regime, with probability
+$\ge1-e^{-cn}$ some maximal path has at least $cn$ free turns near which it is a single strand and the weights satisfy a local condition;
+(ML-B) locality of a ``neutralising'' surgery of the weights near such turns: after it, every maximal path arises from a maximal path for the
+old weights through one of boundedly many local modifications per surgery site. In the regime of (ii) the only missing statement is (Sat).
+The target is paused.
+\end{quote}
+Mechanism (claimed): the turn-counting and multi-valued-map steps of \cite{DKNPS} never use directedness, and in (ii) a Peierls and
+van den Berg--Kesten argument shows that maximal paths are nearly saturated except with exponentially small probability, so only the
+saturated case remains. The final surgery of \cite{DKNPS} does not transfer: re-routings must preserve self-avoidance and length, in $d=2$
+exponentially many self-avoiding paths have all their turns closed ($x^*\in\pi$), and a competing path can gain length near a surgery site and
+lose it elsewhere.
+
+\noindent Audit record: none yet (no audit has been run). Notes: \texttt{targets/saw-maximal-paths/NOTE.md} and
+\texttt{targets/saw-maximal-paths/constructor\_A.md}.
 
 \begin{thebibliography}{99}
 \bibitem{DKNPS} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.

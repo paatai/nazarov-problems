@@ -24,3 +24,15 @@ Conjecture Λ(R) = R^{3/2+o(1)}. Exact order open.
 ## Verdict (2026-12-06 10:58 PT)
 - **VERIFIED (hostile + blind):** (T) and Theorem 1 (L) with fixes F1–F3, and the window 2R − log R − C ≤ Λ(R).
 - **Auditor's own claims (Lemma I, Theorem 1′, E ℓ_0 = π/4): need an independent blind check** — launched 10:58 PT.
+
+## Second blind reconstruction (level 2) — finished 2026-12-06 11:21 PT (`blind_reconstruction_2.md`)
+- (I) Lemma I (τ_0 ~ Exp(2) independent of the environment seen from the sink): VALID (in fact, given the sink environment, the origin is uniform
+  in its basin).
+- (L4) Theorem 1′ (P(ℓ_z > R) ≤ C R⁴ e^{−4R}): VALID WITH FIXES, conditional on a Palm depth tail of type (2.7); the reconstructor used its own
+  depth functional because NOTE.md does not define Dep. With the constructor's Dep (cone-radius definition, constructor_A §2), the energy bound
+  is Lemma 2.4(iv) and the depth tail is Lemma 2.7, both VALID in the hostile audit and checked step by step in blind reconstruction 1.
+  (The reconstructor's sharper C R^{3/2} e^{−4R} is its own claim, not verified.)
+- (E) E ℓ_0 = π/4: VALID (KNOWN by analogy, HPZ).
+## Verdict update (2026-12-06 11:25 PT)
+- **VERIFIED (hostile + blind):** Theorem 1′ — P(ℓ_z > R) ≤ C R⁴ e^{−4R}, so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}; Lemma I; E ℓ_0 = π/4 (known by
+  analogy). Required fix: define Dep explicitly (constructor's cone-radius definition) wherever Theorem 1′ is stated.

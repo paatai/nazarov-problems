@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: functional inequalities on the discrete cube; Bellman functions and duality).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076; DOI 10.1016/j.crma.2017.09.013 (no arXiv version; it announces results of arXiv:1706.01930) \cite{INV}. Section~4 ``Questions'', first paragraph, p.~1075.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, in the strong reading: $M_p$ satisfies the two-point inequality (8), so $\E_nM_p(f,|\nabla f|)\le(\E_nf)^p$ on the Hamming cube for all $p\in(1,2)$; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -62,7 +62,36 @@ For $p\in(1,2)\setminus\{3/2\}$, does the improved Beckner inequality $\E_nM_p(f
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes, in the strong reading} (the same function $M_p$ as in Gauss space). Fix $p\in(1,2)$ and put $k=\frac1{p-1}\in(1,\infty)$.
+Let $H_\nu$ be the Hermite function with $H_\nu''-xH_\nu'+\nu H_\nu=0$ and $H_\nu(x)=x^\nu(1+o(1))$ as $x\to+\infty$ (for $x>0$,
+$H_\nu(x)=\E\operatorname{Re}(x+iY)^\nu$ with $Y\sim N(0,1)$), and let $R_k$ be the largest zero of $H_k$. The majorant of \cite{IV17} is
+$M_p(x,y)=x^pF_k(y/x)$ for $x>0$, $y\ge0$, where $F_k(0)=1$ and $F_k\bigl(H_k'(z)/H_k(z)\bigr)=H_{k+1}(z)/H_k(z)^{1+1/k}$ for $z>R_k$,
+extended continuously by $M_p(0,y)=-H_k'(R_k)^{1-p}y^p$; for $p=\frac32$ it is $\operatorname{Re}(x+iy)^{3/2}$.
+\begin{itemize}
+\item[(i)] (Theorem~1(a)) For every $p\in(1,2)$, $M_p$ satisfies the two-point inequality (8) on $J=[0,\infty)$, for all $N\ge1$, all
+$x,a\in\R$ with $x\pm a\ge0$ and all $y,b\in\R^N$.
+\item[(ii)] (Theorem~1(b)) Consequently, for all $n\ge1$ and all $f:\{-1,1\}^n\to[0,\infty)$,
+\[
+\E_nM_p(f,|\nabla f|)\le(\E_nf)^p,
+\]
+the exact cube analogue of the Gaussian theorem of \cite{IV17}.
+\item[(iii)] (Corollary~4) For $f>0$, $\E_nf^p-(\E_nf)^p\le\E_n\bigl[f^p\bigl(1-F_k(|\nabla f|/f)\bigr)\bigr]\le\frac{p(p-1)}2\,\E_n\bigl(f^{p-2}|\nabla f|^2\bigr)$;
+the last, weakest inequality is not new.
+\end{itemize}
+\textbf{Open:} nothing remains of the question as stated; it is settled for every $p\in(1,2)$. Nothing is claimed for $p>2$, which lies
+outside the question.
+\end{quote}
+Mechanism: a Barthe--Maurey-type stopping-time argument \cite{BM}, run directly on $M$ (not on a dual Bellman function) with the process
+$\bigl(x+B_t,\sqrt{(y+\beta B_t)^2+t}\bigr)$, $\beta=b/a$, shows that (8) follows from three local conditions: a Gaussian matrix inequality,
+$\partial_yM\le0$, and convexity of $\tau\mapsto M(x,\sqrt\tau)$ (Lemma~2; the case $b=0$ is due to Barthe and Maurey). For $M_p$ the first
+two follow from an explicit parametrisation by Hermite functions, and the third is a Tur\'an-type inequality: $H_k^{1-1/k}/H_{k-1}$ is
+increasing on $(R_k,\infty)$.
+
+\noindent Audit record: \texttt{targets/beckner-cube/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/beckner-cube/}.
 
 \begin{thebibliography}{99}
 \bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076.
@@ -70,5 +99,6 @@ No progress yet.
 \bibitem{IV32} P.~Ivanisvili, A.~Volberg, \emph{Poincar\'e inequality $3/2$ on the Hamming cube}, Rev.\ Mat.\ Iberoam.\ \textbf{36} (2020), no.~1, 79--97; arXiv:1608.04021.
 \bibitem{INV18} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1; arXiv:1706.01930.
 \bibitem{Har} Y.~Hariya, \emph{Stochastic analysis of Beckner's and related functional inequalities}, arXiv:2604.12462 (2026).
+\bibitem{BM} F.~Barthe, B.~Maurey, \emph{Some remarks on isoperimetry of Gaussian type}, Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{36} (2000), no.~4, 419--434.
 \end{thebibliography}
 \end{document}

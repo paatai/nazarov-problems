@@ -173,6 +173,15 @@ def solution_record(model, sol):
     }
 
 
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "dimacs":
+    # python3 sat_model.py dimacs s n mode out.cnf
+    s, n, mode, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
+    M = Model(s, n, mode)
+    M.build()
+    M.cnf.to_file(out)
+    print("wrote", out, M.pool.top, len(M.cnf.clauses))
+    sys.exit(0)
+
 if __name__ == "__main__":
     s, n, mode = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
     tl = float(sys.argv[4]) if len(sys.argv) > 4 else None

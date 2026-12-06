@@ -1,0 +1,17 @@
+(1) grid x in [-3,3] (25 values), y in [0.01, 5] (12 values):
+   max smallest eigenvalue of A: -0.3569 (must be < 0)
+   max |largest|/|smallest| eigenvalue: 4.32e-16 (zero up to FD error)
+   max M_y: -0.00433 (must be < 0)
+   min second difference of tau -> M(x, sqrt tau), step 1/16 on [0, 25]: 3.397e-6 (must be >= 0)
+
+(2) two-point inequality for x, a in R:
+   N=1: 2000 tests, 0 violations, min deficit 1.236e-6
+   N=2: 2000 tests, 0 violations, min deficit 7.302e-6
+   N=3: 2000 tests, 0 violations, min deficit 1.379e-6
+
+(3) real-valued f on {-1,1}^n: max of E M(f,|grad f|) - M(E f, 0) (must be <= 0)
+   n=1: 300 functions, max -8.47e-18
+   n=2: 300 functions, max -0.0002019
+   n=3: 300 functions, max -0.002641
+   n=4: 300 functions, max -0.01799
+   n=5: 300 functions, max -0.03026

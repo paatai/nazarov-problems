@@ -1,0 +1,3 @@
+drift - claim simplifies to: 0
+identity verified: True
+d_b g - (M_x + beta u M_y / Y) = 0

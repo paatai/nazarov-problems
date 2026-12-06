@@ -31,3 +31,16 @@ derivative (missing dimension-free C¹ Kirszbraun–Whitney extension).
 - **Hostile only (blind out of scope):** Thm 7 (x′ ∈ L^p_loc for γ ≤ γ_p), Remark 8, Thm 9 and Cor 10 (c/p ≤ γ_p^opt ≤ C/√p), and the C¹ extension
   of Thm 1 (§3.10). Extra blind check (level 2) launched 10:50 PT.
 - Fixes F1–F6 to be applied by constructor A.
+
+## Second blind reconstruction (level 2) — finished 2026-12-06 11:21 PT (`blind_reconstruction_2.md`)
+- C7 (Theorem 7): VALID WITH FIXES — the vector-valued Calderón–Zygmund theorem needs the Hörmander kernel condition (not only the Mikhlin
+  bounds); that condition holds; localisation by a cutoff and a Neumann series works.
+- C9 (Theorem 9): VALID (independent construction gives c_* ≈ 1.2·10⁻⁴, so the stated 6.6·10⁻⁶ is admissible).
+- C10 (Corollary 10): VALID (not sharp); for small p the upper bound uses the trivial example A = 0, 𝒢 = Id. The reconstructor's further
+  claim C_p ≍ √p (hence γ_p^opt ≍ p^{−1/2}) is its own and is NOT verified.
+- C1-ext (Theorem 1 with 𝒢 ∈ C¹, sup‖D𝒢‖ ≤ γ, via Johanis–Zajíček Theorem 34 — arXiv v2 numbering; the (LA1) constant is not explicit):
+  VALID (the rank-one jet satisfies (W)).
+- Also: the reduction lemma needs a variant for decaying curves on (0, ∞).
+## Verdict update (2026-12-06 11:25 PT)
+- **VERIFIED (hostile + blind):** additionally Theorem 7, Remark 8 (hostile), Theorem 9, Corollary 10 and the C¹ corollary of Theorem 1, with the
+  fixes above (Hörmander condition; JZ numbering; reduction lemma for decaying curves). Nothing pending except the unverified C_p ≍ √p remark.

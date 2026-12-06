@@ -35,8 +35,8 @@
 (anchor \texttt{\#pr11}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q11.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: no; explicit counterexample on the
-circle with $f,g\in L^p$ for all $p<2$, $|f||g|\le2$ and $\int f\bar g\,dm=1$, and one on the line; paper in preparation. See the
-section \emph{Our progress} below.
+circle with $f,g\in L^p$ for all $p<2$, $|f||g|\le2$ and $\int f\bar g\,dm=1$, and one on the line; paper final (passed two independent
+paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -123,11 +123,15 @@ Mechanism: the identity $e^{it}\Phi(t)^2=1/(2\cos t)$ gives $e^{-it}\overline\Ph
 on $\{\cos t>0\}$ and $f=0$ on $\{\cos t<0\}$. The Abel means satisfy $\int f_r\bar g_r\,dm=0$ for every $r<1$ and
 $f_r\bar g_r\to f\bar g$ almost everywhere, but mass escapes to the points $t=\pm\pi/2$, where $f$ and $g$ are singular. One
 direction of (iv) (a weight for which hereditary completeness fails yields a counterexample) can also be derived from a
-characterization of woven completeness by Pai, Rocha and Yu \cite[Theorem~3.7]{PRY}. Whether such a weight was known earlier,
-which would make a negative answer implicit in the literature, is still being checked.
+characterization of woven completeness by Pai, Rocha and Yu \cite[Theorem~3.7]{PRY}. The novelty checks of both paper audits found no
+earlier weight of this kind, so as far as we can tell a negative answer was not implicit in the literature.
 
-\noindent Audit record: \texttt{targets/nazarov-q11/AUDIT.md}.\\
-Paper in preparation: \texttt{paper/nazarov-q11/}.
+The paper's Remark~6.7 shows that the case $p=2$ of a duality theorem of Cheng, Miamee and Pourahmadi \cite[Theorem~1]{CMP} is false
+(verified; see \texttt{paper/nazarov-q11/} and \texttt{targets/nazarov-q11/check\_CMP.md}).
+
+\noindent Audit record: \texttt{targets/nazarov-q11/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Parseval's identity for
+functions with disjoint spectra fails: an answer to a question of F.~Nazarov} (\texttt{paper/nazarov-q11/main.pdf}; passed two
+independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -136,5 +140,7 @@ Wisconsin--Madison (undated; archived 2006--2010),
 \bibitem{Dur} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, New York, 1970.
 \bibitem{Kat} Y.~Katznelson, \emph{An Introduction to Harmonic Analysis}, 3rd ed., Cambridge University Press, 2004.
 \bibitem{PRY} R.~Pai, I.~Rocha and P.-T.~Yu, \emph{Woven weighted exponentials}, preprint, arXiv:2608.14393 (2026).
+\bibitem{CMP} R.~Cheng, A.~G.~Miamee and M.~Pourahmadi, \emph{Some extremal problems in $L^p(w)$}, Proc.\ Amer.\ Math.\ Soc.\
+\textbf{126} (1998), no.~8, 2333--2340.
 \end{thebibliography}
 \end{document}
