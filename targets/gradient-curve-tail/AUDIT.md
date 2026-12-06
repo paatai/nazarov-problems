@@ -36,3 +36,6 @@ Conjecture Λ(R) = R^{3/2+o(1)}. Exact order open.
 ## Verdict update (2026-12-06 11:25 PT)
 - **VERIFIED (hostile + blind):** Theorem 1′ — P(ℓ_z > R) ≤ C R⁴ e^{−4R}, so 4R − 4 log R − C ≤ Λ(R) ≤ C R^{8/5}; Lemma I; E ℓ_0 = π/4 (known by
   analogy). Required fix: define Dep explicitly (constructor's cone-radius definition) wherever Theorem 1′ is stated.
+## Lemma 4.7 of the paper (depth lower bound) — blind check (level 1), finished 2026-12-06 14:51 PT (`blind_reconstruction_3.md`)
+- P{Dep(a_0) > K} ≥ e^{−2K}/600 for K ≥ 9: **VALID** (independent proof: |g| ≤ 1.605 s² on |z| = ρ(0), so Dep ≥ 2 log(1/s) − 0.473, giving
+  ≥ e^{−2K}/347; its own upper bound ≤ 1010 e^{−2K} is consistent with 14620; Monte Carlo ≈ 5.3 e^{−2K}). With paper audit 1's full check: VERIFIED.
