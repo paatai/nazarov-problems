@@ -105,9 +105,9 @@ defined finite search families.
   proofs checked by drat-trim for $n=7,14,42$ ($n=21$: see constructor_A.md Section 7); $n=7$ also confirmed by an
   independent encoding with a different solver.
 - C2' [proved, computer; solver only] $120^\circ$-symmetric (orbit type $1+3+3$) and mirror-symmetric 7-piece
-  dissections of the side-14 barycentric grid do not exist; the tilted lattice triangles of area 7, 13, 19, 21 cells
-  (vertices $0,v,Rv$) admit no dissection into $N(v)$ (and $2N(v)$, etc.) congruent unions of faces of the
-  $G$-invariant line arrangement used (constructor_A.md Section 5).
+  dissections of the side-14 barycentric grid do not exist; the tilted lattice triangles $T_v$ (vertices $0,v,Rv$) of
+  area 7 ($n=7,14,21,42$), 13 ($n=13,26$), 19 ($n=19$) and 21 ($n=21$) cells admit no dissection into $n$ congruent
+  unions of faces of the $G$-invariant line arrangement used (constructor_A.md Section 5).
 - C3 No new dissection was found, so there is nothing new to verify. The exact checker (arithmetic in
   $\mathbb Q(\sqrt3)$) passes the calibration dissections ($n=5,10,15,30$ on side 5; the straight-pentiamond tiling of
   the side-30 triangle).

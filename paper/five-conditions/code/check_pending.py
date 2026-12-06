@@ -13,7 +13,7 @@ from fc_lib import build, sqrt_le
 
 
 def part_e1():
-    print("== Block E1: v = 1, w = (3/4) t^(-1/4) on [0,1) (floating point)")
+    print("== Example 7.1: v = 1, w = (3/4) t^(-1/4) on [0,1) (floating point)")
     print("   (1.2) at [0,2^-k) equals 2^(k/4) times its value at [0,1) (homogeneity); predicted value at [0,1): 1/2")
 
     def P(t):
@@ -30,7 +30,7 @@ def part_e1():
             total += float(np.sum((left - right) ** 2) * h)
         print(f"   levels < {D:2d}: |J|^-1 sum (D_I w)^2 <v>_I |I| / <w>_J at J = [0,1): {total:.8f}")
     print("   strict (1.2) at [0,h) >= (1/2) 2^(1/4) x (1.2) at [0,h/2): both unbounded as h -> 0;"
-          " (1.3), (T0-1), (T0-2) vanish since D_I v = 0")
+          " (1.3), (T1), (T2) vanish since D_I v = 0")
 
 
 def wsum(nodes, N, phi, walk="w"):
@@ -83,28 +83,27 @@ def check_tree(v, w):
     Tp = local_max(N, {J: nd["t2"] for J, nd in nodes.items()})
     for J, nd in nodes.items():
         t1, t2, c12, V, T = nd["t1"], nd["t2"], nd["c12"], Vloc[J], Tp[J]
-        # Lemma 7.2 (a), (b) (at the depth of the tree the truncation is exact: leaves carry no charge)
-        assert t1 == t2 + Eg[J], "Lemma 7.2(a)"
-        assert t1 == nd["G"] + ED[J], "Lemma 7.2(b)"
-        assert t2 == nd["G"] + EDp[J], "Lemma 7.2(b), v-version"
-        # Proposition 7.3, local form: t1 <= T'(1 + sqrt(2V) + 4V)
-        assert sqrt_le(t1 - T * (1 + 4 * V), T, 2 * V), "Proposition 7.3"
-        # Proposition 7.4
-        assert t1 * t1 <= 16 * c12 * Gam[J], "Proposition 7.4(i)"
-        assert sqrt_le(t1 - 4 * c12, 4, c12 * MM[J]), "Proposition 7.4(ii)"
-        assert t1 * t1 <= 4 * T * KK[J] * c12, "Proposition 7.4(iii)"
-        assert MM[J] <= Gam[J] and 4 * MM[J] <= T * KK[J], "Proposition 7.4, bounds for M"
-        # Corollary 7.5, quantitative forms
+        # Lemma 7.4 (a), (b) (at the depth of the tree the truncation is exact: leaves carry no charge)
+        assert t1 == t2 + Eg[J], "Lemma 7.4(a)"
+        assert t1 == nd["G"] + ED[J], "Lemma 7.4(b)"
+        assert t2 == nd["G"] + EDp[J], "Lemma 7.4(b), v-version"
+        # Proposition 7.5, local form: t1 <= T'(1 + sqrt(2V) + 4V)
+        assert sqrt_le(t1 - T * (1 + 4 * V), T, 2 * V), "Proposition 7.5"
+        # Proposition 7.7
+        assert t1 * t1 <= 16 * c12 * Gam[J], "Proposition 7.7(i)"
+        assert sqrt_le(t1 - 4 * c12, 4, c12 * MM[J]), "Proposition 7.7(ii)"
+        assert t1 * t1 <= 4 * T * KK[J] * c12, "Proposition 7.7(iii)"
+        assert MM[J] <= Gam[J] and 4 * MM[J] <= T * KK[J], "Proposition 7.7(iii), bounds for M"
+        # Corollary 7.8, quantitative forms
         if t1 >= 8 * c12 and c12 > 0:
-            assert MM[J] >= t1 * t1 / (64 * c12), "Corollary 7.5 (M)"
-        if T > 0:
-            assert 5 * V >= t1 / T - Fr(3, 2), "Corollary 7.5 (V)"
+            assert MM[J] >= t1 * t1 / (64 * c12), "Corollary 7.8 (M)"
+        assert t1 <= T * (Fr(3, 2) + 5 * V), "Corollary 7.8 (V)"
         count += 10
     return count
 
 
 def part_reductions():
-    print("\n== Lemma 7.2, Propositions 7.3-7.4, Corollary 7.5 on random trees (exact arithmetic)")
+    print("\n== Lemma 7.4, Propositions 7.5 and 7.7, Corollary 7.8 on random trees (exact arithmetic)")
     rng = random.Random(7)
     names = ["uniform", "heavy", "one-weight", "spikes", "cascade", "spine-random"]
     total = trees = 0

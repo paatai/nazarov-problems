@@ -17,3 +17,16 @@ polynomial limit, with second-order deficit); a single far frequency costs nothi
   n = 4, 5; analytic Proposition H for 1 < r < 1 + 0.08(n − 1)^{-6}). S3 was only conjectural ("open, supported") in the ledger, so no claimed
   result is affected; Proposition H is the auditor's own claim and needs an independent check before it is claimed.
 - Blind reconstruction: running.
+
+## Blind reconstruction (level 1) — finished 2026-12-06 12:39 PT (`blind_reconstruction.md`)
+- (A2) TC1, M_2(r) = 2r − 1 (approached only as Λ|I| → 0 with J at an end of I; strictly smaller for every Λ > 0): **VALID**.
+- (TA) Theorem A: **VALID** (stronger bound by a different route). Fix: the constructor's self-contained proof covers θ ≤ 1/2 only; θ ∈ (1/2, 1]
+  needs a one-line appeal to Turán's lemma.
+- Consequence: lim_{κ→0} A_∞(κ) = 4, optimal: **VALID**; for fixed r the limit is (1 + √(1 − 1/r))² < 4 (this is Theorem A′ normalised by r).
+- Citation to fix: 'Turán's 2e' — the classical statement gives 4e for every n; A_∞ ≤ 2e is the asymptotic consequence of the first form of
+  Turán's discrete inequality (n^{1/(n−1)} → 1). State it that way.
+## Verdict (2026-12-06 12:45 PT)
+- **VERIFIED (hostile + blind):** TC1 (A_2 = 2), Theorem A and Corollary A1 (lim_{κ→0} A_∞(κ) = 4 in the polynomial-like regime Λ|I| ≤ κ(n−1)),
+  Theorem A′ (sharp growth rate for each fixed ratio).
+- Hostile only, blind check launched 12:45 PT: Theorem B (local exactness), Proposition 6.1 (far outlier), and the auditor's Proposition H
+  (EC fails for every n ≥ 3 near r = 1).

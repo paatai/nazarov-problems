@@ -62,21 +62,21 @@ def part_dyadic_log():
         sup = {key: max(nd[key] for nd in nodes.values()) for key in KEYS}
         arg_t1s = max(nodes, key=lambda J: nodes[J]["t1s"])
         print(f"  L={L:2d}: sup (1.1) = {float(sup['c11']):.0f} = (L+2)^2;  sup (1.2) = {float(sup['c12']):.10f}"
-              f" [limit 12];  sup (T0-1) = {float(sup['t1']):.10f} [limit 96 ln2 - 48 = {96 * LN2 - 48:.10f}]")
-        print(f"         strict: sup (1.2) = {float(sup['c12s']):.10f} [limit 8];  sup (T0-1) = {float(sup['t1s']):.10f}"
+              f" [limit 12];  sup (T1) = {float(sup['t1']):.10f} [limit 96 ln2 - 48 = {96 * LN2 - 48:.10f}]")
+        print(f"         strict: sup (1.2) = {float(sup['c12s']):.10f} [limit 8];  sup (T1) = {float(sup['t1s']):.10f}"
               f" at node {arg_t1s} = [0,2) [limit 48 ln2 - 24 = {48 * LN2 - 24:.10f}];"
               f"  (1.2) at [0,4) = {float(top['c12']):.6f} [limit 3]")
-    print("  closed forms of the truncated sums verified exactly at every J_n, 0 <= n <= L; (1.3) = (1.2), (T0-2) = (T0-1)")
+    print("  closed forms of the truncated sums verified exactly at every J_n, 0 <= n <= L; (1.3) = (1.2), (T2) = (T1)")
     # limits of the closed forms (n = 0) with exact tails
     for L in (20, 40, 60):
         c12, c12s, t1, t1s = dyadic_log_expected(L, 0)
-        print(f"  closed form, L={L}: (1.2)(J_0) = {float(c12):.15f}, (T0-1)(J_0) = {float(t1):.15f}"
+        print(f"  closed form, L={L}: (1.2)(J_0) = {float(c12):.15f}, (T1)(J_0) = {float(t1):.15f}"
               f" (96 ln2 - 48 - value = {96 * LN2 - 48 - float(t1):.2e})")
-    # (T0-1) at J_n, n >= 1, of the untruncated weight: (48/(n+2)) sum_i 2^-i/(n+2+i) <= 96/(n+2)^2
+    # (T1) at J_n, n >= 1, of the untruncated weight: (48/(n+2)) sum_i 2^-i/(n+2+i) <= 96/(n+2)^2
     for n in range(1, 8):
         val = Fr(48, n + 2) * sum(Fr(1, 2 ** i * (n + 2 + i)) for i in range(200))
         assert val <= Fr(96, (n + 2) ** 2) < 96 * LN2 - 48
-    print("  untruncated (T0-1) at J_n, n = 1..7: <= 96/(n+2)^2 < 96 ln2 - 48 (partial sums, 200 terms)")
+    print("  untruncated (T1) at J_n, n = 1..7: <= 96/(n+2)^2 < 96 ln2 - 48 (partial sums, 200 terms)")
 
 
 def spine_block(L, eta):
@@ -125,10 +125,10 @@ def part_spine():
         assert t1_0 >= diag and t1s_0 >= diag_s
         assert 3 * sup["t1"] >= c12_0 - Fr(4, 3)      # Remark 4.6: Theorem 3.2 with Q_J = s_J = 1, T_J = sup
         print(f"  L={L:2d}, eta={str(eta):5s}: (1.1)=1, (1.2)={float(c12_0):8.4f} (strict {float(c12_0 - 4 * (1 - eta) ** 2):8.4f}),"
-              f" (1.3)={float(sup['c13']):.4f} < 8/3, (T0-1)={float(t1_0):8.4f} (strict {float(t1s_0):8.4f}),"
-              f" (T0-2)={float(sup['t2']):.4f} <= 16")
+              f" (1.3)={float(sup['c13']):.4f} < 8/3, (T1)={float(t1_0):8.4f} (strict {float(t1s_0):8.4f}),"
+              f" (T2)={float(sup['t2']):.4f} <= 16")
     print("  all closed forms and bounds of Example 4.5 hold exactly (averages, (1.2) at every J_n, strict (1.2),"
-          " (1.3) and (T0-2) bounds, diagonal lower bounds for (T0-1) in both readings), and Remark 4.6")
+          " (1.3) and (T2) bounds, diagonal lower bounds for (T1) in both readings), and Remark 4.6")
 
 
 def part_gluing():
