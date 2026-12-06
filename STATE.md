@@ -39,8 +39,8 @@ nry-constant (14), smooth-backward-uniqueness (16).
   (bc-1d7ce5cf…).
 - five-conditions (P011-Q2): N005 ANSWERED (11:48 PT): round 2 verified — the five NTV conditions are NOT independent ((1.1) + (T0-1) ⇒ (1.2),
   constant (16/3)Q + 3T; mirror). Paper writer running (bc-84a15a1c…); blind check of the auditor's five extra table cells and the (N3)
-  reductions: table 13/7/12, Lemma 3.1, Prop 3.3 VERIFIED (blind C, 12:08 PT); Prop 3.2 re-check with the exact V running (bc-8999ef03…).
-  When the writer (bc-84a15a1c…) returns: keep the table, Lemma 3.1, Prop 3.3; keep Prop 3.2 only if bc-8999ef03 passes it.
+  reductions: table 13/7/12, Lemma 3.1, Prop 3.3 VERIFIED (blind C, 12:08 PT); Prop 3.2 VERIFIED (12:35 PT, inclusive reading).
+  When the writer (bc-84a15a1c…) returns: keep all; state Prop 3.2 for the inclusive reading I ⊆ J with the verified constant.
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
 ## Fifth wave (launched 10:52 PT)

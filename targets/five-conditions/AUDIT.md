@@ -66,3 +66,10 @@ only. N2, N3 open; constructor B running.
   corrected blind check launched 12:10 PT. (The reconstructor's own variant C_T1 ≤ 2√(C_{1.2}·C_T2·V) is not verified.)
 ## Verdict update (12:10 PT)
 - VERIFIED (hostile + blind) in addition: the corrected table (13 / 7 / 12), Lemma 3.1, Proposition 3.3. Pending: Proposition 3.2.
+
+## Round 2 — blind check D (level 1) of Proposition 3.2 with constructor B's V, finished 2026-12-06 12:35 PT (`blind_reconstruction_D.md`)
+- (T0-2) with constant T' and V := sup_J Σ_{I⊆J} π_w(J→I)(y_I − x_I)²/(1 − y_I²) < ∞ imply (T0-1) with constant T'(1 + √(2V) + 4V): **VALID** for the
+  inclusive reading I ⊆ J fixed in NOTE §2 (the reconstructor's own proof even gives T'(1 + V + √(V² + V)) — its own sharper constant, not
+  independently checked). It reports that under the strict reading I ⊊ J the statement fails (explicit example with V = (1−ε)², ratio 1/ε) —
+  also its own claim, unchecked.
+## Verdict update (12:36 PT): Proposition 3.2 VERIFIED (inclusive reading). All round-2 statements planned for the paper are now verified.

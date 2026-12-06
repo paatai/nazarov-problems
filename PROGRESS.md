@@ -212,3 +212,4 @@
 - 2026-12-06 12:12 PT — gradient-curve-tail paper written (12 pp., 'Tails of the length of the gradient curve to the sink for the Gaussian entire function potential': P(ℓ_z > R) ≤ 1.5·10⁶ R⁴ e^{−4R}; travel time Exp(2) independent of the landscape at the sink; E ℓ_z = π/4); two paper audits launched.
 - 2026-12-06 12:19 PT — small-order-argument hostile audit: Theorem A (κ*(ρ) ≥ 1 − 86ρ, the NS04 conjecture) VALID WITH FIXES, new as far as we can tell (C_A = 85.19); Theorem B VALID (κ* < 1 implicit in NS04; explicit bound new). Blind reconstruction pending.
 - 2026-12-06 12:22 PT — nonsmooth-decay paper written (18 pp.); writer resumed for the second blind reconstruction's fixes before the paper audits.
+- 2026-12-06 12:36 PT — five-conditions: Proposition 3.2 (relative A_∞ makes (T0-2) imply (T0-1)) VERIFIED by a corrected blind check (inclusive reading I ⊆ J); every statement planned for the paper is verified.
