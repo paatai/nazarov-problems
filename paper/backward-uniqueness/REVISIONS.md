@@ -47,3 +47,142 @@ Both audits returned PASS WITH MINOR REVISIONS. Every required change from both 
 - There are no references to the deleted item Lemma 3.1(e), and every cross-reference resolves.
 - The only company or product names in the paper are in the required final acknowledgment line, which is unchanged. The PDF metadata lists only the title and the author.
 - No git write command was run.
+
+# Version 2
+
+Version 1, as revised above, is archived unchanged in `v1/`. Section and item numbers in the part above refer to it; numbers below refer to the version 2 PDF.
+
+Version 2 adds the results that have since been verified: these are claims (C1)–(C3) in the second part of `targets/backward-uniqueness/AUDIT.md`, checked by the hostile audit `audit_hostile_B.md` and the blind reconstruction `blind_reconstruction_B.md` of `constructor_B.md`. All version 1 content and all fixes listed above are kept.
+
+## Numbering map from version 1 to version 2
+
+| Version 1 | Version 2 |
+|---|---|
+| §1–§4, Theorem 1.1, Theorem 2.1 to Proposition 4.2 | unchanged; §3 is now titled "The spiral construction" |
+| §5.1, Proposition 5.1 (closed range) | §6.1, Proposition 6.1 |
+| Remarks 5.2 and 5.3 | Remarks 7.1 and 7.2 |
+| Definition 5.4, Proposition 5.5, Remarks 5.6 and 5.7 | Definition 7.3, Proposition 7.4, Remarks 7.5 and 7.6 |
+| §5.4 (open problems) | §7.3 |
+
+## Additions
+
+### Front matter and introduction
+
+- **Title.** Now "Backward uniqueness and non-uniqueness for a degenerate evolution equation". The running head and the PDF metadata are updated to match.
+- **Classification and keywords.** The MSC adds 35Q20 and 47D06. The keywords add "logarithmic convexity" and "kinetic equations".
+- **Abstract.** It now describes both mechanisms and the operators covered by the second one, including the indefinite kinetic multiplier. It also states the positive results with exactly the audited hypotheses. The two version 1 sentences on smoothness are kept and now refer to the first solution.
+- **§1.2, "Main results".** This section now contains three theorems.
+  - Theorem 1.1 is unchanged.
+  - **Theorem 1.2** is new and covers claim (C1). For $\gamma\in(0,1]$ and $\varepsilon>0$ it gives a map $\mathcal G$ with $\mathcal G(0)=0$ and $\mathrm{Lip}(\mathcal G)\le\gamma$, together with a $C^1$ solution with $\sup\|x\|\le\varepsilon$ that is nonzero before a finite time $t'$ and zero afterwards. It does so in three cases:
+    - (a) $A=M_1$, multiplication by $s$ on $L^2(0,1)$, with $t'=256/(e\gamma^2)$;
+    - (b) every $A$ with a linear isometry $V\colon L^2(0,\eta)\to\mathbb H$ such that $AV=VM_\eta$, with $t'=256\eta/(e\gamma^2)$; this includes the kinetic multiplier;
+    - (c) $A=\mathrm{diag}(e^{-n\kappa})$ with $0<\kappa\le\kappa_*(\gamma)$, where $\kappa_*(\gamma)>10^{-5}\gamma$.
+  - **Theorem 1.3** is new and covers claims (C2) and (C3). Backward uniqueness holds in four cases:
+    - (a) closed range and $\mathrm{Lip}(\mathcal G)<1$ (this is version 1 Proposition 5.1);
+    - (b) $A\le0$ and $\mathrm{Lip}(\mathcal G)<1$;
+    - (c) $A\ge0$ injective, and $\mathcal G$ linear with $\|\mathcal G\|<1$;
+    - (d) $A\ge0$ injective, and $\mathcal G\in C^2$ with self-adjoint derivative and $\sup\|D\mathcal G\|<1$, for solutions in $C^1((0,\infty);\mathbb H)$.
+
+    Cases (a)–(c) cover all weak solutions. A final sentence adds that under (1.2), with $D\mathcal G$ self-adjoint, the $C^1$ assumption in (d) holds for every bounded weak solution, by [NZ, Theorem 1.3].
+- **§1.3, "Ideas of the constructions".** Adds a paragraph on the transport mechanism and a paragraph on how the paper is organized.
+- **§1.4.**
+  - *Forward uniqueness:* adds that for $A\le0$ the energy argument gives Theorem 1.3(b).
+  - *Degeneracy and sign of $A$* (formerly *Degeneracy of $A$*): adds that $A$ must also have some positive spectrum, and that the kinetic multiplier is covered by Theorem 1.2(b). The scope caveat of fix F6 (below) is included.
+  - *Smoothness:* points to Theorem 1.3(d) and Corollary 6.7 for the self-adjoint case. It says that the smooth case remains open in general, in particular for indefinite $A$ and for non-self-adjoint $D\mathcal G$.
+  - *Classical backward uniqueness:* explains when the classical arguments do apply. This is when $A\ge0$ is injective and the coefficient $M(t)$ is either constant, or self-adjoint and $C^1$. It also says that no novelty is claimed for the proofs of Theorem 1.3(c),(d).
+  - *Cascades* and the paragraph on Miller's examples now also mention the second mechanism.
+- **§1.1, Boltzmann motivation.** Now says that the equation is first put in the form $Aw_z=Q(w,w)$, with $A$ the multiplier [MZ]. Only after further reductions does it take the form (1.1) [PZ], as described in [NZ, §4].
+
+### New Section 5: transport in the logarithmic spectral variable (claim C1)
+
+- **§5.1, the moving bump.**
+  - Lemma 5.1: regularity and the transport identity.
+  - Lemma 5.2: the isometry identity $\|f-aTf\|^2=(1-a)^2\|f\|^2+a\|f-Tf\|^2$.
+  - Lemma 5.3: reduces the chord condition, for all pairs of times including the end point, to the two profile inequalities (P1) and (P2).
+- **§5.2.**
+  - Lemma 5.4: the profile $\chi_2=\cos^2(\pi w/2)$, with a translation lower bound and its norms.
+  - Theorem 5.5: $A=M_1$ with an explicit solution, using $\delta=\gamma/16$, $\mu=\delta^2$, $t'=256/(e\gamma^2)$ and $b_0=\varepsilon\delta^{-1/2}$.
+- **§5.3.**
+  - Corollary 5.6: transfer to every $A$ with $AV=VM_\eta$, via the dilation $D_\eta$ (`constructor_B.md` Corollary 4.1).
+  - Example 5.7: the kinetic multiplier $\xi_1/(1+|\xi|^2)^{1/2}$ on $L^2(\mathbb R^3,m\,d\xi)$, with an explicit isometry. This operator is injective, not boundedly invertible, and indefinite.
+  - Remark 5.8: a spectral sufficient condition for the hypothesis of Corollary 5.6.
+- **§5.4, the compact diagonal variant** (`constructor_B.md` Theorem 4.3).
+  - Lemma 5.9: a translation lower bound for even monotone profiles, with $K_4=\pi^2/1728$.
+  - Lemma 5.10: sampling on the grid $\{-n\kappa\}$.
+  - Theorem 5.11: the profile $\chi_4=\cos^4(\pi w/2)$, the explicit constants (5.6), and $\kappa_*(\gamma)\approx1.13\cdot10^{-5}\gamma$.
+- **Bounded variant.** Composition with the metric projection onto a ball is Remark 7.1(e). It applies to Theorems 1.1 and 1.2.
+
+### New Section 6: backward uniqueness (claims C2 and C3)
+
+- **§6.1.**
+  - Proposition 6.1: version 1 Proposition 5.1, unchanged.
+  - Proposition 6.2: $A\le0$ and $\mathrm{Lip}(\mathcal G)<1$, for all weak solutions, using the energy identity [NZ, Lemma 2.3].
+  - Remark 6.3: the example $A=0$, $\mathcal G=I$ shows that "$<1$" cannot be weakened to "$\le1$" in Propositions 6.1 and 6.2.
+- **§6.2, Proposition 6.4.** $A\ge0$ injective and $L$ linear with $\|L\|<1$, for all weak solutions. The proof is written out in full. It uses complexification, a sectorial form on $V=A^{1/2}\mathbb H$, the holomorphic semigroup [Ka, Theorems VI.2.1 and IX.1.24, §IX.1.6], the Lions–Magenes lemma [DL, Ch. XVIII, §1] and the identity theorem. The paper proves directly two steps that `constructor_B.md` takes from the literature: that the semigroup orbit lies in $C([a_1,b];V)$, and the passage to the limit $a_1\downarrow a$.
+- **§6.3.**
+  - Lemma 6.5: the frequency-function argument for $\frac{d}{dt}(Ae)=-(I-P(t))e$, with $P(t)$ self-adjoint and $C^1$ on $[t_0,t')$, $\|P\|\le\gamma_1<1$ and $\int\|P'\|<\infty$.
+  - Proposition 6.6: $C^2$ maps with self-adjoint derivative and $\sup\|D\mathcal G\|<1$, for $C^1$ solutions.
+  - Corollary 6.7: all bounded weak solutions, under (1.2) with self-adjoint $D\mathcal G$.
+  - Remark 6.8, consequences for the examples. No linear map, no $C^2$ map with self-adjoint derivative, and no self-adjoint $C^1$ family $P(t)$ with $\int\|P'\|<\infty$ can generate the solutions of Theorems 1.1 and 1.2(a),(c). A pointwise Householder choice of $P(t)$ shows that the obstruction is regularity in time.
+
+### Section 7 (version 1 §5, from Remark 5.2 on)
+
+- **Remark 7.1(e)** is new: bounded nonlinearities via the metric projection.
+- **Remark 7.2** has one added sentence linking it to Lemma 6.5 and Remark 6.8.
+- **Remark 7.5** has one added sentence. By Theorem 1.3(b) and Corollary 6.7, a counterexample with $A$ injective and $\mathcal G$ satisfying (1.2) would need either an indefinite $A$ or a derivative $D\mathcal G$ that is not self-adjoint.
+- **§7.2** is retitled "Why the nonlinearity cannot be smooth for the first mechanism".
+- **Open problems (§7.3).**
+  - *The smooth case.* Records the positive answers for $A\le0$ and for $A\ge0$ with self-adjoint $D\mathcal G$, and notes that $D\mathcal G$ is in general not self-adjoint for a bilinear $\mathcal G$. It states the elementary reduction, using [NZ, Theorem 1.3] and the proof of Proposition 6.6, to a linear question with a coefficient $P\in C^1([a,b];\mathcal L(\mathbb H))$. That question is answered for constant $P$ (Proposition 6.4) and for self-adjoint $P$ (Lemma 6.5), and is otherwise posed as a question, not claimed.
+  - *Intermediate regularity.* Notes that the transport solutions were not studied in this respect.
+  - *Prescribed operators.* Records that Theorem 1.2 covers every operator that contains some $M_\eta$ as a part, and the eigenvalue ratios that both constructions need. It also says that the operator obtained after the reductions in [NZ, §4] was not checked.
+
+### References
+
+- **Added:** [DL] Dautray–Lions, Vol. 5, and [Ka] Kato, *Perturbation Theory for Linear Operators*, 2nd ed. This gives 23 references in total.
+- **Publisher names** are omitted, as in version 1.
+
+## Hypotheses, and what is not claimed
+
+- **Fix F2 (injectivity and solution class).**
+  - Theorem 1.3(c) and Proposition 6.4 assume that $A$ is injective.
+  - Theorem 1.3(d) and Proposition 6.6 assume that $A$ is injective and that the solutions are $C^1$.
+  - All bounded weak solutions are covered only under (1.2) with self-adjoint $D\mathcal G$ (Corollary 6.7).
+  - The generalizations without injectivity or without the $C^1$ assumption are supported only by the blind reconstruction, and are not claimed.
+- **Fix F3 (bound below 1).** Lemma 6.5 assumes $\|P(t)\|\le\gamma_1<1$, and Remark 6.8(iii) assumes $\sup_t\|P(t)\|<1$.
+- **Fix F4 (regularity of the coupling).** The open problem poses the linear question for $P\in C^1([a,b];\mathcal L(\mathbb H))$, where Lemma 6.5 applies to self-adjoint $P$. Nothing is claimed for less regular couplings.
+- **Fix F5 (sampled curve).**
+  - `constructor_B.md` Proposition 5.1 (non-differentiability at $0$) is not included, so the gap it flags for the sampled curve does not arise.
+  - For Theorem 1.2(c), the paper claims only what Remark 6.8 proves.
+  - The paper says explicitly that the regularity of the nonlinearities in Theorem 1.2 was not studied.
+- **Fix F6 (kinetic scope).** §1.1, §1.4 and Example 5.7 say three things: the result concerns the multiplier in the form $Aw_z=Q(w,w)$ of [NZ, §4]; the operator obtained after the further reductions was not checked; and our nonlinearities are unrelated to the collision operator.
+- **Fix F1** concerns numerical values quoted in `constructor_B.md`. None of them appear in the paper.
+- **Not included as results** from `constructor_B.md`:
+  - Propositions 5.1 and 5.5;
+  - R5.4, except for the elementary reduction, which is posed as an open question;
+  - the heuristics in its §§5.4–5.5.
+- **[NZ, Remark 1.2].** That remark (any $\gamma<1$ in place of $\frac14$) is not proved in [NZ]. So Corollary 6.7 is stated under (1.2) with the constant $\frac14$, and the paper says so.
+
+## Verification
+
+- **New proofs.** Every new proof was re-derived while writing and compared with `constructor_B.md`, `audit_hostile_B.md` and `blind_reconstruction_B.md`. The checks covered:
+  - the transport identity and the exact reduction in Lemmas 5.1–5.3;
+  - the integrals in Lemma 5.4;
+  - the inequalities $1.94\,\delta<0.13\gamma$ and $7.17\sqrt3\,\delta<0.78\gamma$;
+  - the scaling and sampling estimates in Theorem 5.11;
+  - the isometry in Example 5.7;
+  - in Proposition 6.4: that the form is sectorial and closed, that the orbit is continuous in $V$, and the energy identity;
+  - the derivative formulas and the continuity argument in Lemma 6.5.
+- **Numerical constants.** The following were recomputed by a script using high-precision arithmetic: the norms of $\chi_2$, $\chi_4$ and their derivatives; $B_0$–$B_2$ and $C_0$–$C_2$; $\delta$ and $\kappa_*(\gamma)$; $\min|\chi_4'|$ on $[\frac16,\frac12]$; and $e^{1/16}$. Results: $C_0=9.0477$, $C_1=6.9789$, $C_2=44.397$ and $\kappa_*(\gamma)=1.1307\cdot10^{-5}\gamma$.
+- **Small corrections made while writing.**
+  - The operator $V\to V'$ is written $\widehat K$, to avoid a clash with $\mathcal K=\ker A$.
+  - The semigroup orbit is called $y_a$.
+  - §5.1 now assumes $\chi\not\equiv0$, which the strict inequality in Lemma 5.3 needs.
+
+## Compilation and checks (version 2)
+
+- **Build.** `latexmk -pdf main.tex` exits with code 0 and gives 20 pages. There are no LaTeX or package warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - `\raggedbottom` was added to avoid underfull vertical boxes.
+  - `\texorpdfstring` is used for the mathematics in the title of §5.2.
+- **Cleanup.** `latexmk -c` was run afterwards. The folder contains `main.tex`, `main.pdf`, the two audit reports, `STATUS.md`, this file and `v1/`. Neither `v1/` nor `STATUS.md` was modified.
+- **Author, acknowledgments and names.** The author line and the acknowledgments are unchanged from version 1, and the company-name check gives the same result. The PDF metadata lists only the new title and the author.
+- **Git.** No git write command was run.
