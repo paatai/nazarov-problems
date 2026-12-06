@@ -32,6 +32,13 @@ def load(name):
     return lam, a
 
 
+def exact_gaps(name):
+    with open(os.path.join(HERE, "configs", name)) as fh:
+        lam = [Decimal(s.split()[0]) for s in fh if s.strip() and not s.startswith("#")]
+    g = [y - x for x, y in zip(lam, lam[1:])]
+    return min(g), max(g)
+
+
 def l1(lam, a):
     bps = breakpoints(lam, a)
     v20 = l1norm_graded(lam, a, nodes=20, bps=bps)
@@ -98,17 +105,18 @@ if __name__ == "__main__":
 
     print()
     print("Section 6.3: N = 32.  For each Delta, the smallest rho over all stored configurations that are")
-    print("Delta-separated (configs/mps_N32.txt and configs/delta_N32_D*.txt).")
+    print("Delta-separated (configs/mps_N32.txt and configs/delta_N32_D*.txt); the gaps are computed exactly from the")
+    print("decimal frequencies in the files.")
     cfgs = []
     for name in ["mps_N32.txt"] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(HERE, "configs",
                                                                                             "delta_N32_D*.txt"))):
         lam, a = load(name)
         v, e = l1(lam, a)
-        cfgs.append((name, np.diff(lam).min(), np.diff(lam).max(), v / mps_sum(a), e / mps_sum(a)))
-        print(f"  {name:22s} gaps [{cfgs[-1][1]:.3f}, {cfgs[-1][2]:.3f}]  rho {cfgs[-1][3]:.12f}  (err {cfgs[-1][4]:.0e})",
-              flush=True)
+        gmin, gmax = exact_gaps(name)
+        cfgs.append((name, gmin, gmax, v / mps_sum(a), e / mps_sum(a)))
+        print(f"  {name:22s} gaps [{gmin}, {gmax}]  rho {cfgs[-1][3]:.12f}  (err {cfgs[-1][4]:.0e})", flush=True)
     for D in DELTAS:
-        ok = [c for c in cfgs if c[1] >= D - 1e-9]
+        ok = [c for c in cfgs if c[1] >= Decimal(f"{D:.2f}")]
         name, gmin, gmax, r, e = min(ok, key=lambda c: c[3])
         print(f"  Delta={D:.2f}: C_32(Delta) <= {r:.12f}  up {up(r, e)}   from {name}, gaps [{gmin:.3f}, {gmax:.3f}]")
 

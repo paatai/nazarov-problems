@@ -89,3 +89,8 @@ All [proved] entries below are constructor A's first pass: written proofs exist,
 | C | Lower exponential moment needed? Only Prop 3' uses it. Smallest missing lemma: Cor 5' under E e^{tω^+} < ∞ and E ω^− < ∞ only | open; one route [failed] (local straight-segment comparison, constructor_A.md §10) |
 | D, E | open sub-questions of §2 | [not attacked] |
 | N | d = 2 counts of maximal paths (bern, geom, bounded non-atomic sup, poly3), n ≤ 320 | [numerical] constructor_A.md §9 |
+
+## Ledger update (coordinator, 2026-12-06 08:39 PT)
+- Hostile audit (Theorem A VALID WITH FIXES; Prop B VALID; novelty NEW) + blind reconstruction (both VALID) ⇒ Theorem A and Prop B (with
+  E|ω_0| < ∞) **verified (passed hostile audit and blind reconstruction)**. The blind's integrability-free version of B is not audited. Paper
+  launched (paper/lpp-weights/). N211 updated.

@@ -1,9 +1,9 @@
-N=   100 K=   135 (K-N)/(N/logN)=1.612 [-log P - N^2 logN/2]/N^2 <= 1.9003
-N=   200 K=   256 (K-N)/(N/logN)=1.484 [-log P - N^2 logN/2]/N^2 <= 1.6058
-N=   500 K=   614 (K-N)/(N/logN)=1.417 [-log P - N^2 logN/2]/N^2 <= 1.4133
-N=  1000 K=  1202 (K-N)/(N/logN)=1.395 [-log P - N^2 logN/2]/N^2 <= 1.3394
-N=  2000 K=  2365 (K-N)/(N/logN)=1.387 [-log P - N^2 logN/2]/N^2 <= 1.2961
-N=  5000 K=  5811 (K-N)/(N/logN)=1.381 [-log P - N^2 logN/2]/N^2 <= 1.2631
-N= 10000 K= 11498 (K-N)/(N/logN)=1.380 [-log P - N^2 logN/2]/N^2 <= 1.2478
-N= 30000 K= 34013 (K-N)/(N/logN)=1.379 [-log P - N^2 logN/2]/N^2 <= 1.2319
+N=   100 m=   135 (m-N)/(N/logN)=1.612 [-log P - N^2 logN/2]/N^2 <= 1.9003
+N=   200 m=   256 (m-N)/(N/logN)=1.484 [-log P - N^2 logN/2]/N^2 <= 1.6058
+N=   500 m=   614 (m-N)/(N/logN)=1.417 [-log P - N^2 logN/2]/N^2 <= 1.4133
+N=  1000 m=  1202 (m-N)/(N/logN)=1.395 [-log P - N^2 logN/2]/N^2 <= 1.3394
+N=  2000 m=  2365 (m-N)/(N/logN)=1.387 [-log P - N^2 logN/2]/N^2 <= 1.2961
+N=  5000 m=  5811 (m-N)/(N/logN)=1.381 [-log P - N^2 logN/2]/N^2 <= 1.2631
+N= 10000 m= 11498 (m-N)/(N/logN)=1.380 [-log P - N^2 logN/2]/N^2 <= 1.2478
+N= 30000 m= 34013 (m-N)/(N/logN)=1.379 [-log P - N^2 logN/2]/N^2 <= 1.2319
 max over tested N of [-log P - N^2 log N/2]/N^2: 1.9003 (proof uses 4)

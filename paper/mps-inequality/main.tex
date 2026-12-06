@@ -117,7 +117,7 @@ Consequently $L_N(\Delta)\le\frac2{\pi^2}\log N+\frac1\pi\log\log N+O(1)$ as $N\
 
 Since $\|D_N\|_1=\frac4{\pi^2}\log N+O(1)$, the sums in (b) have about half the $L^1$ norm of the Dirichlet kernel. The number $\frac4{\pi^2}$ in (a) is the ratio $\lim_N\|D_N\|_1/H_N$ of the Dirichlet kernel; we do not claim that it is the value of $\CZ$ (Remark~\ref{rem:dirichlet}).
 
-In Section~\ref{sec:hardy} we combine the construction behind Theorem~\ref{thm:upper} with explicit near-extremal polynomials for Hardy's inequality. This gives $\CZ\le\frac1\pi$, a restatement of the classical fact that the constant $\pi$ in Hardy's inequality is sharp, and $C(\Delta)\le\frac{2m-1}{2m\pi}$ for $1\le\Delta<2m$, in particular $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$ (Proposition~\ref{prop:hardy}).
+In Section~\ref{sec:hardy} we combine the construction behind Theorem~\ref{thm:upper} with explicit near-extremal polynomials for Hardy's inequality. This gives $\CZ\le\frac1\pi$, which also follows from the classical fact that the constant $\pi$ in Hardy's inequality is sharp, and $C(\Delta)\le\frac{2m-1}{2m\pi}$ for $1\le\Delta<2m$, in particular $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$ (Proposition~\ref{prop:hardy}).
 
 The third observation concerns the proof. For $\Delta>1$ Nazarov uses a window $\varphi$ supported in $[-\frac\Delta2,\frac\Delta2]$ whose Fourier transform makes a weighted matrix diagonally dominant, with a margin $\eta>0$ (condition~\eqref{eq:DDnaz} in Section~\ref{sec:dd}). At $\Delta=1$ his window becomes $\frac\pi2\cos(\pi t)$ on $I$, and its margin is exactly $0$. Theorem~\ref{thm:dd} shows that no window works on the sets
 \[
@@ -319,13 +319,13 @@ and integrating over $1\le x\le N+1$ gives $S_N\ge\pi\log(N+1)-8\bigl(1-(N+1)^{-
 Letting $N\to\infty$ gives $C(\Delta)\le\frac{2m-1}{(2m-2\eps)\pi}$, and letting $\eps\downarrow0$ gives the claim.
 \end{proof}
 
-\begin{remark}
-Since $\frac{2m-1}{2m\pi}=\frac\pi4\cdot\frac4{\pi^2}\bigl(1-\frac1{2m}\bigr)$, Proposition~\ref{prop:hardy}(b) improves Theorem~\ref{thm:upper}(a) by the factor $\frac\pi4$; Theorem~\ref{thm:upper}(b), which concerns $a=(1,\dots,1)$, is not affected. The gain in (b) comes from the concentration of $|P_N|$ near $s=0$, and the convergence in $N$ is slow. By the script \texttt{hardy\_family.py} (Section~\ref{sec:numerics}), for $N=10^6$, that is, about $2\cdot10^6$ frequencies, $\rho=0.3652$ in (a) and $\rho=0.2040$ in (b) with $g=1.9$; the limits are $\frac1\pi=0.3183$ and $\frac1{1.9\pi}=0.1675$. For $N=64$, that is, $127$ frequencies, the values are $0.4849$ in (a) and $0.3012$ for $g=1.8$, above the numerical optima $0.4624$ and $0.2626$ found in Section~\ref{sec:search} for $128$ frequencies.
+\begin{remark}\label{rem:slow}
+Since $\frac{2m-1}{2m\pi}=\frac\pi4\cdot\frac4{\pi^2}\bigl(1-\frac1{2m}\bigr)$, Proposition~\ref{prop:hardy}(b) improves Theorem~\ref{thm:upper}(a) by the factor $\frac\pi4$; Theorem~\ref{thm:upper}(b), which concerns $a=(1,\dots,1)$, is not affected. The gain in (b) comes from the concentration of $|P_N|$ near $s=0$, and the convergence in $N$ is slow. By the script \texttt{hardy\_family.py} (Section~\ref{sec:numerics}), for $N=10^6$, that is, about $2\cdot10^6$ frequencies, $\rho=0.3652$ in (a) and $\rho=0.2041$ in (b) with $g=1.9$, rounded up as explained in Section~\ref{sec:numerics}; the limits are $\frac1\pi=0.3183$ and $\frac1{1.9\pi}=0.1675$. For $N=64$, that is, $127$ frequencies, the values are $0.4849$ in (a) and $0.3013$ for $g=1.8$, above the values $0.46242$ and $0.26264$ found in Section~\ref{sec:search} for $128$ frequencies.
 \end{remark}
 
 \section{Numerical experiments}\label{sec:numerics}
 
-Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper. The best configurations found are stored there as text files, and the script \texttt{verify\_tables.py} recomputes every entry of Tables~\ref{tab:mps} and~\ref{tab:lw} from them by composite Gauss--Legendre quadrature at two resolutions, which agree to within $10^{-15}$ in Table~\ref{tab:mps} and within $10^{-5}$ in Table~\ref{tab:lw}. Every value of $\rho$ below is attained by an explicit configuration and is therefore an upper bound for the corresponding $C_N(\Delta)$. The optimization is local, so none of these values is a lower bound.
+Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper. The configurations behind Tables~\ref{tab:mps} and~\ref{tab:lw}, behind Section~\ref{sec:profile} and behind the values for the two-block sets in Section~\ref{sec:families} are stored there as text files, and the script \texttt{verify\_tables.py} recomputes all these values from them. It uses Gauss--Legendre quadrature on panels graded geometrically toward the local minima of $|f_{\Lambda,a}|$, where $|f_{\Lambda,a}|$ may have kinks; with $10$ and with $20$ nodes per panel the results agree to within $10^{-12}$. The search scripts use a coarser quadrature, so their logs can differ from the recomputed values in the last digit shown. Every value of $\rho$ or of $\int_I|f_{\Lambda,a}|$ reported here and in Remark~\ref{rem:slow} is attained by an explicit configuration, hence is an upper bound for the corresponding $C_N(\Delta)$ or $L_N(\Delta)$, and is rounded up in the last digit shown. Ratios and differences are rounded to the nearest digit. The optimization is local, so none of these values is a lower bound.
 
 \subsection{Method}
 For fixed $\Lambda$ and unimodular $b$ we minimize $\int_I|f_{\Lambda,a}|$ under the constraint $\re\sum_j\bar b_ja_j/j=1$, a second-order cone program once the integral is discretized by Gauss--Legendre quadrature, and then replace $b_j$ by $a_j/|a_j|$. This alternation does not increase $\rho(\Lambda,\cdot)$. Jointly in $(\Lambda,a)$ we use L-BFGS-B over the gaps (constrained to $[1,4]$ for $\Delta=1$) and the coefficients, with $|f|$ smoothed to $(|f|^2+\eps^2)^{1/2}$ for $\eps=10^{-3}$ and then $10^{-5}$, followed by the cone program. We used $200$ starts for $N\le32$, $96$ for $N=48$ and $64$ for $N=64$, cycling through random gaps, near-integer gaps, perturbed dilations, linear chirps and block shifts. We also used continuation in $N$: the gap profile and the sequence $ja_j$ of the best configuration for a smaller $N$ are interpolated and re-optimized. For $N=32$, $48$ and $64$ it improved the multi-start values, and for $N=96$ and $128$ only continuation was used.
@@ -339,27 +339,27 @@ Table~\ref{tab:mps} lists the smallest values of $\rho$ found. For comparison it
 \toprule
 $N$ & best $\rho$ found & gaps of the best set & $\rho$ for $\{0,\dots,N-1\}$ & ratio\\
 \midrule
-8 & 0.42709 & 1.580--1.751 & 0.62560 & 0.683\\
-16 & 0.35907 & 1.619--1.858 & 0.56436 & 0.636\\
-24 & 0.33102 & 1.633--1.899 & 0.53684 & 0.617\\
-32 & 0.31474 & 1.641--1.922 & 0.52015 & 0.605\\
-48 & 0.29570 & 1.650--1.945 & 0.49986 & 0.592\\
-64 & 0.28439 & 1.655--1.957 & 0.48738 & 0.584\\
-96 & 0.27085 & 1.661--1.970 & 0.47200 & 0.574\\
-128 & 0.26263 & 1.665--1.977 & 0.46242 & 0.568\\
+8 & 0.42710 & 1.580--1.751 & 0.62560 & 0.683\\
+16 & 0.35908 & 1.619--1.858 & 0.56436 & 0.636\\
+24 & 0.33102 & 1.633--1.899 & 0.53685 & 0.617\\
+32 & 0.31475 & 1.641--1.922 & 0.52015 & 0.605\\
+48 & 0.29571 & 1.650--1.945 & 0.49987 & 0.592\\
+64 & 0.28439 & 1.655--1.957 & 0.48739 & 0.584\\
+96 & 0.27086 & 1.661--1.970 & 0.47201 & 0.574\\
+128 & 0.26264 & 1.665--1.977 & 0.46242 & 0.568\\
 \bottomrule
 \end{tabular}
 \medskip
 \caption{Smallest values of $\rho(\Lambda,a)$ found for $1$-separated $N$-point sets.}\label{tab:mps}
 \end{table}
 
-All best configurations have the same shape, which we call a tapered dilation of the integers. The gaps increase from about $1.6$ at the two ends to a maximum in the middle, which grows with $N$ from $1.75$ to $1.98$. The coefficients have a common phase, to within $5\cdot10^{-3}$ radians, and $j|a_j|$ is largest near $j\approx0.63N$ and small at both ends. The values decrease slowly, and the ratio to the consecutive integers decreases from $0.68$ to $0.57$. These values are compatible both with $C(1)>0$ and with $C(1)=0$; the range of $N$ is too small for an extrapolation.
+All best configurations have the same shape, which we call a tapered dilation of the integers. The gaps increase from about $1.6$ at the two ends to a maximum in the middle, which grows with $N$ from $1.75$ to $1.98$. The coefficients have a common phase, to within $4.2\cdot10^{-3}$ radians, and $j|a_j|$ is largest near $j\approx0.63N$ and small at both ends. The values decrease slowly, and the ratio to the consecutive integers decreases from $0.68$ to $0.57$. These values are compatible both with $C(1)>0$ and with $C(1)=0$; the range of $N$ is too small for an extrapolation.
 
 \subsection{\texorpdfstring{Dependence on $\Delta$}{Dependence on Delta}}\label{sec:profile}
-For $N=32$ we repeated the search over $\Delta$-separated sets, with gaps constrained to $[\Delta,1+\max\{3,2\Delta\}]$ and starting from the configuration of Table~\ref{tab:mps} and from dilated lattices. That configuration is $1.641$-separated, so $C_{32}(\Delta)\le0.31474$ for $\Delta\le1.641$, and the searches at $\Delta=1.25$ and $1.5$ found nothing better. The best values found are $0.31476$, $0.31694$, $0.32546$ and $0.37895$ for $\Delta=1.65,1.75,1.85,1.95$; then $0.43095$ for $2\le\Delta\le3$, with gaps between $3.73$ and $3.93$; then $0.43894$ for $\Delta=3.9$ and $0.46424$ for $\Delta=4$. Thus the separation constraint is inactive at the optimum found for $\Delta\le1.64$. The apparent jumps near $\Delta=2$ and $\Delta=4$ match the mechanism of Lemma~\ref{lem:dilation}: steps slightly below $2m$ stop being admissible when $\Delta$ reaches $2m$.
+For $N=32$ we repeated the search over $\Delta$-separated sets, with gaps constrained to $[\Delta,1+\max\{3,2\Delta\}]$ and starting from the configuration of Table~\ref{tab:mps} and from dilated lattices. That configuration is $1.641$-separated, so $C_{32}(\Delta)\le0.31475$ for $\Delta\le1.641$, and the searches at $\Delta=1.25$ and $1.5$ found nothing better. The best values found are $0.31476$, $0.31695$ and $0.32547$ for $\Delta=1.65,1.75,1.85$, and $0.37897$, $0.39931$ and $0.42525$ for $\Delta=1.95,1.96,1.97$, attained by the arithmetic progressions with step $\Delta$. For $1.98\le\Delta\le3$ the best value found is $0.43096$, attained by a set with gaps between $3.726$ and $3.931$; then $0.43894$ for $\Delta=3.9$ and $0.46424$ for $\Delta=4$. Thus the separation constraint is inactive at the optimum found for $\Delta\le1.64$. The steep increases just below $\Delta=2$ and $\Delta=4$ match the mechanism of Lemma~\ref{lem:dilation}: steps slightly below $2m$ stop being admissible as $\Delta$ approaches $2m$. By Remark~\ref{rem:lipschitz}, $C_{32}$ itself is continuous.
 
 \subsection{The Littlewood case}
-For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t$ over $1$-separated $N$-point sets, with $16$ starts per $N$. Table~\ref{tab:lw} compares the best values found with the best uniform dilation $\{0,g,\dots,(N-1)g\}$, $1\le g<2$, and with $\|D_N\|_1$. The best sets found are nearly symmetric, with gaps about $1.6$ at both ends and between $1.75$ and $1.98$ inside. Over this range the best value grows like $\frac2{\pi^2}\log N$ plus an almost constant term.
+For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t$ over $1$-separated $N$-point sets, with $16$ starts per $N$. Table~\ref{tab:lw} compares the best values found with the best uniform dilation $\{0,g,\dots,(N-1)g\}$, $1\le g<2$, evaluated at the optimal step rounded to three decimals, and with $\|D_N\|_1$. The best sets found are nearly symmetric, with gaps about $1.6$ at both ends and between $1.75$ and $1.98$ inside. Over this range the best value grows like $\frac2{\pi^2}\log N$ plus an almost constant term.
 
 \begin{table}[ht]
 \centering
@@ -367,12 +367,12 @@ For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\d
 \toprule
 $N$ & best found & best dilation (step $g$) & $\|D_N\|_1$ & best $-\frac2{\pi^2}\log N$ & gaps of the best set\\
 \midrule
-8 & 1.33354 & 1.40175 (1.788) & 1.83238 & 0.912 & 1.568--1.828\\
-16 & 1.46490 & 1.57016 (1.773) & 2.11317 & 0.903 & 1.588--1.897\\
-32 & 1.59929 & 1.73520 (1.764) & 2.39405 & 0.897 & 1.592--1.945\\
-64 & 1.75078 & 1.89672 (1.788) & 2.67497 & 0.908 & 1.594--1.941\\
-128 & 1.89196 & 2.05518 (1.800) & 2.95589 & 0.909 & 1.595--1.960\\
-256 & 2.03141 & 2.21151 (1.814) & 3.23681 & 0.908 & 1.596--1.975\\
+8 & 1.33355 & 1.40175 (1.788) & 1.83238 & 0.912 & 1.568--1.828\\
+16 & 1.46491 & 1.57016 (1.773) & 2.11317 & 0.903 & 1.588--1.897\\
+32 & 1.59929 & 1.73521 (1.764) & 2.39405 & 0.897 & 1.592--1.945\\
+64 & 1.75078 & 1.89673 (1.788) & 2.67497 & 0.908 & 1.594--1.941\\
+128 & 1.89197 & 2.05520 (1.800) & 2.95589 & 0.909 & 1.595--1.960\\
+256 & 2.03142 & 2.21153 (1.814) & 3.23681 & 0.908 & 1.596--1.975\\
 \bottomrule
 \end{tabular}
 \medskip
@@ -380,7 +380,7 @@ $N$ & best found & best dilation (step $g$) & $\|D_N\|_1$ & best $-\frac2{\pi^2}
 \end{table}
 
 \subsection{\texorpdfstring{Structured families and the margin in $\DD$}{Structured families and the margin in DD}}\label{sec:families}
-For several families we optimized only the coefficients. Let $r_N$ be the ratio of the value found to the value for $\{0,\dots,N-1\}$, for $N=16,32,64,128$. For the two-block sets $\Lambda_{N/2}^{1/2}$ of Theorem~\ref{thm:dd} we found $r_N=1.001,1.009,1.010,1.011$, and the same values, to three decimals, for Ingham-type sets $\{\pm(n+\frac34):0\le n<\frac N2\}$. Unions of the dyadic blocks $\{2^k,\dots,2^{k+1}-1\}$, translated so that the junction gaps alternate between $1$ and $\frac32$, gave $0.993,1.019,0.924,0.923$. The dilations $1.8\cdot\{0,\dots,N-1\}$ gave $0.674,0.645,0.627,0.614$. So the sets on which Nazarov's step fails are numerically harmless for the inequality.
+For several families we optimized only the coefficients, starting from $a=(1,\dots,1)$, from alternating signs and from one choice of random phases. Let $r_N$ be the ratio of the value found to the value for $\{0,\dots,N-1\}$ in Table~\ref{tab:mps}, for $N=16,32,64,128$. Ingham's sets $\{\pm(n+\frac{1+\alpha}2):0\le n<\frac N2\}$ are translates of the two-block sets $\Lambda_{N/2}^{\alpha}$, and translating $\Lambda$ does not change $\rho$. For the sets $\Lambda_{N/2}^{1/2}$ of Theorem~\ref{thm:dd}, which are translates of $\{\pm(n+\frac34)\}$, these starts gave $r_N=1.001,1.009,1.010,1.011$, and six further choices of random phases gave $r_{16}\le0.9506$, $r_{32}\le0.9585$, $r_{64}\le0.9634$ and $r_{128}\le0.9670$. In the latter configurations the phases of consecutive coefficients differ by nearly $\pi$ (the median difference is between $0.89\pi$ and $0.99\pi$ in absolute value); since $\Lambda_{N/2}^{1/2}\subset\frac12\Z$, the function $f_{\Lambda,a}$ is $2$-periodic, and multiplying $a_j$ by $e(\frac12\lambda_j)$ replaces $I$ by $I+\frac12$. For $\alpha=0.2$, in Ingham's range $0<\alpha<\frac12$, the three starts gave $r_N=0.989,0.995,0.998,1.001$. So the sets on which Nazarov's step fails are numerically harmless for the inequality: all values found for them have $r_N>0.95$, while the ratios in Table~\ref{tab:mps} are below $0.64$ for $N\ge16$. Unions of the dyadic blocks $\{2^k,\dots,2^{k+1}-1\}$, translated so that the junction gaps alternate between $1$ and $\frac32$, gave $r_N=0.993,1.019,0.924,0.923$, and the dilations $1.8\cdot\{0,\dots,N-1\}$ gave $0.674,0.645,0.627,0.614$.
 
 Table~\ref{tab:dd} lists the largest margin $\eta$ for which $\DD(\varphi;\Lambda_M^{1/2},0,\eta)$ holds, over step windows with $|\varphi|\le B$. For even real windows, constant on $\max\{128,8M\}$ cells of $[0,\frac12]$, this is a linear program; for complex windows, constant on $6M$ cells of $I$, a second-order cone program. Restricting to step windows only lowers the optimum; for $M=16$ and $B=2$, refining the even grid from $128$ to $512$ cells raises the margin from $0.3254$ to $0.3261$. For $B=1$ the only admissible window is $\one_I$, whose margin tends to $-\infty$ (Remark~\ref{rem:oneblock}). On the consecutive integers $\{0,\dots,2M-1\}$ the same window has margin $1$. For fixed $B>1$ the margin decreases roughly like $M^{-1/2}$, and by Theorem~\ref{thm:dd} it must eventually drop below every $\eta>0$.
 

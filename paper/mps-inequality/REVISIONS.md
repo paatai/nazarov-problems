@@ -1,0 +1,134 @@
+# Revisions — paper/mps-inequality
+
+Response to `AUDIT_paper_1.md` (R1–R6) and `AUDIT_paper_2.md` (R1–R4). Both audits returned PASS WITH MINOR REVISIONS.
+"Old l." refers to the audited `main.tex`; "new l." refers to the revised one.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| audited | `cfe35873e6c961bdd7ab85c274b8ffa4`, 461 | `d888c66651fb66844ce4d8429fdce36b`, 9 pp. |
+| revised | `fbb5600deead59df7f04ba4a34bc4ee5`, 454 | `f630d1d4d782c6379c19e38ab2680f61`, 10 pp. |
+
+- Three pdflatex passes give no warnings, no overfull boxes and no undefined references (`main.log`).
+- `pdftotext` shows no "??".
+- Auxiliary files were removed with `latexmk -c`.
+- The extra page comes from the proof in Remark 2.1 and the longer §6 introduction and §6.5.
+- The last line before the bibliography is unchanged (new l. 426).
+- Every number below is taken from `code/verify_tables.txt`, except the Remark 5.3 values, which come from `code/hardy_family.txt`.
+
+## Audit 1
+
+**R1 (Remark 2.1 is false; reword l. 366).**
+- Old l. 159–161 are replaced by new l. 146–156, Remark 2.1 (`\label{rem:lipschitz}`). It states that each C_N is Lipschitz on [1, ∞):
+  for 1 ≤ Δ < Δ′,
+  C_N(Δ) ≤ C_N(Δ′) ≤ (Δ/Δ′) C_N(Δ) + N(1 − Δ/Δ′) ≤ C_N(Δ) + N(Δ′ − Δ).
+- The proof is audit 1's dilation argument. Dilate by κ = Δ′/Δ, and use |f_{Λ,a}| ≤ Σ|a_j| ≤ N·W(a) on [−κ/2, κ/2] \ I, a set of
+  length κ − 1. The last inequality uses C_N ≥ 0 and 1 − Δ/Δ′ ≤ Δ′ − Δ.
+- The remark ends: "The bound deteriorates as N → ∞, and we do not know whether C is left-continuous, for instance whether
+  lim_{Δ↑2} C(Δ) = C(2)."
+- Old l. 366, now new l. 359, reads: "The steep increases just below Δ=2 and Δ=4 match the mechanism of Lemma 3.1: steps slightly
+  below 2m stop being admissible as Δ approaches 2m. By Remark 2.1, C_32 itself is continuous."
+- As evidence, new searches at Δ = 1.96, 1.97, 1.98 and 1.99 were added. The best values at Δ = 1.95, 1.96 and 1.97 are 0.37897,
+  0.39931 and 0.42525, attained by the arithmetic progressions with step Δ. They agree with the dilation table of audit 1.
+
+**R2 (round upper bounds up).**
+- *Convention.* New l. 328 (old l. 335) says that every value of ρ or of ∫_I|f| at an explicit configuration, in §6 and in
+  Remark 5.3, is an upper bound for C_N(Δ) or L_N(Δ) and is rounded up in the last digit shown. Ratios and differences are rounded to
+  the nearest digit.
+- *Quadrature.* The same line says that `verify_tables.py` now uses Gauss–Legendre on panels graded geometrically toward the local
+  minima of |f| (`core.breakpoints`, `core.l1norm_graded`). The 10-node and 20-node results agree to within 1e-12; the largest
+  difference is 6e-13. It also says that the search logs use a coarser quadrature and can differ in the last digit. The old claims
+  "10⁻¹⁵ / 10⁻⁵" are removed.
+- *Table 1, best ρ* (new l. 342–349): 0.42710, 0.35908, 0.33102, 0.31475, 0.29571, 0.28439, 0.27086, 0.26264.
+- *Table 1, consecutive integers:* 0.62560, 0.56436, 0.53685, 0.52015, 0.49987, 0.48739, 0.47201, 0.46242.
+- *Table 1, other columns:* the ratios and gaps are unchanged.
+- *Table 2, best found* (new l. 370–375): 1.33355, 1.46491, 1.59929, 1.75078, **1.89197**, 2.03142.
+- *Table 2, best dilation:* the column is now evaluated at the displayed step g, the optimal step rounded to three decimals (stated at
+  new l. 362). The values are 1.40175, 1.57016, 1.73521, 1.89673, 2.05520, 2.21153. The ‖D_N‖₁ and difference columns are unchanged.
+- *§6.3* (new l. 359):
+  - C_32(Δ) ≤ 0.31475 for Δ ≤ 1.641.
+  - 0.31476, 0.31695, 0.32547 at Δ = 1.65, 1.75, 1.85.
+  - 0.37897, 0.39931, 0.42525 at Δ = 1.95, 1.96, 1.97.
+  - 0.43096 for 1.98 ≤ Δ ≤ 3, from one set with gaps 3.726–3.931.
+  - 0.43894 at Δ = 3.9 and 0.46424 at Δ = 4.
+- *Remark 5.3* (new l. 323): 0.3652 and 0.2041 for N = 10⁶; 0.4849 and 0.3013 for N = 64. These are compared with 0.46242 and 0.26264
+  from Table 1.
+
+**R3 (§6.5: the Ingham-type sets are translates).**
+- New l. 383 (old l. 390) states that Ingham's sets {±(n + (1+α)/2) : 0 ≤ n < N/2} are translates of Λ_{N/2}^α, and that
+  translation does not change ρ.
+- It also states that Λ_{N/2}^{1/2} is a translate of {±(n + 3/4)}, and that the standard starts give r_N = 1.001, 1.009, 1.010,
+  1.011.
+- The genuine Ingham family α = 0.2 is added: r_N = 0.989, 0.995, 0.998, 1.001 (`fam_ingham60.txt`).
+- The random-phase values (audit 2, R3) are given in the same paragraph.
+- The conclusion now refers only to these sets: "all values found for them have r_N > 0.95, while the ratios in Table 1 are below
+  0.64 for N ≥ 16." The dyadic family and the dilations are listed afterwards.
+
+**R4 (interior gaps).** New l. 362 (old l. 369) now reads "between 1.75 and 1.98 inside". After dropping N/8 gaps at each end, the
+interior gaps lie in [1.755, 1.973] (`verify_tables.txt`).
+
+**R5 ("Nazarov's constants").** Both places now read "the best constants c(Δ) in Nazarov's inequality": new l. 39 (abstract, old
+l. 50) and new l. 99 (Proposition 1.1(c), old l. 110).
+
+**R6 (bibliography).**
+- [Na], new l. 448 (old l. 455): the title is now "On a proof of the Littlewood conjecture by McGehee, Pigno and Smith". Verified on
+  Math-Net.Ru: Algebra i Analiz 7:2 (1995), 106–120, and the English translation in St. Petersburg Math. J. 7:2 (1996), 265–275.
+- [Na], provenance note at new l. 60 (old l. 71): the added clause reads "where the paper is titled 'Some remarks on the
+  Smith-Pinio-McGehee proof of Littlewood's conjecture'". This is verbatim from the TeX file, l. 27–28.
+- [Du], new l. 430 (old l. 437): "Academic Press, New York and London, 1970". Verified: MR0268655, Zbl 0215.20203.
+
+**Optional items applied.**
+- S1: new l. 120 reads "This gives C_Z ≤ 1/π, which also follows from the classical fact that the constant π in Hardy's inequality is
+  sharp". New l. 282 reads "Proposition 5.2(a) below is a quantitative form of this classical fact".
+- S2: new l. 86 reads "0 < δ < δ_*".
+- S3: new l. 203 notes that Zygmund's (12.1) is stated for odd N, and that even N follow from |‖D_{N+1}‖₁ − ‖D_N‖₁| ≤ 1.
+- S4: new l. 277 reads "which, by Ingham's example, cannot hold for all 1-separated Λ with a fixed η > 0 and a fixed bound on
+  ‖φ‖_∞".
+- S5: new l. 313 reads "The rank of n in {0,…,2N−2} is n+1, and a_n > 0 by Lemma 5.1(i), so W(a) = S_N."
+- S6: new l. 331 drops the unlogged claim about N = 16 and 24 and the intermediate numbers. It now reads "For N = 32, 48 and 64 it
+  improved the multi-start values, and for N = 96 and 128 only continuation was used."
+  - The multi-start values 0.31653, 0.30523 and 0.29576 are in `search_small.txt` and `search_large.txt`.
+  - The continuation results are the stored configurations `configs/mps_N{32,48,64}.txt`, with sources `cont_N*.json`.
+  - The N = 32 continuation run log is not stored.
+- S7: new l. 356 now reads "to within 4.2·10⁻³ radians"; the maximum is 4.16·10⁻³ at N = 24.
+
+**Not applied.** S8 is optional context; the unrefereed preprint it mentions is not cited.
+
+## Audit 2
+
+- **R1 (Remark 2.1).** See audit 1, R1. Audit 1's bound is stated and proved, as permitted ("prove whichever bound you state"). It is
+  sharper than C_N(Δ) + πN(N−1)(Δ′ − Δ) in its dependence on N.
+- **R2 (l. 366).** See audit 1, R1. The sentence uses "steep increases … as Δ approaches 2m", followed by "By Remark 2.1, C_32 itself is
+  continuous."
+- **R3 (§6.5).**
+  - (a) The translate identity is stated; see audit 1, R3.
+  - (b) `two_block.py` reruns N = 16, 32, 64 and 128. It uses the common-phase start, a translated-window start and six
+    random-phase starts, and every value is recomputed with `l1norm_graded`. The resulting bounds are r_16 ≤ 0.9506 (ρ =
+    0.536448516596), r_32 ≤ 0.9585 (ρ = 0.498550345017), r_64 ≤ 0.9634 and r_128 ≤ 0.9670.
+  - The new optima are slightly below audit 2's (0.536449327505 and 0.498550672857), and the configurations are stored in
+    `configs/twoblock_N*.txt`.
+  - New l. 383 also records that the phases of consecutive coefficients differ by nearly π (median 0.89π to 0.99π in absolute value).
+    Since Λ_{N/2}^{1/2} ⊂ ½Z, f is 2-periodic, and multiplying a_j by e(λ_j/2) replaces I by I + ½.
+- **R4 (Hardy switch).**
+  - Old l. 8–18 (the comment block, `\newif\ifHardy`, `\Hardytrue` and a blank line) are deleted.
+  - All markers are removed and the enclosed text is kept: old l. 50, 131, 133, 208, 285, 331 and 341.
+  - The inline conditionals at old l. 208 and 341 became plain text (new l. 203 and 334).
+  - §5 is now unconditional (new l. 280–324).
+- **Optional items.**
+  - O2 = S2 and O5 = S3 are applied.
+  - O4: both titles of [Na] are given (new l. 60 and 448).
+  - O1 is not applied; the coefficient 1/π of log log N is still a valid bound.
+  - O3 is not applied; Remark 2.1 covers continuity, and Proposition 1.1(c) is unchanged apart from R5.
+
+## Code changes (`code/`, all files < 1 MB)
+
+| File | Change | md5 |
+|---|---|---|
+| `core.py` | adds `breakpoints` and `l1norm_graded` | `63086847a0f988db95f9fbd4da7b41d0` |
+| `verify_tables.py` | rewritten: graded quadrature at 10 and 20 nodes; upper bounds rounded up; Table 2 dilation at the 3-decimal step; §6.3 from `configs/delta_N32_D*.txt`, with separation checked exactly on the decimal frequencies; §6.5 two-block values | `c5a38f23d6964085aa0d936809683570` |
+| `verify_tables.txt` | its output | `53b35ccdca2c50bc85282e4a23c3cf42` |
+| `delta_profile.py` | stores the best configuration for each Δ | `d3af70ab4c2946ede288ac634ed860a2` |
+| `delta_profile_N32.txt` | rerun for 17 values of Δ (adds 1.96, 1.97, 1.98 and 1.99 to the previous 13); the 17 configurations are in `configs/delta_N32_D*.txt` | `2d46f3221973f9fee23738a8e19d5ace` |
+| `two_block.py` | new | `46aeeb50c7391b755655141bf9fc0f00` |
+| `two_block.txt` | its output; the configurations are in `configs/twoblock_N{16,32,64,128}.txt` | `f655b180b56f57c3cf48f1937335871d` |
+| `hardy_family.py` | prints more digits; "removable" removed from the docstring | `ca87f6f7be60827b294084bb9be25572` |
+| `hardy_family.txt` | its output | `8d04bdf660ded484a092502907b5c46e` |

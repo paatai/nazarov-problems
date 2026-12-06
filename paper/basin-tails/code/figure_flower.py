@@ -132,7 +132,7 @@ def main():
     ax2.set_xlabel(r'$x=\mathrm{Re}\,v$', fontsize=7, labelpad=1)
     ax2.set_title(r'(b) the regions of Section 3, $N=100$', fontsize=8)
     fig.tight_layout(pad=0.4)
-    fig.savefig('fig_flower.pdf')
+    fig.savefig('fig_flower.pdf', metadata={'Creator': None, 'Producer': None, 'CreationDate': None})
 
 
 if __name__ == '__main__':

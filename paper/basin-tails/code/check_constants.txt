@@ -5,8 +5,8 @@ Part A: arithmetic of the proofs, worst case over N in {100..2000} and log-space
   Cauchy factor 1/0.49                                                           <= 2.05      worst 2.040816  ok
   0.51 * 2.05                                                                    <= 1.05      worst 1.045500  ok
   r e^{1/N}                                                                      <= 0.51      worst 0.505025  ok
-  x_c = log(c/N)                                                                 <= -4.89     worst -4.892852  ok
-  rho_1 = r e^{(x_c-1)/N} (> 1/4)                                                >= 0.47      worst 0.471387  ok
+  ell = log(c/N)                                                                 <= -4.89     worst -4.892852  ok
+  rho_1 = r e^{(ell-1)/N} (> 1/4)                                                >= 0.47      worst 0.471387  ok
   (i) e^x on Q'                                                                  <= 0.0262    worst 0.026178  ok
   (i) |P| <= N e^x/(1-e^x) on Q'                                                 <= 2.7       worst 2.688126  ok
   (i) |z|/r on Q'                                                                >= 0.94      worst 0.940420  ok
@@ -29,7 +29,7 @@ Part A: arithmetic of the proofs, worst case over N in {100..2000} and log-space
   (C) W_yy >= (c/e)(cos 1/2 - tau_2) - 0.212/N                                   >= 0         worst 0.228171  ok
   (C) left side: c - 0.2768 - 0.053/N                                            >= 0         worst 0.472670  ok
   (C) right side: Re P >= ce(cos 1/2 - tau)                                      >= 1.746     worst 1.746709  ok
-  (C) 1 - r^2 e^{2x/N} <= c + |x_c+1|/(2N) at x = x_c + 1                        <= 0.774     worst 0.769464  ok
+  (C) 1 - r^2 e^{2x/N} <= c + |ell+1|/(2N) at x = ell + 1                        <= 0.774     worst 0.769464  ok
   (C) right side: 0.774 - 1.746 + 0.053/N                                        <= 0         worst -0.971470  ok
   (C) top side: (c/e) sin(1/2)/(1 + ce/N)^2 - 0.053/N                            >= 0.12      worst 0.126515  ok
   (D) N psi(ce/N)                                                                >= 1.678     worst 1.678439  ok
@@ -45,12 +45,12 @@ Part A: arithmetic of the proofs, worst case over N in {100..2000} and log-space
   (B) |f'|/r^N >= 0.99 - 2.05 r/(100N)                                           >= 0.98      worst 0.989897  ok
   (B) |z||f|/r^N <= (1/4)((1/4)(2^{-N} + 1) + r/(100N))                          <= 0.07      worst 0.062512  ok
   (B) on |z| = 1/4: |g|/eps = (1/4) r^N (1 - 2^{-N}) / eps                       >= 1         worst 5000.000000  ok
-  (4.1) Delta/N                                                                  <= 1.7       worst 1.623537  ok
-  (4.1) (N + 2 + 1.7N/log N)/N (bound for (K+1)/N)                               <= 1.4       worst 1.389150  ok
+  (4.1) Delta_N/N                                                                <= 1.7       worst 1.623537  ok
+  (4.1) (N + 2 + 1.7N/log N)/N (bound for (m+1)/N)                               <= 1.4       worst 1.389150  ok
   (4.1) (Lambda - N log N/2)/N                                                   <= 0.44      worst 0.387427  ok
   (4.1) [2(N+2+1.7N/logN)(N logN/2 + 0.44N) - N^2 log N]/N^2                     <= 3.03      worst 3.014556  ok
   (4.1) [sum_{k<=N} log k! - N^2 log N/2]/N^2                                    >= -0.76     worst -0.749659  ok
-  (4.1) (log 2 + 4(K+1))/N^2                                                     <= 0.06      worst 0.054469  ok
+  (4.1) (log 2 + 4(m+1))/N^2                                                     <= 0.06      worst 0.054469  ok
   (4.1) total excess 3.03 + 0.76 + 0.06                                          <= 4         worst 3.850000  ok
   Thm 1(b): 63009 + (2 log 2 + 16) - [-log of the bound at N = 100]              >= 0         worst 0.535364  ok
   Thm 1(b): 22735 * 4 log 2 - (63009 + 2 log 2 + 16)                             >= 0         worst 8.418306  ok
@@ -67,7 +67,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          1.01301
      arc: (<grad W_g, v> - |E|)/N              0.57433
      A_0: Re(1 - P) - |z|^2 - |E|              0.50095
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36001
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36001
      D_0: (|f'| - |z||f|)/r^N                  0.93742
   N = 101
      Q: W_yy - |E'|                            0.24222
@@ -79,7 +79,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          1.01265
      arc: (<grad W_g, v> - |E|)/N              0.57441
      A_0: Re(1 - P) - |z|^2 - |E|              0.50074
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36009
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36009
      D_0: (|f'| - |z||f|)/r^N                  0.93742
   N = 150
      Q: W_yy - |E'|                            0.24219
@@ -91,7 +91,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          1.00095
      arc: (<grad W_g, v> - |E|)/N              0.57689
      A_0: Re(1 - P) - |z|^2 - |E|              0.49360
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36263
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36263
      D_0: (|f'| - |z||f|)/r^N                  0.93745
   N = 300
      Q: W_yy - |E'|                            0.24216
@@ -103,7 +103,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          0.98909
      arc: (<grad W_g, v> - |E|)/N              0.57944
      A_0: Re(1 - P) - |z|^2 - |E|              0.48516
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36525
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36525
      D_0: (|f'| - |z||f|)/r^N                  0.93747
   N = 1000
      Q: W_yy - |E'|                            0.24214
@@ -115,7 +115,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          0.98089
      arc: (<grad W_g, v> - |E|)/N              0.58122
      A_0: Re(1 - P) - |z|^2 - |E|              0.47806
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36709
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36709
      D_0: (|f'| - |z||f|)/r^N                  0.93749
   N = 10000
      Q: W_yy - |E'|                            0.24213
@@ -127,7 +127,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          0.97776
      arc: (<grad W_g, v> - |E|)/N              0.58190
      A_0: Re(1 - P) - |z|^2 - |E|              0.47461
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36780
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36780
      D_0: (|f'| - |z||f|)/r^N                  0.93750
   N = 100000
      Q: W_yy - |E'|                            0.24213
@@ -139,7 +139,7 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          0.97745
      arc: (<grad W_g, v> - |E|)/N              0.58197
      A_0: Re(1 - P) - |z|^2 - |E|              0.47415
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36787
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36787
      D_0: (|f'| - |z||f|)/r^N                  0.93750
   N = 1000000
      Q: W_yy - |E'|                            0.24213
@@ -151,6 +151,6 @@ Part B: model margin minus pointwise perturbation bound (must be > 0)
      T top: W_y - |E|                          0.97741
      arc: (<grad W_g, v> - |E|)/N              0.58198
      A_0: Re(1 - P) - |z|^2 - |E|              0.47410
-     D_a: (|f'| - |z||f|)/(N r^N)              0.36788
+     Delta: (|f'| - |z||f|)/(N r^N)            0.36788
      D_0: (|f'| - |z||f|)/r^N                  0.93750
 Part B: all margins positive

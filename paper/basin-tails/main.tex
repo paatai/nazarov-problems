@@ -1,0 +1,555 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thmone}{Theorem 1}
+\newtheorem*{thmtwo}{Theorem 2}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\diam}{diam}
+\renewcommand{\Re}{\re}
+\renewcommand{\Im}{\im}
+\raggedbottom
+
+\begin{document}
+
+\title[Tails of the number of neighbouring basins]{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60F10}
+\keywords{Gaussian entire function, gradient flow, basins, neighbours, overcrowding, large deviations}
+
+\begin{abstract}
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg proved that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$, and asked for the order of decay of $\P\{N_z>N\}$, where $N_z$ is the number of basins neighbouring the basin that contains $z$. We prove that
+\[
+c\sqrt N(\log N)^{3/2}-C\ \le\ -\log\P\{N_z\ge N\}\ \le\ \tfrac12N^2\log N+4N^2\qquad(N\ge100).
+\]
+The lower bound for the probability comes from a robust flower: if $f$ is close enough to a multiple of $z(z^N-2^{-N})$, then $N$ saddles join the zero near the origin to $N$ zeros near the circle of radius $\frac12$, and forcing $f$ into such a neighbourhood costs about as much as placing $N+1$ zeros in a disc of radius $\frac12$. The upper bound for the probability combines the area of the basins with the long gradient curve theorem of Nazarov, Sodin and Volberg. The order of decay remains open, and we discuss which estimates would narrow the gap.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+The Gaussian entire function (GEF) is
+\begin{equation}\label{eq:gef}
+f(z)=\sum_{k\ge0}\xi_k\frac{z^k}{\sqrt{k!}},
+\end{equation}
+where $\xi_0,\xi_1,\dots$ are independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|w|^2}$ on $\C$. Its zeros form a translation-invariant point process of intensity $1/\pi$ \cite{ST04,HKPV09}. Nazarov, Sodin and Volberg \cite{NSV07} studied the gradient flow $\dot Z=-\nabla U(Z)$ of the random potential
+\[
+U(z)=U_f(z)=\log|f(z)|-\tfrac12|z|^2 .
+\]
+Since $\Delta U=2\pi\sum_a\delta_a-2$ in the sense of distributions, the zeros of $f$ are the sinks of the flow. The \emph{basin} $B(a)$ of a zero $a$ consists of $a$ and of the points whose gradient curve terminates at $a$. Almost surely each basin is bounded by finitely many smooth gradient curves and has area $\pi$, and the basins cover the plane up to a set of measure zero \cite[Theorem~1.2]{NSV07}. Moreover, if $B_z$ denotes the basin that contains $z$, then $\P(\diam B_z>R)$ decays like $\exp(-R(\log R)^{3/2})$, up to the values of the constants \cite[Theorem~1.3]{NSV07}. See also the survey \cite{NS10}.
+
+Section~12.3 of \cite{NSV07}, entitled ``Statistics of the basins'', asks several questions about this random partition. We quote the definitions and the question that we address; the omitted passage concerns the mean of $N_z$, which is the subject of the companion paper \cite{Iva}.
+
+\begin{quote}\small
+We say that two basins are neighbours if they have a common gradient curve on the boundary. By $N_z$ we denote the number of basins $B$ neighbouring the basin $B_z$. [\dots] We are also interested in the behaviour of the tails of the random variable $N_z$:
+
+\smallskip\noindent\textbf{Question 12.4.} \emph{Find the order of decay of $\P\{N_z > N\}$ as $N\to \infty$.}
+\end{quote}
+
+This is \cite[\S12.3, Question~12.4]{NSV07} (page~50 of arXiv:math/0510654v3). The law of $N_z$ does not depend on $z$ (Section~\ref{sec:prelim}), so we work with $z=0$. Let $a_0$ be the sink of the basin that contains the origin, and let $N_0$ be the number of basins neighbouring $B(a_0)$. We put
+\[
+\gamma(N)=-\log\P(N_0\ge N).
+\]
+Since $\P\{N_z>N\}=\P(N_0\ge N+1)$, all our bounds apply to Question~12.4 after replacing $N$ by $N+1$.
+
+\subsection{Results}
+
+\begin{thmone}[lower bound for the probability]
+\begin{itemize}
+\item[(a)] For every $N\ge100$,
+\[
+\P(N_0\ge N)\ \ge\ \exp\bigl(-\tfrac12N^2\log N-4N^2\bigr).
+\]
+\item[(b)] For every $N\ge2$,
+\[
+\P(N_0\ge N)\ \ge\ e^{-63009}\exp\bigl(-\tfrac12N^2\log N-4N^2\bigr)\ \ge\ \exp\bigl(-22735\,N^2\log N\bigr).
+\]
+\end{itemize}
+\end{thmone}
+
+\begin{thmtwo}[upper bound for the probability]
+There are absolute constants $C,c>0$ such that for every $N\ge2$
+\[
+\P(N_0\ge N)\ \le\ C\exp\bigl(-c\sqrt N(\log N)^{3/2}\bigr).
+\]
+\end{thmtwo}
+
+Thus, for $N\ge100$,
+\begin{equation}\label{eq:gap}
+c\sqrt N(\log N)^{3/2}-\log C\ \le\ \gamma(N)\ \le\ \tfrac12N^2\log N+4N^2 .
+\end{equation}
+The order of decay asked for in Question~12.4 therefore lies between
+\[
+\exp\bigl(-\tfrac12N^2\log N\,(1+o(1))\bigr)\qquad\text{and}\qquad\exp\bigl(-c\sqrt N(\log N)^{3/2}\bigr).
+\]
+Determining it remains open; see Section~\ref{sec:gap}.
+
+The constant $63009$ in (b) is what (a) at $N=100$ gives through the monotonicity of $N\mapsto\P(N_0\ge N)$; it is not optimised. By \cite[Proposition~6.3]{Iva}, $N_0$ has the law of the number of neighbours of the basin of a typical zero (the Palm law of the zero process), so Theorems~1 and~2 can be read either way.
+
+\subsection{Ideas of the proofs}
+\emph{Lower bound for the probability.} The polynomial $g(z)=z(z^N-2^{-N})$ has a zero at the origin and $N$ zeros $\frac12\omega^k$, $\omega=e^{2\pi i/N}$, on the circle of radius $\frac12$. On each ray through one of these ring zeros, $U_g$ has a saddle at modulus about $\frac12(3/(4N))^{1/N}$, and its two descending separatrices run along the ray, one into the central zero and one into the ring zero. In the logarithmic coordinate $z=\frac12e^{v/N}$ the configuration near each saddle has size of order one, uniformly in $N$. We show that it survives every perturbation $h$ with $\sup_{|z|\le1}|h|\le2^{-N-1}/(100N)$ (Proposition~\ref{prop:flower}). By the description of neighbours through separatrices in \cite{Iva} (Lemma~\ref{lem:NS} below), the basin of the central zero then has at least $N$ neighbours; Figure~\ref{fig:flower}(a) shows the model. Forcing the GEF into such a neighbourhood of a multiple of $g$ costs $\exp(-\frac12N^2\log N-O(N^2))$ (Lemma~\ref{lem:gauss}). To leading order this is the cost, found by Krishnapur \cite{Kri06}, of having $N+1$ zeros in a disc of fixed radius.
+
+\emph{Upper bound for the probability.} If $B(a_0)$ has $N_0$ neighbours, then $B(a_0)$ and its neighbours are $N_0+1$ disjoint sets of area $\pi$, all touching $B(a_0)\ni0$. If all basins near the origin had diameter at most $\rho$, these sets would lie in the disc of radius $2\rho$, so that $N_0+1\le4\rho^2$ (Lemma~\ref{lem:area}). Hence $N_0\ge N$ forces a basin of diameter larger than $\frac12\sqrt N$ near the origin. The long gradient curve theorem of Nazarov, Sodin and Volberg \cite[Theorem~1.4]{NSV07}, with a union bound over translated squares, then gives Theorem~2. No information about saddles is needed. In \cite[\S12.3]{Iva} we sketched the same bound under an unproved large deviation estimate for the number of saddles in a disc; Lemma~\ref{lem:area} makes that estimate unnecessary.
+
+\emph{The gap.} The two mechanisms are very different. The flower pays for $N+1$ zeros in a disc of radius about $\frac12$, while the upper bound only charges for a basin of diameter about $\sqrt N$, which the flower has as well (Remark~\ref{rem:upper}(ii) and Figure~\ref{fig:flower}(a)). In Section~\ref{sec:gap} we explain why the area argument cannot give more and record what a basin with $N$ neighbours must contain. We also describe two estimates which, used together, would improve Theorem~2: a length version of the long gradient curve theorem and an overcrowding bound for saddles. Monte Carlo data from \cite{Iva} suggest that $\log\P(N_0=n)\approx-0.9n^2$ for $3\le n\le6$ (Section~\ref{sec:numerics}), but this range is far too short to be conclusive.
+
+\emph{Novelty.} As far as we can tell, Theorems~1 and~2 are new: we found no bounds for the tails of $N_z$ in the literature. Theorem~2 is a short consequence of \cite[Theorems~1.2 and~1.4]{NSV07}. The leading term of Theorem~1 is Krishnapur's overcrowding cost. What is new is that this overcrowding, realised by an explicit configuration that is robust uniformly in $N$, forces $N_0\ge N$.
+
+Section~\ref{sec:prelim} collects what we use from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:flower} proves the robustness of the flower, and Section~\ref{sec:lower} estimates its probability and proves Theorem~1. Section~\ref{sec:upper} proves Theorem~2. Section~\ref{sec:numerics} reports numerical evidence, which is not used in the proofs, and Section~\ref{sec:gap} discusses the gap.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{code/fig_flower.pdf}
+\caption{(a) Basins of $U_g$ for the model polynomial $g(z)=z(z^{12}-2^{-12})$, computed numerically ($N=12$, below the range of the proofs). The basin of the central zero (blue) consists of a disc around the origin and twelve thin spokes, and it touches each of the twelve petal basins (orange and green) at a saddle (crosses); zeros are dots. All thirteen basins have area $\pi$; points in the white region escape to infinity, since $g$ is a polynomial. (b) The regions of Section~\ref{sec:flower} in the coordinate $z=\frac12e^{v/N}$ for $N=100$: the saddle box $Q$ (dark), the channel $T$, the disc $\Delta$ around the ring zero $v=0$, and the line $x=\ell-1$, which is the circle $|z|=\rho_1$. The cross is the saddle of $W_g$, and the red arrows are its two descending separatrices, which lie on the real axis. Small arrows show the direction of the descending flow across the boundaries. Both panels are illustrations; the proofs do not use them.}
+\label{fig:flower}
+\end{figure}
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+We follow \cite{Iva}. Let $H$ be the space of entire functions with the topology of locally uniform convergence, and let $\gamma$ be the law of the GEF on $H$. For $w\in\C$ put $(T_wf)(z)=f(z+w)e^{-z\bar w-|w|^2/2}$. Then $U_{T_wf}=U_f(\cdot+w)$, and $T_w$ is a homeomorphism of $H$ that preserves $\gamma$ \cite[Lemmas~2.4--2.6]{NSV07}, \cite[\S2.1]{Iva}. Multiplying $f$ by a constant $\lambda\ne0$ adds $\log|\lambda|$ to $U_f$ and changes none of the objects below.
+
+Let $f\in H\setminus\{0\}$ and let $\cZ_f$ be its zero set. We use complex notation for gradients, $\nabla U=U_x+iU_y$, so that $\nabla U=\overline{f'/f}-z$, and we write $\ip ab=\Re(a\bar b)$. A \emph{gradient curve} is a maximal integral curve $z\colon(\tau_-,\tau_+)\to\C\setminus\cZ_f$ of $X=-\nabla U$. It \emph{starts} at $p$ if $z(\tau)\to p$ as $\tau\downarrow\tau_-$, and \emph{terminates} at $p$ if $z(\tau)\to p$ as $\tau\uparrow\tau_+$. A critical point of $U$ is a zero of $X$; at a critical point $f'=\bar zf$. A nondegenerate saddle $s$ has exactly two \emph{descending separatrices}, the nonconstant gradient curves that start at $s$ \cite[Lemma~2.3]{Iva}. For a zero $a$, $n(s,a)\in\{0,1,2\}$ is the number of descending separatrices of $s$ that terminate at $a$. The basin $B(a)$ of a simple zero $a$ consists of $a$ and of the points whose gradient curve terminates at $a$; basins of distinct zeros are disjoint. Two basins are \emph{neighbours} if they have a common gradient curve on the boundary, and $N(a)$ denotes the number of basins neighbouring $B(a)$. When $0$ lies in a basin, $a_0$ denotes its sink and $N_0=N(a_0)$; similarly $N_z=N(a_z)$, where $a_z$ is the sink of the basin containing $z$. The zeros, critical points and gradient curves of $T_zf$ are those of $f$ shifted by $-z$, so $N_z(f)=N_0(T_zf)$, and $N_z$ has the same law as $N_0$.
+
+\subsection{Almost sure structure}
+Let $\cP_0\subset H$ be the set defined at the beginning of \cite[\S7]{Iva}. It is invariant under the maps $T_w$ and under multiplication by unimodular constants, and it contains a Borel set of full $\gamma$-measure. Every $f\in\cP_0$ has the following properties \cite[Proposition~4.1 and \S6.2]{Iva}: all zeros are simple; all critical points of $U$ are nondegenerate and have no accumulation point in $\C$; every gradient curve is bounded; there is no saddle--saddle connection; every basin is open, is bounded by finitely many smooth gradient curves and has area $\pi$; and $\C=\bigcup_{a\in\cZ_f}B(a)$ up to a set of measure zero. For each fixed $z$, almost surely $z$ lies in a basin \cite[\S1]{NSV07}, \cite[\S2.5]{Iva}. This event is not part of $\cP_0$, and we add it as a hypothesis where it is needed. By \cite[Lemma~7.6]{Iva}, $N_0$ coincides almost surely with a random variable.
+
+\begin{lemma}[{\cite[Lemma~7.3]{Iva}}]\label{lem:NS}
+Let $f\in\cP_0$ and $a\in\cZ_f$. Then
+\[
+N(a)=\#\{b\in\cZ_f\setminus\{a\}:\ n(s,a)\,n(s,b)\ge1\text{ for some saddle }s\}.
+\]
+In particular, if $s_1,\dots,s_N$ are saddles such that $s_k$ has one descending separatrix terminating at $a$ and the other terminating at $b_k$, where $b_1,\dots,b_N$ are distinct and different from $a$, then $N(a)\ge N$.
+\end{lemma}
+
+We also use four deterministic facts from \cite{Iva}.
+
+\begin{lemma}\label{lem:toolkit}
+Let $f\in H\setminus\{0\}$ and $U=U_f$.
+\begin{itemize}
+\item[(a)] \cite[Lemma~2.1]{Iva} $U$ is strictly decreasing along every nonconstant gradient curve. If a gradient curve lies in a compact set $K\subset\C\setminus\cZ_f$ for all $\tau\ge\tau_0$, then $\tau_+=\infty$ and its $\omega$-limit set is a nonempty set of critical points in $K$.
+\item[(b)] \cite[Lemma~2.2]{Iva} If $a$ is a simple zero and $\liminf_{\tau\uparrow\tau_+}|z(\tau)-a|=0$ for a gradient curve $z$, then $z$ terminates at $a$.
+\item[(c)] (Trap; \cite[Lemma~8.2]{Iva}.) Let $J$ be a Jordan curve made of finitely many segments and circular arcs, bounding the closed region $K$, and let $Y$ be a $C^1$ vector field near $J$ such that $\ip{Y(p)}{\nu}>0$ for every $p\in J$ and the inward normal $\nu$ of every segment or arc of $J$ containing $p$. Then an integral curve of $Y$ that lies in $K$ at time $t_0$ lies in the interior of $K$ at all later times of its interval of existence.
+\item[(d)] (Zero disk; \cite[Lemma~8.3]{Iva}.) Let $D$ be a closed disc with centre $z_0$ such that $f$ has exactly one zero $a$ in $D$, counted with multiplicity, and none on $\partial D$; $|f'(z)|>|z|\,|f(z)|$ on $D$; and $\ip{\nabla U(z)}{z-z_0}>0$ on $\partial D$. Then $a$ is simple, $U$ has no critical point in $D$, and every gradient curve that meets $D$ stays in $D$ and terminates at $a$. In particular $D\subset B(a)$.
+\end{itemize}
+\end{lemma}
+
+\subsection{Two theorems of Nazarov, Sodin and Volberg}
+We quote \cite[Theorems~1.2 and~1.4]{NSV07}. In \cite{NSV07}, $C$ and $c$ denote absolute constants, gradient curves are the trajectories of $\dot Z=-\nabla U(Z)$, and ``Let $Q(w,s)$ be the square centered at $w$ with side length $2s$'', with boundary $\partial Q(w,s)$.
+
+\begin{itemize}
+\item[(P)] \cite[Theorem~1.2 (partition)]{NSV07}: ``Almost surely, each basin is bounded by finitely many smooth gradient curves (and, thereby, has area $\pi$), and $\C=\bigcup_{a\in\cZ_f}B(a)$ up to a set of measure $0$ (more precisely, up to countably many smooth boundary curves).''
+\item[(LC)] \cite[Theorem~1.4 (long gradient curve)]{NSV07}: ``Let $R\ge1$. The probability of the event that there exists a gradient curve joining $\partial Q(0,R)$ with $\partial Q(0,2R)$ does not exceed $Ce^{-cR(\log R)^{3/2}}$.''
+\end{itemize}
+
+Statement (P) is contained in the properties of $\cP_0$ listed above; we use it through the areas of the basins. We write $C_0,c_0$ for the constants in (LC). A gradient curve joins the two boundaries if an arc of it does. If the event in (LC) is not known to be measurable, we read the bound for the outer probability $\P^*$, as in the proof of \cite[Proposition~4.1]{Iva}; this is all we use. Let $E(w,R)$ be the event that some gradient curve joins $\partial Q(w,R)$ with $\partial Q(w,2R)$. Since the gradient curves of $T_wf$ are those of $f$ shifted by $-w$, we have $E(w,R)=T_w^{-1}E(0,R)$, and since $T_w$ is a homeomorphism of $H$ that preserves $\gamma$,
+\begin{equation}\label{eq:LC}
+\P^*\bigl(E(w,R)\bigr)\le C_0e^{-c_0R(\log R)^{3/2}}\qquad(w\in\C,\ R\ge1).
+\end{equation}
+
+\section{The robust flower}\label{sec:flower}
+
+\subsection{The configuration and the coordinate}
+Throughout this section $N\ge100$ is an integer, and
+\begin{gather*}
+r=\tfrac12,\qquad\omega=e^{2\pi i/N},\qquad g(z)=z\,(z^N-r^N),\qquad\eps=\eps_N=\frac{r^{N+1}}{100N},\\
+\cF_N=\Bigl\{f\in H:\ \sup_{|z|\le1}|f(z)-g(z)|\le\eps\Bigr\}.
+\end{gather*}
+For $f\in\cF_N$ we write $h=f-g$. By Cauchy's estimate on $D(z,1-|z|)$, for $|z|\le0.51$,
+\begin{equation}\label{eq:cauchy}
+|h(z)|\le\eps,\qquad|h'(z)|\le\eps/0.49\le2.05\,\eps,\qquad|z|\,|h'(z)|\le1.05\,\eps .
+\end{equation}
+All sets used below lie in $\bar D(0,re^{1/N})\subset\bar D(0,0.51)$.
+
+The zeros of $g$ are $0$ and the ring zeros $r\omega^k$, $0\le k<N$. We work in the sector of the ring zero $r$ and use the coordinate
+\[
+z=\phi(v)=re^{v/N},\qquad v=x+iy .
+\]
+The map $\phi$ is a holomorphic covering of $\C\setminus\{0\}$ by $\C$, injective on the strip $S=\{|y|<\pi\}$, with $|\phi(v)|=re^{x/N}$, $\arg\phi(v)=y/N$, $(\phi(v)/r)^N=e^v$ and $\phi'=\phi/N$. For $f\in H$ and $v$ with $f(\phi(v))\ne0$ put
+\[
+W_f(v)=N\,U_f(\phi(v)).
+\]
+In this coordinate the ring zero $r$ sits at $v=0$, the central zero at $x=-\infty$, and the saddle near the point
+\[
+\ell=\log\frac{3}{4N}\qquad(\ell\le-4.89)
+\]
+of the real axis (Figure~\ref{fig:flower}(b)). We write $p=Ne^x$, so that $p=\frac34e^{x-\ell}$.
+
+\begin{lemma}\label{lem:coord}
+Let $z=\phi(v)$.
+\begin{itemize}
+\item[(a)] $\nabla W_f(v)=\overline{zf'(z)/f(z)}-|z|^2$.
+\item[(b)] Let $V\subset S$ be open, let $\phi^{-1}$ be the inverse of $\phi|_S$, and let $Z$ be a gradient curve of $U_f$ on a time interval on which $Z\in\phi(V)$. Then $\frac{d}{d\tau}\phi^{-1}(Z)=-\frac{N}{|Z|^2}\nabla W_f(\phi^{-1}(Z))$. Hence, in $\phi(V)$, gradient curves of $U_f$ and integral curves of $-\nabla W_f$ are the same oriented curves up to an increasing change of parameter; critical points correspond, with the same Hessian signature, and so do descending separatrices.
+\item[(c)] $zg'(z)/g(z)=1-P(v)$ with $P(v)=\dfrac{Ne^v}{1-e^v}$. Hence, with $P_2(v)=\dfrac{Ne^v}{(1-e^v)^2}$,
+\[
+\partial_xW_g=1-\Re P-r^2e^{2x/N},\quad\partial_yW_g=\Im P,\quad\partial_{xx}W_g=-\Re P_2-\tfrac{2r^2}{N}e^{2x/N},\quad\partial_{yy}W_g=\Re P_2,
+\]
+and $\Re P=\dfrac{N(e^x\cos y-e^{2x})}{|1-e^v|^2}$, $\Im P=\dfrac{Ne^x\sin y}{|1-e^v|^2}$.
+\item[(d)] Put $E=\dfrac{zh'-h\,zg'/g}{f}=\dfrac{zh'-h(1-P)}{f}$, as a function of $z$, wherever $f(z)\ne0$. Then $zf'/f=1-P+E$, and where $|h|<|g|$,
+\[
+|E|\le\frac{|z|\,|h'|+|h|\,(1+|P|)}{|g|-|h|}.
+\]
+Let $V\subset S$ be open with $|h|<|g|$ on $\phi(V)$; write $E$ also for $E\circ\phi$ and $E'=\frac{d}{dv}(E\circ\phi)$. Then on $V$
+\[
+\nabla W_f=\nabla W_g+\overline{E},\qquad\partial_{xx}W_f=\partial_{xx}W_g+\Re E',\qquad\partial_{yy}W_f=\partial_{yy}W_g-\Re E',
+\]
+and $|E'(v)|\le\delta^{-1}\max_{|u-v|=\delta}|E(u)|$ whenever $\bar D(v,\delta)\subset V$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) For a real function $u$, $\nabla u=2\partial_{\bar z}u$ and $\partial_{\bar v}(u\circ\phi)=\overline{\phi'}\,(\partial_{\bar z}u)\circ\phi$. Hence $\nabla W_f=N\overline{\phi'}\,(\nabla U_f)\circ\phi=\bar z\,(\overline{f'/f}-z)$. (b) We have $\frac{d}{d\tau}\phi^{-1}(Z)=\dot Z/\phi'(\phi^{-1}(Z))=-N\nabla U_f(Z)/Z=-N\bar Z\nabla U_f(Z)/|Z|^2$; now use (a). At a critical point $\Hess(U_f\circ\phi)=D\phi^{T}(\Hess U_f)\,D\phi$, and $D\phi$ is a nonzero multiple of a rotation. (c) $zg'/g=\frac{(N+1)z^N-r^N}{z^N-r^N}=1+\frac{Ne^v}{e^v-1}$. Up to an additive constant $W_g=x+N\log|1-e^v|-\frac N2r^2e^{2x/N}$. The middle term is the real part of $\Phi(v)=N\log(1-e^v)$, with $\Phi'=-P$ and $\Phi''=-P_2$, and $\partial_{xx}\Re\Phi=\Re\Phi''=-\partial_{yy}\Re\Phi$. (d) $zf'/f-zg'/g=z(h'g-hg')/(gf)$, and $|f|\ge|g|-|h|$. On $V$, $W_f-W_g=N\log|f/g|\circ\phi=\Re\Psi$, where $\Psi=N\log(1+h/g)\circ\phi$ is holomorphic (principal branch), and $\Psi'=z(h/g)'/(1+h/g)=E$ because $N\phi'=z$. Finally $\nabla\Re\Psi=\overline{\Psi'}$ and $\partial_{xx}\Re\Psi=\Re\Psi''=-\partial_{yy}\Re\Psi$, and the last bound is Cauchy's estimate for $\Psi''=E'$.
+\end{proof}
+
+\subsection{Regions}
+We use the following sets (Figure~\ref{fig:flower}(b)).
+\begin{itemize}
+\item The \emph{saddle box} $Q=[\ell-1,\ell+1]\times[-\frac12,\frac12]$ and $Q'=[\ell-\frac54,\ell+\frac54]\times[-\frac34,\frac34]$, so that $\bar D(v,\frac14)\subset Q'$ for $v\in Q$. On $Q$ we have $p\in[\frac3{4e},\frac{3e}4]\subset[0.2759,2.0388]$ and $e^x\le\frac{3e}{4N}\le0.0204$.
+\item The \emph{channel} $T=[\ell+1,-0.7]\times[-\frac12,\frac12]$, the disc $\Delta=\{|v|\le1\}$ and the \emph{funnel} $K=T\cup\Delta\subset S$. The right side of $T$ lies in the open disc, since $0.7^2+0.5^2<1$. So $\partial K$ is a Jordan curve made of the segment $L=\{\ell+1\}\times[-\frac12,\frac12]$, which is the left side of $T$ and the right side of $Q$, the segments $[\ell+1,-\frac{\sqrt3}2]\times\{\pm\frac12\}$, and the arc $\{e^{i\theta}:|\theta|\le\frac{5\pi}6\}$.
+\item The annulus $A_0=\{\frac14\le|z|\le\rho_1\}$, where $\rho_1=re^{(\ell-1)/N}\ge0.47$ is the modulus of the points of $\phi$(left side of $Q$), and the disc $D_0=\bar D(0,\frac14)$.
+\end{itemize}
+
+\subsection{Estimates}
+
+\begin{lemma}\label{lem:est}
+Let $f\in\cF_N$. Then $|h|\le\eps<|g|$ on $\phi(Q')\cup\phi(T)\cup\phi(\partial\Delta)\cup A_0\cup\partial D_0$, and:
+\begin{itemize}
+\item[(i)] on $Q'$, $|E|\le0.053/N$; on $Q$, $|E'|\le0.212/N$;
+\item[(ii)] on $T$, $|E|\le0.022$;
+\item[(iii)] on $\partial\Delta$, $|E|\le0.071$; moreover $\Re\beta(v)\ge0.415$ and $|\beta(v)|\le1.585$ for $|v|\le1$, where $\beta(v)=\frac{v}{1-e^{-v}}$, so that $-Pv=N\beta(v)$;
+\item[(iv)] on $A_0$, $|P|\le0.2768$ and $|E|\le0.048/N$, where $P=Nz^N/(r^N-z^N)$ and $E$ are regarded as functions of $z$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We use $|g(\phi(v))|=|z|\,r^N|e^v-1|$, the bound $|P|\le Ne^x/(1-e^x)$ for $x<0$, Lemma~\ref{lem:coord}(d) and \eqref{eq:cauchy}.
+
+(i) On $Q'$, $e^x\le\frac34e^{5/4}/N\le0.0262$, so $|P|\le2.62/0.973\le2.7$ and $|e^v-1|\ge0.973$; also $|z|=re^{x/N}\ge re^{-(\log N+1.54)/N}\ge0.94r$. Hence $|g|\ge0.91r^{N+1}$ and
+\[
+|E|\le\frac{(1.05+1+2.7)\,\eps}{(0.91-\frac1{100N})\,r^{N+1}}\le\frac{4.75}{90.9N}\le\frac{0.053}N .
+\]
+Since $\bar D(v,\frac14)\subset Q'\subset S$ for $v\in Q$, Lemma~\ref{lem:coord}(d) with $\delta=\frac14$ gives $|E'|\le0.212/N$ on $Q$.
+
+(ii) On $T$, $e^x\le e^{-0.7}\le0.4966$, so $|e^v-1|\ge0.5034$ and $1+|P|\le1+0.99N$; also $|z|\ge re^{(\ell+1)/N}\ge0.96r$. Hence $|g|\ge0.48r^{N+1}$ and
+\[
+|E|\le\frac{(2.05+0.99N)\,\eps}{(0.48-\frac1{100N})\,r^{N+1}}\le\frac{2.05+0.99N}{47.99N}\le0.022 .
+\]
+
+(iii) For $|v|<2\pi$, $\beta(v)=1+\frac v2+\sum_{k\ge1}\frac{B_{2k}}{(2k)!}v^{2k}$, where $\frac{|B_{2k}|}{(2k)!}=\frac{2\zeta(2k)}{(2\pi)^{2k}}$. For $|v|\le1$,
+\[
+\sum_{k\ge2}\frac{2\zeta(2k)}{(2\pi)^{2k}}\le\frac{2\zeta(4)}{(2\pi)^4(1-(2\pi)^{-2})}\le0.00143,
+\]
+so $\Re\beta\ge1-\frac12-\frac1{12}-0.00143\ge0.415$ and $|\beta|\le1+\frac12+\frac1{12}+0.00143\le1.585$. Since $P=\frac{N}{e^{-v}-1}=-\frac{N\beta(v)}v$, on $|v|=1$ we get $|P|\le1.585N$ and $|e^v-1|=\frac{|v|\,|e^v|}{|\beta(v)|}\ge\frac{e^{-1}}{1.585}\ge0.232$; also $|z|\ge re^{-1/N}\ge0.99r$. Hence $|g|\ge0.2296r^{N+1}$ and
+\[
+|E|\le\frac{(2.05+1.585N)\,\eps}{(0.2296-\frac1{100N})\,r^{N+1}}\le\frac{2.05+1.585N}{22.95N}\le0.071 .
+\]
+
+(iv) On $A_0$ put $x=N\log(|z|/r)$, so that $|z/r|^N=e^x$ and $x\le\ell-1$. Then $p\le\frac3{4e}\le0.2760$ and $e^x\le0.00276$, so $|P|\le0.2760/0.99724\le0.2768$ and $|z^N-r^N|\ge0.997r^N$; also $|z|\ge\frac14=\frac r2$. Hence $|g|\ge0.498r^{N+1}$ and
+\[
+|E|\le\frac{(1.05+1+0.2768)\,\eps}{(0.498-\frac1{100N})\,r^{N+1}}\le\frac{2.33}{49.79N}\le\frac{0.048}N .
+\]
+On $\partial D_0$, $|g|=\frac14|z^N-r^N|\ge\frac14r^N(1-2^{-N})>\eps$.
+\end{proof}
+
+\begin{lemma}[sign conditions]\label{lem:signs}
+Let $f\in\cF_N$.
+\begin{itemize}
+\item[(C)] On $Q$, $\partial_{xx}W_f<0<\partial_{yy}W_f$. Moreover $\partial_xW_f>0$ on the closed left side of $Q$, $\partial_xW_f<0$ on the closed right side, $\partial_yW_f>0$ on the closed top side, and $\partial_yW_f<0$ on the closed bottom side.
+\item[(D)] On $T$, $\partial_xW_f<0$. Moreover $\partial_yW_f>0$ on the closed top side and $\partial_yW_f<0$ on the closed bottom side of $T$.
+\item[(E)] $f$ has exactly one zero $b$ in $\phi(\Delta)$; it is simple and lies in $\phi(\intr\Delta)$. $U_f$ has no critical point in $\phi(\Delta)$, and $\ip{\nabla W_f(v)}{v}>0$ for $|v|=1$.
+\item[(A)] $f\ne0$ on $A_0$, and $\ip{\nabla U_f(z)}{z}>0$ for $z\in A_0$.
+\item[(B)] $f$ has exactly one zero $o$ in $D_0$, counted with multiplicity, and none on $\partial D_0$; and $|f'(z)|>|z|\,|f(z)|$ on $D_0$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Put $\tau=\frac{e^x}{1-e^x}$ and $\tau_2=\frac{e^x(2+e^x)}{(1-e^x)^2}$. Since $P=pe^{iy}/(1-e^v)$ and $P_2=pe^{iy}/(1-e^v)^2$,
+\[
+|P-pe^{iy}|=p\Bigl|\frac{e^v}{1-e^v}\Bigr|\le p\tau,\qquad|P_2-pe^{iy}|=p\Bigl|\frac{2e^v-e^{2v}}{(1-e^v)^2}\Bigr|\le p\tau_2 .
+\]
+On $Q$, $\tau\le0.0209$ and $\tau_2\le0.043$. We use Lemma~\ref{lem:coord}(c),(d) and Lemma~\ref{lem:est} throughout.
+
+(C) We have $\partial_{yy}W_f\ge\Re P_2-|E'|\ge p(\cos\frac12-\tau_2)-\frac{0.212}N\ge0.2759\cdot0.834-0.0022>0$, and $\partial_{xx}W_f\le-\Re P_2+|E'|<0$ by the same bound. On the left side $p=\frac3{4e}$ and $|P|\le0.2768$ as in Lemma~\ref{lem:est}(iv), so $\partial_xW_f\ge1-r^2-|P|-|E|\ge0.75-0.2768-0.0006>0$. On the right side $p=\frac{3e}4$, so $\Re P\ge p(\cos\frac12-\tau)\ge2.0387\cdot0.8566\ge1.746$, while $1-r^2e^{2x/N}\le\frac34+\frac{2r^2|x|}N\le0.75+\frac{\log N}{2N}\le0.774$, because $1-e^{-u}\le u$ and $|x|\le\log N$ there; so $\partial_xW_f\le0.774-1.746+0.0006<0$. On the top side,
+\[
+\partial_yW_f\ge\Im P-|E|\ge\frac{p\sin\frac12}{(1+e^x)^2}-0.0006\ge\frac{0.2759\cdot0.4794}{1.0412}-0.0006>0.12 .
+\]
+Since $\Im P(\bar v)=-\Im P(v)$, the same bound with the opposite sign holds on the bottom side.
+
+(D) On $T$ write $t=e^x\in[\frac{3e}{4N},e^{-0.7}]$, so that $t\le0.4966<a:=\cos\frac12=0.8775\ldots$. Then
+\[
+\Re P=\frac{Nt(\cos y-t)}{|1-e^v|^2}\ge\frac{Nt(a-t)}{(1+t)^2}=:N\psi(t).
+\]
+Since $\psi'(t)=\frac{a-(a+2)t}{(1+t)^3}$, $\psi$ first increases and then decreases, so its minimum over the interval is attained at an endpoint: $N\psi(\frac{3e}{4N})\ge2.0387\cdot\frac{0.8775-0.0204}{1.0412}\ge1.678$ and $N\psi(e^{-0.7})\ge N\cdot\frac{0.4965\cdot0.3809}{2.2398}\ge8.4$. Also $1-r^2e^{2x/N}\le0.774$ on $T$, since $|x|\le|\ell+1|$ there. Hence $\partial_xW_f\le0.774-1.678+0.022<0$. On the top side, $\Im P\ge\frac{Nt\sin\frac12}{(1+t)^2}\ge\frac{3e}4\cdot\frac{0.4794}{1.0412}\ge0.938>|E|$, because $t/(1+t)^2$ increases on $[0,1]$. The bottom side follows by symmetry.
+
+(E) By Lemma~\ref{lem:est}, $|h|\le\eps<|g|$ on $\phi(\partial\Delta)$. Since $\phi$ is injective near $\Delta$, the Jordan curve $\phi(\partial\Delta)$ bounds $\phi(\intr\Delta)$, which contains exactly one zero of $g$, the simple zero $r=\phi(0)$. By Rouch\'e's theorem $f$ has exactly one zero $b$ in $\phi(\intr\Delta)$ and none on $\phi(\partial\Delta)$. On $\phi(\Delta)$ we have $|g'(z)|=r^N|(N+1)e^v-1|\ge r^N(\frac{N+1}e-1)\ge0.36Nr^N$, so $|f'|\ge0.36Nr^N-2.05\eps\ge35r^N$, while $|z|\,|f|\le0.51(|z|\,r^N|e^v-1|+\eps)\le0.51(0.51\cdot1.72\,r^N+\eps)\le0.46r^N$. At a critical point $f'=\bar zf$, hence $|f'|=|z|\,|f|$; so there is none in $\phi(\Delta)$, and $f'(b)\ne0$. For $|v|=1$, Lemma~\ref{lem:coord}(a),(d) give $\nabla W_f=\overline{1-P+E}-|z|^2$, and with $-Pv=N\beta(v)$,
+\[
+\ip{\nabla W_f(v)}{v}=\Re\bigl((1-P+E)v\bigr)-|z|^2x=x(1-|z|^2)+N\Re\beta(v)+\Re(Ev)\ge-1+0.415N-0.071>0 .
+\]
+
+(A) On $A_0$, $|h|<|g|$, so $f\ne0$, and $\ip{\nabla U_f(z)}{z}=\Re(zf'/f)-|z|^2=\Re(1-P+E)-|z|^2\ge1-0.2768-0.0005-r^2>0.47$.
+
+(B) On $\partial D_0$, $|h|\le\eps<|g|$, and the only zero of $g$ in $D_0$ is the simple zero $0$; the others have modulus $\frac12$. Rouch\'e's theorem gives the first claim. On $D_0$, $|g'(z)|=|(N+1)z^N-r^N|\ge r^N(1-(N+1)2^{-N})$, so $|f'|\ge0.99r^N-2.05\eps\ge0.98r^N$, while $|z|\,|f|\le\frac14\bigl(\frac14(4^{-N}+r^N)+\eps\bigr)\le0.07r^N$.
+\end{proof}
+
+\subsection{Dynamics}
+
+\begin{lemma}[saddle box]\label{lem:box}
+Let $W$ be a real function of class $C^2$ near $Q_0=[x_0,x_1]\times[y_0,y_1]$ such that $W_{xx}<0<W_{yy}$ on $Q_0$, $W_x>0$ on the closed left side, $W_x<0$ on the closed right side, $W_y>0$ on the closed top side and $W_y<0$ on the closed bottom side. Then $W$ has exactly one critical point $s$ in $Q_0$; it lies in the interior and is a nondegenerate saddle. One descending separatrix of $s$ \textup{(}an integral curve of $-\nabla W$ starting at $s$\textup{)} leaves $Q_0$ through the open right side, the other through the open left side, and before leaving each of them stays in $Q_0$.
+\end{lemma}
+
+\begin{proof}
+This is the descending part of \cite[Lemma~8.1]{Iva}, stated there for $W=U_f$ under the hypothesis $\Re(f'/f)'<-1$, which is used only through $W_{xx}<0<W_{yy}$. We recall the argument. Since $\det\Hess W\le W_{xx}W_{yy}<0$, every critical point in $Q_0$ is a nondegenerate saddle, a zero of $\nabla W$ of index $-1$. On each side of $Q_0$ the component of $\nabla W$ named in the hypothesis has the same strict sign as the corresponding component of $A(x,y)=(\bar x-x,\,y-\bar y)$, where $(\bar x,\bar y)$ is the centre of $Q_0$. So the linear homotopy from $\nabla W$ to $A$ has no zero on $\partial Q_0$, the degree of $\nabla W$ on $Q_0$ is $-1$, and $Q_0$ contains exactly one critical point $s=(x_s,y_s)$, which is interior. Since $W_{yy}>0$, $W(x_s,y)>W(s)$ for $y\ne y_s$. An eigenvector $u$ of $\Hess W(s)$ for its negative eigenvalue has $u_x\ne0$, for otherwise that eigenvalue would be $W_{yy}(s)>0$. Let $\delta$ be the descending separatrix tangent at $s$ to $u$ with $u_x>0$. Along $\delta$ we have $W<W(s)$, so $\delta$ does not meet the vertical segment through $s$, and $x>x_s$ on $\delta$ as long as $\delta$ stays in $Q_0$. It cannot stay in $Q_0$ forever: its $\omega$-limit set would then be a nonempty set of critical points of $W$ in $Q_0$ (as in Lemma~\ref{lem:toolkit}(a)), that is, $\{s\}$, while $W$ decreases along $\delta$ from values below $W(s)$. On the closed top and bottom sides $-\nabla W$ points into $Q_0$, so $\delta$ does not leave through them; hence it leaves through the open right side. The other descending separatrix is treated in the same way.
+\end{proof}
+
+\begin{lemma}[funnel]\label{lem:funnel}
+Let $f\in\cF_N$, and let $Z$ be a gradient curve of $U_f$ with $Z(\tau_0)\in\phi(K)$ for some $\tau_0$. Then $Z$ terminates at the zero $b$ of Lemma~\ref{lem:signs}(E).
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:est} and~\ref{lem:signs}(E), $\phi(K)\cap\cZ_f=\{b\}$. By Lemma~\ref{lem:signs}(D),(E) and Lemma~\ref{lem:coord}(b), $\phi(K)$ contains no critical point of $U_f$. The field $Y=-\nabla W_f$ is $C^1$ near $\partial K$, and $\ip{Y}{\nu}>0$ for the inward normal $\nu$ of every piece of $\partial K$ containing the point: on $L$, $\nu=e_x$ and $-\partial_xW_f>0$ by (D), as $L$ is the left side of $T$; on the top segment, $\nu=-e_y$ and $\partial_yW_f>0$ by (D), and similarly on the bottom segment; on the arc, $\nu=-v$ and $\ip{\nabla W_f(v)}{v}>0$ by (E). At the four corners both conditions hold, because they hold on the closed pieces. By Lemma~\ref{lem:toolkit}(c), an integral curve of $Y$ that lies in $K$ at some time lies in $\intr K$ at all later times of its existence.
+
+Let $\tau^*=\sup\{\tau\ge\tau_0:Z([\tau_0,\tau])\subset\phi(K)\}$, and suppose that $\tau^*<\tau_+$. Then $Z(\tau^*)\in\phi(K)\setminus\{b\}$, and $Z([\tau_0,\tau^*+\eta))\subset\phi(S)$ for some $\eta>0$. By Lemma~\ref{lem:coord}(b), $\phi^{-1}\circ Z$ is on this interval, up to an increasing change of parameter, an integral curve of $Y$, and it lies in $K$ at time $\tau_0$. Hence $Z(\tau)\in\phi(\intr K)$ for $\tau_0<\tau<\tau^*+\eta$, which contradicts the definition of $\tau^*$. So $Z$ stays in $\phi(K)$ after $\tau_0$. If $\liminf_{\tau\uparrow\tau_+}|Z(\tau)-b|>0$, then $Z$ stays in a compact subset of $\phi(K)\setminus\{b\}$, which contains neither zeros nor critical points; this contradicts Lemma~\ref{lem:toolkit}(a). So the $\liminf$ is $0$, and $Z$ terminates at $b$ by Lemma~\ref{lem:toolkit}(b), $b$ being simple.
+\end{proof}
+
+\begin{lemma}[centre]\label{lem:centre}
+Let $f\in\cF_N$. Then $o$ is simple, $D_0\subset B(o)$, and every gradient curve that meets $\bar D(0,\rho_1)$ terminates at $o$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:signs}(B), and by (A) on the circle $|z|=\frac14$, which lies in $A_0$, the zero disk lemma (Lemma~\ref{lem:toolkit}(d)) applies to $D_0$ with $z_0=0$. So $o$ is simple, $D_0\subset B(o)$, and every gradient curve that meets $D_0$ terminates at $o$. Let $Z$ be a gradient curve with $Z(\tau_0)\in A_0$. While $Z(\tau)\in A_0$,
+\[
+\tfrac{d}{d\tau}|Z|^2=2\ip{X(Z)}{Z}=-2\ip{\nabla U_f(Z)}{Z}<0
+\]
+by (A). Hence $Z$ does not leave $\bar D(0,\rho_1)$ after $\tau_0$: at the supremum of the times up to which it has stayed there, it would lie on the circle $|z|=\rho_1\subset A_0$, where $|Z|$ decreases. If $Z$ stayed in $A_0$ for all $\tau\ge\tau_0$, then by Lemma~\ref{lem:toolkit}(a) it would accumulate at critical points in $A_0$, but $X\ne0$ on $A_0$ by (A). So $Z$ meets $D_0$ and terminates at $o$.
+\end{proof}
+
+\begin{proposition}[robust flower]\label{prop:flower}
+Let $N\ge100$ and $f\in\cF_N$. Then $f$ has exactly one zero $o$ in $D_0=\bar D(0,\frac14)$, and $D_0\subset B(o)$. For each $k\in\{0,\dots,N-1\}$, $U_f$ has a nondegenerate saddle $s_k\in\omega^k\phi(Q)$ such that one descending separatrix of $s_k$ terminates at $o$ and the other terminates at the unique zero $b_k$ of $f$ in $\omega^k\phi(\Delta)$. The zeros $o,b_0,\dots,b_{N-1}$ are distinct. The same holds for $\lambda f$, $\lambda\in\C\setminus\{0\}$, with the same $o$, $s_k$, $b_k$. Consequently, if $f\in\lambda\cF_N$ for some $\lambda\ne0$ and $f\in\cP_0$, then $0$ lies in the basin $B(o)$, $a_0=o$, and $N_0\ge N$.
+\end{proposition}
+
+\begin{proof}
+\emph{The case $k=0$.} Since $f\ne0$ on $\phi(Q')$, $W_f$ is real-analytic near $Q$. By Lemma~\ref{lem:signs}(C) and Lemma~\ref{lem:box} with $Q_0=Q$, $W_f$ has a unique critical point $s^\phi$ in $Q$. It is a nondegenerate saddle, and its descending separatrices $\delta_R$ and $\delta_L$ leave $Q$ through the open right side and the open left side, respectively. By Lemma~\ref{lem:coord}(b), $s_0=\phi(s^\phi)$ is a nondegenerate saddle of $U_f$, and $\phi\circ\delta_R$, $\phi\circ\delta_L$ are, after reparametrisation, initial arcs of its two descending separatrices. At its exit time $\phi\circ\delta_R$ lies in $\phi(L)\subset\phi(K)$, so this separatrix terminates at $b_0:=b$ by Lemma~\ref{lem:funnel}. At its exit time $\phi\circ\delta_L$ lies on the circle $|z|=\rho_1$, so this separatrix terminates at $o$ by Lemma~\ref{lem:centre}.
+
+\emph{General $k$.} Put $f_k(z)=\omega^{-k}f(\omega^kz)$. Since $g(\omega^kz)=\omega^kg(z)$, we have $f_k-g=\omega^{-k}h(\omega^k\cdot)$, so $f_k\in\cF_N$. Moreover $U_{f_k}(z)=U_f(\omega^kz)$, so the rotation $z\mapsto\omega^kz$ maps the zeros, the critical points (with their types) and the gradient curves of $U_{f_k}$ onto those of $U_f$. The case $k=0$, applied to $f_k$, gives $s_k$ and $b_k$, and the central zero of $f_k$ is mapped to the unique zero of $f$ in $\omega^kD_0=D_0$, that is, to $o$. The zeros $b_k$ are distinct, because $\omega^k\phi(\Delta)\subset\{z\ne0:|\arg(\omega^{-k}z)|\le\frac1N\}$ and these closed sectors are pairwise disjoint, as $\frac{2\pi}N>\frac2N$; and $\phi(\Delta)\subset\{|z|\ge re^{-1/N}\}$ is disjoint from $D_0$. Finally, $U_{\lambda f}=U_f+\log|\lambda|$, so $\lambda f$ has the same zeros, critical points and gradient curves as $f$.
+
+\emph{The consequence.} Let $f=\lambda\tilde f$ with $\tilde f\in\cF_N$, and $f\in\cP_0$. Since $0\in D_0\subset B(o)$, the origin lies in the basin $B(o)$, so $a_0=o$. The saddles $s_0,\dots,s_{N-1}$ satisfy the hypothesis of Lemma~\ref{lem:NS} with $a=o$ and the distinct zeros $b_0,\dots,b_{N-1}$. Hence $N_0=N(o)\ge N$.
+\end{proof}
+
+\begin{remark}\label{rem:flower}
+(i) Only descending separatrices are controlled; Lemma~\ref{lem:NS} needs nothing else. In particular we do not need the shapes of $B(o)$ and of the basins $B(b_k)$, although some of them must have diameter at least $\frac12\sqrt N$ (Remark~\ref{rem:upper}(ii)).
+(ii) The constants are not optimised: $N\ge100$ only keeps the numerical margins in Lemmas~\ref{lem:est} and~\ref{lem:signs} comfortable. Section~\ref{sec:numerics} lists these margins and a numerical stress test of the configuration.
+\end{remark}
+
+\section{Probability of the flower and proof of Theorem 1}\label{sec:lower}
+
+\begin{lemma}\label{lem:gauss}
+Let $N\ge100$ and $\lambda_N=((N+1)!)^{-1/2}$. Then
+\[
+\P\bigl(f\in\lambda_N\cF_N\bigr)\ \ge\ \exp\bigl(-\tfrac12N^2\log N-4N^2\bigr),\qquad\text{where}\quad
+\lambda_N\cF_N=\Bigl\{f\in H:\ \sup_{|z|\le1}|f-\lambda_Ng|\le\lambda_N\eps_N\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\lambda=\lambda_N$ and $\eps'=\lambda\eps_N=2^{-(N+1)}/\bigl(100N\sqrt{(N+1)!}\bigr)$. In the basis $z^k/\sqrt{k!}$, the polynomial $\lambda g=\lambda z^{N+1}-\lambda r^Nz$ has the coefficients $c_{N+1}=1$, $c_1=-r^N/\sqrt{(N+1)!}$ and $c_k=0$ otherwise; thus $|c_k|\le1$ for all $k$. Let $m$ be the least integer $m\ge N+1$ with $(m+1)!\ge16\pi/\eps'^2$, and put $\delta_k=\min\bigl(1,\frac{\eps'\sqrt{k!}}{2(m+1)}\bigr)$. The events
+\[
+G_k=\{|\xi_k-c_k|\le\delta_k\}\quad(0\le k\le m),\qquad G_\infty=\Bigl\{\sum_{k>m}\frac{|\xi_k|}{\sqrt{k!}}\le\frac{\eps'}2\Bigr\}
+\]
+are independent, and on their intersection $\sup_{|z|\le1}|f-\lambda g|\le\sum_{k\le m}\delta_k/\sqrt{k!}+\eps'/2\le\eps'$. We have
+\[
+\P(G_k)=\frac1\pi\int_{D(c_k,\delta_k)}e^{-|w|^2}\,dA(w)\ge\delta_k^2e^{-(|c_k|+\delta_k)^2}\ge\delta_k^2e^{-4}.
+\]
+Next, $\E|\xi_k|=\frac{\sqrt\pi}2$ and $\sum_{k>m}\frac1{\sqrt{k!}}\le\frac1{\sqrt{(m+1)!}}\sum_{j\ge0}(m+2)^{-j/2}\le\frac2{\sqrt{(m+1)!}}$, so Markov's inequality and the choice of $m$ give $\P(G_\infty^c)\le\frac2{\eps'}\cdot\frac{\sqrt\pi}2\cdot\frac2{\sqrt{(m+1)!}}\le\frac12$. Finally, for $k\le m$ we have $k!\le m!<16\pi/\eps'^2$: by the minimality of $m$ if $m>N+1$, and because $16\pi/\eps'^2=16\pi(N+1)!/\eps_N^2>(N+1)!$ if $m=N+1$. Hence $\frac{\eps'\sqrt{k!}}{2(m+1)}<\frac{\sqrt{16\pi}}{2(m+1)}<1$, and $\log\frac1{\delta_k}=\Lambda-\frac12\log k!$ with $\Lambda=\log\frac{2(m+1)}{\eps'}$. Therefore
+\begin{equation}\label{eq:G}
+-\log\P\bigl(f\in\lambda\cF_N\bigr)\le\log2+4(m+1)+2(m+1)\Lambda-\sum_{k=0}^m\log k! .
+\end{equation}
+We bound the terms for $N\ge100$.
+\begin{itemize}
+\item Let $\Delta_N=\log\frac{16\pi}{\eps'^2}-\log(N+1)!=\log(16\pi)+2\log(100N)+2(N+1)\log2\le14.6+1.3863N+2\log N\le1.7N$. Since $\log(j+1)!\ge\log(N+1)!+(j-N)\log(N+2)$ for $j\ge N$, we get $m\le N+1+\Delta_N/\log(N+2)$, so $m+1\le N+2+\frac{1.7N}{\log N}\le1.4N$.
+\item Using $\log j!\le(j+\frac12)\log j-j+1$ and $(N+1)\log(N+1)\le(N+1)\log N+1+\frac1N$,
+\begin{align*}
+\Lambda&=\log(2(m+1))+\log(100N)+(N+1)\log2+\tfrac12\log(N+1)!\\
+&\le\tfrac12N\log N+(\log2-\tfrac12)N+3.5\log N+7.1\le\tfrac12N\log N+0.44N.
+\end{align*}
+\item Hence $2(m+1)\Lambda\le2\bigl(N+2+\frac{1.7N}{\log N}\bigr)\bigl(\frac12N\log N+0.44N\bigr)\le N^2\log N+3.03N^2$.
+\item Since $m\ge N$ and $\log k!\ge k\log k-k$, $\sum_{k=0}^m\log k!\ge\sum_{k=1}^Nk\log k-\frac{N(N+1)}2\ge\int_1^Nt\log t\,dt-\frac{N(N+1)}2\ge\frac12N^2\log N-0.76N^2$.
+\item $\log2+4(m+1)\le0.7+5.6N\le0.06N^2$.
+\end{itemize}
+Inserting these bounds into \eqref{eq:G} gives $-\log\P(f\in\lambda\cF_N)\le\frac12N^2\log N+(3.03+0.76+0.06)N^2\le\frac12N^2\log N+4N^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1]
+(a) Let $N\ge100$. The set $\lambda_N\cF_N$ is closed in $H$, hence Borel. By Proposition~\ref{prop:flower}, applied to $f/\lambda_N$, every $f\in\lambda_N\cF_N\cap\cP_0$ has the origin in a basin and $N_0\ge N$. Since $\cP_0$ contains a Borel set of full measure, Lemma~\ref{lem:gauss} gives
+\[
+\P(N_0\ge N)\ge\P(f\in\lambda_N\cF_N)\ge\exp\bigl(-\tfrac12N^2\log N-4N^2\bigr).
+\]
+(b) For $N\ge100$ this follows from (a). For $2\le N<100$, (a) with $N=100$ gives
+\[
+\P(N_0\ge N)\ge\P(N_0\ge100)\ge\exp\bigl(-\tfrac12\cdot100^2\log100-4\cdot100^2\bigr)\ge e^{-63026},
+\]
+and $63026\le63009+2\log2+16\le63009+\frac12N^2\log N+4N^2$. For the last inequality in (b), note that $63009+\frac12N^2\log N+4N^2\le22735\,N^2\log N$ at $N=2$, where the right side exceeds $63034$ and the left side is below $63027$, and that the difference of the two sides increases with $N$.
+\end{proof}
+
+\begin{remark}\label{rem:gauss}
+(i) The exact value of the right side of \eqref{eq:G} exceeds $\frac12N^2\log N$ by at most $1.91N^2$ for $100\le N\le2000$, and by $1.24N^2$ at $N=3\cdot10^4$ (Section~\ref{sec:numerics}); so the constant $4$ could be lowered, but we did not optimise it. (ii) The radius $\eps_N$ enters \eqref{eq:G} only through $\Lambda$ and $m$; multiplying it by $e^{O(N)}$ changes the bound only by $O(N^2)$. The leading term $\frac12N^2\log N$ comes from forcing the $N+1$ zeros $o,b_0,\dots,b_{N-1}$ into $\bar D(0,0.51)$.
+\end{remark}
+
+\begin{remark}[conditional on \cite{Kri06}; not part of Theorems~1 and~2]\label{rem:kri}
+Krishnapur \cite[Theorem~1]{Kri06} proved that for fixed $r>0$ and every $\epsilon>0$ there is $C_2=C_2(\epsilon,r)$ such that for every $m\ge1$
+\[
+e^{-\frac12m^2\log m+O(m^2)}\le\P[n(r)\ge m]\le C_2e^{-(\frac12-\epsilon)m^2\log m},
+\]
+where $n(r)$ is the number of zeros of $f$ in the disc of radius $r$ centred at $0$. Every $f\in\lambda_N\cF_N$ has $N+1$ zeros in $D(0,0.51)$, so the case $r=0.51$ gives $\P(f\in\lambda_N\cF_N)\le C_2e^{-(\frac12-\epsilon)(N+1)^2\log(N+1)}$, and Lemma~\ref{lem:gauss} is sharp to leading order. The same theorem suggests a more general statement, whose proof we have not written out: for fixed $R_0>0$ and $\delta>0$, the probability that $N_0\ge N$ and that $a_0$ together with the sinks of $N$ of its neighbours lies in one disc of radius $R_0$ is at most $C(R_0,\delta)e^{-(\frac12-\delta)N^2\log N}$. (A proof would localise $a_0$ with \cite[Theorem~1.5]{NSV07} and then use translation invariance and a union bound over the centres of the discs.) This is only an upper bound for the probability of such configurations. Theorem~1 provides a matching lower bound only for $R_0\ge0.51$, and for radii that grow with $N$ the fixed-radius theorem does not apply. If the statement holds, then improving the exponent $\frac12N^2\log N$ in Theorem~1 requires configurations in which the sinks of the neighbours spread over a region whose size grows with $N$.
+\end{remark}
+
+\section{Proof of Theorem 2}\label{sec:upper}
+
+\begin{lemma}[area]\label{lem:area}
+Let $f\in\cP_0$ be such that $0$ lies in a basin, and let $\rho>0$. Suppose that every basin $B$ whose closure meets $\bar D(0,\rho)$ has $\diam B\le\rho$. Then $N_0\le4\rho^2-1$.
+\end{lemma}
+
+\begin{proof}
+The closure of $B(a_0)$ contains $0$, so by hypothesis $\diam B(a_0)\le\rho$ and $\overline{B(a_0)}\subset\bar D(0,\rho)$. Let $B(b)$ be a neighbour of $B(a_0)$. The two basins have a common gradient curve on their boundaries, so $\overline{B(b)}$ meets $\overline{B(a_0)}\subset\bar D(0,\rho)$. By hypothesis $\diam B(b)\le\rho$, and therefore $B(b)\subset\bar D(0,2\rho)$. The $N_0+1$ basins $B(a_0)$ and its neighbours are pairwise disjoint, each has area $\pi$, and all lie in $\bar D(0,2\rho)$. Hence $(N_0+1)\pi\le4\pi\rho^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:diam}
+Let $\rho\ge8$, and let $\mathcal E_\rho$ be the set of $f\in\cP_0$ that have a basin $B$ with $\overline B\cap\bar D(0,\rho)\ne\emptyset$ and $\diam B>\rho$. Then
+\[
+\P^*(\mathcal E_\rho)\le39\,C_0\,\rho^2\exp\Bigl(-c_0\frac\rho8\Bigl(\log\frac\rho8\Bigr)^{3/2}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $f\in\mathcal E_\rho$, and let $B=B(b)$ be a basin as in the statement. Recall the events $E(w,R)$ of \eqref{eq:LC}, and that every point of $B\setminus\{b\}$ lies on a gradient curve that terminates at $b$.
+
+\emph{Case $|b|\le3\rho$.} Since $\diam B>\rho$, there is $z\in B$ with $|z-b|>\rho/2$. Choose $w\in\mathbb Z[i]$ with $|b-w|_\infty\le\frac12$; then $|w|\le3\rho+1$. Put $R=\rho/8\ge1$. Then $b$ is an interior point of $Q(w,R)$, and
+\[
+|z-w|_\infty\ge\frac{|z-b|-|b-w|}{\sqrt2}>\frac{\rho/2-1/\sqrt2}{\sqrt2}=\frac\rho{2\sqrt2}-\frac12>\frac\rho4=2R,
+\]
+since $\rho\ge8$. So $z\notin Q(w,2R)$, while the gradient curve through $z$ converges to $b\in\intr Q(w,R)$. An arc of it joins $\partial Q(w,2R)$ with $\partial Q(w,R)$, so $f\in E(w,\rho/8)$.
+
+\emph{Case $|b|>3\rho$.} Since $\overline B$ meets $\bar D(0,\rho)$, there is $z\in B$ with $|z|<\rho+\frac12$, and $z\ne b$. Choose $w\in\mathbb Z[i]$ with $|z-w|_\infty\le\frac12$; then $|w|<\rho+2$. Put $R=\rho/4$. Then $z$ is an interior point of $Q(w,R)$, and
+\[
+|b-w|_\infty\ge\frac{|b|-|w|}{\sqrt2}>\frac{2\rho-2}{\sqrt2}>\frac\rho2=2R .
+\]
+The gradient curve through $z$ converges to $b\notin Q(w,2R)$, so an arc of it joins $\partial Q(w,R)$ with $\partial Q(w,2R)$, and $f\in E(w,\rho/4)$.
+
+The disc $\{|w|\le t\}$ contains at most $\pi(t+1/\sqrt2)^2$ Gaussian integers, which is at most $33\rho^2$ for $t=3\rho+1$ and at most $6\rho^2$ for $t=\rho+2$, as $\rho\ge8$. Since $R(\log R)^{3/2}$ increases for $R\ge1$, \eqref{eq:LC} and the union bound give the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~2]
+Let $N\ge16^4$ and $\rho=\sqrt N/2\ge128$. Let $f\in\cP_0$ be such that $0$ lies in a basin and $N_0\ge N$. Then $N_0>4\rho^2-1$, so by Lemma~\ref{lem:area} some basin whose closure meets $\bar D(0,\rho)$ has diameter larger than $\rho$, that is, $f\in\mathcal E_\rho$. The set of such $f$ contains the event $\{N_0\ge N\}$ up to a null set, so by Lemma~\ref{lem:diam}
+\[
+\P(N_0\ge N)\le\P^*(\mathcal E_\rho)\le\frac{39}4\,C_0N\exp\Bigl(-c_0\frac{\sqrt N}{16}\Bigl(\log\frac{\sqrt N}{16}\Bigr)^{3/2}\Bigr)\le\frac{39}4\,C_0N\exp\Bigl(-\frac{c_0}{128}\sqrt N(\log N)^{3/2}\Bigr),
+\]
+because $\log(\sqrt N/16)\ge\frac14\log N$ for $N\ge16^4$. Since $N\exp(-\frac{c_0}{256}\sqrt N(\log N)^{3/2})$ is bounded, the theorem holds with $c=c_0/256$ for $N\ge16^4$, and for $2\le N<16^4$ after enlarging $C$.
+\end{proof}
+
+\begin{remark}\label{rem:upper}
+(i) The proof uses neither saddles nor separatrices, only that the $N_0+1$ basins are disjoint, have area $\pi$, and touch $B(a_0)$.
+(ii) Lemma~\ref{lem:area} applies on the event of Theorem~1(a): there, for every $\rho<\frac12\sqrt{N+1}$, some basin whose closure meets $\bar D(0,\rho)$ has diameter larger than $\rho$. So the flower contains long basins too, as the petals in Figure~\ref{fig:flower}(a) suggest, and its cost is dominated by the overcrowding of zeros, not by the length of these basins.
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+The results of this section are numerical evidence, not proofs, and nothing in Sections~\ref{sec:flower}--\ref{sec:upper} depends on them. The programs (Python~3 with NumPy, SciPy and Matplotlib) and their outputs are in the directory \texttt{code} that accompanies this paper; each program is run as \texttt{python3 name.py > name.txt}, except that \texttt{figure\_flower.py} writes \texttt{fig\_flower.txt} and \texttt{fig\_flower.pdf}.
+
+\emph{Separatrix tracing} (\texttt{sim\_flower.py}). Let $f=g+h$, where $h$ is a random polynomial of degree $N+30$ with independent standard complex Gaussian coefficients, rescaled so that $\sum_k|h_k|=s\,\eps_N$; thus $\sup_{|z|\le1}|h|\le s\,\eps_N$. For each $k$ the program locates the saddle near $\omega^k\phi(\ell)$ by Newton's method applied to $f'-\bar zf$, and traces its two descending separatrices with an adaptive Runge--Kutta $(4,5)$ integrator (relative tolerance $10^{-9}$), stopping within $0.05r/N$ of a zero of $f$; the zeros of $f$ are computed by Newton's method started at the zeros of $g$. A saddle counts as a success if it lies in $\omega^k\phi(Q)$ and its two separatrices end at the zero near $0$ and at the zero near $r\omega^k$. Table~\ref{tab:sim} lists the results, for one random perturbation in each row. Scales $s>1$ lie outside Proposition~\ref{prop:flower}, and $N=30,60$ lie below its range $N\ge100$. That perturbations of size up to $3000\,\eps_N$ do not break the configuration indicates that the radius $\eps_N$ of Proposition~\ref{prop:flower} is conservative; by Remark~\ref{rem:gauss}(ii), this affects only the $O(N^2)$ term of Lemma~\ref{lem:gauss}.
+
+\begin{table}[t]
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$N$ & $30$ & $60$ & $100$ & $100$ & $100$ & $100$\\
+perturbation scale $s$ & $1$ & $1$ & $1$ & $30$ & $300$ & $3000$\\
+saddles joining $o$ to $b_k$ & $30/30$ & $60/60$ & $100/100$ & $100/100$ & $100/100$ & $100/100$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Separatrix tracing for perturbed flowers $f=g+h$ with $\sup_{|z|\le1}|h|\le s\,\eps_N$ (\texttt{sim\_flower.txt}); the six runs take about three and a half minutes in total.}
+\label{tab:sim}
+\end{table}
+
+\emph{The constants} (\texttt{check\_constants.py}). Part~A evaluates every numerical inequality used in Lemmas~\ref{lem:est}, \ref{lem:signs} and~\ref{lem:gauss} and in the proof of Theorem~1(b), at $N=100,101,\dots,2000$ and at logarithmically spaced $N$ up to $10^7$ (up to $3\cdot10^4$ for those of Lemma~\ref{lem:gauss}, which involve the sums $\sum\log k!$); all of them hold. Part~B evaluates on fine grids, for $N\in\{100,101,150,300,10^3,10^4,10^5,10^6\}$, each sign condition of Lemma~\ref{lem:signs} for the model $g$, minus the worst-case perturbation term allowed by Lemma~\ref{lem:coord}(d), with $|h|\le\eps$ and $|h'|\le2.05\eps$ pointwise. All margins are positive. For $N=100$ the smallest ones are $0.242$ for $\partial_{yy}W_f$ and $0.247$ for $-\partial_{xx}W_f$ on $Q$; $0.133$, $0.501$ and $1.043$ on the top, left and right sides of $Q$; $1.043$ for $-\partial_xW_f$ on $T$ and $1.013$ on its top side; $0.574N$ for $\ip{\nabla W_f(v)}{v}$ on $\partial\Delta$; $0.501$ for $\ip{\nabla U_f(z)}{z}$ on $A_0$; and $0.360Nr^N$ and $0.937r^N$ for $|f'|-|z|\,|f|$ on $\phi(\Delta)$ and on $D_0$. The program \texttt{margins.py} prints the corresponding model quantities without the perturbation terms; for instance, for $N=100$ the saddle of $W_g$ lies at $x=\ell+0.0228$.
+
+\emph{The bound \eqref{eq:G}} (\texttt{lemmaG\_check.py}). The exact right side of \eqref{eq:G} exceeds $\frac12N^2\log N$ by $1.900N^2$ at $N=100$, $1.606N^2$ at $N=200$, $1.339N^2$ at $N=1000$, $1.248N^2$ at $N=10^4$ and $1.232N^2$ at $N=3\cdot10^4$, and by at most $1.91N^2$ for $100\le N\le2000$, compared with $4N^2$ in Lemma~\ref{lem:gauss}.
+
+\emph{Figure~\ref{fig:flower}} (\texttt{figure\_flower.py}). The basins in panel (a) were computed by integrating the normalised field $X/|X|$ from the points of a $500\times500$ grid. The grid areas of the thirteen basins are $3.153$ for the central basin and between $3.140$ and $3.142$ for the petals, in agreement with the value $\pi$ given by the Green formula argument of \cite[\S1]{NSV07}.
+
+\emph{Monte Carlo data} \cite[\S11]{Iva}. In $8000$ samples of the GEF, the number $N$ of neighbours of the basin of a typical zero never exceeded $6$, and $\P(N=n)$ for $n=1,\dots,6$ was estimated as $0.02536$, $0.38438$, $0.49134$, $0.09594$, $0.00296$ and $1.7(4)\cdot10^{-5}$. By \cite[Proposition~6.3]{Iva} this is also the law of $N_0$. The values of $\log\P(N_0=n)$ for $n=3,4,5,6$ are $-0.71$, $-2.34$, $-5.82$ and $-10.96$, with second differences of about $-1.8$ and $-1.7$, so that $\log\P(N_0=n)\approx-0.9n^2+O(n)$ in this range. Four values cannot distinguish $n^2$ from $n^2\log n$, or exclude a later change of behaviour, but they show no sign of the much slower decay that would make Theorem~2 sharp.
+
+\section{The remaining gap}\label{sec:gap}
+
+By \eqref{eq:gap}, $\gamma(N)$ lies between $c\sqrt N(\log N)^{3/2}-\log C$ and $\frac12N^2\log N+4N^2$. Its order, which is what Question~12.4 asks for, remains open. We record what we can say. Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved.
+
+\subsection{The limits of the area argument}
+Lemma~\ref{lem:area} uses only that the $N_0+1$ basins are disjoint, have area $\pi$ and touch $B(a_0)$. A set of area $\pi$ and diameter $\rho$ can come within distance $1$ of about $\rho^2$ unit cells, for instance as a thin tentacle that winds through a disc of radius $\rho$. So area and diameter alone cannot exclude $N$ neighbours of a basin of diameter about $\sqrt N$, and Theorem~2 is the best that this argument gives. Moreover, by Remark~\ref{rem:upper}(ii), long basins also occur in the flower, whose probability is $\exp(-\frac12N^2\log N(1+o(1)))$ (Remark~\ref{rem:kri}). So in the only mechanism we know, it is not the diameter of the basins that makes a large $N_0$ expensive.
+
+\subsection{What a basin with many neighbours contains}
+Let $f\in\cP_0$ be such that $0$ lies in a basin and $N_0\ge N$. By Lemma~\ref{lem:NS} there are $N$ distinct saddles $s_1,\dots,s_N$, each with one descending separatrix terminating at $a_0$ and the other at the sink of a neighbour; a saddle serves at most one neighbour, since it has only two descending separatrices. Without its starting point, a separatrix that terminates at $a_0$ lies in $B(a_0)$. If the $s_k$ have pairwise distances at least $1$, then the union of these $N$ separatrices and $a_0$ is a connected subset of $\overline{B(a_0)}$ of length at least $\frac12(N-1)$, because the discs $D(s_k,\frac12)$ are disjoint and at most one of them contains $a_0$. So either many of the saddles $s_k$ crowd into a few unit discs, or $B(a_0)$, a set of area $\pi$, contains a connected union of gradient curves of length of order $N$.
+
+\subsection{Two estimates that would help}
+This dichotomy suggests two estimates, neither of which we can prove.
+\begin{itemize}
+\item[(M1)] \emph{Saddle overcrowding:} the probability that $U$ has at least $m$ saddles in a disc $D(w,1)$ is at most $C\exp(-cm^\kappa)$, for some $\kappa>0$. Saddles are zeros of the non-holomorphic function $f'-\bar zf$, so Krishnapur's method \cite{Kri06}, which uses analyticity, does not apply directly. By analogy with the zeros one expects $\kappa=2$, up to logarithms.
+\item[(M2)] \emph{A length version of the long gradient curve theorem:} the probability that $\overline{B(a_0)}$ contains $m$ points with pairwise distances at least $1$ is at most $C\exp(-cm^\alpha)$, for some $\alpha>\frac12$. The exponent $\alpha=\frac12$, up to logarithms, follows from \cite[Theorem~1.3]{NSV07}, since such a set of points has diameter of order at least $\sqrt m$. We have not checked whether the method of \cite[\S6]{NSV07}, or the deterministic length and area estimate of \cite[\S8.1]{NSV07}, gives $\alpha>\frac12$.
+\end{itemize}
+\emph{Heuristic.} Assume (M1) and (M2), and fix $\theta\in(0,1)$. If some unit disc contains at least $N^\theta$ of the saddles $s_k$, then (M1) applies with $m=N^\theta$, after a union bound over the position of the disc. Otherwise a maximal $1$-separated subset of $\{s_1,\dots,s_N\}$ has at least $N^{1-\theta}$ points, all in $\overline{B(a_0)}$, and (M2) applies with $m=N^{1-\theta}$. The choice $\theta=\alpha/(\kappa+\alpha)$ would give $\gamma(N)\gtrsim N^{\kappa\alpha/(\kappa+\alpha)}$ up to logarithms, for instance $N^{2/3}$ if $\kappa=2$ and $\alpha=1$. In this argument neither estimate alone improves Theorem~2, and a multi-scale version would be needed to go further.
+
+\subsection{What would close the gap}
+To determine the order of $\gamma(N)$ one needs, besides an improvement of Theorem~2 along these lines, to decide whether configurations in which the sinks of the neighbours spread over a large region, such as a long basin decorated with many small neighbours, can be cheaper than the flower. By Remark~\ref{rem:kri}, only such configurations can beat the exponent $\frac12N^2\log N$, if the statement there holds. We looked at two candidates (heuristically). The long basins behind the lower bound of \cite[Theorem~1.3]{NSV07} (Section~9 there) have tentacles stacked side by side, each adjacent to only about two others. A thin valley of $B(a_0)$ running past a chain of $N$ zeros is constrained by $\Delta U=-2$: along a straight valley floor, where $U$ is convex in the transverse direction, $U$ is concave with second derivative at most $-2$ along the floor, so it drops at least quadratically with the length of the floor. We could not decide whether such configurations cost $\exp(-O(N\,\mathrm{polylog}\,N))$ or necessarily $\exp(-cN^2)$. We do not have a conjecture: both $\gamma(N)\asymp N^2\log N$, which would make the flower optimal, and $\gamma(N)=N^{1+o(1)}$ are consistent with everything proved here, and the Monte Carlo data of Section~\ref{sec:numerics} only weakly favour quadratic growth for small $N$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HKPV09}
+
+\bibitem[HKPV09]{HKPV09}
+J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Providence, RI, 2009.
+
+\bibitem[Iva]{Iva}
+P.~Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, companion preprint, 2026.
+
+\bibitem[Kri06]{Kri06}
+M. Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423, arXiv:math/0510588.
+
+\bibitem[NS10]{NS10}
+F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484.
+
+\bibitem[NSV07]{NSV07}
+F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[ST04]{ST04}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
+
+\end{thebibliography}
+
+\end{document}

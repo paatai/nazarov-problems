@@ -24,7 +24,9 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Littlewood conjecture and non-harmonic Fourier series).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275; no arXiv version \cite{N95}. (The author's draft is titled ``Some remarks on the Smith--Pigno--McGehee proof of Littlewood's conjecture''.) \S1 (``Smith--Pigno--McGehee inequality for `well-separated' exponents''), first paragraphs.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial, the question remains open: it is equivalent to
+$\lim_{\Delta\downarrow1}c(\Delta)>0$ for Nazarov's best constants $c(\Delta)$; any admissible constant at $\Delta=1$ satisfies
+$c\le\frac1{2\pi}$; Nazarov's diagonal-dominance step fails at $\Delta=1$; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -58,16 +60,61 @@ for all $N$, all real $\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Partial results; Nazarov's question remains open.} For $\Delta\ge1$ let $C(\Delta)$ be the largest $c$ such that
+$\int_{-1/2}^{1/2}|\sum_{j=1}^Na_je^{2\pi i\lambda_jt}|\,dt\ge c\sum_{j=1}^N|a_j|/j$ for all $N$, all real
+$\lambda_1<\dots<\lambda_N$ with $\lambda_{j+1}-\lambda_j\ge\Delta$ and all $a_j\in\C$; let $C_N(\Delta)$ be the same for fixed $N$,
+and let $C_\Z$ be the McGehee--Pigno--Smith constant (all $\lambda_j\in\Z$). By rescaling, the best constant in Nazarov's inequality on
+$[-\frac\Delta2,\frac\Delta2]$ is $c(\Delta)=\Delta\,C(\Delta)$, and the question asks whether $C(1)>0$.
+\begin{itemize}
+\item[(i)] \emph{Reduction to $\Delta\downarrow1$.} $C_N(1)\ge1/(2H_N)$, $H_N=\sum_{j=1}^N\frac1j$; this is a direct consequence of
+Ingham's inequality $\int_{-1/2}^{1/2}|\sum_ja_je^{2\pi i\lambda_jt}|\,dt\ge\frac12\max_j|a_j|$ for $1$-separated $\lambda_j$
+\cite{Ing50}. The functions $C$ and $C_N$ are non-decreasing and right-continuous in $\Delta$, and $C(\Delta)\le C_\Z$. Hence
+$C(1)=\lim_{\Delta\downarrow1}C(\Delta)=\lim_{\Delta\downarrow1}c(\Delta)$: the answer is positive if and only if Nazarov's constants
+$c(\Delta)$ stay bounded away from $0$ as $\Delta\downarrow1$. (These facts are elementary.)
+\item[(ii)] \emph{Upper bounds.} $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$; so if the inequality holds at $\Delta=1$ with a
+constant $c$, then $c\le\frac1{2\pi}$. Also $C_\Z\le\frac1\pi$, a quantitative form of the classical sharpness of the constant $\pi$
+in Hardy's inequality \cite{Du}. In the Littlewood case $a_j=1$, the progression $\lambda_j=j(2-2/\log N)$ gives
+$\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt\le\frac2{\pi^2}\log N+O(\log\log N)$, about half the $L^1$ norm of the
+Dirichlet kernel; so a bound $c\log N$ at $\Delta=1$ would force $c\le\frac2{\pi^2}$.
+\item[(iii)] \emph{Nazarov's diagonal-dominance step fails at $\Delta=1$.} For $\Delta>1$ his proof starts from a window $\varphi$ on
+$[-\frac\Delta2,\frac\Delta2]$ with $\hat\varphi(0)=1$ and
+$\sum_{j\ne j_0}|\hat\varphi(\lambda_j-\lambda_{j_0})|\,\frac{j_0}{j}\le1-\eta$ for every $j_0$ (frequencies labelled
+$J+1,\dots,J+N$), with $\eta>0$ independent of the frequencies. At $\Delta=1$ this fails on the $1$-separated sets
+$\{0,1,\dots,M-1\}\cup\{M+\theta,\dots,2M-1+\theta\}$, $0<\theta<1$: for every $\eta>0$ and $B\ge1$ there is $M_0$ such that it
+fails for all $M\ge M_0$, all $J\ge0$ and all windows $\varphi$ on $[-\frac12,\frac12]$ with $\hat\varphi(0)=1$ and
+$\|\varphi\|_\infty\le B$; in particular it fails for every fixed window. This concerns one step of one proof; it does not show that
+$C(1)=0$.
+\end{itemize}
+\textbf{Open:} Nazarov's question, whether $C(1)>0$, and its Littlewood case; we do not even know whether the infimum of
+$\int_{-1/2}^{1/2}|\sum_{j=1}^Ne^{2\pi i\lambda_jt}|\,dt$ over $1$-separated $N$-point sets tends to infinity (Ingham's inequality
+gives $\ge\frac12$).
+\end{quote}
+Mechanism: for a $1$-periodic $P$ and $g=2-2\varepsilon$, $0<\varepsilon\le\frac12$, one has
+$\int_{-1/2}^{1/2}|P(gt)|\,dt=\frac1g\bigl[\int_0^1|P|+\int_{\varepsilon\le|s|\le1/2}|P(s)|\,ds\bigr]$, so dilating by $g$ close
+to $2$ a polynomial whose $L^1$ mass concentrates near $s=0$ (the Dirichlet kernel, or the square of
+$\sum_{k<N}(k+1)^{-1/2}e^{2\pi iks}$, which is near-extremal for Hardy's inequality) roughly halves the ratio. Item (iii) rests on
+an endpoint lemma: a measure $\mu$ on $[-\frac12,\frac12]$ with $\sum_k|\hat\mu(k)|<\infty$ and $\sum_{n\ge1}|\hat\mu(n+\theta)|<\infty$
+for some $\theta\notin\Z$ satisfies $|\hat\mu(0)|\le\sum_{k\ne0}|\hat\mu(k)|$, so the margin $\eta$ is lost in the limit $M\to\infty$.
+Numerical minimization for $N\le128$ (evidence only, not proof) gives ratios that decrease slowly, from about $0.43$ to about $0.26$,
+attained by tapered dilations of the integers with gaps between $1.58$ and $1.98$; these values are compatible both with $C(1)>0$ and
+with $C(1)=0$.
+
+\noindent Audit record: \texttt{targets/mps-inequality/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/mps-inequality/}.
 
 \begin{thebibliography}{99}
 \bibitem{N95} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~2, 265--275.
 \bibitem{MPS} O.~C.~McGehee, L.~Pigno, B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann.\ of Math.\ (2) \textbf{113} (1981), no.~3, 613--618.
 \bibitem{Kon} S.~V.~Konyagin, \emph{On the Littlewood problem}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{45} (1981), no.~2, 243--265 (Russian).
 \bibitem{Ing} A.~E.~Ingham, \emph{Some trigonometrical inequalities with applications to the theory of series}, Math.\ Z.\ \textbf{41} (1936), 367--379.
+\bibitem{Ing50} A.~E.~Ingham, \emph{A further note on trigonometrical inequalities}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{46} (1950), no.~4, 535--537.
 \bibitem{JKS} P.~Jaming, K.~Kellay, C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math.\ Ann.\ \textbf{389} (2024), no.~2, 1939--1961, DOI 10.1007/s00208-023-02692-w, arXiv:2303.10919.
 \bibitem{JKSW} P.~Jaming, K.~Kellay, C.~Saba, Y.~Wang, \emph{On $L^1$-norms for non-harmonic trigonometric polynomials with sparse frequencies}, J.\ Fourier Anal.\ Appl.\ \textbf{31} (2025), Paper No.~23, DOI 10.1007/s00041-025-10156-9, arXiv:2409.07093.
 \bibitem{JS} P.~Jaming, C.~Saba, \emph{From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities}, Adv.\ Pure Appl.\ Math.\ \textbf{15} (2024), no.~3, 12--76, arXiv:2311.17714.
 \bibitem{Als} A.~E.~Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, arXiv:2612.03970 (2026), unrefereed preprint.
+\bibitem{Du} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics, vol.~38, Academic Press, New York and London, 1970.
 \end{thebibliography}
 \end{document}

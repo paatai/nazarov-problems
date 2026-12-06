@@ -7,10 +7,10 @@ N = 100
    T: max W_x (<0)                            -1.042921
    T top: min W_y (>0)                         1.013246
    arc: min <gradW,v>/N                        0.574427
-   D_a: min |g'|/(|z||g|)                      233.412561
+   Delta: min |g'|/(|z||g|)                    233.412561
    |v|=1: min |e^v-1|                          0.632121
    annulus: min W_x (= Re B - |z|^2) (>0)      0.501121
-   model saddle x_* - x_c                      0.022765
+   model saddle x_* - ell                      0.022765
 N = 150
    box: max W_xx (<0)                         -0.245747
    box: min W_yy (>0)                          0.242682
@@ -20,10 +20,10 @@ N = 150
    T: max W_x (<0)                            -1.040208
    T top: min W_y (>0)                         1.001107
    arc: min <gradW,v>/N                        0.576955
-   D_a: min |g'|/(|z||g|)                      349.819324
+   Delta: min |g'|/(|z||g|)                    349.819324
    |v|=1: min |e^v-1|                          0.632121
    annulus: min W_x (= Re B - |z|^2) (>0)      0.493719
-   model saddle x_* - x_c                      0.017311
+   model saddle x_* - ell                      0.017311
 N = 300
    box: max W_xx (<0)                         -0.243998
    box: min W_yy (>0)                          0.242408
@@ -33,10 +33,10 @@ N = 300
    T: max W_x (<0)                            -1.038447
    T top: min W_y (>0)                         0.989163
    arc: min <gradW,v>/N                        0.579471
-   D_a: min |g'|/(|z||g|)                      699.016660
+   Delta: min |g'|/(|z||g|)                    699.016660
    |v|=1: min |e^v-1|                          0.632121
    annulus: min W_x (= Re B - |z|^2) (>0)      0.485221
-   model saddle x_* - x_c                      0.010416
+   model saddle x_* - ell                      0.010416
 N = 1000
    box: max W_xx (<0)                         -0.242708
    box: min W_yy (>0)                          0.242216
@@ -46,10 +46,10 @@ N = 1000
    T: max W_x (<0)                            -1.038305
    T top: min W_y (>0)                         0.980916
    arc: min <gradW,v>/N                        0.581226
-   D_a: min |g'|/(|z||g|)                      2328.559292
+   Delta: min |g'|/(|z||g|)                    2328.559292
    |v|=1: min |e^v-1|                          0.632121
    annulus: min W_x (= Re B - |z|^2) (>0)      0.478079
-   model saddle x_* - x_c                      0.003995
+   model saddle x_* - ell                      0.003995
 N = 10000
    box: max W_xx (<0)                         -0.242192
    box: min W_yy (>0)                          0.242142
@@ -59,7 +59,7 @@ N = 10000
    T: max W_x (<0)                            -1.038938
    T top: min W_y (>0)                         0.977760
    arc: min <gradW,v>/N                        0.581902
-   D_a: min |g'|/(|z||g|)                      23279.723754
+   Delta: min |g'|/(|z||g|)                    23279.723754
    |v|=1: min |e^v-1|                          0.632121
    annulus: min W_x (= Re B - |z|^2) (>0)      0.474607
-   model saddle x_* - x_c                      0.000557
+   model saddle x_* - ell                      0.000557

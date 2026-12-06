@@ -2829,7 +2829,7 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — DKNPS theorems extended to countable atomic weights with exponential moments; an exponential upper tail is necessary for the rate e^{−δn}'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — DKNPS theorems (exponentially many maximal paths with probability ≥ 1 − e^{−δn}) extended to countable atomic weights with E e^{t|ω|} < ∞; an exponential upper tail is necessary for this rate (for integrable weights); lower-tail condition open'
   openness_file: catalog/openness/G_prob_comb.md
   target: lpp-weights
 - id: N212

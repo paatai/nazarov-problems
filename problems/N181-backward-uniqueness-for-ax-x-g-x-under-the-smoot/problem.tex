@@ -26,7 +26,9 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial: backward uniqueness for real-analytic $\cG$
+and every bounded self-adjoint $A$, including NZ's bilinear model for small solutions; the general smooth case is open; paper final
+(passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -52,11 +54,57 @@ Assume (1.2). Let $x_1,x_2\in L^\infty((0,\infty);\bH)$ be weak $L^2_{loc}$ solu
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Partial answer.} Let $A$ be any bounded self-adjoint operator on $\bH$ (no sign, injectivity or compactness is assumed), let
+$\cG$ satisfy (1.2), and put $\gamma=\sup_x\|D_x\cG\|\le\frac14$, $K=\frac{1+\gamma}{1-\gamma}$.
+\begin{itemize}
+\item[(A)] \emph{Analyticity in time} (Theorem~A). Let $x\in L^\infty((0,\infty);\bH)$ be a weak $L^2_{loc}$ solution of (1.1),
+$\varepsilon=\|x\|_{L^\infty}$, and suppose that $\|D^l\cG(z)\|\le C_\cG\,l!\,\rho^{-l}$ for all $l\ge2$ and all $z$ in a closed ball
+containing the values of $x$. Then for all $t>0$ and $k\ge1$
+\[
+\|x^{(k)}(t)\|\le\sqrt2\,\varepsilon K\,k!\,Q^{k-\frac12}k^{-\frac32}\,t^{-k},\qquad
+Q=40+12800\,\zeta(\tfrac32)^2K^2\Bigl(\frac\varepsilon\rho\Bigr)^2\Bigl(1+\frac{C_\cG}\rho\Bigr)^2,
+\]
+so $x$ is real-analytic on $(0,\infty)$ and its Taylor series at $t$ converges for $|h|\le t/(4Q)$. The constant $Q$ does not depend
+on $A$, and the bounds are optimal up to a factor $C^kk^{O(1)}$, already for $\cG=0$.
+\item[(B)] \emph{Backward uniqueness for analytic nonlinearities} (Corollaries~B,~B$'$). If two bounded weak solutions agree on
+$(t',\infty)$ and $\cG$ satisfies such Cauchy estimates on closed balls containing the values of each of them, then they agree on
+$(0,\infty)$. If the estimates hold only on $\{\|z\|\le r\}$, the solutions agree after the first time from which both stay in this ball.
+\item[(C)] \emph{The abstract bilinear model of NZ} (Corollary~C). For $\cG(x)=B(x,x)$ with $B$ a bounded bilinear map, not necessarily
+symmetric (so $D\cG$ need not be self-adjoint), backward uniqueness holds for weak $L^2_{loc}$ solutions with
+$\operatorname{ess\,sup}_t\|x_i(t)\|<1/(48\|B\|)$, and holds on $(T,\infty)$ for solutions that are this small only for $t>T$. NZ's
+reduction of the Boltzmann equation to this model is used as stated there, not re-examined.
+\end{itemize}
+The linear case $\cG=L$ with $\|L\|<1$ also holds, for every bounded self-adjoint $A$ and all weak $L^2_{loc}$ solutions, by the
+Fourier--Laplace transform method of Lyubi\v{c} \cite{Ly} and Agmon--Nirenberg \cite{AN}. For injective $A$ it follows from their theorem,
+and the cases $L=0$, $A$ with closed range, $A\le0$, and $A\ge0$ injective were known \cite{NZ,Iv}; the result is new, if at all, only in
+this generality.
+
+\textbf{Open:} the Question for general $\cG$ satisfying (1.2). In a counterexample with extinction time $t_*$, the difference
+$x_1-x_2$ would vanish to infinite order at $t_*$, and $\cG$ would satisfy Cauchy estimates on no closed ball centred at $0$ whose
+radius exceeds $\sup_{t\ge t_*}\|x_1(t)\|$. The Question would follow from backward uniqueness for the linear equation
+$\frac{d}{dt}(Ae)=-(I-P(t))e$ with a $C^\infty$, not necessarily self-adjoint coupling, $\|P(t)\|\le\frac14$; this linear problem is
+also open.
+\end{quote}
+Mechanism: the energy estimates of NZ never use the sign of $A$, and they are run here for all derivatives with factorial bookkeeping
+(Fa\`a di Bruno's formula, weighted Taylor coefficients). The operator $A$ is never inverted: the identity
+$\frac{d}{dt}\langle Ax^{(k)},x^{(k)}\rangle=2\langle Ax^{(k+1)},x^{(k)}\rangle$ and the differentiated equation give a coercive term
+$-2(1-\gamma)\|x^{(k)}\|^2$, which also controls the components in $\ker A$; so $Q$ does not depend on $A$. Backward uniqueness then
+follows from the identity theorem for real-analytic functions, and (C) from a cut-off that makes $B(x,x)$ satisfy (1.2) globally without
+changing it near the values of the solutions.
+
+\noindent Audit record: \texttt{targets/smooth-backward-uniqueness/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Analyticity in time and
+backward uniqueness for a degenerate evolution equation} (\texttt{paper/smooth-backward-uniqueness/main.pdf}; passed two independent
+paper audits).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
 \bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
+\bibitem{Ly} Yu.~I.~Lyubi\v{c}, \emph{Conditions for the uniqueness of the solution to Cauchy's abstract problem}, Dokl.\ Akad.\ Nauk SSSR \textbf{130} (1960), no.~5, 969--972 (Russian); English transl., Soviet Math.\ Dokl.\ \textbf{1} (1960), 110--113.
+\bibitem{AN} S.~Agmon, L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm.\ Pure Appl.\ Math.\ \textbf{16} (1963), 121--239.
+\bibitem{Iv} P.~Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a degenerate evolution equation}, companion preprint (2026), \texttt{paper/backward-uniqueness/main.pdf}.
 \end{thebibliography}
 \end{document}
