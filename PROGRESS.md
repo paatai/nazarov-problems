@@ -157,3 +157,4 @@
 - 2026-12-06 07:13 PT — cww paper: audit 1 re-review PASS WITH MINOR REVISIONS (state that 'p = 21 largest' is conditional on (N7)); applied; round-2 confirmation launched.
 - 2026-12-06 07:15 PT — FOURTEENTH FINAL PAPER: paper/cww-constant (17 pp.) passed two independent paper audits (audit 2 re-review PASS; audit 1 PASS after round 2). N033, N034 updated (paper final).
 - 2026-12-06 07:18 PT — lpp-weights hostile audit: Theorem A VALID WITH FIXES (cosmetic), Prop B VALID; novelty NEW. Blind reconstruction pending.
+- 2026-12-06 07:21 PT — FIFTEENTH FINAL PAPER: paper/lp-boundary (21 pp.) passed two independent paper audits (both re-reviews PASS). N218 updated (paper final).
