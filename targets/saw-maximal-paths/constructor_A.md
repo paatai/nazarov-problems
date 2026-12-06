@@ -135,7 +135,7 @@ D(σ) ≥ ω_y − g. This holds automatically if g ≥ ω_y, e.g. if the corrid
 Assume now π ∈ Π_max(ω'). Then:
 (c) y is a bifurcation of π in ω';
 (d) every σ ∈ Π_max(ω') with y ∈ σ lies in Π_max(ω);
-(e) every σ ∈ Π_max(ω') that contains the consecutive triple (π_{k−1}, y*, π_{k+1}) is either in Π_max(ω), or equals σ̃^{y}
+(e) every σ ∈ Π_max(ω') that contains π_{k−1}, y*, π_{k+1} consecutively (in either order) is either in Π_max(ω), or equals σ̃^{y}
 (switch at y) for some σ̃ ∈ Π_max(ω) that passes through (π_{k−1}, y, π_{k+1});
 (f) every other σ ∈ Π_max(ω') ("unexplained") satisfies y ∉ σ, does not contain (π_{k−1}, y*, π_{k+1}) consecutively, and
 D(σ) + ℒ(σ) = ω_y.
@@ -243,7 +243,7 @@ and I is convex and continuous on [Eω, 1], we get γ ∈ (Eω, 1) and I(γ) = l
 By the law of large numbers for the maximum of a branching random walk (Hammersley 1974, Kingman 1975, Biggins 1977;
 there is no extinction here), M^𝕋_n / n → γ a.s.
 
-Fix ε > 0 and let N := #{paths with W ≥ (γ − ε)n}. Chernoff's bound gives
+Fix ε > 0 with γ − 2ε > Eω, and let N := #{paths with W ≥ (γ − ε)n}. For n ≥ γ/ε, Chernoff's bound gives
 E N ≤ 2d b^{n−1} e^{−(n+1) I(γ − 2ε)} ≤ C e^{η n}, with η = η(ε) := log b − I(γ − 2ε), and η(ε) → 0 as ε → 0.
 
 Choose ε with η(ε) < (δ ln 2)/2. Then
@@ -322,3 +322,112 @@ recorded only to delimit where the difficulty lies.
 - S9–S11: comparison identity, the neutralising surgery, and the end reservoir.
 - S12–S13: obstructions (combs; tree no-go).
 - S14: d = 2 with a dominant top value, Q1 ⟺ (Sat).
+
+## 6. Missing lemmas and the conditional assembly
+Fix R ≥ 2. A free turn y = π_k of π ∈ SAW_n is *R-clean* if R < k < n − R and π ∩ B_R(y) = {π_{k−r}, …, π_{k+r'}} is a single
+strand of π, where B_R(y) := y + {−R,…,R}^d.
+
+**(ML-A) Abundance.** For every δ_2 > 0 there is c = c(δ_2) > 0 such that, with probability ≥ 1 − e^{−cn}, on {M_n ≤ (1−δ_2)n}
+some π ∈ Π_max has ≥ cn R-clean free turns y with g_y := Σ_{z∈π∩B_R(y)∖{y}}(1 − ω_z) ≥ ω_y.
+
+**(ML-B) Locality.** Let S be a set of such turns of π, pairwise at ℓ^∞-distance > 2R + 2, with ω_y > ω_{y*} for y ∈ S. Let
+ω' be obtained by applying Φ^N in every box B_R(y), y ∈ S. Then the map (ω, π, S) ↦ ω' is SAW-local with K = K(R, d) options
+(Definition S6).
+
+**Theorem S15 (conditional).** (Sat) + (ML-A) + (ML-B) ⇒ Q1. [conditional on (Sat), (ML-A), (ML-B)]
+
+*Proof.* The near-saturated part {M_n > (1−δ_2)n} is Lemma S8. On ℰ := {M_n ≤ (1−δ_2)n, |Π_max| ≤ 2^{δn}} ∩ {(ML-A) holds}:
+1. Fix π as in (ML-A). By S4, at most (2d+1)δn of its turns are bifurcations, so at least cn/2 of its clean turns have
+   ω_y > ω_{y*}. Greedily pick c'n of them that are pairwise far apart.
+2. Let 𝒮(ω) := {(π, S) : |S| = δn}. Then |𝒮(ω)| ≥ C(c'n, δn) ≥ (c'/δ)^{δn}.
+3. The surgery changes at most |B_R|δn sites, so ε ≥ p_min^{|B_R|δn}.
+4. By (ML-B) and S7, |𝒯(ω')| ≤ 2^{(2d+3+log_2 K)δn}.
+5. Lemma S5 with ℰ' = everything gives P(ℰ) ≤ [2^{2d+3}K p_min^{−|B_R|} δ/c']^{δn} ≤ e^{−δn} for δ small.
+
+Part of (L1) holds unconditionally. Granted π ∈ Π_max(ω'), every bifurcation of π in ω' outside S is a bifurcation in ω.
+Indeed, consider a free turn z ∉ S of π:
+- if z ∈ C_y, then ω'_z = 1 > 0 = ω'_{z*} when z* ∈ B_y ∖ π;
+- if z ∉ ∪B and z* ∈ B_y, then ω'_{z*} = 0, so ω_z = 0 = ω_{z*};
+- if z ∈ C_y and z* ∉ ∪B, then ω'_{z*} = 1 forces ω_z = ω_{z*} = 1.
+For the other parts (π ∈ Π_max(ω') and (L2)), S10(c)–(f) and S11 prove what concerns walks through y, switches, and
+single-detour competitors with free endpoints. The rest is (ML-B). ∎
+
+**What is known about (ML-A) and (ML-B).**
+- Combs (O1) show that a SAW of high weight may have no free turn at all, and that entropy cannot rule this out. This is
+  why (ML-A) is stated for *some* maximal SAW. No proof is known, and DKNPS's slab argument (O5) does not transfer.
+- (ML-B) is proved in S10 and S11 for the competitors that pass through y, use the switch, or make one detour inside B with
+  a free endpoint. Missing: competitors that cross B several times or skip corridor sites of weight 1, and trapped
+  endpoints.
+
+**Smallest concrete missing lemma (recommended next target).** In view of S14, the cleanest open statement is
+
+**(ML-Sat)** d = 2, ν({max Θ}) ≥ 0.99: there is δ > 0 with
+P(an open SAW of n steps from 0 exists and there are at most 2^{δn} of them) ≤ e^{−δn}, where "open" means ω = max Θ.
+
+By S14, (ML-Sat) is *equivalent* to Q1 for all such laws. It is a statement about highly supercritical site percolation
+alone, and it already contains the closed-turn difficulty (Remark 3 in §5.1).
+
+## 7. Numerics [numerical]
+Program `code_A/saw_max.c`: exact depth-first enumeration of all maximal point-to-anywhere SAWs in d = 2, with
+branch-and-bound pruning. Scripts: `run_A.sh`, `run_A2.sh`, `summarize.py`; raw outputs `out_law*_n*.txt`; table
+`summary_A.txt`. Turn statistics refer to the first maximal SAW found in DFS order. "maxbif" and "minbif" are the maximum
+and minimum, over all maximal SAWs, of the number of bifurcations.
+
+| law | n | samples | median log₂|Π_max|/n | P(|Π_max| = 1) | free/turns | E maxbif/n | P(maxbif = 0) | P(minbif = 0) |
+|---|---|---|---|---|---|---|---|---|
+| Bern(1/2) | 20 / 40 / 60 | 200 / 200 / 40 | 0.46 / 0.38 / 0.37 | 0.01 / 0.01 / 0 | 0.76 / 0.70 / 0.67 | 0.28 / 0.25 / 0.25 | 0.03 / 0.01 / 0 | 0.78 / 0.60 / 0.50 |
+| Bern(0.2) | 20 / 30 / 36 | 200 / 100 / 20 | 0.30 / 0.27 / 0.28 | 0.01 / 0 / 0 | 0.81 | 0.23 / 0.22 / 0.22 | 0.02 / 0 / 0 | 0.36 / 0.22 / 0.05 |
+| Bern(0.8) | 20 | 100 | 1.15 | 0 | 0.95 | 0.78 | 0 | 1.00 |
+| unif{0,1,2} | 20 / 40 / 60 | 200 / 100 / 20 | 0.20 / 0.16 / 0.14 | 0.04 / 0.02 / 0 | 0.78 / 0.73 / 0.77 | 0.12 / 0.10 / 0.10 | 0.13 / 0.06 / 0 | 0.66 / 0.41 / 0.10 |
+| {0:.5, 1:.3, 3:.2} | 20 / 30 / 40 | 200 / 100 / 20 | 0.13 / 0.14 / 0.11 | 0.11 / 0.02 / 0 | 0.80 / 0.82 / 0.77 | 0.09 / 0.10 / 0.08 | 0.20 / 0.06 / 0 | 0.47 / 0.29 / 0.15 |
+
+Observations:
+1. |Π_max| grows exponentially at these sizes for all five laws. The median rate decreases slowly with n, a finite-size
+   effect that cannot be extrapolated reliably from n ≤ 60. Uniqueness becomes rare: P(|Π_max| = 1) → 0.
+2. Some maximal SAW has linearly many bifurcations: E maxbif/n ≈ 0.08–0.28, and P(maxbif = 0) → 0. This is consistent with
+   the DKNPS mechanism and with (ML-A) in its "some maximal SAW" form.
+3. Many maximal SAWs have **no** bifurcation at all: P(minbif = 0) ≈ 0.1–0.8, and it equals 1 for Bern(0.8), where a straight
+   all-ones segment is typically maximal. So statements about *every* maximal SAW are false at these sizes, as O1 suggests.
+4. Closed turns are a minority but are not rare: 5–33% of the turns of the first maximal SAW.
+5. Bern(1/2) is near-saturated at these sizes (mean M_n/n ≈ 0.985). Bern(0.8) is in the supercritical-top regime of S14
+   (0.8 > p_c^{site}(ℤ²) ≈ 0.593, though not ≥ 0.99); there log₂|Π_max|/n ≈ 1.15, consistent with (Sat).
+6. Bern(0.2) at n = 40 was stopped after 3 samples (about 2 minutes per sample); those values are only in `summary_A.txt`.
+
+## 8. Ledger
+| Claim | Where | Tag |
+|---|---|---|
+| Maximal SAWs: M_n ≥ μn, ≥ κ_0 n turns (failure ≤ e^{−κ_0 n}) | S1–S3 | [proved] |
+| k bifurcations ⇒ 2^{⌈k/(2d+1)⌉} maximal SAWs | S4 | [proved] |
+| Multi-valued map principle; counting for maps that are SAW-local with K options | S5–S7 | [proved] |
+| (Sat) ⇒ near-saturated bound | S8 | [proved] |
+| Comparison identity; neutralising surgery (c)–(f); end reservoir | S9–S11 | [proved] |
+| Combs: F_n ≥ φ^{n−2} SAWs with all turns closed | S12 | [proved] |
+| DKNPS surgery breaks maximality; neutralising surgery creates non-switch ties | E1, E2 | [proved] + brute-force check |
+| Tree no-go when (2d−1)q < 1 | S13 | [proved] (cites the BRW LLN) |
+| d = 2, ν({max}) ≥ 0.99: P(M_n ≤ n+1−m) ≤ 40^{−(m−1)}, and Q1 ⟺ (Sat) | S14 | [proved] (cites the outer-boundary lemma, BK) |
+| (Sat) when (2d−1)q < 1 or q < p_c | §5.2 | [proved] (second case cites subcritical sharpness) |
+| (Sat) + (ML-A) + (ML-B) ⇒ Q1 | S15 | [conditional on (Sat), (ML-A), (ML-B)] |
+| Q1 | — | open |
+
+## 9. Summary
+**Statement chosen.** Q1, point-to-anywhere: for i.i.d. weights with finite support Θ on ℤ^d (d ≥ 2) and SAWs of exactly n
+steps from 0, there is δ > 0 with P(|Π^{(n)}_max| ≤ 2^{δn}) ≤ e^{−δn}.
+
+**Proved.**
+1. The parts of DKNPS that transfer (S1–S8): many turns; bifurcations ⇒ exponentially many maximal SAWs; the counting
+   machinery; Lemma 10.
+2. The exact comparison identity and a neutralising surgery that does everything DKNPS need except locality (S9, S10).
+   In the point-to-anywhere problem, the endpoint absorbs length transfer for single-detour competitors (S11).
+3. Obstructions:
+   - combs: φ^n SAWs whose turns are all closed (S12);
+   - explicit configurations in which DKNPS's surgery destroys maximality, and the neutralising surgery creates non-switch
+     ties (E1, E2);
+   - a tree no-go showing that the 4-cycles of ℤ^d must be used (S13).
+4. New reduction (S14): in d = 2, for laws with P(ω = max Θ) ≥ 0.99, Q1 is equivalent to the percolation statement (Sat).
+5. Conditional assembly (S15): (Sat) + abundance of clean turns (ML-A) + locality of the neutralising surgery (ML-B) ⇒ Q1.
+
+**Main gap.** Closed turns and length transfer:
+- (ML-A): some maximal SAW has linearly many clean free turns; combs show this cannot come from entropy alone.
+- (ML-B): locality for competitors that cross the surgery box several times, and for trapped endpoints.
+- For dominant-top laws in d = 2, the single missing statement is (ML-Sat): exponentially many open SAWs, with failure
+  probability e^{−δn}.

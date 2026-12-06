@@ -65,20 +65,29 @@ without slab independence and (ii) a surgery robust to **length transfer** (a co
 site and shorten it elsewhere). (Q1-R) restricted path classes or weaker conclusions.
 
 ## 5. Forbidden / false routes (details and proofs in constructor_A.md)
-- Entropy/union-bound proofs that maximal SAWs have many free turns: in d = 2 there are ≥ c·φ^n SAWs of n steps
-  (φ = golden ratio) all of whose turns are closed ("combs"); entropy alone cannot force free turns.
-- DKNPS's final surgery (box around y: π ∪ {y*} ↦ max, rest ↦ min) is not local for SAWs: a competitor can detour inside the
-  box to visit y* in addition to all π-sites (extra length) and recover the length elsewhere at no cost.
-- Excursion exchange (replacing an excursion of π' by the piece of π) — changes length; not available.
+- Entropy/union-bound proofs that maximal SAWs have many free turns. In d = 2 there are F_n ≥ φ^{n−2} SAWs of n steps
+  (φ = golden ratio) all of whose turns are closed ("combs", Lemma S12), so entropy alone cannot force free turns unless the
+  large-deviation rate exceeds log φ.
+- DKNPS's final surgery (in a box around y: π ∪ {y*} ↦ max, rest ↦ min) can make π non-maximal for SAWs. A competitor visits
+  y, y* and all π-sites at the cost of two extra steps and drops two zero-weight sites elsewhere (Example E1, verified by
+  brute force).
+- The neutralising surgery (y, y* ↦ min, corridor ↦ max, rest ↦ min) keeps the good properties but creates maximal paths
+  that are not switches of old maximal paths (Example E2). In the point-to-anywhere problem these are explained via the
+  endpoint ("end reservoir", Lemma S11), except when the endpoint is trapped.
+- Excursion exchange (replacing an excursion of π' by the piece of π) changes the length, so it is not available.
+- Arguments using only path counts and independence along paths: they would also apply on the non-backtracking tree,
+  where the conclusion is false when (2d−1)·P(ω = max Θ) < 1 (Prop S13).
 
 ## 6. Claims ledger (constructor A; nothing audited yet)
-| # | Claim | Status |
+| # | Claim (constructor_A.md) | Status |
 |---|---|---|
-| C1 | SAW versions of Prop 3, Prop 4, Cor 5 (point-to-anywhere): every maximal SAW has ≥ κn turns w.p. ≥ 1 − e^{−κn} | [to prove] |
-| C2 | Compatibility: a maximal SAW with k bifurcations ⇒ |Π_max| ≥ 2^{⌈k/c_d⌉} | [to prove] |
-| C3 | Lemma 6 + generalized Lemma 8 for SAWs ("explained up to bounded local moves") | [to prove] |
-| C4 | Lemma 10 for SAWs | [to prove] |
-| C5 | Exact comparison identity for box surgeries; reduction of locality to local + length conditions | [to prove] |
-| C6 | Obstructions: combs; non-locality of DKNPS's surgery for SAWs (explicit configuration) | [to prove] |
-| C7 | Strongest partial result reachable (conditional theorem / special case) | [to prove] |
-| N | Exact counts of maximal SAWs, small n, d = 2 | [numerical, planned] |
+| C1 | S1–S3: M_n ≥ μn and every maximal SAW has ≥ κ_0 n turns, failure probability ≤ e^{−κ_0 n} | [proved] |
+| C2 | S4: a maximal SAW with k bifurcations ⇒ |Π_max| ≥ 2^{⌈k/(2d+1)⌉} | [proved] |
+| C3 | S5–S7: multi-valued map principle; counting for maps that are SAW-local with K options | [proved] |
+| C4 | S8: Lemma 10 for SAWs, (Sat) ⇒ near-saturated case | [proved] |
+| C5 | S9–S11: comparison identity; neutralising surgery (S10); end reservoir (S11) | [proved] |
+| C6 | S12 combs; E1, E2 explicit non-locality; S13 tree no-go | [proved] (E1/E2 also checked by brute force; S13 cites the LLN for the BRW maximum) |
+| C7a | S14: d = 2, P(ω = max Θ) ≥ 0.99 ⇒ (Q1 ⟺ (Sat)) | [proved] (cites the outer-boundary lemma and BK) |
+| C7b | S15: (Sat) + (ML-A) + (ML-B) ⇒ Q1, any finite Θ, any d | [conditional on (Sat), (ML-A), (ML-B)] |
+| Q1 | The target statement itself | open; smallest missing piece: (ML-Sat), equivalent to Q1 in the regime of C7a |
+| N | Exact enumeration of maximal SAWs, d = 2, n ≤ 60, five laws: exponential growth of |Π_max|, and some maximal SAW has linearly many bifurcations | [numerical] (`code_A/summary_A.txt`) |

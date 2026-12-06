@@ -16,4 +16,13 @@ Corollary (a cube Beckner inequality).
 - Lemma 2 also reproves the p = 3/2 theorem without a computer. Suggested addition: a cube Poincaré inequality with constant H_k'(R_k)^{p−1}.
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 09:40 PT (`blind_reconstruction.md`). Pending.
+- Launched 2026-12-06 09:40 PT; finished 10:49 PT (`blind_reconstruction.md`). (T1-2pt) M_p satisfies P117 (8) for all x ± a ≥ 0,
+  y, b ∈ ℝ^N, N ≥ 1, p ∈ (1,2): **VALID** (independent complete reconstruction, agreeing with Lemma 2 + §4). (T1) E M_p(f,|∇f|) ≤ (E f)^p
+  for all n, f ≥ 0, p ∈ (1,2): **VALID** (P117 Theorem 1.4).
+
+## Verdict (2026-12-06 10:58 PT)
+- **VERIFIED (hostile + blind):** Theorem 1 (a),(b) — the improved Beckner inequality E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all
+  p ∈ (1,2), via the two-point inequality; Lemma 2 (stochastic criterion), Lemma 3, §4 (i)–(iii), Corollary 4. Proposition 5 and Remark 6:
+  hostile VALID (explanatory; not reconstructed blind). Remark 7.3 (second proof for p ∈ [3/2,2) via duality): sketch completed by the
+  auditor (§5.3), not independently checked — may be mentioned only as a remark without claim.
+- Required fixes affecting validity: none.

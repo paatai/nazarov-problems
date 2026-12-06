@@ -71,24 +71,49 @@ some $t_0$; (S4) nowhere locally Lipschitz (non-differentiable on a dense set). 
 - The chord condition must hold for all pairs, including $t=\infty$ (the point $0$).
 
 ## 6. Claims ledger
-(All "[proved]" below = complete proof written in `constructor_A.md`, audit pending.)
+(All "[proved]" below = complete proof written in `constructor_A.md`. Audited by `audit_hostile.md` (no fatal error; its fixes F1–F6
+are applied in `constructor_A.md`) and, for N1–N4, by `blind_reconstruction.md`. Verification status per claim: §7.)
 - N0 [proved, NZ] $H^1_{loc}$ + exponential decay under (H$_{1/4}$).
 - N1 [proved, constructor_A §2, Theorem 1; numerics `code_A/check_shells.py`] Main theorem: $A=\mathrm{diag}(2^{-n})_{n\ge0}$; for all
   $\gamma,\varepsilon>0$ an explicit $x$ and $\mathcal G$ with (H$_\gamma$), $\|x(t)\|\le\varepsilon e^{-t}$, equation at every $t$,
   $C^\infty$ on $[0,\infty)\setminus\{1\}$, $\|x(1\pm h)-x(1)\|\ge c\,h\sqrt{\lfloor\log_2(1/h)\rfloor}$: not differentiable at $1$, not
-  Lipschitz near $1$, not $C^1$; $\|x'(t)\|\asymp\sqrt{\log(1/|t-1|)}$.
+  Lipschitz near $1$, not $C^1$; $\|x'(t)\|\asymp\sqrt{\log(1/|t-1|)}$. Linear prototype: PZ1 Example 4.7 (for $\Gamma=\mathrm{diag}(-e^{-n})$
+  a bounded forcing gives unbounded responses); Theorem 1 applies the same multiplier to $g'$ instead of $g$.
 - N2 [proved, constructor_A §3, Theorem 2] Same for every bounded self-adjoint $A$ with non-closed range and
-  $\sigma(A)\cap(0,\infty)\neq\emptyset$ (spectral pieces; negative spectrum via time-reversed shells).
-- N3 [proved, constructor_A §4, Theorem 3] Dense version (S4): non-differentiable on a dense subset of $(1,2)$.
+  $\sigma(A)\cap(0,\infty)\neq\emptyset$, with decay $\|x(t)\|\le Ce^{-ct}$ (spectral pieces; negative spectrum via time-reversed shells).
+- N3 [proved, constructor_A §4, Theorem 3 and Remark 4.1] Dense version (S4): non-differentiable on a dense subset of $(1,2)$; by Baire
+  the non-Lipschitz set is a dense $G_\delta$ in $(1,2)$, hence residual and uncountable, and null (argument of `blind_reconstruction.md`, D1).
 - N4 [proved, constructor_A §5, Prop. 5, Lemma 5.2, Examples 5.1, Cor. 6] Closed range $\Rightarrow$ Lipschitz; boundedly invertible
   $\Rightarrow C^{1,1}$; $A\le0\Rightarrow x=0$; (S1)/(S2) toy examples; characterisation of $A$ (Q-B).
-- N5 [proved modulo the Benedek–Calderón–Panzone vector-valued CZ theorem, constructor_A §6, Theorem 7] $x'\in L^p_{loc}$ for
-  $\gamma\le\gamma_p$, $\gamma_p\gtrsim1/p$ independent of $A$.
+- N5 [proved modulo BCP (the Benedek–Calderón–Panzone vector-valued CZ theorem), constructor_A §6, Theorem 7] $x'\in L^p_{loc}$ for
+  $\gamma\le\gamma_p$, $\gamma_p\gtrsim1/p$ independent of $A$. Its input, Lemma 6.1 (uniform $L^p$ bound for $(i\omega A+I)^{-1}$,
+  $1<p<\infty$), is KNOWN: PZ1 §4; Pogan–Zumbrun arXiv:1701.04443; Zumbrun arXiv:1612.06489; NZ §5.
 - N6 [proved, constructor_A §7, Remark 8; $C^{1,1}$ part sketched] the backward-uniqueness spiral is $C^{1,1}$ but not $C^2$.
 - N7 [proved, constructor_A §8, Theorem 9; numerics `code_A/check_power.py`] power-law blow-up $\|x'(t)\|\ge c|t-1|^{-\beta}$,
-  $\beta\ge c_*\gamma^2$; Corollary 10: $c/p\le\gamma_p^{\rm opt}\le C/\sqrt p$ (lower bound modulo the same CZ theorem).
-- N8 [proved, constructor_A §9, Lemma 9.1] along the Theorem 1 trajectory the forcing is $o(1)$-Lipschitz near $x(1)$; the data form a
-  $C^1$ Whitney jet with derivative $\to0$ at $x(1)$ [Whitney property: proved, sketch].
-- Open: (O1) $\mathcal G\in C^1$ with small $\sup\|D\mathcal G\|$ — missing Lemma M (dimension-free $C^1$ Kirszbraun–Whitney extension
-  on a compact arc), which with N8 would give non-$C^1$ solutions; (O2) exponent gap $p^{-1}$ vs $p^{-1/2}$; (O3) uncountable singular
-  sets; (O4) NZ's literal bilinear question.
+  $\beta\ge c_*\gamma^2$, $c_*=(2C_*^2\ln2)^{-1}\approx6.6\cdot10^{-6}$ ($C_*=329.55$ for the bump profile). Corollary 10 [proved modulo
+  BCP]: $c/p\le\gamma_p^{\rm opt}\le\min\{1,(c_*p)^{-1/2}\}\le c_*^{-1/2}p^{-1/2}$ for all $p>2$, $c_*^{-1/2}\approx388$ (the bound $1$ from
+  $A=0$, $\mathcal G=\mathrm{Id}$).
+- N8 [proved, constructor_A §9, Lemmas 9.1–9.2] along the Theorem 1 trajectory the forcing is $o(1)$-Lipschitz near $x(1)$ (Lemma 9.1);
+  the data $(f,D)$ form a $C^1$ Whitney jet, i.e. satisfy condition (W) of Johanis–Zajíček, with $\sup\|D\|\le\gamma_0$ and $D\to0$ at
+  $x(1)$ (Lemma 9.2 [proved; argument of `audit_hostile.md` §3.9]).
+- N9 [audit claim (`audit_hostile.md` §3.10), under independent blind check; constructor_A Corollary 9.3; not tagged proved] Theorem 1
+  with $\mathcal G\in C^1(\mathbb H;\mathbb H)$, $\mathcal G(0)=0$, $\sup\|D\mathcal G\|\le\gamma$: N8 plus the $C^1$ Whitney extension
+  theorem of Johanis–Zajíček (J. Funct. Anal. 289 (2025), no. 9, 111061, arXiv:2403.14317, Thm 34; constant absolute for $\ell^2$),
+  applied with $\gamma_0=\min\{1,\gamma/(16C^3)\}$. This replaces the former "missing Lemma M".
+- Open: (O1′) a non-Lipschitz example with $\mathcal G\in C^{1,\alpha}$ (not from Theorem 1: its jet has only a logarithmic modulus);
+  (O1″) $C^1$ versions of Theorems 2–3 (need analogues of Lemma 9.1: plausible, unchecked; for Theorem 9 the analogue fails);
+  (O2) exponent gap $p^{-1}$ vs $p^{-1/2}$; (O3) uncountable singular sets — settled by N3 (dense $G_\delta$); refined: prescribe the
+  singular set (a given closed null set, or positive Hausdorff dimension); (O4) NZ's literal bilinear question.
+- Scope (hostile audit §1): all of this answers the Lipschitz reformulation of §2, not NZ l. 1782 literally. Under (1.2) every
+  bounded solution is $C^\infty$ (NZ Thm 1.3); Theorem 1's solution is $O(\varepsilon)$ in $H^1$; and "small" has no meaning in the
+  Lipschitz class, since (H$_\gamma$) is invariant under $x\mapsto\lambda x$, $\mathcal G\mapsto\lambda\mathcal G(\cdot/\lambda)$.
+
+## 7. Verification status (2026-12-06; coordinator verdict in `AUDIT.md`)
+- **VERIFIED (hostile + blind):** N1–N3 = Theorems 1–3 (Theorem 2 in the precise form above; Theorem 3 with the dense-$G_\delta$
+  strengthening), together with Proposition 5, Lemma 5.2 and Corollary 6 (ledger N4). Corollary 6 is assembled from Proposition 5,
+  Lemma 5.2 and Theorem 2: the blind reconstruction verified these ingredients, and the hostile audit verified the assembly.
+- **Hostile VALID; second blind check running:** Theorem 7, Remark 8, Theorem 9, Corollary 10 (N5–N7), and the $C^1$ corollary
+  (N9, still tagged only as an audit claim).
+- Hostile VALID, outside both lists above: Lemma R, Examples 5.1, Lemma 6.1 (KNOWN); Lemmas 9.1–9.2 (N8), which feed N9.
+- Fixes F1–F6 of `audit_hostile.md` §2 are applied in `constructor_A.md`. Blind D2 (= F5) is applied; blind D3 and D4 concern only
+  the summary wording given to the blind checker ($\gamma<1$ is needed for closed range; Theorem 2 decays like $Ce^{-ct}$).

@@ -14,3 +14,13 @@ Conjecture Λ(R) = R^{3/2+o(1)}. Exact order open.
   uses area π) also correct.
 - (L) **VALID**: own proof with C = 1 + e + 4e² < 34 (different route); the constructor's C ≤ 1.1·10⁵ checks step by step; far from sharp.
 - Numerics (2·10⁶ samples): τ ~ Exp(2), E ℓ = π/4, P(ℓ > 3) ≈ 6·10⁻⁶ (vs the bound 3e^{−6} ≈ 7·10⁻³).
+
+## Hostile audit (+ literature) — finished 2026-12-06 10:32 PT (`audit_hostile.md`)
+- No fatal error. (T) Lemmas 2.1–2.2, P(τ_z > t) = e^{−2t}: VALID, KNOWN (NSV §12.2 state it). Lemmas 2.3–2.5, Cor 2.6: VALID (KNOWN
+  ingredients). Lemma 2.7 (P(Dep(a_0) > K) ≤ 14620 e^{−2K}): VALID. **Theorem 1 (P(ℓ_z > R) ≤ C R e^{−2R}): VALID WITH FIXES F1–F3**;
+  window 2R − log R − C ≤ Λ(R) ≤ C R^{8/5} VALID (lower side new as far as we can tell). Proposition 3, Lemma 5.1, Proposition 5.2: VALID WITH
+  minor FIXES. Remark (b) of Theorem 1 is FALSE: the auditor proves Lemma I (τ_0 ~ Exp(2) independent of the environment seen from the sink)
+  and **Theorem 1′: P(ℓ_z > R) ≤ C R⁴ e^{−4R}**, hence Λ(R) ≥ 4R − 4 log R − C; also E ℓ_0 = π/4 (KNOWN by analogy, HPZ).
+## Verdict (2026-12-06 10:58 PT)
+- **VERIFIED (hostile + blind):** (T) and Theorem 1 (L) with fixes F1–F3, and the window 2R − log R − C ≤ Λ(R).
+- **Auditor's own claims (Lemma I, Theorem 1′, E ℓ_0 = π/4): need an independent blind check** — launched 10:58 PT.
