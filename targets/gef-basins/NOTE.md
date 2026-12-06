@@ -110,3 +110,9 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   E deg = 8.0003±0.0054; E M = 7.9223±0.0005 — the shortfall comes from "bridges" (= skeleton loops: a saddle whose two ascending
   separatrices end at the same maximum, usually enclosing a zero with a single saddle). Tails: P(N>5) = 1.7e-5, P(M>20) = 7.1e-4.
   So Theorem B: E N_0 < 8/3 (tiny deficit ~2e-6, via robust double adjacency) and Palm E M < 8 (deficit ≈ 0.078, via skeleton loops).
+- 2026-12-06 01:42 PT — constructor B (`constructor_B.md`) [claimed, audit pending]: Theorem B via computer-assisted (python-flint
+  ball arithmetic) robust configurations: double edge g_D(z) = (z² − 41/20)e^{z⁴/5} (every f with sup_{|z|≤3}|f−g_D| ≤ 1e-7 has saddles
+  near ±0.268i each joined to the zeros near ±1.432); bridge g_B(z) = z e^z (every f within 1e-7 on |z| ≤ 3.5 has a saddle near −0.618
+  whose two ascending separatrices end at the maximum near 1.618; deg ≥ 3, M ≤ deg − 1). Support lemma; N ≤ S (strict at a double edge),
+  M ≤ deg ⇒ E N_0 < 8/3 and Palm E M < 8 (given Theorem A). Loop saddles (L) open. Hostile audit (with independent re-implementation of
+  the ball-arithmetic checks) + blind reconstruction launched.

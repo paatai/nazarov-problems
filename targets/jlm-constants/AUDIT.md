@@ -17,4 +17,9 @@ lim R^{1−2α} log P(|n(R) − R²| > δR^α) = −δ²/(2c_1) (both one-sided 
 - Pending (`audit_hostile.md`).
 
 ## Literature
-- Pending (`literature.md`).
+- File: `literature.md` (13 citation lists, 22 arXiv / 3 OpenAlex / 4 zbMATH / 4 web queries).
+- Variance constant c_1 = ζ(3/2)/(4√π): KNOWN (Forrester–Honner 1999 §4.2; Shiffman–Zelditch GAFA 2008 Thm 1.1; Kiro–Nishry JLMS 2021
+  Thm 1.4); ζ(3/2)/(8√π) is a factor-2 slip traceable to the hyperbolic-disk setting (Buckley IMRN 2014). O(1) remainder: routine from
+  Nazarov–Sodin IMRN 2011 Thm 1.1.
+- Moderate deviations at scales t_R and the exact limit −δ²/(2c_1) on (1/2, 1): NEW AS FAR AS WE CAN TELL (prior: NSV exponents;
+  Tsirelson for smooth statistics; Ghosh–Nishry conjecture for Coulomb gases; Ginibre analogue proved by Fenzl–Lambert, IMRN 2022).
