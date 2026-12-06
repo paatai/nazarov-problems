@@ -28,6 +28,7 @@
 \newcommand{\dd}{\,\mathrm{d}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\farg}[1]{f^{-1}_{\arg}(#1)}
+\newcommand{\one}{\mathbf{1}}
 \DeclareMathOperator{\Area}{Area}
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
@@ -43,7 +44,7 @@
 \keywords{Entire functions of small order, argument of an entire function, equidistribution, canonical products}
 
 \begin{abstract}
-Nazarov and Sodin proved that for every entire function $f$ of finite positive order $\rho$ there are arbitrarily large $r$ such that, for every sector $S$ of opening $\alpha$ with vertex at the origin, the preimage $f^{-1}S$ occupies at least the fraction $\kappa(\rho)\alpha/2\pi$ of the disc $\{|z|<r\}$, and they suggested that one can take $\kappa(\rho)\to1$ as $\rho\to0$. We prove this with a linear rate. For every entire function $f$ of order $\rho<1$ and every $\eps>0$ there are arbitrarily large $r$ such that the area of $\{|z|<r:\arg f(z)\in\Omega\}$ is at least $(1-C_A\rho-\eps)|\Omega|r^2/2$ simultaneously for all measurable sets of directions $\Omega$, where $C_A=85.19\ldots$; hence the optimal constant satisfies $\kappa^*(\rho)\ge1-86\rho$. For functions of order zero this gives a multiplicative form of the lower bound in the theorem of Nazarov and Sodin on order zero. The proof combines a lemma on a single circle, which bounds the deficiency of the image of arc length under $\arg f$ linearly in the ratio of the number of zeros in an annulus around the circle to the number of zeros inside it, with an averaging over $\log r$. In the other direction, a function of Fryntov's type, tested on the complement of a thin sector, gives $1-\kappa^*(\rho)\ge\exp(-3.85/\rho-3.5)$ for $0<\rho\le\frac12$; that $\kappa^*(\rho)<1$ for every $\rho\in(0,1)$ is implicit in the examples of Nazarov and Sodin. The true order of $1-\kappa^*(\rho)$ remains open.
+Nazarov and Sodin proved that for every entire function $f$ of finite positive order $\rho$ there are arbitrarily large $r$ such that, for every sector $S$ of opening $\alpha$ with vertex at the origin, the preimage $f^{-1}S$ occupies at least the fraction $\kappa(\rho)\alpha/2\pi$ of the disc $\{|z|<r\}$, and they suggested that one can take $\kappa(\rho)\to1$ as $\rho\to0$. We prove this with a linear rate. For every entire function $f$ of order $\rho<1$ and every $\eps>0$ there are arbitrarily large $r$ such that the area of $\{|z|<r:\arg f(z)\in\Omega\}$ is at least $(1-C_A\rho-\eps)|\Omega|r^2/2$ simultaneously for all measurable sets of directions $\Omega$, where $C_A\approx85.19$ is an absolute constant; hence the optimal constant satisfies $\kappa^*(\rho)\ge1-86\rho$. For functions of order zero this makes the lower bound in the corresponding theorem of Nazarov and Sodin multiplicative. The proof combines a lemma on a single circle, linear in the ratio of the numbers of zeros in an annulus around the circle and inside it, with an averaging over $\log r$. In the other direction, a function of Fryntov's type, tested on the complement of a thin sector, gives $1-\kappa^*(\rho)\ge\exp(-3.85/\rho-3.5)$ for $0<\rho\le\frac12$; that $\kappa^*(\rho)<1$ for every $\rho\in(0,1)$ is implicit in the examples of Nazarov and Sodin. The true order of $1-\kappa^*(\rho)$ remains open.
 \end{abstract}
 
 \maketitle
@@ -77,7 +78,7 @@ In Theorem~1.1 of \cite{NS} one radius $r$ serves all sectors, and $\kappa(\rho)
 For $\rho>0$ let $\kappa^*(\rho)$ be the supremum of all $\kappa\ge0$ with the following property: for every entire function $f$ of order $\rho$ there are arbitrarily large $r$ such that $A(r,S,f)\ge\kappa\alpha/2\pi$ for every sector $S$, where $\alpha$ denotes the opening of $S$.
 \end{definition}
 
-The preimages of $k$ disjoint sectors of opening $2\pi/k$ are disjoint, so $\kappa^*(\rho)\le1$; and $\kappa^*(\rho)>0$ by \cite[Theorem~1.1]{NS}. The suggestion of \cite{NS} is that $\kappa^*(\rho)\to1$ as $\rho\to0^+$.
+Applied to $k$ disjoint sectors of opening $2\pi/k$, whose preimages are disjoint, the definition gives $\kappa\le1$; so $\kappa^*(\rho)\le1$, and $\kappa^*(\rho)>0$ by \cite[Theorem~1.1]{NS}. The suggestion of \cite{NS} is that $\kappa^*(\rho)\to1$ as $\rho\to0^+$.
 
 \subsection{Results}
 Let $\T=\R/2\pi\Z$ be the circle of directions, with Lebesgue measure $|\cdot|$ of total mass $2\pi$. For an entire function $f$ and a Lebesgue measurable set $\Omega\subset\T$ put
@@ -91,7 +92,7 @@ Let $f$ be a non-constant entire function of order $\rho<1$, and let $\eps>0$. T
 \begin{equation}\label{eq:A}
 \Area\bigl(\farg\Omega\cap r\D\bigr)\ \ge\ (1-C_A\rho-\eps)\,|\Omega|\,\frac{r^2}2\qquad\text{for every Lebesgue measurable set }\Omega\subset\T,
 \end{equation}
-where $C_A=85.1857\ldots$ is the absolute constant defined in \eqref{eq:constants}. At the same radii, every sector $S$ of opening $\alpha$ satisfies
+where $C_A=85.1856\ldots$ is the absolute constant defined in \eqref{eq:constants}. At the same radii, every sector $S$ of opening $\alpha$ satisfies
 \begin{equation}\label{eq:twosided}
 (1-C_A\rho-\eps)\frac\alpha{2\pi}\ \le\ A(r,S,f)\ \le\ \frac\alpha{2\pi}+(C_A\rho+\eps)\Bigl(1-\frac\alpha{2\pi}\Bigr).
 \end{equation}
@@ -134,10 +135,10 @@ Section~\ref{sec:rate} describes a heuristic suggesting that $1-\kappa^*(\rho)$ 
 \subsection{About the proofs}
 For $|z|=s$ let $F_s(\theta)$ be a continuous branch of $\arg f(se^{i\theta})$. By polar coordinates, the area in \eqref{eq:A} is $\int_0^r\nu_s(\Omega)\,s\dd s$, where $\nu_s$ is the image of $\dd\theta$ on $[0,2\pi)$ under $F_s$ modulo $2\pi$. If $F_s'$ were nearly constant with small total variation, $\nu_s$ would be nearly uniform; Lemma~\ref{lem:count}, an elementary counting estimate of Koksma type, makes this precise with an error controlled by the total variation of $1/F_s'$. We split the zeros into those in $\{|z|<s/K\}$, those in the annulus $\{s/K\le|z|\le Ks\}$ and those in $\{|z|>Ks\}$. The inner and the outer zeros contribute to $F_s'=\re(zf'/f)$ a constant $N'$ plus terms that are small and have small total variation. The $M$ zeros in the annulus can make $F_s'$ vary wildly, but only on a set of measure $O(M/N')$; and their contribution is the restriction to the circle of a rational function of degree $2M$, so that off this set $F_s'$ has $O(M)$ monotone pieces of controlled size. This gives a bound $1-O(M/N')-O(1/(KN'))$ for the density of $\nu_s$ (Lemma~\ref{lem:circle}), linear in $M/N'$ and uniform in $\Omega$. The ratio $M/N'$ is at most $n(Ks)/n(s/K)-1$, whose average over $\log s$ is $O(\rho\log K)$ for a function of order $\rho$; since $n$ may have large jumps, we work with a smoothed counting function and truncate (Lemma~\ref{lem:good}). Finally, the weight $s\dd s$ becomes the weight $2e^{-2u}\dd u$ in $u=\log(r/s)$, and averaging over $\log r$ produces radii at which the weighted mean of the deficiency is at most $C_A\rho+\eps$.
 
-For Theorem~\ref{thm:B} we use Fryntov's function $f=1+\prod_k(1-z/T^k)^{\lfloor T^{k\rho}\rfloor}$ from \cite{NS}. It is very close to $1$ on discs of radius $\sigma T^k$ around the points $T^k$, so the preimage of every thin sector around the positive axis occupies a fixed fraction $c\approx\sigma^2T^{-2}$ of every large disc $r\D$, and the complementary sector of opening $2\pi-\alpha$ occupies at most $1-c$.
+For Theorem~\ref{thm:B} we use Fryntov's function $f=1+\prod_k(1-z/T^k)^{\lfloor T^{k\rho}\rfloor}$ from \cite{NS}. It is very close to $1$ on discs of radius $\sigma T^k$ around the points $T^k$, so the preimage of every thin sector around the positive axis occupies at least a fixed fraction $c\approx\sigma^2T^{-2}$ of every large disc $r\D$, and the preimage of the complementary sector, of opening $2\pi-\alpha$, occupies at most the fraction $1-c$.
 
 \subsection{Novelty}
-As far as we can tell, Theorem~\ref{thm:A} and Corollaries~\ref{cor:conj}--\ref{cor:explicit} are new. We found no later work on the question; zbMATH Open and OpenAlex list no works citing \cite{NS}. The ingredients are classical: the Poisson-kernel splitting of $zf'/f$, a counting estimate of Koksma type (compare \cite[Chapter~2]{KN}), and the choice of radii by averaging over $\log r$, in the spirit of the P\'olya peaks of Edrei \cite{Ed}; the proof of \cite[Theorem~1.2]{NS} chooses $r$ maximizing $n(r)/r^\delta$. That proof bounds the integral of $|z|\,|\nabla\arg f|$ over the preimage, and the zeros in the middle annulus cost an additive error proportional to their number and independent of $\alpha$; this is why the lower bound in \eqref{eq:NS12} is additive. Lemma~\ref{lem:circle} charges the middle zeros a relative error instead, uniformly in $\Omega$.
+As far as we can tell, Theorem~\ref{thm:A} and Corollaries~\ref{cor:conj}--\ref{cor:explicit} are new. We found no later work on the question; zbMATH Open lists no works citing \cite{NS}, and a search of other citation indices found none. The ingredients are classical: the Poisson-kernel splitting of $zf'/f$, a counting estimate of Koksma type (compare \cite[Chapter~2]{KN}), and a choice of radii by averaging over $\log r$. The proof of \cite[Theorem~1.2]{NS} instead takes a disc of radius $U^2r_\delta$, where $r_\delta$ maximizes $n(r)/r^\delta$, a choice of the type of the P\'olya peaks of Edrei \cite{Ed}. That proof bounds the integral of $|z|\,|\nabla\arg f|$ over the preimage of $S$, and the zeros in the middle annulus cost an additive error proportional to their number and independent of $\alpha$; this is why the lower bound in \eqref{eq:NS12} is additive. Lemma~\ref{lem:circle} charges the middle zeros a relative error instead, uniformly in $\Omega$.
 
 That $\kappa^*(\rho)<1$ for every $\rho\in(0,1)$ is implicit in \cite{NS}. To show that $\liminf_{r\to\infty}A(r,S,f)$ need not be small when $\alpha$ is small, Nazarov and Sodin use an entire function of order $\rho>\frac12$ that tends to $1$ uniformly in an angle, and Fryntov's function for $\rho\le\frac12$. Testing the definition of $\kappa^*$ on the complement of a thin sector around the positive axis (they use complementary sectors right after their Theorem~1.2) gives $\kappa^*(\rho)<1$. Only the explicit bound \eqref{eq:B}, and the observation that Fryntov's construction works for every $\rho\in(0,1)$, are new; both are elementary.
 
@@ -157,7 +158,7 @@ where the nonzero zeros $a_k$ are repeated according to multiplicity and the pro
 \end{lemma}
 
 \begin{proof}
-Let $m$ be the order of the zero of $f$ at $0$ and $g(z)=f(z)/z^m$, so that $g(0)=c\ne0$. For $r\ge1$ the maximum principle gives $M(r,g)\le M(r,f)\le r^mM(r,g)$, so $g$ has order $\rho$. The function $n_g(t)=n(t)-m$ counts the zeros of $g$ in $\{|z|\le t\}$, and Jensen's formula for $g$ gives
+Let $m$ be the order of the zero of $f$ at $0$ and $g(z)=f(z)/z^m$, so that $g(0)=c\ne0$. Since $|g(z)|=r^{-m}|f(z)|$ for $|z|=r$, we have $M(r,f)=r^mM(r,g)$, so $g$ has order $\rho$. The function $n_g(t)=n(t)-m$ counts the zeros of $g$ in $\{|z|\le t\}$, and Jensen's formula for $g$ gives
 \[
 n_g(t)\log2\le\int_t^{2t}\frac{n_g(\tau)}\tau\dd\tau\le\int_0^{2t}\frac{n_g(\tau)}\tau\dd\tau\le\log M(2t,g)-\log|c|.
 \]
@@ -202,8 +203,9 @@ where the series converges uniformly in $\theta$ together with all its derivativ
 \]
 Thus $\nu_s$ is the image of Lebesgue measure on $[0,2\pi)$ under $\theta\mapsto\arg f(se^{i\theta})$ modulo $2\pi$, and $\nu_s(\T)=2\pi$. Put
 \begin{equation}\label{eq:X}
-X(s):=\inf\Bigl\{\frac{\nu_s(\Omega)}{|\Omega|}\colon\Omega\subset\T\text{ measurable},\ |\Omega|>0\Bigr\}\in[0,1].
+X(s):=\inf\Bigl\{\frac{\nu_s(\Omega)}{|\Omega|}\colon\Omega\subset\T\text{ measurable},\ |\Omega|>0\Bigr\}\in[0,1]\qquad(s\in(0,\infty)\setminus\cE);
 \end{equation}
+we leave $X$ undefined on the countable set $\cE$.
 
 \begin{lemma}\label{lem:measurable}
 \begin{enumerate}
@@ -287,11 +289,17 @@ N':=m+\#\{\text{near zeros}\},\qquad M:=\#\{\text{middle zeros}\},\qquad\Phi:=\s
 \end{equation}
 By \eqref{eq:Fprime},
 \begin{equation}\label{eq:split}
-F_s'=N'+E_{\rm near}+E_{\rm mid}+E_{\rm far},\qquad E_{\rm near}=\sum_{\text{near}}\Bigl(\re\frac z{z-a_k}-1\Bigr),\quad E_{\rm mid}=\sum_{\text{mid}}\re\frac z{z-a_k},\quad E_{\rm far}=\sum_{\text{far}}\re\frac z{z-a_k}.
+\begin{gathered}
+F_s'=N'+E_{\rm near}+E_{\rm mid}+E_{\rm far},\qquad\text{where}\\
+E_{\rm near}=\sum_{\text{near}}\Bigl(\re\frac z{z-a_k}-1\Bigr),\qquad E_{\rm mid}=\sum_{\text{mid}}\re\frac z{z-a_k},\qquad E_{\rm far}=\sum_{\text{far}}\re\frac z{z-a_k}.
+\end{gathered}
 \end{equation}
 By \eqref{eq:near}--\eqref{eq:L1},
 \begin{equation}\label{eq:bounds}
-\|E_{\rm near}\|_\infty\le\frac{N'}{K-1},\quad\|E_{\rm far}\|_\infty\le\frac{K\Phi}{K-1},\quad V(E_{\rm near})+V(E_{\rm far})\le V_0:=\frac{4K(N'+K\Phi)}{K^2-1},\quad\int_0^{2\pi}|E_{\rm mid}|\dd\theta\le2\pi M.
+\begin{gathered}
+\|E_{\rm near}\|_\infty\le\frac{N'}{K-1},\qquad\|E_{\rm far}\|_\infty\le\frac{K\Phi}{K-1},\qquad\int_0^{2\pi}|E_{\rm mid}|\dd\theta\le2\pi M,\\
+V(E_{\rm near})+V(E_{\rm far})\le V_0:=\frac{4K(N'+K\Phi)}{K^2-1}.
+\end{gathered}
 \end{equation}
 For the infinite sum $E_{\rm far}$ we use that the partial sums converge uniformly and that total variation is lower semicontinuous under pointwise convergence.
 
@@ -304,7 +312,7 @@ Over the common denominator $Q(z)=\prod_{\text{mid}}(z-a_k)(s^2-\bar a_kz)$, whi
 \text{for every }c\in\R,\ \text{either }E_{\rm mid}\equiv c,\ \text{or }E_{\rm mid}=c\text{ at no more than $2M$ points of }[0,2\pi);\label{eq:levels}\\
 \text{either $E_{\rm mid}$ is constant, or $E_{\rm mid}'$ has at most $4M$ zeros in }[0,2\pi),\label{eq:critical}
 \end{gather}
-because $E_{\rm mid}'(\theta)=iz(P'Q-PQ')(z)/Q(z)^2$ and $\deg(P'Q-PQ')\le4M-1$. The infinitely many near and far terms do no harm here, since the sets used below are defined by $E_{\rm mid}$ alone.
+because $E_{\rm mid}'(\theta)=iz(P'Q-PQ')(z)/Q(z)^2$ and $\deg(P'Q-PQ')\le4M-1$. The far terms, of which there may be infinitely many, play no role here: the sets used below are defined by $E_{\rm mid}$ alone.
 
 \subsection{The per-circle lemma}
 
@@ -344,7 +352,7 @@ Here $|G|/2\pi\ge1-\mu/\eta$ by Step~1, $p/\lambda\le2M/\lambda=2\mu/(1-\eta-\be
 
 (ii) Lemma~\ref{lem:count} charges only the total variation of $1/F_s'$ on the good set $G$, not the oscillation of $F_s'$ there. The rational structure \eqref{eq:levels}--\eqref{eq:critical} limits this variation to $O(\eta MN')$, and this is what makes $\delta$ linear in $\mu$.
 
-(iii) On a single circle the linear order in $\mu$ cannot be improved: in the numerical examples of Section~\ref{sec:numerics} with $M$ suitably aligned zeros just inside the circle, the deficiency $1-X(s)$ is about $\mu/2$ (Table~\ref{tab:circle}). The constants in $\delta$ are not optimal; in these examples $\delta$ is about $25$ times larger than the observed deficiency.
+(iii) On a single circle the linear order in $\mu$ cannot be improved: in the numerical examples of Section~\ref{sec:numerics} with $M$ suitably aligned zeros just inside the circle, the deficiency $1-X(s)$ is about $\mu/2$ (Table~\ref{tab:circle}). The constants in $\delta$ are not optimal; in these examples $\delta$ is $27$ to $29$ times the observed deficiency.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
@@ -353,10 +361,10 @@ Here $|G|/2\pi\ge1-\mu/\eta$ by Step~1, $p/\lambda\le2M/\lambda=2\mu/(1-\eta-\be
 Let $K=9$, $\mu_0=\frac1{15}$ and $\eta=\frac7{50}$. Put $\beta_0:=(2+\mu_0)/(K-1)=\frac{31}{120}$, so that $1-\eta-\beta_0=\frac{361}{600}>0$, and
 \begin{equation}\label{eq:constants}
 \begin{aligned}
-C_1&:=\frac1\eta+\frac2{1-\eta-\beta_0}+\frac{12\eta}{(1-\eta-\beta_0)^2}=\frac{13782050}{912247}=15.1078\ldots,\qquad
-C_2:=\frac{4K(2+\mu_0)}{(K^2-1)(1-\eta-\beta_0)^2}=\frac{334800}{130321}=2.5690\ldots,\\
-\ell_0&:=\log(1+\mu_0)=\log\tfrac{16}{15}=0.06453\ldots,\qquad
-C_3:=\max\Bigl\{\frac{C_1\mu_0}{\ell_0},\frac1{\ell_0}\Bigr\}=\frac{C_1\mu_0}{\ell_0}=15.6059\ldots,\\
+C_1&:=\frac1\eta+\frac2{1-\eta-\beta_0}+\frac{12\eta}{(1-\eta-\beta_0)^2}=\frac{13782050}{912247}=15.1078\ldots,\\
+C_2&:=\frac{4K(2+\mu_0)}{(K^2-1)(1-\eta-\beta_0)^2}=\frac{334800}{130321}=2.5690\ldots,\\
+\ell_0&:=\log(1+\mu_0)=\log\tfrac{16}{15}=0.06453\ldots,\\
+C_3&:=\max\Bigl\{\frac{C_1\mu_0}{\ell_0},\frac1{\ell_0}\Bigr\}=\frac{C_1\mu_0}{\ell_0}=15.6059\ldots,\\
 C_A&:=C_3(2\log K+1)+1=85.1856\ldots<85.19.
 \end{aligned}
 \end{equation}
@@ -390,15 +398,15 @@ Suppose that $\ell(s)\le\ell_0$. Then $\mu\le\mu_0$ and $K\Phi/N'\le1+\mu_0$, so
 \]
 which is the upper bound in \eqref{eq:twosided}; the lower bound is \eqref{eq:A} for $\Omega$. So it suffices to prove \eqref{eq:A}, and by \eqref{eq:areaD} it suffices to find arbitrarily large $r$ with $D(r)\le C_A\rho+\eps$.
 
-\emph{Polynomials.} Let $f$ be a polynomial of degree $d\ge1$, so $\rho=0$; fix $\eta=\frac14$. For large $s$ apply Lemma~\ref{lem:circle} with $K=K(s):=s/(2\max_k|a_k|)$, or with any $K\ge2$ if $f=cz^d$. Then all nonzero zeros are near, so $N'=d$, $M=0$, $\Phi=0$, $\beta=1/(K-1)$, and $\delta=V_0/\lambda^2=4Kd/\bigl((K^2-1)(\frac34-\beta)^2d^2\bigr)\to0$ as $s\to\infty$. Hence $X(s)\to1$ and $D(r)\to0$ as $r\to\infty$.
+\emph{Polynomials.} Let $f$ be a polynomial of degree $d\ge1$, so $\rho=0$. If $f=cz^d$, then $F_s'\equiv d$ and $X\equiv1$. Otherwise, for large $s$ apply Lemma~\ref{lem:circle} with $\eta=\frac14$ and $K=K(s):=s/(2\max_k|a_k|)$. All nonzero zeros are near, so $N'=d$, $M=0$, $\Phi=0$, $\beta=1/(K-1)$, and $\delta=V_0/\lambda^2=4Kd/\bigl((K^2-1)(\frac34-\beta)^2d^2\bigr)\to0$ as $s\to\infty$. In both cases $X(s)\to1$, and hence $D(r)\to0$, as $r\to\infty$.
 
 \emph{Transcendental functions.} Now $n(t)\to\infty$ by Lemma~\ref{lem:hadamard}. Let $s_1>0$ be such that $n(s_1/K)\ge1$, and put $c:=\log K$ and
 \begin{equation}\label{eq:h}
 h(w):=C_3\bigl[\varphi(w+c)-\varphi(w-c)\bigr]+(C_3+1)\,\varphi'_+(w-c)\qquad(w\in\R).
 \end{equation}
-By (H2), $h$ is Borel measurable and $0\le h\le2cC_3+C_3+1$. We claim that
+By (H2), $h$ is Borel measurable and $0\le h\le2cC_3+C_3+1$. Put $m_2(s):=\min\{1,C_2/n(s/K)\}$ for $s\ge s_1$ and $m_2(s):=1$ for $0<s<s_1$. We claim that
 \begin{equation}\label{eq:pointwise}
-1-X(s)\le h(\log s)+m_2(s)\quad\text{for all $s\in(0,\infty)$ outside a countable set},\qquad m_2(s):=\begin{cases}\min\{1,C_2/n(s/K)\},&s\ge s_1,\\1,&s<s_1.\end{cases}
+1-X(s)\le h(\log s)+m_2(s)\qquad\text{for all $s\in(0,\infty)$ outside a countable set}.
 \end{equation}
 For $s<s_1$ this holds because $1-X\le1$ and $h\ge0$. Let $s\ge s_1$ with $s\notin\cE\cup K\cE$, and put $w=\log s$. Then
 \[
@@ -434,7 +442,7 @@ Since $\hat h$ is continuous, it attains a value not exceeding this mean at some
 \end{proof}
 
 \begin{remark}\label{rem:uniform}
-The radii depend only on $f$ and $\eps$, through the counting function $n$, and not on $\Omega$; this is what makes \eqref{eq:A} uniform in $\Omega$ and the lower bound in \eqref{eq:twosided} multiplicative in $\alpha$. The order of $f$ enters only through (H1), and the per-circle analysis is deterministic. The factor $2\log K+1$ in $C_A$ comes from the length $2\log K$ of the window $[\log s-\log K,\log s+\log K]$ that contains the middle zeros.
+The radii depend only on $f$ and $\eps$, through the counting function $n$, and not on $\Omega$; this is what makes \eqref{eq:A} uniform in $\Omega$ and the lower bound in \eqref{eq:twosided} multiplicative in $\alpha$. The order of $f$ enters only through (H1). In $C_A=2C_3\log K+C_3+1$, the term $2C_3\log K$ comes from the length $2\log K$ of the window $[\log s-\log K,\log s+\log K]$ that contains the middle zeros, and the term $C_3+1$ from the possible jumps of $n$ at $s/K$.
 \end{remark}
 
 \subsection{Proofs of the corollaries}
@@ -451,17 +459,6 @@ Apply Theorem~\ref{thm:A} with $\rho=0$; the upper bound in \eqref{eq:twosided} 
 For $0<\rho<1/86$ we have $1-86\rho>0$, and Theorem~\ref{thm:A} with $\eps=(86-C_A)\rho>0$ gives the assertion of \cite[Theorem~1.1]{NS} with $\kappa(\rho)=1-86\rho$.
 \end{proof}
 
-\subsection{A single window}
-The radii in the proof of Theorem~\ref{thm:A} are found by averaging. One can instead use one explicit window beyond a P\'olya peak \cite{Ed} (compare the choice of $r_\delta$ in the proof of \cite[Theorem~1.2]{NS}), at the cost of a logarithm.
-
-\begin{remark}\label{rem:peak}
-Let $f$ be transcendental of order $\rho<1$, let $\rho_1\in(\rho,1)$ and $U\in\R$. By (H1), the continuous function $\varphi(u)-\rho_1u$ tends to $-\infty$, so it attains its maximum over $[U,\infty)$ at some $u_0$; put $t_0=e^{u_0}$. At a maximum the right derivative is $\le0$, so $\varphi'_+(u_0)\le\rho_1$, that is $n(t_0)\ge(1-\rho_1)H(t_0)$ by (H2); and $H(e^u)\le e^{\rho_1(u-u_0)}H(t_0)$ for $u\ge u_0$. Let $T>1$ and $r=KTt_0$. For $s\in(Kt_0,r)$ we have $n(s/K)\ge n(t_0)\ge(1-\rho_1)H(t_0)$ and $H(Ks)\le H(K^2Tt_0)\le(K^2T)^{\rho_1}H(t_0)$, so $\ell(s)\le\ell^*:=\rho_1\log(K^2T)-\log(1-\rho_1)$. If $\ell^*\le\ell_0$, then \eqref{eq:good} and \eqref{eq:areaD}, applied to the annulus $\{r/T<|z|<r\}$, give
-\[
-A(r,S,f)\ge(1-T^{-2})\Bigl(1-C_1\bigl(e^{\ell^*}-1\bigr)-\frac{C_2}{n(t_0)}\Bigr)\frac\alpha{2\pi}\qquad\text{for every sector }S.
-\]
-Letting $U\to\infty$, taking $T=\rho^{-1/2}$ and letting $\rho_1\downarrow\rho$, one obtains $\kappa^*(\rho)\ge1-(C_1/2+o(1))\rho\log(1/\rho)$ as $\rho\to0^+$. A single window pays $T^{-2}$ for the inner disc and about $\rho\log T$ for its length; the averaging in the proof of Theorem~\ref{thm:A} removes the logarithm.
-\end{remark}
-
 \section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
 
 Let $\rho\in(0,1)$ and $T>3$. Put
@@ -476,7 +473,7 @@ For every $T>3$ some $\sigma\in(0,\frac12]$ satisfies $\log\sigma<-\Gamma(T,\rho
 \begin{equation}\label{eq:fryntov}
 m_k:=\lfloor T^{k\rho}\rfloor\ \ (k\ge1),\qquad P(z):=\prod_{k\ge1}\Bigl(1-\frac z{T^k}\Bigr)^{m_k},\qquad f:=1+P.
 \end{equation}
-For $\rho\le\frac12$ and large $T$ this is the function suggested by Fryntov in \cite[\S1]{NS}. Note that $m_k\ge1$, since $T^{k\rho}>1$.
+For $\rho\le\frac12$ and large $T$ this is the function suggested by Fryntov in \cite[Section~1]{NS}. Note that $m_k\ge1$, since $T^{k\rho}>1$.
 
 \begin{lemma}\label{lem:order}
 $P$ and $f$ are entire functions of order $\rho$.
@@ -507,7 +504,7 @@ where we substituted $i=k-j$ and $i=j-k$ and extended the sums to all $i\ge1$. T
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:B}]
-Fix $T>3$ and $\sigma$ as in Lemma~\ref{lem:small}, let $f$ be the function \eqref{eq:fryntov}, which has order $\rho$ by Lemma~\ref{lem:order}, and put $c:=\sigma^2/((1+\sigma)^2T^2)$. Let $\alpha\in(0,\pi)$ and $S_\alpha:=\{w\ne0\colon|\arg w|<\alpha/2\}$. The disc $\{|w-1|<\sin(\alpha/2)\}$ lies in $S_\alpha$, so $f^{-1}S_\alpha\supset\{z\colon|P(z)|<\sin(\alpha/2)\}$. By Lemma~\ref{lem:small} there is $k_0$ such that $D_k\subset\{|P|<\sin(\alpha/2)\}$ for $k\ge k_0$. Since $\sigma\le\frac12$ and $T>3$, the discs $D_k$ lie in the annuli $\{\frac12T^k<|z|<\frac32T^k\}$, which are pairwise disjoint, and $D_k\subset\{|z|<(1+\sigma)T^k\}$. For $r\ge(1+\sigma)T^{k_0}$ let $k\ge k_0$ be maximal with $(1+\sigma)T^k\le r$. Then $D_k\subset r\D$ and $r<(1+\sigma)T^{k+1}$, so
+Fix $T>3$ and $\sigma$ as in Lemma~\ref{lem:small}, let $f$ be the function \eqref{eq:fryntov}, which has order $\rho$ by Lemma~\ref{lem:order}, and put $c:=\sigma^2/((1+\sigma)^2T^2)$. Let $\alpha\in(0,\pi)$ and $S_\alpha:=\{w\ne0\colon|\arg w|<\alpha/2\}$. The disc $\{|w-1|<\sin(\alpha/2)\}$ lies in $S_\alpha$, so $f^{-1}S_\alpha\supset\{z\colon|P(z)|<\sin(\alpha/2)\}$. By Lemma~\ref{lem:small} there is $k_0$ such that $D_k\subset\{|P|<\sin(\alpha/2)\}$ for $k\ge k_0$. Clearly $D_k\subset\{|z|<(1+\sigma)T^k\}$. For $r\ge(1+\sigma)T^{k_0}$ let $k\ge k_0$ be maximal with $(1+\sigma)T^k\le r$. Then $D_k\subset r\D$ and $r<(1+\sigma)T^{k+1}$, so
 \[
 A(r,S_\alpha,f)\ge\frac{\Area(D_k)}{\pi r^2}=\frac{\sigma^2T^{2k}}{r^2}>\frac{\sigma^2}{(1+\sigma)^2T^2}=c.
 \]
@@ -527,25 +524,24 @@ which implies \eqref{eq:B}.
 \begin{remark}\label{rem:B}
 (i) Sectors of opening larger than $\pi$ are allowed in \cite{NS}, which applies its lower bound to complementary sectors. If one prefers openings at most $\pi$, split $S'_\alpha$ by a ray into two sectors of opening $\pi-\alpha/2$; the preimage of a ray is a null set by Lemma~\ref{lem:measurable}(a), so the same argument applies.
 
-(ii) For $\rho>\frac12$, the bound $\kappa^*(\rho)<1$ also follows from the other example of \cite[\S1]{NS}, an entire function of order $\rho$ that tends to $1$ uniformly in an angle, combined with the same complementary sector; that example gives a deficiency bounded below by a constant depending on the angle.
+(ii) For $\rho>\frac12$, the bound $\kappa^*(\rho)<1$ also follows from the other example of \cite[Section~1]{NS}, an entire function of order $\rho$ that tends to $1$ uniformly in an angle, combined with the same complementary sector; it gives a lower bound for $1-\kappa^*(\rho)$ proportional to the opening of the angle.
 
 (iii) Within the family \eqref{eq:fryntov}, the choice $T=e^{1/\rho}$ is nearly optimal for small $\rho$. With $T=e^{x/\rho}$ the argument gives $\log c_0(\rho)\ge-(2/\rho)\bigl(xe^{-x}(1-e^{-x})^{-2}+x+o(1)\bigr)$, and the minimum over $x$ of $2(xe^{-x}(1-e^{-x})^{-2}+x)$ is $3.8387\ldots$, at $x=1.037\ldots$, against $3.8413\ldots$ at $x=1$. Numerically, $\rho\log c_0(\rho)$ equals $-3.913$, $-3.876$, $-3.854$ and $-3.846$ for $\rho=0.1$, $0.05$, $0.02$ and $0.01$ (Section~\ref{sec:numerics}).
-
-(iv) The deficiency in this example is exponentially small because the discs on which $f$ is nearly constant sit at values of $\log|z|$ spaced $\log T\asymp1/\rho$ apart: by Lemma~\ref{lem:small} they need $m_k\log(1/\sigma)\gtrsim\Gamma\,T^{k\rho}$, that is, a zero of multiplicity comparable to the number of all zeros of smaller modulus. The best radius $r$ lies just below the next disc, where the discs cover a fraction of order $T^{-2}=e^{-2/\rho}$.
 \end{remark}
 
 \section{Numerical experiments}\label{sec:numerics}
 
-Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper.
+Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper; the script \texttt{cage.py} is discussed in Section~\ref{sec:rate}.
 
-\emph{Constants.} The script \texttt{check\_constants.py} recomputes \eqref{eq:constants}, with exact rational arithmetic for $\beta_0$, $C_1$, $C_2$ and $40$-digit logarithms, and minimizes $C_A$ over $(K,\mu_0,\eta)$; the minimum found is $85.134$, at $K\approx9.09$, $\mu_0\approx0.066$, $\eta\approx0.138$. It evaluates $\Gamma(e^{1/\rho},\rho)$, by its closed form and by summing the series, for $14$ values of $\rho\in[0.001,\frac12]$, and checks the two bounds on $\Gamma$ and the final inequality of the proof of Theorem~\ref{thm:B} at these values. It also computes $c_0(\rho)$ by optimizing over $T$, which gives the values in Remark~\ref{rem:B}(iii).
+\emph{Constants.} The script \texttt{check\_constants.py} recomputes \eqref{eq:constants}, with exact rational arithmetic for $\beta_0$, $C_1$, $C_2$ and $40$-digit logarithms, and minimizes $C_A$ over $(K,\mu_0,\eta)$; the minimum found is about $85.13$, at $K\approx9.09$, $\mu_0\approx0.066$, $\eta\approx0.138$. It evaluates $\Gamma(e^{1/\rho},\rho)$, by its closed form and by summing the series, for $14$ values of $\rho\in[0.001,\frac12]$, and checks the two bounds on $\Gamma$ and the final inequality of the proof of Theorem~\ref{thm:B} at these values. It also computes $c_0(\rho)$ by optimizing over $T$, which gives the values in Remark~\ref{rem:B}(iii).
 
-\emph{Theorem~\ref{thm:B}.} The script \texttt{thmB\_check.py} evaluates $\max_{\partial D_k}\log|P|$ on $4096$ points for $(T,\rho)=(10,0.5)$, $(10,0.3)$, $(6,0.8)$, $(e^4,0.25)$, $k\le6$, with $\sigma=e^{-\Gamma}/2$. The values lie far below the bound $T^{k\rho}(\log\sigma+\Gamma)-\log\sigma$ of the proof of Lemma~\ref{lem:small}, for instance $-262.7$ against $-65.8$ for $T=10$, $\rho=\frac12$, $k=4$, also for $\rho=0.8>\frac12$.
+\emph{Theorem~\ref{thm:B}.} The script \texttt{thmB\_check.py} evaluates $\max_{\partial D_k}\log|P|$ on $4096$ points for $(T,\rho)=(10,0.5)$, $(10,0.3)$, $(6,0.8)$, $(e^4,0.25)$ and $k\le6$, with $\sigma=e^{-\Gamma}/2$. The values lie far below the bound $T^{k\rho}(\log\sigma+\Gamma)-\log\sigma$ from the proof of Lemma~\ref{lem:small}; for instance, they are $-262.7$ and $-65.8$, respectively, for $T=10$, $\rho=\frac12$, $k=4$. The case $\rho=0.8$ behaves in the same way.
 
-\emph{One circle.} The scripts \texttt{percircle.py} and \texttt{aligned.py} take finite zero sets, compute an exact continuous branch of $\arg f(e^{i\theta}s)$ on $2^{21}$ or $2^{22}$ equally spaced points, distribute these points into $B$ equal bins of $\T$ according to $F_s$ modulo $2\pi$, and report $\delta_{\rm obs}=1-B\cdot(\text{smallest bin mass})$, the largest relative deficiency of $\nu_s$ on the $B$ bins. Up to discretization, $\delta_{\rm obs}\le1-X(s)$. Table~\ref{tab:circle} compares $\delta_{\rm obs}$ with the bound $\delta$ of Lemma~\ref{lem:circle} for $K=9$ and $\eta=0.14$. In the \emph{regular} configurations the zeros are $k^{1/\rho}e^{i\vartheta_k}$, $1\le k\le600$, with independent uniformly distributed $\vartheta_k$, and $s$ is one of three radii (see the output file). In the \emph{clusters}, $m$ zeros sit at the origin and $M$ zeros near the point $e^{i\vartheta}$ of the unit circle, with Gaussian perturbations of standard deviation $0.01$ in modulus and in argument, and $s=1$. In the \emph{aligned} configurations, $m$ zeros sit at the origin and $M$ zeros at relative distance $d$ inside the unit circle, at the angles $\theta_j=(2\pi Lj-\pi(j-1))/(m+\frac M2)$ with $L=5$. Away from these angles $F_s(\theta)\approx(m+\frac M2)\theta+\pi\#\{j\colon\theta_j<\theta\}$, so all the jumps of $F_s$, each by about $\pi$, start at the same value modulo $2\pi$, and $64$ bins are used. In all cases $\delta_{\rm obs}\le\delta$. For the regular configurations the lemma is vacuous ($\delta>1$), while the observed deficiency is about $0.002$--$0.004$. In the aligned configurations with $d\ll1/N'$ the deficiency is about $\mu/2$, so the order of Lemma~\ref{lem:circle} is attained on one circle; for $d=10^{-2}$ the effect has almost disappeared.
+\emph{One circle.} The scripts \texttt{percircle.py} and \texttt{aligned.py} take finite zero sets, compute a continuous branch of $\arg f(se^{i\theta})$, factor by factor and in closed form, on $2^{21}$ or $2^{22}$ equally spaced points, distribute these points into $B$ equal bins of $\T$ according to $F_s$ modulo $2\pi$, and report $\delta_{\rm obs}=1-B\cdot(\text{smallest bin mass})$, the largest relative deficiency of $\nu_s$ on the $B$ bins. Up to discretization, $\delta_{\rm obs}\le1-X(s)$. Table~\ref{tab:circle} compares $\delta_{\rm obs}$ with the bound $\delta$ of Lemma~\ref{lem:circle} for $K=9$ and $\eta=0.14$. In the \emph{regular} configurations the zeros are $k^{1/\rho}e^{i\vartheta_k}$, $1\le k\le600$, with independent uniformly distributed $\vartheta_k$, and $s$ is one of three radii (see the output file). In the \emph{clusters}, $m$ zeros sit at the origin and $M$ zeros near the point $e^{i\vartheta}$ of the unit circle, with Gaussian perturbations of standard deviation $0.01$ in modulus and in argument, and $s=1$. In the \emph{aligned} configurations, $m$ zeros sit at the origin and $M$ zeros at relative distance $d$ inside the unit circle, at the angles $\theta_j=(2\pi Lj-\pi(j-1))/(m+\frac M2)$ with $L=5$. Away from these angles $F_s(\theta)\approx(m+\frac M2)\theta+\pi\#\{j\colon\theta_j<\theta\}$, so all the jumps of $F_s$, each by about $\pi$, start at the same value modulo $2\pi$, and $64$ bins are used. In all cases $\delta_{\rm obs}\le\delta$. For the regular configurations the lemma is vacuous ($\delta>1$), while the observed deficiency is about $0.002$--$0.004$. In the aligned configurations with $d=10^{-4}\ll1/N'$ the deficiency is close to $\mu/2$, so the order of Lemma~\ref{lem:circle} is attained on one circle; the deficiency decreases as $d$ grows, and it has almost disappeared at $d=10^{-2}>1/N'$.
 
 \begin{table}[ht]
 \centering
+\small
 \begin{tabular}{lccccc}
 \toprule
 configuration & $N'$ & $M$ & $\mu=M/N'$ & $\delta_{\rm obs}$ & $\delta$ (Lemma~\ref{lem:circle})\\
@@ -565,19 +561,17 @@ aligned, $d=10^{-2}$ & $200$ & $20$ & $0.1$ & $0.0027$ & $1.30$\\
 \caption{Observed deficiency of $\nu_s$ on one circle against the bound of Lemma~\ref{lem:circle} ($K=9$, $\eta=0.14$).}\label{tab:circle}
 \end{table}
 
-\emph{Cages.} The script \texttt{cage.py} is described in Section~\ref{sec:rate}.
-
 \section{The rate of convergence}\label{sec:rate}
 
 By Theorems~\ref{thm:A} and~\ref{thm:B}, $e^{-3.85/\rho-3.5}\le1-\kappa^*(\rho)\le86\rho$ for $0<\rho\le\frac12$, and Problem~\ref{prob:rate} asks for the true order. We record a heuristic. \emph{Nothing in this section is proved}; the numerical statements are evidence only.
 
-\emph{Where Theorem~\ref{thm:A} loses.} Lemma~\ref{lem:circle} charges every circle a deficiency of order $\mu(s)=M/N'$, which is about $2\rho\log K$ when $n(t)$ grows regularly like $t^\rho$. On one circle this order is attained (Table~\ref{tab:circle}), but only through zeros within relative distance about $1/N'$ of the circle whose positions are aligned with the level sets of $F_s$; such a zero affects only the circles in an annulus of relative width about $1/N'$, and such alignments cannot persist over many radii. For the regular configurations of Table~\ref{tab:circle} the observed deficiencies are about a hundred times smaller than $\mu$.
+\emph{Where Theorem~\ref{thm:A} loses.} Lemma~\ref{lem:circle} charges every circle a deficiency of order $\mu(s)=M/N'$, which is about $2\rho\log K$ when $n(t)$ grows regularly like $t^\rho$. On one circle this order is attained (Table~\ref{tab:circle}), but only through zeros within relative distance about $1/N'$ of the circle whose positions are aligned with the level sets of $F_s$; such a zero affects only the circles in an annulus of relative width about $1/N'$, and such alignments cannot persist over many radii. For the regular configurations of Table~\ref{tab:circle} the observed deficiencies are $60$ to $240$ times smaller than $\mu$.
 
-\emph{Flat discs.} A deficiency that survives averaging over radii seems to require regions where $\arg f$ is almost constant, as in Fryntov's function. If $\arg f$ is almost constant on a disc $\{|z-z_0|<\ell|z_0|\}$ and $N$ zeros lie in $\{|z|<|z_0|/2\}$, the zeros near the disc must cancel the gradient of size $N/|z_0|$ of $\log|z^N|$ over a length $\ell|z_0|$, which takes about $N\ell$ zeros. Such a cage of zeros exists. The measure $\dd\varsigma(t)=\frac1{2\pi}\bigl(p+2N\re\frac{Re^{it}}{1+Re^{it}}\bigr)\dd t$ on the circle $\{1+Re^{it}\}$ has total mass $p$ and Fourier coefficients $\hat\varsigma(n)=N(-1)^{n+1}R^n$ for $n\ge1$, so its logarithmic potential equals $-N\log|z|+\mathrm{const}$ in the disc $\{|z-1|<R\}$; it is nonnegative if and only if $p\ge2NR/(1-R)$. Placing $p\approx2.3$--$2.45\,NR$ zeros $b_j$ at the quantiles of $\varsigma$, \texttt{cage.py} finds that the oscillation of $\arg\bigl(z^N\prod_j(1-z/b_j)\bigr)$ on $\{|z-1|\le0.8R\}$ is $4\cdot10^{-8}$ for $(N,R)=(4000,0.1)$ and $4\cdot10^{-12}$ for $(16000,0.05)$, whereas $N\arg z$ alone oscillates there by hundreds of radians.
+\emph{Flat discs.} A deficiency that survives averaging over radii seems to require regions where $\arg f$ is almost constant, as in Fryntov's function. If $\arg f$ is almost constant on a disc $\{|z-z_0|<\ell|z_0|\}$ and $N$ zeros lie in $\{|z|<|z_0|/2\}$, the zeros near the disc must cancel the gradient of size $N/|z_0|$ of $\log|z^N|$ over a length $\ell|z_0|$, which takes about $N\ell$ zeros. Such a cage of zeros exists. The measure $\dd\varsigma(t)=\frac1{2\pi}\bigl(p+2N\re\frac{Re^{it}}{1+Re^{it}}\bigr)\dd t$ on the circle $\{1+Re^{it}\}$ has total mass $p$ and Fourier coefficients $\hat\varsigma(n)=N(-1)^{n+1}R^n$ for $n\ge1$, so its logarithmic potential equals $-N\log|z|+\mathrm{const}$ in the disc $\{|z-1|<R\}$; it is nonnegative if and only if $p\ge2NR/(1-R)$. Placing $p=\lceil2.2NR/(1-R)\rceil$ zeros $b_j$ (that is, $2.3NR$ to $2.45NR$ of them) at equal-mass quantiles of $\varsigma$, \texttt{cage.py} finds that the oscillation of $\arg\bigl(z^N\prod_j(1-z/b_j)\bigr)$ on the disc $\{|z-1|\le0.8R\}$ is $4\cdot10^{-8}$ for $(N,R)=(4000,0.1)$ and $4\cdot10^{-12}$ for $(16000,0.05)$, whereas $N\arg z$ alone oscillates by $400$ and $800$ radians, respectively, on the smaller disc $\{|z-1|\le R/2\}$.
 
-\emph{Budget.} A function of order $\rho$ has room for about $\rho N$ new zeros per unit of $\log r$, where $N$ is the number of zeros already present. Since the radius may be chosen, flat discs must be present at values of $\log|z|$ spaced $\Delta=O(1)$ apart; otherwise the best radius sees only a fraction of order $e^{-2\Delta}$ of them. With one cage per $\Delta$ units of $\log r$ we need $N\ell\lesssim\rho N\Delta$, so $\ell\lesssim\rho\Delta$, and the flat discs cover a fraction of order $\ell^2e^{-2\Delta}\lesssim\rho^2\Delta^2e^{-2\Delta}$ of $r\D$. This suggests that $1-\kappa^*(\rho)$ is of order $\rho^2$. Fryntov's function places flat discs only at spacing about $1/\rho$, which explains the exponentially small bound of Theorem~\ref{thm:B}.
+\emph{Budget.} The radius in Definition~\ref{def:kappa} is chosen in favour of equidistribution, so flat discs must appear at all scales: if the centres of consecutive flat discs have values of $\log|z|$ that differ by $\Delta$, then at a radius just below a flat disc the flat discs cover only a fraction of order $\ell^2e^{-2\Delta}$ of $r\D$. A function of order $\rho$ has room for about $\rho N$ new zeros per unit of $\log r$, where $N$ is the number of zeros already present. With one cage per $\Delta$ units of $\log r$ we need $N\ell\lesssim\rho N\Delta$, so $\ell\lesssim\rho\Delta$, and the fraction is of order $\ell^2e^{-2\Delta}\lesssim\rho^2\Delta^2e^{-2\Delta}$, which is largest for $\Delta\asymp1$. This suggests that $1-\kappa^*(\rho)$ is of order $\rho^2$. Fryntov's function has $\Delta=1/\rho$ and an exponentially small $\ell$: the relative radius $\sigma<e^{-\Gamma}$ of $D_k$ is small because on $D_k$ the factor $(1-z/T^k)^{m_k}$ has to beat the product of all the other factors. This explains the bound of Theorem~\ref{thm:B}.
 
-\emph{Two missing lemmas.} (i) Glued cages: cages around all the points $e^k$, $k\ge1$, each also cancelling the field of all the other cages, so that $\arg f$ varies by $o(1)$ on the discs $\{|z-e^k|<c\rho e^k\}$. This is a weakly coupled fixed-point problem for the densities, and it would give $1-\kappa^*(\rho)\ge c\rho^2$. (ii) A version of Lemma~\ref{lem:circle} averaged over radii, in which $\mu(s)$ is replaced by a quantity whose average over $\log s$ is $O(\rho^2)$, for instance the number of middle zeros lying in clusters, plus $O(1/N')$; it would give $1-\kappa^*(\rho)=O(\rho^2)$.
+\emph{Two missing lemmas.} (i) Glued cages: cages around all the points $e^k$, $k\ge1$, each also cancelling the fields of all the other cages, so that on each disc $\{|z-e^k|<c\rho e^k\}$ the values of $\arg f$ stay within a small angle of $0$. This is a weakly coupled fixed-point problem for the densities of the cages, and it would give $1-\kappa^*(\rho)\ge c\rho^2$. (ii) An averaged per-circle lemma: a bound $O(\rho^2+1/N')$ for the average of $1-X(s)$ over intervals of $\log s$ of bounded length, for functions of order $\rho$. Together with the averaging of Section~\ref{sec:A} it would give $1-\kappa^*(\rho)=O(\rho^2)$.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

@@ -33,3 +33,16 @@ polynomial limit, with second-order deficit); a single far frequency costs nothi
 - 2026-12-06 12:52 PT: constructor applied the audit fixes (EC marked FALSE; Theorem B with lower bound F1, active-frequency ε_0 F2, O(σ⁴) remainder
   F3; Theorem A Turán remark for θ ∈ (1/2, 1]; Turán sources: Nazarov 1993 §1.1, Turán 1953 Satz VII (exponent n) — the asymptotic A_∞ ≤ 2e needs
   the (n−1)-exponent forms, book pages unverified, so the README states the classical 4 ≤ A_∞ ≤ 4e).
+
+## Blind check 2 (level 1) of Theorem B, Proposition 6.1, Proposition H — finished 2026-12-06 13:14 PT (`blind_reconstruction_2.md`)
+- (B) Theorem B (V(λ;x) ≤ T_{n−1}(x) − γ_n(x)σ² + O(σ³), γ_n(x) = x(x²−1)U_{n−2}(x)/(2n(n+1)); EC near the polynomial limit): **VALID**
+  (both directions; numerics n = 3, 4, 5 match γ_n; the error is in fact O(σ⁴)).
+- (H) Proposition H: **VALID WITH FIXES** — sup_{[−1,1]}|p_h| ≤ 1 is proved for all h ≤ 10⁻², but 1 + (3/4)h^{2/3} > T_2(1+h) holds only for
+  h < 0.0065277 (fails at h = 10⁻²): restrict h accordingly. The linear term must be read as a limit of the frequencies 0, ε. The range
+  1 < r < 1 + 0.08(n−1)^{−6} for n ≥ 3 is correct. So EC is false for every n ≥ 3.
+- (P61) Proposition 6.1: **VALID WITH FIXES** — the correct statement is sup_I|p| ≤ B·sup_J|p| + (B+1)|c| (B the (n−1)-term bound; attained in an
+  explicit example); 'costs nothing' taken literally is false; |c| ≤ sup_J|p| already holds once ω|J| ≥ 2(n−1)π.
+- Disclosure: the reconstructor glimpsed lines past NOTE §3 once (claim statements only, which the prompt gave anyway) and did not use them;
+  blindness judged intact.
+## Verdict (2026-12-06 13:15 PT): all turan-constant statements VERIFIED (Theorem B; Proposition 6.1 in the corrected form; Proposition H with the
+   corrected range of h — EC false for every n ≥ 3), in addition to TC1, Theorem A, Corollary A1, Theorem A′.

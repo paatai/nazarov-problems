@@ -1,7 +1,7 @@
-"""Numerical check of Lemma 5.1 (smallness of P on the discs D_k).  Evidence only.  Output: thmB_check.txt.
+"""Numerical check of Lemma 5.2 (smallness of P on the discs D_k).  Evidence only.  Output: thmB_check.txt.
 
 P(z) = prod_{j>=1} (1 - z/T^j)^{m_j}, m_j = floor(T^{j rho}), D_k = {|z - T^k| < s T^k} with s = e^{-Gamma(T,rho)}/2,
-so that log s < -Gamma.  Lemma 5.1 gives  log|P| <= T^{k rho}(log s + Gamma) - log s  on D_k.
+so that log s < -Gamma.  The proof of Lemma 5.2 gives  log|P| <= T^{k rho}(log s + Gamma) - log s  on D_k.
 P is holomorphic, so sup_{D_k} |P| is attained on the boundary circle; we sample it at 4096 points.  The product is
 truncated at j <= k + EXTRA; on D_k the omitted factors change log|P| by at most
   3 T^k sum_{j > k+EXTRA} T^{-j(1-rho)} = 3 T^k T^{-(k+EXTRA+1)(1-rho)} / (1 - T^{-(1-rho)}),

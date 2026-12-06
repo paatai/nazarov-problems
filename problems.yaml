@@ -2375,7 +2375,7 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp constant 4 in the regime of small frequency spread, lim_{κ→0} A_∞(κ) = 4 for Λ|I| ≤ κ(n−1), with the sharp growth rate for each fixed ratio; A_2 = 2 for two terms; the full question (is A_∞ = 4?) remains open (classically 4 ≤ A_∞ ≤ 4e)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp constant 4 in the regime of small frequency spread, lim_{κ→0} A_∞(κ) = 4 for Λ|I| ≤ κ(n−1), with the sharp growth rate for each fixed ratio; A_2 = 2 for two terms; the exact Chebyshev–Remez value M_n(r) = T_{n−1}(2r − 1) holds near the polynomial limit but fails for every n ≥ 3 near r = 1; the full question (is A_∞ = 4?) remains open (classically 4 ≤ A_∞ ≤ 4e)'
   progress: partial
   result: partial
   short_title: Sharp constant in Turán's lemma for exponential sums

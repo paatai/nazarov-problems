@@ -80,7 +80,7 @@ triangular grid. (The other divisors $1,2,3,6,49,98,147,294$ are trivially reali
 Motivation: every grid family above needs $7\mid s$. A lattice triangle avoids this: for $v=(a,b)$ (lattice
 coordinates) the triangle $T_v$ with vertices $0,v,Rv$ is equilateral with side $|v|$ and area
 $N(v)=a^2+ab+b^2$ unit cells (the norm of the Eisenstein integer $a+b\zeta$): $N=7$ for $v=(2,1)$, $13$ for $(3,1)$,
-$19$ for $(3,2)$, $21$ for $(4,1)$. Pieces of area one cell, sides along tilted lines.
+$19$ for $(3,2)$, $21$ for $(4,1)$. For $n=N(v)$ each piece has the area of one unit cell.
 Family $F_{\rm tilt}(v,n,d)$: pieces are unions of faces of the arrangement of all kisrhombille lines plus all lines
 $f=c$, $c\in\frac1d\mathbb Z$, for the primitive functionals $f$ vanishing on the 12 vectors $Mv$, $M\in D_6$ (the sides
 of $T_v$ and their mirror images); this arrangement is $G$-invariant; isometries in $G$. Exact rational arithmetic in
@@ -98,7 +98,7 @@ orbit counts in $T_v$ must be divisible by $n$. For $T_{(2,1)}$: 378 faces in 9 
 | $T_{(3,1)}$, $n=13,26$ | 1248 | 384 | UNSAT (0.7 s) |
 | $T_{(3,2)}$, $n=19$ | 2508 | 564 | UNSAT (2.7 s) |
 | $T_{(4,1)}$, $n=21$ | 2772 | 633 | UNSAT (4.6 s) |
-[proved, computer; not yet DRAT-certified]. The obstruction is not purely local: requiring exact cover only of the faces
+[proved, computer; solver only, no DRAT]. The obstruction is not purely local: requiring exact cover only of the faces
 whose centroid is within distance $0.6$ of a corner (66 faces) is satisfiable, within $0.8$ (132 of 378 faces) it is
 already UNSAT.
 
@@ -125,16 +125,17 @@ reflection of $\Delta_s$ in its altitude through $0$ ($p\mapsto(p_2,p_1)$). Mode
 | $F_{\rm bary}(14,7)$, `c3_1` (1176 tiles, 3.2M variables) | UNSAT | 183 s |
 | $F_{\rm bary}(14,7)$, `m_1` (3.2M variables) | UNSAT | about 21 min CPU |
 | $F_{\rm unit}(14,7)$, no symmetry | unresolved (stopped after 25 min CPU) | – |
+| $F_{\rm bary}(11,11)$, `m_1` (726 tiles, 1.2M variables) | UNSAT | 387 s |
 
-[proved, computer; standalone CaDiCaL, no DRAT for the side-14 runs]. Note: `c3_1` covers $r$-invariant dissections
+[proved, computer; standalone CaDiCaL, no DRAT for the side-11 and side-14 runs]. Note: `c3_1` covers $r$-invariant dissections
 with exactly one $r$-invariant piece; $r$-invariant dissections of other orbit types (e.g. $1+1+1+1+3$) are not covered.
 
 ## 7. Certification of the UNSAT claims
 Two independent lines of evidence.
 
 (i) **DRAT proofs.** `code_A/certify.sh` writes the CNF of Section 2 to DIMACS (`sat_model.py dimacs`), solves it with
-standalone CaDiCaL 1.9 producing a DRAT refutation, and checks the refutation with drat-trim (backward mode). Proof
-files (up to ~175 MB) are kept outside the repository and deleted after checking; the log `code_A/cert_log.txt`
+standalone CaDiCaL 3.1.0 producing a DRAT refutation, and checks the refutation with drat-trim (backward mode). Proof
+files (up to 384 MB) are kept outside the repository and deleted after checking; the log `code_A/cert_log.txt`
 records the md5 of the CNF, so a referee can regenerate and re-check. Status:
 
 | instance | CaDiCaL | proof size | drat-trim |
@@ -175,7 +176,8 @@ Straight heptiamond [proved, computer; solver results, no DRAT]:
 | region | cells | result | time |
 |---|---|---|---|
 | trapezoid 7-7-7-14 / 14-14-14-28 / 21-21-21-42 | 147 / 588 / 1323 | UNSAT / UNSAT / UNSAT | 0.0 / 0.6 / 43 s |
-| triangle, side 7, 14, 21, 28, 35, 42 | up to 1764 | UNSAT (each) | $\le$ 123 s |
+| triangle, side 14, 21, 28, 35, 42 | up to 1764 | UNSAT (each) | $\le$ 123 s |
+| triangle, side 7 | 49 | covered by $F_{\rm unit}(7,7)=\emptyset$ (DRAT) | – |
 
 So the straight heptiamond does not tile any equilateral triangle of side $\le 42$. (Not a statement about $7\in S$.)
 
@@ -272,8 +274,8 @@ exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
 1. Side 7, all grid families [proved, computer, DRAT-certified]: $F_{\rm unit}(7,7)=\emptyset$ and
    $F_{\rm bary}(7,n)=\emptyset$ for $n=7,14,21,42$ (every divisor of 294 with squarefree part outside
    $\{1,2,3,5,6,10,15,30\}$). $n=7$ is also confirmed by an independent encoding and solver.
-2. Side 11: $F_{\rm unit}(11,11)=\emptyset$ [proved, computer]; $F_{\rm bary}(11,66)$ and mirror-symmetric
-   $F_{\rm bary}(11,11)$: see the final status lines below.
+2. Side 11 [proved, computer]: $F_{\rm unit}(11,11)=\emptyset$, and no mirror-symmetric dissection in
+   $F_{\rm bary}(11,11)$. $F_{\rm bary}(11,66)$ (the analogue of Guzenko's 30): see Section 4.
 3. Side 14, $n=7$, barycentric grid: no $120^\circ$-symmetric (orbit type $1+3+3$) and no mirror-symmetric dissection
    [proved, computer].
 4. Tilted lattice triangles of area 7, 13, 19, 21: empty for the $G$-invariant arrangement families of Section 5.
@@ -284,7 +286,7 @@ exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
 (8.2); character identities (9.1).
 
 **Main remaining gap.** All searches use pieces that are unions of cells of one fixed grid, moved by symmetries of
-that grid, on small triangles. For $n=7$ the first grid with $7\mid$ (number of units) beyond side 7 is side 14, and
-there only symmetric sub-families were feasible. Pieces not aligned to a grid, and congruences outside the grid group,
+that grid, on small triangles. For $n=7$ the axis-parallel grid families need $7\mid s$; after side 7 (complete, certified) comes side 14,
+where only symmetric sub-families were feasible. Pieces not aligned to a grid, and congruences outside the grid group,
 are not touched. Reid's heptiamond tiling (which would give $7k^2\in S$) was not found: it needs side $\ge49$ if it
 exists, and the $120^\circ$-symmetric searches at sides 63 and 84 were inconclusive.
