@@ -54,3 +54,8 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
   f ≡ c²: exponential decay of Σ2^{−k}(u_k−c)², convergence at sites j < ct/ln 2, data in c+ℓ² bounded; C4 weighted ℓ² contraction for
   constant forcing; "dam-regress" lemma; no coordinatewise comparison principle. Boundary-anchored functionals cannot beat √k at site k;
   a uniform bound needs a translation-invariant time-averaged statement (ML-Ψ). Hostile audit + blind reconstruction of C1–C4 launched.
+- 2026-12-06 04:01 PT — C1–C4 audits: hostile (`audit_hostile_C.md`) C1 VALID, C2 VALID, C3 VALID WITH FIXES (F1 wording: exponential
+  convergence only on cones j ≤ vt, v < c/ln 2; |u_j − c| ≤ √2 m up to j ≤ ct/ln 2 — applied), C4 VALID, C5 VALID, C6 VALID, ML-T VALID,
+  C7 retagged [heuristic]. Blind (`blind_reconstruction_C.md`) C2, C3, C4 VALID, sharper u_k ≤ 2^{−1/2} + √((e/2)(k+5/3)).
+  ⇒ C1, C2, C3, C4(a)(b) **verified (passed hostile audit and blind reconstruction)**. C5, C6, C2′, C4(c)(d), ML-T: hostile only;
+  blind reconstruction launched. Paper `paper/energy-chain/` launched (partial results; the uniform bound remains open).

@@ -194,7 +194,7 @@ Not opened: `NOTE.md`, `AUDIT.md`, `audit_hostile.md`.
 - the conclusion $c\ge w_k/\Phi(\xi_k)$ via (F4) and (F5).
 
 **Soundness.** I checked Lemma 3.1, the three sweep steps and the conclusion: they are sound. The facts used are non-computer-assisted.
-The replay reproduces `c >= 1.286112477243329` (191 sweeps, 21 s). I did not review the code of `lower_rigorous.py`.
+The replay reproduces `c >= 1.286112477243329` (191 sweeps from the initial state; the stored values are dominated by the replay). I did not review the code of `lower_rigorous.py`.
 
 **Comparison.** My §2 certificate proves the stronger $c\ge1.286112477438929$ (by $+1.96\cdot10^{-10}$), with a different
 and much shorter argument: 9 explicit splits. Their best node, 1.7310625, lies within $2\cdot10^{-5}$ of my anchor $a_6=1.7310400$.
@@ -221,7 +221,7 @@ and much shorter argument: 9 explicit splits. Their best node, 1.7310625, lies w
   - `ranges` uses the left child's minimum $\sqrt{y^2-1}$ at $\tau=1/y$.
   - the Taylor remainder and all second derivatives are correct (I re-derived $m_{tt}$, $a_{tt}$, $b_{tt}$).
   - `lemma_tau0`, the coverage of $\tau$-edges and strips, and `cbound` are correct.
-- *Replay.* `VERIFIED ... c <= 1.286114748407`: 329,369 boxes, 0 failures, 12 s on 8 cores.
+- *Replay.* `VERIFIED: U = W(lam x) is a supersolution; rigorous upper bound  c <= 1.286114748407`: 329,369 boxes (1,090 monotone, 164,900 Taylor), 0 failures.
 - *Independent numerics.*
   - The conjectured value $c\approx1.2861124774389$ (§4) lies $2.27097\cdot10^{-6}$ below $c_+$. That is the dilation cost
     $c\,(1-\lambda)\sqrt3\,e^{-3/2}/\Phi(\sqrt3)=2.27116\cdot10^{-6}$ minus $c-c_W\approx2\cdot10^{-10}$, as it should be if the conjecture holds.
@@ -270,7 +270,7 @@ version of the paper's §2.6 computation. The details agree.
 - A clarification of §4: the lower iteration uses the bridge on $[\frac12,1]$ only as lower data, $\mathbb B\ge1-\mathbb A^{-1}$. That direction is
   elementary (constructor's Lemma 1.2), so the §4 lower values do not depend on (CA).
 
-### Verdicts (level 1)
+### 7.6 Verdicts (level 1)
 
 | claim | verdict |
 |---|---|

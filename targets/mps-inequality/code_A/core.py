@@ -179,7 +179,7 @@ def smooth_ratio_and_grad(params, N, t, w, eps=1e-4, eps_a=1e-8, fix_lam=None):
 
 
 def optimize_joint(N, g0=None, a0=None, gmax=3.0, M=None, eps=1e-4, maxiter=3000, seed=None,
-                   fix_lam=None):
+                   fix_lam=None, gmin=0.0):
     from scipy.optimize import minimize
     rng = np.random.default_rng(seed)
     if fix_lam is None:
@@ -194,7 +194,7 @@ def optimize_joint(N, g0=None, a0=None, gmax=3.0, M=None, eps=1e-4, maxiter=3000
     t, w = gl_nodes(M)
     if fix_lam is None:
         x0 = np.concatenate([g0, a0.real, a0.imag])
-        bounds = [(0, gmax)] * (N - 1) + [(None, None)] * (2 * N)
+        bounds = [(gmin, gmax)] * (N - 1) + [(None, None)] * (2 * N)
     else:
         x0 = np.concatenate([a0.real, a0.imag])
         bounds = None

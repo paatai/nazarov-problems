@@ -27,7 +27,7 @@ Nazarov remains open (missing lemma ML-Ψ; round-3 constructor running).
 
 # Claims C1–C4 (constructor_C.md)
 ## Blind reconstruction (level 1)
-- Agent: fresh subagent, 2026-12-06 04:43 PT. File: `blind_reconstruction_C.md`.
+- Agent: fresh subagent, launched 2026-12-06 03:41 PT. File: `blind_reconstruction_C.md`.
 - C2 VALID — independent proof (weighted energy anchored at 1/√2 with geometric weights), even slightly sharper:
   u_k ≤ 1/√2 + √((e/2)(k + 5/3)) (so u_k ≤ 100 for k ≤ 7252); constructor's proof checks line by line.
 - C3 VALID — the rate e^{−ct} holds exactly; the pointwise convergence needs the margin j ≤ (1−δ)ct/ln 2 (stated correctly by the
@@ -35,5 +35,26 @@ Nazarov remains open (missing lemma ML-Ψ; round-3 constructor running).
 - C4 VALID — the weighted distance is non-increasing for any common forcing (not only constant).
 - No fixes needed.
 
+- Scope: C2, C3, C4 blind; the C1 identity re-derived blindly for geometric weights (identity (M)), general-weight form checked in
+  Phase 2. C5 (dam regress), C6 (no orthant comparison principle), C2′ (localized form), C4(c)(d), ML-T were outside this task.
+
 ## Hostile audit
-- Pending (`audit_hostile_C.md`).
+- Agent: fresh subagent, launched 2026-12-06 03:41 PT. File: `audit_hostile_C.md` (audited md5 058fe46a…, unchanged during the audit).
+- C1 **VALID** (sympy residual 0; all three dissipation terms ≥ 0 for θ ∈ [1/2, 1] using only u_{k+1} ≥ 0; termwise differentiation and
+  summation by parts justified; independent exact partial-sum identity with O(χ_N) remainder).
+- C2 **VALID** (all parts (a)–(d) and C2′; W* is the exact threshold; constants 1.2, 5, 6800 checked with margin; re-optimized table
+  slightly better: k ≤ 7244).
+- C3 **VALID WITH FIXES** — F1 (required, wording): §10 claimed exponential relaxation at all sites j < ct/ln 2; only |u_j − c| ≤ √2 m is
+  proved near the cone edge. Correct statement: uniformly exponential convergence on every cone j ≤ vt, v < c/ln 2. **Applied** to
+  `constructor_C.md` §10 (and the "cleanest test case" line), 2026-12-06 04:01 PT. The theorem as stated in §4 was already correct.
+- C4 **VALID** (contraction needs only u_{k+1} + v_{k+1} ≥ 0; holds for any common forcing). C5 **VALID**. C6 **VALID** (simpler
+  one-coordinate proof available, E4). ML-T **VALID**. C7: computations correct but route analyses, retagged [heuristic] (E5, applied).
+- Truncation: with the copy closure u_{N+1} := u_N every inequality of C1–C4 holds exactly on the truncated chain; the zero closure
+  u_{N+1} := 0 fakes growth and breaks C3.
+- Non-blocking edits E1–E7 (E2, E5 applied; E1, E3, E4, E6, E7 to be carried into the paper).
+
+## Conclusion (C1–C4)
+C1 (geometric weights; general non-increasing weights with ratios in [1/2, 1] hostile-VALID and Phase-2-checked), C2, C3 (with F1
+wording), C4(a)(b): hostile + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 04:01 PT.
+C5, C6, C2′, C4(c)(d), ML-T: hostile VALID only — blind reconstruction launched before they may be called verified.
+The uniform bound asked by Nazarov remains open.

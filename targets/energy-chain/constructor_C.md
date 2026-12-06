@@ -13,12 +13,12 @@ for comparison.
 | # | Statement | Tag |
 |---|---|---|
 | C1 | **Weighted relative-entropy identity.** Exact, for any $f$, any level $c>0$ and any non-increasing summable weights. All production terms are $\ge0$ when consecutive weights have ratio in $[\frac12,1]$ | [proved] §2 |
-| C2 | **Time-uniform bound at each site, any $f\in[0,1]$:** $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t\ge0$. Also $u_0(t)\le3/\sqrt2$ and $u_k\le\frac1{\sqrt2}+2^{(k+1)/2}$. Hence $u_k(t)\le100$ for all $t$ when $k\le6800$. Localized form (C2′): at distance $k$ to the right of a site that stayed $\le Q$, the bound is $Q(1+1.2\sqrt{k+5})$ | [proved] §3 |
+| C2 | **Time-uniform bound at each site, any $f\in[0,1]$:** $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t\ge0$. Also $u_0(t)\le3/\sqrt2$ and $u_k\le\frac1{\sqrt2}+2^{(k+1)/2}$. Hence $u_k(t)\le100$ for all $t$ when $k\le6800$. Localized form (C2′): at distance $k+1$ to the right of a site that stayed $\le Q$, the bound is $Q(1+1.2\sqrt{k+5})$ | [proved] §3 |
 | C3 | **Constant forcing $f\equiv c^2>0$.** $\sum_k2^{-k}(u_k-c)^2\le(\text{initial value})\,e^{-ct}$, so $\lvert u_j(t)-c\rvert\le\sqrt2\,m\,2^{j/2}e^{-ct/2}$ with $m=\sup_k\lvert u_k(0)-c\rvert$. Consequences: bound $c+\sqrt2m$ in the cone $j\le ct/\ln2$; exponential convergence to $c$ in every slower cone; $\max_{j\le K}\lvert u_j-c\rvert\le m\sqrt{K+2}$; for data in $c+\ell^2$, $\sup_{j,t}\lvert u_j-c\rvert\le\lVert u(0)-c\rVert_2$ | [proved] §4 |
 | C4 | **Two solutions with the same forcing:** $\frac{d}{dt}\sum_j2^{-j}(u_j-v_j)^2=-\sum_j2^{-j}(u_{j+1}+v_{j+1})(u_j-v_j)^2\le0$. Also: a general weighted symmetric identity; an unweighted contraction under a no-drop condition; $\sum_j2^{-j}(u_j')^2$ is non-increasing for constant $f$ | [proved] §5 |
 | C5 | **Dam regress.** If a site reaches $V>2$ while its left input stays $\le W$, a right neighbour reached $V^3/(16W^2)$ earlier. At a new global record $U$, the RMS input over the rise interval is $\ge U/4$ | [proved] §6 |
 | C6 | No orthant comparison principle in any coordinates $w_j=\phi_j(u_j)$ | [proved] §7 |
-| C7 | Why C1–C3 do not close the problem. They are anchored at the boundary, so B's rigidity obstruction does not apply, but anchored $\ell^2$ functionals give at best $\sqrt{k+1}$ at site $k$. The sup over interior anchors fails; the $j$-induction has gain $\ge4$ | [proved] (computations) §7 |
+| C7 | Why C1–C3 do not close the problem. They are anchored at the boundary, so B's rigidity obstruction does not apply, but anchored $\ell^2$ functionals give at best $\sqrt{k+1}$ at site $k$. The sup over interior anchors fails; the $j$-induction has gain $\ge4$ | [heuristic] route analysis (computations correct; retagged per hostile audit E5) §7 |
 | N | All identities checked along trajectories (finite-difference errors $10^{-4}$–$10^{-6}$); the algebra of C1 and C4 checked symbolically (residual 0). Max principle for non-decreasing data with $\sqrt f\le u_0(0)$ and constant $f$: excess exactly 0 in 600 runs (300 data sets × 2 forcing levels). Neither monotonicity is preserved | [numerical] §8 |
 | ML | Smallest missing lemma: still ML-Ψ (B). C2/C3 now locate where a large value could sit; see §10 | — |
 
@@ -282,7 +282,7 @@ closure.
 **What is now proved.**
 
 - Every site is bounded for all time, for every $f$ (C2).
-- With constant forcing, solutions relax exponentially for $j<ct/\ln2$, and data in $c+\ell^2$ stay bounded (C3).
+- With constant forcing, uniformly exponential convergence holds on every cone $j\le vt$ with $v<c/\ln2$, and $|u_j(t)-c|\le\sqrt2m$ for $j\le ct/\ln2$; data in $c+\ell^2$ stay bounded (C3). [Wording fixed per hostile audit F1.]
 - A value $U$ needs a wake of about $(U-1)^2/1.44$ sites that were excited earlier (C2′).
 
 A counterexample to Nazarov's bound would therefore need values $U\to\infty$ at sites $j\ge(U-1)^2/1.44-5$ and times
@@ -300,7 +300,7 @@ Equivalent or sufficient forms:
 
 - ML-T: $\sup_{j\ge0,s\ge0}\int_s^{s+1}u_j^2\le C$ implies $u\le\max(2,\,C+\sqrt C)$ [proved]. For $t\ge1$, pick $s\in[t-1,t]$ with
   $u_j(s)\le\sqrt C$ and use $u_j'\le u_{j-1}^2$ (for $j=0$ the input is $f\le1$); for $t<1$, start from $u_j(0)\le1$.
-- Cleanest test case: $f\equiv1$ with zero data. Even here no uniform bound is proved. C3 covers $j<t/\ln2$; what is missing
+- Cleanest test case: $f\equiv1$ with zero data. Even here no uniform bound is proved. C3 gives convergence on every cone $j\le vt$, $v<1/\ln2$ (and boundedness for $j\le t/\ln2$); what is missing
   is the strip between $t/\ln2$ and the front at $2t+O(1)$ [numerical], i.e. stability of the travelling wave behind its
   own front.
 

@@ -1,0 +1,4 @@
+N=8: min_real 1.3333 | best dilation g=1.7897: 1.4017 | integer D_N 1.8325 | real/int 0.7276 | (2/pi^2)logN 0.4214 | gaps [1.566,1.829]
+N=16: min_real 1.4647 | best dilation g=1.7742: 1.5699 | integer D_N 2.1122 | real/int 0.6934 | (2/pi^2)logN 0.5618 | gaps [1.588,1.897]
+N=32: min_real 1.5997 | best dilation g=1.7637: 1.7343 | integer D_N 2.3905 | real/int 0.6692 | (2/pi^2)logN 0.7023 | gaps [1.592,1.945]
+N=64: min_real 1.7509 | best dilation g=1.7568: 1.8982 | integer D_N 2.6691 | real/int 0.6560 | (2/pi^2)logN 0.8428 | gaps [1.594,1.941]

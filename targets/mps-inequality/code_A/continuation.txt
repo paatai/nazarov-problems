@@ -1,0 +1,4 @@
+N=48: joint 0.29570  polished 0.29571  integer 0.49986  real/int 0.5916  gaps in [1.650,1.945]  (16s)
+N=64: joint 0.28439  polished 0.28439  integer 0.48738  real/int 0.5835  gaps in [1.655,1.957]  (11s)
+N=96: joint 0.27085  polished 0.27085  integer 0.47200  real/int 0.5738  gaps in [1.661,1.970]  (57s)
+N=128: joint 0.26263  polished 0.26263  integer 0.46242  real/int 0.5680  gaps in [1.665,1.977]  (159s)
