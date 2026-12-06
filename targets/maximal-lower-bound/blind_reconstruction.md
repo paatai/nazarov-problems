@@ -148,8 +148,9 @@ $M(z)\le\big(D_0+\lambda_0(1+1/r)\big)W(z)$, where $W(z):=\prod_j(1+X_j)^{-1}$.
 
 *Proof.* (B1) $E\subset A:=Q_0\setminus(H\cup P_{i+1}\cup\dots\cup P_k)$ (as $H\subset P_i$), and for $i<k$, $H$ is a
 union of level-$(i+1)$ cells (F1). Let $R\ni z$. If $|R\setminus H|=0$ the average of $\chi_E$ over $R$ is $0$.
-Otherwise $R$ contains a point $w\notin\overline H$ ($|\partial H|=0$), so $|w_j-z_j|\ge d_H(z)$ for some $j$, i.e.
-$\max_jw_j\ge d_H(z)$, and Corollary A′ (with $G=H$) gives $\frac{|R\cap E|}{|R|}\le D_i+\lambda_i/d_H(z)$.
+Otherwise $R$ contains a point $q\notin\overline H$ ($|\partial H|=0$), so $|q_j-z_j|\ge d_H(z)$ for some $j$; since
+$q,z\in R$, the $j$-th side satisfies $w_j\ge d_H(z)$, hence $\max_jw_j\ge d_H(z)$, and Corollary A′ (with $G=H$; note
+$z\in R\cap Q_0$) gives $\frac{|R\cap E|}{|R|}\le D_i\frac{|R\setminus H|}{|R|}+\frac{\lambda_i}{\max_jw_j}\le D_i+\lambda_i/d_H(z)$.
 (B2) Let $R=\prod I_j\ni z$ meet $Q_0$, $I'_j:=I_j\cap[0,1)$, $w'_j:=|I'_j|\le1$. Since $I_j\supset I'_j\cup\{z_j\}$,
 $|I_j|\ge w'_j+X_j$. Lemma A ($i=0$, $G=\emptyset$, $A=E$): $|R\cap E|\le D_0\prod_jw'_j+\lambda_0\sigma$. First term:
 $D_0\prod_j\frac{w'_j}{w'_j+X_j}\le D_0W(z)$ ($t\mapsto t/(t+X)$ is nondecreasing). Second term, $n=1$:
@@ -201,4 +202,56 @@ Then, dividing Theorem D by $|E|=\delta$:
 $$\frac{\|M_S\chi_E\|_p^p}{\|\chi_E\|_p^p}\le1+\frac1{p-1}+\frac\varepsilon4+\frac\varepsilon4+2^pK_{n,p}\delta^{p-1}\le\frac p{p-1}+\frac{3\varepsilon}4 .$$
 Hence $c_n(p)\le p/(p-1)$ for $n=1,2$, and with §1, **$c_1(p)=c_2(p)=p/(p-1)$** (M1 and M2). $\blacksquare$
 
-<!-- PART4 -->
+---
+
+## 4. Where the difficulty lies (explanation; not needed for the proof)
+
+* **1D mechanism.** For $f=\chi_E$, $|E|<\infty$: $M\chi_E=\max(u,v)$ (an average over $[a,b]\ni x$ is a convex combination
+  of the averages over $[a,x]$ and $[x,b]$), and by 1.2, $\int_{E^c}u^p=\int_{E^c}v^p=|E|/(p-1)$. Hence
+  $\|M\chi_E\|_p^p=\frac p{p-1}|E|+\int_{E^c}(v^p-u^p)_+$: near-extremality $\iff$ $u\approx v$ on $E^c$ in $L^p$.
+  A single interval has two disjoint tails (ratio $(p+1)/(p-1)$). A sparse multiscale set has $u\approx v\approx D_i$ on
+  the gaps of level $i$, with mismatch only in boundary layers (width $\sim\ell_{i+1}$, controlled by $\lambda_i/d_H$) and in
+  the two outer tails ($\sim|E|^{p-1}$, small because the set is sparse at the top scale).
+* **2D obstruction and how it is avoided.** Slicing (1.3) gives $M_Sf\ge\max(M_xf,M_yf)$, so a near-extremal $f$ must be
+  1D near-extremal on a.e. horizontal *and* a.e. vertical line, and $M_S$ must not exceed $\max(M_x,M_y)$ by much.
+  Products fail: $M_S(\chi_{E_1}\otimes\chi_{E_1})=M\chi_{E_1}\otimes M\chi_{E_1}$ gives ratio $\ge(p/(p-1))^2$, the loss
+  sitting on "crossings" ($x,y\notin E_1$), where both slices through the point are empty while $M_S>0$. The diagonal
+  hole pattern has no crossings: by (F2) every horizontal or vertical line loses *exactly* the fraction $\rho$ in every
+  cell at every level, so line densities equal area densities, and Lemma A controls *all* rectangles, however thin.
+* The only scale-sensitive error is the boundary layer $\lambda_i/(\text{long side of }R)$, made negligible by
+  $\ell_{i+1}\ll g_i$ (step 5), and the outer layer, made negligible by $\ell_1\ll|E|^2$ (step 4).
+
+## 5. Numerical evidence (`blind_code/`) **[numerical — evidence only]**
+
+* `swiss.py`: builds $E$ exactly on the pixel grid of side $g_k$; checks $|E|=(1-1/m)^k$ for $n=1,2$.
+* `check_lemma.py`: Lemma A on 4000 random rectangles (aspect ratios $10^{-3}$–$10^{3}$, partly outside $Q_0$) for each of
+  7 parameter sets ($n=1,2$; $m=2,3,4$; random $G$ = a level-$i$ subsquare or a random union of level-$(i+1)$ cells),
+  integrals exact (bilinear prefix sums). Max violation $\max(\mathrm{LHS}-\mathrm{RHS})\le3\cdot10^{-12}$ (rounding);
+  the error term is used to at most $37\%$ (`(LHS - D|R\G|)/(λσ) ≤ 0.373`).
+* `max2d.py`, run via `run_sep.py`: exact $M_S\chi_E(z)$ (all extremal candidate boxes enumerated) at random points, $p=2$.
+  For $(m,N)=(2,[2,8]),(2,[1,16]),(3,[1,8]),(2,[1,8,4])$: $\max M/\text{bound}\le1$ on holes (B1) (bound $<1$ at
+  25/68/28/26 sampled points) and $\max M/\text{bound}=0.21/0.14/0.29/0.08$ outside (B2). Mean of $M^p$ on level-$i$
+  holes tracks $D_i^p$ (e.g. $(2,[1,8,4])$: $0.067,0.270,0.727$ vs $0.0625,0.25,1$).
+* `max1d.py`: rigorous two-sided brackets for $\|M\chi_E\|_p^p/|E|$ in 1D (monotonicity of $u$, $v$ on gaps). Single
+  interval: $[2.994,3.006]\ni3=(p+1)/(p-1)$ ($p=2$). The identity $\int_{E^c}u^p/|E|=1/(p-1)$ reproduced to 4 digits in
+  all 24 runs. The ratio decreases with more levels ($p=2$: $2.71\to2.55\to2.43$), but feasible parameters stay far from
+  the limit.
+* `max1d_split.py`, `max1d_limits.py` ($p=2$): excess $=$ far tail $+$ interior. Interior excess at $k=2$,
+  $N=[8,32]$: $0.245,0.060,0.015,0.0037,0.0009$ for $m=2,4,8,16,32$ ($\approx\rho^2$ per level). Far tail $\to|E|^{p-1}/(p-1)$
+  as $N_1$ grows ($0.531,0.320,0.268,0.254\to0.25$). Both limits are exactly those taken in §3. Getting within 1% of
+  $p/(p-1)$ would need $m\sim10^3$ and $k\sim10^4$ levels, so the numerics test the lemma and the mechanism, not the limit.
+
+## 6. Remarks
+
+* **All dimensions (sketch, beyond M1/M2, not audited).** With holes $C(a)$, $a\in\{0,\dots,m-1\}^n$,
+  $a_1+\dots+a_n\equiv0\pmod m$ (every axis-parallel line of subcubes contains exactly one hole), the same proof
+  goes through verbatim: in Lemma A use lines of cells in the direction of the longest side, and in (C1) use the density
+  $2n(g-2t)^{n-1}$ and $K_{n,p}=((p+1)/(p-1))^n-1$. This gives $c_n(p)=p/(p-1)$ for every $n$, and by a linear change of
+  variables the same for parallelepipeds with sides parallel to fixed independent vectors. That would answer the
+  source's question ("We wonder if the constant $(p/(p-1))^{1/p}$ is the best possible in Corollary 1"). Novelty not checked.
+* Near-extremizers need **all** of $|E|\to0$, $\rho\to0$, $k\to\infty$ and scale separation $\to\infty$. Fixed $\rho$
+  leaves an interior excess, fixed $|E|$ leaves a far tail $\approx|E|^{p-1}/(p-1)$, and poor separation inflates the
+  boundary layers (§5).
+* Not claimed: whether the infimum is attained.
+
+<!-- PHASE2 -->

@@ -363,7 +363,7 @@ Software: Python 3.12.3, numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0, python-flint 0
 | first certificate | `python3 lower_rigorous.py s2_u3200.npz 12 8 600 lr_u3200.npz` | ~2 min | $c\ge1.286111416612$ |
 | refinement (choices) | `python3 refine.py lr_u3200.npz rf1.npz 12 8 3 400`; `python3 refine.py rf1.npz rf2.npz 12 12 2 600` | ~5 + 5 min | $c\ge1.286112477243$ |
 | final certificate with stored moves | `python3 finalize.py rf2.npz 12 12 rf2f.npz` | ~1 min | `rf2f.npz` |
-| **T1 check** | `python3 check_lower.py rf2f.npz` | ~1 min | `stored w dominated by replay: True`, `c >= 1.286112477243329` |
+| **T1 check** | `python3 check_lower.py rf2f.npz` | ~15 s | `stored w dominated by replay: True`, `c >= 1.286112477243329` |
 | **T2 check** | `python3 upper_verify.py rf2f.npz 21 14 192` | 24 s | `VERIFIED ... c <= 1.286114748407` |
 | self-tests | `python3 upper_selftest.py rf2f.npz 21 14`; `python3 upper_selftest2.py`; `python3 upper_selftest3.py`; `python3 upper_selftest4.py rf2f.npz 21 14` | < 1 min | §4.6 |
 | negative control | `python3 negclaim.py rf2f.npz 34`; `python3 negtest_full.py rf2f.npz 34 192 30000` | ~3 min | §4.6 |
@@ -372,7 +372,7 @@ Software: Python 3.12.3, numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0, python-flint 0
 Only the two checks in bold carry the proofs. Every other step only produces the inputs (grid, moves), and any input gives a valid certificate.
 An auditor can start from `rf2f.npz` (or regenerate it). The check for T2 depends on `rf2f.npz` only through $(\xi_k,w_k)$, and their validity is what `check_lower.py` establishes.
 Logs: `lr_u3200.log`, `rf1.log`, `rf2.log`, `uv_*.log`, `selftest1_rf2f_p21.log`, `selftest2.log`, `selftest3.log`, `selftest4_rf2f_p21.log`, `negtest_rf2f.log`, `negclaim_rf2f.log`, `survey_rf2f.log`, `sandwich_rf2f_p21.log`.
-The two final checks are logged in `uv_rf2f_p21.log` and, for the replay, in the `check_lower.py` output quoted above.
+The two final checks are logged in `check_lower_rf2f.log` (replay: 191 sweeps, about 15 s) and `uv_rf2f_p21.log`.
 
 MD5 checksums of the files used here:
 

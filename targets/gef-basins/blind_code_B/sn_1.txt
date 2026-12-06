@@ -85,3 +85,8 @@
 1284 zeros 10 conf 0 13s
 1285 zeros 10 conf 0 13s
 1286 zeros 11 conf 0 15s
+1287 zeros 11 conf 0 15s
+1288 zeros 9 conf 0 24s
+1289 zeros 11 conf 0 23s
+1290 zeros 11 conf 0 17s
+1291 zeros 11 conf 0 11s

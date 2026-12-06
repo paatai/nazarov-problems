@@ -48,7 +48,8 @@ $\mathcal S(t+h)-\mathcal S(t)<S_{i,j}(t+h)+\eta-S_{i,j}(t)\le h\,[2\sqrt{1+\mat
 For $\epsilon>0$ let $g_\epsilon=\sqrt{\epsilon+1+\mathcal S}$. It satisfies (a). Also $g_\epsilon(t+h)-g_\epsilon(t)\le\max(0,\mathcal S(t+h)-\mathcal S(t))/(2g_\epsilon(t))$, so $D^+g_\epsilon\le1$.
 Lemma D gives $g_\epsilon(t)\le g_\epsilon(0)+t$. Let $\epsilon\to0$. Finally $u_k^2-1\le\mathcal S$. $\square$
 
-*Sharpness for this functional [proved].* At $u=(\ldots,1,m,0,\ldots)$ the window $\{i\}$ with $u_i=m$ is maximal and $\frac{d}{dt}S_{i,i}=2m=2\sqrt{1+\mathcal S}$.
+*Sharpness for this functional [proved].* At $u=(1,\ldots,1,m,0,0,\ldots)$ ($u_i=m>1$, $f=1$) the window $\{i\}$ is maximal and $\frac{d}{dt}S_{i,i}=2m=2\sqrt{1+\mathcal S}$.
+The other maximal windows $[k,i]$ have rate $2$.
 So pure-excess arguments with a pointwise rate cannot beat linear growth.
 
 ## 3. Theorem B2: bounded production for the mass-corrected excess [proved]
@@ -75,8 +76,8 @@ which contradicts $\|u\|\le R$. Hence $Q_1=2z^2-z-2\eta\le1$ and $Q_2=z+2\phi(z)
 **3.4 Lemma (end bounds).** On the set (i)–(iii) with $\eta=0$ (with $x^2=f\le1$ if $i=0$), all variables $\ge0$:
 - $L\le1$. If $A\ge\frac12$, $L\le2A-1-\frac12A^2=1-\frac12(A-2)^2$. If $A<\frac12$, $L\le0$.
 - If $j>i$: $R\le C_R$. Indeed $z\ge0$ and $B-2B^2\le-z$ give $R\le-z^2+\frac12zw$, and (ii) gives $w\le w(z)$.
-- If $j=i$: $L+R\le1$. Bound $\frac12w\le0.7007$ and $z\le1$. For $A\ge0.892$, $A-2A^2+0.7007\le0$, so $L+R\le L\le1$. For
-  $\frac12\le A<0.892$, $L+R\le3A-0.2993-2.5A^2\le0.61$. For $A<\frac12$, $L+R\le A-2.5A^2+0.7007\le0.81$.
+- If $j=i$: $L+R\le1$. Bound $\frac12w\le0.7007$ and $z\le1$. For $A\ge0.893$, $A-2A^2+0.7007\le0$, so $L+R\le L\le1$. For
+  $\frac12\le A<0.893$, $L+R\le3A-0.2993-2.5A^2\le0.61$. For $A<\frac12$, $L+R\le A-2.5A^2+0.7007\le0.81$.
 
 So the production at an exactly maximal window is $\le c_*$, since the dissipation is $\le0$.
 
@@ -96,8 +97,9 @@ Only qualitative boundedness ($R<\infty$) enters. The constant $c_*$ does not de
 
 **3.7 Remarks.** [numerical] The constant is nearly sharp for this $\Psi$. A targeted search finds maximal windows with production $1.0526$
 ($x\approx1$, $A\approx1.93$, $B\approx0.74$, $z\approx0.35$, $w\approx1.36$; `e4`). [proved, elementary] Rescalings $\Psi^{(c)}$ (density $u(u-c)$) have
-production $\le c_*c^3$ and $\Psi^{(c)}\ge M^2-\frac32cM$, so $c=1$ is optimal. Densities $u^2-\lambda u-(1-\lambda)$, $\lambda\in(0,1)$, have left production up
-to $\frac2\lambda-\lambda$ (attained at $x=1$, $A=2/\lambda$, $z=0$), so they are worse. [heuristic] Window functionals are built from the only telescoping densities
+production $\le c_*c^3$ for $c\ge1$ (by scaling) and $\Psi^{(c)}\ge M^2-\frac32cM$. So $c=1$ is optimal ($c<1$ allows $\Psi^{(c)}(0)=\infty$). Densities
+$u^2-\lambda u-(1-\lambda)$, $\lambda\in(0,1)$, have left production up to $\frac2\lambda-\lambda>1$ (attained at $x=1$, $A=2/\lambda$, $z=0$) and the same quadratic
+lower bound, so they give the same $\sqrt t$ rate. [heuristic] Window functionals are built from the only telescoping densities
 $u,u^2$, so they are at most quadratic in $M$. Then any pointwise bound $D^+F\le c$ gives at best $M=O(\sqrt t)$. Doing better needs cancellation over time.
 
 ## 4. Height-function form of ML1 [proved identities]
@@ -122,7 +124,7 @@ can lower $c_*$ but not reach $\le 0$, so they cannot remove the $\sqrt t$ (not 
 - Mass alone: dissipation enters (1.2) with sign $+$, so mass windows are produced, not dissipated. The combination energy $-$ mass is what gives $-\frac12$·dissipation.
 - Scale-$c$ and interpolated densities (§3.7): no gain over $c=\lambda=1$.
 - Smooth (weighted) windows: the weight gradient multiplies the cubic flux. This is A's Riccati route, linear growth only.
-- Comparison / traveling-front supersolutions: the system is not cooperative (A §3), so supersolutions do not propagate.
+- Comparison / traveling-front supersolutions: the system is not cooperative (A §2.1), so supersolutions do not propagate.
 - Finite-horizon return (A's ML2): false (A). Global suprema over long chains never "return", so any induction must be localized.
 
 ## 7. Numerics [numerical] (`code_B/`, RK4, $dt\le0.005$, closure $u_N:=u_{N-1}$, $N$ large enough that nothing reaches the end)
