@@ -134,7 +134,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N116 | the planar Barker–Larman problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N116-the-planar-barker-larman-problem/problem.pdf) |
 | N118 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf) |
 | N120 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N120-the-sharp-constant-in-nry-s-auxiliary-inequality/problem.pdf) |
-| N121 | other size functionals and other pairs of centers (A25 in general) | Nazarov–Ryabogin–Yaskin (2023) | PARTIALLY SOLVED | No progress yet. | (pending) |
+| N121 | other size functionals and other pairs of centers (A25 in general) | Nazarov–Ryabogin–Yaskin (2023) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N121-other-size-functionals-and-other-pairs-of-center/problem.pdf) |
 | N122 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | Arman et al. (2024) | STILL OPEN | No progress yet. | (pending) |
 | N123 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | Alfonseca et al. (2026) | STILL OPEN | No progress yet. | (pending) |
 | N124 | a continuum of affinely inequivalent non-elliptic solutions | Alfonseca et al. (2026) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | (pending) |
@@ -261,7 +261,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | ID | Problem | Source (year) | Literature status | Our progress | PDF |
 |---|---|---|---|---|---|
 | N219 | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | attributed () | STILL OPEN | No progress yet. | [PDF](problems/N219-endpoint-0-local-smoothing-for-the-wave-equation/problem.pdf) |
-| N223 | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | attributed () | STILL OPEN | No progress yet. | (pending) |
+| N223 | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | attributed () | STILL OPEN | No progress yet. | [PDF](problems/N223-lebesgue-constants-nn-for-dilates-of-any-bounded/problem.pdf) |
 | N225 | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | attributed () | PARTIALLY SOLVED | No progress yet. | (pending) |
 
 ## Solved problems (42)

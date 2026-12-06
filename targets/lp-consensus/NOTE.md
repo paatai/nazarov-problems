@@ -6,7 +6,7 @@ initial profile"; Gan–Peres–Zuo arXiv:2512.05424v2 §6 pose the boundary ana
 Claim tags: [proved], [conditional on X], [numerical], [failed].
 
 ## 1. Source (verbatim)
-O. Amir, F. Nazarov, Y. Peres, *Convergence rate of ℓ^p-energy minimization on graphs: sharp polynomial bounds and ...*,
+G. Amir, F. Nazarov, Y. Peres, *Convergence rate of ℓ^p-energy minimization on graphs: sharp polynomial bounds and ...*,
 arXiv:2508.19411 (2025), §6 "Open problems and concluding remarks", Question 6.1 (p. 41; TeX in `data/src/P142/`):
 
 > The upper and lower bounds in our main theorems suggest that the $\epsilon$-consensus time should be monotone decreasing in $p$.

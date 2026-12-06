@@ -23,3 +23,11 @@
 - P087 reference [Le] points to Lerner's A₂ paper (possibly a wrong reference in the source; quoted as printed).
 - Openness-file citation fixes: Rahm–Spencer is 2018 (not 2017); P109's "Stein–Weiss" should be N. J. Weiss, TAMS 140 (1969) 35–54.
 - N020, N021, N031, N032 rely on unrefereed preprints (UNCLEAR). N005: "five conditions" is an interpretation.
+
+## b8 (probability)
+- FIXED: Constr. Approx. volume 333 → 33 (master list + yaml; PDFs N185/N186 used the correct volume per writer).
+- FIXED: "O. Amir" → "G. Amir" (Gideon Amir) in targets/lp-consensus/NOTE.md.
+- Catalog P047 lemma numbers should be 4 and 9; catalog P054 equation should be (9); catalog P120 writes T_p ≥ 2/π but correct is (2/π)^p.
+- P121 "non-degenerate" hypothesis unnecessary. Rahman–Virág is arXiv:1402.0485 (not 1402.0258). arXiv:1811.05584 called refereed —
+  no journal version found.
+- N194 UNCLEAR though Ferudun's argument looks correct; N200/N201 PARTIALLY SOLVED despite unverified AI-assisted Zenodo claims.
