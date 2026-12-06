@@ -134,3 +134,67 @@ The mathematics is correct. Both theorems are proved as stated, and the paper ag
   - model saddle at $\ell+0.0228$;
   - grid areas 3.153 and 3.140–3.142;
   - the Lemma 4.1 excesses.
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+Both of my required items are fixed correctly. Every other changed passage is accurate, and I found no new errors. The changed script reproduces its output, and the paper compiles cleanly.
+
+**Versions reviewed.**
+- The revision described in `REVISIONS.md`: `main.tex` md5 `c07ae1ea…` (560 lines, equal to HEAD) and `main.pdf` `ff190abe…`.
+- A later edit to the working tree, made at 18:35 during this re-review, which changes only the author line: `main.tex` md5 `b9b513e0…`, `main.pdf` `84af848a…`.
+
+The diff against the audited version (`c8ace7e1…`) touches new l.47, 49, 69, 118, 122, 367, 422, 485–487, 499, 503, 505, 509, 524 and 538–541. The author-line edit adds l.7, 41 and 544. No theorem, lemma, proof or constant in §§2–5 changed; l.367 and l.422 are remarks.
+
+### My two required items
+
+1. **l.122.** It now reads "$\log\P(N_0=n)=-0.9n^2+O(n)$ for $3\le n\le6$, with second differences of about $-1.8$", which matches l.509. Resolved.
+2. **l.367, Remark 3.8(i).** It now states that, for $f\in\cP_0$, one of $B(o),B(b_0),\dots,B(b_{N-1})$ has diameter $\ge\frac12\sqrt{N+1}$ by the argument of Lemma 5.1. It lists exactly the facts that argument needs: the basins are pairwise disjoint with area $\pi$, $0\in B(o)$, and $s_k$ lies in both closures because the separatrices lie in the basins apart from $s_k$.
+   - This is correct. If $d$ is the largest of the $N+1$ diameters, then $B(o)\subset\bar D(0,d)$ and each $B(b_k)\subset\bar D(0,2d)$, so $(N+1)\pi\le4\pi d^2$.
+   - l.122 now cites Remarks 3.8(i) and 5.3(ii), consistently. Resolved.
+
+### The other changed passages (no new errors)
+
+- **l.47–49, abstract.** "For absolute constants $c,C>0$" and "$-\log C$", consistent with (1.2).
+- **l.69.** The quoted sentence is verbatim (NSV `section12.tex`, l.52–53). The claimed failure at double edges, which occur with positive probability, is what [Iva] §1.4 states (l.145–158); it is proved there as Theorem B(i) (l.128). Lemma 2.1 is indeed the corrected statement. Optional: cite [Iva, Theorem B(i)] directly.
+- **l.118.** Now correctly a lower bound: the GEF lies in such a neighbourhood with probability at least $\exp(-\frac12N^2\log N-4N^2)$ (Lemma 4.1). The leading-order cost is attributed to [Kri06] via Remark 4.3.
+- **l.422, Remark 4.2(i).**
+  - The value $1.206N^2$ at $N=10^6$ matches the rerun ($m=1{,}099{,}996$, 1.2058).
+  - The new limit $2\log2-\frac14\approx1.136$ is correct. Write $m=N+\delta$ with $\delta\sim2N\log2/\log N$. The $\delta N\log N$ terms of $2(m+1)\Lambda$ and of $\sum\log k!$ cancel, leaving $\frac12N^2\log N+(2\log2-\frac14)N^2+2(\log2)^2N^2/\log N\,(1+o(1))$.
+  - The data fit this: $(\text{excess}-1.136)\log N\approx1.03,\ 0.99,\ 0.96$ at $N=10^4,\ 3\cdot10^4,\ 10^6$, against $2(\log2)^2=0.961$.
+- **l.485, separatrix tracing.** The robustness claim is now restricted to $N=100$.
+  - The rerun gives sup-norm ratios 0.227–0.328 and maxima on $|z|=0.47$ of 0.0079–0.0304. The text states these as 0.22–0.33 and 0.007–0.031, which is correct.
+  - "About $680\,\eps_N$" is $0.227\cdot3000$.
+- **l.487, stress test.** The description matches `stress_flower.py`:
+  - normalisation by the maximum on $|z|=1$ over $2^{14}$ points, computed with an FFT;
+  - three types of perturbation: constants, the Blaschke factor at the model saddle (Taylor degree $N+60$), and three Gaussian draws;
+  - zeros found by Newton's method from the zeros of $g$ and the companion-matrix roots, with the count $N+1$ checked;
+  - $o$ taken as the zero of smallest modulus, and $0\in B(o)$ not tested.
+
+  All counts in the text match the output.
+  - The estimate $|o|\approx s\,r/(100N)$ holds because $g\approx-r^Nz$ near 0.
+  - Independent 60-digit roots of $z^{N+1}-r^Nz+3000\eps_N$ (phase $\theta=0$) give smallest moduli 0.4861, 0.3750 and 0.1500 for $N=20,40,100$, as stated.
+  - The symmetry $\theta\leftrightarrow-\theta$ in the results is consistent with $g$ having real coefficients.
+- **l.499, l.503, l.505.** The caption is correct. At l.503, using $|1-P|$ instead of $1+|P|$ is legitimate, since $E=(zh'-h(1-P))/f$ by Lemma 3.1(d). l.505 is correct.
+- **l.509.** $1.736\cdot10^{-5}=20/1{,}152{,}023$, with standard error $\sqrt{20}/1{,}152{,}023=0.39\cdot10^{-5}$. The log is $-10.96$ with standard error 0.22, and the second differences are $-1.85$ and $-1.66$. All of this matches `paper/gef-basins/code/montecarlo/analyze_output.txt`.
+- **l.524 and [HOR25].** The order $\rho^7$ is stated for the saddle points of $e^{-|z|^2/2}|G|$, which are the saddles of $U$, and is valid for $0<\rho<1$. It is correctly described as a pair-correlation result that does not give (M1). The bibliography entries are correct.
+- **Declined optional item.** My optional item 7 was declined with a reasoned explanation, which is acceptable.
+- **Author-line edit (18:35).** "Curated by Paata Ivanisvili" in `\author`, `pdfauthor` and the [Iva] entry complies with the updated author rule in `targets/ROLES.md` (l.52). Nothing else changed.
+
+### Code
+
+All reruns used copies in `/tmp/audit1/rr`, at most 2 processes, one BLAS thread each.
+- `stress_flower.py`: Part 1 is identical, and all 57 rows of Part 2 are identical to `stress_flower.txt` apart from timings (2 min 57 s for $N=20,40$; 16 min 16 s for $N=100$).
+- `lemmaG_check.py`: identical to `lemmaG_check.txt`. The eight earlier rows are unchanged from round 1.
+- Every other file in `code/` is byte-identical to the round-1 version, which I reran in round 1.
+
+### Compilation
+
+- Both versions compile in `/tmp/audit1/rr` with three pdflatex passes: no warnings, no undefined references, no overfull or underfull boxes, 13 pages. Each one's text is identical to the corresponding shipped `main.pdf`, and the theorem numbering is unchanged.
+- The metadata give the title and the required author line; the Creator and Producer fields are empty.
+- The required acknowledgment sentence appears once (l.533), as the last line before the bibliography. No other company or product names appear in `main.tex`, `code/`, `REVISIONS.md` or `STATUS.md`.
+
+**Housekeeping (non-blocking).**
+- The md5 table in `REVISIONS.md` predates the author-line edit; the current md5s are `main.tex` `b9b513e0…` and `main.pdf` `84af848a…`.
+- A `code/__pycache__/` directory, created at 18:20 by another process, is git-ignored.

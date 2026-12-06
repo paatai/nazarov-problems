@@ -278,3 +278,9 @@ The three occurrences of "M-basis" in that paragraph are written `M\nobreakdash-
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Round 4 (audit 2, round 3: PASS WITH MINOR REVISIONS; audit 1, round 3: PASS)
+- R1 applied verbatim: Remark 6.7 now credits Urbanik [Ur, Theorems 3.2 and 3.1] for the inequality and for equality under E_S(w) = L²_S(w), and says the example shows this hypothesis cannot be dropped.
+- R2 applied verbatim: the [FK] entry now gives the issue number and arXiv:math/0106056, and states that section and result numbers refer to the arXiv version.
+- Optional O1 (Cheng 1992, Theorem 4.1, refuted by the same example), O2 and O3 are not added in this round; O1 is recorded in STATUS.md as an auditor observation that has not been independently checked.
+- Recompiled: 14 pages, clean log.

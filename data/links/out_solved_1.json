@@ -1,0 +1,255 @@
+[
+ {
+  "id": "N001",
+  "refs": [
+   {
+    "label": "A. Melas, The Bellman functions of dyadic-like maximal operators and related inequalities, Adv. Math. 192 (2005)",
+    "url": "https://doi.org/10.1016/j.aim.2004.04.013",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Adv. Math. 192(2) 310-340, 2005); doi.org -> linkinghub.elsevier.com (200)"
+   },
+   {
+    "label": "V. Vasyunin and A. Volberg, Monge–Ampère equation and Bellman optimization of Carleson embedding theorems, Amer. Math. Soc. Transl. (2) 226 (2009)",
+    "url": "https://doi.org/10.1090/trans2/226/16",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (AMS Transl. Ser. 2, Linear and Complex Analysis, pp. 195-238, 2009); arXiv:0803.2247 same title/authors; doi.org -> www.ams.org (403 to automated requests; accepted on Crossref match)"
+   },
+   {
+    "label": "J. Lai, The Bellman functions of the Carleson embedding theorem and the Doob's martingale inequality, arXiv:1411.5408 (2014)",
+    "url": "https://arxiv.org/abs/1411.5408",
+    "kind": "arxiv",
+    "check": "Crossref bibliographic search: no published version; arXiv API: title/author match (J. Lai, 2014, no journal_ref); abs page 200, title match"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N003",
+  "refs": [
+   {
+    "label": "M. Bownik and D. Cruz-Uribe, Extrapolation and factorization of matrix weights, Math. Ann. 395 (2026)",
+    "url": "https://doi.org/10.1007/s00208-026-03465-x",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Math. Ann. 395(3), 2026); arXiv:2210.09443 same title/authors; doi.org -> link.springer.com (200; JS client-challenge page served to the automated client)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N007",
+  "refs": [
+   {
+    "label": "M. Goldberg, Asymptotic properties of the vector Carleson embedding theorem, Proc. Amer. Math. Soc. 130 (2002)",
+    "url": "https://doi.org/10.1090/S0002-9939-01-06109-3",
+    "kind": "doi",
+    "check": "crossref: title/author match, Proc. AMS 130(2) 529-531 (Crossref issued 2001 online; volume year 2002); doi.org -> www.ams.org (403 to automated requests; accepted on Crossref match)"
+   },
+   {
+    "label": "F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)",
+    "url": "https://doi.org/10.1515/crll.2002.004",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (J. Reine Angew. Math. 542, 2002); doi.org -> www.degruyterbrill.com (202 with empty bot-check body; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N008",
+  "refs": [
+   {
+    "label": "F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)",
+    "url": "https://doi.org/10.1515/crll.2002.004",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (J. Reine Angew. Math. 542, 2002); doi.org -> www.degruyterbrill.com (202 with empty bot-check body; accepted on Crossref match)"
+   },
+   {
+    "label": "E. Rydhe, Two more counterexamples to the infinite dimensional Carleson embedding theorem, Int. Math. Res. Not. IMRN 2018",
+    "url": "https://doi.org/10.1093/imrn/rnx120",
+    "kind": "doi",
+    "check": "crossref: title/author match (IMRN 2018(24) 7655-7680; online 2017); arXiv:1608.06728 journal_ref and DOI agree; doi.org -> academic.oup.com (403 to automated requests; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N009",
+  "refs": [
+   {
+    "label": "E. Rydhe, Vectorial Hankel operators, Carleson embeddings, and notions of BMOA, Geom. Funct. Anal. 27 (2017)",
+    "url": "https://doi.org/10.1007/s00039-017-0400-4",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (GAFA 27(2) 427-451, 2017); arXiv:1604.05505 lists this DOI; doi.org -> link.springer.com (200; JS client-challenge page served to the automated client)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N011",
+  "refs": [
+   {
+    "label": "V. Vasyunin and A. Volberg, The Bellman functions for a certain two-weight inequality: a case study, St. Petersburg Math. J. 18 (2007)",
+    "url": "https://doi.org/10.1090/S1061-0022-07-00953-3",
+    "kind": "doi",
+    "check": "crossref: title/author match (St. Petersburg Math. J. 18(2) pp. 201-223; no issue date in Crossref, record created 2007, AMS URL path 2007-18-02; translation of Algebra i Analiz 18 (2006)); doi.org -> www.ams.org (403 to automated requests; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N014",
+  "refs": [
+   {
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)",
+    "url": "https://doi.org/10.1215/00127094-2826690",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Duke Math. J. 163(15) 2795-2820, 2014); arXiv:1201.4319 lists this DOI; doi.org -> projecteuclid.org (200)"
+   },
+   {
+    "label": "M. Lacey, Two-weight inequality for the Hilbert transform: a real variable characterization, II, Duke Math. J. 163 (2014)",
+    "url": "https://doi.org/10.1215/00127094-2826799",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Duke Math. J. 163(15) 2821-2840, 2014); arXiv:1301.4663 lists this DOI; doi.org -> projecteuclid.org (200)"
+   },
+   {
+    "label": "T. Hytönen, The two-weight inequality for the Hilbert transform with general measures, Proc. Lond. Math. Soc. 117 (2018)",
+    "url": "https://doi.org/10.1112/plms.12136",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Proc. Lond. Math. Soc. 117(3) 483-526, 2018); arXiv:1312.0843 lists this DOI; doi.org -> doi.wiley.com, the publisher's DOI resolver (403 to automated requests; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N025",
+  "refs": [
+   {
+    "label": "A. K. Lerner, F. Nazarov and S. Ombrosi, On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture, Anal. PDE 13 (2020)",
+    "url": "https://doi.org/10.2140/apde.2020.13.1939",
+    "kind": "doi",
+    "locator": "Theorem 1.1",
+    "check": "crossref: title/author/year match (Anal. PDE 13(6) 1939-1954, 2020); arXiv:1710.07700 lists this DOI; doi.org -> msp.org (200); theorem number read from the arXiv source (data/src/P119)"
+   },
+   {
+    "label": "A. Osękowski, Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture, Math. Z. 298 (2021)",
+    "url": "https://doi.org/10.1007/s00209-020-02656-9",
+    "kind": "doi",
+    "locator": "Theorem 1.1",
+    "check": "crossref: title/author/year match (online 2021; Crossref has no volume, zbMATH gives Math. Z. 298, no. 3-4, 1727-1734 (2021)); doi.org -> link.springer.com (200; JS client-challenge page served to the automated client)"
+   },
+   {
+    "label": "P. Ivanisvili and A. Volberg, Martingale transform and square function: some weak and restricted weak sharp weighted estimates, arXiv:1711.10578 (2017)",
+    "url": "https://arxiv.org/abs/1711.10578",
+    "kind": "arxiv",
+    "locator": "Theorem 3.2",
+    "check": "Crossref bibliographic search: no published version; arXiv API: title/authors match (2017, no journal_ref); abs page 200, title match; Theorem 3.2 confirmed in the arXiv source"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N030",
+  "refs": [
+   {
+    "label": "K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, arXiv:2402.06961 (2024)",
+    "url": "https://arxiv.org/abs/2402.06961",
+    "kind": "arxiv",
+    "locator": "Theorem 1.1",
+    "check": "Crossref bibliographic search: no published version; arXiv API: title/authors match (2024, no journal_ref); abs page 200, title match; Theorem 1.1 confirmed in the arXiv source"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N035",
+  "refs": [
+   {
+    "label": "B. Jaye and F. Nazarov, Three revolutions in the kernel are worse than one, Int. Math. Res. Not. IMRN 2018",
+    "url": "https://doi.org/10.1093/imrn/rnx101",
+    "kind": "doi",
+    "locator": "Theorem 1.1 and Section 8",
+    "check": "crossref: title/author match (IMRN 2018(23) 7305-7317; online 2017); arXiv:1307.3678 same title/authors; doi.org -> academic.oup.com (403 to automated requests; accepted on Crossref match); Thm 1.1 and §8 confirmed in the source (data/src/P094)"
+   },
+   {
+    "label": "J. Mateu and L. Prat, L^2-bounded singular integrals on a purely unrectifiable set in R^d, Ann. Fenn. Math. 46 (2021)",
+    "url": "https://doi.org/10.5186/aasfm.2021.4613",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Ann. Fenn. Math. 46(1) 187-200, 2021); doi.org -> afm.journal.fi (200)"
+   },
+   {
+    "label": "B. Jaye and M. Vempati, Even singular integral operators that are well behaved on a purely unrectifiable set, Proc. Amer. Math. Soc. 152 (2024)",
+    "url": "https://doi.org/10.1090/proc/16994",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Proc. AMS 152(12) 5105-5116, 2024); arXiv:2210.09522 same title/authors; doi.org -> www.ams.org (403 to automated requests; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N039",
+  "refs": [
+   {
+    "label": "M. Bateman and A. Volberg, An estimate from below for the Buffon needle probability of the four-corner Cantor set, Math. Res. Lett. 17 (2010)",
+    "url": "https://doi.org/10.4310/MRL.2010.v17.n5.a12",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Math. Res. Lett. 17(5) 959-967, 2010); doi.org -> link.intlpress.com (403 to automated requests; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N042",
+  "refs": [
+   {
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, The two weight inequality for Hilbert transform, coronas, and energy conditions, arXiv:1108.2319 (2011)",
+    "url": "https://arxiv.org/abs/1108.2319",
+    "kind": "arxiv",
+    "check": "Crossref bibliographic search: no published version; arXiv API: title match, authors Lacey, Sawyer, Shen, Uriarte-Tuero (the citation omits Shen), no journal_ref; abs page 200, title match. Its source only restates, without proof, the pivotal-failing example of arXiv:1001.4043 (next ref)"
+   },
+   {
+    "label": "M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)",
+    "url": "https://doi.org/10.1016/j.jfa.2012.04.019",
+    "kind": "doi",
+    "locator": "Section 'A Counterexample to the Pivotal Conditions' (§10 in arXiv:1001.4043v7)",
+    "check": "not named in the citation; added as the Lacey–Sawyer–Uriarte-Tuero paper (arXiv:1001.4043) that proves the pivotal condition is not necessary (abstract and §10); crossref: title/author/year match (J. Funct. Anal. 263(2) 305-363, 2012); doi.org -> linkinghub.elsevier.com (200)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N043",
+  "refs": [
+   {
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)",
+    "url": "https://doi.org/10.1215/00127094-2826690",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Duke Math. J. 163(15) 2795-2820, 2014); arXiv:1201.4319 lists this DOI; doi.org -> projecteuclid.org (200)"
+   },
+   {
+    "label": "M. Lacey, Two-weight inequality for the Hilbert transform: a real variable characterization, II, Duke Math. J. 163 (2014)",
+    "url": "https://doi.org/10.1215/00127094-2826799",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Duke Math. J. 163(15) 2821-2840, 2014); arXiv:1301.4663 lists this DOI; doi.org -> projecteuclid.org (200)"
+   },
+   {
+    "label": "T. Hytönen, The two-weight inequality for the Hilbert transform with general measures, Proc. Lond. Math. Soc. 117 (2018)",
+    "url": "https://doi.org/10.1112/plms.12136",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Proc. Lond. Math. Soc. 117(3) 483-526, 2018); arXiv:1312.0843 lists this DOI; doi.org -> doi.wiley.com, the publisher's DOI resolver (403 to automated requests; accepted on Crossref match)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N048",
+  "refs": [
+   {
+    "label": "B. Jaye, F. Nazarov, M. C. Reguera and X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, Mem. Amer. Math. Soc. 266 (2020), no. 1293",
+    "url": "https://doi.org/10.1090/memo/1293",
+    "kind": "doi",
+    "locator": "Theorem 4.1",
+    "check": "DOI not in the citation; found by Crossref bibliographic search (unambiguous: title, all four authors, Mem. AMS 266 no. 1293, 2020) and confirmed via /works; arXiv:1602.02821 same title/authors; doi.org -> www.ams.org (403 to automated requests; accepted on Crossref match); Theorem 4.1 numbering confirmed in the source (data/src/P111)"
+   }
+  ],
+  "unresolved": []
+ }
+]

@@ -1,0 +1,568 @@
+[
+  {
+    "id": "N002",
+    "refs": [
+      {
+        "label": "T. Hytönen, Y. Li, D. Yang, W. Yuan, arXiv preprint (2026); related: operator-valued A_p weights in infinite dimensions (H unbounded; weak reverse Hölder)",
+        "url": "https://arxiv.org/abs/2604.18303",
+        "kind": "arxiv",
+        "locator": "Thm 10.1; Prop. 5.1",
+        "check": "arXiv API: title, first author (Tuomas P. Hytönen) and year (2026) match; latest v1 (2026-04-20); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "S. Pott, Studia Math. 182 (2007); related: a sufficient condition for operator-weighted martingale transforms and H",
+        "url": "https://doi.org/10.4064/sm182-2-1",
+        "kind": "doi",
+        "check": "Crossref: title and year (2007) match; first author listed as 'Pot'; doi.org -> 200 www.impan.pl"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N004",
+    "refs": [
+      {
+        "label": "E. Vuorinen, J. Fourier Anal. Appl. 22 (2016); reports Nazarov's unpublished counterexample, square-function testing",
+        "url": "https://doi.org/10.1007/s00041-015-9453-7",
+        "kind": "doi",
+        "locator": "§4, Remark 3",
+        "check": "Crossref: title, first author (Vuorinen) and year (2015/2016) match; doi.org -> 200 link.springer.com; locator checked in arXiv:1412.2127v2"
+      },
+      {
+        "label": "E. Vuorinen, Studia Math. 237 (2017); quadratic testing characterizes two-weight bounds for dyadic shifts",
+        "url": "https://doi.org/10.4064/sm8288-9-2016",
+        "kind": "doi",
+        "locator": "Thms 1.1, 5.1",
+        "check": "Crossref: title, first author (Vuorinen) and year (2017) match; doi.org -> 200 www.impan.pl; locator checked in arXiv:1504.05759v2"
+      },
+      {
+        "label": "M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Anal. Math. 156 (2025); scalar T1 fails for H when p ≠ 2",
+        "url": "https://doi.org/10.1007/s11854-025-0373-4",
+        "kind": "doi",
+        "locator": "Remark 2",
+        "check": "Crossref: title, first author (Alexis) and year (2025) match; doi.org -> 200 link.springer.com; locator checked in arXiv:2301.10046v2"
+      }
+    ],
+    "unresolved": [
+      {
+        "paper": "F. Nazarov, unpublished manuscript (Bellman-function counterexample: scalar testing fails for Haar multipliers when p ≠ 2)",
+        "reason": "never published; cited only as 'unpublished manuscript' by Vuorinen (2016) and Alexis et al. (2025); no DOI, arXiv id or public copy"
+      }
+    ]
+  },
+  {
+    "id": "N012",
+    "refs": [
+      {
+        "label": "P. Ivanisvili, N. Osipov, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Trans. Amer. Math. Soc. 368 (2016); BMO class: Bellman function = minimal locally concave solution",
+        "url": "https://doi.org/10.1090/tran/6460",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Ivanisvili) and year (2015, online first; label year 2016 is the volume year) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match)"
+      },
+      {
+        "label": "D. Stolyarov, P. Zatitskiy, Adv. Math. 291 (2016); general theory of locally concave functions",
+        "url": "https://doi.org/10.1016/j.aim.2015.11.048",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Stolyarov) and year (2016) match; doi.org -> 200 linkinghub.elsevier.com"
+      },
+      {
+        "label": "P. Ivanisvili, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Mem. Eur. Math. Soc. (2026); Bellman functions on simple non-convex plane domains",
+        "url": "https://doi.org/10.4171/mems/30",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Ivanisvili) and year (2026) match; doi.org -> 200 ems.press"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N013",
+    "refs": [
+      {
+        "label": "C. Liaw, S. Treil, J. Anal. Math. 130 (2016); related: Clark model for rank-one perturbations of singular unitaries",
+        "url": "https://doi.org/10.1007/s11854-016-0038-4",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Liaw) and year (2016) match; doi.org -> 200 link.springer.com"
+      },
+      {
+        "label": "C. Liaw, S. Treil, AWM Ser. (Springer, 2017); related: rank-one perturbations via two-weight Cauchy transforms",
+        "url": "https://doi.org/10.1007/978-3-319-51593-9_4",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Liaw) and year (2017) match; doi.org -> 200 link.springer.com"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N015",
+    "refs": [
+      {
+        "label": "A. Agazzi, K. Astala, R. Bañuelos, et al., unrefereed 2026 preprint; claims a solution",
+        "url": "https://arxiv.org/abs/2609.28311",
+        "kind": "arxiv",
+        "locator": "Thm 1, Cor. 2",
+        "check": "arXiv API: title, first author (Andrea Agazzi) and year (2026) match; latest v2 (2026-10-08); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "R. Bañuelos, P. Janakiraman, Trans. Amer. Math. Soc. 360 (2008); best refereed bound ‖B‖_p ≤ 1.575(p*−1)",
+        "url": "https://doi.org/10.1090/s0002-9947-08-04537-6",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Bañuelos) and year (2008) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match)"
+      },
+      {
+        "label": "A. Guerra, arXiv preprint (2026); quasiconvexity on symmetric matrices only",
+        "url": "https://arxiv.org/abs/2608.23388",
+        "kind": "arxiv",
+        "locator": "Thm 1.1",
+        "check": "arXiv API: title, first author (André Guerra) and year (2026) match; latest v1 (2026-08-24); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N016",
+    "refs": [
+      {
+        "label": "A. Agazzi, K. Astala, R. Bañuelos, et al., unrefereed 2026 preprint; claims the sharp norm by quasiconvexity, bypassing this question",
+        "url": "https://arxiv.org/abs/2609.28311",
+        "kind": "arxiv",
+        "locator": "Thm 1, Cor. 2",
+        "check": "arXiv API: title, first author (Andrea Agazzi) and year (2026) match; latest v2 (2026-10-08); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "R. Bañuelos, P. J. Méndez-Hernández, Indiana Univ. Math. J. 52 (2003); space-time Brownian motion approach",
+        "url": "https://doi.org/10.1512/iumj.2003.52.2218",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Banuelos) and year (2003) match; doi.org -> 200 www.iumj.indiana.edu"
+      },
+      {
+        "label": "R. Bañuelos, P. Janakiraman, Trans. Amer. Math. Soc. 360 (2008); space-time martingales give 1.575(p*−1)",
+        "url": "https://doi.org/10.1090/s0002-9947-08-04537-6",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Bañuelos) and year (2008) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match)"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N017",
+    "refs": [
+      {
+        "label": "M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, Duke Math. J. 163 (2014); Hilbert transform, p = 2 solved",
+        "url": "https://doi.org/10.1215/00127094-2826690",
+        "kind": "doi",
+        "locator": "Thm 1.2; proof completed in Part II (M. Lacey, same issue)",
+        "check": "Crossref: title, first author (Lacey) and year (2014) match; doi.org -> 200 projecteuclid.org; locator checked in arXiv:1201.4319v11"
+      },
+      {
+        "label": "M. Lacey, B. Wick, arXiv preprint (2013, rev. 2016); Riesz transforms with uniformly full-dimensional weights",
+        "url": "https://arxiv.org/abs/1312.6163",
+        "kind": "arxiv",
+        "locator": "Thm 1.4",
+        "check": "arXiv API: title, first author (Michael T. Lacey) and year (2013) match; latest v4 (2016-05-18); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Lond. Math. Soc. 113 (2026); doubling measures: quadratic T1, scalar T1 fails for p ≠ 2",
+        "url": "https://doi.org/10.1112/jlms.70385",
+        "kind": "doi",
+        "locator": "Thms 1, 4",
+        "check": "Crossref: title, first author (Alexis) and year (2026) match; doi.org -> londmathsoc.onlinelibrary.wiley.com, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:2308.15739v4"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N019",
+    "refs": [
+      {
+        "label": "F. Nazarov, S. Treil, A. Volberg, arXiv preprint (2010); pivotal condition for H with general measures",
+        "url": "https://arxiv.org/abs/1003.1596",
+        "kind": "arxiv",
+        "locator": "§7.3; Thms 2.1–2.2",
+        "check": "arXiv API: title, first author (Fedor Nazarov) and year (2010) match; latest v1 (2010-03-08); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps (absolutely continuous weights)",
+        "url": "https://doi.org/10.1016/j.aim.2016.06.021",
+        "kind": "doi",
+        "locator": "Thm 2.5",
+        "check": "Crossref: title, first author (Treil) and year (2016) match; doi.org -> 200 linkinghub.elsevier.com; locator checked in arXiv:1408.0385v1"
+      },
+      {
+        "label": "T. Hytönen, Proc. Lond. Math. Soc. 117 (2018); testing characterization for H with general measures",
+        "url": "https://doi.org/10.1112/plms.12136",
+        "kind": "doi",
+        "locator": "Thm 1.1",
+        "check": "Crossref: title, first author (Hytönen) and year (2018) match; doi.org -> doi.wiley.com, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:1312.0843v3"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N020",
+    "refs": [
+      {
+        "label": "Y. Zhou, unrefereed 2026 preprint; claims a solution",
+        "url": "https://arxiv.org/abs/2610.35949",
+        "kind": "arxiv",
+        "locator": "Thm 2.5, Remark 7.2, §8",
+        "check": "arXiv API: title, first author (Yuekai Zhou) and year (2026) match; latest v2 (2026-11-08); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open",
+        "url": "https://doi.org/10.1090/proc/15712",
+        "kind": "doi",
+        "locator": "§5, bounds (5.1)–(5.2)",
+        "check": "Crossref: title, first author (Lerner) and year (2021, online first; label year 2022 is the volume year) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:2008.05866v2"
+      },
+      {
+        "label": "S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps with penalty α² (the claim lowers it to α)",
+        "url": "https://doi.org/10.1016/j.aim.2016.06.021",
+        "kind": "doi",
+        "locator": "Thm 2.5",
+        "check": "Crossref: title, first author (Treil) and year (2016) match; doi.org -> 200 linkinghub.elsevier.com; locator checked in arXiv:1408.0385v1"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N021",
+    "refs": [
+      {
+        "label": "Y. Zhou, unrefereed 2026 preprint; claims the conclusion without the ε-restriction",
+        "url": "https://arxiv.org/abs/2610.35949",
+        "kind": "arxiv",
+        "locator": "Thm 2.5, Remark 7.2, §8",
+        "check": "arXiv API: title, first author (Yuekai Zhou) and year (2026) match; latest v2 (2026-11-08); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open",
+        "url": "https://doi.org/10.1090/proc/15712",
+        "kind": "doi",
+        "locator": "§5, bounds (5.1)–(5.2)",
+        "check": "Crossref: title, first author (Lerner) and year (2021, online first; label year 2022 is the volume year) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:2008.05866v2"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N023",
+    "refs": [
+      {
+        "label": "S. Zbarsky, J. Geom. Anal. 31 (2021); proves n = 1, 2 for all p and all symmetric convex K",
+        "url": "https://doi.org/10.1007/s12220-019-00301-4",
+        "kind": "doi",
+        "locator": "Thm 1; Thm 3 (fixed points, n ≥ 3)",
+        "check": "Crossref: title, first author (Zbarsky) and year (2019/2021) match; doi.org -> 200 link.springer.com; locator checked in arXiv:1908.08487v1"
+      },
+      {
+        "label": "P. Ivanisvili, S. Zbarsky, C. R. Math. Acad. Sci. Paris 357 (2019); n = 1, explicit bound for 1 < p < 2",
+        "url": "https://doi.org/10.1016/j.crma.2019.03.003",
+        "kind": "doi",
+        "locator": "Thm 1",
+        "check": "Crossref: title, first author (Ivanisvili) and year (2019) match; doi.org -> 200 comptes-rendus.academie-sciences.fr; locator checked in arXiv:1807.04399v2"
+      },
+      {
+        "label": "F. J. Pérez Lázaro, J. Math. Anal. Appl. 486 (2020); n = 1, all p, explicit ε_p",
+        "url": "https://doi.org/10.1016/j.jmaa.2020.123928",
+        "kind": "doi",
+        "locator": "Thm 1.1",
+        "check": "Crossref: title, first author (Pérez Lázaro) and year (2020) match; doi.org -> 200 linkinghub.elsevier.com; locator checked in arXiv:1908.08425v2"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N026",
+    "refs": [
+      {
+        "label": "F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018); equal up to an absolute factor; exact equality without weights",
+        "url": "https://doi.org/10.2140/apde.2018.11.2089",
+        "kind": "doi",
+        "locator": "§2.6, Cor. 2.7",
+        "check": "Crossref: title, first author (Nazarov) and year (2018) match; doi.org -> 200 msp.org; locator checked in arXiv:1612.03958v1 (shorter arXiv title; the arXiv record carries this DOI)"
+      },
+      {
+        "label": "A. Reznikov, A. Volberg, Trends in Mathematics (Birkhäuser, 2019); exact coincidence, unweighted case",
+        "url": "https://doi.org/10.1007/978-3-030-14640-5_11",
+        "kind": "doi",
+        "check": "Crossref: title, first author (Reznikov) and year (2019) match; doi.org -> 200 link.springer.com"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N028",
+    "refs": [
+      {
+        "label": "M. C. Reguera, J. Scurry, Proc. Amer. Math. Soc. 141 (2013); H bounded but M unbounded: two-weight boundedness is lost",
+        "url": "https://doi.org/10.1090/s0002-9939-2012-11474-1",
+        "kind": "doi",
+        "locator": "Thm 1.9",
+        "check": "Crossref: title, first author (Reguera) and year (2012, online first; label year 2013 is the volume year) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:1109.2027v1"
+      },
+      {
+        "label": "J. M. Conde Alonso, E. Lorist, G. Rey, arXiv preprint (2026); cancellative sparse forms recover H^p information",
+        "url": "https://arxiv.org/abs/2603.08446",
+        "kind": "arxiv",
+        "locator": "Thms A, D",
+        "check": "arXiv API: title, first author (José M. Conde Alonso) and year (2026) match; latest v2 (2026-05-11); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "K. Domelevo, S. Petermichl, arXiv preprint (2026); 2×2 matrix weights: sharp order Q(1+log Q)^{1/2}, below the convex-body Q^{3/2}",
+        "url": "https://arxiv.org/abs/2611.29784",
+        "kind": "arxiv",
+        "locator": "Thms 1–2",
+        "check": "arXiv API: title, first author (Komla Domelevo) and year (2026) match; latest v1 (2026-11-22); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N032",
+    "refs": [
+      {
+        "label": "A. Laukkarinen, E. Lorist, unrefereed 2026 preprint; proves the sparse-form version",
+        "url": "https://arxiv.org/abs/2608.24802",
+        "kind": "arxiv",
+        "locator": "Thm A (dyadic: Thms 2.6, 2.8)",
+        "check": "arXiv API: title, first author (Aapo Laukkarinen) and year (2026) match; latest v1 (2026-08-25); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination",
+        "url": "https://doi.org/10.1016/j.jmaa.2023.127565",
+        "kind": "doi",
+        "locator": "Cor. 5.4",
+        "check": "Crossref: title, first author (Hytönen) and year (2024) match; doi.org -> 200 linkinghub.elsevier.com; locator checked in arXiv:2301.00617v1"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N037",
+    "refs": [
+      {
+        "label": "D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved",
+        "url": "https://doi.org/10.1090/memo/1634",
+        "kind": "doi",
+        "locator": "main result: ‖Rμ‖² + ‖μ‖ ≈ β₂-energy + ‖μ‖",
+        "check": "Crossref: title, first author (Dąbrowski) and year (2026) match; doi.org -> www.ams.org, which answered 403 to the automated request (accepted on the Crossref match)"
+      },
+      {
+        "label": "D. Girela-Sarrión, J. Anal. Math. 137 (2019); upper bound by the β₂-energy for all m",
+        "url": "https://doi.org/10.1007/s11854-018-0075-2",
+        "kind": "doi",
+        "locator": "Thm 1",
+        "check": "Crossref: title, first author (Girela-Sarrión) and year (2019) match; doi.org -> 200 link.springer.com; locator checked in arXiv:1505.07264v2"
+      },
+      {
+        "label": "B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018); all m: bounded Mattila–Preiss kernels imply finite energy",
+        "url": "https://doi.org/10.1016/j.aim.2018.09.025",
+        "kind": "doi",
+        "locator": "Thm 1.3",
+        "check": "Crossref: title, first author (Jaye) and year (2018) match; doi.org -> 200 linkinghub.elsevier.com; locator checked in arXiv:1612.04754v1"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N040",
+    "refs": [
+      {
+        "label": "C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (v1's 1/4 claim withdrawn)",
+        "url": "https://arxiv.org/abs/2509.02882",
+        "kind": "arxiv",
+        "locator": "Thm 1.2 (v2)",
+        "check": "arXiv API: title, first author (Caleb Marshall) and year (2025) match; latest v2 (2026-08-12); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": [
+      {
+        "paper": "Y. Lin, Lean 4/Mathlib formalization claiming Fav(K_n) ≤ C n^{-0.2500912} (2026)",
+        "reason": "no paper, DOI or arXiv id: the claim exists only in a public code repository (link omitted under the project's naming rule); the only registry record (PALOMAR-2026-09-24-000001, also indexed by a preprint aggregator) covers just the weaker stage 'every exponent below 1/4', not the claimed bound"
+      }
+    ]
+  },
+  {
+    "id": "N044",
+    "refs": [
+      {
+        "label": "C. Grigoriadis, M. Paparizos, G. Psaromiligkos, unrefereed 2026 preprint; claims a direct proof",
+        "url": "https://arxiv.org/abs/2610.32922",
+        "kind": "arxiv",
+        "locator": "Thm 1",
+        "check": "arXiv API: title, first author (Christos Grigoriadis) and year (2026) match; latest v1 (2026-10-23); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N046",
+    "refs": [
+      {
+        "label": "'Riesz transforms and uniform rectifiability in higher codimension', unrefereed 2026 preprint; claims a solution",
+        "url": "https://doi.org/10.83295/x64v-efgw",
+        "kind": "doi",
+        "locator": "Thm 1.3",
+        "check": "DOI registered with DataCite, not Crossref (Crossref 404); DataCite: title, year (2026) and type (Preprint) match; doi.org -> 200 at the preprint's landing page; organizational author, not named here; locator from the preprint PDF as quoted in the openness block"
+      },
+      {
+        "label": "A. Mas, X. Tolsa, J. Eur. Math. Soc. 16 (2014); all n, assuming the ρ-variation of the Riesz transform is bounded",
+        "url": "https://doi.org/10.4171/jems/487",
+        "kind": "doi",
+        "locator": "Thm 1.3",
+        "check": "Crossref: title, first author (Mas) and year (2014) match; doi.org -> 200 ems.press; locator checked in arXiv:1109.0466v1"
+      },
+      {
+        "label": "X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the problem as open just before the claim",
+        "url": "https://doi.org/10.1137/25M1804054",
+        "kind": "doi",
+        "locator": "Question 4.4",
+        "check": "Crossref: title, first author (Tolsa) and year (2026) match; doi.org -> epubs.siam.org, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:2607.16457v2"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N049",
+    "refs": [
+      {
+        "label": "H. Martikainen, M. Mourgoglou, X. Tolsa, J. Funct. Anal. 274 (2018); unbuffered testing in a range beyond duality",
+        "url": "https://doi.org/10.1016/j.jfa.2017.12.013",
+        "kind": "doi",
+        "locator": "Thm 4.6",
+        "check": "Crossref: title, first author (Martikainen) and year (2018) match; doi.org -> 200 linkinghub.elsevier.com; locator checked in arXiv:1512.02950v1"
+      },
+      {
+        "label": "A. Merlo, M. Mourgoglou, C. Puliatti, arXiv preprint (2026); maximal truncations for all p, q; full unbuffered range left open",
+        "url": "https://arxiv.org/abs/2610.40135",
+        "kind": "arxiv",
+        "locator": "Cors. 1.4–1.5; §1.1",
+        "check": "arXiv API: title, first author (Andrea Merlo) and year (2026) match; latest v2 (2026-11-08); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N052",
+    "refs": [
+      {
+        "label": "L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1",
+        "url": "https://doi.org/10.5186/aasfm.2015.4055",
+        "kind": "doi",
+        "locator": "Thm 1.1",
+        "check": "Crossref: title, first author (Prat) and year (2015) match; doi.org -> 200 afm.journal.fi; locator checked in arXiv:1502.01483v2"
+      },
+      {
+        "label": "B. Jaye, F. Nazarov, Lecture Notes in Math. 2116 (2014); (b) for s = 1",
+        "url": "https://doi.org/10.1007/978-3-319-09477-9_15",
+        "kind": "doi",
+        "locator": "Prop. 8.5",
+        "check": "Crossref: title, first author (Jaye) and year (2014) match; doi.org -> 200 link.springer.com; locator checked in arXiv:1307.1156v1"
+      },
+      {
+        "label": "L. Chen, H. Liu, H. Liu, arXiv preprint (2026); (b) in two special classes",
+        "url": "https://arxiv.org/abs/2609.32179",
+        "kind": "arxiv",
+        "locator": "Thms 1.2–1.3",
+        "check": "arXiv API: title, first author (Lu Chen) and year (2026) match; latest v1 (2026-09-26); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N058",
+    "refs": [],
+    "unresolved": [
+      {
+        "paper": "(none)",
+        "reason": "the block names no paper giving a direct proof: none of the 9 works citing P110 does, and Mattila's 2023 survey presents the implications only through the energy characterization"
+      }
+    ]
+  },
+  {
+    "id": "N065",
+    "refs": [
+      {
+        "label": "L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the 8/3 identity open",
+        "url": "https://doi.org/10.1007/s00041-022-09979-7",
+        "kind": "doi",
+        "locator": "Thm 1; Remark 6",
+        "check": "Crossref: title, first author (Abreu) and year (2022) match; doi.org -> 200 link.springer.com; locator checked in arXiv:2210.06721v1"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N067",
+    "refs": [
+      {
+        "label": "L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open",
+        "url": "https://doi.org/10.1007/s00041-022-09979-7",
+        "kind": "doi",
+        "locator": "Thm 1; Remark 6",
+        "check": "Crossref: title, first author (Abreu) and year (2022) match; doi.org -> 200 link.springer.com; locator checked in arXiv:2210.06721v1"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N076",
+    "refs": [
+      {
+        "label": "S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p)",
+        "url": "https://doi.org/10.1002/cpa.21800",
+        "kind": "doi",
+        "locator": "Thm 6",
+        "check": "Crossref: title, first author (Ghosh) and year (2018/2019) match; doi.org -> onlinelibrary.wiley.com, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:1609.00084v2"
+      },
+      {
+        "label": "S. Ghosh, A. Nishry, Constr. Approx. 48 (2018); α ∈ (4/3, 2), point probabilities",
+        "url": "https://doi.org/10.1007/s00365-018-9418-6",
+        "kind": "doi",
+        "locator": "Thm 5.2",
+        "check": "Crossref: title, first author (Ghosh) and year (2018) match; doi.org -> 200 link.springer.com; locator checked in arXiv:1810.03268v1"
+      },
+      {
+        "label": "F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008); exponents only (up to r^{±ε})",
+        "url": "https://doi.org/10.1007/s00220-008-0646-7",
+        "kind": "doi",
+        "locator": "Thm 1",
+        "check": "Crossref: title, first author (Nazarov) and year (2008) match; doi.org -> 200 link.springer.com; locator checked in arXiv:0707.3863v2"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N079",
+    "refs": [
+      {
+        "label": "A. Nishry, E. Paquette, unrefereed preprint (2024); claims a positive answer for critical-regular coefficients",
+        "url": "https://arxiv.org/abs/2403.19380",
+        "kind": "arxiv",
+        "locator": "Thm 1.4",
+        "check": "arXiv API: title, first author (Alon Nishry) and year (2024) match; latest v2 (2024-05-23); no journal ref or DOI; abs page 200"
+      }
+    ],
+    "unresolved": []
+  },
+  {
+    "id": "N084",
+    "refs": [
+      {
+        "label": "Z. Wang, unrefereed 2026 preprint; claims Φ_n(β) ≍ (log β)^{1−n}",
+        "url": "https://arxiv.org/abs/2609.11444",
+        "kind": "arxiv",
+        "locator": "Thm 1.6",
+        "check": "arXiv API: title, first author (Zhehui Wang) and year (2026) match; latest v2 (2026-09-22); no journal ref or DOI; abs page 200"
+      },
+      {
+        "label": "D. Mangoubi, Comm. Partial Differential Equations 33 (2008); eigenfunctions: ratio ≳ λ^{−(n−1)/2}",
+        "url": "https://doi.org/10.1080/03605300802038577",
+        "kind": "doi",
+        "locator": "Thm 1.2",
+        "check": "Crossref: title, first author (Mangoubi) and year (2008) match; doi.org -> www.tandfonline.com, which answered 403 to the automated request (accepted on the Crossref match); locator checked in arXiv:math/0703663v4"
+      }
+    ],
+    "unresolved": []
+  }
+]

@@ -247,7 +247,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
     - Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013): two species;
     - Gopalkrishnan–Miller–Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014), arXiv:1305.5303: strongly endotactic networks in all dimensions;
     - Boros–Hofbauer, SIAM J. Appl. Dyn. Syst. 19 (2020), arXiv:1903.03071: weakly reversible single-linkage-class case;
-    - Xu, arXiv:2409.01598 v2 (Nov 2025, preprint): first-order endotactic networks.
+    - Xu, J. Math. Biol. 92 (2026), DOI 10.1007/s00285-026-02378-2 (arXiv:2409.01598 v2, Nov 2025): first-order endotactic networks.
   - Unrefereed claims of the full conjecture, which `G_prob_comb.md` does not mention:
     - S. Shimizu, Zenodo doi:10.5281/zenodo.23252813 (11 Oct 2026), "Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates". It is AI-assisted and source-only. The claim is "conditional on the credited affine-minimum geometry and classwise absorption inputs" taken from the September/October 2026 machine-generated preprints. The record states that it does not claim "external human expert peer review, formal verification, general-problem resolution".
     - M. Mislan, Zenodo doi:10.5281/zenodo.23442568 (17 Oct 2026), "Endotactic permanence and quantitative recovery with vanishing reverse rates". It claims: "For a finite ordinary endotactic reaction network, measurable reaction rates in a fixed positive compact box admit a compact convex invariant absorbing set in every positive stoichiometric class." It combines "the finite affine construction" of the same machine-generated preprints with "an endotactic witness estimate", and reports two Lean developments supporting the permanence theorem.

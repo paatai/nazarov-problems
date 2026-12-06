@@ -210,3 +210,188 @@ Every change is applied correctly, the two new references are accurate, the comp
 - `pdftotext` output is identical to the shipped `main.pdf`, and every new passage typesets correctly.
 - Metadata: Author "Paata Ivanisvili", Creator and Producer empty.
 - Company names appear only in the final acknowledgment line, verbatim.
+
+---
+
+## Re-review, round 3
+
+Files checked: `main.tex` (md5 `bb66b732…`, 681 lines), `main.pdf` (md5 `6d630cc4…`, 14 pages) and `REVISIONS.md` §I. I compared `main.tex` with my copy of the round-2 version (md5 `7f56c11f…`). The diff has nine hunks:
+
+- the abstract (line 57);
+- the novelty paragraph (line 122);
+- §1.1, where the Miamee sentence becomes its own paragraph, gains the M-basis gloss, and is followed by the new prediction-theory text (lines 124–126);
+- the new Remark 6.7 (lines 455–458);
+- a new sentence after the proof of Lemma 7.1 (lines 476–477);
+- the four new bibliography entries [CMP], [FK], [MiP] and [Ur].
+
+Nothing else changed. I did not read `AUDIT_paper_1.md` or anything under `targets/`, including the check file mentioned in the request. The sources I read are listed with the items below.
+
+### FINAL VERDICT: PASS WITH MINOR REVISIONS
+
+Remark 6.7 is correct, and it does refute the case p = 2 of [CMP, Theorem 1] as stated there. The new statements about Urbanik, Frank–Klotz and Miamee–Pourahmadi are accurate, the four new bibliography entries are correct, and the compile is clean. Two small changes are required, one about credit and one about citation locators; neither affects the mathematics.
+
+### Required changes (exact wording)
+
+**R1. Credit Urbanik's duality theorems in Remark 6.7.**
+
+- **What Urbanik proved.** Write C₀ = ℤ∖{0}, Q* = C₀∖Q, and let X* be the dual sequence.
+  - Urbanik [Ur, Theorem 3.2] proves σ(X,Q)σ(X*,Q*) ≥ 1 for every Q ⊂ C₀.
+  - [Ur, Theorem 3.1] proves equality when Q ∈ Λ(X).
+- **Why this is the remark's statement.** For an admissible weight w, the dual X* has spectral density 1/w with respect to the same normalized measure, since X*_m corresponds to e_m/w. So these two theorems are exactly:
+  - the inequality σ(w,S)σ(1/w,Sᶜ) ≥ 1 derived in Remark 6.7;
+  - the identity of [CMP, Theorem 1] under the extra hypothesis E_S(w) = L²_S(w).
+- **The gap.** The remark derives both without attribution, although [Ur] is already in the bibliography. The new content of the remark is precisely that Urbanik's hypothesis cannot be dropped.
+- **Change.** After "with equality if and only if $\hat h(0)=0$ for every $h\in\mathcal N$." insert:
+
+  > Urbanik proved this inequality \cite[Theorem~3.2]{Ur}, and equality when $E_S(w)=L^2_S(w)$ \cite[Theorem~3.1]{Ur}; the example below shows that this hypothesis cannot be dropped.
+
+**R2. Say which version of [FK] the numbers refer to.**
+
+- **What is cited.** The paper cites [FK, Section 3] (three times) and [FK, Lemma 3.8, Theorem 3.9, Corollary 3.10 and Theorem 3.11]. It also cites Lemma 3.8 and Theorem 3.9 after Lemma 7.1.
+- **What I checked.** All of these match arXiv:math/0106056v1, the only arXiv version (8 June 2001, journal reference Math. Nachr. 244 (2002), 64–77). The published version is behind a paywall, and I could not open it.
+- **Why the numbering may differ.** Klotz and Riedel, Colloq. Math. 92 (2002), no. 2, 225–228 (received 1 October 2001), list FK as "submitted to Math. Nachr.". They cite its duality theorem as "Theorem 2.2 of [2]", but in the arXiv version it is Theorem 3.2.
+- **Change.** Unless the author checks the numbers against the journal version, replace the [FK] entry by:
+
+  > M.~Frank and L.~Klotz, \emph{A duality method in prediction theory of multivariate stationary sequences}, Math. Nachr. \textbf{244} (2002), no.~1, 64--77; arXiv:math/0106056. Section and result numbers refer to the arXiv version.
+
+  This also adds the issue number, which is 1 according to Crossref.
+
+### Optional suggestions
+
+**O1. Cheng (1992) is refuted by the same example.**
+
+- **Why it matters.** In the passage that the paper cites, Frank and Klotz flag the same unproved equality in two places: [CMP, Theorem 1], and R. Cheng, *On the prediction error for two-parameter stationary random fields*, Bull. Austral. Math. Soc. 46 (1992), no. 1, 167–175 (Crossref DOI 10.1017/S0004972700011771), Theorem 4.1.
+- **What Cheng asserts.** I read Cheng's paper. Theorem 4.1 asserts ε(U, w dσ₂) = ε(U⁻¹, w⁻¹ dσ₂)⁻¹ for every U ⊂ ℤ²∖{(0,0)}, whenever w and w⁻¹ are integrable on 𝕋².
+  - Here U⁻¹ is the complement of U in ℤ²∖{(0,0)}.
+  - ε is the distance from 1 to the span of the exponentials indexed by the set.
+  - The proof states without justification that "G^⊥ is spanned by M₀(U⁻¹)".
+- **Why it fails.** Take W(s,t) = w₁(s) and U = S×{0}.
+  - Then ε(U,W) = σ(w₁,S).
+  - Expand a polynomial with spectrum in U⁻¹ = (Sᶜ×{0}) ∪ (ℤ×(ℤ∖{0})) in powers of e^{it}. Orthogonality in t shows that ε(U⁻¹, W⁻¹) = σ(1/w₁, Sᶜ).
+  - So Cheng's Theorem 4.1 also fails, for S = (A⋆−k)∖{0}.
+- **Possible addition** at the end of Remark 6.7, with a new bibliography entry [Ch]:
+
+  > The same equality is used without proof in the two-parameter analogue \cite[Theorem~4.1]{Ch}, as Frank and Klotz also note, and that theorem fails as well: for $W(s,t)=w_1(s)$ on $\T^2$ and $U=S\times\{0\}$, both sides of its identity reduce to the one-variable quantities above.
+
+**O2. Later literature quotes the identity without restriction.**
+
+- **Kasahara, Pourahmadi and Inoue.** I read the arXiv version (arXiv:0708.3895, §1). It calls σ²(f,S)·σ²(f⁻¹,Sᶜ) = 1, "where Sᶜ is the complement of S in ℤ∖{0} and f⁻¹ ∈ L¹", "a fundamental duality principle (Cheng et al. (1998), Urbanik (2000))". It places no restriction on S.
+  - The paper was published under a different title in Statist. Probab. Lett. 79 (2009), no. 14, 1637–1646. I did not check that version.
+  - A sentence noting that Remark 6.7 also bears on such general statements would help readers from prediction theory.
+- **Pourahmadi, Inoue and Kasahara.** By contrast, Proc. Amer. Math. Soc. 135 (2007), 1233–1239, eq. (2.4), states the identity only for finite modifications of the half-line. There it holds by Urbanik's results, so that paper is unaffected.
+
+**O3. Klotz–Riedel.** Klotz and Riedel [Colloq. Math. 92 (2002), Theorem 3.6] extend Urbanik's inequality and equality to multivariate sequences. They could be cited together with R1 ("see also [KR, Theorem 3.6]").
+
+### Remark 6.7, line by line
+
+I compared each step with the statement and proof of [CMP, Theorem 1], taken from the published PDF.
+
+- **Notation and statement.**
+  - CMP define σ_p(w,S) as the distance in L^p(w) from 1 to the span of {e_n}_{n∈S}, for S ⊂ ℤ∖{0} and normalized Lebesgue measure. They set Sᶜ = (ℤ∖{0})∖S and s = −1/(p−1).
+  - Their Theorem 1 states σ_p(w,S) = σ_q(w^s,Sᶜ)⁻¹, assuming w^s is integrable and one side is positive.
+  - For p = 2 we have s = −1 and q = 2, so the hypotheses are exactly "w admissible". The identity is then the remark's σ(w,S)σ(1/w,Sᶜ) = 1, including the proviso.
+- **σ(w,S) = ‖P_{E_A(w)}(1/w)‖⁻¹ ≥ ‖1/w‖_{L¹}^{−1/2}.**
+  - E_S(w) + ℂ is closed and contains every polynomial with spectrum in A, so it equals E_A(w).
+  - By Lemma 6.2, ĥ(0) = ⟨h,1/w⟩_w is continuous, and it vanishes on E_S(w).
+  - The distance from 1 to E_S(w) is the minimal norm in the affine hyperplane {ĥ(0) = 1} of E_A(w). This equals the reciprocal of the norm of the functional on E_A(w), which is ‖P_{E_A}(1/w)‖.
+  - Finally, ‖P_{E_A}(1/w)‖ ≤ ‖1/w‖_{L²(w)} = ‖1/w‖_{L¹}^{1/2}.
+- **σ(1/w,Sᶜ) = ‖P_{L²_A(w)}(1/w)‖ ≥ ‖w‖_{L¹}^{−1/2}.**
+  - The map g ↦ g/w is unitary from L²(1/w) onto L²(w), and sends 1 to 1/w.
+  - Since Sᶜ = ℤ∖A, the orthogonal complement in L²(w) of span{e_n/w}_{n∉A} is {h : ĥ(n) = 0 for n ∉ A} = L²_A(w).
+  - The lower bound uses 1 ∈ L²_A(w), ⟨1/w,1⟩_w = 1 and ‖1‖_{L²(w)} = ‖w‖_{L¹}^{1/2}.
+  - So both factors are positive, and the proviso of CMP is automatic for p = 2.
+- **The product, and when equality holds.** Write 𝒩 = L²_A(w) ⊖ E_A(w).
+  - Then σ(1/w,Sᶜ)² = σ(w,S)⁻² + ‖P_𝒩(1/w)‖².
+  - So the product is at least 1, with equality if and only if ĥ(0) = ⟨h,1/w⟩_w = 0 for every h ∈ 𝒩.
+- **The counterexample.**
+  - Theorem 6.4(a) gives h ≠ 0 in L²_{A⋆}(w₁) ⊖ E_{A⋆}(w₁). Since h ∈ L¹, some ĥ(k) ≠ 0, and k ∈ A⋆ because spec h ⊂ A⋆; hence 0 ∈ A⋆−k.
+  - Multiplication by e_{−k} is unitary on L²(w₁). It maps E_{A⋆} onto E_{A⋆−k} and L²_{A⋆} onto L²_{A⋆−k}, so e_{−k}h lies in the corresponding 𝒩, with coefficient ĥ(k) ≠ 0 at 0.
+  - So the identity fails for w₁ and S = (A⋆−k)∖{0}.
+- **The equivalence with Nazarov's question.**
+  - If the identity holds for all S, then the shift argument gives 𝒩 = {0} for every A, so the exponentials are hereditarily complete by Lemma 6.1.
+  - Conversely, hereditary completeness gives 𝒩 = {0} for every A.
+  - With Theorem 6.3, the case p = 2 of [CMP, Theorem 1] is therefore equivalent to a positive answer to Nazarov's question.
+- **The gap in CMP's proof.** CMP's proof identifies the annihilator with the closed span of {e_n}_{n∈Sᶜ} in L^q(w^s) without proof. Frank and Klotz (arXiv version, §3) write that in "the proofs of [C, Thm. 4.1] and of [CMiP, Thm. 1] the equality … seems to be used in a rather general situation, but without any explanation how to prove it". For q = 1, their equality M̃(Sᶜ) = M(S⁰)^d is E_{Sᶜ}(1/w) = L²_{Sᶜ}(1/w), so the remark's last sentence is accurate.
+
+### New literature statements (§1.1, abstract, after Lemma 7.1)
+
+- **Urbanik.** I read Urbanik, Colloq. Math. 86 (2000), from the published PDF.
+  - **Λ(X).** Λ(X) is the family of Q with [X,Q] = [X*,Qᶜ]^⊥. For X in the class K₀, which corresponds to admissible spectral densities w, [X,Q] corresponds to E_Q(w) and [X*,Qᶜ]^⊥ to L²_Q(w). So "A ∈ Λ(X)" is exactly E_A(w) = L²_A(w).
+  - **Propositions 2.4–2.7.** These give, respectively: invariance under finite modifications, passage to the complement for the dual, the half-lines A_n and B_n, and finite and cofinite sets, all for X ∈ K₀. This matches the paper's sentence.
+- **Frank and Klotz.** I read the arXiv source of Frank–Klotz.
+  - **ℤ-exactness.** For all q and all W with W and W⁻¹ integrable, the definition requires M̃(ℤ∖S) = M(S)^d. For q = 1 this is E_{ℤ∖S}(1/w) = L²_{ℤ∖S}(1/w), which is equivalent to E_S(w) = L²_S(w) by the duality g ↦ g/w. So "the corresponding identity" is accurate.
+  - **The cited results.** Lemma 3.8 covers complements, Theorem 3.9 finite modifications, Corollary 3.10 finite and cofinite sets, and Theorem 3.11 shows that ℕ is ℤ-exact.
+  - **The Miamee–Pourahmadi credit.** Before Theorem 3.11, FK write that a version of it "was given in [MiP, Lemma 3.6]". So "as Frank and Klotz note" is accurate.
+  - **The quotation.** "seems to be a difficult problem, in general" is verbatim.
+- **Finite unions of intervals.** A finite union of intervals in ℤ is finite, cofinite, or a finite modification of a half-line. So Urbanik's propositions together with Theorem 6.3 do give 𝒫(A) for all such A, and in particular Corollary 7.4(a). The abstract's parenthesis and the sentence after Lemma 7.1 are accurate: Lemma 7.1(i) and (iv) correspond to [FK, Lemma 3.8 and Theorem 3.9] through Theorem 6.3.
+- **Periodic sets.** Neither Urbanik nor FK treat periodic sets or subgroups. Their duality theorems (FK 3.2, 3.6 and 3.7; Urbanik 3.1–3.3) are distance formulas, not exactness results. So "Theorem D apart from the case of finite unions of intervals" is a fair novelty claim.
+- **Miamee–Pourahmadi (1988).** I could read only the abstract. It describes the main theorem as a duality between M ⊂ L^p(W) and "a subspace N (related to M)" of L^q(W^s). This fits FK's description of MiP's investigations as "careful" (as opposed to CMP and Cheng). The paper makes no claim about [MiP, Theorem 3.1].
+- **M-basis wording.**
+  - "M-basis (a complete and minimal system whose biorthogonal system is complete)" is the standard definition.
+  - "(for p = 2: hereditarily complete)" for strong M-bases agrees with Section 6.
+
+### Novelty statement
+
+- **Search.** Beyond the cited sources, I read:
+  - Klotz–Riedel (2002);
+  - Pourahmadi–Inoue–Kasahara (2007);
+  - Kasahara–Pourahmadi–Inoue (arXiv:0708.3895);
+  - Klotz–Mädler, *Duality results for a general trigonometric approximation problem* (arXiv:1711.07708).
+- **Result.** None of them exhibits a weight and a set for which E_A(w) ≠ L²_A(w). None notes that [CMP, Theorem 1] or Cheng's Theorem 4.1 is false; FK only call the general question difficult.
+- **Conclusion.** The claim that the refutation of the case p = 2 of [CMP, Theorem 1] is a new consequence is accurate. The rest of the novelty paragraph remains accurate and hedged.
+
+### New bibliography entries (checked against Crossref)
+
+- **[CMP]** *Some extremal problems in L^p(w)*, Proc. Amer. Math. Soc. 126 (1998), no. 8, 2333–2340. DOI 10.1090/S0002-9939-98-04275-0. Correct.
+- **[FK]** Math. Nachr. 244 (2002), 64–77. DOI 10.1002/1522-2616(200210)244:1<64::AID-MANA64>3.0.CO;2-P. Correct, but the issue number (no. 1) is missing; see R2.
+- **[MiP]** J. London Math. Soc. (2) 38 (1988), no. 1, 133–145. DOI 10.1112/jlms/s2-38.1.133. Correct. "Szegő" is the correct spelling; Crossref has "Szegö".
+- **[Ur]** Colloq. Math. 86 (2000), no. 2, 153–162. DOI 10.4064/cm-86-2-153-162. Correct.
+- **Ordering.** All four entries are in alphabetical order.
+
+### Compilation
+
+- I copied `main.tex` to `/tmp/audit2_rev3` and ran `latexmk -pdf`. Exit status 0, two passes, 14 pages.
+- `main.log` has no warnings, no undefined references or citations, and no over- or underfull boxes.
+- `pdftotext` output is identical to the shipped `main.pdf`. The new passages (abstract, §1.1, Remark 6.7, the sentence after Lemma 7.1, bibliography) typeset correctly, with no "??".
+- Metadata: Author "Paata Ivanisvili", Creator and Producer empty.
+- Company names appear only in the final acknowledgment line (line 622), verbatim.
+
+---
+
+## Re-review, round 4
+
+Files checked: `main.tex` (md5 `0744f01b…`, 681 lines) and `main.pdf` (md5 `7fc12c13…`, 14 pages). I compared `main.tex` with my round-3 copy (md5 `bb66b732…`). Exactly four lines changed, and nothing else:
+
+- line 7: `pdfauthor={Curated by Paata Ivanisvili}`;
+- line 51: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`;
+- line 456: the R1 sentence in Remark 6.7;
+- line 639: the R2 version of the [FK] entry.
+
+I did not read `AUDIT_paper_1.md` or anything under `targets/`.
+
+### FINAL VERDICT: PASS
+
+Both required changes from round 3 are applied verbatim, in the right places, and introduce no error. The new author line is applied consistently. Nothing further is required.
+
+### The changes
+
+- **R1 (Remark 6.7).** The sentence "Urbanik proved this inequality [Ur, Theorem 3.2], and equality when E_S(w) = L²_S(w) [Ur, Theorem 3.1]; the example below shows that this hypothesis cannot be dropped." is inserted verbatim.
+  - It comes directly after "with equality if and only if ĥ(0) = 0 for every h ∈ 𝒩" and directly before the example ("Now let 0 ≠ h ∈ …"), so "the example below" refers correctly.
+  - The attributions are the ones I checked in round 3. Urbanik's Theorem 3.2 is the inequality σ(X,Q)σ(X*,Q*) ≥ 1 for all Q ⊂ ℤ∖{0}. His Theorem 3.1 is the equality for Q ∈ Λ(X), which for an admissible weight means E_S(w) = L²_S(w).
+  - The rest of the remark is unchanged.
+- **R2 ([FK]).** The entry now ends, verbatim, "Math. Nachr. 244 (2002), no. 1, 64–77; arXiv:math/0106056. Section and result numbers refer to the arXiv version."
+  - The identifier is correct: arXiv:math/0106056v1 is the only version, and its journal reference is Math. Nachr. 244 (2002), 64–77.
+  - Every [FK] locator in the paper matches that version, as checked in round 3. The issue number agrees with Crossref.
+- **Author line.** This change was made on the owner's instruction and is not a content change.
+  - With the installed amsart (v2.20.6) and LaTeX kernel (2023-11-01), `\NoCaseChange` suppresses amsart's uppercasing. The title block and every even-page running head therefore read exactly "Curated by Paata Ivanisvili", and the PDF Author field is the same.
+  - The name occurs nowhere else in the source.
+  - The even-page running head is now in mixed case, next to the uppercase title on odd pages. This follows from the requested exact wording and is not an error.
+  - This wording replaces the author rule of my original brief ('author "Paata Ivanisvili" only'); I checked the paper against the new wording.
+
+### Compilation
+
+- I copied `main.tex` to `/tmp/audit2_rev4` and ran `latexmk -pdf`. Exit status 0, two passes, 14 pages.
+- `main.log` has no warnings, no undefined references or citations, and no over- or underfull boxes. The output contains no "??".
+- `pdftotext` output is identical to the shipped `main.pdf`. The R1 sentence and the [FK] entry typeset correctly.
+- Metadata: Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+- Company names appear only in the final acknowledgment line (line 622), verbatim.

@@ -5,8 +5,7 @@
 **Files.** `main.tex` (560 lines), `main.pdf` (13 pages, amsart; pdflatex run three times, no warnings, no undefined
 references, no overfull boxes), `code/` (scripts with outputs, every file < 25 KB), `REVISIONS.md` (changes made after the
 paper audits).
-**Status.** Both paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) returned PASS WITH MINOR REVISIONS.
-**Revisions applied, awaiting confirmation by both auditors** (details in `REVISIONS.md`).
+**Status.** **FINAL** (2026-12-06 10:38 PT): both paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) returned PASS WITH MINOR REVISIONS; after the revisions (details in `REVISIONS.md`) both re-reviews returned **PASS**.
 
 ## Problem addressed
 Nazarov, Sodin, Volberg, *Transportation to random zeroes by the gradient flow*, GAFA 17 (2007), Section 12.3
@@ -83,4 +82,4 @@ Script labels use the paper's notation (ℓ, Δ, m, Λ).
   Lemma 5.1 for the N+1 basins (diameter ≥ ½√(N+1)) instead of Remark 5.3(ii); constants 22735, 63009 match the record). Paper audit 2:
   PASS WITH MINOR REVISIONS (R1 stress-test claim, R2 = Remark 3.8(i), R3 omitted passage). **Revisions applied, awaiting
   confirmation by both auditors.**
-- Paper audit 2 re-review: **PASS** (2026-12-06 10:25 PT; its tracer reproduces the new stress test at N = 40, 100). Paper audit 1 re-review: running.
+- Paper audit 2 re-review: **PASS** (2026-12-06 10:25 PT; its tracer reproduces the new stress test at N = 40, 100). Paper audit 1 re-review: **PASS** (2026-12-06 10:38 PT; both required items fixed, no new errors, clean compile, 13 pages). **Paper FINAL.**

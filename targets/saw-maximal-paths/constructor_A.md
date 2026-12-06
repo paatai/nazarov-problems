@@ -109,3 +109,216 @@ Lemma S5 gives P(ℰ) ≤ 2^{δn} e^{(n+1)H(2δ/c_Θ)} p_1^{−(δn+1)/c_Θ} e^{
 
 *Remark.* In DKNPS the analogous lemma also treats endpoints outside a cone by counting; the point-to-anywhere SAW problem has
 no cone, so that part is not needed.
+
+## 3. Comparison identity and two box surgeries [proved]
+Fix ω, π ∈ Π_max(ω), a free turn y = π_k with ω_y > ω_{y*}, and a finite box B ∋ y, y* (π_{k±1} ∈ B). For σ ∈ SAW_n put
+D(σ) := W_π − W_σ ≥ 0 (deficit in ω).
+
+**Lemma S9 (comparison identity).** If ω' = ω off a finite set U, then for all σ ∈ SAW_n
+W'_σ − W'_π = −D(σ) + Δ(σ) − Δ(π), where Δ(τ) := Σ_{z∈τ∩U} (ω'_z − ω_z). (Immediate: W'_τ = W_τ + Δ(τ).) ∎
+
+### 3.1 DKNPS's surgery
+Φ^D: ω'_z := 1 on (π∩B) ∪ {y*}, ω'_z := 0 on B ∖ (π ∪ {y*}). By S9,
+W'_σ − W'_π = −D(σ) + (1 − ω_{y*})1{y*∈σ} − Σ_{z∈(π∩B)∖σ}(1 − ω_z) − Σ_{z∈σ∩B∖(π∪{y*})} ω_z.
+For directed paths, σ ∋ y* forces σ ∌ y, which is what makes the surgery work. A SAW can contain y, y* and all of π∩B at
+the price of two extra steps, which it can recover elsewhere at zero cost. Then the second term wins, and π is no longer
+maximal (Example E1 in §4).
+
+### 3.2 Neutralising surgery
+Φ^N: ω'_y := ω'_{y*} := 0; ω'_z := 1 on the corridor C := (π∩B) ∖ {y}; ω'_z := 0 on B ∖ (π ∪ {y*}). Write
+g := Σ_{z∈C}(1 − ω_z) and
+ℒ(σ) := Σ_{z∈C∖σ}(1 − ω_z) + ω_{y*}1{y*∈σ} + Σ_{z∈σ∩B∖(π∪{y*})} ω_z ≥ 0.
+
+**Lemma S10.** (a) For every σ ∈ SAW_n: W'_σ − W'_π = −D(σ) − ℒ(σ) + ω_y 1{y∉σ}.
+(b) π ∈ Π_max(ω') iff D(σ) + ℒ(σ) ≥ ω_y for every σ ∈ SAW_n with y ∉ σ. (In particular every σ with σ ∩ B = ∅ must have
+D(σ) ≥ ω_y − g. This holds automatically if g ≥ ω_y, e.g. if the corridor contains a site of weight 0.)
+Assume now π ∈ Π_max(ω'). Then:
+(c) y is a bifurcation of π in ω';
+(d) every σ ∈ Π_max(ω') with y ∈ σ lies in Π_max(ω);
+(e) every σ ∈ Π_max(ω') that contains the consecutive triple (π_{k−1}, y*, π_{k+1}) is either in Π_max(ω), or equals σ̃^{y}
+(switch at y) for some σ̃ ∈ Π_max(ω) that passes through (π_{k−1}, y, π_{k+1});
+(f) every other σ ∈ Π_max(ω') ("unexplained") satisfies y ∉ σ, does not contain (π_{k−1}, y*, π_{k+1}) consecutively, and
+D(σ) + ℒ(σ) = ω_y.
+
+*Proof.* (a) By S9 with U = B:
+Δ(σ) = Σ_{z∈σ∩C}(1−ω_z) − ω_y1{y∈σ} − ω_{y*}1{y*∈σ} − Σ_{z∈σ∩B∖(π∪{y*})}ω_z, and Δ(π) = g − ω_y.
+Subtracting gives Δ(σ) − Δ(π) = ω_y 1{y∉σ} − ℒ(σ).
+(b) This follows from (a): for σ ∋ y the right side of (a) is ≤ 0. If σ ∩ B = ∅ then ℒ(σ) = g.
+(c) y* ∉ π and ω'_y = ω'_{y*}, so W'_{π^y} = W'_π.
+(d) For σ ∈ Π_max(ω'), W'_σ = W'_π. If y ∈ σ, (a) gives D(σ) + ℒ(σ) = 0, so D(σ) = 0.
+(e) If y ∈ σ, use (d). If y ∉ σ, then σ̃ := σ with y* replaced by y is in SAW_n, and W_σ̃ = W_σ − ω_{y*} + ω_y. By (a),
+D(σ) = ω_y − ℒ(σ) ≤ ω_y − ω_{y*}, since ℒ(σ) ≥ ω_{y*}. So D(σ̃) = D(σ) + ω_{y*} − ω_y ≤ 0, hence σ̃ ∈ Π_max(ω) and σ = σ̃^y.
+(f) This follows from (d), (e) and (a). ∎
+
+So Φ^N achieves what DKNPS need from a local surgery, except for the unexplained paths in (f). Example E2 (§4) shows they
+occur even when π∩B is a single strand of π. In E2 the missing length is recovered at the far end of the path. The next
+lemma shows that this particular mechanism is harmless in the point-to-anywhere problem.
+
+### 3.3 The endpoint as a length reservoir (point-to-anywhere only)
+**Lemma S11 (end reservoir).** Assume π ∈ Π_max(ω') and let σ ∈ Π_max(ω') be unexplained. Suppose:
+- σ contains π_{k−1} and π_{k+1}, joined inside σ by a sub-path P of length 2 + 2s (s ≥ 1);
+- the interior P° of P lies in B ∖ (π ∪ {y*});
+- the endpoint σ_n admits a self-avoiding continuation E = (e_1, …, e_{2s}) that avoids (σ ∖ P°) ∪ {y}.
+Let σ̃ be obtained from σ by replacing P by (π_{k−1}, y, π_{k+1}) and appending E. Then σ̃ ∈ Π_max(ω) and σ = Ψ(σ̃), where
+Ψ = Ψ_{P,s} replaces the sub-path (π_{k−1}, y, π_{k+1}) by P and deletes the last 2s steps. For fixed B and k, the number of
+such Ψ is at most K_B := |B| · #{paths in B}, which is finite and independent of n.
+
+*Proof.* Since y ∉ σ, σ̃ is self-avoiding with n − 2s + 2s = n steps, and W_σ̃ = W_σ − ω(P°) + ω_y + ω(E) ≥ W_σ − ω(P°) + ω_y.
+By (f), D(σ) = ω_y − ℒ(σ), and ℒ(σ) ≥ Σ_{z∈P°} ω_z = ω(P°) because P° ⊂ σ ∩ B ∖ (π ∪ {y*}). Hence
+W_σ ≥ W_π − ω_y + ω(P°), and W_σ̃ ≥ W_π. So σ̃ ∈ Π_max(ω), and Ψ_{P,s}(σ̃) = σ by construction. ∎
+
+*Consequence.* Enlarge DKNPS's family of local maps to compositions of (i) switches at sites of S, (ii) replacements of the
+piece through y ∈ S by a path in B(y), and (iii) deleting or appending at most Σ_{y∈S}|B(y)| steps at the end. This family
+still has size ≤ K^{|S|}, as Definition S6 (L2) requires, and it explains the competitors of Example E2. What it does **not**
+cover:
+- (i) unexplained σ whose passage through B is not one detour between π_{k−1} and π_{k+1}. Examples: σ crosses B several
+  times, or skips corridor sites of weight 1, or P° meets π.
+- (ii) trapped endpoints, where no continuation E exists.
+- (iii) the abundance of free turns y at which the box is clean enough for (b) to hold (see §4, O1).
+These three items are the content of the missing lemma (§6).
+
+## 4. Obstructions
+### O1. Combs: all turns closed, exponentially many [proved]
+**Lemma S12.** For m ≥ 1 and a_1, …, a_m ≥ 1, let κ(a) ∈ SAW_n, n = Σa_i + m − 1, be the walk from 0 that makes a_1 steps
++e_2, one step +e_1, a_2 steps −e_2, one step +e_1, a_3 steps +e_2, and so on, ending after the m-th vertical run. Then:
+- κ(a) is self-avoiding;
+- every turn of κ(a) is closed;
+- #{a : κ(a) has n steps} = F_n ≥ φ^{n−2}, where F_n is the Fibonacci number (F_1 = F_2 = 1) and φ = (1+√5)/2.
+
+*Proof.* Run i lies in column i − 1, so the walk is self-avoiding. The turns are exactly the two ends of each horizontal step.
+Let run i have direction v ∈ {±e_2} and end at t; run i+1 starts at t' = t + e_1 with direction −v.
+- At t: y* = t − v + e_1, the second site of run i + 1 (a_{i+1} ≥ 1).
+- At t': y* = t − v, the second-to-last site of run i, or the previous turn if a_i = 1.
+Both lie on κ(a). The count is Σ_m C(n − m, m − 1) = Σ_j C(n − 1 − j, j) = F_n. ∎
+
+*Consequence.* Let S_{n+1} denote a sum of n+1 i.i.d. copies of ω_0. Then
+E #{combs with W ≥ μn} = F_n P(S_{n+1} ≥ μn) = e^{n(log φ − I(μ)) + o(n)}, where I is Cramér's rate function.
+So a union bound over SAWs that uses only M_n ≥ μn cannot show that maximal SAWs have free turns unless I(μ) > log φ ≈ 0.481.
+For Bernoulli(1/2), Prop S1 gives μ = 17/32, and I(μ) = log 2 − H(μ) < log φ for every μ ≤ 0.93. Entropy must therefore be
+combined with surgery.
+
+### O2. DKNPS's surgery destroys maximality for SAWs (Example E1) [proved; checked by `code_A/check_examples.py`]
+Configuration (d = 2, n = 8, weights in {0,1}):
+- π = (0,0),(1,0),(2,0),(3,0),(3,1),(3,2),(4,2),(5,2),(6,2);
+- ω = 1 exactly on π_0, …, π_6, and 0 everywhere else;
+- the free turn is y = π_3 = (3,0), with y* = (2,1); ω_y = 1 > 0 = ω_{y*};
+- B = y + {−1,0,1}².
+The ones of ω are π_0..π_6 and π collects all seven, so π ∈ Π_max(ω) and M_8 = 7.
+
+Φ^D only changes ω_{y*} to 1. The walk σ = (0,0),(1,0),(2,0),(3,0),(3,1),(2,1),(2,2),(3,2),(4,2) collects all eight ones of ω',
+so W'_σ = 8 > 7 = W'_π and π ∉ Π_max(ω'). Here σ visits y and y*, makes a two-step detour through (2,2), where ω' = 0, and
+pays for it by dropping π's last two sites, which have weight 0. The only ingredients are a free turn with ω_{y*} = 0 and
+two removable zero-weight sites somewhere on π, so the mechanism is generic. (Script output: |Π_max(ω)| = 19, M_8(ω') = 8.)
+
+### O3. Neutralising surgery: a tie that is not a switch (Example E2) [proved; checked by the same script]
+Configuration (n = 10):
+- π = (0,0),(1,0),(2,0),(3,0),(3,1),…,(3,7);
+- ω = 1 exactly on (0,0),(1,0),(2,0),(3,0),(3,2),(3,3), and 0 elsewhere (in particular ω_{(3,1)} = 0);
+- y = (3,0), y* = (2,1), B = y + {−1,0,1}².
+So π ∈ Π_max(ω) with M_10 = 6, π∩B = {(2,0), y, (3,1)} is a single strand, and g = 1 = ω_y.
+
+After Φ^N the ones are (0,0),(1,0),(2,0),(3,1),(3,2),(3,3), so M_10(ω') = 6. Three walks collect all six and are ω'-maximal:
+- π;
+- π^y, so y is a bifurcation;
+- σ = (0,0),(1,0),(2,0),(2,−1),(3,−1),(4,−1),(4,0),(4,1),(3,1),(3,2),(3,3).
+
+σ avoids y and y*. Every ω-maximal walk visits y, so σ is not a switch of any ω-maximal walk: (L2) fails for DKNPS's
+family. However σ = Ψ_{P,2}(π) in the sense of Lemma S11. (Script output: |Π_max(ω)| = 230, |Π_max(ω')| = 364, and exactly
+one ω'-maximal walk avoids both y and y*.)
+
+If π instead has a removable zero-weight bulge in the middle, the same construction gives one such σ per bulge. Each is
+explained by Lemma S11 only through an ω-maximal walk that shortcuts the bulge and is extended at the end. So the end
+reservoir is essential, and trapped endpoints are a genuine issue.
+
+### O4. No-go on the tree: path counting plus independence along paths cannot suffice [proved, citing the LLN for the BRW maximum]
+Let 𝕋 be the rooted tree whose root has 2d children and whose other vertices have b := 2d − 1 children each (the
+non-backtracking cover of ℤ^d). Put i.i.d. weights with law ν on its vertices, with max Θ = 1 and q := ν({1}). Let
+Π^𝕋_max be the set of maximal-weight paths of n steps from the root.
+
+**Prop S13.** If bq < 1, then for every δ > 0, P(|Π^𝕋_max| > 2^{δn}) → 0.
+
+*Proof.* Let I be Cramér's rate function of ν, and γ := sup{x : I(x) ≤ log b}. Since I(Eω) = 0 < log b < log(1/q) = I(1),
+and I is convex and continuous on [Eω, 1], we get γ ∈ (Eω, 1) and I(γ) = log b.
+
+By the law of large numbers for the maximum of a branching random walk (Hammersley 1974, Kingman 1975, Biggins 1977;
+there is no extinction here), M^𝕋_n / n → γ a.s.
+
+Fix ε > 0 and let N := #{paths with W ≥ (γ − ε)n}. Chernoff's bound gives
+E N ≤ 2d b^{n−1} e^{−(n+1) I(γ − 2ε)} ≤ C e^{η n}, with η = η(ε) := log b − I(γ − 2ε), and η(ε) → 0 as ε → 0.
+
+Choose ε with η(ε) < (δ ln 2)/2. Then
+P(|Π^𝕋_max| > 2^{δn}) ≤ P(M^𝕋_n < (γ − ε)n) + E N / 2^{δn} → 0. ∎
+
+*Meaning.* An argument that uses only counts of paths and the independence of the weights along a path, and never the
+4-cycles of ℤ^d, would apply verbatim on 𝕋, where the conclusion of Q1 is false. So any proof of Q1 must use the unit squares
+of ℤ^d. This is exactly what switches and bifurcations do, and closed turns (O1) are where they are unavailable. (A no-go for
+a class of arguments, not a statement about ℤ^d.)
+
+### O5. Slab independence (DKNPS Lemma 12)
+DKNPS bound the probability that a directed path has few R-good turns by a product over disjoint slabs, because a directed
+path meets each slab in one connected piece. A SAW can re-enter a slab arbitrarily often, so no product structure is
+available. Not a formal claim.
+
+## 5. Partial results
+### 5.1 Dominant top value in d = 2: Q1 is equivalent to the percolation statement (Sat) [proved]
+Call a site *closed* if ω_z < 1 = max Θ. Sites are closed independently with probability ε := 1 − ν({1}).
+
+**Prop S14.** Let d = 2 and ε ≤ 1/100. Then:
+(a) for all n, m ≥ 1, P(M_n ≤ n + 1 − m) ≤ 40^{−(m−1)};
+(b) Q1 holds for ν if and only if (Sat) holds for ν.
+
+*Proof.* (a) For π ∈ SAW_n, W_π ≥ n + 1 − #{closed sites of π}. So {M_n ≤ n+1−m} is contained in
+G_m := {every π ∈ SAW_n has ≥ m closed sites}.
+
+For x ∈ ℤ², let T(x) be the minimum number of closed sites on a nearest-neighbour path from 0 to x, endpoints included,
+and A_j := {x : T(x) ≤ j}.
+- Step 1. On G_m, T(x) ≥ m whenever ‖x‖_1 ≥ n. Otherwise take a minimising path with T(x) ≤ m − 1, erase its loops (this
+  does not increase the count), and keep its first n steps. This is a π ∈ SAW_n with ≤ m − 1 closed sites.
+- Step 2. A_j is connected, since all sites of a minimising path to x ∈ A_j lie in A_j. On G_m, for j ≤ m − 1, A_j is finite
+  and lies in {‖x‖_1 ≤ n − 1}.
+- Step 3. For T(0) ≤ j ≤ m − 1, let Γ_j be the outer boundary of A_j: the sites outside A_j that are adjacent to A_j and
+  connected to ∞ in ℤ² ∖ A_j.
+  - Γ_j is *-connected (outer-boundary lemma: Deuschel–Pisztora 1996; Timár, Proc. AMS 2013).
+  - Every nearest-neighbour path from 0 to ∞ meets Γ_j: take the first site after its last visit to A_j.
+  - Each z ∈ Γ_j has a neighbour in A_j and z ∉ A_j, so z is closed and T(z) = j + 1. Hence the Γ_j are pairwise disjoint.
+  So G_m ⊂ {there are ≥ m − 1 disjoint closed *-connected sets, each separating 0 from ∞}.
+- Step 4 (Peierls + BK). A separating *-connected set with ℓ ≥ 4 sites meets the positive horizontal axis at some (t, 0)
+  with 1 ≤ t ≤ ℓ. The number of *-connected sets of size ℓ containing a given site is ≤ (8e)^ℓ (lattice animals in a graph
+  of degree 8). With x := 8eε ≤ 0.218,
+  P(some closed separating set) ≤ Σ_{ℓ≥4} ℓ x^ℓ < 1/40.
+  The event "k disjoint closed separating sets inside {‖x‖_1 ≤ n}" is the k-fold disjoint occurrence of an increasing event,
+  so by the van den Berg–Kesten inequality its probability is ≤ 40^{−k}. With k = m − 1 this gives (a).
+
+(b) "⇒" is trivial, since 𝒜_n ∩ {|Π_max| ≤ 2^{δn}} ⊂ {|Π_max| ≤ 2^{δn}}. For "⇐", Lemma S8 gives δ_2 > 0 with
+P(M_n > (1−δ_2)n, |Π_max| ≤ 2^{δ_2 n}) ≤ e^{−δ_2 n}. By (a) with m = ⌊δ_2 n⌋ + 1 (so that n + 1 − m ≥ (1−δ_2)n),
+P(M_n ≤ (1−δ_2)n) ≤ 40^{−⌊δ_2 n⌋}. Adding the two bounds gives Q1 with δ = δ_2/2 for large n. ∎
+
+*Remarks.*
+1. The threshold 1/100 is only for a self-contained Peierls bound. For d = 2 and any ν({1}) > p_c^{site}(ℤ²), (a) should
+   hold with some rate by the exponential decay of subcritical closed *-clusters. For d ≥ 3 and ν({1}) > p_c^{site}(ℤ^d), it
+   should follow via Grimmett–Marstrand. Neither is checked here.
+2. In this regime, Q1 for **every** finite law with a dominant top value is therefore *equivalent* to a statement about open
+   SAWs in highly supercritical site percolation: "an open SAW of n steps from 0 exists, but at most 2^{δn} of them, has
+   probability ≤ e^{−δn}".
+3. (Sat) is not a formality [heuristic]. A closed *-circuit of length ≈ 4√n enclosing a fat region of area ≈ (1+η)n around 0
+   costs only e^{−O(√n)}. On that event every open SAW of n steps is confined to the region. The boustrophedon filling of a
+   square region is such a SAW with no switch (all its turns are closed). An exponential count must then come either from
+   *some* maximal walk with local moves (a DKNPS-type surgery) or from global counting of near-space-filling walks.
+
+### 5.2 Small top probability: (Sat) holds, but this gives nothing new for Q1 [proved]
+On 𝒜_n, an open SAW of n steps from 0 exists, so (i) P(𝒜_n) ≤ 2d(2d−1)^{n−1} q^{n+1}, and (ii) 𝒜_n ⊂ {|C(0)| ≥ n+1} in site
+percolation with parameter q = ν({1}). So (Sat) holds:
+- if (2d−1)q < 1, by (i);
+- if q < p_c^{site}(ℤ^d), by (ii) and the exponential tail of subcritical cluster sizes (Aizenman–Newman 1984 together with
+  Menshikov 1986 / Aizenman–Barsky 1987).
+In these regimes Lemma S8 only covers the near-saturated event, which is itself expected to be exponentially rare. This is
+recorded only to delimit where the difficulty lies.
+
+### 5.3 What is proved for SAWs (point-to-anywhere, finite Θ, all d ≥ 2 unless stated)
+- S1–S3: M_n ≥ μn, and every maximal SAW has ≥ κ_0 n turns, with exponentially small failure probability.
+- S4: k bifurcations give 2^{⌈k/(2d+1)⌉} maximal SAWs.
+- S5–S7: the multi-valued map principle and the counting lemma for maps that are SAW-local with K options.
+- S8: Lemma 10 transfers ((Sat) ⇒ near-saturated case).
+- S9–S11: comparison identity, the neutralising surgery, and the end reservoir.
+- S12–S13: obstructions (combs; tree no-go).
+- S14: d = 2 with a dominant top value, Q1 ⟺ (Sat).

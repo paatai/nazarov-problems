@@ -48,7 +48,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 12, UNCLEAR 0.
 - Statement: For critical SQG ($\alpha=\frac12$), KNV prove $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$. What is the true growth of $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\ \|\theta_0\|_\infty\le M\}$? In particular, is the double exponential sharp?
 - Status: PARTIALLY SOLVED
 - Evidence:
-  - K. Choi, "Global well-posedness of slightly supercritical SQG equations and gradient estimate", Nonlinearity 36 (2023), DOI 10.1088/1361-6544/acc2a6, arXiv:2112.06416.
+  - H. Choi, "Global well-posedness of slightly supercritical SQG equations and gradient estimate", Nonlinearity 36 (2023), DOI 10.1088/1361-6544/acc2a6, arXiv:2112.06416.
     - Main Theorem 2 (critical SQG on $\mathbb R^2$, Schwartz data): for every $\gamma>1$, $\|\nabla\theta\|_{L^\infty_{t,x}}\le C_\gamma\|\nabla\theta_0\|_\infty\exp(C_\gamma\|\theta_0\|_\infty^{\gamma})$. So the double exponential is not sharp, at least on $\mathbb R^2$. KNV work on $\mathbb T^2$, and the periodic case of Choi's argument is not written out.
     - Choi remarks: "we do not know how to improve it to $C\exp(C\|\theta_0\|_{L^\infty})$."
   - No lower bound on $G(M)$ beyond the trivial $G(M)\ge1$ was found. The $H^1$ norm-inflation results of Guo–Luo (arXiv:2512.08816) are not lower bounds on $G(M)$.
@@ -303,7 +303,7 @@ Result: 20 blocks. SOLVED 6, PARTIALLY SOLVED 2, STILL OPEN 12, UNCLEAR 0.
 - Status: SOLVED (negative)
 - Evidence:
   - The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5).
-  - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 83 (2019), DOI 10.1070/IM8876, arXiv:1808.08566:
+  - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 84 (2020), no. 4, DOI 10.1070/IM8876, arXiv:1808.08566:
     - "it was observed by the anonymous referee of [ANP] that unlike in the case of commuting self-adjoint operators, there is no Lipschitz type estimates for $\|f(A_1,B_1)-f(A_2,B_2)\|_{\mathbf S_2}$ for Lipschitz functions $f$ on $\mathbb R^2$, see [ANP]";
     - "The construction is given in [ANP]. We conjecture that the same result must hold in the case of functions of noncommuting contractions."
   - I could not view the published construction itself (the publisher page timed out).

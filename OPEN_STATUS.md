@@ -311,7 +311,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
     - Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013): two species;
     - Gopalkrishnan–Miller–Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014), arXiv:1305.5303: strongly endotactic networks in all dimensions;
     - Boros–Hofbauer, SIAM J. Appl. Dyn. Syst. 19 (2020), arXiv:1903.03071: weakly reversible single-linkage-class case;
-    - Xu, arXiv:2409.01598 v2 (Nov 2025, preprint): first-order endotactic networks.
+    - Xu, J. Math. Biol. 92 (2026), DOI 10.1007/s00285-026-02378-2 (arXiv:2409.01598 v2, Nov 2025): first-order endotactic networks.
   - Unrefereed claims of the full conjecture, which `G_prob_comb.md` does not mention:
     - S. Shimizu, Zenodo doi:10.5281/zenodo.23252813 (11 Oct 2026), "Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates". It is AI-assisted and source-only. The claim is "conditional on the credited affine-minimum geometry and classwise absorption inputs" taken from the September/October 2026 machine-generated preprints. The record states that it does not claim "external human expert peer review, formal verification, general-problem resolution".
     - M. Mislan, Zenodo doi:10.5281/zenodo.23442568 (17 Oct 2026), "Endotactic permanence and quantitative recovery with vanishing reverse rates". It claims: "For a finite ordinary endotactic reaction network, measurable reaction rates in a fixed positive compact box admit a compact convex invariant absorbing set in every positive stoichiometric class." It combines "the finite affine construction" of the same machine-generated preprints with "an endotactic witness estimate", and reports two Lean developments supporting the permanence theorem.
@@ -1923,7 +1923,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Statement: For critical SQG ($\alpha=\frac12$), KNV prove $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$. What is the true growth of $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\ \|\theta_0\|_\infty\le M\}$? In particular, is the double exponential sharp?
 - Status: PARTIALLY SOLVED
 - Evidence:
-  - K. Choi, "Global well-posedness of slightly supercritical SQG equations and gradient estimate", Nonlinearity 36 (2023), DOI 10.1088/1361-6544/acc2a6, arXiv:2112.06416.
+  - H. Choi, "Global well-posedness of slightly supercritical SQG equations and gradient estimate", Nonlinearity 36 (2023), DOI 10.1088/1361-6544/acc2a6, arXiv:2112.06416.
     - Main Theorem 2 (critical SQG on $\mathbb R^2$, Schwartz data): for every $\gamma>1$, $\|\nabla\theta\|_{L^\infty_{t,x}}\le C_\gamma\|\nabla\theta_0\|_\infty\exp(C_\gamma\|\theta_0\|_\infty^{\gamma})$. So the double exponential is not sharp, at least on $\mathbb R^2$. KNV work on $\mathbb T^2$, and the periodic case of Choi's argument is not written out.
     - Choi remarks: "we do not know how to improve it to $C\exp(C\|\theta_0\|_{L^\infty})$."
   - No lower bound on $G(M)$ beyond the trivial $G(M)\ge1$ was found. The $H^1$ norm-inflation results of Guo–Luo (arXiv:2512.08816) are not lower bounds on $G(M)$.
@@ -2546,7 +2546,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Status: PARTIALLY SOLVED. The asymptotics are known; exact values for small d are open.
 - Evidence:
   - A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), arXiv:1604.07349. If a measure-preserving action factors onto the [0,1]-shift and its Schreier graph has degree d and girth ≥ 5, then χ_μ ≤ (1 + o(1)) d/ln d. The abstract calls the resulting bound for the free group "asymptotically tight up to a factor of at most 2 (which answers a question of Lyons and Nazarov)".
-  - M. Rahman, B. Virág, "Local algorithms for independent sets are half-optimal", Ann. Probab. 45 (2017), arXiv:1402.0258: FIID independent sets in T_d have density ≤ (1 + o(1)) ln d/d. Hence χ_IID(T_d) ≥ (1 − o(1)) d/ln d.
+  - M. Rahman, B. Virág, "Local algorithms for independent sets are half-optimal", Ann. Probab. 45 (2017), arXiv:1402.0485: FIID independent sets in T_d have density ≤ (1 + o(1)) ln d/d. Hence χ_IID(T_d) ≥ (1 − o(1)) d/ln d.
   - Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. Henri Lebesgue (2022), DOI 10.5802/ahl.145, records that the measurable chromatic number of the free-group shift graph G_n (degree 2n) is (2 + o(1)) n/ln n. This closes the factor-2 gap of Kechris–Marks Problem 6.61.
   - C. Conley, A. Marks, R. Tucker-Drob, "Brooks's theorem for measurable colorings", Forum Math. Sigma 4 (2016): χ_μ ≤ d for d ≥ 3, so χ_IID(T_3) = 3.
   - R. Thornton, arXiv:2402.02575 (2024): FIID 4-colourings of T_4 that use the 4th colour with probability ≤ ε, and FIID 5-colourings of T_6.
@@ -2643,7 +2643,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Status: SOLVED (false for all large d).
 - Evidence:
   - D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*.
-  - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0258: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.
+  - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0485: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.
 - Most recent confirmation of openness: not applicable. The residual small-d question (does FIID reach α_d* for d = 3?) is open; Harangi (2022): "For small d, however, the independence ratio produced by local algorithms may be the same as (or very close to) α_d*."
 - Best known results now: refuted for large d; for d = 3, FIID ≥ 0.4361 against α_3* ≤ 0.45078521.
 - Searches done (2026-12-06): as for P061-Q5.
@@ -2828,7 +2828,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Evidence:
   - The paper itself (Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013)): d = 2.
   - M. Gopalkrishnan, E. Miller, A. Shiu, "A geometric approach to the global attractor conjecture", SIAM J. Appl. Dyn. Syst. 13 (2014), arXiv:1305.5303: strongly endotactic κ-variable ("tempered") networks are permanent, hence persistent, in every dimension.
-  - C. Xu, "First order endotactic reaction networks", arXiv:2409.01598v2 (30 Nov 2025): the permanence conjecture holds for first-order systems.
+  - C. Xu, "First-order endotactic reaction networks", J. Math. Biol. 92 (2026), no. 5, 74, DOI 10.1007/s00285-026-02378-2 (arXiv:2409.01598v2, 30 Nov 2025): the permanence conjecture holds for first-order systems.
   - The 2026 claims (P066-Q1) concern weakly reversible networks only. Feliu (Oct 2026): "Nor would Theorem A follow from the extended permanence conjecture [14], which concerns endotactic networks".
 - Most recent confirmation of openness:
   - Xu (Nov 2025): "To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species."
@@ -2844,7 +2844,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Evidence:
   - Craciun–Nazarov–Pantea (2013): d = 2, including power-law systems.
   - Gopalkrishnan–Miller–Shiu (2014): strongly endotactic, all d.
-  - Xu (arXiv:2409.01598v2, 2025): first-order endotactic systems.
+  - Xu (J. Math. Biol. 92 (2026); arXiv:2409.01598v2): first-order endotactic systems.
   - For weakly reversible systems with constant rates, permanence is claimed in the unrefereed AI-generated preprint of 5 Oct 2026 (see P066-Q1). That class is neither contained in nor equal to the endotactic κ-variable class.
 - Most recent confirmation of openness: Xu (Nov 2025 and Jan 2026), quoted under P066-Q2.
 - Best known results now: as P066-Q2. Nothing beyond d = 2 for genuinely power-law (real-exponent) endotactic systems was found.
@@ -3652,7 +3652,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Status: SOLVED (negative)
 - Evidence:
   - The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5).
-  - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 83 (2019), DOI 10.1070/IM8876, arXiv:1808.08566:
+  - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 84 (2020), no. 4, DOI 10.1070/IM8876, arXiv:1808.08566:
     - "it was observed by the anonymous referee of [ANP] that unlike in the case of commuting self-adjoint operators, there is no Lipschitz type estimates for $\|f(A_1,B_1)-f(A_2,B_2)\|_{\mathbf S_2}$ for Lipschitz functions $f$ on $\mathbb R^2$, see [ANP]";
     - "The construction is given in [ANP]. We conjecture that the same result must hold in the case of functions of noncommuting contractions."
   - I could not view the published construction itself (the publisher page timed out).
@@ -3964,7 +3964,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
   - B.-X. Han, Y.-H. Wang, "Fourier positivity and sharp Poincaré inequalities on graphs", arXiv:2611.09620 (6 Nov 2026; AI tools acknowledged). An independent proof via a Beckmann-boundary relaxation and a Fourier positivity principle: "the optimal dimension-free constant in the classical L1-Poincaré inequality on the Hamming cube is √(π/2), answering a question of Ivanisvili et al."
   - T. Tao's table of optimization constants, entry 11a (fetched 2026-12-06): verified bounds √(π/2) ≤ C ≤ π/2 − 0.00013 (Paata Ivanisvili–Stone, arXiv:2407.04835). The value √(π/2) is listed as an unverified claim.
 - Most recent confirmation of openness (before the claims): Durcik–Paata Ivanisvili–Roos–Xie, arXiv:2602.20462 (Feb 2026): "it is still open to determine the sharp constant in this inequality for real-valued f".
-- Best known results now: claimed C = √(π/2). Verified: C ≤ π/2 − 0.00013. Refereed: C < π/2 (Paata Ivanisvili–D. Li–R. van Handel–A. Volberg, arXiv:1811.05584); Ben-Efraim–Lust-Piquard give C ≤ π/2.
+- Best known results now: claimed C = √(π/2). Verified: C ≤ π/2 − 0.00013. Preprint (no journal version found): C < π/2 (Paata Ivanisvili–D. Li–R. van Handel–A. Volberg, arXiv:1811.05584); Ben-Efraim–Lust-Piquard give C ≤ π/2.
 - Searches done (2026-12-06):
   - OpenAlex search "sharp L1 Poincare inequality Hamming cube": 32 (found both preprints).
   - OpenAlex citing works of P120 (7) and P117 (11).
@@ -3977,7 +3977,7 @@ Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 25
 - Statement: For 1 ≤ p < 2, what are the optimal dimension-free constants c_p and T_p in c_p (E|f|^p − |Ef|^p) ≤ E|∇f|^p and T_p E|f − Ef|^p ≤ E|∇f|^p, over all n and all real f on {−1,1}^n?
 - Status: PARTIALLY SOLVED. The endpoint p = 1 is claimed (P120-Q1) and has refereed improvements; nothing new for 1 < p < 2.
 - Evidence:
-  - p = 1: T_1 = c_1 = √(2/π) is claimed (P120-Q1). Refereed: the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584).
+  - p = 1: T_1 = c_1 = √(2/π) is claimed (P120-Q1). Preprint (no journal version found): the L¹ constant is < π/2, i.e. T_1 > 2/π (arXiv:1811.05584).
   - 1 < p < 2: no new bounds were found.
 - Most recent confirmation of openness: as P117-Q2.
 - Best known results now: T_p ≥ c_p ≥ s_{p′}^p; T_p ≥ (2/π)^p; 2c_p ≥ T_p; p = 1 claimed √(2/π).

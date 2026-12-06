@@ -14,4 +14,5 @@
   (ℤ-exact; weights W with W, W^{−1} integrable; [MiP, Lemma 3.6] for half-lines; R1, R2, R4 in the new Remark 6.7), optional O1, O2, O3, O5,
   updated novelty statements (Section 1.1 and abstract); new references [CMP], [FK], [MiP], [Ur]. main.tex md5 bb66b732…, main.pdf md5
   6d630cc4…, 14 pp. Details: REVISIONS.md, section I.
-- Paper audit 1 round 3 (after the prediction-theory credits and Remark 6.7): **PASS** (2026-12-06 10:22 PT). Paper audit 2 round 3: running.
+- Paper audit 1 round 3 (after the prediction-theory credits and Remark 6.7): **PASS** (2026-12-06 10:22 PT). Paper audit 2 round 3: PASS WITH MINOR REVISIONS (2026-12-06 10:32 PT): R1 credit Urbanik [Ur, Thms 3.2, 3.1] in Remark 6.7; R2 [FK] numbering refers to the arXiv version. Both applied verbatim (REVISIONS.md, Round 4); **awaiting audit 2's confirmation (round 4)**.
+- Auditor observation, not independently checked and not in the paper: the same example also refutes R. Cheng, Bull. Austral. Math. Soc. 46 (1992), Theorem 4.1 (take W(s,t) = w₁(s), U = S×{0}).

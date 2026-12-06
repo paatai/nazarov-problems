@@ -137,7 +137,9 @@ about 3000 times too large, which is harmless.
 - $\mathbb P(U(0)>\log S)=\mathbb P(|\xi_0|>S)=e^{-S^2}\le Se^{-2S}$ for $S\ge2$ ✔. Lemma 2.7 applies at level $x\ge0$ ✔.
 - $S=R-1$: $(C_1+2)(R-1)e^{-2(R-1)}\le e^2(C_1+2)Re^{-2R}$ ✔. $C=e^2\cdot14622=1.0804\cdot10^5\le1.1\cdot10^5$ ✔. For $1\le R<3$ the bound
   exceeds $3Ce^{-6}>1$ ✔.
-- The "log R loss" comes only from the choice $K_1=\log S$ for the Gaussian tail of $U(0)$; any $K_1=\theta\log S$ works.
+- The "log R loss" comes only from the choice $K_1=\log S$ for the Gaussian tail of $U(0)$. With $K_1=\frac12\log(2S)$, one gets
+  $\mathbb P(U(0)>K_1)=e^{-2S}$ and $x\ge S-\frac14\log(2S)$, so the loss drops to $\frac12\log R+O(1)$. This is cosmetic: Theorem 1′
+  supersedes it.
 - **Remark (a)** omits NSV Lemma 7.2 (F2). **Remark (b) is false** (F1, §4). **Remark (c)** is correct as stated and improvable (§4).
 - The theorem is vacuous in the observable range: $CRe^{-2R}<1$ needs $R\gtrsim6.6$. Numerics can only show that the true tail is far
   lighter (§5.3), which they do.
@@ -176,7 +178,9 @@ about 3000 times too large, which is harmless.
 
 - **F1 (Theorem 1, Remark (b): false).** Replace Remark (b) with: "*(b) Since $\tau_0$ is independent of the sink environment (Lemma I
   of the audit), the same ingredients give $\mathbb P(\ell_0>R)\le CR^4e^{-4R}$ (Theorem 1′). Rate 4 is the limit of Cauchy–Schwarz
-  down to the cone circle, because $\mathbb P(\tau_0\,\mathrm{Dep}(a_0)>r^2)=e^{-4r+O(\log r)}$.*" Then update the window to
+  down to the cone circle: $\mathbb P(\tau_0\,\mathrm{Dep}(a_0)>r^2)\le e^{-4r+O(\log r)}$, with equality in the exponent as soon as
+  $\mathbb P(\mathrm{Dep}(a_0)>K)\ge ce^{-2K}$ (seen numerically; heuristically a second zero at distance $e^{-K/2}$, of Palm probability
+  $\asymp e^{-2K}$).*" Then update the window to
   $4R-4\log R-C\le\Lambda(R)\le CR^{8/5}$ in Remark (c), in the §0 ledger (l. 24), in the "Together with Theorem 1" sentence after
   Cor. 5.3 (l. 325) and in `NOTE.md` §4/§6. §3 Remark (b), "Theorem 1 is the best proved bound", should cite Theorem 1′. If Theorem 1′
   is not adopted, delete Remark (b). The NOTE's forbidden route ("plain Cauchy–Schwarz stops at exponent 1") stays true: $4R$ still
@@ -263,8 +267,8 @@ sink satisfies $|a|\le W-2.3$, all fully inside the window).
 | 11, $[-5.5,5.5]^2$ | 9 | 0.9992–1.0009 | 0.36788, 0.13523, 0.05053, 0.01877 | 0.36788, 0.13534, 0.04979, 0.01832 |
 | 7, $[-4,4]^2$ | 2 | 1.0001–1.0013 | 0.36847, 0.13582, 0.05058, 0.01832 | same |
 
-For $t\le1$ the agreement is better than $0.5\%$. For $t\ge1.5$ the 1–2.5% excess is a resolution effect: $\{\tau>t\}$ then contains
-strips along the saddle separatrices thinner than $h$. The $4\cdot10^6$-sample test in §5.1 is the decisive one.
+For $t\le1$ the agreement is better than $0.5\%$. For $t\ge1.5$ the excess of 0–2.5% is a resolution effect: $\{\tau>t\}$ then
+contains strips along the saddle separatrices thinner than $h$. The $4\cdot10^6$-sample test in §5.1 is the decisive one.
 
 **5.3 Length tail** (same $4\cdot10^6$ curves; $\mathbb E\ell_0=0.78548\pm0.00019$ against $\pi/4=0.78540$).
 
@@ -274,9 +278,9 @@ strips along the saddle separatrices thinner than $h$. The $4\cdot10^6$-sample t
 | $-\log\mathbb P$ | 1.32 | 3.24 | 5.77 | 8.74 | 12.43 | 15.2 |
 | $\mathbb P(\lvert a_0\rvert>R)$ | 0.2228 | 1.770e-2 | 8.59e-4 | 2.90e-5 | 2.5e-7 | 2.5e-7 |
 
-Max $\ell_0=4.10$, max $|a_0|=3.86$. Up to $R=3$, $-\log\mathbb P(\ell_0>R)$ exceeds $2R$ and $4R$ by a growing margin, consistent with
-Theorems 1 and 1′, and the length tail is visibly heavier than the distance tail. Lengths of order $3$ say nothing about the
-asymptotic exponent.
+Max $\ell_0=4.10$, max $|a_0|=3.86$. $-\log\mathbb P(\ell_0>R)$ grows superlinearly: 1.32, 5.77 and 12.43 at $R=1,2,3$, passing $2R$
+near $R=1.4$ and $4R$ near $R=2.9$. This is consistent with Theorems 1 and 1′, which are vacuous at these $R$ because of their constants.
+The length tail is visibly heavier than the distance tail. Lengths of order 3 say nothing about the asymptotic exponent.
 
 **5.4 Sink depth and Palm law** (flow: $\mathrm{Dep}(a_0)$ for the $4\cdot10^6$ curves; Palm: $2\cdot10^6$ samples of $f^{(0)}$ with size-biased
 $\xi_1$). Distribution of $\rho(a_0)$: $\frac12$: 2,776,974; $\frac14$: 1,144,585; $\frac18$: 73,817; $\frac1{16}$: 4,354; $\frac1{32}$: 270.
