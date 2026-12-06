@@ -68,6 +68,19 @@ def check(ref):
         res.update(status=code, final=eff, title=title)
         redirected = not eff.startswith("https://doi.org") and eff.startswith("http")
         res["ok"] = res["crossref"] == "ok" and redirected and code in ("200", "301", "302", "303", "403", "429", "418", "202")
+    elif "zbmath.org/" in url and "an:" in url:
+        # zbMATH pages refuse automated requests; the record is checked through the zbMATH Open API.
+        an = urllib.parse.unquote(url).split("an:", 1)[1].split("&")[0]
+        api = fetch("https://api.zbmath.org/v1/document/_search?search_string=an%3A" + an + "&results_per_page=1")
+        try:
+            rec = json.loads(api)["result"][0]
+            title = (rec.get("title") or {}).get("title", "")
+            ok_api = rec.get("identifier") == an
+        except Exception:
+            title, ok_api = "", False
+        code, eff = curl(url)
+        res.update(status=code, final=eff, title=title, zbmath="ok" if ok_api else "MISSING")
+        res["ok"] = ok_api and code in ("200", "403")
     elif "arxiv.org/abs/" in url:
         aid = url.split("arxiv.org/abs/", 1)[1].strip("/")
         api = fetch("http://export.arxiv.org/api/query?id_list=" + aid)

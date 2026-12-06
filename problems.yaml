@@ -67,6 +67,8 @@ problems:
   solution_refs:
   - label: M. Bownik and D. Cruz-Uribe, Extrapolation and factorization of matrix weights, Math. Ann. 395 (2026)
     url: https://doi.org/10.1007/s00208-026-03465-x
+  - label: D. Cruz-Uribe, Recent results on matrix weighted norm inequalities, arXiv:2508.13352 (2025) — survey confirming that these problems are solved
+    url: https://arxiv.org/abs/2508.13352
 - id: N004
   slug: two-weight-l-p-p-2-bounds-for-the-haar-multiplie
   title: 'two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent?'
@@ -774,6 +776,8 @@ problems:
   solution_refs:
   - label: M. Bateman and A. Volberg, An estimate from below for the Buffon needle probability of the four-corner Cantor set, Math. Res. Lett. 17 (2010)
     url: https://doi.org/10.4310/MRL.2010.v17.n5.a12
+  - label: D. Dąbrowski, Survey on Favard length and rectifiability, arXiv:2610.35502 (2026) — survey recounting that the 1/n rate was disproved
+    url: https://arxiv.org/abs/2610.35502
 - id: N040
   slug: beating-the-n-1-4-barrier-for-the-upper-bound
   title: Beating the \(n^{-1/4}\) barrier for the upper bound
@@ -4274,6 +4278,9 @@ problems:
   - label: T. W. Körner, The behavior of power series on their circle of convergence, Lecture Notes in Math. 995 (1983)
     url: https://doi.org/10.1007/BFb0061888
     locator: Theorem 6.2
+  - label: S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH record; no DOI or online full text)
+    url: https://zbmath.org/?q=an:0386.42002
+    locator: an earlier proof that some G_δ set is not a set of convergence
 - id: N237
   slug: weak-1-1-bound-for-the-fancy-maximal-function-su
   title: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)

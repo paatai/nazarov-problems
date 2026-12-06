@@ -31,6 +31,12 @@
     "url": "https://doi.org/10.1007/s00208-026-03465-x",
     "kind": "doi",
     "check": "crossref: title/author/year match (Math. Ann. 395(3), 2026); arXiv:2210.09443 same title/authors; doi.org -> link.springer.com (200; JS client-challenge page served to the automated client)"
+   },
+   {
+    "label": "D. Cruz-Uribe, Recent results on matrix weighted norm inequalities, arXiv:2508.13352 (2025) — survey confirming that these problems are solved",
+    "url": "https://arxiv.org/abs/2508.13352",
+    "kind": "arxiv",
+    "check": "arXiv API: title and author (Cruz-Uribe) match; abs page 200"
    }
   ],
   "unresolved": []
@@ -192,6 +198,12 @@
     "url": "https://doi.org/10.4310/MRL.2010.v17.n5.a12",
     "kind": "doi",
     "check": "crossref: title/author/year match (Math. Res. Lett. 17(5) 959-967, 2010); doi.org -> link.intlpress.com (403 to automated requests; accepted on Crossref match)"
+   },
+   {
+    "label": "D. Dąbrowski, Survey on Favard length and rectifiability, arXiv:2610.35502 (2026) — survey recounting that the 1/n rate was disproved",
+    "url": "https://arxiv.org/abs/2610.35502",
+    "kind": "arxiv",
+    "check": "arXiv API: title and author (Dąbrowski) match; abs page 200"
    }
   ],
   "unresolved": []

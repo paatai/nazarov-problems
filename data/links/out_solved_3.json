@@ -232,13 +232,15 @@
     "kind": "doi",
     "locator": "Theorem 6.2",
     "check": "crossref: title/author/year match (book chapter, 1983, pp. 56–94; zbMATH 0518.30005 gives Lect. Notes Math. 995, 54–94, with this DOI); doi.org -> link.springer.com (200, but the body is a bot-challenge page)"
+   },
+   {
+    "label": "S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH record; no DOI or online full text)",
+    "url": "https://zbmath.org/?q=an:0386.42002",
+    "kind": "zbmath",
+    "locator": "an earlier proof that some G_δ set is not a set of convergence",
+    "check": "zbMATH API: record 0386.42002, title and author match; the web page answers 403 to automated requests"
    }
   ],
-  "unresolved": [
-   {
-    "paper": "S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH 0386.42002)",
-    "reason": "no DOI, arXiv id or publisher page: no Crossref record (author and title searches); Math-Net.ru's page for this issue lists no papers (its archive of the journal covers 1967 and 1982 on); the zbMATH record has no full-text link, and its web page answers 403 to automated requests"
-   }
-  ]
+  "unresolved": []
  }
 ]

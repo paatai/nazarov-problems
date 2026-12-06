@@ -5,7 +5,7 @@ Links: `solution_refs` (SOLVED entries) and `status_refs` (PARTIALLY SOLVED / UN
 {label, url, locator?}; every url must have been checked to resolve to the right paper (DOI preferred, else arXiv).
 Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists.
 
-Status disks (last column, headed "Status" so that GitHub's table layout cannot collapse it): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
+Status disks (last column, 56x56 px; the header is padded so that GitHub's table layout cannot compress them): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
 `our_status` starts with "verified" (passed hostile audit and blind reconstruction) and `progress` is `full` resp. `partial`;
 red in every other case (no progress, `progress: none`, or claims still under audit)."""
 import os
@@ -19,8 +19,13 @@ DISK_TEXT = {"solved": "solved by this project", "partial": "partial progress by
              "known": "already solved in the literature"}
 
 
+# The header is padded with non-breaking spaces so the disk column is never narrower than the disk; GitHub lets table
+# cells compress images (max-width: 100%), which would otherwise give disks of different sizes.
+STATUS_TH = "&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;"
+
+
 def disk_img(kind):
-    return f'<img src="assets/status/{kind}.svg" width="42" alt="{kind}">'
+    return f'<img src="assets/status/{kind}.svg" width="56" height="56" alt="{kind}">'
 
 
 def disk(p):
@@ -45,6 +50,12 @@ def link_label(s):
     return esc(s).replace("[", "(").replace("]", ")")
 
 
+def link_ids(text):
+    """Turn arXiv numbers and DOIs in plain text (locators) into links."""
+    text = re.sub(r"arXiv:((?:\d{4}\.\d{4,5}|[a-z-]+/\d{7})(?:v\d+)?)", r"[arXiv:\1](https://arxiv.org/abs/\1)", text)
+    return re.sub(r"(?<![\w/(\[])(10\.\d{4,9}/[^\s,;()\]]+)", r"[\1](https://doi.org/\1)", text)
+
+
 def render_refs(refs):
     out = []
     for r in refs or []:
@@ -52,7 +63,7 @@ def render_refs(refs):
             continue
         item = f"[{link_label(r['label'])}]({r['url']})"
         if r.get("locator"):
-            item += f", {esc(r['locator'])}"
+            item += f", {link_ids(esc(r['locator']))}"
         out.append(item)
     return "; ".join(out)
 
@@ -108,9 +119,10 @@ def results_section(probs):
     rows.sort(key=lambda q: str(q.get("recorded") or ""), reverse=True)
     out = [f"## Results of this project ({len(rows)})", "",
            "Problems on which this project recorded a verified argument (passed the hostile audit and the blind reconstruction): "
-           "solved, disproved or partial. Newest first; *Recorded* is the time of the first commit that records the result as "
-           "verified (git history of `problems.yaml` or of the target's `AUDIT.md`; filled by `scripts/record_dates.py`).", "",
-           "| Recorded | ID | Problem | Keywords | Result | Paper | Status |", "|---|---|---|---|---|---|:-:|"]
+           "solved, disproved or partial. Newest first by the date found; *Found (verified)* is the time of the first commit that "
+           "records the result as verified (git history of `problems.yaml` or of the target's `AUDIT.md`; filled by "
+           "`scripts/record_dates.py`).", "",
+           f"| Found (verified) | ID | Problem | Keywords | Result | Paper | {STATUS_TH} |", "|---|---|---|---|---|---|:-:|"]
     for p in rows:
         info = paper_info(p)
         if info:
@@ -158,7 +170,7 @@ def main():
         if not group:
             continue
         lines += [f"### {area}", "",
-                  "| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |",
+                  f"| ID | Problem | Source (year) | Literature status | Our progress | PDF | {STATUS_TH} |",
                   "|---|---|---|---|---|---|:-:|"]
         for p in sorted(group, key=lambda q: q["id"]):
             d = f"problems/{p['id']}-{p['slug']}"
@@ -177,7 +189,7 @@ def main():
     lines += [f"## Solved problems ({len(solved)})", "",
               "Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). "
               "Paper names link to the journal page (DOI) or, failing that, to arXiv.", "",
-              "| ID | Problem | Source (year) | Solution | Status |", "|---|---|---|---|:-:|"]
+              f"| ID | Problem | Source (year) | Solution | {STATUS_TH} |", "|---|---|---|---|:-:|"]
     for p in sorted(solved, key=lambda q: q["id"]):
         sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
         lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} | "

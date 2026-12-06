@@ -2240,6 +2240,17 @@
     "ok": true,
     "overlap": 1.0,
     "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2508.13352",
+    "label": "D. Cruz-Uribe, Recent results on matrix weighted norm inequalities, arXiv:2508.13352 (2025) — survey confirming that these problems are solved",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2508.13352",
+    "title": "Recent results on matrix weighted norm inequalities",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
    }
   ],
   "unresolved": []
@@ -2307,8 +2318,8 @@
     "url": "https://doi.org/10.1007/s00039-017-0400-4",
     "label": "E. Rydhe, Vectorial Hankel operators, Carleson embeddings, and notions of BMOA, Geom. Funct. Anal. 27 (2017)",
     "crossref": "ok",
-    "status": "200",
-    "final": "https://link.springer.com/10.1007/s00039-017-0400-4",
+    "status": "302",
+    "final": "http://link.springer.com/10.1007/s00039-017-0400-4",
     "title": "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA",
     "ok": true,
     "overlap": 1.0,
@@ -2481,6 +2492,17 @@
     "ok": true,
     "overlap": 1.0,
     "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2610.35502",
+    "label": "D. Dąbrowski, Survey on Favard length and rectifiability, arXiv:2610.35502 (2026) — survey recounting that the 1/n rate was disproved",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.35502",
+    "title": "Survey on Favard length and rectifiability",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
    }
   ],
   "unresolved": []
@@ -2488,17 +2510,6 @@
  "N042": {
   "file": "out_solved_1.json",
   "refs": [
-   {
-    "url": "https://arxiv.org/abs/1108.2319",
-    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, The two weight inequality for Hilbert transform, coronas, and energy conditions, arXiv:1108.2319 (2011)",
-    "status": "200",
-    "final": "https://arxiv.org/abs/1108.2319",
-    "title": "The Two Weight Inequality for Hilbert Transform, Coronas, and Energy Conditions",
-    "arxiv": "ok",
-    "ok": true,
-    "overlap": 1.0,
-    "flag_title": false
-   },
    {
     "url": "https://doi.org/10.1016/j.jfa.2012.04.019",
     "label": "M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)",
@@ -2871,7 +2882,7 @@
     "label": "M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)",
     "crossref": "ok",
     "status": "200",
-    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F724166&r=5870512",
+    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F724166&r=8147971",
     "title": "Weak type commutator and Lipschitz estimates: resolution of the Nazarov-Peller conjecture",
     "ok": true,
     "overlap": 1.0,
@@ -2910,14 +2921,20 @@
     "ok": true,
     "overlap": 1.0,
     "flag_title": false
+   },
+   {
+    "url": "https://zbmath.org/?q=an:0386.42002",
+    "label": "S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH record; no DOI or online full text)",
+    "status": "403",
+    "final": "https://zbmath.org/?q=an:0386.42002",
+    "title": "On sets of divergence and non-summability for trigonometric series",
+    "zbmath": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
    }
   ],
-  "unresolved": [
-   {
-    "paper": "S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH 0386.42002)",
-    "reason": "no DOI, arXiv id or publisher page: no Crossref record (author and title searches); Math-Net.ru's page for this issue lists no papers (its archive of the journal covers 1967 and 1982 on); the zbMATH record has no full-text link, and its web page answers 403 to automated requests"
-   }
-  ]
+  "unresolved": []
  },
  "N057": {
   "file": "out_solved_2.json",
@@ -3023,7 +3040,7 @@
     "label": "B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)",
     "crossref": "ok",
     "status": "200",
-    "final": "https://link.springer.com/article/10.1007/s00039-025-00718-w",
+    "final": "https://link.springer.com/10.1007/s00039-025-00718-w",
     "title": "Affirmative Resolution of Bourgain’s Slicing Problem Using Guan’s Bound",
     "ok": true,
     "overlap": 1.0,
@@ -3050,8 +3067,8 @@
     "url": "https://doi.org/10.1007/s00039-006-0584-5",
     "label": "G. Paouris, Concentration of mass on convex bodies, Geom. Funct. Anal. 16 (2006)",
     "crossref": "ok",
-    "status": "200",
-    "final": "https://link.springer.com/10.1007/s00039-006-0584-5",
+    "status": "302",
+    "final": "http://link.springer.com/10.1007/s00039-006-0584-5",
     "title": "Concentration of mass on convex bodies",
     "ok": true,
     "overlap": 1.0,
@@ -3214,7 +3231,7 @@
     "label": "M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)",
     "crossref": "ok",
     "status": "200",
-    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F724166&r=3949838",
+    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F724166&r=5967484",
     "title": "Weak type commutator and Lipschitz estimates: resolution of the Nazarov-Peller conjecture",
     "ok": true,
     "overlap": 1.0,
