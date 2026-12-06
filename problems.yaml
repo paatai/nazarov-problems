@@ -2347,6 +2347,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  target: large-spaces
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -2360,6 +2361,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  target: large-spaces
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -2825,6 +2827,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  target: burgers-continuity
 - id: N172
   slug: is-the-lipschitz-double-operator-integral-bounde
   title: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture)
