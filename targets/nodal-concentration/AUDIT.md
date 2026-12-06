@@ -9,3 +9,11 @@ components of Gaussian spherical harmonics (improving ε^{15}); Theorem A (power
 
 ## Blind reconstruction (level 1)
 - Launched 2026-12-06 10:27 PT (`blind_reconstruction.md`). Pending.
+
+## Hostile audit (+ literature) — finished 2026-12-06 10:46 PT (`audit_hostile.md`)
+- No fatal error. Theorem A (power 9): VALID WITH FIXES (one perturbation radius halved; constants only). Theorem C (power 3+γ): VALID WITH FIXES
+  (same fix, plus one missing geometric line in Lemma 7; c_γ shrinks super-exponentially as γ → 0, so not 'ε^{3+o(1)}'). Corollary 13
+  (Var N ≤ n^{10/3+γ}): VALID WITH FIXES (one line for ε ≥ 1). Lemmas 2–4, 7–10, Proposition 11 hold. Novelty: NEW AS FAR AS WE CAN TELL.
+## Blind reconstruction
+- First attempt (bc-1d7ce5cf…) timed out at 13:27 PT without saving a report. Relaunched at 13:28 PT as level 2 with key lemma statements and
+  incremental saving (bc-5ee88d1d…).
