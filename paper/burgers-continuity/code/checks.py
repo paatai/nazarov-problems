@@ -1,6 +1,7 @@
-"""Numerical checks of the inequalities used in constructor_A.md (evidence only).
+"""Numerical checks (Section 10, evidence only): Lemma 4.4(i), Lemma 6.1, the Oleinik bound
+(Lemma 3.5), monotonicity of R (Proposition 5.1), for three data sets at r = 0.3.
 
-Run: OMP_NUM_THREADS=2 python3 checks.py [n] [nu]
+Run: OMP_NUM_THREADS=2 python3 checks.py 2048 0.02 > checks_2048.txt
 """
 import sys
 import time
@@ -65,14 +66,14 @@ for name, u0 in cases.items():
     for t, ut in zip(times[1:], us[1:]):
         ux = np.fft.ifft(2j * np.pi * k * np.fft.fft(ut)).real
         ole = t * ux.max()
-        # Galilean comparison (3.1) with t1=0: Phi_{u(t)}(h,lam) <= Phi_{u0}(h+lam t, lam), both signs of h
+        # Lemma 4.4(i): Phi_{u(t)}(h,lam) <= Phi_{u0}(h+lam t, lam), both signs of h
         worst_gal = -np.inf
         for lam in lams:
             for h in np.concatenate([hs, -hs]):
                 lhs = Phi(ut, h, lam)
                 rhs = Phi(u0n, h + lam * t, lam)
                 worst_gal = max(worst_gal, lhs - rhs)
-        # Subdivision (Lemma 9) with sigma = max(h/t, actual max increment) on u(t)
+        # Lemma 6.1 on u(t), with sigma = largest increment of u(t) over the step h
         worst_sub = -np.inf
         for lam in lams:
             for j in [1, 2, 5, 10]:

@@ -3,3 +3,4 @@
 [7-iamond tri L=63 C3] cells=3969 placements=10800 orbits=3590 vars=75008 clauses=214260
 [7-iamond tri L=63 C3] result=None time=1200.1s
 [7-iamond tri L=105 C3] cells=11025 placements=31212 orbits=10394 vars=217640 clauses=621744
+[7-iamond tri L=105 C3] result=None time=1200.3s

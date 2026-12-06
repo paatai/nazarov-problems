@@ -1,0 +1,652 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={On a question of Kiselev, Nazarov and Shterenberg: continuity in H\string^r, 0<r<1/2, for the critical fractal Burgers equation},
+  pdfauthor={Curated by Paata Ivanisvili},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\RR}{\mathcal{R}}
+
+\title[$H^r$-continuity for the critical fractal Burgers equation]{On a question of Kiselev, Nazarov and Shterenberg: continuity in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 35R11; Secondary 35Q35, 35L65, 35B30}
+\keywords{Fractal Burgers equation, critical dissipation, rough initial data, fractional Sobolev spaces, $L^1$-contraction, Oleinik estimate}
+
+\begin{document}
+
+\begin{abstract}
+Kiselev, Nazarov and Shterenberg constructed, for every $u_0\in L^p$ of the circle with $1<p<\infty$, a solution of the critical fractal Burgers equation $u_t=uu_x-(-\Delta)^{1/2}u$ which is real analytic for $t>0$ and converges to $u_0$ in $L^p$ as $t\to0$. They asked whether $u(t)\to u_0$ in $H^r$ when $u_0\in H^r$ and $0<r<\frac12$. We show that the answer is yes. For every real $u_0\in H^r$, $0<r<\frac12$, with no boundedness assumption, the solution belongs to $C([0,\infty);H^r)$, and its Gagliardo seminorm satisfies $\sup_{t>0}[u(t)]_r^2\le K_r[u_0]_r^2$ with an explicit constant $K_r=O((1-2r)^{-1})$. The solution is the $L^1$-limit of the smooth solutions with smooth approximating data, so it does not depend on the approximation. The proof uses no energy estimate. It uses three scalar properties of the equation: the $L^1$-comparison principle, Galilean invariance and the one-sided Oleinik bound. A layer-cake formula splits $[f]_r^2$ into a rarefaction part and a compression part. The rarefaction part never increases along the flow. The compression part can increase, but by an amount that tends to zero as $t\to0$; to show this we apply the comparison principle to a Galilean boost of the solution and combine it with a subdivision inequality that rests on the Oleinik bound.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Kiselev, Nazarov and Shterenberg \cite{KNS} studied the Burgers equation with fractional dissipation $u_t=uu_x-(-\Delta)^\alpha u$ on the circle; see also \cite{BFW}. The value $\alpha=\frac12$ is critical: the equation is then invariant under $u(x,t)\mapsto u(Bx,Bt)$, $B>0$, and the dissipation has the same order as the nonlinear term. For $\alpha=\frac12$ and real data $u_0\in H^s$, $s>\frac12$, they proved that there is a unique global solution in $C([0,\infty),H^s)$ and that it is real analytic for $t>0$ \cite[Theorems~3.1 and~3.2]{KNS}; in \cite[Section~6]{KNS} this is extended to $s=\frac12$. Section~5 of \cite{KNS} treats rough data. In the notation of \cite{KNS} the equation is
+\begin{equation}\label{eq:kns}
+u_t=uu_x-(-\Delta)^{1/2}u,\qquad u(x,0)=u_0(x),
+\end{equation}
+which is equation (79) of \cite{KNS}, and the main result of that section reads as follows.
+\begin{quote}
+\textbf{Theorem 5.3} \emph{Let $u_0\in L^p$ for some $p\in(1,\infty)$. Then there exists a solution $u(x,t)$ of the equation \textup{(79)} such that $u$ is real analytic for $t>0$,}
+\begin{equation*}
+\|u(\cdot,t)-u_0(\cdot)\|_{L^p}\to0\quad\text{as } t\to0;\tag{95}
+\end{equation*}
+\begin{equation*}
+t^{1/p}\|u(\cdot,t)\|_{L^\infty}\le C(\|u_0\|_{L^p}),\quad 0<t\le1;\tag{96}
+\end{equation*}
+\begin{equation*}
+F(t)^{-1}\|u(\cdot,t)\|_{W^1_\infty}\le C(\|u_0\|_{L^p}),\quad 0<t\le1;\tag{97}
+\end{equation*}
+\emph{Here $F$ is defined in \textup{(85)}.}
+\end{quote}
+Here $F$ is an explicit positive function on $(0,1]$, and \cite{KNS} works with real data of mean zero. The solution is obtained as the limit of a subsequence of smooth solutions whose data are smooth and converge to $u_0$ in $L^p$. Immediately after Theorem~5.3, at the end of Section~5 of \cite{KNS} (p.~31 of the arXiv version), the authors write:
+\begin{quote}
+``\emph{Remark} 1. If $u_0\in H^s$ for some $s>1/2$ then $u$ converges to $u_0$ in the $H^s$ norm as well. However, the question whether we have convergence in $H^r$ norm if $u_0\in H^r$, $0<r<1/2$, is still open. For the case $r=1/2$ the answer is positive (see Section 6).''
+\end{quote}
+Every $u_0\in H^r$ with $0<r<\frac12$ belongs to $L^2$ (and to $L^{2/(1-2r)}$, see \cite{BO}), so Theorem~5.3 applies to it. We answer the question affirmatively.
+
+We work on $\T=\R/\Z$; the length of the circle is immaterial (Section~\ref{sec:notation}). We write $[f]_r$ for the Gagliardo seminorm and $\|f\|_{H^r}$ for the $H^r$ norm, defined in \eqref{eq:gag} and \eqref{eq:Hr} below; by Lemma~\ref{lem:fourier}, $\|f\|_{H^r}^2=|\hat f(0)|^2+c_r^{-1}[f]_r^2$ with a constant $c_r>0$.
+
+\begin{theoremA}
+Let $0<r<\frac12$, let $u_0\in H^r(\T)$ be real valued, and let $u$ be the solution of \eqref{eq:kns} given by Theorem~5.3 of \cite{KNS}. Then $u\in C([0,\infty);H^r(\T))$; in particular $\|u(t)-u_0\|_{H^r}\to0$ as $t\to0^+$. Moreover,
+\begin{equation}\label{eq:mainbound}
+\sup_{t>0}\,[u(t)]_r^2\le K_r\,[u_0]_r^2,\qquad K_r:=2^{1+2r}+\frac{3^{1+2r}}{2(1-2r)}+\frac{2^{3+4r}}{3}.
+\end{equation}
+\end{theoremA}
+
+Some comments on the statement.
+
+(1) \emph{The solution.} In \cite{KNS} the solution is the limit of a subsequence of smooth solutions, and its uniqueness is posed as an open question \cite[Remark~2]{KNS}. We show in Proposition~\ref{prop:S} that the whole approximating sequence converges in $C([0,\infty);L^1)$, and that the limit does not depend on the approximating data, on the subsequence or on $p$. Thus the solution of Theorem~5.3 is a well defined function of $u_0$, and Theorem~A is a statement about it. Data with non-zero mean, which are excluded by the convention of \cite{KNS}, are reduced to mean zero by a Galilean transformation (Proposition~\ref{prop:S}(e) and the convention after it).
+
+(2) No size or boundedness condition is imposed on $u_0$, and \eqref{eq:mainbound} is uniform in time. One has $K_r\le15+\frac{9}{2(1-2r)}$. The constant is not optimized. Some constant larger than $1$ is needed in \eqref{eq:mainbound}, because $[u(t)]_r$ can be larger than $[u_0]_r$ (Section~\ref{sec:numerics}). The proof gives the sharper bound $[u(t)]_r^2\le\RR(u_0)+K_r\CC(u_0)$, where $[u_0]_r^2=\RR(u_0)+\CC(u_0)$ is the splitting described below (Theorem~\ref{thm:main}).
+
+(3) \emph{Why the question is not routine.} For $s>\frac12$ continuity in $H^s$ comes with the well-posedness theory, and the case $s=\frac12$ is treated in \cite[Section~6]{KNS}; for data in the critical spaces $H^{1/2}$ and $\dot B^{1/p}_{p,1}$ see also \cite{DDL,MW}. For $0<r<\frac12$ the space $H^r$ lies below the scaling-critical space $H^{1/2}$, and the information available near $t=0$, such as (96), degenerates as $t\to0$. In \cite{KNS}, convergence in $L^p$ is deduced from weak convergence and the monotonicity of $\|u(t)\|_{L^p}$ \cite[Lemma~5.1]{KNS}. The same argument would work in $H^r$ if $[u(t)]_r$ were non-increasing in $t$, but it is not.
+
+\subsection*{The method}
+We change the sign of $u$ and work with $u_t+uu_x+\Lambda u=0$, where $\Lambda=(-\partial_{xx})^{1/2}$. The proof uses three properties of smooth solutions:
+\begin{itemize}
+\item[(i)] $L^1$-comparison: $\int_\T(u-v)_+\,dx$ does not increase in time for any two solutions $u,v$ (Lemma~\ref{lem:L1});
+\item[(ii)] Galilean invariance: $u(x+b-\lambda t,t)+\lambda$ is a solution for all $b,\lambda\in\R$ (Lemma~\ref{lem:galilei});
+\item[(iii)] the Oleinik bound $u_x(\cdot,t)\le1/t$ (Lemma~\ref{lem:oleinik}).
+\end{itemize}
+For $f\in L^1(\T)$ and $h,\lambda\in\R$ let $\Phi_f(h,\lambda)=\int_\T(f(x)-f(x+h)-\lambda)_+\,dx$. Fix $t>0$. Applying (i) to $u$ and to the boosted solution $(x,s)\mapsto u(x+h+\lambda(t-s),s)+\lambda$ gives
+\begin{equation}\label{eq:intro-gal}
+\Phi_{u(t)}(h,\lambda)\le\Phi_{u_0}(h+\lambda t,\lambda)\qquad(h,\lambda\in\R).
+\end{equation}
+Thus the comparison principle is used only with the constant $0$. The level $\lambda$ is supplied by the Galilean boost, which also changes the step from $h$ to $h+\lambda t$. The version with a constant, namely that $\int(u-v-c)_+$ does not increase, is false for $c\ne0$ (Remark~\ref{rem:c}).
+
+The layer-cake formula $(a_+)^2=2\int_0^\infty(a-\lambda)_+\,d\lambda$ splits the squared seminorm as $[f]_r^2=\RR(f)+\CC(f)$, where
+\[
+\CC(f)=4\int_0^\infty\!\!\int_0^\infty\Phi_f(h,\lambda)\,d\lambda\,\frac{dh}{h^{1+2r}},\qquad
+\RR(f)=4\int_0^\infty\!\!\int_0^\infty\Phi_f(-h,\lambda)\,d\lambda\,\frac{dh}{h^{1+2r}}.
+\]
+The compression part $\CC$ collects the decreasing differences $f(x)-f(x+h)>0$, $h>0$, which steepen along the flow, and the rarefaction part $\RR$ collects the increasing ones.
+\begin{itemize}
+\item $\RR(u(t))\le\RR(u_0)$ for all $t>0$ (Proposition~\ref{prop:R}). Besides \eqref{eq:intro-gal}, this uses the Oleinik bound, which shows that the levels $\lambda\ge h/t$ do not contribute to $\RR(u(t))$.
+\item $\CC(u(t))$ can be larger than $\CC(u_0)$. By \eqref{eq:intro-gal}, a compressive difference across a small step $h$ at time $t$ is controlled by the data across the step $h+\lambda t$, which is not small, while the weight $h^{-1-2r}$ is not integrable at $h=0$. The missing factor $h/(\lambda t)$ comes from a subdivision inequality (Lemma~\ref{lem:subdivision} and Corollary~\ref{cor:subdivision}), which splits a step $Nh$ into $N$ steps $h$ and pays for this with the Oleinik bound. The result (Theorem~\ref{thm:C}) is that for every $M\ge1$
+\[
+\CC(u(t))\le\Big(1+\frac1M\Big)^{1+2r}\CC(u_0)+\mathcal E_M(t),\qquad\text{where }\mathcal E_M(t)\to0\text{ as }t\to0.
+\]
+\end{itemize}
+Hence, for every $M\ge1$,
+\[
+\limsup_{t\to0}\,[u(t)]_r^2\le\RR(u_0)+\Big(1+\frac1M\Big)^{1+2r}\CC(u_0),
+\]
+and letting $M\to\infty$ gives $\limsup_{t\to0}[u(t)]_r\le[u_0]_r$. It is essential that the factor in front of $\CC(u_0)$ tends to $1$: a fixed factor larger than $1$ would only give boundedness. Since $u(t)\to u_0$ in $L^1$, the Fourier coefficients converge, and a Hilbert space argument (Lemma~\ref{lem:hilbert}) gives $u(t)\to u_0$ in $H^r$. Continuity at times $t_0>0$ is proved by restarting the evolution at time $t_0$, where $u(t_0)$ already lies in $H^1$. The condition $r<\frac12$ enters only through the integral $\int_0^ah^{-2r}\,dh$ in the proof of Theorem~\ref{thm:C}; this is the source of the factor $(1-2r)^{-1}$ in $K_r$.
+
+\subsection*{What is known and what is new}
+The properties (i)--(iii), the positivity of $\Lambda$ on which they rest, and the construction of the solution as an $L^1$-limit (Proposition~\ref{prop:S}(a)--(c)) are known in substance: see \cite{CC1,CC2,Re} and \cite[Lemma~5.1]{KNS} for the positivity, \cite{Kr,DGV,Al} for the $L^1$-contraction, and \cite{Ol} for the one-sided bound. We include short proofs to keep the paper self-contained and to make the hypotheses explicit. As far as we can tell, the splitting $[f]_r^2=\RR(f)+\CC(f)$ used together with \eqref{eq:intro-gal}, Proposition~\ref{prop:R}, the subdivision inequality (Lemma~\ref{lem:subdivision} and Corollary~\ref{cor:subdivision}), Theorem~\ref{thm:C} and Theorem~A are new.
+
+\subsection*{Uniqueness}
+The uniqueness question of \cite[Remark~2]{KNS} does not affect Theorem~A. By Proposition~\ref{prop:S} the solution constructed in \cite{KNS} is determined by $u_0$, and it coincides with every solution that is smooth for $t>0$ and attains $u_0$ in $L^1$ (Remark~\ref{rem:uniqueness}). What remains open is uniqueness among weak solutions that are not known to be smooth for $t>0$; we do not address it.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} collects notation and facts about $H^r$, $\Lambda$ and smooth solutions. Section~\ref{sec:scalar} proves properties (i)--(iii). Section~\ref{sec:rough} identifies the solution of \cite[Theorem~5.3]{KNS} as an $L^1$-limit. Section~\ref{sec:R} introduces the splitting $\RR+\CC$ and treats the rarefaction part, Section~\ref{sec:subdivision} proves the subdivision inequality, and Section~\ref{sec:C} treats the compression part. Theorem~A is proved in Section~\ref{sec:proof}. Section~\ref{sec:remarks} contains remarks, including possible extensions that we have not proved, and Section~\ref{sec:numerics} reports numerical experiments.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}\label{sec:notation}
+We write $\T=\R/\Z$ and identify functions on $\T$ with $1$-periodic functions on $\R$. All functions are real valued unless stated otherwise. We write $\int f$ for $\int_\T f(x)\,dx$, $\|\cdot\|_q$ for the norm of $L^q(\T)$, and $s_+=\max\{s,0\}$. For $h\in\R$ let $(\tau_hf)(x)=f(x+h)$. Fourier coefficients are $\hat f(k)=\int_\T f(x)e^{-2\pi ikx}\,dx$, $k\in\Z$, and $\Lambda=(-\partial_{xx})^{1/2}$ is the Fourier multiplier with symbol $2\pi|k|$.
+
+The length of the circle plays no role. If $u$ solves \eqref{eq:kns} on $\R/P\Z$, then $(x,t)\mapsto u(Px,Pt)$ solves \eqref{eq:kns} on $\R/\Z$, because $uu_x$ and $(-\Delta)^{1/2}u$ both scale like one derivative. The dilation $f\mapsto f(P\,\cdot)$ is an isomorphism of $H^r(\R/P\Z)$ onto $H^r(\R/\Z)$, and it multiplies the Gagliardo seminorm by a constant depending only on $P$ and $r$. Hence Theorem~A holds on circles of any length, with the same constant $K_r$.
+
+\subsection{\texorpdfstring{The space $H^r$}{The space H\textasciicircum r}}
+For $0<r<1$ and $f\in L^1(\T)$ let
+\begin{equation}\label{eq:gag}
+[f]_r^2:=\int_\R\|\tau_hf-f\|_2^2\,\frac{dh}{|h|^{1+2r}}\in[0,\infty],
+\end{equation}
+with the convention $\|g\|_2=\infty$ if $g\notin L^2$. Note that $h$ ranges over all of $\R$. For $f\in L^2(\T)$ let
+\begin{equation}\label{eq:Hr}
+\|f\|_{H^r}^2:=|\hat f(0)|^2+\sum_{k\ne0}|k|^{2r}|\hat f(k)|^2,
+\end{equation}
+and $H^r(\T)=\{f\in L^2(\T):\|f\|_{H^r}<\infty\}$. Other common normalizations of the $H^r$ norm are equivalent to \eqref{eq:Hr}, so convergence in $H^r$ does not depend on the choice.
+
+\begin{lemma}\label{lem:fourier}
+Let $0<r<1$ and $f\in L^2(\T)$. Then
+\[
+[f]_r^2=c_r\sum_{k\in\Z}|k|^{2r}|\hat f(k)|^2,\qquad c_r:=\int_\R4\sin^2(\pi s)\,\frac{ds}{|s|^{1+2r}}\in(0,\infty).
+\]
+In particular $H^r(\T)=\{f\in L^2(\T):[f]_r<\infty\}$ and $\|f\|_{H^r}^2=|\hat f(0)|^2+c_r^{-1}[f]_r^2$.
+\end{lemma}
+
+\begin{proof}
+By Parseval's identity, $\|\tau_hf-f\|_2^2=\sum_k|e^{2\pi ikh}-1|^2|\hat f(k)|^2=\sum_k4\sin^2(\pi kh)|\hat f(k)|^2$. Integrating against $|h|^{-1-2r}dh$, exchanging sum and integral (Tonelli) and substituting $s=kh$ for $k\ne0$ gives the formula. The integrand defining $c_r$ is at most $4\pi^2|s|^{1-2r}$ near $0$ and at most $4|s|^{-1-2r}$ for $|s|\ge1$, so $c_r<\infty$.
+\end{proof}
+
+\subsection{\texorpdfstring{The operator $\Lambda$}{The operator Lambda}}
+For $f\in C^2(\T)$ and $\eps>0$ let
+\[
+\Lambda_\eps f(x):=\frac1\pi\int_{|y|>\eps}\frac{f(x)-f(x+y)}{y^2}\,dy.
+\]
+
+\begin{lemma}\label{lem:kernel}
+Let $f\in C^2(\T)$. Then for every $x\in\R$
+\begin{equation}\label{eq:kernel}
+\Lambda f(x)=\frac1\pi\int_\R\frac{f(x)-\frac12\big(f(x+y)+f(x-y)\big)}{y^2}\,dy,
+\end{equation}
+the integral converging absolutely, and $\|\Lambda_\eps f-\Lambda f\|_\infty\le\eps\|f''\|_\infty/\pi$ for $\eps>0$. In particular, $\Lambda f(x_0)\ge0$ at every point $x_0$ where $f$ attains its maximum. Moreover, $\Lambda$ commutes with translations and $\Lambda1=0$.
+\end{lemma}
+
+\begin{proof}
+Denote the right-hand side of \eqref{eq:kernel} by $Tf(x)$. By Taylor's formula the numerator is at most $\frac12y^2\|f''\|_\infty$ in absolute value, and it is at most $2\|f\|_\infty$; hence the integral converges absolutely and $\|Tf\|_\infty\le(\|f''\|_\infty+4\|f\|_\infty)/\pi$. For $e_k(x)=e^{2\pi ikx}$ we get $Te_k=e_k\cdot\frac1\pi\int_\R(1-\cos2\pi ky)y^{-2}\,dy=2\pi|k|e_k=\Lambda e_k$, since $\int_\R(1-\cos ay)y^{-2}\,dy=\pi|a|$. Thus $T=\Lambda$ on trigonometric polynomials. The Fej\'er means $\sigma_nf$ of $f$ converge to $f$ in $C^2(\T)$, so $T\sigma_nf\to Tf$ uniformly by the bound on $\|T\cdot\|_\infty$, while $\Lambda\sigma_nf\to\Lambda f$ in the sense of distributions. Hence $\Lambda f=Tf$. Substituting $y\mapsto-y$ shows that $\Lambda_\eps f(x)$ equals the integral in \eqref{eq:kernel} restricted to $|y|>\eps$, and the Taylor bound gives $\|\Lambda_\eps f-\Lambda f\|_\infty\le\frac1\pi\int_{|y|\le\eps}\frac12\|f''\|_\infty\,dy=\eps\|f''\|_\infty/\pi$. At a maximum point the numerator in \eqref{eq:kernel} is non-negative. The last assertion is clear.
+\end{proof}
+
+\begin{lemma}[Positivity]\label{lem:positivity}
+Let $w\in C^2(\T)$ and let $\varphi:\R\to\R$ be non-decreasing. Then $\int_\T\varphi(w)\,\Lambda w\,dx\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $I=[\min w,\max w]$ and $\Psi(s)=\int_{\min w}^s\varphi$ for $s\in I$; $\varphi$ is bounded on $I$. Since $\varphi$ is non-decreasing, $\Psi(b)-\Psi(a)\ge\varphi(a)(b-a)$, that is, $\varphi(a)(a-b)\ge\Psi(a)-\Psi(b)$ for $a,b\in I$. Hence, for $\eps>0$, by Fubini's theorem and the translation invariance of $dx$,
+\[
+\begin{aligned}
+\int_\T\varphi(w)\Lambda_\eps w\,dx&=\frac1\pi\int_{|y|>\eps}\int_\T\varphi(w(x))\big(w(x)-w(x+y)\big)\,dx\,\frac{dy}{y^2}\\
+&\ge\frac1\pi\int_{|y|>\eps}\int_\T\big(\Psi(w(x))-\Psi(w(x+y))\big)\,dx\,\frac{dy}{y^2}=0.
+\end{aligned}
+\]
+Letting $\eps\to0$ and using Lemma~\ref{lem:kernel} proves the claim.
+\end{proof}
+
+This positivity property goes back to \cite{CC1,CC2,Re}; it is the basis of \cite[Lemma~5.1]{KNS}.
+
+\subsection{Smooth solutions}
+From now on we work with
+\begin{equation}\label{eq:B}
+u_t+uu_x+\Lambda u=0.
+\end{equation}
+A function $u$ solves \eqref{eq:kns} if and only if $-u$ solves \eqref{eq:B}, and all norms and seminorms in Theorem~A are invariant under $f\mapsto-f$.
+
+\begin{definition}\label{def:smooth}
+Let $0\le t_1<t_2$. A \emph{smooth solution on $[t_1,t_2]$} is a function $u$ on $\T\times[t_1,t_2]$ such that all derivatives $\partial_x^mu$ and $\partial_x^m\partial_tu$, $m\ge0$, exist and are continuous on $\T\times[t_1,t_2]$, and \eqref{eq:B} holds at every point.
+\end{definition}
+
+\begin{lemma}[Galilean invariance]\label{lem:galilei}
+If $u$ is a smooth solution on $[t_1,t_2]$ and $b,\lambda\in\R$, then $v(x,t):=u(x+b-\lambda t,t)+\lambda$ is a smooth solution on $[t_1,t_2]$.
+\end{lemma}
+
+\begin{proof}
+With $u$ and its derivatives evaluated at $(x+b-\lambda t,t)$ we have $v_t=u_t-\lambda u_x$, $vv_x=(u+\lambda)u_x$ and $\Lambda v=\Lambda u$, by Lemma~\ref{lem:kernel}. Hence $v_t+vv_x+\Lambda v=u_t+uu_x+\Lambda u=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth}
+For every $\psi\in H^1(\T)$ there is a function $U_\psi\in C([0,\infty);H^1(\T))$ with $U_\psi(0)=\psi$ which is a smooth solution on every interval $[t_1,t_2]\subset(0,\infty)$.
+\end{lemma}
+
+Uniqueness of $U_\psi$ is proved in Lemma~\ref{lem:limit} below.
+
+\begin{proof}
+Let $m=\hat\psi(0)$. By \cite[Theorem~3.1]{KNS}, applied with $s=1$ to the mean-zero datum $m-\psi$, there is a solution $v\in C([0,\infty),H^1)\cap C((0,\infty),C^\infty)$ of \eqref{eq:kns} with $v(0)=m-\psi$, in the weak sense of \cite{KNS}. The right-hand side $vv_x-\Lambda v$ of \eqref{eq:kns} is a continuous function of $t\in(0,\infty)$ with values in $C^\infty(\T)$, so the weak formulation shows that $v\in C^1((0,\infty),C^\infty(\T))$ and that \eqref{eq:kns} holds at every point for $t>0$ (compare \cite[Remark~1 after Theorem~1.2]{KNS}). Thus $-v$ is a smooth solution of \eqref{eq:B} on every $[t_1,t_2]\subset(0,\infty)$. Put $U_\psi(x,t):=-v(x-mt,t)+m$. By Lemma~\ref{lem:galilei} it is a smooth solution on every $[t_1,t_2]\subset(0,\infty)$, $U_\psi(0)=\psi$, and $U_\psi\in C([0,\infty);H^1)$ because translations act isometrically and strongly continuously on $H^1$.
+\end{proof}
+
+\section{Scalar structure of smooth solutions}\label{sec:scalar}
+
+\begin{lemma}[$L^2$ bound]\label{lem:L2}
+If $u$ is a smooth solution on $[t_1,t_2]$, then $\|u(t_2)\|_2\le\|u(t_1)\|_2$.
+\end{lemma}
+
+\begin{proof}
+$\frac{d}{dt}\frac12\|u\|_2^2=-\int u^2u_x-\int u\Lambda u=-\frac13\int(u^3)_x-\sum_k2\pi|k||\hat u(k)|^2\le0$.
+\end{proof}
+
+\begin{lemma}[$L^1$-comparison]\label{lem:L1}
+Let $u$ and $v$ be smooth solutions on $[t_1,t_2]$. Then
+\[
+\int_\T\big(u(t_2)-v(t_2)\big)_+\le\int_\T\big(u(t_1)-v(t_1)\big)_+.
+\]
+In particular $\|u(t_2)-v(t_2)\|_1\le\|u(t_1)-v(t_1)\|_1$.
+\end{lemma}
+
+\begin{proof}
+Let $w=u-v$ and $a=\frac12(u+v)$. Since $uu_x-vv_x=\frac12(u^2-v^2)_x=(aw)_x$, we have $w_t+(aw)_x+\Lambda w=0$. For $\eps>0$ let $\varphi_\eps(s)=\min\{s_+/\eps,1\}$ and $\eta_\eps(s)=\int_0^s\varphi_\eps$. Then $\eta_\eps\in C^1(\R)$, $s_+-\eps\le\eta_\eps(s)\le s_+$, and $\Psi_\eps(s):=s\varphi_\eps(s)-\eta_\eps(s)=\int_0^s\sigma\varphi_\eps'(\sigma)\,d\sigma$ satisfies $0\le\Psi_\eps\le\eps/2$. The function $t\mapsto\int\eta_\eps(w(t))$ is $C^1$ on $[t_1,t_2]$ and
+\[
+\frac{d}{dt}\int_\T\eta_\eps(w)=-\int_\T\varphi_\eps(w)(aw)_x-\int_\T\varphi_\eps(w)\Lambda w.
+\]
+The last integral is non-negative by Lemma~\ref{lem:positivity}. Since $\varphi_\eps(w(\cdot,t))$ is Lipschitz, we may integrate by parts in the first integral:
+\[
+-\int_\T\varphi_\eps(w)(aw)_x=\int_\T a\,w\,\varphi_\eps'(w)\,w_x=\int_\T a\,\partial_x\big[\Psi_\eps(w)\big]=-\int_\T a_x\Psi_\eps(w)\le\frac\eps2\,\|a_x\|_{L^\infty(\T\times[t_1,t_2])}.
+\]
+Integrating in $t$ gives $\int\eta_\eps(w(t_2))\le\int\eta_\eps(w(t_1))+\frac\eps2(t_2-t_1)\|a_x\|_\infty$, and letting $\eps\to0$ proves the first claim. The second follows by adding the first claim for $(u,v)$ and for $(v,u)$.
+\end{proof}
+
+For conservation laws with fractional or more general nonlocal dissipation the $L^1$-contraction is well known, see \cite{DGV,Al}; for entropy solutions of inviscid conservation laws it is due to Kru\v{z}kov \cite{Kr}.
+
+\begin{remark}[No constant in the comparison]\label{rem:c}
+Lemma~\ref{lem:L1} is used below only as stated, that is, with the constant $0$. For a constant $c\ne0$ the quantity $\int(u(t)-v(t)-c)_+$ need not be non-increasing, because $v+c$ is not a solution. Here is an example. Let $u=U_{u_0}$ and $v=U_{v_0}$ (Lemma~\ref{lem:smooth}) with
+\[
+v_0(x)=\cos2\pi x,\qquad u_0(x)=1+\cos2\pi x+\tfrac1{10}\sin2\pi x,\qquad c=1.
+\]
+Since the data are trigonometric polynomials, \cite[Theorem~3.1]{KNS} with $s=3$ and its uniqueness part show that $u,v\in C([0,\infty);H^3)$; by the equation, $u,v\in C^1([0,\infty);C(\T))$ and \eqref{eq:B} holds also at $t=0$. Let $w=u-v$, $a=\frac12(u+v)$ and $I(t)=\int(w(t)-1)_+$. The function $w(0)-1=\frac1{10}\sin2\pi x$ is positive exactly on $(0,\frac12)$, and its zero set is finite. By dominated convergence the right derivative of $I$ at $0$ is
+\[
+I'(0^+)=\int_0^{1/2}w_t(x,0)\,dx=-\big[a(x,0)w(x,0)\big]_{x=0}^{x=1/2}-\int_0^{1/2}\Lambda w(x,0)\,dx=2-\frac15=\frac95>0,
+\]
+since $a(0,0)=\frac32$, $a(\frac12,0)=-\frac12$, $w(0,0)=w(\frac12,0)=1$ and $\Lambda w(x,0)=\frac\pi5\sin2\pi x$. So $I(t)>I(0)$ for small $t>0$. On the other hand, $(x,t)\mapsto v(x-t,t)+1$ is a solution (Lemma~\ref{lem:galilei}), so $\int(u(x,t)-v(x-t,t)-1)_+\,dx$ is non-increasing by Lemma~\ref{lem:L1}. Both facts are visible numerically (Section~\ref{sec:numerics}). This is why levels enter only through Galilean boosts, as in Corollary~\ref{cor:galilei}.
+\end{remark}
+
+For $f\in L^1(\T)$ and $h,\lambda\in\R$ let
+\begin{equation}\label{eq:Phi}
+\Phi_f(h,\lambda):=\int_\T\big(f(x)-f(x+h)-\lambda\big)_+\,dx.
+\end{equation}
+Then $\Phi_f(-h,\lambda)=\int(f(x+h)-f(x)-\lambda)_+\,dx$, $\Phi_f$ is $1$-periodic in $h$ and non-increasing in $\lambda$, and, since $s\mapsto s_+$ is $1$-Lipschitz,
+\begin{equation}\label{eq:Phi-cont}
+|\Phi_f(h,\lambda)-\Phi_g(h',\lambda')|\le2\|f-g\|_1+\|\tau_hg-\tau_{h'}g\|_1+|\lambda-\lambda'|\qquad(f,g\in L^1(\T)).
+\end{equation}
+In particular $\Phi_f$ is continuous on $\R^2$.
+
+\begin{corollary}[Galilean $L^1$-comparison]\label{cor:galilei}
+Let $u$ be a smooth solution on $[t_1,t_2]$ and $h,\lambda\in\R$. Then
+\[
+\Phi_{u(t_2)}(h,\lambda)\le\Phi_{u(t_1)}\big(h+\lambda(t_2-t_1),\lambda\big).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:galilei} with $b=h+\lambda t_2$, the function $V(x,t)=u(x+h+\lambda(t_2-t),t)+\lambda$ is a smooth solution on $[t_1,t_2]$. Apply Lemma~\ref{lem:L1} to $u$ and $V$: $\int(u(t)-V(t))_+$ equals $\Phi_{u(t_2)}(h,\lambda)$ at $t=t_2$ and $\Phi_{u(t_1)}(h+\lambda(t_2-t_1),\lambda)$ at $t=t_1$.
+\end{proof}
+
+\begin{lemma}[Oleinik bound]\label{lem:oleinik}
+If $u$ is a smooth solution on $[t_1,t_2]$, then $u_x(x,t)\le1/(t-t_1)$ for all $x\in\T$ and $t\in(t_1,t_2]$.
+\end{lemma}
+
+\begin{proof}
+Let $q=u_x$. Differentiating \eqref{eq:B} in $x$ gives $q_t+uq_x+q^2+\Lambda q=0$. Let $m(t)=\max_xq(x,t)$. Since $q_t$ is bounded on $\T\times[t_1,t_2]$, $m$ is Lipschitz. Let $t\in(t_1,t_2)$ be a point where $m$ is differentiable, and choose $x_t$ with $q(x_t,t)=m(t)$. The function $s\mapsto m(s)-q(x_t,s)$ is non-negative and vanishes at $s=t$, so $m'(t)=q_t(x_t,t)$; moreover $q_x(x_t,t)=0$, and $\Lambda q(x_t,t)\ge0$ by Lemma~\ref{lem:kernel}. Hence $m'(t)=-m(t)^2-\Lambda q(x_t,t)\le-m(t)^2$ for a.e.\ $t$. Fix $t\in(t_1,t_2]$ with $m(t)>0$ and let $s_0=\inf\{s\in[t_1,t]:m>0\text{ on }[s,t]\}$. On $(s_0,t]$ the function $1/m$ is locally Lipschitz and $(1/m)'=-m'/m^2\ge1$ a.e., so $1/m(t)\ge1/m(s)+t-s>t-s$ for $s\in(s_0,t)$. Letting $s\downarrow s_0$ gives $m(t)\le1/(t-s_0)\le1/(t-t_1)$.
+\end{proof}
+
+The one-sided bound is classical for the inviscid Burgers equation \cite{Ol}; the proof above uses only that $\Lambda$ satisfies the maximum principle of Lemma~\ref{lem:kernel}.
+
+\section{The solution of Theorem 5.3}\label{sec:rough}
+
+\begin{lemma}\label{lem:limit}
+Let $\psi,\chi\in H^1(\T)$, $t>0$ and $h,\lambda\in\R$. Then
+\begin{itemize}
+\item[(a)] $\int(U_\psi(t)-U_\chi(t))_+\le\int(\psi-\chi)_+$; in particular $\|U_\psi(t)-U_\chi(t)\|_1\le\|\psi-\chi\|_1$;
+\item[(b)] $\|U_\psi(t)\|_2\le\|\psi\|_2$;
+\item[(c)] $\Phi_{U_\psi(t)}(h,\lambda)\le\Phi_\psi(h+\lambda t,\lambda)$;
+\item[(d)] $\partial_xU_\psi(x,t)\le1/t$ for all $x$.
+\end{itemize}
+Moreover, $U_\psi$ is the only function in $C([0,\infty);L^1(\T))$ with value $\psi$ at $t=0$ which is a smooth solution on every interval $[t_1,t_2]\subset(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+For $0<\eps<t$ apply Lemmas~\ref{lem:L1}, \ref{lem:L2}, \ref{lem:oleinik} and Corollary~\ref{cor:galilei} on $[\eps,t]$. As $\eps\to0$, $U_\psi(\eps)\to\psi$ and $U_\chi(\eps)\to\chi$ in $H^1$, hence in $L^1$ and $L^2$, and (a)--(d) follow by \eqref{eq:Phi-cont} and the continuity of translations in $L^1$. If $V$ is another function with the stated properties, Lemma~\ref{lem:L1} on $[\eps,t]$ gives $\|V(t)-U_\psi(t)\|_1\le\|V(\eps)-U_\psi(\eps)\|_1$, which tends to $0$ as $\eps\to0$.
+\end{proof}
+
+\begin{proposition}\label{prop:S}
+Let $u_0\in L^1(\T)$, and let $\psi_N\in C^\infty(\T)$ satisfy $\|\psi_N-u_0\|_1\to0$.
+\begin{itemize}
+\item[(a)] The functions $U_{\psi_N}$ converge in $L^1(\T)$ uniformly in $t\ge0$ to a function $S(\cdot)u_0\in C([0,\infty);L^1(\T))$ with $S(0)u_0=u_0$, which does not depend on the choice of $(\psi_N)$. For $u_0,v_0\in L^1(\T)$ and $t\ge0$,
+\[
+\int_\T\big(S(t)u_0-S(t)v_0\big)_+\le\int_\T(u_0-v_0)_+,\qquad \|S(t)u_0-S(t)v_0\|_1\le\|u_0-v_0\|_1,
+\]
+and $S(t)\psi=U_\psi(t)$ for $\psi\in H^1(\T)$.
+\item[(b)] $S(t+s)u_0=S(t)S(s)u_0$ for $s,t\ge0$.
+\item[(c)] If $u_0\in L^2(\T)$, then $\|S(t)u_0\|_2\le\|u_0\|_2$ for $t\ge0$.
+\item[(d)] Let $1<p<\infty$ and let $u_0\in L^p(\T)$ have mean zero. Every solution of \eqref{eq:kns} with datum $u_0$ produced by the proof of \cite[Theorem~5.3]{KNS}, for any smooth data $u_0^N$ with $\|u_0^N-u_0\|_p\to0$ and any convergent subsequence, equals $-S(t)(-u_0)$ for every $t>0$.
+\item[(e)] If $m=\hat u_0(0)$, then $S(t)u_0=\tau_{-mt}S(t)(u_0-m)+m$ for $t\ge0$.
+\item[(f)] If $u_0\in L^p(\T)$ for some $p\in(1,\infty)$, then $S(t)u_0\in H^1(\T)$ for every $t>0$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:limit}(a), $\sup_{t\ge0}\|U_{\psi_N}(t)-U_{\psi_M}(t)\|_1\le\|\psi_N-\psi_M\|_1$, so $(U_{\psi_N})$ is a Cauchy sequence in the space of bounded continuous functions $[0,\infty)\to L^1(\T)$ with the supremum norm (each $U_{\psi_N}$ is bounded by Lemma~\ref{lem:limit}(b)). Its limit $S(\cdot)u_0$ is continuous and $S(0)u_0=\lim\psi_N=u_0$. If $(\chi_N)$ is another approximating sequence, the interlaced sequence $\psi_1,\chi_1,\psi_2,\chi_2,\dots$ also converges to $u_0$ in $L^1$, so the two limits coincide. The comparison inequality follows from Lemma~\ref{lem:limit}(a) by passing to the limit, and the contraction follows from it as in Lemma~\ref{lem:L1}. If $\psi\in H^1$ and $\psi_N\to\psi$ in $L^1$, then $\|U_{\psi_N}(t)-U_\psi(t)\|_1\le\|\psi_N-\psi\|_1\to0$ by Lemma~\ref{lem:limit}(a), so $S(t)\psi=U_\psi(t)$.
+
+(b) Let $\psi\in H^1$ and $s\ge0$. The function $t\mapsto U_\psi(s+t)$ belongs to $C([0,\infty);H^1)$, has value $U_\psi(s)$ at $t=0$, and is a smooth solution on every compact subinterval of $(0,\infty)$. By the uniqueness part of Lemma~\ref{lem:limit}, $U_\psi(s+t)=U_{U_\psi(s)}(t)$, that is, $S(s+t)\psi=S(t)S(s)\psi$. For general $u_0$ apply this to $\psi_N$ and pass to the limit, using that $S(t)$ is a contraction on $L^1$.
+
+(c) Choose $\psi_N\in C^\infty$ with $\psi_N\to u_0$ in $L^2$. Then $\|S(t)\psi_N\|_2\le\|\psi_N\|_2$ by Lemma~\ref{lem:limit}(b), and a subsequence of $S(t)\psi_N$ converges to $S(t)u_0$ almost everywhere. Fatou's lemma gives $\|S(t)u_0\|_2\le\|u_0\|_2$.
+
+(d) In the proof of \cite[Theorem~5.3]{KNS}, $u^N$ is the solution of \eqref{eq:kns} with smooth datum $u_0^N$ given by \cite[Theorem~3.1]{KNS}, and the solution $u$ is obtained along a subsequence $N_j$ such that $u^{N_j}(t)\to u(t)$ in the sense of distributions for every $t\in(0,1]$ (Step~II and Lemma~5.2 in \cite[Section~5]{KNS}). As in the proof of Lemma~\ref{lem:smooth}, $-u^N\in C([0,\infty);H^1)$ is a smooth solution of \eqref{eq:B} on every compact subinterval of $(0,\infty)$, with datum $-u_0^N$. By the uniqueness part of Lemma~\ref{lem:limit} and by (a), $-u^N(t)=U_{-u_0^N}(t)=S(t)(-u_0^N)$, and $S(t)(-u_0^N)\to S(t)(-u_0)$ in $L^1$. Since convergence in $L^1$ implies convergence in the sense of distributions to the same limit, $u(t)=-S(t)(-u_0)$ for $0<t\le1$. Now let $T>1$. The function $\psi:=-u(\frac12)=S(\frac12)(-u_0)$ belongs to $W^{1,\infty}(\T)\subset H^1(\T)$ by (97), so by (a) and (b), $S(s)(-u_0)=U_\psi(s-\frac12)$ for $s\ge\frac12$, and this is a smooth solution of \eqref{eq:B} on $[1,T]$ by Lemma~\ref{lem:smooth}. The function $-u$ is a smooth solution of \eqref{eq:B} on $[1,T]$ as well, by \cite[Theorem~5.3]{KNS} and its proof. The two functions agree at time $1$, so they coincide on $[1,T]$ by Lemma~\ref{lem:L1}.
+
+(e) Let $\psi\in H^1$ have mean $m$. The function $V(x,t)=U_{\psi-m}(x-mt,t)+m$ belongs to $C([0,\infty);L^1)$, has value $\psi$ at $t=0$, and is a smooth solution on every compact subinterval of $(0,\infty)$ by Lemma~\ref{lem:galilei}. By Lemma~\ref{lem:limit}, $V=U_\psi$, which is (e) for $\psi$. For general $u_0$ take $\psi_N$ to be the Fej\'er means of $u_0$, which have mean $m$, and pass to the limit, using that $\tau_{-mt}$ is an isometry of $L^1$.
+
+(f) By (e) we may assume that $u_0$ has mean zero. For $0<t\le1$, by (d), $S(t)u_0=-w(t)$, where $w$ is the solution of \cite[Theorem~5.3]{KNS} with datum $-u_0$, and $w(t)\in W^{1,\infty}(\T)\subset H^1(\T)$ by (97). For $t>1$, $S(t)u_0=S(t-1)S(1)u_0=U_{S(1)u_0}(t-1)\in H^1$ by (a), (b) and Lemma~\ref{lem:smooth}.
+\end{proof}
+
+In view of (d) and (e) we use the following convention. For every real $u_0\in L^p(\T)$, $1<p<\infty$, we call $S(\cdot)u_0$ the solution of \eqref{eq:B} with datum $u_0$, and $-S(\cdot)(-u_0)$ the solution of \eqref{eq:kns} with datum $u_0$. For data of mean zero the latter is the solution of \cite[Theorem~5.3]{KNS}. For data of mean $m$ it is obtained from the solution with the mean-zero datum $u_0-m$ by the Galilean transformation $u(x,t)\mapsto u(x+mt,t)+m$, which maps solutions of \eqref{eq:kns} to solutions.
+
+\begin{remark}[On uniqueness]\label{rem:uniqueness}
+In \cite[Remark~2]{KNS} the uniqueness of the solution of Theorem~5.3 is posed as an open question. Proposition~\ref{prop:S} shows that the solution produced by the construction of \cite{KNS} is uniquely determined by $u_0$. Moreover, if $v\in C([0,T];L^1(\T))$ satisfies $v(0)=u_0$ and is a smooth solution of \eqref{eq:B} on every compact subinterval of $(0,T]$, then $v(t)=S(t)u_0$ for $0\le t\le T$: by Lemma~\ref{lem:L1}, $\|v(t)-S(t)u_0\|_1\le\|v(\eps)-S(\eps)u_0\|_1$ for $0<\eps<t$, and the right-hand side tends to $0$ as $\eps\to0$. (Here $S(\cdot)u_0$ is smooth for $t>0$ by (d), (e) and \cite[Theorem~5.3]{KNS}.) What remains open is uniqueness among weak solutions, say in $C([0,T];L^p)$, that are not known to be smooth for $t>0$; the $L^1$-theory above says nothing about them. For fractal Burgers equations with dissipation of order less than one, weak solutions need not be unique \cite{AA}, and uniqueness is restored within the class of entropy solutions \cite{Al}; see also \cite{AAO}. Theorem~A concerns the solution constructed in \cite{KNS}, so this question does not affect it.
+\end{remark}
+
+\begin{lemma}\label{lem:rough}
+Let $u_0\in L^1(\T)$, $u(t)=S(t)u_0$ and $t>0$.
+\begin{itemize}
+\item[(i)] $\Phi_{u(t)}(h,\lambda)\le\Phi_{u_0}(h+\lambda t,\lambda)$ for all $h,\lambda\in\R$.
+\item[(ii)] For every $h>0$, $u(x+h,t)-u(x,t)\le h/t$ for a.e.\ $x$. Equivalently, $\Phi_{u(t)}(-h,\lambda)=0$ for all $\lambda\ge h/t$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $\psi_N\in C^\infty$ with $\psi_N\to u_0$ in $L^1$ and $u^N=U_{\psi_N}$. (i) holds for $u^N$ by Lemma~\ref{lem:limit}(c), and both sides converge by \eqref{eq:Phi-cont}. By Lemma~\ref{lem:limit}(d), $u^N(x+h,t)-u^N(x,t)=\int_x^{x+h}\partial_xu^N(y,t)\,dy\le h/t$, that is, $\Phi_{u^N(t)}(-h,h/t)=0$; by \eqref{eq:Phi-cont}, $\Phi_{u(t)}(-h,h/t)=0$, which is (ii). The equivalence holds because $\Phi_{u(t)}(-h,\cdot)$ is non-negative and non-increasing.
+\end{proof}
+
+\section{The splitting of the seminorm and the rarefaction part}\label{sec:R}
+
+Fix $0<r<1$. For $a\in\R$ we have $(a_+)^2=2\int_0^\infty(a-\lambda)_+\,d\lambda$. By Tonelli's theorem, for $f\in L^1(\T)$ and $h\in\R$,
+\begin{equation}\label{eq:layer}
+\int_\T\big((f(x)-f(x+h))_+\big)^2\,dx=2\int_0^\infty\Phi_f(h,\lambda)\,d\lambda.
+\end{equation}
+Define
+\begin{equation}\label{eq:RC}
+\begin{aligned}
+\CC(f)&:=4\int_0^\infty\!\!\int_0^\infty\Phi_f(h,\lambda)\,d\lambda\,\frac{dh}{h^{1+2r}}=2\int_0^\infty\|(f-\tau_hf)_+\|_2^2\,\frac{dh}{h^{1+2r}},\\
+\RR(f)&:=4\int_0^\infty\!\!\int_0^\infty\Phi_f(-h,\lambda)\,d\lambda\,\frac{dh}{h^{1+2r}}=2\int_0^\infty\|(\tau_hf-f)_+\|_2^2\,\frac{dh}{h^{1+2r}},
+\end{aligned}
+\end{equation}
+with values in $[0,\infty]$. Since $\|\tau_hf-f\|_2^2=\|(\tau_hf-f)_+\|_2^2+\|(f-\tau_hf)_+\|_2^2$ and $\|\tau_{-h}f-f\|_2=\|\tau_hf-f\|_2$, \eqref{eq:gag} gives
+\begin{equation}\label{eq:split}
+[f]_r^2=\RR(f)+\CC(f).
+\end{equation}
+For \eqref{eq:B} the characteristics move with speed $u$. Where $f(x)>f(x+h)$, $h>0$, they approach each other (compression), and in the inviscid equation this leads to shocks; where $f(x+h)>f(x)$ they separate (rarefaction). We suppress the dependence of $\RR$ and $\CC$ on $r$.
+
+\begin{proposition}[Rarefaction part]\label{prop:R}
+Let $0<r<1$, $u_0\in L^1(\T)$ and $u(t)=S(t)u_0$. Then $\RR(u(t))\le\RR(u_0)$ for every $t>0$. Consequently $t\mapsto\RR(u(t))$ is non-increasing on $[0,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Fix $t>0$ and $h>0$. By Lemma~\ref{lem:rough}(ii), $\Phi_{u(t)}(-h,\lambda)=0$ for $\lambda\ge h/t$. For $0<\lambda<h/t$, Lemma~\ref{lem:rough}(i) with $-h$ in place of $h$ gives $\Phi_{u(t)}(-h,\lambda)\le\Phi_{u_0}(-(h-\lambda t),\lambda)$, where $h-\lambda t>0$. Hence, substituting $k=h-\lambda t$ for fixed $\lambda$,
+\[
+\RR(u(t))\le4\int_0^\infty\!\!\int_{\lambda t}^\infty\Phi_{u_0}(-(h-\lambda t),\lambda)\,\frac{dh}{h^{1+2r}}\,d\lambda=4\int_0^\infty\!\!\int_0^\infty\Phi_{u_0}(-k,\lambda)\,\frac{dk}{(k+\lambda t)^{1+2r}}\,d\lambda\le\RR(u_0).
+\]
+The monotonicity follows from the semigroup property: $\RR(u(t+s))=\RR(S(t)u(s))\le\RR(u(s))$.
+\end{proof}
+
+\begin{remark}[The role of the Oleinik bound]\label{rem:oleinik}
+For $\lambda\ge h/t$, Lemma~\ref{lem:rough}(i) alone gives only $\Phi_{u(t)}(-h,\lambda)\le\Phi_{u_0}(\lambda t-h,\lambda)$, a compression quantity of $u_0$ at the positive step $\lambda t-h$, which is not controlled by $\RR(u_0)$. The Oleinik bound shows that these levels contribute nothing. The same computation fails for $\CC$: for $h,\lambda>0$, Lemma~\ref{lem:rough}(i) refers to $u_0$ at the larger step $k=h+\lambda t$, and $h^{-1-2r}=(k-\lambda t)^{-1-2r}$ is not integrable near $k=\lambda t$. A compressive difference larger than $\lambda$ across an arbitrarily small step at time $t$ can come from a difference of the data across a step close to $\lambda t$; this is how fronts form. Sections~\ref{sec:subdivision} and~\ref{sec:C} supply the missing decay in $h$.
+\end{remark}
+
+\section{Subdivision}\label{sec:subdivision}
+
+\begin{lemma}[Subdivision]\label{lem:subdivision}
+Let $f\in L^1(\T)$, $h>0$ and $\sigma\ge0$, and suppose that $f(x+h)-f(x)\le\sigma$ for a.e.\ $x$. Then for every integer $N\ge1$ and every $\lambda\ge-\sigma$,
+\[
+N\,\Phi_f(h,\lambda)\le\Phi_f\big(Nh,\lambda-(N-1)\sigma\big).
+\]
+\end{lemma}
+
+\begin{proof}
+For $j=0,\dots,N-1$ let $d_j(x)=f(x+jh)-f(x+(j+1)h)$, so that $\sum_jd_j(x)=f(x)-f(x+Nh)$, and put $e_j=d_j+\sigma$ and $\mu=\lambda+\sigma$. Then $e_j\ge0$ a.e.\ and $\mu\ge0$. Let $P(x)=\{j:e_j(x)>\mu\}$. If $P(x)\ne\emptyset$, then
+\[
+\sum_{j=0}^{N-1}(e_j-\mu)_+=\sum_{j\in P}e_j-|P|\mu\le\sum_{j=0}^{N-1}e_j-\mu,
+\]
+because $e_j\ge0$ for $j\notin P$ and $|P|\ge1$; if $P(x)=\emptyset$ the left-hand side vanishes. In both cases $\sum_j(e_j-\mu)_+\le(\sum_je_j-\mu)_+$ a.e. Since $e_j-\mu=d_j-\lambda$ and $\sum_je_j-\mu=f(x)-f(x+Nh)-(\lambda-(N-1)\sigma)$, integration over $\T$ gives
+\[
+\sum_{j=0}^{N-1}\int_\T\big(f(x+jh)-f(x+(j+1)h)-\lambda\big)_+\,dx\le\Phi_f\big(Nh,\lambda-(N-1)\sigma\big).
+\]
+By translation invariance each term on the left equals $\Phi_f(h,\lambda)$.
+\end{proof}
+
+\begin{corollary}\label{cor:subdivision}
+Let $u_0\in L^1(\T)$, $u(t)=S(t)u_0$, $t>0$, $h>0$, $\lambda>0$ and $0<\theta<1$. Then
+\[
+\Phi_{u(t)}(h,\lambda)\le\Phi_{u_0}(h+\lambda t,\lambda)\qquad\text{and}\qquad\Phi_{u(t)}(h,\lambda)\le\frac{h}{\theta\lambda t}\,\Phi_{u_0}\big(h+\lambda t,(1-\theta)\lambda\big).
+\]
+\end{corollary}
+
+\begin{proof}
+The first inequality is Lemma~\ref{lem:rough}(i). For the second let $N=\lfloor1+\theta\lambda t/h\rfloor\ge1$, so that $(N-1)h\le\theta\lambda t$ and $N>\theta\lambda t/h$. By Lemma~\ref{lem:rough}(ii), $f=u(t)$ satisfies the hypothesis of Lemma~\ref{lem:subdivision} with $\sigma=h/t$. Let $\lambda'=\lambda-(N-1)h/t$; then $\lambda'\ge(1-\theta)\lambda>0$. By Lemma~\ref{lem:subdivision}, Lemma~\ref{lem:rough}(i) at the step $Nh$ and the level $\lambda'$, and the monotonicity of $\Phi_{u_0}$ in the level,
+\[
+\Phi_{u(t)}(h,\lambda)\le\frac1N\Phi_{u(t)}(Nh,\lambda')\le\frac1N\Phi_{u_0}(Nh+\lambda't,\lambda')=\frac1N\Phi_{u_0}(h+\lambda t,\lambda')\le\frac{h}{\theta\lambda t}\Phi_{u_0}\big(h+\lambda t,(1-\theta)\lambda\big).\qedhere
+\]
+\end{proof}
+
+On the side of the data the step is always $h+\lambda t$, whatever $N$ is: the subdivision lowers the level by the Oleinik allowance $(N-1)h/t$ and gains the factor $1/N$.
+
+\section{The compression part}\label{sec:C}
+
+Let $u_0\in L^2(\T)$. For $k>0$ and $\mu>0$ let $D_k=u_0-\tau_ku_0$ and
+\[
+g(k,\mu):=\int_{\{D_k>\mu\}}D_k^2\,dx.
+\]
+Since $a-\mu\le a^2/(4\mu)$ for $a>\mu>0$,
+\begin{equation}\label{eq:G1}
+\Phi_{u_0}(k,\mu)=\int_{\{D_k>\mu\}}(D_k-\mu)\,dx\le\frac{g(k,\mu)}{4\mu}.
+\end{equation}
+Moreover, $g(k,\cdot)$ is non-increasing, and by dominated convergence
+\begin{equation}\label{eq:G2}
+g(k,\mu)\le\|(D_k)_+\|_2^2,\qquad g(k,\mu)\to0\quad(\mu\to\infty).
+\end{equation}
+By \eqref{eq:RC},
+\begin{equation}\label{eq:G3}
+\int_0^\infty\|(D_k)_+\|_2^2\,\frac{dk}{k^{1+2r}}=\frac12\,\CC(u_0).
+\end{equation}
+
+\begin{theorem}[Compression part]\label{thm:C}
+Let $0<r<\frac12$, $u_0\in L^2(\T)$, $u(t)=S(t)u_0$, $0<\theta<1$ and $M\ge\theta$. Then for every $t>0$
+\[
+\CC(u(t))\le\Big(1+\frac1M\Big)^{1+2r}\CC(u_0)+A_1E_1(t)+A_2E_2(t),
+\]
+where
+\[
+A_1=\frac{(1+\theta)^{1+2r}}{\theta^{2r}(1-\theta)(1-2r)},\qquad A_2=\frac{(M+1)^{2+2r}}{(1+\theta)\,\theta^{1+2r}},
+\]
+\[
+E_1(t)=\int_0^\infty g\Big(k,\frac{(1-\theta)k}{(1+\theta)t}\Big)\frac{dk}{k^{1+2r}},\qquad E_2(t)=\int_0^\infty g\Big(k,\frac{k}{(M+1)t}\Big)\frac{dk}{k^{1+2r}}.
+\]
+By \eqref{eq:G2} and \eqref{eq:G3}, $E_1(t),E_2(t)\le\frac12\CC(u_0)$.
+\end{theorem}
+
+\begin{proof}
+Fix $t>0$. By \eqref{eq:RC}, $\CC(u(t))=4\iint_{h>0,\,\lambda>0}\Phi_{u(t)}(h,\lambda)\,h^{-1-2r}\,dh\,d\lambda$. We split the domain of integration into the regions
+\[
+\mathrm{I}=\{0<h\le\theta\lambda t\},\qquad\mathrm{II}=\{\theta\lambda t<h<M\lambda t\},\qquad\mathrm{III}=\{h\ge M\lambda t\},
+\]
+and denote the corresponding parts of $\CC(u(t))$ by $\CC_{\mathrm I}$, $\CC_{\mathrm{II}}$ and $\CC_{\mathrm{III}}$. All integrands are non-negative and measurable, so Tonelli's theorem justifies the changes of variables and of the order of integration below.
+
+\emph{Region} I. By the second inequality of Corollary~\ref{cor:subdivision} and \eqref{eq:G1},
+$\Phi_{u(t)}(h,\lambda)\le\frac{h}{\theta\lambda t}\cdot\frac{g(h+\lambda t,(1-\theta)\lambda)}{4(1-\theta)\lambda}$, so
+\[
+\CC_{\mathrm I}\le\frac1{\theta(1-\theta)t}\int_0^\infty\!\!\int_{\{\lambda:\,\theta\lambda t\ge h\}}h^{-2r}\,\frac{g(h+\lambda t,(1-\theta)\lambda)}{\lambda^2}\,d\lambda\,dh.
+\]
+For fixed $h$ substitute $k=h+\lambda t$, so $d\lambda=dk/t$. The condition $h\le\theta\lambda t=\theta(k-h)$ becomes $h\le\frac{\theta k}{1+\theta}$, and then $\lambda t=k-h\ge\frac{k}{1+\theta}$. Hence $\lambda^{-2}\le(1+\theta)^2t^2k^{-2}$ and, since $g(k,\cdot)$ is non-increasing, $g(k,(1-\theta)\lambda)\le g\big(k,\frac{(1-\theta)k}{(1+\theta)t}\big)$. Exchanging the order of integration,
+\[
+\CC_{\mathrm I}\le\frac{(1+\theta)^2}{\theta(1-\theta)}\int_0^\infty g\Big(k,\frac{(1-\theta)k}{(1+\theta)t}\Big)\,k^{-2}\int_0^{\theta k/(1+\theta)}h^{-2r}\,dh\,dk=A_1E_1(t),
+\]
+because $\int_0^ah^{-2r}\,dh=\frac{a^{1-2r}}{1-2r}$ (this is where $r<\frac12$ is used) and $\frac{(1+\theta)^2}{\theta(1-\theta)}\cdot\frac1{1-2r}\big(\frac{\theta}{1+\theta}\big)^{1-2r}=A_1$.
+
+\emph{Region} II. By the first inequality of Corollary~\ref{cor:subdivision} and \eqref{eq:G1}, $\Phi_{u(t)}(h,\lambda)\le g(h+\lambda t,\lambda)/(4\lambda)$, so
+\[
+\CC_{\mathrm{II}}\le\int_0^\infty\!\!\int_{\theta\lambda t}^{M\lambda t}h^{-1-2r}\,\frac{g(h+\lambda t,\lambda)}{\lambda}\,dh\,d\lambda.
+\]
+For fixed $\lambda$ substitute $k=h+\lambda t$; the condition becomes $\frac{k}{(M+1)t}<\lambda<\frac{k}{(1+\theta)t}$. On this $\lambda$-interval, whose length is less than $\frac{k}{(1+\theta)t}$, we have $h=k-\lambda t>\theta\lambda t>\frac{\theta k}{M+1}$, $\frac1\lambda<\frac{(M+1)t}{k}$ and $g(k,\lambda)\le g\big(k,\frac{k}{(M+1)t}\big)$. Exchanging the order of integration,
+\[
+\CC_{\mathrm{II}}\le\int_0^\infty\frac{k}{(1+\theta)t}\cdot\frac{(M+1)t}{k}\cdot\Big(\frac{M+1}{\theta k}\Big)^{1+2r}g\Big(k,\frac{k}{(M+1)t}\Big)\,dk=A_2E_2(t).
+\]
+
+\emph{Region} III. By the first inequality of Corollary~\ref{cor:subdivision},
+$\CC_{\mathrm{III}}\le4\int_0^\infty\int_{M\lambda t}^\infty h^{-1-2r}\,\Phi_{u_0}(h+\lambda t,\lambda)\,dh\,d\lambda$. For fixed $\lambda$ substitute $k=h+\lambda t$. The condition $h\ge M\lambda t$ becomes $k\ge(M+1)\lambda t$, and then $h=k-\lambda t\ge\frac{M}{M+1}k$. Hence
+\[
+\CC_{\mathrm{III}}\le\Big(1+\frac1M\Big)^{1+2r}\,4\int_0^\infty\!\!\int_{(M+1)\lambda t}^\infty\Phi_{u_0}(k,\lambda)\,\frac{dk}{k^{1+2r}}\,d\lambda\le\Big(1+\frac1M\Big)^{1+2r}\CC(u_0).
+\]
+Adding the three bounds proves the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:regions}
+In region III the steps $h$ and $k=h+\lambda t$ are comparable, and the comparison inequality alone gives the leading term. In region I the step $k$ of the data is much larger than $h$, and the weight $h^{-1-2r}$ is compensated by the factor $h/(\theta\lambda t)$ of Corollary~\ref{cor:subdivision}. In regions I and II the data enter only through $g(k,\mu)$ at levels $\mu$ of order $k/t$, which makes these terms small for small $t$. Nothing else is needed: the proof uses no bound on $\|u(t)\|_\infty$ and no information on $u_0$ beyond $u_0\in L^2$.
+\end{remark}
+
+\section{Proof of Theorem A}\label{sec:proof}
+
+\begin{lemma}\label{lem:hilbert}
+Let $0<r<1$ and $f_n,f\in H^r(\T)$. If $\hat f_n(k)\to\hat f(k)$ for every $k\in\Z$ and $\limsup_n\|f_n\|_{H^r}\le\|f\|_{H^r}$, then $\|f_n-f\|_{H^r}\to0$.
+\end{lemma}
+
+\begin{proof}
+Let $\langle\cdot,\cdot\rangle$ be the inner product of $H^r$ associated with \eqref{eq:Hr}, with weights $w_0=1$ and $w_k=|k|^{2r}$ for $k\ne0$. Let $B=\sup_{n\ge n_0}\|f_n\|_{H^r}<\infty$ for a suitable $n_0$. For $K\ge1$ and $n\ge n_0$, by the Cauchy--Schwarz inequality,
+\[
+|\langle f_n-f,f\rangle|\le\sum_{|k|\le K}w_k|\hat f_n(k)-\hat f(k)||\hat f(k)|+(B+\|f\|_{H^r})\Big(\sum_{|k|>K}w_k|\hat f(k)|^2\Big)^{1/2}.
+\]
+Letting first $n\to\infty$ and then $K\to\infty$ shows that $\langle f_n,f\rangle\to\|f\|_{H^r}^2$. Hence $\limsup_n\|f_n-f\|_{H^r}^2=\limsup_n\big(\|f_n\|_{H^r}^2-2\operatorname{Re}\langle f_n,f\rangle+\|f\|_{H^r}^2\big)\le0$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $0<r<\frac12$, let $u_0\in H^r(\T)$ be real valued, and let $u(t)=S(t)u_0$. Then:
+\begin{itemize}
+\item[(a)] $[u(t)]_r^2\le\RR(u_0)+K_r\,\CC(u_0)\le K_r[u_0]_r^2$ for every $t>0$, with $K_r$ as in \eqref{eq:mainbound};
+\item[(b)] $\limsup_{t\to0^+}[u(t)]_r\le[u_0]_r$;
+\item[(c)] $\|u(t)-u_0\|_{H^r}\to0$ as $t\to0^+$;
+\item[(d)] $u\in C([0,\infty);H^r(\T))$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+(a) Take $\theta=\frac12$ and $M=1$ in Theorem~\ref{thm:C}. Then $A_1=\frac{3^{1+2r}}{1-2r}$ and $A_2=\frac{2^{4+4r}}{3}$, and the bounds $E_1,E_2\le\frac12\CC(u_0)$ give
+\[
+\CC(u(t))\le\Big(2^{1+2r}+\frac{A_1+A_2}{2}\Big)\CC(u_0)=K_r\,\CC(u_0).
+\]
+Together with Proposition~\ref{prop:R} and \eqref{eq:split} this gives $[u(t)]_r^2\le\RR(u_0)+K_r\CC(u_0)$, and the last inequality holds because $K_r\ge1$.
+
+(b) Take $\theta=\frac12$ and $M\ge1$ in Theorem~\ref{thm:C}. For fixed $k>0$ the levels $\frac{(1-\theta)k}{(1+\theta)t}$ and $\frac{k}{(M+1)t}$ tend to $\infty$ as $t\to0$, so the integrands of $E_1(t)$ and $E_2(t)$ tend to $0$ by \eqref{eq:G2}. They are dominated by $k^{-1-2r}\|(D_k)_+\|_2^2$, which is integrable by \eqref{eq:G3}, since $\CC(u_0)\le[u_0]_r^2<\infty$. By dominated convergence $E_1(t),E_2(t)\to0$, and therefore, by Proposition~\ref{prop:R}, Theorem~\ref{thm:C} and \eqref{eq:split},
+\[
+\limsup_{t\to0^+}[u(t)]_r^2\le\RR(u_0)+\Big(1+\frac1M\Big)^{1+2r}\CC(u_0).
+\]
+Letting $M\to\infty$ gives $\limsup_{t\to0^+}[u(t)]_r^2\le\RR(u_0)+\CC(u_0)=[u_0]_r^2$.
+
+(c) Let $t_n\downarrow0$. By Proposition~\ref{prop:S}(c) and (a), $u(t_n)\in L^2$ and $[u(t_n)]_r<\infty$, so $u(t_n)\in H^r$ by Lemma~\ref{lem:fourier}. By Proposition~\ref{prop:S}(a), $|\widehat{u(t_n)}(k)-\hat u_0(k)|\le\|u(t_n)-u_0\|_1\to0$ for every $k$. By Lemma~\ref{lem:fourier} and (b),
+\[
+\limsup_n\|u(t_n)\|_{H^r}^2=\limsup_n\big(|\widehat{u(t_n)}(0)|^2+c_r^{-1}[u(t_n)]_r^2\big)\le|\hat u_0(0)|^2+c_r^{-1}[u_0]_r^2=\|u_0\|_{H^r}^2.
+\]
+Lemma~\ref{lem:hilbert} gives $\|u(t_n)-u_0\|_{H^r}\to0$.
+
+(d) Let $t_0>0$. By Proposition~\ref{prop:S}(f), $\psi:=u(t_0)\in H^1(\T)$. By Proposition~\ref{prop:S}(a),(b), $u(t_0+\tau)=S(\tau)\psi=U_\psi(\tau)$ for $\tau\ge0$, and $U_\psi\in C([0,\infty);H^1)$ by Lemma~\ref{lem:smooth}. Since $\|\cdot\|_{H^r}\le\|\cdot\|_{H^1}$, $u\in C([t_0,\infty);H^r)$. As $t_0>0$ is arbitrary, $u\in C((0,\infty);H^r)$, and together with (c), $u\in C([0,\infty);H^r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Let $u_0\in H^r(\T)$ be real valued; then $u_0\in L^2$, so \cite[Theorem~5.3]{KNS} applies with $p=2$. By Proposition~\ref{prop:S}(d) and the convention following Proposition~\ref{prop:S}, the solution of \eqref{eq:kns} with datum $u_0$ is $u(t)=-S(t)(-u_0)$. Theorem~\ref{thm:main} applied to $-u_0$, together with $[-f]_r=[f]_r$ and $\|-f\|_{H^r}=\|f\|_{H^r}$, gives $u\in C([0,\infty);H^r)$ and $[u(t)]_r^2\le K_r[u_0]_r^2$ for all $t>0$.
+\end{proof}
+
+\begin{remark}[Order of limits]\label{rem:limits}
+In (b) the limit $t\to0$ is taken first, for fixed $M$, and $M\to\infty$ afterwards. This order cannot be reversed, because $A_2$ grows like $M^{2+2r}$. With a fixed $M$ the argument gives only $\limsup_{t\to0}[u(t)]_r^2\le\RR(u_0)+(1+\frac1M)^{1+2r}\CC(u_0)$. This is larger than $[u_0]_r^2$ unless $\CC(u_0)=0$, and $\CC(u_0)=0$ only for constant $u_0$: it forces $u_0\le\tau_hu_0$ a.e.\ for every $h>0$, hence $u_0=\tau_hu_0$ a.e., because both sides have the same integral. Such a bound would not give convergence in $H^r$.
+\end{remark}
+
+\section{Further remarks}\label{sec:remarks}
+
+\subsection{The constant}
+The constant $K_r$ is not optimized; Theorem~\ref{thm:C} allows other choices of $\theta$ and $M$. As $r\uparrow\frac12$, $K_r$ grows like $\frac{9}{2(1-2r)}$, through region I of Theorem~\ref{thm:C}. We do not know whether $\sup_{t>0}[u(t)]_r^2/[u_0]_r^2$ can be bounded uniformly in $r\in(0,\frac12)$; the case $r=\frac12$ is treated in \cite[Section~6]{KNS} by different methods. Lemma~\ref{lem:subdivision}, Corollary~\ref{cor:subdivision}, Proposition~\ref{prop:R} and the bounds for regions II and III hold for every $r\in(0,1)$; only region I uses $r<\frac12$.
+
+\subsection{Possible extensions (not proved)}
+The proof uses only the comparison principle, Galilean invariance, the Oleinik bound, the existence of smooth solutions for $H^1$ data, and the smoothing needed in the restart argument. This suggests the following extensions. We have not checked the details, and we do not claim them.
+\begin{itemize}
+\item[(1)] \emph{The line.} The analogue of Theorem~A for $u_0\in H^r(\R)$, $0<r<\frac12$. On $\R$ the data need not be integrable, and the $L^1$-framework of Sections~\ref{sec:scalar} and~\ref{sec:rough} would have to be replaced, for instance by working with differences of solutions; note that $\Phi_f(h,\lambda)\le\|(f-\tau_hf)_+\|_2^2/(4\lambda)$ is finite for $f\in L^2(\R)$ and $\lambda>0$.
+\item[(2)] \emph{The spaces $W^{r,q}$.} For $1<q<\infty$ the layer-cake formula $(a_+)^q=q(q-1)\int_0^\infty(a-\lambda)_+\lambda^{q-2}\,d\lambda$ gives a splitting of the Gagliardo seminorm of $W^{r,q}(\T)$ analogous to \eqref{eq:split}, and one may ask whether the analogue of Theorem~A holds for $rq<1$.
+\item[(3)] \emph{Other dissipations.} The three structural properties hold when $\Lambda$ is replaced by $(-\partial_{xx})^\alpha$, $\frac12<\alpha\le1$, or by other L\'evy operators with symmetric non-negative kernels, and for the inviscid equation (for entropy solutions \cite{Kr,Ol}). For $(-\partial_{xx})^\alpha$ with $\alpha>\frac12$, continuity in $H^s$ for $s>\frac32-2\alpha$ follows from \cite[Theorem~1.1]{KNS}, so the question is of interest for $\frac12<\alpha<\frac34$ and $0<r\le\frac32-2\alpha$. For the inviscid equation the restart argument is not available, but the argument of Sections~\ref{sec:R}--\ref{sec:C} suggests a uniform bound and continuity at $t=0$ in $H^r$, $r<\frac12$, for entropy solutions.
+\end{itemize}
+
+\subsection{The data-to-solution map}
+Theorem~A gives continuity in time for each datum and a bound that is uniform in time. We do not claim that the map $u_0\mapsto u$ is continuous from $H^r$ to $C([0,T];H^r)$; Proposition~\ref{prop:S}(a) gives continuity in $L^1$.
+
+\section{Numerical experiments}\label{sec:numerics}
+
+Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper. We solve $u_t+uu_x+\Lambda u=\nu u_{xx}$ on $\T$ by a Fourier pseudo-spectral method with $n$ grid points, $2/3$-dealiasing and the fourth-order exponential time differencing scheme ETDRK4 of \cite{KT}. A small viscosity $\nu\ge0$ resolves steep fronts. The equation with $\nu>0$ has the three structural properties (the proofs of Lemmas~\ref{lem:L1} and~\ref{lem:oleinik} apply, since $-\nu\partial_{xx}$ satisfies the maximum principle and the positivity of Lemma~\ref{lem:positivity}), so every inequality tested below is a theorem for it as well. Seminorms are computed on the Fourier side by Lemma~\ref{lem:fourier}, and $\RR$ and $\CC$ by quadrature in $h$. The closed form $c_r=2\pi(2\pi)^{2r}/(\Gamma(1+2r)\sin\pi r)$ used in the scripts agrees with direct quadrature of the integral in Lemma~\ref{lem:fourier} to at least $13$ digits for $r\in\{0.1,0.25,0.3,0.45\}$; the identities for $A_1$, $A_2$ and $K_r$ used in Theorem~\ref{thm:main}(a) were checked symbolically.
+
+\emph{Structural inequalities.} We tested Lemma~\ref{lem:rough}(i) on grids of steps $h$ of both signs and levels $\lambda$, and Lemma~\ref{lem:subdivision} for $N\in\{2,4,8,16\}$ with $\sigma$ the largest increment of $u(t)$ over the step $h$. The data were a random Fourier series with $|\hat u_0(k)|=k^{-0.85}$, the function $5\sin2\pi x$ and a sum of steep decreasing ramps, all with maximum $5$ ($n=2048$, $\nu=0.02$, $r=0.3$), and $u_0=10\sin2\pi x+3\sin(6\pi x+1)$ ($n=8192$, $\nu=0.004$, $r=0.45$). There was no violation; in the last test the largest ratios of the left-hand side to the right-hand side were $0.972$ and $0.864$. Always $t\max_xu_x(x,t)\le0.76$, and $\RR(u(t))$ decreased in $t$, whereas $\CC(u(t))/\CC(u_0)$ reached $1.48$ in the last test. There, the right-hand side of Theorem~\ref{thm:C} with $\theta=\frac12$, $M=1$ was between $14$ and $52$ times $\CC(u_0)$, so the theorem is far from sharp.
+
+\emph{Remark~\ref{rem:c}.} For the data of Remark~\ref{rem:c} ($n=1024$, $\nu=0$) the difference quotient $(I(t)-I(0))/t$ equals $1.797$ at $t=2.5\cdot10^{-4}$, close to the predicted $I'(0^+)=1.8$, and $I(0.02)=0.0633$ exceeds $I(0)=\frac1{10\pi}=0.0318$, while the boosted quantity $\int(u(x,t)-v(x-t,t)-1)_+\,dx$ decreases to $0.0281$.
+
+\emph{Growth of the seminorm.} Table~\ref{tab:growth} lists $\max_t[u(t)]_r^2/[u_0]_r^2$ over $48$ equally spaced times in $(0,6t_s]$, $t_s=1/(2\pi A)$, for $u_0=A\sin2\pi x$; the value $1.0000$ means that the maximum is attained at $t=0$. When the seminorm grows, it does so near the time when a steep front forms, and then it decays. The values increase as $\nu$ decreases, so they are only indicative of the inviscid-in-$\nu$ limit. They show that a constant larger than $1$ is needed in \eqref{eq:mainbound}, but they do not indicate how the optimal constant depends on $r$.
+
+\begin{table}[ht]
+\centering
+\caption{$\max_t[u(t)]_r^2/[u_0]_r^2$ for $u_0=A\sin2\pi x$ and $u_t+uu_x+\Lambda u=\nu u_{xx}$, over $48$ equally spaced times in $(0,6t_s]$, $t_s=1/(2\pi A)$, with $n$ grid points.}\label{tab:growth}
+\begin{tabular}{rrrcccccc}
+\toprule
+$A$ & $n$ & $\nu$ & $r=0.1$ & $r=0.2$ & $r=0.3$ & $r=0.4$ & $r=0.45$ & $r=0.48$\\
+\midrule
+$10$ & $8192$ & $0.004$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.0832$ & $1.1956$ & $1.2885$\\
+$10$ & $16384$ & $0.002$ & $1.0000$ & $1.0000$ & $1.0000$ & $1.1176$ & $1.2511$ & $1.3607$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DGV03}
+
+\bibitem[AA10]{AA}
+N.~Alibaud and B.~Andreianov, \emph{Non-uniqueness of weak solutions for the fractal Burgers equation}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{27} (2010), no.~4, 997--1016.
+
+\bibitem[AAO20]{AAO}
+N.~Alibaud, B.~Andreianov and A.~Ou\'edraogo, \emph{Nonlocal dissipation measure and $L^1$ kinetic theory for fractional conservation laws}, Comm. Partial Differential Equations \textbf{45} (2020), no.~9, 1213--1251.
+
+\bibitem[Ali07]{Al}
+N.~Alibaud, \emph{Entropy formulation for fractal conservation laws}, J. Evol. Equ. \textbf{7} (2007), no.~1, 145--175.
+
+\bibitem[BO13]{BO}
+\'A.~B\'enyi and T.~Oh, \emph{The Sobolev inequality on the torus revisited}, Publ. Math. Debrecen \textbf{83} (2013), no.~3, 359--374.
+
+\bibitem[BFW98]{BFW}
+P.~Biler, T.~Funaki and W.~A.~Woyczy\'nski, \emph{Fractal Burgers equations}, J. Differential Equations \textbf{148} (1998), no.~1, 9--46.
+
+\bibitem[CC03]{CC1}
+A.~C\'ordoba and D.~C\'ordoba, \emph{A pointwise estimate for fractionary derivatives with applications to partial differential equations}, Proc. Natl. Acad. Sci. USA \textbf{100} (2003), no.~26, 15316--15317.
+
+\bibitem[CC04]{CC2}
+A.~C\'ordoba and D.~C\'ordoba, \emph{A maximum principle applied to quasi-geostrophic equations}, Comm. Math. Phys. \textbf{249} (2004), no.~3, 511--528.
+
+\bibitem[DDL09]{DDL}
+H.~Dong, D.~Du and D.~Li, \emph{Finite time singularities and global well-posedness for fractal Burgers equations}, Indiana Univ. Math. J. \textbf{58} (2009), no.~2, 807--822.
+
+\bibitem[DGV03]{DGV}
+J.~Droniou, T.~Gallou\"et and J.~Vovelle, \emph{Global solution and smoothing effect for a non-local regularization of a hyperbolic equation}, J. Evol. Equ. \textbf{3} (2003), no.~3, 499--521.
+
+\bibitem[KT05]{KT}
+A.-K.~Kassam and L.~N.~Trefethen, \emph{Fourth-order time-stepping for stiff PDEs}, SIAM J. Sci. Comput. \textbf{26} (2005), no.~4, 1214--1233.
+
+\bibitem[KNS08]{KNS}
+A.~Kiselev, F.~Nazarov and R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn. Partial Differ. Equ. \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549.
+
+\bibitem[Kru70]{Kr}
+S.~N.~Kru\v{z}kov, \emph{First order quasilinear equations in several independent variables}, Mat. Sb. (N.S.) \textbf{81(123)} (1970), 228--255; English transl., Math. USSR-Sb. \textbf{10} (1970), no.~2, 217--243.
+
+\bibitem[MW09]{MW}
+C.~Miao and G.~Wu, \emph{Global well-posedness of the critical Burgers equation in critical Besov spaces}, J. Differential Equations \textbf{247} (2009), no.~6, 1673--1693.
+
+\bibitem[Ole57]{Ol}
+O.~A.~Ole\u{\i}nik, \emph{Discontinuous solutions of non-linear differential equations}, Uspekhi Mat. Nauk \textbf{12} (1957), no.~3(75), 3--73; English transl., Amer. Math. Soc. Transl. (2) \textbf{26} (1963), 95--172.
+
+\bibitem[Res95]{Re}
+S.~Resnick, \emph{Dynamical problems in non-linear advective partial differential equations}, Ph.D. thesis, University of Chicago, 1995.
+
+\end{thebibliography}
+
+\end{document}

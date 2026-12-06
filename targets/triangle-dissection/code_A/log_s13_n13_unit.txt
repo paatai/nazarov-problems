@@ -1,0 +1,2 @@
+[model] s=13 n=13 mode=unit units=169 piece size=13 |G'|=4614 (0.7s)
+[solve] vars=470859 clauses=1882948 solver=cadical195

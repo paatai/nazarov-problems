@@ -216,9 +216,8 @@ heptiamonds lies in $F_{\rm unit}(7,7)$) these 22 heptiamonds tile no equilatera
 ($W(P,r)$ SAT for $r\le35$) are the straight heptiamond and the zigzag heptiamond
 $\{U_{0,0},D_{0,0},D_{-1,0},U_{1,0},U_{-1,1},D_{1,-1},D_{-2,1}\}$. The zigzag one tiles no triangle of side
 $L\in\{7,14,\dots,84\}$ (each instance UNSAT in $<0.5$ s, which suggests an obstruction from two corners on one side;
-not proved for all $L$). The straight one tiles no triangle of side $\le42$. Its $120^\circ$-symmetric tilings of the triangles of side 63
-and 84 are unresolved: CaDiCaL hit its 1200 s limit (75k and 137k variables). Side 105 is in the log
-`code_A/log_hepta_c3b.txt`.
+not proved for all $L$). The straight one tiles no triangle of side $\le42$. Its $120^\circ$-symmetric tilings of the triangles of side 63,
+84 and 105 are unresolved: CaDiCaL hit its 1200 s limit (75k, 137k and 218k variables; `code_A/log_hepta_c3b.txt`).
 
 **Corollary 8.3** [proved, computer]. No equilateral triangle of side $\le 42$ is tiled by congruent copies of one
 heptiamond. (So the polyiamond route to $7k^2$ needs $k\ge7$; it does not bear on $7\in S$.)
@@ -289,4 +288,4 @@ exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
 that grid, on small triangles. For $n=7$ the axis-parallel grid families need $7\mid s$; after side 7 (complete, certified) comes side 14,
 where only symmetric sub-families were feasible. Pieces not aligned to a grid, and congruences outside the grid group,
 are not touched. Reid's heptiamond tiling (which would give $7k^2\in S$) was not found: it needs side $\ge49$ if it
-exists, and the $120^\circ$-symmetric searches at sides 63 and 84 were inconclusive.
+exists, and the $120^\circ$-symmetric searches at sides 63, 84 and 105 were inconclusive.

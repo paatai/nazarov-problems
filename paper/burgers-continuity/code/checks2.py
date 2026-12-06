@@ -1,7 +1,7 @@
-"""Stress test: shock formation from large smooth data; worst ratios in (3.1) and Lemma 9;
-C(u(t)) vs C(u0) and vs the bound of Theorem 11 (evidence only).
+"""Stress test (Section 10, evidence only): front formation from large smooth data; worst ratios
+LHS/RHS in Lemma 4.4(i) and Lemma 6.1; C(u(t)) vs C(u0) and vs the bound of Theorem 7.1.
 
-Run: OMP_NUM_THREADS=2 python3 checks2.py n nu A r
+Run: OMP_NUM_THREADS=2 python3 checks2.py 8192 0.004 10 0.45 > checks2_8192.txt
 """
 import sys
 import numpy as np
@@ -63,7 +63,7 @@ for t, ut in zip(times[1:], us[1:]):
                     worst_sub = max(worst_sub, lhs / rhs)
     C, R = parts_RC(ut, r)
     S = hr_seminorm_fourier(ut, r)
-    line = (f"t/ts={t/ts:4.2f}: t*max u_x={t*ux.max():.3f}  max ratio (3.1)={worst_gal:.4f}  max ratio L9={worst_sub:.4f}"
+    line = (f"t/ts={t/ts:4.2f}: t*max u_x={t*ux.max():.3f}  max ratio L4.4(i)={worst_gal:.4f}  max ratio L6.1={worst_sub:.4f}"
             f"  R/R0={R/R0:.4f}  C/C0={C/C0:.4f}  [u]^2/[u0]^2={S/S0:.4f}")
     for M in [1.0, 4.0]:
         A1 = (1 + theta) ** (1 + 2 * r) / (theta ** (2 * r) * (1 - theta) * (1 - 2 * r))
@@ -71,5 +71,5 @@ for t, ut in zip(times[1:], us[1:]):
         e1 = err_integral(lambda kk, tt: (1 - theta) * kk / ((1 + theta) * tt), t)
         e2 = err_integral(lambda kk, tt: kk / ((M + 1) * tt), t)
         bound = (1 + 1 / M) ** (1 + 2 * r) * C0 + A1 * e1 + A2 * e2
-        line += f"  | M={M:g}: Thm11 bound/C0={bound/C0:.3f} (err1={A1*e1/C0:.3f}, err2={A2*e2/C0:.3f})"
+        line += f"  | M={M:g}: Thm7.1 bound/C0={bound/C0:.3f} (err1={A1*e1/C0:.3f}, err2={A2*e2/C0:.3f})"
     print(line, flush=True)
