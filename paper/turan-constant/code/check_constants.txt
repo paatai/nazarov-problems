@@ -23,7 +23,7 @@ Proposition H, all n >= 3 (m = n - 1 >= 2, 0 < h < 0.16 m^(-6))
 [OK] cosh(0.1415) < 1.0101:  [1.010027840 +/- 7.72e-11]  <  [1.010100000 +/- 3e-14]
 [OK] 0.16 < (0.75/1.0101)^3, so 1.0101 m^2 h < (3/4) h^(2/3):  [0.1600000000 +/- 3e-15]  <  [0.4093461187 +/- 3.79e-11]
 
-Proposition 7.1, example p(t) = t + c e^{i Omega (t - 1.4)}, c = 0.04, Omega = 15 pi/2
+Example 6.2, p(t) = t + c e^{i Omega (t - 1.4)}, c = 0.04, Omega = 15 pi/2
 [OK] -2 + 4c + 2 c^2 Omega^2 < 0:  [-0.06347120780 +/- 3.92e-12]  <  0
    e^{-0.4 i Omega} = e^{-3 pi i} = -1 and e^{-2.4 i Omega} = e^{-18 pi i} = 1 (exact).
 

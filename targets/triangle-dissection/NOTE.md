@@ -119,5 +119,9 @@ defined finite search families.
   1186 tile no equilateral triangle; the straight and the zigzag 11-iamond tile none of side $\le33$.
 - C5 [proved, computer] $F_{\rm unit}(11,11)=\emptyset$ (DRAT-certified); no mirror-symmetric 11-piece dissection in
   $F_{\rm bary}(11,11)$.
+- C6 [proved, computer; solver only] no $120^\circ$-symmetric 13-piece dissection of orbit type $1+3+3+3+3$ in
+  $F_{\rm bary}(13,13)$. Unresolved (solver time limits): $F_{\rm unit}(14,7)$, $F_{\rm unit}(13,13)$,
+  $F_{\rm bary}(11,66)$, mirror-symmetric $F_{\rm bary}(13,13)$, the torus relaxation of $F_{\rm bary}(7,7)$, and
+  $120^\circ$-symmetric straight-heptiamond tilings of the triangles of side 63, 84, 105.
 - P2 [proved] No colouring obstruction for straight $(2m+1)$-iamonds: every weighting that vanishes on all copies is a
   constant $c$ with $(2m+1)c=0$ (constructor_A.md, Lemma 8.1).

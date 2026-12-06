@@ -145,7 +145,7 @@ For Theorem~A we use the Cauchy--Schwarz inequality along a gradient curve. Sinc
 \[
 \P\{\tau_0\Dep(a_0)>R^2\}\approx\sup_{K>0}e^{-2R^2/K}e^{-2K}=e^{-4R}.
 \]
-A long travel time and a deep sink are independent costs that must occur together; the best split of $R^2$ between them costs $4R$, and by Lemma~\ref{lem:deplower} no bound obtained by estimating $\tau_0$, $U(0)$ and $\Dep(a_0)$ alone can do better (Remark~\ref{rem:limit}).
+A long travel time and a deep sink are independent costs that must occur together; the best split of $R^2$ between them costs $4R$. By Lemma~\ref{lem:deplower}, the event that the proof cannot exclude has probability $e^{-4R+O(\log R)}$, so this route gives no better exponent (Remark~\ref{rem:limit}).
 
 \subsection{Organization}
 Section~\ref{sec:prelim} collects notation and results from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:time} proves Theorem~B and Proposition~C, Section~\ref{sec:depth} contains the estimates for the depth of the sink, and Section~\ref{sec:proof} proves Theorem~A. Section~\ref{sec:numerics} reports numerical evidence, which is not used in the proofs, and Section~\ref{sec:gap} discusses the gap in Corollary~\ref{cor:window}. Numbers of theorems, lemmas, sections and equations in \cite{NSV07}, \cite{CPPR10a}, \cite{CPPR10b}, \cite{HPZ21} and \cite{HP05} refer to the arXiv versions math/0510654v3, math/0611886v2, 0903.4647v1, 1704.08238v2 and math/0306402v4.
@@ -369,12 +369,14 @@ Let $\tau^*=\sup\{\tau\in[\tau_1,\tau_+):Z([\tau_1,\tau])\subset\bar D(a,\rho)\}
 (iv) If $z\in\bar D(a,\rho)$, then $\ell_z\le1$ by (ii). Otherwise, let $\tau_1$ be the first time at which $Z_z$ meets $\bar D(a,\rho)$; it exists because $Z_z(\tau)\to a$. The point $q=Z_z(\tau_1)$ satisfies $|q-a|=\rho$, so $U(q)\ge-\Dep(a)$. Since $U$ decreases along the curve, $0\le U(z)-U(q)\le U(z)+\Dep(a)$, and by Lemma~\ref{lem:cs} the length of $Z_z([0,\tau_1])$ is at most $\sqrt{\tau_1(U(z)-U(q))}\le\sqrt{\tau_z(U(z)+\Dep(a))}$. By (ii), the rest of the curve has length at most $1$.
 \end{proof}
 
+\emph{Comparison with \cite{NSV07} and \cite{CPPR10b}.} Combined with Theorem~B(a), Lemma~\ref{lem:terminal}(iv) is a probabilistic form of the length and area estimate \cite[Proposition~8.2]{NSV07}, which combines the area identity of \cite[\S8.1]{NSV07} with the Cauchy--Schwarz step of Lemma~\ref{lem:cs}. The same combination, of the exponential law of the travel time \cite[Lemma~4.2]{CPPR10b} with \cite[Lemma~4.1]{CPPR10b}, gives the upper bounds in \cite[\S4]{CPPR10b}. In \cite[\S8.2]{NSV07} the drop of $U$ along a curve is controlled by stopping the curve at the level $U=-R^\delta$, by excluding the event that $U>R^\delta$ somewhere in a large disc, and by the long gradient curve estimate \cite[Theorem~4.3]{NSV07} for the part of the curve below that level. Here the curve is stopped on the boundary of the cone disc of the sink, and the drop is controlled by $U(0)$ and $\Dep(a_0)$. The new ingredients are the depth estimates of this section and the independence in Theorem~B(b).
+
 \begin{lemma}\label{lem:depmeas}
 There are Borel phase-invariant functions $\hat\rho:H\to[0,\infty)$ and $\hat D:H\to\R$ such that $\hat\rho(g)=\rho_g(0)$ and $\hat D(g)=\Dep_g(0)$ for every $g\in H$ with $g(0)=0\ne g'(0)$. If $a$ is a simple zero of $f\in H$, then $\rho_f(a)=\hat\rho(T_af)$ and $\Dep_f(a)=\hat D(T_af)$.
 \end{lemma}
 
 \begin{proof}
-The space $H_0=\{g\in H:g(0)=0\}$ is closed, and $g\mapsto\psi_g=g/z$ is continuous from $H_0$ to $H$, by the maximum principle on discs centred at $0$. Let $g\in H_0$ with $\psi_g(0)=g'(0)\ne0$. With $a=0$ and $h=\psi=\psi_g$, \eqref{eq:e} reads $\nabla U_g(z)\bar z=1+e(z)$ with $e(z)=\overline{z\psi'(z)/\psi(z)}-|z|^2$, which extends continuously to $z=0$ with $e(0)=0$. Hence $\Cone(0,\rho)$ holds if and only if $\psi\ne0$ on $\bar D(0,\rho)$, $1+e\ne0$ on $\bar D(0,\rho)$, and $\Re(1+e)\ge\frac12|1+e|$ on $\bar D(0,\rho)$. The first two conditions define an open subset of $H_0$, on which $e$ is jointly continuous in $(z,g)$, and the third condition defines a relatively closed subset of it. So $\{g:\Cone(0,2^{-j})\}$ is Borel for every $j$, and so is $\hat\rho(g)=\max\{2^{-j}:\Cone(0,2^{-j})\}$ (put $\hat\rho=0$ if there is no such $j$, if $g\notin H_0$ or if $g'(0)=0$). Each map $g\mapsto\min_{|z|=2^{-j}}U_g(z)$ is continuous on the open set of $g$ without zeros on the circle $|z|=2^{-j}$, so $\hat D(g)=-\sum_j\one\{\hat\rho(g)=2^{-j}\}\min_{|z|=2^{-j}}U_g(z)$ is Borel. Both functions depend only on $U_g$, hence are phase invariant. If $f(a)=0\ne f'(a)$, then $(T_af)(0)=0$, $(T_af)'(0)=f'(a)e^{-|a|^2/2}\ne0$ and $U_{T_af}=U_f(\cdot+a)$, so $\Cone_f(a,\rho)$ holds if and only if $\Cone_{T_af}(0,\rho)$ holds.
+The space $H_0=\{g\in H:g(0)=0\}$ is closed, and $g\mapsto\psi_g=g/z$ is continuous from $H_0$ to $H$, by the maximum principle on discs centred at $0$. Let $g\in H_0$ with $\psi_g(0)=g'(0)\ne0$. With $a=0$ and $h=\psi=\psi_g$, \eqref{eq:e} reads $\nabla U_g(z)\bar z=1+e(z)$ with $e(z)=\overline{z\psi'(z)/\psi(z)}-|z|^2$, which extends continuously to $z=0$ with $e(0)=0$. Hence $\Cone(0,\rho)$ holds if and only if $\psi\ne0$ on $\bar D(0,\rho)$, $1+e\ne0$ on $\bar D(0,\rho)$, and $\Re(1+e)\ge\frac12|1+e|$ on $\bar D(0,\rho)$. The first two conditions define an open subset of $H_0$, on which $e$ is jointly continuous in $(z,g)$, and the third condition defines a relatively closed subset of it. So $\{g:\Cone(0,2^{-j})\}$ is Borel for every $j$, and so is $\hat\rho(g)=\max\{2^{-j}:j\ge1,\ \Cone(0,2^{-j})\}$ (put $\hat\rho=0$ if there is no such $j$, if $g\notin H_0$ or if $g'(0)=0$). Each map $g\mapsto\min_{|z|=2^{-j}}U_g(z)\in[-\infty,\infty)$ is continuous on the open set of $g$ without zeros on the circle $|z|=2^{-j}$ and equals $-\infty$ on its complement, so $\hat D(g)=-\sum_{j\ge1}\one\{\hat\rho(g)=2^{-j}\}\min_{|z|=2^{-j}}U_g(z)$, with $0\cdot(-\infty)=0$, is Borel. It is real valued, because $\Cone(0,2^{-j})$ excludes zeros of $g$ on the circle $|z|=2^{-j}$. Both functions depend only on $U_g$, hence are phase invariant. If $f(a)=0\ne f'(a)$, then $(T_af)(0)=0$, $(T_af)'(0)=f'(a)e^{-|a|^2/2}\ne0$ and $U_{T_af}=U_f(\cdot+a)$, so $\Cone_f(a,\rho)$ holds if and only if $\Cone_{T_af}(0,\rho)$ holds.
 \end{proof}
 
 \subsection{The Palm law of the zeros}
@@ -386,7 +388,7 @@ Let $f^{(0)}(z)=\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$. For every Borel function $\varp
 \]
 \end{lemma}
 
-This is a Kac--Rice formula; compare the weighted Rice formula \cite[Theorem~6.4]{AW09}. We include the short proof because the weight $\varphi(T_af)$ depends on the whole function.
+This is a Kac--Rice formula. For bounded continuous $\varphi$ it is an instance of the weighted Rice formula \cite[Theorem~6.4]{AW09}, which allows weights that depend on an auxiliary Gaussian field, here $Y^t=T_tf$; Step~4 below then extends it to Borel $\varphi$. We include a short self-contained proof for completeness and to fix the normalisation.
 
 \begin{proof}
 \emph{Step 1: $\varphi$ bounded and continuous, pathwise limit.} Almost surely all zeros of $f$ are simple and none lies on $\partial Q$, since $\E\#(\cZ_f\cap\partial Q)=0$. For $\eps>0$ let
@@ -415,11 +417,11 @@ For every Borel phase-invariant $\varphi:H\to[0,\infty]$,
 \[
 \E\varphi(T_{a_0}f)=\E\big[|\xi_1|^2\varphi(f^{(0)})\big].
 \]
-Thus, up to a unimodular factor, $T_{a_0}f$ has the law of $f^{(0)}$ in which $\xi_1$ is replaced by a random variable whose squared modulus has density $ue^{-u}$ on $(0,\infty)$ and whose argument is uniform and independent of it. In particular, $|(T_{a_0}f)'(0)|^2=|f'(a_0)|^2e^{-|a_0|^2}$ has density $ue^{-u}$.
+Thus $T_{a_0}f$ has the law of $f^{(0)}$ in which $\xi_1$ is replaced by a random variable whose squared modulus has density $ue^{-u}$ on $(0,\infty)$ and whose argument is uniform and independent of it. In particular, $|(T_{a_0}f)'(0)|^2=|f'(a_0)|^2e^{-|a_0|^2}$ has density $ue^{-u}$.
 \end{corollary}
 
 \begin{proof}
-Combine Proposition~\ref{prop:palm} with Lemma~\ref{lem:kacrice}. For the last statement take $\varphi(h)=\one\{|h'(0)|^2\in A\}$ and note that $(T_{a_0}f)'(0)=f'(a_0)e^{-|a_0|^2/2}$.
+The identity follows from Proposition~\ref{prop:palm} and Lemma~\ref{lem:kacrice}. Both laws in the second statement are invariant under $g\mapsto cg$, $|c|=1$: for $T_{a_0}f$ because $cf$ has the law of $f$, $a_0(cf)=a_0(f)$ and $T_{a_0}(cf)=cT_{a_0}f$, and for the size-biased model because its coefficients are independent and have rotation-invariant laws. Two phase-invariant Borel probability measures $\mu,\nu$ on $H$ that agree on phase-invariant Borel functions are equal: for Borel $A\subset H$, the function $\varphi_A(g)=\frac1{2\pi}\int_0^{2\pi}\one_A(e^{i\theta}g)\,d\theta$ is Borel by Tonelli's theorem and phase invariant, and $\mu(A)=\int\varphi_A\,d\mu=\int\varphi_A\,d\nu=\nu(A)$. For the last statement take $\varphi(h)=\one\{|h'(0)|^2\in A\}$ and note that $(T_{a_0}f)'(0)=f'(a_0)e^{-|a_0|^2/2}$.
 \end{proof}
 
 \subsection{The tail of the depth}
@@ -459,7 +461,39 @@ Since $|\xi_1|^2$ is exponential with mean $1$, $\E[|\xi_1|^2\one\{|\xi_1|^2<x\}
 By Minkowski's inequality and $\E|\xi_k|^2=1$, $(\E B^2)^{1/2}\le\sum_{k\ge2}(k-1)2^{2-k}/\sqrt{k!}\le1.32905$, so $\E B^2\le1.7664$. For $K\ge0$ the bound is at most $\frac12(21037.5+8198.6)e^{-2K}\le14620e^{-2K}$.
 \end{proof}
 
-\section{Proof of Theorem 1}\label{sec:proof}
+The order $e^{-2K}$ is attained: the sink is deep when a second zero lies at distance of order $e^{-K/2}$ from it.
+
+\begin{lemma}\label{lem:deplower}
+For every $K\ge9$,
+\[
+\P\{\Dep(a_0)>K\}\ge\frac{e^{-2K}}{600}.
+\]
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:deptail}, $\P\{\Dep(a_0)>K\}=\E[|\xi_1|^2\one\{\Dep_g(0)>K\}]$ for $g=f^{(0)}$. Put $s=|\xi_1|$ and $T=\sum_{k\ge3}|\xi_k|/\sqrt{k!}$, and suppose that
+\[
+0<s\le\tfrac1{250},\qquad|\xi_2|\ge1,\qquad T\le10 .
+\]
+Let $r=2\sqrt2\,s/|\xi_2|$, so that $r\le2\sqrt2\,s<1$, and $p(z)=\xi_1z+\xi_2z^2/\sqrt2$. On the circle $|z|=r$ we have $|\xi_2|r^2/\sqrt2=2sr$, hence $|p(z)|\ge2sr-sr=sr$, while
+\[
+|g(z)-p(z)|\le Tr^3\le10r^3<sr ,
+\]
+because $10r^2\le80s^2<s$. By Rouch\'e's theorem, $g$ has as many zeros in $D(0,r)$ as $p$, namely two, since the zeros of $p$ are $0$ and $-\sqrt2\,\xi_1/\xi_2$, of modulus $r/2$. As $g'(0)=\xi_1\ne0$, the zero $0$ of $g$ is simple, so $g$ has a zero $a_1$ with $0<|a_1|<r$. The cone condition $\Cone(0,\rho)$ fails for $\rho\ge|a_1|$, so $\rho_g(0)<|a_1|<r$. For $|z|\le r$, using $|\xi_2|r^2=8s^2/|\xi_2|\le8s^2$ and $Tr^3\le10(2\sqrt2\,s)^3=160\sqrt2\,s^3\le s^2$, we get
+\[
+|g(z)|\le sr+\frac{|\xi_2|r^2}{\sqrt2}+Tr^3\le\big(2\sqrt2+4\sqrt2+1\big)s^2<10s^2 .
+\]
+So $U_g<\log(10s^2)$ on the circle $|z|=\rho_g(0)$, and $\Dep_g(0)>\log\frac1{10s^2}$.
+
+Let $K\ge9$ and $x=e^{-K}/10$. If $s^2<x$, then $s^2<e^{-9}/10<250^{-2}$, so $s\le\frac1{250}$, and $\Dep_g(0)>K$ whenever moreover $|\xi_2|\ge1$ and $T\le10$. The variables $\xi_1$, $\xi_2$ and $T$ are independent, $|\xi_1|^2$ is exponential with mean $1$, $\P\{|\xi_2|\ge1\}=e^{-1}$, and $\P\{T\le10\}\ge1-\E T/10$ with $\E T=\frac{\sqrt\pi}2\sum_{k\ge3}1/\sqrt{k!}\le0.676$. Since $\int_0^xue^{-u}\,du\ge e^{-x}x^2/2$ and $e^{-x}\ge0.9999$,
+\[
+\P\{\Dep(a_0)>K\}\ \ge\ \frac{e^{-x}x^2}2\,e^{-1}\,(1-0.0676)\ \ge\ \frac{e^{-2K}}{200}\cdot0.342\ \ge\ \frac{e^{-2K}}{600}. \qedhere
+\]
+\end{proof}
+
+On the event in the proof, the second zero $a_1$ lies within distance $r\le2\sqrt2\,s<e^{-K/2}$ of the sink. Together, Lemmas~\ref{lem:deptail} and~\ref{lem:deplower} give $\big|\log\P\{\Dep(a_0)>K\}+2K\big|\le\log14620$ for $K\ge9$.
+
+\section{Proof of Theorem A}\label{sec:proof}
 
 Let $D=\Dep(a_0)$ and work on the almost sure event $\{f\in\cP,\ 0\in\cB_f\}$. Lemma~\ref{lem:terminal}(iv) with $z=0$ and $a=a_0$ gives
 \begin{equation}\label{eq:basic}
@@ -476,15 +510,15 @@ For every $z\in\C$ and $R\ge1$, $\P\{\ell_z>R\}\le C'Re^{-2R}$ with $C'=e^2(C_1+
 \end{proposition}
 
 \begin{proof}
-Let $S\ge2$, $K_1=\log S$, and let $x>0$ solve $x^2+xK_1=S^2$. Then $2x=\sqrt{K_1^2+4S^2}-K_1\ge2S-K_1$, that is, $x\ge S-\frac12\log S$. If $\ell_0>S+1$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>S^2=x(x+K_1)$, so that $\tau_0>x$, or $U(0)>K_1$, or $D>x$. By Theorem~2(a), $\P\{\tau_0>x\}=e^{-2x}\le Se^{-2S}$; by \eqref{eq:U0}, $\P\{U(0)>K_1\}=e^{-S^2}\le Se^{-2S}$; and by Lemma~\ref{lem:deptail}, $\P\{D>x\}\le C_1e^{-2x}\le C_1Se^{-2S}$. Hence $\P\{\ell_0>S+1\}\le(C_1+2)Se^{-2S}$ for $S\ge2$. With $S=R-1$ this gives $\P\{\ell_0>R\}\le C'Re^{-2R}$ for $R\ge3$, and for $1\le R<3$ the right-hand side exceeds $3C'e^{-6}>1$.
+Let $S\ge2$, $K_1=\log S$, and let $x>0$ solve $x^2+xK_1=S^2$. Then $2x=\sqrt{K_1^2+4S^2}-K_1\ge2S-K_1$, that is, $x\ge S-\frac12\log S$. If $\ell_0>S+1$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>S^2=x(x+K_1)$, so that $\tau_0>x$, or $U(0)>K_1$, or $D>x$. By Theorem~B(a), $\P\{\tau_0>x\}=e^{-2x}\le Se^{-2S}$; by \eqref{eq:U0}, $\P\{U(0)>K_1\}=e^{-S^2}\le Se^{-2S}$; and by Lemma~\ref{lem:deptail}, $\P\{D>x\}\le C_1e^{-2x}\le C_1Se^{-2S}$. Hence $\P\{\ell_0>S+1\}\le(C_1+2)Se^{-2S}$ for $S\ge2$. With $S=R-1$ this gives $\P\{\ell_0>R\}\le C'Re^{-2R}$ for $R\ge3$, and for $1\le R<3$ the right-hand side exceeds $3C'e^{-6}>1$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~1]
+\begin{proof}[Proof of Theorem~A]
 Let $R\ge3$, $r=R-1$ and $M=\log R$. If $\ell_0>R$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>r^2$. If moreover $U(0)\le M$, then $M+D>0$ and $\tau_0(M+D)>r^2$. Hence, up to a null set,
 \begin{equation}\label{eq:incl}
 \{\ell_0>R\}\subset\{U(0)>M\}\cup\{M+D>0,\ \tau_0(M+D)>r^2\}.
 \end{equation}
-Let $h(K)=\exp(-2r^2/(M+K))$ for $K>-M$ and $h(K)=0$ for $K\le-M$. By Lemma~\ref{lem:depmeas}, $D$ is of the form $\varphi(T_{a_0}f)$ with $\varphi$ Borel and phase invariant, so by Theorem~2 the variable $\tau_0$ is exponential with mean $\frac12$ and independent of $D$. Therefore
+Let $h(K)=\exp(-2r^2/(M+K))$ for $K>-M$ and $h(K)=0$ for $K\le-M$. By Lemma~\ref{lem:depmeas}, $D=\hat D(T_{a_0}f)$ almost surely, with $\hat D$ Borel, phase invariant and real valued. Hence $D$ is measurable with respect to the $\sigma$-algebra in Theorem~B(b), and by Theorem~B the variable $\tau_0$ is exponential with mean $\frac12$ and independent of $D$. Therefore
 \[
 \P\{M+D>0,\ \tau_0(M+D)>r^2\}=\E\big[\one\{M+D>0\}\,e^{-2r^2/(M+D)}\big]=\E h(D).
 \]
@@ -507,11 +541,15 @@ For $R\ge3$ the last term is at most $\frac{2e^4C_1}{\log3}R^4e^{-4R}\le1.4532\c
 \end{proof}
 
 \begin{remark}[The exponent $4$ is the limit of this route]\label{rem:limit}
-The inclusion \eqref{eq:incl} uses only $\tau_0$, $U(0)$ and $D$. A long travel time $\tau_0>x$ costs $e^{-2x}$, a deep sink $D>K$ costs at most $C_1e^{-2K}$, the two events are independent by Theorem~2(b), and the second event in \eqref{eq:incl} essentially requires $xK\ge R^2$; the cheapest split costs $\min_{x>0}(2x+2R^2/x)=4R$. Conversely, suppose that $\P\{D>K\}\ge ce^{-2K}$ for large $K$. Then, with $K=r-M$, $\E h(D)\ge h(K)\,\P\{D>K\}\ge ce^{2M}e^{-4r}$, so the second event in \eqref{eq:incl} has probability $e^{-4R+O(\log R)}$, and no estimate based on \eqref{eq:incl} can give a better exponent than $4$. We have not proved such a lower bound for $\P\{D>K\}$. Heuristically, $D>K$ happens when a second zero lies within distance of order $e^{-K/2}$ of $a_0$, which by Corollary~\ref{cor:sink} has probability of order $e^{-2K}$, and the simulations of Section~\ref{sec:numerics} give $e^{2K}\P\{D>K\}\approx5$ for $2\le K\le6$. The union bound of Proposition~\ref{prop:warmup} treats a long travel time and a deep sink as alternatives rather than as independent costs that must occur together, and therefore gives only the exponent $2$.
+The inclusion \eqref{eq:incl} uses only $\tau_0$, $U(0)$ and $D$. A long travel time $\tau_0>x$ costs $e^{-2x}$, a deep sink $D>K$ costs between $e^{-2K}/600$ and $C_1e^{-2K}$ (Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}), the two events are independent by Theorem~B(b), and the second event in \eqref{eq:incl} essentially requires $xK\ge R^2$; the cheapest split costs $\min_{x>0}(2x+2R^2/x)=4R$. Precisely, let $R\ge13$, so that $K=r-M\ge9$. Since $h$ is nondecreasing and $h(r-M)=e^{-2r}$, Lemma~\ref{lem:deplower} gives
+\[
+\E h(D)\ \ge\ h(K)\,\P\{D>K\}\ \ge\ e^{-2r}\,\frac{e^{-2(r-M)}}{600}\ =\ \frac{e^4}{600}\,R^2e^{-4R}.
+\]
+So the second event in \eqref{eq:incl} has probability at least $\frac{e^4}{600}R^2e^{-4R}$, and no estimate of the probability of the right-hand side of \eqref{eq:incl} can give a better exponent than $4$. The union bound of Proposition~\ref{prop:warmup} treats a long travel time and a deep sink as alternatives rather than as independent costs that must occur together, and therefore gives only the exponent $2$.
 \end{remark}
 
 \begin{remark}\label{rem:constants}
-We have not tried to optimise the constant or the polynomial factor in Theorem~1. The constant $C_1$ in Lemma~\ref{lem:deptail} is far from optimal (the simulations suggest that $\P\{D>K\}\le6e^{-2K}$), and the bound of Theorem~1 is trivial for $R\le5$. At the values of $R$ accessible to simulation, the empirical tail of $\ell_0$ lies far below this bound; its logarithm decreases faster than linearly there (Table~\ref{tab:tails}).
+We have not tried to optimise the constant or the polynomial factor in Theorem~A. The constants in Lemmas~\ref{lem:deptail} and~\ref{lem:deplower} are far from optimal: the simulations of Section~\ref{sec:numerics} give $e^{2K}\P\{D>K\}\approx5$ for $2\le K\le6$ and suggest that $\P\{D>K\}\le6e^{-2K}$. The bound of Theorem~A is trivial for $R\le5$. At the values of $R$ accessible to simulation, the empirical tail of $\ell_0$ lies far below this bound; its logarithm decreases faster than linearly there (Table~\ref{tab:tails}).
 \end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
@@ -567,9 +605,9 @@ Corollary~\ref{cor:window} leaves the window
 \]
 and the order of decay of $\P\{\ell_z>R\}$ remains open.
 
-\emph{Where the method stops.} The proof of Theorem~1 uses only the travel time, the value $U(0)$ and the depth of the sink. By Remark~\ref{rem:limit}, the events that \eqref{eq:incl} cannot exclude have probability $e^{-4R+O(\log R)}$, provided the depth tail of Lemma~\ref{lem:deptail} has the right order. To prove that $\Lambda(R)$ grows faster than linearly, one has to use more of the geometry of the curve: a long gradient curve needs either a large drop of $U$ spread along it, or a long arc in a region where $U$ is very negative.
+\emph{Where the method stops.} The proof of Theorem~A uses only the travel time, the value $U(0)$ and the depth of the sink. By Remark~\ref{rem:limit}, which rests on Lemma~\ref{lem:deplower}, the events that \eqref{eq:incl} cannot exclude have probability $e^{-4R+O(\log R)}$. To prove that $\Lambda(R)$ grows faster than linearly, one has to use more of the geometry of the curve: a long gradient curve needs either a large drop of $U$ spread along it, or a long arc in a region where $U$ is very negative.
 
-\emph{What seems to be needed for the lower side.} In the proof of the upper bound in \eqref{eq:nsv-distance} \cite[\S8.2]{NSV07}, the gradient curve through $z$ is cut at the level $U=-R^{2/5}$. The part above this level is controlled by the length and area estimate \cite[Proposition~8.2]{NSV07}, which is a statement about lengths and applies equally to $\ell_z$. The part below this level is controlled by \cite[Theorem~4.3]{NSV07}, which bounds the probability that a curve of large diameter lies in a region where $U<-M$; this is a statement about diameters, and a gradient curve could a priori have a long arc of small diameter in a deep sublevel set. An estimate of comparable strength for the lengths of arcs of gradient curves contained in $\{U<-M\}$, that is, a length version of \cite[Theorem~4.3]{NSV07} for gradient curves, therefore seems to be the main missing step towards a bound $\Lambda(R)\ge cR^\kappa$ with $\kappa>1$. We have not checked the details of such a reduction. Estimates for the lengths, rather than the diameters, of gradient curves are also what is missing for the tails of the number of neighbouring basins \cite[\S7]{Iva2}.
+\emph{What seems to be needed for the lower side.} In the proof of the upper bound in \eqref{eq:nsv-distance} \cite[\S8.2]{NSV07}, the gradient curve through $z$ is cut at the level $U=-R^\delta$. The part above this level is controlled by the length and area estimate \cite[Proposition~8.2]{NSV07}, which is a statement about lengths and applies equally to $\ell_z$; it costs $e^{-cR^{2-\delta}}$. The part below this level is controlled by \cite[Theorem~4.3]{NSV07}: for large $\rho$ and $\log^2\rho\le M\le\rho^2$, the probability that some curve $\gamma\subset D(0,\rho^4)$ with $\operatorname{diam}\gamma\ge\beta\rho$ satisfies $\max_\gamma U<-M$ is at most $e^{-c\rho M^{3/2}}$, which costs $e^{-cR^{1+3\delta/2}}$ here. The choice $\delta=\frac25$ balances the two costs and gives the exponent $\frac85$. Theorem~4.3 of \cite{NSV07} is a statement about diameters, and a gradient curve could a priori have a long arc of small diameter in a deep sublevel set. A length version for gradient curves, with the bound $e^{-c\rho M^\alpha}$ for the probability that some gradient curve in $D(0,\rho^4)$ has an arc of length at least $\beta\rho$ in $\{U<-M\}$, would give by the same balancing $\Lambda(R)\ge cR^\kappa$ with $\kappa=\frac{1+2\alpha}{1+\alpha}>1$; for $\alpha=\frac32$ this is $\kappa=\frac85$, the exponent of the upper side. Such an estimate therefore seems to be the main missing step. We have not checked the details of such a reduction. A length version of the long gradient curve theorem of \cite{NSV07} is also one of the two estimates that \cite[\S7]{Iva2} identifies as missing for the tails of the number of neighbouring basins (estimate~(M2) there).
 
 \emph{The upper side.} The upper side of the window comes from the lower bound for $\P\{|z-a_z|>R\}$ in \eqref{eq:nsv-distance}, proved in \cite[\S9]{NSV07}. Configurations in which the gradient curve winds, so that $\ell_z$ is much larger than $|z-a_z|$, might be cheaper. We do not know whether $\Lambda(R)$ is of order $R^{8/5}$.
 
@@ -589,6 +627,9 @@ S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Phase transitions in gravi
 
 \bibitem[HKPV09]{HKPV09}
 J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
+
+\bibitem[HP05]{HP05}
+A.~E. Holroyd and Y. Peres, \emph{Extra heads and invariant allocations}, Ann. Probab. \textbf{33} (2005), no.~1, 31--52, arXiv:math/0306402.
 
 \bibitem[HPZ21]{HPZ21}
 N. Holden, Y. Peres and A. Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann. Probab. \textbf{49} (2021), no.~1, 287--321, arXiv:1704.08238.

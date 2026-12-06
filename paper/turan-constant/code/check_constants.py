@@ -74,7 +74,7 @@ results.append(show("m sqrt(2h) < sqrt(0.32)/m^2 <= sqrt(0.32)/4 < 0.1415", Q("0
 results.append(show("cosh(0.1415) < 1.0101", Q("0.1415").cosh(), Q("1.0101")))
 results.append(show("0.16 < (0.75/1.0101)^3, so 1.0101 m^2 h < (3/4) h^(2/3)", Q("0.16"), (Q("0.75") / Q("1.0101")) ** 3))
 
-print("\nProposition 7.1, example p(t) = t + c e^{i Omega (t - 1.4)}, c = 0.04, Omega = 15 pi/2")
+print("\nExample 6.2, p(t) = t + c e^{i Omega (t - 1.4)}, c = 0.04, Omega = 15 pi/2")
 c, Om = Q("0.04"), 15 * PI / 2
 results.append(show("-2 + 4c + 2 c^2 Omega^2 < 0", -2 + 4 * c + 2 * c * c * Om * Om, arb(0)))
 print("   e^{-0.4 i Omega} = e^{-3 pi i} = -1 and e^{-2.4 i Omega} = e^{-18 pi i} = 1 (exact).")

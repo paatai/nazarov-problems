@@ -29,7 +29,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - nonsmooth-decay: core VERIFIED (see above).
 - gradient-curve-tail (P037-Q2): VERIFIED through rate 4 (see Papers in progress).
 - turan-constant (P004-Q5): VERIFIED partial: TC1, Theorem A / Cor A1 (lim_{κ→0} A_∞(κ) = 4), A′, Theorem B, Prop 6.1 (corrected), Prop H (EC
-  false for n ≥ 3, h < 0.0065). Paper writer running (bc-e2bf88d0…). Also consider N234 (W001-Q6) with Theorem A′.
+  false for n ≥ 3, h < 0.0065). Paper written (14 pp.); paper audits 1, 2 running (bc-5896408b…, bc-151ea5d2…). Also consider N234 (W001-Q6) with Theorem A′.
 - nodal-concentration (P040-Q1): VERIFIED partial (13:46 PT): Theorem A, c(ε) ≳ ε⁹/log² (power 15 → 9). Theorem C (ε^{3+γ}) and Var ≤ n^{10/3+γ}
   pending the blind check of Lemma 7 (bc-56ec2297…); then a paper.
 - five-conditions (P011-Q2): N005 ANSWERED (11:48 PT): round 2 verified — the five NTV conditions are NOT independent ((1.1) + (T0-1) ⇒ (1.2),

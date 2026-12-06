@@ -58,6 +58,7 @@ isometry) are rejected.
 | $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm unit}(11,11)$ | 121 cells | 11 | UNSAT | 389 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm bary}(11,66)$ | 726 tiles | 11 | unresolved (1.5M variables) | 40 min timeout | – |
+| $F_{\rm unit}(13,13)$ | 169 cells | 13 | unresolved (0.47M variables) | 35 min timeout | – |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
 within seconds (C4 of NOTE.md). The found 5-piece dissection has Patrakeev's structure: whole cells plus 3-tile
@@ -128,6 +129,7 @@ reflection of $\Delta_s$ in its altitude through $0$ ($p\mapsto(p_2,p_1)$). Mode
 | $F_{\rm unit}(14,7)$, no symmetry | unresolved (stopped after 25 min CPU) | – |
 | $F_{\rm bary}(11,11)$, `m_1` (726 tiles, 1.2M variables) | UNSAT | 387 s |
 | $F_{\rm bary}(13,13)$, `c3_1` (1014 tiles, 2.3M variables; orbit type $1+3+3+3+3$) | UNSAT | 151 s |
+| $F_{\rm bary}(13,13)$, `m_1` | unresolved | 1200 s limit |
 
 [proved, computer; standalone CaDiCaL, no DRAT for the side-11 and side-14 runs]. Note: `c3_1` covers $r$-invariant dissections
 with exactly one $r$-invariant piece; $r$-invariant dissections of other orbit types (e.g. $1+1+1+1+3$) are not covered.
@@ -279,7 +281,8 @@ exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
 2. Side 11 [proved, computer]: $F_{\rm unit}(11,11)=\emptyset$ (DRAT-certified), and no mirror-symmetric dissection in
    $F_{\rm bary}(11,11)$. $F_{\rm bary}(11,66)$ (the analogue of Guzenko's 30) is unresolved after 40 min.
 3. Side 14, $n=7$, barycentric grid: no $120^\circ$-symmetric (orbit type $1+3+3$) and no mirror-symmetric dissection
-   [proved, computer].
+   [proved, computer]. Side 13, $n=13$: no $120^\circ$-symmetric dissection of orbit type $1+3+3+3+3$ in
+   $F_{\rm bary}(13,13)$ [proved, computer]; $F_{\rm unit}(13,13)$ and the mirror-symmetric case are unresolved.
 4. Tilted lattice triangles of area 7, 13, 19, 21: empty for the $G$-invariant arrangement families of Section 5.
 5. Polyiamonds: no heptiamond tiles a triangle of side $\le42$, and 22 of the 24 tile none at all; 1184 of the 1186
    11-iamonds tile none at all, and no 11-iamond tiles a triangle of side $\le33$ (Section 8).

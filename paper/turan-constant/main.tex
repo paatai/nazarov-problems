@@ -64,7 +64,7 @@ Tur\'an's lemma \cite{Tu1} (see also the English edition \cite{Tu2}), in the for
 \begin{equation}\label{eq:turan}
 \sup_I|p|\le\Bigl(\frac{A|I|}{|J|}\Bigr)^{n-1}\sup_J|p|
 \end{equation}
-with $A=4e$, for every $p\in\cE_n$ and all bounded intervals $J\subset I\subset\R$; here $|\cdot|$ denotes length. In the note \cite{Na1}, Nazarov recalls this lemma in the first of three questions put to him by V.~P.~Havin (may $J$ be replaced by an arbitrary measurable set $E\subset I$ of positive measure?). He announces a positive answer, proved in \cite[Theorem~1.5]{Na2} with $A=316$, and then discusses complex frequencies. On p.~119 of the Russian original he writes, in the sentence that introduces his inequality~$(*)$:
+with $A=4e$, for every $p\in\cE_n$ and all bounded intervals $J\subset I\subset\R$; here $|\cdot|$ denotes length. In the note \cite{Na1}, Nazarov recalls this lemma in the first of three questions put to him by V.~P.~Havin (may $J$ be replaced by an arbitrary measurable set $E\subset I$ of positive measure?). He announces a positive answer with the constant $315$ in place of $4e$ \cite[p.~118]{Na1}; the proof appeared in \cite[Theorem~1.5]{Na2}, with the constant $316$. He then discusses complex frequencies. On p.~119 of the Russian original he writes, in the sentence that introduces his inequality~$(*)$:
 
 \begin{quote}
 \foreignlanguage{russian}{Основным препятствием к доказательству неулучшаемого (если не интересоваться точным значением постоянной, а она неизвестна даже для двух отрезков) неравенства}
@@ -84,9 +84,10 @@ An element $p\neq0$ of $\cE_n$ has a unique representation with distinct frequen
 M_n(r)=\sup\Bigl\{\frac{\sup_I|p|}{\sup_J|p|}:\ p\in\cE_n\setminus\{0\},\ J\subset I\text{ bounded intervals},\ |I|=r|J|\Bigr\},
 \]
 and let $M_n(r;\kappa)$ be the same supremum restricted to sums with $\Lambda(p)\,|I|\le\kappa(n-1)$. Put
-\[
-A_n=\sup_{r\ge1}\frac{M_n(r)^{1/(n-1)}}{r},\qquad A_n(\kappa)=\sup_{r\ge1}\frac{M_n(r;\kappa)^{1/(n-1)}}{r},\qquad A_\infty=\limsup_{n\to\infty}A_n,\qquad A_\infty(\kappa)=\limsup_{n\to\infty}A_n(\kappa).
-\]
+\begin{gather*}
+A_n=\sup_{r\ge1}\frac{M_n(r)^{1/(n-1)}}{r},\qquad A_n(\kappa)=\sup_{r\ge1}\frac{M_n(r;\kappa)^{1/(n-1)}}{r},\\
+A_\infty=\limsup_{n\to\infty}A_n,\qquad A_\infty(\kappa)=\limsup_{n\to\infty}A_n(\kappa).
+\end{gather*}
 Thus $A_n$ is the least constant in~\eqref{eq:turan} for sums of $n$ terms. Let $T_m$ and $U_m$ be the Chebyshev polynomials of the first and second kind, and for $r\ge1$ let
 \begin{equation}\label{eq:rho}
 \rho(r)=2r-1+2\sqrt{r^2-r},\qquad\text{so that}\qquad T_m(2r-1)=\tfrac12\bigl(\rho(r)^m+\rho(r)^{-m}\bigr).
@@ -96,7 +97,7 @@ Tur\'an's lemma gives $A_n\le4e$. Exponential sums with frequencies $0,\eps,\dot
 \begin{equation}\label{eq:range}
 4\cdot2^{-1/(n-1)}\le A_n\le4e\quad(n\ge2),\qquad 4\le A_\infty\le4e.
 \end{equation}
-Nazarov \cite[(1.2)]{Na2} states Tur\'an's inequality for power sums in a form, recalled in~\eqref{eq:powersums} below, whose first part gives $A_n\le2e\,n^{1/(n-1)}$ and hence $A_\infty\le2e$. We include the short derivation in Appendix~\ref{app:turan}, since we did not find this consequence stated explicitly. The first main theorem of Tur\'an's book \cite[Satz~VII]{Tu1}, as quoted in \cite[p.~1]{Ge}, has the exponent $n$ instead of $n-1$. By itself it gives $\sup_I|p|\le(2er)^n\sup_J|p|$, which is not of the form~\eqref{eq:turan} uniformly in $r$ (Appendix~\ref{app:turan}). For measurable $E$ and real frequencies, Nazarov \cite[Theorem~1.5]{Na2} proved $(*)$ with $A=316$. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable inequality and states that ``no sharpness is claimed for the absolute constant in the algebraic base''. We are not aware of any improvement of~\eqref{eq:range} or of $A_\infty\le2e$.
+Nazarov \cite[(1.2)]{Na2} states Tur\'an's inequality for power sums in a form, recalled in~\eqref{eq:powersums} below, whose first part gives $A_n\le2e\,n^{1/(n-1)}$ and hence $A_\infty\le2e$. We include the short derivation in Appendix~\ref{app:turan}, since we did not find this consequence stated explicitly. The first main theorem of Tur\'an's book \cite[Satz~VII]{Tu1}, as quoted in \cite[p.~1]{Ge}, has the exponent $n$ instead of $n-1$. By itself it gives $\sup_I|p|\le(2er)^n\sup_J|p|$, which is not of the form~\eqref{eq:turan} uniformly in $r$ (Appendix~\ref{app:turan}). For measurable $E$ and real frequencies, Nazarov \cite[Theorem~1.5]{Na2} proved $(*)$ with $A=316$. A recent preprint of Friedland \cite{Fr} gives a modular proof of the measurable inequality and states: ``No sharpness is claimed for the absolute constant in the algebraic base.'' We are not aware of any improvement of~\eqref{eq:range} or of $A_\infty\le2e$.
 
 \subsection{Results}
 The case of two terms is elementary and is settled completely.
@@ -237,7 +238,7 @@ For $p(t)=\sin(\Lambda(t-a)/2)$ with $a$ the centre of $J$, we have $\sup_J|p|=\
 
 Let $s=2r-1>1$. On $(0,\frac\pi{2s}]$ the derivative of $\sin(s\omega)/\sin\omega$ has the sign of $s\cos(s\omega)\sin\omega-\sin(s\omega)\cos\omega=\cos\omega\cos(s\omega)\,(s\tan\omega-\tan(s\omega))\le0$, because $\tan x/x$ is nondecreasing on $(0,\frac\pi2)$. On $[\frac\pi{2s},\frac\pi2)$, $g_r=1/\sin\omega$ is decreasing, and $g_r=1$ on $[\frac\pi2,\infty)$; the three pieces agree at the junctions, so $g_r$ is nonincreasing. Also $g_r(0+)=s$. For $\omega>0$: $\sin(s\omega)<s\sin\omega$ when $0<s\omega\le\frac\pi2$, because $\sin x/x$ is strictly decreasing on $(0,\pi]$; when $\omega<\frac\pi2<s\omega$, Jordan's inequality gives $\sin\omega\ge2\omega/\pi>1/s$; and $1<s$. Hence $g_r(\omega)<2r-1$. Therefore $M_2(r)=\sup_{\Lambda>0}g_r(\Lambda|J|/4)=2r-1$, the supremum being approached only as $\Lambda|J|\to0$, and $A_2=\sup_{r\ge1}(2r-1)/r=2$. \qed
 
-\section{The polynomial-like regime: proof of Theorems~A and~A$'$}\label{sec:A}
+\section{The polynomial-like regime: proof of Theorems~A and~\texorpdfstring{A$'$}{A'}}\label{sec:A}
 
 \subsection{Reductions}
 Multiplying $p$ by $e^{-i\lambda t}$ and translating the variable changes neither $|p|$ on $\R$ nor $\Lambda(p)$, and moves the zeros by a real translation. The right-hand side of Theorem~A is nondecreasing in $n$. So we may assume that $p$ has exactly $n\ge2$ active frequencies $0=\lambda_1<\dots<\lambda_n=\Lambda$, with all $c_k\ne0$, and that $I=[-\frac L2,\frac L2]$ and $J=[a-\frac\ell2,a+\frac\ell2]\subset I$, where $L=|I|=r\ell$. (If $p$ has one active frequency, $|p|$ is constant.) Fix $\theta\in(0,\frac12]$ and put $W=L/(2\theta)\ge L$.
@@ -328,10 +329,10 @@ so $\sup_I|p|\le(5.431\,r)^{n-1}\sup_J|p|$. As $5.431<2e$, in this regime Theore
 \end{remark}
 
 \begin{remark}
-For $\theta\in(\frac12,1]$ the inequality of Theorem~A also holds, by Tur\'an's lemma, since $(4r)^{n-1}e^{6.4\theta(n-1)}\ge(4er)^{n-1}$ when $6.4\theta\ge1$.
+The inequality of Theorem~A also holds for $\theta\in(\frac12,1]$. Indeed, then $6.4\,\theta\ge1$, so its right-hand side is at least $(4er)^{n-1}\sup_J|p|$, and Tur\'an's lemma applies.
 \end{remark}
 
-\subsection{Proof of Theorem~A$'$}
+\subsection{Proof of Theorem~\texorpdfstring{A$'$}{A'}}
 Fix $r>1$, let $0<\kappa\le\frac14$, and let $p$ satisfy $\Lambda(p)|I|\le\kappa(n-1)$; after the reductions above, $\Lambda L\le\kappa(n-1)$. Put $s=\max\{1,\frac12+\frac r{\rho(r)-1}\}$ and repeat the argument of the previous subsection with $\cN_1=\{j\in\cN:d_j<s\ell\}$, so that $N_1\le n-1+\Lambda s\ell/\pi$. By Lemma~\ref{lem:cheb} and~\eqref{eq:rhobounds}, $\sup_I|Q_1|\le\rho(r)^{N_1}\sup_J|Q_1|$. For $j\in\cN_2$ we have $d_j\ge s\ell\ge\ell$, hence $|y-z_j|\ge d_j-\ell/2\ge(s-\frac12)\ell$ and $|y-z_j|\ge d_j/2$ for $y\in J$, so
 \[
 \frac{|x-z_j|}{|y-z_j|}\le\min\Bigl\{1+\frac{r}{s-1/2},\ 1+\frac{2L}{d_j}\Bigr\}\le\min\Bigl\{\rho(r),\ 1+\frac{2L}{d_j}\Bigr\}\qquad(x\in I,\ y\in J).
@@ -425,7 +426,7 @@ V(\lambda;x)\ge\frac{|f_\lambda(x)|}{\sup_J|f_\lambda|}\ge\bigl(T(x)-\gamma_n(x)
 This is the lower bound in~(a), and (a) is proved.
 
 \begin{remark}\label{rem:sigma4}
-The remainder in Theorem~B(a) is $O(\sigma^4)$. Indeed, for real $x$ and real $\lambda$, complex conjugation maps $E_\lambda$ onto $E_{-\lambda}$ and fixes the real nodes, so the uniqueness of the weights in~\eqref{eq:reproduce} gives $w_j(-\lambda;x)=\overline{w_j(\lambda;x)}$, first for distinct $\lambda$ and then for all small $\lambda$ by continuity. Hence $S(\cdot;x)$ is even. For $x\in K$ the $w_j(\lambda;x)$ are real-analytic in $(\lambda,x)$ and do not vanish near $\lambda=0$, because $w_j(0;x)=\ell_j(x)\ne0$. So $S$ is real-analytic in $(\lambda,x)$ near $\{0\}\times K$, and even in $\lambda$ on the hyperplane $\sum_k\lambda_k=0$. Its Taylor expansion in $\lambda$ has no odd terms; comparing with~\eqref{eq:Sexp}, the quadratic term is $-\gamma_n(x)\sigma^2$ and the remainder is $O(\sigma^4)$, uniformly for $x\in K$. In the same way $f_{-\lambda}=\overline{f_\lambda}$ on $\R$, so $\re f_\lambda(x)=T(x)-\gamma_n(x)\sigma^2+O(\sigma^4)$, and the lower bound of Step~5 becomes $T(x)-\gamma_n(x)\sigma^2-O(\sigma^4)$. Numerically, for $n=3,4,5$, $x\in\{1.5,3\}$ and $\sigma=0.05$, the quotient $(T-S)/(\gamma_n\sigma^2)$ differs from $1$ by less than $4\cdot10^{-4}$, the lower bound of Step~5 agrees with $S$ to within $2\cdot10^{-8}$, and $(T-S-\gamma_n\sigma^2)/\sigma^4$ is nearly constant for $\sigma\in\{0.2,0.1,0.05\}$ (script \texttt{check\_theorem\_B.py}).
+The remainder in Theorem~B(a) is $O(\sigma^4)$. Indeed, for real $x$ and real $\lambda$, complex conjugation maps $E_\lambda$ onto $E_{-\lambda}$ and fixes the real nodes, so the uniqueness of the weights in~\eqref{eq:reproduce} gives $w_j(-\lambda;x)=\overline{w_j(\lambda;x)}$, first for distinct $\lambda$ and then for all small $\lambda$ by continuity. Hence $S(\cdot;x)$ is even. For $x\in K$ the $w_j(\lambda;x)$ are real-analytic in $(\lambda,x)$ and do not vanish near $\lambda=0$, because $w_j(0;x)=\ell_j(x)\ne0$. So $S$ is real-analytic in $(\lambda,x)$ near $\{0\}\times K$, and even in $\lambda$ on the hyperplane $\sum_k\lambda_k=0$. Its Taylor expansion in $\lambda$ has no odd terms; comparing with~\eqref{eq:Sexp}, the quadratic term is $-\gamma_n(x)\sigma^2$ and the remainder is $O(\sigma^4)$, uniformly for $x\in K$. In the same way $f_{-\lambda}=\overline{f_\lambda}$ on $\R$, so $\re f_\lambda(x)=T(x)-\gamma_n(x)\sigma^2+O(\sigma^4)$, and the lower bound of Step~5 becomes $T(x)-\gamma_n(x)\sigma^2-O(\sigma^4)$. Numerically, for $n=3,4,5$, $x\in\{1.5,3\}$ and $\sigma=0.05$, the quotient $(T-S)/(\gamma_n\sigma^2)$ differs from $1$ by less than $4\cdot10^{-4}$, the lower bound of Step~5 differs from $S$ by less than $10^{-9}S$, and $(T-S-\gamma_n\sigma^2)/\sigma^4$ is nearly constant for $\sigma\in\{0.2,0.1,0.05\}$ (script \texttt{check\_theorem\_B.py}).
 \end{remark}
 
 \subsection*{Proof of (b)}
@@ -473,9 +474,9 @@ Let $n\ge3$ and $0<\kappa\le\frac12$. Under the assumption of Proposition~\ref{p
 By Corollary~A1 applied to $q\in\cE_{n-1}$, $B\le(A(\kappa)r)^{n-2}$, and $2B+1\le3B$.
 \end{proof}
 
-Thus a single frequency at distance at least $2(n-1)\pi/|J|$ from a polynomial-like cluster changes the bound of Corollary~A1 by at most a factor $3$, and so does not affect $A_\infty(\kappa)$. It does affect the exact value of the extremal ratio: in Proposition~H the cluster is linear, so $B\le T_1(1+h)=1+h$, while the ratio is at least $1+\frac34h^{2/3}$.
+Thus adding a single frequency at distance at least $2(n-1)\pi/|J|$ from a polynomial-like cluster costs at most a factor $3$ in the bound of Corollary~A1 for the cluster, and the asymptotic constant $A(\kappa)$ survives. The far frequency does affect the exact value of the extremal ratio: in Proposition~H the cluster is linear, so $B\le T_1(1+h)=1+h$, while the ratio is at least $1+\frac34h^{2/3}$.
 
-\section{The polynomial value is exceeded near $r=1$}\label{sec:H}
+\section{The polynomial value is exceeded near \texorpdfstring{$r=1$}{r=1}}\label{sec:H}
 
 \subsection{Proof of Proposition~H}
 For $0<h\le0.0065$ put
@@ -523,13 +524,13 @@ By Lemma~\ref{lem:poly}, $q\in\cE_n$, with frequencies $0,\eps,\dots,(n-2)\eps,\
 \[
 \mathrm{Lip}=\sum_kk|a_k|+\Lambda|b|\ge\sup_J|q'|,
 \]
-because $|u_\eps(t)|\le|t|$ and $|u_\eps'(t)|=1$. We take $N=\lceil10^4\,\mathrm{Lip}\rceil$, so that $\mathrm{Lip}/N\le10^{-4}$. A lower bound for $\sup_I|q|$ is $|q(x_0)|$, and $T_{n-1}(x_0)$ is a rational number. The coefficients were found by maximizing $|P(x_0)+be^{i\Lambda x_0}|$ subject to $|P+be^{i\Lambda t}|\le1$ on a grid of $J$, over polynomials $P$ of degree at most $n-2$ (a second-order cone program, solved in floating point), and then rounded. This search plays no role in the verification.
+because $|u_\eps(t)|\le|t|$ and $|u_\eps'(t)|=1$. We take $N=\lceil10^4\,\mathrm{Lip}\rceil$, so that $\mathrm{Lip}/N\le10^{-4}$. A lower bound for $\sup_I|q|$ is $|q(x_0)|$, and $T_{n-1}(x_0)$ is a rational number. The coefficients were found by maximizing $|P(x_0)+be^{i\Lambda x_0}|$ subject to $|P+be^{i\Lambda t}|\le1$ on a grid of $J$, over polynomials $P$ of degree at most $n-2$ and $b\in\CC$ (a second-order cone program, solved in floating point), and then rounded. This search plays no role in the verification.
 
 The first example has $n=3$, $\eps=10^{-3}$, $a_0=-0.13i$, $a_1=1$, $b=0.29$, $\Lambda=22$ and $\phi=1.58$, that is,
 \[
 q(t)=999.87\,i-1000\,i\,e^{it/1000}+0.29\,e^{1.58i}e^{22it},\qquad J=[-1,1],\quad I=[-1,1.05].
 \]
-For it, $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$; hence $M_3(1.025)\ge1.0175\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
+For this example the certified bounds are $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$. Hence $M_3(1.025)\ge1.0175\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
 
 \begin{table}[ht]
 \centering
@@ -597,7 +598,7 @@ By Lemma~\ref{lem:langer}, every $p\in\cE_{m+1}\setminus\{0\}$ with $\Lambda(p)\
 For every $\eps>0$, is there $m_0$ such that $\sup_I|F|\le((4+\eps)r)^m\sup_J|F|$ for all $m\ge m_0$, $\Lambda>0$, $F\in\cZ_m(\Lambda)$ and intervals $J\subset I$ with $|I|=r|J|$?
 \end{question}
 
-By the inclusion $\cE_{m+1}\subset\cZ_m(\Lambda)$ and Lemma~\ref{lem:poly}, a positive answer to Question~\ref{q:Z} would give $A_\infty=4$. We know of no counterexample.
+Since every nonzero $p\in\cE_{m+1}$ belongs to $\cZ_m(\Lambda)$ for every $\Lambda\ge\Lambda(p)$, $\Lambda>0$, a positive answer to Question~\ref{q:Z} would give $A_\infty\le4$, hence $A_\infty=4$ by~\eqref{eq:range}. We know of no counterexample.
 
 Finally, Theorem~B and Proposition~H suggest asking where the polynomial value is the exact extremal value.
 
@@ -609,7 +610,7 @@ Proposition~H shows that $M_n(r)>T_{n-1}(2r-1)$ for $1<r<1+0.08(n-1)^{-6}$, and 
 
 \appendix
 
-\section{Tur\'an's inequality and the bounds $4e$ and $2e$}\label{app:turan}
+\section{Tur\'an's inequality and the bounds \texorpdfstring{$4e$}{4e} and \texorpdfstring{$2e$}{2e}}\label{app:turan}
 
 Nazarov \cite[\S1.1]{Na2} states the following inequality, attributes it to Tur\'an \cite{Tu1}, and sketches Tur\'an's algebraic proof. Let $z_1,\dots,z_n\in\CC$ with $|z_j|\ge1$, $b_1,\dots,b_n\in\CC$, and $S_k=\sum_{j=1}^nb_jz_j^k$. Then for every integer $m\ge0$
 \begin{equation}\label{eq:powersums}
