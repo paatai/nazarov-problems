@@ -166,3 +166,6 @@ d6f7827b034731367122892a8431c7b4  rf2f.npz
 - Audit 1 re-review, remaining item (l. 789–790): "Together with Theorem C, p = 21 is the largest exponent …" now says that the failure for
   λ ∈ [1−2^{−22}, 1] does not use (N7), and that, conditionally on (N7) (needed for Theorem C), p = 21 is the largest exponent for which
   W((1−2^{−p})·) is a supersolution. Recompiled.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

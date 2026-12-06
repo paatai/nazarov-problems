@@ -112,7 +112,7 @@ two audit reports.
 
 - `pdflatex` was run three times in `paper/basin-tails/`. The log has no warnings, no undefined references or citations,
   and no overfull or underfull boxes. `latexmk -c` then removed the auxiliary files.
-- `main.pdf` has 13 pages. Its metadata gives the title and the author Paata Ivanisvili; the Creator and Producer fields are
+- `main.pdf` has 13 pages. Its metadata gives the title and the author line "Curated by Paata Ivanisvili"; the Creator and Producer fields are
   empty.
 - `pdftotext` checks:
   - no unresolved references ("??");
@@ -122,3 +122,6 @@ two audit reports.
     `STATUS.md`.
 - Code was run with one BLAS thread per process, at most two processes at a time: `stress_flower.py` (18 min 44 s),
   `sim_flower.py` (3 min 25 s, re-run for confirmation) and `lemmaG_check.py` (0.5 s). `__pycache__` was removed.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

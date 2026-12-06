@@ -1,6 +1,6 @@
 # Hostile audit — lp-boundary (P142-Q2), constructor A
 
-Author: Paata Ivanisvili. Role: hostile auditor with literature duty. Date: 2026-12-06.
+Author: Curated by Paata Ivanisvili. Role: hostile auditor with literature duty. Date: 2026-12-06.
 
 **Audited version.** `targets/lp-boundary/constructor_A.md` at commit `2994394` (sha256 prefix `631399c9a8069eb0`, unchanged in
 the working tree) with `code_A/`; `NOTE.md` sha256 prefix `5c37d98fd2aa2b25`.

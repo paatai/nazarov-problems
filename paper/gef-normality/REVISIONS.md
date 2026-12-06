@@ -1,6 +1,6 @@
 # Revisions — `paper/gef-normality/main.tex`
 
-"Asymptotic normality of linear statistics of random complex zeroes for rough test functions", Paata Ivanisvili.
+"Asymptotic normality of linear statistics of random complex zeroes for rough test functions", Curated by Paata Ivanisvili.
 Date: 2026-12-06. Status: revisions applied, awaiting confirmation by both auditors.
 
 Reports addressed:
@@ -26,7 +26,7 @@ Build and checks:
 - `latexmk -pdf main.tex` ran three pdflatex passes. The final log has no warnings, no undefined references or citations, and
   no overfull or underfull boxes.
 - `latexmk -c` was run afterwards; the folder contains no auxiliary files.
-- PDF metadata: author Paata Ivanisvili; creator and producer fields empty.
+- PDF metadata: author line "Curated by Paata Ivanisvili"; creator and producer fields empty.
 - Every changed passage was checked in the `pdftotext` output. Pages 3, 10 and 17 were also inspected as rendered images.
 - A word-level diff of the old and new PDF text shows only the changes listed below; all other differences are reflow.
 
@@ -167,3 +167,6 @@ Theorem 1.4(a) work.
 ## Correction to this log (coordinator, 2026-12-06 06:08 PT)
 Audit 1's re-review notes that two statements were reworded without change of content: Theorem 1.3 and Lemma 6.5(i). The earlier sentence
 "no statement changed" should be read as "no statement changed in content".
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

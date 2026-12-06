@@ -62,7 +62,7 @@ def our_paper_link(p):
     status_file = os.path.join(ROOT, "paper", target, "STATUS.md")
     final = os.path.exists(status_file) and "FINAL" in open(status_file).read()
     tag = "paper (final)" if final else "paper (in preparation)"
-    return f" — {tag}: [P. Ivanisvili, {link_label(title)}]({pdf})"
+    return f" — {tag}: [{link_label(title)}]({pdf}) (Curated by Paata Ivanisvili)"
 
 
 def main():

@@ -136,3 +136,6 @@ l. 50) and new l. 99 (Proposition 1.1(c), old l. 110).
 ## Second round (after audit 1's re-review)
 - Table 2: ‖D_N‖₁ now rounded up like every other integral value (l. 328 rule): N = 8: 1.83238 → 1.83239 (exact 1.832384077); N = 32:
   2.39405 → 2.39406 (exact 2.394052838); the other entries already agree with rounding up (recomputed with mpmath to 12 digits). Recompiled.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

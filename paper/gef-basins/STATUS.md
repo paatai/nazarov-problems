@@ -3,8 +3,8 @@
 - Result: Theorem A (a.s. no saddle connections; E S(a_0) = 8/3; Palm E deg = 8) and Theorem B (E N_z < 8/3 and Palm E M < 8,
   computer-assisted robust configurations certified uniformly over an ε-ball), answering NSV Question 12.3 negatively as stated
   (targets/gef-basins, verified: hostile audits VALID WITH FIXES + blind reconstructions VALID; AUDIT.md).
-- Paper: main.tex / main.pdf (23 pp.), "Neighbouring basins of the gradient flow of the Gaussian entire function potential", author
-  Paata Ivanisvili; certification and Monte Carlo code in code/ (re-runs in code/revision_runs.txt).
+- Paper: main.tex / main.pdf (23 pp.), "Neighbouring basins of the gradient flow of the Gaussian entire function potential", author line
+  "Curated by Paata Ivanisvili"; certification and Monte Carlo code in code/ (re-runs in code/revision_runs.txt).
 - Paper audit 1: PASS WITH MINOR REVISIONS → re-review PASS WITH MINOR REVISIONS (one wording fix) → round 2 **PASS** (2026-12-06 05:35 PT).
 - Paper audit 2: PASS WITH MINOR REVISIONS → re-review **PASS** (2026-12-06 05:35 PT).
 - Status: **FINAL** (passed two independent paper audits).

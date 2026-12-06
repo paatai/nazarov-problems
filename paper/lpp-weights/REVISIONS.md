@@ -164,3 +164,6 @@ Page count of the revised `main.pdf`: 21.
 - l. 102: replaced, with the auditor's exact wording, by "That total weight is of order n when ∫₀^∞ P(ω₀⁺ > s)^{1/d} ds < ∞, and otherwise
   its mean is at most of order n^d; such weights are not exponentially unlikely along a sequence of scales, in the first case because there is
   no exponential upper moment, and in the second because the integral is infinite." Recompiled (21 pages).
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

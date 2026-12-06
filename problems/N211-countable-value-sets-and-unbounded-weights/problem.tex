@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
@@ -14,7 +15,7 @@
 \renewcommand{\P}{\mathbb{P}}
 
 \title{N211. Countable value sets and unbounded weights}
-\author{Nazarov problem collection}
+\author{Curated by Paata Ivanisvili}
 \date{Status as of \today}
 
 \begin{document}
@@ -24,7 +25,7 @@
 \noindent\textbf{Area:} Probability, combinatorics (topic: directed last-passage percolation; number of maximal paths).\\
 \textbf{Source:} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777, DOI 10.1214/19-AOP1419 \cite{DKNPS}. Section~1 (Introduction), paragraph after the proof strategy, p.~2 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes if $\E e^{t|\omega_0|}<\infty$ (e.g.\ bounded $\Theta$); for integrable weights an exponential upper tail is necessary; the lower tail is open; paper final (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -52,7 +53,20 @@ Do these conclusions remain true \textup{(a)} when $\omega_0$ takes values in a 
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: yes under an exponential moment; an exponential upper tail is necessary for integrable weights, and the role of the lower tail is open.} Write (T1) and (T2) for the conclusions of Theorems~1 and~2 of \cite{DKNPS} displayed above (paths of length $n$, and paths from $0$ to $x\in C_\beta$), now for arbitrary i.i.d.\ real weights. The law of $\omega_0$ is \emph{purely atomic} if it is carried by the countable set $\Theta$ of its atoms, and \emph{non-degenerate} if it is not a point mass.
+\begin{itemize}
+\item[(A)] (Theorem~A.) Let $d\ge2$ and let the weights be i.i.d.\ with a purely atomic, non-degenerate law such that $\E e^{t_0|\omega_0|}<\infty$ for some $t_0>0$. Then (T1) and (T2) hold. No assumption is made on the shape of $\Theta$: it may be unbounded, dense, or accumulate at its supremum. In particular (T1) and (T2) hold for every non-degenerate law with bounded countable $\Theta$, and for integer-valued laws with exponential tails, such as geometric or Poisson laws.
+\item[(B)] (Proposition~B.) Let $d\ge2$ and let the weights be i.i.d.\ with $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^+}=\infty$ for every $t>0$; the law need not be atomic. Then for every $\delta>0$, $\P(|\vec\Pi^{(n)}_{\max}|=1)\ge e^{-\delta n}$ for infinitely many $n$; and for every $\beta\in(0,1-1/d)$ and every $\delta>0$ there are $x\in C_\beta$ with $\|x\|$ arbitrarily large and $\P(|\vec\Pi^{(x)}_{\max}|=1)\ge e^{-\delta\|x\|}$. So (T1) fails, and the conclusion of (T2) fails for every $\beta\in(0,1-1/d)$. For example, (T1) and (T2) fail for the law $\P(\omega_0\ge k)=e^{-\sqrt k}$, $k\in\Z_+$, which has finite moments of all orders: if the exponential rate is kept, the ``mild moment assumptions'' cannot be polynomial moments.
+\item[(C)] (Corollary~1.1 of the paper, immediate from (A) and (B).) If the law is purely atomic and non-degenerate, with $\E|\omega_0|<\infty$ and $\E e^{t\omega_0^-}<\infty$ for some $t>0$, then each of (T1) and (T2) holds if and only if $\E e^{t\omega_0^+}<\infty$ for some $t>0$.
+\end{itemize}
+\emph{Open:} whether the lower exponential moment is needed, i.e.\ whether (T1) and (T2) hold for purely atomic, non-degenerate laws with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$ and only $\E\omega_0^-<\infty$. The missing lemma (paper, Remark~10.2) is a positive density of turns under these assumptions: for every $\beta>0$ there is $\kappa>0$ such that, for $x\in C_\beta$ with $\|x\|$ large, every maximal path from $0$ to $x$ has at least $\kappa\|x\|$ turns outside an event of probability at most $e^{-\kappa\|x\|}$. Also open: Proposition~B without $\E|\omega_0|<\infty$ (not claimed); whether, under moments of all orders, $\P(|\vec\Pi^{(x)}_{\max}|\le2^{\delta\|x\|})\to0$ for some $\delta>0$, without a rate; laws with a continuous part and atoms only lower in the support.
+\end{quote}
+Mechanism: Theorem~A follows the two steps of \cite{DKNPS} (many turns along every maximal path, then many bifurcations along some maximal path, created by local modifications and the multi-valued map principle on the countable space of local configurations), with Chernoff bounds replacing boundedness and the monotone operations $\min(\cdot,a)$, $\max(\cdot,b)$ at atoms $a,b$ replacing the use of $\min\Theta$ and $\max\Theta$; if $\sup\Theta$ is not an atom a single local surgery suffices, and if it is, a chain-counting bound replaces the gap between the two largest values of $\Theta$. In Proposition~B, one huge weight at the end of a straight path, or $d-1$ huge weights at the corners of a staircase path, force a unique maximal path, and without an exponential upper tail such weights are not exponentially unlikely along a sequence of scales.
+
+Audit record: \texttt{targets/lpp-weights/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights} (\texttt{paper/lpp-weights/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{DKNPS} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.

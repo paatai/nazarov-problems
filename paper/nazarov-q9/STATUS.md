@@ -13,7 +13,7 @@ All items, the optional ones included, are applied. `REVISIONS.md` lists each re
 | audited (commits 8096516 to 370cc33) | `21ca60d2…` | 740 | `48748d40…` | 19 |
 | revised | `5340fcebc5a77008be3348b6044c13bc` | 749 | `93e2e278314b8f10c37bba979933fc46` | 19 |
 
-`main.tex` / `main.pdf` (19 pages), sole author Paata Ivanisvili:
+`main.tex` / `main.pdf` (19 pages), author line "Curated by Paata Ivanisvili":
 "The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov".
 
 The paper quotes Nazarov's Problem 9 ("Fancy maximal function") verbatim from his undated web page *Unsolved problems* (University of Wisconsin–Madison). It cites the archived copy of 2008-08-28; the copies of 2006-09-02, 2008-08-28 and 2010-06-16 are identical. The answer is negative. Novelty: "We are not aware of earlier work on Nazarov's question" (literature searches in `targets/nazarov-q9/audit_hostile.md` §9).

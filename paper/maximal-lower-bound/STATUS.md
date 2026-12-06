@@ -5,7 +5,7 @@
   (targets/maximal-lower-bound, verified: hostile audit VALID + blind reconstruction VALID for M1, M2 and claim C; AUDIT.md).
   Non-attainment is not verified and appears only as an open problem.
 - Paper: main.tex / main.pdf (12 pp.), "Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions",
-  author Paata Ivanisvili.
+  author line "Curated by Paata Ivanisvili".
 - Paper audit 1 (AUDIT_paper_1.md): PASS WITH MINOR REVISIONS (6 required items, 6 optional suggestions).
 - Paper audit 2 (AUDIT_paper_2.md): PASS WITH MINOR REVISIONS (5 required items, 7 optional suggestions).
 - **Revisions applied, awaiting confirmation by both auditors** (2026-12-06; details and line numbers in REVISIONS.md).

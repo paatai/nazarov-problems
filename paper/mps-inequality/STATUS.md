@@ -4,7 +4,7 @@
   holds on an interval of length exactly 1 (Algebra i Analiz 7 (1995), no. 2, 106–120; draft `data/pdf/arch_smith.tex`, lines 73–93).
   **The question remains open**; the paper says so in the abstract, in §1 and in §7.
 - Paper: `main.tex` / `main.pdf`, **10 pp.**, "On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical
-  length", author Paata Ivanisvili. Three pdflatex passes, with no warnings and no undefined references; auxiliary files removed with
+  length", author line "Curated by Paata Ivanisvili". Three pdflatex passes, with no warnings and no undefined references; auxiliary files removed with
   `latexmk -c`.
 - Revisions after the two paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`): see `REVISIONS.md`.
 

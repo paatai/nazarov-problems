@@ -1,7 +1,7 @@
 # basin-tails (P037-Q4): paper status
 
 **Title.** Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential
-**Author.** Paata Ivanisvili
+**Author.** Curated by Paata Ivanisvili
 **Files.** `main.tex` (560 lines), `main.pdf` (13 pages, amsart; pdflatex run three times, no warnings, no undefined
 references, no overfull boxes), `code/` (scripts with outputs, every file < 25 KB), `REVISIONS.md` (changes made after the
 paper audits).

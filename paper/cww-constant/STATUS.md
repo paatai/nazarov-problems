@@ -1,6 +1,6 @@
 # Status — paper/cww-constant
 
-`main.tex` / `main.pdf` (17 pages, sole author Paata Ivanisvili): "On the Gaussian constant of a Bellman function associated with
+`main.tex` / `main.pdf` (17 pages, author line "Curated by Paata Ivanisvili"): "On the Gaussian constant of a Bellman function associated with
 the Chang–Wilson–Wolff theorem". It quotes the problem verbatim from Nazarov–Vasyunin–Volberg (St. Petersburg Math. J. 33 (2022),
 no. 4, 633–659; arXiv:2204.01336, Section 1, p. 4) and states that the exact value of c remains open. Theorem A (verified,
 computer-assisted, using only the computer-free results of that paper): c ≥ 1.286112477243, with an explicit certified lower bound

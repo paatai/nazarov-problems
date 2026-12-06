@@ -118,3 +118,6 @@ Every output and every claim in the paper is unchanged. The appendix now prints 
 ## Compilation
 
 `latexmk -pdf` exits 0 and produces 14 pages. The log has no errors, warnings, undefined references, or overfull or underfull boxes. The four-line output listing is kept on one page. I then ran `latexmk -c`.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

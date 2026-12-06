@@ -3,7 +3,7 @@
 - Target: targets/smooth-backward-uniqueness (P134-Q2). Problem quoted verbatim from Nazarov–Zumbrun, Kinet. Relat. Models 15 (2022)
   729–752, arXiv:2203.14862, §5 (source lines 1785–1786). The results were verified (hostile audit and blind reconstruction;
   targets/smooth-backward-uniqueness/AUDIT.md).
-- Paper: "Analyticity in time and backward uniqueness for a degenerate evolution equation", author Paata Ivanisvili, **16 pages**
+- Paper: "Analyticity in time and backward uniqueness for a degenerate evolution equation", author line "Curated by Paata Ivanisvili", **16 pages**
   (version 2, revised after the two paper audits, 2026-12-06; version 1 had 15 pages). The companion paper paper/backward-uniqueness
   is cited as a companion preprint.
 - Contents of this directory:

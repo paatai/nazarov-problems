@@ -1,7 +1,7 @@
 # Revisions after AUDIT_paper_1.md and AUDIT_paper_2.md
 
 Paper: `main.tex` / `main.pdf`, "Asynchronous $\ell^p$-relaxation with boundary values: logarithm-free bounds in the linear regime and a
-joint lower bound" (Paata Ivanisvili). Both audits returned PASS WITH MINOR REVISIONS, and every required change has been applied.
+joint lower bound" (Curated by Paata Ivanisvili). Both audits returned PASS WITH MINOR REVISIONS, and every required change has been applied.
 The changes are attributions, precision of wording, and source housekeeping. No statement, proof or number changed. Section 7 stays.
 
 "Old" line numbers refer to `main.tex` before this revision (835 lines). "New" line numbers refer to the revised `main.tex` (829 lines).
@@ -57,3 +57,6 @@ Not applied:
 - md5 before the revision: `main.tex` 36eb89fcabc6f604c9bbb6d4b9141fb3, `main.pdf` a44aaaf24fa213d6f01f56e835d9409b.
 - md5 after the revision: `main.tex` 470bfbdf84dfccf34cecf124b65e0665, `main.pdf` 1de3b325889a3697807cfada61e2babf.
 - Writing rules: the author is unchanged. The prescribed acknowledgment line is unchanged (now l. 787) and is still the last line before the bibliography. A scan of `main.tex` and `code/` finds no other tool or company names. `code/` was not changed.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

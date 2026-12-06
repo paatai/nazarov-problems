@@ -97,3 +97,6 @@ Each is local wording, and each was checked.
 ## Optional suggestions not adopted
 
 - **The other notation clashes in A1-O3 and A2-O2.** These are k, R, Q, T, M, κ and φ. They are left as they are, because each symbol's meaning is fixed by its local context. Renaming them would touch many formulas without changing any statement.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

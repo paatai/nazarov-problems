@@ -51,3 +51,6 @@ Both audits: PASS WITH MINOR REVISIONS. Every required change from both reports 
 - The log has no errors and no warnings: no undefined references or citations, and no overfull or underfull boxes.
 - `latexmk -c` was run afterwards.
 - In the PDF metadata, Author is "Paata Ivanisvili", and Creator and Producer are empty.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

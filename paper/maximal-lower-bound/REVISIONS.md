@@ -1,6 +1,6 @@
 # Revisions: `paper/maximal-lower-bound/main.tex`
 
-Paper: *Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions*, by Paata Ivanisvili.
+Paper: *Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions*, Curated by Paata Ivanisvili.
 Revisions made on 2026-12-06 in response to `AUDIT_paper_1.md` (6 required items, 6 optional suggestions) and `AUDIT_paper_2.md`
 (5 required items, 7 optional suggestions). Both audits gave the verdict PASS WITH MINOR REVISIONS.
 
@@ -126,3 +126,6 @@ Revisions made on 2026-12-06 in response to `AUDIT_paper_1.md` (6 required items
 ## After both re-reviews (both PASS)
 - Optional wording nit of audit 1's re-review applied (l. 69): "the maximal operator over cubes [Le2]" → "the maximal operator over cubes
   contained in a fixed cube [Le2]" (matches the setting of [Le2]; no other change). Recompiled, 12 pages.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

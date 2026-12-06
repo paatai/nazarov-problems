@@ -227,3 +227,6 @@ Applied; see audit 1 O6.
 
 - **l. 157.** The citation list is sorted as `\cite{AN2,BT,ESS,Gh,Ku,LM}`, so it prints as [2, 3, 6, 8, 11, 12].
 - **Page count.** It grew from 15 to 16 because of the added text. The bibliography starts on p. 16.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

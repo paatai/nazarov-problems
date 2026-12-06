@@ -1,6 +1,6 @@
 # Target lp-boundary — convergence time to the p-harmonic extension with boundary (P142-Q2)
 
-Author: Paata Ivanisvili. Status: literature verdict PARTIALLY SOLVED (catalog/openness/G_prob_comb.md, block P142-Q2). Note written
+Author: Curated by Paata Ivanisvili. Status: literature verdict PARTIALLY SOLVED (catalog/openness/G_prob_comb.md, block P142-Q2). Note written
 2026-12-06 by the note-writer (also constructor A). Claim tags: [proved] (after audit), [proved, unaudited], [conditional on X],
 [numerical], [failed], [open], [to prove].
 

@@ -105,3 +105,6 @@ Build: three pdflatex runs with no warnings, no undefined references and no over
 ## Note on git
 
 No git write command was run for this revision. Other tasks made two commits while it was in progress. Commit `11a70f0` (14:53 UTC) picked up the revised `main.tex` and the four code files above, and commit `1a3e1f3` (14:54 UTC) picked up the recompiled `main.pdf`. At the time of writing, this file and the updated `STATUS.md` are not committed. The audited versions are those of commit `993f8a1`.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

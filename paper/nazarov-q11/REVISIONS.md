@@ -1,6 +1,6 @@
 # REVISIONS: response to AUDIT_paper_1.md and AUDIT_paper_2.md
 
-**Paper:** "Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov" (Paata Ivanisvili).
+**Paper:** "Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov" (Curated by Paata Ivanisvili).
 
 **Audits answered:** `AUDIT_paper_1.md` and `AUDIT_paper_2.md`. Both returned PASS WITH MINOR REVISIONS, and neither found a mathematical error.
 
@@ -275,3 +275,6 @@ The three occurrences of "M-basis" in that paragraph are written `M\nobreakdash-
   - Page renders of pages 1, 3, 10, 11 and 14 were checked.
 - **Cleanup:** `latexmk -c` was run. The directory contains only `main.tex`, `main.pdf`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `REVISIONS.md` and `STATUS.md`.
 - **Writing rules:** a case-insensitive scan of `main.tex` and of the PDF text for company and product names finds only the prescribed acknowledgment, "This work was done with Grok Bot and Cursor agents." (now line 622, unchanged). The only author is `\author{Paata Ivanisvili}`.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

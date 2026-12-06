@@ -6,7 +6,7 @@
   All claims verified by hostile audit and blind reconstruction (targets/gef-normality/AUDIT.md). The mixed cumulant bound
   (Theorem 1.6 of the compiled paper) and Theorem 1.4(a),(b) were checked by blind reconstruction 3: VALID.
 - Paper: main.tex / main.pdf (18 pp.), "Asymptotic normality of linear statistics of random complex zeroes for rough test
-  functions", author Paata Ivanisvili. Theorem numbers here are those of the compiled paper.
+  functions", author line "Curated by Paata Ivanisvili". Theorem numbers here are those of the compiled paper.
 - Paper audit 1 (AUDIT_paper_1.md): PASS WITH MINOR REVISIONS. Paper audit 2 (AUDIT_paper_2.md): PASS WITH MINOR REVISIONS.
 - Revisions applied, awaiting confirmation by both auditors (REVISIONS.md, 2026-12-06): all required items of both audits and of
   blind reconstruction 3; optional items applied except publisher names (writing rule) and the explicit constant c_s (new computation).

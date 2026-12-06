@@ -1,6 +1,6 @@
 # Revisions after AUDIT_paper_1.md and AUDIT_paper_2.md
 
-Paper: `main.tex` / `main.pdf`, "Consensus times of asynchronous $\ell^p$-energy minimization are not monotone in $p$" (Paata Ivanisvili).
+Paper: `main.tex` / `main.pdf`, "Consensus times of asynchronous $\ell^p$-energy minimization are not monotone in $p$" (Curated by Paata Ivanisvili).
 Both audits returned PASS WITH MINOR REVISIONS. Every required change has been applied. Line numbers refer to the revised `main.tex`. No proof changed; the edits fix numerical slips and wording, and replace the simulation data.
 
 ## Audit 1: required changes
@@ -143,3 +143,6 @@ The table now has a median column, which shows the bimodality, and standard erro
 
 - `latexmk -pdf main.tex` exits with code 0 and produces 14 pages. There are no warnings, no overfull or underfull boxes, and no undefined references. `latexmk -c` then removed the auxiliary files.
 - The author is unchanged (Paata Ivanisvili only), the acknowledgment line is unchanged, and no other names of companies, products or software libraries were added.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

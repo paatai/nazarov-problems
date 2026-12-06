@@ -6,7 +6,7 @@
   "Similarly, the argument may extend to countable sets Θ, and even to unbounded random variables under some mild moment
   assumptions."
 - Paper: main.tex / main.pdf (21 pp., pdflatex, three passes, no warnings), "Exponentially many maximal paths in directed
-  last-passage percolation with countable or unbounded weights", author Paata Ivanisvili.
+  last-passage percolation with countable or unbounded weights", author line "Curated by Paata Ivanisvili".
 
 ## Contents
 

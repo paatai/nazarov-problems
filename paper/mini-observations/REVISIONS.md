@@ -107,3 +107,6 @@ covers `k ≥ 0`. "A1"/"A2" below refer to the two audits.
 - A scan of `main.tex` and the PDF text finds company or product names only in the required final
   acknowledgments line.
 - No git write commands were run.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

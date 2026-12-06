@@ -106,3 +106,6 @@ The deduction now cites Lemmas 2.1 and 2.2 together with (1.3).
 
 ## Coordinator's cosmetic edit after both final PASS verdicts (2026-12-06 03:32 PT)
 - Abstract: "implies the stronger bound ..." replaced by "implies the bound ... (sharper than ours when |E||Σ| ≥ 1/(eπ))" — optional nit from AUDIT_paper_1.md re-review; no mathematical change.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

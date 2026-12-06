@@ -2,7 +2,7 @@
 
 - Paper: main.tex / main.pdf, 21 pp. (three pdflatex passes; no warnings, no undefined references; `latexmk -c` done).
   Title: "Asynchronous ℓ^p-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound".
-  Author: Paata Ivanisvili.
+  Author: Curated by Paata Ivanisvili.
 - Problem: Amir–Nazarov–Peres, arXiv:2508.19411, Section 6, p. 41, eq. (133), Question 6.2 and the conjecture after it
   (quoted verbatim in §1.1; reading in Remark 1.1).
 - Results (all verified; targets/lp-boundary/AUDIT.md, conclusion of 2026-12-06 05:37 PT):

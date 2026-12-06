@@ -178,3 +178,6 @@ Every file is under 1 MB, and there are no `*.log`, `*.out` or `__pycache__` fil
 - Optional nit of audit 1's re-review applied (§8, Solvers): "the two errors nearly cancel" → "the two errors partly cancel". No other change.
   Other optional nits (audit 2: the (10⁵,1), δ = 0.3 entry 0.6145 vs 0.6144 over the exact window, below the table's accuracy; "(solver (I))"
   in the peak-window sentence; README links to targets/ files) left as they are. Recompiled.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.

@@ -39,6 +39,11 @@ lp-boundary conjecture (ML); mps-inequality (C(1) > 0?); basin-tails exact order
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
    (pdfunite), README refresh, final STATE.md.
 
+## Standing author rule (owner, 2026-12-06)
+Every author line of our outputs (paper/note `\author`, PDF `pdfauthor`, README/REPORT 'by' lines, problem PDFs, citations of our own papers)
+reads exactly "Curated by Paata Ivanisvili" — no affiliation, address or e-mail. Tell every paper-writing sub-agent. Git commit author settings
+are unchanged. Literature citations of published works co-authored by Paata Ivanisvili keep their normal form.
+
 ## Git
 Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
 (runs `/home/ubuntu/bin/nzsanitize.py`, hooks dir `/home/ubuntu/nz-hooks` with only the secret scanners). `.gitignore` keeps target logs

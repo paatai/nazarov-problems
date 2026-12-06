@@ -87,3 +87,6 @@ All requested items and all optional items O1–O5 are applied. No proof and no 
 - **Experiments re-run:** `terminal_toy.py` (m = 3–6) and the new `block_exact.py`.
 - **Writing rules:** the disclosure sentence is still the last line before the bibliography (new l. 698). No other company names appear.
 - No git write command was used.
+
+## Author line (owner's instruction, 2026-12-06)
+- The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
