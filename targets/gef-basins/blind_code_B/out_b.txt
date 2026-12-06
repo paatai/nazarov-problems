@@ -1,5 +1,5 @@
-6 nsad 41 nmax 6 conf []
-7 nsad 38 nmax 5 conf []
-8 nsad 41 nmax 10 conf []
-9 nsad 38 nmax 8 conf []
-mean S 0.0 mean N 0.0 count 36
+6 nz 33 nsad 41 nmax 6 res [(3, 3, False), (3, 3, False), (3, 3, False), (2, 2, False), (2, 2, False), (3, 3, False), (3, 3, False), (3, 3, False), (2, 2, False)]
+7 nz 34 nsad 38 nmax 5 res [(3, 3, False), (2, 2, False), (3, 3, False), (3, 3, False), (1, 1, False), (3, 3, False), (2, 2, False), (3, 3, False), (2, 2, False), (2, 2, False)]
+8 nz 30 nsad 41 nmax 10 res [(2, 2, False), (2, 2, False), (4, 4, False), (3, 3, False), (2, 2, False), (2, 2, False), (3, 3, False), (2, 2, False), (3, 3, False)]
+9 nz 29 nsad 38 nmax 8 res [(3, 3, False), (2, 2, False), (2, 2, False), (2, 2, False), (3, 3, False), (2, 2, False), (3, 3, False), (2, 2, False)]
+mean S 2.5 mean N 2.5 count 36

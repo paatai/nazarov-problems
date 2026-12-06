@@ -46,4 +46,16 @@ Remez inequality", Constr. Approx. 52 (2020) 233–246, arXiv:1809.09726.
   sign typo. Verdict: **VALID**.
 
 ## Hostile audit
-- Pending (`audit_hostile_2.md`).
+- Agent: fresh subagent, 2026-12-06 01:31 PT. File: `audit_hostile_2.md`.
+- Theorem 3 (incl. the symmetric case), Lemma 2, Corollary 2a, Theorem 4 with Corollary 4a, the normalizations, and the blind
+  reconstructor's Theorems A and D: all **VALID**, no gaps. Tikhonov–Yuditskii Theorems 1.1 and 1.2 quoted exactly and applied only to
+  genuine polynomials on the circle. Numerics (unions of intervals both orientations; 40-digit interval cases; inner steps; adversarial
+  Remez searches): no violation; computed C, C′ stay below 44% of the bounds.
+- LITERATURE FIX: Reznikov (2010) already gives the sharp two-interval asymptotics with exponent π — so AB1 is ESSENTIALLY KNOWN (to be
+  credited, not claimed). AB3′ appears unpublished but is a short corollary of Tikhonov–Yuditskii (folklore risk moderate-to-high; high
+  for Corollary 2a, the sharp Remez inequality for entire functions).
+
+## Conclusion for AB3′
+Hostile VALID + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 02:05 PT. Presentation: AB1
+credited to Reznikov 2010 / Fuchs 1964 / Slepian 1965 (refutes the π/2 constant conjectured in Nazarov 1993); AB3′ presented as a short
+corollary of Tikhonov–Yuditskii 2020 (sharp exponent π when one set is an interval).

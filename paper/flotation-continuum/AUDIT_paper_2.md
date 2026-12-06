@@ -58,7 +58,7 @@ Two small factual slips in the prose must be corrected. Neither affects any stat
 ### §2 Notation and facts from ANRSY
 - **T_α multiplier.** T_α cos kθ = (sin kα/(k sin α)) cos kθ; I checked this analytically and numerically. Also T_α1 = α/sin α, and ‖T_α‖_{C→C} = α/sin α ≤ π/2.
 - **(2.2) and (E1)–(E3)** are correct. The norm of P follows from |Π_l f| ≤ (4/π)‖f‖; see required change 2.
-- **Fact 2.1** = ANRSY Claim 2.1. The consequences t_− ≤ t_ρ ≤ t_+ and t_−B ⊂ K[ρ]_δ ⊂ t_+B follow from the monotonicity of A_ρ in the body, as in ANRSY pp. 98–99 and 102.
+- **Fact 2.1** = ANRSY Claim 2.1. The consequences t_− ≤ t_ρ ≤ t_+ and t_−B ⊂ K[ρ]_δ ⊂ t_+B follow from the monotonicity of A_ρ in the body, as the paper says, citing ANRSY pp. 99 and 102.
 - **Fact 2.3** = ANRSY Lemma 2.3, including Q_σ.
 - **Sup-norm form (2.4).**
   - The bounds Q_σ|f| ≤ 4σ‖f‖ and Γ‖f‖_{L¹} ≤ 2π√Γ‖f‖ (using Γ < 1) give L′ = L(2π + 4L).
@@ -83,7 +83,7 @@ Two small factual slips in the prose must be corrected. Neither affects any stat
 
 ### §4 Lipschitz regularity (Lemmas 4.1, 4.2)
 - **Lemma 4.1.**
-  - The supporting-line argument works: cos(Δ−ψ) ≥ cos ψ (cos Δ − τ_0|sin Δ|), giving the local bound Rτ_0|Δ| + O(Δ²), and subdivision gives the global constant.
+  - The supporting-line argument works: cos(Δ−ψ) ≥ cos ψ (cos Δ − τ_0|sin Δ|), giving the local bound Rτ_0|Δ| + o(|Δ|) uniformly in φ_1, and subdivision gives the global constant.
   - Equality is attained for the square: ρ′(π/4−) = √2 = R(R²/r² − 1)^{1/2} with r = 1, R = √2.
 - **Lemma 4.2.** I rechecked all constants:
   - Γ ≤ s + 2L_1 s^{3/2} ≤ 2s and κΓ ≤ cos a_+/9.
@@ -95,7 +95,7 @@ Two small factual slips in the prose must be corrected. Neither affects any stat
 - **Step 1 (one chord).**
   - The windows satisfy |φ−θ| ∈ [α_*/2, π/2 − 2c′] because C_wΓ_0 ≤ min(α_*/2, 2c′).
   - On the windows, g_θ′ ≤ Λ_0 − (3/4) sin(α_*/2) = −c_g.
-  - Inner bound: (1−Γ)(cos α + 2(1+2κ)Γ) > cos α + 2κΓ, which is equivalent to Γ < 1/2. The outer bound is also correct.
+  - Inner bound: by the mean value theorem, cos(α−w) ≥ cos α + w sin(α_*/2) = cos α + 2(1+2κ)Γ. Then (1−Γ)(cos α + 2(1+2κ)Γ) ≥ cos α + (1+4κ)Γ − 2(1+2κ)Γ², and this exceeds cos α + 2κΓ iff Γ < 1/2. The outer bound cos α − (1+4κ)Γ < cos α − 2κΓ is also correct.
   - The chord formula via u = t tan(φ−θ) is correct, ℓ ≥ sin α_*, and continuity of φ_± follows from uniqueness of the zero in each window.
 - **Step 2 (C¹ structure).**
   - Cavalieri's principle gives ∂_tA = −ℓ.
@@ -176,7 +176,8 @@ The theorem covers every requested property, for ANRSY's own construction:
 | "the convex body of flotation preserves all symmetries" | p. 104 | verbatim (partial) |
 | "centered at the origin and in the isotropic position" | pp. 101, 107 | verbatim |
 | "c = c(l) ≠ 0" | p. 104 | verbatim |
-| "between s/2 and 2s", "factor of 10 or more" | pp. 107–108 | correct (checked on the rendered page) |
+| "between s/2 and 2s" | p. 108 | verbatim (checked on the rendered page) |
+| "differ by a factor of 10 or more" (paraphrase, line 76) | p. 107: "differing 10 times or more" | accurate paraphrase |
 
 **ANRSY page and statement references** are all correct for the journal version: Claim 2.1 p. 96; Lemma 2.3 p. 97; the minimisation formula and O(√Γ) localisation p. 99; t_±B p. 102; μ_k, α_l, β_l p. 103; Claim 4.1, ‖P‖ ≤ 3, symmetries and c(l) p. 104; H_s and Claim 4.2 p. 105; dilation identity and E p. 106; expansion and intermediate value theorem p. 107. The only exception is the 4/π attribution in required change 2.
 
@@ -213,8 +214,8 @@ The paper is well organised. The main line of proof runs through Sections 2–7.
 ## 6. Compilation
 
 I copied the paper directory to `/tmp/audit2_compile`, removed the shipped artifacts, and rebuilt with `latexmk -pdf -g`.
-- The build finished with exit code 0 after 3 pdflatex runs and produced 12 pages.
-- The log contains no warnings, no undefined references or citations, and no overfull or underfull boxes.
+- The build finished with exit code 0 after 3 pdflatex runs and produced 12 pages (410512 bytes).
+- The final log contains no LaTeX or package warnings, no undefined references or citations, and no overfull or underfull boxes.
 - The text of the rebuilt PDF is identical to the shipped `main.pdf`, so the shipped PDF is up to date.
 - The rendered pages look clean.
 
@@ -227,7 +228,7 @@ My scratch scripts live in `/tmp/audit2_compile` (`flot2.py`, `test_mixed.py`, `
 - t_ρ(θ,δ) is found by Newton's method with ∂_tA = −ℓ.
 - ρ_δ = min_θ t/cos(θ−φ) is found by a global grid search followed by a safeguarded Newton polish.
 
-**Sanity checks.** The disk gives ρ_[α] = cos α to within 2·10⁻¹⁶. The linearization recovers μ_k(α) to 8 digits for k = 5, 10, 15.
+**Sanity checks.** The disk gives ρ_[α] = cos α to within 1.2·10⁻¹⁶ (α = 0.6, 1.0, 1.42). The linearization at α = 1.3 recovers μ_k(α) to 8 digits for k = 5, 10, 15.
 
 ### A. Lemma 5.1 scaling
 
@@ -235,17 +236,17 @@ Test function ρ = 1 + ε cos kθ, so Γ = ε and Λ = kε; angles α″ = 1.40,
 
 | k | ε = 5e-4 | ε = 1e-3 | ε = 2e-3 | R/k at ε = 2e-3 |
 |---|---|---|---|---|
-| 5 | 24.76 | 24.75 | 24.75 | 4.95 |
-| 10 | 20.98 | 20.98 | 20.97 | 2.10 |
-| 20 | 8.14 | 8.14 | 8.18 | 0.41 |
-| 40 | 29.74 | 29.86 | 30.32 | 0.76 |
-| 80 | 79.34 | 82.48 | 88.18 | 1.10 |
+| 5 | 24.755 | 24.754 | 24.751 | 4.950 |
+| 10 | 20.977 | 20.976 | 20.972 | 2.097 |
+| 20 | 8.135 | 8.143 | 8.175 | 0.409 |
+| 40 | 29.737 | 29.863 | 30.319 | 0.758 |
+| 80 | 79.342 | 82.475 | 88.183 | 1.102 |
 
 R is stable in ε, so the error is quadratic, and R/k stays bounded. This is consistent with C·Γ(Γ+Λ) = C ε²(1+k).
 
 ### B. The l = 5 construction
 
-I solved P F_α(1 + s cos 5θ + φ) = 0 with φ spanning frequencies {0, 10, …, 70}, using Newton's method with a finite-difference Jacobian. The residual is ≤ 3·10⁻¹⁶, and the components that symmetry forces to vanish are ≤ 2·10⁻¹⁷.
+I solved P F_α(1 + s cos 5θ + φ) = 0 with φ spanning frequencies {0, 10, …, 70}, using Newton's method with a finite-difference Jacobian. The residual is ≤ 2.4·10⁻¹⁶ in every run. α(s) was then found as the zero of E(s,·) by the secant method.
 
 **Uniqueness.** For s = 0.01, 0.02 and 0.03, E(s,·) is strictly decreasing on [α_5 − 0.05, α_5 + 0.05] with exactly one sign change. In the same runs, max|E/s − μ_5| = 0.028, 0.047 and 0.061 respectively, consistent with Proposition 6.1(e).
 
@@ -261,4 +262,8 @@ I solved P F_α(1 + s cos 5θ + φ) = 0 with φ spanning frequencies {0, 10, …
 
 These values confirm the paper's remark "α(s) − α_5 ≈ 34.3 s², m_s ≈ 0.45 s² for small s"; an even-in-s extrapolation gives m_s/s² → 0.45. N_5(K_s) is strictly increasing, as Lemma 7.3(c) predicts.
 
-**Why J_0 must be small.** For l = 5, μ_25 vanishes at α ≈ 1.5412, inside (π/2 − π/10, π/2). This is the reason for O3, and the reason Fact 4.1 forces J_0 to be a small neighbourhood of α_5. On [α_5 − 0.05, α_5 + 0.05], min_{m≠1} |μ_{5m}| ≈ 0.0149 > 0.
+**Why J_0 must be small.** I scanned all μ_{5m} with m ≠ 1 and 5m ≤ 400 on (π/2 − π/10, π/2).
+- None vanishes to the left of α_5.
+- To the right, the zeros are α_25 ≈ 1.54122, α_45 ≈ 1.55437, α_65 ≈ 1.55943, and so on, accumulating at π/2.
+- So dF_α restricted to C_5′ is invertible exactly for α away from these angles. Fact 4.1 can hold only on a J_0 with η_0 < α_25 − α_5 ≈ 0.1196, which is the reason for O3.
+- On my scan window [α_5 − 0.05, α_5 + 0.05], min_{m≠1} |μ_{5m}| ≈ 0.0149, attained by μ_10 at the right end. μ_10 stays positive on the whole interval.

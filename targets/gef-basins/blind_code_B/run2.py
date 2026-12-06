@@ -10,5 +10,7 @@ for seed in seeds:
     for k,(S,N,bad) in res.items():
         if not bad:
             totS+=S; totN+=N; cnt+=1
-    print(seed, 'nsad', len(sk['sad']), 'nmax', len(sk['mx']), 'conf', conf, flush=True)
+    nzb = np.sum((abs(Z.real)<5)&(abs(Z.imag)<5))
+    print(seed, 'nz', nzb, 'nsad', len(sk['sad']), 'nmax', len(sk['mx']), 'res', list(res.values()), flush=True)
+    for c in conf: print('   CONF', c, flush=True)
 print('mean S', totS/cnt, 'mean N', totN/cnt, 'count', cnt)

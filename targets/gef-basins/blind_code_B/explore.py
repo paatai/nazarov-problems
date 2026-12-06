@@ -68,13 +68,17 @@ def critical_points(L, xlim, ylim, h=0.07, iters=60):
     return sad, mx
 
 
-def rk4_paths(L, P0, sign, h=0.004, nsteps=6000, targets=None, rstop=0.02, box=None):
+def rk4_paths(L, P0, sign, h=0.004, nsteps=6000, targets=None, rstop=0.02, box=None, exclude=None):
     """Integrate dZ/ds = sign*V/|V| for all starting points simultaneously.
-    Returns final points and index of target hit (-1 if none) and target type."""
+    Returns final points and index of target hit (-1 if none).
+    exclude[i] = index of a target that particle i must ignore (its own saddle)."""
     P = np.array(P0, dtype=complex)
     alive = np.ones(len(P), bool)
     hit = -np.ones(len(P), int)
     T = targets  # array of complex target points
+    if exclude is None:
+        exclude = -np.ones(len(P), int)
+    exclude = np.asarray(exclude)
     for _ in range(nsteps):
         if not alive.any():
             break
@@ -92,6 +96,9 @@ def rk4_paths(L, P0, sign, h=0.004, nsteps=6000, targets=None, rstop=0.02, box=N
         Q = Q + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
         P[idx] = Q
         d = np.abs(Q[:, None] - T[None, :])
+        ex = exclude[idx]
+        okx = ex >= 0
+        d[np.where(okx)[0], ex[okx]] = np.inf
         j = np.argmin(d, axis=1)
         close = d[np.arange(len(Q)), j] < rstop
         hit[idx[close]] = j[close]
@@ -110,13 +117,15 @@ def skeleton(L, R=5.0, delta=1e-3):
     ed = 1j * np.exp(-1j * th / 2)   # descending eigendirection
     # descending branches: +ed, -ed ; targets zeros + saddles + maxima
     zeros = L.Z
+    ns = len(sad)
     tgt_d = np.concatenate([zeros, sad])
     P0 = np.concatenate([sad + delta * ed, sad - delta * ed])
-    _, hd = rk4_paths(L, P0, +1.0, targets=tgt_d, box=R + 3)
-    ns = len(sad)
+    exd = np.concatenate([len(zeros) + np.arange(ns)] * 2)
+    _, hd = rk4_paths(L, P0, +1.0, targets=tgt_d, box=R + 3, exclude=exd)
     tgt_a = np.concatenate([mx, sad])
     P0 = np.concatenate([sad + delta * ea, sad - delta * ea])
-    Pa, ha = rk4_paths(L, P0, -1.0, targets=tgt_a, box=R + 3)
+    exa = np.concatenate([len(mx) + np.arange(ns)] * 2)
+    Pa, ha = rk4_paths(L, P0, -1.0, targets=tgt_a, box=R + 3, exclude=exa)
     return dict(sad=sad, mx=mx, ea=ea, ed=ed, dplus=hd[:ns], dminus=hd[ns:],
                 aplus=ha[:ns], aminus=ha[ns:], Pa=Pa, nz=len(zeros))
 
@@ -152,21 +161,45 @@ def analyse(L, sk, Rin=3.0):
 
 
 def max_arcs(L, sk, im):
-    """Arc zeros at maximum im from saddle data (cyclic order)."""
+    """Arc zeros at maximum im from saddle data (cyclic order).
+    Returns list of (angle, saddle, sign, zero_left, zero_right) sorted by angle, and
+    the list of arc zeros (arc between branch i and i+1 counterclockwise), consistency flag."""
     sad, mx = sk['sad'], sk['mx']
-    nz = sk['nz']
+    ns = len(sad)
     m = mx[im]
     branches = []
-    for k in range(len(sad)):
-        for sgn, key in ((+1, 'aplus'), (-1, 'aminus')):
+    for k in range(ns):
+        for sgn, key, off in ((+1, 'aplus', 0), (-1, 'aminus', ns)):
             if sk[key][k] == im:
                 u = sgn * sk['ea'][k]
                 ed = sk['ed'][k]
                 dl = 'dplus' if np.imag(np.conj(u) * ed) > 0 else 'dminus'
                 dr = 'dminus' if dl == 'dplus' else 'dplus'
-                # arrival direction: from m toward path end point index? use path final point
-                branches.append((k, sgn, sk[dl][k], sk[dr][k]))
-    return branches
+                ang = np.angle(sk['Pa'][off + k] - m)
+                branches.append((ang, k, sgn, sk[dl][k], sk[dr][k]))
+    branches.sort()
+    nb = len(branches)
+    arcs = []
+    consistent = True
+    for i in range(nb):
+        zr = branches[i][4]
+        zl_next = branches[(i + 1) % nb][3]
+        if zr != zl_next:
+            consistent = False
+        arcs.append(zr)
+    return branches, arcs, consistent
+
+
+def analyse_max(L, sk, Rin=3.0):
+    out = []
+    for im, m in enumerate(sk['mx']):
+        if abs(m) > Rin:
+            continue
+        br, arcs, cons = max_arcs(L, sk, im)
+        deg = len(br)
+        M = len(set(arcs)) if deg > 0 else None
+        out.append((im, m, deg, M, cons, arcs, [b[1] for b in br]))
+    return out
 
 
 def max_circle_zeros(L, m, r=0.05, nth=720, zeros=None):
