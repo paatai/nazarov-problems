@@ -25,7 +25,7 @@ Independent code is in `/tmp/haudit/` (not in the repository) and ran on at most
 | 5 | Corollary 5.1: C(K) ≥ 6.1·10⁻⁶ ln ln K − 10⁻⁴ for all K ≥ 2 | **VALID** |
 | 6 | Every other statement beyond the verified list (§6 table) | **VALID**; four cosmetic wording fixes (F-b to F-e) |
 
-**No fatal error was found, and no fix is needed for correctness.** Every inequality was re-derived by hand. Every constant was recomputed in 50–130-digit arithmetic. The two new probabilistic lemmas (Lemma 6.2(ii) and the steps of Proposition 7.1) were also tested exactly on concrete instances.
+**No fatal error was found, and no fix is needed for correctness.** Every inequality was re-derived by hand. Every constant was recomputed in 130-digit arithmetic. The two new probabilistic lemmas (Lemma 6.2(ii) and the steps of Proposition 7.1) were also tested exactly on concrete instances.
 
 ---
 
@@ -37,7 +37,7 @@ Independent code is in `/tmp/haudit/` (not in the repository) and ran on at most
 1. *Part (i) at level θA.*
    - Theorem D(i) is the verified claim C5(a). I re-read the paper's version, which uses the leading binary digit c_i of each base-2^q digit d_i.
    - Under normalized measure on a 2^q-adic atom of level j, the digits d_{j+1}, d_{j+2}, … are i.i.d. uniform. Hence c_{j+1}, c_{j+2}, … are i.i.d. fair bits, and μ′_j = Σ_{i≤j} w_i c_i is 𝓕^{(q)}_j-measurable.
-   - This is the only property of (b_i, 𝓕_j) used in §§4.2–4.6, namely in (4.3), (4.5), Lemma 4.4(ii)–(iii) (conditioning on atoms) and Lemma 4.6 (measurability of a_r, the tower property).
+   - The paper's claim that §§4.2–4.6 use only this property of (b_i, 𝓕_j) is correct. The property enters through (4.2) and the independence statement after (4.4), which describe laws under P_I on atoms, and through the conditioning on atoms in Lemmas 4.4 and 4.6. The remaining steps are deterministic, or concern the measurability of a_r and the tower property, and hold verbatim for 𝓕^{(q)}_j.
    - Transfer at s = 2^{−qa}: D^{(q)}_{t+a}(x) is half-open, has length r_t = 2^{−q(t+a)} and contains x, so it lies in (x − r_t, x + r_t).
    - So there are T_0 and a 2^q-adic partition E′_0..E′_{T_0} with |{M′ > θA}| ≥ ½, where M′ is the maximal function of (1_{E′_t}, 2^{−qt}).
 2. *Placement.*
@@ -71,7 +71,7 @@ Independent code is in `/tmp/haudit/` (not in the repository) and ran on at most
 - Direction of the comparison: the windows used are *larger* than the reference windows, which is the direction that gives a lower bound.
 
 **Numerics** (`thmD2_check.py`, evidence only).
-- 217 values of ϑ ∈ (1, 1025], T = 120, 60-digit arithmetic, with k_t selected by exact comparisons: each interval holds exactly one admissible index, every k_t ≥ 1, and the indices are distinct.
+- 217 values of ϑ ∈ (1, 1025], T = 120, 60-digit arithmetic, with k_t selected by exact comparisons: the search window around the estimated index always contains exactly one admissible index, every k_t ≥ 1, and the indices are distinct.
 - Pointwise comparison on random 2^q-adic partitions (q = 1, 2, 3; 12 000 random pairs (x, s)): min(LHS − RHS/θ) = 8.3·10⁻⁴ ≥ 0.
 - (A first run flagged ϑ ∈ {2, 4, 1024}. The cause was rounding in my own floor(log) index guess; with exact selection all cases pass.)
 
@@ -96,9 +96,9 @@ Independent code is in `/tmp/haudit/` (not in the repository) and ran on at most
 
 **Numerics** (`dim_check.py`, adaptive quadrature; evidence only).
 - Setup: d = 2 (40 points) and d = 3 (6 points), levels j = 0..7, six labels.
-- min(ball average − dens/(ω_d d^{d/2})) = −1.4·10⁻¹⁷, i.e. zero up to rounding, and zero only where dens = 0.
+- min(ball average − dens/(ω_d d^{d/2})) = −1.4·10⁻¹⁷ for d = 2 and 0 for d = 3, i.e. zero up to rounding.
 - min(cube average − dens/2^d) = 0.
-- For d = 2, the summed form along every diagonal has margin ≥ 0.0107.
+- For d = 2, the summed form along every diagonal has margin ≥ 0.0106.
 
 ---
 
@@ -147,7 +147,7 @@ I checked the paper's text independently, line by line, and only afterwards comp
 - *Case K ≤ 2^{21}.* The right-hand side is ≤ 0.02336 − 0.03 < 0, so the claim is trivial. ✓
 - The configuration uses λ_t = 2^{−t} with t ≤ N(A) ≤ K − 1. ✓
 
-**Last assertion of Theorem C** (span bound, l. 112, proof at l. 452).
+**Last assertion of Theorem C** (span bound, l. 113, proof at l. 455).
 - K = ⌊log₂Λ⌋ + 1 ≥ 3, and the configurations use λ_t ∈ [2^{−(K−1)}, 1] ⊂ [λ_*, Λλ_*] with λ_* = 2^{−(K−1)}.
 - ln ln is increasing on (1, ∞), and K > log₂Λ ≥ 2. ✓
 
@@ -159,9 +159,9 @@ I checked the paper's text independently, line by line, and only afterwards comp
 **Numerics** (evidence only).
 - `stage_dp.py` is an exact dynamic program on the digit-reading automaton built from the definition. A state is (stage, digits read in the current block, all-ones flag); stages k ≤ 6 give r up to 19 and W up to 9.96·10⁶.
   - Minimum over reachable states of P(τ − j ∈ [W_k, 2W_k) | 𝓕_j): 0.1223, 0.1257, 0.1283, 0.1298, 0.1308, 0.1315 for k = 1..6. The paper uses 1/40.
-  - The minimum is always attained at i₀ = r_k − 1 with all fixed digits equal to 1. The value 0.1223 agrees with the blind reconstruction's 0.122.
+  - The minimum is always attained when r_k − 1 digits of the current block have been read and all of them are 1 (so ℓ = 1). The value 0.1223 agrees with the blind reconstruction's 0.122.
   - P(H < W_k/2) = 0.9992, 0.9965, 0.9939, 0.9919, 0.9903 for k = 2..6; the paper uses 5/7.
-- `submult_check.py` (toy check of Lemma 6.1): stages r = (2,3), N = 13, every admissible W and all 8192 leaves. min(𝒮/2 − RHS) = 0, with equality attained.
+- `submult_check.py` (toy check of Lemma 6.1): stages r = (2,3), N = 13, every admissible W and all 8192 leaves. 𝒮/2 − RHS is never negative (minimum 0.0000 to four decimals).
 - `constants_check.py`: a sweep of log₂K ∈ (2, 10¹⁰⁰] with exact n_A and N(A). N(A) + 1 ≤ K always, and the margin of the bound is ≥ 0.0066.
 
 ---
@@ -198,13 +198,13 @@ I checked the paper's text independently, line by line, and only afterwards comp
 - 𝒮 ≤ Σ_t M^d 1_{E_t}, because j ↦ j − a is injective.
 - Lemma 3.1 then gives ω_K(λ) ≤ (1 + (4/3)ln 4K)/λ. With λ_K = 2(1 + (4/3)ln 4K) this means ω_K(λ_K) ≤ ½ exactly.
 - Hence ω_K(λ) ≤ 2^{−⌊λ/λ_K⌋} ≤ 2·2^{−λ/λ_K}, and ∫𝒮 ≤ 2λ_K/ln 2. ✓
-- The verified version had λ_K + 1 in the exponent; the improvement is exactly the removal of the "+1".
+- The verified version (constructor_A §7, where s₁ = λ_K) had 2·2^{−λ/(λ_K+1)}; the improvement is exactly the removal of the "+1".
 
 **Numerics** (`submult_check.py`, exact; evidence only).
-- Test set: ten random labelled partitions at depth 10, six with uniform labels (3–11 labels) and four with digit-sum labels. The levels below the leaves are included exactly.
+- Test set: ten random labelled partitions at depth 10, six with uniform labels (3 to 9 labels) and four with digit-sum labels. The levels below the leaves are included exactly.
 - Splitting inequality 𝒮 ≤ V_{J₀−1} + 𝒮_{D_{J₀}}, at every leaf and every level J₀: maximum violation 0.
-- Stopping-interval structure (disjointness, union = {𝒮 > λ}, V_{J*−1} ≤ λ), for λ ∈ {0, 0.25, …, 3}: 0 violations.
-- Counting inequality |{𝒮 > λ+λ′}| ≤ Σ_Q |{𝒮_Q > λ′}| over the grid of (λ, λ′): never violated, with equality attained.
+- Stopping-interval structure (disjointness, union = {𝒮 > λ}, V_{J*−1} ≤ λ), for λ ∈ {0, 0.25, …, 2, 2.5, 3}: 0 violations.
+- Counting inequality |{𝒮 > λ+λ′}| ≤ Σ_Q |{𝒮_Q > λ′}| over the grid of (λ, λ′): never violated (minimum margin 0.0000 to four decimals).
 
 ---
 
@@ -219,7 +219,7 @@ I checked the paper's text independently, line by line, and only afterwards comp
   - √m/ln m ≥ e/2 (minimum at m = e²), and (e/2) ln 450 = 8.30 > ln 2. So (1 − q₀^ℓ)^{⌊m/ℓ⌋} < ½.
   - Lemma 4.6 and the transfer give M ≥ γℓ/2 on a set of measure ≥ ½. Hence C(K) ≥ sup_{y<γℓ/2} y/2 = γℓ/4.
 - *Relation between K and the construction depth.*
-  - The configuration has T + 1 ≤ 2^{6m+29} ≤ K labels, by (4.1). (4.1) is verified for all m, and I recomputed it exactly for m ≤ 59 (ratio ≈ 0.47).
+  - The configuration has T + 1 ≤ 2^{6m+29} ≤ K labels, by (4.1). (4.1) is verified for all m, and I recomputed it exactly for m ≤ 59 (the ratio (T+1)/2^{6m+29} lies between 0.503 and 0.534).
   - The labels are λ_t = 2^{−t} with t ≤ T ≤ K − 1. The number D of binary digits plays no role in K.
   - So "realized by configurations with λ_t = 2^{−t}, 0 ≤ t ≤ K − 1" is correct. ✓
 - *Constant.* With 2 ln 450 = 12.2185 ≤ 12.22, and using ln ln K > 0 in this case,
@@ -240,27 +240,28 @@ The verified list (AUDIT.md) is: Theorem A, the transfer, Theorem B, C4, C5, C6,
 
 | Location | Statement | Verdict |
 |---|---|---|
-| l. 82 | {M > y} or {M ≥ y} is immaterial | VALID: {M ≥ y} ⊂ ⋂_{y′<y}{M > y′}, so the constant is the same |
-| l. 84 | equal λ_k ⇒ M = M_HL(Σf_k); C_HL = (11+√61)/12 ≈ 1.5675 (Melas) | VALID (value checked: 1.56752) |
-| l. 84 | K equal nonzero f_k ⇒ M ≤ K·M_HL f, constant C_HL | VALID: the summed kernel is K times an even density, nonincreasing on (0,∞), which is a mixture of normalized centred intervals; Σ‖f_k‖₁ = K‖f‖₁ (this corrects the slip in NOTE §3) |
-| l. 84 | Σ_k M_HL 1_{[(k−1)/K,k/K)} ≥ ½ ln(K/2) on [0,1) | VALID: M_HL 1_{I_k}(x) ≥ (1/K)/(2·dist(x, far endpoint)), so the sum is ≥ ½(H_a + H_b) with a + b ≥ K, hence ≥ H_K/2 ≥ ½ ln(K+1). Exact check for K ≤ 1000: minimum margin 0.635, value H_K/2 at x = 0 |
-| l. 94 | (a): the answer is negative even if C may depend on (λ_k) | VALID: λ_t = 2^{−t} is the same for every A |
-| l. 95 | (b): restricted weak type fails; "so does every estimate for bounded data (Theorem D(iii))" | VALID; the second clause is imprecise (cosmetic fix F-c) |
-| l. 112 | Theorem C, span consequence | VALID (§3) |
+| l. 81 | {M > y} or {M ≥ y} is immaterial | VALID: {M ≥ y} ⊂ ⋂_{y′<y}{M > y′}, so the constant is the same |
+| l. 83 | equal λ_k ⇒ M = M_HL(Σf_k); C_HL = (11+√61)/12 ≈ 1.5675 (Melas) | VALID (value checked: 1.56752) |
+| l. 83 | K equal nonzero f_k ⇒ M ≤ K·M_HL f, constant C_HL | VALID: the summed kernel is K times an even density, nonincreasing on (0,∞), which is a mixture of normalized centred intervals; Σ‖f_k‖₁ = K‖f‖₁. (NOTE §3 omits the factor K; the paper is correct.) |
+| l. 83 | Σ_k M_HL 1_{[(k−1)/K,k/K)} ≥ ½ ln(K/2) on [0,1) | VALID: for x ∈ I_i, M_HL 1_{I_k}(x) ≥ 1/(2(\|k−i\|+1)) (take the window reaching the far endpoint of I_k), so the sum is ≥ ½(H_{K−i+1} + H_i − 1) ≥ ½H_K ≥ ½ ln(K+1). Check for K ∈ {2,…,59, 100, 257, 1000} at 5K sample points each: minimum margin 0.635; the value at x = 0 is exactly H_K/2 |
+| l. 96 | (a): the answer is negative even if C may depend on (λ_k) | VALID: λ_t = 2^{−t} is the same for every A |
+| l. 97 | (b): restricted weak type fails; "so does every estimate for bounded data (Theorem D(iii))" | VALID; the second clause is imprecise (cosmetic fix F-c) |
+| l. 113 | Theorem C, span consequence | VALID (§3) |
 | l. 124 | dichotomy paragraph; negative answer in ℝ^d | VALID (§§2, 4) |
-| l. 158 | M is lower semicontinuous, {M > y} is open; C(1) = C_HL | VALID |
+| l. 159 | M is lower semicontinuous, {M > y} is open; C(1) = C_HL | VALID |
 | ll. 377–379 | Remark 4.5: c* = 0.82233…, fails at C₀ = 1 | VALID: recomputed c* = 0.8223306; at C₀ = 1 the product is 0.002046 < 1/450 |
 | l. 434 | bound non-trivial only for K ≥ 2^{6·450²} | VALID, loose (§5) |
 | ll. 436–438 | Theorem D(i), the paper's leading-digit write-up | VALID (verified as C5(a); re-read in §1) |
 | l. 591 | unbounded ∫𝒮 would suffice; bounded for a bounded number of labels | VALID (§4) |
 | §9 | numerical statements (evidence only) | VALID: every figure matches the recorded outputs (Table 1 vs `cascade_mc_rerun.txt` and `mc_N1024_c1.txt`; LP values "about 1.70/1.76/1.80" vs the `s2_*`, `s3_*` files; block Monte Carlo 2.09, 0.34, 0.017/0.058/0.075 vs `block_mc_rerun.txt`; "371 checks" re-run). Cosmetic fix F-d: the N = 10 enumeration check used other weights |
-| Q10.2 | B(ii) gives a constant for bounded span; D(ii) excludes sequences with long approximate geometric progressions, including ϑ^{±k}; 2^{−2^k} has no such progressions | VALID. For 2^{−2^k}, the T+1 distinct numbers 2^{k_t} would lie in an interval of length qT + log₂θ above 2, which contains at most log₂(1 + (qT + log₂θ)/2) + 1 powers of 2 |
-| Q10.3 | "How do the best constants depend on d?" | Wording: by Remark 5.2 the best constant in the d-dimensional (1.1) is +∞. Fix F-b |
-| Q10.1 (non-F1 form) | order between log log K and log K; span between log log log Λ and log log Λ | VALID |
+| Q10.2 (l. 712) | B(ii) gives a constant for bounded span; D(ii) excludes sequences with long approximate geometric progressions, including ϑ^{±k}; 2^{−2^k} has no such progressions | VALID. For 2^{−2^k}, the T+1 distinct numbers 2^{k_t} would lie in an interval of length qT + log₂θ above 2, which contains at most log₂(1 + (qT + log₂θ)/2) + 1 powers of 2 |
+| Q10.3 (l. 716) | "How do the best constants depend on d?" | Wording: by Remark 5.2 the best constant in the d-dimensional (1.1) is +∞. Fix F-b |
+| Q10.1, non-F1 form (l. 707, `\else` branch) | order between log log K and log K; span between log log log Λ and log log Λ | VALID |
 | §1.3 | heuristic description | consistent with the proofs (0.98 ≤ 0.984375, γ, 1/450, n_{k+1} = n_k/4, s_k√n_k = n_k) |
 | §1.4 | novelty sentence | not re-audited; the literature verdict is on record in `audit_hostile.md` §9 |
 | bibliography | journals, volumes, pages, years; van Beek C₀ ≤ 0.7975; Durrett §2.5 | no issue found |
 | F1 passages (Section 8 and the `\ifFone` blocks) | — | out of scope (separate audit) |
+| acknowledgments section (l. 719–721) | not a mathematical statement | no verdict |
 
 ---
 
@@ -270,7 +271,7 @@ The verified list (AUDIT.md) is: Theorem A, the transfer, Theorem B, C4, C5, C6,
 - `dim_check.py`: ball and cube constants for d = 2, 3, by quadrature. ALL OK.
 - `stage_dp.py`: exact window probabilities for Lemma 6.2(ii), stages k ≤ 6. Minimum 0.1223 against 1/40.
 - `submult_check.py`: exact test of every pathwise step of Proposition 7.1, and a toy check of Lemma 6.1. ALL OK.
-- `constants_check.py`: 50–130-digit re-derivation of all constants in Corollaries 5.1 and 6.4, Theorem 6.3, the Theorem C span bound, Corollary 7.2, Remark 4.5 and l. 84 (sum of maximal functions), with sweeps over K. ALL OK.
+- `constants_check.py`: 130-digit re-derivation of all constants in Corollaries 5.1 and 6.4, Theorem 6.3, the Theorem C span bound, Corollary 7.2, Remark 4.5 and l. 83 (sum of maximal functions), with sweeps over K. ALL OK.
 - `papercode/`: re-runs of the paper's `verify_constants.py` (371/371) and `verify_constants_extra.py` (35/35, identical output).
 
 ## 8. Fixes (all cosmetic; none affects a claim)
@@ -278,7 +279,7 @@ The verified list (AUDIT.md) is: Theorem A, the transfer, Theorem B, C4, C5, C6,
 - **F-a** (Proposition 7.1(a)): write "ω(λ₁) < 1 for some λ₁ > 0", or add "(ω(0) = 1, since 𝒮_Q > 0 on Q)".
 - **F-b** (Q10.3): "How do the best constants C_d(K) for configurations with at most K functions depend on d (and on K)?"
 - **F-c** (§1.2(b)): replace "every estimate for bounded data" by "every estimate L^p(ℓ¹) → L^{p,∞}, 1 ≤ p ≤ ∞".
-- **F-d** (§9, cascades): the exhaustive check at N = 10 (`check_mc.py`) used weights scaled by c = 0.5 and c = 2, not the c = 1 weights of the text. Either say so or add a c = 1, N = 10 run.
+- **F-d** (§9, cascades, l. 683): the agreement "for N = 8 and N = 10 … to within 0.012" was checked with the weights of the text (c = 1) only at N = 8. At N = 10, `check_mc.py` used weights scaled by c = 0.5 and c = 2 (`check_mc_out.txt`: differences 0.0038, 0.0088, 0.0116). Either say so or add a c = 1, N = 10 run.
 - **F-e** (optional, l. 434): the right-hand side of Corollary 5.1 is positive only for log₂K > 1.9·10⁷.
 
 **Conclusion.** Theorem D(ii) (including λ_k = k and ϑ^{∓k}), Remark 5.2, Section 6 (Theorem 6.3 and Corollary 6.4), Proposition 7.1 with Corollary 7.2, and Corollary 5.1 with its explicit constants are VALID as written in `main.tex` (md5 5bd32875…). Together with a VALID blind reconstruction, they can enter the verified record.

@@ -129,7 +129,26 @@ report("(k+5)(k-1) - (k+1)^2 = 2k - 6", sp.expand((k_ + 5) * (k_ - 1) - (k_ + 1)
 report("W*(theta) = theta^2 F^2 / (c^2 (1-theta)(2 theta - 1))",
        sp.simplify(F ** 2 / ((cc * (1 - th) / th) * (cc - cc * (1 - th) / th)) - th ** 2 * F ** 2 / (cc ** 2 * (1 - th) * (2 * th - 1))))
 
-print("== C6: one-coordinate perturbation of constant data 1/2 ==")
+print("== C6 (Proposition 6.6): the {0,1} data of the proof, all four sign patterns (eps_0, eps_1) ==")
+
+
+def rhs0(v, k):
+    """u_k'(0) for data v = (v_0, v_1, ...) and forcing f (v_{-1}^2 = f)."""
+    return (f if k == 0 else v[k - 1] ** 2) - v[k] * v[k + 1]
+
+
+for e0 in [1, -1]:
+    for e1 in [1, -1]:
+        if e1 == e0:
+            v, vt, site, eps = [1, 0 if e1 == 1 else 1, 0, 0, 0], [1, 1 if e1 == 1 else 0, 0, 0, 0], 0, e0
+        else:
+            v, vt, site, eps = [0 if e0 == 1 else 1, 0, 0, 0, 0], [1 if e0 == 1 else 0, 0, 0, 0, 0], 1, e1
+        assert all(s * (b - a) >= 0 for s, a, b in zip([e0, e1, 1, 1], v, vt))   # u(0) <= u~(0) in the order
+        assert vt[site] == v[site]                                                # h(0) = 0
+        report("eps = (%2d,%2d): h = eps_%d (u~_%d - u_%d), h'(0) + 1 (f symbolic)" % (e0, e1, site, site, site),
+               eps * (rhs0(vt, site) - rhs0(v, site)) + 1)
+
+print("== C6, alternative check (not used in the paper): one-coordinate perturbation of constant data 1/2 ==")
 dl, ep = sp.symbols('delta epsilon', real=True)
 half = sp.Rational(1, 2)
 for jj in [1, 2]:

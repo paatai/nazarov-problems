@@ -1,0 +1,670 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Analyticity in time and backward uniqueness for a degenerate evolution equation},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{lthm}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{lcor}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem*{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\loc}{\mathrm{loc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator{\Comp}{Comp}
+
+\begin{document}
+
+\title[Analyticity in time and backward uniqueness]{Analyticity in time and backward uniqueness\\ for a degenerate evolution equation}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 34G20; Secondary 35A02, 35B60, 35Q20, 47J35, 26E05}
+\keywords{Backward uniqueness, degenerate evolution equation, forward--backward equation, analyticity in time, Phragm\'en--Lindel\"of principle, kinetic equations}
+
+\begin{abstract}
+We consider the degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a separable Hilbert space, where $A$ is bounded and self-adjoint, possibly indefinite and not boundedly invertible. Nazarov and Zumbrun proved that bounded solutions are smooth and decay exponentially when $\cG$ is smooth, $\cG(0)=0$ and $\sup\|D\cG\|\le\frac14$, and they asked whether such solutions are backward unique. We prove that if, in addition, $\cG$ satisfies the Cauchy estimates $\|D^l\cG\|\le C\,l!\,\rho^{-l}$ on a ball containing the values of a bounded solution $x$, then $x$ is real-analytic in time, with $\|x^{(k)}(t)\|\le C'k!\,Q^kt^{-k}$, where $Q$ is explicit and does not depend on $A$. Consequently, backward uniqueness holds for such nonlinearities and every bounded self-adjoint $A$. This covers the abstract bilinear model $\cG(x)=B(x,x)$ of Nazarov and Zumbrun, with $B$ not necessarily symmetric, for solutions of norm less than $1/(48\|B\|)$, and also for solutions that are this small only for large times. For linear $\cG$ of norm less than $1$ we prove backward uniqueness for all weak solutions and every bounded self-adjoint $A$, by a Fourier--Laplace transform argument. For general smooth $\cG$ the question remains open. We show that a counterexample must vanish to infinite order at the extinction time and that $\cG$ cannot satisfy Cauchy estimates near the common tail of the two solutions. We also reduce the question to backward uniqueness for a linear equation with a smooth time-dependent coupling, and show that in any counterexample to the linear problem the coupling is non-constant on every interval ending at the extinction time.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The equation and the question}\label{ss:question}
+Let $\HH$ be a separable Hilbert space, let $A\colon\HH\to\HH$ be a bounded self-adjoint operator, and let $\cG\colon\HH\to\HH$ satisfy $\cG(0)=0$. Following Nazarov and Zumbrun \cite{NZ}, we consider the equation
+\begin{equation}\label{eq:main}
+\frac{d}{dt}(Ax)=-x+\cG(x),\qquad t>0 .
+\end{equation}
+A \emph{weak $L^2_{\loc}$ solution} of \eqref{eq:main} is a function $x\in L^2_{\loc}((0,\infty);\HH)$ such that $Ax\in H^1_{\loc}((0,\infty);\HH)$ and \eqref{eq:main} holds in $L^2_{\loc}((0,\infty);\HH)$. The case of interest in \cite{NZ} is that of an operator $A$ that is one-to-one but not boundedly invertible. Then \eqref{eq:main} cannot be written as an ordinary differential equation for $x$, and the definition gives no a priori regularity of $x$ itself. If $A$ takes both signs, \eqref{eq:main} is moreover of forward--backward type: already for $\cG=0$, the Cauchy problem is in general ill-posed in both time directions \cite[\S3]{NZ}.
+
+The main result of \cite{NZ} (Theorem~1.3 there) is the following. Let $\cG\in C^\infty(\HH;\HH)$ satisfy
+\begin{equation}\label{eq:NZhyp}
+\cG(0)=0,\qquad \sup_{z\in\HH}\|D\cG(z)\|\le\tfrac14,\qquad \sup_{z\in\HH}\|D^l\cG(z)\|<\infty\ \text{ for all } l\ge2 .
+\end{equation}
+Then every weak $L^2_{\loc}$ solution of \eqref{eq:main} that lies in $L^\infty((0,\infty);\HH)$ coincides almost everywhere with a $C^\infty$ function on $(0,\infty)$, which decays exponentially together with all its derivatives. No sign, injectivity or compactness of $A$ is assumed. In \cite[Remark~1.2]{NZ}, the authors state that the constant $\frac14$ can be replaced by any $\gamma<1$ with essentially no change in the arguments, and they sketch the necessary changes in a footnote.
+
+The motivating application in \cite{NZ} is the steady Boltzmann equation. As explained in \cite[\S4]{NZ}, it can first be put in the form $Aw_z=Q(w,w)$, where $A$ is the operator of multiplication by $\xi_1/(1+|\xi|^2)^{1/2}$ on a weighted $L^2$ space in the velocity variable $\xi$ and $Q$ is a bounded bilinear map \cite{MZ}. This operator is injective, not boundedly invertible, and indefinite. After the perturbation $x=w-w_0$ about an equilibrium $w_0$ and some further reductions \cite{PZ}, the equation takes the form
+\begin{equation}\label{eq:bilinear}
+\frac{d}{dt}(Ax)=-x+B(x,x),
+\end{equation}
+with $t=z$ and a bounded bilinear map $B$. We call \eqref{eq:bilinear} the \emph{abstract bilinear model} of \cite{NZ}. Since $\|D\cG(z)\|\le2\|B\|\,\|z\|$ for $\cG(x)=B(x,x)$, condition \eqref{eq:NZhyp} holds near $0$ but not globally; as noted in \cite[Remark~1.1]{NZ}, the model fits the framework of \cite{NZ} for solutions with sufficiently small supremum norm.
+
+In the second paragraph of Section~5 of \cite{NZ} (p.~18 of arXiv:2203.14862v1; lines 1785--1786 of its source file), the authors write:
+\begin{quote}
+A related very interesting open problem, moving toward construction of full heteroclinic orbits, is the question of backward uniqueness of solutions of \eqref{eq:main}, i.e., whether $L^\infty(0,+\infty)$ solutions agreeing on $t\geq t'>0$ must agree on $t>0$.
+\end{quote}
+In the setting of \cite[Theorem~1.3]{NZ}, this is the following question.
+
+\begin{question}
+Let $A$ be a bounded self-adjoint operator on $\HH$ and let $\cG\in C^\infty(\HH;\HH)$ satisfy \eqref{eq:NZhyp}. Let $x_1,x_2\in L^\infty((0,\infty);\HH)$ be weak $L^2_{\loc}$ solutions of \eqref{eq:main} with $x_1=x_2$ almost everywhere on $(t',\infty)$ for some $t'>0$. Must $x_1=x_2$ almost everywhere on $(0,\infty)$?
+\end{question}
+
+In the next paragraph of \cite[\S5]{NZ}, the authors ask, as a preliminary question, whether backward uniqueness of small bounded solutions can fail for Lipschitz maps $\cG$ with small Lipschitz constant. In a companion paper \cite{Iv} we show that it does: for every $\gamma>0$ there are a map $\cG$ with $\cG(0)=0$ and Lipschitz constant at most $\gamma$ and a nonzero bounded solution that vanishes identically after a finite time, both for a positive compact diagonal operator $A$ and for every operator that contains multiplication by $s$ on some $L^2(0,\eta)$ as a part, including the indefinite kinetic multiplier \cite[Theorems~1.1 and~1.2]{Iv}. These nonlinearities are not smooth; for the first construction, no continuous nonlinearity for which the constructed curve is a solution is differentiable at the origin \cite[Proposition~7.4]{Iv}. On the positive side, \cite[Theorem~1.3]{Iv} gives backward uniqueness if $A$ has closed range or $A\le0$ (for every $\cG$ with Lipschitz constant less than $1$) and, for $A\ge0$ injective, if $\cG$ is linear with norm less than $1$, or if $\cG$ is of class $C^2$ with self-adjoint derivative of norm at most $\gamma<1$ (among $C^1$ solutions, hence among all bounded solutions under \eqref{eq:NZhyp}). The Question itself is left open in \cite[\S7.3]{Iv}, where two obstructions are pointed out, both present in the Boltzmann application: $A$ may be indefinite, and $D\cG(z)$ need not be self-adjoint, as for $\cG(x)=B(x,x)$ with a non-symmetric bilinear map $B$. In this paper we remove both obstructions for analytic nonlinearities, and the first one for linear nonlinearities. The Question for general $\cG$ satisfying \eqref{eq:NZhyp} remains open.
+
+\subsection{Main results}\label{ss:results}
+Throughout, $A$ is a bounded self-adjoint operator on $\HH$. For a bounded solution $x$ we use the $C^\infty$ representative provided by \cite[Theorem~1.3]{NZ}, and we put
+\[
+\eps:=\|x\|_{L^\infty((0,\infty);\HH)},\qquad \gamma:=\sup_{z\in\HH}\|D\cG(z)\|\le\tfrac14,\qquad K:=\frac{1+\gamma}{1-\gamma}\in\bigl[1,\tfrac53\bigr],\qquad \zeta:=\sum_{n\ge1}n^{-3/2}=2.6123\ldots
+\]
+
+\begin{lthm}{A}\label{thm:A}
+Let $\cG\in C^\infty(\HH;\HH)$ satisfy \eqref{eq:NZhyp}, and let $x\in L^\infty((0,\infty);\HH)$ be a weak $L^2_{\loc}$ solution of \eqref{eq:main}. Suppose that there are a closed ball $\overline B\subseteq\HH$ with $x(t)\in\overline B$ for almost every $t>0$, and constants $C_\cG\ge0$ and $\rho>0$, such that
+\begin{equation}\label{eq:analytic}
+\|D^l\cG(z)\|\le C_\cG\,l!\,\rho^{-l}\qquad(l\ge2,\ z\in\overline B).
+\end{equation}
+Put
+\begin{equation}\label{eq:Q}
+Q:=40+12800\,\zeta^2K^2\Bigl(\frac\eps\rho\Bigr)^2\Bigl(1+\frac{C_\cG}\rho\Bigr)^2 .
+\end{equation}
+Then for all $t>0$ and $k\ge1$,
+\begin{equation}\label{eq:bounds}
+\|x^{(k)}(t)\|\le\sqrt2\,\eps K\,k!\,Q^{k-\frac12}k^{-3/2}\,t^{-k},\qquad \Bigl(\int_t^\infty\|x^{(k)}(\tau)\|^2\,d\tau\Bigr)^{1/2}\le\eps K\,k!\,Q^{k-1}k^{-2}\,t^{-k+\frac12}.
+\end{equation}
+Consequently, $x$ is real-analytic on $(0,\infty)$: for every $t>0$ and every $h\in\R$ with $|h|\le t/(4Q)$, we have $x(t+h)=\sum_{k\ge0}x^{(k)}(t)h^k/k!$, with convergence in norm.
+\end{lthm}
+
+The constant $Q$ depends only on $\eps/\rho$, $C_\cG/\rho$ and $\gamma$. It depends neither on $A$ nor on $\|A\|$; no sign, injectivity or compactness of $A$ is assumed, and the amplitude $\eps$ need not be small. This is consistent with scaling: if $x$ solves \eqref{eq:main}, then $y(s):=x(\lambda s)$ solves $\frac{d}{ds}(\lambda^{-1}Ay)=-y+\cG(y)$, and $t^k\|x^{(k)}(t)\|$ is invariant. If $\cG$ is linear, then \eqref{eq:analytic} holds with $C_\cG=0$ and every $\rho>0$, so one can take $Q=40$. The bounds \eqref{eq:bounds} are optimal up to a factor $C^kk^{O(1)}$: already for $\cG=0$ the factor $k!\,t^{-k}$ cannot be improved (Remark~\ref{rem:sharp}). Condition \eqref{eq:analytic} holds, for instance, when $\cG$ has bounded holomorphic extensions to complex discs of a fixed radius along real lines through $\overline B$ (Remark~\ref{rem:holo}), and for polynomial maps (Remark~\ref{rem:poly}). Theorem~\ref{thm:A} is an analytic counterpart of the estimate $\|x^{(k)}(t)\|\le Ct^{-k}$ for $0<t<1$ in \cite[Theorem~1.3]{NZ}, where $C$ depends on $\|A\|$, $\|x\|_{L^\infty}$, $k$ and the first $k+1$ derivatives of $\cG$.
+
+\begin{lcor}{B}\label{cor:B}
+Let $\cG\in C^\infty(\HH;\HH)$ satisfy \eqref{eq:NZhyp}. Let $x_1,x_2\in L^\infty((0,\infty);\HH)$ be weak $L^2_{\loc}$ solutions of \eqref{eq:main}, each of which satisfies the hypotheses of Theorem~\ref{thm:A} (with a ball and constants that may depend on the solution). If $x_1=x_2$ almost everywhere on $(t',\infty)$ for some $t'>0$, then $x_1=x_2$ almost everywhere on $(0,\infty)$.
+\end{lcor}
+
+For instance, Corollary~\ref{cor:B} applies if \eqref{eq:analytic} holds on the ball $\{\|z\|\le\max_i\|x_i\|_{L^\infty}\}$. The following local version needs \eqref{eq:analytic} only near the common tail of the two solutions.
+
+\begin{lcor}{B$'$}\label{cor:Bprime}
+Let $\cG\in C^\infty(\HH;\HH)$ satisfy \eqref{eq:NZhyp}, and suppose that \eqref{eq:analytic} holds on $\overline B=\{z:\|z\|\le r\}$ for some $r>0$. Let $x_1,x_2\in L^\infty((0,\infty);\HH)$ be weak $L^2_{\loc}$ solutions of \eqref{eq:main}, identified with their $C^\infty$ representatives, such that $x_1=x_2$ on $(t',\infty)$ for some $t'>0$. Then
+\[
+T_*:=\inf\bigl\{T>0:\ \|x_i(t)\|\le r\ \text{for all }t\ge T\text{ and }i=1,2\bigr\}
+\]
+is finite, and $x_1=x_2$ on $(T_*,\infty)$. In particular, if $\|x_i\|_{L^\infty}\le r$ for $i=1,2$, then $x_1=x_2$ on $(0,\infty)$.
+\end{lcor}
+
+The next corollary concerns nonlinearities that are defined and analytic only near the origin, such as the abstract bilinear model \eqref{eq:bilinear}.
+
+\begin{lcor}{C}\label{cor:C}
+Let $0<r_0\le\infty$, let $U_0:=\{z\in\HH:\|z\|<r_0\}$, and let $\cG_0\in C^\infty(U_0;\HH)$ satisfy $\cG_0(0)=0$, $\ell_0:=\|D\cG_0(0)\|<\frac14$, and
+\[
+\|D^l\cG_0(z)\|\le C_\cG\,l!\,\rho^{-l}\qquad(l\ge2,\ z\in U_0)
+\]
+for some $C_\cG>0$ and $\rho>0$. Put
+\[
+r_1:=\min\Bigl\{\frac{r_0}2,\ \frac{(\frac14-\ell_0)\rho^2}{12\,C_\cG}\Bigr\}.
+\]
+Let $x_1,x_2$ be weak $L^2_{\loc}$ solutions of $\frac{d}{dt}(Ax)=-x+\cG_0(x)$ on $(0,\infty)$ with $\esssup_{t>0}\|x_i(t)\|<r_1$ for $i=1,2$. If $x_1=x_2$ almost everywhere on $(t',\infty)$ for some $t'>0$, then $x_1=x_2$ almost everywhere on $(0,\infty)$. In particular, for the abstract bilinear model \eqref{eq:bilinear}, with $B\ne0$ a bounded bilinear map that need not be symmetric, backward uniqueness holds for weak $L^2_{\loc}$ solutions with $\esssup_{t>0}\|x_i(t)\|<1/(48\|B\|)$.
+\end{lcor}
+
+Corollary~\ref{cor:C} concerns the abstract bilinear model \eqref{eq:bilinear} of \cite{NZ}. The reduction of the steady Boltzmann equation to \eqref{eq:bilinear} is the one described in \cite[\S4]{NZ}, which we use as stated there and have not re-examined. Since no sign, injectivity or compactness of $A$ is assumed, Corollary~\ref{cor:C} applies to whatever bounded self-adjoint operator $A$ and bounded bilinear map $B$ this reduction produces. In particular, it allows the indefinite multiplier $\xi_1/(1+|\xi|^2)^{1/2}$ and non-symmetric $B$, for which $D\cG(z)h=B(z,h)+B(h,z)$ is in general not self-adjoint. By time translation, it also applies to solutions that are small only for $t>T$, on the interval $(T,\infty)$ (Remark~\ref{rem:tails}); this covers the small tails of solutions of arbitrary size. The constant $48$ is not optimized.
+
+\begin{lthm}{L}\label{thm:L}
+Let $L$ be a bounded linear operator on $\HH$ with $\|L\|<1$, not necessarily self-adjoint. Let $e\in L^2_{\loc}((0,\infty);\HH)$ satisfy $Ae\in H^1_{\loc}((0,\infty);\HH)$ and
+\[
+\frac{d}{dt}(Ae)=-e+Le\qquad\text{in }L^2_{\loc}((0,\infty);\HH),
+\]
+and suppose that $e=0$ almost everywhere on $(t',\infty)$ for some $t'>0$. Then $e=0$ almost everywhere on $(0,\infty)$. Consequently, if $\cG=L$, then any two weak $L^2_{\loc}$ solutions of \eqref{eq:main}, bounded or not, that agree almost everywhere on $(t',\infty)$ agree almost everywhere on $(0,\infty)$.
+\end{lthm}
+
+No boundedness of $e$ is assumed, and Theorem~\ref{thm:L} does not use \cite{NZ}. For $L=0$ the conclusion can be obtained from the spectral representation of solutions in \cite[\S3]{NZ} (see Lemma~3.5 and Remark~3.6 there), and for $A\ge0$ injective it is \cite[Theorem~1.3(c)]{Iv}, proved there by realizing $A^{1/2}e$ as an orbit of a holomorphic semigroup. For indefinite $A$ there is no semigroup in either time direction, and we use a Fourier--Laplace transform instead.
+
+\subsection{Smooth counterexamples}
+For general $\cG$ satisfying \eqref{eq:NZhyp}, the Question remains open. In Section~\ref{s:counter} we record what our results imply about a hypothetical counterexample, that is, two bounded solutions $x_1\ne x_2$ with $x_1=x_2$ on $[t_*,\infty)$, where $t_*$ is minimal (Proposition~\ref{prop:structure}). The difference vanishes to infinite order at $t_*$, so solutions that vanish at a finite time only to finite order, such as the transport solution of \cite[Theorem~5.5]{Iv}, cannot occur. The nonlinearity satisfies \eqref{eq:analytic} on no closed ball centred at $0$ whose radius exceeds $\sup_{t\ge t_*}\|x_1(t)\|$. The difference $e=x_1-x_2$ solves the linear equation $\frac{d}{dt}(Ae)=-(I-P(t))e$, where the coupling $P(t)$ is of class $C^\infty$ in $t$, has norm at most $\frac14$, and need not be self-adjoint. So the Question would follow from a positive answer to the linear Problem~\ref{prob:ML} (Proposition~\ref{prop:ML}(i)), which is open. By Theorem~\ref{thm:L}, in any counterexample to Problem~\ref{prob:ML} the coupling is non-constant on every interval ending at the extinction time (Proposition~\ref{prop:ML}(ii)).
+
+\subsection{Ideas of the proofs}
+\emph{Theorem~\ref{thm:A}.} The estimates of \cite{NZ} are energy estimates that never use the sign of $A$, and we run them for all derivatives with factorial bookkeeping. The equation controls $(Ax)'$, not $x'$, and $A$ may be non-injective or have $0$ in its essential spectrum; nevertheless $A$ is never inverted. Differentiating \eqref{eq:main} $k$ times gives $Az_{k+1}=-(I-D\cG(x))z_k+R_k$, where $z_k=x^{(k)}$ and $R_k$ involves only $z_1,\dots,z_{k-1}$. Since $A$ is self-adjoint, $\frac{d}{dt}\ip{Az_k}{z_k}=2\ip{Az_{k+1}}{z_k}$, and by the equation the right-hand side is at most $-2(1-\gamma)\|z_k\|^2+2\|R_k\|\,\|z_k\|$. This coercive term controls all components of $z_k$, including those in $\ker A$. The comparison argument of \cite[Lemma~2.1 and Corollary~2.2]{NZ} then bounds $\int_t^\infty\|z_k\|^2$ by $\int_{t''}^\infty\|R_k\|^2$ and $(t-t'')^{-2}\int_{t''}^t\|Az_k\|^2$, and $Az_k$ is given by the equation at the previous level. Choosing $t-t''$ equal to $1/k$ of the distance from $t$ to a base point costs a bounded factor per derivative, and this produces the factor $k!$. The nonlinear terms are organized by Fa\`a di Bruno's formula in terms of the Taylor coefficients $x^{(j)}/j!$, with weights $j^{-2}$ for $L^2$ norms and $j^{-3/2}$ for pointwise norms, in the spirit of the method of majorants; these weights make the sums over compositions converge (Lemma~\ref{lem:S}). In each product, the factor with the largest index is estimated in $L^2$ and the others pointwise. At the second derivative this is circular, since the pointwise bound for $x'$ needs the $L^2$ bound for $x''$; this step is closed by absorption, using the a priori finiteness provided by \cite[Theorem~1.3]{NZ}. Since \cite{NZ} is used only qualitatively, $Q$ does not depend on $A$. Corollaries~\ref{cor:B} and~\ref{cor:Bprime} then follow from the identity theorem for real-analytic functions. For Corollary~\ref{cor:C}, a cut-off makes $\cG_0$ satisfy \eqref{eq:NZhyp} globally without changing it near the values of the solutions.
+
+\emph{Theorem~\ref{thm:L}.} We cut $e$ off near $t=0$. The resulting function $w$ vanishes outside $[a,t']$ and solves $(Aw)'+(I-L)w=f$, where $f$ vanishes outside $[a,2a]$. Its Fourier--Laplace transform satisfies $(I+i\zeta A-L)\hat w=\hat f$. The operator $I+i\zeta A$ is normal with $\|(I+i\zeta A)^{-1}\|\le1/|\cos\arg\zeta|$, whatever the sign of $A$. So $\hat w$ is controlled by $\hat f$ in a double sector around the real axis, and, by the Phragm\'en--Lindel\"of principle, also in the complementary sector of the upper half-plane, whose opening is less than $\pi$. Hence $e^{2ia\zeta}\hat w(\zeta)$ is bounded in the upper half-plane, and Liouville's theorem shows that $w$ vanishes on $(2a,\infty)$.
+
+\subsection{Related work, novelty, and the range of \texorpdfstring{$\gamma$}{gamma}}
+\emph{Analyticity in time.} Analyticity in time is classical for parabolic equations and for evolution equations governed by analytic semigroups; see, for instance, \cite[\S2.5]{Pa} for the linear theory and Kato and Masuda \cite{KM} for nonlinear equations. For linear degenerate evolution equations, space and time regularity was studied by Favini and Yagi \cite{FY}. For \eqref{eq:main} with indefinite $A$ there is no semigroup in either time direction \cite[\S3]{NZ}, and the nonlinearity is of the same order as the principal part. Theorem~\ref{thm:A} shows that bounded solutions are nevertheless analytic in time, with a radius of analyticity at least $t/(4Q)$ that does not depend on $A$.
+
+\emph{Backward uniqueness.} Classical backward uniqueness theorems for abstract parabolic equations \cite{LM,AN1,AN2,BT,Gh,Ku,ESS} use logarithmic convexity or related arguments and need a symmetric principal part that is regular in time; see \cite[\S1.4]{Iv} for why they do not apply directly to \eqref{eq:main}. Deriving backward uniqueness from analyticity in time is classical; the point here is Theorem~\ref{thm:A}.
+
+\emph{Novelty.} A citation search found no works citing \cite{NZ}, and we found no results on analyticity in time or backward uniqueness for \eqref{eq:main} other than those of \cite{NZ} and \cite{Iv}. As far as we can tell, Theorem~\ref{thm:A}, Corollaries~\ref{cor:B}, \ref{cor:Bprime} and~\ref{cor:C}, and Theorem~\ref{thm:L} are new. The proof of Theorem~\ref{thm:L} is elementary, and its special cases $L=0$ and $A\ge0$ injective were known \cite{NZ,Iv}.
+
+\emph{The range of $\gamma$.} All results except Theorem~\ref{thm:L} use \cite[Theorem~1.3]{NZ}, which is proved under \eqref{eq:NZhyp}, with the constant $\frac14$, and we state them in that setting. Versions with $\frac14<\gamma<1$ would rely on \cite[Remark~1.2]{NZ}, for which \cite{NZ} gives only a sketch; see Remark~\ref{rem:gamma}. Theorem~\ref{thm:L} holds for every $\|L\|<1$.
+
+\subsection*{Organization}
+Section~\ref{s:prelim} collects preliminaries: the theorem of Nazarov and Zumbrun and its consequences, Fa\`a di Bruno's formula, and the energy inequality. Theorem~\ref{thm:A} is proved in Section~\ref{s:A}, Corollaries~\ref{cor:B}, \ref{cor:Bprime} and~\ref{cor:C} in Section~\ref{s:B}, and Theorem~\ref{thm:L} in Section~\ref{s:L}. Section~\ref{s:counter} discusses smooth counterexamples and the linear Problem~\ref{prob:ML}, and Section~\ref{s:open} lists open problems.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}\label{ss:conventions}
+All Hilbert spaces are separable. The space $\HH$ is real, with inner product $\ip{\cdot}{\cdot}$ and norm $\|\cdot\|$. A complex Hilbert space is a real Hilbert space for the inner product $\operatorname{Re}\ip{\cdot}{\cdot}$, with the same norm, and an operator that is self-adjoint for $\ip{\cdot}{\cdot}$ is self-adjoint for $\operatorname{Re}\ip{\cdot}{\cdot}$; so all our results apply to complex Hilbert spaces as well. We write $\cL(\HH)$ for the space of bounded linear operators on $\HH$, with the operator norm. A bounded $l$-linear map $T\colon\HH^l\to\HH$ has norm $\|T\|:=\sup\{\|T[h_1,\dots,h_l]\|:\ \|h_1\|,\dots,\|h_l\|\le1\}$; for a bounded bilinear map $B$ we write $\|B\|$ in the same sense. Derivatives of maps between Hilbert spaces are Fr\'echet derivatives. If $U\subseteq\HH$ is open and $\cG\in C^\infty(U;\HH)$, then for $z\in U$ and $l\ge1$, $D^l\cG(z)$ is a bounded symmetric $l$-linear map, and $z\mapsto D^l\cG(z)$ is continuous for the norm above. If the segment $[v,u]$ lies in $U$, then $\|\cG(u)-\cG(v)\|\le\sup_{0\le\theta\le1}\|D\cG(v+\theta(u-v))\|\,\|u-v\|$.
+
+For functions of one real variable with values in a Hilbert space we use the following standard facts, which follow from the scalar case by applying continuous linear functionals; integrals are Bochner integrals \cite{DU}. If $J$ is an interval, $f\in C^n(J;\HH)$ with $n\ge1$, and $t,t+h\in J$, then
+\begin{equation}\label{eq:taylor}
+f(t+h)-\sum_{k=0}^{n-1}\frac{f^{(k)}(t)}{k!}h^k=\frac{h^n}{(n-1)!}\int_0^1(1-\theta)^{n-1}f^{(n)}(t+\theta h)\,d\theta .
+\end{equation}
+Hence the left-hand side has norm at most $\sup_{0\le\theta\le1}\|f^{(n)}(t+\theta h)\|\,|h|^n/n!$, and, by the continuity of $f^{(n)}$, $f(t+h)=\sum_{k=0}^nf^{(k)}(t)h^k/k!+o(|h|^n)$ as $h\to0$. If a polynomial $\sum_{m=0}^na_mh^m$ with coefficients $a_m\in\HH$ is $o(|h|^n)$ as $h\to0$, then all $a_m$ vanish. A function $y\colon J\to\HH$ on an open interval $J$ is \emph{real-analytic} if $y\in C^\infty(J;\HH)$ and every $t\in J$ has a neighbourhood on which $y(t+h)=\sum_{k\ge0}y^{(k)}(t)h^k/k!$, with convergence in norm. Finally, weak solutions are invariant under time translation: if $x$ is a weak $L^2_\loc$ solution of \eqref{eq:main} on $(0,\infty)$ and $t_0>0$, then so is $x(\cdot+t_0)$.
+
+\subsection{The theorem of Nazarov and Zumbrun}
+\begin{theorem}[{\cite[Theorem~1.3]{NZ}}]\label{thm:NZ}
+Let $A$ be a bounded self-adjoint operator on $\HH$ and let $\cG\in C^\infty(\HH;\HH)$ satisfy \eqref{eq:NZhyp}. Then every weak $L^2_\loc$ solution $x$ of \eqref{eq:main} with $x\in L^\infty((0,\infty);\HH)$ coincides almost everywhere with a function in $C^\infty((0,\infty);\HH)$, and for every $k\ge0$ there are $C,c>0$ such that $\|x^{(k)}(t)\|\le Ce^{-ct}$ for $t\ge1$.
+\end{theorem}
+
+Theorem~1.3 of \cite{NZ} also gives $\|x^{(k)}(t)\|\le Ct^{-k}$ for $0<t<1$; we do not use this. The hypotheses of \cite[Theorem~1.3]{NZ} are exactly the boundedness and self-adjointness of $A$, condition \eqref{eq:NZhyp}, and $x\in L^\infty$; no sign, injectivity or smallness condition is imposed. We use Theorem~\ref{thm:NZ} only qualitatively, through the following consequences.
+
+\begin{lemma}\label{lem:NZcons}
+Let $A$, $\cG$ and $x$ be as in Theorem~\ref{thm:NZ}. Identify $x$ with its $C^\infty$ representative, and put $z_k:=x^{(k)}$ for $k\ge0$. Then:
+\begin{enumerate}
+\item[(a)] if $\overline B\subseteq\HH$ is closed and $x(t)\in\overline B$ for almost every $t>0$, then $x(t)\in\overline B$ for every $t>0$; in particular, $\|x(t)\|\le\|x\|_{L^\infty}$ for every $t>0$;
+\item[(b)] for every $t>0$ and $k\ge0$,
+\[
+Az_{k+1}(t)=-z_k(t)+\frac{d^k}{dt^k}\cG(x(t));
+\]
+\item[(c)] for every $t_0>0$ and $k\ge0$, the function $z_k$ is bounded on $[t_0,\infty)$, $z_k(T)\to0$ as $T\to\infty$, and there are $C,c>0$ with $\int_t^\infty\|z_k\|^2\le Ce^{-ct}$ for $t\ge1$; in particular $z_k\in L^2((t_0,\infty);\HH)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The set of $t$ with $x(t)\in\overline B$ has full measure, hence is dense in $(0,\infty)$; since $x$ is continuous and $\overline B$ is closed, $x(t)\in\overline B$ for every $t$. Apply this to the closed ball of radius $\|x\|_{L^\infty}$ centred at $0$.
+
+(b) Since $x\in C^\infty$ and $A$ is bounded, $Ax\in C^\infty$ with $(Ax)'=Az_1$, and the weak derivative of $Ax$ is $Az_1$. So the equation gives $Az_1=-x+\cG(x)$ almost everywhere, hence everywhere, as both sides are continuous. Since $\cG\in C^\infty$ and $x\in C^\infty$, the right-hand side is $C^\infty$, and differentiating $k$ times gives (b).
+
+(c) By Theorem~\ref{thm:NZ}, $\|z_k(t)\|\le Ce^{-ct}$ for $t\ge1$. So $z_k(T)\to0$, $\int_t^\infty\|z_k\|^2\le C^2e^{-2ct}/(2c)$ for $t\ge1$, and $z_k$ is bounded on $[t_0,\infty)$, being continuous on $[t_0,\max\{t_0,1\}]$.
+\end{proof}
+
+\subsection{Fa\`a di Bruno's formula}
+For integers $k\ge l\ge1$ let $\Comp(k,l)$ be the set of $l$-tuples $a=(a_1,\dots,a_l)$ of positive integers with $a_1+\dots+a_l=k$.
+
+\begin{lemma}\label{lem:FdB}
+Let $U\subseteq\HH$ be open, let $\cG\in C^\infty(U;\HH)$, let $J$ be an open interval, and let $x\in C^\infty(J;\HH)$ take values in $U$. Put $c_j:=x^{(j)}/j!$. Then for $k\ge1$ and $t\in J$,
+\[
+\frac1{k!}\frac{d^k}{dt^k}\cG(x(t))=\sum_{l=1}^k\frac1{l!}\sum_{a\in\Comp(k,l)}D^l\cG(x(t))\bigl[c_{a_1}(t),\dots,c_{a_l}(t)\bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $t$, put $y:=x(t)$ and $u(h):=x(t+h)-y$ for small $|h|$. By Section~\ref{ss:conventions}, $u(h)=p(h)+o(|h|^k)$ with $p(h):=\sum_{j=1}^kc_j(t)h^j$; in particular $\|u(h)\|=O(|h|)$ and $\|p(h)\|=O(|h|)$. Taylor's formula for the $C^k$ map $\cG$ at $y$ gives $\cG(y+u)=\sum_{l=0}^k\frac1{l!}D^l\cG(y)[u,\dots,u]+o(\|u\|^k)$ as $u\to0$, so
+\[
+\cG(x(t+h))=\sum_{l=0}^k\frac1{l!}D^l\cG(y)[u(h),\dots,u(h)]+o(|h|^k).
+\]
+For $l\ge1$, replacing $u(h)$ by $p(h)$ in the $l$-th term changes it, by multilinearity, by a sum of $l$ terms, each containing one entry $u(h)-p(h)=o(|h|^k)$ and $l-1$ entries of size $O(|h|)$; so the change is $o(|h|^k)$. Expanding $D^l\cG(y)[p(h),\dots,p(h)]$ by multilinearity and discarding the terms of degree greater than $k$ in $h$, which are $O(|h|^{k+1})$, we obtain
+\[
+\cG(x(t+h))=\sum_{m=0}^kh^m\,\Gamma_m+o(|h|^k),\qquad \Gamma_0:=\cG(y),\quad \Gamma_m:=\sum_{l=1}^m\frac1{l!}\sum_{a\in\Comp(m,l)}D^l\cG(y)\bigl[c_{a_1}(t),\dots,c_{a_l}(t)\bigr].
+\]
+On the other hand, $h\mapsto\cG(x(t+h))$ is $C^k$, so $\cG(x(t+h))=\sum_{m=0}^k\frac{h^m}{m!}\frac{d^m}{dt^m}\cG(x(t))+o(|h|^k)$. Comparing coefficients gives $\Gamma_k=\frac1{k!}\frac{d^k}{dt^k}\cG(x(t))$.
+\end{proof}
+
+Let $A$, $\cG$ and $x$ be as in Lemma~\ref{lem:NZcons}. For $k\ge1$ we define the \emph{remainders} $R_k:=\frac{d^k}{dt^k}\cG(x)-D\cG(x)z_k$. The term $l=1$ in Lemma~\ref{lem:FdB} is $D\cG(x)c_k$, so $R_1=0$ and, for $k\ge2$,
+\begin{equation}\label{eq:Rk}
+\frac{R_k}{k!}=\sum_{l=2}^k\frac1{l!}\sum_{a\in\Comp(k,l)}D^l\cG(x)\bigl[c_{a_1},\dots,c_{a_l}\bigr],\qquad c_j:=\frac{z_j}{j!}.
+\end{equation}
+Every $a\in\Comp(k,l)$ with $l\ge2$ satisfies $\max_ia_i\le k-1$, so $R_k$ involves only $z_1,\dots,z_{k-1}$. By Lemma~\ref{lem:NZcons}(b), at every $t>0$,
+\begin{equation}\label{eq:diffeq}
+Az_1=-x+\cG(x),\qquad Az_{k+1}=-z_k+D\cG(x)z_k+R_k\quad(k\ge1).
+\end{equation}
+Moreover, each $R_k$ is continuous on $(0,\infty)$, and for every $t_0>0$ it is bounded on $[t_0,\infty)$ and belongs to $L^2((t_0,\infty);\HH)$. Indeed, by \eqref{eq:Rk} it is a finite sum of terms $D^l\cG(x)[c_{a_1},\dots,c_{a_l}]$ in which $\|D^l\cG(x(t))\|\le\sup_\HH\|D^l\cG\|<\infty$ by \eqref{eq:NZhyp}, and each factor $c_{a_i}$ is bounded on $[t_0,\infty)$ and square integrable there by Lemma~\ref{lem:NZcons}(c).
+
+\subsection{The energy inequality}
+The following lemma is the device of \cite[Lemma~2.1 and Corollary~2.2]{NZ}, written on a half-line. It uses no sign condition on $A$.
+
+\begin{lemma}\label{lem:energy}
+Let $t_1>0$ and $\mu>0$, let $z\in C^1([t_1,\infty);\HH)$ satisfy $z(T)\to0$ as $T\to\infty$, and let $f\colon[t_1,\infty)\to[0,\infty)$ be continuous and integrable. Suppose that $F(s):=\ip{Az(s)}{z(s)}$ satisfies $F'(s)\le-\mu\|z(s)\|^2+f(s)$ for $s\ge t_1$. Then for $t_1\le t''<t$,
+\[
+\mu\int_t^\infty\|z\|^2\le\int_{t''}^\infty f+\frac1{\mu\,(t-t'')^2}\int_{t''}^t\|Az\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+(i) We first show that $F(t)\le\int_{t''}^tf+\frac1{\mu(t-t'')^2}\int_{t''}^t\|Az\|^2$. Fix $\delta>0$. Since $|F|\le\|Az\|\,\|z\|$, we have $\|z\|^2\ge F^2/(\|Az\|^2+\delta)$, hence $F'\le-gF^2+f$ with $g:=\mu/(\|Az\|^2+\delta)$, a positive continuous function. Let $\Gamma(s):=F(s)-\int_{t''}^sf$. If $\Gamma(s)\le0$ for some $s\in(t'',t]$, then, as $F'\le f$, we get $F(t)=F(s)+\int_s^tF'\le\int_{t''}^sf+\int_s^tf=\int_{t''}^tf$. Otherwise $\Gamma>0$ on $(t'',t]$; then $F\ge\Gamma>0$ there, so $\Gamma'=F'-f\le-gF^2\le-g\Gamma^2$ and $(1/\Gamma)'\ge g$. Integrating over $[t''+\eta,t]$, using $1/\Gamma(t''+\eta)>0$ and letting $\eta\downarrow0$, we get $1/\Gamma(t)\ge\int_{t''}^tg$, that is, $F(t)\le\int_{t''}^tf+(\int_{t''}^tg)^{-1}$. In both cases $F(t)\le\int_{t''}^tf+(\int_{t''}^tg)^{-1}$. By the Cauchy--Schwarz inequality, $(t-t'')^2\le\int_{t''}^tg\int_{t''}^tg^{-1}$, so
+\[
+F(t)\le\int_{t''}^tf+\frac1{\mu(t-t'')^2}\int_{t''}^t\bigl(\|Az\|^2+\delta\bigr).
+\]
+Letting $\delta\downarrow0$ proves the claim.
+
+(ii) For $T>t$, integrating $F'\le-\mu\|z\|^2+f$ gives $\mu\int_t^T\|z\|^2\le F(t)-F(T)+\int_t^Tf$. As $T\to\infty$, $F(T)\to0$ because $z(T)\to0$. Hence $\mu\int_t^\infty\|z\|^2\le F(t)+\int_t^\infty f$, and (i) completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:energyk}
+Let $A$, $\cG$ and $x$ be as in Lemma~\ref{lem:NZcons}, let $\gamma:=\sup_z\|D\cG(z)\|$, and put $I_k(t):=\int_t^\infty\|z_k\|^2$. Then for $k\ge1$ and $0<t_0\le t''<t$,
+\begin{equation}\label{eq:energyk}
+(1-\gamma)^2I_k(t)\le\int_{t''}^\infty\|R_k\|^2+\frac1{(t-t'')^2}\int_{t''}^t\|Az_k\|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $F:=\ip{Az_k}{z_k}$ is $C^1$, and $F'=2\ip{Az_{k+1}}{z_k}$ because $A$ is self-adjoint. By \eqref{eq:diffeq} and $\ip{D\cG(x)z_k}{z_k}\le\gamma\|z_k\|^2$,
+\[
+F'\le-2(1-\gamma)\|z_k\|^2+2\|R_k\|\,\|z_k\|\le-(1-\gamma)\|z_k\|^2+\frac{\|R_k\|^2}{1-\gamma}.
+\]
+Lemma~\ref{lem:energy} on $[t_0,\infty)$, with $z=z_k$, $\mu=1-\gamma$ and $f=\|R_k\|^2/(1-\gamma)$, applies by Lemma~\ref{lem:NZcons}(c) and the properties of $R_k$ stated after \eqref{eq:diffeq}. Multiplying the resulting inequality by $1-\gamma$ gives \eqref{eq:energyk}.
+\end{proof}
+
+\begin{lemma}\label{lem:interp}
+In the setting of Lemma~\ref{lem:energyk}, $\|z_a(t)\|^2\le2\,I_a(t)^{1/2}I_{a+1}(t)^{1/2}$ for all $a\ge0$ and $t>0$.
+\end{lemma}
+
+\begin{proof}
+Since $z_a(T)\to0$ as $T\to\infty$, we have $\|z_a(t)\|^2=-\int_t^\infty\frac{d}{d\tau}\|z_a(\tau)\|^2\,d\tau=-2\int_t^\infty\ip{z_a}{z_{a+1}}$, and the claim follows from the Cauchy--Schwarz inequality.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{s:A}
+Throughout this section, $A$, $\cG$, $x$, $\overline B$, $C_\cG$, $\rho$, $\eps$, $\gamma$, $K$, $\zeta$ and $Q$ are as in Theorem~\ref{thm:A}, and $x$ is identified with its $C^\infty$ representative. We may assume $\eps>0$, since otherwise $x=0$. We use the notation $z_k$, $c_k$, $R_k$ and $I_k$ of Section~\ref{s:prelim}. By Lemma~\ref{lem:NZcons}(a), $x(t)\in\overline B$ and $\|x(t)\|\le\eps$ for every $t>0$; so \eqref{eq:analytic} applies at every point $x(t)$. All numerical inequalities below are proved by hand. A short script that confirms their arithmetic, together with its output, is included in the directory \nolinkurl{code/} that accompanies the source of this paper.
+
+\subsection{Notation and the first derivative}
+Fix a base point $t_0>0$. For $t>t_0$ and $\tau>t_0$ we write $s:=t-t_0$ and $u:=\tau-t_0$. Put
+\[
+\iota_k(t):=\frac{I_k(t)^{1/2}}{k!},\qquad r_j(\tau):=\frac{1}{j!}\Bigl(\int_\tau^\infty\|R_j\|^2\Bigr)^{1/2},\qquad b_k:=\eps K\,Q^{k-1}k^{-2},\qquad m_a:=\bigl(2(a+1)\,b_a\,b_{a+1}\bigr)^{1/2}.
+\]
+These quantities are finite by Lemma~\ref{lem:NZcons}(c) and the remarks after \eqref{eq:diffeq}. Explicitly,
+\begin{equation}\label{eq:ma}
+m_a=\sqrt2\,\eps K\,Q^{a-\frac12}a^{-1}(a+1)^{-1/2}\le\sqrt2\,\eps K\,Q^{a-\frac12}a^{-3/2}.
+\end{equation}
+For $k\ge1$ consider the statement
+\[
+(H_k)\qquad \iota_k(t)\le b_k\,(t-t_0)^{-k+\frac12}\quad\text{for all }t>t_0 .
+\]
+\emph{Pointwise bounds.} By Lemma~\ref{lem:interp},
+\[
+\|c_a(\tau)\|^2=\frac{\|z_a(\tau)\|^2}{a!^2}\le\frac{2I_a(\tau)^{1/2}I_{a+1}(\tau)^{1/2}}{a!^2}=2(a+1)\,\iota_a(\tau)\,\iota_{a+1}(\tau).
+\]
+Hence, if $(H_a)$ and $(H_{a+1})$ hold, then
+\begin{equation}\label{eq:pointwise}
+\|c_a(\sigma)\|\le m_a\,(\sigma-t_0)^{-a}\le m_a\,u^{-a}\qquad(\sigma\ge\tau>t_0).
+\end{equation}
+\emph{The case $k=1$.} Since $R_1=0$, \eqref{eq:energyk} with $t''=t_0$ gives $(1-\gamma)^2I_1(t)\le s^{-2}\int_{t_0}^t\|Az_1\|^2$. By \eqref{eq:diffeq}, the mean value inequality and $\cG(0)=0$, we have $\|Az_1\|=\|-x+\cG(x)\|\le(1+\gamma)\|x\|\le(1+\gamma)\eps$. So $\int_{t_0}^t\|Az_1\|^2\le(1+\gamma)^2\eps^2s$, and $\iota_1(t)\le K\eps s^{-1/2}=b_1s^{-1/2}$. This is $(H_1)$.
+
+\subsection{The nonlinear remainder}
+\begin{lemma}\label{lem:S}
+For $j\ge2$ and $2\le l\le j$, and for $a\in\Comp(j,l)$, let $i_*(a)$ be the smallest index $i$ with $a_i=\max_{i'}a_{i'}$. Then
+\[
+S(j,l):=\sum_{a\in\Comp(j,l)}a_{i_*(a)}^{-2}\prod_{i\ne i_*(a)}a_i^{-3/2}\le l^3\,\zeta^{\,l-1}\,j^{-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $a_{i_*(a)}\ge j/l$, we have $a_{i_*(a)}^{-2}\le l^2j^{-2}$. For a fixed index $i\in\{1,\dots,l\}$, the map $a\mapsto(a_{i'})_{i'\ne i}$ is injective on $\Comp(j,l)$, because $a_i$ is determined by the other entries. Hence $\sum_{a:\,i_*(a)=i}\prod_{i'\ne i}a_{i'}^{-3/2}\le\bigl(\sum_{n\ge1}n^{-3/2}\bigr)^{l-1}=\zeta^{l-1}$. Summing over the $l$ possible values of $i$ gives the claim.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:theta}
+\theta:=\frac{\sqrt2\,\zeta\,\eps K}{\rho\sqrt Q},\qquad \eta:=\frac{10\,\theta\,C_\cG}{\rho}.
+\end{equation}
+
+\begin{lemma}\label{lem:R}
+Let $j\ge2$ and $\tau>t_0$, and suppose that $\theta\le\frac1{16}$. Assume that $(H_a)$ holds for every $a\le j-1$ and that \eqref{eq:pointwise} holds for every $a\le j/2$. Then
+\[
+r_j(\tau)\le\eta\,b_j\,u^{-j+\frac12}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Rk} and \eqref{eq:analytic}, for $\sigma>t_0$,
+\[
+\frac{\|R_j(\sigma)\|}{j!}\le\sum_{l=2}^j\frac{C_\cG\,l!\,\rho^{-l}}{l!}\sum_{a\in\Comp(j,l)}\prod_{i=1}^l\|c_{a_i}(\sigma)\|=C_\cG\sum_{l=2}^j\rho^{-l}\sum_{a\in\Comp(j,l)}\prod_{i=1}^l\|c_{a_i}(\sigma)\|.
+\]
+Fix $a\in\Comp(j,l)$ with $l\ge2$, and let $i_*=i_*(a)$. Then $a_{i_*}\le j-1$, and every other entry satisfies $a_i\le\min\{a_{i_*},j-a_{i_*}\}\le j/2$. We bound the factors with $i\ne i_*$ by \eqref{eq:pointwise} on $(\tau,\infty)$, and we take the $L^2((\tau,\infty))$ norm of the remaining factor, which is $\iota_{a_{i_*}}(\tau)$, using $(H_{a_{i_*}})$:
+\[
+\Bigl\|\prod_{i=1}^l\|c_{a_i}\|\Bigr\|_{L^2(\tau,\infty)}\le\iota_{a_{i_*}}(\tau)\prod_{i\ne i_*}m_{a_i}u^{-a_i}\le b_{a_{i_*}}\prod_{i\ne i_*}m_{a_i}\cdot u^{-j+\frac12}.
+\]
+By the definition of $b_a$, by \eqref{eq:ma}, and since $\sum_ia_i=j$,
+\[
+b_{a_{i_*}}\prod_{i\ne i_*}m_{a_i}\le\eps K\,(\sqrt2\,\eps K)^{l-1}\,Q^{\,j-1-\frac{l-1}2}\,a_{i_*}^{-2}\prod_{i\ne i_*}a_i^{-3/2}=b_j\,j^2\Bigl(\frac{\sqrt2\,\eps K}{\sqrt Q}\Bigr)^{l-1}a_{i_*}^{-2}\prod_{i\ne i_*}a_i^{-3/2}.
+\]
+Summing over $a\in\Comp(j,l)$ with Lemma~\ref{lem:S} and then over $l$, and using Minkowski's inequality, we get
+\[
+r_j(\tau)\le C_\cG\,b_j\,u^{-j+\frac12}\sum_{l=2}^j\rho^{-l}\Bigl(\frac{\sqrt2\,\eps K}{\sqrt Q}\Bigr)^{l-1}l^3\zeta^{l-1}=\frac{C_\cG}{\rho}\,b_j\,u^{-j+\frac12}\sum_{l=2}^jl^3\theta^{l-1}.
+\]
+For $0\le\theta\le\frac1{16}$ we have $\sum_{l\ge2}l^3\theta^{l-1}\le\theta\sum_{l\ge2}l^3\,16^{-(l-2)}$, and $\sum_{l\ge2}l^3x^{l-2}=\bigl((1+4x+x^2)(1-x)^{-4}-1\bigr)/x$, which equals $9.9716\ldots\le10$ at $x=\frac1{16}$. Hence $r_j(\tau)\le10\,\theta\,C_\cG\rho^{-1}b_ju^{-j+\frac12}=\eta\,b_j\,u^{-j+\frac12}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Q}
+The number $Q$ defined in \eqref{eq:Q} satisfies
+\[
+\text{(Q1) } Q\ge40;\qquad \text{(Q2) } \theta\le\tfrac1{16};\qquad \text{(Q3) } \eta\le\tfrac18;\qquad \text{(Q4) } Q\ge\frac{256\,C_\cG^2\eps^2K^2}{(1-\gamma)^2\rho^4}.
+\]
+\end{lemma}
+
+\begin{proof}
+(Q1) is clear. By \eqref{eq:theta}, (Q2) is equivalent to $Q\ge512\,\zeta^2K^2\eps^2/\rho^2$, and (Q3) is equivalent to $Q\ge12800\,\zeta^2K^2\eps^2C_\cG^2/\rho^4$. Both follow from \eqref{eq:Q}, since $(1+C_\cG/\rho)^2\ge1$ and $(1+C_\cG/\rho)^2\ge(C_\cG/\rho)^2$. Finally, (Q4) follows from the inequality in (Q3), because $12800\,\zeta^2>87000>256\cdot\frac{16}9\ge256\,(1-\gamma)^{-2}$ for $\gamma\le\frac14$.
+\end{proof}
+
+\subsection{The second derivative}\label{ss:k2}
+Let $N:=\sup_{\sigma>t_0}(\sigma-t_0)^{3/2}\iota_2(\sigma)$. Then $N<\infty$: the function $\iota_2$ is nonincreasing and $\iota_2(t_0)<\infty$, and $\iota_2(\sigma)^2\le Ce^{-c\sigma}$ for $\sigma\ge1$ by Lemma~\ref{lem:NZcons}(c). Let $t>t_0$ and take $t''=t-s/2$ in \eqref{eq:energyk}, so that $t''-t_0=s/2$. Since $R_1=0$, \eqref{eq:diffeq} gives $Az_2=-z_1+D\cG(x)z_1$, hence $\|Az_2\|\le(1+\gamma)\|z_1\|$ and $(t-t'')^{-2}\int_{t''}^t\|Az_2\|^2\le4s^{-2}(1+\gamma)^2I_1(t'')$. Dividing \eqref{eq:energyk} by $2!^2=4$ and using $(H_1)$ at $t''$, we get
+\begin{equation}\label{eq:k2a}
+(1-\gamma)^2\iota_2(t)^2\le r_2(t'')^2+s^{-2}(1+\gamma)^2\iota_1(t'')^2,\qquad \iota_1(t'')^2\le b_1^2\,(s/2)^{-1}.
+\end{equation}
+Next, $R_2=D^2\cG(x)[z_1,z_1]$ by \eqref{eq:Rk}, and $\|D^2\cG(x)\|\le2C_\cG\rho^{-2}$ by \eqref{eq:analytic}. Hence, for $\tau>t_0$,
+\[
+r_2(\tau)\le\tfrac12\cdot2C_\cG\rho^{-2}\Bigl(\int_\tau^\infty\|z_1\|^4\Bigr)^{1/2}\le C_\cG\rho^{-2}\sup_{\sigma\ge\tau}\|z_1(\sigma)\|\;\iota_1(\tau).
+\]
+By Lemma~\ref{lem:interp}, $(H_1)$ and the definition of $N$, $\|z_1(\sigma)\|^2\le2\iota_1(\sigma)\cdot2\iota_2(\sigma)\le4b_1N(\sigma-t_0)^{-2}$. Together with $(H_1)$ this gives $r_2(\tau)\le2C_\cG\rho^{-2}b_1^{3/2}N^{1/2}u^{-3/2}$. At $\tau=t''$, where $u=s/2$, \eqref{eq:k2a} becomes
+\[
+(1-\gamma)^2\iota_2(t)^2\le\bigl(32\,C_\cG^2\rho^{-4}b_1^3N+2(1+\gamma)^2b_1^2\bigr)s^{-3}.
+\]
+Multiplying by $s^3$ and taking the supremum over $t>t_0$, we obtain $(1-\gamma)^2N^2\le\alpha N+\beta$ with $\alpha:=32\,C_\cG^2\rho^{-4}b_1^3$ and $\beta:=2(1+\gamma)^2b_1^2$. Hence
+\[
+N\le\frac{\alpha}{(1-\gamma)^2}+\frac{\beta^{1/2}}{1-\gamma}=32\,\eps K\cdot\frac{C_\cG^2\eps^2K^2}{(1-\gamma)^2\rho^4}+\sqrt2\,\eps K^2 .
+\]
+By (Q4), the first term is at most $32\,\eps KQ/256=\eps KQ/8$. By (Q1) and $K\le\frac53$, we have $8\sqrt2K\le\frac{40\sqrt2}3<19<Q$, so the second term is at most $\eps KQ/8$. Therefore $N\le\eps KQ/4=b_2$, which is $(H_2)$.
+
+\subsection{Higher derivatives}\label{ss:k3}
+Let $k\ge3$ and assume $(H_a)$ for all $a\le k-1$. Let $t>t_0$ and take $t''=t-s/k$, so that $s'':=t''-t_0=s(k-1)/k$. By \eqref{eq:diffeq} at level $k-1\ge1$, $\|Az_k\|^2\le2(1+\gamma)^2\|z_{k-1}\|^2+2\|R_{k-1}\|^2$. Dividing \eqref{eq:energyk} by $k!^2$ and using $k^2(k-1)!^2=k!^2$, we get
+\begin{equation}\label{eq:k3a}
+(1-\gamma)^2\iota_k(t)^2\le r_k(t'')^2+2s^{-2}\bigl[(1+\gamma)^2\iota_{k-1}(t'')^2+r_{k-1}(t'')^2\bigr].
+\end{equation}
+Lemma~\ref{lem:R} applies to $r_k$ and to $r_{k-1}$, because $\theta\le\frac1{16}$ by (Q2), and because \eqref{eq:pointwise} for $a\le k/2$ needs only $(H_a)$ with $a\le\lfloor k/2\rfloor+1\le k-1$, as $k\ge3$. This gives $r_k(t'')\le\eta b_ks''^{-k+\frac12}$ and $r_{k-1}(t'')\le\eta b_{k-1}s''^{-k+\frac32}$, while $\iota_{k-1}(t'')\le b_{k-1}s''^{-k+\frac32}$ by $(H_{k-1})$. For $k\ge2$ the sequence $(k/(k-1))^{2k-1}$ is decreasing, with value $8\le2e^2$ at $k=2$, and the sequence $(k/(k-1))^{2k-3}$ is increasing with limit $e^2$. Indeed, with $y:=1/k$, the logarithms of these sequences are
+\[
+(2k-1)\log\frac k{k-1}=2+\sum_{n\ge2}\frac{n-1}{n(n+1)}\,y^n,\qquad (2k-3)\log\frac k{k-1}=2-2y-\sum_{n\ge2}\frac{n+3}{n(n+1)}\,y^n .
+\]
+Moreover $b_{k-1}/b_k=k^2/((k-1)^2Q)\le4/Q$. Hence
+\[
+(1-\gamma)^2\iota_k(t)^2\le e^2\,b_k^2\,s^{-2k+1}\Bigl[2\eta^2+\frac{32\bigl((1+\gamma)^2+\eta^2\bigr)}{Q^2}\Bigr]\le0.4642\,b_k^2\,s^{-2k+1},
+\]
+where the last inequality uses $\gamma\le\frac14$, $\eta\le\frac18$ (Q3) and $Q\ge40$ (Q1): at these extreme values the bracket times $e^2$ equals $0.46412\ldots$. Since $(1-\gamma)^2\ge\frac9{16}=0.5625$, $(H_k)$ follows. By induction, $(H_k)$ holds for every $k\ge1$.
+
+\subsection{Conclusion of the proof}\label{ss:conclusion}
+Let $k\ge1$. By \eqref{eq:pointwise}, which holds since $(H_k)$ and $(H_{k+1})$ hold, and by \eqref{eq:ma}, $\|x^{(k)}(t)\|=k!\,\|c_k(t)\|\le k!\,m_k(t-t_0)^{-k}\le\sqrt2\,\eps K\,k!\,Q^{k-\frac12}k^{-3/2}(t-t_0)^{-k}$ for $t>t_0$, and $(H_k)$ is the second bound in \eqref{eq:bounds} with $t-t_0$ in place of $t$. The constants do not depend on $t_0$, and letting $t_0\downarrow0$ gives \eqref{eq:bounds}.
+
+For the analyticity, put $M:=\sqrt2\,\eps KQ^{-1/2}$, so that $\|x^{(n)}(\sigma)\|/n!\le M(Q/\sigma)^n$ for $\sigma>0$ and $n\ge1$. Let $t>0$ and $|h|\le t/(4Q)$. For $\sigma$ between $t$ and $t+h$ we have $\sigma\ge t(1-\frac1{4Q})\ge\frac{159}{160}t$ by (Q1), so $Q|h|/\sigma\le\frac14\cdot\frac{160}{159}\le\frac12$. By \eqref{eq:taylor},
+\[
+\Bigl\|x(t+h)-\sum_{k=0}^{n-1}\frac{x^{(k)}(t)}{k!}h^k\Bigr\|\le\sup_{0\le\theta\le1}\|x^{(n)}(t+\theta h)\|\frac{|h|^n}{n!}\le M\,2^{-n}\longrightarrow0\qquad(n\to\infty).
+\]
+This completes the proof of Theorem~\ref{thm:A}.\qed
+
+\subsection{Remarks}
+\begin{remark}[Sharpness]\label{rem:sharp}
+Let $\HH=L^2(0,1)$, let $A$ be the operator of multiplication by the variable $s\in(0,1)$, and let $\cG=0$. For $x_0\in\HH$, the function $x(t)(s):=e^{-t/s}x_0(s)$ is a bounded weak solution with $\|x\|_{L^\infty}=\|x_0\|$, and $x^{(k)}(t)$ is the product of $x_0$ with the function $(-1/s)^ke^{-t/s}$. The supremum over $s\in(0,1)$ of $s^{-k}e^{-t/s}$ equals $(k/(et))^k$ if $k>t$ (it is attained at $s=t/k$). Hence, for $t>0$ and every integer $k>t$,
+\[
+\sup_{\|x_0\|\le1}\|x^{(k)}(t)\|=\Bigl(\frac{k}{et}\Bigr)^k\ge\frac{k!\,t^{-k}}{e\sqrt k},
+\]
+where we used $k!\le e\sqrt k\,(k/e)^k$. By \eqref{eq:bounds} with $\eps\le1$, $K=1$ and $Q=40$, the left-hand side is at most $\sqrt2\,k!\,40^{k-\frac12}k^{-3/2}t^{-k}$. So the bounds \eqref{eq:bounds} are optimal up to a factor $C^kk^{O(1)}$. Moreover, for $x_0\equiv1$ the radius of convergence of the Taylor series of $x$ at $t$ equals $t$. Indeed, $\|x^{(k)}(t)\|\le(k/(et))^k$ for $k>t$, while integrating $s^{-2k}e^{-2t/s}$ over $s\in[t/k,\,t(k+1)/k^2]$, where $s^{-k}\ge e^{-1}(k/t)^k$ and $e^{-t/s}\ge e^{-k}$, gives $\|x^{(k)}(t)\|\ge e^{-1}(k/(et))^k\,t^{1/2}k^{-1}$ for $k$ large; since $(k!)^{1/k}\sim k/e$, the Cauchy--Hadamard formula gives the radius $t$. Thus the radius $t/(4Q)$ in Theorem~\ref{thm:A} is optimal up to the factor $4Q$.
+\end{remark}
+
+\begin{remark}[Examples of \eqref{eq:analytic}]\label{rem:holo}
+Let $\HH_\C$ be the complexification of $\HH$. Suppose that there are $R>0$ and $M\ge0$ such that for every $z\in\overline B$ and every unit vector $h\in\HH$, the map $\lambda\mapsto\cG(z+\lambda h)$, $\lambda\in\R$, extends to a holomorphic map from the disc $\{\lambda\in\C:|\lambda|<R\}$ to $\HH_\C$ with norm at most $M$. Then \eqref{eq:analytic} holds with $C_\cG=M$ and $\rho=R/e$. Indeed, the Cauchy estimates on the discs give $\|D^l\cG(z)[h,\dots,h]\|\le M\,l!\,R^{-l}$ for unit vectors $h$. By the polarization formula
+\[
+T[h_1,\dots,h_l]=\frac1{2^l\,l!}\sum_{\epsilon\in\{-1,1\}^l}\epsilon_1\cdots\epsilon_l\,T\bigl[\epsilon_1h_1+\dots+\epsilon_lh_l,\dots,\epsilon_1h_1+\dots+\epsilon_lh_l\bigr],
+\]
+valid for every symmetric $l$-linear map $T$, the norm of $T$ is at most $\frac{l^l}{l!}\sup_{\|h\|\le1}\|T[h,\dots,h]\|$, and $l^l/l!\le e^l$. Polynomial maps are treated directly in Remark~\ref{rem:poly}.
+\end{remark}
+
+\begin{remark}[The range of $\gamma$]\label{rem:gamma}
+By \cite[Remark~1.2]{NZ}, the constant $\frac14$ in \eqref{eq:NZhyp} can be replaced by any $\gamma<1$; only a sketch of the necessary changes is given there. The proof of Theorem~\ref{thm:A} uses Theorem~\ref{thm:NZ} only through Lemma~\ref{lem:NZcons}, that is, only qualitatively, and it uses $\gamma\le\frac14$ only through the numerical inequalities $(1-\gamma)^{-2}\le\frac{16}9$ (Lemma~\ref{lem:Q}), $K\le\frac53$ (Section~\ref{ss:k2}) and the final inequality of Section~\ref{ss:k3}. For a given $\gamma<1$, these can be restored by enlarging the numerical constants in \eqref{eq:Q} in a way that depends on $\gamma$. Thus, if the conclusions of Theorem~\ref{thm:NZ} hold for some $\gamma\in(\frac14,1)$, as asserted in \cite[Remark~1.2]{NZ}, then Theorem~\ref{thm:A} and its corollaries hold for that $\gamma$ with a larger constant $Q$. Since \cite{NZ} gives only a sketch, we state all our results that depend on \cite{NZ} under \eqref{eq:NZhyp}.
+\end{remark}
+
+\section{Backward uniqueness for analytic nonlinearities}\label{s:B}
+
+\begin{lemma}\label{lem:identity}
+Let $J\subseteq\R$ be an open interval and let $y\colon J\to\HH$ be real-analytic. If $y$ vanishes on a nonempty open subinterval of $J$, then $y=0$ on $J$.
+\end{lemma}
+
+\begin{proof}
+Let $Z:=\{t\in J:\ y^{(k)}(t)=0\text{ for all }k\ge0\}$. Then $Z$ is closed in $J$, since each $y^{(k)}$ is continuous; it is open, since for $t\in Z$ the Taylor series shows that $y$ vanishes near $t$, and then so do all its derivatives; and it is nonempty by assumption. As $J$ is connected, $Z=J$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+By Theorem~\ref{thm:NZ}, the solutions $x_1$ and $x_2$ coincide almost everywhere with $C^\infty$ functions on $(0,\infty)$, and these agree on $(t',\infty)$, being continuous and equal almost everywhere there. By Theorem~\ref{thm:A}, both are real-analytic on $(0,\infty)$, and Lemma~\ref{lem:identity} applied to their difference gives $x_1=x_2$ on $(0,\infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:Bprime}]
+By Lemma~\ref{lem:NZcons}(c), $x_i(t)\to0$ as $t\to\infty$, so $T_*<\infty$. Let $t_0>T_*$. By the definition of $T_*$, we have $\|x_i(t)\|\le r$ for all $t\ge t_0$ and $i=1,2$. The functions $y_i:=x_i(\cdot+t_0)$ are bounded weak $L^2_\loc$ solutions of \eqref{eq:main} on $(0,\infty)$ with values in $\overline B$. By Theorem~\ref{thm:A}, $y_1$ and $y_2$ are real-analytic on $(0,\infty)$, and they agree on $(\max\{t'-t_0,0\},\infty)$. By Lemma~\ref{lem:identity}, $y_1=y_2$ on $(0,\infty)$, that is, $x_1=x_2$ on $(t_0,\infty)$. Letting $t_0\downarrow T_*$ gives $x_1=x_2$ on $(T_*,\infty)$. If $\|x_i\|_{L^\infty}\le r$ for $i=1,2$, then $\|x_i(t)\|\le r$ for all $t>0$ by Lemma~\ref{lem:NZcons}(a), so $T_*=0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:C}]
+Let $\eps_0:=\max_i\esssup_{t>0}\|x_i(t)\|<r_1$. If $2r_1=r_0$, we replace $r_1$ by a number in $(\eps_0,r_1)$; all the properties of $r_1$ used below are preserved, and now $2r_1<r_0$.
+
+Write $\cG_0(z)=Lz+\cN(z)$ with $L:=D\cG_0(0)$. Then $\cN(0)=0$, $D\cN(0)=0$ and $D^2\cN=D^2\cG_0$, so $\|D^2\cN(z)\|\le2C_\cG\rho^{-2}$ on $U_0$. By Taylor's formula along the segment $[0,z]\subseteq U_0$,
+\[
+\|D\cN(z)\|\le2C_\cG\rho^{-2}\|z\|,\qquad\|\cN(z)\|\le C_\cG\rho^{-2}\|z\|^2\qquad(z\in U_0).
+\]
+Choose $\chi\in C^\infty(\R)$ with $0\le\chi\le1$, $\chi=1$ on $(-\infty,1]$, $\chi=0$ on $[4,\infty)$ and $|\chi'|\le\frac12$; this is possible because the interval $[1,4]$ has length $3>2$. Put $\varphi(z):=\chi(\|z\|^2/r_1^2)$ and
+\[
+\widetilde\cG(z):=Lz+\varphi(z)\cN(z)\quad(z\in U_0),\qquad \widetilde\cG(z):=Lz\quad(\|z\|\ge r_0).
+\]
+Since $\varphi=0$ on $\{\|z\|\ge2r_1\}$ and $2r_1<r_0$, the map $\widetilde\cG$ equals $Lz$ on the open set $\{\|z\|>2r_1\}$, which together with $U_0$ covers $\HH$; so $\widetilde\cG\in C^\infty(\HH;\HH)$. All derivatives of $\widetilde\cG$ of order at least $2$ vanish outside $\{\|z\|\le2r_1\}$, and on this set they are bounded, by the Leibniz rule: the derivatives of $\varphi$ are bounded there, and so are those of $\cN$, by the hypothesis and the two estimates above. Moreover $\widetilde\cG(0)=0$. On $\{\|z\|\le2r_1\}$ we have $\|D\varphi(z)\|=|\chi'(\|z\|^2/r_1^2)|\cdot2\|z\|/r_1^2\le2/r_1$, hence
+\[
+\|D\widetilde\cG(z)\|\le\ell_0+\frac2{r_1}\,C_\cG\rho^{-2}(2r_1)^2+2C_\cG\rho^{-2}(2r_1)=\ell_0+12\,C_\cG\rho^{-2}r_1\le\frac14,
+\]
+by the definition of $r_1$; elsewhere $\|D\widetilde\cG(z)\|=\|L\|=\ell_0$. So $\widetilde\cG$ satisfies \eqref{eq:NZhyp}.
+
+Since $\varphi=1$ on the open ball $\{\|z\|<r_1\}$, we have $\widetilde\cG=\cG_0$ there, and hence $D^l\widetilde\cG=D^l\cG_0$ there for all $l$. As $\|x_i(t)\|\le\eps_0<r_1$ for almost every $t$, each $x_i$ is a weak $L^2_\loc$ solution of $\frac{d}{dt}(Ax)=-x+\widetilde\cG(x)$, it lies in $L^\infty$, and $\widetilde\cG$ satisfies \eqref{eq:analytic} on the closed ball $\{\|z\|\le\eps_0\}$, with the given $C_\cG$ and $\rho$. Corollary~\ref{cor:B} applies to $\widetilde\cG$, $x_1$ and $x_2$.
+
+For the bilinear model, $\cG_0(z)=B(z,z)$ is defined on $U_0=\HH$ ($r_0=\infty$), $D\cG_0(z)h=B(z,h)+B(h,z)$, so $\ell_0=0$, $D^2\cG_0(z)[h,k]=B(h,k)+B(k,h)$ has norm at most $2\|B\|=\|B\|\cdot2!\cdot1^{-2}$, and $D^l\cG_0=0$ for $l\ge3$. So the hypotheses hold with $C_\cG=\|B\|$ and $\rho=1$, and $r_1=\frac14/(12\|B\|)=1/(48\|B\|)$.
+\end{proof}
+
+\begin{remark}[Small tails]\label{rem:tails}
+Let $A$, $\cG_0$ and $r_1$ be as in Corollary~\ref{cor:C}, and let $x_1,x_2$ be weak $L^2_\loc$ solutions of $\frac{d}{dt}(Ax)=-x+\cG_0(x)$ on $(0,\infty)$ with $\|x_i(t)\|<r_0$ for almost every $t$, which agree almost everywhere on $(t',\infty)$. If $0<T<t'$ and $\esssup_{t>T}\|x_i(t)\|<r_1$ for $i=1,2$, then $x_1=x_2$ almost everywhere on $(T,\infty)$. Indeed, for $t_0\in(T,t')$ the functions $x_i(\cdot+t_0)$ satisfy the hypotheses of Corollary~\ref{cor:C}, with $t'-t_0$ in place of $t'$, so $x_1=x_2$ almost everywhere on $(t_0,\infty)$; now let $t_0\downarrow T$. For the abstract bilinear model \eqref{eq:bilinear} this applies to solutions of arbitrary size whose tails are smaller than $1/(48\|B\|)$.
+\end{remark}
+
+\begin{remark}[Polynomial nonlinearities]\label{rem:poly}
+Let $\cG_0(z)=\sum_{m=1}^{m_0}B_m[z,\dots,z]$, where each $B_m$ is a bounded $m$-linear map, not necessarily symmetric, and $\|B_1\|<\frac14$. For every $l\ge1$, $D^l\cG_0(z)[h_1,\dots,h_l]$ is the sum over $m\ge l$ and over all injective maps $\{1,\dots,l\}\to\{1,\dots,m\}$ of the terms obtained by inserting $h_1,\dots,h_l$ into the corresponding slots of $B_m$ and $z$ into the other slots. There are $m!/(m-l)!$ such maps, so for $\|z\|<r_0<\infty$,
+\[
+\|D^l\cG_0(z)\|\le\sum_{m=l}^{m_0}\frac{m!}{(m-l)!}\|B_m\|\,r_0^{m-l}=l!\,r_0^{-l}\sum_{m=l}^{m_0}\binom ml\|B_m\|\,r_0^m\le l!\,r_0^{-l}\sum_{m=1}^{m_0}2^m\|B_m\|\,r_0^m .
+\]
+So the hypotheses of Corollary~\ref{cor:C} hold on $U_0=\{\|z\|<r_0\}$, for every $r_0\in(0,\infty)$, with $\ell_0=\|B_1\|$, $\rho=r_0$ and $C_\cG=\sum_m2^m\|B_m\|\,r_0^m$ (if $C_\cG=0$, then $\cG_0=0$, and Theorem~\ref{thm:L} applies).
+\end{remark}
+
+\section{Linear nonlinearities}\label{s:L}
+We use the following case of the Phragm\'en--Lindel\"of principle; see, for instance, \cite[Chapter~4, \S3]{SS}. We include the short proof.
+
+\begin{lemma}\label{lem:PL}
+Let $0<\omega<\pi$, let $\Sigma\subseteq\C$ be a closed sector with vertex $0$ and opening $\omega$, and let $F\colon\Sigma\to\C$ be continuous on $\Sigma$ and holomorphic in its interior. Suppose that $|F|\le M$ on $\partial\Sigma$ and $|F(\zeta)|\le Ce^{c|\zeta|}$ on $\Sigma$, for some constants $M,C,c\ge0$. Then $|F|\le M$ on $\Sigma$.
+\end{lemma}
+
+\begin{proof}
+After a rotation, $\Sigma=\{0\}\cup\{z\ne0:\ |\arg z|\le\omega/2\}$. Fix $\alpha\in(1,\pi/\omega)$ and $\epsilon>0$, and let $F_\epsilon(z):=F(z)\exp(-\epsilon z^\alpha)$, with the principal branch of $z^\alpha$, which is continuous on $\Sigma$ and holomorphic in its interior. For $z\in\Sigma\setminus\{0\}$ we have $|\arg z^\alpha|\le\alpha\omega/2<\pi/2$, so $\operatorname{Re}z^\alpha\ge c_\alpha|z|^\alpha$ with $c_\alpha:=\cos(\alpha\omega/2)>0$. Hence $|F_\epsilon|\le|F|\le M$ on $\partial\Sigma$, and $|F_\epsilon(z)|\le C\exp(c|z|-\epsilon c_\alpha|z|^\alpha)\to0$ as $|z|\to\infty$ in $\Sigma$. Choose $R_0>0$ such that $|F_\epsilon|\le M$ on $\Sigma\cap\{|z|\ge R_0\}$. For $R\ge R_0$, the maximum principle on the bounded region $\Sigma\cap\{|z|<R\}$, whose boundary consists of two segments in $\partial\Sigma$ and an arc of the circle $\{|z|=R\}$, gives $|F_\epsilon|\le M$ on $\Sigma\cap\{|z|\le R\}$. Hence $|F_\epsilon|\le M$ on $\Sigma$, and letting $\epsilon\to0$ gives $|F|\le M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:L}]
+Put $\ell:=\|L\|<1$. Let $\HH_\C=\HH\oplus i\HH$ be the complexification of $\HH$, with the inner product that is linear in the first variable, and extend $A$ and $L$ complex-linearly. The extension of $A$ is self-adjoint, and $\|L(u+iv)\|^2=\|Lu\|^2+\|Lv\|^2\le\ell^2\|u+iv\|^2$, so the extension of $L$ has norm $\ell$. Regarded as an $\HH_\C$-valued function, $e$ is still a weak solution. We keep the notation $\HH$, $A$ and $L$ for the complexified objects. Fix $a\in(0,t'/2)$. We show that $e=0$ almost everywhere on $(2a,\infty)$; since $a$ is arbitrary, this proves the theorem.
+
+\emph{Step 1 (localization).} Choose $\psi\in C^\infty(\R)$ with $\psi=0$ on $(-\infty,a]$ and $\psi=1$ on $[2a,\infty)$. We use the continuous representative of $Ae$ on $(0,\infty)$; it vanishes on $[t',\infty)$, since $Ae=0$ almost everywhere there. Put $w:=\psi e$ on $(0,\infty)$ and $w:=0$ on $(-\infty,0]$. Then $w\in L^2(\R;\HH)$ vanishes outside $[a,t']$. The function $Aw=\psi\,Ae$, extended by $0$, is absolutely continuous on $\R$, vanishes outside $[a,t']$, and has derivative $\psi'Ae+\psi(Ae)'\in L^2(\R;\HH)$. By the equation, $\psi(Ae)'=-\psi e+\psi Le=-w+Lw$, so
+\begin{equation}\label{eq:loc}
+(Aw)'+(I-L)w=f,\qquad f:=\psi'\,Ae,
+\end{equation}
+where $f$ is continuous and vanishes outside $[a,2a]$.
+
+\emph{Step 2 (Fourier--Laplace transform).} For $\zeta\in\C$ put $\hat w(\zeta):=\int_\R w(t)e^{-i\zeta t}\,dt$, and define $\hat f$ in the same way. Since $w$ and $f$ are integrable and vanish outside bounded intervals, the functions $\zeta\mapsto\ip{\hat w(\zeta)}{h}$ and $\zeta\mapsto\ip{\hat f(\zeta)}{h}$ are entire for every $h\in\HH$. Integration by parts, which is legitimate because $Aw$ is absolutely continuous with compact support, gives $\int_\R(Aw)'(t)e^{-i\zeta t}\,dt=i\zeta A\hat w(\zeta)$. So \eqref{eq:loc} gives
+\begin{equation}\label{eq:transformed}
+(I+i\zeta A-L)\,\hat w(\zeta)=\hat f(\zeta)\qquad(\zeta\in\C).
+\end{equation}
+Since $|e^{-i\zeta t}|=e^{t\operatorname{Im}\zeta}$, we have, for $\operatorname{Im}\zeta\ge0$,
+\begin{equation}\label{eq:growth}
+\|\hat w(\zeta)\|\le\|w\|_{L^1}\,e^{t'\operatorname{Im}\zeta},\qquad \|\hat f(\zeta)\|\le\|f\|_{L^1}\,e^{2a\operatorname{Im}\zeta}.
+\end{equation}
+
+\emph{Step 3 (a resolvent bound in a double sector).} Let $\zeta=|\zeta|e^{i\phi}\ne0$. The operator $I+i\zeta A$ is normal, and by the spectral mapping theorem its spectrum is $\{1+i\zeta\lambda:\lambda\in\sigma(A)\}$, where $\sigma(A)\subseteq\R$. For real $\mu$,
+\[
+|1+i\mu e^{i\phi}|^2=(1-\mu\sin\phi)^2+\mu^2\cos^2\phi=1-2\mu\sin\phi+\mu^2\ge\cos^2\phi .
+\]
+For a normal operator, the norm of the inverse is the reciprocal of the distance from $0$ to the spectrum; so $\|(I+i\zeta A)^{-1}\|\le1/|\cos\phi|$ if $\cos\phi\ne0$. Fix $\delta>0$ with $\ell+\delta<1$, and let
+\[
+S_\delta:=\{0\}\cup\{\zeta\ne0:\ |\cos\arg\zeta|\ge\ell+\delta\}.
+\]
+For $\zeta\in S_\delta\setminus\{0\}$, writing $I+i\zeta A-L=(I+i\zeta A)\bigl(I-(I+i\zeta A)^{-1}L\bigr)$ and using a Neumann series, we get $\|(I+i\zeta A-L)^{-1}\|\le(|\cos\phi|-\ell)^{-1}\le\delta^{-1}$; for $\zeta=0$ the same bound holds, since $\|(I-L)^{-1}\|\le(1-\ell)^{-1}$. By \eqref{eq:transformed},
+\begin{equation}\label{eq:sector}
+\|\hat w(\zeta)\|\le\delta^{-1}\|\hat f(\zeta)\|\qquad(\zeta\in S_\delta).
+\end{equation}
+
+\emph{Step 4 (boundedness in the upper half-plane).} Put $V(\zeta):=e^{2ia\zeta}\hat w(\zeta)$ and $M:=\delta^{-1}\|f\|_{L^1}$. By \eqref{eq:sector} and \eqref{eq:growth}, $\|V(\zeta)\|\le e^{-2a\operatorname{Im}\zeta}\delta^{-1}\|f\|_{L^1}e^{2a\operatorname{Im}\zeta}=M$ for $\zeta\in S_\delta$ with $\operatorname{Im}\zeta\ge0$. The rest of the closed upper half-plane lies in the closed sector
+\[
+\Sigma:=\{0\}\cup\{\zeta\ne0:\ \phi_1\le\arg\zeta\le\pi-\phi_1\},\qquad \phi_1:=\arccos(\ell+\delta)\in\bigl(0,\tfrac\pi2\bigr),
+\]
+whose opening is $\pi-2\phi_1<\pi$ and whose boundary lies in $S_\delta\cap\{\operatorname{Im}\zeta\ge0\}$. On $\Sigma$, \eqref{eq:growth} gives $\|V(\zeta)\|\le\|w\|_{L^1}e^{(t'-2a)|\zeta|}$. For $h\in\HH$ with $\|h\|\le1$, Lemma~\ref{lem:PL} applied to $\zeta\mapsto\ip{V(\zeta)}{h}$ on $\Sigma$ gives $|\ip{V(\zeta)}{h}|\le M$ on $\Sigma$. Hence $\|V(\zeta)\|\le M$ whenever $\operatorname{Im}\zeta\ge0$.
+
+\emph{Step 5 (Liouville's theorem).} Let $W(t):=w(t+2a)$, so that $\hat W=V$ and $W$ vanishes outside $[-a,t'-2a]$. Write $W=W_-+W_+$ with $W_-:=W\mathbf 1_{(-\infty,0]}$ and $W_+:=W\mathbf 1_{(0,\infty)}$. For $\operatorname{Im}\zeta\ge0$ we have $\|\hat W_-(\zeta)\|\le\|W_-\|_{L^1}$, because $e^{t\operatorname{Im}\zeta}\le1$ for $t\le0$; hence $\|\hat W_+(\zeta)\|=\|V(\zeta)-\hat W_-(\zeta)\|\le M+\|W_-\|_{L^1}$. For $\operatorname{Im}\zeta\le0$ we have $\|\hat W_+(\zeta)\|\le\|W_+\|_{L^1}$, because $e^{t\operatorname{Im}\zeta}\le1$ for $t\ge0$. So for each $h\in\HH$ the entire function $\ip{\hat W_+}{h}$ is bounded, hence constant by Liouville's theorem. On the real line it is the Fourier transform of the function $\ip{W_+(\cdot)}{h}\in L^1(\R)\cap L^2(\R)$, so it belongs to $L^2(\R)$ by Plancherel's theorem. Hence the constant is $0$, and $\ip{W_+(t)}{h}=0$ for almost every $t$. Letting $h$ run through a countable dense subset of $\HH$, we get $W_+=0$ almost everywhere, that is, $w=0$ almost everywhere on $(2a,\infty)$. Since $w=e$ on $[2a,\infty)$, $e=0$ almost everywhere on $(2a,\infty)$.
+
+Finally, if $x_1,x_2$ are weak $L^2_\loc$ solutions of \eqref{eq:main} with $\cG=L$ that agree almost everywhere on $(t',\infty)$, then $e:=x_1-x_2$ satisfies the hypotheses of the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:Lscope}
+The proof uses only two properties of the equation: the operator $(I+i\zeta A-L)^{-1}$ is bounded in a double sector of positive opening around the real axis, and the coupling $L$ does not depend on time. Time-independence cannot simply be dropped: for time-dependent couplings that are only H\"older continuous in time, backward uniqueness fails already for positive compact $A$ and self-adjoint couplings of small norm; see Remark~\ref{rem:ML}(c).
+\end{remark}
+
+\section{Smooth counterexamples and a linear problem}\label{s:counter}
+In this section we record what Theorems~\ref{thm:A} and~\ref{thm:L} imply about a hypothetical counterexample to the Question.
+
+\begin{proposition}\label{prop:structure}
+Let $\cG\in C^\infty(\HH;\HH)$ satisfy \eqref{eq:NZhyp}, and let $\gamma:=\sup_z\|D\cG(z)\|$. Let $x_1,x_2\in L^\infty((0,\infty);\HH)$ be weak $L^2_\loc$ solutions of \eqref{eq:main}, identified with their $C^\infty$ representatives, such that $x_1=x_2$ on $(t',\infty)$ for some $t'>0$ but $x_1\ne x_2$. Let $t_*:=\inf\{\tau>0:\ x_1=x_2\text{ on }(\tau,\infty)\}$ and $e:=x_1-x_2$. Then $0<t_*\le t'$ and $x_1=x_2$ on $[t_*,\infty)$. Moreover:
+\begin{enumerate}
+\item[(a)] \emph{(Flat extinction.)} $e^{(k)}(t_*)=0$ for every $k\ge0$; hence $\|e(t)\|=o\bigl((t_*-t)^n\bigr)$ as $t\uparrow t_*$, for every $n$. On the other hand, $e$ does not vanish identically on any interval $(t_*-\delta,t_*)$ with $0<\delta<t_*$.
+\item[(b)] \emph{(No analyticity near the tail.)} Let $r_*:=\sup_{t\ge t_*}\|x_1(t)\|$. For every $r>r_*$ there are no constants $C_\cG\ge0$ and $\rho>0$ such that \eqref{eq:analytic} holds on $\{z:\|z\|\le r\}$. In particular, if $x_2=0$, then $r_*=0$, and $\cG$ satisfies \eqref{eq:analytic} on no closed ball centred at $0$.
+\item[(c)] \emph{(Smooth linearization.)} The function
+\[
+P(t):=\int_0^1D\cG\bigl(x_2(t)+\theta e(t)\bigr)\,d\theta
+\]
+belongs to $C^\infty((0,\infty);\cL(\HH))$, satisfies $\|P(t)\|\le\gamma\le\frac14$ for all $t$ and $P(t)=D\cG(x_1(t))$ for $t\ge t_*$, and
+\[
+\frac{d}{dt}(Ae)=-(I-P(t))\,e\qquad\text{on }(0,\infty).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $x_1\ne x_2$ are continuous, they differ on a nonempty open set, so $t_*>0$; clearly $t_*\le t'$. As $(t_*,\infty)$ is the union of the intervals $(\tau,\infty)$ over the admissible $\tau$, we have $x_1=x_2$ on $(t_*,\infty)$, and at $t_*$ by continuity.
+
+(a) All derivatives of $e$ vanish on $(t_*,\infty)$, hence at $t_*$ by continuity. By \eqref{eq:taylor} at $t_*$ with $n+1$ in place of $n$, $\|e(t)\|\le\sup_{[t,t_*]}\|e^{(n+1)}\|\,(t_*-t)^{n+1}/(n+1)!$ for $0<t<t_*$, which is $o((t_*-t)^n)$. If $e=0$ on $(t_*-\delta,t_*)$, then $e=0$ on $(t_*-\delta,\infty)$, contradicting the definition of $t_*$.
+
+(b) Let $r>r_*$. Since $\|x_i(t)\|\le r_*$ for $t\ge t_*$ and $i=1,2$, and the $x_i$ are continuous at $t_*$, there is $T\in(0,t_*)$ with $\|x_i(t)\|\le r$ for all $t\ge T$ and $i=1,2$. If \eqref{eq:analytic} held on $\{\|z\|\le r\}$, Corollary~\ref{cor:Bprime} would give $x_1=x_2$ on $(T,\infty)$, since the number $T_*$ defined there is at most $T$; this contradicts the definition of $t_*$. If $x_2=0$, then $x_1=0$ on $[t_*,\infty)$, so $r_*=0$.
+
+(c) For each $t$, the map $\theta\mapsto\cG(x_2(t)+\theta e(t))$ is $C^1$ with derivative $D\cG(x_2(t)+\theta e(t))e(t)$, so $\cG(x_1(t))-\cG(x_2(t))=P(t)e(t)$, and subtracting the equations for $x_1$ and $x_2$ (Lemma~\ref{lem:NZcons}(b) with $k=0$) gives the equation for $e$. Clearly $\|P(t)\|\le\gamma$, and $P(t)=D\cG(x_2(t))=D\cG(x_1(t))$ whenever $e(t)=0$, in particular for $t\ge t_*$. Since $D\cG\in C^\infty(\HH;\cL(\HH))$ and $(t,\theta)\mapsto x_2(t)+\theta e(t)$ is $C^\infty$, all $t$-derivatives of the integrand exist and are jointly continuous in $(t,\theta)$; differentiation under the integral sign shows that $P\in C^\infty((0,\infty);\cL(\HH))$.
+\end{proof}
+
+In general $P(t)$ is not self-adjoint, and $A$ may be indefinite.
+
+\begin{remark}[Finite-order extinction is impossible]\label{rem:finiteorder}
+Let $\gamma_0\in(0,1]$. The solution $x$ of \cite[Theorem~5.5]{Iv}, which together with the zero solution violates backward uniqueness for a Lipschitz nonlinearity with constant at most $\gamma_0$, satisfies $\|x(t)\|=\frac{\sqrt3}2\eps(1-t/t')^{256/\gamma_0^2}$ for $0\le t<t'$ and $x(t)=0$ for $t\ge t'$. By Proposition~\ref{prop:structure}(a), applied to $x_1=x$ and to the solution $x_2=0$, there is no $\cG$ satisfying \eqref{eq:NZhyp} for which $x$ is a solution. (This also follows directly from \cite[Theorem~1.3]{NZ}, since $x$ is not $C^\infty$ at $t'$.)
+\end{remark}
+
+By Proposition~\ref{prop:structure}(c), the Question reduces to the following linear problem, which we have not been able to solve.
+
+\begin{problem}\label{prob:ML}
+Let $A$ be a bounded self-adjoint operator on $\HH$, and let $P\in C^\infty((0,\infty);\cL(\HH))$ satisfy $\sup_{t>0}\|P(t)\|\le\frac14$. Let $e\in C^\infty((0,\infty);\HH)$ be bounded, satisfy $\frac{d}{dt}(Ae)=-(I-P(t))e$ on $(0,\infty)$, and vanish on $(t',\infty)$ for some $t'>0$. Must $e$ vanish identically?
+\end{problem}
+
+\begin{proposition}\label{prop:ML}
+\begin{enumerate}
+\item[(i)] If Problem~\ref{prob:ML} has a positive answer, then so does the Question of Section~\ref{ss:question}, for every bounded self-adjoint $A$ and every $\cG$ satisfying \eqref{eq:NZhyp}.
+\item[(ii)] Let $A$, $P$ and $e$ be as in Problem~\ref{prob:ML}, with $e\not\equiv0$, and let $t_*:=\inf\{\tau>0:\ e=0\text{ on }(\tau,\infty)\}$. Then $0<t_*\le t'$, and for every $\delta\in(0,t_*)$ the function $P$ is not constant on $(t_*-\delta,t_*)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $x_1,x_2$ be as in the Question. By Theorem~\ref{thm:NZ} we may take them in $C^\infty((0,\infty);\HH)$; then $e:=x_1-x_2$ is $C^\infty$ and bounded, and it vanishes on $(t',\infty)$. The proof of Proposition~\ref{prop:structure}(c), which does not use $x_1\ne x_2$, shows that $e$ satisfies the equation of Problem~\ref{prob:ML} with a coupling $P$ of class $C^\infty$ and norm at most $\frac14$. A positive answer to Problem~\ref{prob:ML} gives $e=0$.
+
+(ii) Since $e\not\equiv0$ is continuous, $t_*>0$, and $e=0$ on $[t_*,\infty)$ as in the proof of Proposition~\ref{prop:structure}. Suppose that $P=P_0$ on $(t_*-\delta,t_*)$ for some operator $P_0$, so that $\|P_0\|\le\frac14$. Then $(Ae)'=-(I-P_0)e$ on $(t_*-\delta,t_*)$, and also on $(t_*,\infty)$, where both sides vanish; by continuity it holds on $(t_*-\delta,\infty)$. The function $\tilde e(t):=e(t+t_*-\delta)$ is therefore a weak $L^2_\loc$ solution of $\frac{d}{dt}(A\tilde e)=-\tilde e+P_0\tilde e$ on $(0,\infty)$ that vanishes on $(\delta,\infty)$. By Theorem~\ref{thm:L}, $\tilde e=0$, that is, $e=0$ on $(t_*-\delta,\infty)$, which contradicts the definition of $t_*$.
+\end{proof}
+
+\begin{remark}\label{rem:ML}
+(a) Problem~\ref{prob:ML} is formally stronger than the Question, since a general family $P(t)$ need not be of the form $\int_0^1D\cG(x_2+\theta e)\,d\theta$ for an autonomous $\cG$. A negative answer to Problem~\ref{prob:ML} would therefore not by itself answer the Question.
+
+(b) Problem~\ref{prob:ML} has a positive answer if $P$ is constant, by Theorem~\ref{thm:L} (for every bounded self-adjoint $A$), and if $A\ge0$ is injective and every $P(t)$ is self-adjoint, by the frequency-function argument of \cite[Lemma~6.5]{Iv}, applied on $[t_0,t']$ for each $t_0\in(0,t')$; its hypothesis $\int_{t_0}^{t'}\|P'\|<\infty$ holds because $P'$ is continuous on $[t_0,t']$. For $A\ge0$ injective, the Question was reduced in \cite[\S7.3]{Iv} to a linear problem of the same type with $C^1$ couplings; Problem~\ref{prob:ML} is the analogous reduction for arbitrary bounded self-adjoint $A$, with the additional information that the coupling is $C^\infty$.
+
+(c) The regularity of the coupling in time matters. As explained in \cite[\S1.4]{Iv}, Miller's examples \cite{Mi2,Mi3} of non-unique continuation for parabolic equations can be written as nonzero solutions of $\frac{d}{dt}(Ax)=-x-M(t)x$ that vanish after a finite time, where $A$ is positive, compact and injective and $M(t)$ is self-adjoint of small norm, but only H\"older continuous in $t$. For parabolic operators, Osgood continuity in time of the coefficients is the sharp condition for backward uniqueness \cite{DP1}. By Proposition~\ref{prop:structure}(c), the couplings that arise under \eqref{eq:NZhyp} are $C^\infty$ in time, also at the extinction time.
+
+(d) Our methods do not reach Problem~\ref{prob:ML}: the proof of Theorem~\ref{thm:A} needs the analyticity of the nonlinearity, the proof of Theorem~\ref{thm:L} needs a time-independent coupling, and the argument of \cite[Lemma~6.5]{Iv} needs self-adjoint couplings and $A\ge0$.
+\end{remark}
+
+\section{Open problems}\label{s:open}
+\emph{General smooth nonlinearities.} The Question of Section~\ref{ss:question} remains open for general $\cG$ satisfying \eqref{eq:NZhyp}. It is answered positively if $A$ has closed range or $A\le0$ \cite[Theorem~1.3]{Iv}, if $A\ge0$ is injective and $D\cG(z)$ is self-adjoint for every $z$ \cite[Corollary~6.7]{Iv}, if $\cG$ is linear (Theorem~\ref{thm:L}), and if $\cG$ satisfies \eqref{eq:analytic} on a ball containing the values of both solutions (Corollaries~\ref{cor:B} and~\ref{cor:Bprime}). By Proposition~\ref{prop:ML}(i), a positive answer to Problem~\ref{prob:ML} would settle it.
+
+\emph{Intermediate regularity.} Can backward uniqueness fail for $\cG\in C^1$, or $\cG\in C^{1,\alpha}$, with $\sup\|D\cG\|\le\gamma<1$? This question is discussed in \cite[\S7.3]{Iv}. Our results do not apply, since \cite[Theorem~1.3]{NZ} requires $\cG\in C^\infty$.
+
+\emph{Quasi-analytic classes.} Do Theorem~\ref{thm:A} and Corollary~\ref{cor:B} extend to nonlinearities satisfying $\|D^l\cG(z)\|\le C\,M_l\,\rho^{-l}$ for a log-convex sequence $(M_l)$ that defines a quasi-analytic Denjoy--Carleman class? The identity theorem holds in such classes, but the proof of Lemma~\ref{lem:R} uses the factorial form of \eqref{eq:analytic} through a convergent geometric series, and an extension would need a finer estimate for compositions.
+
+\emph{Large solutions of the bilinear model.} Corollary~\ref{cor:C} and Remark~\ref{rem:tails} require the solutions of \eqref{eq:bilinear} to be smaller than $1/(48\|B\|)$, at least for large times. For larger solutions, \eqref{eq:NZhyp} cannot be arranged by a cut-off, and neither \cite[Theorem~1.3]{NZ} nor Theorem~\ref{thm:A} applies directly. Backward uniqueness for such solutions, which is the case relevant to the large-amplitude profiles that motivate \cite{NZ}, remains open. The constant $48$ is not optimized.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{99}
+
+\bibitem{AN1}
+S.~Agmon and L.~Nirenberg, \emph{Properties of solutions of ordinary differential equations in Banach space}, Comm. Pure Appl. Math. \textbf{16} (1963), 121--239.
+
+\bibitem{AN2}
+S.~Agmon and L.~Nirenberg, \emph{Lower bounds and uniqueness theorems for solutions of differential equations in a Hilbert space}, Comm. Pure Appl. Math. \textbf{20} (1967), 207--229.
+
+\bibitem{BT}
+C.~Bardos and L.~Tartar, \emph{Sur l'unicit\'e r\'etrograde des \'equations paraboliques et quelques questions voisines}, Arch. Ration. Mech. Anal. \textbf{50} (1973), 10--25.
+
+\bibitem{DP1}
+D.~Del Santo and M.~Prizzi, \emph{Backward uniqueness for parabolic operators whose coefficients are non-Lipschitz continuous in time}, J. Math. Pures Appl. (9) \textbf{84} (2005), no.~4, 471--491.
+
+\bibitem{DU}
+J.~Diestel and J.~J.~Uhl, Jr., \emph{Vector Measures}, Mathematical Surveys \textbf{15}, Amer. Math. Soc., Providence, RI, 1977.
+
+\bibitem{ESS}
+L.~Escauriaza, G.~Seregin and V.~\v{S}ver\'ak, \emph{Backward uniqueness for parabolic equations}, Arch. Ration. Mech. Anal. \textbf{169} (2003), no.~2, 147--157.
+
+\bibitem{FY}
+A.~Favini and A.~Yagi, \emph{Space and time regularity for degenerate evolution equations}, J. Math. Soc. Japan \textbf{44} (1992), no.~2, 331--350.
+
+\bibitem{Gh}
+J.-M.~Ghidaglia, \emph{Some backward uniqueness results}, Nonlinear Anal. \textbf{10} (1986), no.~8, 777--790.
+
+\bibitem{Iv}
+P.~Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a degenerate evolution equation}, companion preprint, 2026.
+
+\bibitem{KM}
+T.~Kato and K.~Masuda, \emph{Nonlinear evolution equations and analyticity.~I}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{3} (1986), no.~6, 455--467.
+
+\bibitem{Ku}
+I.~Kukavica, \emph{Log-log convexity and backward uniqueness}, Proc. Amer. Math. Soc. \textbf{135} (2007), no.~8, 2415--2421.
+
+\bibitem{LM}
+J.-L.~Lions and B.~Malgrange, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques}, Math. Scand. \textbf{8} (1960), 277--286.
+
+\bibitem{MZ}
+G.~M\'etivier and K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet. Relat. Models \textbf{2} (2009), no.~4, 667--705.
+
+\bibitem{Mi2}
+K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in selfadjoint divergence form with H\"older continuous coefficients}, Bull. Amer. Math. Soc. \textbf{79} (1973), 350--354.
+
+\bibitem{Mi3}
+K.~Miller, \emph{Nonunique continuation for uniformly parabolic and elliptic equations in self-adjoint divergence form with H\"older continuous coefficients}, Arch. Ration. Mech. Anal. \textbf{54} (1974), 105--117.
+
+\bibitem{NZ}
+F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet. Relat. Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862.
+
+\bibitem{Pa}
+A.~Pazy, \emph{Semigroups of Linear Operators and Applications to Partial Differential Equations}, Applied Mathematical Sciences \textbf{44}, 1983.
+
+\bibitem{PZ}
+A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), no.~1, 1--36.
+
+\bibitem{SS}
+E.~M.~Stein and R.~Shakarchi, \emph{Complex Analysis}, Princeton Lectures in Analysis~II, Princeton University Press, Princeton, NJ, 2003.
+
+\end{thebibliography}
+
+\end{document}

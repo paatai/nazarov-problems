@@ -37,10 +37,25 @@ print("cone speed (1-theta)/(theta ln(1/theta)) over theta in [1/2,1): max at th
       ", value =", mp.nstr(speed(best), 10), "= 1/ln 2 =", mp.nstr(1 / mp.log(2), 10))
 
 print("== heuristic remarks ==")
-x = mp.mpf('1.4461429')
-thmin = (x ** 2 - 1) / (2 * x ** 2 - 1)
-print("q_theta(x,0) >= 0 at x = 1.4461429 c requires theta >= (x^2-1)/(2x^2-1) =", mp.nstr(thmin, 6),
-      "; cone speed there =", mp.nstr(speed(thmin), 6), "c")
+q = lambda th, c, x, y: c * (2 * th - 1) * (x - y) ** 2 + c * (1 - th) * (y - c) ** 2 + 2 * (1 - th) * y * (x - c) ** 2
+n = 3000
+print("ratio theta < 1/2, data (c,0,0,...), f = c^2, at t = 0 (sums truncated at %d sites):" % n)
+for c in [mp.mpf(1), mp.mpf('0.7')]:
+    for th in [mp.mpf('0.1'), mp.mpf('0.3'), mp.mpf('0.45'), mp.mpf('0.49')]:
+        u = [c] + [mp.mpf(0)] * (n - 1)
+        W = sum(th ** k * (u[k] - c) ** 2 for k in range(n))
+        du = [c ** 2 - u[0] * u[1]] + [u[k - 1] ** 2 - u[k] * u[k + 1] for k in range(1, n - 1)]
+        dW_chain = sum(2 * th ** k * (u[k] - c) * du[k] for k in range(n - 1))
+        dW_identity = 2 * (u[0] - c) * (c ** 2 - c ** 2) - c * (u[0] - c) ** 2 \
+            - sum(th ** k * q(th, c, u[k], u[k + 1]) for k in range(n - 1))
+        print("  c = %s, theta = %s: W'/W from the chain = %s, from identity (C) = %s, -2c(1-theta) = %s"
+              % (mp.nstr(c, 3), mp.nstr(th, 3), mp.nstr(dW_chain / W, 12), mp.nstr(dW_identity / W, 12),
+                 mp.nstr(-2 * c * (1 - th), 12)))
+rate = lambda th: 2 * (1 - th) / mp.log(1 / th)
+grid2 = [mp.mpf(i) / 2000 for i in range(1, 1000)]
+print("cone speed bound 2(1-theta)/ln(1/theta) on theta = i/2000 < 1/2: increasing:",
+      all(rate(a) < rate(b) for a, b in zip(grid2, grid2[1:])), "; max =", mp.nstr(max(rate(t) for t in grid2), 10),
+      "< 1/ln 2 =", mp.nstr(1 / mp.log(2), 10), "< 2")
 print("min over theta in [1/2,1) of 4 theta / sqrt(1-theta) =", mp.nstr(min(4 * t / mp.sqrt(1 - t) for t in grid), 8),
       "= 2 sqrt 2 =", mp.nstr(2 * mp.sqrt(2), 8))
 K = mp.mpf('0.616')

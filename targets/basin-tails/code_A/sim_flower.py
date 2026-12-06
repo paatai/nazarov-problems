@@ -87,7 +87,7 @@ def run(N, scale=1.0):
                 z = Y[0] + 1j * Y[1]
                 return np.min(np.abs(zeros - z)) - 0.05 * r / N
             near_zero.terminal = True
-            sol = solve_ivp(rhs, (0, 20), [p.real, p.imag], rtol=1e-9, atol=1e-13, events=near_zero,
+            sol = solve_ivp(rhs, (0, 3), [p.real, p.imag], rtol=1e-9, atol=1e-13, events=near_zero,
                             max_step=0.2 * r / N)
             zend = sol.y[0, -1] + 1j * sol.y[1, -1]
             j = np.argmin(np.abs(zeros - zend))
@@ -100,5 +100,13 @@ def run(N, scale=1.0):
 
 
 if __name__ == '__main__':
-    for N, sc in [(30, 1.0), (60, 1.0), (100, 1.0), (100, 30.0)]:
-        print('N=%d, perturbation scale %.0f x eps_N: %d of %d saddles join the centre to their ring zero' % (N, sc, run(N, sc), N), flush=True)
+    import sys
+    import time
+    runs = [(30, 1.0), (60, 1.0), (100, 1.0), (100, 30.0)]
+    if len(sys.argv) > 1:
+        runs = [(int(sys.argv[1]), float(sys.argv[2]))]
+    for N, sc in runs:
+        t0 = time.time()
+        good = run(N, sc)
+        print('N=%d, perturbation scale %.0f x eps_N: %d of %d saddles join the centre to their ring zero (%.0f s)'
+              % (N, sc, good, N, time.time() - t0), flush=True)

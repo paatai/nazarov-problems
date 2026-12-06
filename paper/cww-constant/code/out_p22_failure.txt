@@ -1,0 +1,14 @@
+PL nodes: 3035  xv = 1.7310625  p = 22: lam = 1 - 2^-22
+(y,tau) = (1.1306860061, 0.0468089860) in strip 35 = [1.129634, 1.133447]:  a = 1.0850664063  m = 1.1306860055  b = 1.1787871094
+    p = 22: D = [-2.8206720e-10 +/- 1.60e-18],  upper endpoint -2.820672e-10,  certified D < 0: True;   p = 21: D = [1.0048200e-10 +/- 4.56e-18]
+(y,tau) = (1.0415914648, 0.0424947705) in strip 11 = [1.038128, 1.041940]:  a = 1.0000000050  m = 1.0415914644  b = 1.0850663874
+    p = 22: D = [-7.5656657e-11 +/- 2.63e-19],  upper endpoint -7.565666e-11,  certified D < 0: True;   p = 21: D = [2.4421907e-10 +/- 3.27e-18]
+(y,tau) = (1.1075964258, 0.0228123908) in strip 29 = [1.106757, 1.110570]:  a = 1.0850664088  m = 1.1075964257  b = 1.1307030668
+    p = 22: D = [-4.3184599e-11 +/- 3.80e-19],  upper endpoint -4.318460e-11,  certified D < 0: True;   p = 21: D = [4.8149020e-11 +/- 3.81e-19]
+(y,tau) = (1.1544115234, 0.0240350508) in strip 41 = [1.152511, 1.156323]:  a = 1.1307031141  m = 1.1544115232  b = 1.1787871064
+    p = 22: D = [-3.2789360e-11 +/- 3.96e-19],  upper endpoint -3.278936e-11,  certified D < 0: True;   p = 21: D = [6.7435985e-11 +/- 2.39e-19]
+U = W((1-2^-22) x) is NOT a supersolution (rigorous, without (N7))
+first strip [1.000000, 1.003813], p = 22: tau0 = 0.00084573 (Lemma 5.5), boxes = 39309, failed boxes = 51, depth = 61
+    failed boxes: y in [1.00084867, 1.00105743], tau in [0.00084903, 0.00105799]; a-range contains 1 in 51 of them
+    tau0' = 0.00119604 certified for the condition of Lemma 5.5 with its right side halved
+    every failed box lies in the strip with tau <= tau0', so h > 0 and D >= 0 on it: True

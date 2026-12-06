@@ -44,9 +44,7 @@
 
 \begin{abstract}
 In the asynchronous $\ell^p$-relaxation dynamics with boundary values, a uniformly random interior vertex of a finite graph repeatedly replaces its value by the $p$-mean of the values of its neighbours, while the values on the boundary stay fixed. The profile converges to the $p$-harmonic extension of the boundary data. Amir, Nazarov and Peres asked for the asymptotics of the $\epsilon$-approximation time $\tau_p(\epsilon)$, and conjectured that for $p>2$ one has $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac1\epsilon$, where $n$ is the number of interior vertices and $\beta_p=\max\{\frac{2p}{p-1},3\}$. For $p=2$ we prove $\E\tau_2(\epsilon)\le2n\Tr(\cG)\LK\le2n^4\LK$, where $\cG$ is the Green function of simple random walk killed on the boundary. This bound has no logarithmic factor in $n$ and does not depend on the size of the boundary, and the exponent $4=\beta_2$ is attained. If every interior vertex has degree at most $2$, then $\E\tau_p(\epsilon)\le2n^3\LK$ for every $1<p\le\infty$. Conversely, on the cycle with one boundary vertex, $\E\tau_p(\epsilon)\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1$ for every $1<p\le\infty$, every $n\ge33$ and every $\epsilon\in[\frac12e^{-n^2/1510},\frac14]$. Hence, for $p\ge3$, the conjectured rate cannot be improved, either in $n$ or in $\epsilon$. We also reduce the conjecture to a bound, uniform in $\delta$, on the expected time needed to halve the error when the dynamics start from the profile $h\pm\delta$ on the interior.
-% --- begin of the abstract sentence belonging to Section 7 ---
-In a separate section we use the energy method, with all graph parameters taken over the interior, to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ for $p\ge2$, uniformly in the boundary, and that $\E\tau_2(\epsilon)\le4n^3D\LK$, where $D\ge1$ is the larger of $1$ and the average degree of the graph induced on the interior.
-% --- end of the abstract sentence belonging to Section 7 ---
+In a separate section we use the energy method, with all graph parameters taken over the interior, to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ for $p\ge2$, uniformly in the boundary; there we also deduce from the $p=2$ bound and a trace estimate for $\cG$ that $\E\tau_2(\epsilon)\le4n^3D\LK$, where $D\ge1$ is the larger of $1$ and the average degree of the graph induced on the interior.
 The conjecture remains open for every $p>2$.
 \end{abstract}
 
@@ -62,7 +60,7 @@ f_t(v)=\begin{cases}\displaystyle\argmin_{y\in\R}\sum_{w\in N(v)}|f_{t-1}(w)-y|^
 \end{equation}
 The minimizer is unique since $y\mapsto|y|^p$ is strictly convex, and the boundary values never change. For $p=2$ the chosen vertex moves to the average of its neighbours' values (the asynchronous DeGroot dynamics~\cite{DeG,EPP} with fixed boundary values). For $p=\infty$, Amir, Nazarov and Peres~\cite{ANP} use the midrange rule $f_t(v_t)=\frac12(\max_{N(v_t)}f_{t-1}+\min_{N(v_t)}f_{t-1})$ (Lipschitz learning); we call this the \emph{$p=\infty$ dynamics}.
 
-Let $\phi:=f_0|_B$. There is a unique function $h\colon V\to\R$ with $h|_B=\phi$ that is $p$-harmonic in $I$, i.e.\ satisfies $h(v)=\argmin_y\sum_{w\in N(v)}|h(w)-y|^p$ for every $v\in I$ (Lemma~\ref{lem:harm}); for the $p=\infty$ dynamics, $h$ is the infinity-harmonic extension~\cite[Fact~1.6]{ANP}. The profile $f_t$ converges to $h$ almost surely~\cite[Fact~1.1]{GPZ}. The \emph{$\epsilon$-approximation time} is
+Let $\phi:=f_0|_B$. There is a unique function $h\colon V\to\R$ with $h|_B=\phi$ that is $p$-harmonic in $I$, i.e.\ satisfies $h(v)=\argmin_y\sum_{w\in N(v)}|h(w)-y|^p$ for every $v\in I$ (Lemma~\ref{lem:harm}); for the $p=\infty$ dynamics, $h$ is the infinity-harmonic extension~\cite[Fact~1.6]{ANP}. The profile $f_t$ converges to $h$ almost surely, by~\cite[Fact~1.1]{GPZ} for $1<p<\infty$ and by~\cite[(10)]{ANP} for the $p=\infty$ dynamics; these facts and~\cite[Fact~1.6]{ANP} are stated for connected graphs, and we apply them to each component of $G$ that meets $I$ (such a component contains a boundary vertex, and the updates that fall in it form an i.i.d.\ uniform sequence on its interior vertices). The \emph{$\epsilon$-approximation time} is
 \[
 \tau_p(\epsilon):=\min\{t\ge0:\ \|f_t-h\|_\infty\le\epsilon\},
 \]
@@ -101,9 +99,9 @@ They also prove refined bounds in terms of the average degree $D_G=2|E|/|V|$~\ci
 \begin{equation}\label{eq:GPZtB}
 \E\tau_2(\epsilon)\le4t_B\,|I|\log(N/\epsilon)\qquad(|I|\ge2,\ \epsilon\in(0,1)),\qquad t_B:=\max_{v\in I}\E_v[\tau_B],
 \end{equation}
-where $\tau_B$ is the hitting time of $B$ by simple random walk. Conversely, for $f_0=\1_I$ they prove $\E\tau_2(\epsilon)\ge\max\{\frac12(1-\epsilon)t_B|I|,\ |I|H_{|I|}\}$. After showing on a star that a logarithmic factor is necessary in any bound with prefactor $|I|t_B$, they write~\cite[Remark~5.6]{GPZ}: ``This example does not settle whether the logarithmic factor in the coarser worst-case bound of Theorem~1.3(b) can be removed. The optimal graph-dependent approximation time on general graphs remains open.'' In~\cite[Question~6.2]{GPZ} they derive $\E\tau_2(\epsilon)\le8|I|\,|E|\Diam(G)\log(N/\epsilon)$ from~\eqref{eq:GPZtB} and ask: ``Does a bound of the same form hold when $\tau_2$ is replaced by $\tau_p$ for $p>2$?'' All lower bounds of~\cite{GPZ,ANP} for $p\ge2$ are at a fixed error threshold.
+where $\tau_B$ is the hitting time of $B$ by simple random walk. Conversely, for $f_0=\1_I$ they prove $\E\tau_2(\epsilon)\ge\max\{\frac12(1-\epsilon)t_B|I|,\ |I|H_{|I|}\}$. After showing on a star that a logarithmic factor is necessary in any bound with prefactor $|I|t_B$, they write~\cite[Remark~5.6]{GPZ}: ``This example does not settle whether the logarithmic factor in the coarser worst-case bound of Theorem~1.3(b) can be removed. The optimal graph-dependent approximation time on general graphs remains open.'' In~\cite[Question~6.2]{GPZ} they derive $\E\tau_2(\epsilon)\le8|I|\,|E|\Diam(G)\log(N/\epsilon)$ from~\eqref{eq:GPZtB} and ask: ``Does a bound of the same form hold when $\tau_2$ is replaced by $\tau_p$ for $p>2$?'' For $p\ge2$, the worst-case lower bounds of~\cite{ANP,GPZ} do not grow as $\epsilon\to0$: they are stated at a fixed threshold or, like the converse in~\cite[Proposition~1.6]{GPZ}, are bounded in $\epsilon$.
 
-For $p=\infty$ with boundary, Amir, Nazarov and Peres proved $\E\tau_\infty(\epsilon)\le1+2n^3\log\frac{ne}\epsilon$, with $n$ the number of interior vertices, and $\tau_\infty(\frac12)\ge cn^3$ on a segment~\cite[Theorem~1.7]{ANP}. Without boundary, the case $p=2$ was analysed by Elboim, Peres and Peretz~\cite{EPP}; in the discrete-time normalization their Theorem~2.1(b) gives the logarithm-free bound $8N|E|\Diam(G)\LK$ for the $\epsilon$-consensus time (as converted in~\cite[Section~1.4]{GPZ}). Gan~\cite{Gan} obtained graph-dependent consensus-time estimates without boundary, for instance on boxes, trees and expanders. Question~6.1 of~\cite{ANP}, on monotonicity in $p$, is answered negatively in the companion paper~\cite{Iva}.
+For $p=\infty$ with boundary, Amir, Nazarov and Peres proved $\E\tau_\infty(\epsilon)\le1+2n^3\log\frac{ne}\epsilon$, with $n$ the number of interior vertices, and $\tau_\infty(\frac12)\ge cn^3$ on a segment~\cite[Theorem~1.7]{ANP}. Without boundary, the case $p=2$ was analysed by Elboim, Peres and Peretz~\cite{EPP}; in the discrete-time normalization their Theorem~2.1(b) gives the logarithm-free bounds $8N|E|\Diam(G)\LK\le4N^3D_G\LK$ for the $\epsilon$-consensus time (as converted in~\cite[Section~1.4]{GPZ}). Gan~\cite{Gan} obtained graph-dependent consensus-time estimates without boundary, for instance on boxes, trees and expanders. Question~6.1 of~\cite{ANP}, on monotonicity in $p$, is answered negatively in the companion paper~\cite{Iva}.
 
 \subsection{Results}\label{ss:results}
 
@@ -135,7 +133,7 @@ Let $n\ge33$, let $G$ be the cycle $C_{n+1}$ with one boundary vertex $b$, and l
 \]
 \end{mainthm}
 
-The range of $\epsilon$ is nonempty exactly when $n\ge33$, and for fixed $\epsilon$ it contains all large $n$. Since $\beta_p=3$ for $p\ge3$, Theorem~\ref{thm:C} shows that, for $p\ge3$, the conjectured bound $C_pn^{\beta_p}\log\frac1\epsilon$ is optimal in both factors: it cannot be improved in its dependence on $n$, nor in its dependence on $\epsilon$ (Corollary~\ref{cor:sharp}). The previously known lower bounds for $p\ge2$ hold at a fixed threshold.
+The range of $\epsilon$ is nonempty exactly when $n\ge33$, and for fixed $\epsilon$ it contains all large $n$. Since $\beta_p=3$ for $p\ge3$, Theorem~\ref{thm:C} shows that, for $p\ge3$, the conjectured bound $C_pn^{\beta_p}\log\frac1\epsilon$ is optimal in both factors: it cannot be improved in its dependence on $n$, nor in its dependence on $\epsilon$ (Corollary~\ref{cor:sharp}). For worst-case data, the previously known lower bounds for $p\ge2$~\cite{ANP,GPZ} do not grow as $\epsilon\to0$.
 
 For the last result we introduce single-scale times. For $\delta>0$ let
 \begin{equation}\label{eq:Splus}
@@ -157,14 +155,12 @@ We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs; it
 
 \subsection{What is new, and relation to other work}\label{ss:new}
 
-The dyadic structure of the proof of Theorem~\ref{thm:A} goes back to the logarithm-free bound of Elboim, Peres and Peretz~\cite[Theorem~2.1(b)]{EPP} for consensus without boundary. Gan, Peres and Zuo use dyadic stopping times $\tau_p(2^{-k})$ in the proof of~\cite[Theorem~1.3(a)]{GPZ}, and a restart from a rescaled profile, via the strong Markov property and affine invariance, in the proof of~\cite[Corollary~1.4]{GPZ}; our restart steps (Step~3 in Section~\ref{sec:p2} and the proof of Theorem~\ref{thm:D}) are of the same kind. What is new in Theorem~\ref{thm:A} is the potential $\sum_{v\in I}\cG(v,v)(f_t-h)(v)$: its weights $\cG(v,v)\le n^2$ do not depend on the boundary, whereas the degree weights $\deg(v)$ that appear in the potential of~\cite{GPZ} grow with the number of boundary edges (Remark~\ref{rem:GPZscheme}). The lower bound in Theorem~\ref{thm:A} combines the converse in~\cite[Proposition~1.6]{GPZ}, which we reprove, with an exact hitting-time computation on a lollipop. Theorem~\ref{thm:B} is a direct consequence of Theorem~\ref{thm:A}, because the dynamics coincide for all $p$ when interior degrees are at most $2$ (as noted in~\cite[p.~1]{GPZ}). The proof of Theorem~\ref{thm:C} is a second-moment argument for the projection on the principal Dirichlet eigenfunction, in the spirit of Wilson's method~\cite{Wil}. Theorem~\ref{thm:D} is a restart argument for general $p$ that isolates the single-scale problem.
+The dyadic structure of the proof of Theorem~\ref{thm:A} goes back to the logarithm-free bound of Elboim, Peres and Peretz~\cite[Theorem~2.1(b)]{EPP} for consensus without boundary. Gan, Peres and Zuo use dyadic stopping times $\tau_p(2^{-k})$ in the proof of~\cite[Theorem~1.3(a)]{GPZ}, and a restart from a rescaled profile, via the strong Markov property and affine invariance, in the proof of~\cite[Corollary~1.4]{GPZ}; our restart steps (Step~3 in Section~\ref{sec:p2} and the proof of Theorem~\ref{thm:D}) are of the same kind. What is new in Theorem~\ref{thm:A} is the potential $\sum_{v\in I}\cG(v,v)(f_t-h)(v)$: its weights $\cG(v,v)\le n^2$ do not depend on the boundary, whereas the degree weights $\deg(v)$ that appear in the potential of~\cite{GPZ} grow with the number of boundary edges (Remark~\ref{rem:GPZscheme}). The lower bound in Theorem~\ref{thm:A} combines the converse in~\cite[Proposition~1.6]{GPZ}, which we reprove, with an exact hitting-time computation on a lollipop. Theorem~\ref{thm:B} is a direct consequence of Theorem~\ref{thm:A}, because at a vertex of degree at most $2$ the update is the average for every $p$ (Lemma~\ref{lem:pmean}(d); cf.~\cite[p.~1]{GPZ}). The proof of Theorem~\ref{thm:C} is a second-moment argument for the projection on the principal Dirichlet eigenfunction, in the spirit of Wilson's method~\cite{Wil}. Theorem~\ref{thm:D} is a restart argument for general $p$ that isolates the single-scale problem.
 
 \subsection{Organization}
 
 Section~\ref{sec:prelim} collects basic facts. Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C} and~\ref{thm:D} are proved in Sections~\ref{sec:p2}, \ref{sec:deg2}, \ref{sec:cycle} and~\ref{sec:reduction}.
-% --- begin of the sentence belonging to Section 7 ---
-Section~\ref{sec:energy} proves further bounds for $p\ge2$ by the energy method, with all graph parameters taken over the interior; no other section depends on it.
-% --- end of the sentence belonging to Section 7 ---
+Section~\ref{sec:energy} proves further bounds for $p\ge2$ by the energy method, with all graph parameters taken over the interior, and records consequences of Theorem~\ref{thm:A} at $p=2$ in terms of interior parameters; no other section depends on it.
 Section~\ref{sec:numerics} reports numerical evidence (not used in any proof), and Section~\ref{sec:open} lists open problems.
 
 \section{Preliminaries}\label{sec:prelim}
@@ -417,7 +413,6 @@ Let $p>2$. Is there $C_p<\infty$ such that $S^\pm(\delta;G,B,\phi,p)\le C_pn^{\b
 
 For $p\ne2$ and nonconstant boundary data there is no such scaling. Heuristically, for small $\delta$ and $p>2$ the dynamics started from $h+\delta\1_I$ is, to first order, a linear averaging dynamics in which $v$ gives weight proportional to $|h(v)-h(w)|^{p-2}$ to its neighbour $w$ (where these weights do not all vanish); these weights depend on the boundary data. In the simulations of Section~\ref{sec:numerics}, $S^+(2^{-k})$ exceeded $S^+(1)$ by at most about $11\%$ on the graphs we tried.
 
-% --- begin of Section 7: energy bounds for p >= 2 (self-contained; no other section depends on it) ---
 \section{Energy bounds for \texorpdfstring{$p\ge2$}{p>=2}}\label{sec:energy}
 
 In this section $p\ge2$. We prove the interior versions of the energy estimates of~\cite[Section~3]{GPZ}, in which the number of all vertices, the average degree of $G$ and the initial energy are replaced by $n=|I|$, by the average degree of $G[I]$,
@@ -434,7 +429,7 @@ The results are as follows. For every $f_0\colon V\to[0,1]$ and $\epsilon\in(0,\
 \[
 \E\tau_p(\epsilon)\le2nH_n+C_pn^3D^{\theta_p}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon,
 \]
-uniformly in $B$ and in the boundary data (Theorem~\ref{thm:T2}). This is the conjecture of~\cite{ANP} up to a factor of order $\log n$, and it removes the restriction $|B|=O(|I|)$ in the discussion of~\cite{GPZ} quoted in Section~\ref{ss:known}. For constant boundary data, $\E\tau_p(\epsilon)\le nH_n+C_pn^3D^{\theta_p}(1+\log D+\log\frac1\epsilon)$ (Theorem~\ref{thm:T4}). At $p=2$, Theorem~\ref{thm:A} gives $\E\tau_2(\epsilon)\le4n^3D\LK$, and, for connected $G$, $\E\tau_2(\epsilon)\le4|V|^3D_G\LK$ and $\E\tau_2(\epsilon)\le4n|E|\Diam(G)\LK$ (Corollary~\ref{cor:F3}). Thus, at $p=2$, the logarithmic factor in~\cite[Theorem~1.3(b)]{GPZ}, discussed in~\cite[Remark~5.6]{GPZ}, can be removed, and the bound $8|I|\,|E|\Diam(G)\log(|V|/\epsilon)$ displayed in~\cite[Question~6.2]{GPZ} holds with $\log(|V|/\epsilon)$ replaced by $\LK$.
+uniformly in $B$ and in the boundary data (Theorem~\ref{thm:T2}). This is the conjecture of~\cite{ANP} up to a factor of order $\log n$, and it removes the restriction $|B|=O(|I|)$ in the discussion of~\cite{GPZ} quoted in Section~\ref{ss:known}. For constant boundary data, $\E\tau_p(\epsilon)\le nH_n+C_pn^3D^{\theta_p}(1+\log D+\log\frac1\epsilon)$ (Theorem~\ref{thm:T4}). At $p=2$, Theorem~\ref{thm:A} combined with the trace bound $\Tr(\cG)\le n(1+2|E_I|)\le2n^2D$, which follows from Lemma~\ref{lem:green}(c), gives $\E\tau_2(\epsilon)\le4n^3D\LK$, and, for connected $G$, $\E\tau_2(\epsilon)\le4N^3D_G\LK$ and $\E\tau_2(\epsilon)\le4n|E|\Diam(G)\LK$ (Corollary~\ref{cor:F3}). These are the analogues, with boundary values, of the bounds $8N|E|\Diam(G)\LK\le4N^3D_G\LK$ for consensus without boundary, which are displayed in~\cite[Section~1.4]{GPZ} as a consequence of~\cite[Theorem~2.1(b)]{EPP}. Thus, by Corollary~\ref{cor:F3}, at $p=2$ the logarithmic factor in~\cite[Theorem~1.3(b)]{GPZ}, discussed in~\cite[Remark~5.6]{GPZ}, can be removed, and the bound $8|I|\,|E|\Diam(G)\log(N/\epsilon)$ displayed in~\cite[Question~6.2]{GPZ} holds with $\log(N/\epsilon)$ replaced by $\LK$.
 
 \subsection{Elementary inequalities and energy identities}
 
@@ -506,7 +501,7 @@ by Cauchy--Schwarz, $g(u_i)^2=(\sum_{k\le i}\Delta_k)^2\le i\sum_{k\le i}\Delta_
 \end{proof}
 
 \begin{lemma}[interior spectral gap; cf.~{\cite[Lemma~3.8]{GPZ}}]\label{lem:gap}
-Let $\prec$ be a total order on $V$, and let $a_{ij}\ge0$ be given for all adjacent $i\prec j$. Let $\alpha\in[0,1)$ and assume
+Let $\prec$ be a total order on $V$, and let $a_{ij}\ge0$ be given for all adjacent $i\prec j$. Let $\alpha\in[0,1)$ and assume (with the labels of~\cite[Lemma~3.8]{GPZ})
 \begin{enumerate}[label=(\alph*)]
 \setcounter{enumi}{2}
 \item $\sum_{j\prec i,\,j\sim i}a_{ji}\ge\sum_{j\succ i,\,j\sim i}a_{ij}$ for every $i\in I$;
@@ -696,8 +691,7 @@ In terms of $N$ and $D_G$, the bound $4N^3D_G\LK$ is sharp at fixed $\epsilon$ u
 
 \subsection{Numerical evidence for this section}
 
-The following was observed in simulations (evidence only; the setup is described in Section~\ref{sec:numerics}). For $p=3$, take $\Lambda_{8,8}$ ($n=16$), with boundary value $0$ at $b$, and attach $k$ additional boundary vertices with independent uniform values in $[0,1]$, each to a uniformly random interior vertex. The estimates of $\E\tau^+(\frac14)$ (400 runs each) were $4569$, $580$, $142$, $53.3$, $55.9$, $53.7$ for $k=0,1,10,100,10^3,10^4$, and those of $\E\tau^-(\frac14)$ were $0$, $213$, $121$, $53.4$, $54.8$, $52.0$; for comparison $nH_n=54.1$. So the times do not grow with $|B|$, as Theorem~\ref{thm:T2} predicts, whereas $|V|$ grows to $10^4$. For constant data on the clique $K_m$ with one boundary edge ($n=m$, $D=m-1$) at $p=3$, with $f_0=\1_I$, the estimates of $\E\tau_3(\frac12)/m^2$ (200 runs each) were $1.90$, $1.70$, $1.49$, $1.33$ for $m=8,16,32,64$, far below the bound of Theorem~\ref{thm:T4} on this graph. We do not know whether the factor $1+\log D$ in Theorem~\ref{thm:T4} is needed.
-% --- end of Section 7 ---
+The following was observed in simulations (evidence only; the setup is described in Section~\ref{sec:numerics}). For $p=3$, take $\Lambda_{8,8}$ ($n=16$), with boundary value $0$ at $b$, and attach $k$ additional boundary vertices with independent uniform values in $[0,1]$, each to a uniformly random interior vertex. The estimates of $\E\tau^+(\frac14)$ (400 runs each) were $4569$, $580$, $142$, $53.3$, $55.9$, $53.7$ for $k=0,1,10,100,10^3,10^4$, and those of $\E\tau^-(\frac14)$ were $0$, $213$, $121$, $53.4$, $54.8$, $52.0$; for comparison $nH_n=54.1$. So the times do not grow with $|B|$, as Theorem~\ref{thm:T2} predicts, whereas $|V|$ grows to $10^4$. For constant data on the clique $K_m$ with one boundary edge ($n=m$, $D=m-1$) at $p=3$, with $f_0=\1_I$, the estimates of $\E\tau_3(\frac12)/m^2$ (200 runs each) were $1.90$, $1.70$, $1.49$, $1.33$ for $m=8,16,32,64$: the times are of order $m^2$, well below the order $m^3\log m$ of the bound of Theorem~\ref{thm:T4} on this graph. We do not know whether the factor $1+\log D$ in Theorem~\ref{thm:T4} is needed.
 
 \section{Numerical evidence}\label{sec:numerics}
 
@@ -766,7 +760,7 @@ binary tree, random leaf data & 1.000, 1.000, 1.000 & 1.000, 1.000, 1.000 & 1.00
 dumbbell, data $(0,1)$ & 1.051, 1.048, 1.048 & 1.078, 1.072, 1.067 & 1.087, 1.091, 1.074\\
 \bottomrule
 \end{tabular}
-\caption{$\max_{0\le k\le10}S^+(2^{-k})/S^+(1)$ (numerical evidence only). For the trees the maximum is attained at $k=0$.}
+\caption{$\max_{0\le k\le10}S^+(2^{-k})/S^+(1)$ (numerical evidence only). For the tree instances simulated, the maximum is attained at $k=0$.}
 \label{tab:scale}
 \end{table}
 
@@ -818,7 +812,7 @@ arXiv:2609.03856 (2026).
 \bibitem{GPZ}
 C.~Gan, Y.~Peres, and J.~Zuo,
 \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values},
-arXiv:2512.05424 (2025); version~2 (2026).
+arXiv:2512.05424 (2025); version~2 (2026), titled \emph{Sharp polynomial convergence rates for $\ell^p$-relaxation on graphs with boundary}.
 
 \bibitem{Iva}
 P.~Ivanisvili,

@@ -1,0 +1,27 @@
+cross-check of the closed forms against quadrature (relative differences)
+  N=  5 g=1.0: closed 2.283333333333  quadrature 2.283333333333  rel.diff 0.0e+00
+  N=  5 g=1.5: closed 1.708015341702  quadrature 1.708015341702  rel.diff 2.2e-16
+  N=  5 g=1.9: closed 1.888333762752  quadrature 1.888333762752  rel.diff 0.0e+00
+  N=  5 identity g*int = H_N + T_N(eps), eps=0.05: 1.8e-15
+  N= 20 g=1.0: closed 3.597739657144  quadrature 3.597739657144  rel.diff 0.0e+00
+  N= 20 g=1.5: closed 2.551011073976  quadrature 2.551011073976  rel.diff 2.2e-16
+  N= 20 g=1.9: closed 2.389190035580  quadrature 2.389190035580  rel.diff 4.4e-16
+  N= 20 identity g*int = H_N + T_N(eps), eps=0.05: 1.3e-15
+  N= 60 g=1.0: closed 4.679870412952  quadrature 4.679870412952  rel.diff 0.0e+00
+  N= 60 g=1.5: closed 3.268694654434  quadrature 3.268694654434  rel.diff 2.2e-16
+  N= 60 g=1.9: closed 2.938929930139  quadrature 2.938929930139  rel.diff 3.3e-16
+  N= 60 identity g*int = H_N + T_N(eps), eps=0.05: 3.6e-15
+
+consecutive integers {0,...,2N-2}: rho = H_N/S_N and the bound (1+log N)/(pi log(N+1) - 8)
+        N        rho     bound   S_N - pi*log N
+        10   0.58691   nan   -2.2433
+       100   0.46965   0.86249   -3.4224
+      1000   0.41846   0.57702   -3.8130
+     10000   0.39156   0.48771   -3.9385
+    100000   0.37558   0.44421   -3.9783
+   1000000   0.36519   0.41849   -3.9909
+
+dilated frequencies g*{0,...,2N-2}, g = 2 - 2 eps: rho_N(g), the bound [1+log N+(2/pi)cot(pi eps)]/[(2-2eps)(pi log(N+1)-8)], and T_N(eps)
+  g=1.5: limit 1/(g pi) = 0.2122;  N=1e+02: 0.3265 (<= 0.6403, T=0.2220);  N=1e+03: 0.2872 (<= 0.4156, T=0.2206);  N=1e+04: 0.2669 (<= 0.3454, T=0.2204);  N=1e+05: 0.2550 (<= 0.3112, T=0.2204);  N=1e+06: 0.2472 (<= 0.2910, T=0.2204)
+  g=1.8: limit 1/(g pi) = 0.1768;  N=1e+02: 0.2890 (<= 0.6467, T=0.5582);  N=1e+03: 0.2497 (<= 0.4000, T=0.5533);  N=1e+04: 0.2298 (<= 0.3229, T=0.5529);  N=1e+05: 0.2182 (<= 0.2854, T=0.5528);  N=1e+06: 0.2107 (<= 0.2632, T=0.5528)
+  g=1.9: limit 1/(g pi) = 0.1675;  N=1e+02: 0.2899 (<= 0.7795, T=0.8957);  N=1e+03: 0.2463 (<= 0.4581, T=0.8848);  N=1e+04: 0.2247 (<= 0.3577, T=0.8838);  N=1e+05: 0.2121 (<= 0.3089, T=0.8837);  N=1e+06: 0.2040 (<= 0.2800, T=0.8837)

@@ -72,7 +72,12 @@ C4(d) w = u' (constant f): partial sums, remainder -2^{1-N} u_N w_N w_{N+1}    r
 theta = k/(k+1), c = 2^{-1/2}, F = 1/2:  W* = k^2 / (2(k-1))                   residual = 0
 (k+5)(k-1) - (k+1)^2 = 2k - 6                                                  residual = 0
 W*(theta) = theta^2 F^2 / (c^2 (1-theta)(2 theta - 1))                         residual = 0
-== C6: one-coordinate perturbation of constant data 1/2 ==
+== C6 (Proposition 6.6): the {0,1} data of the proof, all four sign patterns (eps_0, eps_1) ==
+eps = ( 1, 1): h = eps_0 (u~_0 - u_0), h'(0) + 1 (f symbolic)                  residual = 0
+eps = ( 1,-1): h = eps_1 (u~_1 - u_1), h'(0) + 1 (f symbolic)                  residual = 0
+eps = (-1, 1): h = eps_1 (u~_1 - u_1), h'(0) + 1 (f symbolic)                  residual = 0
+eps = (-1,-1): h = eps_0 (u~_0 - u_0), h'(0) + 1 (f symbolic)                  residual = 0
+== C6, alternative check (not used in the paper): one-coordinate perturbation of constant data 1/2 ==
    j = 1:  e_{j+1}'(0) = delta*epsilon*(delta*epsilon + 1) ,  e_{j-1}'(0) = -delta*epsilon/2 ,  e_{j+2}'(0) = 0
    j = 2:  e_{j+1}'(0) = delta*epsilon*(delta*epsilon + 1) ,  e_{j-1}'(0) = -delta*epsilon/2 ,  e_{j+2}'(0) = 0
 all residuals are 0

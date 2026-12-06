@@ -146,3 +146,89 @@ They run on 2 cores, in double precision.
 - No gap found. Both are upper bounds on the optimal constants, and say nothing about whether C(1) > 0.
 - (H1) is the folklore implication "MPS ⇒ Hardy" read backwards. Novelty of (H2) has not been checked; that is for the literature
   role.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## Phase 2 — hostile check of `audit_hostile.md` §2.3–§2.4 (with §2.6, F2, §5.2)
+
+- **Provenance.** Phase 1 above was saved before `audit_hostile.md` was opened, and has not been edited since. Its md5,
+  ff83e6c451667d088c6c87052cd4a79a, matches the copy in commit 993f8a1.
+- **Version checked.** `audit_hostile.md`: 368 lines, md5 764cc8e2f8b48e809053282cdb49bf11.
+- **Also read in Phase 2**, for consistency only: `NOTE.md` §3 (K1) and §6 with the ledger updates. `blind_reconstruction.md` and
+  `AUDIT.md` were not used.
+- **Recomputation scripts:** `/tmp/hardy_check/audit_recheck.py` and `audit_recheck2.py` (mpmath at 30 digits; FFT trapezoid rule;
+  Gauss–Legendre in t).
+
+### 2.1 The audit's route
+The audit uses the same mechanism as Phase 1, with a different extremal family:
+- F_ε(z) = (1−z)^{ε−1} = Σ_n c_n z^n with c_n = binom(n−ε, n) > 0, made finite by damping (r^n) and truncation;
+- the Hardy weight equals the MPS weight on the full block {0, …, N−1};
+- Lemma 2.1 holds for every 1-periodic P;
+- the L¹ mass of |F_ε(e(s))| = |2 sin πs|^{ε−1} concentrates at s = 0 as ε → 0, while the off-peak mass stays bounded.
+
+### 2.2 Line-by-line check of §2.3 (H1)
+| Step in audit §2.3 | Check | Status |
+|---|---|---|
+| The rank of n in {0, …, N−1} is n+1, so MPS for this Λ is Hardy's inequality restricted to degree < N | (R) in §1.2 | correct |
+| "π is sharp", with Duren p. 48 cited for the inequality only | Sharpness is witnessed by F_ε below, not taken from the citation | correct |
+| (1−z)^{ε−1} = Σ binom(n−ε, n) zⁿ, with positive coefficients | (1−z)^{−α} = Σ (α)_n/n! zⁿ with α = 1−ε ∈ (0,1) | correct |
+| W(F_ε) = Σ c_n/(n+1) = ∫_0^1 (1−x)^{ε−1} dx = 1/ε | Tonelli (positive terms) | correct |
+| ‖F_ε‖_1 = ∫_T \|2 sin πs\|^{ε−1} = 2^{ε−1}Γ(ε/2)/(√π Γ((1+ε)/2)) ~ 1/(πε) | Equals Γ(ε)/Γ((1+ε)/2)² by duplication. Independent quadrature (s = u^{1/ε}) agrees to 10 digits | correct |
+| ε‖F_ε‖_1 = 0.468004, 0.364243, 0.331707, 0.322740, 0.318751 | Reproduced to all printed digits | correct |
+| ‖F_ε(r·)‖_1 ≤ ‖F_ε‖_1 "by the Poisson integral" | Needs F_ε ∈ H¹, which holds but is not stated: (1−z)^{−α} ∈ H^p for pα < 1. A direct alternative: \|1−re^{iθ}\|² ≥ r\|1−e^{iθ}\|², so ‖F_ε(r·)‖_1 ≤ r^{−(1−ε)/2}‖F_ε‖_1 | correct (implicit hypothesis) |
+| Truncation converges uniformly; W changes by o(1) | W(r) = (1 − (1−r)^ε)/(rε) → 1/ε | correct |
+| Certificate N = 2¹⁴, ε = 0.02, r = 1 − 4/N gives 0.40098 < 4/π²; N = 2²⁰ gives 0.37435 | Reproduced 0.400983 and 0.374352, stable from 4N to 16N nodes. Strict decrease of the coefficients verified. Strict Eneström–Kakeya: on \|z\| = 1, z ≠ 1, \|(1−z)P(z)\| > 0, and P(1) > 0, so there are no zeros in \|z\| ≤ 1 | correct; numerical evidence only (no rigorous quadrature error bound), and not needed for (H1) |
+
+**(H1) derivation: correct, no fix needed.**
+
+### 2.3 Line-by-line check of §2.4 (H2)
+| Step in audit §2.4 | Check | Status |
+|---|---|---|
+| ∫_I \|P(e(gt))\| = (1/g)[(2m−1)‖P‖_1 + ∫_{ε′≤\|s\|≤1/2} \|P\|] for g = 2m − 2ε′, 0 < ε′ ≤ 1/2 | Re-derived. [−m+ε′, m−ε′] is 2m−2 periods plus two pieces of length 1−ε′, which fold into one period plus the tail. §1.4 is the case m = 1 | correct |
+| λ_j = g(j−1) is g-separated; ranks are preserved | | correct |
+| Truncations of F_ε(r·), r ↑ 1: ‖·‖_1 → ‖F_ε‖_1 and W → 1/ε | For an upper bound, ‖·‖_1 ≤ ‖F_ε‖_1 + o(1) suffices | correct |
+| "The tail stays bounded: \|F_ε(e(s))\| ≤ (2 sin πε′)^{ε−1} on ε′ ≤ \|s\| ≤ 1/2" | Stated for the boundary function (r = 1) but used for truncations of F_ε(r·). The missing line is in fix (i) below | **minor fix (i)** |
+| "Letting ε → 0: C(Δ) ≤ (2m−1)/(gπ) for every g ∈ [Δ, 2m)" | ε·tail → 0 and ε(2m−1)‖F_ε‖_1 → (2m−1)/π. Quantifier: the identity needs ε′ ≤ 1/2, i.e. g ≥ 2m−1. For m ≥ 2 and g < 2m−1, use monotonicity of C with any g′ ∈ [2m−1, 2m). For m = 1 (the claim), [Δ, 2) ⊂ [1, 2) is covered directly | correct; **wording fix (ii)**, only for m ≥ 2 |
+| C(Δ) ≤ (1 − 1/(2m))/π for Δ < 2m, and C(Δ) ≤ 1/(2π) on [1, 2) | Infimum over g ↑ 2m | correct |
+| R(ε, g) = 0.23417, 0.20063, 0.18579, 0.17026, 0.16963, 0.16095, 0.15937, 0.15918 | All eight reproduced to all printed digits (mpmath) | correct |
+| "Each value is an upper bound for C(Δ) for Δ ≤ g" | Needs the tail to converge, not just stay bounded, as r ↑ 1. Dominated convergence with the bound in (i) gives this | correct after fix (i) |
+| C(Δ) < 2/π² for Δ ≤ 1.9, and C(Δ) ≤ 0.1703 for Δ ≤ 1.96 | R(0.05, 1.9) = 0.200632 < 0.202642; R(0.01, 1.96) = 0.170257 | correct |
+| Finite-N rows: integer 0.63910, 0.57922, 0.53611, 0.50429, 0.48018; dilated 0.50016, 0.44186, 0.40043, 0.36716, 0.34220 | r is not stated, and ε only for the dilated row. All ten values reproduce to 5 digits with r = 1 − k/N, k ∈ [0.5, 1.1], ε ∈ [0.02, 0.04], tuned per N. Each is the ratio of an explicit admissible configuration, so it is a valid upper bound whatever the parameters | **reproducibility nit (iii)** |
+| "At N = 2²⁰ the dilated family gives 0.23558" | Reproduced 0.235577 with ε = 0.02, r = 1 − 4/N, g = 1.9 (g not stated) | reproducibility nit (iii) |
+| SQ4 remark: halving needs concentration of the L¹ mass at s = 0 | Agrees with §1.4 and with the rotated-extremiser test of §1.6(c) | correct |
+
+**Fixes, all minor and fully specified:**
+- **(i)** Insert after "The tail stays bounded": for ε′ ≤ 1/4 and every r ∈ (0, 1), |1 − re^{2πis}| ≥ sin 2πε′ on
+  ε′ ≤ |s| ≤ 1/2. Indeed |1 − re^{iθ}|² = (r − cos θ)² + sin²θ ≥ sin²θ when cos θ ≥ 0, and ≥ 1 when cos θ ≤ 0. Hence the tail of
+  F_ε(r·) is ≤ 1/sin(2πε′), uniformly in r and ε ∈ (0, 1), and truncation changes it by o(1). For ε′ ∈ (1/4, 1/2] the bound is 1.
+  Dominated convergence then gives convergence of the tail to that of F_ε, which is what the R(ε, g) table uses.
+- **(ii)** Replace "for every g ∈ [Δ, 2m)" by "for every g ∈ [max(Δ, 2m−1), 2m), hence (by monotonicity of C) for every
+  g ∈ [Δ, 2m)".
+- **(iii)** State the parameters of the finite-N rows: ε and r = 1 − k/N per N, and g = 1.9 at N = 2²⁰.
+
+### 2.4 Other statements touching (H1) and (H2)
+- §2.6 fixes 1–3, F2, and the replacement "C_MPS ≤ 1/π" in K1 are correct. The admissible lower values in NOTE K1 (1/96, 1/30,
+  1/26) are all below 1/π, so there is no conflict with (H1).
+- §5.2 is correct. The best C in Σ_k |a_k|/k ≤ C∫|f| equals 1/C_Z ≥ π > π²/4, so "C = π²/4 is conjectured" is refuted by (H1).
+- The last bullet of §4 ("C_Z ≤ 1/π < π/2") is correct.
+- The novelty statement for the C(Δ) bound was not re-checked; that is not this role.
+
+### 2.5 Comparison of the two reconstructions
+- **Common ingredients.** Both proofs use the full block {0, …, M} (rank = n+1), Lemma 2.1 for arbitrary P, and Hardy
+  near-extremisers with positive coefficients, whose L¹ mass sits at s = 0 with O(1) off-peak mass.
+- **Different families.** Phase 1 uses G_N², the square of the truncated Hilbert vector. The audit uses (1−z)^{ε−1}, damped and
+  truncated.
+- **Different outputs.** Phase 1 gives explicit finite-N bounds and the rate gπρ − 1 ≈ 2.7/log N at g = 1.9. The audit gives the
+  exact iterated limits R(ε, g) → 1/(gπ).
+- **Shared constraints.** Both need N → ∞ before g ↑ 2, and neither gives anything at Δ = 2. The conclusions agree.
+
+## Verdicts
+| Claim | Phase 1 (blind, level 1) | Phase 2 (hostile check of audit §2.3–§2.4) | Final |
+|---|---|---|---|
+| (H1) C_Z ≤ 1/π | VALID [proved], §1.3 | Derivation correct, no fix needed. The hypothesis F_ε ∈ H¹ is implicit but true. The certificate is numerical only | **VALID** |
+| (H2) C(Δ) ≤ 1/(2π) for all Δ ∈ [1, 2) | VALID [proved], §1.5 | Derivation correct, with one minor fully specified fix (the uniform-in-r tail bound (i)), a quantifier tweak (ii) for m ≥ 2 that the claim does not use, and a reproducibility nit (iii) | **VALID** |
+
+Suggested ledger entry:
+- (H1) and (H2) [proved — `audit_hostile.md` §2.3–§2.4 with fix (i), and `check_hardy_bound.md` §1.3, §1.5].
+- Both rated VALID by an independent blind reconstruction and a hostile check.
+- They are upper bounds only, and do not bear on whether C(1) > 0.
