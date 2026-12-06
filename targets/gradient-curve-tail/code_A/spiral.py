@@ -15,7 +15,7 @@ from math import lgamma
 
 
 class Spiral:
-    def __init__(self, gap=3.5, rho_in=6.0, rho_out=20.0, v=0.05, ds=0.04):
+    def __init__(self, gap=3.5, rho_in=6.0, rho_out=20.0, v=0.05, ds=0.04, taper=1.5):
         self.gap, self.v, self.rho_in, self.rho_out = gap, v, rho_in, rho_out
         b = gap / (2 * np.pi)
         self.b = b
@@ -34,7 +34,11 @@ class Spiral:
         w = np.full(n, sg[1] - sg[0])
         w[0] *= 0.5
         w[-1] *= 0.5
-        self.amp = w * np.exp(-v * sg)
+        # erf tapers at both ends: an abrupt end leaks ~e^{-gap^2/2}/gap to the neighbouring arm instead of ~e^{-gap^2}
+        from scipy.special import erf
+
+        chi = 0.25 * (1 + erf((sg - 3 * taper) / taper)) * (1 + erf((self.L - 3 * taper - sg) / taper)) if taper > 0 else 1.0
+        self.amp = w * np.exp(-v * sg) * chi
         self.psi = psi
         dp = b * (1 + 1j * thg) * np.exp(1j * thg)
         self.tang = -dp / np.abs(dp)  # unit tangent in the direction of increasing s (inwards)
@@ -45,12 +49,22 @@ class Spiral:
         s = np.pi * (self.rho_out ** 2 - np.clip(rho, self.rho_in, self.rho_out) ** 2) / self.gap
         return self.v * s
 
+    def _local(self, z):
+        c = getattr(self, "_c", None)
+        if c is None or abs(z - c) > 2.0:
+            self._c = z
+            self._idx = np.nonzero(np.abs(z - self.p) < 12.0)[0]
+        return self._idx
+
     def GG1(self, z):
-        d2 = np.abs(z - self.p) ** 2
+        idx = self._local(z)
+        p = self.p[idx]
+        d2 = np.abs(z - p) ** 2
         m = d2 < 100.0
-        ph = self.psi[m] + np.imag(z * self.pc[m])
-        t = self.amp[m] * np.exp(1j * ph - 0.5 * d2[m])
-        G, G1 = t.sum(), (t * self.pc[m]).sum()
+        idx, d2 = idx[m], d2[m]
+        ph = self.psi[idx] + np.imag(z * self.pc[idx])
+        t = self.amp[idx] * np.exp(1j * ph - 0.5 * d2)
+        G, G1 = t.sum(), (t * self.pc[idx]).sum()
         if self.pert is not None:
             H, H1 = self.pert.HH1(z)
             G, G1 = G + H, G1 + H1
@@ -126,3 +140,34 @@ def rk4_path(sp, z0, sign=+1.0, h=0.1, nmax=20000, stop_grad=1e-3, rmax=None):
         if rmax is not None and abs(z) > rmax:
             break
     return np.array(pts)
+
+
+def rk4_flow(sp, z0, sign=+1.0, dtau=0.5, dmax=0.1, nmax=400000, stop_grad=1e-4, keep=20):
+    """Time-parametrised RK4 for dz/dtau = sign*gradU, step min(dtau, dmax/|gradU|) (stable across the crest).
+    Returns (points kept every `keep` steps, total arclength, total time)."""
+    z = z0
+    pts = [z0]
+    length = 0.0
+    T = 0.0
+
+    def F(z):
+        gU, _ = sp.grad(z)
+        return sign * gU
+
+    for n in range(nmax):
+        k1 = F(z)
+        a = abs(k1)
+        if a < stop_grad:
+            break
+        h = min(dtau, dmax / a)
+        k2 = F(z + 0.5 * h * k1)
+        k3 = F(z + 0.5 * h * k2)
+        k4 = F(z + h * k3)
+        zn = z + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+        length += abs(zn - z)
+        T += h
+        z = zn
+        if n % keep == 0:
+            pts.append(z)
+    pts.append(z)
+    return np.array(pts), length, T

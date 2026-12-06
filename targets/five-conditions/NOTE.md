@@ -1,6 +1,7 @@
 # NOTE — five-conditions (P011-Q2): are the five NTV conditions independent?
 
 Status of this note: written by the note-writer (2026-12-06). Locked statement in §2; ledger in §6.
+Current status: (N1) [proved]; (N2), (N3) OPEN (smallest missing statements: constructor_A §5.7).
 
 ## 1. Source
 
@@ -61,7 +62,8 @@ Symmetry v ↔ w swaps (1.2)↔(1.3), (T0-1)↔(T0-2) and fixes (1.1). Hence ind
 
 ## 4. Case split and tractability
 
-- (N1): expected easy (v = w unbounded but slowly varying). Planned: dyadic step weight v = w = W, W = k+2 on [2^k,2^{k+1}).
+- (N1): expected easy (v = w unbounded but slowly varying). Done (C1): dyadic logarithm at 0, v = w = W,
+  W = k+1 on [2^{-k-1},2^{-k}), W = 2 off (0,1).
 - (N2): (1.2) must fail while (T0-1) holds. Since (T0-1) dominates Σ_I p_I²·[(1.2)-term at I] (p_I = Δ_Iv/⟨v⟩_I), the
   (1.2)-mass must sit at intervals where v barely oscillates, yet (1.1) must be kept along the w-concentration. Hard.
 - (N3): Sawyer-type asymmetry of the positive operator T_0 inside the class (1.1)–(1.3). Needs v, w ∉ A_∞ (Thm 3.1)
@@ -75,17 +77,27 @@ Symmetry v ↔ w swaps (1.2)↔(1.3), (T0-1)↔(T0-2) and fixes (1.1). Hence ind
 - (N2) with "separated oscillation" (Δ_Iv·Δ_Iw = 0 for all I, so T_0 = 0): impossible — then (1.1) with constant Q
   implies (1.2), (1.3) with constant 4Q (constructor_A, Bellman function 4b(Q−ab)).
 - (N3) with weights comparable to constants (on all of J up to fixed factors): impossible, (1.2)+(1.3) ⇒ (T0-1),(T0-2).
-- Spine weights (only the intervals [0,2^{-k}) split): (1.2) and (T0-1) are comparable there; cannot give (N2) or (N3).
-- Level-uniform Riesz products (same Rademacher pattern, per-level parameters): cannot give (N2) or (N3) (constructor_A §8).
+- (N2) or (N3) with K_{v|w} := sup_J w(J)^{-1} Σ_{I⊆J} (Δ_Iv/⟨v⟩_I)² ⟨w⟩_I |I| < ∞: impossible
+  (constructor_A Lemma 5.1 [proved] for (N2); Lemma 5.2 [conditional on P011 Lemma 3.3] for (N3)).
+- Spine weights (only the intervals [0,2^{-k}) split): in the degenerate limit where all w-mass follows the spine,
+  (T0-1) ≤ 16·(1.2) and (1.2) ≤ 8Q + 12·(T0-1) at every J_k [proved, constructor_A §5.5(a)]; for genuine spine weights the
+  same comparability is heuristic. Cannot give (N2) or (N3).
+- Level-uniform Riesz products (per-level parameters, same pattern on every interval of a level): all five constants
+  are explicit series (constructor_A §5.5(b)); no (N2)/(N3) witness found, impossibility only heuristic.
 
 ## 6. Claims ledger
 
 | # | Claim | Tag | Pointer |
 |---|---|---|---|
-| C1 | (N1): v = w = W (dyadic log) satisfies (1.2),(1.3),(T0-1),(T0-2), fails (1.1) | [to prove] | constructor_A §2 |
-| C2 | Gluing lemma: quantitative blocks ⇒ qualitative example | [to prove] | constructor_A §3 |
-| C3 | Δ_Iv·Δ_Iw ≡ 0 ⇒ ((1.1) const Q ⇒ (1.2),(1.3) const 4Q) | [to prove] | constructor_A §4 |
-| C4 | Identity: under (1.1), (1.2) ⟺ one-sided bound on Σ_{I⊆J}(−Δ_IvΔ_Iw)⟨w⟩_I|I| ≲ w(J) | [to prove] | constructor_A §5 |
-| C5 | Spine example: (1.1),(1.3),(T0-2) hold, (1.2),(T0-1) fail | [to prove] | constructor_A §6 |
-| C6 | (N2) | [to prove] / open | constructor_A |
-| C7 | (N3) | [to prove] / open | constructor_A |
+| C1 | (N1): v = w = W (dyadic log) satisfies (1.2),(1.3) (const 12), (T0-1),(T0-2) (const 104), fails (1.1) | [proved] | constructor_A Thm 2.1 |
+| C2 | Gluing lemma: normalized blocks ⇒ qualitative example; realisable fail-sets closed under unions | [proved] | constructor_A Lemma 3.1, §6 |
+| C3 | Δ_Iv·Δ_Iw ≡ 0 ⇒ ((1.1) const Q ⇒ (1.2),(1.3) const 4Q) | [proved] | constructor_A Cor 1.4 |
+| C4 | B-identity: under (1.1), (1.2)-sum = 2Σ_{I⊆J}(−Δ_IvΔ_Iw)⟨w⟩_I|I| + O(Q w(J)); T_0 testing ⟺ Σ f_I X(I) ≲ w(J) | [proved] | constructor_A Lemmas 1.1–1.2, Cor 1.3 |
+| C5 | Spine blocks: (1.1),(1.3),(T0-2) hold, (1.2),(T0-1) fail (and v↔w) | [proved] | constructor_A Prop 4.1, Cor 4.2 |
+| C6 | (N2) | open; necessary features proved (C8, C10, w ∉ A_∞); numerics flat | constructor_A §5 |
+| C7 | (N3) | open; necessary features (C9, C10, v,w ∉ A_∞); numerics slowly growing | constructor_A §5 |
+| C8 | (1.1) + K_{v|w} < ∞ ⇒ (1.2) with const 4Q(1+√K)² | [proved] | constructor_A Lemma 5.1 |
+| C9 | (1.1) + (1.2) + K_{v|w} < ∞ ⇒ (T0-1) | [conditional on P011 Lemma 3.3] | constructor_A Lemma 5.2 |
+| C10 | Exact spines: (1.2) and (T0-1) comparable up to 8Q | [proved] (degenerate limit) | constructor_A §5.5(a) |
+| C11 | 8 of 32 fail-patterns realised: ∅, {1.1}, {1.2,T0-1}, {1.3,T0-2} and their unions | [proved] | constructor_A §6 |
+| C12 | Optimizer, depth ≤ 8: best (1.2)/others ≈ 5.56 (flat), best (T0-1)/others ≈ 4.82 (growing slowly), best (T0-1)/max(1.1–1.3) ≈ 11.7 (flat) | [numerical] | constructor_A §5.6 |

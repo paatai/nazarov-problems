@@ -161,6 +161,138 @@ Why spine weights cannot do more (heuristic, recorded as a forbidden route): alo
 
 ---------------------------------------------------------------------------------------------------------------------------
 
-## 5. Work in progress: (N2) and (N3)
+## 5. (N2) and (N3): necessary features of a witness, obstructions, evidence   [OPEN]
 
-(to be filled)
+Notation: K_{v|w}(J) := w(J)^{-1} Σ_{I⊆J} p_I² b_I |I|, K_{v|w} := sup_J K_{v|w}(J) ("relative A_∞ sum of v seen by w";
+for v = w this is the Buckley/FKP sum, finite iff w ∈ A_∞). Symmetrically K_{w|v}(J) := v(J)^{-1} Σ_{I⊆J} q_I² a_I |I|.
+
+### Lemma 5.1 (relative A_∞ control of (1.2)) [proved]
+If (1.1) holds with constant Q and K := K_{v|w} < ∞, then (1.2) holds with constant 4Q(1+√K)².
+Symmetrically (1.1) + K_{w|v} < ∞ ⇒ (1.3).
+
+Proof. Let S_N be the (1.2)-partial sum of (1.2.1) at J. Since |Δ_I v||Δ_I w| b_I = (|Δ_I w|√a_I)(|p_I| √a_I b_I),
+Cauchy–Schwarz gives Σ_{gen<N} |Δ_I v||Δ_I w| b_I |I| ≤ S_N^{1/2} (Σ_I p_I² s_I b_I |I|)^{1/2} ≤ S_N^{1/2} (Q K w(J))^{1/2}.
+By (1.2.1), S_N ≤ 4Q w(J) + 2 S_N^{1/2}(QKw(J))^{1/2}, so √S_N ≤ √(QKw(J)) + √(Q(K+4)w(J)) ≤ 2(1+√K)√(Qw(J)). Let N→∞. ∎
+
+### Lemma 5.2 (relative A_∞ control of (T0-1)) [conditional on P011 Lemma 3.3, case α = 1]
+P011 Lemma 3.3 (TeX l. 863–875, α = 1, rescaled from constant 1 to constant Q in (1.1)) states X(I) ≤ C(1)√Q √(a_I b_I) |I|.
+Granting it: if (1.1) holds with Q, (1.2) with C_12 and K := K_{v|w} < ∞, then (T0-1) holds with constant 2C(1)√(Q C_12 K).
+With Lemma 5.1: (1.1) + K_{v|w} < ∞ ⇒ (1.2) and (T0-1); (1.1) + K_{w|v} < ∞ ⇒ (1.3) and (T0-2).
+
+Proof. Lemma 1.1: LHS(T0-1)(J)|J| ≤ 2Σ_{I⊆J} f_I X(I) ≤ 2C(1)√Q Σ_I (|Δ_I w|√(a_I|I|)) (|p_I|√(b_I|I|))
+≤ 2C(1)√Q (Σ(Δ_I w)² a_I|I|)^{1/2} (Σ p_I² b_I|I|)^{1/2} ≤ 2C(1)√Q (C_12 w(J))^{1/2} (K w(J))^{1/2}. ∎
+
+### Corollary 5.3 (what a witness must look like)
+- (N2) witness: K_{v|w} = ∞ [proved, Lemma 5.1]; Buckley sum of w unbounded, so w ∉ A_∞ [Remark 1.5];
+  jumps anticorrelated on a large w-weighted set [Cor. 1.3, 1.4].
+- (N3) witness: K_{v|w} = ∞ [conditional on P011 Lemma 3.3]; v ∉ A_∞ and w ∉ A_∞ [P011 Thm 3.1].
+So in both missing cases v must have unbounded *logarithmic* oscillation along w-typical paths while the product
+⟨v⟩⟨w⟩ stays bounded.
+
+### 5.4 Path bookkeeping [identities proved; consequences heuristic]
+(i) Lebesgue identity (second difference of ab): Σ_{I⊆J, gen<N} Δ_I v Δ_I w |I| = 4(Σ_{I∈𝒟_N(J)} s_I|I| − s_J|J|).
+(ii) w-weighted identity: (1.2.1).
+Reading: let P_0 pick a child with probability ½ and P_w with probability w(I_±)/w(I). Then
+E_0[s_child | I] = s_I(1 + p_I q_I/4),  E_w[s_child | I] = s_I(1 + q_I²/4 + p_I q_I/2),
+and (I_k = level-k interval of the random path started at J):
+(1.2)(J) = E_w[Σ_k q_{I_k}² s_{I_k}],  Y(J) := w(J)^{-1}Σ_{I⊆J}(−Δ_IvΔ_Iw)_+ b_I|I| = E_w[Σ_k (−p q)_+ s],
+LHS(T0-1)(J)/⟨w⟩_J ∈ [1,2] · E_w[Σ_k |p q| X(I_k)/|I_k|],  X(I)/|I| = E_0[Σ_{I'⊆I} |p' q'| s' | I] ≥ |p_I q_I| s_I,
+(1.3), (T0-2): same with (P_v, p ↔ q).
+For (N2): (1.2) ≤ 4Q + 2Y (Cor. 1.3) must be unbounded while E_w[Σ|pq| X/|·|] stays bounded. Hence on the anticorrelated
+intervals carrying Y one needs (a) |p_I q_I| → 0 and (b) X(I)/|I| ≪ s_I: the *Lebesgue*-average activity below I must be
+much smaller than the *w*-average activity below I. By (i), along anticorrelated steps the Lebesgue-average activity is
+4 × the Lebesgue-average loss of product, so (b) means: w concentrates (non-A_∞) on a Lebesgue-small set, and the
+anticorrelated activity is switched on only on w-heavy intervals. The rule must depend on the state (b_I relative to
+its ancestors), not only on the level. The (N3) heuristic is analogous with the roles of (1.2) and (T0-1) exchanged:
+large E_w[Σ|pq| X/|·|] with E_w[Σ q² s] bounded and E_v[Σ|pq| X/|·|] bounded.
+
+### 5.5 Forbidden routes
+(a) Exact spines [proved, for the degenerate limit]. Suppose the only jumps are at J_k = [0,2^{-k}) ⊆ [0,1) and
+|q_{J_k}| = 2 (all w-mass of J_k goes to J_{k+1}; w ≡ 0 on the rings, a limit of the weights of §4). Write s_k = s_{J_k}
+and choose the sign p̃_k = ±p_{J_k} so that s_{k+1} = (2 + p̃_k) s_k. Since w(J_k) = w(J_n) for k ≥ n,
+(1.2)(J_n) = 4 Σ_{k≥n} s_k,
+LHS(T0-1)(J_n)/⟨w⟩ ≤ 8 Σ_{k≥n} |p_k| Σ_{m≥k} |p_m| s_m 2^{k−m} ≤ 64 Σ_{m≥n} s_m = 16·(1.2)(J_n),
+LHS(T0-1)(J_n)/⟨w⟩ ≥ diagonal = 4 Σ_{k≥n} p_k² s_k.
+If (1.1) holds with Q: on G = {k : p̃_k ≥ −½} one has s_k ≤ 2(s_{k+1} − s_k), and Σ_{k∈G}(s_{k+1} − s_k) ≤ Q + Σ_{k∉G} s_k
+(telescoping, s_{k+1} − s_k ≥ −s_k); off G, p_k² > ¼. Hence Σ_{k≥n} s_k ≤ 2Q + 3Σ_{k∉G} s_k ≤ 2Q + 12 Σ_k p_k² s_k, i.e.
+(1.2)(J_n) ≤ 8Q + 12·(T0-1)(J_n). So on exact spines (1.2) and (T0-1) hold or fail together: neither (N2) nor (N3)
+can be realised there. For genuine spine weights (rings carrying w-mass, weights constant on rings) [heuristic]: w-mass
+leaks at rate (1 − |q_k|/2)/2 per level, so (1.2) can only grow if |q_k| ≈ 2 on most of the w-mass, and then (1.1) forces
+|p_k| ≈ 1 and the diagonal of (T0-1) is comparable to (1.2) (this is what Prop. 4.1 exhibits).
+Exact v-spines [proved, degenerate limit]: if instead |p_{J_k}| = 2 (all v-mass follows the spine, v ≡ 0 on the rings),
+then v(J_k) = v(J_n), a_k = 2^{k−n} a_n, and LHS(T0-1)(J_n)/⟨w⟩ = 4 s_n (Σ_{k≥n} |q_k| b_k/b_n)². Using
+b_k/b_n ≤ min(2^{k−n}, (Q/s_n) 2^{n−k}) (halving, and (1.1) at J_k) one gets Σ_{k≥n}|q_k| b_k/b_n ≤ 8√(Q/s_n), so
+(T0-1) ≤ 256 Q there: (1.1) alone controls (T0-1) on v-spines, and (T0-2) ≍ (1.3) up to 8Q by the mirror of the above.
+
+(b) Level-uniform Riesz products [formulas proved; impossibility heuristic]. For v = Π_k(1 + ε_k h_k), w = Π_k(1 + δ_k h_k)
+(h_k = Σ_{|I|=2^{-k}} (χ_{I_-} − χ_{I_+}), |ε_k|,|δ_k| < 1) one has p_I = 2ε_k, q_I = 2δ_k for |I| = 2^{-k}, and, for |J| = 2^{-n},
+with A_j = 1+δ_j²+2ε_jδ_j, A'_j = 1+ε_j²+2ε_jδ_j, c_j = 1+ε_jδ_j, π_j = max((1+ε_j)(1+δ_j),(1−ε_j)(1−δ_j)):
+max_{|J|=2^{-n}} s_J = Π_{j<n} π_j;  (1.2)(J) = 4 s_J Σ_{k≥n} δ_k² Π_{j=n}^{k−1} A_j;  (1.3)(J) = 4 s_J Σ_{k≥n} ε_k² Π_{j=n}^{k−1} A'_j;
+LHS(T0-1)(J)/⟨w⟩_J ∈ [1,2]·16 s_J Σ_{k≥n} |ε_kδ_k| Π_{j=n}^{k−1} A_j Σ_{m≥k} |ε_mδ_m| Π_{j=k}^{m−1} c_j; (T0-2): A → A'.
+The same per-level factors drive the w-average (A_j) and the Lebesgue average (c_j), so 5.4(b) cannot be arranged; we did
+not find sequences realising (N2) or (N3) here, but did not prove impossibility in full.
+
+(c) Self-similar constructions with finitely many states (fixed jump ratios chosen by a finite automaton) were only
+explored by hand and through the optimizer below; no separation of (1.2) or (T0-1) from the other conditions was seen.
+The (N1) witness needs an unbounded state (the generation counter of §2), and we expect the same for (N2)/(N3)
+[heuristic].
+
+### 5.6 Numerical evidence [numerical]
+Local optimisation (not a global search) over pairs of positive step weights on 2^N dyadic cells of [0,1) (θ = (log v, log w)
+∈ [−25,25]^{2^{N+1}}; smoothed log-ratio target / max(other four), annealed; L-BFGS-B; 4–6 random restarts per depth;
+all five constants computed exactly over every J ⊆ [0,1) by the recursions of code_A/dyadic.py, which agree with direct
+evaluation; code_A/optimize_ratio.py). Best ratios found:
+
+| depth N | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|
+| (1.2) / max(1.1, 1.3, T0-1, T0-2)  [N2] | 4.904 | 5.249 | 5.421 | 5.503 | 5.542 | 5.560 |
+| (T0-1) / max(1.1, 1.2, 1.3, T0-2)  [N3] | 2.475 | 3.205 | 3.482 | 3.940 | 4.412 | 4.818 |
+| (T0-1) / max(1.1, 1.2, 1.3)  [M3', (T0-2) free] | – | 10.586 | 10.863 | 11.404 | 11.601 | 11.749 |
+
+For N2 the binding constraint at the optimum is (1.1), with (T0-1), (T0-2) within 15% of it; the ratio is flat from N = 6 on.
+For M3' the optimum is nearly symmetric ((T0-2) ≈ (T0-1), (1.2) ≈ (1.3) ≈ 1.4·(1.1)) and the ratio also looks saturated (≈ 12).
+For N3 the binding ones are (1.2) and (T0-2); (1.1) is far from binding ((1.2)/(1.1) ≈ 19 at N = 8). The N3 optimum
+at N = 6 is spine-like: w is essentially a point mass on one dyadic path (w ≈ 10^{-9} elsewhere), products along that
+path oscillate in [0.1, 1], v is spread over the rings (code_A/inspect_best.py). That is, the optimizer exploits the bounded
+constant (≤ 16) of 5.5(a), and the slow growth is consistent with saturation below 16.
+Interpretation: inconclusive. No growth mechanism appears at depth ≤ 8. Even the proven (N1) family only separates
+through the number of generations, and a witness for (N2)/(N3), if it exists, needs the state-dependent multiscale
+structure of 5.4, which is unlikely to be visible at depth 8. The flat N2 curve is weak evidence that either (N2) fails
+(an inequality (1.2) ≤ C(Q + C_13 + C_T01 + C_T02) would hold) or the separation grows extremely slowly.
+
+### 5.7 Smallest missing statements
+By Lemma 3.1, (N2) and (N3) follow from (and in practice amount to) the following quantitative statements.
+(M2) For every M there are positive step weights v, w on [0,1) with ⟨v⟩ = ⟨w⟩ = 1, (1.1) with constant 1, and (1.3),
+(T0-1), (T0-2) with an absolute constant C_0, such that Σ_{I⊆[0,1)} (−Δ_I v Δ_I w) ⟨w⟩_I |I| ≥ M (Cor. 1.3).
+Required features: K_{v|w} ≥ c M, w ∉ A_∞ uniformly, |p_I q_I| small and X(I)/|I| ≪ s_I on the carrying intervals (5.4).
+(M3) For every M a block as above with (1.1), (1.2), (1.3), (T0-2) bounded by C_0 and Σ_{I⊆[0,1)} f_I X(I) ≥ M (Lemma 1.1).
+Required: K_{v|w} large [cond.], v, w far from A_∞, not (close to) an exact spine.
+(M3') (weaker, implied by (M3)): (1.1)+(1.2)+(1.3) ⇏ (T0-1), i.e. the three Carleson-type conditions do not imply
+boundedness of T_0. This would already show that the Bellman-type conditions alone do not capture T_0.
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## 6. Status of the full table
+
+"Fail-set" of a pair = set of conditions it violates. Proved realisable fail-sets (all by explicit blocks + Lemma 3.1;
+since the glued pair's constants are the sup over its blocks, realisable fail-sets are closed under unions):
+
+| fail-set | witness |
+|---|---|
+| ∅ | v = w = 1 |
+| {1.1} | Theorem 2.1 (truncated W/2 as normalized blocks, or W itself) |
+| {1.2, T0-1} | Proposition 4.1 |
+| {1.3, T0-2} | Proposition 4.1 with v ↔ w |
+| {1.1,1.2,T0-1}, {1.1,1.3,T0-2}, {1.2,1.3,T0-1,T0-2}, all five | unions (glue blocks of the families above) |
+
+So 8 of the 32 patterns are realised [proved]. The four-implies-fifth table:
+
+| implication | status |
+|---|---|
+| (1.2),(1.3),(T0-1),(T0-2) ⇒ (1.1) | false [proved, Thm 2.1] |
+| (1.1),(1.3),(T0-1),(T0-2) ⇒ (1.2)  (and v↔w) | OPEN = (N2); necessary features Cor. 5.3, 5.4 |
+| (1.1),(1.2),(1.3),(T0-2) ⇒ (T0-1)  (and v↔w) | OPEN = (N3); necessary features Cor. 5.3 |
+
+If (M2), (M3) and their mirror images hold, the fail-sets {1.2}, {1.3}, {T0-1}, {T0-2}, {1.1} are all realised by
+normalized blocks, and by union-closure all 32 patterns occur. So, with normalized blocks, independence and strong
+independence are equivalent.

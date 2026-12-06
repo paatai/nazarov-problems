@@ -7,9 +7,7 @@ theta = np.load(sys.argv[1])
 n = theta.size // 2
 N = n.bit_length() - 1
 v = np.exp(theta[:n]); w = np.exp(theta[n:])
-c = 1.0 / np.sqrt(v.mean() * w.mean())
-v *= c / v.mean() * np.sqrt(v.mean() * w.mean()) if False else 1.0 / v.mean()
-w *= 1.0 / w.mean()
+v /= v.mean(); w /= w.mean()
 print("normalized so <v>=<w>=1 on [0,1); sups:", evaluate(v, w))
 A = [None] * (N + 1); B = [None] * (N + 1)
 A[N], B[N] = v, w

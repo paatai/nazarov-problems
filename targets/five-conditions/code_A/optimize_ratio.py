@@ -49,17 +49,24 @@ def smax(z, tau):
     return m + tau * np.log(np.sum(np.exp((z - m) / tau)))
 
 
+CONSTRAINTS = None
+
+
+def constraints(target):
+    return CONSTRAINTS if CONSTRAINTS else [k for k in KEYS if k != target]
+
+
 def objective(theta, N, target, tau):
     vals = all_values(theta, N)
     top = smax(np.log(vals[target] + 1e-200), tau)
-    others = np.concatenate([np.log(vals[k] + 1e-200) for k in KEYS if k != target])
+    others = np.concatenate([np.log(vals[k] + 1e-200) for k in constraints(target)])
     return -(top - smax(others, tau))
 
 
 def hard_ratio(theta, N, target):
     n = 2 ** N
     s = evaluate(onp.exp(theta[:n]), onp.exp(theta[n:]))
-    return s[target] / max(s[k] for k in KEYS if k != target), s
+    return s[target] / max(s[k] for k in constraints(target)), s
 
 
 def run(target, N, restarts, seed):
@@ -81,6 +88,9 @@ def run(target, N, restarts, seed):
 
 if __name__ == "__main__":
     target = sys.argv[1]; N = int(sys.argv[2]); restarts = int(sys.argv[3]); seed = int(sys.argv[4])
+    if len(sys.argv) > 5:
+        CONSTRAINTS = sys.argv[5].split(",")
     ratio, theta, s = run(target, N, restarts, seed)
-    print(f"target={target} N={N} best ratio={ratio:.4f}  sups=" + ", ".join(f"{k}={s[k]:.4g}" for k in KEYS))
+    print(f"target={target} vs {constraints(target)} N={N} best ratio={ratio:.4f}  sups="
+          + ", ".join(f"{k}={s[k]:.4g}" for k in KEYS))
     onp.save(f"/tmp/fc_best_{target}_N{N}_s{seed}.npy", theta)

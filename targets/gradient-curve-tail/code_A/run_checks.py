@@ -4,7 +4,7 @@ import sys
 
 os.environ.setdefault("OMP_NUM_THREADS", "2")
 import numpy as np
-from spiral import Spiral, Perturbation, rk4_path
+from spiral import Spiral, Perturbation, rk4_path, rk4_flow
 
 args = [float(a) for a in sys.argv[1:]]
 gap, rho_in, rho_out, v, eta, seed = (args + [3.5, 6.0, 20.0, 0.05, 1e-5, 1.0][len(args):])[:6]
@@ -13,10 +13,13 @@ L = sp.L
 print(f"gap={gap} rho_in={rho_in} rho_out={rho_out} v={v} eta={eta}: crest length L={L:.1f}, diameter={2*rho_out:.0f}")
 
 
-def crest_scan(sp, ns=240, ny=49, margin=4.0):
-    """Normal sections along the arm: crest offset, outward normal push at +-gap/4, tangential drift range."""
+W = 0.5  # strip half-width around the crest line
+
+
+def crest_scan(sp, ns=240, ny=25, margin=12.0):
+    """Normal sections along the arm: crest offset, outward normal push at +-W, tangential drift range in the strip."""
     idx = np.linspace(np.searchsorted(sp.s, margin), np.searchsorted(sp.s, sp.L - margin), ns).astype(int)
-    ys = np.linspace(-sp.gap / 2, sp.gap / 2, ny)
+    ys = np.linspace(-0.6, 0.6, ny)
     out = []
     for i in idx:
         t = sp.tang[i]
@@ -31,7 +34,7 @@ def crest_scan(sp, ns=240, ny=49, margin=4.0):
         else:
             ystar = ys[j]
         zc = z0 + ystar * n
-        q = sp.gap / 4
+        q = W
         gp, _ = sp.grad(zc + q * n)
         gm, _ = sp.grad(zc - q * n)
         Np = np.real(-gp * np.conj(n))  # <-gradU, n> at +q: want >= 1
@@ -47,21 +50,24 @@ def crest_scan(sp, ns=240, ny=49, margin=4.0):
 
 
 def report_scan(tag, sc):
-    print(f"[{tag}] crest scan over {len(sc)} sections, s in [{sc[0,0]:.1f},{sc[-1,0]:.1f}]:")
+    print(f"[{tag}] crest scan over {len(sc)} sections, s in [{sc[0,0]:.1f},{sc[-1,0]:.1f}], strip |y-y*|<={W}:")
     print(f"   crest offset |y*|: max {np.max(np.abs(sc[:,1])):.3f}")
-    print(f"   outward normal push at +-gap/4: min {np.min(sc[:,2:4]):.3f} (want >= 1)")
+    print(f"   outward normal push at +-W: min {np.min(sc[:,2:4]):.3f} (want > 0)")
     print(f"   |normal component| inside strip: max {np.max(sc[:,6]):.3f}")
-    print(f"   tangential drift inside strip: min {np.min(sc[:,4]):.4f}, max {np.max(sc[:,5]):.4f} (want in [{v/2:.3f},{2*v:.3f}])")
+    print(f"   tangential drift inside strip: min {np.min(sc[:,4]):.4f}, max {np.max(sc[:,5]):.4f} (want in [{v/2:.4f},{2*v:.4f}])")
     print(f"   U(crest)+v*s - log sqrt(2 pi): range [{np.min(sc[:,7])-0.919:.3f},{np.max(sc[:,7])-0.919:.3f}]")
+    bad = (sc[:, 2] <= 0) | (sc[:, 3] <= 0) | (sc[:, 4] < v / 2) | (sc[:, 5] > 2 * v)
+    print(f"   sections violating the strip conditions: {int(bad.sum())}" + (f" at s = {np.round(sc[bad,0],1)[:12]}" if bad.any() else ""))
 
 
-def path_report(tag, sp, pts):
-    seg = np.abs(np.diff(pts))
-    length = seg.sum()
+def path_report(tag, sp, res):
+    pts, length, T = res
     diam = max(np.max(np.abs(pts - pts[0])), np.max(np.abs(pts - pts[-1])))
     d_arm = np.array([np.min(np.abs(sp.p - z)) for z in pts[:: max(1, len(pts) // 400)]])
-    print(f"[{tag}] length {length:.1f}, end-to-end {abs(pts[-1]-pts[0]):.1f}, diameter >= {diam:.1f}, "
-          f"|z| from {abs(pts[0]):.1f} to {abs(pts[-1]):.1f}, max dist to arm {d_arm.max():.3f}")
+    i0, i1 = np.argmin(np.abs(sp.p - pts[0])), np.argmin(np.abs(sp.p - pts[-1]))
+    print(f"[{tag}] length {length:.1f} in time {T:.0f} (L_arm covered {abs(sp.s[i0]-sp.s[i1]):.1f}, s from "
+          f"{sp.s[i0]:.1f} to {sp.s[i1]:.1f}), end-to-end {abs(pts[-1]-pts[0]):.1f}, diameter <= {2*sp.rho_out:.0f}, "
+          f"max dist to arm {d_arm.max():.3f}")
     return length
 
 
@@ -69,9 +75,8 @@ sc = crest_scan(sp)
 report_scan("unperturbed", sc)
 
 # ascending curve from near the inner end: backward-stable, follows the crest outwards
-z0 = sp.p[np.searchsorted(sp.s, sp.L - 3.0)]
-up = rk4_path(sp, z0, sign=+1.0, h=0.1, nmax=int(1.2 * L / 0.1), stop_grad=2e-3)
-Lup = path_report("ascending from inner end", sp, up)
+z0 = sp.p[np.searchsorted(sp.s, sp.L - 8.0)]
+Lup = path_report("ascending from inner end", sp, rk4_flow(sp, z0, sign=+1.0))
 dn = rk4_path(sp, z0, sign=-1.0, h=0.02, nmax=4000, stop_grad=-1.0)
 G_end = abs(sp.GG1(dn[-1])[0])
 Ldn = np.abs(np.diff(dn)).sum()
@@ -100,7 +105,7 @@ worst = []
 for row in sc[::6]:
     i = np.searchsorted(sp.s, row[0])
     n = 1j * sp.tang[i]
-    for y in (-gap / 4, 0.0, gap / 4):
+    for y in (-W, 0.0, W):
         z = sp.p[i] + (row[1] + y) * n
         G, G1 = sp.GG1(z)
         hb, h1b = pert.bound(z)
@@ -121,5 +126,4 @@ epsall = np.concatenate([eps, np.ones(K1 - K0)])
 sp.pert = Perturbation(epsall, zeta)
 sc2 = crest_scan(sp, ns=120)
 report_scan("perturbed (pinned + free GEF tail k>K0)", sc2)
-up2 = rk4_path(sp, z0, sign=+1.0, h=0.1, nmax=int(1.2 * L / 0.1), stop_grad=2e-3)
-path_report("perturbed ascending from inner end", sp, up2)
+path_report("perturbed ascending from inner end", sp, rk4_flow(sp, z0, sign=+1.0))
