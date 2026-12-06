@@ -228,36 +228,41 @@ Both required revisions are resolved. Every other changed passage is correct, an
 ### Other changed passages (all correct)
 
 - **Line 63 (convergence citations).**
-  - In the sources, GPZ Fact 1.1 (p. 1) is stated for $p\in(1,\infty)$ and connected graphs. ANP (10) is the $p=\infty$ convergence, in the setting of ANP Fact 1.6, which is stated for a connected graph.
-  - The reduction to components is valid. A component of $G$ that meets $I$ contains a boundary vertex by the standing assumption at line 55. The updates that fall in it form an i.i.d. uniform sequence on its interior, and infinitely many of them occur a.s.
+  - In the sources, GPZ Fact 1.1 is stated for $p\in(1,\infty)$ and finite connected graphs. ANP (10) is the $p=\infty$ convergence, stated right after ANP Fact 1.6 and in its setting, a finite connected graph with boundary and no edges inside $B$.
+  - The reduction to components is valid. A component of $G$ that meets $I$ contains a boundary vertex by the standing assumption at line 55, which also excludes edges inside $B$, as ANP does. The updates that fall in the component form an i.i.d. uniform sequence on its interior, and infinitely many of them occur a.s.
 - **Lines 102 and 136 (the "fixed threshold" sentences).** I re-checked every lower bound for $p\ge2$ in the sources.
   - ANP:
     - the converse of its main theorem, $\tau_p(\frac12)\ge\tilde c_pN^{\beta_p}$;
     - the average-degree converse, $\tau_p(\frac12)\ge\tilde c_p/F(N,p,D)$;
     - the cycle theorem, $\mathrm{osc}(f_t)\ge\frac12$ for $t\le n^3/2048$;
     - the Lipschitz-learning converse, $\tau_\infty(\frac12)\ge cN\Diam(G)^2$;
-    - the converse in Theorem 1.7, on the segment.
+    - the converse in Theorem 1.7, $\tau^*(\frac12)\ge cn^3$ on the segment.
   - GPZ:
-    - the lower bounds of Theorems 1.2 and 1.3, all at $\tau_p(\frac12)$. The GPZ abstract itself says that for $p\ge2$ its lower bounds hold "at fixed accuracy".
-    - the converse in Proposition 1.6 and Proposition 5.1(b), both bounded in $\epsilon$;
-    - the star of Remark 5.6, where $\E\tau_2(\epsilon)=nH_n$.
-  - GPZ's lower bounds that grow as $\epsilon\to0$ (Proposition 4.4 and the joint construction in its Section 4) are restricted to $p\in(1,2)$.
-  - So both new sentences are accurate. The qualifier "worst-case data" fits. The only $\epsilon$-dependent consensus lower bound I found in the sources is in EPP: $\E\tau_\epsilon\ge C\epsilon^{-4}\log^2n$ for $\epsilon\ge n^{-1/9}$, for i.i.d. normal opinions on the cycle, i.e. random data, and it is not cited there. EPP's lower bounds for arbitrary opinions are at threshold $\frac12$.
+    - the lower bounds for $p\ge2$ in Theorems 1.2 and 1.3, namely (5) and (9), both at $\tau_p(\frac12)$. The GPZ abstract itself says "for $p\ge2$, lower bounds match the polynomial dependence on size and degree at fixed accuracy".
+    - the converse in Proposition 1.6, (17), and Proposition 5.1(b), (137), both bounded in $\epsilon$;
+    - the star of Remark 5.6, where $\E_{f_0}\tau_2(\epsilon)=n_*H_{n_*}$ for $f_0=\1_I$ and $n_*=|I|$.
+  - GPZ's lower bounds that grow as $\epsilon\to0$ are Theorem 1.2 (4), Theorem 1.3 (8), Proposition 4.4 and Theorem 4.8 (the joint lower bound of its Section 4.3). All are restricted to $p\in(1,2)$.
+  - So both new sentences are accurate.
+  - The qualifier "worst-case data" fits, and the sentences stay true if EPP is included:
+    - The only $\epsilon$-dependent consensus lower bound I found in the sources is a claim in EPP: $\E\tau_\epsilon\ge c\epsilon^{-4}\log^2n$ for $n^{-1/9}\le\epsilon<\frac12$, for i.i.d. standard normal opinions on the cycle. That is random data, not worst-case data.
+    - EPP's lower bounds for arbitrary opinions are at threshold $\frac12$.
 - **Lines 104 and 432 (the GPZ §1.4 display).** The quotation is correct.
-  - The GPZ v2 source, §1.4 "Background and history", reads: "Converting their continuous-time normalization, in which the total update rate is $n$, Theorem 2.1 (b) there implies that $\E[\tau_2^{\rm cons}(\epsilon)]\le8n|E|\cdot\Diam(G)\lceil\log_2(1/\epsilon)\rceil\le4n^3D\lceil\log_2(1/\epsilon)\rceil$".
+  - The GPZ v2 source, §1.4 "Background and history" (source line 483), reads: "Converting their continuous-time normalization, in which the total update rate is $n$, Theorem 2.1 (b) there implies that $\E[\tau_2^{\rm cons}(\epsilon)]\le8n|E|\cdot\Diam(G)\lceil\log_2(1/\epsilon)\rceil\le4n^3D\lceil\log_2(1/\epsilon)\rceil$".
   - In GPZ, $n=|V|$ and $D=D_G$ is the average degree (GPZ §1.2). With $N=|V|$ this is exactly the paper's $8N|E|\Diam(G)\LK\le4N^3D_G\LK$. The second inequality holds because $|E|=ND_G/2$ and $\Diam(G)<N$.
   - $D_G$ is defined at line 98, before its use at line 104. "As a consequence of [EPP, Theorem 2.1(b)]" matches the source.
   - Describing Corollary 7.13 ($4n|E|\Diam(G)\LK$ and $4N^3D_G\LK$) as the boundary analogue of this display is accurate.
 - **Line 158.** GPZ p. 1 reads "for every $p>1$ they are linear whenever every interior vertex has degree at most 2". The new wording ("the update is the average for every $p$ (Lemma 2.1(d); cf. [GPZ, p. 1])") is accurate.
-- **Line 163.** Correct; it now also mentions Corollary 7.13.
-- **Line 504.** GPZ Lemma 3.8 lists its hypotheses as:
+- **Line 163.** Correct. The Organization sentence now also says that Section 7 "records consequences of Theorem~\ref{thm:A} at $p=2$", which covers Corollary 7.13 (my O4).
+  - Optional: the phrase "in terms of interior parameters", which I proposed in O4, is slightly loose. Two of the three bounds of Corollary 7.13 use $N$, $D_G$, $|E|$ and $\Diam(G)$.
+  - Deleting the phrase would fix this. No change is required.
+- **Line 504.** GPZ Lemma 3.8 labels its hypotheses (a)–(c) and an "extra condition" (d), which gives the improved constant $\lambda_*$:
   - (a) $a_{i,j}=0$ off $E$;
   - (b) $x_i=0$ on $B$;
   - (c) $\sum_{j<i}a_{j,i}\ge\sum_{j>i}a_{i,j}$ on $I$;
   - (d) $a_{i,j}\le a_{i,k}$ for $i<j<k$ with $i\sim j$ and $i\sim k$.
 
-  The paper's (c) and (d) are GPZ's (c) and (d). GPZ's (a) and (b) are built into the paper's setting: weights only on edges, and $x|_B=0$. So "with the labels of [GPZ, Lemma 3.8]" is accurate.
-- **Line 694.** Correct. With $n=m$, $D=m-1$ and $\theta_3=0$, the bound of Theorem 7.12 has order $m^3\log m$.
+  The paper's (c) and (d) are GPZ's (c) and (d). The paper needs (d) only for $\alpha\ge\frac12$, which is consistent with the GPZ proof. GPZ's (a) and (b) are built into the paper's setting: weights only on edges, and $x|_B=0$. So "with the labels of [GPZ, Lemma 3.8]" is accurate.
+- **Line 694.** Correct, and it resolves my O1, since the comparison is now between orders. With $n=m$, $D=m-1$ and $\theta_3=0$, the bound of Theorem 7.12 has order $m^3\log m$.
 - **Line 763.** All nine tree instances in `out_scale_{2.5,3,4}.txt` have max ratio 1.000, i.e. the maximum is attained at $k=0$.
 - **Line 815.** The added title matches the `\title` of the GPZ v2 source.
 - **Scaffolding.**
@@ -267,7 +272,7 @@ Both required revisions are resolved. Every other changed passage is correct, an
 
 ### Compilation and writing rules
 
-- **Compilation.** I compiled a fresh copy in `/tmp/audP1/rev/build` with three pdflatex passes, all with exit code 0.
+- **Compilation.** I compiled fresh copies twice, in `/tmp/audP1/rev/build` and `/tmp/audP1/rev/build2`, each time with three pdflatex passes. Every pass exited with code 0.
   - The final log has no warnings, no undefined or multiply defined references, and no overfull or underfull boxes.
   - The PDF has 21 pages, the correct title and author in its metadata, and no "??".
   - Its `pdftotext` output is identical to that of the shipped `main.pdf`.
