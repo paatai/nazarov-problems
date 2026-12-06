@@ -1,6 +1,6 @@
 """Littlewood case a_j = 1:  L(N) = inf over 1-separated lam of int_{-1/2}^{1/2} |sum_{j<=N} e^{2 pi i lam_j t}| dt.
 Compared with the integer Dirichlet value ||D_N||_{L1(T)} and with the dilated Dirichlet kernels
-lam_j = g j (constructor_A.md, Lemma 2.1).
+lam_j = g j (Lemma 3.1 of the paper).
 
 The optimiser uses plain GL. Reported values use l1norm_acc, with an error estimate from doubling the panels. The integer
 and dilation values use the closed form of |D_N| (check_constants.py). The best gaps are saved in littlewood_N{N}.json.

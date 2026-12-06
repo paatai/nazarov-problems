@@ -1,4 +1,4 @@
-"""Numerical sanity check of the explicit constants in constructor_A.md, Lemma 2.1, Lemma 2.2 and Theorem 2(a).
+"""Numerical sanity check of the explicit constants in Lemmas 3.1, 3.2 and Theorem 1.2(b) of the paper.
 
 |D_N(x)| = |sin(pi N x) / sin(pi x)| is integrated by Gauss-Legendre on panels [k/N, (k+1)/N], so every kink of |.| sits at a
 panel boundary.
@@ -40,9 +40,10 @@ if __name__ == "__main__":
         tail = 2 * int_absD(N, eps, 0.5)
         ident = (LN + tail) / g
         tail_bnd = 2 / np.pi * np.log(2 / (np.pi * eps))
-        thm2a = (2 / np.pi**2 * np.log(N) + KAPPA0 / 2 + np.log(2 / (np.pi * eps)) / np.pi) / (1 - eps)
+        proof_bnd = (2 / np.pi**2 * np.log(N) + KAPPA0 / 2 + np.log(2 / (np.pi * eps)) / np.pi) / (1 - eps)
+        eq13 = (2 / np.pi**2 * np.log(N) + np.log(np.log(N)) / np.pi + 1.11) / (1 - eps)
         H = float(np.sum(1.0 / np.arange(1, N + 1)))
-        print("N=%6d  L_N=%.5f <= %.5f %s | tail %.4f <= %.4f %s | Lemma2.1 |exact-ident|=%.1e | "
-              "dilated %.5f <= Thm2(a) %.5f %s | dilated/H_N=%.4f  L_N/H_N=%.4f"
+        print("N=%6d  L_N=%.5f <= %.5f %s | tail %.4f <= %.4f %s | Lemma3.1 |exact-ident|=%.1e | "
+              "dilated %.5f <= proof %.5f <= (1.3) %.5f %s | dilated/H_N=%.4f  L_N/H_N=%.4f"
               % (N, LN, bnd22, LN <= bnd22, tail, tail_bnd, tail <= tail_bnd, abs(exact - ident),
-                 exact, thm2a, exact <= thm2a, exact / H, LN / H), flush=True)
+                 exact, proof_bnd, eq13, exact <= proof_bnd <= eq13, exact / H, LN / H), flush=True)

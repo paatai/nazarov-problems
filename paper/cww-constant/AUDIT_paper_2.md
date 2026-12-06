@@ -361,3 +361,164 @@ All files are in `/tmp/audit2/`:
 - `code/`: the replay copy, with outputs `replay_*.txt` and `r_*.txt`.
 - `compile/`: the compiled copy.
 - `lit/`: page scans of CWW and the Ivanisvili–Treil PDF.
+
+---
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+Revised files: `main.tex` (md5 99941d6ddfb0cfa73add56c90fd8c3d7, 1006 lines), `main.pdf` (17 pages) and `code/`
+(`MD5SUMS.txt` md5 07377a11d57ca5b3ed543c49c25a36f0), with the response in `REVISIONS.md`. Referee: paper
+auditor 2, 2026-12-06. I compared the revision with the audited version (commit edc1204) using read-only git. I
+did not read the other audit. Scratch work is in `/tmp/cww-a2-rr-97b8/`.
+
+All six required revisions are made correctly. The new claims are correct, and I checked each independently:
+p = 22 fails, with a certified violation; D does not increase with λ, so p = 21 is the largest exponent for
+this W; and the failure in the first strip is an artefact. The other changed passages contain no new errors.
+From a clean copy, every changed script and the new script reproduce the stored outputs. The copy compiles
+cleanly, and its text is identical to the committed PDF. The two notes at the end are optional.
+
+### The six required revisions
+
+**R1 (p = 22), done.** New §5.8 paragraph (l. 777–790) and Remark 5.8 (l. 757–759). The paragraph now
+states that W((1−2⁻²²)·) is not a supersolution and certifies this with the new script `code/p22_failure.py`.
+I read the script in full. Part (1) works as follows:
+
+- Each decimal point (y, τ) is entered as a 200-bit ball, so D < 0 is certified for the whole ball and hence
+  for the exact decimal point.
+- D = W(m) − ½[W(a)+W(b)] is computed with m = y/√(1+ετ²) and a, b = (y∓τ)/√(1−τ²), as in Lemma 5.2.
+- The script asserts a > 1, m > 1 and b < x_v. Its W_* evaluator also asserts, with strict ball comparisons,
+  that each of a, m, b lies inside one cell of W_*, and then interpolates linearly in Φ between the stored
+  nodes, exactly as in the definition of W_*. So W = W_* at all three points, and (N7) is not used.
+
+Its numbers agree with my own certification, which uses my independent construction of W_* (200-bit balls):
+
+| point (y, τ) | D for p = 22, script | D for p = 22, mine | D for p = 21, script |
+|---|---|---|---|
+| (1.1306860061, 0.0468089860) | −2.8206720·10⁻¹⁰ ± 1.6·10⁻¹⁸ | −2.820672·10⁻¹⁰ | +1.0048200·10⁻¹⁰ |
+| (1.0415914648, 0.0424947705) | −7.5656657·10⁻¹¹ | −7.565666·10⁻¹¹ | +2.4421907·10⁻¹⁰ |
+| (1.1075964258, 0.0228123908) | −4.3184599·10⁻¹¹ | −4.318460·10⁻¹¹ | +4.8149020·10⁻¹¹ |
+| (1.1544115234, 0.0240350508) | −3.2789360·10⁻¹¹ | −3.278936·10⁻¹¹ | +6.7435985·10⁻¹¹ |
+
+The paper's statements "D ≤ −2.82·10⁻¹⁰" and "D ≤ −3.27·10⁻¹¹ at a point of each of the other three strips"
+are correct. So are the value 1.0048·10⁻¹⁰ for p = 21, the bound c ≤ 1.286113612825 that p = 22 would give, and
+the violated triple (a/λ, m/λ, b/λ), by the identity λM[a/λ, b/λ] = m in the proof of Lemma 5.2. Remark 5.8 now
+says that W((1−2⁻²²)·) is not a supersolution, as requested. The script is in `MD5SUMS.txt` and `replay.sh`.
+
+*New claim: D does not increase with λ (l. 787–790).* The claim is correct. For fixed (y, τ), the points a and
+b do not involve λ, and m = y/√(1+ετ²) with ε = λ⁻² − 1 increases with λ. W is non-increasing, since V_W is
+non-decreasing (Lemma 5.1(a)). So D_λ(y, τ) ≤ D_{1−2⁻²²}(y, τ) < 0 for every λ ∈ [1−2⁻²², 1], and W(λ·)
+violates the Bellman inequality at (a/λ, m_λ/λ, b/λ). For every p ≥ 22 this needs no (N7). That p = 21 works
+is Theorem C, which is conditional on (N7); the sentence's reference to Theorem C conveys this. I also checked
+the monotonicity numerically. At each of the four points, D (in 200-bit balls, every sign certified) decreases
+through λ = 1−2⁻²¹, 1−2⁻²², 1−2⁻²³, 1−2⁻³⁰ and 1. At the first point the values are +1.0048·10⁻¹⁰,
+−2.8207·10⁻¹⁰, −4.7334·10⁻¹⁰, −6.6312·10⁻¹⁰ and −6.6462·10⁻¹⁰. The other three points behave the same way.
+
+*New claim: the first-strip failure is an artefact (l. 792–800).* The claim is correct. Write κ₀ and κ₁τ_h² for the
+two sides of (5). The bounds in the proof of Lemma 5.5 give P(σ) ≥ κ₀ − κ₁σ² for 0 < σ ≤ τ_h; the factor σ²
+is kept, and the other factors are bounded by their values at τ_h, uniformly on the strip. Integrating
+h′(σ) = yσe^{−y²/2}P(σ) gives h(τ) ≥ ye^{−y²/2}(κ₀τ²/2 − κ₁τ⁴/4) ≥ ½yτ²e^{−y²/2}(κ₀ − ½κ₁τ_h²) for
+0 < τ ≤ τ_h. So the halved condition gives h > 0, and Lemma 5.4 then gives D ≥ 0.
+
+Part (2) of the script implements this rigorously, as follows:
+
+- ε is the exact ball 1/λ² − 1 of `upper_verify.py`.
+- The halved condition is checked with ball comparisons at a single τ_h. That is enough, because the bound at
+  τ_h covers all of (0, τ_h].
+- The bisection does not need monotonicity in τ_h, because the returned τ_h is checked again.
+- The box test uses the full y and τ extents of every failed box.
+
+My independent recomputation, at 40 digits, gives the threshold 0.0008457271 for (5) and 0.0011960373 for the
+halved condition. The script prints τ₀ = 0.00084573 and τ₀′ = 0.00119604. The 51 failed boxes lie in
+y ∈ [1.00084867, 1.00105743] and τ ∈ [0.00084903, 0.00105799]; a-range contains 1 in all 51, so "straddle the
+curve a = 1" is right. As a further sanity check, floating-point sampling of D for p = 22 on 641,601 points of
+[1.00084, 1.00106] × [0.00084, 0.00106] gives min D = 1.54·10⁻¹³ > 0 and min D/τ² = 2.06·10⁻⁷.
+
+**R2, done.** l. 987: "Comment. Math. Helv. 60 (1985), no. 2, 217–246".
+
+**R3, done.** "Lower solution" is replaced by "lower bound" at l. 59, 171, 188 and 816, and in the docstrings of
+`upper_verify.py` and `structure_survey.py`. The phrase no longer occurs in `main.tex` or `code/`.
+
+**R4, done.** l. 129 reads exactly as suggested.
+
+**R5, done.** l. 144–152 now say that NVV §2.7 checks that the function equal to 1, 1−𝒜⁻¹ and 1/(1+x²) is a
+supersolution. Through §§3.2 and 3.3 and the hand computation of §5, that check is reduced to three
+inequalities for M (§§4.3, 4.4, 4.6) and one, used directly in Case 3 of §2.7, that also involves 1/(1+x²)
+(§4.5). I checked this against the NVV source:
+
+- §2.7 defines exactly this function.
+- Case 1 reduces to §3.2, whose two cases go to §§4.3 and 4.4.
+- Case 3 uses the monotonicity of 𝒜(t)/t, which is §3.3; §3.3 rests on §4.6 and on the Level 5 numerical
+  inequality, proved by hand.
+- Case 3 then cites §4.5 directly.
+
+Case 2, which goes through the elementary §3.1, and the boundary case x₋ = 0 of Case 3 are short direct
+computations. Leaving them out of "four elementary inequalities" is a fair summary.
+
+**R6, done.** The docstring of `upper_verify.py` now reads "Reduction (Lemma 5.2 of the paper)". No internal
+project file is named anywhere in `code/` or `main.tex`. `md5sum -c MD5SUMS.txt` passes for all 19 entries.
+Compared with the audited version, the checksums change only for `negtest_full.py`, `structure_survey.py`,
+`upper_verify.py` and `replay.sh`, plus the new `p22_failure.py`. The data files and all other scripts are
+byte-identical to those I replayed in the first review. The diffs of the four changed scripts are docstrings,
+the new `replay.sh` step, an optional process-count argument of `negtest_full.py`, and a finiteness assertion
+in `lemma_tau0`. None changes the logic. The five md5s quoted in `REVISIONS.md` (main.tex, main.pdf,
+MD5SUMS.txt, out_p22_failure.txt, timings.txt) all match.
+
+### Optional suggestions
+
+- **S1, partly applied.** The NVV entry (l. 998–1000) now adds "translated from Algebra i Analiz 33 (2021),
+  no. 4". This is correct: mathnet.ru lists the original in Algebra i Analiz 2021, vol. 33, no. 4, pp. 66–106,
+  so the page numbers could be added if wished. [Iv] still has no URL. That is acceptable, since it supports no
+  claim of the paper.
+- **S2, applied** (l. 243–244), and accurate.
+- **S3, applied** (l. 704–705), consistent with the sample of §5.8 (5.09·10⁻¹³ at (1.00122, 0.00120)).
+- **S4, declined.** The reason given is sound: certifying the chain would change the stated Theorem A(i).
+
+### Other changed passages
+
+- **Remark on Φ at 0 (l. 302–305): correct.** NVV's τ³ coefficient is x(x²/3 − 1), which vanishes at x = 0.
+  Moreover Φ(−u) + Φ(u) = √(2π) = 2Φ(0) with u = τ/√(1−τ²), so equality holds for every τ.
+- **Landing lemma (a) (l. 362) and the landing data for k = K (l. 376–379): correct.** (a) now reads
+  "𝔹(X) = 1 ≥ w₀". For k = K, λ′ = lo(Φ(X̄)/T_K) and μ′ = 0 without clipping, which matches
+  `Certificate.landing` in `lower_rigorous.py`.
+- **§1.4, §1.5, §1.6 (l. 144–152, 171, 188): correct.** These now read "lower bound W_* of Theorem A" and
+  "the dilation U = W(λ·) of the lower bound W of Theorem C".
+- **Abstract (l. 58) and Question 8.1 (l. 962–963): correct.** Both now say "we believe that this is c to ten
+  digits". This is labelled as belief and is consistent with §6, where the chain values saturate at
+  1.28611247743893, and with the certified enclosure.
+- **§7 (l. 925): correct.** "Three full runs of the box verifier" are the verifier at p = 21 and p = 22 and
+  `negtest_full.py`.
+- **Table 6 (l. 950–957): correct.** The new row and the caption agree with `timings.txt`, whose
+  `p22_failure.py` line comes from a separate run, as the caption says.
+- **Acknowledgment line (l. 982): unchanged.** It is the line required by the project brief.
+
+### Replay from a clean copy
+
+I extracted `code/` from the committed tree with `git archive` and removed the stored outputs before
+running, using at most 4 processes:
+
+| command | result |
+|---|---|
+| `p22_failure.py rf2f.npz` | byte-identical to the stored output (md5 0b49735d…), 4 s |
+| `upper_verify.py rf2f.npz 21 14 192` (4 workers) | identical apart from times: 329,369 boxes, 0 failures, VERIFIED, c ≤ 1.286114748407 |
+| `upper_verify.py rf2f.npz 22 14 192` (4 workers) | identical apart from times: 8,530,460 boxes, failures in 5 strips, 337 s |
+| `negtest_full.py rf2f.npz 34 192 30000 4` | identical apart from times: failures in 191 of 192 strips, 229 s |
+| `structure_survey.py rf2f.npz 0.01` | byte-identical to the stored output |
+
+The other scripts and the data are unchanged since my first replay.
+
+### Compilation
+
+I compiled a copy in `/tmp/cww-a2-rr-97b8/compile` (pdflatex, three runs). It gives 17 pages, with no warnings,
+no undefined references and no overfull or underfull boxes. Its `pdftotext` output is identical to that of the
+committed `main.pdf`.
+
+### Optional notes (not required)
+
+- l. 58 and 963: "c to ten digits" could read "to ten decimal places", since 1.2861124774 has eleven
+  significant digits.
+- l. 789–790: "p = 21 is the largest exponent" could add "(conditionally on (N7))". The failure for p ≥ 22 is
+  unconditional; the success at p = 21 is Theorem C.
+
+### Final verdict: PASS

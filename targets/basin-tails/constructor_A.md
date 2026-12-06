@@ -104,7 +104,8 @@ $\phi$ is a holomorphic covering $\mathbb C\to\mathbb C\setminus\{0\}$, injectiv
 $\arg\phi(v)=y/N$, $(\phi(v)/r)^N=e^v$, $\phi'=\phi/N$, and $\omega^k\phi(v)=\phi(v+2\pi ik)$. For entire $f$ and $v$ with $f(\phi(v))\ne0$ put
 $$W_f(v)=N\,U_f(\phi(v)).$$
 (With this normalisation the ring zero $r$ sits at $v=0$, the central zero at $x=-\infty$, and the saddle at $x\approx x_c:=\log(c/N)$, $y\approx0$;
-the saddles lie *on* the rays of the ring zeros, between the ring zero and the centre. Gradient-curve pictures: [numerical] `code_A/sim_flower.py`.)
+the saddles lie *on* the rays of the ring zeros, between the ring zero and the centre. Separatrix tracing for perturbed flowers:
+[numerical] `code_A/sim_flower.py`, §7.)
 
 **Lemma 3.1 (coordinates).** Complex notation $\nabla W=W_x+iW_y$; $z=\phi(v)$.
 (a) $\nabla W_f(v)=\overline{z f'(z)/f(z)}-|z|^2$.
@@ -383,8 +384,23 @@ basins) are consistent with everything proved here. The Monte Carlo values below
 - `code_A/lemmaG_check.py` → `lemmaG_check.txt`: exact evaluation of the bound (4.1). The excess over $\frac12N^2\log N$ is at most $1.90N^2$
   for $100\le N\le2000$ and $N\in\{5000,10^4,3\cdot10^4\}$, compared with $4N^2$ in Lemma 4.1.
 - `code_A/sim_flower.py` → `sim_flower.txt`: for $f=g+h$ with a random polynomial $h$ (degree $N+30$, $\sum|h_k|=\text{scale}\cdot\varepsilon_N$),
-  locate the $N$ saddles near $\omega^k\phi(x_c)$ by Newton's method and trace both descending separatrices (adaptive RK45, Newton-polished
-  roots, stopping within $0.05r/N$ of a zero). Results are in §7.1 below.
+  locate the $N$ saddles near $\omega^k\phi(x_c)$ by Newton's method and trace both descending separatrices. The integrator is adaptive
+  RK45; the zeros of $f$ come from Newton's method started at the zeros of $g$; integration stops within $0.05r/N$ of a zero. A saddle counts
+  as a success if it lies in $\omega^k\phi(Q)$ and its two separatrices end at the central zero and at the ring zero $k$. Results
+  (`sim_flower.txt`):
+
+  | $N$ | scale | successes |
+  |---|---|---|
+  | 30 | 1 | 30/30 |
+  | 60 | 1 | 60/60 |
+  | 100 | 1 | 100/100 |
+  | 100 | 30 | 100/100 |
+  | 100 | 300 | 100/100 |
+  | 100 | 3000 | 100/100 |
+
+  Scales above 1 lie outside Proposition 3.7. That random perturbations up to $3000\,\varepsilon_N$ (in $\sum|h_k|$) do not break the
+  configuration shows that the analytic radius $\varepsilon_N$ is conservative. The cost of the event is insensitive to this anyway: changing
+  $\varepsilon_N$ by a factor $N^{O(1)}$ changes only the $O(N^2)$ term. $N=30,60$ lie below the range $N\ge100$ of the proof.
 - Monte Carlo from [P] (numerics section, paragraph "Tails"; not recomputed). At a typical zero, $\mathbb P(N=n)$ for $n=3,4,5,6$ is
   $0.491,\ 0.0959,\ 0.00296,\ 1.7(4)\cdot10^{-5}$, and $N\le6$ at all sampled zeros. This is also the law of $N_0$: all basins have area $\pi$,
   so the area bias in the Palm inversion formula is constant ([P], Palm proposition).

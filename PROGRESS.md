@@ -152,3 +152,4 @@
 - 2026-12-06 06:59 PT — energy-chain paper: revisions from both audits applied (23 pp.); both auditors re-reviewing.
 - 2026-12-06 07:03 PT — nazarov-q9 paper ready (19 pp., all results verified; pre-audit fixes applied, checkers pass); two independent paper audits launched.
 - 2026-12-06 07:06 PT — THIRTEENTH FINAL PAPER: paper/energy-chain (23 pp.) passed two independent paper audits (both re-reviews PASS). N235 updated (paper final).
+- 2026-12-06 07:11 PT — basin-tails (P037-Q4) relaunch: lower bound exp(−½N² log N − 4N²) (robust flower configuration) and upper bound C exp(−c√N (log N)^{3/2}) (via NSV long gradient curves) claimed; exact order open. Hostile audit + literature and blind reconstruction launched.
