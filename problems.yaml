@@ -867,7 +867,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: P(ℓ_z > R) ≤ C R e^{−2R} (so 2R − log R − C ≤ Λ(R) ≤ C R^{8/5}); P(τ_z > t) = e^{−2t}; exact order open'
   openness_file: catalog/openness/C1_random_zeros.md
 - id: N065
   slug: en-z-8-3
