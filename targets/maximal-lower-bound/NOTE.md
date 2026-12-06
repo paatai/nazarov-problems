@@ -31,3 +31,7 @@ $\|M1_E\|_p^p/|E|\to p/(p-1)$ as $m\to\infty$, $K/m\to\infty$.
   the 1D set, reduction to a 1D trapezoid-kernel operator T, localization lemma, density lemmas T ≤ (1+O(log m/m))M on the hull and
   T ≤ (3/2)M outside. Consequences: c_n ≤ (p/(p−1))^{⌈n/2⌉} [claimed]; c_n = p/(p−1) for n ≥ 3 [conditional on an n-dimensional
   localization lemma]. Hostile audit + blind reconstruction launched.
+- 2026-12-06 01:30 PT — alternate constructor B + literature: independent proof of M1 (self-similar Cantor sets E(m,δ,K); exact closed
+  form for p=2, m=2; no extremizer; single interval gives (p+1)/(p−1); truncated |x|^{−1/p} gives ≥ c^p). n=2: independently found the
+  same diagonal-band reduction to a 1D trapezoid-kernel operator; numerics support c_2(p) = p/(p−1); proof conditional on a conjecture.
+  Literature: NEW as far as we can tell (Lerner 2010 §4 no sharpness claim; IJN ask the question; none of 40 citing works resolves it).

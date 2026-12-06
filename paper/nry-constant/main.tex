@@ -1,0 +1,561 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\length}{length}
+
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,frame=single,showstringspaces=false,upquote=true,breaklines=true}
+
+\begin{document}
+
+\title[The best constant in an auxiliary centroid inequality]{The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 52A10; Secondary 52A40, 44A60, 65G20}
+\keywords{Center of mass, boundary centroid, planar convex body, sharp constant, Markov--Krein moment problem, computer-assisted proof}
+
+\begin{abstract}
+Nazarov, Ryabogin and Yaskin proved that the projection of the vector joining the centers of mass of a planar convex body and of its boundary to any direction is at most one sixth of the width of the body in that direction. A key step of their proof is the auxiliary inequality $c_p(0)-c_a(0)\le\frac16$, which compares the abscissae of the centers of mass of the part of the body to the left of a longest vertical chord and of the boundary of this part. The authors remarked that the constant $\frac16$ can be improved and suspected that the best value is $\frac1{12}$. We prove that the best constant is $\kappa=0.0902865829580702\ldots$, the unique positive root of $360k^6+1992k^5+3876k^4-1890k^3+129k^2+34k-3$. This polynomial has Galois group $S_6$, so $\kappa$ is not expressible in radicals. The constant is not attained; it is approached by tall, sheared pentagons and hexagons. In particular $\frac1{12}$ is not the best constant, and we give an explicit admissible hexagon with $c_p(0)-c_a(0)>0.0887$. The proof lifts the problem to a limiting variational problem in which the chord becomes infinitely long, reduces this problem by a Markov--Krein moment argument to the maximization of an explicit rational function of three variables, and settles the resulting inequality by a short computation in exact rational arithmetic. The computer-assisted step is confirmed by two independent certificates based on different methods.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\Omega\subset\R^2$ be a convex body, that is, a compact convex set with nonempty interior. Let $c(\Omega)$ be its center of mass and let $c(\partial\Omega)$ be the center of mass of its boundary with respect to arc length. How far apart can these two points be, relative to a natural linear size of $\Omega$? This question is part of Problem A25 in the book of Croft, Falconer and Guy \cite{CFG}. Nazarov, Ryabogin and Yaskin \cite{NRY} answered it in the plane for the width: for every unit vector $\theta$,
+\begin{equation}\label{eq:NRY}
+|\ip{c(\partial\Omega)-c(\Omega)}{\theta}|\le\tfrac16\,w_\Omega(\theta),
+\end{equation}
+where $w_\Omega(\theta)$ is the width of $\Omega$ in the direction $\theta$. Consequently $|c(\partial\Omega)-c(\Omega)|\le\frac16\diam\Omega\le\frac1{12}\length(\partial\Omega)$, and none of these constants can be improved. Myroshnychenko, Ryabogin, Tatarko and Yaskin \cite{MRTY} have recently extended \eqref{eq:NRY} and the diameter bound to all dimensions, with the sharp constant found in \cite{MTY}.
+
+\subsection{The auxiliary inequality}
+The proof of \eqref{eq:NRY} in \cite{NRY} rests on an auxiliary inequality, which is the subject of this paper. Its setting is described in \cite[Section~3]{NRY} as follows.
+\begin{quote}
+We shall assume without loss of generality that $\theta = e_1$ is the first coordinate vector. Let $\Omega$ be any polygon without vertical sides (the general case can be obtained from this one by standard approximation arguments). We shall choose the coordinates on the $x$-axis so that the length $\ell(t)$ of the cross-section $E_t=\{(x,y)\in \Omega: x=t\}$ is maximal at $x=0$ and the projection of $\Omega$ to the real axis is $[-1,\omega]$ for some $\omega>0$.
+
+Put $\Omega_t=\Omega\cap \{(x,y):x\le t\},$ for $t\in[-1,\omega]$, so $\Omega_{-1}$ is a single point and $\Omega_\omega=\Omega$. Let $A(t)$ and $P(t)$ be the area and the perimeter of $\Omega_t$ respectively (note that the right vertical side $E_t$ of $\Omega_t$ is included into $P(t)$). Let $c_a(t)$ and $c_p(t)$ be the $x$-coordinates of $c(\Omega_t)$ and $c(\partial \Omega_t)$ respectively.
+\end{quote}
+In this setting, Part~1 of the proof in \cite{NRY} establishes the inequality
+\begin{equation}\tag{$**$}\label{eq:ss}
+c_p(0)-c_a(0)\le\frac16 ,
+\end{equation}
+and Part~2 derives from \eqref{eq:ss} the inequality $c_p(\omega)-c_a(\omega)\le\frac{1+\omega}6$, from which \eqref{eq:NRY} follows (note that $w_\Omega(e_1)=1+\omega$). Right after these two inequalities, the authors write that \eqref{eq:ss}
+\begin{quote}
+by itself is not sharp in the sense that the constant $\frac16$ on the right hand side can certainly be improved a bit and we suspect that the best value is actually $\frac{1}{12}$. However, this does not affect the sharpness of the final inequality because it is asymptotically attained as $\omega\to +\infty$.
+\end{quote}
+Let $\kappa_{\mathrm{NRY}}$ be the best constant in \eqref{eq:ss}, that is, the supremum of $c_p(0)-c_a(0)$ over all polygons $\Omega$ as in the quoted setting; we call these polygons \emph{admissible} (Definition~\ref{def:admissible}). The value $\frac1{12}$ is the limit of $c_p(0)-c_a(0)$ for the admissible quadrilaterals with vertices $(-1,0)$, $(0,\pm\frac{\ell}2)$, $(1,0)$ as $\ell\to\infty$ (Remark~\ref{rem:unsheared}). We determine $\kappa_{\mathrm{NRY}}$.
+
+\subsection{Main result}
+\begin{theorem}\label{thm:main}
+Let $\kappa=0.09028658295807028088\ldots$ be the unique positive root of
+\begin{equation}\label{eq:S}
+S(k):=360k^6+1992k^5+3876k^4-1890k^3+129k^2+34k-3 .
+\end{equation}
+\begin{enumerate}
+\item[(i)] Every admissible polygon satisfies $c_p(0)-c_a(0)<\kappa$.
+\item[(ii)] For every $\eta>0$ there is an admissible heptagon with $c_p(0)-c_a(0)>\kappa-\eta$.
+\item[(iii)] The polynomial $S$ is irreducible over $\Q$ and its Galois group is the symmetric group $S_6$. In particular, $\kappa$ is not expressible by radicals.
+\end{enumerate}
+Thus $\kappa_{\mathrm{NRY}}=\kappa$, and the best constant in \eqref{eq:ss} is not attained.
+\end{theorem}
+
+Part (i) holds, with the same proof, for every compact convex set in the class $\cQ$ of Definition~\ref{def:Q}. This class contains the left parts $\Omega_0$ of all convex bodies normalized as in the quoted setting, vertical sides allowed, so no approximation argument is needed. Since $\kappa-\frac1{12}=0.00695\ldots$, the value suspected in \cite{NRY} is not the best one. Here is an explicit example.
+
+\begin{corollary}\label{cor:hexagon}
+The heptagon $\Omega_1$ with vertices
+\[
+(-1,10),\ \ (-\tfrac{99}{100},0),\ \ (-\tfrac15,0),\ \ (0,20),\ \ (1,170),\ \ (0,120),\ \ (-\tfrac{99}{100},21)
+\]
+is admissible. Its part $\Omega_1\cap\{x\le0\}$ is the hexagon $Q_1$ with vertices $(-1,10)$, $(-\frac{99}{100},0)$, $(-\frac15,0)$, $(0,20)$, $(0,120)$, $(-\frac{99}{100},21)$, and
+\[
+c_a(0)=-\tfrac{79301}{203700},\qquad c_p(0)=-0.30055574796725979723\ldots,\qquad c_p(0)-c_a(0)=0.08874714844903868091\ldots>\tfrac1{12}+0.0054 .
+\]
+\end{corollary}
+
+\subsection{The extremal configuration and the method}
+The near-extremal bodies are tall. After the vertical rescaling $y\mapsto y/\ell$, where $\ell$ is the length of $E_0$, their left parts approach the pentagon with vertices
+\[
+(-1,0),\quad(-t_*,0),\quad(0,s_*t_*),\quad(0,s_*t_*+1),\quad(-1,\rho_*),
+\]
+where $t_*=0.22282\ldots$, $s_*=1.05001\ldots$ and $\rho_*=1-s_*(1-t_*)=0.18395\ldots$ (Figure~\ref{fig:shapes}). Before rescaling, its upper side and its lower right side lie on the two parallel support lines at the endpoints of $E_0$, which have slope $s_*\ell$. Bodies of finite height never reach $\kappa$, and the gap is of order $1/\ell$.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}[x=4.2cm,y=3.1cm,line join=round]
+\def\ts{0.2228}\def\ss{1.0500}\def\rr{0.1840}
+\begin{scope}
+\clip (-1.18,-0.28) rectangle (0.3,1.45);
+\draw[densely dashed,gray] (-1.2,{\ss*(-1.2+\ts)}) -- (0.3,{\ss*(0.3+\ts)});
+\draw[densely dashed,gray] (-1.2,{\ss*(-1.2+\ts)+1}) -- (0.3,{\ss*(0.3+\ts)+1});
+\end{scope}
+\filldraw[fill=gray!25,thick] (-1,0) -- (-\ts,0) -- (0,{\ss*\ts}) -- (0,{\ss*\ts+1}) -- (-1,\rr) -- cycle;
+\draw[->] (-1.15,-0.18) -- (0.28,-0.18) node[below] {$x$};
+\foreach \x/\l in {-1/-1, -0.2228/-t_*, 0/0} \draw (\x,-0.16) -- (\x,-0.2) node[below] {$\l$};
+\node[right] at (0,{\ss*\ts+0.5}) {$E$};
+\node[left] at (-1,{\rr/2}) {$\rho_*$};
+\end{tikzpicture}
+
+(a)
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\begin{tikzpicture}[x=2.6cm,y=2.3cm,line join=round]
+\begin{scope}
+\clip (-1.15,-0.25) rectangle (1.25,2.0);
+\draw[densely dashed,gray] (-1.2,-1.0) -- (1.3,1.5);
+\draw[densely dashed,gray] (-1.2,0.0) -- (1.3,2.5);
+\end{scope}
+\filldraw[fill=gray!8,thick] (0,0.2) -- (1,1.7) -- (0,1.2) -- cycle;
+\filldraw[fill=gray!25,thick] (-1,0.1) -- (-0.99,0) -- (-0.2,0) -- (0,0.2) -- (0,1.2) -- (-0.99,0.21) -- cycle;
+\draw[->] (-1.12,-0.15) -- (1.22,-0.15) node[below] {$x$};
+\foreach \x/\l in {-1/-1, -0.2/-\frac15, 0/0, 1/1} \draw (\x,-0.13) -- (\x,-0.17) node[below] {$\l$};
+\node at (-0.45,0.55) {$Q_1$};
+\end{tikzpicture}
+
+(b)
+\end{minipage}
+\caption{(a) The limit shape of the left parts of near-extremal bodies in the coordinates $(x,y/\ell)$, and the parallel support lines at the endpoints of the chord $E$ (dashed). (b) The heptagon $\Omega_1$ of Corollary~\ref{cor:hexagon} in the coordinates $(x,y/100)$, with the support lines $y=20+100x$ and $y=120+100x$ (dashed). Its left part $Q_1$ (dark) has $c_p-c_a=0.08874\ldots>\frac1{12}$.}
+\label{fig:shapes}
+\end{figure}
+
+The proof has three steps. In the first step (Section~\ref{sec:lift}) we encode a left part $Q$ by its normalized width profile and by a positive function $h$ that measures how much boundary length the slopes of $\partial Q$ add beyond what the profile forces. Then $c_p-c_a$ becomes a functional $J_0(w,h)$ of a pair of monotone functions, and the height of $Q$ enters only through the strict inequality $h>0$. Dropping this inequality gives a limiting variational problem, which we call the \emph{wide-limit problem}: the cross-section $E_0$ is infinitely long compared with the width $1$ of $Q$ in the direction $e_1$. In the second step (Section~\ref{sec:moment}) we observe that $J_0(w,h)$ depends on $(w,h)$ only through finitely many moments of two measures on $[0,1]$. Moving free mass to the right endpoint and applying the Markov--Krein principal representation reduces the wide-limit problem to two-atom measures. We are left with the maximization of an explicit rational function $J(s,t,c)$ over a set $F\subset\R^3$. This reduction is lossless: the supremum of $c_p-c_a$ over $\cQ$ equals $\sup_F J$. In the third step (Section~\ref{sec:final}) we prove that $\max_F J=\kappa$, attained only at $(s_*,t_*,0)$. The maximizer lies on the face $c=0$, where exact algebra identifies it: $t_*$ is a root of $p_6(t)=t^6+2t^5+8t^4+6t^3+7t^2+16t-4$, and $\kappa$ is an explicit polynomial in $t_*$. The quantity $\kappa\cdot(\text{denominator})-(\text{numerator})$ of $J$ is a quadratic polynomial in $c$ with positive leading coefficient. This reduces the global inequality $J\le\kappa$ to the positivity of three explicit polynomials in two variables on explicit regions. We verify this positivity by a short computation in exact rational arithmetic, which takes about one second on a laptop (Section~\ref{subsec:computation} and Appendix~\ref{app:code}). The result has been confirmed by two independent methods. The first is a three-dimensional branch-and-bound in ball arithmetic. The second is an alternative proof of the upper bound by averaging over vertical shears, whose only computer-assisted step is the positivity of a polynomial in one variable (Remark~\ref{rem:shears}).
+
+Section~\ref{sec:setting} makes the setting precise. Sections~\ref{sec:lift}--\ref{sec:final} prove the upper bound, Section~\ref{sec:proof} completes the proof of Theorem~\ref{thm:main}, Section~\ref{sec:example} treats the explicit example, and Section~\ref{sec:remarks} contains further remarks, including the alternative proof.
+
+\section{The setting}\label{sec:setting}
+
+For a compact convex set $K\subset\R^2$ with nonempty interior, let $c_a(K)$ and $c_p(K)$ be the $x$-coordinates of the centers of mass of $K$ (with respect to area) and of $\partial K$ (with respect to arc length).
+
+\begin{definition}\label{def:admissible}
+A convex polygon $\Omega$ is \emph{admissible} if it has no vertical sides, its projection to the $x$-axis is $[-1,\omega]$ for some $\omega>0$, and the length $\ell(x)$ of its vertical cross-section at abscissa $x$ satisfies $\ell(0)=\max_x\ell(x)$. We put $\Omega_0:=\Omega\cap\{x\le0\}$ and $E_0:=\Omega\cap\{x=0\}$.
+\end{definition}
+
+Since $E_0\subset\partial\Omega_0$, in the notation of the quoted setting $c_a(0)=c_a(\Omega_0)$ and $c_p(0)=c_p(\Omega_0)$. Thus $\kappa_{\mathrm{NRY}}=\sup\{c_p(\Omega_0)-c_a(\Omega_0):\Omega\text{ admissible}\}$.
+
+\begin{definition}\label{def:Q}
+Let $\cQ$ be the class of compact convex sets $Q\subset\{-1\le x\le 0\}$ such that
+(a) $Q$ meets the line $\{x=-1\}$;
+(b) $Q\cap\{x=0\}$ is a segment $E$ of length $\ell>0$;
+(c) $Q$ lies between two parallel lines through the two endpoints of $E$.
+\end{definition}
+
+The lines in (c) are not vertical, because of (a). Each $Q\in\cQ$ contains a nondegenerate triangle and can be written as $Q=\{(x,y):-1\le x\le0,\ L(x)\le y\le U(x)\}$ with $U$ concave and $L$ convex; we call $U$ and $L$ the upper and lower boundary functions of $Q$, and write $U'_\pm$, $L'_\pm$ for one-sided derivatives.
+
+\begin{lemma}\label{lem:strip}
+Let $Q\subset\{-1\le x\le0\}$ be a compact convex set satisfying (a) and (b) of Definition~\ref{def:Q}, with boundary functions $U\ge L$. The following are equivalent:
+(i) $Q\in\cQ$;
+(ii) $U(x)-L(x)\le\ell$ for all $x\in[-1,0]$, that is, $E$ is a longest vertical chord of $Q$;
+(iii) $U'_-(0)\ge L'_-(0)$.
+Moreover, the possible slopes of the pairs of lines in Definition~\ref{def:Q}(c) form the interval $[L'_-(0),U'_-(0)]$.
+\end{lemma}
+
+\begin{proof}
+A pair of lines as in (c) consists of the lines $y=U(0)+kx$ and $y=L(0)+kx$ for some $k\in\R$. Since $U$ is concave, the slopes $(U(0)-U(x))/(0-x)$, $x\in[-1,0)$, are nonincreasing in $x$ and converge to $U'_-(0)\in[-\infty,\infty)$ as $x\to0^-$. Hence $U(x)\le U(0)+kx$ on $[-1,0]$ if and only if $k\le U'_-(0)$. Similarly $L(x)\ge L(0)+kx$ on $[-1,0]$ if and only if $k\ge L'_-(0)\in(-\infty,\infty]$. This proves the last assertion and the equivalence of (i) and (iii). The function $U-L$ is concave and equals $\ell$ at $0$, so $U-L\le\ell$ on $[-1,0]$ if and only if its left derivative at $0$, which is $U'_-(0)-L'_-(0)$, is nonnegative. Thus (ii) and (iii) are equivalent.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+(a) If $\Omega$ is admissible, then $\Omega_0\in\cQ$.
+
+(b) Let $Q\in\cQ$ be a polygon that meets $\{x=-1\}$ in a single point, take a pair of lines as in Definition~\ref{def:Q}(c), and let $p=(\omega,y_p)$ with $\omega>0$ lie strictly between them. Then $\Omega:=Q\cup\conv(E\cup\{p\})$ is an admissible polygon with $\Omega_0=Q$.
+
+In particular, $\kappa_{\mathrm{NRY}}\le\sup_{Q\in\cQ}\,(c_p(Q)-c_a(Q))$.
+\end{lemma}
+
+\begin{proof}
+(a) $\Omega_0$ is a compact convex subset of $\{-1\le x\le0\}$ meeting $\{x=-1\}$, and $\Omega_0\cap\{x=0\}=E_0$ has length $\ell(0)>0$. Every vertical chord of $\Omega_0$ is a vertical chord of $\Omega$, so $E_0$ is a longest vertical chord of $\Omega_0$, and Lemma~\ref{lem:strip} gives $\Omega_0\in\cQ$.
+
+(b) Let $U,L$ be the boundary functions of $Q$, $k$ the slope of the lines, and $E=\{0\}\times[L(0),U(0)]$. By assumption $L(0)+k\omega<y_p<U(0)+k\omega$. Extend $U$ and $L$ to $[0,\omega]$ linearly, so that they meet at $y_p$ for $x=\omega$. The extended $U$ is concave, because its slope on $(0,\omega)$ is $(y_p-U(0))/\omega<k\le U'_-(0)$. Similarly the extended $L$ is convex. Hence $\Omega=\{-1\le x\le\omega,\ L\le y\le U\}$ is a convex polygon. Its projection is $[-1,\omega]$, and $\Omega_0=Q$. Its only vertical cross-sections of positive length that could be sides are those at $x=-1$, which is a point, and $E$, which is not a side: points of the relative interior of $E$ are interior points of $\Omega$, since $Q$ contains a triangle with base $E$ to the left of $E$ and $\conv(E\cup\{p\})$ is a triangle with base $E$ to the right of $E$. Finally, $\ell(x)\le\ell(0)$ for $x\le0$ by Lemma~\ref{lem:strip}, and $\ell(x)=(1-x/\omega)\ell(0)$ for $0\le x\le\omega$.
+\end{proof}
+
+\section{Lifting to the wide-limit problem}\label{sec:lift}
+
+Let $Q\in\cQ$ have boundary functions $U,L$, let $\ell=U(0)-L(0)$, and put $\eps:=1/\ell$. For $x\in(-1,0)$ let
+\begin{equation}\label{eq:ulam}
+u(x):=\frac{U'_+(x)}{\ell},\quad \lambda(x):=\frac{L'_+(x)}{\ell},\quad w:=u-\lambda,\quad h:=\tfrac12\bigl(g_-(u)+g_+(\lambda)\bigr),\quad g_\mp(y):=\sqrt{\eps^2+y^2}\mp y ,
+\end{equation}
+and let $W(x):=(U(x)-L(x))/\ell$ be the normalized length of the vertical chord at abscissa $x$. Here $u$ and $\lambda$ are the normalized slopes of the upper and lower boundary, and $w$ is the rate of change of the profile $W$. The function $h$ is positive. As $\eps\to0$ we have $g_-(y)\to2y^-$ and $g_+(y)\to2y^+$, so $h$ tends to $u^-+\lambda^+$, which is the part of the slopes that points ``the wrong way'' and adds boundary length without changing the profile.
+
+\begin{definition}\label{def:C}
+Let $\cC$ be the set of pairs $(w,h)$ of functions $(-1,0)\to[0,\infty)$ such that $w$ is nonincreasing, $h$ is nondecreasing, $w+h$ is nonincreasing, and $\int_{-1}^0w\le1$. For $(w,h)\in\cC$ put
+\begin{gather*}
+W(x):=1-\int_x^0w,\qquad A:=\int_{-1}^0W,\qquad M:=\int_{-1}^0xW(x)\dd x,\qquad H:=\int_{-1}^0h,\qquad X:=\int_{-1}^0xh(x)\dd x,\\
+J_0(w,h):=\frac{-A+2X}{2+2H}-\frac MA .
+\end{gather*}
+\end{definition}
+
+Functions in $\cC$ are bounded on compact subintervals of $(-1,0)$ and $h$ is bounded on $(-1,0)$ (as $h\le w+h$). We show in the proof of Lemma~\ref{lem:kinks} that $A\ge\frac12$, so $J_0$ is well defined.
+
+\begin{lemma}[Lifting]\label{lem:lift}
+For $Q\in\cQ$ the pair $(w,h)$ of \eqref{eq:ulam} belongs to $\cC$, $h>0$ on $(-1,0)$, the profile satisfies $W(x)=1-\int_x^0w$, and, with the notation of Definition~\ref{def:C},
+\[
+\frac{\length(\partial Q)}{\ell}=2+2H,\qquad c_a(Q)=\frac MA,\qquad c_p(Q)=\frac{-A+2X}{2+2H}.
+\]
+In particular $c_p(Q)-c_a(Q)=J_0(w,h)$.
+\end{lemma}
+
+\begin{proof}
+The concave function $U$ is continuous on $[-1,0]$ (it is upper semicontinuous because $Q$ is closed, and lower semicontinuous because it is concave), and $U'_+$ is finite and nonincreasing on $(-1,0)$. Hence $U$ is absolutely continuous on $[-1,0]$ with derivative $U'_+$ almost everywhere; the same holds for $L$. Thus $W$ is absolutely continuous with $W'=w$ a.e.\ and $W(0)=1$, which gives $W(x)=1-\int_x^0w$. By concavity of $U-L$ and Lemma~\ref{lem:strip}, $w(x)=(U-L)'_+(x)/\ell\ge(U-L)'_-(0)/\ell\ge0$, and $w$ is nonincreasing. Since $W(-1)\ge0$ we get $\int w=1-W(-1)\le1$.
+
+The function $g_-$ is decreasing and $g_+$ is increasing on $\R$. Since $u$ is nonincreasing and $\lambda$ is nondecreasing, $h$ is nondecreasing. A direct computation gives
+\[
+w+h=\tfrac12\bigl(g_+(u)+g_-(\lambda)\bigr),\qquad w+2h=\sqrt{\eps^2+u^2}+\sqrt{\eps^2+\lambda^2},
+\]
+so $w+h$ is nonincreasing. Clearly $h>0$, and $h\le w+h$ shows that $h$ is bounded on $(-1,0)$. Hence $(w,h)\in\cC$.
+
+The boundary of $Q$ consists of the graphs of $U$ and $L$, the segment $E$ of length $\ell$, and the segment $Q\cap\{x=-1\}$ of length $\ell W(-1)$ (possibly a point). The length element of the two graphs at abscissa $x$ is $\sqrt{1+U'^2}+\sqrt{1+L'^2}=\ell(w+2h)$. Therefore
+\[
+\frac{\length(\partial Q)}{\ell}=W(-1)+1+\int_{-1}^0(w+2h)=2+2H,
+\qquad
+\frac1\ell\int_{\partial Q}x\dd s=-W(-1)+\int_{-1}^0xw\dd x+2X=-A+2X,
+\]
+where we used $\int x w\dd x=[xW]_{-1}^0-\int W=W(-1)-A$. Finally $c_a(Q)=\int xW\dd x/\int W=M/A$.
+\end{proof}
+
+\begin{remark}\label{rem:lift}
+Lemma~\ref{lem:lift} lifts every $Q\in\cQ$, whatever its height, to the wide-limit problem of maximizing $J_0$ over $\cC$. The only trace of the height is the inequality $h>0$. Conversely, by Proposition~\ref{prop:reduction}(b) below, the supremum of $J_0$ over $\cC$ is approached by bodies in $\cQ$ with $\ell\to\infty$. So the wide-limit problem has the same value as the original one.
+\end{remark}
+
+\section{The moment reduction}\label{sec:moment}
+
+For a finite Borel measure $n$ on $[0,1]$ let $m_j=m_j(n):=\int r^j\dd n(r)$. The variable $r=1+x\in[0,1]$ is the distance to the line $\{x=-1\}$. If $m_1\le1$, put
+\begin{equation}\label{eq:Psi}
+\begin{gathered}
+A_n:=1-\frac{m_2}2,\qquad M_n:=-\frac12+\frac{3m_2-m_3}6,\qquad H_n:=m_0-m_1,\qquad X_n:=-\frac{m_0-2m_1+m_2}2,\\
+\Psi(n):=\frac{-A_n+2X_n}{2+2H_n}-\frac{M_n}{A_n}.
+\end{gathered}
+\end{equation}
+Since $0\le m_2\le m_1\le1$, we have $A_n\ge\frac12$ and $H_n\ge0$, so $\Psi(n)$ is well defined.
+
+\begin{lemma}[Moving free kinks to the right end]\label{lem:kinks}
+Let $(w,h)\in\cC$. Then $A\ge\frac12$. Moreover, there are a finite Borel measure $\mu_h$ on $[0,1)$ and a number $\tau\ge0$ such that $h(x)=\mu_h([0,1+x])$ for almost every $x\in(-1,0)$, and the measure $n':=\mu_h+\tau\delta_1$ satisfies $m_1(n')\le1$ and $J_0(w,h)\le\Psi(n')$.
+\end{lemma}
+
+\begin{proof}
+Changing $w$ and $h$ at countably many points, we may assume that they are right-continuous; this preserves the monotonicity properties and all integrals. Let $\nu_w$ and $\nu_h$ be the Radon measures on $(-1,0)$ with $\nu_w((a,b])=w(a)-w(b)$ and $\nu_h((a,b])=h(b)-h(a)$ for $-1<a<b<0$. Since $w+h$ is nonincreasing, $\nu_w-\nu_h$ is nonnegative on all intervals $(a,b]$, hence $\nu_w\ge\nu_h$. Transport to the variable $r=1+x$: let $\mu_w$ be the image of $\nu_w$ plus $w(0^-)\delta_1$, a Radon measure on $(0,1]$, and let $\mu_h$ be $h(-1^+)\delta_0$ plus the image of $\nu_h$, a finite measure on $[0,1)$. Then $w(x)=\mu_w((1+x,1])$ and $h(x)=\mu_h([0,1+x])$, and Tonelli's theorem gives
+\begin{equation}\label{eq:moments}
+\int w=\int r\dd\mu_w,\quad 1-A=\frac12\int r^2\dd\mu_w,\quad M+\frac12=\frac16\int r^2(3-r)\dd\mu_w,\quad H=\int(1-r)\dd\mu_h,\quad X=-\frac12\int(1-r)^2\dd\mu_h .
+\end{equation}
+(For the second and third identities write $1-A=\int(1+x)w(x)\dd x$ and $M+\frac12=\frac12\int(1-x^2)w(x)\dd x$, which follow from $W=1-\int_x^0w$ by Fubini's theorem.) In particular $1-A\le\frac12\int r\dd\mu_w=\frac12\int w\le\frac12$.
+
+The measure $\mu_f:=\mu_w-\mu_h|_{(0,1)}$ on $(0,1]$ is nonnegative. Let $\tau:=\int r^2\dd\mu_f\le2(1-A)<\infty$ and $n':=\mu_h+\tau\delta_1$. Then $m_2(n')=\int_{(0,1)}r^2\dd\mu_h+\tau=\int r^2\dd\mu_w$, so $A_{n'}=A$. Since $2r^2\le r^2(3-r)$ and $r^2\le r$ on $[0,1]$,
+\[
+\int r^2(3-r)\dd n'=\int_{(0,1)}r^2(3-r)\dd\mu_h+2\tau\le\int r^2(3-r)\dd\mu_w,\qquad m_1(n')=\int_{(0,1)}r\dd\mu_h+\tau\le\int r\dd\mu_w\le1 .
+\]
+The first inequality says $M_{n'}\le M$. The atom at $r=1$ contributes nothing to $\int(1-r)\dd n'$ and $\int(1-r)^2\dd n'$, so $H_{n'}=H$ and $X_{n'}=X$. As $A>0$, the functional $J_0$ is decreasing in $M$, and $J_0(w,h)\le\Psi(n')$ follows.
+\end{proof}
+
+For $s,c\ge0$ and $t\in[0,1]$ let $n_{s,t,c}:=s\delta_{1-t}+c\delta_1$. Its moments are $m_j=s(1-t)^j+c$, so $m_1\le1$ means $s(1-t)+c\le1$. Let
+\[
+F:=\{(s,t,c)\in\R^3:\ s\ge0,\ 0\le t\le1,\ c\ge0,\ s(1-t)+c\le1\},\qquad J(s,t,c):=\Psi(n_{s,t,c}).
+\]
+For $n=n_{s,t,c}$ the quantities \eqref{eq:Psi} are
+\begin{equation}\label{eq:AMHX}
+A=1-\frac{s(1-t)^2+c}2,\qquad M=-\frac12+\frac{s(1-t)^2(2+t)}6+\frac c3,\qquad H=st,\qquad X=-\frac{st^2}2,
+\end{equation}
+and a direct computation gives
+\begin{equation}\label{eq:J}
+J(s,t,c)=\frac{s(1-t)\bigl[4(1+t+t^2)-s(1-t)(3+2t+t^2)\bigr]+2c(2-3s+2st)-3c^2}{12(1+st)\bigl(2-c-s(1-t)^2\bigr)} .
+\end{equation}
+The denominator is positive on $F$, since $s(1-t)^2\le s(1-t)\le1-c$.
+
+\begin{lemma}[Markov--Krein reduction]\label{lem:MK}
+Let $n'$ be a finite Borel measure on $[0,1]$ with $m_1(n')\le1$. There is $(s,t,c)\in F$ such that $n^*:=n_{s,t,c}$ satisfies $m_j(n^*)=m_j(n')$ for $j=0,1,2$ and $\Psi(n')\le\Psi(n^*)=J(s,t,c)$. If $\Psi(n')=\Psi(n^*)$, then $n'$ is supported on $\{1-t,1\}$.
+\end{lemma}
+
+\begin{proof}
+Write $m_j=m_j(n')$. If $m_0-2m_1+m_2=\int(1-r)^2\dd n'=0$, then $n'=m_0\delta_1$ and we take $(s,t,c)=(0,1,m_0)$. Otherwise put
+\[
+t:=\frac{m_0-2m_1+m_2}{m_0-m_1},\qquad s:=\frac{(m_0-m_1)^2}{m_0-2m_1+m_2},\qquad c:=m_0-s .
+\]
+Then $t\in(0,1]$ because $m_2\le m_1$, and $c\ge0$ because $m_0m_2\ge m_1^2$ (Cauchy--Schwarz). Moreover $s+c=m_0$, $st=m_0-m_1$ and $st^2=m_0-2m_1+m_2$, so $n^*=s\delta_{1-t}+c\delta_1$ has the moments $\int(1-r)^j\dd n^*=\int(1-r)^j\dd n'$ for $j=0,1,2$; equivalently $m_j(n^*)=m_j$ for $j\le2$. In particular $s(1-t)+c=m_1\le1$, so $(s,t,c)\in F$. The cubic $p(r):=(r-1+t)^2(r-1)$ is nonpositive on $[0,1]$ and vanishes exactly at $1-t$ and $1$, and $p(r)-r^3$ has degree at most two. Hence
+\[
+m_3(n')=\int p\dd n'-\int(p-r^3)\dd n'\le-\int(p-r^3)\dd n^*=m_3(n^*),
+\]
+with equality if and only if $n'$ is supported on $\{1-t,1\}$. This is the upper principal representation of the Markov--Krein theory \cite{KN,KS}. Since $m_0,m_1,m_2$ agree, $A$, $H$ and $X$ agree, while $M$ is a decreasing function of $m_3$; and $\Psi$ is decreasing in $M$. Hence $\Psi(n')\le\Psi(n^*)$, with equality if and only if $m_3(n')=m_3(n^*)$.
+\end{proof}
+
+\begin{proposition}[Lossless reduction]\label{prop:reduction}
+(a) For every $Q\in\cQ$ there is $(s,t,c)\in F$ with $c_p(Q)-c_a(Q)\le J(s,t,c)$.
+
+(b) For $(s,t,c)\in F$ and $\ell>0$ let $P_\ell(s,t,c)$ be the convex hull of the points $(-1,0)$, $(-t,0)$, $(0,s\ell t)$, $(0,s\ell t+\ell)$ and $(-1,(1-s(1-t)-c)\ell)$. Then $P_\ell(s,t,c)\in\cQ$, and $c_p-c_a$ of $P_\ell(s,t,c)$ tends to $J(s,t,c)$ as $\ell\to\infty$.
+
+(c) Consequently $\sup_{Q\in\cQ}(c_p(Q)-c_a(Q))=\sup_FJ$.
+\end{proposition}
+
+\begin{proof}
+(a) Combine Lemmas~\ref{lem:lift}, \ref{lem:kinks} and \ref{lem:MK}.
+
+(b) Let $\rho:=1-s(1-t)-c\ge0$. The lower boundary of $P_\ell:=P_\ell(s,t,c)$ is the polygonal line through $(-1,0)$, $(-t,0)$, $(0,s\ell t)$ (slopes $0$ and $s\ell$), and its upper boundary is the segment from $(-1,\rho\ell)$ to $(0,s\ell t+\ell)$, of slope $(s+c)\ell$. Hence $P_\ell\in\cQ$ by Lemma~\ref{lem:strip}. In \eqref{eq:ulam} we get $u\equiv s+c$ and $\lambda=s\one_{(-t,0)}$, so $w=c+s\one_{(-1,-t)}$ does not depend on $\ell$, while $h=\frac12(g_-(s+c)+g_+(\lambda))$ satisfies $0<h\le\eps$ on $(-1,-t)$ and $s\le h\le s+\eps$ on $(-t,0)$. As $\ell\to\infty$, $H\to st$ and $X\to-st^2/2$, while $A$ and $M$ are fixed. For this $w$ we have $\mu_w=s\delta_{1-t}+c\delta_1$, and \eqref{eq:moments} shows that $A$ and $M$ are the values in \eqref{eq:AMHX}. Hence $J_0(w,h)\to J(s,t,c)$ by Lemma~\ref{lem:lift}.
+
+(c) follows from (a) and (b).
+\end{proof}
+
+\section{The final inequality}\label{sec:final}
+
+\subsection{The face \texorpdfstring{$c=0$}{c=0} and the extremal point}\label{subsec:face}
+On the face $c=0$, formula \eqref{eq:J} becomes
+\begin{equation}\label{eq:face}
+J(s,t,0)=\frac{s(1-t)\bigl[4(1+t+t^2)-s(1-t)(3+2t+t^2)\bigr]}{12(1+st)\bigl(2-s(1-t)^2\bigr)} .
+\end{equation}
+Its partial derivatives are $\partial_sJ=(1-t)e_1/N$ and $\partial_tJ=s\,e_2/N$ with $N=12(1+st)^2(2-s(1-t)^2)^2$ and
+\begin{align*}
+e_1&=(3t^5-t^4+2t^3+2t^2-9t+3)s^2+4(t^3+t^2+t-3)s+8(t^2+t+1),\\
+e_2&=(t^6-4t^5+3t^4+8t^3-17t^2+12t-3)s^3+(2t^5-20t^4+12t^3+16t^2-22t+12)s^2\\
+&\quad+(4t^4-40t^3+12t^2+8t-8)s-24t^2 .
+\end{align*}
+The resultant is $\Res_s(e_1,e_2)=576\,t^2(t-1)^2(t+1)(2t+1)(t^2+1)^4\,p_6(t)$, where
+\[
+p_6(t):=t^6+2t^5+8t^4+6t^3+7t^2+16t-4 .
+\]
+So a critical point of $J(\cdot,\cdot,0)$ with $s>0$ and $0<t<1$ has $p_6(t)=0$. The polynomial $p_6$ is irreducible over $\Q$, increasing on $[0,1]$, and $p_6(0)=-4<0<36=p_6(1)$. Let $t_*$ be its unique root in $(0,1)$, and define
+\begin{equation}\label{eq:sigmaq}
+\sigma(T):=\frac{T^5-3T^4+5T^3-19T^2+48T+28}{36},\qquad q(T):=\frac{2T^5+3T^4+2T^3+T^2+6T+4}{60},\qquad s_*:=\sigma(t_*).
+\end{equation}
+
+\begin{lemma}[The extremal point]\label{lem:extremal}
+(a) $(s_*,t_*,0)\in F$, $s_*(1-t_*)<1$, $(s_*,t_*)$ is a critical point of $J(\cdot,\cdot,0)$, and $J(s_*,t_*,0)=q(t_*)$.
+
+(b) $\kappa:=q(t_*)$ is a root of the polynomial $S$ of \eqref{eq:S}. The polynomial $S$ has exactly two real roots, $-0.13041\ldots$ and $\kappa$, and $S(\frac1{12})=-\frac{7031}{41472}<0<\frac{25418}{1771561}=S(\frac1{11})$. Thus $\kappa$ is the unique positive root of $S$, and $\frac1{12}<\kappa<\frac1{11}$.
+
+(c) Numerically, $t_*=0.22282105163041863839\ldots$, $s_*=1.05001510736252727978\ldots$, $\kappa=0.09028658295807028088\ldots$.
+\end{lemma}
+
+\begin{proof}
+All identities are exact computations in the field $\Q(t_*)\cong\Q[T]/(p_6)$, verified by reducing polynomials modulo $p_6$ (Section~\ref{subsec:computation}): $e_1(\sigma(T),T)\equiv e_2(\sigma(T),T)\equiv0$, and the numerator of $J(\sigma(T),T,0)-q(T)$ is divisible by $p_6$. Next, $S(q(T))\equiv0\pmod{p_6}$; in fact the resultant $\Res_T(p_6(T),k-q(T))$ is a nonzero constant multiple of $S(k)$. The number of real roots of $S$ is computed with Sturm sequences, and $s_*(1-t_*)=0.816\ldots<1$.
+\end{proof}
+
+\subsection{The inequality}
+
+\begin{lemma}\label{lem:final}
+$J(s,t,c)\le\kappa$ for all $(s,t,c)\in F$, with equality only at $(s_*,t_*,0)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathrm{Num}$ and $\mathrm{Den}$ be the numerator and the denominator in \eqref{eq:J}. Since $\mathrm{Den}>0$ on $F$, the inequality $J\le\kappa$ is equivalent to $\Phi:=\kappa\,\mathrm{Den}-\mathrm{Num}\ge0$. The polynomial $\Phi$ is quadratic in $c$ with leading coefficient $3$:
+\begin{equation}\label{eq:Phi}
+\Phi(s,t,c)=\alpha(s,t)+\beta(s,t)\,c+3c^2,\qquad \alpha(s,t)=a(t)s^2+b(t)s+24\kappa,
+\end{equation}
+where
+\[
+a(t)=(1-t)^2\bigl(t^2+(2-12\kappa)t+3\bigr),\qquad b(t)=4(t^3-1)-12\kappa(t^2-4t+1),\qquad \beta(s,t)=6s-4-4st-12\kappa(1+st).
+\]
+Note that $\alpha(s,t)=\Phi(s,t,0)$ and that $a(t)>0$ for $0\le t<1$, since $12\kappa<2$. Let
+\[
+D(t):=96\kappa\,a(t)-b(t)^2=-144\kappa^2(1+t^2)^2+96\kappa(t^5-3t^4+t^3-t^2+2)-16(1-t^3)^2
+\]
+be minus the discriminant of $\alpha(\cdot,t)$.
+
+\emph{Step 1 (the region $st\ge8$).} Let $(s,t,c)\in F$ and let $A,M,H,X$ be as in \eqref{eq:AMHX}, so that $J=c_p-c_a$ with $c_p:=(-A+2X)/(2+2H)$ and $c_a:=M/A$. We have $\frac12\le A\le1$,
+\[
+M+\frac A2=\frac{s(1-t)^2(1+2t)+c}{12}\ge0,\qquad c_p+\frac12=\frac{(1-A)+st(1-t)}{2(1+st)} .
+\]
+Hence $c_a\ge-\frac12$, and since $1-A\le\frac12$ and $st(1-t)=t\cdot s(1-t)\le1$,
+\[
+J\le c_p+\frac12\le\frac3{4(1+st)} .
+\]
+If $st\ge8$, this gives $J\le\frac1{12}<\kappa$. If $st<8$, then $s=st+s(1-t)<9$.
+
+\emph{Step 2 (the face $c=0$).} We show that $\alpha(s,t)\ge0$ for all $s\ge0$ and $t\in[0,1]$, with equality only at $(s_*,t_*)$. Let $I_*:=[0.212,0.234]$; it contains $t_*$. For $t\in[0,1]\setminus I_*$ the computation verifies that $b(t)>0$ or $D(t)>0$. If $b(t)>0$, then $\alpha(s,t)\ge24\kappa>0$ for $s\ge0$. If $D(t)>0$, then $a(t)>0$ and $\alpha(\cdot,t)$ has negative discriminant, so $\alpha(\cdot,t)>0$. On $I_*$ the computation verifies $D''>0$, and exact algebra in $\Q(t_*)$ gives $D(t_*)=D'(t_*)=0$. Hence $D\ge0$ on $I_*$ with equality only at $t_*$, so $\alpha(\cdot,t)>0$ for $t\in I_*\setminus\{t_*\}$, while $\alpha(\cdot,t_*)$ has a double root. That root is $s_*$, because $\alpha(s_*,t_*)=\mathrm{Den}\cdot(\kappa-J)=0$ at $(s_*,t_*,0)$ by Lemma~\ref{lem:extremal}. Thus $\alpha(s,t_*)=a(t_*)(s-s_*)^2$.
+
+\emph{Step 3 (the region $c>0$).} The computation covers $[0,16]\times[0,1]$ by rectangles $R$ such that on each $R$ one of the following holds:
+\begin{itemize}
+\item[(C0)] $s(1-t)>1$ on $R$, so no $c\ge0$ is admissible;
+\item[(C1)] $\beta>0$ on $R$; then $\Phi>\alpha\ge0$ for $c>0$, by Step~2;
+\item[(C2)] $12\alpha-\beta^2>0$ on $R$; then $\Phi=3(c+\beta/6)^2+(12\alpha-\beta^2)/12>0$.
+\end{itemize}
+Hence $\Phi>0$ whenever $c>0$ and $s\le16$.
+
+By Step~1 it suffices to consider $s<9$. There $\Phi>0$ for $c>0$ by Step~3, and $\Phi\ge0$ for $c=0$ with equality only at $(s_*,t_*)$ by Step~2.
+\end{proof}
+
+The extremal point lies on the boundary of $F$, and there $\partial_cJ(s_*,t_*,0)=-\beta(s_*,t_*)/\mathrm{Den}(s_*,t_*,0)=-0.00135\ldots$, while $\Phi(\cdot,\cdot,0)$ vanishes to second order at $(s_*,t_*)$. The decomposition \eqref{eq:Phi} isolates this degeneracy in the single tangency $D(t_*)=D'(t_*)=0$, which is handled by exact algebra. All the inequalities checked numerically are strict, with explicit margins (Section~\ref{subsec:computation}).
+
+\subsection{The computation}\label{subsec:computation}
+Steps~2 and~3 and the algebraic identities of Lemma~\ref{lem:extremal}(a) are verified by the program \texttt{certificate.py}, listed in Appendix~\ref{app:code}. It uses exact arithmetic only: the computer algebra system SymPy for the algebra, and the rational numbers of the Python standard library for all range bounds, so no rounding occurs. It does the following.
+\begin{enumerate}
+\item \emph{Algebra.} It recomputes $J$ from the moment formulas \eqref{eq:Psi} and checks \eqref{eq:J}. It derives $\Phi,\alpha,\beta,a,b,D$ by polynomial expansion and checks the formulas in the proof of Lemma~\ref{lem:final}. In $\Q[T]/(p_6)$ it checks that $\Phi(\sigma(T),T,0)$, $D(T)$ and $D'(T)$, with $\kappa$ replaced by $q(T)$, and $S(q(T))$ are all divisible by $p_6$. It also checks that $S$ has exactly one positive root.
+\item \emph{Enclosure of $\kappa$.} Starting from $[0,1]$, $160$ bisection steps with exact signs of $p_6$ give rationals $t_L<t_*<t_H$ with $t_H-t_L=2^{-160}$. Since $q$ has positive coefficients, $K_L:=q(t_L)<\kappa<q(t_H)=:K_H$, and $K_H-K_L<10^{-48}$.
+\item \emph{Range bounds.} Let $P(s,t;k)$ be a polynomial with rational coefficients (one of $D$, $D''$, $b$, $\beta$, $12\alpha-\beta^2$, with $k$ in place of $\kappa$) and let $R=[s_0,s_1]\times[t_0,t_1]$ have center $(s_c,t_c)$ and half-widths $r_s,r_t$. The program expands exactly $P=\sum_{i,j}d_{ij}(k)(s-s_c)^i(t-t_c)^j$, encloses each $d_{ij}(k)$, $k\in[K_L,K_H]$, in a rational interval $[\underline d_{ij},\overline d_{ij}]$ term by term (each monomial in $k$ is monotone for $k>0$), and returns
+\[
+\underline d_{00}-\sum_{(i,j)\ne(0,0)}\max\bigl(|\underline d_{ij}|,|\overline d_{ij}|\bigr)\,r_s^i\,r_t^j ,
+\]
+which is a lower bound for $P(s,t;\kappa)$ on $R$.
+\item \emph{Subdivision.} Step~2: $D''>0$ is certified on each of $64$ equal subintervals of $I_*$. The intervals $[0,0.212]$ and $[0.234,1]$ are bisected recursively until $b>0$ or $D>0$ is certified; this produces $15$ intervals, $2$ certified by $b>0$ and $13$ by $D>0$. Step~3: starting from $[0,16]\times[0,1]$, rectangles are bisected (in $s$ if the $s$-width is at least twice the $t$-width, in $t$ otherwise) until (C0), (C1) or (C2) holds. This produces $203$ rectangles, $11$ of type (C0), $65$ of type (C1) and $127$ of type (C2), with maximal bisection depth $22$. The smallest certified lower bounds are about $15.7$ for $D''$ on $I_*$, $3.0\cdot10^{-4}$ for $D$, $5.9\cdot10^{-4}$ for $\beta$ and $7.7\cdot10^{-6}$ for $12\alpha-\beta^2$.
+\end{enumerate}
+The program runs in about one second. As tests, we checked that it fails, as it must, when $\kappa$ is decreased by $10^{-4}$ (Step~2 then fails near $t=0.177$), when $D$ is decreased by $10^{-3}$, or when $\beta$ is decreased by $\frac1{20}$. We also compared the range bounds with exact values of the polynomials at $121{,}500$ random points of the rectangles and found no violation.
+
+Two independent confirmations are included with the paper.
+\begin{enumerate}
+\item[(a)] The programs \texttt{branch\_bound\_1.py} and \texttt{branch\_bound\_2.py} prove $\Phi\ge0$ on $F$ by a direct three-dimensional branch-and-bound in the ball arithmetic of the Arb library \cite{Jo}. The first uses the coordinates $(s(1-t),t,c/(1-s(1-t)))\in[0,1]^3$, the second the coordinates $(s,t,c)$ together with Step~1. Away from a small box around the extremal point they certify $\Phi>0$ by centered (mean-value) forms, using about $115{,}000$ and $146{,}000$ boxes respectively. On the small box they certify that the Hessian of $\Phi(\cdot,\cdot,0)$ is positive definite and that $\partial_c\Phi>0$; together with $\Phi=0$ and $\nabla\Phi(\cdot,\cdot,0)=0$ at the extremal point (Lemma~\ref{lem:extremal}), this gives $\Phi\ge0$ there. They run in about $40$ and $30$ seconds.
+\item[(b)] The alternative proof of Remark~\ref{rem:shears} gives $c_p(Q)-c_a(Q)<\kappa$ on $\cQ$, and hence, by Proposition~\ref{prop:reduction}(b), $J\le\kappa$ on $F$, by a different argument. Its only computer-assisted step is the positivity of a polynomial in one variable on an interval.
+\end{enumerate}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+\subsection{The upper bound}
+Let $Q\in\cQ$. By Proposition~\ref{prop:reduction}(a) and Lemma~\ref{lem:final}, $c_p(Q)-c_a(Q)\le J(s,t,c)\le\kappa$. By Lemma~\ref{lem:transfer}(a) this applies to $Q=\Omega_0$ for every admissible $\Omega$.
+
+\subsection{The bound is not attained}
+Suppose that $c_p(Q)-c_a(Q)=\kappa$ for some $Q\in\cQ$, and let $(w,h)$, $n'=\mu_h+\tau\delta_1$ and $n^*=n_{s,t,c}$ be as in Lemmas~\ref{lem:lift}, \ref{lem:kinks} and \ref{lem:MK}. Then $\kappa=J_0(w,h)\le\Psi(n')\le\Psi(n^*)=J(s,t,c)\le\kappa$, so all these quantities are equal. By Lemma~\ref{lem:final}, $(s,t,c)=(s_*,t_*,0)$ and $n^*=s_*\delta_{1-t_*}$. By Lemma~\ref{lem:MK}, $n'$ is supported on $\{1-t_*,1\}$, and since $n'$ and $n^*$ have the same $m_0$ and $m_1$, $n'=n^*$. Hence $\mu_h=s_*\delta_{1-t_*}$, and $h(x)=\mu_h([0,1+x])=0$ for almost every $x\in(-1,-t_*)$. This contradicts $h>0$ (Lemma~\ref{lem:lift}). Hence $c_p(Q)-c_a(Q)<\kappa$ for all $Q\in\cQ$, which proves part (i).
+
+\subsection{Near-extremal bodies}\label{subsec:near}
+The pentagons $P_\ell(s_*,t_*,0)\in\cQ$ of Proposition~\ref{prop:reduction}(b) satisfy $c_p-c_a\to\kappa$, but they have a vertical left side and are therefore not left parts of admissible polygons. We replace that side by a vertex. For $s>0$ and $t\in(0,1)$ with $\rho:=1-s(1-t)>0$, for $\ell>0$ and $0<\delta<1-t$, let $H_{\ell,\delta}$ be the hexagon with vertices
+\[
+(-1,\tfrac{\rho\ell}2),\quad(-1+\delta,0),\quad(-t,0),\quad(0,s\ell t),\quad(0,s\ell t+\ell),\quad(-1+\delta,\rho\ell+s\ell\delta).
+\]
+Its upper boundary has slopes $\frac{\rho\ell}{2\delta}+s\ell$ and $s\ell$, and its lower boundary has slopes $-\frac{\rho\ell}{2\delta}$, $0$ and $s\ell$. So $H_{\ell,\delta}$ is convex, it meets $\{x=-1\}$ only at $(-1,\frac{\rho\ell}2)$, and its upper right and lower right sides lie on the parallel lines $y=s\ell(x+t)+\ell$ and $y=s\ell(x+t)$; thus $H_{\ell,\delta}\in\cQ$. The point $p=(1,s\ell t+s\ell+\frac\ell2)$ lies strictly between these lines. By Lemma~\ref{lem:transfer}(b), $\Omega_{\ell,\delta}:=H_{\ell,\delta}\cup\conv(E\cup\{p\})$ is an admissible heptagon with left part $H_{\ell,\delta}$.
+
+Let $\ell\to\infty$ and $\delta\to0$. In \eqref{eq:ulam}, $u=\frac\rho{2\delta}+s$ and $\lambda=-\frac\rho{2\delta}$ on $(-1,-1+\delta)$, $u=s$ on $(-1+\delta,0)$, $\lambda=0$ on $(-1+\delta,-t)$ and $\lambda=s$ on $(-t,0)$. The profile $W$ agrees with that of $P_\ell(s,t,0)$ outside $(-1,-1+\delta)$, and both profiles take values in $[0,1]$, so $A$ and $M$ differ from those of $P_\ell(s,t,0)$ by at most $\delta$. Moreover $0<h\le\eps$ on $(-1,-t)$ and $h=\sqrt{\eps^2+s^2}$ on $(-t,0)$, so $H\to st$ and $X\to-st^2/2$. By Lemma~\ref{lem:lift} and \eqref{eq:AMHX}, $c_p-c_a$ of $H_{\ell,\delta}$ tends to $J(s,t,0)$. For $(s,t)=(s_*,t_*)$ the limit is $\kappa$, which proves part (ii).
+
+For instance, take $\delta=1/\ell$ and rational $(s,t)$ within $10^{-35}$ of $(s_*,t_*)$. Exact computation (\texttt{example.py}) gives $\kappa-(c_p-c_a)=1.4085\cdot10^{-3}$, $1.4359\cdot10^{-4}$, $1.4386\cdot10^{-5}$ and $1.4389\cdot10^{-7}$ for $\ell=10^2,10^3,10^4,10^6$, that is, a gap of about $0.1439/\ell$. For the pentagons $P_\ell(s,t,0)$ the gap is about $0.0987/\ell$.
+
+\subsection{The algebraic nature of \texorpdfstring{$\kappa$}{kappa}}
+The polynomial $S$ is primitive and its leading coefficient $360=2^3\cdot3^2\cdot5$ is prime to $13$ and $23$. Its discriminant is $2^{12}\cdot3^5\cdot31^4\cdot160621^3$. Modulo $23$, $S$ is squarefree and factors into irreducible factors of degrees $1$ and $5$. Hence a nontrivial factorization of $S$ over $\Q$ would have a linear factor, and $S$ would have a rational root, which it does not (rational root theorem). So $S$ is irreducible, and its Galois group $G$ is a transitive subgroup of $S_6$. By Dedekind's theorem on reduction modulo primes not dividing the discriminant \cite[Chapter~VII, \S2]{La}, $G$ contains elements with the cycle types of the factorizations of $S$ modulo $p$. For $p=23$ this is a $5$-cycle, so the stabilizer of a point is transitive on the other five points, and $G$ is doubly transitive. Modulo $13$, $S$ is squarefree with irreducible factors of degrees $1,2,3$, so $G$ contains an element of cycle type $(2,3)$, whose cube is a transposition. A doubly transitive group containing one transposition contains all of them, so $G=S_6$. Since $S_6$ is not solvable, $\kappa$ is not expressible by radicals. This proves part (iii). Since $\kappa=q(t_*)$ and both $\kappa$ and $t_*$ have degree $6$, $\Q(\kappa)=\Q(t_*)$, and $p_6$ also has Galois group $S_6$. The discriminant, the factorizations and the Galois group are verified in \texttt{algebra.py}.
+
+\section{An explicit hexagon}\label{sec:example}
+
+We prove Corollary~\ref{cor:hexagon}. The heptagon $\Omega_1$ is the heptagon $\Omega_{\ell,\delta}$ of Section~\ref{subsec:near} for $\ell=100$, $\delta=\frac1{100}$, $s=1$ and $t=\frac15$ (so $\rho=\frac15$ and $p=(1,170)$), and $Q_1=H_{100,1/100}$. It is admissible by Section~\ref{subsec:near}; its support lines at the endpoints of $E_0=\{0\}\times[20,120]$ are $y=20+100x$ and $y=120+100x$. The shoelace formula gives the exact area $\frac{679}{10}$ of $Q_1$ and $c_a(Q_1)=-\frac{79301}{203700}=-0.38930289641629847815\ldots$. The sides of $Q_1$ are listed below.
+\[
+\begin{array}{lll}
+\text{side} & \text{length} & \text{abscissa of midpoint}\\\hline
+(-1,10)\to(-\frac{99}{100},0) & \frac{1}{100}\sqrt{1000001} & -\frac{199}{200}\\[2pt]
+(-\frac{99}{100},0)\to(-\frac15,0) & \frac{79}{100} & -\frac{119}{200}\\[2pt]
+(-\frac15,0)\to(0,20) & \frac15\sqrt{10001} & -\frac1{10}\\[2pt]
+(0,20)\to(0,120) & 100 & 0\\[2pt]
+(0,120)\to(-\frac{99}{100},21) & \frac{99}{100}\sqrt{10001} & -\frac{99}{200}\\[2pt]
+(-\frac{99}{100},21)\to(-1,10) & \frac1{100}\sqrt{1210001} & -\frac{199}{200}
+\end{array}
+\]
+Then $c_p(Q_1)=\sum_iL_i\bar x_i/\sum_iL_i$, where $L_i$ are the lengths and $\bar x_i$ the abscissae of the midpoints. Using rational enclosures of the three square roots of width $2^{-200}$, \texttt{example.py} computes $c_p(Q_1)=-0.300555747967259797239180982457\ldots$ and $c_p-c_a=0.08874714844903868091\ldots$.
+
+The inequality $c_p-c_a>\frac1{12}$ can also be checked by hand. Squaring shows $100.004999<\sqrt{10001}<100.005$, $1000.0004999<\sqrt{1000001}<1000.0005$ and $1100.000454<\sqrt{1210001}<1100.000455$. Since all $\bar x_i\le0$, replacing $L_i$ by its upper bound in the numerator and by its lower bound in the denominator gives a lower bound:
+\[
+c_p(Q_1)\ge-\frac{289490439009}{963183833396}>-0.30055575 .
+\]
+Hence $c_p-c_a-\frac1{12}>-0.30055575+0.38930289-0.08333334>0.0054$.
+
+As $\ell\to\infty$ with $\delta=1/\ell$, the hexagons $H_{\ell,1/\ell}$ with $(s,t)=(1,\frac15)$ give $c_p-c_a\to J(1,\frac15,0)=\frac{23}{255}=\frac1{12}+\frac7{1020}$. In $\Omega_1$ the vertical chords have length $100$ for all $x\in[-\frac15,0]$. Replacing the vertex $(-\frac15,0)$ by $(-\frac15,\frac1{10})$ gives an admissible heptagon in which $E_0$ is the unique longest vertical chord (the possible slopes of the support lines are now $[\frac{199}2,100]$), and for which $c_p(0)-c_a(0)=0.0886507478877163\ldots>\frac1{12}$.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[The extremal configuration]\label{rem:extremal}
+In the limit configuration of Figure~\ref{fig:shapes}(a) the profile $W$ equals $1$ on $[-t_*,0]$ and decreases linearly to $\rho_*$ on $[-1,-t_*]$. The upper boundary is a single segment and the lower boundary rises on $[-t_*,0]$ with the same slope $s_*\ell$. On $(-t_*,0)$ both boundary curves are steep while the chord length is constant, so they add boundary length $2s_*t_*\ell$ close to $E$ without changing the area. This moves $c_p$ to the right, and the optimal amount of shear balances this gain against the growth of the perimeter. In the limit, $A/\ell\to0.68289\ldots$, $\length(\partial Q)/\ell\to2+2s_*t_*=2.46793\ldots$, $c_a\to-0.38811\ldots$ and $c_p\to-0.29783\ldots$. The numbers $s_*$ and $\rho_*$ have degree $6$ as well, with minimal polynomials $6z^6-10z^5-36z^4+136z^3-103z^2+12z-8$ and $z^6-6z^5-19z^4-34z^3+27z^2-20z+3$.
+\end{remark}
+
+\begin{remark}[Unsheared bodies and the value $\frac1{12}$]\label{rem:unsheared}
+Without shear, that is for $s=0$, \eqref{eq:J} gives $J(0,t,c)=c(4-3c)/(12(2-c))$. Its maximum over $c\in[0,1]$ is $\frac{2-\sqrt3}3=0.0893164\ldots$, attained at $c=2-\frac2{\sqrt3}$; it corresponds to tall trapezoids, symmetric about the $x$-axis, with vertical sides of lengths $(\frac2{\sqrt3}-1)\ell$ and $\ell$. The value $J(0,t,1)=\frac1{12}$ corresponds to tall triangles with a vertex on the line $\{x=-1\}$. For the quadrilaterals with vertices $(-1,0)$, $(0,\pm\frac\ell2)$, $(1,0)$ mentioned in the introduction, $c_a(0)=-\frac13$ and $c_p(0)\to-\frac14$. Thus
+\[
+\tfrac1{12}<\tfrac{2-\sqrt3}3<\kappa,\qquad \kappa-\tfrac{2-\sqrt3}3=0.00097\ldots,
+\]
+and shearing accounts for the last gain.
+\end{remark}
+
+\begin{remark}[An alternative proof by averaging over shears]\label{rem:shears}
+The bound $c_p(Q)-c_a(Q)<\kappa$ on $\cQ$ also follows from an independent argument, found while checking the proof above, which replaces Sections~\ref{sec:lift}--\ref{sec:final} by an average over vertical shears. We sketch it. For $Q\in\cQ$ with boundary functions $U,L$, let $\varphi:=U-L$; it is concave and nondecreasing on $[-1,0]$ by Lemma~\ref{lem:strip}. Let $\mu_Q:=\varphi(-1)\delta_{-1}+\varphi(0)\delta_0+(\sqrt{1+U'^2}+\sqrt{1+L'^2})\dd x$ be the push-forward of arc length on $\partial Q$ to the $x$-axis, and $\nu_Q:=\varphi(-1)\delta_{-1}+\varphi(0)\delta_0+(|U'|+|L'|)\dd x$ the push-forward of $|\mathrm dy|$. The shears $\cS_\theta(x,y):=(x,y-x\tan\theta)$, $|\theta|<\frac\pi2$, map $\cQ$ to itself and preserve $\varphi$. The identity $\frac12\int_{-\pi/2}^{\pi/2}|\tan\psi-\tan\theta|\cos\theta\dd\theta=\frac1{\cos\psi}$, a Cauchy--Crofton formula \cite{Sa}, gives
+\begin{equation}\label{eq:crofton}
+\mu_Q=\frac12\int_{-\pi/2}^{\pi/2}\nu_{\cS_\theta Q}\,\cos\theta\dd\theta .
+\end{equation}
+For every $Q'\in\cQ$ with profile $\varphi$ and every $m\in(-\frac12,0)$, an integration by parts that uses only the monotonicity of $U'$ and $L'$ shows
+\begin{equation}\label{eq:tallbound}
+\int(x-m)\dd\nu_{Q'}\le-G_\varphi(2m),\qquad G_\varphi(p):=-p\,\varphi(p)+\int_{-1}^p\varphi-\int_p^0\varphi .
+\end{equation}
+(In the language of Section~\ref{sec:lift}: $|U'|+|L'|=\varphi'+e$ with $e:=2(U')^-+2(L')^+$ nondecreasing and $e+2\varphi'$ nonincreasing.) Apply \eqref{eq:tallbound} to $Q'=\cS_\theta Q$ with $m:=c_a(Q)+\kappa$ and average using \eqref{eq:crofton}. This gives $\int(x-m)\dd\mu_Q\le-G_\varphi(2c_a(Q)+2\kappa)$, so $c_p(Q)\le c_a(Q)+\kappa$ follows from
+\begin{equation}\label{eq:Gineq}
+G_\varphi\Bigl(2\,\frac{\int x\varphi(x)\dd x}{\int\varphi}+2\kappa\Bigr)\ge0
+\end{equation}
+for every nonzero concave nondecreasing $\varphi\ge0$ on $[-1,0]$. Since $G_\varphi$, $\int\varphi$ and $\int x\varphi$ are linear in $\varphi$, \eqref{eq:Gineq} is proved by a duality argument over the generators $1$ and $1+\min(x,\sigma)$, $-1<\sigma\le0$, of this cone. After an elementary reduction, what remains is the inequality
+\[
+P(z):=(z^2-2\kappa z-2\kappa)^3+3z^4-(2+6\kappa)z^3+6\kappa z^2\ge0\qquad\text{for } \tfrac{2\kappa}{1-2\kappa}\le z\le\tfrac12 .
+\]
+The discriminant of $P$ with respect to $z$ is $2^{15}\cdot3^6\cdot\kappa^8\,S(\kappa)$, so $P$ has a double root, $z_0=0.40433978870875158969\ldots$, precisely because $S(\kappa)=0$. The programs \texttt{shear\_algebra.py} and \texttt{shear\_certificate.py} verify the identities of the reduction. They compute $z_0\in\Q(\kappa)$ exactly from the first subresultant of $P$ and $\partial_zP$, and certify in ball arithmetic that the quartic $P(z)/(z-z_0)^2$ is positive on the interval (its minimum there is about $0.033$). Strict inequality follows because \eqref{eq:tallbound} is strict for all sufficiently steep shears. The double root reflects the extremal configuration: $z_0-1=2\lim c_p$, where $\lim c_p=-0.29783\ldots$ is the limit along the near-extremal family, and the kink of the extremal profile is at $x=-t_*$. This argument does not give the uniqueness statement of Lemma~\ref{lem:final}, which our proof of non-attainment uses; non-attainment follows here from the strictness for steep shears.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The question answered here was raised by F.~Nazarov, D.~Ryabogin and V.~Yaskin in \cite[Section~3]{NRY}.
+
+This work was done with Grok Bot and Cursor agents.
+
+\appendix
+
+\section{The certificate}\label{app:code}
+
+The programs and their outputs are in the directory \texttt{code/} that accompanies this paper. They need Python~3 with SymPy; the ball-arithmetic programs also need the Python bindings \texttt{python-flint} of the Arb library \cite{Jo}. Each program is run as \texttt{python3 name.py}, and its output is stored in \texttt{name.out}.
+\begin{center}
+\begin{tabular}{lll}
+program & content & time\\\hline
+\texttt{certificate.py} & Steps 2 and 3 of Lemma~\ref{lem:final}, Lemma~\ref{lem:extremal}(a) & $1$ s\\
+\texttt{algebra.py} & Section~\ref{subsec:face}, Step 1, Section~\ref{sec:proof}, Remarks~\ref{rem:extremal}--\ref{rem:shears} & $2$ s\\
+\texttt{example.py} & Section~\ref{sec:example} and the numbers in Section~\ref{subsec:near} & $1$ s\\
+\texttt{branch\_bound\_1.py}, \texttt{branch\_bound\_2.py} & independent certificates of Lemma~\ref{lem:final} & $40$ s, $30$ s\\
+\texttt{shear\_algebra.py}, \texttt{shear\_certificate.py} & Remark~\ref{rem:shears} & $1$ s, $3$ s
+\end{tabular}
+\end{center}
+The main certificate is listed below.
+\lstinputlisting{code/certificate.py}
+Its output is:
+\begin{lstlisting}
+kappa in [KL, KH], KL = 0.09028658295807028088901409104795734879912  KH - KL < 1e-48: True
+step 2: D'' > 0 on [0.212, 0.234] (64 pieces); elsewhere {'b>0': 2, 'D>0': 13}
+step 3: {'beta>0': 65, '12alpha-beta^2>0': 127, 'empty fibre': 11, 'max depth': 22}
+Lemma 5.2 certified.
+\end{lstlisting}
+
+\begin{thebibliography}{MRTY}
+
+\bibitem[CFG]{CFG}
+H.~T.~Croft, K.~J.~Falconer, and R.~K.~Guy, \emph{Unsolved Problems in Geometry}, Problem Books in Mathematics, New York, 1991.
+
+\bibitem[Jo]{Jo}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem[KS]{KS}
+S.~Karlin and W.~J.~Studden, \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}, Pure and Applied Mathematics, Vol.~XV, New York, 1966.
+
+\bibitem[KN]{KN}
+M.~G.~Kre\u{\i}n and A.~A.~Nudel'man, \emph{The Markov Moment Problem and Extremal Problems}, Translations of Mathematical Monographs, Vol.~50, American Mathematical Society, Providence, RI, 1977.
+
+\bibitem[La]{La}
+S.~Lang, \emph{Algebra}, revised third edition, Graduate Texts in Mathematics, Vol.~211, New York, 2002.
+
+\bibitem[MRTY]{MRTY}
+S.~Myroshnychenko, D.~Ryabogin, K.~Tatarko, and V.~Yaskin, \emph{The sharp bound on the distance between the centers of mass of a convex body and its boundary}, arXiv:2611.11635, 2026.
+
+\bibitem[MTY]{MTY}
+S.~Myroshnychenko, K.~Tatarko, and V.~Yaskin, \emph{How far apart can the projection of the centroid of a convex body and the centroid of its projection be?}, Math. Ann. \textbf{390} (2024), no.~1, 1155--1169.
+
+\bibitem[NRY]{NRY}
+F.~Nazarov, D.~Ryabogin, and V.~Yaskin, \emph{On the maximal distance between the centers of mass of a planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4, 1016--1036; arXiv:2305.15646.
+
+\bibitem[Sa]{Sa}
+L.~A.~Santal\'o, \emph{Integral Geometry and Geometric Probability}, Encyclopedia of Mathematics and its Applications, Vol.~1, Reading, MA, 1976.
+
+\end{thebibliography}
+
+\end{document}

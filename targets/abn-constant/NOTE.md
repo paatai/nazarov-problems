@@ -36,3 +36,8 @@ constant is $\pi$, not $\pi/2$; the conjectured inequality is false. Same for $C
   angle formula + Fuchs 1964; closest: Kulikov arXiv:2603.07407 Rem. 6.2; Jaming 2007 habilitation). AB3: if one set is an interval,
   exponent 2π unconditionally (via Erdélyi's Remez-type inequality); sharp π conditional on an unrefereed 2026 preprint.
   Hostile audit + blind reconstruction launched.
+- 2026-12-06 01:30 PT — constructor A2 [claimed, audit pending]: AB3′ (sharp exponent π when one set is an interval, either side):
+  C′ ≤ δ^{−1}cosh²(π(1+δ)T/2), C ≤ (2π/η + 3/2)e^{(π+η)T}; two proofs (Theorem 3 via Tikhonov–Yuditskii, "Sharp Remez inequality",
+  Constr. Approx. 52 (2020) 233–246, arXiv:1809.09726, Thm 1.1; Theorem 4 via Nazarov's random periodization + their Thm 1.2).
+  Novelty: new as far as we can tell (moderate folklore risk). Confirms blind reconstructor's C ≤ 2e^{πT}+3/2 (intervals) and π²/2 proof.
+  Hostile audit + blind reconstruction launched.
