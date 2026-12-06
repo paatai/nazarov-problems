@@ -93,3 +93,4 @@
   the structural proposition VERIFIED; N033, N034 updated. Level-2 blind reconstruction of the upper bound (own verifier) and the paper
   writer (paper/cww-constant/, upper bound in a separable section) launched. Repository: target computation logs/outputs (*.log, *.out,
   171 files, 0.45 MB) un-ignored as verification evidence; the CWW certificate rf2f.npz is now tracked.
+- 2026-12-06 04:15 PT — chemotaxis paper: audit 2 PASS WITH MINOR REVISIONS (7 expository/numerics fixes; own solver matches the paper's peaks within 0.15%). Both audits minor; reviser launched (then confirmations).
