@@ -1,6 +1,7 @@
 """Local multiplicity of the nodal set of Gaussian spherical harmonics.
 
-Numerical evidence for Section 7 of main.tex; nothing here is used in a proof.
+Numerical evidence (Section 10 of main.tex) for the multiplicity bound of
+Section 7; nothing here is used in a proof.
 
 Normalisation: f = sum_k xi_k Y_k with xi_k iid N(0, 1/(2n+1)) and sigma(S^2) = 1,
 so that E f(x)^2 = 1.  The function is sampled on the latitude-longitude grid with

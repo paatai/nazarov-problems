@@ -46,3 +46,6 @@ polynomial limit, with second-order deficit); a single far frequency costs nothi
   blindness judged intact.
 ## Verdict (2026-12-06 13:15 PT): all turan-constant statements VERIFIED (Theorem B; Proposition 6.1 in the corrected form; Proposition H with the
    corrected range of h — EC false for every n ≥ 3), in addition to TC1, Theorem A, Corollary A1, Theorem A′.
+- 2026-12-06 14:59 PT (paper audits): the classical sharp power-sum constant (Dancs 1958; Makai, de Bruijn 1959–60) gives A_n < 2e for all n,
+  A_3 = 2√2, and e(4r)^{n−1} for |I| ≤ 2|J|; so the classical range is 4 ≤ A_∞ ≤ 2e and the constant 4 is classical for ratios ≤ 2. Our verified
+  results stand; the novelty statements are being adjusted in the paper (n = 2 may follow from the classical constant).

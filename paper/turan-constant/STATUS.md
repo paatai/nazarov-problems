@@ -84,3 +84,6 @@ script was not re-run.
 - 2026-12-06 14:51 PT: paper audit 2: PASS WITH MINOR REVISIONS (all results reproduce). Required: add the Makai–de Bruijn sharp power-sum constant
   (reported in [Ge]): A_n < 2e for all n and A_3 = 2√2 — fix the 'best known bounds' statements (l. 100, 130, 324, 328, 582) and Appendix A; quote
   Satz VII with m ≥ −1 (l. 629). For the revision: re-examine the novelty claims for small n (A_2 = 2) in the light of Makai–de Bruijn.
+- 2026-12-06 14:59 PT: paper audit 1: PASS WITH MINOR REVISIONS (R1: credit Dancs 1958 and Makai/de Bruijn 1959–60 — classical range 4 ≤ A_∞ ≤ 2e;
+  R2: the classical sharp constant gives e(4r)^{n−1} for |I| ≤ 2|J|, so only ratios above 2 are open; R3: cite arXiv:2607.10501). Writer resumed with
+  both lists, including a re-examination of the novelty of n = 2.

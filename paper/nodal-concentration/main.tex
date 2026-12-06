@@ -122,7 +122,7 @@ Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the comp
 \begin{remark}[Constants]\label{rem:constants}
 (a) The prefactors $16$ and $C'_m$ do not depend on $\eps$ or $n$. The constant $c_0$ in Theorem~\ref{thm:nine} is absolute; it could be made explicit in terms of the constants $C_0$, $C_1$, $\cFK$ of the facts quoted from \cite{NS09} in Section~\ref{sec:prelim}. The constants $c_m$ and $C'_m$ in Theorem~\ref{thm:main} are not effective, because they depend on a threshold $n_m$ that comes from the Mehler--Heine asymptotics (Lemma~\ref{lem:smallball}).
 
-(b) The constant $c_m$ produced by the proof is at most an absolute constant times $C_m^{-2/m}$, where $C_m$ is the small-ball constant of Lemma~\ref{lem:smallball}, and $\log C_m\ge(\frac14-o(1))\,m^2\log m$ as $m\to\infty$ (Remark~\ref{rem:Cm}). Hence the constants $c_\gamma$ obtained from the proof decay faster than $e^{-C/\gamma}$ for every $C$ as $\gamma\to0$, and the proof does \emph{not} give a rate of the form $c(\eps)=\eps^{3+o(1)}$ as $\eps\to0$; we make no such claim.
+(b) The constant $c_m$ produced by the proof is at most an absolute constant times $C_m^{-2/m}$, where $C_m$ is the small-ball constant of Lemma~\ref{lem:smallball}, and $\log C_m\ge(\frac14-o(1))\,m^2\log m$ as $m\to\infty$ (Remark~\ref{rem:Cm}). Hence the constants $c_\gamma$ obtained from the proof decay faster than $e^{-C/\gamma}$ for every $C$ as $\gamma\to0$. Letting $m$ grow as $\eps\to0$ therefore does not help: the proof gives no bound $c(\eps)\ge\eps^{3+\gamma(\eps)}$ with $\gamma(\eps)\to0$, and we make no such claim.
 
 (c) Theorems~\ref{thm:main} and~\ref{thm:nine} concern the median $a_n$. Passing to the limit $a=\lim_n\E N(f_n)/n^2$ of \cite{NS09} costs only a factor $2$ in $\eps$ (Lemma~\ref{lem:median}).
 \end{remark}
@@ -137,7 +137,7 @@ The proof in \cite{NS09} has two parts. (i) A one-sided stability statement: out
 Hence $\rho^2\simeq\eps^3\alpha^2\simeq\eps^{15}$, and the exceptional set costs $\tau^2\simeq\eps^{15}$ as well. We remove the three losses as follows.
 \begin{itemize}
 \item[(a$'$)] Stability is local (Lemma~\ref{lem:local}): a nodal line survives a small perturbation unless it passes within distance $2/n$ of a ``bad'' cell of radius $1/n$. No large disks are used and no lines are discarded.
-\item[(b$'$)] For every regular $f$, at most $C\theta^{1/3}n^2$ nodal lines pass within $2/n$ of any $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c_m\theta^{3+6/m}n}$ this improves to $C_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of the nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
+\item[(b$'$)] If $f$ is regular, then at most $C\theta^{1/3}n^2$ of its nodal lines pass within distance $2/n$ of any given $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c_m\theta^{3+6/m}n}$ this improves to $C_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of the nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
 \item[(c$'$)] On all but a few near-critical cells the Hessian is at most $C\sqrt{\log(1/\delta)}\,n^2$, by Gaussian concentration of a local $L^2$ amplitude (Proposition~\ref{prop:exc}). Hence $\alpha\simeq\delta/\log(1/\delta)$.
 \end{itemize}
 Table~\ref{tab:powers} summarizes the bookkeeping.
@@ -159,7 +159,7 @@ resulting $c(\eps)$ & $\eps^{15}$ & $\eps^9/L^2$ & $\eps^{3+6/m}/L^5$\\
 \end{table}
 
 \subsection{Related work and novelty}
-As far as we can tell, the power $15$ has not been improved before. Rozenshein \cite{Roz17} extended the method of \cite{NS09} to arithmetic random waves on the torus $\mathbb T^d$ and obtained $c(\eps)\gtrsim\eps^{(d+2)^2-1}$, which is $\eps^{15}$ for $d=2$. Priya \cite{LP26} proved concentration of the number of nodal components in balls of radius $R_n/n$ with $R_n\to\infty$, for random spherical harmonics and arithmetic random waves, and in growing balls for the planar random wave, with the power $16$ in the stated theorems; she notes that covering the sphere by such balls recovers \cite[Theorem~1.1]{NS09} with $\eps^{16}$ in place of $\eps^{15}$ \cite[\S1.4.2 of the arXiv version]{LP26}. For the variance, \cite[\S1]{NS20} records $n^{\sigma}\lesssim\Var N(f_n)\lesssim n^{4-\sigma}$ for some $\sigma>0$, where the upper bound with $\sigma=2/15$ follows from $c(\eps)\gtrsim\eps^{15}$. The companion paper \cite{Iva26} proves $\Var N(f_n)\le Cn^{7/2}$ by a different method, modelled on the bound of Beliaev, McAuley and Muirhead \cite{BMM25} for the random plane wave. The conjectured order of the variance is $n^2$ \cite{BS02}.
+As far as we can tell, the power $15$ has not been improved before. Rozenshein \cite{Roz17} extended the method of \cite{NS09} to arithmetic random waves on the torus $\mathbb T^d$ and obtained $c(\eps)\gtrsim\eps^{(d+2)^2-1}$, which is $\eps^{15}$ for $d=2$. Lakshmi Priya \cite{LP26} proved concentration of the number of nodal components in balls of radius $R_n/n$ with $R_n\to\infty$, for random spherical harmonics and arithmetic random waves, and in growing balls for the planar random wave, with the power $16$ in the stated theorems; she notes that covering the sphere by such balls recovers \cite[Theorem~1.1]{NS09} with $\eps^{16}$ in place of $\eps^{15}$ \cite[\S1.4.2 of the arXiv version]{LP26}. For the variance, \cite[\S1]{NS20} records $n^{\sigma}\lesssim\Var N(f_n)\lesssim n^{4-\sigma}$ for some $\sigma>0$, where the upper bound with $\sigma=2/15$ follows from $c(\eps)\gtrsim\eps^{15}$. The companion paper \cite{Iva26} proves $\Var N(f_n)\le Cn^{7/2}$ by a different method, modelled on the bound of Beliaev, McAuley and Muirhead \cite{BMM25} for the random plane wave. The conjectured order of the variance is $n^2$ \cite{BS02}.
 
 As far as we can tell, Theorems~\ref{thm:main} and~\ref{thm:nine} and Corollary~\ref{cor:var} are new. Each ingredient is standard. Lemma~\ref{lem:local} is a localized form of \cite[Claim~4.2]{NS09}. Proposition~\ref{prop:exc} uses the Gaussian concentration inequality for Lipschitz functions \cite{TIS76}. Lemma~\ref{lem:localcount} counts zeros after complexification, by Jensen's formula and a two-constants estimate. Lemma~\ref{lem:smallball} is a Gaussian small-ball bound based on the positive definiteness of a Bessel kernel. What is new is the combination and the bookkeeping, in particular the use of a perturbation-stable small-ball event to control the local multiplicity of nodal lines (Proposition~\ref{prop:mult}).
 
@@ -186,7 +186,7 @@ For $u,v\in\Hn$ and $r,s>0$,
 H^{(r)}_u(y)\le H^{(r+s)}_u(x)\quad\text{if } d(x,y)\le s/n,\label{eq:Hshift}\\
 \|H^{(r)}_u\|\le (r/2)\|u\| .\label{eq:Hnorm}
 \end{gather}
-Indeed, \eqref{eq:Hmink} is Minkowski's inequality in $L^2(D(x,r/n))$, \eqref{eq:Hshift} holds because $D(y,r/n)\subset D(x,(r+s)/n)$, and \eqref{eq:Hnorm} follows from Fubini's theorem and \eqref{eq:caparea}: $\|H^{(r)}_u\|^2=n^2\sigma(D(\cdot,r/n))\|u\|^2\le(r^2/4)\|u\|^2$.
+Indeed, \eqref{eq:Hmink} is Minkowski's inequality in $L^2(D(x,r/n))$, and \eqref{eq:Hshift} holds because $D(y,r/n)\subset D(x,(r+s)/n)$. By Fubini's theorem, $\|H^{(r)}_u\|^2=n^2\sigma(D(\cdot,r/n))\,\|u\|^2$, so \eqref{eq:Hnorm} follows from \eqref{eq:caparea}.
 
 \emph{Cells.} We fix a maximal $(1/n)$-separated set $\{z_i\}_{i\in I}\subset\Sph$ and call $D_i=\bar D(z_i,1/n)$ the cells; by maximality they cover $\Sph$. The disks $D(z_i,1/(2n))$ are pairwise disjoint and, by \eqref{eq:caparea}, have measure at least $(2\pi n)^{-2}$. Hence
 \begin{equation}\label{eq:netsize}
@@ -217,7 +217,7 @@ We use the following facts; $C_0,C_1\ge1$ and $\cFK\in(0,1]$ denote absolute con
 \begin{equation}\label{eq:smallvalues}
 \Prob\{|f(x)|\le A\}\le A,\qquad \Prob\{|\nabla f(x)|\le Bn\}=1-e^{-B^2n/(n+1)}\le B^2 .
 \end{equation}
-\item[(MH)] $P_n(\cos(t/n))\to J_0(t)$ as $n\to\infty$, uniformly for $t$ in compact subsets of $[0,\infty)$ (the Mehler--Heine formula \cite[Theorem~8.1.1]{Sz75}; it also follows from Hilb's asymptotics \cite[Claim~2.9]{NS09}).
+\item[(MH)] $P_n(\cos(t/n))\to J_0(t)$ as $n\to\infty$, uniformly for $t$ in compact subsets of $[0,\infty)$. This is the Mehler--Heine formula \cite[Theorem~8.1.1]{Sz75}; it also follows from Hilb's asymptotics, quoted in \cite[Claim~2.9]{NS09}.
 \end{itemize}
 
 \subsection{Gaussian tools}
@@ -247,7 +247,7 @@ Let
 \end{lemma}
 
 \begin{proof}
-(a) Closedness follows from the compactness of $\Sph$ and the continuity of $(u,x)\mapsto(u(x),\nabla u(x))$. For each $x$ the linear map $u\mapsto(u(x),\nabla u(x))\in\R\times T_x\Sph$ is onto, because by (Ind) the Gaussian vector $(f(x),\nabla f(x))$ has a nondegenerate covariance. Hence, in local coordinates on $\Sph$, the map $(u,x)\mapsto(u(x),\partial_1u(x),\partial_2u(x))$ is a submersion from the $(2n+3)$-dimensional manifold $\Hn\times\Sph$ to $\R^3$, and its zero set $\Sigma$ is a smooth manifold of dimension $2n$. The set $\Esing$ is the image of $\Sigma$ under the smooth projection to $\Hn\cong\R^{2n+1}$, so it has Lebesgue measure zero, and $\Prob\{f\in\Esing\}=0$ because the law of $f$ has a density.
+(a) The set $\Esing$ is closed, since $\Sph$ is compact and the map $(u,x)\mapsto(u(x),\nabla u(x))$ is continuous. For each $x$ the linear map $u\mapsto(u(x),\nabla u(x))\in\R\times T_x\Sph$ is onto, because by (Ind) the Gaussian vector $(f(x),\nabla f(x))$ has a nondegenerate covariance. Hence, in local coordinates on $\Sph$, the map $(u,x)\mapsto(u(x),\partial_1u(x),\partial_2u(x))$ is a submersion from the $(2n+3)$-dimensional manifold $\Hn\times\Sph$ to $\R^3$, and its zero set $\Sigma$ is a smooth manifold of dimension $2n$. The set $\Esing$ is the image of $\Sigma$ under the smooth projection to $\Hn\cong\R^{2n+1}$, so it has Lebesgue measure zero, and $\Prob\{f\in\Esing\}=0$ because the law of $f$ has a density.
 
 (b) Since $0$ is a regular value of $u$, the set $Z(u)$ is a compact smooth $1$-manifold, that is, a finite disjoint union of smooth Jordan curves. By the Jordan curve theorem and induction on the number of curves, the complement of $k$ disjoint Jordan curves in $\Sph$ has $k+1$ components. By (FK), $(N(u)+1)\cFK n^{-2}\le\sigma(\Sph)=1$.
 \end{proof}
@@ -490,7 +490,7 @@ and the constants
 \begin{equation}\label{eq:L7consts}
 R_*=100\arcsin\frac{\kappa}{100}+3\cosh\beta,\qquad \CM=\frac{\exp(\kappa+9\sinh^2\beta/200)}{1-q},
 \end{equation}
-together with $\CJ$ from Lemma~\ref{lem:zeros} for these values of $\beta$, $\ell$, $p$. Numerically (see \texttt{code/lemma7\_constants.txt}), $q\approx0.9139<1$, $R_*\approx35.958<36$, $\log\CM\approx31.156$ and $\CJ\approx1.053\cdot10^4$; also $(2p+1)\ell=\pi$ and $\beta/(2\ell)\approx2.149>1$. Put $\CB=\frac9{4\cFK}+\CJ\log\CM$, so that $\CB\approx\frac9{4\cFK}+3.281\cdot10^5$.
+together with $\CJ$ from Lemma~\ref{lem:zeros} for these values of $\beta$, $\ell$ and $p$. Numerically, $q\approx0.9139<1$, $R_*\approx35.958<36$, $\log\CM\approx31.156$ and $\CJ\approx1.053\cdot10^4$; also $(2p+1)\ell=\pi$ and $\beta/(2\ell)\approx2.149>1$. (These values are computed by the script \texttt{lemma7\_constants.py} of Section~\ref{sec:numerics}.) Put $\CB=\frac9{4\cFK}+\CJ\log\CM$, so that $\CB\approx\frac9{4\cFK}+3.281\cdot10^5$.
 
 \begin{lemma}\label{lem:localcount}
 Let $n\ge100$, $u\in\Hn\setminus\Esing$, $z\in\Sph$ and $r\in[2/n,3/n]$ with $m_r:=\max_{\partial D(z,r)}|u|>0$. Then
@@ -513,7 +513,7 @@ For real $\varphi$, $\chi$ maps every half-open interval of length $2\pi$ biject
 \[
 X=\cos r\,z+\sin r\cosh y\,(\cos t\,e_1+\sin t\,e_2),\qquad Y=\sin r\sinh y\,(-\sin t\,e_1+\cos t\,e_2).
 \]
-Hence $|Y|\le r\sinh\beta\le3\sinh\beta/n$, and $|X|^2=1+\sin^2r\sinh^2y$, so $1\le|X|\le1+9\sinh^2\beta/(2n^2)$. Moreover the angle between $X$ and $z$ is $\arctan(\cosh y\tan r)\le r\cosh y\le3\cosh\beta/n$; indeed $c\mapsto\arctan(c\tan r)$ is concave on $(0,\infty)$, equals $r$ at $c=1$, and has derivative $\sin r\cos r\le r$ there. Since $\tau\mapsto P(X+\tau Y)$ is a polynomial, Taylor's formula is exact: $P(X+iY)=\sum_{k=0}^n\frac{i^k}{k!}|Y|^k\partial_e^kP(X)$ with $e=Y/|Y|$ (if $Y\ne0$). By Lemma~\ref{lem:cauchy} with $t=\kappa/n$ and $k^k/k!\le e^k$,
+Hence $|Y|\le r\sinh\beta\le3\sinh\beta/n$, and $|X|^2=1+\sin^2r\sinh^2y$, so $1\le|X|\le1+9\sinh^2\beta/(2n^2)$. Moreover the angle between $X$ and $z$ is $\arctan(\cosh y\tan r)\le r\cosh y\le3\cosh\beta/n$; indeed $c\mapsto\arctan(c\tan r)$ is concave on $(0,\infty)$, equals $r$ at $c=1$, and has derivative $\sin r\cos r\le r$ there. Since $w\mapsto P(X+wY)$ is a polynomial, Taylor's formula is exact: $P(X+iY)=\sum_{k=0}^n\frac{i^k}{k!}|Y|^k\partial_e^kP(X)$ with $e=Y/|Y|$ (if $Y\ne0$). By Lemma~\ref{lem:cauchy} with $t=\kappa/n$ and $k^k/k!\le e^k$,
 \[
 |g(\varphi)|\le\max_{\bar B(X,\kappa/n)}|P|\,\sum_{k\ge0}\Bigl(\frac{3e|Y|n}{2\kappa}\Bigr)^k\le\frac{\max_{\bar B(X,\kappa/n)}|P|}{1-q},
 \]
@@ -611,7 +611,10 @@ Then $\EML(\theta)$ is closed, and there are constants $c^{\mathrm{ML}}_m>0$ and
 \end{proposition}
 
 \begin{proof}
-(i) By Lemma~\ref{lem:Esmall} with $\theta'=\theta^3$, $\tau_s^2=\theta^3\eta^2/(8M_4C_0^2)=\theta^{3+6/m}(16\pi^2C_m)^{-2/m}/(32M_4C_0^2)$. By Lemma~\ref{lem:Ebig} and Lemma~\ref{lem:regular}(a), the claim holds with $c^{\mathrm{ML}}_m=\min\bigl(c_L(16\pi^2C_m)^{-2/m}/(32M_4C_0^2),\,1/(100\pi^2)\bigr)$.
+(i) By Lemma~\ref{lem:Esmall} with $\theta'=\theta^3$, $\tau_s^2=\theta^3\eta^2/(8M_4C_0^2)=\theta^{3+6/m}(16\pi^2C_m)^{-2/m}/(32M_4C_0^2)$. By Lemma~\ref{lem:Ebig} and Lemma~\ref{lem:regular}(a), the claim holds with
+\[
+c^{\mathrm{ML}}_m=\min\Bigl(\frac{c_L(16\pi^2C_m)^{-2/m}}{32M_4C_0^2},\ \frac1{100\pi^2}\Bigr).
+\]
 
 (ii) Let $\Bad=\{i:s_A(u;z_i)\le\eta\}\cup\Bbig(u)$; then $|\Bad|<2\theta^3n^2$. For $i\in S\setminus\Bad$ we have $s_A(u;z_i)>\eta$ and $\sup_{\bar D(z_i,36/n)}|u|<C_0K_3(\theta^3)$, so Lemma~\ref{lem:localcount} gives $K_0(u;z_i)\le k_*:=\CB+\CJ\log(C_0K_3(\theta^3)/\eta)$. Since $\log(45/\theta^3)\le3.81\log(e/\theta)$, we have $K_3(\theta^3)\le187\sqrt{\log(e/\theta)}$, and
 \[
@@ -650,9 +653,10 @@ It suffices to consider $\gamma\in(0,1]$. Choose $m\ge3$ with $6/m\le9\gamma/4$,
 \Prob\{|X-a_n|>\eps\}\le C'_m e^{-c\eps^qn}\qquad(0<\eps<1),
 \]
 where $c>0$ depends only on $\gamma$. By Lemma~\ref{lem:regular}, $0\le X\le1/\cFK$ and $a_n\in[0,1/\cFK]$, so $|X-a_n|\le1/\cFK$. For $1\le\eps\le1/\cFK$ we use $\Prob\{|X-a_n|>\eps\}\le\Prob\{|X-a_n|>\frac12\}\le C'_me^{-c2^{-q}n}$. Hence
-\[
-\Var N(f_n)\le n^4\,\E(X-a_n)^2=n^4\int_0^{1/\cFK}2\eps\,\Prob\{|X-a_n|>\eps\}\,d\eps\le n^4\Bigl(\int_0^\infty2\eps\,C'_me^{-c\eps^qn}\,d\eps+\frac{C'_me^{-c2^{-q}n}}{\cFK^2}\Bigr).
-\]
+\begin{align*}
+\Var N(f_n)\le n^4\,\E(X-a_n)^2&=n^4\int_0^{1/\cFK}2\eps\,\Prob\{|X-a_n|>\eps\}\,d\eps\\
+&\le n^4\Bigl(\int_0^\infty2\eps\,C'_me^{-c\eps^qn}\,d\eps+\frac{C'_me^{-c2^{-q}n}}{\cFK^2}\Bigr).
+\end{align*}
 The substitution $\eps=tn^{-1/q}$ shows that the first integral is $C n^{-2/q}$, and the second term is $O(n^{-2/q})$ as well. Thus $\Var N(f_n)\le Cn^{4-2/q}$, and
 \[
 4-\frac2q=\frac{10}3+\frac{2(q-3)}{3q}\le\frac{10}3+\frac{2(q-3)}9\le\frac{10}3+\gamma .\qedhere
@@ -674,7 +678,7 @@ In all three items the count ``number of cells times squared level'' gives $\eps
 In the other direction, a construction as in \cite[\S6]{NS09}, which makes $f$ close to a multiple of a zonal harmonic on a cap of radius $r$, lowers $N(f)/n^2$ by about $r^2$ and plausibly costs a probability of order $e^{-Crn}$. This suggests that $c(\eps)\lesssim\eps^{1/2}$, that is, $p_*\ge\frac12$. We have not verified this heuristic. We close with the questions that remain open.
 \begin{itemize}
 \item[(1)] Does \cite[Theorem~1.1]{NS09} hold with $c(\eps)\ge c_0\eps^3$? What is $p_*$? Theorem~\ref{thm:main} gives $p_*\le3$.
-\item[(2)] Can one take $c(\eps)=\eps^{3+o(1)}$ as $\eps\to0$? This would require control of $C_m$ and $n_m$ in Lemma~\ref{lem:smallball} for $m$ growing with $1/\eps$, which our argument does not give (Remark~\ref{rem:constants}(b)).
+\item[(2)] Can one take $c(\eps)\ge\eps^{3+\gamma(\eps)}$ with $\gamma(\eps)\to0$ as $\eps\to0$? Along our route this would require control of $C_m$ and $n_m$ in Lemma~\ref{lem:smallball} for $m$ growing with $1/\eps$, which our argument does not give (Remark~\ref{rem:constants}(b)).
 \item[(3)] What is the order of $\Var N(f_n)$? Corollary~\ref{cor:var} gives $n^{10/3+\gamma}$; the conjectured order is $n^2$ \cite{BS02,NS20}.
 \end{itemize}
 
@@ -700,11 +704,11 @@ mean of $N/n^2$ & $0.0647$ & $0.0591$ & $0.0625$\\
 frequency of $K_0\ge2$ & $0.241$ & $0.225$ & $0.230$\\
 frequency of $K_0\ge3$ & $4.03\cdot10^{-3}$ & $3.43\cdot10^{-3}$ & $3.67\cdot10^{-3}$\\
 largest $K_0$ & $3$ & $3$ & $3$\\
-$T(10^{-2})/n^2$, greedy / top-$k$ (sample means) & $0.0263$ / $0.0300$ & $0.0245$ / $0.0300$ & $0.0250$ / $0.0300$\\
+$T(10^{-2})/n^2$: greedy / top-$k$ (means) & $0.0263$ / $0.0300$ & $0.0245$ / $0.0300$ & $0.0250$ / $0.0300$\\
 smallest $s_A$ & $0.250$ & $0.334$ & $0.313$\\
 frequency of $s_A\le0.4$ & $6.47\cdot10^{-5}$ & $1.55\cdot10^{-5}$ & $1.47\cdot10^{-5}$\\
 largest $\log(S_{36}/s_A)$ & $2.64$ & $2.29$ & $2.43$\\
-largest $\log(S_{36}/s_A)$ on disks with $K_0=3$ & $1.87$ & $2.00$ & $1.99$\\
+the same, on disks with $K_0=3$ & $1.87$ & $2.00$ & $1.99$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -731,10 +735,10 @@ This work was done with Grok Bot and Cursor agents.
 \begin{thebibliography}{TIS76}
 
 \bibitem[BMM25]{BMM25}
-D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann. Probab. \textbf{53} (2025), no.~6, 2219--2255; arXiv:2205.09085.
+D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{61} (2025), no.~1, 713--745; arXiv:2303.07823.
 
 \bibitem[BS02]{BS02}
-E.~Bogomolny and C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys. Rev. Lett. \textbf{88} (2002), 114102.
+E.~Bogomolny and C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys. Rev. Lett. \textbf{88} (2002), no.~11, 114102.
 
 \bibitem[Bor75]{Bor75}
 C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. \textbf{30} (1975), 207--216.
@@ -746,7 +750,7 @@ C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. 
 Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.
 
 \bibitem[LP26]{LP26}
-L.~Priya, \emph{Concentration of the number of nodal and percolation clusters for random waves}, Ann. Inst. Henri Poincar\'e Probab. Stat. (2026), to appear; arXiv:2012.10302.
+M.~E.~Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
 
 \bibitem[NS09]{NS09}
 F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409. Claims and sections are cited with the numbering of the arXiv version.

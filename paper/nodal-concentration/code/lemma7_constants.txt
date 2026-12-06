@@ -1,19 +1,19 @@
 # lemma7_constants.py (30 significant digits)
-choice (B): tau=1.5, kappa=28.5, n0=100, ell=0.349066, p=4
+choice (B): beta=1.5, kappa=28.5, n0=100, ell=0.349066, p=4
   q            = 0.913892
   R*           = 35.957872
   log C_M      = 31.156173
   max_j K_j    = 3095.47
-  C_J = C_11   = 10529.414
-  C_J log C_M  = 328056.26   (C_10 = 9/(4 c_FK) + this)
-choice (A): tau=0.02, kappa=1.0, n0=10, ell=0.00367879, p=427
+  C_J          = 10529.414
+  C_J log C_M  = 328056.26   (C_B = 9/(4 c_FK) + this)
+choice (A): beta=0.02, kappa=1.0, n0=10, ell=0.00367879, p=427
   q            = 0.244662
   R*           = 4.0022742
   log C_M      = 1.2807695
   max_j K_j    = 2.03561e+215
-  C_J = C_11   = 5.9418911e+215
-  C_J log C_M  = 7.6101932e+215   (C_10 = 9/(4 c_FK) + this)
-Poisson kernel of the strip {0 < Im < tau}: total mass of the bottom side
-  tau=1.5, eta=0.3: quadrature 0.8, 1 - eta/tau = 0.8
-  tau=1.5, eta=0.75: quadrature 0.5, 1 - eta/tau = 0.5
-  tau=0.5, eta=0.1: quadrature 0.8, 1 - eta/tau = 0.8
+  C_J          = 5.9418911e+215
+  C_J log C_M  = 7.6101932e+215   (C_B = 9/(4 c_FK) + this)
+Poisson kernel of the strip {0 < Im < beta}: total mass of the lower boundary line
+  beta=1.5, y=0.3: quadrature 0.8, 1 - y/beta = 0.8
+  beta=1.5, y=0.75: quadrature 0.5, 1 - y/beta = 0.5
+  beta=0.5, y=0.1: quadrature 0.8, 1 - y/beta = 0.8

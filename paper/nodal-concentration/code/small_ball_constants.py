@@ -1,4 +1,4 @@
-"""Constants of the small-ball estimate (Lemma 7.5 of main.tex).
+"""Constants of the small-ball estimate (Lemma 7.6 and Remark 7.7 of main.tex).
 
 Points x_1, ..., x_m on the circle of radius 5/(2n) about z, at angles 2 pi j/m.
 Sigma_n = (P_n(cos d(x_j, x_k)))  is the covariance matrix of (f(x_j)); its limit
