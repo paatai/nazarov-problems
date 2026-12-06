@@ -109,3 +109,14 @@ All other bibliography entries are unchanged and were verified in the original s
 - `latexmk -c` was run. The directory contains only `main.tex`, `main.pdf`, the two audit reports and this file.
 - Every changed passage was proofread in the typeset PDF. The pdftotext output was used for wording, and page renders were checked for the last pages.
 - A case-insensitive scan of `main.tex` and of the PDF text for company and product names finds only the prescribed final line of the acknowledgments, which is unchanged.
+
+## H. Second round (coordinator, 2026-12-06 09:07 PT), after both re-reviews
+- Audit 2 re-review R1 (required): Miamee sentence added at the end of the second paragraph of §1.1 (exact wording of the request), and
+  bibliography entry [Mi] A. G. Miamee, Period. Math. Hungar. 26 (1993), no. 2, 115–124.
+- Audit 2 re-review R2 = audit 1 re-review S2 (optional): Remark 6.6, "Up to interchanging f and g, this is the first half of the proof of
+  Theorem 6.3, where f = h = w^{−1/2}p and g = hw = w^{1/2}p with p = w^{1/2}h."
+- Audit 1 re-review S1 (optional): abstract credits Pai, Rocha and Yu for one direction of the equivalence.
+- Audit 1 re-review S3 (optional): §1.1 adds "see also [BBB2, Section 1.6]. None of these constructions is a system of integer exponentials in
+  a weighted space", with [BBB2] A. Baranov, Yu. Belov, A. Borichev, Spectral synthesis in de Branges spaces, GAFA 25 (2015), no. 2, 417–452.
+- Audit 1 re-review S4 (optional): "the main results of this note are new".
+- Recompiled: 13 pages, no undefined references, no warnings.

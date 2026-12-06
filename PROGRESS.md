@@ -174,3 +174,4 @@
 - 2026-12-06 08:49 PT — basin-tails paper written (13 pp.); two independent paper audits launched.
 - 2026-12-06 08:59 PT — mps paper: audit 1 re-review PASS WITH MINOR REVISIONS (two table entries rounded to nearest instead of up); fixed (1.83239, 2.39406); round-2 confirmation launched.
 - 2026-12-06 09:04 PT — EIGHTEENTH FINAL PAPER: paper/mps-inequality (10 pp.) passed two independent paper audits (both re-reviews PASS). N138 updated (paper final).
+- 2026-12-06 09:08 PT — FOURTH WAVE launched (8 targets): salem-lp (W001-Q4), saw-maximal-paths (P121-Q1), beckner-cube (P117-Q1), gradient-curve-tail (P037-Q2), nonsmooth-decay (P134-Q1), nodal-concentration (P040-Q1), turan-constant (P004-Q5), five-conditions (P011-Q2). nazarov-q11 paper: the Miamee citation required by audit 2's re-review (left unapplied since 03:50 PT) applied with the optional wording fixes; round-2 confirmations launched. STATE.md refreshed.
