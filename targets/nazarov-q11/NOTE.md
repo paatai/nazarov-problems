@@ -88,7 +88,9 @@ These come from the openness block and the catalogue (labelled there "standard c
 - Failed ansätze [failed]:
   - N = 2 with f ḡ ≡ 1 by the symmetric pure-power ansatz forces exponent 1/2 and gives f ḡ = 1 + sgn cos t (that is C1);
   - general N with a = (1+ζ)^{−1/N}: for N ≥ 4 the denominator D has interior zeros;
-  - exponent index k = N−s+1: the component Ḡ_0 does not vanish at 0.
+  - exponent index k = N−s+1: the component Ḡ_0 does not vanish at 0;
+  - for A_III, pure-power analogues of C2 in which f uses two of the three classes with equal exponents: the component of g in
+    the third class has the phase type |1+ζ|^β e^{3iβθ/2}, which is two-sided unless β ∈ Z (constructor_A §9.1).
 
 ## 6. Claims ledger
 "[proved — §k]" means: full written proof in `constructor_A.md` §k by constructor A, with **hostile audit and blind
@@ -106,7 +108,7 @@ reconstruction pending** (ROLES.md).
   - Spectra: spec f = NZ_{≥0} ∪ (s+NZ_{<0}) and spec g ∩ spec f = ∅.
   - Integrability: f ∈ L^p ⟺ p < 1/α, and g ∈ L^q ⟺ q < 1/(1−α).
   - Example N = 3, s = 1: f = a + e^{−2it}ā and g = e^{it}a² + e^{−3it}ā² − e^{−it}|a|².
-- **C3** [proved — §2.5] For p, q ∈ [1,∞], Q_{p,q} holds ⟺ 1/p + 1/q ≤ 1. The failures in C2 have f ḡ ≡ 1.
+- **C3** [proved — §2.4] For p, q ∈ [1,∞], Q_{p,q} holds ⟺ 1/p + 1/q ≤ 1. The failures in C2 have f ḡ ≡ 1.
 - **C4** [proved — §3] Line.
   - Construction: F = fφ and G = gφ, with (f, g) from C1 or C2 extended 2π-periodically and φ(x) = (sin(x/8)/(x/8))².
   - Spectra: supp F̂ ⊂ spec f + [−1/4, 1/4] and supp Ĝ ⊂ spec g + [−1/4, 1/4], at distance ≥ 1/2.
@@ -135,9 +137,13 @@ reconstruction pending** (ROLES.md).
 - **C10** [proved — §8]
   - N = 2: P(A) ⟺ R_+, R_− are nested.
   - N = 3: non-nested ⇒ ¬P(A), except when R_+ ⊔ R_− = Z/3 (open, C11).
-- **C11** [to prove / disprove] P(A_III). C9 applies at no period. A naive transfer of the C2 ansatz fails, because it gives a
-  non-analytic class-2 component of g. That is not evidence either way.
-- **C12** [to prove / disprove] Mixed cosets (N = 4 example in §4(e)); non-periodic A.
+- **C11** [to prove / disprove] P(A_III). C9 applies at no period. Neither direction has evidence yet.
+  - Positive direction, missing lemma: |UV|^{1/2} ∈ L¹ for the two Hardy parts of the period-3 diagonal T_0. For example
+    "R ∈ L^{1/2}", where T_1T_2 = U·V̄ + R (constructor_A §9.1).
+  - Negative direction: the exact N = 3 inversion formula (Lemma 9.1) reduces f ḡ ≡ 1 to three Hardy-type conditions.
+    Two-class pure-power ansätze fail.
+- **C12** [to prove / disprove] Mixed cosets (the N = 4 example in §4(e) of this note); non-periodic A. See constructor_A
+  §9.2–9.3.
 - **C13** [numerical] Numerical evidence, in `code_A/`, at 25–30 digits:
   - `check_N2.py` (C1): coefficients and the identity f ḡ = 1 + sgn cos t;
   - `check_N3.py` (C2, N = 3): |f ḡ − 1| ≤ 1.3e−28;
@@ -145,3 +151,11 @@ reconstruction pending** (ROLES.md).
     (3,1), (4,1), (5,1), (5,2), (5,3), (6,1), (7,3), (7,5);
   - `check_general_coeffs.py` (C2, same pairs): max |ĝ(n)| on spec f is ≤ 2.5e−20 (against a scale of 1–2.7), consistent with
     the quadrature error estimates; f̂ equals the binomial formula to ≤ 3e−30.
+
+## Ledger updates (coordinator)
+- 2026-12-06 01:52 PT — constructor A [claimed, audit pending]: NEGATIVE answer. Circle: Φ = (1+e^{2it})^{−1/2}, f = Φ + e^{−it}\bar Φ,
+  g = e^{it}Φ + e^{−2it}\bar Φ, complementary spectra, f, g ∈ L^p (p < 2), f\bar g = 1 + sgn cos t, ∫ f\bar g = 1. Family with f\bar g ≡ 1
+  iff 1/p + 1/q ≤ 1; line counterexample (spectra at distance ≥ 1/2); equivalence with hereditary completeness of {e^{int}} in every
+  L²(w), w, 1/w ∈ L¹ (novelty unchecked); positive results for eventually periodic A with nested end patterns; open: e.g.
+  A_III = {n ≥ 0: 3|n} ∪ {n < 0: 3∤n}. Hostile audit (+literature: hereditary completeness, Baranov–Belov–Borichev) and blind
+  reconstruction launched.

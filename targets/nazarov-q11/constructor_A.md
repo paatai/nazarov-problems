@@ -23,7 +23,7 @@ Notation:
 - L¹_A = {h ∈ L¹(T) : spec h ⊂ A}.
 - **P(A)**: ∫ f ḡ dm = 0 for all f ∈ L¹_A and g ∈ L¹_{Z∖A} with f ḡ ∈ L¹(T).
 - D is the unit disc. Hardy spaces H^p(D), 0 < p ≤ ∞. Smirnov class N⁺ = {I·O : I inner, O outer} ∪ {0}. F* is the radial
-  boundary function of F. H¹_0 = {F ∈ H¹ : F(0) = 0}.
+  boundary function of F. H¹_0 = {F ∈ H¹ : F(0) = 0} and H^{1/2}_0 = {F ∈ H^{1/2} : F(0) = 0}.
 - binom(−β, k) = (−β)(−β−1)⋯(−β−k+1)/k!. For β ∉ Z_{≤0} this is real and nonzero for every k ≥ 0.
 
 Facts used. All are standard; references are to P. L. Duren, *Theory of H^p spaces*, Academic Press 1970.
@@ -650,13 +650,37 @@ such that:
 - conj(G_1) = ζ(F_1² − F_0F_2)/𝒩 and conj(G_2) = ζ(ζF_2² − F_0F_1)/𝒩 have spectra in Z_{≤0}, i.e. G_1, G_2 ∈ H¹;
 - f = F_0 + e^{it}F_1 + e^{2it}F_2 and g lie in L¹.
 
+**A failed sub-ansatz [failed; computation written out here].** Let f use only classes 0 and 2 (F_1 = 0). Take the direct
+analogue of §2:
+- F_0 = c ζ^n (1+ζ)^{−β} and F_2 = ζ̄·conj(d ζ^m (1+ζ)^{−β}), with n, m ≥ 0 and K = 3β ∈ Z.
+
+Then:
+- 𝒩 = (1+ζ)^{−K} (c³ζ^{3n} + conj(d)³ ζ^{K−1−3m}), which is analytic.
+- The phases cancel in F_0·d·conj(ζ^m(1+ζ)^{−β}) = c conj(d) ζ^{n−m} |1+ζ|^{−2β}. Hence
+  conj(G_1) = −c conj(d) ζ^{n−m} · R^β e^{3iβθ/2} / (c³ζ^{3n} + conj(d)³ζ^{K−1−3m}),
+  where ζ = e^{iθ}, |θ| < π, and R = |1+ζ|.
+
+Classify by type. A function c R^γ e^{iκθ/2}, times a rational function of ζ, is:
+- of analytic type iff (κ−γ)/2 ∈ Z;
+- of anti-analytic type iff (κ+γ)/2 ∈ Z.
+
+Otherwise its singularity at θ = ±π has the wrong ratio of one-sided phases, and its spectrum is two-sided. Rational factors
+(1+ζ)^{−j} preserve this classification. Here γ = β and κ = 3β:
+- G_1 ∈ H¹ would need 2β ∈ Z;
+- together with 3β ∈ Z this forces β ∈ Z, i.e. no singularity at all.
+
+The case F_2 = 0 behaves the same way: there it is conj(G_2) = −F_0 conj(P)/𝒩, which contains the Theorem G case
+conj(G_2) = −ζ|a|². So **pure-power analogues of §2 with f on two of the three classes and equal exponents fail for A_III.**
+This is an obstruction to one ansatz only, not evidence for P(A_III).
+
 **Status [open].**
-- We have no construction.
-- An earlier exploratory leading-order computation by constructor A (pure powers of (1+ζ), one singular point) was not
-  recorded in reproducible form and produced no counterexample. It counts as **no evidence** until redone; this is a task for
-  the computation/killer roles.
-- Natural next attempt: F_j = c_j ζ^{n_j} (1+ζ)^{−β_j} with 3β_j ∈ Z and β_1 + β_2 ∈ Z. Then 𝒩 is rational in ζ, as D was
-  in §2, and the conditions above become finitely many sign/degree conditions.
+- We have no construction, and no proof.
+- Remaining natural attempts:
+  - all three F_j nonzero, with exponents β_j chosen so that the four terms of 𝒩 are rational in ζ up to a common factor
+    (1+ζ)^{−c} (this forces arithmetic relations among the β_j);
+  - or a different singular structure (several singular points, logarithmic factors).
+
+  A systematic search over the first family is a well-defined finite task for the computation role.
 
 ### 9.2 Mixed cosets [open]
 
@@ -744,3 +768,4 @@ All "[proved]" entries have complete written proofs above; hostile audit and bli
 | F1 | N = 2 symmetric pure-power ansatz with f ḡ ≡ 1 | [failed] (forces exponent 1/2, gives C1) | — |
 | F2 | General N with a = (1+ζ)^{−1/N} | [failed] (D has interior zeros for N ≥ 4) | — |
 | F3 | Exponent index k = N−s+1 | [failed] (conj(G_0) does not vanish at 0) | — |
+| F4 | A_III: pure-power analogue of §2 with f on two of three classes, equal exponents | [failed] (third-class component of g two-sided unless β ∈ Z) | §9.1 |
