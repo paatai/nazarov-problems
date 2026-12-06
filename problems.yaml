@@ -24,6 +24,13 @@ problems:
   solution_citation: '- A. Melas, "The Bellman functions of dyadic-like maximal operators and related inequalities", Adv. Math. 192 (2005) 310–340, DOI 10.1016/j.aim.2004.04.013, found the formula by combinatorial arguments. - V. Vasyunin and A. Volberg, "Monge–Ampère equation and Bellman optimization of Carleson embedding theorems", Amer. Math. Soc. Transl. (2) 226 (2009) 195–238, DOI 10.1090/trans2/226/16, arXiv:0803'
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: A. Melas, The Bellman functions of dyadic-like maximal operators and related inequalities, Adv. Math. 192 (2005)
+    url: https://doi.org/10.1016/j.aim.2004.04.013
+  - label: V. Vasyunin and A. Volberg, Monge–Ampère equation and Bellman optimization of Carleson embedding theorems, Amer. Math. Soc. Transl. (2) 226 (2009)
+    url: https://doi.org/10.1090/trans2/226/16
+  - label: J. Lai, The Bellman functions of the Carleson embedding theorem and the Doob's martingale inequality, arXiv:1411.5408 (2014)
+    url: https://arxiv.org/abs/1411.5408
 - id: N002
   slug: is-the-strong-a-p-0-condition-sufficient-for-any
   title: is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞?
@@ -37,6 +44,12 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: 'T. Hytönen, Y. Li, D. Yang, W. Yuan, arXiv preprint (2026); related: operator-valued A_p weights in infinite dimensions (H unbounded; weak reverse Hölder)'
+    url: https://arxiv.org/abs/2604.18303
+    locator: Thm 10.1; Prop. 5.1
+  - label: 'S. Pott, Studia Math. 182 (2007); related: a sufficient condition for operator-weighted martingale transforms and H'
+    url: https://doi.org/10.4064/sm182-2-1
 - id: N003
   slug: matrix-jones-factorization-and-rubio-de-francia
   title: matrix Jones factorization and Rubio de Francia extrapolation
@@ -51,6 +64,9 @@ problems:
   solution_citation: 'M. Bownik and D. Cruz-Uribe, "Extrapolation and factorization of matrix weights", arXiv:2210.09443, Math. Ann. 395 (2026), DOI 10.1007/s00208-026-03465-x. They prove a Rubio de Francia extrapolation theorem for matrix A_p weights, and a Jones-type factorization of matrix A_p weights in terms of matrix A_1 weights. D. Cruz-Uribe''s survey arXiv:2508.13352 says of these problems: "These problems were'
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: M. Bownik and D. Cruz-Uribe, Extrapolation and factorization of matrix weights, Math. Ann. 395 (2026)
+    url: https://doi.org/10.1007/s00208-026-03465-x
 - id: N004
   slug: two-weight-l-p-p-2-bounds-for-the-haar-multiplie
   title: 'two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent?'
@@ -64,6 +80,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: E. Vuorinen, J. Fourier Anal. Appl. 22 (2016); reports Nazarov's unpublished counterexample, square-function testing
+    url: https://doi.org/10.1007/s00041-015-9453-7
+    locator: §4, Remark 3
+  - label: E. Vuorinen, Studia Math. 237 (2017); quadratic testing characterizes two-weight bounds for dyadic shifts
+    url: https://doi.org/10.4064/sm8288-9-2016
+    locator: Thms 1.1, 5.1
+  - label: M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Anal. Math. 156 (2025); scalar T1 fails for H when p ≠ 2
+    url: https://doi.org/10.1007/s11854-025-0373-4
+    locator: Remark 2
 - id: N005
   slug: are-the-five-conditions-independent
   title: are the five conditions independent?
@@ -105,6 +131,11 @@ problems:
   solution_citation: '- M. Goldberg, "Asymptotic properties of the vector Carleson embedding theorem", Proc. Amer. Math. Soc. 130 (2002) 529–531, DOI 10.1090/S0002-9939-01-06109-3: "The dyadic Carleson embedding operator acting on ℂ^n-valued functions has norm at least C log n." - F. Nazarov, G. Pisier, S. Treil and A. Volberg, "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts", J. Reine'
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: M. Goldberg, Asymptotic properties of the vector Carleson embedding theorem, Proc. Amer. Math. Soc. 130 (2002)
+    url: https://doi.org/10.1090/S0002-9939-01-06109-3
+  - label: F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)
+    url: https://doi.org/10.1515/crll.2002.004
 - id: N008
   slug: the-harmonic-poisson-embedding-instead-of-the-dy
   title: the harmonic (Poisson) embedding instead of the dyadic one
@@ -118,6 +149,11 @@ problems:
   solution_citation: NPTV 2002 (above). The zbMATH review lists "Carleson measures in the upper half-plane" among its objects and says the paper finds "the sharp dimensional estimates for our objects"; the continuous embedding grows like log n. D. Rydhe, "Two more counterexamples to the infinite dimensional Carleson embedding theorem", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120, arXiv:1608.0672
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)
+    url: https://doi.org/10.1515/crll.2002.004
+  - label: E. Rydhe, Two more counterexamples to the infinite dimensional Carleson embedding theorem, Int. Math. Res. Not. IMRN 2018
+    url: https://doi.org/10.1093/imrn/rnx120
 - id: N009
   slug: a-measure-that-embeds-analytic-but-not-antianaly
   title: a measure that embeds analytic but not antianalytic vector functions
@@ -132,6 +168,9 @@ problems:
   solution_citation: D. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negativ
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: E. Rydhe, Vectorial Hankel operators, Carleson embeddings, and notions of BMOA, Geom. Funct. Anal. 27 (2017)
+    url: https://doi.org/10.1007/s00039-017-0400-4
 - id: N010
   slug: characterize-the-measures-that-embed-analytic-ve
   title: characterize the measures that embed analytic vector functions
@@ -158,6 +197,9 @@ problems:
   solution_citation: 'V. Vasyunin and A. Volberg, "The Bellman functions for a certain two-weight inequality: a case study", Algebra i Analiz 18 (2006), no. 2, 24–56; St. Petersburg Math. J. 18 (2007) 201–222, DOI 10.1090/S1061-0022-07-00953-3. Vasyunin''s "Cincinnati lectures on Bellman functions", arXiv:1508.07668, §2, summarizes the result. - Setting: B(x;m,M) = sup |J|^{-1} Σ |(u,h_I)||(v,h_I)| under m² ≤ ⟨u⟩_I⟨v⟩_I'
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: 'V. Vasyunin and A. Volberg, The Bellman functions for a certain two-weight inequality: a case study, St. Petersburg Math. J. 18 (2007)'
+    url: https://doi.org/10.1090/S1061-0022-07-00953-3
 - id: N012
   slug: is-solvability-of-the-interpreted-bellman-equati
   title: is solvability of the (interpreted) Bellman equation necessary or sufficient?
@@ -171,6 +213,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: 'P. Ivanisvili, N. Osipov, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Trans. Amer. Math. Soc. 368 (2016); BMO class: Bellman function = minimal locally concave solution'
+    url: https://doi.org/10.1090/tran/6460
+  - label: D. Stolyarov, P. Zatitskiy, Adv. Math. 291 (2016); general theory of locally concave functions
+    url: https://doi.org/10.1016/j.aim.2015.11.048
+  - label: P. Ivanisvili, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Mem. Eur. Math. Soc. (2026); Bellman functions on simple non-convex plane domains
+    url: https://doi.org/10.4171/mems/30
 - id: N013
   slug: operators-that-almost-intertwine-two-singular-un
   title: operators that almost intertwine two singular unitary operators
@@ -184,6 +233,11 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: 'C. Liaw, S. Treil, J. Anal. Math. 130 (2016); related: Clark model for rank-one perturbations of singular unitaries'
+    url: https://doi.org/10.1007/s11854-016-0038-4
+  - label: 'C. Liaw, S. Treil, AWM Ser. (Springer, 2017); related: rank-one perturbations via two-weight Cauchy transforms'
+    url: https://doi.org/10.1007/978-3-319-51593-9_4
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
@@ -197,6 +251,13 @@ problems:
   solution_citation: '- M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, "Two-weight inequality for the Hilbert transform: a real variable characterization, I", Duke Math. J. 163 (2014) 2795–2820, DOI 10.1215/00127094-2826690, arXiv:1201.4319. - M. Lacey, "Two-weight inequality for the Hilbert transform: a real variable characterization, II", Duke Math. J. 163 (2014) 2821–2840, DOI 10.1215/00127094-2826799, arXiv:'
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  solution_refs:
+  - label: 'M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)'
+    url: https://doi.org/10.1215/00127094-2826690
+  - label: 'M. Lacey, Two-weight inequality for the Hilbert transform: a real variable characterization, II, Duke Math. J. 163 (2014)'
+    url: https://doi.org/10.1215/00127094-2826799
+  - label: T. Hytönen, The two-weight inequality for the Hilbert transform with general measures, Proc. Lond. Math. Soc. 117 (2018)
+    url: https://doi.org/10.1112/plms.12136
 - id: N015
   slug: the-iwaniec-conjecture-b-l-p-l-p-p-1-for-the-beu
   title: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
@@ -210,6 +271,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: A. Agazzi, K. Astala, R. Bañuelos, et al., unrefereed 2026 preprint; claims a solution
+    url: https://arxiv.org/abs/2609.28311
+    locator: Thm 1, Cor. 2
+  - label: R. Bañuelos, P. Janakiraman, Trans. Amer. Math. Soc. 360 (2008); best refereed bound ‖B‖_p ≤ 1.575(p*−1)
+    url: https://doi.org/10.1090/s0002-9947-08-04537-6
+  - label: A. Guerra, arXiv preprint (2026); quasiconvexity on symmetric matrices only
+    url: https://arxiv.org/abs/2608.23388
+    locator: Thm 1.1
 - id: N016
   slug: how-to-use-burkholder-s-function-without-subordi
   title: how to use Burkholder's function without subordination
@@ -223,6 +293,14 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: A. Agazzi, K. Astala, R. Bañuelos, et al., unrefereed 2026 preprint; claims the sharp norm by quasiconvexity, bypassing this question
+    url: https://arxiv.org/abs/2609.28311
+    locator: Thm 1, Cor. 2
+  - label: R. Bañuelos, P. J. Méndez-Hernández, Indiana Univ. Math. J. 52 (2003); space-time Brownian motion approach
+    url: https://doi.org/10.1512/iumj.2003.52.2218
+  - label: R. Bañuelos, P. Janakiraman, Trans. Amer. Math. Soc. 360 (2008); space-time martingales give 1.575(p*−1)
+    url: https://doi.org/10.1090/s0002-9947-08-04537-6
 - id: N017
   slug: real-variable-two-weight-characterization-for-ca
   title: real-variable two-weight characterization for Calderón–Zygmund operators (background)
@@ -237,6 +315,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, Duke Math. J. 163 (2014); Hilbert transform, p = 2 solved
+    url: https://doi.org/10.1215/00127094-2826690
+    locator: Thm 1.2; proof completed in Part II (M. Lacey, same issue)
+  - label: M. Lacey, B. Wick, arXiv preprint (2013, rev. 2016); Riesz transforms with uniformly full-dimensional weights
+    url: https://arxiv.org/abs/1312.6163
+    locator: Thm 1.4
+  - label: 'M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Lond. Math. Soc. 113 (2026); doubling measures: quadratic T1, scalar T1 fails for p ≠ 2'
+    url: https://doi.org/10.1112/jlms.70385
+    locator: Thms 1, 4
 - id: N018
   slug: can-one-bump-only-one-weight
   title: can one bump only one weight?
@@ -265,6 +353,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: F. Nazarov, S. Treil, A. Volberg, arXiv preprint (2010); pivotal condition for H with general measures
+    url: https://arxiv.org/abs/1003.1596
+    locator: §7.3; Thms 2.1–2.2
+  - label: S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps (absolutely continuous weights)
+    url: https://doi.org/10.1016/j.aim.2016.06.021
+    locator: Thm 2.5
+  - label: T. Hytönen, Proc. Lond. Math. Soc. 117 (2018); testing characterization for H with general measures
+    url: https://doi.org/10.1112/plms.12136
+    locator: Thm 1.1
 - id: N020
   slug: the-one-sided-separated-bump-conjecture
   title: the one-sided (separated) bump conjecture
@@ -278,6 +376,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: Y. Zhou, unrefereed 2026 preprint; claims a solution
+    url: https://arxiv.org/abs/2610.35949
+    locator: Thm 2.5, Remark 7.2, §8
+  - label: A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open
+    url: https://doi.org/10.1090/proc/15712
+    locator: §5, bounds (5.1)–(5.2)
+  - label: S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps with penalty α² (the claim lowers it to α)
+    url: https://doi.org/10.1016/j.aim.2016.06.021
+    locator: Thm 2.5
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -291,6 +399,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: Y. Zhou, unrefereed 2026 preprint; claims the conclusion without the ε-restriction
+    url: https://arxiv.org/abs/2610.35949
+    locator: Thm 2.5, Remark 7.2, §8
+  - label: A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open
+    url: https://doi.org/10.1090/proc/15712
+    locator: §5, bounds (5.1)–(5.2)
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?
@@ -319,6 +434,16 @@ problems:
   progress: none
   openness_file: catalog/openness/A2_weights.md
   target: mini-observations
+  status_refs:
+  - label: S. Zbarsky, J. Geom. Anal. 31 (2021); proves n = 1, 2 for all p and all symmetric convex K
+    url: https://doi.org/10.1007/s12220-019-00301-4
+    locator: Thm 1; Thm 3 (fixed points, n ≥ 3)
+  - label: P. Ivanisvili, S. Zbarsky, C. R. Math. Acad. Sci. Paris 357 (2019); n = 1, explicit bound for 1 < p < 2
+    url: https://doi.org/10.1016/j.crma.2019.03.003
+    locator: Thm 1
+  - label: F. J. Pérez Lázaro, J. Math. Anal. Appl. 486 (2020); n = 1, all p, explicit ε_p
+    url: https://doi.org/10.1016/j.jmaa.2020.123928
+    locator: Thm 1.1
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
@@ -349,6 +474,16 @@ problems:
   solution_citation: '- Hilbert transform: Lerner–Nazarov–Ombrosi (= P119), "On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture", Anal. PDE 13 (2020) 1939–1954, arXiv:1710.07700, doi 10.2140/apde.2020.13.1939. Theorem: "There exists \(c''>0\) such that for all \(t\ge1\), \(\varphi_H(t)\ge c''t\log(e+t)\)". - Martingale transforms: Osękowski, "Explicit counterexamples to the weak Muckenhoupt–Wheed'
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  solution_refs:
+  - label: A. K. Lerner, F. Nazarov and S. Ombrosi, On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture, Anal. PDE 13 (2020)
+    url: https://doi.org/10.2140/apde.2020.13.1939
+    locator: Theorem 1.1
+  - label: A. Osękowski, Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture, Math. Z. 298 (2021)
+    url: https://doi.org/10.1007/s00209-020-02656-9
+    locator: Theorem 1.1
+  - label: 'P. Ivanisvili and A. Volberg, Martingale transform and square function: some weak and restricted weak sharp weighted estimates, arXiv:1711.10578 (2017)'
+    url: https://arxiv.org/abs/1711.10578
+    locator: Theorem 3.2
 - id: N026
   slug: does-allowing-multipliers-j-1-instead-of-1-chang
   title: does allowing multipliers \(|\varepsilon_J|\le1\) instead of \(\pm1\) change the weighted weak-type norm?
@@ -362,6 +497,12 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  status_refs:
+  - label: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018); equal up to an absolute factor; exact equality without weights
+    url: https://doi.org/10.2140/apde.2018.11.2089
+    locator: §2.6, Cor. 2.7
+  - label: A. Reznikov, A. Volberg, Trends in Mathematics (Birkhäuser, 2019); exact coincidence, unweighted case
+    url: https://doi.org/10.1007/978-3-030-14640-5_11
 - id: N027
   slug: a-bellman-function-for-the-weighted-weak-type-es
   title: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
@@ -389,6 +530,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  status_refs:
+  - label: 'M. C. Reguera, J. Scurry, Proc. Amer. Math. Soc. 141 (2013); H bounded but M unbounded: two-weight boundedness is lost'
+    url: https://doi.org/10.1090/s0002-9939-2012-11474-1
+    locator: Thm 1.9
+  - label: J. M. Conde Alonso, E. Lorist, G. Rey, arXiv preprint (2026); cancellative sparse forms recover H^p information
+    url: https://arxiv.org/abs/2603.08446
+    locator: Thms A, D
+  - label: 'K. Domelevo, S. Petermichl, arXiv preprint (2026); 2×2 matrix weights: sharp order Q(1+log Q)^{1/2}, below the convex-body Q^{3/2}'
+    url: https://arxiv.org/abs/2611.29784
+    locator: Thms 1–2
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -415,6 +566,10 @@ problems:
   solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  solution_refs:
+  - label: K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, arXiv:2402.06961 (2024)
+    url: https://arxiv.org/abs/2402.06961
+    locator: Theorem 1.1
 - id: N031
   slug: better-matrix-weighted-estimates-for-positive-sp
   title: better matrix-weighted estimates for (positive) sparse operators
@@ -441,6 +596,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  status_refs:
+  - label: A. Laukkarinen, E. Lorist, unrefereed 2026 preprint; proves the sparse-form version
+    url: https://arxiv.org/abs/2608.24802
+    locator: 'Thm A (dyadic: Thms 2.6, 2.8)'
+  - label: T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination
+    url: https://doi.org/10.1016/j.jmaa.2023.127565
+    locator: Cor. 5.4
 - id: N033
   slug: the-exact-constant-c-in-b-c-on-3-chang-wilson-wo
   title: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
@@ -484,6 +646,14 @@ problems:
   solution_citation: '- Jaye–Nazarov, "Three revolutions in the kernel are worse than one", IMRN 2018, doi 10.1093/imrn/rnx101, arXiv:1307.3678 (= P094), Thm 1.1 and §8. For \(K(z)=\bar z/z^2\) there is a purely unrectifiable probability measure with \(\mu(B(z,r))\le Cr\) and \(\mathcal H^1(\operatorname{supp}\mu)<\infty\). Its \(T_\mu\) is bounded on \(L^2(\mu)\), yet \(T_\mu(1)\) fails to exist as a principal value \'
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: B. Jaye and F. Nazarov, Three revolutions in the kernel are worse than one, Int. Math. Res. Not. IMRN 2018
+    url: https://doi.org/10.1093/imrn/rnx101
+    locator: Theorem 1.1 and Section 8
+  - label: J. Mateu and L. Prat, L^2-bounded singular integrals on a purely unrectifiable set in R^d, Ann. Fenn. Math. 46 (2021)
+    url: https://doi.org/10.5186/aasfm.2021.4613
+  - label: B. Jaye and M. Vempati, Even singular integral operators that are well behaved on a purely unrectifiable set, Proc. Amer. Math. Soc. 152 (2024)
+    url: https://doi.org/10.1090/proc/16994
 - id: N036
   slug: mutual-non-implications-between-four-weak-bounde
   title: Mutual (non-)implications between four weak-boundedness conditions
@@ -510,6 +680,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved
+    url: https://doi.org/10.1090/memo/1634
+    locator: 'main result: ‖Rμ‖² + ‖μ‖ ≈ β₂-energy + ‖μ‖'
+  - label: D. Girela-Sarrión, J. Anal. Math. 137 (2019); upper bound by the β₂-energy for all m
+    url: https://doi.org/10.1007/s11854-018-0075-2
+    locator: Thm 1
+  - label: 'B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018); all m: bounded Mattila–Preiss kernels imply finite energy'
+    url: https://doi.org/10.1016/j.aim.2018.09.025
+    locator: Thm 1.3
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
@@ -536,6 +716,9 @@ problems:
   solution_citation: 'Bateman–Volberg, "An estimate from below for the Buffon needle probability of the four-corner Cantor set", Math. Res. Lett. 17 (2010), no. 5, 959–967, doi 10.4310/MRL.2010.v17.n5.a12, proves \(\mathrm{Fav}(\mathcal K_n)\ge c\log n/n\). Dąbrowski (arXiv:2610.35502) notes the \(1/n\) rate "initially … was conjectured to be sharp. Surprisingly, Bateman and Volberg … found a geometric argument giving '
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: M. Bateman and A. Volberg, An estimate from below for the Buffon needle probability of the four-corner Cantor set, Math. Res. Lett. 17 (2010)
+    url: https://doi.org/10.4310/MRL.2010.v17.n5.a12
 - id: N040
   slug: beating-the-n-1-4-barrier-for-the-upper-bound
   title: Beating the \(n^{-1/4}\) barrier for the upper bound
@@ -549,6 +732,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (v1's 1/4 claim withdrawn)
+    url: https://arxiv.org/abs/2509.02882
+    locator: Thm 1.2 (v2)
 - id: N041
   slug: mateu-prat-verdera-conjecture-for-non-integer-s
   title: Mateu–Prat–Verdera conjecture for non-integer \(s\)
@@ -581,6 +768,12 @@ problems:
   solution_citation: Lacey–Sawyer–Uriarte-Tuero, "The two weight inequality for Hilbert transform, coronas, and energy conditions", arXiv:1108.2319, show the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, The two weight inequality for Hilbert transform, coronas, and energy conditions, arXiv:1108.2319 (2011)
+    url: https://arxiv.org/abs/1108.2319
+  - label: M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)
+    url: https://doi.org/10.1016/j.jfa.2012.04.019
+    locator: Section 'A Counterexample to the Pivotal Conditions' (§10 in arXiv:1001.4043v7)
 - id: N043
   slug: two-weight-t1-theorem-for-the-hilbert-transform
   title: Two-weight T1 theorem for the Hilbert transform with no extra assumptions
@@ -595,6 +788,13 @@ problems:
   solution_citation: '- Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, doi 10.1215/00127094-2826690, and Lacey, Duke Math. J. 163 (2014) 2821–2840, doi 10.1215/00127094-2826799: the characterization for measures without common point masses. - Hytönen, "The two-weight inequality for the Hilbert transform with general measures", Proc. LMS 117 (2018) 483–526, doi 10.1112/plms.12136: general measures.'
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: 'M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)'
+    url: https://doi.org/10.1215/00127094-2826690
+  - label: 'M. Lacey, Two-weight inequality for the Hilbert transform: a real variable characterization, II, Duke Math. J. 163 (2014)'
+    url: https://doi.org/10.1215/00127094-2826799
+  - label: T. Hytönen, The two-weight inequality for the Hilbert transform with general measures, Proc. Lond. Math. Soc. 117 (2018)
+    url: https://doi.org/10.1112/plms.12136
 - id: N044
   slug: a-direct-proof-that-a-2-implies-helson-szeg
   title: A direct proof that \(A_2\) implies Helson–Szegő
@@ -608,6 +808,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, unrefereed 2026 preprint; claims a direct proof
+    url: https://arxiv.org/abs/2610.32922
+    locator: Thm 1
 - id: N045
   slug: unboundedness-of-the-s-riesz-transform-of-s-dime
   title: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
@@ -636,6 +840,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: '''Riesz transforms and uniform rectifiability in higher codimension'', unrefereed 2026 preprint; claims a solution'
+    url: https://doi.org/10.83295/x64v-efgw
+    locator: Thm 1.3
+  - label: A. Mas, X. Tolsa, J. Eur. Math. Soc. 16 (2014); all n, assuming the ρ-variation of the Riesz transform is bounded
+    url: https://doi.org/10.4171/jems/487
+    locator: Thm 1.3
+  - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the problem as open just before the claim
+    url: https://doi.org/10.1137/25M1804054
+    locator: Question 4.4
 - id: N047
   slug: maximum-principle-for-riesz-transforms-below-cod
   title: Maximum principle for Riesz transforms below codimension 1
@@ -665,6 +879,10 @@ problems:
   solution_citation: '- JNRT, Mem. AMS 266 (2020), arXiv:1602.02821, Theorem 4.1. Let \(s\in(d-1,d)\) and let \(\mu\) be finite with growth. If \(|\langle\mathcal R(f\mu),1\rangle_\mu|\le\|f\|_{L^2(\mu)}\sqrt{\mu(\mathbb R^d)}\) for all mean-zero \(f\in\operatorname{Lip}_0\), then \(\sum_{Q\in\mathcal D}D_\mu(Q)^2\mu(Q)\le C\mu(\mathbb R^d)\) "where \(C>0\) depends only on \(s\) and \(d\)". - From \(\|R\mu\|_{L^\infty}'
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: B. Jaye, F. Nazarov, M. C. Reguera and X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, Mem. Amer. Math. Soc. 266 (2020), no. 1293
+    url: https://doi.org/10.1090/memo/1293
+    locator: Theorem 4.1
 - id: N049
   slug: hofmann-s-local-tb-problem-without-buffering-sup
   title: Hofmann's local Tb problem without buffering, super-duality range
@@ -678,6 +896,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: H. Martikainen, M. Mourgoglou, X. Tolsa, J. Funct. Anal. 274 (2018); unbuffered testing in a range beyond duality
+    url: https://doi.org/10.1016/j.jfa.2017.12.013
+    locator: Thm 4.6
+  - label: A. Merlo, M. Mourgoglou, C. Puliatti, arXiv preprint (2026); maximal truncations for all p, q; full unbuffered range left open
+    url: https://arxiv.org/abs/2610.40135
+    locator: Cors. 1.4–1.5; §1.1
 - id: N050
   slug: rectifiability-from-a-bounded-n-riesz-transform
   title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
@@ -719,6 +944,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1
+    url: https://doi.org/10.5186/aasfm.2015.4055
+    locator: Thm 1.1
+  - label: B. Jaye, F. Nazarov, Lecture Notes in Math. 2116 (2014); (b) for s = 1
+    url: https://doi.org/10.1007/978-3-319-09477-9_15
+    locator: Prop. 8.5
+  - label: L. Chen, H. Liu, H. Liu, arXiv preprint (2026); (b) in two special classes
+    url: https://arxiv.org/abs/2609.32179
+    locator: Thms 1.2–1.3
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -784,6 +1019,10 @@ problems:
   solution_citation: 'Jaye–Nazarov–Tolsa, "The measures with an associated square function operator bounded in \(L^2\)", Adv. Math. 339 (2018) 60–112, doi 10.1016/j.aim.2018.09.025, arXiv:1612.04754 (= P110), Theorem 1.3 (`equivalences`). For non-atomic \(\mu\) the following are equivalent: - (i) all CZOs with smooth odd \(s\)-dimensional kernels are bounded; - (ii) all Mattila–Preiss CZOs are bounded; - (iii) the squa'
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: B. Jaye, F. Nazarov, X. Tolsa, The measures with an associated square function operator bounded in L², Adv. Math. 339 (2018)
+    url: https://doi.org/10.1016/j.aim.2018.09.025
+    locator: Theorem 1.3
 - id: N058
   slug: direct-proof-of-the-implications-between-square
   title: Direct proof of the implications between square-function and SIO boundedness
@@ -896,6 +1135,10 @@ problems:
   progress: full
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
+  status_refs:
+  - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the 8/3 identity open
+    url: https://doi.org/10.1007/s00041-022-09979-7
+    locator: Thm 1; Remark 6
 - id: N066
   slug: tails-of-the-number-n-z-of-neighbouring-basins
   title: Tails of the number $N_z$ of neighbouring basins
@@ -927,6 +1170,10 @@ problems:
   progress: partial
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
+  status_refs:
+  - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
+    url: https://doi.org/10.1007/s00041-022-09979-7
+    locator: Thm 1; Remark 6
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -1030,6 +1277,10 @@ problems:
   solution_citation: '- Ghosh–Nishry, "Gaussian complex zeroes on the hole event: the emergence of a forbidden region", Comm. Pure Appl. Math. 72 (2019), DOI 10.1002/cpa.21800, arXiv:1609.00084, Zbl 1417.30002. - Thm 1: $\mathbb E[n(\varphi;r)\mid n(r)=0]=r^2\int\varphi\,d\mu_0+O(r\log^2r)$ for smooth $\varphi$, with $\mu_0=e\,m_{\{|w|=1\}}+\mathbf 1_{\{|w|\ge\sqrt e\}}\frac{dm}{\pi}$. - Thm 2: the annulus $r<|z|<\sqrt'
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  solution_refs:
+  - label: 'S. Ghosh, A. Nishry, Gaussian complex zeros on the hole event: the emergence of a forbidden region, Comm. Pure Appl. Math. 72 (2019)'
+    url: https://doi.org/10.1002/cpa.21800
+    locator: Theorems 1 and 2
 - id: N075
   slug: hole-probability-for-general-domains-and-the-dep
   title: Hole probability for general domains and the dependence of $\kappa(G)$ on $G$
@@ -1043,6 +1294,10 @@ problems:
   solution_citation: '- Nishry–Wennman, "The forbidden region for random zeros: appearance of quadrature domains", Comm. Pure Appl. Math. (2023/24), DOI 10.1002/cpa.22142, arXiv:2009.08774. - Main theorem: the asymptotics hold with $\kappa(G)$ given by an explicit potential-theoretic minimization (balayage / obstacle problem). The conditional zero-free "forbidden region" is a quadrature domain. - For "disk-like" domain'
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  solution_refs:
+  - label: 'A. Nishry, A. Wennman, The forbidden region for random zeros: appearance of quadrature domains, Comm. Pure Appl. Math. 77 (2024)'
+    url: https://doi.org/10.1002/cpa.22142
+    locator: Theorem 9.1 (hole probability), Theorems 1.4 and 1.6 (arXiv v1 numbering)
 - id: N076
   slug: exact-constants-in-the-jancovici-lebowitz-manifi
   title: Exact constants in the Jancovici–Lebowitz–Manificat law
@@ -1058,6 +1313,16 @@ problems:
   progress: partial
   openness_file: catalog/openness/C1_random_zeros.md
   target: jlm-constants
+  status_refs:
+  - label: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p)
+    url: https://doi.org/10.1002/cpa.21800
+    locator: Thm 6
+  - label: S. Ghosh, A. Nishry, Constr. Approx. 48 (2018); α ∈ (4/3, 2), point probabilities
+    url: https://doi.org/10.1007/s00365-018-9418-6
+    locator: Thm 5.2
+  - label: F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008); exponents only (up to r^{±ε})
+    url: https://doi.org/10.1007/s00220-008-0646-7
+    locator: Thm 1
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -1097,6 +1362,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: A. Nishry, E. Paquette, unrefereed preprint (2024); claims a positive answer for critical-regular coefficients
+    url: https://arxiv.org/abs/2403.19380
+    locator: Thm 1.4
 - id: N080
   slug: sharp-exponent-in-the-distributional-inequality
   title: Sharp exponent in the distributional inequality for Rademacher Fourier series
@@ -1163,6 +1432,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: Z. Wang, unrefereed 2026 preprint; claims Φ_n(β) ≍ (log β)^{1−n}
+    url: https://arxiv.org/abs/2609.11444
+    locator: Thm 1.6
+  - label: 'D. Mangoubi, Comm. Partial Differential Equations 33 (2008); eigenfunctions: ratio ≳ λ^{−(n−1)/2}'
+    url: https://doi.org/10.1080/03605300802038577
+    locator: Thm 1.2
 - id: N085
   slug: sharp-exponent-k-in-the-local-courant-donnelly-f
   title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -1176,6 +1452,10 @@ problems:
   solution_citation: 'Chanillo, Logunov, Malinnikova, Mangoubi, "Local version of Courant''s nodal domain theorem", J. Differential Geom. 126 (2024), no. 1, 49–63, arXiv:2008.00677. Main theorem, verified in the source, for a $C^1$ metric: for any ball $B_{2r}$ and any component $\Omega_i$ of $B_{2r}\setminus Z_u$ meeting $B_r$, "$|\Omega_i|\ge c\min(\lambda^{-n/2}, r^n/(\sqrt\lambda\log\lambda)^{n-1})$". Components of '
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  solution_refs:
+  - label: S. Chanillo, A. Logunov, E. Malinnikova, D. Mangoubi, Local version of Courant's nodal domain theorem, J. Differential Geom. 126 (2024)
+    url: https://doi.org/10.4310/jdg/1707767334
+    locator: Theorem 1.2 (arXiv numbering); sharpness example in §1
 - id: N086
   slug: yau-s-conjecture-upper-bound-surfaces-via-mean-d
   title: 'Yau''s conjecture, upper bound (surfaces: via mean doubling; all dimensions)'
@@ -1247,6 +1527,10 @@ problems:
   solution_citation: 'Muirhead & Wigman, "The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration", Probab. Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8, arXiv:2406.09659. Proposition p:ce combined with Proposition p:lu(iii), verified in the source: for random spherical harmonics $T_\ell$, all $t\ge t''>0$ and $r\in[1/\ell,\pi]$, $\mathbb P(\'
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  solution_refs:
+  - label: 'S. Muirhead, I. Wigman, The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration, Probab. Theory Related Fields 194 (2026)'
+    url: https://doi.org/10.1007/s00440-025-01367-8
+    locator: Prop. 4.7 with Prop. 4.6(iii) (arXiv v2 numbering)
 - id: N091
   slug: mean-number-of-large-nodal-components-diameter-n
   title: Mean number of large nodal components (diameter $\asymp n^{-\alpha}$)
@@ -1273,6 +1557,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits on manifolds without self-focal points (reading (i), with Nazarov–Sodin)
+    url: https://doi.org/10.1007/s00220-020-03826-w
+    locator: Thms 1–2
+  - label: M. Ingremeau, Tunis. J. Math. 3 (2021) — local weak limits of eigenfunctions (conditional results, reading (ii))
+    url: https://doi.org/10.2140/tunis.2021.3.481
+    locator: Thm 1
+  - label: Á. Romaniega, A. Sartori, J. Differential Equations 333 (2022) — nodal counts for monochromatic waves satisfying the random wave model (conditional)
+    url: https://doi.org/10.1016/j.jde.2022.05.023
+    locator: Thm 1.1
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
@@ -1286,6 +1580,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: 'H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)'
+    url: https://doi.org/10.1214/22-AOP1594
+    locator: Thms 1.1, 1.7
+  - label: 'K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance: level lines are bounded a.s.'
+    url: https://doi.org/10.1214/aop/1041903201
+  - label: 'V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)'
+    url: https://doi.org/10.1007/s10240-017-0093-0
+    locator: Thm 1.3, Cor. 1.4
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
@@ -1299,6 +1602,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: 'D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d'
+    url: https://doi.org/10.1214/23-AOP1672
+    locator: Thms 1.2–1.3
+  - label: D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025) — covariance formula; variance asymptotic to σ²R^d
+    url: https://doi.org/10.1214/23-AIHP1430
+    locator: Thm 3, Cor. 2
+  - label: 'F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020) — random spherical harmonics: variance at least a power of the degree (lower bound only)'
+    url: https://doi.org/10.1063/5.0018588
+    locator: Theorem (§1)
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
@@ -1312,6 +1625,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: 'R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)'
+    url: https://doi.org/10.1093/imrn/rny277
+    locator: Thm 1.1
+  - label: H. H. Nguyen, O. Zeitouni, Ann. Inst. Henri Poincaré Probab. Stat. 60 (2024) — exponential concentration for roots of random trigonometric polynomials
+    url: https://doi.org/10.1214/23-AIHP1366
+    locator: Thm 1.4
+  - label: 'M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R'
+    url: https://doi.org/10.1214/25-AIHP1574
+    locator: 'Thm 1.6 (sharpness: Thm 1.8)'
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'
@@ -1340,6 +1663,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: 'I. Kukavica, Q. Xu, unrefereed 2026 preprint — claims a negative answer: real planar solutions decaying like exp(−c|x|√log|x|)'
+    url: https://arxiv.org/abs/2611.33801
+    locator: Thm 4 (decay at infinity)
 - id: N098
   slug: landis-conjecture-for-real-potentials-in-dimensi
   title: Landis' conjecture for real potentials in dimensions $n\ge3$
@@ -1353,6 +1680,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: R. L. Frank, P. Ivanisvili, unrefereed 2026 preprint — claims counterexamples for n ≥ 3 with decay exp(−c|x|^{4/3}), optimal by Meshkov
+    url: https://arxiv.org/abs/2608.00802
+    locator: Thm 1
 - id: N099
   slug: is-the-boundary-doubling-index-uniformly-bounded
   title: Is the boundary doubling index uniformly bounded in Lipschitz domains?
@@ -1379,6 +1710,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant
+    url: https://doi.org/10.1002/cpa.22025
+    locator: Thm 1.1
+  - label: Y. Cai, J. Math. Phys. 66 (2025) — quasiconvex Lipschitz domains (divergence-form operators)
+    url: https://doi.org/10.1063/5.0227056
+    locator: Thm 1.3, Cor. 1.5
+  - label: S. Vita, Bull. Lond. Math. Soc. 58 (2026) — planar chord-arc domains (hence planar Lipschitz domains)
+    url: https://doi.org/10.1112/blms.70356
+    locator: Thm 1.2
 - id: N101
   slug: reinhardt-s-problem-the-smoothed-octagon-is-the
   title: Reinhardt's problem (the smoothed octagon is the worst packer)
@@ -1392,6 +1733,14 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution
+    url: https://aixiv.online/abs/2611.01240
+  - label: F. Xue, unrefereed 2026 preprint (about 430 pp.) — claims a solution
+    url: https://arxiv.org/abs/2611.21470
+    locator: Thm 1.1
+  - label: L. Schmutz, unrefereed 2026 preprint (Zenodo) — claims a solution
+    url: https://doi.org/10.5281/zenodo.24268922
 - id: N102
   slug: milman-s-question-on-directions
   title: Milman's question on ψ₂-directions
@@ -1405,6 +1754,15 @@ problems:
   solution_citation: '- B. Letwin, D. Mikulincer, "Dimension-free Gaussian tail estimates for linear functionals on convex bodies", arXiv:2605.10939 (May 2026). Every centered convex body K ⊂ R^n of volume 1 admits an orthonormal set Θ with |Θ| ≥ 9n/10 such that c√p‖⟨·,v⟩‖₂ ≤ ‖⟨·,v⟩‖_p ≤ C√p‖⟨·,v⟩‖₂ for all v ∈ Θ and p ≥ 1, so ‖⟨·,v⟩‖_{ψ₂} ≤ C′‖⟨·,v⟩‖₂. - For isotropic K, ‖⟨·,v⟩‖₂ = L_K ≤ C by B. Klartag, J. Lehec, "Af'
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  solution_refs:
+  - label: B. Letwin, D. Mikulincer, Dimension-free Gaussian tail estimates for linear functionals on convex bodies, arXiv:2605.10939 (2026)
+    url: https://arxiv.org/abs/2605.10939
+    locator: Theorem 1.1
+  - label: B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)
+    url: https://doi.org/10.1007/s00039-025-00718-w
+  - label: A. Giannopoulos, M. Pafis, N. Tziotziou, Geometry of the subgaussian body of an isotropic convex body, arXiv:2608.10241 (2026)
+    url: https://arxiv.org/abs/2608.10241
+    locator: Theorem 1.1 and the remark after it (second proof)
 - id: N103
   slug: 1-3-without-unconditionality
   title: (1.3) without unconditionality
@@ -1418,6 +1776,11 @@ problems:
   solution_citation: '- G. Paouris, "Concentration of mass on convex bodies", Geom. Funct. Anal. 16 (2006) 1021–1049, DOI 10.1007/s00039-006-0584-5: vol{x ∈ K : |x| ≥ c₁t√n·L_K} ≤ e^{−t√n} for t ≥ 1, for every isotropic K. - With L_K ≤ C (Klartag–Lehec, GAFA 2025, DOI 10.1007/s00039-025-00718-w), this gives (1.3) with t₀ = c₁C and c = 1/(c₁C). - Conversely, (1.3) forces L_K = O(1), since |x| concentrates around √n·L_K.'
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  solution_refs:
+  - label: G. Paouris, Concentration of mass on convex bodies, Geom. Funct. Anal. 16 (2006)
+    url: https://doi.org/10.1007/s00039-006-0584-5
+  - label: B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)
+    url: https://doi.org/10.1007/s00039-025-00718-w
 - id: N104
   slug: deriving-the-sharp-dimensional-dilation-inequali
   title: deriving the sharp dimensional dilation inequality from the dimension-free one
@@ -1457,6 +1820,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: '''The symmetric Mahler conjecture and its equality cases'', unrefereed 2026 preprint with Lean 4 formalization — claims all dimensions, equality only for Hanner polytopes'
+    url: https://doi.org/10.83295/35f2-3xu3
+    locator: Thm 1.1
+  - label: H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020) — proves the case n = 3
+    url: https://doi.org/10.1215/00127094-2019-0072
+    locator: Thm 1.1
 - id: N107
   slug: fixed-and-periodic-points-of-the-intersection-bo
   title: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
@@ -1472,6 +1842,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: 'E. Milman, S. Shabelman, A. Yehudayoff, Invent. Math. 241 (2025) — n ≥ 3: I²K = cK only for ellipsoids, IK = cK only for balls'
+    url: https://doi.org/10.1007/s00222-025-01342-z
+    locator: Thm 1.1, Cor. 1.2
+  - label: S. Spektor, arXiv preprint (2026) — quantitative stability near the ball; the global case m ≥ 3 stays open
+    url: https://arxiv.org/abs/2607.09412
+    locator: Thm 1.4, Cor. 1.5
 - id: N108
   slug: fixed-points-of-the-projection-body-operator
   title: fixed points of the projection body operator
@@ -1528,6 +1905,9 @@ problems:
   solution_citation: '- S. Myroshnychenko, M. Stephen, N. Zhang, "Grünbaum''s inequality for sections", J. Funct. Anal. (2018), DOI 10.1016/j.jfa.2018.04.001, arXiv:1711.00998, prove c(n,k) = (k/(n+1))^k. The bound is sharp, with equality cases, and they also give a γ-concave functional version. - The hypotheses match FMY''s question exactly: P116 uses d for the ambient dimension and dim L = k. - Further generalization: '
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  solution_refs:
+  - label: S. Myroshnychenko, M. Stephen, N. Zhang, Grünbaum's inequality for sections, J. Funct. Anal. 275 (2018)
+    url: https://doi.org/10.1016/j.jfa.2018.04.001
 - id: N112
   slug: the-fifth-busemann-petty-problem
   title: the fifth Busemann–Petty problem
@@ -1607,6 +1987,10 @@ problems:
   solution_citation: '- MSY, Invent. Math. 241 (2025) 509–558, DOI 10.1007/s00222-025-01342-z, arXiv:2408.08171, Cor. 1.2: yes, even for star-shaped bounded Borel sets up to null sets. - Gardner''s update V3.0 (Sep 2026) reports this as a complete solution of the dilatate form of Problems 8.6/8.7. - See P068-Q1 / P076-Q1 for the periodic and GL-twisted versions.'
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  solution_refs:
+  - label: E. Milman, S. Shabelman, A. Yehudayoff, Fixed and periodic points of the intersection body operator, Invent. Math. 241 (2025)
+    url: https://doi.org/10.1007/s00222-025-01342-z
+    locator: Cor. 1.2
 - id: N118
   slug: the-koldobsky-paouris-zymonopoulou-conjecture-bu
   title: the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies)
@@ -1633,6 +2017,10 @@ problems:
   solution_citation: '- Myroshnychenko, Ryabogin, Tatarko, Yaskin (MRTY), "The sharp bound on the distance between the centers of mass of a convex body and its boundary", arXiv:2611.11635 (Nov 8, 2026), Thm 1.1: |⟨c(∂K) − c(K), u⟩| ≤ D_n·w_K(u) and |c(∂K) − c(K)| ≤ D_n·diam K for all convex K ⊂ R^n, and both bounds are sharp. - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt'
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  solution_refs:
+  - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, The sharp bound on the distance between the centers of mass of a convex body and its boundary, arXiv:2611.11635 (2026)
+    url: https://arxiv.org/abs/2611.11635
+    locator: Theorem 1.1
 - id: N120
   slug: the-sharp-constant-in-nry-s-auxiliary-inequality
   title: the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12)
@@ -1661,6 +2049,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions
+    url: https://arxiv.org/abs/2611.11635
+    locator: Thm 1.1
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -1716,6 +2108,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: 'W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)'
+    url: https://doi.org/10.2140/pjm.1973.44.117
+    locator: Thm 7
+  - label: R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — at most 3(n−1) + 4r zeros in a disc of radius r (|λ_k| ≤ 1)
+    url: https://doi.org/10.1016/S1385-7258(71)80003-3
+  - label: A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum
+    url: https://doi.org/10.1007/BF02259625
+    locator: Thm 2
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'
@@ -1729,6 +2130,17 @@ problems:
   solution_citation: '- (a), negative, already before the question was asked: J. M. Marstrand, "The distribution of the logarithmic derivative of a polynomial", J. London Math. Soc. 38 (1963) 495–500. He constructed polynomials Q_N of degree N (so C_μ = Q_N′/Q_N with N unit masses and ‖μ‖ = N) for which the projection of {|Q_N′/Q_N| > P} onto the real axis has measure > cP^{−1}N(log N)^{1/2}(log log N)^{−1/2} (as quote'
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  solution_refs:
+  - label: J. M. Marstrand, The distribution of the logarithmic derivative of a polynomial, J. London Math. Soc. 38 (1963)
+    url: https://doi.org/10.1112/jlms/s1-38.1.495
+  - label: 'J. M. Anderson, V. Ya. Eiderman, Cauchy transforms of point masses: the logarithmic derivative of polynomials, Ann. of Math. 163 (2006)'
+    url: https://doi.org/10.4007/annals.2006.163.1057
+    locator: Theorems 2.1 and 2.2
+  - label: X. Tolsa, On the analytic capacity γ+, Indiana Univ. Math. J. 51 (2002)
+    url: https://doi.org/10.1512/iumj.2002.51.2202
+    locator: p. 321
+  - label: X. Tolsa, Painlevé's problem and the semiadditivity of analytic capacity, Acta Math. 190 (2003)
+    url: https://doi.org/10.1007/BF02393237
 - id: N127
   slug: kislyakov-type-conjecture-p-sets-versus-uniform
   title: 'Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability'
@@ -1755,6 +2167,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: 'A. Sartori, Comm. Math. Phys. 402 (2023) — refereed proof of Nazarov''s theorem (R(Λ) < ∞, DΛ a Λ(p)-system): log-integrability for p > 4'
+    url: https://doi.org/10.1007/s00220-023-04752-3
+    locator: Thm 4.3 (proof in Appendix A)
+  - label: 'F. Nazarov, unpublished 1995 preprint (archived copy) — DΛ a Λ(p)-system case; Hadamard gaps: all powers of log|f| integrable'
+    url: https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex
+    locator: Thm 2 and the remarks after it
 - id: N129
   slug: sharp-constant-in-tur-n-s-lemma
   title: Sharp constant in Turán's lemma
@@ -1956,6 +2375,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)
+    url: https://arxiv.org/abs/2606.08183
+    locator: Rem. 1.3, Ex. 1.4; Def. 2.5, Rem. 2.7
 - id: N144
   slug: calculus-of-the-bang-degree
   title: Calculus of the Bang degree
@@ -1969,6 +2392,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)
+    url: https://arxiv.org/abs/2606.08183
+    locator: Lemma 2.8
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -2036,6 +2463,14 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates
+    url: https://doi.org/10.1007/s00365-013-9197-z
+    locator: Thm 1.3, Cor. 1.4
+  - label: 'A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — Jacobi matrices: sufficient conditions (analogues of Σm_k = 1, 2)'
+    url: https://doi.org/10.1007/s00220-003-0924-3
+  - label: S. Kupin, J. Funct. Anal. 227 (2005) — Jacobi sum rules of special form (analogues of Σm_k = 1, 2)
+    url: https://doi.org/10.1016/j.jfa.2005.04.016
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -2049,6 +2484,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — Toeplitz-kernel approach to Beurling–Malliavin theory; BM1 remains a necessary step for BM2
+    url: https://doi.org/10.1007/s00222-010-0234-2
+    locator: §1
 - id: N151
   slug: real-variable-proof-of-the-beurling-malliavin-en
   title: Real-variable proof of the Beurling–Malliavin "energy" theorem
@@ -2088,6 +2527,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: T. Zhang, unrefereed 2026 preprint — claims the conjecture in every degree (computer-assisted for 4 ≤ n ≤ 255; n = 3 via Dahlke)
+    url: https://arxiv.org/abs/2611.12830
+    locator: Thm 1.3
+  - label: T. Tao, arXiv preprint (2025; J. Anal. Math., to appear) — proves the conjecture for all sufficiently large n
+    url: https://arxiv.org/abs/2512.12455
+    locator: Thm 1.1(iv)
+  - label: B. E. Dahlke, unrefereed 2026 preprint (Zenodo) — the case n = 3
+    url: https://doi.org/10.5281/zenodo.20318611
 - id: N154
   slug: error-term-below-n-1-2-in-l-2n-o-n-7-8
   title: Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})
@@ -2101,6 +2549,10 @@ problems:
   solution_citation: 'T. Tao, arXiv:2512.12455 (2025; J. Anal. Math., to appear), Theorem 1.1: - (i) ℓ(∂E₁(p)) ≤ 2n + O(√n); - (ii) ℓ(∂E₁(p)) ≤ 2n + O(1); - (iii) ℓ(∂E₁(p)) ≤ 2n + 4 log 2 + o(1). Bound (iii) is sharp, because ℓ(∂E₁(zⁿ−1)) = 2n + 4 log 2 + O(1/n). Tao quotes the Fryntov–Nazarov sentence about 7/8 and 1/2.'
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  solution_refs:
+  - label: T. Tao, The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree, arXiv:2512.12455 (2025)
+    url: https://arxiv.org/abs/2512.12455
+    locator: Theorem 1.1
 - id: N155
   slug: structure-of-the-bernstein-extremal-entire-funct
   title: Structure of the Bernstein extremal entire function (Conjecture 7.1)
@@ -2140,6 +2592,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: 'L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29; d = 3: restricted strong type for p < 13/12'
+    url: https://doi.org/10.2140/apde.2018.11.467
+    locator: Thms 1.2, 1.4
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture
@@ -2153,6 +2609,12 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: X. Wang, arXiv preprint (2026) — exposition of the claimed proof
+    url: https://arxiv.org/abs/2611.30274
+  - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — proves d = 2 (sharp cone square function estimate)
+    url: https://doi.org/10.4007/annals.2020.192.2.6
+    locator: Thms 1.1–1.2
 - id: N159
   slug: cone-bochner-riesz-conjecture-a-and-its-weak-typ
   title: Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)
@@ -2166,6 +2628,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — sharp cone square function estimate; with Mockenhaupt's reduction gives (a) for d = 2
+    url: https://doi.org/10.4007/annals.2020.192.2.6
+    locator: Thm 1.1
+  - label: G. Mockenhaupt, Proc. Amer. Math. Soc. 117 (1993) — reduces the cone multiplier bound to the square function estimate
+    url: https://doi.org/10.1090/S0002-9939-1993-1098404-6
+  - label: J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) — decoupling for the cone; with the Garrigós–Seeger reduction gives (a) for p < 2(d+1)/(d+3), d ≥ 3
+    url: https://doi.org/10.4007/annals.2015.182.1.9
+    locator: Thm 1.2
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -2205,6 +2676,14 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set
+    url: https://doi.org/10.1016/j.jat.2023.105863
+  - label: J.-P. Calvi, V. M. Phung, J. Approx. Theory 163 (2011) — polynomial bound on the unit disk
+    url: https://doi.org/10.1016/j.jat.2011.02.001
+  - label: C. Pouchol, arXiv preprint (2026) — universal lower bound in ℂ; improved polynomial bounds on finite unions of intervals
+    url: https://arxiv.org/abs/2607.01836
+    locator: Thms 1.1–1.2
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs
@@ -2219,6 +2698,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: G. Cassese, J. P. G. Ramos, arXiv:2503.15733 (2025 preprint); Schwartz-convergent formulas for dense even supercritical pairs
+    url: https://arxiv.org/abs/2503.15733
+    locator: Thm 1.3; Thm 1.2; Cor. 4.2
 - id: N164
   slug: global-regularity-or-blow-up-for-supercritical-d
   title: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)
@@ -2247,6 +2730,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: H. Choi, Nonlinearity 36 (2023); single-exponential gradient bound on ℝ², so the double exponential is not sharp
+    url: https://doi.org/10.1088/1361-6544/acc2a6
+    locator: Main Theorem 2
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture
@@ -2288,6 +2775,9 @@ problems:
   solution_citation: '- Ž. Čučković, M. Nikpour, "On the Toeplitzness of the adjoint of composition operators", JMAA 408 (2013) 541–546, DOI 10.1016/j.jmaa.2013.06.030, zbMATH 1322.47031. For every disc automorphism $\varphi_\alpha(z)=(\alpha-z)/(1-\bar\alpha z)$ with $\alpha\neq0$ (which is not a rotation), $C^*_{\varphi_\alpha}$ is not SAT. - zbMATH review (K. Zhu): "answers in the negative an open question raised by'
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  solution_refs:
+  - label: Ž. Čučković, M. Nikpour, On the Toeplitzness of the adjoint of composition operators, J. Math. Anal. Appl. 408 (2013)
+    url: https://doi.org/10.1016/j.jmaa.2013.06.030
 - id: N169
   slug: finite-time-blow-up-for-inviscid-sqg-from-smooth
   title: Finite-time blow-up for inviscid SQG from smooth data
@@ -2315,6 +2805,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: N. Alibaud, B. Andreianov, A. Ouédraogo, Comm. Partial Differential Equations 45 (2020); uniqueness of kinetic (entropy) solutions with L¹ data
+    url: https://doi.org/10.1080/03605302.2020.1768542
+    locator: Thms 12–13 (arXiv:1910.09320 numbering)
+  - label: H. Dong, D. Du, D. Li, Indiana Univ. Math. J. 58 (2009); critical case globally well-posed for H^{1/2} data
+    url: https://doi.org/10.1512/iumj.2009.58.3505
+  - label: C. Miao, G. Wu, J. Differential Equations 247 (2009); global well-posedness in critical Besov spaces
+    url: https://doi.org/10.1016/j.jde.2009.03.028
+    locator: Thm 1.1
 - id: N171
   slug: continuity-at-t-0-in-h-r-0-r-12-for-the-critical
   title: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
@@ -2342,6 +2841,10 @@ problems:
   solution_citation: '- M. Caspers, D. Potapov, F. Sukochev, D. Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. - They prove $\|f(A)-f(B)\|_{1,\infty}\le c\|f''\|_\infty\|A-B\|_1$. - Thm 1.2: $\|T^{A,A}_{f^{[1]}}(V)\|_{1,\infty}\le c\|f''\|_\infty\|V\|_1$. - The two-measure version follows b'
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  solution_refs:
+  - label: 'M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)'
+    url: https://doi.org/10.1353/ajm.2019.0019
+    locator: Theorem 1.2
 - id: N173
   slug: unbounded-growth-of-a-high-sobolev-norm-for-sqg
   title: Unbounded growth of a high Sobolev norm for SQG
@@ -2355,6 +2858,13 @@ problems:
   solution_citation: '- S. He, A. Kiselev, "Small scale creation for solutions of the SQG equation", Duke Math. J. 170 (2021) 1027–1041, DOI 10.1215/00127094-2020-0064, arXiv:1903.07485. - Thm 1.1: there is smooth periodic data with $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also '
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  solution_refs:
+  - label: S. He, A. Kiselev, Small-scale creation for solutions of the SQG equation, Duke Math. J. 170 (2021)
+    url: https://doi.org/10.1215/00127094-2020-0064
+    locator: Theorem 1.1
+  - label: T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Twisting in Hamiltonian flows and perfect fluids, Invent. Math. 238 (2024)
+    url: https://doi.org/10.1007/s00222-024-01285-x
+    locator: Theorem 3.10
 - id: N174
   slug: a-probabilistic-proof-of-the-conditional-gauge-u
   title: A probabilistic proof of the conditional-gauge upper bound (reverse Jensen)
@@ -2381,6 +2891,10 @@ problems:
   solution_citation: 'A. B. Aleksandrov, V. V. Peller, "Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals", Bull. LMS 49 (2017), DOI 10.1112/blms.12034, arXiv:1603.04910, zbMATH 1441.47022. - Thm 3.1, with $m=3$: if $p,q\in[2,\infty]$, the integral lies in $\mathbf S_r$, $\frac1r=\frac1p+\frac1q$, with norm $\le\|\Psi\|_{\rm h}\|T\|_{\mathbf S_p}\|R\|_{\mathbf S_q}$. They cred'
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  solution_refs:
+  - label: A. B. Aleksandrov, V. V. Peller, Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals, Bull. London Math. Soc. 49 (2017)
+    url: https://doi.org/10.1112/blms.12034
+    locator: Theorems 3.1 (m=3) and 4.1
 - id: N176
   slug: hilbert-schmidt-lipschitz-estimate-for-lipschitz
   title: Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs
@@ -2394,6 +2908,12 @@ problems:
   solution_citation: '- The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5). - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 84 (2020'
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  solution_refs:
+  - label: A. B. Aleksandrov, F. L. Nazarov, V. V. Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Adv. Math. 295 (2016)
+    url: https://doi.org/10.1016/j.aim.2016.02.030
+    locator: referee's construction (journal version only)
+  - label: A. B. Aleksandrov, V. V. Peller, Functions of perturbed pairs of noncommuting contractions, Izv. Math. 84 (2020)
+    url: https://doi.org/10.1070/IM8876
 - id: N177
   slug: a-uniform-upper-bound-for-the-extremal-solution
   title: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
@@ -2408,6 +2928,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: A. Czemerinski, A. Mikheyenko, N. Tannas, ..., arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound
+    url: https://arxiv.org/abs/2607.22306
+    locator: Thm 1.1 (upper bound), Thm 1.2 (lower bound)
 - id: N178
   slug: sharpness-of-the-chemotactic-half-time-bound-c-l
   title: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
@@ -2509,6 +3033,11 @@ problems:
   solution_citation: '- G. Zhang, "A positive solution to the Busemann–Petty problem in R^4", Ann. of Math. (2) 149 (1999), 535–543, DOI 10.2307/120974, arXiv:math/9903205 (Zbl 0937.52004). The answer in ℝ^4 is yes. - R. J. Gardner, A. Koldobsky, Th. Schlumprecht, "An analytic solution to the Busemann–Petty problem on sections of convex bodies", Ann. of Math. (2) 149 (1999), 691–703, DOI 10.2307/120978, arXiv:math/9903'
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: G. Zhang, A positive solution to the Busemann–Petty problem in R^4, Ann. of Math. 149 (1999)
+    url: https://doi.org/10.2307/120974
+  - label: R. J. Gardner, A. Koldobsky, T. Schlumprecht, An analytic solution to the Busemann–Petty problem on sections of convex bodies, Ann. of Math. 149 (1999)
+    url: https://doi.org/10.2307/120978
 - id: N185
   slug: bernoulli-factory-rate-n-for-integer-zygmund-cas
   title: Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case)
@@ -2522,6 +3051,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α
+    url: https://arxiv.org/abs/2610.38964
+    locator: Thm 1.1
 - id: N186
   slug: bernoulli-factories-with-a-finite-th-moment-of-t
   title: Bernoulli factories with a finite α-th moment of the number of tosses
@@ -2535,6 +3068,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
+    url: https://arxiv.org/abs/2610.38964
+    locator: Thm 1.1 with Markov's inequality
+  - label: S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence
+    url: https://doi.org/10.1214/105051604000000549
+    locator: Prop. 22, Question 3
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
@@ -2561,6 +3101,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: B. Bárány, A. Käenmäki, A. Pyörälä, ..., arXiv:2308.11399 (2023 preprint); Hausdorff-dimension version for every λ ≠ 0, overlaps allowed
+    url: https://arxiv.org/abs/2308.11399
+    locator: Thm 1.5
+  - label: P. Shmerkin, Ann. of Math. 189 (2019); L^q-dimension version for homogeneous self-similar measures
+    url: https://doi.org/10.4007/annals.2019.189.2.1
+    locator: Thm 7.2
+  - label: M. Hochman, P. Shmerkin, Ann. of Math. 175 (2012); Hausdorff-dimension version under separation
+    url: https://doi.org/10.4007/annals.2012.175.3.1
+    locator: Thm 1.4
 - id: N189
   slug: is-a-b-absolutely-continuous-when-d-a-d-b-1-and
   title: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
@@ -2613,6 +3163,10 @@ problems:
   solution_citation: 'M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy", Ann. of Math. 180 (2014), 773–822, arXiv:1212.1873, Theorem 1.6. The projections are F_t = {Σ_k i_k 3^{−k} : i_k ∈ {0, 1, t}}, and dim F_t = 1 for every t ∉ ℚ. Hochman credits the derivation to Shmerkin and Solomyak. I checked the theorem in the arXiv text.'
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: M. Hochman, On self-similar sets with overlaps and inverse theorems for entropy, Ann. of Math. 180 (2014)
+    url: https://doi.org/10.4007/annals.2014.180.2.7
+    locator: Theorem 1.6
 - id: N193
   slug: factor-of-iid-chromatic-number-of-regular-trees
   title: Factor-of-IID chromatic number of regular trees
@@ -2626,6 +3180,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov
+    url: https://doi.org/10.1016/j.aim.2019.06.031
+    locator: Thm 1.1, Cor. 1.2
+  - label: M. Rahman, B. Virág, Ann. Probab. 45 (2017); FIID independent sets have density ≤ (1 + o(1)) ln d/d, giving the matching lower bound
+    url: https://doi.org/10.1214/16-aop1094
+    locator: Thm 2.1
+  - label: C. T. Conley, A. S. Marks, R. D. Tucker-Drob, Forum Math. Sigma 4 (2016); measurable Brooks theorem, so χ_IID(T_3) = 3
+    url: https://doi.org/10.1017/fms.2016.14
+    locator: Thm 1.2
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
@@ -2639,6 +3203,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: A. Ferudun, unrefereed 2026 preprint; claims a negative answer (explicit counterexample)
+    url: https://doi.org/10.5281/zenodo.23309993
+    locator: Thm 1
 - id: N195
   slug: borel-measurable-k-nig-theorem-for-3-regular-bip
   title: Borel/measurable König theorem for 3-regular bipartite graphs
@@ -2652,6 +3220,13 @@ problems:
   solution_citation: '- A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching. - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no '
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: A. Marks, A determinacy approach to Borel combinatorics, J. Amer. Math. Soc. 29 (2016)
+    url: https://doi.org/10.1090/jams/836
+  - label: C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, Hyperfiniteness and Borel combinatorics, J. Eur. Math. Soc. 22 (2020)
+    url: https://doi.org/10.4171/JEMS/935
+  - label: G. Kun, The measurable Hall theorem fails for treeings, arXiv:2106.02013 (2021)
+    url: https://arxiv.org/abs/2106.02013
 - id: N196
   slug: is-the-cayley-graph-of-the-only-cayley-graph-wit
   title: Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching?
@@ -2666,6 +3241,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching
+    url: https://doi.org/10.4171/ggd/395
+    locator: Thm 1.1
+  - label: M. Bowen, G. Kun, M. Sabok, arXiv:2106.01988 (preprint); characterizes bipartite Cayley graphs with FIID perfect matchings, giving further two-ended exceptions
+    url: https://arxiv.org/abs/2106.01988
+    locator: Thm 1.4, Question 1.5
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs
@@ -2679,6 +3261,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); exact limit for d ≥ d_0
+    url: https://doi.org/10.1007/s11511-017-0145-9
+    locator: Thm 1
+  - label: V. Harangi, J. Stat. Phys. 190 (2023); replica-symmetry-breaking upper bounds for 3 ≤ d ≤ 19
+    url: https://doi.org/10.1007/s10955-022-03062-7
+    locator: Thm 2.2, Table 1
+  - label: E. Csóka, B. Gerencsér, V. Harangi, ..., Random Structures Algorithms 47 (2015); lower bound 0.4361 for d = 3
+    url: https://doi.org/10.1002/rsa.20547
+    locator: Thm 1
 - id: N198
   slug: szegedy-s-conjecture-independent-set-densities-i
   title: 'Szegedy''s conjecture: independent-set densities in G_{n,d} = FIID densities on T_d'
@@ -2692,6 +3284,11 @@ problems:
   solution_citation: '- D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*. - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0485: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.'
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: D. Gamarnik, M. Sudan, Limits of local algorithms over sparse random graphs, Ann. Probab. 45 (2017)
+    url: https://doi.org/10.1214/16-AOP1114
+  - label: M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)
+    url: https://doi.org/10.1214/16-AOP1094
 - id: N199
   slug: persistence-conjecture-weakly-reversible-mass-ac
   title: Persistence Conjecture (weakly reversible mass-action systems are persistent)
@@ -2706,6 +3303,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; claims a solution
+    url: https://doi.org/10.83295/uqxj-jw3d
+    locator: Thm 1.1
+  - label: Uniform permanence in weakly reversible mass-action systems, unrefereed 2026 preprint; claims classwise permanence, which implies persistence
+    url: https://doi.org/10.83295/22ah-eh9h
+    locator: Thm 1.1
+  - label: E. Feliu, arXiv:2610.11679 (2026 preprint); says these claimed proofs still await validation
+    url: https://arxiv.org/abs/2610.11679
+    locator: Introduction, after Theorem A
 - id: N200
   slug: extended-persistence-conjecture-endotactic-varia
   title: Extended Persistence Conjecture (endotactic κ-variable systems)
@@ -2719,6 +3326,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
+    url: https://doi.org/10.1137/130928170
+    locator: Thm 1.1
+  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks
+    url: https://doi.org/10.1007/s00285-026-02378-2
+    locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
 - id: N201
   slug: extended-permanence-conjecture-endotactic-variab
   title: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
@@ -2732,6 +3346,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
+    url: https://doi.org/10.1137/130928170
+    locator: Thm 1.1
+  - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks
+    url: https://doi.org/10.1007/s00285-026-02378-2
+    locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
 - id: N202
   slug: global-attractor-conjecture-horn-1974
   title: Global Attractor Conjecture (Horn 1974)
@@ -2745,6 +3366,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: G. Craciun, arXiv:1501.02860 (unrefereed preprint, v3 2026); claims a proof
+    url: https://arxiv.org/abs/1501.02860
+    locator: Theorems C–D (v3)
+  - label: Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; its persistence claim would imply the conjecture
+    url: https://doi.org/10.83295/uqxj-jw3d
+    locator: Thm 1.1, Remark 3.5
+  - label: E. Feliu, arXiv:2610.11679 (2026 preprint); says the claimed proof still awaits validation
+    url: https://arxiv.org/abs/2610.11679
+    locator: Introduction, after Theorem A
 - id: N203
   slug: sample-complexity-of-worst-case-trace-reconstruc
   title: Sample complexity of worst-case trace reconstruction
@@ -2758,6 +3389,15 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: Z. Chase, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021); lower bound Ω̃(n^{3/2})
+    url: https://doi.org/10.1214/20-aihp1089
+    locator: Thm 1
+  - label: Z. Chase, Proc. STOC 2021; upper bound exp(Õ(n^{1/5}))
+    url: https://doi.org/10.1145/3406325.3451118
+  - label: A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073 (unrefereed 2026 preprint); quasipolynomial upper bound
+    url: https://arxiv.org/abs/2607.04073
+    locator: Thm 43
 - id: N204
   slug: improved-beckner-inequalities-on-the-hamming-cub
   title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}
@@ -2799,6 +3439,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant, with a formal proof
+    url: https://doi.org/10.5281/zenodo.23524863
+    locator: Thm 1.1
+  - label: B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claimed proof
+    url: https://arxiv.org/abs/2611.09620
+    locator: Thm 1.1 (Cor. 6.1)
 - id: N207
   slug: best-constants-c-p-t-p-in-the-l-p-poincar-sobole
   title: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
@@ -2812,6 +3459,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: P. Ivanisvili, D. Li, R. van Handel, A. Volberg, arXiv:1811.05584; p = 1 constant strictly below π/2
+    url: https://arxiv.org/abs/1811.05584
+    locator: §§2–5
+  - label: T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant at p = 1
+    url: https://doi.org/10.5281/zenodo.23524863
+    locator: Thm 1.1
+  - label: B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claim for p = 1
+    url: https://arxiv.org/abs/2611.09620
+    locator: Thm 1.1 (Cor. 6.1)
 - id: N208
   slug: discrete-surface-measure-constant-p-is-1-1
   title: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
@@ -2825,6 +3482,12 @@ problems:
   solution_citation: '- P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public). - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2. - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A). - Refereed: P'
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: 'P. Durcik, P. Ivanisvili, J. Roos, X. Xie, Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent, arXiv:2602.20462 (2026)'
+    url: https://arxiv.org/abs/2602.20462
+    locator: Theorem 1.1 and (1.4)
+  - label: P. Durcik, P. Ivanisvili, J. Roos, Sharp isoperimetric inequalities on the Hamming cube near the critical exponent, Adv. Math. 503 (2026)
+    url: https://doi.org/10.1016/j.aim.2026.111264
 - id: N209
   slug: is-the-two-point-bellman-condition-necessary-for
   title: Is the two-point Bellman condition necessary for gradient inequalities on the cube?
@@ -2880,6 +3543,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: Y. C. Huang, P. Ivanisvili, arXiv:2607.19769 (unrefereed 2026 preprint); claims the remaining cases
+    url: https://arxiv.org/abs/2607.19769
+    locator: Thm 1.1, with duality for 1 < p ≤ q < 2
 - id: N213
   slug: heat-smoothing-conjecture-mendel-naor-real-value
   title: Heat smoothing conjecture (Mendel–Naor), real-valued case
@@ -2906,6 +3573,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: 'T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); semi-discrete model, slope 0, small β: uniqueness of global solutions'
+    url: https://arxiv.org/abs/2605.23222
+    locator: Thms 2–3
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -2932,6 +3603,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: S. Junk, H. Lacoin, Comm. Math. Phys. 406 (2025); power-law tail of the partition function, so the left-tail and moment predictions fail
+    url: https://doi.org/10.1007/s00220-025-05246-0
+    locator: Thm 2.1, Cor. 2.8
 - id: N217
   slug: monotonicity-in-p-of-the-consensus-time-absolute
   title: Monotonicity in p of the ε-consensus time (absolute constant)
@@ -2963,6 +3638,10 @@ problems:
   progress: partial
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-boundary
+  status_refs:
+  - label: C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound up to a log n factor (n = all vertices)
+    url: https://arxiv.org/abs/2512.05424
+    locator: Thm 1.2
 - id: N219
   slug: endpoint-0-local-smoothing-for-the-wave-equation
   title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
@@ -2989,6 +3668,15 @@ problems:
   solution_citation: '- Upper bound: Bernshteyn, Adv. Math. 353 (2019) 153–223, arXiv:1604.07349, via a measurable Lovász Local Lemma. The paper says it "answers a question of Lyons and Nazarov" up to a factor 2. - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$. - The details are in Bernshteyn, "Borel fractional colorings'
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+  solution_refs:
+  - label: A. Bernshteyn, Measurable versions of the Lovász Local Lemma and measurable graph colorings, Adv. Math. 353 (2019)
+    url: https://doi.org/10.1016/j.aim.2019.06.031
+  - label: M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)
+    url: https://doi.org/10.1214/16-AOP1094
+  - label: A. Bernshteyn, Borel fractional colorings of Schreier graphs, Ann. Henri Lebesgue 5 (2022)
+    url: https://doi.org/10.5802/ahl.145
+  - label: A. Marks, Erratum to 'Measurable graph combinatorics' (Proc. ICM 2022), author's web page
+    url: https://math.berkeley.edu/~marks/errata/icm_errata.html
 - id: N221
   slug: partial-energy-without-total-energy-on-the-bi-tr
   title: Partial energy without total energy on the bi-tree
@@ -3002,6 +3690,10 @@ problems:
   solution_citation: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatso
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+  solution_refs:
+  - label: P. Mozolyako, A. Volberg, Essential differences of potential theories on a tree and on a bi-tree, C. R. Math. Acad. Sci. Paris 360 (2022)
+    url: https://doi.org/10.5802/crmath.362
+    locator: third counterexample
 - id: N222
   slug: square-function-of-density-differences-vs-wolff
   title: Square function of density differences vs. Wolff energy for non-integer $s$
@@ -3015,6 +3707,10 @@ problems:
   solution_citation: Chousionis–Prat–Tolsa, "Square functions of fractional homogeneity and Wolff potentials", IMRN 2016, DOI 10.1093/imrn/rnv202, arXiv:1410.5272, Theorem 1.1. It "answers a question of F. Nazarov (private communication)". The comparability fails for integer $s$. - The motivating problem, Wolff energy vs. $\|R^s\mu\|^2_{L^2(\mu)}$ for non-integer $s\in(1,d-1)$, is the Mateu–Prat–Verdera block of `B_ri
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+  solution_refs:
+  - label: V. Chousionis, L. Prat, X. Tolsa, Square functions of fractional homogeneity and Wolff potentials, Int. Math. Res. Not. IMRN 2016
+    url: https://doi.org/10.1093/imrn/rnv202
+    locator: Theorem 1.1
 - id: N223
   slug: lebesgue-constants-nn-for-dilates-of-any-bounded
   title: Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball
@@ -3041,6 +3737,9 @@ problems:
   solution_citation: 'Caspers–Potapov–Sukochev–Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. They prove $\|f(X)-f(Y)\|_{1,\infty}\le c_{abs}\|f''\|_\infty\|X-Y\|_1$ in semifinite von Neumann algebras, which contains the conjecture with matching hypotheses.'
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+  solution_refs:
+  - label: 'M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)'
+    url: https://doi.org/10.1353/ajm.2019.0019
 - id: N225
   slug: large-components-and-component-count-variance-fo
   title: Large components and component-count variance for random nodal sets (Sodin's lecture notes)
@@ -3054,6 +3753,16 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+  status_refs:
+  - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6
+    url: https://doi.org/10.1214/23-aop1633
+    locator: Cor. 1.10
+  - label: 'D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024); Question 2 for short-range fields: volume-order variance and CLT'
+    url: https://doi.org/10.1214/23-aop1672
+    locator: Thms 1.2–1.3
+  - label: D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025); random plane wave variance ≤ cR^{7/2}
+    url: https://doi.org/10.1214/23-aihp1430
+    locator: Thm 4, Cor. 2(2)
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies
@@ -3067,6 +3776,9 @@ problems:
   solution_citation: 'Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball''s upper and Nazarov''s lower bound, $n^{1/4}$.'
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+  solution_refs:
+  - label: G. Livshyts, Maximal surface area of a convex set in R^n with respect to exponential rotation invariant measures, J. Math. Anal. Appl. 404 (2013)
+    url: https://doi.org/10.1016/j.jmaa.2013.03.014
 - id: N227
   slug: the-positivity-set-of-a-harmonic-polynomial-in-r
   title: The positivity set of a harmonic polynomial in R^3 is not polynomially small
@@ -3080,6 +3792,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  status_refs:
+  - label: Z. Wang, arXiv:2609.11444 (unrefereed 2026 preprint); claims a sharp positivity-set bound that would settle the problem
+    url: https://arxiv.org/abs/2609.11444
+    locator: Thm 1.6
+  - label: F. Nazarov, L. Polterovich, M. Sodin, Amer. J. Math. 127 (2005); bound c/β^{n−1}, which gives c N^{−2} (exponent d = 2)
+    url: https://doi.org/10.1353/ajm.2005.0030
+    locator: §7.4
 - id: N228
   slug: joel-shapiro-s-question-z-n-f-z-n-0-for-self-map
   title: 'Joel Shapiro''s question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)'
@@ -3209,6 +3928,10 @@ problems:
   solution_citation: '- T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 '
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  solution_refs:
+  - label: T. W. Körner, The behavior of power series on their circle of convergence, Lecture Notes in Math. 995 (1983)
+    url: https://doi.org/10.1007/BFb0061888
+    locator: Theorem 6.2
 - id: N237
   slug: weak-1-1-bound-for-the-fancy-maximal-function-su
   title: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)

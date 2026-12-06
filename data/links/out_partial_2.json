@@ -1,506 +1,504 @@
 [
-  {
-    "id": "N092",
-    "refs": [
-      {
-        "label": "Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits on manifolds without self-focal points (reading (i), with Nazarov–Sodin)",
-        "url": "https://doi.org/10.1007/s00220-020-03826-w",
-        "kind": "doi",
-        "locator": "Thms 1–2",
-        "check": "Crossref: title, first author, year match ('Local Universality for Zeros and Critical Points of Monochromatic Random Waves'; Canzani; 2020); curl 200 -> https://link.springer.com/10.1007/s00220-020-03826-w; locator checked in arXiv:1610.09438"
-      },
-      {
-        "label": "M. Ingremeau, Tunis. J. Math. 3 (2021) — local weak limits of eigenfunctions (conditional results, reading (ii))",
-        "url": "https://doi.org/10.2140/tunis.2021.3.481",
-        "kind": "doi",
-        "locator": "Thm 1",
-        "check": "Crossref: title, first author, year match ('Local weak limits of Laplace eigenfunctions'; Ingremeau; 2021); curl 200 -> https://msp.org/tunis/2021/3-3/p03.xhtml; locator checked in arXiv:1712.03431"
-      },
-      {
-        "label": "Á. Romaniega, A. Sartori, J. Differential Equations 333 (2022) — nodal counts for monochromatic waves satisfying the random wave model (conditional)",
-        "url": "https://doi.org/10.1016/j.jde.2022.05.023",
-        "kind": "doi",
-        "locator": "Thm 1.1",
-        "check": "Crossref: title, first author, year match ('Nodal set of monochromatic waves satisfying the Random Wave Model'; Romaniega; 2022); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0022039622003552; locator checked in arXiv:2011.03467"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N093",
-    "refs": [
-      {
-        "label": "H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)",
-        "url": "https://doi.org/10.1214/22-AOP1594",
-        "kind": "doi",
-        "locator": "Thms 1.1, 1.7",
-        "check": "Crossref: title, first author, year match ('Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension d≥3'; Duminil-Copin; 2023); curl 200 -> https://projecteuclid.org/journals/annals-of-probability/volume-51/issue-1/Existence-of-an-unbounded-nodal-hypersurface-for-smooth-Gaussian-fields/10.1214/22-AOP1594.full; locator checked in arXiv:2108.08008; erratum doi:10.1214/23-AOP1661 (Ann. Probab. 52 (2024) 381–385) also confirmed by Crossref and curl 200"
-      },
-      {
-        "label": "K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance: level lines are bounded a.s.",
-        "url": "https://doi.org/10.1214/aop/1041903201",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('Boundedness of level lines for two-dimensional random fields'; Alexander; 1996); curl 200 -> https://projecteuclid.org/journals/annals-of-probability/volume-24/issue-4/Boundedness-of-level-lines-for-two-dimensional-random-fields/10.1214/aop/1041903201.full"
-      },
-      {
-        "label": "V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)",
-        "url": "https://doi.org/10.1007/s10240-017-0093-0",
-        "kind": "doi",
-        "locator": "Thm 1.3, Cor. 1.4",
-        "check": "Crossref: title, first author, year match ('Percolation of random nodal lines'; Beffara; 2017); curl 200 -> https://pmihes.centre-mersenne.org/articles/10.1007/s10240-017-0093-0/; locator checked in arXiv:1605.08605"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N094",
-    "refs": [
-      {
-        "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d",
-        "url": "https://doi.org/10.1214/23-AOP1672",
-        "kind": "doi",
-        "locator": "Thms 1.2–1.3",
-        "check": "Crossref: title, first author, year match ('A central limit theorem for the number of excursion set components of Gaussian fields'; Beliaev; 2024); curl 200 -> https://projecteuclid.org/journals/annals-of-probability/volume-52/issue-3/A-central-limit-theorem-for-the-number-of-excursion-set/10.1214/23-AOP1672.full; locator checked in arXiv:2205.09085"
-      },
-      {
-        "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025) — covariance formula; variance asymptotic to σ²R^d",
-        "url": "https://doi.org/10.1214/23-AIHP1430",
-        "kind": "doi",
-        "locator": "Thm 3, Cor. 2",
-        "check": "Crossref: title, first author, year match ('A covariance formula for the number of excursion set components of Gaussian fields and applications'; Beliaev; 2025); curl 200 -> https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-61/issue-1/A-covariance-formula-for-the-number-of-excursion-set-components/10.1214/23-AIHP1430.full; locator checked in arXiv:2303.07823"
-      },
-      {
-        "label": "F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020) — random spherical harmonics: variance at least a power of the degree (lower bound only)",
-        "url": "https://doi.org/10.1063/5.0018588",
-        "kind": "doi",
-        "locator": "Theorem (§1)",
-        "check": "Crossref: title, first author, year match ('Fluctuations in the number of nodal domains'; Nazarov; 2020); doi.org redirects to https://pubs.aip.org/jmp/article/61/12/123302/317993/Fluctuations-in-the-number-of-nodal-domains, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2006.07730"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N095",
-    "refs": [
-      {
-        "label": "R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)",
-        "url": "https://doi.org/10.1093/imrn/rny277",
-        "kind": "doi",
-        "locator": "Thm 1.1",
-        "check": "Crossref: title, first author, year match ('Exponential Concentration for Zeroes of Stationary Gaussian Processes'; Basu; 2020); doi.org redirects to https://academic.oup.com/imrn/article/2020/23/9769/5233361, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:1709.06760"
-      },
-      {
-        "label": "H. H. Nguyen, O. Zeitouni, Ann. Inst. Henri Poincaré Probab. Stat. 60 (2024) — exponential concentration for roots of random trigonometric polynomials",
-        "url": "https://doi.org/10.1214/23-AIHP1366",
-        "kind": "doi",
-        "locator": "Thm 1.4",
-        "check": "Crossref: title, first author, year match ('Exponential concentration for the number of roots of random trigonometric polynomials'; Nguyen; 2024); curl 200 -> https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-60/issue-2/Exponential-concentration-for-the-number-of-roots-of-random-trigonometric/10.1214/23-AIHP1366.full; locator checked in arXiv:1912.12051"
-      },
-      {
-        "label": "M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R",
-        "url": "https://doi.org/10.1214/25-AIHP1574",
-        "kind": "doi",
-        "locator": "Thm 1.6 (sharpness: Thm 1.8)",
-        "check": "Crossref: title, first author, year match ('Concentration for the nodal component count of Gaussian Laplace eigenfunctions'; M.E.; 2026); curl 200 -> https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-62/issue-3/Concentration-for-the-nodal-component-count-of-Gaussian-Laplace-eigenfunctions/10.1214/25-AIHP1574.full; Crossref gives the author as 'Lakshmi Priya M.E.'; locator checked in arXiv:2012.10302"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N097",
-    "refs": [
-      {
-        "label": "I. Kukavica, Q. Xu, unrefereed 2026 preprint — claims a negative answer: real planar solutions decaying like exp(−c|x|√log|x|)",
-        "url": "https://arxiv.org/abs/2611.33801",
-        "kind": "arxiv",
-        "locator": "Thm 4 (decay at infinity)",
-        "check": "arXiv API: title and first author match ('The sharp logarithmic loss in vanishing order for real planar Schrödinger equations'; Igor Kukavica; v1 2026-11-25); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N098",
-    "refs": [
-      {
-        "label": "R. L. Frank, P. Ivanisvili, unrefereed 2026 preprint — claims counterexamples for n ≥ 3 with decay exp(−c|x|^{4/3}), optimal by Meshkov",
-        "url": "https://arxiv.org/abs/2608.00802",
-        "kind": "arxiv",
-        "locator": "Thm 1",
-        "check": "arXiv API: title and first author match ('Counterexamples to the Landis conjecture in dimensions three and higher'; Rupert L. Frank; v1 2026-08-01); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N100",
-    "refs": [
-      {
-        "label": "X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant",
-        "url": "https://doi.org/10.1002/cpa.22025",
-        "kind": "doi",
-        "locator": "Thm 1.1",
-        "check": "Crossref: title, first author, year match ('Unique Continuation at the Boundary for Harmonic Functions in C1 Domains and Lipschitz Domains with Small Constant'; Tolsa; 2023); doi.org redirects to https://onlinelibrary.wiley.com/doi/10.1002/cpa.22025, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2004.10721"
-      },
-      {
-        "label": "Y. Cai, J. Math. Phys. 66 (2025) — quasiconvex Lipschitz domains (divergence-form operators)",
-        "url": "https://doi.org/10.1063/5.0227056",
-        "kind": "doi",
-        "locator": "Thm 1.3, Cor. 1.5",
-        "check": "Crossref: title, first author, year match ('Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains'; Cai; 2025); doi.org redirects to https://pubs.aip.org/jmp/article/66/2/021502/3333682/Unique-continuation-at-the-boundary-for-divergence, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2405.05044"
-      },
-      {
-        "label": "S. Vita, Bull. Lond. Math. Soc. 58 (2026) — planar chord-arc domains (hence planar Lipschitz domains)",
-        "url": "https://doi.org/10.1112/blms.70356",
-        "kind": "doi",
-        "locator": "Thm 1.2",
-        "check": "Crossref: title, first author, year match ('Boundary unique continuation in planar domains by conformal mapping'; Vita; 2026); doi.org redirects to https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/blms.70356, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2405.04388"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N101",
-    "refs": [
-      {
-        "label": "T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution",
-        "url": "https://aixiv.online/abs/2611.01240",
-        "kind": "other",
-        "check": "no DOI or arXiv id; preprint-server abstract page for id 2611.01240 (the id named in the block): title 'The Reinhardt conjecture, formalized in Lean 4' and author The-Anh Vu-Le verified, registry date 2026-11-09 and repository lean4-smoothed-octagon as in the block; curl 200 -> https://aixiv.online/abs/2611.01240"
-      },
-      {
-        "label": "F. Xue, unrefereed 2026 preprint (about 430 pp.) — claims a solution",
-        "url": "https://arxiv.org/abs/2611.21470",
-        "kind": "arxiv",
-        "locator": "Thm 1.1",
-        "check": "arXiv API: title and first author match ('A proof of the Reinhardt conjecture'; Fei Xue; v1 2026-11-16); curl 200; locator checked in the arXiv text"
-      },
-      {
-        "label": "L. Schmutz, unrefereed 2026 preprint (Zenodo) — claims a solution",
-        "url": "https://doi.org/10.5281/zenodo.24268922",
-        "kind": "doi",
-        "check": "DataCite (Zenodo DOI, not in Crossref): title, creator, year match ('A proof of the Reinhardt conjecture'; Lucas, Schmutz; 2026); curl 200 -> https://zenodo.org/records/24268922"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N104",
-    "refs": [],
-    "unresolved": [
-      {
-        "paper": "none named: no paper attempts to derive the sharp κ-concave inequality from the dimension-free one",
-        "reason": "the block calls this a methodological question with no definite answer: both inequalities are theorems (Bobkov–Nazarov, the source; independently M. Fradelizi, Electron. J. Probab. 14 (2009), https://doi.org/10.1214/EJP.v14-695, Crossref-checked, curl 200), and no later paper discusses such a derivation; Fradelizi is an independent proof, not a derivation, so it is not listed as a ref"
-      }
-    ]
-  },
-  {
-    "id": "N106",
-    "refs": [
-      {
-        "label": "'The symmetric Mahler conjecture and its equality cases', unrefereed 2026 preprint with Lean 4 formalization — claims all dimensions, equality only for Hanner polytopes",
-        "url": "https://github.com/openai/math/blob/main/preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026/paper.pdf",
-        "kind": "other",
-        "locator": "Thm 1.1",
-        "check": "no DOI or arXiv id found; PDF in the authors' public repository (the copy named in the block): title, date (September 22, 2026) and Theorem 1.1 checked in the PDF; curl 200"
-      },
-      {
-        "label": "H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020) — proves the case n = 3",
-        "url": "https://doi.org/10.1215/00127094-2019-0072",
-        "kind": "doi",
-        "locator": "Thm 1.1",
-        "check": "Crossref: title, first author, year match ('Symmetric Mahler’s conjecture for the volume product in the 3-dimensional case'; Iriyeh; 2020); curl 200 -> https://projecteuclid.org/journals/duke-mathematical-journal/volume-169/issue-6/Symmetric-Mahlers-conjecture-for-the-volume-product-in-the-3/10.1215/00127094-2019-0072.full; locator checked in arXiv:1706.01749"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N107",
-    "refs": [
-      {
-        "label": "E. Milman, S. Shabelman, A. Yehudayoff, Invent. Math. 241 (2025) — n ≥ 3: I²K = cK only for ellipsoids, IK = cK only for balls",
-        "url": "https://doi.org/10.1007/s00222-025-01342-z",
-        "kind": "doi",
-        "locator": "Thm 1.1, Cor. 1.2",
-        "check": "Crossref: title, first author, year match ('Fixed and periodic points of the intersection body operator'; Milman; 2025); curl 200 -> https://link.springer.com/10.1007/s00222-025-01342-z; locator checked in arXiv:2408.08171"
-      },
-      {
-        "label": "S. Spektor, arXiv preprint (2026) — quantitative stability near the ball; the global case m ≥ 3 stays open",
-        "url": "https://arxiv.org/abs/2607.09412",
-        "kind": "arxiv",
-        "locator": "Thm 1.4, Cor. 1.5",
-        "check": "arXiv API: title and first author match ('Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two--dimensional degeneracy'; S. Spektor; v1 2026-07-10); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N121",
-    "refs": [
-      {
-        "label": "S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions",
-        "url": "https://arxiv.org/abs/2611.11635",
-        "kind": "arxiv",
-        "locator": "Thm 1.1",
-        "check": "arXiv API: title and first author match ('The sharp bound on the distance between the centers of mass of a convex body and its boundary'; Sergii Myroshnychenko; v1 2026-11-08); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N125",
-    "refs": [
-      {
-        "label": "W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)",
-        "url": "https://doi.org/10.2140/pjm.1973.44.117",
-        "kind": "doi",
-        "locator": "Thm 7",
-        "check": "Crossref: title, first author, year match ('Differential inequalities and local valency'; Hayman; 1973); curl 200 -> https://msp.org/pjm/1973/44-1/p11.xhtml; locator checked in the open-access PDF at msp.org"
-      },
-      {
-        "label": "R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — at most 3(n−1) + 4r zeros in a disc of radius r (|λ_k| ≤ 1)",
-        "url": "https://doi.org/10.1016/S1385-7258(71)80003-3",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('On the number of zeros of general exponential polynomials'; Tijdeman; 1971); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S1385725871800033"
-      },
-      {
-        "label": "A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum",
-        "url": "https://doi.org/10.1007/BF02259625",
-        "kind": "doi",
-        "locator": "Thm 2",
-        "check": "Crossref: title, first author, year match ('Generalized Rolle theorem in ℝ n and ℂ'; Khovanskii; 1996); curl 200 -> https://link.springer.com/10.1007/BF02259625; locator taken from the openness block (not rechecked; publisher full text not openly available)"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N128",
-    "refs": [
-      {
-        "label": "A. Sartori, Comm. Math. Phys. 402 (2023) — refereed proof of Nazarov's theorem (R(Λ) < ∞, DΛ a Λ(p)-system): log-integrability for p > 4",
-        "url": "https://doi.org/10.1007/s00220-023-04752-3",
-        "kind": "doi",
-        "locator": "Thm 4.3 (proof in Appendix A)",
-        "check": "Crossref: title, first author, year match ('Asymptotic Nodal Length and Log-Integrability of Toral Eigenfunctions'; Sartori; 2023); curl 200 -> https://link.springer.com/10.1007/s00220-023-04752-3; numbering checked in the published version and arXiv:2101.06985 (the block's 'Theorem 2.6 and Appendix B' does not match; Appendix B there is 'On Λ(p)-systems')"
-      },
-      {
-        "label": "F. Nazarov, unpublished 1995 preprint (archived copy) — DΛ a Λ(p)-system case; Hadamard gaps: all powers of log|f| integrable",
-        "url": "https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex",
-        "kind": "other",
-        "locator": "Thm 2 and the remarks after it",
-        "check": "no DOI or arXiv id; Wayback Machine snapshot (2024-09-18) of the author's page users.math.msu.edu/users/fedja/Preprints/logp.tex, which now serves only a bot-protection page; title 'Summability of large powers of logarithm of classic lacunary series and its simplest consequences' and Theorem 2 checked in the file; Sartori's CMP abstract cites this preprint via the author's preprint page; curl 200"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N143",
-    "refs": [
-      {
-        "label": "A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)",
-        "url": "https://arxiv.org/abs/2606.08183",
-        "kind": "arxiv",
-        "locator": "Rem. 1.3, Ex. 1.4; Def. 2.5, Rem. 2.7",
-        "check": "arXiv API: title and first author match ('Effective quasianalytic Remez inequalities on tame sets'; Armin Rainer; v1 2026-06-06); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N144",
-    "refs": [
-      {
-        "label": "A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)",
-        "url": "https://arxiv.org/abs/2606.08183",
-        "kind": "arxiv",
-        "locator": "Lemma 2.8",
-        "check": "arXiv API: title and first author match ('Effective quasianalytic Remez inequalities on tame sets'; Armin Rainer; v1 2026-06-06); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N145",
-    "refs": [],
-    "unresolved": [
-      {
-        "paper": "none named",
-        "reason": "the block found no work estimating the Bang degree under composition; Rainer (arXiv:2606.08183) does not treat it"
-      }
-    ]
-  },
-  {
-    "id": "N147",
-    "refs": [],
-    "unresolved": [
-      {
-        "paper": "none named",
-        "reason": "the block found no literature; its only evidence is its own remark on the untruncated atomic case"
-      }
-    ]
-  },
-  {
-    "id": "N148",
-    "refs": [],
-    "unresolved": [
-      {
-        "paper": "none named",
-        "reason": "the block found no constructive or sharp form of Beurling's theorem; Rainer's 2026 Remez inequalities (arXiv:2606.08183, arXiv:2610.21725) concern Denjoy–Carleman classes, not the Bernstein classes in question"
-      }
-    ]
-  },
-  {
-    "id": "N149",
-    "refs": [
-      {
-        "label": "M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates",
-        "url": "https://doi.org/10.1007/s00365-013-9197-z",
-        "kind": "doi",
-        "locator": "Thm 1.3, Cor. 1.4",
-        "check": "Crossref: title, first author, year match ('On a Conjecture for Higher-Order Szegő Theorems'; Lukic; 2013); curl 200 -> https://link.springer.com/10.1007/s00365-013-9197-z; locator checked in arXiv:1210.6953"
-      },
-      {
-        "label": "A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — Jacobi matrices: sufficient conditions (analogues of Σm_k = 1, 2)",
-        "url": "https://doi.org/10.1007/s00220-003-0924-3",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('On New Relations Between Spectral Properties of Jacobi Matrices and Their Coefficients'; Laptev; 2003); curl 200 -> https://link.springer.com/10.1007/s00220-003-0924-3"
-      },
-      {
-        "label": "S. Kupin, J. Funct. Anal. 227 (2005) — Jacobi sum rules of special form (analogues of Σm_k = 1, 2)",
-        "url": "https://doi.org/10.1016/j.jfa.2005.04.016",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('Spectral properties of Jacobi matrices and sum rules of special form'; Kupin; 2005); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0022123605001965"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N150",
-    "refs": [
-      {
-        "label": "N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — Toeplitz-kernel approach to Beurling–Malliavin theory; BM1 remains a necessary step for BM2",
-        "url": "https://doi.org/10.1007/s00222-010-0234-2",
-        "kind": "doi",
-        "locator": "§1",
-        "check": "Crossref: title, first author, year match ('Beurling-Malliavin theory for Toeplitz kernels'; Makarov; 2010); curl 200 -> https://link.springer.com/10.1007/s00222-010-0234-2; quote '(so far) a necessary step in the proof of BM2' checked in arXiv:math/0702497, §1"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N153",
-    "refs": [
-      {
-        "label": "T. Zhang, unrefereed 2026 preprint — claims the conjecture in every degree (computer-assisted for 4 ≤ n ≤ 255; n = 3 via Dahlke)",
-        "url": "https://arxiv.org/abs/2611.12830",
-        "kind": "arxiv",
-        "locator": "Thm 1.3",
-        "check": "arXiv API: title and first author match ('A proof of the Erdős-Herzog-Piranian lemniscate conjecture'; Teng Zhang; v1 2026-11-09); curl 200; locator checked in the arXiv text"
-      },
-      {
-        "label": "T. Tao, arXiv preprint (2025; J. Anal. Math., to appear) — proves the conjecture for all sufficiently large n",
-        "url": "https://arxiv.org/abs/2512.12455",
-        "kind": "arxiv",
-        "locator": "Thm 1.1(iv)",
-        "check": "arXiv API: title and first author match ('The maximal length of the Erdős--Herzog--Piranian lemniscate in high degree'; Terence Tao; v1 2025-12-13); curl 200; no Crossref record for the journal version yet; locator checked in the arXiv text"
-      },
-      {
-        "label": "B. E. Dahlke, unrefereed 2026 preprint (Zenodo) — the case n = 3",
-        "url": "https://doi.org/10.5281/zenodo.20318611",
-        "kind": "doi",
-        "check": "DataCite (Zenodo DOI, not in Crossref): title, creator, year match ('The Cubic Erdős–Herzog–Piranian Lemniscate Inequality'; Dahlke, Björn Eckhard; 2026); curl 200 -> https://zenodo.org/records/20318611"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N157",
-    "refs": [
-      {
-        "label": "L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29; d = 3: restricted strong type for p < 13/12",
-        "url": "https://doi.org/10.2140/apde.2018.11.467",
-        "kind": "doi",
-        "locator": "Thms 1.2, 1.4",
-        "check": "Crossref: title, first author, year match ('Radial Fourier multipliers in ℝ3 and ℝ4'; Cladek; 2018); curl 200 -> https://msp.org/apde/2018/11-2/p05.xhtml; locator checked in arXiv:1610.03201"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N158",
-    "refs": [
-      {
-        "label": "'Local smoothing for the Euclidean wave equation', unrefereed 2026 preprint with Lean formalization — claims all dimensions",
-        "url": "https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf",
-        "kind": "other",
-        "locator": "Thm 1.1",
-        "check": "no DOI or arXiv id found; PDF in the authors' public repository (the copy named in the block): title, date (October 25, 2026) and Theorem 1.1 checked in the PDF; curl 200"
-      },
-      {
-        "label": "X. Wang, arXiv preprint (2026) — exposition of the claimed proof",
-        "url": "https://arxiv.org/abs/2611.30274",
-        "kind": "arxiv",
-        "check": "arXiv API: author (Xiangyu Wang) and date (v1 2026-11-23) match the block; the title and abstract identify it as an exposition of the Oct 2026 claimed proof (title not quoted because it contains a company name); curl 200"
-      },
-      {
-        "label": "L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — proves d = 2 (sharp cone square function estimate)",
-        "url": "https://doi.org/10.4007/annals.2020.192.2.6",
-        "kind": "doi",
-        "locator": "Thms 1.1–1.2",
-        "check": "Crossref: title, first author, year match ('A sharp square function estimate for the cone in $\\mathbb{R}^3$'; Guth; 2020); curl 200 -> https://projecteuclid.org/journals/annals-of-mathematics/volume-192/issue-2/A-sharp-square-function-estimate-for-the-cone-in-mathbbR3/10.4007/annals.2020.192.2.6.full; locator checked in arXiv:1909.10693"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N159",
-    "refs": [
-      {
-        "label": "L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — sharp cone square function estimate; with Mockenhaupt's reduction gives (a) for d = 2",
-        "url": "https://doi.org/10.4007/annals.2020.192.2.6",
-        "kind": "doi",
-        "locator": "Thm 1.1",
-        "check": "Crossref: title, first author, year match ('A sharp square function estimate for the cone in $\\mathbb{R}^3$'; Guth; 2020); curl 200 -> https://projecteuclid.org/journals/annals-of-mathematics/volume-192/issue-2/A-sharp-square-function-estimate-for-the-cone-in-mathbbR3/10.4007/annals.2020.192.2.6.full; locator checked in arXiv:1909.10693"
-      },
-      {
-        "label": "G. Mockenhaupt, Proc. Amer. Math. Soc. 117 (1993) — reduces the cone multiplier bound to the square function estimate",
-        "url": "https://doi.org/10.1090/S0002-9939-1993-1098404-6",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('A note on the cone multiplier'; Mockenhaupt; 1993); doi.org redirects to https://www.ams.org/proc/1993-117-01/S0002-9939-1993-1098404-6/, which answers 403 to automated requests; accepted on the Crossref match"
-      },
-      {
-        "label": "J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) — decoupling for the cone; with the Garrigós–Seeger reduction gives (a) for p < 2(d+1)/(d+3), d ≥ 3",
-        "url": "https://doi.org/10.4007/annals.2015.182.1.9",
-        "kind": "doi",
-        "locator": "Thm 1.2",
-        "check": "Crossref: title, first author, year match ('The proof of the l^2 Decoupling Conjecture'; Bourgain; 2015); curl 200 -> https://annals.math.princeton.edu/2015/182-1/p09; Crossref leaves the volume blank (182 from the DOI and the publisher page); locator checked in arXiv:1403.5335"
-      }
-    ],
-    "unresolved": []
-  },
-  {
-    "id": "N162",
-    "refs": [
-      {
-        "label": "V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set",
-        "url": "https://doi.org/10.1016/j.jat.2023.105863",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('The Lebesgue constants for Leja points are subexponential'; Totik; 2023); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0021904523000011"
-      },
-      {
-        "label": "J.-P. Calvi, V. M. Phung, J. Approx. Theory 163 (2011) — polynomial bound on the unit disk",
-        "url": "https://doi.org/10.1016/j.jat.2011.02.001",
-        "kind": "doi",
-        "check": "Crossref: title, first author, year match ('On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation'; Calvi; 2011); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0021904511000232"
-      },
-      {
-        "label": "C. Pouchol, arXiv preprint (2026) — universal lower bound in ℂ; improved polynomial bounds on finite unions of intervals",
-        "url": "https://arxiv.org/abs/2607.01836",
-        "kind": "arxiv",
-        "locator": "Thms 1.1–1.2",
-        "check": "arXiv API: title and first author match ('Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line'; Camille Pouchol; v1 2026-07-02); curl 200; locator checked in the arXiv text"
-      }
-    ],
-    "unresolved": []
-  }
+ {
+  "id": "N092",
+  "refs": [
+   {
+    "label": "Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits on manifolds without self-focal points (reading (i), with Nazarov–Sodin)",
+    "url": "https://doi.org/10.1007/s00220-020-03826-w",
+    "kind": "doi",
+    "locator": "Thms 1–2",
+    "check": "Crossref: title, first author, year match ('Local Universality for Zeros and Critical Points of Monochromatic Random Waves'; Canzani; 2020); curl 200 -> https://link.springer.com/10.1007/s00220-020-03826-w; locator checked in arXiv:1610.09438"
+   },
+   {
+    "label": "M. Ingremeau, Tunis. J. Math. 3 (2021) — local weak limits of eigenfunctions (conditional results, reading (ii))",
+    "url": "https://doi.org/10.2140/tunis.2021.3.481",
+    "kind": "doi",
+    "locator": "Thm 1",
+    "check": "Crossref: title, first author, year match ('Local weak limits of Laplace eigenfunctions'; Ingremeau; 2021); curl 200 -> https://msp.org/tunis/2021/3-3/p03.xhtml; locator checked in arXiv:1712.03431"
+   },
+   {
+    "label": "Á. Romaniega, A. Sartori, J. Differential Equations 333 (2022) — nodal counts for monochromatic waves satisfying the random wave model (conditional)",
+    "url": "https://doi.org/10.1016/j.jde.2022.05.023",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author, year match ('Nodal set of monochromatic waves satisfying the Random Wave Model'; Romaniega; 2022); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0022039622003552; locator checked in arXiv:2011.03467"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N093",
+  "refs": [
+   {
+    "label": "H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)",
+    "url": "https://doi.org/10.1214/22-AOP1594",
+    "kind": "doi",
+    "locator": "Thms 1.1, 1.7",
+    "check": "Crossref: title, first author, year match ('Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension d≥3'; Duminil-Copin; 2023); curl 200 -> https://projecteuclid.org/journals/annals-of-probability/volume-51/issue-1/Existence-of-an-unbounded-nodal-hypersurface-for-smooth-Gaussian-fields/10.1214/22-AOP1594.full; locator checked in arXiv:2108.08008; erratum doi:10.1214/23-AOP1661 (Ann. Probab. 52 (2024) 381–385) also confirmed by Crossref and curl 200"
+   },
+   {
+    "label": "K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance: level lines are bounded a.s.",
+    "url": "https://doi.org/10.1214/aop/1041903201",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('Boundedness of level lines for two-dimensional random fields'; Alexander; 1996); curl 200 -> https://projecteuclid.org/journals/annals-of-probability/volume-24/issue-4/Boundedness-of-level-lines-for-two-dimensional-random-fields/10.1214/aop/1041903201.full"
+   },
+   {
+    "label": "V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)",
+    "url": "https://doi.org/10.1007/s10240-017-0093-0",
+    "kind": "doi",
+    "locator": "Thm 1.3, Cor. 1.4",
+    "check": "Crossref: title, first author, year match ('Percolation of random nodal lines'; Beffara; 2017); curl 200 -> https://pmihes.centre-mersenne.org/articles/10.1007/s10240-017-0093-0/; locator checked in arXiv:1605.08605"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N094",
+  "refs": [
+   {
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d",
+    "url": "https://doi.org/10.1214/23-AOP1672",
+    "kind": "doi",
+    "locator": "Thms 1.2–1.3",
+    "check": "Crossref: title, first author, year match ('A central limit theorem for the number of excursion set components of Gaussian fields'; Beliaev; 2024); curl 200 -> https://projecteuclid.org/journals/annals-of-probability/volume-52/issue-3/A-central-limit-theorem-for-the-number-of-excursion-set/10.1214/23-AOP1672.full; locator checked in arXiv:2205.09085"
+   },
+   {
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025) — covariance formula; variance asymptotic to σ²R^d",
+    "url": "https://doi.org/10.1214/23-AIHP1430",
+    "kind": "doi",
+    "locator": "Thm 3, Cor. 2",
+    "check": "Crossref: title, first author, year match ('A covariance formula for the number of excursion set components of Gaussian fields and applications'; Beliaev; 2025); curl 200 -> https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-61/issue-1/A-covariance-formula-for-the-number-of-excursion-set-components/10.1214/23-AIHP1430.full; locator checked in arXiv:2303.07823"
+   },
+   {
+    "label": "F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020) — random spherical harmonics: variance at least a power of the degree (lower bound only)",
+    "url": "https://doi.org/10.1063/5.0018588",
+    "kind": "doi",
+    "locator": "Theorem (§1)",
+    "check": "Crossref: title, first author, year match ('Fluctuations in the number of nodal domains'; Nazarov; 2020); doi.org redirects to https://pubs.aip.org/jmp/article/61/12/123302/317993/Fluctuations-in-the-number-of-nodal-domains, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2006.07730"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N095",
+  "refs": [
+   {
+    "label": "R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)",
+    "url": "https://doi.org/10.1093/imrn/rny277",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author, year match ('Exponential Concentration for Zeroes of Stationary Gaussian Processes'; Basu; 2020); doi.org redirects to https://academic.oup.com/imrn/article/2020/23/9769/5233361, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:1709.06760"
+   },
+   {
+    "label": "H. H. Nguyen, O. Zeitouni, Ann. Inst. Henri Poincaré Probab. Stat. 60 (2024) — exponential concentration for roots of random trigonometric polynomials",
+    "url": "https://doi.org/10.1214/23-AIHP1366",
+    "kind": "doi",
+    "locator": "Thm 1.4",
+    "check": "Crossref: title, first author, year match ('Exponential concentration for the number of roots of random trigonometric polynomials'; Nguyen; 2024); curl 200 -> https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-60/issue-2/Exponential-concentration-for-the-number-of-roots-of-random-trigonometric/10.1214/23-AIHP1366.full; locator checked in arXiv:1912.12051"
+   },
+   {
+    "label": "M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R",
+    "url": "https://doi.org/10.1214/25-AIHP1574",
+    "kind": "doi",
+    "locator": "Thm 1.6 (sharpness: Thm 1.8)",
+    "check": "Crossref: title, first author, year match ('Concentration for the nodal component count of Gaussian Laplace eigenfunctions'; M.E.; 2026); curl 200 -> https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-62/issue-3/Concentration-for-the-nodal-component-count-of-Gaussian-Laplace-eigenfunctions/10.1214/25-AIHP1574.full; Crossref gives the author as 'Lakshmi Priya M.E.'; locator checked in arXiv:2012.10302"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N097",
+  "refs": [
+   {
+    "label": "I. Kukavica, Q. Xu, unrefereed 2026 preprint — claims a negative answer: real planar solutions decaying like exp(−c|x|√log|x|)",
+    "url": "https://arxiv.org/abs/2611.33801",
+    "kind": "arxiv",
+    "locator": "Thm 4 (decay at infinity)",
+    "check": "arXiv API: title and first author match ('The sharp logarithmic loss in vanishing order for real planar Schrödinger equations'; Igor Kukavica; v1 2026-11-25); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N098",
+  "refs": [
+   {
+    "label": "R. L. Frank, P. Ivanisvili, unrefereed 2026 preprint — claims counterexamples for n ≥ 3 with decay exp(−c|x|^{4/3}), optimal by Meshkov",
+    "url": "https://arxiv.org/abs/2608.00802",
+    "kind": "arxiv",
+    "locator": "Thm 1",
+    "check": "arXiv API: title and first author match ('Counterexamples to the Landis conjecture in dimensions three and higher'; Rupert L. Frank; v1 2026-08-01); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N100",
+  "refs": [
+   {
+    "label": "X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant",
+    "url": "https://doi.org/10.1002/cpa.22025",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author, year match ('Unique Continuation at the Boundary for Harmonic Functions in C1 Domains and Lipschitz Domains with Small Constant'; Tolsa; 2023); doi.org redirects to https://onlinelibrary.wiley.com/doi/10.1002/cpa.22025, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2004.10721"
+   },
+   {
+    "label": "Y. Cai, J. Math. Phys. 66 (2025) — quasiconvex Lipschitz domains (divergence-form operators)",
+    "url": "https://doi.org/10.1063/5.0227056",
+    "kind": "doi",
+    "locator": "Thm 1.3, Cor. 1.5",
+    "check": "Crossref: title, first author, year match ('Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains'; Cai; 2025); doi.org redirects to https://pubs.aip.org/jmp/article/66/2/021502/3333682/Unique-continuation-at-the-boundary-for-divergence, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2405.05044"
+   },
+   {
+    "label": "S. Vita, Bull. Lond. Math. Soc. 58 (2026) — planar chord-arc domains (hence planar Lipschitz domains)",
+    "url": "https://doi.org/10.1112/blms.70356",
+    "kind": "doi",
+    "locator": "Thm 1.2",
+    "check": "Crossref: title, first author, year match ('Boundary unique continuation in planar domains by conformal mapping'; Vita; 2026); doi.org redirects to https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/blms.70356, which answers 403 to automated requests; accepted on the Crossref match; locator checked in arXiv:2405.04388"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N101",
+  "refs": [
+   {
+    "label": "T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution",
+    "url": "https://aixiv.online/abs/2611.01240",
+    "kind": "other",
+    "check": "no DOI or arXiv id; preprint-server abstract page for id 2611.01240 (the id named in the block): title 'The Reinhardt conjecture, formalized in Lean 4' and author The-Anh Vu-Le verified, registry date 2026-11-09 and repository lean4-smoothed-octagon as in the block; curl 200 -> https://aixiv.online/abs/2611.01240"
+   },
+   {
+    "label": "F. Xue, unrefereed 2026 preprint (about 430 pp.) — claims a solution",
+    "url": "https://arxiv.org/abs/2611.21470",
+    "kind": "arxiv",
+    "locator": "Thm 1.1",
+    "check": "arXiv API: title and first author match ('A proof of the Reinhardt conjecture'; Fei Xue; v1 2026-11-16); curl 200; locator checked in the arXiv text"
+   },
+   {
+    "label": "L. Schmutz, unrefereed 2026 preprint (Zenodo) — claims a solution",
+    "url": "https://doi.org/10.5281/zenodo.24268922",
+    "kind": "doi",
+    "check": "DataCite (Zenodo DOI, not in Crossref): title, creator, year match ('A proof of the Reinhardt conjecture'; Lucas, Schmutz; 2026); curl 200 -> https://zenodo.org/records/24268922"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N104",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named: no paper attempts to derive the sharp κ-concave inequality from the dimension-free one",
+    "reason": "the block calls this a methodological question with no definite answer: both inequalities are theorems (Bobkov–Nazarov, the source; independently M. Fradelizi, Electron. J. Probab. 14 (2009), https://doi.org/10.1214/EJP.v14-695, Crossref-checked, curl 200), and no later paper discusses such a derivation; Fradelizi is an independent proof, not a derivation, so it is not listed as a ref"
+   }
+  ]
+ },
+ {
+  "id": "N106",
+  "refs": [
+   {
+    "label": "'The symmetric Mahler conjecture and its equality cases', unrefereed 2026 preprint with Lean 4 formalization — claims all dimensions, equality only for Hanner polytopes",
+    "url": "https://doi.org/10.83295/35f2-3xu3",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "DataCite: title \"The symmetric Mahler conjecture and its equality cases\", 2026 (same title and date as the copy named in the block); the earlier link named a company and was replaced (writing rule)"
+   },
+   {
+    "label": "H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020) — proves the case n = 3",
+    "url": "https://doi.org/10.1215/00127094-2019-0072",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author, year match ('Symmetric Mahler’s conjecture for the volume product in the 3-dimensional case'; Iriyeh; 2020); curl 200 -> https://projecteuclid.org/journals/duke-mathematical-journal/volume-169/issue-6/Symmetric-Mahlers-conjecture-for-the-volume-product-in-the-3/10.1215/00127094-2019-0072.full; locator checked in arXiv:1706.01749"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N107",
+  "refs": [
+   {
+    "label": "E. Milman, S. Shabelman, A. Yehudayoff, Invent. Math. 241 (2025) — n ≥ 3: I²K = cK only for ellipsoids, IK = cK only for balls",
+    "url": "https://doi.org/10.1007/s00222-025-01342-z",
+    "kind": "doi",
+    "locator": "Thm 1.1, Cor. 1.2",
+    "check": "Crossref: title, first author, year match ('Fixed and periodic points of the intersection body operator'; Milman; 2025); curl 200 -> https://link.springer.com/10.1007/s00222-025-01342-z; locator checked in arXiv:2408.08171"
+   },
+   {
+    "label": "S. Spektor, arXiv preprint (2026) — quantitative stability near the ball; the global case m ≥ 3 stays open",
+    "url": "https://arxiv.org/abs/2607.09412",
+    "kind": "arxiv",
+    "locator": "Thm 1.4, Cor. 1.5",
+    "check": "arXiv API: title and first author match ('Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two--dimensional degeneracy'; S. Spektor; v1 2026-07-10); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N121",
+  "refs": [
+   {
+    "label": "S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions",
+    "url": "https://arxiv.org/abs/2611.11635",
+    "kind": "arxiv",
+    "locator": "Thm 1.1",
+    "check": "arXiv API: title and first author match ('The sharp bound on the distance between the centers of mass of a convex body and its boundary'; Sergii Myroshnychenko; v1 2026-11-08); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N125",
+  "refs": [
+   {
+    "label": "W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)",
+    "url": "https://doi.org/10.2140/pjm.1973.44.117",
+    "kind": "doi",
+    "locator": "Thm 7",
+    "check": "Crossref: title, first author, year match ('Differential inequalities and local valency'; Hayman; 1973); curl 200 -> https://msp.org/pjm/1973/44-1/p11.xhtml; locator checked in the open-access PDF at msp.org"
+   },
+   {
+    "label": "R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — at most 3(n−1) + 4r zeros in a disc of radius r (|λ_k| ≤ 1)",
+    "url": "https://doi.org/10.1016/S1385-7258(71)80003-3",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('On the number of zeros of general exponential polynomials'; Tijdeman; 1971); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S1385725871800033"
+   },
+   {
+    "label": "A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum",
+    "url": "https://doi.org/10.1007/BF02259625",
+    "kind": "doi",
+    "locator": "Thm 2",
+    "check": "Crossref: title, first author, year match ('Generalized Rolle theorem in ℝ n and ℂ'; Khovanskii; 1996); curl 200 -> https://link.springer.com/10.1007/BF02259625; locator taken from the openness block (not rechecked; publisher full text not openly available)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N128",
+  "refs": [
+   {
+    "label": "A. Sartori, Comm. Math. Phys. 402 (2023) — refereed proof of Nazarov's theorem (R(Λ) < ∞, DΛ a Λ(p)-system): log-integrability for p > 4",
+    "url": "https://doi.org/10.1007/s00220-023-04752-3",
+    "kind": "doi",
+    "locator": "Thm 4.3 (proof in Appendix A)",
+    "check": "Crossref: title, first author, year match ('Asymptotic Nodal Length and Log-Integrability of Toral Eigenfunctions'; Sartori; 2023); curl 200 -> https://link.springer.com/10.1007/s00220-023-04752-3; numbering checked in the published version and arXiv:2101.06985 (the block's 'Theorem 2.6 and Appendix B' does not match; Appendix B there is 'On Λ(p)-systems')"
+   },
+   {
+    "label": "F. Nazarov, unpublished 1995 preprint (archived copy) — DΛ a Λ(p)-system case; Hadamard gaps: all powers of log|f| integrable",
+    "url": "https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex",
+    "kind": "other",
+    "locator": "Thm 2 and the remarks after it",
+    "check": "no DOI or arXiv id; Wayback Machine snapshot (2024-09-18) of the author's page users.math.msu.edu/users/fedja/Preprints/logp.tex, which now serves only a bot-protection page; title 'Summability of large powers of logarithm of classic lacunary series and its simplest consequences' and Theorem 2 checked in the file; Sartori's CMP abstract cites this preprint via the author's preprint page; curl 200"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N143",
+  "refs": [
+   {
+    "label": "A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)",
+    "url": "https://arxiv.org/abs/2606.08183",
+    "kind": "arxiv",
+    "locator": "Rem. 1.3, Ex. 1.4; Def. 2.5, Rem. 2.7",
+    "check": "arXiv API: title and first author match ('Effective quasianalytic Remez inequalities on tame sets'; Armin Rainer; v1 2026-06-06); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N144",
+  "refs": [
+   {
+    "label": "A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)",
+    "url": "https://arxiv.org/abs/2606.08183",
+    "kind": "arxiv",
+    "locator": "Lemma 2.8",
+    "check": "arXiv API: title and first author match ('Effective quasianalytic Remez inequalities on tame sets'; Armin Rainer; v1 2026-06-06); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N145",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named",
+    "reason": "the block found no work estimating the Bang degree under composition; Rainer (arXiv:2606.08183) does not treat it"
+   }
+  ]
+ },
+ {
+  "id": "N147",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named",
+    "reason": "the block found no literature; its only evidence is its own remark on the untruncated atomic case"
+   }
+  ]
+ },
+ {
+  "id": "N148",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named",
+    "reason": "the block found no constructive or sharp form of Beurling's theorem; Rainer's 2026 Remez inequalities (arXiv:2606.08183, arXiv:2610.21725) concern Denjoy–Carleman classes, not the Bernstein classes in question"
+   }
+  ]
+ },
+ {
+  "id": "N149",
+  "refs": [
+   {
+    "label": "M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates",
+    "url": "https://doi.org/10.1007/s00365-013-9197-z",
+    "kind": "doi",
+    "locator": "Thm 1.3, Cor. 1.4",
+    "check": "Crossref: title, first author, year match ('On a Conjecture for Higher-Order Szegő Theorems'; Lukic; 2013); curl 200 -> https://link.springer.com/10.1007/s00365-013-9197-z; locator checked in arXiv:1210.6953"
+   },
+   {
+    "label": "A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — Jacobi matrices: sufficient conditions (analogues of Σm_k = 1, 2)",
+    "url": "https://doi.org/10.1007/s00220-003-0924-3",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('On New Relations Between Spectral Properties of Jacobi Matrices and Their Coefficients'; Laptev; 2003); curl 200 -> https://link.springer.com/10.1007/s00220-003-0924-3"
+   },
+   {
+    "label": "S. Kupin, J. Funct. Anal. 227 (2005) — Jacobi sum rules of special form (analogues of Σm_k = 1, 2)",
+    "url": "https://doi.org/10.1016/j.jfa.2005.04.016",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('Spectral properties of Jacobi matrices and sum rules of special form'; Kupin; 2005); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0022123605001965"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N150",
+  "refs": [
+   {
+    "label": "N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — Toeplitz-kernel approach to Beurling–Malliavin theory; BM1 remains a necessary step for BM2",
+    "url": "https://doi.org/10.1007/s00222-010-0234-2",
+    "kind": "doi",
+    "locator": "§1",
+    "check": "Crossref: title, first author, year match ('Beurling-Malliavin theory for Toeplitz kernels'; Makarov; 2010); curl 200 -> https://link.springer.com/10.1007/s00222-010-0234-2; quote '(so far) a necessary step in the proof of BM2' checked in arXiv:math/0702497, §1"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N153",
+  "refs": [
+   {
+    "label": "T. Zhang, unrefereed 2026 preprint — claims the conjecture in every degree (computer-assisted for 4 ≤ n ≤ 255; n = 3 via Dahlke)",
+    "url": "https://arxiv.org/abs/2611.12830",
+    "kind": "arxiv",
+    "locator": "Thm 1.3",
+    "check": "arXiv API: title and first author match ('A proof of the Erdős-Herzog-Piranian lemniscate conjecture'; Teng Zhang; v1 2026-11-09); curl 200; locator checked in the arXiv text"
+   },
+   {
+    "label": "T. Tao, arXiv preprint (2025; J. Anal. Math., to appear) — proves the conjecture for all sufficiently large n",
+    "url": "https://arxiv.org/abs/2512.12455",
+    "kind": "arxiv",
+    "locator": "Thm 1.1(iv)",
+    "check": "arXiv API: title and first author match ('The maximal length of the Erdős--Herzog--Piranian lemniscate in high degree'; Terence Tao; v1 2025-12-13); curl 200; no Crossref record for the journal version yet; locator checked in the arXiv text"
+   },
+   {
+    "label": "B. E. Dahlke, unrefereed 2026 preprint (Zenodo) — the case n = 3",
+    "url": "https://doi.org/10.5281/zenodo.20318611",
+    "kind": "doi",
+    "check": "DataCite (Zenodo DOI, not in Crossref): title, creator, year match ('The Cubic Erdős–Herzog–Piranian Lemniscate Inequality'; Dahlke, Björn Eckhard; 2026); curl 200 -> https://zenodo.org/records/20318611"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N157",
+  "refs": [
+   {
+    "label": "L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29; d = 3: restricted strong type for p < 13/12",
+    "url": "https://doi.org/10.2140/apde.2018.11.467",
+    "kind": "doi",
+    "locator": "Thms 1.2, 1.4",
+    "check": "Crossref: title, first author, year match ('Radial Fourier multipliers in ℝ3 and ℝ4'; Cladek; 2018); curl 200 -> https://msp.org/apde/2018/11-2/p05.xhtml; locator checked in arXiv:1610.03201"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N158",
+  "refs": [
+   {
+    "label": "X. Wang, arXiv preprint (2026) — exposition of the claimed proof",
+    "url": "https://arxiv.org/abs/2611.30274",
+    "kind": "arxiv",
+    "check": "arXiv API: author (Xiangyu Wang) and date (v1 2026-11-23) match the block; the title and abstract identify it as an exposition of the Oct 2026 claimed proof (title not quoted because it contains a company name); curl 200"
+   },
+   {
+    "label": "L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — proves d = 2 (sharp cone square function estimate)",
+    "url": "https://doi.org/10.4007/annals.2020.192.2.6",
+    "kind": "doi",
+    "locator": "Thms 1.1–1.2",
+    "check": "Crossref: title, first author, year match ('A sharp square function estimate for the cone in $\\mathbb{R}^3$'; Guth; 2020); curl 200 -> https://projecteuclid.org/journals/annals-of-mathematics/volume-192/issue-2/A-sharp-square-function-estimate-for-the-cone-in-mathbbR3/10.4007/annals.2020.192.2.6.full; locator checked in arXiv:1909.10693"
+   }
+  ],
+  "unresolved": [
+   {
+    "paper": "'Local smoothing for the Euclidean wave equation', unrefereed 2026 preprint",
+    "reason": "no DOI or arXiv id; the only copy is at a URL that names a company, which the writing rule excludes"
+   }
+  ]
+ },
+ {
+  "id": "N159",
+  "refs": [
+   {
+    "label": "L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — sharp cone square function estimate; with Mockenhaupt's reduction gives (a) for d = 2",
+    "url": "https://doi.org/10.4007/annals.2020.192.2.6",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author, year match ('A sharp square function estimate for the cone in $\\mathbb{R}^3$'; Guth; 2020); curl 200 -> https://projecteuclid.org/journals/annals-of-mathematics/volume-192/issue-2/A-sharp-square-function-estimate-for-the-cone-in-mathbbR3/10.4007/annals.2020.192.2.6.full; locator checked in arXiv:1909.10693"
+   },
+   {
+    "label": "G. Mockenhaupt, Proc. Amer. Math. Soc. 117 (1993) — reduces the cone multiplier bound to the square function estimate",
+    "url": "https://doi.org/10.1090/S0002-9939-1993-1098404-6",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('A note on the cone multiplier'; Mockenhaupt; 1993); doi.org redirects to https://www.ams.org/proc/1993-117-01/S0002-9939-1993-1098404-6/, which answers 403 to automated requests; accepted on the Crossref match"
+   },
+   {
+    "label": "J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) — decoupling for the cone; with the Garrigós–Seeger reduction gives (a) for p < 2(d+1)/(d+3), d ≥ 3",
+    "url": "https://doi.org/10.4007/annals.2015.182.1.9",
+    "kind": "doi",
+    "locator": "Thm 1.2",
+    "check": "Crossref: title, first author, year match ('The proof of the l^2 Decoupling Conjecture'; Bourgain; 2015); curl 200 -> https://annals.math.princeton.edu/2015/182-1/p09; Crossref leaves the volume blank (182 from the DOI and the publisher page); locator checked in arXiv:1403.5335"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N162",
+  "refs": [
+   {
+    "label": "V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set",
+    "url": "https://doi.org/10.1016/j.jat.2023.105863",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('The Lebesgue constants for Leja points are subexponential'; Totik; 2023); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0021904523000011"
+   },
+   {
+    "label": "J.-P. Calvi, V. M. Phung, J. Approx. Theory 163 (2011) — polynomial bound on the unit disk",
+    "url": "https://doi.org/10.1016/j.jat.2011.02.001",
+    "kind": "doi",
+    "check": "Crossref: title, first author, year match ('On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation'; Calvi; 2011); curl 200 -> https://linkinghub.elsevier.com/retrieve/pii/S0021904511000232"
+   },
+   {
+    "label": "C. Pouchol, arXiv preprint (2026) — universal lower bound in ℂ; improved polynomial bounds on finite unions of intervals",
+    "url": "https://arxiv.org/abs/2607.01836",
+    "kind": "arxiv",
+    "locator": "Thms 1.1–1.2",
+    "check": "arXiv API: title and first author match ('Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line'; Camille Pouchol; v1 2026-07-02); curl 200; locator checked in the arXiv text"
+   }
+  ],
+  "unresolved": []
+ }
 ]

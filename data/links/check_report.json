@@ -1,0 +1,3226 @@
+{
+ "N002": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2604.18303",
+    "label": "T. Hytönen, Y. Li, D. Yang, W. Yuan, arXiv preprint (2026); related: operator-valued A_p weights in infinite dimensions (H unbounded; weak reverse Hölder)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2604.18303",
+    "title": "Real-variable theory of function spaces with operator-valued $A_p$ weights in Banach spaces",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.3,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4064/sm182-2-1",
+    "label": "S. Pott, Studia Math. 182 (2007); related: a sufficient condition for operator-weighted martingale transforms and H",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://www.impan.pl/pl/wydawnictwa/czasopisma-i-serie-wydawnicze/studia-mathematica/all/182/2/90409/a-sufficient-condition-for-the-boundedness-of-operator-weighted-martingale-transforms-and-hilbert-transform",
+    "title": "A sufficient condition for the boundedness of operator-weighted martingale transforms and Hilbert transform",
+    "ok": true,
+    "overlap": 0.67,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N004": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00041-015-9453-7",
+    "label": "E. Vuorinen, J. Fourier Anal. Appl. 22 (2016); reports Nazarov's unpublished counterexample, square-function testing",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00041-015-9453-7",
+    "title": "$$L^{p}(\\mu ) \\rightarrow L^{q}(\\nu )$$ L p ( μ ) → L q ( ν ) Characterization for Well Localized Operators",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.4064/sm8288-9-2016",
+    "label": "E. Vuorinen, Studia Math. 237 (2017); quadratic testing characterizes two-weight bounds for dyadic shifts",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://www.impan.pl/pl/wydawnictwa/czasopisma-i-serie-wydawnicze/studia-mathematica/all/237/1/92040/two-weight-l-p-inequalities-for-dyadic-shifts-and-the-dyadic-square-function",
+    "title": "Two-weight $L^{p}$-inequalities for dyadic shifts and the dyadic square function",
+    "ok": true,
+    "overlap": 0.5,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/s11854-025-0373-4",
+    "label": "M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Anal. Math. 156 (2025); scalar T1 fails for H when p ≠ 2",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s11854-025-0373-4",
+    "title": "The T1 theorem for the Hilbert transform fails when p ≠ 2",
+    "ok": true,
+    "overlap": 0.4,
+    "flag_title": false
+   }
+  ],
+  "unresolved": [
+   {
+    "paper": "F. Nazarov, unpublished manuscript (Bellman-function counterexample: scalar testing fails for Haar multipliers when p ≠ 2)",
+    "reason": "never published; cited only as 'unpublished manuscript' by Vuorinen (2016) and Alexis et al. (2025); no DOI, arXiv id or public copy"
+   }
+  ]
+ },
+ "N012": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/tran/6460",
+    "label": "P. Ivanisvili, N. Osipov, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Trans. Amer. Math. Soc. 368 (2016); BMO class: Bellman function = minimal locally concave solution",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/tran/2016-368-05/S0002-9947-2015-06460-5/",
+    "title": "Bellman function for extremal problems in BMO",
+    "ok": true,
+    "overlap": 0.5,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1016/j.aim.2015.11.048",
+    "label": "D. Stolyarov, P. Zatitskiy, Adv. Math. 291 (2016); general theory of locally concave functions",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870816000050",
+    "title": "Theory of locally concave functions and its applications to sharp estimates of integral functionals",
+    "ok": true,
+    "overlap": 0.44,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4171/mems/30",
+    "label": "P. Ivanisvili, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Mem. Eur. Math. Soc. (2026); Bellman functions on simple non-convex plane domains",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://ems.press/books/mems/325",
+    "title": "Bellman Functions on Simple Non-Convex Domains in the Plane",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N013": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s11854-016-0038-4",
+    "label": "C. Liaw, S. Treil, J. Anal. Math. 130 (2016); related: Clark model for rank-one perturbations of singular unitaries",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s11854-016-0038-4",
+    "title": "Clark model in the general situation",
+    "ok": true,
+    "overlap": 0.5,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/978-3-319-51593-9_4",
+    "label": "C. Liaw, S. Treil, AWM Ser. (Springer, 2017); related: rank-one perturbations via two-weight Cauchy transforms",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/978-3-319-51593-9_4",
+    "title": "Singular Integrals, Rank One Perturbations and Clark Model in General Situation",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N015": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2609.28311",
+    "label": "A. Agazzi, K. Astala, R. Bañuelos, et al., unrefereed 2026 preprint; claims a solution",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2609.28311",
+    "title": "Sharp Higher Integrability Theory, Part I: The $L^p$-norm of the Beurling--Ahlfors transform",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1090/s0002-9947-08-04537-6",
+    "label": "R. Bañuelos, P. Janakiraman, Trans. Amer. Math. Soc. 360 (2008); best refereed bound ‖B‖_p ≤ 1.575(p*−1)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/tran/2008-360-07/S0002-9947-08-04537-6/",
+    "title": "$L^p$--bounds for the Beurling--Ahlfors transform",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2608.23388",
+    "label": "A. Guerra, arXiv preprint (2026); quasiconvexity on symmetric matrices only",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2608.23388",
+    "title": "Quasiconvexity of the Burkholder function on symmetric matrices",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.6,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N016": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2609.28311",
+    "label": "A. Agazzi, K. Astala, R. Bañuelos, et al., unrefereed 2026 preprint; claims the sharp norm by quasiconvexity, bypassing this question",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2609.28311",
+    "title": "Sharp Higher Integrability Theory, Part I: The $L^p$-norm of the Beurling--Ahlfors transform",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.22,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1512/iumj.2003.52.2218",
+    "label": "R. Bañuelos, P. J. Méndez-Hernández, Indiana Univ. Math. J. 52 (2003); space-time Brownian motion approach",
+    "crossref": "ok",
+    "status": "200",
+    "final": "http://www.iumj.indiana.edu/IUMJ/fulltext.php?artid=2218&year=2003&volume=52",
+    "title": "Space-time Brownian motion and the Beurling-Ahlfors transform",
+    "ok": true,
+    "overlap": 0.57,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1090/s0002-9947-08-04537-6",
+    "label": "R. Bañuelos, P. Janakiraman, Trans. Amer. Math. Soc. 360 (2008); space-time martingales give 1.575(p*−1)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/tran/2008-360-07/S0002-9947-08-04537-6/",
+    "title": "$L^p$--bounds for the Beurling--Ahlfors transform",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N017": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1215/00127094-2826690",
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, Duke Math. J. 163 (2014); Hilbert transform, p = 2 solved",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-163/issue-15/Two-weight-inequality-for-the-Hilbert-transform--A-real/10.1215/00127094-2826690.full",
+    "title": "Two-weight inequality for the Hilbert transform: A real variable characterization, I",
+    "ok": true,
+    "overlap": 0.29,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/1312.6163",
+    "label": "M. Lacey, B. Wick, arXiv preprint (2013, rev. 2016); Riesz transforms with uniformly full-dimensional weights",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1312.6163",
+    "title": "Two Weight Inequalities for Riesz Transforms: Uniformly Full Dimension Weights",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.62,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1112/jlms.70385",
+    "label": "M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Lond. Math. Soc. 113 (2026); doubling measures: quadratic T1, scalar T1 fails for p ≠ 2",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms.70385",
+    "title": "The scalar\n                    <i>T</i>\n                    1 theorem for pairs of doubling measures fails for Riesz transforms when\n                    <i>p</i>\n                    not 2",
+    "ok": true,
+    "overlap": 0.44,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N019": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/1003.1596",
+    "label": "F. Nazarov, S. Treil, A. Volberg, arXiv preprint (2010); pivotal condition for H with general measures",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1003.1596",
+    "title": "Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.12,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.aim.2016.06.021",
+    "label": "S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps (absolutely continuous weights)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870816308313",
+    "title": "Entropy conditions in two weight inequalities for singular integral operators",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1112/plms.12136",
+    "label": "T. Hytönen, Proc. Lond. Math. Soc. 117 (2018); testing characterization for H with general measures",
+    "crossref": "ok",
+    "status": "403",
+    "final": "http://doi.wiley.com/10.1112/plms.12136",
+    "title": "The two-weight inequality for the Hilbert transform with general measures",
+    "ok": true,
+    "overlap": 0.43,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N020": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2610.35949",
+    "label": "Y. Zhou, unrefereed 2026 preprint; claims a solution",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.35949",
+    "title": "The Separated Orlicz Bump Theorem in $L^2$",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1090/proc/15712",
+    "label": "A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/proc/2022-150-03/S0002-9939-2021-15712-2/",
+    "title": "On separated bump conditions for Calderón-Zygmund operators",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.aim.2016.06.021",
+    "label": "S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps with penalty α² (the claim lowers it to α)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870816308313",
+    "title": "Entropy conditions in two weight inequalities for singular integral operators",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N021": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2610.35949",
+    "label": "Y. Zhou, unrefereed 2026 preprint; claims the conclusion without the ε-restriction",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.35949",
+    "title": "The Separated Orlicz Bump Theorem in $L^2$",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1090/proc/15712",
+    "label": "A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/proc/2022-150-03/S0002-9939-2021-15712-2/",
+    "title": "On separated bump conditions for Calderón-Zygmund operators",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N023": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s12220-019-00301-4",
+    "label": "S. Zbarsky, J. Geom. Anal. 31 (2021); proves n = 1, 2 for all p and all symmetric convex K",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s12220-019-00301-4",
+    "title": "Lower Bounds and Fixed Points for the Centered Hardy–Littlewood Maximal Operator",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.crma.2019.03.003",
+    "label": "P. Ivanisvili, S. Zbarsky, C. R. Math. Acad. Sci. Paris 357 (2019); n = 1, explicit bound for 1 < p < 2",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.1016/j.crma.2019.03.003/",
+    "title": "Centered Hardy–Littlewood maximal operator on the real line: Lower bounds",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jmaa.2020.123928",
+    "label": "F. J. Pérez Lázaro, J. Math. Anal. Appl. 486 (2020); n = 1, all p, explicit ε_p",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022247X20300901",
+    "title": "Lower bounds for the centered Hardy-Littlewood maximal operator on the real line",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N026": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.2140/apde.2018.11.2089",
+    "label": "F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018); equal up to an absolute factor; exact equality without weights",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://msp.org/apde/2018/11-8/p07.xhtml",
+    "title": "On weak weighted estimates of the martingale transform and a dyadic shift",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/978-3-030-14640-5_11",
+    "label": "A. Reznikov, A. Volberg, Trends in Mathematics (Birkhäuser, 2019); exact coincidence, unweighted case",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/978-3-030-14640-5_11",
+    "title": "The Weak Type Estimates of Two Different Martingale Transforms Coincide",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N028": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/s0002-9939-2012-11474-1",
+    "label": "M. C. Reguera, J. Scurry, Proc. Amer. Math. Soc. 141 (2013); H bounded but M unbounded: two-weight boundedness is lost",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/proc/2013-141-05/S0002-9939-2012-11474-1/",
+    "title": "On joint estimates for maximal functions and singular integrals on weighted spaces",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2603.08446",
+    "label": "J. M. Conde Alonso, E. Lorist, G. Rey, arXiv preprint (2026); cancellative sparse forms recover H^p information",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2603.08446",
+    "title": "Cancellative sparse domination",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.67,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2611.29784",
+    "label": "K. Domelevo, S. Petermichl, arXiv preprint (2026); 2×2 matrix weights: sharp order Q(1+log Q)^{1/2}, below the convex-body Q^{3/2}",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.29784",
+    "title": "A surprising bound for the $2\\times2$ matrix weighted martingale multiplier",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N032": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2608.24802",
+    "label": "A. Laukkarinen, E. Lorist, unrefereed 2026 preprint; proves the sparse-form version",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2608.24802",
+    "title": "Sparse domination implies convex body domination",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.2,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jmaa.2023.127565",
+    "label": "T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022247X23005681",
+    "title": "Some remarks on convex body domination",
+    "ok": true,
+    "overlap": 0.6,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N037": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/memo/1634",
+    "label": "D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/memo/1634/",
+    "title": "The Measures with 𝐿²-Bounded Riesz Transform and the Painlevé Problem",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s11854-018-0075-2",
+    "label": "D. Girela-Sarrión, J. Anal. Math. 137 (2019); upper bound by the β₂-energy for all m",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s11854-018-0075-2",
+    "title": "Geometric conditions for the L2-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in ℝd",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.aim.2018.09.025",
+    "label": "B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018); all m: bounded Mattila–Preiss kernels imply finite energy",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870818303633",
+    "title": "The measures with an associated square function operator bounded in L2",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N040": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2509.02882",
+    "label": "C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (v1's 1/4 claim withdrawn)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2509.02882",
+    "title": "Improved Power Laws for the Favard Length Problem in All Dimensions",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": [
+   {
+    "paper": "Y. Lin, Lean 4/Mathlib formalization claiming Fav(K_n) ≤ C n^{-0.2500912} (2026)",
+    "reason": "no paper, DOI or arXiv id: the claim exists only in a public code repository (link omitted under the project's naming rule); the only registry record (PALOMAR-2026-09-24-000001, also indexed by a preprint aggregator) covers just the weaker stage 'every exponent below 1/4', not the claimed bound"
+   }
+  ]
+ },
+ "N044": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2610.32922",
+    "label": "C. Grigoriadis, M. Paparizos, G. Psaromiligkos, unrefereed 2026 preprint; claims a direct proof",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.32922",
+    "title": "A direct proof of the equivalence of the A2 and the Helson--Szego conditions",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N046": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.83295/x64v-efgw",
+    "label": "'Riesz transforms and uniform rectifiability in higher codimension', unrefereed 2026 preprint; claims a solution",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://hub.valency.io/works/W_q2qhqrpk_v1",
+    "title": "Riesz transforms and uniform rectifiability in higher codimension",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4171/jems/487",
+    "label": "A. Mas, X. Tolsa, J. Eur. Math. Soc. 16 (2014); all n, assuming the ρ-variation of the Riesz transform is bounded",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://ems.press/journals/jems/articles/11824",
+    "title": "Variation for the Riesz transform and uniform rectifiability",
+    "ok": true,
+    "overlap": 0.6,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1137/25M1804054",
+    "label": "X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the problem as open just before the claim",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://epubs.siam.org/doi/10.1137/25M1804054",
+    "title": "Interactions between Quantitative Rectifiability, Singular Integrals, and Boundary Value Problems for Harmonic Functions",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N049": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.jfa.2017.12.013",
+    "label": "H. Martikainen, M. Mourgoglou, X. Tolsa, J. Funct. Anal. 274 (2018); unbuffered testing in a range beyond duality",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S002212361830017X",
+    "title": "Improved Cotlar's inequality in the context of local Tb theorems",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2610.40135",
+    "label": "A. Merlo, M. Mourgoglou, C. Puliatti, arXiv preprint (2026); maximal truncations for all p, q; full unbuffered range left open",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.40135",
+    "title": "Local $Tb$ theorems with applications to the Neumann problem and caloric measure",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N052": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.5186/aasfm.2015.4055",
+    "label": "L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://afm.journal.fi/article/view/135582",
+    "title": "Non-existence of reflectionless measures for the s-Riesz transform when 0 &lt; s &lt; 1",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/978-3-319-09477-9_15",
+    "label": "B. Jaye, F. Nazarov, Lecture Notes in Math. 2116 (2014); (b) for s = 1",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/978-3-319-09477-9_15",
+    "title": "Reflectionless Measures and the Mattila-Melnikov-Verdera Uniform Rectifiability Theorem",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2609.32179",
+    "label": "L. Chen, H. Liu, H. Liu, arXiv preprint (2026); (b) in two special classes",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2609.32179",
+    "title": "Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N058": {
+  "file": "out_partial_1.json",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "(none)",
+    "reason": "the block names no paper giving a direct proof: none of the 9 works citing P110 does, and Mattila's 2023 survey presents the implications only through the energy characterization"
+   }
+  ]
+ },
+ "N065": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00041-022-09979-7",
+    "label": "L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the 8/3 identity open",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00041-022-09979-7",
+    "title": "Local Maxima of White Noise Spectrograms and Gaussian Entire Functions",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N067": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00041-022-09979-7",
+    "label": "L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00041-022-09979-7",
+    "title": "Local Maxima of White Noise Spectrograms and Gaussian Entire Functions",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N076": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1002/cpa.21800",
+    "label": "S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://onlinelibrary.wiley.com/doi/10.1002/cpa.21800",
+    "title": "Gaussian Complex Zeros on the Hole Event: The Emergence of a Forbidden Region",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s00365-018-9418-6",
+    "label": "S. Ghosh, A. Nishry, Constr. Approx. 48 (2018); α ∈ (4/3, 2), point probabilities",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00365-018-9418-6",
+    "title": "Point Processes, Hole Events, and Large Deviations: Random Complex Zeros and Coulomb Gases",
+    "ok": true,
+    "overlap": 0.09,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s00220-008-0646-7",
+    "label": "F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008); exponents only (up to r^{±ε})",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00220-008-0646-7",
+    "title": "The Jancovici–Lebowitz–Manificat Law for Large Fluctuations of Random Complex Zeroes",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N079": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2403.19380",
+    "label": "A. Nishry, E. Paquette, unrefereed preprint (2024); claims a positive answer for critical-regular coefficients",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2403.19380",
+    "title": "The image of random analytic functions: coverage of the complex plane via branching processes",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N084": {
+  "file": "out_partial_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2609.11444",
+    "label": "Z. Wang, unrefereed 2026 preprint; claims Φ_n(β) ≍ (log β)^{1−n}",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2609.11444",
+    "title": "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1080/03605300802038577",
+    "label": "D. Mangoubi, Comm. Partial Differential Equations 33 (2008); eigenfunctions: ratio ≳ λ^{−(n−1)/2}",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.tandfonline.com/doi/abs/10.1080/03605300802038577",
+    "title": "Local Asymmetry and the Inner Radius of Nodal Domains",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N092": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00220-020-03826-w",
+    "label": "Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits on manifolds without self-focal points (reading (i), with Nazarov–Sodin)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00220-020-03826-w",
+    "title": "Local Universality for Zeros and Critical Points of Monochromatic Random Waves",
+    "ok": true,
+    "overlap": 0.38,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.2140/tunis.2021.3.481",
+    "label": "M. Ingremeau, Tunis. J. Math. 3 (2021) — local weak limits of eigenfunctions (conditional results, reading (ii))",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://msp.org/tunis/2021/3-3/p03.xhtml",
+    "title": "Local weak limits of Laplace eigenfunctions",
+    "ok": true,
+    "overlap": 0.8,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jde.2022.05.023",
+    "label": "Á. Romaniega, A. Sartori, J. Differential Equations 333 (2022) — nodal counts for monochromatic waves satisfying the random wave model (conditional)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022039622003552",
+    "title": "Nodal set of monochromatic waves satisfying the Random Wave Model",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N093": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1214/22-AOP1594",
+    "label": "H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-51/issue-1/Existence-of-an-unbounded-nodal-hypersurface-for-smooth-Gaussian-fields/10.1214/22-AOP1594.full",
+    "title": "Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension d≥3",
+    "ok": true,
+    "overlap": 0.5,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1214/aop/1041903201",
+    "label": "K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance: level lines are bounded a.s.",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-24/issue-4/Boundedness-of-level-lines-for-two-dimensional-random-fields/10.1214/aop/1041903201.full",
+    "title": "Boundedness of level lines for two-dimensional random fields",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/s10240-017-0093-0",
+    "label": "V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://pmihes.centre-mersenne.org/articles/10.1007/s10240-017-0093-0/",
+    "title": "Percolation of random nodal lines",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N094": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1214/23-AOP1672",
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-52/issue-3/A-central-limit-theorem-for-the-number-of-excursion-set/10.1214/23-AOP1672.full",
+    "title": "A central limit theorem for the number of excursion set components of Gaussian fields",
+    "ok": true,
+    "overlap": 0.12,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1214/23-AIHP1430",
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025) — covariance formula; variance asymptotic to σ²R^d",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-61/issue-1/A-covariance-formula-for-the-number-of-excursion-set-components/10.1214/23-AIHP1430.full",
+    "title": "A covariance formula for the number of excursion set components of Gaussian fields and applications",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1063/5.0018588",
+    "label": "F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020) — random spherical harmonics: variance at least a power of the degree (lower bound only)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://pubs.aip.org/jmp/article/61/12/123302/317993/Fluctuations-in-the-number-of-nodal-domains",
+    "title": "Fluctuations in the number of nodal domains",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N095": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1093/imrn/rny277",
+    "label": "R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://academic.oup.com/imrn/article/2020/23/9769/5233361",
+    "title": "Exponential Concentration for Zeroes of Stationary Gaussian Processes",
+    "ok": true,
+    "overlap": 0.83,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1214/23-AIHP1366",
+    "label": "H. H. Nguyen, O. Zeitouni, Ann. Inst. Henri Poincaré Probab. Stat. 60 (2024) — exponential concentration for roots of random trigonometric polynomials",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-60/issue-2/Exponential-concentration-for-the-number-of-roots-of-random-trigonometric/10.1214/23-AIHP1366.full",
+    "title": "Exponential concentration for the number of roots of random trigonometric polynomials",
+    "ok": true,
+    "overlap": 0.86,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1214/25-AIHP1574",
+    "label": "M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-62/issue-3/Concentration-for-the-nodal-component-count-of-Gaussian-Laplace-eigenfunctions/10.1214/25-AIHP1574.full",
+    "title": "Concentration for the nodal component count of Gaussian Laplace eigenfunctions",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N097": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2611.33801",
+    "label": "I. Kukavica, Q. Xu, unrefereed 2026 preprint — claims a negative answer: real planar solutions decaying like exp(−c|x|√log|x|)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.33801",
+    "title": "The sharp logarithmic loss in vanishing order for real planar Schrödinger equations",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.22,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N098": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2608.00802",
+    "label": "R. L. Frank, P. Ivanisvili, unrefereed 2026 preprint — claims counterexamples for n ≥ 3 with decay exp(−c|x|^{4/3}), optimal by Meshkov",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2608.00802",
+    "title": "Counterexamples to the Landis conjecture in dimensions three and higher",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.17,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N100": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1002/cpa.22025",
+    "label": "X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://onlinelibrary.wiley.com/doi/10.1002/cpa.22025",
+    "title": "Unique Continuation at the Boundary for Harmonic Functions in <i>C</i><sup>1</sup> Domains and Lipschitz Domains with Small Constant",
+    "ok": true,
+    "overlap": 0.5,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1063/5.0227056",
+    "label": "Y. Cai, J. Math. Phys. 66 (2025) — quasiconvex Lipschitz domains (divergence-form operators)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://pubs.aip.org/jmp/article/66/2/021502/3333682/Unique-continuation-at-the-boundary-for-divergence",
+    "title": "Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains",
+    "ok": true,
+    "overlap": 0.44,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1112/blms.70356",
+    "label": "S. Vita, Bull. Lond. Math. Soc. 58 (2026) — planar chord-arc domains (hence planar Lipschitz domains)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/blms.70356",
+    "title": "Boundary unique continuation in planar domains by conformal mapping",
+    "ok": true,
+    "overlap": 0.29,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N101": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://aixiv.online/abs/2611.01240",
+    "label": "T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution",
+    "status": "200",
+    "final": "https://aixiv.online/abs/2611.01240",
+    "title": "",
+    "ok": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2611.21470",
+    "label": "F. Xue, unrefereed 2026 preprint (about 430 pp.) — claims a solution",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.21470",
+    "title": "A proof of the Reinhardt conjecture",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.5281/zenodo.24268922",
+    "label": "L. Schmutz, unrefereed 2026 preprint (Zenodo) — claims a solution",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://zenodo.org/records/24268922",
+    "title": "A proof of the Reinhardt conjecture",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N104": {
+  "file": "out_partial_2.json",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named: no paper attempts to derive the sharp κ-concave inequality from the dimension-free one",
+    "reason": "the block calls this a methodological question with no definite answer: both inequalities are theorems (Bobkov–Nazarov, the source; independently M. Fradelizi, Electron. J. Probab. 14 (2009), https://doi.org/10.1214/EJP.v14-695, Crossref-checked, curl 200), and no later paper discusses such a derivation; Fradelizi is an independent proof, not a derivation, so it is not listed as a ref"
+   }
+  ]
+ },
+ "N106": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.83295/35f2-3xu3",
+    "label": "'The symmetric Mahler conjecture and its equality cases', unrefereed 2026 preprint with Lean 4 formalization — claims all dimensions, equality only for Hanner polytopes",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://hub.valency.io/works/W_s23t58km_v1",
+    "title": "The symmetric Mahler conjecture and its equality cases",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1215/00127094-2019-0072",
+    "label": "H. Iriyeh, M. Shibata, Duke Math. J. 169 (2020) — proves the case n = 3",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-169/issue-6/Symmetric-Mahlers-conjecture-for-the-volume-product-in-the-3/10.1215/00127094-2019-0072.full",
+    "title": "Symmetric Mahler’s conjecture for the volume product in the 3-dimensional case",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N107": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00222-025-01342-z",
+    "label": "E. Milman, S. Shabelman, A. Yehudayoff, Invent. Math. 241 (2025) — n ≥ 3: I²K = cK only for ellipsoids, IK = cK only for balls",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00222-025-01342-z",
+    "title": "Fixed and periodic points of the intersection body operator",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2607.09412",
+    "label": "S. Spektor, arXiv preprint (2026) — quantitative stability near the ball; the global case m ≥ 3 stays open",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2607.09412",
+    "title": "Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two--dimensional degeneracy",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.36,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N121": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2611.11635",
+    "label": "S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.11635",
+    "title": "The sharp bound on the distance between the centers of mass of a convex body and its boundary",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.11,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N125": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.2140/pjm.1973.44.117",
+    "label": "W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://msp.org/pjm/1973/44-1/p11.xhtml",
+    "title": "Differential inequalities and local valency",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/S1385-7258(71)80003-3",
+    "label": "R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — at most 3(n−1) + 4r zeros in a disc of radius r (|λ_k| ≤ 1)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S1385725871800033",
+    "title": "On the number of zeros of general exponential polynomials",
+    "ok": true,
+    "overlap": 0.2,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/BF02259625",
+    "label": "A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum",
+    "crossref": "ok",
+    "status": "302",
+    "final": "http://link.springer.com/10.1007/BF02259625",
+    "title": "Generalized Rolle theorem in ℝ n and ℂ",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N128": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00220-023-04752-3",
+    "label": "A. Sartori, Comm. Math. Phys. 402 (2023) — refereed proof of Nazarov's theorem (R(Λ) < ∞, DΛ a Λ(p)-system): log-integrability for p > 4",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00220-023-04752-3",
+    "title": "Asymptotic Nodal Length and Log-Integrability of Toral Eigenfunctions",
+    "ok": true,
+    "overlap": 0.17,
+    "flag_title": true
+   },
+   {
+    "url": "https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex",
+    "label": "F. Nazarov, unpublished 1995 preprint (archived copy) — DΛ a Λ(p)-system case; Hadamard gaps: all powers of log|f| integrable",
+    "status": "200",
+    "final": "https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex",
+    "title": "",
+    "ok": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N143": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2606.08183",
+    "label": "A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2606.08183",
+    "title": "Effective quasianalytic Remez inequalities on tame sets",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N144": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2606.08183",
+    "label": "A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2606.08183",
+    "title": "Effective quasianalytic Remez inequalities on tame sets",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N145": {
+  "file": "out_partial_2.json",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named",
+    "reason": "the block found no work estimating the Bang degree under composition; Rainer (arXiv:2606.08183) does not treat it"
+   }
+  ]
+ },
+ "N147": {
+  "file": "out_partial_2.json",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named",
+    "reason": "the block found no literature; its only evidence is its own remark on the untruncated atomic case"
+   }
+  ]
+ },
+ "N148": {
+  "file": "out_partial_2.json",
+  "refs": [],
+  "unresolved": [
+   {
+    "paper": "none named",
+    "reason": "the block found no constructive or sharp form of Beurling's theorem; Rainer's 2026 Remez inequalities (arXiv:2606.08183, arXiv:2610.21725) concern Denjoy–Carleman classes, not the Bernstein classes in question"
+   }
+  ]
+ },
+ "N149": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00365-013-9197-z",
+    "label": "M. Lukic, Constr. Approx. 38 (2013) — disproves Simon's OPUC conjecture, which the question imitates",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00365-013-9197-z",
+    "title": "On a Conjecture for Higher-Order Szegő Theorems",
+    "ok": true,
+    "overlap": 0.2,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s00220-003-0924-3",
+    "label": "A. Laptev, S. Naboko, O. Safronov, Comm. Math. Phys. 241 (2003) — Jacobi matrices: sufficient conditions (analogues of Σm_k = 1, 2)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00220-003-0924-3",
+    "title": "On New Relations Between Spectral Properties of Jacobi Matrices and Their Coefficients",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jfa.2005.04.016",
+    "label": "S. Kupin, J. Funct. Anal. 227 (2005) — Jacobi sum rules of special form (analogues of Σm_k = 1, 2)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022123605001965",
+    "title": "Spectral properties of Jacobi matrices and sum rules of special form",
+    "ok": true,
+    "overlap": 0.57,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N150": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00222-010-0234-2",
+    "label": "N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — Toeplitz-kernel approach to Beurling–Malliavin theory; BM1 remains a necessary step for BM2",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00222-010-0234-2",
+    "title": "Beurling-Malliavin theory for Toeplitz kernels",
+    "ok": true,
+    "overlap": 0.8,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N153": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2611.12830",
+    "label": "T. Zhang, unrefereed 2026 preprint — claims the conjecture in every degree (computer-assisted for 4 ≤ n ≤ 255; n = 3 via Dahlke)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.12830",
+    "title": "A proof of the Erdős-Herzog-Piranian lemniscate conjecture",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.2,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2512.12455",
+    "label": "T. Tao, arXiv preprint (2025; J. Anal. Math., to appear) — proves the conjecture for all sufficiently large n",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2512.12455",
+    "title": "The maximal length of the Erdős--Herzog--Piranian lemniscate in high degree",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.5281/zenodo.20318611",
+    "label": "B. E. Dahlke, unrefereed 2026 preprint (Zenodo) — the case n = 3",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://zenodo.org/records/20318611",
+    "title": "The Cubic Erdős–Herzog–Piranian Lemniscate Inequality",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N157": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.2140/apde.2018.11.467",
+    "label": "L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29; d = 3: restricted strong type for p < 13/12",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://msp.org/apde/2018/11-2/p05.xhtml",
+    "title": "Radial Fourier multipliers in ℝ3 and\nℝ4",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N158": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2611.30274",
+    "label": "X. Wang, arXiv preprint (2026) — exposition of the claimed proof",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.30274",
+    "title": "OpenAI's proof of the local smoothing conjecture: A harmonic analytic perspective",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.12,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.4007/annals.2020.192.2.6",
+    "label": "L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — proves d = 2 (sharp cone square function estimate)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-mathematics/volume-192/issue-2/A-sharp-square-function-estimate-for-the-cone-in-mathbbR3/10.4007/annals.2020.192.2.6.full",
+    "title": "A sharp square function estimate for the cone in $\\mathbb{R}^3$",
+    "ok": true,
+    "overlap": 0.83,
+    "flag_title": false
+   }
+  ],
+  "unresolved": [
+   {
+    "paper": "'Local smoothing for the Euclidean wave equation', unrefereed 2026 preprint",
+    "reason": "no DOI or arXiv id; the only copy is at a URL that names a company, which the writing rule excludes"
+   }
+  ]
+ },
+ "N159": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.4007/annals.2020.192.2.6",
+    "label": "L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — sharp cone square function estimate; with Mockenhaupt's reduction gives (a) for d = 2",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-mathematics/volume-192/issue-2/A-sharp-square-function-estimate-for-the-cone-in-mathbbR3/10.4007/annals.2020.192.2.6.full",
+    "title": "A sharp square function estimate for the cone in $\\mathbb{R}^3$",
+    "ok": true,
+    "overlap": 0.83,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1090/S0002-9939-1993-1098404-6",
+    "label": "G. Mockenhaupt, Proc. Amer. Math. Soc. 117 (1993) — reduces the cone multiplier bound to the square function estimate",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/proc/1993-117-01/S0002-9939-1993-1098404-6/",
+    "title": "A note on the cone multiplier",
+    "ok": true,
+    "overlap": 0.67,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4007/annals.2015.182.1.9",
+    "label": "J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) — decoupling for the cone; with the Garrigós–Seeger reduction gives (a) for p < 2(d+1)/(d+3), d ≥ 3",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://annals.math.princeton.edu/2015/182-1/p09",
+    "title": "The proof of the l^2 Decoupling Conjecture",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N162": {
+  "file": "out_partial_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.jat.2023.105863",
+    "label": "V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0021904523000011",
+    "title": "The Lebesgue constants for Leja points are subexponential",
+    "ok": true,
+    "overlap": 0.2,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jat.2011.02.001",
+    "label": "J.-P. Calvi, V. M. Phung, J. Approx. Theory 163 (2011) — polynomial bound on the unit disk",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0021904511000232",
+    "title": "On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation",
+    "ok": true,
+    "overlap": 0.22,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2607.01836",
+    "label": "C. Pouchol, arXiv preprint (2026) — universal lower bound in ℂ; improved polynomial bounds on finite unions of intervals",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2607.01836",
+    "title": "Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.42,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N163": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2503.15733",
+    "label": "G. Cassese, J. P. G. Ramos, arXiv:2503.15733 (2025 preprint); Schwartz-convergent formulas for dense even supercritical pairs",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2503.15733",
+    "title": "On the regularity of Fourier interpolation formulas",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N165": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1088/1361-6544/acc2a6",
+    "label": "H. Choi, Nonlinearity 36 (2023); single-exponential gradient bound on ℝ², so the double exponential is not sharp",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://iopscience.iop.org/article/10.1088/1361-6544/acc2a6",
+    "title": "Global well-posedness of slightly supercritical SQG equations and gradient estimate",
+    "ok": true,
+    "overlap": 0.12,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N170": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1080/03605302.2020.1768542",
+    "label": "N. Alibaud, B. Andreianov, A. Ouédraogo, Comm. Partial Differential Equations 45 (2020); uniqueness of kinetic (entropy) solutions with L¹ data",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.tandfonline.com/doi/full/10.1080/03605302.2020.1768542",
+    "title": "Nonlocal dissipation measure and <i>L</i><sup>1</sup> kinetic theory for fractional conservation laws",
+    "ok": true,
+    "overlap": 0.12,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1512/iumj.2009.58.3505",
+    "label": "H. Dong, D. Du, D. Li, Indiana Univ. Math. J. 58 (2009); critical case globally well-posed for H^{1/2} data",
+    "crossref": "ok",
+    "status": "200",
+    "final": "http://www.iumj.indiana.edu/IUMJ/fulltext.php?artid=3505&year=2009&volume=58",
+    "title": "Finite time singularities and global well-posedness for fractal Burgers equations",
+    "ok": true,
+    "overlap": 0.11,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jde.2009.03.028",
+    "label": "C. Miao, G. Wu, J. Differential Equations 247 (2009); global well-posedness in critical Besov spaces",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022039609001454",
+    "title": "Global well-posedness of the critical Burgers equation in critical Besov spaces",
+    "ok": true,
+    "overlap": 0.75,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N177": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2607.22306",
+    "label": "A. Czemerinski, A. Mikheyenko, N. Tannas, ..., arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2607.22306",
+    "title": "Gelfand-type problem for turbulent jets: sharp $L^\\infty$ bound on extremal solutions",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.1,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N185": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2610.38964",
+    "label": "J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.38964",
+    "title": "Dice enterprises and polynomial approximation: uniform query tails",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.29,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N186": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2610.38964",
+    "label": "J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.38964",
+    "title": "Dice enterprises and polynomial approximation: uniform query tails",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1214/105051604000000549",
+    "label": "S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-applied-probability/volume-15/issue-1A/Fast-simulation-of-new-coins-from-old/10.1214/105051604000000549.full",
+    "title": "Fast simulation of new coins from old",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N188": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2308.11399",
+    "label": "B. Bárány, A. Käenmäki, A. Pyörälä, ..., arXiv:2308.11399 (2023 preprint); Hausdorff-dimension version for every λ ≠ 0, overlaps allowed",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2308.11399",
+    "title": "Scaling limits of self-conformal measures",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.4007/annals.2019.189.2.1",
+    "label": "P. Shmerkin, Ann. of Math. 189 (2019); L^q-dimension version for homogeneous self-similar measures",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://annals.math.princeton.edu/2019/189-2/p01",
+    "title": "On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions",
+    "ok": true,
+    "overlap": 0.38,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4007/annals.2012.175.3.1",
+    "label": "M. Hochman, P. Shmerkin, Ann. of Math. 175 (2012); Hausdorff-dimension version under separation",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://annals.math.princeton.edu/2012/175-3/p01",
+    "title": "Local entropy averages and projections of fractal measures",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N193": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.aim.2019.06.031",
+    "label": "A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870819303147",
+    "title": "Measurable versions of the Lovász Local Lemma and measurable graph colorings",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1214/16-aop1094",
+    "label": "M. Rahman, B. Virág, Ann. Probab. 45 (2017); FIID independent sets have density ≤ (1 + o(1)) ln d/d, giving the matching lower bound",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-45/issue-3/Local-algorithms-for-independent-sets-are-half-optimal/10.1214/16-AOP1094.full",
+    "title": "Local algorithms for independent sets are half-optimal",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1017/fms.2016.14",
+    "label": "C. T. Conley, A. S. Marks, R. D. Tucker-Drob, Forum Math. Sigma 4 (2016); measurable Brooks theorem, so χ_IID(T_3) = 3",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/brooks-theorem-for-measurable-colorings/6EA19B7FC3E3CA0E3500437C0D2385F7",
+    "title": "BROOKS’ THEOREM FOR MEASURABLE COLORINGS",
+    "ok": true,
+    "overlap": 0.75,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N194": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.5281/zenodo.23309993",
+    "label": "A. Ferudun, unrefereed 2026 preprint; claims a negative answer (explicit counterexample)",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://zenodo.org/records/23309994",
+    "title": "A Cayley Graph with Chromatic Number Three and No Invariant Random Three-Coloring",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N196": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.4171/ggd/395",
+    "label": "E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://ems.press/journals/ggd/articles/14727",
+    "title": "Invariant random perfect matchings in Cayley graphs",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2106.01988",
+    "label": "M. Bowen, G. Kun, M. Sabok, arXiv:2106.01988 (preprint); characterizes bipartite Cayley graphs with FIID perfect matchings, giving further two-ended exceptions",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2106.01988",
+    "title": "Perfect matchings in hyperfinite graphings",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.5,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N197": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s11511-017-0145-9",
+    "label": "J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); exact limit for d ≥ d_0",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/euclid.acta/1502989202",
+    "title": "Maximum independent sets on random regular graphs",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s10955-022-03062-7",
+    "label": "V. Harangi, J. Stat. Phys. 190 (2023); replica-symmetry-breaking upper bounds for 3 ≤ d ≤ 19",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s10955-022-03062-7",
+    "title": "Improved Replica Bounds for the Independence Ratio of Random Regular Graphs",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1002/rsa.20547",
+    "label": "E. Csóka, B. Gerencsér, V. Harangi, ..., Random Structures Algorithms 47 (2015); lower bound 0.4361 for d = 3",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://onlinelibrary.wiley.com/doi/10.1002/rsa.20547",
+    "title": "Invariant Gaussian processes and independent sets on regular graphs of large girth",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N199": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.83295/uqxj-jw3d",
+    "label": "Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; claims a solution",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://hub.valency.io/works/W_gtf8ahr3_v1",
+    "title": "Boundedness and persistence of weakly reversible mass-action systems",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.83295/22ah-eh9h",
+    "label": "Uniform permanence in weakly reversible mass-action systems, unrefereed 2026 preprint; claims classwise permanence, which implies persistence",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://hub.valency.io/works/W_yzdydcxg_v1",
+    "title": "Uniform Permanence in Weakly Reversible Mass-Action Systems",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2610.11679",
+    "label": "E. Feliu, arXiv:2610.11679 (2026 preprint); says these claimed proofs still await validation",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.11679",
+    "title": "Persistence of bounded trajectories in positively transverse reaction networks",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N200": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1137/130928170",
+    "label": "M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://epubs.siam.org/doi/10.1137/130928170",
+    "title": "A Geometric Approach to the Global Attractor Conjecture",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s00285-026-02378-2",
+    "label": "C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00285-026-02378-2",
+    "title": "First-order endotactic reaction networks",
+    "ok": true,
+    "overlap": 0.8,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N201": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1137/130928170",
+    "label": "M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://epubs.siam.org/doi/10.1137/130928170",
+    "title": "A Geometric Approach to the Global Attractor Conjecture",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1007/s00285-026-02378-2",
+    "label": "C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00285-026-02378-2",
+    "title": "First-order endotactic reaction networks",
+    "ok": true,
+    "overlap": 0.8,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N202": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/1501.02860",
+    "label": "G. Craciun, arXiv:1501.02860 (unrefereed preprint, v3 2026); claims a proof",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1501.02860",
+    "title": "Toric Differential Inclusions and a Proof of the Global Attractor Conjecture",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.83295/uqxj-jw3d",
+    "label": "Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; its persistence claim would imply the conjecture",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://hub.valency.io/works/W_gtf8ahr3_v1",
+    "title": "Boundedness and persistence of weakly reversible mass-action systems",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2610.11679",
+    "label": "E. Feliu, arXiv:2610.11679 (2026 preprint); says the claimed proof still awaits validation",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2610.11679",
+    "title": "Persistence of bounded trajectories in positively transverse reaction networks",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N203": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1214/20-aihp1089",
+    "label": "Z. Chase, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021); lower bound Ω̃(n^{3/2})",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-57/issue-2/New-lower-bounds-for-trace-reconstruction/10.1214/20-AIHP1089.full",
+    "title": "New lower bounds for trace reconstruction",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1145/3406325.3451118",
+    "label": "Z. Chase, Proc. STOC 2021; upper bound exp(Õ(n^{1/5}))",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://dl.acm.org/doi/10.1145/3406325.3451118",
+    "title": "Separating words and trace reconstruction",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2607.04073",
+    "label": "A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073 (unrefereed 2026 preprint); quasipolynomial upper bound",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2607.04073",
+    "title": "Quasipolynomial Trace Reconstruction",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N206": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.5281/zenodo.23524863",
+    "label": "T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant, with a formal proof",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://zenodo.org/records/24644680",
+    "title": "The L¹ Poincaré constant of the Hamming cube",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2611.09620",
+    "label": "B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claimed proof",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.09620",
+    "title": "Fourier Positivity and Sharp Poincaré Inequalities on Graphs",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N207": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/1811.05584",
+    "label": "P. Ivanisvili, D. Li, R. van Handel, A. Volberg, arXiv:1811.05584; p = 1 constant strictly below π/2",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1811.05584",
+    "title": "Improving constant in end-point Poincaré inequality on Hamming cube",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.14,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.5281/zenodo.23524863",
+    "label": "T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant at p = 1",
+    "crossref": "ok",
+    "registry": "datacite",
+    "status": "200",
+    "final": "https://zenodo.org/records/24644680",
+    "title": "The L¹ Poincaré constant of the Hamming cube",
+    "ok": true,
+    "overlap": 0.25,
+    "flag_title": true
+   },
+   {
+    "url": "https://arxiv.org/abs/2611.09620",
+    "label": "B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claim for p = 1",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.09620",
+    "title": "Fourier Positivity and Sharp Poincaré Inequalities on Graphs",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N212": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2607.19769",
+    "label": "Y. C. Huang, P. Ivanisvili, arXiv:2607.19769 (unrefereed 2026 preprint); claims the remaining cases",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2607.19769",
+    "title": "The missing two-point inequality in Weissler's conjecture",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N214": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2605.23222",
+    "label": "T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); semi-discrete model, slope 0, small β: uniqueness of global solutions",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2605.23222",
+    "title": "On global solutions to the semidiscrete stochastic heat equation",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N216": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00220-025-05246-0",
+    "label": "S. Junk, H. Lacoin, Comm. Math. Phys. 406 (2025); power-law tail of the partition function, so the left-tail and moment predictions fail",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00220-025-05246-0",
+    "title": "The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase",
+    "ok": true,
+    "overlap": 0.33,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N218": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2512.05424",
+    "label": "C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound up to a log n factor (n = all vertices)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2512.05424",
+    "title": "Convergence rate of $\\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N225": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1214/23-aop1633",
+    "label": "S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-51/issue-5/The-phase-transition-for-planar-Gaussian-percolation-models-without-FKG/10.1214/23-AOP1633.full",
+    "title": "The phase transition for planar Gaussian percolation models without FKG",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1214/23-aop1672",
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024); Question 2 for short-range fields: volume-order variance and CLT",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-52/issue-3/A-central-limit-theorem-for-the-number-of-excursion-set/10.1214/23-AOP1672.full",
+    "title": "A central limit theorem for the number of excursion set components of Gaussian fields",
+    "ok": true,
+    "overlap": 0.12,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1214/23-aihp1430",
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025); random plane wave variance ≤ cR^{7/2}",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-61/issue-1/A-covariance-formula-for-the-number-of-excursion-set-components/10.1214/23-AIHP1430.full",
+    "title": "A covariance formula for the number of excursion set components of Gaussian fields and applications",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N227": {
+  "file": "out_partial_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2609.11444",
+    "label": "Z. Wang, arXiv:2609.11444 (unrefereed 2026 preprint); claims a sharp positivity-set bound that would settle the problem",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2609.11444",
+    "title": "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 0.22,
+    "flag_title": true
+   },
+   {
+    "url": "https://doi.org/10.1353/ajm.2005.0030",
+    "label": "F. Nazarov, L. Polterovich, M. Sodin, Amer. J. Math. 127 (2005); bound c/β^{n−1}, which gives c N^{−2} (exponent d = 2)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F185370&r=1445500",
+    "title": "Sign and area in nodal geometry of Laplace eigenfunctions",
+    "ok": true,
+    "overlap": 0.0,
+    "flag_title": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N001": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.aim.2004.04.013",
+    "label": "A. Melas, The Bellman functions of dyadic-like maximal operators and related inequalities, Adv. Math. 192 (2005)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870804001239",
+    "title": "The Bellman functions of dyadic-like maximal operators and related inequalities",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1090/trans2/226/16",
+    "label": "V. Vasyunin and A. Volberg, Monge–Ampère equation and Bellman optimization of Carleson embedding theorems, Amer. Math. Soc. Transl. (2) 226 (2009)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/trans2/226/16",
+    "title": "Monge-Ampère equation and Bellman optimization of Carleson embedding theorems",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/1411.5408",
+    "label": "J. Lai, The Bellman functions of the Carleson embedding theorem and the Doob's martingale inequality, arXiv:1411.5408 (2014)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1411.5408",
+    "title": "The Bellman functions of the Carleson Embedding Theorem and the Doob's martingale inequality",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N003": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00208-026-03465-x",
+    "label": "M. Bownik and D. Cruz-Uribe, Extrapolation and factorization of matrix weights, Math. Ann. 395 (2026)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00208-026-03465-x",
+    "title": "Extrapolation and factorization of matrix weights",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N007": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/S0002-9939-01-06109-3",
+    "label": "M. Goldberg, Asymptotic properties of the vector Carleson embedding theorem, Proc. Amer. Math. Soc. 130 (2002)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/proc/2002-130-02/S0002-9939-01-06109-3/",
+    "title": "Asymptotic properties of the vector Carleson embedding theorem",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1515/crll.2002.004",
+    "label": "F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)",
+    "crossref": "ok",
+    "status": "202",
+    "final": "https://www.degruyterbrill.com:443/document/doi/10.1515/crll.2002.004/html",
+    "title": "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N008": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1515/crll.2002.004",
+    "label": "F. Nazarov, G. Pisier, S. Treil and A. Volberg, Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts, J. Reine Angew. Math. 542 (2002)",
+    "crossref": "ok",
+    "status": "202",
+    "final": "https://www.degruyterbrill.com:443/document/doi/10.1515/crll.2002.004/html",
+    "title": "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1093/imrn/rnx120",
+    "label": "E. Rydhe, Two more counterexamples to the infinite dimensional Carleson embedding theorem, Int. Math. Res. Not. IMRN 2018",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://academic.oup.com/imrn/article/2018/24/7655/3868066",
+    "title": "Two More Counterexamples to the Infinite Dimensional Carleson Embedding Theorem",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N009": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00039-017-0400-4",
+    "label": "E. Rydhe, Vectorial Hankel operators, Carleson embeddings, and notions of BMOA, Geom. Funct. Anal. 27 (2017)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00039-017-0400-4",
+    "title": "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N011": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/S1061-0022-07-00953-3",
+    "label": "V. Vasyunin and A. Volberg, The Bellman functions for a certain two-weight inequality: a case study, St. Petersburg Math. J. 18 (2007)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/spmj/2007-18-02/S1061-0022-07-00953-3/",
+    "title": "The Bellman functions for a certain two-weight inequality: A case study",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N014": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1215/00127094-2826690",
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-163/issue-15/Two-weight-inequality-for-the-Hilbert-transform--A-real/10.1215/00127094-2826690.full",
+    "title": "Two-weight inequality for the Hilbert transform: A real variable characterization, I",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1215/00127094-2826799",
+    "label": "M. Lacey, Two-weight inequality for the Hilbert transform: a real variable characterization, II, Duke Math. J. 163 (2014)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-163/issue-15/Two-weight-inequality-for-the-Hilbert-transform--A-real/10.1215/00127094-2826799.full",
+    "title": "Two-weight inequality for the Hilbert transform: A real variable characterization, II",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1112/plms.12136",
+    "label": "T. Hytönen, The two-weight inequality for the Hilbert transform with general measures, Proc. Lond. Math. Soc. 117 (2018)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "http://doi.wiley.com/10.1112/plms.12136",
+    "title": "The two-weight inequality for the Hilbert transform with general measures",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N025": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.2140/apde.2020.13.1939",
+    "label": "A. K. Lerner, F. Nazarov and S. Ombrosi, On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture, Anal. PDE 13 (2020)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://msp.org/apde/2020/13-6/p08.xhtml",
+    "title": "On the sharp upper bound related to the weak\nMuckenhoupt–Wheeden conjecture",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/s00209-020-02656-9",
+    "label": "A. Osękowski, Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture, Math. Z. 298 (2021)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00209-020-02656-9",
+    "title": "Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/1711.10578",
+    "label": "P. Ivanisvili and A. Volberg, Martingale transform and square function: some weak and restricted weak sharp weighted estimates, arXiv:1711.10578 (2017)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1711.10578",
+    "title": "Martingale transform and Square function: some weak and restricted weak sharp weighted estimates",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N030": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2402.06961",
+    "label": "K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, arXiv:2402.06961 (2024)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2402.06961",
+    "title": "The matrix $A_2$ conjecture fails, i.e. $3/2&gt;1$",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N035": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1093/imrn/rnx101",
+    "label": "B. Jaye and F. Nazarov, Three revolutions in the kernel are worse than one, Int. Math. Res. Not. IMRN 2018",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://academic.oup.com/imrn/article/2018/23/7305/3858195",
+    "title": "Three Revolutions in The Kernel Are Worse Than One",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.5186/aasfm.2021.4613",
+    "label": "J. Mateu and L. Prat, L^2-bounded singular integrals on a purely unrectifiable set in R^d, Ann. Fenn. Math. 46 (2021)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://afm.journal.fi/article/view/109766",
+    "title": "L^2-bounded singular integrals on a purely unrectifiable set in R^d",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1090/proc/16994",
+    "label": "B. Jaye and M. Vempati, Even singular integral operators that are well behaved on a purely unrectifiable set, Proc. Amer. Math. Soc. 152 (2024)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/proc/2024-152-12/S0002-9939-2024-16994-X/",
+    "title": "Even singular integral operators that are well behaved on a purely unrectifiable set",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N039": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.4310/MRL.2010.v17.n5.a12",
+    "label": "M. Bateman and A. Volberg, An estimate from below for the Buffon needle probability of the four-corner Cantor set, Math. Res. Lett. 17 (2010)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://link.intlpress.com/JDetail/1806604578881695746",
+    "title": "An estimate from below for the Buffon needle probability of the four-corner Cantor set",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N042": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/1108.2319",
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, The two weight inequality for Hilbert transform, coronas, and energy conditions, arXiv:1108.2319 (2011)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/1108.2319",
+    "title": "The Two Weight Inequality for Hilbert Transform, Coronas, and Energy Conditions",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1016/j.jfa.2012.04.019",
+    "label": "M. Lacey, E. Sawyer and I. Uriarte-Tuero, A two weight inequality for the Hilbert transform assuming an energy hypothesis, J. Funct. Anal. 263 (2012)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022123612001802",
+    "title": "A two weight inequality for the Hilbert transform assuming an Energy Hypothesis",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N043": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1215/00127094-2826690",
+    "label": "M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, Two-weight inequality for the Hilbert transform: a real variable characterization, I, Duke Math. J. 163 (2014)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-163/issue-15/Two-weight-inequality-for-the-Hilbert-transform--A-real/10.1215/00127094-2826690.full",
+    "title": "Two-weight inequality for the Hilbert transform: A real variable characterization, I",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1215/00127094-2826799",
+    "label": "M. Lacey, Two-weight inequality for the Hilbert transform: a real variable characterization, II, Duke Math. J. 163 (2014)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-163/issue-15/Two-weight-inequality-for-the-Hilbert-transform--A-real/10.1215/00127094-2826799.full",
+    "title": "Two-weight inequality for the Hilbert transform: A real variable characterization, II",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1112/plms.12136",
+    "label": "T. Hytönen, The two-weight inequality for the Hilbert transform with general measures, Proc. Lond. Math. Soc. 117 (2018)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "http://doi.wiley.com/10.1112/plms.12136",
+    "title": "The two-weight inequality for the Hilbert transform with general measures",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N048": {
+  "file": "out_solved_1.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/memo/1293",
+    "label": "B. Jaye, F. Nazarov, M. C. Reguera and X. Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, Mem. Amer. Math. Soc. 266 (2020), no. 1293",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/memo/1293/",
+    "title": "The Riesz Transform of Codimension Smaller Than One and the Wolff Energy",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N173": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1215/00127094-2020-0064",
+    "label": "S. He, A. Kiselev, Small-scale creation for solutions of the SQG equation, Duke Math. J. 170 (2021)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/duke-mathematical-journal/volume-170/issue-5/Small-scale-creation-for-solutions-of-the-SQG-equation/10.1215/00127094-2020-0064.full",
+    "title": "Small-scale creation for solutions of the SQG equation",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/s00222-024-01285-x",
+    "label": "T. D. Drivas, T. M. Elgindi, I.-J. Jeong, Twisting in Hamiltonian flows and perfect fluids, Invent. Math. 238 (2024)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00222-024-01285-x",
+    "title": "Twisting in Hamiltonian flows and perfect fluids",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N175": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1112/blms.12034",
+    "label": "A. B. Aleksandrov, V. V. Peller, Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals, Bull. London Math. Soc. 49 (2017)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://onlinelibrary.wiley.com/doi/10.1112/blms.12034",
+    "title": "Multiple operator integrals, Haagerup and Haagerup‐like tensor products, and operator ideals",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N176": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.aim.2016.02.030",
+    "label": "A. B. Aleksandrov, F. L. Nazarov, V. V. Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Adv. Math. 295 (2016)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870816000906",
+    "title": "Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1070/IM8876",
+    "label": "A. B. Aleksandrov, V. V. Peller, Functions of perturbed pairs of noncommuting contractions, Izv. Math. 84 (2020)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://www.mathnet.ru/php/archive.phtml?wshow=paper&jrnid=im&paperid=8876&option_lang=eng",
+    "title": "Functions of perturbed pairs of noncommuting contractions",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N184": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.2307/120974",
+    "label": "G. Zhang, A positive solution to the Busemann–Petty problem in R^4, Ann. of Math. 149 (1999)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://www.jstor.org/stable/120974?origin=crossref",
+    "title": "A Positive Solution to the Busemann-Petty Problem in \\Bbb R 4",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.2307/120978",
+    "label": "R. J. Gardner, A. Koldobsky, T. Schlumprecht, An analytic solution to the Busemann–Petty problem on sections of convex bodies, Ann. of Math. 149 (1999)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://www.jstor.org/stable/120978?origin=crossref",
+    "title": "An Analytic Solution to the Busemann-Petty Problem on Sections of Convex Bodies",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N192": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.4007/annals.2014.180.2.7",
+    "label": "M. Hochman, On self-similar sets with overlaps and inverse theorems for entropy, Ann. of Math. 180 (2014)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://annals.math.princeton.edu/2014/180-2/p07",
+    "title": "On self-similar sets with overlaps and inverse theorems for entropy",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N195": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1090/jams/836",
+    "label": "A. Marks, A determinacy approach to Borel combinatorics, J. Amer. Math. Soc. 29 (2016)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://www.ams.org/jams/2016-29-02/S0894-0347-2015-00836-0/",
+    "title": "A determinacy approach to Borel combinatorics",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4171/JEMS/935",
+    "label": "C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, Hyperfiniteness and Borel combinatorics, J. Eur. Math. Soc. 22 (2020)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://ems.press/journals/jems/articles/16619",
+    "title": "Hyperfiniteness and Borel combinatorics",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2106.02013",
+    "label": "G. Kun, The measurable Hall theorem fails for treeings, arXiv:2106.02013 (2021)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2106.02013",
+    "title": "The measurable Hall theorem fails for treeings",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N198": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1214/16-AOP1114",
+    "label": "D. Gamarnik, M. Sudan, Limits of local algorithms over sparse random graphs, Ann. Probab. 45 (2017)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-45/issue-4/Limits-of-local-algorithms-over-sparse-random-graphs/10.1214/16-AOP1114.full",
+    "title": "Limits of local algorithms over sparse random graphs",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1214/16-AOP1094",
+    "label": "M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-45/issue-3/Local-algorithms-for-independent-sets-are-half-optimal/10.1214/16-AOP1094.full",
+    "title": "Local algorithms for independent sets are half-optimal",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N208": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2602.20462",
+    "label": "P. Durcik, P. Ivanisvili, J. Roos, X. Xie, Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent, arXiv:2602.20462 (2026)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2602.20462",
+    "title": "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1016/j.aim.2026.111264",
+    "label": "P. Durcik, P. Ivanisvili, J. Roos, Sharp isoperimetric inequalities on the Hamming cube near the critical exponent, Adv. Math. 503 (2026)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870826004858",
+    "title": "Sharp isoperimetric inequalities on the Hamming cube near the critical exponent",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N220": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.aim.2019.06.031",
+    "label": "A. Bernshteyn, Measurable versions of the Lovász Local Lemma and measurable graph colorings, Adv. Math. 353 (2019)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870819303147",
+    "title": "Measurable versions of the Lovász Local Lemma and measurable graph colorings",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1214/16-AOP1094",
+    "label": "M. Rahman, B. Virág, Local algorithms for independent sets are half-optimal, Ann. Probab. 45 (2017)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/annals-of-probability/volume-45/issue-3/Local-algorithms-for-independent-sets-are-half-optimal/10.1214/16-AOP1094.full",
+    "title": "Local algorithms for independent sets are half-optimal",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.5802/ahl.145",
+    "label": "A. Bernshteyn, Borel fractional colorings of Schreier graphs, Ann. Henri Lebesgue 5 (2022)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://ahl.centre-mersenne.org/articles/10.5802/ahl.145/",
+    "title": "Borel fractional colorings of Schreier graphs",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://math.berkeley.edu/~marks/errata/icm_errata.html",
+    "label": "A. Marks, Erratum to 'Measurable graph combinatorics' (Proc. ICM 2022), author's web page",
+    "status": "200",
+    "final": "https://math.berkeley.edu/~marks/errata/icm_errata.html",
+    "title": "",
+    "ok": true
+   }
+  ],
+  "unresolved": []
+ },
+ "N221": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.5802/crmath.362",
+    "label": "P. Mozolyako, A. Volberg, Essential differences of potential theories on a tree and on a bi-tree, C. R. Math. Acad. Sci. Paris 360 (2022)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.5802/crmath.362/",
+    "title": "Essential differences of potential theories on a tree and on a bi-tree",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N222": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1093/imrn/rnv202",
+    "label": "V. Chousionis, L. Prat, X. Tolsa, Square functions of fractional homogeneity and Wolff potentials, Int. Math. Res. Not. IMRN 2016",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://academic.oup.com/imrn/article-lookup/doi/10.1093/imrn/rnv202",
+    "title": "Square Functions of Fractional Homogeneity and Wolff Potentials",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N224": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1353/ajm.2019.0019",
+    "label": "M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F724166&r=5870512",
+    "title": "Weak type commutator and Lipschitz estimates: resolution of the Nazarov-Peller conjecture",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N226": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.jmaa.2013.03.014",
+    "label": "G. Livshyts, Maximal surface area of a convex set in R^n with respect to exponential rotation invariant measures, J. Math. Anal. Appl. 404 (2013)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022247X13002072",
+    "title": "Maximal surface area of a convex set in<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" altimg=\"si1.gif\" display=\"inline\" overflow=\"scroll\"><mml:msup><mml:mrow><mml:mi mathvariant=\"double-struck\">R</mml:mi></mml:mrow><mml:mrow><mml:mi>n</mml:mi></mml:mrow></mml:msup></mml:math>with respect to exponential rotation invariant measures",
+    "ok": true,
+    "overlap": 0.46,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N236": {
+  "file": "out_solved_3.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/BFb0061888",
+    "label": "T. W. Körner, The behavior of power series on their circle of convergence, Lecture Notes in Math. 995 (1983)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/BFb0061888",
+    "title": "The behavior of power series on their circle of convergence",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": [
+   {
+    "paper": "S. Yu. Lukashenko, On sets of divergence and non-summability for trigonometric series, Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70 (zbMATH 0386.42002)",
+    "reason": "no DOI, arXiv id or publisher page: no Crossref record (author and title searches); Math-Net.ru's page for this issue lists no papers (its archive of the journal covers 1967 and 1982 on); the zbMATH record has no full-text link, and its web page answers 403 to automated requests"
+   }
+  ]
+ },
+ "N057": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.aim.2018.09.025",
+    "label": "B. Jaye, F. Nazarov, X. Tolsa, The measures with an associated square function operator bounded in L², Adv. Math. 339 (2018)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0001870818303633",
+    "title": "The measures with an associated square function operator bounded in L2",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N074": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1002/cpa.21800",
+    "label": "S. Ghosh, A. Nishry, Gaussian complex zeros on the hole event: the emergence of a forbidden region, Comm. Pure Appl. Math. 72 (2019)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://onlinelibrary.wiley.com/doi/10.1002/cpa.21800",
+    "title": "Gaussian Complex Zeros on the Hole Event: The Emergence of a Forbidden Region",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N075": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1002/cpa.22142",
+    "label": "A. Nishry, A. Wennman, The forbidden region for random zeros: appearance of quadrature domains, Comm. Pure Appl. Math. 77 (2024)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "https://onlinelibrary.wiley.com/doi/10.1002/cpa.22142",
+    "title": "The forbidden region for random zeros: Appearance of quadrature domains",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N085": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.4310/jdg/1707767334",
+    "label": "S. Chanillo, A. Logunov, E. Malinnikova, D. Mangoubi, Local version of Courant's nodal domain theorem, J. Differential Geom. 126 (2024)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/journals/journal-of-differential-geometry/volume-126/issue-1/Local-version-of-Courants-nodal-domain-theorem/10.4310/jdg/1707767334.full",
+    "title": "Local version of Courant’s nodal domain theorem",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N090": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00440-025-01367-8",
+    "label": "S. Muirhead, I. Wigman, The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration, Probab. Theory Related Fields 194 (2026)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00440-025-01367-8",
+    "title": "The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N102": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2605.10939",
+    "label": "B. Letwin, D. Mikulincer, Dimension-free Gaussian tail estimates for linear functionals on convex bodies, arXiv:2605.10939 (2026)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2605.10939",
+    "title": "Dimension-free Gaussian tail estimates for linear functionals on convex bodies",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/s00039-025-00718-w",
+    "label": "B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/article/10.1007/s00039-025-00718-w",
+    "title": "Affirmative Resolution of Bourgain’s Slicing Problem Using Guan’s Bound",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://arxiv.org/abs/2608.10241",
+    "label": "A. Giannopoulos, M. Pafis, N. Tziotziou, Geometry of the subgaussian body of an isotropic convex body, arXiv:2608.10241 (2026)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2608.10241",
+    "title": "Geometry of the subgaussian body of an isotropic convex body",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N103": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00039-006-0584-5",
+    "label": "G. Paouris, Concentration of mass on convex bodies, Geom. Funct. Anal. 16 (2006)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00039-006-0584-5",
+    "title": "Concentration of mass on convex bodies",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/s00039-025-00718-w",
+    "label": "B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00039-025-00718-w",
+    "title": "Affirmative Resolution of Bourgain’s Slicing Problem Using Guan’s Bound",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N111": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.jfa.2018.04.001",
+    "label": "S. Myroshnychenko, M. Stephen, N. Zhang, Grünbaum's inequality for sections, J. Funct. Anal. 275 (2018)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022123618301393",
+    "title": "Grünbaum's inequality for sections",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N117": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1007/s00222-025-01342-z",
+    "label": "E. Milman, S. Shabelman, A. Yehudayoff, Fixed and periodic points of the intersection body operator, Invent. Math. 241 (2025)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://link.springer.com/10.1007/s00222-025-01342-z",
+    "title": "Fixed and periodic points of the intersection body operator",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N119": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2611.11635",
+    "label": "S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, The sharp bound on the distance between the centers of mass of a convex body and its boundary, arXiv:2611.11635 (2026)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2611.11635",
+    "title": "The sharp bound on the distance between the centers of mass of a convex body and its boundary",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N126": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1112/jlms/s1-38.1.495",
+    "label": "J. M. Marstrand, The distribution of the logarithmic derivative of a polynomial, J. London Math. Soc. 38 (1963)",
+    "crossref": "ok",
+    "status": "403",
+    "final": "http://doi.wiley.com/10.1112/jlms/s1-38.1.495",
+    "title": "The Distribution of the Logarithmic Derivative of a Polynomial",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.4007/annals.2006.163.1057",
+    "label": "J. M. Anderson, V. Ya. Eiderman, Cauchy transforms of point masses: the logarithmic derivative of polynomials, Ann. of Math. 163 (2006)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://annals.math.princeton.edu/2006/163-3/p07",
+    "title": "Cauchy transforms of point masses: The logarithmic derivative of polynomials",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1512/iumj.2002.51.2202",
+    "label": "X. Tolsa, On the analytic capacity γ+, Indiana Univ. Math. J. 51 (2002)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "http://www.iumj.indiana.edu/IUMJ/fulltext.php?artid=2202&year=2002&volume=51",
+    "title": "On the analytic capacity gamma_+",
+    "ok": true,
+    "overlap": 0.67,
+    "flag_title": false
+   },
+   {
+    "url": "https://doi.org/10.1007/BF02393237",
+    "label": "X. Tolsa, Painlevé's problem and the semiadditivity of analytic capacity, Acta Math. 190 (2003)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://projecteuclid.org/euclid.acta/1485891549",
+    "title": "Painlevé's problem and the semiadditivity of analytic capacity",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N154": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://arxiv.org/abs/2512.12455",
+    "label": "T. Tao, The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree, arXiv:2512.12455 (2025)",
+    "status": "200",
+    "final": "https://arxiv.org/abs/2512.12455",
+    "title": "The maximal length of the Erdős--Herzog--Piranian lemniscate in high degree",
+    "arxiv": "ok",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N168": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1016/j.jmaa.2013.06.030",
+    "label": "Ž. Čučković, M. Nikpour, On the Toeplitzness of the adjoint of composition operators, J. Math. Anal. Appl. 408 (2013)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0022247X13005751",
+    "title": "On the Toeplitzness of the adjoint of composition operators",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ },
+ "N172": {
+  "file": "out_solved_2.json",
+  "refs": [
+   {
+    "url": "https://doi.org/10.1353/ajm.2019.0019",
+    "label": "M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)",
+    "crossref": "ok",
+    "status": "200",
+    "final": "https://muse.jhu.edu/verify?url=%2Farticle%2F724166&r=3949838",
+    "title": "Weak type commutator and Lipschitz estimates: resolution of the Nazarov-Peller conjecture",
+    "ok": true,
+    "overlap": 1.0,
+    "flag_title": false
+   }
+  ],
+  "unresolved": []
+ }
+}

@@ -11,6 +11,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 import urllib.parse
 
@@ -89,14 +90,17 @@ def check(ref):
 
 
 def main():
-    report = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, "data/links/out_*.json"))):
+    # With file arguments, only those batches are (re)checked and merged into the existing report.
+    rpath = os.path.join(ROOT, "data/links/check_report.json")
+    files = [os.path.abspath(a) for a in sys.argv[1:]]
+    report = json.load(open(rpath)) if files and os.path.exists(rpath) else {}
+    for f in files or sorted(glob.glob(os.path.join(ROOT, "data/links/out_*.json"))):
         for entry in json.load(open(f)):
             out = []
             for ref in entry.get("refs", []):
                 out.append(check(ref))
             report[entry["id"]] = {"file": os.path.basename(f), "refs": out, "unresolved": entry.get("unresolved", [])}
-    json.dump(report, open(os.path.join(ROOT, "data/links/check_report.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(report, open(rpath, "w"), indent=1, ensure_ascii=False)
     n = sum(len(v["refs"]) for v in report.values())
     bad = [(k, r["url"], r.get("status"), r.get("final")) for k, v in report.items() for r in v["refs"] if not r["ok"]]
     flagged = [(k, r["url"], r.get("overlap"), r["label"][:60], r.get("title", "")[:60]) for k, v in report.items()

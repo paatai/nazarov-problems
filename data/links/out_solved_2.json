@@ -1,0 +1,219 @@
+[
+ {
+  "id": "N057",
+  "refs": [
+   {
+    "label": "B. Jaye, F. Nazarov, X. Tolsa, The measures with an associated square function operator bounded in L², Adv. Math. 339 (2018)",
+    "url": "https://doi.org/10.1016/j.aim.2018.09.025",
+    "kind": "doi",
+    "locator": "Theorem 1.3",
+    "check": "crossref: title/author/year match (Adv. Math. 339, 60-112, 2018); doi.org -> linkinghub.elsevier.com (200; JS redirect to sciencedirect.com pii S0001870818303633, which answers 403 to automated requests); locator checked in arXiv:1612.04754"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N074",
+  "refs": [
+   {
+    "label": "S. Ghosh, A. Nishry, Gaussian complex zeros on the hole event: the emergence of a forbidden region, Comm. Pure Appl. Math. 72 (2019)",
+    "url": "https://doi.org/10.1002/cpa.21800",
+    "kind": "doi",
+    "locator": "Theorems 1 and 2",
+    "check": "crossref: title/author/year match (CPAM 72(1), 3-62, 2019; online 2018); doi.org -> onlinelibrary.wiley.com (403, Cloudflare bot challenge to automated requests); accepted on Crossref match; locators checked in arXiv:1609.00084v2"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N075",
+  "refs": [
+   {
+    "label": "A. Nishry, A. Wennman, The forbidden region for random zeros: appearance of quadrature domains, Comm. Pure Appl. Math. 77 (2024)",
+    "url": "https://doi.org/10.1002/cpa.22142",
+    "kind": "doi",
+    "locator": "Theorem 9.1 (hole probability), Theorems 1.4 and 1.6 (arXiv v1 numbering)",
+    "check": "crossref: title/author/year match (CPAM 77(3), 1766-1849, 2024; online 2023); doi.org -> onlinelibrary.wiley.com (403, Cloudflare bot challenge to automated requests); accepted on Crossref match; locators checked in arXiv:2009.08774v1"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N085",
+  "refs": [
+   {
+    "label": "S. Chanillo, A. Logunov, E. Malinnikova, D. Mangoubi, Local version of Courant's nodal domain theorem, J. Differential Geom. 126 (2024)",
+    "url": "https://doi.org/10.4310/jdg/1707767334",
+    "kind": "doi",
+    "locator": "Theorem 1.2 (arXiv numbering); sharpness example in §1",
+    "check": "crossref: title/author/year match (JDG 126(1), 49-63, 2024; found by bibliographic search, unambiguous; same DOI listed on arXiv:2008.00677); doi.org -> projecteuclid.org JDG article page (200; body is a bot-protection page for automated clients)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N090",
+  "refs": [
+   {
+    "label": "S. Muirhead, I. Wigman, The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration, Probab. Theory Related Fields 194 (2026)",
+    "url": "https://doi.org/10.1007/s00440-025-01367-8",
+    "kind": "doi",
+    "locator": "Prop. 4.7 with Prop. 4.6(iii) (arXiv v2 numbering)",
+    "check": "crossref: title/author/year match (PTRF 194(3-4), 2099-2172; online 2025-03-18); doi.org -> link.springer.com (200; body is a bot-challenge page for automated clients); source labels p:ce/p:lu are Props 4.7/4.6 in arXiv:2406.09659v2"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N102",
+  "refs": [
+   {
+    "label": "B. Letwin, D. Mikulincer, Dimension-free Gaussian tail estimates for linear functionals on convex bodies, arXiv:2605.10939 (2026)",
+    "url": "https://arxiv.org/abs/2605.10939",
+    "kind": "arxiv",
+    "locator": "Theorem 1.1",
+    "check": "arXiv API: title/author match (v1, 2026-05-11); arxiv.org/abs -> 200, title match; no journal version found in Crossref or OpenAlex"
+   },
+   {
+    "label": "B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)",
+    "url": "https://doi.org/10.1007/s00039-025-00718-w",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (GAFA 35(4), 1147-1168, 2025); doi.org -> link.springer.com (200; body is a bot-challenge page for automated clients)"
+   },
+   {
+    "label": "A. Giannopoulos, M. Pafis, N. Tziotziou, Geometry of the subgaussian body of an isotropic convex body, arXiv:2608.10241 (2026)",
+    "url": "https://arxiv.org/abs/2608.10241",
+    "kind": "arxiv",
+    "locator": "Theorem 1.1 and the remark after it (second proof)",
+    "check": "arXiv API: title/author match (v1, 2026-08-10); arxiv.org/abs -> 200, title match; no journal version found in Crossref or OpenAlex"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N103",
+  "refs": [
+   {
+    "label": "G. Paouris, Concentration of mass on convex bodies, Geom. Funct. Anal. 16 (2006)",
+    "url": "https://doi.org/10.1007/s00039-006-0584-5",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (GAFA 16(5), 1021-1049, 2006); doi.org -> link.springer.com (200; body is a bot-challenge page for automated clients)"
+   },
+   {
+    "label": "B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's bound, Geom. Funct. Anal. 35 (2025)",
+    "url": "https://doi.org/10.1007/s00039-025-00718-w",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (GAFA 35(4), 1147-1168, 2025); doi.org -> link.springer.com (200; body is a bot-challenge page for automated clients)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N111",
+  "refs": [
+   {
+    "label": "S. Myroshnychenko, M. Stephen, N. Zhang, Grünbaum's inequality for sections, J. Funct. Anal. 275 (2018)",
+    "url": "https://doi.org/10.1016/j.jfa.2018.04.001",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (JFA 275(9), 2516-2537, 2018); doi.org -> linkinghub.elsevier.com (200; JS redirect to sciencedirect.com pii S0022123618301393, which answers 403 to automated requests)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N117",
+  "refs": [
+   {
+    "label": "E. Milman, S. Shabelman, A. Yehudayoff, Fixed and periodic points of the intersection body operator, Invent. Math. 241 (2025)",
+    "url": "https://doi.org/10.1007/s00222-025-01342-z",
+    "kind": "doi",
+    "locator": "Cor. 1.2",
+    "check": "crossref: title/author/year match (Invent. Math. 241(2), 509-558, 2025); doi.org -> link.springer.com (200; body is a bot-challenge page for automated clients); locator checked in arXiv:2408.08171v4"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N119",
+  "refs": [
+   {
+    "label": "S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, The sharp bound on the distance between the centers of mass of a convex body and its boundary, arXiv:2611.11635 (2026)",
+    "url": "https://arxiv.org/abs/2611.11635",
+    "kind": "arxiv",
+    "locator": "Theorem 1.1",
+    "check": "arXiv API: title/author match (v1, 2026-11-08); arxiv.org/abs -> 200, title match; no journal version found in Crossref or OpenAlex"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N126",
+  "refs": [
+   {
+    "label": "J. M. Marstrand, The distribution of the logarithmic derivative of a polynomial, J. London Math. Soc. 38 (1963)",
+    "url": "https://doi.org/10.1112/jlms/s1-38.1.495",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (J. London Math. Soc. s1-38, 495-500, 1963; found by bibliographic search, unambiguous); doi.org -> doi.wiley.com (403, Cloudflare bot challenge to automated requests); accepted on Crossref match"
+   },
+   {
+    "label": "J. M. Anderson, V. Ya. Eiderman, Cauchy transforms of point masses: the logarithmic derivative of polynomials, Ann. of Math. 163 (2006)",
+    "url": "https://doi.org/10.4007/annals.2006.163.1057",
+    "kind": "doi",
+    "locator": "Theorems 2.1 and 2.2",
+    "check": "crossref: title/author/year match (Ann. of Math. 163(3), 1057-1076, 2006); doi.org -> annals.math.princeton.edu (200, page title match)"
+   },
+   {
+    "label": "X. Tolsa, On the analytic capacity γ+, Indiana Univ. Math. J. 51 (2002)",
+    "url": "https://doi.org/10.1512/iumj.2002.51.2202",
+    "kind": "doi",
+    "locator": "p. 321",
+    "check": "crossref: title/author/year match (IUMJ 51(2), 2002; found by bibliographic search, unambiguous); doi.org -> www.iumj.indiana.edu (200, page names Tolsa and 'analytic capacity γ+')"
+   },
+   {
+    "label": "X. Tolsa, Painlevé's problem and the semiadditivity of analytic capacity, Acta Math. 190 (2003)",
+    "url": "https://doi.org/10.1007/BF02393237",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (Acta Math. 190(1), 105-149, 2003; found by bibliographic search, unambiguous); doi.org -> projecteuclid.org (200; body is a bot-protection page for automated clients)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N154",
+  "refs": [
+   {
+    "label": "T. Tao, The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree, arXiv:2512.12455 (2025)",
+    "url": "https://arxiv.org/abs/2512.12455",
+    "kind": "arxiv",
+    "locator": "Theorem 1.1",
+    "check": "arXiv API: title/author match (v2, 2025-12-22); arxiv.org/abs -> 200, title match; no journal version (J. Anal. Math., to appear) found in Crossref or OpenAlex"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N168",
+  "refs": [
+   {
+    "label": "Ž. Čučković, M. Nikpour, On the Toeplitzness of the adjoint of composition operators, J. Math. Anal. Appl. 408 (2013)",
+    "url": "https://doi.org/10.1016/j.jmaa.2013.06.030",
+    "kind": "doi",
+    "check": "crossref: title/author/year match (JMAA 408(2), 541-546, 2013); doi.org -> linkinghub.elsevier.com (200; JS redirect to sciencedirect.com pii S0022247X13005751, which answers 403 to automated requests)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N172",
+  "refs": [
+   {
+    "label": "M. Caspers, D. Potapov, F. Sukochev, D. Zanin, Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture, Amer. J. Math. 141 (2019)",
+    "url": "https://doi.org/10.1353/ajm.2019.0019",
+    "kind": "doi",
+    "locator": "Theorem 1.2",
+    "check": "crossref: title/author/year match (Amer. J. Math. 141(3), 593-610, 2019); doi.org -> muse.jhu.edu/article/724166 (302 to a MUSE bot-verification page, 200); locator checked in arXiv:1506.00778"
+   }
+  ],
+  "unresolved": []
+ }
+]
