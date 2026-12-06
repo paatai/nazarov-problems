@@ -1,8 +1,10 @@
 """Evidence only: trace the descending separatrices of the saddles of U_f, f = g + h, g(z) = z(z^N - r^N), r = 1/2,
 with a random polynomial perturbation h, sup_{|z|<=1}|h| <= eps = r^(N+1)/(100 N) (the size allowed in Proposition F).
 For each k we locate the saddle near the ray arg z = 2 pi k / N by Newton's method on F = f' - conj(z) f, trace both
-descending separatrices with an adaptive RK45 integrator, and record which zero each one approaches.
-Output: number of saddles k whose separatrices end at (central zero, ring zero k)."""
+descending separatrices with an adaptive RK45 integrator (stopping within 0.05 r/N of a zero of f; the zeros of f are
+obtained by Newton's method started at the zeros of g), and record which zero each one approaches.
+Output: number of saddles k (in the box Q) whose separatrices end at (central zero, ring zero k); -1 if the zeros of f
+could not be separated. scale > 1 exceeds the perturbation size covered by Proposition 3.7 (stress test)."""
 import numpy as np
 from scipy.integrate import solve_ivp
 
@@ -66,7 +68,8 @@ def run(N, scale=1.0):
     for _ in range(40):
         f0, f1, _ = ev(coef, zeros)
         zeros = zeros - f0 / f1
-    assert np.min(np.abs(zeros[:, None] - zeros[None, :]) + np.eye(N + 1)) > 0.5 * r / N
+    if not np.min(np.abs(zeros[:, None] - zeros[None, :]) + np.eye(N + 1)) > 0.5 * r / N:
+        return -1                            # Newton from the zeros of g did not separate the zeros of f
     rhs = rhs_factory(coef)
     good = 0
     c = 1 - r * r

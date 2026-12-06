@@ -1,3 +1,2 @@
-N=30, perturbation scale 1 x eps_N: 30 of 30 saddles join the centre to their ring zero (3 s)
-N=60, perturbation scale 1 x eps_N: 60 of 60 saddles join the centre to their ring zero (13 s)
-DONE
+N=30, perturbation scale 1 x eps_N: 30 of 30 saddles join the centre to their ring zero (6 s)
+N=60, perturbation scale 1 x eps_N: 60 of 60 saddles join the centre to their ring zero (22 s)

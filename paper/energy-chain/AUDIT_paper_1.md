@@ -332,3 +332,84 @@ Authors and titles match the records for every entry.
 - **Read:** `targets/ROLES.md`; `targets/energy-chain/AUDIT.md`, `audit_hostile.md`, `audit_hostile_C.md`, `NOTE.md`, `STATUS.md` and `literature.md`.
 - **Primary sources checked:** the archived problem page and the note `nets.tex`; the published C. R. text of [BFM10]; arXiv sources of [CFP1], [CFP2], [KZ], [BM], [BMR] and [Tao]; the published abstract of [CFP2]; a quotation of [KP] through the second author's web page.
 - **Scope:** only this file was written in the repository, and no git write command was run. `AUDIT_paper_2.md` was not read; it does not exist at the time of writing. I used no other auditor's scratch files.
+
+## Re-review of the revision
+
+**Final verdict: PASS.**
+
+Both required revisions are made correctly, every other changed passage is correct, and the two changed scripts reproduce their stored output. The revised paper compiles cleanly. No new error was found.
+
+Re-reviewed version:
+
+- `main.tex`: md5 `b7029bb41170705fb21bcfc3c0e6a904`, 939 lines
+- `main.pdf`: md5 `230c75d14a48fc22acbbae279a6a9f9b`, 23 pages
+
+I read `REVISIONS.md`. I still did not read `AUDIT_paper_2.md`.
+
+### Scope of the changes
+
+A word-level diff against my copy of the audited `main.tex` (md5 `463501c4…`) shows changes on exactly the 15 lines listed in `REVISIONS.md`: 36, 70, 130, 147, 176, 178, 180, 186, 188, 409, 418, 533, 593, 734 and 806. Nothing else changed. No line was added or removed, so the line numbers in the report above still apply.
+
+### Required revisions
+
+- **R1: done.** Line 178 now reads "for λ=2^{5/2} (the three-dimensional scaling) and data in ℓ²". Line 180 now reads "For λ=2^{5/2} (the three-dimensional scaling), exponential convergence to the fixed point is proved in [CFP2]". No other "λ>1" attribution to [CFP2] remains.
+- **R2: done.** Line 36 now reads "a uniform-in-time bound for a window functional", consistent with lines 186 and 788. The one remaining "time-averaged" (line 798) describes the proof method, which is correct.
+
+### Other changed passages
+
+**Remark 8.3 (line 806), rewritten.** The new text is correct. I checked it by hand, in closed form with sympy, and numerically.
+
+- Take the admissible data (c, 0, 0, …), with f ≡ c² and weights θ^k. Then q_θ(c,0) = θc³, q_θ(0,0) = (1−θ)c³ and W_θ(0) = c²θ/(1−θ). So identity (C) gives W_θ′(0) = −2θc³ = −2c(1−θ)W_θ(0).
+- The chain gives the same value directly, since u₀′ = u₁′ = c² and u_k′ = 0 for k ≥ 2.
+- For constant forcing W_θ is C¹, so evaluating at t = 0 is legitimate.
+- Therefore any bound W_θ(t) ≤ e^{−rt}W_θ(0) that holds for all data forces r ≤ 2c(1−θ). For θ < ½ this is smaller than κ = c(1−θ)/θ, so the rate used in the proof of Theorem E(b) is indeed unavailable.
+- Such a rate gives cone speed r/ln(1/θ) ≤ 2c(1−θ)/ln(1/θ).
+- The function φ(θ) = (1−θ)/ln(1/θ) is increasing on (0,1). Its derivative has the sign of ψ(θ) = ln θ + 1/θ − 1, and ψ decreases to ψ(1) = 0. Hence 2cφ(θ) < 2cφ(½) = c/ln 2 for θ < ½, and c/ln 2 ≈ 1.4427c < 2c.
+- Numerically, on the grid θ = k/10⁵ < ½ the maximum of 2φ is 1.4426823 < 1/ln 2.
+- At θ = ½ the bound equals c, the rate of Theorem E(a), so the remark is consistent with the theorems.
+
+The old text said that ratios θ < ½ "would give faster cones". That claim was false, and my first audit missed it because I checked only its arithmetic. The rewrite removes the claim, and the remark is still labelled heuristic.
+
+**The other changed lines.**
+
+- **Line 418 (value of B).** Recomputed at 60 digits: B = (1 + √(1+8z_*))/4 = 0.7324951679738421986…, with 2B² − B − z_* ≈ 10⁻⁶². "B = 0.732495…" is correct. Also w(z_*) = 1.3968227611, which confirms "1.39682…".
+- **Lines 36 and 130 (6801).** 1 + 1.2√6806 = 99.998 ≤ 100 < 100.005 = 1 + 1.2√6807. So 6801 is the largest admissible site, as `constants_check.py` also prints.
+- **Line 734 (u₅₉(60)).** The 60-site chain has sites u₀, …, u₅₉. The stored output gives "N=60 closure=zero: u_{N-1}(60) = 7.7071", so "u₅₉(60) = 7.71" is correct.
+- **Line 70 ([BM] and [BMR] ranges).**
+  - "λ = 2^β with β ≥ 1 in [BM]" matches arXiv 1201.2693: "for all β≥1 the region A is an invariant region".
+  - "β ∈ (2, 5/2] in [BMR]" matches arXiv 1007.3401. Its invariant-region lemma holds "for every β∈(2,5/2] and ν≥0", and its viscous Theorem A begins "Let β∈(2,5/2]".
+  - This range is correct, and more accurate than my O1 suggestion "β = 5/2". Only the inviscid Theorem B of [BMR] is at β = 5/2, so my O1 description of [BMR] was too narrow.
+  - The paper's λ is the coefficient ratio in its equation (2), so λ = 2^β is the right translation.
+- **Line 70 (Nazarov's note).** The new text, "It is formally the case A=1, δ=0 … the note itself assumes A>1 and δ>0", matches `nets.tex` ("Fix A>1 …, a≥1 …, δ>0").
+- **Line 176 (H₊).** "With at most finitely many negative entries" matches the definition of H⁺ in [BFM10] and the scope of its Corollary 2.4.
+- **Lines 178, 533 and 593 ("c ≤ 1").** Theorem F assumes forcings with values in [0,1], so g ≡ c² is admissible exactly when c ≤ 1. The qualifier is placed correctly at all three lines. The other uses of Theorem F need no qualifier: Theorem E has c ∈ (0,1], and the remark after Proposition 6.3 has c ∈ [0,1].
+- **Line 147.** "On the whole region j ≤ ct/ln 2" is correct and keeps the F1 wording.
+- **Line 186.** "Appears to be very generous" is correct. The only blemish is cosmetic: "appears" now occurs twice in that sentence.
+- **Line 188.** The new sentence names exactly the three scripts that the paper cites (lines 415, 501 and 726).
+- **Line 409.** The new description of the root isolation is accurate for the script.
+
+### Scripts
+
+`constants_check.py` and `identities_sympy.py` changed. I re-ran both from a /tmp copy, and both outputs are byte-identical to the stored output files.
+
+- **New heuristic block in `constants_check.py`.**
+  - It computes W′/W at (c, 0, 0, …) both from the chain and from identity (C), for c ∈ {1, 0.7} and θ ∈ {0.1, 0.3, 0.45, 0.49}. In every case both equal −2c(1−θ).
+  - It checks that 2(1−θ)/ln(1/θ) increases on the grid θ = i/2000 < ½, with maximum 1.442056 < 1/ln 2.
+  - The retracted value 1.79041c no longer appears.
+- **New block "C6 (Proposition 6.6)" in `identities_sympy.py`.**
+  - It uses exactly the {0,1} data of the proof (lines 697 and 703), in all four sign patterns.
+  - It asserts that the data are ordered and that h(0) = 0, and gives h′(0) + 1 = 0 with symbolic f.
+  - All 73 residuals are 0. The old check is kept, relabelled "not used in the paper".
+
+`cstar_certify.py`, `chain_numerics.py`, their outputs and `commands.txt` are byte-identical to the audited copies.
+
+### Compilation and writing rules
+
+- **Compilation.** I compiled a copy in /tmp with three pdflatex passes. There were no errors, warnings or undefined references, and no overfull or underfull boxes. The result has 23 pages, and its extracted text is identical to that of the stored `main.pdf`. The new Remark 8.3 typesets correctly, on pages 21–22.
+- **Writing rules.** `\author{Paata Ivanisvili}` and the PDF author metadata are unchanged. Line 815 is still the only line that names the tools used.
+
+### Remaining items
+
+Nothing is required. The only optional item is the repeated "appears" at line 186.
+
+For this re-review only this section was appended, and no git write command was run.
