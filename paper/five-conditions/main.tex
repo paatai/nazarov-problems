@@ -44,7 +44,7 @@
 \keywords{Two-weight inequalities, Haar multipliers, Bellman function, testing conditions, positive dyadic operators}
 
 \begin{abstract}
-Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, our theorem excludes $7$ and our examples realise $8$. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition.
+Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, $7$ are excluded by our theorem, $13$ are realised by explicit examples, and $12$ remain undecided. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition.
 \end{abstract}
 
 \maketitle
@@ -114,9 +114,9 @@ is the fail-set of an admissible pair, under either reading ($\subseteq$ or $\su
 
 The pair with fail-set $\{1.1\}$ is explicit: $v=w=W$, where $W=k+1$ on $[2^{-k-1},2^{-k})$ for $k\ge0$ and $W=2$ off $[0,1)$. It satisfies \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} with best constants $12$, $12$, $96\ln2-48$, $96\ln2-48$, while $\av{v}{J}\av{w}{J}$ is unbounded (Example~\ref{ex:log}). So \eqref{c11} does not follow from the other four conditions. The other pairs are built from ``spine'' blocks (Example~\ref{ex:spine}) glued along the line (Lemma~\ref{lem:glue}).
 
-Of the $32$ subsets of the five conditions, Theorem~\ref{thm:A} shows that $7$ are not fail-sets, Theorem~\ref{thm:C} shows that $8$ are, and $17$ remain undecided (Section~\ref{sec:table}). The basic undecided question is Problem~\ref{prob:N3}: do \eqref{c11}, \eqref{c12}, \eqref{c13} and \eqref{t2} imply \eqref{t1}? By Theorem~\ref{thm:A} this is the same as asking whether \eqref{c11}, \eqref{c12} and \eqref{t2} imply \eqref{t1}.
+Of the $32$ subsets of the five conditions, Theorem~\ref{thm:A} shows that $7$ are not fail-sets, and Theorem~\ref{thm:C} shows that $8$ are. Section~\ref{sec:pending} realises five more with an elementary block (Proposition~\ref{prop:13}), which leaves $12$ undecided (Section~\ref{sec:table}). The basic undecided question is Problem~\ref{prob:N3}: do \eqref{c11}, \eqref{c12}, \eqref{c13} and \eqref{t2} imply \eqref{t1}? By Theorem~\ref{thm:A} this is the same as asking whether \eqref{c11}, \eqref{c12} and \eqref{t2} imply \eqref{t1}.
 
-Section~\ref{sec:pending} contains further results that were still under independent verification when this paper was written. It gives an elementary block that realises five more of the undecided sets, and reductions of Problem~\ref{prob:N3}.
+Section~\ref{sec:pending} also gives exact reductions of Problem~\ref{prob:N3} and necessary conditions for a pair as in that problem.
 
 \subsection{Method and related work}
 The proof of Theorem~\ref{thm:A} uses the Bellman function method of~\cite{NTV99}. The variables are those of~\cite[Section~7]{NTV99}: the averages $\av{v}{J}$, $\av{w}{J}$ and the potential
@@ -132,7 +132,7 @@ and its one-step inequality (Lemma~\ref{lem:step}), which holds as an exact iden
 Later work characterized the two-weight boundedness of an individual Haar multiplier, and more generally of well localized operators, by Sawyer-type testing conditions~\cite{NTV08}; an $L^p\to L^q$ version is in~\cite{Vu}. The boundedness of $T_0$ is a two-weight problem for a positive dyadic operator. Such problems were characterized for general positive dyadic operators in~\cite{LSU}, and a short proof of the characterization was given in~\cite{Tr}. The bound for $K_J$ implied by \eqref{c11} alone is~\cite[Lemma~3.3]{NTV99} with $\alpha=1$. Vasyunin and Volberg~\cite{VV} found the exact Bellman function of this estimate. As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:C} and Corollary~\ref{cor:B} are new.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} contains the results under verification.
+Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} realises five more fail-sets and gives reductions of Problem~\ref{prob:N3}.
 
 \section{Notation and basic identities}\label{sec:prelim}
 
@@ -201,7 +201,7 @@ and similarly for $N$. These are exact forms of~\cite[(7.1), (7.3)]{NTV99}, in t
 \end{remark}
 
 \begin{remark}[Readings, symmetry, scaling]\label{rem:readings}
-(i) In~\cite[Section~1]{NTV99} and~\cite[Theorem~0.3]{NTV99} the sums in \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} are written over $I\subset J$, and in~\cite[Theorem~0.2]{NTV99} over $I\subseteq J$. We use $I\subseteq J$ throughout. The strict reading replaces $P_J$, $P^*_J$, $M_J$, $N_J$ by $P^{\sm}_J$, $P^{*\sm}_J$, $M^{\sm}_J$, $N^{\sm}_J$. The strict left sides are smaller, so each condition implies its strict version. Conversely, under \eqref{c11} with constant $Q$ we have $P_J\le P^{\sm}_J+4Qb_J$ by Lemma~\ref{lem:basic}(a), and the strict version of \eqref{t1} implies \eqref{t1} by Corollary~\ref{cor:strict}. Our results hold in both readings. In the examples, conditions that hold are verified in the $\subseteq$ reading and conditions that fail are shown to fail in the $\subsetneq$ reading.
+(i) In~\cite[Section~1]{NTV99} and~\cite[Theorem~0.3]{NTV99} the sums in \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} are written over $I\subset J$, and in~\cite[Theorem~0.2]{NTV99} over $I\subseteq J$. We use $I\subseteq J$ throughout. The strict reading replaces $P_J$, $P^*_J$, $M_J$, $N_J$ by $P^{\sm}_J$, $P^{*\sm}_J$, $M^{\sm}_J$, $N^{\sm}_J$. The strict left sides are smaller, so each condition implies its strict version. Conversely, under \eqref{c11} with constant $Q$ we have $P_J\le P^{\sm}_J+4Qb_J$ by Lemma~\ref{lem:basic}(a), and the strict version of \eqref{t1} implies \eqref{t1} by Corollary~\ref{cor:strict}. Theorems~\ref{thm:A} and~\ref{thm:C}, Corollary~\ref{cor:B} and Propositions~\ref{prop:table} and~\ref{prop:13} hold in both readings. The rest of Section~\ref{sec:pending} uses the $\subseteq$ reading, and Remark~\ref{rem:V}(i) shows that this matters there. In the examples, conditions that hold are verified in the $\subseteq$ reading and conditions that fail are shown to fail in the $\subsetneq$ reading.
 
 (ii) Theorem~\ref{thm:A} also holds if \eqref{t1} is replaced by the full testing condition $|J|^{-1}\int_J|T_0(w\chi_J)|^2v\le C\av{w}{J}$, or by the global condition $\int_\R|T_0(w\chi_J)|^2v\le Cw(J)$. Indeed $T_0(w\chi_J)\ge F_J$ on $J$, because $\av{w\chi_J}{I}=b_I$ for $I\in\D(J)$ and all terms of $T_0(w\chi_J)$ are nonnegative. So each of these conditions implies \eqref{t1} with the same constant.
 
@@ -451,7 +451,7 @@ Under either reading of the conditions:
 \begin{enumerate}
 \item[(a)] a set $F$ with $1.1\notin F$ is not a fail-set if $1.2\in F$ and $\Tone\notin F$, or if $1.3\in F$ and $\Ttwo\notin F$. This excludes exactly the $7$ sets $\{1.2\}$, $\{1.3\}$, $\{1.2,1.3\}$, $\{1.2,\Ttwo\}$, $\{1.3,\Tone\}$, $\{1.2,1.3,\Tone\}$, $\{1.2,1.3,\Ttwo\}$;
 \item[(b)] the $8$ sets of Theorem~\ref{thm:C} are fail-sets;
-\item[(c)] the remaining $17$ sets are undecided: $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and the $12$ sets $\{1.1\}\cup F'$ with $F'\notin\bigl\{\emptyset,\{1.2,\Tone\},\{1.3,\Ttwo\},\{1.2,1.3,\Tone,\Ttwo\}\bigr\}$.
+\item[(c)] Theorems~\ref{thm:A} and~\ref{thm:C} do not decide the remaining $17$ sets: $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and the $12$ sets $\{1.1\}\cup F'$ with $F'\notin\bigl\{\emptyset,\{1.2,\Tone\},\{1.3,\Ttwo\},\{1.2,1.3,\Tone,\Ttwo\}\bigr\}$.
 \end{enumerate}
 \end{proposition}
 
@@ -466,30 +466,30 @@ Under either reading of the conditions:
 $F'$ & $F=F'$ (\eqref{c11} holds) & $F=\{1.1\}\cup F'$ (\eqref{c11} fails)\\
 \midrule
 $\emptyset$ & realised & realised \\
-$\{1.2\}$ & excluded & undecided \\
-$\{1.3\}$ & excluded & undecided \\
+$\{1.2\}$ & excluded & realised$^*$ \\
+$\{1.3\}$ & excluded & realised$^*$ \\
 $\{\Tone\}$ & undecided & undecided \\
 $\{\Ttwo\}$ & undecided & undecided \\
-$\{1.2,1.3\}$ & excluded & undecided \\
+$\{1.2,1.3\}$ & excluded & realised$^*$ \\
 $\{1.2,\Tone\}$ & realised & realised \\
 $\{1.2,\Ttwo\}$ & excluded & undecided \\
 $\{1.3,\Tone\}$ & excluded & undecided \\
 $\{1.3,\Ttwo\}$ & realised & realised \\
 $\{\Tone,\Ttwo\}$ & undecided & undecided \\
-$\{1.2,1.3,\Tone\}$ & excluded & undecided \\
-$\{1.2,1.3,\Ttwo\}$ & excluded & undecided \\
+$\{1.2,1.3,\Tone\}$ & excluded & realised$^*$ \\
+$\{1.2,1.3,\Ttwo\}$ & excluded & realised$^*$ \\
 $\{1.2,\Tone,\Ttwo\}$ & undecided & undecided \\
 $\{1.3,\Tone,\Ttwo\}$ & undecided & undecided \\
 $\{1.2,1.3,\Tone,\Ttwo\}$ & realised & realised \\
 \midrule
-total & 4 realised, 7 excluded, 5 undecided & 4 realised, 12 undecided\\
+total & 4 realised, 7 excluded, 5 undecided & 9 realised, 7 undecided\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The $32$ candidate fail-sets. ``Excluded'' is Theorem~\ref{thm:A}; ``realised'' is Theorem~\ref{thm:C}.}\label{tab:fail}
+\caption{The $32$ candidate fail-sets. ``Excluded'' is Theorem~\ref{thm:A}, ``realised'' is Theorem~\ref{thm:C}, and ``realised$^*$'' is Proposition~\ref{prop:13}.}\label{tab:fail}
 \end{table}
 
-Theorem~\ref{thm:A} says nothing about the right column, since it assumes \eqref{c11}. Section~\ref{sec:pending} shows that five of the undecided sets in the right column are realised; that section was still under independent verification when this paper was written.
+Theorem~\ref{thm:A} says nothing about the right column, since it assumes \eqref{c11}. Proposition~\ref{prop:13} shows that five of the $17$ sets in Proposition~\ref{prop:table}(c), all in the right column, are fail-sets. This leaves $12$ undecided sets, listed after Proposition~\ref{prop:13}.
 
 The undecided set $\{\Tone\}$ is the following problem; $\{\Ttwo\}$ is its mirror image under $(v,w)\mapsto(w,v)$.
 
@@ -515,9 +515,9 @@ We checked the identities and inequalities of Sections~\ref{sec:prelim}--\ref{se
 \item \emph{Examples.} For the dyadic logarithm truncated at level $L$, the closed forms of the truncated sums agree exactly with the tree values at every $J_n$ ($L=6,10,14$). The suprema approach $12$, $96\ln2-48$, $8$ and $48\ln2-24$; at $L=60$ the closed form differs from $96\ln2-48$ by less than $10^{-14}$. For eight spine blocks $S_{L,\eta}$ we verified exactly all formulas and bounds of Example~\ref{ex:spine}, together with Lemma~\ref{lem:glue} for three blocks glued on $[1,4)$.
 \end{itemize}
 
-\section{Further results under independent verification}\label{sec:pending}
+\section{Five more fail-sets and reductions of the open problem}\label{sec:pending}
 
-The results of this section were still being independently verified when this paper was written. The rest of the paper does not use them.
+The rest of the paper does not use the results of this section. Except in Example~\ref{ex:E1} and Proposition~\ref{prop:13}, the conditions are taken in the $\subseteq$ reading; Remark~\ref{rem:V}(i) shows that this matters for Proposition~\ref{prop:relAinf}.
 
 \subsection{Five more realised fail-sets}
 
@@ -549,7 +549,7 @@ By Example~\ref{ex:E1} and Definition~\ref{def:realise}, $\{1.1,1.2\}$ and $\{1.
 \[
 \{1.1,1.2,1.3,\Tone\}=\{1.1,1.3\}\cup\{1.2,\Tone\},\qquad \{1.1,1.2,1.3,\Ttwo\}=\{1.1,1.2\}\cup\{1.3,\Ttwo\}.
 \]
-These five sets were undecided in Table~\ref{tab:fail}, which leaves $17-5=12$ undecided.
+These five sets are among the $17$ sets of Proposition~\ref{prop:table}(c), which leaves $17-5=12$ undecided.
 \end{proof}
 
 The $12$ undecided sets are now $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Ttwo\}$, $\{1.3,\Tone\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. Among the $25$ sets not excluded by Theorem~\ref{thm:A}, the realised ones are exactly those $F$ with $1.2\in F$ whenever $\Tone\in F$, and $1.3\in F$ whenever $\Ttwo\in F$.
@@ -639,8 +639,10 @@ A=E_n\Bigl[\frac{|y-x|}{\sqrt{1-y^2}}\cdot\frac{\sqrt{1-y^2}\,|\tau(I_-)-\tau(I_
 So $A^2-4VT'A-2VT'^2\le0$, that is, $A\le2VT'+\sqrt{4V^2T'^2+2VT'^2}\le(4V+\sqrt{2V})T'$. By~(1), $\tau_1^n(J)\le T'(1+\sqrt{2V}+4V)$. Let $n\to\infty$. Only intervals in $\D(J)$ were used, which gives the local form.
 \end{proof}
 
-\begin{remark}
-The ratio $u_I=v(I)/w(I)=a_I/b_I$ satisfies $\Ew[u\,|\,I]=u_I$. Its relative jumps are $u_{I_-}/u_I-1=\frac{x_I-y_I}{1+y_I}$ and $u_{I_+}/u_I-1=-\frac{x_I-y_I}{1-y_I}$, so $\Ew[(u/u_I-1)^2\,|\,I]=\frac{(x_I-y_I)^2}{1-y_I^2}$. Thus $V$ measures the quadratic variation of the density of $v$ with respect to $w$ along the $w$-walk. The condition $V<\infty$ is a relative summation condition of the kind considered in~\cite{FKP,B}.
+\begin{remark}\label{rem:V}
+(i) Proposition~\ref{prop:relAinf} fails in the $\subsetneq$ reading. Let $0<\eps<1$, $J=[0,1)$ and $K=[0,\frac12)$. Let $(v,w)=(\frac32\eps,\frac32)$ on $[0,\frac14)$, $(\frac12\eps,\frac12)$ on $[\frac14,\frac12)$, $(2-\eps,1)$ on $[\frac12,1)$, and $(1,1)$ off $[0,1)$. Then $a_J=b_J=b_K=1$, $a_K=\eps$, $x_J=\eps-1$, $y_J=0$, $x_K=y_K=\frac12$, and $x_I=y_I=0$ for every other $I\in\D$. So $\alpha_I\ne0$ only for $I=K$, where $f_K=1$ and $g_K=\eps$. The only nonzero term in the definition of $V$ is the one at $J$, so $V=(1-\eps)^2<1$. The strict left side of \eqref{t1} at $J$ is $M^{\sm}_J/b_J=\int_Kv=\eps/2$. The strict left side of \eqref{t2} is $2^{-k}\eps^2/2$ at $[0,2^k)$, $k\ge0$, and $0$ at every other interval, so its best constant is $\eps^2/2$. The ratio of the two constants is at least $1/\eps$, while $V<1$.
+
+(ii) The ratio $u_I=v(I)/w(I)=a_I/b_I$ satisfies $\Ew[u\,|\,I]=u_I$. Its relative jumps are $u_{I_-}/u_I-1=\frac{x_I-y_I}{1+y_I}$ and $u_{I_+}/u_I-1=-\frac{x_I-y_I}{1-y_I}$, so $\Ew[(u/u_I-1)^2\,|\,I]=\frac{(x_I-y_I)^2}{1-y_I^2}$. Thus $V$ measures the quadratic variation of the density of $v$ with respect to $w$ along the $w$-walk. The condition $V<\infty$ is a relative summation condition of the kind considered in~\cite{FKP,B}.
 \end{remark}
 
 \begin{proposition}\label{prop:CS}
@@ -698,7 +700,7 @@ together with $\{1.1,\Tone\}$ and $\{1.1,\Ttwo\}$. If $\{\Tone\}$ is realised by
 \end{remark}
 
 \subsection{Numerical checks for this section}
-As in Section~\ref{sec:numerics}, these checks are evidence only. We verified exactly, with a computer algebra system, $13$ identities: \eqref{eq:EwEv}; Lemma~\ref{lem:Phi} for both signs of $xy$; the identity $8|xy|K-\ell=16x^2y^2s$; the conditional variance identity in the proof of Proposition~\ref{prop:relAinf}; the martingale property and conditional variance of $u_I$; and the three integrals in Example~\ref{ex:E1}. In floating point, the sum defining $P_{[0,1)}/b_{[0,1)}$ for the block of Example~\ref{ex:E1}, truncated to intervals of length at least $2^{-23}$, equals $0.49988$, while the exact value is $\frac12$. On $1608$ random trees of depth $3$ to $7$, from the six families of Section~\ref{sec:numerics}, we checked exactly at every node: Lemma~\ref{lem:reduction}(a),(b) (on a tree the truncation at its depth is exact); Proposition~\ref{prop:relAinf} in local form; Proposition~\ref{prop:CS}(i)--(iii), the latter with $T'_J$; and the two quantitative bounds of Corollary~\ref{cor:witness}. No check failed.
+As in Section~\ref{sec:numerics}, these checks are evidence only. We verified exactly, with a computer algebra system, $13$ identities: \eqref{eq:EwEv}; Lemma~\ref{lem:Phi} for both signs of $xy$; the identity $8|xy|K-\ell=16x^2y^2s$; the conditional variance identity in the proof of Proposition~\ref{prop:relAinf}; the martingale property and conditional variance of $u_I$; and the three integrals in Example~\ref{ex:E1}. In floating point, the sum defining $P_{[0,1)}/b_{[0,1)}$ for the block of Example~\ref{ex:E1}, truncated to intervals of length at least $2^{-23}$, equals $0.49988$, while the exact value is $\frac12$. On $1608$ random trees of depth $3$ to $7$, from the six families of Section~\ref{sec:numerics}, we checked exactly at every node: Lemma~\ref{lem:reduction}(a),(b) (on a tree the truncation at its depth is exact); Proposition~\ref{prop:relAinf} in local form; Proposition~\ref{prop:CS}(i)--(iii), the latter with $T'_J$; and the two quantitative bounds of Corollary~\ref{cor:witness}. No check failed. We also checked the values in Remark~\ref{rem:V}(i) exactly for several~$\eps$.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.

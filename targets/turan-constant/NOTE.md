@@ -25,14 +25,45 @@ $\Lambda(p)=\max\lambda_k-\min\lambda_k$ (over $k$ with $c_k\ne0$). Intervals $J
 $M_n(r)\le e^{o(n)}(4r)^{n-1}$ uniformly in $r\ge1$?
 (S2) Sharp asymptotic constant in the polynomial-like regime: is $\lim_{\kappa\to0}A_\infty(\kappa)=4$?
 (S3) Exact conjecture (EC, our formulation, not the author's): $M_n(r)=T_{n-1}(2r-1)$ for all $n,r$ ($T_m$ = Chebyshev polynomial).
+**S3 (EC): FALSE for every $n\ge3$** (audit_hostile.md §6: certified counterexample $n=3$, $r=1.025$; Proposition H for all
+$n\ge3$ and $1<r<1+0.08(n-1)^{-6}$, under independent check); true for $n=2$ (TC1).
+(S3′) [open] Replacement question (audit_hostile.md §6.6): is $M_n(r)=T_{n-1}(2r-1)$ for all $r\ge r_*$, with $r_*$ absolute?
+Proposition H forces $r_*(n)\ge1+0.08(n-1)^{-6}$. The audit found no violation for $r\ge1.075$ ($n=3$) or $r\ge1.06$
+($n=4$) in its families.
 (S4) Measurable $E\subset I$ in place of $J$: out of scope for this pass.
 Ambiguity: the source only says the constant is unknown "even for two intervals"; "$A_\infty=4$" is a natural reading, not a
 conjecture of the author. We attack the interval case, real frequencies.
 
 ## 3. Known results (checked in sources)
-- Turán (as stated in Nazarov 1993, §1.1, eq. (1.2); draft `paper.tex` lines ~700–760): for $|z_j|\ge1$,
-  $|S_0|\le n\{2e(m+n-1)/n\}^{n-1}\max_{m<k\le m+n}|S_k|\le\{4e(m+n-1)/n\}^{n-1}\max|S_k|$; gives $A_n\le4e$.
-  With nodes spaced $|J|/n$ the first form gives $\sup_I|p|\le n(2e r)^{n-1}\sup_J|p|$, so $A_n\le2e\,n^{1/(n-1)}$, $A_\infty\le2e$.
+- **Turán's inequality (exact statement and source).**
+  - *Where it is quoted.* F. L. Nazarov, *Local estimates for exponential polynomials and their applications to
+    inequalities of the uncertainty principle type*, Algebra i Analiz 5:4 (1993); English transl. St. Petersburg
+    Math. J. 5 (1994). See §1.1, the Lemma with eq. (1.2); TeX source `data/pdf/arch_paper.tex`, lines 627–643.
+  - *Statement.* For $|z_j|\ge1$, $b_j\in\mathbb C$, $S_k=\sum_{j=1}^nb_jz_j^k$ and $m\in\mathbb Z_+$:
+    $$|S_0|\le n\Bigl\{\frac{2e(m+n-1)}n\Bigr\}^{n-1}\max_{m<k\le m+n}|S_k|\le\Bigl\{\frac{4e(m+n-1)}n\Bigr\}^{n-1}\max_{m<k\le m+n}|S_k|.$$
+  - *Attribution.* Nazarov attributes it to P. Turán, *Eine neue Methode in der Analysis und deren Anwendungen*,
+    Akadémiai Kiadó, Budapest, 1953 (his ref. [11], no page given). English edition: *On a New Method of Analysis and
+    its Applications*, Wiley-Interscience, New York, 1984.
+  - *Classical Turán lemma, constant $4e$ for every $n$.* The second form, applied along an arithmetic progression,
+    gives $\sup_I|p|\le(4e|I|/|J|)^{n-1}\sup_J|p|$, i.e. $A_n\le4e$ (Nazarov 1993 §1.1, lines 689–702; Nazarov 1992,
+    p. 117, see §1).
+  - *First form, $A_\infty\le2e$.* Take $t_k=x_0+k\delta$ with $t_{m+1}$ the endpoint of $J$ nearest to $x_0$ and
+    $\delta\le|J|/n$. Then $t_{m+1},\dots,t_{m+n}\in J$ and $m+n-1<rn$. With $z_j=e^{i\lambda_j\delta}$ and
+    $b_j=c_je^{i\lambda_jx_0}$ this gives $\sup_I|p|\le n(2er)^{n-1}\sup_J|p|$. So $A_n\le2e\,n^{1/(n-1)}$, hence
+    $A_\infty\le2e$.
+  - *Primary-source check (partial).* Turán's first main theorem is Satz VII of the 1953 book. For complex $b_j,z_j$ and
+    an integer $m$ there is an integer $\nu\in[m+1,m+n]$ with
+    $|\sum_jb_jz_j^\nu|\ge\bigl(\frac{n}{2e(m+n)}\bigr)^n|\sum_jb_j|\min_j|z_j|^\nu$. Source: J. M. Geijsel, *On generalized
+    sums of powers of complex numbers*, report ZW 1968-013, Mathematisch Centrum, Amsterdam, 1968, p. 1; the page image
+    was read.
+  - *Exponent.* Satz VII has exponent $n$, so by itself it does not give a bound $(Ar)^{n-1}$ uniform in $r$. The
+    exponent-$(n-1)$ forms are:
+    - (1.2) above;
+    - Dancs (1958), with factor $\frac1{2e}(\frac{n}{2e(m+n)})^{n-1}$;
+    - the sharp constant $\{\sum_{j=0}^{n-1}2^j\binom{m+j}{j}\}^{-1}$ of Makai (1959) and de Bruijn (1960) (Geijsel, p. 1).
+
+    Each of these gives $A_\infty\le2e$; the last two give $A_n\le2e(2e)^{1/(n-1)}$.
+  - *Not verified.* The page numbers in Turán's book, and whether (1.2) with exponent $n-1$ appears there verbatim.
 - Lower bound: $\sum_ja_j(\varepsilon)e^{ij\varepsilon t}\to T_{n-1}(t)$ uniformly on compacts as $\varepsilon\to0$, so
   $M_n(r)\ge T_{n-1}(2r-1)$ and $A_n\ge\lim_{r\to\infty}T_{n-1}(2r-1)^{1/(n-1)}/r=4\cdot2^{-1/(n-1)}$; $\liminf A_n\ge4$.
   The examples have $\Lambda(p)\to0$, so they also give $A_\infty(\kappa)\ge4$ for every $\kappa>0$.

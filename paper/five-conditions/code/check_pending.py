@@ -9,7 +9,7 @@ from fractions import Fraction as Fr
 import numpy as np
 
 from check_theorem1 import family
-from fc_lib import build, sqrt_le
+from fc_lib import brute, build, sqrt_le
 
 
 def part_e1():
@@ -116,6 +116,32 @@ def part_reductions():
     print(f"   trees: {trees}; exact checks: {total}; no failure")
 
 
+def part_strict():
+    print("\n== Remark 7.6(i): Proposition 7.5 fails in the strict reading (exact; the window is J = [0,1))")
+    print("   (at the ancestors [0,2^k) all values are 2^-k times those at J, so they are not larger)")
+    for eps in (Fr(1, 2), Fr(1, 10), Fr(1, 1000), Fr(1, 10 ** 6)):
+        v = [Fr(3, 2) * eps, eps / 2, 2 - eps, 2 - eps]
+        w = [Fr(3, 2), Fr(1, 2), Fr(1), Fr(1)]
+        nodes, N = build(v, w)
+        br = brute(v, w)
+        for J, vals in br.items():
+            for key, val in vals.items():
+                assert val == nodes[J][key], ("brute force mismatch", J, key)
+        J, K = nodes[(0, 0)], nodes[(1, 0)]
+        assert (J["a"], J["b"], K["a"], K["b"]) == (1, 1, eps, 1)
+        assert (J["x"], J["y"], K["x"], K["y"]) == (eps - 1, 0, Fr(1, 2), Fr(1, 2))
+        assert all(nd["x"] == nd["y"] == 0 for key, nd in nodes.items() if key not in ((0, 0), (1, 0)))
+        Vs = wsum(nodes, N, lambda nd: (nd["y"] - nd["x"]) ** 2 / (1 - nd["y"] ** 2))
+        assert Vs[(0, 0)] == (1 - eps) ** 2 == max(Vs.values())
+        assert J["t1s"] == eps / 2
+        assert max(nd["t2s"] for nd in nodes.values()) == J["t2s"] == eps ** 2 / 2
+        assert max(nd["t1"] for nd in nodes.values()) == eps == max(nd["t2"] for nd in nodes.values())
+        print(f"   eps = {str(eps):9s}: V = (1-eps)^2 = {float(Vs[(0, 0)]):.6f};  strict (T1) at J = eps/2;"
+              f"  strict (T2) constant = eps^2/2;  ratio = {J['t1s'] / J['t2s']} = 1/eps;"
+              f"  inclusive constants: (T1) = (T2) = eps")
+
+
 if __name__ == "__main__":
     part_e1()
     part_reductions()
+    part_strict()

@@ -16,4 +16,13 @@ half (non-increasing, Prop. 8) and a compression half (subdivision Lemma 9, Theo
 - Optional: each error term is ≤ ½C(u_0), giving [u(t)]_r² ≤ R(u_0) + K_r C(u_0); A_2 can be made smaller.
 
 ## Blind reconstruction (level 2)
-- Launched 2026-12-06 12:05 PT (bc-b9af6034…, `blind_reconstruction.md`). Pending.
+- Launched 2026-12-06 12:05 PT; finished 12:48 PT (`blind_reconstruction.md`). (P) the solution is well defined (L¹-limit independent of the
+  approximation): **VALID**. (T) u ∈ C([0,∞); H^r) and sup_t [u(t)]_r² ≤ K_r [u_0]_r²: **VALID** — independent proof with its own constant
+  2^{1+2r} + 2^{2r} + 2·4^{2r}/(3(1−2r)), termwise below the claimed K_r, so the claimed bound holds.
+- Discrepancies (all with the coordinator's condensed lemma summaries, not with constructor_A's statements, which the hostile audit checked):
+  the L¹-comparison holds with constant c = 0 (the level comes from the Galilean boost); R(u(t)) ≤ R(u_0) uses the Oleinik bound; continuity at
+  t = 0 needs a factor tending to 1 (constructor_A Theorem 11: (1 + 1/M)^{1+2r} with M → ∞); continuity for t > 0 needs a restart argument
+  (constructor_A Theorem A(c)). The paper must make these points explicit.
+## Verdict (2026-12-06 12:49 PT)
+- **VERIFIED (hostile + blind): Theorem A — for real u_0 ∈ H^r(𝕋), 0 < r < 1/2, the KNS Theorem 5.3 solution is continuous at t = 0 in H^r
+  (u ∈ C([0,∞); H^r)), with sup_t [u(t)]_r² ≤ K_r [u_0]_r². KNS Remark 1 is answered positively.**

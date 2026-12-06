@@ -1,1 +1,5 @@
 [tilt] tri=[(0, 0), (5, 3), (-3, 8)] n=7 den=1 faces=15582 (32.7s)
+[tilt] |G'|=1500 (416.0s)
+[orbits] 53 orbits; counts not divisible by n: []
+1186 free 11-iamonds (2.0s)
+SAT encoding: 15582 faces, |G'|=1500; unresolved]
