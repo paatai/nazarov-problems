@@ -90,3 +90,5 @@ applied; every change is recorded in `REVISIONS.md`.
   Awaiting confirmation by both auditors.
 - 2026-12-06 14:41 PT: revisions applied (REVISIONS.md; 14 pp.). New: an example (every c ≠ 0) on the comparison with a constant c — to be checked by
   both auditors. Confirmations requested from audit 1 (bc-e81979b8…) and audit 2 (bc-3f9089b5…).
+- 2026-12-06 14:53 PT: audit 1 re-review: **PASS** (all six changes correct; the new c ≠ 0 example checked analytically and numerically,
+  I′(0⁺) = 9|c|/5). Awaiting audit 2's confirmation.

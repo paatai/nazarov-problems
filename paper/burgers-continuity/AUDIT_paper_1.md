@@ -359,3 +359,118 @@ All three regions and all constants are correct.
   - $t\max u_x\le0.643$, and $\mathcal R(u(t))$ decreases in $t$.
   - The right-hand side of Theorem 7.1 ($\theta=\frac12$, $M=1$) is $4.0$–$14.4$ times $\mathcal C(u_0)$, always above $\mathcal C(u(t))$.
   - Remark 3.3 with $\nu=0$: $I(0)=0.0318309$, against the exact $1/(10\pi)$. The difference quotients are $1.7993$, $1.7980$ and $1.7953$, against the predicted $1.8$.
+
+---
+
+## Re-review
+
+**Object.**
+- Revised `main.tex` (md5 `788ff474be55ba50e316fcf59a0dcd6c`, 662 lines) and `main.pdf` (md5 `aa975bd7544826a11cd598b77905138c`, 14 pages).
+- The writer's notes, `REVISIONS.md`.
+- The new and changed files in `code/`.
+
+I compared the revised source line by line with the version I audited. The changed lines are exactly those listed in `REVISIONS.md`: new l. 1, 40, 47, 65, 74, 84, 86, 99, 121, 256, 260, 264–268, 300, 342, 559, 569, 576, 580, 584, 590, 594 and 626–628. Every other line is unchanged, so the proofs I checked in the first round are untouched.
+
+**Scratch.** `/tmp/audit1_rereview/` for the fresh build, and `/tmp/audit1_build/rereview_check.py` with its output `rereview_check.out` for my own computations. At most 2 cores were used.
+
+### FINAL VERDICT (re-review): **PASS**
+
+All six required changes are made correctly. The new example for every $c\ne0$ is correct; I checked it analytically and numerically. None of the changed passages introduces an error. The paper compiles cleanly, and the metadata and the writing rule are in order.
+
+### The six required items
+
+| Item | New location | Status |
+|---|---|---|
+| R1: credit [AA, Prop. 3.1] for the Oleinik bound | l. 121, l. 300 | Resolved |
+| R2: [KNS] numbering is arXiv v1, with the journal numbers | l. 47, l. 65 | Resolved |
+| R3: abstract | l. 40 | Resolved |
+| R4: numerics hedged, Table 1 times | l. 86, l. 590, caption l. 594 | Resolved |
+| R5: $0<r<\frac32-2\alpha$ in §9.2(3) | l. 576 | Resolved |
+| R6: statement about a constant $c\ne0$ | l. 99, Remark 3.3 (l. 256–268) | Resolved (both options taken) |
+
+- **R1.** The description in l. 300 is accurate against [AA, Proposition 3.1]: entropy solutions on $\mathbb R$, bounded data, dissipation with symbol $|\xi|^\lambda$, $0<\lambda<1$, and a proof by the maximum principle applied to a viscous regularization.
+- **R2.** The numbering note is correct:
+  - (79), (85) and (95)–(97) are (80), (86) and (96)–(98) in the journal;
+  - p. 31 of arXiv v1 is p. 237 of the journal;
+  - theorem, lemma and remark numbers agree, and I also compared the section headings: §§1–6 are the same, and journal §6 begins on p. 237.
+- **R3.** "No energy estimate in $H^r$" is accurate. The only energy-type estimate used is the $L^2$ bound of Lemma 3.1.
+- **R4.**
+  - The times now read "$t=0$ and the 48 times $t=kt_s/8$, $1\le k\le48$", which is what `amplification.py` computes.
+  - Non-convergence for $r\ge0.4$ is stated in the text and in the caption, with the correct changes 0.06, 0.12 and 0.17.
+  - l. 86 now says "indicate".
+- **R5.** "$s\ge\frac32-2\alpha$ ... [KNS, Theorems 1.1 and 6.1] ... $0<r<\frac32-2\alpha$" is correct.
+- **R6.** l. 99 now says the comparison with a constant "is not available in general: for every $c\ne0$ it fails for some smooth solutions". This is exactly what Remark 3.3 now proves.
+
+### The new example for every $c\ne0$ (Remark 3.3, l. 264–268), checked in full
+
+The data are $v_0=\operatorname{sgn}(c)\cos2\pi x$ and $u_0=c+v_0+\frac{|c|}{10}\sin2\pi x$, with $u=U_{u_0}$, $v=U_{v_0}$, $w=u-v$, $a=\frac12(u+v)$ and $I(t)=\int(w(t)-c)_+$.
+
+**Regularity.** Both data are trigonometric polynomials. So, exactly as for $c=1$ (Lemma 2.6 with [KNS, Thm 3.1] for $s=3$, after the Galilean reduction to mean zero), $u,v\in C([0,\infty);H^3)\cap C^1([0,\infty);C(\mathbb T))$, and (B) holds at $t=0$.
+
+**The equation for $w$.** $w_t=-\frac12(u^2-v^2)_x-\Lambda w=-(aw)_x-\Lambda w$.
+
+**Right derivative.** $w(\cdot,0)-c=\frac{|c|}{10}\sin2\pi x$ is positive exactly on $(0,\frac12)$, and its zero set $\{0,\frac12\}$ is finite. So dominated convergence gives
+$$I'(0^+)=\int_0^{1/2}w_t(x,0)\,dx=-\big[a(x,0)w(x,0)\big]_0^{1/2}-\int_0^{1/2}\Lambda w(x,0)\,dx.$$
+
+**The two terms.**
+- $a(x,0)=\frac c2+\operatorname{sgn}(c)\cos2\pi x+\frac{|c|}{20}\sin2\pi x$. Hence $a(0,0)=\frac c2+\operatorname{sgn}c$ and $a(\frac12,0)=\frac c2-\operatorname{sgn}c$.
+- $w(0,0)=w(\frac12,0)=c$. So the boundary term is $-c\big[(\frac c2-\operatorname{sgn}c)-(\frac c2+\operatorname{sgn}c)\big]=2c\operatorname{sgn}c=2|c|$.
+- $\Lambda w(x,0)=\frac{|c|}{10}\cdot2\pi\sin2\pi x$, so $\int_0^{1/2}\Lambda w(x,0)\,dx=\frac{|c|}{10}\cdot2\pi\cdot\frac1\pi=\frac{|c|}5$.
+
+**Result.** $I'(0^+)=2|c|-\frac{|c|}5=\frac95|c|>0$. For $c=1$ this is the original example. Every fact listed in the paper is correct.
+
+**A consistency check between $c$ and $-c$.** The reflection $f\mapsto-f(-\cdot)$ maps solutions of (B) to solutions, and it maps the data for $c$ to the data for $-c$. Because the means of $u$ and $v$ are conserved, $\int(w(t)-c)=0$. Hence $I_{-c}(t)=\int(c-w)_+=\int(w-c)_+=I_c(t)$ exactly.
+
+**Numerical check.** I used my own integrating-factor RK4 solver with $n=4096$ and $\nu=0$, for $c\in\{-3,-1,-0.25,0.2,1,2.5\}$.
+- $I(0)=|c|/(10\pi)$ to 7 digits.
+- The Richardson-extrapolated difference quotients are $5.4014$, $1.8002$, $0.4500$, $0.3600$, $1.8002$ and $4.5010$. The predictions $\frac95|c|$ are $5.4$, $1.8$, $0.45$, $0.36$, $1.8$ and $4.5$.
+- $I(t)$ keeps increasing up to $t=0.02$. For $c=-3$ it goes from $0.0955$ to $0.1886$.
+- The boosted quantity $\int(u(x,t)-v(x-ct,t)-c)_+\,dx$ is non-increasing in every case, as Lemmas 2.5 and 3.2 require.
+- The cases $c=\pm1$ give identical numbers, as the reflection argument predicts.
+
+### Other changed passages: no new errors
+
+- **l. 1** (`\pdfsuppressptexinfo=-1`). The fresh PDF has no `PTEX` entries.
+- **l. 74** (which solution Theorem A refers to). This is consistent with the convention after Prop. 4.2 (l. 349). I checked that $u(x,t)\mapsto u(x+mt,t)+m$ maps solutions of (1.1) to solutions.
+- **l. 84 and l. 559** (the sharper bound for (1.1)). $\mathcal R(-f)=\mathcal C(f)$ follows directly from (5.2), which gives $[u(t)]_r^2\le\mathcal C(u_0)+K_r\mathcal R(u_0)$. Correct.
+- **l. 86.**
+  - [KNS, Theorem 6.2] is the $H^{1/2}$ result.
+  - [ChCz] does treat data in $L^2(\mathbb R^N)$. Its arXiv abstract (0810.3055) says: "existence of smooth solutions given any initial datum in $L^2(\mathbb R^N)$".
+  - The new bibliography entry (l. 626–628) matches Crossref (doi 10.1016/j.anihpc.2009.11.008: vol. 27, no. 2, 471–501, 2010).
+- **l. 121 and l. 260.** Correct.
+- **l. 342** (Prop. 4.2(d) for $t>1$).
+  - The quotation "it is sufficient to work with $t \leq 1$" is in KNS Step II (TeX l. 1891).
+  - Uniqueness of the smooth continuation via Lemma 3.2 is correct: two smooth solutions on $[1,T]$ that agree at $t=1$ coincide.
+- **l. 569** (§9.1, optimising the constant).
+  - $\min_{0<\theta<1}(1+\theta)^2/(\theta(1-\theta))=8$, attained at $\theta=\frac13$: the critical-point equation $2\theta(1-\theta)=(1+\theta)(1-2\theta)$ gives $\theta=\frac13$. The value at $\theta=\frac12$ is $9$.
+  - As $r\uparrow\frac12$ the $A_1$ term dominates, so the ratio of the optimum to $K_r$ tends to $\frac89$.
+  - My brute-force minimisation over $0<\theta<1$, $\theta\le M\le3$ reproduces `constants.txt`. The optima are $7.6646$, $10.4490$, $15.3855$, $27.9933$ and $50.2274$ for $r=0.1,0.2,0.3,0.4,0.45$, which are $0.936$–$0.945$ of $K_r$. At $r=0.4999$ the ratio is $0.8892$.
+  - "About $0.94\,K_r$" and "tends to $\frac89$" are both correct.
+- **l. 576, 580 and 584.** Correct. l. 580 only disclaims a further claim.
+- **l. 590 and the caption at l. 594.** Every number matches `code/inviscid_A7.txt` and `code/inviscid_A10.txt`. My own solver ($n=16384$, $\nu=0$, a different time-stepping scheme from the writer's) reproduces them to all printed digits:
+
+| Case | Spectral tail | $t\max u_x$ | Ratios $[u(t)]_r^2/[u_0]_r^2$ |
+|---|---|---|---|
+| $A=7$, $t=1.3\,t_s$ | $1.97\cdot10^{-8}$ | $0.5157$ | $1.04142$ ($r=0.48$), $1.06060$ ($r=0.49$) |
+| $A=10$, $t=1.15\,t_s$ | $2.37\cdot10^{-10}$ | — | $1.13028$ ($r=0.45$), $1.18295$ ($r=0.48$) |
+| $A=10$, $t=1.2\,t_s$ | — | $1.4088$ | — |
+
+  - At $A=7$, a tail of $1.97\cdot10^{-8}$ means "smaller than $2\cdot10^{-8}$" holds, though only just.
+  - At $A=10$ and $t=1.2\,t_s$, $t\max u_x>1$ violates the Oleinik bound, so the run is no longer resolved, as the text says.
+  - The "resolved" claims rest on grid agreement of $1.46\cdot10^{-12}$ and $3.68\cdot10^{-12}$.
+  - The wording is suitably hedged ("evidence only", "indicate").
+
+### Compile, metadata and writing rule
+
+- **Build.** I copied the revised `main.tex` to `/tmp/audit1_rereview/` and ran `pdflatex` three times.
+  - The final log has 0 warnings, 0 overfull or underfull boxes and 0 undefined references.
+  - The output has 14 pages and no "??", and its text is identical to the committed `main.pdf`.
+  - The md5 sums of `main.tex` and `main.pdf` match `REVISIONS.md`.
+- **Metadata (`pdfinfo`).** Author is exactly `Curated by Paata Ivanisvili`. Creator, Producer, Subject and Keywords are empty, and there are no `PTEX.*` entries.
+- **Writing rule.** I searched `main.tex`, `REVISIONS.md`, `STATUS.md`, `code/` and the PDF text for company and AI-lab names. They appear only on the single permitted acknowledgment line. That line is new l. 608 and is still the last line before the bibliography. There is no affiliation or e-mail.
+- **This report.** My first round quoted the acknowledgment line verbatim in §5. I have replaced the quotation with a neutral reference, so that this file also complies with the rule in `ROLES.md`.
+
+### Optional (no action needed)
+
+- The labels [CC10] (Chan–Czubak) and [CC03], [CC04] (Córdoba–Córdoba) are easy to confuse. [ChCz10] would avoid that.
+- In the general-$c$ paragraph of Remark 3.3, adding "so the boundary term is $2|c|$" would make the arithmetic fully explicit.
