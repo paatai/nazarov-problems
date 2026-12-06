@@ -20,7 +20,7 @@ $\Pi_k=u_k^2u_{k+1}$, $\mathcal S(t)=\sup_{0\le i\le j}S_{i,j}(t)$ with $S_{i,j}
 | ML | Smallest missing lemma **ML-Ψ**: $\sup_t\Psi(t)\le K_\Psi$. It gives $C=\frac34+\sqrt{\frac9{16}+K_\Psi}$ ($\approx1.84$ with $K_\Psi\approx0.62$) and implies ML1 | §8 |
 
 **Bottom line.** No uniform bound. New: (i) the elementary bound $M\le1+t$; (ii) a window functional with **bounded production**,
-giving the first sublinear bound $M(t)=O(\sqrt t)$ and $\mathcal S(t)=O(t)$ (A had $O(t)$ and $O(t^4)$). The remaining gap is one
+giving a sublinear bound $M(t)=O(\sqrt t)$ and $\mathcal S(t)=O(t)$ (the ledger had $O(t)$ and $O(t^4)$). The remaining gap is one
 time-averaged statement: $\Psi$ stays bounded (ML-Ψ), or the weaker ML1. Pointwise production bounds cannot close it (H1).
 
 ## 1. Setting and identities [proved]

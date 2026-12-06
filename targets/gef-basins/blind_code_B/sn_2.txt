@@ -92,3 +92,12 @@
 1491 zeros 10 conf 0 22s
 1492 zeros 10 conf 0 16s
 1493 zeros 10 conf 0 11s
+1494 zeros 13 conf 0 12s
+1495 zeros 11 conf 0 11s
+1496 zeros 11 conf 0 11s
+1497 zeros 13 conf 0 12s
+1498 zeros 12 conf 0 12s
+1499 zeros 11 conf 0 11s
+1500 zeros 10 conf 0 11s
+1501 zeros 11 conf 0 11s
+1502 zeros 12 conf 0 11s

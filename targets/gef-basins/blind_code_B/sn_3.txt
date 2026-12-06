@@ -90,3 +90,12 @@
 1689 zeros 10 conf 0 23s
 1690 zeros 11 conf 0 23s
 1691 zeros 13 conf 0 12s
+1692 zeros 12 conf 0 12s
+1693 zeros 10 conf 0 11s
+1694 zeros 11 conf 0 11s
+1695 zeros 11 conf 0 11s
+1696 zeros 11 conf 0 12s
+1697 zeros 11 conf 0 12s
+1698 zeros 12 conf 0 11s
+1699 zeros 10 conf 0 12s
+1700 zeros 10 conf 0 11s

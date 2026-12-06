@@ -45,3 +45,7 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
   and excess sublevel sets provably not invariant. Missing lemma ML1: sup_{t, i≤j} Σ_{k=i}^{j}(u_k² − 1) ≤ K (⇒ C = √(1+K); numerics
   K ≈ 1.4823, C ≈ 1.58; observed max u ≈ 1.445). Round-2 constructor B launched on ML1 (windowed energy flux identity
   dE_{i,j}/dt = 2u_{i−1}²u_i − 2u_j²u_{j+1}).
+- 2026-12-06 03:08 PT — constructor B (round 2) [claimed, audit pending]: B1 √(1+𝒮(t)) ≤ √(1+𝒮(0)) + t ⇒ sup u ≤ 1+t; B2 Ψ = sup_{i≤j}[Σu_k(u_k−1) − ½u_{j+1}]
+  has growth rate ≤ c* = 1.1219 ⇒ sup u(t) ≤ 3/4 + √(9/16 + 1.122t) (√t growth). [conditional on exact periodic front] pointwise arguments
+  cannot beat √t (excess oscillates along the level-1 front with zero drift). Missing lemma ML-Ψ (time-averaged sup_t Ψ ≤ K_Ψ ⇒ C ≈ 1.84).
+  Hostile audit + blind reconstruction of A0, B1, B2 launched; round-3 constructor C on ML-Ψ launched.
