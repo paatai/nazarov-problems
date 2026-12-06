@@ -23,7 +23,6 @@
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
-\newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\Sph}{\mathbb S^2}
@@ -35,16 +34,20 @@
 \newcommand{\EA}{E_{\mathrm{A}}}
 \newcommand{\Esmall}{E_{\mathrm{small}}}
 \newcommand{\Ebig}{E_{\mathrm{big}}}
+\newcommand{\Bbig}{B_{\mathrm{big}}}
 \newcommand{\EML}{E_{\mathrm{ML}}}
 \newcommand{\Bad}{\mathrm{Bad}}
 \newcommand{\Ann}{\mathcal A}
-\newcommand{\Mstrip}{\mathcal M}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\CN}{C_{\mathrm N}}
+\newcommand{\CB}{C_{\mathrm B}}
+\newcommand{\CJ}{C_{\mathrm J}}
+\newcommand{\CM}{C_{\mathrm M}}
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\Imag}{Im}
 \DeclareMathOperator{\Real}{Re}
-\DeclareMathOperator{\arcsinh}{arcsinh}
 
 \begin{document}
 
@@ -66,9 +69,9 @@ Let $\Hn$ be the real vector space of spherical harmonics of degree $n\ge1$ on t
 \[
 f=f_n=\sum_{k=1}^{2n+1}\xi_kY_k ,
 \]
-where $Y_1,\dots,Y_{2n+1}$ is an orthonormal basis of $\Hn$ and the $\xi_k$ are independent centred Gaussian variables with $\E\xi_k^2=1/(2n+1)$. The law of $f$ does not depend on the basis, $\E f(x)f(y)=P_n(\cos d(x,y))$, where $P_n$ is the Legendre polynomial and $d$ is the geodesic distance, and $\E f(x)^2=1$. Almost surely $Z(f)$ is a finite union of disjoint smooth closed curves and $f$ has $N(f)+1$ nodal domains (Lemma~\ref{lem:regular}).
+where $Y_1,\dots,Y_{2n+1}$ is an orthonormal basis of $\Hn$ and the $\xi_k$ are independent centred Gaussian variables with $\E\xi_k^2=1/(2n+1)$. The law of $f$ does not depend on the basis; $\E f(x)f(y)=P_n(\cos d(x,y))$, where $P_n$ is the Legendre polynomial and $d$ is the geodesic distance, and $\E f(x)^2=1$. Almost surely $Z(f)$ is a finite union of disjoint smooth closed curves, and $f$ has $N(f)+1$ nodal domains (Lemma~\ref{lem:regular}).
 
-Nazarov and Sodin proved the following \cite[\S1, p.~2 of the arXiv version]{NS09}. (Claims and sections of \cite{NS09} are cited with the numbering of its arXiv version.)
+Nazarov and Sodin proved the following result \cite[\S1, p.~2 of the arXiv version]{NS09}. (Claims and sections of \cite{NS09} are cited with the numbering of its arXiv version.)
 \begin{quote}
 \textbf{Theorem 1.1.} \emph{There exists a constant $a>0$ such that, for every $\varepsilon>0$, we have}
 \[
@@ -108,16 +111,16 @@ There is an absolute constant $c_0>0$ such that for all $n\ge1$, all $\eps\in(0,
 \end{equation}
 \end{theorem}
 
-Theorem~\ref{thm:nine} uses only Sections~\ref{sec:prelim}--\ref{sec:stab}; it already lowers the power $15$ to any power larger than $9$. Theorem~\ref{thm:main} needs in addition the multiplicity bound of Section~\ref{sec:mult}.
+Theorem~\ref{thm:nine} uses only Sections~\ref{sec:prelim}--\ref{sec:stab}, and it already lowers the power $15$ to any power larger than $9$. Theorem~\ref{thm:main} needs in addition the multiplicity bound of Section~\ref{sec:mult}.
 
 \begin{corollary}\label{cor:var}
 For every $\gamma>0$ there is $C_\gamma<\infty$ such that $\Var N(f_n)\le C_\gamma n^{10/3+\gamma}$ for all $n\ge1$.
 \end{corollary}
 
-Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the companion paper \cite{Iva26}, which in turn improved the bound $n^{4-2/15}$ that follows from $c(\eps)\gtrsim\eps^{15}$ \cite{NS20}. A bound of the form \eqref{eq:main} with rate $\eps^{p}$ and a prefactor independent of $\eps$ gives $\Var N(f_n)\lesssim n^{4-2/p}$; this is why the prefactors matter, and why Theorem~\ref{thm:nine} ($p\approx9$) does not improve $n^{7/2}$ while Theorem~\ref{thm:main} does.
+Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the companion paper \cite{Iva26}, which in turn improved the bound $n^{4-2/15}$ that follows from $c(\eps)\gtrsim\eps^{15}$ \cite{NS20}. A bound of the form \eqref{eq:main} with rate $\eps^p$ and a prefactor independent of $\eps$ gives $\Var N(f_n)\lesssim n^{4-2/p}$. This is why the prefactors matter, and why Theorem~\ref{thm:nine} (with $p$ slightly above $9$) does not improve $n^{7/2}$, while Theorem~\ref{thm:main} does.
 
 \begin{remark}[Constants]\label{rem:constants}
-(a) The prefactors $16$ and $C'_m$ do not depend on $\eps$ or $n$. The constant $c_0$ in Theorem~\ref{thm:nine} is absolute; it could be made explicit in terms of the constants $C_0$, $C_1$, $\cFK$ of the facts quoted from \cite{NS09} in Section~\ref{sec:prelim}. The constants $c_m$ and $C'_m$ in Theorem~\ref{thm:main} are not effective, because they depend on a threshold $n_m$ coming from the Mehler--Heine asymptotics (Lemma~\ref{lem:smallball}).
+(a) The prefactors $16$ and $C'_m$ do not depend on $\eps$ or $n$. The constant $c_0$ in Theorem~\ref{thm:nine} is absolute; it could be made explicit in terms of the constants $C_0$, $C_1$, $\cFK$ of the facts quoted from \cite{NS09} in Section~\ref{sec:prelim}. The constants $c_m$ and $C'_m$ in Theorem~\ref{thm:main} are not effective, because they depend on a threshold $n_m$ that comes from the Mehler--Heine asymptotics (Lemma~\ref{lem:smallball}).
 
 (b) The constant $c_m$ produced by the proof is at most an absolute constant times $C_m^{-2/m}$, where $C_m$ is the small-ball constant of Lemma~\ref{lem:smallball}, and $\log C_m\ge(\frac14-o(1))\,m^2\log m$ as $m\to\infty$ (Remark~\ref{rem:Cm}). Hence the constants $c_\gamma$ obtained from the proof decay faster than $e^{-C/\gamma}$ for every $C$ as $\gamma\to0$, and the proof does \emph{not} give a rate of the form $c(\eps)=\eps^{3+o(1)}$ as $\eps\to0$; we make no such claim.
 
@@ -125,22 +128,22 @@ Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the comp
 \end{remark}
 
 \subsection{Where the powers of \texorpdfstring{$\varepsilon$}{epsilon} go}\label{sec:powers}
-The proof in \cite{NS09} has two parts. (i) A one-sided stability statement: outside an exceptional set $E$ of probability at most $e^{-c\tau^2n}$, every perturbation $g\in\Hn$ with $\|g\|\le\rho$ satisfies $N(f+g)\ge N(f)-\eps n^2$. (ii) Gaussian isoperimetry \cite[Claim~2.11]{NS09}, which turns (i) into concentration around the median with $c(\eps)\simeq\min(\rho^2,\tau^2)$ \cite[\S4.1]{NS09}. In \cite[\S\S4.2--4.4]{NS09} powers of $\eps$ are lost in three places.
+The proof in \cite{NS09} has two parts. (i) A one-sided stability statement: outside an exceptional set of probability at most $e^{-c\tau^2n}$, every perturbation $g\in\Hn$ with $\|g\|\le\rho$ satisfies $N(f+g)\ge N(f)-\eps n^2$. (ii) Gaussian isoperimetry \cite[Claim~2.11]{NS09}, which turns (i) into concentration around the median with $c(\eps)\simeq\min(\rho^2,\tau^2)$ \cite[\S4.1]{NS09}. In \cite[\S\S4.2--4.4]{NS09} powers of $\eps$ are lost in three places.
 \begin{itemize}
-\item[(a)] Stability is proved on disks of radius about $R/n$. The nodal lines of diameter larger than $R/n$, at most $\lesssim n^2/R$ of them, are discarded, so $R\simeq1/\eps$.
+\item[(a)] Stability is proved on disks of radius about $R/n$. The nodal lines of diameter larger than $R/n$ (there are $\lesssim n^2/R$ of them) are discarded, so $R\simeq1/\eps$.
 \item[(b)] Each of the at most $\delta n^2$ unstable disks may meet $\simeq R^2$ nodal lines (by the Faber--Krahn property), so $\delta R^2\ll\eps$, that is, $\delta\simeq\eps^3$. In the same way the perturbation radius must satisfy $\rho^2\ll\eps\alpha^2R^{-2}\simeq\eps^3\alpha^2$, where $\alpha$ is the level below which a point counts as near-critical.
 \item[(c)] In the estimate of the exceptional set, the Hessian of $f$ on most unstable disks is bounded only by $\delta^{-1/2}n^2$. This forces $\alpha\ll\delta^2\simeq\eps^6$.
 \end{itemize}
 Hence $\rho^2\simeq\eps^3\alpha^2\simeq\eps^{15}$, and the exceptional set costs $\tau^2\simeq\eps^{15}$ as well. We remove the three losses as follows.
 \begin{itemize}
 \item[(a$'$)] Stability is local (Lemma~\ref{lem:local}): a nodal line survives a small perturbation unless it passes within distance $2/n$ of a ``bad'' cell of radius $1/n$. No large disks are used and no lines are discarded.
-\item[(b$'$)] For every regular $f$, at most $C\theta^{1/3}n^2$ nodal lines pass within $2/n$ of any $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c_m\theta^{3+6/m}n}$ this improves to $C_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
+\item[(b$'$)] For every regular $f$, at most $C\theta^{1/3}n^2$ nodal lines pass within $2/n$ of any $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c_m\theta^{3+6/m}n}$ this improves to $C_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of the nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
 \item[(c$'$)] On all but a few near-critical cells the Hessian is at most $C\sqrt{\log(1/\delta)}\,n^2$, by Gaussian concentration of a local $L^2$ amplitude (Proposition~\ref{prop:exc}). Hence $\alpha\simeq\delta/\log(1/\delta)$.
 \end{itemize}
 Table~\ref{tab:powers} summarizes the bookkeeping.
 
 \begin{table}[ht]
-\caption{Orders of magnitude of the parameters (up to constant factors); $L=\log(e/\eps)$. In \cite{NS09} the second row counts unstable disks of radius $\simeq R/n$, in units of $n^2$.}\label{tab:powers}
+\caption{Orders of magnitude of the parameters, up to constant factors; $L=\log(e/\eps)$. For \cite{NS09} the first row counts unstable disks of radius $\simeq R/n$, in units of $n^2$.}\label{tab:powers}
 \begin{tabular}{lccc}
 \toprule
  & \cite{NS09} & Theorem~\ref{thm:nine} & Theorem~\ref{thm:main}\\
@@ -156,7 +159,7 @@ resulting $c(\eps)$ & $\eps^{15}$ & $\eps^9/L^2$ & $\eps^{3+6/m}/L^5$\\
 \end{table}
 
 \subsection{Related work and novelty}
-As far as we can tell, the power $15$ has not been improved before. Rozenshein \cite{Roz17} extended the method of \cite{NS09} to arithmetic random waves on the torus $\mathbb T^d$ and obtained $c(\eps)\gtrsim\eps^{(d+2)^2-1}$, which is $\eps^{15}$ for $d=2$. Priya \cite{LP26} proved concentration of the number of nodal components in balls of radius $R_n/n$ with $R_n\to\infty$ for random spherical harmonics and arithmetic random waves, and in growing balls for the planar random wave, with the power $16$ in the stated theorems; she notes that covering the sphere by such balls recovers \cite[Theorem~1.1]{NS09} with $\eps^{16}$ in place of $\eps^{15}$ \cite[\S1.4.2 of the arXiv version]{LP26}. For the variance, \cite[\S1]{NS20} records $n^{\sigma}\lesssim\Var N(f_n)\lesssim n^{4-\sigma}$ for some $\sigma>0$, where the upper bound with $\sigma=2/15$ follows from $c(\eps)\gtrsim\eps^{15}$. The companion paper \cite{Iva26} proves $\Var N(f_n)\le Cn^{7/2}$ by a different method, modelled on the bound of Beliaev, McAuley and Muirhead \cite{BMM25} for the random plane wave. The conjectured order of the variance is $n^2$ \cite{BS02}.
+As far as we can tell, the power $15$ has not been improved before. Rozenshein \cite{Roz17} extended the method of \cite{NS09} to arithmetic random waves on the torus $\mathbb T^d$ and obtained $c(\eps)\gtrsim\eps^{(d+2)^2-1}$, which is $\eps^{15}$ for $d=2$. Priya \cite{LP26} proved concentration of the number of nodal components in balls of radius $R_n/n$ with $R_n\to\infty$, for random spherical harmonics and arithmetic random waves, and in growing balls for the planar random wave, with the power $16$ in the stated theorems; she notes that covering the sphere by such balls recovers \cite[Theorem~1.1]{NS09} with $\eps^{16}$ in place of $\eps^{15}$ \cite[\S1.4.2 of the arXiv version]{LP26}. For the variance, \cite[\S1]{NS20} records $n^{\sigma}\lesssim\Var N(f_n)\lesssim n^{4-\sigma}$ for some $\sigma>0$, where the upper bound with $\sigma=2/15$ follows from $c(\eps)\gtrsim\eps^{15}$. The companion paper \cite{Iva26} proves $\Var N(f_n)\le Cn^{7/2}$ by a different method, modelled on the bound of Beliaev, McAuley and Muirhead \cite{BMM25} for the random plane wave. The conjectured order of the variance is $n^2$ \cite{BS02}.
 
 As far as we can tell, Theorems~\ref{thm:main} and~\ref{thm:nine} and Corollary~\ref{cor:var} are new. Each ingredient is standard. Lemma~\ref{lem:local} is a localized form of \cite[Claim~4.2]{NS09}. Proposition~\ref{prop:exc} uses the Gaussian concentration inequality for Lipschitz functions \cite{TIS76}. Lemma~\ref{lem:localcount} counts zeros after complexification, by Jensen's formula and a two-constants estimate. Lemma~\ref{lem:smallball} is a Gaussian small-ball bound based on the positive definiteness of a Bessel kernel. What is new is the combination and the bookkeeping, in particular the use of a perturbation-stable small-ball event to control the local multiplicity of nodal lines (Proposition~\ref{prop:mult}).
 
@@ -169,7 +172,7 @@ Section~\ref{sec:prelim} collects notation and standard facts. Section~\ref{sec:
 \section{Preliminaries}\label{sec:prelim}
 
 \subsection{Notation}
-Throughout, $n\ge1$. We write $d(x,y)$ for the geodesic distance on $\Sph$, $D(x,r)=\{y:d(x,y)<r\}$ and $\bar D(x,r)=\{y:d(x,y)\le r\}$. For $0\le r\le\pi$,
+Throughout, $n\ge1$. We write $d(x,y)$ for the geodesic distance on $\Sph$, $D(x,r)=\{y:d(x,y)<r\}$ and $\bar D(x,r)=\{y:d(x,y)\le r\}$; for a set $\Gamma$, $d(\Gamma,x)=\inf_{y\in\Gamma}d(y,x)$. For $0\le r\le\pi$,
 \begin{equation}\label{eq:caparea}
 \sigma(D(x,r))=\sin^2(r/2),\qquad\text{hence}\qquad (r/\pi)^2\le\sigma(D(x,r))\le r^2/4,
 \end{equation}
@@ -193,7 +196,7 @@ and for every $x\in\Sph$ and $r\ge0$,
 \begin{equation}\label{eq:multiplicity}
 \#\{i: d(x,z_i)<r/n\}\le M(r):=\lfloor\pi^2(r+\tfrac12)^2\rfloor ,
 \end{equation}
-because the disks $D(z_i,1/(2n))$ with $d(x,z_i)<r/n$ lie in $D(x,(r+\frac12)/n)$. We shall use $M(1)=22$, $M_0:=M(2)=61$, $M_4:=M(4)=199$ and $M_1:=M(9)=890$. Integrating \eqref{eq:multiplicity} gives
+because the disks $D(z_i,1/(2n))$ with $d(x,z_i)<r/n$ lie in $D(x,(r+\frac12)/n)$. We shall use $M(1)=22$, $M_0:=M(2)=61$, $M_4:=M(4)=199$ and $M_1:=M(9)=890$. Integrating \eqref{eq:multiplicity} gives, for $u\in\Hn$,
 \begin{equation}\label{eq:sumH}
 \sum_{i\in I}H^{(r)}_u(z_i)^2\le M(r)\,n^2\|u\|^2 .
 \end{equation}
@@ -203,14 +206,14 @@ If $x_1,\dots,x_k$ are pairwise at distance at least $2r/n$, the disks $D(x_j,r/
 \end{equation}
 
 \subsection{Spherical harmonics}
-We use the following facts from \cite[\S2]{NS09}; $C_0,C_1\ge1$ and $\cFK\in(0,1]$ are absolute constants.
+We use the following facts; $C_0,C_1\ge1$ and $\cFK\in(0,1]$ denote absolute constants.
 \begin{itemize}
 \item[(MV)] For $u\in\Hn$ and $x\in\Sph$: $|u(x)|+n^{-1}|\nabla u(x)|+n^{-2}|\nabla\nabla u(x)|\le C_0H_u(x)$ \cite[Claim~2.2]{NS09}.
 \item[(Len)] For $u\in\Hn\setminus\{0\}$, the length of $Z(u)$ is at most $C_1n$ \cite[Claim~2.4]{NS09}.
 \item[(FK)] Every nodal domain of $u\in\Hn\setminus\{0\}$ has $\sigma$-measure at least $\cFK n^{-2}$ \cite[Claim~2.5]{NS09}. For $n=1$ the nodal domains are hemispheres, so $\cFK\le\frac12$.
-\item[(Hom)] Every $u\in\Hn$ is the restriction to $\Sph$ of a homogeneous harmonic polynomial of degree $n$ on $\R^3$, which we denote by the same letter.
+\item[(Hom)] Every $u\in\Hn$ is the restriction to $\Sph$ of a homogeneous harmonic polynomial of degree $n$ on $\R^3$, which we denote by $P_u$.
 \item[(Cov)] $\E f(x)f(y)=P_n(\cos d(x,y))$ \cite[Claim~2.7]{NS09}. Equivalently, $\sum_kY_k(x)Y_k(y)=(2n+1)P_n(\cos d(x,y))$. In particular $\sum_kY_k^2\equiv2n+1$, and by the Cauchy--Schwarz inequality $\sup_{\Sph}|u|\le(2n+1)^{1/2}\|u\|$ for $u\in\Hn$.
-\item[(Ind)] For each $x$, $f(x)$ and $\nabla f(x)$ are independent, and $\nabla f(x)$ is a centred Gaussian vector in $T_x\Sph$ with rotation-invariant distribution \cite[Claim~2.12]{NS09}. Moreover $\E|\nabla f(x)|^2=n(n+1)$, since applying $\frac12\Delta$ to $\sum_kY_k^2\equiv2n+1$ gives $\sum_k|\nabla Y_k|^2=n(n+1)(2n+1)$. Consequently, for $A,B>0$,
+\item[(Ind)] For each $x$, $f(x)$ and $\nabla f(x)$ are independent, and $\nabla f(x)$ is a centred Gaussian vector in $T_x\Sph$ with rotation-invariant distribution \cite[Claim~2.12]{NS09}. Moreover $\E|\nabla f(x)|^2=n(n+1)$: applying $\frac12\Delta$ to $\sum_kY_k^2\equiv2n+1$ gives $\sum_k|\nabla Y_k|^2=n(n+1)(2n+1)$. Consequently, for $A,B>0$,
 \begin{equation}\label{eq:smallvalues}
 \Prob\{|f(x)|\le A\}\le A,\qquad \Prob\{|\nabla f(x)|\le Bn\}=1-e^{-B^2n/(n+1)}\le B^2 .
 \end{equation}
@@ -222,9 +225,9 @@ The map $\Lambda:\R^{2n+1}\to\Hn$, $\Lambda\zeta=(2n+1)^{-1/2}\sum_k\zeta_kY_k$,
 \begin{itemize}
 \item[(Iso)] \emph{If $F\subset\Hn$ is a Borel set, $\rho>0$ and $\Prob\{f\in F_{+\rho}\}<\frac34$, then $\Prob\{f\in F\}\le2e^{-c_L\rho^2n}$ with $c_L=\frac12$.}
 \end{itemize}
-This is \cite[Claim~2.11]{NS09} with an explicit constant. For completeness: the set $A=\Hn\setminus F_{+\rho}$ is open and $\Prob\{f\in A\}>\frac14$. If $v\in F$ and $w\in A$, then $\|v-w\|\ge\dist(w,F)>\rho$, so $F$ does not meet the open $\rho$-neighbourhood of $A$. Under $\Lambda^{-1}$ this neighbourhood becomes the open $\rho\sqrt{2n+1}$-neighbourhood of $\Lambda^{-1}(A)$, whose Gaussian measure is at least $\Phi(\Phi^{-1}(\frac14)+\rho\sqrt{2n+1})$ by the Gaussian isoperimetric inequality \cite{ST74,Bor75}; here $\Phi$ is the standard normal distribution function. Hence $\Prob\{f\in F\}\le1-\Phi(\rho\sqrt{2n+1}-q_0)$ with $q_0=\Phi^{-1}(\frac34)<0.675$. Finally, $1-\Phi(t-q_0)\le2e^{-t^2/4}$ for all $t\ge0$. (For $t\ge2.31$ use $1-\Phi(s)\le\frac12e^{-s^2/2}$ and $t-q_0\ge t/\sqrt2$. For $t\le1.98$ the right side is at least $\frac34$. For $1.98\le t\le2.31$ the left side is at most $1-\Phi(1.3)<0.1$ and the right side exceeds $0.5$.) With $t=\rho\sqrt{2n+1}$ we get $\Prob\{f\in F\}\le2e^{-\rho^2(2n+1)/4}\le2e^{-\rho^2n/2}$.
+This is \cite[Claim~2.11]{NS09}, with an explicit constant. For completeness we recall the argument. The set $A=\Hn\setminus F_{+\rho}$ is open and $\Prob\{f\in A\}>\frac14$. If $v\in F$ and $w\in A$, then $\|v-w\|\ge\dist(w,F)>\rho$, so $F$ does not meet the open $\rho$-neighbourhood of $A$. Under $\Lambda^{-1}$ this neighbourhood becomes the open $\rho\sqrt{2n+1}$-neighbourhood of $\Lambda^{-1}(A)$, whose Gaussian measure is at least $\Phi(\Phi^{-1}(\frac14)+\rho\sqrt{2n+1})$ by the Gaussian isoperimetric inequality \cite{ST74,Bor75}; here $\Phi$ is the standard normal distribution function. Hence $\Prob\{f\in F\}\le1-\Phi(\rho\sqrt{2n+1}-q_0)$ with $q_0=\Phi^{-1}(\frac34)<0.675$. Finally, $1-\Phi(t-q_0)\le2e^{-t^2/4}$ for all $t\ge0$. (For $t\ge2.31$ use $1-\Phi(s)\le\frac12e^{-s^2/2}$ and $t-q_0\ge t/\sqrt2$. For $t\le1.98$ the right side is at least $\frac34$. For $1.98\le t\le2.31$ the left side is at most $1-\Phi(1.3)<0.1$ and the right side exceeds $0.5$.) With $t=\rho\sqrt{2n+1}$ we get $\Prob\{f\in F\}\le2e^{-\rho^2(2n+1)/4}\le2e^{-\rho^2n/2}$.
 
-We shall use (Iso) in the following form. \emph{If $v\in F_{+\tau}$ with $\tau>0$, then there is $u\in F$ with $\|v-u\|\le2\tau$.}
+The distance to $F$ need not be attained, so we shall always use (Iso) together with the following remark: \emph{if $v\in F_{+\tau}$ with $\tau>0$, then there is $u\in F$ with $\|v-u\|\le2\tau$.}
 
 \begin{itemize}
 \item[(GC)] \emph{If $\Psi:\Hn\to\R$ is $L$-Lipschitz, then $\Prob\{\Psi(f)\ge\E\Psi(f)+t\}\le\exp(-(2n+1)t^2/(2L^2))$ for $t\ge0$.}
@@ -239,11 +242,12 @@ Let
 
 \begin{lemma}\label{lem:regular}
 \textup{(a)} $\Esing$ is closed and $\Prob\{f\in\Esing\}=0$.
-\textup{(b)} If $u\in\Hn\setminus\Esing$, then $Z(u)$ is the union of $N(u)$ pairwise disjoint smooth Jordan curves, $\Sph\setminus Z(u)$ has exactly $N(u)+1$ connected components (the nodal domains of $u$), and $N(u)+1\le n^2/\cFK$.
+
+\textup{(b)} If $u\in\Hn\setminus\Esing$, then $Z(u)$ is the union of $N(u)$ pairwise disjoint smooth Jordan curves, $\Sph\setminus Z(u)$ has exactly $N(u)+1$ connected components \textup{(}the nodal domains of $u$\textup{)}, and $N(u)+1\le n^2/\cFK$.
 \end{lemma}
 
 \begin{proof}
-(a) Closedness follows from the compactness of $\Sph$ and the continuity of $(u,x)\mapsto(u(x),\nabla u(x))$. For each $x$ the linear map $u\mapsto(u(x),\nabla u(x))\in\R\times T_x\Sph$ is onto, because by (Ind) the Gaussian vector $(f(x),\nabla f(x))$ has a nondegenerate covariance. Hence, in local coordinates on $\Sph$, the map $(u,x)\mapsto(u(x),\partial_1u(x),\partial_2u(x))$ is a submersion of the $(2n+3)$-dimensional manifold $\Hn\times\Sph$ onto $\R^3$, and its zero set $\Sigma$ is a smooth manifold of dimension $2n$. The set $\Esing$ is the image of $\Sigma$ under the smooth projection to $\Hn\cong\R^{2n+1}$, so it has Lebesgue measure zero, and $\Prob\{f\in\Esing\}=0$ because the law of $f$ has a density.
+(a) Closedness follows from the compactness of $\Sph$ and the continuity of $(u,x)\mapsto(u(x),\nabla u(x))$. For each $x$ the linear map $u\mapsto(u(x),\nabla u(x))\in\R\times T_x\Sph$ is onto, because by (Ind) the Gaussian vector $(f(x),\nabla f(x))$ has a nondegenerate covariance. Hence, in local coordinates on $\Sph$, the map $(u,x)\mapsto(u(x),\partial_1u(x),\partial_2u(x))$ is a submersion from the $(2n+3)$-dimensional manifold $\Hn\times\Sph$ to $\R^3$, and its zero set $\Sigma$ is a smooth manifold of dimension $2n$. The set $\Esing$ is the image of $\Sigma$ under the smooth projection to $\Hn\cong\R^{2n+1}$, so it has Lebesgue measure zero, and $\Prob\{f\in\Esing\}=0$ because the law of $f$ has a density.
 
 (b) Since $0$ is a regular value of $u$, the set $Z(u)$ is a compact smooth $1$-manifold, that is, a finite disjoint union of smooth Jordan curves. By the Jordan curve theorem and induction on the number of curves, the complement of $k$ disjoint Jordan curves in $\Sph$ has $k+1$ components. By (FK), $(N(u)+1)\cFK n^{-2}\le\sigma(\Sph)=1$.
 \end{proof}
@@ -251,16 +255,520 @@ Let
 \section{Local stability}\label{sec:local}
 
 \begin{lemma}\label{lem:local}
-Let $F,G\in C^\infty(\Sph)$ with $F\notin\Esing$ (that is, $F$ and $\nabla F$ have no common zero), let $\mu,\nu>0$, and let $\Gamma$ be a component of $Z(F)$. Let $W\supset\Gamma$ be an open set such that
+Let $F\in C^\infty(\Sph)$ be such that $F$ and $\nabla F$ have no common zero, let $G\in C(\Sph)$ and $\mu,\nu>0$. Let $\mathcal S$ be the set of components $\Gamma$ of $Z(F)$ such that, with $W_\Gamma=\{x:d(\Gamma,x)<\mu/\nu\}$,
 \begin{itemize}
-\item[(a)] at every $x\in W$, $|F(x)|>\mu$ or $|\nabla F(x)|>\nu$;
-\item[(b)] $\sup_W|G|<\mu$.
+\item[(a)] every $x\in W_\Gamma$ satisfies $|F(x)|>\mu$ or $|\nabla F(x)|>\nu$, and
+\item[(b)] $\sup_{W_\Gamma}|G|<\mu$.
 \end{itemize}
-Then $Z(F+G)$ has a component contained in the component $A_\Gamma$ of $\{|F|<\mu\}$ that contains $\Gamma$. Moreover, every component of $Z(F+G)$ that meets $A_\Gamma$ is contained in $A_\Gamma$. Consequently, if $\Gamma_1,\dots,\Gamma_k$ are distinct components of $Z(F)$ that admit such sets $W_1,\dots,W_k$, then $Z(F+G)$ has at least $k$ components.
+For $\Gamma\in\mathcal S$ let $A_\Gamma$ be the component of $\{|F|<\mu\}$ that contains $\Gamma$. Then $A_\Gamma$ contains a component of $Z(F+G)$, every component of $Z(F+G)$ that meets $A_\Gamma$ is contained in $A_\Gamma$, and the sets $A_\Gamma$, $\Gamma\in\mathcal S$, are pairwise disjoint. In particular, $Z(F+G)$ has at least $\#\mathcal S$ components.
 \end{lemma}
 
 \begin{proof}
-Let $V=\{x\in W:|F(x)|<\mu\}$. By (a), $\nabla F\ne0$ on $V$. Let $\phi_t$ be the local flow of the vector field $X=\nabla F/|\nabla F|^2$ on $V$; along it $\frac{d}{dt}F(\phi_t(x))=1$. Since $\Gamma$ is compact and $\nabla F\ne0$ on $\Gamma$, there is a tubular neighbourhood of $\Gamma$ in $V$ on which $F$ changes sign across $\Gamma$. Fix $p\in\Gamma$ and follow the trajectory $t\mapsto\phi_t(p)$ for $t>0$. As long as it stays in $V$ we have $F(\phi_t(p))=t$. It cannot leave $V$ through $\partial W$ while $t<\mu$: if $x_k=\phi_{t_k}(p)\to x\in\partial W$ with $t_k\uparrow t^*<\mu$, then $|F(x)|=t^*<\mu$, and the trajectory has finite length because $|X|=1/|\nabla F|$ is bounded on the compact set $\{y\in\bar W:\mu'\le|\nabla F(y)|\}$ \ldots\ To avoid this boundary issue we argue directly with the closure. The set $A_\Gamma$ is a connected open set, $F=\pm\mu$ on $\partial A_\Gamma$. We claim that $A_\Gamma\subset W$. Indeed, the set $A_\Gamma\cap W$ is open and nonempty; if $x\in A_\Gamma\cap\partial W$, then $|F(x)|<\mu$, so by continuity points of $W$ near $x$ satisfy $|F|<\mu$, and (a) gives $|\nabla F|\ge\nu$ on $\bar W\cap\{|F|\le\mu\}$, hence along gradient curves\ldots
+Fix $\Gamma\in\mathcal S$. Since $F=0$ on $\Gamma$, (a) gives $|\nabla F|>\nu$ on $\Gamma$, and $\Gamma$ is a smooth closed curve. Let $V=W_\Gamma\cap\{|F|<\mu\}$, an open set. By (a), $|\nabla F|>\nu$ on $V$, so $X=\nabla F/|\nabla F|^2$ is a smooth vector field on $V$ with $|X|<1/\nu$ and $XF\equiv1$.
+
+\emph{Step 1 (flow box).} For $p\in\Gamma$ let $s\mapsto\varphi_p(s)$ be the maximal integral curve of $X$ in $V$ with $\varphi_p(0)=p$, defined on an interval $(s_-,s_+)\ni0$. Then $F(\varphi_p(s))=s$, and the length of $\varphi_p([0,s])$ is less than $|s|/\nu$, so $d(\Gamma,\varphi_p(s))<|s|/\nu$. Suppose that $s_+<\mu$. Since the curve has finite length on $[0,s_+)$, $\varphi_p(s)$ converges to some point $q$ as $s\uparrow s_+$, with $F(q)=s_+\in(-\mu,\mu)$ and $d(\Gamma,q)\le s_+/\nu<\mu/\nu$. Thus $q\in V$, and the integral curve extends beyond $s_+$, a contradiction. Hence $s_+\ge\mu$, and likewise $s_-\le-\mu$. The map $\Psi:\Gamma\times(-\mu,\mu)\to V$, $\Psi(p,s)=\varphi_p(s)$, is smooth. It is injective: $\Psi(p,s)=\Psi(p',s')$ forces $s=s'$ (apply $F$) and then $p=p'$ (uniqueness of integral curves). Its differential is invertible, because $\partial_s\Psi=X$ is transversal to the level curve $\{F=s\}$, while the flow maps $T_p\Gamma$ onto the tangent line of $\{F=s\}$ at $\Psi(p,s)$. Hence $\Psi(\Gamma\times(-\mu,\mu))$ is an open connected set that contains $\Gamma$, and it meets $Z(F)$ exactly in $\Psi(\Gamma\times\{0\})=\Gamma$.
+
+\emph{Step 2 (a component of $\{|F|<\mu\}$).} Let $\Psi(p_k,s_k)\to x$ with $|F(x)|<\mu$. Then $s_k=F(\Psi(p_k,s_k))\to F(x)=:s\in(-\mu,\mu)$, and along a subsequence $p_k\to p\in\Gamma$; by continuity $x=\Psi(p,s)$. So $\Psi(\Gamma\times(-\mu,\mu))$ is relatively closed in $\{|F|<\mu\}$. Being open and connected, it is the component $A_\Gamma$. If $\Gamma\ne\Gamma'$ are in $\mathcal S$ and $A_\Gamma\cap A_{\Gamma'}\ne\varnothing$, then $A_\Gamma=A_{\Gamma'}$ and $\Gamma=A_\Gamma\cap Z(F)=\Gamma'$, a contradiction.
+
+\emph{Step 3 (a zero component of $F+G$ inside $A_\Gamma$).} Let $\mu'=\sup_{W_\Gamma}|G|<\mu$. For $p\in\Gamma$, the function $s\mapsto(F+G)(\Psi(p,s))=s+G(\Psi(p,s))$ is positive on $(\mu',\mu)$ and negative on $(-\mu,-\mu')$. Hence $Z(F+G)\cap A_\Gamma\ne\varnothing$, and $Z(F+G)\cap A_\Gamma\subset K_\Gamma:=\Psi(\Gamma\times[-\mu',\mu'])$, a compact subset of $A_\Gamma$. Let $C$ be a component of $Z(F+G)$ that meets $A_\Gamma$. Then $C\cap A_\Gamma=C\cap K_\Gamma$ is nonempty, open in $C$ (since $A_\Gamma$ is open) and closed in $C$ (since $K_\Gamma$ is compact); as $C$ is connected, $C\subset A_\Gamma$. Choosing for each $\Gamma\in\mathcal S$ a component $C_\Gamma\subset A_\Gamma$ of $Z(F+G)$, the disjointness of the sets $A_\Gamma$ shows that $\Gamma\mapsto C_\Gamma$ is injective.
 \end{proof}
+
+Lemma~\ref{lem:local} needs no bound on the diameter of $\Gamma$, no disk structure and no bound on $\nabla G$; compare \cite[Claim~4.2]{NS09}, where the corresponding statement is made inside a fixed disk. We use it with $F=f$, $G=g$, $\mu=\alpha$ and $\nu=\alpha n$, so that $W_\Gamma$ is the $1/n$-neighbourhood of $\Gamma$.
+
+\begin{corollary}\label{cor:measurable}
+The function $N$ is locally constant on the open set $\Hn\setminus\Esing$. In particular $N(f)$ is a random variable, and the sets $\{u\notin\Esing: N(u)>t\}$ and $\{u\notin\Esing:N(u)<t\}$ are open.
+\end{corollary}
+
+\begin{proof}
+Let $u\notin\Esing$. The continuous function $\max(|u(x)|,|\nabla u(x)|/n)$ is positive on $\Sph$, so it is at least $2\mu$ for some $\mu>0$. Since $\Hn$ is finite-dimensional, there is a neighbourhood $\mathcal V$ of $u$ such that $\sup|v-u|<\mu$ and $\sup|\nabla v-\nabla u|<\mu n$ for $v\in\mathcal V$. Let $v\in\mathcal V$. Lemma~\ref{lem:local} with $F=u$, $G=v-u$, $\nu=\mu n$ applies to every component of $Z(u)$, so $N(v)\ge N(u)$. Moreover $|v(x)|>\mu$ or $|\nabla v(x)|>\mu n$ at every $x$; hence $v\notin\Esing$, and Lemma~\ref{lem:local} with $F=v$, $G=u-v$ gives $N(u)\ge N(v)$.
+\end{proof}
+
+\section{Counting nodal lines near a set of cells}\label{sec:count}
+
+\begin{lemma}\label{lem:disk}
+Let $u\in\Hn\setminus\Esing$, $z\in\Sph$ and $0<r<\pi$, and put $D=D(z,r)$. Then at most $\sigma(D)n^2/\cFK$ components of $Z(u)$ are contained in $D$.
+\end{lemma}
+
+\begin{proof}
+The set $\Sph\setminus D$ is nonempty, closed and connected. Let $\Gamma\subset D$ be a component of $Z(u)$. By the Jordan curve theorem, $\Sph\setminus\Gamma$ has two components, each with boundary $\Gamma$. Let $O(\Gamma)$ be the one containing $\Sph\setminus D$, and $I(\Gamma)$ the other one, so that $I(\Gamma)\subset D$. Since $\nabla u\ne0$ on $\Gamma$ and the other components of $Z(u)$ are at positive distance from $\Gamma$, a thin tubular neighbourhood of $\Gamma$ meets $Z(u)$ only in $\Gamma$, and $\Gamma$ splits it into two connected sides. One of the sides lies in $I(\Gamma)$, because every point of $\Gamma$ is a boundary point of $I(\Gamma)$; it does not meet $Z(u)$, so it lies in a single nodal domain $\Omega(\Gamma)$. Being connected, disjoint from $\Gamma$ and meeting $I(\Gamma)$, the domain $\Omega(\Gamma)$ is contained in $I(\Gamma)\subset D$, and $\Gamma\subset\overline{\Omega(\Gamma)}$.
+
+The map $\Gamma\mapsto\Omega(\Gamma)$ is injective. Indeed, suppose that $\Omega(\Gamma_1)=\Omega(\Gamma_2)=\Omega$ with $\Gamma_1\ne\Gamma_2$. Then $\Gamma_2\subset\overline\Omega\subset\overline{I(\Gamma_1)}=I(\Gamma_1)\cup\Gamma_1$, so $\Gamma_2\subset I(\Gamma_1)$. The set $\overline{O(\Gamma_1)}=O(\Gamma_1)\cup\Gamma_1$ is connected, disjoint from $\Gamma_2$, and contains $\Sph\setminus D\subset O(\Gamma_2)$; hence it lies in $O(\Gamma_2)$. In particular $\Gamma_1\subset O(\Gamma_2)$, which contradicts $\Gamma_1\subset\overline\Omega\subset\overline{I(\Gamma_2)}=I(\Gamma_2)\cup\Gamma_2$. The nodal domains $\Omega(\Gamma)$ are pairwise disjoint subsets of $D$, and by (FK) each has measure at least $\cFK n^{-2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Let $\CN=\frac9{4\cFK}+\frac{C_1}2$. For every $u\in\Hn\setminus\Esing$ and every finite set $P\subset\Sph$ with $k\ge1$ points,
+\[
+\#\{\Gamma\text{ component of }Z(u):\ d(\Gamma,z)<2/n\text{ for some }z\in P\}\le\CN\,k^{1/3}n^{4/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $k\ge n^2$, the left side is at most $N(u)\le n^2/\cFK\le k^{1/3}n^{4/3}/\cFK$ by Lemma~\ref{lem:regular}. Let $k<n^2$ and $s=(n^2/k)^{1/3}>1$. A closed curve of diameter $d$ has length at least $2d$, so by (Len) at most $C_1n^2/(2s)$ components have diameter at least $s/n$. If $\diam\Gamma<s/n$ and $d(\Gamma,z)<2/n$, then $\Gamma\subset D(z,(s+2)/n)$. If $(s+2)/n<\pi$, Lemma~\ref{lem:disk} and \eqref{eq:caparea} show that there are at most $(s+2)^2/(4\cFK)$ such components for each $z$. If $(s+2)/n\ge\pi$, the same bound holds because $N(u)\le n^2/\cFK\le(s+2)^2/(\pi^2\cFK)$. Using $(s+2)^2\le9s^2$, $ks^2=k^{1/3}n^{4/3}$ and $n^2/s=k^{1/3}n^{4/3}$, the total is at most $\frac{9ks^2}{4\cFK}+\frac{C_1n^2}{2s}=\CN k^{1/3}n^{4/3}$.
+\end{proof}
+
+\begin{lemma}\label{lem:badg}
+For $g\in\Hn$ and $\alpha>0$, $\#\{i\in I:\max_{D_i}|g|\ge\alpha\}\le M_0C_0^2\,n^2\|g\|^2/\alpha^2$.
+\end{lemma}
+
+\begin{proof}
+If $y\in D_i$ and $|g(y)|\ge\alpha$, then $\alpha\le C_0H_g(y)\le C_0H^{(2)}_g(z_i)$ by (MV) and \eqref{eq:Hshift}. Summing $H^{(2)}_g(z_i)^2\ge\alpha^2/C_0^2$ over such $i$ and using \eqref{eq:sumH} with $M(2)=M_0$ gives the claim.
+\end{proof}
+
+\section{The exceptional set}\label{sec:exc}
+
+A point $x$ is \emph{$\alpha$-critical} for $u\in\Hn$ if $|u(x)|\le\alpha$ and $|\nabla u(x)|\le\alpha n$. For $\alpha>0$ and $\delta\in(0,\frac12]$ let
+\[
+\End(\alpha,\delta)=\bigl\{u\in\Hn:\ \#\{i\in I:\ D_i\text{ contains an }\alpha\text{-critical point of }u\}\ge\delta n^2\bigr\}.
+\]
+This set is closed, because each condition ``$D_i$ contains an $\alpha$-critical point of $u$'' is closed in $u$ ($D_i$ is compact). We fix the constants
+\begin{gather*}
+c_2=\frac1{M_1}=\frac1{890},\qquad \delta'=\frac{c_2\delta}4,\qquad K_2=4+4\sqrt{\log(e/\delta')},\qquad K=C_0K_2,\qquad c_3=\frac{c_2}{2\pi^2},\\
+\lambda=\Bigl(\frac{c_3\delta}{18K}\Bigr)^{1/2},\qquad s_0=\frac\lambda K,\qquad \alpha_*(\delta)=\eta=\frac{c_3\delta}{108K^2}=\frac{\lambda^2}{6K},\qquad \eta_0=\frac\eta{C_0},\qquad \tau=\frac{\eta_0\sqrt{c_2\delta}}4 .
+\end{gather*}
+Since $\log(e/\delta)\ge1$, we have $K_2^2\le64\log(e/\delta')\le64(1+\log(4/c_2))\log(e/\delta)$, so there are absolute constants $c_4,c_4'>0$ with
+\begin{equation}\label{eq:alphastar}
+\alpha_*(\delta)\ge\frac{c_4\,\delta}{\log(e/\delta)},\qquad \tau^2=\frac{c_2c_3^2\,\delta^3}{432^2C_0^2K^4}\ge\frac{c_4'\,\delta^3}{\log^2(e/\delta)} .
+\end{equation}
+
+\begin{proposition}\label{prop:exc}
+There is an absolute constant $c_5>0$ such that for all $n\ge1$, $\delta\in(0,\frac12]$ and $0<\alpha\le\alpha_*(\delta)$,
+\[
+\Prob\{f\in\End(\alpha,\delta)\}\le2e^{-c_L\tau^2n}+e^{-c_2\delta n/(4\pi^2)}\le3\exp\Bigl(-c_5\frac{\delta^3}{\log^2(e/\delta)}\,n\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (the local amplitude is rarely large on many cells).} Let $k_0=\lceil\delta'n^2\rceil$, and let $\EA$ be the set of $u\in\Hn$ for which there are $k_0$ points $y_1,\dots,y_{k_0}$, pairwise at distance at least $2/n$, with $H_u(y_j)\ge K_2$. The set $\EA$ is closed, since the defining condition is closed in $(u,y_1,\dots,y_{k_0})$ and $(\Sph)^{k_0}$ is compact. We claim that
+\begin{equation}\label{eq:EA}
+\Prob\{f\in\EA\}\le e^{-(2n+1)\delta'K_2^2/(32\pi^2)}\le e^{-c_2\delta n/(4\pi^2)} .
+\end{equation}
+Let $\Psi(u)=\|(H^{(2)}_u-K_2/2)_+\|$. By $|a_+-b_+|\le|a-b|$, \eqref{eq:Hmink} and \eqref{eq:Hnorm}, $|\Psi(u)-\Psi(v)|\le\|H^{(2)}_{u-v}\|\le\|u-v\|$. If $u\in\EA$ and $x\in D(y_j,1/n)$, then $H^{(2)}_u(x)\ge H_u(y_j)\ge K_2$ by \eqref{eq:Hshift}; the disks $D(y_j,1/n)$ are disjoint, so by \eqref{eq:caparea} $\Psi(u)^2\ge k_0\cdot\frac{K_2^2}4\cdot\frac1{\pi^2n^2}$, that is, $\Psi(u)\ge\sqrt{\delta'}K_2/(2\pi)$. Next, by Fubini's theorem and rotation invariance, $\E\Psi(f)^2=\E(H-K_2/2)_+^2$ with $H=H^{(2)}_f(x_0)$ for a fixed $x_0$. We have $H=\|T\zeta\|$, where $\zeta$ is a standard Gaussian vector and $T\zeta$ is the restriction of $\Lambda\zeta$ to $D(x_0,2/n)$, viewed in $L^2(D(x_0,2/n),n^2\sigma)$. Then $\|T\|_{\mathrm{op}}\le\|T\|_{\mathrm{HS}}=(\E H^2)^{1/2}=(n^2\sigma(D(x_0,2/n)))^{1/2}\le1$, so $H$ is a $1$-Lipschitz function of $\zeta$ with $\E H\le1$, and (GC) on $\R^{2n+1}$ gives $\Prob\{H\ge1+t\}\le e^{-t^2/2}$. For $b\ge1$,
+\[
+\E(H-b)_+^2=\int_0^\infty2t\,\Prob\{H>b+t\}\,dt\le\int_0^\infty2t\,e^{-(b-1+t)^2/2}\,dt\le2e^{-(b-1)^2/2}.
+\]
+With $b=K_2/2$ we have $(b-1)^2/2\ge\frac12+2\log(e/\delta')$, hence $\E\Psi(f)\le(\E\Psi(f)^2)^{1/2}\le\sqrt2e^{-5/4}\delta'\le0.41\,\delta'\le\sqrt{\delta'}K_2/(4\pi)$, where the last step uses $K_2\ge8$ and $\delta'\le1$. Therefore $\Psi(f)\ge\E\Psi(f)+\sqrt{\delta'}K_2/(4\pi)$ on $\EA$, and (GC) gives the first inequality in \eqref{eq:EA}; the second follows from $K_2^2\ge16$ and $\delta'=c_2\delta/4$.
+
+\emph{Step 2 (separated $\alpha$-critical points).} Let $F=\End(\alpha,\delta)\setminus\EA$, a Borel set, and let $u\in F$. We select bad cells greedily (a cell is bad if it contains an $\alpha$-critical point of $u$): after each selection we discard the bad cells whose centres are at distance less than $9/n$ from the selected centre, at most $M(9)=M_1$ cells. This produces $k\ge c_2\delta n^2$ bad cells with centres pairwise at distance at least $9/n$, and hence $\alpha$-critical points $x_1,\dots,x_k$ of $u$, pairwise at distance at least $7/n$. Let $J_1=\{j:\max_{\bar D(x_j,1/n)}H_u\ge K_2\}$. The corresponding maximizers are pairwise at distance at least $5/n$, so $u\notin\EA$ forces $|J_1|<\delta'n^2=c_2\delta n^2/4$. For $j\notin J_1$, (MV) gives $|\nabla\nabla u|\le C_0K_2n^2=Kn^2$ on $\bar D(x_j,1/n)$.
+
+\emph{Step 3 (the perturbation).} Let $v\in F_{+\tau}$. Choose $u\in F$ with $\|v-u\|\le2\tau$ and put $h=v-u$. Let $x_1,\dots,x_k$ and $J_1$ be as in Step~2 for $u$, and let $J_2=\{j:H^{(2)}_h(x_j)\ge\eta_0\}$. The disks $D(x_j,2/n)$ are disjoint, so by \eqref{eq:sumHdisjoint} $|J_2|\le n^2\|h\|^2/\eta_0^2\le4\tau^2n^2/\eta_0^2=c_2\delta n^2/4$. For $j\notin J_2$ and $y\in\bar D(x_j,1/n)$, (MV) and \eqref{eq:Hshift} give $|h(y)|+n^{-1}|\nabla h(y)|\le C_0H^{(2)}_h(x_j)<\eta$. Let $J_3=\{1,\dots,k\}\setminus(J_1\cup J_2)$; then $|J_3|\ge c_2\delta n^2/2$.
+
+\emph{Step 4 (Taylor expansion).} Let $j\in J_3$ and $y\in\bar D(x_j,s_0/n)$; note that $s_0\le1$. Let $c$ be the unit-speed minimizing geodesic from $x_j$ to $y$; it stays in $\bar D(x_j,1/n)$. Since $\frac{d^2}{dt^2}u(c(t))=\nabla\nabla u(c',c')$, and since the derivative of $\nabla u(c(t))$, transported back to $x_j$ by parallel transport, has norm at most $|\nabla\nabla u(c(t))|$, we get
+\[
+|u(y)|\le\alpha+\alpha s_0+\tfrac K2s_0^2,\qquad |\nabla u(y)|\le(\alpha+Ks_0)n .
+\]
+Hence, with $A=\alpha(1+s_0)+\frac K2s_0^2+\eta$ and $B=\alpha+Ks_0+\eta$,
+\[
+|v(y)|\le A,\qquad |\nabla v(y)|\le Bn\qquad\text{for }y\in\bar D(x_j,s_0/n),\ j\in J_3 .
+\]
+The disks $D(x_j,s_0/n)$, $j\in J_3$, are disjoint, so by \eqref{eq:caparea}
+\[
+\sigma\{x:|v(x)|\le A,\ |\nabla v(x)|\le Bn\}\ge\frac{c_2\delta n^2}2\cdot\frac{s_0^2}{\pi^2n^2}=c_3\delta s_0^2 .
+\]
+
+\emph{Step 5 (isoperimetry).} Let $U=\{v\in\Hn:\sigma\{x:|v(x)|\le A,\ |\nabla v(x)|\le Bn\}\ge c_3\delta s_0^2\}$. Steps 2--4 show that $F_{+\tau}\subset U$. By Markov's inequality, Fubini's theorem, rotation invariance, (Ind) and \eqref{eq:smallvalues},
+\[
+\Prob\{f\in U\}\le\frac{\Prob\{|f(x_0)|\le A\}\,\Prob\{|\nabla f(x_0)|\le Bn\}}{c_3\delta s_0^2}\le\frac{AB^2}{c_3\delta s_0^2}.
+\]
+Now $2\eta=\lambda^2/(3K)\le\lambda$, because $\lambda^2=c_3\delta/(18K)\le1\le9K^2$. Since $\alpha\le\eta$ and $Ks_0=\lambda$, this gives $B\le2\eta+\lambda\le2\lambda$, and, using $s_0\le1$, $A\le3\eta+\frac{\lambda^2}{2K}=\frac{\lambda^2}K=\frac{c_3\delta}{18K^2}$. Hence $AB^2\le\frac{c_3\delta}{18K^2}\cdot4\lambda^2=\frac29c_3\delta s_0^2$, and $\Prob\{f\in F_{+\tau}\}\le\Prob\{f\in U\}\le\frac29<\frac34$. By (Iso), $\Prob\{f\in F\}\le2e^{-c_L\tau^2n}$. Together with \eqref{eq:EA} this proves the first inequality of the proposition, and the second follows from \eqref{eq:alphastar} and $\delta\ge\delta^3/\log^2(e/\delta)$.
+\end{proof}
+
+In \cite{NS09} the Hessian is controlled on most unstable disks by a deterministic $L^2$ count, which gives only $\delta^{-1/2}n^2$ and forces $\alpha\ll\delta^2$. Step~1 replaces this by $K\simeq\sqrt{\log(1/\delta)}$, at the price of the event $\EA$, whose probability is far smaller than needed.
+
+\section{Stability and the proof of Theorem~\ref{thm:nine}}\label{sec:stab}
+
+\begin{lemma}\label{lem:conc}
+Let $\eps>0$ and $\rho>0$, and let $E\subset\Hn$ be a closed set containing $\Esing$. Suppose that $N(u+g)\ge N(u)-\eps n^2$ whenever $u\in\Hn\setminus E$, $g\in\Hn$, $\|g\|\le\rho$ and $u+g\notin\Esing$. Then for every median $a_n$,
+\[
+\Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le4e^{-c_L\rho^2n/4}+4\,\Prob\{f\in E\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F_+=\{u\notin\Esing:N(u)>(a_n+\eps)n^2\}$ and $F_-=\{u\notin\Esing:N(u)<(a_n-\eps)n^2\}$; these sets are open by Corollary~\ref{cor:measurable}, and $F_+\setminus E$ is Borel. Up to the null set $\Esing$, the event in question is $\{f\in F_+\cup F_-\}$.
+
+Let $v\in(F_+\setminus E)_{+\rho/2}\setminus\Esing$. There is $u\in F_+\setminus E$ with $\|v-u\|\le\rho$, and the hypothesis with $g=v-u$ gives $N(v)\ge N(u)-\eps n^2>a_nn^2$. Hence $\Prob\{f\in(F_+\setminus E)_{+\rho/2}\}\le\Prob\{N(f)>a_nn^2\}\le\frac12$, and (Iso) with radius $\rho/2$ gives $\Prob\{f\in F_+\setminus E\}\le2e^{-c_L\rho^2n/4}$.
+
+Let $v\in(F_-)_{+\rho/2}\setminus E$. There is $w\in F_-$ with $\|v-w\|\le\rho$, and the hypothesis applied to $u=v$ and $g=w-v$ gives $N(w)\ge N(v)-\eps n^2$, so $N(v)<a_nn^2$. Hence $\Prob\{f\in(F_-)_{+\rho/2}\}\le\frac12+\Prob\{f\in E\}$. If $\Prob\{f\in E\}<\frac14$, (Iso) gives $\Prob\{f\in F_-\}\le2e^{-c_L\rho^2n/4}$, and then the probability in question is at most $\Prob\{f\in F_+\setminus E\}+\Prob\{f\in E\}+\Prob\{f\in F_-\}\le4e^{-c_L\rho^2n/4}+\Prob\{f\in E\}$. If $\Prob\{f\in E\}\ge\frac14$, the bound is trivial.
+\end{proof}
+
+\begin{lemma}\label{lem:stab}
+Let $\theta\in(0,1]$, $\alpha>0$ and $\rho=\alpha\,(\theta/(2M_0C_0^2))^{1/2}$. Let $u\in\Hn\setminus(\End(\alpha,\theta/2)\cup\Esing)$ and $g\in\Hn$ with $\|g\|\le\rho$. Then there is a set $B\subset I$ with $|B|<\theta n^2$ such that $Z(u+g)$ has at least
+\[
+N(u)-\#\{\Gamma\text{ component of }Z(u):\ d(\Gamma,z_i)<2/n\text{ for some }i\in B\}
+\]
+components.
+\end{lemma}
+
+\begin{proof}
+Let $B_u=\{i:D_i\text{ contains an }\alpha\text{-critical point of }u\}$ and $B_g=\{i:\max_{D_i}|g|\ge\alpha\}$. Since $u\notin\End(\alpha,\theta/2)$, $|B_u|<\theta n^2/2$, and by Lemma~\ref{lem:badg}, $|B_g|\le M_0C_0^2n^2\rho^2/\alpha^2=\theta n^2/2$. Let $B=B_u\cup B_g$, so $|B|<\theta n^2$. Let $\Gamma$ be a component of $Z(u)$ with $d(\Gamma,z_i)\ge2/n$ for all $i\in B$, and let $W_\Gamma=\{x:d(\Gamma,x)<1/n\}$. If $x\in W_\Gamma$ and $x\in D_i$, then $d(\Gamma,z_i)<2/n$, so $i\notin B$. Hence $x$ is not $\alpha$-critical, that is, $|u(x)|>\alpha$ or $|\nabla u(x)|>\alpha n$, and $|g(x)|\le\max_{D_i}|g|<\alpha$. As $I$ is finite, $\sup_{W_\Gamma}|g|<\alpha$. Lemma~\ref{lem:local} with $F=u$, $G=g$, $\mu=\alpha$ and $\nu=\alpha n$ (so $\mu/\nu=1/n$) shows that these components $\Gamma$ give pairwise distinct components of $Z(u+g)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nine}]
+Fix $\eps\in(0,1)$ and put $L=\log(e/\eps)$,
+\[
+\theta=(\eps/\CN)^3,\qquad\delta=\theta/2,\qquad\alpha=\alpha_*(\delta),\qquad\rho=\alpha\Bigl(\frac{\theta}{2M_0C_0^2}\Bigr)^{1/2},\qquad E=\End(\alpha,\delta)\cup\Esing .
+\]
+Since $\cFK\le\frac12$, we have $\CN\ge\frac92$, so $\theta\le1$ and $\delta\le\frac12$. Let $u\notin E$, $\|g\|\le\rho$ and $u+g\notin\Esing$. By Lemma~\ref{lem:stab} and Lemma~\ref{lem:count} (with $P=\{z_i\}_{i\in B}$; there is nothing to prove if $B=\varnothing$),
+\[
+N(u+g)\ge N(u)-\CN(\theta n^2)^{1/3}n^{4/3}=N(u)-\eps n^2 .
+\]
+The set $E$ is closed and contains $\Esing$, so Lemma~\ref{lem:conc} and Lemma~\ref{lem:regular}(a) give
+\[
+\Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le4e^{-c_L\rho^2n/4}+4\Prob\{f\in\End(\alpha,\delta)\}.
+\]
+We have $\log(e/\delta)\le(4+3\log\CN)L$. By \eqref{eq:alphastar}, $\alpha\ge c\eps^3/L$, hence $\rho^2\ge c\eps^9/L^2$, and by Proposition~\ref{prop:exc}, $\Prob\{f\in\End(\alpha,\delta)\}\le3\exp(-c\eps^9n/L^2)$, where $c>0$ denotes absolute constants. This gives \eqref{eq:nine} with the prefactor $4+4\cdot3=16$.
+\end{proof}
+
+\begin{lemma}\label{lem:median}
+Suppose that $\Prob\{|N(f_n)/n^2-a_n|>\eps\}\le C_2e^{-\kappa(\eps)n}$ for all $n\ge1$ and $\eps\in(0,1)$, with $C_2$ independent of $\eps$ and $\kappa(\eps)>0$. Then $a_n\to a=\lim_n\E N(f_n)/n^2$, and for every $\eps\in(0,1)$ there is $C(\eps)<\infty$ with $\Prob\{|N(f_n)/n^2-a|>\eps\}\le C(\eps)e^{-\kappa(\eps/2)n}$ for all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+By \cite{NS09}, $\E N(f_n)/n^2$ converges to a positive limit $a$. Write $X_n=N(f_n)/n^2$. Since $0\le X_n\le1/\cFK$ and $a_n\in[0,1/\cFK]$, for every $\eps'\in(0,1)$ we have $|\E X_n-a_n|\le\E|X_n-a_n|\le\eps'+C_2e^{-\kappa(\eps')n}/\cFK$. Hence $\limsup_n|\E X_n-a_n|\le\eps'$ for every $\eps'$, and $a_n\to a$. Given $\eps$, choose $n_0(\eps)$ with $|a_n-a|\le\eps/2$ for $n\ge n_0(\eps)$. For such $n$, $\Prob\{|X_n-a|>\eps\}\le\Prob\{|X_n-a_n|>\eps/2\}\le C_2e^{-\kappa(\eps/2)n}$, and for $n<n_0(\eps)$ the probability is at most $1\le e^{\kappa(\eps/2)n_0(\eps)}e^{-\kappa(\eps/2)n}$.
+\end{proof}
+
+\section{Local multiplicity}\label{sec:mult}
+
+In this section we bound the number of nodal lines near a set of $\theta n^2$ cells by $C_m\theta\log(e/\theta)\,n^2$, outside an event of probability $3e^{-c_m\theta^{3+6/m}n}$. For $u\in\Hn$ and $z\in\Sph$ let $\Ann(z)=\{x:2/n\le d(x,z)\le3/n\}$ and
+\[
+K_0(u;z)=\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z)<2/n\},\qquad s_A(u;z)=\max_{x\in\Ann(z)}|u(x)| .
+\]
+
+\subsection{Zeros of entire functions in a strip}
+For $\beta>0$ we write $S_\beta=\{\zeta\in\C:|\Imag\zeta|\le\beta\}$.
+
+\begin{lemma}\label{lem:twoconst}
+Let $g$ be an entire function, $\beta>0$, $\Ms=\sup_{S_\beta}|g|<\infty$, and let $\varphi_0\in\R$ with $|g(\varphi_0)|=\mu:=\sup_\R|g|>0$. Let $J=[c-\ell,c+\ell]\subset\R$ with $0<\ell<\beta/2$, and $D=|c-\varphi_0|$. Then
+\[
+\max_J|g|\ge\mu\,(\mu/\Ms)^{K},\qquad K=\frac{\beta}{\ell}\exp\Bigl(\frac{\pi(D+\ell)}{\beta}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mu_J=\max_J|g|$. Then $\mu_J>0$, since otherwise $g\equiv0$. We may assume $\mu_J<\mu$. Put $L_1=\log(\mu/\mu_J)>0$, $L_2=\log(\Ms/\mu)\ge0$ and $v=\log|g|$, a subharmonic function with $v\le\log\Ms$ on $S_\beta$. On the half-strip $S_+=\{0<\Imag\zeta<\beta\}$ let $\omega_J$ be the harmonic measure of $J$ (a part of the lower boundary line). The map $\zeta\mapsto e^{\pi\zeta/\beta}$ takes $S_+$ onto the upper half-plane, and gives $\omega_J(\xi+iy)=\int_JP_y(x-\xi)\,dx$ with
+\[
+P_y(x)=\frac{\sin(\pi y/\beta)}{2\beta\,[\cosh(\pi x/\beta)-\cos(\pi y/\beta)]}\qquad(0<y<\beta).
+\]
+Define the bounded harmonic function $h(\zeta)=\log\mu-L_1\,\omega_J(\zeta)+L_2\Imag\zeta/\beta$ on $S_+$, and note that $h\ge\log\mu-L_1=\log\mu_J$. At points $x\in\R\setminus J$, $h(\zeta)\to\log\mu$ while $\limsup v\le v(x)\le\log\mu$; at interior points of $J$, $h(\zeta)\to\log\mu_J$ while $\limsup v\le\log\mu_J$; at the endpoints of $J$, $\limsup v\le\log\mu_J\le\liminf h$; on the upper line, $h(\zeta)\to\log\Ms\ge\limsup v$.
+
+We show that $v\le h$ on $S_+$. The function $w(\zeta)=\Real\cosh\bigl(\pi(\zeta-i\beta/2)/(2\beta)\bigr)$ is harmonic, and $w(\zeta)\ge\cosh(\pi\Real\zeta/(2\beta))/\sqrt2$ on $\overline{S_+}$, since $|\Imag(\pi(\zeta-i\beta/2)/(2\beta))|\le\pi/4$ there. Fix $t>0$. On the rectangle $Q_X=(-X,X)\times(0,\beta)$ the function $v-h-tw$ is subharmonic. Its upper limits at the horizontal sides are at most $0$ by the boundary behaviour above, and near the vertical sides $v-h-tw\le\log(\Ms/\mu_J)-t\cosh(\pi(X-1)/(2\beta))/\sqrt2<0$ when $X$ is large. By the maximum principle $v\le h+tw$ on $Q_X$ for all large $X$, hence on $S_+$, and letting $t\to0$ gives $v\le h$ on $S_+$. The same argument applied to $\zeta\mapsto h(\bar\zeta)$ and $\zeta\mapsto w(\bar\zeta)$ on $S_-=\{-\beta<\Imag\zeta<0\}$ gives $v(\zeta)\le h(\bar\zeta)$ there.
+
+Let $0<s\le\beta/2$. By the sub-mean-value property at $\varphi_0$, using the two bounds on the upper and lower half-circles,
+\[
+\log\mu=v(\varphi_0)\le\frac1\pi\int_0^\pi h(\varphi_0+se^{i\psi})\,d\psi=\log\mu-L_1W+L_2\frac{2s}{\pi\beta},\qquad W=\frac1\pi\int_0^\pi\omega_J(\varphi_0+se^{i\psi})\,d\psi .
+\]
+For a lower bound on $W$ we use $\cosh a-\cos b\le2e^{|a|}$ and $\sin(\pi y/\beta)\ge2y/\beta$ for $0<y\le\beta/2$. For $\zeta=\varphi_0+se^{i\psi}$ and $x\in J$ we have $|x-\Real\zeta|\le D+\ell+s$, so $\omega_J(\zeta)\ge(\ell s\sin\psi/\beta^2)\,e^{-\pi(D+\ell+s)/\beta}$ and $W\ge\frac{2\ell s}{\pi\beta^2}e^{-\pi(D+\ell+s)/\beta}$. Therefore $L_1\le\frac{2s}{\pi\beta W}L_2\le\frac\beta\ell e^{\pi(D+\ell+s)/\beta}L_2$, and letting $s\to0$ gives $L_1\le KL_2$, which is the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:zeros}
+Let $g\not\equiv0$ be an entire $2\pi$-periodic function, and let $\beta,\Ms,\mu,\varphi_0$ be as in Lemma~\ref{lem:twoconst}. Let $0<\ell<\beta/2$, let $p$ be an integer with $(2p+1)\ell\ge\pi$, and put
+\[
+K_j=\frac\beta\ell\,e^{\pi(2|j|+1)\ell/\beta},\qquad \CJ=\frac{\sum_{j=-p}^{p}(1+K_j)}{\log(\beta/(2\ell))}.
+\]
+Then the number of zeros of $g$ in $[\varphi_0-\pi,\varphi_0+\pi)$, counted with multiplicity, is at most $\CJ\log(\Ms/\mu)$.
+\end{lemma}
+
+\begin{proof}
+Let $J_j=[\varphi_0+(2j-1)\ell,\varphi_0+(2j+1)\ell]$ for $|j|\le p$; their union contains $[\varphi_0-\pi,\varphi_0+\pi]$. Pick $a_j\in J_j$ with $|g(a_j)|=\mu_j:=\max_{J_j}|g|$. Lemma~\ref{lem:twoconst} with $D=2|j|\ell$ gives $\log(\Ms/\mu_j)\le(1+K_j)\log(\Ms/\mu)$. The closed disk $\bar D(a_j,\beta)\subset\C$ lies in $S_\beta$, and $J_j\subset\bar D(a_j,2\ell)$. By Jensen's formula on $\bar D(a_j,\beta)$, every zero in $\bar D(a_j,2\ell)$ contributes at least $\log(\beta/(2\ell))>0$, so $g$ has at most $\log(\Ms/\mu_j)/\log(\beta/(2\ell))$ zeros in $J_j$. Summing over $j$ gives the claim.
+\end{proof}
+
+\subsection{A local count of nodal lines}
+
+\begin{lemma}\label{lem:cauchy}
+Let $P$ be harmonic on $\R^3$, $x\in\R^3$, $t>0$, $e\in\R^3$ a unit vector and $k\ge1$. Then $|\partial_e^kP(x)|\le(3k/(2t))^k\max_{\bar B(x,t)}|P|$.
+\end{lemma}
+
+\begin{proof}
+The function $\partial_eP$ is harmonic, so by the mean value property and the divergence theorem $\partial_eP(x)=|B_t|^{-1}\int_{\partial B(x,t)}P\,(e\cdot\nu)\,dS$. Since $\int_{\partial B(x,t)}|e\cdot\nu|\,dS=2\pi t^2$, we get $|\partial_eP(x)|\le\frac{2\pi t^2}{4\pi t^3/3}\max_{\partial B(x,t)}|P|=\frac3{2t}\max_{\partial B(x,t)}|P|$. Applying this $k$ times, to $\partial_e^{k-1}P,\dots,P$ with radius $t/k$, gives the claim; all balls involved lie in $\bar B(x,t)$.
+\end{proof}
+
+We fix the parameters
+\begin{equation}\label{eq:L7params}
+\beta=\tfrac32,\qquad\kappa=\tfrac{57}2,\qquad\ell=\tfrac\pi9,\qquad p=4,\qquad q=\frac{9e\sinh\beta}{2\kappa},
+\end{equation}
+and the constants
+\begin{equation}\label{eq:L7consts}
+R_*=100\arcsin\frac{\kappa}{100}+3\cosh\beta,\qquad \CM=\frac{\exp(\kappa+9\sinh^2\beta/200)}{1-q},
+\end{equation}
+together with $\CJ$ from Lemma~\ref{lem:zeros} for these values of $\beta$, $\ell$, $p$. Numerically (see \texttt{code/lemma7\_constants.txt}), $q\approx0.9139<1$, $R_*\approx35.958<36$, $\log\CM\approx31.156$ and $\CJ\approx1.053\cdot10^4$; also $(2p+1)\ell=\pi$ and $\beta/(2\ell)\approx2.149>1$. Put $\CB=\frac9{4\cFK}+\CJ\log\CM$, so that $\CB\approx\frac9{4\cFK}+3.281\cdot10^5$.
+
+\begin{lemma}\label{lem:localcount}
+Let $n\ge100$, $u\in\Hn\setminus\Esing$, $z\in\Sph$ and $r\in[2/n,3/n]$ with $m_r:=\max_{\partial D(z,r)}|u|>0$. Then
+\[
+K_0(u;z)\le\CB+\CJ\log\frac{\sup_{\bar D(z,36/n)}|u|}{m_r}.
+\]
+Moreover $s_A(u;z)>0$, and $K_0(u;z)\le\CB+\CJ\log\bigl(\sup_{\bar D(z,36/n)}|u|/s_A(u;z)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (two types of nodal lines).} Let $\Gamma$ be a component of $Z(u)$ with $d(\Gamma,z)<2/n$. Then $\Gamma$ meets $D(z,r)$. Either $\Gamma\subset D(z,r)$ (type (a)), or, since $\Gamma$ is connected and $d(\cdot,z)$ takes on $\Gamma$ values less than $r$ and values at least $r$, $\Gamma$ meets the circle $\partial D(z,r)$ (type (b)). By Lemma~\ref{lem:disk} and \eqref{eq:caparea}, there are at most $\sigma(D(z,r))n^2/\cFK\le9/(4\cFK)$ lines of type (a).
+
+\emph{Step 2 (complexification).} Fix an orthonormal frame $(z,e_1,e_2)$ of $\R^3$, let $P=P_u$ be as in (Hom), extended to $\C^3$ as a polynomial, and put
+\[
+\chi(\varphi)=\cos r\,z+\sin r\,(\cos\varphi\,e_1+\sin\varphi\,e_2),\qquad g(\varphi)=P(\chi(\varphi))\qquad(\varphi\in\C).
+\]
+For real $\varphi$, $\chi$ maps every half-open interval of length $2\pi$ bijectively onto $\partial D(z,r)$, and $g=u\circ\chi$. The function $g$ is a trigonometric polynomial, hence entire and $2\pi$-periodic, and $\mu:=\max_\R|g|=m_r>0$ is attained at some $\varphi_0\in\R$. Distinct lines of type (b) are disjoint, and each contains a point $\chi(\varphi)$ with $\varphi\in[\varphi_0-\pi,\varphi_0+\pi)$ and $g(\varphi)=0$. Hence the number of lines of type (b) is at most the number of zeros of $g$ in $[\varphi_0-\pi,\varphi_0+\pi)$. (Lines that touch the circle without crossing it are counted as well; this is why type (b) is defined by meeting the circle.)
+
+\emph{Step 3 (a bound for $g$ on the strip).} Let $\varphi=t+iy$ with $t\in\R$ and $|y|\le\beta$. Then $\chi(\varphi)=X+iY$ with real vectors
+\[
+X=\cos r\,z+\sin r\cosh y\,(\cos t\,e_1+\sin t\,e_2),\qquad Y=\sin r\sinh y\,(-\sin t\,e_1+\cos t\,e_2).
+\]
+Hence $|Y|\le r\sinh\beta\le3\sinh\beta/n$, and $|X|^2=1+\sin^2r\sinh^2y$, so $1\le|X|\le1+9\sinh^2\beta/(2n^2)$. Moreover the angle between $X$ and $z$ is $\arctan(\cosh y\tan r)\le r\cosh y\le3\cosh\beta/n$; indeed $c\mapsto\arctan(c\tan r)$ is concave on $(0,\infty)$, equals $r$ at $c=1$, and has derivative $\sin r\cos r\le r$ there. Since $\tau\mapsto P(X+\tau Y)$ is a polynomial, Taylor's formula is exact: $P(X+iY)=\sum_{k=0}^n\frac{i^k}{k!}|Y|^k\partial_e^kP(X)$ with $e=Y/|Y|$ (if $Y\ne0$). By Lemma~\ref{lem:cauchy} with $t=\kappa/n$ and $k^k/k!\le e^k$,
+\[
+|g(\varphi)|\le\max_{\bar B(X,\kappa/n)}|P|\,\sum_{k\ge0}\Bigl(\frac{3e|Y|n}{2\kappa}\Bigr)^k\le\frac{\max_{\bar B(X,\kappa/n)}|P|}{1-q},
+\]
+because $3e|Y|n/(2\kappa)\le q<1$. Let $p'\in\bar B(X,\kappa/n)$. Then $|p'|\ge1-\kappa/n>0$ and, by homogeneity, $P(p')=|p'|^nu(p'/|p'|)$, where
+\[
+|p'|^n\le\Bigl(1+\frac\kappa n+\frac{9\sinh^2\beta}{2n^2}\Bigr)^n\le\exp\Bigl(\kappa+\frac{9\sinh^2\beta}{200}\Bigr).
+\]
+Every point of a closed ball $\bar B(X,t)$ with $t<|X|$ makes an angle at most $\arcsin(t/|X|)$ with $X$; hence the angle between $p'$ and $X$ is at most $\arcsin(\kappa/n)$, and
+\[
+d(p'/|p'|,z)\le\arcsin\frac\kappa n+\frac{3\cosh\beta}n\le\frac{R_*}n<\frac{36}n,
+\]
+where we used that $x\mapsto\arcsin(x)/x$ is increasing, so $n\arcsin(\kappa/n)\le100\arcsin(\kappa/100)$ for $n\ge100$. Consequently $\Ms:=\sup_{S_\beta}|g|\le\CM\sup_{\bar D(z,36/n)}|u|$.
+
+\emph{Step 4 (conclusion).} By Lemma~\ref{lem:zeros}, the number of lines of type (b) is at most $\CJ\log(\Ms/m_r)\le\CJ\log\CM+\CJ\log(\sup_{\bar D(z,36/n)}|u|/m_r)$. Adding the bound of Step~1 proves the first claim. For the second, $s_A(u;z)=|u(x^*)|$ for some $x^*\in\Ann(z)$, and $r^*=d(x^*,z)\in[2/n,3/n]$ satisfies $m_{r^*}=s_A(u;z)$. If $s_A(u;z)=0$, then $u$ vanishes on $\Ann(z)$, which has interior points, so $u\equiv0$ by analyticity; this is impossible since $0\in\Esing$. Hence $s_A(u;z)>0$, and the first claim with $r=r^*$ gives the second.
+\end{proof}
+
+\begin{remark}[The radius $36/n$]\label{rem:radius}
+The argument works for any radius $R/n$ with a fixed $R>3$, with constants depending on $R$: letting $\beta\to0$ and $\kappa\downarrow9e\sinh\beta/2$ makes $R_*$ tend to $3$. For example, $\beta=0.02$, $\kappa=1$, $\ell=\beta/(2e)$ and $n\ge10$ give $R_*<4.003$, but $\CJ\approx5.9\cdot10^{215}$ (\texttt{code/lemma7\_constants.txt}). Neither the radius nor the size of $\CB$ and $\CJ$ plays a role in the rest of the paper.
+\end{remark}
+
+\subsection{A small-ball estimate}
+
+\begin{lemma}\label{lem:smallball}
+For every integer $m\ge1$ there are $n_m<\infty$ and $C_m<\infty$ such that for all $n\ge n_m$, $z\in\Sph$ and $\eta>0$,
+\[
+\Prob\{s_A(f;z)\le\eta\}\le C_m\eta^m .
+\]
+One can take $C_m=2^m(2\pi)^{-m/2}(\det\Sigma_\infty/2)^{-1/2}$, where $\Sigma_\infty=(J_0(|w_j-w_k|))_{j,k=1}^m$ and $w_j=\frac52e^{2\pi ij/m}\in\C$.
+\end{lemma}
+
+\begin{proof}
+Fix an orthonormal frame $(z,e_1,e_2)$, let $\psi_j=2\pi j/m$ and $x_j=\cos\frac5{2n}\,z+\sin\frac5{2n}\,(\cos\psi_j\,e_1+\sin\psi_j\,e_2)$, $j=1,\dots,m$; these points lie on $\partial D(z,\frac5{2n})\subset\Ann(z)$. By the spherical law of cosines, $\sin(d(x_j,x_k)/2)=\sin\frac5{2n}\,|\sin\frac{\psi_j-\psi_k}2|$, so $n\,d(x_j,x_k)\to|w_j-w_k|$. By (Cov) and (MH), the covariance matrix $\Sigma_n=(P_n(\cos d(x_j,x_k)))_{j,k}$ of $(f(x_1),\dots,f(x_m))$ converges to $\Sigma_\infty$; note that $\Sigma_n$ does not depend on $z$.
+
+$\Sigma_\infty$ is positive definite. Indeed, by the integral representation $J_0(|w|)=\frac1{2\pi}\int_0^{2\pi}e^{i\langle w,\omega(\phi)\rangle}d\phi$, $\omega(\phi)=(\cos\phi,\sin\phi)$, and the Jacobi--Anger expansion $e^{ix\cos\vartheta}=\sum_{l\in\mathbb Z}i^lJ_l(x)e^{il\vartheta}$ (that is, \cite[(10.12.1)]{DLMF} with $t=ie^{i\vartheta}$), Parseval's identity gives for $c\in\C^m$
+\[
+\sum_{j,k}c_j\bar c_kJ_0(|w_j-w_k|)=\frac1{2\pi}\int_0^{2\pi}\Bigl|\sum_jc_je^{\frac52i\cos(\phi-\psi_j)}\Bigr|^2d\phi=\sum_{l\in\mathbb Z}J_l(\tfrac52)^2\Bigl|\sum_jc_je^{-il\psi_j}\Bigr|^2 .
+\]
+For $l\ge1$ the power series $J_l(\frac52)=\sum_{k\ge0}(-1)^k(\frac54)^{l+2k}/(k!(l+k)!)$ \cite[(10.2.2)]{DLMF} is alternating with terms decreasing in absolute value (the ratio of consecutive terms is at most $\frac{25}{32}$), so $0<J_l(\frac52)\le(\frac54)^l/l!$. If the form vanishes, then $\sum_jc_j\zeta_j^l=0$ for $l=1,\dots,m$, where $\zeta_j=e^{-i\psi_j}$ are distinct and nonzero; by the Vandermonde determinant, $c=0$.
+
+Hence $\det\Sigma_\infty>0$, and there is $n_m$ with $\det\Sigma_n\ge\frac12\det\Sigma_\infty$ for $n\ge n_m$. For such $n$ the density of $(f(x_1),\dots,f(x_m))$ is at most $(2\pi)^{-m/2}(\det\Sigma_\infty/2)^{-1/2}$, and
+\[
+\Prob\{s_A(f;z)\le\eta\}\le\Prob\{\max_j|f(x_j)|\le\eta\}\le(2\eta)^m(2\pi)^{-m/2}(\det\Sigma_\infty/2)^{-1/2}=C_m\eta^m .\qedhere
+\]
+\end{proof}
+
+\begin{remark}[Size of $C_m$ and $n_m$]\label{rem:Cm}
+Since $\dim\Hn=2n+1$, $\det\Sigma_n=0$ when $m>2n+1$; thus necessarily $n_m\ge(m-1)/2$. The matrix $\Sigma_\infty$ is circulant, with eigenvalues $\lambda_s=m\sum_{l\equiv s\ (\mathrm{mod}\ m)}J_l(\frac52)^2$, $s=0,\dots,m-1$, as the identity in the proof shows. Using $J_{-l}=(-1)^lJ_l$, $0<J_l(\frac52)\le(\frac54)^l/l!$ for $l\ge1$ and $\sum_lJ_l(\frac52)^2=1$, one gets $\lambda_0\le m$ and $\lambda_s\le4m(\frac54)^{2t}/(t!)^2$ with $t=\min(s,m-s)$ for $1\le s\le m-1$. Hence $\log\det\Sigma_\infty\le-(\frac12-o(1))\,m^2\log m$ and $\log C_m\ge(\frac14-o(1))\,m^2\log m$ as $m\to\infty$. Numerical values are given in Table~\ref{tab:Cm} (Section~\ref{sec:numerics}).
+\end{remark}
+
+\subsection{Two rare events}
+
+\begin{lemma}\label{lem:Esmall}
+Let $m\ge1$, $n\ge n_m$ and $\theta'\in(0,1]$. Put $\eta=\frac12\bigl(\theta'/(16\pi^2C_m)\bigr)^{1/m}$, $\tau_s^2=\theta'\eta^2/(8M_4C_0^2)$, and
+\[
+\Esmall(\theta')=\{u\in\Hn:\#\{i\in I:s_A(u;z_i)\le\eta\}\ge\theta'n^2\}.
+\]
+Then $\Esmall(\theta')$ is closed and $\Prob\{f\in\Esmall(\theta')\}\le2e^{-c_L\tau_s^2n}$.
+\end{lemma}
+
+\begin{proof}
+The set is closed because each $s_A(\cdot;z_i)$ is continuous. Let $U=\{v\in\Hn:\#\{i:s_A(v;z_i)\le2\eta\}\ge\theta'n^2/2\}$. By \eqref{eq:netsize}, Lemma~\ref{lem:smallball} and $(2\eta)^m=\theta'/(16\pi^2C_m)$, the expected number of $i$ with $s_A(f;z_i)\le2\eta$ is at most $4\pi^2n^2\,C_m(2\eta)^m=\theta'n^2/4$, so $\Prob\{f\in U\}\le\frac12$ by Markov's inequality. Let $v\in\Esmall(\theta')_{+\tau_s}$, choose $u\in\Esmall(\theta')$ with $\|v-u\|\le2\tau_s$, and put $h=v-u$. For $y\in\bar D(z_i,3/n)$, (MV) and \eqref{eq:Hshift} give $|h(y)|\le C_0H_h(y)\le C_0H^{(4)}_h(z_i)$, so by \eqref{eq:sumH}
+\[
+\#\{i:\max_{\bar D(z_i,3/n)}|h|\ge\eta\}\le\frac{M_4C_0^2n^2\|h\|^2}{\eta^2}\le\frac{4M_4C_0^2n^2\tau_s^2}{\eta^2}=\frac{\theta'n^2}2 .
+\]
+For the remaining indices among the at least $\theta'n^2$ indices with $s_A(u;z_i)\le\eta$, we have $s_A(v;z_i)<2\eta$. Hence $v\in U$, so $\Esmall(\theta')_{+\tau_s}\subset U$, and (Iso) gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:Ebig}
+Let $R=38$, $\theta'\in(0,1]$, $K_3=K_3(\theta')=R\bigl(1+2\sqrt{\log(45/\theta')}\bigr)$, $\Bbig(u)=\{i\in I:\sup_{\bar D(z_i,36/n)}|u|\ge C_0K_3\}$ and $\Ebig(\theta')=\{u\in\Hn:\#\Bbig(u)\ge\theta'n^2\}$. Then $\Ebig(\theta')$ is closed and $\Prob\{f\in\Ebig(\theta')\}\le e^{-\theta'n/(100\pi^2)}$.
+\end{lemma}
+
+\begin{proof}
+Closedness is clear. Write $K=K_3(\theta')$. If $i\in\Bbig(u)$, there is $y\in\bar D(z_i,36/n)$ with $|u(y)|\ge C_0K$, so $H_u(y)\ge K$ by (MV), and $H^{(R)}_u(x)\ge K$ for every $x\in D(z_i,1/n)$ by \eqref{eq:Hshift}. Let $\Psi(u)=\|(H^{(R)}_u-K/2)_+\|$; by \eqref{eq:Hmink} and \eqref{eq:Hnorm} it is $\frac R2$-Lipschitz. If $u\in\Ebig(\theta')$, then, since every point lies in at most $M(1)=22$ disks $D(z_i,1/n)$, \eqref{eq:caparea} gives $\Psi(u)^2\ge\frac{K^2}4\cdot\frac{\theta'n^2}{22}\cdot\frac1{\pi^2n^2}$, so $\Psi(u)\ge K\sqrt{\theta'}/(10\pi)$. As in Step~1 of the proof of Proposition~\ref{prop:exc}, $H=H^{(R)}_f(x_0)$ is an $\frac R2$-Lipschitz function of a standard Gaussian vector with $\E H\le\frac R2$, so $\Prob\{H\ge\frac R2+t\}\le e^{-2t^2/R^2}$ and
+\[
+\E(H-K/2)_+^2\le\frac{R^2}2e^{-(K-R)^2/(2R^2)}=\frac{R^2}2\Bigl(\frac{\theta'}{45}\Bigr)^2 .
+\]
+Hence $\E\Psi(f)\le\frac R{\sqrt2}\cdot\frac{\theta'}{45}\le\frac{R\sqrt{\theta'}}{63.6}\le\frac{K\sqrt{\theta'}}{20\pi}$. By (GC) applied to the $\frac R2$-Lipschitz function $\Psi$ with $t=K\sqrt{\theta'}/(20\pi)$, $\Prob\{f\in\Ebig(\theta')\}\le\exp(-(2n+1)\theta'K^2/(200\pi^2R^2))\le e^{-\theta'n/(100\pi^2)}$, since $K\ge R$.
+\end{proof}
+
+\subsection{The multiplicity bound}
+
+\begin{proposition}\label{prop:mult}
+Let $m\ge1$, $n\ge\max(100,n_m)$ and $\theta\in(0,\frac12]$. Let $\eta=\frac12(\theta^3/(16\pi^2C_m))^{1/m}$ be the level of Lemma~\ref{lem:Esmall} for $\theta'=\theta^3$, and
+\[
+\EML(\theta)=\Esmall(\theta^3)\cup\Ebig(\theta^3)\cup\Esing .
+\]
+Then $\EML(\theta)$ is closed, and there are constants $c^{\mathrm{ML}}_m>0$ and $C^{\mathrm{ML}}_m<\infty$, depending only on $m$, such that:
+\begin{itemize}
+\item[(i)] $\Prob\{f\in\EML(\theta)\}\le3\exp(-c^{\mathrm{ML}}_m\theta^{3+6/m}n)$;
+\item[(ii)] for every $u\in\Hn\setminus\EML(\theta)$ and every $S\subset I$ with $|S|\le\theta n^2$,
+\[
+\#\{\Gamma\text{ component of }Z(u):\ d(\Gamma,z_i)<2/n\text{ for some }i\in S\}\le C^{\mathrm{ML}}_m\,\theta\log(e/\theta)\,n^2 .
+\]
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:Esmall} with $\theta'=\theta^3$, $\tau_s^2=\theta^3\eta^2/(8M_4C_0^2)=\theta^{3+6/m}(16\pi^2C_m)^{-2/m}/(32M_4C_0^2)$. By Lemma~\ref{lem:Ebig} and Lemma~\ref{lem:regular}(a), the claim holds with $c^{\mathrm{ML}}_m=\min\bigl(c_L(16\pi^2C_m)^{-2/m}/(32M_4C_0^2),\,1/(100\pi^2)\bigr)$.
+
+(ii) Let $\Bad=\{i:s_A(u;z_i)\le\eta\}\cup\Bbig(u)$; then $|\Bad|<2\theta^3n^2$. For $i\in S\setminus\Bad$ we have $s_A(u;z_i)>\eta$ and $\sup_{\bar D(z_i,36/n)}|u|<C_0K_3(\theta^3)$, so Lemma~\ref{lem:localcount} gives $K_0(u;z_i)\le k_*:=\CB+\CJ\log(C_0K_3(\theta^3)/\eta)$. Since $\log(45/\theta^3)\le3.81\log(e/\theta)$, we have $K_3(\theta^3)\le187\sqrt{\log(e/\theta)}$, and
+\[
+\log\frac{C_0K_3(\theta^3)}\eta\le\log(374\,C_0)+\log(e/\theta)+\frac1m\log(16\pi^2C_m)+\frac3m\log\frac1\theta ,
+\]
+so $k_*\le C''_m\log(e/\theta)$ with $C''_m$ depending only on $m$. Hence at most $k_*\theta n^2$ lines pass within $2/n$ of $\{z_i\}_{i\in S\setminus\Bad}$. By Lemma~\ref{lem:count}, at most $\CN(2\theta^3n^2)^{1/3}n^{4/3}=2^{1/3}\CN\theta n^2$ lines pass within $2/n$ of $\{z_i\}_{i\in S\cap\Bad}$. The claim follows with $C^{\mathrm{ML}}_m=C''_m+2^{1/3}\CN$.
+\end{proof}
+
+Deterministically, $K_0$ can be of order $n$: a small perturbation of a sectoral harmonic has about $n$ nodal arcs through a disk of radius $2/n$. Lemma~\ref{lem:localcount} shows that this forces $|u|$ to be exponentially small on an annulus compared with its size on $D(z,36/n)$. This is a small-ball event, which is rare by Lemma~\ref{lem:smallball} and robust under perturbations, so that (Iso) applies to it.
+
+\section{Proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:var}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $m\ge3$, let $n_*=\max(100,n_m)$, and let $C^{\mathrm{ML}}_m$, $c^{\mathrm{ML}}_m$ be as in Proposition~\ref{prop:mult}. Choose $A=A(m)\ge2$ with $C^{\mathrm{ML}}_m(2+\log A)/A\le1$. Fix $\eps\in(0,1)$, put $L=\log(e/\eps)$ and
+\[
+\theta=\frac\eps{AL},\qquad\delta=\frac\theta2,\qquad\alpha=\alpha_*(\delta),\qquad\rho=\alpha\Bigl(\frac{\theta}{2M_0C_0^2}\Bigr)^{1/2},\qquad E=\End(\alpha,\delta)\cup\EML(\theta).
+\]
+Then $\theta\le\frac12$, and $\log(e/\theta)=L+\log A+\log L\le(2+\log A)L$, so $C^{\mathrm{ML}}_m\theta\log(e/\theta)\le\eps$.
+
+Let $n\ge n_*$. \emph{Stability:} let $u\notin E$ and $\|g\|\le\rho$. Lemma~\ref{lem:stab} gives a set $B$ with $|B|<\theta n^2$, and Proposition~\ref{prop:mult}(ii) with $S=B$ shows that at most $C^{\mathrm{ML}}_m\theta\log(e/\theta)n^2\le\eps n^2$ lines pass within $2/n$ of $\{z_i\}_{i\in B}$. Hence $N(u+g)\ge N(u)-\eps n^2$. \emph{Concentration:} the set $E$ is closed and contains $\Esing$, so by Lemma~\ref{lem:conc},
+\[
+\Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le4e^{-c_L\rho^2n/4}+4\Prob\{f\in\End(\alpha,\delta)\}+4\Prob\{f\in\EML(\theta)\}.
+\]
+We have $\log(e/\delta)\le(3+\log A)L$. By \eqref{eq:alphastar}, $\alpha\ge c_4\eps/(2A(3+\log A)L^2)$, so $\rho^2\ge c\,\eps^3/L^5$. By Proposition~\ref{prop:exc}, $\Prob\{f\in\End(\alpha,\delta)\}\le3\exp(-c\,\eps^3n/L^5)$, because $\delta^3/\log^2(e/\delta)\ge\eps^3/(8A^3(3+\log A)^2L^5)$. By Proposition~\ref{prop:mult}(i), $\Prob\{f\in\EML(\theta)\}\le3\exp(-c^{\mathrm{ML}}_m\theta^{3+6/m}n)$, and $\theta^{3+6/m}\ge\eps^{3+6/m}/(AL)^5$ because $3+6/m\le5$ and $\theta\le1$. Here $c>0$ depends only on $m$. Since $\eps^3\ge\eps^{3+6/m}$, we obtain, for $n\ge n_*$,
+\[
+\Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le28\exp\Bigl(-c_m\frac{\eps^{3+6/m}}{L^5}n\Bigr)
+\]
+with some $c_m>0$. For $n<n_*$ the left side is at most $1\le e^{c_mn_*}\exp(-c_m\eps^{3+6/m}n/L^5)$. This proves \eqref{eq:main} with $C'_m=\max(28,e^{c_mn_*})$.
+
+Given $\gamma>0$, choose $m\ge3$ with $6/m<\gamma$. Then $\eps^{3+6/m}/\log^5(e/\eps)\ge c'_\gamma\eps^{3+\gamma}$ for $\eps\in(0,1)$, and Lemma~\ref{lem:median}, with $\kappa(\eps)=c_mc'_\gamma\eps^{3+\gamma}$, shows that \cite[Theorem~1.1]{NS09} holds with $c(\eps)=c_mc'_\gamma2^{-3-\gamma}\eps^{3+\gamma}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:var}]
+It suffices to consider $\gamma\in(0,1]$. Choose $m\ge3$ with $6/m\le9\gamma/4$, and put $q=3+6/m+9\gamma/4$, so that $q-3\le9\gamma/2$. Since $\log^5(e/\eps)\le C_\gamma\eps^{-9\gamma/4}$ on $(0,1)$, Theorem~\ref{thm:main} gives, with $X=N(f_n)/n^2$,
+\[
+\Prob\{|X-a_n|>\eps\}\le C'_m e^{-c\eps^qn}\qquad(0<\eps<1),
+\]
+where $c>0$ depends only on $\gamma$. By Lemma~\ref{lem:regular}, $0\le X\le1/\cFK$ and $a_n\in[0,1/\cFK]$, so $|X-a_n|\le1/\cFK$. For $1\le\eps\le1/\cFK$ we use $\Prob\{|X-a_n|>\eps\}\le\Prob\{|X-a_n|>\frac12\}\le C'_me^{-c2^{-q}n}$. Hence
+\[
+\Var N(f_n)\le n^4\,\E(X-a_n)^2=n^4\int_0^{1/\cFK}2\eps\,\Prob\{|X-a_n|>\eps\}\,d\eps\le n^4\Bigl(\int_0^\infty2\eps\,C'_me^{-c\eps^qn}\,d\eps+\frac{C'_me^{-c2^{-q}n}}{\cFK^2}\Bigr).
+\]
+The substitution $\eps=tn^{-1/q}$ shows that the first integral is $C n^{-2/q}$, and the second term is $O(n^{-2/q})$ as well. Thus $\Var N(f_n)\le Cn^{4-2/q}$, and
+\[
+4-\frac2q=\frac{10}3+\frac{2(q-3)}{3q}\le\frac{10}3+\frac{2(q-3)}9\le\frac{10}3+\gamma .\qedhere
+\]
+\end{proof}
+
+\section{Discussion: the exponent 3 and open questions}\label{sec:discussion}
+
+\begin{remark}[Heuristic; not a proof]\label{rem:limit}
+We explain why we expect the exponent $3$ to be the limit of the one-sided scheme of \cite{NS09} that we follow: stability of $N$ outside an exceptional set, combined with Gaussian isoperimetry. Nothing in this remark is used elsewhere.
+\begin{itemize}
+\item[(a)] A typical $f$ has about $vn^2$ saddle points and extrema whose values have absolute value at most $v$. A perturbation of size about $v$ on a disk of radius $1/n$ around such a point can change the local topology of the nodal set and destroy a nodal line. Doing this for all such points with $v\le\eps$ costs $\|g\|^2\approx\int_0^\eps v^2\,dv\simeq\eps^3$ and can destroy about $\eps n^2$ nodal lines. So the stability radius should satisfy $\rho^2\lesssim\eps^3$.
+\item[(b)] The bad cells must be few, $\theta\lesssim\eps$, since each near-critical cell may carry a nodal line that a perturbation destroys. A cell contains $O(1)$ critical points, whose values have a bounded density, so a fixed cell contains an $\alpha$-critical point with probability about $\alpha$; hence ``at most $\theta n^2$ cells contain $\alpha$-critical points'' is typical only if $\alpha\lesssim\theta$.
+\item[(c)] The exceptional set of (b) is handled by isoperimetry. A perturbation of size about $\alpha$ on $\theta n^2$ cells has $L^2$ norm about $(\theta\alpha^2)^{1/2}$ and can create $\alpha$-critical points in all of them, so the exponent obtained this way is at most $\theta\alpha^2\lesssim\eps^3$.
+\end{itemize}
+In all three items the count ``number of cells times squared level'' gives $\eps\cdot\eps^2=\eps^3$. This does not prove that no choice of parameters beats $3$; for instance, the values of $f$ on different cells are not independent ($\dim\Hn=2n+1$). We expect, however, that going below $3$ requires a genuinely two-sided argument, one that also accounts for the nodal lines a perturbation creates, or a decomposition of martingale or Efron--Stein type.
+\end{remark}
+
+In the other direction, a construction as in \cite[\S6]{NS09}, which makes $f$ close to a multiple of a zonal harmonic on a cap of radius $r$, lowers $N(f)/n^2$ by about $r^2$ and plausibly costs a probability of order $e^{-Crn}$. This suggests that $c(\eps)\lesssim\eps^{1/2}$, that is, $p_*\ge\frac12$. We have not verified this heuristic. We close with the questions that remain open.
+\begin{itemize}
+\item[(1)] Does \cite[Theorem~1.1]{NS09} hold with $c(\eps)\ge c_0\eps^3$? What is $p_*$? Theorem~\ref{thm:main} gives $p_*\le3$.
+\item[(2)] Can one take $c(\eps)=\eps^{3+o(1)}$ as $\eps\to0$? This would require control of $C_m$ and $n_m$ in Lemma~\ref{lem:smallball} for $m$ growing with $1/\eps$, which our argument does not give (Remark~\ref{rem:constants}(b)).
+\item[(3)] What is the order of $\Var N(f_n)$? Corollary~\ref{cor:var} gives $n^{10/3+\gamma}$; the conjectured order is $n^2$ \cite{BS02,NS20}.
+\end{itemize}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+The computations below are evidence only; none of them is used in the proofs. The scripts named below and their outputs (text files) are in the directory \texttt{code/} accompanying the source of this paper.
+
+\emph{Local multiplicity.} The script \texttt{multiplicity.py} samples $f_n$ on a $12n\times24n$ grid in spherical coordinates. Positive and negative nodal domains are counted as connected components of the sign pattern, with $8$- and $4$-connectivity respectively and with the natural identifications along the seam and across the poles; a nodal line is identified with a pair of adjacent domains of opposite signs. For a regular function the adjacency graph of the nodal domains is a tree, and the identity ``number of domains $-1$ = number of lines'' held in every sample. For a Fibonacci net of $\lfloor 4\pi n^2\rceil$ points $z$ the script computes $K_0(z)$, the number of lines meeting $D(z,2/n)$. It also brackets
+\[
+T(\theta)=\max_{|S|=\lceil\theta n^2\rceil}\#\{\Gamma:\ d(\Gamma,z)<2/n\text{ for some }z\in S\}
+\]
+from below by greedy maximum coverage and from above by the sum of the $\lceil\theta n^2\rceil$ largest values of $K_0$. Finally, it computes $s_A(z)$ by spline interpolation (at $5$ radii and $64$ angles in the annulus $\Ann(z)$), and $S_{36}(z)$, the largest value of $|f|$ at grid local maxima of $|f|$ in $D(z,36/n)$. Table~\ref{tab:mult} summarizes the runs.
+
+\begin{table}[ht]
+\caption{Local multiplicity of nodal lines (script \texttt{multiplicity.py}, outputs \texttt{multiplicity\_n40.txt}, \texttt{multiplicity\_n80.txt}, \texttt{multiplicity\_n120.txt}). Probabilities are frequencies over all disks $D(z,2/n)$ of all samples.}\label{tab:mult}
+\begin{tabular}{lccc}
+\toprule
+ & $n=40$ & $n=80$ & $n=120$\\
+\midrule
+samples (seed) & $20$ ($2$) & $8$ ($3$) & $3$ ($4$)\\
+disks $D(z,2/n)$ & $402{,}120$ & $643{,}400$ & $542{,}868$\\
+mean of $N/n^2$ & $0.0647$ & $0.0591$ & $0.0625$\\
+frequency of $K_0\ge2$ & $0.241$ & $0.225$ & $0.230$\\
+frequency of $K_0\ge3$ & $4.03\cdot10^{-3}$ & $3.43\cdot10^{-3}$ & $3.67\cdot10^{-3}$\\
+largest $K_0$ & $3$ & $3$ & $3$\\
+$T(10^{-2})/n^2$, greedy / top-$k$ (sample means) & $0.0263$ / $0.0300$ & $0.0245$ / $0.0300$ & $0.0250$ / $0.0300$\\
+smallest $s_A$ & $0.250$ & $0.334$ & $0.313$\\
+frequency of $s_A\le0.4$ & $6.47\cdot10^{-5}$ & $1.55\cdot10^{-5}$ & $1.47\cdot10^{-5}$\\
+largest $\log(S_{36}/s_A)$ & $2.64$ & $2.29$ & $2.43$\\
+largest $\log(S_{36}/s_A)$ on disks with $K_0=3$ & $1.87$ & $2.00$ & $1.99$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No disk met more than three nodal lines, and the worst $\theta n^2$ disks meet between $2.4\,\theta n^2$ and $3\,\theta n^2$ lines at $\theta=10^{-2}$. For comparison, the deterministic bound of Lemma~\ref{lem:count} is $\CN\theta^{1/3}n^2\approx0.22\,\CN n^2$ at $\theta=10^{-2}$. The ratio $\log(S_{36}/s_A)$ stayed below $2.7$, so in these samples Lemma~\ref{lem:localcount} is far from its worst case. Grid counting can misjudge nearly degenerate saddles; the tree identity showed no sign of this.
+
+\emph{Constants.} The script \texttt{lemma7\_constants.py} evaluates the constants of Lemma~\ref{lem:localcount} and Remark~\ref{rem:radius} in $30$-digit arithmetic, and checks by quadrature that the Poisson kernel $P_y$ of Lemma~\ref{lem:twoconst} has total mass $1-y/\beta$. The script \texttt{small\_ball\_constants.py} computes $\det\Sigma_\infty$ of Lemma~\ref{lem:smallball} both directly and as the product of the circulant eigenvalues of Remark~\ref{rem:Cm} (the two agree to all printed digits), and the constant $C_m$; see Table~\ref{tab:Cm}. It also computes $\det\Sigma_n/\det\Sigma_\infty$ for $m\in\{3,6,8,10,12\}$ and $n\in\{10,30,100,300,1000\}$. These ratios lie between $1.002$ and $9.684$ and decrease towards $1$ as $n$ grows; for $n=1000$ they are at most $1.051$.
+
+\begin{table}[ht]
+\caption{The small-ball constant of Lemma~\ref{lem:smallball} (script \texttt{small\_ball\_constants.py}, output \texttt{small\_ball\_constants.txt}).}\label{tab:Cm}
+\begin{tabular}{lcccccccc}
+\toprule
+$m$ & $3$ & $4$ & $6$ & $8$ & $10$ & $12$ & $16$ & $20$\\
+\midrule
+$\det\Sigma_\infty$ & $0.530$ & $0.117$ & $0.0266$ & $2.31\cdot10^{-3}$ & $2.83\cdot10^{-6}$ & $1.70\cdot10^{-11}$ & $3.52\cdot10^{-30}$ & $1.44\cdot10^{-61}$\\
+$C_m$ & $0.986$ & $1.68$ & $2.24$ & $4.83$ & $88.0$ & $2.28\cdot10^{4}$ & $2.03\cdot10^{13}$ & $4.07\cdot10^{28}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{TIS76}
+
+\bibitem[BMM25]{BMM25}
+D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann. Probab. \textbf{53} (2025), no.~6, 2219--2255; arXiv:2205.09085.
+
+\bibitem[BS02]{BS02}
+E.~Bogomolny and C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys. Rev. Lett. \textbf{88} (2002), 114102.
+
+\bibitem[Bor75]{Bor75}
+C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent. Math. \textbf{30} (1975), 207--216.
+
+\bibitem[DLMF]{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J. Olver et al., eds., \url{https://dlmf.nist.gov/}, Chapter~10 (Bessel functions).
+
+\bibitem[Iva26]{Iva26}
+Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}, companion preprint, 2026.
+
+\bibitem[LP26]{LP26}
+L.~Priya, \emph{Concentration of the number of nodal and percolation clusters for random waves}, Ann. Inst. Henri Poincar\'e Probab. Stat. (2026), to appear; arXiv:2012.10302.
+
+\bibitem[NS09]{NS09}
+F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409. Claims and sections are cited with the numbering of the arXiv version.
+
+\bibitem[NS10]{NS10}
+F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, in: Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+
+\bibitem[NS20]{NS20}
+F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
+
+\bibitem[Roz17]{Roz17}
+Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~22, 6990--7027; arXiv:1604.00638.
+
+\bibitem[ST74]{ST74}
+V.~N. Sudakov and B.~S. Tsirel'son, \emph{Extremal properties of half-spaces for spherically invariant measures}, Zap. Nauchn. Sem. LOMI \textbf{41} (1974), 14--24 (Russian); English transl. in J. Soviet Math. \textbf{9} (1978), 9--18.
+
+\bibitem[Sz75]{Sz75}
+G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer. Math. Soc. Colloq. Publ. \textbf{23}, Amer. Math. Soc., Providence, RI, 1975.
+
+\bibitem[TIS76]{TIS76}
+B.~S. Tsirel'son, I.~A. Ibragimov, and V.~N. Sudakov, \emph{Norms of Gaussian sample functions}, in: Proceedings of the Third Japan--USSR Symposium on Probability Theory (Tashkent, 1975), Lecture Notes in Math. \textbf{550}, Springer, Berlin, 1976, 20--41.
+
+\end{thebibliography}
 
 \end{document}

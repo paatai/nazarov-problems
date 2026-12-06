@@ -3074,7 +3074,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES on the circle: for real u_0 ∈ H^r, 0 < r < 1/2 (no L^∞ assumption), the KNS solution satisfies u ∈ C([0,∞); H^r), with sup_t [u(t)]_r² ≤ K_r [u_0]_r²'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES on the circle: for real u_0 ∈ H^r, 0 < r < 1/2 (no L^∞ assumption), the KNS solution satisfies u ∈ C([0,∞); H^r), with sup_t [u(t)]_r² ≤ K_r [u_0]_r²; paper final'
   progress: full
   result: solved
   short_title: Continuity at t = 0 in H^r for the critical fractal Burgers equation

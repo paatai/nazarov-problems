@@ -92,3 +92,5 @@ applied; every change is recorded in `REVISIONS.md`.
   both auditors. Confirmations requested from audit 1 (bc-e81979b8…) and audit 2 (bc-3f9089b5…).
 - 2026-12-06 14:53 PT: audit 1 re-review: **PASS** (all six changes correct; the new c ≠ 0 example checked analytically and numerically,
   I′(0⁺) = 9|c|/5). Awaiting audit 2's confirmation.
+- 2026-12-06 14:55 PT: audit 2 re-review: **PASS** (three fixes correct; c ≠ 0 example confirmed; §10 numbers reproduce). **FINAL**: both paper
+  audits PASS on the current version (14 pp.).

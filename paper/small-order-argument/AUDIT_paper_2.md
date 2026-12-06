@@ -369,3 +369,149 @@ checked the claims about the potential of ς analytically: the Fourier coefficie
 - **O6.** §7 could record the numerical observation of §4.5.4: for T = 10, ρ = ½ the flat discs of Fryntov's function have
   relative radius about 0.36, and the thin-sector area fraction stays above 0.0066. This illustrates that Theorem B's c_0
   is conservative.
+
+## Re-review
+
+**Version reviewed.** `main.tex` (md5 5e0b5fdb…, 628 lines), `main.pdf` (md5 979a8a10…, 13 pages), the shipped `code/`,
+and `REVISIONS.md`. I compared `main.tex` with the version of my first report (25 diff hunks) and checked every changed
+passage. As before, I read no other paper audit, ran all computations in `/tmp` on at most two cores, ran no git write
+command, and changed nothing in the repository except appending this section.
+
+### R1 (Table 1, §6, §7): resolved
+
+- **Estimator.** `percircle.py` and `aligned.py` now compute exact bin masses of the push-forward of dθ under the
+  piecewise-linear interpolant (`pl_bin_masses`). I checked the implementation: segments inside one bin, partial end bins, a
+  difference array for the interior bins, folding mod B, and an assertion that the masses add up to 2π. It is correct and
+  agrees with my independent implementation.
+- **Reruns.** I reran all six scripts on copies in `/tmp`: `check_constants.py`, `thmB_check.py`, `cage.py`,
+  `flat_discs.py`, `aligned.py` and `percircle.py`. All six outputs are byte-identical to the shipped `.txt` files.
+- **Regular deficiencies are below 10⁻⁴.** They are (5.4, 2.9, 1.6)·10⁻⁷ for ρ = 0.05 and (5.6, 3.1, 3.3)·10⁻⁵ for
+  ρ = 0.1, at (J, B), (2J, B) and (2J, 4096) alike. This agrees with my exact values from the first report (below 5·10⁻⁶,
+  and 6, 3, 3·10⁻⁵). The equispaced, cluster and aligned values agree with my independent recomputation to every printed
+  digit.
+- **Every number in the text matches the outputs.**
+
+  | claim in the paper | value from the outputs |
+  |---|---|
+  | doubling J changes δ_obs by at most 3·10⁻⁷ | at most 3.0·10⁻⁷ |
+  | B = 4096 changes δ_obs by at most 2% | at most 1.4% |
+  | δ_obs ≤ δ in all cases | true |
+  | aligned rows with d = 10⁻⁴ are within 0.004 of μ/(2+μ) | within 0.0034 |
+  | regular δ_obs is more than 9000 times smaller than μ (§7) | smallest ratio μ/δ_obs is 9.85·10³ |
+  | δ/δ_obs is 28 to 29 for the aligned rows with d = 10⁻⁴ (Remark 3.3(iii)) | 27.7, 28.3 and 29.3 |
+
+  All entries of Table 1 are correct (N', M, μ, δ_obs and δ), including the new equispaced row.
+
+### R2 (sharpness, now Proposition 3.4): resolved; the proof is correct and complete
+
+I checked every step.
+
+- **Setting.** Since 1/K ≤ ½ < 1 − d < 1, every a_j is a middle zero. Hence N' = m, Φ = 0 and 1 ∉ E. The hypothesis
+  (L−1)M < m − ½ is equivalent to (2L−1)M + 1 < 2v, that is, to θ_M < 2π.
+- **Branch.** By (2.4) and (3.1), F_1' = m + Σ_j ½(1 + P_q(θ − θ_j)) = v + ½Σ_j P_q(θ − θ_j). Since G_d(0) = 0 and
+  G_d' = F_1', we have G_d = F_1 − F_1(0). X is an infimum over all measurable Ω, so it is invariant under this rotation.
+- **Pointwise limit.** Let θ ≠ θ_j. The interval [−θ_j, θ − θ_j] lies in (−2π, 2π) at positive distance from ±2π, and it
+  contains a neighbourhood of 0 exactly when θ > θ_j. P_q → 0 uniformly away from 2πℤ and has integral 2π over a period, so
+  the integral tends to 2π or to 0.
+- **Image of G_0.**
+  - G_0(θ_j−) = π((2L−1)j + 1) + π(j − 1) = 2πLj, so the jumps cover [2πLj, 2πLj + π]. These intervals are disjoint because
+    L ≥ 1, and G_0(2π) = 2π(m + M).
+  - The hypothesis gives LM ≤ m + M − 1. So the M jump intervals contain exactly M of the m + M translates Ī + 2πk lying in
+    [0, 2π(m+M)], and the other m translates are disjoint from them.
+  - Since G_0 has slope v, the preimage has measure m|I|/v.
+- **Limit step.** If θ ≠ θ_j and G_0(θ) lies outside the closed set Ī + 2πℤ, then G_d(θ) ∉ I + 2πℤ for all small d. Apply
+  the reverse Fatou lemma along any sequence d_n → 0 (the integrands are bounded by 1 on a finite measure space). This gives
+  limsup ν_1(I) ≤ m|I|/v, and m/v = 2/(2 + μ).
+
+**Numerical test.** My own code uses two independent methods:
+
+- (a) exact PL bin masses with B = 1024 and B = 64, J = 2²⁰ (d ≥ 10⁻⁴) or 2²² (d < 10⁻⁴), each repeated at 2J;
+- (b) the pointwise density ψ(y) = Σ_k 1/G_d'(θ_k), summed over the m + M solutions of G_d(θ) = y + 2πk. The solutions are
+  found by bisection on the increasing branch, and ψ is minimized over a grid of y.
+
+Method (a) with B = 1024 agrees with (b) to 10⁻⁵; with B = 64 the agreement is within 10⁻⁴. The table gives the values from
+method (b).
+
+| (m, M, L) | μ/(2+μ) | 1 − X_d(1), d = 10⁻² | d = 10⁻⁴ | d = 10⁻⁶ |
+|---|---|---|---|---|
+| (200, 10, 5) | 0.02439 | 0.00146 | 0.02354 | 0.02438 |
+| (200, 20, 1) | 0.04762 | 0.00047 | 0.04570 | 0.04760 |
+| (100, 30, 3) | 0.13043 | 0.02350 | 0.12784 | 0.13041 |
+| (50, 50, 1) | 0.33333 | 0.07056 | 0.32842 | 0.33328 |
+| (10, 3, 2) | 0.13043 | 0.10698 | 0.13017 | 0.13043 |
+| (3, 5, 1) | 0.45455 | 0.40934 | 0.45407 | 0.45454 |
+| (1, 1, 1) | 0.33333 | 0.32455 | 0.33324 | 0.33333 |
+| (1, 3, 1) | 0.60000 | 0.57221 | 0.59972 | 0.60000 |
+| (2, 7, 1) | 0.63636 | 0.57205 | 0.63569 | 0.63636 |
+
+- **Convergence.** In every case 1 − X_d(1) increases to μ/(2+μ) as d decreases. At d = 10⁻⁶ it is within 6·10⁻⁵ of the
+  limit, and to the digits computed it never exceeds it. For d ≤ 10⁻⁴ the density is smallest at G_d ≈ π/2 mod 2π, in the
+  middle of (0, π).
+- **Profile.** For (10, 3, 2) and (50, 50, 1) at d = 10⁻⁶, the 16-bin profile of ν_1 equals m/v on (0, π) and (m + M)/v on
+  (π, 2π) to 10⁻⁴, except in the bins next to 0 and π.
+- **What this shows.** The liminf in Proposition 3.4 is in fact a limit, equal to μ/(2+μ) and approached from below. This is
+  consistent with the "− ε" in Remark 3.3(iii).
+- **The hypothesis is sufficient but not necessary.** (10, 5, 3) and (10, 4, 4) violate it. There the angles that wrap past
+  2π move every jump onto (π, 2π) mod 2π, and the limit is again μ/(2+μ). For (4, 4, 3) the jumps split evenly between the
+  two half-circles, and the deficiency tends to 0. The statement needs no change.
+
+### Other changed passages: all correct
+
+- **Abstract.** "non-constant" now matches Theorem A.
+- **§1.1.** The quoted Theorem 1.1 and the two sentences after it agree verbatim with p. 2 of arXiv:math/0410341v1
+  (Section 1, "Main results").
+- **§1.2.** "κ*(ρ) < 1 for every ρ ∈ (0, 1)" is correct.
+- **§1.3.** The new sentences on averaging are accurate. The mean of log(n(Ks)/n(s/K)) over an interval of log s telescopes,
+  so it is at most about 2ρ log K over long ranges, while the ratio itself can have a large mean. N1 below concerns an older
+  phrase in this paragraph.
+- **§1.4.**
+  - *[MR].* I read Theorem 1 of [MR] in the original. With L = 1 and c_1 = 1 it gives |zF'/F| ≥ βn(r) on a set U_r. Here
+    m(U_r) > ((1 − β)/(7M₀(ρ + 1)))², for r in a set of lower logarithmic density at least 1 − 3/M₀ (any M₀ > 3), and for
+    any finite order. The sentence in the paper is accurate.
+  - *[ZK].* The sentence matches the zbMATH review (Zbl 1362.30039). The paper studies how strongly regular growth of
+    order-zero functions relates to the angular density of zeros and to regular growth of log|f| and arg f in L^p[0, 2π],
+    p ≥ 1.
+  - The rewording "Only the explicit bound (B) is new" is fine.
+- **References.**
+  - [MR], Pacific J. Math. 174 (1996), no. 1, 195–214, matches the DOI metadata (10.2140/pjm.1996.174.195).
+  - [ZK], Math. Notes 100 (2016), no. 3–4, 380–390, matches the DOI metadata (10.1134/S0001434616090042). The Russian
+    original is Mat. Zametki 100 (2016), no. 3, 363–374.
+  - Authors and titles are exact.
+- **Lemma 2.1.** [Le, Lecture 4, Section 4.2] is "The Hadamard theorem" (p. 26), in Lecture 4, "Factorization of entire
+  functions of finite order", according to the book's table of contents.
+- **(H3).** The Tonelli identity H(T) = m + Σ_k min{1, T/|a_k|} = n(T) + TΣ_{|a_k|>T}|a_k|⁻¹ is correct. It removes the need
+  for n(R)/R → 0.
+- **§4.1 and the proof of Corollary 1.2.** "For these formulas" is correct. The proof of Corollary 1.2 now adopts O1: κ = 0
+  is admissible.
+- **Remark 5.3(iii).**
+  - The rephrasing adopts O2.
+  - The flat-disc radii 0.43, 0.39 and 0.36 against e^{−Γ} ≈ 0.061 agree with my independent values 0.4320, 0.3873 and
+    0.3603, and with the output of `flat_discs.py`.
+  - The maximum principle justifies the bisection.
+- **§6.** The descriptions of the scripts and configurations match the code. The equispaced cases are now included (O5).
+- **§7.**
+  - The cage values are 4.01·10⁻⁸ and, for (16000, 0.05), 2.7–3.9·10⁻¹² ("below 10⁻¹¹", O3).
+  - "σ < e^{−Γ} < e^{−0.92/ρ}" follows from Γ ≥ 0.92067/ρ in §5.
+  - The restated missing lemma (ii), in terms of the local growth rate γ, is a coherent heuristic.
+
+### Compilation, metadata, writing rule
+
+- **Compilation.** Three pdflatex passes in `/tmp` give no errors, no warnings, no overfull or underfull boxes, no undefined
+  references and no "??", and 13 pages. The extracted text is identical to that of the shipped `main.pdf`.
+- **Metadata.** For both PDFs, Title is the paper title, Author is "Curated by Paata Ivanisvili", and Creator and Producer
+  are empty. The author line is unchanged.
+- **Writing rule.** Company names occur in `main.tex` and the PDF only in the single acknowledgment line before the
+  bibliography. There are none in `code/` or in the PDF metadata.
+
+### Remaining optional points (no revision required)
+
+- **N1 (pre-existing).** §1.3 says "The ratio M/N' is at most n(Ks)/n(s/K) − 1". N' counts |a_k| < s/K, while n counts
+  |a_k| ≤ s/K. So this is an equality when s/K ∉ E, and false (M/N' is larger) when zeros lie on {|z| = s/K}. Writing
+  "equals n(Ks)/n(s/K) − 1 when no zero lies on {|z| = s/K}" would be exact, as in the proof of Lemma 4.1.
+- **N2.** Remark 3.3(iii) refers to "the examples of Table 1 with d = 10⁻⁴". Four of the five equispaced cases also have
+  d = 10⁻⁴ (not shown in the table), and their ratios are much larger. "The aligned examples" would be unambiguous.
+
+### Final verdict
+
+**PASS.** Both required changes are made correctly. Proposition 3.4 gives a correct and complete proof of the sharpness
+claim, and the numerics confirm it. I found no new error in the changed passages or in the two new references.
