@@ -315,3 +315,98 @@ The paper's claims lie within what the record marks VALID, and the record's fixe
 Two further points are consistent with the record:
 - The record's independent constant $c_*\approx1.2\cdot10^{-4}$ is larger than the paper's $6.64\cdot10^{-6}$, so the paper's claim is the weaker one.
 - The record's unverified claim $C_p\asymp\sqrt p$ is not made in the paper; Remark 9.3(a) says the order is unknown.
+
+## Re-review
+
+- **Date.** 2026-12-06, second round.
+- **Revised files.** `main.tex` (832 lines, md5 68ca4122…); `main.pdf` (19 pages, md5 1e74e85c…); `code/check_thmB.py` and `code/check_thmB_output.txt`. The writer's notes are in `REVISIONS.md`.
+- **Method.** I diffed the revised `main.tex` against the version audited above (a byte-identical copy kept in `/tmp`) and read every changed passage in context. The other paper audit was not read. Line numbers below refer to the revised file.
+
+### Required items
+
+All six required changes have been made, and each is correct.
+
+**R1(a), §1.1, lines 62 and 68: done.**
+- Line 68 now says that the quoted problem concerns $\mathcal G(x)=B(x,x)$, because the manifold of [PZ1] consists of solutions of that model. I checked this against the [PZ1] source: there $Q(u)=B(u,u)$, with $B$ bounded, symmetric and bilinear.
+- Line 68 also says that this map satisfies (NZhyp) on all of $\mathbb H$ only if $\mathcal G\equiv0$, so [NZ, Theorem 1.3] applies only to solutions of small supremum norm. The proof is correct: $z\mapsto D\mathcal G(z)=B(z,\cdot)+B(\cdot,z)$ is linear, and a linear map with bounded norm on all of $\mathbb H$ vanishes. Then $B$ is antisymmetric, so $B(x,x)=0$.
+- Line 62 now says that only the bound on $D\mathcal G$ fails away from $0$. That is also correct, since $\mathcal G(0)=0$, $D^2\mathcal G$ is constant, and the higher derivatives vanish.
+- The old claim that every bounded solution of the bilinear model is smooth is gone from the whole file.
+
+**R1(b), line 78: done.** "That problem concerns a fixed smooth nonlinearity, the bilinear model, …" is correct. The appended scaling sentence is correct, because $D\mathcal G_\lambda(u)=D\mathcal G(u/\lambda)$ and $D^l\mathcal G_\lambda(u)=\lambda^{1-l}D^l\mathcal G(u/\lambda)$.
+
+**R1(c), §12, line 774: done.** The new item "The bilinear model" asks the question for a fixed $B$.
+- It now explains correctly why the question is trivial for the class (NZhyp) as a whole. The example works: $x(t)=Me^{-t}e_0$ solves the equation for $\mathcal G\equiv0$ and $A=\operatorname{diag}(2^{-n})$. Its norm is $\|x\|_{H^1(0,\infty)}=M$ exactly, since $\|x\|_{L^2}^2=\|x'\|_{L^2}^2=M^2/2$.
+- The old "Large solutions" item has been merged into this one, and the result is consistent with §1.1.
+
+**R1(d), §1.5, line 170: done.** The hypotheses stated for [Iv2, Theorem A] now match that theorem exactly (lines 88–101 of its source): $\mathcal G\in C^\infty$ satisfying (NZhyp), plus Cauchy estimates for $l\ge2$ on a closed ball containing $x(t)$ for almost every $t$.
+
+**R2, line 172: done.** [NZ, Lemma 2.3] is now attributed to part (b) only.
+
+**R3, bibliography line 819: done.** The [PZ2] entry now reads J. Math. Anal. Appl. 475 (2019), no. 1, 190–202, which matches Crossref.
+
+### Other changed passages
+
+I found no new error in any of them.
+
+**Front matter.**
+- The new final sentence of the abstract is accurate.
+- The MSC code 42A45 is the right one.
+
+**§1.**
+- **Line 127.** The new pointer to the comment after Lemma 2.9 is fine. The sentence introducing Proposition D now says it "follows from the arguments of the companion paper [Iv1]", which is accurate.
+- **Line 150.** The text now separates the fixed-$A$ bound from its uniformity in $A$; both statements are correct.
+- **Line 154.** The sharpness claim for [NZ, Remark 1.4] with $r=1$ is correct.
+  - A $C^1$ map with $\mathcal G(0)=0$ and $\sup\|D\mathcal G\|\le\frac14$ is $\frac14$-Lipschitz, so Lemma 2.9 gives $H^1_{\rm loc}$ solutions.
+  - Corollary 10.3 with $\gamma\le\frac14$ gives a solution that is not Lipschitz.
+- **Line 170, multiplier citations.**
+  - [PZ2, §1] (source line 490), [Z1, Lemma 1.3] ("$<\infty$ for $1<p<\infty$, but not for $p=1,\infty$") and [NZ, §5] all state both the boundedness and the two failures.
+  - [PZ1, §4] gives the boundedness, and [PZ1, Example 4.7] the failure at $p=\infty$.
+  - The duality step is correct. The adjoint symbol is $(-i\omega A+I)^{-1}=m_{-A}(\omega)$, and time reflection $R$ gives $RT_AR=T_{-A}$. So unboundedness of $T_A$ on $L^\infty$ implies unboundedness of $T_{-A}$ on $L^\infty$, and hence unboundedness of $T_A=T_{-A}^*$ on $L^1$.
+- **Line 172, novelty list.** Accurate.
+
+**§2.**
+- **Line 204, new remark after Lemma 2.2.** The argument that $g(t)\to0$ is automatic is correct. The chord condition and $x\to0$ give a limit $g_\infty$, and $(Ax)'\to g_\infty$. Then $\langle Ax(t),g_\infty\rangle\ge\frac12\|g_\infty\|^2t-C$ for large $t$, which contradicts $Ax(t)\to0$ unless $g_\infty=0$.
+- **Line 289, new comment after Lemma 2.9.** It quotes [NZ, Remark 1.2] and its footnote sketch accurately. It also states correctly that the paper uses Lemma 2.9 only for $\gamma\le\frac14$.
+
+**§3, line 386: Remark 3.4(a).** The restricted ranges are correct. For $y(t)=x(t+1-t_0)$, the bound (iv) needs $t_0-h\ge0$, that is, $h\le\min\{\frac12,t_0\}$; the bound (v) holds for $t\ge0$.
+
+**§8.**
+- The renaming to $N_0$ is complete: $N_0$ now appears only in §8, and $A_0$ only in §4.
+- The paragraph after Lemma 8.2 (line 570) is correct apart from one wording point; see optional item 1 below.
+
+**§12, line 776: "Intermediate regularity".**
+- The question is now well posed and non-trivial.
+- The $C^1$ case is settled by Corollary 10.3.
+- The $C^2$ case is correctly stated as conditional on [NZ, Remark 1.4], which NZ indeed state without a separate proof.
+
+**`code/check_thmB.py`.**
+- Only the docstring and the printed label changed.
+- I reran it in `/tmp`, and it reproduces the committed output exactly.
+- The old and new outputs differ only in the four labels, which now read $\frac87a=0.5714$, as in §7 and Lemma 4.2.
+- The other scripts and outputs are unchanged.
+
+### Compilation and form
+
+**Compilation.**
+- Three pdflatex passes in `/tmp/audit_nsd1/build2`: "Output written on main.pdf (19 pages, 501251 bytes)".
+- The log has no warnings, no overfull or underfull boxes, and no undefined references.
+- All fonts are embedded.
+- The text of the rebuilt PDF is identical to the committed `main.pdf`.
+- Every `\ref`, `\eqref` and `\cite` resolves, and every bibitem is cited.
+
+**Metadata.**
+- Title is the paper title, and Author is "Curated by Paata Ivanisvili".
+- Creator, Producer, Subject and Keywords are empty.
+- Page count is 19.
+- The author line on page 1 is unchanged.
+
+**Writing rule: compliant.** I scanned `main.tex`, the PDF text, `code/` and `REVISIONS.md`. The only match is the prescribed acknowledgment sentence (line 781), which is still the last text before the references.
+
+### Optional (not blocking)
+
+1. **Line 570.** "For each fixed $A$, … and its failure for $p=\infty$ in [PZ1, Example 4.7]" can be read as asserting the failure for every $A$. That is false: $T_0=I$, and $T_A$ is bounded on $L^\infty$ whenever $A$ is boundedly invertible. Suggested wording: "…and its failure for $p=\infty$, for a particular diagonal $A$, in [PZ1, Example 4.7]". Line 170 already says "in general".
+2. **Line 78.** This sentence is unchanged, but it sits in a revised paragraph. "for Lipschitz nonlinearities, bounded decaying solutions are $H^1$ in time" holds for constants $\gamma\le\frac14$ (Lemma 2.9), not for every Lipschitz constant. For $\gamma=1$, the choice $A=0$, $\mathcal G=\mathrm{Id}$ admits every bounded measurable solution. Suggested wording: "for Lipschitz nonlinearities with constant at most $\frac14$".
+
+### Final verdict (re-review)
+
+**PASS.** All required changes have been made correctly, the other revised passages contain no new errors, and the paper compiles cleanly to 19 pages with correct metadata. The two optional wording points above do not affect any result.

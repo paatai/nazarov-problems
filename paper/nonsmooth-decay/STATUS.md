@@ -125,3 +125,4 @@
 - 2026-12-06 13:22 PT: revisions applied (REVISIONS.md); main.tex 832 lines, main.pdf 19 pages, clean log. Awaiting confirmation by
   both auditors.
 - 2026-12-06 13:23 PT: revisions applied (REVISIONS.md); confirmations requested from audit 1 (bc-a7a9f7e9…) and audit 2 (bc-bf630e22…).
+- 2026-12-06 13:28 PT: audit 1 re-review: **PASS** (two optional wording points, l. 570 and l. 78). Awaiting audit 2's confirmation.
