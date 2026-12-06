@@ -50,7 +50,7 @@ only. N2, N3 open; constructor B running.
 - Fixes F1–F5 (minor): ⊊-reading constant (304/3)Q + 6T' (or (160/3)Q + 3T' + 24√(QT')); corrected table; two cosmetic constant/wording fixes;
   optional: all eight truth patterns of ((1.1), (T0-1), (T0-2)) occur.
 
-## Verdict, round 2 (2026-12-06 11:55 PT)
+## Verdict, round 2 (2026-12-06 11:48 PT)
 - **VERIFIED (hostile + blind): the five NTV conditions are NOT independent** — Theorem 1 and its mirror; the list reduces to (1.1), (T0-1), (T0-2),
   which are mutually independent (round-1 verified examples). With round 1, problem N005 (P011-Q2) is answered (negatively).
-- Hostile only, under a blind check launched 11:55 PT: the five extra realised cells (E1, E1', unions) and the §3 reductions of (N3).
+- Hostile only, under a blind check launched 11:50 PT: the five extra realised cells (E1, E1', unions) and the §3 reductions of (N3).

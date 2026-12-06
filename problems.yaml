@@ -116,6 +116,8 @@ problems:
   - weights
   openness_file: catalog/openness/A1_bellman.md
   target: five-conditions
+  recorded: 2026-12-06 11:48 PT
+  recorded_commit: ed15372
 - id: N006
   slug: are-the-green-potential-sufficient-conditions-fo
   title: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
