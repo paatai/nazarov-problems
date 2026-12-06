@@ -5,7 +5,7 @@ Sources read: `targets/ROLES.md`; `NOTE.md` §§1–3 only; the companion paper 
 §6: Palm expectations, Lemma `meas`, Lemma `mtp`, Proposition `palm`). **Not opened:** `paper/gradient-curve-tail/`,
 `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction*.md` (other than this file), `AUDIT.md`, any code in the target.
 Consequently no line-by-line comparison with the written proof was possible; the verdict below is on the *claim* (and on the
-route suggested in the task message). Scratch code: `/tmp/br3/` (not saved in the repository).
+route suggested in the task message). Scratch code: `/tmp/br3/` (not saved in the repository). Status: COMPLETE (2026-12-06, about 35 minutes).
 
 **Verdict: VALID.** The claim holds, with room: for every K >= 9, P{Dep(a_0) > K} >= e^{-2K}/347, and
 P{Dep(a_0) > K} >= e^{-2K}/15.02 for K >= 10.57. The exponent **2** is correct and sharp: an independent elementary argument gives
@@ -242,20 +242,20 @@ and 2800 times below the companion upper bound.
 **(f) Direct check of the Palm identity (P) for this functional.** `palm_check.py`: GEF with xi_0..xi_140; descend from 0
 along the trajectories of V = z|f|^2 - f conj(f') (= |f|^2 (-grad U), same oriented curves) with unit-speed RK4,
 h = min(0.01, 0.3|f/f'|), until |f/f'| < 1e-6; Newton-polish a_0; Taylor coefficients of T_{a_0} f by a 256-point FFT on
-|zeta| = 1; then the same Dep routine. n = 11000 (0 failed descents; max |a_0| = 2.53, median 0.73), compared with the
-size-biased MC of (d):
+|zeta| = 1; then the same Dep routine. n = 14000 (two seeds; 0 failed descents; max |a_0| = 2.53, median 0.74), compared
+with the size-biased MC of (d):
 
 | quantity | direct (T_{a_0} f) | size-biased g |
 |---|---|---|
-| E\|(T_{a_0}f)'(0)\|^2 = E\|f'(a_0)\|^2 e^{-\|a_0\|^2} | 2.009 +- 0.014 | 2 (exact; unbiased law would give 1) |
-| P{rho = 1/2} | 0.6916 | 0.6890 |
-| P{Dep > 1} | 0.4332 +- 0.0047 | 0.4362 +- 0.0029 |
-| P{Dep > 2} | 0.0924 +- 0.0028 | 0.0944 +- 0.0017 |
-| P{Dep > 3} | 0.0131 +- 0.0011 | 0.0139 +- 0.0007 |
-| Dep quantiles 5/25/50/75/95% | 0.187 0.551 0.886 1.472 2.274 | 0.197 0.552 0.890 1.475 2.288 |
+| E\|(T_{a_0}f)'(0)\|^2 = E\|f'(a_0)\|^2 e^{-\|a_0\|^2} | 1.997 +- 0.012 | 2 (exact; unbiased law would give 1) |
+| P{rho = 1/2} | 0.6875 | 0.6890 |
+| P{Dep > 1} | 0.4379 +- 0.0042 | 0.4362 +- 0.0029 |
+| P{Dep > 2} | 0.0951 +- 0.0025 | 0.0944 +- 0.0017 |
+| P{Dep > 3} | 0.0138 +- 0.0010 | 0.0139 +- 0.0007 |
+| Dep quantiles 5/25/50/75/95% | 0.192 0.553 0.894 1.479 2.292 | 0.197 0.552 0.890 1.475 2.288 |
 
-Two-sample KS on Dep: D = 0.0058, p = 0.95; on |(T_{a_0}f)'(0)| vs size-biased |xi_1|: p = 0.81. So (P), including the
-|xi_1|^2 size bias, is confirmed for this functional.
+Two-sample KS on Dep: D = 0.0056, p = 0.92; on |(T_{a_0}f)'(0)| vs size-biased |xi_1|: D = 0.0057, p = 0.92. So (P),
+including the |xi_1|^2 size bias, is confirmed for this functional.
 
 ## 8. Verdict and issue list
 

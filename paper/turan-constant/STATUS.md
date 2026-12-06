@@ -81,3 +81,6 @@ script was not re-run.
 ## Audits
 - 2026-12-06 14:07 PT: paper audit 1 (bc-5896408b…) and paper audit 2 (bc-151ea5d2…) launched; both asked to check the writer's new O(σ⁴) proof
   (Remark 5.1) and Proposition H's certification.
+- 2026-12-06 14:51 PT: paper audit 2: PASS WITH MINOR REVISIONS (all results reproduce). Required: add the Makai–de Bruijn sharp power-sum constant
+  (reported in [Ge]): A_n < 2e for all n and A_3 = 2√2 — fix the 'best known bounds' statements (l. 100, 130, 324, 328, 582) and Appendix A; quote
+  Satz VII with m ≥ −1 (l. 629). For the revision: re-examine the novelty claims for small n (A_2 = 2) in the light of Makai–de Bruijn.

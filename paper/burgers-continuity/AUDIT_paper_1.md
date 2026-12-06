@@ -343,7 +343,7 @@ All three regions and all constants are correct.
   - Author: exactly `Curated by Paata Ivanisvili`.
   - Creator and Producer: empty.
   - On `PTEX.Fullbanner` see O7.
-- **Writing rule.** A search of `main.tex`, `STATUS.md`, `code/` and the PDF text for company or AI-lab names finds only the acknowledgment line (l. 603): "This work was done with Grok Bot and Cursor agents." The author line is exactly "Curated by Paata Ivanisvili", with no affiliation or e-mail. The only "University" in the PDF is in the [Res95] reference.
+- **Writing rule.** A search of `main.tex`, `STATUS.md`, `code/` and the PDF text for company or AI-lab names finds only the single permitted acknowledgment line (l. 603), which has the prescribed wording. The author line is exactly "Curated by Paata Ivanisvili", with no affiliation or e-mail. The only "University" in the PDF is in the [Res95] reference.
 
 ### 6. Independent numerical check (`/tmp/audit1_build/indep_check.py`)
 
