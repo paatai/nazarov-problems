@@ -89,7 +89,7 @@ The paper presents Section 7 with complete proofs, and I re-derived all of them.
 
   > No example is given there. By Corollary~\ref{cor:B}, such an example exists if and only if one of the undecided sets $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$ is a fail-set.
 
-- **O4 (related work).** [VV] remarks in its introduction, citing a Bellman-function argument of Nazarov and Volberg, that (1) and (2\(_u\)) together are not sufficient. In the paper's notation this means (1.1) with one Carleson-type condition. Theorem C gives explicit pairs with the exact fail-sets \(\{1.3,\Tone... \}\)-type patterns \(\{1.3,\mathrm{T2}\}\) and \(\{1.2,\mathrm{T1}\}\). Suggested sentence for Section 1.3:
+- **O4 (related work).** [VV] remarks in its introduction, citing a Bellman-function argument of Nazarov and Volberg, that (1) and (2\(_u\)) together are not sufficient. In the paper's notation this means (1.1) with one Carleson-type condition. Theorem C gives explicit pairs with the exact fail-sets \(\{1.3,\mathrm{T2}\}\) and \(\{1.2,\mathrm{T1}\}\). Suggested sentence for Section 1.3:
 
   > It is remarked in~\cite{VV} that \eqref{c11} together with one of \eqref{c12}, \eqref{c13} is not sufficient; Theorem~\ref{thm:C} gives explicit pairs with fail-sets $\{1.3,\Ttwo\}$ and $\{1.2,\Tone\}$.
 

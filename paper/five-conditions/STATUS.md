@@ -118,3 +118,7 @@ text. No third-party paper sources are stored here; the arXiv PDF and its text e
 - 2026-12-06 12:53 PT: paper audit 1 (bc-340dfa7f…) and paper audit 2 (bc-9f9e8f36…) launched. They are asked to verify exactly the remarks with
   fewer independent checks: 'On the constant' (κ ≥ 27/34, α ≥ 4), rem:V (i) (strict-reading counterexample), rem:N3prime, rem:N3.
   The strict-reading constant (160/3)Q + 24√(QT) + 3T of Theorem A was derived independently by the round-2 hostile audit and blind reconstruction.
+- 2026-12-06 13:24 PT: paper audit 1: PASS WITH MINOR REVISIONS (mathematics checked by hand and exact code, incl. Remarks 3.4 and 7.6(i)).
+  Required: R1 split the NTV entry (arXiv preprint vs journal; pinpoints to the preprint); R2 fix 'integer translations preserve the dyadic
+  grid' (they preserve dyadic intervals of length ≤ 1 only); R3 cite the Vasyunin–Volberg / Nazarov–Volberg partial result and mark NTV's
+  insufficiency claim unproved; R4 rename T′ in Corollary 3.3. To be applied with audit 2's list.
