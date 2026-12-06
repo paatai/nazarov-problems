@@ -278,3 +278,143 @@ The numbers quoted in Sections 6 and 7.4 match the outputs:
 - The author line appears on the title page and in the running heads.
 
 **Writing rule.** I ran a case-insensitive search for company, laboratory and product names and e-mail domains over `main.tex`, `STATUS.md`, `code/*` and the PDF text. The only hit is the prescribed acknowledgment line, which appears once, at the end of the text. The other matches were false positives: the subscript "a_I" in the PDF text, and a generic phrase in `STATUS.md` that names no company.
+
+## Re-review
+
+Date: 2026-12-06. Re-checked: the revised `main.tex` (758 lines), `main.pdf` (15 pages) and `code/`, using `REVISIONS.md` and the full diff against the copy of `main.tex` I audited. I did not open the other audit; `REVISIONS.md`, which summarizes the requests of both audits, was read as instructed. All scratch work is in `/tmp/audit2/`, run single-threaded.
+
+### Re-review verdict
+
+**PASS**
+
+Both required changes are made correctly. The sharpened Remark 3.4 and the repaired gluing argument are correct, and no changed passage introduces an error. The build and the metadata are clean. Three optional wording points are listed at the end; none is needed for acceptance.
+
+### R1 (NTV citation): resolved
+
+The entry is split into [NTV97] (arXiv:math/9711209, 1997) and [NTV99] (J. Amer. Math. Soc. 12 (1999), no. 4, 909–928, journal only).
+
+- Every preprint locator now cites [NTV97]: Theorems 0.2, 0.3, 3.1, 3.2, Lemma 3.3, Sections 1 and 7, (3.1), (7.1)–(7.3), the Remark after Theorem 5.1, and Section 10, item 2, p. 35.
+- [NTV99] carries only journal locators: Sections 2, 2.1, 4, 4.3 and 5 (p. 926).
+
+I checked every journal locator against an archived copy of the published article (20 pages, pp. 909–928):
+
+| Claim in the paper | Published article |
+|---|---|
+| Quotation at [NTV99, Section 5, p. 926] | "5. Concluding remarks" begins on p. 926. The three quoted sentences are verbatim. The first one ends a paragraph and the other two open the next. |
+| (1), (2\(_w\)), (2\(_v\)) of Section 4 are (1.1)–(1.3) up to constant factors when \(a_J=1\) | They are stated on p. 924, in the proof of the Section 4 theorem. The journal's Haar functions are \(L^\infty\)-normalized, so its \(\Delta_J\) is half of the paper's \(\Delta_I\), and (1) reads \(\langle w\rangle_I\langle v\rangle_I\le4Ca_I^{-2}\). |
+| Section 2 states the testing conditions with full test functions | Section 2 (p. 914) states \(\int_I\lvert T_0(w\chi_I)\rvert^2v\le C\int_Iw\) and its dual, and recalls Sawyer's original form with integrals over \(\mathbb R\). This also supports the new sentence in Remark 2.3(ii). |
+| (T1), (T2) are the relaxed forms of Section 2.1 | Section 2.1 (p. 915) defines the truncated operator \(T_0^{(I)}\) and condition 1′, which it calls "just a slightly relaxed Sawyer's condition 1". |
+| \(\widetilde T_0\) of Section 4.3 corresponds to \(T_0\) when \(a_J=1\) | On p. 926, \(\widetilde T_0f=\sum_J a_JA^{(w)}_JA^{(v)}_J\langle f\rangle_J\chi_J\) with \(A^{(w)}_J=\Delta_Jw/\langle w\rangle_J\). The coefficients are signed, although Section 5 calls it an operator with positive kernel. So "corresponds" is the right word. |
+
+The new statements about the preprint also hold:
+
+- **(7.1), (7.3)** (source lines 1709–1754). The discrete Laplacians of \(M\) and \(N\) are \(\lvert J\rvert^{-1}\langle w\rangle_JK_J\alpha_J\) and \(\lvert J\rvert^{-1}\langle v\rangle_JK_J\alpha_J\). So the exact factor \(K_J+m_J\) of Lemma 2.1 "appears as \(K_J\)".
+- **Theorem 3.1** (proof at lines 772–815). The proof begins "Let \(v\in A_\infty\). Then (see [FKP]) we have (3.1)". After that it uses only (3.1), Lemma 2.1 and (1.2). So "uses \(A_\infty\) only through the summation condition (3.1)" is accurate, and the conclusion drawn in Remark 5.3(i) follows. Section 1 of the preprint attributes this kind of estimate to "[FKP] or [B]".
+- **Section 1** (line 504). It says "In general this is not the case" with no proof and no example, as the new Remark 5.3(ii) states.
+- **[VV].** Its introduction is "§0". Its operator is \(M_{\sqrt v}T_0M_{\sqrt u}\), so its condition (2\(_u\)) is the paper's (1.2), and the new sentence "(1.1) and (1.2) together do not suffice" is accurate. The only Nazarov–Volberg item in its reference list is J. Anal. Math. 87 (2002), 385–414, which is the new [NV] entry.
+
+### R2 (stale code labels): resolved
+
+- No file in `code/` contains "under verification".
+- `check_identities.py` prints `== Section 7: identities`.
+- `check_section7.py` (formerly `check_pending.py`) begins "Checks for Section 7."
+- Neither `main.tex` nor `code/` refers to `check_pending`. `STATUS.md` and `REVISIONS.md` mention it only as history.
+
+I copied `code/` to /tmp and reran all four scripts, one thread each. Every output is byte-identical to the shipped file:
+
+| Script | Runtime | Output |
+|---|---|---|
+| `check_identities` | 5 s | byte-identical |
+| `check_examples` | 6 s | byte-identical |
+| `check_section7` | 8 s | byte-identical |
+| `check_theorem1` | 52 s | byte-identical |
+
+Compared with the first-round outputs, the changes are exactly those that `REVISIONS.md` describes:
+
+- `check_examples.txt` is unchanged.
+- `check_identities.txt` differs only in the Section 7 header and the Corollary 3.3 label.
+- In `check_theorem1.txt` the random-tree part is unchanged. The extremal-family lines now say where the supremum is attained, and the window check of Remark 3.4 is new.
+- `check_section7.txt` differs from the old `check_pending.txt` only in Part 3. It adds the comparison of \(1/\varepsilon\) with \(1+\sqrt{2V}+4V\) (False at \(\varepsilon=\frac12\); True at \(\frac1{10}\), \(10^{-3}\) and \(10^{-6}\)) and the note on \(\varepsilon<1/(5+\sqrt2)\).
+
+### Remark 3.4 (sharpened): correct
+
+**By hand.** Each step of the remark is right:
+
+- \(b_{J_k}=\varepsilon+2^k\) for all \(k\le n\), including \(k<0\), and \(\Delta_{J_k}w=2^{k+1}\) for \(k<n\).
+- \(P_{J_{-j}}=2^{-j}\cdot4(2^n-2^{-j})\), which gives the displayed formula.
+- The list of values of \(s_I\) is complete, so \(Q=(1-c)(2^n+\varepsilon)\).
+- \(M_I/b_I=8c^22^n/(\lvert J_k\rvert b_{J_k})\), with \(\lvert J_k\rvert b_{J_k}=1+2^{-k}\varepsilon\ge1\).
+- The limits are right, and so are the minimizer \(c=\frac19\), the value \(\frac{136}{27}\), the limit \(\frac{27}{34}\), and \(\alpha\ge4\) from \(c=0\).
+
+In Theorem A, \(T\) is the (T1) constant, so bounding \(M_I/b_I\) is all that is needed; the (T2) side happens to give the same maximum. The order of limits is also right. For fixed \(\varepsilon\) the lower bound tends to \(0\) as \(j\to\infty\), so \(\varepsilon\to0\) must be taken first, as the text does. This still gives \(\frac{27}{34}\) for every fixed \(n\ge2\).
+
+**Exact check.** I used my own library, which evaluates every quantity from the definitions (`test_rr34.py`, log `rr_34.log`). The window \([0,2^m)\) is rescaled to \([0,1)\). This is legitimate because all normalized quantities are invariant under dilation. With \(\varepsilon=2^{-30}\), the following hold exactly:
+
+- \(P_{J_k}/b_{J_k}=4(2^n-2^k)/(1+2^{-k}\varepsilon)\) for all \(-m\le k\le n\). This includes the displayed formula at \(J_{-j}\) for \(0\le j\le m\).
+- \(P_J=0\) for every \(J\) other than the \(J_k\) with \(k<n\).
+- \(Q=(1-c)(2^n+\varepsilon)\) and \(T=8c^22^n/(1+2^{1-n}\varepsilon)\).
+
+The suprema over each window:
+
+| \(c\) | \(n\) | \(m\) | Supremum of the ratio over the window | Attained at |
+|---|---|---|---|---|
+| 1/9 | 6 | 0, 3, 6, 8 | 0.781710, 0.792567, 0.793924, 0.794069 | \([0,2^m)\) |
+| 1/9 | 2 | 0, 6, 12 | 0.595588, 0.791016, 0.794066 | \([0,2^m)\) |
+| 0 (ratio to \(Q\)) | 2; 6 | 12; 8 | 3.999741; 3.999755 | \([0,2^m)\) |
+
+These match Section 6 and `check_theorem1.txt`. The closed forms also hold for \(c=\frac14\), \(c=\frac15\) and \(\varepsilon=1\). The local form of Theorem A holds at every node of every window with at most 10 levels.
+
+**Strictness.** In every case the ratio is strictly below \(4/(\frac{16}{3}(1-c)+24c^2)\le\frac{27}{34}\), and this holds for the whole family. Write \(A=\frac{16}{3}(1-c)\) and \(B=24c^2\). For \(k\le n-1\) we have \(2^{-k}\ge2^{1-n}\), so
+\[
+(1+2^{-k}\varepsilon)\Bigl[A(2^n+\varepsilon)+\frac{B\,2^n}{1+2^{1-n}\varepsilon}\Bigr]>(A+B)\,2^n>(A+B)(2^n-2^k).
+\]
+So \(\frac{27}{34}\) is approached but never attained, which is consistent with the closing sentence of the remark.
+
+### Remark 2.3(iv) and the repaired gluing argument (Lemma 4.2): correct
+
+**Remark 2.3(iv).** The increasing affine map \(\theta\) of \(J\in\mathcal D\) onto \(J'\in\mathcal D\) maps \(\mathcal D(J)\) onto \(\mathcal D(J')\). It preserves halves, averages and ratios of lengths. The normalized quantities depend only on these, so the claim holds in both readings.
+
+**Lemma 4.2.** Translation is now used only with \(J=[j,j+1)\) and \(J'=[0,1)\), which gives the lower bounds. If \(\lvert J\rvert\le1\), then \(J\) lies in a single unit interval, which is either a block or background. If \(\lvert J\rvert\ge2\):
+
+- Every unit interval has both averages equal to \(1\). So \(s_I=1\) when \(\lvert I\rvert\ge1\). When \(\lvert I\rvert\ge2\), both halves of \(I\) are unions of unit intervals, so \(\Delta_Iv=\Delta_Iw=0\).
+- Hence \(F_J=\sum_UF_U\) with disjoint supports, and \(b_J=b_U=\lvert U\rvert=1\). So \(P_J/b_J\), \(P^*_J/a_J\), \(M_J/b_J\) and \(N_J/a_J\) are exact averages of their values at the unit intervals \(U\subseteq J\).
+- The term of \(J\) itself vanishes, so the strict values at \(J\) are the same averages.
+- Each value at a unit interval is either a value of a block in the \(\subseteq\) reading or \(0\). For \(s\) the value is \(1\), which is at most \(C_{1.1}(\beta)\).
+
+This gives the upper bounds in both readings. The statement of the lemma is unchanged, so my first-round exact test of gluing (three blocks on \([1,4)\) inside \([0,8)\)) still applies.
+
+### Other changed passages: no new errors
+
+I classified every line of the diff. Most changes only replace the citation key NTV99 by NTV97 or change "realise" to "realize". No "realis" remains, the label `def:realize` resolves, and Table 1 changed only in spelling: left column 4/7/5, right column 9/7, in total 13 realized, 7 excluded and 12 undecided.
+
+The substantive changes are all correct:
+
+- **§1.1.** The locator sentence and the paragraph on the journal's five conditions (checked above).
+- **Remark 2.3(ii).** The new reference to [NTV99, Section 2] (checked above).
+- **Comparison remark.** The wording "heuristic computations".
+- **Corollary 3.3.** The added sentence "We did not try to optimize this constant".
+- **Proof of Corollary B.** The new citations.
+- **Remark 5.3(i)–(iii).** In (ii), "such an example exists if and only if one of \(\{\mathrm{T1}\}\), \(\{\mathrm{T2}\}\), \(\{\mathrm{T1},\mathrm{T2}\}\) is a fail-set" follows from Corollary B. Such an example is a pair whose fail-set is nonempty and contained in \(\{\mathrm{T1},\mathrm{T2}\}\).
+- **Remark 7.6(i).** Since \(1+\sqrt{2V}+4V<5+\sqrt2\) for \(V<1\), the strict reading of Proposition 7.5 fails for \(\varepsilon<1/(5+\sqrt2)\). The ratio is \(1/\varepsilon\), so no \(\psi\) that is bounded on \([0,1)\) works.
+- **§1.3.** The sentences on [VV], [NV] and [CHMPW].
+- **Part (iii) in Section 7.** The new citation order.
+- **Bibliography.** The data of the new entries [NTV97], [NTV99], [NV] and [CHMPW] are correct. There are 14 items, and the label width is set by `CHMPW`.
+
+### Build, metadata, writing rule
+
+- **Build.** Three LaTeX passes in /tmp, each with exit code 0. The log has no warnings, no overfull or underfull boxes and no undefined references. The result has 15 pages, and its text is identical to the shipped `main.pdf`; the two files also have the same size, 418063 bytes.
+- **Metadata.** Author is exactly "Curated by Paata Ivanisvili", and the title is the full title. Creator, Producer, Subject and Keywords are empty, and there is no embedded metadata stream. The author line appears on the title page and in the running heads.
+- **Writing rule.** I searched `main.tex`, `REVISIONS.md`, `STATUS.md`, `code/*` and the PDF text. The only company or product names are in the prescribed acknowledgment line, which appears once, at the end. The other matches were a false positive ("mathematical" in `REVISIONS.md`) and the names of open-source tools in the code and in `STATUS.md`, as in the first round.
+
+### Corrections to my first report
+
+- **O2.** The value 0.792567 is for the window \([0,8)\), not \([0,64)\); the window \([0,64)\) gives 0.793924. The correction in `REVISIONS.md` is right.
+- **O1.** My suggested sentence ("not bounded by any function of \(V\)") was too strong. Since \(V\to1\) as \(\varepsilon\to0\), a \(\psi\) that blows up at \(1\) is not excluded. The revised wording ("bounded on \([0,1)\)") is correct.
+- **Missed claims.** I missed two false claims: the maps \(t\mapsto2^jt+k\) preserve \(\mathcal D\) (old Remark 2.3(iv)), and integer translations preserve \(\mathcal D\) (old proof of Lemma 4.2). No conclusion depended on them, and the revision repairs both.
+- **Journal structure.** In R1, the journal's introduction and concluding remarks are numbered Section 0 and Section 5.
+
+### Optional wording points (not required)
+
+- **§1.1.** "Theorem, section, equation and page numbers of the work of Nazarov, Treil and Volberg refer to the arXiv preprint" literally conflicts with the explicit [NTV99, Section …] locators. Every locator carries its own key, so nothing is ambiguous. If desired, begin the sentence with "Unless~\cite{NTV99} is cited,".
+- **Remark 2.3(iv), last sentence.** "integer translations preserve only the dyadic intervals of length at most 1" is literally false for even translations: translation by 2 maps \([0,2)\) onto \([2,4)\in\mathcal D\). Only the positive statement is used. Suggested wording: `but an integer translation need not map longer dyadic intervals into $\D$: translation by $1$ maps $[0,2)$ onto $[1,3)\notin\D$.`
+- **Quotation.** The quotation joins two consecutive journal paragraphs. This is acceptable in a block quotation.

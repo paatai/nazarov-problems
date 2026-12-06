@@ -167,3 +167,5 @@ Run each script with `python3 <script>.py > <script>.txt` from `code/`. `check_t
 - 2026-12-06 13:57 PT: revisions applied (REVISIONS.md; NTV split into [NTV97]/[NTV99]; gluing repaired; [VV]/[NV]/[CHMPW] cited; Remark 3.4 sharpened;
   code relabelled and rerun). Confirmations requested from audit 1 (bc-340dfa7f…) and audit 2 (bc-9f9e8f36…), with explicit checks of the
   sharpened Remark 3.4 and the new citations ([NV] full text not accessed by the writer).
+- 2026-12-06 14:13 PT: audit 2 re-review: **PASS** (sharpened Remark 3.4 confirmed by exact code; gluing proof correct; journal quote verbatim,
+  p. 926, §5; scripts byte-identical). Awaiting audit 1's confirmation.
