@@ -1,0 +1,39 @@
+# Section 4: m-independent forms
+OK   (4.1) 324 <= s_1 (s_1 >= 2000)
+OK   (4.1) 16/7 + 1 < 4
+OK   (4.1) 4 * 500^3 = 5e8 <= 2^29 536870912.0
+OK   (4.6) sqrt(0.99) > 0.994 0.994987437107
+OK   (4.6) [audit fix] sqrt(0.99) < 0.99499, so only > 0.994 may be claimed
+OK   (4.6) L/4 = 81 s_1^2 = 2.025e7*16^m and n_m^2 = 1e12*16^m: ratio <= 2.025e-5
+OK   (4.6) sqrt(1 + 1/15 + 2.025e-5) < 1.033 1.03280536243
+OK   (4.7) 9000/(0.994e6) < 0.0091 0.00905432595573
+OK   (4.7) 1 + 0.0091 = 1.0091
+OK   Lemma 4.3 sqrt L = 9000*4^m >= 36000
+OK   Lemma 4.4(iii) works for C0 < c*, c* > 0.822 > 0.7975 0.822330561905
+OK   Lemma 4.4(iii) would fail with C0 = 1 (so 'any C0 <= 1' is not claimed)
+OK   Lemma 4.4(ii) eps + eta = 0.11, 0.91 - 0.11 = 0.8
+OK   Lemma 4.4(iii) 0.91 + 0.99 = 1.9 and eps*n_{k+1} = 0.025 n_k
+# Corollary 5.1: C(K) >= 6.1e-6 ln ln K - 1e-4 for all K >= 2
+OK   main regime: 7.5e-5*((lnlnK - 1.5794)/12.22 - 1) >= 6.1e-6 lnlnK - 1e-4 (coefficients)
+OK   ln 7 + ln ln 2 <= 1.58 1.57939722847
+OK   min_{m>1} sqrt(m)/ln m = e/2 (at m = e^2); (e/2) ln 450 >= ln 2 8.30332834489
+OK   log2 K < 245: 6.1e-6 ln(245 ln 2) < 1e-4 3.13219462688e-5
+OK   m < 450^2: 6.1e-6 ln((6*450^2 + 29) ln 2) < 1e-4 8.32269700514e-5
+OK   m >= log2(K)/7 when log2 K >= 245: (x-35)/6 >= x/7 at x = 245
+# Section 6: stopping-time construction
+OK   W_k/W_{k-1} = 8(3k+1)/(3k-2) > 8 (k = 2..10^4)
+OK   sum_{q<=k} W_q <= (8/7) W_k: 1/(1 - 1/8) = 8/7
+OK   Lemma 6.2: (3/2)r 2^r - r = r + r(3*2^(r-1) - 2) (r = 4..60)
+OK   Lemma 6.2: e^-1 - e^(-3/2 + 2/16) > 0.115 > 1/10 0.115039845367
+OK   Lemma 6.2: (8/7)/8 = 1/7, Markov 2/7, 5/7 >= 1/2
+OK   Lemma 6.2: 1/2 * 1/10 * 1/2 = 1/40
+OK   Thm 6.3: P(tau > N - 2W_n) <= (8/7)/10 = 8/70 < 0.115 0.114285714286
+OK   Thm 6.3: (16/15)*80 <= 86 85.3333333333
+OK   Thm 6.3: e^-3 < 0.05 0.0497870683679
+OK   Thm 6.3: 1 - 0.115 - 0.05 > 3/4
+OK   Cor 6.4: 25(3K+1) <= 2^(K+5) for K = 3..2000
+OK   Cor 6.4: 24(3K+1)8^K + 1 <= 25(3K+1)8^K (K >= 1)
+OK   Cor 6.4: 4*4 + 5 <= 21
+OK   Cor 6.4: (3/344)(ln ln 2 + ln 21) <= 0.0234 0.0233547341611
+OK   Cor 6.4: (3/344) ln(21 ln 2) < 0.0234 <= 0.03 0.0233547341611
+ALL OK

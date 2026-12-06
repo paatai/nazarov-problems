@@ -1,1 +1,7 @@
 D=6 rep 0: ratio 1.7038  (12s)
+D=6 rep 1: ratio 1.5827  (26s)
+D=6 rep 2: ratio 1.5730  (44s)
+D=6 rep 3: ratio 1.7010  (54s)
+D=6 rep 4: ratio 1.6718  (60s)
+D=6 rep 5: ratio 1.6541  (72s)
+BEST 6 1.7038269550748752

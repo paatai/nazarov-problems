@@ -1,0 +1,1 @@
+s=[32, 16, 8] L=256 depth=1600 paths=120: mean S=2.092, median=2.098, max=2.907; per-phase mean occupation of central diagonal=[0.338 0.347 0.343], success freq=[0.0167 0.0583 0.075 ]
