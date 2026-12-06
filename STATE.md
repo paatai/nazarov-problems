@@ -1,37 +1,86 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-06 15:48 PT (= 23:48 UTC; hour ~20 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
+Last updated: 2026-12-06 15:52 PT (= 23:52 UTC; hour ~20 of 72; deadline Tue 2026-12-08 20:00 PT = 2026-12-09 04:00 UTC).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
+(This file was reconstructed at 15:52 PT: an automated edit at 14:55 PT had cut its later sections; content restored from commit b14f10d and updated.)
 
 ## Phases
 - Catalogue: DONE (144 papers + Nazarov's own page W001 + 26 attributed problems). `CATALOG.md` via `scripts/build_catalog.py`.
 - Openness: DONE (`catalog/openness/*.md` → `OPEN_STATUS.md` via `scripts/build_open_status.py`).
 - Problem collection: `problems.yaml` (237 entries N001–N237), 195 problem PDFs, README index (`scripts/build.sh [ids]` rebuilds PDFs + index).
   Every problem with verified results has a filled header + "Our progress" section (paper final / in preparation). Cleanup pass from
-  `problems/REVIEW_NOTES.md` still TO DO.
+  `problems/REVIEW_NOTES.md` still TO DO. Problem sheets to sync after this session's verifications: N061, N087, N096, N129, N171, N005 (paper
+  pointers), N141/N142/N230/N210 (claims), and N141's statement (Banach-space reading) once large-spaces is verified.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
 ## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 29
-abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), burgers-continuity (14), chemotaxis-bound (13), cww-constant (17), energy-chain (23),
-five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21),
-maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19),
-nry-constant (14), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
+abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), burgers-continuity (14), chemotaxis-bound (13),
+cww-constant (17), energy-chain (23), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
+jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
+small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
-- beckner-cube: paper FINAL (14:46 PT).
-- gradient-curve-tail (P037-Q2): paper FINAL (14:56 PT).
-- salem-lp (W001-Q4): found SOLVED in the literature (Bonami–Révész 2009). Closed.
-- beckner-cube: VERIFIED (see above).
-- nonsmooth-decay: core VERIFIED (see above).
-- gradient-curve-tail (P037-Q2): VERIFIED through rate 4 (see Papers in progress).
-- turan-constant (P004-Q5): paper FINAL (15:44 PT). Consider N234 (W001-Q6) with Theorem A′.
-- nodal-concentration (P040-Q1): paper FINAL (15:31 PT).
-- five-conditions (P011-Q2): N005 ANSWERED; paper FINAL (14:15 PT).
-- saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
+- none (all papers written this session are final).
+
+## Fourth wave (launched 09:10 PT) — closed
+salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
+Theorem A′ — now the target turan-small-sets), nodal-concentration (final), five-conditions (final), saw-maximal-paths (unaudited partial results;
+PAUSED).
 
 ## Fifth wave (launched 10:52 PT)
-- small-order-argument (P031-Q1 / N061): SOLVED; paper FINAL (14:58 PT).
+- small-order-argument (N061): SOLVED; paper FINAL.
+- burgers-continuity (N171): SOLVED; paper FINAL.
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
-- large-spaces (P014-Q3, P014-Q4 / N141, N142): reduction Q3 ⟺ FD-Q3 + Q4 and partial positive results (unaudited); hostile (bc-ef1228bb…) and
-  blind (bc-26ed1971…) running.
-- burgers-continuity (P046-Q4 / N171): SOLVED; paper FINAL (14:55 PT).
+- large-spaces (P014-Q3, P014-Q4 / N141, N142): reduction Q3 ⟺ FD-Q3 + Q4 and partial positive results; blind reconstruction done (all valid with
+  precisions: R5 needs ALL interval sections; L = 1/d only for unconditional bodies; ellipsoids L ≤ d^{−2}); hostile audit running (bc-ef1228bb…).
+
+## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
+- exp-sum-zeros (P004-Q1 / N125, zeros of exponential sums in discs of radius δl): bc-940708a2…
+- turan-small-sets (W001-Q6 / N234, Turán with exponent B(|E|)n, B(0+) = 0): bc-a7e7e10b…
+- skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): bc-3baa8bf9…
+- bernoulli-factory (P047-Q1 / N185, HNP Conjecture 34, Zygmund case): bc-f3a48fb8…
+- zygmund-union (P005-Q3 / N132, quantitative Zygmund theorem for a union of two spectra): bc-6dd1c747…
+For each completed constructor: hostile audit (+ literature) and blind reconstruction in parallel; then paper writer; then two paper audits;
+any statement a writer adds beyond the verified list gets its own blind check before the paper can be final.
+
+## Open but attacked (no full solution)
+energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
+(C(1) > 0?); basin-tails exact order; smooth backward uniqueness, general C^∞ case (ML∞); cww exact value; N087 optimal exponent (≤ 3 now);
+N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N180 smooth case of Nazarov–Zumbrun.
+
+## Next steps
+1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
+2. More targets from the untargeted medium-tractability list as capacity allows (e.g. N004, N006, N022, N031, N032, N104, N105, N135, N152, N163).
+3. Cleanup pass of `problems/REVIEW_NOTES.md`; sync the problem sheets listed under Phases; rebuild all PDFs.
+4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
+   (pdfunite), README refresh, final STATE.md.
+
+## Standing author rule (owner, 2026-12-06)
+Every author line of our outputs (paper/note `\author`, PDF `pdfauthor`, README/REPORT 'by' lines, problem PDFs, citations of our own papers)
+reads exactly "Curated by Paata Ivanisvili" — no affiliation, address or e-mail. Tell every paper-writing sub-agent. Git commit author settings
+are unchanged. Literature citations of published works co-authored by Paata Ivanisvili keep their normal form.
+
+## README status disks and results table (owner, 2026-12-06)
+Last column of every README row (generated by scripts/build_index.py from problems.yaml): yellow if literature_status is SOLVED;
+green / half red-half green only if our_status starts with "verified" (hostile audit + blind reconstruction) and `progress` is
+`full` / `partial`; red otherwise (no progress, `progress: none`, claims under audit). Whenever an entry becomes verified, set
+`progress` in the same edit and rebuild (the build warns if it is missing). Literature links: `solution_refs` / `status_refs`,
+each verified with scripts/check_links.py and scripts/check_link_authors.py before merging.
+Disks are 56x56 everywhere (img width="56" height="56"; all four SVGs width/height 56, viewBox 0 0 56 56), each in its own last
+column whose header is padded with non-breaking spaces so the hosting site cannot compress them (checked: 273/273 disks 56x56 at 980 and 640 px).
+Every reference in the Solution / literature-status columns is a link (DOI or journal page, else arXiv abs, else another stable URL
+such as a zbMATH record); arXiv numbers and DOIs inside locators are linked automatically by build_index.py.
+README section "Results of this project": every entry with a green/half disk, newest first by `recorded` (column "Found (verified)"); each
+such entry needs `result` (solved/disproved/partial), `short_title`, `keywords` (at least five) and `recorded` (+ `recorded_commit`). Set the
+first three when the entry becomes verified; after committing, run scripts/record_dates.py (fills `recorded` from git: first commit recording
+it as verified in problems.yaml or AUDIT.md; a raised progress level partial → full takes the date of the commit recording the new level) and
+rebuild. Never type dates by hand.
+
+## Editing caution
+Do not edit STATE.md with scripted find-next-bullet slicing (that is what truncated it at 14:55 PT); use exact-string replacements or rewrite it whole.
+
+## Git
+Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
+(runs `/home/ubuntu/bin/nzsanitize.py`, hooks dir `/home/ubuntu/nz-hooks` with only the secret scanners). `.gitignore` keeps target logs
+(`!targets/**/*.log`, `!targets/**/*.out`); paper outputs must be `.txt`.

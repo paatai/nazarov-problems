@@ -232,3 +232,4 @@
 - 2026-12-06 15:31 PT — TWENTY-EIGHTH FINAL PAPER: paper/nodal-concentration (19 pp., 'Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^{3+γ}') passed two independent paper audits.
 - 2026-12-06 15:44 PT — TWENTY-NINTH FINAL PAPER: paper/turan-constant (16 pp., 'On the sharp constant in Turán's lemma for exponential sums') passed two independent paper audits.
 - 2026-12-06 15:48 PT — 29 final papers. Sixth wave launched: exp-sum-zeros (N125), turan-small-sets (N234), skeleton-topology (N068), bernoulli-factory (N185), zygmund-union (N132).
+- 2026-12-06 15:53 PT — STATE.md reconstructed: an automated edit at 14:55 PT (find-next-bullet slicing) had cut its later sections (open problems, next steps, standing author rule, README rules, git); restored from commit b14f10d and updated to the current state (29 final papers, sixth wave).
