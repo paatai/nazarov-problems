@@ -72,3 +72,5 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   Proposition 3.4 launched (bc-28f7da01…); confirmations requested from audit 1 (bc-233517cb…) and audit 2 (bc-c4e079c9…), both checking Prop. 3.4.
   If Proposition 3.4 fails, revert to labelling the claim as numerical.
 - 2026-12-06 14:55 PT: blind check of Proposition 3.4: **VALID** (X_d(1) → 2/(2+μ) from above; keep the liminf wording). Awaiting the auditors' re-reviews.
+- 2026-12-06 14:57 PT: audit 2 re-review: **PASS** (Proposition 3.4 correct and complete; nine (m, M, L) checked by two methods). Proposition 3.4 verified
+  (audit 2 + blind). Awaiting audit 1's re-review.

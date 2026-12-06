@@ -448,7 +448,7 @@ method (b).
   limit, and to the digits computed it never exceeds it. For d ≤ 10⁻⁴ the density is smallest at G_d ≈ π/2 mod 2π, in the
   middle of (0, π).
 - **Profile.** For (10, 3, 2) and (50, 50, 1) at d = 10⁻⁶, the 16-bin profile of ν_1 equals m/v on (0, π) and (m + M)/v on
-  (π, 2π) to 10⁻⁴, except in the bins next to 0 and π.
+  (π, 2π) to within 1.8·10⁻⁴, except in the bins next to 0 and π.
 - **What this shows.** The liminf in Proposition 3.4 is in fact a limit, equal to μ/(2+μ) and approached from below. This is
   consistent with the "− ε" in Remark 3.3(iii).
 - **The hypothesis is sufficient but not necessary.** (10, 5, 3) and (10, 4, 4) violate it. There the angles that wrap past

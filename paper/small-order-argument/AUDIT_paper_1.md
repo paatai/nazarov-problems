@@ -290,3 +290,171 @@ Alternatively, keep "cannot be improved" and add the elementary proof from O10.
 - `stress_lemma31.py`: 300 randomized trials of Lemma 3.1(a),(b). There were 0 violations.
 - Re-runs of all paper scripts, with outputs identical to the committed files. Compilation of `main.tex` (three passes)
   and of the NS04 source (page location of the quotation).
+
+## Re-review
+
+- Re-reviewed: the revised `main.tex` (md5 `5e0b5fdbafb3eb4fb9f28ac37eac21a2`, 628 lines, commit `d0044f6`) and `main.pdf`
+  (13 pp.).
+- Read: `REVISIONS.md`, the full diff against the audited version (read-only `git diff ed8782f`), and every changed file in
+  `code/`. The other paper audit was not read.
+- Scratch work was done in `/tmp/audit1/rr` on 2 cores. No git write command was run, and only this file was written.
+
+### Re-review verdict: **PASS**
+
+All four required changes are resolved, R4 by a proof. Proposition 3.4 is correct and its proof is complete. I found no
+new error in any changed passage. What remains below is optional.
+
+### The required items
+
+- **R1 (abstract).** Done: "For every non-constant entire function $f$ of order $\rho<1$ …".
+- **R2 (§1.3).** Done. The new sentence ("their contribution to $F_s'$ … has $O(M)$ monotone pieces of controlled size,
+  while the other terms have small total variation") is accurate and consistent with Steps 3–5 of the proof of Lemma 3.2.
+- **R3 (§1.3).** Done. The first two sentences are the requested wording. The closing sentence matches the proof:
+  - Lemma 4.1 bounds 1 − X(s) by min{1, C₃ℓ(s)} + min{1, C₂/N′}, where ℓ(s) = log(H(Ks)/n(s/K)).
+  - §4.3 averages h(w), which is built from increments of φ = log H and from φ′₊ ∈ [0, 1].
+  - The mean of the ratio n(Ks)/n(s/K) is never used.
+
+  The phrase "only logarithms are averaged" is slightly loose, because ε₁(r), the average of min{1, C₂/n(s/K)}, is also
+  averaged (see the optional items).
+- **R4 (Remark 3.3(iii)).** Done, by proof. The remark now states exactly what Proposition 3.4 gives, using L = 1, for which
+  the hypothesis (L−1)M < m − ½ holds for all m, M ≥ 1. The ratio sentence is also correct: 0.6529/0.0235 = 27.8,
+  1.3015/0.0459 = 28.4 and 1.2995/0.0443 = 29.3, hence "28 to 29".
+
+### Proposition 3.4 (checked as a hostile referee)
+
+Every step holds.
+
+1. **Angles.** The angles θ_j = π((2L−1)j+1)/v are the old aligned angles (2πLj − π(j−1))/v. We have θ₁ = 2πL/v > 0, and
+   θ_j increases with j. Moreover, (L−1)M < m − ½ ⟺ (2L−1)M + 1 < 2v ⟺ θ_M < 2π.
+2. **The zeros.** Since |a_j| = 1 − d ≠ 1, we have 1 ∉ ℰ. Since 1/K ≤ ½ < 1 − d < 1 ≤ K, all the a_j are middle zeros, so
+   N′ = m ≥ 1, Φ = 0 and μ = M/m, for every K ≥ 2.
+3. **The branch.** By (2.3) and (3.1), F₁′ = v + ½Σ_j P_q(θ − θ_j). Since G_d(0) = 0 and G_d′ = F₁′, we get
+   G_d = F₁ − F₁(0). Rotating ν₁ does not change X, because Lebesgue measure on 𝕋 is rotation invariant.
+4. **Pointwise limit.** Fix θ ≠ θ_j. The interval [−θ_j, θ − θ_j] lies in (−2π, 2π) at positive distance from ±2π. It
+   contains a neighbourhood of 0 if θ > θ_j, and it is at positive distance from 0 if θ < θ_j (this includes θ = 0). Since
+   P_q → 0 uniformly off 2πℤ and has integral 2π over a period, ½∫P_q tends to π or to 0. This gives G₀.
+5. **Image of G₀.**
+   - G₀(θ_j−) = 2πLj, G₀(θ_j+) = 2πLj + π, and G₀(2π) = 2π(m+M).
+   - Each piece between consecutive jumps is nonempty, since π < 2πL.
+   - The last removed interval ends at 2πLM + π < 2π(m+M), which is exactly the hypothesis.
+   - So G₀ is injective on [0, 2π] ∖ {θ_j}, with image [0, 2π(m+M)] minus M disjoint closed intervals.
+6. **Counting.** Let I ⊂ (0, π) be open. The set (Ī + 2πℤ) ∩ [0, 2π(m+M)] consists of the translates Ī + 2πk with
+   0 ≤ k < m+M, up to one point. The j-th removed interval contains exactly the translate with k = Lj and is disjoint from
+   the others. So the preimage has measure (m+M−M)|I|/v = m|I|/v.
+7. **Limit.** Off the finite set {θ_j}, limsup_d 𝟙_{I+2πℤ}(G_d(θ)) ≤ 𝟙_{Ī+2πℤ}(G₀(θ)), and the indicators are dominated by
+   1. The reverse Fatou lemma, applied along any sequence d_n → 0, gives limsup ν₁(I) ≤ m|I|/v.
+8. **Conclusion.** Taking Ω = I in (2.4) gives X_d(1) ≤ ν₁(I)/|I|. So limsup X_d(1) ≤ m/v = 2/(2+μ), which is the claim.
+
+Consequences:
+- There is no conflict with Lemma 3.2, since δ ≥ μ/η > μ/(2+μ).
+- For fixed μ and m → ∞, the term V₀/λ² = O(1/m) disappears while the deficiency stays near μ/(2+μ). So "the linear order
+  in μ cannot be improved" is now proved.
+
+**Numerical confirmation (my own code, `prop34_check.py`).**
+- Method:
+  - I used the closed form G_d = vθ + ½Σ_j[Ψ_q(θ−θ_j) − Ψ_q(−θ_j)], with Ψ_q(x) = x + 2 arctan(q sin x/(1 − q cos x)).
+  - I inverted G_d exactly by bisection.
+  - I computed the density ρ(y) = Σ 1/G_d′ over the preimages of y, and ν((0, π)).
+- Cases: (m, M, L) = (1,1,1), (2,3,1), (10,3,4), (50,7,1), (200,10,5), (200,20,5), (400,40,5) and (200,20,1), for
+  d = 10⁻²,…,10⁻⁶. The case (10,3,4) is on the boundary: (L−1)M = 9 < 9.5.
+- Results:
+  - In every case, 1 − min ρ increases to μ/(2+μ), and the gap is linear in d. For example, for (200,20,5) it is
+    0.045914, 0.047445 and 0.047602 at d = 10⁻⁴, 10⁻⁵ and 10⁻⁶, against 0.047619.
+  - The minimum lies at y ≈ π/2, the middle of the arc (0, π) that all jumps of G_d skip.
+  - The d = 10⁻⁴ … 10⁻² values reproduce `aligned.txt`: 0.023537, 0.045914, 0.044285, 0.033570 and 0.002673.
+
+**Presentation (optional).**
+- **P1.** After "Replacing $F_1$ by $G_d$ rotates $\nu_1$", the symbol ν₁ denotes the image of dθ under G_d. The final
+  clause could read "where $\nu_1$ now denotes the image of $\dd\theta$ under $G_d$ modulo $2\pi$", to avoid a clash with
+  ν_s of §2.3.
+- **P2.** Remark 3.3(iii) could add: "since $m$ may be taken large with $\mu$ fixed, no bound of the form
+  $o(\mu)+O(1/N')$ is possible."
+- **P3 (code comment only).** In the `aligned.py` docstring, "the jumps of size pi of F all cover (0, pi) mod 2 pi" and
+  "the bins in (0, pi)" hold for the normalized branch G_d.
+  - The script's branch includes arg f_d(1), which is ≈ 1.453π for (200, 20, 5, 10⁻⁴), so the skipped arc is
+    (arg f_d(1), arg f_d(1) + π) mod 2π.
+  - The reported δ_obs is unaffected, and the paper (§6 and the proof) is correct.
+
+### Other changed passages (all checked; no new errors)
+
+- **§1.1.** "The following two sentences" is correct: exactly two sentences follow Theorem 1.1 in the quotation.
+- **§1.2.** "κ*(ρ) < 1 for every ρ ∈ (0,1)" is correct and matches Theorem B.
+- **§1.4, Miles–Rossi.** The new sentence describes [MR, Theorem 1] accurately (checked in the published article):
+  - With L = 1, the set U_r = {θ : |re^{iθ}F′/F| ≥ βn(r,0,F)} satisfies m(U_r) > ((1−β)cos γ/(7M(ρ+1)))² for r in a set
+    of lower logarithmic density at least 1 − 3L/M.
+  - The paper's description of what Lemma 3.2 needs instead is also accurate.
+- **§1.4, Zabolotskii–Kostyuk.** The new sentence matches the article's abstract (strongly regular growth, order zero,
+  L^p[0, 2π] regular growth of log|f| and arg f). The Fryntov sentence follows O4.
+- **Lemma 2.1.** The location "[Le, Lecture 4, Section 4.2]" is correct. In Levin's contents, Lecture 4 is "Factorization of
+  entire functions of finite order", §4.1 is "The Weierstrass canonical product" (p. 25), and §4.2 is "The Hadamard theorem"
+  (p. 26).
+- **(H3).** The Tonelli computation H(T) = m + Σ_k T∫_{max(T,|a_k|)}^∞ τ⁻² dτ = m + Σ_k min{1, T/|a_k|} is correct, and
+  the new proof no longer needs n(R)/R → 0.
+- **§4.1 and Corollary 1.2.** The wording "for these formulas" is as suggested, and the constants are unchanged
+  (C_A = 85.1856…). O1 was not adopted, which is legitimate. The case C_Aρ ≥ 1 is now handled explicitly in the proof of
+  Corollary 1.2.
+- **Remark 5.3(iii), new radii.** My own evaluation reproduces them:
+  - Method: product of 70 factors via log1p, 16384 samples refined by golden-section search, bisection on σ.
+  - Results: 0.43197, 0.38732 and 0.36025, against 0.4320, 0.3873 and 0.3603. Also e^{−Γ(10,½)} = 0.0606.
+  - The implication |P| < sin(π/128) ⇒ |arg f| < π/128 holds, and so does monotonicity in σ (maximum principle).
+  - Optional: insert "numerically (Section 6)" before "relative radii".
+- **§6, exact bin masses.** I checked `pl_bin_masses` line by line: segments inside one bin, the two partial end bins, the
+  difference array for full bins, folding mod B, and the 2π mass check.
+- **§6, independent check of the new values.**
+  - Method: my own closed form, inverted at every lifted bin edge by Newton's method (residual ≤ 3·10⁻¹¹, F′ > 0 checked).
+  - Results, all equal to `percircle.txt`:
+
+    | circle | δ_obs |
+    |---|---|
+    | regular, ρ = 0.1, k = 200 | 5.6465·10⁻⁵ (excess 5.7329·10⁻⁵) |
+    | regular, ρ = 0.05, k = 200 | 5.4189·10⁻⁷ |
+    | regular, ρ = 0.1, k = 300 | 3.1156·10⁻⁵ |
+    | equispaced (200, 10, 10⁻⁴) | 2.2964·10⁻³ |
+    | equispaced (200, 2, 10⁻⁴) | 2.1780·10⁻⁴ |
+- **§6, text and Table 1.** Every row of Table 1 matches the outputs, and each claim in the text holds:
+
+  | claim | check |
+  |---|---|
+  | "at most 3·10⁻⁷" when J is doubled | 3.0·10⁻⁷ and 1.0·10⁻⁷ |
+  | "at most 2%" when B = 4096 | largest change 1.4% |
+  | "below 10⁻⁴" for regular circles | largest value 5.6·10⁻⁵ |
+  | "within 0.004 of μ/(2+μ)" | gaps 0.0009, 0.0017, 0.0033 |
+
+  L = 5 satisfies the hypothesis of Proposition 3.4 in every aligned row.
+- **Correction to my first report.** I checked that the old Table 1 was reproducible, but not that its point-counting
+  estimator was accurate.
+  - The old regular-configuration values (0.0018–0.0042) were discretization error; the true values are of order
+    10⁻⁷–10⁻⁵.
+  - The revision fixes this, and §7's "more than 9000 times smaller than μ" is correct (smallest ratio
+    0.556/5.646·10⁻⁵ ≈ 9850).
+- **§7.**
+  - Flat discs: `cage.txt` gives 3.93·10⁻¹², which is below 10⁻¹¹.
+  - Budget: e^{−Γ} < e^{−0.92/ρ}, since Γ ≥ 0.92067/ρ.
+  - Missing lemma (ii) uses the suggested wording.
+- **Bibliography.** Both new entries agree with their DOI metadata, and the order is alphabetical.
+  - [MR]: Pacific J. Math. 174 (1996), no. 1, 195–214, doi:10.2140/pjm.1996.174.195.
+  - [ZK]: Math. Notes 100 (2016), no. 3–4, 380–390, doi:10.1134/S0001434616090042. The Russian original is Mat. Zametki
+    100 (2016), no. 3, 363–374.
+
+### Compilation, metadata, writing rule, code
+
+- **Compilation.** Three pdflatex passes give no warnings, no overfull or underfull boxes and no undefined references.
+  The PDF has 13 pages, and its text contains no "??". The text of the committed `main.pdf` is identical to that of the
+  fresh compile.
+- **Metadata.** The Author field is "Curated by Paata Ivanisvili", Creator and Producer are empty, and there are no PTEX
+  strings. The author line is unchanged.
+- **Writing rule.** I scanned `main.tex`, the PDF text, `REVISIONS.md`, `STATUS.md` and every file in `code/`. The only hit
+  is the prescribed acknowledgment line (`main.tex` l. 610, the last line before the bibliography).
+- **Re-runs.** On 2 cores, `aligned.py` (17 s), `flat_discs.py` (2 s) and `percircle.py` (3.5 min) reproduce their
+  output files byte for byte. `check_constants.py`, `thmB_check.py`, `cage.py` and their outputs are unchanged since the
+  audited commit.
+
+### Remaining optional suggestions (none required)
+
+- **§1.3, R3 clause.** Replace "only logarithms are averaged" with "the ratio $n(Ks)/n(s/K)$ itself is never averaged".
+- **P1, P2 and P3** above, and "numerically (Section 6)" in Remark 5.3(iii).
+
+### Scratch files (in `/tmp/audit1/rr`; not saved in the repository)
+
+`prop34_check.py`/`prop34.txt`, `flat_check.py`/`flat_check.txt`, `regular_check.py`/`regular_check.txt`, the compiled
+paper, and the script re-runs.
