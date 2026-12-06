@@ -53,3 +53,8 @@ precise and most tractable, one line each with the reason.
 
 ## Writing rule
 Never write company names (technology companies, AI labs, their products or email domains) in any file. Refer to such works neutrally, e.g. "an unrefereed 2026 preprint". Author name on any paper: Paata Ivanisvili.
+
+## Status policy for unrefereed claims (coordinator decision, 2026-12-05)
+- Refereed publication, or a preprint by established human researchers that is not disputed: SOLVED (say "preprint" if unrefereed).
+- Claims made only in AI-generated / AI-assisted unrefereed preprints, or supported only by machine-checked formalizations without a
+  refereed human-readable proof: UNCLEAR (write "claimed solved by ..."). We do not attack such problems either way.

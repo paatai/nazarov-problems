@@ -1,0 +1,479 @@
+# Openness check D: convex geometry (sections and projections, intersection and projection bodies, centroids, flotation, constant width)
+
+Scope: 30 candidate IDs from P001, P025, P027, P051, P055, P068, P076, P073, P116, P130, P137, P139, P140, P144, in 24 blocks.
+Twins share one block, and the heading lists all IDs.
+All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract searches), OpenAlex (citing works, full-text search), zbMATH Open API, WebSearch, the MathOverflow/MSE search pages, and direct reading of TeX sources or full texts.
+
+## Summary
+
+| Status | Blocks | IDs |
+|---|---|---|
+| SOLVED | 7 | P001-Q1 (machine-checked, unrefereed, Nov 2026), P025-Q1, P027-Q1, P055-Q1 (machine-checked, unrefereed, Oct 2026), P116-Q1, P137-Q6, P139-Q1 (unrefereed arXiv preprint, Nov 2026) |
+| PARTIALLY SOLVED | 2 | P068-Q1 / P076-Q1, P139-Q3 |
+| STILL OPEN | 14 | P051-Q2, P068-Q2 / P076-Q2, P073-Q1 / P137-Q2 / P137-Q9, P073-Q2 / P137-Q1, P130-Q1 / P137-Q8, P130-Q2, P137-Q3, P137-Q4, P137-Q5, P137-Q7, P139-Q2, P140-Q1, P144-Q1, P144-Q2 |
+| UNCLEAR | 1 | P051-Q1 (methodological question) |
+
+By ID: 7 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 1 UNCLEAR.
+
+Labelling note. P001-Q1 and P055-Q1 rest on unrefereed 2026 proofs that are formally verified in Lean 4. P139-Q1 rests on an unrefereed Nov 2026 arXiv preprint by the group that posed the question. P025-Q1 rests on an unrefereed May 2026 preprint that a second group has already re-proved. If unrefereed claims should always count as UNCLEAR, reclassify these; none of them is worth attacking.
+
+New findings that change catalogue assessments:
+- P139-Q2: the suspected value 1/12 of the constant in NRY's auxiliary inequality (**) is false. A pentagon with rational vertices gives 0.09019 > 1/12, and a sheared limit gives 0.0902866. The sharp value lies in [0.0902865, 1/6].
+- P025-Q1 is solved by Letwin–Mikulincer (2026) together with Klartag–Lehec (2025). P027-Q1 is solved by Paouris (2006) together with Klartag–Lehec.
+- P068-Q1 / P076-Q1: Milman–Shabelman–Yehudayoff (Invent. Math. 2025) settle fixed points and period-2 points with T scalar. Period m ≥ 3 is still open (Spektor, Jul 2026). The GL-twisted fixed-point case IK = TK with T not symmetric or skew is not literally covered.
+- P140-Q1: the best lower bound for constant-width volume in R³ is now 0.41275·w³ (Jiang, Oct 2026); Meissner's bodies give 0.419860·w³.
+
+---
+
+### P001-Q1: Reinhardt's problem (the smoothed octagon is the worst packer)
+- Statement: Among centrally symmetric convex bodies K ⊂ R², the lattice packing density |K|/(4Δ(K)) is minimized exactly by the affine images of the smoothed octagon, with minimum δ_oct = (8 − 4√2 − ln 2)/(2√2 − 1) ≈ 0.902414.
+- Status: UNCLEAR (claimed solved: an AI-generated machine-checked Lean proof and two unrefereed 2026 human preprints; no refereed proof yet)
+- Evidence:
+  - A machine-checked Lean 4 proof in a public code repository ("lean4-smoothed-octagon"). It is AI-generated and was entered in a public registry of formal proofs on 2026-11-09. It was also posted as an AI-generated preprint (id 2611.01240) on a preprint server for AI-generated papers. I checked the main formal statement. It bounds the density of every packing of the plane by congruent copies of a centrally symmetric convex body. For such bodies this is equivalent to the lattice statement, since packing density equals lattice packing density (L. Fejes Tóth 1950, Rogers 1951).
+  - Independent human proofs: F. Xue, arXiv:2611.21470 (Nov 2026, v2 Nov 22, about 430 pp.), and L. Schmutz, DOI 10.5281/zenodo.24268922 (2026).
+  - T. C. Hales, note "Streamlining three recent proofs …" (Nov 25, 2026), compares and streamlines the three proofs.
+  - Earlier work: Nazarov 1986 (local extremality, P001); Hales arXiv:1103.4518 and arXiv:1703.01352 (optimal-control reformulation); Hales–Vajjha arXiv:2405.04331.
+  - Caveat: unrefereed, but formally verified and re-proved independently.
+- Most recent confirmation of openness: n/a.
+- Best known results now: min δ_L(K) = δ_oct ≈ 0.902414, attained only by affine images of the smoothed octagon.
+- Searches done (2026-12-06):
+  - arXiv API: abs:"smoothed octagon" (3 hits: 1103.4518, 1703.01352, 2405.04331); ti:Reinhardt AND abs:packing (4).
+  - WebSearch: "Reinhardt conjecture smoothed octagon proof 2026" and variants (about 5 links each; they found the four 2026 items above).
+  - MathOverflow "smoothed octagon" (6), "Reinhardt packing" (0); MSE "smoothed octagon" (9, irrelevant), "Reinhardt packing" (1, irrelevant).
+  - Read the formal statement in the repository.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none.
+
+### P025-Q1: Milman's question on ψ₂-directions
+- Statement: Is there a universal constant C such that every isotropic convex body K ⊂ R^n (volume 1) has a direction θ ∈ S^{n−1} with ‖⟨·,θ⟩‖_{ψ₂(K)} ≤ C?
+- Status: SOLVED
+- Evidence:
+  - B. Letwin, D. Mikulincer, "Dimension-free Gaussian tail estimates for linear functionals on convex bodies", arXiv:2605.10939 (May 2026). Every centered convex body K ⊂ R^n of volume 1 admits an orthonormal set Θ with |Θ| ≥ 9n/10 such that c√p‖⟨·,v⟩‖₂ ≤ ‖⟨·,v⟩‖_p ≤ C√p‖⟨·,v⟩‖₂ for all v ∈ Θ and p ≥ 1, so ‖⟨·,v⟩‖_{ψ₂} ≤ C′‖⟨·,v⟩‖₂.
+  - For isotropic K, ‖⟨·,v⟩‖₂ = L_K ≤ C by B. Klartag, J. Lehec, "Affirmative resolution of Bourgain's slicing problem using Guan's bound", Geom. Funct. Anal. 35 (2025) 1147–1168, DOI 10.1007/s00039-025-00718-w. Hence ‖⟨·,v⟩‖_{ψ₂} ≤ C″ for at least 9n/10 orthonormal directions.
+  - Second proof, through the subgaussian body Ψ₂(K): A. Giannopoulos, M. Pafis, N. Tziotziou, arXiv:2608.10241 (Aug 2026), who write "Very recently, Letwin and Mikulincer answered Milman's question affirmatively."
+  - "Most directions" in measure is false (the ℓ₁^n example in P025), so the 9n/10-orthonormal form is the right strong version.
+- Most recent confirmation of openness: n/a.
+- Best known results now: a ψ₂-constant ≤ C holds for at least 9n/10 orthonormal directions (LM). Earlier bounds: polylog(n) (Klartag 2007), slightly better (Giannopoulos–Pajor–Paouris 2007), O(√log n) (Giannopoulos–Paouris–Valettas 2011/12).
+- Searches done (2026-12-06):
+  - arXiv API: abs:"subgaussian directions" (1: 2608.10241); abs:"sub-gaussian directions" (0); abs:"psi_2" AND abs:isotropic AND abs:direction (0); abs:"psi_2" AND abs:"convex body" AND abs:"linear functionals" (0).
+  - OpenAlex: title search found LM (W7160938414); cites:W7160938414 (2 hits, including 2608.10241).
+  - Read the introduction of the 2608.10241 source.
+  - MathOverflow/MSE "subgaussian direction convex body" (0/0).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none.
+
+### P027-Q1: (1.3) without unconditionality
+- Statement: Are there universal t₀, c > 0 such that every isotropic convex body K ⊂ R^n of volume 1 satisfies vol_n{x ∈ K : |x| ≥ t√n} ≤ e^{−ct√n} for all t ≥ t₀?
+- Status: SOLVED
+- Evidence:
+  - G. Paouris, "Concentration of mass on convex bodies", Geom. Funct. Anal. 16 (2006) 1021–1049, DOI 10.1007/s00039-006-0584-5: vol{x ∈ K : |x| ≥ c₁t√n·L_K} ≤ e^{−t√n} for t ≥ 1, for every isotropic K.
+  - With L_K ≤ C (Klartag–Lehec, GAFA 2025, DOI 10.1007/s00039-025-00718-w), this gives (1.3) with t₀ = c₁C and c = 1/(c₁C).
+  - Conversely, (1.3) forces L_K = O(1), since |x| concentrates around √n·L_K. So (1.3) is exactly "Paouris + slicing". Unconditionality was needed in 2003 only because L_K = O(1) was then known only for unconditional bodies (Bourgain). This derivation is mine and standard.
+  - Gardner's "Geometric Tomography" corrections and update, Version 3.0 (Sep 14, 2026), also refers to "the slicing problem, Problem 8.3—solved in 2024".
+- Most recent confirmation of openness: n/a.
+- Best known results now: (1.3) holds for all isotropic convex bodies, and more generally for isotropic log-concave measures.
+- Searches done (2026-12-06):
+  - arXiv API: abs:"Paouris" AND abs:"isotropic constant" AND abs:"Euclidean norm" (0).
+  - OpenAlex title searches for Klartag–Lehec (GAFA 2025) and Paouris (GAFA 2006).
+  - Gardner's update V3.0.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none.
+
+### P051-Q1: deriving the sharp dimensional dilation inequality from the dimension-free one
+- Statement: Can the sharp inequality |A|^{1/n} ≥ δ|A_δ|^{1/n} + (1 − δ)|K|^{1/n} (A ⊂ K ⊂ R^n convex, A_δ the δ-dilation) be deduced from the dimension-free |A| ≥ |A_δ|^δ|K|^{1−δ}, the way additive Brunn–Minkowski follows from its multiplicative form?
+- Status: UNCLEAR
+- Evidence:
+  - This is a methodological question with no definite yes/no content; both inequalities are theorems.
+  - Bobkov–Nazarov 2007/08 (P051) prove μ(A) ≥ (δμ(A_δ)^κ + 1 − δ)^{1/κ} for κ-concave μ.
+  - Independently, M. Fradelizi, Electron. J. Probab. 14 (2009), no. 71, 2068–2090, DOI 10.1214/ejp.v14-695.
+  - No later paper discusses such a derivation. I scanned the titles of the 20 OpenAlex works citing BN and the 29 citing Fradelizi, and opened Tsuji 2021 and Tsuji 2024.
+- Most recent confirmation of openness: none found; nobody has restated the question.
+- Best known results now: both inequalities are proved (by localization and rearrangement).
+- Searches done (2026-12-06):
+  - arXiv API: abs:"dilation" AND abs:"concave measures" (4); abs:"dilation inequalities" (4); abs:"dilation-type" (5); abs:"Nazarov" AND abs:"Sodin" AND abs:"Volberg" AND abs:dilation (1: Fradelizi).
+  - OpenAlex: cites:W2031568495 (BN, 20); cites:W2122977648 (Fradelizi, 29).
+  - zbMATH "dilation-type inequalities" (5).
+  - MathOverflow "dilation inequality log-concave" (1, irrelevant), "dilation Nazarov" (2, irrelevant); MSE (0/0).
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=medium; key difficulty=A_δ is determined by A, so there is no free scaling parameter to tensorize;
+  suggested angle=apply the dimension-free inequality to the sub-bodies K′ ⊂ K and use (A ∩ K′)_δ ⊇ A_δ ∩ K′, or apply it to product/cone liftings of K in R^{n+m}, then optimize.
+
+### P051-Q2: a transport proof of the sharp dilation inequalities
+- Statement: Give a proof by transference plans (Knothe-type or other transport maps) of the sharp inequality μ(A) ≥ (δμ(A_δ)^κ + 1 − δ)^{1/κ} for κ-concave probability measures μ, already for measures on an interval.
+- Status: STILL OPEN
+- Evidence:
+  - The known sharp proofs use Lovász–Simonovits localization plus a one-dimensional rearrangement: Nazarov–Sodin–Volberg 2002 for κ = 0, Bobkov–Nazarov 2007/08, and Fradelizi 2009.
+  - Klartag's needle decomposition via L¹ optimal transport (Mem. AMS 2017, arXiv:1408.6322) replaces the localization step only.
+  - S. Tsuji, Anal. Geom. Metr. Spaces 9 (2021), DOI 10.1515/agms-2020-0128, arXiv:2104.04705, extends the sharp inequalities to weighted Riemannian manifolds this way. His one-dimensional step is still the NSV/BN decreasing rearrangement.
+  - Transport by triangular maps gives only weaker forms (Bobkov). Tsuji, Electron. J. Probab. (2024), DOI 10.1214/24-ejp1122, arXiv:2305.07268, gives no transport proof either.
+- Most recent confirmation of openness:
+  - Tsuji 2021 (arXiv:2104.04705, §1): "Bobkov [B1], [B2] showed a weak type of (a) using triangular maps in mass transport theory, and Bobkov and Nazarov [BN] and Fradelizi [F] used the localization method to prove (a)."
+  - The same paper: "we can completely recover Theorem [Klartag's] by combining the subsequent arguments in this paper with … the decreasing rearrangement used in [NSV] and [BN]".
+  - No 2022–2026 paper gives a transport proof.
+- Best known results now: the sharp inequality for all κ ≤ 1 (localization and rearrangement); transport gives only non-sharp forms.
+- Searches done (2026-12-06):
+  - arXiv API: abs:transference AND abs:dilation (182, all unrelated once filtered for convex/log-concave abstracts); abs:Knothe AND abs:dilation (0); abs:dilation AND abs:"log-concave" AND abs:transport (0); abs:"convex measures" AND abs:"large deviations" (1); abs:"Lovasz-Simonovits" AND abs:dilation (0).
+  - OpenAlex full-text "dilation inequality" AND transport, 2024+ (4; only Tsuji 2024 relevant); citing works of BN (20) and Fradelizi (29), titles scanned.
+  - Grepped the sources of 2104.04705 and 2305.07268.
+  - MathOverflow/MSE as in P051-Q1.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium; key difficulty=A_δ is defined through Lebesgue measure on segments, which transport maps distort, so the dilation structure is not preserved;
+  suggested angle=in dimension one, push μ to the extremal κ-affine density by the monotone map and prove the inequality for the image set via convexity of the quantile function. That would give a 1D transport proof, which Knothe maps could then lift.
+
+### P055-Q1: symmetric Mahler conjecture
+- Statement: For every origin-symmetric convex body K ⊂ R^n, vol(K)·vol(K°) ≥ 4^n/n!.
+- Status: UNCLEAR (claimed solved in an unrefereed AI-produced 2026 preprint with a machine-checked Lean formalization; no refereed proof yet)
+- Evidence:
+  - An unrefereed 2026 preprint, "The symmetric Mahler conjecture and its equality cases", dated Sep 22, 2026 and made public Oct 6, 2026, was produced by an AI system. It proves the inequality for all n, with equality exactly for linear images of Hanner polytopes.
+  - It comes with a machine-checked Lean 4 formalization. I checked that the formal main theorem states the inequality faithfully and that an automated statement-versus-proof comparator accepted it.
+  - Caveat: public commentaries up to late Nov 2026 report no independent human verification yet.
+  - Earlier: n = 3 by Iriyeh–Shibata, Duke Math. J. 169 (2020); new 3D proofs in arXiv:2605.09334 and arXiv:2605.13795; local minimality of the cube in P055 (Duke 2010).
+  - Gardner's update V3.0 (Sep 14, 2026), written before the release, still lists Mahler's problem as solved only for n = 3.
+- Most recent confirmation of openness: n/a.
+- Best known results now: the inequality and its equality cases for all n (unrefereed, formally verified).
+- Searches done (2026-12-06):
+  - arXiv API: ti:Mahler AND abs:conjecture (82, mostly about Mahler measure; relevant: 2605.09334, 2605.13795); abs:"volume product" AND abs:Mahler (23).
+  - WebSearch: "symmetric Mahler conjecture proof 2026" and variants (about 5 links each).
+  - MathOverflow "Mahler conjecture proof" (18) and "symmetric Mahler" (13), none newer than the release; MSE (3/5, irrelevant).
+  - Read the manuscript and its formal statement.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none (at most an independent human check).
+
+### P068-Q1 / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
+- Statement: For d ≥ 3, are there origin-symmetric star bodies L ⊂ R^d other than ellipsoids with I^m L = T L for some m ≥ 1 and T ∈ GL(d), that is, fixed or periodic points of I on star bodies modulo GL(d)?
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - E. Milman, S. Shabelman, A. Yehudayoff (MSY), "Fixed and periodic points of the intersection body operator", Invent. Math. 241 (2025) 509–558, DOI 10.1007/s00222-025-01342-z, arXiv:2408.08171. For n ≥ 3, I²K = cK iff K is a centered ellipsoid (Thm 1.1), and IK = cK iff K is a centered ball (Cor 1.2). Both also hold for star-shaped Borel sets up to null sets.
+  - This settles m = 1 and m = 2 with T scalar.
+  - Twisted case (my remark, unchecked): IK = TK implies I²K = |det T|·T^{−t}T·K. If T is symmetric or skew (T^{−t}T = ±Id), a linear change of variables reduces this to MSY. Otherwise, for example T = λU with U orthogonal and U² ≠ ±Id, one gets I²K = c·U²K. MSY's proof starts from I²K = cK, written as their (8.2), and does not literally cover this case. It is not clear whether the extension is routine.
+  - Related operators: Lin–Xiong, arXiv:2510.26381 (I_i²K = cK ⇒ ball for the lower-order operators); Y. Lin, arXiv:2611.23812 (Nov 2026, periodic points of other operators); S. Spektor, arXiv:2607.09412 (Jul 2026, stability near the ball).
+  - Gardner's update V3.0 (Sep 2026) reports Problems 8.6/8.7 as solved in the dilatate version, citing MSY.
+- Most recent confirmation of openness: Spektor, arXiv:2607.09412 (Jul 2026): "We make no claim on the global periodic problem I^m K = cK for m≥3, which remains open and appears to require non-perturbative, geometric methods in the spirit of [MSY2025]".
+- Best known results now:
+  - Globally: fixed points are balls and period-2 points are ellipsoids, for T scalar.
+  - Near the ball, every periodic point is an ellipsoid (FNRZ 2011).
+  - Open: m ≥ 3 globally, and the twisted case with T not symmetric or skew.
+- Searches done (2026-12-06):
+  - arXiv API: ti:"intersection body" (21); abs:"periodic points" AND abs:"intersection body" (1); abs:"intersection bodies" AND abs:"Lutwak" (6).
+  - Read the MSY full text (§1, §8, §9) and the abstracts of Spektor and Lin.
+  - Gardner's update V3.0, Problems 8.6/8.7.
+  - MathOverflow "intersection body operator fixed point" (0), "intersection body" (85, none relevant by title); MSE (1, irrelevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low for m ≥ 3, medium for the twisted case; key difficulty=no functional is known to be monotone along I-iterations; MSY's variational identity uses I²K = cK;
+  suggested angle=for I²K = cRK with R ∈ SO(n), redo MSY's continuous-Steiner-symmetrization argument; the first variation of |IK| then pairs ρ_K∘R^{−1} with δ(ρ_K^{n−1}).
+
+### P068-Q2 / P076-Q2: fixed points of the projection body operator
+- Statement: Describe all convex bodies K ⊂ R^d, d ≥ 3, that are fixed points of the projection body operator modulo GL(d), that is ΠK = TK for some T ∈ GL(d). A closely related task is classifying all K with Π²K homothetic to K.
+- Status: STILL OPEN
+- Evidence:
+  - Polytopes are classified (W. Weil 1971): the polytopes with Π²P homothetic to P are the products of centrally symmetric polytopes of dimension 1 or 2. In R³ these are the prisms over symmetric polygons (cubes included).
+  - Local results:
+    - Saroglou–Zvavitch: if some φK has curvature function close to 1, then Π^mK → B^n, and Π²K homothetic to K forces an ellipsoid.
+    - Ivaki, "A local uniqueness theorem for minimizers of Petty's conjectured projection inequality", proves the same under extra smoothness. His paper "The second mixed projection problem and the projection centroid conjectures" (J. Funct. Anal.) treats Π_i, 1 < i < n − 1.
+    - Ortega-Moreno–Schuster, "Fixed points of Minkowski valuations", Adv. Math. 392 (2021), extend this to regular even Minkowski valuations.
+  - Related, but a different equation: Y. Zhang, arXiv:2611.17926 (Nov 2026), on Petty's polar projection problem ΠK = cK° ⇒ ellipsoid.
+  - Petty's projection inequality (whose extremals would be fixed points) is proved for n = 3 in an AI-assisted 2026 paper by Chen, Feng, Li, Xi and Xu (reported in Gardner's update V3.0), and for bodies of revolution in arXiv:2609.13517. Neither classifies the fixed points; the cube is one.
+- Most recent confirmation of openness:
+  - MSY, Invent. Math. 2025, §9.2: "It is therefore very interesting to classify those convex bodies K in R^n (n≥3) such that Π²K = cK … even K = B_∞^n satisfies (9.6). The polytopes K satisfying (9.6) were completely classified by Weil [77]."
+  - Gardner's update V3.0 (Sep 14, 2026), report on Problem 4.4, lists only the local results above.
+- Best known results now: complete classification for polytopes (Weil); ellipsoids are the only solutions near the ball in the curvature-function sense (Saroglou–Zvavitch, Ivaki, Ortega-Moreno–Schuster).
+- Searches done (2026-12-06):
+  - arXiv API: abs:"projection body operator" (8); abs:"fixed points" AND abs:"projection body" (2); abs:"projection bodies" AND abs:Petty (12); abs:"projection body" AND abs:ellipsoid AND abs:iteration (0).
+  - OpenAlex full-text "projection body operator" AND "fixed points", 2024+ (5).
+  - WebSearch on classifying fixed points of Π² (5 links).
+  - Gardner's update V3.0.
+  - MathOverflow "projection body fixed point" (4, irrelevant), "projection body Petty" (0); MSE (8/0, irrelevant).
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=the solution set contains non-smooth bodies (Weil's products), so the task is to classify rather than to prove rigidity of ellipsoids;
+  suggested angle=restrict to C²₊ bodies (the form of Gardner's Problem 4.4) and try an MSY-type symmetrization combined with Petty's class reduction.
+
+### P073-Q1 / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
+- Statement: In R³ (more generally in odd dimensions d ≥ 3), are there two convex bodies K₁, K₂ that are not congruent (by a rigid motion or reflection) but have M_{K₁} ≡ M_{K₂} and P_{K₁} ≡ P_{K₂}? P137-Q9 also asks for A_{K₁} ≡ A_{K₂}.
+- Status: STILL OPEN
+- Evidence:
+  - Even dimensions d ≥ 4: Nazarov–Ryabogin–Zvavitch (NRZ), Mathematika 59 (2013) 213–221, DOI 10.1112/S0025579312001027, arXiv:1112.3976, construct non-congruent bodies of revolution with equal A, M and P. In d = 2 the answer is classical (bodies of constant width).
+  - Gardner's update V3.0 (Sep 2026), report on Problem 8.9: NRZ give "a strong negative answer to part (i) of this problem when n ≥ 4 is even". No odd-dimensional result is reported.
+  - The overview in the BIRS 26w5574 report (2026) mentions the "Klee and Bonnesen problems", but it refers to the even-dimensional NRZ results.
+  - MathOverflow question 70391 (2011, on constant maximal section functions in odd dimensions) has no resolution.
+- Most recent confirmation of openness: ANRY survey (P137, 2023):
+  - §6: "This answers negatively an old question of Bonnesen and Klee in even dimensions. The case of odd dimensions still remains open as far as we know."
+  - §7: "We do not know the answer to any of these questions even in a small neighborhood of the unit ball."
+- Best known results now: a negative answer in every even d ≥ 4 and in d = 2; nothing in odd d ≥ 3, even locally.
+- Searches done (2026-12-06):
+  - arXiv API: abs:Bonnesen (19, none relevant); abs:"maximal sections" AND abs:projections (6, only NRZ relevant); abs:"Klee" AND abs:"maximal sections" (0); abs:"non-uniqueness" AND abs:sections AND abs:projections (3, irrelevant); abs:"maximal section" AND abs:"convex body" (3); abs:"constant projections" AND abs:sections (1); abs:"Bonnesen" AND abs:"Fenchel" (0).
+  - OpenAlex: works citing NRZ since 2022 (3, irrelevant); full-text "maximal sections" AND Bonnesen, 2024+ (2, irrelevant).
+  - zbMATH: "Bonnesen maximal sections" (1, from 1997); "Bonnesen projections sections ball" (0).
+  - WebSearch "Bonnesen problem maximal sections projections 2025 2026" (5 links: the ANRY survey, the Ryabogin–Yaskin–Zvavitch survey, NRZ, MathOverflow 70391, the BIRS 2026 report).
+  - MathOverflow "Bonnesen" (17), "constant maximal section function" (31), "Klee sections" (6); the only relevant hit is 70391. MSE (7/36/3, irrelevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=NRZ's construction needs an even number of free moment parameters for a Borsuk–Ulam argument, and this parity fails in odd d;
+  suggested angle=look for an equivariant-degree substitute for Borsuk–Ulam, using bodies of revolution with an extra reflection symmetry in R³.
+
+### P073-Q2 / P137-Q1: constant maximal sections together with constant projections
+- Statement: Is there a convex body K ⊂ R^d (d ≥ 3, in particular d = 3) that is not a Euclidean ball but has M_K ≡ c₁ and P_K ≡ c₂ on S^{d−1}? Necessarily c₁ < c₂.
+- Status: STILL OPEN
+- Evidence:
+  - c₁ = c₂ forces a ball. Ryabogin–Yaskin–Zvavitch's survey "Harmonic analysis and uniqueness questions in convex geometry" attributes this argument to Nazarov.
+  - Each condition alone has non-ball solutions: non-ball bodies with constant M_K exist in all d ≥ 3 (NRZ; Gardner's update, Problem 8.8 report), and so do bodies of constant brightness (Blaschke).
+  - Nothing new was found for 2023–2026.
+- Most recent confirmation of openness:
+  - ANRY 2023 survey, Problem 1: "Does there exist a convex body K ⊂ R³ for which all maximal sections and all projections have the same area … but which is not a ball?", followed by "We do not know the answer to any of these questions even in a small neighborhood of the unit ball."
+  - NRZ 2013: "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c₁, P_K ≡ c₂ are incompatible for c₁ < c₂."
+- Best known results now: c₁ = c₂ ⇒ ball; each condition separately has non-ball solutions.
+- Searches done (2026-12-06): the same as in the P073-Q1 block. MathOverflow 70391 and MathOverflow 450310 (2023, about the perimeter analogue, unanswered) are not relevant.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=at the ball, both linearizations (Radon and cosine transforms) vanish on odd perturbations, so the problem is decided at second order;
+  suggested angle=a second-order (Lyapunov–Schmidt) analysis of odd perturbations of the ball in R³, starting with bodies of revolution.
+
+### P116-Q1: Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)
+- Statement: For a convex body K ⊂ R^n with centroid at 0, a k-dimensional subspace E, and θ ∈ E ∩ S^{n−1}, find the sharp c(n,k) with vol_k(K ∩ E ∩ {⟨x,θ⟩ ≥ 0}) ≥ c(n,k)·vol_k(K ∩ E).
+- Status: SOLVED
+- Evidence:
+  - S. Myroshnychenko, M. Stephen, N. Zhang, "Grünbaum's inequality for sections", J. Funct. Anal. (2018), DOI 10.1016/j.jfa.2018.04.001, arXiv:1711.00998, prove c(n,k) = (k/(n+1))^k. The bound is sharp, with equality cases, and they also give a γ-concave functional version.
+  - The hypotheses match FMY's question exactly: P116 uses d for the ambient dimension and dim L = k.
+  - Further generalization: Letwin–Yaskin, arXiv:2410.04741.
+- Most recent confirmation of openness: n/a.
+- Best known results now: c(n,k) = (k/(n+1))^k. In P116's notation (ambient dimension d, k = d − n + 1) this is (1 − n/(d+1))^{d−n+1}, which tends to e^{−n} as d → ∞, matching the functional constant.
+- Searches done (2026-12-06):
+  - OpenAlex title search "Grunbaum's inequality for sections" (found the JFA 2018 paper, 24 citations).
+  - arXiv API: abstract of 1711.00998; abs:"Grunbaum" AND abs:sections (0, diacritics issue); abs:"maximal section" AND abs:"convex body" (3, including 2410.04741).
+  - MathOverflow "Grunbaum inequality sections" (0), "Grunbaum centroid" (0); MSE (0/4, irrelevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none.
+
+### P130-Q1 / P137-Q8: the fifth Busemann–Petty problem
+- Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n satisfies h_K(θ)·vol_{n−1}(K ∩ θ^⊥) = C for all θ ∈ S^{n−1}, must K be an ellipsoid?
+- Status: STILL OPEN
+- Evidence:
+  - The answer is yes in a Banach–Mazur neighborhood of the ball: Alfonseca–Nazarov–Ryabogin–Yaskin (ANRY), Adv. Math. 390 (2021) 107920, DOI 10.1016/j.aim.2021.107920, arXiv:2101.08384 (P130).
+  - For n = 2 the answer is no (Radon curves).
+  - No global result was found.
+- Most recent confirmation of openness: MSY, Invent. Math. 241 (2025), §9: "Problem 5 of Busemann and Petty … asks whether the only (origin-symmetric) convex bodies satisfying (IK)^* = cK for some c>0 are centered ellipsoids; this is known to be false in dimension n=2 but remains open for n≥3. We do not see how to extend our results in this direction."
+- Best known results now: ellipsoids are the only solutions in a Banach–Mazur neighborhood of the ball (ANRY).
+- Searches done (2026-12-06):
+  - arXiv API: abs:"Busemann-Petty problems" (40); abs:"Busemann-Petty" AND abs:fifth (1: ANRY).
+  - OpenAlex: cites:W3124333419 (ANRY, 9 hits, none global); full-text "fifth Busemann-Petty problem", 2024+ (0).
+  - zbMATH "Busemann-Petty fifth" (1).
+  - WebSearch "fifth Busemann-Petty problem solved" (5 links, nothing newer).
+  - MathOverflow "Busemann-Petty fifth problem" (0), "Busemann-Petty" (10, none relevant); MSE (0/6).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=h_K and ρ_K are coupled nonlinearly, and the planar counterexamples show that any proof must use n ≥ 3;
+  suggested angle=MSY-type continuous Steiner symmetrization applied to (IK)* = cK; MSY say they do not see how.
+
+### P130-Q2: the eighth Busemann–Petty problem
+- Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n has curvature function f_K(θ) = C·vol_{n−1}(K ∩ θ^⊥)^{n+1} on S^{n−1}, must K be an ellipsoid?
+- Status: STILL OPEN
+- Evidence:
+  - Yes near the ball (ANRY 2021, Banach–Mazur neighborhood). For n = 2 the answer is yes (Petty).
+  - Zawalski (arXiv:2507.11850) observes that for symmetric planar K at density 1/2, the question "is K an ellipse if its body of buoyancy B_δ(K) is homothetic to K?" is equivalent to Problem 8. The buoyancy question near the disc was studied by V. Shaw (BIRS 26w5574 talk and UBC thesis, 2026). All of this is planar only.
+  - Nothing global for n ≥ 3.
+- Most recent confirmation of openness:
+  - J. Reuter, "Local fixed point results for centroid body operators", Trans. Amer. Math. Soc. (2024), DOI 10.1090/tran/9291, arXiv:2312.10574: "In the class of convex bodies, proving properties for operators globally is challenging. The local study of such operators on convex bodies appears to be a more approachable initial step. … In [ANRY], a local affirmative answer was obtained for the Busemann-Petty problems 5 and 8".
+  - None of the 6 OpenAlex full-text hits for 2023–2026 claims global progress: Yaskin (JFA 2024), Reuter (TAMS 2024), MSY (Invent. Math. 2025), arXiv:2605.25666, arXiv:2601.20117, and one paper on minimax inequalities in Aequationes Math. (2024).
+- Best known results now: ellipsoids are the only solutions near the ball (ANRY); n = 2 is solved (Petty).
+- Searches done (2026-12-06):
+  - arXiv API: abs:"Busemann-Petty" AND abs:eighth (1: ANRY); abs:"Busemann and Petty" AND abs:ellipsoid (0); abs:"curvature function" AND abs:ellipsoid AND abs:sections (2, irrelevant).
+  - OpenAlex: full-text "eighth Busemann-Petty", 2023+ (6, listed above); cites of ANRY (9).
+  - Grepped the sources of 2312.10574, 2605.25666 and 2601.20117 for "eighth".
+  - MathOverflow/MSE "Busemann-Petty" (10/6, none relevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the problem is a fully nonlinear equation mixing curvature and sections, and local methods do not globalize;
+  suggested angle=none beyond the local theory.
+
+### P137-Q3: Gardner's Problem 7.6 (existence): constant perimeters of central sections
+- Statement: Is there an origin-symmetric convex body K ⊂ R³, not a ball, all of whose central planar sections have the same perimeter?
+- Status: STILL OPEN
+- Evidence:
+  - Howard–Nazarov–Ryabogin–Zvavitch: no for C¹ star bodies of revolution.
+  - Rusu (thesis): infinitesimal rigidity of the ball.
+  - V. Yaskin, J. Math. Anal. Appl. 371 (2010), DOI 10.1016/j.jmaa.2010.05.050: origin-symmetric polytopes are determined by the surface areas of their central sections.
+  - Ryabogin–Yaskin: without origin symmetry there are counterexamples.
+- Most recent confirmation of openness: R. J. Gardner, "Geometric Tomography, Second Edition: Corrections and Update", Version 3.0 (Sep 14, 2026), report on Problem 7.6: "The problem as stated, in all its versions, is still open."
+- Best known results now: as above (bodies of revolution, polytopes, infinitesimal version).
+- Searches done (2026-12-06):
+  - arXiv API: abs:perimeters AND abs:"central sections" (0); abs:perimeter AND abs:"central sections" (0); abs:perimeter AND abs:sections AND abs:"origin-symmetric" (0).
+  - WebSearch "Gardner Problem 7.6 perimeters of central sections" (5 links, including the update V3.0, Yaskin 2010, and the Ryabogin–Yaskin–Zvavitch survey).
+  - MathOverflow/MSE "perimeter central sections ball" (0/0).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the perimeter involves derivatives of ρ_K, so the near-ball problem is not a perturbation of an injective Radon-type equation;
+  suggested angle=try non-C¹ bodies of revolution, which the HNRZ theorem excludes.
+
+### P137-Q4: Gardner's Problem 7.6 (uniqueness)
+- Statement: If origin-symmetric convex bodies K₁, K₂ ⊂ R³ have central sections of equal perimeter for every plane through 0, must K₁ = K₂?
+- Status: STILL OPEN
+- Evidence: the same partial results as P137-Q3, as summarized in the Ryabogin–Yaskin–Zvavitch survey:
+  - HNRZ: uniqueness within the class of C¹ star bodies of revolution.
+  - Rusu: the infinitesimal version (one body is the ball, the other an analytic one-parameter deformation).
+  - Yaskin 2010: origin-symmetric polytopes.
+  - Ryabogin–Yaskin: false without origin symmetry.
+- Most recent confirmation of openness: Gardner's update V3.0 (Sep 14, 2026), Problem 7.6: "The problem as stated, in all its versions, is still open."
+- Best known results now: as for P137-Q3.
+- Searches done (2026-12-06): the same as for P137-Q3.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the same as for P137-Q3;
+  suggested angle=none.
+
+### P137-Q5: the planar Barker–Larman problem
+- Statement: If convex bodies K₁, K₂ ⊂ R² contain the closed unit disc in their interiors, and every line tangent to the unit circle cuts chords of equal length from K₁ and K₂, must K₁ = K₂?
+- Status: STILL OPEN
+- Evidence:
+  - Barker–Larman, Discrete Math. 241 (2001), and Santaló 1951 prove it in these cases:
+    - K₂ is a disc (constant chord length forces a disc);
+    - both boundaries touch the unit circle at single points;
+    - equality holds for all lines at distances in [1 − ε, 1].
+  - Barker–Larman also give a necessary condition for a counterexample: N(K₁) = N(K₂) must be even (Poncelet polygons).
+  - Polytopes: V. Yaskin (2011).
+  - Hedgehog-type sections of polygons: Canad. Math. Bull. (2026), DOI 10.4153/S0008439526102355.
+  - Two admissible inner bodies: Yaskin–Zhang, "Non-central sections of convex bodies", Israel J. Math. 220 (2017) 763–790.
+  - Fish–Ryabogin–Sun–Yaskin, arXiv:2610.10229 (Oct 2026): equality for infinitely many distances t with an accumulation point implies K₁ = K₂, in all n ≥ 2.
+  - Higher-dimensional constant-section analogues: Haddad–Ryabogin, arXiv:2605.00299 (bodies of revolution in R⁴ under arithmetic conditions); Haddad, arXiv:2609.10257 (an approximate counterexample in R⁴).
+- Most recent confirmation of openness:
+  - FRSY, arXiv:2610.10229 (Oct 2026): "The following problem, posed by Barker and Larman [BL], remains open even in the plane."
+  - Haddad–Ryabogin (May 2026): "Despite its simple formulation this problem remains open in general."
+- Best known results now: the special cases above.
+- Searches done (2026-12-06):
+  - arXiv API: abs:Barker AND abs:Larman (7); abs:"chord" AND abs:"tangent" AND abs:"convex" AND abs:"disc" AND abs:"determined" (0).
+  - OpenAlex: works citing Barker–Larman since 2022 (14, titles scanned); full-text "Barker and Larman", 2024+ (9).
+  - zbMATH "Barker Larman sections" (6).
+  - WebSearch, several phrasings (5 links each). The automatic summary wrongly claimed an affirmative planar answer; the cited sources prove only the special cases above.
+  - MathOverflow/MSE "Barker Larman" (0/0), "chords tangent lines disc determine convex body" (0/0).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=the linearization at the disc of radius R is f ↦ f(θ+β) + f(θ−β) with cos β = 1/R. Its multiplier on frequency m is 2cos(mβ), so it is invertible when β/π = p/q with q odd, has an infinite kernel when q is even, and has small divisors when β/π is irrational;
+  suggested angle=for q odd, try local uniqueness via the Poncelet map. For q even, look for a non-symmetric K whose tangent-chord function is even; then K and −K form a counterexample, consistent with BL's even-N condition.
+
+### P137-Q6: Lutwak's question IK = cK
+- Statement: For n ≥ 3, is every star body K ⊂ R^n with IK = cK for some c > 0 a centered Euclidean ball?
+- Status: SOLVED
+- Evidence:
+  - MSY, Invent. Math. 241 (2025) 509–558, DOI 10.1007/s00222-025-01342-z, arXiv:2408.08171, Cor. 1.2: yes, even for star-shaped bounded Borel sets up to null sets.
+  - Gardner's update V3.0 (Sep 2026) reports this as a complete solution of the dilatate form of Problems 8.6/8.7.
+  - See P068-Q1 / P076-Q1 for the periodic and GL-twisted versions.
+- Most recent confirmation of openness: n/a.
+- Best known results now: complete answer for n ≥ 3. For n = 2, IK = 2K for every K invariant under rotation by π/2 (MSY Remark 1.3).
+- Searches done (2026-12-06): the same as for P068-Q1 / P076-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none.
+
+### P137-Q7: the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies)
+- Statement: For 1 ≤ k < n/2 and origin-symmetric star bodies K, L ⊂ R^n with vol_k(L ∩ H) = vol_{n−k}(K ∩ H^⊥) for all H ∈ G(n,k), is vol_n(L)^k ≤ C_{n,k}·vol_n(K)^{n−k}, where C_{n,k} is the value attained when K is a ball?
+- Status: STILL OPEN
+- Evidence:
+  - k = 1 is Busemann's intersection inequality; k = n/2 is trivial.
+  - Local version (K close to the ball): V. Yaskin, "On a generalization of Busemann's intersection inequality", J. Funct. Anal. (2024) 110561, DOI 10.1016/j.jfa.2024.110561, arXiv:2208.03882. It also improves the general bound for k ≥ cn/log²n.
+  - Isomorphic bound: Koldobsky–Paouris–Zymonopoulou (KPZ), "Isomorphic properties of intersection bodies", J. Funct. Anal. 261 (2011) 2697–2716, DOI 10.1016/j.jfa.2011.07.011. For vol(K) = vol(B₂ⁿ) they prove (vol(I_kK)/vol(I_kB₂ⁿ))^{1/n} ≤ c·min{log n, k log k}, assuming I_kK is convex (as quoted in Yaskin 2024).
+- Most recent confirmation of openness:
+  - Yaskin 2024 (abstract): "Koldobsky, Paouris, and Zymonopoulou asked if there is a similar result for k-intersection bodies. We solve this problem for star bodies that are close to the Euclidean ball". The global case is not addressed.
+  - The ANRY 2023 survey (§4) states it as a conjecture.
+  - Of the works citing KPZ since 2022 (9 in OpenAlex), none treats the global case.
+- Best known results now: the local version (Yaskin 2024); the isomorphic logarithmic bound (KPZ 2011) and Yaskin's improvement for large k.
+- Searches done (2026-12-06):
+  - arXiv API: abs:"k-intersection bodies" (9); abs:"Busemann's intersection inequality" (5); abs:"intersection inequality" AND abs:"intersection bodies" (3).
+  - OpenAlex: works citing KPZ since 2022 (9).
+  - WebSearch (5 links).
+  - Grepped the sources of 2208.03882 and 2608.06081.
+  - MathOverflow "k-intersection body" (33, none relevant by title); MSE (43, irrelevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=it is a reverse-type volume bound for an implicitly defined body L, and only k = 1 has a symmetrization proof;
+  suggested angle=an absolute-constant isomorphic bound, removing the logarithm, would already be new; try MSY-type continuous Steiner symmetrization for the functional vol(I_kK)^k / vol(K)^{n−k}.
+
+### P139-Q1: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
+- Statement: For n ≥ 3, is the supremum over convex bodies Ω ⊂ R^n and directions θ of |⟨c(Ω) − c(∂Ω), θ⟩| / w_Ω(θ) equal to the Myroshnychenko–Tatarko–Yaskin constant D_n?
+- Status: SOLVED
+- Evidence:
+  - Myroshnychenko, Ryabogin, Tatarko, Yaskin (MRTY), "The sharp bound on the distance between the centers of mass of a convex body and its boundary", arXiv:2611.11635 (Nov 8, 2026), Thm 1.1: |⟨c(∂K) − c(K), u⟩| ≤ D_n·w_K(u) and |c(∂K) − c(K)| ≤ D_n·diam K for all convex K ⊂ R^n, and both bounds are sharp.
+  - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt. This is the constant from Myroshnychenko–Tatarko–Yaskin, Math. Ann. 390 (2024) 1155–1169.
+  - I read the source. The proof uses localization to needles with weights ℓ^{n−2} plus a one-dimensional comparison inequality.
+  - I recomputed D₃ = 1 − √(2/3) ≈ 0.183503, D₄ ≈ 0.189346, D₁₀ ≈ 0.197426 and D₅₀ ≈ 0.200840. A random test of their key 1D inequality (Prop. 4.5) gave a maximal ratio of 0.9716 < 1.
+  - Caveat: the preprint is unrefereed and one month old, written by the group that posed the question.
+- Most recent confirmation of openness: n/a.
+- Best known results now: D_n is sharp for both the width and the diameter bounds; D₂ = 1/6 (NRY 2025), and D_n increases with n (D₅₀ ≈ 0.20084).
+- Searches done (2026-12-06):
+  - arXiv API: abs:centroid AND abs:boundary AND abs:convex (12); abs:"center of mass" AND abs:boundary AND abs:"convex body" (2: NRY, MRTY).
+  - OpenAlex: cites:W4396659401 (NRY, 4).
+  - zbMATH "center of mass boundary convex body" (8; only NRY relevant).
+  - MathOverflow "center of mass boundary convex body" (2, irrelevant); MSE (1, irrelevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
+  suggested angle=none.
+
+### P139-Q2: the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12)
+- Statement: Let Q be a planar convex body in {−1 ≤ x ≤ 0} touching x = −1, whose side on x = 0 is a vertical segment E of length ℓ, with Q lying between the two parallel lines through the endpoints of E. Let c_a and c_p be the x-coordinates of the centroids of Q and of ∂Q (∂Q includes E). Find sup(c_p − c_a); NRY prove it is ≤ 1/6 and suspect 1/12.
+- Status: STILL OPEN
+- Evidence:
+  - NRY, Discrete Comput. Geom. 73 (2025) 1016–1036, DOI 10.1007/s00454-024-00650-0, arXiv:2305.15646, prove ≤ 1/6. The guess 1/12 is false; the computations below are mine, not from the literature.
+  - Trapezoid: vertical sides a (at x = −1) and b (at x = 0), with a/b = 2/√3 − 1 and b → ∞. Then c_p − c_a → (2 − √3)/3 ≈ 0.0893164.
+  - Better, a pentagon: vertices (−1,0), (x₁,0), (0,−kx₁), (0,−kx₁+ℓ), (−1,aℓ), with k = s₁ℓ and a = 1 − s₁(1 + x₁). The bottom-right and top edges have slope k and pass through the endpoints of E, so the strip condition holds.
+  - With x₁ = −0.2228211 and s₁ = 1.0500151, letting ℓ → ∞ gives 0.0902866 (0.09028658 at ℓ = 10⁹).
+  - Explicit instance: x₁ = −2/9, s₁ = 21/20, ℓ = 1000, with vertices (−1,0), (−2/9,0), (0,700/3), (0,3700/3), (−1,550/3). It gives c_a = −0.3879592, c_p = −0.2977715 and c_p − c_a = 0.0901877 > 1/12.
+  - An independent 40-digit check confirmed convexity, the strip condition, and that E is the right side.
+  - Randomly seeded Nelder–Mead/Powell searches found nothing above 0.0902866. They covered polygons with up to 8 interior nodes and free shear, and a discretized wide-limit model of the width profile and shear.
+  - MRTY (arXiv:2611.11635) do not revisit (**).
+- Most recent confirmation of openness: the only source is NRY's own remark that they suspect the best value is 1/12. None of the 4 works citing NRY (OpenAlex) discusses it.
+- Best known results now: 0.0902865 ≤ sup ≤ 1/6.
+- Searches done (2026-12-06): the same as for P139-Q1, plus my own numerics (a polygon optimizer, the wide-limit model, and the high-precision check).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high; key difficulty=the supremum is approached only in a degenerate limit (ℓ → ∞ with a shear proportional to ℓ), so one must solve the limiting one-dimensional variational problem exactly;
+  suggested angle=in the wide limit, c_p − c_a becomes an explicit functional of the width profile and the shear; show that the two-piece (pentagon) profile is optimal by a bang-bang or linear-programming argument, and get the constant in closed form. The importance is modest: it is an auxiliary constant, and NRY's main theorem is unaffected.
+
+### P139-Q3: other size functionals and other pairs of centers (A25 in general)
+- Statement: Determine the sharp constants C in |c(Ω) − c(∂Ω)| ≤ C·size(Ω) for convex Ω ⊂ R^d and natural size functionals (width, diameter, mean width, circumradius, …), and analogous bounds for other pairs of centers.
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - Width and diameter, all d: the sharp constant is D_d (NRY 2025 for d = 2 with D₂ = 1/6; MRTY arXiv:2611.11635 for all d).
+  - d = 2: |c(∂Ω) − c(Ω)| ≤ (1/12)·length(∂Ω) is sharp (NRY). This also covers mean width in the plane, since mean width = perimeter/π there.
+  - Circumradius: diam ≤ 2R gives |c(∂Ω) − c(Ω)| ≤ 2D_d·R. The thin extremal bodies have diam ≈ 2R, so the sharp constant is 2D_d (my remark).
+  - For d ≥ 3 no bound in terms of surface area or volume is possible: thin cones have distance → height/12 while the surface area → 0 (my remark).
+  - Mean width in d ≥ 3 and other pairs of centers: nothing found.
+- Most recent confirmation of openness: NRY (2025), concluding remarks: "as far as we know, many natural questions in this area still remain open even in dimension 2". MRTY (2026) treat only width and diameter.
+- Best known results now: width, diameter and circumradius, all d: D_d and 2D_d. Perimeter (d = 2): 1/12. Mean width for d ≥ 3: unknown, but finite for fixed d.
+- Searches done (2026-12-06):
+  - arXiv API: abs:"Croft" AND abs:"Falconer" (7, none relevant), plus the P139-Q1 searches.
+  - MathOverflow "center of mass boundary convex body" (2: 374510 and 448830, neither relevant).
+- Attack assessment: precision=vague as posed, but the mean-width case for d ≥ 3 is precise; tractability in a 2-day intense effort=medium; key difficulty=mean width is not compatible with needle localization;
+  suggested angle=test thin cones and double cones as extremizers for the mean-width normalization in R³.
+
+### P140-Q1: the Blaschke–Lebesgue problem in dimensions n ≥ 3
+- Statement: For n ≥ 3, determine the minimum volume of a convex body of constant width w in R^n and the minimizers. For n = 3 this is Meissner's conjecture, that the minimizers are the Meissner bodies with volume (2/3 − (√3/4)·arccos(1/3))·π·w³ ≈ 0.419860·w³.
+- Status: STILL OPEN
+- Evidence:
+  - Lower bounds in R³:
+    - Nishioka, arXiv:2606.01754 (Jun 2026): 4π/33 ≈ 0.380799·w³.
+    - An announced certified bound of 0.411040·w³ (Hyra), cited by Jiang.
+    - Y. Jiang, arXiv:2610.13964 (Oct 2026): Vol ≥ 0.41275·w³.
+  - An unverified AI-generated note, "Local volume minimality of Meissner's bodies" (Nov 2026), claims strict local minimality. It is not verified.
+  - Necessary conditions for minimizers in all n: Duan–Zhang, arXiv:2610.38257.
+  - High dimensions: Arman–Bondarenko–Nazarov–Prymak–Radchenko (P140, IMRN 2025) prove the effective radius r_n ≤ 0.9 for large n (≈ 0.89071…). For Schramm's lower bound r_n ≥ √(3 + 2/(n+1)) − 1, I found no improvement.
+- Most recent confirmation of openness:
+  - Jiang (Oct 2026): "The theorem does not identify a minimizer and does not prove the Meissner conjecture."
+  - Nishioka (Jun 2026): the three-dimensional problem "remains open".
+- Best known results now:
+  - R³: 0.41275 ≤ min Vol/w³ ≤ 0.419860.
+  - High dimensions: √3 − 1 ≤ liminf r_n ≤ limsup r_n ≤ 0.89071….
+- Searches done (2026-12-06):
+  - arXiv API: abs:"constant width" AND abs:volume AND abs:minimal (7); abs:Meissner AND abs:"constant width" (11); abs:"Blaschke-Lebesgue" (15); abs:"constant width" AND abs:Schramm (4); abs:"constant width" AND abs:"small volume" (1); abs:"constant width" AND abs:"effective radius" (2).
+  - WebSearch "Meissner minimal volume constant width proof 2026" and variants (5 links each).
+  - MathOverflow "Meissner" (12), "Blaschke-Lebesgue" (5), none newer than 2026; MSE (9/9, irrelevant).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the minimizers are non-smooth, and no symmetrization preserves constant width;
+  suggested angle=none for a short effort. The gap 0.41275 to 0.41986 is being closed by certified computation.
+
+### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
+- Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.
+- Status: STILL OPEN
+- Evidence:
+  - Alfonseca–Nazarov–Ryabogin–Stancu–Yaskin (ANRSY, P144), Rev. Un. Mat. Argentina 69 (2026) 93–108, DOI 10.33044/revuma.5089: yes for symmetric K near the disc, with D in a compact subset of (0, 1/2). There are non-symmetric non-elliptic solutions as D → 1/2.
+  - Fish–Ryabogin–Sun–Yaskin (FRSY), arXiv:2610.10229 (Oct 2026):
+    - in the plane, K_δ = λ(δ)K for every δ in an interval forces an ellipse, with no symmetry assumption;
+    - for n ≥ 3, origin-symmetric smooth K with K_δ homothetic to K for all δ ∈ (δ₀, vol/2) is an ellipsoid.
+  - Werner–Ye, "On the homothety conjecture", Indiana Univ. Math. J. 60 (2011) 1–20: C³ boundary and a single small δ < δ*(K) force an ellipsoid. Earlier: Schütt–Werner and Stancu.
+  - Zawalski, arXiv:2507.11850 (2025): related characterizations of ellipses.
+  - V. Shaw (BIRS 26w5574 talk, UBC thesis 2026): a buoyancy version near the disc.
+- Most recent confirmation of openness:
+  - FRSY (Oct 2026): "The homothety conjecture, proposed by Schütt and Werner, says that if a convex body in R^n is homothetic to one of its convex bodies of flotation, then it is an ellipsoid. For partial results, the reader is referred to …"
+  - Zawalski (2025): "The following open problem concerning floating bodies has been extensively studied in the literature".
+- Best known results now: as above. The global symmetric planar case for a single D is open.
+- Searches done (2026-12-06):
+  - arXiv API: abs:"homothety conjecture" (3); abs:"floating body" AND abs:homothetic (1); abs:"bodies of flotation" (2).
+  - OpenAlex: cites:W4406357177 (ANRSY, 4); full-text "homothety conjecture", 2024+ (12).
+  - zbMATH "homothety conjecture flotation" (3).
+  - Grepped the BIRS 26w5574 report and the sources of FRSY and Zawalski.
+  - MathOverflow "homothety conjecture floating body" (0), "floating body" (6, including 507367 on Zindler curves, which is not relevant), "bodies of flotation" (0); MSE (0/22/0, irrelevant).
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium-low; key difficulty=a global, non-perturbative statement for a single D;
+  suggested angle=for symmetric K, the rescaled K^D tends, as D → 1/2, to a multiple of the polar intersection body (Zawalski's limiting case), so the limit equation is the planar fifth Busemann–Petty problem. Its non-elliptic Radon-curve solutions may continue to symmetric counterexamples for D near 1/2, which ANRSY's local theorem does not exclude.
+
+### P144-Q2: a continuum of affinely inequivalent non-elliptic solutions
+- Statement: For fixed odd l = 4k+1 ≥ 5, can the bifurcating solutions K_s (ρ_s = 1 + s·cos(lθ) + φ_s, s small) of K^D = λK be chosen to depend continuously on s, giving a continuum of pairwise affinely inequivalent convex bodies?
+- Status: STILL OPEN
+- Evidence:
+  - ANRSY (2026) prove existence for each small s, and affine inequivalence when the s-values differ by a factor of at least 10. That gives countably many affine classes.
+  - The 4 OpenAlex works citing ANRSY (FRSY 2610.10229, Zawalski 2507.11850, and two 2026 papers on triangular width and on infinitesimal homothetic conditions) do not address the continuum.
+- Most recent confirmation of openness: ANRSY, p. 108: "It is reasonable to expect that we have actually obtained a continuous in s, continuum-sized family of pairwise affinely non-equivalent bodies here, but showing this rigorously goes well beyond the scope of this short paper, so we leave it to the interested reader."
+- Best known results now: infinitely many (countably many proved) affine classes.
+- Searches done (2026-12-06): the same as for P144-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high; key difficulty=α(s) is chosen by an intermediate-value argument, so continuity of α(s) and of φ_{s,α} is not automatic;
+  suggested angle=prove that the corrector φ_{s,α} depends continuously on (s, α). Then either use the crossing lemma (the zero set of the error E(s, α) on [s₁, s₂] × [α_l − η, α_l + η] contains a connected set joining s = s₁ to s = s₂), or use the implicit function theorem if ∂_α(E/s) ≈ μ_l′(α_l) ≠ 0. The ratio of the l-th Fourier coefficient to the 0-th is then a continuous affine invariant on a connected set, taking all values in an interval.
