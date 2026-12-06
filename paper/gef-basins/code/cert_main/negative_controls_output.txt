@@ -1,0 +1,20 @@
+Ux_neg on x=-dx (left side of Q+): False
+Re w<-1 near max at 0: False
+grad!=0 on box containing saddle s+: False
+grad!=0 on box containing max 0: False
+W+ seg with LEFT normal (wrong side): False
+W+ seg ascending inflow (wrong flow): False
+Re w<-1 on Q+ with eps=1e-2: True
+U_y>0 top of Q+ with eps=1e-2: False
+D: top side of Q+ with flipped sign (U_y<0)                    EXPECTED (fails)
+D: Re w<-1 on a box around the zero 1.432                      EXPECTED (fails)
+D: Rouche |g|>eps on a circle through the zero sqrt(2.05)      EXPECTED (fails)
+D: grad != 0 on a cell containing the saddle s_+               EXPECTED (fails)
+D: segment L shifted onto the saddle (x=0)                     EXPECTED (fails)
+D: evaluation outside Cauchy disk (|z|>=2) raises              EXPECTED (fails)
+B: |w|<1 on the saddle box                                     EXPECTED (fails)
+B: max circle with outward instead of inward gradient          EXPECTED (fails)
+B: grad != 0 on a cell containing the maximum                  EXPECTED (fails)
+B: |w|<1 on a box containing the zero 0                        EXPECTED (fails)
+D: Q+ Re w<-1 with eps=0.05                                    EXPECTED (fails)
+ALL NEGATIVE CONTROLS BEHAVE AS EXPECTED

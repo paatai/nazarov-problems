@@ -90,5 +90,5 @@ if __name__ == '__main__':
         S = build(n, m, N)
         r = check_structure(S)
         print(f"n={n} m={m} N={N} P={S['P']}: |E|={r['measure_E'][0]:.6f} (exact {r['measure_E'][1]:.6f}); "
-              f"active-hole measures {[(round(a, 6), round(b, 6)) for a, b in r['active_hole_measure']]}; "
+              f"active-hole measures {[(round(float(a), 6), round(float(b), 6)) for a, b in r['active_hole_measure']]}; "
               f"line-property max deviation = {r['line_property_max_deviation_pixels']} px")

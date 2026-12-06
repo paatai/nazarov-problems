@@ -1,0 +1,6 @@
+product-set validation (P=24, 800 points): max |M_S - product of 1D M| = 2.77e-11
+random-box validation (random set, 40 points x 20000 boxes): max(random avg - M_S) = 1.48e-09; min gap M_S - best random = -1.48e-09
+
+real	0m6.592s
+user	0m6.845s
+sys	0m0.089s

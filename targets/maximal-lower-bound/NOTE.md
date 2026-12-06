@@ -35,3 +35,7 @@ $\|M1_E\|_p^p/|E|\to p/(p-1)$ as $m\to\infty$, $K/m\to\infty$.
   form for p=2, m=2; no extremizer; single interval gives (p+1)/(p−1); truncated |x|^{−1/p} gives ≥ c^p). n=2: independently found the
   same diagonal-band reduction to a 1D trapezoid-kernel operator; numerics support c_2(p) = p/(p−1); proof conditional on a conjecture.
   Literature: NEW as far as we can tell (Lerner 2010 §4 no sharpness claim; IJN ask the question; none of 40 citing works resolves it).
+- 2026-12-06 03:46 PT — constructor C (round 2) [claimed, audit pending]: c_n(p) = p/(p−1) for ALL n ≥ 1, two proofs: (i) n-dimensional Swiss
+  cheese (remove subcubes with index sum ≡ 0 mod m; each axis-parallel line meets one hole per cell; Lemma 4.1 via integration along the
+  longest side); (ii) A's localization + n-dimensional hull lemmas proved. Numerics n=3: no violations. Non-attainment conditional on B's
+  1D Prop. 4.1. Hostile audit + blind reconstruction launched.

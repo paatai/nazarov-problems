@@ -1,11 +1,11 @@
-n=1 m=3 N=[2, 2, 2] P=216: |E|=0.296296 (exact 0.296296); active-hole measures [(np.float64(0.333333), 0.333333), (np.float64(0.222222), 0.222222), (np.float64(0.148148), 0.148148)]; line-property max deviation = 0 px
-n=2 m=3 N=[2, 2] P=36: |E|=0.444444 (exact 0.444444); active-hole measures [(np.float64(0.333333), 0.333333), (np.float64(0.222222), 0.222222)]; line-property max deviation = 0 px
-n=3 m=2 N=[1, 2, 2] P=32: |E|=0.125000 (exact 0.125000); active-hole measures [(np.float64(0.5), 0.5), (np.float64(0.25), 0.25), (np.float64(0.125), 0.125)]; line-property max deviation = 0 px
-n=3 m=3 N=[1, 2] P=18: |E|=0.444444 (exact 0.444444); active-hole measures [(np.float64(0.333333), 0.333333), (np.float64(0.222222), 0.222222)]; line-property max deviation = 0 px
-n=3 m=4 N=[1, 2] P=32: |E|=0.562500 (exact 0.562500); active-hole measures [(np.float64(0.25), 0.25), (np.float64(0.1875), 0.1875)]; line-property max deviation = 0 px
-n=3 m=2 N=[2, 2, 2] P=64: |E|=0.125000 (exact 0.125000); active-hole measures [(np.float64(0.5), 0.5), (np.float64(0.25), 0.25), (np.float64(0.125), 0.125)]; line-property max deviation = 0 px
-n=4 m=2 N=[1, 2] P=8: |E|=0.250000 (exact 0.250000); active-hole measures [(np.float64(0.5), 0.5), (np.float64(0.25), 0.25)]; line-property max deviation = 0 px
+n=1 m=3 N=[2, 2, 2] P=216: |E|=0.296296 (exact 0.296296); active-hole measures [(0.333333, 0.333333), (0.222222, 0.222222), (0.148148, 0.148148)]; line-property max deviation = 0 px
+n=2 m=3 N=[2, 2] P=36: |E|=0.444444 (exact 0.444444); active-hole measures [(0.333333, 0.333333), (0.222222, 0.222222)]; line-property max deviation = 0 px
+n=3 m=2 N=[1, 2, 2] P=32: |E|=0.125000 (exact 0.125000); active-hole measures [(0.5, 0.5), (0.25, 0.25), (0.125, 0.125)]; line-property max deviation = 0 px
+n=3 m=3 N=[1, 2] P=18: |E|=0.444444 (exact 0.444444); active-hole measures [(0.333333, 0.333333), (0.222222, 0.222222)]; line-property max deviation = 0 px
+n=3 m=4 N=[1, 2] P=32: |E|=0.562500 (exact 0.562500); active-hole measures [(0.25, 0.25), (0.1875, 0.1875)]; line-property max deviation = 0 px
+n=3 m=2 N=[2, 2, 2] P=64: |E|=0.125000 (exact 0.125000); active-hole measures [(0.5, 0.5), (0.25, 0.25), (0.125, 0.125)]; line-property max deviation = 0 px
+n=4 m=2 N=[1, 2] P=8: |E|=0.250000 (exact 0.250000); active-hole measures [(0.5, 0.5), (0.25, 0.25)]; line-property max deviation = 0 px
 
-real	0m0.880s
-user	0m0.156s
-sys	0m0.015s
+real	0m0.193s
+user	0m0.433s
+sys	0m0.020s

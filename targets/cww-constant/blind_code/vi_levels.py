@@ -28,7 +28,7 @@ def run_level(n, g_prev=None, max_sweeps=2000, tol=2e-16):
     half = K // 2
     s = np.arange(K + 1) / K
     t, A = bridge(n)
-    g = np.empty(K + 1)
+    g = np.ones(K + 1)
     g[half:] = A[::-1]
     g[0] = np.inf
     if g_prev is None:
@@ -54,8 +54,9 @@ def run_level(n, g_prev=None, max_sweeps=2000, tol=2e-16):
 
 if __name__ == "__main__":
     nmax = int(sys.argv[1]) if len(sys.argv) > 1 else 15
-    g = None
-    for n in range(8, nmax + 1):
+    nstart = int(sys.argv[2]) if len(sys.argv) > 2 else 8
+    g = None if nstart == 8 else np.load(f"/tmp/vi_g_{nstart-1}.npy")
+    for n in range(nstart, nmax + 1):
         t0 = time.time()
         g, c, sw = run_level(n, g)
         print(f"n={n:2d}  c_lower={c:.13f}  sweeps={sw}  time={time.time()-t0:.1f}s", flush=True)

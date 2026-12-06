@@ -1,0 +1,15 @@
+loaded wall certificate ../walls/wall_D.txt
+ys = 0.267770000000, wall vertices 727, last (1.3522577238471356+0.12689171812304914j), |last - z0| = 0.14975
+(Q+) Re w<-1: True  top U_y>0: True  bottom U_y<0: True  right U_x<0: True  left U_x>0: True
+(Q-) Re w<-1: True  top U_y>0: True  bottom U_y<0: True  right U_x<0: True  left U_x>0: True
+(L) U_x<0 on x=dx, |y|<=ys+dy: True
+(W) inflow on W+ and W-: True   [boxes so far 2667]
+(Z) inflow on circle: True  no critical point in disk: True  Rouche |g|>EPS on circle: True
+(T) grad U != 0 on cover of T minus disk: True  (2166 top cells)
+total boxes evaluated: 5095 ; failures: []
+ALL CHECKS PASSED
+time 5.5 s
+
+real	0m5.892s
+user	0m6.936s
+sys	0m0.076s
