@@ -3,13 +3,38 @@
 
 Links: `solution_refs` (SOLVED entries) and `status_refs` (PARTIALLY SOLVED / UNCLEAR entries) are lists of
 {label, url, locator?}; every url must have been checked to resolve to the right paper (DOI preferred, else arXiv).
-Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists."""
+Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists.
+
+Status disks (last column): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
+`our_status` starts with "verified" (passed hostile audit and blind reconstruction) and `progress` is `full` resp. `partial`;
+red in every other case (no progress, `progress: none`, or claims still under audit)."""
 import os
 import re
+import sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NONSOLVED = ("STILL OPEN", "OPEN", "PARTIALLY SOLVED", "UNCLEAR")
+DISK_TEXT = {"solved": "solved by this project", "partial": "partial progress by this project", "open": "still open",
+             "known": "already solved in the literature"}
+
+
+def disk_img(kind):
+    return f'<img src="assets/status/{kind}.svg" width="14" alt="{kind}">'
+
+
+def disk(p):
+    if p.get("literature_status") == "SOLVED":
+        return "known"
+    verified = str(p.get("our_status", "")).startswith("verified")
+    progress = p.get("progress")
+    if verified and progress is None:
+        print(f"WARNING: {p['id']} is verified but has no 'progress' (full/partial/none); shown as open", file=sys.stderr)
+    if verified and progress == "full":
+        return "solved"
+    if verified and progress == "partial":
+        return "partial"
+    return "open"
 
 
 def esc(s):
@@ -87,6 +112,9 @@ def main():
     ]
     nonsolved = [p for p in probs if p.get("literature_status") in NONSOLVED]
     solved = [p for p in probs if p.get("literature_status") == "SOLVED"]
+    lines.append("Status: " + " · ".join(f"{disk_img(k)} {DISK_TEXT[k]}" for k in ("solved", "partial", "open", "known"))
+                 + " (only results that passed the hostile audit and the blind reconstruction count; claims under audit count as open).")
+    lines.append("")
     lines.append(f"## Open, partially solved and unclear problems ({len(nonsolved)})")
     lines.append("")
     for area in areas:
@@ -94,8 +122,8 @@ def main():
         if not group:
             continue
         lines += [f"### {area}", "",
-                  "| ID | Problem | Source (year) | Literature status | Our progress | PDF |",
-                  "|---|---|---|---|---|---|"]
+                  "| ID | Problem | Source (year) | Literature status | Our progress | PDF | |",
+                  "|---|---|---|---|---|---|:-:|"]
         for p in sorted(group, key=lambda q: q["id"]):
             d = f"problems/{p['id']}-{p['slug']}"
             pdf = f"[PDF]({d}/problem.pdf)" if os.path.exists(os.path.join(ROOT, d, "problem.pdf")) else "(pending)"
@@ -108,15 +136,16 @@ def main():
             if link:
                 ours = re.sub(r";?\s*paper (final|in preparation)\s*$", "", ours) + link
             lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | "
-                         f"{lit} | {ours} | {pdf} |")
+                         f"{lit} | {ours} | {pdf} | {disk_img(disk(p))} |")
         lines.append("")
     lines += [f"## Solved problems ({len(solved)})", "",
               "Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). "
               "Paper names link to the journal page (DOI) or, failing that, to arXiv.", "",
-              "| ID | Problem | Source (year) | Solution |", "|---|---|---|---|"]
+              "| ID | Problem | Source (year) | Solution | |", "|---|---|---|---|:-:|"]
     for p in sorted(solved, key=lambda q: q["id"]):
         sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
-        lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} |")
+        lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} | "
+                     f"{disk_img(disk(p))} |")
     lines.append("")
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines))
 

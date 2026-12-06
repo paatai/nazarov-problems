@@ -76,6 +76,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (1.1) does not follow from the other four conditions (explicit weights, sharp constants 12 and 96 ln 2 − 48); 8 of 32 fail-patterns realised; the remaining two non-implications open'
+  progress: partial
   openness_file: catalog/openness/A1_bellman.md
   target: five-conditions
 - id: N006
@@ -248,6 +249,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate
+  progress: full
   openness_file: catalog/openness/A1_bellman.md
   target: mini-observations
 - id: N019
@@ -314,6 +316,7 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — complement: failure at the endpoint p = n/(n−2) for balls (outside the asked range); main question open'
+  progress: none
   openness_file: catalog/openness/A2_weights.md
   target: mini-observations
 - id: N024
@@ -329,6 +332,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES, (p/(p−1))^{1/p} is sharp in every dimension (c_n(p) = p/(p−1) for all n); paper final'
+  progress: full
   openness_file: catalog/openness/A2_weights.md
   target: maximal-lower-bound
 - id: N025
@@ -449,6 +453,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper''s computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final'
+  progress: partial
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
 - id: N034
@@ -463,6 +468,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper''s computer-assisted identity); structure (long jumps, bridge cascades) numerical; paper final'
+  progress: partial
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
 - id: N035
@@ -830,6 +836,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  target: small-order-argument
 - id: N062
   slug: marshall-smith-angular-mass-inequality-without-u
   title: Marshall–Smith angular-mass inequality without univalence
@@ -885,6 +892,7 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, E N_z < 8/3; the correct identity E S = 8/3 holds with multiplicity; paper final'
+  progress: full
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
 - id: N066
@@ -899,6 +907,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open; paper final'
+  progress: partial
   openness_file: catalog/openness/C1_random_zeros.md
   target: basin-tails
 - id: N067
@@ -914,6 +923,7 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails); tail question open; paper final
+  progress: partial
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
 - id: N068
@@ -957,6 +967,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal); paper final'
+  progress: full
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N071
@@ -972,6 +983,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal); paper final'
+  progress: full
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N072
@@ -987,6 +999,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answered by interpretation: L^p yes (liminf R^{−2/p}σ > 0 suffices); weak L^p yes under R^{−2/p}σ → ∞, which is sharp; Besov B^α_{∞,∞} no; paper final'
+  progress: full
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N073
@@ -1041,6 +1054,7 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact constant −δ²/(2c_1) for α ∈ (1/2,1) (Gaussian moderate deviations)'
+  progress: partial
   openness_file: catalog/openness/C1_random_zeros.md
   target: jlm-constants
 - id: N077
@@ -1309,6 +1323,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: Var N(f_n) ≤ C n^{7/2} (improves n^{4−2/15})'
+  progress: partial
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-variance
 - id: N097
@@ -1629,6 +1644,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
+  progress: full
   openness_file: catalog/openness/D_convex.md
   target: nry-constant
 - id: N121
@@ -1682,6 +1698,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
+  progress: full
   openness_file: catalog/openness/D_convex.md
   target: flotation-continuum
 - id: N125
@@ -1777,6 +1794,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: sharp exponent π when one set is an interval (corollary of Tikhonov–Yuditskii 2020); the π/2 conjecture fails for intervals (essentially known: Reznikov 2010)'
+  progress: partial
   openness_file: catalog/openness/E1_uncertainty.md
   target: abn-constant
 - id: N132
@@ -1869,6 +1887,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (question open): C(1) = lim_{Δ↓1} C(Δ), so the question is equivalent to Nazarov''s constants staying bounded as Δ ↓ 1; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2) (dilated near-extremizers of Hardy''s inequality; C_Z ≤ 1/π for integers; also 2/π² via arithmetic progressions); Nazarov''s diagonal-dominance step provably fails at Δ = 1 (bounded windows); paper final'
+  progress: partial
   openness_file: catalog/openness/E1_uncertainty.md
   target: mps-inequality
 - id: N139
@@ -1974,6 +1993,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — the ideal bound fails even up to constants (κ(c)=0); the exponent c+ε version remains open
+  progress: partial
   openness_file: catalog/openness/E1_uncertainty.md
   target: mini-observations
 - id: N147
@@ -2399,6 +2419,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime; paper final'
+  progress: partial
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
 - id: N179
@@ -2413,6 +2434,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial); paper final'
+  progress: full
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
 - id: N180
@@ -2441,6 +2463,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; general C^∞ case open; paper final'
+  progress: partial
   openness_file: catalog/openness/F_operators_pde.md
   target: smooth-backward-uniqueness
 - id: N182
@@ -2455,6 +2478,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
+  progress: full
   openness_file: catalog/openness/F_operators_pde.md
   target: backward-uniqueness
 - id: N183
@@ -2837,6 +2861,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — DKNPS theorems (exponentially many maximal paths with probability ≥ 1 − e^{−δn}) extended to countable atomic weights with E e^{t|ω|} < ∞; an exponential upper tail is necessary for this rate (for integrable weights); lower-tail condition open; paper final
+  progress: partial
   openness_file: catalog/openness/G_prob_comb.md
   target: lpp-weights
 - id: N212
@@ -2917,6 +2942,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction)
+  progress: full
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-consensus
 - id: N218
@@ -2931,6 +2957,7 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no |B| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a per-scale lemma. interior-only bound C_p n³D^{θ_p} log(2n/ε) for p ≥ 2, uniform in |B|; constant data: log n → log D; at p = 2 also 4n³D⌈log₂(1/ε)⌉, removing the logarithm asked about in Gan–Peres–Zuo Remark 5.6. Conjecture open; paper final'
+  progress: partial
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-boundary
 - id: N219
@@ -3075,6 +3102,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — negative answer: explicit counterexample on the circle and on the line'
+  progress: full
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q11
 - id: N230
@@ -3090,6 +3118,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  target: triangle-dissection
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle
@@ -3102,6 +3131,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: verified (passed hostile audit and blind reconstruction) — the literal question is false (limit-periodic construction); the natural bounded version remains open
+  progress: partial
   openness_file: catalog/openness/W001_unsolved_page.md
   target: mini-observations
 - id: N232
@@ -3160,6 +3190,7 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² contraction; uniform bound open; paper final'
+  progress: partial
   openness_file: catalog/openness/W001_unsolved_page.md
   target: energy-chain
 - id: N236
@@ -3187,5 +3218,6 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: for every A a partition of [0,1) into sets E_t with f_t = 1_{E_t}, λ_t = 2^{−t} gives |{M > A}| ≥ 1/2 while Σ‖f_t‖₁ = 1; the best constant for K functions is C(K) ≍ log K (≍ log log Λ for scale span Λ); also negative for λ_k = ϑ^{±k} (any ϑ > 1) and in ℝ^d; paper final'
+  progress: full
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q9
