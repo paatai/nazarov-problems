@@ -1,0 +1,5 @@
+eps=0: splitting 0.000e+00, s1=0j, s2=(1.0010602365323023+0j)
+P=1            predicted d'(0) =  0.00000000   finite differences:  0.00000000 (eps=1e-4),  0.00000000 (eps=1e-5)
+P=i            predicted d'(0) =  0.81964182   finite differences:  0.81964180 (eps=1e-4),  0.81964182 (eps=1e-5)
+P=i z          predicted d'(0) =  1.28412246   finite differences:  1.28412245 (eps=1e-4),  1.28412246 (eps=1e-5)
+P=(1+2i) z^2   predicted d'(0) =  2.14025592   finite differences:  2.14025595 (eps=1e-4),  2.14025592 (eps=1e-5)

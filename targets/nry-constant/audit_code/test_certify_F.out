@@ -1,0 +1,5 @@
+M1: enclosure violations in 300 random boxes x 162 samples: 0
+M2 (Part B with D - 1e-3): FAILED as expected (Part B failed near t=0.21181011578732648)
+M3 (Part C with beta - 0.05): FAILED as expected (Part C failed at box s=[1.0252952575683594,1.025299072265625] t=[0.25,0.2500038146972656])
+M4 (Part C with beta - 0.02): FAILED as expected (Part C failed at box s=[0.001201629638671875,0.0012054443359375] t=[0.9999961853027344,1.0)
+M4 brute force: min over grid near p* of min_c Phi_mutated = 1.27417e-7 (negative means the mutated claim is false)

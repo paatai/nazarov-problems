@@ -1,0 +1,7 @@
+p=21: best cell midpoint x=1.405418945 : [lower bound for B(x)] - [upper bound for U(x)] = [-3.074255619882287769e-7 +/- 2.05e-26]
+U is NOT a supersolution (rigorous): False
+p=30: best cell midpoint x=1.407592773 : [lower bound for B(x)] - [upper bound for U(x)] = [-3.5895046730393548e-10 +/- 8.40e-27]
+U is NOT a supersolution (rigorous): False
+p=34: best cell midpoint x=1.407592773 : [lower bound for B(x)] - [upper bound for U(x)] = [2.264443665893675e-10 +/- 5.07e-26]
+U is NOT a supersolution (rigorous): True
+p=34: 191 of 192 strips have failed boxes (160s); first: ['[1.0000,1.0038]', '[1.0038,1.0076]', '[1.0076,1.0114]', '[1.0114,1.0153]', '[1.0153,1.0191]', '[1.0191,1.0229]', '[1.0229,1.0267]', '[1.0267,1.0305]']

@@ -1,0 +1,16 @@
+(s,t) = (21/20, 11/50), a = 181/1000
+  ell = 1e2: admissible in the paper's setting: True;  c_p - c_a = 0.0888773023024288133;  kappa - value = 0.00140928;  value < kappa: True
+  ell = 1e3: admissible in the paper's setting: True;  c_p - c_a = 0.090141640488822596047;  kappa - value = 0.000144942;  value < kappa: True
+  ell = 1e4: admissible in the paper's setting: True;  c_p - c_a = 0.090270795118274843566;  kappa - value = 1.57878e-5;  value < kappa: True
+  ell = 1e6: admissible in the paper's setting: True;  c_p - c_a = 0.090285032519309957839;  kappa - value = 1.55044e-6;  value < kappa: True
+  ell = 1e8: admissible in the paper's setting: True;  c_p - c_a = 0.090285174923755673891;  kappa - value = 1.40803e-6;  value < kappa: True
+(s,t) = (105001511/100000000, 55705263/250000000), a = 4598759035652393/25000000000000000
+  ell = 1e2: admissible in the paper's setting: True;  c_p - c_a = 0.088878130475090784793;  kappa - value = 0.00140845;  value < kappa: True
+  ell = 1e3: admissible in the paper's setting: True;  c_p - c_a = 0.090142996217657689401;  kappa - value = 0.000143587;  value < kappa: True
+  ell = 1e4: admissible in the paper's setting: True;  c_p - c_a = 0.090272196698805272813;  kappa - value = 1.43863e-5;  value < kappa: True
+  ell = 1e6: admissible in the paper's setting: True;  c_p - c_a = 0.090286439065117833432;  kappa - value = 1.43893e-7;  value < kappa: True
+  ell = 1e8: admissible in the paper's setting: True;  c_p - c_a = 0.090286581519137719796;  kappa - value = 1.43893e-9;  value < kappa: True
+Pentagons P_ell (class Q, vertical left side):
+  ell = 1e2: strictly convex True, x-range [-1,0], E = {0}x[5849136785652393/250000000000000,30849136785652393/250000000000000] (length ell: True), in strip of slope s*ell: True; c_p - c_a = 0.0892991169228952393, kappa - value = 0.000987466
+  ell = 1e4: strictly convex True, x-range [-1,0], E = {0}x[5849136785652393/2500000000000,30849136785652393/2500000000000] (length ell: True), in strip of slope s*ell: True; c_p - c_a = 0.0902767079623392389, kappa - value = 9.875e-6
+  ell = 1e8: strictly convex True, x-range [-1,0], E = {0}x[5849136785652393/250000000,30849136785652393/250000000] (length ell: True), in strip of slope s*ell: True; c_p - c_a = 0.0902865819705706012, kappa - value = 9.875e-10

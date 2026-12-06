@@ -1,0 +1,32 @@
+[sym] g/(eps e^-Theta) - (P1,P2,0) for a GENERIC profile phi: [0, 0, 0]
+[sym] <AE,E> - alpha*a : 0
+[sym] (3.2) Gamma - (P1,P2,0): [0, 0, 0]
+[sym] dsigma/dell - eta cos2phi: 0
+[sym] da/dell + 2 k sigma eta: 0
+[sym] dF1 - doc: 0
+[sym] dF2 - doc: 0
+[sym] polar form - P: [0, 0, 0]
+[sym] energy identity residual: 0
+[sym] <Gamma,E> + k sig eta / a : 0
+
+[cos] eta = pi**2*sin(pi*ell/L)/(4*L)  ; with L = pi^2/(4k): k*sin(4*ell*k/pi)
+[cos] max|eta'| = pi^3/(4L^2) -> 4*k**2/pi
+[cos] symmetry phi(L-ell) - (pi/2 - phi(ell)): 0
+[cos] int_0^L sin^2 phi d ell = Integral(1/2 - sin(pi*cos(pi*ell/L)/2)/2, (ell, 0, L))  (expected L/2)
+[cos] P(0) = (0, 0)
+[cos] P(L) = (0, 0)
+[cos] P'(0) = (0, pi**3*(1 - k)/(4*L**2))  doc: (0, q pi^3/(4L^2))
+[cos] P'(L) = (-pi**3/(4*L**2*(k - 1)), 0)  doc: (pi^3/(4 q L^2), 0)
+[cos] P'(L)_1 - pi^3/(4qL^2): 0
+[cos] P'(0)_2 - q pi^3/(4L^2): 0
+
+[const] L = 2*pi**2/gamma0 ; t' = pi**2*(16 - gamma0)/gamma0**2 ; doc t' - computed: 0
+[const] t'(gamma0=1) = 15*pi**2 = 148.04406601634037
+[const] 92/21 + 12/49 = 680/147 (doc 680/147)
+[const] 8/7*23/6 = 92/21 ; 64/49*3/2*(1/8) = 12/49
+[const] 680 sqrt2/1176 = 0.8177425360660754 (< 0.818?) True
+[const] 12/7 + 0.818 = 2.5322857142857145 (<= 3)
+[const] 4/pi = 1.2732395447351628 < 4/3: True
+[const] 3/2+1+4/pi = 3.7732395447351625 <= 23/6 = 3.8333333333333335
+[const] e^{-L} at k=1/8:  2.6752879910742397e-09  vs q >= 7/8
+[const] 3k = (3/8) gamma0 <= gamma; for gamma0<=2/3 -> 1/4

@@ -1,0 +1,22 @@
+seed 51: real connection s1=0.423866 -> s2=1.754304, lambda_u=2.5698, lambda_s=-2.8744
+  unperturbed |Delta| = 1.78e-15 (exact connection by symmetry)
+  eps = 0.2
+  perturbed saddles -0.70106+2.54960j, 0.06602+4.68048j; level ell = 0.563862
+Traceback (most recent call last):
+  File "/workspace/targets/gef-basins/scratch_audit_A/melnikov_indep.py", line 294, in <module>
+    main(eps, which)
+  File "/workspace/targets/gef-basins/scratch_audit_A/melnikov_indep.py", line 240, in main
+    p0 = phi(0.0)
+         ^^^^^^^^
+  File "/workspace/targets/gef-basins/scratch_audit_A/melnikov_indep.py", line 236, in phi
+    D, P = cfg.Delta(F)
+           ^^^^^^^^^^^^
+  File "/workspace/targets/gef-basins/scratch_audit_A/melnikov_indep.py", line 132, in Delta
+    P = self.points(F)
+        ^^^^^^^^^^^^^^
+  File "/workspace/targets/gef-basins/scratch_audit_A/melnikov_indep.py", line 127, in points
+    pu, tu = crossing(F, s1 + E0 * wu1, self.ell, +1.0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/gef-basins/scratch_audit_A/melnikov_indep.py", line 106, in crossing
+    raise RuntimeError('level not reached')
+RuntimeError: level not reached

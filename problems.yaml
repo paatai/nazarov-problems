@@ -447,7 +447,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c ≥ 1.286112477243 (computer-assisted, unconditional); upper bound c ≤ 1.286114748407 (conditional on the paper''s computer-assisted identity on [0,1]) passed the hostile audit, blind reconstruction pending; numerically c ≈ 1.2861124774'
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
 - id: N034
@@ -461,7 +461,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; an explicit certified lower solution W ≤ 𝔹; two-sided approximation within 3.7·10⁻⁷ pending the upper-bound check; structure (long jumps, bridge cascades) numerical'
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
 - id: N035

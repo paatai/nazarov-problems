@@ -1,0 +1,23 @@
+=== A. epoch durations (quadrature of <AE,E>) vs q^n T, and t' ===
+gamma0=1.000: max rel err dur_n/(q^n T)-1 = 2.30e-41; t'=148.044066 (doc 148.044066); t' - sum_(n<=60) dur_n - q^61 T/k = 1.81e-40; closed-form vs quad = 0.0
+gamma0=0.500: max rel err dur_n/(q^n T)-1 = 0.00e+00; t'=611.915473 (doc 611.915473); t' - sum_(n<=60) dur_n - q^61 T/k = 4.59e-39; closed-form vs quad = 0.0
+gamma0=0.100: max rel err dur_n/(q^n T)-1 = 2.30e-41; t'=15692.670998 (doc 15692.670998); t' - sum_(n<=60) dur_n - q^61 T/k = -1.6e-36; closed-form vs quad = 0.0
+
+=== B. g = d/dt(Ax) + x by real-time central differences vs eps e^-Theta Gamma ===
+gamma0=1.000: max_t ||g_fd - g_doc|| / ||x|| over epochs 0..60 = 7.59e-23
+gamma0=0.250: max_t ||g_fd - g_doc|| / ||x|| over epochs 0..60 = 1.07e-21
+
+=== C. global Lipschitz ratio (formula-based, scale-invariant), many pairs ===
+gamma0=1.0: same/near (gap<=1e-4): 1.5794k; same/medium (gap<=1): 1.5794k; any (gap<=L): 1.5794k; adjacent/far (gap<=5L): 1.5793k; very far (gap<=60L): 1.5792k; straddle node: 0.4648k; with 0 (t>=t'): 1.5499k   [bound 3k]
+gamma0=0.5: same/near (gap<=1e-4): 1.5272k; same/medium (gap<=1): 1.5272k; any (gap<=L): 1.5272k; adjacent/far (gap<=5L): 1.5272k; very far (gap<=60L): 1.5261k; straddle node: 0.2077k; with 0 (t>=t'): 1.5200k   [bound 3k]
+gamma0=0.1: same/near (gap<=1e-4): 1.5036k; same/medium (gap<=1): 1.5036k; any (gap<=L): 1.5036k; adjacent/far (gap<=5L): 1.5036k; very far (gap<=60L): 1.5035k; straddle node: 0.0377k; with 0 (t>=t'): 1.5033k   [bound 3k]
+gamma0=0.01: same/near (gap<=1e-4): 1.5003k; same/medium (gap<=1): 1.5003k; any (gap<=L): 1.5003k; adjacent/far (gap<=5L): 1.5003k; very far (gap<=60L): 1.5003k; straddle node: 0.0037k; with 0 (t>=t'): 1.5003k   [bound 3k]
+
+adversarial local maximisation of the ratio (gamma0 = 1):
+  best ratio found = 1.57968 k   (bound 3k; infinitesimal sup from audit_profile: 1.57938k)
+
+=== D. ||dg/dt|| <= 3k * (-d||x||/dt) in real time (central differences of g_doc and ||x||) ===
+  max ||dg/dt|| / (-d||x||/dt) = 1.5877 k  (bound 3k)
+
+=== E. ratio from real-time finite differences only (no closed forms), random pairs ===
+  max ratio (pure FD) = 1.57937 k  (bound 3k)

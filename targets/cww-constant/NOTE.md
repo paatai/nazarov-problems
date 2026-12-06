@@ -100,3 +100,7 @@ Ambiguities: "$\Phi$" is the unnormalized tail above (the value of $c$ depends o
   - no local regime (consistent with C1).
 - C5 → [proved] $\mathbb B(x)\le e^{-x^2/2}$, $c\le2.13815$.
 - Exact value of $c$ (closed form): open. The smallest missing lemmas are listed in `constructor_A.md` §8.
+- 2026-12-06 04:13 PT — audits: hostile (`audit_hostile.md`) (1) VALID/NEW, (2) VALID (conditional)/NEW, (3) VALID, (4) VALID, (5) VALID/NOT NEW
+  (CWW 1985 Thm 3.1, credit). Blind level 1 (`blind_reconstruction.md`): (1) VALID (independent c ≥ 1.286112477438929), (4) VALID,
+  (2) INCONCLUSIVE (no error; not independently reproduced). ⇒ (1), (4) and the lower half of (3) **verified (passed hostile audit and
+  blind reconstruction)**; (2) awaits a level-2 blind reconstruction.

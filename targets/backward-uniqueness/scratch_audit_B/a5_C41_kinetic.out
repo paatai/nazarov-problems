@@ -1,0 +1,4 @@
+d a/d xi1 formula vs FD: 0.7420256345784757 0.742025634561938
+inner integral int_0^inf phi(a)chi(a) a_1 dxi_1 vs int_0^1 phi chi ds: max abs error over 49 (xi2,xi3) = 8.60e-16
+=> <V phi, V chi> = |[0,1]^2| * <phi,chi> = <phi,chi> (weight cancels identically).
+a takes values -0.9805806756909202 0.9805806756909202 ; |a|<1; {a=0}={xi_1=0} is Lebesgue-null; a(1e-9,0,0) = 1e-09

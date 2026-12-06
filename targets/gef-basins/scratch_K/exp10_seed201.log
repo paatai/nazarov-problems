@@ -1,0 +1,11 @@
+seed 201 it 1: SKELETON LOOP saddle (np.float64(0.82038), np.float64(-0.20576)) max (np.float64(-0.05135), np.float64(-1.68899)) zeros [(np.float64(0.62059), np.float64(0.38266)), (np.float64(1.02674), np.float64(-0.7257))]
+seed 201 it 1: M<deg at max (np.float64(-0.05135), np.float64(-1.68899)): deg 12, M 11
+seed 201 it 7: SKELETON LOOP saddle (np.float64(-1.95214), np.float64(1.04314)) max (np.float64(-2.74756), np.float64(2.50297)) zeros [(np.float64(-1.73241), np.float64(1.70056)), (np.float64(-2.29113), np.float64(0.2917))]
+seed 201 it 8: SKELETON LOOP saddle (np.float64(0.29809), np.float64(-0.06255)) max (np.float64(-1.02869), np.float64(1.78091)) zeros [(np.float64(-0.08179), np.float64(0.64736)), (np.float64(0.76659), np.float64(-0.8854))]
+seed 201 it 8: M<deg at max (np.float64(-1.02869), np.float64(1.78091)): deg 14, M 13
+seed 201 it 15: SKELETON LOOP saddle (np.float64(-2.83507), np.float64(-0.0741)) max (np.float64(-3.46872), np.float64(1.80591)) zeros [(np.float64(-2.81575), np.float64(0.32702)), (np.float64(-2.82829), np.float64(-0.50882))]
+seed 201 it 17: SKELETON LOOP saddle (np.float64(-2.19743), np.float64(-0.3947)) max (np.float64(-4.27549), np.float64(0.37039)) zeros [(np.float64(-2.76183), np.float64(-0.27684)), (np.float64(-1.55992), np.float64(-0.37688))]
+seed 201 it 17: SKELETON LOOP saddle (np.float64(-1.0051), np.float64(2.05958)) max (np.float64(1.22447), np.float64(-1.03809)) zeros [(np.float64(-1.8712), np.float64(2.63743)), (np.float64(-0.59337), np.float64(1.59381))]
+seed 201 it 17: M<deg at max (np.float64(1.22447), np.float64(-1.03809)): deg 15, M 14
+AGG {'zeros': 228.0, 'S': 605.0, 'N': 605.0, 'maxima': 57.0, 'deg': 435.0, 'M': 432.0, 'maxima_incomplete': 19.0, 'saddles_inner': 301.0, 'max_inner_kac': 76.0, 'area': 706.8583470577037, 'samples': 25.0, 'skeleton_loops': 6.0, 'M<deg': 3.0}
+Sdist {1: 6, 2: 89, 3: 111, 4: 22}

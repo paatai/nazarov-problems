@@ -1,0 +1,7 @@
+seed 500 violations 0 of 26
+seed 501 violations 0 of 58
+seed 502 violations 1 of 86
+seed 503 violations 1 of 112
+seed 504 violations 1 of 140
+seed 505 violations 1 of 168
+RESULT 500 6 viol 1 tot 168 quantiles of max(W_s-U(s)) along delta: [-0.     -0.     -0.      0.0595]

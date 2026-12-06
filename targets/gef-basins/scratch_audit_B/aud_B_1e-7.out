@@ -1,0 +1,20 @@
+EPS upper bound used: [1.0000000000000000000000000000000000000e-7 +/- 5.09e-46]  grid h = 0.0078125  W1, W2 vertices: 755 614
+G0 v_0 = top-left, u_0 = top-right corner of Q_s                   PASS
+G1 Im > dy for all vertices after the first (both walls)           PASS
+G2 W1, W2 simple (exact) None None                                 PASS
+G3 W1, W2 disjoint (exact) None                                    PASS
+G4 only last segments meet D_m, last vertices in int D_m (exact)   PASS
+G5 alpha_B in {Im >= dy}: downward ray from M0 - i RM misses alpha_B PASS
+   angles of last vertices about M0: W2 128.11 deg, W1 96.37 deg
+   min |W1|, |W2| = 0.6405, 0.5702 ; max = 1.6230, 1.4072
+geometry time 0.2 s
+B1 Re w < -1 on Q_s                                                PASS   [1 boxes]
+B1 sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right         PASS   [4 boxes]
+B2 ascending inflow across W1 and W2 (exact normals)               PASS   [1367 boxes]
+B3a <grad U, e^{i phi}> < 0 on the full circle dD_m                PASS   [84 boxes]
+B3b |w| < 1 on D_m (strict concavity; f != 0)                      PASS   [4762 boxes]
+cover: 917 boundary cells, 9392 interior cells
+B4 grad U != 0 and f != 0 on every cell meeting P_B minus int D_m  PASS   [10309 boxes]
+sanity parity: (0,0.3) in P_B: False  (0, 0.8) in P_B: True
+total Pert evaluations 16527, time 8.9 s
+ALL AUDIT CHECKS PASSED

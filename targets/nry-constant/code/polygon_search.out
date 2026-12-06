@@ -1,0 +1,8 @@
+/workspace/targets/nry-constant/code/polygon_search.py:15: RuntimeWarning: overflow encountered in exp
+  xs = np.concatenate(([-1.0], np.sort(-1 + 1 / (1 + np.exp(-z))), [0.0]))
+N=1 pieces: best value 0.089316397477 (kappa - best = 9.70e-04), eps at best = 9.49e-09
+N=2 pieces: best value 0.090200292346 (kappa - best = 8.63e-05), eps at best = 1.95e-16
+N=3 pieces: best value 0.090283151440 (kappa - best = 3.43e-06), eps at best = 1.13e-11
+N=4 pieces: best value 0.089812961486 (kappa - best = 4.74e-04), eps at best = 4.83e-16
+N=6 pieces: best value 0.089316397475 (kappa - best = 9.70e-04), eps at best = 6.87e-09
+overall best 0.090283151440, kappa = 0.090286582958

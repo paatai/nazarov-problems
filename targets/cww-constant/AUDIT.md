@@ -17,4 +17,20 @@ c ≤ 1.286114748407, conditional on the paper's computer-assisted identity 𝔹
   No later work computes c or 𝔹. Only wording issues found.
 
 ## Blind reconstruction (level 1)
-- Pending (`blind_reconstruction.md`).
+- Agent: fresh subagent, launched 2026-12-06 ~02:55 PT; file `blind_reconstruction.md` (code `blind_code/`). Phase 1 written before
+  any target file was opened. Its numbering: (1) = claim (1), (2) = claim (2), (3) = claim (4).
+- (1) **VALID** — independent certified lower bound c ≥ 1.286112477438929 (explicit chain of 9 splits + concavity, using only the
+  paper's non-computer-assisted facts), 2·10^{−10} stronger than claimed; the constructor's certificate `rf2f.npz` replays.
+- (2) **INCONCLUSIVE** — no error found (logic checked, `upper_verify.py` reviewed in full, replay passes: 329,369 boxes, 0 failures), but
+  no independent certificate at this sharpness; the blind's own unconditional upper bound is only c ≤ 1.3007107 (not audited, not used).
+  Smallest missing piece: an independently implemented dilation check.
+- Claim (4) **VALID** — reconstructed independently (same argument), non-computer-assisted.
+- Claim (3): lower half W ≤ 𝔹 follows from (1) [verified]; upper half stands or falls with (2). Claim (5) is the credited
+  Chang–Wilson–Wolff bound (not claimed as new; hostile VALID).
+
+## Conclusion (2026-12-06 04:13 PT)
+- **Verified (passed hostile audit and blind reconstruction):** (1) c ≥ 1.286112477243 (unconditional; uses only computer-free results of
+  the paper); (4) 𝔹 is not of the form αΦ+β on any subinterval of (0, √3), so √3 is the least threshold for 𝔹 = cΦ; (3, lower half).
+- **Not yet verified:** (2) c ≤ 1.286114748407 (conditional on the paper's computer-assisted identity 𝔹 = 1 − 𝒜^{−1} on [0,1]) and the
+  upper half of (3). Level-2 blind reconstruction launched (fresh agent, key lemma statements only, own verifier).
+- The certificate `code_A/rf2f.npz` is now tracked in git (it was excluded by the `*.npz` ignore rule), together with all target logs.

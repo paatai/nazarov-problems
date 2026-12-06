@@ -1,0 +1,12 @@
+seed 202 it 2: SKELETON LOOP saddle (np.float64(0.44968), np.float64(-1.3342)) max (np.float64(-0.94875), np.float64(-2.22076)) zeros [(np.float64(0.37457), np.float64(-1.0088)), (np.float64(0.49204), np.float64(-1.64778))]
+seed 202 it 14: SKELETON LOOP saddle (np.float64(-2.19774), np.float64(-0.13749)) max (np.float64(-0.4519), np.float64(-0.67718)) zeros [(np.float64(-2.92067), np.float64(0.01692)), (np.float64(-1.59416), np.float64(-0.22579))]
+seed 202 it 14: SKELETON LOOP saddle (np.float64(-0.55358), np.float64(2.03457)) max (np.float64(-0.4519), np.float64(-0.67718)) zeros [(np.float64(-0.57299), np.float64(2.50095)), (np.float64(-0.47916), np.float64(1.65265))]
+seed 202 it 14: SKELETON LOOP saddle (np.float64(1.43808), np.float64(-0.39166)) max (np.float64(-0.4519), np.float64(-0.67718)) zeros [(np.float64(1.97509), np.float64(-0.19256)), (np.float64(0.90502), np.float64(-0.41272))]
+seed 202 it 14: M<deg at max (np.float64(-0.4519), np.float64(-0.67718)): deg 20, M 17
+seed 202 it 17: SKELETON LOOP saddle (np.float64(-1.1069), np.float64(1.98098)) max (np.float64(-1.84586), np.float64(0.36281)) zeros [(np.float64(-1.52781), np.float64(2.65608)), (np.float64(-0.8864), np.float64(1.39987))]
+seed 202 it 17: M<deg at max (np.float64(-1.84586), np.float64(0.36281)): deg 12, M 11
+seed 202 it 20: SKELETON LOOP saddle (np.float64(1.71156), np.float64(-0.98466)) max (np.float64(2.57617), np.float64(-2.86341)) zeros [(np.float64(1.30396), np.float64(-0.83728)), (np.float64(2.01937), np.float64(-1.20766))]
+seed 202 it 20: SKELETON LOOP saddle (np.float64(-2.15339), np.float64(-0.35472)) max (np.float64(-4.10506), np.float64(-0.5581)) zeros [(np.float64(-1.63232), np.float64(-0.3073)), (np.float64(-2.61712), np.float64(-0.44094))]
+seed 202 it 21: SKELETON LOOP saddle (np.float64(0.2955), np.float64(0.36875)) max (np.float64(1.42544), np.float64(2.03489)) zeros [(np.float64(0.61865), np.float64(0.94488)), (np.float64(0.27414), np.float64(-0.50124))]
+AGG {'zeros': 228.0, 'S': 605.0, 'N': 605.0, 'maxima': 53.0, 'deg': 384.0, 'M': 380.0, 'maxima_incomplete': 11.0, 'saddles_inner': 304.0, 'max_inner_kac': 64.0, 'area': 706.8583470577037, 'samples': 25.0, 'skeleton_loops': 8.0, 'asc_fail': 1.0, 'M<deg': 2.0}
+Sdist {1: 8, 2: 91, 3: 102, 4: 26, 5: 1}

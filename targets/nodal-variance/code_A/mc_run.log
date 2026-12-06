@@ -1,0 +1,11 @@
+n=10 res=12 M=4000: mean N_dom = 10.133 (mean/n^2 = 0.1013), Var = 11.505 +- 0.257, Var/n^2 = 0.1151, time 2.2s
+n=20 res=12 M=4000: mean N_dom = 28.681 (mean/n^2 = 0.0717), Var = 47.814 +- 1.069, Var/n^2 = 0.1195, time 36.3s
+n=30 res=12 M=3000: mean N_dom = 59.009 (mean/n^2 = 0.0656), Var = 105.484 +- 2.724, Var/n^2 = 0.1172, time 17.1s
+n=40 res=12 M=2000: mean N_dom = 100.917 (mean/n^2 = 0.0631), Var = 196.181 +- 6.205, Var/n^2 = 0.1226, time 19.3s
+n=60 res=12 M=1200: mean N_dom = 220.165 (mean/n^2 = 0.0612), Var = 463.559 +- 18.933, Var/n^2 = 0.1288, time 19.2s
+n=80 res=12 M=800: mean N_dom = 388.200 (mean/n^2 = 0.0607), Var = 836.055 +- 41.829, Var/n^2 = 0.1306, time 24.8s
+DONE
+n=120 res=12 M=600: mean N_dom = 866.320 (mean/n^2 = 0.0602), Var = 1764.091 +- 101.935, Var/n^2 = 0.1225, time 35.3s
+n=160 res=12 M=400: mean N_dom = 1531.605 (mean/n^2 = 0.0598), Var = 3165.758 +- 224.133, Var/n^2 = 0.1237, time 33.1s
+n=40 res=20 M=1000: mean N_dom = 100.926 (mean/n^2 = 0.0631), Var = 198.453 +- 8.880, Var/n^2 = 0.1240, time 25.5s
+DONE2

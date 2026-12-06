@@ -1,0 +1,2 @@
+symmetric P:   max rel FD error E'=-2D: 1.4e-04 ; D' formula: 2.3e-04 ; max N/N-bound = 1.0000 (must be <= 1)
+NON-symmetric P (lemma not applicable): max N/N-bound = 1.0000 ; N(0) -> max N: [(np.float64(20.42), np.float64(20.42)), (np.float64(14.22), np.float64(14.22)), (np.float64(5.27), np.float64(5.27))]

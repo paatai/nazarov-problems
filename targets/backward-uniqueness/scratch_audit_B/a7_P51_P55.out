@@ -1,0 +1,19 @@
+P5.1 delta=0.0625 xi=3.0: |Gamma^ quad - formula| = 2.89e-33; |Gamma^| = 0.000866297;  |Psi^| (quad) = 0.0624
+P5.1 delta=0.0625 xi=100.531: |Gamma^ quad - formula| = 2.69e-35; |Gamma^| = 0.000223478;  |Psi^| (quad) = 1.12e-33
+P5.1 delta=0.0625 xi=150.796: |Gamma^ quad - formula| = 8.51e-36; |Gamma^| = 6.0337e-5;  |Psi^| (quad) = 4.22e-34
+P5.1 delta=0.0625 xi=251.327: |Gamma^ quad - formula| = 1.5e-36; |Gamma^| = 1.45585e-5;  |Psi^| (quad) = 1.41e-34
+P5.1 delta=0.03125 xi=3.0: |Gamma^ quad - formula| = 3.47e-33; |Gamma^| = 0.000108449;  |Psi^| (quad) = 0.0312
+P5.1 delta=0.03125 xi=201.062: |Gamma^ quad - formula| = 6.02e-36; |Gamma^| = 5.28522e-5;  |Psi^| (quad) = 5.62e-34
+P5.1 delta=0.03125 xi=301.593: |Gamma^ quad - formula| = 1.5e-36; |Gamma^| = 1.35162e-5;  |Psi^| (quad) = 2.11e-34
+P5.1 delta=0.03125 xi=502.655: |Gamma^ quad - formula| = 0.0; |Gamma^| = 2.8884e-6;  |Psi^| (quad) = 7.03e-35
+P5.5(a) alpha formula: True
+        t' - t(l) formula (kappa<1/2, numeric subs): True
+        equation U(Ae')+X - alpha*delta*Gt_delta(w): True
+P5.5 beta=0.5: (b) ||P||/delta at l=-1,-5,-20,-60: [2.5878 2.5856 2.5855 2.5855] (claimed bound 3.7)
+           (c) sup ||P(l)-P(l')||/|l-l'| (|l-l'| <= delta/2) at l=-1.5,-5,-20,-60,-120: [10.343 10.335 10.335 10.335 10.335]
+           (d) exponent 0.50: max quotient at scales l=-2,-6,-12,-25,-50,-100: ['1.253e-01', '1.252e-01', '1.251e-01', '1.251e-01', '1.251e-01', '1.251e-01']
+           (d) exponent 0.60: max quotient at scales l=-2,-6,-12,-25,-50,-100: ['1.265e-01', '1.650e-01', '2.462e-01', '5.856e-01', '3.100e+00', '8.691e+01']
+P5.5 beta=0.8: (b) ||P||/delta at l=-1,-5,-20,-60: [2.5881 2.5855 2.5855 2.5855] (claimed bound 3.7)
+           (c) sup ||P(l)-P(l')||/|l-l'| (|l-l'| <= delta/2) at l=-1.5,-5,-20,-60,-120: [10.344 10.335 10.335 10.335 10.335]
+           (d) exponent 0.80: max quotient at scales l=-2,-6,-12,-25,-50,-100: ['1.055e-01', '1.055e-01', '1.055e-01', '1.055e-01', '1.055e-01', '1.055e-01']
+           (d) exponent 0.90: max quotient at scales l=-2,-6,-12,-25,-50,-100: ['1.082e-01', '1.350e-01', '1.884e-01', '3.880e-01', '1.556e+00', '2.503e+01']

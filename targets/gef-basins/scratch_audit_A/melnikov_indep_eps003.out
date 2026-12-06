@@ -1,0 +1,13 @@
+seed 23: real connection s1=0.183794 -> s2=-0.377437, lambda_u=2.9332, lambda_s=-3.5532
+  unperturbed |Delta| = 4.16e-17 (exact connection by symmetry)
+  eps = 0.03
+  perturbed saddles 0.18683+0.05661j, -0.37865-0.00327j; level ell = -0.690185
+  after complex perturbation: splitting phi(0) = -1.419e-01; secant guess s* = -0.04964
+  restored connection at s* = -0.038678762727: |p^u - p^s| = 4.26e-16
+  saddles s1 = 0.181069-0.000319j, s2 = -0.378450+0.008282j; p = -0.109244+0.004554j  (Im p != 0: curved, non-symmetric)
+  lambda_u(s1) = 3.12324, lambda_s(s2) = -3.83818
+  h1 = i z                                     : FD splitting X^D_hDelta = -2.215534074 (dl=2e-5: -2.215533902),  Melnikov = -2.215534248,  rel.diff = 7.9e-08; |cos(X, D_hDelta)| = 1.4e-10; tail_u share = 1.9e-03
+  h = 1                                        : FD splitting X^D_hDelta =  0.009010186 (dl=2e-5:  0.009010187),  Melnikov =  0.009010187,  rel.diff = 3.5e-08; |cos(X, D_hDelta)| = 1.2e-09; tail_u share = 8.6e-04
+  h = (0.3-0.8i) + (0.5+0.2i) z - 0.4i z^2     : FD splitting X^D_hDelta = -0.817378985 (dl=2e-5: -0.817378980),  Melnikov = -0.817379042,  rel.diff = 7.0e-08; |cos(X, D_hDelta)| = 3.1e-09; tail_u share = 1.0e-03
+  h = e^{i pi/5} z^3                           : FD splitting X^D_hDelta = -0.088310454 (dl=2e-5: -0.088310454),  Melnikov = -0.088310457,  rel.diff = 4.5e-08; |cos(X, D_hDelta)| = 6.4e-11; tail_u share = 2.8e-03
+  h = random deg 6                             : FD splitting X^D_hDelta = -2.542965064 (dl=2e-5: -2.542964842),  Melnikov = -2.542965288,  rel.diff = 8.8e-08; |cos(X, D_hDelta)| = 1.6e-08; tail_u share = 1.1e-03

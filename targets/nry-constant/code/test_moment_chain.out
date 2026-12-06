@@ -1,0 +1,1 @@
+tested 2000 | max |value - J0| = 3.45e-31 | max (J0 - Psi(n')) = 1.97e-31 | max (Psi(n') - Psi(n*)) = 1.23e-30 | max Psi(n*) = 0.0897295690084 <= kappa

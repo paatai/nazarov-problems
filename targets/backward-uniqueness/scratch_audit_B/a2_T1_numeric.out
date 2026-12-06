@@ -1,0 +1,12 @@
+(a) sup_delta ||Gt|| = 1.81211 (claimed bound 1.94);  sup_delta ||Gt'|| = 5.70282 (claimed bound 7.17)
+    rigorous Leibniz values: e^(1/16)(||w psi||+||psi'||) = 1.93290;  e^(1/16)(...) = 7.16846
+    delta*M with delta=gamma/16, M=max(B1,2B0)=7.1685: delta*M/gamma = 0.4480 vs 1/sqrt3 = 0.5774
+(b) gamma=1.0: (P1) ratio ||Gamma||/||Psi|| = 0.13078 = 0.1308 gamma ; (P2) sup_c ratio = 0.22690 = 0.2269 gamma
+(b) gamma=0.5: (P1) ratio ||Gamma||/||Psi|| = 0.06534 = 0.1307 gamma ; (P2) sup_c ratio = 0.11336 = 0.2267 gamma
+(b) gamma=0.25: (P1) ratio ||Gamma||/||Psi|| = 0.03266 = 0.1307 gamma ; (P2) sup_c ratio = 0.05667 = 0.2267 gamma
+(b) gamma=0.1: (P1) ratio ||Gamma||/||Psi|| = 0.01307 = 0.1307 gamma ; (P2) sup_c ratio = 0.02267 = 0.2267 gamma
+(b) gamma=0.01: (P1) ratio ||Gamma||/||Psi|| = 0.00131 = 0.1307 gamma ; (P2) sup_c ratio = 0.00227 = 0.2267 gamma
+(c) gamma=1.0: max direct ratio over 120 random pairs = 0.132435 (= 0.1324 gamma); max rel. deviation from Lemma 3.3 one-parameter formula = 1.06e-11
+    sup_h Lemma-3.3 ratio = 0.132435 at h = 1.0e-6; ratio at h=inf: 0.130777
+(c) gamma=0.25: max direct ratio over 120 random pairs = 0.0326913 (= 0.1308 gamma); max rel. deviation from Lemma 3.3 one-parameter formula = 9.07e-12
+    sup_h Lemma-3.3 ratio = 0.0326913 at h = 1.0e-6; ratio at h=inf: 0.0326649

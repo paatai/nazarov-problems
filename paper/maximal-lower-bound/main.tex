@@ -1,0 +1,600 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions},
+  pdfauthor={Paata Ivanisvili},
+  pdfsubject={}, pdfkeywords={}, pdfcreator={}, pdfproducer={}
+}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pp}{\frac{p}{p-1}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\interior}{int}
+\newcommand{\loc}{\mathrm{loc}}
+
+\begin{document}
+
+\title[Sharpness of Lerner's lower bound]{Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions}
+\author{Paata Ivanisvili}
+\subjclass[2020]{Primary 42B25; Secondary 47A30}
+\keywords{Uncentered maximal function, strong maximal function, lower bounds, sharp constants, rising sun lemma}
+
+\begin{abstract}
+Lerner proved that the uncentered Hardy--Littlewood maximal operator on the real line satisfies $\|Mf\|_p\ge(\frac{p}{p-1})^{1/p}\|f\|_p$ for $1<p<\infty$. Ivanisvili, Jaye and Nazarov extended this inequality to the maximal operator over parallelepipeds with sides parallel to $n$ fixed linearly independent vectors in $\R^n$, and asked whether the constant is best possible. We show that it is, in every dimension: for the uncentered maximal operator $M_S$ over axis-parallel boxes in $\R^n$,
+\[
+\inf_{0\le f\in L^p(\R^n),\ f\ne 0}\frac{\|M_Sf\|_p^p}{\|f\|_p^p}=\frac{p}{p-1}\qquad(n\ge 1,\ 1<p<\infty).
+\]
+The near-extremizers are indicator functions of multiscale ``Swiss cheeses'': in every cube of a grid one removes the subcubes whose index sum is divisible by $m$, and one iterates this at much finer scales. Every axis-parallel line then meets the removed subcubes of every cell in exactly the proportion $1/m$, and a counting argument on lines shows that thin boxes gain nothing. On the real line we also give a construction with explicit two-sided error bounds, based on the rising sun lemma and inclusion--exclusion.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+For $f\in L^1_{\loc}(\R^n)$ let
+\begin{equation}\label{eq:MS}
+M_Sf(x)=\sup_{R\ni x}\frac{1}{|R|}\int_R|f|,
+\end{equation}
+where the supremum is taken over all boxes $R=[a_1,b_1]\times\dots\times[a_n,b_n]$, $a_j<b_j$, that contain $x$. For $n=1$ this is the uncentered Hardy--Littlewood maximal function, which we denote by $M$. By the Lebesgue differentiation theorem $M_Sf\ge|f|$ almost everywhere, so $\|M_Sf\|_p\ge\|f\|_p$. A.~K.~Lerner \cite[\S4]{Le} observed that on the real line the rising sun lemma of F.~Riesz \cite{Ri} gives the better bound
+\begin{equation}\label{eq:Lerner}
+\|Mf\|_{L^p(\R)}\ge\Big(\frac{p}{p-1}\Big)^{1/p}\|f\|_{L^p(\R)},\qquad f\in L^p(\R),\ 1<p<\infty;
+\end{equation}
+in his terminology, the lower operator norm $\inf_{\|f\|_p=1}\|Mf\|_p$ of $M$ on $L^p(\R)$ is at least $(p/(p-1))^{1/p}$. Answering a question of Lerner, Ivanisvili, Jaye and Nazarov \cite{IJN} proved that the uncentered maximal operator over translates and dilates of any centrally symmetric convex body in $\R^n$ has lower operator norm larger than $1$ on $L^p$, $1<p<\infty$. Using a Bellman function going back to Melas, Nikolidakis and Stavropoulos \cite{MNS}, who found the sharp lower bounds for dyadic-like maximal operators, they also proved \cite[Corollary~1]{IJN} the following: if $\mathcal Q$ is the family of all parallelepipeds in $\R^n$ with sides parallel to $n$ fixed linearly independent vectors, and $M_{\mathcal Q}f(x)$ denotes the supremum of the averages of $|f|$ over the elements of $\mathcal Q$ that contain $x$, then
+\begin{equation}\label{eq:IJN}
+\|M_{\mathcal Q}f\|_{L^p(\R^n)}\ge\Big(\frac{p}{p-1}\Big)^{1/p}\|f\|_{L^p(\R^n)}\qquad\text{for all }f\ge 0,\ f\in L^p(\R^n).
+\end{equation}
+Directly after this corollary they wrote (\cite[\S1.2]{IJN}, p.~3 of the arXiv version):
+\begin{quote}
+``We wonder if the constant $\bigl(\frac{p}{p-1}\bigr)^{1/p}$ is the best possible in Corollary 1.''
+\end{quote}
+The same question appears in the 2013 poster \cite{IJN13} that preceded \cite{IJN} (panel ``Conclusions and Questions''), first for the real line: ``Is the constant $(\frac{p}{p-1})^{1/p}$ the best possible? The same question in the case of parallelepipeds.'' As far as we know, the question has been open also for $n=1$.
+
+\subsection{Results}
+For $n\ge1$ and $1<p<\infty$ let
+\begin{equation}\label{eq:cn}
+c_n(p)=\inf\Big\{\frac{\|M_Sf\|_p^p}{\|f\|_p^p}:\ 0\le f\in L^p(\R^n),\ f\ne 0\Big\}.
+\end{equation}
+Since $M_Sf=M_S|f|$, nothing changes if $f$ is allowed to take arbitrary signs, and by a linear change of variables (Lemma~\ref{lem:par}) the best constant in \eqref{eq:IJN} equals $c_n(p)^{1/p}$ for every family $\mathcal Q$ as above. By \eqref{eq:Lerner} and \eqref{eq:IJN}, $c_n(p)\ge p/(p-1)$.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge 1$ and every $1<p<\infty$,
+\[
+c_n(p)=\frac{p}{p-1}.
+\]
+More precisely, for every $\eps>0$ there is a finite union $E$ of cubes in $\R^n$ such that $\|M_S\one_E\|_p^p\le(\frac{p}{p-1}+\eps)|E|$. Consequently, the constant $(p/(p-1))^{1/p}$ is best possible in \eqref{eq:Lerner}, and in \eqref{eq:IJN} for every family of parallelepipeds with sides parallel to $n$ fixed linearly independent vectors.
+\end{theorem}
+
+The sets $E$ are described in Section~\ref{sec:swiss}; a single sequence of them is near-extremal for all $p\in(1,\infty)$ at once (Proposition~\ref{prop:allp}). For boxes, the lower bound $c_n(p)\ge p/(p-1)$ also follows from \eqref{eq:Lerner} by slicing; we include this short argument in Section~\ref{sec:prelim} to keep the paper self-contained.
+
+On the real line we give, in addition, a construction with explicit two-sided error bounds. For a real number $m>0$ and an integer $K\ge1$ let $E_{m,K}\subset\R$ be the union of $2^K$ unit intervals obtained from $[0,1]$ by $K$ times placing two copies of the current set side by side, separated by a gap equal to $1/m$ times the length of the current convex hull (Section~\ref{sec:1d}).
+
+\begin{theorem}\label{thm:1d}
+For $1<p<\infty$, $m>0$ and $K\ge 1$,
+\[
+\frac{p}{p-1}\Big(1+\frac1p\,e^{-(p-1)K/(2m)}\Big)\ \le\ \frac{\|M\one_{E_{m,K}}\|_p^p}{|E_{m,K}|}\ \le\ \frac{p}{p-1}\Big(1+\frac{1}{m+1}+e^{-(p-1)K/(2m+1)}\Big).
+\]
+\end{theorem}
+
+In particular, for $m\in\N$ and $K=m^2$ the ratio tends to $p/(p-1)$ as $m\to\infty$, uniformly in $p\ge 1+\delta$ for every $\delta>0$, and the left inequality shows that $(p-1)K/m\to\infty$ is necessary. The left inequality is a special case of a general fact: a near-extremal set must have small density in every interval, or box, that contains it (Propositions~\ref{prop:hull} and~\ref{prop:sparse}).
+
+\subsection{Ideas}
+In dimension one, the rising sun lemma and the identity $M=\max\{M_L,M_R\}$ for the one-sided maximal functions $M_L$ and $M_R$ (Lemma~\ref{lem:maxLR}) give, for every measurable $E\subset\R$ with $0<|E|<\infty$,
+\[
+\|M\one_E\|_p^p=\frac{p}{p-1}|E|+p\int_0^1 s^{p-1}\big|\{M_L\one_E>s\}\setminus\{M_R\one_E>s\}\big|\,ds,
+\]
+so a set is near-extremal exactly when its left and right level sets nearly coincide for most levels. A single interval is far from extremal (its ratio is $\frac{p+1}{p-1}$), while the sets $E_{m,K}$, which have relatively small gaps at all scales and small density at the top scale, are near-extremal.
+
+For $n\ge 2$ the difficulty is that boxes can be arbitrarily thin. By slicing, $M_Sf$ dominates the one-dimensional maximal function of $f$ along every coordinate line, so a near-extremizer must be near-extremal along almost every line in each coordinate direction; in addition, thin boxes that cross many lines must not see larger averages. Tensor products do not help: since boxes are products of intervals, $M_S(f_1\otimes f_2)=M_Sf_1\otimes M_Sf_2$, so the ratio in \eqref{eq:cn} is multiplicative and products of one-dimensional functions give at least $c_1(p)^n\ge(p/(p-1))^n$. The same tensorization shows that the operator norm of $M_S$ on $L^p(\R^n)$ is the $n$-th power of the operator norm of $M$ on $L^p(\R)$ \cite{GMS}; Theorem~\ref{thm:main} shows that, in contrast, the lower constant does not depend on the dimension.
+
+Our sets are built as follows. At each level, every surviving cube of the current grid is divided into $m^n$ congruent subcubes indexed by $a\in\{0,\dots,m-1\}^n$, the subcubes with $a_1+\dots+a_n\equiv 0\pmod m$ are removed, and the grid is then refined by a large factor. If all coordinates but one are fixed, the congruence has exactly one solution in the remaining coordinate; hence every axis-parallel line meets the removed subcubes of each cell in a single interval of relative length $1/m$. Along every line the set therefore looks like a one-dimensional Cantor-type set with relative gaps $1/m$ at all scales. A counting argument on lines (Lemma~\ref{lem:line}), integrated by Fubini's theorem along the longest side of a box, shows that a box that passes through a removed subcube of level $i$ and is not contained in it sees a density of $E$ at most $D_i+\lambda_i/w_{\max}$. Here $D_i$ is the density of $E$ at the scale of the removed subcube, $w_{\max}$ is the longest side of the box, and $\lambda_i$ is a small error coming from the finer scales and from the two cells at the ends of each segment. A box through a point deep inside a removed subcube either stays in it or has a long side. Thus $M_S\one_E\le D_i+o(1)$ on most of each removed subcube of level $i$, as in dimension one, and summing over the levels gives Theorem~\ref{thm:main}. No covering argument and no $n$-dimensional rising sun lemma are needed for the upper bound.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} contains notation, the rising sun lemma and the lower bound. Theorem~\ref{thm:1d} is proved in Section~\ref{sec:1d}, and Theorem~\ref{thm:main} in Section~\ref{sec:swiss}. Section~\ref{sec:remarks} contains remarks on the sparsity of near-extremizers, the dependence of the error on the parameters, other hole patterns, and a second route via diagonal slabs. Open problems are listed in Section~\ref{sec:open}.
+
+\section{Preliminaries and the lower bound}\label{sec:prelim}
+
+\subsection{Notation}
+We write $|A|$ for the Lebesgue measure of a set $A$ (the length if $A$ lies on a line) and $\one_A$ for its indicator. A box is a set $R=\prod_{j=1}^n[a_j,b_j]$ with $a_j<b_j$; its side lengths are $w_j(R)=b_j-a_j$, and $w_{\max}(R)=\max_j w_j(R)$. Averages over boxes depend continuously on the endpoints, so open or half-open boxes in \eqref{eq:MS} give the same function. The function $M_Sf$ is lower semicontinuous: if $x\in R$ and the average of $|f|$ over $R$ exceeds $t$, then so does the average over a slightly larger box, which contains a neighbourhood of $x$. In particular $M_Sf$ is Borel measurable. On the real line we also use the one-sided maximal functions
+\[
+M_Rf(x)=\sup_{h>0}\frac1h\int_x^{x+h}|f|,\qquad M_Lf(x)=\sup_{h>0}\frac1h\int_{x-h}^{x}|f|.
+\]
+
+\begin{lemma}[Parallelepipeds]\label{lem:par}
+Let $v_1,\dots,v_n$ be linearly independent vectors in $\R^n$, let $B$ be the matrix with columns $v_1,\dots,v_n$, and let $\mathcal Q$ be the family of all parallelepipeds $\{c+\sum_i t_iv_i:\ 0\le t_i\le s_i\}$ with $c\in\R^n$ and $s_1,\dots,s_n>0$. Then $M_{\mathcal Q}f=(M_S(f\circ B))\circ B^{-1}$ and
+\[
+\frac{\|M_{\mathcal Q}f\|_p^p}{\|f\|_p^p}=\frac{\|M_S(f\circ B)\|_p^p}{\|f\circ B\|_p^p}.
+\]
+Hence the best constant in \eqref{eq:IJN} is $c_n(p)^{1/p}$.
+\end{lemma}
+
+\begin{proof}
+The elements of $\mathcal Q$ are exactly the images $B(R)$ of boxes $R$; moreover $y\in B(R)$ if and only if $B^{-1}y\in R$, and the average of $|f|$ over $B(R)$ equals the average of $|f\circ B|$ over $R$. Under $f\mapsto f\circ B$, which is a bijection of the nonnegative functions in $L^p(\R^n)$, both $L^p$ norms are multiplied by $|\det B|^{-1/p}$.
+\end{proof}
+
+\subsection{The rising sun lemma}
+
+\begin{lemma}[F.~Riesz \cite{Ri}]\label{lem:sun}
+Let $0\le g\in L^1_{\loc}(\R)$ satisfy
+\begin{equation}\label{eq:H}
+\lim_{h\to\infty}\frac1h\int_0^h g=\lim_{h\to\infty}\frac1h\int_{-h}^0 g=0,
+\end{equation}
+let $s>0$ and $U=\{M_Rg>s\}$. Then $U$ is open, every connected component of $U$ is a bounded interval $(a,b)$ with $\int_a^bg=s(b-a)$, and consequently $\int_Ug=s|U|$ \textup{(}both sides may be infinite\textup{)}. The same holds with $M_L$ in place of $M_R$.
+\end{lemma}
+
+Condition \eqref{eq:H} holds, for instance, if $g\in L^r(\R)$ for some $1\le r<\infty$, since $\frac1h\int_0^hg\le h^{-1/r}\|g\|_r$ by H\"older's inequality.
+
+\begin{proof}
+Let $G(x)=\int_0^x(g-s)$ (an oriented integral). Then $G$ is continuous, and for $x<y$ we have $\frac{1}{y-x}\int_x^yg>s$ if and only if $G(y)>G(x)$. Hence $x\in U$ if and only if $G(y)>G(x)$ for some $y>x$. If $G(y)>G(x)$ with $y>x$, then $G(y)>G(x')$ for all $x'$ close to $x$; so $U$ is open. By \eqref{eq:H}, $G(y)=y\bigl(\frac1y\int_0^yg-s\bigr)\to-\infty$ as $y\to+\infty$, and $G(x)=|x|\bigl(s-\frac{1}{|x|}\int_x^0g\bigr)\to+\infty$ as $x\to-\infty$.
+
+Let $(a,b)$ be a component of $U$, where $-\infty\le a<b\le\infty$; its finite endpoints do not belong to $U$. Fix $x\in(a,b)$. Since $G$ is continuous and tends to $-\infty$ at $+\infty$, it attains its maximum over $[x,\infty)$ at some point $x^*$. No $y>x^*$ satisfies $G(y)>G(x^*)$, so $x^*\notin U$; since $[x,b)\subset U$, we get $x^*\ge b$, and in particular $b<\infty$. As $b\notin U$, we have $G\le G(b)$ on $[b,\infty)$; hence $\max_{[x,\infty)}G=G(b)$, and since $x\in U$, $G(x)<G(b)$. If $a=-\infty$, this would give $G<G(b)$ on $(-\infty,b)$, contradicting $G(x)\to+\infty$ as $x\to-\infty$; so $a>-\infty$. Since $a\notin U$, $G(b)\le G(a)$, while letting $x\downarrow a$ in $G(x)<G(b)$ gives $G(a)\le G(b)$. Thus $G(a)=G(b)$, that is, $\int_a^bg=s(b-a)$. Summing over the countably many components gives $\int_Ug=s|U|$. The statement for $M_L$ follows by applying this to $g(-\,\cdot)$, since $M_Lg(x)=M_R[g(-\,\cdot)](-x)$.
+\end{proof}
+
+\begin{corollary}\label{cor:sun}
+Let $E\subset\R$ be measurable with $0<|E|<\infty$. Then
+\[
+|\{M_R\one_E>s\}|=|\{M_L\one_E>s\}|=\frac{|E|}{s}\qquad(0<s<1),
+\]
+and both sets are empty for $s\ge 1$.
+\end{corollary}
+
+\begin{proof}
+The function $\one_E\in L^1(\R)$ satisfies \eqref{eq:H}. By the Lebesgue density theorem, almost every $x\in E$ satisfies $|E\cap[x,x+h]|/h\to1$ as $h\downarrow0$, hence $M_R\one_E(x)=1>s$. Thus almost all of $E$ lies in $U=\{M_R\one_E>s\}$, and Lemma~\ref{lem:sun} gives $s|U|=\int_U\one_E=|E|$. The same argument applies to $M_L$. Finally, $M_R\one_E\le1$ and $M_L\one_E\le1$.
+\end{proof}
+
+\subsection{The lower bound}
+
+\begin{lemma}[Lerner \cite{Le}]\label{lem:lerner}
+Let $1<p<\infty$ and $0\le f\in L^p(\R)$. Then
+\[
+\|Mf\|_p^p\ \ge\ \|M_Rf\|_p^p\ =\ \frac{p}{p-1}\int_\R f\,(M_Rf)^{p-1}\ \ge\ \frac{p}{p-1}\|f\|_p^p.
+\]
+In particular $\|M_R\one_E\|_p^p=\frac{p}{p-1}|E|$ whenever $0<|E|<\infty$.
+\end{lemma}
+
+\begin{proof}
+The function $f$ satisfies \eqref{eq:H}, so the sets $\{M_Rf>s\}$ are open by Lemma~\ref{lem:sun}. By the layer cake formula, Lemma~\ref{lem:sun} and Tonelli's theorem,
+\[
+\int_\R(M_Rf)^p=p\int_0^\infty s^{p-1}|\{M_Rf>s\}|\,ds=p\int_0^\infty s^{p-2}\!\!\int_{\{M_Rf>s\}}\!\!f\,dx\,ds=p\int_\R f(x)\int_0^{M_Rf(x)}s^{p-2}\,ds\,dx,
+\]
+which equals $\frac{p}{p-1}\int_\R f\,(M_Rf)^{p-1}$. By the Lebesgue differentiation theorem $M_Rf\ge f$ almost everywhere, which gives the last inequality, and $Mf\ge M_Rf$ by definition. For $f=\one_E$ we have $M_R\one_E\le1$ everywhere and $M_R\one_E=1$ almost everywhere on $E$.
+\end{proof}
+
+\begin{lemma}[Slicing]\label{lem:slice}
+Let $n\ge2$, $1<p<\infty$ and $0\le f\in L^p(\R^n)$, and write $x=(x_1,x')$ with $x'\in\R^{n-1}$. For almost every $x'\in\R^{n-1}$ we have $M_Sf(x_1,x')\ge M[f(\cdot,x')](x_1)$ for all $x_1\in\R$. Consequently $\|M_Sf\|_p^p\ge\frac{p}{p-1}\|f\|_p^p$; together with Lemma~\ref{lem:lerner}, $c_n(p)\ge\frac{p}{p-1}$ for all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+For a compact interval $I$ with rational endpoints let $F_I(y')=\int_If(s,y')\,ds$. By H\"older's inequality $f$ is integrable on $I\times Q'$ for every bounded box $Q'\subset\R^{n-1}$, so $F_I\in L^1_{\loc}(\R^{n-1})$ by Fubini's theorem. Let $Q'_\delta(x')=x'+[-\delta,\delta]^{n-1}$. By Fubini's theorem and the Lebesgue differentiation theorem, applied to the countably many functions $F_I$, almost every $x'$ has the following two properties: $f(\cdot,x')\in L^p(\R)$, and the average of $F_I$ over $Q'_\delta(x')$ tends to $F_I(x')$ as $\delta\to0$ for every rational interval $I$. Fix such an $x'$, a point $x_1\in\R$ and a compact interval $J\ni x_1$ of positive length, and choose rational intervals $I_k\supset J$ with $|I_k|\to|J|$. The box $I_k\times Q'_\delta(x')$ contains $(x_1,x')$, so
+\[
+M_Sf(x_1,x')\ge\frac{1}{|I_k|}\cdot\frac{1}{|Q'_\delta(x')|}\int_{Q'_\delta(x')}F_{I_k}\ \xrightarrow[\delta\to0]{}\ \frac{F_{I_k}(x')}{|I_k|}\ \ge\ \frac{1}{|I_k|}\int_Jf(s,x')\,ds.
+\]
+Letting $k\to\infty$ and taking the supremum over $J$ gives the first claim. By Tonelli's theorem and Lemma~\ref{lem:lerner} applied to $f(\cdot,x')$,
+\[
+\int_{\R^n}(M_Sf)^p\ge\int_{\R^{n-1}}\int_\R\big(M[f(\cdot,x')](x_1)\big)^p\,dx_1\,dx'\ge\frac{p}{p-1}\int_{\R^{n-1}}\int_\R f(x_1,x')^p\,dx_1\,dx'=\frac{p}{p-1}\|f\|_p^p.\qedhere
+\]
+\end{proof}
+
+\section{Dimension one: hierarchical sets}\label{sec:1d}
+
+\begin{lemma}\label{lem:maxLR}
+For $0\le f\in L^1_{\loc}(\R)$ and every $x\in\R$, $Mf(x)=\max\{M_Lf(x),M_Rf(x)\}$.
+\end{lemma}
+
+\begin{proof}
+The intervals $[x-h,x]$ and $[x,x+h]$ contain $x$, which gives ``$\ge$''. Conversely, let $[a,b]\ni x$ with $a<b$. If $x\in\{a,b\}$, the average over $[a,b]$ is a one-sided average at $x$. If $a<x<b$, then
+\[
+\frac{1}{b-a}\int_a^bf=\frac{x-a}{b-a}\cdot\frac{1}{x-a}\int_a^xf+\frac{b-x}{b-a}\cdot\frac{1}{b-x}\int_x^bf\le\max\{M_Lf(x),M_Rf(x)\}.\qedhere
+\]
+\end{proof}
+
+\subsection{The construction}
+Fix a real number $m>0$ and an integer $K\ge1$, and put $\rho=\frac{m}{m+1}$. Define
+\[
+F_0=[0,1],\quad L_0=1,\qquad F_{i+1}=F_i\cup\Big(F_i+\big(1+\tfrac1m\big)L_i\Big),\quad L_{i+1}=\Big(2+\frac1m\Big)L_i,
+\]
+let $E=E_{m,K}=F_K$, and put $d_i=|F_i|/L_i$. Let $T_K=\{0\}$ and $T_i=T_{i+1}\cup\bigl(T_{i+1}+(1+\frac1m)L_i\bigr)$ for $0\le i<K$. The sets $F_i+\tau$, $\tau\in T_i$, are the \emph{clusters of order $i$}, and for $0\le i<K$ and $\tau\in T_{i+1}$ the open interval $\bigl(\tau+L_i,\ \tau+(1+\frac1m)L_i\bigr)$ is a \emph{gap of order $i$}.
+
+\begin{lemma}\label{lem:struct1}
+\begin{enumerate}
+\item[(a)] $F_i$ is the union of $2^i$ disjoint closed unit intervals, $\conv F_i=[0,L_i]$, and $F_i=L_i-F_i$.
+\item[(b)] $d_i=(1+\frac{1}{2m})^{-i}$; thus $1=d_0>d_1>\dots>d_K$.
+\item[(c)] For each $i$, $E$ is the union of the $2^{K-i}$ clusters of order $i$, and their convex hulls $[\tau,\tau+L_i]$, $\tau\in T_i$, are pairwise disjoint. The union $J_i$ of these hulls satisfies $E=J_0\subset J_1\subset\dots\subset J_K=[0,L_K]$ and $|J_i|=2^{K-i}L_i=|E|/d_i$.
+\item[(d)] A gap of order $i$ has length $L_i/m$. The hull of a cluster of order $i$ ends at its left endpoint, and the hull of another cluster of order $i$ starts at its right endpoint.
+\item[(e)] If $C$ is a cluster of order $i$, then $\conv C\setminus C$ is the union of the gaps of orders $0,\dots,i-1$ contained in $\conv C$. In particular $[0,L_K]\setminus E$ is the union of all gaps.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and (b) follow by induction: $F_i\subset[0,L_i]$ and $F_i+(1+\frac1m)L_i\subset[(1+\frac1m)L_i,L_{i+1}]$ are separated by an interval of length $L_i/m$; $L_{i+1}-F_{i+1}=(L_i-F_i)\cup\bigl((L_i-F_i)+(1+\frac1m)L_i\bigr)=F_{i+1}$; and $d_{i+1}=2|F_i|/((2+\frac1m)L_i)=d_i/(1+\frac1{2m})$. For (c), argue by downward induction on $i$: each cluster $F_{i+1}+\tau$ of order $i+1$ is the union of the two clusters $F_i+\tau$ and $F_i+\tau+(1+\frac1m)L_i$ of order $i$, whose hulls $[\tau,\tau+L_i]$ and $[\tau+(1+\frac1m)L_i,\tau+L_{i+1}]$ are disjoint subintervals of $[\tau,\tau+L_{i+1}]$; thus $|T_i|=2^{K-i}$, $J_i\subset J_{i+1}$ and $|J_i|=2^{K-i}L_i=2^K/d_i$. Part (d) is immediate from the same description: the gap $(\tau+L_i,\tau+(1+\frac1m)L_i)$ lies between the two hulls. For (e), argue by induction on $i$; for $i=0$, $\conv C\setminus C=\emptyset$. If $C=F_{i+1}+\tau$, then $\conv C\setminus C$ consists of $\conv C^-\setminus C^-$, $\conv C^+\setminus C^+$ and the gap between them, where $C^\pm$ are the two clusters of order $i$ that make up $C$; here we use that the endpoints $0,L_i$ of $\conv F_i$ belong to $F_i$.
+\end{proof}
+
+\subsection{Covering}
+Let $t_0=1$ and $t_i=\rho\,d_{i-1}$ for $1\le i\le K+1$, so that $1=t_0>t_1>\dots>t_{K+1}=\rho\, d_K$, and put
+\[
+\Omega_s=\{M_L\one_E>s\}\cap\{M_R\one_E>s\}.
+\]
+
+\begin{lemma}\label{lem:cover}
+\begin{enumerate}
+\item[(i)] If $x$ lies in a gap of order $j$, then $M_R\one_E(x)>\rho\,d_j$ and $M_L\one_E(x)>\rho\,d_j$.
+\item[(ii)] If $0\le i\le K$ and $0<s<t_i$, then $J_i\setminus\Omega_s\subset\partial E$; hence $|\Omega_s|\ge|J_i|=|E|/d_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let the gap be $(\beta,\beta+L_j/m)$. By Lemma~\ref{lem:struct1}(d) the hull of a cluster of order $j$, of length $L_j$ and containing $2^j=d_jL_j$ units of $E$, starts at $\beta+L_j/m$. For $h=\beta+L_j/m+L_j-x\in\bigl(L_j,(1+\frac1m)L_j\bigr)$ we get
+\[
+M_R\one_E(x)\ge\frac{|E\cap[x,x+h]|}{h}\ge\frac{d_jL_j}{h}>\frac{d_jL_j}{(1+\frac1m)L_j}=\rho\,d_j.
+\]
+The bound for $M_L$ follows in the same way from the cluster whose hull ends at $\beta$.
+
+(ii) Let $x\in J_i\setminus\partial E$. If $x$ is an interior point of $E$, then $M_L\one_E(x)=M_R\one_E(x)=1>s$. Otherwise $x\notin E$, and $x\in\conv C\setminus C$ for a cluster $C$ of order $i$, so $i\ge1$ and, by Lemma~\ref{lem:struct1}(e), $x$ lies in a gap of some order $j\le i-1$. By (i), $M_L\one_E(x)$ and $M_R\one_E(x)$ exceed $\rho\,d_j\ge\rho\,d_{i-1}=t_i>s$. Since $\partial E$ is finite, $|\Omega_s|\ge|J_i|$.
+\end{proof}
+
+\subsection{Level sets and integration}
+
+\begin{proposition}\label{prop:level}
+For $0<s<1$ we have $|\{M\one_E>s\}|=2|E|/s-|\Omega_s|$. Consequently
+\[
+|\{M\one_E>s\}|\le\frac{(2-\rho)|E|}{s}\quad\text{if } t_{K+1}\le s<1,\qquad |\{M\one_E>s\}|\le\frac{2|E|}{s}\quad\text{if }0<s<t_{K+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:maxLR}, $\{M\one_E>s\}=\{M_L\one_E>s\}\cup\{M_R\one_E>s\}$, and inclusion--exclusion together with Corollary~\ref{cor:sun} gives the identity. If $t_{i+1}\le s<t_i$ for some $0\le i\le K$, Lemma~\ref{lem:cover}(ii) gives $|\Omega_s|\ge|E|/d_i$, and $s\ge t_{i+1}=\rho\,d_i$ gives $1/d_i\ge\rho/s$.
+\end{proof}
+
+\begin{theorem}\label{thm:1dupper}
+For $1<p<\infty$, $m>0$, $K\ge1$ and $E=E_{m,K}$,
+\[
+\frac{p}{p-1}\le\frac{\|M\one_E\|_p^p}{|E|}\le\frac{p}{p-1}\Big[(2-\rho)+\rho\,t_{K+1}^{\,p-1}\Big]\le\frac{p}{p-1}\Big[1+\frac{1}{m+1}+e^{-(p-1)K/(2m+1)}\Big].
+\]
+\end{theorem}
+
+\begin{proof}
+The first inequality is Lemma~\ref{lem:lerner}. Since $M\one_E\le1$, the layer cake formula and Proposition~\ref{prop:level} give
+\[
+\|M\one_E\|_p^p=p\int_0^1s^{p-1}|\{M\one_E>s\}|\,ds\le p(2-\rho)|E|\int_0^1s^{p-2}\,ds+p\rho|E|\int_0^{t_{K+1}}s^{p-2}\,ds,
+\]
+which is the second inequality. For the third, $2-\rho=1+\frac1{m+1}$, and $\rho\,t_{K+1}^{p-1}\le d_K^{p-1}=(1+\frac1{2m})^{-(p-1)K}\le e^{-(p-1)K/(2m+1)}$, because $\log(1+x)\ge\frac{x}{1+x}$ for $x>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:1d}
+$c_1(p)=\frac{p}{p-1}$ for $1<p<\infty$. More precisely, if $m\in\N$ and $E=E_{m,m^2}$, then
+\[
+0\le\frac{p-1}{p}\cdot\frac{\|M\one_E\|_p^p}{|E|}-1\le\frac{1}{m+1}+e^{-(p-1)m/3}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:1dupper} with $K=m^2$ and use $\frac{m^2}{2m+1}\ge\frac m3$ for $m\ge1$.
+\end{proof}
+
+\subsection{A lower bound in terms of density}
+
+\begin{proposition}\label{prop:hull}
+Let $1<p<\infty$, let $E\subset[\alpha,\beta]$ be measurable with $|E|>0$, and put $d=|E|/(\beta-\alpha)$. Then
+\[
+\|M\one_E\|_p^p\ge\frac{p}{p-1}|E|\Big(1+\frac{d^{\,p-1}}{p}\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+We have $M_R\one_E=0$ on $(\beta,\infty)$, and $M\one_E(x)\ge M_L\one_E(x)\ge|E|/(x-\alpha)$ for $x>\beta$. Since $M\one_E\ge M_R\one_E$ everywhere, Lemma~\ref{lem:lerner} gives
+\[
+\|M\one_E\|_p^p\ge\int_{-\infty}^\beta(M_R\one_E)^p+\int_\beta^\infty\frac{|E|^p}{(x-\alpha)^p}\,dx=\frac{p}{p-1}|E|+\frac{|E|^p(\beta-\alpha)^{1-p}}{p-1},
+\]
+and the last term equals $\frac{1}{p-1}|E|\,d^{p-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1d}]
+The upper bound is Theorem~\ref{thm:1dupper}. For the lower bound apply Proposition~\ref{prop:hull} with $[\alpha,\beta]=[0,L_K]$; then $d=d_K=(1+\frac{1}{2m})^{-K}\ge e^{-K/(2m)}$.
+\end{proof}
+
+\begin{remark}[Rates in dimension one]\label{rem:rate1}
+Write $\|M\one_E\|_p^p/|E|=\frac{p}{p-1}(1+\eps)$. For $E=E_{m,K}$, Theorem~\ref{thm:1d} gives $\frac1p e^{-(p-1)K/(2m)}\le\eps\le\frac1{m+1}+e^{-(p-1)K/(2m+1)}$. Hence $\eps\to0$ whenever $m\to\infty$ and $(p-1)K/m\to\infty$, and the second condition is necessary. In particular, as $p\to1$ the number $K$ of levels must grow faster than $m/(p-1)$. Given $K$ with $(p-1)K>\log K$, the choice $m=\frac{(p-1)K}{2\log K}-\frac12$ gives $2m+1=\frac{(p-1)K}{\log K}$ and
+\[
+\eps\le\frac{2\log K}{(p-1)K}+\frac1K=\frac1K\Big(1+\frac{2\log K}{p-1}\Big).
+\]
+Since $E_{m,K}$ consists of $N=2^K$ intervals, $\eps=O\big(\frac{\log\log N}{(p-1)\log N}\big)$ is achieved by unions of $N$ intervals.
+\end{remark}
+
+\section{All dimensions: a Swiss cheese}\label{sec:swiss}
+
+\subsection{The construction}
+Fix $n\ge1$ and integers $m\ge2$, $k\ge1$ and $N_1,\dots,N_k\ge1$. Define the scales
+\[
+\ell_1=\frac{1}{N_1},\qquad g_i=\frac{\ell_i}{m}\quad(1\le i\le k),\qquad\ell_{i+1}=\frac{g_i}{N_{i+1}}\quad(1\le i<k),
+\]
+so that $1/\ell_i=N_1N_2\cdots N_i\,m^{i-1}$ is an integer. Let $Q_0=[0,1)^n$. For $1\le i\le k$, a \emph{level-$i$ cell} is a cube $C=\prod_{j=1}^n[c_j\ell_i,(c_j+1)\ell_i)$ with $c\in\{0,1,\dots,1/\ell_i-1\}^n$; the level-$i$ cells tile $Q_0$. The \emph{subcubes} of such a cell are
+\[
+C(a)=\prod_{j=1}^n\big[c_j\ell_i+a_jg_i,\ c_j\ell_i+(a_j+1)g_i\big),\qquad a\in\{0,1,\dots,m-1\}^n,
+\]
+and the \emph{holes} of $C$ are the subcubes $C(a)$ with $a_1+\dots+a_n\equiv0\pmod m$; their union is denoted by $H(C)$. The subcubes of level-$i$ cells are called \emph{level-$i$ subcubes}. Let $P_i$ be the union of the sets $H(C)$ over all level-$i$ cells $C$, and
+\[
+E_0=Q_0,\qquad E_i=E_{i-1}\setminus P_i\quad(1\le i\le k),\qquad E=E(n;m,k,N_1,\dots,N_k)=E_k.
+\]
+Thus $E$ is obtained from $Q_0$ by removing, at each level $i$, the holes of all level-$i$ cells; it is a finite union of cubes of side $g_k$. Finally let
+\[
+D_i=\Big(1-\frac1m\Big)^{k-i},\qquad\lambda_i=\frac2m\sum_{j=i+1}^{k}\ell_j\qquad(0\le i\le k),\qquad A_i=P_i\cap E_{i-1}\quad(1\le i\le k),
+\]
+so that $D_k=1$ and $\lambda_k=0$. It is convenient to call the level-$k$ subcubes \emph{level-$(k+1)$ cells}.
+
+\begin{lemma}\label{lem:struct}
+\begin{enumerate}
+\item[(a)] \textup{(Nesting.)} For $1\le i<j\le k+1$, every level-$i$ cell and every level-$i$ subcube is a union of level-$j$ cells, and $Q_0$ is a union of level-$1$ cells. Consequently, for $1\le i\le k$, the sets $P_1,\dots,P_{i-1}$ and $E_{i-1}$ are unions of level-$i$ cells, $P_i$ is a union of level-$(i+1)$ cells, and $P_i\cap C=H(C)$ for every level-$i$ cell $C$.
+\item[(b)] \textup{(Line property.)} If $C$ is a level-$i$ cell and $L$ is a line parallel to a coordinate axis that meets $C$, then $L\cap H(C)$ is an interval of length $g_i=\frac1m|L\cap C|$.
+\item[(c)] $|E_i|=(1-\frac1m)^i$; hence $|E|=D_0$ and $D_i=|E|/|E_i|$.
+\item[(d)] $Q_0$ is the disjoint union of $E,A_1,\dots,A_k$. Each $A_i$ is the union of the sets $H(C)$ over the level-$i$ cells $C\subset E_{i-1}$; the level-$i$ subcubes contained in $A_i$ are called \emph{active holes of level $i$}. Moreover $|A_i|=\frac1m(1-\frac1m)^{i-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A level-$i$ cell is a union of level-$i$ subcubes. For $i<k$, a level-$i$ subcube has side $g_i=N_{i+1}\ell_{i+1}$ and its corners lie in $\ell_{i+1}\Z^n$, so it is a union of $N_{i+1}^n$ level-$(i+1)$ cells; for $i=k$ it is a level-$(k+1)$ cell by convention. Iterating gives the first claim. Each $P_r$ is a union of level-$r$ subcubes, hence of level-$i$ cells if $r<i$, and of level-$(i+1)$ cells if $r=i$. Since the level-$i$ cells partition $Q_0$, the set $E_{i-1}=Q_0\setminus(P_1\cup\dots\cup P_{i-1})$ is a union of level-$i$ cells. Finally, $H(C)\subset C$ and distinct level-$i$ cells are disjoint.
+
+(b) Let $L$ be parallel to the $q$-th coordinate axis. The coordinates of the points of $L$ other than the $q$-th one determine the indices $a_j$, $j\ne q$, of the subcubes of $C$ met by $L$, while along the segment $L\cap C$ the index $a_q$ runs through $0,1,\dots,m-1$, each value on an interval of length $g_i$. Exactly one value satisfies $a_q\equiv-\sum_{j\ne q}a_j\pmod m$.
+
+(c) By (a), $E_{i-1}$ is a union of level-$i$ cells $C$, and from each of them exactly $H(C)$ is removed, a set of measure $\frac1m|C|$ by (b) and Fubini's theorem. Hence $|E_i|=(1-\frac1m)|E_{i-1}|$.
+
+(d) If $x\in Q_0\setminus E$, let $i$ be the least index with $x\in P_i$; then $x\in E_{i-1}$, so $x\in A_i$. The sets $A_i=E_{i-1}\setminus E_i$ are pairwise disjoint and disjoint from $E\subset E_i$. Since each level-$i$ cell is either contained in $E_{i-1}$ or disjoint from it, $A_i$ is the union of the sets $H(C)$ over the level-$i$ cells $C\subset E_{i-1}$. Finally $|A_i|=|E_{i-1}|-|E_i|=\frac1m|E_{i-1}|$.
+\end{proof}
+
+\subsection{Counting on lines and in boxes}
+For $0\le i\le k$ and a (possibly empty) union $G$ of level-$(i+1)$ cells let
+\[
+A^{(i)}_G=Q_0\setminus\big(G\cup P_{i+1}\cup\dots\cup P_k\big).
+\]
+Note that $A^{(0)}_\emptyset=E$ and $A^{(k)}_G=Q_0\setminus G$.
+
+\begin{lemma}[Counting on lines]\label{lem:line}
+Let $L$ be a line parallel to a coordinate axis and let $I\subset L\cap Q_0$ be an interval. For $0\le i\le k$ and every union $G$ of level-$(i+1)$ cells,
+\[
+|I\cap A^{(i)}_G|\le D_i\,|I\setminus G|+\lambda_i.
+\]
+\end{lemma}
+
+\begin{proof}
+We argue by downward induction on $i$. For $i=k$ the claim reads $|I\setminus G|\le|I\setminus G|$. Let $1\le i\le k$, assume the claim for $i$, and let $G$ be a union of level-$i$ cells. By Lemma~\ref{lem:struct}(a), $G'=G\cup P_i$ is a union of level-$(i+1)$ cells, and $A^{(i-1)}_G=A^{(i)}_{G'}$. By the induction hypothesis,
+\[
+|I\cap A^{(i-1)}_G|\le D_i\,|I\setminus(G\cup P_i)|+\lambda_i.
+\]
+We claim that
+\begin{equation}\label{eq:linestep}
+|I\setminus(G\cup P_i)|\le\Big(1-\frac1m\Big)|I\setminus G|+\frac{2\ell_i}{m}.
+\end{equation}
+The segments $L\cap C$, where $C$ runs over the level-$i$ cells meeting $L$, are consecutive intervals of length $\ell_i$ that partition $L\cap Q_0$, and each such $C$ is either contained in $G$ or disjoint from $G$. Cells $C\subset G$ contribute to neither side of \eqref{eq:linestep}. If $C\cap G=\emptyset$ and $L\cap C\subset I$, then by Lemma~\ref{lem:struct}(a),(b)
+\[
+|(L\cap C)\setminus(G\cup P_i)|=|(L\cap C)\setminus H(C)|=\Big(1-\frac1m\Big)|L\cap C|=\Big(1-\frac1m\Big)|(I\cap C)\setminus G|.
+\]
+At most two cells $C$ meet $I$ without $L\cap C\subset I$ (those containing the endpoints of $I$), and for each of them with $C\cap G=\emptyset$, the set $\sigma=I\cap C$ satisfies $|\sigma\setminus(G\cup P_i)|\le|\sigma|\le(1-\frac1m)|\sigma\setminus G|+\frac{\ell_i}{m}$. Summing over the cells gives \eqref{eq:linestep}. Since $D_i(1-\frac1m)=D_{i-1}$, $D_i\le1$ and $\lambda_i+\frac{2\ell_i}{m}=\lambda_{i-1}$, we obtain $|I\cap A^{(i-1)}_G|\le D_{i-1}|I\setminus G|+\lambda_{i-1}$.
+\end{proof}
+
+\begin{lemma}[Counting in boxes]\label{lem:box}
+Let $0\le i\le k$, let $G$ be a union of level-$(i+1)$ cells, let $R$ be a box with $R\cap Q_0=I_1\times\dots\times I_n$, and let $q\in\{1,\dots,n\}$. Then
+\[
+|R\cap A^{(i)}_G|\le D_i\,|(R\cap Q_0)\setminus G|+\lambda_i\prod_{l\ne q}|I_l|.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $J=\prod_{l\ne q}I_l$, and for $y\in J$ let $L_y$ be the line through the points whose coordinates other than the $q$-th one are given by $y$. Since $A^{(i)}_G\subset Q_0$, Fubini's theorem and Lemma~\ref{lem:line}, applied on each $L_y$ to the interval $L_y\cap R\cap Q_0$, give
+\[
+|R\cap A^{(i)}_G|=\int_J|L_y\cap R\cap A^{(i)}_G|\,dy\le\int_J\big(D_i\,|(L_y\cap R\cap Q_0)\setminus G|+\lambda_i\big)\,dy=D_i\,|(R\cap Q_0)\setminus G|+\lambda_i|J|.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:box}
+\begin{enumerate}
+\item[(a)] For every box $R$ with $R\cap Q_0=I_1\times\dots\times I_n$ and every $q$,
+\[
+|R\cap E|\le|E|\,|R\cap Q_0|+\lambda_0\prod_{l\ne q}|I_l|;\qquad\text{in particular}\qquad\frac{|R\cap E|}{|R|}\le|E|\,\frac{|R\cap Q_0|}{|R|}+\frac{\lambda_0}{w_{\max}(R)}.
+\]
+\item[(b)] Let $V=\prod_{j=1}^n[v_j,v_j+g_i)$ be a hole of a level-$i$ cell, $1\le i\le k$, let $x$ be an interior point of $V$, and let $d_V(x)=\min_j\min\{x_j-v_j,\ v_j+g_i-x_j\}$ be its distance to $\partial V$ in the maximum norm. Then for every box $R\ni x$,
+\[
+\frac{|R\cap E|}{|R|}\le D_i+\frac{\lambda_i}{d_V(x)}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:box} with $i=0$ and $G=\emptyset$, and recall that $A^{(0)}_\emptyset=E$ and $D_0=|E|$. For the second form choose $q$ with $w_q(R)=w_{\max}(R)$; then $\prod_{l\ne q}|I_l|\le\prod_{l\ne q}w_l(R)=|R|/w_{\max}(R)$.
+
+(b) The hole $V$ is contained in $P_i$ and is a union of level-$(i+1)$ cells, and $E\subset Q_0\setminus(P_i\cup\dots\cup P_k)$; hence $E\subset A^{(i)}_V$. If $R\subset V$, then $|R\cap E|=0$. Otherwise some $y\in R$ has $y_j\notin[v_j,v_j+g_i)$ for some $j$, so that $w_{\max}(R)\ge|y_j-x_j|\ge d_V(x)$, and Lemma~\ref{lem:box} with $G=V$ and $q$ as in (a) gives $|R\cap E|\le D_i|R|+\lambda_i|R|/w_{\max}(R)$.
+\end{proof}
+
+\subsection{Pointwise bounds}
+For $x\in\R^n$ let $X_j=\dist(x_j,[0,1])$ and $W(x)=\prod_{j=1}^n(1+X_j)^{-1}$.
+
+\begin{proposition}\label{prop:pointwise}
+\begin{enumerate}
+\item[(B0)] $M_S\one_E\le1$ everywhere.
+\item[(B1)] If $V$ is a hole of a level-$i$ cell, $1\le i\le k$, and $x$ is an interior point of $V$, then $M_S\one_E(x)\le\min\{1,\ D_i+\lambda_i/d_V(x)\}$.
+\item[(B2)] If $\max_jX_j\ge r>0$, then $M_S\one_E(x)\le\big(|E|+\lambda_0(1+\frac1r)\big)\,W(x)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(B0) is clear and (B1) follows from Corollary~\ref{cor:box}(b). For (B2) let $R\ni x$ be a box with $|R\cap E|>0$, and write $R\cap Q_0=I_1\times\dots\times I_n$, so that $0<|I_j|\le1$. The $j$-th side of $R$ contains $x_j$ and meets $[0,1)$, so $w_j(R)\ge|I_j|+X_j$. Choose $q$ with $X_q=\max_jX_j\ge r$. By Corollary~\ref{cor:box}(a),
+\[
+\frac{|R\cap E|}{|R|}\le|E|\prod_{j=1}^n\frac{|I_j|}{|I_j|+X_j}+\frac{\lambda_0}{|I_q|+X_q}\prod_{l\ne q}\frac{|I_l|}{|I_l|+X_l}.
+\]
+Since $|I_j|\le1$, we have $\frac{|I_j|}{|I_j|+X_j}\le\frac{1}{1+X_j}$, and $\frac{1}{|I_q|+X_q}\le\frac{1}{X_q}\le\frac{1+1/r}{1+X_q}$ because $X_q\ge r$. Hence $|R\cap E|/|R|\le(|E|+\lambda_0(1+\frac1r))W(x)$.
+\end{proof}
+
+\subsection{Integrated bounds}
+Let $\varphi(0)=0$ and $\varphi(u)=u\,(1+\log^+\frac1u)$ for $u>0$; $\varphi$ is continuous and nondecreasing on $[0,\infty)$. Put
+\[
+\theta_i=4np\,D_i^{-p}\,\varphi\Big(\frac{\lambda_i}{g_i}\Big)\quad(1\le i\le k),\qquad\bar\theta=\max_{1\le i\le k}\theta_i,\qquad K_{n,p}=\Big(\frac{p+1}{p-1}\Big)^n-1.
+\]
+
+\begin{proposition}\label{prop:integrated}
+Let $1<p<\infty$.
+\begin{enumerate}
+\item[(C1)] For every active hole $V$ of level $i$, $\displaystyle\int_V(M_S\one_E)^p\le(1+\theta_i)\,D_i^p\,|V|$.
+\item[(C2)] $\displaystyle\int_{Q_0}(M_S\one_E)^p\le|E|+(1+\bar\theta)\Big(1-\frac1m\Big)^{-p}\frac{|E|}{p-1}$.
+\item[(C3)] For $0<r_0\le1$, $\displaystyle\int_{\R^n\setminus Q_0}(M_S\one_E)^p\le2n3^{n-1}r_0+\Big(|E|+\lambda_0\Big(1+\frac{1}{r_0}\Big)\Big)^pK_{n,p}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(C1) Write $u=\lambda_i$, $g=g_i$ and $d=d_V$. Since $D_i\le1$, we have $\min\{1,D_i+u/d\}-D_i=\min\{1-D_i,u/d\}\le\min\{1,u/d\}$, and since $F^p-D_i^p\le pF^{p-1}(F-D_i)\le p(F-D_i)$ for $D_i\le F\le1$, (B1) gives
+\[
+\int_V(M_S\one_E)^p\le D_i^p|V|+p\int_V\min\Big\{1,\frac{u}{d(x)}\Big\}\,dx.
+\]
+The set $\{x\in V:d(x)<t\}$ is covered by $2n$ slabs of width $t$ along the faces of $V$, so its measure is at most $2ntg^{n-1}$. If $u\ge g/2$, the last integral is at most $|V|\le4n\varphi(u/g)|V|$, because $\varphi(1/2)\ge1/2$. If $u<g/2$, the layer cake formula gives
+\[
+\int_V\min\Big\{1,\frac{u}{d}\Big\}=\int_0^1\Big|\Big\{d<\frac{u}{\tau}\Big\}\Big|\,d\tau\le\int_0^{2u/g}g^n\,d\tau+\int_{2u/g}^1\frac{2nu\,g^{n-1}}{\tau}\,d\tau=2u\,g^{n-1}\Big(1+n\log\frac{g}{2u}\Big),
+\]
+which is at most $4n\,\frac ug\big(1+\log\frac gu\big)|V|=4n\varphi(u/g)|V|$. In both cases $\int_V(M_S\one_E)^p\le D_i^p|V|+4np\,\varphi(\lambda_i/g_i)|V|=(1+\theta_i)D_i^p|V|$. (For $i=k$ this is just (B0), as $\theta_k=0$.)
+
+(C2) By Lemma~\ref{lem:struct}(d), $Q_0$ is the disjoint union of $E$, on which we use (B0), and of the active holes, on which we use (C1). Writing $a=1-\frac1m$, so that $D_i=a^{k-i}$, $|A_i|=(1-a)a^{i-1}$ and $|E|=a^k$, we get
+\[
+\sum_{i=1}^kD_i^p|A_i|=(1-a)\,a^{pk-1}\sum_{i=1}^ka^{-(p-1)i}\le\frac{(1-a)\,a^{pk-1}\,a^{-(p-1)(k+1)}}{a^{-(p-1)}-1}=\frac{(1-a)\,a^{k-1}}{1-a^{p-1}}.
+\]
+By the mean value theorem, $1-a^{p-1}=(p-1)\xi^{p-2}(1-a)$ for some $\xi\in(a,1)$, and $\xi^{p-2}\ge a^{p-1}$ both for $p\ge2$ and for $p<2$. Hence the sum is at most $a^{k-p}/(p-1)=a^{-p}|E|/(p-1)$, and (C2) follows.
+
+(C3) Let $\Sigma_1=\{x\notin Q_0:\max_jX_j<r_0\}\subset(-r_0,1+r_0)^n\setminus Q_0$ and $\Sigma_2=\{x:\max_jX_j\ge r_0\}$. Then $|\Sigma_1|\le(1+2r_0)^n-1\le2nr_0(1+2r_0)^{n-1}\le2n3^{n-1}r_0$, and $M_S\one_E\le1$ on $\Sigma_1$. On $\Sigma_2\subset\R^n\setminus[0,1]^n$ we use (B2) with $r=r_0$; since
+\[
+\int_{\R^n\setminus[0,1]^n}W^p=\Big(\int_\R\frac{dt}{(1+\dist(t,[0,1]))^p}\Big)^n-1=\Big(1+\frac{2}{p-1}\Big)^n-1=K_{n,p},
+\]
+(C3) follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Adding (C2) and (C3) we obtain an explicit bound.
+
+\begin{theorem}\label{thm:explicit}
+For $E=E(n;m,k,N_1,\dots,N_k)$, $1<p<\infty$ and $0<r_0\le1$,
+\[
+\frac{\|M_S\one_E\|_p^p}{|E|}\le1+\frac{(1+\bar\theta)(1-\frac1m)^{-p}}{p-1}+\frac{2n3^{n-1}r_0}{|E|}+\frac{\big(|E|+\lambda_0(1+\frac{1}{r_0})\big)^p}{|E|}\,K_{n,p}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The lower bound $c_n(p)\ge\frac{p}{p-1}$ is Lemma~\ref{lem:slice}, and the statement about parallelepipeds follows from Lemma~\ref{lem:par}. For the upper bound, let $1<p<\infty$ and $0<\eps\le1$. We choose the parameters in the following order.
+\begin{enumerate}
+\item Choose an integer $m\ge2$ and $\eta\in(0,1]$ such that $(1+\eta)(1-\frac1m)^{-p}\le1+\frac{(p-1)\eps}{4}$.
+\item Choose $k$ such that $\delta=(1-\frac1m)^k$ satisfies $2^pK_{n,p}\,\delta^{p-1}\le\eps/4$.
+\item Put $r_0=\eps\delta/(8n3^{n-1})$.
+\item Put $N_1=\dots=N_k=N$, where $N$ is so large that $N\ge8/(m\delta r_0)$ and $4np\,\delta^{-p}\varphi(4/N)\le\eta$.
+\end{enumerate}
+Then $|E|=\delta$. Since $\ell_{j+1}=\ell_j/(mN)$ and $mN\ge2$, we have $\sum_{j>i}\ell_j\le2\ell_{i+1}$; hence $\lambda_0\le4/(mN)$ and $\lambda_i/g_i=\frac{2}{\ell_i}\sum_{j>i}\ell_j\le\frac{4}{mN}<\frac4N$ for $1\le i\le k$. As $D_i\ge\delta$ and $\varphi$ is nondecreasing, $\bar\theta\le4np\,\delta^{-p}\varphi(4/N)\le\eta$, so the first two terms in Theorem~\ref{thm:explicit} add up to at most $\frac{p}{p-1}+\frac\eps4$. The third term equals $\eps/4$. Finally $\lambda_0(1+\frac1{r_0})\le\frac{2\lambda_0}{r_0}\le\frac{8}{mNr_0}\le\delta$, so the last term is at most $2^pK_{n,p}\delta^{p-1}\le\eps/4$. Altogether $\|M_S\one_E\|_p^p\le(\frac{p}{p-1}+\eps)|E|$.
+\end{proof}
+
+The order of the choices matters. By Proposition~\ref{prop:sparse} below, $k$ must be large compared with $m/(p-1)$, whatever $N_1,\dots,N_k$ are. In our estimates, moreover, the width $r_0$ of the shell around $Q_0$ must be small compared with $|E|$, and the scale separation $N$ must be large compared with $1/(|E|r_0)$ and with $|E|^{-p}$. A single sequence of sets works for all exponents.
+
+\begin{proposition}\label{prop:allp}
+For an integer $j\ge3$ let $N_j=\lceil e^{j^3}\rceil$ and $E_j=E(n;j,j^2,N_j,\dots,N_j)$. Then
+\[
+\lim_{j\to\infty}\frac{\|M_S\one_{E_j}\|_p^p}{|E_j|}=\frac{p}{p-1},
+\]
+uniformly for $p$ in compact subsets of $(1,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Here $m=j$, $k=j^2$ and $\delta_j=|E_j|=(1-\frac1j)^{j^2}$. Since $-x-x^2\le\log(1-x)\le-x$ for $0\le x\le\frac12$, we have $e^{-2j}\le\delta_j\le e^{-j}$. Apply Theorem~\ref{thm:explicit} with $r_0=\delta_j/j$. The third term equals $2n3^{n-1}/j$. As in the proof of Theorem~\ref{thm:main}, $\lambda_0(1+\frac1{r_0})\le\frac{8}{jN_jr_0}=\frac{8}{N_j\delta_j}\le8e^{2j-j^3}\le e^{-2j}\le\delta_j$, so the last term is at most $2^pK_{n,p}e^{-(p-1)j}$. Moreover $\lambda_i/g_i\le\frac{4}{jN_j}\le2e^{-j^3}$, so $\bar\theta\le4np\,e^{2pj}\varphi(2e^{-j^3})\le8np\,(1+j^3)\,e^{2pj-j^3}$. Since also $(1-\frac1j)^{-p}\to1$, all error terms tend to $0$ uniformly for $p$ in compact subsets of $(1,\infty)$; the lower bound is Lemma~\ref{lem:slice}.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{Near-extremizers are sparse}
+A near-extremal set must have small density in every box that contains it. For the Swiss cheese this means that $(1-\frac1m)^{(p-1)k}$ must be small, i.e., $(p-1)k/m\to\infty$, and this is why $k$ is chosen after $m$ in the proof of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:sparse}
+Let $1<p<\infty$, let $Q\subset\R^n$ be a box, and let $E\subset Q$ be measurable with $|E|>0$. Then
+\[
+\frac{\|M_S\one_E\|_p^p}{|E|}\ge\frac{p}{p-1}\Big(1+\frac1p\Big(\frac{|E|}{|Q|}\Big)^{p-1}\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+For $n=1$ this is Proposition~\ref{prop:hull}. For $n\ge2$ write $Q=I\times Q'$ with an interval $I$, and let $E_{x'}=\{x_1:(x_1,x')\in E\}\subset I$. By Lemma~\ref{lem:slice} and Proposition~\ref{prop:hull} applied to the slices,
+\[
+\|M_S\one_E\|_p^p\ge\int_{Q'}\|M\one_{E_{x'}}\|_p^p\,dx'\ge\int_{Q'}\Big(\frac{p}{p-1}|E_{x'}|+\frac{|E_{x'}|^p\,|I|^{1-p}}{p-1}\Big)dx'.
+\]
+By H\"older's inequality $\int_{Q'}|E_{x'}|^p\,dx'\ge|Q'|^{1-p}|E|^p$, and $|I|\,|Q'|=|Q|$.
+\end{proof}
+
+\begin{remark}[Dependence of the error on the parameters]\label{rem:params}
+In Theorem~\ref{thm:explicit}, the second term contains two errors: the factor $(1-\frac1m)^{-p}$, which comes from comparing the sum over the levels with an integral, and $\bar\theta$, which accounts for the boundary layers of the holes, where only the trivial bound $M_S\one_E\le1$ is used, and which is small when consecutive scales are well separated. The third and fourth terms account for the region outside $Q_0$: a shell of width $r_0$, where again only $M_S\one_E\le1$ is used, and the far field, which is of relative order $|E|^{p-1}$. By Proposition~\ref{prop:sparse} with $Q=[0,1]^n$, a relative error of order $|E|^{p-1}=(1-\frac1m)^{(p-1)k}$ is unavoidable for every choice of $N_1,\dots,N_k$. We do not know whether the conditions $m\to\infty$ and $\min_iN_i\to\infty$ are necessary for the Swiss cheese to be near-extremal; they are needed in our estimates. Along the sequence of Proposition~\ref{prop:allp}, but with $r_0=\delta_j/j^2$, the same computation shows that the right-hand side of Theorem~\ref{thm:explicit} equals $\frac{p}{p-1}+\frac{p}{(p-1)j}+O_{n,p}(j^{-2})$. The sets $E_j$ consist of an enormous number of cubes; in dimension one the sets of Section~\ref{sec:1d} are much more economical (Remark~\ref{rem:rate1}).
+\end{remark}
+
+\subsection{Other hole patterns}
+The proof in Section~\ref{sec:swiss} uses only two properties of the pattern $\{a:a_1+\dots+a_n\equiv0\pmod m\}$: the holes are whole subcubes of the cell, and every row of $m$ subcubes parallel to a coordinate axis contains exactly one hole (Lemma~\ref{lem:struct}(b)). Any pattern with these two properties can be used instead, for instance the diagonal $\{a_1=a_2\}$ when $n=2$. For $n=1$ the construction removes the leftmost of the $m$ subintervals of each cell, and it gives a family of near-extremal sets different from the sets $E_{m,K}$ of Section~\ref{sec:1d}. Some condition of this kind is needed. The product of $n$ copies of a one-dimensional Swiss cheese is obtained by the same procedure with the pattern $\{a:\min_ja_j=0\}$, for which a row parallel to a coordinate axis contains either one hole or $m$ holes; and since $M_S\one_{E_1\times\dots\times E_n}=M\one_{E_1}\otimes\dots\otimes M\one_{E_n}$, every product of one-dimensional sets has ratio at least $(p/(p-1))^n$.
+
+\subsection{Diagonal slabs}
+There is a second route to Theorem~\ref{thm:main}, which uses the one-dimensional sets of Section~\ref{sec:1d} directly; for $n=2$ it works with diagonal strips. We only sketch it. For $0\le g\in L^1_{\loc}(\R)$ let $\tilde g(x)=g(x_1+\dots+x_n)$. The average of $\tilde g$ over the box $\prod_i[a_i,a_i+\lambda_i]$ is $\int g\,d\mu$, where $\mu$ is the distribution of $\sigma+\lambda_1U_1+\dots+\lambda_nU_n$ with $\sigma=\sum_ia_i$ and independent random variables $U_1,\dots,U_n$ uniformly distributed on $[0,1]$; and a box with side lengths $\lambda_1,\dots,\lambda_n$ and $\sum_ia_i=\sigma$ containing a given point $x$ exists if and only if $\sigma\le x_1+\dots+x_n\le\sigma+\sum_i\lambda_i$. Hence $M_S\tilde g(x)=T_ng(x_1+\dots+x_n)$, where $T_ng(u)$ is the supremum of $\int g\,d\mu$ over all such distributions $\mu$ whose support contains $u$. Since the density of $\mu$ is at most $1/\max_i\lambda_i$ and its support has length at most $n\max_i\lambda_i$, one has $Mg\le T_ng\le n\,Mg$. Three further steps complete the argument:
+\begin{enumerate}
+\item[(i)] (Localization.) $c_n(p)\le\|T_ng\|_p^p/\|g\|_p^p$ for every bounded, compactly supported $0\le g\ne0$. This follows by testing \eqref{eq:cn} on $\tilde g\cdot\one_{[0,t]^n}$, suitably translated, and letting $t\to\infty$.
+\item[(ii)] (Comparison on the hull.) For $E=E_{m,K}$ and $x\in[0,L_K]\setminus\partial E$,
+\[
+T_n\one_E(x)\le\Big(1+\frac2m\Big)\Big(1+\frac{1}{2m}\Big)^{2+\log_2(mn)}M\one_E(x),
+\]
+which follows from sharp two-sided bounds for $|E\cap I|$ in terms of the length of an interval $I$.
+\item[(iii)] (Off the hull.) By Lemma~\ref{lem:cover}(ii) and Proposition~\ref{prop:level}, $|\{M\one_E>s\}\setminus[0,L_K]|\le2(1-\rho)|E|/s$ for $t_{K+1}\le s<1$ and $\le2|E|/s$ for $s<t_{K+1}$. Together with $T_n\le nM$ this gives $\int_{\R\setminus[0,L_K]}(T_n\one_E)^p\le\frac{2pn^p}{p-1}\big(\frac{1}{m+1}+d_K^{p-1}\big)|E|$.
+\end{enumerate}
+Combining (ii), (iii) and Theorem~\ref{thm:1dupper}, with $\eta_{m,n}=(1+\frac2m)(1+\frac1{2m})^{2+\log_2(mn)}-1$,
+\[
+\frac{\|T_n\one_E\|_p^p}{|E|}\le\frac{p}{p-1}\Big[(1+\eta_{m,n})^p\Big(1+\frac{1}{m+1}+d_K^{p-1}\Big)+2n^p\Big(\frac{1}{m+1}+d_K^{p-1}\Big)\Big],
+\]
+which tends to $\frac{p}{p-1}$ for $K=m^2$ and $m\to\infty$. The functions $\one_{E_{m,m^2}}(x_1+\dots+x_n-\frac{nt}{2})\,\one_{[0,t]^n}(x)$ with $t$ large are then near-extremal for $M_S$. Because of the factor $n^p$ this route requires $m\gg n^p$, and we have preferred the Swiss cheese, whose proof is more direct.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Attainment]\label{prob:attain}
+Is the infimum in \eqref{eq:cn} attained? We do not address this question here. By Lemma~\ref{lem:slice} and Tonelli's theorem, if $\|M_Sf\|_p^p=\frac{p}{p-1}\|f\|_p^p$ for some $0\le f\ne0$, then almost every slice $f(\cdot,x')$ is an extremizer for $n=1$ (or vanishes), so it suffices to treat the real line. There, by Lemmas~\ref{lem:maxLR} and~\ref{lem:lerner}, an extremizer would have to satisfy $Mf=M_Rf=M_Lf$ and $\int f(M_Rf)^{p-1}=\int f^p$, i.e., $M_Rf=f$ almost everywhere on $\{f>0\}$.
+\end{problem}
+
+\begin{problem}[Cubes and other convex bodies]\label{prob:cubes}
+Let $n\ge2$, let $K\subset\R^n$ be a centrally symmetric convex body, let $M_K$ be the uncentered maximal operator over translates and dilates of $K$, and let $c_K(p)$ be defined as in \eqref{eq:cn} with $M_K$ in place of $M_S$. By \cite[Theorem~1]{IJN}, $c_K(p)>1$. If $K$ is an axis-parallel cube, then $M_Kf\le M_Sf$, so Theorem~\ref{thm:main} gives $c_K(p)\le\frac{p}{p-1}$. Is $c_K(p)=\frac{p}{p-1}$ for cubes? What is $c_K(p)$ for the Euclidean ball? For the ball we do not even know whether $c_K(p)\le\frac{p}{p-1}$.
+\end{problem}
+
+\begin{problem}[Rates]\label{prob:rates}
+Let $\eps_p(N)=\inf\big\{\frac{p-1}{p}\|M\one_E\|_p^p/|E|-1\big\}$, where the infimum is over all unions $E\subset\R$ of at most $N$ intervals. Remark~\ref{rem:rate1} gives $\eps_p(N)=O\big(\frac{\log\log N}{\log N}\big)$. What is the true order of $\eps_p(N)$ as $N\to\infty$? The analogous question can be asked for unions of $N$ cubes in $\R^n$, where our construction is far less efficient.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{IJN13}
+
+\bibitem[GMS]{GMS}
+L.~Grafakos and S.~Montgomery-Smith, \emph{Best constants for uncentred maximal functions}, Bull. London Math. Soc. \textbf{29} (1997), no.~1, 60--64.
+
+\bibitem[IJN]{IJN}
+P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~8, 2464--2479; arXiv:1602.05895.
+
+\bibitem[IJN13]{IJN13}
+P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, 2013, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
+
+\bibitem[Le]{Le}
+A.~K.~Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal. Math. \textbf{112} (2010), 329--349.
+
+\bibitem[MNS]{MNS}
+A.~D.~Melas, E.~N.~Nikolidakis and Th.~Stavropoulos, \emph{Sharp local lower $L^p$-bounds for dyadic-like maximal operators}, Proc. Amer. Math. Soc. \textbf{141} (2013), no.~9, 3171--3181.
+
+\bibitem[Ri]{Ri}
+F.~Riesz, \emph{Sur un th\'eor\`eme de maximum de MM. Hardy et Littlewood}, J. London Math. Soc. \textbf{7} (1932), 10--13.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+samples=400, window area=49.000, grid step=0.02
+  saddles : density 0.42648 +- 0.00193   (exact 0.42441)
+  maxima  : density 0.10607 +- 0.00153   (exact 0.10610)
+  zeros   : density 0.31571 +- 0.00125   (exact 0.31831)
+  saddles - maxima: 0.32041 +- 0.00213  (exact 1/pi = 0.31831)
+  cells with |winding F| >= 2: total 0; |winding f| >= 2: 0

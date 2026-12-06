@@ -1,0 +1,49 @@
+== s_n(rho)/min(rho,1)^10 on [0.0441, 3] (mpmath, 300 log-spaced points) and s_n on [3, pi nu/2] (double) ==
+n=   3: min_[0.0441,3] s/min(rho,1)^10 = 8.1104e-07;  min_[3, pi nu/2] s = 1.0237e-02
+n=   4: min_[0.0441,3] s/min(rho,1)^10 = 1.3975e-06;  min_[3, pi nu/2] s = 1.5030e-02
+n=   5: min_[0.0441,3] s/min(rho,1)^10 = 1.7608e-06;  min_[3, pi nu/2] s = 1.7526e-02
+n=   6: min_[0.0441,3] s/min(rho,1)^10 = 1.9913e-06;  min_[3, pi nu/2] s = 1.8976e-02
+n=   7: min_[0.0441,3] s/min(rho,1)^10 = 2.1442e-06;  min_[3, pi nu/2] s = 1.9890e-02
+n=   8: min_[0.0441,3] s/min(rho,1)^10 = 2.2500e-06;  min_[3, pi nu/2] s = 2.0503e-02
+n=   9: min_[0.0441,3] s/min(rho,1)^10 = 2.3259e-06;  min_[3, pi nu/2] s = 2.0933e-02
+n=  10: min_[0.0441,3] s/min(rho,1)^10 = 2.3821e-06;  min_[3, pi nu/2] s = 2.1247e-02
+n=  11: min_[0.0441,3] s/min(rho,1)^10 = 2.4248e-06;  min_[3, pi nu/2] s = 2.1482e-02
+n=  12: min_[0.0441,3] s/min(rho,1)^10 = 2.4580e-06;  min_[3, pi nu/2] s = 2.1664e-02
+n=  13: min_[0.0441,3] s/min(rho,1)^10 = 2.4842e-06;  min_[3, pi nu/2] s = 2.1806e-02
+n=  14: min_[0.0441,3] s/min(rho,1)^10 = 2.5054e-06;  min_[3, pi nu/2] s = 2.1920e-02
+n=  15: min_[0.0441,3] s/min(rho,1)^10 = 2.5226e-06;  min_[3, pi nu/2] s = 2.2013e-02
+n=  16: min_[0.0441,3] s/min(rho,1)^10 = 2.5369e-06;  min_[3, pi nu/2] s = 2.2090e-02
+n=  17: min_[0.0441,3] s/min(rho,1)^10 = 2.5488e-06;  min_[3, pi nu/2] s = 2.2154e-02
+n=  18: min_[0.0441,3] s/min(rho,1)^10 = 2.5589e-06;  min_[3, pi nu/2] s = 2.2207e-02
+n=  19: min_[0.0441,3] s/min(rho,1)^10 = 2.5674e-06;  min_[3, pi nu/2] s = 2.2253e-02
+n=  20: min_[0.0441,3] s/min(rho,1)^10 = 2.5748e-06;  min_[3, pi nu/2] s = 2.2292e-02
+n=  21: min_[0.0441,3] s/min(rho,1)^10 = 2.5812e-06;  min_[3, pi nu/2] s = 2.2326e-02
+n=  22: min_[0.0441,3] s/min(rho,1)^10 = 2.5867e-06;  min_[3, pi nu/2] s = 2.2355e-02
+n=  23: min_[0.0441,3] s/min(rho,1)^10 = 2.5916e-06;  min_[3, pi nu/2] s = 2.2381e-02
+n=  24: min_[0.0441,3] s/min(rho,1)^10 = 2.5959e-06;  min_[3, pi nu/2] s = 2.2404e-02
+n=  25: min_[0.0441,3] s/min(rho,1)^10 = 2.5997e-06;  min_[3, pi nu/2] s = 2.2424e-02
+n=  26: min_[0.0441,3] s/min(rho,1)^10 = 2.6030e-06;  min_[3, pi nu/2] s = 2.2442e-02
+n=  27: min_[0.0441,3] s/min(rho,1)^10 = 2.6061e-06;  min_[3, pi nu/2] s = 2.2458e-02
+n=  28: min_[0.0441,3] s/min(rho,1)^10 = 2.6088e-06;  min_[3, pi nu/2] s = 2.2472e-02
+n=  29: min_[0.0441,3] s/min(rho,1)^10 = 2.6112e-06;  min_[3, pi nu/2] s = 2.2485e-02
+n=  30: min_[0.0441,3] s/min(rho,1)^10 = 2.6134e-06;  min_[3, pi nu/2] s = 2.2496e-02
+n=  40: min_[0.0441,3] s/min(rho,1)^10 = 2.6272e-06;  min_[3, pi nu/2] s = 2.2569e-02
+n=  60: min_[0.0441,3] s/min(rho,1)^10 = 2.6373e-06;  min_[3, pi nu/2] s = 2.2622e-02
+n= 100: min_[0.0441,3] s/min(rho,1)^10 = 2.6425e-06;  min_[3, pi nu/2] s = 2.2649e-02
+n= 200: min_[0.0441,3] s/min(rho,1)^10 = 2.6447e-06;  min_[3, pi nu/2] s = 2.2661e-02
+n= 400: min_[0.0441,3] s/min(rho,1)^10 = 2.6453e-06;  min_[3, pi nu/2] s = 2.2664e-02
+n= 800: min_[0.0441,3] s/min(rho,1)^10 = 2.6454e-06;  min_[3, pi nu/2] s = 2.2664e-02
+overall min of s/min(rho,1)^10 on [0.0441, 3]: 8.1104e-07
+
+== explicit bound V(n) (small rho in mpmath) ==
+n=    3: V(n) = 1.16290e+02  V/n^3.5 = 2.4867  (rho<=3 part / n^2 = 11.5168),  min s on [3, pi nu/2] = 0.0102
+n=    5: V(n) = 2.99202e+02  V/n^3.5 = 1.0705  (rho<=3 part / n^2 = 9.1192),  min s on [3, pi nu/2] = 0.0175
+n=   10: V(n) = 1.52809e+03  V/n^3.5 = 0.4832  (rho<=3 part / n^2 = 7.9534),  min s on [3, pi nu/2] = 0.0212
+n=   20: V(n) = 1.06971e+04  V/n^3.5 = 0.2990  (rho<=3 part / n^2 = 7.4953),  min s on [3, pi nu/2] = 0.0223
+n=   40: V(n) = 9.47734e+04  V/n^3.5 = 0.2341  (rho<=3 part / n^2 = 7.2926),  min s on [3, pi nu/2] = 0.0226
+n=   80: V(n) = 9.61141e+05  V/n^3.5 = 0.2099  (rho<=3 part / n^2 = 7.1976),  min s on [3, pi nu/2] = 0.0226
+n=  160: V(n) = 1.03836e+07  V/n^3.5 = 0.2004  (rho<=3 part / n^2 = 7.1516),  min s on [3, pi nu/2] = 0.0227
+n=  320: V(n) = 1.15233e+08  V/n^3.5 = 0.1966  (rho<=3 part / n^2 = 7.1290),  min s on [3, pi nu/2] = 0.0227
+n=  640: V(n) = 1.29309e+09  V/n^3.5 = 0.1950  (rho<=3 part / n^2 = 7.1178),  min s on [3, pi nu/2] = 0.0227
+n= 1280: V(n) = 1.45778e+10  V/n^3.5 = 0.1943  (rho<=3 part / n^2 = 7.1122),  min s on [3, pi nu/2] = 0.0227
+DONE

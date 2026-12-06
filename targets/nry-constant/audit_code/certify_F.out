@@ -1,0 +1,10 @@
+t* in [0.22282105163041863, 0.22282105163041863] (width 2^-160)
+kappa in [0.0902865829580702800027935950311075430363, ...] width 7.9e-50
+kappa (50 digits) = 0.090286582958070280889014091047957348799116979
+J(sigma(t*),t*,0) = 0.090286582958070280889014091047957348799116979
+exact in Q(t*): J(sigma,t*,0) = kappa(t*): True;  D(t*) = 0: True;  D'(t*) = 0: True
+Part B: D''>0 certified on I* = [53/250, 117/500] (contains t*); outside I*: {'b_pos': 2, 'D_pos': 13, 'maxdepth': 8}; smallest certified D lower bound 2.978e-04
+Part B: alpha(s,1) = 24k(1+s) > 0; a(t) = (1-t)^2 (t^2+(2-12k)t+3) > 0 on [0,1) since 12k < 2.  PASSED
+Part C: {'C1': 65, 'C2': 127, 'C3': 0, 'empty': 11, 'partA': 0, 'maxdepth': 22}  smallest certified lower bound in C2 boxes: 7.725e-06
+Part C: PASSED
+total time 0.6s

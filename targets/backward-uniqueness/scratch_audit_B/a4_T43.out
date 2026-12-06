@@ -1,0 +1,19 @@
+check psi4'' via FD: 4.160437327982436e-09  psi4''' via FD: 2.2807888910847396e-08
+(a) ||psi4||^2=0.546875 (35/64=0.546875), ||psi4'||^2=3.084251 (5pi^2/16=3.084251)
+    B0=2.0362 B1=9.0477 B2=44.3967 ; M0=9.0477 (claimed ~9.05)  M1=6.9789 (claimed ~6.98)  M2=44.3967 (claimed ~44.4)
+    FD check Gt' and Gt'': 1.7269421448418143e-09 8.268450812920491e-09
+    true sup_delta ||Gt||=1.9130 <= B0? True;  ||Gt'||=7.6455 <= B1? True;  ||Gt''||=38.2038 <= B2? True
+    true K_4 ~ 1.0469; rigorous K_4 = pi^2/1728 = 0.005712; Lemma 4.4 bound holds numerically: True
+(b) gamma=1.0: delta=4.17645e-03, h0=1.13068e-05, h0/delta=2.7073e-03, modes per bump ~ 739, t'=2.1091e+04
+(b) gamma=0.25: delta=1.04411e-03, h0=2.82671e-06, h0/delta=2.7073e-03, modes per bump ~ 739, t'=3.3745e+05
+(c) sampling lemma: max |SF^2-F^2| / (2 h0 |F||F'|) over 300 random tests = 0.3173 (must be <= 1)
+(d) gamma=1.0 delta=4.176e-03 h0=rigorous(1.131e-05): sup sampled Lip ratio = 0.01080 (= 0.0108 gamma); min ||S F_X|| / ||F_X|| = 0.9942
+(d) gamma=1.0 delta=4.176e-03 h0=delta/4(1.044e-03): sup sampled Lip ratio = 0.01080 (= 0.0108 gamma); min ||S F_X|| / ||F_X|| = 0.9942
+(d) gamma=1.0 delta=4.176e-03 h0=delta(4.176e-03): sup sampled Lip ratio = 0.02833 (= 0.0283 gamma); min ||S F_X|| / ||F_X|| = 0.4755
+(d) gamma=1.0 delta=4.176e-03 h0=2 delta(8.353e-03): sup sampled Lip ratio = 448554616237265.81250 (= 448554616237265.8125 gamma); min ||S F_X|| / ||F_X|| = 0.0000
+    sup_t ||x(t)||^2/eps^2 at rigorous h0 = 0.800000 (must be <= 1)
+(d) gamma=0.25 delta=1.044e-03 h0=rigorous(2.827e-06): sup sampled Lip ratio = 0.00270 (= 0.0108 gamma); min ||S F_X|| / ||F_X|| = 0.9985
+(d) gamma=0.25 delta=1.044e-03 h0=delta/4(2.610e-04): sup sampled Lip ratio = 0.00270 (= 0.0108 gamma); min ||S F_X|| / ||F_X|| = 0.9985
+(d) gamma=0.25 delta=1.044e-03 h0=delta(1.044e-03): sup sampled Lip ratio = 0.00708 (= 0.0283 gamma); min ||S F_X|| / ||F_X|| = 0.4774
+(d) gamma=0.25 delta=1.044e-03 h0=2 delta(2.088e-03): sup sampled Lip ratio = 107169565223217.60938 (= 428678260892870.4375 gamma); min ||S F_X|| / ||F_X|| = 0.0000
+    sup_t ||x(t)||^2/eps^2 at rigorous h0 = 0.800000 (must be <= 1)

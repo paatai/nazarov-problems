@@ -1,6 +1,6 @@
 # PROGRESS (timestamped log, Pacific Time)
 
-> **Erratum (2026-12-06 04:05 PT).** From about 21:40 PT on Dec 5 until 04:00 PT on Dec 6, the timestamps in this log, in
+> **Erratum (2026-12-06 04:04 PT).** From about 21:40 PT on Dec 5 until 04:00 PT on Dec 6, the timestamps in this log, in
 > `targets/*/NOTE.md`, `targets/*/AUDIT.md`, `paper/*/STATUS.md` and `STATE.md` ran ahead of Pacific Standard Time (UTC−8): the drift grew
 > from a few minutes to about one hour by 00:00 PT and stayed at about one hour (up to 75 min) afterwards. The git commit times are
 > authoritative (`git log`); entries after this erratum use the correct time.
@@ -81,10 +81,15 @@
 - 2026-12-06 04:50 PT — maximal-lower-bound FULLY VERIFIED: c_n(p) = p/(p−1) for all n (Lerner/IJN constant sharp in every dimension; hostile + blind VALID for the n-dimensional Swiss cheese). N024 updated. Paper writer launched. gef-basins paper (22 pp.) written; two paper audits running. nazarov-q11: audit 2 re-review PASS WITH MINOR REVISIONS (cite Miamee 1993; novelty stands).
 - 2026-12-06 04:55 PT — gef-normality FULLY VERIFIED (Q1, Q2 yes; Q3 answered per reading incl. sharp weak-L^p example and Besov counterexample). N072 updated. Paper writer launched. chemotaxis paper: audit 1 PASS WITH MINOR REVISIONS.
 - 2026-12-06 04:57 PT — lp-boundary: partial results claimed (p=2 n^4 log(1/ε) bound without log n or |B|; degree ≤ 2 any p; pinned-cycle lower bound showing sharpness in n and ε for p ≥ 3; interior-only bound; reduction to a per-scale lemma); hostile audit (+literature vs Gan–Peres–Zuo) and blind reconstruction launched.
-- 2026-12-06 04:12 PT — energy-chain C1–C4 VERIFIED (hostile: C1, C2, C4 VALID, C3 VALID WITH FIXES — cone wording F1 applied; blind: C2, C3, C4
+- 2026-12-06 04:10 PT — energy-chain C1–C4 VERIFIED (hostile: C1, C2, C4 VALID, C3 VALID WITH FIXES — cone wording F1 applied; blind: C2, C3, C4
   VALID): every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing; constant forcing: exponential relaxation on cones j ≤ vt,
   v < c/ln 2, and ℓ²(2^{−k}) contraction. Uniform bound still open. Launched: blind check of the hostile-only items (C2′, C4(c)(d), C5, C6,
   ML-T), literature check, paper writer (paper/energy-chain/), round-4 constructor D. N235 updated. nazarov-q11 paper: audit 1 re-review
   PASS (novelty confirmed; refutes PRY Remark 3.8); audit 2 re-review pending. Timestamp erratum added at the top of this log; STATE.md
   refreshed. Problem PDFs: "Our progress" header lines of the nine final-paper problems fixed (N018, N023, N076, N096, N120, N131, N146,
   N217, N231); sync of ten verified-but-unfilled problems launched (N024, N065, N067, N070–N072, N178, N179, N229, N235).
+- 2026-12-06 04:14 PT — cww-constant: blind reconstruction (level 1) — lower bound VALID (independent c ≥ 1.286112477438929), "no αΦ+β piece on
+  (0,√3)" VALID, upper bound c ≤ 1.286114748407 INCONCLUSIVE (no error found; not independently reproduced). ⇒ c ≥ 1.286112477243 and
+  the structural proposition VERIFIED; N033, N034 updated. Level-2 blind reconstruction of the upper bound (own verifier) and the paper
+  writer (paper/cww-constant/, upper bound in a separable section) launched. Repository: target computation logs/outputs (*.log, *.out,
+  171 files, 0.45 MB) un-ignored as verification evidence; the CWW certificate rf2f.npz is now tracked.

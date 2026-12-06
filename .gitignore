@@ -15,3 +15,6 @@ targets/**/*.bin
 targets/**/src/
 targets/**/*_src/
 targets/**/*.pkl
+# program outputs and logs of target computations are verification evidence: keep them
+!targets/**/*.log
+!targets/**/*.out

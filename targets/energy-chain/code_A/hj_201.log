@@ -1,0 +1,13 @@
+0 t=0.00 max G=1.0049 max increase/step=4.94e-03
+100 t=0.50 max G=1.2774 max increase/step=5.99e-03
+200 t=1.00 max G=1.3404 max increase/step=7.99e-03
+300 t=1.50 max G=1.4212 max increase/step=1.14e-02
+400 t=2.00 max G=1.4645 max increase/step=2.04e-02
+500 t=2.50 max G=1.4879 max increase/step=7.19e-03
+600 t=3.00 max G=1.4913 max increase/step=2.35e-03
+700 t=3.50 max G=1.4913 max increase/step=2.04e-05
+800 t=4.00 max G=1.4913 max increase/step=7.90e-07
+900 t=4.50 max G=1.4913 max increase/step=5.78e-08
+1000 t=5.00 max G=1.4913 max increase/step=2.13e-09
+converged
+argmax G at (b,d)= 1.375 0.42500000000000004

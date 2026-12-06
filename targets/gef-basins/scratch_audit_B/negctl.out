@@ -1,0 +1,8 @@
+Ux_neg on x=-dx (left side of Q+): False
+Re w<-1 near max at 0: False
+grad!=0 on box containing saddle s+: False
+grad!=0 on box containing max 0: False
+W+ seg with LEFT normal (wrong side): False
+W+ seg ascending inflow (wrong flow): False
+Re w<-1 on Q+ with eps=1e-2: True
+U_y>0 top of Q+ with eps=1e-2: False

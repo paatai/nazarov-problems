@@ -1,0 +1,2 @@
+xm 0.7 fates {'far': 165} ray-point kinds {('max', 'max'): 8, ('max', 'saddle'): 41, ('saddle', 'saddle'): 108, ('saddle', 'max'): 8}
+EXIT 0

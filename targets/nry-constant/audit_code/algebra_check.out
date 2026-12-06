@@ -1,0 +1,31 @@
+p6 irreducible over Q: True
+real roots of p6: [-1.4312092702783070284, 0.22282105163041863839]
+roots of p6 in (0,1): 1
+numerator of dJ0/ds factors: -12*(t - 1)*(3*s**2*t**5 - s**2*t**4 + 2*s**2*t**3 + 2*s**2*t**2 - 9*s**2*t + 3*s**2 + 4*s*t**3 + 4*s*t**2 + 4*s*t - 12*s + 8*t**2 + 8*t + 8)
+numerator of dJ0/dt factors: 12*s*(s**3*t**6 - 4*s**3*t**5 + 3*s**3*t**4 + 8*s**3*t**3 - 17*s**3*t**2 + 12*s**3*t - 3*s**3 + 2*s**2*t**5 - 20*s**2*t**4 + 12*s**2*t**3 + 16*s**2*t**2 - 22*s**2*t + 12*s**2 + 4*s*t**4 - 40*s*t**3 + 12*s*t**2 + 8*s*t - 8*s - 24*t**2)
+Res_s(Es, Et) = 576*t**2*(t - 1)**2*(t + 1)*(2*t + 1)*(t**2 + 1)**4*(t**6 + 2*t**5 + 8*t**4 + 6*t**3 + 7*t**2 + 16*t - 4)
+common root s*(T) mod p6 = T**5/36 - T**4/12 + 5*T**3/36 - 19*T**2/36 + 4*T/3 + 7/9
+agrees with constructor's sigma(T): True
+  Es(s*,t*) == 0 in Q(t*): True
+  Et(s*,t*) == 0 in Q(t*): True
+roots of Es(., t*): [1.050015107362527279784604056518918105319, 8.693256739006240880397905275429528054780]  Et at them: [-5.955084431e-41, -158.1287266]
+kappa(T) mod p6 = T**5/30 + T**4/20 + T**3/30 + T**2/60 + T/10 + 1/15
+minimal polynomial of kappa (own linear algebra): 360*k**6 + 1992*k**5 + 3876*k**4 - 1890*k**3 + 129*k**2 + 34*k - 3
+equals the claimed sextic: True
+minpoly of s*: 6*S**6 - 10*S**5 - 36*S**4 + 136*S**3 - 103*S**2 + 12*S - 8 ; claimed 6S^6-10S^5-36S^4+136S^3-103S^2+12S-8: True
+minpoly of a* = 1 - s*(1-t*): S**6 - 6*S**5 - 19*S**4 - 34*S**3 + 27*S**2 - 20*S + 3 ; claimed a^6-6a^5-19a^4-34a^3+27a^2-20a+3: True
+sextic irreducible: True ; real roots: [-0.130414964595790816699936011149, 0.0902865829580702808890140910480]
+kappa = 0.090286582958070280889014091047957348799116978996243
+sextic(kappa) ~ 6.0137e-51
+discriminant of sextic = {2: 12, 3: 5, 31: 4, 160621: 3}  perfect square: False
+factorization patterns mod p (pattern: first prime): {(4, 2): 7, (6,): 11, (3, 2, 1): 13, (3, 3): 19, (5, 1): 23, (2, 2, 2): 43, (4, 1, 1): 61, (2, 2, 1, 1): 71, (3, 1, 1, 1): 89}
+5-cycle present: True ; transposition present (directly or as cube of a (3,2,1)-element): True => transitive + 5-cycle => 2-transitive; + transposition => Galois group S6: True
+alpha = a s^2 + b s + c0 with a = (t - 1)**2*(-12*k*t + t**2 + 2*t + 3) ; b = 4*(-3*k*t**2 + 12*k*t - 3*k + t**3 - 1) ; c0 = 24*k
+D(t;k) = 4 a c0 - b^2 = k**2*(-144*t**4 - 288*t**2 - 144) + k*(96*t**5 - 288*t**4 + 96*t**3 - 96*t**2 + 192) - 16*t**6 + 32*t**3 - 16
+  D(t*; kappa) == 0 exactly: True
+  dD/dt(t*; kappa) == 0 exactly: True
+  D''(t*) = 16.8821850221561
+Phi c^2-coefficient: 3
+beta(s,t) = k*(-12*s*t - 12) - 4*s*t + 6*s - 4
+beta(s*,t*) = 0.0273024525912708
+a(t*) = 1.96536565842447  s* = 1.05001510736252727978460405652  t* = 0.222821051630418638393815178571

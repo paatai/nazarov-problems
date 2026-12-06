@@ -1,0 +1,15 @@
+design: C = 1.3007106421770716, xc = 1.005, xs = 1.8, cover = [1.0049, 1.801]
+  S2  P'<0 on [XPL,XCUT]: OK (47 intervals)
+  S3  P>Bt on [XPL,xc-D1]: OK (65 intervals)
+  S4  P>C Phi on [xs+D2,XCUT]: OK (991 intervals)
+  S5a Bt<C Phi on [0,XPL]: OK (13 intervals)
+  S5b min(Bt,P)<C Phi on [XPL,sqrt3]: OK (499 intervals)
+  C*Phi(0) > 1: OK
+  QS  Q<0 on cover x [0,0.085]: OK (151854 boxes, 23s)
+  TL  tau in [0.9971,1): OK (4000 cells)
+  BB  F_P>0 on cover x [0.085,0.9971]: OK (46162 boxes, min width 9.72e-05, 14s)
+ALL REQUESTED CHECKS PASSED
+
+real	0m37.120s
+user	0m12.828s
+sys	0m0.008s

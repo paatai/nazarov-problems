@@ -1,0 +1,8 @@
+SUMMARY D eps=1e-07: 6/6 trials show the configuration
+SUMMARY D eps=0.0003: 6/6 trials show the configuration
+SUMMARY D eps=0.003: 6/6 trials show the configuration
+SUMMARY D eps=0.03: 6/6 trials show the configuration
+SUMMARY B eps=1e-07: 6/6 trials show the configuration
+SUMMARY B eps=0.001: 6/6 trials show the configuration
+SUMMARY B eps=0.03: 6/6 trials show the configuration
+SUMMARY B eps=0.1: 6/6 trials show the configuration

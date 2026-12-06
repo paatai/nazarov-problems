@@ -1,0 +1,59 @@
+====================================================================================================
+Example 1: Q_1 with apex (1,170)
+  Omega vertices: [('-1', '10'), ('-99/100', '0'), ('-1/5', '0'), ('0', '20'), ('1', '170'), ('0', '120'), ('-99/100', '21')]
+    omega_vertices = 7
+    no_vertical_side = True
+    xmin = -1
+    xmax = 1
+    single_left_point = True
+    E0 = {0} x [20, 120]
+    ell = 100
+    max_chord_at_0 = True
+    unique_max = False
+    slope_range = [100, 100]
+    parallel_support = True
+    Omega0_equals_Q = True
+  ADMISSIBLE (paper's setting): True
+  A = 679/10  c_a = -79301/203700 (claimed 679/10 and -79301/203700): True
+  c_p - c_a in [0.0887471484490386809149672747831344613, 0.0887471484490386809149672747831344613]  width 4.0e-71
+  claimed 0.08874714844903868091496727 agrees to 26 digits: True
+  exact certificate c_p - c_a > 1/12: True  (sum L_i (x_i - c_a - 1/12) >= 1.303625e+00)
+  exact certificate c_p - c_a > 1/12 + 0.0054: True
+  hand-check claim c_p >= -289490439009/963183833396 consistent with enclosure: True
+====================================================================================================
+Example 1': unique longest chord
+  Omega vertices: [('-1', '10'), ('-99/100', '0'), ('-1/5', '1/10'), ('0', '20'), ('1', '170'), ('0', '120'), ('-99/100', '21')]
+    omega_vertices = 7
+    no_vertical_side = True
+    xmin = -1
+    xmax = 1
+    single_left_point = True
+    E0 = {0} x [20, 120]
+    ell = 100
+    max_chord_at_0 = True
+    unique_max = True
+    slope_range = [199/2, 100]
+    parallel_support = True
+    Omega0_equals_Q = True
+  ADMISSIBLE (paper's setting): True
+  c_p - c_a in [0.0886507478877163436825863633851590825, 0.0886507478877163436825863633851590825]; > 1/12 certified: True
+====================================================================================================
+Example 2
+  Omega vertices: [('-1', '181/2'), ('-999/1000', '0'), ('-11/50', '0'), ('0', '231'), ('1', '1781'), ('0', '1231'), ('-999/1000', '3641/20')]
+    omega_vertices = 7
+    no_vertical_side = True
+    xmin = -1
+    xmax = 1
+    single_left_point = True
+    E0 = {0} x [231, 1231]
+    ell = 1000
+    max_chord_at_0 = True
+    unique_max = False
+    slope_range = [1050, 1050]
+    parallel_support = True
+    Omega0_equals_Q = True
+  ADMISSIBLE (paper's setting): True
+  c_p - c_a in [0.0901416404888225960469392669968345974, 0.0901416404888225960469392669968345974]
+  c_p - c_a > (2-sqrt3)/3 certified: True
+====================================================================================================
+Example 3 (vertical left side) c_p - c_a in [0.0901876894473013087777473809272670321, 0.0901876894473013087777473809272670321]

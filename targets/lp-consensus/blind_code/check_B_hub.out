@@ -1,0 +1,3 @@
+n=8000 L=16 S=6.4: P(s1<=0.1)~0.070 (theory 0.095); min hub value on those runs: min=0.3006 median=0.3195; far end at S: max=0.00e+00, frac>0.01=0.000
+n=32000 L=16 S=6.4: P(s1<=0.1)~0.067 (theory 0.095); min hub value on those runs: min=0.3124 median=0.3228; far end at S: max=0.00e+00, frac>0.01=0.000
+n=32000 L=24 S=14.4: P(s1<=0.1)~0.067 (theory 0.095); min hub value on those runs: min=0.3124 median=0.3224; far end at S: max=1.26e-07, frac>0.01=0.000

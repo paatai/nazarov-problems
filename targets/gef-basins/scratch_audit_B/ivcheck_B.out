@@ -1,0 +1,12 @@
+Q Re w<-1                    PASS
+Q sides                      PASS
+walls                        PASS
+circle inward                PASS
+disk |w|<1                   PASS
+cover (10309 cells)          PASS
+mpmath.iv evaluations: 20539, time 11.0 s
+ALL IV CHECKS PASSED
+
+real	0m11.524s
+user	0m2.670s
+sys	0m0.012s

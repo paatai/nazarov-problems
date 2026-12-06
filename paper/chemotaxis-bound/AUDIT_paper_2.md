@@ -9,7 +9,7 @@ The mathematics is correct. Every proof was checked line by line and every numer
 1. **The abstract overstates Theorem D.** "For radial data we also prove the lower bound τ_C ≳ L²/γ" holds only under the hypothesis of Theorem D(i), εM₀L² < 4π(ω+4)γe^{γ/8}. Without it, Theorem D(ii) gives only τ_C > L²/(16(ω+4)Λ) with Λ = max{γ, 8 log⁺(εM₀L²)}. Add the qualifier, e.g. "when εM₀L² ≲ γe^{γ/8}".
 2. **The caption of Table 2 states the wrong time range.** The caption says sup_{t≥T/2}, but the entries were computed over a finite window.
    - For (γ,T) = (10⁵,1) the paper's δ=0.3 entry is 0.6145. The supremum over t ≥ T/2 is the equilibrium value 0.6295 (exact value 0.62953); my run reaches 0.62945 by t = T+30s_T and 0.62953 by T+150s_T.
-   - Both δ=0.3 entries at T=1 are reproduced only if the supremum is taken over T/2 ≤ t ≤ T+10s_T. With that window I get 0.6144 at γ=10⁴ (paper 0.6144) and 0.6152 at γ=10⁵ (paper 0.6145). The running supremum first reaches 0.6145 at t ≈ T+10.0s_T.
+   - Both δ=0.3 entries at T=1 are reproduced only if the supremum is taken over T/2 ≤ t ≤ T+10s_T. With that window I get 0.6144 at γ=10⁴ (paper 0.6144) and 0.6152 at γ=10⁵ (paper 0.6145). At γ=10⁵ the running supremum first reaches 0.6145 at about t = T+10s_T.
    - Fix: state the window in the caption, or recompute over t ≥ T/2. Item (f) of Section 8 ("stays at the equilibrium level, 0.614–0.630") remains true either way, since the δ=0.3 values never exceed equilibrium.
 3. **Section 8, item (d), overstates the peak time.** "In all runs … at a time t ≈ T+(0.25–1)s_T" does not hold for every run. In my runs the ring-data peak occurs at τ = (t−T)/s_T ≈ 1.63 for γ=10³ (a flat maximum), 1.18 for γ=3·10³ and 1.94 for (γ,T) = (10⁵,16). Inside the stated range are 1.00 (γ=10⁴), 0.88 (γ=10⁵, T=1) and point data (0.36 at γ=10³, 0.33 at γ=10⁴). Widen the range to about (0.25–2)s_T or qualify the claim. The radius claim r ∈ [0.707, 0.711] is confirmed.
 4. **A sentence in Section 9.1 is ambiguous.** After Conjecture 9.1, "Theorem A gives the lower bounds up to constants and, for general data, the factor log γ" reads as if Theorem A supplied the log γ factor. Write "… up to constants and, for general data, up to the factor log γ".
@@ -35,17 +35,17 @@ The mathematics is correct. Every proof was checked line by line and every numer
 
 | Result | Status | Notes |
 |---|---|---|
-| (5)–(8): H′, b, (b1), (b2) | ✓ | |H″| ≤ γ and |H′|/r ≤ γ/4, so ∇H is γ-Lipschitz. (r²−r₁²)/(2r) ≥ (r−r₁)(1+r₁)/2 on [r₁,1]. 2rH′ = −γ/2 for r ≥ 1. |
-| Lemma 2.1 (a)–(f) | ✓ | Pathwise uniqueness from the Lipschitz drift. Girsanov with Novikov (bounded drift) gives absolute continuity. Itô's formula gives the weak equation; uniqueness by BKRS Ch. 9. Lower semicontinuity: synchronous coupling, Gronwall e^{γt}, Fatou. Non-hitting of 0: planar BM inside B_{r₁} plus the strong Markov property. Δ|x| = 1/|x| and Δ|x|² = 4 give the three SDEs; β and β′ are independent by Lévy's characterization. |
+| (5)–(8): H′, b and the drift bounds | ✓ | \|H″\| ≤ γ and \|H′\|/r ≤ γ/4, so ∇H is γ-Lipschitz. (r²−r₁²)/(2r) ≥ (r−r₁)(1+r₁)/2 on [r₁,1]. 2rH′ = −γ/2 for r ≥ 1. |
+| Lemma 2.1 (a)–(f) | ✓ | Pathwise uniqueness from the Lipschitz drift. Girsanov with Novikov (bounded drift) gives absolute continuity. Itô's formula gives the weak equation; uniqueness by BKRS Ch. 9. Lower semicontinuity: synchronous coupling, Gronwall e^{γt}, Fatou. Non-hitting of 0: planar BM inside B_{r₁} plus the strong Markov property. Δ\|x\| = 1/\|x\| and Δ\|x\|² = 4 give the three SDEs; β and β′ are independent by Lévy's characterization. |
 | Lemma 2.2 | ✓ | (b) via the reflection principle: 4P(β_s ≥ x/2) ≤ 2e^{−x²/(8s)}. (c) e^{μ(√2β_v−μv)} = e^{θβ_v−θ²v/2} with θ = √2μ is a martingale; optional stopping. |
 | Lemma 3.1 | ✓ | d(Z²) = (16−γ)Z dt + 2Z dM and d log Z = −(γ/2)Z^{-1}dt + 2√2R^{-1}dβ verified. Localization, monotone convergence, L²-bounded martingale. γ−16 = 2(ν−4). E∫R^{-2} = (2/γ) log s₀. Itô isometry gives E(ΔΘ)² = (4/γ) log s₀. |
 | Lemma 4.1 (a)–(c) | ✓ | (1+r₁)/4 = 0.42678 > 0.4267. On [1,2], b ≤ 1/2 − γ/8 ≤ √2 − 0.4267γρ₊ because 0.4267ρ₊ ≤ 0.1238 < 1/8. Cases (i)–(iii) exhaust E. (ii) 1−r₁ = 0.29289 ≤ μs/2, and μ²s/16 ≥ 0.0375μ. (iii) last exit time g, time-reversed BM, Lemma 2.2(c). (b) last exit before the first hit. (c) Itô isometry and Chebyshev. |
 | Theorem A | ✓ | Constants below. Strong Markov property at τ₁ with G ∈ F_{τ₁}. The lower-semicontinuity and rotation steps (Step 5) are correct. |
 | Corollary B | ✓ | (4.5·10⁻⁴)^{-2} = 4.938·10⁶ and (4.9·10⁻³)^{-4} = 1.7347·10⁹, matching the stated 4.94·10⁶ and 1.74·10⁹. The logic of (b) is correct. |
 | Remark 5.1 | ✓ | (R₀−1/2)² ≥ 0.4γT. ‖ρ₀‖_∞ ≥ 4/π on a disk of radius ≤ 1/2. Z^σ ≤ σ‖ρ₀‖₁² since H(0) > 0. |
-| Remark 5.2 | ✓ | I₁ ≤ |B_{r₁}|K*²‖ρ₀‖₁²e^{−H(0)}, and log(π/2·(4.5·10⁻⁴)²) = −14.961 ≥ −15. |
-| Proposition C | ✓ | max|p′| = 2/0.48 = 4.1667 ≤ 4.2 and max|p″| = 4/0.48² = 17.361 ≤ 17.5 (mollification preserves the bounds). |Δψ| ≤ 25.9/δ². sup_u G = 1/(πe|z|²) and sup_u |∇G| = 8/(πe²|z|³). Duhamel formula and integration by parts verified, signs included. Total 1/(2π) + 537.6/(πe²) + 104/(πe) = 35.4966 ≤ 35.6. |
-| (S1)–(S4), Lemma 7.1 | ✓ | KNRY Theorem 3.3 with m = 2 > d/2, and KNRY (3.5). The drift bound from KNRY (4.2) gives x·∇Φ ≥ −γω/2. The truncation argument is valid. ∂_sφ + Δφ + ∇Φ·∇φ ≤ 4λ(λ|x|²−Λ)φ, with tail ≤ 4Λ²L^{-2}e^{−Λ}. Λ²/(4κ) ≤ Λ/16 and Λe^{−3Λ/4} ≤ 4/(3e). |
+| Remark 5.2 | ✓ | I₁ ≤ \|B_{r₁}\|K*²‖ρ₀‖₁²e^{−H(0)}, and log(π/2·(4.5·10⁻⁴)²) = −14.961 ≥ −15. |
+| Proposition C | ✓ | max\|p′\| = 2/0.48 = 4.1667 ≤ 4.2 and max\|p″\| = 4/0.48² = 17.361 ≤ 17.5 (mollification preserves the bounds). \|Δψ\| ≤ 25.9/δ². sup_u G = 1/(πe\|z\|²) and sup_u \|∇G\| = 8/(πe²\|z\|³). Duhamel formula and integration by parts verified, signs included. Total 1/(2π) + 537.6/(πe²) + 104/(πe) = 35.4966 ≤ 35.6. |
+| (S1)–(S4), Lemma 7.1 | ✓ | KNRY Theorem 3.3 with m = 2 > d/2, and KNRY (3.5). The drift bound from KNRY (4.2) gives x·∇Φ ≥ −γω/2. The truncation argument is valid. ∂_sφ + Δφ + ∇Φ·∇φ ≤ 4λ(λ\|x\|²−Λ)φ, with tail ≤ 4Λ²L^{-2}e^{−Λ}. Λ²/(4κ) ≤ Λ/16 and Λe^{−3Λ/4} ≤ 4/(3e). |
 | Theorem D, Corollary E | ✓ | (i): Λ = γ. (ii): e^{Λ/8} ≥ max{1, εM₀L²}. The L²/(1024 log) remark holds since ω+4 ≤ 8. 16·5.0816 = 81.31 < 82. The example satisfies (1.5) and (1.6), and log γ ≤ L²/γ. |
 | Remark 7.2 | ✓ | Both cases give x·∇Φ ≥ −2R_η²γ. Replacing ω by 4R_η² gives 64(R_η²+1) and 16π(R_η²+1). |
 | §9.1 heuristics | ✓ | max F = 1.021137 at τ = 0.76495, so c_rad = 0.0771030. The point asymptotic constant 1/(16π^{3/2}) = 0.0112242 was re-derived from the log-divergent integral, with s_T/(r₁²V/2) ~ γ^{1/2}T/log. |
@@ -71,8 +71,8 @@ The mathematics is correct. Every proof was checked line by line and every numer
 | sum ≤ 0.23675 | 0.2367451 |
 | 0.6521·0.76325 ≥ 0.4977 | 0.497715 |
 | (1−0.34723)(1−0.06657) ≥ 0.6093 | 0.609315 |
-| |D| ≤ 1086.2·Tγ^{-1/2} | 64√2·12 = 1086.116 |
-| |D_rad| ≤ 123.13·T^{1/2}γ^{-1/4} | 8√2π√12 = 123.1248 |
+| \|D\| ≤ 1086.2·Tγ^{-1/2} | 64√2·12 = 1086.116 |
+| \|D_rad\| ≤ 123.13·T^{1/2}γ^{-1/4} | 8√2π√12 = 123.1248 |
 | 0.4970/1086.2 ≥ 4.5·10⁻⁴ | 4.5756·10⁻⁴ |
 | 0.6086/123.13 ≥ 4.9·10⁻³ | 4.9427·10⁻³ |
 
@@ -117,10 +117,10 @@ The squared-Bessel facts attributed to [GJY] are correct: |X|²/2 is BESQ of dim
 **Method.** I wrote the solver from scratch without using the authors' code. It is a finite-volume scheme in r for (5.1) with angular Fourier modes k (k = 0 for ring data):
 - **Fluxes.** Scharfetter–Gummel (exponentially fitted) fluxes with B(x) = x/(eˣ−1), so that e^H is an exact discrete equilibrium.
 - **Time stepping.** BDF2 with constant step dt = s_T/nt, started by 10 backward-Euler substeps. The tridiagonal systems are solved with LAPACK `dgttrf`/`dgttrs`.
-- **Mesh.** Graded mesh: about 2.5·10⁻⁴ at the rim, growing linearly to 2·10⁻³ in the plateau and to c·γ^{-1/2} in the far field. The domain is [0, ℓ+12] with a no-flux outer boundary.
+- **Mesh.** Graded mesh: at most 2.5·10⁻⁴ at the rim, growing linearly to (1–4)·10⁻³ in the plateau and to c·γ^{-1/2} in the far field, with c ∈ {0.125, 0.25, 0.5}. The domain is [0, ℓ+12] with a no-flux outer boundary.
 - **Data.** Unit mass in the cell at ℓ, with ℓ² = 1 + T(γ−8)/2.
 - **Point data.** Modes k = 0..K are summed at θ = 0, with K ≈ 10V^{-1/2} at γ=10³ and 7V^{-1/2} at γ=10⁴. Truncation is verified: modes 65–96 at γ=10³ contribute < 10⁻²⁷. I₁ is computed via Parseval.
-- **Accuracy.** Mass is conserved to 10⁻¹¹. Peaks are taken over [T−8s_T, T+30s_T] as in the paper.
+- **Accuracy.** Mass is conserved to within 3·10⁻¹¹. Peaks are taken over [T−8s_T, T+30s_T] as in the paper.
 
 **Arrival statistics (absorbing boundary at r = 1).** E τ₁ = 0.99998 (γ=10³) and 1.000001 (γ=10⁴), against the exact value 1. Var τ₁ / [4(s₀²−1)/(ν²(ν−4))] = 1.0001 and 1.0002. This confirms Lemma 3.1, with equality, and the synchronous arrival at the heart of the mechanism.
 

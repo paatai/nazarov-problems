@@ -1,0 +1,6 @@
+(2) N=1 pieces: best direct c_p - c_a = 0.0893163975, kappa - best = 9.70e-04, log10(ell) at best = 6.00
+/workspace/targets/nry-constant/audit_code/numerics_audit.py:117: RuntimeWarning: overflow encountered in exp
+  xs = np.concatenate(([-1.0], np.sort(-1 + 1 / (1 + np.exp(-z))), [0.0]))
+(2) N=2 pieces: best direct c_p - c_a = 0.0893163975, kappa - best = 9.70e-04, log10(ell) at best = 6.00
+(2) N=3 pieces: best direct c_p - c_a = 0.0899788976, kappa - best = 3.08e-04, log10(ell) at best = 6.00
+(2) N=5 pieces: best direct c_p - c_a = 0.0901972953, kappa - best = 8.93e-05, log10(ell) at best = 6.00

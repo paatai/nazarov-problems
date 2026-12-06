@@ -1,0 +1,10 @@
+(a) N=2: best direct c_p - c_a = 0.0902865086939076 at ell = 1e+06;  kappa - best = 7.4264e-8;  exceeds kappa: False
+(a) N=3: best direct c_p - c_a = 0.090286511379293 at ell = 1e+06;  kappa - best = 7.1579e-8;  exceeds kappa: False
+(a) N=4: best direct c_p - c_a = 0.0902865078183108 at ell = 1e+06;  kappa - best = 7.514e-8;  exceeds kappa: False
+(a) N=5: best direct c_p - c_a = 0.0902854928913639 at ell = 4.33e+05;  kappa - best = 1.0901e-6;  exceeds kappa: False
+(b) class C, K=2 pieces: best J0 = 0.090286582958070280889;  kappa - best = 4.9304e-32;  exceeds kappa (beyond 1e-25): False
+/workspace/targets/nry-constant/audit_code/local_attack.py:114: RuntimeWarning: overflow encountered in exp
+  bps = [-1.0] + sorted(-1 + 1 / (1 + np.exp(-v)) for v in z) + [0.0]
+(b) class C, K=3 pieces: best J0 = 0.090286582958070280889;  kappa - best = 4.9304e-32;  exceeds kappa (beyond 1e-25): False
+(b) class C, K=4 pieces: best J0 = 0.090286582958070280889;  kappa - best = 4.9304e-32;  exceeds kappa (beyond 1e-25): False
+overall: polygons best 0.090286511379293, class C best 0.090286582958070280889, kappa 0.090286582958070280889

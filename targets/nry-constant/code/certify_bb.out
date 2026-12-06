@@ -1,0 +1,15 @@
+t* in [0.2228210516304186383938152 +/- 2.15e-26] 
+m* in [0.8160496369121820190104074 +/- 2.01e-26] 
+kappa in [0.0902865829580702808890140910480 +/- 4.28e-32]
+p* lies in the interior of B2: OK
+region B certified (Hessian PD, dPhi/dc>0) with 302 sub-boxes
+cube certified: {'rest': 113105, 'slab': 1929, 'inB': 32, 'maxdepth': 40, 'evals': 230099}  smallest certified lower bound of Phi on a 'rest' box: [4.9045749508499994942347148786396470e-10 +/- 3.01e-45]
+time 28.2s
+---- variant: DM=2^-12, B=[1670,1673]/2^11 x [455,458]/2^11 x [0,2^-7] ----
+t* in [0.2228210516304186383938152 +/- 2.15e-26] 
+m* in [0.8160496369121820190104074 +/- 2.01e-26] 
+kappa in [0.0902865829580702808890140910480 +/- 4.28e-32]
+p* lies in the interior of B2: OK
+region B certified (Hessian PD, dPhi/dc>0) with 64 sub-boxes
+cube certified: {'rest': 117472, 'slab': 2313, 'inB': 32, 'maxdepth': 41, 'evals': 239601}  smallest certified lower bound of Phi on a 'rest' box: [4.9045749508499994942347148786396470e-10 +/- 3.01e-45]
+time 30.0s

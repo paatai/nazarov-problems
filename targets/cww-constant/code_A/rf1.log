@@ -1,0 +1,15 @@
+round 0 max viol 2.673e-07 inserting 400 scan 5.2s
+precompute 1.7s, nodes 5649, grid 3600, moves 28800
+   certified: nodes 3600, sweeps 781, c >= 1.286111418643096  (65.9s)
+precompute 2.7s, nodes 5649, grid 3600, moves 28800
+   recertified with new moves: c >= 1.286112457266993  (92.6s)
+round 1 max viol 6.479e-08 inserting 400 scan 11.2s
+precompute 2.9s, nodes 6049, grid 4000, moves 32000
+   certified: nodes 4000, sweeps 450, c >= 1.286112459755226  (52.2s)
+precompute 2.1s, nodes 6049, grid 4000, moves 32000
+   recertified with new moves: c >= 1.286112459973490  (72.1s)
+round 2 max viol 1.970e-08 inserting 400 scan 10.4s
+precompute 2.8s, nodes 6449, grid 4400, moves 35200
+   certified: nodes 4400, sweeps 183, c >= 1.286112459973490  (33.0s)
+precompute 1.5s, nodes 6449, grid 4400, moves 35200
+   recertified with new moves: c >= 1.286112459973490  (52.9s)

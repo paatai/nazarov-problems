@@ -1,0 +1,6 @@
+p=21  strip [1.038128, 1.041940]: boxes 3608, fails 0
+p=21  strip [1.400000, 1.410000]: boxes 17708, fails 0
+p=21  strip [1.600000, 1.640000]: boxes 10445, fails 0
+p=30  strip [1.038128, 1.041940]: boxes 30029, fails 14155
+p=30  strip [1.400000, 1.410000]: boxes 30038, fails 21
+p=30  strip [1.600000, 1.640000]: boxes 30028, fails 27

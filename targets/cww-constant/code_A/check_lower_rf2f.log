@@ -1,0 +1,3 @@
+precompute 1.6s, nodes 7649, grid 5600, moves 67200
+replayed 191 sweeps; stored w dominated by replay: True
+certified: c >= 1.286112477243329 (replay), 1.286112477243329 (stored values), node x = np.float64(1.7310625)

@@ -1,0 +1,6 @@
+(1) min rho/min(c^2,1) = 1.250005 at c = 1.0000
+(2) delta=0.0625: exact sup Lipschitz ratio of T1 curve ~ 0.1324
+(2) delta=0.09: exact sup Lipschitz ratio of T1 curve ~ 0.1934
+(2) delta=0.1: exact sup Lipschitz ratio of T1 curve ~ 0.2162
+(2) delta=0.105: exact sup Lipschitz ratio of T1 curve ~ 0.2277
+(2) delta=0.11: exact sup Lipschitz ratio of T1 curve ~ 0.2393

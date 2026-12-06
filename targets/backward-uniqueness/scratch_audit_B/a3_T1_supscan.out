@@ -1,0 +1,6 @@
+/workspace/targets/backward-uniqueness/scratch_audit_B/a3_T1_supscan.py:26: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  val, _ = quad(lambda w: Gt(w, d) * Gt(w - b, d), b - 1, 1, limit=400, epsabs=1e-15, epsrel=1e-13)
+gamma=1.0, delta=0.0625: sup over scanned h = 0.132435 at h=1.224e-05;  h->0 limit = 0.132435;  h=inf value = 0.130777;  sup/delta = 2.1190
+gamma=0.25, delta=0.015625: sup over scanned h = 0.032692 at h=1.054e-05;  h->0 limit = 0.032691;  h=inf value = 0.032665;  sup/delta = 2.0923

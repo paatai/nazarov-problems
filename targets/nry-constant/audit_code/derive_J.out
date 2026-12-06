@@ -1,0 +1,9 @@
+c_a (exact, independent of ell) = -(2*c + s*t**3 - 3*s*t + 2*s - 3)/(3*(c + s*t**2 - 2*s*t + s - 2))
+c_p (ell -> oo) = -(-c + s*t**2 + 2*s*t - s + 2)/(4*(s*t + 1))
+geometry == (4.1): True
+moments  == (4.1): True
+face c=0 formula of section 5 correct: True
+face t=1 formula of F(i) correct: True
+M + A/2 = (c + 2*s*t**3 - 3*s*t**2 + s)/12 (>= 0 on F)
+c_p + 1/2 == ((1-A)+t*s*(1-t))/(2(1+st)): True
+1 - A = (c + s*t**2 - 2*s*t + s)/2 <= (s(1-t)+c)/2 <= 1/2 on F

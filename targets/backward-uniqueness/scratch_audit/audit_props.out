@@ -1,0 +1,17 @@
+=== Prop N (B1 data): ||G(w_n)||/||w_n|| at midpoints, G = 0 at nodes ===
+gamma0=1.0: ||P(L/2)||/k = 1.5348 (doc >= 0.5); ||P(0)||=0.0e+00, ||P(L)||=2.6e-17
+gamma0=0.25: ||P(L/2)||/k = 1.5080 (doc >= 0.5); ||P(0)||=0.0e+00, ||P(L)||=5.9e-18
+
+=== Prop V: variable ratios k_n = 3/(n+N0) ===
+gamma=1.0: N0=72, k_0=0.04167 (<= gamma/24=0.04167); t' ~ 4072.92 (+tail <= 0.15); doc bound 4293.4; alpha_n <= (N0/(n+N0))^3: True; max r_(N+1)/r_N = 1.91e-26
+   sup_n sup ||Gamma - dGamma|| / k_n = 1.5168 (doc uses 3)
+   tail S_0: max ratio / k_N = 1.5153 (doc: <= 3)
+   tail S_5: max ratio / k_N = 1.5141 (doc: <= 3)
+   tail S_50: max ratio / k_N = 1.5078 (doc: <= 3)
+   max_Theta>=Theta_1 ||Gamma|| sqrt(Theta) = 2.789 (doc modulus constant 17)
+gamma=0.5: N0=144, k_0=0.02083 (<= gamma/24=0.02083); t' ~ 16670.44 (+tail <= 1.23); doc bound 17114.0; alpha_n <= (N0/(n+N0))^3: True; max r_(N+1)/r_N = 3.67e-52
+   sup_n sup ||Gamma - dGamma|| / k_n = 1.5068 (doc uses 3)
+   tail S_0: max ratio / k_N = 1.5059 (doc: <= 3)
+   tail S_5: max ratio / k_N = 1.5062 (doc: <= 3)
+   tail S_50: max ratio / k_N = 1.5044 (doc: <= 3)
+   max_Theta>=Theta_1 ||Gamma|| sqrt(Theta) = 2.625 (doc modulus constant 17)
