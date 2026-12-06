@@ -149,3 +149,4 @@
 - 2026-12-06 06:54 PT — nazarov-q9 paper additions VERIFIED (hostile VALID + blind VALID): negative answer also for λ_k = ϑ^{±k} (every ϑ > 1, previously open) and for approximate geometric progressions; negative in ℝ^d (balls, cubes); second construction (≥ 3/4); exact submultiplicativity; explicit constants. N237 updated. Writer applying pre-audit fixes; paper audits next.
 - 2026-12-06 06:55 PT — lp-boundary and cww-constant papers: revisions applied (cww: p = 22 now certified to fail, code/p22_failure.py); four re-reviews by the original auditors launched.
 - 2026-12-06 06:58 PT — smooth-backward-uniqueness paper written (15 pp., 'Analyticity in time and backward uniqueness for a degenerate evolution equation'); two paper audits launched.
+- 2026-12-06 06:59 PT — energy-chain paper: revisions from both audits applied (23 pp.); both auditors re-reviewing.

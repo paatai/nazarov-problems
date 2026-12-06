@@ -573,12 +573,11 @@ Let $\lambda_K=2+\frac83\ln(4K)$. For every labelled partition of $[0,1)$ with a
 Let $M^dg(x)=\sup_{j\ge0}\frac1{|D_j(x)|}\int_{D_j(x)}|g|$ be the dyadic maximal function on $[0,1)$; it satisfies $|\{M^dg>\sigma\}|\le\|g\|_1/\sigma$. For each $a$, the map $j\mapsto j-a$ is injective, so $\sum_j\dens(E_{j-a},D_j(x))\le\sum_tM^d\1_{E_t}(x)$, and therefore $\cS\le\sum_tM^d\1_{E_t}$, a sum of at most $K$ nonzero terms. Lemma~\ref{lem:sum} with $a_t=|E_t|$ gives $\omega_K(\lambda)\le(1+\frac43\ln4K)/\lambda$, so $\omega_K(\lambda_K)\le\frac12$. By Proposition~\ref{prop:submult}, $\omega_K(\lambda)\le2^{-\lfloor\lambda/\lambda_K\rfloor}\le2\cdot2^{-\lambda/\lambda_K}$, and integrating gives the last claim.
 \end{proof}
 
-\ifFone % ===== F1 BEGIN (Section 8) =====
-\section{\texorpdfstring{The order of growth of $C(K)$}{The order of growth of C(K)}}\label{sec:F1}
+\section{\texorpdfstring{The order of growth of $C(K)$}{The order of growth of C(K)}}\label{sec:order}
 
 In Lemma~\ref{lem:runs} the diagonal is chosen from the first digits of $x$ and has to survive consecutive phases. Since $\cS$ is a supremum over diagonals taken separately at each point, one may instead choose the diagonal with hindsight, from all the digits of $x$. The \emph{terminal diagonal} defined below gains in a positive proportion of all phases.
 
-\begin{theorem}\label{thm:F1}
+\begin{theorem}\label{thm:order}
 Let $m\ge1$, and let $(E_t)$ be the partition of Section~\ref{sec:param}, with $T+1\le2^{6m+29}$ labels. Then
 \[
 \bigl|\{x\in[0,1):\ \cS(x)\ge7.5\cdot10^{-6}\,m\}\bigr|\ge\tfrac1{40},\qquad\text{hence}\qquad\bigl|\{x\in[0,1):\ M(x)\ge3.75\cdot10^{-6}\,m\}\bigr|\ge\tfrac1{40}
@@ -599,7 +598,7 @@ Note that $a^*$ depends on the first $J_{m+1}$ digits of $x$; this is harmless, 
 \[
 \Omega_k=\Bigl\{\max_{J_k\le j\le h_k}|Y_j(a^*)|\le0.91\,n_k\Bigr\}.
 \]
-On $\Omega_k$, for every $j\in[J_k,h_k]$ the integer $z=j-a^*-\mu_j$ satisfies $|z-\kappa_j|=|Y_j(a^*)|\le0.91\,n_k\le\sqrt{V_j}$ by~\eqref{eq:varbounds}. Lemma~\ref{lem:local} is a statement about the numbers $\pi_j(z)$ only, so, exactly as in the proof of Lemma~\ref{lem:phase}(i), $\sum_{j=J_k}^{h_k}\pi_j(j-a^*-\mu_j)\ge\gamma$ on $\Omega_k$. The ranges $[J_k,h_k]$ are pairwise disjoint, so~\eqref{eq:Slow} with $a=a^*(x)$ gives
+On $\Omega_k$, for every $j\in[J_k,h_k]$ the integer $z=j-a^*-\mu_j$ satisfies $|z-\kappa_j|=|Y_j(a^*)|\le0.91\,n_k\le\sqrt{V_j}$ by~\eqref{eq:varbounds}. The statement of Lemma~\ref{lem:phase} assumes an $\cF_{J_k}$-measurable diagonal, which $a^*$ is not; we use instead the computation in the proof of Lemma~\ref{lem:phase}(i), which is pointwise and valid for every integer offset. By Lemma~\ref{lem:local} and~\eqref{eq:varbounds}, $\pi_j(j-a^*-\mu_j)\ge1/(33.06\,n_k)$ on $\Omega_k$ for each of the $\eta n_k+1$ levels $j\in[J_k,h_k]$, so $\sum_{j=J_k}^{h_k}\pi_j(j-a^*-\mu_j)\ge\eta/33.06>\gamma$ on $\Omega_k$. The ranges $[J_k,h_k]$ are pairwise disjoint, so~\eqref{eq:Slow} with $a=a^*(x)$ gives
 \[
 \cS(x)\ge\gamma\,\nu(x),\qquad\nu=\sum_{k=1}^m\1_{\Omega_k}.
 \]
@@ -614,32 +613,35 @@ The variable $\Xi_k$ is a sum of independent symmetric steps: $0.99\,n_k$ steps 
 \[
 \Var\Xi_k=0.99\,n_k^2+\sum_{k'>k}n_{k'}^2\in\bigl[0.99,\ 0.99+\tfrac1{15}\bigr]\,n_k^2,\qquad d_k=0.99\,n_k+\sum_{k'>k}n_{k'}\in\bigl[0.99,\ 0.99+\tfrac13\bigr]\,n_k .
 \]
-The event $\cE_k$ says that $\Xi_k$ lies in the window $[-d_k-0.5\,n_k,\,-d_k+0.5\,n_k]$. After division by $\sqrt{\Var\Xi_k}$, the window has length at least $1/\sqrt{0.99+1/15}\ge0.97281$, and all its points have modulus at most $(0.99+\frac13+0.5)/\sqrt{0.99}\le1.8326$. Its Gaussian mass is therefore at least $0.97281\,\varphi(1.8326)\ge0.072387$. For Lemma~\ref{lem:BE}, $\sum\E|\xi|^3\le s_k\Var\Xi_k$ (all steps have size at most $s_k$), so $\sigma^{-3}\sum\E|\xi|^3\le s_k/(\sqrt{0.99}\,n_k)=1/(\sqrt{0.99}\,s_k)\le1/1989.9$, and the error is at most $2\cdot0.7975/1989.9<0.000802$. Hence $\Prob(\cE_k)\ge0.072387-0.000802\ge0.07158$ and $\Prob(\Omega_k)\ge0.75\cdot0.07158\ge0.0536$.
+The event $\cE_k$ says that $\Xi_k$ lies in the window $[-d_k-0.5\,n_k,\,-d_k+0.5\,n_k]$. After division by $\sqrt{\Var\Xi_k}$, the window has length at least $1/\sqrt{0.99+1/15}>0.972816$, and all its points have modulus at most $(0.99+\frac13+0.5)/\sqrt{0.99}\le1.8326$. Its Gaussian mass is therefore at least $0.972816\,\varphi(1.8326)\ge0.0723879$. For Lemma~\ref{lem:BE}, $\sum\E|\xi|^3\le s_k\Var\Xi_k$ (all steps have size at most $s_k$), so $\sigma^{-3}\sum\E|\xi|^3\le s_k/(\sqrt{0.99}\,n_k)=1/(\sqrt{0.99}\,s_k)\le1/1989.9$, and the error is at most $2\cdot0.7975/1989.9<0.000802$. Hence $\Prob(\cE_k)\ge0.0723879-0.000802\ge0.07158$ and $\Prob(\Omega_k)\ge0.75\cdot0.07158\ge0.0536$.
 
 \emph{Step 3: a counting argument.} By Step~2, $\E\nu\ge0.0536\,m\ge\rho m$. Since $0\le\nu\le m$, we have $\E\nu\le\frac{\rho m}2+m\,\Prob(\nu\ge\frac{\rho m}2)$, so $\Prob(\nu\ge\frac{\rho m}2)\ge\frac\rho2=\frac1{40}$. By Step~1, $\cS\ge\gamma\rho m/2=7.5\cdot10^{-6}\,m$ on $\{\nu\ge\rho m/2\}$, and by Lemma~\ref{lem:transfer}, $M\ge3.75\cdot10^{-6}\,m$ there.
 
 \emph{Step 4: the bound for $C(K)$.} The configuration has total mass $1$ and $T+1\le2^{6m+29}$ functions, and $y|\{M>y\}|\ge y/40$ for every $y<3.75\cdot10^{-6}\,m$; hence $C(T+1)\ge3.75\cdot10^{-6}\,m/40=9.375\cdot10^{-8}\,m$. Let $K\ge2$. If $\log_2K<245$, then $1.9\cdot10^{-8}\ln K<1.9\cdot10^{-8}\cdot245\ln2<3.3\cdot10^{-6}$ and there is nothing to prove. Otherwise let $m$ be the largest integer with $2^{6m+29}\le K$; as in the proof of Corollary~\ref{cor:loglog}, $m\ge\log_2K/7$, and therefore
 \[
-C(K)\ge C(T+1)\ge9.375\cdot10^{-8}\,\frac{\log_2K}7=\frac{9.375\cdot10^{-8}}{7\ln2}\ln K\ge1.93\cdot10^{-8}\ln K.\qedhere
+C(K)\ge C(T+1)\ge9.375\cdot10^{-8}\,\frac{\log_2K}7\ge1.339\cdot10^{-8}\log_2K=\frac{1.339\cdot10^{-8}}{\ln2}\ln K\ge1.93\cdot10^{-8}\ln K.\qedhere
 \]
 \end{proof}
 
-\begin{corollary}\label{cor:F1span}
+\begin{corollary}\label{cor:orderspan}
 For $\Lambda\ge2$, let $\Cspan(\Lambda)$ be the best constant in~\eqref{eq:Q} over configurations with $\lambda_k\in[\lambda_*,\Lambda\lambda_*]$ for some $\lambda_*>0$. Then
 \[
-1.9\cdot10^{-8}\ln\ln\Lambda-10^{-5}\le\Cspan(\Lambda)\le2\CHL\Bigl(1+\frac43\ln\bigl(4\lfloor\log_2\Lambda\rfloor+4\bigr)\Bigr),
+1.56\cdot10^{-8}\log_2\log_2\Lambda-5.5\cdot10^{-7}\le\Cspan(\Lambda)\le2\CHL\Bigl(1+\frac43\ln\bigl(4\lfloor\log_2\Lambda\rfloor+4\bigr)\Bigr),
 \]
 so $\Cspan(\Lambda)$ is of order $\log\log\Lambda$.
 \end{corollary}
 
 \begin{proof}
-The upper bound is Theorem~\ref{thm:B}(ii). For the lower bound let $K=\lfloor\log_2\Lambda\rfloor+1\ge2$. The configurations in the proof of Theorem~\ref{thm:F1} that give the bound for $C(K)$ use $\lambda_t=2^{-t}$ with $t\le T\le K-1=\lfloor\log_2\Lambda\rfloor$, so $\Cspan(\Lambda)\ge1.9\cdot10^{-8}\ln K-10^{-5}$. Finally $\ln K\ge\ln\log_2\Lambda\ge\ln\ln\Lambda$.
+The upper bound is Theorem~\ref{thm:B}(ii). If $\log_2\log_2\Lambda<35$, the left-hand side is negative, since $1.56\cdot10^{-8}\cdot35<5.5\cdot10^{-7}$. Otherwise let $m=\lfloor(\log_2\log_2\Lambda-29)/6\rfloor\ge1$. The configuration of Theorem~\ref{thm:order} with $m$ phases uses $\lambda_t=2^{-t}$, $0\le t\le T$, where $T+1\le2^{6m+29}\le\log_2\Lambda$. So $2^T<\Lambda$, and all $\lambda_t$ lie in $[\lambda_*,\Lambda\lambda_*]$ with $\lambda_*=2^{-T}$. By Step~4 of the proof of Theorem~\ref{thm:order}, $y|\{M>y\}|\ge y/40$ for every $y<3.75\cdot10^{-6}\,m$, while the total mass is $1$; hence $\Cspan(\Lambda)\ge9.375\cdot10^{-8}\,m$. Since $m>(\log_2\log_2\Lambda-35)/6$,
+\[
+\Cspan(\Lambda)\ge\frac{9.375\cdot10^{-8}}6\,(\log_2\log_2\Lambda-35)=1.5625\cdot10^{-8}\log_2\log_2\Lambda-5.46875\cdot10^{-7},
+\]
+which is at least the left-hand side.
 \end{proof}
 
 \begin{remark}
 In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, and a run of good phases is needed because a diagonal that leaves the bulk of the profile is lost. The terminal diagonal $a^*$ is not adapted, but its relative position during the first $\eta n_k$ levels of phase $k$ is determined by the digits of the phases $k,k+1,\dots,m$, whose displacements decrease geometrically. So for each phase separately it stays near the centre of the profile with probability bounded below, and linearity of expectation replaces the search for runs. The numerical constants of this section were checked as described in Section~\ref{sec:numerics}. In exact computations at toy sizes (phases with $s_k=4\cdot2^{m-k}$, a tail of $256$ unit digits, $400$ random points; script \texttt{terminal\_toy.py}), the terminal diagonal gained on average between $0.31$ and $0.36$ in every phase, and its total gain was on average $1.02$, $1.33$, $1.66$ and $1.99$ for $m=3$, $4$, $5$ and $6$. This is evidence only.
 \end{remark}
-\fi % ===== F1 END =====
 
 \section{Verification of constants and numerical experiments}\label{sec:numerics}
 
