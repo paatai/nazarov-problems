@@ -55,6 +55,14 @@ def check(ref):
             res["crossref"] = "ok"
         except Exception:
             res["crossref"] = "MISSING"
+            dc = fetch("https://api.datacite.org/dois/" + urllib.parse.quote(doi, safe=""))
+            try:
+                attrs = json.loads(dc)["data"]["attributes"]
+                title = " ".join(t.get("title", "") for t in attrs.get("titles") or [])
+                res["crossref"] = "ok"
+                res["registry"] = "datacite"
+            except Exception:
+                pass
         code, eff = curl(url)
         res.update(status=code, final=eff, title=title)
         redirected = not eff.startswith("https://doi.org") and eff.startswith("http")

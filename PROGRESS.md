@@ -192,3 +192,4 @@
 - 2026-12-06 10:17 PT — W001-Q4 corrected to SOLVED: Bonami–Révész, Amer. J. Math. 131 (2009) 1065–1108 (DOI 10.1353/ajm.0.0065), found by the salem-lp target (our openness check had missed it). Openness block, OPEN_STATUS.md, problems.yaml (N232) and README updated.
 - 2026-12-06 10:26 PT — NINETEENTH FINAL PAPER: paper/lpp-weights (21 pp.; DKNPS theorems for countable atomic weights with exponential moments; necessity of an exponential upper tail) passed two independent paper audits.
 - 2026-12-06 10:27 PT — nodal-concentration (P040-Q1): constructor A claims c(ε) = c_γ ε^{3+γ} (from ε^15) and Var N ≤ C_γ n^{10/3+γ} (from our n^{7/2}). Hostile audit + literature and blind reconstruction launched.
+- 2026-12-06 10:31 PT — gradient-curve-tail blind reconstruction: (T) P(τ_z > t) = e^{−2t} and (L) P(ℓ_z > R) ≤ C R e^{−2R} VALID (own constant C < 34); hostile audit pending.

@@ -1,0 +1,480 @@
+[
+ {
+  "id": "N163",
+  "refs": [
+   {
+    "label": "G. Cassese, J. P. G. Ramos, arXiv:2503.15733 (2025 preprint); Schwartz-convergent formulas for dense even supercritical pairs",
+    "url": "https://arxiv.org/abs/2503.15733",
+    "kind": "arxiv",
+    "locator": "Thm 1.3; Thm 1.2; Cor. 4.2",
+    "check": "arXiv API and abs page (200): title and authors match (v1 only, 2025-03-19); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N165",
+  "refs": [
+   {
+    "label": "H. Choi, Nonlinearity 36 (2023); single-exponential gradient bound on ℝ², so the double exponential is not sharp",
+    "url": "https://doi.org/10.1088/1361-6544/acc2a6",
+    "kind": "doi",
+    "locator": "Main Theorem 2",
+    "check": "Crossref: title, first author Choi, 2023 match (author is Hyungjun Choi; the block says 'K. Choi'); doi.org -> 403 at iopscience.iop.org (publisher blocks automated requests), accepted on Crossref match"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N170",
+  "refs": [
+   {
+    "label": "N. Alibaud, B. Andreianov, A. Ouédraogo, Comm. Partial Differential Equations 45 (2020); uniqueness of kinetic (entropy) solutions with L¹ data",
+    "url": "https://doi.org/10.1080/03605302.2020.1768542",
+    "kind": "doi",
+    "locator": "Thms 12–13 (arXiv:1910.09320 numbering)",
+    "check": "Crossref: title, first author Alibaud, 2020 match; doi.org -> 403 at tandfonline.com (publisher blocks automated requests), accepted on Crossref match"
+   },
+   {
+    "label": "H. Dong, D. Du, D. Li, Indiana Univ. Math. J. 58 (2009); critical case globally well-posed for H^{1/2} data",
+    "url": "https://doi.org/10.1512/iumj.2009.58.3505",
+    "kind": "doi",
+    "check": "Crossref: title, first author Dong, 2009 match; journal abstract confirms the H^{1/2} result; doi.org -> 200 iumj.indiana.edu"
+   },
+   {
+    "label": "C. Miao, G. Wu, J. Differential Equations 247 (2009); global well-posedness in critical Besov spaces",
+    "url": "https://doi.org/10.1016/j.jde.2009.03.028",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author Miao, 2009 match (arXiv:0805.3465 carries this DOI); doi.org -> 200 linkinghub.elsevier.com"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N177",
+  "refs": [
+   {
+    "label": "A. Czemerinski, A. Mikheyenko, N. Tannas, ..., arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound",
+    "url": "https://arxiv.org/abs/2607.22306",
+    "kind": "arxiv",
+    "locator": "Thm 1.1 (upper bound), Thm 1.2 (lower bound)",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-07-24); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N185",
+  "refs": [
+   {
+    "label": "J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α",
+    "url": "https://arxiv.org/abs/2610.38964",
+    "kind": "arxiv",
+    "locator": "Thm 1.1",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-10-28); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N186",
+  "refs": [
+   {
+    "label": "J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞",
+    "url": "https://arxiv.org/abs/2610.38964",
+    "kind": "arxiv",
+    "locator": "Thm 1.1 with Markov's inequality",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-10-28); no journal version found in Crossref"
+   },
+   {
+    "label": "S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence",
+    "url": "https://doi.org/10.1214/105051604000000549",
+    "kind": "doi",
+    "locator": "Prop. 22, Question 3",
+    "check": "Crossref: title, first author Nacu, 2005 match (arXiv:math/0309222 carries this DOI); doi.org -> 200 projecteuclid.org"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N188",
+  "refs": [
+   {
+    "label": "B. Bárány, A. Käenmäki, A. Pyörälä, ..., arXiv:2308.11399 (2023 preprint); Hausdorff-dimension version for every λ ≠ 0, overlaps allowed",
+    "url": "https://arxiv.org/abs/2308.11399",
+    "kind": "arxiv",
+    "locator": "Thm 1.5",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2023-08-22); no journal version found in Crossref"
+   },
+   {
+    "label": "P. Shmerkin, Ann. of Math. 189 (2019); L^q-dimension version for homogeneous self-similar measures",
+    "url": "https://doi.org/10.4007/annals.2019.189.2.1",
+    "kind": "doi",
+    "locator": "Thm 7.2",
+    "check": "Crossref: title, author Shmerkin, 2019 match (arXiv:1609.07802); doi.org -> 200 annals.math.princeton.edu"
+   },
+   {
+    "label": "M. Hochman, P. Shmerkin, Ann. of Math. 175 (2012); Hausdorff-dimension version under separation",
+    "url": "https://doi.org/10.4007/annals.2012.175.3.1",
+    "kind": "doi",
+    "locator": "Thm 1.4",
+    "check": "Crossref: title, first author Hochman, 2012 match (arXiv:0910.1956 carries this DOI); doi.org -> 200 annals.math.princeton.edu"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N193",
+  "refs": [
+   {
+    "label": "A. Bernshteyn, Adv. Math. 353 (2019); upper bound (1 + o(1)) d/ln d, answering a question of Lyons and Nazarov",
+    "url": "https://doi.org/10.1016/j.aim.2019.06.031",
+    "kind": "doi",
+    "locator": "Thm 1.1, Cor. 1.2",
+    "check": "Crossref search, unambiguous: title, author Bernshteyn, 2019 match (arXiv:1604.07349); doi.org -> 200 linkinghub.elsevier.com"
+   },
+   {
+    "label": "M. Rahman, B. Virág, Ann. Probab. 45 (2017); FIID independent sets have density ≤ (1 + o(1)) ln d/d, giving the matching lower bound",
+    "url": "https://doi.org/10.1214/16-aop1094",
+    "kind": "doi",
+    "locator": "Thm 2.1",
+    "check": "Crossref search, unambiguous: title, first author Rahman, 2017 match; doi.org -> 200 projecteuclid.org; note: the block's arXiv:1402.0258 is an unrelated paper, the arXiv version is 1402.0485"
+   },
+   {
+    "label": "C. T. Conley, A. S. Marks, R. D. Tucker-Drob, Forum Math. Sigma 4 (2016); measurable Brooks theorem, so χ_IID(T_3) = 3",
+    "url": "https://doi.org/10.1017/fms.2016.14",
+    "kind": "doi",
+    "locator": "Thm 1.2",
+    "check": "Crossref search, unambiguous: title, first author Conley, 2016 match (arXiv:1601.03361 carries this DOI); doi.org -> 200 cambridge.org"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N194",
+  "refs": [
+   {
+    "label": "A. Ferudun, unrefereed 2026 preprint; claims a negative answer (explicit counterexample)",
+    "url": "https://doi.org/10.5281/zenodo.23309993",
+    "kind": "doi",
+    "locator": "Thm 1",
+    "check": "DataCite (Zenodo concept DOI): title, creator Ferudun, 2026, preprint match (12 Oct 2026); doi.org -> 200 zenodo.org/records/23309994"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N196",
+  "refs": [
+   {
+    "label": "E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching",
+    "url": "https://doi.org/10.4171/ggd/395",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref search, unambiguous: title, first author Csóka, 2017 match (arXiv:1211.2374); doi.org -> 200 ems.press"
+   },
+   {
+    "label": "M. Bowen, G. Kun, M. Sabok, arXiv:2106.01988 (preprint); characterizes bipartite Cayley graphs with FIID perfect matchings, giving further two-ended exceptions",
+    "url": "https://arxiv.org/abs/2106.01988",
+    "kind": "arxiv",
+    "locator": "Thm 1.4, Question 1.5",
+    "check": "arXiv API and abs page (200): title and authors match (v2 'Final version', 2022); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N197",
+  "refs": [
+   {
+    "label": "J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); exact limit for d ≥ d_0",
+    "url": "https://doi.org/10.1007/s11511-017-0145-9",
+    "kind": "doi",
+    "locator": "Thm 1",
+    "check": "Crossref search, unambiguous: title, first author Ding, 2016 match (arXiv:1310.4787); doi.org -> 200 projecteuclid.org"
+   },
+   {
+    "label": "V. Harangi, J. Stat. Phys. 190 (2023); replica-symmetry-breaking upper bounds for 3 ≤ d ≤ 19",
+    "url": "https://doi.org/10.1007/s10955-022-03062-7",
+    "kind": "doi",
+    "locator": "Thm 2.2, Table 1",
+    "check": "Crossref: title, author Harangi, 2023 match (arXiv:2204.01353 carries this DOI); doi.org -> 200 link.springer.com"
+   },
+   {
+    "label": "E. Csóka, B. Gerencsér, V. Harangi, ..., Random Structures Algorithms 47 (2015); lower bound 0.4361 for d = 3",
+    "url": "https://doi.org/10.1002/rsa.20547",
+    "kind": "doi",
+    "locator": "Thm 1",
+    "check": "Crossref search, unambiguous: title, first author Csóka, print 2015 (online 2014) match (arXiv:1305.3977 carries this DOI); doi.org -> 403 at onlinelibrary.wiley.com (publisher blocks automated requests), accepted on Crossref match"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N199",
+  "refs": [
+   {
+    "label": "Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; claims a solution",
+    "url": "https://doi.org/10.83295/uqxj-jw3d",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "DataCite DOI (not in Crossref): title, 2026, type preprint match; landing page posted 6 Oct 2026, its linked source folder is dated 25 Sep 2026; abstract claims the boundedness and persistence conjectures; doi.org -> 200 at the hosting preprint server (work W_gtf8ahr3_v1)"
+   },
+   {
+    "label": "Uniform permanence in weakly reversible mass-action systems, unrefereed 2026 preprint; claims classwise permanence, which implies persistence",
+    "url": "https://doi.org/10.83295/22ah-eh9h",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "DataCite DOI (not in Crossref): title, 2026, type preprint match; landing page posted 6 Oct 2026, its linked source folder is dated 5 Oct 2026; doi.org -> 200 at the hosting preprint server (work W_yzdydcxg_v1)"
+   },
+   {
+    "label": "E. Feliu, arXiv:2610.11679 (2026 preprint); says these claimed proofs still await validation",
+    "url": "https://arxiv.org/abs/2610.11679",
+    "kind": "arxiv",
+    "locator": "Introduction, after Theorem A",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-10-08); quoted sentence found in the full text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N200",
+  "refs": [
+   {
+    "label": "M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension",
+    "url": "https://doi.org/10.1137/130928170",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author Gopalkrishnan, 2014 match; doi.org -> 403 at epubs.siam.org (publisher blocks automated requests), accepted on Crossref match"
+   },
+   {
+    "label": "C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks",
+    "url": "https://doi.org/10.1007/s00285-026-02378-2",
+    "kind": "doi",
+    "locator": "Thm 6.5 (arXiv:2409.01598v2 numbering)",
+    "check": "Crossref: title 'First-order endotactic reaction networks', author Xu, 2026 match; published version of arXiv:2409.01598 (OpenAlex merges the two records); doi.org -> 200 link.springer.com (bot-check page)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N201",
+  "refs": [
+   {
+    "label": "M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension",
+    "url": "https://doi.org/10.1137/130928170",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "Crossref: title, first author Gopalkrishnan, 2014 match; doi.org -> 403 at epubs.siam.org (publisher blocks automated requests), accepted on Crossref match"
+   },
+   {
+    "label": "C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks",
+    "url": "https://doi.org/10.1007/s00285-026-02378-2",
+    "kind": "doi",
+    "locator": "Thm 6.5 (arXiv:2409.01598v2 numbering)",
+    "check": "Crossref: title 'First-order endotactic reaction networks', author Xu, 2026 match; published version of arXiv:2409.01598 (OpenAlex merges the two records); doi.org -> 200 link.springer.com (bot-check page)"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N202",
+  "refs": [
+   {
+    "label": "G. Craciun, arXiv:1501.02860 (unrefereed preprint, v3 2026); claims a proof",
+    "url": "https://arxiv.org/abs/1501.02860",
+    "kind": "arxiv",
+    "locator": "Theorems C–D (v3)",
+    "check": "arXiv API and abs page (200): title and authors match (v3, 2026-09-23, 'major revision'); no journal version found in Crossref"
+   },
+   {
+    "label": "Boundedness and persistence of weakly reversible mass-action systems, unrefereed 2026 preprint; its persistence claim would imply the conjecture",
+    "url": "https://doi.org/10.83295/uqxj-jw3d",
+    "kind": "doi",
+    "locator": "Thm 1.1, Remark 3.5",
+    "check": "DataCite DOI (not in Crossref): title, 2026, type preprint match; landing page text has Remark 3.5 deriving the global-attractor conclusion from Thm 1.1; doi.org -> 200 at the hosting preprint server (work W_gtf8ahr3_v1)"
+   },
+   {
+    "label": "E. Feliu, arXiv:2610.11679 (2026 preprint); says the claimed proof still awaits validation",
+    "url": "https://arxiv.org/abs/2610.11679",
+    "kind": "arxiv",
+    "locator": "Introduction, after Theorem A",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-10-08); quoted sentence found in the full text"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N203",
+  "refs": [
+   {
+    "label": "Z. Chase, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021); lower bound Ω̃(n^{3/2})",
+    "url": "https://doi.org/10.1214/20-aihp1089",
+    "kind": "doi",
+    "locator": "Thm 1",
+    "check": "Crossref search, unambiguous: title, author Chase, 2021 match (arXiv:1905.03031); doi.org -> 200 projecteuclid.org"
+   },
+   {
+    "label": "Z. Chase, Proc. STOC 2021; upper bound exp(Õ(n^{1/5}))",
+    "url": "https://doi.org/10.1145/3406325.3451118",
+    "kind": "doi",
+    "check": "Crossref search, unambiguous: title 'Separating words and trace reconstruction', author Chase, 2021 match; doi.org -> 403 at dl.acm.org (publisher blocks automated requests), accepted on Crossref match"
+   },
+   {
+    "label": "A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073 (unrefereed 2026 preprint); quasipolynomial upper bound",
+    "url": "https://arxiv.org/abs/2607.04073",
+    "kind": "arxiv",
+    "locator": "Thm 43",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-07-05); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N206",
+  "refs": [
+   {
+    "label": "T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant, with a formal proof",
+    "url": "https://doi.org/10.5281/zenodo.23524863",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "DataCite (Zenodo concept DOI): title 'The L¹ Poincaré constant of the Hamming cube', creator Tomar, 2026, preprint match (first version 21 Oct 2026, now v4); doi.org -> 200 zenodo.org/records/24644680"
+   },
+   {
+    "label": "B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claimed proof",
+    "url": "https://arxiv.org/abs/2611.09620",
+    "kind": "arxiv",
+    "locator": "Thm 1.1 (Cor. 6.1)",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-11-06); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N207",
+  "refs": [
+   {
+    "label": "P. Ivanisvili, D. Li, R. van Handel, A. Volberg, arXiv:1811.05584; p = 1 constant strictly below π/2",
+    "url": "https://arxiv.org/abs/1811.05584",
+    "kind": "arxiv",
+    "locator": "§§2–5",
+    "check": "arXiv API and abs page (200): title and authors match (v5, 2019); no journal version found in Crossref or OpenAlex (the block calls it refereed)"
+   },
+   {
+    "label": "T. S. Tomar, unrefereed 2026 preprint; claims the sharp constant at p = 1",
+    "url": "https://doi.org/10.5281/zenodo.23524863",
+    "kind": "doi",
+    "locator": "Thm 1.1",
+    "check": "DataCite (Zenodo concept DOI): title 'The L¹ Poincaré constant of the Hamming cube', creator Tomar, 2026, preprint match (first version 21 Oct 2026, now v4); doi.org -> 200 zenodo.org/records/24644680"
+   },
+   {
+    "label": "B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (unrefereed 2026 preprint); independent claim for p = 1",
+    "url": "https://arxiv.org/abs/2611.09620",
+    "kind": "arxiv",
+    "locator": "Thm 1.1 (Cor. 6.1)",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-11-06); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N212",
+  "refs": [
+   {
+    "label": "Y. C. Huang, P. Ivanisvili, arXiv:2607.19769 (unrefereed 2026 preprint); claims the remaining cases",
+    "url": "https://arxiv.org/abs/2607.19769",
+    "kind": "arxiv",
+    "locator": "Thm 1.1, with duality for 1 < p ≤ q < 2",
+    "check": "arXiv API and abs page (200): title and authors match (v2, 2026-09-18); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N214",
+  "refs": [
+   {
+    "label": "T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); semi-discrete model, slope 0, small β: uniqueness of global solutions",
+    "url": "https://arxiv.org/abs/2605.23222",
+    "kind": "arxiv",
+    "locator": "Thms 2–3",
+    "check": "arXiv API and abs page (200): title and authors match (v1, 2026-05-22); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N216",
+  "refs": [
+   {
+    "label": "S. Junk, H. Lacoin, Comm. Math. Phys. 406 (2025); power-law tail of the partition function, so the left-tail and moment predictions fail",
+    "url": "https://doi.org/10.1007/s00220-025-05246-0",
+    "kind": "doi",
+    "locator": "Thm 2.1, Cor. 2.8",
+    "check": "Crossref: title, first author Junk, 2025 match (arXiv:2405.04335); doi.org -> 200 link.springer.com"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N218",
+  "refs": [
+   {
+    "label": "C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound up to a log n factor (n = all vertices)",
+    "url": "https://arxiv.org/abs/2512.05424",
+    "kind": "arxiv",
+    "locator": "Thm 1.2",
+    "check": "arXiv API and abs page (200): title and authors match (v2, 2026-11-03); no journal version found in Crossref"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N225",
+  "refs": [
+   {
+    "label": "S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6",
+    "url": "https://doi.org/10.1214/23-aop1633",
+    "kind": "doi",
+    "locator": "Cor. 1.10",
+    "check": "Crossref: title, first author Muirhead, 2023 match (arXiv:2010.11770); doi.org -> 200 projecteuclid.org"
+   },
+   {
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024); Question 2 for short-range fields: volume-order variance and CLT",
+    "url": "https://doi.org/10.1214/23-aop1672",
+    "kind": "doi",
+    "locator": "Thms 1.2–1.3",
+    "check": "Crossref: title, first author Beliaev, 2024 match (arXiv:2205.09085 carries this DOI); doi.org -> 200 projecteuclid.org"
+   },
+   {
+    "label": "D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025); random plane wave variance ≤ cR^{7/2}",
+    "url": "https://doi.org/10.1214/23-aihp1430",
+    "kind": "doi",
+    "locator": "Thm 4, Cor. 2(2)",
+    "check": "Crossref: title, first author Beliaev, 2025 match (arXiv:2303.07823 carries this DOI); doi.org -> 200 projecteuclid.org"
+   }
+  ],
+  "unresolved": []
+ },
+ {
+  "id": "N227",
+  "refs": [
+   {
+    "label": "Z. Wang, arXiv:2609.11444 (unrefereed 2026 preprint); claims a sharp positivity-set bound that would settle the problem",
+    "url": "https://arxiv.org/abs/2609.11444",
+    "kind": "arxiv",
+    "locator": "Thm 1.6",
+    "check": "arXiv API and abs page (200): title and authors match (v2, 2026-09-22); no journal version found in Crossref"
+   },
+   {
+    "label": "F. Nazarov, L. Polterovich, M. Sodin, Amer. J. Math. 127 (2005); bound c/β^{n−1}, which gives c N^{−2} (exponent d = 2)",
+    "url": "https://doi.org/10.1353/ajm.2005.0030",
+    "kind": "doi",
+    "locator": "§7.4",
+    "check": "Crossref search, unambiguous: title, first author Nazarov, 2005 match; doi.org -> 200 muse.jhu.edu (bot-verification page for article 185370)"
+   }
+  ],
+  "unresolved": []
+ }
+]
