@@ -19,6 +19,8 @@ al, be = sp.expand(Phi.subs(c, 0)), sp.expand(sp.diff(Phi, c).subs(c, 0))
 a2, a1 = sp.expand(sp.diff(al, s, 2)/2), sp.expand(sp.diff(al, s).subs(s, 0))
 assert sp.expand(Phi - al - be*c - 3*c**2) == 0 and sp.expand(al - a2*s**2 - a1*s - 24*k) == 0
 assert sp.expand(a2 - (1 - t)**2*(t**2 + (2 - 12*k)*t + 3)) == 0
+assert sp.expand(a1 - 4*(t**3 - 1) + 12*k*(t**2 - 4*t + 1)) == 0
+assert sp.expand(be - (6*s - 4 - 4*s*t - 12*k*(1 + s*t))) == 0
 D = sp.expand(96*k*a2 - a1**2)                              # -(discriminant of alpha in s)
 
 # Exact identities in Q(t*) = Q[T]/(p6):  J(s*,t*,0) = kappa,  D(t*) = D'(t*) = 0,  S(kappa) = 0.

@@ -121,19 +121,18 @@ def main():
     return allok
 
 
-def walls_disjoint(A, B):
-    from verify_D import seg_box_intersect
-    def orient(p, q, r):
-        return np.sign((q - p).real * (r - p).imag - (q - p).imag * (r - p).real)
+def walls_disjoint(A, B, tol=1e-9):
+    """every segment of A is at distance > tol from every segment of B (float, tol >> rounding)."""
+    from verify_D import segseg_dist
     for i in range(len(A) - 1):
         a, b = A[i], A[i + 1]
         for j in range(len(B) - 1):
             c, d = B[j], B[j + 1]
-            if max(a.real, b.real) < min(c.real, d.real) or max(c.real, d.real) < min(a.real, b.real):
+            if max(a.real, b.real) + 10 * tol < min(c.real, d.real) or max(c.real, d.real) + 10 * tol < min(a.real, b.real):
                 continue
-            if max(a.imag, b.imag) < min(c.imag, d.imag) or max(c.imag, d.imag) < min(a.imag, b.imag):
+            if max(a.imag, b.imag) + 10 * tol < min(c.imag, d.imag) or max(c.imag, d.imag) + 10 * tol < min(a.imag, b.imag):
                 continue
-            if orient(a, b, c) * orient(a, b, d) <= 0 and orient(c, d, a) * orient(c, d, b) <= 0:
+            if segseg_dist(a, b, c, d) <= tol:
                 return False
     return True
 

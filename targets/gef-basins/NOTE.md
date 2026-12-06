@@ -103,3 +103,10 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   KILLED inference: "similarly E^0 M < 8" does NOT follow from double adjacency (it never gives M < deg). REPAIR: skeleton loops (a saddle
   whose two ascending separatrices reach the same maximum; e.g. g = z e^{cz}) force M ≤ deg − 1 at the outer maximum; observed at ~8% of
   maxima. So Theorem B should be stated as: E N_0 < 8/3 (via double adjacency) and Palm E M < 8 (via skeleton loops).
+- 2026-12-06 01:20 PT — Computation (`computation.md`, 8,000 GEF samples) [numerical]: intensities 0.31832±0.00005, 0.42438±0.00011,
+  0.10608±0.00010 (= 1/π, 4/(3π), 1/(3π)); E S = 2.6668±0.0006; E N = 2.6668±0.0006 (S ≠ N at 1 of 1.15M zeros); double edges: 2 in 2.5M
+  traced saddles (8e-7 per saddle; 95% CI 1e-7–3e-6) ⇒ 8/3 − E N ≈ 2e-6 (< 1.1e-5 at 95%); loop saddles / degree-1 maxima: none (95%
+  bound 1.2e-6 per saddle). Explicit lens: g(z) = (z²−1)exp(0.51z² + 0.58z⁴ + 0.23z⁶) (open condition, survives ~1e-4 perturbations).
+  E deg = 8.0003±0.0054; E M = 7.9223±0.0005 — the shortfall comes from "bridges" (= skeleton loops: a saddle whose two ascending
+  separatrices end at the same maximum, usually enclosing a zero with a single saddle). Tails: P(N>5) = 1.7e-5, P(M>20) = 7.1e-4.
+  So Theorem B: E N_0 < 8/3 (tiny deficit ~2e-6, via robust double adjacency) and Palm E M < 8 (deficit ≈ 0.078, via skeleton loops).

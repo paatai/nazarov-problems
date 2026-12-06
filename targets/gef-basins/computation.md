@@ -32,11 +32,13 @@ Main conclusions.
 2. **Double edges exist, but they are very rare.** Two were found, at seeds 201963 and 203040 (Section 6). Both are robust to
    changes of window and tolerances, and both were confirmed by an independent computation (direct series summation,
    30-digit Newton, a high-order integrator). Both have the same shape: a **thin lens**. Its face is the face of a maximum of
-   degree 2, lying between two zeros at distance about 2.5 and bounded by two saddles. The saddle–maximum–saddle triple is
+   degree 2, lying between two zeros about 2.5 apart and bounded by two saddles. The saddle–maximum–saddle triple is
    nearly collinear and nearly degenerate ($|\det\operatorname{Hess}|\le0.023$ at all three points; saddle–maximum distances
    0.04–0.09), i.e. it sits close to a cusp. The rate is $\approx8\times10^{-7}$ per saddle. Hence $\mathbb P(N_0<S_0)\approx
-   2\times10^{-6}$ and $8/3-\mathbb E N\approx2\times10^{-6}$. That is far below the statistical error of any direct estimate
-   of $\mathbb E N$ ($6\times10^{-4}$ here), which is why $\mathbb E N$ and $\mathbb E S$ agree to all digits in the table.
+   2\times10^{-6}$ and $8/3-\mathbb E N\approx2\times10^{-6}$. A targeted hunt found no further lens near 2246 near-degenerate
+   maxima; including it gives $1.2\times10^{-6}$ (Section 6.3). Either value is far below the statistical error of any direct
+   estimate of $\mathbb E N$ ($6\times10^{-4}$ here), which is why $\mathbb E N$ and $\mathbb E S$ agree to all digits in the
+   table.
    **Loop saddles and degree-1 maxima were never observed.**
 3. An **explicit lens** in closed form (Section 6.4): $g(z)=(z^2-1)\exp(0.51z^2+0.58z^4+0.23z^6)$. In it, the saddles $\pm0.2393\,i$
    both join the zeros $-1$ and $+1$, and the maximum at 0 has degree 2. All the critical points involved are non-degenerate
@@ -132,7 +134,7 @@ precision:
 
 | $n$ | 1 | 2 | 3 | 4 | 5 | 6 | ≥7 |
 |---|---|---|---|---|---|---|---|
-| $\mathbb P(N=n)$ | 0.02536(15) | 0.38438(44) | 0.49134(48) | 0.09595(27) | 0.00296(5) | $1.7(4)\times10^{-5}$ | 0 of 1,152,023 |
+| $\mathbb P(N=n)$ | 0.02536(15) | 0.38438(44) | 0.49134(48) | 0.09594(27) | 0.00296(5) | $1.7(4)\times10^{-5}$ | 0 of 1,152,023 |
 | $\mathbb P(N>n)$ | 0.9746(2) | 0.5903(4) | 0.0989(3) | $2.97(5)\times10^{-3}$ | $1.7(4)\times10^{-5}$ | 0 | |
 
 $\log\mathbb P(N=n)$ for $n=4,5,6$ is $-2.34,-5.82,-10.96$. The second difference is $-1.7\pm0.2$, i.e. roughly Gaussian decay
@@ -148,6 +150,8 @@ in $n$.
   Undetected loops could add at most $\approx3\times10^{-6}$ (95%).
 * Hence $\mathbb E N=8/3-\delta$ with $\delta\approx2\times10^{-6}$, and $\delta<1.1\times10^{-5}$ at about 95%. The deficit is
   positive (by the examples) but about 300 times smaller than the statistical error of the direct estimate of $\mathbb E N$.
+  The targeted hunt of Section 6.3 found no further lens; folding it in under a mild assumption gives
+  $\delta\approx1.2\times10^{-6}$ (95%: $1.5\times10^{-7}$–$4.3\times10^{-6}$).
 * Both double edges are thin lenses (Section 6). No double edge enclosing other zeros or maxima was found.
 * Contrast with the dual (maximum–saddle) graph: bridges (dual loops) occur at $1.946(12)\%$ of saddles, and about half of all
   saddles belong to a dual multi-edge (two maxima joined by ≥ 2 saddles; 54.1% in run 1). The zero–saddle graph is simple
@@ -227,8 +231,8 @@ local error $10^{-10}$, step 0.05; and $\varepsilon=10^{-8}$, $10^{-13}$, step 0
 `results/double_<seed>_independent.json`) uses no patches: direct summation of the series with $K=1100$, critical points and
 zeros refined by Newton in 30-digit arithmetic (residuals $<2\times10^{-29}$; positions agree with the pipeline values to all
 supplied digits, shifts $\le3\times10^{-10}$, limited by the rounding of the inputs), and all eight separatrices re-traced with
-DOP853 (relative tolerance $10^{-11}$, step ≤ 0.005). Both descending separatrices of $s_1$ and of $s_2$ end at $a$ and $b$; one ascending separatrix of
-each ends at $m$, the other at the outer maximum.
+DOP853 (relative tolerance $10^{-11}$, step ≤ 0.005). For both $s_1$ and $s_2$, the two descending separatrices end at $a$
+and at $b$; one ascending separatrix ends at $m$, the other at the outer maximum.
 
 **Picture:** `code_comp/results/lens_example.png` (seed 201963; inset zoom on $s_1,m,s_2$). The basins of $a$ (orange) and $b$
 (blue) share one boundary curve $m_{\rm up}$–$s_1$–$m$–$s_2$–$m_{\rm down}$ made of four ascending separatrices (red). The lens
@@ -247,7 +251,17 @@ along the ridge. Near-cusp triples are much rarer than near-folds, which is cons
 ### 6.3 Targeted hunt
 
 `lens_hunt.py` traces only the saddles within 0.6 of a near-degenerate maximum ($D_m<0.1$), in fresh samples (seeds
-500000+, $R=14$, centres in $|z|<12$). HUNT_RESULT
+500000–509999, $R=14$, maxima in $|z|<12$; 1304 s on 6 cores). The search region held 1,920,056 saddles and 480,422 maxima.
+Of these maxima, 2246 have $D_m<0.1$, with 2290 saddles within 0.6 of them (2288 resolved). Result: **no double edge and no
+loop**. Since there are only 2290 nearby saddles for 2246 near-degenerate maxima, at most about 2% of those maxima belong to a
+near-cusp triple, which is the configuration both GEF lenses come from.
+
+Assume every lens has a maximum with $D_m<0.1$ and both saddles within 0.6 of it. This holds for both GEF lenses
+($D_m\approx0.01$, distances ≤ 0.09) and for every designed lens. Then the hunt adds 1.92M saddles of exposure, and the
+combined rate is 2 lenses in 4.43M saddles: $4.5\times10^{-7}$ per saddle (95%: $5.5\times10^{-8}$–$1.6\times10^{-6}$).
+This gives $8/3-\mathbb E N\approx1.2\times10^{-6}$ (95%: $1.5\times10^{-7}$–$4.3\times10^{-6}$), or about $4\times10^{-4}$
+lenses per near-degenerate maximum. At the uniform-run rate, 1.5 lenses were expected in the hunt; finding none has probability
+0.21, so the two estimates are consistent.
 
 ### 6.4 An explicit lens in closed form
 
@@ -264,15 +278,16 @@ Example (rounded coefficients, verified directly): **$g(z)=(z^2-1)\exp(0.51z^2+0
 * Critical points near the lens: maximum $0$ ($D=0.0396$); saddles $\pm0.239286\,i$ ($D=-0.0872$); maxima $\pm0.95075\,i$
   ($D=0.902$). Further saddles at $(\pm0.8495,\pm0.2909)$ ($D=-135.5$, satellites of the zeros) and $(\pm0.1180,\pm1.0131)$
   ($D=-2.67$).
-* Separatrices (DOP853, relative tolerance $10^{-12}$, step ≤ 0.005): both descending separatrices of $0.2393i$ and of
-  $-0.2393i$ end at $\mp1$, so this is a double edge. One ascending separatrix of each ends at 0 and the other at
+* Separatrices (DOP853, relative tolerance $10^{-12}$, step ≤ 0.005): the two descending separatrices of $0.2393i$ end at
+  $-1$ and $+1$, and so do those of $-0.2393i$, so this is a double edge. One ascending separatrix of each ends at 0 and the other at
   $\pm0.95075i$. No other saddle sends a separatrix to 0, so $\deg(0)=2$ and the face of 0 is a lens. The descending
   separatrices stay at distance ≥ 0.0745 from all other critical points.
 * Robustness: random non-symmetric perturbations $P\to P+\sum_{k\le4}c_kz^k$, $\pm1\to\pm1+\eta_\pm$, with i.i.d. complex
   Gaussian $c_k,\eta_\pm$ of size $\epsilon$. The double edge persists in 20/20 trials at $\epsilon=10^{-4}$, 16/20 at
   $3\times10^{-4}$, 7/20 at $10^{-3}$, 0/20 at $3\times10^{-3}$. Up to $10^{-3}$ the triple usually survives, and the
   failure mode is that one descending separatrix misses a zero. Among 19 other designs (the best per $X$ and $c_0$), the most
-  robust keep the lens in 7/10 trials at $10^{-3}$ (`results/lens_model_robust.json`). So the lens is an open condition with a small radius, like the GEF examples.
+  robust keep the lens in 7/10 trials at $10^{-3}$ (`results/lens_model_robust.json`). So the lens is an open condition with
+  a small radius, like the GEF examples.
 
 ## 7. Other targeted searches (no loop, no double edge)
 
@@ -309,16 +324,19 @@ All use the same tracer and count only saddles with four resolved separatrices.
   zeros) and robust;
 * double edges occur in the GEF. There are two verified examples with coordinates (Section 6.1) and an explicit closed-form
   lens (Section 6.4). They are thin near-cusp lenses at a rate of $\approx8\times10^{-7}$ per saddle, so $8/3-\mathbb E N
-  \approx2\times10^{-6}$ (95%: $2.6\times10^{-7}$–$7.7\times10^{-6}$, plus at most $3\times10^{-6}$ from undetected loops);
+  \approx2\times10^{-6}$ (95%: $2.6\times10^{-7}$–$7.7\times10^{-6}$, plus at most $3\times10^{-6}$ from undetected loops).
+  With the targeted hunt (no further lens in 1.92M more saddles' worth of near-degenerate maxima), the estimates are
+  $4.5\times10^{-7}$ per saddle and $1.2\times10^{-6}$ for the deficit;
 * loop saddles and degree-1 maxima were never seen (2.5M saddles, 384k window maxima).
 
 **They do not show:**
 
-* any rigorous statement. In particular the two GEF lenses and the explicit lens are numerical, with margins in $D$ of 0.01–0.09
-  and robustness radii of about $10^{-4}$–$10^{-3}$ under coefficient perturbations, small but far above the numerical error
-  ($\le10^{-12}$);
+* any rigorous statement. In particular the two GEF lenses and the explicit lens are numerical, with margins in $D$ of
+  0.01–0.09. The explicit lens survives coefficient perturbations up to about $10^{-4}$, which is small but far above the
+  numerical error ($\le10^{-12}$). The robustness radius of the GEF lenses, whose $|D|$ is smaller, was not measured;
 * that loops have probability zero, or that fat double edges (enclosing other critical points) are absent;
-* the precise rate of lenses: it rests on 2 events, so it is known only to within a factor of about 4 either way;
+* the precise rate of lenses: it rests on 2 events, so the 95% interval runs from 8 times below to 3.6 times above the point
+  estimate;
 * anything beyond the window and truncation checks listed in Section 3.
 
 **Suggestions for the other roles.**
@@ -329,9 +347,10 @@ adjacency and has large margins. NOTE §3 should list bridges as a third way to 
 (ii) For $\mathbb E N_0<8/3$, a robust double edge is enough: by the support theorem it occurs with positive probability, and
 by stationarity it has positive density. Two candidates:
 
-* $g(z)=(z^2-1)\exp(0.51z^2+0.58z^4+0.23z^6)$ (Section 6.4). Its verification needs only two ODE trajectories from
-  non-degenerate saddles of an elementary function to simple zeros, plus the reflection symmetries, which suits an
-  interval-arithmetic proof. The perturbation radius ($\sim10^{-4}$) is the price.
+* $g(z)=(z^2-1)\exp(0.51z^2+0.58z^4+0.23z^6)$ (Section 6.4). $P$ is real and even, so $U$ is symmetric under
+  $z\mapsto\bar z$ and $z\mapsto-\bar z$, and the saddles lie exactly on the imaginary axis. The double edge then follows from
+  one ODE trajectory of an elementary function: the descending separatrix of the non-degenerate saddle $0.2393i$ running to
+  the simple zero $+1$. This suits an interval-arithmetic proof. The price is the small perturbation radius ($\sim10^{-4}$).
 * The GEF samples 201963 and 203040 (explicit polynomials of degree 870).
 
 Expect any quantitative bound on $8/3-\mathbb E N_0$ to be tiny ($\sim10^{-6}$).

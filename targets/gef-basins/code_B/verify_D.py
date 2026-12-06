@@ -54,19 +54,26 @@ def _orient(p, q, r):
     return np.sign((q - p).real * (r - p).imag - (q - p).imag * (r - p).real)
 
 
-def segments_simple(W):
-    """float check (all pairs) that the polyline is simple: non-adjacent closed segments are disjoint
-    (bounding boxes padded by 1e-9 before the orientation test, so near-touching pairs are reported)."""
+def segseg_dist(a, b, c, d):
+    """distance between closed segments [a,b], [c,d] (complex floats); assumes they do not cross,
+    which is guaranteed when the returned value is >= the padding used by the caller (crossing segments
+    have distance 0 and are caught by the orientation test below)."""
+    if _orient(a, b, c) * _orient(a, b, d) < 0 and _orient(c, d, a) * _orient(c, d, b) < 0:
+        return 0.0
+    return min(seg_dist(c, a, b), seg_dist(d, a, b), seg_dist(a, c, d), seg_dist(b, c, d))
+
+
+def segments_simple(W, tol=1e-9):
+    """all pairs of non-adjacent segments are at distance > tol (float, tol >> rounding error)."""
     n = len(W) - 1
-    xa = np.minimum(W[:-1].real, W[1:].real) - 1e-9
-    xb = np.maximum(W[:-1].real, W[1:].real) + 1e-9
-    ya = np.minimum(W[:-1].imag, W[1:].imag) - 1e-9
-    yb = np.maximum(W[:-1].imag, W[1:].imag) + 1e-9
+    xa = np.minimum(W[:-1].real, W[1:].real) - 10 * tol
+    xb = np.maximum(W[:-1].real, W[1:].real) + 10 * tol
+    ya = np.minimum(W[:-1].imag, W[1:].imag) - 10 * tol
+    yb = np.maximum(W[:-1].imag, W[1:].imag) + 10 * tol
     for i in range(n):
         cand = np.nonzero((xa[i + 2:] <= xb[i]) & (xb[i + 2:] >= xa[i]) & (ya[i + 2:] <= yb[i]) & (yb[i + 2:] >= ya[i]))[0] + i + 2
         for j in cand:
-            a, b, c, d = W[i], W[i + 1], W[j], W[j + 1]
-            if _orient(a, b, c) * _orient(a, b, d) <= 0 and _orient(c, d, a) * _orient(c, d, b) <= 0:
+            if segseg_dist(W[i], W[i + 1], W[j], W[j + 1]) <= tol:
                 return False
     return True
 

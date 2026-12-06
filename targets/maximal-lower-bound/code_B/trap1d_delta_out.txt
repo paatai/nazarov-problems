@@ -1,0 +1,7 @@
+delta=0.25     K=4 q=  48 ell= 1231 rho_K=0.624 gaps=[12, 27, 61, 137] [4s]: sup(e-1): box 0.1115 trap 0.2676 | mean(e-1): box 0.0906 trap 0.2146 | (sup trap)/sqrt(delta) 0.535 (sup trap)/delta 1.071
+delta=0.125    K=4 q=  96 ell= 1959 rho_K=0.784 gaps=[12, 26, 54, 115] [8s]: sup(e-1): box 0.0599 trap 0.1624 | mean(e-1): box 0.0495 trap 0.1377 | (sup trap)/sqrt(delta) 0.459 (sup trap)/delta 1.299
+delta=0.0625   K=4 q= 128 ell= 2314 rho_K=0.885 gaps=[8, 16, 34, 70] [12s]: sup(e-1): box 0.0303 trap 0.0966 | mean(e-1): box 0.0253 trap 0.0829 | (sup trap)/sqrt(delta) 0.387 (sup trap)/delta 1.546
+delta=0.03125 K=4 q=128: skipped, t-range [1.02 rho_K, 0.999] too narrow (rho_K=0.940)
+delta=0.015625 K=3 q=256: skipped, t-range [1.02 rho_K, 0.999] too narrow (rho_K=0.977)
+delta=0.03125  K=6 q=  32 ell= 2245 rho_K=0.912 gaps=[1, 2, 4, 8, 17, 35] [12s]: sup(e-1): box 0.0154 trap 0.0520 | mean(e-1): box 0.0135 trap 0.0418 | (sup trap)/sqrt(delta) 0.294 (sup trap)/delta 1.663
+delta=0.03125  K=6 q=  48 ell= 3388 rho_K=0.907 gaps=[2, 3, 6, 13, 26, 52] [37s]: sup(e-1): box 0.0204 trap 0.0581 | mean(e-1): box 0.0150 trap 0.0468 | (sup trap)/sqrt(delta) 0.329 (sup trap)/delta 1.858

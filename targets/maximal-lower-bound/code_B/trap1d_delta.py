@@ -7,6 +7,9 @@ for spec in sys.argv[1:]:
     d, K, q = spec.split(":"); d = float(d); K = int(K); q = int(q)
     blocks, ell, gaps = hier_int(2, d, K, q)
     EA = 2 ** K * q; rho = EA / ell
+    if 1.02 * rho > 0.95:
+        print(f"delta={d} K={K} q={q}: skipped, t-range [1.02 rho_K, 0.999] too narrow (rho_K={rho:.3f})")
+        continue
     g = np.zeros(3 * ell)
     for (a, b) in blocks:
         g[ell + a: ell + b] = 1.0
