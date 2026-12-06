@@ -275,4 +275,76 @@ $\mathbb P\{|Z|\le2\delta\}\ge p_{\rm hole}(1)$ for all $\delta$, i.e. $\mathbb 
 
 ## 4. Phase 2 — comparison with `constructor_A.md` and `audit_hostile.md`
 
-*(appended after Phase 1 was complete; see below)*
+*Appended after Phase 1 (§0–§3) was complete and saved. Nothing in §0–§3 was changed after reading.*
+
+### 4.1 Z1 vs constructor_A Proposition S (§3.3)
+
+* **Statement.** Prop S takes $\psi$ radial, $0\le\psi\le1$, $\psi\equiv1$ on $D(0,\frac12)$. It proves
+  $R^{-s}\bar n(R,h_s)\to X_\infty$ in $L^2$, with $X_\infty\notin L^{2/s}$, $R^{-s}\sigma\to c_s>0$, and the normalised
+  statistic $\to X_\infty/c_s$ in $L^2$, hence non-normal. This is my Theorem Z1(b)(c)(e) with $\psi(0)=1$, and
+  $X_\infty=\Xi$.
+* **Route.** The routes coincide step by step:
+  * the scaling identity $n(R,h_s)=R^s n(1,G_R)$;
+  * the far part $m_R$ vanishing near $0$, with $|\Delta m_R|\le C|x|^{-s-2}$, so Cauchy in $L^2$ by [V2];
+  * all moments of the far part from Edelman–Kostlan, Minkowski's integral inequality and Fatou;
+  * the heavy tail from $G_1\ge0$, $(\sum y)^q\ge\sum y^q$ and $\rho_1=1/\pi$.
+
+  I checked each step; I found no gap.
+* **Differences (extensions, not discrepancies).** My version allows any real $\psi\in C^\infty_c$ with $\psi(0)\ne0$: the
+  part $|x|^{-s}(\psi-\psi(0)\psi_0)$ has variance $O(R^{2s-2})$. It also shows $\Xi$ does not depend on the cutoff, gives
+  the rate $\|X_R-\Xi\|_2\lesssim R^{-1-s}$, and pins down the tail index: $\Xi\in L^q$ iff $q<2/s$, and
+  $\mathbb P\{\Xi>t\}\gtrsim t^{-2/s}$.
+* **Wording.** Constructor A does not use the "compound-Poisson-type" wording that appears in the task's version of Z1; it
+  should not be adopted. The limit is the renormalised Riesz sum $\Xi$.
+* **Consistency.** Prop S is consistent with constructor A's Theorems L and wL ($h_s\notin L^{2/s}$,
+  $R^{-2/p}\sigma\not\to\infty$). My §1.3 remark 4 is a weaker, conditional form of their Theorem wL (I did not
+  reconstruct Lemma M, Theorem L or Theorem wL).
+
+**Verdict Z1: VALID** (level 1). My independent reconstruction succeeded and agrees with Prop S.
+
+### 4.2 Z2 vs constructor_A Theorem Z (§4)
+
+* **Construction.** The architecture is identical to mine:
+  * a line singularity $|x_2|^{\beta}\psi_1(x_1)\psi_2(x_2)$ (their $\beta$ = my $-g$; they also allow $\beta>0$ when
+    $a<\frac12$), used only as a variance floor $\sigma\gtrsim R^{1/2-\beta}$;
+  * lacunary bumps $A_k\cos(2\pi\nu_kx_1)\phi(R_kx)$ with $\nu_k=R_k^{\theta}$, $A_k=\nu_k^{a}$ and
+    $\theta a\in(\max\{a,\frac12-\beta\},1)$ (their $\theta$ = my $\beta$).
+
+  The parameter windows coincide. I checked their constant $\hat c_\beta$ against mine via the duplication and
+  reflection formulas; they agree.
+* **Variance floor at all scales (their Lemma Z2 ↔ my Step 3).** Same strip $\Omega_R$ around the $\lambda_2$-axis and the
+  same Schwartz-tail estimate for the bumps. Their relative bound $\|\hat h_k\|_{L^2(\Omega_R)}\le C_\Omega R_k^{-1}\|\hat h_0\|_{L^2(\Omega_R)}$
+  is slightly neater than mine and holds for all $R\ge\eta_0$. Checked.
+* **Besov membership (their Lemma Z1 ↔ my Step 2).** They split the LP pieces into resonant, low and high ranges; I used
+  the heat-kernel criterion (Lemma B). The two are equivalent, and their exponent bookkeeping under (P6) checks
+  ($\le-1$ off resonance; each $j$ resonant for at most one $k$).
+* **Dominance at $R_k$ (their Lemma Z5 + proof of (ii) ↔ my Step 4).** Same use of [V1] for later bumps, [V2] for earlier
+  bumps, and the two-term bound for the line. Their growth conditions (G1)–(G3) play the role of my $R_{k+1}=R_k^L$.
+  Checked.
+* **Non-normality (different but both valid).**
+  * Constructor A shows the moments of $S_\tau=\sum_a\cos(2\pi\tau\,{\rm Re}\,a)\phi(a)$ converge (Riemann–Lebesgue, Lemma Z4).
+    It computes $\mu_4-3\mu_2^2=\kappa^\infty(\phi)=\frac34\int|\widehat{\phi^2}|^2(M-\frac1{2\pi})$ (I re-derived this),
+    makes it negative with a wide profile (Lemma Z3, re-derived), and then uses uniform integrability from the sixth
+    moment.
+  * I use the positive hole probability. The bump statistic vanishes exactly when $F$ has no zeros on the bump's support,
+    so every subsequential limit has an atom at $0$ of mass $\ge p_{\rm hole}$. This works for **any** profile and makes
+    Lemmas Z3–Z4 and the [numerical] sign table unnecessary.
+  * *Optional suggestion:* add the hole-event argument as a remark or alternative proof, for robustness. It is not
+    needed for correctness.
+
+**Verdict Z2: VALID** (level 1), in the $B^\alpha_{\infty,\infty}$ reading, for every $\alpha\in(-1,0)$. My independent
+reconstruction (§2) succeeded and agrees with Theorem Z.
+
+### 4.3 On `audit_hostile.md`
+
+I concur with its VALID verdicts on Prop S (its §7) and Theorem Z (its §8), and with the interpretive caveat in its §8.5.
+The negative answer is specific to the Hölder–Zygmund reading; under the integrability readings the analogue holds. I
+found no issue it missed in these two items. Its items on Lemma M, Theorem C, Theorem L and Theorem wL are outside this
+reconstruction's scope; I did not reconstruct them.
+
+### 4.4 Final verdict table
+
+| Claim | Written proof compared | Verdict | Level | Issues |
+|---|---|---|---|---|
+| Z1 (weak-$L^p$ sharpness, $h=\lvert x\rvert^{-s}\psi$) | constructor_A Prop S | **VALID** | 1 | None in the proof. Drop "compound-Poisson-type" from any statement of Z1. Optional extensions: general $\psi$ with $\psi(0)\neq0$, exact tail index $2/s$. |
+| Z2 (NS question false in $B^\alpha_{\infty,\infty}$, $-1<\alpha<0$) | constructor_A Theorem Z | **VALID** | 1 | None. Optional: the hole-probability proof of non-normality replaces Lemmas Z3–Z4. Any write-up must state that the result depends on the $B^\alpha_{\infty,\infty}$ reading. |

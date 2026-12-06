@@ -71,7 +71,9 @@ page numbers of our compilation of the v2 source, kept in /tmp)
   logarithmic factor in the coarser worst-case bound of Theorem 1.3(b) can be removed."
 - **GPZ §6** (p. 48): Question 6.1 (approximate monotonicity in $p$ of $T_p(G,B,\epsilon)$), Question 6.2 (graph-dependent bounds).
 - ANP Theorem 1.7 ($p=\infty$, interior count $n$): $\mathbb E\tau^*(\epsilon)\le1+2n^3\log(ne/\epsilon)$; $\tau^*(\frac12)\ge cn^3$ on a
-  segment. No-boundary: ANP Thm 1.2/1.9 ($n^{\beta_p}\log(n/\epsilon)$, sharp exponent).
+  segment. No-boundary: ANP Thm 1.2/1.9 ($n^{\beta_p}\log(n/\epsilon)$, sharp exponent). ANP Thm 5.1 (cycle, all $p$, any update
+  sequence): $\mathrm{osc}(f_t)\ge\frac12$ for $t\le n^3/2048$. All lower bounds for $p\ge2$ in ANP and GPZ are at a fixed threshold;
+  neither paper has a lower bound growing with $\log\frac1\epsilon$ for $p\ge2$.
 - Openness check (2026-12-06): no other work; GPZ v2 states the log factor and the $|I|$-only bound as not established.
 
 ## 4. Case split
@@ -106,4 +108,9 @@ page numbers of our compilation of the v2 source, kept in /tmp)
   $=O(n^3\log\frac2\epsilon)$ (no $\log n$) when $D=O(1)$.
 - C6 [open] ML for $p>2$ with non-constant data. [numerical] on lollipops, brooms, dumbbells, binary trees ($n\le64$,
   $p\in\{2.5,3,4\}$, $\delta=2^{-k}$, $k\le10$): $\max_kS^+(2^{-k})/S^+(1)\le1.11$, not growing with $n$.
-- C7 [open] removal of $\log D$ in C5 for dense graphs; $1<p<2$ interior-only analogue; a $\log\frac1\epsilon$ lower bound.
+- C7 [open] removal of $\log D$ in C5 for dense graphs; $1<p<2$ interior-only analogue; a joint lower bound
+  $c\,n^{\beta_p}\log\frac1\epsilon$ for $2<p<3$ (nonlinear extremal graphs) and $c\,n^4\log\frac1\epsilon$ at $p=2$.
+- C8 [proved, unaudited] (Prop. L) cycle $C_{n+1}$ with one pinned vertex (value 0), $f_0=\mathbb 1_I$, any $p>1$, $n\ge2$,
+  $\frac12e^{-n^2/1510}\le\epsilon\le\frac14$: $\mathbb E\tau_p(\epsilon)\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1$ (second moment of the sine-mode martingale).
+  With C2: on ANP's $p\ge3$ extremal family $\mathbb E\tau_p(\epsilon)\asymp n^3\log\frac1\epsilon$, so for $p\ge3$ the conjectured form is
+  sharp in both $n$ and $\epsilon$. [numerical] the slope of $\mathbb E\tau$ in $\log\frac1\epsilon$ equals $n/\mu$ to $\le0.2\%$ ($n=16,32,64$).

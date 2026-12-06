@@ -29,4 +29,15 @@ not normal), Besov B^α_{∞,∞} (false; oscillating bumps + line singularity).
 ## Conclusion (so far)
 Verified (hostile VALID + blind VALID), 2026-12-06 04:35 PT: Theorem C (cumulant bound), Q2 YES (R^ασ → ∞ ⇒ normality for h ∈ C^α_0,
 0 < α ≤ 1), Q1 YES (every compactly supported Lipschitz h ≢ 0 gives asymptotic normality), normality for bounded h with σ → ∞ and for
-h ∈ L^p (2 < p < ∞) under σR^{−2/p} → ∞. Pending blind reconstruction: weak-L^p sharpness example and the Besov counterexample.
+h ∈ L^p (2 < p < ∞) under σR^{−2/p} → ∞. Q3 items verified next (see below).
+
+## Blind reconstruction of the Q3 items (level 1)
+- Agent: fresh subagent, 2026-12-06 04:36 PT. File: `blind_reconstruction_2.md`.
+- Z1 (weak-L^p sharpness): VALID — R^{−s} n̄(R,h) → ψ(0)Ξ in L² with Ξ the renormalized sum Σ_a |a|^{−s}; E|Ξ|^{2/s} = ∞, so the limit is not
+  Gaussian (matches constructor A's Prop S; the "compound-Poisson" description must be dropped).
+- Z2 (Besov B^α_{∞,∞} reading, every α ∈ (−1, 0)): VALID — same construction as Theorem Z (line singularity as variance floor + lacunary
+  high-frequency bumps); simpler non-normality route via positive hole probability (an atom at 0) instead of Lemmas Z3–Z4.
+
+## Final conclusion
+All claims verified (hostile audit VALID + blind reconstructions VALID), 2026-12-06 04:55 PT: Q1 YES, Q2 YES, Q3 answered according to the
+reading of "C^α, −1 < α < 0": L^p — normality holds; weak L^p — holds under R^{−2/p}σ → ∞ and this is sharp; Besov B^α_{∞,∞} — fails.

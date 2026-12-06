@@ -15,6 +15,7 @@ boundary degrees anywhere. $\epsilon\in(0,\frac12]$ unless stated.
 |---|---|---|
 | T1 | $p=2$: $\mathbb E\tau_2(\epsilon)\le 2n\,\mathrm{Tr}(\mathcal G)\lceil\log_2\frac1\epsilon\rceil\le 2n^4\lceil\log_2\frac1\epsilon\rceil$ for all $\epsilon\in(0,1)$ | [proved, unaudited] |
 | C1 | any $p>1$, every interior vertex of degree $\le2$: $\mathbb E\tau_p(\epsilon)\le 2n^3\lceil\log_2\frac1\epsilon\rceil$ | [proved, unaudited] |
+| L | any $p>1$, cycle with one pinned vertex: $\mathbb E\tau_p(\epsilon)\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1$ for $\frac12e^{-n^2/1510}\le\epsilon\le\frac14$ | [proved, unaudited] |
 | T2 | $p\ge2$: $\mathbb E\tau_p(\epsilon)\le 2nH_n+C_pF_*(n,p,D)^{-1}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}{\epsilon}$ | [proved, unaudited] |
 | T3 | any $p>1$: $\mathbb E\tau_p(\epsilon)\le\sum_{k<\lceil\log_2(1/\epsilon)\rceil}(S^+(2^{-k})+S^-(2^{-k}))$ (per-scale reduction) | [proved, unaudited] |
 | T4 | $p\ge2$, constant boundary data: $\mathbb E\tau_p(\epsilon)\le nH_n+C_pF_*(n,p,D)^{-1}(1+\log D+\log\frac1\epsilon)$ | [proved, unaudited] |
@@ -31,7 +32,11 @@ boundary degrees anywhere. $\epsilon\in(0,\frac12]$ unless stated.
 3. *Constant boundary data, $p\ge2$.* GPZ Cor. 1.4 (constant data) is only for $1<p<2$; for $p\ge2$ their method gives
    $F_*^{-1}\min\{\log\frac n\epsilon,\ \log n\cdot\log\frac1\epsilon\}$ (with $|V|$ and $D_G$ in place of $n$ and $D$). T4 replaces $\log n$ by $\log D$: for bounded interior average
    degree it is $C_pn^3\log\frac2\epsilon$, the conjectured form (with the smaller exponent 3).
-4. *Not achieved:* removal of $\log n$ for $p>2$ with non-constant data, and of $\log D$ for dense graphs. The smallest missing piece
+4. *Joint sharpness for $p\ge3$.* GPZ's lower bounds (Thm 4.2, Prop. 1.6) are at fixed $\epsilon$. C1 + Prop. L give
+   $\mathbb E\tau_p(\epsilon)\asymp n^3\log\frac1\epsilon$ on ANP's extremal family for $p\ge3$ (range $\epsilon\ge\frac12e^{-n^2/1510}$), so for $p\ge3$ the
+   conjectured worst-case form cannot be weakened in either $n$ or $\epsilon$. (For $2<p<3$, and for $n^4$ at $p=2$, a joint lower bound
+   is not proved.)
+5. *Not achieved:* removal of $\log n$ for $p>2$ with non-constant data, and of $\log D$ for dense graphs. The smallest missing piece
    is the per-scale lemma ML (§4); numerics (§7) show no growth of the per-scale times on the tested families.
 
 ## 1. Setting, conventions, cited facts
@@ -125,7 +130,30 @@ $m(m+2)/3\le m^2$; $m=1$ gives $1$. So $\mathrm{Tr}\,\mathcal G\le\sum m_P^2\le 
 
 (This covers segments with arbitrary boundary data, and the cycle with one pinned vertex — ANP's extremal family for $p\ge3$, which
 GPZ Thm 4.2 transfers to the boundary setting; there C1 matches the lower bound $cn^3$ at $\epsilon=\frac12$, with the conjectured
-$\log\frac1\epsilon$.)
+$\log\frac1\epsilon$. Proposition L below shows that the $\log\frac1\epsilon$ is also necessary there.)
+
+**Proposition L (joint lower bound on the pinned cycle)** [proved, unaudited]. Let $n\ge2$, the graph be the cycle $C_{n+1}$ with one
+boundary vertex $b$, $\varphi(b)=0$, $f_0=\mathbb 1_I$. For every $p\in(1,\infty)$ and every $\epsilon\in(0,\frac14]$ with $\log\frac1{2\epsilon}\le n^2/1510$:
+$$\mathbb E\tau_p(\epsilon)\ \ge\ \tfrac{n^3}{13}\log\tfrac1{2\epsilon}-1 .$$
+With C1 ($\mathrm{Tr}\,\mathcal G=n(n+2)/3$ here): $\frac{n^3}{13}\log\frac1{2\epsilon}-1\le\mathbb E\tau_p(\epsilon)\le\frac23n^2(n+2)\lceil\log_2\frac1\epsilon\rceil$. So for $p\ge3$
+($\beta_p=3$) the conjectured form $n^{\beta_p}\log\frac1\epsilon$ is attained, and neither factor can be weakened, for $\epsilon\ge\frac12e^{-n^2/1510}$.
+
+*Proof.* Label $I=\{1,\dots,n\}$ along the cycle, $b\equiv0\equiv n+1$. Every interior vertex has degree 2, so by (P4) the dynamics
+is $G_t(v_t)=\frac12(G_{t-1}(v_t-1)+G_{t-1}(v_t+1))$ for every $p$, $h\equiv0$, $f_t=G_t$, and $\tau_p(\epsilon)=\min\{t:M_t\le\epsilon\}$ with
+$M_t:=\max_IG_t$. $G_t$ is superharmonic (S), i.e. concave on $\{0,\dots,n+1\}$, $\ge0$, zero at $0,n+1$.
+Let $\psi(x)=\sin\frac{\pi x}{n+1}$, $\mu=1-\cos\frac\pi{n+1}\in(0,\frac{\pi^2}{2(n+1)^2}]$, so $L\psi=\mu\psi$ on $I$ ($L=\mathrm{Id}-P$, $P$ symmetric),
+$S:=\sum_I\psi$, $Y_t:=\sum_I\psi G_t$, $Y_0=S$. Updating $v$ lowers $Y$ by $\psi(v)LG_t(v)\ge0$, and $\sum_v\psi\,LG_t=\sum_vG_t\,L\psi=\mu Y_t$, so
+$Z_t:=Y_t(1-\frac\mu n)^{-t}$ is a martingale with $Z_0=S$ ($\mu/n\le\frac14$ as $n\ge2$).
+(a) *Profile bounds.* With $m_x=\min(x,n+1-x)$, concavity gives $G_t(x)\ge M_tm_x/(n+1)$ and, since slopes are nonincreasing,
+$G(v)-G(v-1)\le G(v)/v$ and $G(v)-G(v+1)\le G(v)/(n+1-v)$, so $LG_t(v)\le M_t/m_v$. With $\frac{2m_x}{n+1}\le\psi(x)\le\frac{\pi m_x}{n+1}$:
+$\psi(v)LG_t(v)\le\frac{\pi M_t}{n+1}$ and $Y_t\ge\frac{2M_t}{(n+1)^2}\sum_xm_x^2\ge\frac{2M_t}{(n+1)^2}\frac{n^3}{12}\ge\frac{nM_t}{24}$. Also $Y_t\le SM_t$.
+(b) *Second moment.* $\mathbb E[(Y_{t+1}-Y_t)^2\mid\mathcal F_t]=\frac1n\sum_v\psi(v)^2LG_t(v)^2\le\frac1n\cdot\frac{\pi M_t}{n+1}\cdot\mu Y_t\le\frac{24\pi\mu}{n^2(n+1)}Y_t^2$.
+Since $\mathbb E[Y_{t+1}\mid\mathcal F_t]=(1-\frac\mu n)Y_t$, $\mathbb E[(Z_{t+1}-Z_t)^2\mid\mathcal F_t]\le(1-\frac\mu n)^{-2}\frac{24\pi\mu}{n^2(n+1)}Z_t^2\le\eta Z_t^2$ with
+$\eta:=\frac{48\pi\mu}{n^2(n+1)}$, hence $\mathbb EZ_t^2\le S^2(1+\eta)^t$ and $\mathrm{Var}Z_t\le S^2(e^{\eta t}-1)$.
+(c) Let $t_\epsilon=\lfloor\log\frac1{2\epsilon}/(-\log(1-\frac\mu n))\rfloor$, so $\frac12(1-\frac\mu n)^{t_\epsilon}\ge\epsilon$ and $\eta t_\epsilon\le\frac{48\pi}{n(n+1)}\log\frac1{2\epsilon}\le\frac1{10}$.
+Chebyshev: $\mathbb P(Z_{t_\epsilon}\le\frac S2)\le4(e^{1/10}-1)<0.43$. On $\{Z_{t_\epsilon}>\frac S2\}$: $M_{t_\epsilon}\ge Y_{t_\epsilon}/S>\frac12(1-\frac\mu n)^{t_\epsilon}\ge\epsilon$, so
+$\tau>t_\epsilon$. Hence $\mathbb E\tau\ge0.57\,t_\epsilon$, and $-\log(1-x)\le\frac43x$ ($x\le\frac14$) gives
+$t_\epsilon\ge\frac{3n}{4\mu}\log\frac1{2\epsilon}-1\ge\frac{3n(n+1)^2}{2\pi^2}\log\frac1{2\epsilon}-1\ge\frac{n^3}7\log\frac1{2\epsilon}-1$. $\square$
 
 ## 3. Interior-only bound for p ≥ 2 (T2)
 
@@ -295,6 +323,9 @@ p-mean solver copied from the validated `targets/lp-consensus/code_comp/lpdyn.py
   $k\in\{1,\dots,4\}$ and does not grow with $n$. Constant data (exact scale invariance) gives ratios $\le1.02$ (pure noise; a code check).
   $S^+(1)/n^3$ at $p=3$ decreases with $n$ on every family (lollipop $0.111,0.077,0.062$) — no sign of an extra $\log n$.
 - **Constant data, dense graph ($p=3$).** $K_m$+one boundary edge: $\mathbb ET(\frac12)/m^2=1.90,1.70,1.49,1.33$ for $m=8,16,32,64$.
+- **Prop. L check (pinned cycle, $\epsilon=2^{-2},\dots,2^{-12}$, 300 runs; `results_pinned_cycle.json`).** The fitted slope of
+  $\mathbb E\tau(\epsilon)$ in $\log\frac1\epsilon$ is $938.0,\ 7066,\ 54813$ for $n=16,32,64$, against $n/\mu=939.7,\ 7067,\ 54805$; both bounds of
+  Prop. L/C1 hold at every point (the lower bound was also evaluated outside its proven range).
 These families do not include the extremal graphs for $2<p<3$; the evidence is weak and only supports plausibility of ML.
 
 ## 8. Remaining gaps (smallest missing statements)
@@ -304,4 +335,5 @@ These families do not include the extremal graphs for $2<p<3$; the evidence is w
 2. **Dense constant-data case:** remove $\log D$ in T4 (improve the Hölder step $\sum_{E_I}|\nabla G|^{p-2}\le|E_I|^{2/p}\mathcal E^{1-2/p}$, or a
    $D$-improved spectral gap for $p\ge3$).
 3. $1<p<2$ interior-only analogue of GPZ Thm 1.2(a) (outside the conjecture; not attempted).
-4. Lower bound $\mathbb E\tau\ge c\,n^{\beta_p}\log(1/\epsilon)$ for some family (to show the $\log\frac1\epsilon$ is needed) — not attempted.
+4. Joint lower bound $\mathbb E\tau\ge c\,n^{\beta_p}\log(1/\epsilon)$: done for $p\ge3$ (Prop. L, $\epsilon\ge\frac12e^{-n^2/1510}$); open for
+   $2<p<3$ (extremal graphs are not of degree $\le2$, so the dynamics is nonlinear) and for $n^4\log\frac1\epsilon$ at $p=2$ (lollipop).
