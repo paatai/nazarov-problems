@@ -200,3 +200,83 @@ Proposition 2.
 - [proved] Proposition 2: line counterexample $f\psi$, $g\psi$ with $\operatorname{supp}\hat\psi\subset(-\frac12,\frac12)$.
 - [proved] closed-form cross-check $\hat f(n)=\sqrt\pi/(\Gamma(1+\frac n2)\Gamma(\frac{1-n}2))$ (cited formula GR 3.631.9).
 - [numerical] section 3 (evidence only).
+
+## 7. Phase 2 — comparison with `constructor_A.md` (written after Phase 1 was complete)
+
+- **Version audited:** `targets/nazarov-q11/constructor_A.md`, 771 lines, sha256 `8b99fbb2…dc7361437b7`, last commit `5468499`
+  (2026-12-06 08:53 UTC).
+- **Scope:** its counterexamples — Theorem 1 (circle), Theorem L (line), the additional family Theorem G with Lemma G5 and
+  Cor 2.8 — and the derived counterexamples (Lemma I(iv)–(v), Lemma F0, Cor E2) at the level of their reductions. The positive
+  results (Theorem N, Lemma 2C, Theorem F's case analysis, Prop E, §9) were **not** audited.
+
+### 7.1 Theorem 1 versus Proposition 1: the same pair
+
+- A's pair is $f=\Phi+e^{-it}\bar\Phi=\Phi+\overline{z\Phi}$, $g=e^{it}\Phi+e^{-2it}\bar\Phi=z\Phi+\bar z\,\overline{z\Phi}$:
+  identical to Proposition 1 (same $\Phi$, same spectra $A_\star=S$ and $\mathbb Z\setminus S$, same
+  $f\bar g=1+\operatorname{sgn}\cos t$, same integral $1$). A's explicit forms (d) agree with mine; e.g. on
+  $(\frac\pi2,\frac{3\pi}2)$, $-\sqrt2\sin t\,|\cos t|^{-1/2}e^{-it/2}=2i\sin t\,e^{-i(t-\pi)/2}(2|\cos t|)^{-1/2}$. A's (a)–(c)
+  are exactly the level-1 claim ($f,g\in\bigcap_{p<2}L^p$, complementary spectra, $|f\bar g|\le2$, $\int f\bar g\,dm=1$).
+- The proof routes differ only cosmetically. A gets $\hat\Phi$ from Lemma L0 (binomial boundary function $h_{1/2}$) plus the
+  dilation Lemma L0'; I used Abel means of $(1+r^2e^{2it})^{-1/2}$ directly. Both use dominated convergence with equivalent
+  majorants (A: $|1+\rho e^{i\theta}|\ge\sqrt2|\cos(\theta/2)|$ for $\rho\ge\frac12$; mine: $|1+\rho e^{i\varphi}|\ge\frac14|1+e^{i\varphi}|$).
+  A computes $f\bar g$ by expansion, $2\cos t|\Phi|^2+2\operatorname{Re}(e^{2it}\Phi^2)$; I used the reflection identity
+  $\overline{z\Phi}=\operatorname{sgn}(\cos t)\Phi$.
+- Checked line by line: the coefficient bookkeeping ($n$ and $-n-1$, resp. $n-1$ and $-n-2$, have opposite parity, so at most
+  one term is nonzero and nothing cancels); $\operatorname{Re}\frac1{1+w}=\frac12$ on $\mathbb T\setminus\{-1\}$; the case
+  $t=\pi+u$ in (d). No errors.
+- Remark 1.1 (Poisson means: $u_r=1-P_{r^2}(2t-\pi)$, $v_r\to\operatorname{sgn}\cos t$ in $L^1$, hidden mass
+  $-\frac12(\delta_{\pi/2}+\delta_{-\pi/2})$) is the rigorous form of my heuristic in section 4. I checked
+  $|1+w|\ge\max(1-r^2,2r|\cos t|)$, $|v_r|\le3$ for $r\ge\frac12$, and $|v_r|\le4$ for $r<\frac12$.
+
+### 7.2 Theorem L (line)
+
+This is the same transference as Proposition 2: Fejér means of the periodic factor, times a cutoff whose Fourier transform is
+supported in $(-\frac12,\frac12)$. A uses $\varphi=(\sin(\delta x/2)/(\delta x/2))^2$ with $\delta=\frac14$ instead of a
+$C_c^\infty$ bump. Checked: the Fourier pair $\hat\varphi=(2\pi/\delta)(1-|\xi|/\delta)_+$; the periodisation bound with
+$S(\varphi)<\infty$ (since $\varphi\le\min(1,4/(\delta x)^2)$); the vanishing of $\hat F$ where $\operatorname{dist}(\xi,\operatorname{spec}f)\ge\delta$
+via uniform convergence; the separation $1-2\delta=\frac12$; and the positivity of $\int(1+\operatorname{sgn}\cos x)\varphi^2$
+($\varphi$ vanishes only on $8\pi\mathbb Z\setminus\{0\}$). Valid. Optional: the same bound gives $F,G\in L^p(\mathbb R)$ for
+$1\le p<2$.
+
+### 7.3 Theorem G ($f\bar g\equiv1$, $N\ge3$): beyond the level-1 claim, checked anyway
+
+- Step 1 ($\operatorname{spec}f=A_{N,s}$): correct.
+- Step 2: $a(t_k)=a(t)$; $e^{i(s-N)t_k}=\omega^{sk}e^{i(s-N)t}$; $a^N=(1+\zeta)^{-k}$ since $k\in\mathbb Z$;
+  $x^N=\zeta^k(1+\zeta)^{-k}$ by $\overline{1+\zeta}=\bar\zeta(1+\zeta)$; $(-y)^N=-\zeta^{N-s}(1+\zeta)^{-k}$ by
+  $(-1)^N\lambda^N=-1$; $D=\zeta^k(1+\zeta)^{1-k}$ by $N-s-k=1$; and $\prod_k(x+\omega^{-sk}y)=x^N-(-y)^N$ because $s$ is a unit
+  mod $N$. Correct.
+- Steps 3–4: the geometric-sum inversion of $1/(x+u)$; the extraction $g_\rho=x^{N-1-m}(-y)^m/D$ with $sm\equiv-\rho$;
+  $|g_\rho|=|1+\zeta|^{\alpha-1}$; $\bar g_0=\zeta(1+\zeta)^{\alpha-1}$;
+  $g_s=(-1)^{N-1}\lambda^{N-1}e^{ist}(1+\zeta)^{\alpha-1}$ by $N-1-s-k=0$. Correct.
+- Step 5 (through Lemma P(ii), whose proof is elementary and correct): $\hat g=0$ on $N\mathbb Z_{\ge0}$ and on
+  $s+N\mathbb Z_{<0}$. Correct. Step 6: $f\bar g=1$. Correct.
+- Lemma G5: I rederived the arc formula $f=(2\cos\frac\theta2)^{-\alpha}e^{-i\alpha\theta/2}(1+\mu_me^{-it})$ and the zero
+  locations for $\lambda_0$. Correct. This only affects the "$\Leftrightarrow$" in Theorem G(a),(b), not the counterexample.
+- Independent check of the anchor case $(N,s)=(3,1)$ [proved]: with $a=(1+e^{3it})^{-1/3}$, $f=a+e^{-2it}\bar a$ and
+  $g=e^{it}a^2+e^{-3it}\bar a^2-e^{-it}|a|^2$, the product $\bar f g$ reduces by hand to
+  $e^{3it}a^3+e^{-3it}\bar a^3=2\operatorname{Re}\frac\zeta{1+\zeta}=1$. The three terms of $g$ visibly have spectra in
+  $1+3\mathbb Z_{\ge0}$, $3\mathbb Z_{\le-1}$ and $2+3\mathbb Z$, all disjoint from $\operatorname{spec}f=3\mathbb Z_{\ge0}\cup(1+3\mathbb Z_{<0})$.
+- [numerical] (my scratch runs): the closed form above agrees with $1/\bar f$ to $1.5\cdot10^{-27}$ at 300 random points. For
+  $(N,s)=(3,1)$ and $(5,2)$, quadrature of $\hat g(n)$ on $\operatorname{spec}f$ gives residuals of $3\cdot10^{-6}$ and
+  $1.7\cdot10^{-6}$ at 20 digits, and $9\cdot10^{-9}$ and $1.3\cdot10^{-9}$ at 35 digits. The residual has the same modulus for
+  every $n$ and shrinks with working precision, so it is cancellation in $f$ near its zeros; off $\operatorname{spec}f$,
+  $|\hat g(n)|=O(1)$. $\int f\bar g\,dm=1$ for $(3,1),(4,1),(5,2)$.
+- Cor 2.8: (i) is the standard Fejér argument and is correct in both sub-cases. (ii) is correct; one grid point
+  $j/N\in(1-\frac1q,\frac1p)$ with $1\le j\le N-2$ already suffices, so asking for three consecutive points is harmless.
+
+### 7.4 Derived counterexamples (checked at the level of the reductions)
+
+- Lemma I(iv) (finite modification) is correct: the correction terms are trigonometric polynomials, and their pairings vanish
+  termwise because $\operatorname{spec}f\cap\operatorname{spec}g=\emptyset$.
+- Lemma I(v) (dilation) is correct.
+- Lemma F0's reduction $B(N',u)\cap u\mathbb Z=u\cdot B(N',1)$ is correct.
+- Cor E2's integrability bookkeeping is correct.
+
+### 7.5 Verdict (level 1)
+
+**VALID.** My independent reconstruction (Proposition 1) produced exactly constructor A's Theorem 1 pair, with a different but
+equivalent proof. The line statement fails by the same transference as A's Theorem L. Theorem G, which is outside the level-1
+claim, is also correct as written. No issue affects correctness. Optional polish:
+1. state in Theorem 1 that $f,g\notin L^2$ (immediate from (d));
+2. record $F,G\in L^p(\mathbb R)$ for $1\le p<2$ in Theorem L;
+3. in Cor 2.8(ii), note that one grid point suffices.

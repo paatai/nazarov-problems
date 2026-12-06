@@ -14,7 +14,13 @@ lim R^{1−2α} log P(|n(R) − R²| > δR^α) = −δ²/(2c_1) (both one-sided 
 - Verdict: **VALID**.
 
 ## Hostile audit
-- Pending (`audit_hostile.md`).
+- Agent: fresh subagent, 2026-12-06 01:18 PT. File: `audit_hostile.md`.
+- c_1 = ζ(3/2)/(4√π) confirmed by three independent exact computations (two-point function, boundary kernel, Nazarov–Sodin formula),
+  matching Forrester–Honner and Monte Carlo (within 1.1σ at R = 4, 6, 10). Reduction of n(R) to arc increments exact; every step of the
+  decoupling lemma holds; NSV Lemmas 5, 8, 10, 11 used within hypotheses; each error term e^{−ω(t_R²/R)} under (H); Gärtner–Ellis correct.
+- Verdict: **VALID WITH FIXES** — Fix 1 (false remark: neighbouring increments are positively, not negatively, correlated), Fix 2 (variance
+  table entries; interpolation bug in code), Fix 3 (cosmetic bound), Fix 4 (optional remark on §8.2 / range of η). None touches the logic;
+  applied verbatim in constructor_A.md ("Post-audit fixes").
 
 ## Literature
 - File: `literature.md` (13 citation lists, 22 arXiv / 3 OpenAlex / 4 zbMATH / 4 web queries).
@@ -23,3 +29,9 @@ lim R^{1−2α} log P(|n(R) − R²| > δR^α) = −δ²/(2c_1) (both one-sided 
   Nazarov–Sodin IMRN 2011 Thm 1.1.
 - Moderate deviations at scales t_R and the exact limit −δ²/(2c_1) on (1/2, 1): NEW AS FAR AS WE CAN TELL (prior: NSV exponents;
   Tsirelson for smooth statistics; Ghosh–Nishry conjecture for Coulomb gases; Ginibre analogue proved by Fenzl–Lambert, IMRN 2022).
+
+## Conclusion
+Hostile audit VALID WITH FIXES (applied) + blind reconstruction VALID ⇒ **verified (passed hostile audit and blind reconstruction)**,
+2026-12-06 02:15 PT: Gaussian moderate deviations for the number of GEF zeros in a disk at scales √R ≪ t_R ≪ R/(log R)^{15}; in particular,
+for α ∈ (1/2, 1), lim R^{1−2α} log P(|n(R) − R²| > δR^α) = −δ²/(2c_1) = −(2√π/ζ(3/2))δ² (exact constant in the JLM law on this range;
+literature: NEW as far as we can tell).

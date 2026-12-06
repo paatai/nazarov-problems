@@ -110,3 +110,5 @@ the one-sided ones. The question "for $\alpha\le 2$" is answered here only on $(
   - $\alpha\in(1,\frac43]$: untouched.
   - The full range $t_R=o(R)$: untouched.
 - Numerical evidence in `code_A/`: the variance formula, and Monte Carlo of the arc increments.
+
+- 2026-12-06 02:15 PT — Theorem 1 + Corollary **[proved — verified]** (AUDIT.md). Next: paper. Open: α = 1 (exponential scale) and α ∈ (1, 4/3].

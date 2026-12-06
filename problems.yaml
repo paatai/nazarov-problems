@@ -1036,7 +1036,7 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact constant −δ²/(2c_1) for α ∈ (1/2,1) (Gaussian moderate deviations)'
   openness_file: catalog/openness/C1_random_zeros.md
   target: jlm-constants
 - id: N077

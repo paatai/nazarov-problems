@@ -190,6 +190,28 @@ class Wfun:
         tm = Phi(arb(max(zm, 0.0)))
         return min(cands, key=lambda c: float((c[0] * tm + c[1]).upper()))
 
+    def lower_lines(self, zlo, zhi, cap=6):
+        """lines l_j of all cells meeting [zlo, zhi] (bridge chords, PL segments, cW*t); for z in the range,
+        W(z) >= l_{j(z)}(Phi(z)) >= min_j l_j(Phi(z)).  None if more than cap cells."""
+        out = []
+        if zlo < 1.0:
+            # cells j with Ablo[j] <= zhi and Abhi[j+1] >= zlo
+            j0 = max(int(np.searchsorted(self.Abhi, zlo, side='left')) - 1, 0)
+            j1 = min(int(np.searchsorted(self.Ablo, zhi, side='right')) - 1, self.mb - 1)
+            if j1 - j0 + 1 > cap:
+                return None
+            for j in range(j0, j1 + 1):
+                out.append((self.bal[j], self.bbe[j]))
+        if zhi >= 1.0 and zlo <= self.xv:
+            k0 = self.seg(max(zlo, 1.0)); k1 = self.seg(min(zhi, self.xv))
+            if k1 - k0 + 1 + len(out) > cap:
+                return None
+            for k in range(k0, k1 + 1):
+                out.append((self.sal[k], self.sbe[k]))
+        if zhi >= self.xv:
+            out.append((self.cW, arb(0)))
+        return out if out else None
+
     def lower_line(self, zlo, zhi):
         """chord <= W on [zlo, zhi]"""
         if zlo >= self.xv:
@@ -340,8 +362,18 @@ class Wfun:
             sy = st = None
             if b1 < 1.0:
                 mlo, mhi, alo, ahi, blo, bhi = rg
-                lines = (self.lower_line(mlo, mhi), self.upper_line(alo, ahi), self.upper_line(blo, bhi))
-                lb, cy, ct = self.taylor(lines, a0, a1, b0, b1)
+                upA, upB = self.upper_line(alo, ahi), self.upper_line(blo, bhi)
+                lb, cy, ct = self.taylor((self.lower_line(mlo, mhi), upA, upB), a0, a1, b0, b1)
+                if lb < 0:
+                    lls = self.lower_lines(mlo, mhi)
+                    if lls is not None:
+                        res = [self.taylor((ll, upA, upB), a0, a1, b0, b1) for ll in lls]
+                        lb2 = min(r[0] for r in res)
+                        if lb2 >= 0:
+                            lb = lb2
+                        else:
+                            worst = min(res, key=lambda r: r[0])
+                            cy, ct = worst[1], worst[2]
                 if lb >= 0:
                     ntay += 1
                     minlb = min(minlb, lb)

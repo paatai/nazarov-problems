@@ -442,3 +442,21 @@ Then (M), together with a lower bound $\mathbb P\{n(R)-R^2\ge yR\}\ge e^{-C(y)R}
 | J3′ | (H) weakened to $t_R(\log R)^{10+5\eta}/R\to0$ (§8.2) | [proved, same proof], audit pending | J3 |
 | J4 | Corollary 2: limit $=-2\sqrt\pi\,\delta^2/\zeta(3/2)$ on $(\frac12,1)$ | [proved], audit pending | J3 |
 | G1 | $\alpha=1$: lemma (M) and free-energy formula | [heuristic], open | — |
+
+
+## Post-audit fixes (applied by the coordinator, 2026-12-06 02:15 PT; verbatim from audit_hostile.md §8, verdict VALID WITH FIXES; none affects any proof)
+
+### Fixes (from audit_hostile.md §8) (all minor, fully specified; none affects any proof)
+
+- **Fix 1** (Issue I1).
+  - In §8.1, 4th bullet (line 378), replace "because neighbouring increments are negatively correlated (§9)" with: "because the covariance density of $\delta$ along a line, $K(x)=-\frac12\log(1-e^{-x^2})$, is positive with $\int_{\mathbb R}K=2\pi c_1$. Hence $\operatorname{Var}\delta(f,I)=2\pi c_1|I|-\frac{\pi^2}{12}+o(1)$, and short arcs miss the positive correlation with their neighbours."
+  - In §9 (line 426), replace "the negative short-range correlation of increments" with "the positive short-range correlation of increments", and replace "$2\pi c_1-0.75/|I|$" with "$2\pi c_1-0.822/|I|$ (exact coefficient $\pi^2/12$)".
+- **Fix 2.**
+  - In the §2 table (line 169), replace the row with $V(R)-c_1R=0.019892,\ 0.009098,\ 0.004462,\ 0.002221,\ 0.001109,\ 0.000554$ for $R=2,4,8,16,32,64$.
+  - In NOTE §3 (line 45), replace "$+0.0199,+0.0045,+0.0012,+0.0007$ at $R=2,8,32,64$" with "$+0.019892,+0.004462,+0.001109,+0.000554$ at $R=2,8,32,64$".
+  - At lines 171 and 421, replace "roughly $0.04/R$" / "of order $0.04/R$" with "$\frac{3\zeta(5/2)}{64\sqrt\pi}R^{-1}+O(R^{-3})=0.035477/R+O(R^{-3})$ [numerical]".
+  - In `code_A/variance_formula.py`, `var_n`, replace the grid interpolation `m_vals = np.interp(rho, grid, mg)` with `m_vals = m_func(rho)`. This reproduces the corrected values.
+- **Fix 3.** In Prop. 7 (line 295), replace $O((\log R)^6R^{-2.5})$ with $O(R^{-2.5})$.
+- **Fix 4 (optional).**
+  - In §8.2, note that the cases $\eta\ge1$ follow from Theorem 1 itself.
+  - At $\eta=2$, $L\le(\log R)^4+1$ can exceed Lemma 6's hypothesis $r\le(\log R)^4$. Either restrict to $\eta\in(0,1]$, or state Lemma 6 for $2\le r\le2(\log R)^4$; its estimates hold verbatim ($p\le R^{-19}$, $\mathbb EE_j^2\le R^{-9}$, $Q\ge2$).
