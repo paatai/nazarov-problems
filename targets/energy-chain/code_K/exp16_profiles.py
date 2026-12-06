@@ -41,27 +41,28 @@ def site_max(sols, j):
     return best
 
 
-# steady front
-N, T = 260, 100.0
-sols = run([], [(T, 1.0)], T, N)
-print("steady front: per-site sup_t u_j(t) and local profile at that time")
-for j in [120, 140, 160, 180]:
-    m, ts, sol = site_max(sols, j)
-    prof = sol(ts)[j - 3:j + 4]
-    print(f"  j={j}: M_j={m:.10f} at t={ts:.6f}; u_(j-3..j+3)={np.round(prof, 6).tolist()};"
-          f" check u_(j-1)^2 - u_j u_(j+1) = {prof[2]**2 - prof[3]*prof[4]:.2e}")
-# front speed via site-max times
-ts = [site_max(sols, j)[1] for j in [140, 180]]
-print(f"  speed from peak times: {(180-140)/(ts[1]-ts[0]):.10f}")
-# record configuration
-res = json.load(open("res09_1010000000001010101010_K24_s1.json"))
-data = res["data"]; fv = res["forcing"]; fdt = res["fdt"]
-pieces = [((k + 1) * fdt, fv[k]) for k in range(len(fv) - 1)] + [(1e9, fv[-1])]
-sols = run(data, pieces, 12.0, 120)
-best = (-1,)
-for j in range(0, 40):
-    m, t_, sol = site_max(sols, j)
-    if m > best[0]: best = (m, j, t_, sol)
-m, j, t_, sol = best
-print(f"record: sup={m:.10f} at j={j}, t={t_:.6f}; u_(j-3..j+4)={np.round(sol(t_)[j-3:j+5], 5).tolist()}")
-print("record: data:", data)
+if __name__ == "__main__":
+    # steady front
+    N, T = 260, 100.0
+    sols = run([], [(T, 1.0)], T, N)
+    print("steady front: per-site sup_t u_j(t) and local profile at that time")
+    for j in [120, 140, 160, 180]:
+        m, ts, sol = site_max(sols, j)
+        prof = sol(ts)[j - 3:j + 4]
+        print(f"  j={j}: M_j={m:.10f} at t={ts:.6f}; u_(j-3..j+3)={np.round(prof, 6).tolist()};"
+              f" check u_(j-1)^2 - u_j u_(j+1) = {prof[2]**2 - prof[3]*prof[4]:.2e}")
+    # front speed via site-max times
+    ts = [site_max(sols, j)[1] for j in [140, 180]]
+    print(f"  speed from peak times: {(180-140)/(ts[1]-ts[0]):.10f}")
+    # record configuration
+    res = json.load(open("res09_1010000000001010101010_K24_s1.json"))
+    data = res["data"]; fv = res["forcing"]; fdt = res["fdt"]
+    pieces = [((k + 1) * fdt, fv[k]) for k in range(len(fv) - 1)] + [(1e9, fv[-1])]
+    sols = run(data, pieces, 12.0, 120)
+    best = (-1,)
+    for j in range(0, 40):
+        m, t_, sol = site_max(sols, j)
+        if m > best[0]: best = (m, j, t_, sol)
+    m, j, t_, sol = best
+    print(f"record: sup={m:.10f} at j={j}, t={t_:.6f}; u_(j-3..j+4)={np.round(sol(t_)[j-3:j+5], 5).tolist()}")
+    print("record: data:", data)

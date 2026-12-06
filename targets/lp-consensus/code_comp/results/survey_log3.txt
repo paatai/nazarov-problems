@@ -1,4 +1,4 @@
-broom          L=10,M=50      tip=1                n=   60  E1=      356.4+-    46.0  E2=      346.5+-    43.6  ratio=  0.972+-0.010  [1s]
+broom          L=10,M=50      tip=1                n=   60  E1=      356.4+-    46.0  E2=      346.5+-    43.6  ratio=  0.972+-0.010  [0s]
 broom          L=10,M=50      hub=1                n=   60  E1=     2710.5+-   190.8  E2=     2024.7+-    99.8  ratio=  0.747+-0.024  [0s]
 broom          L=10,M=50      bristles=1           n=   60  E1=     2939.6+-   179.9  E2=     2110.7+-    95.4  ratio=  0.718+-0.019  [0s]
 broom          L=10,M=50      7% bristles=1        n=   60  E1=      119.7+-     6.7  E2=      216.2+-    34.9  ratio=  1.807+-0.217  [0s]
@@ -42,5 +42,5 @@ broom          L=100,M=100    30% bristles=1       n=  200  E1=    16150.1+-  42
      1.000  broom L=100,M=100 tip=1 n=200
      0.714  broom L=100,M=100 7% bristles=1 n=200
      0.553  broom L=10,M=50 7% bristles=1 n=60
-== 2_3_0.25 done in 4s
+== 2_3_0.25 done in 3s
 DONE

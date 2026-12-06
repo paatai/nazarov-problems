@@ -7,8 +7,8 @@ $N=|V|$. Error bars are $\pm1$ standard error. Code: `code_comp/` (§6).
 
 ## 0. Bottom line
 
-1. **Star example of NOTE §2 (L1) confirmed** for $n\le10^5$ leaves, $R=10^4$ runs per point: $\mathbb E\tau_2/N=1.00\pm0.01$
-   at every $n$, and $\mathbb E\tau_{p_2}/\mathbb E\tau_2 = 0.62(7)+0.503(10)\ln n$ for $(\epsilon=\frac14,\,p_2=1+3\ln n)$ and
+1. **Star example of NOTE §2 (L1) confirmed** for $n\le10^5$ leaves, $R=10^4$ runs per point: $\mathbb E\tau_2/N$ is within
+   about 1% of 1 for $n\ge300$ ($1.040\pm0.011$ at $n=100$ in the $\epsilon=n^{-1/2}/4$ version; see §3), and $\mathbb E\tau_{p_2}/\mathbb E\tau_2 = 0.62(7)+0.503(10)\ln n$ for $(\epsilon=\frac14,\,p_2=1+3\ln n)$ and
    $1.22(9)+0.522(12)\ln n$ for $(p_2=3,\,\epsilon=n^{-1/2}/4)$ (WLS fits, $\chi^2=2.2/5$ and $3.7/5$). At $n=10^5$: ratios
    $6.34\pm0.09$ and $7.19\pm0.10$.
 2. **Fixed $(p_1,p_2,\epsilon)$ (L2): two families with growing ratio.**
@@ -128,7 +128,9 @@ Case B: $p_2=3$, $\epsilon=n^{-1/2}/4$.
 
 Fit: ratio $=1.220(\pm0.088)+0.522(\pm0.012)\ln n$, $\chi^2=3.7/5$.
 
-Observations. $\mathbb E\tau_2/N=1$ within 1–4%. $P(\tau_{p_2}>3N)=0.50$: the centre updates before the marked leaf with
+Observations. $\mathbb E\tau_2/N$ is within about 1% of 1 except case B at $n=100$ ($1.040\pm0.011$). There $\epsilon n=2.5$,
+and if the marked leaf waits about 3 rounds, the centre's repeated averaging with leaves that copied it creeps above
+$\epsilon$ [heuristic]. This is consistent with NOTE §2's $(1+o(1))N$. $P(\tau_{p_2}>3N)=0.50$: the centre updates before the marked leaf with
 probability $\frac12$, and then a coupon-collector pass is needed. The slope $\approx\frac12$ per unit of $\ln n$ matches
 $\mathbb E\tau_{p_2}\approx N(\frac12\ln n+O(1))$ [heuristic]. NOTE §2's lower bound $0.19N\ln n$ is conservative but has the
 right order. (In case A, $v_{\min}\to1/(1+e^{1/3})=0.4174$.)
@@ -317,19 +319,73 @@ e.g. $A\asymp\ln M$.
 
 ### 4.3 Screening survey (all requested families, small sizes)
 
-SURVEY_TEXT
+Families and profiles (`survey.py`, $n\le2047$):
+* stars $K_{1,m}$, $m\in\{16,64,256,1024\}$: centre, one leaf, $m/8$, $m/4$ or $m/2$ leaves at 1;
+* double stars $a=b\in\{16,64,256\}$: hub, hub plus its leaves, or one leaf at 1;
+* brooms (path of $L$ vertices ending in a hub with $M$ bristles; $(L,M)\in\{(10,50),(30,100),(100,100)\}$): tip, hub, all
+  bristles, or 7%, 22%, 30% of the bristles at 1;
+* $K_{a,b}$ with $(a,b)\in\{(2,50),(5,50),(10,100),(30,30)\}$: one vertex of either side, or the small side, at 1;
+* complete binary trees of depth 6, 8, 10: root, one leaf, or the left subtree at 1;
+* stars of stars with branchings $[8,8],[30,6],[100,6],[30,30],[10,6,10],[30,6,10],[8,8,8]$: root, one hub, one deepest
+  leaf, or one hub's leaves at 1;
+* lollipops ($K_m$ plus a path; $(m,L)=(10,20),(30,50)$), spiders, dumbbells;
+* random graphs (giant component of $G(500,c/500)$ with $c=1.5,4$; preferential attachment with $m=1,2$; random
+  3-regular): the max-degree vertex, a random vertex, a BFS ball of 10%, or a BFS half at 1.
+
+All other values are 0. Paths and cycles are omitted ($p$-independent, §2). Each cell uses $R=100$ runs on common seeds,
+reduced for very slow cells under a step budget; cells whose 4-run pilot hit the step cap are listed as censored. This is
+a screen: small sizes, about 10% errors.
+
+Largest forward ratios $\mathbb E\tau_{p_2}/\mathbb E\tau_{p_1}$:
+
+| set | top cells (family, parameters, profile, $n$: ratio) | best cell of any other family |
+|---|---|---|
+| $(2,3,\frac14)$ | broom $L=30,M=100$, 22% bristles, 130: $6.0\pm0.8$; star of stars $8\times8$, root, 73: $4.5\pm0.4$; $10\times6\times10$, one hub, 671: $4.2\pm0.4$; $30\times6\times10$, root, 2011: $4.1\pm0.3$ | $K_{10,100}$, one small-side vertex: $3.8\pm0.4$ |
+| $(2,10,\frac14)$ | star of stars $30\times30$, root, 931: $10.8\pm1.0$; $30\times6\times10$, root, 2011: $9.3\pm0.7$; broom $L=30,M=100$, 22%, 130: $8.9\pm0.6$; broom $L=100,M=100$, 22%, 200: $8.9\pm0.5$ | $K_{10,100}$, one small-side vertex: $5.0\pm0.3$ |
+| $(2,3,0.1)$ | broom $L=100,M=100$, 7%, 200: $52\pm6$; broom $L=30,M=100$, 7%, 130: $23\pm7$; star of stars $30\times30$, root, 931: $11.8\pm2.0$; broom $L=10,M=50$, 7%, 60: $9.8\pm0.7$ | $K_{30,30}$, one big-side vertex: $4.6\pm0.3$ |
+SURVEY_15_4_ROW
+
+Every large forward ratio in the screen comes from one of the two mechanisms of §4.1–4.2. The broadcast mechanism appears
+in the star of stars with the root at 1 and in $K_{a,b}$ with one vertex at 1: a single source is adjacent to many
+vertices whose $p_2$-response to it exceeds $\epsilon$ while the $p_1$-response does not. In $K_{a,b}$ these "hubs" are the
+vertices of the opposite side. For example, in $K_{10,100}$ under $p=10$ the big-side response is
+$1/(1+9^{1/9})=0.44>\frac14$, while under $p=2$ it is $0.1$. The ratio $5.0\pm0.3$ there is close to $\ln100+\gamma=5.2$.
+The brooms with fractional bristles use the lock mechanism. Stars, double stars, binary trees, lollipops, spiders, dumbbells
+and the random graphs never exceeded $4.1$ (with $p_2=10$) or $3.7$ (with $p_2=3$).
 
 ### 4.4 Reverse direction ($\mathbb E\tau_{p_1}\gg\mathbb E\tau_{p_2}$)
 
-REVERSE_TEXT
+Here the larger exponent is much faster. The largest reverse ratios in the screen come from bottlenecks between two
+clusters:
+
+| family, profile | $n$ | $(2,3,\frac14)$ | $(2,10,\frac14)$ | $(2,3,0.1)$ |
+|---|---|---|---|---|
+| double star $a=b=16$, hub and its leaves at 1 | 34 | 2.47 | 3.26 | 2.63 |
+| double star $a=b=64$, same | 130 | 5.07 | 8.46 | 5.51 |
+| double star $a=b=256$, same | 514 | 10.9 | 24.2 | 11.6 |
+| binary tree depth 6, left subtree at 1 | 127 | 2.74 | 4.57 | 2.81 |
+| binary tree depth 8, same | 511 | 4.72 | 10.6 | 4.83 |
+| binary tree depth 10, same | 2047 | 8.59 | 26.5 | 8.73 |
+| dumbbell $m=20$, $L=5$, one clique at 1 | 45 | 10.0 | 30.4 | 10.0 |
+| broom $L=100$, $M=100$, all bristles at 1 | 200 | 9.9 | 43.5 | 3.7 |
+
+Entries are $\mathbb E\tau_{p_1}/\mathbb E\tau_{p_2}$.
+
+[heuristic] On a double star the information crosses the bridge at rate $\asymp a^{-1/(p-1)}$ per hub update, since a hub
+of degree $a+1$ moves a fraction $\approx1/(1+a^{1/(p-1)})$ of the gap toward its single far neighbour. This predicts a
+reverse ratio $\asymp a^{1/(p_1-1)-1/(p_2-1)}$: $a^{1/2}$ for $(2,3)$ (observed growth factors $2.05$ and $2.15$ per factor
+4, i.e. exponent $0.52$–$0.55$) and $a^{8/9}$ for $(2,10)$ (observed exponent $0.69$–$0.76$ and increasing).
+REVERSE_15_4
 
 ### 4.5 What the numerics do not show
 
 * They do not prove unboundedness. For $(2,3,\cdot)$ and $(1.5,4,\frac14)$ the broom data cover $n\le6.4\cdot10^4$ (or
   $1.6\cdot10^4$) with a few dozen runs at the largest sizes. The power-law fits have acceptable $\chi^2$, but the exponents
   are effective exponents over 2.5 decades.
-* For $(2,10,\frac14)$ both families grow slowly (ratio $\approx17$–$18$ at the largest sizes), and the data cannot separate
-  $\ln n$ growth, a small power, or eventual saturation.
+* For $(2,10,\frac14)$ both families grow slowly: broom $17.5\to24.6$ over $n=6.4\cdot10^4\to10^6$ (6–24 runs per point),
+  broadcast tree $18.3\pm1.1$ at $n=5.1\cdot10^5$. The data cannot separate $\ln n$ growth from a small power. For the
+  broom, the slow but steady rise of $\mathbb E\tau_{10}/N$ (local exponent $\approx0.24$, close to the heuristic $2/9$)
+  argues against saturation.
 * Broadcast tree at fixed $(K,A)$: the observed $\ln M$ law must break down at very large $M$ (§4.2). The data only show
   that no breakdown occurs up to $M=10^4$.
 * Broom with hub$_0=0$: the $p_2$ time distribution is bimodal and heavy-tailed, so the means at $n\ge16000$ (16–60 runs)
@@ -339,7 +395,7 @@ REVERSE_TEXT
 ### 4.6 Notes for the theory roles
 
 * Broom, $(2,3,\frac14)$: $\mathbb E\tau_3/N$ grows with fitted exponent $0.93$ (hub$_0=\rho$). This supports constructor A's
-  conjecture that the ratio is $\asymp n/\ln n$, against the proved $\sqrt n/\ln n$.
+  conjecture that the ratio is $\asymp n/\ln n$; Theorem B proves $\gtrsim\sqrt n/\ln n$.
 * For $p_1<2$, the "sticky" behaviour of the $p_1$-mean at existing clusters can break the $p_1$ side of a construction
   (§4.1). A proof of the general case (§3.7 of `constructor_A.md`) should start the hub at 0 (or below the $p_1$ lock)
   when $p_1<2$.

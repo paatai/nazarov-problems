@@ -1,0 +1,133 @@
+"""Computer-assisted proof of the bridge ("skeleton loop") configuration for every entire f with
+    sup_{|z|<=3.5} |f(z) - g(z)| <= EPS,    g(z) = z e^z,    EPS = 1e-7.
+f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2.5 (Cauchy, radius 1); all checked sets lie in
+|z| <= 2.5 (asserted).  Checks (constructor_B.md, Section 5):
+ (Q)  Q_s = [s-dx, s+dx] x [-dy, dy], s = (1-sqrt5)/2:  Re w < -1 on Q_s;  U_y > 0 on top, U_y < 0 on bottom,
+      U_x > 0 on left, U_x < 0 on right.
+ (W)  W1 (from top-left corner): <grad U, n_right> > 0;  W2 (from top-right corner): <grad U, n_left> > 0.
+ (M)  D_m = closed disk |z - m0| <= rm, m0 = (1+sqrt5)/2 (float):  |w| < 1 on D_m;  <grad U, e^{i phi}> < 0 on the circle.
+ (T)  grad U != 0 on a cover of T_a \\ int D_m, T_a bounded by the top side of Q_s, W2, the circle, W1.
+Usage: python3 verify_B.py"""
+import time
+import numpy as np
+from flint import arb, acb
+from ivlib import Model, cbox, check_box_adaptive, check_segment, check_arc, selftest
+from verify_D import cell_meets_poly, segments_simple
+import design_B as DB
+
+EPS = 1e-7
+DX, DY, TH, RM = 0.05, 0.05, 0.3, 0.4
+
+
+def decimate(W, k=4):
+    idx = list(range(0, len(W), k))
+    if idx[-1] != len(W) - 1:
+        idx.append(len(W) - 1)
+    return W[idx].copy()
+
+
+def main():
+    t0 = time.time()
+    assert selftest()
+    M = Model([arb(0), arb(1)], [arb(0), arb(1)], EPS, EPS, 2 * EPS)
+    s0, m0 = DB.S, DB.MX
+    W1f, ok1, W2f, ok2 = DB.walls(TH, DX, DY, RM)
+    assert ok1 and ok2
+    W1, W2 = decimate(W1f), decimate(W2f)
+    W1[0] = s0 - DX + 1j * DY
+    W2[0] = s0 + DX + 1j * DY
+    np.savetxt("../scratch_B/verify_B_W1.txt", np.c_[W1.real, W1.imag], fmt="%.17g")
+    np.savetxt("../scratch_B/verify_B_W2.txt", np.c_[W2.real, W2.imag], fmt="%.17g")
+    assert np.abs(W1).max() < 2.5 and np.abs(W2).max() < 2.5 and m0 + RM < 2.5
+    assert W1.imag.min() >= DY - 1e-15 and W2.imag.min() >= DY - 1e-15
+    assert segments_simple(W1) and segments_simple(W2)
+    print("s0=%.12f m0=%.12f  W1: %d vertices end %s ; W2: %d vertices end %s" % (s0, m0, len(W1), W1[-1], len(W2), W2[-1]))
+    st = {}
+    allok = True
+
+    # (Q)
+    ok = check_box_adaptive(lambda z: bool(M.w(z).real < -1), s0 - DX, s0 + DX, -DY, DY, maxdepth=10, stats=st)
+    okt = check_segment(lambda z: bool(M.grad(z)[1] > 0), s0 - DX + 1j * DY, s0 + DX + 1j * DY, stats=st)
+    okb = check_segment(lambda z: bool(M.grad(z)[1] < 0), s0 - DX - 1j * DY, s0 + DX - 1j * DY, stats=st)
+    okl = check_segment(lambda z: bool(M.grad(z)[0] > 0), s0 - DX - 1j * DY, s0 - DX + 1j * DY, stats=st)
+    okr = check_segment(lambda z: bool(M.grad(z)[0] < 0), s0 + DX - 1j * DY, s0 + DX + 1j * DY, stats=st)
+    print("(Q) Re w<-1: %s top U_y>0: %s bottom U_y<0: %s left U_x>0: %s right U_x<0: %s" % (ok, okt, okb, okl, okr))
+    allok &= ok and okt and okb and okl and okr
+
+    # (W) ascending inflow
+    def pred(nvec):
+        nx, ny = arb(nvec.real), arb(nvec.imag)
+
+        def p(z):
+            ux, uy = M.grad(z)
+            return bool(ux * nx + uy * ny > 0)
+        return p
+    okW = True
+    for k in range(len(W1) - 1):
+        d = W1[k + 1] - W1[k]
+        okW &= check_segment(pred(-1j * d), W1[k], W1[k + 1], stats=st)
+    for k in range(len(W2) - 1):
+        d = W2[k + 1] - W2[k]
+        okW &= check_segment(pred(1j * d), W2[k], W2[k + 1], stats=st)
+    print("(W) ascending inflow on W1, W2: %s" % okW)
+    allok &= okW
+
+    # (M) max disk
+    okM1 = check_arc(lambda z, e: bool(M.grad(z)[0] * e.real + M.grad(z)[1] * e.imag < 0), m0, RM, 0.0, 2 * np.pi, stats=st)
+    okM2 = True
+    n = 16
+    hs = 2 * RM / n
+    for i in range(n):
+        for j in range(n):
+            x0, y0 = m0 - RM + i * hs, -RM + j * hs
+            cx = min(max(m0, x0), x0 + hs)
+            cy = min(max(0.0, y0), y0 + hs)
+            if (cx - m0) ** 2 + cy ** 2 > RM ** 2:
+                continue
+            okM2 &= check_box_adaptive(lambda z: bool(abs(M.w(z)) < 1), x0, x0 + hs, y0, y0 + hs, maxdepth=8, stats=st)
+    print("(M) inward grad on circle: %s   |w|<1 on disk: %s" % (okM1, okM2))
+    allok &= okM1 and okM2
+
+    # (T) cover of T_a minus int D_m
+    ph2 = np.angle(W2[-1] - m0)
+    ph1 = np.angle(W1[-1] - m0)
+    assert ph2 > ph1
+    arc = m0 + RM * np.exp(1j * np.linspace(ph2, ph1, 30))
+    poly = np.concatenate([W2, arc[1:-1], W1[::-1]])
+    okT, nc = cover(M, poly, m0, st)
+    print("(T) grad U != 0 on cover of T_a minus disk: %s (%d top cells)" % (okT, nc))
+    allok &= okT
+    print("total boxes %d ; failures %s" % (st['n'], st.get('fail', [])[:5]))
+    print("ALL CHECKS PASSED" if allok else "SOME CHECK FAILED")
+    print("time %.1f s" % (time.time() - t0))
+    return allok
+
+
+def cover(M, poly, m0, st, h=0.02):
+    y00 = DY
+    xmin, xmax = poly.real.min(), poly.real.max()
+    ymax = poly.imag.max()
+    i0 = int(np.floor(xmin / h))
+    i1 = int(np.ceil(xmax / h))
+    nyc = int(np.ceil((ymax - y00) / h))
+
+    def pr(z):
+        ux, uy = M.grad(z)
+        return bool(ux < 0) or bool(ux > 0) or bool(uy < 0) or bool(uy > 0)
+    ok = True
+    nc = 0
+    for i in range(i0, i1):
+        for j in range(nyc):
+            x0, x1 = i * h, (i + 1) * h
+            y0, y1 = y00 + j * h, y00 + (j + 1) * h
+            if all(abs(c - m0) < RM for c in (x0 + 1j * y0, x1 + 1j * y0, x0 + 1j * y1, x1 + 1j * y1)):
+                continue
+            if not cell_meets_poly(x0, x1, y0, y1, poly):
+                continue
+            nc += 1
+            ok &= check_box_adaptive(pr, x0, x1, y0, y1, maxdepth=12, stats=st)
+    return ok, nc
+
+
+if __name__ == "__main__":
+    main()

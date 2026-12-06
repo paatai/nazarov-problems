@@ -60,15 +60,15 @@ If $0<D<1$, then for every $\theta$ there is a unique $t(\theta)$ with $\vol_2(W
 \[
 K^D=\bigcap_{\theta\in\R}W^-(\theta,t(\theta)).
 \]
-It ``can be viewed as the set of points that stay above the water level when a solid with shape $K$ of uniform density $D$ floats in any orientation'', and $K^D=\emptyset$ for $D\in(\frac12,1)$ \cite[p.~93]{ANRSY}. In terms of the cut-off area $\delta=D\vol_2(K)$ one writes $K_\delta=K^D$; for convex $K$ this is the convex floating body of Sch\"utt and Werner \cite{SW90}, see also \cite{BL88}. Since affine bijections $A$ preserve ratios of areas, $(AK)^D=A(K^D)$. As $B^D$ is a disk concentric with the unit disk $B=\{|x|\le1\}$, every ellipse is homothetic to each of its nonempty convex bodies of flotation.
+It ``can be viewed as the set of points that stay above the water level when a solid with shape $K$ of uniform density $D$ floats in any orientation'', and $K^D=\emptyset$ for $D\in(\frac12,1)$ \cite[p.~93]{ANRSY}. In terms of the cut-off area $\delta=D\vol_2(K)$ one writes $K_\delta=K^D$; for convex $K$ this is the convex floating body of Sch\"utt and Werner \cite{SW90}, see also \cite{BL88}. Since affine bijections $A$ preserve ratios of areas, $(AK)^D=A(K^D)$. As $B^D$ is a disk concentric with the unit disk $B=\{|x|\le1\}$, every ellipse is homothetic to each of its convex bodies of flotation with $D<\frac12$.
 
-In the words of \cite[p.~94]{ANRSY}, ``The homothety conjecture in $\R^2$ says that if a convex body is homothetic to one of its convex bodies of flotation, then it is an ellipse''; the question goes back to Sch\"utt and Werner \cite{SW94}, who formulated it in all dimensions, with ellipsoids. Positive results are known for small cut-off areas: Sch\"utt and Werner \cite{SW94} proved that $K$ is an ellipsoid if $K_{\delta_k}$ is homothetic to $K$, with a common center of homothety, along a sequence $\delta_k\to0$; Stancu \cite{St06} proved the conjecture for bodies with boundary of class $C^{\ge4}$ and sufficiently small $\delta$; and Werner and Ye \cite{WY11} proved it for every convex body and $\delta\le\delta(K)$, and for the unit balls of $\ell_p^n$ and all $\delta$. In \cite{ANRSY} it is shown that in the plane the conjecture holds for origin-symmetric bodies close to the disk \cite[Theorem~1.1, p.~94]{ANRSY}, but fails in general:
+In the words of \cite[p.~94]{ANRSY}, ``The homothety conjecture in $\R^2$ says that if a convex body is homothetic to one of its convex bodies of flotation, then it is an ellipse''; the question goes back to Sch\"utt and Werner \cite{SW94}, and in higher dimensions ellipses are replaced by ellipsoids. Positive results are known for small cut-off areas: Sch\"utt and Werner \cite{SW94} proved that $K$ is an ellipsoid if $K_{\delta_k}$ is homothetic to $K$, with a common center of homothety, along a sequence $\delta_k\to0$; Stancu \cite{St06} proved the conjecture for bodies with boundary of class $C^{\ge4}$ and sufficiently small $\delta$; and Werner and Ye \cite{WY11} proved it for every convex body and $\delta\le\delta(K)$, and for the unit balls of $\ell_p^n$ and all $\delta$. In \cite{ANRSY} it is shown that in the plane the conjecture holds for origin-symmetric bodies close to the disk \cite[Theorem~1.1, p.~94]{ANRSY}, but fails in general:
 
 \begin{quote}
 \cite[Theorem~1.2, p.~94]{ANRSY}. \emph{The equation $K^D=\lambda K$ has infinitely many affinely non-equivalent asymmetric convex solutions $K\subset\R^2$. Moreover, these solutions can be chosen as small perturbations of the unit disk with the corresponding densities $D$ and homothety coefficients $\lambda$ accumulating at $\frac12$ and $0$, respectively.}
 \end{quote}
 
-\subsection{The construction of \cite[\S4]{ANRSY} and the question}
+\subsection{The construction of \texorpdfstring{\cite[\S4]{ANRSY}}{[ANRSY, Section 4]} and the question}
 For a star-shaped body with continuous radial function $\rho$, write $\rho_\delta$ for the radial function of its convex body of flotation with cut-off area $\delta$. The homothety condition $K_\delta=\lambda K$ becomes $\lambda\rho-\rho_\delta=0$, and the disk solves it with $\lambda=\cos\alpha$ and $\delta=\delta(\alpha)=\alpha-\sin\alpha\cos\alpha$, the area cut off from $B$ by a chord spanning an arc of length $2\alpha$ \cite[p.~94]{ANRSY}. The map $\rho\mapsto\rho_{\delta(\alpha)}$ is quasi-differentiable at $\rho\equiv1$ with quasi-differential $T_\alpha f(\theta)=\frac{1}{2\sin\alpha}\int_{\theta-\alpha}^{\theta+\alpha}f$ \cite[Lemma~2.3]{ANRSY}, which multiplies $\cos k\theta$ by $\frac{\sin k\alpha}{k\sin\alpha}$. For $l=4k+1\ge5$, the authors of \cite{ANRSY} restrict to radial functions with the symmetries of the regular $l$-gon and take $\alpha$ close to the angle $\alpha_l$ at which the multiplier $\mu_l(\alpha)=\cos\alpha-\frac{\sin l\alpha}{l\sin\alpha}$ of the linearization changes sign. Following the scheme of Crandall and Rabinowitz \cite[Theorem~3.2]{CR73}, a contraction argument solves all equations except the one at frequency $l$. This produces, for small $s\ge0$ and $\alpha$ near $\alpha_l$, radial functions $\rho_{s,\alpha}=1+s\cos l\theta+\varphi_{s,\alpha}$ with
 \[
 \cos\alpha\,\rho_{s,\alpha}-(\rho_{s,\alpha})_{\delta(\alpha)}=\cE(s,\alpha)\cos l\theta,\qquad \cE(s,\alpha)=\mu_l(\alpha)s+O(s^{3/2}),
@@ -80,7 +80,7 @@ and the intermediate value theorem gives $\alpha(s)$ with $\cE(s,\alpha(s))=0$. 
 \end{quote}
 
 \subsection{Main result}
-We answer this question affirmatively. The notation $J_0$, $\cE$, $\varphi_{s,\alpha}$ is recalled in Section~\ref{sec:ANRSY}; $J_0$ is a fixed closed interval around $\alpha_l$ on which the construction is carried out, and $d_H$ is the Hausdorff distance.
+We answer this question affirmatively. The notation $J_0$, $\cE$, $\varphi_{s,\alpha}$ is recalled in Section~\ref{sec:ANRSY} and made precise in Lemma~\ref{lem:contr}; $J_0$ is a fixed closed interval around $\alpha_l$ on which the construction is carried out, and $d_H$ is the Hausdorff distance.
 
 \begin{theorem}\label{thm:main}
 Let $l=4k+1\ge5$. There are $s_0>0$ and $C<\infty$ such that the following holds.
@@ -117,7 +117,7 @@ Let $\T=\R/2\pi\Z$, let $\nrm{f}=\sup|f|$ be the sup-norm of a function on $\T$,
 \[
 A_\rho(\theta,t)=\vol_2\bigl(K[\rho]\cap W^+(\theta,t)\bigr),
 \]
-and for $0<\delta<\vol_2(K[\rho])$ let $t_\rho(\theta,\delta)$ be the unique $t$ with $A_\rho(\theta,t)=\delta$.\footnote{$A_\rho(\theta,\cdot)$ is continuous and non-increasing; if it were constant on an interval $[t_1,t_2]$ with value in $(0,\vol_2K[\rho])$, the connected open set $\operatorname{int}K[\rho]$ would miss the open strip $\{t_1<\ip{x}{e(\theta)}<t_2\}$ and meet both sides of it.} Put $K[\rho]_\delta=\bigcap_\theta W^-(\theta,t_\rho(\theta,\delta))$ and, when $0\in\operatorname{int}K[\rho]_\delta$ (always the case below), let $\rho_\delta$ be its radial function. With
+and for $0<\delta<\vol_2(K[\rho])$ let $t_\rho(\theta,\delta)$ be the unique $t$ with $A_\rho(\theta,t)=\delta$ \cite[p.~93]{ANRSY}. Put $K[\rho]_\delta=\bigcap_\theta W^-(\theta,t_\rho(\theta,\delta))$ and, when $0\in\operatorname{int}K[\rho]_\delta$ (always the case below), let $\rho_\delta$ be its radial function. With
 \[
 \delta(\alpha)=\alpha-\sin\alpha\cos\alpha,\qquad \alpha\in(0,\tfrac\pi2),\qquad \delta'(\alpha)=2\sin^2\alpha,
 \]
@@ -191,14 +191,14 @@ $\mu_l(\alpha_l)=0$; $\mu_l>0$ on $(\frac\pi2-\frac\pi{2l},\alpha_l)$ and $\mu_l
 \end{lemma}
 
 \begin{proof}
-Substitute $\alpha=\frac\pi2-\frac\beta l$ with $\beta\in(0,\frac\pi2)$. Since $l\equiv1\pmod 4$, $\sin l\alpha=\cos\beta$, so $\mu_l(\alpha)=\psi(\beta)/(l\cos(\beta/l))$ with $\psi(\beta)=\frac l2\sin\frac{2\beta}l-\cos\beta$. Now $\psi(0)=-1$, $\psi(\frac\pi2)>0$ and $\psi'(\beta)=\cos\frac{2\beta}l+\sin\beta>0$, so $\beta_l$ is the unique zero of $\psi$, and the sign pattern follows because $\beta$ decreases as $\alpha$ increases. Differentiating at $\beta_l$ gives $\mu_l'(\alpha_l)=-\psi'(\beta_l)/\cos(\beta_l/l)$. The first expression follows from differentiating $\mu_l$ directly and using $\sin(l\alpha_l)=l\sin\alpha_l\cos\alpha_l$.
+Write $\alpha=\frac\pi2-\frac\beta l$, where $\beta\in(0,\frac\pi2)$. As $l\equiv1$ modulo $4$, we have $\sin l\alpha=\cos\beta$, so $\mu_l(\alpha)=\psi(\beta)/(l\cos(\beta/l))$ with $\psi(\beta)=\frac l2\sin\frac{2\beta}l-\cos\beta$. Now $\psi(0)=-1$, $\psi(\frac\pi2)>0$ and $\psi'(\beta)=\cos\frac{2\beta}l+\sin\beta>0$, so $\beta_l$ is the unique zero of $\psi$, and the sign pattern follows because $\beta$ decreases as $\alpha$ increases. Differentiating at $\beta_l$ gives $\mu_l'(\alpha_l)=-\psi'(\beta_l)/\cos(\beta_l/l)$. The first expression follows from differentiating $\mu_l$ directly and using $\sin(l\alpha_l)=l\sin\alpha_l\cos\alpha_l$.
 \end{proof}
 
 For $l=5$, $\mu_5'(\alpha_5)\approx-1.6526$. The non-vanishing of this derivative is the transversality condition ``$c=c(l)\ne0$'' of \cite[p.~104]{ANRSY}.
 
 \subsection{Two steps in \texorpdfstring{\cite[\S4]{ANRSY}}{[ANRSY, Section 4]} that require proof}\label{ss:gaps}
 
-\emph{(G1) Uniqueness and continuity of $\alpha(s)$.} The intermediate value theorem gives for each small $s$ some zero $\alpha(s)$ of $\cE(s,\cdot)$, but neither its uniqueness nor any continuity of $s\mapsto\alpha(s)$. Without these, the bodies $K_s$ do not form a well-defined family, let alone a continuous one. Uniqueness follows from strict monotonicity of $\cE(s,\cdot)$. This requires the $\alpha$-increment of the remainder $\cE(s,\alpha)-\mu_l(\alpha)s$ to be small compared with the transversality signal $s|\mu_l(\alpha')-\mu_l(\alpha'')|\asymp s|\alpha'-\alpha''|$. Fact~\ref{fact:23} compares two bodies at the \emph{same} cut-off area. Combined with the dilation identity $\rho_{t^2\delta}=t(t^{-1}\rho)_\delta$ \cite[p.~106]{ANRSY}, it bounds the $\alpha$-increment of the remainder only by a quantity of order $(\sqrt s+|\alpha'-\alpha''|^{1/2})|\alpha'-\alpha''|$, which is larger than the signal. We close this gap with Lemmas~\ref{lem:reg} and~\ref{lem:mixed} and Propositions~\ref{prop:lip}--\ref{prop:family}.
+\emph{(G1) Uniqueness and continuity of $\alpha(s)$.} The intermediate value theorem gives for each small $s$ some zero $\alpha(s)$ of $\cE(s,\cdot)$, but neither its uniqueness nor any continuity of $s\mapsto\alpha(s)$. Without these, the bodies $K_s$ do not form a well-defined family, let alone a continuous one. Uniqueness follows from strict monotonicity of $\cE(s,\cdot)$. This requires the $\alpha$-increment of the remainder $\cE(s,\alpha)-\mu_l(\alpha)s$ to be small compared with the transversality signal $s|\mu_l(\alpha')-\mu_l(\alpha'')|\asymp s|\alpha'-\alpha''|$. Fact~\ref{fact:23} compares two bodies at the \emph{same} cut-off area. Combining it with the dilation identity $\rho_{t^2\delta}=t(t^{-1}\rho)_\delta$ \cite[p.~106]{ANRSY} yields for the $\alpha$-increment of the remainder a bound of order $(\sqrt s+|\alpha'-\alpha''|^{1/2})|\alpha'-\alpha''|$, which exceeds the signal. We close this gap with Lemmas~\ref{lem:reg} and~\ref{lem:mixed} and Propositions~\ref{prop:lip}--\ref{prop:family}.
 
 \emph{(G2) The affine step.} The argument of \cite[pp.~107--108]{ANRSY} reads: ``since $K_s$ has the symmetries of the regular $l$-gon, it is centered at the origin and in the isotropic position, so the only chance to map it affinely to another $K_{s'}$ (which is also centered at the origin and in the isotropic position) is to use a combination of rotation and dilation (any other affine transformation will destroy the isotropic position or shift $K_s$ off center, or both).'' Compositions with reflections must also be allowed, since $K_s$ is symmetric with respect to the first coordinate axis. Reflections preserve the frequency ratio as well, so the conclusion is unaffected, but the step needs a proof. Lemma~\ref{lem:sim} supplies it. Lemma~\ref{lem:inv} then replaces the two-sided bound ``between $s/2$ and $2s$'', which separates only parameters differing by a factor larger than $4$, by the exact value $s/(1+m_s)$, $|m_s|\le Cs^{3/2}$. Theorem~\ref{thm:main}(iii) makes this value strictly increasing in $s$.
 
@@ -282,7 +282,7 @@ Let $I=[\alpha_*,\alpha^*]\subset(0,\frac\pi2)$ be a compact interval. There are
 \end{equation}
 \end{lemma}
 
-For comparison, Fact~\ref{fact:23} localizes the minimizing directions only to within $O(\sqrt\Gamma)$. The Lipschitz hypothesis allows localization to within $O(\Gamma)$ (Step~5 below). This is what makes the error in \eqref{eq:mixed} quadratic.
+For comparison, the proof of Fact~\ref{fact:23} localizes the minimizing directions to within $O(\sqrt\Gamma)$ \cite[p.~99]{ANRSY}. Under the Lipschitz hypothesis they are localized to within $O(\Gamma)$ (Step~5 below), and this is what makes the error in \eqref{eq:mixed} quadratic.
 
 \begin{proof}
 If $\Gamma=0$ both sides vanish by \eqref{eq:disk}, so let $\Gamma>0$. Put
@@ -436,19 +436,23 @@ Consequently $(\alpha(s),\varphi_{s,\alpha(s)})$ is the only solution $(\alpha,\
 For $s\in(0,s_0]$ let $\varphi_s=\varphi_{s,\alpha(s)}$, $\rho_s=1+s\cos l\theta+\varphi_s$ and $K_s=K[\rho_s]$; put $\alpha(0)=\alpha_l$, $\rho_0=1$, $K_0=B$, and $R=R_{2\pi/l}$, where $R_\omega$ is the rotation by $\omega$.
 
 \begin{lemma}\label{lem:sim}
+Let $l\ge3$.
 \begin{enumerate}
 \item[(i)] If $G$ is a symmetric $2\times2$ matrix with $R_\omega^{\mathsf T}GR_\omega=G$ for some $\omega\notin\pi\Z$, then $G=cI$.
-\item[(ii)] Let $l\ge3$ and let $K_1,K_2\subset\R^2$ be bodies with $RK_j=K_j$. If $Tx=Mx+b$ is an affine bijection with $T(K_1)=K_2$, then $b=0$ and $M=\lambda U$ with $\lambda>0$ and $U\in O(2)$.
+\item[(ii)] If $K$ is a body with $RK=K$, then its centroid $g(K)$ is $0$ and its inertia matrix $\Theta(K)=\int_Kyy^{\mathsf T}\,dy$ is a positive multiple of $I$.
+\item[(iii)] If $K_1,K_2$ are bodies with $RK_j=K_j$ and $Tx=Mx+b$ is an affine bijection with $T(K_1)=K_2$, then $b=0$ and $M=\lambda U$ with $\lambda>0$ and $U\in O(2)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 (i) Write $G=cI+N$ with $N=\begin{pmatrix}p&q\\q&-p\end{pmatrix}$. For $z=x_1+ix_2$ we have $x^{\mathsf T}Nx=\operatorname{Re}((p-iq)z^2)$, and $R_\omega$ multiplies $z$ by $e^{i\omega}$. Invariance gives $\operatorname{Re}((p-iq)(e^{2i\omega}-1)z^2)=0$ for all $z$, so $p=q=0$ because $e^{2i\omega}\ne1$.
 
-(ii) The centroid $g(K)$ of a body satisfies $g(TK)=Tg(K)$. Since $Rg(K_j)=g(K_j)$ and $R-I$ is invertible, $g(K_j)=0$; hence $b=T(0)=0$. Let $\Theta(K)=\int_Kyy^{\mathsf T}\,dy$, which is positive definite. Then $\Theta(RK)=R\Theta(K)R^{\mathsf T}$, so by (i) with $\omega=2\pi/l\notin\pi\Z$ we get $\Theta(K_j)=\vartheta_jI$ with $\vartheta_j>0$. From $\Theta(MK_1)=|\det M|\,M\Theta(K_1)M^{\mathsf T}$ we get $MM^{\mathsf T}=\frac{\vartheta_2}{\vartheta_1|\det M|}I$, that is, $M=\lambda U$.
+(ii) Since $g(RK)=Rg(K)$, we get $Rg(K)=g(K)$, and $R-I$ is invertible, so $g(K)=0$. The matrix $\Theta(K)$ is positive definite and $\Theta(RK)=R\Theta(K)R^{\mathsf T}$, so $R^{\mathsf T}\Theta(K)R=\Theta(K)$, and (i) with $\omega=2\pi/l\notin\pi\Z$ applies.
+
+(iii) By (ii) and $g(TK_1)=Tg(K_1)$ we get $b=T(0)=g(K_2)=0$, and $\Theta(K_j)=\vartheta_jI$ with $\vartheta_j>0$. From $\Theta(MK_1)=|\det M|\,M\Theta(K_1)M^{\mathsf T}$ we get $MM^{\mathsf T}=\frac{\vartheta_2}{\vartheta_1|\det M|}I$, that is, $M=\lambda U$.
 \end{proof}
 
-Thus every $R$-invariant body is ``centered at the origin and in the isotropic position'' \cite[pp.~101 and~107]{ANRSY}, and the affine maps between such bodies are exactly the linear similarities; this justifies (G2).
+Thus every $R$-invariant body is ``centered at the origin and in the isotropic position'' \cite[pp.~101 and~107]{ANRSY}, and the affine maps between two such bodies are linear similarities; this settles (G2).
 
 \begin{proposition}\label{prop:family}
 After decreasing $s_0$ if necessary, the following hold.
@@ -508,13 +512,13 @@ for small $s_0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:continuum}]
-Part (i) is Proposition~\ref{prop:unique}(c) together with Proposition~\ref{prop:family}(c); by the remark after Lemma~\ref{lem:contr}, the fixed points and the function $\cE$ are those of \cite[\S4]{ANRSY}, and by Proposition~\ref{prop:unique}(c) the zero $\alpha(s)$ found there by the intermediate value theorem in a neighborhood of $\alpha_l$ contained in $J_0$ is our $\alpha(s)$. Part (ii) is Proposition~\ref{prop:family}(c),(d), and part (iii) is Proposition~\ref{prop:family}(a),(b),(e). For (iv), suppose that $T(K_s)=K_{s'}$ for an affine bijection $T$. Both bodies are $R$-invariant and $l\ge5$, so $T$ is a linear similarity by Lemma~\ref{lem:sim}(ii), and $N_l(K_s)=N_l(K_{s'})$ by Lemma~\ref{lem:inv}(a); by Lemma~\ref{lem:inv}(c), $s=s'$.
+Part (i) is Proposition~\ref{prop:unique}(c) together with Proposition~\ref{prop:family}(c); by the remark after Lemma~\ref{lem:contr}, the fixed points and the function $\cE$ are those of \cite[\S4]{ANRSY}, and by Proposition~\ref{prop:unique}(c) the zero $\alpha(s)$ found there by the intermediate value theorem in a neighborhood of $\alpha_l$ contained in $J_0$ is our $\alpha(s)$. Part (ii) is Proposition~\ref{prop:family}(c),(d), and part (iii) is Proposition~\ref{prop:family}(a),(b),(e). For (iv), suppose that $T(K_s)=K_{s'}$ for an affine bijection $T$. Both bodies are $R$-invariant and $l\ge5$, so $T$ is a linear similarity by Lemma~\ref{lem:sim}(iii), and $N_l(K_s)=N_l(K_{s'})$ by Lemma~\ref{lem:inv}(a); by Lemma~\ref{lem:inv}(c), $s=s'$.
 
 For the corollary, the curve is Lipschitz by (iii) and meets each affine class at most once by (iv), so its points represent continuum many classes; there are at most continuum many classes of planar convex bodies. Finally $\lambda_s=\cos\alpha(s)\to\cos\alpha_l$ and $D_s\to\delta(\alpha_l)/\pi$ by (iii), since $\vol_2(K_s)\to\pi$; for $l=5$, $\cos\alpha_5\approx0.14858$ and $\delta(\alpha_5)/\pi\approx0.40576$.
 \end{proof}
 
 \begin{remark}\label{rem:alt}
-Given Theorem~\ref{thm:main}(iii), part (iv) also follows without Lemma~\ref{lem:inv}(c). If $s''<s'$ and $T(K_{s''})=K_{s'}$, then $T=\lambda U$ by Lemma~\ref{lem:sim}, so $\rho_{s'}(\theta)=\lambda\rho_{s''}(\theta-\psi)$ for some $\psi$; in the case of a reflection this uses that $\rho_{s''}$ is even. Comparing the $l$-th Fourier coefficients gives $s'/2=\lambda e^{-il\psi}s''/2$, so $e^{-il\psi}=1$. Then $\rho_{s''}(\cdot-\psi)=\rho_{s''}$ and $\rho_{s'}=(s'/s'')\rho_{s''}$. Hence
+Given Theorem~\ref{thm:main}(iii), part (iv) also follows without Lemma~\ref{lem:inv}(c). If $s''<s'$ and $T(K_{s''})=K_{s'}$, then $T=\lambda U$ by Lemma~\ref{lem:sim}(iii), so $\rho_{s'}(\theta)=\lambda\rho_{s''}(\theta-\psi)$ for some $\psi$; in the case of a reflection this uses that $\rho_{s''}$ is even. Comparing the $l$-th Fourier coefficients gives $s'/2=\lambda e^{-il\psi}s''/2$, so $e^{-il\psi}=1$. Then $\rho_{s''}(\cdot-\psi)=\rho_{s''}$ and $\rho_{s'}=(s'/s'')\rho_{s''}$. Hence
 \[
 \nrm{\rho_{s'}-\rho_{s''}}=\Bigl(\frac{s'}{s''}-1\Bigr)\nrm{\rho_{s''}}\ge\frac{s'-s''}{2s''},
 \]
@@ -526,7 +530,7 @@ which contradicts $\nrm{\rho_{s'}-\rho_{s''}}\le2(s'-s'')$ when $s''<\frac14$.
 \subsection{A topological argument without uniqueness}\label{ss:topo}
 The weaker conclusion that the construction of \cite[\S4]{ANRSY} produces bodies in continuum many affine classes can be reached without Lemma~\ref{lem:mixed}, by a topological argument in the spirit of global bifurcation theory \cite{Ra71}. We outline it; each step can be completed with the estimates above.
 
-\emph{Joint continuity.} The map $(s,\alpha)\mapsto\varphi_{s,\alpha}$, and hence $\cE$, is continuous on $[0,s_1]\times J_0$. By \eqref{eq:param} and \eqref{eq:quasi}, it suffices that $\nrm{F_{\alpha'}(\rho)-F_{\alpha''}(\rho)}\le C|\alpha'-\alpha''|$ for $\rho\in C_l$ with $\nrm{\rho-1}\le\gamma_0/2$. This follows from the dilation identity $\rho_{t^2\delta}=t(t^{-1}\rho)_\delta$, as in \cite[p.~106]{ANRSY}, which gives
+\emph{Joint continuity.} The map $(s,\alpha)\mapsto\varphi_{s,\alpha}$, and hence $\cE$, is continuous on $[0,s_1]\times J_0$. By \eqref{eq:param} and \eqref{eq:quasi}, it suffices that $\nrm{F_{\alpha'}(\rho)-F_{\alpha''}(\rho)}\le C|\alpha'-\alpha''|$ for $\rho\in C_l$ with $\nrm{\rho-1}\le s_1+r_1$ (recall $s_1+r_1<\gamma_0$). This follows from the dilation identity $\rho_{t^2\delta}=t(t^{-1}\rho)_\delta$, as in \cite[p.~106]{ANRSY}, which gives
 \[
 \rho_{[\alpha']}-\rho_{[\alpha'']}=(t-1)(t^{-1}\rho)_{\delta''}+\bigl[(t^{-1}\rho)_{\delta''}-\rho_{\delta''}\bigr],\qquad t=(\delta'/\delta'')^{1/2}.
 \]
@@ -538,14 +542,14 @@ g=\frac{\operatorname{dist}(\cdot,M_1)-\operatorname{dist}(\cdot,M_2)}{\operator
 \]
 is continuous on $Q$, equal to $-1$ on $M_1$ and to $1$ on $M_2$. The Poincar\'e--Miranda theorem \cite{Mi40,Ku97} applied to $(g,-f)$ gives $z$ with $g(z)=0=f(z)$. But then $z\in Z\subset M_1\cup M_2$ and $|g(z)|=1$, a contradiction.
 
-\emph{Counting.} Let $0<s'<s_*$ with $2s'\le s_*$, where $s_*>0$ is small, and $Q=[s',2s']\times[\alpha_l-\eta,\alpha_l+\eta]$. By Proposition~\ref{prop:lip}(e) and Lemma~\ref{lem:transv}, $f(\alpha,s)=\cE(s,\alpha)$, viewed on $Q$ with $\alpha$ as the second coordinate, has the signs required in the crossing lemma. So there is a connected set $\mathcal C$ of zeros of $\cE$ meeting $s=s'$ and $s=2s'$. For every zero $(s,\alpha)$ with $s>0$, the proof of Proposition~\ref{prop:family}(c),(d) shows that $K_{s,\alpha}=K[\rho_{s,\alpha}]$ is a convex non-elliptic body with $(K_{s,\alpha})_{\delta(\alpha)}=\cos\alpha\,K_{s,\alpha}$, and the proof of Lemma~\ref{lem:inv}(b) gives $N_l(K_{s,\alpha})=s/(1+m_{s,\alpha})$ with $m_{s,\alpha}=\frac1{2\pi}\int_\T\varphi_{s,\alpha}$ and $|m_{s,\alpha}|\le2L_1s^{3/2}$. This is continuous on $\mathcal C$, so it takes all values between $s'/(1-\varepsilon)$ and $2s'/(1+\varepsilon)$, where $\varepsilon=2L_1s_*^{3/2}$. By Lemmas~\ref{lem:sim} and~\ref{lem:inv}(a), bodies with different values of $N_l$ are not affinely equivalent, which gives continuum many affine classes.
+\emph{Counting.} Let $0<s'<s_*$ with $2s'\le s_*$, where $s_*>0$ is small, and $Q=[s',2s']\times[\alpha_l-\eta,\alpha_l+\eta]$. By Proposition~\ref{prop:lip}(e) and Lemma~\ref{lem:transv}, $f(s,\alpha)=\cE(s,\alpha)$ has on $Q$ the signs required in the crossing lemma. So there is a connected set $\mathcal C$ of zeros of $\cE$ meeting $s=s'$ and $s=2s'$. For every zero $(s,\alpha)$ with $s>0$, the proof of Proposition~\ref{prop:family}(c),(d) shows that $K_{s,\alpha}=K[\rho_{s,\alpha}]$ is a convex non-elliptic body with $(K_{s,\alpha})_{\delta(\alpha)}=\cos\alpha\,K_{s,\alpha}$, and the proof of Lemma~\ref{lem:inv}(b) gives $N_l(K_{s,\alpha})=s/(1+m_{s,\alpha})$ with $m_{s,\alpha}=\frac1{2\pi}\int_\T\varphi_{s,\alpha}$ and $|m_{s,\alpha}|\le2L_1s^{3/2}$. This is continuous on $\mathcal C$, so it takes all values between $s'/(1-\varepsilon)$ and $2s'/(1+\varepsilon)$, where $\varepsilon=2L_1s_*^{3/2}$. By Lemmas~\ref{lem:sim}(iii) and~\ref{lem:inv}(a), bodies with different values of $N_l$ are not affinely equivalent, which gives continuum many affine classes.
 
 This route gives neither a parametrization by $s$ nor non-equivalence for distinct $s$: a priori the zero set of $\cE$ might contain several sheets or vertical segments. Applying the crossing lemma to $\cE(s,\alpha)/s$, which extends continuously by $\mu_l(\alpha)$ to $s=0$, and using a boundary-bumping argument, one also obtains a connected set of zeros whose closure contains $(0,\alpha_l)$, along which $N_l$ takes all values in an interval $(0,r_*]$. Within the zero set, two bodies $K_{s,\alpha}$ and $K_{\tilde s,\tilde\alpha}$ are affinely equivalent only if $\rho_{\tilde s,\tilde\alpha}=(\tilde s/s)\rho_{s,\alpha}$, by the argument of Remark~\ref{rem:alt}. Theorem~\ref{thm:main} rules out all of these possibilities.
 
 \subsection{Further remarks}
-(1) Lemma~\ref{lem:mixed} is the only point where the dependence on the cut-off area is analyzed beyond \cite{ANRSY}. Lipschitz regularity enters through Lemma~\ref{lem:reg}, which is a consequence of the convexity of floating bodies and the identity \eqref{eq:fixedid}. Alternatively, one can compare $K[\rho_{s,\alpha}]$ with the smooth body $K[1+s\cos l\theta]$, at the cost of a longer computation.
+(1) Lemma~\ref{lem:mixed} is the only point where the dependence on the cut-off area is analyzed beyond \cite{ANRSY}. The Lipschitz regularity it needs comes from Lemma~\ref{lem:reg}, a consequence of the convexity of floating bodies and the identity \eqref{eq:fixedid}. Alternatively, the bound for $\Mf$ in the proof of Proposition~\ref{prop:lip}(a) can be obtained by comparing $K[\rho_{s,\alpha}]$ with the smooth body $K[1+s\cos l\theta]$, at the cost of a longer computation.
 
-(2) We have not proved that $\alpha(s)$ or $\rho_s$ is differentiable in $s$, we have not estimated $s_0$, and we have not considered uniformity in $l$. Numerical computations for $l=5$, which are not used anywhere in the proofs, indicate that $\alpha(s)-\alpha_5\approx34.3\,s^2$ and $m_s\approx0.45\,s^2$ for small $s$. This is consistent with the symmetry $\rho_{s,\alpha}(\theta+\pi/l)=\rho_{-s,\alpha}(\theta)$ of the construction, which forces $\alpha(-s)=\alpha(s)$ when both are defined.
+(2) We have not proved that $\alpha(s)$ or $\rho_s$ is differentiable in $s$, we have not estimated $s_0$, and we have not considered uniformity in $l$. Numerical computations for $l=5$, which are not used anywhere in the proofs, indicate that $\alpha(s)-\alpha_5\approx34.3\,s^2$ and $m_s\approx0.45\,s^2$ for small $s$. Evenness in $s$ is expected: the same construction with $s$ replaced by $-s$ gives $\rho_{-s,\alpha}(\theta)=\rho_{s,\alpha}(\theta+\pi/l)$ and $\cE(-s,\alpha)=-\cE(s,\alpha)$, because rotation by $\pi/l$ commutes with $F_\alpha$, $S_\alpha$ and $P$ and changes the sign of $\Pi_l$.
 
 \subsection*{Acknowledgments}
 The question answered here was posed in \cite[p.~108]{ANRSY}.
@@ -555,7 +559,7 @@ This work was done with Grok Bot and Cursor agents.
 \begin{thebibliography}{ANRSY}
 
 \bibitem[ANRSY]{ANRSY}
-M.~A. Alfonseca, F. Nazarov, D. Ryabogin, A. Stancu, and V. Yaskin, \emph{Two results on the homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, \url{https://doi.org/10.33044/revuma.5089}.
+M.~A. Alfonseca, F. Nazarov, D. Ryabogin, A. Stancu, and V. Yaskin, \emph{Two results on the homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, \href{https://doi.org/10.33044/revuma.5089}{doi:10.33044/revuma.5089}.
 
 \bibitem[BL]{BL88}
 I. B\'ar\'any and D.~G. Larman, \emph{Convex bodies, economic cap coverings, random polytopes}, Mathematika \textbf{35} (1988), no.~2, 274--291.
@@ -581,11 +585,11 @@ C. Sch\"utt and E. Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \te
 \bibitem[St]{St06}
 A. Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), no.~5, 839--846.
 
-\bibitem[Wh]{Wh58}
-G.~T. Whyburn, \emph{Topological Analysis}, Princeton Mathematical Series, No.~23, Princeton University Press, Princeton, NJ, 1958.
-
 \bibitem[WY]{WY11}
 E.~M. Werner and D. Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011), no.~1, 1--20.
+
+\bibitem[Wh]{Wh58}
+G.~T. Whyburn, \emph{Topological Analysis}, Princeton Math. Ser., No.~23, Princeton Univ. Press, Princeton, NJ, 1958.
 
 \end{thebibliography}
 

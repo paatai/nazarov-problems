@@ -35,7 +35,7 @@ print("P5.5(a) alpha formula:", sp.simplify(sp.log(alpha_int) - sp.log(alpha_cla
 t_int = sp.integrate(sp.exp(lp) / (d0_p**2 * sp.exp(2 * kap_p * (lp + 1))), (lp, l, -1))
 tp_claim = sp.exp(-1) / (nu * d0_p**2)
 tm_claim = sp.exp(-2 * kap_p) / (nu * d0_p**2) * sp.exp(nu * l)
-print("        t' - t(l) formula:", sp.simplify(tp_claim - t_int - tm_claim) == 0)
+print("        t' - t(l) formula (kappa<1/2, numeric subs):", all(abs(sp.N((tp_claim - t_int - tm_claim).subs({kap_p: kv, d0_p: sp.Rational(1, 16), l: lv}), 30)) < 1e-25 for kv in [sp.Rational(1, 3), sp.Rational(4, 9)] for lv in [-1, -5, -40]))
 psi = sp.Function('psi')
 w = (u - l) / delta
 X = alpha_claim * psi(w)
@@ -75,9 +75,10 @@ def vecs(L_rel, dd, kap, v):
     return xh, k
 
 
-def opnorm_diff(L1, L2, kap, dl):
-    d1, d2 = dl(L1), dl(L2)
-    D = L1 - L2
+def opnorm_diff(L1, D, kap, dl):
+    """||P(l1) - P(l1 - D)||; the shift D is passed directly (l1 - D would lose D to rounding when |l1| is large)"""
+    d1 = dl(L1)
+    d2 = d1 * np.exp(-kap * D)
     if D > d1 + d2:                 # disjoint supports: orthogonal pieces
         _, k1 = vecs(0, d1, kap, np.linspace(-d1, d1, 20001))
         _, k2 = vecs(0, d2, kap, np.linspace(-d2, d2, 20001))
@@ -109,7 +110,7 @@ for beta in [0.5, 0.8]:
     lips = []
     for L in [-1.5, -5, -20, -60, -120]:
         dd = dl(L)
-        lips.append(max(opnorm_diff(L, L - f * dd, kap, dl) / (f * dd) for f in [1e-3, 1e-2, 0.1, 0.5]))
+        lips.append(max(opnorm_diff(L, f * dd, kap, dl) / (f * dd) for f in [1e-3, 1e-2, 0.1, 0.5]))
     print(f"           (c) sup ||P(l)-P(l')||/|l-l'| (|l-l'| <= delta/2) at l=-1.5,-5,-20,-60,-120: {np.round(lips, 3)}")
     # (d) Hoelder quotients across scales
     for bexp in [beta, beta + 0.1]:
@@ -119,9 +120,8 @@ for beta in [0.5, 0.8]:
             q = []
             for f in [0.02, 0.1, 0.3, 0.6, 1.0, 2.0, 5.0, 30.0, 300.0]:
                 D = f * d1
-                L2 = L1 - D
                 dts = np.exp(logtm(L1)) * (-np.expm1(-nu * D))
-                q.append(opnorm_diff(L1, L2, kap, dl) / dts**bexp)
+                q.append(opnorm_diff(L1, D, kap, dl) / dts**bexp)
             # s >= t'
             dd = d1
             v = np.linspace(-dd, dd, 40001)

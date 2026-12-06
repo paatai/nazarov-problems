@@ -30,3 +30,12 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
 ## 5. Forbidden / false routes
 - A simple coordinate-wise maximum principle ($u_j\le M$ invariant for some $M$) fails because of front overshoot (numerics > 1.33 with data
   ≤ 1, f ≤ 1); invariant regions must couple neighbouring coordinates.
+
+## 6. Ledger updates
+- 2026-12-06 01:05 PT — Killer (`killer.md`) [numerical]: no counterexample; largest sup u = 1.4461429 (site j=10, t=5.118, f ≡ 1, data
+  starting 1,0,1, zeros on sites 3–11, alternating block on 12–21; two integrators agree to 1e-8; both truncation closures). Mechanism:
+  boundary source u_{−1} = √f ≡ 1 does not drain when u_0 overshoots; the launched front peaks ≈ 0.036 above the steady-front value
+  1.4007, +0.009 from an alternating block ahead; happens once, near the boundary. Exhaustive 2^20 binary patterns (best 1.44476),
+  CMA-ES, periodic/closed-loop forcing (never beats f ≡ 1), front collisions (≤ 1.4012), random data (≤ 1.4023, decays; pulses decay like
+  t^{−1/3}). WARNING: truncation with u_{N+1} = 0 fakes growth. Elementary facts (unaudited): a monotone Σu_j identity; bounded steady
+  states are constants; bound 1/(1−t) for t < 1; heuristic: two-site invariant regions fail.

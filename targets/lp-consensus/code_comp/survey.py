@@ -6,6 +6,7 @@ p1 and p2 runs share seeds (identical vertex sequences); ratio SE = paired ratio
 Paths/cycles are omitted: with maximum degree 2 the dynamics does not depend on p.
 """
 import json
+import os
 import sys
 import time
 
@@ -135,8 +136,8 @@ def main():
     inst = [x for x in instances(rng) if filt in x[0]]
     # step budget per cell: a 4-run pilot capped at TPILOT steps per run; cells whose pilot hits the cap
     # are reported as censored (lower bound); otherwise R is reduced so that R*(E tau_p1 + E tau_p2) <= BUDGET
-    TPILOT = np.int64(200_000_000)
-    BUDGET = 3e9
+    TPILOT = np.int64(float(os.environ.get("SURVEY_TPILOT", 2e8)))
+    BUDGET = float(os.environ.get("SURVEY_BUDGET", 3e9))
     tmax = np.int64(1_000_000_000)
     for name in sets:
         p1, p2, eps = SETS[name][:3]
