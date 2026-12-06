@@ -22,3 +22,18 @@ Claims: (A0, constructor_A.md) global existence and uniqueness in ℓ^∞, posit
 A0 (existence and uniqueness; wording fixes), B1, B2: hostile + blind VALID ⇒ **verified (passed hostile audit and blind
 reconstruction)**, 2026-12-06 03:50 PT. Partial results only: sup_j u_j(t) ≤ min{1 + t, 3/4 + √(9/16 + 1.122 t)}; the uniform bound asked by
 Nazarov remains open (missing lemma ML-Ψ; round-3 constructor running).
+
+---
+
+# Claims C1–C4 (constructor_C.md)
+## Blind reconstruction (level 1)
+- Agent: fresh subagent, 2026-12-06 04:43 PT. File: `blind_reconstruction_C.md`.
+- C2 VALID — independent proof (weighted energy anchored at 1/√2 with geometric weights), even slightly sharper:
+  u_k ≤ 1/√2 + √((e/2)(k + 5/3)) (so u_k ≤ 100 for k ≤ 7252); constructor's proof checks line by line.
+- C3 VALID — the rate e^{−ct} holds exactly; the pointwise convergence needs the margin j ≤ (1−δ)ct/ln 2 (stated correctly by the
+  constructor).
+- C4 VALID — the weighted distance is non-increasing for any common forcing (not only constant).
+- No fixes needed.
+
+## Hostile audit
+- Pending (`audit_hostile_C.md`).

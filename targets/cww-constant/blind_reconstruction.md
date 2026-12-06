@@ -172,3 +172,110 @@ So $h(\tau)>2\Phi(x)$ for small $\tau>0$, a contradiction. $\square$
 - `lp_design.py`: the failed LP.
 
 Requires `python-flint`, `numpy`, `scipy`.
+
+---
+
+## 7. Phase 2: comparison with `constructor_A.md` (read only after §0–6 were written)
+
+What I consulted:
+- `constructor_A.md`;
+- `code_A/upper_verify.py`, read in full.
+
+What I replayed: `check_lower.py rf2f.npz` and `upper_verify.py rf2f.npz 21 14 192`, on a copy of `code_A/` in `/tmp`, so that nothing
+was written to the repository. The md5 sums of `rf2f.npz`, `lower_rigorous.py`, `check_lower.py` and `upper_verify.py` match the constructor's list.
+
+Not opened: `NOTE.md`, `AUDIT.md`, `audit_hostile.md`.
+
+### 7.1 Claim (1): $c\ge1.286112477243$ (no computer-assisted input)
+
+**Their method.** A grid-based rigorous lower iteration on nodes with stored moves:
+- a landing bound from the concavity of $V_{\mathbb B}=\mathbb B\circ\Phi^{-1}$ (their Lemma 3.1);
+- Bellman, monotone and concave-hull steps, with directed rounding;
+- the conclusion $c\ge w_k/\Phi(\xi_k)$ via (F4) and (F5).
+
+**Soundness.** I checked Lemma 3.1, the three sweep steps and the conclusion: they are sound. The facts used are non-computer-assisted.
+The replay reproduces `c >= 1.286112477243329` (191 sweeps, 21 s). I did not review the code of `lower_rigorous.py`.
+
+**Comparison.** My §2 certificate proves the stronger $c\ge1.286112477438929$ (by $+1.96\cdot10^{-10}$), with a different
+and much shorter argument: 9 explicit splits. Their best node, 1.7310625, lies within $2\cdot10^{-5}$ of my anchor $a_6=1.7310400$.
+
+**Verdict (1): VALID** (level 1). The independent reconstruction succeeded and agrees.
+
+### 7.2 Claim (2): $c\le1.286114748407$, conditional on (CA)
+
+**Their method.**
+- $W$ is a lower function, piecewise linear in $t=\Phi(x)$, built from the claim-(1) certificate, with $W\le\mathbb B$ and $W\circ\Phi^{-1}$ certified concave.
+- The candidate supersolution is the dilation $U(x)=W(\lambda x)$, $\lambda=1-2^{-21}$.
+- Reduction: nonnegative triples suffice (their Lemma 1.1), and the Bellman inequality for $U$ is equivalent to $D(y,\tau)\ge0$ with $m=y/\sqrt{1+\varepsilon\tau^2}$.
+- Automatic regions: $y\le1$ and $y\ge\sqrt3$.
+- Small $\tau$ (their Lemmas 4.4 and 4.5): the dilation gives a strict margin for every concave $W\circ\Phi^{-1}$.
+- Elsewhere: box tests, either monotone or second-order Taylor with affine-in-$t$ bounding lines, including a min-of-lines test.
+
+**What I checked.**
+- *Logic.* I checked their Lemmas 1.1, 4.1(a)–(d) (including the junction at $\Phi(1)$), 4.2 (I re-derived $M_\lambda=y/\sqrt{1+\varepsilon\tau^2}$), 4.3, 4.4 and 4.5,
+  and the final step $c\le c_W\Phi(\mathrm{lo}(\lambda\sqrt3))/\Phi(\sqrt3)$. All are correct.
+- *Code.* I reviewed all of `upper_verify.py` and found no error:
+  - the upper bounds on $[0,1]$ (`Wup`, `upper_line`) are extended chords of a concave function. Such extensions need exact (two-sided) endpoint values;
+    these come from Lemma 1.2 (lower) plus (CA) (upper). This is exactly the computer-assisted dependence the constructor declares.
+  - `Wlow`, `lower_line` and `lower_lines` enumerate cells conservatively.
+  - `ranges` uses the left child's minimum $\sqrt{y^2-1}$ at $\tau=1/y$.
+  - the Taylor remainder and all second derivatives are correct (I re-derived $m_{tt}$, $a_{tt}$, $b_{tt}$).
+  - `lemma_tau0`, the coverage of $\tau$-edges and strips, and `cbound` are correct.
+- *Replay.* `VERIFIED ... c <= 1.286114748407`: 329,369 boxes, 0 failures, 12 s on 8 cores.
+- *Independent numerics.*
+  - The conjectured value $c\approx1.2861124774389$ (§4) lies $2.27097\cdot10^{-6}$ below $c_+$. That is the dilation cost
+    $c\,(1-\lambda)\sqrt3\,e^{-3/2}/\Phi(\sqrt3)=2.27116\cdot10^{-6}$ minus $c-c_W\approx2\cdot10^{-10}$, as it should be if the conjecture holds.
+  - At all 9 points $x\in[1,1.73]$ of their enclosure table (their §5.1), my level-15 lower values for $\mathbb B$ lie below their rigorous upper
+    bounds $W(\lambda x)$, and at most $1.23\cdot10^{-6}$ below their lower bounds $W(x)$ (`blind_code/phase2_crosscheck.py`).
+- *Dependency to note.* The upper bound also needs $W\le\mathbb B$, which enters their Lemma 4.3 and the junction step. So it depends on the correctness of the
+  claim-(1) certificate code, which I replayed but did not review.
+
+**What I could not do.** I could not reconstruct an upper bound of this sharpness independently. My own certified bound is
+$c\le1.3007107$ (§3, unconditional), which contains theirs.
+
+**Verdict (2): INCONCLUSIVE** (level 1). I could not reconstruct it at the claimed sharpness, and no problem was found.
+The smallest missing piece for an independent VALID is a second, independently implemented upper certificate with value $\le1.286114748407$. A re-implementation of the dilation check would do.
+
+**Remark on (CA).** Item R of §4 indicates that replacing $\mathbb B$ by $\widetilde{\mathbb B}$ on $[0,1]$ does not change the constant.
+Their own estimate that dropping (CA) fails by about $10^{-3}$ concerns extending the first segment, not $\widetilde{\mathbb B}$. So running their
+verifier with upper lines above $\widetilde{\mathbb B}$ on $[0,1]$ (non-computer-assisted) may well make claim (2) unconditional. Untested.
+
+### 7.3 Claim (3)
+
+Their Proposition 2.2 uses the same argument as my §5: $\alpha>0$ from strict monotonicity, and the sign of $h'$ at small $\tau$, a localized
+version of the paper's §2.6 computation. The details agree.
+
+**Verdict (3): VALID** (level 1).
+
+### 7.4 Agreement of bounds and structure
+
+| | lower | upper |
+|---|---|---|
+| mine (Phase 1) | 1.286112477438929 (non-computer-assisted inputs) | 1.3007107 (unconditional) |
+| constructor A | 1.286112477243 (non-computer-assisted inputs) | 1.286114748407 (conditional on CA) |
+
+- The bounds are consistent. Their interval contains my lower bound; my interval contains their upper bound.
+  The intersection is $[1.286112477438929,\,1.286114748407]$.
+- The structures agree.
+  - My anchors $a_2,\dots,a_5$ sit at the right ends of their primary intervals $J_1,J_3,J_5,J_6$ (their §5.3).
+  - My splits $y_2,\dots,y_5$ sit at the upper ends of the matching Gaussian-zone ranges of $x_+$.
+  - Both agree to within $7\cdot10^{-5}$, which is below their survey's node spacing. ($a_5$ and $y_5$ lie just beyond the ranges listed for $J_6$.)
+  - Their $x_-$ values on $J_3,J_5,J_6$ (1.40749, 1.63338, 1.70946) equal $a_2,a_3,a_4$ to within $2\cdot10^{-5}$.
+  - Their $\mathbb B/\Phi$ table agrees with my §4 values: 1.25726 at $x=1$, rising to 1.2861125 at $\sqrt3$.
+
+### 7.5 Addenda to Phase 1 (numerical, written after reading `constructor_A.md`)
+
+- The level-15 lower iteration, still running when Phase 1 was written, finished at 1.2861124508432. Like level 14, it stopped at the
+  1999-sweep cap. It extends the §4 table and stays below the chain value.
+- A clarification of §4: the lower iteration uses the bridge on $[\frac12,1]$ only as lower data, $\mathbb B\ge1-\mathbb A^{-1}$. That direction is
+  elementary (constructor's Lemma 1.2), so the §4 lower values do not depend on (CA).
+
+### Verdicts (level 1)
+
+| claim | verdict |
+|---|---|
+| (1) $c\ge1.286112477243$ (non-computer-assisted inputs) | **VALID** |
+| (2) $c\le1.286114748407$ (conditional on CA) | **INCONCLUSIVE**: no error found, not independently reconstructed at this sharpness |
+| (3) no $\alpha\Phi+\beta$ piece on $(0,\sqrt3)$ | **VALID** |
+
+Recorded here, as the task instructed; `AUDIT.md` was not edited.

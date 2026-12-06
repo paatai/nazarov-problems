@@ -155,3 +155,65 @@ Scratch scripts were run in `/tmp` and are not saved in the repository, since th
   - $u_k-$bound$_k\le-0.99$ throughout.
   - $G_{\theta,2^{-1/2}}(t)\le\max\{G(0),B/\lambda\}$ throughout, for $\theta\in\{0.6,0.9,0.99\}$.
   - $e^{ct}E(t)$ was non-increasing for $c\in\{0.3,1\}$, and $D$ was non-increasing under a common time-dependent forcing.
+
+## 7. Phase 2 — comparison with `constructor_C.md`
+
+I read `constructor_C.md` only after Sections 0–6 above were written; I opened no other file in the folder.
+- Version audited: "Constructor C — round 3", summary rows C2, C3 and C4 with their proofs in §§2–5, plus the tool identity C1.
+- C5–C7 were not audited; they are outside this task.
+
+**Tool: their C1 against my (M).**
+- I expanded their boxed identity with $\chi_k=\theta^k$ by hand. The term $c\theta a_{k+1}^2$ reindexes to $c(W-a_0^2)$, and the
+  result is exactly $2\times$(M).
+- Their general-weight version, with consecutive weight ratios in $[\frac12,1]$, also checks. I verified (1.1)–(1.5), the
+  summation by parts (which uses $\chi_k\to0$), and the expansion of the bracket into
+  $c(2\theta-1)(x-y)^2+c(1-\theta)y^2+2(1-\theta)u_{k+1}x^2$.
+- "Drop the term $2(1-\theta)u_{k+1}a_k^2$" in their proofs is the same step as my positivity step $-p_{i+1}\le a$.
+
+**(C2): VALID.** The mechanism is the same as in my Section 4:
+- anchor $c=2^{-1/2}$ and geometric weights;
+- the inequality $W'\le-\kappa W+2|a_0|F-(c-\kappa)a_0^2$;
+- the stationary cap $W^*=\theta^2/(2(1-\theta)(2\theta-1))$, which equals my $2B/\lambda$ at $a=2^{-1/2}$.
+
+Checked line by line:
+- $\kappa\le c$ for $\theta\ge\frac12$.
+- Both branches of the concave maximisation, $\theta\le\frac23$ and $\theta>\frac23$, including the AM–GM step.
+- The barrier argument for absolutely continuous $W$.
+- (a): $m\le c$, $F\le\frac12$, $W(0)\le1$, $W^*\le2$.
+- (b): $W(0)\le W^*$ (because $\theta^2\ge2\theta-1$) and $\theta^{-k}W^*<e(k+1)^2/(2(k-1))$.
+- (c): the values $2.12,2.71,3.54$ are below $3.68,3.94,4.17$, and $(k+1)^2\le(k+5)(k-1)\iff k\ge3$.
+
+Differences from my proof:
+- They bound the boundary term through $|a_0|\le\sqrt W$ and $F=\sup|f-c^2|$; I use the one-sided bound from $u_0\ge0$. At
+  $c=2^{-1/2}$ the two caps coincide.
+- They take $\theta=\frac k{k+1}$; I take $\theta=\frac{k+1}{k+2}$, which gives the slightly sharper $\frac e2(k+\frac53)$.
+- The asymptotic constant $\sqrt{e/2}$ is the same.
+
+Remarks, none of them errors:
+- Their grid statement "$u_k\le100$ for $k\le7190$" is conservative. Their own (d) at $c=2^{-1/2}$, $\theta=\frac{k+1}{k+2}$ already gives
+  $k\le7252$.
+- Their standing assumption A0, boundedness on each $[0,T]$, is not needed for these arguments. Lemma 0 shows that every nonnegative
+  solution grows at most polynomially in $j$, which suffices for all geometric-weight and flat-then-halving series.
+- The localized form C2′ also checks. The rescaling $v_i(\tau)=Q^{-1}u_{p+i}(\tau/Q)$ keeps the forcing and the data in $[0,1]$
+  when $Q\ge1$, and the cap argument only uses the forcing on $[0,t]$.
+
+**(C3): VALID.**
+- (a) is the same identity as mine (their (2.1) with $f=c^2$), with the same rate $e^{-ct}$.
+- (b) is stated precisely: the bound $c+\sqrt2m$ holds inside the cone $j\le ct/\ln2$, and convergence is exponential in every slower
+  cone. This is exactly the margin that the paraphrase "exponentially fast at sites $j<ct/\ln2$" needs.
+- (d), data in $c+\ell^2$: they use flat-then-halving truncations where I let $\theta\uparrow1$. The conclusion is the same,
+  $\|u(t)-c\|_2\le\|u(0)-c\|_2$.
+- Extras checked in passing, with no problem found:
+  - (c): $\max_{j\le K}|u_j-c|\le m\sqrt{K+2}$;
+  - the dissipation integral, and $u_j\to c$ via Barbalat's lemma ($g$ is Lipschitz and integrable);
+  - $V(t)\le V(0)+\frac1c\int(f-c^2)^2$ for non-constant $f$.
+
+**(C4): VALID.**
+- Their (b) is identical to my two-solution identity, including the observation that only a common forcing is needed.
+- Also checked: (a) with general weights, via the symmetrisation $u\leftrightarrow v$; (d), where $\sum2^{-k}(u_k')^2$ is
+  non-increasing for constant $f$.
+- (c) is explicitly conditional on its no-drop hypothesis, and the computation under that hypothesis is correct.
+
+**Verdicts (level 1):** (C2) **VALID**; (C3) **VALID**; (C4) **VALID**. The independent reconstruction succeeded and agrees
+with the written proofs, and no fixes are required. Scope reminder: (C2) gives a bound growing like $\sqrt k$, so Nazarov's
+question of a bound uniform in the site remains open.
