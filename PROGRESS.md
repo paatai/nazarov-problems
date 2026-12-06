@@ -128,3 +128,4 @@
 - 2026-12-06 05:54 PT — nazarov-q9 F1 (C(K) ≍ log K): blind reconstruction VALID (own proof: hindsight diagonal + linearity of expectation; also the span version ≍ log log Λ). Hostile audit of F1 pending.
 - 2026-12-06 05:54 PT — energy-chain paper finalized for audit (23 pp.; literature credits added: BFM 2010 for the contraction and ratio-1/2 identity, CFP for ratio 1, Kamke condition; Section 6 integral); two independent paper audits launched.
 - 2026-12-06 05:58 PT — gef-normality paper: revisions from both audits and the blind check applied (18 pp.); both auditors re-reviewing.
+- 2026-12-06 06:00 PT — lpp-weights (P121-Q2) constructor timed out without output; relaunched (note first, incremental saves, time-boxed).

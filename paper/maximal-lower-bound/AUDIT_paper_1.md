@@ -307,3 +307,81 @@ Searches were run on 2026-12-06, covering everything up to December 2026. The so
 - **Fonts.** All fonts are embedded.
 - **Rendering.** All 12 pages were rendered to images and inspected. Formulas, the quotation, the enumerations and the bibliography render correctly. Page 12 contains only [Ri] (S5).
 - **Repository PDF.** The repository `main.pdf` has the same text as the fresh compile.
+
+## Re-review of the revision
+
+**Revised version:**
+- `main.tex`: md5 `ee169f38b284288149d48d83800caa73`, 606 lines.
+- `main.pdf`: md5 `bb61321bf93a58477c934b37f03bbed5`, 12 pages.
+- The revision was diffed against the audited version (md5 `13cedeff8f7dd2a630d0661287ac03f6`, the same file as sha256 `e116f81a…` above).
+
+**Re-reviewed** 2026-12-06 by paper auditor #1. I read `REVISIONS.md`. I did not read `AUDIT_paper_2.md`.
+
+### Final verdict: PASS
+
+- All six required revisions are made correctly.
+- The optional changes are accurate and introduce no new error.
+- The new bibliographic data are correct.
+- The new sentence on later work is accurate and leaves the novelty claim intact.
+- A fresh compile is clean.
+
+### 1. The six required revisions (new text)
+
+- **R1, l. 45.** "Our near-extremizers are indicator functions of multiscale ``Swiss cheeses''". ✓
+- **R2, l. 61.** "Ivanisvili, Jaye and Nazarov \cite{IJN}, answering a question of Lerner, proved that …". ✓
+- **R3, l. 106.** "By slicing (Lemma~\ref{lem:slice}), $M_Sf$ dominates the one-dimensional maximal function of $f$ along almost every coordinate line, so a near-extremizer must be near-extremal, in an averaged sense, along the lines in each coordinate direction;". ✓
+- **R4, l. 314.** "Given an integer $K\ge2$ with $(p-1)K>\log K$, the choice …". ✓
+- **R5, l. 318 and l. 572.** ✓
+  - Line 318 now reads: "… unions of $N$ intervals achieve $\eps\le\frac{\log2}{\log N}\big(1+\frac{2\log\log_2N}{p-1}\big)$ whenever $N\ge4$ and $(p-1)\log_2N>\log\log_2N$; for fixed $p$ this is $O\big(\frac{\log\log N}{\log N}\big)$."
+  - Line 572 now reads: "… $\eps_p(N)=O\big(\frac{\log\log N}{\log N}\big)$ for each fixed $p$."
+  - Rechecked: 1/(m+1) < 2/(2m+1) = 2 log K/((p−1)K), e^{−(p−1)K/(2m+1)} = 1/K, and K = log₂N.
+- **R6, l. 564.** "… (or vanishes); hence, if the infimum is not attained for $n=1$, it is not attained for any $n$. For $n=1$, by Lemmas~\ref{lem:maxLR} and~\ref{lem:lerner}, an extremizer would have to satisfy $Mf=M_Rf=M_Lf$ almost everywhere and …". ✓
+  - My first report gave l. 563 for this item and l. 567 for Problem 6.2. Those are the `\begin{problem}` lines; the texts are on l. 564 and l. 568.
+
+### 2. Other changed passages
+
+- **§5.3 (l. 545).**
+  - "We sketch a second route … The details of steps (i) and (ii) below are omitted." This is accurate: (i) and (ii) are stated with one-line justifications, and (iii) is computed.
+  - The side lengths are now h₁,…,hₙ throughout the paragraph, with no λ left.
+  - "one has $T_ng\le n\,Mg$; letting all side lengths but one tend to $0$ gives $Mg\le T_ng$" is correct. For an interval J ∋ u, take h₁ = |J| and let the other h_i tend to 0. The support of μ contains J, and ∫ g dμ tends to the average of g over J for g ∈ L¹_loc.
+- **E_j → E^{(j)} (l. 506, 508, 514, 538) and K → 𝒦 in Problem 6.2 (l. 568).** Both renamings are complete; no E_j, M_K or c_K is left. Both render correctly on pp. 10–12.
+- **DOIs (l. 581, 584, 590, 596, 602, and [Le2]).** All six resolve in Crossref to the cited works, with matching data:
+  - [GMS]: Bull. LMS 29(1), 60–64.
+  - [IJN]: IMRN; zbMATH gives 2017, no. 8, 2464–2479.
+  - [Le1]: J. Anal. Math. 112(1), 329–349.
+  - [Le2]: Bull. LMS 58(6), e70419 (2026); author and title as printed.
+  - [MNS]: PAMS 141(9), 3171–3181.
+  - [Ri]: J. London Math. Soc. s1-7(1), 10–13.
+- **arXiv-numbering note (l. 584).** It is consistent with the citations [IJN, Corollary 1], [IJN, Theorem 1] and [IJN, §1.2].
+- **Poster [IJNP] (l. 69, l. 586–587).**
+  - **The archived copy.** The cited URL returns HTTP 200, application/pdf, 115756 bytes, with Memento-Datetime 2015-08-11 00:56:26 GMT and no redirect. The file is byte-identical to `data/pdf/P089.pdf` (md5 `d32262aa…`).
+  - **The original URL is dead.** The archive index lists the 2015 capture (status 200), a 2020 revisit with the same digest, and a 2026-04-05 capture of the original URL with status 404.
+  - **Dating.** The PDF's CreationDate and ModDate are 2015-04-14. The only year printed on the poster is 2013, in its reference to [MNS]. So "undated poster (PDF dated April 2015)" is accurate, and so is "preceded [IJN]", since arXiv:1602.05895 dates from February 2016.
+  - **Quotation.** The quoted question is in the panel "Conclusions and Questions".
+  - **Correction to my first report.** §7 marked this entry correct after checking the URL only against the catalogue. In fact the original URL was dead and the year 2013 was unsupported. The revision fixes both.
+- **New sentence on later work (end of l. 69).**
+  - **[PD], arXiv:2210.00526 (Wu-yi Pan and Xin-han Dong, 2 Oct 2022).**
+    - The title and initials are as printed. There is no journal version: OpenAlex has only the arXiv record, a Crossref title search finds none, and arXiv lists no journal reference.
+    - The abstract gives uniform lower L^p bounds strictly greater than 1, independent of μ, for uncentered maximal operators associated with Radon measures on ℝ^d. The measures must satisfy a mild continuity assumption and μ(ℝ^d) = ∞, and the result extends to metric measure spaces with the Besicovitch covering property. The paper's description is accurate.
+    - Its one-dimensional Theorem 1.4 is the lower bound (p/(p−1))^{1/p} for continuous Radon measures of infinite mass, proved by Lerner's approach. I searched the source for "sharp", "best" and "optimal": nowhere does it say that this constant is best possible.
+  - **[Le2], arXiv:2601.19272.**
+    - Theorem 1.1 is C_n(λ) ≥ 1 + (1−λ)/(B_nλ) for the maximal operator over cubes R ⊂ Q, localized to a cube Q.
+    - The text says "The proof of this result follows a method from the paper by Ivanishvili–Jaye–Nazarov" and "We use the same method as in [IJN17]", so "proved with the method of [IJN]" is accurate.
+    - It contains no statement on the sharpness of an L^p constant.
+  - **"neither addresses the sharpness of the constant" is therefore accurate.**
+  - **Novelty.**
+    - The sentence is consistent with the novelty claim and does not weaken it. Both works were already known to this project's literature search: [PD] from the openness check, and [Le2] as one of the 5 works citing [IJN].
+    - Rechecked today: [IJN] still has 5 citing works in OpenAlex.
+    - [PD] has 2 citing works, both 2022 preprints by Pan that were screened in the first audit. [Le2] has 1, on variable Lebesgue spaces. None concerns the lower constant.
+  - **Optional nit, not required.** "the maximal operator over cubes" could read "over cubes contained in a fixed cube", to match [Le2] exactly.
+- **Optional items not applied.** The title and the overloaded N were left unchanged. Both are acceptable.
+
+### 3. Compilation
+
+- **Build.** A fresh copy compiled in `/tmp/audit1_rr/build`. latexmk exited with code 0. There were no errors, warnings, undefined references or citations, and no overfull or underfull boxes.
+- **Output.** 12 pages, all fonts embedded. The Author field is "Paata Ivanisvili"; Creator and Producer are empty.
+- **Rendering.** Pages 1, 2, 6, 10, 11 and 12, which contain all the changes, were rendered and inspected.
+  - The archived URL fits on one line.
+  - Page 12 now holds Problems 6.2–6.3, the acknowledgment and the bibliography.
+- **Repository PDF.** The repository `main.pdf` has the same text as the fresh compile.
+- **Writing rule.** The only company mention is still the prescribed acknowledgment (l. 576), and the TeX file has no comments.
