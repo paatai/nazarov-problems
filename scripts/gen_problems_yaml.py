@@ -102,6 +102,9 @@ def main():
             }
             if prev and prev.get("target"):
                 entry["target"] = prev["target"]
+            for key in ("solution_refs", "status_refs"):
+                if prev and prev.get(key):
+                    entry[key] = prev[key]
             out.append(entry)
     out.sort(key=lambda e: (AREA_ORDER.index(e["area"]) if e["area"] in AREA_ORDER else 99, e["catalog_ids"][0]))
     n = 1

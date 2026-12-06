@@ -11,7 +11,7 @@ Scratch code: `/tmp/br_fc/` (not part of the repository; exact `fractions.Fracti
 
 ## PHASE 1 — independent reconstruction
 
-### 0. Conventions and two elementary lemmas
+### 0. Conventions, a localization lemma, chain formulas
 
 Dyadic grid 𝒟 of ℝ, ⟨f⟩_I = |I|^{-1}∫_I f, Δ_I f = ⟨f⟩_{I_-} − ⟨f⟩_{I_+} (TeX l. 312, 340, 480). For J ∈ 𝒟 put
 
@@ -202,3 +202,68 @@ to hold) or (N3) (which needs (1.2) to hold). In the block, R₀₁ ≈ 3·R₁�
 *Phase 1 saved before any constructor/audit file was opened.*
 
 ---
+
+## PHASE 2 — comparison with `constructor_A.md`
+
+Version compared: `constructor_A.md` dated 2026-12-06 17:50 UTC (sha256 prefix 891bff11bf37974d); ledger items C1, C2, C5
+of NOTE §6 (read only after Phase 1). `audit_hostile.md` did not exist at the time. I did not run `code_A/`; A's numbers
+were re-evaluated with the Phase-1 evaluators (`/tmp/br_fc/cmp_A.py`).
+
+### (N1) vs A, Theorem 2.1
+- **Same mechanism, same weight on [0,1)** (W = k+1 on R_k = E_k). Only difference: A puts W = 2 off (0,1), I put 1.
+  With 2, ⟨W⟩_{[0,2^n)} = 2 and the big intervals have zero jump; with 1 they carry jumps 2^{1−M}, which I summed
+  (the terms X_M and G_M). Both choices work.
+- Line by line: (a) averages ⟨W⟩_{J_k} = k+2 and jumps 2 match my chain data; the "only the J_k are active" argument is
+  the same as my Lemma 0(b) (same multiple-of-2^{-j} argument). (b) 8(n+3) ≤ 12(n+2) is the same as my
+  R₁₂(I_m) = 8 + 8/(m+2). A's big-J chain "24·2^{-n} ≤ 12 ≤ 12⟨W⟩_J" is correct but loose: the true ratio is
+  12·2^{-n} ≤ 6. (c) Same bound 416/(n+2), from n+1+i ≤ (n+2)(i+1) and Σj³2^{-j} = 26. A's big-J step
+  2^{-n}·208 ≤ 104 ≤ 104⟨W⟩_J is correct. (d) Same.
+- Constants: (1.2)/(1.3) = 12 in both, sharp, attained at J = [0,1). For (T0-1)/(T0-2) A states 104, which is a valid
+  but not sharp upper bound. The sharp value is 18.5421293338… at J = [0,1) for **both** versions, since the weights agree
+  on [0,1). Brute force of A's variant (window [0,8), truncation L = 11): sup R₁₂ = 11.973 and sup R₀₁ = 18.508, both at
+  [0,1); big J give 5.99, 2.99, 1.50 for (1.2) and 9.25, 4.63, 2.31 for (T0-1).
+- **Discrepancies: none of substance.**
+
+### Gluing: A, Lemma 3.1 vs my Lemma G
+Same statement (mean-1 blocks on [j,j+1), background 1, and C = sup of the block constants, or max(1, ·) for (1.1)) and the
+same proof (Δ_I = 0 for |I| ≥ 2; big-J sums split over unit blocks). A writes it for the ⊆ reading only. Under ⊊, the
+ratio at a big J is the average of the *non-strict* unit ratios, so it is still bounded by the sup; nothing changes.
+**No discrepancy.**
+
+### (P) vs A, Proposition 4.1 / Corollary 4.2
+- **Different block, same mechanism.** A's block is a one-parameter "leaky spine": ⟨v⟩_{J_k}⟨w⟩_{J_k} = 1 exactly along
+  the spine, ⟨w⟩_{J_k} = (2−η)^k, a w-leak of ηb_k into each ring, and η = 1/L. My block takes v = (3/2)2^{-k} on the
+  rings and w equal to a point-like mass 2^{N−1} on [0,2^{-N}) on top of a uniform 1/2. In both, v decays
+  dyadic-linearly along the spine (|p| ≈ 1) and the w-mass is conserved over about L (resp. N) generations, so (1.2) and
+  (T0-1) grow linearly while (1.1), (1.3), (T0-2) stay controlled by the bounded w-mass. This matches A's remark that on
+  spines (1.2) and (T0-1) fail together, and my scope remark in §2.3.
+- Line by line: averages (b_{k+1}+ηb_k)/2 = b_k and the analogous identity for a_k check out. Jumps 2(1−η)b_k and
+  −2(1−η)a_k/(2−η) check out. (1.1) = 1, with ring products η(3−2η)/(2−η) ≤ 1, checks out. The (1.2) closed form
+  8(1−η)²(1−(1−η/2)^{L−n})/η checks out (reproduced exactly: 7.4487, 19.7607, 32.2613, 44.8076 for L = 4, 8, 12, 16).
+  (1.3) ≤ 8/3 checks out. (T0-2) ≤ 16 via G ≤ 4(1−η)a_n checks out. The (T0-1) diagonal argument checks out, and the
+  exact R₀₁(J_0) = 11.80, 44.41, 80.50, 117.44 are reproduced.
+- **Slip 1 (harmless, factor 2):** A's (T0-1) display shows 8(1−η)⁴(3−2η)(2−η)^{−3}Σ_{m<L}(1−η/2)^m "which is the
+  stated bound". But Σ_{m<L}(1−η/2)^m = 2(1−(1−η/2)^L)/η, so the computed sum is **twice** the stated bound. The stated
+  bound is therefore true but weaker than what was computed (at L = 4: stated 1.954, diagonal 3.909, exact 11.80).
+  "≥ 0.30L" could read "≥ 0.61L". No effect on the claim.
+- **Omission (minor, easily fixed):** A does not verify the strict reading I ⊊ J for the two *failing* conditions; the
+  remark "(i) left sides only decrease" in Thm 2.1 covers only conditions that hold. Fix: removing the J_0 term costs at
+  most 4(1−η)² in (1.2) and the m = 0 diagonal term in (T0-1), and both stay linear in L. Evaluated:
+  R₁₂^s(J_0) = 5.20, 16.70, 28.90, 41.29 and R₀₁^s(J_0) = 7.25, 36.45, 71.28, 107.56 (L = 4, 8, 12, 16).
+- **Slip 2 (cosmetic):** the parenthetical "(1.3) ≤ 1.26": the exact sup at L = 16 is 1.2623 > 1.26, a rounding slip.
+  The proven bound is 8/3. The other parenthetical values ((1.1) = 1, (T0-2) ≤ 13.31) are reproduced exactly.
+- Constants side by side. A: (1.1) 1, (1.3) 8/3 (numerically ≤ 1.27), (T0-2) 16 (numerically ≤ 13.31); (1.2) ≥ L and
+  (T0-1) ≥ 0.3L. Mine: (1.1) 9/8, (1.3) 26/21, (T0-2) < 16 (numerically < 8); (1.2) and (T0-1) on [N,N+1) equal
+  N−1 and 3N−7+2^{3−N} (strict, exact).
+- Corollary 4.2's mirror statement ({(1.1),(1.2),(T0-1)} ⇏ (1.3),(T0-2)) follows from the v ↔ w symmetry. **No
+  discrepancy affecting the claim.**
+
+### Verdicts (level 1)
+- **(N1): VALID.** My independent reconstruction succeeded and agrees with A, Thm 2.1. A's constants 12 (sharp) and
+  104 (valid, not sharp; the sharp value is 18.5421…) are correct.
+- **(P): VALID.** My independent reconstruction, with a different block, succeeded. A's Prop. 4.1, Cor. 4.2 and Lemma 3.1
+  were checked line by line and numerically and are correct. The remarks to record are two harmless slips (the factor-2
+  in the (T0-1) lower bound and the "≤ 1.26" rounding) and one minor omission (the strict reading for the failing
+  conditions, fixed above).
+- Out of scope, not audited: A §1, §5, §6 beyond the gluing union-closure. The {1.1} normalized-block family used in A §6
+  (truncated W/2) is consistent with my truncated (N1) numerics: constants divided by 4, and (1.1) = (L+2)²/4.

@@ -116,4 +116,126 @@ Choosing for every $\Gamma\in\mathcal S$ one component $C_\Gamma\subset A_\Gamma
 $\operatorname{dist}(\Gamma,\partial\mathfrak D)>\mu/\nu$ inside a fixed disk and therefore discards large components and requires $\alpha/\beta<R$).
 (ii) We use it with $F=f$, $G=g$, $\mu=\alpha$, $\nu=\alpha n$, so $W_\Gamma$ is the $1/n$-neighbourhood of $\Gamma$.
 
+## 4. Counting destroyed components; bad cells of the perturbation
+**Lemma 3 (counting) [proved — audit pending].** There is an absolute $C_7$ such that for every $n\ge1$, every $u\in\mathcal H_n\setminus(E_{\rm sing}\cup\{0\})$
+and every finite $P\subset\mathbb S^2$ with $m\ge1$ points,
+$$\#\{\Gamma\text{ component of }Z(u):\ d(\Gamma,P)<2/n\}\le C_7\,m^{1/3}n^{4/3}.$$
+In particular, $\theta n^2$ points destroy at most $C_7\theta^{1/3}n^2$ components.
+
+*Proof.* (i) *Components inside a disk.* Let $D=D(z,r)$ with $r\le\pi/2$. Then $\#\{\Gamma:\Gamma\subset D\}\le\#\{\Omega\text{ nodal domain}:\Omega\subset D\}\le\sigma(D)n^2/c_{FK}$.
+Indeed, let $\Gamma\subset D$ be a component (a smooth Jordan curve). $\mathbb S^2\setminus\bar D$ is a non-empty connected set disjoint from $\Gamma$; let
+$\operatorname{ins}(\Gamma)$ be the component of $\mathbb S^2\setminus\Gamma$ not containing it, so $\operatorname{ins}(\Gamma)\subset D$. As $\nabla u\ne0$ on $\Gamma$, a one-sided collar of $\Gamma$ in
+$\operatorname{ins}(\Gamma)$ lies in a single nodal domain $\Omega(\Gamma)$; $\Omega(\Gamma)$ is connected, disjoint from $\Gamma$ and meets $\operatorname{ins}(\Gamma)$, hence $\Omega(\Gamma)\subset\operatorname{ins}(\Gamma)\subset D$,
+and $\Gamma\subset\overline{\Omega(\Gamma)}$. If $\Omega(\Gamma_1)=\Omega(\Gamma_2)=\Omega$ with $\Gamma_1\ne\Gamma_2$, then $\Gamma_2\subset\bar\Omega\subset\overline{\operatorname{ins}(\Gamma_1)}$ and $\Gamma_2\cap\Gamma_1=\varnothing$, so
+$\Gamma_2\subset\operatorname{ins}(\Gamma_1)$. The set $\Gamma_1\cup\operatorname{ext}(\Gamma_1)$, $\operatorname{ext}(\Gamma_1)=\mathbb S^2\setminus\overline{\operatorname{ins}(\Gamma_1)}$, is the closure of the open disk $\operatorname{ext}(\Gamma_1)$ (Schoenflies),
+hence connected; it is disjoint from $\Gamma_2$ and contains $\mathbb S^2\setminus\bar D$, so it lies in $\mathbb S^2\setminus\overline{\operatorname{ins}(\Gamma_2)}$. Thus $\Gamma_1\cap\overline{\operatorname{ins}(\Gamma_2)}=\varnothing$,
+contradicting $\Gamma_1\subset\bar\Omega\subset\overline{\operatorname{ins}(\Gamma_2)}$. So $\Gamma\mapsto\Omega(\Gamma)$ is injective into the disjoint nodal domains contained in $D$, each of
+$\sigma$-area $\ge c_{FK}n^{-2}$ by (FK).
+
+(ii) *Large components.* A closed curve of diameter $d$ has length $\ge2d$. By (Len), $\#\{\Gamma:\operatorname{diam}\Gamma\ge L/n\}\le C_1n^2/(2L)$.
+
+(iii) *Small components near $P$.* If $\operatorname{diam}\Gamma<L/n$ and $d(\Gamma,z)<2/n$ then $\Gamma\subset D(z,(L+2)/n)$. If $(L+2)/n\le\pi/2$, (i) and (2.1) give at
+most $(L+2)^2/(4c_{FK})$ such $\Gamma$ per $z\in P$.
+
+(iv) If $m\ge n^2$: the count is $\le N(u)\le n^2/c_{FK}\le c_{FK}^{-1}m^{1/3}n^{4/3}$ by (FK). If $m<n^2$, put $L=(n^2/m)^{1/3}\in(1,n^{2/3}]$. For $n\ge3$,
+$(L+2)/n\le(n^{2/3}+2)/n\le\pi/2$, and (ii)+(iii) give $\le m(L+2)^2/(4c_{FK})+C_1n^2/(2L)\le(\frac9{4c_{FK}}+\frac{C_1}2)m^{1/3}n^{4/3}$ (use $(L+2)^2\le9L^2$,
+$mL^2=n^2/L=m^{1/3}n^{4/3}$). For $n\le2$, Courant's bound $N(u)\le(n+1)^2\le9$ suffices. So $C_7=\max(9,c_{FK}^{-1},\frac9{4c_{FK}}+\frac{C_1}2)$. $\square$
+
+**Lemma 4 (bad cells of a perturbation) [proved — audit pending].** For $g\in\mathcal H_n$ and $\alpha>0$:
+$\#\{i\in I:\max_{D_i}|g|\ge\alpha\}\le M_0C_0^2\,n^2\|g\|^2/\alpha^2.$
+
+*Proof.* If $|g(y)|\ge\alpha$ with $y\in D_i$, then $\alpha\le C_0H_g(y)\le C_0H^{(2)}_g(z_i)$ by (2.2) and (A1); sum $H^{(2)}_g(z_i)^2\ge\alpha^2/C_0^2$ over such $i$ and use (2.3). $\square$
+
+## 5. The exceptional set (removing the $\delta^{-1/2}$ Hessian loss)
+For $\alpha>0$, $\delta\in(0,\frac12]$ let
+$$E_{\rm nd}(\alpha,\delta)=\{u\in\mathcal H_n:\ \#\{i\in I:\ D_i\text{ contains an }\alpha\text{-critical point of }u\}\ge\delta n^2\}$$
+(a closed set: each condition "$D_i$ contains an α-critical point" is closed by compactness of $D_i$).
+
+Constants (all absolute except through $\delta$): $c_2=1/M_1$; $\delta'=c_2\delta/4$; $K_2=4+4\sqrt{\log(e/\delta')}$; $K=C_0K_2$; $c_3=c_2/(2\pi^2)$;
+$$\lambda=\Big(\frac{c_3\delta}{18K}\Big)^{1/2},\quad\gamma=\frac\lambda K,\quad\alpha_\ast(\delta)=\eta=\frac{c_3\delta}{108K^2},\quad\eta_0=\frac\eta{C_0},\quad\tau=\frac{\eta_0\sqrt{c_2\delta}}2=\frac{c_3\sqrt{c_2}\,\delta^{3/2}}{216\,C_0K^2}.$$
+Since $\log(e/\delta')\le C\log(e/\delta)$, we have $K^2\le C\log(e/\delta)$, hence $\alpha_\ast(\delta)\ge c\,\delta/\log(e/\delta)$ and $\tau^2\ge c\,\delta^3/\log^2(e/\delta)$.
+
+**Proposition 5 [proved — audit pending].** For all $n\ge1$, $\delta\in(0,\frac12]$ and $0<\alpha\le\alpha_\ast(\delta)$:
+$$\mathbb P\big(E_{\rm nd}(\alpha,\delta)\big)\le2e^{-c_L\tau^2n}+e^{-c_2\delta n/(4\pi^2)}\le3\exp\Big(-c_5\frac{\delta^3}{\log^2(e/\delta)}\,n\Big).$$
+
+*Step 1 (local amplitude is rarely large on many cells).* Let $E_A$ be the set of $u$ for which there are $k\ge\delta'n^2$ points
+$y_1,\dots,y_k$, pairwise $\ge2/n$ apart, with $H_u(y_j)\ge K_2$. Claim: $\mathbb P(E_A)\le e^{-(2n+1)\delta'K_2^2/(32\pi^2)}\le e^{-c_2\delta n/(4\pi^2)}$.
+Let $\Psi(u)=\|(H^{(2)}_u-K_2/2)_+\|_{L^2(\sigma)}$. By $|a_+-b_+|\le|a-b|$, (A2) and (A3), $|\Psi(u)-\Psi(v)|\le\|H^{(2)}_{u-v}\|\le\|u-v\|$. If $u\in E_A$, then for
+$x\in D(y_j,1/n)$ we have $D(x,2/n)\supset D(y_j,1/n)$, so $H^{(2)}_u(x)\ge K_2$; the disks $D(y_j,1/n)$ are disjoint, hence by (2.1)
+$\Psi(u)^2\ge\delta'n^2\cdot\frac{K_2^2}4\cdot\frac1{\pi^2n^2}$, i.e. $\Psi(u)\ge\sqrt{\delta'}K_2/(2\pi)$. Next, by Fubini and rotation invariance,
+$\mathbb E\Psi(f)^2=\mathbb E(H-K_2/2)_+^2$ with $H=H^{(2)}_f(x_0)$. Write $H=\|T\zeta\|$, $\zeta\sim N(0,I_{2n+1})$, $T\zeta=(2n+1)^{-1/2}\sum_k\zeta_kY_k|_{D(x_0,2/n)}$ in
+$L^2(D(x_0,2/n),n^2\sigma)$; then $\|T\|_{op}\le\|T\|_{HS}=(\mathbb EH^2)^{1/2}=(n^2\sigma(D(x_0,2/n)))^{1/2}\le1$, so $H$ is a 1-Lipschitz function of $\zeta$ with
+$\mathbb EH\le1$, and (GC) gives $\mathbb P(H\ge1+t)\le e^{-t^2/2}$. For $s\ge1$, using $(s-1+u)^2\ge(s-1)^2+u^2$,
+$\mathbb E(H-s)_+^2=\int_0^\infty2u\,\mathbb P(H>s+u)\,du\le2e^{-(s-1)^2/2}$. With $s=K_2/2$ and $(K_2/2-1)^2/4=(1+2\sqrt{\log(e/\delta')})^2/4\ge\frac14+\log(e/\delta')$:
+$\mathbb E\Psi\le\sqrt2e^{-(K_2/2-1)^2/4}\le\sqrt2e^{-5/4}\delta'\le0.41\,\delta'\le\sqrt{\delta'}/\pi\le\sqrt{\delta'}K_2/(4\pi)$ (as $\delta'\le\frac18$). Therefore on $E_A$,
+$\Psi(f)\ge\mathbb E\Psi(f)+\sqrt{\delta'}K_2/(4\pi)$, and (GC) for the 1-Lipschitz $\Psi$ gives the claim ($K_2^2\ge16$).
+
+*Step 2 (separated α-critical points).* Let $u\in F:=E_{\rm nd}(\alpha,\delta)\setminus E_A$. Greedily select bad cells whose centres are pairwise $\ge9/n$
+apart (each selection discards $\le M_1$ cells): we get $m\ge c_2\delta n^2$ α-critical points $x_1,\dots,x_m$, pairwise $\ge7/n$ apart.
+Let $J_1=\{j:\max_{\bar D(x_j,1/n)}H_u\ge K_2\}$. The maximisers $y_j$ ($j\in J_1$) are pairwise $\ge5/n$ apart, so $u\notin E_A$ forces $|J_1|<\delta'n^2=c_2\delta n^2/4$.
+For $j\notin J_1$, (2.2) gives $|\nabla\nabla u|\le C_0K_2n^2=Kn^2$ on $\bar D(x_j,1/n)$.
+
+*Step 3 (perturbation).* Let $h\in\mathcal H_n$, $\|h\|\le\tau$, and $J_2=\{j:H^{(2)}_h(x_j)\ge\eta_0\}$. By (A4), $|J_2|\le n^2\tau^2/\eta_0^2=c_2\delta n^2/4$. For
+$j\notin J_2$ and $y\in\bar D(x_j,1/n)$, (2.2) and (A1) give $|h(y)|<C_0\eta_0=\eta$ and $|\nabla h(y)|<\eta n$. Let $J_3=\{1,\dots,m\}\setminus(J_1\cup J_2)$; $|J_3|\ge c_2\delta n^2/2$.
+
+*Step 4 (Taylor).* For $j\in J_3$ and $y\in\bar D(x_j,\gamma/n)$ ($\gamma\le1$), along the unit-speed minimising geodesic $c$ from $x_j$ to $y$ (inside
+$\bar D(x_j,1/n)$): $\frac{d^2}{dt^2}u(c(t))=\nabla\nabla u(c',c')$ and $|\frac d{dt}(P_t^{-1}\nabla u(c(t)))|\le|\nabla\nabla u|$ ($P_t$ = parallel transport). Hence
+$|u(y)|\le\alpha+\alpha\gamma+K\gamma^2/2$ and $|\nabla u(y)|\le(\alpha+K\gamma)n$, and so
+$$|(u+h)(y)|\le A:=\alpha(1+\gamma)+\tfrac K2\gamma^2+\eta,\qquad|\nabla(u+h)(y)|\le Bn,\quad B:=\alpha+K\gamma+\eta.$$
+The disks $D(x_j,\gamma/n)$, $j\in J_3$, are disjoint, so by (2.1) $\sigma\{|u+h|\le A,\ |\nabla(u+h)|\le Bn\}\ge\frac{c_2\delta n^2}2\cdot\frac{\gamma^2}{\pi^2n^2}=c_3\delta\gamma^2$.
+
+*Step 5 (Lévy).* Let $U=\{v\in\mathcal H_n:\sigma\{|v|\le A,|\nabla v|\le Bn\}\ge c_3\delta\gamma^2\}$. Steps 2–4 show $F_{+\tau}\subset U$. By Markov, Fubini, rotation
+invariance and (Ind): $\mathbb P(U)\le\frac{\mathbb P(|f(x_0)|\le A)\,\mathbb P(|\nabla f(x_0)|\le Bn)}{c_3\delta\gamma^2}\le\frac{A\cdot B^2}{c_3\delta\gamma^2}$, using $\mathbb P(|N(0,1)|\le A)\le A$ and
+$\mathbb P(|\nabla f(x_0)|\le Bn)=1-e^{-B^2n^2/(n(n+1))}\le B^2$. With the constants above: $\alpha+\eta\le2\alpha_\ast\le\lambda$ (since $c_3\delta\le1\le K$), so
+$B\le2\lambda$; $\gamma\le1$; $A\le3\alpha_\ast+\lambda^2/(2K)=\frac{c_3\delta}{36K^2}+\frac{c_3\delta}{36K^2}=\frac{c_3\delta}{18K^2}$. Hence $AB^2\le\frac{c_3\delta}{18K^2}\cdot4\lambda^2=\frac29c_3\delta\gamma^2$ and
+$\mathbb P(F_{+\tau})\le\mathbb P(U)\le\frac29<\frac34$. By (Lévy), $\mathbb P(F)\le2e^{-c_L\tau^2n}$, and $\mathbb P(E_{\rm nd})\le\mathbb P(F)+\mathbb P(E_A)$. $\square$
+
+*What changed w.r.t. NS.* NS bound $|\nabla\nabla f|$ on most of the $\delta n^2$ disks by $\delta^{-1/2}n^2$ (deterministic $L^2$ counting), which
+forces $\alpha\ll\delta^2$. Step 1 replaces this by $K\simeq\sqrt{\log(1/\delta)}$, paying only the cheap event $E_A$ (exponent $\simeq\delta$, far
+larger than $\delta^3$). The remaining loss, $\eta=C\tau/\sqrt\delta$ for an adversarial $h$, is what makes the exponent $\delta^3$; it is
+intrinsic to the Lévy step (NOTE §5).
+
+## 6. Main stability lemma and Theorem A
+Fix $\varepsilon\in(0,1)$ and set
+$$\theta=(\varepsilon/C_7)^3,\qquad\delta=\theta/2,\qquad\alpha=\alpha_\ast(\delta),\qquad\rho=\alpha\Big(\frac{\theta}{2M_0C_0^2}\Big)^{1/2},\qquad E=E_{\rm nd}(\alpha,\delta)\cup E_{\rm sing}.$$
+**Lemma 6 [proved — audit pending].** If $f\in\mathcal H_n\setminus E$ and $g\in\mathcal H_n$ with $\|g\|\le\rho$, then $N(f+g)\ge N(f)-\varepsilon n^2$.
+
+*Proof.* Let $B_f=\{i:D_i\text{ contains an }\alpha\text{-critical point of }f\}$, $B_g=\{i:\max_{D_i}|g|\ge\alpha\}$, $B=B_f\cup B_g$. Since $f\notin E_{\rm nd}$,
+$|B_f|<\delta n^2=\theta n^2/2$; by Lemma 4, $|B_g|\le M_0C_0^2n^2\rho^2/\alpha^2=\theta n^2/2$. Let $\Gamma$ be a component of $Z(f)$ with $d(\Gamma,z_i)\ge2/n$ for all
+$i\in B$. If $d(x,\Gamma)<1/n$, pick $i$ with $x\in D_i$; then $d(z_i,\Gamma)<2/n$, so $i\notin B$; hence $|f(x)|>\alpha$ or $|\nabla f(x)|>\alpha n$, and
+$|g(x)|\le\max_{D_i}|g|<\alpha$. The neighbourhood $W_\Gamma=\{d(\cdot,\Gamma)<1/n\}$ is covered by finitely many such $D_i$, so $\sup_{W_\Gamma}|g|<\alpha$. Lemma 2 with
+$F=f$, $G=g$, $\mu=\alpha$, $\nu=\alpha n$ ($\mu/\nu=1/n$) shows that these components yield distinct components of $Z(f+g)$. All other components
+satisfy $d(\Gamma,\{z_i\}_{i\in B})<2/n$; by Lemma 3 (with $m=|B|<\theta n^2$; nothing to prove if $B=\varnothing$) there are at most
+$C_7\theta^{1/3}n^2=\varepsilon n^2$ of them. $\square$
+
+**Theorem A [proved — audit pending].** There are absolute constants $c_0>0$, $C_\ast$ such that for all $n\ge1$ and $\varepsilon\in(0,1)$,
+$$\mathbb P\Big\{\Big|\frac{N(f)}{n^2}-a_n\Big|>\varepsilon\Big\}\le C_\ast\exp\Big(-c_0\frac{\varepsilon^9}{\log^2(e/\varepsilon)}n\Big).$$
+Consequently, NS Theorem 1.1 holds with $c(\varepsilon)=c_0'\varepsilon^9/\log^2(e/\varepsilon)$.
+
+*Proof.* (NS §4.1, with Lemma 6 in place of NS Lemma 4.1.) Let $F_+=\{N>(a_n+\varepsilon)n^2\}$, $F_-=\{N<(a_n-\varepsilon)n^2\}$.
+If $\operatorname{dist}(u,F_+\setminus E)\le\rho/2$, there is $f\in F_+\setminus E$ with $\|u-f\|\le\rho$, and Lemma 6 gives $N(u)\ge N(f)-\varepsilon n^2>a_nn^2$; so
+$\mathbb P((F_+\setminus E)_{+\rho/2})\le\mathbb P(N>a_nn^2)\le\frac12$ and, by (Lévy), $\mathbb P(F_+\setminus E)\le2e^{-c_L\rho^2n/4}$. If $\operatorname{dist}(u,F_-)\le\rho/2$, there is $f\in F_-$
+with $\|u-f\|\le\rho$; if moreover $u\notin E$, Lemma 6 applied to $u$ and $f-u$ gives $N(f)\ge N(u)-\varepsilon n^2$, i.e. $N(u)<a_nn^2$. So
+$\mathbb P((F_-)_{+\rho/2})\le\frac12+\mathbb P(E)$. If $\mathbb P(E)<\frac14$ we get $\mathbb P(F_-)\le2e^{-c_L\rho^2n/4}$, and $\mathbb P(F_+)+\mathbb P(F_-)\le4e^{-c_L\rho^2n/4}+\mathbb P(E)$; if
+$\mathbb P(E)\ge\frac14$ then trivially $\mathbb P(F_+)+\mathbb P(F_-)\le1\le4\mathbb P(E)$. In all cases
+$$\mathbb P\{|N/n^2-a_n|>\varepsilon\}\le4e^{-c_L\rho^2n/4}+4\,\mathbb P(E_{\rm nd}(\alpha,\delta)).$$
+Now $\delta=\varepsilon^3/(2C_7^3)$, so $\log(e/\delta)\le C\log(e/\varepsilon)$; by §5, $\alpha=\alpha_\ast(\delta)\ge c\varepsilon^3/\log(e/\varepsilon)$, hence $\rho^2\ge c\varepsilon^9/\log^2(e/\varepsilon)$; and
+by Proposition 5, $\mathbb P(E_{\rm nd})\le3\exp(-c\varepsilon^9n/\log^2(e/\varepsilon))$. This proves the display with $C_\ast=16$.
+For Theorem 1.1: NS §5 prove $a_n\to a$ (their argument is independent of §4's parameters). For $n\ge n_0(\varepsilon)$, $|a_n-a|\le\varepsilon/2$ and
+$\mathbb P\{|N/n^2-a|>\varepsilon\}\le\mathbb P\{|N/n^2-a_n|>\varepsilon/2\}$; for $n<n_0(\varepsilon)$ enlarge $C(\varepsilon)$. $\square$
+
+*Parameter table (orders, constants and logs suppressed except where they matter).*
+
+| quantity | NS 2009 | here |
+|---|---|---|
+| stability neighbourhood | disks $3\mathcal D_j$, radius $3R/n$, $R\simeq\varepsilon^{-1}$ | $1/n$-neighbourhood of each component (Lemma 2) |
+| bad fraction allowed | $\delta\simeq\varepsilon^3$ | $\theta\simeq\varepsilon^3$ (Lemma 3) |
+| near-critical level α | $\simeq\varepsilon^6$ ($\alpha\ll\delta^2$) | $\simeq\varepsilon^3/\log(e/\varepsilon)$ |
+| perturbation radius $\rho^2$ | $\simeq\varepsilon^3\alpha^2\simeq\varepsilon^{15}$ | $\simeq\varepsilon^3\alpha^2\simeq\varepsilon^9/\log^2$ |
+| exceptional exponent $\tau^2$ | $\simeq\varepsilon^{15}$ | $\simeq\delta^3/\log^2\simeq\varepsilon^9/\log^2$ |
+| $c(\varepsilon)$ | $\varepsilon^{15}$ | $\varepsilon^9/\log^2(e/\varepsilon)$ |
+
+*Side remark (variance).* Theorem A gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/9}(\log n)^{2/9}$; this does **not** improve the project's verified
+$n^{7/2}$ (`paper/nodal-variance/`). A concentration exponent $p<4$ would be needed for that.
+
 <!-- CONTINUE -->

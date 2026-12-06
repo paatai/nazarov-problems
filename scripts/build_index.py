@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Regenerate the root README.md index from problems.yaml."""
+"""Regenerate the root README.md index from problems.yaml.
+
+Links: `solution_refs` (SOLVED entries) and `status_refs` (PARTIALLY SOLVED / UNCLEAR entries) are lists of
+{label, url, locator?}; every url must have been checked to resolve to the right paper (DOI preferred, else arXiv).
+Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists."""
 import os
+import re
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9,6 +14,55 @@ NONSOLVED = ("STILL OPEN", "OPEN", "PARTIALLY SOLVED", "UNCLEAR")
 
 def esc(s):
     return str(s or "").replace("|", "\\|").replace("\n", " ").strip()
+
+
+def link_label(s):
+    return esc(s).replace("[", "(").replace("]", ")")
+
+
+def render_refs(refs):
+    out = []
+    for r in refs or []:
+        if not r.get("url"):
+            continue
+        item = f"[{link_label(r['label'])}]({r['url']})"
+        if r.get("locator"):
+            item += f", {esc(r['locator'])}"
+        out.append(item)
+    return "; ".join(out)
+
+
+def paper_title(target):
+    tex = os.path.join(ROOT, "paper", target, "main.tex")
+    try:
+        src = open(tex).read()
+    except OSError:
+        return None
+    m = re.search(r"\\title(?:\[[^\]]*\])?\{((?:[^{}]|\{[^{}]*\})*)\}", src, re.S)
+    if not m:
+        return None
+    t = re.sub(r"\\\\|\\newline", " ", m.group(1))
+    for a, b in ((r"\gamma", "γ"), (r"\ell", "ℓ"), (r"\infty", "∞"), (r"\alpha", "α"), (r"\lambda", "λ")):
+        t = t.replace(a, b)
+    t = re.sub(r"\^\{([^{}]*)\}", r"^\1", t).replace("$", "")
+    t = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", t)
+    t = re.sub(r"\\emph\{([^{}]*)\}|\\textit\{([^{}]*)\}", lambda k: k.group(1) or k.group(2), t)
+    t = t.replace("~", " ").replace("--", "–")
+    return " ".join(t.split())
+
+
+def our_paper_link(p):
+    target = p.get("target")
+    if not target or p.get("our_status", "").startswith("No progress"):
+        return ""
+    pdf = os.path.join("paper", target, "main.pdf")
+    if not os.path.exists(os.path.join(ROOT, pdf)):
+        return ""
+    title = paper_title(target) or "paper"
+    status_file = os.path.join(ROOT, "paper", target, "STATUS.md")
+    final = os.path.exists(status_file) and "FINAL" in open(status_file).read()
+    tag = "paper (final)" if final else "paper (in preparation)"
+    return f" — {tag}: [P. Ivanisvili, {link_label(title)}]({pdf})"
 
 
 def main():
@@ -45,14 +99,24 @@ def main():
         for p in sorted(group, key=lambda q: q["id"]):
             d = f"problems/{p['id']}-{p['slug']}"
             pdf = f"[PDF]({d}/problem.pdf)" if os.path.exists(os.path.join(ROOT, d, "problem.pdf")) else "(pending)"
+            lit = esc(p["literature_status"])
+            refs = render_refs(p.get("status_refs"))
+            if refs:
+                lit += f": {refs}"
+            ours = esc(p.get("our_status", "No progress yet."))
+            link = our_paper_link(p)
+            if link:
+                ours = re.sub(r";?\s*paper (final|in preparation)\s*$", "", ours) + link
             lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | "
-                         f"{esc(p['literature_status'])} | {esc(p.get('our_status', 'No progress yet.'))} | {pdf} |")
+                         f"{lit} | {ours} | {pdf} |")
         lines.append("")
     lines += [f"## Solved problems ({len(solved)})", "",
-              "Problems stated in Nazarov's papers that have since been solved (no PDF; see OPEN_STATUS.md).", "",
+              "Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). "
+              "Paper names link to the journal page (DOI) or, failing that, to arXiv.", "",
               "| ID | Problem | Source (year) | Solution |", "|---|---|---|---|"]
     for p in sorted(solved, key=lambda q: q["id"]):
-        lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {esc(p.get('solution_citation'))} |")
+        sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
+        lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} |")
     lines.append("")
     open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines))
 

@@ -1,0 +1,291 @@
+[
+ {
+  "id": "N092",
+  "catalog_ids": [
+   "P067-Q19"
+  ],
+  "title": "Nodal components of high-energy eigenfunctions on a perturbed sphere",
+  "source": "Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N093",
+  "catalog_ids": [
+   "P100-Q1"
+  ],
+  "title": "Is the nodal domain containing the origin a.s. of finite volume? Tails of $\\operatorname{vol}(G_0)$",
+  "source": "Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N094",
+  "catalog_ids": [
+   "P100-Q2"
+  ],
+  "title": "Variance of the total number of nodal components for tame ensembles on manifolds",
+  "source": "Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N095",
+  "catalog_ids": [
+   "P100-Q3"
+  ],
+  "title": "Exponential concentration of the number of nodal components",
+  "source": "Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N097",
+  "catalog_ids": [
+   "P128-Q1"
+  ],
+  "title": "Landis' conjecture (sharp exponential form) for real potentials in the plane",
+  "source": "Logunov–Malinnikova–Nadirashvili–Nazarov, The Landis conjecture on exponential decay, Inventiones Mathematicae 241, no. 2, 465-508 (2025), arXiv:2007.07034",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N098",
+  "catalog_ids": [
+   "P128-Q2"
+  ],
+  "title": "Landis' conjecture for real potentials in dimensions $n\\ge3$",
+  "source": "Logunov–Malinnikova–Nadirashvili–Nazarov, The Landis conjecture on exponential decay, Inventiones Mathematicae 241, no. 2, 465-508 (2025), arXiv:2007.07034",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N100",
+  "catalog_ids": [
+   "P132-Q2"
+  ],
+  "title": "Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains",
+  "source": "Logunov–Malinnikova–Nadirashvili–Nazarov, The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions, Geometric and Functional Analysis. GAFA 31, no. 5, 1219-1244 (2021), arXiv:2104.09012",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N101",
+  "catalog_ids": [
+   "P001-Q1"
+  ],
+  "title": "Reinhardt's problem (the smoothed octagon is the worst packer)",
+  "source": "Nazarov, On the Reinhardt problem of lattice packings of convex area elements. Local extremality of the Reinhardt octagon, Zapiski Nauchnykh Seminarov Leningradskogo Otdeleniya Matematicheskogo Instituta Imeni V. A. Steklova 151, no. , 104-114 (1986)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N104",
+  "catalog_ids": [
+   "P051-Q1"
+  ],
+  "title": "deriving the sharp dimensional dilation inequality from the dimension-free one",
+  "source": "Bobkov–Nazarov, Sharp dilation-type inequalities with a fixed parameter of convexity, Journal of Mathematical Sciences (New York) 152, no. 6, 826-839 (2008)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N106",
+  "catalog_ids": [
+   "P055-Q1"
+  ],
+  "title": "symmetric Mahler conjecture",
+  "source": "Nazarov–Petrov–Ryabogin–Zvavitch, A remark on the Mahler conjecture: local minimality of the unit cube, Duke Math. J. 154, no. 3 (2010), 419-430, arXiv:0905.0867",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N107",
+  "catalog_ids": [
+   "P068-Q1",
+   "P076-Q1",
+   "ATT-fnrz-intersection-body-fixed-periodic"
+  ],
+  "title": "fixed and periodic points of the intersection body operator (Lutwak; FNRZ)",
+  "source": "Fish–Nazarov–Ryabogin–Zvavitch, The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball, Preprint, arXiv:1003.4056 [math.MG] (2010), arXiv:1003.4056",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N121",
+  "catalog_ids": [
+   "P139-Q3"
+  ],
+  "title": "other size functionals and other pairs of centers (A25 in general)",
+  "source": "Nazarov–Ryabogin–Yaskin, On the maximal distance between the centers of mass of a planar convex body and its boundary, Discrete \\& Computational Geometry 73, no. 4, 1016-1036 (2025), arXiv:2305.15646",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N125",
+  "catalog_ids": [
+   "P004-Q1",
+   "P005-Q2"
+  ],
+  "title": "Zeros of exponential sums with bounded complex frequencies in discs of radius δl",
+  "source": "Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N128",
+  "catalog_ids": [
+   "P004-Q4"
+  ],
+  "title": "Havin's question: log-integrability for Zygmund-lacunary spectra",
+  "source": "Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N143",
+  "catalog_ids": [
+   "P022-Q1"
+  ],
+  "title": "Bounding the Bang degree by the degree or by the Bernstein degree",
+  "source": "Nazarov–Sodin–Volberg, Lower bounds for quasianalytic functions, I. How to control smooth functions?, Math. Scand. 95 (2004), 59--79., arXiv:math/0208233",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N144",
+  "catalog_ids": [
+   "P022-Q2"
+  ],
+  "title": "Calculus of the Bang degree",
+  "source": "Nazarov–Sodin–Volberg, Lower bounds for quasianalytic functions, I. How to control smooth functions?, Math. Scand. 95 (2004), 59--79., arXiv:math/0208233",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N145",
+  "catalog_ids": [
+   "P022-Q3"
+  ],
+  "title": "Invariance of the Bang degree under real-analytic diffeomorphisms",
+  "source": "Nazarov–Sodin–Volberg, Lower bounds for quasianalytic functions, I. How to control smooth functions?, Math. Scand. 95 (2004), 59--79., arXiv:math/0208233",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N147",
+  "catalog_ids": [
+   "P026-Q2"
+  ],
+  "title": "Disc version with capacity",
+  "source": "Borichev–Nazarov–Sodin, Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions, Math. Scand. 95 (2004), 44--58., arXiv:math/0301217",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N148",
+  "catalog_ids": [
+   "P026-Q3"
+  ],
+  "title": "Constructive proof and sharp quantitative form of Beurling's theorem",
+  "source": "Borichev–Nazarov–Sodin, Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions, Math. Scand. 95 (2004), 44--58., arXiv:math/0301217",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N149",
+  "catalog_ids": [
+   "P028-Q1"
+  ],
+  "title": "Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩",
+  "source": "Nazarov–Peherstorfer–Volberg–Yuditskii, On generalized sum rules for Jacobi matrices, IMRN. International Mathematics Research Notices 2005, no. 3, 155-186 (2005), arXiv:math/0311469",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N150",
+  "catalog_ids": [
+   "P038-Q1"
+  ],
+  "title": "Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)",
+  "source": "Mashreghi–Nazarov–Havin, Beurling-Malliavin multiplier theorem: the seventh proof, St. Petersburg Mathematical Journal 17, no. 5, 699-744 (2006)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N153",
+  "catalog_ids": [
+   "P048-Q1"
+  ],
+  "title": "Erdős–Herzog–Piranian lemniscate conjecture",
+  "source": "Fryntov–Nazarov, New estimates for the length of the Erdos-Herzog-Piranian lemniscate, Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American , arXiv:0808.0717",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N157",
+  "catalog_ids": [
+   "P062-Q1"
+  ],
+  "title": "Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)",
+  "source": "Heo–Nazarov–Seeger, Radial Fourier multipliers in high dimensions, Acta Mathematica, 206, No 1 (2011), 55-92, arXiv:0902.0943",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N158",
+  "catalog_ids": [
+   "P062-Q2"
+  ],
+  "title": "Sogge's local smoothing conjecture",
+  "source": "Heo–Nazarov–Seeger, Radial Fourier multipliers in high dimensions, Acta Mathematica, 206, No 1 (2011), 55-92, arXiv:0902.0943",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N159",
+  "catalog_ids": [
+   "P065-Q1"
+  ],
+  "title": "Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)",
+  "source": "Heo–Nazarov–Seeger, On radial and conical Fourier multipliers, Journal of Geometric Analysis, Vol 21 (2011), issue 1, 96-117, arXiv:1001.2789",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N162",
+  "catalog_ids": [
+   "P129-Q1"
+  ],
+  "title": "Lebesgue constants of Leja points in the complex plane",
+  "source": "Andrievskii–Nazarov, A simple upper bound for Lebesgue constants associated with Leja points on the real line, Journal of Approximation Theory 275, no. , Article ID 105699, 13 p. (2022), arXiv:2111.04607",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ }
+]

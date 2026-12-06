@@ -120,3 +120,158 @@ All other bibliography entries are unchanged and were verified in the original s
   a weighted space", with [BBB2] A. Baranov, Yu. Belov, A. Borichev, Spectral synthesis in de Branges spaces, GAFA 25 (2015), no. 2, 417–452.
 - Audit 1 re-review S4 (optional): "the main results of this note are new".
 - Recompiled: 13 pages, no undefined references, no warnings.
+
+## I. Third round (reviser, 2026-12-06 18:10 UTC)
+
+**Requests answered:**
+- `AUDIT_paper_1.md`, section "Re-review, round 2": required changes Q1–Q3 (V4) and optional O1–O5.
+- `targets/nazarov-q11/check_CMP.md`: wording fixes R1, R2 and R4 for the remark (P2.3), and the precisions for Q1 (P2.4). Its verdict in `targets/nazarov-q11/AUDIT.md` (last section) is VALID.
+
+**Versions:**
+- Base: `main.tex` md5 `7f56c11ffc3068abb5e929366eb63b4d`, 661 lines (commit `ed07875`). This is the version reviewed in round 2.
+- Revised: `main.tex` md5 `bb66b7325418024205364e8899885764`, 681 lines; `main.pdf` md5 `6d630cc4c910174f01239d356ce8482e`.
+- `git diff ed07875 -- paper/nazarov-q11/main.tex`: 9 hunks, +23/−3 lines.
+- The coordinator's commit `e92e4fa` captured an intermediate `main.tex` (md5 `2f7f8893…`) during this round. It differs from the revised version only by the `\nobreakdash` change in item 9 (line 126). The version to audit is the one with md5 `bb66b732…`.
+
+**Page count:** 14 pages instead of 13. The bibliography now starts on page 13 and ends on page 14.
+
+**Numbering:**
+- The only new numbered item is Remark 6.7 (label `rem:CMP`). It is the last item of Section 6, so no other theorem, lemma, remark, equation or section number changes.
+- New bibliography keys: CMP, FK, MiP, Ur.
+- No statement or proof outside the new remark was changed.
+
+**Git:** no git write command was run. Only `paper/nazarov-q11/main.tex`, `main.pdf`, `REVISIONS.md` and `STATUS.md` were written. Scratch files (the Frank–Klotz arXiv PDF, page renders, logs) are in `/tmp/rev3_nq11/` only.
+
+### Item 1: Q1 (required), Section 1.1, line 126
+
+**Request:** credit the prediction-theory literature at the end of the paragraph containing the Miamee sentence, with the checker's precisions.
+
+**Paragraph break:** the Miamee sentence now starts its own paragraph (line 126). The preceding paragraph (line 124) now ends with "…so that nothing like [BBB, Theorem 1.2] holds there."
+
+**New text** appended at the end of that paragraph (line 126), verbatim:
+
+```latex
+In prediction theory the identity $E_A(w)=L^2_A(w)$ of Theorem~\ref{thm:equiv}, which says that every $h\in L^2(w)$ with $\spec h\subset A$ lies in the closed linear span of $\{e_n\}_{n\in A}$, has also been studied for individual sets $A$. For a stationary sequence $X$ with spectral density $w$ it says that $A$ belongs to the family $\Lambda(X)$ introduced by Urbanik~\cite{Ur}, and Frank and Klotz~\cite[Section~3]{FK} call a set $\Z$-exact if the corresponding identity holds for all (also matrix-valued) weights $W$ with $W$ and $W^{-1}$ integrable. Urbanik~\cite[Propositions~2.4--2.7]{Ur} (see also \cite[Lemma~3.8, Theorem~3.9, Corollary~3.10 and Theorem~3.11]{FK}) proved the identity for every admissible $w$ when $A$ is a half-line or a finite or cofinite set, and showed that it is preserved under finite modifications of $A$; the half-line case had been obtained earlier by Miamee and Pourahmadi~\cite[Lemma~3.6]{MiP}, as Frank and Klotz note. By Theorem~\ref{thm:equiv}, this gives $\Pa(A)$ for every finite union of intervals. Frank and Klotz wrote that whether this equality holds ``seems to be a difficult problem, in general''. By Theorem~\ref{thm:weights}(a), it fails for $A=\As$ and $w=w_1$, the weight of Theorem~\ref{thm:C}; this also disproves the case $p=2$ of a duality theorem of Cheng, Miamee and Pourahmadi \cite[Theorem~1]{CMP} (Remark~\ref{rem:CMP}).
+```
+
+**Differences from the auditor's text:**
+- Checker's precisions (P2.4):
+  - "call a set exact" became "call a set $\Z$-exact".
+  - "all (also matrix-valued) weights" became "all (also matrix-valued) weights $W$ with $W$ and $W^{-1}$ integrable".
+  - A clause credits [MiP, Lemma 3.6] for the half-line case, as Frank and Klotz state. This also covers the auditor's O4.
+- Kept unchanged: the statements about [Ur, Propositions 2.4–2.7] and [FK, Lemma 3.8, Theorem 3.9, Corollary 3.10 and Theorem 3.11], the consequence for finite unions of intervals via Theorem 6.3, the quotation, and the pointer to the new remark.
+- Editorial changes:
+  - A relative clause explains the identity $E_A(w)=L^2_A(w)$, because $E_A(w)$ and $L^2_A(w)$ are defined only in Section 6.
+  - "Λ" became "Λ(X)", Urbanik's notation.
+  - "$w=w_1$, the weight of Theorem C" is used, because the name $w_1$ is introduced only in Section 6.
+  - "whether equality holds" became "whether this equality holds".
+  - "Theorem 6.4(a) shows that it fails …; it also disproves …" became "By Theorem 6.4(a), it fails …; this also disproves …".
+- Macros and labels: the paper's own (`\As`, `\Pa`, `\Z`, `thm:equiv` = Theorem 6.3, `thm:weights` = Theorem 6.4, `thm:C`, `rem:CMP`).
+
+**Source check (Frank–Klotz):** I re-read arXiv:math/0106056v1 and confirmed the following.
+- Section 2 defines W̃_q(G*) as the integrable functions with values in the positive Hermitian q×q matrices whose inverse is integrable.
+- Section 3 contains:
+  - the definition "S ⊆ G is G-exact if for any q ∈ ℕ and any W ∈ W̃_q(G*) the set identity M̃(G∖S) = M(S)^d holds", which is "ℤ-exact" for G = ℤ;
+  - Lemma 3.8, Theorem 3.9 and Corollary 3.10;
+  - "A univariate version of the assertion stated thereafter was given in [MiP, Lemma 3.6]", immediately before Theorem 3.11 ("The set ℕ is ℤ-exact", with ℕ = {1, 2, …});
+  - the quotation, verbatim.
+- For q = 1, M(S)^d = L²_{ℤ∖S}(1/w) and M̃(ℤ∖S) = E_{ℤ∖S}(1/w). Through g ↦ g/w their identity is therefore equivalent to E_S(w) = L²_S(w), so "the corresponding identity" is accurate.
+- Urbanik's Propositions 2.4–2.7 were checked against the full text by the checker (check_CMP.md, P2.4). I did not re-read them.
+
+### Item 2: Q2 (required), new Remark 6.7, lines 455–457
+
+**Request:** a new remark after Remark 6.6, labelled `rem:CMP`. It should contain the auditor's text with the checker's insertions R1 and R2, optionally R4, and keep the final sentence about the unproved equality in [CMP].
+
+**Inserted text** (verbatim; line 456 is the body):
+
+```latex
+\begin{remark}[a duality identity of prediction theory]\label{rem:CMP}
+Let $w$ be an admissible weight. For $S\subset\Z\setminus\{0\}$ put $S^c=(\Z\setminus\{0\})\setminus S$ and $\sigma(w,S)=\dist_{L^2(w)}(1,E_S(w))$, the quantity $\sigma_2(w,S)$ of \cite{CMP}, and let $P_X$ denote the orthogonal projection onto a closed subspace $X$ of $L^2(w)$. For $p=2$, \cite[Theorem~1]{CMP} asserts that $\sigma(w,S)\,\sigma(1/w,S^c)=1$ for every admissible $w$ and every such $S$, provided that one of the two factors is positive. This is false. Let $A=S\cup\{0\}$ and $\mathcal N=L^2_A(w)\ominus E_A(w)$. The functional $h\mapsto\hat h(0)=\langle h,1/w\rangle_w$ vanishes on $E_S(w)$, and $E_A(w)=E_S(w)+\C$, so every $h\in E_A(w)$ is $\hat h(0)+u$ with $u\in E_S(w)$; hence $\sigma(w,S)=\|P_{E_A(w)}(1/w)\|_{L^2(w)}^{-1}\ge\|1/w\|_{L^1}^{-1/2}$. The map $g\mapsto g/w$ is unitary from $L^2(1/w)$ onto $L^2(w)$, sends $1$ to $1/w$, and sends $E_{S^c}(1/w)$ onto the closed span of $\{e_n/w\}_{n\notin A}$, whose orthogonal complement is $L^2_A(w)$; hence $\sigma(1/w,S^c)=\|P_{L^2_A(w)}(1/w)\|_{L^2(w)}\ge\|w\|_{L^1}^{-1/2}$, because $1\in L^2_A(w)$ and $\langle 1/w,1\rangle_w=1$. Thus both factors are positive, and the proviso is automatic for $p=2$. Since $L^2_A(w)=E_A(w)\oplus\mathcal N$, we get $\sigma(w,S)\,\sigma(1/w,S^c)\ge1$, with equality if and only if $\hat h(0)=0$ for every $h\in\mathcal N$. Now let $0\neq h\in L^2_{\As}(w_1)\ominus E_{\As}(w_1)$ (Theorem~\ref{thm:weights}(a)) and choose $k$ with $\hat h(k)\neq0$ (possible since $0\neq h\in L^1$ by Lemma~\ref{lem:exact}; note $k\in\As$, so $0\in\As-k$). Multiplication by $e_{-k}$ is unitary on $L^2(w_1)$ and shifts spectra by $-k$, so $e_{-k}h\in L^2_{\As-k}(w_1)\ominus E_{\As-k}(w_1)$; its coefficient at $0$ is $\hat h(k)\neq0$, so the identity fails for $w=w_1$ and $S=(\As-k)\setminus\{0\}$. The same argument shows that the identity holds for a given admissible $w$ and all $S$ if and only if $\{e_n\}$ is hereditarily complete in $L^2(w)$; by Theorem~\ref{thm:equiv}, the case $p=2$ of \cite[Theorem~1]{CMP} is therefore equivalent to a positive answer to Nazarov's question. The proof in \cite{CMP} rests on the equality $L^2_{S^c}(1/w)=E_{S^c}(1/w)$, which, as Frank and Klotz \cite[Section~3]{FK} pointed out, is used there without proof.
+\end{remark}
+```
+
+**Differences from the auditor's text:**
+- The checker's fixes:
+  - R2: after "$E_A(w)=E_S(w)+\C$" the text continues ", so every $h\in E_A(w)$ is $\hat h(0)+u$ with $u\in E_S(w)$".
+  - R1: after "choose $k$ with $\hat h(k)\neq0$" comes "(possible since $0\neq h\in L^1$ by Lemma 6.2; note $k\in\As$, so $0\in\As-k$)".
+  - R4 (optional, applied): the two projection formulas end with the lower bounds $\ge\|1/w\|_{L^1}^{-1/2}$ and $\ge\|w\|_{L^1}^{-1/2}$, the latter "because $1\in L^2_A(w)$ and $\langle 1/w,1\rangle_w=1$". They are followed by "Thus both factors are positive, and the proviso is automatic for $p=2$." This replaces the auditor's "$>0$" after the first formula.
+- Editorial changes:
+  - The remark opens with "Let $w$ be an admissible weight."
+  - It notes that $\sigma(w,S)$ is the quantity $\sigma_2(w,S)$ of [CMP].
+  - It defines the notation $P_X$ for orthogonal projections, which the paper did not have.
+  - The defect space is called $\mathcal N$ instead of $N$, because $N$ denotes a period throughout the paper.
+  - "Therefore" became "Since $L^2_A(w)=E_A(w)\oplus\mathcal N$, we get".
+  - The shift step states why it works: "Multiplication by $e_{-k}$ is unitary on $L^2(w_1)$ and shifts spectra by $-k$".
+  - The last sentence keeps its content and is reworded to avoid "uses … used": "The proof in [CMP] rests on the equality …, which, as Frank and Klotz [FK, Section 3] pointed out, is used there without proof."
+- Not applied: the checker's optional R3 (k = 0 already works, with a numerical value). The checker itself calls the existential proof complete and preferable.
+
+**Mathematics:** the argument is the auditor's V3(c), which is also the checker's independent Lemma 1 and Theorem 2; the lower bounds are the checker's Lemma 1(d). I rechecked each step:
+- ‖P_{E_A}(1/w)‖ ≤ ‖1/w‖_{L²(w)} = ‖1/w‖_{L¹}^{1/2}.
+- ‖P_{L²_A}(1/w)‖ ≥ |⟨1/w, 1⟩_w| / ‖1‖_{L²(w)} = ‖w‖_{L¹}^{−1/2}, because 1 ∈ L²_A(w) as 0 ∈ A.
+- The product of the two factors equals (1 + ‖P_𝒩(1/w)‖² / ‖P_{E_A}(1/w)‖²)^{1/2}.
+- Multiplication by e_{−k} maps E_B onto E_{B−k} and L²_B onto L²_{B−k}.
+
+### Item 3: Q3 (required), bibliography
+
+| Key | Lines | Position |
+|---|---|---|
+| [CMP] | 632–633 | between [BBB2] and [Du] |
+| [FK] | 638–639 | between [Du] and [HMW] |
+| [MiP] | 661–662 | between [Mi] and [Naz] |
+| [Ur] | 676–677 | after [Se] |
+
+- The entries use exactly the requested data. "Szegő" is typeset as `Szeg\H{o}`. The widest label is still [HMW], so the `thebibliography` argument is unchanged.
+- I verified the data against Crossref (queried 2026-12-06):
+  - CMP, DOI 10.1090/S0002-9939-98-04275-0: Proc. Amer. Math. Soc. 126, issue 8, 2333–2340, August 1998.
+  - FK, DOI 10.1002/1522-2616(200210)244:1<64::AID-MANA64>3.0.CO;2-P: Math. Nachr. 244, issue 1, 64–77, October 2002. Crossref has no title for it; the title was taken from arXiv:math/0106056.
+  - Ur, DOI 10.4064/cm-86-2-153-162: Colloq. Math. 86, issue 2, 153–162, 2000.
+  - MiP, DOI 10.1112/jlms/s2-38.1.133: J. London Math. Soc. (2) 38, issue 1, 133–145, August 1988. The Crossref title is "Best Approximations in L^p(dμ) and Prediction Problems of Szegö, Kolmogorov, Yaglom, and Nakazi".
+
+### Item 4: O1 (optional, applied), line 126
+
+"the exponentials form an M-basis exactly when" became "the exponentials form an M-basis (a complete and minimal system whose biorthogonal system is complete) exactly when". It says "complete and minimal" rather than "exact" because "exact" is defined only in Section 6.
+
+### Item 5: O2 (optional, applied), line 126
+
+"(that is, are hereditarily complete; see Section 6)" became "(for $p=2$: hereditarily complete; see Section 6)".
+
+### Item 6: O3 (optional, applied), line 476
+
+A new unnumbered paragraph follows the proof of Lemma 7.1:
+
+> Through Theorem 6.3, parts (i) and (iv) correspond to [FK, Lemma 3.8 and Theorem 3.9], and the case of finite unions of intervals (Corollary 7.4(a) below) also follows from [Ur, Propositions 2.4–2.7]; see Section 1.1.
+
+Every set in Corollary 7.4(a), including its "more generally" clause, is finite, cofinite, or a finite modification of a half-line, so Urbanik's propositions cover all of it.
+
+### Item 7: O5 (optional, applied), line 122
+
+"We have not found Nazarov's question, its answer, …" became "We have not found Nazarov's question in this form, its answer, …". O4 is covered by items 1 and 3.
+
+### Item 8: novelty statements
+
+**Section 1.1, first paragraph (line 122).** It now reads, after the first sentence:
+
+> …; equivalent forms of the question in prediction theory are discussed below. As far as we can tell, the following results are new: the negative answer to the question and the counterexamples of Sections 3–5; the case 1/p+1/q>1 of Theorem B; the 'if' direction of Theorem C; the weights of Theorem 6.4; and Theorem D apart from the case of finite unions of intervals. A new consequence is that the case p=2 of a duality theorem of Cheng, Miamee and Pourahmadi [CMP, Theorem 1] is false (Remark 6.7). Two parts of our results are not new: the 'only if' direction of Theorem C is essentially contained in recent work of Pai, Rocha and Yu [PRY], as explained at the end of this subsection, and the case of finite unions of intervals in Theorem D follows from work of Urbanik [Ur] together with Theorem 6.3. The constructions are short, however, and we cannot rule out that some of them are known in some form.
+
+- This replaces "…and as far as we can tell the main results of this note are new, with one exception: [the PRY direction]…".
+- "Theorem B(ii)" from the request is written as "the case 1/p+1/q>1 of Theorem B". Theorem B is not split into numbered parts in the introduction; this case is Theorem 4.3(ii).
+
+**Abstract (line 57).**
+- New sentence after "…but not hereditarily complete.": "These weights also disprove the case $p=2$ of a duality theorem of Cheng, Miamee and Pourahmadi in prediction theory."
+- "for instance when $A$ is a finite union of intervals" became "for instance when $A$ is a finite union of intervals (this case also follows from work of Urbanik)". This parallels the abstract's existing credit to Pai, Rocha and Yu.
+- The abstract source has 1614 characters, up from 1450.
+
+### Item 9: typography, line 126
+
+The three occurrences of "M-basis" in that paragraph are written `M\nobreakdash-basis`, because the first build broke the line after "M-" on page 3. There is no change in wording.
+
+### Checks after revision
+
+- **Build:** `latexmk -pdf -interaction=nonstopmode` exits with 0. `main.log` has no errors or warnings, no undefined or multiply defined references or citations, and no overfull or underfull boxes.
+- **PDF:** 14 pages. Title correct, Author "Paata Ivanisvili", Creator, Producer, Subject and Keywords empty.
+- **Rendered text:** I read every changed passage in the pdftotext output: the abstract, all of Section 1.1, Remark 6.7, the paragraph after Lemma 7.1, and the bibliography.
+  - There is no "??".
+  - The new references resolve: Remark 6.7 (three times), [CMP, Theorem 1] (four times), [FK, Section 3] (twice), [MiP, Lemma 3.6], [Ur, Propositions 2.4–2.7] (twice), [FK, Lemma 3.8 and Theorem 3.9], and Corollary 7.4(a).
+  - Page renders of pages 1, 3, 10, 11 and 14 were checked.
+- **Cleanup:** `latexmk -c` was run. The directory contains only `main.tex`, `main.pdf`, `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `REVISIONS.md` and `STATUS.md`.
+- **Writing rules:** a case-insensitive scan of `main.tex` and of the PDF text for company and product names finds only the prescribed acknowledgment, "This work was done with Grok Bot and Cursor agents." (now line 622, unchanged). The only author is `\author{Paata Ivanisvili}`.

@@ -1,0 +1,159 @@
+[
+ {
+  "id": "N057",
+  "catalog_ids": [
+   "P108-Q3"
+  ],
+  "title": "Integer-dimensional analogue: is the Girela-Sarrión \\(\\beta\\)-condition necessary?",
+  "source": "Jaye–Nazarov, On the boundedness of non-integer dimension Calderón-Zygmund Operators with antisymmetric kernels, Preprint, arXiv:1604.02014 [math.CA] (2016), arXiv:1604.02014",
+  "literature_status": "SOLVED",
+  "solution_citation": "Jaye–Nazarov–Tolsa, \"The measures with an associated square function operator bounded in \\(L^2\\)\", Adv. Math. 339 (2018) 60–112, doi 10.1016/j.aim.2018.09.025, arXiv:1612.04754 (= P110), Theorem 1.3 (`equivalences`). For non-atomic \\(\\mu\\) the following are equivalent: - (i) all CZOs with smooth odd \\(s\\)-dimensional kernels are bounded; - (ii) all Mattila–Preiss CZOs are bounded; - (iii) the squa",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N074",
+  "catalog_ids": [
+   "P067-Q4",
+   "ATT-nazarov-sodin-gef-hole-forbidden-region"
+  ],
+  "title": "Number of zeros conditioned on the hole event",
+  "source": "Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Ghosh–Nishry, \"Gaussian complex zeroes on the hole event: the emergence of a forbidden region\", Comm. Pure Appl. Math. 72 (2019), DOI 10.1002/cpa.21800, arXiv:1609.00084, Zbl 1417.30002. - Thm 1: $\\mathbb E[n(\\varphi;r)\\mid n(r)=0]=r^2\\int\\varphi\\,d\\mu_0+O(r\\log^2r)$ for smooth $\\varphi$, with $\\mu_0=e\\,m_{\\{|w|=1\\}}+\\mathbf 1_{\\{|w|\\ge\\sqrt e\\}}\\frac{dm}{\\pi}$. - Thm 2: the annulus $r<|z|<\\sqrt",
+  "openness_file": "catalog/openness/C1_random_zeros.md"
+ },
+ {
+  "id": "N075",
+  "catalog_ids": [
+   "P067-Q5"
+  ],
+  "title": "Hole probability for general domains and the dependence of $\\kappa(G)$ on $G$",
+  "source": "Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Nishry–Wennman, \"The forbidden region for random zeros: appearance of quadrature domains\", Comm. Pure Appl. Math. (2023/24), DOI 10.1002/cpa.22142, arXiv:2009.08774. - Main theorem: the asymptotics hold with $\\kappa(G)$ given by an explicit potential-theoretic minimization (balayage / obstacle problem). The conditional zero-free \"forbidden region\" is a quadrature domain. - For \"disk-like\" domain",
+  "openness_file": "catalog/openness/C1_random_zeros.md"
+ },
+ {
+  "id": "N085",
+  "catalog_ids": [
+   "P034-Q5"
+  ],
+  "title": "Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound",
+  "source": "Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412",
+  "literature_status": "SOLVED",
+  "solution_citation": "Chanillo, Logunov, Malinnikova, Mangoubi, \"Local version of Courant's nodal domain theorem\", J. Differential Geom. 126 (2024), no. 1, 49–63, arXiv:2008.00677. Main theorem, verified in the source, for a $C^1$ metric: for any ball $B_{2r}$ and any component $\\Omega_i$ of $B_{2r}\\setminus Z_u$ meeting $B_r$, \"$|\\Omega_i|\\ge c\\min(\\lambda^{-n/2}, r^n/(\\sqrt\\lambda\\log\\lambda)^{n-1})$\". Components of ",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N090",
+  "catalog_ids": [
+   "P067-Q17"
+  ],
+  "title": "Upper excursion sets $\\{f_n>\\varepsilon\\}$ have no macroscopic components",
+  "source": "Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237",
+  "literature_status": "SOLVED",
+  "solution_citation": "Muirhead & Wigman, \"The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration\", Probab. Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8, arXiv:2406.09659. Proposition p:ce combined with Proposition p:lu(iii), verified in the source: for random spherical harmonics $T_\\ell$, all $t\\ge t'>0$ and $r\\in[1/\\ell,\\pi]$, $\\mathbb P(\\",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ },
+ {
+  "id": "N102",
+  "catalog_ids": [
+   "P025-Q1"
+  ],
+  "title": "Milman's question on ψ₂-directions",
+  "source": "Bobkov–Nazarov, Large deviations of typical linear functionals on a convex body with conditional basis, Giné, Evariste (ed.) et al., Stochastic inequalities and applications. Selected papers presented at the Euroconference on ``Stochastic inequalities an",
+  "literature_status": "SOLVED",
+  "solution_citation": "- B. Letwin, D. Mikulincer, \"Dimension-free Gaussian tail estimates for linear functionals on convex bodies\", arXiv:2605.10939 (May 2026). Every centered convex body K ⊂ R^n of volume 1 admits an orthonormal set Θ with |Θ| ≥ 9n/10 such that c√p‖⟨·,v⟩‖₂ ≤ ‖⟨·,v⟩‖_p ≤ C√p‖⟨·,v⟩‖₂ for all v ∈ Θ and p ≥ 1, so ‖⟨·,v⟩‖_{ψ₂} ≤ C′‖⟨·,v⟩‖₂. - For isotropic K, ‖⟨·,v⟩‖₂ = L_K ≤ C by B. Klartag, J. Lehec, \"Af",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N103",
+  "catalog_ids": [
+   "P027-Q1"
+  ],
+  "title": "(1.3) without unconditionality",
+  "source": "Bobkov–Nazarov, On convex bodies and log-concave probability measures with unconditional basis, Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54",
+  "literature_status": "SOLVED",
+  "solution_citation": "- G. Paouris, \"Concentration of mass on convex bodies\", Geom. Funct. Anal. 16 (2006) 1021–1049, DOI 10.1007/s00039-006-0584-5: vol{x ∈ K : |x| ≥ c₁t√n·L_K} ≤ e^{−t√n} for t ≥ 1, for every isotropic K. - With L_K ≤ C (Klartag–Lehec, GAFA 2025, DOI 10.1007/s00039-025-00718-w), this gives (1.3) with t₀ = c₁C and c = 1/(c₁C). - Conversely, (1.3) forces L_K = O(1), since |x| concentrates around √n·L_K.",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N111",
+  "catalog_ids": [
+   "P116-Q1"
+  ],
+  "title": "Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)",
+  "source": "Meyer–Nazarov–Ryabogin–Yaskin, Generalized Grünbaum inequality, Bulletin of the London Mathematical Society 50, no. 4, 745-752 (2018), arXiv:1706.02373",
+  "literature_status": "SOLVED",
+  "solution_citation": "- S. Myroshnychenko, M. Stephen, N. Zhang, \"Grünbaum's inequality for sections\", J. Funct. Anal. (2018), DOI 10.1016/j.jfa.2018.04.001, arXiv:1711.00998, prove c(n,k) = (k/(n+1))^k. The bound is sharp, with equality cases, and they also give a γ-concave functional version. - The hypotheses match FMY's question exactly: P116 uses d for the ambient dimension and dim L = k. - Further generalization: ",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N117",
+  "catalog_ids": [
+   "P137-Q6"
+  ],
+  "title": "Lutwak's question IK = cK",
+  "source": "Alfonseca–Nazarov–Ryabogin–Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).",
+  "literature_status": "SOLVED",
+  "solution_citation": "- MSY, Invent. Math. 241 (2025) 509–558, DOI 10.1007/s00222-025-01342-z, arXiv:2408.08171, Cor. 1.2: yes, even for star-shaped bounded Borel sets up to null sets. - Gardner's update V3.0 (Sep 2026) reports this as a complete solution of the dilatate form of Problems 8.6/8.7. - See P068-Q1 / P076-Q1 for the periodic and GL-twisted versions.",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N119",
+  "catalog_ids": [
+   "P139-Q1"
+  ],
+  "title": "the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions",
+  "source": "Nazarov–Ryabogin–Yaskin, On the maximal distance between the centers of mass of a planar convex body and its boundary, Discrete \\& Computational Geometry 73, no. 4, 1016-1036 (2025), arXiv:2305.15646",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Myroshnychenko, Ryabogin, Tatarko, Yaskin (MRTY), \"The sharp bound on the distance between the centers of mass of a convex body and its boundary\", arXiv:2611.11635 (Nov 8, 2026), Thm 1.1: |⟨c(∂K) − c(K), u⟩| ≤ D_n·w_K(u) and |c(∂K) − c(K)| ≤ D_n·diam K for all convex K ⊂ R^n, and both bounds are sharp. - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt",
+  "openness_file": "catalog/openness/D_convex.md"
+ },
+ {
+  "id": "N126",
+  "catalog_ids": [
+   "P004-Q2"
+  ],
+  "title": "Level sets of Cauchy integrals of measures: projections and capacity",
+  "source": "Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- (a), negative, already before the question was asked: J. M. Marstrand, \"The distribution of the logarithmic derivative of a polynomial\", J. London Math. Soc. 38 (1963) 495–500. He constructed polynomials Q_N of degree N (so C_μ = Q_N′/Q_N with N unit masses and ‖μ‖ = N) for which the projection of {|Q_N′/Q_N| > P} onto the real axis has measure > cP^{−1}N(log N)^{1/2}(log log N)^{−1/2} (as quote",
+  "openness_file": "catalog/openness/E1_uncertainty.md"
+ },
+ {
+  "id": "N154",
+  "catalog_ids": [
+   "P048-Q2"
+  ],
+  "title": "Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})",
+  "source": "Fryntov–Nazarov, New estimates for the length of the Erdos-Herzog-Piranian lemniscate, Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American , arXiv:0808.0717",
+  "literature_status": "SOLVED",
+  "solution_citation": "T. Tao, arXiv:2512.12455 (2025; J. Anal. Math., to appear), Theorem 1.1: - (i) ℓ(∂E₁(p)) ≤ 2n + O(√n); - (ii) ℓ(∂E₁(p)) ≤ 2n + O(1); - (iii) ℓ(∂E₁(p)) ≤ 2n + 4 log 2 + o(1). Bound (iii) is sharp, because ℓ(∂E₁(zⁿ−1)) = 2n + 4 log 2 + O(1/n). Tao quotes the Fryntov–Nazarov sentence about 7/8 and 1/2.",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N168",
+  "catalog_ids": [
+   "P044-Q3",
+   "ATT-nazarov-shapiro-adjoint-toeplitz"
+  ],
+  "title": "Is the adjoint $C_\\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\\varphi$?",
+  "source": "Nazarov–Shapiro, On the Toeplitzness of composition operators, Complex Variables and Elliptic Equations 52, no. 2-3 (2007)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Ž. Čučković, M. Nikpour, \"On the Toeplitzness of the adjoint of composition operators\", JMAA 408 (2013) 541–546, DOI 10.1016/j.jmaa.2013.06.030, zbMATH 1322.47031. For every disc automorphism $\\varphi_\\alpha(z)=(\\alpha-z)/(1-\\bar\\alpha z)$ with $\\alpha\\neq0$ (which is not a rotation), $C^*_{\\varphi_\\alpha}$ is not SAT. - zbMATH review (K. Zhu): \"answers in the negative an open question raised by",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N172",
+  "catalog_ids": [
+   "P060-Q1",
+   "P088-Q1"
+  ],
+  "title": "Is the Lipschitz double operator integral bounded from $\\mathbf S_1$ to $\\mathbf S_{1,\\infty}$? (the Nazarov–Peller conjecture)",
+  "source": "Nazarov–Peller, Lipschitz functions of perturbed operators, Comptes Rendus. Mathématique. Académie des Sciences, Paris 347, no. 15-16, 857-862 (2009), arXiv:0905.4855",
+  "literature_status": "SOLVED",
+  "solution_citation": "- M. Caspers, D. Potapov, F. Sukochev, D. Zanin, \"Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture\", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. - They prove $\\|f(A)-f(B)\\|_{1,\\infty}\\le c\\|f'\\|_\\infty\\|A-B\\|_1$. - Thm 1.2: $\\|T^{A,A}_{f^{[1]}}(V)\\|_{1,\\infty}\\le c\\|f'\\|_\\infty\\|V\\|_1$. - The two-measure version follows b",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ }
+]

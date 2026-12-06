@@ -1,0 +1,270 @@
+[
+ {
+  "id": "N163",
+  "catalog_ids": [
+   "P138-Q1",
+   "ATT-kns-schwartz-convergent-interpolation"
+  ],
+  "title": "Schwartz-convergent interpolation formula for supercritical pairs",
+  "source": "Kulikov–Nazarov–Sodin, Fourier uniqueness and non-uniqueness pairs, Journal of Mathematical Physics, Analysis, Geometry 21, no. 1, 84-130 (2025), arXiv:2306.14013",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/E2_approx_fourier.md"
+ },
+ {
+  "id": "N165",
+  "catalog_ids": [
+   "P039-Q2"
+  ],
+  "title": "Sharpness of the KNV double-exponential gradient bound for critical SQG",
+  "source": "Kiselev–Nazarov–Volberg, Global well-posedness for the critical 2D dissipative quasi-geostrophic equation, Inventiones Mathematicae 167, no. 3, 445-453 (2007), arXiv:math/0604185",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N170",
+  "catalog_ids": [
+   "P046-Q3"
+  ],
+  "title": "Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation",
+  "source": "Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N177",
+  "catalog_ids": [
+   "P124-Q1",
+   "ATT-gmn-gelfand-jet-extremal-bound"
+  ],
+  "title": "A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities",
+  "source": "Gordon–Moroz–Nazarov, Gelfand-type problem for turbulent jets, J. Differential Equations 269 (2020), 5959-5996, arXiv:1905.11504",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N185",
+  "catalog_ids": [
+   "P047-Q1"
+  ],
+  "title": "Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case)",
+  "source": "Holtz–Nazarov–Peres, New coins from old, smoothly, Constr. Approx. 33 (2011), no. 3, 331-363, arXiv:0808.1936",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N186",
+  "catalog_ids": [
+   "P047-Q2"
+  ],
+  "title": "Bernoulli factories with a finite α-th moment of the number of tosses",
+  "source": "Holtz–Nazarov–Peres, New coins from old, smoothly, Constr. Approx. 33 (2011), no. 3, 331-363, arXiv:0808.1936",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N188",
+  "catalog_ids": [
+   "P058-Q1"
+  ],
+  "title": "Dimension of convolutions of arbitrary self-similar measures (correlation dimension)",
+  "source": "Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N193",
+  "catalog_ids": [
+   "P061-Q1"
+  ],
+  "title": "Factor-of-IID chromatic number of regular trees",
+  "source": "Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N194",
+  "catalog_ids": [
+   "P061-Q2"
+  ],
+  "title": "Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)",
+  "source": "Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N196",
+  "catalog_ids": [
+   "P061-Q4",
+   "ATT-lyons-nazarov-factor-iid-perfect-matchings"
+  ],
+  "title": "Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching?",
+  "source": "Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N197",
+  "catalog_ids": [
+   "P061-Q5"
+  ],
+  "title": "Limiting independence ratio of random regular graphs",
+  "source": "Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N199",
+  "catalog_ids": [
+   "P066-Q1",
+   "ATT-cnp-extended-permanence-conjecture"
+  ],
+  "title": "Persistence Conjecture (weakly reversible mass-action systems are persistent)",
+  "source": "Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N200",
+  "catalog_ids": [
+   "P066-Q2"
+  ],
+  "title": "Extended Persistence Conjecture (endotactic κ-variable systems)",
+  "source": "Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N201",
+  "catalog_ids": [
+   "P066-Q3"
+  ],
+  "title": "Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)",
+  "source": "Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N202",
+  "catalog_ids": [
+   "P066-Q4"
+  ],
+  "title": "Global Attractor Conjecture (Horn 1974)",
+  "source": "Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N203",
+  "catalog_ids": [
+   "P112-Q1"
+  ],
+  "title": "Sample complexity of worst-case trace reconstruction",
+  "source": "Nazarov–Peres, Trace reconstruction with $\\exp( O( n^{1/3} ) )$ samples, Hatami, Hamed (ed.) et al., Proceedings of the 49th annual ACM SIGACT symposium on theory of computing, STOC '17, Montreal, QC, Canada, June 19--23, 2, arXiv:1612.03599",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N206",
+  "catalog_ids": [
+   "P120-Q1"
+  ],
+  "title": "Sharp L¹ Poincaré constant √(2/π) on the Hamming cube",
+  "source": "Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N207",
+  "catalog_ids": [
+   "P120-Q2"
+  ],
+  "title": "Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2",
+  "source": "Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N212",
+  "catalog_ids": [
+   "P125-Q1"
+  ],
+  "title": "Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)",
+  "source": "Ivanisvili–Nazarov, On Weissler's conjecture on the Hamming cube I, IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022), arXiv:1907.11359",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N214",
+  "catalog_ids": [
+   "P131-Q1"
+  ],
+  "title": "Uniqueness of global solutions (one force, one solution) in weak disorder",
+  "source": "Hurth–Khanin–Lameda–Nazarov, On a factorization formula for the partition function of directed polymers, Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023), arXiv:2107.12738",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N216",
+  "catalog_ids": [
+   "P131-Q3"
+  ],
+  "title": "Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞",
+  "source": "Hurth–Khanin–Lameda–Nazarov, On a factorization formula for the partition function of directed polymers, Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023), arXiv:2107.12738",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N218",
+  "catalog_ids": [
+   "P142-Q2"
+  ],
+  "title": "Convergence time to the p-harmonic extension with boundary",
+  "source": "Amir–Nazarov–Peres, Convergence rate of $\\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$, Preprint, arXiv:2508.19411 [math.PR] (2025), arXiv:2508.19411",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N225",
+  "catalog_ids": [
+   "ATT-nazarov-sodin-nodal-component-questions"
+  ],
+  "title": "Large components and component-count variance for random nodal sets (Sodin's lecture notes)",
+  "source": "attributed to Nazarov; see catalog/attributed/",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/ATT_attributed.md"
+ },
+ {
+  "id": "N227",
+  "catalog_ids": [
+   "W001-Q1"
+  ],
+  "title": "The positivity set of a harmonic polynomial in R^3 is not polynomially small",
+  "source": "F. Nazarov, Unsolved problems (web page, archived 2006–2010)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/W001_unsolved_page.md"
+ }
+]

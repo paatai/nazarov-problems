@@ -1,0 +1,19 @@
+Commands that reproduce the stored outputs (run in this directory, d = 2).
+Every job seeds its own generator from its arguments, so the results do not
+depend on how the jobs are split into runs or on the number of processes.
+
+python3 count_paths.py validate > validate_output.txt
+    (seed 7, the default of validate(); 2100 random boxes)
+
+python3 count_paths.py bern,geom,twosided,nonatomsup,acc0.2,acc0.5,sqrtexp,poly3 50,100,200,400 4000 2026 > counts_output.txt
+    (x = (n/2, n/2), B = 4000 samples per law and n, seed 2026)
+
+python3 propB_mechanism.py > propB_output.txt
+    (seed 20261206, fixed in the script)
+
+python3 surgery_check.py none 5000 2026 >  surgery_output.txt
+python3 surgery_check.py nog3 2000 2026 >> surgery_output.txt
+python3 surgery_check.py sep2 2000 2026 >> surgery_output.txt
+python3 surgery_check.py boxR 5000 2026 >> surgery_output.txt
+    (N_PER_LAW = 5000 for none and boxR, 2000 for nog3 and sep2, seed 2026;
+     each run uses a pool of 6 processes, one per law)

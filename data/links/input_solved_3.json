@@ -1,0 +1,156 @@
+[
+ {
+  "id": "N173",
+  "catalog_ids": [
+   "P071-Q2"
+  ],
+  "title": "Unbounded growth of a high Sobolev norm for SQG",
+  "source": "Kiselev–Nazarov, A simple energy pump for the surface quasi-geostrophic equation, Holden, Helge (ed.) et al., Nonlinear partial differential equations. The Abel symposium 2010. Proceedings of the Abel symposium, Oslo, Norway, Septem, arXiv:1106.4591",
+  "literature_status": "SOLVED",
+  "solution_citation": "- S. He, A. Kiselev, \"Small scale creation for solutions of the SQG equation\", Duke Math. J. 170 (2021) 1027–1041, DOI 10.1215/00127094-2020-0064, arXiv:1903.07485. - Thm 1.1: there is smooth periodic data with $\\sup_{t\\le T}\\|\\nabla^2\\theta(t)\\|_\\infty\\ge e^{\\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also ",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N175",
+  "catalog_ids": [
+   "P102-Q1"
+  ],
+  "title": "Haagerup-tensor triple operator integrals, $\\mathbf S_p\\times\\mathbf S_q\\to\\mathbf S_r$ when $\\frac1p+\\frac1q>\\frac12$",
+  "source": "Aleksandrov–Nazarov–Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Advances in Mathematics 295, no. , 1-52 (2016), arXiv:1505.07173",
+  "literature_status": "SOLVED",
+  "solution_citation": "A. B. Aleksandrov, V. V. Peller, \"Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals\", Bull. LMS 49 (2017), DOI 10.1112/blms.12034, arXiv:1603.04910, zbMATH 1441.47022. - Thm 3.1, with $m=3$: if $p,q\\in[2,\\infty]$, the integral lies in $\\mathbf S_r$, $\\frac1r=\\frac1p+\\frac1q$, with norm $\\le\\|\\Psi\\|_{\\rm h}\\|T\\|_{\\mathbf S_p}\\|R\\|_{\\mathbf S_q}$. They cred",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N176",
+  "catalog_ids": [
+   "P102-Q2"
+  ],
+  "title": "Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs",
+  "source": "Aleksandrov–Nazarov–Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Advances in Mathematics 295, no. , 1-52 (2016), arXiv:1505.07173",
+  "literature_status": "SOLVED",
+  "solution_citation": "- The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5). - Source: Aleksandrov–Peller, \"Functions of perturbed pairs of noncommuting contractions\", Izv. Math. 83 (2019",
+  "openness_file": "catalog/openness/F_operators_pde.md"
+ },
+ {
+  "id": "N184",
+  "catalog_ids": [
+   "P016-Q1"
+  ],
+  "title": "Busemann–Petty problem in ℝ^4",
+  "source": "Nazarov–Podkorytov, Ball, Haagerup, and distribution functions, Havin, V. P. (ed.) et al., Complex analysis, operators, and related topics. The S. A. Vinogradov memorial volume. Basel: Birkhäuser. Oper. Theory, Adv",
+  "literature_status": "SOLVED",
+  "solution_citation": "- G. Zhang, \"A positive solution to the Busemann–Petty problem in R^4\", Ann. of Math. (2) 149 (1999), 535–543, DOI 10.2307/120974, arXiv:math/9903205 (Zbl 0937.52004). The answer in ℝ^4 is yes. - R. J. Gardner, A. Koldobsky, Th. Schlumprecht, \"An analytic solution to the Busemann–Petty problem on sections of convex bodies\", Ann. of Math. (2) 149 (1999), 691–703, DOI 10.2307/120978, arXiv:math/9903",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N192",
+  "catalog_ids": [
+   "P058-Q5"
+  ],
+  "title": "Furstenberg's projection question for the one-dimensional Sierpiński gasket",
+  "source": "Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850",
+  "literature_status": "SOLVED",
+  "solution_citation": "M. Hochman, \"On self-similar sets with overlaps and inverse theorems for entropy\", Ann. of Math. 180 (2014), 773–822, arXiv:1212.1873, Theorem 1.6. The projections are F_t = {Σ_k i_k 3^{−k} : i_k ∈ {0, 1, t}}, and dim F_t = 1 for every t ∉ ℚ. Hochman credits the derivation to Shmerkin and Solomyak. I checked the theorem in the arXiv text.",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N195",
+  "catalog_ids": [
+   "P061-Q3"
+  ],
+  "title": "Borel/measurable König theorem for 3-regular bipartite graphs",
+  "source": "Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092",
+  "literature_status": "SOLVED",
+  "solution_citation": "- A. Marks, \"A determinacy approach to Borel combinatorics\", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching. - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, \"Hyperfiniteness and Borel combinatorics\", arXiv:1611.02204: \"for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no ",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N198",
+  "catalog_ids": [
+   "P061-Q6"
+  ],
+  "title": "Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d",
+  "source": "Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092",
+  "literature_status": "SOLVED",
+  "solution_citation": "- D. Gamarnik, M. Sudan, \"Limits of local algorithms over sparse random graphs\", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*. - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0258: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N208",
+  "catalog_ids": [
+   "P120-Q3"
+  ],
+  "title": "Discrete surface-measure constant σ(p) (is σ(1) = 1?)",
+  "source": "Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930",
+  "literature_status": "SOLVED",
+  "solution_citation": "- P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, \"Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent\", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public). - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2. - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A). - Refereed: P",
+  "openness_file": "catalog/openness/G_prob_comb.md"
+ },
+ {
+  "id": "N220",
+  "catalog_ids": [
+   "ATT-lyons-nazarov-measurable-chromatic-free-group"
+  ],
+  "title": "Measurable chromatic number of the free-group shift graph",
+  "source": "attributed to Nazarov; see catalog/attributed/",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Upper bound: Bernshteyn, Adv. Math. 353 (2019) 153–223, arXiv:1604.07349, via a measurable Lovász Local Lemma. The paper says it \"answers a question of Lyons and Nazarov\" up to a factor 2. - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\\ln(2n)/(2n)$. - The details are in Bernshteyn, \"Borel fractional colorings",
+  "openness_file": "catalog/openness/ATT_attributed.md"
+ },
+ {
+  "id": "N221",
+  "catalog_ids": [
+   "ATT-nazarov-bitree-partial-energy"
+  ],
+  "title": "Partial energy without total energy on the bi-tree",
+  "source": "attributed to Nazarov; see catalog/attributed/",
+  "literature_status": "SOLVED",
+  "solution_citation": "Mozolyako–Volberg, \"Essential differences of potential theories on a tree and on a bi-tree\", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains \"Here is the question asked by Fedor Nazarov\", and its abstract says that the third counterexample \"disproves the estimate $\\int_{T^2}\\mathbb V^\\nu_x\\,d\\nu\\le F(x)$ for any $F$ whatso",
+  "openness_file": "catalog/openness/ATT_attributed.md"
+ },
+ {
+  "id": "N222",
+  "catalog_ids": [
+   "ATT-nazarov-density-square-function-wolff"
+  ],
+  "title": "Square function of density differences vs. Wolff energy for non-integer $s$",
+  "source": "attributed to Nazarov; see catalog/attributed/",
+  "literature_status": "SOLVED",
+  "solution_citation": "Chousionis–Prat–Tolsa, \"Square functions of fractional homogeneity and Wolff potentials\", IMRN 2016, DOI 10.1093/imrn/rnv202, arXiv:1410.5272, Theorem 1.1. It \"answers a question of F. Nazarov (private communication)\". The comparability fails for integer $s$. - The motivating problem, Wolff energy vs. $\\|R^s\\mu\\|^2_{L^2(\\mu)}$ for non-integer $s\\in(1,d-1)$, is the Mateu–Prat–Verdera block of `B_ri",
+  "openness_file": "catalog/openness/ATT_attributed.md"
+ },
+ {
+  "id": "N224",
+  "catalog_ids": [
+   "ATT-nazarov-peller-weak-type-lipschitz"
+  ],
+  "title": "Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)",
+  "source": "attributed to Nazarov; see catalog/attributed/",
+  "literature_status": "SOLVED",
+  "solution_citation": "Caspers–Potapov–Sukochev–Zanin, \"Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture\", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. They prove $\\|f(X)-f(Y)\\|_{1,\\infty}\\le c_{abs}\\|f'\\|_\\infty\\|X-Y\\|_1$ in semifinite von Neumann algebras, which contains the conjecture with matching hypotheses.",
+  "openness_file": "catalog/openness/ATT_attributed.md"
+ },
+ {
+  "id": "N226",
+  "catalog_ids": [
+   "ATT-nazarov-zvavitch-rotation-invariant-surface-area"
+  ],
+  "title": "Maximal $\\gamma_p$-surface area of convex bodies",
+  "source": "attributed to Nazarov; see catalog/attributed/",
+  "literature_status": "SOLVED",
+  "solution_citation": "Livshyts, \"Maximal surface area of a convex set in $\\mathbb R^n$ with respect to exponential rotation invariant measures\", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball's upper and Nazarov's lower bound, $n^{1/4}$.",
+  "openness_file": "catalog/openness/ATT_attributed.md"
+ },
+ {
+  "id": "N236",
+  "catalog_ids": [
+   "W001-Q8"
+  ],
+  "title": "Is every F_σδ subset of the circle a set of convergence of a power series?",
+  "source": "F. Nazarov, Unsolved problems (web page, archived 2006–2010)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- T. W. Körner, \"The behavior of power series on their circle of convergence\", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: \"Theorem (Körner). There is a $G_\\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 ",
+  "openness_file": "catalog/openness/W001_unsolved_page.md"
+ }
+]

@@ -1,0 +1,296 @@
+[
+ {
+  "id": "N002",
+  "catalog_ids": [
+   "P009-Q2"
+  ],
+  "title": "is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞?",
+  "source": "Nazarov–Treil', The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis, St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N004",
+  "catalog_ids": [
+   "P011-Q1"
+  ],
+  "title": "two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent?",
+  "source": "Nazarov–Treil–Volberg, Bellman functions and two weight inequalities for Haar multipliers, Journal of the American Mathematical Society 12, no. 4, 909-928 (1999), arXiv:math/9711209",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N012",
+  "catalog_ids": [
+   "P018-Q2"
+  ],
+  "title": "is solvability of the (interpreted) Bellman equation necessary or sufficient?",
+  "source": "Nazarov–Treil–Volberg, Bellman function in stochastic control and harmonic analysis, Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop ",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N013",
+  "catalog_ids": [
+   "P024-Q1"
+  ],
+  "title": "operators that almost intertwine two singular unitary operators",
+  "source": "Nazarov–Volberg, The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces \\(K_\\theta\\), Journal d'Analyse Mathématique 87, no. , 385-414 (2002)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N015",
+  "catalog_ids": [
+   "P032-Q1"
+  ],
+  "title": "the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform",
+  "source": "Volberg–Nazarov, Heating of the Ahlfors-Beurling operator, and estimates of its norm, St. Petersburg Mathematical Journal 15, no. 4, 563-573 (2004)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N016",
+  "catalog_ids": [
+   "P032-Q2"
+  ],
+  "title": "how to use Burkholder's function without subordination",
+  "source": "Volberg–Nazarov, Heating of the Ahlfors-Beurling operator, and estimates of its norm, St. Petersburg Mathematical Journal 15, no. 4, 563-573 (2004)",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N017",
+  "catalog_ids": [
+   "P043-Q1",
+   "P077-Q1"
+  ],
+  "title": "real-variable two-weight characterization for Calderón–Zygmund operators (background)",
+  "source": "Nazarov–Treil–Volberg, Two weight inequalities for individual Haar multipliers and other well localized operators, Math. Res. Lett. 15 (2008), no. 3, 583--597, arXiv:math/0702758",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N019",
+  "catalog_ids": [
+   "P077-Q3"
+  ],
+  "title": "how can one bump general (non-absolutely-continuous) measures?",
+  "source": "Nazarov–Reznikov–Treil–Volberg, A Bellman function proof of the $L^2$ bump conjecture, Journal d'Analyse Mathématique 121, no. , 255-277 (2013), arXiv:1202.2406",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N020",
+  "catalog_ids": [
+   "P087-Q1"
+  ],
+  "title": "the one-sided (separated) bump conjecture",
+  "source": "Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N021",
+  "catalog_ids": [
+   "P087-Q2"
+  ],
+  "title": "can the ε-integrability restriction in Theorem 3.1 be removed?",
+  "source": "Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N023",
+  "catalog_ids": [
+   "P089-Q1"
+  ],
+  "title": "Lerner's inequality for the centered maximal function (\\(n=1\\), \\(n=2\\), and \\(n\\ge3\\) with \\(1<p<n/(n-2)\\))",
+  "source": "Ivanisvili–Jaye–Nazarov, Lerner's inequality in arbitrary dimension",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A2_weights.md"
+ },
+ {
+  "id": "N026",
+  "catalog_ids": [
+   "P099-Q2"
+  ],
+  "title": "does allowing multipliers \\(|\\varepsilon_J|\\le1\\) instead of \\(\\pm1\\) change the weighted weak-type norm?",
+  "source": "Nazarov–Reznikov–Vasyunin–Volberg, A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators, Preprint, arXiv:1506.04710 [math.AP] (2015), arXiv:1506.04710",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A2_weights.md"
+ },
+ {
+  "id": "N028",
+  "catalog_ids": [
+   "P103-Q1"
+  ],
+  "title": "what information is lost when Calderón–Zygmund operators are replaced by sparse operators?",
+  "source": "Lerner–Nazarov, Intuitive dyadic calculus: the basics, Expositiones Mathematicae 37, no. 3, 225-265 (2019), arXiv:1508.05639",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A2_weights.md"
+ },
+ {
+  "id": "N032",
+  "catalog_ids": [
+   "P114-Q3"
+  ],
+  "title": "does scalar sparse domination imply convex body domination?",
+  "source": "Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/A2_weights.md"
+ },
+ {
+  "id": "N037",
+  "catalog_ids": [
+   "P049-Q1"
+  ],
+  "title": "Multidimensional curvature-type criterion for \\(L^2\\)-boundedness of Riesz transforms",
+  "source": "Nazarov–Volberg, On analytic capacity of portions of continuum and a question of T.\\,Murai, Mitrea, Dorina (ed.) et al., Perspectives in partial differential equations, harmonic analysis and applications. A volume in honor of Vladimir G. Maz'",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N040",
+  "catalog_ids": [
+   "P052-Q3"
+  ],
+  "title": "Beating the \\(n^{-1/4}\\) barrier for the upper bound",
+  "source": "Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N044",
+  "catalog_ids": [
+   "P069-Q3"
+  ],
+  "title": "A direct proof that \\(A_2\\) implies Helson–Szegő",
+  "source": "Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N046",
+  "catalog_ids": [
+   "P082-Q1",
+   "P110-Q1"
+  ],
+  "title": "David–Semmes problem in codimension > 1 (AD-regular case)",
+  "source": "Nazarov–Tolsa–Volberg, On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1, Acta Mathematica 213, no. 2, 237-321 (2014), arXiv:1212.5229",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N049",
+  "catalog_ids": [
+   "P085-Q1"
+  ],
+  "title": "Hofmann's local Tb problem without buffering, super-duality range",
+  "source": "Hytönen–Nazarov, The local Tb theorem with rough test functions, Advances in Mathematics 372, no. , Article ID 107306, 35 p. (2020), arXiv:1206.0907",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N052",
+  "catalog_ids": [
+   "P092-Q2",
+   "P104-Q1",
+   "ATT-jaye-nazarov-reflectionless-rigidity"
+  ],
+  "title": "Classification of reflectionless measures for the \\(s\\)-Riesz transform",
+  "source": "Jaye–Nazarov, Reflectionless measures for Calderón-Zygmund operators, Preprint, arXiv:1309.6661 [math.AP] (2013), arXiv:1309.6661",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N058",
+  "catalog_ids": [
+   "P110-Q3"
+  ],
+  "title": "Direct proof of the implications between square-function and SIO boundedness",
+  "source": "Jaye–Nazarov–Tolsa, The measures with an associated square function operator bounded in $L^2$, Advances in Mathematics 339, no. , 60-112 (2018), arXiv:1612.04754",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N065",
+  "catalog_ids": [
+   "P037-Q3",
+   "P067-Q11",
+   "ATT-nsv-allocation-basin-neighbours"
+  ],
+  "title": "$\\mathbb EN_z=8/3$",
+  "source": "Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C1_random_zeros.md"
+ },
+ {
+  "id": "N067",
+  "catalog_ids": [
+   "P037-Q5",
+   "P067-Q11"
+  ],
+  "title": "Number $M$ of basins meeting at a local maximum: mean $8$ and tails",
+  "source": "Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C1_random_zeros.md"
+ },
+ {
+  "id": "N076",
+  "catalog_ids": [
+   "P067-Q6"
+  ],
+  "title": "Exact constants in the Jancovici–Lebowitz–Manificat law",
+  "source": "Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237",
+  "literature_status": "PARTIALLY SOLVED",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C1_random_zeros.md"
+ },
+ {
+  "id": "N079",
+  "catalog_ids": [
+   "P090-Q1"
+  ],
+  "title": "Range of Gaussian Taylor series in the critical regime (Question 1.4)",
+  "source": "Nazarov–Nishry–Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147--184, arXiv:1301.0529",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C1_random_zeros.md"
+ },
+ {
+  "id": "N084",
+  "catalog_ids": [
+   "P034-Q4",
+   "ATT-nps-higher-dim-positivity-volume"
+  ],
+  "title": "Optimal lower bound for $\\operatorname{Vol}\\{u>0\\}$ in terms of doubling for harmonic functions, $n\\ge3$ (and asymmetry of eigenfunctions in dimension $\\ge3$)",
+  "source": "Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412",
+  "literature_status": "UNCLEAR",
+  "solution_citation": "",
+  "openness_file": "catalog/openness/C2_nodal.md"
+ }
+]

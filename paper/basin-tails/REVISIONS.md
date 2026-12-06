@@ -94,12 +94,31 @@ checked against `data/src/P037/section12.tex`, l.52–53, and the claim against 
 
 ## Files
 
-MD5_TABLE
+| file | md5 before | md5 after |
+|---|---|---|
+| `main.tex` (555 → 560 lines) | `c8ace7e10a4cf475d52e85f1d2f6993f` | `c07ae1ea89dd331f0809ebce532eda1e` |
+| `main.pdf` (13 → 13 pages) | `5c9a6849253170cb0e41b04a0f1e760d` | `ff190abec22d2e35337714e3265b263e` |
+| `code/lemmaG_check.py` | `8d5bf51e6ef3e3e579aa976fe79f1b98` | `ea1badcc7eb074df1b0d9e7db0c59968` |
+| `code/lemmaG_check.txt` | `10f2bcb94f7e9aa8e7092f8d13888b19` | `53a26b37ba0b262fee9aa455220a25ca` |
+| `code/stress_flower.py` | (new) | `0f763716600bfc2c8a44caa45c321483` |
+| `code/stress_flower.txt` | (new) | `581567a40daef3d64449cb2d15f87709` |
 
-All other files in `paper/basin-tails/` and `code/` are unchanged: `check_constants.py`, `check_constants.txt`,
-`margins.py`, `margins.txt`, `sim_flower.py`, `sim_flower.txt`, `figure_flower.py`, `fig_flower.pdf`, `fig_flower.txt`,
-and the two audit reports.
+`STATUS.md` was updated and `REVISIONS.md` is new. All other files are unchanged (their md5s were checked against those
+recorded before the revision): `code/check_constants.py`, `code/check_constants.txt`, `code/margins.py`, `code/margins.txt`,
+`code/sim_flower.py`, `code/sim_flower.txt`, `code/figure_flower.py`, `code/fig_flower.pdf`, `code/fig_flower.txt`, and the
+two audit reports.
 
 ## Compilation
 
-COMPILATION
+- `pdflatex` was run three times in `paper/basin-tails/`. The log has no warnings, no undefined references or citations,
+  and no overfull or underfull boxes. `latexmk -c` then removed the auxiliary files.
+- `main.pdf` has 13 pages. Its metadata gives the title and the author Paata Ivanisvili; the Creator and Producer fields are
+  empty.
+- `pdftotext` checks:
+  - no unresolved references ("??");
+  - the required acknowledgment sentence occurs once, as the last line before the references, and also only once in
+    `main.tex` (l.533);
+  - no other company, product or software-agent names occur in the PDF text, `main.tex`, `code/`, `REVISIONS.md` or
+    `STATUS.md`.
+- Code was run with one BLAS thread per process, at most two processes at a time: `stress_flower.py` (18 min 44 s),
+  `sim_flower.py` (3 min 25 s, re-run for confirmation) and `lemmaG_check.py` (0.5 s). `__pycache__` was removed.

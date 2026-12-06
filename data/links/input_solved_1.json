@@ -1,0 +1,160 @@
+[
+ {
+  "id": "N001",
+  "catalog_ids": [
+   "P009-Q1"
+  ],
+  "title": "the exact Bellman function of the dyadic Carleson embedding theorem",
+  "source": "Nazarov–Treil', The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis, St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- A. Melas, \"The Bellman functions of dyadic-like maximal operators and related inequalities\", Adv. Math. 192 (2005) 310–340, DOI 10.1016/j.aim.2004.04.013, found the formula by combinatorial arguments. - V. Vasyunin and A. Volberg, \"Monge–Ampère equation and Bellman optimization of Carleson embedding theorems\", Amer. Math. Soc. Transl. (2) 226 (2009) 195–238, DOI 10.1090/trans2/226/16, arXiv:0803",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N003",
+  "catalog_ids": [
+   "P009-Q3",
+   "ATT-nazarov-treil-matrix-factorization-extrapolation"
+  ],
+  "title": "matrix Jones factorization and Rubio de Francia extrapolation",
+  "source": "Nazarov–Treil', The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis, St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)",
+  "literature_status": "SOLVED",
+  "solution_citation": "M. Bownik and D. Cruz-Uribe, \"Extrapolation and factorization of matrix weights\", arXiv:2210.09443, Math. Ann. 395 (2026), DOI 10.1007/s00208-026-03465-x. They prove a Rubio de Francia extrapolation theorem for matrix A_p weights, and a Jones-type factorization of matrix A_p weights in terms of matrix A_1 weights. D. Cruz-Uribe's survey arXiv:2508.13352 says of these problems: \"These problems were",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N007",
+  "catalog_ids": [
+   "P013-Q1"
+  ],
+  "title": "sharp dimensional growth of the vector dyadic Carleson embedding",
+  "source": "Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- M. Goldberg, \"Asymptotic properties of the vector Carleson embedding theorem\", Proc. Amer. Math. Soc. 130 (2002) 529–531, DOI 10.1090/S0002-9939-01-06109-3: \"The dyadic Carleson embedding operator acting on ℂ^n-valued functions has norm at least C log n.\" - F. Nazarov, G. Pisier, S. Treil and A. Volberg, \"Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts\", J. Reine",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N008",
+  "catalog_ids": [
+   "P013-Q2"
+  ],
+  "title": "the harmonic (Poisson) embedding instead of the dyadic one",
+  "source": "Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)",
+  "literature_status": "SOLVED",
+  "solution_citation": "NPTV 2002 (above). The zbMATH review lists \"Carleson measures in the upper half-plane\" among its objects and says the paper finds \"the sharp dimensional estimates for our objects\"; the continuous embedding grows like log n. D. Rydhe, \"Two more counterexamples to the infinite dimensional Carleson embedding theorem\", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120, arXiv:1608.0672",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N009",
+  "catalog_ids": [
+   "P013-Q3",
+   "ATT-ntv-analytic-vs-antianalytic-carleson"
+  ],
+  "title": "a measure that embeds analytic but not antianalytic vector functions",
+  "source": "Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)",
+  "literature_status": "SOLVED",
+  "solution_citation": "D. Rydhe, \"Vectorial Hankel operators, Carleson embeddings, and notions of BMOA\", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says \"We answer this question in the negativ",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N011",
+  "catalog_ids": [
+   "P018-Q1"
+  ],
+  "title": "solve the Bellman equation for the two-weight inequality (3.1)",
+  "source": "Nazarov–Treil–Volberg, Bellman function in stochastic control and harmonic analysis, Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop ",
+  "literature_status": "SOLVED",
+  "solution_citation": "V. Vasyunin and A. Volberg, \"The Bellman functions for a certain two-weight inequality: a case study\", Algebra i Analiz 18 (2006), no. 2, 24–56; St. Petersburg Math. J. 18 (2007) 201–222, DOI 10.1090/S1061-0022-07-00953-3. Vasyunin's \"Cincinnati lectures on Bellman functions\", arXiv:1508.07668, §2, summarizes the result. - Setting: B(x;m,M) = sup |J|^{-1} Σ |(u,h_I)||(v,h_I)| under m² ≤ ⟨u⟩_I⟨v⟩_I",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N014",
+  "catalog_ids": [
+   "P024-Q2"
+  ],
+  "title": "the NTV conjecture for the two-weight Hilbert transform (background)",
+  "source": "Nazarov–Volberg, The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces \\(K_\\theta\\), Journal d'Analyse Mathématique 87, no. , 385-414 (2002)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, \"Two-weight inequality for the Hilbert transform: a real variable characterization, I\", Duke Math. J. 163 (2014) 2795–2820, DOI 10.1215/00127094-2826690, arXiv:1201.4319. - M. Lacey, \"Two-weight inequality for the Hilbert transform: a real variable characterization, II\", Duke Math. J. 163 (2014) 2821–2840, DOI 10.1215/00127094-2826799, arXiv:",
+  "openness_file": "catalog/openness/A1_bellman.md"
+ },
+ {
+  "id": "N025",
+  "catalog_ids": [
+   "P099-Q1",
+   "P109-Q1"
+  ],
+  "title": "is \\([w]_{A_1}\\log[w]_{A_1}\\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)?",
+  "source": "Nazarov–Reznikov–Vasyunin–Volberg, A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators, Preprint, arXiv:1506.04710 [math.AP] (2015), arXiv:1506.04710",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Hilbert transform: Lerner–Nazarov–Ombrosi (= P119), \"On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture\", Anal. PDE 13 (2020) 1939–1954, arXiv:1710.07700, doi 10.2140/apde.2020.13.1939. Theorem: \"There exists \\(c'>0\\) such that for all \\(t\\ge1\\), \\(\\varphi_H(t)\\ge c't\\log(e+t)\\)\". - Martingale transforms: Osękowski, \"Explicit counterexamples to the weak Muckenhoupt–Wheed",
+  "openness_file": "catalog/openness/A2_weights.md"
+ },
+ {
+  "id": "N030",
+  "catalog_ids": [
+   "P114-Q1"
+  ],
+  "title": "the matrix \\(A_2\\) conjecture (linear bound for CZOs on \\(L^2(W)\\))",
+  "source": "Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Domelevo–Petermichl–Treil–Volberg, \"The matrix \\(A_2\\) conjecture fails, i.e. \\(3/2>1\\)\", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found). - Theorem 1.1: there is \\(c>0\\) such that for all large \\(Q\\) there exist a \\(2\\times2\\) real weight \\(W\\) with \\([W]_{\\mathbf A_2}\\le Q\\) and \\(g\\ne0\\) with \\(\\|Hg\\|_{L^2(W)}\\ge cQ^{3/2}\\|g\\|_{L^2(W)}\\). - Lower bounds are also proved for a",
+  "openness_file": "catalog/openness/A2_weights.md"
+ },
+ {
+  "id": "N035",
+  "catalog_ids": [
+   "P030-Q1"
+  ],
+  "title": "Principal values for general CZOs on nonhomogeneous spaces",
+  "source": "Nazarov–Treil–Volberg, The \\(Tb\\)-theorem on non-homogeneous spaces., Acta Mathematica 190, no. 2, 151-239 (2003)",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Jaye–Nazarov, \"Three revolutions in the kernel are worse than one\", IMRN 2018, doi 10.1093/imrn/rnx101, arXiv:1307.3678 (= P094), Thm 1.1 and §8. For \\(K(z)=\\bar z/z^2\\) there is a purely unrectifiable probability measure with \\(\\mu(B(z,r))\\le Cr\\) and \\(\\mathcal H^1(\\operatorname{supp}\\mu)<\\infty\\). Its \\(T_\\mu\\) is bounded on \\(L^2(\\mu)\\), yet \\(T_\\mu(1)\\) fails to exist as a principal value \\",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N039",
+  "catalog_ids": [
+   "P052-Q2"
+  ],
+  "title": "Does \\(\\mathrm{Fav}(\\mathcal K_n)\\) decay like \\(n^{-1}\\)?",
+  "source": "Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942",
+  "literature_status": "SOLVED",
+  "solution_citation": "Bateman–Volberg, \"An estimate from below for the Buffon needle probability of the four-corner Cantor set\", Math. Res. Lett. 17 (2010), no. 5, 959–967, doi 10.4310/MRL.2010.v17.n5.a12, proves \\(\\mathrm{Fav}(\\mathcal K_n)\\ge c\\log n/n\\). Dąbrowski (arXiv:2610.35502) notes the \\(1/n\\) rate \"initially … was conjectured to be sharp. Surprisingly, Bateman and Volberg … found a geometric argument giving ",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N042",
+  "catalog_ids": [
+   "P069-Q1"
+  ],
+  "title": "Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?",
+  "source": "Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596",
+  "literature_status": "SOLVED",
+  "solution_citation": "Lacey–Sawyer–Uriarte-Tuero, \"The two weight inequality for Hilbert transform, coronas, and energy conditions\", arXiv:1108.2319, show the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N043",
+  "catalog_ids": [
+   "P069-Q2",
+   "ATT-ntv-two-weight-hilbert-t1"
+  ],
+  "title": "Two-weight T1 theorem for the Hilbert transform with no extra assumptions",
+  "source": "Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596",
+  "literature_status": "SOLVED",
+  "solution_citation": "- Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, doi 10.1215/00127094-2826690, and Lacey, Duke Math. J. 163 (2014) 2821–2840, doi 10.1215/00127094-2826799: the characterization for measures without common point masses. - Hytönen, \"The two-weight inequality for the Hilbert transform with general measures\", Proc. LMS 117 (2018) 483–526, doi 10.1112/plms.12136: general measures.",
+  "openness_file": "catalog/openness/B_riesz.md"
+ },
+ {
+  "id": "N048",
+  "catalog_ids": [
+   "P083-Q2"
+  ],
+  "title": "Power-type instead of logarithmic dependence on the number of large-density scales",
+  "source": "Jaye–Nazarov–Volberg, The fractional Riesz transform and an exponential potential, St. Petersburg Mathematical Journal 24, no. 6, 903-938 (2013), arXiv:1204.2135",
+  "literature_status": "SOLVED",
+  "solution_citation": "- JNRT, Mem. AMS 266 (2020), arXiv:1602.02821, Theorem 4.1. Let \\(s\\in(d-1,d)\\) and let \\(\\mu\\) be finite with growth. If \\(|\\langle\\mathcal R(f\\mu),1\\rangle_\\mu|\\le\\|f\\|_{L^2(\\mu)}\\sqrt{\\mu(\\mathbb R^d)}\\) for all mean-zero \\(f\\in\\operatorname{Lip}_0\\), then \\(\\sum_{Q\\in\\mathcal D}D_\\mu(Q)^2\\mu(Q)\\le C\\mu(\\mathbb R^d)\\) \"where \\(C>0\\) depends only on \\(s\\) and \\(d\\)\". - From \\(\\|R\\mu\\|_{L^\\infty}",
+  "openness_file": "catalog/openness/B_riesz.md"
+ }
+]

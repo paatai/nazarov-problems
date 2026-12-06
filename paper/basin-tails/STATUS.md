@@ -2,9 +2,11 @@
 
 **Title.** Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential
 **Author.** Paata Ivanisvili
-**Files.** `main.tex`, `main.pdf` (13 pages, amsart; pdflatex run three times, no warnings, no undefined references,
-no overfull boxes), `code/` (scripts with outputs, every file < 25 KB).
-**Status.** Complete draft. **Awaiting two independent paper audits.**
+**Files.** `main.tex` (560 lines), `main.pdf` (13 pages, amsart; pdflatex run three times, no warnings, no undefined
+references, no overfull boxes), `code/` (scripts with outputs, every file < 25 KB), `REVISIONS.md` (changes made after the
+paper audits).
+**Status.** Both paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) returned PASS WITH MINOR REVISIONS.
+**Revisions applied, awaiting confirmation by both auditors** (details in `REVISIONS.md`).
 
 ## Problem addressed
 Nazarov, Sodin, Volberg, *Transportation to random zeroes by the gradient flow*, GAFA 17 (2007), Section 12.3
@@ -32,19 +34,22 @@ Novelty is stated as "new as far as we can tell". Theorem 2 is presented as a sh
    Remark 4.3 (labelled "conditional on [Kri06]; not part of Theorems 1 and 2").
 5. Lemma 5.1 (area: N_0 ≤ 4ρ² − 1 if all basin closures meeting D̄(0,ρ) have diameter ≤ ρ), Lemma 5.2
    (diameter via NSV Thm 1.4 and a union bound over unit-grid squares), proof of Theorem 2, Remark 5.3.
-6. Numerical evidence (explicitly not used in proofs): separatrix tracing, constant checks, bound (4.1),
-   figure, Monte Carlo data from [Iva, §11].
+6. Numerical evidence (explicitly not used in proofs): separatrix tracing (Table 1; robustness claim stated for
+   N = 100 only), stress test with perturbations normalised by their true sup norm (N = 20, 40, 100), constant checks,
+   bound (4.1), figure, Monte Carlo data from [Iva, §11].
 7. The remaining gap: limits of the area argument; what a basin with N neighbours contains; estimates (M1)
-   saddle overcrowding and (M2) length version of the long gradient curve theorem, with a heuristic
+   saddle overcrowding (with the local repulsion result of [HOR25] as context) and (M2) length version of the long
+   gradient curve theorem, with a heuristic
    N^{κα/(κ+α)}; what would close the gap; no conjecture.
 
 ## Code (`code/`, run as `python3 name.py > name.txt`)
 | script | output | runtime | result |
 |---|---|---|---|
-| `sim_flower.py` | `sim_flower.txt` | ≈ 3.5 min | 6 runs (N = 30, 60, 100; perturbation scales 1–3000): all saddles join o to b_k |
+| `sim_flower.py` | `sim_flower.txt` | ≈ 3.5 min | 6 runs (N = 30, 60, 100; perturbation scales 1–3000, normalised by Σ_k\|h_k\|): all saddles join o to b_k |
+| `stress_flower.py` | `stress_flower.txt` | ≈ 19 min | Part 1: true sup norms of the Table 1 perturbations are 0.23–0.33 sε_N. Part 2 (true sup norm 3000ε_N; constants and Blaschke factors at the saddle, 8 phases each; 3 random polynomials): N = 100 all 19 intact; N = 40: 4 Blaschke factors break it; N = 20: all 8 constants and 5 Blaschke factors break it |
 | `check_constants.py` | `check_constants.txt` | ≈ 3 s | Part A: all inequalities of Lemmas 3.2, 3.3, 4.1 and Thm 1(b) hold; Part B: all grid margins positive |
 | `margins.py` | `margins.txt` | ≈ 3 s | model (h = 0) margins; model saddle at x = ℓ + 0.0228 for N = 100 |
-| `lemmaG_check.py` | `lemmaG_check.txt` | < 1 s | exact (4.1) exceeds ½N² log N by ≤ 1.91N² (100 ≤ N ≤ 2000), 1.232N² at N = 3·10⁴ |
+| `lemmaG_check.py` | `lemmaG_check.txt` | < 1 s | exact (4.1) exceeds ½N² log N by ≤ 1.91N² (100 ≤ N ≤ 2000), 1.232N² at N = 3·10⁴, 1.206N² at N = 10⁶; limit 2 log 2 − ¼ ≈ 1.136 |
 | `figure_flower.py` | `fig_flower.pdf`, `fig_flower.txt` | ≈ 15 s | Figure 1; grid basin areas 3.153 (central), 3.140–3.142 (petals) |
 
 Script labels use the paper's notation (ℓ, Δ, m, Λ).
@@ -65,9 +70,16 @@ Script labels use the paper's notation (ℓ, Δ, m, Λ).
 - Cross-references to the companion preprint checked against `paper/gef-basins/main.tex`.
 - Hygiene: the required acknowledgment sentence is the last line before the bibliography and appears nowhere else; PDF metadata
   contains only title and author (creator and producer empty); figure PDF has no metadata; no third-party sources saved.
+- Revisions after the two paper audits (see `REVISIONS.md`): '≈ −0.9n²' corrected to '= −0.9n² + O(n)'; Remark 3.8(i) now
+  uses the argument of Lemma 5.1 for the N + 1 basins (diameter ≥ ½√(N+1)); the robustness claim is restricted to N = 100,
+  with a new sup-norm stress test showing breakdown for some perturbations at N = 20 and 40; the omitted NSV passage is
+  described, including the 'Clearly' sentence corrected by Lemma 2.1; optional items applied except audit 1, item 7, and
+  the publisher of [NS10].
 
 ## Unresolved
 - The order of decay in Question 12.4 (gap √N (log N)^{3/2} versus ½N² log N in the exponent).
 - Remark 4.3 (generalised Krishnapur bound) and the estimates (M1), (M2) are unproved and labelled as such.
 - Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 09:10 PT; l. 122 '≈ −0.9n²' → '= −0.9n² + O(n)'; Remark 3.8(i): cite the proof of
-  Lemma 5.1 for the N+1 basins (diameter ≥ ½√(N+1)) instead of Remark 5.3(ii); constants 22735, 63009 match the record). Paper audit 2: running.
+  Lemma 5.1 for the N+1 basins (diameter ≥ ½√(N+1)) instead of Remark 5.3(ii); constants 22735, 63009 match the record). Paper audit 2:
+  PASS WITH MINOR REVISIONS (R1 stress-test claim, R2 = Remark 3.8(i), R3 omitted passage). **Revisions applied, awaiting
+  confirmation by both auditors.**

@@ -77,6 +77,7 @@ problems:
   solution_citation: ''
   our_status: 'claimed, audit pending — partial: (1.1) does not follow from the other four conditions (explicit weights); 8 of 32 fail-patterns realised; the remaining two non-implications open'
   openness_file: catalog/openness/A1_bellman.md
+  target: five-conditions
 - id: N006
   slug: are-the-green-potential-sufficient-conditions-fo
   title: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
@@ -869,6 +870,7 @@ problems:
   solution_citation: ''
   our_status: 'claimed, audit pending — partial: P(ℓ_z > R) ≤ C R e^{−2R} (so 2R − log R − C ≤ Λ(R) ≤ C R^{8/5}); P(τ_z > t) = e^{−2t}; exact order open'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: gradient-curve-tail
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -1189,6 +1191,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  target: nodal-concentration
 - id: N088
   slug: variance-bn-2-and-gaussian-fluctuations-of-n-f-n
   title: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)
@@ -1747,6 +1750,7 @@ problems:
   solution_citation: ''
   our_status: 'claimed, audit pending — partial: the sharp constant 4 in the regime of small frequency spread (Λ|I| = o(n)); full question open (4 ≤ A_∞ ≤ 2e)'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: turan-constant
 - id: N130
   slug: one-sided-uncertainty-principle-for-decay-in-dis
   title: One-sided uncertainty principle for decay in distribution
@@ -2424,6 +2428,7 @@ problems:
   solution_citation: ''
   our_status: 'claimed, audit pending — answer YES in the Lipschitz version: bounded exponentially decaying solutions that are not differentiable (not Lipschitz, not C¹) exist for every Lipschitz constant γ > 0 when A has non-closed range and some positive spectrum; C¹ 𝒢 open'
   openness_file: catalog/openness/F_operators_pde.md
+  target: nonsmooth-decay
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
@@ -2740,6 +2745,7 @@ problems:
   solution_citation: ''
   our_status: 'claimed, audit pending — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2)'
   openness_file: catalog/openness/G_prob_comb.md
+  target: beckner-cube
 - id: N205
   slug: sharp-constant-in-the-l-p-poincar-inequality-on
   title: Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2
@@ -2818,6 +2824,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  target: saw-maximal-paths
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
@@ -3110,6 +3117,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  target: salem-lp
 - id: N233
   slug: uniform-zygmund-type-inequality-for-random-spars
   title: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
