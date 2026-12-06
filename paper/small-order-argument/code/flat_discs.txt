@@ -1,0 +1,5 @@
+T = 10, rho = 0.5, Gamma = 2.8029, e^-Gamma = 0.0606; threshold |P| < sin(pi/128) = 0.02454
+  k    m_k    flat radius  ratio to e^-Gamma
+  3     31         0.4320               7.12
+  4    100         0.3873               6.39
+  5    316         0.3603               5.94

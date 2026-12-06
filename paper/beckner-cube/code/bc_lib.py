@@ -28,10 +28,14 @@ def H_kummer(nu, x):
 
 
 def H_pcfd(nu, x):
-    """H_nu(x) = e^{x^2/4} D_nu(x) (parabolic cylinder function D)."""
+    """H_nu(x) = e^{x^2/4} D_nu(x) (parabolic cylinder function D).
+    The rounding of x^2/4 costs about 2 log10|x| digits in e^{x^2/4}; guard digits absorb it."""
     nu = mp.mpf(nu)
     x = mp.mpf(x)
-    return mp.exp(x * x / 4) * mp.pcfd(nu, x)
+    extra = 5 + (2 * int(mp.log10(abs(x))) if abs(x) > 1 else 0)
+    with mp.workdps(mp.mp.dps + extra):
+        v = mp.exp(x * x / 4) * mp.pcfd(nu, x)
+    return +v
 
 
 def H(nu, x):
