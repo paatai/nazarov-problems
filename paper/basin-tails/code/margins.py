@@ -1,4 +1,4 @@
-"""Numerical sanity check (evidence only) of the model inequalities used in Proposition F (constructor_A.md, Section 3).
+"""Numerical sanity check (evidence only) of the model inequalities used in Lemma 3.3 of the paper (h = 0).
 
 Model g(z) = z (z^N - r^N), r = 1/2, coordinate z = r exp(v/N), v = x + i y.
 W_g(v) = x + N log|1 - e^v| - (N r^2 / 2) exp(2x/N)  (= N U_g(z) + const).

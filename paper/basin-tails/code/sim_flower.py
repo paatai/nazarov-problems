@@ -1,5 +1,6 @@
 """Evidence only: trace the descending separatrices of the saddles of U_f, f = g + h, g(z) = z(z^N - r^N), r = 1/2,
-with a random polynomial perturbation h, sup_{|z|<=1}|h| <= eps = r^(N+1)/(100 N) (the size allowed in Proposition F).
+with a random polynomial perturbation h, sup_{|z|<=1}|h| <= eps = r^(N+1)/(100 N) (the size allowed in Proposition 3.7
+of the paper).
 For each k we locate the saddle near the ray arg z = 2 pi k / N by Newton's method on F = f' - conj(z) f, trace both
 descending separatrices with an adaptive RK45 integrator (stopping within 0.05 r/N of a zero of f; the zeros of f are
 obtained by Newton's method started at the zeros of g), and record which zero each one approaches.

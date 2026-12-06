@@ -165,3 +165,4 @@
 - 2026-12-06 08:02 PT — basin-tails (P037-Q4) VERIFIED (hostile VALID/VALID WITH FIXES + blind VALID): exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}); exact order open. N066 updated; paper writer launched.
 - 2026-12-06 08:04 PT — nazarov-q9 paper: revisions from both audits applied (Theorem C now states C(K) ≍ log K and log log Λ; 19 pp.); both auditors re-reviewing.
 - 2026-12-06 08:11 PT — mps paper: audit 1 PASS WITH MINOR REVISIONS (false Remark 2.1, rounding direction in tables, references); both lists sent to the writer.
+- 2026-12-06 08:12 PT — smooth-backward-uniqueness paper: revisions applied (16 pp.; Theorem L credited to Lyubič / Agmon–Nirenberg / companion paper); both auditors re-reviewing.

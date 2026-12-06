@@ -1,4 +1,4 @@
-"""Evaluates the exact right-hand side of the bound in Lemma 4.1 of constructor_A.md:
+"""Evaluates the exact right-hand side of the bound (4.1) in the proof of Lemma 4.1 of the paper:
   -log P <= log 2 + 4(K+1) + 2(K+1)*Lam - sum_{k<=K} log k!,
 with eps' = 2^{-(N+1)} / (100 N sqrt((N+1)!)), K = least integer >= N+1 with (K+1)! >= 16 pi / eps'^2,
 Lam = log(2(K+1)/eps'). Also checks the intermediate inequalities used in the proof. Evidence only."""
