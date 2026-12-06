@@ -97,6 +97,30 @@ minpoly = sum(v[j] * k ** j for j in range(7))
 print("minimal polynomial of kappa (own linear algebra):", sp.expand(minpoly))
 claimed = 360 * k ** 6 + 1992 * k ** 5 + 3876 * k ** 4 - 1890 * k ** 3 + 129 * k ** 2 + 34 * k - 3
 print("equals the claimed sextic:", sp.expand(minpoly - claimed) == 0)
+
+
+def minpoly_in_field(elem, var):
+    pw = [sp.Poly(1, T)]
+    for j in range(6):
+        pw.append((pw[-1] * elem).rem(p6))
+    Mt = sp.Matrix([[q.coeff_monomial(T ** i) for q in pw] for i in range(6)])
+    v = Mt.nullspace()[0]
+    den = sp.ilcm(*[sp.fraction(z)[1] for z in v])
+    v = [sp.Integer(z * den) for z in v]
+    g = sp.igcd(*v)
+    v = [z / g for z in v]
+    if v[-1] < 0:
+        v = [-z for z in v]
+    return sp.expand(sum(v[j] * var ** j for j in range(7)))
+
+
+Svar = sp.symbols('S')
+mp_s = minpoly_in_field(s_star, Svar)
+mp_a = minpoly_in_field((sp.Poly(1, T) - s_star * sp.Poly(1 - T, T)).rem(p6), Svar)
+print("minpoly of s*:", mp_s, "; claimed 6S^6-10S^5-36S^4+136S^3-103S^2+12S-8:",
+      sp.expand(mp_s - (6 * Svar ** 6 - 10 * Svar ** 5 - 36 * Svar ** 4 + 136 * Svar ** 3 - 103 * Svar ** 2 + 12 * Svar - 8)) == 0)
+print("minpoly of a* = 1 - s*(1-t*):", mp_a, "; claimed a^6-6a^5-19a^4-34a^3+27a^2-20a+3:",
+      sp.expand(mp_a - (Svar ** 6 - 6 * Svar ** 5 - 19 * Svar ** 4 - 34 * Svar ** 3 + 27 * Svar ** 2 - 20 * Svar + 3)) == 0)
 Pk = sp.Poly(claimed, k)
 print("sextic irreducible:", Pk.is_irreducible, "; real roots:", [sp.N(r, 30) for r in sp.real_roots(Pk)])
 kap_num = sp.N(kap.as_expr().subs(T, tstar), 50)

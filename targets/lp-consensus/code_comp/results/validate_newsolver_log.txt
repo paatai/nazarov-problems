@@ -1,0 +1,44 @@
+star nl=50 p=2.0 eps=0.25: generic 50.8+-0.2  grouped 50.8+-0.2  z=+0.15
+star nl=50 p=2.0 eps=0.05: generic 52.0+-0.2  grouped 52.1+-0.2  z=-0.32
+star nl=50 p=3.0 eps=0.25: generic 52.0+-0.2  grouped 52.1+-0.2  z=-0.19
+star nl=50 p=3.0 eps=0.05: generic 155.7+-0.5  grouped 155.8+-0.5  z=-0.13
+star nl=50 p=10.0 eps=0.25: generic 132.3+-0.4  grouped 131.8+-0.4  z=+0.99
+star nl=50 p=10.0 eps=0.05: generic 224.2+-0.7  grouped 222.4+-0.7  z=+1.89
+star nl=400 p=2.0 eps=0.25: generic 402.7+-1.3  grouped 399.6+-1.3  z=+1.75
+star nl=400 p=2.0 eps=0.05: generic 400.4+-1.3  grouped 400.7+-1.3  z=-0.19
+star nl=400 p=3.0 eps=0.25: generic 400.2+-1.3  grouped 401.4+-1.3  z=-0.70
+star nl=400 p=3.0 eps=0.05: generic 846.1+-3.5  grouped 843.1+-3.5  z=+0.61
+star nl=400 p=10.0 eps=0.25: generic 1443.5+-4.1  grouped 1447.3+-4.1  z=-0.65
+star nl=400 p=10.0 eps=0.05: generic 2518.0+-7.9  grouped 2521.5+-7.9  z=-0.32
+K13_outlier          p= 2.0 eps=0.25 T=9 exact E[min(tau,T+1)]=4.90719 P(tau>T)=0.1665 MC=4.90266+-0.00338 z=-1.34  [0.6s]
+K13_outlier          p= 2.0 eps=0.10 T=9 exact E[min(tau,T+1)]=5.28495 P(tau>T)=0.2805 MC=5.28715+-0.00370 z=+0.60  [0.6s]
+K13_outlier          p= 3.0 eps=0.25 T=9 exact E[min(tau,T+1)]=4.90716 P(tau>T)=0.1665 MC=4.91024+-0.00338 z=+0.91  [0.9s]
+K13_outlier          p= 3.0 eps=0.10 T=9 exact E[min(tau,T+1)]=5.24481 P(tau>T)=0.2747 MC=5.24879+-0.00367 z=+1.08  [0.9s]
+K13_outlier          p= 1.5 eps=0.25 T=9 exact E[min(tau,T+1)]=3.89484 P(tau>T)=0.0959 MC=3.88993+-0.00292 z=-1.68  [0.8s]
+K13_outlier          p= 1.5 eps=0.10 T=9 exact E[min(tau,T+1)]=5.03454 P(tau>T)=0.2121 MC=5.03653+-0.00350 z=+0.57  [1.0s]
+K13_outlier          p=10.0 eps=0.25 T=9 exact E[min(tau,T+1)]=4.90715 P(tau>T)=0.1665 MC=4.90133+-0.00338 z=-1.72  [1.0s]
+K13_outlier          p=10.0 eps=0.10 T=9 exact E[min(tau,T+1)]=5.25693 P(tau>T)=0.2817 MC=5.25348+-0.00368 z=-0.94  [1.1s]
+P4_halves            p= 2.0 eps=0.25 T=9 exact E[min(tau,T+1)]=8.62920 P(tau>T)=0.5603 MC=8.62740+-0.00185 z=-0.97  [0.8s]
+P4_halves            p= 2.0 eps=0.10 T=9 exact E[min(tau,T+1)]=9.98761 P(tau>T)=0.9896 MC=9.98774+-0.00013 z=+1.05  [1.2s]
+P4_halves            p= 3.0 eps=0.25 T=9 exact E[min(tau,T+1)]=8.62920 P(tau>T)=0.5603 MC=8.62991+-0.00185 z=+0.38  [0.9s]
+P4_halves            p= 3.0 eps=0.10 T=9 exact E[min(tau,T+1)]=9.98761 P(tau>T)=0.9896 MC=9.98739+-0.00013 z=-1.72  [1.2s]
+P4_halves            p= 1.5 eps=0.25 T=9 exact E[min(tau,T+1)]=8.62920 P(tau>T)=0.5603 MC=8.62961+-0.00185 z=+0.22  [0.9s]
+P4_halves            p= 1.5 eps=0.10 T=9 exact E[min(tau,T+1)]=9.98761 P(tau>T)=0.9896 MC=9.98757+-0.00013 z=-0.33  [1.2s]
+P4_halves            p=10.0 eps=0.25 T=9 exact E[min(tau,T+1)]=8.62920 P(tau>T)=0.5603 MC=8.62844+-0.00185 z=-0.41  [0.9s]
+P4_halves            p=10.0 eps=0.10 T=9 exact E[min(tau,T+1)]=9.98761 P(tau>T)=0.9896 MC=9.98773+-0.00013 z=+0.91  [1.3s]
+diamond_deg2vertex   p= 2.0 eps=0.25 T=9 exact E[min(tau,T+1)]=5.00898 P(tau>T)=0.1440 MC=5.01572+-0.00320 z=+2.11  [0.7s]
+diamond_deg2vertex   p= 2.0 eps=0.10 T=9 exact E[min(tau,T+1)]=6.23674 P(tau>T)=0.3503 MC=6.23783+-0.00375 z=+0.29  [0.8s]
+diamond_deg2vertex   p= 3.0 eps=0.25 T=9 exact E[min(tau,T+1)]=5.08407 P(tau>T)=0.1577 MC=5.08067+-0.00326 z=-1.04  [1.5s]
+diamond_deg2vertex   p= 3.0 eps=0.10 T=9 exact E[min(tau,T+1)]=6.26044 P(tau>T)=0.3826 MC=6.25946+-0.00381 z=-0.26  [1.8s]
+diamond_deg2vertex   p= 1.5 eps=0.25 T=9 exact E[min(tau,T+1)]=4.05446 P(tau>T)=0.1047 MC=4.05578+-0.00301 z=+0.44  [1.5s]
+diamond_deg2vertex   p= 1.5 eps=0.10 T=9 exact E[min(tau,T+1)]=5.23379 P(tau>T)=0.2042 MC=5.22469+-0.00340 z=-2.68  [2.2s]
+diamond_deg2vertex   p=10.0 eps=0.25 T=9 exact E[min(tau,T+1)]=5.08134 P(tau>T)=0.1558 MC=5.07679+-0.00326 z=-1.40  [1.9s]
+diamond_deg2vertex   p=10.0 eps=0.10 T=9 exact E[min(tau,T+1)]=6.49497 P(tau>T)=0.4376 MC=6.49305+-0.00389 z=-0.49  [2.8s]
+K14_two              p= 2.0 eps=0.25 T=8 exact E[min(tau,T+1)]=6.46692 P(tau>T)=0.3800 MC=6.46799+-0.00249 z=+0.43  [0.7s]
+K14_two              p= 2.0 eps=0.10 T=8 exact E[min(tau,T+1)]=7.14630 P(tau>T)=0.5710 MC=7.14859+-0.00253 z=+0.90  [0.8s]
+K14_two              p= 3.0 eps=0.25 T=8 exact E[min(tau,T+1)]=6.74413 P(tau>T)=0.4570 MC=6.74719+-0.00253 z=+1.21  [1.0s]
+K14_two              p= 3.0 eps=0.10 T=8 exact E[min(tau,T+1)]=7.17076 P(tau>T)=0.5857 MC=7.17591+-0.00253 z=+2.03  [1.2s]
+K14_two              p= 1.5 eps=0.25 T=8 exact E[min(tau,T+1)]=6.44450 P(tau>T)=0.3691 MC=6.44557+-0.00248 z=+0.43  [1.4s]
+K14_two              p= 1.5 eps=0.10 T=8 exact E[min(tau,T+1)]=6.63775 P(tau>T)=0.4343 MC=6.63713+-0.00254 z=-0.25  [1.4s]
+K14_two              p=10.0 eps=0.25 T=8 exact E[min(tau,T+1)]=7.00600 P(tau>T)=0.5275 MC=7.00500+-0.00253 z=-0.39  [1.6s]
+K14_two              p=10.0 eps=0.10 T=8 exact E[min(tau,T+1)]=7.17819 P(tau>T)=0.5896 MC=7.17433+-0.00254 z=-1.52  [1.9s]

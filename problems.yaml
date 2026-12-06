@@ -448,6 +448,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  target: cww-constant
 - id: N034
   slug: what-is-b-on-1-3
   title: what is \(\mathbb B\) on \((1,\sqrt3)\)?
@@ -461,6 +462,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  target: cww-constant
 - id: N035
   slug: principal-values-for-general-czos-on-nonhomogene
   title: Principal values for general CZOs on nonhomogeneous spaces
@@ -952,6 +954,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  target: gef-normality
 - id: N071
   slug: is-r-r-h-sufficient-for-normality-when-h-c-0
   title: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$?
@@ -966,6 +969,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  target: gef-normality
 - id: N072
   slug: normality-for-h-c-l-2-0-1-0
   title: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$
@@ -980,6 +984,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  target: gef-normality
 - id: N073
   slug: zeros-as-weakly-correlated-perturbations-of-the
   title: Zeros as weakly correlated perturbations of the lattice
@@ -1033,6 +1038,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  target: jlm-constants
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -1299,6 +1305,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  target: nodal-variance
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -2386,6 +2393,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  target: chemotaxis-bound
 - id: N179
   slug: free-l-1-l-bound-for-the-fokker-planck-flow-with
   title: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
@@ -2399,6 +2407,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  target: chemotaxis-bound
 - id: N180
   slug: bounded-decaying-solutions-of-ax-x-g-x-that-are
   title: Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$
@@ -3054,6 +3063,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  target: nazarov-q11
 - id: N230
   slug: dividing-an-equilateral-triangle-into-n-congruen
   title: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
