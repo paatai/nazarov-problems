@@ -75,3 +75,251 @@ touching $B(a_0)$. The bound $\mathbb P(N_0\ge N)\le\mathbb P(\text{some basin n
 best this argument can give: a basin of diameter $\rho$ and area $\pi$ can, as far as area alone is concerned, be within distance
 $1$ of $\asymp\rho^2$ unit cells (a space-filling tentacle). (ii) The open-problem paragraph of [P, §10.3] proposed the same rate
 via a (missing) large-deviation bound for saddle counts; Lemma U1 removes the need for it.
+
+## 3. The robust flower: deterministic part of Theorem L [proved]
+
+### 3.1 Target configuration and coordinates
+Fix an integer $N\ge100$ and put
+$$r=\tfrac12,\qquad c=1-r^2=\tfrac34,\qquad\omega=e^{2\pi i/N},\qquad g(z)=z\,(z^N-r^N),\qquad\varepsilon=\frac{r^{N+1}}{100N},$$
+$$\mathcal F=\mathcal F_N=\Big\{f\text{ entire}:\ \sup_{|z|\le1}|f(z)-g(z)|\le\varepsilon\Big\}.$$
+For $f\in\mathcal F$ write $h=f-g$. By Cauchy's estimate on $D(z,1-|z|)$, for $|z|\le0.51$: $|h(z)|\le\varepsilon$ and $|h'(z)|\le\varepsilon/0.49\le2.05\varepsilon$.
+All sets used below lie in $\bar D(0,re^{1/N})\subset\bar D(0,0.51)$.
+
+The zeros of $g$ are $0$ and $r\omega^k$ ($k=0,\dots,N-1$): an overcrowded "flower" with $N+1$ zeros in $\bar D(0,\frac12)$. The mechanism:
+on each ray $\arg z=2\pi k/N$ through a ring zero, $U_g$ has a saddle at modulus $\approx r(c/N)^{1/N}$, between the centre and the ring
+zero; it is a maximum of $U_g$ along the ray and a minimum across it, and its two descending separatrices run along the ray, one into the
+central zero and one into the ring zero. We show that this survives every perturbation of size $\varepsilon$ in $\sup_{|z|\le1}$.
+
+*Normalisation of the sector.* We work in the sector of the ring zero $r=r\omega^0$ and use the conformal coordinate
+$$\phi(v)=re^{v/N},\qquad v=x+iy .$$
+$\phi$ is a holomorphic covering $\mathbb C\to\mathbb C\setminus\{0\}$, injective on the strip $S=\{|y|<\pi\}$; $|\phi(v)|=re^{x/N}$,
+$\arg\phi(v)=y/N$, $(\phi(v)/r)^N=e^v$, $\phi'=\phi/N$, and $\omega^k\phi(v)=\phi(v+2\pi ik)$. For entire $f$ and $v$ with $f(\phi(v))\ne0$ put
+$$W_f(v)=N\,U_f(\phi(v)).$$
+(With this normalisation the ring zero $r$ sits at $v=0$, the central zero at $x=-\infty$, and the saddle at $x\approx x_c:=\log(c/N)$, $y\approx0$;
+the saddles lie *on* the rays of the ring zeros, between the ring zero and the centre. Gradient-curve pictures: [numerical] `code_A/sim_flower.py`.)
+
+**Lemma 3.1 (coordinates).** Complex notation $\nabla W=W_x+iW_y$; $z=\phi(v)$.
+(a) $\nabla W_f(v)=\overline{z f'(z)/f(z)}-|z|^2$.
+(b) If $Z$ is a gradient curve of $U_f$ with values in $\phi(V)$, $V\subset S$ open, then $\frac{d}{dt}\phi^{-1}(Z)=-\frac{N}{|Z|^2}\nabla W_f(\phi^{-1}(Z))$
+($\phi^{-1}$ the inverse of $\phi|_S$). Hence gradient curves of $U_f$ in $\phi(V)$ and integral curves of $-\nabla W_f$ in
+$V\setminus\phi^{-1}(\mathcal Z_f)$ are the same oriented curves up to an increasing change of parameter; critical points correspond, with the same
+Hessian signature, and separatrices correspond.
+(c) $zg'(z)/g(z)=1-P(v)$ with $P(v)=\dfrac{Ne^v}{1-e^v}$. Hence
+$\partial_xW_g=1-\operatorname{Re}P-r^2e^{2x/N}$, $\partial_yW_g=\operatorname{Im}P$, $\partial_{xx}W_g=-\operatorname{Re}P_2-\frac{2r^2}{N}e^{2x/N}$,
+$\partial_{yy}W_g=\operatorname{Re}P_2$, where $P_2=\dfrac{Ne^v}{(1-e^v)^2}$; and
+$\operatorname{Re}P=\dfrac{N(e^x\cos y-e^{2x})}{|1-e^v|^2}$, $\operatorname{Im}P=\dfrac{Ne^x\sin y}{|1-e^v|^2}$.
+(d) Define (as a function of $z$, wherever $f(z)\ne0$) $E=\dfrac{zh'-h\cdot zg'/g}{f}=\dfrac{zh'-h(1-P)}{f}$. Then $zf'/f=1-P+E$, and where
+$|h|<|g|$:
+$$|E|\le\frac{|z||h'|+|h|(1+|P|)}{|g|-|h|}.$$
+If $V\subset S$ is open and $|h|<|g|$ on $\phi(V)$, then on $V$: $W_f=W_g+\operatorname{Re}\Psi$ with $\Psi=N\log(1+h/g)\circ\phi$ holomorphic
+(principal branch), $\Psi'=E\circ\phi$, $\nabla W_f=\nabla W_g+\overline{E}$, $\partial_{xx}W_f=\partial_{xx}W_g+\operatorname{Re}E'$,
+$\partial_{yy}W_f=\partial_{yy}W_g-\operatorname{Re}E'$ ($E'=dE/dv$), and $|E'(v)|\le\delta^{-1}\max_{|u-v|=\delta}|E|$ if $\bar D(v,\delta)\subset V$.
+
+*Proof.* (a) For real $u$, $\nabla u=2\partial_{\bar z}u$ and $\partial_{\bar v}(u\circ\phi)=\overline{\phi'}\,(\partial_{\bar z}u)\circ\phi$. So
+$\nabla W_f=N\overline{\phi'}\,(\nabla U_f)\circ\phi=\bar z\,(\overline{f'/f}-z)$. (b) $\frac{d}{dt}\phi^{-1}(Z)=\frac{N}{Z}\dot Z=-\frac{N}{Z}\nabla U_f(Z)
+=-\frac{N}{|Z|^2}\bar Z\nabla U_f(Z)$; use (a). At a critical point $\operatorname{Hess}(U_f\circ\phi)=D\phi^{T}(\operatorname{Hess}U_f)D\phi$ and $D\phi$ is a
+nonzero multiple of a rotation. (c) $zg'/g=1+\frac{Nz^N}{z^N-r^N}=1+\frac{Ne^v}{e^v-1}$. Up to a constant,
+$W_g=x+N\log|1-e^v|-\frac N2r^2e^{2x/N}$; the middle term is $\operatorname{Re}$ of $N\log(1-e^v)$, whose second derivative is $-P_2$, and
+$\partial_{xx}\operatorname{Re}\Phi=\operatorname{Re}\Phi''=-\partial_{yy}\operatorname{Re}\Phi$ for holomorphic $\Phi$. (d)
+$zf'/f-zg'/g=\frac{z(h'g-hg')}{gf}$. $W_f-W_g=N\log|f/g|\circ\phi$; $\frac{d}{dv}N\log(1+h/g)(\phi(v))=\frac{z(h/g)'}{1+h/g}=E$; $|f|\ge|g|-|h|$;
+$\nabla\operatorname{Re}\Psi=\overline{\Psi'}$; Cauchy's estimate. $\square$
+
+### 3.2 Regions
+Let $x_c=\log(c/N)$ ($\le-4.89$ for $N\ge100$) and $p=Ne^x$.
+- **Box** $Q=[x_c-1,x_c+1]\times[-\frac12,\frac12]$ and $Q'=[x_c-\frac54,x_c+\frac54]\times[-\frac34,\frac34]$, so $\bar D(v,\frac14)\subset Q'$ for
+  $v\in Q$. On $Q$: $p\in[c/e,\,ce]\subset[0.2759,\,2.0388]$ and $e^x\le ce/N\le0.0204$.
+- **Channel** $T=[x_c+1,-0.7]\times[-\frac12,\frac12]$, **disc** $D_a=\{|v|\le1\}$, **funnel** $K=T\cup D_a\subset S$. The right side of $T$
+  lies in the open disc ($0.49+\frac14<1$), and $\partial K$ consists of the segment $L=\{x_c+1\}\times[-\frac12,\frac12]$ (the left side of $T$, which is
+  also the right side of $Q$), the two segments $[x_c+1,-\frac{\sqrt3}2]\times\{\pm\frac12\}$, and the arc $\{e^{i\theta}:|\theta|\le\frac{5\pi}6\}$.
+  So $\partial K$ is a Jordan curve made of segments and one circular arc.
+- **Inner annulus** $A_0=\{\frac14\le|z|\le\rho_1\}$, $\rho_1=re^{(x_c-1)/N}$ $(<r)$, i.e. $A_0=\phi(\{-N\log2\le x\le x_c-1\})$;
+  **central disc** $D_0=\bar D(0,\frac14)$.
+
+### 3.3 Estimates
+**Lemma 3.2.** Let $N\ge100$ and $f\in\mathcal F$. Then $|h|\le\varepsilon<|g|$ on $\phi(Q')\cup\phi(T)\cup\phi(\partial D_a)\cup A_0\cup\partial D_0$, and
+(i) on $Q'$: $|E|\le0.053/N$; on $Q$: $|E'|\le0.212/N$;
+(ii) on $T$: $|E|\le0.023$;
+(iii) on $\partial D_a$: $|E|\le0.074$; moreover $\operatorname{Re}\beta(v)\ge0.415$ for $|v|\le1$, where $\beta(v)=\frac{v}{1-e^{-v}}$ and $-Pv=N\beta(v)$;
+(iv) on $A_0$: $|P|\le0.2768$ and $|E|\le0.048/N$.
+
+*Proof.* We use $|g(\phi(v))|=|z|\,r^N|e^v-1|$ and $|P|\le\frac{Ne^x}{1-e^x}$ for $x<0$; the bounds on $|E|$ follow from Lemma 3.1(d) and
+$|h|\le\varepsilon$, $|z||h'|\le0.51\cdot2.05\varepsilon\le1.05\varepsilon$.
+(i) On $Q'$, $e^x\le ce^{5/4}/N\le0.0262$, so $|P|\le2.62/0.973\le2.7$, $|e^v-1|\ge0.973$, and $|z|=re^{x/N}\ge re^{-(\log N+1.54)/N}\ge0.94r$.
+Hence $|g|\ge0.91r^{N+1}$ and $|E|\le\frac{1.05\varepsilon+3.7\varepsilon}{0.90r^{N+1}}\le\frac{5.3\varepsilon}{r^{N+1}}=\frac{0.053}N$. As $Q'\subset S$,
+Lemma 3.1(d) with $\delta=\frac14$ gives $|E'|\le0.212/N$ on $Q$.
+(ii) On $T$, $e^x\le e^{-0.7}\le0.4966$, so $|e^v-1|\ge0.5034$ and $1+|P|\le1+0.99N$; $|z|\ge re^{(x_c+1)/N}\ge0.96r$. Hence $|g|\ge0.48r^{N+1}$ and
+$|E|\le\frac{(2.05+0.99N)\varepsilon}{0.47r^{N+1}}\le\frac{2.15N\varepsilon}{r^{N+1}}\le0.022$.
+(iii) For $|v|<2\pi$, $\beta(v)=1+\frac v2+\sum_{k\ge1}\frac{B_{2k}}{(2k)!}v^{2k}$ with $\frac{|B_{2k}|}{(2k)!}=\frac{2\zeta(2k)}{(2\pi)^{2k}}$. For $|v|\le1$,
+$\sum_{k\ge2}\frac{2\zeta(2k)}{(2\pi)^{2k}}\le\frac{2\zeta(4)}{(2\pi)^4(1-(2\pi)^{-2})}\le0.00143$, so $\operatorname{Re}\beta\ge1-\frac12-\frac1{12}-0.00143\ge0.415$ and
+$|\beta|\le1.585$. Since $P=\frac{N}{e^{-v}-1}=-\frac{N\beta(v)}v$: on $|v|=1$, $|P|\le1.585N$ and $|e^v-1|=\frac{|v|\,|e^v|}{|\beta(v)|}\ge\frac{e^{-1}}{1.585}\ge0.232$;
+$|z|\ge re^{-1/N}\ge0.99r$. Hence $|g|\ge0.229r^{N+1}$ and $|E|\le\frac{(2.05+1.585N)\varepsilon}{0.219r^{N+1}}\le\frac{7.4N\varepsilon}{r^{N+1}}=0.074$.
+(iv) On $A_0$, $x\le x_c-1$ gives $p\le c/e\le0.2760$, $e^x\le0.00276$, $|P|\le0.2760/0.99724\le0.2768$, $|e^v-1|\ge0.997$; and $|z|\ge\frac14=\frac r2$.
+Hence $|g|\ge0.498r^{N+1}$ and $|E|\le\frac{(1.05+1.277)\varepsilon}{0.488r^{N+1}}\le\frac{4.8\varepsilon}{r^{N+1}}=\frac{0.048}N$.
+On $\partial D_0$: $|g|=\frac14|z^N-r^N|\ge\frac14r^N(1-2^{-N})>\varepsilon$. $\square$
+
+**Lemma 3.3 (sign conditions).** Let $N\ge100$ and $f\in\mathcal F$.
+- (C) On $Q$: $\partial_{xx}W_f<0<\partial_{yy}W_f$; $\partial_xW_f>0$ on the closed left side, $\partial_xW_f<0$ on the closed right side,
+  $\partial_yW_f>0$ on the closed top side, $\partial_yW_f<0$ on the closed bottom side.
+- (D) On $T$: $\partial_xW_f<0$; $\partial_yW_f>0$ on the closed top side and $\partial_yW_f<0$ on the closed bottom side of $T$.
+- (E) $f$ has exactly one zero $a$ in $\phi(D_a)$, it is simple and lies in $\phi(D_a^\circ)$; $U_f$ has no critical point in $\phi(D_a)$; and
+  $\langle\nabla W_f(v),v\rangle>0$ for $|v|=1$.
+- (A) $f\ne0$ on $A_0$ and $\langle\nabla U_f(z),z\rangle>0$ for $z\in A_0$.
+- (B) $f$ has exactly one zero $o$ in $D_0$ (counted with multiplicity), none on $\partial D_0$, and $|f'(z)|>|z||f(z)|$ on $D_0$.
+
+*Proof.* Put $\tau=\frac{e^x}{1-e^x}$ and $\tau_2=\frac{e^x(2+e^x)}{(1-e^x)^2}$. Then $|P-pe^{iy}|=p\,\big|\frac1{1-e^v}-1\big|\le p\tau$ and
+$|P_2-pe^{iy}|=p\,\big|\frac{1-(1-e^v)^2}{(1-e^v)^2}\big|\le p\tau_2$. On $Q$: $\tau\le0.0209$, $\tau_2\le0.043$. We use Lemma 3.1(c,d) and Lemma 3.2.
+
+(C) $\partial_{yy}W_f\ge\operatorname{Re}P_2-|E'|\ge p(\cos\frac12-\tau_2)-\frac{0.212}N\ge0.2759\cdot0.834-0.0022>0$, and
+$\partial_{xx}W_f\le-\operatorname{Re}P_2+|E'|<0$. Left side ($p=c/e$): $\partial_xW_f\ge1-r^2e^{2x/N}-|P|-|E|\ge c-0.2768-0.0006>0$.
+Right side ($p=ce$): $\operatorname{Re}P\ge p(\cos\frac12-\tau)\ge2.0387\cdot0.8566\ge1.746$, and $1-r^2e^{2x/N}\le c+\frac{2r^2|x|}N\le0.75+\frac{\log N}{2N}\le0.774$
+(as $1-e^{-u}\le u$); so $\partial_xW_f\le0.774-1.746+0.0006<0$. Top side: $\partial_yW_f\ge\operatorname{Im}P-|E|\ge\frac{p\sin\frac12}{(1+e^x)^2}-0.0006
+\ge\frac{0.2759\cdot0.4794}{1.0412}-0.0006>0.12$. Bottom side: $\operatorname{Im}P(\bar v)=-\operatorname{Im}P(v)$, so the same bound holds with the opposite sign.
+
+(D) On $T$ write $t=e^x\in[ce/N,e^{-0.7}]$, so $t\le0.4966<a:=\cos\frac12=0.8775\ldots$ Then
+$\operatorname{Re}P=\frac{Nt(\cos y-t)}{|1-e^v|^2}\ge\frac{Nt(a-t)}{(1+t)^2}=:N\psi(t)$. Since $\psi'(t)=\frac{a-(a+2)t}{(1+t)^3}$, $\psi$ increases then decreases,
+so its minimum over the interval is at an endpoint: $N\psi(ce/N)\ge2.0387\cdot\frac{0.8775-0.0204}{1.0412}\ge1.678$, and
+$N\psi(e^{-0.7})\ge N\frac{0.4965\cdot0.3810}{2.2400}\ge8.4$. Also $1-r^2e^{2x/N}\le0.774$ on $T$ (as $|x|\le|x_c+1|$). So
+$\partial_xW_f\le0.774-1.678+0.023<0$. Top side: $\operatorname{Im}P\ge\frac{Nt\sin\frac12}{(1+t)^2}\ge\frac{ce\cdot0.4794}{1.0412}\ge0.938>|E|$, since
+$t/(1+t)^2$ increases on $[0,1]$; bottom side by symmetry.
+
+(E) On $\phi(\partial D_a)$: $|h|\le\varepsilon<|g|$. $\phi$ is injective near $D_a$, so $\phi(\partial D_a)$ is a Jordan curve bounding
+$\phi(D_a^\circ)$, which contains exactly one zero of $g$, namely $r=\phi(0)$, simple. By Rouché, $f$ has exactly one zero $a$ in
+$\phi(D_a^\circ)$ and none on $\phi(\partial D_a)$. On $\phi(D_a)$: $|g'(z)|=r^N|(N+1)e^v-1|\ge r^N(\frac{N+1}e-1)\ge0.36Nr^N$, so
+$|f'|\ge0.36Nr^N-2.05\varepsilon\ge35r^N$; and $|z||f|\le0.51(|z|r^N|e^v-1|+\varepsilon)\le0.51(0.51\cdot1.72\,r^N+\varepsilon)\le0.46r^N$.
+At a critical point $f'=\bar zf$, so $|f'|=|z||f|$; hence there is none, and $f'(a)\ne0$. For $|v|=1$, by Lemma 3.1(a,d),
+$\nabla W_f=\overline{1-P+E}-|z|^2$, hence
+$$\langle\nabla W_f(v),v\rangle=\operatorname{Re}\big((1-P+E)v\big)-|z|^2x=x(1-|z|^2)+N\operatorname{Re}\beta(v)+\operatorname{Re}(Ev)\ge-1+0.415N-0.074>0.$$
+(A) On $A_0$, $|h|<|g|$, so $f\ne0$, and $\langle\nabla U_f(z),z\rangle=\operatorname{Re}(zf'/f)-|z|^2=\operatorname{Re}(1-P+E)-|z|^2\ge1-0.2768-0.0005-r^2>0.47$.
+(B) On $\partial D_0$, $|h|\le\varepsilon<|g|$, and $g$ has exactly one zero in $D_0$ ($z=0$; the others have modulus $\frac12$). Rouché gives the
+first claim. On $D_0$: $|g'|=|(N+1)z^N-r^N|\ge r^N(1-(N+1)2^{-N})$, so $|f'|\ge0.99r^N-2.05\varepsilon\ge0.98r^N$, while
+$|z||f|\le\frac14\big(\frac14(4^{-N}+r^N)+\varepsilon\big)\le0.07r^N$. $\square$
+
+### 3.4 Dynamics
+**Lemma 3.4 (saddle box, general form).** Let $W$ be real and $C^2$ near $Q=[x_0,x_1]\times[y_0,y_1]$, with $W_{xx}<0<W_{yy}$ on $Q$,
+$W_x>0$ on the closed left side, $W_x<0$ on the closed right side, $W_y>0$ on the closed top side and $W_y<0$ on the closed bottom side. Then
+$W$ has exactly one critical point $s$ in $Q$; it is interior and a nondegenerate saddle. One descending separatrix of $s$ (integral curve of
+$-\nabla W$ starting at $s$) leaves $Q$ through the open right side, the other through the open left side, and before leaving each stays in $Q$.
+
+*Proof.* Verbatim the proof of [P, Lemma "saddle box"] (descending part), which uses only: $\det\operatorname{Hess}W\le W_{xx}W_{yy}<0$ (so critical
+points in $Q$ are nondegenerate saddles of index $-1$); the side conditions (the linear homotopy from $\nabla W$ to $(\bar x-x,y-\bar y)$, with
+$(\bar x,\bar y)$ the centre, has no zero on $\partial Q$, so the degree is $-1$ and the critical point is unique); $W_{yy}>0$ (so $W>W(s)$ on the
+vertical segment through $s$ minus $s$, which the separatrices, along which $W<W(s)$, cannot cross; the eigenvector of the negative eigenvalue
+has nonzero $x$-component); the gradient-flow analogue of [P, Lemma "flow"(b)] for $W$ (a forward orbit of $-\nabla W$ that stays in a
+compact set where $W$ is $C^2$ accumulates only at critical points, because $W$ is strictly decreasing along nonconstant orbits); and that on
+the closed top and bottom sides $-\nabla W$ points into $Q$. $\square$
+
+**Lemma 3.5 (funnel).** Let $N\ge100$, $f\in\mathcal F$, and let $\gamma$ be a gradient curve of $U_f$ with $\gamma(t_0)\in\phi(K)$. Then $\gamma$
+terminates at the zero $a$ of Lemma 3.3(E).
+
+*Proof.* $\phi(K)\cap\mathcal Z_f=\{a\}$ (on $\phi(T)$, $|h|<|g|$) and $\phi(K)$ contains no critical point of $U_f$ ($\partial_xW_f<0$ on $T$ and
+Lemma 3.3(E), with Lemma 3.1(b)). On the Jordan curve $\partial K$ the field $Y=-\nabla W_f$ is $C^1$ nearby and $\langle Y,\nu\rangle>0$ for every
+inward normal $\nu$ of every piece containing the point: on $L$, $\nu=e_x$ and $-\partial_xW_f>0$ by (D) (note $L\subset T$); on the top segment,
+$\nu=-e_y$ and $\partial_yW_f>0$ by (D); on the bottom segment symmetrically; on the arc, $\nu=-v$ and $\langle\nabla W_f(v),v\rangle>0$ by (E); at the
+four corners both conditions hold because the closed pieces were used. By [P, Lemma "trap"], an integral curve of $Y$ in $K$ at some time
+lies in $K^\circ$ at all later times of its existence. Let $t^*=\sup\{t\ge t_0:\gamma([t_0,t])\subset\phi(K)\}$. If $t^*<\tau_+$, then
+$\gamma(t^*)\in\phi(K)\setminus\{a\}$ and, near $t^*$, $\gamma$ lies in $\phi(S)$; by Lemma 3.1(b), $\phi^{-1}\circ\gamma$ is a reparametrised integral
+curve of $Y$, which lies in $K$ at time $t_0$, so $\gamma(t)\in\phi(K^\circ)$ for $t\in[t_0,t^*+\eta)$, contradicting the definition of $t^*$. So
+$\gamma$ stays in $\phi(K)$. If $\liminf_{t\uparrow\tau_+}|\gamma(t)-a|>0$, then $\gamma$ stays in a compact subset of $\phi(K)\setminus\mathcal Z_f$ and by
+[P, Lemma "flow"(b)] accumulates at critical points there, of which there are none. So the liminf is $0$, and $\gamma$ terminates at $a$ by
+[P, Lemma "sink"] ($a$ is simple). $\square$
+
+**Lemma 3.6 (centre).** Let $N\ge100$ and $f\in\mathcal F$. Then $D_0\subset B(o)$ and every gradient curve that meets $\bar D(0,\rho_1)$
+terminates at $o$.
+
+*Proof.* Lemma 3.3(B), and (A) at $|z|=\frac14$ (which lies in $A_0$), are the hypotheses of [P, Lemma "zero disk"] for $D_0$ with $z_0=0$; so
+$o$ is simple, $D_0\subset B(o)$, and every gradient curve meeting $D_0$ terminates at $o$. Let $Z$ be a gradient curve with
+$Z(t_0)\in A_0$. While $Z(t)\in A_0$, $\frac{d}{dt}|Z|^2=2\langle X(Z),Z\rangle=-2\langle\nabla U_f(Z),Z\rangle<0$ by (A). Hence $Z$ cannot leave
+$\bar D(0,\rho_1)$ (at a first exit time it would be on $|z|=\rho_1$, in $A_0$, with $|Z|^2$ increasing). If it stayed in $A_0$ forever, then by
+[P, Lemma "flow"(b)] it would accumulate at critical points in $A_0$, but $X\ne0$ on $A_0$ by (A). So $Z$ enters $D_0$, and terminates at $o$. $\square$
+
+**Proposition 3.7 (robust flower).** Let $N\ge100$ and $f\in\mathcal F_N$. Then $f$ has exactly one zero $o$ in $D_0=\bar D(0,\frac14)$, and
+$D_0\subset B(o)$. For each $k\in\{0,\dots,N-1\}$, $U_f$ has a nondegenerate saddle $s_k\in\omega^k\phi(Q)$ such that one descending separatrix
+of $s_k$ terminates at $o$ and the other at the unique zero $a_k$ of $f$ in $\omega^k\phi(D_a)$. The zeros $o,a_0,\dots,a_{N-1}$ are distinct.
+The same conclusions hold for $\lambda f$, $\lambda\in\mathbb C\setminus\{0\}$, with the same $o,s_k,a_k$.
+Consequently, if $f\in\lambda\mathcal F_N$ for some $\lambda\neq0$ and $f\in\mathcal P_0$, then $a_0=o$ and $N_0\ge N$.
+
+*Proof.* $k=0$: by Lemma 3.3(C) and Lemma 3.4 applied to $W_f$ on $Q$ (which is $C^2$ near $Q$, as $f\ne0$ on $\phi(Q')$), $W_f$ has a unique
+critical point $s^\phi$ in $Q$, a nondegenerate saddle, with descending separatrices $\delta_R,\delta_L$ leaving $Q$ through the open right side,
+resp. left side. By Lemma 3.1(b), $s_0=\phi(s^\phi)$ is a nondegenerate saddle of $U_f$ and $\phi\circ\delta_R$, $\phi\circ\delta_L$ are (reparametrised
+initial arcs of) its two descending separatrices. At its exit time, $\phi\circ\delta_R$ is in $\phi(L)\subset\phi(K)$, so it terminates at $a_0:=a$
+by Lemma 3.5. At its exit time, $\phi\circ\delta_L$ is on $\{|z|=\rho_1\}$, so it terminates at $o$ by Lemma 3.6.
+
+General $k$: put $f_k(z)=\omega^{-k}f(\omega^kz)$. Since $g(\omega^kz)=\omega^kg(z)$, $f_k-g=\omega^{-k}(f-g)(\omega^k\,\cdot)$, so $f_k\in\mathcal F$. Also
+$U_{f_k}(z)=U_f(\omega^kz)$, so the rotation $z\mapsto\omega^kz$ maps zeros, critical points, saddles and gradient curves of $U_{f_k}$ onto those of
+$U_f$. Applying the case $k=0$ to $f_k$ gives $s_k$ and $a_k$; the central zero of $f_k$ in $D_0$ is mapped to the unique zero of $f$ in
+$\omega^kD_0=D_0$, i.e. to $o$. Distinctness: $\omega^k\phi(D_a)\subset\{z\ne0:\ |\arg(\omega^{-k}z)|\le\frac1N\}$, and these closed sectors are
+pairwise disjoint because $\frac{2\pi}N>\frac2N$; and $\phi(D_a)\subset\{|z|\ge re^{-1/N}\}$ is disjoint from $D_0$.
+
+Scaling: $U_{\lambda f}=U_f+\log|\lambda|$, so $\lambda f$ has the same zeros, critical points, gradient curves and basins as $f$.
+
+Consequence: let $f=\lambda\tilde f$ with $\tilde f\in\mathcal F_N$ and $f\in\mathcal P_0$. Since $0\in D_0\subset B(o)$, the basin containing $0$ is
+$B(o)$, so $a_0=o$. The saddles $s_0,\dots,s_{N-1}$ satisfy the hypothesis of (F1) with $a=o$ and $b_k=a_k$, so $N_0=N(o)\ge N$. $\square$
+
+*Remarks.* (i) Only descending separatrices are controlled; (F1) needs nothing else. In particular we do not need to know the shape of
+$B(o)$ (by area $\pi$ it cannot contain the whole flower region, since the ring zeros carry their own basins).
+(ii) The constants are not optimised; $N\ge100$ is used only to make the numerical margins in Lemmas 3.2–3.3 comfortable.
+(iii) [numerical] `code_A/margins.py` (output `margins.txt`) evaluates the model quantities of Lemma 3.3 on fine grids for
+$N\in\{100,150,300,1000,10^4\}$; all agree with the analytic bounds (e.g. for $N=100$: $\min_Q\partial_{yy}W_g=0.243$, right-side
+$\max\partial_xW_g=-1.04$, $\min_{|v|=1}\langle\nabla W_g,v\rangle/N=0.574$).
+
+## 4. Probability of the flower event [proved]
+
+The GEF is $f(z)=\sum_{k\ge0}\xi_k z^k/\sqrt{k!}$ with $\xi_k$ i.i.d. standard complex Gaussians (density $\pi^{-1}e^{-|w|^2}$).
+
+**Lemma 4.1.** For $N\ge100$ and $\lambda_N=((N+1)!)^{-1/2}$:
+$$\mathbb P\big(f\in\lambda_N\mathcal F_N\big)\ \ge\ \exp\big(-\tfrac12N^2\log N-4N^2\big),\qquad
+\lambda_N\mathcal F_N=\Big\{f:\ \sup_{|z|\le1}|f-\lambda_Ng|\le\lambda_N\varepsilon_N\Big\}.$$
+
+*Proof.* Write $\lambda=\lambda_N$, $\varepsilon'=\lambda\varepsilon_N=\dfrac{2^{-(N+1)}}{100N\sqrt{(N+1)!}}$. In the basis $z^k/\sqrt{k!}$,
+$\lambda g=\lambda z^{N+1}-\lambda r^Nz$ has coefficients $c_{N+1}=1$, $c_1=-r^N/\sqrt{(N+1)!}$, $c_k=0$ otherwise; all $|c_k|\le1$.
+Let $K$ be the least integer $\ge N+1$ with $(K+1)!\ge16\pi/\varepsilon'^2$, and put $\delta_k=\min\big(1,\frac{\varepsilon'\sqrt{k!}}{2(K+1)}\big)$.
+Consider the events $G_k=\{|\xi_k-c_k|\le\delta_k\}$ ($0\le k\le K$) and $G_\infty=\{\sum_{k>K}|\xi_k|/\sqrt{k!}\le\varepsilon'/2\}$. They are independent,
+and on their intersection $\sup_{|z|\le1}|f-\lambda g|\le\sum_{k\le K}\frac{\delta_k}{\sqrt{k!}}+\frac{\varepsilon'}2\le\varepsilon'$.
+- $\mathbb P(G_k)=\frac1\pi\int_{D(c_k,\delta_k)}e^{-|w|^2}dA(w)\ge\delta_k^2e^{-(|c_k|+\delta_k)^2}\ge\delta_k^2e^{-4}$.
+- $\mathbb E|\xi|=\frac{\sqrt\pi}2$ and $\sum_{k>K}\frac1{\sqrt{k!}}\le\frac{1}{\sqrt{(K+1)!}}\sum_{j\ge0}(K+2)^{-j/2}\le\frac{2}{\sqrt{(K+1)!}}$, so by Markov's
+  inequality $\mathbb P(G_\infty^c)\le\frac{2}{\varepsilon'}\cdot\frac{\sqrt\pi}2\cdot\frac{2}{\sqrt{(K+1)!}}\le\frac12$ by the choice of $K$.
+- For $k\le K$ we have $k!\le K!<16\pi/\varepsilon'^2$ (by minimality of $K$ if $K>N+1$; trivially if $K=N+1$, since $16\pi/\varepsilon'^2>(N+1)!$), so
+  $\frac{\varepsilon'\sqrt{k!}}{2(K+1)}<\frac{\sqrt{16\pi}}{2(K+1)}<1$, and $\log\frac1{\delta_k}=\Lambda-\frac12\log k!$ with $\Lambda=\log\frac{2(K+1)}{\varepsilon'}$.
+
+Hence
+$$-\log\mathbb P\big(f\in\lambda\mathcal F_N\big)\le\log2+4(K+1)+2(K+1)\Lambda-\sum_{k=0}^K\log k!. \tag{4.1}$$
+Bounds for $N\ge100$:
+- Let $\Delta=\log\frac{16\pi}{\varepsilon'^2}-\log(N+1)!=\log(16\pi)+2\log(100N)+2(N+1)\log2\le14.6+1.3863N+2\log N\le1.7N$. Since
+  $\log(m+1)!\ge\log(N+1)!+(m-N)\log(N+2)$ for $m\ge N$, we get $K\le N+1+\frac{\Delta}{\log(N+2)}$, so $K+1\le N+2+\frac{1.7N}{\log N}\le1.4N$.
+- Using $\log m!\le(m+\frac12)\log m-m+1$ and $(N+1)\log(N+1)\le(N+1)\log N+1+\frac1N$:
+  $\Lambda=\log(2(K+1))+\log(100N)+(N+1)\log2+\frac12\log(N+1)!\le\frac12N\log N+(\log2-\frac12)N+3.5\log N+7.1\le\frac12N\log N+0.44N$.
+- $2(K+1)\Lambda\le2\big(N+2+\frac{1.7N}{\log N}\big)\big(\frac12N\log N+0.44N\big)=N^2\log N+0.88N^2+1.7N^2+\frac{1.5N^2}{\log N}+2N\log N+1.76N
+  \le N^2\log N+3.03N^2$.
+- $K\ge N$ and $\log k!\ge k\log k-k$ give $\sum_{k=0}^K\log k!\ge\sum_{k=1}^Nk\log k-\frac{N(N+1)}2\ge\int_1^Nt\log t\,dt-\frac{N(N+1)}2\ge\frac12N^2\log N-0.76N^2$.
+- $\log2+4(K+1)\le0.7+5.6N\le0.06N^2$.
+
+Inserting into (4.1): $-\log\mathbb P\le\frac12N^2\log N+(3.03+0.76+0.06)N^2\le\frac12N^2\log N+4N^2$. $\square$
+
+[numerical] `code_A/lemmaG_check.py` (output `lemmaG_check.txt`) evaluates the exact right side of (4.1) and the three intermediate
+inequalities for $100\le N\le2000$ and $N\in\{5000,10^4,3\cdot10^4\}$: the excess over $\frac12N^2\log N$ is at most $1.90N^2$ (at $N=100$),
+decreasing to $1.23N^2$ at $N=3\cdot10^4$.
+
+*Remark (sharpness of the leading term for this event).* On $\lambda_N\mathcal F_N$, $f$ has $N+1$ zeros in $\bar D(0,0.51)$ (Lemma 3.3(B),(E) and
+rotation). By Krishnapur's overcrowding theorem (J. Stat. Phys. 2006; fixed radius) the probability of $\ge N+1$ zeros in a fixed disc is
+$\exp(-\frac12N^2\log N(1+o(1)))$. So Lemma 4.1 is sharp to leading order, and more generally [conditional on Krishnapur's theorem] *every*
+mechanism that places the sink $a_0$ and the sinks of $N$ neighbours in a disc of bounded radius costs $\exp(-\frac12N^2\log N(1+o(1)))$:
+improving the exponent $\frac12N^2\log N$ of Theorem L requires configurations in which the neighbouring basins have sinks spread over a
+region of radius growing with $N$ (so, by the area argument, basins of diameter $\gg1$).
+
+## 5. Theorem L [proved]
+
+**Theorem L.** There is an absolute constant $C$ such that for all $N\ge2$
+$$\mathbb P(N_0\ge N)\ \ge\ \exp\big(-\tfrac12N^2\log N-CN^2\big);\qquad\text{for }N\ge100\text{ one can take }C=4.$$
+
+*Proof.* Let $N\ge100$. By Proposition 3.7 (applied to $f/\lambda_N\in\mathcal F_N$), on the event $\{f\in\lambda_N\mathcal F_N\}\cap\mathcal P_0$ we have $N_0\ge N$.
+Since $\mathbb P(\mathcal P_0)=1$ and $\lambda_N\mathcal F_N$ is a closed (hence measurable) set of entire functions,
+$\mathbb P(N_0\ge N)\ge\mathbb P(f\in\lambda_N\mathcal F_N)\ge\exp(-\frac12N^2\log N-4N^2)$ by Lemma 4.1. For $2\le N<100$,
+$\mathbb P(N_0\ge N)\ge\mathbb P(N_0\ge100)>0$, and enlarging $C$ covers these finitely many $N$. $\square$
+
+*Remarks.* (i) The event $\{N_0\ge N\}$ produced here has $N$ neighbours whose sinks are $\frac12\omega^k+O(\varepsilon\text{-perturbation})$; all
+neighbouring basins are "petals" of a flower of radius $\approx\frac12$. The cost is entirely the overcrowding cost of $N+1$ zeros in a disc
+of radius $\frac12$; the choice of $\varepsilon_N$ (polynomially small relative to $r^{N+1}$) only affects the $O(N^2)$ term.
+(ii) The proof gives more: on the same event, $S(o)\ge N$ and $o$ is joined to $N$ distinct zeros by saddle connections through $N$ distinct
+saddles, all within $\bar D(0,\frac12)$.
+(iii) The radius $r=\frac12$ was fixed for convenience. Any fixed $r\in(0,1)$ works with the same proof and constants depending on $r$; the
+leading term $\frac12N^2\log N$ does not depend on $r$.

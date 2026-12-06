@@ -38,5 +38,8 @@ rm -f survey_rows.npy
 run out_chain.txt              python3 chain_value.py
 # control: the verifier does not certify the same W at p = 22 (about 10 minutes on 8 cores)
 run out_upper_verify_p22.txt   python3 upper_verify.py rf2f.npz 22 14 192
+# p = 22: certified violation of the Bellman inequality (ball arithmetic); the failed boxes of the first strip
+# lie in the region covered by the sharper small-tau condition
+run out_p22_failure.txt        python3 p22_failure.py rf2f.npz
 rm -rf __pycache__
 md5sum *.py *.npz replay.sh > MD5SUMS.txt

@@ -55,9 +55,9 @@ of $(0,\sqrt3)$; hence $\BB/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$ a
 beyond which $\BB=c\Phi$. \emph{Conditionally} on their computer-assisted identity $\BB=1-\mathcal A^{-1}$ on $[0,1]$,
 we prove $c\le 1.286114748407$, together with $W(x)\le\BB(x)\le W((1-2^{-21})x)$ for all $x$ (with $W=\BB$ on
 $(-\infty,1]$), so that $\BB$ is determined on the whole line to within $3.72\cdot10^{-7}$. The exact value of $c$
-remains open. Numerically $c\approx 1.2861124774$, and the computed lower solution suggests that on $(1,\sqrt3)$ the
-function $\BB$ is assembled from intervals with long-jump extremal splittings, joined by cascades of
-suspension-bridge type.
+remains open. Numerical lower bounds for $c$ saturate at $1.2861124774$, and we believe that this is $c$ to ten digits.
+The lower bound $W$ suggests that on $(1,\sqrt3)$ the function $\BB$ is assembled from intervals with long-jump
+extremal splittings, joined by cascades of suspension-bridge type.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -126,8 +126,8 @@ Sample values of the lower bound $W_*$ are listed in Table~\ref{tab:lower}. Part
 is non-decreasing, $c\ge\BB(x_v)/\Phi(x_v)\ge\omega_N/\Phi(x_v)=c_W$.
 
 \begin{mainprop}\label{propB}
-There are no nondegenerate interval $J\subset(0,\sqrt3)$ and no $\alpha,\beta\in\R$ such that $\BB=\alpha\Phi+\beta$
-on $J$. Consequently:
+There is no nondegenerate interval $J\subset(0,\sqrt3)$ on which $\BB=\alpha\Phi+\beta$ for some $\alpha,\beta\in\R$.
+Consequently:
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $\BB/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$;
 \item $\BB(x)<c\Phi(x)$ for every $x<\sqrt3$;
@@ -141,12 +141,15 @@ which $\BB$ is of class $C^2$ and satisfies this equation.
 
 \subsection{A conditional upper bound}\label{sec:introC}
 The identity $\BB=1-\cA^{-1}$ on $[0,1]$ is proved in~\cite[\S2.7]{NVV}. The inequality $\BB\ge1-\cA^{-1}$ is proved
-there by hand. The reverse inequality is reduced, through~\cite[\S\S3.2, 3.3]{NVV} and the hand computation
-of~\cite[\S5]{NVV}, to four elementary inequalities for the nonlinear mean $M$ of Section~\ref{sec:prelim}, whose
-proofs in~\cite[\S\S4.3--4.6]{NVV} are computer-assisted: they are non-negativity tests for polynomials with rational
-coefficients, carried out by exact symbolic manipulation of rational functions and integer
-arithmetic~\cite[\S\S0.2, 4.2]{NVV}. Hand proofs of the inequalities of~\cite[\S\S4.3, 4.4, 4.6]{NVV} are given
-in~\cite{Iv}; we do not know a hand proof of the inequality of~\cite[\S4.5]{NVV}. The next theorem assumes the identity.
+there by hand. The reverse inequality is proved in~\cite[\S2.7]{NVV} by checking that the function equal to $1$ on
+$(-\infty,0]$, to $1-\cA^{-1}$ on $[0,1]$ and to $1/(1+x^2)$ on $[1,\infty)$ is a supersolution.
+Through~\cite[\S\S3.2, 3.3]{NVV} and the hand computation of~\cite[\S5]{NVV}, this check is reduced to four
+elementary inequalities: three for the nonlinear mean $M$ of Section~\ref{sec:prelim}~\cite[\S\S4.3, 4.4, 4.6]{NVV},
+and one, used directly in Case~3 of~\cite[\S2.7]{NVV}, that also involves $1/(1+x^2)$~\cite[\S4.5]{NVV}. Their
+proofs are computer-assisted: they are non-negativity tests for polynomials with rational coefficients, carried out by
+exact symbolic manipulation of rational functions and integer arithmetic~\cite[\S\S0.2, 4.2]{NVV}. Hand proofs of the
+inequalities of~\cite[\S\S4.3, 4.4, 4.6]{NVV} are given in~\cite{Iv}; we do not know a hand proof of the inequality
+of~\cite[\S4.5]{NVV}. The next theorem assumes the identity.
 
 \begin{mainthm}[conditional]\label{thmC}
 Assume that $\BB=1-\cA^{-1}$ on $[0,1]$. Let $W=\BB$ on $(-\infty,1]$ and $W=W_*$ on $[1,\infty)$, and let
@@ -165,12 +168,12 @@ $\BB(\cA(j2^{-14}))\le1-j2^{-14}$, $0\le j\le2^{13}$. Section~\ref{sec:upper} is
 
 \subsection{Numerical picture and open problems}
 The exact value of $c$, and a description of $\BB$ on $(1,\sqrt3)$, remain open. In Section~\ref{sec:numerics} we
-report, as numerical evidence only, what the lower solution $W_*$ suggests. Its extremal splittings exhibit a few
-intervals on which the best splitting $(x_-,x_+)$ of $x$ jumps far (the largest: on $[1.4053,1.4077]$ one has $x_-=1$
-and $x_+\in[2.595,2.648]$), connected by cascades of kinks located, to the accuracy of the computation, at the points
-of nonlinear-mean recursions of suspension-bridge type between the ends of these intervals. Chains of such
-splittings give lower bounds for $c$ whose numerical values saturate at $1.28611247743893$, and we believe that
-$c\approx1.2861124774$. Questions are collected in Section~\ref{sec:questions}.
+report, as numerical evidence only, what the lower bound $W_*$ of Theorem~\ref{thmA} suggests. Its extremal splittings
+exhibit a few intervals on which the best splitting $(x_-,x_+)$ of $x$ jumps far (the largest: on $[1.4053,1.4077]$
+one has $x_-=1$ and $x_+\in[2.595,2.648]$), connected by cascades of kinks located, to the accuracy of the
+computation, at the points of nonlinear-mean recursions of suspension-bridge type between the ends of these intervals.
+Chains of such splittings give lower bounds for $c$ whose numerical values saturate at $1.28611247743893$, and we
+believe that $c\approx1.2861124774$. Questions are collected in Section~\ref{sec:questions}.
 
 \subsection{Methods}
 \emph{Lower bound.} Every application of the Bellman inequality~\eqref{eq:bellman} to known lower bounds for $\BB$
@@ -182,10 +185,11 @@ rounding is controlled; there is no discretization error to estimate. Rounding i
 directed rounding (Section~\ref{sec:rounding}).
 
 \emph{Upper bound.} By~\cite[\S2.3]{NVV}, every supersolution is an upper bound for $\BB$. We take the dilation
-$U(x)=W(\lambda x)$ of the lower solution. The dilation produces a margin of order $(1-\lambda)\tau^2$ for splittings
-with small parameter $\tau$; this is exactly what is needed to overcome the failure of the Bellman inequality for
-$\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$, the mechanism behind Proposition~\ref{propB}. Small $\tau$ is then
-handled by an explicit lemma, and the remaining compact region by an interval-arithmetic subdivision.
+$U(x)=W(\lambda x)$ of the lower bound $W$ of Theorem~\ref{thmC}. The dilation produces a margin of order
+$(1-\lambda)\tau^2$ for splittings with small parameter $\tau$; this is exactly what is needed to overcome the failure
+of the Bellman inequality for $\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$, the mechanism behind
+Proposition~\ref{propB}. Small $\tau$ is then handled by an explicit lemma, and the remaining compact region by an
+interval-arithmetic subdivision.
 
 \subsection{Computations}
 All computer-assisted steps are replayed by the script \code{replay.sh} in the ancillary directory \code{code/}, which
@@ -236,7 +240,8 @@ test function $f=h_I$.
 Consequently, with $c:=\BB(\sqrt3)/\Phi(\sqrt3)$, $\BB=c\Phi$ on $[\sqrt3,\infty)$ and $\BB\le c\Phi$ on $\R$.
 \item\label{N7} \cite[\S2.7]{NVV}, \emph{computer-assisted}: $\BB=1-\cA^{-1}$ on $[0,1]$.
 \end{enumerate}
-Theorem~\ref{thmA} uses \ref{N1}--\ref{N5}; Proposition~\ref{propB} uses \ref{N2}--\ref{N4} and \ref{N6}. Only
+Theorem~\ref{thmA} uses \ref{N1}--\ref{N5}, and \ref{N6} only to identify $\BB(\sqrt3)/\Phi(\sqrt3)$ with the
+constant $c$ in $\BB=c\Phi$ on $[\sqrt3,\infty)$; Proposition~\ref{propB} uses \ref{N2}--\ref{N4} and \ref{N6}. Only
 Theorem~\ref{thmC} uses \ref{N7}.
 
 \subsection{Three lemmas}
@@ -294,7 +299,10 @@ and the bracket tends to $1-x_0^2/3>0$ as $\tau\to0^+$. Hence $h'<0$ on some int
 $0<\tau<\tau_1$. For $\tau$ small, $X(x_0,\pm\tau)\in J$, and the Bellman inequality~\ref{N2}(a) for $\BB$ at
 $(x_0,\tau)$ reads $\alpha\Phi(x_0)+\beta\ge\frac12[\alpha\Phi(X(x_0,-\tau))+\alpha\Phi(X(x_0,\tau))]+\beta$, that is,
 $\alpha h(\tau)\ge0$. This contradiction proves the main statement. (For $\Phi$ itself, this computation is the one
-in~\cite[\S2.6]{NVV} showing that $\Phi$ violates~\eqref{eq:bellman} for small $\tau$ when $0\le x<\sqrt3$.)
+in~\cite[\S2.6]{NVV} showing that $\Phi$ violates~\eqref{eq:bellman} for small $\tau$ when $0<x<\sqrt3$. There this
+is stated for $0\le x<\sqrt3$, but at $x=0$ the coefficient of $\tau^3$ vanishes, and $\Phi$
+satisfies~\eqref{eq:bellman} with equality for every $\tau$: $X(0,\pm\tau)=\pm u$ with $u=\tau/\sqrt{1-\tau^2}$, and
+$\Phi(-u)+\Phi(u)=\sqrt{2\pi}=2\Phi(0)$.)
 
 (a) On $(-\infty,0]$, $\BB/\Phi=1/\Phi$ is strictly increasing. On $[0,\sqrt3]$, $\BB/\Phi$ is non-decreasing
 by~\ref{N3}; if it took the same value $\kappa$ at two points $x_1<x_2$ of $[0,\sqrt3]$, then $\BB=\kappa\Phi$ on
@@ -351,7 +359,7 @@ Lemma~\ref{lem:bridge}.
 \begin{lemma}\label{lem:landing}
 Assume~\eqref{eq:inv}. Let $\bar X$ be a binary64 number.
 \begin{enumerate}[label=(\alph*)]
-\item If $\bar X\le0$, then $\BB(X)\ge w_0=1$ for all $X\le\bar X$.
+\item If $\bar X\le0$, then $\BB(X)=1\ge w_0$ for all $X\le\bar X$.
 \item If $\bar X>0$, let $k$ be the index with $\xi_k\le\bar X<\xi_{k+1}$ and
 $\lambda=(\Phi(\bar X)-T_{k+1})/(T_k-T_{k+1})\in(0,1]$. If $0\le\lambda'\le\lambda$ and $0\le\mu'\le1-\lambda'$, then
 $\BB(X)\ge\lambda'w_k+\mu'w_{k+1}$ for all $X\le\bar X$.
@@ -366,8 +374,9 @@ Since $w_k\ge w_{k+1}\ge0$, $\lambda w_k+(1-\lambda)w_{k+1}\ge\lambda'w_k+(1-\la
 For each grid node $\xi$, each of its splitting parameters $\tau$ and each sign, the script computes once
 $\bar X_\pm=\hi\big((\xi\pm\tau)/\sqrt{1-\tau^2}\big)\ge X(\xi,\pm\tau)$ and the \emph{landing data}
 $(k,\lambda',\mu')$ of Lemma~\ref{lem:landing}: $k$ by binary search, $\lambda'=\lo(\Lambda)$ clipped to $[0,1]$, where
-$\Lambda$ is the ball for $\lambda$ (for $k=K$: for $\Phi(\bar X)/T_K$), and $\mu'=\lo(1-\lambda')$ clipped at $0$ (for
-$k=K$: $\mu'=0$). The landing data depend on the nodes and splittings only, not on the values.
+$\Lambda$ is the ball for $\lambda$, and $\mu'=\lo(1-\lambda')$ clipped at $0$. For $k=K$, $\Lambda$ is the ball for
+$\Phi(\bar X)/T_K$, $\lambda'=\lo(\Lambda)$ and $\mu'=0$; no clipping is needed there, since $0<\Phi(\bar X)\le T_K$.
+The landing data depend on the nodes and splittings only, not on the values.
 
 \subsection{Sweeps}
 A \emph{sweep} transforms values $(w_k)$ satisfying~\eqref{eq:inv} as follows.
@@ -692,8 +701,8 @@ VERIFIED: U = W(lam x) is a supersolution; rigorous upper bound  c <= 1.28611474
 \end{verbatim}
 Thus $329{,}369$ boxes were examined, $1{,}090$ certified by (A) and $164{,}900$ by (B) or (C) (the others were
 bisected), with no failure. The values of $\tau_0$ range from $0.00120$ in the first strip to $0.01424$ in the last.
-The deepest subdivision (depth $59$) occurs in the first strip $[1,1.0038]$, which also contains the smallest sampled
-value of $D$ on the box region, $5.1\cdot10^{-13}$ at $(y,\tau)\approx(1.0012,0.0012)$ (Section~\ref{sec:controls}).
+The deepest subdivision (depth $59$) occurs in the first strip $[1,1.0038]$, which also contains the smallest value of
+$D$ in the sample of Section~\ref{sec:controls}, $5.1\cdot10^{-13}$ at $(y,\tau)\approx(1.0012,0.0012)$.
 
 \emph{Where~\ref{N7} enters.} Only through Lemma~\ref{lem:pointwise}(d), i.e.\ through the upper bounds $\Wup(z)$ for
 $0<z<1$ and the candidates $\ell_j^B$ in the choice of $\ell_A,\ell_B$; these use exactly the inequalities
@@ -745,8 +754,9 @@ within $2.3\cdot10^{-6}$.}\label{tab:upper}
 \begin{remark}
 The width $1.286114748407-1.286112477243=2.27\cdot10^{-6}$ of the enclosure for $c$ is, to three digits, the cost
 $c\,(1-\lambda)\sqrt3\,e^{-3/2}/\Phi(\sqrt3)=2.2712\cdot10^{-6}$ of the dilation at $\sqrt3$ (computed by
-\code{constants.py}); it is limited by the size of the dilation, not by $W$. With the same $W$ the verification does not
-succeed for $p=22$ (Section~\ref{sec:controls}).
+\code{constants.py}). So the width is essentially the cost of the dilation, and the size of the dilation is in turn
+limited by the accuracy of $W$: with the same $W$, $W((1-2^{-22})\,\cdot)$ is not a supersolution
+(Section~\ref{sec:controls}).
 \end{remark}
 
 \subsection{Controls and cross-checks}\label{sec:controls}
@@ -764,11 +774,30 @@ and indeed the verifier, run by \code{negtest\_full.py} at $p=34$ with $3\cdot10
 in $191$ of the $192$ strips. For $p=21$ and $p=30$ the difference is $-3.07\cdot10^{-7}$ and $-3.59\cdot10^{-10}$, so
 this test gives no contradiction there.
 
-\emph{The verifier does not certify $p=22$.} For $p=22$ the bound would be $c\le1.286113612825$, but five strips
-contain failed boxes: one near $(y,\tau)=(1.0011,0.0011)$ (depth limit) and four that exhaust the box budget
-near $(1.0416,0.0425)$, $(1.1076,0.0228)$, $(1.1307,0.0468)$ and $(1.1544,0.0240)$, which are kinks of $W_*$ together
-with their extremal splitting parameters (Section~\ref{sec:numerics}). Whether $W(\lambda\,\cdot)$ is a supersolution
-for $p=22$ is not decided.
+\emph{For $p=22$, $W(\lambda\,\cdot)$ is not a supersolution.} For $p=22$ the bound would be $c\le1.286113612825$,
+but the verifier reports failed boxes in five strips. In four of them the box budget is exhausted, near
+$(y,\tau)=(1.0416,0.0425)$, $(1.1076,0.0228)$, $(1.1307,0.0468)$ and $(1.1544,0.0240)$, which are kinks of $W_*$
+together with their extremal splitting parameters (Section~\ref{sec:numerics}); in the first strip, $51$ boxes in
+$[1.00084,1.00106]\times[0.00084,0.00106]$ reach the depth limit. The first four failures are genuine. At
+$(y,\tau)=(1.1306860061,\,0.0468089860)$ the points $a=1.08506\ldots$, $m=1.13068\ldots$, $b=1.17878\ldots$ lie
+in $(1,x_v)$, so $W=W_*$ there and~\ref{N7} is not involved, and ball arithmetic gives $D(y,\tau)\le-2.82\cdot10^{-10}$
+(\code{p22\_failure.py}; for $p=21$ the same point gives $D=1.0048\cdot10^{-10}>0$). By the identity in the proof of
+Lemma~\ref{lem:reduction}, $W(\lambda\,\cdot)$ violates the Bellman inequality for the triple
+$(a/\lambda,m/\lambda,b/\lambda)$. In the same way the script certifies $D\le-3.27\cdot10^{-11}$ at a point of each of
+the other three strips. For fixed $(y,\tau)$, the points $a$ and $b$ do not depend on $\lambda$, $m$ increases with
+$\lambda$, and $W$ is non-increasing; so $D(y,\tau)$ does not increase with $\lambda$, and $W(\lambda\,\cdot)$ is a
+supersolution for no $\lambda\in[1-2^{-22},1]$. Together with Theorem~\ref{thmC}, $p=21$ is the largest exponent for
+which $W((1-2^{-p})\,\cdot)$ is a supersolution.
+
+\emph{The failure in the first strip is an artefact of the small-$\tau$ test.} Write the two sides
+of~\eqref{eq:smalltau} as $\kappa_0$ and $\kappa_1\tau_h^2$. Keeping the factor $\sigma^2$ in the proof of
+Lemma~\ref{lem:smalltau} gives $P(\sigma)\ge\kappa_0-\kappa_1\sigma^2$ for $0<\sigma\le\tau_h$, hence
+$h(\tau)=\int_0^\tau y\sigma e^{-y^2/2}P(\sigma)\,d\sigma\ge\frac12y\tau^2e^{-y^2/2}(\kappa_0-\frac12\kappa_1\tau_h^2)$
+for $0<\tau\le\tau_h$. So the conclusion of Lemma~\ref{lem:smalltau} holds already when the right side
+of~\eqref{eq:smalltau} is halved. For $p=22$ the halved condition is certified in the first strip with
+$\tau_h=0.001196$, whereas~\eqref{eq:smalltau} itself gives only $\tau_0=0.00085$ there; all $51$ failed boxes have
+$\tau\le0.00106$, so $h>0$ and $D\ge0$ on them (\code{p22\_failure.py}). These boxes straddle the curve $a=1$, where
+the two pieces of $W$ meet.
 
 \emph{Floating-point cross-checks.} \code{upper\_selftest.py}: on $3000$ random boxes, the bound of test (B) never
 exceeds the sampled minimum of $g$, and the chosen lines satisfy their inequalities at all sample points; a dense
@@ -784,7 +813,7 @@ certificate \code{lr\_u3200.npz} with $p=16$), and check the identity of Lemma~\
 no violation.
 
 \section{\texorpdfstring{Numerical structure of $\BB$ on $(1,\sqrt3)$ (evidence only)}{Numerical structure of B on (1, sqrt 3) (evidence only)}}\label{sec:numerics}
-Everything in this section is numerical observation about the lower solution $W_*$ of Theorem~\ref{thmA}, except
+Everything in this section is numerical observation about the lower bound $W_*$ of Theorem~\ref{thmA}, except
 Lemma~\ref{lem:chain}. The data are produced by \code{structure\_survey.py} and \code{chain\_value.py}
 (Section~\ref{sec:replay}).
 
@@ -893,7 +922,7 @@ $\Phi$ at the nodes, grid, splitting parameters, bridge level), the scripts, the
 times \code{timings.txt}, and \code{MD5SUMS.txt} (checksums of the scripts and data files). The command
 \code{bash replay.sh}, run in \code{code/}, reruns everything and rewrites the outputs; it requires Python~3 with NumPy,
 SciPy, mpmath and python-flint (tested with Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0, python-flint 0.9.0)
-and uses $8$ worker processes in the three runs of the box verifier. Table~\ref{tab:replay} lists the steps. The
+and uses $8$ worker processes in the three full runs of the box verifier. Table~\ref{tab:replay} lists the steps. The
 outputs of two complete replays agree in every printed result; only the run times differ.
 
 \begin{table}[ht]
@@ -919,16 +948,19 @@ $c\le1.286114748407$\\
 \code{structure\_survey.py rf2f.npz 0.01} & 3 s & Tables~\ref{tab:jumps}, \ref{tab:cascade}\\
 \code{chain\_value.py} & $<1$ s & Table~\ref{tab:chain}\\
 \code{upper\_verify.py rf2f.npz 22 14 192} & 394 s & $5$ strips with failures\\
+\code{p22\_failure.py rf2f.npz} & 4 s & $p=22$: $D\le-2.82\cdot10^{-10}$ certified at an explicit point; the failed
+boxes of the first strip lie in the region of the halved small-$\tau$ condition\\
 \bottomrule
 \end{tabular}
 \caption{The steps of \code{replay.sh} (each command preceded by \code{python3}). Times are the wall-clock times
-recorded in \code{timings.txt} by the final replay on an 8-core machine; an earlier replay took up to $1.5$ times
-longer.}\label{tab:replay}
+recorded in \code{timings.txt} by the final replay on an 8-core machine (the time of \code{p22\_failure.py} by a
+separate run); an earlier replay took up to $1.5$ times longer.}\label{tab:replay}
 \end{table}
 
 \section{Open questions}\label{sec:questions}
 \begin{question}
-What is the exact value (a closed form) of $c$? Numerically $c\approx1.2861124774$.
+What is the exact value (a closed form) of $c$? Numerical lower bounds saturate at $1.2861124774$
+(Section~\ref{sec:numerics}), and we believe that this is $c$ to ten digits.
 \end{question}
 \begin{question}
 Let $c_{\mathrm{ch}}$ be the supremum of the chain values $2^{-m}/D_m$ of Lemma~\ref{lem:chain} over all $m$ and all
@@ -952,7 +984,7 @@ This work was done with Grok Bot and Cursor agents.
 \begin{thebibliography}{9}\small
 
 \bibitem{CWW} S.-Y. A. Chang, J. M. Wilson, T. H. Wolff, Some weighted norm inequalities concerning the Schr\"odinger
-operators, \emph{Comment.\ Math.\ Helv.} \textbf{60} (1985), no.~1, 217--246.
+operators, \emph{Comment.\ Math.\ Helv.} \textbf{60} (1985), no.~2, 217--246.
 
 \bibitem{Iv} P. Ivanisvili, Short, computer-free proofs of three nonlinear-mean inequalities of Nazarov, Vasyunin and
 Volberg, note dated October~15, 2026, available on the author's web page.
@@ -964,7 +996,8 @@ Volberg, note dated October~15, 2026, available on the author's web page.
 Comput.} \textbf{66} (2017), no.~8, 1281--1292.
 
 \bibitem{NVV} F. Nazarov, V. Vasyunin, A. Volberg, On a Bellman function associated with the Chang--Wilson--Wolff
-theorem: a case study, \emph{St.\ Petersburg Math.\ J.} \textbf{33} (2022), no.~4, 633--659; arXiv:2204.01336.
+theorem: a case study, \emph{St.\ Petersburg Math.\ J.} \textbf{33} (2022), no.~4, 633--659, translated from
+\emph{Algebra i Analiz} \textbf{33} (2021), no.~4; arXiv:2204.01336.
 
 \bibitem{SVZZ} D. Stolyarov, V. Vasyunin, P. Zatitskiy, I. Zlotnikov, Sharp moment estimates for martingales with
 uniformly bounded square functions, \emph{Math.\ Z.} \textbf{302} (2022), no.~1, 181--217.

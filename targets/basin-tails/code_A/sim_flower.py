@@ -82,13 +82,19 @@ def run(N, scale=1.0):
         ends = []
         for sg in (1, -1):
             p = s + sg * 1e-9 * (u[0] + 1j * u[1])
-            sol = solve_ivp(rhs, (0, 50), [p.real, p.imag], rtol=1e-10, atol=1e-14, max_step=0.002)
+
+            def near_zero(t, Y):
+                z = Y[0] + 1j * Y[1]
+                return np.min(np.abs(zeros - z)) - 0.05 * r / N
+            near_zero.terminal = True
+            sol = solve_ivp(rhs, (0, 20), [p.real, p.imag], rtol=1e-9, atol=1e-13, events=near_zero,
+                            max_step=0.2 * r / N)
             zend = sol.y[0, -1] + 1j * sol.y[1, -1]
             j = np.argmin(np.abs(zeros - zend))
             ends.append((zeros[j], abs(zeros[j] - zend)))
         ring = om * r
         e = sorted(ends, key=lambda t: abs(t[0]))
-        ok = inbox and abs(e[0][0]) < 0.25 and abs(e[1][0] - ring) < 3 * r / N and e[0][1] < 1e-3 and e[1][1] < 1e-3
+        ok = inbox and abs(e[0][0]) < 0.25 and abs(e[1][0] - ring) < 3 * r / N and e[0][1] < 0.06 * r / N and e[1][1] < 0.06 * r / N
         good += ok
     return good
 

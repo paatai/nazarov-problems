@@ -1,13 +1,13 @@
 """Rigorous (interval arithmetic) verification that U(x) = W(lam*x) is a supersolution of the CWW Bellman
 problem, which gives  c <= W(lam*sqrt3)/Phi(sqrt3).
 
-W is the certified LOWER solution produced by lower_rigorous.py:
+W is the certified lower bound (W <= B) built from the certificate of lower_rigorous.py:
     W = B (the exact Bellman function 1 - A^{-1}) on [0,1];
     W = piecewise "linear in t = Phi(x)" through certified lower values (xi_k, om_k) on [1, xv];
     W = cW * Phi on [xv, inf),  cW = om_N / Phi(xv).
 Since every om_k <= B(xi_k) and B o Psi is concave, W <= B everywhere and W o Psi is concave on (0, Phi(-inf)).
 
-Reduction (see constructor_A.md): with a = lam*x_-, b = lam*x_+, y = M[a,b], the Bellman inequality for U at
+Reduction (Lemma 5.2 of the paper): with a = lam*x_-, b = lam*x_+, y = M[a,b], the Bellman inequality for U at
 the triple (x_-, x, x_+) is   W(M_lam[a,b]) >= (W(a)+W(b))/2,   M_lam[a,b] = (a+b)/sqrt(4+(b-a)^2/lam^2).
 It holds automatically if y <= 1 (Bellman for B, W <= B, W = B on [0,1]) or y >= xstar >= sqrt3 (Bellman for
 Phi beyond sqrt3, W <= cW Phi).  For 1 < y < xstar parametrize a = X(y,-tau), b = X(y,tau); then
@@ -63,7 +63,7 @@ def bridge_arb(n):
     return A
 
 def prepare_W(cert_file):
-    """PL nodes on [1, xv] from the certified lower solution; xv = node of maximal certified ratio w/Phi.
+    """PL nodes on [1, xv] from the certified lower bound; xv = node of maximal certified ratio w/Phi.
     Nodes whose concavity cannot be certified are removed (removal keeps W <= B)."""
     d = np.load(cert_file)
     xi, w, Thi = d['xi'], d['w'], d['Thi']
@@ -321,7 +321,9 @@ class Wfun:
             qh = arb(yhi) * th / (1 - th * th)
             br = qh.cosh() - arb(ylo) ** 2 / 3
             first = self.eps / (1 + self.eps * th * th) ** 1.5
-            brU = arb(max(0.0, up(float(br.upper()))))
+            bu = float(br.upper())
+            assert math.isfinite(bu)
+            brU = arb(max(0.0, up(bu)))
             sec = th * th / (1 - th * th) ** 2.5 * brU
             return (first - sec) > 0
         k = 1

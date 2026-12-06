@@ -1,4 +1,4 @@
-"""non-rigorous survey of extremal moves on (1, sqrt3) for the certified lower solution.
+"""non-rigorous survey of extremal moves on (1, sqrt3) for the certified lower bound W_*.
 For every node of W: best move (kink-landing + coarse candidates); classify as LOCAL (tau < tau_loc) or JUMP; group
 consecutive JUMP nodes into intervals and report the landing ranges.  usage: python3 structure_survey.py cert.npz"""
 import numpy as np, sys
