@@ -1,0 +1,16 @@
+(a) single strip n=2: max |T_2 est - (2r+1)/(2r^2+2r+1)| = 2.22e-16
+(b) n=3 box averages, MC vs exact kernel formula: max |diff| / MC std error = 2.30
+
+real	0m2.683s
+user	0m1.311s
+sys	0m0.084s
+(c)  m  K   max T3/M (hull)  max T2/M (same pts)  proven 1+eta_{m,3}  max T3/M (off hull, bound 3)
+      2  6   1.3199           1.1988               5.5636             1.3222
+      4  6   1.2187           1.1450               2.8959             1.3638
+      8  5   1.1512           1.0998               1.8633             1.3702
+     16  5   1.0928           1.0674               1.4208             1.3619
+     64  4   1.0187           1.0179               1.1111             1.3870
+
+real	2m40.505s
+user	1m9.926s
+sys	0m0.123s

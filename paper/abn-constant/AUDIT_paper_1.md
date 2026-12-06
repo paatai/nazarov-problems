@@ -371,3 +371,81 @@ Note on the [Na] title. The paper's wording, "Local estimates **for** exponentia
 ## 9. Bottom line
 
 The note is mathematically correct and its credit is honest. Classical prolate asymptotics, Reznikov and Kulikov are credited for the interval counterexample to the π/2 conjecture. The main theorem is presented as a short consequence of Tikhonov–Yuditskii. Jaming's conjecture is reported accurately, and Nazarov's remark is quoted verbatim at the correct location. The paper is ready after the three small edits in revisions 1–3; the nits are optional.
+
+---
+
+# Re-review of revised version
+
+## Final verdict: PASS
+
+All three of my required revisions have been made correctly, and I found no new error. One optional wording nit is listed at the end.
+
+**What I re-read.** I diffed the revised `main.tex` sentence by sentence against the version I first audited. Every change matches `REVISIONS.md`, and there are no unlisted edits. I checked each changed passage against its source.
+
+## My three required revisions
+
+1. **Turán lemma citation: fixed.**
+   - Remark 4.6 (l. 244) now cites "his Turán lemma for polynomials on the unit circle [Na, Theorem 1.4], the circle version of [Na, Theorem I]".
+   - §5 (l. 267) now cites "trigonometric polynomials with arbitrary integer frequencies [Na, Theorem 1.4]".
+   - The introduction (l. 95) is made consistent.
+   - All three agree with the draft (l. 1114–1126, and l. 2037: "a special case of the Turan lemma (Theorem 1.4)"). "Circle version" is fair: the draft introduces Theorem 1.4 by "Substituting z = e^{2πit}".
+2. **"Sharp bound" in Remark 4.7: fixed.**
+   - The remark now displays C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2, with I and J intervals of the same lengths. It says the first inequality is an equality for intervals, and the second is sharp only in the exponent, because C(I,J) ∼ e^{πT}/(π√(2T)).
+   - The deduction is correct.
+     - If Σ is an interval: Abreu–Speckbacher give γ(E,Σ) ≤ γ(I,Σ). Then C = 1/(1−γ) is increasing in γ (Lemma 2.1), and Lemma 2.2(a) lets us replace Σ by any J with |J| = |Σ|.
+     - If E is an interval: apply Lemma 2.2(b), γ(E,Σ) = γ(Σ,−E), and then Lemma 2.2(b) again.
+     - Then (1.3) bounds C(I,J).
+   - "Removes the polynomial factor in (1.6)" is correct.
+   - Question 5.3 now reads "C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2, and hence Conjecture 5.1", which is correct.
+3. **C′ ≍ T^{−1/2}e^{πT}: fixed.**
+   - The remark now says "for T ≥ 1 by Proposition 1.1 and the continuity of λ₀". This is correct.
+   - On [1,∞) the ratio C′/(T^{−1/2}e^{πT}) is continuous and positive, and tends to 1/(2π√2) ≈ 0.113.
+   - My earlier numerics give values between about 0.115 and 0.156 at T = 1, 4/π, 2, 3, 5, 8 and 12.
+
+## New or changed passages, checked against sources
+
+- **Quotation provenance (l. 63).** "We quote from the English TeX file of [Na] that the author posted on his web page" is accurate.
+  - `catalog/papers/P005.md` records the file as Nazarov's `paper.tex` from `users.math.msu.edu/users/fedja/Published/`, his MSU page, via the Wayback Machine.
+  - The file itself carries the AMS translation metadata, commented out: `\rcvol{5}`, `\rcvolyear{1993}`, `\rcvolno{4}` for the Russian original and `\cvol{5}`, `\cyear{1994}`, `\cvolno{4}` for the translation, plus the received date 28/DEC/1992. So calling it the English translation of the Russian original is justified.
+  - "We could not compare it with the printed translation, so we give no page number there" is honest, and resolves my nit 7.
+  - "there called hypothetical" is verified on the scan of Russian p. 28: "…все еще далеко от гипотетического неравенства C ≤ A_δ e^{(π/2+δ)μ(E)μ(Σ)} (неулучшаемость последнего следует из примера f = e^{−πx²}, E = Σ = [−a,a], a → +∞)". The inequality and the example are the same as in the English.
+- **The abstract** now paraphrases instead of quoting: "far from the conjectured inequality C ≤ A_δ e^{(π/2+δ)|E||Σ|} for every δ > 0". This is accurate; Nazarov's δ > 0 is arbitrary.
+- **Abreu–Speckbacher sentences in the introduction (l. 95) and Remark 4.7.**
+  - The introduction says the preprint "if correct, implies a stronger result for the same pairs of sets, namely C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2". This is correct, and stronger for every T: Theorem 1.2 applies to the pair (I,J), so C(E,Σ) ≤ C(I,J) implies every bound of Theorem 1.2.
+  - "Our proof … is unconditional and does not depend on [AS]" is true.
+  - "This is Conjecture 1 of Donoho and Stark [DS1, p. 921], who proved it when |E||Σ| ≤ 0.8 [DS2]" is consistent with both Abreu–Speckbacher ("[6, Conjecture 1]", "|Ω||E| ≤ 0.8 [7]") and Baeza-Guasch ("Conjecture 1.1 (Donoho and Stark, Conj. 1)"). Baeza-Guasch uses the same e^{−2πiwt} normalisation, so the threshold 0.8 refers to the same product.
+  - The page "p. 921" lies inside the article's range (906–931). I could not see the scan, and no open-access copy exists according to Unpaywall, so I did not verify that page myself.
+  - Crossref confirms [DS1]: SIAM J. Appl. Math. 49(3), 906–931 (1989), DOI 10.1137/0149053.
+  - Crossref confirms [DS2]: IEEE Trans. Inform. Theory 39(1), 257–260 (1993), DOI 10.1109/18.179370.
+- **Remark 4.4, new last sentence.** It is correctly sourced: TY §1 (arXiv source, l. 230–231) says that "Erdélyi proved that C(n,s) ≤ exp(4ns), s ≤ π/2", improved in [ga] to exp(2ns). There C(n,s) is the Remez constant for Q_n ∈ 𝔑_n with |B| = s, the setting of Theorem 4.1.
+  - The arithmetic is right: in Lemma 4.3, 4Ns ≤ 8π(a+ε)|U| and 2Ns ≤ 4π(a+ε)|U|.
+  - Squaring in the proof of Theorem 1.2 then gives exponents 8π(1+δ)T and 4π(1+δ)T, i.e. 8π and 4π, against π for the sharp constant.
+  - The condition s ≤ π/2 holds for large P.
+- **Lemma 2.1, "as noted in [Na, §2.2]".** Verified: the draft l. 1966 reads "C = C′+1+√(C′(C′+1)) ≤ 2C′+3/2", just before Theorem 2.2.
+- **Remark 5.2.**
+  - "using the case where one of the sets is convex, proved in [Ja1]" matches [Ja2], pp. 72–73. There Jaming applies the "particular case of Conjecture 5.4 … proved in [13]" to the ball S*.
+  - [Ja1] = J. Approx. Theory 149 (2007), no. 1, 30–41 agrees with reference [13] of [Ja2].
+  - "This route gives the exponent π+κ₁" is accurate.
+  - The labels render correctly: [Ja1] is the 2007 paper and [Ja2] the 2011 paper.
+- **Optional nits adopted.**
+  - Lemma 4.3 now assumes a > 0. This is harmless: the proof of Theorem 1.2 uses it only after the degenerate case has been removed, so |E| > 0 and a = |E|/2 > 0.
+  - The point λ₀ was renamed ξ₀ at all three occurrences, with no leftovers.
+  - The definitions now read "smallest constant C ∈ [1,∞]" and "C′ ∈ [0,∞]".
+- **Question 5.3, "a two-set version of Conjecture 1 of Donoho and Stark … in which one of the sets is an interval; that case is announced in [AS]".** This is correct.
+
+## Compilation of a temporary copy
+
+- **Build.** I copied the directory to `/tmp/audit_p1/recompile`, deleted the old auxiliary files and PDF, and ran `latexmk -gg -pdf -interaction=nonstopmode -halt-on-error main.tex`. It exited with code 0.
+- **Log.** There are no warnings, no undefined or multiply defined references or citations, and no overfull or underfull boxes.
+- **Output.** 7 pages, no "??", and the rendered pages look clean.
+- **Writing rules.**
+  - The PDF metadata give Author "Paata Ivanisvili", with Creator and Producer empty.
+  - The only company or product names, in `main.tex` and in the PDF text, are in the required line "This work was done with Grok Bot and Cursor agents."
+  - The new bibliography entries contain the journal titles *SIAM J. Appl. Math.* and *IEEE Trans. Inform. Theory*. These name learned societies as part of a journal title, which I regard as acceptable.
+
+## Remaining optional nit (not required)
+
+- **Abstract, "implies the stronger bound C(E,Σ) ≤ 2e^{π|E||Σ|}+3/2".** As a bound this is stronger than both bounds in (1.6) only when T ≥ 1/(eπ) ≈ 0.117. For smaller T the second bound in (1.6), 2eπTe^{πT}+3/2, is smaller; for example at T = 0.01 it is 1.68, against 3.56.
+- **Suggested wordings:**
+  - "implies C(E,Σ) ≤ C(I,J) ≤ 2e^{π|E||Σ|}+3/2 for intervals I and J of the same lengths", as in the introduction;
+  - or "implies the bound C(E,Σ) ≤ 2e^{π|E||Σ|}+3/2, without the loss η".

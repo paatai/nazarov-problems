@@ -438,18 +438,18 @@ def winding_zero(F, V, maxdepth=12):
     n = len(V)
     pieces = 0
 
-    def piece(p, q, depth):
+    def piece(Pa, Qa, depth):
+        # Pa, Qa: exact dyadic points of the true polygon edge (subdivision stays on the edge)
         nonlocal total, pieces
-        c = C((p + q) / 2)
-        rho = abs(q - p) / 2 * (1 + 1e-9) + 1e-15
+        c = (Pa + Qa) / 2
+        rho = ((Qa - Pa) / 2).abs_upper()
         B = F.enc(c, rho, 0)[0]
         if not (B.abs_lower() > 0) or not _sector_ok(B):
             if depth >= maxdepth:
                 return False
-            m = (p + q) / 2
-            return piece(p, m, depth + 1) and piece(m, q, depth + 1)
-        fp = F.enc(C(p), arb(0), 0)[0]
-        fq = F.enc(C(q), arb(0), 0)[0]
+            return piece(Pa, c, depth + 1) and piece(c, Qa, depth + 1)
+        fp = F.enc(Pa, arb(0), 0)[0]
+        fq = F.enc(Qa, arb(0), 0)[0]
         d = (fq * fp.conjugate()).arg()
         if not d.is_finite():
             return False
@@ -458,7 +458,7 @@ def winding_zero(F, V, maxdepth=12):
         return True
 
     for i in range(n):
-        if not piece(V[i], V[(i + 1) % n], 0):
+        if not piece(C(V[i]), C(V[(i + 1) % n]), 0):
             return False, None, pieces
     ok = bool(total < PI) and bool(total > -PI)
     return ok, total, pieces
@@ -497,27 +497,27 @@ def certify_wall(F, pts, sign, side, maxdepth=6):
     nchk = 0
     worst = 9.9
 
-    def seg(p, q, depth):
+    def seg(Pa, Qa, N, Nabs, depth):
+        # [Pa, Qa]: exact dyadic sub-segment of the true edge; N: normal of the true edge, |N| <= Nabs
         nonlocal nchk, worst
-        Pa, Qa = C(p), C(q)
-        c = (Pa + Qa) / 2                       # exact (dyadic) midpoint
-        rho = ((Qa - Pa) / 2).abs_upper()       # rigorous radius: [p, q] subset D(c, rho)
+        c = (Pa + Qa) / 2
+        rho = ((Qa - Pa) / 2).abs_upper()       # [Pa, Qa] subset D(c, rho)
         Vc, L = F.V_disk(c, rho)
         if Vc is None:
             return False
-        N = acb(0, -side) * (Qa - Pa)           # exact normal of the true edge, |N| = 2 rho
-        val = (N.conjugate() * (sign * Vc)).real - 2 * L * rho * rho
+        val = (N.conjugate() * (sign * Vc)).real - L * rho * Nabs
         nchk += 1
         if val > 0:
-            worst = min(worst, float(val.lower()) / (2 * float(rho.upper())))
+            worst = min(worst, float(val.lower()) / float(Nabs.upper()))
             return True
         if depth >= maxdepth:
             return False
-        m = (p + q) / 2
-        return seg(p, m, depth + 1) and seg(m, q, depth + 1)
+        return seg(Pa, c, N, Nabs, depth + 1) and seg(c, Qa, N, Nabs, depth + 1)
 
     for i in range(len(pts) - 1):
-        if not seg(pts[i], pts[i + 1], 0):
+        Pa, Qa = C(pts[i]), C(pts[i + 1])
+        N = acb(0, -side) * (Qa - Pa)           # exact inward normal of the true edge
+        if not seg(Pa, Qa, N, N.abs_upper(), 0):
             return False, nchk, worst, i
     return True, nchk, worst, None
 

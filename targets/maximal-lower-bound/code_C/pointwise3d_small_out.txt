@@ -1,0 +1,26 @@
+m=2 N=[1, 2, 2] P=32 k=3 |E|=0.1250  (max M on E = 1.000000)
+   level 1: max M/bound(B1) = 0.5879 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.5879 (inner pts nan); mean M^p = 0.0860 +- 0.0063 vs D_i^p = 0.0625
+   level 2: max M/bound(B1) = 0.9983 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9983 (inner pts nan); mean M^p = 0.3958 +- 0.0209 vs D_i^p = 0.2500
+   level 3: max M/bound(B1) = 0.9984 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9984 (inner pts nan); mean M^p = 0.7508 +- 0.0155 vs D_i^p = 1.0000
+   outside: max M/bound(B2) = 0.0766 (bound<1 at 93/200)
+   int_Q0 M^p/|E| ~ 2.8865; ideal (M = D_i on level-i holes) = 2.7500; 1D Swiss cheese interior ratio = 2.0947; product E1^3 interior ratio = 9.1906  (p = 2.0)
+m=3 N=[1, 2] P=18 k=2 |E|=0.4444  (max M on E = 1.000000)
+   level 1: max M/bound(B1) = 0.9937 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9937 (inner pts nan); mean M^p = 0.5041 +- 0.0169 vs D_i^p = 0.4444
+   level 2: max M/bound(B1) = 1.0000 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 1.0000 (inner pts nan); mean M^p = 0.9402 +- 0.0050 vs D_i^p = 1.0000
+   outside: max M/bound(B2) = 0.3213 (bound<1 at 97/200)
+   int_Q0 M^p/|E| ~ 1.8482; ideal (M = D_i on level-i holes) = 1.8333; 1D Swiss cheese interior ratio = 1.6056; product E1^3 interior ratio = 4.1388  (p = 2.0)
+m=4 N=[1, 2] P=32 k=2 |E|=0.5625  (max M on E = 1.000000)
+   level 1: max M/bound(B1) = 0.9976 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9976 (inner pts nan); mean M^p = 0.6166 +- 0.0132 vs D_i^p = 0.5625
+   level 2: max M/bound(B1) = 1.0000 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 1.0000 (inner pts nan); mean M^p = 0.9789 +- 0.0018 vs D_i^p = 1.0000
+   outside: max M/bound(B2) = 0.4285 (bound<1 at 100/200)
+   int_Q0 M^p/|E| ~ 1.6003; ideal (M = D_i on level-i holes) = 1.5833; 1D Swiss cheese interior ratio = 1.4673; product E1^3 interior ratio = 3.1588  (p = 2.0)
+m=3 N=[1, 1, 2] P=54 k=3 |E|=0.2963  (max M on E = 1.000000)
+   level 1: max M/bound(B1) = 0.9822 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9822 (inner pts nan); mean M^p = 0.3063 +- 0.0162 vs D_i^p = 0.1975
+   level 2: max M/bound(B1) = 0.9962 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9962 (inner pts nan); mean M^p = 0.5692 +- 0.0189 vs D_i^p = 0.4444
+   level 3: max M/bound(B1) = 0.9999 over 100 pts (bound<1 at 0); max fraction of error term used = -inf; max M = 0.9999 (inner pts nan); mean M^p = 0.9334 +- 0.0050 vs D_i^p = 1.0000
+   outside: max M/bound(B2) = 0.1935 (bound<1 at 98/200)
+   int_Q0 M^p/|E| ~ 2.2382; ideal (M = D_i on level-i holes) = 2.0556; 1D Swiss cheese interior ratio = 1.7992; product E1^3 interior ratio = 5.8242  (p = 2.0)
+
+real	0m8.031s
+user	0m15.837s
+sys	0m0.142s

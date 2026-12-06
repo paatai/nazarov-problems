@@ -209,3 +209,103 @@ They agree within about 1–2σ in every overlapping case. For example, on a sta
 - The hub exceedances above 0.233 at small \(n\) are described in required change 2.
 
 Scripts and outputs are in `/tmp/audit2/`: `constants.py`, `exact_checks.py`, `sim.py`, `sim_plain.py`, `refsim.py`, `run_*.py`, `*_out*.txt`.
+
+---
+
+# Re-review of revised version
+
+**What I read:**
+- the revised `main.tex` (57 161 bytes) and `main.pdf` (14 pp.);
+- `REVISIONS.md`;
+- the new `sim/` directory: `broom_sim.c`, `analyze.py`, `jobs.txt` and `summary.json`.
+
+I compared `main.tex` with the version I audited (git object `73663aa`) using read-only `git diff`. The diff has 15 hunks. I did not read `/workspace/targets/` or `AUDIT_paper_1.md`.
+
+## FINAL VERDICT: PASS
+
+- All four of my required changes are made correctly.
+- Every entry of the new Table 1 agrees with my independent simulations within 1.3σ, including a new check of the last row (\(n=64000\)).
+- Apart from the two corrected decimals, no theorem, proof or constant changed, and no new error was introduced.
+- The paper compiles cleanly.
+- The remaining points (a–d below) are optional. They concern the wording and precision of the simulation summary in Section 5, which no proof uses.
+
+## My four required changes
+
+| # | Required change | Revised text | Status |
+|---|---|---|---|
+| 1 | Line 329: \(1.857\cdot10^{-4}\) was false | "…is smaller than \(1.858\cdot10^{-4}\) at \(n=1000\)". The true value is \(1.857478\cdot10^{-4}\). | Done, correct |
+| 2 | Line 506: "every run had \(\tau_2\le T_1\) and hub values at most 0.233" | "hub values above 0.233 occurred in 1.1% of the runs at \(n=250\) and 0.1% at \(n=1000\) (maximum 0.292), never for \(4000\le n\le10^6\); \(\tau_2(\frac14)>T_1\) occurred only in 0.15% of the runs at \(n=250\)" | Done, and matches my data (below) |
+| 3 | Lines 73 and 84: ambiguous "Question 6.1" | Both now read "Question 6.1 of [1]", and line 137 reads "Question 6.1 of [5]". The remaining mentions are "[1, Question 6.1]" (line 135) and "[5, Question 6.1]" (line 536); the paper's own questions are cited only by `\ref`. | Done; no bare "Question 6.1" remains |
+| 4 | Table 1, row \(n=4000\) (315 ± 24) | Every row was re-run, with 40 000, 20 000, 40 000, 4000 and 400 runs and documented seeds. Row \(n=4000\) is now \(248.4\pm1.5\) with ratio \(33.73\pm0.21\). The power law \(n^{0.69}\) was replaced by local exponents. | Done, and agrees with mine (below) |
+
+**Change 2: the author's figures and mine.** Hub values are for \(p=2\), with the maximum taken over \([0,\tau_2]\).
+
+| n | author: hub > 0.233 (max); \(\tau_2>T_1\) | mine: hub > 0.233 (max); \(\tau_2>T_1\) |
+|---|---|---|
+| 250 | 423/40 000 = 1.06% (0.2923); 58 (0.145%) | 1.11% of 20 000 (0.279), 1.16% of 16 000, REF 0.92% of 4000; 30/20 000 = 0.15% |
+| 1000 | 19/20 000 = 0.095% (0.2442); 0 | 29/20 000 = 0.145% (0.2501); earlier 0.13% of 9600 and REF 0.08% of 2400; pooled about 0.14% (0.12% including the author's runs). \(\tau_2>T_1\) in **1** of 20 000 (see b) |
+| 4000 | 0/40 000 (0.2328); 0 | 0/12 000 (0.2305); 0 |
+| 16 000 and 64 000 | 0 (0.2236 and 0.2202); 0 | 0 (0.2205 in 200 runs and 0.2199 in 400 runs); 0 |
+
+The quantified sentence is accurate. The figures 1.1%, 0.1%, 0.292 and 0.15% are correct roundings of `sim/summary.json`.
+
+**Change 4: the new Table 1 against my simulations.** Run counts are in parentheses. My \(\tau_3\) values pool two or three independent simulators (IDSIM, PLAIN and the new batches) where available.
+
+| n | \(\E\tau_2/N\): paper / mine | \(\E\tau_3/N\): paper / mine | z for \(\tau_3\) | ratio: paper / mine | median \(\tau_3/N\): paper / mine |
+|---|---|---|---|---|---|
+| 250 | 4.621 ± 0.008 / 4.612 ± 0.011 (20 000) | 26.34 ± 0.13 / 26.28 ± 0.26 (10 000) | +0.2 | 5.70 ± 0.03 / 5.70 ± 0.06 | 11.8 / 11.8 and 11.4 |
+| 1000 | 5.984 ± 0.009 / 5.975 ± 0.009 (20 000) | 75.8 ± 0.6 / 75.2 ± 1.4 (4000) | +0.4 | 12.67 ± 0.10 / 12.59 ± 0.23 | 19.3 / 19.3 and 20.9 |
+| 4000 | 7.364 ± 0.006 / 7.370 ± 0.012 (12 000) | 248.4 ± 1.5 / 239.4 ± 7.0 (1800) | +1.3 | 33.73 ± 0.21 / 32.5 ± 1.0 | 43.4 / 42.4 and 42.8 |
+| 16 000 | 8.73 ± 0.02 / 8.75 ± 0.09 (200) | 864 ± 18 / 884 ± 50 (520) | −0.4 | 99.0 ± 2.0 / 101 ± 6 | 101 / 128 |
+| 64 000 | 10.08 ± 0.06 / 10.05 ± 0.06 (400) | 3270 ± 200 / 3500 ± 285 (240, new) | −0.7 | 325 ± 20 / 349 ± 28 | 481 / 720 |
+
+- All \(\tau_2\) entries agree within 0.7σ, and all \(\tau_3\) entries within 1.3σ.
+- **The author's explanation of the old row is consistent with my data.** The old row came from one unlucky batch of 200 runs of a bimodal, heavy-tailed quantity. The old code gives \(252.4\pm7.3\) on fresh seeds, and my \(239.4\pm7.0\) is 1.3σ from both that value and \(248.4\pm1.5\).
+- **The fraction of slow runs (\(\tau_3>4\,\E\tau_2\)) matches.** It is 0.532 for both of us at \(n=16000\), and 0.563 (author) against 0.579 (mine) at \(n=64000\).
+- **Event \(\mathcal A\).** In my new runs, all 39 runs in \(\cA\) at \(n=16000\) and all 29 at \(n=64000\) had \(\tau_3>T\) and \(f_T(z_L)=0\), as the paper states.
+- **Derived statements in Section 5 recomputed from the table.**
+  - The local ratio exponents \(\log_4\) of consecutive ratios are 0.576, 0.706, 0.777 and \(0.857\pm0.047\). This matches "increases from 0.58 to 0.86 ± 0.05".
+  - All of these exceed \(\frac12\), which is consistent with the remark after Theorem B.
+  - With the hub started at 0.22, the author gets 50.5, 173.6 and 646.7 at \(n\le4000\), and I get \(49.7\pm1.3\), \(175.1\pm4.6\) and \(627.9\pm24.8\). The weighted slope is 0.923, so "\(n^{0.92}\)" is correct as a fit; see (c).
+
+## Other changes: no new errors
+- **Line 473 (C2a):** \(\bar B(n_0)=0.24098149\ldots\) is correct; I computed \(0.2409814907\).
+- **Line 316:** "provided that" in place of "if and only if" is correct, since only this direction is used.
+- **Line 282:** "\(1\le k_1\le k_2\)" is correct; the proof uses \(k_1=\lceil\alpha N\rceil\ge1\).
+- **Line 356:** "\(K(s_1)=n\) and \(K_1(s_1)=k'\)" is correct. It agrees with Lemma 4.2(a) and with \(y_1\) being computed from \(k'\) ones and \(n-k'+1\) zeros.
+- **Line 452:** "(as \(T\ge6N\) for \(n>K_3^*\))" is correct. With \(K_3^*=15540\), \(\sqrt n>124.6\), so \(T=\lfloor0.05N\sqrt n\rfloor\ge\lfloor6.23N\rfloor\ge6N\ge0.1N\).
+- **Line 127:** "if the centre is chosen before that leaf, its first value is \(m_p(1/n)\)" is correct; this is \(v_1\) on \(A\).
+- **Line 186:** "[1, Section 1.4]" is correct ("Background and history").
+- **Lines 45, 120, 135, 137:** wording only, and correct.
+- **Removed claims:** the exponents \(2/(p_2-1)\) in Section 5 and the parenthetical "(simulations suggest …)" in Question 6.1. These are removals only, and the remaining sentences are correct and grammatical.
+- **Table 1:** every entry is a correct rounding of `sim/summary.json`. Ratios use unrounded means. The paired standard error \(\operatorname{sd}(\tau_3-r\tau_2)/(\sqrt R\,\overline{\tau_2})\) is the standard delta-method error.
+- **Bibliography:** only "preprint," was dropped; the entries are otherwise unchanged and still correct.
+
+## Compilation and writing rules
+- **Build:** `cp -r` to `/tmp/audit2/compile2/`, then `latexmk -pdf`.
+  - The build exits with code 0 after three pdflatex passes and gives 14 pages.
+  - There are no warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - All 22 fonts are embedded.
+  - The `pdftotext` output of the fresh build is identical to that of the shipped `main.pdf`.
+  - The seven-column Table 1 fits the text width, at the top of page 14.
+- **Writing rules:**
+  - The only author is Paata Ivanisvili (`\author`, and `pdfauthor` as reported by `pdfinfo`).
+  - The only company names are in the acknowledgment line "This work was done with Grok Bot and Cursor agents." (line 545).
+
+## Optional suggestions (none affects correctness)
+- **(a) Line 506, placement of "(maximum 0.292)".** It follows "0.1% at \(n=1000\)", so it reads as the maximum at \(n=1000\). It is in fact the maximum at \(n=250\); the author's maximum at \(n=1000\) is 0.244. Suggested wording: "(maximum 0.292, at \(n=250\))".
+- **(b) Line 506, "\(\tau_2(\frac14)>T_1\) occurred only … at \(n=250\)".** This is accurate for the author's runs (0 of 20 000 at \(n=1000\)), but the event is possible at \(n=1000\).
+  - One of my 20 000 runs (seed 31007294) had a hub maximum of 0.2500588. At \(T_1=8102\) a bristle still held that value, so \(\operatorname{osc}(f_{T_1})>\frac14\) and \(\tau_2=12177>T_1\).
+  - I confirmed this with an exact per-vertex replay of the same vertex sequence.
+  - The combined rate is about 1 in 40 000, so the author's 0 of 20 000 is expected.
+  - Suggested wording: "…at \(n=250\), and in none of the 20 000 runs at \(n=1000\)".
+- **(c) "grows like \(n^{0.92}\)" (hub started at 0.22).** By `sim/summary.json`, a single power law has \(\chi^2=40\) on 3 degrees of freedom, and the local exponents rise: 0.89, 0.95, 0.96, \(0.99\pm0.04\). This is the same situation that led the author to drop \(n^{0.69}\) for the ratio. For consistency, state the local exponents. They also support the heuristic of Question 6.2 more directly, since it predicts exponent 1.
+- **(d) The new median column.** For \(n\ge16000\) the median lies between the two modes, so it is very imprecise.
+  - In my 400 runs at \(n=16000\), the 45%, 50% and 55% quantiles are 18, 128 and 347.
+  - Bootstrapping my samples at the author's run counts gives 68% intervals of about 97–170 at \(n=16000\) (4000 runs) and 540–1300 at \(n=64000\) (400 runs). The 95% interval at \(n=64000\) is 354–1493.
+  - So the paper's 101 and 481 are consistent with my data, but each is uncertain by up to a factor of about 2.
+  - The medians are used only to show bimodality, and they do show it. Consider saying in the caption that they are imprecise, or adding the fraction of slow runs, which is stable and shows the bimodality directly: 0.44, 0.49, 0.52, 0.53 and 0.56 in `summary.json`.
+
+The optional items from my first report that were not adopted (standard errors for the star values, the reason for the fit parameters, the v2 title of [5], and the harmless looseness) can stay as they are.
+
+The re-review scripts and outputs are in `/tmp/audit2/`: `rereview_sims.py`, `rereview_sims2.py`, `replay_check.py`, `rereview_out.txt`, `rereview_out2.txt`, and `rr_n16000_p3.npy` and `rr_n64000_p3.npy`.

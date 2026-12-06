@@ -16,7 +16,8 @@ from cert_core import *
 d = Fraction(287, 200)
 r = Fraction(3, 2)
 coeffs = [-d ** 2 * r ** 4, 0, r ** 4, 0, -d ** 2, 0, 1]
-EPS = 2.0 ** -30
+import os
+EPS = 2.0 ** -int(os.environ.get("CERT_EPS_EXP", "30"))
 F = Fam(coeffs, eps=EPS, R0=2.5, name='g_N')
 
 alpha = float(sys.argv[1]) if len(sys.argv) > 1 else 0.03
@@ -31,7 +32,7 @@ t0 = time.time()
 # --- the saddle sigma on the imaginary axis
 ys = F.newton_crit(0.29j).imag
 s_t = 1j * ys
-rho_s = 1e-6
+rho_s = max(1e-6, 1000 * EPS)
 ok, kind, ps = krawczyk(F, s_t, rho_s)
 print('sigma ~ %.12f i  krawczyk ok=%s kind=%s  |psi| in [%.6f, %.6f]' % (ys, ok, kind, float(ps.abs_lower()), float(ps.abs_upper())))
 log['sigma'] = dict(y=ys, rho=rho_s, ok=ok, kind=kind, abspsi=[float(ps.abs_lower()), float(ps.abs_upper())])

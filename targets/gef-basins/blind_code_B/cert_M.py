@@ -15,12 +15,14 @@ from cert_core import *
 
 c12 = Fraction(5, 2) ** 12
 coeffs = [Fraction(3, 10), Fraction(-1)] + [0] * 10 + [Fraction(-3, 10) / c12, 1 / c12]
-EPS = 2.0 ** -30
+import os
+EPS = 2.0 ** -int(os.environ.get("CERT_EPS_EXP", "30"))
 F = Fam(coeffs, eps=EPS, R0=3.0, name='g_M')
 H = float(sys.argv[1]) if len(sys.argv) > 1 else 0.01
 DELTA = float(sys.argv[2]) if len(sys.argv) > 2 else 0.1
 log = {'h': H, 'delta': DELTA, 'eps': EPS}
 t0 = time.time()
+RHO = max(1e-6, 1000 * EPS)
 
 
 def rect_region(fr, alpha, beta, kind, margin=1e-9):
@@ -42,7 +44,7 @@ def disk_region(c0, R, kind, margin=1e-9):
 
 # ---- (i) the maximum m
 mt = F.newton_crit(-0.86 + 0j).real
-okm, kindm, psm = krawczyk(F, complex(mt, 0), 1e-6)
+okm, kindm, psm = krawczyk(F, complex(mt, 0), RHO)
 print('m ~ %.12f: krawczyk ok=%s kind=%s' % (mt, okm, kindm))
 assert okm and kindm == 'max'
 Rm = 0.15
@@ -55,7 +57,7 @@ Dm = disk_region(complex(mt, 0), Rm, 'max')
 # ---- (ii) sigma on the real axis; psi(sigma) < 0 so theta0 = pi, rot = -i;
 # uniqueness region: Re(psi * rot^2) > 1 on the block (cone condition with kappa = 1)
 st = complex(F.newton_crit(1.16 + 0j).real, 0)
-oks, kinds, pss = krawczyk(F, st, 1e-6)
+oks, kinds, pss = krawczyk(F, st, RHO)
 print('sigma ~ %.12f: krawczyk ok=%s kind=%s |psi| in [%.5f, %.5f]' % (st.real, oks, kinds, float(pss.abs_lower()), float(pss.abs_upper())))
 assert oks and kinds == 'saddle'
 fr_s = Frame(st, math.pi)
@@ -69,14 +71,14 @@ Us_b = F.U_point(C(st))
 # U(sigma_f) >= U(st) - (|G(st)| r + (1+|psi|) r^2 / 2), r = 1e-6 sqrt2: take level well below
 Us = float(Us_b.mid())
 level = Us - DELTA
-okl = bool((F.U_disk(C(st), 1e-6 * 1.5)).lower() > level)
+okl = bool((F.U_disk(C(st), RHO * 1.5)).lower() > level)
 print('   U(sigma~) = %.8f ; flood level c = U - %.3f = %.6f ; U(sigma_f) > c certified: %s' % (Us, DELTA, level, okl))
 assert okl
 log['sigma'] = dict(x=st.real, krawczyk=oks, block=[al, be], min_repsi_minus_1=minre, U=Us, level=level)
 
 # ---- (iii) flood
 box = (-2.75, 2.75, -2.75, 2.75)
-seeds = [st + complex(dx, dy) for dx in (-2e-6, 0, 2e-6) for dy in (-2e-6, 0, 2e-6)]
+seeds = [st + complex(dx, dy) for dx in (-2 * RHO, 0, 2 * RHO) for dy in (-2 * RHO, 0, 2 * RHO)]
 print('flood at level c from sigma (h=%.4f) ...' % H)
 R = flood(F, level, seeds, H, box, [Dm, Rs], maxcells=10**6)
 print('   status=%s flooded=%s met=%s cells examined=%s (%.0fs)' % (R['status'], R.get('nflood'), R.get('met'), R.get('ncells'), time.time() - t0))
@@ -90,4 +92,4 @@ log['enclosure_calls'] = F.calls
 log['time_s'] = time.time() - t0
 print('ALL M-CHECKS PASSED (enclosure calls %d, %.0fs)' % (F.calls, time.time() - t0))
 json.dump(log, open('cert_M_log.json', 'w'), indent=1, default=str)
-np.save('cert_M_flood.npy', fl)
+

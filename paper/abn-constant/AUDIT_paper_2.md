@@ -218,3 +218,51 @@ def gamma2(E, S, dens=1.6, nmin=60):   # largest eigenvalue of P_E P_Σ^ P_E
     return np.linalg.eigvalsh((A + A.conj().T)/2)[-1]
 # C' = g/(1-g), C = 1/(1-sqrt(g)) with g = gamma2(E, S)
 ```
+
+---
+
+## Re-review of revised version
+
+Reviewed: the revised `main.tex` (35,110 bytes, SHA-1 prefix 908168aa7f73) and `REVISIONS.md`. As before, I did not read `AUDIT_paper_1.md` or anything under `targets/`. Line numbers below refer to the revised `main.tex`. Theorem, remark and equation numbers are unchanged from the first report.
+
+### Final verdict: PASS
+
+Every revision I required has been made correctly, and two of my three optional suggestions were adopted. I found no new error. I compared the revised file sentence by sentence with the version I audited, re-derived every new mathematical statement, and checked every new citation against its source. The paper compiles cleanly. The three suggestions at the end are optional polish and do not affect the verdict.
+
+### My revisions, one by one
+
+1. **[AS] next to the novelty claim: done.** Line 95 follows "We have not found Theorem 1.2 in the literature" with a statement that [AS], if correct, implies the stronger result C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2 for the same pairs. It points to Remark 4.7 and says that the proof of Theorem 1.2 is unconditional and does not depend on [AS]. The abstract (line 40) carries the same disclosure. ✓
+2. **"Sharp" in Remark 4.7: done.** Lines 256–258 now say that the first inequality in C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2 is an equality for two intervals. They say the second "is sharp only in the exponent", for the correct reason C(I,J) ∼ e^{πT}/(π√(2T)). Question 5.3 (line 276) no longer says "sharp form". I re-checked the deduction. If Σ is an interval, [AS, Theorem 1.1] and translation invariance give γ(E,Σ) ≤ γ(I,J). If E is an interval, the same argument applies to (Σ,−E) by Lemma 2.2(b). Lemma 2.1 and (1.3) then finish it. The new qualifier "C′ ≍ T^{−1/2}e^{πT} for T ≥ 1 by Proposition 1.1 and the continuity of λ₀" is also correct: C′√T·e^{−πT} is continuous and positive on [1,∞) and tends to 1/(2π√2). ✓
+3. **Donoho–Stark cited: done.** Remark 4.7 and Question 5.3 now cite [DS1, p. 921] and [DS2]. I checked the 1989 paper itself. Conjecture 1 is on p. 921: W is an interval, T ranges over measurable sets, and the maximum of ‖P_W P_T‖ is attained when T is also an interval. The same page announces the proof for |W||T| ≤ 0.8 in a sequel, and [AS] also credit [DS2] with that case. Donoho and Stark use the paper's normalization: e^{−2πiwt}, ‖P_W P_T‖²_HS = |W||T|, and c = (π/2)|W||T| in their Table 1, whose values λ₀ = 0.57258, 0.88056, 0.99589 match mine. So the threshold 0.8 applies to |E||Σ| without rescaling. Their interval W is a frequency band and corresponds to Σ, and their time set T corresponds to E. The conjecture is therefore exactly γ(E,Σ) ≤ γ(I,Σ), as the paper states. Both bibliography entries are correct. ✓
+4. **Theorem 1.4: done.** Remark 4.6 (line 244), Section 5 (line 267) and the introduction (line 95) now cite [Na, Theorem 1.4]. In Nazarov's text, Theorem 1.4 is "the Turán lemma for polynomials on the unit circumference", for p(z) = Σ c_k z^{m_k} with arbitrary integers m₁ < … < m_n. Its constant contains the same 16e/π that appears in w. Theorem I is the version for exponential polynomials on an interval, so "the circle version of [Na, Theorem I]" is accurate. ✓
+5. **Attribution of the identity in Lemma 2.1: done** (line 112). Nazarov §2.2 states "C = C′+1+√(C′(C′+1)) ≤ 2C′+3/2" in exactly this form. ✓
+6. **Provenance of the quotation: done, differently from my suggestion but acceptably.** Instead of an English page number, lines 63–65 state three things. The quotation is taken from the English TeX file that Nazarov posted on his web page. It was not compared with the printed translation. The English wording is a translation of the Russian original [Na, p. 28], where the inequality is called hypothetical. I checked each claim.
+   - The Internet Archive holds `math.msu.edu/~fedja/Published/paper.tex`, with identical snapshots from 2002 onward. It is the AMS-TeX file of this paper.
+   - After normalizing macro names (`\dl`, `\Si`, `\al`, `\defeq`), the quotation in lines 59–61 agrees with that file word for word. The only difference is a line break inside the formula for w.
+   - Russian p. 28 says "гипотетического неравенства" ("hypothetical inequality") and gives the same Gaussian example.
+
+   This resolves the open point of my first report: the English wording now comes from a source that can be checked. ✓
+7. **Remark 5.2 wording: done** (line 272). It now reads "this route gives the exponent π+κ₁", without "and no better". ✓
+8. **Optional items.**
+   - (a) Adopted in Remark 4.4 (line 222). [TY, §1] quotes Erdélyi's C(n,s) ≤ exp(4ns) for s ≤ π/2 and Ganzburg's C(n,s) ≤ exp(2ns), exactly as the remark states. In Lemma 4.3, n ≈ aP and s = 2π|U|/P → 0, so the restriction s ≤ π/2 is harmless. These bounds replace πa|U| by 8πa|U| and 4πa|U|, which gives the exponents 8π and 4π in Theorem 1.2. ✓
+   - (b) Adopted. Remark 5.2 now credits the convex case to [Ja07], and the bibliography entry is correct. ✓
+   - (c) Not adopted, which is fine.
+
+### Other changes and new errors
+
+The sentence-level diff contains only the changes listed in `REVISIONS.md`. The proof of Lemma 4.3 changed only by renaming λ₀ to ξ₀, which removes a clash with the eigenvalue λ₀(c), and by adding "Let a > 0". No other proof changed, so my line-by-line checks and numerical tests from the first report still apply. I also checked the remaining new statements:
+- the definitions now say "C ∈ [1,∞]" and "C′ ∈ [0,∞]";
+- Question 5.3 now says "and hence Conjecture 5.1", which holds because 2e^{πT}+3/2 ≤ A_δe^{(π+δ)T};
+- Question 5.3 calls itself "a two-set version of Conjecture 1 of Donoho and Stark".
+
+All are correct. I found no new error.
+
+### Optional polish (not required)
+
+- **Abstract (line 40), "implies the stronger bound C(E,Σ) ≤ 2e^{π|E||Σ|}+3/2".** Taken on its own, this bound beats (1.6) only when |E||Σ| ≥ 1/(eπ) ≈ 0.12. In that range it is below both forms of (1.6) for every η, because e^{x/e} ≥ x. For smaller |E||Σ|, the second form of (1.6), 2eπT·e^{πT}+3/2, is smaller. Line 95 avoids the issue, because the stronger statement there is C(E,Σ) ≤ C(I,J). Either of these would make the abstract exact: "implies C(E,Σ) ≤ C(I,J) ≤ 2e^{π|E||Σ|}+3/2, where I and J are intervals of the same lengths", or "implies the bound C(E,Σ) ≤ 2e^{π|E||Σ|}+3/2, without the subexponential factor".
+- **Line 63, "the English TeX file of [Na] that the author posted on his web page".** In a single-author paper, "the author" reads as Ivanisvili, so "that Nazarov posted" is clearer. The address could also be given; it is now reachable only through the Internet Archive.
+- **Remark 4.7.** Following [AS], one could add that Baeza–Guasch (arXiv:2307.04558) extended the Donoho–Stark range to |E||Σ| ≤ 1.
+
+### Compilation and writing rules
+
+I copied `main.tex` to a fresh directory, `/tmp/abn_compile_rev`; the paper has no other input files. I ran `latexmk -pdf` there. It exited 0 after three passes with no LaTeX warnings, no undefined references or citations, and no overfull or underfull boxes. The output has 7 pages, and all fonts are embedded. All 15 bibliography entries are cited, and every citation resolves. The text of the fresh PDF is identical to the committed `main.pdf`. The PDF metadata give the author as "Paata Ivanisvili" and leave the creator and producer fields empty. "Paata Ivanisvili" is the only author. Company names appear only in the acknowledgment line, which still reads exactly "This work was done with Grok Bot and Cursor agents." (line 280). ✓

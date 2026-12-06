@@ -1,0 +1,108 @@
+# Revisions to `main.tex` in response to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`
+
+Both audits returned **PASS WITH MINOR REVISIONS**. Every requested revision has been applied. Some optional suggestions were also adopted; see Part B.
+
+Line numbers refer to the revised `main.tex`. Numbering of theorems, remarks and equations is unchanged.
+
+## A. Required changes
+
+### A1. Nazarov's Theorem 1.4 replaces "Theorem I"
+*Source: audit 1, revision 1; audit 2, revision 4.*
+
+**What was wrong.** The proof of [Na, Theorem 2.2] uses "the Turan lemma (Theorem 1.4)", which covers polynomials on the unit circle with arbitrary integer frequencies and has the explicit constant 16e/π. [Na, Theorem I] is the general version for exponential polynomials.
+
+**Changes.**
+- **Remark 4.6** (l. 244) now reads: "...in place of his Turán lemma for polynomials on the unit circle [Na, Theorem 1.4], the circle version of [Na, Theorem I]."
+- **Section 5** (l. 267) now reads: "...an estimate of Turán type for trigonometric polynomials with arbitrary integer frequencies [Na, Theorem 1.4]..."
+- **Introduction** (l. 95), for consistency: "his Turán lemma" now carries the citation [Na, Theorem 1.4].
+
+### A2. Remark 4.7: "sharp" dropped; the bound is sharp only in the exponent
+*Source: audit 1, revision 2; audit 2, revision 2.*
+
+**Remark 4.7** (l. 256) no longer says "the sharp bound". It now displays
+
+  C(E,Σ) ≤ C(I,J) ≤ 2e^{πT} + 3/2,
+
+where I and J are intervals with |I| = |E| and |J| = |Σ|. It then states:
+- the first inequality is an equality when both sets are intervals;
+- the second inequality is sharp only in the exponent, since C(I,J) ∼ e^{πT}/(π√(2T)) by Proposition 1.1;
+- the second inequality nevertheless removes the polynomial factor in (1.6).
+
+The deduction now cites Lemmas 2.1 and 2.2 together with (1.3).
+
+**Question 5.3** (l. 276), for consistency: "the sharp form … of Conjecture 5.1" became "would give C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2, and hence Conjecture 5.1".
+
+### A3. Remark 4.7: two-interval asymptotics restricted to T ≥ 1
+*Source: audit 1, revision 3.*
+
+"For two intervals C′ ≍ T^{-1/2}e^{πT}" became "For two intervals, C′ ≍ T^{-1/2}e^{πT} for T ≥ 1 by Proposition 1.1 and the continuity of λ₀" (l. 256). The restriction is needed because C′ ∼ T as T → 0.
+
+### A4. Abreu–Speckbacher mentioned where novelty is claimed
+*Source: audit 2, revision 1.*
+
+**Introduction** (l. 95). Immediately after "We have not found Theorem 1.2 in the literature…", the text now adds two sentences, citing the preprint neutrally as [AS]:
+- "A recent unrefereed preprint of Abreu and Speckbacher [AS], if correct, implies a stronger result for the same pairs of sets, namely C(E,Σ) ≤ C(I,J) ≤ 2e^{πT}+3/2, where I and J are intervals with |I| = |E| and |J| = |Σ| (Remark 4.7)."
+- "Our proof of Theorem 1.2 is unconditional and does not depend on [AS]."
+
+**Abstract** (l. 40), as audit 2 suggests: one sentence saying that the same unrefereed preprint, if correct, implies the stronger bound C(E,Σ) ≤ 2e^{π|E||Σ|}+3/2 in this case, and that our proof does not depend on it.
+
+### A5. Donoho–Stark cited directly
+*Source: audit 2, revision 3.*
+
+**Remark 4.7** (l. 256). The phrase "the authors describe this as a conjecture of Donoho and Stark" became: "This is Conjecture 1 of Donoho and Stark [DS1, p. 921], who proved it when |E||Σ| ≤ 0.8 [DS2]."
+
+**Question 5.3** (l. 276) now says: "This is a two-set version of Conjecture 1 of Donoho and Stark [DS1, p. 921], in which one of the sets is an interval; that case is announced in [AS] (see Remark 4.7)."
+
+**New bibliography entries.**
+- [DS1] D. L. Donoho and P. B. Stark, *Uncertainty principles and signal recovery*, SIAM J. Appl. Math. 49 (1989), no. 3, 906–931.
+- [DS2] D. L. Donoho and P. B. Stark, *A note on rearrangements, spectral concentration, and the zero-order prolate spheroidal wavefunction*, IEEE Trans. Inform. Theory 39 (1993), no. 1, 257–260.
+
+**How these were verified.**
+- Conjecture 1 was read on the scanned p. 921 of [DS1]: "max ‖P_W P_T‖, where W is an interval and T ranges over measurable sets with |T||W| = C, is attained when both W and T are intervals."
+- The same page says that the case |W||T| ≤ 0.8 is proved in a sequel.
+- The volume, issue and pages of [DS1] were read from its first page.
+- The data for [DS2] were checked against its DOI record and library catalogues.
+
+### A6. Provenance of the Nazarov quotation
+*Source: audit 2, revision 6; audit 1, nit 7.*
+
+**Introduction** (l. 63). "We quote the English version; the Russian original [Na, p. 28] states the same inequality, with the same example" was replaced by:
+
+> "We quote from the English TeX file of [Na] that the author posted on his web page. We could not compare it with the printed translation, so we give no page number there. The English wording is a translation of the Russian original [Na, p. 28], which states the same inequality, there called hypothetical, with the same example."
+
+**Where the English text comes from.** The quoted file is the AMS-TeX file "Published/paper.tex", linked from the author's archived publication list (`data/pdf/arch_paper.tex`).
+
+**English page number.** The printed St. Petersburg Math. J. pages could not be accessed: the publisher's site returned HTTP 403. Two audits independently reported the same. As requested, no English page number is given, and the text states that the English wording is a translation of the Russian original.
+
+**Abstract** (l. 40). It no longer puts the translated wording in quotation marks. It now paraphrases: "far from the conjectured inequality C ≤ A_δ e^{(π/2+δ)|E||Σ|} for every δ > 0".
+
+## B. Optional suggestions adopted
+
+| Change | Source | Location |
+|---|---|---|
+| The identity C = 1 + C′ + √(C′(1+C′)) is attributed: "as noted in [Na, §2.2]". This was checked in the source, where Nazarov writes C = C′+1+√(C′(C′+1)) ≤ 2C′+3/2. | Audit 2, revision 5 | Proof of Lemma 2.1 (l. 112) |
+| "it would give the exponent π+κ₁ and no better" became "this route gives the exponent π+κ₁". | Audit 2, revision 7 | Remark 5.2 (l. 272) |
+| Jaming's derivation is now said to use "the case where one of the sets is convex, proved in [Ja1]". New entry [Ja1]: Ph. Jaming, *Nazarov's uncertainty principles in higher dimension*, J. Approx. Theory 149 (2007), no. 1, 30–41, as listed in the reference list of the published [Ja2]. The 2011 paper is now labelled [Ja2]. | Audit 1, §5 (optional); audit 2, revision 8b | Remark 5.2 (l. 272); bibliography (l. 298) |
+| New sentence on why the sharp Remez constant matters. With the earlier bounds max\|Q\| ≤ e^{4ns} (for s ≤ π/2) and max\|Q\| ≤ e^{2ns}, quoted in [TY, §1], the same argument gives only the exponents 8π and 4π. Checked against the source of [TY]. | Audit 2, revision 8a | End of Remark 4.4 (l. 222) |
+| Lemma 4.3 now states a > 0. | Audit 1, nit 4 | l. 198 |
+| In the proof of Lemma 4.3, the point λ₀ ∈ ℝ was renamed ξ₀, to avoid a clash with the eigenvalue λ₀(c). | Audit 1, nit 5 | l. 203–216 |
+| "C(E,Σ) ∈ [1,∞] be the smallest constant" became "C(E,Σ) be the smallest constant C ∈ [1,∞]", and likewise for C′. | Audit 1, nit 6 | §1 (l. 47, l. 51) |
+
+## C. Suggestions not adopted
+
+- **Citing the 2026 preprint arXiv:2610.01299** (audit 2, revision 8c). Not adopted: it is unrefereed and not needed for any statement in the note.
+
+## D. Compilation
+
+- **Build.** `latexmk -gg -pdf -interaction=nonstopmode -halt-on-error main.tex`, a forced full rebuild of three passes, exited with code 0.
+- **Log.** `main.log` has no errors, no LaTeX or package warnings, no undefined or multiply defined references or citations, and no overfull or underfull boxes.
+  - An intermediate build had a 1.9 pt overfull vbox on page 1. It was removed by shortening the provenance sentence of A6.
+- **Output.** `main.pdf` has 7 pages and contains no "??" placeholders.
+  - PDF metadata: Author is "Paata Ivanisvili"; Creator and Producer are empty.
+  - The only company or product names in `main.tex` and the PDF text are in the required last line of the acknowledgments.
+- **Cleanup.** `latexmk -c` was run afterwards; the directory keeps `main.tex`, `main.pdf`, the two audits and this file.
+- **Git.** No git write commands were run.
+
+
+## Coordinator's cosmetic edit after both final PASS verdicts (2026-12-06 03:32 PT)
+- Abstract: "implies the stronger bound ..." replaced by "implies the bound ... (sharper than ours when |E||Σ| ≥ 1/(eπ))" — optional nit from AUDIT_paper_1.md re-review; no mathematical change.

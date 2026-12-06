@@ -56,7 +56,20 @@ Determine $\kappa^*$, the optimal exponent in $C(E,\Sigma)\le A_\delta e^{(\kapp
 \end{itemize}
 
 \section{Our progress}
-No progress yet. This problem is an active project target (\texttt{targets/abn-constant}); this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{itemize}
+\item (Credited, not new.) The conjectured inequality with exponent $\frac\pi2$ fails already for two intervals: for $E,\Sigma$ intervals the
+optimal exponent is $\pi$, with $e^{\pi T}/(5\pi T)\le C(E,\Sigma)\le 39(1+\frac{\pi T}{2})e^{\pi T}$ for $T=|E||\Sigma|\ge4/\pi$. This follows from the
+classical prolate-spheroidal asymptotics (Fuchs 1964, Slepian 1965) via $C=1/(1-\|P_EP_\Sigma\|)$ and is essentially contained in Reznikov
+(2010); cf.\ also Kulikov (2026).
+\item (New as far as we can tell; a short corollary of Tikhonov--Yuditskii's sharp Remez inequality.) If one of the sets is an interval and
+the other has finite measure, then $C(E,\Sigma)\le(\frac{2\pi}{\eta}+\frac32)e^{(\pi+\eta)|E||\Sigma|}$ for every $\eta>0$: the corrected conjecture
+(exponent $\pi$) holds in this case, and $\pi$ is sharp. For two general sets the optimal exponent remains open.
+\end{itemize}
+
+Audit record: \texttt{targets/abn-constant/AUDIT.md}. Paper: P.~Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov
+uncertainty inequality} (\texttt{paper/abn-constant/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
