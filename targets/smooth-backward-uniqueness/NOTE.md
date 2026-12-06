@@ -66,3 +66,5 @@ $\mathcal G$ between Lipschitz and $C^\infty$ (C¹, C^{1,α}); (d) the Boltzmann
   - S4 → Thm L [proved] (Fourier–Laplace, double-sector resolvent bound $\|(I+i\zeta A)^{-1}\|\le1/|\cos\arg\zeta|$, Phragmén–Lindelöf, Liouville).
   - New [proved]: any counterexample under (1.2) has flat extinction, $\mathcal G$ failing (2.1) near the common tail, and a $C^\infty$ linearized coupling through $t'$.
   - S5 → reduced to ML$_\infty$ [open] (linear, $C^\infty$ non-self-adjoint coupling, any sign of $A$). Conjecture D (Dini threshold) [conjecture]. No smooth counterexample found [failed].
+- 2026-12-06 06:19 PT — hostile audit VALID (Remark (ii) wording fix) + blind reconstruction VALID ⇒ Theorem A, Cor. B, B′, C, Theorem L
+  **verified (passed hostile audit and blind reconstruction)**; novelty NEW AS FAR AS WE CAN TELL. Paper launched (paper/smooth-backward-uniqueness/).

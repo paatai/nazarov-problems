@@ -10,10 +10,11 @@
 % ---------------------------------------------------------------------------
 % F1 switch.  \Fonetrue keeps the material on the lower bound C(K) >= c ln K:
 % the last sentence of the abstract, one paragraph in Section 1.2, one sentence
-% in Section 1.4, Section 8, and the first open question (in its F1 form).
-% \Fonefalse removes all of it and switches the first open question to its
-% other form.  Every such passage is enclosed in \ifFone ... \fi and marked F1;
-% nothing outside these passages refers to Section 8.
+% each in Sections 1.4 and 1.5, Section 8, one sentence in the numerics section,
+% and the first open question (in its F1 form).  \Fonefalse removes all of it
+% and switches the first open question to its other form.  Every such passage
+% is enclosed in \ifFone ... \fi and marked F1; nothing outside these passages
+% refers to Section 8.
 % ---------------------------------------------------------------------------
 \newif\ifFone
 \Fonetrue
@@ -297,7 +298,7 @@ Consequently, if $\Delta$ denotes the right-hand side, then $\Prob(\sigma\alpha\
 
 The summands need not be identically distributed; the value $C_0\le0.7975$ for this general case is due to van Beek~\cite{vB} (smaller constants are known, e.g.~\cite{Shev}, but we use only $C_0\le0.7975$). For the consequence, let $S=X_1+\dots+X_N$; then $\Prob(S\le\sigma\beta)\ge\Phi(\beta)-\Delta$ and, by the continuity of $\Phi$, $\Prob(S<\sigma\alpha)=\lim_{x\uparrow\alpha}\Prob(S\le\sigma x)\le\Phi(\alpha)+\Delta$; subtract.
 
-\begin{lemma}[Kolmogorov's maximal inequality, see e.g.~\cite{Dur}]\label{lem:Kol}
+\begin{lemma}[Kolmogorov's maximal inequality, see e.g.~{\cite[Section~2.5]{Dur}}]\label{lem:Kol}
 Let $\xi_1,\dots,\xi_N$ be independent random variables with $\E\xi_i=0$ and $\E\xi_i^2<\infty$, and let $Z_i=\xi_1+\dots+\xi_i$. Then for every $\lambda>0$,
 \[
 \Prob\Bigl(\max_{1\le i\le N}|Z_i|\ge\lambda\Bigr)\le\frac1{\lambda^2}\sum_{i=1}^N\E\xi_i^2 .
@@ -699,7 +700,7 @@ $\Prob(\cS>2)$ & $0.49$ & $0.66$ & $0.69$ & $0.80$ & $0.79$\\
 
 \ifFone % ===== F1 BEGIN (first open question, F1 form) =====
 \begin{question}[the constant in $C(K)\asymp\log K$]
-By Theorems~\ref{thm:B} and~\ref{thm:F1}, $1.9\cdot10^{-8}\ln K-10^{-5}\le C(K)\le\CHL(1+\frac43\ln4K)$. Does $\lim_{K\to\infty}C(K)/\ln K$ exist, and what is its value? Is it attained, asymptotically, by indicators of partitions of an interval?
+By Theorems~\ref{thm:B} and~\ref{thm:F1}, $1.9\cdot10^{-8}\ln K-10^{-5}\le C(K)\le\CHL(1+\frac43\ln4K)$. Does $\lim_{K\to\infty}C(K)/\ln K$ exist, and what is its value? The two bounds differ by a factor of order $10^8$.
 \end{question}
 \else % ===== F1 removed: first open question, other form =====
 \begin{question}[the order of $C(K)$]
@@ -708,7 +709,7 @@ By Theorems~\ref{thm:B} and~\ref{thm:C}, $c\ln\ln K-C'\le C(K)\le\CHL(1+\frac43\
 \fi % ===== F1 END =====
 
 \begin{question}[which sequences $(\lambda_k)$]
-For which sequences $(\lambda_k)$ does~\eqref{eq:Q} hold with a constant that depends only on $(\lambda_k)$? By Theorem~\ref{thm:B}(ii) it does when $\sup_k\lambda_k/\inf_k\lambda_k<\infty$, and by Theorem~\ref{thm:D}(ii) it does not when $(\lambda_k)$ contains arbitrarily long approximate geometric progressions of ratio $2^{-q}$, as for all lacunary sequences $\vartheta^{-k}$. What happens for very sparse sequences such as $\lambda_k=2^{-2^k}$, which do not contain long approximate geometric progressions?
+For which sequences $(\lambda_k)$ does~\eqref{eq:Q} hold with a constant that depends only on $(\lambda_k)$? By Theorem~\ref{thm:B}(ii) it does when $\sup_k\lambda_k/\inf_k\lambda_k<\infty$, and by Theorem~\ref{thm:D}(ii) it does not when $(\lambda_k)$ contains arbitrarily long approximate geometric progressions of ratio $2^{-q}$, as the geometric sequences $\vartheta^{\pm k}$ do. What happens for very sparse sequences such as $\lambda_k=2^{-2^k}$, which do not contain long approximate geometric progressions?
 \end{question}
 
 \begin{question}[higher dimensions]

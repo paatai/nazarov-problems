@@ -1,6 +1,6 @@
 """Numerical inequalities of Section 8 (the terminal diagonal, C(K) >= c ln K), in 40-digit arithmetic.
 
-Also prints, for information, the exact probability of the event E^1_k of Step 2 at the real parameters for
+Also prints, for information, the exact probability of the event E_k (script E_k in the paper) of Step 2 at the real parameters for
 m = 1 and m = 2 (all k), computed from binomial laws; the proof only uses the lower bound 0.07158.
 Usage: python3 verify_constants_F1.py
 """
@@ -27,7 +27,7 @@ check("Step 2 (Kolmogorov): eta/0.2^2 = 0.25", eta / mpf("0.04") == mpf("0.25"))
 check("Step 2: sum_{q>=1} 16^-q = 1/15, sum_{q>=1} 4^-q = 1/3",
       (mpf(1) / 16) / (1 - mpf(1) / 16) == mpf(1) / 15 and (mpf(1) / 4) / (1 - mpf(1) / 4) == mpf(1) / 3)
 vmax = mpf("0.99") + mpf(1) / 15
-check("Step 2: window length n_k/sqrt(Var Q_k) >= 1/sqrt(0.99 + 1/15) >= 0.97281", 1 / sqrt(vmax) >= mpf("0.97281"),
+check("Step 2: window length n_k/sqrt(Var Xi_k) >= 1/sqrt(0.99 + 1/15) >= 0.97281", 1 / sqrt(vmax) >= mpf("0.97281"),
       1 / sqrt(vmax))
 far = (mpf("0.99") + mpf(1) / 3 + mpf("0.5")) / sqrt(mpf("0.99"))
 check("Step 2: farthest standardised point (0.99 + 1/3 + 0.5)/sqrt(0.99) <= 1.8326", far <= mpf("1.8326"), far)
@@ -48,9 +48,9 @@ check("Step 4: log2 K < 245 => 1.93e-8 ln K < 3.3e-6 <= 1e-5", mpf("1.93e-8") * 
 check("Step 4: m >= 35 when log2 K >= 245 ((245 - 35)/6 = 35)", (245 - 35) // 6 == 35)
 check("Step 4: gamma*rho/2 = 7.5e-6, gamma*rho/4 = 3.75e-6", gamma * rho / 2 == mpf("7.5e-6"))
 
-# Information: exact P(E^1_k) at the real parameters.
-# Q_k = sum over phases k' >= k of s_k' (n'_k' - 2 Bin(n'_k', 1/2)), with n'_k = 0.99 n_k and n'_k' = n_k' (k' > k);
-# E^1_k = {|d_k + Q_k| <= 0.5 n_k}, d_k = 0.99 n_k + sum_{k'>k} n_k'.
+# Information: exact P(E_k) at the real parameters.
+# Xi_k = sum over phases k' >= k of s_k' (n'_k' - 2 Bin(n'_k', 1/2)), with n'_k = 0.99 n_k and n'_k' = n_k' (k' > k);
+# E_k = {|d_k + Xi_k| <= 0.5 n_k}, d_k = 0.99 n_k + sum_{k'>k} n_k'.
 for m in [1, 2]:
     s = [1000 * 2 ** (2 * m - k) for k in range(1, m + 1)]
     n = [x * x for x in s]
@@ -73,5 +73,5 @@ for m in [1, 2]:
             lo = (shift + ss[0] * npr[0] - n[k] / 2) / (2 * ss[0])
             hi = (shift + ss[0] * npr[0] + n[k] / 2) / (2 * ss[0])
             p = float(np.sum(pv * (binom.cdf(np.floor(hi), npr[0], 0.5) - binom.cdf(np.ceil(lo) - 1, npr[0], 0.5))))
-        print(f"info: m={m} k={k + 1}: exact P(E^1_k) = {p:.5f} (bound used: 0.07158)")
+        print(f"info: m={m} k={k + 1}: exact P(E_k) = {p:.5f} (bound used: 0.07158)")
 print("ALL OK" if ok else "SOME CHECK FAILED")
