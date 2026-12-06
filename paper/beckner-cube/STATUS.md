@@ -107,3 +107,6 @@ outputs exactly.
   can become final.
 - 2026-12-06 12:15 PT: blind check of Corollary 1.2(b) with Remark 5.3, Corollary 1.4 and Proposition 6.2: all VALID. For the revision round:
   qualify the comparison of H_k'(R_k)^{p−1} with s_{p'}^p (for indicators at μ = 1/2 the [INV17] bound is better: ≈ 0.773 vs ≈ 0.586 at p = 3/2).
+- 2026-12-06 12:16 PT: paper audit 1: PASS WITH MINOR REVISIONS (cite Nayar–Rutkowski 2023 and reword the 'direct proof' claims for p = 3/2;
+  Remark 5.3 weaker than known sharp isoperimetric inequalities — say so or delete; mark the cut in the [IV20] quote; fix 'interlacing' for
+  [IV17, Lemma 7]; \texorpdfstring in two section titles). Revisions to be applied together with audit 2's list.
