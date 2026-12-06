@@ -12,7 +12,7 @@ Part B (Proposition 5.1)
   e^(-S^2) <= S e^(-2S) on the grid S = 2, 2.1, ..., 201.9: True
   min over the grid of x - (S - log(S)/2), where x^2 + x log S = S^2: 0.0174413 (>= 0)
 
-Part C (Theorem 1)
+Part C (Theorem A)
   2 e^4 C_1 / log 3 = 1453151.329
   sup over R in [3, 203) (step 0.01) of (e^(-R^2) + e^(-2(R-1)^2/log R)) e^(4R)/R^4 = 1.6301151 at R = 3.0
   this function is decreasing on the grid: True
@@ -21,11 +21,18 @@ Part C (Theorem 1)
   max over R = 3, 3.1, ..., 102.9 of (bound (5.4)) / (1.5e6 R^4 e^(-4R)) = 0.43345032
   r = 7: min over x in [r/2, 3r/2] of 2x + 2r^2/x = 28.0 (4r = 28)
 
-Part D (Proposition 3)
+Part D (Proposition C)
   E|xi| = 0.886226925452758, sqrt(pi)/2 = 0.886226925452758
   E|xi|^-1 = 1.77245385090552, sqrt(pi) = 1.77245385090552
   (1/2) E|xi| E|xi|^-1 = 0.785398163397448, pi/4 = 0.785398163397448
 
 Part E (truncation in sim_flow.py: N(r) = min(200, 30 + floor(r^2 + 12 r)) terms)
-  sup over 0 <= r <= 7.5 of sum_(k>=N(r)) 6 r^k/sqrt(k!) / e^(r^2/2) <= 8.048e-17
-  (6 bounds |xi_k| for all k <= 400 except with probability <= 401 e^(-36) < 1e-13)
+  sup over 0 <= r <= 7.5 of sum_(N(r)<=k<=400) 6 r^k/sqrt(k!) / e^(r^2/2) <= 8.048e-17
+  sum_(k>400) k 7.5^k/sqrt(k!) = 1.004e-82  (bounds the terms k > 400 for |z| <= 7.5)
+  P(|xi_k| > 6 for some k <= 400, or |xi_k| > k for some k > 400) <= 401 e^(-36) + sum_(k>400) e^(-k^2) = 9.301e-14  (< 1e-13: True)
+
+Part F (Lemma 4.7)
+  e^(-9)/10 = 1.2341e-5 < (1/250)^2 = 1.6e-5: True
+  80/250 < 1: True;  2 sqrt2/250 = 0.0113137 <= 1;  6 sqrt2 + 1 = 9.48528 <= 10;  160 sqrt2/250 = 0.905097 <= 1
+  E T = (sqrt(pi)/2) sum_(k>=3) 1/sqrt(k!) = 0.67565899,  P(T <= 10) >= 1 - E T/10 = 0.9324341
+  c = e^(-x)/200 * e^(-1) * (1 - E T/10) with x = e^(-9)/10: 0.0017150955 = 1/583.058  (>= 1/600: True)

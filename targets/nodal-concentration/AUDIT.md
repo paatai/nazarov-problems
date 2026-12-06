@@ -24,3 +24,9 @@ components of Gaussian spherical harmonics (improving ε^{15}); Theorem A (power
 ## Verdict (2026-12-06 13:46 PT)
 - **VERIFIED (hostile + blind): Theorem A — NS Theorem 1.1 holds with c(ε) ≳ ε⁹/log²(e/ε) (the power 15 reduced to 9 + o(1)).**
 - Theorem C (ε^{3+γ}) and Corollary 13 (Var N ≤ n^{10/3+γ}): pending an independent blind check of Lemma 7 (launched 13:46 PT, bc-56ec2297…).
+- Lemma 7 blind check (level 1), finished 14:06 PT (`blind_reconstruction_L7.md`): **VALID** (independent proof; the radius 36/n is far more than
+  needed — any radius > 3/n works, e.g. 4.003/n with s = 1/100 or 19.07/n with 16/n balls; at most 20 components inside D(z,r); constants:
+  C_11 ≈ e^{497} with s = 1/100, or C_11 ≈ 1.05·10⁴ with strip half-width 1.5 and n_0 = 100; 'crosses' should read 'meets').
+## Verdict update (2026-12-06 14:08 PT)
+- **VERIFIED (hostile + blind): Theorem C — c(ε) = c_γ ε^{3+γ} for every γ > 0 (power 15 → 3 + γ) — and Corollary 13: Var N(f_n) ≤ C_γ n^{10/3+γ}.**
+  (The constants c_γ shrink super-exponentially as γ → 0, so not 'ε^{3+o(1)}'.)

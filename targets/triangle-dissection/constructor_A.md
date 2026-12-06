@@ -150,6 +150,7 @@ records the md5 of the CNF, so a referee can regenerate and re-check. Status:
 | $F_{\rm bary}(7,14)$ | UNSAT, 610 s | 384 MB | VERIFIED (988 s) |
 | $F_{\rm bary}(7,21)$ | UNSAT, 522 s | 342 MB | VERIFIED (1060 s) |
 | $F_{\rm unit}(11,11)$ | UNSAT, 353 s | 376 MB | VERIFIED (798 s) |
+| $F_{\rm bary}(14,7)$, `c3_1` (Section 6 encoding) | UNSAT, about 4 min | 376 MB | check in progress at the time of writing; the outcome is appended to `cert_log.txt` |
 
 A DRAT certificate certifies the CNF, not the encoding; the encoding is covered by Lemma 2.1 and by (ii).
 

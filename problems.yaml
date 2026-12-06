@@ -1641,7 +1641,7 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c(ε) ≳ ε⁹/log²(e/ε) (the power 15 reduced to 9 + o(1)); a further reduction to ε^{3+γ}, with Var N ≤ C n^{10/3+γ}, awaits an independent check of one lemma'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open'
   progress: partial
   result: partial
   short_title: Exponential concentration of the number of nodal domains of random spherical harmonics
@@ -1815,7 +1815,7 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: Var N(f_n) ≤ C n^{7/2} (improves n^{4−2/15})'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: Var N(f_n) ≤ C_γ n^{10/3+γ} for every γ > 0 (via the concentration bound of N087; earlier n^{7/2}, both improving n^{4−2/15})'
   progress: partial
   result: partial
   short_title: Variance of the number of nodal domains of random spherical harmonics

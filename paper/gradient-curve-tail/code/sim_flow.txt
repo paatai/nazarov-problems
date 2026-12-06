@@ -2,10 +2,10 @@ sim_flow.py: gradient flow of U = log|f| - |z|^2/2 for the GEF
 numba threads: 8
 self-test f(z)=z (exact radial flow): max error 3.70e-10
 
-[flow] samples 8000000, reached a sink 8000000, max steps 0, left |z|<7.5 0, step underflow 0, depth undefined 0; time 514 s
+[flow] samples 8000000, reached a sink 8000000, max steps 0, left |z|<7.5 0, step underflow 0, depth undefined 0; time 672 s
 [flow] max |Z| along all curves 3.246
 
-== travel time tau_0 (Theorem 2(a): Exp(2)) ==
+== travel time tau_0 (Theorem B(a): Exp(2)) ==
 mean 0.50011 +- 0.00018 (1/2),  variance 0.25015 (1/4)
 KS test against Exp(2): D = 2.87e-04, p = 0.527
  t     P(tau>t)     e^{-2t}      z-score
@@ -18,7 +18,7 @@ KS test against Exp(2): D = 2.87e-04, p = 0.527
  3.0  2.4869e-03  2.4788e-03  +0.46
  3.5  9.1150e-04  9.1188e-04  -0.04
 
-== length ell_0 (Proposition 3: E ell = pi/4) ==
+== length ell_0 (Proposition C: E ell = pi/4) ==
 mean 0.78546 +- 0.00013,  pi/4 = 0.78540, z-score +0.48
 mean |a_0| 0.74791;  max ell 3.632, max |a_0| 3.246
  R     P(ell>R)     P(|a_0|>R)   -log P(ell>R)
@@ -30,7 +30,7 @@ mean |a_0| 0.74791;  max ell 3.632, max |a_0| 3.246
  3.0  5.8750e-06  3.7500e-07  12.04
  3.5  1.2500e-07  0.0000e+00  15.89
 
-== cone radius rho(a_0) ==
+== cone radius rho(a_0) (8 x 48 grid test) ==
  rho = 2^-1: flow  5514317   Palm  5514904
  rho = 2^-2: flow  2325878   Palm  2326490
  rho = 2^-3: flow   149924   Palm   148906
@@ -40,7 +40,7 @@ mean |a_0| 0.74791;  max ell 3.632, max |a_0| 3.246
  rho = 2^-7: flow        1   Palm        4
  rho < 2^-7: flow 0   Palm 0
 
-== depth Dep(a_0) (Lemma 4.6: P(Dep>K) <= 14620 e^(-2K)); Palm samples 8000000, time 326 s ==
+== depth Dep(a_0) (Lemma 4.6: P(Dep>K) <= 14620 e^(-2K); Lemma 4.7: P(Dep>K) >= e^(-2K)/600 for K >= 9); Palm samples 8000000, time 292 s ==
 two-sample KS, Dep at the sink of 0 vs Palm model: D = 3.95e-04, p = 0.561
 median Dep: flow 0.8904, Palm 0.8903; min Dep: flow -0.592, Palm -0.581
  K     P_flow(Dep>K)  P_Palm(Dep>K)  e^{2K} P_Palm
@@ -57,7 +57,7 @@ median Dep: flow 0.8904, Palm 0.8903; min Dep: flow -0.592, Palm -0.581
 mean 1.99992 (2), variance 2.00026 (2)
 KS test against Gamma(2,1): D = 2.16e-04, p = 0.850
 
-== independence of tau_0 and the landscape at the sink (Theorem 2(b)) ==
+== independence of tau_0 and the landscape at the sink (Theorem B(b)) ==
 Pearson corr(tau, Dep) = +0.0001,  Spearman = -0.0001
 Pearson corr(tau, rho) = -0.0002
 Pearson corr(tau, |(T_a f)'(0)|^2) = -0.0002,  Spearman = +0.0002
