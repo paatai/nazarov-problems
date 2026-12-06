@@ -97,3 +97,9 @@ It also switches the first open question to the form "order of `C(K)`: `log log 
 ## Build
 
 Three pdflatex runs: no warnings, no undefined references, no overfull boxes. The auxiliary files have been removed.
+
+## Coordinator note (06:21 PT)
+The draft contains material beyond the verified record: Theorem D(ii) (approximate geometric progressions, λ_k = ϑ^{±k}), Remark 5.2 (ℝ^d),
+Section 6 (second construction, measure ≥ 3/4; Cor. 6.4), Proposition 7.1 (sharpened submultiplicativity), explicit constants in Cor. 5.1.
+A hostile audit (`targets/nazarov-q9/audit_hostile_additions.md`) and a blind reconstruction (`blind_reconstruction_additions.md`) of these
+items are running, as is the hostile audit of F1. Paper audits start after these return; unverified items will be removed.

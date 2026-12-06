@@ -11,3 +11,5 @@ increasing on (−∞, √3], 𝔹 < cΦ there, and √3 is the least threshold.
 the data, the scripts, `replay.sh` (about 10 minutes on 8 cores), the outputs `out_*.txt`, `timings.txt` and `MD5SUMS.txt`; two full
 replays agree in every printed result. Status: upper-bound theorem verified by the level-2 blind reconstruction (targets/cww-constant/AUDIT.md);
 **two independent paper audits running.**
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 06:21 PT; 2 items: '0 < x < √3' at l. 298 (Φ satisfies the Bellman inequality with equality at 0);
+  NVV §4.5 inequality comes from Case 3 of §2.7 and involves 1/(1+x²) (l. 144–146); 9 optional). Paper audit 2: running. Revisions after audit 2.

@@ -79,7 +79,7 @@ I checked every place where this attribution matters. [GPZ, Theorem 1.3(b)] is m
   - Remark 3.7: the degree-weighted potential $M'_t$ gives $2n^2(\sum_v\deg v)\LK=2n^2(2|E_I|+|\partial E|)\LK$, using $\cG(v,v)\le n\deg(v)$. Correct.
 
 **Section 4 (Theorem B).**
-- The hypothesis is the degree in $G$, boundary neighbours included (lines 122 and 129). The proof (line 337) is correct: all dynamics coincide pathwise by Lemma 2.1(d), and $h$ is common to all $p$.
+- The hypothesis is the degree in $G$, boundary neighbours included (lines 123 and 129). The proof (line 337) is correct: all dynamics coincide pathwise by Lemma 2.1(d), and $h$ is common to all $p$.
 - The citation [ANP, Fact 1.6] is needed there for uniqueness at $p=\infty$, because Lemma 2.2 covers only $p<\infty$.
 - Lemma 4.1 ($\Tr\cG\le n^2$) is correct.
 - Remark 4.2 correctly shows that the reading "at most two interior neighbours" fails for $1<p<2$. The $K_4$ instance is the ANP example up to $f\mapsto1-f$, and [GPZ, Prop. 4.4] gives $\tau_p(\epsilon)\ge c_p\epsilon^{-(2-p)/(p-1)}$ for every update sequence; this exceeds $16\LK$ for small $\epsilon$. I confirmed this numerically (Section 8 of this report).
@@ -132,11 +132,11 @@ I checked every place where this attribution matters. [GPZ, Theorem 1.3(b)] is m
 
 - **ANP quote (lines 74–83).** It is verbatim against `data/src/P142/main.tex` (lines 2643–2671): Section 6, p. 41, display (133), "subsection 1.6", Question 6.2, and the conjecture with $\beta^*_p=\beta_p$. Line 86 correctly describes the $K_4$ paragraph that follows.
 - **GPZ quotes.** All four are verbatim in both the v2 source and the v2 PDF:
-  - line 96, "they match up to the logarithmic factor…";
-  - line 96, the p. 2 passage "Our notation $n=|V|$ counts all vertices. …";
+  - line 98, "they match up to the logarithmic factor…";
+  - line 98, the p. 2 passage "Our notation $n=|V|$ counts all vertices. …";
   - line 104, Remark 5.6 (p. 47);
   - line 104, Question 6.2 (p. 48), including the derived display $8|I|\,|E|\Diam(G)\log(n/\epsilon)$ with $n=|V|$.
-- **GPZ numbered citations.** All are correct: Fact 1.1, Theorem 1.2, Theorem 1.3 (with $F_*$ and $\theta_p$ as in GPZ (6)–(7), including $\theta_2=1$), Corollary 1.4, Proposition 1.6, Section 1.4, Section 2.2, p. 1 (coincidence of the dynamics for degree $\le2$), Claims 3.4 and 3.5, Proposition 3.2, Lemma 3.8, Proposition 3.9, Theorem 4.2, Proposition 4.4, and Proposition 5.1. "Version 2 of November 2026" (line 92) matches the arXiv date of 3 Nov 2026.
+- **GPZ numbered citations.** All are correct: Fact 1.1, Theorem 1.2, Theorem 1.3 (with $F_*$ and $\theta_p$ as in GPZ (6)–(7), including $\theta_2=1$), Corollary 1.4, Proposition 1.6, Section 1.4, Section 2.2, p. 1 (coincidence of the dynamics for degree $\le2$), Claims 3.4 and 3.5, Proposition 3.2, Lemma 3.8, Proposition 3.9, Theorem 4.2, Proposition 4.4, and Proposition 5.1. "Version 2 of November 2026" (line 94) matches the arXiv date of 3 Nov 2026.
 - **"All lower bounds of [GPZ, ANP] for $p\ge2$ are at a fixed error threshold" (lines 104 and 138).** This is correct. It includes [GPZ, Prop. 5.1(b)], which has the form $\max\{(1-\epsilon)n^*t_B/2,\ n^*H_{n^*}\}$.
 - **ANP Theorem 1.7 and Fact 1.6.** They are cited correctly (lines 106, 129, 337 and 344).
 - **EPP.** [EPP, Theorem 2.1(b)] gives $8\Diam(G)|E|\lceil\log_2(1/\epsilon)\rceil$ by dyadic iteration. It is correctly credited at lines 106 and 160 as the origin of the dyadic structure, with the conversion as in [GPZ, Section 1.4].

@@ -209,7 +209,7 @@ Remarks (no change needed for validity):
 - **R2.** §6 "Checks of F1" reports P(G_k) ∈ [0.32, 0.47] at m = 1..3 (exact walks). My runs give lower values, with good
   agreement among the three methods:
   - grid-resolved: 0.30–0.40;
-  - conservative: 0.30–0.39;
+  - conservative: 0.30–0.40;
   - step-by-step exact walks: 0.31–0.41.
 
   A Gaussian computation without the intra-window walk gives 0.44 for k = m. So 0.47 looks slightly high. This is evidence
@@ -230,7 +230,7 @@ Remarks (no change needed for validity):
      conservative 4-standard-deviation margin. A step-by-step exact check was done for (m,k) = (1,1), (2,2), (2,1), (3,3).
    - P(G_k), conservative: 0.28–0.40 in every phase and every m (proof: ≥ 0.0536). Step-by-step exact: 0.403, 0.410, 0.313,
      0.398.
-   - P(E¹_k) = 0.16–0.26 (proof ≥ 0.0716); P(E²_k) = 0.91–0.93 (proof ≥ 0.75).
+   - P(E¹_k) = 0.16–0.26 (proof ≥ 0.0716); P(E²_k) = 0.90–0.93 (proof ≥ 0.75).
    - Local-CLT proxy of the a*-gain over the first ηn_k levels: minimum on G_k = 0.0027 (proof: ≥ 3·10⁻⁴).
    - Over a whole phase the proxy gain is 0.31–0.35 for k < m and 0.53 for k = m. Total a*-gain/m = 0.53, 0.44, 0.40, 0.38,
      0.36, 0.35, 0.345.
@@ -258,14 +258,16 @@ Remarks (no change needed for validity):
 | | 3 | 0.332, 0.346, 0.425 | 0.35, 0.37, 0.40 | 1.963 | 0.82 |
 | | 5 | 0.317, 0.317, 0.321, 0.353, 0.424 | 0.31, 0.30, 0.25, 0.33, 0.45 | 2.575 | 0.87 |
 
-   - The a*-gain per early phase is stationary, ≈ 0.32. 𝒮 grows by ≈ 0.25–0.33 per added phase, and a* takes a growing share.
+   - The a*-gain per early phase is stationary, ≈ 0.32. 𝒮 grows by 0.12–0.19 with the second phase and by 0.25–0.33 with
+     each later one, and a* takes a growing share.
    - The a*-gain is 0.44–0.56 on G_k and 0.26–0.41 off G_k. So the terminal diagonal also gains outside the proof's good
      event; no selection effect.
    - The toys do not satisfy Lemma 3.1's hypothesis √L = 18s_1. They test the mechanism, not the lemma.
 5. **`f1_scalefree.py`: scale-free (s_k → ∞) Brownian model of the phases, m up to 128.**
    - In units of n_k: Y_k(θ) = Y_k(1) − (1−θ) − (W(1) − W(θ)); σ_k² = 1 − θ + Σ16^{−q} + tail; Y_k(1) = Y_{k+1}(0)/4;
      Y_m(1) = 0.
-   - a*-gain per phase ≈ 0.31–0.34 for every k < m − 1.
+   - a*-gain per phase at the printed phases: 0.29–0.35 at k = 1 and k = m/2 (sampling noise around 0.32), 0.34–0.36 at
+     k = m − 1, ≈ 0.52 at k = m.
    - a*-total/m = 0.381, 0.347, 0.335, 0.324, 0.317, 0.320 for m = 4, 8, 16, 32, 64, 128. The 10% quantile/m rises from 0.24
      to 0.29 (concentration).
    - P(G_k) ≈ 0.30. P(N ≥ 0.15m) = 0.77, 0.74, 0.88, 0.96, 1.00, 1.00.
