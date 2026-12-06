@@ -37,18 +37,18 @@
 \keywords{Uncertainty principle, annihilating pairs, Amrein--Berthier theorem, Remez inequality, prolate spheroidal wave functions}
 
 \begin{abstract}
-For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant in $\|f\|_2^2\le C\bigl(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2\bigr)$. Nazarov proved that $C(E,\Sigma)\le Ae^{A|E||\Sigma|}$ and remarked that his method gives an exponent $w<10.6$, ``very far from the conjectured inequality $C\le A_\delta e^{(\frac\pi2+\delta)\mu(E)\mu(\Sigma)}$''. We record that this inequality fails already for two intervals, for which the optimal exponent is $\pi$; this follows from the classical asymptotics of the first prolate spheroidal eigenvalue and is essentially contained in a paper of Reznikov. We then observe that if one of the two sets is an interval and the other is an arbitrary set of finite measure, then $C(E,\Sigma)\le(\frac{2\pi}{\eta}+\frac32)\,e^{(\pi+\eta)|E||\Sigma|}$ for every $\eta>0$. Thus the inequality with $\pi$ in place of $\frac\pi2$ holds in this case, and $\pi$ is sharp. The proof is a short consequence of the sharp Remez inequality for trigonometric polynomials due to Tikhonov and Yuditskii. For two general sets the optimal exponent remains open.
+For measurable sets $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant in $\|f\|_2^2\le C\bigl(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2\bigr)$. Nazarov proved that $C(E,\Sigma)\le Ae^{A|E||\Sigma|}$ and remarked that his method gives an exponent $w<10.6$, far from the conjectured inequality $C\le A_\delta e^{(\frac\pi2+\delta)|E||\Sigma|}$ for every $\delta>0$. We record that this inequality fails already for two intervals, for which the optimal exponent is $\pi$; this follows from the classical asymptotics of the first prolate spheroidal eigenvalue and is essentially contained in a paper of Reznikov. We then observe that if one of the two sets is an interval and the other is an arbitrary set of finite measure, then $C(E,\Sigma)\le(\frac{2\pi}{\eta}+\frac32)\,e^{(\pi+\eta)|E||\Sigma|}$ for every $\eta>0$. Thus the inequality with $\pi$ in place of $\frac\pi2$ holds in this case, and $\pi$ is sharp. The proof is a short consequence of the sharp Remez inequality for trigonometric polynomials due to Tikhonov and Yuditskii. A recent unrefereed preprint of Abreu and Speckbacher, if correct, implies the stronger bound $C(E,\Sigma)\le2e^{\pi|E||\Sigma|}+\frac32$ in this case; our proof does not depend on it. For two general sets the optimal exponent remains open.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-We use Nazarov's normalization $\hat f(\lambda)=\int_\R f(x)e^{-2\pi i\lambda x}\dd x$, so that $f\mapsto\hat f$ is unitary on $L^2(\R)$. For measurable sets $E,\Sigma\subset\R$ let $C(E,\Sigma)\in[1,\infty]$ be the smallest constant such that
+We use Nazarov's normalization $\hat f(\lambda)=\int_\R f(x)e^{-2\pi i\lambda x}\dd x$, so that $f\mapsto\hat f$ is unitary on $L^2(\R)$. For measurable sets $E,\Sigma\subset\R$ let $C(E,\Sigma)$ be the smallest constant $C\in[1,\infty]$ such that
 \begin{equation}\label{eq:C}
 \|f\|_2^2\le C\Bigl(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2\Bigr)\qquad\text{for all }f\in L^2(\R),
 \end{equation}
-and let $C'(E,\Sigma)\in[0,\infty]$ be the smallest constant such that
+and let $C'(E,\Sigma)$ be the smallest constant $C'\in[0,\infty]$ such that
 \begin{equation}\label{eq:C'}
 \int_{\Sigma}|\hat f|^2\le C'\int_{\R\setminus\Sigma}|\hat f|^2\qquad\text{for all }f\in L^2(\R)\text{ with }f=0\text{ a.e.\ on }\R\setminus E.
 \end{equation}
@@ -60,7 +60,7 @@ If $|E|,|\Sigma|<\infty$, then $C(E,\Sigma)<\infty$; this is the theorem of Amre
 ``Of course, the constant factor in the exponent is estimated very roughly. Analyzing the proof thoroughly one may observe that our method provides a possibility to estimate the constants $C$ and $C'$ from above by $A_\delta e^{(w+\delta)\mu(E)\mu(\Sigma)}$, where $\delta>0$ is an arbitrary small positive number, $A_\delta$ is a constant depending on $\delta$ only, and $w\overset{\mathrm{def}}{=}\inf_{\alpha\in(0,1)}\bigl(\frac2\alpha\log\frac{16e}\pi\frac1{1-\alpha}\bigr)<10.6$, which is nevertheless very far from the conjectured inequality $C\le A_\delta e^{(\frac\pi2+\delta)\mu(E)\mu(\Sigma)}$ (the latter cannot be essentially improved, which can be shown by the example $f=e^{-\pi x^2}$, $E=\Sigma=[-a,a]$, $a\to+\infty$).''
 \end{quote}
 
-\noindent We quote the English version; the Russian original \cite[p.~28]{Na} states the same inequality, with the same example. The parenthetical claim is correct: the Gaussian shows that $\frac\pi2$ cannot be replaced by a smaller exponent (Remark~\ref{rem:gauss}). The conjectured inequality itself is false, already for two intervals.
+\noindent We quote from the English \TeX{} file of \cite{Na} that the author posted on his web page. We could not compare it with the printed translation, so we give no page number there. The English wording is a translation of the Russian original \cite[p.~28]{Na}, which states the same inequality, there called hypothetical, with the same example. The parenthetical claim is correct: the Gaussian shows that $\frac\pi2$ cannot be replaced by a smaller exponent (Remark~\ref{rem:gauss}). The conjectured inequality itself is false, already for two intervals.
 
 \begin{proposition}[two intervals]\label{prop:intervals}
 Let $E$ and $\Sigma$ be bounded intervals and $T=|E||\Sigma|$. Then
@@ -92,7 +92,7 @@ C(E,\Sigma)\le\Bigl(\frac{2\pi}\eta+\frac32\Bigr)e^{(\pi+\eta)T}\qquad\text{and}
 By Proposition~\ref{prop:intervals}, the exponent $\pi$ cannot be lowered, even for two intervals.
 \end{theorem}
 
-The other set in Theorem~\ref{thm:main} is arbitrary; for instance, it may be unbounded with infinitely many components. The proof (Section~\ref{sec:main}) combines Nazarov's angle formulas with a sharp Remez-type inequality for Fourier transforms of functions supported on an interval (Lemma~\ref{lem:remez}). We obtain this inequality from the sharp Remez inequality for trigonometric polynomials of Tikhonov and Yuditskii \cite[Theorem~1.1]{TY} by a limiting argument. We have not found Theorem~\ref{thm:main} in the literature. However, once \cite{TY} is available it is a short consequence, and we present it as such. In Remark~\ref{rem:second} we indicate a second proof: Nazarov's own argument, run with \cite[Theorem~1.2]{TY} in place of his Turán lemma. For two general sets of finite measure the optimal exponent is open (Section~\ref{sec:open}).
+The other set in Theorem~\ref{thm:main} is arbitrary; for instance, it may be unbounded with infinitely many components. The proof (Section~\ref{sec:main}) combines Nazarov's angle formulas with a sharp Remez-type inequality for Fourier transforms of functions supported on an interval (Lemma~\ref{lem:remez}). We obtain this inequality from the sharp Remez inequality for trigonometric polynomials of Tikhonov and Yuditskii \cite[Theorem~1.1]{TY} by a limiting argument. We have not found Theorem~\ref{thm:main} in the literature. However, once \cite{TY} is available it is a short consequence, and we present it as such. A recent unrefereed preprint of Abreu and Speckbacher \cite{AS}, if correct, implies a stronger result for the same pairs of sets, namely $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$ (Remark~\ref{rem:AS}). Our proof of Theorem~\ref{thm:main} is unconditional and does not depend on \cite{AS}. In Remark~\ref{rem:second} we indicate a second proof: Nazarov's own argument, run with \cite[Theorem~1.2]{TY} in place of his Turán lemma \cite[Theorem~1.4]{Na}. For two general sets of finite measure the optimal exponent is open (Section~\ref{sec:open}).
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -109,7 +109,7 @@ Moreover, $1+C'(E,\Sigma)=1/(1-\gamma^2)$ is the smallest constant $K$ such that
 \end{lemma}
 
 \begin{proof}
-The two formulas are proved in \cite[\S2.2]{Na}, where they are written as $C'=\cot^2\alpha$ and $C=1/(2\sin^2\frac\alpha2)$ with $\cos\alpha=\gamma$. Eliminating $\gamma$ gives the identity in \eqref{eq:CC'}, and $\sqrt{C'(1+C')}\le C'+\frac12$. For the last statement, $\sup\{\|P_Eg\|^2:g\in PW_\Sigma,\ \|g\|=1\}=\|P_E\PS\|^2=\gamma^2$.
+The two formulas are proved in \cite[\S2.2]{Na}, where they are written as $C'=\cot^2\alpha$ and $C=1/(2\sin^2\frac\alpha2)$ with $\cos\alpha=\gamma$. Eliminating $\gamma$ gives the identity in \eqref{eq:CC'}, as noted in \cite[\S2.2]{Na}, and $\sqrt{C'(1+C')}\le C'+\frac12$. For the last statement, $\sup\{\|P_Eg\|^2:g\in PW_\Sigma,\ \|g\|=1\}=\|P_E\PS\|^2=\gamma^2$.
 \end{proof}
 
 \begin{lemma}\label{lem:inv}
@@ -195,16 +195,16 @@ $\arccosh(\sec u)=\log(\sec u+\tan u)=\int_0^u\sec t\dd t\le u\sec u$.
 \end{proof}
 
 \begin{lemma}[a sharp Remez inequality for Fourier transforms]\label{lem:remez}
-Let $f\in L^1(\R)$ vanish a.e.\ outside an interval of length $2a$, and let $U\subset\R$ be a measurable set of finite measure such that $|\hat f|\le1$ a.e.\ on $\R\setminus U$. Then
+Let $a>0$, let $f\in L^1(\R)$ vanish a.e.\ outside an interval of length $2a$, and let $U\subset\R$ be a measurable set of finite measure such that $|\hat f|\le1$ a.e.\ on $\R\setminus U$. Then
 $$\sup_{\R}|\hat f|\le\cosh(\pi a|U|).$$
 \end{lemma}
 
 \begin{proof}
-After a translation, $f=0$ outside $[-a,a]$. Since $F:=\hat f$ is continuous, we may add a null set to $U$ and assume $|F|\le1$ everywhere on $\R\setminus U$. If $|U|=0$ there is nothing to prove, so let $|U|>0$, and fix $\lambda_0\in\R$ and $\eps>0$.
+After a translation, $f=0$ outside $[-a,a]$. Since $F:=\hat f$ is continuous, we may add a null set to $U$ and assume $|F|\le1$ everywhere on $\R\setminus U$. If $|U|=0$ there is nothing to prove, so let $|U|>0$, and fix $\xi_0\in\R$ and $\eps>0$.
 
 \emph{Smoothing.} Let $\tau_\eps(x)=\eps^{-1}(1-|x|/\eps)_+$. Then $\hat\tau_\eps=\kappa_\eps$, where $\kappa_\eps(\lambda)=\bigl(\frac{\sin\pi\eps\lambda}{\pi\eps\lambda}\bigr)^2\in[0,1]$, $\kappa_\eps(0)=1$ and $\kappa_\eps(\lambda)\le(\pi\eps\lambda)^{-2}$. The function $h=f*\tau_\eps$ is continuous and vanishes outside $[-a-\eps,a+\eps]$. Its transform $\Phi:=\hat h=F\kappa_\eps$ satisfies $|\Phi|\le\|f\|_1\min\{1,(\pi\eps\lambda)^{-2}\}$, and $|\Phi|\le1$ on $\R\setminus U$. In particular $\Phi\in L^1$, and $h(x)=\int\Phi(\mu)e^{2\pi i\mu x}\dd\mu$ for all $x$.
 
-\emph{Periodization.} Let $P>\max\{2|\lambda_0|,|U|,1/a\}$ and $G(\lambda)=\sum_{j\in\Z}\Phi(\lambda+jP)$. For $|\lambda|\le P/2$ and $j\ne0$ we have $|\lambda+jP|\ge|j|P/2$, hence
+\emph{Periodization.} Let $P>\max\{2|\xi_0|,|U|,1/a\}$ and $G(\lambda)=\sum_{j\in\Z}\Phi(\lambda+jP)$. For $|\lambda|\le P/2$ and $j\ne0$ we have $|\lambda+jP|\ge|j|P/2$, hence
 $$|G(\lambda)-\Phi(\lambda)|\le\sum_{j\ne0}\frac{4\|f\|_1}{\pi^2\eps^2j^2P^2}=\frac{4\|f\|_1}{3\eps^2P^2}=:\vartheta_P\qquad(|\lambda|\le P/2).$$
 The function $G$ is continuous and $P$-periodic. By Fubini's theorem its Fourier coefficients are
 $$c_m=\frac1P\int_{-P/2}^{P/2}G(\lambda)e^{-2\pi im\lambda/P}\dd\lambda=\frac1P\int_\R\Phi(\mu)e^{-2\pi im\mu/P}\dd\mu=\frac1Ph\Bigl(-\frac mP\Bigr),$$
@@ -213,13 +213,13 @@ which vanish for $|m|>N:=\lfloor(a+\eps)P\rfloor$. Hence, by the uniqueness of F
 \emph{Applying Theorem~\ref{thm:TY}.} Let $s=2\pi|U|/P\in(0,2\pi)$. If $\theta\in[-\pi,\pi)$ and $P\theta/2\pi\notin U$, then $|Q(\theta)|\le|\Phi(P\theta/2\pi)|+\vartheta_P\le1+\vartheta_P$. The remaining $\theta$ form a set of measure at most $\frac{2\pi}P|U|=s$. Apply Theorem~\ref{thm:TY} to $Q/(1+\vartheta_P)$, then Lemma~\ref{lem:cheb} with $u=\frac s4=\frac{\pi|U|}{2P}$, using $2N\cdot\frac s4\le(a+\eps)P\cdot\frac{\pi|U|}P$. This gives
 $$\max|Q|\le(1+\vartheta_P)\,\Tch_{2N}\Bigl(\sec\frac s4\Bigr)\le(1+\vartheta_P)\cosh\Bigl(\pi(a+\eps)|U|\sec\frac{\pi|U|}{2P}\Bigr).$$
 
-\emph{Conclusion.} Since $|\lambda_0|<P/2$, we have $|F(\lambda_0)|\kappa_\eps(\lambda_0)=|\Phi(\lambda_0)|\le|Q(2\pi\lambda_0/P)|+\vartheta_P$. Let $P\to\infty$ and then $\eps\to0$.
+\emph{Conclusion.} Since $|\xi_0|<P/2$, we have $|F(\xi_0)|\kappa_\eps(\xi_0)=|\Phi(\xi_0)|\le|Q(2\pi\xi_0/P)|+\vartheta_P$. Let $P\to\infty$ and then $\eps\to0$.
 \end{proof}
 
 \begin{remark}[sharpness; entire functions]\label{rem:sharp}
 Let $r>0$, $0<\eps<a$ and $\Psi(z)=\cos\bigl(2\pi(a-\eps)\sqrt{z^2-r^2}\bigr)\kappa_\eps(z)$. This function is entire, since $\cos\sqrt w$ is entire in $w$. It satisfies $|\Psi(z)|\le e^{2\pi(a-\eps)r}e^{2\pi a|z|}$, $\Psi\in L^2(\R)$, $|\Psi|\le1$ on $\R\setminus(-r,r)$, and $\Psi(0)=\cosh(2\pi(a-\eps)r)$. By the Paley--Wiener theorem \cite[Theorem~19.3]{Ru}, $\Psi=\hat h$ for some $h\in L^2(\R)$ vanishing outside $[-a,a]$. Letting $\eps\to0$ shows that the constant in Lemma~\ref{lem:remez} is optimal for $U=(-r,r)$. Likewise, multiplying by $\kappa_\eps$ and using the Paley--Wiener theorem, one sees that Lemma~\ref{lem:remez} is equivalent to the following statement. If $F$ is an entire function of exponential type at most $\sigma$ that is bounded on $\R$, and $|U|<\infty$, then
 $$\sup_\R|F|\le\cosh\Bigl(\frac{\sigma|U|}2\Bigr)\sup_{\R\setminus U}|F|,$$
-with equality for $F(z)=\cos(\sigma\sqrt{z^2-r^2})$ and $U=(-r,r)$. This is a limiting case of Theorem~\ref{thm:TY}. We have not seen it stated, but limit transitions of this kind are standard, and we make no claim of novelty for it.
+with equality for $F(z)=\cos(\sigma\sqrt{z^2-r^2})$ and $U=(-r,r)$. This is a limiting case of Theorem~\ref{thm:TY}. We have not seen it stated, but limit transitions of this kind are standard, and we make no claim of novelty for it. The sharp constant matters for Theorem~\ref{thm:main}: with the earlier bounds $\max|Q|\le e^{4ns}$ (for $s\le\frac\pi2$) and $\max|Q|\le e^{2ns}$ in the setting of Theorem~\ref{thm:TY}, quoted in \cite[\S1]{TY}, the same argument gives only the exponents $8\pi$ and $4\pi$.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -241,7 +241,7 @@ By Lemma~\ref{lem:angle}, Theorem~\ref{thm:main} can be restated as follows. Let
 \end{remark}
 
 \begin{remark}[a second proof]\label{rem:second}
-Theorem~\ref{thm:main} can also be obtained by running Nazarov's proof of \cite[Theorem~2.2]{Na} with \cite[Theorem~1.2]{TY} in place of his Turán lemma \cite[Theorem~I]{Na}. We only indicate the changes.
+Theorem~\ref{thm:main} can also be obtained by running Nazarov's proof of \cite[Theorem~2.2]{Na} with \cite[Theorem~1.2]{TY} in place of his Turán lemma for polynomials on the unit circle \cite[Theorem~1.4]{Na}, the circle version of \cite[Theorem~I]{Na}. We only indicate the changes.
 
 \emph{Setup.} Let $\Sigma$ be an interval of length $\ell$, let $f\in L^2(E)$, and let $y\in\Sigma$. Replacing $f$ by $f(x)e^{-2\pi ixy}$ and $\Sigma$ by $\Sigma-y$, we may assume $y=0$. Let $0<\delta\le1$ and $\rho>0$ satisfy $\beta:=(1+2\delta)\rho<1$, and let $\eps=\rho/|E|$. Consider the random periodization $g(t)=(\eps v)^{-1/2}\sum_{k\in\Z}f\bigl(\frac{k+t}{\eps v}\bigr)$ of \cite[\S2.1]{Na}, but with $v$ uniformly distributed on $(1,1+\delta)$ instead of $(1,2)$. Then $\hat g_m=(\eps v)^{1/2}\hat f(m\eps v)$, and $g$ vanishes on a subset of $[0,1)$ of measure at least $1-(1+\delta)\rho$.
 
@@ -253,7 +253,9 @@ Choosing $\delta\asymp\eta$ and $\rho\asymp\eta^{1/2}$ gives $C(E,\Sigma)\le A_\
 \end{remark}
 
 \begin{remark}[the polynomial factor]\label{rem:AS}
-For two intervals $C'\asymp T^{-1/2}e^{\pi T}$ by Proposition~\ref{prop:intervals}, whereas \eqref{eq:main} gives $C'=O(Te^{\pi T})$. A recent unrefereed preprint of Abreu and Speckbacher \cite[Theorem~1.1]{AS} announces that $\gamma(E,\Sigma)\le\gamma(I,\Sigma)$ when $\Sigma$ is an interval and $I$ is an interval with $|I|=|E|$; the authors describe this as a conjecture of Donoho and Stark. If this is correct, then Lemma~\ref{lem:inv}(b) and \eqref{eq:upper} give the sharp bound $C(E,\Sigma)\le2e^{\pi T}+\frac32$ whenever one of the two sets is an interval. The proof of Theorem~\ref{thm:main} does not use \cite{AS}.
+For two intervals, $C'\asymp T^{-1/2}e^{\pi T}$ for $T\ge1$ by Proposition~\ref{prop:intervals} and the continuity of $\lambda_0$, whereas \eqref{eq:main} gives $C'=O(Te^{\pi T})$. A recent unrefereed preprint of Abreu and Speckbacher \cite[Theorem~1.1]{AS} announces that $\gamma(E,\Sigma)\le\gamma(I,\Sigma)$ when $\Sigma$ is an interval and $I$ is an interval with $|I|=|E|$. This is Conjecture~1 of Donoho and Stark \cite[p.~921]{DS1}, who proved it when $|E||\Sigma|\le0.8$ \cite{DS2}. If the result of \cite{AS} is correct, then Lemmas~\ref{lem:angle} and~\ref{lem:inv} and \eqref{eq:upper} give
+$$C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\tfrac32$$
+whenever one of the two sets is an interval, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$. The first inequality is an equality when both sets are intervals. The second is sharp only in the exponent, since $C(I,J)\sim e^{\pi T}/(\pi\sqrt{2T})$ by Proposition~\ref{prop:intervals}, but it removes the polynomial factor in \eqref{eq:main2}. The proof of Theorem~\ref{thm:main} does not use \cite{AS}.
 \end{remark}
 
 \section{Two general sets}\label{sec:open}
@@ -262,22 +264,22 @@ For two intervals $C'\asymp T^{-1/2}e^{\pi T}$ by Proposition~\ref{prop:interval
 For every $\delta>0$ there is $A_\delta<\infty$ such that $C(E,\Sigma)\le A_\delta\,e^{(\pi+\delta)|E||\Sigma|}$ for all measurable sets $E,\Sigma\subset\R$ of finite measure.
 \end{conjecture}
 
-By Proposition~\ref{prop:intervals} the exponent would be optimal, and by Theorem~\ref{thm:main} the conjecture holds if one of the sets is an interval. We do not know whether it holds when both sets are unions of two intervals. For general sets we are not aware of an exponent better than Nazarov's $w<10.6$. In the proof sketched in Remark~\ref{rem:second}, the interval structure of $\Sigma$ is used only to make the sampled frequencies a block of consecutive integers. For general $\Sigma$ this fails, and one needs instead an estimate of Turán type for exponential sums with arbitrary frequencies \cite[Theorem~I]{Na}, which costs a larger exponent.
+By Proposition~\ref{prop:intervals} the exponent would be optimal, and by Theorem~\ref{thm:main} the conjecture holds if one of the sets is an interval. We do not know whether it holds when both sets are unions of two intervals. For general sets we are not aware of an exponent better than Nazarov's $w<10.6$. In the proof sketched in Remark~\ref{rem:second}, the interval structure of $\Sigma$ is used only to make the sampled frequencies a block of consecutive integers. For general $\Sigma$ this fails, and one needs instead an estimate of Turán type for trigonometric polynomials with arbitrary integer frequencies \cite[Theorem~1.4]{Na}, which costs a larger exponent.
 
 \begin{remark}[rearrangements]
 For $\varphi\in L^2(\R^d)$ let $|\varphi|^*$ be the symmetric decreasing rearrangement of $|\varphi|$, and for a set $S$ of finite measure let $S^*$ be the centered ball with $|S^*|=|S|$. Jaming \cite[Conjecture~5.3]{Ja} conjectured that there is a constant $\kappa_d$ such that
 $$\int_{\R^d\setminus\Sigma^*}\bigl|\widehat{|\varphi|^*}\bigr|^2\le\kappa_de^{\kappa_d(|S||\Sigma|)^{1/d}}\int_{\R^d\setminus\Sigma}|\hat\varphi|^2$$
-for all sets $S,\Sigma\subset\R^d$ of finite positive measure and all $\varphi\in L^2(\R^d)$ supported in $S$. He showed that this would imply bounds of Nazarov type, $C\le C_de^{C_d(|S||\Sigma|)^{1/d}}$, in every dimension. For $d=1$, combined with Proposition~\ref{prop:intervals}, it would give the exponent $\pi+\kappa_1$ and no better. Indeed, $|\varphi|^*\in L^2(S^*)$ and $\||\varphi|^*\|_2=\|\varphi\|_2$, so the definition of $\gamma$ and Lemma~\ref{lem:sinc} give $\int_{\R\setminus\Sigma^*}|\widehat{|\varphi|^*}|^2\ge(1-\lambda_0(c))\|\varphi\|_2^2$ with $c=\frac\pi2|S||\Sigma|$. This yields $C'(S,\Sigma)\le\kappa_1e^{\kappa_1T}/(1-\lambda_0(c))-1\le\kappa_1e^{\kappa_1T}(1+e^{\pi T})$. Conjecture~\ref{conj} would follow if the factor $\kappa_1e^{\kappa_1T}$ could be replaced by $A_\delta e^{\delta T}$ for every $\delta>0$. An earlier formulation without the support assumption and without the exponential factor, in the preprint version of \cite{Ja}, is false, as noted in \cite{Ja}.
+for all sets $S,\Sigma\subset\R^d$ of finite positive measure and all $\varphi\in L^2(\R^d)$ supported in $S$. He showed, using the case where one of the sets is convex, proved in \cite{Ja07}, that this would imply bounds of Nazarov type, $C\le C_de^{C_d(|S||\Sigma|)^{1/d}}$, in every dimension. For $d=1$, combined with Proposition~\ref{prop:intervals}, this route gives the exponent $\pi+\kappa_1$. Indeed, $|\varphi|^*\in L^2(S^*)$ and $\||\varphi|^*\|_2=\|\varphi\|_2$, so the definition of $\gamma$ and Lemma~\ref{lem:sinc} give $\int_{\R\setminus\Sigma^*}|\widehat{|\varphi|^*}|^2\ge(1-\lambda_0(c))\|\varphi\|_2^2$ with $c=\frac\pi2|S||\Sigma|$. This yields $C'(S,\Sigma)\le\kappa_1e^{\kappa_1T}/(1-\lambda_0(c))-1\le\kappa_1e^{\kappa_1T}(1+e^{\pi T})$. Conjecture~\ref{conj} would follow if the factor $\kappa_1e^{\kappa_1T}$ could be replaced by $A_\delta e^{\delta T}$ for every $\delta>0$. An earlier formulation without the support assumption and without the exponential factor, in the preprint version of \cite{Ja}, is false, as noted in \cite{Ja}.
 \end{remark}
 
 \begin{question}
-Is $\gamma(E,\Sigma)\le\gamma(I,J)$ for all sets $E,\Sigma\subset\R$ of finite measure, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$? A positive answer would give the sharp form $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$ of Conjecture~\ref{conj}. When one of the sets is an interval, this is the statement announced in \cite{AS} (see Remark~\ref{rem:AS}).
+Is $\gamma(E,\Sigma)\le\gamma(I,J)$ for all sets $E,\Sigma\subset\R$ of finite measure, where $I$ and $J$ are intervals with $|I|=|E|$ and $|J|=|\Sigma|$? A positive answer would give $C(E,\Sigma)\le C(I,J)\le2e^{\pi T}+\frac32$, and hence Conjecture~\ref{conj}. This is a two-set version of Conjecture~1 of Donoho and Stark \cite[p.~921]{DS1}, in which one of the sets is an interval; that case is announced in \cite{AS} (see Remark~\ref{rem:AS}).
 \end{question}
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
-\begin{thebibliography}{AB}
+\begin{thebibliography}{DS2}
 
 \bibitem[AS]{AS} L.~D.~Abreu and M.~Speckbacher, \emph{Optimal concentration in the Paley--Wiener space}, preprint, arXiv:2607.19192 (2026).
 
@@ -285,11 +287,17 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[Be]{Be} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183.
 
+\bibitem[DS1]{DS1} D.~L.~Donoho and P.~B.~Stark, \emph{Uncertainty principles and signal recovery}, SIAM J. Appl. Math. \textbf{49} (1989), no.~3, 906--931.
+
+\bibitem[DS2]{DS2} D.~L.~Donoho and P.~B.~Stark, \emph{A note on rearrangements, spectral concentration, and the zero-order prolate spheroidal wavefunction}, IEEE Trans. Inform. Theory \textbf{39} (1993), no.~1, 257--260.
+
 \bibitem[Fu]{Fu} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J. Math. Anal. Appl. \textbf{9} (1964), 317--330.
 
 \bibitem[Ga]{Ga} J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics, vol.~236, New York, 2007.
 
-\bibitem[Ja]{Ja} Ph.~Jaming, \emph{On the Fourier transform of the symmetric decreasing rearrangements}, Ann. Inst. Fourier (Grenoble) \textbf{61} (2011), no.~1, 53--77.
+\bibitem[Ja1]{Ja07} Ph.~Jaming, \emph{Nazarov's uncertainty principles in higher dimension}, J. Approx. Theory \textbf{149} (2007), no.~1, 30--41.
+
+\bibitem[Ja2]{Ja} Ph.~Jaming, \emph{On the Fourier transform of the symmetric decreasing rearrangements}, Ann. Inst. Fourier (Grenoble) \textbf{61} (2011), no.~1, 53--77.
 
 \bibitem[Ku]{Ku} A.~Kulikov, \emph{Sharp estimates for eigenvalues of localization operators before the plunge region}, preprint, arXiv:2603.07407 (2026).
 

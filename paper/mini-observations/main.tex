@@ -1,0 +1,754 @@
+\documentclass{amsart}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Four remarks on questions of F. Nazarov and coauthors},
+  pdfauthor={Paata Ivanisvili},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\ave}[1]{\langle #1\rangle}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title{Four remarks on questions of F.~Nazarov and coauthors}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 42B20, 42B25; Secondary 31A15, 31B05, 30H50, 42A75}
+\keywords{Two-weight inequalities, Orlicz bumps, logarithmic potentials, sublevel sets,
+centered maximal function, Lerner's inequality, almost periodic sequences, disc algebra}
+
+\begin{abstract}
+We record four elementary observations, each concerning a question exactly as it was posed
+by F.~Nazarov and coauthors.
+(1)~The question of Nazarov, Reznikov, Treil and Volberg whether a bump on only one weight
+can give two-weight $L^2$ bounds for all Calder\'on--Zygmund operators has a negative answer
+in the form in which it was asked, by a standard example; the separated bump conjecture is
+not affected.
+(2)~For the problem of Borichev, Nazarov and Sodin on sublevel sets of logarithmic
+potentials, the ``ideal'' lower bound $|E|^c$ fails, and so does $\kappa(c)|E|^c$ for every
+constant $\kappa(c)>0$; the expected bound $|E|^{c+\epsilon}$ is not affected.
+(3)~For Euclidean balls in $\R^n$, $n\ge 3$, Lerner's inequality for the centered maximal
+function fails at the endpoint $p=n/(n-2)$, which lies just outside the range asked about by
+Ivanisvili, Jaye and Nazarov.
+(4)~A question from Nazarov's list of unsolved problems, whether almost periodicity of
+$(f_k(z))_k$ at every point of the unit circle forces almost periodicity of $(f_k(0))_k$
+for functions $f_k$ in the disc algebra, has a negative answer when no uniform bound on the
+$f_k$ is assumed, for the notions of Bohr, Weyl and Besicovitch; the uniformly bounded
+version remains open.
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction}
+
+Each section of this note answers, in part, a question stated in a paper, a poster or a web
+page of F.~Nazarov and coauthors. The sections are independent. In each case we quote the
+question verbatim (typographical slips included; only private \TeX\ macros of the sources are
+expanded), state precisely what we prove, give a complete proof, and then say what the
+observation does \emph{not} settle and what we know about its novelty. None of the four
+observations is deep. In Sections~\ref{sec:bump}, \ref{sec:bns} and~\ref{sec:ap} the answer
+is negative and concerns the question as literally posed, while the problem that the authors
+presumably had in mind remains open. In Section~\ref{sec:lerner} we settle an endpoint that
+lies just outside the range asked about.
+
+\begin{enumerate}
+\item Section~\ref{sec:bump}, \cite[\S5.1]{NRTV}: a one-sided Orlicz bump on one weight does not imply
+two-weight $L^2$ bounds, already for the Hilbert transform (Proposition~\ref{prop:bump}).
+\item Section~\ref{sec:bns}, \cite[\S6.2]{BNS}: for every $c\in(0,1)$ the ratio between the length
+of $\{u\le -c\delta\}$ and $|E|^c$ can be arbitrarily small (Theorem~\ref{thm:bns}); along
+our examples the loss is at least a power of $\log(1/|E|)$ (Corollary~\ref{cor:log}).
+\item Section~\ref{sec:lerner}, \cite{IJNp}: for balls in $\R^n$, $n\ge3$, and $p=n/(n-2)$ one has
+$\inf_f\|M_0f\|_p/\|f\|_p=1$ (Proposition~\ref{prop:lerner}).
+\item Section~\ref{sec:ap}, \cite[problem 3]{Naz}: a limit-periodic construction with outer functions
+gives a negative answer (Theorem~\ref{thm:ap}, Proposition~\ref{prop:apmean}).
+\end{enumerate}
+
+Throughout, $|A|$ denotes Lebesgue measure, $\one_A$ the indicator function of $A$, and
+$\ave{g}_I=|I|^{-1}\int_I g$ the average of $g$ over $I$.
+
+\section{Bumping only one weight}\label{sec:bump}
+
+\subsection*{The question}
+Nazarov, Reznikov, Treil and Volberg \cite{NRTV} consider weights $v,w\ge 0$ on $\R^d$ and the
+$L^2$-boundedness of the operator $M_{v^{1/2}}TM_{w^{1/2}}$, where $M_\varphi f=\varphi f$
+and $T$ is a Calder\'on--Zygmund operator (for $T\colon L^2(u)\to L^2(v)$ one takes
+$w=1/u$). For a Young function $\Phi$ (convex and nondecreasing on $[0,\infty)$, $\Phi(0)=0$,
+$\Phi\not\equiv0$) and a cube $I$ they use the normalized Orlicz norm
+\[
+\|v\|_{L^\Phi(I)}=\inf\Big\{\lambda>0:\ \frac1{|I|}\int_I\Phi\Big(\frac{|v|}{\lambda}\Big)\le 1\Big\},
+\]
+and their main theorem shows that bumps on \emph{both} weights suffice. In \cite[\S5.1, ``One
+sided bumps'']{NRTV}, after recalling Koosis's theorem \cite{Koo} (for a weight $u$ on the
+circle there is a non-zero weight $v$ with $H\colon L^2(u)\to L^2(v)$ bounded if and only if
+$1/u\in L^1$), they write:
+\begin{quote}
+So it is possible to have a situation when one has two weight estimates, but one cannot
+``bump'' the $L^1$-norm of $1/u$ ($w$ in our notation). This leads to a very natural in our
+opinion) question ``can one ``bump'' only one weight to get the two weight estimate?'' For
+example, can one find a reasonable Young function $\Phi$ that the condition
+\[
+\sup_{I} \left(|I|^{-1} \int_I w \right) \|v\|_{L^\Phi(I)} <\infty
+\]
+implies the boundedness in$L^2$ of the operator $M_{v^{1/2}} T M_{w^{1/2}}$ for all
+(bounded) Calder\'on--Zygmund operators $T$?
+\end{quote}
+
+\subsection*{The answer}
+On $\R$ let $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_\R\frac{f(y)}{x-y}\dd y$ be the Hilbert
+transform, a bounded Calder\'on--Zygmund operator on $L^2(\R)$, and let
+$\cM g(x)=\sup_{I\ni x}\ave{|g|}_I$ be the uncentered maximal function, the supremum being
+over bounded intervals $I$ containing $x$. For a Young function $\Phi$ put
+$t_\Phi=\sup\{t\ge0:\Phi(t)\le1\}$. Since $0\le\Phi(t)\le(t/s)\Phi(s)$ for $0\le t\le s$ and
+$\Phi(t)\ge(t/s)\Phi(s)$ for $t\ge s$, we have $0<t_\Phi<\infty$.
+
+\begin{proposition}\label{prop:bump}
+Let $w=\one_{[0,1]}$ and $v=1/\cM w$; explicitly, $v(x)=\max\{1,x,1-x\}$.
+\begin{enumerate}
+\item[(i)] $\ave{w}_I\,\|v\|_{L^\infty(I)}\le1$ for every bounded interval $I$. Consequently, for
+every Young function $\Phi$,
+\[
+\sup_I\ave{w}_I\,\|v\|_{L^\Phi(I)}\le\frac1{t_\Phi}<\infty .
+\]
+\item[(ii)] The operator $A=M_{v^{1/2}}HM_{w^{1/2}}$ is unbounded on $L^2(\R)$: for
+$f=\one_{[0,1]}$ we have $Af\notin L^2(\R)$. Moreover, with $g_N(x)=x^{-1/2}\one_{[2,N]}(x)$,
+$N>2$,
+\[
+\int_\R Af\cdot g_N\ \ge\ \frac1\pi\Big(\log\frac N2\Big)^{1/2}\|f\|_2\,\|g_N\|_2 ,
+\]
+so $A$ is unbounded even as a bilinear form on functions with separated compact supports.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First we compute $\cM w$. For $x\in[0,1]$ we have $\cM w(x)=\ave{w}_{[0,1]}=1$. Let $x>1$ and
+let $I$ be an interval with endpoints $a<b$ containing $x$. If $a\ge1$, then $\ave{w}_I=0$. If
+$0\le a<1$, then $\ave{w}_I=\frac{1-a}{b-a}\le\frac{1-a}{x-a}\le\frac1x$, the last inequality
+being equivalent to $a(x-1)\ge0$. If $a<0$, then $\ave{w}_I\le\frac1{b-a}\le\frac1x$. Equality
+holds for $I=[0,x]$, so $\cM w(x)=1/x$ for $x\ge1$, and by the symmetry $x\mapsto1-x$ also
+$\cM w(x)=1/(1-x)$ for $x\le0$. This gives the formula for $v$.
+
+(i) If $\ave{w}_I>0$, then $\cM w(x)\ge\ave{w}_I$ for every $x\in I$, that is,
+$v\le1/\ave{w}_I$ on $I$. For the second assertion let $\lambda>\|v\|_{L^\infty(I)}/t_\Phi$.
+Then $v/\lambda<t_\Phi$ on $I$, so $\Phi(v/\lambda)\le1$ there ($\Phi$ is nondecreasing), and
+hence $\|v\|_{L^\Phi(I)}\le\lambda$. Thus $\|v\|_{L^\Phi(I)}\le\|v\|_{L^\infty(I)}/t_\Phi$, and
+the claim follows from the first assertion.
+
+(ii) Here $w^{1/2}f=\one_{[0,1]}$ and, for $x>1$,
+\[
+H\one_{[0,1]}(x)=\frac1\pi\int_0^1\frac{\dd y}{x-y}=\frac1\pi\log\frac{x}{x-1}\ \ge\ \frac1{\pi x},
+\]
+because $\log\frac1{1-s}\ge s$ for $s=1/x$. Since $v(x)=x$ for $x\ge1$,
+\[
+\int_\R|Af|^2\ \ge\ \int_2^\infty x\cdot\frac{1}{\pi^2x^2}\dd x=\infty,
+\qquad\text{while }\|f\|_2=1 .
+\]
+Similarly $\int_\R Af\cdot g_N=\int_2^NH\one_{[0,1]}(x)\dd x\ge\frac1\pi\log\frac N2$, and
+$\|g_N\|_2=(\log\frac N2)^{1/2}$.
+\end{proof}
+
+\begin{remark}[Higher dimensions]\label{rem:Rd}
+The setting of \cite{NRTV} is $\R^d$ with cubes, and the example transfers. Let
+$Q_0=[0,1]^d$, $w=\one_{Q_0}$, $v=1/\cM w$, where $\cM$ is the uncentered maximal function over
+cubes. Part~(i) holds verbatim. If $|x|\ge2\sqrt d$, every cube containing $x$ and meeting
+$Q_0$ has side at least $|x|/(2\sqrt d)$, so $v(x)\ge(|x|/(2\sqrt d))^d$. For the first Riesz
+transform $R_1f(x)=c_d\,\mathrm{p.v.}\!\int\frac{x_1-y_1}{|x-y|^{d+1}}f(y)\dd y$,
+$c_d=\Gamma(\frac{d+1}2)\pi^{-\frac{d+1}2}$, and $x$ in the cone
+$\Gamma=\{x:\,x_1\ge|x|/2,\ |x|\ge4\sqrt d\}$, every $y\in Q_0$ satisfies
+$x_1-y_1\ge|x|/4$ and $|x-y|\le2|x|$, whence $R_1\one_{Q_0}(x)\ge c_d2^{-d-3}|x|^{-d}$. Then
+$\int_\Gamma v\,|R_1\one_{Q_0}|^2\ge c'_d\int_\Gamma|x|^{-d}\dd x=\infty$, so
+$M_{v^{1/2}}R_1M_{w^{1/2}}$ is unbounded on $L^2(\R^d)$.
+\end{remark}
+
+\begin{remark}[The example is not caused by $v$ at infinity]\label{rem:local}
+For $0<\delta\le\frac14$ let $w_\delta=\one_{[0,\delta]}$ and
+$v_\delta=\one_{[-1,1]}/\cM w_\delta$. Exactly as above, $\ave{w_\delta}_I\|v_\delta\|_{L^\infty(I)}\le 1$
+for all $I$, while $v_\delta(x)=x/\delta$ on $[2\delta,1]$ and
+$H\one_{[0,\delta]}(x)\ge\delta/(\pi x)$ for $x>\delta$; testing $f=\one_{[0,\delta]}/\sqrt\delta$
+gives $\|M_{v_\delta^{1/2}}HM_{w_\delta^{1/2}}\|^2\ge\pi^{-2}\log\frac1{2\delta}$. So the
+one-sided condition fails to control the norm already for weights supported in $[-1,1]$.
+\end{remark}
+
+\begin{remark}[Mechanism and the dual inequality]\label{rem:mech}
+For general weights ($w$ locally integrable) and a bounded interval $I$, testing
+$A=M_{v^{1/2}}HM_{w^{1/2}}$ on $f=w^{1/2}\one_I$ and using $|H(w\one_I)(x)|\ge w(I)/(\pi(|I|+\dist(x,I)))$ for $x\notin I$ gives the necessary
+condition
+\[
+\|A\|^2\ \ge\ \frac{1}{\pi^2}\,\ave{w}_I\int_{\R\setminus I}v(x)\,\frac{|I|}{(|I|+\dist(x,I))^2}\dd x ,
+\]
+a one-tailed Poisson condition that sees $v$ far from $I$; condition~(i) only sees $v$ on $I$. By duality ($H^*=-H$; here $v$
+and $1/v$ are locally bounded),
+$\|A\|^2=\sup_h\int w|Hh|^2\big/\!\int|h|^2\cM w$ over bounded compactly supported $h\neq0$.
+So $A$ is bounded if and only if $\int|Hh|^2w\le C\int|h|^2\cM w$, and with
+$h=\one_{[2,N]}$ one has $\int_0^1|Hh|^2\ge\pi^{-2}\log^2\frac N2$ while
+$\int|h|^2\cM w=\log\frac N2$. This is consistent with a theorem of P\'erez \cite{Per94}: for
+Calder\'on--Zygmund operators $T$ one has $\int|Tf|^pw\le C\int|f|^pM^{[p]+1}w$ (with $M^k$ the
+$k$-fold iterate), and $M^{[p]+1}$ cannot be replaced by $M^{[p]}$.
+\end{remark}
+
+\subsection*{Scope and novelty}
+Proposition~\ref{prop:bump} answers the question in the form in which it is stated, and nothing
+more. The example is classical in spirit: the failure of one-sided conditions for singular
+integrals is well known (Cruz-Uribe and P\'erez remark that ``any condition must also be
+sufficient for the dual inequality'' \cite[\S1.2]{CUP}), and for the maximal operator alone a
+single bump does suffice \cite{Per95}. We therefore regard the proposition as folklore. The
+question that remains open, and which the authors presumably had in mind, is the
+\emph{separated bump conjecture} (see \cite[\S1.2]{NRV}, \cite{CRV}, \cite{Ler22}): in the
+notation above, whether the two conditions
+$\sup_I\ave{w}_I\|v\|_{L^\Phi(I)}<\infty$ and $\sup_I\ave{v}_I\|w\|_{L^\Phi(I)}<\infty$, each
+with only one weight bumped and with $\int^\infty\dd t/\Phi(t)<\infty$, imply the bound. Our
+example says nothing about it: for $I=[-R,R]$, $R\ge1$, one has $\ave{v}_I\ge R/2$ and
+$\|w\|_{L^\Phi(I)}=1/\Phi^{-1}(2R)$, where $\Phi^{-1}(s)=\sup\{t:\Phi(t)\le s\}$, so the second
+condition fails whenever $\Phi(t)/t\to\infty$, in particular whenever
+$\int^\infty\dd t/\Phi(t)<\infty$.
+
+\section{Sublevel sets of logarithmic potentials}\label{sec:bns}
+
+\subsection*{The question}
+Borichev, Nazarov and Sodin \cite{BNS} prove a ``comparison lemma'' for polynomials, recalled
+in Remark~\ref{rem:poly} below. In \cite[\S6.2, ``Potential theory approach'']{BNS} they write:
+\begin{quote}
+A minute reflection suggests that there could be a natural generalization of the spreading
+lemma and comparison lemma for the logarithmic potentials of probability measures.
+
+Let $u$ be a subharmonic function in the complex plane $\C$ with compactly supported Riesz
+measure $\mu$, $\mu(\C)\le 1$, and let $u\big\vert_{[0,1]}\le 0$. Let $E\subset[0,1]$ be a
+subset of positive measure such that $u\big\vert_E\le-\delta$.
+
+\textbf{Problem.} \emph{Given $c$, $0<c<1$, estimate from below the length of the set
+$\{x\in[0,1]:\,u(x)\le-c\delta\}$.}
+
+An ``ideal'' lower bound would be $|E|^c$, which is true in the trivial limiting cases $c=0$
+and $c=1$. Probably, our polynomial comparison lemma (combined with a suitable atomization of
+the Riesz measure $\mu$) yields an ``asymptotic'' lower bound $|E|^{c+\epsilon}$. However, it
+seems more natural to treat this problem by means of potential theory.
+\end{quote}
+
+\subsection*{Conventions}
+The Riesz measure of $u$ is $\mu=(2\pi)^{-1}\Delta u$, so that $\log|z-a|$ has Riesz measure
+$\delta_a$. Following the first sentence of the quotation, we consider $u=U^\mu+C$ with
+$U^\mu(z)=\int\log|z-\zeta|\dd\mu(\zeta)$, $\mu\ge0$ compactly supported, $\mu(\C)\le1$, and
+$C\in\R$. (If an arbitrary harmonic summand were allowed, only the trivial bound
+$|\{u\le-c\delta\}|\ge|E|$ would survive, up to a factor $2$: let $g$ be the continuous function
+equal to $-\frac32$ on $[0,\varepsilon]$, to $-\frac c2$ on $[2\varepsilon,1]$, and linear in
+between, and let $u$ be a real polynomial with $|u-g|<\min\{\frac c4,\frac14\}$ on $[0,1]$;
+then $u\le0$ on $[0,1]$, and for $\delta=1$ we have $|E|\ge\varepsilon$ but
+$|\{u\le-c\}|\le2\varepsilon$.) We call $(u,E,\delta)$ \emph{admissible} if
+$u$ is as above, $u\le0$ on $[0,1]$, $\delta>0$, and $E\subset[0,1]$ is a set of positive
+measure with $u\le-\delta$ on $E$. For given $u$ and $\delta$ the largest such $E$ is
+$\{x\in[0,1]:u(x)\le-\delta\}$, and we always take this set; we write
+$|\{u\le-t\}|$ for the length of $\{x\in[0,1]:u(x)\le-t\}$.
+
+\subsection*{The answer}
+The ideal bound already fails for the simplest symmetric potential.
+
+\begin{proposition}\label{prop:sym}
+Let $u(z)=\frac12\log|z|+\frac12\log|z-1|+\log2$, so that $\mu=\frac12\delta_0+\frac12\delta_1$
+and $u(x)=\frac12\log(4x(1-x))\le0$ on $[0,1]$. Then for every $c\in(0,1)$ and every
+$\delta>0$,
+\[
+|\{u\le-c\delta\}|<|E|^c,\qquad\text{and}\qquad
+\frac{|\{u\le-c\delta\}|}{|E|^c}\to2^{c-1}\quad(\delta\to\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+For $t>0$ we have $u(x)\le-t$ if and only if $4x(1-x)\le e^{-2t}$, so
+$|\{u\le-t\}|=1-\sqrt{1-e^{-2t}}=e^{-2t}/(1+\sqrt{1-e^{-2t}})$. Put $s=e^{-2\delta}\in(0,1)$
+and $a=\sqrt{1-s}\in(0,1)$. Then $|E|=s/(1+a)$ and
+\[
+\frac{|\{u\le-c\delta\}|}{|E|^c}=\frac{(1+a)^c}{1+\sqrt{1-(1-a^2)^c}} .
+\]
+By concavity, $(1+a)^c\le1+ca<1+\sqrt c\,a$, and by Bernoulli's inequality
+$(1-a^2)^c\le1-ca^2$, so $\sqrt{1-(1-a^2)^c}\ge\sqrt c\,a$. Hence the ratio is less than $1$. As
+$\delta\to\infty$ we have $a\to1$, and the ratio tends to $2^c/2$.
+\end{proof}
+
+Moving one atom off the interval destroys the bound up to any constant factor.
+
+\begin{theorem}\label{thm:bns}
+For $0<m\le\frac12$ let $H(m)=-m\log m-(1-m)\log(1-m)$ and
+\[
+u_m(z)=m\log|z|+(1-m)\log|z-2|+H(m)-\log2,
+\]
+the logarithmic potential of the probability measure $\mu_m=m\delta_0+(1-m)\delta_2$ plus a
+constant. Then $\max_{[0,1]}u_m=0$, and for every $c\in(0,1)$ and every $\delta>(\log2)/c$ the
+set $E=\{x\in[0,1]:u_m(x)\le-\delta\}$ has positive measure and
+\begin{equation}\label{eq:bns}
+|\{u_m\le-c\delta\}|\ \le\ e\,(2m)^{1-c}\,|E|^c .
+\end{equation}
+In particular, for every $c\in(0,1)$ there is no constant $\kappa(c)>0$ such that
+$|\{u\le-c\delta\}|\ge\kappa(c)|E|^c$ for all admissible $(u,E,\delta)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Shape of $u_m$.} On $(0,1]$ we have
+$u_m'(x)=\frac mx-\frac{1-m}{2-x}=\frac{2m-x}{x(2-x)}$. Since $2m\le1$, $u_m$ increases on
+$(0,2m]$ and decreases on $[2m,1]$, and a direct computation gives $u_m(2m)=0$. Moreover
+$u_m\ge u_m(1)=H(m)-\log2\ge-\log2$ on $[2m,1]$. Hence, for $t>\log2$,
+$\{x\in[0,1]:u_m(x)\le-t\}=[0,x_t]$, where $x_t\in(0,2m)$ is the unique solution of
+$u_m(x_t)=-t$.
+
+\emph{Bounds for $x_t$.} Put $A=H(m)-m\log2$. For $x\in(0,2m]$ we have
+$\log(2-2m)\le\log(2-x)\le\log2$, hence
+\[
+m\log x+A-(1-m)\log\tfrac1{1-m}\ \le\ u_m(x)\ \le\ m\log x+A .
+\]
+Since $(1-m)\log\frac1{1-m}\le m$, the left-hand side is at least $m\log x+A-m$. Evaluating at
+$x=x_t$ gives
+\begin{equation}\label{eq:xt}
+e^{-(t+A)/m}\ \le\ x_t\ \le\ e^{\,1-(t+A)/m}\qquad(t>\log2).
+\end{equation}
+
+\emph{The ratio.} Let $\delta>(\log2)/c$. Then $\delta$ and $c\delta$ both exceed $\log 2$, so
+$|E|=x_\delta>0$ and, by \eqref{eq:xt},
+\[
+\frac{|\{u_m\le-c\delta\}|}{|E|^c}=\frac{x_{c\delta}}{x_\delta^{\,c}}
+\le\frac{e^{\,1-(c\delta+A)/m}}{e^{-c(\delta+A)/m}}=e\cdot e^{-(1-c)A/m}.
+\]
+Finally, using $\log\frac1{1-m}\ge m$,
+\[
+\frac Am=\log\frac1m+\frac{1-m}m\log\frac1{1-m}-\log2\ \ge\ \log\frac1m+(1-m)-\log2\ \ge\ \log\frac1{2m},
+\]
+so $e^{-(1-c)A/m}\le(2m)^{1-c}$, which proves \eqref{eq:bns}. Since $(u_m,E,\delta)$ is
+admissible and $e(2m)^{1-c}\to0$ as $m\to0$, the last assertion follows.
+\end{proof}
+
+\begin{corollary}\label{cor:log}
+Fix $c\in(0,1)$ and let $\delta_c=(2\log2)/c$. For the potentials $u_m$ of
+Theorem~\ref{thm:bns} and $\delta=\delta_c$ we have $|E|\to0$ as $m\to0$, and
+\[
+|\{u_m\le-c\delta_c\}|\ \le\ e\,\Big(\frac{2(\delta_c+\log2)}{\log(1/|E|)}\Big)^{1-c}|E|^c .
+\]
+Thus, as $|E|\to0$, the ideal bound fails by a factor at least of order $(\log(1/|E|))^{1-c}$.
+\end{corollary}
+
+\begin{proof}
+Since $m\le\frac12$, we have $H(m)\ge m\log\frac1m\ge m\log2$, so $0\le A\le H(m)\le\log2$. By
+\eqref{eq:xt}, $|E|=x_{\delta_c}\le e^{1-\delta_c/m}\to0$ and
+$\log\frac1{|E|}\le\frac{\delta_c+A}m\le\frac{\delta_c+\log2}m$. Insert the resulting bound
+$2m\le2(\delta_c+\log2)/\log(1/|E|)$ into \eqref{eq:bns}.
+\end{proof}
+
+\begin{remark}[Mechanism]
+On $(0,2m]$ we have $u_m(x)=m\log(x/x_0)+O(m)$ with $x_0=e^{-A/m}\in[2m/e,2m]$: there $u_m$ is
+essentially the potential of the single atom $m\delta_0$, while the heavy atom sits outside
+$[0,1]$ and only keeps $u_m\ge-\log2$ away from $[0,2m]$. All relevant sublevel sets are
+therefore subintervals $[0,\approx x_0e^{-t/m}]$ of the short interval $[0,x_0]$. For such
+intervals the ideal bound holds only after $[0,x_0]$ is rescaled to unit length, and the
+rescaling costs the factor $x_0^{1-c}\asymp m^{1-c}$. In Proposition~\ref{prop:sym} the second
+atom has equal mass and lies in $[0,1]$, which prevents this concentration.
+\end{remark}
+
+\begin{remark}[Polynomials and the comparison lemma]\label{rem:poly}
+For a polynomial $Q$ of degree $n$ and $\delta>0$ let
+$\cE_Q(\delta)=\{y\in[-1,1]:|Q(y)|\le e^{-\delta n}\|Q\|_{[-1,1]}\}$. The comparison lemma of
+\cite[\S3]{BNS} states: if $\delta\ge\delta_0>0$, $0<t_0\le t<1$, $0<\gamma<1-t$, and
+$|\cE_Q(\delta)|$ is sufficiently small depending on $(\delta_0,\gamma,t_0)$, then
+$|\cE_Q(t\delta)|\ge|\cE_Q(\delta)|^{t+\gamma}$. For $m=1/n$ we have
+$u_m=\frac1n\log(|P|/\|P\|_{[0,1]})$ on $[0,1]$ with $P(z)=z(2-z)^{n-1}$, by
+Theorem~\ref{thm:bns}. For $Q(y)=P(\frac{1+y}2)$ this gives
+$|\cE_Q(\delta)|=2|\{u_{1/n}\le-\delta\}|$, and hence, for fixed $t\in(0,1)$ and
+$\delta>(\log2)/t$,
+\[
+|\cE_Q(t\delta)|\ \le\ e\,(4/n)^{1-t}\,|\cE_Q(\delta)|^t,\qquad |\cE_Q(\delta)|\le2e^{1-n\delta}\to0
+\quad(n\to\infty).
+\]
+So the loss $\gamma>0$ in the exponent of the comparison lemma cannot be replaced by a
+multiplicative constant.
+\end{remark}
+
+\subsection*{Scope and novelty}
+Theorem~\ref{thm:bns} shows that the ``ideal'' bound fails not only as stated (as
+Proposition~\ref{prop:sym} already shows) but also after multiplication by any constant
+$\kappa(c)>0$. It does not touch the authors' expected ``asymptotic'' bound $|E|^{c+\epsilon}$
+for $|E|$ small depending on $c$ and $\epsilon$; this bound is consistent with
+Corollary~\ref{cor:log}, since $(\log(1/s))^{c-1}\gg s^{\epsilon}$ as $s\to0$. As far as we
+know, the bound $|E|^{c+\epsilon}$ has not been proved, and we have not investigated whether a
+logarithmically corrected bound of the form $\kappa(c)|E|^c(\log(e/|E|))^{c-1}$ holds. We are
+not aware of later work on this problem. The examples are elementary; their only purpose is to
+show that the ideal bound cannot be rescued by a constant.
+
+\section{Lerner's inequality for the centered maximal function at
+\texorpdfstring{$p=n/(n-2)$}{p=n/(n-2)}}\label{sec:lerner}
+
+\subsection*{The question}
+For a centrally symmetric convex body $K\subset\R^n$ let $\mathcal K$ be the family of its
+translates and dilates. For $0\le k\le1$, the poster \cite{IJNp} of Ivanisvili, Jaye and Nazarov,
+whose results appeared in \cite{IJN}, considers
+$(M_kf)(x)=\sup_{S\in\mathcal K:\,kS\ni x}|S|^{-1}\int_Sf$, where $kS$ is the homothetic copy of
+$S$ with the same centre and ratio $k$; ``Note that $M_0f$ is the usual centered maximal
+function operator.'' The abstract of the poster reads:
+\begin{quote}
+Lerner's inequality in high dimensions can be formulated as follows: for every
+$p\in(1,\infty)$ and every $n\ge1$ there exists a constant $A(p,n)>1$ such that
+$\|Mf\|_{L^p(\R^n)}\ge A(n,p)\|f\|_{L^p(\R^n)}$ for any nonnegative $f\in L^p(\R^n)$, where
+$Mf$ is a maximal function operator.
+\end{quote}
+Theorem~1 of the poster proves this for $M_k$ with $k\in(0,1]$ (for the uncentered operator on
+$\R$ it is due to Lerner \cite{Ler10}), and Remark~1 says:
+\begin{quote}
+Theorem 1 does not hold in general for the centered maximal function operator $M_0f$. Indeed,
+let $K$ be the unit ball. Take $f(x)=\min\{|x|^{2-n},1\}$ where $p>\frac{n}{n-2}$. Then
+$f\in L^p(\R^n)$ and, since $f$ is superharmonic, we have $M_0f=f$. This gives a
+counterexample to Lerner's inequality.
+\end{quote}
+The panel ``Conclusions and Questions'' of \cite{IJNp} then asks:
+\begin{quote}
+Does Lerner's inequality hold for the centered maximal function operator when $n=1$? $n=2$?
+What about $1<p<\frac{n}{n-2}$ and $n\ge3$?
+\end{quote}
+
+\subsection*{The answer at the endpoint}
+Let $M_0f(x)=\sup_{r>0}|B(x,r)|^{-1}\int_{B(x,r)}f$ be the centered maximal operator over
+Euclidean balls, $\omega_n=|B(0,1)|$ and $\sigma_{n-1}=n\omega_n$.
+
+\begin{proposition}\label{prop:lerner}
+Let $n\ge3$ and $p=n/(n-2)$. Let $u(x)=\min\{|x|^{2-n},1\}$ and, for $R>2$,
+$f_R=(u-R^{2-n})_+$. Then there is a constant $K_n$, depending only on $n$, such that
+\[
+1\ \le\ \frac{\|M_0f_R\|_p^p}{\|f_R\|_p^p}\ \le\ 1+\frac{K_n}{\log(R/2)} .
+\]
+In particular, $\inf\{\|M_0f\|_p/\|f\|_p:\ 0\le f\in L^p(\R^n),\ f\ne0\}=1$: there is no
+$A>1$ with $\|M_0f\|_p\ge A\|f\|_p$ for all nonnegative $f\in L^p(\R^n)$.
+\end{proposition}
+
+\begin{proof}
+Note that $(n-2)p=n$ and $n(p-1)=2p$.
+
+\emph{Step 0: $M_0u\le u$.} As in \cite[Remark~1]{IJNp}, $u$ is superharmonic, being the
+minimum of the superharmonic function $|x|^{2-n}$ and the constant $1$, so it satisfies
+$|B(x,r)|^{-1}\int_{B(x,r)}u\le u(x)$. For $|y|^{2-n}$ this is Newton's theorem: the mean of
+$|y|^{2-n}$ over the sphere $\{|y-x|=s\}$ equals $\min\{|x|^{2-n},s^{2-n}\}\le|x|^{2-n}$;
+integrating over $s\in(0,r)$ gives the inequality for balls, and taking the minimum with the
+constant $1$ preserves it.
+
+\emph{Step 1.} The function $f_R$ is continuous, $0\le f_R\le u$, and $f_R=0$ outside
+$B(0,R)$. Hence $f_R\le M_0f_R\le M_0u\le u$, and
+$\|f_R\|_1\le\int_{B(0,R)}|y|^{2-n}\dd y=\sigma_{n-1}R^2/2$.
+
+\emph{Step 2: the ball $B(0,R)$.} There $f_R=u-R^{2-n}$, so
+$(M_0f_R)^p-f_R^p\le u^p-(u-R^{2-n})^p$. On $B(0,1)$ this is at most $pR^{2-n}\le p$, since
+$1-(1-y)^p\le py$ for $0\le y\le1$. For $1\le|x|<R$ write $|x|=Rs$ with $s\in[1/R,1)$; then
+$u^p-(u-R^{2-n})^p=R^{-n}s^{-n}\big(1-(1-s^{n-2})^p\big)\le pR^{-n}s^{-2}$. Hence
+\[
+\int_{B(0,R)}\big[(M_0f_R)^p-f_R^p\big]\ \le\ p\,\omega_n+\sigma_{n-1}\int_{1/R}^1 p\,s^{n-3}\dd s
+\ \le\ p\,\omega_n+\frac{p\,\sigma_{n-1}}{n-2} .
+\]
+
+\emph{Step 3: $R\le|x|<2R$.} There $f_R=0$ and $M_0f_R\le|x|^{2-n}$, so
+$\int_{R\le|x|<2R}(M_0f_R)^p\le\int_{R\le|x|<2R}|x|^{-n}\dd x=\sigma_{n-1}\log2$.
+
+\emph{Step 4: $|x|\ge2R$.} A ball $B(x,r)$ meets $B(0,R)$ only if $r\ge|x|-R\ge|x|/2$, so by
+Step~1, $M_0f_R(x)\le\|f_R\|_1/(\omega_n(|x|/2)^n)\le n2^{n-1}R^2|x|^{-n}$. Therefore
+\[
+\int_{|x|\ge2R}(M_0f_R)^p\le(n2^{n-1})^pR^{2p}\sigma_{n-1}\int_{2R}^\infty\rho^{-2p-1}\dd\rho
+=\frac{(n2^{n-3})^p\,\sigma_{n-1}}{2p} .
+\]
+
+\emph{Step 5: conclusion.} Since $f_R=0$ outside $B(0,R)$, Steps~2--4 give
+$\|M_0f_R\|_p^p-\|f_R\|_p^p\le K_n'$ with $K_n'$ depending only on $n$. On the other hand, for
+$1\le|x|\le R/2$ we have $f_R(x)=|x|^{2-n}(1-(|x|/R)^{n-2})\ge(1-2^{2-n})|x|^{2-n}$, whence
+$\|f_R\|_p^p\ge(1-2^{2-n})^p\sigma_{n-1}\log(R/2)$. Together with $M_0f_R\ge f_R$ this proves
+the proposition with $K_n=K_n'/((1-2^{2-n})^p\sigma_{n-1})$.
+\end{proof}
+
+\begin{remark}
+For $1<p<n/(n-2)$ all the quantities estimated above are of order $R^{\,n-(n-2)p}$, so the same
+truncation gives no information in the range asked about.
+\end{remark}
+
+\subsection*{Scope and novelty}
+The endpoint $p=n/(n-2)$ lies outside the range $1<p<n/(n-2)$ of the question and is not
+covered by Remark~1 of \cite{IJNp} either, so Proposition~\ref{prop:lerner} complements the
+question rather than answers it. It concerns Euclidean balls only. The first two parts of the
+question have since been answered positively: for $n=1$ Lerner's inequality for the centered
+operator was proved for $1<p<2$ in \cite{IZ} and for all $p$ in \cite{PL}, and Zbarsky
+\cite{Zb} proved it for $n=1,2$, all $p$ and all $K$. For balls and $n\ge3$ it holds for $p$ sufficiently close to
+$1$ \cite[\S1]{IZ}, \cite[\S1]{Zb}, and the full range $1<p<n/(n-2)$ is, as far as we know,
+open. At the endpoint, $M_0$ has no non-zero fixed point in $L^p(\R^n)$ (Korry \cite{Kor}; see
+also \cite{MS}), so $\|M_0f\|_p>\|f\|_p$ for every $f\neq0$, as noted in \cite[\S1.1]{IJN};
+Proposition~\ref{prop:lerner} shows that this strict inequality cannot be made uniform, in line
+with the remark in \cite{IZ,Zb} that a lack of fixed points does not imply Lerner's inequality.
+We have not found the endpoint statement in the literature; the proof is an elementary
+truncation of the fixed point of \cite[Remark~1]{IJNp}.
+
+\section{Almost periodicity at the centre of the disc}\label{sec:ap}
+
+\subsection*{The question}
+F.~Nazarov's web page ``Unsolved problems'' \cite{Naz} begins with ``Here are some problems I
+tried but could not solve.'' Its problem~3, ``Almost periodic sequence of analytic
+functions'', reads (formulas are plain text in the original):
+\begin{quote}
+Suppose that the functions $f_k$ are analytic in the unit disk and continuous up to the
+boundary. Suppose also that, for each $z$ on the unit circumference, the sequence $f_k(z)$ is
+almost periodic. Does it follow that the sequence $f_k(0)$ is almost periodic?
+\end{quote}
+The statement does not specify the index set ($k\ge0$ or $k\in\Z$), whether the $f_k$ are
+uniformly bounded, or the notion of almost periodicity. We show that the answer is negative for
+both index sets when no uniform bound is assumed, for Bohr's notion (Theorem~\ref{thm:ap}) and
+for the weaker notions of Weyl and Besicovitch (Proposition~\ref{prop:apmean}).
+
+\subsection*{Definitions}
+A trigonometric polynomial on $\Z$ is a finite sum $P(k)=\sum_jc_je^{i\lambda_jk}$ with
+$c_j\in\C$ and $\lambda_j\in\R$. A sequence $a=(a_k)_{k\in\Z}$ is \emph{(Bohr) almost periodic}
+if it is a uniform limit on $\Z$ of trigonometric polynomials; a one-sided sequence
+$(a_k)_{k\ge0}$ is almost periodic if it is the restriction of an almost periodic sequence on
+$\Z$. For sequences on $\Z$ define the seminorms
+\[
+\|a\|_{B}=\limsup_{K\to\infty}\frac1{2K+1}\sum_{|k|\le K}|a_k|,\qquad
+\|a\|_{W}=\limsup_{L\to\infty}\ \sup_{j\in\Z}\ \frac1L\sum_{k=j}^{j+L-1}|a_k| .
+\]
+The sequence $a$ is \emph{Besicovitch} (resp.\ \emph{Weyl}) almost periodic if for every
+$\varepsilon>0$ there is a trigonometric polynomial $P$ with $\|a-P\|_B\le\varepsilon$ (resp.\
+$\|a-P\|_W\le\varepsilon$); compare \cite{Bes}. Since
+$\|a\|_B\le\|a\|_W\le\sup_k|a_k|$, Bohr almost periodicity implies Weyl, which implies
+Besicovitch.
+
+\begin{lemma}\label{lem:ap}
+\begin{enumerate}
+\item[(a)] Every periodic sequence, and hence every uniform limit of periodic sequences
+(a \emph{limit-periodic} sequence), is almost periodic.
+\item[(b)] If $a$ is almost periodic on $\Z$, then for every $\varepsilon>0$ there is an
+integer $q\ge1$ with $\sup_{k\in\Z}|a_{k+q}-a_k|\le\varepsilon$. Consequently the sequences
+$(\delta_{k0})_{k\in\Z}$, $(1-\delta_{k0})_{k\in\Z}$ and $(\delta_{k0})_{k\ge0}$ are not
+almost periodic.
+\item[(c)] If $\|a\|_B=\infty$, then $a$ is not Besicovitch almost periodic, hence neither Weyl
+nor Bohr almost periodic.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) An $N$-periodic sequence is a linear combination of $e^{2\pi ijk/N}$, $0\le j<N$.
+(b) Choose $P=\sum_{j=1}^Jc_je^{i\lambda_jk}$ with $\sup_k|a_k-P(k)|\le\varepsilon/3$. By
+Dirichlet's simultaneous approximation theorem, for every integer $N\ge1$ there is an integer
+$1\le q\le N^J$ with $\|q\lambda_j/(2\pi)\|\le1/N$ for all $j$, where $\|\cdot\|$ is the
+distance to the nearest integer; then $|e^{i\lambda_jq}-1|\le2\pi/N$ and
+$\sup_k|P(k+q)-P(k)|\le2\pi N^{-1}\sum_j|c_j|\le\varepsilon/3$ for $N$ large, which gives the
+first claim. For the three sequences (for the one-sided one, for an almost periodic extension
+to $\Z$) the difference between the terms with indices $q$ and $0$ has modulus $1$ for every
+$q\ge1$. (c) For every trigonometric polynomial $P$,
+$\|a-P\|_B\ge\|a\|_B-\sup_k|P(k)|=\infty$.
+\end{proof}
+
+Note that $(1-\delta_{k0})_{k\in\Z}$ is Weyl and Besicovitch almost periodic, since
+$\|(\delta_{k0})_k\|_W=0$; this is why Proposition~\ref{prop:apmean} below needs a separate
+construction.
+
+\subsection*{The answer}
+For the index set $k\ge0$ there is a trivial example.
+
+\begin{proposition}\label{prop:onesided}
+Let $f_k(z)=z^k$, $k\ge0$. For every $\zeta=e^{i\theta}\in\T$ the sequence
+$(f_k(\zeta))_{k\ge0}=(e^{ik\theta})_{k\ge0}$ is almost periodic, but
+$(f_k(0))_{k\ge0}=(\delta_{k0})_{k\ge0}$ is not.
+\end{proposition}
+
+\begin{proof}
+$k\mapsto e^{ik\theta}$, $k\in\Z$, is a trigonometric polynomial; apply Lemma~\ref{lem:ap}(b).
+\end{proof}
+
+For $k\in\Z$ we use outer functions. Let $m$ be the normalized Lebesgue measure on $\T$, write
+$\hat h(n)=\int_\T h(\zeta)\,\bar\zeta^{\,n}\dd m(\zeta)$ for the Fourier coefficients, and
+let $A(\D)$ be the disc algebra of functions analytic in $\D$ and continuous on
+$\overline\D$.
+
+\begin{lemma}\label{lem:outer}
+Let $J\subset\T$ be a closed arc of positive length, $\beta>0$ and $s\in\R$. There is
+$\varphi\in A(\D)$ with $|\varphi|=e^{-\beta}$ on $\T\setminus J$ and $\varphi(0)=e^s$.
+\end{lemma}
+
+\begin{proof}
+Take a smooth $\psi\ge0$ on $\T$ with $\psi\not\equiv0$ and $\operatorname{supp}\psi\subset J$,
+and put $h=-\beta+(\beta+s)\psi/\!\int_\T\psi\dd m$, a smooth real function with $h=-\beta$ on
+$\T\setminus J$ and $\int_\T h\dd m=s$. Since $h$ is smooth, $\sum_n|\hat h(n)|<\infty$, so
+$F(z)=\hat h(0)+2\sum_{n\ge1}\hat h(n)z^n$ belongs to $A(\D)$; as $h$ is real,
+$\hat h(-n)=\overline{\hat h(n)}$ and $\re F=h$ on $\T$. Then $\varphi=e^F$ has
+$|\varphi|=e^h$ on $\T$ and $\varphi(0)=e^{\hat h(0)}=e^s$.
+\end{proof}
+
+\begin{theorem}\label{thm:ap}
+Let $J_1,J_2,\dots$ be pairwise disjoint closed arcs of $\T$ of positive length, for example
+$J_l=\{e^{i\theta}:4^{-l}\le\theta\le2\cdot4^{-l}\}$, and let $\varphi_l\in A(\D)$ satisfy
+$|\varphi_l|=e^{-l}$ on $\T\setminus J_l$ and $\varphi_l(0)=1$ (Lemma~\ref{lem:outer} with
+$\beta=l$, $s=0$). For $k\in\Z\setminus\{0\}$ let $\nu(k)$ be the largest integer $j\ge0$ with
+$2^j\mid k$, and put
+\[
+f_0\equiv0,\qquad f_k=\varphi_{\nu(k)+1}\quad(k\ne0).
+\]
+Then every $f_k$ is analytic in $\D$ and continuous on $\overline\D$; for every $\zeta\in\T$
+the sequence $(f_k(\zeta))_{k\in\Z}$ is limit-periodic, hence almost periodic; but
+$(f_k(0))_{k\in\Z}=(1-\delta_{k0})_{k\in\Z}$ is not almost periodic.
+\end{theorem}
+
+\begin{proof}
+Fix $\zeta\in\T$. There is at most one $l_0$ with $\zeta\in J_{l_0}$; put $l_0=0$ if there is
+none. For $M\ge1$ define $S_M(k)=f_k(\zeta)$ if $2^M\nmid k$ and $S_M(k)=0$ if $2^M\mid k$.
+If $2^M\nmid k$, then $\nu(k)<M$ and $\nu(k+2^Mj)=\nu(k)$ for all $j\in\Z$; hence $S_M$ is
+$2^M$-periodic. If $2^M\mid k$ and $k\ne0$, then $\nu(k)+1>M$; for $M\ge l_0$ this gives
+$\zeta\notin J_{\nu(k)+1}$, so $|f_k(\zeta)-S_M(k)|=|\varphi_{\nu(k)+1}(\zeta)|\le e^{-M-1}$.
+Since also $f_0(\zeta)=0=S_M(0)$, we get $\sup_k|f_k(\zeta)-S_M(k)|\le e^{-M-1}$ for all
+$M\ge l_0$, so $(f_k(\zeta))_k$ is limit-periodic and, by Lemma~\ref{lem:ap}(a), almost
+periodic. Finally $f_k(0)=\varphi_{\nu(k)+1}(0)=1$ for $k\ne0$ and $f_0(0)=0$; apply
+Lemma~\ref{lem:ap}(b).
+\end{proof}
+
+The same construction, with growing values at the centre, also defeats the mean notions.
+
+\begin{proposition}\label{prop:apmean}
+Let $\varphi_l'\in A(\D)$ satisfy $|\varphi_l'|=e^{-l}$ on $\T\setminus J_l$ and
+$\varphi_l'(0)=2^l$ (Lemma~\ref{lem:outer} with $\beta=l$, $s=l\log2$), and define $f_k'$ as in
+Theorem~\ref{thm:ap} with $\varphi'_l$ in place of $\varphi_l$. Then for every $\zeta\in\T$
+the sequence $(f_k'(\zeta))_{k\in\Z}$ is limit-periodic, hence almost periodic in the sense of
+Bohr, Weyl and Besicovitch, whereas $\|(f_k'(0))_{k\in\Z}\|_B=\infty$, so $(f_k'(0))_k$ is
+almost periodic in none of these senses.
+\end{proposition}
+
+\begin{proof}
+The proof of limit-periodicity in Theorem~\ref{thm:ap} used only $|\varphi_l|=e^{-l}$ on
+$\T\setminus J_l$. At the centre, $f_k'(0)=2^{\nu(k)+1}$ for $k\ne0$. For $K\ge2$ and
+$0\le j\le J:=\lfloor\log_2K\rfloor-1$, the number of $k\in[1,K]$ with $\nu(k)=j$ is
+$\lfloor K/2^j\rfloor-\lfloor K/2^{j+1}\rfloor\ge K/2^{j+1}-1$. Hence, using $2^{J+1}\le K$,
+\[
+\sum_{k=1}^K2^{\nu(k)+1}\ \ge\ \sum_{j=0}^J\big(K-2^{j+1}\big)\ \ge\ (J+1)K-2^{J+2}
+\ \ge\ (J-1)K\ \ge\ (\log_2K-3)\,K .
+\]
+Since $\nu(-k)=\nu(k)$, the averages $\frac1{2K+1}\sum_{|k|\le K}|f_k'(0)|$ tend to infinity,
+and Lemma~\ref{lem:ap}(c) applies.
+\end{proof}
+
+\begin{remark}[Unboundedness is forced in this construction]
+In both constructions $\sup_k\max_{\overline\D}|f_k|=\infty$, and this is unavoidable with
+small arcs: by Jensen's inequality,
+$0=\log|\varphi_l(0)|\le\int_\T\log|\varphi_l|\dd m\le-l\,(1-m(J_l))+m(J_l)\log\|\varphi_l\|_\infty$,
+so $\|\varphi_l\|_\infty\ge\exp\big(l\,(1-m(J_l))/m(J_l)\big)\to\infty$.
+\end{remark}
+
+\subsection*{Scope and novelty}
+These answers exploit two gaps in the formulation, the index set and the absence of a uniform
+bound. They are elementary, and we found no literature on the problem. The natural version of
+the question, with $k\in\Z$ and $\sup_k\max_{\overline\D}|f_k|<\infty$, remains open. Two
+comments on it. First, analyticity must enter any proof: the functions $f_k(z)=z^k$ for $k\ge0$
+and $f_k(z)=\bar z^{|k|}$ for $k<0$ are harmonic, bounded by $1$ and continuous on
+$\overline\D$, the sequences $(f_k(\zeta))_{k\in\Z}=(\zeta^k)_{k\in\Z}$ are almost periodic for
+$\zeta\in\T$, but $f_k(0)=\delta_{k0}$. Second, for bounded $f_k$ one has
+$f_k(0)=\int_\T f_k\dd m$, so $(f_k(0))_k$ is the average over $\zeta\in\T$ of the almost
+periodic sequences $(f_k(\zeta))_k$; the harmonic example shows that such averages need not be
+almost periodic, and the question is whether analyticity prevents this.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NRTV}
+
+\bibitem[Bes]{Bes}
+A.~S. Besicovitch, \emph{Almost periodic functions}, Cambridge, 1932; reprinted New York, 1955.
+
+\bibitem[BNS]{BNS}
+A.~Borichev, F.~Nazarov, and M.~Sodin, \emph{Lower bounds for quasianalytic functions, {II}.
+{T}he {B}ernstein quasianalytic functions}, Math. Scand. \textbf{95} (2004), no.~1, 44--58;
+arXiv:math/0301217.
+
+\bibitem[CRV]{CRV}
+D.~Cruz-Uribe, A.~Reznikov, and A.~Volberg, \emph{Logarithmic bump conditions and the
+two-weight boundedness of {C}alder\'on--{Z}ygmund operators}, Adv. Math. \textbf{255} (2014),
+706--729; arXiv:1112.0676.
+
+\bibitem[CUP]{CUP}
+D.~Cruz-Uribe and C.~P\'erez, \emph{On the two-weight problem for singular integral operators},
+Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{1} (2002), no.~4, 821--849.
+
+\bibitem[IJN]{IJN}
+P.~Ivanisvili, B.~Jaye, and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in
+any dimension}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~8, 2464--2479; arXiv:1602.05895.
+
+\bibitem[IJNp]{IJNp}
+P.~Ivanisvili, B.~Jaye, and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension},
+poster, Michigan State University and Kent State University, undated; archived copy of
+11~August 2015:
+\url{http://web.archive.org/web/20150811005626/http://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf}.
+
+\bibitem[IZ]{IZ}
+P.~Ivanisvili and S.~Zbarsky, \emph{Centered {H}ardy--{L}ittlewood maximal operator on the real
+line: lower bounds}, C. R. Math. Acad. Sci. Paris \textbf{357} (2019), no.~4, 339--344;
+arXiv:1807.04399.
+
+\bibitem[Koo]{Koo}
+P.~Koosis, \emph{Moyennes quadratiques pond\'er\'ees de fonctions p\'eriodiques et de leurs
+conjugu\'ees harmoniques}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{291} (1980), no.~4,
+A255--A257.
+
+\bibitem[Kor]{Kor}
+S.~Korry, \emph{Fixed points of the {H}ardy--{L}ittlewood maximal operator}, Collect. Math.
+\textbf{52} (2001), no.~3, 289--294.
+
+\bibitem[Ler10]{Ler10}
+A.~K. Lerner, \emph{Some remarks on the {F}efferman--{S}tein inequality}, J. Anal. Math.
+\textbf{112} (2010), 329--349.
+
+\bibitem[Ler22]{Ler22}
+A.~K. Lerner, \emph{On separated bump conditions for {C}alder\'on--{Z}ygmund operators}, Proc.
+Amer. Math. Soc. \textbf{150} (2022), no.~3, 1197--1208.
+
+\bibitem[MS]{MS}
+J.~Mart\'in and J.~Soria, \emph{Characterization of rearrangement invariant spaces with fixed
+points for the {H}ardy--{L}ittlewood maximal operator}, Ann. Acad. Sci. Fenn. Math.
+\textbf{31} (2006), no.~1, 39--46.
+
+\bibitem[Naz]{Naz}
+F.~Nazarov, \emph{Unsolved problems}, web page, formerly at
+\url{http://www.math.wisc.edu/~nazarov/unsolved.html}; archived copy of the list of problems,
+16~June 2010:
+\url{https://web.archive.org/web/20100616231409/http://www.math.wisc.edu/~nazarov/unsolvedbody.html}.
+
+\bibitem[NRTV]{NRTV}
+F.~Nazarov, A.~Reznikov, S.~Treil, and A.~Volberg, \emph{A {B}ellman function proof of the
+{$L^2$} bump conjecture}, J. Anal. Math. \textbf{121} (2013), 255--277; arXiv:1202.2406.
+
+\bibitem[NRV]{NRV}
+F.~Nazarov, A.~Reznikov, and A.~Volberg, \emph{Bellman approach to the one-sided bumping for
+weighted estimates of {C}alder\'on--{Z}ygmund operators}, preprint (2013), arXiv:1306.2653.
+
+\bibitem[P\'er94]{Per94}
+C.~P\'erez, \emph{Weighted norm inequalities for singular integral operators}, J. London Math.
+Soc. (2) \textbf{49} (1994), no.~2, 296--308.
+
+\bibitem[P\'er95]{Per95}
+C.~P\'erez, \emph{On sufficient conditions for the boundedness of the {H}ardy--{L}ittlewood
+maximal operator between weighted {$L^p$}-spaces with different weights}, Proc. London Math.
+Soc. (3) \textbf{71} (1995), no.~1, 135--157.
+
+\bibitem[PL]{PL}
+F.~J. P\'erez L\'azaro, \emph{Lower bounds for the centered {H}ardy--{L}ittlewood maximal
+operator on the real line}, J. Math. Anal. Appl. \textbf{486} (2020), no.~2, 123928;
+arXiv:1908.08425.
+
+\bibitem[Zb]{Zb}
+S.~Zbarsky, \emph{Lower bounds and fixed points for the centered {H}ardy--{L}ittlewood maximal
+operator}, J. Geom. Anal. \textbf{31} (2021), no.~1, 817--824; arXiv:1908.08487.
+
+\end{thebibliography}
+
+\end{document}

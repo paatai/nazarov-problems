@@ -1,0 +1,564 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An n\textasciicircum(7/2) bound for the variance of the number of nodal domains of random spherical harmonics},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sph}{\mathbb{S}^2(\nu)}
+\newcommand{\Hn}{\mathbb{H}_n}
+\newcommand{\Haus}{\mathcal{H}}
+\newcommand{\Dreg}{\Delta_{\mathrm{reg}}}
+\newcommand{\Dsing}{\Delta_{\mathrm{sing}}}
+\newcommand{\Ddeg}{\Delta_{\mathrm{deg}}}
+\newcommand{\ND}{\textup{(ND$_n$)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bv}{\mathbf{v}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\cyc}{cyc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\raggedbottom
+
+\begin{document}
+
+\title[Variance of the number of nodal domains of spherical harmonics]{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 60G60; Secondary 58J50, 60G15, 33C55}
+\keywords{Random spherical harmonics, nodal domains, variance, Gaussian interpolation, Kac--Rice formula, functions of bounded variation}
+
+\begin{abstract}
+Let $N(f_n)$ be the number of nodal domains of the random Gaussian spherical harmonic $f_n$ of degree $n$. We prove that $\Var N(f_n)\le Cn^{7/2}$ for all $n$. This improves the bound $n^{4-2/15}$ that Nazarov and Sodin derived from their exponential concentration estimate; the conjectured order of growth is $n^2$. The proof adapts to the sphere the method by which Beliaev, McAuley and Muirhead proved the bound $R^{7/2}$ for the random plane wave in a box of side $R$. That method has two steps: an exact formula for the variance along the Gaussian (Ornstein--Uhlenbeck) interpolation, and a termwise estimate of this formula by two-point Kac--Rice bounds for pivotal critical points together with the decay of correlations. On the sphere we derive the formula from the fact that the component count is a function of bounded variation on the $(2n+1)$-dimensional coefficient space, whose jump set is the discriminant. The inputs specific to the sphere are the antipodal pairing of critical points on the zero set and non-degeneracy estimates for two-point Gaussian vectors that are uniform in $n$. The constant $C$ is not effective, but $\limsup_{n\to\infty}n^{-7/2}\Var N(f_n)\le1/(\pi\sqrt2)$. Monte Carlo experiments, reported as evidence only, are consistent with the conjectured order $n^2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $f_n=\sum_{k=1}^{2n+1}\xi_kY_k$, where $(Y_k)$ is an orthonormal basis of the space of spherical harmonics of degree $n$ in $L^2(\mathbb S^2)$ and $\xi_1,\dots,\xi_{2n+1}$ are independent standard Gaussian variables; the law of $f_n$ does not depend on the basis. Almost surely the zero set $\{f_n=0\}$ is a finite union of disjoint smooth closed curves. We denote their number by $N(f_n)$. The complement of $N$ disjoint smooth closed curves in $\mathbb S^2$ has $N+1$ components, so $f_n$ has $N(f_n)+1$ nodal domains and the two counts have the same variance.
+
+Nazarov and Sodin \cite{NS09} proved that $\E N(f_n)/n^2$ tends to a positive limit $a$, and that $N(f_n)/n^2$ concentrates exponentially around $a$: $\mathbb P(|N(f_n)/n^2-a|>\eps)\le C(\eps)e^{-c(\eps)n}$ for every $\eps>0$ \cite[Theorem~1.1]{NS09}. Their proof gives $c(\eps)\gtrsim\eps^{15}$ \cite[Remark~1.2]{NS09}. The first paragraph of the introduction (Section~1) of \cite{NS20} describes what is known about the variance. We quote it from the arXiv version, with the citation labels adapted to our bibliography:
+
+\begin{quote}
+``A beautiful Bogomolny-Schmit heuristics \cite{BS02} suggests that, for any $\eps>0$ and $n$ large enough, $n^{2-\eps}<\Var[N(f_n)]<n^{2+\eps}$. However, the rigorous bounds we are aware of are much weaker: $n^\sigma\lesssim\Var[N(f_n)]\lesssim n^{4-\sigma}$ with some $\sigma>0$. The upper bound with $\sigma=\frac2{15}$ follows from the exponential concentration of $N(f_n)$ around its mean (see \cite[Remark~1.2]{NS09}). The purpose of this paper is to prove the lower bound.''
+\end{quote}
+
+\noindent The order of growth of $\Var N(f_n)$ is thus open; the prediction of order $n^2$ is also recorded in \cite[Remark~1.3]{NS09}. Courant's nodal domain theorem gives $N(f_n)\le n^2$, hence the trivial bound $\Var N(f_n)\le n^4$. We improve the exponent of the upper bound from $4-\frac2{15}$ to $\frac72$.
+
+\subsection{Main result}
+Put $\nu:=\sqrt{n(n+1)}$ and let $P_n$ be the Legendre polynomial of degree $n$. We work on the sphere $\Sph$ of radius $\nu$. There the field has Laplace eigenvalue $1$ and covariance $P_n(\cos(d(x,y)/\nu))$ (Section~\ref{sec:setting}). For two points $p,q$ at geodesic distance $\rho$, let $s_n(\rho)$ be the determinant of the conditional covariance matrix of $(f,\nabla f)(q)$ given $(f,\nabla f)(p)$; see \eqref{eq:twopoint}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(i)] There is an absolute constant $C$ such that $\Var N(f_n)\le C\,n^{7/2}$ for every $n\ge1$.
+\item[(ii)] $\limsup_{n\to\infty}n^{-7/2}\Var N(f_n)\le\frac1{\pi\sqrt2}\approx0.2251$.
+\item[(iii)] Let $n\ge3$, and assume the non-degeneracy condition \ND: for all $p,q\in\mathbb S^2$ with $q\neq\pm p$, the Gaussian vector $(f_n(p),\nabla f_n(p),f_n(q),\nabla f_n(q))\in\R^6$ is non-degenerate. Then
+\begin{equation}\label{eq:Vn}
+\Var N(f_n)\le V(n):=\frac{2^{5/3}}{8\pi}\,\nu^4\int_0^\pi|P_n(\cos\theta)|\,s_n(\nu\theta)^{-1/6}\sin\theta\,d\theta<\infty .
+\end{equation}
+Moreover, there is an absolute constant $n_0$ such that \ND\ holds for every $n\ge n_0$.
+\end{enumerate}
+\end{theorem}
+
+The same bounds hold for the number of nodal domains. The threshold $n_0$, and therefore $C$, is not effective: $n_0$ comes from a compactness argument (Proposition~\ref{prop:uniform}), and for $n<n_0$ we use the trivial bound. The constant in (ii) is explicit. Numerically, \ND\ holds for every $n$ we tested ($3\le n\le30$ and $n\in\{40,60,100,200,400,800\}$), and $V(n)/n^{7/2}$ decreases from $2.49$ at $n=3$ to $0.194$ at $n=1280$ (Section~\ref{sec:remarks}). This is evidence only and is not used in any proof.
+
+\subsection{Method and relation to previous work}
+The proof adapts to the sphere the method of Beliaev, McAuley and Muirhead \cite{BMM25}. For a smooth stationary Gaussian field on $\R^d$ with covariance $K$ satisfying mild conditions, let $N(R)$ be the number of components of a level or excursion set contained in a box of side $R$. They prove $\Var N(R)\le cR^d\int_{\Lambda_{2R}}\widetilde K$, where $\widetilde K(x)=\sup_{|y-x|\le1}|K(y)|$ and $\Lambda_{2R}$ is the box of side $2R$ \cite[Theorem~4]{BMM25}. For monochromatic random waves this gives $\Var N(R)\le cR^{(3d+1)/2}$ \cite[Corollary~2]{BMM25}. In particular, for the nodal set of the random plane wave they obtain $R^{7/2}$, improving the bound $R^{4-1/8}$ which follows from the concentration estimates of \cite{LP26}. The sphere $\Sph$ has area $4\pi\nu^2\asymp n^2$, so $n^{7/2}$ is the exact spherical counterpart of $R^{7/2}$.
+
+The argument of \cite{BMM25} has two steps. First, they show that $t\mapsto\E[N(R)N^t(R)]$ is absolutely continuous, where $N^t(R)$ is the count for the interpolated field $tf+\sqrt{1-t^2}\tilde f$. Its derivative is the integral of $K(x-y)$ against signed ``pivotal measures'' \cite[Theorem~2]{BMM25}. This identity is deduced from the covariance formula for topological events of Beliaev, Muirhead and Rivera \cite{BMR20}. Second, they bound the derivative termwise: $K$ is replaced by $|K|$, the pivotal measures are bounded by two-point Kac--Rice densities of critical points, and the result is integrated in $t$. The authors of \cite{BMM25} credit H.~Vanneuville with the observation that interpolation methods can be used to study the variance of the component count.
+
+Our bounding step (Section~\ref{sec:twopoint}) is that of \cite{BMM25}: we bound the kernel termwise and integrate a two-point Kac--Rice density in $t$. Near the diagonal we integrate in $t$ exactly, using Minkowski's determinant inequality. What differs is the derivation of the identity. Because the space $\Hn$ of degree-$n$ harmonics is finite-dimensional, $N$ is a function on the coefficient space $\R^{2n+1}$. It is locally constant off the discriminant $\Delta$, the set of coefficient vectors for which $f$ has a critical point on its zero set. We show (Section~\ref{sec:bv}) that $N$ has locally bounded variation, with distributional gradient $J\,\bv\,\Haus^{2n}\llcorner\Dreg$ supported on the regular part of $\Delta$ and integer jumps $|J|\le2$. Integrating by parts twice in the heat equation satisfied by the density of the interpolated pair then gives the identity (Theorem~\ref{thm:identity}). It is the analogue, for the function $N$ of bounded variation, of the classical identity $\Var F(X)=\int_0^1\E\langle\nabla F(X),\nabla F(X^t)\rangle\,dt$ for smooth $F$ \cite{HPA95,Cha14}. It plays the role of \cite[Theorem~2]{BMM25}; neither \cite{BMR20} nor stationarity is needed. The covariance formula of \cite{BMR20} is in fact proved on general manifolds, and \cite{McA26} notes that this may offer a route to limit theorems for Gaussian fields on manifolds.
+
+Two features of the sphere need separate treatment. The first is the antipodal symmetry $f(-x)=(-1)^nf(x)$; because of it, spherical harmonics are not a ``regular'' ensemble in the sense of \cite{NS20}. Critical points on the zero set come in antipodal pairs, and the generic degeneration is a pair of simultaneous saddle surgeries (hence $|J|\le2$). The two-point covariance degenerates both on the diagonal and at antipodal pairs. The second feature is the need for non-degeneracy estimates for $((f,\nabla f)(p),(f,\nabla f)(q))$ that are uniform in $n$ (Section~\ref{sec:nondeg}). These are explicit near the diagonal, near antipodal pairs and at large distances. In the intermediate range we argue by compactness, using the Mehler--Heine asymptotics and the planar limit. Finally, the decay $\int_{-1}^1|P_n|\asymp n^{-1/2}$ of the Legendre correlations supplies a factor $n^{3/2}$ on top of the area factor $n^2$.
+
+We also record that the odd and second Wiener chaos components of $N$ vanish (Proposition~\ref{prop:chaos}); this is known \cite[Corollary~2.18]{GMPPS25}. We have not found in the literature a bound for $\Var N(f_n)$ better than $n^{4-2/15}$; this exponent is also quoted for spherical harmonics in \cite{BMM22}. Nevertheless, an expert will regard Theorem~\ref{thm:main} as the expected outcome of the method of \cite{BMM25} on the sphere. Our contribution is a complete proof in this setting.
+
+\subsection{Limitations}
+Since $s_n\le\frac14$, we have $V(n)\ge c\,n^{7/2}$ (Remark~\ref{rem:limit}). Hence any argument that bounds the pivotal kernel termwise stops at the exponent $\frac72$, on the sphere as in the plane. Going further would require cancellations in the sign-changing kernel $J(\xi)J(\eta)K(p(\xi),p(\eta))$ of Theorem~\ref{thm:identity}, i.e.\ decorrelation of pivotal events. In our Monte Carlo experiments $\Var N(f_n)/n^2$ stays between $0.11$ and $0.14$ for $10\le n\le160$ (Section~\ref{sec:remarks}), consistent with the conjectured order $n^2$. We do not improve the lower bound $\Var N(f_n)\ge n^\sigma$ of \cite{NS20}. For planar fields more is known. For the random plane wave at certain levels the variance is at least of order $R^3$ \cite{BMM22}. For fields with integrable correlations the variance is of volume order \cite{BMM25}, and a central limit theorem holds \cite{BMM24}.
+
+\section{Setting and standing facts}\label{sec:setting}
+
+Throughout, $n\ge1$, $D:=2n+1$ and $\nu:=\sqrt{n(n+1)}$. The sphere $\Sph\subset\R^3$ carries the geodesic distance $d$, the area measure $dA$ (total area $4\pi\nu^2$) and the antipodal map $x\mapsto-x$. Let $\Hn$ be the space of functions $x\mapsto h(x/\nu)$, $h$ a spherical harmonic of degree $n$; then $\Delta f=-f$ for $f\in\Hn$. Put $K(x,y):=P_n(\cos(d(x,y)/\nu))$. By the addition theorem there is a basis $Y=(Y_1,\dots,Y_D)$ of $\Hn$ with $\sum_iY_i(x)Y_i(y)=K(x,y)$ (take $(4\pi/D)^{1/2}$ times a transplanted orthonormal basis). For $\xi\in\R^D$ let $f_\xi:=\langle\xi,Y\rangle$; the map $\xi\mapsto f_\xi$ is a linear isomorphism $\R^D\to\Hn$. If $X\sim N(0,I_D)$, then $f_X$ is a centred Gaussian field with covariance $K$. Up to a constant factor it is a rescaled copy of $f_n$, and constant factors do not change nodal sets.
+
+For $p\in\Sph$ we fix an orthonormal basis $(e_1,e_2)$ of $T_p\Sph$ and write $\nabla f(p)$ and $\nabla^2f(p)$ for the gradient and the Riemannian Hessian in this basis. Let $M(p)$ be the $3\times D$ matrix with rows $Y(p),e_1Y(p),e_2Y(p)$. Then $U_\xi(p):=(f_\xi(p),\nabla f_\xi(p))=M(p)\xi$. Let $L_p:=\ker M(p)$ and let $C_0(\xi):=\{p:U_\xi(p)=0\}$ be the set of critical points of $f_\xi$ on its zero set. We define the discriminant and its parts by
+\begin{gather*}
+\Delta:=\{\xi:C_0(\xi)\ne\emptyset\},\qquad \Dsing:=\Delta\setminus\Dreg,\\
+\Dreg:=\{\xi\in\Delta:\ C_0(\xi)=\{p,-p\}\text{ for some }p\text{ with }\det\nabla^2f_\xi(p)\neq0\}.
+\end{gather*}
+For $\xi\notin\Delta$, the zero set $Z(f_\xi)$ is a finite disjoint union of smooth closed curves, and $N(\xi)$ denotes their number. On $\Delta$, which is Lebesgue-null (Lemma~\ref{lem:regular}), we set $N:=0$. Thus $N(f_n)$ has the law of $N(X)$.
+
+Let $X,\tilde X$ be independent $N(0,I_D)$ vectors and $X^t:=tX+\sqrt{1-t^2}\,\tilde X$ for $t\in[0,1]$. For $0\le t<1$ let $\gamma_t$ be the density of $(X,X^t)$ on $\R^D\times\R^D$, and put $\Phi(t):=\E[N(X)N(X^t)]$. For $p,q\in\Sph$ let
+\begin{equation}\label{eq:twopoint}
+A:=M(p)M(p)^T=\Cov U_X(p),\quad B:=M(p)M(q)^T=\Cov\big(U_X(p),U_X(q)\big),\quad S:=A-B^TA^{-1}B .
+\end{equation}
+$S$ is the conditional covariance of $U_X(q)$ given $U_X(p)$. By (F5) below, $\det S$ depends only on $\rho=d(p,q)$, and we write $s_n(\rho):=\det S$. The matrix $\Sigma_1:=\begin{pmatrix}A&B\\B^T&A\end{pmatrix}$ is the Gram matrix of the six rows of $M(p)$ and $M(q)$, and $\det\Sigma_1=\det A\cdot s_n(\rho)$. Condition \ND\ thus says that $s_n(\rho)>0$ for $0<\rho<\pi\nu$, i.e.\ that these six vectors are linearly independent whenever $q\neq\pm p$. This requires $D\ge6$, i.e.\ $n\ge3$.
+
+\smallskip
+\noindent\textbf{Standing facts.}
+
+\noindent(F1) $k(\rho):=P_n(\cos(\rho/\nu))$ satisfies $k(0)=1$, $k'(0)=0$ and $k''(0)=-P_n'(1)/\nu^2=-\frac12$. Hence $A=\diag(1,\frac12,\frac12)$ and $\det A=\frac14$; the off-diagonal entry $\Cov(e_1f,e_2f)(p)$ vanishes by the reflection that fixes $p$ and $e_1$.
+
+\noindent(F2) For $f\in\Hn$, $\tr\nabla^2f=\Delta f=-f$, so $\nabla^2f(p)=-\frac{f(p)}2I+\begin{pmatrix}a&b\\b&-a\end{pmatrix}$. For $f=f_X$, the pair $(a,b)$ is independent of $U_X(p)$ and has covariance $\sigma_n^2I_2$ with $\sigma_n^2=\frac18-\frac1{4\nu^2}\le\frac18$.
+
+\noindent(F3) $f(-x)=(-1)^nf(x)$ for $f\in\Hn$. Hence $Y(-x)=(-1)^nY(x)$, $C_0(\xi)=-C_0(\xi)$, $|K(\pm p,\pm q)|=|K(p,q)|$, and $d(p,-q)=\pi\nu-d(p,q)$.
+
+\noindent(F4) The eigenvalue $n(n+1)$ of $-\Delta_{\mathbb S^2}$ first occurs at position $n^2+1$. By Courant's theorem \cite[Ch.~VI, \S6]{CH53}, $f\in\Hn$ has at most $n^2+1$ nodal domains. Hence $0\le N\le n^2$ and $\Var N\le n^4$.
+
+\noindent(F5) For $R\in O(3)$, the maps $Y\circ R^{-1}$ and $Y$ have the same Gram kernel $K$. Hence there is $\varrho(R)\in O(D)$ with $f_\xi\circ R^{-1}=f_{\varrho(R)\xi}$. Consequently $N\circ\varrho(R)=N$, $\varrho(R)\Delta=\Delta$, the law of $X$ is $\varrho(R)$-invariant, and two-point quantities depend only on the distance. The representation $\varrho$ of $SO(3)$ on $\Hn$ is irreducible over $\R$.
+
+\noindent(F6) $Z(f_{\lambda\xi})=Z(f_\xi)$ for $\lambda\neq0$. Hence $N(\lambda\xi)=N(\xi)$ and $\lambda\Delta=\Delta$.
+
+\begin{proof}[Proof of (F2)]
+Rotations about the axis through $p$ preserve the law of $f_X$. Rotating the frame by an angle $\varphi$ fixes $f(p)$, multiplies $w:=e_1f(p)+ie_2f(p)$ by $e^{i\varphi}$, and multiplies $a+ib$ by $e^{2i\varphi}$. Hence $\E[(a+ib)f(p)]$, $\E[(a+ib)w]$, $\E[(a+ib)\bar w]$ and $\E[(a+ib)^2]$ are multiplied by $e^{2i\varphi}$, $e^{3i\varphi}$, $e^{i\varphi}$ and $e^{4i\varphi}$ respectively, so all four vanish. Thus $(a,b)$ is uncorrelated with, hence independent of, $U_X(p)$, and $\Cov(a,b)=\sigma_n^2I_2$ for some $\sigma_n^2$. To compute $\sigma_n^2$, integrate Bochner's formula $\frac12\Delta|\nabla g|^2=|\nabla^2g|^2+\langle\nabla g,\nabla\Delta g\rangle+\nu^{-2}|\nabla g|^2$ over $\Sph$ for $g\in\Hn$. This gives $\int|\nabla^2g|^2=(1-\nu^{-2})\int|\nabla g|^2=(1-\nu^{-2})\int g^2$. Apply it to $g=f_X$ and take expectations; by (F5), $\E|\nabla^2f_X(x)|^2$ does not depend on $x$, and $\E f_X(x)^2=1$, so $\E|\nabla^2f_X(p)|^2=1-\nu^{-2}$. Since $|\nabla^2f|^2=\frac{f^2}2+2(a^2+b^2)$, we get $\frac12+4\sigma_n^2=1-\nu^{-2}$.
+\end{proof}
+
+\section{The discriminant and the structure of $N$}\label{sec:bv}
+
+\begin{lemma}\label{lem:regular}
+\begin{enumerate}
+\item[(a)] $\Delta$ is closed and Lebesgue-null, and $\lambda\Delta=\Delta$ for $\lambda\ne0$.
+\item[(b)] Let $\xi_0\in\Dreg$ with $C_0(\xi_0)=\{\pm p_0\}$. There are an open set $\mathcal U\ni\xi_0$ and a smooth map $p:\mathcal U\to\Sph$ with $p(\xi_0)=p_0$ such that $p(\xi)$ is a non-degenerate critical point of $f_\xi$, the function $c(\xi):=f_\xi(p(\xi))$ has $\nabla c(\xi)=Y(p(\xi))$, a unit vector, and $\Delta\cap\mathcal U=\{c=0\}\subset\Dreg$. In particular, $\Dreg$ is a smooth hypersurface, relatively open in $\Delta$, with unit normal $\bv(\xi):=Y(p(\xi))$, and $\Dsing$ is closed. Shrinking $\mathcal U$, we may assume that $\mathcal U=\Psi((-\eps,\eps)\times W)$ for a ball $W\subset\R^{D-1}$ and a diffeomorphism $\Psi$ with $c(\Psi(\kappa,w))=\kappa$. Then $\mathcal U_\pm:=\{\pm c>0\}\cap\mathcal U$ are connected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The set $\mathcal W:=\{(p,\xi):M(p)\xi=0\}$ is closed in $\Sph\times\R^D$, so its projection $\Delta$ along the compact factor is closed. Since $M(p)$ has rank $3$ for every $p$ (F1), $\mathcal W$ is a smooth vector bundle of rank $D-3$ over $\Sph$, a manifold of dimension $D-1$. Its smooth image $\Delta$ is therefore Lebesgue-null. Homogeneity is (F6).
+
+(b) In a chart near $p_0$, the map $G(p,\xi):=\nabla f_\xi(p)$ has $\partial_pG(p_0,\xi_0)=\nabla^2f_{\xi_0}(p_0)$, which is invertible. By the implicit function theorem there are neighbourhoods $\mathcal V\ni p_0$ and $\mathcal U\ni\xi_0$ and a smooth $p:\mathcal U\to\mathcal V$ such that $p(\xi)$ is the unique critical point of $f_\xi$ in $\mathcal V$, and it is non-degenerate. By the chain rule, $\nabla c(\xi)=Y(p(\xi))+Dp(\xi)^T\nabla f_\xi(p(\xi))=Y(p(\xi))$, and $|Y(p)|^2=K(p,p)=1$. By (F3), $-p(\xi)$ is the unique critical point in $-\mathcal V$, and $f_\xi(-p(\xi))=\pm c(\xi)$. The function $|f_{\xi_0}|+|\nabla f_{\xi_0}|$ is positive on the compact set $\Sph\setminus(\mathcal V\cup-\mathcal V)$. Hence, after shrinking $\mathcal U$, no $f_\xi$ with $\xi\in\mathcal U$ has a critical point on its zero set outside $\mathcal V\cup-\mathcal V$. So $C_0(\xi)=\{\pm p(\xi)\}$ if $c(\xi)=0$ and $C_0(\xi)=\emptyset$ otherwise. Finally, $\Psi$ exists because $\nabla c\neq0$.
+\end{proof}
+
+\begin{lemma}[Area formula for $\Delta$]\label{lem:area}
+For every Borel function $g:\Sph\times\R^D\to[0,\infty]$,
+\begin{equation}\label{eq:area}
+\int_{\R^D}\sum_{p\in C_0(\xi)}g(p,\xi)\,d\Haus^{D-1}(\xi)=2\int_{\Sph}\int_{L_p}g(p,\xi)\,|\det\nabla^2f_\xi(p)|\,d\Haus^{D-3}(\xi)\,dA(p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $U\subset\Sph$ be open with a smooth orthonormal frame $(e_1,e_2)$ and a smooth orthonormal frame $(b_1,\dots,b_{D-3})$ of $L_p$. The latter is obtained by Gram--Schmidt from $\Pi_pb^0_j$, where $\Pi_p=I-M(p)^TA^{-1}M(p)$ depends smoothly on $p$. Define $F:U\times\R^{D-3}\to\R^D$ by $F(p,z):=\sum_jz_jb_j(p)$. Then $F(p,z)=\xi$ if and only if $p\in C_0(\xi)$ and $z$ is the coordinate vector of $\xi$ in $(b_j(p))$. Hence $\#F^{-1}(\xi)=\#(C_0(\xi)\cap U)$.
+
+We compute the Jacobian of $F$ at $(p,z)$. Put $\xi=F(p,z)\in L_p$ and, for $v\in T_p\Sph$, $w_v:=\partial_vF=\sum_jz_j\partial_vb_j(p)$. Differentiating the identities $\langle b_j,Y\rangle\equiv0$ and $\langle b_j,e_iY\rangle\equiv0$ gives
+\[
+\langle w_v,Y(p)\rangle=-\partial_vf_\xi(p)=0,\qquad\langle w_v,e_iY(p)\rangle=-\partial_v(e_if_\xi)(p)=-\nabla^2f_\xi(p)(v,e_i);
+\]
+the connection term drops out because $\nabla f_\xi(p)=0$. By (F1), $(\sqrt2e_1Y,\sqrt2e_2Y,Y,b_1,\dots,b_{D-3})$ is an orthonormal basis of $\R^D$. In this basis and the basis $(e_1,e_2,\partial_{z_1},\dots,\partial_{z_{D-3}})$ of the domain,
+\[
+DF=\begin{pmatrix}-\sqrt2\,\nabla^2f_\xi(p)&0\\0&0\\ *&I_{D-3}\end{pmatrix}.
+\]
+A Schur complement gives $\det(DF^TDF)=\det(2(\nabla^2f_\xi(p))^2)$, so $J_F=2|\det\nabla^2f_\xi(p)|$. The area formula \cite[Ch.~3]{EG92}, \cite[\S3.2]{Fed69}, applied with the integrand $g(p,F(p,z))$, gives \eqref{eq:area} over $U$, since $F(p,\cdot)$ is an isometry onto $L_p$. Summing over a countable Borel partition of $\Sph$ into such sets $U$ proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:area}
+(a) $\Haus^{D-1}(\Delta\cap B_R)=R^{D-1}\Haus^{D-1}(\Delta\cap B_1)<\infty$. (b) The set $\Ddeg:=\{\xi:\det\nabla^2f_\xi(p)=0\text{ for some }p\in C_0(\xi)\}$ is $\Haus^{D-1}$-null.
+\end{corollary}
+
+\begin{proof}
+(a) Take $g=\one_{B_R}(\xi)$ in \eqref{eq:area}. On $\Delta$ the sum is at least $1$, and $|\det\nabla^2f_\xi(p)|\le C_n|\xi|^2$. So the left side is at least $\Haus^{D-1}(\Delta\cap B_R)$, and the right side is at most $2\cdot4\pi\nu^2\cdot C_nR^2\cdot\omega_{D-3}R^{D-3}$. The scaling follows from (F6). (b) Take $g=\one\{\det\nabla^2f_\xi(p)=0\}$; the right side of \eqref{eq:area} vanishes.
+\end{proof}
+
+\begin{lemma}\label{lem:singular}
+If $n\ge3$ and \ND\ holds, then $\Haus^{D-1}(\Dsing)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi\in\Delta\setminus\Ddeg$. If $C_0(\xi)\subset\{p,-p\}$ for some $p$, then $C_0(\xi)=\{p,-p\}$ by (F3), so $\xi\in\Dreg$. Hence $\Dsing\subset\Ddeg\cup\pi_3(\mathcal W_2)$, where $\mathcal W_2:=\{(p,q,\xi):(p,q)\in\Omega,\ M(p)\xi=0=M(q)\xi\}$ and $\Omega:=\{(p,q):q\neq\pm p\}$. By \ND, the $6\times D$ matrix formed by $M(p)$ and $M(q)$ has rank $6$ on $\Omega$. So $\mathcal W_2$ is a vector bundle of rank $D-6$ over the $4$-manifold $\Omega$, a manifold of dimension $D-2$, and its smooth image $\pi_3(\mathcal W_2)$ is $\Haus^{D-1}$-null. Combine this with Corollary~\ref{cor:area}(b).
+\end{proof}
+
+We use the following standard isotopy lemma; we include the short proof.
+
+\begin{lemma}[Isotopy]\label{lem:isotopy}
+Let $M$ be a compact smooth surface, possibly with boundary, let $I\subset\R$ be an open interval and $F\in C^\infty(M\times I)$. Assume that for every $s\in I$, $0$ is a regular value of $F_s:=F(\cdot,s)$ and of $F_s|_{\partial M}$. Fix $s_0\in I$. Then there are diffeomorphisms $\phi_s$ of $M$, $s\in I$, depending continuously on $s$, with $\phi_{s_0}=\mathrm{id}$, $\phi_s(\partial M)=\partial M$ and $\phi_s(Z(F_{s_0}))=Z(F_s)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal Z:=F^{-1}(0)$. Fix a Riemannian metric on $M$. We construct a smooth time-dependent vector field $W(\cdot,s)$ on $M$, tangent to $\partial M$, such that $h:=\partial_sF+dF_s(W)$ vanishes on $\mathcal Z$. Near a point $(x_0,s_1)\in\mathcal Z$ with $x_0\in\operatorname{int}M$ we have $\nabla F_s\ne0$, and we take $W=-\partial_sF\,\nabla F_s/|\nabla F_s|^2$. Near a point $(x_0,s_1)\in\mathcal Z$ with $x_0\in\partial M$, take a boundary chart $(x_1,x_2)$ with $M=\{x_2\ge0\}$. Regularity of $F_{s_1}|_{\partial M}$ gives $\partial_{x_1}F\ne0$ nearby, and we take $W=-(\partial_sF/\partial_{x_1}F)\,\partial_{x_1}$. Near points outside the closed set $\mathcal Z$ take $W=0$. Both requirements are preserved by convex combinations, so a partition of unity produces $W$. Since $M$ is compact and $W$ is tangent to $\partial M$, the equation $\dot x=W(x,s)$ has solutions for all $s\in I$ that stay in $M$; let $\phi_s(x)$ be the solution with $\phi_{s_0}(x)=x$. Then $\phi_s$ is a diffeomorphism of $M$ preserving $\partial M$. Let $x\in Z(F_{s_0})$ and $u(s):=F(\phi_s(x),s)$, so that $u'(s)=h(\phi_s(x),s)$ and $u(s_0)=0$. The set $\{s:u(s)=0\}$ is closed. It is also open: if $u(s_1)=0$, then $F$ is a submersion near $(\phi_{s_1}(x),s_1)$, so it can be used as a coordinate there, and by Hadamard's lemma $h=rF$ locally with $r$ smooth. Hence $u'=r(\phi_s(x),s)\,u$ near $s_1$, and $u\equiv0$ there. Thus $\phi_s(Z(F_{s_0}))\subset Z(F_s)$. The same argument for the inverse flow gives equality.
+\end{proof}
+
+\begin{lemma}[Constancy and jumps]\label{lem:jump}
+\begin{enumerate}
+\item[(a)] $N$ is locally constant on $\R^D\setminus\Delta$.
+\item[(b)] Let $\xi_0\in\Dreg$ and let $\mathcal U,c,\mathcal U_\pm$ be as in Lemma~\ref{lem:regular}. Then $N$ equals a constant $N_\pm$ on $\mathcal U_\pm$, and $J(\xi_0):=N_+-N_-$ satisfies $|J(\xi_0)|\le2$. Replacing $p(\xi)$ by $-p(\xi)$ multiplies both $\bv$ and $J$ by $(-1)^n$, so $J\bv$ is well defined on $\Dreg$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $B\subset\R^D\setminus\Delta$ be a ball and $\xi_0,\xi_1\in B$. Apply Lemma~\ref{lem:isotopy} with $M=\Sph$ and $F(x,s)=f_{\xi_0+s(\xi_1-\xi_0)}(x)$, for $s$ in an open interval containing $[0,1]$ on which the segment stays in $B$. This shows that $Z(f_{\xi_0})$ and $Z(f_{\xi_1})$ are diffeomorphic.
+
+(b) Constancy on the connected open sets $\mathcal U_\pm\subset\R^D\setminus\Delta$ follows from (a). Let $\bv_0:=Y(p_0)$, $k_0:=f_{\bv_0}=K(p_0,\cdot)$ and $f_\kappa:=f_{\xi_0+\kappa\bv_0}=f_{\xi_0}+\kappa k_0$. Since $c(\xi_0+\kappa\bv_0)=\kappa+o(\kappa)$, we have $N_\pm=N(f_{\pm\kappa})$ for small $\kappa>0$.
+
+\emph{Step 1 (local model).} Since $k_0(\pm p_0)=(\pm1)^n$, we have $|k_0|\ge\frac12$ near $\pm p_0$, and there $Z(f_\kappa)=\{g=-\kappa\}$ with $g:=f_{\xi_0}/k_0$. Note that $g(-x)=g(x)$ by (F3). At $p_0$, $g$ vanishes to second order and $\nabla^2g(p_0)=\nabla^2f_{\xi_0}(p_0)/k_0(p_0)$. This matrix is traceless (F2 with $f(p_0)=0$) and non-degenerate, hence indefinite. By the Morse lemma \cite[Lemma~2.2]{Mil63} there are coordinates near $p_0$ with $g=x_1^2-x_2^2$; transporting them by the antipodal map gives such coordinates near $-p_0$. Let $E_+$ be the closed disc $\{x_1^2+x_2^2\le\delta^2\}$ in these coordinates and $E_-:=-E_+$, with $\delta$ small so that $E_+\cap E_-=\emptyset$. For $0<|\kappa|<\delta^2/2$, $Z(f_\kappa)\cap E_\pm$ consists of two disjoint arcs (branches of the hyperbola $x_1^2-x_2^2=-\kappa$). They meet $\partial E_+$ transversally at the four points $(\pm a(\kappa),\pm b(\kappa))$, with $a=\sqrt{(\delta^2-\kappa)/2}$ and $b=\sqrt{(\delta^2+\kappa)/2}$, and $\partial E_-$ at their antipodes. These eight points depend continuously on $\kappa\in(-\delta^2/2,\delta^2/2)$ and stay distinct. For $\kappa>0$ the arcs in $E_+$ join the two points with $x_2>0$ and the two with $x_2<0$; for $\kappa<0$ they join the two points with $x_1>0$ and the two with $x_1<0$.
+
+\emph{Step 2 (outside).} Let $M':=\Sph\setminus\operatorname{int}(E_+\cup E_-)$, a compact surface with boundary. There is $\kappa_0\in(0,\delta^2/2)$ such that $\nabla f_\kappa\ne0$ on $Z(f_\kappa)\cap M'$ for $|\kappa|<\kappa_0$. Otherwise a limit point would lie in $C_0(\xi_0)\cap M'=\emptyset$. By Step 1, $0$ is also a regular value of $f_\kappa|_{\partial M'}$. Lemma~\ref{lem:isotopy}, applied to $F(x,\kappa)=f_\kappa(x)$ on $M'\times(-\kappa_0,\kappa_0)$, gives diffeomorphisms $\phi_\kappa$ of $M'$ with $\phi_\kappa(Z(f_0)\cap M')=Z(f_\kappa)\cap M'$. For each endpoint $e$ of $Z(f_0)\cap M'$, the path $\kappa\mapsto\phi_\kappa(e)$ is continuous and lies in the endpoint set of $Z(f_\kappa)\cap M'$. That set consists of the eight distinct continuous curves of Step 1, so $\phi_\kappa$ maps each endpoint to its continuation. Hence two quantities do not depend on $\kappa\in(-\kappa_0,\kappa_0)$: the pairing $P_{\mathrm{out}}$ of the eight endpoints by arcs of $Z(f_\kappa)\cap M'$, and the number $c_{\mathrm{out}}$ of closed components of $Z(f_\kappa)$ contained in $\operatorname{int}M'$.
+
+\emph{Step 3 (count).} For $0<|\kappa|<\kappa_0$ we have $N(f_\kappa)=c_{\mathrm{out}}+\cyc(G_\kappa)$, where $G_\kappa$ is the $2$-regular multigraph on the eight endpoints with edge set $P_{\mathrm{out}}\cup P_{\mathrm{in}}(\kappa)$, and $P_{\mathrm{in}}(\kappa)$ is the pairing by the inner arcs. The latter depends only on the sign of $\kappa$. Replacing two edges on four vertices $u_1,\dots,u_4$ by another perfect matching of $\{u_1,\dots,u_4\}$ changes the number of cycles by at most one. Indeed, deleting the two edges leaves the untouched cycles together with two paths whose endpoint set is $\{u_1,\dots,u_4\}$, and any perfect matching closes these into one or two cycles. Passing from $\kappa<0$ to $\kappa>0$ changes $P_{\mathrm{in}}$ in $E_+$ and in $E_-$, so $|N_+-N_-|\le2$. The sign rule follows from $Y(-p)=(-1)^nY(p)$ and $f_\xi(-p)=(-1)^nf_\xi(p)$.
+\end{proof}
+
+\begin{remark}
+In fact $J\in\{-2,0,2\}$: on the sphere, each of the two simultaneous surgeries changes the number of components by exactly one, because every closed curve separates. We do not use this.
+\end{remark}
+
+\begin{lemma}[$N$ has bounded variation]\label{lem:bv}
+Let $n\ge3$ and assume \ND. Then $N\in BV_{\mathrm{loc}}(\R^D)$, its distributional gradient is $\nabla N=J\bv\,\Haus^{D-1}\llcorner\Dreg$, and $|\nabla N|(B_R)\le2\Haus^{D-1}(\Delta\cap B_R)\le C_nR^{D-1}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 (away from $\Dsing$).} Let $\psi\in C^1_c(\R^D\setminus\Dsing;\R^D)$. Cover $\supp\psi$ by finitely many balls in $\R^D\setminus\Delta$, on which $N$ is constant, and boxes $\mathcal U$ as in Lemma~\ref{lem:regular}, and use a subordinate partition of unity. Let $\psi$ be supported in a box $\mathcal U$. The outer normals of $\mathcal U_\pm$ along $\Delta\cap\mathcal U$ are $\mp\bv$, so the Gauss--Green theorem gives
+\[
+\int N\,\mathrm{div}\,\psi=N_+\int_{\mathcal U_+}\mathrm{div}\,\psi+N_-\int_{\mathcal U_-}\mathrm{div}\,\psi=-\int_{\Delta\cap\mathcal U}J\langle\psi,\bv\rangle\,d\Haus^{D-1}.
+\]
+Summing, $\int N\,\mathrm{div}\,\psi=-\int_{\Dreg}J\langle\psi,\bv\rangle\,d\Haus^{D-1}$.
+
+\emph{Step 2 (removing $\Dsing$).} Let $\psi\in C^1_c(B_R;\R^D)$. The set $K_s:=\Dsing\cap\overline{B_R}$ is compact and, by Lemma~\ref{lem:singular}, $\Haus^{D-1}$-null. Given $\delta\in(0,1)$, cover $K_s$ by finitely many balls $B(x_i,r_i)$ meeting $K_s$, with $r_i<\delta$ and $\sum r_i^{D-1}<\delta$. Take $\chi_i\in C^\infty_c(B(x_i,2r_i))$ with $0\le\chi_i\le1$, $\chi_i=1$ on $B(x_i,r_i)$ and $|\nabla\chi_i|\le2/r_i$, and put $\varphi_\delta:=1-\prod_i(1-\chi_i)$. Then $0\le\varphi_\delta\le1$, $\varphi_\delta=1$ near $K_s$, $\supp\varphi_\delta\subset\{\dist(\cdot,K_s)<3\delta\}$, and $\int|\nabla\varphi_\delta|\le\sum_i(2/r_i)\omega_D(2r_i)^D\le2^{D+1}\omega_D\delta$. Step 1 applied to $(1-\varphi_\delta)\psi$ gives
+\[
+\int N(1-\varphi_\delta)\,\mathrm{div}\,\psi-\int N\langle\nabla\varphi_\delta,\psi\rangle=-\int_{\Dreg}J(1-\varphi_\delta)\langle\psi,\bv\rangle\,d\Haus^{D-1}.
+\]
+Let $\delta\to0$. The second term is at most $n^2\|\psi\|_\infty2^{D+1}\omega_D\delta$. Also $\varphi_\delta\to0$ pointwise off $K_s$, $K_s$ is Lebesgue-null and disjoint from $\Dreg$, $|J|\le2$, and $\Haus^{D-1}(\Delta\cap B_R)<\infty$. Dominated convergence on both sides gives $\int N\,\mathrm{div}\,\psi=-\int_{\Dreg}J\langle\psi,\bv\rangle\,d\Haus^{D-1}$. The mass bound follows from $|J|\le2$ and Corollary~\ref{cor:area}.
+\end{proof}
+
+\section{The variance identity}\label{sec:identity}
+
+\begin{theorem}\label{thm:identity}
+Let $n\ge3$ and assume \ND. Then $\Phi\in C([0,1])\cap C^1((0,1))$, $\Phi(0)=(\E N)^2$, $\Phi(1)=\E N^2$, and for $0<t<1$
+\begin{equation}\label{eq:identity}
+\Phi'(t)=\iint_{\Dreg\times\Dreg}J(\xi)J(\eta)\,K\big(p(\xi),p(\eta)\big)\,\gamma_t(\xi,\eta)\,d\Haus^{D-1}(\xi)\,d\Haus^{D-1}(\eta).
+\end{equation}
+The integrand does not depend on the choice of $p(\xi)\in C_0(\xi)$, since $J(\xi)J(\eta)K(p(\xi),p(\eta))=\langle J\bv(\xi),J\bv(\eta)\rangle$. Moreover, $\Var N=\int_0^1\Phi'(t)\,dt$.
+\end{theorem}
+
+\begin{proof}
+\emph{Continuity.} As $t\to t_0$, $(X,X^t)\to(X,X^{t_0})$ surely. Since $X^{t_0}\sim N(0,I_D)$, it avoids the closed null set $\Delta$ almost surely, and $N$ is locally constant off $\Delta$. As $|N|\le n^2$, dominated convergence gives continuity of $\Phi$ on $[0,1]$.
+
+\emph{Heat equation.} We have $\gamma_t(x,y)=\prod_{i=1}^Dg_t(x_i,y_i)$ with $g_t(a,b)=(2\pi\sqrt{1-t^2})^{-1}\exp\big(-\frac{a^2-2tab+b^2}{2(1-t^2)}\big)$. A direct computation gives $\partial_tg_t=\partial_a\partial_bg_t$, hence $\partial_t\gamma_t=\sum_{i=1}^D\partial_{x_i}\partial_{y_i}\gamma_t$. The exponent of $\gamma_t$ is at least $\frac{|x|^2+|y|^2}{2(1+t)}\ge\frac{|x|^2+|y|^2}4$. Hence, for $t$ in a compact subinterval of $(0,1)$, all derivatives of $\gamma_t$ used below are bounded by $C(1+|x|+|y|)^4e^{-(|x|^2+|y|^2)/4}$. Differentiation under the integral sign is therefore justified, and $\Phi'(t)=\sum_i\iint N(x)N(y)\,\partial_{x_i}\partial_{y_i}\gamma_t\,dx\,dy$.
+
+\emph{Integration by parts.} Fix $y$ and put $h(x):=\partial_{y_i}\gamma_t(x,y)$. Let $\chi_R:=\chi(\cdot/R)$ with $\chi\in C^\infty_c$ equal to $1$ on $B_1$. Lemma~\ref{lem:bv} applied to $\chi_Rh\,e_i$ gives $\int N\partial_{x_i}(\chi_Rh)=-\int_{\Dreg}\chi_RhJ\bv_i\,d\Haus^{D-1}$. Let $R\to\infty$, using $|N|\le n^2$, the Gaussian decay of $h$ and $\nabla h$, and $|\nabla N|(B_R)\le C_nR^{D-1}$. This gives $\int N\partial_{x_i}h\,dx=-\int_{\Dreg}J\bv_ih\,d\Haus^{D-1}$. The function $(\xi,y)\mapsto|\partial_{y_i}\gamma_t(\xi,y)|$ is integrable for $\Haus^{D-1}\llcorner\Delta\otimes dy$, by the same bounds. Fubini's theorem and the same integration by parts in $y$ yield \eqref{eq:identity}, because $\langle\bv(\xi),\bv(\eta)\rangle=\langle Y(p(\xi)),Y(p(\eta))\rangle=K(p(\xi),p(\eta))$.
+
+\emph{Variance.} By Mehler's formula (see e.g.\ \cite{Jan97}), $\Phi(t)=\sum_{k\ge0}t^k\|\Pi_kN\|^2_{L^2(\gamma_D)}$, where $\Pi_k$ is the projection onto the $k$-th Wiener chaos. So $\Phi'\ge0$ on $(0,1)$. By monotone convergence and continuity, $\int_0^1\Phi'=\lim_{a\downarrow0,\,b\uparrow1}(\Phi(b)-\Phi(a))=\Phi(1)-\Phi(0)=\Var N$.
+\end{proof}
+
+\begin{remark}
+For smooth $F$ with suitable growth, the same computation gives the classical identity
+\[
+\Var F(X)=\int_0^1\E\langle\nabla F(X),\nabla F(X^t)\rangle\,dt
+\]
+(see \cite{HPA95,Cha14}). Identity \eqref{eq:identity} is its counterpart for the function $N$ of bounded variation, with $\nabla N=J\bv\,\Haus^{D-1}\llcorner\Dreg$. The planar analogue is \cite[Theorem~2]{BMM25}, where the signs $J(\xi)J(\eta)$ appear as the signs of the four pivotal measures. The integrand in \eqref{eq:identity} changes sign, although $\Phi'\ge0$.
+\end{remark}
+
+The following statement is not needed for Theorem~\ref{thm:main}. The vanishing of the second chaos is known: it follows from \cite[Corollary~2.18]{GMPPS25}, applied to the irreducible action of $SO(3)$ on $\Hn$ and the invariant, $0$-homogeneous function $N$. We include the short proof for completeness.
+
+\begin{proposition}\label{prop:chaos}
+For every $n\ge1$, $\Pi_kN=0$ for all odd $k$ and for $k=2$. Hence $\Var N=\sum_{k\ge4\text{ even}}\|\Pi_kN\|^2$ and $\Phi(t)=(\E N)^2+\sum_{k\ge4\text{ even}}t^k\|\Pi_kN\|^2$.
+\end{proposition}
+
+\begin{proof}
+$N$ is bounded and even by (F4) and (F6), and Hermite polynomials satisfy $H_\alpha(-x)=(-1)^{|\alpha|}H_\alpha(x)$; so $\Pi_kN=0$ for odd $k$. Next, $\Pi_2N(x)=\frac12\sum_{i,j}m_{ij}(x_ix_j-\delta_{ij})$ with $m:=\E[N(X)(XX^T-I)]$. Substituting $X\mapsto\varrho(R)X$ and using (F5) gives $m=\varrho(R)m\varrho(R)^T$. Each eigenspace of the symmetric matrix $m$ is therefore $\varrho$-invariant, so $m=cI$ by irreducibility. Finally, $\tr m=\E[N(X)(|X|^2-D)]=0$, because $N(X)=N(X/|X|)$ by (F6), $X/|X|$ is independent of $|X|$, and $\E|X|^2=D$.
+\end{proof}
+
+\section{The two-point bound and proof of Theorem~\ref{thm:main}(iii)}\label{sec:twopoint}
+
+\begin{lemma}\label{lem:disint}
+Let $W\sim N(0,\Gamma)$ on $\R^m$ with $\Gamma>0$ and density $\gamma_W$, let $T:\R^m\to\R^k$ be linear and onto, and let $\varphi\ge0$ be Borel. Then $\int_{\ker T}\varphi\,\gamma_W\,d\Haus^{m-k}=\sqrt{\det TT^*}\,p_{TW}(0)\,\E[\varphi(W)\mid TW=0]$, where $p_{TW}$ is the density of $TW$ and the conditional expectation is the Gaussian regression version.
+\end{lemma}
+
+\begin{proof}
+The coarea formula for the linear map $T$, whose Jacobian is $\sqrt{\det TT^*}$, gives for Borel sets $\mathcal B\subset\R^k$
+\[
+\sqrt{\det TT^*}\;\E[\varphi(W)\one_{\mathcal B}(TW)]=\int_{\mathcal B}\int_{T^{-1}(y)}\varphi\,\gamma_W\,d\Haus^{m-k}\,dy .
+\]
+Comparing with $\int_{\mathcal B}p_{TW}(y)\E[\varphi(W)|TW=y]\,dy$ yields the identity for almost every $y$. For bounded continuous $\varphi$ both sides are continuous in $y$, so it holds at $y=0$. A monotone class argument extends it to all Borel $\varphi\ge0$.
+\end{proof}
+
+\begin{proposition}\label{prop:twopoint}
+Let $n\ge3$, assume \ND, and let $0<t<1$. Then
+\[
+\iint_{\Dreg^2}|K(p(\xi),p(\eta))|\,\gamma_t(\xi,\eta)\,d\Haus^{D-1}(\xi)\,d\Haus^{D-1}(\eta)=\frac14\iint_{\Sph^2}|K(p,q)|\,p_t(p,q)\,dA(p)\,dA(q),
+\]
+where $\Sigma_t:=\Cov\big(U_X(p),U_{X^t}(q)\big)=\begin{pmatrix}A&tB\\tB^T&A\end{pmatrix}$ and
+\[
+p_t(p,q):=(2\pi)^{-3}(\det\Sigma_t)^{-1/2}\,\E\Big[|\det\nabla^2f_X(p)|\,|\det\nabla^2f_{X^t}(q)|\ \Big|\ U_X(p)=0,\ U_{X^t}(q)=0\Big].
+\]
+Here $\Sigma_t=t\Sigma_1+(1-t)(A\oplus A)$ is positive definite, even when $q=\pm p$.
+\end{proposition}
+
+\noindent The function $p_t$ is the two-point Kac--Rice density (cf.\ \cite{AT07}) of pairs consisting of a critical point of $f_X$ on its zero set and a critical point of $f_{X^t}$ on its zero set.
+
+\begin{proof}
+On $\Dreg$ we have $C_0(\xi)=\{\pm p(\xi)\}$, and $|K|$ is invariant under $p\mapsto-p$ by (F3). Hence
+\[
+\sum_{p\in C_0(\xi)}\sum_{q\in C_0(\eta)}|K(p,q)|=4\,|K(p(\xi),p(\eta))|\qquad(\xi,\eta\in\Dreg).
+\]
+Since $\Dsing$ is $\Haus^{D-1}$-null (Lemma~\ref{lem:singular}), the left side of the claimed identity equals $\frac14\iint\sum_{C_0(\xi)}\sum_{C_0(\eta)}|K|\,\gamma_t$. Apply \eqref{eq:area} in $\xi$ and then in $\eta$ (Tonelli); this produces a factor $4$. Then apply Lemma~\ref{lem:disint} with $W=(X,X^t)$ and $T=M(p)\oplus M(q)$. Here $\ker T=L_p\times L_q$, $\sqrt{\det TT^*}=\det A=\frac14$, $TW=(U_X(p),U_{X^t}(q))$ and $p_{TW}(0)=(2\pi)^{-3}(\det\Sigma_t)^{-1/2}$. The total constant is $\frac14\cdot4\cdot\frac14=\frac14$.
+\end{proof}
+
+\begin{lemma}\label{lem:hessian}
+For all $p,q$ and $t\in(0,1)$, the conditional expectation in $p_t$ is at most $8\sigma_n^4\le\frac18$.
+\end{lemma}
+
+\begin{proof}
+On $\{U_X(p)=0\}$, (F2) gives $\nabla^2f_X(p)=\begin{pmatrix}a&b\\b&-a\end{pmatrix}$ and $|\det\nabla^2f_X(p)|=a^2+b^2$. The same holds for $X^t$ at $q$, with a pair $(a',b')$. Conditionally on the six-dimensional vector $(U_X(p),U_{X^t}(q))$ being $0$, the vector $(a,b,a',b')$ is centred Gaussian. The conditional covariance of $(a,b)$ is dominated by the unconditional one, $\sigma_n^2I$, and likewise for $(a',b')$, since $X^t\sim N(0,I_D)$. For a centred Gaussian $Z\in\R^2$ with covariance $C\le\sigma^2I$ we have $\E|Z|^4=(\tr C)^2+2\tr C^2\le8\sigma^4$. The Cauchy--Schwarz inequality and $\sigma_n^2\le\frac18$ finish the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:time}
+For $q\neq\pm p$ with $s=s_n(d(p,q))>0$, we have $\int_0^1(\det\Sigma_t)^{-1/2}\,dt\le(\det A)^{-5/6}s^{-1/6}=2^{5/3}s^{-1/6}$.
+\end{lemma}
+
+\begin{proof}
+By the Schur complement, $\det\Sigma_t=\det A\cdot\det(A-t^2B^TA^{-1}B)=\det A\cdot\det\big((1-t^2)A+t^2S\big)$. Minkowski's determinant inequality $\det(P+Q)^{1/3}\ge(\det P)^{1/3}+(\det Q)^{1/3}$ holds for $3\times3$ matrices $P>0$, $Q\ge0$. (Write $\det(P+Q)=\det P\prod_i(1+\mu_i)$, with $\mu_i\ge0$ the eigenvalues of $P^{-1/2}QP^{-1/2}$, and use $\prod_i(1+\mu_i)^{1/3}\ge1+\prod_i\mu_i^{1/3}$, which follows from H\"older's inequality.) It gives $\det((1-t^2)A+t^2S)\ge((1-t^2)\alpha+t^2\beta)^3$ with $\alpha:=(\det A)^{1/3}$ and $\beta:=s^{1/3}$. Since $\frac{d}{dt}\frac{t}{\alpha\sqrt{\alpha+(\beta-\alpha)t^2}}=(\alpha+(\beta-\alpha)t^2)^{-3/2}$, we get $\int_0^1((1-t^2)\alpha+t^2\beta)^{-3/2}dt=\frac1{\alpha\sqrt\beta}$. Hence the integral is at most $(\det A)^{-1/2}\alpha^{-1}\beta^{-1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(iii), assuming Section~\ref{sec:nondeg}]
+Let $n\ge3$ satisfy \ND. By Theorem~\ref{thm:identity}, $|J|\le2$, Proposition~\ref{prop:twopoint}, Lemma~\ref{lem:hessian}, Tonelli's theorem and Lemma~\ref{lem:time},
+\begin{align*}
+\Var N&\le\int_0^1|\Phi'(t)|\,dt\le4\int_0^1\!\!\iint_{\Dreg^2}|K|\,\gamma_t=\int_0^1\!\!\iint_{\Sph^2}|K|\,p_t\\
+&\le\frac{1}{8(2\pi)^3}\iint_{\Sph^2}|K(p,q)|\int_0^1(\det\Sigma_t)^{-1/2}\,dt\,dA(p)\,dA(q)\le\frac{2^{5/3}}{64\pi^3}\iint_{\Sph^2}|K|\,s_n^{-1/6}\,dA\,dA .
+\end{align*}
+Since $\iint F(d(p,q))\,dA(p)\,dA(q)=8\pi^2\nu^4\int_0^\pi F(\nu\theta)\sin\theta\,d\theta$, the right side equals $V(n)$. As for finiteness: near $\rho=0$ we have $s_n(\rho)\ge c_1\rho^{10}$ (Corollary~\ref{cor:near}, valid for every $n\ge3$), so the integrand is $O(\theta^{-2/3})$. Near $\rho=\pi\nu$ the same holds by the symmetry $s_n(\pi\nu-\rho)=s_n(\rho)$. In between, $s_n$ is continuous and positive by \ND. The statement about $n_0$ is Proposition~\ref{prop:uniform}.
+\end{proof}
+
+\section{Uniform non-degeneracy of the two-point covariance}\label{sec:nondeg}
+
+Let $0<\rho<\pi\nu$ and $\theta:=\rho/\nu$. Let $\gamma$ be the unit-speed great circle through $p=\gamma(0)$ and $q=\gamma(\rho)$. At both points we take $e_1:=\dot\gamma$ and $e_2:=$ the unit normal of the plane of $\gamma$.
+
+\begin{lemma}\label{lem:structure}
+\begin{enumerate}
+\item[(a)] $B=\begin{pmatrix}k&k'&0\\-k'&-k''&0\\0&0&\tilde q\end{pmatrix}$, where $k=k(\rho)$ and $\tilde q:=P_n'(\cos\theta)/\nu^2=-k'(\rho)/(\nu\sin\theta)$.
+\item[(b)] $s_n(\rho)=\det G_4(\rho)\,(1-g(\theta)^2)$, where $G_4(\rho):=\Cov\big(f(p),e_1f(p),f(q),e_1f(q)\big)$ and $g(\theta):=2\tilde q=P_n'(\cos\theta)/P_n'(1)$.
+\item[(c)] $s_n(\pi\nu-\rho)=s_n(\rho)$ and $0\le s_n\le\det A=\frac14$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Cov(f(\gamma(a)),f(\gamma(b)))=k(b-a)$ gives the upper-left block. The reflection in the plane of $\gamma$ preserves the law, fixes $p$, $q$ and $e_1$, and reverses $e_2$, so the mixed $e_2$-entries vanish. On the unit sphere, with $m$ the unit normal, $\partial_\eps\partial_\delta P_n\big(\langle\hat p\cos\eps+m\sin\eps,\hat q\cos\delta+m\sin\delta\rangle\big)|_{\eps=\delta=0}=P_n'(\cos\theta)$; rescaling to radius $\nu$ divides this by $\nu^2$. Also $k'(\rho)=-\nu^{-1}\sin\theta\,P_n'(\cos\theta)$. (b) After reordering, the covariance of the six-dimensional vector is $G_4\oplus G_2$ with $G_2=\begin{pmatrix}1/2&\tilde q\\\tilde q&1/2\end{pmatrix}$. So $\det A\cdot s_n=\det G_4\det G_2$, and $\det G_2/\det A=1-4\tilde q^2$; also $P_n'(1)=\nu^2/2$. (c) The antipodal map is an isometry with $f\circ(-\mathrm{id})=(-1)^nf$, and $d(p,-q)=\pi\nu-\rho$. Finally $0\le S\le A$.
+\end{proof}
+
+\begin{lemma}[Odd block]\label{lem:odd}
+For $n\ge3$ and $0<\rho\le\sqrt6$: $1-g(\rho/\nu)^2\ge\rho^2/21$.
+\end{lemma}
+
+\begin{proof}
+We use the Gegenbauer polynomials $C^\lambda_m$ and the facts $P_n'=C^{3/2}_{n-1}$, $\frac d{dx}C^\lambda_m=2\lambda C^{\lambda+1}_{m-1}$, $C^\lambda_m(1)=\binom{m+2\lambda-1}m$, and $|C^\lambda_m|\le C^\lambda_m(1)$ on $[-1,1]$ for $\lambda>0$ \cite[\S4.7 and Theorem~7.33.1]{Sz75}. With $h(\theta):=C^{5/2}_{n-2}(\cos\theta)/C^{5/2}_{n-2}(1)$ they give
+\[
+g'(\theta)=-\tfrac{\nu^2-2}4\sin\theta\,h(\theta),\qquad|h'(\theta)|\le\tfrac{\nu^2-6}6\sin\theta,\qquad|h|\le1 .
+\]
+Hence $h\ge1-\frac{\nu^2}6\cdot\frac{\theta^2}2=1-\frac{\rho^2}{12}\ge\frac12$, and
+\[
+1-g(\theta)\ge\tfrac{\nu^2-2}8(1-\cos\theta)\ge\tfrac{\nu^2-2}8\cdot\tfrac{\theta^2}2\cdot\tfrac{23}{24}\ge\tfrac{115}{2304}\rho^2 .
+\]
+Here we used $1-\cos\theta\ge\frac{\theta^2}2(1-\frac{\theta^2}{12})$, $\theta^2\le6/\nu^2\le\frac12$ and $(\nu^2-2)/\nu^2\ge\frac56$ for $\nu^2\ge12$. Also $g\ge1-\frac{\nu^2}4\cdot\frac{\theta^2}2=1-\frac{\rho^2}8\ge\frac14$. Therefore $1-g^2=(1-g)(1+g)\ge\frac{115}{2304}\cdot\frac54\rho^2\ge\rho^2/21$.
+\end{proof}
+
+\begin{lemma}[The great-circle process]\label{lem:spectral}
+\begin{enumerate}
+\item[(a)] The process $\mathsf X(r):=f_X(\gamma(r))$ is stationary with covariance $k(r)=\sum_{j=0}^nw_j\cos(\lambda_jr)$, where $w_j=a_ja_{n-j}>0$, $\sum_jw_j=1$, $\lambda_j=(n-2j)/\nu\in(-1,1)$ and $a_j=\binom{2j}j4^{-j}$.
+\item[(b)] The spectral moments $m_{2i}:=\sum_jw_j\lambda_j^{2i}=(-1)^ik^{(2i)}(0)$ are $m_0=1$, $m_2=\frac12$, $m_4=\frac{3\lambda-2}{8\lambda}$ and $m_6=\frac{5\lambda^2-10\lambda+8}{16\lambda^2}$, where $\lambda:=\nu^2$; moreover $m_{2i}\le m_2$ for $i\ge1$.
+\item[(c)] $D_4(n):=\det\Cov(\mathsf X,\mathsf X',\mathsf X'',\mathsf X''')(0)=(m_0m_4-m_2^2)(m_2m_6-m_4^2)=\frac{(\lambda-2)^2(\lambda-6)}{512\lambda^3}$. It increases with $n$, and $D_4(3)=\frac{25}{36864}=(\frac5{192})^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $P_n(\cos\theta)$ is the coefficient of $z^n$ in $(1-ze^{i\theta})^{-1/2}(1-ze^{-i\theta})^{-1/2}=\sum_{j,l}a_ja_lz^{j+l}e^{i(j-l)\theta}$. (b) Write $P_n(\cos\theta)=\sum_i\alpha_i\theta^{2i}$ and insert this into $P''+\cot\theta\,P'+\lambda P=0$. Comparing the coefficients of $\theta^0,\theta^2,\theta^4$ gives $\alpha_1=-\frac\lambda4$, $\alpha_2=\frac{\lambda(3\lambda-2)}{192}$ and $\alpha_3=-\frac{\lambda(5\lambda^2-10\lambda+8)}{11520}$. Then $m_{2i}=(-1)^i(2i)!\,\alpha_i\lambda^{-i}$, and $m_{2i}\le m_2$ because $|\lambda_j|<1$. (c) The $4\times4$ covariance matrix has a checkerboard structure: it splits into the blocks indexed by $\{0,2\}$ and $\{1,3\}$. The logarithmic derivative of $D_4$ in $\lambda$ is $\frac2{\lambda-2}+\frac1{\lambda-6}-\frac3\lambda>0$.
+\end{proof}
+
+\begin{lemma}[Even block near the diagonal]\label{lem:even}
+For $n\ge3$ and $0<\rho\le\rho_1:=0.0441$: $\det G_4(\rho)\ge\rho^8D_4(n)/576$.
+\end{lemma}
+
+\begin{proof}
+Consider the divided differences
+\[
+\psi(\rho)=(\psi_0,\psi_1,\psi_2,\psi_3):=\big(\mathsf X[0],\,\mathsf X[0,0],\,\mathsf X[0,0,\rho],\,\mathsf X[0,0,\rho,\rho]\big).
+\]
+The linear map $(\mathsf X(0),\mathsf X'(0),\mathsf X(\rho),\mathsf X'(\rho))\mapsto\psi$ is triangular with determinant $\rho^{-4}$. Hence $\det G_4=\rho^8V(\rho)^2$, where $V(\rho):=(\det\Cov\psi(\rho))^{1/2}$ is the volume of the parallelepiped spanned by $\psi_0,\dots,\psi_3$ in $L^2$. As $\rho\to0$, the vector $\psi$ tends to $\big(\mathsf X(0),\mathsf X'(0),\frac12\mathsf X''(0),\frac16\mathsf X'''(0)\big)$, and therefore $V(0)=\sqrt{D_4}/12$. By the Hermite--Genocchi formula \cite{dB05},
+\[
+\psi_j=\int_{\Sigma_j}\mathsf X^{(j)}(\langle\tau,x\rangle)\,d\tau,
+\]
+where $x$ is the vector of nodes and $\Sigma_j=\{\tau\in[0,1]^{j+1}:\sum_i\tau_i=1\}$ carries the measure $d\tau_1\cdots d\tau_j$, of total mass $1/j!$. Thus $\psi_0,\psi_1$ do not depend on $\rho$. Using $\|\mathsf X^{(j)}(a)-\mathsf X^{(j)}(0)\|\le|a|\sqrt{m_{2j+2}}\le|a|/\sqrt2$ and $\int_{\Sigma_2}\tau_2=\frac16$, $\int_{\Sigma_3}(\tau_2+\tau_3)=\frac1{12}$, we get
+\[
+\|\psi_2(\rho)-\psi_2(0)\|\le\frac{\rho}{6\sqrt2},\qquad\|\psi_3(\rho)-\psi_3(0)\|\le\frac{\rho}{12\sqrt2}.
+\]
+Volume is the norm of a wedge product. Replacing one vector therefore changes it by at most the norm of the change times the product of the norms of the other three vectors. Here $\|\psi_0\|=1$, $\|\psi_1\|=2^{-1/2}$, $\|\psi_2(\rho)\|\le\frac1{2\sqrt2}$ and $\|\psi_3(0)\|\le\frac1{6\sqrt2}$. Replacing first $\psi_3$ and then $\psi_2$ gives
+\[
+|V(\rho)-V(0)|\le\frac{\rho}{48\sqrt2}+\frac{\rho}{72\sqrt2}=\frac{5\rho}{144\sqrt2}.
+\]
+Since $\sqrt{D_4(3)}=\frac5{192}$, this is at most $\frac{\sqrt{D_4(3)}}{24}\le\frac{V(0)}2$ whenever $\rho\le\frac{\sqrt2}{32}\approx0.04419$, in particular for $\rho\le\rho_1$. Then $V(\rho)\ge\sqrt{D_4(n)}/24$.
+\end{proof}
+
+\begin{corollary}\label{cor:near}
+For $n\ge3$ and $0<\rho\le\rho_1$, $s_n(\rho)\ge c_1\rho^{10}$ with $c_1:=\frac{D_4(3)}{576\cdot21}=\frac{25}{445906944}\approx5.607\cdot10^{-8}$. Symmetrically, $s_n(\rho)\ge c_1(\pi\nu-\rho)^{10}$ for $\pi\nu-\rho\le\rho_1$.
+\end{corollary}
+
+\begin{proof}
+Combine Lemmas~\ref{lem:structure}(b),(c), \ref{lem:odd}, \ref{lem:spectral}(c) and \ref{lem:even}.
+\end{proof}
+
+\begin{lemma}[Far range]\label{lem:far}
+For $n\ge4$ and $40\le\rho\le\pi\nu/2$: $\beta:=k^2+4k'^2+4k''^2+4\tilde q^2\le14.49/\rho$, and hence $s_n(\rho)\ge\frac14(1-14.49/\rho)$.
+\end{lemma}
+
+\begin{proof}
+Let $u(\theta):=\sqrt{\sin\theta}\,P_n(\cos\theta)$. Then $u''+Qu=0$ with $Q=(n+\frac12)^2+\frac1{4\sin^2\theta}$ \cite[\S4.24]{Sz75}. The energy $E:=u^2+u'^2/Q$ satisfies $E'=-u'^2Q'/Q^2\ge0$ on $(0,\frac\pi2]$, so $E(\theta)\le E(\frac\pi2)$. We have $P_{2m}(0)^2=a_m^2$, $P_{2m+1}'(0)^2=(2m+1)^2a_m^2$ and $Q(\frac\pi2)=n^2+n+\frac12$, and Wallis' inequality gives $a_m\le(\pi m)^{-1/2}$ for $m\ge1$. Hence $E(\frac\pi2)\le\frac2{\pi(n-1)}$. Put $a:=\nu/((n-1)\rho)$. The ratio $\nu/(n-1)$ decreases in $n$, so $a\le\frac{\sqrt{20}}{3\rho}\le\frac{1.490712}{\rho}$. Using $\sin\theta\ge2\theta/\pi$, we estimate the four quantities as follows.
+\begin{itemize}
+\item $k^2=u^2/\sin\theta\le E/\sin\theta\le a$.
+\item By $\frac{d}{d\theta}P_n(\cos\theta)=u'(\sin\theta)^{-1/2}-\frac12u\cos\theta(\sin\theta)^{-3/2}$ and $\sqrt Q\le n+\frac12+\frac1{2\sin\theta}$, we get $|k'|\le\sqrt a\,\big(\frac{n+1/2}\nu+\frac{\pi}{2\rho}\big)\le\sqrt a\,(1.00624+0.03927)\le1.0456\sqrt a$; here $(n+\frac12)^2/\nu^2=1+\frac1{4\nu^2}\le\frac{81}{80}$.
+\item By the Legendre equation $\frac{d^2}{d\theta^2}P_n(\cos\theta)=-\cot\theta\frac{d}{d\theta}P_n(\cos\theta)-\nu^2P_n(\cos\theta)$, we get $|k''|\le|k|+\frac\pi{2\rho}|k'|\le1.0411\sqrt a$.
+\item $|\tilde q|=|k'|/(\nu\sin\theta)\le\frac\pi{2\rho}|k'|\le0.0411\sqrt a$.
+\end{itemize}
+Therefore $\beta\le(1+4(1.0456^2+1.0411^2+0.0411^2))\,a\le9.7155\,a\le14.49/\rho$. Now let $\tilde B:=A^{-1/2}BA^{-1/2}$. Then $\beta=\|\tilde B\|_F^2$ and $s_n=\det A\cdot\det(I-\tilde B^T\tilde B)$. The eigenvalues $\mu_i$ of $\tilde B^T\tilde B$ lie in $[0,1]$ and $\sum\mu_i=\beta$, so $\prod(1-\mu_i)\ge1-\beta$.
+\end{proof}
+
+\begin{lemma}[The planar limit]\label{lem:rpw}
+Let $s_\infty(\rho)$ be the same determinant for the random plane wave, the isotropic field on $\R^2$ with covariance $J_0(|x-y|)$; thus $k$ is replaced by $J_0$ and $\tilde q$ by $-J_0'(\rho)/\rho$. Then $s_\infty(\rho)>0$ for every $\rho>0$.
+\end{lemma}
+
+\begin{proof}
+Suppose that a real linear combination of $F(0),\nabla F(0),F(x),\nabla F(x)$ with $x=(\rho,0)$ has variance zero. The spectral measure is the uniform measure on the unit circle, so the symbol
+$G(\varphi)=c_0+i(c_1\cos\varphi+c_2\sin\varphi)+e^{i\rho\cos\varphi}\big(c_0'+i(c_1'\cos\varphi+c_2'\sin\varphi)\big)$
+vanishes on $\R$. Since $G$ is entire, it vanishes on $\C$. At $\varphi=\frac\pi2+iy$,
+$G=c_0+c_1\sinh y+ic_2\cosh y+e^{\rho\sinh y}\big(c_0'+c_1'\sinh y+ic_2'\cosh y\big)$.
+If $c'\neq0$, the second bracket is bounded below in modulus for large $y$, and $e^{\rho\sinh y}$ dominates $O(e^y)$, a contradiction. So $c'=0$, and then $c=0$, because $1,\cos,\sin$ are linearly independent.
+\end{proof}
+
+\begin{lemma}[Intermediate range]\label{lem:middle}
+For $0<a<b<\infty$, $s_n\to s_\infty$ uniformly on $[a,b]$.
+\end{lemma}
+
+\begin{proof}
+By the Mehler--Heine formula \cite[Theorem~8.1.1]{Sz75}, $P_n(\cos(z/n))\to J_0(z)$ uniformly on compact subsets of $\C$. Since $n/\nu\to1$, also $P_n(\cos(z/\nu))\to J_0(z)$ locally uniformly, and by Weierstrass' theorem so do the derivatives. Moreover $\nu\sin(\rho/\nu)\to\rho$ uniformly on $[a,b]$. Finally, $s_n$ is the same polynomial in $(k,k',k'',\tilde q)$ as $s_\infty$ is in the corresponding planar quantities.
+\end{proof}
+
+\begin{proposition}[Uniform non-degeneracy]\label{prop:uniform}
+For every $R\ge40$ there are $n_1(R)\ge4$ and $c(R)>0$ such that for all $n\ge n_1(R)$: $s_n\ge c_1\rho^{10}$ on $(0,\rho_1]$, $s_n\ge c(R)$ on $[\rho_1,R]$, $R\le\pi\nu/2$, $s_n\ge\frac14(1-14.49/\rho)$ on $[R,\pi\nu/2]$, and $s_n(\pi\nu-\rho)=s_n(\rho)$. In particular, \ND\ holds for all $n\ge n_0:=n_1(40)$.
+\end{proposition}
+
+\begin{proof}
+Put $c(R):=\frac12\min_{[\rho_1,R]}s_\infty$, which is positive by Lemma~\ref{lem:rpw} and continuity. Choose $n_1(R)$ by Lemma~\ref{lem:middle} so that $|s_n-s_\infty|\le c(R)$ on $[\rho_1,R]$ and $\pi\nu/2\ge R$. The remaining statements are Corollary~\ref{cor:near}, Lemma~\ref{lem:far} and Lemma~\ref{lem:structure}(c). This choice is not effective.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}(i) and (ii)}\label{sec:proof}
+
+By the symmetry $\theta\mapsto\pi-\theta$, $V(n)=\frac{2^{5/3}}{4\pi}\nu^4\int_0^{\pi/2}|P_n(\cos\theta)|\,s_n(\nu\theta)^{-1/6}\sin\theta\,d\theta$. Fix $R\ge40$, let $n\ge n_1(R)$, and split the integral at $\rho=\nu\theta\in\{\rho_1,R\}$, using $|P_n|\le1$ and $\sin\theta\le\theta$ in the first two pieces.
+\begin{itemize}
+\item $\rho\le\rho_1$: the contribution to $\nu^4\int(\cdots)$ is at most $\nu^4\int_0^{\rho_1/\nu}(c_1\nu^{10}\theta^{10})^{-1/6}\theta\,d\theta=3c_1^{-1/6}\rho_1^{1/3}\nu^2\le17.2\,\nu^2$.
+\item $\rho_1\le\rho\le R$: the contribution is at most $c(R)^{-1/6}\frac{R^2}2\nu^2$.
+\item $R\le\rho\le\pi\nu/2$: the contribution is at most $4^{1/6}(1-\frac{14.49}R)^{-1/6}\nu^4\int_0^1|P_n|\le4^{1/6}(1-\frac{14.49}R)^{-1/6}\frac{\nu^4}{\sqrt{2n+1}}$, by the Cauchy--Schwarz inequality and $\int_0^1P_n^2=\frac1{2n+1}$.
+\end{itemize}
+Since $\nu^4/\sqrt{2n+1}\le(n+\frac12)^{7/2}/\sqrt2$ and $\frac{2^{5/3}}{4\pi}\cdot\frac{4^{1/6}}{\sqrt2}=\frac1{\pi\sqrt2}$, Theorem~\ref{thm:main}(iii) gives
+\[
+\Var N(f_n)\le V(n)\le C_R\,(n+\tfrac12)^2+\Big(1-\frac{14.49}R\Big)^{-1/6}\frac{(n+\frac12)^{7/2}}{\pi\sqrt2}\qquad(n\ge n_1(R)).
+\]
+Letting $n\to\infty$ and then $R\to\infty$ proves (ii). For (i), take $R=40$: then $(1-14.49/40)^{-1/6}<1.078$, so $\Var N(f_n)\le C_{40}(n+\frac12)^2+0.2427\,(n+\frac12)^{7/2}$ for $n\ge n_0$. For $n<n_0$, (F4) gives $\Var N(f_n)\le n^4\le n_0^{1/2}n^{7/2}$. \qed
+
+\section{Remarks and numerical evidence}\label{sec:remarks}
+
+\begin{remark}[The limit of the method]\label{rem:limit}
+Since $s_n\le\frac14$, we have $s_n^{-1/6}\ge2^{1/3}$, and therefore
+\[
+V(n)\ge\frac1{2\pi}\,\nu^4\int_{-1}^1|P_n(x)|\,dx\ge c\,n^{7/2},
+\]
+because $\int_{-1}^1|P_n|\asymp n^{-1/2}$. Thus every argument that bounds $|J(\xi)J(\eta)K|$ termwise is limited to the exponent $\frac72$. The same applies to \cite{BMM25} in the plane, where $\widetilde K\approx|K|$ replaces $K$; compare the discussion after \cite[Corollary~2]{BMM25}. Using Lemma~\ref{lem:far} together with the Laplace--Heine asymptotics with uniform remainder \cite[Theorem~8.21.13]{Sz75} instead of the Cauchy--Schwarz inequality, one finds $\lim_nV(n)/n^{7/2}=\frac1{2\pi}\big(\frac2\pi\big)^{3/2}\int_0^\pi\sqrt{\sin\theta}\,d\theta\approx0.1937$. This would improve the constant in (ii) to $0.1937$; we omit the routine details.
+\end{remark}
+
+\begin{remark}[Lower bound]
+We do not improve the lower bound $\Var N(f_n)\ge n^\sigma$ of \cite{NS20}, where $\sigma>0$ is not quantified. By Proposition~\ref{prop:chaos}, the lowest Wiener chaos that can contribute to $\Var N$ is the fourth. A lower bound of order $n^{2-\eps}$ would require showing that the off-diagonal, sign-changing part of \eqref{eq:identity} does not cancel its diagonal part as $t\to1$.
+\end{remark}
+
+\subsection*{Numerical evidence}
+The computations below are evidence only; none of them is used in the proofs.
+
+\emph{Condition} \ND. For $n=3,\dots,30$ and $n\in\{40,60,100,200,400,800\}$, we evaluated $s_n$ in $80$-digit arithmetic at $300$ logarithmically spaced points of $[0.0441,3]$, and in double precision on a grid of $[3,\pi\nu/2]$. Corollary~\ref{cor:near} covers $(0,0.0441]$, and the symmetry $s_n(\pi\nu-\rho)=s_n(\rho)$ covers the rest. The minimum of $s_n(\rho)/\min(\rho,1)^{10}$ over $[0.0441,3]$ is $8.11\cdot10^{-7}$ for $n=3$, $2.38\cdot10^{-6}$ for $n=10$, and about $2.645\cdot10^{-6}$ for large $n$. The minimum of $s_n$ over $[3,\pi\nu/2]$ is $0.0102$, $0.0212$ and about $0.0227$, respectively. A grid evaluation is, of course, not a proof of \ND. The rigorous constants of Section~\ref{sec:nondeg} are conservative. Numerically, $\min(1-g^2)/(\rho^2/21)\approx2.72$ in Lemma~\ref{lem:odd}, $\min s_n/(c_1\rho^{10})\approx17.5$ on $(0,\rho_1]$, and $\max\rho\beta\approx5.0$ in Lemma~\ref{lem:far} (against $14.49$). For the random plane wave, $\min s_\infty$ is $2.665\cdot10^{-6}$ on $[1,5]$, $0.136$ on $[5,20]$, $0.213$ on $[20,60]$ and $0.237$ on $[60,200]$.
+
+\emph{The explicit bound.} The following table lists $V(n)/n^{7/2}$, computed by numerical quadrature from \eqref{eq:Vn} (with the substitution $\theta=u^3$ near the endpoints); an independent computation reproduced the values for $n=3,10,20$. The values approach the constant $0.1937$ of Remark~\ref{rem:limit}. Moreover, $V(3)\approx116>3^4$, while $V(n)<n^4$ for every tested $n\ge4$; for instance $V(n)/n^4=0.748,\,0.343,\,0.264,\,0.213,\,0.178$ for $n=4,6,7,8,9$.
+
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+$n$ & 3 & 5 & 10 & 20 & 40 & 80 & 160 & 320 & 640 & 1280\\
+\midrule
+$V(n)/n^{7/2}$ & 2.487 & 1.071 & 0.483 & 0.299 & 0.234 & 0.210 & 0.200 & 0.197 & 0.195 & 0.194\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Monte Carlo.} We sampled $f_n$ on a $12n\times24n$ grid in spherical coordinates. The positive and negative nodal domains were counted as connected components of the sign pattern, with $8$- and $4$-connectivity respectively and with the natural identifications along the seam and across the poles. The table below lists the results; the error bars are the normal-approximation standard errors $\widehat{\Var}\sqrt{2/(M-1)}$, where $M$ is the number of samples. At $n=40$, a finer $20n\times40n$ grid gave $198.5\pm8.9$. An independent implementation on the same grid size gave $\Var N/n^2=0.115\pm0.004$, $0.124\pm0.006$ and $0.137\pm0.011$ at $n=20,40,80$ (with $2000$, $1000$ and $300$ samples). Grid counting can misjudge nearly degenerate saddles, so these numbers carry a small discretization error in addition to the sampling error. The data are consistent with $\Var N(f_n)\asymp n^2$ and lie far below $n^{7/2}$.
+
+\begin{center}
+\begin{tabular}{rrccc}
+\toprule
+$n$ & $M$ & mean number of domains$/n^2$ & $\Var N$ & $\Var N/n^2$\\
+\midrule
+10 & 4000 & 0.101 & $11.5\pm0.26$ & 0.115\\
+20 & 4000 & 0.072 & $47.8\pm1.1$ & 0.120\\
+30 & 3000 & 0.066 & $105.5\pm2.7$ & 0.117\\
+40 & 2000 & 0.063 & $196.2\pm6.2$ & 0.123\\
+60 & 1200 & 0.061 & $463.6\pm18.9$ & 0.129\\
+80 & 800 & 0.061 & $836\pm42$ & 0.131\\
+120 & 600 & 0.060 & $1764\pm102$ & 0.123\\
+160 & 400 & 0.060 & $3166\pm224$ & 0.124\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{GMPPS25}
+
+\bibitem[AT07]{AT07} R.~J.~Adler and J.~E.~Taylor, \emph{Random Fields and Geometry}, New York, 2007.
+
+\bibitem[BMM22]{BMM22} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab. Math. Phys. \textbf{3} (2022), no.~1, 105--144; arXiv:1908.10708.
+
+\bibitem[BMM24]{BMM24} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann. Probab. \textbf{52} (2024), no.~3, 882--922; arXiv:2205.09085.
+
+\bibitem[BMM25]{BMM25} D.~Beliaev, M.~McAuley and S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{61} (2025), no.~1, 713--745; arXiv:2303.07823. (Theorem numbers refer to the arXiv version.)
+
+\bibitem[BMR20]{BMR20} D.~Beliaev, S.~Muirhead and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+
+\bibitem[BS02]{BS02} E.~Bogomolny and C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys. Rev. Lett. \textbf{88} (2002), no.~11, 114102.
+
+\bibitem[Cha14]{Cha14} S.~Chatterjee, \emph{Superconcentration and Related Topics}, Cham, 2014.
+
+\bibitem[CH53]{CH53} R.~Courant and D.~Hilbert, \emph{Methods of Mathematical Physics}, Vol.~I, New York, 1953.
+
+\bibitem[dB05]{dB05} C.~de Boor, \emph{Divided differences}, Surv. Approx. Theory \textbf{1} (2005), 46--69; arXiv:math/0502036.
+
+\bibitem[EG92]{EG92} L.~C.~Evans and R.~F.~Gariepy, \emph{Measure Theory and Fine Properties of Functions}, Studies in Advanced Mathematics, Boca Raton, FL, 1992.
+
+\bibitem[Fed69]{Fed69} H.~Federer, \emph{Geometric Measure Theory}, Grundlehren der mathematischen Wissenschaften, vol.~153, New York, 1969.
+
+\bibitem[GMPPS25]{GMPPS25} L.~Gass, D.~Marinucci, G.~Peccati, F.~Pistolato and M.~Stecconi, \emph{Universal cancellations in uniform random waves}, preprint, arXiv:2512.17076 (2025).
+
+\bibitem[HPA95]{HPA95} C.~Houdr\'e and V.~P\'erez-Abreu, \emph{Covariance identities and inequalities for functionals on Wiener and Poisson spaces}, Ann. Probab. \textbf{23} (1995), no.~1, 400--419.
+
+\bibitem[Jan97]{Jan97} S.~Janson, \emph{Gaussian Hilbert Spaces}, Cambridge Tracts in Mathematics, vol.~129, Cambridge, 1997.
+
+\bibitem[LP26]{LP26} M.~E.~Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
+
+\bibitem[McA26]{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, preprint, arXiv:2601.04002 (2026).
+
+\bibitem[Mil63]{Mil63} J.~Milnor, \emph{Morse Theory}, Annals of Mathematics Studies, no.~51, Princeton, NJ, 1963.
+
+\bibitem[NS09]{NS09} F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357.
+
+\bibitem[NS20]{NS20} F.~Nazarov and M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J. Math. Phys. \textbf{61} (2020), no.~12, 123302; arXiv:2006.07730.
+
+\bibitem[Sz75]{Sz75} G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., American Mathematical Society Colloquium Publications, vol.~23, Providence, RI, 1975.
+
+\end{thebibliography}
+
+\end{document}
