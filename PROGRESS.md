@@ -69,3 +69,4 @@
 - 2026-12-06 03:46 PT — maximal-lower-bound round 2 claims c_n(p) = p/(p−1) for all n (two proofs); audits launched. nazarov-q11 paper (12 pp.) written; two paper audits launched.
 - 2026-12-06 03:50 PT — energy-chain partial results VERIFIED (global existence/uniqueness; sup u ≤ 1+t; sup u ≤ 3/4 + √(9/16 + 1.122t)); uniform bound open (round 3 running). N235 updated. Paper revisions in progress: mini-observations, nodal-variance (both audits PASS WITH MINOR REVISIONS).
 - 2026-12-06 04:00 PT — SEVENTH FINAL PAPER: paper/mini-observations (9 pp.) passed two independent paper audits. N018, N023, N146, N231 progress filled. cww-constant hostile audit VALID (blind pending).
+- 2026-12-06 04:03 PT — THIRD WAVE launched (note-writer + constructor A each): smooth-backward-uniqueness (P134-Q2), basin-tails (P037-Q4), nazarov-q9 (W001-Q9), lp-boundary (P142-Q2), lpp-weights (P121-Q2), mps-inequality (P007-Q1).

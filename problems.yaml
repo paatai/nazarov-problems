@@ -898,6 +898,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
+  target: basin-tails
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -1865,6 +1866,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  target: mps-inequality
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
@@ -2435,6 +2437,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  target: smooth-backward-uniqueness
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
@@ -2828,6 +2831,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  target: lpp-weights
 - id: N212
   slug: weissler-s-conjecture-on-the-hamming-cube-comple
   title: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
@@ -2921,6 +2925,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  target: lp-boundary
 - id: N219
   slug: endpoint-0-local-smoothing-for-the-wave-equation
   title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
@@ -3171,3 +3176,4 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/W001_unsolved_page.md
+  target: nazarov-q9
