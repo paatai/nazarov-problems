@@ -105,3 +105,21 @@
 - 2026-12-06 04:46 PT — maximal-lower-bound paper: audit 1 PASS WITH MINOR REVISIONS (proof correct and complete; quotations exact; no earlier answer; 6 local fixes). Revisions wait for audit 2.
 - 2026-12-06 04:49 PT — nazarov-q9 (W001-Q9, fancy maximal function): constructor A claims the answer is NO (dyadic-digit partition with λ_t = 2^{−t}; |{M > A}| ≥ 1/2 with Σ‖f_t‖₁ = 1; c log log K − C′ ≤ C(K) ≤ C log K). Hostile audit + literature and blind reconstruction launched. N237: claimed, audit pending.
 - 2026-12-06 05:35 PT — NINTH FINAL PAPER: paper/gef-basins (23 pp.) passed two independent paper audits (audit 2 re-review PASS; audit 1 PASS after one more wording fix on the bridge-rate denominator). The new ∇U ≠ 0 tube cover keeps check (d) valid for all f. N065, N067 progress updated (paper final).
+- 2026-12-06 05:42 PT — Batch of results:
+  - nazarov-q9 VERIFIED (hostile VALID; blind VALID with its own different counterexample): **Nazarov's problem 9 (fancy maximal function)
+    has a negative answer**; c log log K − C′ ≤ C(K) ≤ C log K. New finding F1 (hostile auditor): C(K) ≍ log K — its own hostile audit and
+    blind reconstruction launched; paper writer launched (F1 section separable). N237 verified.
+  - cww-constant upper bound c ≤ 1.286114748407 VERIFIED (level-2 blind, independent verifier) ⇒ full enclosure verified (conditional on
+    NVV's computer-assisted identity on [0,1]); paper written (17 pp.); two paper audits launched. N033, N034 updated.
+  - lp-boundary T2, T4 VERIFIED (level-2 blind re-derived the GPZ inputs) and F3(a),(b) VERIFIED (p = 2: 4n³D⌈log₂(1/ε)⌉, settling GPZ
+    Remark 5.6 at p = 2); paper written (21 pp.); two paper audits launched. N218 updated.
+  - gef-normality: blind check of Lemma M, Thm 1.4(a),(b) VALID ⇒ all claims verified (N072 restored); paper audit 1 PASS WITH MINOR
+    REVISIONS (misattributed Hölder step, a constant in Lemma 3.4, notation); audit 2 pending.
+  - maximal-lower-bound: paper audit 2 PASS WITH MINOR REVISIONS; reviser launched for both lists.
+  - energy-chain: paper written (21 pp.); literature check (C4(a)(b) known from Barbato–Flandoli–Morandin 2010; C1, C3 partially known; B1,
+    B2, C2, C5, ML-T new); writer resumed to incorporate credits and finalize Section 6. Round-4 constructor D: front-stability reduction
+    (ML-W), unaudited.
+  - smooth-backward-uniqueness (P134-Q2): constructor A claims backward uniqueness for analytic 𝒢 (any self-adjoint A, incl. Boltzmann form)
+    and for linear 𝒢; hostile audit + literature and blind reconstruction launched. N181: claimed.
+  - mps-inequality (P007-Q1): open; partial claims (C(1) = lim C(Δ); C(Δ) ≤ 2/π² on [1,2); Nazarov's step fails at Δ = 1); hostile audit and
+    blind reconstruction launched. N138: claimed.

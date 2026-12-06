@@ -5,7 +5,28 @@ answer to Nazarov's question is NO (for every A, a partition [0,1) = E_0 ⊔ …
 C4 C(K) ≥ 6·10⁻⁶ ln ln K − C′; C5 other λ families (2^{−Lt}, λ_k = k); C6 no L^p(ℓ¹) → L^{p,∞} bound; C7 dichotomy for the dyadic quantity.
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 04:50 PT (`audit_hostile.md`). Pending.
+- Agent: fresh subagent, launched 2026-12-06 04:50 PT; file `audit_hostile.md` (independent code in /tmp).
+- C1 VALID (exact computation of the continuous M gave M ≥ 𝒮/2 at every sampled point), C2 VALID, **C3 VALID** (every step re-derived;
+  `verify_constants.py` 371/371 re-run and a sample hand-checked; at the real parameters the local bound has ~8× margin and the hand-over
+  probability ~1.45× margin), C4 VALID (superseded by F1), C5 VALID WITH FIXES (in (b), set E_t = ∅ for labels between T(A) and the larger
+  T′ that the family provides), C6 VALID, C7 VALID.
+- Finding F1 (new claim, not yet verified): the same construction with the diagonal chosen with hindsight (the terminal diagonal
+  a* = J_{m+1} − μ_{J_{m+1}} − L/2) gains in a positive fraction of all phases, giving C(K) ≥ 1.9·10⁻⁸ ln K − 10⁻⁵, hence C(K) ≍ log K and
+  order log log Λ in the span version (proof in audit_hostile.md §6). Needs its own hostile audit and blind reconstruction.
+- Literature: NEW AS FAR AS WE CAN TELL (13 OpenAlex, 8 arXiv, 9 web searches, §9).
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 04:50 PT (`blind_reconstruction.md`). Pending.
+- Agent: fresh subagent, launched 2026-12-06 04:50 PT; file `blind_reconstruction.md` (Phase 1 before opening target files).
+- (Q9-main) **VALID** — proved with the reconstructor's own, different counterexample: level sets of a stopping time built from independent
+  geometric stages; averaging over a window of offsets gives |{M > A} ∩ [0,1)| ≥ 3/4, with no limit theorem. The constructor's proof was then
+  checked line by line and every constant recomputed.
+- (Q9-upper) **VALID** (own bound C(K) ≤ 9 + 6 log 2K). (Q9-lower) **VALID** (own bound C(K) ≥ (3/344) log log K − 0.03).
+- Minor issues in constructor_A: (3.4) "√0.99 > 0.99499" is false (√0.99 = 0.994987…), only > 0.994 is used; the remark "any Berry–Esseen
+  constant C₀ ≤ 1 suffices" holds only for Lemma 3.1 (Lemma 3.2(iii) needs C₀ ≤ 0.7975, which the proof uses); Cor. 4.2(b) omits a trivial
+  sub-family step (same as the hostile fix to C5).
+
+## Conclusion, 2026-12-06 05:37 PT
+C1, C2, C3, C4, C5 (with the padding fix), C6, C7: hostile + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**.
+**Nazarov's problem 9 (fancy maximal function) has a negative answer**: no absolute constant exists, already for λ_t = 2^{−t} and indicators
+of a partition of [0,1); quantitatively c log log K − C′ ≤ C(K) ≤ C log K. The sharper C(K) ≍ log K (finding F1) awaits its own audit and
+blind reconstruction.

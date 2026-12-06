@@ -1,7 +1,7 @@
 # Revisions of `main.tex` in response to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`
 
 - **Audited version:** `main.tex` md5 `745c492f21c73de21702bb0ce6d098b6` (642 lines); `main.pdf` md5 `6a3718723eca16ddf15e4d6dcc964b38` (13 pages).
-- **Revised version:** `main.tex` md5 `@@MD5TEX@@` (@@NLINES@@ lines); `main.pdf` md5 `@@MD5PDF@@`; **@@PAGES@@ pages**.
+- **Revised version:** `main.tex` md5 `cd217b8db8b79aa53f00f86ea55e2697` (644 lines); `main.pdf` md5 `7505656d996292069a568f12efd28ece`; **13 pages**.
 - **Line numbers** below refer to the revised `main.tex`. Every changed passage sits on one source line (paragraph).
 - **Scope.** No theorem, lemma, proposition, corollary, remark or proof was changed. Changes are confined to:
   - the abstract;
@@ -170,6 +170,6 @@ Every file is under 1 MB, and there are no `*.log`, `*.out` or `__pycache__` fil
 
 - **Build.** `pdflatex` was run three times on a copy in `/tmp`, then the PDF was copied back. Exit status 0.
 - **Log.** No errors, no LaTeX warnings, no undefined or multiply defined references or citations, and no overfull or underfull boxes.
-- **Output.** @@PAGES@@ pages, letter size. Author "Paata Ivanisvili"; Creator and Producer empty.
+- **Output.** 13 pages, letter size. Author "Paata Ivanisvili"; Creator and Producer empty.
 - **Rendering.** `pdftotext` shows every changed passage correctly: the abstract, l. 59, l. 121, l. 193, the solver (II) and Code paragraphs, the Table 2 caption, items (d) and (f), §9.1, the paragraph after Conjecture 9.1, and §9.3.
 - **Writing rules.** No company, product or software names were added to the paper; the acknowledgment line is unchanged.

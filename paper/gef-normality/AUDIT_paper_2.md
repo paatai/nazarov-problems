@@ -49,7 +49,8 @@ AUDIT.md.
 
 ## 1. Independent outline (written from the statements only, before reading the proofs)
 
-The headers below give the paper's numbers. The text is unchanged from my pre-reading notes.
+The headers below give the paper's numbers. The content is unchanged from my pre-reading notes. It has been lightly reformatted, and my
+exponent \(\theta\) is renamed \(\theta'\) to avoid a clash with the paper's \(\theta\).
 
 **Mixed bound (paper Theorem 1.6).**
 
@@ -99,7 +100,7 @@ The headers below give the paper's numbers. The text is unchanged from my pre-re
 
 **Theorem 1.5.**
 
-- Bumps \(A\cos(Nx_1)\omega(R_kx)\) with \(A=N^{|\alpha|}\) and \(N=R_k^{\theta'}\), \(\theta'<1/|\alpha|\), on super-lacunary scales.
+- Bumps \(A\cos(Nx_1)\omega(R_kx)\) with \(A=N^{|\alpha|}\) and \(N=R_k^{\theta'}\), \(1<\theta'<1/|\alpha|\), on super-lacunary scales.
 - Add a term keeping \(\sigma(R,h)>R^{|\alpha|+\varepsilon}\) at every scale.
 - Membership in \(B^\alpha_{\infty,\infty}\) via the heat kernel characterisation.
 - Variance at \(R_k\) from (V3). Other bumps are controlled by (V1) and (V2).
@@ -237,7 +238,9 @@ The headers below give the paper's numbers. The text is unchanged from my pre-re
   - Lemmas 2.1 and 2.2 (lines 473, 509): \(c_0=-\gamma/2\), and the covariance \(\frac14\sum\rho^{2\alpha}/\alpha^2\) gives \(K\) and
     \(\|K\|_1=\pi\zeta(3)/4\).
   - Remark 2.4 (line 634): \(\operatorname{Var}\int gU\,dA\lesssim\|g\|_2^2\), which (V4) makes explicit with \(C_V^2=\|K\|_1\).
-  - Corollary 2.5 (line 647): \(\sigma^2\lesssim R^2\|h\|_2^2\) and \(\sigma^2=o(R^2)\) (hyperuniformity, line 61 of the paper).
+  - Corollary 2.5 (line 647): \(\sigma^2\lesssim R^2\|h\|_2^2\) and \(\sigma^2=o(R^2)\) (hyperuniformity, cited at line 71 of the paper). On the
+    same line, the attribution of the \(C^2_0\) and indicator asymptotics to FH99 matches NS11 lines 273–281, including the constant
+    \(\zeta(3)/16\pi\) used for \(s_h\) in Proposition 4.3.
   - Lemmas 4.1 and 4.2 (lines 1053, 1091): the sup and \(L^2\) bounds for \(h_H\) and \(g=\Delta h_L\). These are stated with
     \(\|h\|_{C^\alpha}\), and the paper re-proves them with the seminorm in its Lemma 4.1.
   - Proposition 5.2 (line 1763): \(R^\alpha\sigma\to\) a positive limit and non-normality.
@@ -401,8 +404,9 @@ So \(R^{-s}\sigma(R,h_s)\to c_s\in(0,\infty)\), with \(c_{0.5}\approx0.514\) and
 - Method: 40,000 samples. The series is truncated at degree 148. Roots come from the companion matrix and are polished by 4 Newton
   steps (final step \(<10^{-15}\)). On 200 samples, the root counts in discs of radius 3.3, 5.7 and 6.2 agree with the argument
   principle in all cases.
-- Validation: the mean count in \(D(0,R)\) equals \(R^2\) to within 0.04%. The empirical variances agree with Theorem 2.3 within bootstrap
-  intervals for \(s=0.3\), \(s=0.5\) and the smooth control:
+- Validation: the mean count in \(D(0,R)\) equals \(R^2\) to within 0.2% (for example 36.013 at \(R=6\)), consistent with sampling error. The
+  empirical variances agree with Theorem 2.3 within 95% bootstrap intervals for \(s=0.3\) and \(s=0.5\) at every \(R\), and within about one
+  standard error for the smooth control:
   - \(s=0.5\), \(R=6\): 1.975 [1.880, 2.082] against 1.947;
   - control \(\psi\), \(R=4\): 0.3643 against 0.3616.
 - In the table, \(X=(n-\mathbb En)/\sigma_{\rm formula}\). The Gaussian reference values are \(P(X>3)=0.0013\), \(P(X>4)=0.00003\), \(P(X<-2)=0.0228\).
@@ -419,9 +423,10 @@ So \(R^{-s}\sigma(R,h_s)\to c_s\in(0,\infty)\), with \(c_{0.5}\approx0.514\) and
 | control \(\psi\): skewness | 0.12 | 0.06 | 0.03 | 0.03 | −0.01 |
 | control \(\psi\): \(P(X<-2)\) | 0.022 | 0.021 | 0.023 | 0.023 | 0.023 |
 
-- For \(h_s\), the deviation from Gaussianity is stable or growing in \(R\): a heavy right tail and an empty left tail. The smooth control
-  is Gaussian, consistent with Sodin–Tsirelson.
-- This matches the predicted limit \(X_\infty/c_s\), a renormalised Riesz sum with right tail \(\approx(c_st)^{-2/s}\) from zeros near the origin.
+- For \(h_s\), the deviation from Gaussianity is stable or growing in \(R\): a heavy right tail and a thin left tail, which is empty for
+  \(s=0.8\). The smooth control is Gaussian, consistent with Sodin–Tsirelson.
+- This matches the predicted limit \(X_\infty/c_s\), a renormalised Riesz sum. Its right tail is of order \(t^{-2/s}\) as \(t\to\infty\), coming from
+  zeros near the origin.
 - For \(s=0.8\) the fourth moment is infinite, so the sample variance (34.7 at \(R=6\), against 41.7 from the formula) underestimates
   systematically. The population variance contains \(\approx R^{2s}\varepsilon^{2-2s}/(1-s)\) from zeros within \(\varepsilon\) of the origin, and
   \(4\cdot10^4\) samples resolve only \(\varepsilon\gtrsim0.005\). The near-constancy of \(R^{-s}\cdot\)sd in \(R\) is the meaningful signal here.

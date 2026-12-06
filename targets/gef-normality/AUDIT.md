@@ -50,3 +50,14 @@ R^{−2/p}σ → ∞ and checked the liminf version after reading), and the posi
 only conditionally). Until a blind check returns, these three are **hostile-verified only**; the "Final conclusion" above is
 qualified accordingly. Blind reconstruction (level 1) of (M), (Lp-a), (Lp-b) launched: `blind_reconstruction_3.md`.
 Paper (paper/gef-normality/, 18 pp.) written; two paper audits launched, told to scrutinize these three proofs.
+
+## Blind reconstruction of (M), (Lp-a), (Lp-b) (level 1)
+- Agent: fresh subagent, launched 2026-12-06 04:44 PT; file `blind_reconstruction_3.md` (Phase 1 before reading the target files or the paper).
+- (M) = paper Theorem 1.6 (PDF numbering) **VALID**: different routes to the log majorant, density comparison and Ursell decay, all correct.
+- (Lp-a) = paper Theorem 1.4(a) **VALID** (same truncation height R^{2/p}). (Lp-b) = Theorem 1.4(b) **VALID**; the sharpness example 1.4(c) also checks.
+- Fix: paper l. 154 credits "the Hölder argument" to NS CMP Claim 4.4, which only gives C_k‖h‖_∞^k A(spt h); the L^k refinement is the paper's own
+  (and essential for (Lp-a)) — reword l. 154 and l. 156 (same as paper audit 1, item 1).
+
+## Conclusion (all claims), 2026-12-06 05:37 PT
+The qualification of the coordinator re-check is lifted: Lemma M, Theorem 1.4(a),(b) are now hostile + blind VALID ⇒ every claim of the paper is
+**verified (passed hostile audit and blind reconstruction)**.

@@ -63,3 +63,10 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
   listed in AUDIT.md). ⇒ all round-3 items **verified (passed hostile audit and blind reconstruction)**; the paper's 'Further structural
   facts' section no longer needs to be separable.
 
+- 2026-12-06 05:41 PT — constructor D (round 4, `constructor_D.md`, `code_D/`): D1 (f ≡ c², zero data) NOT closed. [proved] D1 is a
+  single trajectory by scaling; u_j(t)² ≤ 9/2 + defect accumulated along a characteristic (defect = comparison with the copy shifted by one
+  site and half a unit of time); exact chain and weighted energy identity for the integrated differences Z; tail, leading-edge,
+  localization and bulk lemmas showing ML-W ⇒ ML-Z. [conditional on ML-Z] sup u ≤ κc (κ ≈ 5·10², T₀ = 40). Smallest missing lemma ML-W:
+  persistence for all t ≥ T₀ of a 27-site block spectral bound behind the front (top eigenvalue + localization error ≤ −γ), closeness to 1
+  for x ≤ −15, and growth rate ≥ λ_* with u ≤ δ on the leading strip. [numerical] ML-Z holds at every snapshot in [10,40] (margin 0.1016);
+  reduced bound −0.0948 on [12,39.5]; five other data sets for t ≥ 20. Unaudited; not used in the paper.

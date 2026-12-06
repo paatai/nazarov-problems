@@ -447,7 +447,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c ≥ 1.286112477243 (computer-assisted, unconditional); upper bound c ≤ 1.286114748407 (conditional on the paper''s computer-assisted identity on [0,1]) passed the hostile audit, blind reconstruction pending; numerically c ≈ 1.2861124774'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper''s computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774'
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
 - id: N034
@@ -461,7 +461,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; an explicit certified lower solution W ≤ 𝔹; two-sided approximation within 3.7·10⁻⁷ pending the upper-bound check; structure (long jumps, bridge cascades) numerical'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper''s computer-assisted identity); structure (long jumps, bridge cascades) numerical'
   openness_file: catalog/openness/A2_weights.md
   target: cww-constant
 - id: N035
@@ -984,7 +984,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'answered by interpretation — verified (passed hostile audit and blind reconstruction): Besov B^α_{∞,∞} reading false; weak-L^p sharpness example; L^p yes under R^{−2/p}σ → ∞. Passed the hostile audit, blind check pending: L^p with liminf R^{−2/p}σ > 0 and the positive weak-L^p statement'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered by interpretation: L^p yes (liminf R^{−2/p}σ > 0 suffices); weak L^p yes under R^{−2/p}σ → ∞, which is sharp; Besov B^α_{∞,∞} no'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N073
@@ -1864,7 +1864,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial (question open): C(1) = lim_{Δ↓1} C(Δ); C(Δ) ≤ 2/π² on [1,2) (half the integer Dirichlet value); Nazarov''s diagonal-dominance step provably fails at Δ = 1'
   openness_file: catalog/openness/E1_uncertainty.md
   target: mps-inequality
 - id: N139
@@ -2435,7 +2435,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; Boltzmann form B(x,x) for small solutions) via analyticity in time; linear 𝒢 with ‖L‖ < 1; general C^∞ case open'
   openness_file: catalog/openness/F_operators_pde.md
   target: smooth-backward-uniqueness
 - id: N182
@@ -2923,7 +2923,7 @@ problems:
   year: 2025
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no |B| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a per-scale lemma. Interior-only bound for p ≥ 2 (uniform in |B|) passed the hostile audit, blind check pending. Conjecture open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no |B| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a per-scale lemma. interior-only bound C_p n³D^{θ_p} log(2n/ε) for p ≥ 2, uniform in |B|; constant data: log n → log D; at p = 2 also 4n³D⌈log₂(1/ε)⌉, removing the logarithm asked about in Gan–Peres–Zuo Remark 5.6. Conjecture open'
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-boundary
 - id: N219
@@ -3174,6 +3174,6 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer NO: for every A a partition of [0,1) into sets E_t with f_t = 1_{E_t}, λ_t = 2^{−t} gives |{M > A}| ≥ 1/2 while Σ‖f_t‖₁ = 1; c log log K − C′ ≤ C(K) ≤ C log K'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: for every A a partition of [0,1) into sets E_t with f_t = 1_{E_t}, λ_t = 2^{−t} gives |{M > A}| ≥ 1/2 while Σ‖f_t‖₁ = 1; c log log K − C′ ≤ C(K) ≤ C log K (C(K) ≍ log K claimed, under audit)'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q9

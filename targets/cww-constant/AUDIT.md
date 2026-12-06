@@ -34,3 +34,19 @@ c ≤ 1.286114748407, conditional on the paper's computer-assisted identity 𝔹
 - **Not yet verified:** (2) c ≤ 1.286114748407 (conditional on the paper's computer-assisted identity 𝔹 = 1 − 𝒜^{−1} on [0,1]) and the
   upper half of (3). Level-2 blind reconstruction launched (fresh agent, key lemma statements only, own verifier).
 - The certificate `code_A/rf2f.npz` is now tracked in git (it was excluded by the `*.npz` ignore rule), together with all target logs.
+
+## Blind reconstruction of claim (2) (level 2)
+- Agent: fresh subagent, launched 2026-12-06 04:17 PT; file `blind_reconstruction_2.md` (own verifier in `blind2_code/`, written from scratch
+  from the key-lemma statements only).
+- Certified c ≤ 1.2861147484065880… (±4·10⁻²²) ≤ 1.286114748407: U(x) = W((1−2^{−21})x) is a supersolution (252,596 initial boxes pass; a
+  small-τ lemma and hand-proved far-region lemmas proved independently). Conditional on P5, like the claim.
+- Negative controls: p = 30 fails with D ≤ −5.64·10⁻¹¹ certified at an explicit point; p = 22 fails with D ≤ −1.17·10⁻¹¹ certified, so p = 21 is
+  the largest exponent for this W.
+- Minor discrepancy (claim unaffected): of the constructor's five p = 22 failures, the one near (y, τ) ≈ (1.0011, 0.001) is NOT genuine — the
+  blind certifies D ≥ 0 there; that failure came from the constructor's weaker small-τ test. Do not call all five failures genuine.
+- Verdict: **VALID (level 2)**.
+
+## Conclusion (all claims), 2026-12-06 05:37 PT
+(1), (2) (conditional on the paper's computer-assisted identity 𝔹 = 1 − 𝒜^{−1} on [0,1]), (3), (4): hostile + blind VALID ⇒ **verified
+(passed hostile audit and blind reconstruction)**: 1.286112477243 ≤ c ≤ 1.286114748407 (upper bound conditional), W ≤ 𝔹 ≤ W((1−2^{−21})·),
+no αΦ+β piece on (0, √3). (5) is the credited Chang–Wilson–Wolff bound. The exact value of c remains open.

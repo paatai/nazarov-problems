@@ -121,3 +121,9 @@ reconstruction pending** (ROLES.md).
   Θ(log K). A proof of any o(log K) upper bound, or of any ω(log log K) lower bound, would be new.
   - Smallest missing lemma on the lower side: a mechanism that re-captures a single diagonal after a failed phase with
     probability bounded below, for example through past-dependent digit weights (constructor_A §7).
+
+## 7. Ledger updates (coordinator)
+- 2026-12-06 05:40 PT — hostile audit (`audit_hostile.md`) and blind reconstruction (`blind_reconstruction.md`, own different counterexample):
+  C1–C7 VALID (C5 with a one-line padding fix) ⇒ **verified (passed hostile audit and blind reconstruction)**: the answer to Q is NO.
+  New claim F1 (hostile auditor, `audit_hostile.md` §6): C(K) ≥ 1.9·10⁻⁸ ln K − 10⁻⁵, hence C(K) ≍ log K — audit and blind reconstruction
+  launched. If F1 holds, C9 and the "log log K" heuristic (status bullet, §4(c), §4(e), §5) are superseded.

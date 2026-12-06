@@ -47,3 +47,17 @@ Claims (constructor_A.md):
 - **Hostile VALID, blind INCONCLUSIVE:** T2, T4 (they use GPZ Prop. 3.9 and the inequalities (U), (Br) of the unrefereed GPZ preprint).
   Level-2 blind reconstruction launched (must re-derive those inputs), together with a blind check of the corollaries F3(a)(b).
 - The conjecture (S1) itself remains open (missing lemma ML).
+
+## Blind reconstruction of T2, T4 (level 2) and of the corollaries F3(a), F3(b) (level 1)
+- Agent: fresh subagent, launched 2026-12-06 04:32 PT; file `blind_reconstruction_2.md`. GPZ's proofs were not read before Phase 1.
+- T2 **VALID** (level 2): every input re-derived, including (U) and (Br) with explicit constants (the |y|^{p−2} form is correct; the |x| form is
+  equivalent) and the Cheeger-type inequality with factor 1/|I|. T4 **VALID** (level 2).
+- F3(a) **VALID**: Tr 𝒢 ≤ 2n²D, hence E τ_2(ε) ≤ 4n³D⌈log₂(1/ε)⌉; this removes log N from GPZ Thm 1.3(b) at p = 2 (settling GPZ Remark 5.6
+  there) and is sharp in (n, D) at fixed ε. F3(b) **VALID**: E τ_2(ε) ≤ 4|I||E|Diam(G)⌈log₂(1/ε)⌉ (log-free form of the GPZ Question 6.2 display,
+  constant 4 instead of 8); GPZ Question 6.2 itself (p > 2) stays open.
+- Wording fix: in constructor_A.md §0 item 1 the bound called "Thm 1.3(b) at p = 2" is GPZ Thm 1.2(b); removing the log from Thm 1.3(b) needs
+  F3(a). Optional sharpenings (not used): warm-up 4p|E_I|; nH_n instead of 2nH_n in T2.
+
+## Conclusion (all claims), 2026-12-06 05:37 PT
+T1, C1, Prop. L, T2, T3, T4, F3(a), F3(b): hostile + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**. ANP's conjecture
+(S1) remains open (missing lemma ML).

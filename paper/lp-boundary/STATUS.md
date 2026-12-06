@@ -16,6 +16,6 @@
 - Numerics: §8 and §7.6, labelled as evidence only. code/ holds the scripts, the commands (run_all.sh) and the outputs (out_*.txt).
   The two-terminal clique–path graph is described as having Tr(𝒢), t_B of order n², i.e. not an n⁴ instance.
 - The conjecture of Amir–Nazarov–Peres remains open for every p > 2 (stated in the abstract, §1.3 and §9).
-- Status: awaiting two independent paper audits; T2/T4/F3 section pending its blind check.
+- Status: Section 7 (T2, T4, F3) verified by the level-2 blind reconstruction (targets/lp-boundary/AUDIT.md); two independent paper audits running.
   (targets/lp-boundary/blind_reconstruction_2.md reports T2, T4 (level 2) and F3a, F3b (level 1) VALID; AUDIT.md does not record
   this yet.)
