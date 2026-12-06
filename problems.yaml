@@ -1623,7 +1623,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: verified (passed hostile audit and blind reconstruction)
   openness_file: catalog/openness/D_convex.md
   target: nry-constant
 - id: N121

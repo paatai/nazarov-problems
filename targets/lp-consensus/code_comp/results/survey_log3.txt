@@ -1,0 +1,46 @@
+broom          L=10,M=50      tip=1                n=   60  E1=      356.4+-    46.0  E2=      346.5+-    43.6  ratio=  0.972+-0.010  [1s]
+broom          L=10,M=50      hub=1                n=   60  E1=     2710.5+-   190.8  E2=     2024.7+-    99.8  ratio=  0.747+-0.024  [0s]
+broom          L=10,M=50      bristles=1           n=   60  E1=     2939.6+-   179.9  E2=     2110.7+-    95.4  ratio=  0.718+-0.019  [0s]
+broom          L=10,M=50      7% bristles=1        n=   60  E1=      119.7+-     6.7  E2=      216.2+-    34.9  ratio=  1.807+-0.217  [0s]
+broom          L=10,M=50      22% bristles=1       n=   60  E1=      185.0+-     7.6  E2=      609.5+-    54.7  ratio=  3.294+-0.230  [0s]
+broom          L=10,M=50      30% bristles=1       n=   60  E1=      347.9+-    35.5  E2=      837.4+-    60.4  ratio=  2.407+-0.191  [0s]
+broom          L=30,M=100     tip=1                n=  130  E1=      965.4+-   134.9  E2=      965.4+-   134.9  ratio=  1.000+-0.000  [0s]
+broom          L=30,M=100     hub=1                n=  130  E1=    59182.3+-  4048.2  E2=    24179.3+-  1478.6  ratio=  0.409+-0.008  [0s]
+broom          L=30,M=100     bristles=1           n=  130  E1=    57323.0+-  4091.8  E2=    23391.5+-  1401.3  ratio=  0.408+-0.010  [0s]
+broom          L=30,M=100     7% bristles=1        n=  130  E1=      342.6+-    16.4  E2=      642.0+-   144.0  ratio=  1.874+-0.378  [0s]
+broom          L=30,M=100     22% bristles=1       n=  130  E1=      496.5+-    14.7  E2=     2984.9+-   428.6  ratio=  6.012+-0.791  [0s]
+broom          L=30,M=100     30% bristles=1       n=  130  E1=     2611.2+-   631.8  E2=     4745.2+-   542.5  ratio=  1.817+-0.367  [0s]
+broom          L=100,M=100    tip=1                n=  200  E1=     1161.2+-   168.6  E2=     1161.2+-   168.6  ratio=  1.000+-0.000  [0s]
+broom          L=100,M=100    hub=1                n=  200  E1=   705093.0+- 48089.2  E2=    80947.5+-  7096.6  ratio=  0.115+-0.005  [1s]
+broom          L=100,M=100    bristles=1           n=  200  E1=   662477.0+- 53943.5  E2=    75304.5+-  7049.5  ratio=  0.114+-0.005  [1s]
+broom          L=100,M=100    7% bristles=1        n=  200  E1=      495.1+-    23.8  E2=      693.1+-   121.4  ratio=  1.400+-0.207  [0s]
+broom          L=100,M=100    22% bristles=1       n=  200  E1=     1555.2+-   757.1  E2=     7008.9+-  1061.7  ratio=  4.507+-1.915  [0s]
+broom          L=100,M=100    30% bristles=1       n=  200  E1=    16150.1+-  4232.4  E2=    10533.7+-  1107.0  ratio=  0.652+-0.142  [0s]
+== 2_3_0.25 top forward ratios E tau_p2/E tau_p1:
+     6.012+-0.791  broom L=30,M=100 22% bristles=1 n=130
+     4.507+-1.915  broom L=100,M=100 22% bristles=1 n=200
+     3.294+-0.230  broom L=10,M=50 22% bristles=1 n=60
+     2.407+-0.191  broom L=10,M=50 30% bristles=1 n=60
+     1.874+-0.378  broom L=30,M=100 7% bristles=1 n=130
+     1.817+-0.367  broom L=30,M=100 30% bristles=1 n=130
+     1.807+-0.217  broom L=10,M=50 7% bristles=1 n=60
+     1.400+-0.207  broom L=100,M=100 7% bristles=1 n=200
+     1.000+-0.000  broom L=30,M=100 tip=1 n=130
+     1.000+-0.000  broom L=100,M=100 tip=1 n=200
+     0.972+-0.010  broom L=10,M=50 tip=1 n=60
+     0.747+-0.024  broom L=10,M=50 hub=1 n=60
+== 2_3_0.25 top reverse ratios E tau_p1/E tau_p2:
+     8.797  broom L=100,M=100 bristles=1 n=200
+     8.710  broom L=100,M=100 hub=1 n=200
+     2.451  broom L=30,M=100 bristles=1 n=130
+     2.448  broom L=30,M=100 hub=1 n=130
+     1.533  broom L=100,M=100 30% bristles=1 n=200
+     1.393  broom L=10,M=50 bristles=1 n=60
+     1.339  broom L=10,M=50 hub=1 n=60
+     1.029  broom L=10,M=50 tip=1 n=60
+     1.000  broom L=30,M=100 tip=1 n=130
+     1.000  broom L=100,M=100 tip=1 n=200
+     0.714  broom L=100,M=100 7% bristles=1 n=200
+     0.553  broom L=10,M=50 7% bristles=1 n=60
+== 2_3_0.25 done in 4s
+DONE

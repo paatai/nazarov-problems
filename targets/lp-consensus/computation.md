@@ -22,11 +22,12 @@ $N=|V|$. Error bars are $\pm1$ standard error. Code: `code_comp/` (§6).
      | $(2,3,\frac14)$ | 0.22, 0 (Theorem B profile) | 64000 | $263\pm95$ | $0.694\pm0.025$ | $0.856\pm0.026$ |
      | $(2,3,0.1)$ | 0.07, 0.07 | 16000 | $722\pm44$ | $0.778\pm0.013$ | $0.961\pm0.014$ |
      | $(1.5,4,\frac14)$ | 0.30, 0 | 64000 | $90\pm19$ | $0.448\pm0.020$ | $0.607\pm0.021$ |
-     | $(2,10,\frac14)$ | 0.20, 0.20 | 64000 | $17.5\pm1.1$ | $0.126\pm0.008$ (poor fit, decelerating) | $0.296\pm0.012$ |
+     | $(2,10,\frac14)$ | 0.20, 0.20 | $10^6$ | $24.6\pm3.1$ ($17.5\pm1.1$ at $n=64000$) | $0.126\pm0.008$ ($n\le64000$; poor fit) | $0.296\pm0.012$ ($n\le64000$) |
 
-     $\mathbb E\tau_{p_1}/N$ grows like $\ln n$ in all five rows. The fitted exponents of $\mathbb E\tau_{p_2}/N$ are close to
-     $2/(p_2-1)$ ($=1,\ 1,\ 0.67,\ 0.22$) [heuristic: lifetime of the hub's $p_2$-"lock"]. For $(2,10,\frac14)$ the growth is
-     slow at accessible sizes.
+     Exponents are WLS fits of $\log$ (ratio) or $\log(\mathbb E\tau_{p_2}/N)$ against $\log n$ over $n=250$–$64000$
+     ($250$–$16000$ for $(2,3,0.1)$). $\mathbb E\tau_{p_1}/N\approx\ln n+O(1)$ in all rows. The exponents of
+     $\mathbb E\tau_{p_2}/N$ are close to $2/(p_2-1)$, which is $1$ for $p_2=3$, $0.67$ for $p_2=4$ and $0.22$ for $p_2=10$
+     [heuristic: lifetime of the hub's $p_2$-"lock"]. For $(2,10,\frac14)$ the growth is slow but persists up to $n=10^6$.
    * **Broadcast tree** $[M,K,A]$ (found here; root at 1, $M$ hubs, $K$ children per hub, $A$ pendant anchors per child):
      ratio $\approx \ln M+O(1)$, with $\tau_{p_1}$ **equal to the root's first update time in every one of the 2000–2800 runs
      per parameter set**, so $\mathbb E\tau_{p_1}=N$:
@@ -41,8 +42,8 @@ $N=|V|$. Error bars are $\pm1$ standard error. Code: `code_comp/` (§6).
      [heuristic] At fixed $(K,A)$ the growth must stop at some (astronomically large, for $A>0$) $M$; a control with $A=0$
      shows this saturation already at $M\approx10$ (§4.2). A rigorous unbounded version needs $A\to\infty$ slowly.
 3. **Most promising family for an unbounded ratio at fixed $(p_1,p_2,\epsilon)$: the broom** (polynomial growth, already
-   $\approx 800$ at $n=6.4\cdot10^4$ for $(2,3,\frac14)$). For large $p_2$ (here $p_2=10$) the broom and the broadcast tree give
-   comparable, slowly growing ratios ($\approx17$–$18$) at the sizes reachable here.
+   $\approx 800$ at $n=6.4\cdot10^4$ for $(2,3,\frac14)$). For large $p_2$ (here $p_2=10$) both families grow slowly: broom
+   $17.5\to24.6$ over $n=6.4\cdot10^4\to10^6$; broadcast tree $18.3$ at $n=5.1\cdot10^5$.
 4. **Reverse direction** (context): $\mathbb E\tau_{p_1}\gg\mathbb E\tau_{p_2}$ happens polynomially, e.g. double stars with two
    clusters: $\mathbb E\tau_2/\mathbb E\tau_3=5.1$ ($a=b=64$) and $10.9$ ($a=b=256$), consistent with $\sqrt a$; for $p_1=1.5$,
    $p_2=4$ the reverse ratio is in the thousands (§4.4).
@@ -198,8 +199,12 @@ $(2,10,\frac14)$, $\rho=0.2$ (locks 0.2000, 0.4616), hub$_0=0.2$:
 | 4000 | 64 | 100 | 7.29 ± 0.13 | 107.1 ± 4.3 | 52.5 / 92.5 / 281.3 | 14.7 ± 0.4 |
 | 16000 | 127 | 40 | 8.65 ± 0.23 | 141.5 ± 9.5 | 74.4 / 121.7 / 304.2 | 16.4 ± 0.8 |
 | 64000 | 253 | 12 | 9.85 ± 0.37 | 170.5 ± 19.5 | 100.8 / 162.7 / 326.6 | 17.3 ± 1.5 |
-LARGE_2_10_ROWS
-Log-log fits ($n\le64000$): $\mathbb E\tau_{10}/N\sim n^{0.296(12)}$ ($\chi^2=23.9/3$); ratio $\sim n^{0.126(8)}$ ($\chi^2=18.1/3$).
+| 64000 (new seeds) | 253 | 24 | 9.81 ± 0.25 | 172.2 ± 14.6 | 100.8 / 156.0 / 394.1 | 17.5 ± 1.1 |
+| 256000 | 506 | 16 | 11.33 ± 0.33 | 225.0 ± 15.4 | 130.7 / 218.1 / 411.9 | 19.9 ± 1.1 |
+| 1000000 | 1000 | 6 | 13.56 ± 0.45 | 333.5 ± 51.3 | 230.1 / 280.0 / 535.5 | 24.6 ± 3.1 |
+
+Log-log fits ($n\le64000$, first five rows): $\mathbb E\tau_{10}/N\sim n^{0.296(12)}$ ($\chi^2=23.9/3$); ratio $\sim n^{0.126(8)}$
+($\chi^2=18.1/3$). Over $n=64000\to10^6$ the local exponent of $\mathbb E\tau_{10}/N$ is $\approx0.24$.
 
 Remarks.
 * hub$_0=0$ (Theorem B's profile) gives bimodal $p_2$ times: a late first hub update lets many 1-bristles copy 0, and those
@@ -212,8 +217,9 @@ Remarks.
 * The fitted exponents of $\mathbb E\tau_{p_2}/N$ ($0.93$–$0.96$ for $p_2=3$, $0.61$ for $p_2=4$, $0.30$ for $p_2=10$) are near
   $2/(p_2-1)$ [heuristic: the handle drags the lock by a fraction $\asymp n^{-1/(p_2-1)}$ of the hub–$z_1$ gap per hub update].
   This matches constructor A's guess $\mathbb E\tau_3\asymp Nn$ (ratio $\asymp n/\ln n$) for $p_2=3$.
-* $(2,10,\frac14)$ is the weak case: ratio $9.8\to17.5$ over $n=250\to64000$, still increasing beyond the error bars but
-  decelerating (log-log $\chi^2=18/3$). LARGE_2_10
+* $(2,10,\frac14)$ is the weak case: ratio $9.8\to17.5$ over $n=250\to64000$, decelerating (log-log $\chi^2=18/3$). The
+  extension to $n=2.56\cdot10^5$ and $10^6$ gives $19.9\pm1.1$ and $24.6\pm3.1$. So the growth continues, with
+  $\mathbb E\tau_{10}/N$ rising at local exponent $\approx0.24$ (heuristic $2/9$) and $\mathbb E\tau_2/N\approx\ln n+O(1)$.
 
 ### 4.2 Broadcast tree $[M,K,A]$ (new family; ratio $\approx\ln M$)
 
@@ -230,7 +236,76 @@ $\mathbb E\tau_{p_2}/N\approx\ln M+\gamma$ and the ratio is $\approx\ln M+0.577$
 $p_2$-only pollution: leaf children copy polluted hubs when $A=0$, and for $(2,3,0.1)$ whole hub subtrees heat up when $T_s$
 is late and then cool slowly through the root.
 
-BROADCAST_TABLES
+$(2,3,\frac14)$, $K=6$, $A=10$ (hub amplitudes: $p_1$ 0.1429, $p_2$ 0.2899):
+
+| $M$ | $n$ | $R$ | $\mathbb E\tau_2/n$ | $\mathbb E\tau_3/n$ | ratio | $\ln M+0.577$ | $P(\tau_2=T_s)$ |
+|---|---|---|---|---|---|---|---|
+| 10 | 671 | 400 | 0.987 ± 0.047 | 2.98 ± 0.10 | 3.02 ± 0.09 | 2.88 | 1.000 |
+| 30 | 2011 | 400 | 0.955 ± 0.053 | 4.00 ± 0.13 | 4.19 ± 0.14 | 3.98 | 1.000 |
+| 100 | 6701 | 400 | 0.988 ± 0.049 | 5.46 ± 0.14 | 5.52 ± 0.18 | 5.18 | 1.000 |
+| 300 | 20101 | 400 | 0.943 ± 0.047 | 6.75 ± 0.15 | 7.16 ± 0.24 | 6.28 | 1.000 |
+| 1000 | 67001 | 400 | 1.041 ± 0.047 | 8.06 ± 0.16 | 7.74 ± 0.23 | 7.48 | 1.000 |
+| 3000 | 201001 | 200 | 0.928 ± 0.065 | 9.42 ± 0.26 | 10.15 ± 0.50 | 8.58 | 1.000 |
+| 10000 | 670001 | 200 | 1.002 ± 0.067 | 11.21 ± 0.31 | 11.18 ± 0.50 | 9.79 | 1.000 |
+
+Fit: ratio $=0.39(15)+1.129(37)\ln M$, $\chi^2=8.7/5$.
+
+$(1.5,4,\frac14)$, $K=8$, $A=0$ (amplitudes 0.0154, 0.3333):
+
+| $M$ | $n$ | $R$ | $\mathbb E\tau_{1.5}/n$ | $\mathbb E\tau_4/n$ | ratio | $\ln M+0.577$ | $P(\tau_{1.5}=T_s)$ |
+|---|---|---|---|---|---|---|---|
+| 10 | 91 | 400 | 1.053 ± 0.051 | 6.46 ± 0.16 | 6.13 ± 0.23 | 2.88 | 1.000 |
+| 30 | 271 | 400 | 0.974 ± 0.047 | 8.25 ± 0.17 | 8.47 ± 0.31 | 3.98 | 1.000 |
+| 100 | 901 | 400 | 1.071 ± 0.053 | 10.21 ± 0.15 | 9.53 ± 0.37 | 5.18 | 1.000 |
+| 300 | 2701 | 400 | 1.043 ± 0.053 | 11.77 ± 0.16 | 11.29 ± 0.45 | 6.28 | 1.000 |
+| 1000 | 9001 | 400 | 0.980 ± 0.046 | 13.21 ± 0.16 | 13.48 ± 0.51 | 7.48 | 1.000 |
+| 3000 | 27001 | 400 | 0.971 ± 0.049 | 14.47 ± 0.15 | 14.90 ± 0.63 | 8.58 | 1.000 |
+| 10000 | 90001 | 200 | 1.050 ± 0.063 | 16.35 ± 0.22 | 15.58 ± 0.76 | 9.79 | 1.000 |
+| 30000 | 270001 | 200 | 1.044 ± 0.071 | 17.60 ± 0.23 | 16.86 ± 0.97 | 10.89 | 1.000 |
+
+Fit: ratio $=3.08(31)+1.434(65)\ln M$, $\chi^2=7.3/6$.
+
+$(2,10,\frac14)$, $K=50$, $A=0$ (amplitudes 0.0196, 0.3930):
+
+| $M$ | $n$ | $R$ | $\mathbb E\tau_2/n$ | $\mathbb E\tau_{10}/n$ | ratio | $\ln M+0.577$ | $P(\tau_2=T_s)$ |
+|---|---|---|---|---|---|---|---|
+| 10 | 511 | 400 | 1.030 ± 0.052 | 7.90 ± 0.18 | 7.67 ± 0.31 | 2.88 | 1.000 |
+| 30 | 1531 | 400 | 0.930 ± 0.046 | 10.34 ± 0.15 | 11.11 ± 0.47 | 3.98 | 1.000 |
+| 100 | 5101 | 400 | 1.009 ± 0.046 | 12.19 ± 0.13 | 12.08 ± 0.47 | 5.18 | 1.000 |
+| 300 | 15301 | 400 | 0.958 ± 0.045 | 13.48 ± 0.12 | 14.06 ± 0.58 | 6.28 | 1.000 |
+| 1000 | 51001 | 400 | 1.088 ± 0.055 | 15.33 ± 0.13 | 14.09 ± 0.62 | 7.48 | 1.000 |
+| 3000 | 153001 | 200 | 0.907 ± 0.062 | 16.27 ± 0.16 | 17.94 ± 1.10 | 8.58 | 1.000 |
+| 10000 | 510001 | 200 | 0.972 ± 0.066 | 17.77 ± 0.18 | 18.28 ± 1.11 | 9.79 | 1.000 |
+
+Fit: ratio $=4.61(46)+1.556(101)\ln M$, $\chi^2=16.0/5$. Here $\mathbb E\tau_{10}/n$ alone, the ratio's dominant part, has
+much smaller errors and increases by $1.2$–$1.9$ per factor 3 in $M$.
+
+$(2,3,0.1)$, $K=30$, $A=5$ (amplitudes 0.0323, 0.1544):
+
+| $M$ | $n$ | $R$ | $\mathbb E\tau_2/n$ | $\mathbb E\tau_3/n$ | ratio | $\ln M+0.577$ | $P(\tau_2=T_s)$ |
+|---|---|---|---|---|---|---|---|
+| 10 | 1811 | 400 | 0.882 ± 0.048 | 5.23 ± 0.28 | 5.93 ± 0.21 | 2.88 | 1.000 |
+| 30 | 5431 | 400 | 1.015 ± 0.052 | 9.38 ± 0.38 | 9.25 ± 0.28 | 3.98 | 1.000 |
+| 100 | 18101 | 400 | 1.040 ± 0.053 | 13.82 ± 0.43 | 13.28 ± 0.40 | 5.18 | 1.000 |
+| 300 | 54301 | 400 | 0.943 ± 0.048 | 16.96 ± 0.44 | 17.98 ± 0.60 | 6.28 | 1.000 |
+| 1000 | 181001 | 200 | 1.038 ± 0.083 | 21.72 ± 0.61 | 20.91 ± 1.18 | 7.48 | 1.000 |
+| 3000 | 543001 | 200 | 0.943 ± 0.063 | 25.10 ± 0.57 | 26.62 ± 1.30 | 8.58 | 1.000 |
+
+Fit: ratio $=-2.08(42)+3.408(118)\ln M$, $\chi^2=4.6/4$.
+
+Control, $(2,3,\frac14)$, $K=6$, $A=0$ (no anchors):
+
+| $M$ | $n$ | $R$ | $\mathbb E\tau_2/n$ | $\mathbb E\tau_3/n$ | ratio | $P(\tau_2=T_s)$ |
+|---|---|---|---|---|---|---|
+| 10 | 71 | 400 | 1.605 ± 0.116 | 5.40 ± 0.15 | 3.36 ± 0.19 | 0.807 |
+| 100 | 701 | 400 | 3.477 ± 0.235 | 9.33 ± 0.16 | 2.68 ± 0.15 | 0.625 |
+| 1000 | 7001 | 400 | 5.118 ± 0.308 | 12.18 ± 0.16 | 2.38 ± 0.12 | 0.500 |
+| 10000 | 70001 | 200 | 7.281 ± 0.491 | 15.22 ± 0.23 | 2.09 ± 0.11 | 0.375 |
+
+(Full table, $M=10,30,\dots,10^4$, in `results/broadcast_2_3_0.25_A0.json`; fit slope $-0.16\pm0.02$.)
+
+$\mathbb E\tau_{p_1}/n$ is consistent with 1 in every anchored or $p_1$-creep-free row, as it must be when $\tau_{p_1}=T_s$.
+Since $\mathbb E T_s=N$ exactly, $\mathbb E\tau_{p_2}/n$ is a lower-variance estimate of the ratio in those rows.
 
 Saturation at fixed $(K,A)$ [heuristic]. If $T_s$ is long, a hub can creep above $\epsilon$ under $p_1$ too, and with $M$
 hubs the luckiest one does so earlier, so at fixed $(K,A)$ the ratio is bounded as $M\to\infty$. The control

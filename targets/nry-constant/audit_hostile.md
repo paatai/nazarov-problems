@@ -263,13 +263,15 @@ $$\beta=6s-4-4st-12\kappa(1+st),\qquad D(t):=96\kappa a-b^2=-144\kappa^2(1+t^2)^
 
 ## 9. Remarks (do not block validity; no fixes required)
 
-1. **K1 wording.** "Its longest vertical chord is $E_0$" should read "*a* longest vertical chord", since $\ell\equiv100$ on
-   $[-\frac15,0]$. This is allowed by the paper; Example 1′ (verified here) gives a unique longest chord if a referee
-   prefers one.
+1. **K1 wording.** The headline (line 38) says "its longest vertical chord is $E_0$". It should read "*a* longest
+   vertical chord", since $\ell\equiv100$ on $[-\frac15,0]$. The constructor already says this in §2 (line 123), and it
+   is allowed by the paper. Example 1′ (verified here) gives a unique longest chord if a referee prefers one.
 2. **The "Markov–Krein" label for R3 is not load-bearing.** The proof given (comparison polynomial
    $(r-r_0)^2(r-1)$) is complete and self-contained.
-3. **§1's list of which lemmas Part 1 of the paper uses is not needed for K2.** The class for (**) is $\{\Omega_0\}$ by
-   definition (§1 above).
+3. **Ledger row A0 overstates the class.** It says "(**) concerns exactly $\mathcal Q$". In fact the paper's class
+   $\{\Omega_0\}$ is a proper subset of $\mathcal Q$: $\mathcal Q$ also contains non-polygons and sets with a vertical
+   left side. What is proved, and all that K2 needs, is that the two suprema coincide (Lemma 0(d) and §1 above). The
+   accompanying remarks on which lemmas Part 1 of the paper uses are not needed.
 4. **T′ ("horizontal strip, $h\equiv0$") is a wide-limit statement.** At finite $\ell$, a horizontal strip has
    $0<h\le\varepsilon$. The ledger already says "wide-limit". T′ is not part of K1 or K2.
 5. **`code/polygon_search.py` evaluates values through the identity of Lemma R1**, not from the vertices. The audit's

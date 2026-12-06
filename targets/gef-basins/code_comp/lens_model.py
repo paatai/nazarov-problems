@@ -204,9 +204,40 @@ def verify(X, p2, p4, p6, ntrial=20, seed=7):
     return out
 
 
+def robust_rank(ntrial=10, eps=1e-3, seed=11):
+    """Robustness of the best successful designs per X: fraction of random non-symmetric perturbations of size eps
+    that keep the double edge."""
+    rows = json.load(open(os.path.join(HERE, "results", "lens_model_scan.json")))
+    pick = []
+    for X in sorted({r["X"] for r in rows}):
+        for c0 in (-0.02, -0.01):
+            cand = [r for r in rows if r["X"] == X and r["c0"] == c0]
+            if cand:
+                pick.append(max(cand, key=lambda r: min(-r["D_s"], r["D_top"])))
+    rng = np.random.default_rng(seed)
+    out = []
+    for r in pick:
+        X, p2, p4, p6 = r["X"], r["p2"], r["p4"], r["p6"]
+        ok = 0
+        for _ in range(ntrial):
+            c = (rng.standard_normal(5) + 1j * rng.standard_normal(5)) * eps / np.sqrt(2)
+            P = np.zeros(7, complex)
+            P[[2, 4, 6]] = p2, p4, p6
+            P[:5] += c
+            ea, eb = (rng.standard_normal(2) + 1j * rng.standard_normal(2)) * eps / np.sqrt(2)
+            ok += int(lens_check(Model(-X + ea, X + eb, P), box=0.6, rsad=0.6, ng=49, desc_only=True)["double"])
+        out.append(dict(r, eps=eps, persists=ok, trials=ntrial))
+        print(f"X={X} c0={r['c0']} y1={r['y1']} y2={r['y2']} D_s={r['D_s']:.3f} D_0={r['D_0']:.3f} "
+              f"D_top={r['D_top']:.3f}: {ok}/{ntrial} at eps={eps}", flush=True)
+    with open(os.path.join(HERE, "results", "lens_model_robust.json"), "w") as fh:
+        json.dump(out, fh, indent=0)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "scan":
         scan()
+    elif sys.argv[1] == "robust":
+        robust_rank()
     else:
         X, p2, p4, p6 = map(float, sys.argv[2:6])
         res = verify(X, p2, p4, p6)

@@ -40,3 +40,4 @@ Determine $\kappa:=\sup_Q\,(c_p-c_a)$. Known: $\kappa\le 1/6$ (paper, Part 1); t
   unique positive root of 360k⁶+1992k⁵+3876k⁴−1890k³+129k²+34k−3 (Galois group S₆), not attained; proof = lifting to the wide-limit
   problem + Markov–Krein moment reduction to 3 variables + interval branch-and-bound certificate (computer-assisted).
   Hostile audit + blind reconstruction launched.
+- 2026-12-06 01:00 PT — K1, K2 **[proved — verified]** (AUDIT.md). Next: paper.

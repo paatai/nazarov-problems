@@ -252,3 +252,60 @@ star of stars  br=8x8x8       1 hub's leaves=1     n=  585  E1=   153781.3+-  27
 lollipop       m=10,L=20      path end=1           n=   30  E1=      882.2+-   138.3  E2=      797.1+-   119.7  ratio=  0.904+-0.013  [0s]
 lollipop       m=10,L=20      clique=1             n=   30  E1=    18285.3+-    22.3  E2=     9880.8+-    32.0  ratio=  0.540+-0.002  [0s]
 lollipop       m=30,L=50      path end=1           n=   80  E1=     2808.8+-   457.6  E2=     2806.3+-   456.5  ratio=  0.999+-0.001  [0s]
+lollipop       m=30,L=50      clique=1             n=   80  E1=   375776.0+-   102.6  E2=   171980.2+-   215.4  ratio=  0.458+-0.001  [6s]
+spider         legs=10,L=10   centre=1             n=  101  E1=     2135.5+-   142.7  E2=     2268.4+-   141.2  ratio=  1.062+-0.010  [0s]
+spider         legs=10,L=10   1 leg=1              n=  101  E1=    21011.2+-    59.4  E2=    21180.2+-    51.6  ratio=  1.008+-0.001  [0s]
+spider         legs=10,L=10   1 foot=1             n=  101  E1=     2632.6+-   315.9  E2=     2641.9+-   317.0  ratio=  1.004+-0.001  [0s]
+spider         legs=50,L=5    centre=1             n=  251  E1=     5586.9+-   264.6  E2=     5805.6+-   255.0  ratio=  1.039+-0.008  [0s]
+spider         legs=50,L=5    1 leg=1              n=  251  E1=    12974.4+-   128.3  E2=    13342.7+-   113.3  ratio=  1.028+-0.003  [0s]
+spider         legs=50,L=5    1 foot=1             n=  251  E1=     3748.8+-   384.3  E2=     3873.5+-   396.0  ratio=  1.033+-0.006  [0s]
+dumbbell       m=10,L=0       one clique=1         n=   20  E1=     2523.4+-     6.2  E2=      671.3+-     3.8  ratio=  0.266+-0.001  [0s]
+dumbbell       m=20,L=5       one clique=1         n=   45  E1=   120650.1+-    49.1  E2=    12071.9+-    21.8  ratio=  0.100+-0.000  [1s]
+ER giant       n=500,c=1.5    max-degree vertex=1  n=  303  E1=     9684.9+-  1111.8  E2=    17840.1+-  1699.7  ratio=  1.842+-0.071  [0s]
+ER giant       n=500,c=1.5    random vertex=1      n=  303  E1=     3247.1+-   291.3  E2=     5430.6+-   504.3  ratio=  1.672+-0.031  [0s]
+ER giant       n=500,c=1.5    BFS ball 10%=1       n=  303  E1=    45452.7+-   372.0  E2=    50108.7+-   359.0  ratio=  1.102+-0.006  [1s]
+ER giant       n=500,c=1.5    BFS half=1           n=  303  E1=   134731.9+-   684.5  E2=    95812.3+-   579.8  ratio=  0.711+-0.002  [1s]
+ER giant       n=500,c=4      max-degree vertex=1  n=  471  E1=     2198.1+-   153.5  E2=     4053.8+-   245.5  ratio=  1.844+-0.054  [0s]
+ER giant       n=500,c=4      random vertex=1      n=  471  E1=     1196.4+-   105.7  E2=     2319.4+-   196.7  ratio=  1.939+-0.066  [0s]
+ER giant       n=500,c=4      BFS ball 10%=1       n=  471  E1=     7033.1+-    84.1  E2=     9605.3+-   130.8  ratio=  1.366+-0.014  [0s]
+ER giant       n=500,c=4      BFS half=1           n=  471  E1=     9715.4+-   178.9  E2=    10613.1+-   191.7  ratio=  1.092+-0.008  [0s]
+BA             n=500,m=1      max-degree vertex=1  n=  500  E1=    31459.2+-  3454.0  E2=    32358.7+-  1860.6  ratio=  1.029+-0.064  [0s]
+BA             n=500,m=1      random vertex=1      n=  500  E1=     3110.4+-   289.9  E2=    11367.5+-  1384.2  ratio=  3.655+-0.211  [0s]
+BA             n=500,m=1      BFS ball 10%=1       n=  500  E1=   573541.2+-  2258.1  E2=   125800.5+-   404.0  ratio=  0.219+-0.001  [2s]
+BA             n=500,m=1      BFS half=1           n=  500  E1=   628876.6+-  1661.1  E2=   132315.8+-   286.4  ratio=  0.210+-0.000  [2s]
+BA             n=500,m=2      max-degree vertex=1  n=  500  E1=     3083.7+-   159.9  E2=     4516.7+-   189.9  ratio=  1.465+-0.034  [0s]
+BA             n=500,m=2      random vertex=1      n=  500  E1=      508.6+-    49.7  E2=     1621.6+-   152.0  ratio=  3.188+-0.239  [0s]
+BA             n=500,m=2      BFS ball 10%=1       n=  500  E1=     7375.5+-    75.0  E2=     8232.5+-    81.3  ratio=  1.116+-0.009  [0s]
+BA             n=500,m=2      BFS half=1           n=  500  E1=     8373.5+-    65.5  E2=     8924.5+-    85.6  ratio=  1.066+-0.007  [0s]
+random regular n=500,d=3      max-degree vertex=1  n=  500  E1=     2421.2+-   193.1  E2=     4072.7+-   353.1  ratio=  1.682+-0.037  [0s]
+random regular n=500,d=3      random vertex=1      n=  500  E1=     2209.5+-   203.4  E2=     3303.5+-   308.9  ratio=  1.495+-0.037  [0s]
+random regular n=500,d=3      BFS ball 10%=1       n=  500  E1=    17251.8+-   114.9  E2=    22639.2+-   118.8  ratio=  1.312+-0.005  [1s]
+random regular n=500,d=3      BFS half=1           n=  500  E1=    21640.9+-    71.9  E2=    23526.4+-    91.8  ratio=  1.087+-0.004  [1s]
+== 2_3_0.1 top forward ratios E tau_p2/E tau_p1:
+    52.256+-5.918  broom L=100,M=100 7% bristles=1 n=200
+    23.078+-6.534  broom L=30,M=100 7% bristles=1 n=130
+    11.754+-2.005  star of stars br=30x30 root=1 n=931
+     9.813+-0.653  broom L=10,M=50 7% bristles=1 n=60
+     4.720+-0.404  star of stars br=30x30 1 deepest leaf=1 n=931
+     4.643+-0.336  K_{a,b} a=30,b=30 1 big-side=1 n=60
+     3.844+-0.095  star of stars br=30x6x10 root=1 n=2011
+     3.733+-0.275  double star a=b=64 1 leaf=1 n=130
+     3.655+-0.211  BA n=500,m=1 random vertex=1 n=500
+     3.589+-0.247  K_{a,b} a=30,b=30 1 small-side=1 n=60
+     3.361+-0.111  star of stars br=8x8x8 root=1 n=585
+     3.188+-0.239  BA n=500,m=2 random vertex=1 n=500
+== 2_3_0.1 top reverse ratios E tau_p1/E tau_p2:
+    11.604  double star a=b=256 hub+its leaves=1 n=514
+    10.056  double star a=b=256 hub=1 n=514
+     9.994  dumbbell m=20,L=5 one clique=1 n=45
+     8.730  binary tree depth=10 left subtree=1 n=2047
+     5.510  double star a=b=64 hub+its leaves=1 n=130
+     4.827  binary tree depth=8 left subtree=1 n=511
+     4.753  BA n=500,m=1 BFS half=1 n=500
+     4.559  BA n=500,m=1 BFS ball 10%=1 n=500
+     4.554  double star a=b=64 hub=1 n=130
+     3.940  star of stars br=8x8x8 1 hub's leaves=1 n=585
+     3.867  star of stars br=30x6x10 1 hub's leaves=1 n=2011
+     3.839  star of stars br=10x6x10 1 hub's leaves=1 n=671
+== 2_3_0.1 done in 132s
+DONE
