@@ -195,9 +195,10 @@ def graph_stats(S, Rw):
         # loop saddles appear twice in lst
         qs = [q for (q, b) in lst if b == a]
         nloop = len(qs) // 2
-        # zero is possibly incomplete if a failed separatrix starts within 6 of it
+        # zero is possibly incomplete if a failed descending separatrix starts within 5 of it
         if len(bad_rows):
-            if np.any(np.abs(sad_traced[bad_rows] - Z[a]) < 6.0):
+            fr = bad_rows[np.any(st[bad_rows, :2] != 1, axis=1)]
+            if len(fr) and np.any(np.abs(sad_traced[fr] - Z[a]) < 5.0):
                 incomplete = True
         Svals.append(Sa)
         Nvals.append(len(nb))
@@ -284,6 +285,57 @@ def graph_stats(S, Rw):
     out["dm_hist"] = np.histogram(dm_edges, bins=np.arange(0, 8.25, 0.25))[0]
     out["deg1_idx"] = [int(m) for m, d in zip(np.where(min_)[0], degv) if d == 1]
     out["deg2_idx"] = [int(m) for m, d in zip(np.where(min_)[0], degv) if d == 2]
+    out["n_deg1"] = len(out["deg1_idx"])
+    out["n_deg2"] = len(out["deg2_idx"])
+    out["n_deg2_M2"] = int(np.sum((degv == 2) & (Mv == 2)))
+    out["n_pendant"] = int(np.sum(Svals == 1))
+    out["n_M_lt_deg"] = int(np.sum(Mv < degv))
+
+    # ---- explicit examples (coordinates), for the construction of a robust configuration
+    def c2(p):
+        return [round(float(p.real), 10), round(float(p.imag), 10)]
+
+    def sad_rec(q):
+        s = sad_traced[q]
+        return dict(s=c2(s), D_s=float(S.Ds[sidx[q]]), zeros=[int(tg[q, 0]), int(tg[q, 1])],
+                    maxima=[int(tg[q, 2]), int(tg[q, 3])], min_dist_to_other_saddle=[float(x) for x in md[q]])
+
+    def zrec(idx):
+        return {str(int(k)): c2(Z[k]) for k in idx if k >= 0}
+
+    def mrec(idx):
+        return {str(int(k)): dict(m=c2(mx[k]), D_m=float(S.Dm[k])) for k in idx if k >= 0}
+
+    ex = {"loop": [], "double": [], "deg1": [], "deg2": [], "pendant": []}
+    for q in loop_rows:
+        r = sad_rec(q)
+        ex["loop"].append(dict(saddle=r, zero_coords=zrec(set(r["zeros"])), max_coords=mrec(set(r["maxima"]))))
+    done = set()
+    for q in multi_rows:
+        key = (min(tg[q, 0], tg[q, 1]), max(tg[q, 0], tg[q, 1]))
+        if key in done:
+            continue
+        done.add(key)
+        qs = [qq for qq in range(len(sidx)) if ok[qq] and (min(tg[qq, 0], tg[qq, 1]), max(tg[qq, 0], tg[qq, 1])) == key]
+        recs = [sad_rec(qq) for qq in qs]
+        ms = set()
+        for r in recs:
+            ms.update(r["maxima"])
+        ex["double"].append(dict(saddles=recs, zero_coords=zrec(key), max_coords=mrec(ms)))
+    for kind, lst in (("deg1", out["deg1_idx"]), ("deg2", out["deg2_idx"])):
+        for m in lst[:3]:
+            recs = [sad_rec(q) for q in msad[m]]
+            zs = set()
+            for r in recs:
+                zs.update(r["zeros"])
+            ex[kind].append(dict(max=int(m), saddles=recs, zero_coords=zrec(zs), max_coords=mrec({m})))
+    for a, Sa in zip(np.where(zin)[0], Svals):
+        if Sa == 1 and len(ex["pendant"]) < 2:
+            q = zsad[a][0][0]
+            r = sad_rec(q)
+            ex["pendant"].append(dict(zero=int(a), saddle=r, zero_coords=zrec(set(r["zeros"])),
+                                      max_coords=mrec(set(r["maxima"]))))
+    out["examples"] = ex
 
     # ---- validation quantities
     out["S_total_check"] = int(Svals.sum()) - 2 * out["ns"]       # mean 0 (boundary terms)

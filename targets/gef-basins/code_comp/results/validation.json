@@ -1,0 +1,101 @@
+{
+ "patch_accuracy": [
+  {
+   "seed": 11,
+   "R": 18.0,
+   "K": 812,
+   "nflag": 0,
+   "max_rel_err_value": 1.3317422819473002e-13,
+   "median_rel_err_value": 3.3852881416956023e-14,
+   "max_abs_err_gradU": 9.337958829563037e-13,
+   "median_abs_err_gradU": 4.648003562615759e-15,
+   "radius_max": 18.508000859407474
+  },
+  {
+   "seed": 12,
+   "R": 18.0,
+   "K": 812,
+   "nflag": 0,
+   "max_rel_err_value": 1.7286867296862328e-13,
+   "median_rel_err_value": 3.026404650739058e-14,
+   "max_abs_err_gradU": 2.7274385877003336e-13,
+   "median_abs_err_gradU": 4.40299209558995e-15,
+   "radius_max": 18.508000859407474
+  }
+ ],
+ "points_mpmath": {
+  "zero_pos_err_max": 1.8115356374411762e-14,
+  "crit_pos_err_max": 7.160723346098895e-15,
+  "crit_detHess_err_max": 1.0480505352461478e-13
+ },
+ "patch_stationarity_E|b_n|^2n!": [
+  0.983045171529387,
+  0.9853658372996363,
+  0.9776994751700475,
+  1.0078206957428488,
+  0.9633228938356635,
+  1.0223721994993442,
+  0.9201331423794723,
+  0.9890414064320743,
+  1.027388965488004,
+  0.9774528411787664,
+  0.9512620604009623,
+  0.9942090167413468
+ ],
+ "endpoint_robustness": [
+  {
+   "seed": 11,
+   "n_saddles": 190,
+   "all_endpoints_identical": true,
+   "n_saddles_differ": 0,
+   "max_length_difference": 0.008254618460143526
+  },
+  {
+   "seed": 13,
+   "n_saddles": 191,
+   "all_endpoints_identical": true,
+   "n_saddles_differ": 0,
+   "max_length_difference": 0.008781155327075685
+  },
+  {
+   "seed": 14,
+   "n_saddles": 189,
+   "all_endpoints_identical": true,
+   "n_saddles_differ": 0,
+   "max_length_difference": 0.009367150639676525
+  }
+ ],
+ "basins": [
+  {
+   "seed": 21,
+   "grid_h": 0.04,
+   "box": 7.0,
+   "n_points": 122500,
+   "n_unassigned": 0,
+   "time_s": 4.882516384124756,
+   "n_basins": 11,
+   "area_mean": 3.1408,
+   "area_min": 3.1328000000000005,
+   "area_max": 3.1488,
+   "area_std": 0.004627192355079795,
+   "sep_neighbours_missing_on_grid": 0,
+   "grid_neighbours_not_explained": 0
+  },
+  {
+   "seed": 22,
+   "grid_h": 0.04,
+   "box": 7.0,
+   "n_points": 122500,
+   "n_unassigned": 0,
+   "time_s": 3.4649388790130615,
+   "n_basins": 12,
+   "area_mean": 3.1400000000000006,
+   "area_min": 3.12,
+   "area_max": 3.1552,
+   "area_std": 0.00947698967675561,
+   "sep_neighbours_missing_on_grid": 0,
+   "grid_neighbours_not_explained": 0
+  }
+ ],
+ "time_s": 26.49200749397278
+}

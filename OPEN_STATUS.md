@@ -5,12 +5,27 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160).
+Counts: STILL OPEN: 95, PARTIALLY SOLVED: 33, UNCLEAR: 29, SOLVED: 28 (total 185).
 
 ## Summary
 
 | Problem | Short title | Status |
 |---|---|---|
+| P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN |
+| P004-Q5 | Sharp constant in Turán's lemma | STILL OPEN |
+| P004-Q6 | / P005-Q6: One-sided uncertainty principle for decay in distribution | STILL OPEN |
+| P005-Q3 | Quantitative Zygmund theorem for a union of two Zygmund spectra | STILL OPEN |
+| P005-Q4 | Optimal exponent β* in the quantitative Zygmund theorem | STILL OPEN |
+| P005-Q5 | Semi-one-sided uniqueness without the logarithmic factor | STILL OPEN |
+| P006-Q1 | / P008: Can L_λ/log²λ converge for a polygon with an irrational slope? | STILL OPEN |
+| P006-Q2 | / P008: Do the almost-sure liminf and limsup coincide (ω = Ω)? | STILL OPEN |
+| P006-Q3 | / P008: Discrete versus continuous Dirichlet kernels for convex domains | STILL OPEN |
+| P007-Q1 | Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1 | STILL OPEN |
+| P014-Q1 | Is U(𝕋) large for Bessel systems with ∫/ψ_j/ ≥ β? | STILL OPEN |
+| P014-Q2 | Is H^∞(𝔻) large in H²(𝔻)? | STILL OPEN |
+| P014-Q3 | Duality characterization of large spaces (believed false by the author) | STILL OPEN |
+| P014-Q4 | Is largeness determined by finite subsystems? | STILL OPEN |
+| P026-Q1 | Level sets of logarithmic potentials and the "ideal" bound /E/^c | STILL OPEN |
 | P030-Q2 | Mutual (non-)implications between four weak-boundedness conditions | STILL OPEN |
 | P031-Q1 | $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument | STILL OPEN |
 | P031-Q2 | Marshall–Smith angular-mass inequality without univalence | STILL OPEN |
@@ -91,6 +106,8 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 | P142-Q1 | Monotonicity in p of the ε-consensus time (absolute constant) | STILL OPEN |
 | P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN |
 | P144-Q2 | a continuum of affinely inequivalent non-elliptic solutions | STILL OPEN |
+| P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED |
+| P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED |
 | P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED |
 | P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED |
 | P039-Q2 | Sharpness of the KNV double-exponential gradient bound for critical SQG | PARTIALLY SOLVED |
@@ -123,6 +140,12 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED |
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED |
 | P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR |
+| P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR |
+| P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR |
+| P022-Q2 | Calculus of the Bang degree | UNCLEAR |
+| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR |
+| P026-Q2 | Disc version with capacity | UNCLEAR |
+| P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR |
 | P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR |
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR |
 | P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | UNCLEAR |
@@ -141,11 +164,12 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 | P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR |
 | P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR |
-| P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | UNCLEAR |
 | P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR |
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR |
+| P004-Q2 | Level sets of Cauchy integrals of measures: projections and capacity | SOLVED |
+| P005-Q1 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | SOLVED |
 | P016-Q1 | Busemann–Petty problem in ℝ^4 | SOLVED |
 | P025-Q1 | Milman's question on ψ₂-directions | SOLVED |
 | P027-Q1 | (1.3) without unconditionality | SOLVED |
@@ -169,6 +193,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 | P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED |
 | P108-Q3 | Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary? | SOLVED |
 | P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED |
+| P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED |
 
@@ -193,6 +218,374 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
   suggested angle=none.
 
+### P004-Q1 / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl
+- Statement: Is there an absolute δ > 0 such that for all n, l ∈ ℕ, all λ_1, …, λ_n ∈ ℂ with |λ_k| ≤ 1 and every nonzero p(z) = Σ_{k=1}^n c_k e^{iλ_k z}, every disc of radius δl contains at most l + n − 2 zeros of p (equivalently, up to the constant, at most (n−1) + r/δ zeros in any disc of radius r)? P005-Q2 is the same statement after rescaling to |λ̃_k| ≤ n − 1.
+- Status: PARTIALLY SOLVED.
+- Evidence:
+  - The case l = 1 ("As far as I understand, this is unclear even for l = 1") was already settled by W. K. Hayman, "Differential inequalities and local valency", Pacific J. Math. 44 (1973) 117–137. His Theorem 7: an exponential polynomial of order n whose frequencies satisfy max|ω| = Δ "has at most n − 1 zeros in |z − z_0| < Δ^{−1} × max{0.025, 0.15n^{−1/2}}". So δ = 0.025 works for l = 1.
+  - Large l: Tijdeman, Indag. Math. 74 (1971) 1–7, DOI 10.1016/S1385-7258(71)80003-3 (as quoted by Hayman): any disc of radius R contains at most 3(n−1) + 4RΔ zeros. With R = δl and Δ ≤ 1 this is ≤ l + n − 2 as soon as l ≥ (2n−1)/(1−4δ). So the problem holds for l ≥ Cn (my remark).
+  - Spectra of bounded path length: A. Khovanskii and S. Yakovenko, "Generalized Rolle theorem in ℝⁿ and ℂ", J. Dynam. Control Systems 2 (1996) 103–123, DOI 10.1007/BF02259625, Theorem 2. In a bounded convex domain U, a quasipolynomial of degree d with spectrum Λ has at most d − 1 + (1/π)ℓ(Λ)·diam U zeros, where ℓ(Λ) is the length of the shortest polyline through Λ, and this is < d − 1 + 2(√#Λ + 1)·diam Λ·diam U. My remark on the consequences:
+    - The problem holds with an absolute δ whenever ℓ(Λ) = O(1), e.g. real frequencies or frequencies on a curve of bounded length.
+    - In general it holds with δ ≍ n^{−1/2}.
+    - The method goes back to Voorhoeve's index, M. Voorhoeve, Math. Z. 151 (1976) 277–294, DOI 10.1007/BF01214940.
+  - What remains open: 2 ≤ l < Cn when the frequencies are spread over the unit disc (ℓ(Λ) ≫ 1).
+- Most recent confirmation of openness: No paper restating Problem 1 was found. The Khovanskii–Yakovenko bound (1996, with the √n loss) is the latest general zero count found. None of its 36 OpenAlex citing works addresses this question. All titles were scanned, and "Rolle models in the real and complex world" (2024) and "Sharp zero estimates for trajectories of polynomial vector fields" (2026) were checked on arXiv.
+- Best known results now: any disc of radius r contains at most this many zeros:
+  - min{3(n−1) + 4r (Tijdeman), (n−1) + (2r/π)ℓ(Λ) (Khovanskii–Yakovenko)}, where the Khovanskii–Yakovenko term is < (n−1) + 8(√n + 1)r for |λ_k| ≤ 1;
+  - n − 1 for r ≤ 0.025 (Hayman);
+  - 4(n−1) + 7r (P005, Lemma 4.2).
+- Searches done (all 2026-12-06):
+  - arXiv:
+    - abs:"exponential polynomial" AND abs:zeros AND abs:disc (2)
+    - abs:"valent" AND abs:"exponential polynomials" (0)
+    - abs:quasipolynomial AND abs:zeros AND abs:complex (9)
+    - abs:"exponential sums" AND abs:"zeros" AND abs:"disk" (5)
+    - ti:"Value distribution of exponential polynomials" (1)
+    - ti:"Rolle models" (5)
+    - ti:"Sharp zero estimates for trajectories" (1)
+  - OpenAlex:
+    - cites:W2032587018 (Khovanskii–Yakovenko 1996; 36)
+    - search "On the oscillation of exponential polynomials Voorhoeve" (33)
+    - search "Generalized Rolle theorem in R^n and C" (3918, noise after the first page)
+    - fulltext.search "Chebyshev excess" (0)
+  - zbMATH: au:Voorhoeve (35).
+  - WebSearch:
+    - "Voorhoeve "On the oscillation of exponential polynomials" Math. Z. 151 1976 number of zeros disc bound" (5)
+    - "Khovanskii Yakovenko complex Rolle theorem quasipolynomial number of zeros convex domain perimeter frequencies path length bound" (5)
+    - three queries on "exponential polynomial with |λ| ≤ 1 has at most n−1 zeros in a disc" (paraphrased, 5 each)
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the coefficient 1 in front of n−1 must survive when the frequencies fill the disc (Khovanskii–Yakovenko lose ℓ(Λ) ≍ √n, Tijdeman loses a factor 3 in front of n−1);
+  suggested angle=first test numerically whether frequencies on a √n × √n grid can force (n−1) + K zeros in a disc of radius O(1) with K unbounded (this would disprove the conjecture); otherwise combine Hayman's local-valency method (l = 1) with a covering argument over scales.
+
+### P004-Q2: Level sets of Cauchy integrals of measures: projections and capacity
+- Statement: Let Q_y = {z : |C_μ(z)| > y}. (a) Is m_1(P_ϰ(Q_y)) ≤ A‖μ‖/y for every finite complex measure μ on ℂ, every y > 0 and every line ϰ (P_ϰ = orthogonal projection onto ϰ)? (b) Can the capacity of Q_y be estimated in terms of ‖μ‖/y?
+- Status: SOLVED. (a) is negative. (b) is positive for analytic capacity and negative for logarithmic capacity.
+- Evidence:
+  - (a), negative, already before the question was asked: J. M. Marstrand, "The distribution of the logarithmic derivative of a polynomial", J. London Math. Soc. 38 (1963) 495–500. He constructed polynomials Q_N of degree N (so C_μ = Q_N′/Q_N with N unit masses and ‖μ‖ = N) for which the projection of {|Q_N′/Q_N| > P} onto the real axis has measure > cP^{−1}N(log N)^{1/2}(log log N)^{−1/2} (as quoted in Anderson–Eiderman, eq. (1.3)).
+  - Sharp order: J. M. Anderson and V. Ya. Eiderman, "Cauchy transforms of point masses: the logarithmic derivative of polynomials", Ann. of Math. 163 (2006) 1057–1076, DOI 10.4007/annals.2006.163.1057.
+    - Theorem 2.1: the 1-dimensional Hausdorff content of {|Σ_{k≤N} 1/(z − z_k)| > P} is < cP^{−1}N(log N)^{1/2}.
+    - Theorem 2.2: for every N and P there are points (corners of the squares of a four-corner Cantor set) where the content is > cP^{−1}N(log N)^{1/2}. Moreover "there is a straight line L such that |Π| > cNP^{−1}(log N)^{1/2}, where Π is the projection".
+    - So no absolute A exists in (a). For measures with N atoms the optimal factor is ≍ (log N)^{1/2}.
+    - The section estimate 2eN/P goes back to Macintyre–Fuchs, J. London Math. Soc. 15 (1940) 162–168.
+  - (b), analytic capacity:
+    - X. Tolsa, "On the analytic capacity γ+", Indiana Univ. Math. J. 51 (2002) 317–344, proves the weak-type bound γ+({C_*ν > λ}) ≤ C‖ν‖/λ for the maximal Cauchy transform of a finite complex measure (p. 321).
+    - X. Tolsa, "Painlevé's problem and the semiadditivity of analytic capacity", Acta Math. 190 (2003) 105–149, proves γ ≈ γ+.
+    - Since |C_μ| ≤ C_*μ wherever C_μ is defined, γ(Q_y) ≤ C‖μ‖/y (my remark).
+    - Cartan-type estimates for other kernels: V. Ya. Eiderman, Sb. Math. 198:8 (2007) 1175–1220.
+  - (b), logarithmic capacity: no estimate in terms of ‖μ‖/y alone exists (my remark). Take μ = (1/N)Σ δ_{ω_k} over the N-th roots of unity. Then C_μ(z) = z^{N−1}/(z^N − 1), and for small c > 0, Q_y contains the lemniscate {|z^N − 1| < c/y}. Its logarithmic capacity is (c/y)^{1/N}, which tends to 1 as N → ∞ with ‖μ‖ = 1 and y fixed.
+- Most recent confirmation of openness: not applicable (solved). OpenAlex lists 1 citing work of P004, unrelated to Problem 2.
+- Best known results now:
+  - For measures with N atoms, the projections and the Hausdorff content of Q_y are ≍ (‖μ‖/y)(log N)^{1/2} in the worst case (Anderson–Eiderman 2006, upper and lower bounds).
+  - Analytic capacity: γ(Q_y) ≤ C‖μ‖/y.
+- Searches done (all 2026-12-06):
+  - OpenAlex cites:W1992191271 (P004; 1).
+  - WebSearch "Cauchy transform level set projection length logarithmic derivative polynomial" (5, paraphrased).
+  - WebSearch "analytic capacity of the set where the Cauchy integral is large weak type" (5, paraphrased).
+  - Full text of Anderson–Eiderman 2006 read.
+- Attack assessment: precision=semi ((a) precise, (b) vague); tractability in a 2-day intense effort=not applicable (solved); key difficulty=none left for the stated questions; the remaining vague issue is which capacity belongs in a complex Turán lemma;
+  suggested angle=none.
+
+### P004-Q3: Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability
+- Statement: For 2 < p < ∞ and ε > 0, the conjecture has two parts:
+  - (i) every Λ(p)-set Λ ⊂ ℤ satisfies sup{∫_𝕋 log^{(p−2−ε)/2}(1 + 1/|f|) dμ : ‖f‖_2 = 1, spec f ⊂ Λ} < ∞;
+  - (ii) uniform log^{(p−2)/2}-integrability implies the Λ(p−ε) property.
+  The weakest open form singled out by the author is any implication at all between "Λ(p)" and "uniform log^q-integrability".
+- Status: STILL OPEN.
+- Evidence:
+  - Only special classes are known. Nazarov's unpublished 1995 preprint, "Summability of large powers of logarithm of classic lacunary series and its simplest consequences" (on the author's preprint page), Theorem 2:
+    - if R(Λ) < ∞ and the difference set DΛ is a Λ(p)-set, then C(E) ≤ exp{B/μ(E)^{4/p+ε}}, hence f has uniform log^{p/4−ε}-integrability;
+    - the author adds that the power −4/p−ε "cannot be replaced by −1/(2p−1)+ε".
+  - A refereed proof of that theorem is Theorem 2.6 and Appendix B of A. Sartori, "Asymptotic nodal length and log-integrability of toral eigenfunctions", Comm. Math. Phys. (2023), arXiv:2101.06985, DOI 10.1007/s00220-023-04752-3. The hypothesis is on DΛ, not on Λ, and the exponent p/4 is far from (p−2)/2.
+  - Mikheev's theorem (1975) gives only finiteness of C(E, Λ) for each E when Λ is a Λ(p)-set (p > 2), with no uniformity.
+- Most recent confirmation of openness: No paper restating the conjecture was found. Sartori 2023 (Theorem 2.6) still needs the difference-set hypothesis, which indicates that no implication from the Λ(p) property alone was available.
+- Best known results now:
+  - R(Λ) < ∞ and DΛ ∈ Λ(p) imply uniform log^{p/4−ε}-integrability.
+  - Zygmund spectra, a special Λ(4) class: log^{1/2−ε} (P005).
+  - General Λ(p)-sets: qualitative results only.
+- Searches done (all 2026-12-06):
+  - WebSearch "Kislyakov conjecture Lambda(p) sets log-integrability uniqueness sets of positive measure" (5, paraphrased).
+  - WebSearch "Lambda(p) set logarithm integrable union of two lacunary sequences" (5).
+  - OpenAlex fulltext.search "S_p-system" (1, irrelevant); fulltext.search "Mikheev's theorem" (1, irrelevant).
+  - arXiv abs:"Lambda(p)" AND abs:"positive measure" (0); abs:"log-integrability" (21; Sartori is the relevant hit).
+- Attack assessment: precision=semi (several variants); tractability in a 2-day intense effort=low; key difficulty=no known mechanism turns an L^p–L² inequality into uniform lower bounds for |f| on arbitrary sets of positive measure;
+  suggested angle=look for a counterexample to (ii) among random sets where a Turán-type argument gives uniform log-integrability but the Λ(p) constant blows up.
+
+### P004-Q4: Havin's question: log-integrability for Zygmund-lacunary spectra
+- Statement: If R(Λ) = sup_{r≠0} #{(λ, λ′) ∈ Λ² : λ − λ′ = r} < ∞ and f ∈ L²(𝕋) ∖ {0} has spec f ⊂ Λ, is log|f| ∈ L¹(𝕋)?
+- Status: PARTIALLY SOLVED.
+- Evidence:
+  - Hadamard-lacunary spectra: Nazarov's 1995 preprint (see P004-Q3) proves C(E) ≤ exp{B log^{10}(2/μ(E))} for "classic lacunary series" and deduces that every power of log(1 + 1/|f|) is integrable.
+    - Verbatim: "it was conjectured that any (arbitrarily large) power of log|f| is integrable … The following modification of theorem 1 allows to prove this conjecture".
+    - Also: "The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs E".
+  - Spectra with R(Λ) < ∞ and DΛ ∈ Λ(p), p > 4: uniform log^{p/4−ε}-integrability (same preprint, Theorem 2; reproved in Sartori, CMP 2023, Theorem 2.6). Since p/4 > 1, log|f| ∈ L¹, so Havin's question has a positive answer for this class.
+  - General Zygmund spectra: only log^{1/2−ε} is known (P005, Corollary IV).
+- Most recent confirmation of openness: Sartori, arXiv:2101.06985 (CMP 2023), proves log-integrability only under the extra hypothesis on DΛ (Theorem 2.6). No paper proving log|f| ∈ L¹ for all Zygmund spectra was found.
+- Best known results now:
+  - For general R(Λ) < ∞, ∫ log^{1/2−ε}(1 + 1/|f|) < ∞, via C(E) ≤ exp{B/μ(E)^{2+ε}}. Log-integrability would need C(E) ≤ exp{B/μ(E)^β} with β < 1.
+  - Mandelbrojt-type examples show that C(E) cannot be better than exp{B/μ(E)^{1−ε}} on arcs, which does not rule log-integrability out.
+- Searches done (all 2026-12-06):
+  - arXiv abs:"log-integrability" (21); abs:lacunary AND abs:Zygmund AND abs:uniqueness (0).
+  - OpenAlex fulltext.search "Zygmund lacunary" (19); fulltext.search "Havin's question" (2, unrelated); search on the title of P005 (14012, noise; first page scanned).
+  - WebSearch "Havin question logarithm integrable lacunary Fourier series Zygmund condition Nazarov" (5, paraphrased).
+  - The author's preprint page (web-archive snapshot) and the source of the 1995 preprint were read.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the known method gives exponent β = 2+ε in C(E) ≤ exp(B/μ(E)^β), while log-integrability needs β < 1;
+  suggested angle=exploit Zygmund's condition through |f|² − ‖f‖²₂ (spectrum in DΛ with bounded multiplicity), as in the preprint, aiming first at β < 2 (P005-Q4).
+
+### P004-Q5: Sharp constant in Turán's lemma
+- Statement: Determine the optimal absolute constant A (at least lim sup_{n→∞} of the optimal A_n) in sup_I|p| ≤ (A|I|/|J|)^{n−1} sup_J|p| for p(t) = Σ_{k=1}^n c_k e^{iλ_k t}, λ_k ∈ ℝ, and intervals J ⊂ I (and for measurable E ⊂ I in place of J). Is A = 4, the Remez–Chebyshev value for algebraic polynomials, enough?
+- Status: STILL OPEN.
+- Evidence:
+  - Upper bounds:
+    - Turán's interval constant is 4e.
+    - The first inequality in P005, eq. (1.2), is |S_0| ≤ n{2e(m+n−1)/n}^{n−1} max_{m<k≤m+n}|S_k|. Applied with step |J|/n it gives sup_I|p| ≤ n{2e(|I|/|J| + 1)}^{n−1} sup_J|p| (my remark), i.e. A ≤ 2e(1 + o(1)) when n → ∞ and |I|/|J| → ∞.
+    - Measurable sets: 316 (P005, Theorem 1.5). Integer frequencies on 𝕋: 16e/π (P005, Theorem 1.4; P017).
+  - Lower bound: exponential sums with frequencies kε (ε → 0) converge to algebraic polynomials of degree n − 1, and T_{n−1}(2|I|/|J| − 1) ≈ ½(4|I|/|J|)^{n−1}, so A ≥ 4.
+  - O. Friedland, "A Disk-Growth Remez Principle and a Modular Proof of the Measurable Turán–Nazarov Inequality", arXiv:2606.24823 (2026), reproves the measurable inequality with the sharp exponent m − 1. He states: "No sharpness is claimed for the absolute constant in the algebraic base."
+- Most recent confirmation of openness: Friedland, arXiv:2606.24823 (2026), quoted above.
+- Best known results now:
+  - Intervals: 4 ≤ A_∞ ≤ 2e asymptotically, and A ≤ 4e for all n.
+  - Measurable E: A ≤ 316.
+  - 𝕋 with integer frequencies: 16e/π.
+- Searches done (all 2026-12-06):
+  - arXiv:
+    - abs:"Turan" AND abs:"lemma" AND abs:"exponential" (1)
+    - abs:"Turan-Nazarov" (1)
+    - abs:"Turan lemma" (0)
+    - abs:"Turan's lemma" (0)
+    - all:"Turan" AND all:"exponential sums" AND all:"sharp" (1)
+    - abs:Turan AND abs:lemma AND abs:polynomials (2)
+  - OpenAlex:
+    - fulltext.search "Turan's lemma" (96)
+    - title_and_abstract.search "Turan lemma sharp constant" (9)
+    - title.search "Turan lemma complete version" (1)
+    - cites:W2115704532 (P017; 20)
+  - WebSearch "sharp constant Turan lemma exponential sums 4e" (5, paraphrased); "Turan-Nazarov inequality optimal constant" (5, paraphrased).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the asymptotic interval constant (low for measurable sets); key difficulty=the power-sum method falls short of the Chebyshev extremal (2e against 4), and complex exponentials lack the Chebyshev-system structure behind Remez's proof;
+  suggested angle=numerically maximise sup_I|p|/sup_J|p| over frequencies and coefficients for small n to see whether exponential sums can beat T_{n−1}; if they cannot, try a proof via Langer's lemma (real zero counts) and interpolation at the zeros.
+
+### P004-Q6 / P005-Q6: One-sided uncertainty principle for decay in distribution
+- Statement: Suppose f and f̂ are both small only on ℝ_−, in the sense of decreasing majorants in distribution there: e.g. decay like e^{−Bx^p} and e^{−B′x^{p′}} with B^{1/p}B′^{1/p′} large, or tails Φ, Ψ with liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0. Must f ≡ 0?
+- Status: STILL OPEN.
+- Evidence:
+  - Pointwise one-sided Morgan-type theorems are known: Morgan (1934); A. Bonami and B. Demange, "A survey on uncertainty principles related to quadratic forms", Collect. Math. 2006 (extra volume) 1–36; B. Demange, "Uncertainty principles associated to non-degenerate quadratic forms", Mém. Soc. Math. Fr. 119 (2009).
+  - Demange still writes "we do not know examples of solutions for ab = sin(π/p)" (the critical case of the pointwise one-sided theorem).
+  - In the distributional setting only the qualitative statement of P005 §2.5 is known: μ(supp f ∩ ℝ_−) < ∞ and μ(spec f ∩ ℝ_−) < ∞ imply f ≡ 0. No quantitative one-sided result for decay in distribution was found.
+- Most recent confirmation of openness: No paper stating the problem was found. The recent Morgan-type papers found are pointwise, discrete or dynamical versions, not decay in distribution: arXiv:2611.17073, arXiv:2605.03679 and arXiv:2601.16279 (2026), and arXiv:2502.02255 (2025).
+- Best known results now:
+  - Pointwise: one-sided Morgan theorems with the constant b_2(p), away from the critical case.
+  - In distribution: only the finite-measure one-sided Amrein–Berthier theorem (P005 §2.5).
+- Searches done (all 2026-12-06):
+  - arXiv abs:"one-sided" AND abs:"uncertainty principle" (3); abs:"decreasing rearrangement" AND abs:"Fourier" (7); abs:"Morgan" AND abs:"uncertainty principle" (8).
+  - WebSearch "one-sided Morgan theorem uncertainty principle decay in distribution rearrangement" (5, paraphrased).
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=smallness in distribution on a half-line gives no analyticity in a half-plane, so Phragmén–Lindelöf arguments do not apply;
+  suggested angle=first try the order-level statement (1/p + 1/q < 1) by combining the one-sided Amrein–Berthier argument (P005 §2.5) with the semi-one-sided Theorem 2.4.
+
+### P005-Q1: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)
+- Statement: Is C(E, Σ) ≤ A_δ e^{(π/2+δ)|E||Σ|} for all E, Σ ⊂ ℝ of finite measure? Here C(E, Σ) is the best constant in ‖f‖²_2 ≤ C(∫_{ℝ∖E}|f|² + ∫_{ℝ∖Σ}|f̂|²) and f̂(λ) = ∫ f(x)e^{−2πiλx}dx.
+- Status: SOLVED (negatively, in the literal form): π/2 is false already for two intervals. The corrected question, whether π (the value for intervals) is the worst case, is STILL OPEN.
+- Evidence:
+  - For two orthogonal projections P_E and P_Σ, the best constant is C = 1/(1 − ‖P_ΣP_E‖) = 1/(1 − √λ_0), where λ_0 is the top eigenvalue of the time–frequency limiting operator (standard two-projection fact).
+  - For E = [−a, a] and Σ = [−b, b], λ_0 = λ_0(c) with c = 2πab = (π/2)|E||Σ|, and 1 − λ_0(c) ~ 4√π c^{1/2}e^{−2c}. Sources: W. H. J. Fuchs, J. Math. Anal. Appl. 9 (1964) 317–330, DOI 10.1016/0022-247X(64)90017-4; D. Slepian, J. Math. and Phys. 44 (1965) 99–140, DOI 10.1002/sapm196544199; non-asymptotic bounds in A. Bonami, P. Jaming and A. Karoui, J. Math. Phys. 62 (2021) 033511, DOI 10.1063/1.5140496.
+  - Hence C(E, Σ) ~ e^{π|E||Σ|}/(π√(2|E||Σ|)): the exponent constant for intervals is π, not π/2. The Gaussian argument in P005 only gives the lower bound π/2.
+  - My check (mpmath, Gauss–Legendre discretisation of the sinc kernel) for a = b = 1.5 (|E||Σ| = 9):
+    - 1 − λ_0 = 1.356·10^{−11}, against the asymptotic value 1.401·10^{−11};
+    - log C/(|E||Σ|) = 2.857, compared with π/2 = 1.571.
+  - Upper bound: P005 Theorem 2.2 states the exponent 66. Its proof gives w = inf_{0<α<1}(2/α)log(16e/(π(1−α))) ≈ 10.59, attained at α ≈ 0.81 (my evaluation).
+- Most recent confirmation of openness (corrected version): Recent papers still quote Nazarov's inequality only in the form Ce^{C′|S||Σ|} with unspecified constants:
+  - W. Gan and Y. Yang, "Uncertainty principle on 𝕋^m × ℝ^n", arXiv:2611.11361 (2026): "how to control the size of the constant governing the inequality is more important";
+  - P. Jaming, "Nazarov's uncertainty principles in higher dimension", J. Approx. Theory 149 (2007) 30–41, arXiv:math/0612367.
+  - No sharp exponent for general sets was found anywhere.
+- Best known results now:
+  - Intervals: C ~ e^{π|E||Σ|}/(π√(2|E||Σ|)).
+  - General sets: C ≤ Ae^{w|E||Σ|} with w ≈ 10.59 from the proof of P005 Theorem 2.2 (66 as stated).
+- Searches done (all 2026-12-06):
+  - arXiv:
+    - abs:"annihilating pair" (22)
+    - abs:"Amrein-Berthier" (10)
+    - abs:Nazarov AND abs:"uncertainty principle" (12)
+    - abs:"prolate" AND abs:"annihilating" (8)
+    - abs:"strong annihilating" (12)
+    - ti:"Nazarov" AND ti:"uncertainty principles" (1)
+  - OpenAlex fulltext.search "Nazarov's inequality" (200); fulltext.search "Nazarov's theorem" (34); record lookups for Fuchs 1964, Slepian 1965 and Bonami–Jaming–Karoui 2021 (1 each).
+  - WebSearch "sharp constant Nazarov uncertainty principle annihilating pair exponent optimal" (5, paraphrased).
+- Attack assessment: precision=precise (after the correction π/2 → π); tractability in a 2-day intense effort=low; key difficulty=no rearrangement inequality is known showing that intervals maximise ‖P_ΣP_E‖ among sets of given measures;
+  suggested angle=test numerically whether unions of intervals can beat a single pair of intervals (the corrected conjecture could fail as well), then attack the case where E is an interval and Σ is arbitrary.
+
+### P005-Q3: Quantitative Zygmund theorem for a union of two Zygmund spectra
+- Statement: If Λ = Λ_1 ∪ Λ_2 with R(Λ_1), R(Λ_2) ≤ R, is there F_R : (0, 1] → (0, ∞) with ‖f‖²_{L²(𝕋)} ≤ F_R(μ(E))∫_E|f|² for all E ⊂ 𝕋 with μ(E) > 0 and all f with spec f ⊂ Λ?
+- Status: STILL OPEN.
+- Evidence:
+  - Λ_1 ∪ Λ_2 is a Λ(4)-set, so Mikheev's theorem gives C(E, Λ) < ∞ for each E, with no uniformity in E or Λ.
+  - The union need not satisfy R(Λ) < ∞ (for Λ_2 = Λ_1 + 1 the difference 1 occurs infinitely often; my remark). So P005 Theorem 3.6, the 1995 preprint and Sartori's Theorem 2.6, which all assume R(Λ) < ∞, do not apply.
+  - No later work was found.
+- Most recent confirmation of openness: none found. The latest related result (Sartori, CMP 2023, Theorem 2.6) again assumes R(Λ) < ∞.
+- Best known results now: for a single Zygmund spectrum, C(E, Λ) ≤ exp{B(ε, R)/μ(E)^{2+ε}} (P005 Theorem 3.6). For the union, only qualitative finiteness.
+- Searches done (all 2026-12-06):
+  - WebSearch "Lambda(p) set logarithm integrable union of two lacunary sequences" (5).
+  - OpenAlex fulltext.search "Zygmund lacunary" (19).
+  - arXiv abs:lacunary AND abs:Zygmund AND abs:uniqueness (0); abs:"log-integrability" (21); abs:"Zygmund" AND abs:"lacunary" AND abs:"Fourier" (6). The only uncertainty-principle hit is Kovrijkine, arXiv:math/0212129: a Logvinenko–Sereda-type theorem on ℝ for spectra in lacunary unions of intervals and relatively dense sets, not arbitrary sets of positive measure.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (any F_R suffices); key difficulty=the cross differences Λ_1 − Λ_2 can have unbounded multiplicity, which breaks the |f|²-based argument;
+  suggested angle=start with the shifted case Λ_2 = Λ_1 + r, i.e. f = u + e^{irt}v with u, v Zygmund-lacunary on the same spectrum (a ℂ²-valued Zygmund theorem), then split general cross differences by multiplicity.
+
+### P005-Q4: Optimal exponent β* in the quantitative Zygmund theorem
+- Statement: Let β* = inf{β : C(E, Λ) ≤ exp(B(R(Λ), β)/μ(E)^β) for all Λ with R(Λ) < ∞ and all E}. It is known that 1 ≤ β* ≤ 2. Is β* = 1?
+- Status: STILL OPEN.
+- Evidence:
+  - P005 gives β* ≤ 2 (Theorem 3.6) and β* ≥ 1 (a random Zygmund set combined with Mandelbrojt's theorem, §4.3).
+  - The 1995 preprint improves the exponent only for subclasses:
+    - 4/p + ε when DΛ ∈ Λ(p) (the author notes that −4/p−ε "cannot be replaced by −1/(2p−1)+ε");
+    - log^{10}(2/μ(E)) instead of a power for Hadamard gaps.
+  - No improvement of β* ≤ 2 for the whole Zygmund class was found.
+- Most recent confirmation of openness: No paper states it. Sartori (CMP 2023, Theorem B.1) reproduces the bound exp(C/ρ(U)^{4/p′+ε}) under the hypothesis DΛ ∈ Λ(p′), again a result for a subclass.
+- Best known results now:
+  - 1 ≤ β* ≤ 2.
+  - β ≤ 4/p + ε when R(Λ) < ∞ and DΛ ∈ Λ(p).
+  - C(E) ≤ exp{B log^{10}(2/μ(E))} for Hadamard gaps.
+- Searches done (all 2026-12-06): as for P004-Q4 (same literature): arXiv abs:"log-integrability" (21); abs:"Zygmund" AND abs:"lacunary" AND abs:"Fourier" (6, nothing on β*); OpenAlex fulltext.search "Zygmund lacunary" (19); WebSearch (5, paraphrased).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the upper bound comes from a two-step Turán-type argument whose loss seems intrinsic, while the lower bound uses only arcs;
+  suggested angle=look for better lower-bound examples using non-arc sets E adapted to a random Zygmund spectrum (pushing β* above 1 may be easier than lowering 2).
+
+### P005-Q5: Semi-one-sided uniqueness without the logarithmic factor
+- Statement: Is there an absolute C with the following property? If Φ majorizes |f| in distribution on ℝ, Ψ majorizes |f̂| in distribution on ℝ_−, and liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0, then f ≡ 0. (P005 Theorem 2.4 has e^{97ab log ab}.)
+- Status: STILL OPEN.
+- Evidence: No later work on uncertainty principles for decay in distribution with one-sided Fourier information was found. The pointwise one-sided theory (Bonami–Demange 2006, Demange 2009) does not cover majorants in distribution.
+- Most recent confirmation of openness: No paper states it; no citing work found addresses P005 Theorem 2.4.
+- Best known results now: e^{(1+ε)ab log ab} (P005 Theorem 2.4; 97 can be replaced by 1+ε). Two-sided analogue: e^{66ab} (P005 Corollary 2.3).
+- Searches done (all 2026-12-06):
+  - arXiv abs:"one-sided" AND abs:"uncertainty principle" (3); abs:"decreasing rearrangement" AND abs:"Fourier" (7); abs:"Morgan" AND abs:"uncertainty principle" (8, all pointwise, discrete or dynamical).
+  - OpenAlex fulltext.search "Nazarov's theorem" (34).
+  - WebSearch "semi one-sided uncertainty principle distribution majorant Fourier half-line" (5, paraphrased).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the log factor comes from the H²(𝔻) Turán-type Lemma 2.5 (|c_n| ≤ e^n(1 + log(1/G))^n G), which is sharp for general small sets;
+  suggested angle=replace Lemma 2.5 by an estimate that uses the extra information that the small set is a half-line (harmonic measure of a slit domain) rather than an arbitrary set of measure G.
+
+### P006-Q1 / P008: Can L_λ/log²λ converge for a polygon with an irrational slope?
+- Statement: Is there a polygon W with at least one side of irrational slope for which lim_{λ→∞} L_λ(W)/log²λ exists? Equivalently: is there an irrational α for which lim I_λ(α)/log²λ exists, where I_λ(α) = ∫_0^1 |Σ_{0≤v≤λ}{αv}e^{2πivt}| dt?
+- Status: STILL OPEN.
+- Evidence: Yu. Kolomoitsev and T. Lomako, "On the growth of Lebesgue constants for convex polyhedra", Trans. Amer. Math. Soc. 370 (2018), arXiv:1801.00608, DOI 10.1090/tran/7225:
+  - for rational slopes and no parallel sides, L(nW) = (2s/π³)log²n + O(log n) (Skopina);
+  - "if W has irrational slopes of sides, then asymptotics (1.2) does not hold in general (see [13], [15])", where [13] is P006 (Nazarov–Podkorytov);
+  - so only the negative direction is known.
+- Most recent confirmation of openness: Yu. Kolomoitsev and E. Liflyand, "Asymptotics of the Lebesgue constants for a d-dimensional simplex", Proc. Amer. Math. Soc. 149 (2021), arXiv:2004.12236, DOI 10.1090/proc/15438:
+  - "The study of exactly when this is the case, as well as of the possible upper and lower limits seriously involves number theory methods and is far from being final";
+  - "even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers ω and Ω are equal or not."
+- Best known results now (P006):
+  - c ≤ limsup I_λ/log²λ ≤ C for every irrational α;
+  - liminf > 0 if and only if α is not Liouville;
+  - there is no limit when |α − p/q| ≤ q^{−M} infinitely often for some M > 2.
+  - Rational slopes: (2s/π³)log²n + O(log n).
+- Searches done (all 2026-12-06):
+  - OpenAlex:
+    - search on the P006 title (1060; first pages scanned)
+    - search "Nazarov Podkorytov Lebesgue constants polygons" (11)
+    - search "Lebesgue constants two-dimensional Fourier sums polygons Nazarov Podkorytov" (11)
+    - title.search "Lebesgue constants polygons" (1)
+    - search "Lebesgue constants rectangles double Fourier" (0)
+  - arXiv ti:"Lebesgue constants" (35; all titles scanned).
+  - WebSearch ×3: "Lebesgue constants polygon irrational slope asymptotics log^2", "Nazarov Podkorytov Lebesgue constants polygons liminf limsup", "Kolomoitsev Liflyand Lebesgue constants simplex omega Omega" (paraphrased, 5 each).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=I_λ(α) mixes all Ostrowski scales of α, and an asymptotic (not just two-sided bounds) is needed;
+  suggested angle=take α = golden ratio (constant continued fraction, self-similar three-gap structure), compute I_λ(α) numerically along Fibonacci λ, and try to prove I_{φλ} − I_λ = A log λ + O(1) with control between scales; this gives lim I_λ/log²λ = A/(2 log φ).
+
+### P006-Q2 / P008: Do the almost-sure liminf and limsup coincide (ω = Ω)?
+- Statement: Let ω and Ω be the almost-everywhere constant values of liminf and limsup of I_λ(α)/log²λ. Is ω = Ω, i.e. does lim I_λ(α)/log²λ exist for almost every α?
+- Status: STILL OPEN.
+- Evidence: Kolomoitsev–Liflyand 2021 (quoted in P006-Q1): "the intriguing problem is whether the numbers ω and Ω are equal or not." No later work found.
+- Most recent confirmation of openness: Kolomoitsev–Liflyand, arXiv:2004.12236 (PAMS 2021), quoted above.
+- Best known results now: 0 < ω ≤ Ω < ∞ (P006).
+- Searches done (all 2026-12-06): same as P006-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=one needs an almost additive decomposition of I_λ(α) over continued-fraction scales before an ergodic theorem can be applied;
+  suggested angle=prove I_λ(α) = Σ_{k : q_k ≤ λ} F(T^kα)·log q_k + o(log²λ) for almost every α (T = Gauss map, F integrable); Birkhoff's theorem then gives ω = Ω and also a positive answer to P006-Q1.
+
+### P006-Q3 / P008: Discrete versus continuous Dirichlet kernels for convex domains
+- Statement: Are there absolute constants 0 < c ≤ C with the following property? For every convex W ⊂ ℝ² with 0 in its interior and all λ ≥ λ_0(W), c∫∫_{[−1/2,1/2]²}|𝒟̃_λ| ≤ ∫∫_{[−1/2,1/2]²}|𝒟_λ| ≤ C∫∫_{[−1/2,1/2]²}|𝒟̃_λ|, where 𝒟_λ = Σ_{k∈ℤ²∩λW} e^{2πi⟨k,x⟩} and 𝒟̃_λ = 1̂_{λW}.
+- Status: STILL OPEN.
+- Evidence:
+  - Known cases: polygons (P006, Proposition 2) and the disc, where both sides are ≍ λ^{1/2} (the classical growth of Lebesgue constants for circular sums, and a direct computation for the continuous side).
+  - E. Liflyand, A. Podkorytov and M. Skopina, "Matrix summation of Fourier series", J. Math. Sci. (published 22 Oct 2026), DOI 10.1007/s10958-026-08673-z, write only: "In many cases, the L¹ norm of the Dirichlet kernel is equivalent to the L¹ norm of the Fourier transform of the indicator of the corresponding set B. Therefore, it is meaningful to study …". They use the continuous integral as a model, with no general theorem.
+  - Kolomoitsev–Lomako (2018) treat only polyhedra. Podkorytov's convex domains with intermediate growth rates of Lebesgue constants (1980s) are the natural test cases. No comparison theorem for general convex domains was found.
+- Most recent confirmation of openness: Liflyand–Podkorytov–Skopina (2026), quoted above. The equivalence is used as a heuristic that holds "in many cases".
+- Best known results now: equivalence for polygons (P006) and for the disc. Nothing for general convex domains.
+- Searches done (all 2026-12-06):
+  - As for P006-Q1.
+  - WebSearch "L1 norm Dirichlet kernel convex domain Fourier transform indicator equivalence lattice points Lebesgue constants" (5, paraphrased).
+  - arXiv abs:"Dirichlet kernel" AND abs:"convex" AND abs:"Lebesgue constants" (0).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=for convex curves with infinitely many corners or flat pieces, the lattice-point discrepancy (number theory) and the continuous oscillatory integral can decouple;
+  suggested angle=test Podkorytov-type convex domains with intermediate growth, where a counterexample is most likely.
+
+### P007-Q1: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1
+- Statement: Is there an absolute c > 0 such that ∫_{−1/2}^{1/2} |Σ_{j=1}^N a_j e^{2πiλ_j t}| dt ≥ c Σ_{j=1}^N |a_j|/j for all N, all real λ_1 < … < λ_N with λ_{j+1} − λ_j ≥ 1 and all a_j ∈ ℂ?
+- Status: STILL OPEN.
+- Evidence:
+  - P. Jaming, K. Kellay and C. Saba, "The Littlewood problem and non-harmonic Fourier series", arXiv:2303.10919 (2023): explicit constants for long intervals, and "the question of the validity of this result when T = 1 is open."
+  - P. Jaming, K. Kellay, C. Saba and Y. Wang, "On L¹-norms for non-harmonic trigonometric polynomials with sparse frequencies", arXiv:2409.07093 (2024): "Also its validity for T = 1/γ is an open question."
+  - P. Jaming and C. Saba, "From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities", arXiv:2311.17714, §5, Question 2: "Is the condition T > 1 necessary in Nazarov's Theorem. If yes, what is the right behaviour of the constants." They add that, in view of Ingham's L² counterexample at T = 1, "it is tempting to conjecture that T > 1 is requested".
+  - Integer frequencies at T = 1: McGehee–Pigno–Smith and Konyagin (1981). An unrefereed December 2026 preprint (arXiv:2612.03970) claims the strong Littlewood bound ‖1̂_A‖_1 ≥ (4/π² − o(1))log N for A ⊂ ℤ with |A| = N (previous best 0.1709… according to that preprint). It does not concern real frequencies.
+- Most recent confirmation of openness: Jaming–Kellay–Saba–Wang, arXiv:2409.07093 (2024), and the Jaming–Saba survey, arXiv:2311.17714 (Question 2), quoted above.
+- Best known results now (Jaming–Saba survey, theorem due to Jaming–Kellay–Saba): (1/T)∫_{−T/2}^{T/2} |Σ a_k e^{2πiλ_k t}| dt ≥ C(T) Σ |a_k|/(k+1), with:
+  - C(T) = 1/122 for T ≥ 72;
+  - C(T) of order (T−1)^{15/2} for 1 < T ≤ 2 (written there as O((T−1)^{15/2}); the authors say δ^{15/2} can be replaced by δ^{7+η});
+  - for T = 1 and real frequencies, nothing.
+- Searches done (all 2026-12-06):
+  - OpenAlex search "Smith Pigno McGehee Littlewood conjecture non-integer frequencies Nazarov" (67, noise); title.search for the P007 title (0).
+  - arXiv:
+    - ti:Littlewood AND ti:"non-harmonic" (1)
+    - abs:"McGehee" AND abs:"Pigno" (4)
+    - abs:"Nazarov" AND abs:"Littlewood" (7)
+    - ti:"From Ingham to Nazarov" (1)
+    - ti:"Strong Littlewood" (1)
+    - abs:"non-harmonic trigonometric polynomials" AND abs:L1 (0)
+  - WebSearch "Littlewood inequality real frequencies interval of length 1 Nazarov McGehee Pigno Smith" (5, paraphrased).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (a counterexample search is concrete); key difficulty=the McGehee–Pigno–Smith dual test functions need room T − 1 > 0 for smooth cutoffs, and Ingham's counterexample suggests the inequality may fail at T = 1;
+  suggested angle=search numerically for 1-separated real frequencies (Kadec-type perturbations such as λ_j = j ± 1/4) making ∫_{−1/2}^{1/2}|Σ a_j e^{2πiλ_j t}| ≪ Σ|a_j|/j, i.e. try to disprove it first.
+
+### P014-Q1: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
+- Statement: Suppose real ψ_j ∈ L²(𝕋) form a Bessel system with constant 1 and ∫_𝕋 |ψ_j| dμ ≥ β > 0 for all j. Does every positive sequence (a_j) with Σ a_j² = 1 admit F ∈ U(𝕋) (uniformly convergent Fourier series) with |∫ Fψ_j dμ| ≥ a_j for all j?
+- Status: STILL OPEN.
+- Evidence: No later work on the coefficient problem for U(𝕋), for H^∞, or for general "large" spaces was found.
+  - The only relevant recent survey is W. Verreault, "Plank theorems and their applications: a survey", arXiv:2203.05540 (v2, 2025; Bull. London Math. Soc. 2025, DOI 10.1112/blms.70230). Its §5.3 discusses Bang's lemma and Nazarov's solution of the coefficient problem but none of the four P014 questions.
+  - The citing works found concern plank problems, not largeness of function spaces.
+- Most recent confirmation of openness: Verreault's survey (2025), §5.3, reports no progress on these questions. No explicit statement of openness was found.
+- Best known results now (P014):
+  - Such an F exists when Σ a_j²|log a_j|^γ < ∞ for some γ > 2 (via Kislyakov's correction theorem).
+  - The full ℓ² case is known for L^p (2 ≤ p ≤ ∞) and C(T), and for U(𝕋) when the system is orthonormal with sup_j‖ψ_j‖_∞ < ∞.
+- Searches done (all 2026-12-06):
+  - OpenAlex search "The Bang solution of the coefficient problem" (63425, noise; first pages scanned); title_and_abstract.search "Bang coefficient problem Nazarov" (0).
+  - arXiv ti:"plank theorems" (6); abs:"coefficient problem" AND abs:plank (0); abs:"coefficient problem" AND abs:"orthonormal system" (0).
+  - WebSearch "Nazarov Bang solution coefficient problem U(T) large space" (5, paraphrased); "coefficient problem uniformly convergent Fourier series Bessel system Kislyakov correction" (5, paraphrased).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Bang's argument needs a metric projection onto the unit ball of the target space, which is not explicit for U(𝕋), and the correction theorem loses |log a_j|^{γ/2};
+  suggested angle=run Bang's functional with the L^∞ truncation and correct to U(𝕋) with a loss that is summable over dyadic blocks of (a_j).
+
+### P014-Q2: Is H^∞(𝔻) large in H²(𝔻)?
+- Statement: Let ψ_j ∈ H² be a Bessel system with constant 1 and ‖ψ_j‖_{(H^∞)*} ≥ β > 0, and let (a_j) satisfy Σ a_j² = 1. Is there F ∈ H^∞ with |(F, ψ_j)_{H²}| ≥ a_j for all j?
+- Status: STILL OPEN.
+- Evidence: as for P014-Q1. No work on the coefficient problem in H^∞ for general Bessel systems was found.
+- Most recent confirmation of openness: none beyond the absence of later work (Verreault's 2025 survey, §5.3).
+- Best known results now: nothing specific to H^∞ beyond what P014 states.
+- Searches done (all 2026-12-06): as for P014-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=there is no explicit nonlinear projection onto the H^∞ ball (for L^∞ it is truncation);
+  suggested angle=replace truncation by analytic truncation, i.e. multiplication by the outer function with modulus min(1, 1/|F|), inside Bang's functional.
+
+### P014-Q3: Duality characterization of large spaces (believed false by the author)
+- Statement: Let X ⊂ L²(T) with ‖·‖_2 ≤ ‖·‖_X, and let {ψ_j} be an orthonormal (or Bessel) system. Is "X is large" equivalent to the following: there is c > 0 such that for every (b_j) ≥ 0 with Σ b_j² = 1 there is f ∈ X, ‖f‖_X = 1, with Σ_j b_j|(f, ψ_j)| ≥ c?
+- Status: STILL OPEN. The author believed it false, and no counterexample was found in the literature.
+- Evidence: none found.
+- Most recent confirmation of openness: none (no later work found).
+- Best known results now: the forward implication is trivial. The converse holds in every case where largeness is known (P014).
+- Searches done (all 2026-12-06): as for P014-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (finite-dimensional counterexample search); key difficulty=one needs spaces where the averaged dual condition holds uniformly but no single f handles all coordinates;
+  suggested angle=search families of finite-dimensional normed spaces (ℓ^∞-sums, polytopal norms) numerically, using convex optimisation for the dual constant and combinatorial search for the coefficient constant.
+
+### P014-Q4: Is largeness determined by finite subsystems?
+- Statement: Let X ↪ L²(T) be a Banach space and {ψ_j} an orthonormal system. Suppose there is C such that for every finite J and every (a_j)_{j∈J} with Σ a_j² = 1, some F ∈ X with ‖F‖_X ≤ C satisfies |(F, ψ_j)| ≥ a_j for j ∈ J. Must X be large for the whole system?
+- Status: STILL OPEN.
+- Evidence: none found in the literature. My remark: the answer is yes whenever the unit ball of X is closed in L² (e.g. L^p with 2 ≤ p ≤ ∞, or H^∞):
+  - take F_N for J = {1, …, N}; since ‖F_N‖_2 ≤ C, a subsequence converges weakly in L²;
+  - the limit F lies in the C-ball of X (a convex L²-closed set is weakly closed) and satisfies |(F, ψ_j)| ≥ a_j for every j;
+  - so the question only concerns spaces such as C(T), U(𝕋) or the disc algebra, whose balls are not L²-closed. For C(T), P014 does it by hand.
+- Most recent confirmation of openness: none (no later work found).
+- Best known results now: yes for C(T) (P014), and for spaces with L²-closed unit balls (my remark above).
+- Searches done (all 2026-12-06): as for P014-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=passing from the L²-closure of the ball (e.g. L^∞ for C(T)) back to X needs an approximation principle specific to X;
+  suggested angle=adapt the C(T) argument of P014 (finite convex hulls of the truncation ball plus a weighted Bang functional) to U(𝕋) and the disc algebra; or build a counterexample in a space whose ball is L²-dense in a larger L²-closed ball but lacks a uniform approximation property.
+
 ### P016-Q1: Busemann–Petty problem in ℝ^4
 - Statement: If K, L ⊂ ℝ^4 are origin-symmetric convex bodies with vol_3(K ∩ ξ^⊥) ≤ vol_3(L ∩ ξ^⊥) for every unit vector ξ, must vol_4(K) ≤ vol_4(L)?
 - Status: SOLVED (affirmative).
@@ -208,6 +601,71 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - OpenAlex DOI 10.2307/120978: W2006252618 (261 citations).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none;
   suggested angle=drop from the open-problem list.
+
+### P017 (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋
+- Statement: Two remarks, made only in the preprint:
+  - (i) An analogue of the theorem for exponential polynomials with real frequencies on an interval I and sets E close to I: ‖p‖_{L^q(I)} ≤ e^{A(n−1)φ(ε)}‖p‖_{L^q(E)} with φ(ε) → 0, where ε = μ(I ∖ E)/μ(I).
+  - (ii) The case q > 2 with μ(𝕋 ∖ E) < log n/n on 𝕋.
+- Status: UNCLEAR (not counted). The zbMATH review states no open problem. The two items are closing remarks of the 1995 preprint, which may not be in the published version.
+- Evidence:
+  - zbMATH 0991.42001 (read through the API) summarizes the theorem (q ∈ [0, 2], factor e^{A(n−1)μ(𝕋∖E)}) and mentions no open problem.
+  - The preprint (dated 1995 on the author's preprint page) ends with:
+    - "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I".
+    - For q > 2 and μ(E) > 1 − log n/n: "I cannot prove as sharp estimates". The author does answer the bounded-constant question: one needs μ(𝕋 ∖ E) ≤ Const/n^{q/2} for 2 < q < ∞ and μ(𝕋 ∖ E) ≤ e^{−const n} for q = ∞.
+  - My remark on (i): on intervals, a bound linear in ε is impossible. Frequencies tending to 0 give algebraic polynomials, and removing an end piece of relative length ε gives the ratio T_{n−1}((1+ε)/(1−ε)) ≈ ½e^{2(n−1)√ε}. So the right target is e^{A(n−1)√ε}, a Remez-type bound for exponential sums; I found no proof of it for complex coefficients.
+- Most recent confirmation of openness: none (the citing works of P017 quote only the theorem on 𝕋 for q ≤ 2).
+- Best known results now: on intervals, Nazarov's (Aμ(I)/μ(E))^{n−1} (P005), which tends to A^{n−1} rather than 1 as ε → 0. For q > 2, the threshold result quoted above.
+- Searches done (all 2026-12-06):
+  - zbMATH API, document 0991.42001 (1).
+  - OpenAlex cites:W2115704532 (20; titles scanned).
+  - Web-archive snapshots of the author's preprint page; preprint source read.
+  - WebSearch "Remez type inequality exponential sums real frequencies exp(c n sqrt(epsilon))" (5, nothing relevant); one further WebSearch on the P017 title (paraphrased, 3).
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for (i) in the form e^{A(n−1)√ε}; key difficulty=complex exponentials are not a Chebyshev system;
+  suggested angle=combine Nazarov's argument on 𝕋 (q = 2) with periodization of I and the algebraic Remez extremal near the endpoints.
+
+### P022-Q1: Bounding the Bang degree by the degree or by the Bernstein degree
+- Statement: Bound the Bang degree 𝔫_f of a polynomial of degree d (in a suitable Denjoy–Carleman normalization) by a function of d. Likewise, bound the Bang degree of a function analytic and bounded in a neighbourhood G of [0, 1] by a function of its Bernstein degree 𝔅_f([0,1], G) = log(‖f‖_G/‖f‖_{[0,1]}).
+- Status: UNCLEAR. The question is underspecified (the answer depends on the normalization), and its crude form has an elementary answer.
+- Evidence:
+  - A. Rainer, "Effective quasianalytic Remez inequalities on tame sets", arXiv:2606.08183 (2026):
+    - uses a variant D_μ(b) of the Bang degree (Definition 2.5; Remark 2.7 compares it with the notion of [NSV04] = P022);
+    - states: "The Bang degree is however not a generalization of the polynomial degree and the analogy between the two is limited" (Example 1.4, x^k/k!);
+    - Appendix A treats the analytic weight.
+  - A. Rainer, "Bézout bounds and rational points on quasianalytic graphs", arXiv:2610.21725 (2026), also uses the Bang degree. Neither paper bounds the Bang degree of polynomials by the degree.
+  - My remarks:
+    - (i) In a fixed class, f(x) = εx has degree 1 but 𝔫_f ≈ e^{e/r}log(1/ε) → ∞ (Cauchy class M_j = j!r^{−j}). So no bound by the degree alone exists unless ‖f‖ is normalized.
+    - (ii) Normalize ‖f‖_G = 1, where G is the r-neighbourhood of [0, 1], and use M_j = j!r^{−j} (Cauchy estimates). Then the definition gives 𝔫_f < (𝔅_f + 2)e^{e/r}. For polynomials, 𝔅_P ≤ C_r·deg P (Bernstein–Walsh). So the crude question has a linear answer; only sharp constants remain, and these are not formulated.
+- Most recent confirmation of openness: Rainer, arXiv:2606.08183 (2026), quoted above (the analogy is "limited").
+- Best known results now: 𝔫_f < (𝔅_f + 2)e^{e/r} under the normalization in (ii) (my remark). Rainer's Appendix A gives explicit Bang degrees for the analytic weight.
+- Searches done (all 2026-12-06):
+  - OpenAlex cites:W1902737501 (P022; 34; titles scanned, which found Rainer 2026).
+  - arXiv abs:"Bang degree" (2: Rainer arXiv:2606.08183 and arXiv:2610.21725).
+  - WebSearch "Bang degree quasianalytic Remez inequality polynomial degree" (5, paraphrased).
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=medium (once a sharp version is formulated); key difficulty=the problem must first be made precise (class, normalization);
+  suggested angle=fix the Cauchy-class normalization of (ii) and ask for the optimal K(r) in 𝔫_P ≤ K(r)·deg P, testing Chebyshev polynomials as extremals.
+
+### P022-Q2: Calculus of the Bang degree
+- Statement: Estimate 𝔫_{f+g}, 𝔫_{fg}, 𝔫_{f/g} and 𝔫_{f′} in terms of 𝔫_f and 𝔫_g, for f and g in a fixed (or modified) Denjoy–Carleman class.
+- Status: UNCLEAR (vague, and the naive forms fail).
+- Evidence:
+  - Rainer, arXiv:2606.08183, Lemma 2.8: for the shifted weight μ_{+i} (the class of i-th derivatives), D_{μ+i}(b) = D_μ(e^{−i}b) − i. This is a bookkeeping rule, not a bound of 𝔫_{f′} by 𝔫_f.
+  - My remark: no bound of 𝔫_{f′} by 𝔫_f alone exists. For f = ½ + εx (Cauchy class), 𝔫_f is bounded independently of ε while 𝔫_{f′} ≈ e^{e/r}log(1/(εr)) → ∞.
+  - Similarly, f = x and g = −x + εx² have bounded Bang degrees while 𝔫_{f+g} → ∞.
+- Most recent confirmation of openness: Rainer (2026) has only the shift rule above.
+- Best known results now: the shift rule of Rainer's Lemma 2.8.
+- Searches done (all 2026-12-06): as for P022-Q1.
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=cancellation makes sums and derivatives uncontrollable without lower bounds on norms;
+  suggested angle=formulate the calculus for normalized quantities (e.g. relative to ‖f‖_{[0,1]}), where the Remez-type inequality of P022 (Theorem B) controls cancellation.
+
+### P022-Q3: Invariance of the Bang degree under real-analytic diffeomorphisms
+- Statement: For a real-analytic diffeomorphism φ of [0, 1], is 𝔫_{f∘φ} ≤ C(φ)𝔫_f + C′(φ), with f∘φ taken in a suitably modified Denjoy–Carleman class?
+- Status: UNCLEAR (the target class for f∘φ is not specified; no work found).
+- Evidence: Closure of Denjoy–Carleman classes under analytic changes of variable is classical for log-convex weights, but no estimate of the Bang degree under composition was found. Rainer (2026) does not treat it.
+- Most recent confirmation of openness: none.
+- Best known results now: none.
+- Searches done (all 2026-12-06): as for P022-Q1.
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=medium once made precise (Faà di Bruno estimates); key difficulty=choosing the modified class so that both sides are comparable;
+  suggested angle=use the Cauchy-class normalization of P022-Q1 (ii), where 𝔫 is comparable to 𝔅, and the Bernstein degree is quasi-invariant under analytic changes of variable (G ↦ φ(G)).
 
 ### P025-Q1: Milman's question on ψ₂-directions
 - Statement: Is there a universal constant C such that every isotropic convex body K ⊂ R^n (volume 1) has a direction θ ∈ S^{n−1} with ‖⟨·,θ⟩‖_{ψ₂(K)} ≤ C?
@@ -226,6 +684,53 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - MathOverflow/MSE "subgaussian direction convex body" (0/0).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (already solved); key difficulty=n/a;
   suggested angle=none.
+
+### P026-Q1: Level sets of logarithmic potentials and the "ideal" bound |E|^c
+- Statement: Let u = ∫ log|z − ζ| dμ(ζ) + const with μ ≥ 0 compactly supported and μ(ℂ) ≤ 1, u ≤ 0 on [0, 1], and u ≤ −δ on E ⊂ [0, 1]. Is |{x ∈ [0, 1] : u(x) ≤ −cδ}| ≥ |E|^c for 0 < c < 1? In corrected form: is it ≥ κ(c)|E|^c with κ(c) > 0?
+- Status: STILL OPEN for the corrected form. The literal "ideal" bound |E|^c is false (my remark below).
+- Evidence:
+  - My remark, a counterexample to the literal bound: u(x) = ½log(4x(1−x)) = ½log|P| with P(x) = 4x(1 − x) (masses ½ at 0 and 1, max_{[0,1]} u = 0).
+    - |{u ≤ −δ}| = (e^{−2δ}/2)(1 + o(1)) and |{u ≤ −cδ}| = (e^{−2cδ}/2)(1 + o(1)).
+    - So |{u ≤ −cδ}|/|{u ≤ −δ}|^c → 2^{c−1} < 1 as δ → ∞. mpmath gives 0.7071 for c = ½ and δ = 12.
+  - Unequal masses make it worse (my check). Masses m ∈ (½, 1) at 0 and 1 − m at 1 give the limit e^{−H(m)(1−c)/m}, where H(m) is the binary entropy. For c = ½, mpmath gives 0.518 (m = 0.52, δ = 60), and 0.488 when the second mass is moved to 0.83 (m = 0.52, δ = 60). So κ(½) ≤ 0.49.
+  - P026 itself expects |E|^{c+ε} from its polynomial comparison lemma. No later work on this problem was found: OpenAlex lists 4 citing works of P026, none about level sets of potentials.
+- Most recent confirmation of openness: none found.
+- Best known results now:
+  - For u = (1/n)log|P| with ‖P‖_{[−1,1]} = 1: |𝓔_P(tδ)| ≥ |𝓔_P(δ)|^{t+γ} once |𝓔_P(δ)| is small (P026 comparison lemma).
+  - The literal |E|^c fails at least by the constant factors above.
+- Searches done (all 2026-12-06):
+  - OpenAlex cites:W1784963091 (P026; 4).
+  - arXiv abs:"logarithmic potential" AND abs:"sublevel" (0); abs:Remez AND abs:subharmonic (0).
+  - WebSearch "sublevel sets logarithmic potential length lower bound |E|^c Remez potential" (4, paraphrased).
+- Attack assessment: precision=precise (in the corrected form ≥ κ(c)|E|^c); tractability in a 2-day intense effort=medium; key difficulty=the deepest part of the sublevel set can sit near an atom whose background potential is raised by the other masses, so the loss must be controlled over all scales;
+  suggested angle=reduce to finitely many atoms and use the two-constants theorem locally: a dip of depth (1−c)δ inside {u ≤ −cδ} forces local mass m with (1−c)δ ≤ m·log(C|{u ≤ −cδ}|/|{u ≤ −δ}|). Bound the background offset by the entropy-type quantity seen in the examples, and first run a numerical search for configurations with ratio → 0.
+
+### P026-Q2: Disc version with capacity
+- Statement: For u as in P026-Q1, with u ≤ 0 on 𝔻 and u ≤ −δ on E ⊂ 𝔻, is cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ (cap E)^c, or a similar power bound?
+- Status: UNCLEAR (vague: "or a similar power bound").
+- Evidence: No literature was found. My remark: without the restriction to 𝔻 the ideal bound holds for finitely many atoms.
+  - Write u = U_μ − M with m = μ(ℂ) and μ finite atomic. Then (u + t)/m is the Green function of the complement of {z ∈ ℂ : u ≤ −t}, so cap{u ≤ −t} = e^{(M−t)/m} exactly.
+  - M ≥ max_𝔻 U_μ ≥ ∫ log⁺|ζ| dμ ≥ 0, by Jensen's formula on the unit circle.
+  - Hence cap{u ≤ −cδ} = e^{(M−cδ)/m} ≥ e^{c(M−δ)/m} ≥ (cap E)^c.
+  - The open part is therefore the truncation to 𝔻 (sublevel sets near atoms on or close to ∂𝔻) and the passage to non-atomic μ.
+- Most recent confirmation of openness: none.
+- Best known results now: the untruncated atomic case above (my remark).
+- Searches done (all 2026-12-06): as for P026-Q1.
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=medium (the capacity version is much closer to exact formulas than P026-Q1); key difficulty=truncation to 𝔻 destroys the exact lemniscate formula;
+  suggested angle=prove the truncated version up to a constant factor, using half-disc comparison near boundary atoms.
+
+### P026-Q3: Constructive proof and sharp quantitative form of Beurling's theorem
+- Statement: Give a proof by constructive function theory of Beurling's theorem (the Bernstein class 𝓕_{e_n} = {f ∈ C[−1, 1] : E_n(f) ≤ e_n} ∖ {0} contains no function vanishing on a set of positive measure if and only if Σ log⁻(e_n)/n² = ∞), together with a quantitative version "in a sharp form".
+- Status: UNCLEAR (programmatic; "sharp form" is unspecified).
+- Evidence: Rainer's 2026 papers (arXiv:2606.08183, arXiv:2610.21725) give effective Remez inequalities for quasianalytic Denjoy–Carleman classes, not for Bernstein classes 𝓕_{e_n}. No constructive proof of Beurling's theorem was found.
+- Most recent confirmation of openness: none.
+- Best known results now: P026 Theorem A (very lacunary sequences); Beurling's qualitative theorem.
+- Searches done (all 2026-12-06):
+  - OpenAlex cites:W1784963091 (4).
+  - arXiv abs:"Bernstein classes" AND abs:quasianalytic (2: P022 and P026 themselves, arXiv:math/0208233 and arXiv:math/0301217).
+  - WebSearch "constructive proof Beurling quasianalyticity theorem best approximation E_n(f) Bernstein class" (5, paraphrased).
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=there is no explicit target inequality;
+  suggested angle=take as sharp target a Remez inequality for 𝓕_{e_n} whose exponent is governed by Σ_{n≤N} log⁻(e_n)/n², and test it on lacunary examples.
 
 ### P027-Q1: (1.3) without unconditionality
 - Statement: Are there universal t₀, c > 0 such that every isotropic convex body K ⊂ R^n of volume 1 satisfies vol_n{x ∈ K : |x| ≥ t√n} ≤ e^{−ct√n} for all t ≥ t₀?
@@ -906,6 +1411,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - Taylor, arXiv:2610.38964 (Oct 2026, unrefereed), Theorem 1.1 together with Markov's inequality gives two bounds on the class with sup_p E_p N^α < ∞:
     - it contains every f with E_k(f) = O(k^{−2q}) for some q > α;
     - it is contained in {E_k(f) = O(k^{−2α})}, because sup_p E_p N^α < ∞ implies sup_p P_p(N > n) ≤ C n^{−α}.
+    - Taylor's N counts input tosses only; HNP count rounds that each contain one input toss and one fair-coin toss.
   - S. Nacu, Y. Peres, "Fast simulation of new coins from old", Ann. Appl. Probab. 15 (2005), arXiv:math/0309222 (before HNP): Proposition 22 relates uniformly bounded k-th moments with uniform tails to C^k smoothness, and their Question 3 asks whether this is an equivalence.
 - Most recent confirmation of openness: no paper restates the moment question after HNP. Taylor (Oct 2026) characterizes only power-law uniform tails.
 - Best known results now:
@@ -1164,7 +1670,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - Hausdorff dimension:
     - M. Hochman, P. Shmerkin, "Local entropy averages and projections of fractal measures", Ann. of Math. 175 (2012), arXiv:0910.1956, Theorem 1.4. Covers Gibbs measures on regular IFSs (C^{1+ε}, strong separation) under a minimality (irrationality) assumption, for every projection with nonzero coefficients.
     - B. Bárány, A. Käenmäki, A. Pyörälä, M. Wu, "Scaling limits of self-conformal measures", arXiv:2308.11399, Theorem 1.5. For independent conformal IFSs on ℝ (e.g. log λ(f_i)/log λ(g_j) ∉ ℚ) and quasi-Bernoulli measures, dim(μ ∗ ν) = min{1, dim μ + dim ν}, with no separation condition.
-    - An unrefereed AI-generated preprint (24 Sep 2026, with a Lean formalization) claims dim_H μ = min{1, h_RW/χ} for every self-similar measure on ℝ.
+    - An unrefereed AI-generated preprint (24 Sep 2026, with a Lean formalization) claims dim_H μ = min{1, h_RW/χ} for every self-similar measure on ℝ. This concerns single measures, not convolutions, so it is only tangential here.
   - L^q dimensions:
     - P. Shmerkin, "On Furstenberg's intersection conjecture, self-similar measures, and the L^q norms of convolutions", Ann. of Math. 189 (2019), arXiv:1609.07802, Theorem 7.2. D(η_1 ∗ η_2, q) = min(D(η_1,q) + D(η_2,q), 1) for all q ∈ (1,∞), for homogeneous self-similar η_j with log λ_2/log λ_1 ∉ ℚ, under an exponential-separation hypothesis.
     - D. Galicer, S. Saglietti, P. Shmerkin, A. Yavicoli, "L^q dimensions and projections of random measures", Nonlinearity 29 (2016), arXiv:1504.04893. Extends NPS to some random/1-variable convolutions.
@@ -1187,9 +1693,9 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 - Evidence:
   - NPS itself: for a = 1/4, b = 1/3 (which satisfy the hypotheses), μ_{1/4} ∗ (S_t)_#μ_{1/3} is singular for a dense G_δ set of t. So no version for all λ holds, and the question at λ = 1 remains.
   - A. Algom, F. Rodriguez Hertz, Z. Wang, "Absolutely continuous convolutions and projections of fractal measures", arXiv:2609.36035 (28 Sep 2026). Absolute continuity holds when the dimensions sum to more than 1, provided one measure is self-conformal and not C²-conjugate to linear. This excludes linear Cantor measures.
-  - Shmerkin–Solomyak (Trans. Amer. Math. Soc. 2016): absolute continuity for almost every parameter only.
+  - Shmerkin–Solomyak (Trans. Amer. Math. Soc. 2016): absolute continuity only outside an exceptional set of parameters.
 - Most recent confirmation of openness: Algom–Rodriguez Hertz–Wang (Sep 2026), on the NPS example: "This shows that arithmetic non-resonance alone cannot force absolute continuity, and highlights the essential role of the nonlinearity hypothesis in Theorem 1.1." No paper proves absolute continuity for a fixed linear pair at λ = 1.
-- Best known results now: correlation dimension min(1, d_a + d_b) for every λ ≠ 0 (NPS); absolute continuity for almost every parameter (Shmerkin–Solomyak) and for every λ in nonlinear settings (Algom–Rodriguez Hertz–Wang 2026).
+- Best known results now: correlation dimension min(1, d_a + d_b) for every λ ≠ 0 (NPS); absolute continuity outside an exceptional parameter set (Shmerkin–Solomyak), and for every λ ≠ 0 when one factor is nonlinear (Algom–Rodriguez Hertz–Wang 2026).
 - Searches done (2026-12-06):
   - OpenAlex citing works of NPS: 31 scanned.
   - arXiv `"absolutely continuous" AND convolution AND Cantor AND measures`: 1; `Cantor AND sum AND "positive Lebesgue measure"`: 3.
@@ -1205,7 +1711,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - Y. Takahashi, "Sums of two homogeneous Cantor sets", Trans. Amer. Math. Soc. (2019), arXiv:1710.10066: arbitrarily small perturbations inside the class of homogeneous Cantor sets create an interval in the sum. The "mysterious region" between dimension > 1 and the thickness condition remains.
   - Newhouse thickness gives an interval when ab/((1−2a)(1−2b)) ≥ 1.
   - Peres–Shmerkin (2009): dim_H(C_a + λC_b) = min(1, d_a + d_b) for all λ ≠ 0.
-  - Algom–Rodriguez Hertz–Wang (arXiv:2609.36035) get positive measure of sumsets for every nonzero scaling, but only for nonlinear IFSs.
+  - Algom–Rodriguez Hertz–Wang (arXiv:2609.36035) get positive measure of supp μ + t supp ν for every t ≠ 0, but only when one factor comes from a C² IFS that is not C²-conjugate to linear.
 - Most recent confirmation of openness: Takahashi (TAMS 2019): "The problem is still open for affine Cantor sets. Even for the case of middle-α Cantor sets this question has not yet completely settled." No later work on affine pairs was found. The 2026 results need nonlinearity.
 - Best known results now: interval under the thickness condition; positive measure after perturbation or for almost every parameter; nothing on part (b).
 - Searches done (2026-12-06):
@@ -1264,7 +1770,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 - Statement: Determine χ_IID(T_d), the least k such that the d-regular tree (more generally a degree-d Cayley graph) has a factor-of-i.i.d. proper k-colouring, exactly or asymptotically as d → ∞.
 - Status: PARTIALLY SOLVED. The asymptotics are known; exact values for small d are open.
 - Evidence:
-  - A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), arXiv:1604.07349: for shift graphs of degree d and girth ≥ 5, χ_μ ≤ (1 + o(1)) d/ln d. The paper states that this "answers a question of Lyons and Nazarov" up to a factor 2.
+  - A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), arXiv:1604.07349. If a measure-preserving action factors onto the [0,1]-shift and its Schreier graph has degree d and girth ≥ 5, then χ_μ ≤ (1 + o(1)) d/ln d. The abstract calls the resulting bound for the free group "asymptotically tight up to a factor of at most 2 (which answers a question of Lyons and Nazarov)".
   - M. Rahman, B. Virág, "Local algorithms for independent sets are half-optimal", Ann. Probab. 45 (2017), arXiv:1402.0258: FIID independent sets in T_d have density ≤ (1 + o(1)) ln d/d. Hence χ_IID(T_d) ≥ (1 − o(1)) d/ln d.
   - Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. Henri Lebesgue (2022), DOI 10.5802/ahl.145, records that the measurable chromatic number of the free-group shift graph G_n (degree 2n) is (2 + o(1)) n/ln n. This closes the factor-2 gap of Kechris–Marks Problem 6.61.
   - C. Conley, A. Marks, R. Tucker-Drob, "Brooks's theorem for measurable colorings", Forum Math. Sigma 4 (2016): χ_μ ≤ d for d ≥ 3, so χ_IID(T_3) = 3.
@@ -1282,7 +1788,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P061-Q2: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
 - Statement: If G is a Cayley graph of a finitely generated group Γ with chromatic number χ < ∞, is there a Γ-invariant probability measure on the proper χ-colourings of G?
-- Status: UNCLEAR. A negative answer is claimed in an unrefereed, AI-assisted October 2026 preprint. I checked the whole argument, which is short and elementary, and found no gap. In substance this is very likely SOLVED (negative).
+- Status: UNCLEAR (claimed solved, with a negative answer, by an unrefereed AI-assisted preprint of Oct 2026). I checked the whole argument, which is short and elementary, and found no gap.
 - Evidence:
   - A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", preprint (12 Oct 2026), DOI 10.5281/zenodo.23309993. The example:
     - Γ = (C_5 ∗ (C_2 × C_2)) × C_2 = (⟨a⟩ ∗ ⟨b, c⟩) × ⟨t⟩ and S = {a^{±1}, a^{±1}t, bt, ct, bct}.
@@ -1300,12 +1806,12 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - OpenAlex full text `"invariant random" "coloring" "Lyons and Schramm"`: 10, including the preprint (W7221504456).
   - WebSearch "Cayley graph chromatic number invariant random coloring Lyons Schramm question counterexample": 5.
   - Index of AI-assisted papers: one matching verification report.
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=high (only an independent write-up is needed); key difficulty=refereeing only;
-  suggested angle=write the one-page argument independently. Follow-ups: torsion-free or one-ended counterexamples, and automorphism-invariant variants.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (claimed solved; not a target under the status policy); key difficulty=refereeing only;
+  suggested angle=none. An independent human write-up of the one-page argument would settle the status. Natural follow-ups are torsion-free or one-ended counterexamples.
 
 ### P061-Q3: Borel/measurable König theorem for 3-regular bipartite graphs
 - Statement: Must every 3-regular bipartite Borel graph (vertex classes [0,1] and [2,3]) have a Borel perfect matching, or a perfect matching that is measurable modulo null sets for an invariant measure?
-- Status: SOLVED (negative in both versions).
+- Status: SOLVED (negative in both versions; the measurable version rests on an undisputed 2021 preprint).
 - Evidence:
   - A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching.
   - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no Borel perfect matching".
@@ -1524,13 +2030,13 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P066-Q1: Persistence Conjecture (weakly reversible mass-action systems are persistent)
 - Statement: For a weakly reversible network with constant positive rates, does every solution of the mass-action ODE with positive initial data satisfy liminf_{t→∞} c_i(t) > 0 for all i?
-- Status: UNCLEAR. Full proofs are claimed in unrefereed 2026 work, including AI-generated preprints with a Lean formalization. The community states that the claims still await validation.
+- Status: UNCLEAR (claimed solved by two unrefereed AI-generated preprints of Sep/Oct 2026, with a Lean formalization). The human preprint of Craciun (v3, Sep 2026) claims persistence only for bounded trajectories, and boundedness is part of the AI claim. The community states that these claims still await validation.
 - Evidence:
   - Two unrefereed AI-generated preprints, "Boundedness and persistence of weakly reversible mass-action systems" (25 Sep 2026) and "Uniform permanence in weakly reversible mass-action systems" (5 Oct 2026), come with a Lean formalization.
     - I inspected the comparator statement. For every finite weakly reversible network (complexes in ℕ^d, weak reversibility as transitive reachability) with positive constant rates and every positive initial state, a global forward solution exists, and one ε ∈ (0,1) bounds every coordinate in [ε, 1/ε] for all t ≥ 0.
     - This is boundedness plus persistence, and it matches the conjecture. The second preprint claims classwise permanence.
   - G. Craciun, "Toric differential inclusions and a proof of the global attractor conjecture", arXiv:1501.02860 v3 (23 Sep 2026, "Version 3 is a major revision"), unrefereed. Its Theorem C ("Toric dynamical systems are persistent") covers complex-balanced systems, and it claims persistence for bounded trajectories of weakly reversible κ-variable systems.
-- Most recent confirmation of openness: E. Feliu, arXiv:2610.11679 (Oct 2026): "the AI-generated proofs of the persistence and permanence conjectures [32,33], all of which still await validation by the mathematical community".
+- Most recent confirmation of openness: E. Feliu, arXiv:2610.11679 (Oct 2026): "Theorem A does not follow from the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community."
 - Best known results now: claimed in full (above). Refereed results cover two-dimensional networks (Craciun–Nazarov–Pantea 2013) and special classes (e.g. strongly endotactic networks, Gopalkrishnan–Miller–Shiu 2014).
 - Searches done (2026-12-06):
   - OpenAlex arxiv:1501.02860: W1688598871 (126 citations). DOI 10.1137/100812355: W1991482214 (145 citations); 142 citing works listed (74 since 2021), titles scanned.
@@ -1573,12 +2079,12 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P066-Q4: Global Attractor Conjecture (Horn 1974)
 - Statement: For a mass-action system with a complex-balanced positive equilibrium, does the unique positive equilibrium of each stoichiometric compatibility class Σ attract every trajectory that starts in the relative interior of Σ?
-- Status: UNCLEAR. Proofs are claimed in unrefereed work (Craciun's 2015–2026 preprint, now in its v3 of Sep 2026). The AI-generated persistence claim of P066-Q1 would also imply it.
+- Status: UNCLEAR (claimed solved by G. Craciun's unrefereed preprint, v3 of Sep 2026). This is borderline under the status policy; see the header. The AI-generated persistence claim of P066-Q1 would also imply it.
 - Evidence:
   - Craciun, arXiv:1501.02860 v3 (23 Sep 2026). The comment says "Version 3 is a major revision that completes and clarifies the extension from the 3D and 4D cases to the general n-dimensional case". A first installment was published in SIAM J. Appl. Algebra Geom. (2019).
   - Persistence of complex-balanced (hence weakly reversible) systems implies the GAC (Siegel–MacLean; Sontag). So the Lean-formalized claim described in P066-Q1 would imply the GAC. Those preprints do not state the GAC explicitly.
 - Most recent confirmation of openness:
-  - Feliu, arXiv:2610.11679 (Oct 2026): "A proof of this conjecture was recently proposed in version 3 of Craciun's preprint".
+  - Feliu, arXiv:2610.11679 (Oct 2026): "A proof of this conjecture was recently proposed in version 3 of Craciun's preprint [12], which completes the approach outlined in the 2015 version." Later in the same paper: "the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community."
   - Feliu–Shiu survey, arXiv:2501.06354 (Jan 2025): Craciun "proposed an outline of a proof in 2015 … first installment … published [Cra19], and our community eagerly awaits the next one".
   - Xu, arXiv:2601.00176 (Jan 2026): "An arguably infamous open question is the so-called Global Attractor Conjecture (GAC)".
 - Best known results now (refereed): single linkage class (Anderson 2011); stoichiometric subspace of dimension ≤ 3 (Pantea 2012); strongly endotactic networks (Gopalkrishnan–Miller–Shiu 2014).
@@ -2264,23 +2770,26 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P112-Q1: Sample complexity of worst-case trace reconstruction
 - Statement: For fixed deletion probability q ∈ (0,1), what is the growth of T(n), the least number of i.i.d. traces from which every x ∈ {0,1}^n can be recovered with probability ≥ 1 − δ? In particular, is it polynomial?
-- Status: PARTIALLY SOLVED. The refereed bounds improved after 2017; unrefereed 2026 work claims that T(n) is quasipolynomial. A gap remains even under those claims.
+- Status: PARTIALLY SOLVED. A human preprint (Jul 2026) brings the upper bound down to quasipolynomial, against a refereed lower bound Ω̃(n^{3/2}). Whether T(n) is polynomial is open; AI-generated preprints claim that it is not.
 - Evidence:
   - Refereed:
     - Z. Chase, "New lower bounds for trace reconstruction", Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021), arXiv:1905.03031: T(n) ≥ Ω̃(n^{3/2}).
     - Z. Chase, "Separating words and trace reconstruction", STOC 2021: T(n) ≤ exp(Õ(n^{1/5})).
   - Unrefereed:
-    - A. Burudgunte, P. Valiant, H. Wang, "Quasipolynomial Trace Reconstruction", arXiv:2607.04073 (5 Jul 2026): exp(p^{−7/3}(log₂ n)^c) traces suffice for retention probability p, with c an absolute constant. This is quasipolynomial for constant q.
+    - A. Burudgunte, P. Valiant, H. Wang, "Quasipolynomial Trace Reconstruction", arXiv:2607.04073 (5 Jul 2026; no AI involvement stated): exp(p^{−7/3}(log₂ n)^c) traces suffice for retention probability p, with c an absolute constant. This is quasipolynomial for constant q.
     - AI-generated preprints (24 Sep and 5 Oct 2026) claim T(n) ≥ n^{Ω(log log n)} at every fixed q, with a Lean-formalized statement (sample complexity ≥ n^{c·log(q³ log n)} for every c < 1/(4 ln 2)). They also claim a uniform decoder using exp(O(log³ n (log log n)^6)) traces, not formalized.
   - Chen–De–Lee–Servedio, arXiv:2407.11177: local statistical-query lower bounds.
-- Most recent confirmation of openness: Burudgunte–Valiant–Wang (Jul 2026): "For constant retention probability p, the best lower bound says that Ω̃(n^{3/2}) traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher". Even with all claims, n^{Ω(log log n)} ≤ T(n) ≤ exp((log n)^{O(1)}).
-- Best known results now: refereed Ω̃(n^{3/2}) ≤ T(n) ≤ exp(Õ(n^{1/5})); claimed n^{Ω(log log n)} ≤ T(n) ≤ exp(O(log³ n (log log n)^6)).
+- Most recent confirmation of openness: Burudgunte–Valiant–Wang (Jul 2026): "For constant retention probability p, the best lower bound says that Ω̃(n^{3/2}) traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher". Even with the AI-generated claims, n^{Ω(log log n)} ≤ T(n) ≤ exp((log n)^{O(1)}) leaves a gap.
+- Best known results now:
+  - Lower bound: Ω̃(n^{3/2}) (refereed).
+  - Upper bound: exp(p^{−7/3}(log n)^c) (preprint; the refereed bound is exp(Õ(n^{1/5}))).
+  - Claimed only in AI-generated preprints: n^{Ω(log log n)} ≤ T(n) ≤ exp(O(log³ n (log log n)^6)).
 - Searches done (2026-12-06):
   - OpenAlex DOI 10.1145/3055399.3055494: W2564763601 (74 citations).
   - arXiv `(ti:"trace reconstruction" OR abs:"trace reconstruction")` restricted to 2021–2026: 48.
   - Keyword scan of the AI-preprint repository index (one family on trace reconstruction; its Lean statement file was inspected).
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=matching exponents between n^{log log n} and exp(polylog n);
-  suggested angle=check the claimed superpolynomial lower bound (its formal statement looks faithful) and look for the right exponent, e.g. whether exp(Θ(log² n)) is plausible.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=closing the gap between polynomial lower bounds and a quasipolynomial upper bound; the superpolynomial lower bound is claimed only by AI-generated preprints (its formal statement looks faithful), so that part is excluded from attack;
+  suggested angle=none for a short effort.
 
 ### P113-Q1: Spectrum of uniform density zero for a function supported on a set of finite measure
 - Statement: Is there a nonzero F ∈ L²(ℝ), supported on a set S of finite measure, whose spectrum Q has uniform density zero: lim_{R→∞} sup_x |Q ∩ (x−R, x+R)|/(2R) = 0?
@@ -2356,7 +2865,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
 - Statement: For every n and every f : {−1,1}^n → ℝ, is √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}?
-- Status: UNCLEAR. Two independent unrefereed 2026 preprints claim it, one with a Lean 4 formalization. The evidence is strong, but refereeing is pending.
+- Status: UNCLEAR (claimed solved by a self-archived Oct 2026 preprint whose main theorems are machine-checked in Lean 4, and independently by an unrefereed AI-assisted Nov 2026 preprint). There is no refereed human-readable proof yet.
 - Evidence:
   - Tomar, "The L1 Poincaré constant of the Hamming cube", preprint DOI 10.5281/zenodo.23524863 (21 Oct 2026). Proves that the optimal constant is √(π/2), i.e. the inequality above with sharp constant.
     - It comes with a public Lean 4 development (tag v3). Its README states that the main theorems use only the standard axioms and contain no `sorry`.
@@ -2386,19 +2895,20 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P120-Q3: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
 - Statement: Let σ(p) = inf E w_A^{p/2} over n and balanced A ⊂ {−1,1}^n (|A| = 2^{n−1}), where w_A(x) is the number of boundary edges of A at x. Is σ(1) = 1, i.e. E√(w_A) ≥ 1, and what is σ(p) for 1 ≤ p < 2?
-- Status: UNCLEAR. An affirmative answer (σ(p) = 1 for all p ≥ 1) is claimed in an unrefereed, computer-assisted February 2026 preprint by experts. Refereed work gives σ(p) = 1 for p ≥ 1.00114. Not a target.
+- Status: SOLVED (preprint; affirmative: σ(p) = 1 for all p ≥ 1). The proof is an unrefereed, computer-assisted Feb 2026 preprint by established researchers. It states no AI involvement and nobody disputes it. The refereed predecessor gives σ(p) = 1 for p ≥ 1.00114 and its revised version points to the full result.
 - Evidence:
-  - P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; interval-arithmetic computer assistance; code public).
+  - P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public).
     - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2.
     - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A).
-  - Refereed: P. Durcik, Paata Ivanisvili, J. Roos, "Sharp isoperimetric inequalities on the Hamming cube", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111264, arXiv:2407.12674. Proves E h_A^β ≥ |A|(log₂(1/|A|))^β for β ≥ 0.50057, hence σ(p) = 1 for p ≥ 1.00114.
-  - Earlier: β ≥ log₂(3/2), by Kahn–Park (Proc. Amer. Math. Soc. 148 (2020)) and Beltran–Paata Ivanisvili–Madrid (Trans. Amer. Math. Soc. 2026, DOI 10.1090/tran/9743).
-  - T. Tao's table, entry 11b: "solved: C11b = 0.5", by Durcik–Ivanisvili–Roos–Xie, 24 Feb 2026.
-- Most recent confirmation of openness: not applicable (claimed solved).
-- Best known results now: σ(p) = 1 for p ≥ 1.00114 (refereed) and for p ≥ 1 (claimed); σ(p) = 0 for p < 1.
+  - Refereed: P. Durcik, Paata Ivanisvili, J. Roos, "Sharp isoperimetric inequalities on the Hamming cube near the critical exponent", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111264, arXiv:2407.12674. Proves E h_A^β ≥ |A|(log₂(1/|A|))^β for β ≥ 0.50057, hence σ(p) = 1 for p ≥ 1.00114.
+    - Its revised arXiv version (v2, Sep 2026, Remark 1.2) states that the full range β ≥ 0.5 is proved in the follow-up paper above.
+  - Earlier: β ≥ log₂(3/2) ≈ 0.585 (Kahn–Park, Proc. Amer. Math. Soc. 148 (2020)); for half-size sets, β ≥ 0.53 (Beltran–Paata Ivanisvili–Madrid, Trans. Amer. Math. Soc. 2026, DOI 10.1090/tran/9743).
+  - T. Tao's table of optimization constants, entry 11b (fetched 2026-12-06): it lists 0.50057 as the "current best published" bound and says the Feb 2026 preprint "solves the problem by establishing β=0.5". The entry has no "unverified" mark.
+- Most recent confirmation of openness: not applicable.
+- Best known results now: σ(p) = 1 for all p ≥ 1 (preprint; refereed for p ≥ 1.00114); σ(p) = 0 for p < 1 (Hamming balls).
 - Searches done (2026-12-06): OpenAlex citing works of P120 (7); texts of 2407.12674v2 and 2602.20462 read; T. Tao's table (entry 11b).
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable; key difficulty=refereeing a computer-assisted proof;
-  suggested angle=not a research target.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none;
+  suggested angle=none.
 
 ### P120-Q4: Is the two-point Bellman condition necessary for gradient inequalities on the cube?
 - Statement: If E Õ(f, |∇f|) ≤ F(Ef) holds for all n and all real f on {−1,1}^n, must there be M ≥ Õ with M(·,0) ≤ F satisfying 2M(x,y) ≥ M(x+a, √(a²+(y+b)²)) + M(x−a, √(a²+(y−b)²)) for all x, a, b and y ≥ 0?
@@ -2458,7 +2968,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 
 ### P125-Q1: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
 - Statement: For 1 ≤ p ≤ q < ∞ and z ∈ ℂ, is T_z (multiplying the degree-k Walsh part by z^k) a contraction L^p → L^q on {−1,1}^n for all n iff |p − 2 − z²(q − 2)| ≤ p − |z|²q? The open cases were 2 < p < q < 3 and 3/2 < p < q < 2.
-- Status: UNCLEAR (claimed solved in an unrefereed 2026 preprint by experts, one of whom is a co-author of the paper).
+- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted 2026 preprint of Yi C. Huang and Paata Ivanisvili, a co-author of the paper). The authors state: "All mathematical arguments and proofs in the final manuscript were checked and written by the authors."
 - Evidence: Yi C. Huang and Paata Ivanisvili, "The missing two-point inequality in Weissler's conjecture", arXiv:2607.19769 (v1 22 Jul 2026, v2 18 Sep 2026; AI tools acknowledged). From the abstract: "We prove the remaining strict off-diagonal cases through the corresponding two-point inequality. Our argument gives a self-contained proof for every 2 < p ≤ q < ∞ and, by duality, for every 1 < p ≤ q < 2". The proof is a flow argument. Related: Wu, arXiv:2611.00835 (the case p > q); Paata Ivanisvili–Kalantzopoulos (Proc. Amer. Math. Soc. 2026, Gaussian setting).
 - Most recent confirmation of openness (before the claim): the paper (IMRN 2022) and the 2026 abstract: "remained open in the ranges 2 < p ≤ q < 3 and 3/2 < p ≤ q < 2".
 - Best known results now: claimed complete. Refereed: everything except the two open ranges (Bonami, Beckner, Weissler 1979; the diagonal p = q in the paper).
@@ -2466,7 +2976,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - OpenAlex citing works of W2965016153 (15).
   - OpenAlex search "heat smoothing conjecture Hamming cube": 254 (top 24 scanned).
   - arXiv abstract page of 2607.19769 (versions; no journal reference).
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (checking a 14-page flow argument would be quick); key difficulty=refereeing;
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (checking the short flow argument would be quick); key difficulty=refereeing;
   suggested angle=not a research target.
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
@@ -2489,7 +2999,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - WebSearch `"heat smoothing conjecture" Mendel Naor Hamming cube solved OR resolved OR proof 2026`: 5.
   - Texts of 2401.07699 and 2208.00472 read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=dimension-free L^p control of the heat semigroup on tail spaces, i.e. a d-linear Bernstein–Markov inequality for scalar functions; the paper's diagonal complex-hypercontractivity route only gives exponent 2 − α_p;
-  suggested angle=feed the now-claimed full Weissler region (P125-Q1, p < q) into the paper's sector argument and see how much the exponent improves.
+  suggested angle=take the claimed off-diagonal Weissler region (P125-Q1, p < q) as a working hypothesis, feed it into the paper's sector argument, and see how much the exponent improves.
 
 ### P126-Q1: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
 - Statement: In the radial setting of KNRY Theorem 1.1, with $\rho_1(\cdot,0)$ located at distance $\sim L$ and $M_0\epsilon/\gamma,\gamma,M_0/\theta\ge B$, prove the matching lower bound $\tau_C\gtrsim L^2/\gamma$, possibly up to a $\log\gamma$ factor. More generally, is $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$?
@@ -2631,7 +3141,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - T. Hurth, K. Khanin, B. Navarro Lameda, "On global solutions to the semidiscrete stochastic heat equation", arXiv:2605.23222 (22 May 2026, unrefereed). Setting: ∂_t u = Δu + βuẆ on ℤ^d, d ≥ 3, small β, independent Wiener processes.
     - Ratios u(y,t)/u(0,t) converge in probability for all initial data of subexponential growth.
     - Time-stationary global solutions with subexponential growth are unique up to rescaling.
-  - Earlier results: Kifer (1997), continuous setting, only L²-stationary initial data; uniqueness in d = 1 (Bakhtin–Cator–Khanin, Bakhtin–Li and others).
+  - Earlier results: Kifer (1997) extended Sinai's diffusive-scale factorization to the continuous setting; in d = 1, uniqueness is known by different methods (Bakhtin–Cator–Khanin, Bakhtin–Li).
 - Most recent confirmation of openness: HKNL (May 2026): "At present there are only few mathematical results supporting this conjecture." Also: "We certainly believe that our results and methods can be extended to the continuous-space setting, and plan to address this problem in the future. … we also consider only the case b = 0. Extension to all b ∈ ℝ^d is relatively straightforward and also will be done in the future."
 - Best known results now: semi-discrete, b = 0, small β, Gaussian noise white in time. Open: continuous space (random Hamilton–Jacobi), b ≠ 0, the whole weak-disorder phase, non-Gaussian forcing.
 - Searches done (2026-12-06):
@@ -2652,7 +3162,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 - Best known results now: discrete space-time (the paper) and semi-discrete (HKNL 2026) up to sub-ballistic scales; continuous only at diffusive scale.
 - Searches done (2026-12-06): as for P131-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=Brownian paths interact with a continuum of environment, so the discrete chaos/LLT estimates must be replaced by heat-kernel estimates for mollified noise;
-  suggested angle=follow HKNL's transfer lemma (their Lemma 4.1, from discrete to continuous time), combined with a unit-scale space discretization and mollifier estimates.
+  suggested angle=adapt HKNL's passage from discrete to continuous time to continuous space: discretize space at unit scale and control the error with mollifier and heat-kernel estimates.
 
 ### P131-Q3: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
 - Statement: In weak disorder (d ≥ 3, small β, compactly supported i.i.d. ξ), with Z = Z_{0,0}^∞ and Φ = −ln Z: does the density of Φ decay like exp(−c u^{1+d/2}) at −u and like exp(−c u^{1+d}) at +u, with ln⟨Z^l⟩ ≍ l^{1+2/d} as l → ∞?
@@ -2961,19 +3471,22 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
 - Statement: Is there an absolute constant C with E[τ_{p2}(ε)] ≤ C E[τ_{p1}(ε)] for every n > 1, every connected graph G on n vertices, every initial profile f_0, every ε > 0 and every 1 < p1 < p2 < ∞? Here the dynamics is asynchronous ℓ^p-relaxation and τ_p(ε) is the first time with max f_t − min f_t ≤ ε.
 - Status: STILL OPEN in the literature. An elementary example (below, my own sketch, unpublished) appears to answer the literal question negatively, even for fixed p1 = 2 < p2 = 3 if ε may depend on n.
 - Evidence:
-  - C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424v2 (3 Nov 2026), Section 6, Question 6.1, restate the problem in worst-profile form with a constant depending on p1, p2: "Is it true that for every 1 < p1 < p2, there exists a constant C = C_{p1,p2} such that T_{p2}(G,B,ε) ≤ C T_{p1}(G,B,ε)…", where T_p is the supremum over initial profiles.
-  - C. Gan, arXiv:2609.03856 (2026), Corollary 4.6: T_p ≤ C_p log(en/ε) T_2 for p ≥ 2, "a partial answer to [1, Question 6.1]".
+  - The question is Question 6.1 of Amir–Nazarov–Peres (arXiv:2508.19411, which is still only at v1).
+  - C. Gan, "Consensus time for asynchronous ℓp relaxation: graph dependence", arXiv:2609.03856 (3 Sep 2026), Corollary 4.6.
+    - For p ≥ 2 and 0 < ε ≤ 1/2: T_p(G,ε) ≤ C_p log(en/ε) T_2(G,ε), where T_p is the supremum of E τ_p(ε) over initial profiles.
+    - Gan states that this compares independently maximized worst-profile times and is not the same-profile comparison that the question asks for.
+  - C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424v2 (3 Nov 2026), Section 6, pose the analogue for graphs with boundary: "As conjectured in [3] for the ϵ-consensus time of ℓp-energy minimizing dynamics, we also conjecture that the ϵ-approximation time should be approximately monotonically decreasing with respect to p." Their Question 6.1 is the worst-profile version T_{p2}(G,B,ε) ≤ C_{p1,p2} T_{p1}(G,B,ε).
   - No work treats the per-instance version.
   - My sketch. Take the star K_{1,n} and let f_0 = 1 at one leaf ℓ and 0 elsewhere; N = n + 1. Leaves copy the centre; the centre takes the p-mean of the leaves.
     - (a) p1 = 2. Until ℓ is first updated (mean time N), every other value is ≤ k/n after k centre updates. So E τ_2(ε) ≤ (1 + o(1))N whenever ε ≥ n^{−1/2}/4.
     - (b) p2: with probability 1/2 the centre updates before ℓ. While ℓ still holds 1, every centre value is then ≥ v_min = 1/(1 + (n−1)^{1/(p2−1)}). Leaves updated in this phase hold ≥ v_min, and the others hold 0.
-    - With probability ≥ 0.38 both groups have linear size. If ε < v_min, consensus requires every leaf of one group to be updated again: a coupon-collector time ≥ (1 − o(1)) N ln(cn). So E τ_{p2}(ε) ≥ c N ln n.
+    - Conditionally on (b), with probability about 0.38 (when the gap between the first centre update and the first update of ℓ lies in [N/2, 3N/2]) both groups have linear size. If ε < v_min, consensus requires every leaf of one group to be updated again: a coupon-collector time ≥ (1 − o(1)) N ln(cn). So E τ_{p2}(ε) ≥ (0.19 − o(1)) N ln n.
     - Two admissible choices: ε = 1/4 with p2 = 1 + 3 ln n (then v_min ≥ 0.41); or fixed p2 = 3 with ε = n^{−1/2}/4 (then v_min ≈ n^{−1/2}). Either way E τ_{p2}/E τ_{p1} ≥ c ln n → ∞.
   - Simulations of the star (own code, kept outside the repository), averaged over 16–400 runs:
     - p2 = 1 + 30 ln n, ε = 1/4: E τ_{p2}/N = 3.06, 3.42, 4.76, 4.81, 5.08 for n = 100, 400, 1600, 6400, 25600, while E τ_2/N ≈ 1.
     - p2 = 3, ε = n^{−1/2}/4: E τ_3/N = 3.75, 4.78, 5.60, 5.44, 5.24 (standard errors up to 1.5), against E τ_2/N = 0.73–1.10.
     - This is consistent with slow growth; the coupon-collector bound is the actual argument.
-- Most recent confirmation of openness: Gan–Peres–Zuo (Nov 2026), Question 6.1 (worst-profile form); Gan (2026), "partial answer".
+- Most recent confirmation of openness: C. Gan, arXiv:2609.03856 (3 Sep 2026), on Corollary 4.6: "This compares independently maximized worst-profile times. It is therefore a partial answer to [1, Question 6.1], which asks for a comparison for each common initial profile." Here [1] is Amir–Nazarov–Peres. Gan–Peres–Zuo (Nov 2026) state the boundary analogue as a conjecture.
 - Best known results now: worst-profile comparison T_p ≤ C_p log(en/ε) T_2 for p ≥ 2 (Gan 2026); worst-case exponents β_p = max{2p/(p−1), 3}, non-increasing in p (Amir–Nazarov–Peres; Gan–Peres–Zuo). No per-instance results.
 - Searches done (2026-12-06):
   - OpenAlex DOI 10.48550/arxiv.2508.19411: not indexed.
@@ -2981,7 +3494,7 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
   - arXiv abstract page of 2508.19411: only v1 (26 Aug 2025).
   - Texts of 2512.05424v2 and 2609.03856 read.
   - Own simulations as above.
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for the literal question (write up the coupon-collector argument), low-medium for the remaining versions; key difficulty=the fixed-ε, fixed-(p1, p2) per-instance version and the worst-profile version of Gan–Peres–Zuo are not touched by the star example;
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for the literal question (write up the coupon-collector argument), low-medium for the remaining versions; key difficulty=the star example does not touch the per-instance version with fixed ε and fixed p1 < p2, nor the worst-profile versions (without boundary, and with boundary as in Gan–Peres–Zuo Question 6.1);
   suggested angle=(1) a rigorous write-up of the star counterexample; (2) a cheap computer search over small graphs and profiles for E τ_{p2}(1/4) ≫ E τ_{p1}(1/4) with fixed p1 < p2.
 
 ### P142-Q2: Convergence time to the p-harmonic extension with boundary
@@ -2993,7 +3506,9 @@ Counts: STILL OPEN: 80, PARTIALLY SOLVED: 31, UNCLEAR: 24, SOLVED: 25 (total 160
     - E τ_p(ε) ≤ C_p n^{β_p} log(n/ε) for p ≥ 2.
   - Lower bounds: c_p N^{β_p} at fixed accuracy; jointly sharp size–degree–accuracy bounds for 1 < p < 2 (Theorem 4.8).
   - Average-degree refinements (Theorem 1.3), and log(1/ε) for 1 < p < 2 when the boundary data are constant (Corollary 1.4).
-- Most recent confirmation of openness: Gan–Peres–Zuo, abstract: "for p ≥ 2, lower bounds match the polynomial dependence on size and degree at fixed accuracy", so the log n factor is not matched. Section 6 (Question 6.2, Nov 2026): "The optimal graph-dependent approximation time on general graphs remains open".
+  - The authors: "in the regime |B| = O(|I|), we have n = Θ(|I|), and Theorem 1.2 verifies their conjectured polynomial exponent, with the logarithmic factor displayed above. We do not claim an |I|-only bound when the boundary can be arbitrarily larger than the interior."
+  - AI use, per the v2 acknowledgement: almost all results were obtained without AI and appeared in v1 (Dec 2025). An AI tool was used only for a logarithmic improvement at p = 3 and for the ε-dependence of the lower bound for p ∈ (1, 2).
+- Most recent confirmation of openness: Gan–Peres–Zuo (Nov 2026). After Theorem 1.2: "For p ≥ 2 and fixed ϵ, they match up to the logarithmic factor in the upper bound." End of Section 5: "This example does not settle whether the logarithmic factor in the coarser worst-case bound of Theorem 1.3(b) can be removed. The optimal graph-dependent approximation time on general graphs remains open."
 - Best known results now: as above. Remaining for p ≥ 2: replace log(n/ε) by log(1/ε) at fixed ε, bound in terms of the interior size only, and obtain graph-dependent asymptotics.
 - Searches done (2026-12-06): as for P142-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the log n comes from sup-norm control over all vertices; removing it needs a potential/energy argument with uniform control at a fixed accuracy;

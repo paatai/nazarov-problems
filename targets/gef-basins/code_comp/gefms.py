@@ -27,7 +27,7 @@ NF = 64      # sample points on the patch circle (DFT length)
 RHO = 1.5    # radius of the patch sampling circle
 
 
-def trunc_K(rmax, logtol=-48.0):
+def trunc_K(rmax, logtol=-52.0):
     """Number of series coefficients so that every omitted term is < e^logtol times the peak term on |z|=rmax."""
     lam = rmax * rmax
     kp = int(lam)
@@ -92,7 +92,7 @@ def shifted_value(xi, sq, w, z):
         at = t.real * t.real + t.imag * t.imag
         if at > tmax:
             tmax = at
-        if k > r2 and at < 1e-46 * tmax:
+        if k > r2 and at < 1e-44 * tmax:
             break
     t = t0
     k = k0
@@ -103,7 +103,7 @@ def shifted_value(xi, sq, w, z):
         at = t.real * t.real + t.imag * t.imag
         if at > tmax:
             tmax = at
-        if k < r2 and at < 1e-46 * tmax:
+        if k < r2 and at < 1e-44 * tmax:
             break
     return s, flag
 

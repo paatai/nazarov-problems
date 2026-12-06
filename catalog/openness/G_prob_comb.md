@@ -2,12 +2,15 @@
 
 - Checked on 2026-12-06 by openness-check subagent G. All searches below are dated 2026-12-06. Hit counts are the totals reported by each API: OpenAlex `cites:` counts and search `count`, arXiv `totalResults`, zbMATH totals. For WebSearch, the count is the number of results returned (5 per query).
 - Tools: OpenAlex API (citing works, title search, full-text search); arXiv API (two queries failed with HTTP 429/503 rate limiting; after that, arXiv abstract pages and PDFs were fetched directly and searched after `pdftotext -layout`); zbMATH Open API; MathOverflow search; WebSearch/WebFetch; T. Tao's crowdsourced table of optimization constants; a public repository of AI-generated 2026 manuscripts with Lean formalizations (index of 736 manuscripts in 376 families, keyword-scanned; relevant families concern trace reconstruction, dimension of self-similar measures and mass-action systems); an online index of 475 AI-assisted papers (titles scanned; one relevant verification report, for P061-Q2); own simulations for P142-Q1.
-- Convention, as in the other openness files: a full solution claimed only in unrefereed work is marked UNCLEAR, and the block says how credible the claim looks.
+- Statuses follow the coordinator's policy for unrefereed claims (see the instructions):
+  - refereed work, or an undisputed preprint by established human researchers, counts as SOLVED (marked "preprint");
+  - claims made only in AI-generated or AI-assisted unrefereed preprints, or supported only by machine-checked formalizations, are UNCLEAR ("claimed solved by …") and are not attacked.
 - Status counts (35 IDs):
-  - SOLVED: 4 (P016-Q1, P058-Q5, P061-Q3, P061-Q6).
+  - SOLVED: 5 (P016-Q1, P058-Q5, P061-Q3, P061-Q6, P120-Q3). P120-Q3 rests on an unrefereed, computer-assisted Feb 2026 preprint by established researchers.
   - PARTIALLY SOLVED: 13 (P047-Q1, P047-Q2, P058-Q1, P061-Q1, P061-Q4, P061-Q5, P066-Q2, P066-Q3, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
   - STILL OPEN: 12 (P054-Q1, P058-Q2, P058-Q3, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P125-Q2, P131-Q2, P142-Q1).
-  - UNCLEAR: 6, all because a full solution is claimed only in unrefereed 2026 work (P061-Q2, P066-Q1, P066-Q4, P120-Q1, P120-Q3, P125-Q1).
+  - UNCLEAR: 5 (P061-Q2, P066-Q1, P066-Q4, P120-Q1, P125-Q1). All are claimed solved in unrefereed 2026 work.
+- Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way.
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
 ---
@@ -60,6 +63,7 @@
   - Taylor, arXiv:2610.38964 (Oct 2026, unrefereed), Theorem 1.1 together with Markov's inequality gives two bounds on the class with sup_p E_p N^α < ∞:
     - it contains every f with E_k(f) = O(k^{−2q}) for some q > α;
     - it is contained in {E_k(f) = O(k^{−2α})}, because sup_p E_p N^α < ∞ implies sup_p P_p(N > n) ≤ C n^{−α}.
+    - Taylor's N counts input tosses only; HNP count rounds that each contain one input toss and one fair-coin toss.
   - S. Nacu, Y. Peres, "Fast simulation of new coins from old", Ann. Appl. Probab. 15 (2005), arXiv:math/0309222 (before HNP): Proposition 22 relates uniformly bounded k-th moments with uniform tails to C^k smoothness, and their Question 3 asks whether this is an equivalence.
 - Most recent confirmation of openness: no paper restates the moment question after HNP. Taylor (Oct 2026) characterizes only power-law uniform tails.
 - Best known results now:
@@ -95,7 +99,7 @@
   - Hausdorff dimension:
     - M. Hochman, P. Shmerkin, "Local entropy averages and projections of fractal measures", Ann. of Math. 175 (2012), arXiv:0910.1956, Theorem 1.4. Covers Gibbs measures on regular IFSs (C^{1+ε}, strong separation) under a minimality (irrationality) assumption, for every projection with nonzero coefficients.
     - B. Bárány, A. Käenmäki, A. Pyörälä, M. Wu, "Scaling limits of self-conformal measures", arXiv:2308.11399, Theorem 1.5. For independent conformal IFSs on ℝ (e.g. log λ(f_i)/log λ(g_j) ∉ ℚ) and quasi-Bernoulli measures, dim(μ ∗ ν) = min{1, dim μ + dim ν}, with no separation condition.
-    - An unrefereed AI-generated preprint (24 Sep 2026, with a Lean formalization) claims dim_H μ = min{1, h_RW/χ} for every self-similar measure on ℝ.
+    - An unrefereed AI-generated preprint (24 Sep 2026, with a Lean formalization) claims dim_H μ = min{1, h_RW/χ} for every self-similar measure on ℝ. This concerns single measures, not convolutions, so it is only tangential here.
   - L^q dimensions:
     - P. Shmerkin, "On Furstenberg's intersection conjecture, self-similar measures, and the L^q norms of convolutions", Ann. of Math. 189 (2019), arXiv:1609.07802, Theorem 7.2. D(η_1 ∗ η_2, q) = min(D(η_1,q) + D(η_2,q), 1) for all q ∈ (1,∞), for homogeneous self-similar η_j with log λ_2/log λ_1 ∉ ℚ, under an exponential-separation hypothesis.
     - D. Galicer, S. Saglietti, P. Shmerkin, A. Yavicoli, "L^q dimensions and projections of random measures", Nonlinearity 29 (2016), arXiv:1504.04893. Extends NPS to some random/1-variable convolutions.
@@ -118,9 +122,9 @@
 - Evidence:
   - NPS itself: for a = 1/4, b = 1/3 (which satisfy the hypotheses), μ_{1/4} ∗ (S_t)_#μ_{1/3} is singular for a dense G_δ set of t. So no version for all λ holds, and the question at λ = 1 remains.
   - A. Algom, F. Rodriguez Hertz, Z. Wang, "Absolutely continuous convolutions and projections of fractal measures", arXiv:2609.36035 (28 Sep 2026). Absolute continuity holds when the dimensions sum to more than 1, provided one measure is self-conformal and not C²-conjugate to linear. This excludes linear Cantor measures.
-  - Shmerkin–Solomyak (Trans. Amer. Math. Soc. 2016): absolute continuity for almost every parameter only.
+  - Shmerkin–Solomyak (Trans. Amer. Math. Soc. 2016): absolute continuity only outside an exceptional set of parameters.
 - Most recent confirmation of openness: Algom–Rodriguez Hertz–Wang (Sep 2026), on the NPS example: "This shows that arithmetic non-resonance alone cannot force absolute continuity, and highlights the essential role of the nonlinearity hypothesis in Theorem 1.1." No paper proves absolute continuity for a fixed linear pair at λ = 1.
-- Best known results now: correlation dimension min(1, d_a + d_b) for every λ ≠ 0 (NPS); absolute continuity for almost every parameter (Shmerkin–Solomyak) and for every λ in nonlinear settings (Algom–Rodriguez Hertz–Wang 2026).
+- Best known results now: correlation dimension min(1, d_a + d_b) for every λ ≠ 0 (NPS); absolute continuity outside an exceptional parameter set (Shmerkin–Solomyak), and for every λ ≠ 0 when one factor is nonlinear (Algom–Rodriguez Hertz–Wang 2026).
 - Searches done (2026-12-06):
   - OpenAlex citing works of NPS: 31 scanned.
   - arXiv `"absolutely continuous" AND convolution AND Cantor AND measures`: 1; `Cantor AND sum AND "positive Lebesgue measure"`: 3.
@@ -136,7 +140,7 @@
   - Y. Takahashi, "Sums of two homogeneous Cantor sets", Trans. Amer. Math. Soc. (2019), arXiv:1710.10066: arbitrarily small perturbations inside the class of homogeneous Cantor sets create an interval in the sum. The "mysterious region" between dimension > 1 and the thickness condition remains.
   - Newhouse thickness gives an interval when ab/((1−2a)(1−2b)) ≥ 1.
   - Peres–Shmerkin (2009): dim_H(C_a + λC_b) = min(1, d_a + d_b) for all λ ≠ 0.
-  - Algom–Rodriguez Hertz–Wang (arXiv:2609.36035) get positive measure of sumsets for every nonzero scaling, but only for nonlinear IFSs.
+  - Algom–Rodriguez Hertz–Wang (arXiv:2609.36035) get positive measure of supp μ + t supp ν for every t ≠ 0, but only when one factor comes from a C² IFS that is not C²-conjugate to linear.
 - Most recent confirmation of openness: Takahashi (TAMS 2019): "The problem is still open for affine Cantor sets. Even for the case of middle-α Cantor sets this question has not yet completely settled." No later work on affine pairs was found. The 2026 results need nonlinearity.
 - Best known results now: interval under the thickness condition; positive measure after perturbation or for almost every parameter; nothing on part (b).
 - Searches done (2026-12-06):
@@ -174,7 +178,7 @@
 - Statement: Determine χ_IID(T_d), the least k such that the d-regular tree (more generally a degree-d Cayley graph) has a factor-of-i.i.d. proper k-colouring, exactly or asymptotically as d → ∞.
 - Status: PARTIALLY SOLVED. The asymptotics are known; exact values for small d are open.
 - Evidence:
-  - A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), arXiv:1604.07349: for shift graphs of degree d and girth ≥ 5, χ_μ ≤ (1 + o(1)) d/ln d. The paper states that this "answers a question of Lyons and Nazarov" up to a factor 2.
+  - A. Bernshteyn, "Measurable versions of the Lovász Local Lemma and measurable graph colorings", Adv. Math. 353 (2019), arXiv:1604.07349. If a measure-preserving action factors onto the [0,1]-shift and its Schreier graph has degree d and girth ≥ 5, then χ_μ ≤ (1 + o(1)) d/ln d. The abstract calls the resulting bound for the free group "asymptotically tight up to a factor of at most 2 (which answers a question of Lyons and Nazarov)".
   - M. Rahman, B. Virág, "Local algorithms for independent sets are half-optimal", Ann. Probab. 45 (2017), arXiv:1402.0258: FIID independent sets in T_d have density ≤ (1 + o(1)) ln d/d. Hence χ_IID(T_d) ≥ (1 − o(1)) d/ln d.
   - Bernshteyn, "Borel fractional colorings of Schreier graphs", Ann. Henri Lebesgue (2022), DOI 10.5802/ahl.145, records that the measurable chromatic number of the free-group shift graph G_n (degree 2n) is (2 + o(1)) n/ln n. This closes the factor-2 gap of Kechris–Marks Problem 6.61.
   - C. Conley, A. Marks, R. Tucker-Drob, "Brooks's theorem for measurable colorings", Forum Math. Sigma 4 (2016): χ_μ ≤ d for d ≥ 3, so χ_IID(T_3) = 3.
@@ -192,7 +196,7 @@
 
 ### P061-Q2: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
 - Statement: If G is a Cayley graph of a finitely generated group Γ with chromatic number χ < ∞, is there a Γ-invariant probability measure on the proper χ-colourings of G?
-- Status: UNCLEAR. A negative answer is claimed in an unrefereed, AI-assisted October 2026 preprint. I checked the whole argument, which is short and elementary, and found no gap. In substance this is very likely SOLVED (negative).
+- Status: UNCLEAR (claimed solved, with a negative answer, by an unrefereed AI-assisted preprint of Oct 2026). I checked the whole argument, which is short and elementary, and found no gap.
 - Evidence:
   - A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", preprint (12 Oct 2026), DOI 10.5281/zenodo.23309993. The example:
     - Γ = (C_5 ∗ (C_2 × C_2)) × C_2 = (⟨a⟩ ∗ ⟨b, c⟩) × ⟨t⟩ and S = {a^{±1}, a^{±1}t, bt, ct, bct}.
@@ -210,12 +214,12 @@
   - OpenAlex full text `"invariant random" "coloring" "Lyons and Schramm"`: 10, including the preprint (W7221504456).
   - WebSearch "Cayley graph chromatic number invariant random coloring Lyons Schramm question counterexample": 5.
   - Index of AI-assisted papers: one matching verification report.
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=high (only an independent write-up is needed); key difficulty=refereeing only;
-  suggested angle=write the one-page argument independently. Follow-ups: torsion-free or one-ended counterexamples, and automorphism-invariant variants.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (claimed solved; not a target under the status policy); key difficulty=refereeing only;
+  suggested angle=none. An independent human write-up of the one-page argument would settle the status. Natural follow-ups are torsion-free or one-ended counterexamples.
 
 ### P061-Q3: Borel/measurable König theorem for 3-regular bipartite graphs
 - Statement: Must every 3-regular bipartite Borel graph (vertex classes [0,1] and [2,3]) have a Borel perfect matching, or a perfect matching that is measurable modulo null sets for an invariant measure?
-- Status: SOLVED (negative in both versions).
+- Status: SOLVED (negative in both versions; the measurable version rests on an undisputed 2021 preprint).
 - Evidence:
   - A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching.
   - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no Borel perfect matching".
@@ -281,13 +285,13 @@
 
 ### P066-Q1: Persistence Conjecture (weakly reversible mass-action systems are persistent)
 - Statement: For a weakly reversible network with constant positive rates, does every solution of the mass-action ODE with positive initial data satisfy liminf_{t→∞} c_i(t) > 0 for all i?
-- Status: UNCLEAR. Full proofs are claimed in unrefereed 2026 work, including AI-generated preprints with a Lean formalization. The community states that the claims still await validation.
+- Status: UNCLEAR (claimed solved by two unrefereed AI-generated preprints of Sep/Oct 2026, with a Lean formalization). The human preprint of Craciun (v3, Sep 2026) claims persistence only for bounded trajectories, and boundedness is part of the AI claim. The community states that these claims still await validation.
 - Evidence:
   - Two unrefereed AI-generated preprints, "Boundedness and persistence of weakly reversible mass-action systems" (25 Sep 2026) and "Uniform permanence in weakly reversible mass-action systems" (5 Oct 2026), come with a Lean formalization.
     - I inspected the comparator statement. For every finite weakly reversible network (complexes in ℕ^d, weak reversibility as transitive reachability) with positive constant rates and every positive initial state, a global forward solution exists, and one ε ∈ (0,1) bounds every coordinate in [ε, 1/ε] for all t ≥ 0.
     - This is boundedness plus persistence, and it matches the conjecture. The second preprint claims classwise permanence.
   - G. Craciun, "Toric differential inclusions and a proof of the global attractor conjecture", arXiv:1501.02860 v3 (23 Sep 2026, "Version 3 is a major revision"), unrefereed. Its Theorem C ("Toric dynamical systems are persistent") covers complex-balanced systems, and it claims persistence for bounded trajectories of weakly reversible κ-variable systems.
-- Most recent confirmation of openness: E. Feliu, arXiv:2610.11679 (Oct 2026): "the AI-generated proofs of the persistence and permanence conjectures [32,33], all of which still await validation by the mathematical community".
+- Most recent confirmation of openness: E. Feliu, arXiv:2610.11679 (Oct 2026): "Theorem A does not follow from the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community."
 - Best known results now: claimed in full (above). Refereed results cover two-dimensional networks (Craciun–Nazarov–Pantea 2013) and special classes (e.g. strongly endotactic networks, Gopalkrishnan–Miller–Shiu 2014).
 - Searches done (2026-12-06):
   - OpenAlex arxiv:1501.02860: W1688598871 (126 citations). DOI 10.1137/100812355: W1991482214 (145 citations); 142 citing works listed (74 since 2021), titles scanned.
@@ -330,12 +334,12 @@
 
 ### P066-Q4: Global Attractor Conjecture (Horn 1974)
 - Statement: For a mass-action system with a complex-balanced positive equilibrium, does the unique positive equilibrium of each stoichiometric compatibility class Σ attract every trajectory that starts in the relative interior of Σ?
-- Status: UNCLEAR. Proofs are claimed in unrefereed work (Craciun's 2015–2026 preprint, now in its v3 of Sep 2026). The AI-generated persistence claim of P066-Q1 would also imply it.
+- Status: UNCLEAR (claimed solved by G. Craciun's unrefereed preprint, v3 of Sep 2026). This is borderline under the status policy; see the header. The AI-generated persistence claim of P066-Q1 would also imply it.
 - Evidence:
   - Craciun, arXiv:1501.02860 v3 (23 Sep 2026). The comment says "Version 3 is a major revision that completes and clarifies the extension from the 3D and 4D cases to the general n-dimensional case". A first installment was published in SIAM J. Appl. Algebra Geom. (2019).
   - Persistence of complex-balanced (hence weakly reversible) systems implies the GAC (Siegel–MacLean; Sontag). So the Lean-formalized claim described in P066-Q1 would imply the GAC. Those preprints do not state the GAC explicitly.
 - Most recent confirmation of openness:
-  - Feliu, arXiv:2610.11679 (Oct 2026): "A proof of this conjecture was recently proposed in version 3 of Craciun's preprint".
+  - Feliu, arXiv:2610.11679 (Oct 2026): "A proof of this conjecture was recently proposed in version 3 of Craciun's preprint [12], which completes the approach outlined in the 2015 version." Later in the same paper: "the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community."
   - Feliu–Shiu survey, arXiv:2501.06354 (Jan 2025): Craciun "proposed an outline of a proof in 2015 … first installment … published [Cra19], and our community eagerly awaits the next one".
   - Xu, arXiv:2601.00176 (Jan 2026): "An arguably infamous open question is the so-called Global Attractor Conjecture (GAC)".
 - Best known results now (refereed): single linkage class (Anderson 2011); stoichiometric subspace of dimension ≤ 3 (Pantea 2012); strongly endotactic networks (Gopalkrishnan–Miller–Shiu 2014).
@@ -345,23 +349,26 @@
 
 ### P112-Q1: Sample complexity of worst-case trace reconstruction
 - Statement: For fixed deletion probability q ∈ (0,1), what is the growth of T(n), the least number of i.i.d. traces from which every x ∈ {0,1}^n can be recovered with probability ≥ 1 − δ? In particular, is it polynomial?
-- Status: PARTIALLY SOLVED. The refereed bounds improved after 2017; unrefereed 2026 work claims that T(n) is quasipolynomial. A gap remains even under those claims.
+- Status: PARTIALLY SOLVED. A human preprint (Jul 2026) brings the upper bound down to quasipolynomial, against a refereed lower bound Ω̃(n^{3/2}). Whether T(n) is polynomial is open; AI-generated preprints claim that it is not.
 - Evidence:
   - Refereed:
     - Z. Chase, "New lower bounds for trace reconstruction", Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021), arXiv:1905.03031: T(n) ≥ Ω̃(n^{3/2}).
     - Z. Chase, "Separating words and trace reconstruction", STOC 2021: T(n) ≤ exp(Õ(n^{1/5})).
   - Unrefereed:
-    - A. Burudgunte, P. Valiant, H. Wang, "Quasipolynomial Trace Reconstruction", arXiv:2607.04073 (5 Jul 2026): exp(p^{−7/3}(log₂ n)^c) traces suffice for retention probability p, with c an absolute constant. This is quasipolynomial for constant q.
+    - A. Burudgunte, P. Valiant, H. Wang, "Quasipolynomial Trace Reconstruction", arXiv:2607.04073 (5 Jul 2026; no AI involvement stated): exp(p^{−7/3}(log₂ n)^c) traces suffice for retention probability p, with c an absolute constant. This is quasipolynomial for constant q.
     - AI-generated preprints (24 Sep and 5 Oct 2026) claim T(n) ≥ n^{Ω(log log n)} at every fixed q, with a Lean-formalized statement (sample complexity ≥ n^{c·log(q³ log n)} for every c < 1/(4 ln 2)). They also claim a uniform decoder using exp(O(log³ n (log log n)^6)) traces, not formalized.
   - Chen–De–Lee–Servedio, arXiv:2407.11177: local statistical-query lower bounds.
-- Most recent confirmation of openness: Burudgunte–Valiant–Wang (Jul 2026): "For constant retention probability p, the best lower bound says that Ω̃(n^{3/2}) traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher". Even with all claims, n^{Ω(log log n)} ≤ T(n) ≤ exp((log n)^{O(1)}).
-- Best known results now: refereed Ω̃(n^{3/2}) ≤ T(n) ≤ exp(Õ(n^{1/5})); claimed n^{Ω(log log n)} ≤ T(n) ≤ exp(O(log³ n (log log n)^6)).
+- Most recent confirmation of openness: Burudgunte–Valiant–Wang (Jul 2026): "For constant retention probability p, the best lower bound says that Ω̃(n^{3/2}) traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher". Even with the AI-generated claims, n^{Ω(log log n)} ≤ T(n) ≤ exp((log n)^{O(1)}) leaves a gap.
+- Best known results now:
+  - Lower bound: Ω̃(n^{3/2}) (refereed).
+  - Upper bound: exp(p^{−7/3}(log n)^c) (preprint; the refereed bound is exp(Õ(n^{1/5}))).
+  - Claimed only in AI-generated preprints: n^{Ω(log log n)} ≤ T(n) ≤ exp(O(log³ n (log log n)^6)).
 - Searches done (2026-12-06):
   - OpenAlex DOI 10.1145/3055399.3055494: W2564763601 (74 citations).
   - arXiv `(ti:"trace reconstruction" OR abs:"trace reconstruction")` restricted to 2021–2026: 48.
   - Keyword scan of the AI-preprint repository index (one family on trace reconstruction; its Lean statement file was inspected).
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=matching exponents between n^{log log n} and exp(polylog n);
-  suggested angle=check the claimed superpolynomial lower bound (its formal statement looks faithful) and look for the right exponent, e.g. whether exp(Θ(log² n)) is plausible.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=closing the gap between polynomial lower bounds and a quasipolynomial upper bound; the superpolynomial lower bound is claimed only by AI-generated preprints (its formal statement looks faithful), so that part is excluded from attack;
+  suggested angle=none for a short effort.
 
 ### P117-Q1: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}
 - Statement: For p ∈ (1,2) \ {3/2}, does the improved Beckner inequality E M_p(f, |∇f|) ≤ M_p(Ef, 0) hold on {−1,1}^n uniformly in n? Here M_p is the Hermite-function majorant that Paata Ivanisvili and A. Volberg used in Gauss space. Equivalently, does M_p satisfy the paper's cube two-point inequality (8)?
@@ -399,7 +406,7 @@
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
 - Statement: For every n and every f : {−1,1}^n → ℝ, is √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}?
-- Status: UNCLEAR. Two independent unrefereed 2026 preprints claim it, one with a Lean 4 formalization. The evidence is strong, but refereeing is pending.
+- Status: UNCLEAR (claimed solved by a self-archived Oct 2026 preprint whose main theorems are machine-checked in Lean 4, and independently by an unrefereed AI-assisted Nov 2026 preprint). There is no refereed human-readable proof yet.
 - Evidence:
   - Tomar, "The L1 Poincaré constant of the Hamming cube", preprint DOI 10.5281/zenodo.23524863 (21 Oct 2026). Proves that the optimal constant is √(π/2), i.e. the inequality above with sharp constant.
     - It comes with a public Lean 4 development (tag v3). Its README states that the main theorems use only the standard axioms and contain no `sorry`.
@@ -429,19 +436,20 @@
 
 ### P120-Q3: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
 - Statement: Let σ(p) = inf E w_A^{p/2} over n and balanced A ⊂ {−1,1}^n (|A| = 2^{n−1}), where w_A(x) is the number of boundary edges of A at x. Is σ(1) = 1, i.e. E√(w_A) ≥ 1, and what is σ(p) for 1 ≤ p < 2?
-- Status: UNCLEAR. An affirmative answer (σ(p) = 1 for all p ≥ 1) is claimed in an unrefereed, computer-assisted February 2026 preprint by experts. Refereed work gives σ(p) = 1 for p ≥ 1.00114. Not a target.
+- Status: SOLVED (preprint; affirmative: σ(p) = 1 for all p ≥ 1). The proof is an unrefereed, computer-assisted Feb 2026 preprint by established researchers. It states no AI involvement and nobody disputes it. The refereed predecessor gives σ(p) = 1 for p ≥ 1.00114 and its revised version points to the full result.
 - Evidence:
-  - P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; interval-arithmetic computer assistance; code public).
+  - P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public).
     - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2.
     - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A).
-  - Refereed: P. Durcik, Paata Ivanisvili, J. Roos, "Sharp isoperimetric inequalities on the Hamming cube", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111264, arXiv:2407.12674. Proves E h_A^β ≥ |A|(log₂(1/|A|))^β for β ≥ 0.50057, hence σ(p) = 1 for p ≥ 1.00114.
-  - Earlier: β ≥ log₂(3/2), by Kahn–Park (Proc. Amer. Math. Soc. 148 (2020)) and Beltran–Paata Ivanisvili–Madrid (Trans. Amer. Math. Soc. 2026, DOI 10.1090/tran/9743).
-  - T. Tao's table, entry 11b: "solved: C11b = 0.5", by Durcik–Ivanisvili–Roos–Xie, 24 Feb 2026.
-- Most recent confirmation of openness: not applicable (claimed solved).
-- Best known results now: σ(p) = 1 for p ≥ 1.00114 (refereed) and for p ≥ 1 (claimed); σ(p) = 0 for p < 1.
+  - Refereed: P. Durcik, Paata Ivanisvili, J. Roos, "Sharp isoperimetric inequalities on the Hamming cube near the critical exponent", Adv. Math. (2026), DOI 10.1016/j.aim.2026.111264, arXiv:2407.12674. Proves E h_A^β ≥ |A|(log₂(1/|A|))^β for β ≥ 0.50057, hence σ(p) = 1 for p ≥ 1.00114.
+    - Its revised arXiv version (v2, Sep 2026, Remark 1.2) states that the full range β ≥ 0.5 is proved in the follow-up paper above.
+  - Earlier: β ≥ log₂(3/2) ≈ 0.585 (Kahn–Park, Proc. Amer. Math. Soc. 148 (2020)); for half-size sets, β ≥ 0.53 (Beltran–Paata Ivanisvili–Madrid, Trans. Amer. Math. Soc. 2026, DOI 10.1090/tran/9743).
+  - T. Tao's table of optimization constants, entry 11b (fetched 2026-12-06): it lists 0.50057 as the "current best published" bound and says the Feb 2026 preprint "solves the problem by establishing β=0.5". The entry has no "unverified" mark.
+- Most recent confirmation of openness: not applicable.
+- Best known results now: σ(p) = 1 for all p ≥ 1 (preprint; refereed for p ≥ 1.00114); σ(p) = 0 for p < 1 (Hamming balls).
 - Searches done (2026-12-06): OpenAlex citing works of P120 (7); texts of 2407.12674v2 and 2602.20462 read; T. Tao's table (entry 11b).
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable; key difficulty=refereeing a computer-assisted proof;
-  suggested angle=not a research target.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none;
+  suggested angle=none.
 
 ### P120-Q4: Is the two-point Bellman condition necessary for gradient inequalities on the cube?
 - Statement: If E Õ(f, |∇f|) ≤ F(Ef) holds for all n and all real f on {−1,1}^n, must there be M ≥ Õ with M(·,0) ≤ F satisfying 2M(x,y) ≥ M(x+a, √(a²+(y+b)²)) + M(x−a, √(a²+(y−b)²)) for all x, a, b and y ≥ 0?
@@ -484,7 +492,7 @@
 
 ### P125-Q1: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
 - Statement: For 1 ≤ p ≤ q < ∞ and z ∈ ℂ, is T_z (multiplying the degree-k Walsh part by z^k) a contraction L^p → L^q on {−1,1}^n for all n iff |p − 2 − z²(q − 2)| ≤ p − |z|²q? The open cases were 2 < p < q < 3 and 3/2 < p < q < 2.
-- Status: UNCLEAR (claimed solved in an unrefereed 2026 preprint by experts, one of whom is a co-author of the paper).
+- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted 2026 preprint of Yi C. Huang and Paata Ivanisvili, a co-author of the paper). The authors state: "All mathematical arguments and proofs in the final manuscript were checked and written by the authors."
 - Evidence: Yi C. Huang and Paata Ivanisvili, "The missing two-point inequality in Weissler's conjecture", arXiv:2607.19769 (v1 22 Jul 2026, v2 18 Sep 2026; AI tools acknowledged). From the abstract: "We prove the remaining strict off-diagonal cases through the corresponding two-point inequality. Our argument gives a self-contained proof for every 2 < p ≤ q < ∞ and, by duality, for every 1 < p ≤ q < 2". The proof is a flow argument. Related: Wu, arXiv:2611.00835 (the case p > q); Paata Ivanisvili–Kalantzopoulos (Proc. Amer. Math. Soc. 2026, Gaussian setting).
 - Most recent confirmation of openness (before the claim): the paper (IMRN 2022) and the 2026 abstract: "remained open in the ranges 2 < p ≤ q < 3 and 3/2 < p ≤ q < 2".
 - Best known results now: claimed complete. Refereed: everything except the two open ranges (Bonami, Beckner, Weissler 1979; the diagonal p = q in the paper).
@@ -492,7 +500,7 @@
   - OpenAlex citing works of W2965016153 (15).
   - OpenAlex search "heat smoothing conjecture Hamming cube": 254 (top 24 scanned).
   - arXiv abstract page of 2607.19769 (versions; no journal reference).
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (checking a 14-page flow argument would be quick); key difficulty=refereeing;
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (checking the short flow argument would be quick); key difficulty=refereeing;
   suggested angle=not a research target.
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
@@ -515,7 +523,7 @@
   - WebSearch `"heat smoothing conjecture" Mendel Naor Hamming cube solved OR resolved OR proof 2026`: 5.
   - Texts of 2401.07699 and 2208.00472 read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=dimension-free L^p control of the heat semigroup on tail spaces, i.e. a d-linear Bernstein–Markov inequality for scalar functions; the paper's diagonal complex-hypercontractivity route only gives exponent 2 − α_p;
-  suggested angle=feed the now-claimed full Weissler region (P125-Q1, p < q) into the paper's sector argument and see how much the exponent improves.
+  suggested angle=take the claimed off-diagonal Weissler region (P125-Q1, p < q) as a working hypothesis, feed it into the paper's sector argument, and see how much the exponent improves.
 
 ### P131-Q1: Uniqueness of global solutions (one force, one solution) in weak disorder
 - Statement: For ∂_tΦ + ½|∇Φ|² = ½ΔΦ − ξ^ω(x,t) (Z = e^{−Φ} solving the stochastic heat equation) with stationary forcing in weak disorder: is there, for each slope b, almost surely a unique (up to constants) global solution with ⟨∇Φ⟩ = b, attracting all solutions started from b·x + Ψ(x) with Ψ of sublinear growth?
@@ -524,7 +532,7 @@
   - T. Hurth, K. Khanin, B. Navarro Lameda, "On global solutions to the semidiscrete stochastic heat equation", arXiv:2605.23222 (22 May 2026, unrefereed). Setting: ∂_t u = Δu + βuẆ on ℤ^d, d ≥ 3, small β, independent Wiener processes.
     - Ratios u(y,t)/u(0,t) converge in probability for all initial data of subexponential growth.
     - Time-stationary global solutions with subexponential growth are unique up to rescaling.
-  - Earlier results: Kifer (1997), continuous setting, only L²-stationary initial data; uniqueness in d = 1 (Bakhtin–Cator–Khanin, Bakhtin–Li and others).
+  - Earlier results: Kifer (1997) extended Sinai's diffusive-scale factorization to the continuous setting; in d = 1, uniqueness is known by different methods (Bakhtin–Cator–Khanin, Bakhtin–Li).
 - Most recent confirmation of openness: HKNL (May 2026): "At present there are only few mathematical results supporting this conjecture." Also: "We certainly believe that our results and methods can be extended to the continuous-space setting, and plan to address this problem in the future. … we also consider only the case b = 0. Extension to all b ∈ ℝ^d is relatively straightforward and also will be done in the future."
 - Best known results now: semi-discrete, b = 0, small β, Gaussian noise white in time. Open: continuous space (random Hamilton–Jacobi), b ≠ 0, the whole weak-disorder phase, non-Gaussian forcing.
 - Searches done (2026-12-06):
@@ -545,7 +553,7 @@
 - Best known results now: discrete space-time (the paper) and semi-discrete (HKNL 2026) up to sub-ballistic scales; continuous only at diffusive scale.
 - Searches done (2026-12-06): as for P131-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=Brownian paths interact with a continuum of environment, so the discrete chaos/LLT estimates must be replaced by heat-kernel estimates for mollified noise;
-  suggested angle=follow HKNL's transfer lemma (their Lemma 4.1, from discrete to continuous time), combined with a unit-scale space discretization and mollifier estimates.
+  suggested angle=adapt HKNL's passage from discrete to continuous time to continuous space: discretize space at unit scale and control the error with mollifier and heat-kernel estimates.
 
 ### P131-Q3: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
 - Statement: In weak disorder (d ≥ 3, small β, compactly supported i.i.d. ξ), with Z = Z_{0,0}^∞ and Φ = −ln Z: does the density of Φ decay like exp(−c u^{1+d/2}) at −u and like exp(−c u^{1+d}) at +u, with ln⟨Z^l⟩ ≍ l^{1+2/d} as l → ∞?
@@ -569,19 +577,22 @@
 - Statement: Is there an absolute constant C with E[τ_{p2}(ε)] ≤ C E[τ_{p1}(ε)] for every n > 1, every connected graph G on n vertices, every initial profile f_0, every ε > 0 and every 1 < p1 < p2 < ∞? Here the dynamics is asynchronous ℓ^p-relaxation and τ_p(ε) is the first time with max f_t − min f_t ≤ ε.
 - Status: STILL OPEN in the literature. An elementary example (below, my own sketch, unpublished) appears to answer the literal question negatively, even for fixed p1 = 2 < p2 = 3 if ε may depend on n.
 - Evidence:
-  - C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424v2 (3 Nov 2026), Section 6, Question 6.1, restate the problem in worst-profile form with a constant depending on p1, p2: "Is it true that for every 1 < p1 < p2, there exists a constant C = C_{p1,p2} such that T_{p2}(G,B,ε) ≤ C T_{p1}(G,B,ε)…", where T_p is the supremum over initial profiles.
-  - C. Gan, arXiv:2609.03856 (2026), Corollary 4.6: T_p ≤ C_p log(en/ε) T_2 for p ≥ 2, "a partial answer to [1, Question 6.1]".
+  - The question is Question 6.1 of Amir–Nazarov–Peres (arXiv:2508.19411, which is still only at v1).
+  - C. Gan, "Consensus time for asynchronous ℓp relaxation: graph dependence", arXiv:2609.03856 (3 Sep 2026), Corollary 4.6.
+    - For p ≥ 2 and 0 < ε ≤ 1/2: T_p(G,ε) ≤ C_p log(en/ε) T_2(G,ε), where T_p is the supremum of E τ_p(ε) over initial profiles.
+    - Gan states that this compares independently maximized worst-profile times and is not the same-profile comparison that the question asks for.
+  - C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424v2 (3 Nov 2026), Section 6, pose the analogue for graphs with boundary: "As conjectured in [3] for the ϵ-consensus time of ℓp-energy minimizing dynamics, we also conjecture that the ϵ-approximation time should be approximately monotonically decreasing with respect to p." Their Question 6.1 is the worst-profile version T_{p2}(G,B,ε) ≤ C_{p1,p2} T_{p1}(G,B,ε).
   - No work treats the per-instance version.
   - My sketch. Take the star K_{1,n} and let f_0 = 1 at one leaf ℓ and 0 elsewhere; N = n + 1. Leaves copy the centre; the centre takes the p-mean of the leaves.
     - (a) p1 = 2. Until ℓ is first updated (mean time N), every other value is ≤ k/n after k centre updates. So E τ_2(ε) ≤ (1 + o(1))N whenever ε ≥ n^{−1/2}/4.
     - (b) p2: with probability 1/2 the centre updates before ℓ. While ℓ still holds 1, every centre value is then ≥ v_min = 1/(1 + (n−1)^{1/(p2−1)}). Leaves updated in this phase hold ≥ v_min, and the others hold 0.
-    - With probability ≥ 0.38 both groups have linear size. If ε < v_min, consensus requires every leaf of one group to be updated again: a coupon-collector time ≥ (1 − o(1)) N ln(cn). So E τ_{p2}(ε) ≥ c N ln n.
+    - Conditionally on (b), with probability about 0.38 (when the gap between the first centre update and the first update of ℓ lies in [N/2, 3N/2]) both groups have linear size. If ε < v_min, consensus requires every leaf of one group to be updated again: a coupon-collector time ≥ (1 − o(1)) N ln(cn). So E τ_{p2}(ε) ≥ (0.19 − o(1)) N ln n.
     - Two admissible choices: ε = 1/4 with p2 = 1 + 3 ln n (then v_min ≥ 0.41); or fixed p2 = 3 with ε = n^{−1/2}/4 (then v_min ≈ n^{−1/2}). Either way E τ_{p2}/E τ_{p1} ≥ c ln n → ∞.
   - Simulations of the star (own code, kept outside the repository), averaged over 16–400 runs:
     - p2 = 1 + 30 ln n, ε = 1/4: E τ_{p2}/N = 3.06, 3.42, 4.76, 4.81, 5.08 for n = 100, 400, 1600, 6400, 25600, while E τ_2/N ≈ 1.
     - p2 = 3, ε = n^{−1/2}/4: E τ_3/N = 3.75, 4.78, 5.60, 5.44, 5.24 (standard errors up to 1.5), against E τ_2/N = 0.73–1.10.
     - This is consistent with slow growth; the coupon-collector bound is the actual argument.
-- Most recent confirmation of openness: Gan–Peres–Zuo (Nov 2026), Question 6.1 (worst-profile form); Gan (2026), "partial answer".
+- Most recent confirmation of openness: C. Gan, arXiv:2609.03856 (3 Sep 2026), on Corollary 4.6: "This compares independently maximized worst-profile times. It is therefore a partial answer to [1, Question 6.1], which asks for a comparison for each common initial profile." Here [1] is Amir–Nazarov–Peres. Gan–Peres–Zuo (Nov 2026) state the boundary analogue as a conjecture.
 - Best known results now: worst-profile comparison T_p ≤ C_p log(en/ε) T_2 for p ≥ 2 (Gan 2026); worst-case exponents β_p = max{2p/(p−1), 3}, non-increasing in p (Amir–Nazarov–Peres; Gan–Peres–Zuo). No per-instance results.
 - Searches done (2026-12-06):
   - OpenAlex DOI 10.48550/arxiv.2508.19411: not indexed.
@@ -589,7 +600,7 @@
   - arXiv abstract page of 2508.19411: only v1 (26 Aug 2025).
   - Texts of 2512.05424v2 and 2609.03856 read.
   - Own simulations as above.
-- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for the literal question (write up the coupon-collector argument), low-medium for the remaining versions; key difficulty=the fixed-ε, fixed-(p1, p2) per-instance version and the worst-profile version of Gan–Peres–Zuo are not touched by the star example;
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for the literal question (write up the coupon-collector argument), low-medium for the remaining versions; key difficulty=the star example does not touch the per-instance version with fixed ε and fixed p1 < p2, nor the worst-profile versions (without boundary, and with boundary as in Gan–Peres–Zuo Question 6.1);
   suggested angle=(1) a rigorous write-up of the star counterexample; (2) a cheap computer search over small graphs and profiles for E τ_{p2}(1/4) ≫ E τ_{p1}(1/4) with fixed p1 < p2.
 
 ### P142-Q2: Convergence time to the p-harmonic extension with boundary
@@ -601,7 +612,9 @@
     - E τ_p(ε) ≤ C_p n^{β_p} log(n/ε) for p ≥ 2.
   - Lower bounds: c_p N^{β_p} at fixed accuracy; jointly sharp size–degree–accuracy bounds for 1 < p < 2 (Theorem 4.8).
   - Average-degree refinements (Theorem 1.3), and log(1/ε) for 1 < p < 2 when the boundary data are constant (Corollary 1.4).
-- Most recent confirmation of openness: Gan–Peres–Zuo, abstract: "for p ≥ 2, lower bounds match the polynomial dependence on size and degree at fixed accuracy", so the log n factor is not matched. Section 6 (Question 6.2, Nov 2026): "The optimal graph-dependent approximation time on general graphs remains open".
+  - The authors: "in the regime |B| = O(|I|), we have n = Θ(|I|), and Theorem 1.2 verifies their conjectured polynomial exponent, with the logarithmic factor displayed above. We do not claim an |I|-only bound when the boundary can be arbitrarily larger than the interior."
+  - AI use, per the v2 acknowledgement: almost all results were obtained without AI and appeared in v1 (Dec 2025). An AI tool was used only for a logarithmic improvement at p = 3 and for the ε-dependence of the lower bound for p ∈ (1, 2).
+- Most recent confirmation of openness: Gan–Peres–Zuo (Nov 2026). After Theorem 1.2: "For p ≥ 2 and fixed ϵ, they match up to the logarithmic factor in the upper bound." End of Section 5: "This example does not settle whether the logarithmic factor in the coarser worst-case bound of Theorem 1.3(b) can be removed. The optimal graph-dependent approximation time on general graphs remains open."
 - Best known results now: as above. Remaining for p ≥ 2: replace log(n/ε) by log(1/ε) at fixed ε, bound in terms of the interior size only, and obtain graph-dependent asymptotics.
 - Searches done (2026-12-06): as for P142-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the log n comes from sup-norm control over all vertices; removing it needs a potential/energy argument with uniform control at a fixed accuracy;
