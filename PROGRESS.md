@@ -161,3 +161,4 @@
 - 2026-12-06 07:25 PT — smooth-backward-uniqueness paper: audit 1 PASS WITH MINOR REVISIONS; Theorem L's method is classical (Lyubič; Agmon–Nirenberg) — novelty claim to be toned down; revisions after audit 2.
 - 2026-12-06 07:42 PT — basin-tails hostile audit: lower bound VALID, upper bound VALID WITH FIXES (NSV Thm 1.4 numbering), Krishnapur remark VALID WITH FIXES; novelty NEW (modest). Blind reconstruction pending.
 - 2026-12-06 07:51 PT — smooth-backward-uniqueness paper: audit 2 PASS WITH MINOR REVISIONS (Lemma 5.1 case M = 0); both lists sent to the writer (incl. Theorem L credit to Lyubič and Agmon–Nirenberg).
+- 2026-12-06 07:51 PT — nazarov-q9 paper: audit 2 PASS WITH MINOR REVISIONS (state Thm 8.1/Cor 8.2 among the main results); both lists sent to the writer. mps paper: audit 2 PASS WITH MINOR REVISIONS (a false remark on jumps of C_N; wording); audit 1 pending.

@@ -53,3 +53,5 @@ Phase 2 (hostile check of the auditor's derivation), with final verdict VALID fo
 G_N² with explicit bounds, needing none of the Phase 2 fixes, which concern the auditor's damped (1−z)^{ε−1} route. It also takes
 0 < ε ≤ min{1/2, m − Δ/2}, which covers the quantifier point (ii) of Phase 2. The coordinator may therefore lift the "pending" clause
 and keep §5; otherwise set `\Hardyfalse` and recompile (8 pp.).
+- Paper audit 2: PASS WITH MINOR REVISIONS (2026-12-06 07:51 PT; R1 Remark 2.1 false — each C_N is Lipschitz in Δ, so no jumps; R2 'steep
+  increases'; R3 the Ingham-type sets are exact translates of the two-block sets; R4 remove the Hardy switch). Paper audit 1: running.
