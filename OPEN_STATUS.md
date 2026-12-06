@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81).
+Counts: STILL OPEN: 54, PARTIALLY SOLVED: 16, UNCLEAR: 15, SOLVED: 16 (total 101).
 
 ## Summary
 
@@ -23,9 +23,14 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 | P037-Q6 | / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton | STILL OPEN |
 | P037-Q7 | Skeletons realized for $N$ uniform points on the sphere | STILL OPEN |
 | P038-Q2 | Real-variable proof of the Beurling–Malliavin "energy" theorem | STILL OPEN |
+| P039-Q1 | / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | STILL OPEN |
 | P040-Q1 | / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | STILL OPEN |
 | P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN |
+| P044-Q1 | The WAT conjecture | STILL OPEN |
+| P044-Q2 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | STILL OPEN |
 | P045-Q1 | Does the set of respectable matrix functions have nonempty interior in L^p? | STILL OPEN |
+| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | STILL OPEN |
+| P046-Q4 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | STILL OPEN |
 | P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | STILL OPEN |
 | P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN |
 | P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN |
@@ -45,16 +50,25 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 | P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN |
 | P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN |
 | P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN |
+| P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN |
 | P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN |
 | P104-Q3 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | STILL OPEN |
 | P108-Q2 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | STILL OPEN |
 | P110-Q4 | Structure of \(\varphi\)-symmetric measures | STILL OPEN |
 | P111-Q2 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | STILL OPEN |
 | P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN |
+| P126-Q1 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | STILL OPEN |
+| P126-Q2 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | STILL OPEN |
 | P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN |
 | P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN |
+| P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN |
+| P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN |
+| P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN |
+| P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN |
 | P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED |
 | P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED |
+| P039-Q2 | Sharpness of the KNV double-exponential gradient bound for critical SQG | PARTIALLY SOLVED |
+| P046-Q3 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | PARTIALLY SOLVED |
 | P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED |
@@ -79,18 +93,24 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR |
 | P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR |
+| P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR |
 | P030-Q1 | Principal values for general CZOs on nonhomogeneous spaces | SOLVED |
 | P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED |
+| P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED |
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED |
 | P052-Q2 | Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)? | SOLVED |
+| P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED |
 | P067-Q17 | (Question 6.1): Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components | SOLVED |
 | P067-Q4 | Number of zeros conditioned on the hole event | SOLVED |
 | P067-Q5 | Hole probability for general domains and the dependence of $\kappa(G)$ on $G$ | SOLVED |
 | P069-Q1 | Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform? | SOLVED |
 | P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED |
+| P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED |
+| P102-Q1 | Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$ | SOLVED |
+| P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED |
 | P108-Q3 | Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary? | SOLVED |
 
 ## Details
@@ -475,6 +495,56 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
   - WebSearch ×1 (paraphrased: "elementary proof Beurling Malliavin theorem energy condition Dirichlet integral").
 - Attack assessment: precision=semi (the theorem is precise, but "elementary method" is informal); tractability in a 2-day intense effort=low–medium; key difficulty=finite energy gives only L²-type control of the oscillation of Ω, while the "pits" construction needs pointwise Hölder or Lipschitz control; suggested angle=split a finite-energy Ω into a V_β part plus a part of small energy, and handle the second part by an L² Hilbert-transform estimate (a Besov-type extension of Vasilyev's argument).
 
+### P039-Q1 / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)
+- Statement: Take $\theta_t+u\cdot\nabla\theta+(-\Delta)^{\alpha}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, on $\mathbb T^2$ or $\mathbb R^2$ with fixed $0<\alpha<\frac12$. Is every solution with smooth data global and smooth, or does some smooth datum blow up in finite time? (P039-Q1 and P059-Q1 also include the endpoint $\alpha=0$. That case is the inviscid problem; see the P046-Q2 / P071-Q1 block.)
+- Status: STILL OPEN
+- Evidence: No paper proves global regularity for large data at any fixed $\alpha<\frac12$, and none constructs a singularity. Every 2024–2026 paper found treats a special regime or a special class of data; they are listed under "Best known results now".
+- Most recent confirmation of openness:
+  - A. Kumar, "Asymptotic study of supercritical generalized SQG equations in critical Sobolev spaces", arXiv:2605.13176 (May 2026), abstract: "global regularity remains an outstanding open problem in the supercritical regime".
+  - D. Guo, X. Luo, "Norm inflation for the critical SQG equation", arXiv:2512.08816 (IMRN 2026, DOI 10.1093/imrn/rnag108), on the supercritical regime: "Global regularity remains open in general".
+  - "Global large, smooth solutions of the 2D surface quasi-geostrophic equations", arXiv:1911.08210v3 (2026 revision): "whether or not classical solutions to the supercritical dissipation SQG equation can develop finite time singularities remains an outstanding open problem".
+  - Bulut–Dong, IMRN 2024 (DOI 10.1093/imrn/rnae253, arXiv:2402.19439): "achieving global well-posedness for large initial data remains open".
+  - Also listed as open (2026) in an online open-problem database, entry OP-00646.
+- Best known results now:
+  - $\alpha=\frac12$: global regularity (Kiselev–Nazarov–Volberg 2007; Caffarelli–Vasseur 2010).
+  - Logarithmically supercritical dissipation: global regularity (Dabkowski–Kiselev–Vicol, Nonlinearity 2012; Dabkowski–Kiselev–Silvestre–Vicol, Anal. PDE 2014).
+  - A data-dependent window (Coti Zelati–Vicol, IUMJ 65 (2016), DOI 10.1512/iumj.2016.65.5807). If $\|\theta_0\|_{L^2}^{\gamma/2}\|\theta_0\|_{\dot H^2}^{1-\gamma/2}\le R$, there is global regularity for every dissipation order $\gamma=2\alpha\in[\gamma_1(R),1)$.
+  - Leray–Hopf weak solutions become smooth eventually, for every $\alpha\in(0,\frac12)$ (Silvestre, Ann. IHP AN 2010; Dabkowski, GAFA 2011).
+  - The singular set has bounded dimension (Colombo–Haffter, Ann. PDE 2021).
+  - Global solutions exist in special cases:
+    - small data in critical spaces;
+    - small perturbations of large radial data (Bulut–Dong 2024);
+    - specially constructed large data (arXiv:1911.08210);
+    - large dispersive forcing (Cannone–Miao–Xue, Proc. LMS 2013).
+- Searches done (2026-12-06):
+  - OpenAlex citing works: P039 (530, titles keyword-filtered), P046 (198), P059 (40).
+  - OpenAlex fulltext "supercritical quasi-geostrophic": 171.
+  - arXiv `all:"supercritical" AND all:"quasi-geostrophic" AND all:"global regularity"`: 11.
+  - arXiv `all:"supercritical SQG"`: 7.
+  - zbMATH "supercritical quasi-geostrophic global regularity": 33.
+  - MathOverflow "supercritical quasi-geostrophic": 0.
+  - WebSearch "supercritical dissipative SQG global regularity large data open problem 2026": 5 links, all saying open.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no controlled quantity is critical or subcritical when $\alpha<\frac12$ (the $L^\infty$ maximum principle is supercritical); suggested angle=none realistic in 2 days (at most, widen the data-dependent window of Coti Zelati–Vicol).
+
+### P039-Q2: Sharpness of the KNV double-exponential gradient bound for critical SQG
+- Statement: For critical SQG ($\alpha=\frac12$), KNV prove $\|\nabla\theta(t)\|_\infty\le C\|\nabla\theta_0\|_\infty\exp\exp(C\|\theta_0\|_\infty)$. What is the true growth of $G(M)=\sup\{\sup_t\|\nabla\theta(t)\|_\infty/\|\nabla\theta_0\|_\infty:\ \|\theta_0\|_\infty\le M\}$? In particular, is the double exponential sharp?
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - K. Choi, "Global well-posedness of slightly supercritical SQG equations and gradient estimate", Nonlinearity 36 (2023), DOI 10.1088/1361-6544/acc2a6, arXiv:2112.06416.
+    - Main Theorem 2 (critical SQG on $\mathbb R^2$, Schwartz data): for every $\gamma>1$, $\|\nabla\theta\|_{L^\infty_{t,x}}\le C_\gamma\|\nabla\theta_0\|_\infty\exp(C_\gamma\|\theta_0\|_\infty^{\gamma})$. So the double exponential is not sharp, at least on $\mathbb R^2$. KNV work on $\mathbb T^2$, and the periodic case of Choi's argument is not written out.
+    - Choi remarks: "we do not know how to improve it to $C\exp(C\|\theta_0\|_{L^\infty})$."
+  - No lower bound on $G(M)$ beyond the trivial $G(M)\ge1$ was found. The $H^1$ norm-inflation results of Guo–Luo (arXiv:2512.08816) are not lower bounds on $G(M)$.
+- Most recent confirmation of openness: Choi 2023 (quoted above). Choi's paper has only 2 citing works in OpenAlex, and neither touches the bound.
+- Best known results now: $1\le G(M)\le\exp(C_\gamma M^{\gamma})$ for every $\gamma>1$ on $\mathbb R^2$ (Choi); $G(M)\le\exp\exp(CM)$ on $\mathbb T^2$ (KNV).
+- Searches done (2026-12-06):
+  - arXiv `all:"critical" AND all:"quasi-geostrophic" AND all:"double exponential"`: 1 (Choi).
+  - OpenAlex fulltext "double exponential bound for the gradient": 0.
+  - OpenAlex fulltext "critical SQG double exponential": 0.
+  - zbMATH "critical quasi-geostrophic gradient exponential bound": 1.
+  - OpenAlex citing works of Choi 2023: 2.
+  - WebSearch "critical dissipative SQG gradient bound double exponential sharp lower bound Kiselev Nazarov Volberg improved": 5 links (KNV and Choi only).
+- Attack assessment: precision=precise for "is the double exponential sharp" (already answered no), semi for "true growth"; tractability in a 2-day intense effort=medium for a lower bound, low for closing the gap; key difficulty=no quantified mechanism for large gradient growth under critical dissipation; suggested angle=heuristic: a hyperbolic saddle of strain $\sim M/\ell$ compresses level sets until dissipation wins at scale $\sim\ell/M$, which suggests $G(M)\gtrsim M$ and possibly polynomial growth; make this rigorous over the short time $O(\ell\log M/M)$, and separately try to remove the restriction $\gamma>1$ in Choi's argument.
+
 ### P040-Q1 / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
 - Statement: In $\mathbb P\{|N(f_n)/n^2-a|>\varepsilon\}\le C(\varepsilon)e^{-c(\varepsilon)n}$ for Gaussian spherical harmonics of degree $n$ (Nazarov–Sodin, Amer. J. Math. 131 (2009)), prove $c(\varepsilon)\ge c_0\varepsilon^{p}$ for some $p<15$. The best $p$ is unknown.
 - Status: STILL OPEN
@@ -503,6 +573,79 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (full statement); key difficulty=level 0 is critical, and there is no RSW or quasi-independence for oscillating $|x|^{-1/2}$ correlations;
   suggested angle=attack the intermediate upper bound of P127-Q1(a), i.e. $n^{7/2}$, below.
 
+### P044-Q1: The WAT conjecture
+- Statement: Let $\varphi$ be a holomorphic self-map of the disc that is not a rotation $z\mapsto\omega z$, $|\omega|=1$ (the identity counts as a rotation and is excluded). Is it true that for every fixed $k\in\mathbb Z$, $\widehat{\varphi^n}(n-k)=\int_{\mathbb T}\varphi^n\bar\zeta^{\,n-k}dm\to0$ as $n\to\infty$, i.e. $C_\varphi$ is weakly asymptotically Toeplitz on $H^2$?
+- Status: STILL OPEN
+- Evidence: No proof and no counterexample. Since 2013, citing papers concern other spaces (Banach spaces of holomorphic functions, weighted Bergman spaces, Fock spaces, Dirichlet series), weighted operators, or inner projections. A positive answer to P044-Q3 would have implied WAT, but P044-Q3 has a negative answer, so that route is closed.
+- Most recent confirmation of openness:
+  - F. F. Abi-Khuzam, arXiv:1909.06634 (2019), and "Decay estimates for the arithmetic means of coefficients connected with composition operators", Anal. Math. Phys. (2018), DOI 10.1007/s13324-018-0272-2. The quote concerns the circle case, with $b_{n,n-k}=\int_{\{|\varphi|=1\}}\varphi^n z^{k-n}dm$: "At present, it is not known if (1.1) is true, even when $k=0$."
+  - The same was said by B. Shayya, "The WAT conjecture on the torus", PAMS 139 (2011), DOI 10.1090/S0002-9939-2011-10867-0.
+- Best known results now:
+  - WAT holds in these cases (Nazarov–Shapiro 2007):
+    - $\varphi(0)=0$;
+    - $C_\varphi$ compact;
+    - $|\varphi|<1$ a.e. on $\mathbb T$;
+    - $|\varphi|=1$ exactly on an open arc set;
+    - $\varphi$ inner with singular set of measure 0.
+  - Mean versions:
+    - every $C_\varphi$ is MWAT (Nazarov–Shapiro Thm 2.2);
+    - $(C,\alpha)$ convergence holds for all $\alpha>0$ (Shapiro, JMAA 333 (2007), DOI 10.1016/j.jmaa.2006.10.054).
+  - Quantitative bounds (Shayya 2011):
+    - $\sum_n|b_{n,n-k}|^2/n<\infty$;
+    - $\frac1N\sum_{n=M}^{M+N}|b_{n,n}|^2\le C/\log N$.
+  - Quantitative bounds (Abi-Khuzam):
+    - $\sum_{m\ne p}|b_{m,m-k}|^2/|m-p|\le\log(16/|\varphi(0)|^2)$;
+    - hence, for every fixed $q\ge1$, $\frac1p\sum_{m=M}^{M+p}|b_{m,m-k}|^2\le C'/(\log p\,\log\log p\cdots\log_{q+1}p)$ uniformly in $k$ and $M$.
+  - A counterexample would need $\varphi(0)\ne0$, $m(\{|\varphi|=1\})>0$, and a non-Rajchman push-forward of $\zeta^k\mathbf 1_E\,dm$ under $\bar\zeta\varphi$.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P044: 21. All titles were scanned; the abstracts of the 2023–2026 ones were read.
+  - OpenAlex fulltext: "WAT conjecture" 6, "weakly asymptotically Toeplitz" 19, "strongly asymptotically Toeplitz" 9.
+  - arXiv `all:Toeplitzness AND all:composition`: 70.
+  - arXiv `all:"asymptotically Toeplitz"`: 11.
+  - zbMATH: "WAT conjecture" 2, "asymptotically Toeplitz composition" 16, citing search `ci:1122.47021` 2.
+  - MathOverflow "asymptotically Toeplitz composition operator": 0.
+  - WebSearch "WAT conjecture Nazarov Shapiro composition operator weakly asymptotically Toeplitz counterexample proof": 5 links; still open.
+  - WebSearch "Matache "Problems on Weighted and Unweighted Composition Operators" asymptotically Toeplitz Nazarov Shapiro open": 5 links. This 2018 open-problem survey chapter, DOI 10.1007/978-3-319-70154-7_11, covers asymptotic Toeplitzness; its text was not accessible.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a Rajchman-type property for the push-forward of boundary measure under $\bar\zeta\varphi$ on $\{|\varphi|=1\}$, with no handle when $\varphi(0)\ne0$; suggested angle=try a counterexample in which $\varphi|_E$ behaves like a lacunary/Riesz-product map (non-Rajchman), or prove the conjecture for inner $\varphi$ with $\varphi(0)\neq0$ using Aleksandrov–Clark measures.
+
+### P044-Q2: Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$
+- Statement: Find a necessary and sufficient condition on a holomorphic self-map $\varphi$ of the disc with $\varphi(0)\ne0$ for $C_\varphi$ to be SAT on $H^2$, i.e. $S^{*n}C_\varphi S^n\to A$ strongly (necessarily $A=0$ when $\varphi\ne\mathrm{id}$). For $\varphi(0)=0$ the answer is: SAT iff $|\varphi|<1$ a.e. on $\mathbb T$ (Nazarov–Shapiro Props. 3.1–3.2).
+- Status: STILL OPEN
+- Evidence:
+  - No characterization was found. Everything known goes back to Nazarov–Shapiro:
+    - $|\varphi|<1$ a.e. implies SAT;
+    - an inner $\varphi\ne\mathrm{id}$ is never SAT;
+    - Thm 3.4: if $\varphi$ maps a closed arc continuously into $\mathbb T$, $|\varphi|<1$ a.e. elsewhere and $\|\varphi'\|_\infty<1$, then $C_\varphi$ is SAT.
+  - Later work does not characterize SAT for $\varphi(0)\neq0$:
+    - Čučković–Nikpour 2013 (adjoints);
+    - Duna–Gagne–Gu–Shapiro, JMAA 410 (2014), DOI 10.1016/j.jmaa.2013.08.029 (products with adjoints);
+    - Lindström–Miihkinen–Mleczko–Norrbo, Complex Var. Elliptic Equ. 2023, DOI 10.1080/17476933.2023.2196417. They give function-theoretic characterizations only of UAT and MWAT weighted composition operators; the abstract says only "We also investigate strong and weak asymptotic Toeplitzness";
+    - Yao, CVEE 2017 (Dirichlet series);
+    - Manhas–Zhao 2026 (weighted Bergman spaces);
+    - Rada, Rend. Circ. Mat. Palermo 2026 (inner projections).
+- Most recent confirmation of openness: there is no explicit restatement after 2013. The 2023 paper above is consistent with SAT being uncharacterized.
+- Best known results now: as listed. The sufficient condition $|\varphi|<1$ a.e. is not necessary when $\varphi(0)\neq0$ (Thm 3.4). SAT reduces, given WAT, to $\lim_n\sum_{k\ge n}|\widehat{\varphi^n}(k)|^2=0$.
+- Searches done (2026-12-06):
+  - The P044-Q1 searches.
+  - WebSearch "strongly asymptotically Toeplitz composition operator characterization phi(0) not zero Hardy space": 5 links (Nazarov–Shapiro, Shapiro's survey, Čučković–Le, Matache, lecture notes); no characterization.
+  - WebSearch "Rada 2026 "inner projections" Toeplitzness composition operator strongly asymptotically Toeplitz": 5 links; not a characterization.
+- Attack assessment: precision=semi (a "characterization" with no candidate criterion); tractability in a 2-day intense effort=low; key difficulty=it contains the fine oscillation behaviour of $\varphi^n$ on $\{|\varphi|=1\}$ behind WAT; suggested angle=first decide SAT for the model class where $|\varphi|=1$ exactly on one arc and $\varphi(0)\ne0$, without the condition $\|\varphi'\|_\infty<1$.
+
+### P044-Q3: Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$?
+- Statement: For every holomorphic self-map $\varphi$ of the disc that is not a rotation $z\mapsto\omega z$ with $\omega\neq1$, does $S^{*n}C_\varphi^*S^n$ converge in the strong operator topology on $H^2$?
+- Status: SOLVED (negative)
+- Evidence:
+  - Ž. Čučković, M. Nikpour, "On the Toeplitzness of the adjoint of composition operators", JMAA 408 (2013) 541–546, DOI 10.1016/j.jmaa.2013.06.030, zbMATH 1322.47031. For every disc automorphism $\varphi_\alpha(z)=(\alpha-z)/(1-\bar\alpha z)$ with $\alpha\neq0$ (which is not a rotation), $C^*_{\varphi_\alpha}$ is not SAT.
+  - zbMATH review (K. Zhu): "answers in the negative an open question raised by F. Nazarov and J. H. Shapiro".
+  - Several-variable version: Čučković–Le, "Toeplitzness of composition operators in several variables", CVEE (2013), arXiv:1308.2214, Thm 1.3.
+- Most recent confirmation of openness: not applicable.
+- Best known results now: $C_\varphi^*$ is SAT if $|\varphi|<1$ a.e. (Nazarov–Shapiro Prop. 4.1), and if $\varphi(0)=0$ and $\varphi$ is not a rotation (Nazarov–Shapiro Thm 4.2). It is not SAT for non-rotation automorphisms. Residual (not posed in the literature found): which non-automorphic $\varphi$ with $\varphi(0)\neq0$ and $m(\{|\varphi|=1\})>0$ give SAT adjoints.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P044 (21), which contain the Čučković–Nikpour paper.
+  - zbMATH citing search `ci:1122.47021`: 2 (Čučković–Nikpour among them).
+  - WebSearch "adjoint composition operator strongly asymptotically Toeplitz Nazarov Shapiro question answered negative Cuckovic Nikpour": 5 links, confirming.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none (the residual is a vague characterization).
+
 ### P045-Q1: Does the set of respectable matrix functions have nonempty interior in L^p?
 - Statement: Fix 2 < p < ∞, 1/p + 1/q = 1/2 and m, n ≥ 2. Call Φ ∈ L^p(𝕄_{m,n}) respectable if ‖H_Φ‖_{H^q→H²_−} = dist_{L^p}(Φ, H^p). Does the closed set of respectable functions have nonempty interior; in particular, is diag(z̄, 0) an interior point?
 - Status: STILL OPEN.
@@ -522,6 +665,85 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
   - WebSearch ×1 (paraphrased: "respectable weird matrix functions Hankel operator L^p analytic approximation"): only the paper.
   - MathOverflow via WebSearch: nothing.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=an L^p-small perturbation can be large on a small arc, so a rank-one dual extremal function need not persist; suggested angle=either prove rank-one stability of dual extremal functions near diag(z̄, 0) by perturbing the maximizing vector of H_Φ, or glue a rescaled §5 weird block onto a small arc to produce weird functions L^p-close to diag(z̄, 0) (which would give empty interior).
+
+### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
+- Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
+- Status: STILL OPEN
+- Evidence: No proof of blow-up and no proof of global regularity exists. All 2016–2026 blow-up results concern modified models: patches, half-plane gSQG at other parameters, forced equations, or 1D reductions. They are listed below.
+- Most recent confirmation of openness:
+  - Chen–Miao–Xie, arXiv:2610.12011 (Oct 2026): "It remains open whether solutions of the inviscid SQG equation with smooth initial data can become singular in finite time."
+  - Córdoba–Domínguez–Lucas-Manchón–Martínez-Zoroa, arXiv:2608.17192 (Aug 2026): "For the inviscid SQG equation ($\gamma=0$), and more generally for the range $\gamma\in(-1,1)$, the existence of smooth initial data leading to finite-time blow-up remains one of the central open problems."
+  - Constantin–Ignatova–Nguyen, 2026 preprint on global weak solutions with $L^{4/3,2}$ data (posted on Constantin's university homepage): "The finite time blow up problem from smooth and localized initial data remains a challenging open problem."
+  - Castro–Faraco–Mengual–Solera, ARMA (2026), DOI 10.1007/s00205-026-02252-x: "Whether the SQG equation develops finite-time singularities remains an outstanding open problem".
+  - Also listed as open in an online open-problem database, entry IIS-O-1141.
+- Best known results now:
+  - Local well-posedness in $H^s$, $s>2$.
+  - No blow-up by collapse of a simple hyperbolic saddle (Córdoba 1998).
+  - Blow-up for related models:
+    - half-plane patches of modified SQG (Kiselev–Ryzhik–Yao–Zlatoš, Ann. Math. 2016);
+    - half-plane gSQG solutions, $\alpha\in(0,\frac14]$ in the normalization where SQG is $\alpha=\frac12$ (Zlatoš, arXiv:2305.02427);
+    - touching gSQG patches on the plane, $\alpha\in(0,\frac16]$ (Jeon–Zlatoš, arXiv:2509.01687);
+    - self-similar gSQG patches forming a corner, $\alpha\in(\frac74,2)$ in the normalization where SQG is $\alpha=1$; the proof is formally verified (Gómez-Serrano–Pasquariello, arXiv:2610.32857);
+    - forced gSQG, $\gamma\in(0,1)$, with SQG ($\gamma=0$) excluded; smooth compactly supported data and force $F\in L^1_tH^\kappa$ (arXiv:2608.17192);
+    - self-similar blow-up of a 1D reduction of gSQG with infinite energy (Hou–Qin–Sire–Wu, arXiv:2603.11301).
+  - Nontrivial global smooth solutions exist (Castro–Córdoba–Gómez-Serrano, Mem. AMS 2020; Castro–Faraco–Mengual–Solera 2026).
+- Searches done (2026-12-06):
+  - OpenAlex citing works: P046 (198), P071 (44).
+  - OpenAlex fulltext "inviscid SQG": 188.
+  - arXiv `all:"surface quasi-geostrophic" AND all:"finite time" AND all:blow-up`: 9.
+  - arXiv `ti:SQG AND ti:"blow-up"`: 4.
+  - zbMATH "surface quasi-geostrophic blow-up": 41.
+  - MathOverflow "SQG blow-up": 0.
+  - WebSearch "inviscid surface quasi-geostrophic equation finite time blow-up smooth initial data solved 2026": 5 links, all saying open; the only blow-up is for forced gSQG.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a famous problem (the 2D analogue of 3D Euler blow-up), with no candidate mechanism that survives the nonlocal velocity law; suggested angle=none for a 2-day effort.
+
+### P046-Q3: Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation
+- Statement: Take $u_t=uu_x-(-\Delta)^{1/2}u$ on $\mathbb S^1$ with $u_0\in L^p$, $1<p<\infty$. KNS (Theorem 5.3) construct a solution that is real analytic for $t>0$ and has $u(t)\to u_0$ in $L^p$. Is it unique, and in which class?
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - In the natural class it is unique. Consider solutions that are classical on $(0,T]$ and attain $u_0$ in $L^1$; the KNS solution belongs to this class. Let $w=u-v$ for two such solutions.
+    - Then $w_t=(\frac{u+v}{2}w)_x-\Lambda w$.
+    - For convex $\eta$, the Kato-type inequality $\int\eta'(w)\Lambda w\ge0$ gives $\|w(t)\|_{L^1}\le\|w(s)\|_{L^1}\to0$ as $s\to0^+$.
+    - This is the standard $L^1$-contraction (entropy) argument, not a Gronwall argument, so it avoids the obstruction in KNS Remark 2. I found no paper that states it explicitly for $L^p$ data at critical order.
+  - The same follows from the entropy/kinetic theory, since the KNS solution is an entropy solution. The cited works are on $\mathbb R^N$; the periodic adaptation is routine.
+    - Alibaud, J. Evol. Equ. 2007: entropy solutions with $L^\infty$ data.
+    - Alibaud–Andreianov–Ouédraogo, "Nonlocal dissipation measure and $L^1$ kinetic theory for fractional conservation laws", CPDE 45 (2020), DOI 10.1080/03605302.2020.1768542: well-posedness of kinetic solutions with $L^1$ data, all orders in $(0,2)$.
+  - Uniqueness for data in critical spaces, which are strict subspaces of $L^p$:
+    - $H^{1/2}$: Dong–Du–Li, IUMJ 58 (2009), DOI 10.1512/iumj.2009.58.3505;
+    - $\dot B^{1/p}_{p,1}$: Miao–Wu, J. Differential Equations 2009, arXiv:0805.3465.
+  - Non-uniqueness of distributional solutions is known only for dissipation order $\lambda<1$ (Alibaud–Andreianov, Ann. IHP AN 2010, arXiv:0907.3695: "we focus on the range of exponent $\lambda\in(0,1)$").
+- Most recent confirmation of openness: for the residual, only KNS 2008 itself ("The uniqueness for such solutions is not known"). No later statement was found.
+- Best known results now:
+  - Uniqueness holds among entropy/kinetic solutions and among solutions that are classical for $t>0$.
+  - Open: unconditional uniqueness among distributional solutions in $C([0,T];L^p)$ at critical order $\lambda=1$.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P046 (198), scanned for Burgers.
+  - OpenAlex fulltext "critical fractal Burgers": 14.
+  - arXiv `all:"fractal Burgers" AND all:uniqueness`: 8.
+  - arXiv `all:"critical Burgers" AND all:"fractional"`: 1.
+  - zbMATH "fractal Burgers uniqueness": 11.
+  - MathOverflow "fractional Burgers equation": 1 (irrelevant).
+  - WebSearch "critical fractal Burgers equation L^p initial data uniqueness Kiselev Nazarov Shterenberg resolved": 5 links, none resolving.
+  - Checked and irrelevant: Jakubowski–Serafin, Nonlinear Anal. 2023, DOI 10.1016/j.na.2023.113269 ($d\ge2$, order in $(1,2)$).
+- Attack assessment: precision=semi (the class is unspecified); tractability in a 2-day intense effort=medium for the residual; key difficulty=a distributional solution with only $C([0,T];L^p)$ regularity need not satisfy entropy inequalities, and at order 1 it is unclear whether the dissipation forces it to; suggested angle=either show every such solution is smooth for $t>0$ (De Giorgi-type regularization for the critical drift-diffusion), then apply the $L^1$ contraction; or adapt the stationary non-entropic shock of Alibaud–Andreianov to $\lambda=1$ to get non-uniqueness.
+
+### P046-Q4: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
+- Statement: Let $u_0\in H^r(\mathbb S^1)$ be real with mean zero, $0<r<\frac12$ (so $u_0\in L^p$, $p=2/(1-2r)$). Does the KNS solution satisfy $\|u(t)-u_0\|_{H^r}\to0$ as $t\to0^+$?
+- Status: STILL OPEN
+- Evidence: Nothing addresses it. Continuity at $t=0$ is known in $L^p$ (KNS), in $H^{1/2}$ (Dong–Du–Li 2009) and in $\dot B^{1/p}_{p,1}$ (Miao–Wu 2009). Well-posedness and ill-posedness of fractal Burgers in homogeneous Sobolev spaces (X. Xu, Math. Methods Appl. Sci. 2008, DOI 10.1002/mma.1046) does not cover this question. $H^r$ with $r<\frac12$ is scaling-supercritical.
+- Most recent confirmation of openness: only KNS 2008 (the question itself); no later statement found.
+- Best known results now: as above. No $H^r$ ($r<\frac12$) continuity or norm-inflation result exists.
+- Searches done (2026-12-06):
+  - arXiv `all:"fractal Burgers" AND all:"supercritical"`: 2.
+  - OpenAlex fulltext "fractal Burgers equation H^s": 0.
+  - zbMATH "critical Burgers equation Sobolev initial data continuity": query failed (API error).
+  - OpenAlex citing works of P046, shared with P046-Q3.
+  - WebSearch "critical Burgers equation fractional dissipation H^s initial data s<1/2 continuity at t=0 supercritical Sobolev": 5 links, none relevant.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=$H^r$ energy estimates do not close, because $\|u(t)\|_\infty\sim t^{-1/p}$ is too large near $t=0$ relative to the dissipation gain; suggested angle=use the scalar structure:
+  - translation-$L^1$-contraction, $\|u(\cdot+h,t)-u(\cdot,t)\|_1\le\|u_0(\cdot+h)-u_0\|_1$;
+  - the one-sided Oleinik bound $u_x\ge-1/t$ and the maximum principle;
+  - a high/low frequency split of $u_0$;
+  - alternatively, look for norm inflation driven by many large-amplitude small-scale bumps.
 
 ### P048-Q1: Erdős–Herzog–Piranian lemniscate conjecture
 - Statement: For every n ≥ 1 and every monic polynomial p of degree n, is length{|p| = 1} ≤ length{|zⁿ − 1| = 1} = 2^{1/n}B(1/2, 1/(2n)) = 2n + 4 log 2 + O(1/n)?
@@ -687,6 +909,27 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 - Best known results now: the 50-digit numerical value (Varga–Carpenter) and a certified enclosure of β to 10 digits (Yang 2026).
 - Searches done: the same as for P057-Q1.
 - Attack assessment: precision=semi ("closed form" is undefined); tractability in a 2-day intense effort=low; key difficulty=there is no structural handle; suggested angle=high-precision computation followed by integer-relation (PSLQ) searches against candidate constants (unlikely to succeed).
+
+### P060-Q1 / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture)
+- Statement: For Lipschitz $f$ on $\mathbb R$ and Borel spectral measures $E_1,E_2$, is $\|\iint\frac{f(x)-f(y)}{x-y}dE_1(x)\,T\,dE_2(y)\|_{\mathbf S_{1,\infty}}\le C\|f\|_{\rm Lip}\|T\|_{\mathbf S_1}$? In particular, does $A-B\in\mathbf S_1$ imply $f(A)-f(B)\in\mathbf S_{1,\infty}$?
+- Status: SOLVED (positive)
+- Evidence:
+  - M. Caspers, D. Potapov, F. Sukochev, D. Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778.
+    - They prove $\|f(A)-f(B)\|_{1,\infty}\le c\|f'\|_\infty\|A-B\|_1$.
+    - Thm 1.2: $\|T^{A,A}_{f^{[1]}}(V)\|_{1,\infty}\le c\|f'\|_\infty\|V\|_1$.
+    - The two-measure version follows by the standard $2\times2$ block trick: take $A=\mathrm{diag}(A_1,A_2)$ and $V=\begin{pmatrix}0&T\\0&0\end{pmatrix}$.
+  - Extension to commuting tuples: Caspers–Sukochev–Zanin, Ann. Inst. Fourier 68 (2018), DOI 10.5802/aif.3195.
+  - Nazarov–Peller 2009 had only the rank-one case.
+- Most recent confirmation of openness: not applicable.
+- Best known results now: weak-type $(1,1)$ with an absolute constant, as above. The $\mathbf S_p$ consequence for $1<p<\infty$ was already known (Potapov–Sukochev, Acta Math. 2011).
+- Searches done (2026-12-06):
+  - OpenAlex citing works: P060 (19), P088 (20).
+  - OpenAlex fulltext "Nazarov-Peller conjecture": 31.
+  - arXiv `all:"Nazarov-Peller"`: 1 (CPSZ).
+  - zbMATH "weak type Lipschitz estimate operator": 54 (untargeted).
+  - MathOverflow "operator Lipschitz weak type": 3 (irrelevant).
+  - WebSearch "Nazarov-Peller conjecture weak type S_{1,infinity} Lipschitz function f(A)-f(B) trace class resolved": 5 links (CPSZ; Caspers–Sukochev–Zanin).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none.
 
 ### P062-Q1: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
 - Statement: For all d ≥ 2 and 1 < p < 2d/(d+1), is ‖T_m‖_{L^p(ℝ^d)→L^p} ≍ sup_{t>0} t^{d/p} ‖F⁻¹[m η(t·)]‖_p for every radial m? (For m supported in an annulus this says: T_m is bounded ⇔ \hat m ∈ L^p.)
@@ -1027,6 +1270,29 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 - Searches done: zbMATH "Helson-Szego A2" (2); OpenAlex full text "Helson-Szegő condition" (18); WebSearch (A2 / Helson–Szegő / direct proof); 2026-12-06.
 - Attack assessment: precision=vague; tractability=medium (check the preprint, or extract a constructive version); key difficulty=making the Hahn–Banach step explicit; suggested angle=referee the 2026 preprint before doing anything else.
 
+### P071-Q2: Unbounded growth of a high Sobolev norm for SQG
+- Statement: Is there smooth initial data for inviscid SQG for which some Sobolev norm $\|\theta(t)\|_{H^s}$ is unbounded on the maximal interval of existence, either by finite-time blow-up or by $\limsup_{t\to\infty}\|\theta(t)\|_{H^s}=\infty$?
+- Status: SOLVED in this dichotomy form. A provably global smooth solution with unbounded growth is still not known.
+- Evidence:
+  - S. He, A. Kiselev, "Small scale creation for solutions of the SQG equation", Duke Math. J. 170 (2021) 1027–1041, DOI 10.1215/00127094-2020-0064, arXiv:1903.07485.
+    - Thm 1.1: there is smooth periodic data with $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also satisfy the growth bound.
+    - Since $H^s\subset C^2$ for $s>3$, $\|\theta\|_{H^s}$ is unbounded.
+  - Drivas–Elgindi–Jeong, "Twisting in Hamiltonian flows and perfect fluids", Invent. Math. 238 (2024) 331–370, arXiv:2305.09582.
+    - Thm 3.10: data on $\mathbb T^2$ that are $L^2$-close to $\sin y$ either become singular in finite time or satisfy $\|\nabla\theta(t)\|_{L^1}\ge ct$, so every $H^s$ norm with $s\ge1$ is unbounded.
+    - They write: "An open problem is to establish unbounded gradient growth in the SQG equation in finite or infinite time ... infinite growth for higher norms was established recently by He and Kiselev".
+- Most recent confirmation of openness: not applicable (solved). The stricter version (a global smooth solution with infinite growth) is implicitly left open by He–Kiselev's remark that they do not prove global regularity, and it is entangled with the blow-up problem.
+- Best known results now:
+  - Exponential-in-time growth of $\|\nabla^2\theta\|_\infty$ (He–Kiselev) and linear growth of $\|\nabla\theta\|_{L^1}$ (Drivas–Elgindi–Jeong), each "unless blow-up".
+  - Arbitrarily large but finite growth (Kiselev–Nazarov 2012, the paper P071).
+- Searches done (2026-12-06):
+  - OpenAlex citing works: P071 (44), He–Kiselev (46).
+  - arXiv `all:SQG AND all:"small scale formation"`: 1.
+  - arXiv `all:"quasi-geostrophic" AND all:"infinite growth"`: 0.
+  - OpenAlex fulltext "unbounded growth of Sobolev norms SQG": 0.
+  - zbMATH "SQG small scale creation": 3.
+  - WebSearch "SQG infinite in time growth of Sobolev norms smooth solution He Kiselev small scale creation unbounded": 5 links.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low for the residual; key difficulty=the residual requires proving global regularity of a growing solution; suggested angle=none.
+
 ### P075-Q1 / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
 - Statement: for \(d\ge3\), \(s\in(1,d-1)\setminus\mathbb Z\) and a finite \(\mu\ne0\) with \(\mathcal H^s(\operatorname{supp}\mu)<\infty\), is \(R^s_\mu\) necessarily unbounded on \(L^2(\mu)\), equivalently \(\|R^s\mu\|_{L^\infty(m_d)}=\infty\)?
 - How each formulation differs: none in substance. P075-Q1 is phrased via \(\|R\mu\|_{L^\infty(m_d)}\); P092-Q1 via \(L^2(\mu)\)-boundedness under the growth \(\mu(B(x,r))\le\Lambda r^s\) ("property (†)").
@@ -1223,6 +1489,28 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 - Searches done: OpenAlex citing P094 (16); arXiv `au:Chunaev` (17), `au:Chunaev AND abs:rectifiability` (3), `au:Mateu AND au:Prat` (11), `abs:"purely unrectifiable" AND abs:"singular integral"` (3), `ti:"Even singular integral operators"` (3), `ti:"Huovinen transform"` (1); zbMATH "purely unrectifiable singular integral bounded" (9); sources of 1803.02854, 1607.07663, 2210.09522 and 2112.00540 grepped; 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=the disc trick behind P094 gives zero lower density, so an AD-regular example needs a 1-dimensional reflectionless template; suggested angle=use the 3-fold symmetry of \(e^{-3i\theta}/r\) (Huovinen-style cancellation from lines at \(120^\circ\)) to build a 1-dimensional self-similar set, or prove AD-regular rigidity for this one kernel.
 
+### P096-Q1: A probabilistic proof of the conditional-gauge upper bound (reverse Jensen)
+- Statement: Give a probabilistic proof of the Frazier–Nazarov–Verbitsky bound $\mathbb E_{x,y}[e^{\int_0^\zeta q(X_t)dt}]\le\exp(C\,\mathbb E_{x,y}[\int_0^\zeta q(X_t)dt])$. Here $X$ is Brownian motion (or an $\alpha$-stable process) conditioned to hit $y$ before leaving $\Omega$; $\Omega$ has a quasi-metrically modifiable Green kernel; $q\ge0$; and $\|T\|_{L^2(q)\to L^2(q)}<1$.
+- Status: STILL OPEN (a methodological question)
+- Evidence:
+  - No probabilistic proof was found in the 24 citing works, by fulltext search, or on the web.
+  - The conditional-gauge literature proves finiteness/boundedness of the gauge, not this exponential-of-the-mean bound:
+    - Chen, TAMS 2002, "Gaugeability and conditional gaugeability";
+    - Chen–Song, "General gauge and conditional gauge theorems", Ann. Probab. 2002;
+    - Chung–Zhao.
+  - Later Verbitsky papers, whose sources I grepped, use only the analytic proof: Grigor'yan–Verbitsky arXiv:1511.03188; Frazier–Verbitsky arXiv:1509.09005 (Ann. Inst. Fourier 2017); Frazier–Verbitsky arXiv:2011.04083 (Schrödinger operators in uniform domains). The last says "the so-called Conditional Gauge Theorem fails in this setup".
+- Most recent confirmation of openness: only Frazier–Nazarov–Verbitsky (J. London Math. Soc. 2014, DOI 10.1112/jlms/jdu057): "seems to be new. It would be interesting to see if it has a probabilistic proof." No later restatement was found.
+- Best known results now: the analytic proof (FNV 2014, via Neumann-series kernel estimates and the quasi-metric property). Jensen gives the lower bound with $c=1$.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P096: 24, titles scanned.
+  - OpenAlex fulltext "conditional gauge": 410 (mostly gauge-theory noise).
+  - arXiv `all:"conditional gauge"`: 17.
+  - arXiv `all:"gauge" AND all:"reverse Jensen"`: ?.
+  - zbMATH "conditional gauge Schrodinger Green function estimates": 1.
+  - MathOverflow "conditional gauge": 5 (irrelevant).
+  - WebSearch "probabilistic proof conditional gauge upper estimate Frazier Nazarov Verbitsky reverse Jensen conditioned Brownian motion": 5 links, none.
+- Attack assessment: precision=vague ("a probabilistic proof" is not a well-defined target); tractability in a 2-day intense effort=low–medium; key difficulty=$\mathbb E_{x,y}\int q$ may be unbounded in $(x,y)$, so Khasminskii-type arguments, which need $\sup\mathbb E\int q<1$, do not apply directly; suggested angle=Khasminskii's lemma applied to $h$-transformed path segments, with a path decomposition at the last visits to dyadic Whitney regions, mirroring the quasi-metric iteration.
+
 ### P097-Q2: Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure
 - Statement: describe all finite complex measures \(\nu\) on \(\mathbb C\) with \(\lim_{\varepsilon\to0}\int_{|z-\xi|>\varepsilon}\frac{d\nu(\xi)}{z-\xi}=0\) for \(|\nu|\)-a.e. \(z\). In particular, must a positive such \(\nu\) be \(0\)?
 - Status: STILL OPEN.
@@ -1273,6 +1561,50 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 - Searches done: OpenAlex searches "Concentration of the number of real roots of random polynomials" (2 read) and "Exponential concentration for the number of roots of random trigonometric polynomials" (2 read); P100 citing works (162); WebSearch "exponential concentration number of nodal components Kostlan stationary Gaussian field dimension two" (5). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=NS's argument uses the rigidity of eigenfunctions (Helmholtz equation, stability under small $L^2$ perturbations), which general fields lack;
   suggested angle=Bargmann–Fock in $m=2$: combine Gaussian concentration in the white-noise representation with a quantitative $C^2$-stability bound for $N$ off a small exceptional set. Even $e^{-cR^{1+\delta}}$ for the lower tail would be new.
+
+### P102-Q1: Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$
+- Statement: Let $\Psi\in L^\infty\otimes_{\rm h}L^\infty\otimes_{\rm h}L^\infty$, $T\in\mathbf S_p$, $R\in\mathbf S_q$, with $\frac12<\frac1p+\frac1q\le1$. Must $\iiint\Psi\,dE_1\,T\,dE_2\,R\,dE_3\in\mathbf S_r$, with $\frac1r=\frac1p+\frac1q$?
+- Status: SOLVED
+- Evidence: A. B. Aleksandrov, V. V. Peller, "Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals", Bull. LMS 49 (2017), DOI 10.1112/blms.12034, arXiv:1603.04910, zbMATH 1441.47022.
+  - Thm 3.1, with $m=3$: if $p,q\in[2,\infty]$, the integral lies in $\mathbf S_r$, $\frac1r=\frac1p+\frac1q$, with norm $\le\|\Psi\|_{\rm h}\|T\|_{\mathbf S_p}\|R\|_{\mathbf S_q}$. They credit an anonymous referee for the extension to $p,q\ge2$.
+  - Thm 4.1: the optimal ideal is $\mathbf S_r$ with $\frac1r=\frac1{p^\sharp}+\frac1{q^\sharp}$, where $p^\sharp=\max\{p,2\}$. Hence the property fails whenever $\min\{p,q\}<2$.
+  - So the answer is yes for $p,q\ge2$ (e.g. $p=q=3$) and no if $\min\{p,q\}<2$. The positive results in the same paper that allow $p<2$ concern Haagerup-like tensor products ($L^\infty\otimes_{\rm h}L^\infty\otimes^{\rm h}L^\infty$), a different class.
+- Most recent confirmation of openness: not applicable.
+- Best known results now: complete answer as above.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P102: 27, titles scanned.
+  - arXiv `all:"Haagerup tensor product" AND all:"operator integrals"`: 2.
+  - OpenAlex fulltext "triple operator integrals Haagerup tensor product": 0.
+  - zbMATH "triple operator integrals Haagerup tensor product": 3.
+  - WebSearch "Haagerup tensor product triple operator integrals S_p S_q into S_r 1/r=1/p+1/q Aleksandrov Peller": 5 links.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none.
+
+### P102-Q2: Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs
+- Statement: For Hermitian $N\times N$ pairs, with $f(A,B)=\sum f(a_i,b_k)P_iQ_k$, is there an absolute $C$ (independent of $N$) such that $\|f(A_1,B_1)-f(A_2,B_2)\|_{\mathbf S_2}\le C\|f\|_{\rm Lip}\max\{\|A_1-A_2\|_{\mathbf S_2},\|B_1-B_2\|_{\mathbf S_2}\}$ for all Lipschitz $f$ on $\mathbb R^2$?
+- Status: SOLVED (negative)
+- Evidence:
+  - The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5).
+  - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 83 (2019), DOI 10.1070/IM8876, arXiv:1808.08566:
+    - "it was observed by the anonymous referee of [ANP] that unlike in the case of commuting self-adjoint operators, there is no Lipschitz type estimates for $\|f(A_1,B_1)-f(A_2,B_2)\|_{\mathbf S_2}$ for Lipschitz functions $f$ on $\mathbb R^2$, see [ANP]";
+    - "The construction is given in [ANP]. We conjecture that the same result must hold in the case of functions of noncommuting contractions."
+  - I could not view the published construction itself (the publisher page timed out).
+  - Peller's survey (arXiv:2402.09853) and Aleksandrov–Peller arXiv:2608.16731 (2026) discuss only $B^1_{\infty,1}$ estimates.
+- Most recent confirmation of openness: not applicable. Residuals:
+  - the optimal growth in $N$ of the best constant (the cataloguer's upper bound is $C\lesssim1+\log(\sqrt N R/\|A_1-A_2\|_{\mathbf S_2})$; the lower bound from the construction was not visible);
+  - the Aleksandrov–Peller conjecture for noncommuting contractions (2019).
+- Best known results now:
+  - Lipschitz-type estimates hold in $\mathbf S_p$, $1\le p\le2$, for $f\in B^1_{\infty,1}(\mathbb R^2)$, and fail for $p>2$ and in operator norm (ANP).
+  - For commuting pairs, (7.5) holds (Birman–Solomyak; Kissin–Potapov–Shulman–Sukochev for $1<p<\infty$).
+  - For merely Lipschitz $f$ in $\mathbf S_2$, the estimate fails for noncommuting pairs (ANP published version).
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P102: 27, titles scanned.
+  - arXiv `all:"noncommuting self-adjoint operators"`: 11.
+  - OpenAlex fulltext "functions of noncommuting self-adjoint operators": 24.
+  - zbMATH "functions of noncommuting self-adjoint operators perturbation": 9.
+  - MathOverflow "functions of noncommuting self-adjoint operators": 0.
+  - WebSearch "Lipschitz functions of noncommuting self-adjoint operators Hilbert-Schmidt norm no Lipschitz type estimate Aleksandrov Nazarov Peller": 5 links. They show only the arXiv v1 problem statement, so the answer is visible only in the published version and in the 2019 paper.
+  - Source greps of arXiv:1808.08566, 2402.09853, 2608.16731.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the residual (sharp $N$-dependence); key difficulty=the residual needs a quantitative version of the referee's construction; suggested angle=reconstruct the counterexample via the cataloguer's reduction, $\sum_k\|(g_k(A_1)-g_k(A_2))w_k\|^2$ with arbitrary 1-Lipschitz $g_k$, and test whether $\sqrt{\log N}$ or $\log N$ growth is attainable.
 
 ### P104-Q3: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
 - Statement: for \(d\ge3\), \(1<s<d-1\) and a nonzero \(\Lambda\)-nice reflectionless measure \(\mu\) for \(R^s\), is \(\mu(B(0,R))\ge R^{s/2+\varepsilon}\) for some \(\varepsilon>0\) and all large \(R\)? Ideally \(\mu(B(0,R))\gtrsim R^s\).
@@ -1368,6 +1700,67 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
   - MathOverflow via WebSearch: nothing.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium–low; key difficulty=the Nazarov–Olevskii iteration F_n = F_{n−1} + F_{n−1}(1−F_{n−1}) cos(k_n t) doubles spectral intervals, and a negative answer would need an uncertainty principle for thick sets ℝ∖Q with S unbounded (no Logvinenko–Sereda-type inequality is available for such S); suggested angle=for a positive answer, replace cos(k_n t) by sparse multi-frequency (Riesz-product-like) modulations whose spectra are spread at all scales; for a negative answer, use uniform density to manufacture "almost periodic" gaps of S and adapt Amit–Olevskii.
 
+### P124-Q1: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
+- Statement: In the GMN setting (unit disc, advection of strength $\alpha$, convex nondecreasing $C^1$ Osgood-type $f$, admissible $\varphi,\psi$), does $u^*_\alpha(0)\le cA$ hold with $f'(A)=C\log\alpha$, for all such $f$, without the growth-regularity hypothesis of GMN Theorem 1.3?
+- Status: UNCLEAR (claimed solved by an unrefereed preprint, arXiv:2607.22306, whose upper-bound proof the checker read).
+- Evidence: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions", arXiv:2607.22306 (July 2026; an REU project that thanks Gordon and Nazarov).
+  - Thm 1.1: for any fixed admissible $\varphi,\psi,f$ there are $\alpha_0,c,C$ with $u^*_\alpha(0)\le cA$, $f'(A)=C\log\alpha$, for all $\alpha\ge\alpha_0$. These are exactly GMN's hypotheses, without the extra hypothesis.
+  - Thm 1.2: a matching lower bound $u^*_\alpha(0)\ge\tilde c\tilde A$, $f'(\tilde A)=\tilde C\log\alpha$.
+  - I checked the proof of Lemmas 3.1–3.4: semi-stability with a logarithmic cutoff in the inner region $r\le\alpha^{-1/2}$, plus convexity. Concretely it gives $u^*_\alpha(0)\le2A$ with $f'(A)=\frac{8}{IK}\log\alpha$.
+- Most recent confirmation of openness: not applicable.
+- Best known results now: $u^*_\alpha(0)\asymp$ the solution of $f'(A)\asymp\log\alpha$, i.e. $\tilde c\tilde A\le u^*_\alpha(0)\le cA$, for every admissible $f$ (arXiv:2607.22306). For $f=e^u$ this gives $u^*_\alpha(0)\asymp\log\log\alpha$.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P124: 12, titles scanned (arXiv:2607.22306 among them).
+  - arXiv `all:Gelfand AND all:"turbulent jets"`: 2.
+  - OpenAlex fulltext "Gelfand-type problem for turbulent jets": 10.
+  - zbMATH "Gelfand-type problem turbulent jets": 2.
+  - WebSearch "Gelfand-type problem turbulent jets extremal solution L infinity bound general convex nonlinearity sharp": 5 links (the preprint).
+- Attack assessment: precision=vague as originally posed ("reasonable bound"), precise as resolved; tractability in a 2-day intense effort=not applicable (solved; an independent referee check of the lower bound in Thm 1.2 is the only remaining task); key difficulty=none; suggested angle=none.
+
+### P126-Q1: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
+- Statement: In the radial setting of KNRY Theorem 1.1, with $\rho_1(\cdot,0)$ located at distance $\sim L$ and $M_0\epsilon/\gamma,\gamma,M_0/\theta\ge B$, prove the matching lower bound $\tau_C\gtrsim L^2/\gamma$, possibly up to a $\log\gamma$ factor. More generally, is $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$?
+- Status: STILL OPEN
+- Evidence:
+  - No lower bound for $\tau_C$ was found.
+  - Follow-ups give only upper bounds or treat other models:
+    - Gong–Kiselev, "Chemotactic reaction enhancement in one dimension", Comm. Math. Sci. 22 (2024), arXiv:2103.14623 (1D);
+    - De Andrade–Kiselev, "Chemotaxis and reactions in anomalous diffusion dynamics", arXiv:2412.19940 (SIAM J. Math. Anal. 2026; single density, fractional diffusion);
+    - An–Kiselev–Yao, "Reaction enhancement by flux-limited chemotaxis", arXiv:2508.13704, J. Math. Biol. 92 (2026), DOI 10.1007/s00285-026-02383-5 (flux-limited model, upper bounds).
+- Most recent confirmation of openness: the published version (JEMS 25 (2023) 2641–2696, DOI 10.4171/JEMS/1247) keeps "We believe that, possibly up to a logarithmic in $\gamma$ correction, the result of Theorem 1.1 is sharp". No later statement was found.
+- Best known results now:
+  - Upper bounds: $\tau_C\lesssim L^2/\gamma+\log\gamma$ (Thm 1.1); a quarter of the mass reacts by time $C_1L^2/\gamma$ (Thm 7.3).
+  - Lower bounds exist only without chemotaxis: $\tau_D\gtrsim L^2/\log(\epsilon M_0)$.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P126: 17, titles scanned.
+  - OpenAlex fulltext "chemotaxis and reactions in biology": 17.
+  - arXiv `all:chemotaxis AND all:reaction AND all:"half-time"`: 0.
+  - arXiv `all:"Fokker-Planck" AND all:"logarithmic potential" AND all:chemotaxis`: ?.
+  - zbMATH "chemotaxis reactions biology Kiselev Nazarov": 1.
+  - WebSearch "chemotaxis reaction enhancement half-time lower bound sharp Kiselev Nazarov Ryzhik Yao L^2/gamma": 5 links (KNRY and a talk; no lower bound).
+- Attack assessment: precision=semi (the class of data and the meaning of "sharp" are not fixed); tractability in a 2-day intense effort=medium; key difficulty=$\rho_2$ (hence the drift) evolves, so one needs comparison with the strongest admissible radial drift; suggested angle=use the paper's radial mass-comparison principle (Prop. 4.2) against the point-mass drift $-(\gamma/2)\log r$, under which $|X|^2$ is a time-changed squared Bessel process of negative dimension with explicit hitting times; a large-deviation bound should give $\tau_C\gtrsim L^2/(\gamma+\log(\epsilon M_0))$.
+
+### P126-Q2: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
+- Statement:
+  - (a) For the flat-top potential $H$ of KNRY (4.11), $H=-(\gamma/4)\log r$ for $r\ge1$, do solutions of $\rho_t-\Delta\rho+\nabla\cdot(\rho\nabla H)=0$ satisfy $\|\rho(t)\|_\infty\le C\|\rho_0\|_1$ for $t\ge1$ with $C$ independent of $\gamma$?
+  - (b) Can the $\log\gamma$ delay in KNRY Theorem 6.2, and hence in $\tau_C$, be removed?
+- Status: STILL OPEN
+- Evidence: Nothing found beyond the paper. KNRY Theorem 3.1 gives $\|\rho(t)\|_\infty\le C\gamma\|\rho_0\|_1$, and the published JEMS version keeps Remark 6.3 unchanged: "We can not show this and settle here for the $\log\gamma$ correction".
+- Most recent confirmation of openness: KNRY, JEMS 25 (2023), Remark 6.3 (quoted above). No later work found.
+- Best known results now:
+  - $\beta\le1$ in $\sup_{t\ge1}\|\rho(t)\|_\infty\le C\gamma^{\beta}\|\rho_0\|_1$.
+  - A $\log\gamma$-free transport estimate without equilibration information (KNRY §7).
+  - The cataloguer's heuristic and numerics suggest that (a) is false, with $\beta=\frac14$ for radial data and $\beta=\frac12$ (up to logs) for general data.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P126: 17.
+  - OpenAlex fulltext "chemotaxis and reactions in biology": 17.
+  - zbMATH: 1, as above.
+  - WebSearch "Fokker-Planck logarithmic potential flat top L^1 to L^infinity bound independent of gamma chemotaxis Remark 6.3": 5 links (weak-confinement papers; irrelevant).
+- Attack assessment: precision=precise for (a), semi for (b); tractability in a 2-day intense effort=medium–high for disproving (a); key difficulty=making the arrival-window argument rigorous; suggested angle=follow the cataloguer's 4-step sketch:
+  1. By the inverse-gamma law of the hitting time of the negative-dimension squared Bessel process, at least $\frac14$ of a ring of mass started at $L\approx\sqrt{\gamma/2}$ crosses $r=1$ within a time window of length $O(\gamma^{-1/2})$.
+  2. That mass is then pushed into $|r-1/\sqrt2|\lesssim\gamma^{-1/2}\sqrt{\log\gamma}$.
+  3. It diffuses only about $\gamma^{-1/4}$ into the plateau by the end of the window.
+  4. Hence $\|\rho\|_\infty\gtrsim\gamma^{1/4}$ at some $t\ge1$; then find the optimal exponent $\beta$.
+
 ### P127-Q1: Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)
 - Statement: Prove $\operatorname{Var}N(f_n)=n^{2+o(1)}$ for Gaussian spherical harmonics. Intermediate goals: (a) $\operatorname{Var}\lesssim n^{4-\sigma}$ with $\sigma>2/15$; (b) $\operatorname{Var}\gtrsim n^{\sigma}$ with an explicit, larger $\sigma$.
 - Status: STILL OPEN
@@ -1447,6 +1840,70 @@ Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81)
 - Searches done: as in P132-Q1, plus WebSearch "Lin conjecture boundary unique continuation harmonic functions Lipschitz domains resolved" (5) and a WebFetch of Tolsa's CV. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Tolsa's method needs flatness at all scales, while large-constant Lipschitz domains have non-flat (cone-like) blow-ups;
   suggested angle=polyhedral or piecewise-$C^1$ Lipschitz domains with large constant (Cai's quasiconvex technique at cone points combined with Tolsa's at flat points), or a negative answer via an unbounded-frequency example (P132-Q1).
+
+### P134-Q1: Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$
+- Statement: For the degenerate equation $(d/dt)(Ax)=-x+\mathcal G(x)$, with $A$ bounded self-adjoint (possibly one-to-one but not boundedly invertible), construct weak solutions $x\in L^\infty(0,\infty)$ that decay as $t\to\infty$ but do not lie in the small-$H^1(0,\infty)$ stable manifold of Pogan–Zumbrun. The motivating case is the bilinear Boltzmann nonlinearity $\mathcal G(x)=B(x,x)$, small only locally. Equivalently, extend trajectories of that manifold backward in time while keeping them bounded.
+- Status: STILL OPEN
+- Evidence: There are no citing works (OpenAlex: 0) and no later paper by Zumbrun, Pogan or Nazarov on this.
+- Most recent confirmation of openness: only Nazarov–Zumbrun, Kinet. Relat. Models 15 (2022), DOI 10.3934/krm.2022012, §5: "An interesting remaining open problem is to construct $L^\infty$ decaying solutions ... that are not small in $H^1$".
+- Best known results now:
+  - Every solution that is eventually small in $L^\infty$ is $C^\infty$, decays exponentially, and eventually lies on the $H^1$ stable manifold (NZ Thm 1.3).
+  - For $\mathcal G=0$ such solutions are explicit: $e^{-tA^{-1}}h$ with $h\in\Sigma_s\setminus\mathrm{Range}|A|^{1/2}$.
+- Searches done (2026-12-06):
+  - OpenAlex citing works of P134: 0.
+  - arXiv `all:"degenerate evolution equation" AND all:Boltzmann`: 5.
+  - arXiv `all:"kinetic shock"`: 12.
+  - Further arXiv searches on Boltzmann shocks (3) and large-amplitude shocks (0).
+  - OpenAlex fulltext "degenerate evolution equation with application to Boltzmann": 1.
+  - zbMATH "degenerate evolution equation Boltzmann shock": 8.
+  - MathOverflow "Boltzmann shock profile existence": 0.
+  - WebSearch "Nazarov Zumbrun degenerate evolution equation (Ax)'=-x+G(x) backward uniqueness counterexample Boltzmann shock": 5 links, none.
+- Attack assessment: precision=semi (the class of $\mathcal G$ and the meaning of "not small in $H^1$" are not fixed); tractability in a 2-day intense effort=medium for globally Lipschitz $\mathcal G$ (constant $\le\frac14$), low for the bilinear case; key difficulty=$L^\infty$ control, since the multiplier $(i\omega A+I)^{-1}$ is bounded on $L^2$ but not on $L^\infty$; suggested angle=in the Lipschitz case, perturb $e^{-tA^{-1}}h$, $h\notin\mathrm{Range}|A|^{1/2}$, by an $L^2$ contraction, then use NZ Remark 1.5 for smoothing and pointwise bounds.
+
+### P134-Q2: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
+- Statement: Assume $\mathcal G\in C^\infty$, $\mathcal G(0)=0$, $\sup\|D\mathcal G\|\le\frac14$, and all derivatives bounded. If $x_1,x_2\in L^\infty(0,\infty)$ are weak solutions with $x_1=x_2$ on $[t',\infty)$, must $x_1=x_2$ on $(0,\infty)$?
+- Status: STILL OPEN
+- Evidence: Nothing found (0 citing works; searches as in P134-Q1).
+- Most recent confirmation of openness: only NZ 2022, §5 ("A related very interesting open problem ... is the question of backward uniqueness").
+- Best known results now:
+  - Forward uniqueness of small $L^\infty$ solutions (NZ).
+  - Linear case: forward and backward uniqueness for Cauchy data in $\Sigma_s$ or $\Sigma_u$ (NZ Remark 3.6).
+  - Both solutions are $C^\infty$ on $(0,\infty)$ with $|x^{(k)}(t)|\le Ct^{-k}$ (NZ Thm 1.3).
+- Searches done (2026-12-06): as in P134-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low–medium; key difficulty=the difference solves $Ae'=-e+M(t)e$ with $\|M(t)\|\le\frac14$, a perturbation of the same order as the principal part, so Agmon–Nirenberg log-convexity does not apply directly; suggested angle=two observations:
+  - For positive $A$ and constant $M$, $K=A^{-1/2}(I-M)A^{-1/2}$ has numerical range in the sector $|\arg z|\le\arctan\frac13$, so $-K$ generates an analytic, injective semigroup, which gives backward uniqueness.
+  - For $C^\infty$ $\mathcal G$, the derivative $M'(t)$ is bounded on compact subsets of $(0,\infty)$, whereas the cascade mechanism of P134-Q3 needs $\|M'\|\sim L^2/\alpha_n\to\infty$. This suggests the answer is "yes".
+  - So try log-convexity for sectorial forms with bounded $M'$.
+
+### P134-Q3: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
+- Statement: Find, or rule out, the following: a bounded self-adjoint $A$; a Lipschitz $\mathcal G:\mathbb H\to\mathbb H$ with $\mathcal G(0)=0$ and small $\mathrm{Lip}(\mathcal G)$; and two small $L^\infty(0,\infty)$ weak solutions of $(Ax)'=-x+\mathcal G(x)$ that coincide for $t\ge t'$ but not on $(0,t')$.
+- Status: STILL OPEN (in the literature)
+- Evidence: Nothing found (0 citing works; searches as in P134-Q1; the WebSearch above found no counterexample).
+- Most recent confirmation of openness: only NZ 2022, §5 ("an interesting preliminary question is whether backward uniqueness of small $L^\infty(0,+\infty)$ solutions can fail for the same class of Lipschitz $\mathcal G$ with small Lipschitz norm").
+- Best known results now: forward uniqueness in this class (NZ). Finite-dimensional counterexamples are impossible.
+- Searches done (2026-12-06): as in P134-Q1, plus the WebSearch on backward-uniqueness counterexamples for degenerate equations (only generic results).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high; key difficulty=building one curve $x(t)\to0$ in finite time whose map $x\mapsto g:=(Ax)'+x$ is $O(L)$-Lipschitz, after which Kirszbraun extends it to $\mathcal G$; suggested angle=the explicit cascade below (my unverified sketch, which seems to close):
+  - Take $A=\mathrm{diag}(\alpha_n)$ with $\alpha_{n+1}=(1-cL)\alpha_n$.
+  - On window $n$, set $x=r(\cos\theta\,e_n+\sin\theta\,e_{n+1})$, ramping $\theta$ from $0$ to $\pi/2$ with $\theta'\le L/\alpha_n$, and $r'=-\lambda r$ with $\lambda$ moving smoothly from $1/\alpha_n$ to $1/\alpha_{n+1}$.
+  - Then $|g|\lesssim(1+c)Lr$ and $|g'|\lesssim L|x'|$, and $|x'|=(1+O(L^2))|r'|$ with $r$ strictly decreasing. Hence $|g(t)-g(s)|\lesssim L|x(t)-x(s)|$ on the curve together with $0$.
+  - The windows have length $\sim\alpha_n/L$, so $x$ reaches $0$ at $t'\approx\frac{\pi}{2L}\sum_n\alpha_n<\infty$. Kirszbraun then gives $\mathcal G$, and $x_2\equiv0$ is the second solution.
+
+### P134-Q4: Existence of large-amplitude Boltzmann shock profiles (the "structure problem")
+- Statement: For the steady Boltzmann equation (hard spheres), prove that planar shock profiles connecting Maxwellian end states exist at arbitrary (large) amplitude, i.e. at every Mach number $M>1$.
+- Status: STILL OPEN
+- Evidence: Only small-amplitude existence is known:
+  - Caflisch–Nicolaenko; Liu–Yu; Métivier–Zumbrun; Pogan–Zumbrun (center manifolds, arXiv:1612.05676);
+  - Wynter, non-cutoff hard potentials, arXiv:2411.00971;
+  - Duan–Li–Zhang, binary gas mixtures, arXiv:2608.23056 (Aug 2026);
+  - weak Landau shocks, arXiv:2402.01581.
+  - Hydrodynamic-limit results toward Riemann solutions with shocks (arXiv:2605.24392, 2026) also need small wave strength.
+- Most recent confirmation of openness: an online open-problem database entry (OP-00577, "Hard-sphere Boltzmann shock profiles at arbitrary Mach number", 2026) lists it as open. NZ 2022, §5: "Existence of large Boltzmann shocks- the 'structure problem' of Ruggeri et al- is a major open problem".
+- Best known results now: small-amplitude profiles for hard spheres and several extensions, as listed. The tails of any profile are smooth and lie on the $H^1$ stable manifold (NZ §4).
+- Searches done (2026-12-06):
+  - As in P134-Q1.
+  - OpenAlex fulltext "large-amplitude Boltzmann shocks": 4.
+  - WebSearch "existence of large-amplitude Boltzmann shock profiles structure problem open 2026": 5 links; open, with only small-amplitude results.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=global analysis far from the fluid regime (no small parameter); suggested angle=none for a 2-day effort.
 
 ### P138-Q1: Schwartz-convergent interpolation formula for supercritical pairs
 - Statement: Let (Λ, M) be supercritical: limsup |λ_j|^{p−1}(λ_{j+1}−λ_j) < 1/2 and limsup |μ_j|^{q−1}(μ_{j+1}−μ_j) < 1/2, with 1/p + 1/q = 1. Is there a formula f = Σ f(λ)a_λ + Σ \hat f(μ)b_μ, with a_λ, b_μ ∈ 𝒮 independent of s, that converges in the Schwartz topology for every f ∈ 𝒮?
