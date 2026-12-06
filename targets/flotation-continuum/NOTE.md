@@ -53,3 +53,4 @@ factor $\ge10$ are non-equivalent via the frequency-ratio invariant.
   Hostile audit + blind reconstruction of A's (stronger) claim launched.
 - 2026-12-06 00:05 PT — F-B **[proved — verified]** (continuum many affine classes; hostile audit VALID WITH FIXES (applied) + blind
   reconstruction VALID). F-A (continuous family, pairwise non-equivalence for distinct s) still under audit.
+- 2026-12-06 00:32 PT — F-A **[proved — verified]** (full P144-Q2: continuous family, pairwise non-equivalent). Next: paper.

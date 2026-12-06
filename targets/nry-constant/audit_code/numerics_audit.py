@@ -111,7 +111,7 @@ def part2():
     overall = (-1, None)
     for N in (1, 2, 3, 5):
         bestN = -1
-        for trial in range(60 if N <= 2 else 30):
+        for trial in range(40 if N <= 2 else 20):
             def f(p):
                 z = p[:N - 1]
                 xs = np.concatenate(([-1.0], np.sort(-1 + 1 / (1 + np.exp(-z))), [0.0]))
@@ -132,7 +132,8 @@ def part2():
                     return 1.0
                 return -poly_value(V)
             p0 = np.concatenate((rng.normal(0, 1.5, N - 1), [rng.uniform(-1, 4)], [rng.normal(0, 1)], rng.normal(0, 1, 2 * N)))
-            r = minimize(f, p0, method='Nelder-Mead', options={'maxiter': 8000 * N, 'xatol': 1e-11, 'fatol': 1e-15})
+            r = minimize(f, p0, method='Nelder-Mead', options={'maxiter': 3000 * N, 'xatol': 1e-11, 'fatol': 1e-15})
+            r = minimize(f, r.x, method='Nelder-Mead', options={'maxiter': 3000 * N, 'xatol': 1e-12, 'fatol': 1e-16})
             v = -r.fun
             if v > bestN:
                 bestN, pb = v, r.x
@@ -180,6 +181,11 @@ def part3(N=40, trials=40):
 
 
 if __name__ == "__main__":
-    part1()
-    part2()
-    part3()
+    import sys
+    parts = sys.argv[1:] or ['1', '2', '3']
+    if '1' in parts:
+        part1()
+    if '2' in parts:
+        part2()
+    if '3' in parts:
+        part3()

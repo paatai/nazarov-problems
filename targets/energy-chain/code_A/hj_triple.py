@@ -86,9 +86,30 @@ def interp_1d(A, x, h, n):
     return A[i] * (1 - t) + A[i + 1] * t
 
 
+@njit(cache=True)
+def extend(G, h, n):
+    # constant extension of G outside the realisable box [0,m]^2, m = current max of G
+    m = 0.0
+    for i in range(n):
+        for k in range(n):
+            if i * h <= m + 1e-12 or True:
+                pass
+    m = G.max()
+    im = min(int(m / h) + 1, n - 1)   # first grid index beyond m
+    for i in range(n):
+        for k in range(n):
+            if i >= im or k >= im:
+                ii = min(i, im - 1); kk = min(k, im - 1)
+                G[i, k] = G[ii, kk]
+    return G
+
+
+EXT = int(sys.argv[5]) if len(sys.argv) > 5 else 1
 G = np.ones((n, n))
 for it in range(iters):
     G, mv = step(G, h, n, dt, 60)
+    if EXT:
+        G = extend(G, h, n)
     if it % 100 == 0 or G.max() > B * 0.98:
         print(it, "t=%.2f" % (it * dt), "max G=%.4f" % G.max(), "max increase/step=%.2e" % mv, flush=True)
     if G.max() > B * 0.98:

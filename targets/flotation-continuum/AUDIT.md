@@ -36,4 +36,15 @@ N_l(K_s) = s/(1+m_s) strictly increasing).
   α-window fixed before s₀ with uniform constants; homothety with δ = δ(α(s)), ratio cos α(s); Lemma 9 strictness from the Lipschitz
   bound on m_s; paper's lemmas used within their hypotheses. Numerics (l = 5, s ≤ 0.02): E(s,·) strictly decreasing with one zero, N₅
   strictly increasing. Verdict: **VALID WITH FIXES** (F1–F4, all minor and fully specified; applied in constructor_A.md).
-- Blind reconstruction (level 1): pending (`blind_reconstruction_A.md`).
+- Blind reconstruction (level 1): fresh subagent, 2026-12-05 23:25 PT, file `blind_reconstruction_A.md`. Phase 1 succeeded; it observes that
+  the paper's lemmas give only existence of α(s) (Lemma 2.3 bounds the α-variation of the error by ≈ √s|Δα|, swamping the s|Δα|
+  transversality signal) and proves an independent new lemma on the variation of the floating body with the cut area δ (first-order term
+  in s, error O(s^{3/2})|Δδ|), giving uniqueness of α(s), |α(s)−α(s′)| ≤ C s^{−1/2}|s−s′|, ‖ρ_s−ρ_{s′}‖ ≤ 2|s−s′|, convexity, homothety,
+  non-ellipticity and pairwise affine non-equivalence. Phase 2: same overall argument, key lemma proved differently in constructor_A.md
+  (Lipschitz fixed points); only cosmetic issues. Verdict: **VALID**.
+
+### Conclusion for F-A
+Hostile audit VALID WITH FIXES (F1–F4 applied) + blind reconstruction VALID ⇒ **verified (passed hostile audit and blind
+reconstruction)**, 2026-12-06 00:32 PT: for l = 4k+1 ≥ 5 there is s₀ > 0 such that α(s) is unique near α_l for s ∈ (0, s₀], s ↦ K_s is
+Lipschitz in the Hausdorff metric, each K_s is a convex non-elliptic body homothetic to its convex body of flotation, and K_s, K_{s′}
+are not affinely equivalent for s ≠ s′ — a complete answer to P144-Q2.

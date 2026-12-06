@@ -13,7 +13,8 @@ Abreu's normalisation was checked against his e-print source (§3.4).
   `section7.tex`, `section12.tex`), and Abreu's e-print source (`scratch_audit_A/abreu_src/21136FIN.tex`).
 * **Scratch:** `scratch_audit_A/` (`melnikov_indep.py` with outputs `melnikov_indep_eps003.out` and
   `melnikov_indep_eps012.out`; `intensity_winding.py` with outputs `intensity_winding_seed2027.out` and
-  `intensity_winding_seed2028.out`).
+  `intensity_winding_seed2028.out`). To reproduce, run `python3 melnikov_indep.py 0.03 0`, `python3 melnikov_indep.py 0.12 1`,
+  `python3 intensity_winding.py 400 2027 0.02` and `python3 intensity_winding.py 400 2028 0.02`.
 
 ## 0. Summary
 

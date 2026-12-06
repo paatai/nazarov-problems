@@ -170,3 +170,4 @@ double star    a=b=16         1 leaf=1             n=   34  E1=       35.2+-    
 double star    a=b=64         hub=1                n=  130  E1=   377656.2+- 29050.9  E2=     1438.2+-    42.3  ratio=  0.004+-0.000  [4s]
 double star    a=b=64         hub+its leaves=1     n=  130  E1=   687069.8+-   438.2  E2=     1753.2+-    19.4  ratio=  0.003+-0.000  [8s]
 double star    a=b=64         1 leaf=1             n=  130  E1=      123.6+-    15.5  E2=      164.6+-    30.6  ratio=  1.332+-0.105  [0s]
+double star    a=b=256        hub=1                n=  514  E1= 22002685.7+-1729410.9  E2=     7563.0+-   212.3  ratio=  0.000+-0.000  [290s]
