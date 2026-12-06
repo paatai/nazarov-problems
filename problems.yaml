@@ -875,7 +875,8 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: P(ℓ_z > R) ≤ C R e^{−2R} (so 2R − log R − C ≤ Λ(R) ≤ C R^{8/5}); P(τ_z > t) = e^{−2t}; exact order open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: P(ℓ_z > R) ≤ C R e^{−2R} (so 2R − log R − C ≤ Λ(R) ≤ C R^{8/5}); P(τ_z > t) = e^{−2t} (known); exact order open; an improvement to rate 4 is under audit'
+  progress: partial
   openness_file: catalog/openness/C1_random_zeros.md
   target: gradient-curve-tail
 - id: N065
@@ -2448,7 +2449,8 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer YES in the Lipschitz version: bounded exponentially decaying solutions that are not differentiable (not Lipschitz, not C¹) exist for every Lipschitz constant γ > 0 when A has non-closed range and some positive spectrum; C¹ 𝒢 open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; with closed range bounded solutions are Lipschitz; the smooth case of the source (condition (1.2)) remains open'
+  progress: partial
   openness_file: catalog/openness/F_operators_pde.md
   target: nonsmooth-decay
 - id: N181
@@ -2767,7 +2769,8 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2)'
+  progress: full
   openness_file: catalog/openness/G_prob_comb.md
   target: beckner-cube
 - id: N205
