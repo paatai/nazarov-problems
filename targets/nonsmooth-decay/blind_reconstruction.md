@@ -86,7 +86,7 @@ Hence $\|y(t)\|\le a\ell+\int|h'|=a\ell+2a\ell$, and $\|-y+he\|\le4a\ell$.
 - For $\varsigma=+1$ and $t\ge t_1:=t_0+2\ell$: $y(t)=e^{-(t-t_1)B}y(t_1)$.
 - For $\varsigma=-1$ and $t\ge t_1$: the integral runs over $r\ge t$, where $h=0$, so $y(t)=0$.
 
-*(S4).* By (S1) and (1.1), $y'(t)=a\,\Phi_t(B)e$ (with $\Phi_t$ for $\varsigma=+1$, and $\tilde\Phi_t$ in its place for $\varsigma=-1$), where for $\beta\in\sigma(B)$
+*(S4).* By (S1) and (1.1), $y'(t)=a\,\Phi_t(B)e$ for $\varsigma=+1$ and $y'(t)=-a\,\tilde\Phi_t(B)e$ for $\varsigma=-1$, where for $\beta\in\sigma(B)$
 $$\Phi_t(\beta):=\beta\int_0^te^{-(t-r)\beta}\varphi(r)\,dr\ \ (\varsigma=+1),\qquad \tilde\Phi_t(\beta):=-\beta\int_t^\infty e^{-(r-t)\beta}\varphi(r)\,dr\ \ (\varsigma=-1).$$
 This identity of the vector integral with the functional calculus comes from pairing with an arbitrary $w\in H'$, using $\langle e^{-\tau B}e,w\rangle=\int e^{-\tau\beta}\,d\mu_{e,w}(\beta)$ and Fubini (the integrand is bounded and the measure is finite).
 
@@ -144,7 +144,8 @@ Summing the orthogonal pieces gives the bound. $\square$
 **Theorem 1 [proved].** Let $\mathbb H=\ell^2(\mathbb N_0)$ and $Ae_n=2^{-n}e_n$. Let $\gamma>0$ and put $a:=\gamma e^{-3}$. There are $\mathcal G$ with $\mathcal G(0)=0$ and $\mathrm{Lip}\,\mathcal G\le\gamma$, and a solution $x\in C([0,\infty);\ell^2)$ with $Ax\in C^1$ and $(Ax)'=-x+\mathcal G(x)$ at every $t\ge0$, such that:
 
 1. $\|x(t)\|\le Ce^{-t}$ for all $t\ge0$;
-2. $\|x(2\pm h)-x(2)\|\ge a(e^{-1}-e^{-2})\,h\,\sqrt{\lfloor\log_2(1/h)\rfloor}$ for $0<h\le\frac12$.
+2. for $0<h\le\frac12$, with $\rho(1)=e^{-1}-e^{-2}$:
+$$\|x(2)-x(2-h)\|\ge a\rho(1)\,h\,\sqrt{\lfloor\log_2(1/h)\rfloor},\qquad \|x(2+h)-x(2)\|\ge e^{-1}a\rho(1)\,h\,\sqrt{\lfloor\log_2(1/h)\rfloor}.$$
 
 In particular $x$ is not Lipschitz at $t_0=2$, even pointwise, and not differentiable there. Also $x\in H^1(0,\infty;\ell^2)$, consistent with NZ Steps 1–2 for Lipschitz $\mathcal G$ with $\gamma<1$.
 
@@ -164,7 +165,7 @@ $$\textstyle\sum_n(h_n(t)-h_n(s))^2=a^2\sum_n\big(\int_s^t\varphi_n\big)^2\le a^
 
 Lemma P gives $\mathcal G$, the regularity, and decay with $\delta=\min\{1,\ 8/(9\cdot\frac12)\}=1$.
 
-*Non-Lipschitz at $t_0=2$.* By (S5), for every $n$ with $2^{-n}\ge h$ we have $|\langle x(2)-x(2-h),e_n\rangle|\ge a\rho(1)h$. On the right side, $y_n'(t)=a\rho(1)e^{-(t-2)/\ell_n}\ge a\rho(1)e^{-1}$ on $[2,2+\ell_n]$, which gives the bound with $a\rho(1)e^{-1}$; the factor $e^{-1}$ is harmless. There are $\lfloor\log_2(1/h)\rfloor$ such $n$, which proves item 2.
+*Non-Lipschitz at $t_0=2$.* By (S5), for every $n$ with $2^{-n}\ge h$ we have $|\langle x(2)-x(2-h),e_n\rangle|\ge a\rho(1)h$. On the right side, $y_n'(t)=a\rho(1)e^{-(t-2)/\ell_n}\ge a\rho(1)e^{-1}$ on $[2,2+\ell_n]$, so $\langle x(2+h)-x(2),e_n\rangle\ge e^{-1}a\rho(1)h$ for $h\le\ell_n$. There are $\lfloor\log_2(1/h)\rfloor$ such $n$, which proves item 2.
 
 Non-differentiability also follows directly. If $x'(2)$ existed in $\ell^2$, then $\langle x'(2),e_n\rangle=y_n'(2)=a(e^{-1}-e^{-2})$ for every $n\ge1$, which is not square-summable.
 
