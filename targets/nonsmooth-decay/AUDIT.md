@@ -10,4 +10,10 @@ derivative (missing dimension-free C¹ Kirszbraun–Whitney extension).
 - Launched 2026-12-06 09:45 PT (`audit_hostile.md`). Pending.
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 09:45 PT (`blind_reconstruction.md`). Pending.
+- Agent: fresh subagent; file `blind_reconstruction.md` (Phase 1 before opening target files).
+- (N1) **VALID** (same mechanism as constructor A; no errors).
+- (N2) **VALID, stated precisely**: non-closed range plus some positive spectrum gives counterexamples for every γ > 0, decaying like Ce^{−ct}
+  (not literally e^{−t} for every A); closed range with γ < 1: bounded solutions are Lipschitz (false at γ = 1); A ≤ 0 with γ < 1: every bounded
+  solution is 0 (no decay assumption needed).
+- (N3) **VALID**; by Baire the singular set is a dense G_δ, hence uncountable (settles constructor A's open item O3).
+- Cosmetic slip in constructor A's Theorem 3: a dropped factor 1/√3.

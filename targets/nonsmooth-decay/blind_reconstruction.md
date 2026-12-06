@@ -294,4 +294,101 @@ These use 40-digit `mpmath` and the closed forms of $y_n$ (piecewise exponential
 
 # PHASE 2 — comparison with `constructor_A.md`
 
-(appended below after Phase 1 was saved)
+I read this only after Phase 1 was saved. I also read `NOTE.md` and `AUDIT.md`, to fix which versions of the claims are being judged, and glanced at `code_A/check_shells_output.txt`.
+
+**Disclosure.** After the first save of Phase 1, I corrected two slips in my own Phase 1 text. The uncorrected version is preserved in commit `1cb90a4` and the corrected one in `c8f2b90`. Neither correction changes an argument or a conclusion.
+1. The sign of $y'$ in (S4) for $\varsigma=-1$. Only norms are used.
+2. The statement of Theorem 1, item 2, now carries the extra factor $e^{-1}$ in the right-hand increment. This factor was already in the original proof text.
+
+Both concern features that do not occur in `constructor_A.md`, namely anti-causal shells and forcing ramps after $t_0$.
+
+## P2.1 Correspondence
+
+| claim given to me | NOTE ledger | constructor A | my Phase 1 |
+|---|---|---|---|
+| (N1) | N1 | §1 Lemma R, Lemma S (termwise differentiation); §2 Lemma 2.1, Theorem 1 (Steps 1–8) | Lemma R, Lemma S, Lemma P, Theorem 1 |
+| (N2) first part | N2 | §3 Theorem 2 (Steps 0–8) | Theorem 2(i) |
+| (N2) closed range | N4 | §5 Proposition 5, Examples 5.1(b), Corollary 6 | Theorem 2(ii), Remark 2.5 |
+| (N2) $A\le0$ | N4 | §5 Lemma 5.2 | Theorem 2(iii) |
+| (N3) | N3 | §4 Theorem 3 | Theorem 3 |
+
+## P2.2 Line-by-line comparison
+
+**Reduction lemma.**
+- Constructor A assumes the chord condition together with $x(t),g(t)\to0$, and derives $\|g(s)\|\le\Lambda\|x(s)\|$ by letting $t\to\infty$.
+- I assume this bound directly, as (R2).
+- The two versions are equivalent in all uses. Well-definedness on $S=x([0,\infty))\cup\{0\}$, the Kirszbraun–Valentine extension, and the weak-solution property are argued identically. Agreement.
+
+**(N1), constructor A Theorem 1.** It uses the same mechanism as my Theorem 1: the free slow mode $ae^{-t}e_0$ as a clock, forcing on dyadic time shells accumulating at $t_0$, and Kirszbraun–Valentine. The differences are in the implementation, and both versions are correct.
+
+| feature | constructor A | mine |
+|---|---|---|
+| forcing profile | smooth bumps $g_n=\Lambda\alpha_n\psi(2^n(t-1)+2)$ on $I_n=(1-2\alpha_n,1-\alpha_n)$, only before $t_0=1$; after its shell each mode decays freely | piecewise-linear trapezoids, rising on $I_n$ before $t_0=2$ and falling on $I'_n$ after it |
+| modal response | $Z'+Z=\psi$ (Lemma 2.1) | causal convolution (Lemma S) |
+| smoothness off $t_0$ | $x\in C^\infty$ (item 4), $\|x'(t)\|\asymp\sqrt{\log(1/\lvert t-1\rvert)}$, $x'\in L^p_{loc}$ for all $p<\infty$ (item 6) | piecewise $C^1$ forcing; I proved only $x\in H^1$ |
+| non-Lipschitz bound at $t_0$ | $c\,h\sqrt{\lfloor\log_2(1/h)\rfloor}$ with $c=(1-e^{-1})e^{-2}\Lambda J$ | same form, constant $a\rho(1)$ (left) and $e^{-1}a\rho(1)$ (right) |
+| size | $\|x\|\le\varepsilon e^{-t}$ for prescribed $\varepsilon$ | $\|x\|\le Ce^{-t}$ |
+
+I checked each step of constructor A against my own computation:
+
+- **Step 1 (disjoint shells).** Correct: $1-2\alpha_m\ge1-\alpha_n$ for $m>n$.
+- **Step 2 (modal ODE and termwise differentiation).** $\alpha_n\cdot\Lambda\alpha_nZ'(\tau_n)2^n+\Lambda\alpha_nZ(\tau_n)=\Lambda\alpha_n\psi(\tau_n)$, using $\alpha_n2^n=1$. The coefficient derivatives of $Ax$ are bounded by $\Lambda\alpha_nM_0$, using $|Z'|\le M_0$. Correct.
+- **Step 3.** $g'=\Lambda\sum\psi'(\tau_n)e_n$ has at most one nonzero term, which gives the time-Lipschitz bound (2.2). This is my bound (P2), with my disjoint-support summation replaced by a pointwise derivative bound.
+- **Step 4.** The clock lower bound $\|x(s)-x(t)\|\ge ae^{-1}(\tilde t-\tilde s)$ with truncation at $1$ is the same argument as mine with truncation at $T$, and $\Lambda=\gamma_0a/(em_1)$. Correct.
+- **Step 5.** Checked, including $M_0\le m_1/2$, $\sum\alpha_n^2=\frac13$, and the tail $Z(\tau)=Je^{-\tau}$ for $\tau\ge1$.
+- **Step 7.** Checked: $\zeta_n(1\mp h)-\zeta_n(1)$ via $e^u-1\ge u$ and $(1-e^{-u})/u\ge1-e^{-1}$ for $u\le1$, then Bessel.
+- **Steps 6 and 8.** Spot-checked; the counting of modes with $\tau_n\in[1,3]$ is right.
+- **Numerics.** Constructor A's numerics agree qualitatively with mine: chord ratio $0.24985\le0.25$ there, and $0.83\le1$ in my variant.
+
+No error found.
+
+**(N2)(i), constructor A Theorem 2.**
+- *Case split versus a single formula.* Constructor A splits into case (P), where $0$ is a limit of positive spectrum and all shells are positive, and case (N), where it is a limit only of negative spectrum, the shells are negative, and the clock sits in a positive spectral piece. I treat both signs at once by a causal/anti-causal shell lemma, allowing shells of mixed signs.
+- *Shell geometry.* Constructor A: $J_k=[b_k/2,b_k]$ with ratio $\le\frac14$, so $\rho=b_k/\alpha\in[1,2]$. Mine: relative width $\frac18$.
+- *Negative shells.* I checked constructor A's reflection identity $F_k(t,\alpha)=F_k^{(P)}(2t_0-t,|\alpha|)$ by the substitution $r\mapsto2t_0-r$. It is correct.
+- *Remaining steps.* I checked (3.1), $\rho J_\rho e^{-2\rho}\ge e^{-4}\int\psi$; Step 4, the clock bound $\|y(s)-y(t)\|\ge(a/d_0)e^{-t_0/c_0}(\tilde t-\tilde s)$; Step 5, $\sum b_k^2<t_0^2$ and $\Lambda M_0t_0\le a/(2e)$; and Step 7. All correct.
+- *Decay rate.* Constructor A states $\|x(t)\|\le Ce^{-ct}$ with $c=\min\{1/d_0,1/b_1\}$. This agrees with my Remark 2.4: neither of us claims the literal rate $e^{-t}$ for a general $A$, and both get it when there is positive spectrum below $1$.
+
+Agreement.
+
+**(N2)(ii), constructor A Proposition 5.**
+- The proof is the same as mine: the decomposition $\ker A\oplus\mathrm{ran}\,A$, the contraction fixed point $\phi$ with Lipschitz constant $\gamma/(1-\gamma)$, and a Lipschitz ODE for $u$.
+- Constructor A assumes $x\in L^\infty$ and $\mathcal G(0)=0$, so that $\Phi(0)=0$ and the Lipschitz constant is $L\|x\|_\infty$. It adds that $\tilde x\in C^{1,1}$ when $A$ is boundedly invertible; this is correct, since $\tilde x'=\Phi(\tilde x)$ with $\Phi$ and $\tilde x$ Lipschitz.
+- I prove local Lipschitz continuity on $[0,\infty)$ without boundedness or $\mathcal G(0)=0$.
+- Examples 5.1(b), with $A=\mathrm{diag}(1,1,0)$ and a corner from $|x_1|$, play the role of my Remark 2.5(b): non-differentiability when $\ker A\ne0$.
+- The $\gamma=1$ counterexample ($A=0$, $\mathcal G=\mathrm{Id}$) appears only in my file. Constructor A always assumes $\gamma<1$, so nothing is missing there.
+
+Agreement.
+
+**(N2)(iii), constructor A Lemma 5.2.** It is the same energy argument via NZ Lemma 2.3, with $\varphi=-\langle Ax,x\rangle$, giving exponential growth unless $\varphi\equiv0$. It holds for all bounded solutions; no decay hypothesis is needed, as in my Theorem 2(iii). Agreement.
+
+**(N3), constructor A Theorem 3.** This is the same construction as mine up to inessential choices:
+- the partition $N_j$ of the modes by 2-adic valuation;
+- amplitudes $\Lambda2^{-j}$;
+- orthogonality across the families, giving the time-Lipschitz constant $\Lambda m_1/\sqrt3$ for $g$;
+- clock speed $ae^{-2}$ on $[0,2]$;
+- the projection onto $\overline{\mathrm{span}}\{e_n:n\in N_j\}$ for the lower bound at $\tau_j$.
+
+Agreement.
+
+## P2.3 Discrepancies and issues
+
+- **D1 (substantive; strengthens the claim, and closes constructor A's open problem (O3)).** Constructor A lists (O3), "can the non-differentiability set be uncountable?", as open, also in the NOTE ledger. It is not open. For any continuous $x$, the set $\mathcal L_\infty=\{t:\limsup_{h\to0}\|x(t+h)-x(t)\|/|h|=\infty\}$ equals $\bigcap_M\bigcup_{0<|h|<1/M}\{t:\|x(t+h)-x(t)\|>M|h|\}$, which is a $G_\delta$ set. In constructor A's Theorem 3 it contains a dense subset of $(1,2)$, and in my Theorem 3 a dense subset of $(2,3)$. By Baire it is therefore a dense $G_\delta$ in that interval, hence residual and uncountable, and $x$ is not differentiable at any of its points. Its measure is $0$, since $x\in H^1_{loc}$. (O3) should be removed or refined. A genuinely open refinement would be, for example, prescribing a given closed null set, or a set of positive Hausdorff dimension, as the exact singular set.
+- **D2 (cosmetic).** In the proof of constructor A's Theorem 3, the line "$\|g(s)-g(t)\|\le\Lambda m_1e^2a^{-1}\|x(s)-x(t)\|=\gamma_0\|x(s)-x(t)\|$" drops the factor $1/\sqrt3$ of the Lipschitz constant $\Lambda m_1/\sqrt3$ derived one line earlier. The stated inequality remains true, being weaker by $\sqrt3$.
+- **D3 (hypothesis precision in the claim text given to me).** The closed-range part of (N2), "every bounded solution is Lipschitz", needs $\mathrm{Lip}\,\mathcal G<1$. It is false for $\gamma=1$ ($A=0$, $\mathcal G=\mathrm{Id}$). Constructor A states it with $\gamma<1$, so this concerns only the summary wording, not constructor A's file.
+- **D4 (rate wording).** "The same holds" in (N2), read literally as including $\|x\|\le Ce^{-t}$, is not proved for every $A$, neither by constructor A nor by me. Both prove $Ce^{-ct}$ with $c$ depending on the positive spectrum used; my construction gives $c\ge1$ when $\sigma(A)\cap(0,1)\ne\emptyset$. Constructor A's theorem is stated correctly. The summary line "same holds" should say "with exponential decay".
+- **D5 (minor qualification).** "Non-differentiability on a set of positive measure is impossible" relies on NZ Steps 1–2. Verbatim these need $\mathrm{Lip}\,\mathcal G\le\frac14$, and NZ Remark 1.2 extends them to $\gamma<1$ by a sketch. Constructor A states it under (H$_{1/4}$), which is correct. For the constructed examples, $x\in H^1$ is verified directly for every $\gamma>0$, in Theorem 1 Step 8 there and Theorems 1 and 3 here.
+- **Out of scope.** Constructor A's Theorem 7 ($W^{1,p}$ via a vector-valued Calderón–Zygmund theorem), Theorem 9 and Corollary 10 (power-law blow-up and the $\gamma_p$ bounds), Remark 8 (the spiral is $C^{1,1}$), Examples 5.1(a), Corollary 6, Lemma 9.1 and Missing Lemma M were not part of the claims given to me. I did not reconstruct them and give no verdict on them.
+  - Spot-checks only: Examples 5.1(a) solves the ODE as stated.
+  - Corollary 6 is consistent with my Remark 2.5(c).
+  - In Theorem 7, the identification $v=\tilde v$ via uniqueness of the $L^2$ fixed point is correctly argued.
+
+## P2.4 Verdicts (level 1)
+
+| claim | verdict | version |
+|---|---|---|
+| **(N1)** | **VALID** | $A=\mathrm{diag}(2^{-n})$, every $\gamma>0$: a bounded solution with $\|x(t)\|\le Ce^{-t}$ that is not Lipschitz and not differentiable at $t_0$, with modulus $\gtrsim h\sqrt{\log(1/h)}$. My independent reconstruction (Theorem 1) succeeded and agrees with constructor A's Theorem 1. |
+| **(N2)** | **VALID** in the precise form | (i) Non-closed range and $\sigma(A)\cap(0,\infty)\ne\emptyset$: counterexamples for every $\gamma>0$, decaying like $Ce^{-ct}$ (D4: literal $e^{-t}$ only when there is positive spectrum below $1$). (ii) Closed range and $\gamma<1$: every bounded solution is a.e. equal to a Lipschitz function; $\gamma<1$ is essential (D3); not $C^1$ in general when $\ker A\ne0$. (iii) $A\le0$, $\gamma<1$, $\mathcal G(0)=0$: every bounded solution is $0$, without any decay hypothesis. Reconstruction succeeded and agrees with constructor A's Theorem 2, Proposition 5 and Lemma 5.2. |
+| **(N3)** | **VALID** | Non-differentiable, indeed not Lipschitz pointwise, on a dense subset of an interval. Reconstruction succeeded and agrees with constructor A's Theorem 3. Strengthening (D1): the singular set is automatically a dense $G_\delta$, hence uncountable, and it is null. This settles constructor A's (O3) as stated. |
+
+No error was found in the parts of `constructor_A.md` that prove (N1)–(N3). The only issues are D2 (cosmetic), the wording points D3 and D4, and the outdated open problem (O3), see D1.
