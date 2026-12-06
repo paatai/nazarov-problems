@@ -8,3 +8,4 @@ data/pdf/
 *.fdb_latexmk
 *.synctex.gz
 __pycache__/
+data/raw/

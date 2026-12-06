@@ -114,7 +114,7 @@
   - n = 3: B. E. Dahlke, "The cubic Erdős–Herzog–Piranian lemniscate inequality", Zenodo 2026, doi:10.5281/zenodo.20318611 (preprint).
   - All n: Teng Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830 (9 Nov 2026, 63 pp., unrefereed). Theorem 1.3: the conjecture holds in every degree, with equality iff p = (z−z₀)ⁿ − e^{iθ}.
     - Method: Möbius variations of critical values plus inverse-branch estimates.
-    - Uniform estimates for n ≥ 256; rigorous rational/interval computer arithmetic for 4 ≤ n ≤ 255 (code: GitHub zhangteng2000/ehp-lemniscate-verification-20261108); n = 3 via Dahlke.
+    - Uniform estimates for n ≥ 256; rigorous rational/interval computer arithmetic for 4 ≤ n ≤ 255 (code: a public code repository zhangteng2000/ehp-lemniscate-verification-20261108); n = 3 via Dahlke.
 - Most recent confirmation of openness: the claim is not yet accepted.
   - erdosproblems.com/114 (fetched 2026-12-06) still credits only Tao's large-n theorem and lists "Proof claims (1)".
   - isitsolved.com audit iis:2612.00763 (an unreviewed audit by an AI agent with S. Keerthan) reports a Lean 4 formalization at commit f40d41fa with 0 `sorry`. The curator PR teorth/erdosproblems#562 is still open.
@@ -220,13 +220,13 @@
     - Theorem 1.1: for n ≥ 2, 2 ≤ p < ∞ and ε > 0, ‖e^{−iT|D|}f‖_{L^p(ℝⁿ×[1,2])} ≤ C‖(1−Δ)^{(s₊(p)+ε)/2}f‖_p, where s₊(p) = max{0, (n−1)/2 − n/p}. This is exactly the conjecture.
     - The proof rests on a critical annular estimate at p_c = 2n/(n−1) with a [log(2+N)]^{2/p_c} loss, obtained from a quaternionic Monge–Ampère auxiliary equation.
     - Claimed consequences: Bochner–Riesz, Stein's square function, restriction in the interior of the range, and Kakeya/Nikodym.
-    - Its authors report a Lean formalization of six target statements (lean/docs/079.md). aiprovedwhat.com counted 2,261 files with no `sorry` but did not build them.
+    - Its authors report a Lean formalization of six target statements (lean/docs/079.md). [a public tracking website] counted 2,261 files with no `sorry` but did not build them.
     - Exposition: X. Wang, arXiv:2611.30274 (23 Nov 2026).
-    - Status trackers: aiprovedwhat.com (checked 29 Nov 2026) says "Under expert review: None named … Peer reviewed: Not yet". DARC (distributedagenthub.xyz) says "No verifications yet".
+    - Status trackers: [a public tracking website] (checked 29 Nov 2026) says "Under expert review: None named … Peer reviewed: Not yet". DARC (distributedagenthub.xyz) says "No verifications yet".
     - An earlier preprint by the same group (24 Sep 2026, 165 pp.) claimed only d = 3.
 - Most recent confirmation of openness:
   - Gan–He–Li–Wu 2025, before the claim: "Prior to this work, the decoupling range p > 2 + 4/(n−1) is the best-known result … when n ≥ 3."
-  - aiprovedwhat.com, 29 Nov 2026: the claim is unreviewed.
+  - [a public tracking website], 29 Nov 2026: the claim is unreviewed.
 - Best known results now:
   - Refereed: d = 2 is complete; for d ≥ 3, p ≥ 2(d+1)/(d−1).
   - Preprints: p ≥ p(n) (Gan–He–Li–Wu); all d and all p (Oct 2026 preprint, claimed).

@@ -5,7 +5,7 @@ followed by problems attributed to Nazarov in later papers. Compiled by `scripts
 and `catalog/attributed/*.md`. Paper list: `data/master_list.json` (zbMATH author `nazarov.fedor-l`, arXiv, OpenAlex,
 archived MSU publication page). Problem IDs are `<paper id>-Q<k>`; openness verdicts are in [OPEN_STATUS.md](OPEN_STATUS.md).
 
-Papers listed: 144. Papers catalogued: 142. Problems extracted from papers: 253. Attributed-problem files: 25.
+Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 255. Attributed-problem files: 25.
 
 ## Paper index
 
@@ -145,8 +145,8 @@ Papers listed: 144. Papers catalogued: 142. Problems extracted from papers: 253.
 | P132 | 2021 | Logunov, Malinnikova, Nadirashvili, Nazarov | The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions | arXiv:2104.09012 | catalogued | 3 |
 | P133 | 2022 | Gordon, Nazarov, Peres | A basic homogenization problem for the $p$-Laplacian in ${\mathbb R}^d$ perforated along a sphere: $L^\infty$ estimates | arXiv:2205.07133 | catalogued | 0 |
 | P134 | 2022 | Nazarov, Zumbrun | Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation | arXiv:2203.14862 | catalogued | 4 |
-| P135 | 2022 | Nazarov, Vasyunin, Volberg | On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study | arXiv:2204.01336 | pending |  |
-| P136 | 2022 | Nazarov, Petermichl, Škreb, Treil | The matrix-weighted dyadic convex body maximal operator is not bounded | arXiv:2201.10337 | pending |  |
+| P135 | 2022 | Nazarov, Vasyunin, Volberg | On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study | arXiv:2204.01336 | catalogued | 2 |
+| P136 | 2022 | Nazarov, Petermichl, Škreb, Treil | The matrix-weighted dyadic convex body maximal operator is not bounded | arXiv:2201.10337 | catalogued | 0 |
 | P137 | 2023 | Alfonseca, Nazarov, Ryabogin, Yaskin | Analysis and geometry near the unit ball: proofs, counterexamples, and open questions | doi:10.1515/9783110775389-011 | catalogued | 9 |
 | P138 | 2023 | Kulikov, Nazarov, Sodin | Fourier uniqueness and non-uniqueness pairs | arXiv:2306.14013 | catalogued | 1 |
 | P139 | 2023 | Nazarov, Ryabogin, Yaskin | On the maximal distance between the centers of mass of a planar convex body and its boundary | arXiv:2305.15646 | catalogued | 3 |
@@ -892,7 +892,7 @@ Content: an expository paper ("This paper does not contain any new results", Int
 - Authors: F. L. Nazarov
 - Year, venue: 2000; in: Complex Analysis, Operators, and Related Topics. The S. A. Vinogradov Memorial Volume (V. P. Havin, N. K. Nikolski, eds.), Oper. Theory Adv. Appl. 113, Birkhäuser, Basel, 2000, pp. 239–246.
 - Links: arXiv: none; DOI: 10.1007/978-3-0348-8378-8_20; zbMATH: 0991.42001
-- Text used: PARTIAL — Springer two-page preview (pp. 239–240 of 239–246: abstract, notation, §0 Introduction up to the statement of the main Theorem), read from the rendered page images; plus the zbMATH review. Pages 241–246 (proof and any closing remarks) NOT ACCESSED: the full chapter is paywalled, no archived draft exists (the MSU list stops before 2000), and Google Books/Wayback were unavailable.
+- Text used: PARTIAL — Springer two-page preview (pp. 239–240 of 239–246: abstract, notation, §0 Introduction up to the statement of the main Theorem), read from the rendered page images; plus the zbMATH review. Pages 241–246 (proof and any closing remarks) NOT ACCESSED: the full chapter is paywalled, no archived draft exists (the MSU list stops before 2000), and a web search engine Books/Wayback were unavailable.
 - Area: Turán–Nazarov (Remez-type) inequalities for lacunary trigonometric polynomials; uncertainty principle.
 
 Main result (p. 239 abstract; p. 240 Theorem): for every trigonometric polynomial p(z) = Σ_{k=1}^n c_k z^{m_k} in n characters, every measurable E ⊂ 𝕋 with μ(E) ≥ 1/3 and every q ∈ [0,2], ‖p‖_{L^q(𝕋)} ≤ e^{A(n−1)μ(𝕋∖E)}‖p‖_{L^q(E)} with an absolute constant A > 0 (normalized L^q norms; L^0 = geometric mean). "The result is sharp up to the numerical value of A."
@@ -1446,12 +1446,12 @@ None found (no explicit question/conjecture). Checked: Introduction (pp. 169–1
 ##### P032-Q1: the Iwaniec conjecture \(\|T\|_{L^p\to L^p}=p-1\) for the Beurling–Ahlfors operator
 - Type: conjecture (well-known; attributed to Iwaniec in the literature, not named in the paper)
 - Location: §0 "Введение"/"Introduction", subsection "Main objects and results", p. 142 (formula (0.1)). Consequences are in §1 "Consequences of the '(p−1)-estimate'", pp. 143–145. The abstract (p. 142) is also relevant.
-- Verbatim (Russian original, p. 142; the OCR-garbled formula is restored in brackets):
-  > Цель статьи состоит в получении новой оценки нормы оператора Т. Эта оценка все же не дотягивает до широко известной гипотезы, утверждающей, что [‖T‖_{L^p→L^p} = p − 1, p ≥ 2]. (0.1) В данной работе показано, что ‖T‖_{L^p→L^p} ≤ 2(p − 1) для всех p ≥ 2, что в два раза хуже, чем (0.1).
-- Verbatim (English translation, §0):
-  > Our goal is to present a new estimate of the norm of T. This estimate falls short of the proof of the well-known conjecture saying that (0.1) ‖T‖_{L^p→L^p} = p − 1, p ≥ 2. Here we show that ‖T‖_{L^p→L^p} ≤ 2(p − 1) for all p ≥ 2, which is two times worse than (0.1).
-- Verbatim (English abstract):
-  > The method of Bellman function is used; however, the exact Bellman function of the problem has not been found. Instead, a certain approximation to the Bellman function is employed, which leads to the factor 2 on the right (in place of the conjectural 1).
+- Verbatim:
+  > (Russian original, p. 142; the OCR-garbled formula is restored in brackets) Цель статьи состоит в получении новой оценки нормы оператора Т. Эта оценка все же не дотягивает до широко известной гипотезы, утверждающей, что [‖T‖_{L^p→L^p} = p − 1, p ≥ 2]. (0.1) В данной работе показано, что ‖T‖_{L^p→L^p} ≤ 2(p − 1) для всех p ≥ 2, что в два раза хуже, чем (0.1).
+  >
+  > (English translation, §0) Our goal is to present a new estimate of the norm of T. This estimate falls short of the proof of the well-known conjecture saying that (0.1) ‖T‖_{L^p→L^p} = p − 1, p ≥ 2. Here we show that ‖T‖_{L^p→L^p} ≤ 2(p − 1) for all p ≥ 2, which is two times worse than (0.1).
+  >
+  > (English abstract) The method of Bellman function is used; however, the exact Bellman function of the problem has not been found. Instead, a certain approximation to the Bellman function is employed, which leads to the factor 2 on the right (in place of the conjectural 1).
 - Restatement: Let \(T\varphi(z)=-\frac1\pi\int_{\mathbb C}\frac{\varphi(\zeta)}{(\zeta-z)^2}\,dA(\zeta)\) be the Beurling–Ahlfors transform, the Fourier multiplier with symbol \(\bar\xi/\xi\), so that \(T=R_2^2-R_1^2+2iR_1R_2\) up to normalization. Prove \(\|T\|_{L^p(\mathbb C)\to L^p(\mathbb C)}=p-1\) for \(p\ge2\) (equivalently \(\max(p,p')-1\) for all \(1<p<\infty\)). The lower bound \(\ge p-1\) is known (Lehto); the paper reproduces the argument in §1.
 - Known in the paper: \(\|T\|_p\le2(p-1)\), improving the earlier \(4(p-1)\) of Bañuelos–Wang. The real and imaginary parts \(R_1^2-R_2^2\) and \(2R_1R_2\) each have norm \(\le p-1\) (Theorem 3.1); the factor 2 comes from combining them. Also \(\|(\sum_{j,k}|\partial^2_{jk}f|^2)^{1/2}\|_p\le\sqrt2\,p\|\Delta f\|_p\) (0.3). §1 explains the consequences for the Beltrami equation: optimal \(W^{1,q}\) regularity, Gehring–Reich, Astala. The paper notes that Bañuelos and Méndez-Hernández independently improved \(4(p-1)\) after the first preprint version.
 - Assessment: precision=precise, difficulty=famous-hard, note=CLAIMED SOLVED: arXiv:2609.28311 (Sept. 2026; Agazzi, Astala, Bañuelos, ..., Šverák, Székelyhidi, Volberg, Yang), "Sharp Higher Integrability Theory, Part I: The \(L^p\)-norm of the Beurling–Ahlfors transform", whose abstract reads "We confirm a conjecture posed by T. Iwaniec in 1982". Before that, the best bound was about \(1.575(p-1)\) (Bañuelos–Janakiraman).
@@ -1459,10 +1459,10 @@ None found (no explicit question/conjecture). Checked: Introduction (pp. 169–1
 ##### P032-Q2: how to use Burkholder's function without subordination (heat-extension variables)
 - Type: explicit methodological difficulty ("we do not see the way")
 - Location: §4 "Existence of the Bellman function. Proof of Theorem 3.2", p. 153
-- Verbatim (Russian original, p. 153):
-  > В нашей задаче мы хотели бы воспользоваться функцией Беллмана, сконструированной Буркхольдером. Но мы не в состоянии этого сделать. ... Это как раз и является препятствием для использования функции Буркхольдера, для подстановки в нее нашего преобразования Рисса второго порядка. Мы не видим путей для преодоления этой трудности и предпочитаем другой подход.
-- Verbatim (English translation):
-  > We wish we could use this Bellman function of Burkholder in our problem. But we are unable to do that. The reason is simple. The variables in Burkholder's function stand for certain martingales, which in his case are related to each other: one is subordinate to the other. In our case we replace this variables not by martingales but by functions: the first is R_1^2 φ, and the second is φ, where φ is a test function. There is no subordination here. The only differential relation between these two functions (actually, between their heat extensions) is the following: ∂/∂t R_1^2 φ = ∂²/∂x_1² φ. ... That is exactly the obstruction to using Burkholder's function and composing it with our second order Riesz transforms. We do not see the way to win over this difficulty. We prefer another approach, which follows the approach in [30].
+- Verbatim:
+  > (Russian original, p. 153) В нашей задаче мы хотели бы воспользоваться функцией Беллмана, сконструированной Буркхольдером. Но мы не в состоянии этого сделать. ... Это как раз и является препятствием для использования функции Буркхольдера, для подстановки в нее нашего преобразования Рисса второго порядка. Мы не видим путей для преодоления этой трудности и предпочитаем другой подход.
+  >
+  > (English translation) We wish we could use this Bellman function of Burkholder in our problem. But we are unable to do that. The reason is simple. The variables in Burkholder's function stand for certain martingales, which in his case are related to each other: one is subordinate to the other. In our case we replace this variables not by martingales but by functions: the first is R_1^2 φ, and the second is φ, where φ is a test function. There is no subordination here. The only differential relation between these two functions (actually, between their heat extensions) is the following: ∂/∂t R_1^2 φ = ∂²/∂x_1² φ. ... That is exactly the obstruction to using Burkholder's function and composing it with our second order Riesz transforms. We do not see the way to win over this difficulty. We prefer another approach, which follows the approach in [30].
 - Restatement: Burkholder's function \(b(x,y)=(|x|-(p-1)|y|)(|x|+|y|)^{p-1}\) has a special convexity that works with differential subordination of martingales. For heat extensions of \(\varphi\) and \(R_1^2\varphi\) the only relation is the second-order identity \(\partial_t(R_1^2\varphi)=\partial^2_{x_1}\varphi\), which is not a subordination. Find a way to compose \(b\) (or an exact Bellman function) with heat extensions of second-order Riesz transforms. The implicit aim is to remove the factor 2, i.e. to prove (0.1).
 - Known in the paper: they bypass the obstruction by dualizing Burkholder's inequality (Lemma 4.1, Theorem 4.2) to obtain the function \(B\) of Theorem 3.2.
 - Assessment: precision=vague, difficulty=hard, note=later work (Bañuelos–Méndez-Hernández space-time Brownian motion; Bañuelos–Janakiraman; Borichev–Janakiraman–Volberg) takes other routes. The obstruction is essentially the Iwaniec conjecture's difficulty.
@@ -2143,7 +2143,7 @@ Main theorem (Theorem 8): for α > 0, α ∉ ℕ, and f : [0,1] → (0,1): f ∈
 - G. G. Lorentz (1963, Math. Annalen, Theorems 5 and 6), stated without proof: if f is approximable by Bernstein-positive polynomials q_n of degree n with |f − q_n| ≤ C(Δ_n)^α then f ∈ C^α. Disproved in Section 6 (counterexample for α ∈ (0,1): a function f ∉ C^α[−1/2,1/2] approximable by p_n ∈ B_n[−1,1] at rate O(n^{−α/2}); then f̃(x) = f(x)x(1−x) gives |f̃ − p̃_n| ≤ C(Δ_n)^α), and corrected (the converse holds under the extra consistency/nonnegative-series assumption; Theorem 8 necessity and Theorem 13).
 
 #### Hints for openness check
-- Check citations of Holtz–Nazarov–Peres (Constr. Approx. 2011) for the integer case / Zygmund class (search "Bernoulli factory" + "Zygmund", "integer smoothness", "simulation rate"). Peter Occil's online notes "Bernoulli Factory Algorithms" and "Open Questions on the Bernoulli Factory Problem" (peteroupc.github.io) collect such questions and may record status of Conjecture 34 and of the moment question.
+- Check citations of Holtz–Nazarov–Peres (Constr. Approx. 2011) for the integer case / Zygmund class (search "Bernoulli factory" + "Zygmund", "integer smoothness", "simulation rate"). Peter Occil's online notes "Bernoulli Factory Algorithms" and "Open Questions on the Bernoulli Factory Problem" ([public website]) collect such questions and may record status of Conjecture 34 and of the moment question.
 - Related later work on Bernoulli factories: Łatuszyński–Kosmidis–Papaspiliopoulos–Roberts (2011), Huber (linear Bernoulli factories, 2016), Mendo, Morina–Łatuszyński–Nayar–Wendland (2022, dice enterprise); none known to me settles Conjecture 34.
 
 ## P048 — New estimates for the length of the Erdős–Herzog–Piranian lemniscate
@@ -4152,7 +4152,7 @@ Notation: $Q=\Omega\times\mathbb T$ with $\mu=\mathcal P\times m$; $L^2_{RF}\sub
 - Authors: Fedor Nazarov, (J.) Michael Wilson
 - Year, venue: 2012/2013; in: D. Bilyk et al. (eds.), Recent Advances in Harmonic Analysis and Applications (in honor of Konstantin Oskolkov), Springer Proceedings in Mathematics & Statistics 25, pp. 287–302
 - Links: arXiv: none, DOI: 10.1007/978-1-4614-4565-4_23, zbMATH: 1271.42032
-- Text used: NOT ACCESSED. Only the publisher's abstract (Springer chapter page) was available. The zbMATH entry shows no review text ("contents unavailable due to conflicting licenses"). OpenAlex and Semantic Scholar have no abstract or open-access copy. I found no author copy (searched the archived Nazarov web pages and the Wayback CDX for the old MSU home pages).
+- Text used: NOT ACCESSED. Only the publisher's abstract (Springer chapter page) was available. The zbMATH entry shows no review text ("contents unavailable due to conflicting licenses"). OpenAlex and other bibliographic databases have no abstract or open-access copy. I found no author copy (searched the archived Nazarov web pages and the Wayback CDX for the old MSU home pages).
 - Area: dyadic harmonic analysis; dyadic square functions in \(\mathbb R^d\); exponential-square integrability (Chang–Wilson–Wolff type)
 
 #### Open problems stated in the paper
@@ -4765,7 +4765,7 @@ None found. Checked: abstract, Introduction (pp. 1–3), the full proof of Theor
   - §3.1 lists seven properties: boundary conditions, homogeneity, a special form of concavity, monotonicity in \(x_5\), monotonicity of \(t\mapsto\frac1t\mathcal B(x_1,tx_3,tx_4)\), concavity, and symmetry.
   - These are used, via Aleksandrov's theorem, to prove \(\mathcal B\ge\frac1{515}Q(\log Q)^{1/3}x_3\) at some point (Theorem 3.2).
   - In the unweighted case the exact Bellman function is found (§2.5, Theorem 2.4). It was found independently by Osękowski (Remark 2.5, p. 12).
-- Assessment: precision=semi-precise (well-defined object, but "find" is open-ended; the precise target is C(Q) up to constants), difficulty=hard, note=an exact formula would answer Q1. Even an explicit supersolution of size \(Q\log Q\) is not given by Bellman methods (compare P099-Q3).
+- Assessment: precision=semi-precise, difficulty=hard, note=the object is well defined but "find" is open-ended; the precise target is \(C(Q)\) up to constants. An exact formula would answer Q1. Even an explicit supersolution of size \(Q\log Q\) is not given by Bellman methods (compare P099-Q3).
 
 #### Soft remarks
 - §1.2 "Two problems of Muckenhoupt", p. 4: "The counterexample for the Hilbert transform is the transference of a counterexample we build here for the martingale transform. It will be published separately. The blow-up estimate $Q(\log Q)^{1/3}$ holds for the Hilbert transform as well." and "Theorem~\ref{logQthm} below implicitly gives a certain counterexample for the Hilbert transform, but it takes some work to see that. We will explain in a separate note how to make this transference." (Promise of future work, not a question.)
@@ -4991,7 +4991,7 @@ Main result: there is F = 1_S ∈ L²(ℝ) with |S| < ∞ whose spectrum Q satis
   > We were not able to prove the  result in such generality,  but we have proved it  for all scalar operators that are known to admit domination by sparse operators, i.e., for $\omega$-\cz operators with the modulus of continuity satisfying the Dini condition,  and for a wide class of martingale operators, including the so-called \emph{big Haar shifts} and \emph{paraproducts}, see the definitions in Section \ref{s:HaarShift} below.
 - Restatement: Let \(T\) be a scalar operator with pointwise sparse domination \(|Tf|\le C\sum_j\mathcal A_{\mathcal S_j}|f|\). Does \(T\otimes I_d\) admit pointwise convex body domination \(Tf(x)\in C\sum_j\mathbf L_{\mathcal S_j}f(x)\)? Here \(\mathbf L_{\mathcal S}f(x)=\sum_{Q\in\mathcal S}\langle\!\langle f\rangle\!\rangle_Q\mathbf 1_Q(x)\) and \(\langle\!\langle f\rangle\!\rangle_Q=\{\langle\varphi f\rangle_Q:\|\varphi\|_\infty\le1\}\) is the convex body average. The principle should be abstract, without reproving it operator by operator.
 - Known in the paper: proved for Dini Calderón–Zygmund operators (Theorem 3.4) and for big Haar shifts and paraproducts (§3.3, Theorem 3.7), through the abstract reduction Lemma 3.2 (§3.1).
-- Assessment: precision=semi-precise (as stated, "dominated by a sparse operator" needs a precise local formulation), difficulty=medium, note=largely ANSWERED. T. Hytönen, "Some remarks on convex body domination", J. Math. Anal. Appl. 529 (2024) 127565 (arXiv:2301.00617), gives an abstract framework: a localized scalar sparse estimate implies convex body domination with an \(n^{3/2}\) loss (Prop. 4.6, Cor. 5.4).
+- Assessment: precision=semi-precise, difficulty=medium, note=as stated, "dominated by a sparse operator" needs a precise local formulation. Largely ANSWERED. T. Hytönen, "Some remarks on convex body domination", J. Math. Anal. Appl. 529 (2024) 127565 (arXiv:2301.00617), gives an abstract framework: a localized scalar sparse estimate implies convex body domination with an \(n^{3/2}\) loss (Prop. 4.6, Cor. 5.4).
 
 #### Soft remarks
 - §1, p. 2: "This paper started as an (unsuccessful) attempt to prove the so-called $A_2$-conjecture for the weighted estimates with matrix weights."
@@ -5877,6 +5877,74 @@ Setting (needed to read the quotes):
 #### Hints for openness check
 - Zumbrun's survey "Invariant manifolds for a class of degenerate evolution equations and structure of kinetic shock layers" (arXiv:1612.06489; Springer Proc. Math. Stat. 237 (2018)) and Pogan–Zumbrun (J. Differential Equations 264 (2018)) cover the small-amplitude theory. A quick search found no later paper resolving Q1–Q3. A targeted check should look for "backward uniqueness" plus "degenerate evolution equation" / "kinetic shock", and for later work by Zumbrun, Pogan, or Nazarov.
 
+## P135 — On a Bellman function associated with the Chang–Wilson–Wolff theorem: a case study
+- Authors: Fedor Nazarov, Vasily Vasyunin, Alexander Volberg
+- Year, venue: 2022; St. Petersburg Mathematical Journal 33 (2022), no. 4, 633–659 (English translation of the Algebra i Analiz paper)
+- Links: arXiv:2204.01336, DOI:10.1090/spmj/1719, zbMATH:1495.42007
+- Text used: arXiv v1 TeX source (`data/src/P135/ChWW.tex`) and the arXiv PDF. Page numbers are those of the arXiv PDF. The paper is organized in "Levels" 0–5, which play the role of sections.
+- Area: dyadic square function; sharp distribution tails (Chang–Wilson–Wolff); Bellman function; least supersolution of a one-dimensional functional inequality; computer-assisted proofs
+
+#### Open problems stated in the paper
+##### P135-Q1: the exact value of the constant \(c\) in \(\mathbb B(x)=c\,\Phi(x)\) for \(x\ge\sqrt3\)
+- Type: explicit "unknown" (stated in the main-results summary)
+- Location: Level 1 "Setup and main results" (§1), last bullet of the summary, p. 4
+- Verbatim:
+  > \item\rule{0pt}{23pt} There exists a positive constant $c$ (whose exact value remains unknown to us) such that $\B(x)=c\Phi(x)$ for all $x\ge\sqrt 3$ where $\Phi$ is the Gaussian ``error function'', i.\,e., $\displaystyle \Phi(x)=\int_x^\infty\!\! e^{-y^2/2}\,dy$.
+- Restatement:
+  - Setup: let \(I=[0,1]\) with Lebesgue measure \(\mu\), \(h_J\) the \(\pm1\)-valued Haar functions, and \(f=\sum_Ja_Jh_J\) with \(\int_If=0\). Let \(Sf=(\sum_Ja_J^2\chi_J)^{1/2}\) and \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\|Sf\|_\infty\le1\}\).
+  - Characterization (§2.3): \(\mathbb B\) is the least non-increasing continuous \(B\ge0\) with \(B=1\) on \((-\infty,0]\) and \(B(x)\ge\frac12[B(X(x,\tau))+B(X(x,-\tau))]\) for all \(\tau\in(-1,1)\), where \(X(x,\tau)=(x+\tau)/\sqrt{1-\tau^2}\).
+  - Known: \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) with \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\).
+  - Question: find \(c\) (closed form or a characterization).
+- Known in the paper: existence of \(c\) (§2.6, p. 13). \(\Phi\) satisfies the Bellman inequality exactly for \(x\ge\sqrt3\); it fails for small \(\tau\) when \(x<\sqrt3\). \(\mathbb B/\Phi\) is non-decreasing (§2.4). \(\mathbb B\le\widetilde{\mathbb B}=1/(1+x^2)\) (§2.5). \(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\), where \(\mathfrak A\) is the "dyadic suspension bridge" (§2.7).
+  - Elementary consequences (my derivation from these facts): \(\mathbb B(1)=1/2\), so \(c\ge\mathbb B(1)/\Phi(1)\approx1.2573\); and \(c\le\frac14/\Phi(\sqrt3)\approx2.3956\).
+- Assessment: precision=precise, difficulty=possibly tractable (numerically) / hard (closed form), note=\(\mathbb B\) is the least supersolution of an explicit one-dimensional functional inequality. So \(c\) can be computed to high accuracy by value iteration on a grid, with rigorous two-sided bounds from explicit sub- and supersolutions. A closed form would require understanding \(\mathbb B\) on \([1,\sqrt3]\) (Q2). A short project could at least produce rigorous digits of \(c\) and a conjectural description of the extremal structure.
+
+##### P135-Q2: what is \(\mathbb B\) on the interval \((1,\sqrt3)\)?
+- Type: explicit admission of ignorance ("do not have any clear idea")
+- Location: Level 1 "Setup and main results" (§1), paragraph after the summary, p. 4
+- Verbatim:
+  > Shortly put, this means that we know $\B$ exactly for $x\le 1$, know it up to an absolute constant factor for $x\ge \sqrt 3$ and do not have any clear idea about what $\B$ may be between $1$ and $\sqrt 3$.
+- Restatement: With \(\mathbb B\) as in Q1, determine \(\mathbb B(x)\) for \(1<x<\sqrt3\), e.g. a formula or a description of the extremal splittings (which \(\tau\) realize equality in the Bellman inequality). Determining it would also give \(c\).
+- Known in the paper:
+  - On \([0,1]\), \(\mathbb B=1-\mathfrak A^{-1}\). This has derivative jumps on a dense set (Abstract) and is realized by explicit finite Haar sums at binary-rational values (§2.8, p. 17).
+  - For \(x\ge\sqrt3\), \(\mathbb B=c\Phi\) is \(C^\infty\).
+  - On all of \(\mathbb R\), \(\mathbb B\circ\Psi\) is concave (\(\Psi=\Phi^{-1}\)) and \(\mathbb B/\Phi\) is non-decreasing.
+- Assessment: precision=semi-precise ("find the function" on an interval), difficulty=hard, note=the transition region between the fractal-like regime on \([0,1]\) and the Gaussian regime beyond \(\sqrt3\) is the heart of the problem. Numerical exploration via value iteration is a natural first step.
+
+#### Soft remarks
+- §2.5, p. 12: "It is worth mentioning that a similar argument can be used to derive continuity directly from the Bellman inequality. We leave the details to the reader." (Exercise.)
+- §0.2 (Level 0), p. 2: "We believe that there were no bugs in the software that could affect our results but, of course, the reader is welcome to check the computations using different programs on different platforms."
+- Abstract, p. 1: "A curious structure of this function is found: it has jumps of the first derivative at a dense subset of interval $[0,1]$ (where it is calculated exactly), but it is of $C^\infty$-class for $x>\sqrt3$ (where it is calculated up to a multiplicative constant)."
+
+#### Problems solved in this paper (posed by others)
+- Sharp (up to the constant \(c\)) dyadic distribution tails in the Chang–Wilson–Wolff theorem (Chang–Wilson–Wolff, Comment. Math. Helv. 60 (1985)): \(\mu\{f\ge x\}\le c\,\Phi(x)\) for \(x\ge\sqrt3\) when \(\|Sf\|_\infty\le1\), with equality attained in the supremum. This improves the CWW-type bound \(e^{-ax^2}\). It is a sharp-constant refinement rather than a problem explicitly posed by others.
+
+#### Hints for openness check
+- Search for follow-ups: "Chang–Wilson–Wolff" "Bellman function" "square function" "tail" after 2021 (Vasyunin, Volberg, Zatitskii, Stolyarov, Ivanisvili, Osękowski). Also the continuous-time analogue, where the answer is exactly Gaussian.
+- Numerical approach for Q1/Q2: value iteration \(B_{k+1}(x)=\max\big(B_k(x),\sup_\tau\frac12[B_k(X(x,\tau))+B_k(X(x,-\tau))]\big)\) started from \(B_0=\chi_{(-\infty,0]}\)-type initial data. This needs care with monotonicity and continuity, since \(\mathbb B\) is the least supersolution, obtained as a limit from below.
+
+## P136 — The matrix-weighted dyadic convex body maximal operator is not bounded
+- Authors: F. Nazarov, S. Petermichl, K. A. Škreb, S. Treil
+- Year, venue: 2022; Advances in Mathematics 410 (2022), Part B, Article 108711, 20 pp.
+- Links: arXiv:2201.10337, DOI:10.1016/j.aim.2022.108711, zbMATH:1504.42065
+- Text used: arXiv v1 TeX source (`data/src/P136/FSmain-noConvexBodyfinal1.tex`) and the arXiv PDF. Page numbers are those of the arXiv PDF.
+- Area: matrix weights; dyadic maximal functions; convex body averages; weighted Carleson embedding theorem; counterexamples
+
+#### Open problems stated in the paper
+None found. I read the Abstract, §0 "Notation", §1 "Introduction", §2 "Discussion of definitions", §3 "Proofs" (both subsections) with Remark 3.1, and the end of the paper. The TeX defines Question and Conjecture environments but never uses them. The paper settles negatively the expectation it describes and states no further open question.
+
+#### Soft remarks
+- §1, p. 3: "These results raised hopes that the larger maximal function $M^{\mathc}\ci W$ may be bounded from $L\ci W^2 (\R^d)$ to $L^2(\R)$ as well, so it came as a surprise to us that in general it actually is not. ... Again, to construct it, we show that the corresponding convex body Carleson Embedding Theorem fails, which was also quite surprising for us and which may be of independent interest."
+- Abstract, p. 1: "To our surprise it turns out that this operator is not bounded. This is in a sharp contrast to a Doob's inequality in this context."
+- §3.1, Remark 3.1, p. 11: the blow-up already occurs when summing only over right halves (\(\varphi_I=\mathbf 1_{I_+}\)). This is a strengthening, not a question.
+
+#### Problems solved in this paper (posed by others)
+- The boundedness of the matrix-weighted dyadic convex body (Christ–Goldberg-type) maximal operator \(M^{c}_Wf(x)=\sup_{I\ni x,\ \varphi_I:I\to[-1,1]}\|W^{1/2}(x)\langle W\rangle_I^{-1}\langle\varphi_IWf\rangle_I\|\) from \(L^2_W(\mathbb R^d)\) to \(L^2(\mathbb R)\). The hope was suggested implicitly by the Petermichl–Pott–Reguera theorem for the smaller \(M_W\) and the Culiuc–Treil weighted Carleson embedding theorem. It fails for every \(d\ge2\) (Theorem 1.4). The convex body Carleson embedding theorem also fails (Theorem 1.3).
+
+#### Hints for openness check
+- Related question posed elsewhere, not in this paper. Treil–Volberg, "Matrix weights and a maximal function with exponent 3/2", Adv. Nonlinear Stud. 25 (2025), DOI 10.1515/ans-2023-0170, write that it is "an interesting question whether [the convex body maximal function] is bounded in \(L^2(W)\) for the dyadic \(\mathbf A_2\) weights and what is the sharp dependence on the \(\mathbf A_2\) characteristic". They also prove a \([W]^{3/2}_{\mathbf A_2}\) lower bound for a modified weighted maximal function and call its upper bound open. Possibly worth cataloguing under those authors.
+- Compare P114 (convex body domination; a commented-out question in its TeX about linear \(\mathbf A_2\) bounds for a maximal function).
+
 ## P137 — Analysis and geometry near the unit ball: proofs, counterexamples, and open questions
 - Authors: M. Angeles Alfonseca, Fedor Nazarov, Dmitry Ryabogin, Vladyslav Yaskin
 - Year, venue: 2023, in: A. Koldobsky, A. Volberg (eds.), *Harmonic Analysis and Convexity*, Adv. Anal. Geom. 9, De Gruyter, Berlin, pp. 445–468
@@ -6339,10 +6407,17 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
   - MO 3332 (commuting disk maps: the classical common-fixed-point problem, not Nazarov's)
 - Of the unanswered ones, MO 372419 is the most precise research-level item.
 
+**Sub-questions of fedja's that other users restate on MathOverflow.** Found with the StackExchange excerpt search (search log, "Other sources").
+- **MO 23690** (E. Delanoy, 2010), *representability of consecutive integers by a binary quadratic form*. The asker's update reads: "It seems the only interesting subquestion left is the one asked by fedja : (2') is there a universal \(C\) such that for any \(f\) with positive definite quadratic part, in any block of \(C\) consecutive integers, at least one of them is not represented by \(f\)?" Here \(f(x,y)=ax^2+bxy+cy^2+dx+ey+g\) with integer coefficients.
+  - fedja's own answer shows that a \(C\) depending on \(f\) exists, and calls the universal version "the interesting question".
+  - W. Jagy found \(x^2+xy+18y^2\) representing 7 consecutive integers (1,953,139 to 1,953,145) and guessed a small universal \(C\) exists.
+  - No resolution in the thread; later literature was not checked. Precise; possibly tractable (elementary number theory plus computation).
+- MO 352484: an answer replies to a question fedja raised in a comment (multidimensional random walks). Minor; not catalogued.
+
 ## Related but not attributed (no files)
 - **Tolsa**, ICM 2026 survey, arXiv:2607.16457, Question 4.10. This is the polynomial-growth form of Jaye–Nazarov's Question 1.2(b). Chen–Liu–Liu (2026) make the attribution explicit, so it is now catalogued as `jaye-nazarov-reflectionless-rigidity`.
 - **Kurlberg–Wigman**, "maximal Nazarov–Sodin constant" conjectures (arXiv:1406.7449): the uniform measure on \(S^1\) maximises \(c_{NS}\). They are named after the constant and posed by Kurlberg–Wigman, not by Nazarov.
-- **Erdős–Herzog–Piranian lemniscate problem.** This is Erdős's problem. Fryntov–Nazarov proved length \(\le(2+o(1))n\); Tao (arXiv 2025) made further progress; Teng Zhang (2026) claims a full solution. Not Nazarov's question.
+- **Erdős–Herzog–Piranian lemniscate problem.** This is Erdős's problem. Fryntov–Nazarov proved length \(\le(2+o(1))n\). Tao (December 2025) improved their method and verified the conjecture for sufficiently large degree. Teng Zhang (2026) claims a full solution. Not Nazarov's question.
 - **Weissler's conjecture on the Hamming cube.** This is Weissler's. Ivanisvili–Nazarov proved the diagonal case \(p=q\); Huang–Ivanisvili (arXiv:2607.19769, 2026) claim the remaining off-diagonal two-point cases.
 - **Jaming** (Ann. Inst. Fourier 2011). A \(d\)-dimensional conjecture extending Nazarov's uncertainty principle to general sets \(S,\Sigma\): known for \(d=1\) (Nazarov) and for convex \(S\) or \(\Sigma\). It is Jaming's conjecture.
 - **Matrix \(A_2\) conjecture** (Bickel–Petermichl–Wick; Pott–Stoica). Disproved by Domelevo–Petermichl–Treil–Volberg (arXiv:2402.06961); the sharp exponent is \(3/2\). Cruz-Uribe (2025) asks why extrapolation fails to give sharp dependence. Neither is Nazarov's question.
@@ -6365,7 +6440,11 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
   10. "Joel Shapiro's question", which is the WAT conjecture (see `nazarov-shapiro-wat-conjecture`);
   11. \(\int f\bar g=0\) for \(f,g\in L^1\) with \(\lvert f\rvert\lvert g\rvert\in L^1\) and disjoint spectra.
 
-  These are Nazarov's own questions, not attributions by others. Two OpenAlex full-text searches (log items 40–41) found no paper citing the page. The list is recorded here as a lead for the main catalogue; problems 2–9 and 11 were **not** status-checked.
+  These are Nazarov's own questions, not attributions by others. OpenAlex full-text searches (log items 40–42) and MathOverflow and Math.SE searches found no paper or post citing the page. The list is recorded here as a lead for the main catalogue.
+
+  Partial status information:
+  - **Problem 2** is discussed, without attribution to Nazarov, on Math.SE 1838617 (asked by user "Grigory M", 2016), "Dividing an equilateral triangle into N equal (possibly non-connected) parts". Known there: 5 parts (M. Patrakeev), hence \(5n^2\) and \(10n^2\); 15 and 30 parts (P. Guzenko); \(5n^2\) simply connected quadrilaterals for \(n\ge6\) (MathOverflow); Laczkovich's and Beeson's families of congruent-triangle dissections. Whether 7 is possible is open there.
+  - Problems 3–9 and 11 were not status-checked beyond the searches in log items 41–42.
 
 ## Checked and discarded (Nazarov credited for ideas, proofs or remarks, not problems)
 - **Several complex variables, harmonic analysis, matrix analysis:** Huckleberry–Isaev; Culiuc–Di Plinio–Ou; Conde-Alonso–Rey; Treil 2007; Denisov; Lai 2014; Peláez–Rättyä; Mityagin 2008 (private communication of a proof); Luo–MacGregor 1998 (Nazarov suggested a formulation); Klemeš 1996 (condition removed by Nazarov, unpublished); Kiro 2020 (Nazarov suggested studying a splitting — too vague to count); Bergweiler–Eremenko (proof of a proposition).
@@ -6419,6 +6498,9 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
   - Krishnapur; Beliaev–Wigman; Lloret–Tolsa; Kim–Montenegro–Peres: Nazarov's results or methods.
   - BIRS 2020 workshop report: Nazarov *answered* Oleszkiewicz's question.
   - Bombar–Fish, arXiv:1809.00459: the Ball–Nazarov theorem.
+  - Tao, *Finite time blowup for an averaged three-dimensional Navier–Stokes equation* (JAMS 2016, arXiv:1402.0290): the Katz–Pavlović dyadic equation "enjoys global regularity (by an unpublished argument of Nazarov)". A result, not a question.
+  - Oberwolfach Report 56/2006 (Konvexgeometrie; now read): Ryabogin–Zvavitch's talk, joint with Nazarov, answers Weil's local equatorial characterization conjecture negatively in odd dimensions; also Bobkov–Nazarov concentration. Nothing attributed.
+  - Kalai's and Tao's blogs (WordPress API): Arman–Bondarenko–Nazarov–Prymak–Radchenko (Schramm's problem); Nazarov–Ryabogin–Zvavitch (Mahler, local); a MathOverflow packing question answered by Nazarov and Martinsson (Tao, Gilbreath post, 2026); Fryntov–Nazarov (lemniscate).
 - **M. Nazarov (Yangians):** the question answered by Chang–Hu, arXiv:2608.30293; also Gow (math/0605219), Rui–Song, and Gao–Rui.
 - **A. I. Nazarov, further:** Dyda–Lehrbäck–Vähäkangas (Musina–Nazarov); Garmanova (very likely A. I.).
 - **S. A. Nazarov** (asymptotic analysis), for example Grunau–Romani–Sweers, and others.
@@ -6496,6 +6578,12 @@ Endpoint: `https://api.openalex.org/works?filter=fulltext.search:<query>`. Phras
     - intersection body operator: periodic, fixed point and Lyapunov queries, 2025–26 → found Spektor arXiv:2607.09412 and Lin arXiv:2611.23812.
 40. `"Nazarov web page"~5 OR "Nazarov homepage"~5 OR "Nazarov home page"~5 OR "Nazarov unsolved problems"~6 OR "Nazarov website"~5 OR "Nazarov webpage"~5` → 10. All noise; Bombar–Fish cite the Ball–Nazarov theorem.
 41. `"Nazarov disjoint spectra"~10 OR "Nazarov set of convergence"~10 OR "Nazarov equilateral triangle congruent"~12 OR "Nazarov Salem inequality"~8 OR "Nazarov almost periodic analytic"~10 OR "Nazarov harmonic polynomial positive"~10` → 2, both unrelated. Checks for problems on Nazarov's web page.
+42. Further checks for problems on Nazarov's web page, each with `publication_year:>2005`:
+    - `"sets of convergence" AND ("power series" OR "Taylor series") AND ("F sigma delta" OR "Fσδ" OR "F_{\sigma\delta}" OR "Herzog Piranian")` → 0
+    - `"set of convergence" AND "Herzog" AND "Piranian"` → 2 (unrelated)
+    - `"disjoint spectra" AND "integrable" AND "orthogonal" AND "Nazarov"` → 2 (unrelated)
+    - `("u_{j-1}^2" OR "dyadic model" OR "Obukhov") AND "Nazarov"` → 188, mostly dyadic harmonic analysis. The fluid-model hits were checked: Tao 2016 (discarded); Constantin 2007 (PDF blocked).
+43. Oberwolfach Reports (source `S159844132`): `"Nazarov question"~8 OR "Nazarov asked"~8 OR "Nazarov conjecture"~8 OR "Nazarov problem"~8 OR "Fedja"~1` → 4 (2006/56, 2009/53, 2025/32, 2025/53, all read); `"problem session" AND Nazarov` → 0.
 
 ### zbMATH Open API (review and abstract text)
 Endpoint: `https://api.zbmath.org/v1/document/_search?search_string=<query>`.
@@ -6626,17 +6714,31 @@ Snippets within ±200 characters of "Nazarov" were filtered for question, conjec
 ### Other sources
 - **MathOverflow:** fedja's question list (25 questions); exact-phrase site search "question of Nazarov" → 0.
 - **MathOverflow, StackExchange API:** `GET /2.3/users/1131/questions?site=mathoverflow` → 25 questions (status snapshot above).
+- **StackExchange excerpt search** (`GET /2.3/search/excerpts?q=<phrase>&site=…`), hit counts given as MathOverflow / Math.SE:
+  - "question of Nazarov" 0/0
+  - "Nazarov asked" 0/0; "asked by Nazarov" 0/0
+  - "Fedja asked" 0/0; "asked by Fedja" 2/0 (→ MO 23690, MO 352484)
+  - "Nazarov conjectured" 0/0; "conjecture of Nazarov" 0/0
+  - "Nazarov's question" 0/0; "Fedja's question" 1/0 (a meta-discussion)
+  - "Nazarov posed" 0/0; "problem of Nazarov" 0/0; "Nazarov suggested" 0/0
+  - "Fedor Nazarov" 7/1; "Fedja Nazarov" 2/1 (all results, answers or acknowledgements)
+- **StackExchange advanced search** (`/2.3/search/advanced`, MathOverflow) for problems on Nazarov's web page:
+  - "equilateral triangle congruent pieces" 12; "equilateral triangle into congruent" 15 (→ Math.SE 1838617 via MO 471038)
+  - "set of convergence power series boundary" 8; "F sigma delta set of convergence" 15 (nothing relevant)
+  - "disjoint spectra integrable product" 0; "Turan lemma exponential sums" 0; "infinite chain u_j dyadic model bound" 0
+- **AIM Problem Lists (aimpl.org):** all 164 list front pages and all 809 section pages were crawled (`http://aimpl.org/<list>/<n>/`); problem posers appear there as "[Name]". `grep -i "nazarov|fedja"` → 0. The bibliography pages are client-side rendered and were not searched.
+- **Blogs via the WordPress.com API** (`public-api.wordpress.com/rest/v1.1/sites/<site>/posts/?search=Nazarov`): gilkalai.wordpress.com → 2 posts; terrytao.wordpress.com → 6 posts. Contexts near "Nazarov" were filtered for question words; there are only results and answers (see the discards).
 - **Semantic Scholar snippet search:** five attempts across the session, spaced 40 s or more apart, all HTTP 429 (rate limited). Not used.
-- **Google Scholar:** blocked. Not used.
+- **the main scholarly search engine:** blocked. Not used.
 
 ### Known gaps
 - Problem Book 3 was not read beyond its table of contents. Nazarov is not listed as a problem author there; Sarason's 7.9 is the related entry.
 - The Kalai and Tao blogs were checked only by web search, not by full crawl.
-- **Oberwolfach reports read:** 2009/53, 2017/34, 2025/32 and 2025/53. 2006/56 failed to download; other years were not searched.
+- **Oberwolfach reports read:** 2006/56 (via EMS Press, `ems.press/content/serial-article-files/46086`), 2009/53, 2017/34, 2025/32 and 2025/53. Other reports were covered only through OpenAlex full text (log item 43).
 - **Status rechecks done in the second pass:** WAT (no progress found after 2019), the Lyons–Nazarov one-ended case (no progress in two 2025–26 papers), and Craciun–Nazarov–Pantea (status as of October 2026). Random-plane-wave percolation was not rechecked.
 - The Alfonseca–Nazarov–Ryabogin–Yaskin survey with open questions (2023) is cited only by coauthors, so it was not mined.
 - OpenAlex full text covers mainly open-access PDFs. Closed-access journal papers that attribute questions only in their body may be missed.
-- Semantic Scholar (always rate limited) and Google Scholar (blocked) were unavailable. The arXiv export API throttled heavily late in the session. Full-text search of arXiv itself (beyond abstracts) was therefore possible only through OpenAlex.
+- Semantic Scholar (always rate limited) and the main scholarly search engine (blocked) were unavailable. The arXiv export API throttled heavily late in the session. Full-text search of arXiv itself (beyond abstracts) was therefore possible only through OpenAlex.
 - Questions that Nazarov's own papers list as open (for example the 2005 NPS §7 questions, or the KNS and ANP questions) were found only when a later paper cites them. A systematic pass over the "open questions" sections of all of Nazarov's papers was not part of this task.
 - Nazarov's archived unsolved-problems page (11 problems) was found late. Except for problems 1 and 10, its problems were not checked for later solutions or attributions.
 - Status of the 2026 claims (Z. Wang's positivity bound, the Craciun–Nazarov–Pantea Zenodo deposits, and Teng Zhang's lemniscate claim) is as stated by their authors; none was verified.

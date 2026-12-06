@@ -26,9 +26,9 @@ Today is Dec 6, 2026.
       (Try both `.../web/2022/...` and `.../web/2019/...`; use `curl -sL`.)
   (b) mathnet.ru (Algebra i Analiz, Zap. Nauchn. Sem. LOMI/POMI, Mat. Zametki, Funkts. Anal. often have free PDFs).
   (c) Publisher open-access pages, coauthors' homepages, CORE/CiteSeerX/Semantic Scholar PDFs, conference proceedings online,
-      Google Books; the same paper on arXiv under a different title.
+      a web search engine Books; the same paper on arXiv under a different title.
   (d) Shell `curl` works for PDFs (save to `data/pdf/<Pid>.pdf`, convert with `pdftotext -layout`); the WebFetch tool returns HTML
-      pages as markdown; the WebSearch tool searches the web. Google Scholar is blocked.
+      pages as markdown; the WebSearch tool searches the web. the main scholarly search engine is blocked.
   If you truly cannot access the text, record what the abstract / zbMATH review (`https://zbmath.org/?q=an:<zbl>`) says and
   mark the entry `Text used: NOT ACCESSED`.
 

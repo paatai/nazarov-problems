@@ -28,7 +28,7 @@ For each candidate decide, with evidence, one of:
 4. The WebSearch tool (several phrasings, including the problem name and "solved", "answer", "counterexample", "resolve").
 5. MathOverflow / math.stackexchange search pages; Tao's and Kalai's blogs when relevant; surveys and ICM proceedings in the area.
 6. zbMATH Open API (`https://api.zbmath.org/v1/document/_search?search_string=...`) for reviews.
-Google Scholar is blocked. Semantic Scholar API is rate limited (sleep between calls).
+the main scholarly search engine is blocked. Semantic Scholar API is rate limited (sleep between calls).
 
 Do not stop at the first hit: a problem is SOLVED only if a paper actually proves the stated claim (check hypotheses match:
 same setting, same quantifiers, same exponent). Note weaker or related results under PARTIALLY SOLVED.
