@@ -12,3 +12,4 @@ corner test r=22: 2 survivors: [1106, 1185]
 [model] s=11 n=11 mode=unit units=121 piece size=11 |G'|=3246 (0.3s)
 [solve] vars=252407 clauses=978452 solver=cadical195
 [solve] result=False time=389.4s
+[note] the tilted run T_(5,3), n=7 (first lines above) was stopped by hand while building the SAT encoding (15582 faces, |G'|=1500): unresolved.

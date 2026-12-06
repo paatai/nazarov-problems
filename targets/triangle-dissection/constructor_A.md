@@ -56,7 +56,7 @@ isometry) are rejected.
 | $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | DRAT proof VERIFIED; independent encoding UNSAT (Section 7) |
 | $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT proof VERIFIED (Section 7) |
-| $F_{\rm unit}(11,11)$ | 121 cells | 11 | UNSAT | 389 s | solver only |
+| $F_{\rm unit}(11,11)$ | 121 cells | 11 | UNSAT | 389 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm bary}(11,66)$ | 726 tiles | 11 | see below | | |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
@@ -145,6 +145,7 @@ records the md5 of the CNF, so a referee can regenerate and re-check. Status:
 | $F_{\rm bary}(7,7)$ | UNSAT, 267 s | 174 MB | VERIFIED (373 s) |
 | $F_{\rm bary}(7,14)$ | UNSAT, 610 s | 384 MB | VERIFIED (988 s) |
 | $F_{\rm bary}(7,21)$ | UNSAT, 522 s | 342 MB | VERIFIED (1060 s) |
+| $F_{\rm unit}(11,11)$ | UNSAT, 353 s | 376 MB | VERIFIED (798 s) |
 
 A DRAT certificate certifies the CNF, not the encoding; the encoding is covered by Lemma 2.1 and by (ii).
 
@@ -273,7 +274,7 @@ exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
 1. Side 7, all grid families [proved, computer, DRAT-certified]: $F_{\rm unit}(7,7)=\emptyset$ and
    $F_{\rm bary}(7,n)=\emptyset$ for $n=7,14,21,42$ (every divisor of 294 with squarefree part outside
    $\{1,2,3,5,6,10,15,30\}$). $n=7$ is also confirmed by an independent encoding and solver.
-2. Side 11 [proved, computer]: $F_{\rm unit}(11,11)=\emptyset$, and no mirror-symmetric dissection in
+2. Side 11 [proved, computer]: $F_{\rm unit}(11,11)=\emptyset$ (DRAT-certified), and no mirror-symmetric dissection in
    $F_{\rm bary}(11,11)$. $F_{\rm bary}(11,66)$ (the analogue of Guzenko's 30): see Section 4.
 3. Side 14, $n=7$, barycentric grid: no $120^\circ$-symmetric (orbit type $1+3+3$) and no mirror-symmetric dissection
    [proved, computer].

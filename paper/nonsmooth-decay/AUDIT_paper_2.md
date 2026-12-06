@@ -331,3 +331,126 @@ All arguments below were re-derived; none has a gap.
   - The only genuine hit is the mandated acknowledgment line: `main.tex` l. 781, once, as the last line before the bibliography, and once in the PDF text.
   - All other hits are false positives ("Mathematical").
   - The code and its outputs contain no such names.
+
+## Re-review
+
+**What was re-checked.**
+- The revised `main.tex` (832 lines, md5 68ca4122fd25ad3848c0b86faa0cfdbf), the revised `main.pdf` (19 pages, md5 1e74e85c9ec6d5caf5ae2647f231c9cd), `REVISIONS.md` and `code/`.
+- I compared the source word by word with the version audited above (md5 5c1e51d9…). There are 22 changed passages, and I checked each one in context.
+- `REVISIONS.md` also lists changes made at the request of the other audit. I checked those passages on their merits, without reading that audit.
+- Line numbers below refer to the revised `main.tex`.
+
+### Re-review verdict: **PASS**
+
+The required change is made exactly as requested. Each optional item I raised is either resolved or declined for an acceptable reason. None of the changed passages introduces an error. One optional wording point remains (S1 below); it affects no statement or proof.
+
+### R.1 Required change R1 ([PZ2])
+
+- The entry (l. 818–819) now ends: "J. Math. Anal. Appl. **475** (2019), no. 1, 190–202; arXiv:1701.04443."
+- The title is unchanged and matches the published one. The arXiv number is kept.
+- The locator [PZ2, §1] (l. 170 and l. 570) is unchanged and correct.
+- The md5 sums in `STATUS.md` are updated.
+
+**Resolved.**
+
+### R.2 My optional items
+
+- **O1, Remark 3.4(a) (l. 386).**
+  - The text now reads: "…the same properties, with the times in (iv) and (v) restricted to $[0,\infty)$, that is, with $0<h\le\min\{\frac12,t_0\}$ in (iv) and $t\ge0$ in (v)."
+  - This is what was needed. The shifted curve $x(\cdot+1-t_0)$ is a solution on $[0,\infty)$, and the increment and derivative estimates are unchanged by the shift. **Resolved.**
+- **O2, "known in substance" (l. 150, 172, 570).**
+  - Adopted at all three places:
+    - l. 150 separates the bound for fixed $A$ [PZ1, PZ2, Z1] from its uniformity in $A$, which comes from the proof of Lemma 8.2;
+    - l. 172 says "known in substance";
+    - l. 570 begins "Lemma 8.2 is known in substance" and adds "The uniformity in $A$ and the dependence of the bound on $p$ are not stated there; they follow from the proof below."
+  - My clause about the operator-valued Mikhlin theorem was not added, because the paper neither states nor cites that theorem. That is a reasonable choice, and the text is accurate without it. **Resolved.**
+- **O3, "small first derivative" (§12, l. 776; also l. 154).**
+  - The vague phrase is gone. The item "Intermediate regularity" now:
+    - states the hypotheses of [NZ, Remark 1.4] for $r=2$ precisely ($\mathcal G\in C^2$, $\mathcal G(0)=0$, $\sup\|D\mathcal G\|\le\frac14$, $\sup\|D^2\mathcal G\|<\infty$);
+    - says that the remark is stated without a separate proof;
+    - makes the conclusion conditional ("granting it").
+  - The question itself is now well posed and consistent. A $C^2$ map with $\sup\|D\mathcal G\|\le\frac14$ and bounded $D^2\mathcal G$ has $D\mathcal G$ globally $\alpha$-Hölder for every $\alpha\in(0,1]$. So these maps belong to the class the question asks about, and they are exactly the maps for which the answer is negative, granting Remark 1.4.
+  - "For $\mathcal G\in C^1$ such solutions exist" is Corollary 10.3.
+  - At l. 154, "a $C^1$ nonlinearity with $\mathcal G(0)=0$ and $\sup\|D\mathcal G\|\le\frac14$ gives $H^1_{\mathrm{loc}}$ solutions (Lemma 2.9)" is correct, because such a $\mathcal G$ is $\frac14$-Lipschitz by the mean value inequality. **Resolved.**
+- **O4, `code/check_thmB.py`.**
+  - Two lines changed:
+    - the docstring now has $\|x(t)\|\le\frac87a\,e^{-3t/4}\le\varepsilon\,e^{-3t/4}$;
+    - the printed label is "(proved bound (8/7) a = 0.5714)".
+  - Both agree with Lemma 4.2 and Theorem B(ii), since $\frac87a=\frac47\varepsilon$, and with §7.
+  - I reran the script on one core in `/tmp`.
+    - The output is byte-identical to the new `check_thmB_output.txt`.
+    - It differs from my first-audit rerun only in the four label lines.
+  - The numbers still match §7:
+    - chord ratios 0.132612 and 0.528668 in case (P), and 0.074829 and 0.308259 in case (N);
+    - residual at most $2.45\cdot10^{-9}$ (the paper says "at most $2.5\cdot10^{-9}$");
+    - $\max_t\|x(t)\|e^{3t/4}=0.500000<0.5714$.
+  - I also reran the unchanged `check_thmA.py`, `check_thmC.py`, `check_power.py` and `constants.py`. Their outputs are byte-identical to the shipped ones. **Resolved.**
+- **O5, [NZ, Remark 1.2] (l. 289, with a pointer at l. 127).**
+  - I checked this against the NZ source (`data/src/P134/main.tex` l. 466–476). The remark says that the bound $\frac14$ on $\sup\|D_x\mathcal G\|$ can be weakened to $\gamma$ "for $\gamma<1$, with essentially no change in the arguments". Its footnote only sketches the change.
+  - The paper's paraphrase is accurate, and the paper keeps Lemma 2.9 at $\gamma\le\frac14$. The pointer at l. 127 claims nothing new. **Resolved.**
+- **O6, why [JZ] is used.** Not adopted. The writer's reason is acceptable: the paper uses [JZ, Theorem 34] as stated, and nothing in the argument depends on the history of the earlier proof. No change is needed.
+
+### R.3 The other changed passages
+
+I checked each passage for correctness; none introduces an error.
+
+- **Abstract (l. 44) and MSC (l. 40).**
+  - The question of [NZ] asks for backward extensions of the [PZ1] manifold, which consists of solutions of the bilinear model. So the new last sentence of the abstract is accurate, including the attribution of the model to Pogan and Zumbrun.
+  - 42A45 (multipliers in one variable) fits multipliers on $\mathbb R$ better than 42B15 did.
+- **§1.1, l. 62 and l. 68.**
+  - For $\mathcal G(x)=B(x,x)$ we have $\mathcal G(0)=0$, and $D^2\mathcal G(z)(h,k)=B(h,k)+B(k,h)$ does not depend on $z$. Also $D^l\mathcal G=0$ for $l\ge3$, and $\|D\mathcal G(z)\|\le2\|B\|\|z\|$. So only the bound on $D\mathcal G$ in (1.2) is local, as l. 62 now says.
+  - l. 68: the map $z\mapsto D\mathcal G(z)$ is linear, so $\sup_z\|D\mathcal G(z)\|\le\frac14$ forces $D\mathcal G\equiv0$, and hence $\mathcal G(x)=\frac12D\mathcal G(x)x\equiv0$.
+  - The stated consequence is correct: [NZ, Theorem 1.3] covers the solutions of small supremum norm (by cut-off, [NZ, Remark 1.1]), not all bounded solutions.
+- **§1.1, l. 78.**
+  - "Not small in $H^1$" now matches the quotation.
+  - The scaling $\mathcal G_\lambda(u)=\lambda\mathcal G(u/\lambda)$ has $D\mathcal G_\lambda(u)=D\mathcal G(u/\lambda)$ and $D^l\mathcal G_\lambda(u)=\lambda^{1-l}D^l\mathcal G(u/\lambda)$, so it preserves (1.2).
+  - For $\mathcal G=B(x,x)$ the scaling replaces $B$ by $B/\lambda$, so $1/\|B\|$ is indeed the natural scale.
+- **§1.2, l. 127, and §1.5, l. 172: attribution of Proposition D.** This matches [Iv1]:
+  - the proof of [Iv1, Proposition 6.1] uses the decomposition $\ker A\oplus\operatorname{Ran}A$ with the contraction $\psi$ (`paper/backward-uniqueness/main.tex` l. 657–665);
+  - the proof of [Iv1, Proposition 6.2] uses the energy $\langle Ae,e\rangle$ through [NZ, Lemma 2.3] (l. 672–682).
+- **§1.5, l. 170: [Iv2].** This matches [Iv2, Theorem A] (`paper/smooth-backward-uniqueness/main.tex` l. 88–101) exactly:
+  - $\mathcal G\in C^\infty$ satisfies (1.2);
+  - there is a closed ball that contains $x(t)$ for almost every $t>0$;
+  - the Cauchy estimates hold on that ball for $l\ge2$;
+  - the conclusion is real-analyticity on $(0,\infty)$.
+- **§1.5, l. 170: $L^p$ statement.**
+  - "In general not for $p=1$ or $p=\infty$" is correct.
+  - [PZ1, Example 4.7] gives the failure for $p=\infty$: it uses $\Gamma=-\operatorname{diag}(e^{-n})$ on $\ell^2$ and shows that $L^2\cap L^\infty$ is not mapped into $L^\infty$ (PZ1 v2 source l. 1570–1600).
+  - The duality step for $p=1$ is correct:
+    - if $T_A$ were bounded on $L^1$, then $T_A^*=T_{-A}$ would be bounded on $L^\infty$, since $L^1\cap L^2$ is norming for $L^\infty$;
+    - $T_{-A}=RT_AR$ with $Ru(t)=u(-t)$, because $m_A(-\omega)=m_{-A}(\omega)$;
+    - so $T_A$ would be bounded on $L^\infty$, a contradiction.
+- **After Lemma 2.2, l. 204: "$g(t)\to0$ is automatic".** I re-derived this.
+  - By the chord condition and $x(t)\to0$, $(g(t))$ is Cauchy, so $g(t)\to g_\infty$.
+  - Then $(Ax)'(t)\to g_\infty$, so $\langle Ax(t),g_\infty\rangle\ge\frac12\|g_\infty\|^2t-C$ for large $t$.
+  - Since $Ax(t)\to0$, this gives $g_\infty=0$. Correct.
+- **§8, l. 556, 561, 564 and 588.**
+  - The $L^2$ bound of Theorem 8.1 is renamed $N_0$ everywhere: in the statement, in its conclusion, in the paragraph after it, and as $N_0=1$ in the proof of Lemma 8.2.
+  - $A_0$ now occurs only in §4, as the restriction of $A$. Consistent.
+- **§8, l. 570.** Correct, apart from the scoping point in S1.
+- **§12, "The bilinear model" (l. 774).**
+  - With $\mathcal G\equiv0$ and $A$ as in Theorem A, $x(t)=Me^{-t}e_0$ solves $(Ax)'=-x$, and $\|x\|_{H^1(0,\infty)}=(M^2/2+M^2/2)^{1/2}=M$.
+  - Together with scale invariance, this shows that the question for the class (1.2) as a whole is trivial, as the item says.
+  - The former item "Large solutions" is merged into this one, and no reference to it remains.
+
+### R.4 Compilation, metadata, writing rule
+
+- **Compilation.**
+  - I ran pdflatex three times in `/tmp/aud2/build2`. The log has no errors, warnings, overfull or underfull boxes, or undefined references. The PDF has 19 pages.
+  - The text of my PDF is identical to that of the shipped `main.pdf`.
+  - The md5 sums of `main.tex`, `main.pdf`, `code/check_thmB.py` and `code/check_thmB_output.txt` match `STATUS.md` and `REVISIONS.md`.
+- **Numbering.** All 65 labels carry the same numbers as in the audited version, so the statement numbers used in this report remain valid.
+- **Metadata and author line.**
+  - The title is as in the paper and the Author is `Curated by Paata Ivanisvili`. Creator, Producer, Subject and Keywords are empty.
+  - The author line is unchanged and has no address, e-mail or thanks macros.
+- **Writing rule.**
+  - I rescanned `main.tex`, the PDF text, `code/`, `REVISIONS.md` and `STATUS.md`.
+  - The only occurrence of names is the mandated acknowledgment line: once in `main.tex` (l. 781, the last line before the bibliography) and once in the PDF text.
+  - `REVISIONS.md` and `STATUS.md` contain only the generic phrase "software agents", in their description of this check.
+
+### R.5 Optional suggestion
+
+- **S1 (l. 570).**
+  - The sentence "For each fixed $A$, the $L^p$ boundedness of $T_A$ for $1<p<\infty$ is shown in [PZ1, §4] …, and its failure for $p=\infty$ in [PZ1, Example 4.7]" can be read as saying that $T_A$ is unbounded on $L^\infty$ for every $A$.
+  - That is false. For $A=0$, $T_A$ is the identity. For $A$ with closed range, the kernel is integrable, since $\|K(t)\|\le c^{-1}e^{-|t|/\|A\|}$ when $\sigma(A)\setminus\{0\}$ stays at distance $c$ from $0$. §1.5 correctly says "in general".
+  - Suggested wording: "…, and its failure for $p=\infty$, for the particular operator $A=-\diag(e^{-n})$ on $\ell^2$, in \cite[Example~4.7]{PZ1}; this gives the failure for $p=1$ for the same $A$, since …".

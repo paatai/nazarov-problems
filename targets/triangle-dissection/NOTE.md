@@ -117,7 +117,7 @@ defined finite search families.
   the 24 heptiamonds tile no equilateral triangle at all (corner test, Lemma 8.2). Open: the straight heptiamond
   (Reid's unpublished claim) and one zigzag heptiamond. Same picture for 11-iamonds (route to $11k^2$): 1184 of the
   1186 tile no equilateral triangle; the straight and the zigzag 11-iamond tile none of side $\le33$.
-- C5 [proved, computer] $F_{\rm unit}(11,11)=\emptyset$; no mirror-symmetric 11-piece dissection in
+- C5 [proved, computer] $F_{\rm unit}(11,11)=\emptyset$ (DRAT-certified); no mirror-symmetric 11-piece dissection in
   $F_{\rm bary}(11,11)$.
 - P2 [proved] No colouring obstruction for straight $(2m+1)$-iamonds: every weighting that vanishes on all copies is a
   constant $c$ with $(2m+1)c=0$ (constructor_A.md, Lemma 8.1).

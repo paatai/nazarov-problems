@@ -3,3 +3,4 @@
 2026-12-06T19:48:39Z bary(s=7,n=7): cadical exit=20 (267s), proof 174407426 bytes, drat-trim: s VERIFIED  (373s), cnf md5 9e4bb7511e5e350736306ad8513a1dfe
 2026-12-06T20:15:19Z bary(s=7,n=14): cadical exit=20 (610s), proof 383652527 bytes, drat-trim: s VERIFIED  (988s), cnf md5 0a341a9a95b2d96ec183c37904e34926
 2026-12-06T20:41:42Z bary(s=7,n=21): cadical exit=20 (522s), proof 342338797 bytes, drat-trim: s VERIFIED  (1060s), cnf md5 29ddb8183d4ae0a2b3b4ed44949b3412
+2026-12-06T21:30:06Z unit(s=11,n=11): cadical exit=20 (353s), proof 375500528 bytes, drat-trim: s VERIFIED  (798s), cnf md5 350d4f01665d2639f4c68b7cc62f7c0f

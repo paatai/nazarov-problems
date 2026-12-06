@@ -3245,7 +3245,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative; with closed range bounded solutions are Lipschitz; the smooth case of the source (condition (1.2)) remains open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative; with closed range bounded solutions are Lipschitz; the smooth case of the source (condition (1.2)) remains open; paper final'
   progress: partial
   result: partial
   short_title: Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth
