@@ -147,13 +147,13 @@ If $A$ is injective and $A\not\le0$, then $A$ is boundedly invertible if and onl
 The restriction $\gamma<1$ is needed: for $A=0$ and $\cG=\mathrm{Id}$, which satisfies (H$_1$), every bounded measurable function is a weak $L^2_{\loc}$ solution. Failure of $C^2$ or of $C^1$ alone is elementary: for $A=I$ on $\R^3$ there are solutions that are $C^{1,1}$ but not $C^2$, and for $A=\diag(1,1,0)$ there are solutions that are Lipschitz but not $C^1$ (Example~\ref{ex:toy}). By Proposition~\ref{prop:D}, failure of the Lipschitz property, as in Theorems~\ref{thm:A}--\ref{thm:C}, requires an operator with non-closed range.
 
 \subsection{Further results}\label{ss:further}
-The following results are proved in Sections~\ref{s:sobolev}--\ref{s:spiral}; each of these sections can be read independently of the others. First, the regularity that survives in the Lipschitz class is $W^{1,p}_{\loc}$ for $p<\infty$, with a threshold that depends on $p$ but not on $A$: if $2<p<\infty$ and $\gamma\le\gamma_p:=\min\{\frac14,\frac1{2C_p}\}$, where $C_p$ is the uniform bound for the multiplier $(i\omega A+I)^{-1}$ on $L^p(\R;\HH)$, then every bounded solution has $x'\in L^p((\delta,\infty);\HH)$ for every $\delta>0$ (Theorem~\ref{thm:sobolev}). The uniform $L^p$ bound is known \cite{PZ1,PZ2,Z1}, and Theorem~\ref{thm:sobolev} follows from it by a standard perturbation argument.
+The following results are proved in Sections~\ref{s:sobolev}--\ref{s:spiral}, which depend only on Sections~\ref{s:prelim} and~\ref{s:A}, except that Corollary~\ref{cor:threshold} also uses Theorem~\ref{thm:sobolev}. First, the regularity that survives in the Lipschitz class is $W^{1,p}_{\loc}$ for $p<\infty$, with a threshold that depends on $p$ but not on $A$: if $2<p<\infty$ and $\gamma\le\gamma_p:=\min\{\frac14,\frac1{2C_p}\}$, where $C_p$ is the uniform bound for the multiplier $(i\omega A+I)^{-1}$ on $L^p(\R;\HH)$, then every bounded solution has $x'\in L^p((\delta,\infty);\HH)$ for every $\delta>0$ (Theorem~\ref{thm:sobolev}). The uniform $L^p$ bound is known \cite{PZ1,PZ2,Z1}, and Theorem~\ref{thm:sobolev} follows from it by a standard perturbation argument.
 
 Second, a fixed small $\gamma$ does not give $x'\in L^p_{\loc}$ for all $p<\infty$. With amplitudes that grow geometrically along the modes, the construction of Theorem~\ref{thm:A} gives $\|x'(t)\|\ge c|t-1|^{-\beta}$ with $\beta\ge c_*\gamma^2$ and an explicit $c_*>0$ (Theorem~\ref{thm:power}). Consequently, the optimal threshold $\gamma_p^{\mathrm{opt}}$ for $W^{1,p}_{\loc}$ regularity satisfies $c/p\le\gamma_p^{\mathrm{opt}}\le C/\sqrt p$ for all $p>2$ (Corollary~\ref{cor:threshold}).
 
 Third, Theorem~\ref{thm:A} holds with $\cG\in C^1(\HH;\HH)$, $\cG(0)=0$, $D\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$ (Corollary~\ref{cor:C1}). This follows from Theorem~\ref{thm:A}, a local refinement of its chord estimate, and the $C^1$ Whitney extension theorem of Johanis and Zaj\'i\v{c}ek \cite{JZ}. It shows that \cite[Remark~1.4]{NZ} is sharp for $r=1$: a $C^1$ nonlinearity with small derivative gives $H^1_{\loc}$, but not $C^1$ or Lipschitz, solutions.
 
-Finally, the finite-time extinction solutions of the companion paper \cite[Theorem~1.1]{Iv1} are $C^{1,1}$ but not $C^2$ (Proposition~\ref{prop:spiral}); so they do not bear on the Question.
+Finally, the finite-time extinction solutions of the companion paper \cite[Theorem~1.1]{Iv1} are $C^{1,1}$ but not $C^2$ (Remark~\ref{rem:spiral}); so they do not bear on the Question.
 
 \subsection{Ideas of the constructions}\label{ss:ideas}
 We first prescribe the solution and then find $\cG$. By Lemma~\ref{lem:reduction}, which is a variant of \cite[Lemma~2.2]{Iv1}, a continuous curve $x$ with $Ax\in C^1$ that tends to $0$ is a solution for some $\cG$ satisfying \eqref{eq:Hg} if and only if $g:=(Ax)'+x$ satisfies the chord condition
@@ -167,9 +167,9 @@ For $Ae_n=2^{-n}e_n$, we place on the mode $e_n$ the forcing bump $g_n(t)=\Lambd
 For a general operator (Theorem~\ref{thm:B}), the modes are replaced by disjoint spectral windows that accumulate at $0$. If the spectrum accumulates at $0$ only from the left, we use anti-causal responses, which are time reflections of causal ones and decay backward in time; their bumps are placed after the singular time. For Theorem~\ref{thm:C}, disjoint families of modes produce singularities at the points of a dense sequence, and the Baire category theorem turns these into a residual set.
 
 \subsection{Related work and novelty}\label{ss:related}
-The reduction to the chord condition and the use of the Kirszbraun--Valentine theorem \cite{Ki,Va} come from the companion paper \cite{Iv1}, where they are used to show that backward uniqueness fails for Lipschitz nonlinearities with small constant, a preliminary question raised in \cite[\S5]{NZ}. The solutions constructed there are $C^1$ in time; Proposition~\ref{prop:spiral} below shows that those of \cite[Theorem~1.1]{Iv1} are even $C^{1,1}$. In the second companion paper \cite{Iv2} it is shown that bounded solutions are real-analytic in time when $\cG$ satisfies Cauchy estimates on a ball containing their values. For the linear problem $(Ax)'+x=f$, the multiplier $(i\omega A+I)^{-1}$ is bounded on $L^p$ for $1<p<\infty$ but not for $p=1$ or $p=\infty$ \cite[\S4 and Example~4.7]{PZ1}, \cite[\S1]{PZ2}, \cite[\S5]{NZ}; consequently the solution operator has no integrable kernel, and $L^\infty$ forcing gives no better than $L^p$ regularity.
+The reduction to the chord condition and the use of the Kirszbraun--Valentine theorem \cite{Ki,Va} come from the companion paper \cite{Iv1}, where they are used to show that backward uniqueness fails for Lipschitz nonlinearities with small constant, a preliminary question raised in \cite[\S5]{NZ}. The solutions constructed there are $C^1$ in time; Remark~\ref{rem:spiral} below records that those of \cite[Theorem~1.1]{Iv1} are even $C^{1,1}$. In the second companion paper \cite{Iv2} it is shown that bounded solutions are real-analytic in time when $\cG$ satisfies Cauchy estimates on a ball containing their values. For the linear problem $(Ax)'+x=f$, the multiplier $(i\omega A+I)^{-1}$ is bounded on $L^p$ for $1<p<\infty$ but not for $p=1$ or $p=\infty$ \cite[\S4 and Example~4.7]{PZ1}, \cite[\S1]{PZ2}, \cite[\S5]{NZ}; consequently the solution operator has no integrable kernel, and $L^\infty$ forcing gives no better than $L^p$ regularity.
 
-As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are new; together with Theorem~\ref{thm:power} and Corollary~\ref{cor:threshold}, they are what the novelty of this paper rests on. The other statements are known or are consequences of known results: Lemma~\ref{lem:reduction} is a variant of \cite[Lemma~2.2]{Iv1}; Proposition~\ref{prop:D} is known in substance (part (a) uses the decomposition of \cite[Proposition~6.1]{Iv1} and part (b) the energy argument of \cite[Proposition~6.2]{Iv1}, both based on \cite[Lemma~2.3]{NZ}); Corollary~\ref{cor:E} combines Theorem~\ref{thm:B} with Proposition~\ref{prop:D}; Example~\ref{ex:toy} and Proposition~\ref{prop:spiral} are elementary; Lemma~\ref{lem:multiplier} is known \cite{PZ1,PZ2,Z1}, and Theorem~\ref{thm:sobolev} follows from it by a standard argument; Corollary~\ref{cor:C1} is a consequence of Theorem~\ref{thm:A} and the extension theorem of \cite{JZ}.
+As far as we can tell, Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are new; together with Theorem~\ref{thm:power} and Corollary~\ref{cor:threshold}, they are what the novelty of this paper rests on. The other statements are known or are consequences of known results: Lemma~\ref{lem:reduction} is a variant of \cite[Lemma~2.2]{Iv1}; Proposition~\ref{prop:D} is known in substance (part (a) uses the decomposition of \cite[Proposition~6.1]{Iv1} and part (b) the energy argument of \cite[Proposition~6.2]{Iv1}, both based on \cite[Lemma~2.3]{NZ}); Corollary~\ref{cor:E} combines Theorem~\ref{thm:B} with Proposition~\ref{prop:D}; Example~\ref{ex:toy} and Remark~\ref{rem:spiral} are elementary; Theorem~\ref{thm:BCP} is the theorem of Benedek, Calder\'on and Panzone \cite{BCP}; Lemma~\ref{lem:multiplier} is known \cite{PZ1,PZ2,Z1}, and Theorem~\ref{thm:sobolev} follows from it by a standard argument; Corollary~\ref{cor:C1} is a consequence of Theorem~\ref{thm:A} and the extension theorem of \cite{JZ}.
 
 \subsection{Organization}
 Section~\ref{s:prelim} collects the tools: the reduction lemma, two lemmas on orthogonal series, the profile $\psi$ and its responses, spectral facts, and two facts from \cite{NZ}. Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{s:A}, \ref{s:B} and~\ref{s:C}, and Proposition~\ref{prop:D}, Corollary~\ref{cor:E} and Example~\ref{ex:toy} in Section~\ref{s:closed}. Section~\ref{s:numerics} reports numerical checks of the constructions. Sections~\ref{s:sobolev}--\ref{s:spiral} contain the further results described in Section~\ref{ss:further}, and Section~\ref{s:open} lists open problems.
@@ -187,21 +187,21 @@ Let $H_1,H_2$ be real Hilbert spaces, let $S\subseteq H_1$ be nonempty, and let 
 
 Kirszbraun \cite{Ki} proved this for finite-dimensional Euclidean spaces, and Valentine \cite{Va} for arbitrary Hilbert spaces; see also \cite[Chapter~1]{BL}.
 
-\begin{lemma}[Reduction]\label{lem:reduction}
-Let $A$ be a bounded operator on $\HH$. Let $x\in C([0,\infty);\HH)$ be such that $Ax\in C^1([0,\infty);\HH)$, and put $g:=(Ax)'+x$. Suppose that $x(t)\to0$ and $g(t)\to0$ as $t\to\infty$, and that for some $\Lambda\ge0$
+\begin{lemma}[Reduction for decaying curves]\label{lem:reduction}
+Let $A$ be a bounded operator on $\HH$. Let $x\in C([0,\infty);\HH)$ be such that $Ax\in C^1([0,\infty);\HH)$, and put $g:=(Ax)'+x$. Suppose that $x(t)\to0$ and $g(t)\to0$ as $t\to\infty$ (it is not assumed that $x$ vanishes for large $t$), and that for some $\Lambda\ge0$
 \begin{equation}\label{eq:chord}
 \|g(s)-g(t)\|\le\Lambda\,\|x(s)-x(t)\|\qquad\text{for all } s,t\ge0 .
 \end{equation}
-Then there is a map $\cG\colon\HH\to\HH$ with $\cG(0)=0$, $\|\cG(u)-\cG(v)\|\le\Lambda\|u-v\|$ for all $u,v\in\HH$, and $\cG(x(t))=g(t)$ for all $t\ge0$. Consequently, $(Ax)'(t)=-x(t)+\cG(x(t))$ for every $t\ge0$, and $x$ is a weak $L^2_{\loc}$ solution of \eqref{eq:main} on $(0,\infty)$.
+Extend $x$ and $g$ to $[0,\infty]$ by $x(\infty):=0$ and $g(\infty):=0$. Then \eqref{eq:chord} holds for all $s,t\in[0,\infty]$, and there is a map $\cG\colon\HH\to\HH$ with $\|\cG(u)-\cG(v)\|\le\Lambda\|u-v\|$ for all $u,v\in\HH$ and $\cG(x(t))=g(t)$ for all $t\in[0,\infty]$; in particular $\cG(0)=0$. Consequently, $(Ax)'(t)=-x(t)+\cG(x(t))$ for every $t\ge0$, and $x$ is a weak $L^2_{\loc}$ solution of \eqref{eq:main} on $(0,\infty)$.
 \end{lemma}
 
 \begin{proof}
-Letting $t\to\infty$ in \eqref{eq:chord} gives $\|g(s)\|\le\Lambda\|x(s)\|$ for every $s\ge0$. Let $S:=x([0,\infty))\cup\{0\}$. If $x(s)=x(t)$, then $g(s)=g(t)$ by \eqref{eq:chord}, and if $x(s)=0$, then $g(s)=0$. Hence $f(x(t)):=g(t)$, $f(0):=0$ defines a map $f\colon S\to\HH$, and $f$ is $\Lambda$-Lipschitz on $S$ by \eqref{eq:chord} and the bound $\|g(s)\|\le\Lambda\|x(s)\|$. Let $\cG$ be an extension of $f$ given by Theorem~\ref{thm:KV}. Then $\cG(0)=0$ and $(Ax)'=g-x=\cG(x)-x$ at every $t\ge0$.
+Letting $t\to\infty$ in \eqref{eq:chord} and using $x(t)\to0$ and $g(t)\to0$ gives $\|g(s)\|\le\Lambda\|x(s)\|$ for every $s\ge0$, which is \eqref{eq:chord} with $t=\infty$; so \eqref{eq:chord} holds on $[0,\infty]$. Let $S:=x([0,\infty])=x([0,\infty))\cup\{0\}$. If $x(s)=x(t)$ for some $s,t\in[0,\infty]$, then $g(s)=g(t)$ by \eqref{eq:chord}. Hence $f(x(t)):=g(t)$, $t\in[0,\infty]$, defines a map $f\colon S\to\HH$ with $f(0)=0$, and $f$ is $\Lambda$-Lipschitz on $S$ by \eqref{eq:chord} on $[0,\infty]$. Let $\cG$ be an extension of $f$ given by Theorem~\ref{thm:KV}. Then $\cG(0)=f(0)=0$ and $(Ax)'=g-x=\cG(x)-x$ at every $t\ge0$.
 
 The function $x$ is continuous, hence strongly measurable and locally bounded, so $x\in L^2_{\loc}((0,\infty);\HH)$. Since $Ax\in C^1$, for every $\varphi\in C_c^\infty((0,\infty))$ the product rule and the fundamental theorem of calculus give $\int\varphi'\,Ax\,dt=-\int\varphi\,(Ax)'\,dt$. So $Ax\in H^1_{\loc}((0,\infty);\HH)$, its weak derivative is the classical one, and \eqref{eq:main} holds pointwise, hence in $L^2_{\loc}$.
 \end{proof}
 
-This is \cite[Lemma~2.2]{Iv1}, where $x$ vanishes for large $t$; the proof is the same. Conversely, if $x$ and $Ax$ are as above and $(Ax)'=-x+\cG(x)$ everywhere for some $\Lambda$-Lipschitz $\cG$, then \eqref{eq:chord} holds trivially.
+In \cite[Lemma~2.2]{Iv1} the curve vanishes after a finite time, so that $0$ lies on the curve. Here the curve only tends to $0$ as $t\to\infty$, and the point $0=x(\infty)$ is added to $S$; this is the only change in the proof. Conversely, if $x$ and $Ax$ are as above and $(Ax)'=-x+\cG(x)$ everywhere for some $\Lambda$-Lipschitz $\cG$, then \eqref{eq:chord} holds trivially.
 
 \begin{remark}\label{rem:bounded}
 If $x$ is bounded, the map $\cG$ in Lemma~\ref{lem:reduction} can be chosen bounded: let $R:=\sup_t\|x(t)\|$ and let $P$ be the metric projection onto the closed ball of radius $R$ about $0$. Then $P$ is $1$-Lipschitz, so $\cG\circ P$ is $\Lambda$-Lipschitz, bounded by $\Lambda R$, vanishes at $0$, and agrees with $\cG$ on $x([0,\infty))$.
@@ -548,34 +548,43 @@ The proofs above are complete and do not depend on computation. As a check on th
 
 By Theorem~\ref{thm:A}, bounded solutions need not be Lipschitz, but its solution has $x'\in L^p_{\loc}$ for every $p<\infty$. In this section we show that some $W^{1,p}_{\loc}$ regularity holds for all bounded solutions, uniformly in $A$, when $\gamma$ is small depending on $p$. For the Fourier transform we complexify $\HH$. For a bounded self-adjoint $A$ let $T_A$ be the Fourier multiplier with symbol $m_A(\omega):=(i\omega A+I)^{-1}$, $\omega\in\R$. Since $\overline{m_A(\omega)}=m_A(-\omega)$ with respect to the complex conjugation of the complexified space, $T_A$ maps real functions to real functions.
 
+We use the vector-valued Calder\'on--Zygmund theorem in the following form. Its hypothesis on the kernel is the H\"ormander condition~(b); bounds on the symbol alone are not among its hypotheses.
+
+\begin{theorem}[Benedek--Calder\'on--Panzone]\label{thm:BCP}
+Let $\mathbb E$ be a Hilbert space, and let $T$ be a bounded linear operator on $L^2(\R;\mathbb E)$ with norm at most $A_0$. Suppose that there is a map $K\colon\R\setminus\{0\}\to\mathcal L(\mathbb E)$, continuous in the operator norm, such that
+\begin{enumerate}
+\item[(a)] for every bounded $u\in L^2(\R;\mathbb E)$ with compact support, $Tu(t)=\int_\R K(t-s)u(s)\,ds$ for almost every $t\notin\operatorname{supp}u$;
+\item[(b)] \textup{(H\"ormander condition)} $\int_{|t|>2|s|}\|K(t-s)-K(t)\|\,dt\le B$ for every $s\ne0$.
+\end{enumerate}
+Then $T$ is of weak type $(1,1)$, and $\|Tu\|_{L^p}\le C(A_0+B)(p-1)^{-1}\|u\|_{L^p}$ for $1<p\le2$ and $u\in L^2\cap L^p(\R;\mathbb E)$, where $C$ is an absolute constant.
+\end{theorem}
+
+This is due to Benedek, Calder\'on and Panzone \cite{BCP}; see also \cite{RRT} and \cite[Sections~5.3 and~5.6]{Gr}. The weak type $(1,1)$ constant is at most an absolute multiple of $A_0+B$, and the bound for $1<p\le2$ follows from it and the $L^2$ bound by interpolation.
+
 \begin{lemma}\label{lem:multiplier}
 For $1<p<\infty$ let $C_p$ be the supremum of the norms $\|T_A\|_{L^p(\R;\HH)\to L^p(\R;\HH)}$ over all bounded self-adjoint operators $A$ on $\HH$, where $T_A$ is considered on $L^2\cap L^p(\R;\HH)$. Then $\|T_Au\|_{L^2}\le\|u\|_{L^2}$ for every $A$, and $1\le C_p\le C_0\max\{p,(p-1)^{-1}\}$ with an absolute constant $C_0$.
 \end{lemma}
 
-This is known: the $L^p$ boundedness of $T_A$ for $1<p<\infty$, and its failure for $p=1,\infty$, are shown in \cite[\S4 and Example~4.7]{PZ1} via the Mikhlin--H\"ormander multiplier theorem; see also \cite[\S1]{PZ2}, \cite[Lemma~1.3]{Z1} and \cite[\S5]{NZ}. The uniformity in $A$ is implicit there, since the relevant bounds on $m_A$ do not depend on $A$. We include a proof, which makes the uniformity explicit.
+This is known: the $L^p$ boundedness of $T_A$ for $1<p<\infty$, and its failure for $p=1,\infty$, are shown in \cite[\S4 and Example~4.7]{PZ1}, where the Mikhlin--H\"ormander multiplier theorem is used; see also \cite[\S1]{PZ2}, \cite[Lemma~1.3]{Z1} and \cite[\S5]{NZ}. The symbol satisfies the Mikhlin bounds $\|m_A(\omega)\|\le1$ and $\|\omega m_A'(\omega)\|\le\frac12$, but these are not the hypotheses of Theorem~\ref{thm:BCP}. We give a proof through Theorem~\ref{thm:BCP}: we compute the kernel of $T_A$ and verify the H\"ormander condition directly, with constants independent of $A$.
 
 \begin{proof}
-For $v$ in the complexified space, $\|(I+i\omega A)v\|^2=\|v\|^2+\omega^2\|Av\|^2\ge\|v\|^2$, and $I+i\omega A$ is normal, so it is invertible with $\|m_A(\omega)\|\le1$. Plancherel's theorem gives the $L^2$ bound, and $C_p\ge1$ because $T_0=I$.
+\emph{$L^2$ bound.} For $v$ in the complexified space, $\|(I+i\omega A)v\|^2=\|v\|^2+\omega^2\|Av\|^2\ge\|v\|^2$, and $I+i\omega A$ is normal, so it is invertible with $\|m_A(\omega)\|\le1$. Plancherel's theorem gives the $L^2$ bound, and $C_p\ge1$ because $T_0=I$.
 
-\emph{Kernel.} For $\alpha\ne0$ let $k_\alpha(t):=|\alpha|^{-1}e^{-t/\alpha}$ if $t/\alpha>0$ and $k_\alpha(t):=0$ otherwise. Then $k_\alpha\in L^1(\R)$ and $\int k_\alpha(t)e^{-i\omega t}dt=(1+i\omega\alpha)^{-1}$ for both signs of $\alpha$. By the spectral theorem in multiplication form, there are a $\sigma$-finite measure space $(\Omega,\mu)$, a bounded real measurable function $\mathfrak a$ on $\Omega$, and a unitary map $U$ from the complexified $\HH$ onto $L^2(\Omega,\mu)$ with $UAU^{-1}$ equal to multiplication by $\mathfrak a$. By Plancherel's theorem on $L^2(\R\times\Omega)$, for $u\in L^2(\R;\HH)$ and almost every $\omega'\in\Omega$, $(UT_Au(\cdot))(\omega')$ is obtained from $(Uu(\cdot))(\omega')$ by the scalar multiplier $(1+i\xi\mathfrak a(\omega'))^{-1}$, that is, by convolution with $k_{\mathfrak a(\omega')}$ if $\mathfrak a(\omega')\ne0$ and by the identity if $\mathfrak a(\omega')=0$. Hence, if $u$ is bounded with compact support and $t\notin\operatorname{supp}u$, then
+\emph{The kernel and hypothesis (a).} For $\alpha\ne0$ let $k_\alpha(t):=|\alpha|^{-1}e^{-t/\alpha}$ if $t/\alpha>0$ and $k_\alpha(t):=0$ otherwise. Then $k_\alpha\in L^1(\R)$ and $\int k_\alpha(t)e^{-i\omega t}dt=(1+i\omega\alpha)^{-1}$ for both signs of $\alpha$. By the spectral theorem in multiplication form, there are a $\sigma$-finite measure space $(\Omega,\mu)$, a bounded real measurable function $\mathfrak a$ on $\Omega$, and a unitary map $U$ from the complexified $\HH$ onto $L^2(\Omega,\mu)$ with $UAU^{-1}$ equal to multiplication by $\mathfrak a$. By Plancherel's theorem on $L^2(\R\times\Omega)$, for $u\in L^2(\R;\HH)$ and almost every $\omega'\in\Omega$, $(UT_Au(\cdot))(\omega')$ is obtained from $(Uu(\cdot))(\omega')$ by the scalar multiplier $(1+i\xi\mathfrak a(\omega'))^{-1}$, that is, by convolution with $k_{\mathfrak a(\omega')}$ if $\mathfrak a(\omega')\ne0$ and by the identity if $\mathfrak a(\omega')=0$. Hence, if $u$ is bounded with compact support and $t\notin\operatorname{supp}u$, then
 \[
 T_Au(t)=\int_\R K(t-s)u(s)\,ds,\qquad K(t):=\int_{\sigma(A)\setminus\{0\}}k_\alpha(t)\,dE(\alpha)\quad(t\ne0).
 \]
 
-\emph{Size and smoothness of the kernel.} Since $\sup_{\beta>0}\beta^{-1}e^{-|t|/\beta}=(e|t|)^{-1}$, we have $\|K(t)\|\le(e|t|)^{-1}$. Let $|t|>2|s|$. Then $t-s$ and $t$ have the same sign, and $|r|\ge|t|/2$ for $r$ between them. For $\alpha$ of the opposite sign, $k_\alpha(t-s)=k_\alpha(t)=0$. For $\alpha$ of the same sign, by the mean value theorem and $\sup_{\beta>0}\beta^{-2}e^{-c/\beta}=4e^{-2}c^{-2}$,
+\emph{Size and continuity of the kernel.} We use $\sup_{\beta>0}\beta^{-1}e^{-c/\beta}=(ec)^{-1}$ and $\sup_{\beta>0}\beta^{-2}e^{-c/\beta}=4e^{-2}c^{-2}$ for $c>0$. For each $t\ne0$ the function $\alpha\mapsto k_\alpha(t)$ is bounded by $(e|t|)^{-1}$, so $\|K(t)\|\le(e|t|)^{-1}$. If $t,t'$ have the same sign, then $k_\alpha(t)=k_\alpha(t')=0$ for $\alpha$ of the opposite sign, and for $\alpha$ of the same sign the mean value theorem gives $|k_\alpha(t)-k_\alpha(t')|\le|t-t'|\,|\alpha|^{-2}e^{-\min\{|t|,|t'|\}/|\alpha|}\le4e^{-2}|t-t'|\min\{|t|,|t'|\}^{-2}$. Since $\|f(A)\|\le\sup_{\sigma(A)}|f|$ for bounded Borel functions $f$, this bound holds for $\|K(t)-K(t')\|$ as well; so $K$ is continuous in the operator norm on $\R\setminus\{0\}$.
+
+\emph{Hypothesis (b).} Let $s\ne0$ and $|t|>2|s|$. Then $t-s$ and $t$ have the same sign, and $\min\{|t|,|t-s|\}\ge|t|-|s|\ge|t|/2$. By the previous step,
 \[
-|k_\alpha(t-s)-k_\alpha(t)|\le|s|\,|\alpha|^{-2}e^{-|t|/(2|\alpha|)}\le16e^{-2}|s|\,t^{-2}.
-\]
-Hence $\|K(t-s)-K(t)\|\le16e^{-2}|s|t^{-2}$, and
-\[
-\int_{|t|>2|s|}\|K(t-s)-K(t)\|\,dt\le16e^{-2}\qquad(s\in\R),
+\|K(t-s)-K(t)\|\le4e^{-2}|s|\Bigl(\frac{|t|}2\Bigr)^{-2}=16e^{-2}|s|\,t^{-2},\qquad\text{so}\qquad \int_{|t|>2|s|}\|K(t-s)-K(t)\|\,dt\le16e^{-2},
 \]
 uniformly in $A$.
 
-\emph{Conclusion.} By the vector-valued Calder\'on--Zygmund theorem of Benedek, Calder\'on and Panzone \cite{BCP} (see also \cite{RRT} and \cite[Sections~5.3 and~5.6]{Gr}), an operator that is bounded on $L^2(\R;\HH)$ with norm at most $1$ and is given off the support by a kernel satisfying the above H\"ormander condition is of weak type $(1,1)$, and bounded on $L^p(\R;\HH)$ for $1<p\le2$ with norm at most $C_0'(p-1)^{-1}$, where $C_0'$ is absolute. This applies to $T_A$ for every $A$. For $2\le p<\infty$ we use duality: the adjoint of $T_A$ on $L^2$ is the multiplier with symbol $m_A(\omega)^*=(I-i\omega A)^{-1}=m_{-A}(\omega)$, that is, $T_A^*=T_{-A}$. Hence $\|T_A\|_{p\to p}=\|T_{-A}\|_{p'\to p'}\le C_0'(p'-1)^{-1}=C_0'(p-1)\le C_0'p$.
+\emph{Conclusion.} By Theorem~\ref{thm:BCP}, applied with $\mathbb E$ the complexified $\HH$, $A_0=1$ and $B=16e^{-2}$, we have $\|T_A\|_{p\to p}\le C(1+16e^{-2})(p-1)^{-1}$ for $1<p\le2$ and every $A$. For $2\le p<\infty$ we use duality: the adjoint of $T_A$ on $L^2$ is the multiplier with symbol $m_A(\omega)^*=(I-i\omega A)^{-1}=m_{-A}(\omega)$, that is, $T_A^*=T_{-A}$. Hence $\|T_A\|_{p\to p}=\|T_{-A}\|_{p'\to p'}\le C(1+16e^{-2})(p'-1)^{-1}=C(1+16e^{-2})(p-1)$, and the lemma holds with $C_0:=C(1+16e^{-2})$.
 \end{proof}
-
-Alternatively, Lemma~\ref{lem:multiplier} follows from the operator-valued Mikhlin theorem of Weis \cite{We}: in Hilbert spaces $R$-boundedness reduces to uniform boundedness, and $\|m_A(\omega)\|\le1$, $\|\omega m_A'(\omega)\|=\|i\omega A(i\omega A+I)^{-2}\|\le\frac12$ for all $A$.
 
 \begin{theorem}\label{thm:sobolev}
 Let $2<p<\infty$ and $\gamma_p:=\min\{\frac14,\frac1{2C_p}\}$, with $C_p$ as in Lemma~\ref{lem:multiplier}. Let $A$ be a bounded self-adjoint operator on $\HH$, let $\cG$ satisfy \eqref{eq:Hg} with $\gamma\le\gamma_p$, and let $x\in L^\infty((0,\infty);\HH)$ be a weak $L^2_{\loc}$ solution of \eqref{eq:main}. Then $x'\in L^p((\delta,\infty);\HH)$ for every $\delta>0$. In particular, $x\in C^{0,1-1/p}([\delta,\infty);\HH)$.
@@ -598,7 +607,11 @@ Hence $\|w\|\le\gamma\|x'\|$ almost everywhere.
 \]
 Let $B(t)u:=\ip{u}{z(t)}\chi(t)w(t)/\|z(t)\|^2$ if $z(t)\ne0$, and $B(t):=0$ otherwise. If $z(t)=0$ and $\chi(t)\ne0$, then $y(t)=0$ and $w(t)=0$; so $B(t)z(t)=\chi(t)w(t)$ and $\|B(t)\|\le\chi(t)\|w(t)\|/\|z(t)\|\le\gamma$ almost everywhere. The operator $(\mathcal Bu)(t):=B(t)u(t)$ has norm at most $\gamma$ on $L^q(\R;\HH)$ for every $q$.
 
-\emph{Step 3: a fixed point.} Taking Fourier transforms, $(i\omega A+I)\hat z=\widehat{\mathcal Bz+f}$, so $z=T_A(\mathcal Bz+f)$. Let $X:=L^2\cap L^p(\R;\HH)$ with the norm $\max\{\|\cdot\|_{L^2},\|\cdot\|_{L^p}\}$, a Banach space containing $f$. By Lemma~\ref{lem:multiplier}, the affine map $\Phi(u):=T_A(\mathcal Bu+f)$ maps $X$ into $X$ and is Lipschitz with constant at most $\gamma\max\{1,C_p\}\le\frac12$. Let $\tilde z\in X$ be its fixed point. On $L^2$, $\Phi$ is a contraction with constant $\gamma<1$, and both $z$ and $\tilde z$ are fixed points in $L^2$; so $z=\tilde z\in L^p$, with $\|z\|_X\le2\max\{\|f\|_{L^2},C_p\|f\|_{L^p}\}$. Since $z=x'$ on $(\delta,\infty)$, the theorem follows, and $\|x(t)-x(s)\|\le\|x'\|_{L^p((\delta,\infty))}|t-s|^{1-1/p}$ for $s,t\ge\delta$.
+\emph{Step 3: a Neumann series.} Taking Fourier transforms, $(i\omega A+I)\hat z=\widehat{\mathcal Bz+f}$, so $z=T_A\mathcal Bz+T_Af$. Let $X:=L^2\cap L^p(\R;\HH)$ with the norm $\max\{\|\cdot\|_{L^2},\|\cdot\|_{L^p}\}$, a Banach space containing $f$. By Lemma~\ref{lem:multiplier}, $T_Af\in X$, and $T_A\mathcal B$ maps $X$ into $X$ with norm at most $\gamma\max\{1,C_p\}\le\frac12$. Hence the Neumann series
+\[
+\tilde z:=\sum_{j\ge0}(T_A\mathcal B)^jT_Af
+\]
+converges in $X$, $\tilde z=T_A\mathcal B\tilde z+T_Af$, and $\|\tilde z\|_X\le2\|T_Af\|_X\le2\max\{\|f\|_{L^2},C_p\|f\|_{L^p}\}$. On $L^2(\R;\HH)$ the operator $T_A\mathcal B$ has norm at most $\gamma<1$, so $I-T_A\mathcal B$ is injective there. Since $z$ and $\tilde z$ both lie in $L^2$ and solve $(I-T_A\mathcal B)v=T_Af$, we get $z=\tilde z\in L^p$; no a priori $L^p$ bound on $z$ is used. Since $z=x'$ on $(\delta,\infty)$, the theorem follows, and $\|x(t)-x(s)\|\le\|x'\|_{L^p((\delta,\infty))}|t-s|^{1-1/p}$ for $s,t\ge\delta$.
 \end{proof}
 
 For $p=2$ the conclusion holds with $\gamma=\frac14$ by Lemma~\ref{lem:NZH1}. For $p=\infty$ it fails for every $\gamma>0$, by Theorem~\ref{thm:A}. The same proof with $\cG\in C^1$ and $\sup\|D\cG\|\le\gamma_p$ gives nothing more, since $B(t)$ is then $D\cG(x(t))$, still only a bounded measurable family; this is consistent with Corollary~\ref{cor:C1}.
@@ -610,7 +623,7 @@ Theorem~\ref{thm:sobolev} leaves open whether one small $\gamma$ gives $x'\in L^
 \begin{theorem}\label{thm:power}
 Let $A$ be as in Theorem~\ref{thm:A}, let $0<\gamma\le1$ and $\eps>0$, and put
 \[
-C_*:=\frac{4e^2m_1}{J}=195.95\ldots,\qquad \beta:=\frac12\log_2\Bigl(1+\frac{\gamma^2}{C_*^2}\Bigr),\qquad c_*:=\frac{\ln(1+C_*^{-2})}{2\ln2}=1.8786\ldots\cdot10^{-5}.
+C_*:=\frac{2^{11/4}e^2m_1}{J}\approx329.55,\qquad \kappa:=\Bigl(1-\frac{\gamma^2}{C_*^2}\Bigr)^{-1/2},\qquad \beta:=\log_2\kappa,\qquad c_*:=\frac1{2C_*^2\ln2}\approx6.64\cdot10^{-6}.
 \]
 There are a map $\cG$ satisfying \eqref{eq:Hg} and a function $x\in C([0,\infty);\HH)$ such that \textup{(i)} of Theorem~\ref{thm:A} holds, $\|x(t)\|\le\eps e^{-t}$ for $t\ge0$, $x$ is $C^\infty$ on $[0,1)$ and on $(1,\infty)$, and, for some $c>0$,
 \begin{equation}\label{eq:power}
@@ -620,30 +633,40 @@ Moreover $\beta\ge c_*\gamma^2$. In particular, $x'\notin L^p((\frac12,\frac32);
 \end{theorem}
 
 \begin{proof}
-Let $\kappa:=(1+\gamma^2/C_*^2)^{1/2}$, so that $1<\kappa\le\sqrt2$ and $\beta=\log_2\kappa$. By concavity of $s\mapsto\ln(1+s/C_*^2)$ on $[0,1]$, $\beta\ge c_*\gamma^2$. Put $a:=\eps/2$, $\Lambda:=\gamma a/(4\sqrt2\,e\,m_1)$ and $\Lambda_n:=\Lambda\kappa^n$, and with $\alpha_n$, $\tau_n$, $I_n$, $\tilde t$ and $N(s)$ as in Section~\ref{s:A} define
+Since $\gamma\le1<C_*$, we have $1<\kappa\le(1-C_*^{-2})^{-1/2}<2^{1/4}$ and $1-\kappa^{-2}=\gamma^2/C_*^2$. Since $-\ln(1-u)\ge u$ for $0\le u<1$,
+\[
+\beta=-\frac{\ln(1-\gamma^2/C_*^2)}{2\ln2}\ge\frac{\gamma^2}{2C_*^2\ln2}=c_*\gamma^2 .
+\]
+Put $a:=\eps/2$, $\Lambda:=\gamma a/(2^{11/4}e\,m_1)$ and $\Lambda_n:=\Lambda\kappa^n$, and with $\alpha_n$, $\tau_n$, $I_n$, $\tilde t$ and $N(s)$ as in Section~\ref{s:A} define
 \[
 x(t):=ae^{-t}e_0+\sum_{n\ge1}\Lambda_n\alpha_nZ(\tau_n(t))\,e_n,\qquad g(t):=\sum_{n\ge1}\Lambda_n\alpha_n\psi(\tau_n(t))\,e_n .
 \]
-Since $\Lambda_n\alpha_n=\Lambda(\kappa/2)^n\le\Lambda2^{-n/2}$, the proofs of Lemma~\ref{lem:A-reg} and of \eqref{eq:A-size} apply verbatim: $x$ is continuous, $Ax\in C^1$, $(Ax)'=-x+g$, $x$ is $C^\infty$ on $[0,1)$ and $(1,\infty)$, and, since $\sum_n(\kappa^2/4)^n\le1$ and $\Lambda eM_0\le a/(8\sqrt2)$, $\|x(t)\|\le(1+\frac1{8\sqrt2})ae^{-t}<\eps e^{-t}$.
+Since $\Lambda_n\alpha_n=\Lambda(\kappa/2)^n\le\Lambda2^{-n/2}$, the proofs of Lemma~\ref{lem:A-reg} and of \eqref{eq:A-size} apply verbatim: $x$ is continuous, $Ax\in C^1$, $(Ax)'=-x+g$, $x$ is $C^\infty$ on $[0,1)$ and $(1,\infty)$, and, since $\sum_n(\kappa^2/4)^n\le1$ and $\Lambda eM_0\le2^{-15/4}a$ (as $M_0\le m_1/2$), $\|x(t)\|\le(1+2^{-15/4})ae^{-t}<\eps e^{-t}$.
 
-\emph{Chord condition.} Let $0\le s<t$. If $s\ge1$, then $g(s)=g(t)=0$. Let $s<1$, let $m\ge1$ be such that $s\in[1-2\alpha_m,1-\alpha_m)$, and $N:=N(s)=m-1$. We claim that
+\emph{Chord condition.} Let $0\le s<t$. If $s\ge1$, then $g(s)=g(t)=0$. Let $s<1$, put $\nu:=\log_2\frac1{1-s}\ge0$, so that $N(s)=\lfloor\nu\rfloor$, and $M:=N(s)-2$. Recall that $\tilde t=\min\{t,1\}$ and $g(t)=g(\tilde t)$. We claim that
 \begin{align}
-\|x(s)-x(t)\|^2&\ge a^2(e^{-s}-e^{-t})^2+J^2e^{-4}(\tilde t-s)^2\sum_{n=1}^{N}\Lambda_n^2,\label{eq:power-L}\\
-\|g(s)-g(t)\|&\le2\Lambda m_1\kappa^{N+2}(\tilde t-s).\label{eq:power-U}
+\|x(s)-x(t)\|&\ge(\tilde t-s)\max\Bigl\{ae^{-1},\ Je^{-2}\Bigl(\sum_{n=1}^{M}\Lambda_n^2\Bigr)^{1/2}\Bigr\},\label{eq:power-L}\\
+\|g(s)-g(t)\|&\le2m_1\Lambda\kappa^{\nu+2}(\tilde t-s),\label{eq:power-U}
 \end{align}
-The bound \eqref{eq:power-L} follows from the clock and from Lemma~\ref{lem:A-free}, applied with $\Lambda_n$ in place of $\Lambda$. For \eqref{eq:power-U}, let $g_n:=\Lambda_n\alpha_n\psi(\tau_n)$, a $\Lambda_nm_1$-Lipschitz function supported in $\overline{I_n}$. For $n<m$, $g_n(s)=g_n(t)=0$, because $I_n$ lies to the left of $1-2\alpha_m\le s$. Since $g_m=0$ on $[1-\alpha_m,\infty)$, $|g_m(s)-g_m(t)|\le\Lambda_mm_1(\tilde t-s)$. For $n\ge m+1$ we have $g_n(s)=0$, and $g_n(t)\ne0$ for at most one such $n$, in which case $t\in I_n$ and $\tilde t=t$. If $n=m+1$, then $|g_{m+1}(t)|=|g_{m+1}(t)-g_{m+1}(1-\alpha_m)|\le\Lambda_{m+1}m_1(t-s)$. If $n\ge m+2$, then $t>1-2\alpha_n\ge1-\alpha_{m+1}$, so $t-s>\alpha_{m+1}$, and
-\[
-|g_n(t)|\le\Lambda_n\alpha_nM_0=\Lambda M_0(\kappa/2)^n\le\Lambda M_0\kappa^{m+2}\alpha_{m+2}<\tfrac12\Lambda M_0\kappa^{m+2}(t-s)\le\Lambda m_1\kappa^{m+1}(t-s),
-\]
-using $M_0\le m_1/2$ and $\kappa\le\sqrt2$. Hence $\|g(s)-g(t)\|\le\Lambda m_1(\kappa^m+\kappa^{m+1})(\tilde t-s)$, which gives \eqref{eq:power-U}.
+where the sum is $0$ if $M\le0$. The bound \eqref{eq:power-L} follows from the clock, since $|e^{-s}-e^{-t}|\ge e^{-s}-e^{-\tilde t}\ge e^{-1}(\tilde t-s)$, and from Lemma~\ref{lem:A-free}, applied with $\Lambda_n$ in place of $\Lambda$ to the modes $n\le M\le N(s)$.
 
-If $\kappa^{2N}\ge2$, then $\sum_{n\le N}\Lambda_n^2=\Lambda^2\kappa^2(\kappa^{2N}-1)/(\kappa^2-1)\ge\Lambda^2\kappa^{2N+2}/(2(\kappa^2-1))$, and \eqref{eq:power-L}, \eqref{eq:power-U} give
+For \eqref{eq:power-U}, let $g_n:=\Lambda_n\alpha_n\psi(\tau_n)$, so that $g(r)=g_n(r)e_n$ for $r\in\overline{I_n}$ and $g(r)=0$ if $r$ lies in no $I_n$. The function $g_n$ vanishes outside $I_n$, is $\Lambda_nm_1$-Lipschitz, and satisfies $|g_n|\le\Lambda_n\alpha_nM_0$ and, since $\psi(\tau)\le m_1\min\{\tau,1-\tau\}$, $|g_n(r)|\le\Lambda_nm_1\operatorname{dist}(r,\partial I_n)$ for $r\in I_n$. If $s\in I_n$, then $1-s<2\alpha_n$, so $n<\nu+1$.
+\begin{itemize}
+\item[(a)] If $s\in I_n$ and $\tilde t\in\overline{I_n}$ for some $n$, then $\|g(s)-g(\tilde t)\|\le\Lambda_nm_1(\tilde t-s)\le m_1\Lambda\kappa^{\nu+1}(\tilde t-s)$.
+\item[(b)] Otherwise we bound $\|g(s)\|$ and $\|g(\tilde t)\|$ separately. If $s\in I_n$, then the right endpoint of $I_n$ lies in $(s,\tilde t)$, so $\|g(s)\|\le\Lambda_nm_1(\tilde t-s)\le m_1\Lambda\kappa^{\nu+1}(\tilde t-s)$. If $\tilde t\in I_{n'}$, then $s\notin I_{n'}$, so the left endpoint of $I_{n'}$ lies in $[s,\tilde t)$ and $\|g(\tilde t)\|\le\Lambda_{n'}m_1(\tilde t-s)$; this is at most $m_1\Lambda\kappa^{\nu+2}(\tilde t-s)$ if $n'\le\nu+2$. If $n'>\nu+2$, then $1-\tilde t<2\alpha_{n'}<(1-s)/2$, so $\tilde t-s>(1-s)/2$, and since $(\kappa/2)^n$ decreases in $n$,
 \[
-\frac{\|g(s)-g(t)\|}{\|x(s)-x(t)\|}\le\frac{2\Lambda m_1\kappa^{N+2}(2(\kappa^2-1))^{1/2}}{Je^{-2}\Lambda\kappa^{N+1}}=\frac{C_*\kappa}{\sqrt2}(\kappa^2-1)^{1/2}\le C_*(\kappa^2-1)^{1/2}=\gamma .
+\|g(\tilde t)\|\le\Lambda M_0\Bigl(\frac\kappa2\Bigr)^{n'}\le\Lambda M_0\Bigl(\frac\kappa2\Bigr)^{\nu+2}=\frac{\Lambda M_0\kappa^{\nu+2}(1-s)}4\le m_1\Lambda\kappa^{\nu+2}(\tilde t-s).
 \]
-If $\kappa^{2N}<2$, then the clock gives $\|x(s)-x(t)\|\ge ae^{-1}(\tilde t-s)$, and
+\end{itemize}
+In both cases \eqref{eq:power-U} follows.
+
+Now $\nu+2-M<5$. If $M\ge1$ and $\kappa^{2M}\ge2$, then $\sum_{n=1}^M\Lambda_n^2=\Lambda^2\kappa^{2M}(1-\kappa^{-2M})/(1-\kappa^{-2})\ge\Lambda^2\kappa^{2M}/(2(1-\kappa^{-2}))$, and \eqref{eq:power-L}, \eqref{eq:power-U} give
 \[
-\frac{\|g(s)-g(t)\|}{\|x(s)-x(t)\|}\le\frac{2e\Lambda m_1\kappa^{N+2}}a<\frac{2\sqrt2\,e\Lambda m_1\kappa^2}a=\frac{\gamma\kappa^2}2\le\gamma .
+\frac{\|g(s)-g(t)\|}{\|x(s)-x(t)\|}\le\frac{2m_1\Lambda\kappa^{\nu+2}(2(1-\kappa^{-2}))^{1/2}}{Je^{-2}\Lambda\kappa^{M}}\le\frac{2\sqrt2\,e^2\kappa^5m_1}J(1-\kappa^{-2})^{1/2}\le C_*(1-\kappa^{-2})^{1/2}=\gamma,
+\]
+since $\kappa^5<2^{5/4}$ and $2\sqrt2\cdot2^{5/4}=2^{11/4}$. Otherwise $M\le0$ or $\kappa^M<\sqrt2$, so $\kappa^{\nu+2}<\kappa^{M+5}<2^{5/4}\sqrt2=2^{7/4}$, and the clock part of \eqref{eq:power-L} gives
+\[
+\frac{\|g(s)-g(t)\|}{\|x(s)-x(t)\|}\le\frac{2e\,m_1\Lambda\kappa^{\nu+2}}a<\frac{2^{11/4}e\,m_1\Lambda}a=\gamma .
 \]
 Since $g=0$ on $[1,\infty)$ and $x(t)\to0$, Lemma~\ref{lem:reduction} gives $\cG$ satisfying \eqref{eq:Hg} and (i).
 
@@ -657,7 +680,7 @@ For every $2<p<\infty$,
 \[
 \frac{c_0}p\le\gamma_p^{\mathrm{opt}}\le\min\Bigl\{1,\frac1{\sqrt{c_*p}}\Bigr\}\le\frac{c_*^{-1/2}}{\sqrt p},
 \]
-where $c_0>0$ is absolute and $c_*^{-1/2}=230.71\ldots$.
+where $c_0>0$ is absolute and $c_*^{-1/2}=(2\ln2)^{1/2}C_*\approx388.0$.
 \end{corollary}
 
 \begin{proof}
@@ -667,7 +690,7 @@ The lower bound is Theorem~\ref{thm:sobolev}, with $\gamma_p\ge c_0/p$. For $\ga
 \begin{remark}\label{rem:power}
 (a) The order of $\gamma_p^{\mathrm{opt}}$ as $p\to\infty$ is not known. Since $\gamma_p^{\mathrm{opt}}\ge\min\{\frac14,\frac1{2C_p}\}$, it is related to the growth of the uniform constant $C_p$ of Lemma~\ref{lem:multiplier}, which we have not determined.
 
-(b) The script \nolinkurl{check_power.py} in \nolinkurl{code/} tests the mechanism of the proof for moderate values $\kappa\in[1.01,\sqrt2]$, with $\gamma$ replaced by $\gamma_\kappa:=C_*\kappa(\kappa^2-1)^{1/2}/\sqrt2$, which exceeds $1$ for these $\kappa$, on $44$ modes. The largest chord ratio found is at most $0.27\,\gamma_\kappa$ in all cases, the inequalities \eqref{eq:power} hold at all tested scales, and the fitted slope of $\log\|x(1-h)-x(1)\|$ against $\log h$ on $[2^{-40},2^{-20}]$ agrees with $1-\beta$ to within $0.013$ (for $\kappa=\sqrt2$: $0.5002$ against $0.5$). For the values of $\kappa$ used in Theorem~\ref{thm:power}, the power law appears only after about $C_*^2/\gamma^2$ modes, which is beyond the reach of double precision.
+(b) The constants in Theorem~\ref{thm:power} are not optimised. With them, $\kappa-1<4.61\cdot10^{-6}$ for $\gamma\le1$, and the growth in \eqref{eq:power} becomes visible only after a number of modes of order $C_*^2/\gamma^2$, which is beyond the reach of double precision. The script \nolinkurl{check_power.py} in \nolinkurl{code/} tests the mechanism of the proof on $44$ modes for moderate values $\kappa\in[1.01,2^{1/4}]$, with $\gamma$ replaced by $\gamma_\kappa:=C_*(1-\kappa^{-2})^{1/2}$, which exceeds $1$ for these $\kappa$. The largest chord ratio found is at most $0.14\,\gamma_\kappa$ in all cases, the inequalities \eqref{eq:power} hold at all tested scales, and the fitted slope of $\log\|x(1-h)-x(1)\|$ against $\log h$ on $[2^{-40},2^{-20}]$ agrees with $1-\beta$ to four decimal places (for $\kappa=2^{1/4}$: $0.7500$ against $0.75$).
 \end{remark}
 
 \section{\texorpdfstring{$C^1$}{C1} nonlinearities}\label{s:C1}
@@ -713,11 +736,11 @@ Let $A$ be as in Theorem~\ref{thm:A}, and let $\gamma>0$ and $\eps>0$. There are
 \end{corollary}
 
 \begin{proof}
-The pair $(\HH,\HH)$ has property (LE) of \cite{JZ} with constant $1$, by Theorem~\ref{thm:KV}, and property (LA$\,1$) with some constant $C_A$, because $\ell^2$ has an unconditional basis and admits a $C^\infty$-smooth Lipschitz bump \cite[Example~20(b)]{JZ}. Both properties then hold with $C:=\max\{1,C_A\}$. Run the construction of Section~\ref{s:A} with $\gamma_0:=\min\{1,\gamma/(16C^3)\}$; the proof of Theorem~\ref{thm:A} gives (i)--(v) for every choice of $\gamma_0\in(0,1]$. By Lemma~\ref{lem:jet}, $f$ is $\gamma_0$-Lipschitz on the closed set $S$ and satisfies condition (W) with $D$, $\sup_S\|D\|\le\gamma_0$. By \cite[Theorem~34]{JZ} (numbering of arXiv:2403.14317v2), applied with $X=Y=\HH$, $\Omega=\HH$ and $L=\gamma_0$, there is a $16C^3\gamma_0$-Lipschitz map $\cG\in C^1(\HH;\HH)$ with $\cG|_S=f$ and $D\cG=D$ on $S$. Then $\cG(0)=0$, $D\cG(0)=0$, $\sup\|D\cG\|\le\Lip(\cG)\le\gamma$, and $\cG(x(t))=g(t)$, so $(Ax)'=-x+\cG(x)$ at every $t\ge0$.
+The pair $(\HH,\HH)$ has property (LE) of \cite{JZ} with constant $1$, by Theorem~\ref{thm:KV}, and property (LA$\,1$) of \cite{JZ} with some constant $C_A\ge1$, because $\ell^2$ has an unconditional basis and admits a $C^\infty$-smooth Lipschitz bump \cite[Example~20(b)]{JZ}. Both properties then hold with $C:=\max\{1,C_A\}$. Since $\HH$ is isometric to $\ell^2$, $C$ is an absolute constant; it is not explicit, because the constant in (LA$\,1$) is not made explicit in \cite{JZ}. Run the construction of Section~\ref{s:A} with $\gamma_0:=\min\{1,\gamma/(16C^3)\}$; the proof of Theorem~\ref{thm:A} gives (i)--(v) for every choice of $\gamma_0\in(0,1]$. By Lemma~\ref{lem:jet}, $f$ is $\gamma_0$-Lipschitz on the closed set $S$ and satisfies condition (W) with $D$, $\sup_S\|D\|\le\gamma_0$. By \cite[Theorem~34]{JZ} (numbering of arXiv v2), applied with $X=Y=\Omega=\HH$, the closed set $S$ and $L=\gamma_0$, there is a $16C^3\gamma_0$-Lipschitz map $\cG\in C^1(\HH;\HH)$ with $\cG|_S=f$ and $D\cG=D$ on $S$. Thus $\sup\|D\cG\|\le\Lip(\cG)\le16C^3\gamma_0$, which is $\gamma_0$ times an absolute but unspecified constant; by the choice of $\gamma_0$ it is at most $\gamma$. Moreover $\cG(0)=0$, $D\cG(0)=0$ and $\cG(x(t))=g(t)$, so $(Ax)'=-x+\cG(x)$ at every $t\ge0$.
 \end{proof}
 
 \begin{remark}\label{rem:C1}
-(a) By \cite[Remark~1.4]{NZ}, a nonlinearity of class $C^r$ satisfying the size condition of \eqref{eq:NZhyp} gives $H^r_{\loc}/C^{r-1}_{\loc}$ regularity. Corollary~\ref{cor:C1} shows that for $r=1$ this cannot be improved to $C^1$, or even to the Lipschitz property. The constant $C_A$ is not explicit in \cite{JZ}, so neither is the relation between $\gamma_0$ and $\gamma$.
+(a) By \cite[Remark~1.4]{NZ}, a nonlinearity of class $C^r$ satisfying the size condition of \eqref{eq:NZhyp} gives $H^r_{\loc}/C^{r-1}_{\loc}$ regularity. Corollary~\ref{cor:C1} shows that for $r=1$ this cannot be improved to $C^1$, or even to the Lipschitz property.
 
 (b) Along $S$, the proof gives $\|D\cG(x(t))\|\le(e^2m_1/J)N(t)^{-1/2}$, a logarithmic modulus of continuity at $x(1)$. So the construction does not give $\cG\in C^{1,\alpha}$; see Section~\ref{s:open}. The output of \nolinkurl{check_thmA.py} confirms Lemma~\ref{lem:local} numerically, but at accessible scales $\|D(x(t))\|$ stays close to $\gamma_0$: the bound $(e^2m_1/J)N(t)^{-1/2}$ is smaller than $\gamma_0$ only when $N(t)>(e^2m_1/J)^2\gamma_0^{-2}\approx2400\gamma_0^{-2}$.
 
@@ -726,33 +749,21 @@ The pair $(\HH,\HH)$ has property (LE) of \cite{JZ} with constant $1$, by Theore
 
 \section{The spirals of the companion paper}\label{s:spiral}
 
-The finite-time extinction solutions of \cite[Theorem~1.1]{Iv1} are bounded and decaying (they vanish after a finite time $t'$), and they are $C^1$ \cite[Lemma~4.1]{Iv1}. Here we show that they are $C^{1,1}$ but not $C^2$, so they do not bear on the Question. We use the notation of \cite[Section~3]{Iv1}: $k\in(0,\frac18]$, $q=1-k$, $L=\pi^2/(4k)$, $J_n=[nL,(n+1)L]$, $\ell=\Theta-nL$ on $J_n$, the profile $\phi$, $\eta=\phi'=k\sin(\pi\ell/L)$, $\sigma=\sin\phi\cos\phi$, $a(\ell)=1-k\sin^2\phi$, the unit vectors $E=\cos\phi\,e_n+\sin\phi\,e_{n+1}$ and $E_n^\perp=-\sin\phi\,e_n+\cos\phi\,e_{n+1}$ on $J_n$, the time change $\tau(\Theta)=\int_0^\Theta\ip{AE}{E}$ with inverse $\Theta(t)$, and $x(t)=\eps e^{-\Theta(t)}E(\Theta(t))$ for $t<t'$, $x(t)=0$ for $t\ge t'$. A dot denotes $d/d\Theta$.
+The finite-time extinction solutions of \cite[Theorem~1.1]{Iv1} are bounded and decaying (they vanish after a finite time $t'$), and they are $C^1$ \cite[Lemma~4.1]{Iv1}. Here we record that they are $C^{1,1}$ but not $C^2$, so they do not bear on the Question. We use the notation of \cite[Section~3]{Iv1}: $k\in(0,\frac18]$, $q=1-k$, $L=\pi^2/(4k)$, $J_n=[nL,(n+1)L]$, $\ell=\Theta-nL$ on $J_n$, the profile $\phi$, $\eta=\phi'=k\sin(\pi\ell/L)$, $\sigma=\sin\phi\cos\phi$, $a(\ell)=1-k\sin^2\phi$, the unit vectors $E=\cos\phi\,e_n+\sin\phi\,e_{n+1}$ and $E_n^\perp=-\sin\phi\,e_n+\cos\phi\,e_{n+1}$ on $J_n$, the time change $\tau(\Theta)=\int_0^\Theta\ip{AE}{E}$ with inverse $\Theta(t)$, and $x(t)=\eps e^{-\Theta(t)}E(\Theta(t))$ for $t<t'$, $x(t)=0$ for $t\ge t'$. A dot denotes $d/d\Theta$.
 
-\begin{proposition}\label{prop:spiral}
-The solution $x$ of \cite[Theorem~1.1]{Iv1} is $C^\infty$ on each interval $(\tau(nL),\tau((n+1)L))$ and on $(t',\infty)$, and $x'$ is Lipschitz on $[0,\infty)$ with constant $3\eps$. At each node $t_n:=\tau((n+1)L)$, $n\ge0$, the one-sided second derivatives of $x$ exist and
+\begin{remark}\label{rem:spiral}
+The solution $x$ of \cite[Theorem~1.1]{Iv1} is $C^{1,1}$ but not $C^2$. More precisely, $x$ is $C^\infty$ on each interval $(\tau(nL),\tau((n+1)L))$ and on $(t',\infty)$, $x'$ is Lipschitz on $[0,\infty)$, and at each node $t_n:=\tau((n+1)L)$, $n\ge0$, the one-sided second derivatives of $x$ exist and
 \[
-x''(t_n^+)-x''(t_n^-)=\frac{\eps e^{-(n+1)L}}{q^{2(n+1)}}\cdot\frac{k\pi}L\,(e_{n+2}-e_n)\ne0 .
+x''(t_n^+)-x''(t_n^-)=\frac{\eps e^{-(n+1)L}}{q^{2(n+1)}}\cdot\frac{k\pi}L\,(e_{n+2}-e_n)\ne0 ,
 \]
-In particular, $x\in C^{1,1}([0,\infty);\HH)$ and $x\notin C^2$ on any neighbourhood of $t_n$.
-\end{proposition}
+so that $x$ is not $C^2$ on any neighbourhood of $t_n$; the nodes accumulate at $t'$.
 
-\begin{proof}
-On $J_n$ let $a_*(\Theta):=\ip{AE}{E}=q^na(\ell)\in[q^{n+1},q^n]$; then $\dot a_*=q^na'(\ell)=-2kq^n\sigma\eta$, so $|\dot a_*|\le k^2q^n$, and $\Theta'(t)=1/a_*$. By \cite[Lemma~4.1(b)]{Iv1}, $x'(t)=X(\Theta(t))$ for $t<t'$, with $X:=\eps e^{-\Theta}(\dot E-E)/a_*$. On each $J_n$ all these functions are $C^\infty$ in $\Theta$, so $x$ is $C^\infty$ on $(\tau(nL),\tau((n+1)L))$, and there $x''=\dot X/a_*$, with
+To see this, let $a_*:=\ip{AE}{E}=q^na(\ell)\in[q^{n+1},q^n]$ on $J_n$, so that $\Theta'(t)=1/a_*$ and $\dot a_*=q^na'(\ell)=-2kq^n\sigma\eta$. By \cite[Lemma~4.1(b)]{Iv1}, $x'(t)=X(\Theta(t))$ for $t<t'$, with $X:=\eps e^{-\Theta}(\dot E-E)/a_*$, and $x'$ is continuous on $[0,\infty)$ and vanishes on $[t',\infty)$. On each $J_n$ these functions are $C^\infty$ in $\Theta$, and $x''=\dot X/a_*$ on the corresponding time interval, where
 \[
 \dot X=\frac{\eps e^{-\Theta}}{a_*}\bigl((\ddot E-\dot E)-(\dot E-E)\bigr)-\frac{\eps e^{-\Theta}\dot a_*}{a_*^2}(\dot E-E).
 \]
-We have $\dot E=\eta E_n^\perp$ and $\ddot E=\eta'E_n^\perp-\eta^2E$, so $\|\dot E-E\|=(1+\eta^2)^{1/2}\le(1+k^2)^{1/2}$ and $\|\ddot E-\dot E\|\le|\eta'|+\eta^2+\eta\le\frac{4k^2}\pi+k^2+k$, using $|\eta'|\le k\pi/L=4k^2/\pi$. Hence on $J_n$, with $k\le\frac18$ and $q\ge\frac78$,
-\[
-\|\dot X\|\le\frac{\eps e^{-\Theta}}{q^{n+1}}\Bigl(\frac{4k^2}\pi+k^2+k+(1+k^2)^{1/2}\Bigl(1+\frac{k^2}q\Bigr)\Bigr)\le\frac{2\eps e^{-\Theta}}{q^{n+1}},
-\]
-and since $\Theta\ge nL$ and $e^{-L}\le e^{-2\pi^2}<q^2$,
-\[
-\|x''\|\le\frac{2\eps e^{-nL}}{q^{2n+2}}=\frac{2\eps}{q^2}\Bigl(\frac{e^{-L}}{q^2}\Bigr)^n\le\frac{128}{49}\eps\le3\eps .
-\]
-Since $x'$ is continuous on $[0,\infty)$ and vanishes on $[t',\infty)$ \cite[Lemma~4.1(b)]{Iv1}, the mean value inequality on the pieces shows that $x'$ is $3\eps$-Lipschitz on $[0,\infty)$.
-
-At $\Theta_n:=(n+1)L$ we have $\eta=0$ from both sides, so $\dot E=0$, $\dot a_*=0$, $E=e_{n+1}$ and $a_*=q^{n+1}$. From the left ($\ell=L$ in $J_n$), $\eta'(L)=-k\pi/L$ and $E_n^\perp=-e_n$, so $\ddot E(\Theta_n^-)=\frac{k\pi}Le_n$; from the right ($\ell=0$ in $J_{n+1}$), $\eta'(0)=k\pi/L$ and $E_{n+1}^\perp=e_{n+2}$, so $\ddot E(\Theta_n^+)=\frac{k\pi}Le_{n+2}$. Hence the one-sided values of $x''=\dot X/a_*$ at $t_n$ exist, and they differ by $\eps e^{-\Theta_n}q^{-2(n+1)}(\ddot E(\Theta_n^+)-\ddot E(\Theta_n^-))$, which is the stated vector.
-\end{proof}
+Since $\dot E=\eta E_n^\perp$ and $\ddot E=\eta'E_n^\perp-\eta^2E$, with $|\eta|\le k$, $|\eta'|\le k\pi/L$ and $|\dot a_*|\le k^2q^n$, this gives $\|x''\|\le C\eps e^{-nL}q^{-2n}$ on the $n$-th piece, with an absolute constant $C$. Since $e^{-L}\le e^{-2\pi^2}<q^2$, these bounds are uniform in $n$, so $x'$ is Lipschitz on $[0,\infty)$. At $\Theta_n:=(n+1)L$ we have $\eta=0$ from both sides, so $\dot E=0$, $\dot a_*=0$, $E=e_{n+1}$ and $a_*=q^{n+1}$. From the left ($\ell=L$ in $J_n$), $\eta'(L)=-k\pi/L$ and $E_n^\perp=-e_n$, so $\ddot E(\Theta_n^-)=\frac{k\pi}Le_n$; from the right ($\ell=0$ in $J_{n+1}$), $\eta'(0)=k\pi/L$ and $E_{n+1}^\perp=e_{n+2}$, so $\ddot E(\Theta_n^+)=\frac{k\pi}Le_{n+2}$. Hence the one-sided values of $x''=\dot X/a_*$ at $t_n$ exist, and they differ by $\eps e^{-\Theta_n}q^{-2(n+1)}(\ddot E(\Theta_n^+)-\ddot E(\Theta_n^-))$, which is the vector displayed above.
+\end{remark}
 
 The solutions of \cite[Theorem~1.2]{Iv1} are also $C^1$, by the statement of that theorem; we have not examined their second derivatives.
 
@@ -812,9 +823,6 @@ J.~L.~Rubio de Francia, F.~J.~Ruiz and J.~L.~Torrea, \emph{Calder\'on--Zygmund t
 
 \bibitem{Va}
 F.~A.~Valentine, \emph{A Lipschitz condition preserving extension for a vector function}, Amer. J. Math. \textbf{67} (1945), 83--93.
-
-\bibitem{We}
-L.~Weis, \emph{Operator-valued Fourier multiplier theorems and maximal $L_p$-regularity}, Math. Ann. \textbf{319} (2001), no.~4, 735--758.
 
 \bibitem{Z1}
 K.~Zumbrun, \emph{Invariant manifolds for a class of degenerate evolution equations and structure of kinetic shock layers}, in: Theory, Numerics and Applications of Hyperbolic Problems~II (Aachen, 2016), Springer Proc. Math. Stat. \textbf{237}, Springer, Cham, 2018, 691--714; arXiv:1612.06489.

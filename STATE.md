@@ -22,7 +22,8 @@ nry-constant (14), smooth-backward-uniqueness (16).
   blind check of Cor 1.2(b)/Rem 5.3, Cor 1.4, Prop 6.2 running (bc-c3345a89…).
 - nonsmooth-decay (P134-Q1, Lipschitz version): ALL claims VERIFIED. Paper written (18 pp., 'Failure of instantaneous smoothing for a
   degenerate evolution equation with Lipschitz nonlinearity'); writer resumed (12:22 PT) for the second blind's fixes (Hörmander condition,
-  JZ v2 numbering, reduction lemma for decaying curves, verified constants, drop 'pending' labels); then two paper audits.
+  JZ v2 numbering, reduction lemma for decaying curves, verified constants, drop 'pending' labels) — done (19 pp.); paper audits 1, 2
+  running (bc-a7a9f7e9…, bc-bf630e22…).
 - gradient-curve-tail (P037-Q2): Theorem 1′ P(ℓ_z > R) ≤ C R⁴ e^{−4R}, Lemma I, E ℓ_0 = π/4 VERIFIED (11:25 PT); paper written (12 pp.);
   paper audits 1, 2 running (bc-97bb028e…, bc-1fcf428e…).
 

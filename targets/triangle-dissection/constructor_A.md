@@ -121,6 +121,11 @@ reflection of $\Delta_s$ in its altitude through $0$ ($p\mapsto(p_2,p_1)$). Mode
 | $F_{\rm bary}(7,7)$, `c3_1` / `m_1` | UNSAT / UNSAT (implied by Prop. 4.1) | 1.3 s / 8 s |
 | $F_{\rm unit}(14,7)$, `c3_1` / `m_1` | UNSAT / UNSAT | 16 s / 31 s |
 | $F_{\rm bary}(14,7)$, `c3_1` (1176 tiles, 3.2M variables) | UNSAT | 183 s |
+| $F_{\rm bary}(14,7)$, `m_1` (3.2M variables) | UNSAT | about 21 min CPU |
+| $F_{\rm unit}(14,7)$, no symmetry | unresolved (stopped after 25 min CPU) | – |
+
+[proved, computer; standalone CaDiCaL, no DRAT for the side-14 runs]. Note: `c3_1` covers $r$-invariant dissections
+with exactly one $r$-invariant piece; $r$-invariant dissections of other orbit types (e.g. $1+1+1+1+3$) are not covered.
 
 ## 7. Certification of the UNSAT claims
 Two independent lines of evidence.
@@ -135,8 +140,8 @@ records the md5 of the CNF, so a referee can regenerate and re-check. Status:
 | $F_{\rm unit}(7,7)$ | UNSAT, 2 s | 7.1 MB | VERIFIED (3 s) |
 | $F_{\rm bary}(7,42)$ | UNSAT, 191 s | 139 MB | VERIFIED (351 s) |
 | $F_{\rm bary}(7,7)$ | UNSAT, 267 s | 174 MB | VERIFIED (373 s) |
-| $F_{\rm bary}(7,14)$ | (running) | | |
-| $F_{\rm bary}(7,21)$ | (queued) | | |
+| $F_{\rm bary}(7,14)$ | UNSAT, 610 s | 384 MB | VERIFIED (988 s) |
+| $F_{\rm bary}(7,21)$ | (running) | | |
 
 A DRAT certificate certifies the CNF, not the encoding; the encoding is covered by Lemma 2.1 and by (ii).
 
@@ -190,3 +195,48 @@ $2m+1$ in $b$, $f$ is constant; so is $g=f$. A window has $K$ cells, so $Kc=0$. 
 
 Consequently the UNSAT results above are boundary effects. Non-tileability proofs, if any exist, need finer tools
 such as Conway–Lagarias tiling groups.
+
+**All 24 heptiamonds.** `polyiamond_all.py` enumerates free polyiamonds (counts $1,1,1,3,4,12,24,66$ for
+$k=1..8$, matching the known sequence) and runs the tiling SAT for each. Corner test (`wedge_test.py`): the
+*strip index* of a cell is $a+b$ for $U_{a,b}$ and $a+b+1$ for $D_{a,b}$, adjacent cells differ by at most 1 in it, and
+$\Delta_L$ is the set of cells of index $\le L-1$ in the corner $a,b\ge0$. Let $W(P,r)$ ask for disjoint copies of $P$
+inside $\Delta_{r+k-1}$ covering every cell of index $<r$ exactly once.
+
+*Lemma 8.2* [proved]. If $W(P,r)$ has no solution, then $P$ tiles no triangle of side $L\ge r+k-1$.
+*Proof.* In a tiling of $\Delta_L$, the tiles meeting a cell of index $<r$ consist of cells of index $\le r+k-2$
+(connectivity), hence lie in $\Delta_{r+k-1}$, and they cover the cells of index $<r$ exactly once. $\square$
+
+Results [proved, computer; solver results, no DRAT]: $W(P,7)$ is UNSAT for 22 of the 24 heptiamonds; with Lemma 8.2
+($L\ge13$) and $F_{\rm unit}(7,7)=\emptyset$ (DRAT-certified; covers $L=7$, since any tiling of $\Delta_7$ by 7 congruent
+heptiamonds lies in $F_{\rm unit}(7,7)$) these 22 heptiamonds tile no equilateral triangle at all. The two exceptions
+($W(P,r)$ SAT for $r\le35$) are the straight heptiamond and the zigzag heptiamond
+$\{U_{0,0},D_{0,0},D_{-1,0},U_{1,0},U_{-1,1},D_{1,-1},D_{-2,1}\}$. The zigzag one tiles no triangle of side
+$L\in\{7,14,\dots,84\}$ (each instance UNSAT in $<0.5$ s, which suggests an obstruction from two corners on one side;
+not proved for all $L$). The straight one tiles no triangle of side $\le42$; $120^\circ$-symmetric tilings of sides
+63, 84, 105: see the log below.
+
+**Corollary 8.3** [proved, computer]. No equilateral triangle of side $\le 42$ is tiled by congruent copies of one
+heptiamond. (So the polyiamond route to $7k^2$ needs $k\ge7$; it does not bear on $7\in S$.)
+
+## 9. Structural constraints in the grid families [proved]
+Fix a base tile $t_0$ (in an up-cell). Since $G$ acts simply transitively on tiles, every tile is $t=g_tt_0$ for a
+unique $g_t\in G$. For a character $\chi$ of $D_6$ (lifted to $G$ through the linear part) put $\varepsilon_\chi(t)=\chi(g_t)$
+and $E_\chi(X)=\sum_{t\in X}\varepsilon_\chi(t)$; then $\varepsilon_\chi(gt)=\chi(g)\varepsilon_\chi(t)$.
+
+**Lemma 9.1.** If $\Delta_s=\bigcup_i\varphi_i(S)$ is a dissection in $F_{\rm bary}(s,n)$ and $p_\chi$ (resp. $q_\chi$)
+of the $\varphi_i$ have $\chi(\varphi_i)=1$ (resp. $-1$), then $E_\chi(\Delta_s)=(p_\chi-q_\chi)E_\chi(S)$. For the three
+non-trivial characters: $\det$ ($\varepsilon$ = handedness of the tile), $\chi_c$ (cell orientation; $\varepsilon=\pm1$
+for tiles in up/down cells) and $\det\chi_c$,
+$$(p_{\det}-q_{\det})E_{\det}(S)=0,\qquad (p_c-q_c)\,(n_U-n_D)=6s,\qquad (p_{\det\chi_c}-q_{\det\chi_c})E_{\det\chi_c}(S)=0,$$
+where $n_U,n_D$ are the numbers of tiles of $S$ in up- and down-cells. In $F_{\rm unit}(s,n)$ the middle identity reads
+$s=(p-q)(a-b)$ ($a,b$ = up- and down-cells of $S$); this is L1 of NOTE.md.
+*Proof.* Sum $\varepsilon_\chi$ over the disjoint union. The 6 tiles of a cell alternate in handedness, so
+$E_{\det}(\Delta_s)=E_{\det\chi_c}(\Delta_s)=0$, and $E_{\chi_c}(\Delta_s)=6(\#\text{up}-\#\text{down})=6s$. $\square$
+
+*Consequence for odd $n$.* $p_\chi-q_\chi$ is odd, hence non-zero, so in $S$ left- and right-handed tiles are equally
+frequent among the tiles in up-cells and among those in down-cells, and $(p_c-q_c)\mid 6s$. For $s=n=7$ the options
+are $(p_c-q_c,\,n_U-n_D)\in\{(\pm1,\pm42),(\pm3,\pm14),(\pm7,\pm6)\}$. These are constraints, not obstructions.
+Similarly, for both 2-dimensional irreducible representations $\rho$ of $D_6$ one gets $\rho(\mathbf 1_{\Delta_s})=0$ in
+the group ring (each cell contributes a sum of $\rho$ over a coset of the cell stabiliser $D_3$, which vanishes), so
+$\rho(F)\rho(A)=0$ for the factorisation $\mathbf 1_{\Delta_s}=F\cdot A$ ($F=\sum\varphi_i$, $A=\sum_{t\in S}g_t$): again
+no contradiction by itself.

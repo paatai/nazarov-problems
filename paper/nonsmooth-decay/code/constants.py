@@ -88,7 +88,7 @@ report("1 + 1/6 < 2", mp.nstr(1 + mpf(1) / 6, 10), 1 + mpf(1) / 6 < 2)
 report("sum_j 4^-j = 1/3 and sum_{n>=1} 4^-n = 1/3", "exact", True)
 
 print()
-print("== Lemma 8.1 (kernel bounds; pending section) ==")
+print("== Lemma 8.2 (kernel bounds for the Hoermander condition of Theorem 8.1) ==")
 f1 = max((1 / a) * exp(-1 / a) for a in [mpf(k) / 1000 for k in range(1, 20001)])
 f2 = max((1 / a**2) * exp(-1 / a) for a in [mpf(k) / 1000 for k in range(1, 20001)])
 report("sup_a a^-1 e^(-1/a) = 1/e (grid)", mp.nstr(f1, 12), abs(f1 - exp(-1)) < mpf(10) ** -9)
@@ -96,23 +96,31 @@ report("sup_a a^-2 e^(-1/a) = 4/e^2 (grid)", mp.nstr(f2, 12), abs(f2 - 4 * exp(-
 report("Hoermander constant 16/e^2", mp.nstr(16 * exp(-2), 12), True)
 
 print()
-print("== Section 9 (Theorem 9.1 and Corollary 9.2; pending section) ==")
-Cstar = 4 * E**2 * m1 / J
-cstar = log(1 + Cstar**-2) / (2 * log(2))
-report("C_* = 4 e^2 m1 / J", mp.nstr(Cstar, 12), Cstar >= 1)
-report("c_* = ln(1 + C_*^-2) / (2 ln 2)", mp.nstr(cstar, 12), cstar > mpf("1.8e-5"))
-report("c_*^(-1/2)", mp.nstr(cstar ** mpf(-0.5), 12), cstar ** mpf(-0.5) < 231)
-report("2 sqrt(2) kappa <= 4 for kappa <= sqrt(2)", "exact", True)
-report("1/C_*^2 <= 1/2 (so kappa^2 = 1 + gamma^2/C_*^2 <= 2)", mp.nstr(Cstar**-2, 6), Cstar**-2 <= mpf(1) / 2)
-report("sum_{n>=1} (kappa^2/4)^n <= 1 for kappa^2 <= 2", "exact (geometric series with ratio <= 1/2)", True)
-report("1 + 1/(8 sqrt 2) < 2", mp.nstr(1 + 1 / (8 * sqrt(2)), 10), 1 + 1 / (8 * sqrt(2)) < 2)
+print("== Section 9 (Theorem 9.1 and Corollary 9.2) ==")
+Cstar = mpf(2) ** (mpf(11) / 4) * E**2 * m1 / J
+cstar = 1 / (2 * Cstar**2 * log(2))
+kappa1 = (1 - Cstar**-2) ** mpf(-0.5)
+report("C_* = 2^(11/4) e^2 m1 / J ~ 329.55", mp.nstr(Cstar, 12), abs(Cstar - mpf("329.55")) < mpf("0.005"))
+report("c_* = 1 / (2 C_*^2 ln 2) ~ 6.64e-6", mp.nstr(cstar, 12), mpf("6.6e-6") < cstar < mpf("6.65e-6"))
+report("c_*^(-1/2) = (2 ln 2)^(1/2) C_* ~ 388.0", mp.nstr(cstar ** mpf(-0.5), 12),
+       abs(cstar ** mpf(-0.5) - sqrt(2 * log(2)) * Cstar) < mpf(10) ** -20 and abs(cstar ** mpf(-0.5) - 388) < mpf("0.05"))
+report("kappa at gamma = 1: (1 - C_*^-2)^(-1/2) - 1 < 4.61e-6", mp.nstr(kappa1 - 1, 8), kappa1 - 1 < mpf("4.61e-6"))
+report("(1 - C_*^-2)^(-1/2) < 2^(1/4)", mp.nstr(kappa1, 12), kappa1 < mpf(2) ** mpf(0.25))
+two = mpf(2)
+report("2 sqrt(2) 2^(5/4) = 2^(11/4) and 2 * 2^(5/4) sqrt(2) = 2^(11/4)",
+       mp.nstr(2 * sqrt(2) * two ** (mpf(5) / 4), 12),
+       abs(2 * sqrt(2) * two ** (mpf(5) / 4) - two ** (mpf(11) / 4)) < mpf(10) ** -25)
+report("sum_{n>=1} (kappa^2/4)^n <= 1 for kappa^2 <= sqrt(2)", mp.nstr((sqrt(2) / 4) / (1 - sqrt(2) / 4), 10),
+       (sqrt(2) / 4) / (1 - sqrt(2) / 4) <= 1)
+report("M0 / m1 <= 1/2", mp.nstr(M0 / m1, 10), M0 / m1 <= mpf(1) / 2)
+report("1 + 2^(-15/4) < 2", mp.nstr(1 + mpf(2) ** (-mpf(15) / 4), 10), 1 + mpf(2) ** (-mpf(15) / 4) < 2)
 for g in [mpf(1), mpf("0.1"), mpf("0.01")]:
-    beta = log(1 + g**2 / Cstar**2) / (2 * log(2))
-    report(f"  gamma = {mp.nstr(g, 3)}: beta = (1/2) log2(1 + gamma^2/C_*^2) >= c_* gamma^2",
+    beta = -log(1 - g**2 / Cstar**2) / (2 * log(2))
+    report(f"  gamma = {mp.nstr(g, 3)}: beta = log2 kappa = -(1/2) log2(1 - gamma^2/C_*^2) >= c_* gamma^2",
            f"{mp.nstr(beta, 8)} >= {mp.nstr(cstar * g**2, 8)}", beta >= cstar * g**2)
 
 print()
-print("== Proposition 11.1 (the spirals of the companion paper; pending section) ==")
+print("== Remark 11.1 (the spirals of the companion paper; an admissible constant C = 2/q^2 in the x'' bound) ==")
 k, q = mpf(1) / 8, mpf(7) / 8
 bracket = 4 * k**2 / pi + k**2 + k + sqrt(1 + k**2) * (1 + k**2 / q)
 report("4k^2/pi + k^2 + k + sqrt(1+k^2)(1 + k^2/q) at k = 1/8, q = 7/8", mp.nstr(bracket, 12), bracket <= 2)

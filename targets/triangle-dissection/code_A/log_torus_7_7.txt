@@ -1,0 +1,1 @@
+[torus] m=7 n=7 torus tiles=588 |D|=294 |H|=588 vars=202762 clauses=662776

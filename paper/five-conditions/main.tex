@@ -1,0 +1,743 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem*{ntvthm}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Tone}{\mathrm{T}_1}
+\newcommand{\Ttwo}{\mathrm{T}_2}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\Ew}{\mathbb{E}_w}
+\newcommand{\Ev}{\mathbb{E}_v}
+\newcommand{\sm}{\subsetneq}
+\raggedbottom
+
+\begin{document}
+
+\title[The five conditions of Nazarov, Treil and Volberg are not independent]{The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42C40, 47B38}
+\keywords{Two-weight inequalities, Haar multipliers, Bellman function, testing conditions, positive dyadic operators}
+
+\begin{abstract}
+Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, our theorem excludes $7$ and our examples realise $8$. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\D=\{[k2^j,(k+1)2^j):j,k\in\Z\}$ be the dyadic intervals of $\R$. For $I\in\D$ let $I_-$ and $I_+$ be its left and right halves, $\av{f}{I}=|I|^{-1}\int_If$, $\Delta_If=\av{f}{I_-}-\av{f}{I_+}$, and $h_I=|I|^{-1/2}(\chi_{I_-}-\chi_{I_+})$. For a choice of signs $\sigma=(\sigma_I)_{I\in\D}\in\{-1,1\}^{\D}$ the Haar multiplier is $T_\sigma f=\sum_{I\in\D}\sigma_I(f,h_I)h_I$. A pair of weights $(v,w)$ is \emph{admissible} if $v,w\ge0$ are locally integrable and $0<\av{v}{I},\av{w}{I}<\infty$ for every $I\in\D$. Nazarov, Treil and Volberg~\cite{NTV99} characterized the admissible pairs for which
+\[
+\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty,
+\]
+that is, for which the operators $M_v^{1/2}T_\sigma M_w^{1/2}$ ($M_u$ is multiplication by $u$) are uniformly bounded on $L^2$. Following~\cite{NTV99}, put
+\[
+\alpha_I=\left|\frac{\Delta_Iv}{\av{v}{I}}\right|\left|\frac{\Delta_Iw}{\av{w}{I}}\right||I|,\qquad
+T_0f=\sum_{I\in\D}\frac{1}{|I|}\av{f}{I}\alpha_I\chi_I ,
+\]
+and write $\D(J)=\{I\in\D:I\subseteq J\}$. The five conditions are the following; each of them means that there is a constant $C<\infty$ such that the inequality holds for all $J\in\D$:
+\begin{align}
+&\av{v}{J}\av{w}{J}\le C, \tag{1.1}\label{c11}\\
+&\frac{1}{|J|}\sum_{I\in\D(J)}|\Delta_Iw|^2\av{v}{I}|I|\le C\av{w}{J}, \tag{1.2}\label{c12}\\
+&\frac{1}{|J|}\sum_{I\in\D(J)}|\Delta_Iv|^2\av{w}{I}|I|\le C\av{v}{J}, \tag{1.3}\label{c13}\\
+&\frac{1}{|J|}\int_J\Bigl(\sum_{I\in\D(J)}\frac{1}{|I|}\av{w}{I}\alpha_I\chi_I\Bigr)^2v\le C\av{w}{J}, \tag{$\mathrm{T}_1$}\label{t1}\\
+&\frac{1}{|J|}\int_J\Bigl(\sum_{I\in\D(J)}\frac{1}{|I|}\av{v}{I}\alpha_I\chi_I\Bigr)^2w\le C\av{v}{J}. \tag{$\mathrm{T}_2$}\label{t2}
+\end{align}
+The labels \eqref{c11}--\eqref{c13} are those of~\cite[Section~1]{NTV99}. The conditions \eqref{t1} and \eqref{t2} are the conditions of~\cite[Theorem~0.3]{NTV99}. The main results of~\cite{NTV99} on this problem are the following two theorems.
+
+\begin{ntvthm}[{\cite[Theorem~0.2]{NTV99}}]
+For an admissible pair, $\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty$ if and only if \eqref{c11}, \eqref{c12} and \eqref{c13} hold and $T_0$ is bounded from $L^2(w^{-1})$ to $L^2(v)$.
+\end{ntvthm}
+
+\begin{ntvthm}[{\cite[Theorem~0.3]{NTV99}}]
+$T_0$ is bounded from $L^2(w^{-1})$ to $L^2(v)$ if and only if \eqref{t1} and \eqref{t2} hold.
+\end{ntvthm}
+
+Condition \eqref{c11} is a joint $A_2$ condition. In the one-weight case $v=w^{-1}$ it is the Muckenhoupt condition $A_2$, and then \eqref{c12} and \eqref{c13} follow from it~\cite{FKP,B}, as noted in~\cite[Section~1]{NTV99}. In general neither \eqref{c12} nor \eqref{c13} follows from \eqref{c11}~\cite{N}. Conditions \eqref{c12} and \eqref{c13} come from testing the multipliers on $w\chi_J$ and $v\chi_J$ and averaging over the signs. Conditions \eqref{t1} and \eqref{t2} are testing conditions in the sense of Sawyer~\cite{S1,S2} for the positive operator~$T_0$. In the concluding remarks of~\cite{NTV99} (Section~10, item~2; page~35 of the arXiv version) the authors write:
+\begin{quote}
+2) One wonders whether the 5 conditions in our list in Section 1 are independent. This is most probably so, but the proof should be quite involved. At least it follows from [N] that (1.1) does not imply neither (1.2) nor (1.3).
+\end{quote}
+Section~1 of~\cite{NTV99} displays \eqref{c11}--\eqref{c13}. We read ``the 5 conditions'' as \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2}: the conditions of the two theorems above, where the last two characterize the boundedness of~$T_0$. We read ``independent'' as: none of the five conditions follows from the other four. The answer is negative.
+
+\subsection{Results}
+
+\begin{mainthm}\label{thm:A}
+Let $(v,w)$ be an admissible pair. If \eqref{c11} holds with constant $Q$ and \eqref{t1} holds with constant $T$, then \eqref{c12} holds with constant $\frac{16}{3}Q+3T$. Symmetrically, if \eqref{c11} holds with constant $Q$ and \eqref{t2} holds with constant $T'$, then \eqref{c13} holds with constant $\frac{16}{3}Q+3T'$.
+\end{mainthm}
+
+So \eqref{c12} follows from \eqref{c11} and \eqref{t1}, and \eqref{c13} follows from \eqref{c11} and \eqref{t2}: the five conditions are not independent. The answer does not depend on whether the sums in the conditions run over $I\subseteq J$ or over $I\subsetneq J$ (Remark~\ref{rem:readings} and Corollary~\ref{cor:strict}). It also stays the same if \eqref{t1} and \eqref{t2} are replaced by the boundedness of $T_0$, since testing $T_0$ on $w\chi_J$ gives \eqref{t1} with constant $\|T_0\|^2$. Theorem~\ref{thm:local} is a local form of Theorem~\ref{thm:A}.
+
+\begin{maincor}\label{cor:B}
+For an admissible pair the following are equivalent:
+\begin{enumerate}
+\item $\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty$;
+\item \eqref{c11}, \eqref{t1} and \eqref{t2} hold;
+\item \eqref{c11} holds and $T_0$ is bounded from $L^2(w^{-1})$ to $L^2(v)$.
+\end{enumerate}
+\end{maincor}
+
+Call the set of conditions that a pair violates its \emph{fail-set}; we write it with the labels, for example $\{1.2,\Tone\}$.
+
+\begin{mainthm}\label{thm:C}
+Each of the eight sets
+\[
+\emptyset,\ \{1.2,\Tone\},\ \{1.3,\Ttwo\},\ \{1.2,1.3,\Tone,\Ttwo\},\ \{1.1\},\ \{1.1,1.2,\Tone\},\ \{1.1,1.3,\Ttwo\},\ \{1.1,1.2,1.3,\Tone,\Ttwo\}
+\]
+is the fail-set of an admissible pair, under either reading ($\subseteq$ or $\subsetneq$) of the conditions. In particular each of the eight combinations of truth values of \eqref{c11}, \eqref{t1}, \eqref{t2} occurs, and these three conditions are independent.
+\end{mainthm}
+
+The pair with fail-set $\{1.1\}$ is explicit: $v=w=W$, where $W=k+1$ on $[2^{-k-1},2^{-k})$ for $k\ge0$ and $W=2$ off $[0,1)$. It satisfies \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} with best constants $12$, $12$, $96\ln2-48$, $96\ln2-48$, while $\av{v}{J}\av{w}{J}$ is unbounded (Example~\ref{ex:log}). So \eqref{c11} does not follow from the other four conditions. The other pairs are built from ``spine'' blocks (Example~\ref{ex:spine}) glued along the line (Lemma~\ref{lem:glue}).
+
+Of the $32$ subsets of the five conditions, Theorem~\ref{thm:A} shows that $7$ are not fail-sets, Theorem~\ref{thm:C} shows that $8$ are, and $17$ remain undecided (Section~\ref{sec:table}). The basic undecided question is Problem~\ref{prob:N3}: do \eqref{c11}, \eqref{c12}, \eqref{c13} and \eqref{t2} imply \eqref{t1}? By Theorem~\ref{thm:A} this is the same as asking whether \eqref{c11}, \eqref{c12} and \eqref{t2} imply \eqref{t1}.
+
+Section~\ref{sec:pending} contains further results that were still under independent verification when this paper was written. It gives an elementary block that realises five more of the undecided sets, and reductions of Problem~\ref{prob:N3}.
+
+\subsection{Method and related work}
+The proof of Theorem~\ref{thm:A} uses the Bellman function method of~\cite{NTV99}. The variables are those of~\cite[Section~7]{NTV99}: the averages $\av{v}{J}$, $\av{w}{J}$ and the potential
+\[
+K_J=\frac{1}{|J|}\sum_{I\in\D(J)}\av{v}{I}\av{w}{I}\alpha_I .
+\]
+Lemma~\ref{lem:basic} collects the facts about these quantities that we need. Its recursions are exact forms of the computations of discrete Laplacians in~\cite[(7.1)--(7.3)]{NTV99}. Its a priori bound $K_J^2\le\av{v}{J}M_J$, where $M_J$ is the left side of \eqref{t1}, is a sharp form of the Remark after Theorem~5.1 of~\cite{NTV99}. The new ingredient is the function
+\[
+B(a,b,K)=ab^2-\tfrac12bK+\frac{K^2}{4a}=b\Bigl(\tfrac34ab+\frac{(K-ab)^2}{4ab}\Bigr)
+\]
+and its one-step inequality (Lemma~\ref{lem:step}), which holds as an exact identity with a nonnegative remainder. Summing it along the dyadic tree gives Theorem~\ref{thm:A}.
+
+Later work characterized the two-weight boundedness of an individual Haar multiplier, and more generally of well localized operators, by Sawyer-type testing conditions~\cite{NTV08}; an $L^p\to L^q$ version is in~\cite{Vu}. The boundedness of $T_0$ is a two-weight problem for a positive dyadic operator. Such problems were characterized for general positive dyadic operators in~\cite{LSU}, and a short proof of the characterization was given in~\cite{Tr}. The bound for $K_J$ implied by \eqref{c11} alone is~\cite[Lemma~3.3]{NTV99} with $\alpha=1$. Vasyunin and Volberg~\cite{VV} found the exact Bellman function of this estimate. As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:C} and Corollary~\ref{cor:B} are new.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} contains the results under verification.
+
+\section{Notation and basic identities}\label{sec:prelim}
+
+Fix an admissible pair $(v,w)$. For $J\in\D$ and $k\ge0$ let $\D_k(J)=\{I\in\D(J):|I|=2^{-k}|J|\}$, and write $u(I)=\int_Iu$. For $I\in\D$ put
+\[
+a_I=\av{v}{I},\quad b_I=\av{w}{I},\quad s_I=a_Ib_I,
+\]
+and define $x_I,y_I$ by
+\[
+\av{v}{I_-}=a_I(1+x_I),\quad \av{v}{I_+}=a_I(1-x_I),\quad \av{w}{I_-}=b_I(1+y_I),\quad \av{w}{I_+}=b_I(1-y_I).
+\]
+Then $\Delta_Iv=2a_Ix_I$, $\Delta_Iw=2b_Iy_I$, and $|x_I|,|y_I|<1$ because the averages over $I_\pm$ are positive. Moreover $\alpha_I=4|x_Iy_I||I|$. When $I$ is fixed we drop the index and write $a,b,s,x,y$. Define, with values in $[0,\infty]$,
+\begin{align*}
+K_J&=\frac{1}{|J|}\sum_{I\in\D(J)}|\Delta_Iv||\Delta_Iw||I|=\frac{1}{|J|}\sum_{I\in\D(J)}4|x_Iy_I|s_I|I|,\\
+f_I&=\frac{1}{|I|}\av{w}{I}\alpha_I=4|x_Iy_I|b_I,\qquad g_I=\frac{1}{|I|}\av{v}{I}\alpha_I=4|x_Iy_I|a_I,\\
+F_J&=\sum_{I\in\D(J)}f_I\chi_I,\qquad G_J=\sum_{I\in\D(J)}g_I\chi_I,\\
+M_J&=\frac{1}{|J|}\int_JF_J^2v,\qquad N_J=\frac{1}{|J|}\int_JG_J^2w,\\
+P_J&=\frac{1}{|J|}\sum_{I\in\D(J)}(\Delta_Iw)^2a_I|I|,\qquad P^*_J=\frac{1}{|J|}\sum_{I\in\D(J)}(\Delta_Iv)^2b_I|I|,\\
+\ell_I&=16x_I^2y_I^2s_I+4|x_Iy_I|(K_{I_-}+K_{I_+}),\qquad m_I=\tfrac12(K_{I_-}+K_{I_+}).
+\end{align*}
+$K_J$ is the potential $K_J$ of~\cite[Section~7]{NTV99}, and $M_J$, $N_J$ are the quantities $M$, $N$ there. In this notation the five conditions read, for all $J\in\D$,
+\[
+\text{\eqref{c11}: } s_J\le Q,\quad \text{\eqref{c12}: } P_J\le Cb_J,\quad \text{\eqref{c13}: } P^*_J\le Ca_J,\quad \text{\eqref{t1}: } M_J\le Tb_J,\quad \text{\eqref{t2}: } N_J\le T'a_J .
+\]
+We also use the strict versions, in which the interval $I=J$ is omitted:
+\[
+P^{\sm}_J=\tfrac12(P_{J_-}+P_{J_+}),\qquad M^{\sm}_J=\tfrac12(M_{J_-}+M_{J_+})=\frac{1}{|J|}\int_J(F_J-f_J\chi_J)^2v ,
+\]
+and similarly $P^{*\sm}_J$ and $N^{\sm}_J$. The second formula for $M^{\sm}_J$ holds because $F_J-f_J\chi_J=F_{J_-}+F_{J_+}$, and these two functions have disjoint supports.
+
+\begin{lemma}\label{lem:basic}
+For every $J\in\D$, with values in $[0,\infty]$:
+\begin{enumerate}
+\item[(a)] $K_J=4|x_Jy_J|s_J+m_J$ and $P_J=4y_J^2s_Jb_J+P^{\sm}_J$;
+\item[(b)] $M_J=|J|^{-1}\sum_{I\in\D(J)}w(I)\ell_I$ and $N_J=|J|^{-1}\sum_{I\in\D(J)}v(I)\ell_I$; consequently $M_J=b_J\ell_J+M^{\sm}_J$ and $N_J=a_J\ell_J+N^{\sm}_J$;
+\item[(c)] $K_J^2\le a_JM_J$, $K_J^2\le b_JN_J$, $m_J^2\le a_JM^{\sm}_J$ and $m_J^2\le b_JN^{\sm}_J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Split off the term $I=J$. Every other $I\in\D(J)$ lies in $J_-$ or in $J_+$, and $|J_\pm|=|J|/2$. For $P_J$ use $(\Delta_Jw)^2a_J=4b_J^2y_J^2a_J=4y_J^2s_Jb_J$.
+
+(b) Two dyadic intervals are either nested or disjoint. Hence, pointwise,
+\[
+F_J^2=\sum_{I\in\D(J)}f_I^2\chi_I+2\sum_{I\in\D(J)}f_I\chi_I\sum_{I'\in\D(I),\,I'\ne I}f_{I'}\chi_{I'} .
+\]
+Integrate against $v$ over $J$; all terms are nonnegative, so the order of summation and integration does not matter. Since $f_{I'}v(I')=4|x_{I'}y_{I'}|b_{I'}a_{I'}|I'|=|\Delta_{I'}v||\Delta_{I'}w||I'|$, we get $\sum_{I'\in\D(I),I'\ne I}f_{I'}v(I')=|I_-|K_{I_-}+|I_+|K_{I_+}=|I|m_I$. Therefore
+\[
+\int_JF_J^2v=\sum_{I\in\D(J)}f_I\bigl(f_Iv(I)+2|I|m_I\bigr)=\sum_{I\in\D(J)}4|x_Iy_I|b_I|I|\bigl(4|x_Iy_I|s_I+K_{I_-}+K_{I_+}\bigr)=\sum_{I\in\D(J)}w(I)\ell_I ,
+\]
+because $b_I|I|=w(I)$. Dividing by $|J|$ gives the formula for $M_J$. Splitting off $I=J$ gives $M_J=b_J\ell_J+M^{\sm}_J$. The same computation with $g_I$ and $w$ gives the formulas for $N_J$.
+
+(c) By the same nesting argument, $\int_JF_Jv=\sum_{I\in\D(J)}f_Iv(I)=|J|K_J$. By the Cauchy--Schwarz inequality,
+\[
+(|J|K_J)^2\le\int_JF_J^2v\cdot v(J)=|J|M_J\cdot|J|a_J .
+\]
+Similarly $\int_J(F_{J_-}+F_{J_+})v=|J_-|K_{J_-}+|J_+|K_{J_+}=|J|m_J$ and $\int_J(F_{J_-}+F_{J_+})^2v=|J|M^{\sm}_J$, which gives $m_J^2\le a_JM^{\sm}_J$. The bounds involving $N$ follow in the same way from $\int_JG_Jw=|J|K_J$. (If the right-hand side is infinite there is nothing to prove.)
+\end{proof}
+
+\begin{remark}[Comparison with~\cite{NTV99}]\label{rem:ntv}
+Part~(a) for $K_J$ is~\cite[(7.2)]{NTV99}. By~(b), the discrete Laplacian of $M$ is
+\[
+M_J-\tfrac12(M_{J_-}+M_{J_+})=b_J\ell_J=\frac{1}{|J|}\av{w}{J}\alpha_J\bigl(K_J+m_J\bigr),
+\]
+and similarly for $N$. These are exact forms of~\cite[(7.1), (7.3)]{NTV99}, in the form needed below. Part~(c) gives $K_J\le\sqrt{T}\,\sqrt{\av{v}{J}\av{w}{J}}$ under \eqref{t1}. This is the inequality of the Remark after Theorem~5.1 of~\cite{NTV99}, with the explicit constant~$\sqrt T$.
+\end{remark}
+
+\begin{remark}[Readings, symmetry, scaling]\label{rem:readings}
+(i) In~\cite[Section~1]{NTV99} and~\cite[Theorem~0.3]{NTV99} the sums in \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} are written over $I\subset J$, and in~\cite[Theorem~0.2]{NTV99} over $I\subseteq J$. We use $I\subseteq J$ throughout. The strict reading replaces $P_J$, $P^*_J$, $M_J$, $N_J$ by $P^{\sm}_J$, $P^{*\sm}_J$, $M^{\sm}_J$, $N^{\sm}_J$. The strict left sides are smaller, so each condition implies its strict version. Conversely, under \eqref{c11} with constant $Q$ we have $P_J\le P^{\sm}_J+4Qb_J$ by Lemma~\ref{lem:basic}(a), and the strict version of \eqref{t1} implies \eqref{t1} by Corollary~\ref{cor:strict}. Our results hold in both readings. In the examples, conditions that hold are verified in the $\subseteq$ reading and conditions that fail are shown to fail in the $\subsetneq$ reading.
+
+(ii) Theorem~\ref{thm:A} also holds if \eqref{t1} is replaced by the full testing condition $|J|^{-1}\int_J|T_0(w\chi_J)|^2v\le C\av{w}{J}$, or by the global condition $\int_\R|T_0(w\chi_J)|^2v\le Cw(J)$. Indeed $T_0(w\chi_J)\ge F_J$ on $J$, because $\av{w\chi_J}{I}=b_I$ for $I\in\D(J)$ and all terms of $T_0(w\chi_J)$ are nonnegative. So each of these conditions implies \eqref{t1} with the same constant.
+
+(iii) The swap $(v,w)\mapsto(w,v)$ fixes \eqref{c11} and $\alpha_I$, and it exchanges \eqref{c12} with \eqref{c13} and \eqref{t1} with \eqref{t2}.
+
+(iv) Under $(v,w)\mapsto(\lambda v,\mu w)$ with $\lambda,\mu>0$, each of the five best constants is multiplied by $\lambda\mu$. Under the maps $t\mapsto2^jt+k$ ($j,k\in\Z$), which preserve $\D$, the normalized quantities $s_J$, $P_J/b_J$, $P^*_J/a_J$, $M_J/b_J$, $N_J/a_J$ (and their strict versions) are transported unchanged.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:proof}
+
+\begin{lemma}[One-step identity]\label{lem:step}
+Let $a,b>0$, $|x|,|y|<1$, $m\ge0$ and $|\delta|\le m$; put $s=ab$. For $\eps\in\{1,-1\}$ let
+\[
+a_\eps=a(1+\eps x),\qquad b_\eps=b(1+\eps y),\qquad K_\eps=m+\eps\delta,
+\]
+and put $K=4|xy|s+m$ and $\ell=16x^2y^2s+8|xy|m$. Then, with $B(a,b,K)=ab^2-\frac12bK+\frac{K^2}{4a}$,
+\begin{equation}\label{eq:step}
+\tfrac12\bigl(B(a_1,b_1,K_1)+B(a_{-1},b_{-1},K_{-1})\bigr)-B(a,b,K)=\tfrac34y^2sb-\tfrac5{16}b\ell+b\rho,
+\end{equation}
+where
+\[
+\rho=\frac{\bigl(ys(1-x^2)-(\delta-mx)\bigr)^2}{4s(1-x^2)}+\tfrac54x^2y^2s+2s\bigl(xy+|xy|\bigr)+\tfrac12m\bigl(|xy|-xy\bigr)\ \ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We compute the three parts of $B$ separately. First,
+\[
+\tfrac12\sum_\eps a_\eps b_\eps^2-ab^2=ab^2\Bigl(\tfrac12\bigl[(1+x)(1+y)^2+(1-x)(1-y)^2\bigr]-1\Bigr)=bs(y^2+2xy).
+\]
+Second,
+\[
+\tfrac12\sum_\eps b_\eps K_\eps-bK=b(m+y\delta)-b(4|xy|s+m)=b(y\delta-4|xy|s).
+\]
+Third, since $(m+\delta)^2(1-x)+(m-\delta)^2(1+x)=2(m^2+\delta^2-2m\delta x)$ and $m^2+\delta^2-2m\delta x=m^2(1-x^2)+(\delta-mx)^2$,
+\[
+\tfrac12\sum_\eps\frac{K_\eps^2}{a_\eps}=\frac{m^2+\delta^2-2m\delta x}{a(1-x^2)}=\frac{m^2}{a}+\frac{(\delta-mx)^2}{a(1-x^2)},
+\]
+while $K^2/a=m^2/a+8|xy|bm+16x^2y^2bs$ (use $s/a=b$). Hence
+\[
+\tfrac12\sum_\eps\frac{K_\eps^2}{a_\eps}-\frac{K^2}{a}=\frac{b(\delta-mx)^2}{s(1-x^2)}-8|xy|bm-16x^2y^2bs .
+\]
+Combining the three parts with the coefficients $1$, $-\frac12$, $\frac14$, the left side of~\eqref{eq:step} equals
+\[
+b\Bigl[s\bigl(y^2+2xy+2|xy|-4x^2y^2\bigr)-\tfrac12y\delta-2|xy|m+\frac{(\delta-mx)^2}{4s(1-x^2)}\Bigr].
+\]
+Subtract $\frac34y^2sb-\frac5{16}b\ell=b\bigl[\frac34y^2s-5x^2y^2s-\frac52|xy|m\bigr]$ and write $-\frac12y\delta=-\frac12y(\delta-mx)-\frac12xym$. The remainder is $b$ times
+\[
+\tfrac14y^2s-\tfrac12y(\delta-mx)+\frac{(\delta-mx)^2}{4s(1-x^2)}+x^2y^2s+2s(xy+|xy|)+\tfrac12m(|xy|-xy).
+\]
+Finally,
+\[
+\tfrac14y^2s-\tfrac12y(\delta-mx)+\frac{(\delta-mx)^2}{4s(1-x^2)}=\frac{\bigl(ys(1-x^2)-(\delta-mx)\bigr)^2}{4s(1-x^2)}+\tfrac14x^2y^2s ,
+\]
+which gives $\rho$. Every term of $\rho$ is nonnegative, because $s>0$, $|x|<1$, $m\ge0$ and $xy+|xy|\ge0\le|xy|-xy$.
+\end{proof}
+
+\begin{theorem}[Local form of Theorem~\ref{thm:A}]\label{thm:local}
+Let $(v,w)$ be admissible and $J\in\D$. Put $Q_J=\sup_{I\in\D(J)}s_I$ and $T_J=\sup_{I\in\D(J)}M_I/b_I$. Then
+\[
+P_J\le\Bigl(\tfrac{16}{3}Q_J+3T_J-4s_J\Bigr)b_J .
+\]
+\end{theorem}
+
+\begin{proof}
+We may assume $Q_J,T_J<\infty$. For $I\in\D(J)$, Lemma~\ref{lem:basic}(c) gives $K_I^2\le a_IM_I\le T_Ja_Ib_I=T_Js_I\le T_JQ_J<\infty$. Put $B_I=B(a_I,b_I,K_I)$. Since
+\[
+B_I=b_I\Bigl(s_I-\tfrac12K_I+\frac{K_I^2}{4s_I}\Bigr)=b_I\Bigl(\tfrac34s_I+\frac{(K_I-s_I)^2}{4s_I}\Bigr),
+\]
+we have
+\begin{equation}\label{eq:Brange}
+\tfrac34b_Is_I\le B_I\le b_I\Bigl(s_I+\frac{K_I^2}{4s_I}\Bigr)\le b_I\Bigl(Q_J+\frac{T_J}{4}\Bigr).
+\end{equation}
+Fix $I\in\D(J)$ and apply Lemma~\ref{lem:step} with $a=a_I$, $b=b_I$, $x=x_I$, $y=y_I$, $m=m_I$, $\delta=\frac12(K_{I_-}-K_{I_+})$. Then $(a_1,b_1,K_1)=(a_{I_-},b_{I_-},K_{I_-})$ and $(a_{-1},b_{-1},K_{-1})=(a_{I_+},b_{I_+},K_{I_+})$. By Lemma~\ref{lem:basic}(a), $K=K_I$ and $\ell=\ell_I$. Since $\rho\ge0$ and $\frac34y_I^2s_Ib_I=\frac3{16}(\Delta_Iw)^2a_I$,
+\[
+\tfrac12\bigl(B_{I_-}+B_{I_+}\bigr)-B_I\ge\tfrac3{16}(\Delta_Iw)^2a_I-\tfrac5{16}b_I\ell_I .
+\]
+Multiply by $|I|$ and sum over $I\in\D_k(J)$, $0\le k<n$. Since $\frac12|I|=|I_\pm|$, the left side telescopes to $\sum_{I\in\D_n(J)}|I|B_I-|J|B_J$. Using~\eqref{eq:Brange}, $\sum_{I\in\D_n(J)}|I|b_I=w(J)=|J|b_J$, and Lemma~\ref{lem:basic}(b) in the form $\sum_{I\in\D(J)}|I|b_I\ell_I=|J|M_J\le|J|T_Jb_J$, we get
+\[
+\tfrac3{16}\sum_{k<n}\sum_{I\in\D_k(J)}(\Delta_Iw)^2a_I|I|\le|J|b_J\Bigl(Q_J+\frac{T_J}{4}\Bigr)-\tfrac34|J|b_Js_J+\tfrac5{16}|J|b_JT_J .
+\]
+Multiplying by $\frac{16}{3}|J|^{-1}$ gives $|J|^{-1}\sum_{k<n}\sum_{I\in\D_k(J)}(\Delta_Iw)^2a_I|I|\le(\frac{16}3Q_J+3T_J-4s_J)b_J$. Let $n\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Under \eqref{c11} with constant $Q$ and \eqref{t1} with constant $T$ we have $Q_J\le Q$ and $T_J\le T$ for every $J$, so Theorem~\ref{thm:local} gives \eqref{c12} with constant $\frac{16}3Q+3T$. The second statement follows by applying the first to the pair $(w,v)$ (Remark~\ref{rem:readings}(iii)).
+\end{proof}
+
+\begin{corollary}[Strict reading]\label{cor:strict}
+Let $J\in\D$, let $Q_J$ be as in Theorem~\ref{thm:local}, and put $T^{\sm}_J=\sup_{I\in\D(J)}M^{\sm}_I/b_I$. Then for every $I\in\D(J)$
+\[
+\frac{M_I}{b_I}\le\Bigl(\sqrt{T^{\sm}_J}+4\sqrt{Q_J}\Bigr)^2,
+\qquad\text{hence}\qquad
+\frac{P^{\sm}_J}{b_J}\le\frac{P_J}{b_J}\le\tfrac{160}{3}Q_J+24\sqrt{Q_JT^{\sm}_J}+3T^{\sm}_J .
+\]
+In particular, \eqref{c11} with constant $Q$ and the strict reading of \eqref{t1} with constant $T'$ imply \eqref{c12}, in either reading, with constant $\frac{160}3Q+24\sqrt{QT'}+3T'$. The same holds with $(v,w)$ swapped.
+\end{corollary}
+
+\begin{proof}
+Let $I\in\D(J)$. By Lemma~\ref{lem:basic}(c), $m_I^2\le a_IM^{\sm}_I\le s_IT^{\sm}_J$. Since $|x_I|,|y_I|<1$ and $s_I\le Q_J$,
+\[
+\ell_I=16x_I^2y_I^2s_I+8|x_Iy_I|m_I\le16Q_J+8\sqrt{Q_JT^{\sm}_J}.
+\]
+By Lemma~\ref{lem:basic}(b), $M_I/b_I=\ell_I+M^{\sm}_I/b_I\le16Q_J+8\sqrt{Q_JT^{\sm}_J}+T^{\sm}_J=(\sqrt{T^{\sm}_J}+4\sqrt{Q_J})^2$. Thus $T_J\le(\sqrt{T^{\sm}_J}+4\sqrt{Q_J})^2$, and Theorem~\ref{thm:local} gives the bound for $P_J/b_J$. Finally, $P^{\sm}_J\le P_J$, and $\frac{16}3Q_J+3(\sqrt{T^{\sm}_J}+4\sqrt{Q_J})^2=\frac{160}3Q_J+24\sqrt{Q_JT^{\sm}_J}+3T^{\sm}_J$.
+\end{proof}
+
+\begin{remark}[On the constant]\label{rem:constant}
+The constant $\frac{16}3Q+3T$ cannot be improved much along the direction it points to, and the coefficient of $Q$ cannot be below~$4$. Let $n\ge2$, $0\le c\le\frac14$, $0<\eps\le1$, and $J_k=[0,2^{-k})$. Put $w=\eps+2^n\chi_{J_n}$, and let $v=1-c$ on $J_n$, $v=1+c$ on $J_{n-1}\setminus J_n$, and $v=1$ elsewhere. Then $\av{v}{I}=1$ for all $I\in\D$ except those contained in $J_n$ (where it is $1-c$) or in $J_{n-1}\setminus J_n$ (where it is $1+c$). So $\Delta_Iv\ne0$ only for $I=J_{n-1}$, where $x_{J_{n-1}}=-c$. Further, $b_{J_k}=\eps+2^k$ for $0\le k\le n$ and $\Delta_{J_k}w=2^{k+1}$ for $k<n$, so
+\[
+\frac{P_{J_0}}{b_{J_0}}=\frac{1}{1+\eps}\sum_{k<n}4^{k+1}2^{-k}=\frac{4(2^n-1)}{1+\eps}.
+\]
+The products $s_I$ take the values $(1-c)(2^n+\eps)$ for $I\subseteq J_n$, $\eps+2^k\le\eps+2^{n-1}$ for $I=J_k$ with $k<n$, $(1+c)\eps$ for $I\subseteq J_{n-1}\setminus J_n$, $\eps+2^{-j}$ for $I=[0,2^j)$ with $j\ge1$, and $\eps$ otherwise. Since $n\ge2$, $c\le\frac14$ and $\eps\le1$, the first value is the largest, so $Q=(1-c)(2^n+\eps)$. The only active interval for $T_0$ is $J_{n-1}$, with $f_{J_{n-1}}=|\Delta v||\Delta w|/\av{v}{J_{n-1}}=c2^{n+1}$. So $F_I=f_{J_{n-1}}\chi_{J_{n-1}}$ if $I\supseteq J_{n-1}$ and $F_I=0$ otherwise, and for $I\supseteq J_{n-1}$
+\[
+\frac{M_I}{b_I}=\frac{c^24^{n+1}\,2^{-(n-1)}}{|I|\,b_I}=\frac{8c^22^n}{|I|\,b_I}\le8c^22^n ,
+\]
+because $|I|b_I=|I|\eps+1\ge1$ for $I=J_k$ ($k\le n-1$) and for $I=[0,2^j)$. Thus $T\le8c^22^n$, and
+\[
+\frac{\sup_JP_J/b_J}{\frac{16}3Q+3T}\ge\frac{4(2^n-1)}{(1+\eps)\bigl[\frac{16}3(1-c)(2^n+\eps)+24c^22^n\bigr]}\ \xrightarrow[\eps\to0]{}\ \frac{4(1-2^{-n})}{\frac{16}3(1-c)+24c^2}.
+\]
+For $c=0$ we have $T=0$, and the best constant of \eqref{c12} is at least $\frac{4(2^n-1)}{(1+\eps)(2^n+\eps)}Q$. So in any bound of the form $\alpha Q+\beta T$ we must have $\alpha\ge4$. For $c=\frac19$ the denominator is $\frac{136}{27}$, and the ratio tends to $\frac{27}{34}(1-2^{-n})$. Hence \eqref{c12} does not hold with constant $\kappa(\frac{16}3Q+3T)$ for any $\kappa<\frac{27}{34}$. In our numerical experiments (Section~\ref{sec:numerics}) the ratio never exceeded $0.794$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+By~\cite[Theorems~0.2 and~0.3]{NTV99}, (1) holds if and only if \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1} and \eqref{t2} all hold. By Theorem~\ref{thm:A}, \eqref{c11}, \eqref{t1} and \eqref{t2} imply \eqref{c12} and \eqref{c13}. Hence (1) and (2) are equivalent. By~\cite[Theorem~0.3]{NTV99}, (2) and (3) are equivalent. If~\cite[Theorem~0.3]{NTV99} is read with $I\subsetneq J$ in \eqref{t1} and \eqref{t2}, the same argument works. Indeed, under \eqref{c11} the two readings of \eqref{t1} are equivalent by Corollary~\ref{cor:strict}, and similarly for \eqref{t2}.
+\end{proof}
+
+\section{Examples and the proof of Theorem~\ref{thm:C}}\label{sec:examples}
+
+\begin{definition}\label{def:block}
+A \emph{block} is a pair $\beta=(v_\beta,w_\beta)$ of nonnegative integrable functions on $[0,1)$ with $0<\av{v_\beta}{I},\av{w_\beta}{I}<\infty$ for all dyadic $I\subseteq[0,1)$, normalized by $\av{v_\beta}{[0,1)}=\av{w_\beta}{[0,1)}=1$. For each of the five conditions, the \emph{local constant} of $\beta$ is the supremum over dyadic $J\subseteq[0,1)$ of the corresponding normalized left side: $s_J$, $P_J/b_J$, $P^*_J/a_J$, $M_J/b_J$ or $N_J/a_J$, computed from $\beta$. These quantities involve only intervals $I\subseteq J$. We denote the local constants by $C_{1.1}(\beta),\dots,C_{\Ttwo}(\beta)\in[0,\infty]$. The strict local constants $C^{\sm}_{1.2}(\beta),\dots,C^{\sm}_{\Ttwo}(\beta)$ are defined with $P^{\sm}_J,\dots,N^{\sm}_J$; we also set $C^{\sm}_{1.1}=C_{1.1}$. Note that $C_{1.1}(\beta)\ge s_{[0,1)}=1$.
+\end{definition}
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $\beta_1,\beta_2,\dots$ be a finite or infinite sequence of blocks. Define $v(t)=v_{\beta_j}(t-j)$ and $w(t)=w_{\beta_j}(t-j)$ for $t\in[j,j+1)$, and $v=w=1$ on the rest of $\R$. Then $(v,w)$ is admissible. For each of the five conditions, its best constant for $(v,w)$ in the $\subseteq$ reading equals $\sup_jC(\beta_j)$, where $C$ is the corresponding local constant. Its best constant $C^{\sm}$ in the $\subsetneq$ reading satisfies $\sup_jC^{\sm}(\beta_j)\le C^{\sm}\le\sup_jC(\beta_j)$.
+\end{lemma}
+
+\begin{proof}
+Integer translations preserve $\D$. So for a dyadic $J\subseteq[j,j+1)$ every quantity at $J$ is the corresponding quantity of $\beta_j$ at $J-j$, in both readings. This gives the lower bounds. Now let $J\in\D$ be arbitrary. If $|J|\le1$, then $J$ lies in a unit interval $[i,i+1)$, $i\in\Z$. That interval is either a block, and we are in the case just treated, or background, where $v=w=1$, so $s_J=1$ and the other left sides vanish. If $|J|\ge2$, then $J$ is the union of the unit intervals $U\subseteq J$, and $\av{v}{U}=\av{w}{U}=1$ for each of them (blocks are normalized). Hence every $I\in\D(J)$ with $|I|\ge1$ has $\av{v}{I}=\av{w}{I}=1$ and $\Delta_Iv=\Delta_Iw=0$, so $s_I=1$ and $f_I=g_I=0$. Consequently $s_J=1$, and only intervals inside the unit intervals $U\subseteq J$ contribute to the sums at~$J$:
+\[
+\frac{P_J}{b_J}=\frac{1}{|J|}\sum_{U\subseteq J}|U|\,P_U=\frac{1}{|J|}\sum_{U\subseteq J}\frac{P_U}{b_U},\qquad
+\frac{M_J}{b_J}=\frac{1}{|J|}\sum_{U\subseteq J}\int_UF_U^2v=\frac{1}{|J|}\sum_{U\subseteq J}\frac{M_U}{b_U},
+\]
+because $F_J=\sum_UF_U$ with disjoint supports and $b_J=b_U=1$. The same holds for $P^*$ and $N$. The interval $J$ itself does not contribute, so the strict left sides at $J$ coincide with these averages. Each value at a unit interval $U$ is either a value of a block in the $\subseteq$ reading or~$0$. This gives the upper bounds.
+\end{proof}
+
+\begin{definition}\label{def:realise}
+A sequence of blocks $(\beta_j)$ \emph{realises} a set $F$ of conditions if $\sup_jC(\beta_j)<\infty$ for every condition not in~$F$ and $\sup_jC^{\sm}(\beta_j)=\infty$ for every condition in~$F$. By Lemma~\ref{lem:glue}, the glued pair then has fail-set exactly $F$, in either reading. Interleaving a sequence that realises $F_1$ with one that realises $F_2$ gives a sequence that realises $F_1\cup F_2$. So the sets realised by sequences of blocks are closed under unions.
+\end{definition}
+
+\begin{example}[The dyadic logarithm]\label{ex:log}
+Let $R_k=[2^{-k-1},2^{-k})$ and $J_k=[0,2^{-k})$ for $k\ge0$. Put $W=k+1$ on $R_k$, $W=2$ on $\R\setminus[0,1)$, and $v=w=W$. Then \eqref{c11} fails, and \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} hold with best constants
+\[
+12,\quad12,\quad96\ln2-48\approx18.54,\quad96\ln2-48 ;
+\]
+in the strict reading the best constants are $8$, $8$, $48\ln2-24\approx9.27$, $48\ln2-24$. The restriction of $(W/2,W/2)$ to $[0,1)$ is a block with local constants $(\infty,3,3,24\ln2-12,24\ln2-12)$.
+\end{example}
+
+\begin{proof}
+Since $\sum_{i\ge0}(k+1+i)2^{-i-1}=k+2$, we have $\av{W}{J_k}=k+2$ and $\av{W}{R_k}=k+1$. Every dyadic $I\subseteq[0,1)$ is some $J_k$ or lies in some $R_k$, where $W$ is constant. A dyadic interval not contained in $[0,1)$ either is disjoint from $[0,1)$, where $W=2$, or equals $[0,2^j)$ with $j\ge1$; in the latter case both halves have average~$2$. Hence the intervals with $\Delta_IW\ne0$ are exactly the $J_k$, and
+\[
+\Delta_{J_k}W=(k+3)-(k+1)=2,\qquad x_{J_k}=y_{J_k}=\frac1{k+2},\qquad s_{J_k}=(k+2)^2 .
+\]
+So \eqref{c11} fails. Next, $K_{J_k}=2^k\sum_{i\ge k}4\cdot2^{-i}=8$, and $K_I=0$ for $I\subseteq R_k$. Hence
+\[
+\ell_{J_k}=\frac{16}{(k+2)^2}+\frac{4}{(k+2)^2}\cdot8=\frac{48}{(k+2)^2}.
+\]
+\emph{Condition \eqref{c12}.} We have $2^n\sum_{k\ge n}4(k+2)2^{-k}=\sum_{i\ge0}4(n+2+i)2^{-i}=8n+24$. Therefore
+\[
+\frac{P_{J_n}}{b_{J_n}}=\frac{8n+24}{n+2}=8+\frac{8}{n+2},\qquad \frac{P^{\sm}_{J_n}}{b_{J_n}}=\frac{(8n+24)-4(n+2)}{n+2}=4+\frac{8}{n+2}.
+\]
+At $[0,2^j)$, $j\ge1$, both versions equal $2^{-j}\cdot24/2=12\cdot2^{-j}\le6$. All other values vanish. So the best constants are $12$ and $8$, attained at $J_0$.
+
+\emph{Condition \eqref{t1}.} By Lemma~\ref{lem:basic}(b), $M_{J_n}=2^n\sum_{k\ge n}2^{-k}(k+2)\ell_{J_k}=48\sum_{i\ge0}2^{-i}/(n+2+i)$. Hence
+\[
+\frac{M_{J_n}}{b_{J_n}}=\frac{48}{n+2}\sum_{i\ge0}\frac{2^{-i}}{n+2+i},\qquad
+\frac{M_{J_0}}{b_{J_0}}=96\sum_{j\ge2}\frac{2^{-j}}{j}=96\Bigl(\ln2-\frac12\Bigr)=96\ln2-48 ,
+\]
+and $M_{J_n}/b_{J_n}\le96/(n+2)^2\le\frac{32}3$ for $n\ge1$. At $[0,2^j)$, $j\ge1$, both versions equal $2^{-j}M_{J_0}/2=2^{-j}(96\ln2-48)$; for $j=1$ this is $48\ln2-24$. In the strict reading,
+\[
+\frac{M^{\sm}_{J_n}}{b_{J_n}}=\frac{M_{J_{n+1}}}{2(n+2)}=\frac{24}{n+2}\sum_{i\ge0}\frac{2^{-i}}{n+3+i},
+\]
+which equals $12\sum_{i\ge0}2^{-i}/(i+3)=96\ln2-60\approx6.54$ for $n=0$ and is at most $\frac{48}{(n+2)(n+3)}\le4$ for $n\ge1$. All other values vanish. So the best constants are $96\ln2-48$, attained at $J_0$, and $48\ln2-24$, attained at $[0,2)$.
+
+Since $v=w$, \eqref{c13} and \eqref{t2} coincide with \eqref{c12} and \eqref{t1}. Finally, $\av{W/2}{[0,1)}=1$. By Remark~\ref{rem:readings}(iv) the values of $(W/2,W/2)$ at $J\subseteq[0,1)$ are those of $(W,W)$ multiplied by $\frac14$, and their suprema over $J\subseteq[0,1)$ are attained at $J_0$. This gives the local constants of the block.
+\end{proof}
+
+\begin{example}[Spine blocks]\label{ex:spine}
+Let $L\ge1$, $0<\eta\le\frac12$, $\beta=2-\eta$, and let $J_k$, $R_k$ be as in Example~\ref{ex:log}. Define $S_{L,\eta}=(v,w)$ on $[0,1)$ by
+\[
+w=\eta\beta^k,\quad v=\beta^{-k}\,\frac{3-2\eta}{2-\eta}\quad\text{on }R_k\ (0\le k<L),\qquad w=\beta^L,\quad v=\beta^{-L}\quad\text{on }J_L .
+\]
+Then $S_{L,\eta}$ is a block, and:
+\begin{enumerate}
+\item[(i)] $C_{1.1}=1$;
+\item[(ii)] $P_{J_n}/b_{J_n}=8(1-\eta)^2\bigl(1-(1-\frac\eta2)^{L-n}\bigr)/\eta$ for $0\le n\le L$; hence $C_{1.2}=8(1-\eta)^2(1-(1-\frac\eta2)^L)/\eta$ and $C^{\sm}_{1.2}\ge C_{1.2}-4(1-\eta)^2$;
+\item[(iii)] $C_{1.3}<8(1-\eta)^2/((2-\eta)(3-2\eta))<\frac83$;
+\item[(iv)] $C_{\Ttwo}\le16(1-\eta)^2<16$;
+\item[(v)] $C^{\sm}_{\Tone}\ge M^{\sm}_{J_0}/b_{J_0}\ge16(1-\eta)^4\beta^{-2}\sum_{k=1}^{L-1}(1-\frac\eta2)^k$.
+\end{enumerate}
+For $\eta=1/L$ with $L\ge2$ we get $C^{\sm}_{1.2}\ge8(1-\frac1L)^2(1-e^{-1/2})L-4$ and $C^{\sm}_{\Tone}\ge\frac14\bigl(2(1-e^{-1/2})L-1\bigr)$, and both tend to infinity with~$L$.
+\end{example}
+
+\begin{proof}
+By downward induction on $k$, $\av{w}{J_k}=\beta^k$ and $\av{v}{J_k}=\beta^{-k}$ for $0\le k\le L$: indeed $\frac12(\beta^{k+1}+\eta\beta^k)=\beta^k$ and $\frac12\bigl(\beta^{-k-1}+\beta^{-k}\frac{3-2\eta}{\beta}\bigr)=\beta^{-k}$. So the block is normalized. Every dyadic $I\subseteq[0,1)$ is some $J_k$ or lies in some $R_k$ ($k<L$) or in $J_L$, where $v$ and $w$ are constant. So the active intervals are the $J_k$, $k<L$, and there
+\[
+\Delta_{J_k}w=\beta^{k+1}-\eta\beta^k=2(1-\eta)\beta^k,\qquad \Delta_{J_k}v=\beta^{-k-1}-\beta^{-k}\frac{3-2\eta}{\beta}=-2(1-\eta)\beta^{-k-1},
+\]
+that is, $y_{J_k}=1-\eta$, $x_{J_k}=-(1-\eta)/\beta$ and $s_{J_k}=1$.
+
+(i) $s=1$ on the $J_k$ and on $J_L$, and $s=\eta(3-2\eta)/(2-\eta)$ on intervals inside $R_k$; this is at most $1$ because $2-\eta-\eta(3-2\eta)=2(1-\eta)^2$.
+
+(ii) Using $a_{J_k}b_{J_k}=1$,
+\[
+\frac{P_{J_n}}{b_{J_n}}=\sum_{k=n}^{L-1}\frac{4(1-\eta)^2\beta^{2k}\beta^{-k}2^{-k}}{2^{-n}\beta^n}=4(1-\eta)^2\sum_{i=0}^{L-n-1}\Bigl(\frac\beta2\Bigr)^i=\frac{8(1-\eta)^2\bigl(1-(1-\frac\eta2)^{L-n}\bigr)}{\eta},
+\]
+since $\beta/2=1-\eta/2$. All other values vanish, so the maximum is attained at $J_0$. The strict value at $J_0$ omits the term $i=0$, which is $4(1-\eta)^2$.
+
+(iii) Similarly,
+\[
+\frac{P^*_{J_n}}{a_{J_n}}=4(1-\eta)^2\beta^{-2}\sum_{i=0}^{L-n-1}(2\beta)^{-i}<\frac{4(1-\eta)^2\beta^{-2}}{1-(2\beta)^{-1}}=\frac{8(1-\eta)^2}{(2-\eta)(3-2\eta)} ,
+\]
+and $(2-\eta)(3-2\eta)\ge3$ for $\eta\le\frac12$.
+
+(iv) We have $g_{J_k}=4|xy|a_{J_k}=4(1-\eta)^2\beta^{-k-1}$. So for $n\le L$, $G_{J_n}\le\sum_{k\ge n}g_{J_k}\le4(1-\eta)^2\beta^{-n}/(\beta-1)=4(1-\eta)a_{J_n}$, and $N_{J_n}/a_{J_n}\le16(1-\eta)^2a_{J_n}b_{J_n}=16(1-\eta)^2$. On intervals inside $R_k$ or $J_L$, $G=0$.
+
+(v) Here $F_{J_0}-f_{J_0}\chi_{J_0}=F_{J_1}=\sum_{k=1}^{L-1}f_{J_k}\chi_{J_k}$, because $R_0$ contains no active interval, and $f_{J_k}=4(1-\eta)^2\beta^{k-1}$. Since all terms are nonnegative, $F_{J_1}^2\ge\sum_kf_{J_k}^2\chi_{J_k}$. Hence
+\[
+M^{\sm}_{J_0}=\int_0^1F_{J_1}^2v\ge\sum_{k=1}^{L-1}f_{J_k}^2v(J_k)=16(1-\eta)^4\beta^{-2}\sum_{k=1}^{L-1}\beta^{2k}\beta^{-k}2^{-k},
+\]
+and $b_{J_0}=1$. For $\eta=1/L$ we have $(1-\frac1{2L})^L\le e^{-1/2}$, so $\sum_{k=0}^{L-1}(1-\frac\eta2)^k=2L\bigl(1-(1-\frac1{2L})^L\bigr)\ge2(1-e^{-1/2})L$. Together with $(1-\eta)^4\ge\frac1{16}$ and $\beta^{-2}\ge\frac14$ this gives the two lower bounds.
+\end{proof}
+
+\begin{remark}
+In Example~\ref{ex:spine} the failure of \eqref{t1} also follows from Theorem~\ref{thm:local}. Since $Q_{J_0}=s_{J_0}=1$, we get $M_{J_0}/b_{J_0}\ge\frac13(P_{J_0}/b_{J_0}-\frac43)$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+By Definition~\ref{def:realise} it suffices to realise four sets by sequences of blocks and take unions. The single block $v=w=1$ on $[0,1)$ realises $\emptyset$. The sequence $(S_{L,1/L})_{L\ge2}$ realises $\{1.2,\Tone\}$ by Example~\ref{ex:spine}: its local constants for \eqref{c11}, \eqref{c13}, \eqref{t2} are at most $1$, $\frac83$, $16$, and its strict local constants for \eqref{c12} and \eqref{t1} are unbounded. The swapped blocks $(w,v)$ realise $\{1.3,\Ttwo\}$ (Remark~\ref{rem:readings}(iii)). The block of Example~\ref{ex:log} realises $\{1.1\}$. Unions give the remaining four sets. In terms of the truth values of $(\eqref{c11},\eqref{t1},\eqref{t2})$, the eight sets give the patterns $(+,+,+)$, $(+,-,+)$, $(+,+,-)$, $(+,-,-)$, $(-,+,+)$, $(-,-,+)$, $(-,+,-)$, $(-,-,-)$.
+\end{proof}
+
+\section{The table of fail-sets and the open problem}\label{sec:table}
+
+Every fail-set has the form $F'$ or $\{1.1\}\cup F'$ with $F'\subseteq\{1.2,1.3,\Tone,\Ttwo\}$. Table~\ref{tab:fail} shows what is known about the $32$ candidates.
+
+\begin{proposition}\label{prop:table}
+Under either reading of the conditions:
+\begin{enumerate}
+\item[(a)] a set $F$ with $1.1\notin F$ is not a fail-set if $1.2\in F$ and $\Tone\notin F$, or if $1.3\in F$ and $\Ttwo\notin F$. This excludes exactly the $7$ sets $\{1.2\}$, $\{1.3\}$, $\{1.2,1.3\}$, $\{1.2,\Ttwo\}$, $\{1.3,\Tone\}$, $\{1.2,1.3,\Tone\}$, $\{1.2,1.3,\Ttwo\}$;
+\item[(b)] the $8$ sets of Theorem~\ref{thm:C} are fail-sets;
+\item[(c)] the remaining $17$ sets are undecided: $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and the $12$ sets $\{1.1\}\cup F'$ with $F'\notin\bigl\{\emptyset,\{1.2,\Tone\},\{1.3,\Ttwo\},\{1.2,1.3,\Tone,\Ttwo\}\bigr\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) is Theorem~\ref{thm:A} with Corollary~\ref{cor:strict}. For the count, note that among the subsets of $\{1.2,1.3,\Tone,\Ttwo\}$ each of the pairs $(1.2,\Tone)$ and $(1.3,\Ttwo)$ has $3$ allowed states, so $9$ of the $16$ subsets are allowed. (b) is Theorem~\ref{thm:C}, and (c) is the complement.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+$F'$ & $F=F'$ (\eqref{c11} holds) & $F=\{1.1\}\cup F'$ (\eqref{c11} fails)\\
+\midrule
+$\emptyset$ & realised & realised \\
+$\{1.2\}$ & excluded & undecided \\
+$\{1.3\}$ & excluded & undecided \\
+$\{\Tone\}$ & undecided & undecided \\
+$\{\Ttwo\}$ & undecided & undecided \\
+$\{1.2,1.3\}$ & excluded & undecided \\
+$\{1.2,\Tone\}$ & realised & realised \\
+$\{1.2,\Ttwo\}$ & excluded & undecided \\
+$\{1.3,\Tone\}$ & excluded & undecided \\
+$\{1.3,\Ttwo\}$ & realised & realised \\
+$\{\Tone,\Ttwo\}$ & undecided & undecided \\
+$\{1.2,1.3,\Tone\}$ & excluded & undecided \\
+$\{1.2,1.3,\Ttwo\}$ & excluded & undecided \\
+$\{1.2,\Tone,\Ttwo\}$ & undecided & undecided \\
+$\{1.3,\Tone,\Ttwo\}$ & undecided & undecided \\
+$\{1.2,1.3,\Tone,\Ttwo\}$ & realised & realised \\
+\midrule
+total & 4 realised, 7 excluded, 5 undecided & 4 realised, 12 undecided\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The $32$ candidate fail-sets. ``Excluded'' is Theorem~\ref{thm:A}; ``realised'' is Theorem~\ref{thm:C}.}\label{tab:fail}
+\end{table}
+
+Theorem~\ref{thm:A} says nothing about the right column, since it assumes \eqref{c11}. Section~\ref{sec:pending} shows that five of the undecided sets in the right column are realised; that section was still under independent verification when this paper was written.
+
+The undecided set $\{\Tone\}$ is the following problem; $\{\Ttwo\}$ is its mirror image under $(v,w)\mapsto(w,v)$.
+
+\begin{problem}\label{prob:N3}
+Is there an admissible pair satisfying \eqref{c11}, \eqref{c12}, \eqref{c13} and \eqref{t2} but not \eqref{t1}? By Theorem~\ref{thm:A} (applied to $(w,v)$), \eqref{c13} follows from \eqref{c11} and \eqref{t2}. So the question is equivalent to: do \eqref{c11}, \eqref{c12} and \eqref{t2} imply \eqref{t1}?
+\end{problem}
+
+\begin{remark}\label{rem:N3}
+(i) If \eqref{c12} and \eqref{c13} hold and $v$ or $w$ is in $A_\infty$, then $T_0$ is bounded~\cite[Theorem~3.1]{NTV99}, and so \eqref{t1} and \eqref{t2} hold. Hence in a pair as in Problem~\ref{prob:N3} neither $v$ nor $w$ is in $A_\infty$. By~\cite[Theorem~3.2]{NTV99}, if $w\in A_\infty(v)$ and both weights are doubling, then $T_0$ is bounded if and only if \eqref{c11} holds. So such a pair cannot have these properties either.
+
+(ii) Section~1 of~\cite{NTV99} states that in general \eqref{c11}--\eqref{c13} are not sufficient for the uniform boundedness of the multipliers. By Corollary~\ref{cor:B}, an example showing this must have one of $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$ as its fail-set.
+
+(iii) Suppose $\{\Tone\}$ is realised by a sequence of blocks in the sense of Definition~\ref{def:realise}. Then so is $\{\Ttwo\}$, by swapping. By unions with the sequences used in the proof of Theorem~\ref{thm:C}, all five undecided sets in the left column are then realised, and so are the sets $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. A pair as in Problem~\ref{prob:N3} need not yield such a sequence directly. To turn the restriction of a pair to an interval $J$ into a block, one must normalize it, and this divides all five local constants by $s_J$; if $s_J$ is small at the intervals where \eqref{t1} is large, the bounded constants become large.
+\end{remark}
+
+\section{Numerical checks}\label{sec:numerics}
+
+We checked the identities and inequalities of Sections~\ref{sec:prelim}--\ref{sec:examples} by computer, as evidence only; the proofs above do not depend on these checks. The scripts and their outputs accompany this paper. The checks use pairs that are constant on the dyadic intervals of a fixed small length (``trees''); for such pairs every quantity of Section~\ref{sec:prelim} is a finite sum. All checks use exact rational arithmetic, except the comparisons with the irrational limits in Example~\ref{ex:log}.
+\begin{itemize}
+\item \emph{Symbolic identities.} We verified exactly, with a computer algebra system, $33$ identities: the three parts and the final identity of Lemma~\ref{lem:step} for both signs of $xy$; the formula $f_I^2a_I+f_I(K_{I_-}+K_{I_+})=b_I\ell_I$; the constants in Theorem~\ref{thm:A} and Corollary~\ref{cor:strict}; and the series and recursions in Examples~\ref{ex:log} and~\ref{ex:spine}.
+\item \emph{Random trees.} We used $4446$ random pairs, of depth $3$ to $9$, from six families: independent uniform values, heavy-tailed values, one-weight pairs $v\approx w^{-1}$, sparse spikes, multiplicative cascades with extreme jumps, and random spines. For $3300$ pairs of depth at most $5$, the nine left sides (the five conditions and the strict versions of four of them), computed literally from the definitions in Section~\ref{sec:intro}, agree with the recursions of Lemma~\ref{lem:basic} at every node. At every node of every pair we checked exactly: Lemma~\ref{lem:basic}(c); identity~\eqref{eq:step} with $\rho\ge0$; Theorem~\ref{thm:local} and its mirror; Corollary~\ref{cor:strict} and its mirror (square roots handled by squaring); and $P_J\le P^{\sm}_J+4Q_Jb_J$. We checked Lemma~\ref{lem:basic}(b) at every node of the pairs of depth at most $6$ and at the root otherwise. No check failed. The largest ratio of the best \eqref{c12} constant to $\frac{16}3Q+3T$ was $0.747$, attained in the spike family.
+\item \emph{Extremal family.} We used the analogue of the pairs of Remark~\ref{rem:constant} with $c=\frac19$ in which $w$ is defined by $y_{J_k}=1-2^{-40}$ at the intervals $J_k$, $k<n$, instead of by the parameter $\eps$. The ratio is $0.744485$, $0.781710$, $0.791016$, $0.793342$ for $n=4,6,8,10$. These values agree with $\frac{27}{34}(1-2^{-n})$ to six digits.
+\item \emph{Examples.} For the dyadic logarithm truncated at level $L$, the closed forms of the truncated sums agree exactly with the tree values at every $J_n$ ($L=6,10,14$). The suprema approach $12$, $96\ln2-48$, $8$ and $48\ln2-24$; at $L=60$ the closed form differs from $96\ln2-48$ by less than $10^{-14}$. For eight spine blocks $S_{L,\eta}$ we verified exactly all formulas and bounds of Example~\ref{ex:spine}, together with Lemma~\ref{lem:glue} for three blocks glued on $[1,4)$.
+\end{itemize}
+
+\section{Further results under independent verification}\label{sec:pending}
+
+The results of this section were still being independently verified when this paper was written. The rest of the paper does not use them.
+
+\subsection{Five more realised fail-sets}
+
+\begin{example}[An elementary block]\label{ex:E1}
+Let $v_1=1$ and $w_1(t)=\frac34t^{-1/4}$ on $[0,1)$. Then $(v_1,w_1)$ is a block with
+\[
+C_{1.3}=C_{\Tone}=C_{\Ttwo}=0,\qquad C_{1.1}=\infty,\qquad C^{\sm}_{1.2}=\infty .
+\]
+So the constant sequence $(v_1,w_1)$ realises $\{1.1,1.2\}$, and the swapped block $(w_1,v_1)$ realises $\{1.1,1.3\}$.
+\end{example}
+
+\begin{proof}
+$\int_0^1w_1=1$, so the block is normalized, and $w_1\in L^2[0,1)$. Since $\Delta_Iv_1=0$ for all $I$, we have $\alpha_I=0$, and the left sides of \eqref{c13}, \eqref{t1}, \eqref{t2} vanish. Let $J=[0,h)$ with $h=2^{-k}$. Then $\av{w_1}{J}=h^{-1/4}$, so $s_J=h^{-1/4}\to\infty$. The functions $h_I$, $I\in\D(J)$, together with $|J|^{-1/2}\chi_J$, form an orthonormal basis of $L^2(J)$, and $(w_1,h_I)=\frac12|I|^{1/2}\Delta_Iw_1$. By Parseval's identity,
+\[
+\sum_{I\in\D(J)}(\Delta_Iw_1)^2|I|=4\int_J\bigl(w_1-\av{w_1}{J}\bigr)^2=4\Bigl(\tfrac98h^{1/2}-h\cdot h^{-1/2}\Bigr)=\tfrac12h^{1/2},
+\]
+since $\int_0^hw_1^2=\frac98h^{1/2}$. Hence $P_J/b_J=|J|^{-1}\frac12h^{1/2}/h^{-1/4}=\frac12h^{-1/4}\to\infty$. For the strict reading, $P^{\sm}_J\ge\frac12P_{J_-}$, so
+\[
+\frac{P^{\sm}_J}{b_J}\ge\frac12\cdot\frac{b_{J_-}}{b_J}\cdot\frac{P_{J_-}}{b_{J_-}}=\frac12\cdot2^{1/4}\cdot\frac12\Bigl(\frac h2\Bigr)^{-1/4}\to\infty .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:13}
+The sets $\{1.1,1.2\}$, $\{1.1,1.3\}$, $\{1.1,1.2,1.3\}$, $\{1.1,1.2,1.3,\Tone\}$ and $\{1.1,1.2,1.3,\Ttwo\}$ are fail-sets, under either reading. Consequently, of the $32$ candidate fail-sets, $13$ are realised, $7$ are excluded and $12$ are undecided.
+\end{proposition}
+
+\begin{proof}
+By Example~\ref{ex:E1} and Definition~\ref{def:realise}, $\{1.1,1.2\}$ and $\{1.1,1.3\}$ are realised by sequences of blocks, hence so is their union. The proof of Theorem~\ref{thm:C} gives sequences realising $\{1.2,\Tone\}$ and $\{1.3,\Ttwo\}$, and
+\[
+\{1.1,1.2,1.3,\Tone\}=\{1.1,1.3\}\cup\{1.2,\Tone\},\qquad \{1.1,1.2,1.3,\Ttwo\}=\{1.1,1.2\}\cup\{1.3,\Ttwo\}.
+\]
+These five sets were undecided in Table~\ref{tab:fail}, which leaves $17-5=12$ undecided.
+\end{proof}
+
+The $12$ undecided sets are now $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Ttwo\}$, $\{1.3,\Tone\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. Among the $25$ sets not excluded by Theorem~\ref{thm:A}, the realised ones are exactly those $F$ with $1.2\in F$ whenever $\Tone\in F$, and $1.3\in F$ whenever $\Ttwo\in F$.
+
+\subsection{Reductions of Problem~\ref{prob:N3}}
+
+\emph{Walks.} For a function $\varphi$ on $\D$ and $I\in\D$ put
+\[
+\Ew[\varphi\,|\,I]=\tfrac{1+y_I}2\varphi(I_-)+\tfrac{1-y_I}2\varphi(I_+)=\frac{w(I_-)\varphi(I_-)+w(I_+)\varphi(I_+)}{w(I)},
+\]
+and define $\Ev$ in the same way with $x_I$ and $v$. For $I\in\D(J)$ let $\pi_w(J\to I)=w(I)/w(J)$ and $\pi_v(J\to I)=v(I)/v(J)$. These are the probabilities that the random walks down the dyadic tree with these transition probabilities, started at $J$, visit $I$. The quantities
+\[
+p(J)=\frac{P_J}{b_J},\qquad\tau_1(J)=\frac{M_J}{b_J},\qquad\tau_2(J)=\frac{N_J}{a_J}
+\]
+are the normalized left sides of \eqref{c12}, \eqref{t1} and \eqref{t2}. By Lemma~\ref{lem:basic},
+\[
+p(J)=\sum_{I\in\D(J)}\pi_w(J\to I)\,4y_I^2s_I,\qquad \tau_1(J)=\sum_{I\in\D(J)}\pi_w(J\to I)\,\ell_I,\qquad \tau_2(J)=\sum_{I\in\D(J)}\pi_v(J\to I)\,\ell_I,
+\]
+and $\tau_1(I)=\ell_I+\Ew[\tau_1\,|\,I]$, $\tau_2(I)=\ell_I+\Ev[\tau_2\,|\,I]$. Directly from the definitions,
+\begin{equation}\label{eq:EwEv}
+\Ew[\varphi\,|\,I]-\Ev[\varphi\,|\,I]=\frac{y_I-x_I}{2}\bigl(\varphi(I_-)-\varphi(I_+)\bigr).
+\end{equation}
+If $\varphi(J)$ and all values of $\varphi$ on $\D_k(J)$, $k\le n$, are finite, then
+\begin{equation}\label{eq:telescope}
+\sum_{k<n}\sum_{I\in\D_k(J)}\pi_w(J\to I)\bigl(\Ew[\varphi\,|\,I]-\varphi(I)\bigr)=\sum_{I\in\D_n(J)}\pi_w(J\to I)\varphi(I)-\varphi(J),
+\end{equation}
+because $\pi_w(J\to I)\,w(I_\pm)/w(I)=\pi_w(J\to I_\pm)$. The same holds for $v$.
+
+\begin{lemma}\label{lem:Phi}
+Let $I\in\D$ with $K_{I_\pm}<\infty$. Put $\Phi(I)=K_I^2/s_I$, $\delta=\frac12(K_{I_-}-K_{I_+})$, and
+\[
+D_I=\frac{(\delta-m_Ix_I)^2}{s_I(1-x_I^2)},\qquad D'_I=\frac{(\delta-m_Iy_I)^2}{s_I(1-y_I^2)}.
+\]
+Then $\Ew[\Phi\,|\,I]-\Phi(I)=D_I-\ell_I$ and $\Ev[\Phi\,|\,I]-\Phi(I)=D'_I-\ell_I$.
+\end{lemma}
+
+\begin{proof}
+Write $m=m_I$, $s=s_I$, $x=x_I$, $y=y_I$. As in the third part of the proof of Lemma~\ref{lem:step},
+\[
+\Ew[\Phi\,|\,I]=\frac{1+y}{2}\cdot\frac{(m+\delta)^2}{s(1+x)(1+y)}+\frac{1-y}{2}\cdot\frac{(m-\delta)^2}{s(1-x)(1-y)}=\frac{m^2}{s}+\frac{(\delta-mx)^2}{s(1-x^2)} .
+\]
+With the weights $\frac{1\pm x}2$ instead, the factors $1\pm x$ cancel and $1\pm y$ remain, which gives $\Ev[\Phi\,|\,I]=m^2/s+(\delta-my)^2/(s(1-y^2))$. On the other hand, $\Phi(I)=(m+4|xy|s)^2/s=m^2/s+\ell_I$.
+\end{proof}
+
+\emph{Truncation.} Fix $J\in\D$ and $n\ge1$, and let $\D_{<n}(J)=\bigcup_{k<n}\D_k(J)$. For $I\in\D_k(J)$, $k\le n$, let $\tau_2^n(I)=\sum_{I'\in\D(I)\cap\D_{<n}(J)}\pi_v(I\to I')\ell_{I'}$, and define $\tau_1^n$ in the same way with $\pi_w$. Then $\tau_2^n=0$ on $\D_n(J)$, $\tau_2^n(I)=\ell_I+\Ev[\tau_2^n\,|\,I]$ for $I\in\D_{<n}(J)$, and $0\le\tau_2^n\le\tau_2$. Write $E_n[\varphi]=\sum_{I\in\D_{<n}(J)}\pi_w(J\to I)\varphi(I)$, so that $\tau_1^n(J)=E_n[\ell]$, which increases to $\tau_1(J)$ as $n\to\infty$.
+
+\begin{lemma}[Exact reductions]\label{lem:reduction}
+Let $J\in\D$ with $\tau_2(J)<\infty$, let $n\ge1$, and let $\gamma_I=\frac{y_I-x_I}{2}\bigl(\tau_2^n(I_-)-\tau_2^n(I_+)\bigr)$ for $I\in\D_{<n}(J)$. Then:
+\begin{enumerate}
+\item[(a)] $\tau_1^n(J)=\tau_2^n(J)+E_n[\gamma]$;
+\item[(b)] $\tau_1^n(J)=\Phi(J)-\sum_{I\in\D_n(J)}\pi_w(J\to I)\Phi(I)+E_n[D]$ and $\tau_2^n(J)=\Phi(J)-\sum_{I\in\D_n(J)}\pi_v(J\to I)\Phi(I)+\sum_{I\in\D_{<n}(J)}\pi_v(J\to I)D'_I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\tau_2(J)\ge\pi_v(J\to I)\tau_2(I)$ and $\pi_v(J\to I)>0$, all $\tau_2(I)$ with $I\in\D(J)$ are finite. Then so are the $\ell_I$ and, by Lemma~\ref{lem:basic}(c), the $K_I$ and $\Phi(I)$.
+(a) By~\eqref{eq:EwEv} and the recursion, $\ell_I=\tau_2^n(I)-\Ev[\tau_2^n\,|\,I]=\tau_2^n(I)-\Ew[\tau_2^n\,|\,I]+\gamma_I$ for $I\in\D_{<n}(J)$. Multiply by $\pi_w(J\to I)$, sum, and use~\eqref{eq:telescope} with $\varphi=\tau_2^n$, which vanishes on $\D_n(J)$.
+(b) Sum Lemma~\ref{lem:Phi} in the same way, using~\eqref{eq:telescope} for $w$ and for $v$.
+\end{proof}
+
+So \eqref{t1} and \eqref{t2} differ exactly by the $w$-walk sum of $\gamma$, the product of the bias $y-x$ between the two walks and the jump of the potential of \eqref{t2}. A pair as in Problem~\ref{prob:N3} must make $E_n[\gamma]$ unbounded, while $0\le\tau_2\le T'$.
+
+\begin{proposition}\label{prop:relAinf}
+Suppose \eqref{t2} holds with constant $T'$, and that
+\[
+V=\sup_{J\in\D}\sum_{I\in\D(J)}\pi_w(J\to I)\frac{(y_I-x_I)^2}{1-y_I^2}<\infty .
+\]
+Then \eqref{t1} holds with constant $T'(1+\sqrt{2V}+4V)$. Neither \eqref{c11} nor \eqref{c12} is used. The same proof gives the local form $\tau_1(J)\le T'_J(1+\sqrt{2V_J}+4V_J)$, where $T'_J$ and $V_J$ are the corresponding suprema over $\D(J)$.
+\end{proposition}
+
+\begin{proof}
+Fix $J$ and $n$, and write $\tau=\tau_2^n$; then $0\le\tau\le T'$ on $\D_{\le n}(J)$. Put $A=E_n[|\gamma|]$ and $S=E_n\bigl[\frac{1-y^2}{4}(\tau(I_-)-\tau(I_+))^2\bigr]$.
+(1) By Lemma~\ref{lem:reduction}(a), $\tau_1^n(J)\le T'+A$.
+(2) For $I\in\D_{<n}(J)$ put $\beta_I=\tau(I)-\Ew[\tau\,|\,I]=\ell_I-\gamma_I$. Under the $w$-walk the value $\tau(\text{child})$ has conditional variance $\frac{1-y_I^2}{4}(\tau(I_-)-\tau(I_+))^2$. Hence
+\[
+\Ew[\tau^2\,|\,I]-\tau(I)^2=\tfrac{1-y_I^2}{4}\bigl(\tau(I_-)-\tau(I_+)\bigr)^2-\beta_I\bigl(\tau(I)+\Ew[\tau\,|\,I]\bigr).
+\]
+Multiply by $\pi_w(J\to I)$ and sum. By~\eqref{eq:telescope} with $\varphi=\tau^2$, which vanishes on $\D_n(J)$,
+\[
+S=-\tau(J)^2+E_n\bigl[\beta\,(\tau+\Ew[\tau\,|\,\cdot\,])\bigr]\le2T'E_n[\max(\beta,0)]\le2T'(E_n[\ell]+A)\le2T'(T'+2A),
+\]
+since $0\le\tau+\Ew[\tau\,|\,\cdot\,]\le2T'$ and $\max(\beta,0)\le\ell+|\gamma|$.
+(3) By the Cauchy--Schwarz inequality and $E_n[(y-x)^2/(1-y^2)]\le V$,
+\[
+A=E_n\Bigl[\frac{|y-x|}{\sqrt{1-y^2}}\cdot\frac{\sqrt{1-y^2}\,|\tau(I_-)-\tau(I_+)|}{2}\Bigr]\le\sqrt{VS}\le\sqrt{2VT'(T'+2A)} .
+\]
+So $A^2-4VT'A-2VT'^2\le0$, that is, $A\le2VT'+\sqrt{4V^2T'^2+2VT'^2}\le(4V+\sqrt{2V})T'$. By~(1), $\tau_1^n(J)\le T'(1+\sqrt{2V}+4V)$. Let $n\to\infty$. Only intervals in $\D(J)$ were used, which gives the local form.
+\end{proof}
+
+\begin{remark}
+The ratio $u_I=v(I)/w(I)=a_I/b_I$ satisfies $\Ew[u\,|\,I]=u_I$. Its relative jumps are $u_{I_-}/u_I-1=\frac{x_I-y_I}{1+y_I}$ and $u_{I_+}/u_I-1=-\frac{x_I-y_I}{1-y_I}$, so $\Ew[(u/u_I-1)^2\,|\,I]=\frac{(x_I-y_I)^2}{1-y_I^2}$. Thus $V$ measures the quadratic variation of the density of $v$ with respect to $w$ along the $w$-walk. The condition $V<\infty$ is a relative summation condition of the kind considered in~\cite{FKP,B}.
+\end{remark}
+
+\begin{proposition}\label{prop:CS}
+For $J\in\D$ put
+\[
+\Gamma(J)=\sum_{I\in\D(J)}\pi_w(J\to I)\Phi(I),\qquad \mathfrak M(J)=\sum_{I\in\D(J)}\pi_w(J\to I)\frac{x_I^2m_I^2}{s_I},\qquad \mathfrak K(J)=\sum_{I\in\D(J)}\pi_w(J\to I)\,4x_I^2 .
+\]
+Then
+\begin{enumerate}
+\item[(i)] $\tau_1(J)\le4\sqrt{p(J)\Gamma(J)}$;
+\item[(ii)] $\tau_1(J)\le4p(J)+4\sqrt{p(J)\mathfrak M(J)}$;
+\item[(iii)] if \eqref{t2} holds with constant $T'$, then $\tau_1(J)\le2\sqrt{T'\mathfrak K(J)p(J)}$ and $\mathfrak M(J)\le\min\bigl(\Gamma(J),T'\mathfrak K(J)/4\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(a), $K_I=m_I+4|x_Iy_I|s_I$, so $8|x_Iy_I|K_I-\ell_I=16x_I^2y_I^2s_I\ge0$; hence $\ell_I\le8|x_Iy_I|K_I\le8|y_I|K_I$. In the sums below, $I$ runs over $\D(J)$, we write $\pi_w$ for $\pi_w(J\to I)$ and drop the index~$I$, and we use the Cauchy--Schwarz inequality for the weights $\pi_w$. Recall that $\tau_1(J)=\sum\pi_w\ell$ and $p(J)/4=\sum\pi_wy^2s$.
+
+(i) We have
+\[
+\tau_1(J)\le8\sum\pi_w\,|y|\sqrt s\cdot\frac{K}{\sqrt s}\le8\Bigl(\frac{p(J)}4\Bigr)^{1/2}\Gamma(J)^{1/2}=4\sqrt{p(J)\Gamma(J)} .
+\]
+
+(ii) Since $\ell=16x^2y^2s+8|xy|m$ and $16x^2y^2s\le4\cdot4y^2s$,
+\[
+\tau_1(J)\le4p(J)+8\sum\pi_w\,|y|\sqrt s\cdot\frac{|x|m}{\sqrt s}\le4p(J)+8\Bigl(\frac{p(J)}4\Bigr)^{1/2}\mathfrak M(J)^{1/2} .
+\]
+
+(iii) By Lemma~\ref{lem:basic}(c) applied to \eqref{t2} at $I$, $K_I^2\le b_IN_I\le T's_I$, so $\ell_I\le8\sqrt{T'}\,|x_I|\,|y_I|\sqrt{s_I}$. Hence
+\[
+\tau_1(J)\le8\sqrt{T'}\sum\pi_w\,|x|\cdot|y|\sqrt s\le8\sqrt{T'}\Bigl(\frac{\mathfrak K(J)}4\Bigr)^{1/2}\Bigl(\frac{p(J)}4\Bigr)^{1/2}=2\sqrt{T'\mathfrak K(J)p(J)} .
+\]
+Finally, $|x_I|<1$ and $m_I\le K_I$ give $x_I^2m_I^2/s_I\le\Phi(I)$ and $x_I^2m_I^2/s_I\le x_I^2K_I^2/s_I\le T'x_I^2$; summing gives the bounds for $\mathfrak M(J)$.
+\end{proof}
+
+Part (iii) uses \eqref{t2} only through the bound $K_I^2\le T's_I$. Under \eqref{c11} with constant $Q$, \cite[Lemma~3.3]{NTV99} with $\alpha=1$ (see also~\cite{VV}) gives $K_I\le C(Q)\sqrt{s_I}$, so (iii) also holds with $T'$ replaced by $C(Q)^2$.
+
+\begin{corollary}\label{cor:witness}
+Suppose \eqref{c12} holds with constant $C$ and \eqref{t2} holds with constant $T'$, but \eqref{t1} fails. Then $\sup_J\mathfrak M(J)=\infty$, hence $\sup_J\mathfrak K(J)=\sup_J\Gamma(J)=\infty$, and $V=\infty$. More precisely, $\mathfrak M(J)\ge\tau_1(J)^2/(64p(J))$ whenever $\tau_1(J)>0$ and $\tau_1(J)\ge8p(J)$, and $\tau_1(J)\le T'(\frac32+5V)$ for every $J$. Condition \eqref{c11} is not used.
+\end{corollary}
+
+\begin{proof}
+If $\tau_1(J)>0$ and $\tau_1(J)\ge8p(J)$, then $p(J)>0$ by Proposition~\ref{prop:CS}(ii), and $\tau_1(J)-4p(J)\ge\frac12\tau_1(J)$, so (ii) gives $\mathfrak M(J)\ge\tau_1(J)^2/(64p(J))$. Since \eqref{t1} fails and $p\le C$, there are intervals $J$ with $\tau_1(J)\ge8C$ arbitrarily large, and there $\mathfrak M(J)\ge\tau_1(J)^2/(64C)$. (If $\tau_1(J)=\infty$, then (ii) gives $\mathfrak M(J)=\infty$ directly.) Then $\mathfrak K\ge4\mathfrak M/T'$ and $\Gamma\ge\mathfrak M$ by Proposition~\ref{prop:CS}(iii). Finally, Proposition~\ref{prop:relAinf} in local form and $\sqrt{2V}\le\frac12+V$ give $\tau_1(J)\le T'(\frac32+5V)$.
+\end{proof}
+
+\begin{remark}[A weaker problem]\label{rem:N3prime}
+Say that a sequence of blocks is an \emph{$\mathrm{N}'$-sequence} if its local constants for \eqref{c12}, \eqref{c13}, \eqref{t2} are bounded and its strict local constants for \eqref{t1} are unbounded. No assumption is made on \eqref{c11}. Such a sequence realises $\{\Tone\}$ or $\{1.1,\Tone\}$. Suppose one exists. Taking its union with the block of Example~\ref{ex:log} realises $\{1.1,\Tone\}$, and swapping realises $\{1.1,\Ttwo\}$. Further unions with the blocks of Examples~\ref{ex:spine} and~\ref{ex:E1} realise all seven undecided sets with \eqref{c11} failing:
+\[
+\{1.1,\Tone,\Ttwo\},\quad \{1.1,1.2,\Ttwo\}=\{1.1,1.2\}\cup\{1.1,\Ttwo\},\quad \{1.1,1.3,\Tone\}=\{1.1,1.3\}\cup\{1.1,\Tone\},
+\]
+\[
+\{1.1,1.2,\Tone,\Ttwo\}=\{1.1,1.2,\Tone\}\cup\{1.1,\Ttwo\},\quad \{1.1,1.3,\Tone,\Ttwo\}=\{1.1,1.3,\Ttwo\}\cup\{1.1,\Tone\},
+\]
+together with $\{1.1,\Tone\}$ and $\{1.1,\Ttwo\}$. If $\{\Tone\}$ is realised by a sequence of blocks (Remark~\ref{rem:N3}(iii)), then all $12$ undecided sets are realised.
+\end{remark}
+
+\subsection{Numerical checks for this section}
+As in Section~\ref{sec:numerics}, these checks are evidence only. We verified exactly, with a computer algebra system, $13$ identities: \eqref{eq:EwEv}; Lemma~\ref{lem:Phi} for both signs of $xy$; the identity $8|xy|K-\ell=16x^2y^2s$; the conditional variance identity in the proof of Proposition~\ref{prop:relAinf}; the martingale property and conditional variance of $u_I$; and the three integrals in Example~\ref{ex:E1}. In floating point, the sum defining $P_{[0,1)}/b_{[0,1)}$ for the block of Example~\ref{ex:E1}, truncated to intervals of length at least $2^{-23}$, equals $0.49988$, while the exact value is $\frac12$. On $1608$ random trees of depth $3$ to $7$, from the six families of Section~\ref{sec:numerics}, we checked exactly at every node: Lemma~\ref{lem:reduction}(a),(b) (on a tree the truncation at its depth is exact); Proposition~\ref{prop:relAinf} in local form; Proposition~\ref{prop:CS}(i)--(iii), the latter with $T'_J$; and the two quantitative bounds of Corollary~\ref{cor:witness}. No check failed.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{NTV08}
+
+\bibitem[B]{B}
+S.~M. Buckley, \emph{Summation conditions on weights}, Michigan Math. J. \textbf{40} (1993), no.~1, 153--170.
+
+\bibitem[FKP]{FKP}
+R.~A. Fefferman, C.~E. Kenig, and J.~Pipher, \emph{The theory of weights and the Dirichlet problem for elliptic equations}, Ann. of Math. (2) \textbf{134} (1991), no.~1, 65--124.
+
+\bibitem[LSU]{LSU}
+M.~T. Lacey, E.~T. Sawyer, and I.~Uriarte-Tuero, \emph{Two weight inequalities for discrete positive operators}, preprint, arXiv:0911.3437, 2009.
+
+\bibitem[N]{N}
+F.~Nazarov, \emph{A counterexample to a problem of Sarason on boundedness of the product of two Toeplitz operators}, preprint, 1996.
+
+\bibitem[NTV99]{NTV99}
+F.~Nazarov, S.~Treil, and A.~Volberg, \emph{The Bellman functions and two-weight inequalities for Haar multipliers}, J. Amer. Math. Soc. \textbf{12} (1999), no.~4, 909--928; arXiv:math/9711209.
+
+\bibitem[NTV08]{NTV08}
+F.~Nazarov, S.~Treil, and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math. Res. Lett. \textbf{15} (2008), no.~3, 583--597; arXiv:math/0702758.
+
+\bibitem[S1]{S1}
+E.~T. Sawyer, \emph{A characterization of a two-weight norm inequality for maximal operators}, Studia Math. \textbf{75} (1982), no.~1, 1--11.
+
+\bibitem[S2]{S2}
+E.~T. Sawyer, \emph{A characterization of two weight norm inequalities for fractional and Poisson integrals}, Trans. Amer. Math. Soc. \textbf{308} (1988), no.~2, 533--545.
+
+\bibitem[Tr]{Tr}
+S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-Related Function Theory and Time-Frequency Analysis (K.~Gr\"ochenig, Yu.~Lyubarskii, K.~Seip, eds.), Abel Symp. \textbf{9}, Springer, Cham, 2015, 185--195; arXiv:1201.1455.
+
+\bibitem[VV]{VV}
+V.~Vasyunin and A.~Volberg, \emph{The Bellman functions for a certain two-weight inequality: a case study}, Algebra i Analiz \textbf{18} (2006), no.~2, 24--56; English transl. in St. Petersburg Math. J. \textbf{18} (2007), no.~2, 201--222.
+
+\bibitem[Vu]{Vu}
+E.~Vuorinen, \emph{$L^p(\mu)\to L^q(\nu)$ characterization for well localized operators}, J. Fourier Anal. Appl. \textbf{22} (2016), no.~5, 1059--1075; arXiv:1412.2127.
+
+\end{thebibliography}
+
+\end{document}
