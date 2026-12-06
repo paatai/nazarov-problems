@@ -1,0 +1,138 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N106. Symmetric Mahler conjecture}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} F.~Nazarov, F.~Petrov, D.~Ryabogin, A.~Zvavitch, \emph{A remark on the Mahler conjecture: local
+minimality of the unit cube}, Duke Math. J. \textbf{154} (2010), no.~3, 419--430, DOI 10.1215/00127094-2010-042;
+arXiv:0905.0867. Location: \S1 (Introduction), p.~1 of the arXiv version; the main Theorem is on p.~2 \cite{NPRZ10}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In 1939 Mahler [Ma] asked the following question. Let $K \subset \mathbb R^n$, $n\ge 2$, be a convex origin-symmetric
+body and let $K^*:= \{ \xi \in \mathbb R^n: x \cdot \xi \le 1 \,\,\forall x \in K \}$ be its polar body. Define
+$\mathcal P(K)=\mathrm{vol}_n(K)\mathrm{vol}_n(K^*)$. Is it true that we always have
+$\mathcal P(K)\, \ge \mathcal P(B^n_{\infty})$, where $B_\infty^n=\{x\in \mathbb R^n: |x_i| \le 1, 1 \le i \le n\}$?
+
+Mahler himself proved in [Ma] that the answer is affirmative when $n=2$. There are several other proofs of the
+two-dimensional result, see for example the proof of M.~Meyer, [Me2], but the question is still open even in the
+three-dimensional case.
+
+In the $n$-dimensional case, the conjecture has been verified for some special classes of bodies, namely, for bodies
+that are unit balls of Banach spaces with $1$-unconditional bases, [SR], [R2], [Me1], and for zonoids, [R1], [GMR].
+
+Bourgain and Milman [BM] proved the inequality $\mathcal P(K)^{1/n} \ge c\, \mathcal P(B^n_{\infty})^{1/n}$, with some
+constant $c>0$ independent of $n$. The best known constant $c=\pi/4$ is due to Kuperberg [Ku].
+\end{quote}
+\noindent\cite[\S1, p.~1]{NPRZ10}. The labels in brackets refer to the bibliography of \cite{NPRZ10}: [Ma]
+$=$ \cite{Mah39}, [Me2] $=$ \cite{Mey91}, [SR] $=$ \cite{SR81}, [R2] $=$ \cite{Rei87}, [Me1] $=$ \cite{Mey86}, [R1]
+$=$ \cite{Rei86}, [GMR] $=$ \cite{GMR88}, [BM] $=$ \cite{BM87}, [Ku] $=$ \cite{Kup08}.
+
+\subsection*{Precise restatement}
+For an origin-symmetric convex body $K\subset\R^n$ (compact, convex, with non-empty interior, $K=-K$) let
+$K^*=\{\xi:\ x\cdot\xi\le1\ \forall x\in K\}$ and $\mathcal P(K)=\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^*)$; $\mathcal P$ is
+invariant under $GL(n)$. Since $(B^n_\infty)^*=B^n_1$, one has $\mathcal P(B^n_\infty)=2^n\cdot 2^n/n!=4^n/n!$.
+\begin{conjecture*}[symmetric Mahler conjecture]
+For every $n\ge2$ and every origin-symmetric convex body $K\subset\R^n$,
+\[
+\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^*)\ \ge\ \frac{4^n}{n!}.
+\]
+\end{conjecture*}
+The expected equality cases are the linear images of Hanner polytopes (for $n\ge3$ these include the cube and the
+cross-polytope, and further polytopes for $n\ge4$).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Classical results} (as recalled in \cite{NPRZ10}): $n=2$ by Mahler \cite{Mah39}, another proof by Meyer
+\cite{Mey91}; unit balls of spaces with a $1$-unconditional basis \cite{SR81,Rei87,Mey86}; zonoids \cite{Rei86,GMR88};
+Bourgain--Milman \cite{BM87}: $\mathcal P(K)^{1/n}\ge c\,\mathcal P(B^n_\infty)^{1/n}$ with an absolute $c>0$, and the
+best known constant $c=\pi/4$ is due to Kuperberg \cite{Kup08}. In the opposite direction, the Blaschke--Santal\'o
+inequality $\mathcal P(K)\le\mathcal P(B^n_2)$ holds (Santal\'o \cite{San49}), with equality only for ellipsoids.
+\item \textbf{Local minimality of the cube} \cite[Theorem, p.~2]{NPRZ10}: if $d_{BM}(K,B^n_\infty)\le1+\delta$ with
+$\delta=\delta(n)>0$ small enough, then $\mathcal P(K)\ge\mathcal P(B^n_\infty)$, with equality only if $K$ is a
+parallelepiped.
+\item \textbf{Dimension $3$.} Iriyeh--Shibata \cite{IS20} proved the symmetric conjecture for $n=3$; a shorter proof is
+due to Fradelizi--Hubard--Meyer--Rold\'an-Pensado--Zvavitch \cite{FHMRZ22}. Chen--Li--Xi--Xu \cite{CLXX26a} announce a
+proof of the general (not necessarily symmetric) Mahler conjecture in $\R^3$, with the equality cases, by a ``shadow
+flow'' method, which also gives a new proof of the symmetric three-dimensional case; \cite{CLXX26b} gives another proof of
+the symmetric case $n=3$ by symmetric admissible shadow systems.
+\item \textbf{Claimed solution for all $n$ (2026).} An unrefereed preprint, \emph{The symmetric Mahler conjecture and its
+equality cases}, dated September 22, 2026 and made public on October 6, 2026, was produced by an AI system \cite{AI26}.
+It claims the inequality for all $n$, with equality exactly for linear images of Hanner polytopes, and comes with a
+machine-checked Lean~4 formalization. The project's openness check verified that the formal main theorem states the
+inequality faithfully and that an automated statement-versus-proof comparator accepted it.
+\item \textbf{Why UNCLEAR rather than SOLVED.} There is no refereed proof for $n\ge4$; public commentaries up to late
+November 2026 report no independent human verification of \cite{AI26}. Gardner's update \cite{Gar26} (September 14,
+2026), written before that release, still lists Mahler's problem as solved only for $n=3$.
+\item \textbf{Most recent confirmation of openness:} not applicable (the problem is claimed solved).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{FHMRZ22}
+\bibitem[AI26]{AI26} (AI-produced, unrefereed) \emph{The symmetric Mahler conjecture and its equality cases}, preprint
+dated September 22, 2026, made public October 6, 2026, with a Lean~4 formalization.
+\bibitem[BM87]{BM87} J.~Bourgain, V.~D.~Milman, \emph{New volume ratio properties for convex symmetric bodies in
+$\R^n$}, Invent. Math. \textbf{88} (1987), no.~2, 319--340.
+\bibitem[CLXX26a]{CLXX26a} S.~Chen, Y.~Li, D.~Xi, Z.-F.~Xu, \emph{The Mahler conjecture in three dimensions}, arXiv:2605.09334 (2026).
+\bibitem[CLXX26b]{CLXX26b} S.~Chen, Y.~Li, D.~Xi, Z.-F.~Xu, \emph{The symmetric Mahler inequality in dimension three via admissible
+shadow systems}, arXiv:2605.13795 (2026).
+\bibitem[FHMRZ22]{FHMRZ22} M.~Fradelizi, A.~Hubard, M.~Meyer, E.~Rold\'an-Pensado, A.~Zvavitch, \emph{Equipartitions and
+Mahler volumes of symmetric convex bodies}, Amer. J. Math. \textbf{144} (2022), no.~5, 1201--1219, DOI
+10.1353/ajm.2022.0027.
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[GMR88]{GMR88} Y.~Gordon, M.~Meyer, S.~Reisner, \emph{Zonoids with minimal volume-product---a new proof}, Proc.
+Amer. Math. Soc. \textbf{104} (1988), 273--276.
+\bibitem[IS20]{IS20} H.~Iriyeh, M.~Shibata, \emph{Symmetric Mahler's conjecture for the volume product in the
+$3$-dimensional case}, Duke Math. J. \textbf{169} (2020), no.~6, 1077--1134, DOI 10.1215/00127094-2019-0072.
+\bibitem[Kup08]{Kup08} G.~Kuperberg, \emph{From the Mahler conjecture to Gauss linking integrals}, Geom. Funct. Anal.
+\textbf{18} (2008), no.~3, 870--892.
+\bibitem[Mah39]{Mah39} K.~Mahler, \emph{Ein \"Ubertragungsprinzip f\"ur konvexe K\"orper}, \v{C}asopis P\v{e}st. Mat.
+Fys. \textbf{68} (1939), 93--102.
+\bibitem[Mey86]{Mey86} M.~Meyer, \emph{Une caract\'erisation volumique de certains espaces norm\'es de dimension finie},
+Israel J. Math. \textbf{55} (1986), no.~3, 317--326.
+\bibitem[Mey91]{Mey91} M.~Meyer, \emph{Convex bodies with minimal volume product in $\R^2$}, Monatsh. Math. \textbf{112}
+(1991), 297--301.
+\bibitem[NPRZ10]{NPRZ10} F.~Nazarov, F.~Petrov, D.~Ryabogin, A.~Zvavitch, \emph{A remark on the Mahler conjecture: local
+minimality of the unit cube}, Duke Math. J. \textbf{154} (2010), no.~3, 419--430, DOI 10.1215/00127094-2010-042;
+arXiv:0905.0867.
+\bibitem[Rei86]{Rei86} S.~Reisner, \emph{Zonoids with minimal volume-product}, Math. Z. \textbf{192} (1986), 339--346.
+\bibitem[Rei87]{Rei87} S.~Reisner, \emph{Minimal volume product in Banach spaces with a $1$-unconditional basis}, J.
+London Math. Soc. \textbf{36} (1987), 126--136.
+\bibitem[San49]{San49} L.~A.~Santal\'o, \emph{An affine invariant for convex bodies of $n$-dimensional space} (Spanish),
+Portugaliae Math. \textbf{8} (1949), 155--161.
+\bibitem[SR81]{SR81} J.~Saint-Raymond, \emph{Sur le volume des corps convexes sym\'etriques}, S\'eminaire d'Initiation
+\`a l'Analyse, 1980/1981, Publ. Math. Univ. Pierre et Marie Curie, Paris, 1981.
+\end{thebibliography}
+\end{document}

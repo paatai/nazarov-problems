@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N209. Is the two-point Bellman condition necessary for gradient inequalities on the cube?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: Bellman functions; gradient inequalities on the discrete cube; dyadic square functions).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~3.1 ``Going from $U$ to $M$: from Square function to the Hamming cube'', after eq.~(30) and footnote~1, p.~8.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The gradient estimates on the Hamming cube are more subtle. Take any real valued $\widetilde{O}(x,y)$ and suppose that we want to estimate $\mathbb{E} \widetilde{O}(f, |\nabla f|)$ from above in terms of $\mathbb{E} f$ for any $f : \{-1,1\}^{n} \to \mathbb{R}$ and for all $n \geq 1$. If one finds $M(x,y)$ such that
+\begin{align}
+&M(x,y)\geq \widetilde{O}(x,y), \tag{28}\\
+&2 M(x,y) \geq M\bigl(x+a, \sqrt{a^{2}+(y+b)^{2}}\bigr)+M\bigl(x-a, \sqrt{a^{2}+(y-b)^{2}}\bigr), \tag{29}
+\end{align}
+then\footnote{We do also need to assume that $y \mapsto M(x,y)$ is decreasing in $y$ for each fixed $x$ to ensure Corollary~2.3. But if $M$ is $C^{1}$ smooth then $M_{y}\leq 0$ is guaranteed by (29). [\ldots]} one can obtain the estimate (see [11])
+\[
+\mathbb{E} \widetilde{O}(f, |\nabla f|)\leq \mathbb{E} M(f, |\nabla f|) \leq M(\mathbb{E} f, 0)\,. \tag{30}
+\]
+Thus finding such $M$ is sufficient to obtain the estimate but it is unclear whether conditions (28) and (29) are \textbf{necessary} to obtain the bound $\mathbb{E} \widetilde{O}(f, |\nabla f|)\leq M(\mathbb{E} f, 0)$. In other words we do not know what is the corresponding extremal problem for $M$, i.e., what is the right Bellman function $M$. The reason lies in the fact that there is an essential difference between the Hamming cube and the dyadic intervals, i.e., test functions do not concatenate in a good way on $\{-1,1\}^{n}$ as it happens for dyadic martingales.
+\end{quote}
+\noindent --- \cite[Section~3.1, p.~8]{INV}; [11] $=$ \cite{IV32}.
+
+\subsection*{Precise restatement}
+For $f:\{-1,1\}^n\to\R$ let $\partial_jf(x)=\frac12(f(x)-f(S_jx))$ ($S_j$ flips the $j$-th coordinate), $|\nabla f|=(\sum_j(\partial_jf)^2)^{1/2}$, and let $\E$ be the uniform average. Call $M:\R\times[0,\infty)\to\R$ a \emph{two-point supersolution} if (29) holds for all $x,a,b\in\R$ and $y\ge0$.
+
+\begin{question*}
+Let $\widetilde O$ be continuous and $F:\R\to\R$. Suppose that $\E\,\widetilde O(f,|\nabla f|)\le F(\E f)$ for all $n\ge1$ and all $f:\{-1,1\}^n\to\R$. Must there exist a two-point supersolution $M\ge\widetilde O$ with $M(\cdot,0)\le F$ (and $M$ non-increasing in $y$)? Equivalently: identify the extremal problem whose value function is the least such $M$, i.e.\ ``the right Bellman function'' for the cube.
+\end{question*}
+
+\noindent\emph{The dyadic analogue (in the source).} For the dyadic square function $S(g)$ on $[0,1]$, the inequality $\int_0^1O(g,S(g))\le F(\int_0^1g)$ holds for all $g$ if and only if there is $U\ge O$ with $2U(p,q)\ge U(p+a,\sqrt{a^2+q^2})+U(p-a,\sqrt{a^2+q^2})$ (eqs.~(24)--(25)) and $U(\cdot,0)\le F$. Necessity comes from the extremal problem
+\[
+U(p,q)=\sup_g\Bigl\{\int_0^1O\bigl(g,\sqrt{S(g)^2+q^2}\bigr):\int_0^1g=p\Bigr\}\tag{27}
+\]
+and the Bellman principle, which uses the concatenation of dyadic test functions.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} Sufficiency: (28)--(29) imply (30), with $M$ non-increasing in $y$, which is automatic for $C^1$ functions $M$ (footnote~1). Theorem~3.1 produces cube functions $M$ from square-function Bellman functions $U$ by a min--sup Legendre-type duality, eq.~(31). Necessity and sufficiency hold in the dyadic setting, as recalled above.
+\item \textbf{Applications of sufficiency.} The method yields, for example, Theorem~1.1 of \cite{INV} and the $3/2$-Poincar\'e inequality $\E\operatorname{Re}(f+i|\nabla f|)^{3/2}\le\operatorname{Re}(\E f)^{3/2}$, first proved by Ivanisvili--Volberg \cite{IV32} with computer assistance; Section~3.4 of \cite{INV} gives a short duality proof.
+\item \textbf{Most recent confirmation of openness.} None: the question has not been restated since \cite{INV}. No paper addresses necessity. Searches in December 2026 covered the citing works of \cite{INV} and of its announcement \cite{INVc} and full-text searches combining ``Hamming cube'', ``two-point inequality'', ``Bellman function'' and ``necessary''. The only full-text hit, Ivanisvili--Russell (Anal.\ PDE 2023), is unrelated.
+\item \textbf{What remains open.} The question itself, for general $(\widetilde O,F)$; even a single counterexample is unknown. A natural test case is a valid cube inequality proved by other means (e.g.\ isoperimetric methods) whose least two-point supersolution exceeds $F$. The obstacle named in the source is that test functions on $\{-1,1\}^n$ do not concatenate as dyadic martingales do.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
+\bibitem{IV32} P.~Ivanisvili, A.~Volberg, \emph{Poincar\'e inequality $3/2$ on the Hamming cube}, Rev.\ Mat.\ Iberoam.\ \textbf{36} (2020), no.~1, 79--97; arXiv:1608.04021.
+\bibitem{INVc} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076; DOI 10.1016/j.crma.2017.09.013.
+\end{thebibliography}
+\end{document}

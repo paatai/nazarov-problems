@@ -1,0 +1,82 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N049. Hofmann's local $Tb$ problem without buffering, super-duality range}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp., DOI~10.1016/j.aim.2020.107306; arXiv:1206.0907; Abstract and Introduction (pp.~1--2), and Remark~2.3 in \S2 (p.~4) \cite{HN20}.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+[\dots] for certain dyadic model operators, Auscher, Hofmann, Muscalu, Tao and Thiele \cite{AHMTT02} were able to relax these conditions to a substantially lower degree of integrability, namely
+\begin{equation*}\tag{H1}
+b^1_Q\in L^p,\quad b^2_Q\in L^q,\quad 1_QTb^1_Q\in L^{q'},\quad 1_QT^*b^2_Q\in L^{p'}
+\end{equation*}
+for any $p,q\in(1,\infty)$, where the different $L^r$ norms are appropriately scaled relative to $|Q|$. The question then became whether these testing conditions for the model case also suffice for genuine singular integral operators. This was the first of the four open problems on local $Tb$ theorems formulated by Hofmann during his plenary lectures at the International Conference on Harmonic Analysis and P.D.E. in El Escorial, 2008; [\dots] In the paper at hand, we solve a buffered version of Hofmann's problem for all exponents $p,q\in(1,\infty)$; namely, we strengthen the last two inclusions in (H1) to
+\begin{equation*}\tag{H2}
+b^1_Q\in L^p,\quad b^2_Q\in L^q,\quad 1_{2Q}Tb^1_Q\in L^{q'},\quad 1_{2Q}T^*b^2_Q\in L^{p'}
+\end{equation*}
+[\dots] In the sub-duality case $1/p+1/q\leq 1$, the buffered assumption (H2) already follows from the seemingly weaker (H1) (cf.\ Remark 2.3). In a recent work of Martikainen, Mourgoglou and Tolsa \cite{MMT18}, the buffering is shown to be redundant in a slightly bigger range of exponents, but their main result for local $Tb$ theorems \cite[Theorem 4.6]{MMT18}, while also allowing more general underlying measures, is restricted to antisymmetric kernels, $K(x,y)=-K(y,x)$.
+\end{quote}
+\noindent\hfill --- \cite[Introduction, p.~2]{HN20}; Remark~2.3 ends: ``Our argument still requires the buffering for general exponents.''
+
+\subsection*{Precise restatement}
+Let $T$ be an operator on $\R^d$ with a standard Calder\'on--Zygmund kernel $K$: $|x-y|^d|K(x,y)|\lesssim1$ and $|x-y|^{d+\alpha}|K(x,y)-K(x',y)|+|x-y|^{d+\alpha}|K(x,y)-K(x,y')|\lesssim(|x-x'|+|y-y'|)^\alpha$ for $|x-x'|+|y-y'|<\frac12|x-y|$, some $\alpha\in(0,1]$ ($K$ qualitatively bounded, as in \cite{HN20}, so that $T$ is defined; only quantitative bounds matter). For $p\in[1,\infty]$, $u\in[0,\infty]$, a \emph{$(p,u)$-accretive system} for $T$ is a family $\{b_Q\}$ indexed by dyadic cubes with $\operatorname{supp}b_Q\subseteq Q$, $\frac1{|Q|}\int_Qb_Q=1$, $(\frac1{|Q|}\int_Q|b_Q|^p)^{1/p}\lesssim1$ and $(\frac1{|Q|}\int_Q|Tb_Q|^u)^{1/u}\lesssim1$; it is \emph{buffered} if the last condition is strengthened to $(\frac1{|2Q|}\int_{2Q}|Tb_Q|^u)^{1/u}\lesssim1$.
+\begin{problem*}
+Let $p,q\in(1,\infty)$ with $1/p+1/q>1$. Suppose $T$ has a (not necessarily buffered) $(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system. Is $T$ bounded on $L^2(\R^d)$, with norm controlled by the implied constants? (No antisymmetry of $K$ is assumed.)
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Origin and dyadic models:} the problem is posed in Hofmann's El Escorial survey \cite[Section~3.3.1]{Hof10}; for perfect dyadic model operators it was solved for all $p,q\in(1,\infty)$ by Auscher--Hofmann--Muscalu--Tao--Thiele \cite{AHMTT02}.
+\item \emph{Sub-duality range $1/p+1/q\le1$:} Auscher--Yang \cite{AY09} (after Hofmann's case $b^i_Q\in L^2$, $Tb^i_Q\in L^{2+\varepsilon}$ \cite{Hof07}) and Auscher--Routin \cite{AR13}; there unbuffered systems are automatically buffered by a Hardy inequality \cite[Remark~2.3]{HN20}. Auscher--Routin also treat $1/p+1/q>1$ under extra weak-boundedness-type side conditions.
+\item \emph{Buffered testing, full range:} Hyt\"onen--Nazarov \cite[Theorem~2.2]{HN20}: buffered systems suffice for all $p,q\in(1,\infty)$; this follows from their local $Tb$ theorem for maximal truncations \cite[Theorem~2.6]{HN20} ($1_QT_\#b^1_Q$, $1_Q(T^*)_\#b^2_Q$ uniformly in $L^0$).
+\item \emph{Unbuffered testing beyond duality:} Martikainen--Mourgoglou--Tolsa \cite{MMT18} proved an improved Cotlar inequality: for measures of order $n$ on $\R^d$ (for Lebesgue measure $n=d$) and $p,q\in(1,2]$, the buffer can be dropped in the testing of $Tb^1_Q$ if $\frac1p+\frac1q<1+\frac1{nq}$ and in the testing of $T^*b^2_Q$ if $\frac1p+\frac1q<1+\frac1{np}$; in particular unbuffered testing suffices when $\frac1p+\frac1q<1+\frac1{n\max\{p,q\}}$. This is all of $p,q\in(1,2]$ when $n=1$, and $p,q\in[2-\varepsilon(n),2]$ in general. Their local $Tb$ theorem assumes antisymmetric kernels.
+\item \emph{Removal of antisymmetry:} Merlo--Mourgoglou--Puliatti \cite{MMP26} (arXiv:2610.40135, October 2026, unrefereed) extend the buffered and unbuffered fixed-truncation criteria above (same ranges) to kernels that are not necessarily antisymmetric, for non-doubling measures of polynomial growth on geometrically doubling metric spaces, and resolve the maximal-truncation version of Hofmann's problem for all $1<p,q\le\infty$.
+\item \emph{What remains:} the unbuffered fixed-truncation theorem in the rest of the super-duality range $1/p+1/q>1$, i.e.\ outside the region $p,q\in(1,2]$, $\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ (for Lebesgue measure on $\R^d$), for general Calder\'on--Zygmund operators.
+\item \emph{Most recent confirmation of openness:} Merlo--Mourgoglou--Puliatti \cite{MMP26}: ``We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range $1<p,q\leq\infty$.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{HN20} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp.; arXiv:1206.0907.
+\bibitem{AHMTT02} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao, C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ.\ Mat.\ \textbf{46} (2002), no.~2, 257--325.
+\bibitem{Hof10} S.~Hofmann, \emph{Local $T(b)$ theorems and applications in PDE}, in: Harmonic Analysis and Partial Differential Equations, Contemp.\ Math.\ \textbf{505}, Amer.\ Math.\ Soc., Providence, RI, 2010, 29--52.
+\bibitem{Hof07} S.~Hofmann, \emph{A proof of the local $Tb$ theorem for standard Calder\'on--Zygmund operators}, unpublished manuscript (2007), arXiv:0705.0840.
+\bibitem{AY09} P.~Auscher, Q.~X.~Yang, \emph{BCR algorithm and the $T(b)$ theorem}, Publ.\ Mat.\ \textbf{53} (2009), no.~1, 179--196.
+\bibitem{AR13} P.~Auscher, E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J.\ Geom.\ Anal.\ \textbf{23} (2013), no.~1, 303--374.
+\bibitem{MMT18} H.~Martikainen, M.~Mourgoglou, X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J.\ Funct.\ Anal.\ \textbf{274} (2018), no.~5, 1255--1275. DOI~10.1016/j.jfa.2017.12.013; arXiv:1512.02950.
+\bibitem{MMP26} A.~Merlo, M.~Mourgoglou, C.~Puliatti, \emph{Local $Tb$ theorems with applications to the Neumann problem and caloric measure}, arXiv:2610.40135 (October 2026, v2 November 2026), unrefereed.
+\end{thebibliography}
+\end{document}

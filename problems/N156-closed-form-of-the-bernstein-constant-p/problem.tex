@@ -1,0 +1,78 @@
+% Nazarov problem collection -- N156
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N156. Closed form of the Bernstein constant $\mu(p)$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), no.~1, 23--39; arXiv:0903.3652, DOI 10.1007/s00365-008-9007-1 \cite{NPVY}. Location: \S1 ``Introduction'', paragraph after (1.1), with (1.2), pp.~1--2 of the arXiv version.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Note that for $a=0$, that is for the approximation of $|x|^p$ on $[-1,1]$, the asymptotics for $E_n(p)=E_n(p,0)$ is still the open famous Bernstein problem, though the existence of the limit
+\begin{equation}\tag{1.2}
+\lim_{n\to\infty}n^pE_n(p)=\mu(p)>0
+\end{equation}
+was shown in [Bern1,Bern2]. In particular, one can not just put $a=0$ in (1.1), even the growth (exponent for $n=2m$) is different. For recent progress concerning the Bernstein problem, see D.~Lubinsky [L, L2].
+\end{quote}
+\hfill --- \cite[\S1]{NPVY}; [Bern1], [Bern2], [L], [L2] are \cite{Bern1}, \cite{Bern2}, \cite{Lu04}, \cite{Lu07}.
+
+\subsection*{Precise restatement}
+For $p>0$ not an even integer let
+\[
+E_n(p)=\min_{\deg P\le n}\ \max_{x\in[-1,1]}\bigl||x|^p-P(x)\bigr|,\qquad \mu(p)=\lim_{n\to\infty}n^pE_n(p).
+\]
+Bernstein proved that the limit exists, is positive, and equals the error of best uniform approximation of $|x|^p$ on $\R$ by entire functions of exponential type $1$. For $a>0$ the analogous two-interval problem has the explicit answer (1.1) of \cite{NPVY}: $\lim_{m\to\infty}\bigl(\frac{1+a}{1-a}\bigr)^{m+1}m^{\frac p2+1}E_{2m}(p,a)=a^{\frac p2-1}\frac{(1+a)^2}{2|\Gamma(-\frac p2)|}$.
+
+\begin{problem*}
+Determine $\mu(p)$ in closed form (in terms of known functions and constants), in particular Bernstein's constant $\beta=\mu(1)$.
+\end{problem*}
+\noindent (``Closed form'' is not defined precisely in the source; an explicit representation, as asked by Lubinsky, would count.)
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Numerics.} Varga and Carpenter \cite{VC} computed
+$\beta\approx0.28016\,94990\,23869\,13303\,64364\,91230\,67200\,00424\,82139\,81236$ (50 digits), which disproved Bernstein's guess $\beta=1/(2\sqrt\pi)$. They wrote: ``It remains an open question whether the constant $\beta$ \dots\ can be expressed in terms of known mathematical functions and/or constants.''
+\item \emph{Certified enclosure.} A 2026 computer certificate of H.~Yang \cite{Yang} gives $0.280169499016595460711186\le\beta\le0.28016949904799999998$ (ten certified digits).
+\item \emph{Representations and surveys.} Lubinsky \cite{Lu04,Lu07} studied representations of the Bernstein constants; his 2017 survey \cite{Lu17} poses ``Problem 2.1. Give an explicit representation for $\Lambda_1$'' (Bernstein's constant). Colbrook--Drysdale \cite{CD} treat convex Bernstein-type limits; this is not a closed form.
+\item \emph{Rational analogue (solved).} For best uniform rational approximation, Stahl \cite{Stahl} proved $\lim_{n\to\infty}\exp(\pi\sqrt{pn})\,E^r_n(p)=2^{2+p}|\sin(\pi p/2)|$, an explicit answer quoted in \cite{NPVY}. The structural conjecture for the extremal entire function in the polynomial case is problem N155 of this collection.
+\item \emph{Most recent confirmation of openness.} Lubinsky 2017, Problem~2.1 \cite{Lu17}; the 2026 certificate is purely numerical, and no closed form has been proposed (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NPVY} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), 23--39; arXiv:0903.3652.
+\bibitem{Bern1} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes des degr\'es donn\'es}, Acta Math.\ \textbf{37} (1914), 1--57.
+\bibitem{Bern2} S.~Bernstein, \emph{On the best approximation of $|x|^p$ by polynomials of very high degree}, Izv.\ Akad.\ Nauk SSSR (1938), 169--180.
+\bibitem{Lu04} D.~S.~Lubinsky, \emph{Towards a representation for the Bernstein constant}, in: Advances in Constructive Approximation (Vanderbilt 2003), Nashboro Press, Brentwood, TN, 2004, 325--332.
+\bibitem{Lu07} D.~S.~Lubinsky, \emph{On the Bernstein constants of polynomial approximation}, Constr.\ Approx.\ \textbf{25} (2007), 303--366.
+\bibitem{Lu17} D.~S.~Lubinsky, \emph{Scaling limits of polynomials and entire functions of exponential type}, in: Approximation Theory XV (San Antonio 2016), Springer Proc.\ Math.\ Stat.\ \textbf{201}, Springer, 2017.
+\bibitem{VC} R.~S.~Varga, A.~J.~Carpenter, \emph{On the Bernstein conjecture in approximation theory}, Constr.\ Approx.\ \textbf{1} (1985), 333--348.
+\bibitem{Yang} H.~Yang, certified numerical enclosure of the Bernstein constant, Zenodo record (2026), doi:10.5281/zenodo.22106775.
+\bibitem{CD} M.~J.~Colbrook, C.~Drysdale, \emph{Convex Bernstein limits and sharp recovery on expanding intervals}, arXiv:2610.31546 (2026).
+\bibitem{Stahl} H.~Stahl, \emph{Best uniform rational approximation of $x^\alpha$ on $[0,1]$}, Acta Math.\ \textbf{190} (2003), 241--306.
+\end{thebibliography}
+\end{document}

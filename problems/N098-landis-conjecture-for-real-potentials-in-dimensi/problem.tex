@@ -1,0 +1,111 @@
+% Nazarov problem collection, problem N098 (catalog id P128-Q2).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N098. Landis' conjecture for real potentials in dimensions $n\ge3$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
+decay}, Invent.\ Math.\ \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034, DOI~10.1007/s00222-025-01340-1; \S1,
+p.~2 (paragraph after Theorem~1.1), with the conjecture as stated on p.~1 (arXiv v1 PDF); a higher-dimensional toy
+result is in Appendix~\S6.1 (p.~21).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Let $u$ be a solution to $\Delta u + V u =0$ (1) in $\mathbb{R}^n$, where $V$ is a measurable function with $|V | \leq
+1 $ in the whole space. According to \cite{KSW15},\cite{KL88}, in the late 1960s Landis conjectured that if $|u(x)|
+\leq \exp(-C|x|)$, where $C>0$ is a sufficiently large constant, then $u\equiv0$. The weaker statement, which was also
+conjectured by Landis according to \cite{KSW15}, states that if $|u(x)|$ tends to $0$ faster than exponentially at
+$\infty$, i.e., $|u(x)| \leq \exp(-|x|^{1+\varepsilon}),\varepsilon >0,$ then $u\equiv 0$. [\ldots]
+
+The proof of Theorem~1.1 combines the technique of quasiconformal mappings with two tricks. The tricks involve nodal
+sets (zero sets) of $u$ and holes that are made in nodal domains (connected components of the complement of the zero
+set). We describe the idea in Section~2. Some two-dimensional tools are used in the proof and the Landis conjecture in
+higher dimensions is still open.
+\end{quote}
+\hfill --- \cite[\S1, pp.~1--2]{LMNN25}
+
+\noindent Theorem~1.1 of \cite{LMNN25} is the planar result: decay $\exp(-C|x|\log^{1/2}|x|)$ forces $u\equiv0$ when
+$u,V$ are real and $|V|\le1$ (problem N097).
+
+\subsection*{Precise restatement}
+Let $n\ge3$, let $V:\R^n\to\R$ be measurable with $|V|\le1$, and let $u$ be a real solution of $\Delta u+Vu=0$ on
+$\R^n$.
+\begin{question*}
+(Strong form) Is there $C=C(n)$ such that $|u(x)|\le\exp(-C|x|)$ for all large $|x|$ implies $u\equiv0$?
+(Weak form) Does $|u(x)|\le\exp(-|x|^{1+\varepsilon})$ for some $\varepsilon>0$ imply $u\equiv0$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Meshkov's theorem} \cite{Mes92} (any dimension, even complex $V$): if $\sup|u(x)|e^{\tau|x|^{4/3}}<\infty$
+for all $\tau>0$, then $u\equiv0$. Hence the weak form holds for $\varepsilon>1/3$. Meshkov's complex planar
+counterexample decays like $\exp(-c|x|^{4/3})$. The two-dimensional tools of \cite{LMNN25} (quasiconformal maps) have
+no higher-dimensional analogue; the Carleman-weight argument of \cite[Appendix \S6.1]{LMNN25} works in all dimensions,
+but only for a harmonic toy problem in perforated domains (decay $e^{-CR\log R}$).
+\item \emph{Claimed counterexample} (the reason for the status UNCLEAR): Frank and Ivanisvili \cite{FI26} (arXiv v1 of
+1 Aug 2026), Theorem~1: for $n\ge3$ there exist a nonzero real $u\in C^\infty(\R^n)$ and a real $V\in
+C^\infty\cap L^\infty$ with $-\Delta u+Vu=0$ and $|u(x)|\le C_n\exp(-c_n|x|^{4/3})$. After rescaling to $|V|\le1$, this
+would disprove the strong form and the weak form for $\varepsilon<1/3$; by Meshkov the exponent $4/3$ is optimal. The
+authors write: ``our construction does not work in dimension n=2''.
+\item \emph{Reception}: zbMATH (903121810) lists \cite{FI26} as a preprint; an aggregator quotes its AI disclosure, ``The
+authors acknowledge the use of AI tools''. No independent verification of the 34-page construction was found. Others
+already treat it as settled: Ueberschaer \cite{Ueb26}: ``In dimension $n\ge3$, the conjecture was recently shown to be
+false by Frank and Ivanisvili''; Kukavica--Xu \cite{KX26}: ``For real potentials, Frank and Ivanisvili [FI] recently
+obtained the same rate of decay in all dimensions $n\ge3$''. It is not counted as solved here because it is unrefereed.
+\item \emph{Related results}: Filonov--Krymskii \cite{FK23} (cylinder $\R\times\mathbb T^d$, real potentials: the
+fastest decay is $e^{-c|t|}$ for $d=1,2$ and $e^{-c|t|^{4/3}}$ for $d\ge3$); Feng--Gan--Jiang--Lin \cite{FGJL26}
+(real potentials in dimension 3 with vanishing order $k$ and $\|V_k\|_\infty\lesssim k^{3/2}$).
+\item \emph{Most recent confirmation of openness} (before the claim): Frank--Ivanisvili (Aug.~2026) \cite{FI26}: ``These
+real-valued versions of his questions have remained open so far.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LMNN25} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
+decay}, Invent.\ Math.\ \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034.
+\bibitem{KSW15} C.~Kenig, L.~Silvestre, J.-N.~Wang, \emph{On Landis' conjecture in the plane}, Comm.\ Partial
+Differential Equations \textbf{40} (2015), no.~4, 766--789.
+\bibitem{KL88} V.~A.~Kondratiev, E.~M.~Landis, \emph{Qualitative theory of second order linear partial differential
+equations}, in: Partial Differential Equations~3, Itogi Nauki i Tekhniki \textbf{32}, VINITI, Moscow, 1988, 99--215.
+\bibitem{Mes92} V.~Z.~Meshkov, \emph{On the possible rate of decay at infinity of solutions of second order partial
+differential equations}, Math.\ USSR Sb.\ \textbf{72} (1992), 343--360.
+\bibitem{FI26} R.~L.~Frank, P.~Ivanisvili, \emph{Counterexamples to the Landis conjecture in dimensions three and
+higher}, arXiv:2608.00802 (2026), unrefereed preprint.
+\bibitem{Ueb26} H.~Ueberschaer, \emph{Unique continuation at infinity for potentials with arbitrary radial growth},
+arXiv:2608.07276 (2026).
+\bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
+equations}, arXiv:2611.33801 (2026).
+\bibitem{FK23} N.~D.~Filonov, S.~T.~Krymskii, \emph{On the Landis conjecture in a cylinder}, arXiv:2311.14491 (2023).
+\bibitem{FGJL26} S.~Feng, Z.~Gan, R.~Jiang, F.~Lin, \emph{Vanishing orders of Dirichlet solutions to the Schr\"odinger
+equation in dimensions three and higher}, arXiv:2610.01615 (2026).
+\end{thebibliography}
+\end{document}

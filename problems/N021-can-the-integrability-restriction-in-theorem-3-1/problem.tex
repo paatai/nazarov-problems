@@ -1,0 +1,75 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N021. Can the $\varepsilon$-integrability restriction in Theorem 3.1 be removed?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653 [math.CA] (v4). Location: \S3 ``The main results. Boundedness and weak boundedness.'', p.~3, just before Theorem~3.1 (arXiv PDF).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Given a function $\Phi$, satisfying (4), build the corresponding function $\Psi$ as in Section 2. We prove the following theorems. Regularity conditions are not very important, but the last condition in the statement of the theorem is actually an important restriction. This is the restriction one would wish to get rid of. Or to prove that it is actually needed. Lately we believe that one cannot get rid of it.
+\end{quote}
+\hfill --- \cite{NRV}, \S3, p.~3. Condition (4): $\Phi$ is convex, increasing, and $\int_1^\infty dt/\Phi(t)<\infty$.
+
+\subsection*{Precise restatement}
+Let $u,v>0$ a.e.; $\langle\cdot\rangle_I$, $\|\cdot\|_{L^\Phi_I}$ are the normalized $L^1$ and Luxemburg norms over an interval (cube) $I$. Near $s=0$ define $\Psi$ by $s=1/(\Phi(t)\Phi'(t))$, $\Psi(s)=\Phi'(t)$. $\Phi$ is a \emph{regular bump} if $\|u\|_{L^\Phi_I}\ge C\int N_I(t)\Psi(N_I(t))\,dt$ for all $u$, where $N_I(t)=|I|^{-1}|\{x\in I:u(x)\ge t\}|$. A function $f$ is \emph{weakly concave} if $f(\sum\lambda_jx_j)\ge C\sum\lambda_jf(x_j)$ for all convex combinations, with $C$ independent of their length.
+
+\emph{Theorem 3.1 of \cite{NRV}.} Suppose there is $\Phi_0$ satisfying (4) such that $\Phi,\Phi_0$ are regular bumps, and a function $\varepsilon$ with $\Psi_0(s)\le C\Psi(s)\varepsilon(\Psi(s))$, such that $t\mapsto t\varepsilon(t)$ is weakly concave, strictly increasing near $\infty$ and concave near $\infty$, and
+\begin{equation}\label{eq:eps}
+\int^\infty\frac{\varepsilon(t)}{t}\,dt<\infty .
+\end{equation}
+If $\sup_I\|u\|_{L^\Phi_I}\langle v\rangle_I<\infty$ and $\sup_I\langle u\rangle_I\|v\|_{L^\Phi_I}<\infty$, then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|f\|_{L^2(u)}$, $f\in C_0^\infty$.
+\begin{question*}
+Does the conclusion of Theorem~3.1 hold without \eqref{eq:eps}, i.e.\ for every (regular) $\Phi$ satisfying (4)? Or is \eqref{eq:eps} needed?
+\end{question*}
+\noindent The question is semi-precise: for the conclusion of Theorem~3.1 it is the separated bump conjecture (problem N020) for regular bumps; for the Bellman construction of \cite{NRV} it is problem N022.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source.} Theorem~3.1 as above; Theorem~3.2 gives weak type $L^2(u)\to L^{2,\infty}(v)$ from the single condition $\langle u\rangle_I\|v\|_{L^\Phi_I}\le C$ under the same hypotheses. By \S4, the log bumps $\Phi(t)=t\log^{1+\sigma}t$ ($\sigma>0$) and the loglog bumps $t\log t\,(\log\log t)^{1+\sigma}$ with $\sigma>1$ are covered (this includes the cases treated by Cruz-Uribe, Reznikov and Volberg \cite{CURV}), and the method of \cite{CURV} gives the conclusion under the stronger condition $\int^\infty\sqrt{\varepsilon(t)}/t\,dt<\infty$. By \S9, \eqref{eq:eps} is used in an essential way to build the Bellman function $B_2$; a function with properties (27) would remove it (problem N022).
+\item \emph{Later refereed work.} Lacey \cite{La16} generalized the results of \cite{NRV} to $p\neq2$ and to more general bump conditions; see problem N020 for entropy bumps \cite{TV} and Lerner's bounds \cite{Le22}.
+\item \emph{The claim (why UNCLEAR).} Y.~Zhou \cite{Zh} (unrefereed, 2026, with an AI-use disclosure) claims the separated bump theorem, hence the conclusion of Theorem~3.1 without \eqref{eq:eps}: proved for doubling $\Phi$ with $\Phi(t)/(t\log t)$ increasing for large $t$ (Theorem~2.5 and Remark~7.2), with the general case outlined in \S8. The proof uses principal sequences and a good-$\lambda$ argument, not the Bellman function of \cite{NRV}, so it says nothing about whether that construction can avoid \eqref{eq:eps}. By the collection's policy, a claim resting only on an AI-assisted unrefereed preprint is not counted.
+\item \emph{Most recent confirmation of openness:} as for N020, Lerner \cite{Le22} (2022): ``This conjecture is still open.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
+\bibitem{CURV} D.~Cruz-Uribe, A.~Reznikov and A.~Volberg, \emph{Logarithmic bump conditions and the two-weight boundedness of Calder\'on--Zygmund operators}, Adv.\ Math.\ \textbf{255} (2014), 706--729; DOI 10.1016/j.aim.2014.01.016; arXiv:1112.0676.
+\bibitem{La16} M.~T. Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math.\ J. \textbf{45} (2016), no.~2, 223--242; DOI 10.14492/hokmj/1470139402.
+\bibitem{TV} S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv.\ Math.\ \textbf{301} (2016), 499--548; DOI 10.1016/j.aim.2016.06.021.
+\bibitem{Le22} A.~K. Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{150} (2022), no.~3, 1197--1208; DOI 10.1090/proc/15712; arXiv:2008.05866.
+\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, preprint (2026), arXiv:2610.35949.
+\end{thebibliography}
+\end{document}

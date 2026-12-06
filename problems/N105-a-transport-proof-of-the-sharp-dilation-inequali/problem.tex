@@ -1,0 +1,136 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N105. A transport proof of the sharp dilation inequalities}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity},
+Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6,
+826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), p.~56 of the Zapiski version
+\cite{BN07}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Using a transportation argument, somewhat weaker forms of (1.2)--(1.3) and (1.5), including suitable functional
+formulations, similar to (1.6), were derived in [1--2]. The transport approach, interesting in itself, goes back to the
+work of H.~Knothe [12] about certain generalizations of the Brunn--Minkowski inequality. J.~Bourgain [5] developed it to
+study large deviations of polynomials over high-dimensional convex bodies. As it turned out, basic ideas in this approach
+may properly be adapted to the full range in the hierarchy of convex measures and allow one to involve general
+functionals rather than polynomials, only.
+
+It is, however, not known whether one may reach sharp dilation-type inequalities by virtue of suitable transference
+plans, even in dimension one. Instead, here we apply the Lov\'asz--Simonovits localization lemma and with some
+modifications involve the arguments, proposed in [15] for the log-concave case in dimension one.
+\end{quote}
+\noindent\cite[\S1, p.~56]{BN07}. In the bibliography of \cite{BN07}: [1], [2] are Bobkov \cite{Bob03,Bob07}, [5] is
+Bourgain \cite{Bou91}, [12] is Knothe \cite{Kno57}, [15] is Nazarov--Sodin--Volberg \cite{NSV02}.
+
+\subsection*{Precise restatement}
+Let $K\subset\R^n$ be an open convex set, $A\subset K$ a Borel set and $\delta\in(0,1]$. Put
+$A_\delta=\{x\in A:\ \operatorname{mes}(A\cap\Delta)\ge(1-\delta)\operatorname{mes}(\Delta)$ for every interval
+$\Delta\subset K$ containing $x\}$, with $\operatorname{mes}$ the one-dimensional Lebesgue measure on $\Delta$. A
+probability measure $\mu$ on $\R^n$ is \emph{$\kappa$-concave} ($-\infty\le\kappa\le1$) if
+$\mu(tA+(1-t)B)\ge(t\mu(A)^\kappa+(1-t)\mu(B)^\kappa)^{1/\kappa}$ for all Borel $A,B$ and $t\in(0,1)$ (the case
+$\kappa=0$ meaning $\mu(A)^t\mu(B)^{1-t}$). Bobkov and Nazarov proved \cite[Theorem~1.1]{BN07}: if $\mu$ is
+$\kappa$-concave with supporting convex set $K$, $-\infty<\kappa\le1$, and $\mu(A_\delta)>0$, then
+\[
+\mu(A)\ \ge\ \bigl(\delta\,\mu(A_\delta)^{\kappa}+1-\delta\bigr)^{1/\kappa}. \qquad (1.5)
+\]
+In dimension one, by Borell's characterization \cite{Bor75}, $\mu$ is a $\kappa$-concave measure on an interval
+$K\subset\R$ with density $p$ such that $p^{\kappa/(1-\kappa)}$ is concave if $0<\kappa<1$, $\log p$ is concave if
+$\kappa=0$, and $p^{\kappa/(1-\kappa)}$ is convex if $\kappa<0$ (for $\kappa=1$, $\mu$ is uniform on $K$).
+\begin{problem*}
+Prove (1.5) by means of a transference plan, i.e.\ a transport map (for example a Knothe-type triangular map, or another
+map pushing $\mu$ to a suitable model measure) that yields the inequality with its sharp form, already for $n=1$
+($\kappa$-concave probability measures on an interval).
+\end{problem*}
+This is a request for a proof by a specified method rather than a yes/no statement; (1.5) itself is a theorem.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Sharp proofs by localization.} The known proofs of the sharp inequality combine the Lov\'asz--Simonovits
+localization lemma \cite{LS93} (or a geometric localization) with a rearrangement argument in dimension one:
+Nazarov--Sodin--Volberg
+\cite{NSV02} for $\kappa=0$, Bobkov--Nazarov \cite{BN07} for all $-\infty<\kappa\le1$, and Fradelizi \cite{Fra09}
+(independently, for $s$-concave measures).
+\item \textbf{Transport gives weaker forms.} Bobkov \cite{Bob03,Bob07} derived weaker forms of (1.2)--(1.3) and (1.5),
+including functional versions, by triangular (Knothe) maps \cite{Kno57}, following Bourgain's use of the method for
+polynomials on convex bodies \cite{Bou91}.
+\item \textbf{Needle decompositions.} Klartag's needle decomposition \cite{Kla17}, built from $L^1$ optimal transport,
+replaces only the localization step; the one-dimensional sharp inequality still has to be proved separately. Tsuji
+\cite{Tsu21} extends the sharp inequalities to weighted Riemannian manifolds with $\mathrm{Ric}_N\ge K$ in this way, and
+his one-dimensional step is still the decreasing rearrangement of \cite{NSV02,BN07}. Tsuji \cite{Tsu24} gives no
+transport proof either.
+\item \textbf{Most recent confirmation of openness:} Tsuji \cite[\S1]{Tsu21}: ``Bobkov [2], [3] showed a weak type of
+(1.5) using triangular maps in mass transport theory, and Bobkov and Nazarov [6] and Fradelizi [13] used the localization
+method to prove (1.5).'' (Here (1.5) is the sharp dilation inequality in Tsuji's numbering, and [2], [3], [6], [13]
+are \cite{Bob03,Bob07,BN07,Fra09}.) In the same paper, Remark~4.2: ``we can completely recover Theorem 1.1 by combining the
+subsequent arguments in this paper with Remark 3.8(4) and the decreasing rearrangement used in [25] and [6]'' (Theorem~1.1
+there is Klartag's theorem; [25] is \cite{NSV02}). According to the openness check, no 2022--2026 paper gives a
+transport proof.
+\item \textbf{Best known now:} the sharp inequality (1.5) holds for all $-\infty<\kappa\le1$ (localization and
+rearrangement); transport arguments give only non-sharp forms.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{NSV02}
+\bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
+convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
+(2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.
+\bibitem[Bob03]{Bob03} S.~G.~Bobkov, \emph{Large deviations via transference plans}, in: Advances in Mathematics
+Research, Vol.~2, Nova Sci. Publ., Hauppauge, NY, 2003, 151--175.
+\bibitem[Bob07]{Bob07} S.~G.~Bobkov, \emph{Large deviations and isoperimetry over convex probability measures with heavy
+tails}, Electron. J. Probab. \textbf{12} (2007), 1072--1100.
+\bibitem[Bor75]{Bor75} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975),
+111--136.
+\bibitem[Bou91]{Bou91} J.~Bourgain, \emph{On the distribution of polynomials on high dimensional convex sets}, in:
+Geometric Aspects of Functional Analysis (1989--90), Lecture Notes in Math. \textbf{1469}, Springer, Berlin, 1991,
+127--137.
+\bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
+and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
+\bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
+\textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
+\bibitem[Kno57]{Kno57} H.~Knothe, \emph{Contributions to the theory of convex bodies}, Michigan Math. J. \textbf{4}
+(1957), 39--52.
+\bibitem[LS93]{LS93} L.~Lov\'asz, M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm},
+Random Structures Algorithms \textbf{4} (1993), 359--412.
+\bibitem[NSV02]{NSV02} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma,
+dimension-free estimates for the distribution of the values of polynomials, and the distribution of the zeros of random
+analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. St. Petersburg Math. J.
+\textbf{14} (2003), no.~2, 351--366.
+\bibitem[Tsu21]{Tsu21} H.~Tsuji, \emph{Dilation type inequalities for strongly-convex sets in weighted Riemannian
+manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), 219--253, DOI 10.1515/agms-2020-0128; arXiv:2104.04705.
+\bibitem[Tsu24]{Tsu24} H.~Tsuji, \emph{Analytic aspects of the dilation inequality for symmetric convex sets in
+Euclidean spaces}, Electron. J. Probab. \textbf{29} (2024), DOI 10.1214/24-EJP1122; arXiv:2305.07268.
+\end{thebibliography}
+\end{document}

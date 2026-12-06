@@ -1,0 +1,87 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N022. Does the Bellman function $B$ with properties (27) exist?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653 [math.CA] (v4). Location: \S9 ``Why function $\varepsilon$ was so needed?'', pp.~14--16: display (27), Remark~5 (p.~15), Theorem~9.1, Lemmas~9.2--9.3, Remark~6 (p.~16) (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Integrability condition (9) on function $\varepsilon$ was used in constructing $B_2$ in a very essential way. A natural question arises, why not to get rid of $\varepsilon$? Suppose we can build function $B$ in the domain $\widehat\Omega$ such that
+\[
+\widehat\Omega = \{(u,v,L,A)\colon 0\leqslant A \leqslant 1; \; u,v,L \geqslant 0; \; uv\leqslant \delta; \; L\leqslant P\cdot \sqrt{uv}\}.
+\]
+\begin{equation*}\tag{27}
+\begin{aligned}
+& 0\leqslant B\leqslant u;\\
+& (B)'_A \geqslant 0\\
+&(B)'_A\geqslant c\cdot u\cdot L, \; \text{when} \; P \sqrt{uv}\ge L\geqslant uv; \\
+&uv(B)'_L \geqslant -\delta_1 uL, \; \text{for sufficiently small $\delta_1$ in the whole of $\widehat\Omega$}; \\
+& -d^2\,B \geqslant 0.
+\end{aligned}
+\end{equation*}
+Looking at the proof of Theorem 6.1 we immediately see that this $B$ can replace our $B_2$ in this proof and, thus, give us (8) {\it without} any extra conditions on $\Phi$ or corresponding $\Psi$ apart a necessary condition of integrability: $\int^\infty\frac{dt}{\Phi(t)}<\infty$.
+
+Hence, the existence of such a function would prove (as we have explained before) the one-sided bump conjecture in full generality. [\dots]
+
+\textsc{Remark 5.} However, we are inconclusive whether $B$ as in (27) exists. We ``almost'' prove below that it does not exist.
+\end{quote}
+\hfill --- \cite{NRV}, \S9, pp.~14--15. Here (9) is $\int^\infty\varepsilon(t)\,dt/t<\infty$, (8) is the main Bellman inequality of the paper.
+
+\subsection*{Precise restatement}
+\begin{question*}
+Fix small constants $\delta,\delta_1>0$ and constants $P>1$, $c>0$. Does there exist a function $B(u,v,L,A)$ on $\widehat\Omega=\{0\le A\le1;\ u,v,L\ge0;\ uv\le\delta;\ L\le P\sqrt{uv}\}$, smooth (or at least locally concave), such that
+\begin{itemize}
+\item $0\le B\le u$;
+\item $B'_A\ge0$ on $\widehat\Omega$, and $B'_A\ge c\,uL$ wherever $uv\le L\le P\sqrt{uv}$;
+\item $uv\,B'_L\ge-\delta_1uL$ on $\widehat\Omega$;
+\item $-d^2B\ge0$, i.e.\ the Hessian of $B$ is negative semidefinite (local concavity; $\widehat\Omega$ is not convex)?
+\end{itemize}
+\end{question*}
+\noindent By \cite{NRV}, \S9, existence would prove the one-sided (separated) bump conjecture (problem N020) for every $\Phi$ with $\int^\infty dt/\Phi(t)<\infty$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Conditional non-existence} (\cite{NRV}, Theorem~9.1). Let $\Omega=\{0\le A\le1;\ u,v,L\ge0;\ uv\le1;\ P\sqrt{uv}\ge L\ge uv\}$ and $\Omega_0=\{0\le A\le1;\ u,v\ge0;\ uv\le1\}$. There is no smooth $B$ on $\Omega$ with $0\le B\le u$, $B'_A\ge c\,uL$ and $-d^2B\ge0$ that also satisfies (31): $B_0(u,v,A)=\sup_{uv\le L\le P\sqrt{uv}}B(u,v,L,A)$ is concave on $\Omega_0$. The proof: Lemma~9.2 turns such a $B$ into $B_0$ on $\Omega_0$ with $0\le B_0\le u$, $(B_0)'_A\ge c\,u^2v$, $-d^2B_0\ge0$; Lemma~9.3 shows that no such $B_0$ exists, by testing it on Carleson sequences $\{\alpha_I\}$ indexed by the dyadic subintervals of $[0,1]$.
+\item \emph{The remaining gap} (\cite{NRV}, Remark~6). A supremum of concave functions over one variable is concave when the domain is convex; $\Omega$ is not convex, ``and this is the only obstacle for deleteing the word `almost' above''. Thus the open point is to remove assumption (31).
+\item \emph{Relation to the bump conjecture.} The claimed proof of the separated bump theorem by Y.~Zhou \cite{Zh} (unrefereed, 2026; see N020) uses no Bellman function and does not decide this question. If that claim is right, the conjecture itself is no obstruction to the existence of $B$; non-existence would then only show that this Bellman route fails.
+\item \emph{Most recent confirmation of openness:} the source itself, Remark~5: ``However, we are inconclusive whether $B$ as in (27) exists.'' No later work addresses (27); the seven citing works of \cite{NRV} were scanned (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
+\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, preprint (2026), arXiv:2610.35949.
+\end{thebibliography}
+\end{document}

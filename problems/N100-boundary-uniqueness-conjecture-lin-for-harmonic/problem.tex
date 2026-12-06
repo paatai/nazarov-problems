@@ -1,0 +1,120 @@
+% Nazarov problem collection, problem N100 (catalog id P132-Q2).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N100. Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
+nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244;
+arXiv:2104.09012, DOI~10.1007/s00039-021-00581-5; \S2.1 ``Smoothness of the boundary'' (pp.~2--3 of the arXiv v1 PDF).
+The conjecture is recalled there, not posed; the catalog attributes it to F.-H.~Lin \cite{Lin91} (attribution to be
+confirmed).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Some of the tools used in the current paper should be compared to those in \cite{Tol23}, where the following {\it
+boundary uniqueness conjecture} is studied.
+
+{\it Let $h$ be a bounded harmonic function in a Lipschitz domain $\Omega$. Assume that $h$ vanishes on a relatively open
+set $U\subset\partial\Omega$ and $\nabla h$ vanishes on a subset of $U$ of positive surface measure. Then $h=0$.}
+
+Recently Xavier Tolsa verified the conjecture for Lipschitz domains with small Lipschitz constant, see \cite{Tol23}.
+\end{quote}
+\hfill --- \cite[\S2.1, pp.~2--3]{LMNN21}
+
+\subsection*{Precise restatement}
+\begin{conjecture*}[boundary uniqueness]
+Let $d\ge2$ and let $\Omega\subset\R^d$ be a Lipschitz domain, with an arbitrary Lipschitz constant. Let $h$ be bounded
+and harmonic in $\Omega$, let $U\subset\partial\Omega$ be relatively open, and suppose that $h=0$ on $U$ and that the
+non-tangential limit of $\nabla h$ vanishes on a set $E\subset U$ of positive surface measure. Then $h\equiv0$.
+\end{conjecture*}
+\noindent The vanishing of $h$ on an open part of the boundary cannot be weakened to vanishing on a set of positive
+measure: by Bourgain--Wolff \cite{BW90}, in the half-space ($d\ge3$) there is a nonzero harmonic function, $C^1$ up to
+the boundary, such that $h$ and $\nabla h$ both vanish on a boundary set of positive measure.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Proved for}: $C^{1,1}$ domains (Lin \cite{Lin91}); convex domains (Adolfsson--Escauriaza--Kenig
+\cite{AEK95}); $C^{1,\alpha}$ and $C^{1,\mathrm{Dini}}$ domains (Adolfsson--Escauriaza \cite{AE97};
+Kukavica--Nystr\"om \cite{KN98}); $C^1$ domains and Lipschitz domains with small constant (Tolsa \cite{Tol23});
+quasiconvex Lipschitz domains, including divergence-form operators with Lipschitz coefficients (Cai \cite{Cai25}); all
+planar Lipschitz domains (by complex analysis) and planar chord-arc domains (Vita \cite{Vit26}).
+\item \emph{Limits of the methods}: Gallegos \cite{Gal23}, with an example attributed to Tolsa, shows that Tolsa's
+statement in terms of $(d-1)$-dimensional Hausdorff measure cannot be improved for Lipschitz domains. Qin--Zhan
+\cite{QZ26} (Aug.~2026) construct a smooth Bourgain--Wolff-type example in the half-space whose boundary jet vanishes on
+a nowhere dense set of positive measure; it does not vanish on an open boundary set, so it does not contradict the
+conjecture.
+\item \emph{What remains}: general Lipschitz domains (large Lipschitz constant) in dimension $d\ge3$.
+\item \emph{Most recent confirmation of openness}: Zhu--Zhuge, Adv.\ Math.\ (2026) \cite{ZZ26}: ``The above full
+conjecture is still open for $d\ge3$ in general Lipschitz domains.'' Tolsa's curriculum vitae (version of 23 Dec 2025)
+\cite{TolCV}: ``(the original question, still open, is for general Lipschitz domains)''. Kenig--Zhao's survey
+(La Matematica, Apr.~2026) \cite{KZ26} recalls that Lin ``raised the question of extending this to Lipschitz domains'',
+and that Tolsa covers ``$C^1$ (or Lipschitz with small constant)''.
+\item \emph{Attribution}: the attribution to Lin \cite{Lin91} is consistent with the Kenig--Zhao survey quoted above,
+but the catalog notes that it should be confirmed against the original.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{LMNN21} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
+nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244;
+arXiv:2104.09012.
+\bibitem{Tol23} X.~Tolsa, \emph{Unique continuation at the boundary for harmonic functions in $C^1$ domains and Lipschitz
+domains with small constant}, Comm.\ Pure Appl.\ Math.\ \textbf{76} (2023); arXiv:2004.10721.
+\bibitem{Lin91} F.-H.~Lin, \emph{Nodal sets of solutions of elliptic and parabolic equations}, Comm.\ Pure Appl.\ Math.\
+\textbf{44} (1991), 287--308.
+\bibitem{BW90} J.~Bourgain, T.~Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq.\
+Math.\ \textbf{60/61} (1990), 253--260.
+\bibitem{AEK95} V.~Adolfsson, L.~Escauriaza, C.~Kenig, \emph{Convex domains and unique continuation at the boundary},
+Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
+\bibitem{AE97} V.~Adolfsson, L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\
+Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
+\bibitem{KN98} I.~Kukavica, K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\
+Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
+\bibitem{Cai25} Y.~Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex
+domains}, J.\ Math.\ Phys.\ (2025), DOI 10.1063/5.0227056; arXiv:2405.05044.
+\bibitem{Vit26} S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull.\ Lond.\ Math.\
+Soc.\ \textbf{58} (2026), DOI 10.1112/blms.70356; arXiv:2405.04388.
+\bibitem{Gal23} J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz
+domains with small Lipschitz constant}, Calc.\ Var.\ Partial Differential Equations \textbf{62} (2023), 113;
+arXiv:2201.12307.
+\bibitem{QZ26} G.~Qin, W.~Zhan, \emph{Smooth failure of boundary unique continuation for harmonic functions},
+arXiv:2608.01683 (2026).
+\bibitem{ZZ26} J.~Zhu, J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\
+Math.\ (2026), DOI 10.1016/j.aim.2026.111150; arXiv:2303.02046.
+\bibitem{TolCV} X.~Tolsa, curriculum vitae, version of 23 Dec.~2025 (web page).
+\bibitem{KZ26} C.~Kenig, Z.~Zhao, \emph{Interior and boundary unique continuation}, La Matematica (2026), DOI
+10.1007/s44007-026-00218-9.
+\end{thebibliography}
+}
+\end{document}

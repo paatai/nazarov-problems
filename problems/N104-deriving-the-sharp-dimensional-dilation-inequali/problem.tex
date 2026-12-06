@@ -1,0 +1,133 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N104. Deriving the sharp dimensional dilation inequality from the dimension-free one}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity},
+Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6,
+826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), pp.~54--55 of the Zapiski
+version, the sentence after (1.3) \cite{BN07}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+As a basic example, let us recall the following theorem, recently established in [15]: If $K$ is a convex body, then
+\[
+|A| \ge |A_\delta|^\delta\, |K|^{1-\delta}, \qquad (1.1)
+\]
+where $|\cdot|$ denotes the $n$-dimensional volume. More generally, for any log-concave probability measure $\mu$,
+supported on $K$, it was shown that $\mu(A)\ge\mu(A_\delta)^\delta$. (1.2)
+
+While (1.1) is sharp to serve all dimensions $n$, it may still be sharpened for any fixed dimension. Namely, as we will
+see, the actual sharp relation is
+\[
+|A|^{1/n} \ge \delta\,|A_\delta|^{1/n} + (1-\delta)\,|K|^{1/n}, \qquad (1.3)
+\]
+which becomes (1.1) in the limit as $n\to\infty$. Although it is not clear whether one can go in the opposit direction,
+the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its
+log-concave variant.
+\end{quote}
+\noindent\cite[\S1, pp.~54--55]{BN07}; [15] there is Nazarov--Sodin--Volberg \cite{NSV02}. (``opposit'' is the
+original spelling.)
+
+\subsection*{Precise restatement}
+Let $K\subset\R^n$ be a convex body, $A\subset K$ a Borel set and $\delta\in[0,1]$. Following \cite{BN07,NSV02}, put
+\[
+A_\delta=\Bigl\{x\in A:\ \operatorname{mes}(A\cap\Delta)\ge(1-\delta)\operatorname{mes}(\Delta)\ \text{for every interval }
+\Delta\subset K\text{ with }x\in\Delta\Bigr\},
+\]
+where $\operatorname{mes}$ is one-dimensional Lebesgue measure on the segment $\Delta$. For example, if $A=K\setminus B$
+with $B\subset K$ an open, centrally symmetric convex set, then $A_\delta=K\setminus(\tfrac2\delta-1)B$. Both
+\[
+\text{(1.1)}\quad |A|\ge|A_\delta|^{\delta}|K|^{1-\delta}
+\qquad\text{and}\qquad
+\text{(1.3)}\quad |A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}
+\]
+are theorems (\cite{NSV02} and \cite{BN07} respectively), and (1.3) implies (1.1) in every dimension by the weighted
+arithmetic--geometric mean inequality; (1.1) is the limit form of (1.3) as $n\to\infty$.
+\begin{question*}
+Can the sharp dimension-dependent inequality (1.3), for all convex bodies $K\subset\R^n$ and Borel $A\subset K$, be
+deduced from the dimension-free inequality (1.1) (valid for all convex bodies in all dimensions), in the way the additive
+Brunn--Minkowski inequality $|\lambda X+(1-\lambda)Y|^{1/n}\ge\lambda|X|^{1/n}+(1-\lambda)|Y|^{1/n}$ follows from its
+multiplicative form $|\lambda X+(1-\lambda)Y|\ge|X|^{\lambda}|Y|^{1-\lambda}$ by homogeneity?
+\end{question*}
+The catalogue notes the main obstruction: $A_\delta$ is determined by $A$, so there is no free scaling parameter
+playing the role of the rescaling of $X$ and $Y$ in the Brunn--Minkowski argument.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Dimension-free inequalities.} Nazarov--Sodin--Volberg \cite{NSV02} proved (1.1) and, for every log-concave
+probability measure $\mu$ supported on $K$, the inequality $\mu(A)\ge\mu(A_\delta)^\delta$ (1.2).
+\item \textbf{Sharp inequalities with fixed convexity parameter} \cite[Theorem~1.1]{BN07}. A probability measure $\mu$ on
+$\R^n$ is $\kappa$-concave ($-\infty\le\kappa\le1$) if
+$\mu(tA+(1-t)B)\ge\bigl(t\mu(A)^\kappa+(1-t)\mu(B)^\kappa\bigr)^{1/\kappa}$ for all Borel $A,B$ and $t\in(0,1)$. If $\mu$
+is $\kappa$-concave with supporting convex set $K$, $-\infty<\kappa\le1$, and $\mu(A_\delta)>0$, then
+\[
+\mu(A)\ge\bigl(\delta\,\mu(A_\delta)^{\kappa}+1-\delta\bigr)^{1/\kappa}. \qquad (1.5)
+\]
+For $\kappa=1/n$ and $\mu$ the normalized Lebesgue measure on $K$ this is (1.3); for $\kappa=0$ (read as the limit) it is
+(1.2). A functional form (Theorem~1.2 of \cite{BN07}) holds as well. The proof combines the Lov\'asz--Simonovits
+localization lemma \cite{LS93} with a modification of the one-dimensional argument of \cite{NSV02}.
+\item \textbf{Independent proof.} M.~Fradelizi \cite{Fra09} obtained the same sharp inequalities for $s$-concave
+measures, also by localization.
+\item \textbf{Extensions.} Klartag's needle decomposition \cite{Kla17} gives the dilation inequality on weighted
+Riemannian manifolds with non-negative weighted Ricci curvature; Tsuji \cite{Tsu21} extends the sharp dilation
+inequalities to lower curvature bounds $\mathrm{Ric}_N\ge K$, and Tsuji \cite{Tsu24} studies analytic aspects of the
+dilation inequality for symmetric convex sets. None of these papers discusses deriving (1.3) from (1.1).
+\item \textbf{Why UNCLEAR.} The question is methodological and has no definite yes/no content: both inequalities are
+proved. According to the openness check, no later paper discusses such a derivation; the titles of the 20 works citing
+\cite{BN07} and the 29 works citing \cite{Fra09} listed by OpenAlex were scanned, and \cite{Tsu21,Tsu24} were read.
+\item \textbf{Most recent confirmation of openness:} none found; nobody has restated the question.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{NSV02}
+\bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
+convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
+(2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.
+\bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
+and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
+\bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
+\textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
+\bibitem[LS93]{LS93} L.~Lov\'asz, M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm},
+Random Structures Algorithms \textbf{4} (1993), 359--412.
+\bibitem[NSV02]{NSV02} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma,
+dimension-free estimates for the distribution of the values of polynomials, and the distribution of the zeros of random
+analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. St. Petersburg Math. J.
+\textbf{14} (2003), no.~2, 351--366.
+\bibitem[Tsu21]{Tsu21} H.~Tsuji, \emph{Dilation type inequalities for strongly-convex sets in weighted Riemannian
+manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), 219--253, DOI 10.1515/agms-2020-0128; arXiv:2104.04705.
+\bibitem[Tsu24]{Tsu24} H.~Tsuji, \emph{Analytic aspects of the dilation inequality for symmetric convex sets in
+Euclidean spaces}, Electron. J. Probab. \textbf{29} (2024), DOI 10.1214/24-EJP1122; arXiv:2305.07268.
+\end{thebibliography}
+\end{document}

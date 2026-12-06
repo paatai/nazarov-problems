@@ -60,7 +60,7 @@ A number $C$ is admissible iff $C\ge\|f\|^2/D(f)$ for all $f\ne0$, with the conv
 
 **Angle.** $\gamma(E,\Sigma):=\|P_EP_{\hat\Sigma}\|$. This is Nazarov's $\cos\alpha$.
 
-**Sinc operator.** For $c>0$, $(Q_cg)(s):=\int_{-1}^1\frac{\sin c(s-u)}{\pi(s-u)}g(u)\,du$ on $L^2(-1,1)$, and $\lambda_0(c):=\|Q_c\|$. The kernel is continuous on $[-1,1]^2$, with value $c/\pi$ on the diagonal, so $Q_c$ is Hilbert–Schmidt, hence compact. It is self-adjoint since the kernel is real and symmetric, and positive by Lemma 3.2. Hence $\lambda_0(c)=\max\operatorname{spec}Q_c=\sup_{\|g\|=1}\langle Q_cg,g\rangle$.
+**Sinc operator.** For $c>0$, $(Q_cg)(s):=\int_{-1}^1\frac{\sin c(s-u)}{\pi(s-u)}g(u)\,du$ on $L^2(-1,1)$, and $\lambda_0(c):=\|Q_c\|$. The kernel is continuous on $[-1,1]^2$, with value $c/\pi$ on the diagonal, so $Q_c$ is Hilbert–Schmidt, hence compact. It is self-adjoint since the kernel is real and symmetric, and positive by Lemma 3.3. Hence $\lambda_0(c)=\max\operatorname{spec}Q_c=\sup_{\|g\|=1}\langle Q_cg,g\rangle$.
 
 ---
 
@@ -95,10 +95,10 @@ Hence $\|Pf\|^2+\|Qf\|^2\ge2(1+t)^2=(1+t)\|f\|^2$ and $D(f)=2\|f\|^2-\|Pf\|^2-\|
 
 (d) With $C=1/(1-\gamma)$ and $C'=\gamma^2/(1-\gamma^2)$: $C'+1=1/(1-\gamma^2)$ and $\sqrt{C'(C'+1)}=\gamma/(1-\gamma^2)$. Their sum is $(1+\gamma)/(1-\gamma^2)=C$. The inequality holds because $\sqrt{C'(C'+1)}\le C'+\frac12$.
 
-(e) The vector $f_0$ is the $f$ of the lower bound with $t=\gamma$, so $D(f_0)\le(1-\gamma)\|f_0\|^2$; with the upper bound this is equality. Conversely, let $\|f\|=1$ with $D(f)=1-\gamma$, i.e. $s=1+\gamma$. Then every inequality in the upper-bound chain is an equality, in particular $|\langle x,PQy\rangle|=\gamma\|x\|\|y\|$.
+(e) The vector $f_0$ is the $f$ of the lower bound with $t=\gamma$, so $D(f_0)\le(1-\gamma)\|f_0\|^2$; with the upper bound this is equality. Conversely, let $\|f\|=1$ with $D(f)=1-\gamma$, i.e. $s=1+\gamma$. Then $s^2\le\|x+y\|^2\le s+2\gamma\|x\|\|y\|\le(1+\gamma)s=s^2$, so every inequality is an equality. In particular $\operatorname{Re}\langle x,y\rangle=\gamma\|x\|\|y\|$, and therefore $\gamma\|x\|\|y\|\le|\langle x,PQy\rangle|\le\|x\|\|PQy\|\le\gamma\|x\|\|y\|$.
 
-- If $y=0$, then $s=\|x\|^2\le1<1+\gamma$, which is impossible. So $y\ne0$.
-- Equality in Cauchy–Schwarz then gives $\|PQ(y/\|y\|)\|=\gamma$.
+- If $x=0$ or $y=0$, then $s\le1<1+\gamma$, which is impossible. So $x,y\ne0$.
+- Dividing by $\|x\|$ in the last chain gives $\|PQ(y/\|y\|)\|=\gamma$.
 - Let $x':=PQy/\|PQy\|\in\operatorname{ran}P$. Then $\|Qx'\|\ge|\langle Qx',y\rangle|/\|y\|=|\langle x',PQy\rangle|/\|y\|=\gamma$.
 
 So $\gamma$ is attained at $x'$.
@@ -344,7 +344,7 @@ whereas the conjecture would require $\|f\|^2/D(f)\le A_\delta e^{(\pi/2+\delta)
 
 Script `code/ab1_numerics.py`, output `code/ab1_numerics_output.txt` (run time 36 s), mpmath at 80 digits.
 
-**Method.** $\lambda_0(c)$ is computed by Gauss–Legendre Nyström on the even subspace with $N=50$. For convergence, $N=30,40,50$ agree to 20 digits at $c=10$; at $c=30$, $N=40$ and $50$ agree to 19 digits.
+**Method.** $\lambda_0(c)$ is computed by Gauss–Legendre Nyström on the even subspace with $N=50$. For convergence, $N=30,40,50$ agree to 20 digits at $c=10$; at $c=30$, $N=40$ and $50$ agree to 18 significant digits.
 
 **Checks** (all passed):
 
@@ -379,7 +379,7 @@ In `arch_paper.tex` lines 2080–2094, from $\int_\Sigma|\hat f|^2\le m\|f\|^2$ 
 **Claim.**
 
 - (i) Read literally, the display is false for every pair $E,\Sigma$ with $D\not\equiv0$, because it is not homogeneous: replace $f$ by $\tau f$ and let $\tau\to0$.
-- (ii) The squared reading $\|f\|^2\le(1-m)^{-1/2}D(f)$ is also false. For intervals with $c=\frac\pi2m\le1.5$, $C(E,\Sigma)>(1-m)^{-1/2}$. Example: $c=0.1$ gives $C=1.3372>1.0334$.
+- (ii) The squared reading $\|f\|^2\le(1-m)^{-1/2}D(f)$ is also false. For intervals with $c=\frac\pi2m=0.1$, the lower bound in (iii) gives $C=1/(1-\sqrt{\lambda_0})\ge1/(1-\sqrt{0.063237})=1.336>1.0334=(1-m)^{-1/2}$ [proved]. More generally, as $m\to0$ the lower bound in (iii) gives $C\ge1+\sqrt m\,(1+o(1))$, while $(1-m)^{-1/2}=1+\frac m2+O(m^2)$, so the display fails for all short intervals [proved]. Numerically, the strict inequality also holds at the six tested values $c\in\{0.05,0.1,0.3,0.5,1,1.5\}$ [numerical].
 - (iii) What his argument does give, via Proposition 2.1(d), is $C\le\frac{m}{1-m}+1+\frac{\sqrt m}{1-m}=\frac1{1-\sqrt m}$. This is sharp as $m\to0$ for intervals: $m(1-\frac23c^2)\le\lambda_0(c)\le m$.
 
 *Proof of (iii) and (ii).* By Nazarov's argument $\gamma^2\le m$, so (iii) follows from Corollary 2.2. For the eigenvalue bounds:
@@ -440,9 +440,9 @@ For $u<\varepsilon$ there is no admissible $m$, and $m\le-1$ is symmetric. Hence
 6. Write $\mathcal M=\{m_0,\dots,m_0+n-1\}$ and $R(\theta):=e^{-ik\theta}\sum_{j<n}\hat g_{m_0+j}e^{ij\theta}$ with $k=\lfloor\frac{n-1}2\rfloor$. This is a complex trigonometric polynomial of degree $N:=\lceil\frac{n-1}2\rceil$ with $|R(2\pi t)|=|p(t)|$. By Erdélyi's Theorem 2.3 applied to $R/\sqrt{KX}$ with $s=2\pi\beta\in(0,\pi)$: $\sup|p|^2\le T_{2N}(\sec\pi\beta)^2KX$.
 7. $T_{2N}(x)\le(x+\sqrt{x^2-1})^{2N}$ for $x\ge1$, and $\sec\theta+\tan\theta=\tan(\frac\pi4+\frac\theta2)$. Together with $2N\le n$ and $\log\tan(\frac\pi4+u)=\int_0^u2\sec(2w)dw\le2u\sec2u$, this gives
 $$T_{2N}(\sec\pi\beta)^2\le\exp\bigl(2n\pi\beta\sec\pi\beta\bigr)\le\exp\bigl(2\pi(1+2\delta)(L+a)\sec(\pi(1+2\delta)a)\bigr).$$
-8. Finally,
-$$\varepsilon|\hat f(0)|^2\le|\hat g_0|^2=|\hat p_0|^2\le\sup|p|^2\le T^2\cdot K\cdot2D_\delta\tau .$$
-Since $\frac1{\varepsilon K}=\frac{\mu(E)\delta}{1}\cdot\frac1{\delta^2a^2}\cdot a$, i.e. $\frac{K}{\varepsilon}=\frac{\mu(E)}{\delta a^2}$, this is the claimed bound divided by $\ell$.
+8. Finally, with $T:=T_{2N}(\sec\pi\beta)$, using $0\in\mathcal M$, $v\ge1$ and steps 4–6,
+$$\varepsilon|\hat f(0)|^2\le\varepsilon v|\hat f(0)|^2=|\hat g_0|^2=|\hat p_0|^2\le\sup|p|^2\le T^2\cdot K\cdot2D_\delta\tau .$$
+Since $K/\varepsilon=\frac1{\delta a}\cdot\frac{\mu(E)}a=\frac{\mu(E)}{\delta a^2}$, this gives $|\hat f(0)|^2\le\frac{2D_\delta\,\mu(E)}{\delta a^2}T^2\tau\le\frac{\Theta}{\ell}\tau$, by step 7 and because $\ell\mu(E)=L$ and $\frac{2D_\delta}{\delta}=\frac{2(1+\delta)(1+2\delta)}{\delta^2}$.
 
 Then $C\le2C'+\frac32$, and choosing $\delta,a$ small gives the corollary. Under (1.2), step 6 has $\sec(\pi\beta/2)$ in place of $\sec\pi\beta$, and step 7 then gives exponent $n\pi\beta\sec(\pi\beta/2)$. $\square$
 

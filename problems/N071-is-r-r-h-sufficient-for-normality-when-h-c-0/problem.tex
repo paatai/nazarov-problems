@@ -1,0 +1,111 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N071. Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} (1) F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited},
+Int.\ Math.\ Res.\ Not.\ IMRN 2011, no.~24, 5720--5759; arXiv:1003.4251; DOI 10.1093/imrn/rnr007~\cite{NS11}, Section~1.4
+``Few questions'', first sentence (p.~4 of the arXiv v1 PDF).
+(2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
+Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.3.3 ``Comments and questions''
+(p.~6 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We do not know whether asymptotic normality holds for all functions $h\in C^1_0$, or whether the condition
+$R^\alpha\sigma(R,h)\to\infty$ is already sufficient for asymptotic normality of linear statistics associated with a
+$C^\alpha_0$-function.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1.4]{NS11}.
+
+\begin{quote}
+We do not know whether asymptotic normality holds for all functions $h\in C^1_0$, or whether the condition
+$r^{2\alpha}\operatorname{Var}n(r,h)\to\infty$ is already sufficient for asymptotic normality of linear statistics associated
+with a $C^\alpha_0$-function.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1.3.3]{NS10}.
+
+\noindent This problem is the second question; the first one is problem N070.
+
+\subsection*{Precise restatement}
+Let $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian),
+$\mathcal{Z}_F$ its zero set, and for real $h\in(L^1\cap L^2)(\R^2)$, $h\not\equiv0$, let
+$n(R,h)=\sum_{a\in\mathcal{Z}_F}h(a/R)$ and $\sigma(R,h)^2=\operatorname{Var}n(R,h)$. Asymptotic normality means
+$(n(R,h)-\E n(R,h))/\sigma(R,h)\to N(0,1)$ in distribution as $R\to\infty$. $C^\alpha_0$ denotes the compactly supported
+$C^\alpha$-functions (H\"older of order $\alpha$ for $0<\alpha<1$).
+
+\begin{question*}
+Let $0<\alpha\le1$ and let $h\in C^\alpha_0(\R^2)$ be real with $R^\alpha\sigma(R,h)\to\infty$ as $R\to\infty$. Must $n(R,h)$ have
+asymptotically normal fluctuations?
+\end{question*}
+\noindent For $\alpha>1$ the answer is yes unconditionally (see below), so only $0<\alpha\le1$ is of interest; the case $\alpha=1$
+contains problem N070.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Sufficient condition with a power gain} \cite[Theorem~1.2]{NS11}: if $h\in C^\alpha_0$, $\alpha>0$, and
+  $\sigma(R,h)>R^{-\alpha+\varepsilon}$ for some $\varepsilon>0$ and all large $R$, i.e.\ $R^\alpha\sigma(R,h)>R^\varepsilon$, then
+  $n(R,h)$ is asymptotically normal. Since always $\sigma(R,h)\gtrsim c(h)R^{-1}$ (from the exact variance formula
+  \cite[Theorem~1.1]{NS11}), every $h\in C^\alpha_0$ with $\alpha>1$ gives normal fluctuations \cite[Corollary~1.3]{NS11}.
+  Examples satisfying the hypothesis: $h(x)=(1-|x|)_+^\alpha$, for which $\sigma(R,h)\simeq R^{\frac12-\alpha}$.
+\item \emph{Sharpness on a rough power scale} \cite[Section~1.6]{NS11}, \cite[Section~1.3.2]{NS10}: for $0<\alpha<1$ and
+  $h_\alpha=|x|^\alpha\psi(x)$, $\psi$ a smooth cut-off equal to $1$ near the origin, $h_\alpha\in C^\alpha_0$,
+  $\sigma(R,h_\alpha)\simeq R^{-\alpha}$, and the fluctuations are not asymptotically normal: only a small neighbourhood of the
+  origin, containing a bounded number of zeros, contributes to the variance. So $R^\alpha\sigma$ bounded is compatible with
+  abnormal fluctuations.
+\item \emph{Bounded test functions} (the case $\alpha=0$): normality holds for bounded compactly supported $h$ whose variance grows
+  at least as a positive power of $R$ \cite{NS12}, \cite[Theorem~1.2]{NS10}.
+\item \emph{What remains:} nothing is known when $R^\alpha\sigma(R,h)\to\infty$ more slowly than every power of $R$; no
+  counterexample with $R^\alpha\sigma\to\infty$ is known either. (The project's openness check suggests looking for a
+  counterexample built from sparse superpositions $\sum_jc_j|x-x_j|^\alpha\psi_j$; this is only a suggestion.)
+\item \emph{Most recent confirmation of openness:} Krishnapur--Yogeshwaran \cite[Theorem~4.5]{KY26} prove a CLT for H\"older
+  statistics ($\alpha\in[0,1]$) of general stationary point processes, again assuming $\operatorname{Var}\ge
+  CL^{-2\alpha+\varepsilon}$, and note that for zeros of the GEF one of their conditions remains to be verified and that ``The
+  variance lower bound assumption need not hold always''. No later work removes the power gain (OpenAlex screening of the works
+  citing~\cite{NS11} and~\cite{NS10}, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and
+central limit theorems}, Indian J.\ Pure Appl.\ Math.\ (2026); DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NS11} F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int.\
+Math.\ Res.\ Not.\ IMRN 2011, no.~24, 5720--5759; arXiv:1003.4251.
+\bibitem{NS12} F.~Nazarov and M.~Sodin, \emph{Correlation functions for random complex zeroes: strong clustering and local
+universality}, Comm.\ Math.\ Phys.\ \textbf{310} (2012), 75--98; arXiv:1005.4113.
+\end{thebibliography}
+\end{document}

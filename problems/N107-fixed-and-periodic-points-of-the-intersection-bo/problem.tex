@@ -1,0 +1,138 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N107. Fixed and periodic points of the intersection body operator (Lutwak; FNRZ)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the intersection body
+operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010), \S1, displayed Question, p.~2
+\cite{FNRZ10}; published as \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math.
+\textbf{226} (2011), no.~3, 2629--2642, DOI 10.1016/j.aim.2010.07.018, \S1, Question on p.~2630 (Corollary on p.~2631);
+the abstract attributes the question to E.~Lutwak \cite{FNRZ11}. (The attributed-problem entry of the project for this
+question uses the same source.)\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+From the arXiv version \cite[\S1, p.~2]{FNRZ10} (the authors' macros \verb|\I|, \verb|\S| expanded):
+\begin{quote}
+Let $B_d$ be the unit Euclidean ball. We have
+$\rho_{\mathcal I(B_d)}(\xi)= \mathrm{vol}_{d-1}(B_d\cap \xi^\perp)=\mathrm{vol}_{d-1}(B_{d-1})$. Thus, $B_d$ is a fixed
+point of $\mathcal I$ in $\mathbb S_d$.
+
+\textbf{Question:} \emph{Do there exist any other fixed or periodic points of $\mathcal I$ in $\mathbb S_d$, $d \ge 3$?}
+
+In this paper we show that there are no such points in a small neighborhood of the ball $B_d$. [\ldots] More information
+on this and analogous questions can be found in Chapter 8 of [Ga] (see Problems 8.6 and 8.7 page 337 and note 8.6 on
+page 341) and [Lu2], [GZ].
+\end{quote}
+From the abstract of the published version \cite{FNRZ11}:
+\begin{quote}
+The intersection body of a ball is again a ball. So, the unit ball $B_d\subset\mathbb R^d$ is a fixed point of the
+intersection body operator acting on the space of all star-shaped origin symmetric bodies endowed with the Banach--Mazur
+distance. E.~Lutwak asked if there is any other star-shaped body that satisfies this property. [\ldots]
+\end{quote}
+Here [Ga] $=$ \cite{Gar95}, [Lu2] $=$ \cite{Lut93}, [GZ] $=$ \cite{GZ99}.
+
+\subsection*{Precise restatement}
+For an origin-symmetric star body $L\subset\R^d$ with radial function $\rho_L(\xi)=\sup\{a:\ a\xi\in L\}$, the
+intersection body $\mathcal IL$ is defined by
+\[
+\rho_{\mathcal IL}(\xi)=\mathrm{vol}_{d-1}(L\cap\xi^\perp)=\tfrac1{d-1}\,\mathcal R\bigl[\rho_L^{\,d-1}\bigr](\xi),
+\qquad \xi\in S^{d-1},
+\]
+where $\mathcal R f(\xi)=\int_{S^{d-1}\cap\xi^\perp}f\,d\theta$ is the spherical Radon transform. Since
+$\mathcal I(TL)=|\det T|\,(T^{*})^{-1}\mathcal IL$ for $T\in GL(d)$ \cite[Theorem~8.1.6]{Gar95}, $\mathcal I$ acts on
+the space $\mathbb S_d$ of origin-symmetric star bodies modulo $GL(d)$, with the Banach--Mazur distance
+$d_{BM}(K,L)=\inf\{b/a:\ \exists\,T\in GL(d),\ aK\subseteq TL\subseteq bK\}$. For $d=2$, $\mathcal IL$ is $L$ rotated by
+$\pi/2$ and stretched $2$ times, so every point of $\mathbb S_2$ is fixed.
+\begin{problem*}
+Let $d\ge3$. If $L\subset\R^d$ is an origin-symmetric star body with $\mathcal I^mL=TL$ for some $m\ge1$ and some
+$T\in GL(d)$, must $L$ be an ellipsoid?
+\end{problem*}
+The case $m=1$, $T=c\,\mathrm{Id}$ is the analytic question whether a positive even continuous $\rho$ on $S^{d-1}$ with
+$\mathcal R[\rho^{d-1}]=c\rho$ must be constant.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Local result} \cite[Theorem~1 and Corollary]{FNRZ11}: $\mathcal I^mL\to B_d$ in $\mathbb S_d$ as
+$m\to\infty$ for every $L$ sufficiently close to $B_d$ in the Banach--Mazur distance; hence, if $\mathcal I^mL=L$ in
+$\mathbb S_d$ for some $m\ge1$ and $L$ is close to $B_d$, then $L$ is an ellipsoid. The proof linearizes at the ball:
+on spherical harmonics of degree $2l$ the transform $\mathcal R$ acts by multipliers $\pm v_{d,2l}$ with
+$(d-1)v_{d,2}=1$ and $(d-1)v_{d,2l}\le 3/(d+1)\le3/4$ for $l>1$; the degree-$2$ component is removed by a linear change
+of variables.
+\item \textbf{Global results for scalar $T$} (E.~Milman, S.~Shabelman, A.~Yehudayoff \cite{MSY25}): for $n\ge3$ and a star
+body $K\subset\R^n$, $\mathcal I^2K=cK$ for some $c>0$ if and only if $K$ is a centered ellipsoid (Theorem~1.1), and
+$\mathcal IK=cK$ if and only if $K$ is a centered Euclidean ball (Corollary~1.2); both hold for star-shaped bounded Borel
+sets up to null sets (Remark~1.4). This answers Lutwak \cite[Open Problem~12.8]{Lut93}, Gardner (Open Problems 8.6 and
+8.7, case $i=n-1$) and the fixed-point part of the FNRZ Question. In their words: ``The authors of [23] also asked what
+the periodic points of I are, and Theorem 1.1 provides a partial answer in this direction'' ([23] $=$ \cite{FNRZ11}).
+For $n=2$ both statements fail: $\mathcal I^2K=4K$ for every origin-symmetric star body $K\subset\R^2$ \cite[Remark~1.3]{MSY25}.
+\item \textbf{Related operators.} C.~Lin and G.~Xiong \cite{LX25}: for the lower-order intersection body operators
+$\mathcal I_i$, $1\le i\le n-2$, $\mathcal I_i^2K=cK$ if and only if $K$ is an origin-symmetric ball. Y.~Lin \cite{Lin26}
+classifies fixed and periodic points of the bi-dual intersection operators $\mathbb I_m$, $1\le m\le n-2$ (different
+operators). S.~Spektor \cite{Spe26} proves quantitative stability of $\mathcal I^2$ near the ball, with spectral gap
+$(n-2)(n+4)/(n+1)^2$. Gardner's update \cite{Gar26} reports Problems 8.6/8.7 as solved in the dilatate version, citing
+\cite{MSY25}.
+\item \textbf{What remains open.} (a) Periodic points of period $m\ge3$ globally: $\mathcal I^mK=cK$. (b) The twisted
+equations with $T$ not a scalar. The following is a remark of the project's openness check, not yet verified in detail:
+if $\mathcal IK=TK$, then $\mathcal I^2K=|\det T|\,T^{-t}T\,K$. If $T$ is symmetric or skew ($T^{-t}T=\pm\mathrm{Id}$),
+this is the scalar case settled in \cite{MSY25}. If, for example, $T=\lambda U$ with $U$ orthogonal and
+$U^2\ne\pm\mathrm{Id}$, one gets $\mathcal I^2K=cU^2K$; the proof in \cite{MSY25} starts from $\mathcal I^2K=cK$ (their
+equation (8.2)) and does not literally cover this case. It is not clear whether the extension is routine.
+\item \textbf{Most recent confirmation of openness:} Spektor \cite[\S1.3]{Spe26} (July 2026): ``We make no claim on the
+global periodic problem $I^mK=cK$ for $m\ge3$, which remains open and appears to require non-perturbative, geometric
+methods in the spirit of [8]'' ([8] $=$ \cite{MSY25}).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{FNRZ10}
+\bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
+intersection body operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010).
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The unit ball is an attractor of the
+intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, DOI 10.1016/j.aim.2010.07.018.
+\bibitem[Gar95]{Gar95} R.~J.~Gardner, \emph{Geometric Tomography}, Cambridge Univ. Press, New York, 1995 (2nd ed. 2006).
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[GZ99]{GZ99} E.~Grinberg, G.~Zhang, \emph{Convolutions, transforms, and convex bodies}, Proc. London Math. Soc.
+(3) \textbf{78} (1999), 77--115.
+\bibitem[Lin26]{Lin26} Y.~Lin, \emph{Fixed and periodic points of bi-dual intersection operators}, arXiv:2611.23812
+(2026).
+\bibitem[LX25]{LX25} C.~Lin, G.~Xiong, \emph{Fixed and periodic points of the intersection body operators of lower
+orders}, arXiv:2510.26381 (2025).
+\bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry
+(P.~M.~Gruber, J.~M.~Wills, eds.), North-Holland, Amsterdam, 1993, 151--176.
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body
+operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
+\bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the
+dynamical origin of the two-dimensional degeneracy}, arXiv:2607.09412 (2026).
+\end{thebibliography}
+\end{document}

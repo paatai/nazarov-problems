@@ -1,0 +1,121 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N073. Zeros as weakly correlated perturbations of the lattice}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237;
+DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.1, paragraph after Theorem~2.1 (p.~10 of the arXiv v1 PDF); see also
+Section~1.4.2 (p.~7).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Theorem 2.1 (Existence of well-localized bijection).} \emph{There exists a translation invariant random function
+$\xi\colon\mathbb{Z}^2\to\C$ such that (a) the random set $\{\gamma+\xi(\gamma)\colon\gamma\in\sqrt\pi\,\mathbb{Z}^2\}$ is
+equidistributed with the random complex zeroes $\mathcal{Z}$; (b) $\mathcal{P}\{|\xi(0)|>R\}\le\exp(-cR^4/\log R)$ for some
+$c>0$ and every $R\ge2$.}
+
+[\dots]
+
+It would be interesting to find a version of Theorem~2.1 with weakly correlated perturbations $\xi_{k,l}$ at large distances.
+This could shed some light to the reasons hidden behind the Jancovici-Lebowitz-Manificat Law.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~2.1, p.~10]{NS10}; there $\mathcal{P}$ denotes probability.
+
+\begin{quote}
+Unfortunately, we do not know how to represent random complex zeroes as independent, or weakly correlated, Gaussian
+perturbations of the lattice points, so we cannot use the heuristics given above.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1.4.2, p.~7]{NS10}.
+
+\noindent The ``heuristics given above'' \cite[Section~1.4.1]{NS10}: for $\mathcal{S}_\nu=\{\omega+\zeta_\omega\}$ with i.i.d.\
+radial perturbations, $\P\{|\zeta_\omega|>t\}\approx e^{-t^\nu}$, and $n_\nu(r)$ the number of its points in $r\mathbb{D}$, the
+probability $\P\{|n_\nu(r)-r^2|>r^\alpha\}$ lies between $\exp[-r^{\phi(\alpha,\nu)+\epsilon}]$ and
+$\exp[-r^{\phi(\alpha,\nu)-\epsilon}]$ for large $r$; Gaussian perturbations ($\nu=2$) give exactly the
+exponent $\phi(\alpha)$ of the Jancovici--Lebowitz--Manificat (JLM) law: $2\alpha-1$ for $\frac12\le\alpha\le1$, $3\alpha-2$
+for $1\le\alpha\le2$, $2\alpha$ for $\alpha\ge2$.
+
+\subsection*{Precise restatement}
+Let $\mathcal{Z}$ be the zero set of the Gaussian entire function $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ ($\zeta_n$ i.i.d.\
+standard complex Gaussian), a translation-invariant point process of intensity $1/\pi$.
+
+\begin{problem*}
+Construct a random field $\xi=(\xi_{k,l})_{(k,l)\in\mathbb{Z}^2}$, invariant in law under lattice shifts, such that
+\textup{(a)} $\{\sqrt\pi(k+li)+\xi_{k,l}\}\overset{d}{=}\mathcal{Z}$; \textup{(b)} $|\xi_{0,0}|$ has good tails, e.g.\
+$\P\{|\xi_{0,0}|>R\}\le\exp(-cR^4/\log R)$ as in Theorem~2.1, or at least $\E e^{\varepsilon|\xi_{0,0}|^2}<\infty$;
+\textup{(c)} $\xi_{k,l}$ and $\xi_{k',l'}$ are weakly correlated when $|(k,l)-(k',l')|$ is large, with a quantitative decay of
+covariances (or of mixing coefficients) in the distance. Ideally \textup{(c)} should be strong enough to run the heuristic above
+and explain the JLM law.
+\end{problem*}
+\noindent The source does not quantify ``weakly correlated''; choosing the right notion is part of the problem.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Existence without correlation control.} Sodin--Tsirelson \cite[Main Theorem]{ST06} construct a shift-invariant
+  $\xi$ with (a) and $\E\exp(\varepsilon|\xi_{0,0}|^2)<\infty$; a modification gives the tails $\exp(-cR^4/\log R)$ of
+  Theorem~2.1 \cite{NS10}. The proof is an existence argument (locally finite marriage lemma of M.~Hall and R.~Rado), and
+  Sodin--Tsirelson note: ``Our construction of the matching between the flat CAZP and the lattice points $\sqrt\pi\mathbb{Z}^2$
+  is not explicit. For this reason, the main theorem gives no information about correlations between $\xi_{k,l}$. [\dots]
+  Probably, $\xi_{k,l}$ can be chosen as to be nearly independent on large distances.'' (CAZP is the zero process
+  $\mathcal{Z}$.)
+\item \emph{JLM law without the representation} \cite[Theorem~1.3]{NS10}, proved by Nazarov--Sodin--Volberg~\cite{NSV08}: for every
+  $\alpha\ge\frac12$ and $\epsilon>0$, $\exp[-r^{\phi(\alpha)+\epsilon}]<\P\{|n(r)-r^2|>r^\alpha\}<\exp[-r^{\phi(\alpha)-\epsilon}]$
+  for large $r$. The question asks for a structural explanation of this law.
+\item \emph{A factor allocation.} The gradient-flow allocation of Lebesgue measure to $\mathcal{Z}$ is a translation-equivariant
+  function of $F$, with $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ for the distance to the sink
+  \cite[Theorem~1.5 in arXiv v3]{NSV07}. It allocates area rather than lattice points, and the decay of its correlations has not
+  been quantified (project's openness check).
+\item \emph{Perturbed lattices.} Even for i.i.d.\ perturbations of a lattice, factor matchings with optimal tails are unknown:
+  Elboim--Spinka--Yakir~\cite{ESY26} construct an invariant perfect matching attaining the hole probability, which is not a
+  factor, and write: ``We do not know whether it is possible to construct a perfect factor matching between $\mathbb{Z}^d$ and
+  $\Pi$ which attains the hole probability''.
+\item \emph{Most recent confirmation of openness:} the ICM survey (2010) quoted above; no construction with decorrelation was found
+  (OpenAlex, arXiv and web searches, 2026-12-06); the open-problems discussion of~\cite{ESY26} (2026) implicitly confirms it.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{ESY26} D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int.\ Math.\ Res.\
+Not.\ IMRN (2026); DOI 10.1093/imrn/rnag034; arXiv:2506.16873.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random
+complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
+\bibitem{ST06} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. II. Perturbed lattice}, Israel J.\ Math.\ \textbf{152}
+(2006), 105--124; arXiv:math/0309449.
+\end{thebibliography}
+\end{document}

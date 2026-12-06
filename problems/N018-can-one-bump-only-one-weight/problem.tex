@@ -1,0 +1,76 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N018. Can one bump only one weight?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S5 ``Concluding remarks and open problems'', \S5.1 ``One sided bumps'', p.~21 (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The famous theorem of P.~Koosis [Koosis-1/w-1980] states that given a weight $u$ on the unit circle, one can find a non-zero weight $v$ such that the Hilbert transform $T$ is bounded as an operator from $L^2(u)$ to $L^2(v)$ if and only if $1/u\in L^1$. The same result hods for the maximal function, see [RDF-KoosisThm\_1981].
+
+So it is possible to have a situation when one has two weight estimates, but one cannot ``bump'' the $L^1$-norm of $1/u$ ($w$ in our notation). This leads to a very natural in our opinion) question ``can one ``bump'' only one weight to get the two weight estimate?'' For example, can one find a reasonable Young function $\Phi$ that the condition
+\[
+\sup_{I} \Bigl(|I|^{-1} \int_I w \Bigr) \|v\|_{L^\Phi(I)} <\infty
+\]
+implies the boundedness in $L^2$ of the operator $M_{v^{1/2}} T M_{w^{1/2}}$ for all (bounded) Calder\'on--Zygmund operators $T$?
+\end{quote}
+\hfill --- \cite{NRTV13}, \S5.1, p.~21 ([Koosis-1/w-1980] $=$ \cite{Ko}, [RDF-KoosisThm\_1981] $=$ \cite{RdF}).
+
+\subsection*{Precise restatement}
+Weights are nonnegative locally integrable functions on $\R^n$; $I$ runs over cubes; $\langle w\rangle_I=|I|^{-1}\int_Iw$; $\|v\|_{L^\Phi(I)}=\inf\{\lambda>0: |I|^{-1}\int_I\Phi(v/\lambda)\le1\}$ is the normalized Luxemburg norm of a Young function $\Phi$; $M_g$ is multiplication by $g$. Boundedness of $M_{v^{1/2}}TM_{w^{1/2}}$ on $L^2$ is the same as $\|T(fw)\|_{L^2(v)}\le C\|f\|_{L^2(w)}$.
+\begin{question*}
+Is there a reasonable Young function $\Phi$ (for instance with $\int^\infty dt/\Phi(t)<\infty$) such that the single one-sided condition $\sup_I\langle w\rangle_I\,\|v\|_{L^\Phi(I)}<\infty$ implies $\|M_{v^{1/2}}TM_{w^{1/2}}\|_{L^2\to L^2}<\infty$ for every $L^2$-bounded Calder\'on--Zygmund operator $T$? (Only $v$ is bumped; $w$ keeps its plain average.)
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Motivation.} Koosis \cite{Ko} (Hilbert transform) and Rubio de Francia \cite{RdF} (maximal function): for a weight $u$ there is a non-zero $v$ with a two-weight $L^2(u)\to L^2(v)$ bound if and only if $1/u\in L^1$, so the average of $w=1/u$ cannot always be bumped.
+\item \emph{Maximal function.} A one-sided bump on the ``wrong'' side suffices: if $\int^\infty dt/\Phi(t)<\infty$ and $\sup_I\langle v\rangle_I\|w\|_{L^\Phi(I)}<\infty$, then $M_{v^{1/2}}\mathcal{M}M_{w^{1/2}}$ is bounded on $L^2$, $\mathcal{M}$ the Hardy--Littlewood maximal operator (P\'erez \cite{Pe}; noted in \cite{NRTV13}, \S5.1).
+\item \emph{Two-sided bumps.} $\sup_I\|v\|_{L^{\Phi_1}(I)}\|w\|_{L^{\Phi_2}(I)}<\infty$ with $\int^\infty dt/\Phi_i<\infty$ suffices for all CZOs \cite{NRTV13} (for all $1<p<\infty$: Lerner \cite{Le13}).
+\item \emph{Weak type.} Nazarov, Reznikov and Volberg \cite{NRV}, Theorem~3.2: for $\Phi$ satisfying the hypotheses of their Theorem~3.1, the condition $\langle w\rangle_I\|v\|_{L^\Phi(I)}\le C$ implies $\|T(fw)\|_{L^{2,\infty}(v)}\le C\|f\|_{L^2(w)}$ for every CZO $T$ (the strong-type question is untouched there).
+\item \emph{Later work} concerns the separated version, with two one-sided conditions (see problem N020); no paper answers the single-bump question.
+\item \emph{Most recent confirmation of openness:} none found after the source. No later paper restates the question; citing works of \cite{NRTV13} and \cite{NRV} were scanned (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet. A project target exists for this problem (\texttt{targets/mini-observations}); this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
+\bibitem{Ko} P.~Koosis, \emph{Moyennes quadratiques pond\'er\'ees de fonctions p\'eriodiques et de leurs conjugu\'ees harmoniques}, C. R. Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{291} (1980), no.~4, A255--A257.
+\bibitem{RdF} J.~L. Rubio de Francia, \emph{Boundedness of maximal functions and singular integrals in weighted $L^p$ spaces}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{83} (1981), no.~4, 673--679.
+\bibitem{Pe} C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc.\ London Math.\ Soc.\ \textbf{71} (1995), no.~3, 135--157.
+\bibitem{Le13} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal.\ Math.\ \textbf{121} (2013), 141--161.
+\bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
+\end{thebibliography}
+\end{document}

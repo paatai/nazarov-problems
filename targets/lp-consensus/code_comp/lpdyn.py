@@ -100,6 +100,19 @@ def wpmean(v, w, k, p, guess):
             y = 0.5 + (y - 0.5) / (p - 2.0)
     if y <= 0.0 or y >= 1.0:
         y = 0.5
+    # exact fast paths for r^(p-2)
+    e = q - 1.0
+    mode = 0
+    if e == 1.0:
+        mode = 1
+    elif e == 2.0:
+        mode = 2
+    elif e == 8.0:
+        mode = 3
+    elif e == -0.5:
+        mode = 4
+    elif e == 0.5:
+        mode = 5
     dx = 1.0
     dxold = 1.0
     for it in range(300):
@@ -111,18 +124,30 @@ def wpmean(v, w, k, p, guess):
         hit = False
         for i in range(k):
             d = y - (v[i] - lo) / rng
+            if d == 0.0:
+                hit = True
+                continue
+            r = (d if d > 0.0 else -d) / m
+            if mode == 1:
+                t = r
+            elif mode == 2:
+                t = r * r
+            elif mode == 3:
+                t = r * r
+                t = t * t
+                t = t * t
+            elif mode == 4:
+                t = 1.0 / np.sqrt(r)
+            elif mode == 5:
+                t = np.sqrt(r)
+            else:
+                t = r ** e
             if d > 0.0:
-                r = d / m
-                t = r ** (q - 1.0)
                 SL += w[i] * t * r
                 TL += w[i] * t
-            elif d < 0.0:
-                r = -d / m
-                t = r ** (q - 1.0)
+            else:
                 SR += w[i] * t * r
                 TR += w[i] * t
-            else:
-                hit = True
         if SL > SR:
             R = y
         elif SL < SR:

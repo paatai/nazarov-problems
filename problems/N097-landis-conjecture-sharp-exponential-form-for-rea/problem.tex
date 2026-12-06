@@ -1,0 +1,115 @@
+% Nazarov problem collection, problem N097 (catalog id P128-Q1).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N097. Landis' conjecture (sharp exponential form) for real potentials in the plane}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
+decay}, Invent.\ Math.\ \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034, DOI~10.1007/s00222-025-01340-1; \S1
+``The main result'', before and after Theorem~1.1 (pp.~1--2 of the arXiv v1 PDF).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Let $u$ be a solution to $\Delta u + V u =0$ (1) in $\mathbb{R}^n$, where $V$ is a measurable function with $|V | \leq
+1 $ in the whole space. According to \cite{KSW15},\cite{KL88}, in the late 1960s Landis conjectured that if $|u(x)|
+\leq \exp(-C|x|)$, where $C>0$ is a sufficiently large constant, then $u\equiv0$. The weaker statement, which was also
+conjectured by Landis according to \cite{KSW15}, states that if $|u(x)|$ tends to $0$ faster than exponentially at
+$\infty$, i.e., $|u(x)| \leq \exp(-|x|^{1+\varepsilon}),\varepsilon >0,$ then $u\equiv 0$.
+
+There are two versions of Landis' conjectures: real and complex. Meshkov \cite{Mes92} constructed a counter-example to
+the complex version of Landis' conjecture. He showed that there is a complex-valued potential $V$ with $|V|\leq 1$ and a
+non-zero solution $u$ to (1) on $\mathbb{R}^2$ such that $|u(x)| \leq \exp(-c |x|^{4/3}).$ Meshkov also showed (in
+any dimension $n$) that if $\sup_{\mathbb{R}^n} |u(x)| e^{-\tau |x|^{ 4/3}}< \infty$ for all $\tau>0$, then $u\equiv
+0$. The question whether the Landis conjecture is true for real-valued $V$ is open. The main result of this article
+confirms the weak version of the Landis conjecture in dimension two.
+
+\textbf{Theorem 1.1.} Suppose that $\Delta u +Vu=0$ on $\mathbb{R}^2$, where $u$ and $V$ are real-valued and $|V|\leq
+1$. If $|u(x)| \leq \exp(-C |x| \log^{1/2}|x|)$, $|x|>2$, where $C$ is a sufficiently large absolute constant, then
+$u\equiv 0$.
+
+[\ldots] There is a simple example of a solution to (1) with bounded $V$ that decays exponentially. Define
+$u=e^{-|x|}$ in $\{ |x| > 1\}$ and extend it to a $C^2$ smooth positive function on the plane. Then $|\Delta u| \leq
+C|u|$ and by taking $u(\frac{1}{\sqrt C} \cdot)$ in place of $u$ one can make $|V|\leq 1$ in this example.
+\end{quote}
+\hfill --- \cite[\S1, pp.~1--2]{LMNN25}
+
+\subsection*{Precise restatement}
+\begin{conjecture*}[Landis, real potentials in the plane, exponential form]
+There is an absolute constant $C>0$ such that: if $V:\R^2\to\R$ is measurable with $|V|\le1$, $u$ is a real solution of
+$\Delta u+Vu=0$ on $\R^2$, and $|u(x)|\le\exp(-C|x|)$ for all large $|x|$, then $u\equiv0$.
+\end{conjecture*}
+\noindent By the example above the exponential rate would be sharp. Theorem~1.1 proves the statement with
+$\exp(-C|x|\log^{1/2}|x|)$, so the question is whether the factor $\sqrt{\log|x|}$ can be removed. (If $V$ is real, the
+real and imaginary parts of a complex solution are again solutions, so real-valuedness of $u$ is no restriction.)
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Refereed positive results}: Theorem~1.1 of \cite{LMNN25} (decay $e^{-C|x|\sqrt{\log|x|}}$ forces
+$u\equiv0$; this proves the weak form in the plane) and its local version, Theorem~1.2: $\sup_{B(x_0,1)}|u|\ge
+\exp(-CR\log^{3/2}R)$ for $|x_0|=R/2$, improving Bourgain--Kenig's $\exp(-CR^{4/3}\log R)$ \cite{BK05}. Earlier results
+required sign or decay assumptions on $V$ (e.g.\ Kenig--Silvestre--Wang \cite{KSW15}). Le Balc'h--Souza \cite{LS26}
+extend LMNN-type estimates to equations with bounded real drifts; see the survey \cite{FSR26}.
+\item \emph{Claimed counterexample} (the reason for the status UNCLEAR): Kukavica and Xu \cite{KX26} (arXiv v1 of
+25 Nov 2026), Theorem (Decay at infinity): ``There exist real $u,V\in C^\infty(\R^2)$ satisfying $\Delta u=Vu$ on $\R^2$,
+with $u(0)=\|u\|_\infty=1$ and $\|V\|_\infty\le1$, such that for some $c>0$ and $r_0>2$, $\sup_{|x|=r}|u(x)|\le
+\exp(-cr\sqrt{\log r})$, $r\ge r_0$''; and ``Thus the exponential form of the Landis conjecture fails in the plane even
+for real potentials.'' (Their sign convention $\Delta u=Vu$ is equivalent, replacing $V$ by $-V$.) They also claim that
+the local bound $\exp(-CR\log^{3/2}R)$ of \cite{LMNN25} is sharp and that the vanishing order for $|V|\le M$ is
+$\asymp\sqrt{M\log M}$. If correct, Theorem~1.1 of \cite{LMNN25} is sharp up to constants and the conjecture is false.
+\item \emph{Why not counted as solved}: the preprint is unrefereed and 11 days old (as of Dec.~6, 2026), has no
+citations and no independent check, and its acknowledgments state: ``The authors have used AI tools to assist with the
+proofs and writing.''
+\item \emph{Most recent confirmation of openness}: Kukavica--Xu themselves (25 Nov 2026): ``Whether the factor
+$\sqrt{\log|x|}$ can be removed, that is, whether the conjecture holds in its original exponential form for real
+planar potentials, remained open.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LMNN25} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
+decay}, Invent.\ Math.\ \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034.
+\bibitem{KSW15} C.~Kenig, L.~Silvestre, J.-N.~Wang, \emph{On Landis' conjecture in the plane}, Comm.\ Partial
+Differential Equations \textbf{40} (2015), no.~4, 766--789.
+\bibitem{KL88} V.~A.~Kondratiev, E.~M.~Landis, \emph{Qualitative theory of second order linear partial differential
+equations}, in: Partial Differential Equations~3, Itogi Nauki i Tekhniki \textbf{32}, VINITI, Moscow, 1988, 99--215.
+\bibitem{Mes92} V.~Z.~Meshkov, \emph{On the possible rate of decay at infinity of solutions of second order partial
+differential equations}, Math.\ USSR Sb.\ \textbf{72} (1992), 343--360.
+\bibitem{BK05} J.~Bourgain, C.~Kenig, \emph{On localization in the continuous Anderson--Bernoulli model in higher
+dimension}, Invent.\ Math.\ \textbf{161} (2005), 389--426.
+\bibitem{LS26} K.~Le Balc'h, D.~A.~Souza, \emph{Quantitative unique continuation for real-valued solutions to second
+order elliptic equations in the plane}, Anal.\ PDE \textbf{19} (2026), 1061--1106; arXiv:2401.00441.
+\bibitem{FSR26} A.~Fern\'andez-Bertolin, D.~Stan, L.~Roncal, \emph{Landis' conjecture: a survey}, RIMS K\^oky\^uroku
+Bessatsu \textbf{B99} (2026), 35--78; arXiv:2412.00788.
+\bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
+equations}, arXiv:2611.33801 (2026), unrefereed preprint.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N207. Best constants $c_p$, $T_p$ in the $L^p$ Poincar\'e/Sobolev inequalities on the cube, $1\le p<2$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: Poincar\'e and Sobolev-type inequalities on the discrete cube).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~3.5.1 ``The Hamming cube $\{-1,1\}^n$'', eqs.~(41)--(42) and the paragraph after (43), pp.~11--12.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+For $p \in [1,2]$, let $c_{p}$ be the best possible constant such that
+\[
+c_{p}(\mathbb{E}|f|^{p} - |\mathbb{E} f|^{p}) \leq \mathbb{E} |\nabla f|^{p} \quad \text{for all functions} \quad f:\{-1,1\}^{n} \to \mathbb{R}. \tag{41}
+\]
+[\ldots] if $T_{p}$ is the best possible constant in the following estimate
+\[
+T_{p}\, \mathbb{E} |f-\mathbb{E} f|^{p} \leq \mathbb{E} |\nabla f|^{p} \quad \text{for all} \quad f:\{-1,1\}^{n} \to \mathbb{R}, \tag{42}
+\]
+then $T_{p}>0$ for all $p \in [1, \infty)$. [\ldots] To the best of our knowledge, the constants $c_{p}, T_{p}$ are unknown for $p \in [1,2)$. There is a remarkable result of Ben-Efraim--Lust-Piquard [2] that $T_{p}\geq \frac{2}{\pi}$ for $1\leq p\leq 2$. This, combined to our theorem, gives the lower bound $T_{p} \geq \max\{\frac{2}{\pi}, s_{p'}\}$ for $1\leq p \leq 2$.
+\end{quote}
+\noindent --- \cite[Section~3.5.1, pp.~11--12]{INV}; [2] $=$ \cite{BELP}. The first omission contains ``it follows from a deep result of Talagrand [\ldots]'' \cite{Tal}.
+
+\noindent\emph{Normalization caveat.} With (42) as stated (constant in front of the $p$-th power), the inequality of \cite{BELP}, $\frac2\pi(\E|f-\E f|^p)^{1/p}\le(\E|\nabla f|^p)^{1/p}$ (eq.~(3) of \cite{INV}), gives $T_p\ge(2/\pi)^p$. Theorem~1.1 gives $c_p\ge s_{p'}^p$. So the displayed bounds read $T_p\ge\max\{(2/\pi)^p,s_{p'}^p\}$; the source mixes the two normalizations.
+
+\subsection*{Precise restatement}
+For $f:\{-1,1\}^n\to\R$ let $\partial_jf(x)=\frac12(f(x)-f(S_jx))$, $|\nabla f|=(\sum_j(\partial_jf)^2)^{1/2}$, $\E$ the uniform average. Let $p'=p/(p-1)$, and let $s_q$ be the smallest positive zero of ${}_1F_1(-\frac q2,\frac12,\frac{x^2}2)$. Let $c_p$ and $T_p$ be the largest constants for which (41), respectively (42), hold for all $n\ge1$ and all real $f$ on $\{-1,1\}^n$.
+
+\begin{question*}
+Determine $c_p$ and $T_p$ for $1\le p<2$.
+\end{question*}
+\noindent The case $p=1$ ($c_1=T_1$, conjecturally $\sqrt{2/\pi}$) is problem N206. The constant $\kappa_p=c_p^{1/p}$ for $1<p<2$ is the subject of N205.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} $c_2=T_2=1$; $T_1=c_1$; $T_p\ge c_p\ge s_{p'}^p$ for $1<p\le2$ (Theorem~1.1). For $1<p<2$, $2c_p\ge T_p$, via the elementary inequality $2|x-1|^p-|x|^p+1\ge p(1-x)$, eq.~(43). Also $T_p\ge(2/\pi)^p$ \cite{BELP}, and $T_p>0$ for all $p\ge1$ \cite{Tal}. For $p>2$, $c_p=0$ (example (49), $f=1+ax$), while $T_p>0$.
+\item \textbf{The endpoint $p=1$.} $T_1=c_1=\sqrt{2/\pi}$ is claimed in unrefereed 2026 preprints (Tomar \cite{Tom}, with a Lean~4 development; Han--Wang \cite{HW}, AI tools acknowledged); see N206. Without these claims: $T_1\ge2/\pi$ \cite{BELP}, improved to $T_1>2/\pi$ by Ivanisvili--Li--van Handel--Volberg \cite{ILHV}, and to $T_1\ge(\pi/2-0.00013)^{-1}$ by Ivanisvili--Stone \cite{IS}.
+\item \textbf{$1<p<2$.} No new bounds after 2018 were found. Best known: $T_p\ge c_p\ge s_{p'}^p$, $T_p\ge(2/\pi)^p$, $c_p\ge T_p/2\ge\frac12(2/\pi)^p$. By the central limit theorem, $c_p$ and $T_p$ are at most the corresponding Gaussian constants.
+\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. Nothing newer for $1<p<2$ (searches December 2026).
+\item \textbf{What remains open.} $c_p$ and $T_p$ for every $p\in(1,2)$; at $p=1$ the value awaits validation of the 2026 claims. A natural test is whether the Beckmann-boundary and Fourier-positivity method of \cite{HW} extends from $p=1$ to $p\in(1,2)$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
+\bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+\bibitem{Tal} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity}, Geom.\ Funct.\ Anal.\ \textbf{3} (1993), no.~3, 295--314.
+\bibitem{Tom} Tomar, \emph{The L1 Poincar\'e constant of the Hamming cube}, preprint (21 Oct 2026), DOI 10.5281/zenodo.23524863.
+\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, arXiv:2611.09620 (6 Nov 2026).
+\bibitem{ILHV} P.~Ivanisvili, D.~Li, R.~van Handel, A.~Volberg, \emph{Improving constant in end-point Poincar\'e inequality on Hamming cube}, arXiv:1811.05584.
+\bibitem{IS} P.~Ivanisvili, Y.~Stone, \emph{Sharpening the gap between $L^1$ and $L^2$ norms}, arXiv:2407.04835 (2024).
+\bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).
+\end{thebibliography}
+\end{document}

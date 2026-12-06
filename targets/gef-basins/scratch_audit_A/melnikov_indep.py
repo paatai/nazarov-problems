@@ -157,7 +157,8 @@ def melnikov(F, P, ell, hc):
         return [v.real, v.imag, np.exp(-2.0 * (sig - sc)) * m(z)]
 
     z0 = s1 + E0 * wu1
-    sol = solve_ivp(rhs_u, [0, sc], [z0.real, z0.imag, 0.0], method='DOP853', rtol=RT, atol=1e-18)
+    atol3 = [AT, AT, 1e-13]
+    sol = solve_ivp(rhs_u, [0, sc], [z0.real, z0.imag, 0.0], method='DOP853', rtol=RT, atol=atol3)
     Ju = sol.y[2, -1]
     zend = complex(sol.y[0, -1], sol.y[1, -1])
     tail_u = lu * E0 * (wu1 * Fprime(s1)).imag * np.exp(2.0 * sc) / (lu - 2.0)
@@ -171,7 +172,7 @@ def melnikov(F, P, ell, hc):
         return [v.real, v.imag, np.exp(-2.0 * (sig + tsc)) * m(z)]
 
     z1 = s2 + E0 * ws2
-    sol2 = solve_ivp(rhs_s, [0, -tsc], [z1.real, z1.imag, 0.0], method='DOP853', rtol=RT, atol=1e-18)
+    sol2 = solve_ivp(rhs_s, [0, -tsc], [z1.real, z1.imag, 0.0], method='DOP853', rtol=RT, atol=atol3)
     Js = -sol2.y[2, -1]
     tail_s = ls * E0 * (ws2 * Fprime(s2)).imag * np.exp(-2.0 * tsc) / (2.0 - ls)
     return Ju + tail_u + Js + tail_s, dict(Ju=Ju, tail_u=tail_u, Js=Js, tail_s=tail_s,
@@ -203,14 +204,15 @@ def find_real_connection(seed, N=30, lam_min=2.4):
     return c, out
 
 
-def main():
-    found = None
-    for seed in range(1, 400):
+def main(eps=0.03, which=0):
+    found = []
+    for seed in range(1, 4000):
         c, out = find_real_connection(seed)
         if out:
-            found = (seed, c, out[0])
-            break
-    seed, c0, (a, b, lu, ls) = found
+            found.append((seed, c, out[0]))
+            if len(found) > which:
+                break
+    seed, c0, (a, b, lu, ls) = found[which]
     print(f'seed {seed}: real connection s1={a:.6f} -> s2={b:.6f}, lambda_u={lu:.4f}, lambda_s={ls:.4f}')
     F0 = Fn(c0)
     ell = 0.5 * (F0.U(complex(a)) + F0.U(complex(b)))
@@ -220,9 +222,14 @@ def main():
 
     rng = np.random.default_rng(777)
     g = (rng.standard_normal(5) + 1j * rng.standard_normal(5)) / np.sqrt([float(factorial(k)) for k in range(5)])
-    eps = 0.03
     h1 = np.array([0.0, 1j])  # restore along h1 = i z
+    print(f'  eps = {eps}')
     base = add(c0, g, eps)
+    Fb = Fn(base)
+    sb1, sb2 = Fb.newton(complex(a)), Fb.newton(complex(b))
+    ell = 0.5 * (Fb.U(sb1) + Fb.U(sb2))
+    cfg = Config(sb1, sb2, ell)
+    print(f'  perturbed saddles {sb1:.5f}, {sb2:.5f}; level ell = {ell:.6f}')
 
     def phi(s):
         F = Fn(add(base, h1, s))
@@ -233,8 +240,19 @@ def main():
     p0 = phi(0.0)
     p1 = phi(1e-3)
     s_guess = -p0 * 1e-3 / (p1 - p0)
-    lo, hi = s_guess - 0.5 * abs(s_guess) - 1e-3, s_guess + 0.5 * abs(s_guess) + 1e-3
     print(f'  after complex perturbation: splitting phi(0) = {p0:.3e}; secant guess s* = {s_guess:.5f}')
+    # a few secant steps, then bracket
+    sa, fa, sb = 0.0, p0, s_guess
+    for _ in range(6):
+        fb = phi(sb)
+        if abs(fb) < 1e-14:
+            break
+        sa, fa, sb = sb, fb, sb - fb * (sb - sa) / (fb - fa)
+    w = 1e-6 + 1e-3 * abs(sb)
+    lo, hi = sb - w, sb + w
+    while phi(lo) * phi(hi) > 0:
+        w *= 4
+        lo, hi = sb - w, sb + w
     sstar = brentq(phi, lo, hi, xtol=1e-15, rtol=1e-15, maxiter=200)
     cstar = add(base, h1, sstar)
     Fs = Fn(cstar)
@@ -271,4 +289,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    eps = float(sys.argv[1]) if len(sys.argv) > 1 else 0.03
+    which = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    main(eps, which)

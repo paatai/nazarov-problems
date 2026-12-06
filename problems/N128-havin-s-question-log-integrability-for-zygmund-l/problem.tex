@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+% the T2A font encoding (Cyrillic quotes) predefines \C
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N128. Havin's question: log-integrability for Zygmund-lacunary spectra}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary Fourier series, Zygmund's uniqueness theorem).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. Question~3 of V.~P.~Havin, pp.~117--118 of the Russian original, and the paragraph ``\foreignlanguage{russian}{К вопросу №~3}'' (To question no.~3), p.~121.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\begin{otherlanguage}{russian}
+3. Классическая теорема единственности Зигмунда для суммы лакунарного ряда (см., например, [2]) гласит, что если $\Lambda$ --- очень редкое подмножество $\mathbb Z$, а, точнее, если существует $M<+\infty$ такое, что всякое отличное от 0 целое число представимо в виде разности элементов $\Lambda$ не более, чем $M$ различными способами, то для любого подмножества $E$ единичной окружности $\mathbb T$ положительной лебеговой меры и любой функции $f\in L^2(\mathbb T)$ со спектром $\mathrm{spec}\,f\overset{\rm def}=\{k\in\mathbb Z:\hat f_k\overset{\rm def}=\int_{\mathbb T}f z^{-k}\ne0\}\subset\Lambda$ имеет место оценка $\|f\|^2_{L^2(\mathbb T)}\le C(E)\int_E|f|^2$, где $C(E)<+\infty$ зависит лишь от множества $E$, но не от функции $f$.
+
+Можно ли в тех же условиях гарантировать, что $\int_{\mathbb T}\varphi\bigl(\frac1{|f|}\bigr)<+\infty$, где $\varphi$ --- некоторая фиксированная функция $\varphi:(0,+\infty)\to(0,+\infty)$ и $\lim_{x\to+\infty}\varphi(x)=+\infty$? А нельзя ли взять $\varphi(x)=\log(1+x)$, как в случае аналитических функций?
+\end{otherlanguage}
+\end{quote}
+\noindent --- \cite[pp.~117--118]{N92}; [2] $=$ \cite{Zyg}. And:
+\begin{quote}
+\begin{otherlanguage}{russian}
+К вопросу №~3. В условиях теоремы Зигмунда справедлива оценка постоянной $C(E)\le\exp\bigl(\frac{A_\varepsilon}{|E|^{4+\varepsilon}}\bigr)$ ($\varepsilon>0$ --- произвольное положительное число, $A_\varepsilon>0$ зависит лишь от $\varepsilon$ и $M$), откуда немедленно вытекает суммируемость $\log^{1/4-\varepsilon}(1+\frac1{|f|})$ при всех $\varepsilon>0$.
+\end{otherlanguage}
+\end{quote}
+\noindent --- \cite[p.~121]{N92}. \emph{Translation:}
+\begin{quote}
+3. Zygmund's classical uniqueness theorem for the sum of a lacunary series (see, e.g., [2]) says that if $\Lambda$ is a very sparse subset of $\Z$, more precisely, if there is $M<+\infty$ such that every nonzero integer can be represented as a difference of elements of $\Lambda$ in at most $M$ different ways, then for every subset $E$ of the unit circle $\mathbb T$ of positive Lebesgue measure and every function $f\in L^2(\mathbb T)$ with spectrum $\mathrm{spec}\,f=\{k\in\Z:\hat f_k=\int_{\mathbb T}fz^{-k}\ne0\}\subset\Lambda$ the estimate $\|f\|^2_{L^2(\mathbb T)}\le C(E)\int_E|f|^2$ holds, where $C(E)<+\infty$ depends only on the set $E$ but not on the function $f$. Can one guarantee under the same conditions that $\int_{\mathbb T}\varphi(\frac1{|f|})<+\infty$, where $\varphi:(0,+\infty)\to(0,+\infty)$ is some fixed function with $\lim_{x\to+\infty}\varphi(x)=+\infty$? And could one take $\varphi(x)=\log(1+x)$, as in the case of analytic functions?
+
+To question no.~3. Under the conditions of Zygmund's theorem the estimate $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$ holds ($\varepsilon>0$ arbitrary, $A_\varepsilon>0$ depending only on $\varepsilon$ and $M$), from which the summability of $\log^{1/4-\varepsilon}(1+\frac1{|f|})$ for all $\varepsilon>0$ follows immediately.
+\end{quote}
+
+\subsection*{Precise restatement}
+Let $\mu$ be normalized Lebesgue measure on $\mathbb T$. For $\Lambda\subset\Z$ put $R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\}$ (Zygmund's condition is $R(\Lambda)<\infty$), and let $C(E,\Lambda)$ be the best constant in $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2d\mu$ over $f\in L^2(\mathbb T)$ with $\mathrm{spec}\,f\subset\Lambda$.
+\begin{question*}
+Let $R(\Lambda)<\infty$ and let $f\in L^2(\mathbb T)\setminus\{0\}$ with $\mathrm{spec}\,f\subset\Lambda$. Is $\int_{\mathbb T}\log(1+1/|f|)\,d\mu<\infty$, i.e.\ is $\log|f|\in L^1(\mathbb T)$?
+\end{question*}
+\noindent The two forms are equivalent because $\log^+|f|\le|f|^2$ is integrable. The first half of Havin's question (some $\varphi\to\infty$) is answered positively in \cite{N92} itself. A uniform bound $C(E,\Lambda)\le\exp(B/\mu(E)^\beta)$ gives $\sup_{\|f\|_2=1}\int\log^s(1+1/|f|)\,d\mu<\infty$ for every $s<1/\beta$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{General Zygmund spectra: power $\frac12-\varepsilon$.} \cite[p.~121]{N92} announces $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$, hence $\log^{1/4-\varepsilon}$; \cite[Theorem~3.6, Corollary~3.7]{N93} proves $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ and hence $\int_{\mathbb T}\log^{1/2-\varepsilon}(1+1/|f|)\,d\mu<\infty$ for every $\varepsilon>0$.
+\item \textbf{Limits of the uniform-constant method.} By a result of Mandelbrojt, for each $\varepsilon>0$ there is a spectrum with $R(\Lambda)<\infty$ (a random set with $\P(n\in\Lambda)=n^{-1/2-\varepsilon}$) for which $C(E,\Lambda)$ cannot be taken less than $\exp\{B/\mu(E)^{1-\varepsilon}\}$, even for arcs \cite[\S3.4, \S4.3]{N93}. This does not rule out log-integrability, but it shows that log-integrability for all Zygmund spectra cannot be obtained from a bound $C(E,\Lambda)\le\exp(B/\mu(E)^{\beta})$ alone, which would need $\beta<1$.
+\item \textbf{Positive answer for Hadamard gaps.} Nazarov's unpublished 1995 preprint \cite{N95} proves $C(E)\le\exp\{B\log^{10}(2/\mu(E))\}$ for ``classic lacunary series'' (Hadamard gaps, which satisfy $R(\Lambda)<\infty$) and deduces that every power of $\log(1+1/|f|)$ is integrable: ``it was conjectured that any (arbitrarily large) power of $\log|f|$ is integrable \ldots{} The following modification of theorem~1 allows to prove this conjecture''; also ``The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$''.
+\item \textbf{Positive answer when $D\Lambda$ is a $\Lambda(p)$-set, $p>4$.} If $R(\Lambda)<\infty$ and the difference set $D\Lambda=\{\lambda-\lambda':\lambda\ne\lambda'\in\Lambda\}$ is a $\Lambda(p)$-set, then $C(E)\le\exp\{B/\mu(E)^{4/p+\varepsilon}\}$ and $\log^{p/4-\varepsilon}(1+1/|f|)$ is uniformly integrable (\cite[Theorem~2]{N95}; refereed proof in Sartori \cite{Sar}, Theorem~4.3 and Appendix~A of arXiv v3). For $p>4$ this gives $\log|f|\in L^1$.
+\item \textbf{What remains open.} Log-integrability for general $\Lambda$ with $R(\Lambda)<\infty$; only $\log^{1/2-\varepsilon}$ is known there.
+\item \textbf{Most recent confirmation of openness.} Sartori (Comm.\ Math.\ Phys.\ 2023) proves log-integrability only under the extra hypothesis on $D\Lambda$; no paper proving $\log|f|\in L^1$ for all Zygmund spectra was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
+\bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
+\bibitem{Zyg} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, Cambridge University Press, 1959 (Russian transl.: Mir, Moscow, 1965).
+\end{thebibliography}
+\end{document}

@@ -483,3 +483,193 @@ is stated for $S$, for which the identity is exact.
   segments, combined with the local uniqueness of crossing points (which relies on (U1) to exclude long excursions);
   (iv) measurability, handled via analytic sets.
 - Nothing in the argument was numerical.
+
+---
+
+## Phase 2 — comparison and verdict
+
+- **Level used: 1.**
+- **Version compared:** `constructor_A.md`, 62 003 bytes, last modified 2026-12-06 06:20 UTC, SHA-256 prefix
+  `4bae3531ff1f0113`. Phase 1 above (§§0–5; SHA-256 prefix `db714a63a3c96c44` before this section was appended) was
+  complete before I opened that file, and it was not changed afterwards.
+- **Material opened in Phase 2:** `constructor_A.md`. I did not open the other files of `targets/gef-basins/`
+  (`constructor_A2.md`, `NOTE.md`, `literature.md`, the `code_*` and other `scratch_*` folders). I re-ran, unmodified, the
+  constructor's script `scratch_A/melnikov_check2.py`. To check the constructor's side claims I re-read NSV `section7.tex`
+  (Lemmas 7.1–7.3) and Abreu's e-print source (definition (Expectation), Theorem 1 and the sentence after it, eqs. (crit)
+  and (Dhess)).
+
+### P2.1 Result
+
+**Verdict: VALID.** Phase 1 proved (A1), (A2) and (A3) independently. `constructor_A.md` proves the same statements with
+the same constants, and its arguments are correct; I found no gap.
+
+- For (A3) and (A2) the mechanisms coincide in substance.
+- For (A1) the two proofs share the essential ideas: a Melnikov integral with weight \(e^{-2t}\); its convergence from
+  \(\lambda_u>2=\operatorname{div}X\); non-vanishing via Walsh/Mergelyan on the connecting arc; and absolute continuity
+  of finitely many Taylor coefficients. They differ in how the bad set is organised.
+
+The remarks in P2.6 are presentational; none requires a fix.
+
+### P2.2 Statement-level agreement
+
+| item | Phase 1 | constructor_A.md | agree |
+|---|---|---|---|
+| orientation, separatrices, \(S(a)\) with multiplicity, \(\deg(m)\), \(a_0\) | §1.6, §4 | §1.3 | yes |
+| (A1) no saddle–saddle connection | §3 | Thm A1, §3 | yes |
+| (A2) \(\mathbb E\,S(a_0)=8/3\); Palm mean of \(\deg\) over maxima \(=8\) | Thms 4.3, 4.4 | Thm A2, §6.5 | yes |
+| (A3) intensities \(1/\pi\), \(4/(3\pi)\), \(1/(3\pi)\) | §2 | Thm A3, §5 | yes |
+| each saddle sends 2 separatrices to zeros and 2 to maxima | Lemma 4.1 | Prop. 4.1 | yes |
+| Palm mean of \(S\) over zeros \(=8/3\) | §4, Remark (1) | §6.5 ("Equivalently") | yes |
+
+### P2.3 Part-by-part comparison
+
+**(A3).** Both proofs apply the Kac–Rice formula (Azaïs–Wschebor Thms 6.2/6.4) to a Gaussian field whose zero set is a.s.
+\(\operatorname{Crit}U\). The constructor uses \(F=f'-\bar zf\); I use \(G(w)=(T_wf)'(0)=e^{-|w|^2/2}F(w)\).
+
+- *Constant Rice density.* With \(G\), the one-point law is \(N_{\mathbb C}(0,1)\) at every \(w\) by construction, so
+  constancy is immediate. With \(F\), the constructor proves it from the translation identity
+  \(F_f(z+w)=e^{w\bar z+|z|^2/2}F_{T_zf}(w)\), which I re-derived.
+- *Saddles versus maxima.* Both find the conditional Jacobian law \(2Y-X\) (\(X,Y\) i.i.d. Exp(1)). Both identify saddles
+  by a positive Jacobian: their (5.1) and my (2.2) differ only by the factor \(e^{-|w|^2}\). Both pass to
+  \(\mathbf 1\{\det>0\}\) via \(\min(1,k(\det)_+)\) and monotone convergence.
+- *Hypotheses.* Both verify the no-degenerate-zero hypothesis with NSV Lemma 7.2 and simplicity of zeros.
+
+The constructor adds a second proof (§5.3) that needs only the unweighted Thm 6.2: \(\mathbb E\,\mathrm{wind}(F|_{\partial
+Q_R})=4R^2/\pi\), hence \(\lambda_S-\lambda_M=1/\pi\). I checked:
+
+- \(\partial_s\log F_f(z)=\bar zu+(\sqrt2\xi_2'u-\xi_0'\bar u)/\xi_1'\);
+- integrability, from \(\mathbb E|\xi|^{-1}=\sqrt\pi\) and \(\mathbb E|\xi|=\sqrt\pi/2\);
+- the random term has mean zero;
+- \(\operatorname{Im}\oint_{\partial Q_R}\bar z\,dz=2|Q_R|\).
+
+Phase 1 has no counterpart to this second proof; it confirms the result independently.
+
+**(A1).** Shared skeleton:
+
+1. Reduction to nondegenerate saddles by NSV Lemma 7.2.
+2. Localisation by countably many rational data.
+3. A splitting function that vanishes exactly at the localised connections.
+4. A first-variation formula for the splitting under \(f\mapsto f+(\text{polynomial})\):
+   \(X(p)\wedge\delta(\text{splitting})=\int e^{-2t}(X\wedge\delta X)(\gamma(t))\,dt\). The weight comes from
+   \(\operatorname{div}X\equiv2\). Convergence at the source saddle comes from \(\lambda_u=\nu(s)>2\) (their (1.1), my
+   (1.2)).
+5. Non-vanishing for some polynomial direction: the closure of the connection is an arc, so Walsh/Mergelyan applies.
+6. Probability zero from absolute continuity of finitely many Taylor coefficients.
+
+The two Melnikov identities are the same formula:
+
+- My integrand \(\nabla U\wedge\nabla\operatorname{Re}(p/f)\) equals their
+  \(X\wedge Y=\operatorname{Im}\big(G\overline{(h/f)'}\big)\), since \(X=-\nabla U\) and \(Y=-\nabla\operatorname{Re}(h/f)\).
+- My left side \((X(x_*)\wedge e_J)\,dD[e]\) is their \(X(p)\wedge D_h\Delta_\kappa\), with \(\Delta=D\,e_J\).
+
+Differences, each checked:
+
+- *Transversal.* The constructor uses the level set \(\{U=\ell\}\), \(\ell\in\mathbb Q\). This is canonical: uniqueness
+  of the crossing point follows at once from strict monotonicity of \(U\) (their Lemma 2.1(a)). I use a rational segment
+  \(J\), which needs the three-case uniqueness argument of my Lemma 3.2.
+- *Localisation.* The constructor uses types \(\kappa=(D_1,D_2,\ell,e_1,\sigma_1,e_2,\sigma_2)\) defined on all of \(H\),
+  which give Borel sets directly. I use saddle branches over rational balls in coefficient space, with signs and segments.
+  Both index sets are countable.
+- *Boundary term at \(-\infty\).* The constructor writes \(\xi^u\) as a vector tangent to the local unstable graph plus
+  \(\partial_t\psi^u\,e_s\). This gives \(|\vartheta_u|\le K|X(\gamma)|\), which together with the exponential bound
+  (3.3) kills the boundary term. I start the perturbed orbit at \(w^u(c,\sigma_1)\), bound
+  \(|m(0)|\le C\sigma_1\), apply Lemma 3.0, and let \(\sigma_1\to0\), using that the crossing point \(u\) does not depend
+  on \(\sigma_1\). The two treatments are equivalent, and both use exactly \(\lambda_u>2\).
+- *Non-vanishing.* The constructor approximates \(iG\) by \((h/f)'\) on the arc and gets
+  \(M_f(h)\le-A+B\|(h/f)'-iG\|_K<0\) with \(h\in(\mathbb Q+i\mathbb Q)[z]\). I argue by contradiction:
+  \(\int_\gamma w\phi\,dz=0\) for all \(\phi\in C(K)\), then take \(\phi=\chi\bar\tau\). The idea is the same: approximate,
+  on the arc, a multiple of the conjugate unit tangent (\(iG=-i|X|\bar\tau\); my \(\chi\bar\tau\)). Their version is
+  quantitative and needs only a countable family of directions.
+- *Null set.* The constructor fixes \((\kappa,h)\). For every \(f\), the parameters \(t\) with
+  \(f+th\in C_{\kappa,h}\) are isolated: \(t\mapsto\Delta_\kappa(f+th)\) is a \(\mathbb C\)-valued \(C^1\) function with
+  nonzero derivative at its zeros. Tonelli on \(H\times\mathbb R\) and quasi-invariance of the law under \(f\mapsto f+th\)
+  finish the argument. I fix \(N\) and the tail \(g\), show that \(A_N(g)\subset\mathbb C^{N+1}\) is locally contained in
+  \(C^1\) hypersurfaces, and then use Lindelöf and Fubini over \((\xi_0,\dots,\xi_N)\). Both are correct; theirs is
+  lighter, since it handles one real parameter at a time.
+- *Invariant manifolds.* The constructor needs (SM3), continuity in the \(C^1\) field (used for Borel measurability), and
+  (SM4), \(C^1\) dependence on one real parameter. I need \(C^1\) dependence on finitely many real parameters. These are
+  standard and cited from the same sources (Hirsch–Pugh–Shub; Palis–de Melo; the suspension trick).
+- *Measurability.* The constructor uses explicit Borel sets: \(C_\kappa\) is relatively closed in the open set
+  \(O_\kappa\), and \(D_h\Delta_\kappa\) is a pointwise limit of continuous difference quotients. I use analytic sets,
+  universal measurability and the completed Fubini theorem. Both are valid.
+
+Both proofs observe that perturbing \(\xi_0\) alone does not obviously suffice (my §5(ii); their Lemma 3.3 uses polynomial
+directions of arbitrary degree). Neither uses the long gradient curve theorem for (A1).
+
+**Global structure of separatrices (my Lemma 4.1, their Prop. 4.1).** The conclusions are the same. I cite NSV Lemma 7.3
+(start and end points of every gradient curve) directly. The constructor goes back to NSV Thm 1.3 and argues that it covers
+unoriented arcs, which is what bounds ascending curves. This matches NSV's own proof of Lemma 7.3, which uses Thm 1.3 to
+show that gradient curves "cannot escape to or come from infinity" (`section7.tex`). Both routes therefore rest on the same
+NSV input, used the same way; the constructor's version is more explicit. The remaining steps are identical: zeros are
+sinks, no orbit terminates at a maximum, and (A1) excludes saddle endpoints.
+
+**(A2).** Both proofs use mass transport over \(\mathbb Z^2\)-translations.
+
+- *Degree.* The transports are identical: saddles to maxima, with weight \(n'(s,m)\).
+- *\(S(a_0)\).* I use a single transport, Lebesgue measure to saddles, with weight \(n(s,a_x)\). The constructor uses
+  two. First, Prop. 6.4 transports Lebesgue measure to zeros and shows, via NSV Thm 1.1, that the law seen from \(a_0\) is
+  the Palm law of the zeros. Second, zeros are transported to saddles. The composite computation is the same:
+  \(\mathbb E\,S(a_0)=\pi\cdot2\lambda_\Sigma=8/3\).
+
+Their Prop. 6.4 is a slightly stronger by-product, which I recorded only as Remark (1).
+
+### P2.4 Checks performed on constructor_A.md
+
+I read the file line by line and found no issue in any of the following:
+
+- Lemma 1.1 (simple zeros).
+- Lemmas 2.1–2.4, including the identity \(Aa\wedge b+a\wedge Ab=\operatorname{tr}A\;a\wedge b\).
+- Lemma 3.1 (i)–(iv), Steps 1–3; in particular, that \(q(f)\) lies on the selected branch, and that the crossing time is
+  unique and continuous.
+- Lemma 3.2: the formula for \(Y\); the mixed-partials step; the tangency estimate; \(g'(0)=\lambda_u\); the bound (3.3);
+  the stable side; the final subtraction.
+- Lemma 3.3: the arc property (via Lemma 2.1(a) and R9); \(A\in(0,\infty)\); the inequality
+  \(M_f(h)\le-A+B\|\cdot\|\); the chain of approximations \(P\to Q\to fQ\to T_n\to h\).
+- Lemma 3.4.
+- §3.5, Steps 1–4: Borel measurability of \(C_{\kappa,h}\); the covering; isolation; Tonelli plus quasi-invariance.
+- Prop. 4.1: Borel–Cantelli with outer measure; the last-exit argument; items (i)–(iii).
+- §5.1: the covariance \((1-|z-w|^2)e^{z\bar w}\); (5.1); the translation identity; the law at \(0\);
+  \(\mathbb P(2E_2-E_0>x)=\frac23e^{-x/2}\).
+- §§5.2–5.3 as described above, and the Euler check.
+- §6.1, the Palm normalisation.
+- Lemma 6.2: points, branches, basins, and item (d).
+- Lemma 6.3.
+- Prop. 6.4, including covariance via \(T_{a-w}T_w=cT_a\) and phase invariance.
+- The arithmetic of Thm A2: \(2\pi\cdot\frac4{3\pi}=\frac83\) and \(2\cdot\frac{4/(3\pi)}{1/(3\pi)}=8\).
+
+### P2.5 Side claims of constructor_A.md, checked against the sources
+
+- *NSV Lemma 7.1 lacks the square.* Confirmed. `section7.tex` prints \(\Delta=1-|(f'/f)'|\), but its proof gives
+  \(4(U_{z\bar z}^2-|U_{zz}|^2)=1-|(f'/f)'|^2\), and the proof of Lemma 7.2 uses the square.
+- *Abreu's normalisation.* Confirmed. His densities are taken with respect to \(d\nu=dz/\pi\) (definition
+  (Expectation)). The sentence right after his Theorem 1, however, states \(\mathbb E\,\mathcal X_{\max}(\Omega)=\frac13|\Omega|\)
+  with Lebesgue \(|\Omega|\), which is off by a factor \(\pi\). Read in \(\nu\)-units, his Theorem 1 gives exactly the
+  values in (A3).
+- *Sign of Abreu's \(D(F)\).* Confirmed. At critical points,
+  \(\det D(F)=|\nabla''\nabla'F|^2-|\nabla'\nabla'F|^2=|f|^2(1-|\kappa|^2)\). This is positive at maxima and equals minus
+  the Jacobian of \(z\mapsto f'-\bar zf\). As the constructor says, this is harmless.
+- *Abreu does not verify Rice hypothesis (iv) or justify the sign restriction.* Consistent with what I read: he writes the
+  sign-restricted Kac–Rice integrals directly. I did not check his whole paper for this. Theorem A does not use it.
+- *Numerics.*
+  - N1, re-run: \(\lambda_u(s_1)=2.100262\) and \(\lambda_s(s_2)=-2.611534\). The relative differences between the
+    splitting derivative and the Melnikov integral are \(9.7\cdot10^{-6}\), \(1.85\cdot10^{-5}\) and
+    \(2.67\cdot10^{-5}\) for \(h=i,\,iz,\,iz^2\), as reported.
+  - N2 (Monte Carlo intensities): not re-run.
+  - Both are tagged [numerical], and no proof uses either of them.
+
+### P2.6 Minor remarks (presentational; validity does not depend on them)
+
+1. R7 (SM3), (SM4) is cited only at chapter level; the constructor's §7 says so. The statements are standard, and Phase 1
+   cites the same theorems in the same way.
+2. Lemma 6.2 is written as a sketch, as the constructor states. I checked each construction and found it correct. An
+   alternative that avoids explicit Borel versions is universal measurability of analytic sets, as in my §1.7.
+3. Lemma 3.1(i), Step 2: the fact that \(q(f)\) lies on the \(\sigma_1\)-selected branch uses
+   \((\psi^u_{X_{f_0}})'(0)=0\) together with (SM3). This is clear but left implicit.
+4. §6.5, Remark 1 relies on `NOTE.md` for \(N(a)\le S(a)\). This lies outside Theorem A, and I did not check it (I did
+   not open `NOTE.md`). My §4 Remark (3) makes the same observation, as an unproved sketch.
+
+### P2.7 Verdict
+
+**VALID** (level 1). The blind reconstruction succeeded for (A1), (A2) and (A3). It agrees with `constructor_A.md` in the
+statements, the constants and the essential mechanisms. The written proof in `constructor_A.md` is correct; I found no gap,
+and no fixes are required.

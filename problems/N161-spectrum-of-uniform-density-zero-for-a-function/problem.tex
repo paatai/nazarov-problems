@@ -1,0 +1,74 @@
+% Nazarov problem collection -- N161
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N161. Spectrum of uniform density zero for a function supported on a set of finite measure}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: \emph{50 Years with Hardy Spaces} (a tribute to V.~P.~Havin), Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 389--393; arXiv:1701.09114, DOI 10.1007/978-3-319-59078-3\_19 \cite{NO}. Location: Remark at the end of \S2 ``Proof'', p.~4 of the arXiv version.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Remark.} Consider the function
+\[
+h(R):=|Q\cap(-R,R)|.
+\]
+In the conditions of the Theorem, it can not be bounded. However the proof above shows that it may increase arbitrarily slowly. It remains an open question, however, if $Q$ can have \emph{uniform} density $0$, i.e., if it is possible that
+\[
+\lim_{R\to\infty}\sup_{x\in\R}\frac1{2R}|Q\cap(x-R,x+R)|=0.
+\]
+\end{quote}
+\hfill --- \cite[\S2, Remark]{NO}
+
+\subsection*{Precise restatement}
+For $F\in L^2(\R)$ vanishing outside a set $S$ of finite Lebesgue measure, $\widehat F$ is continuous and the spectrum $Q$ of $F$ is the closure of $\{\widehat F\ne0\}$; $|A|$ denotes Lebesgue measure. The Theorem of \cite{NO}: there is such an $F$ (which can be taken to be the indicator function $1_S$) with $|Q\cap(-R,R)|=o(R)$ as $R\to\infty$.
+\begin{question*}
+Is there a nonzero $F\in L^2(\R)$ supported on a set of finite measure whose spectrum $Q$ has uniform density zero,
+\[
+\lim_{R\to\infty}\ \sup_{x\in\R}\ \frac{|Q\cap(x-R,x+R)|}{2R}=0\ ?
+\]
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Uncertainty principle.} If the support and the spectrum both have finite measure then $F=0$ (Benedicks \cite{Be}; Amrein--Berthier \cite{AB}); hence $h(R)=|Q\cap(-R,R)|$ is unbounded. A function supported on a set of finite measure may have a spectral gap, even with $F=1_S$ (Kargaev \cite{Ka}), and may have spectrum whose complement has infinite measure (Kargaev--Volberg \cite{KV}).
+\item \emph{The source} \cite{NO}: centred density zero, $|Q\cap(-R,R)|=o(R)$, with $h(R)$ growing arbitrarily slowly, even for $F=1_S$. The construction $F_n=F_{n-1}+F_{n-1}(1-F_{n-1})\cos k_nt$ produces a spectrum containing intervals $k_n+2Q_{n-1}$ whose lengths tend to infinity, so it never has uniform density zero.
+\item \emph{Amit--Olevskii} \cite{AmO}: if $S$ has finite measure and periodic gaps and $Q$ has centred density zero, then $(S,Q)$ is weakly annihilating; so any example must have $S$ without periodic gaps. They also show that strong annihilation can fail.
+\item \emph{Kislyakov--Perstneva} \cite{KP} (following earlier work of Kislyakov): any set of finite measure can be perturbed to a set $E$ with $\operatorname{spec}1_E\subset K\cup\bigcup_k\pm I_k$, with disjoint intervals $I_k$, $|I_k|\to\infty$; again the long intervals rule out uniform density zero.
+\item \emph{Most recent confirmation of openness.} The question is stated only in \cite{NO}; none of its 7 citing works (2017--2024) addresses uniform density (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NO} F.~Nazarov, A.~Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 389--393; arXiv:1701.09114.
+\bibitem{Be} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), 180--183.
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), 258--267.
+\bibitem{Ka} P.~P.~Kargaev, \emph{The Fourier transform of the characteristic function of a set vanishing on an interval}, Mat.\ Sb.\ (N.S.) \textbf{117} (1982); Math.\ USSR-Sb.\ \textbf{45} (1983), 397--411.
+\bibitem{KV} P.~P.~Kargaev, A.~L.~Volberg, \emph{Three results concerning the support of functions and their Fourier transforms}, Indiana Univ.\ Math.\ J.\ \textbf{41} (1992), 1143--1164.
+\bibitem{AmO} T.~Amit, A.~Olevskii, \emph{On the annihilation of thin sets}, arXiv:1711.04131 (2017).
+\bibitem{KP} S.~V.~Kislyakov, P.~S.~Perstneva, \emph{Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum}, J.\ Fourier Anal.\ Appl.\ (2021); arXiv:2006.02561.
+\end{thebibliography}
+\end{document}

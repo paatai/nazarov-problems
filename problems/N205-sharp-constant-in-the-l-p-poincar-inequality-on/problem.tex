@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N205. Sharp constant in the $L^p$ Poincar\'e inequality on the cube, $1<p<2$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: Poincar\'e and Sobolev-type inequalities on the discrete cube).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076; DOI 10.1016/j.crma.2017.09.013 (no arXiv version) \cite{INV}. Section~4 ``Questions'', second paragraph, p.~1075; the inequality is Theorem~1.1, eq.~(3), p.~1073.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Our other question concerns the sharpness of the constant $s_{p'}$ in Theorem~1.1. We definitely know that when $p \to 1$, it is not sharp. This can be understood via Talagrand's inequality, see [9] or from [2], [1]. But when $p \to 2$ our constant seems to be pretty good.
+\end{quote}
+\noindent --- \cite[Section~4, p.~1075]{INV}; [9] $=$ \cite{Tal}, [2] $=$ \cite{BG}, [1] $=$ \cite{BELP}. Theorem~1.1 reads:
+\begin{quote}
+\textbf{Theorem 1.1.} For any $1 < p \le 2$, $n \ge 1$, and any $f : \{-1, 1\}^n \to \mathbb{R}$, we have
+\[
+s_{p'} (\mathbb{E}_n |f|^p - |\mathbb{E}_n f|^p)^{1/p} \le (\mathbb{E}_n |\nabla f|^p)^{1/p}. \tag{3}
+\]
+Here $p' = \frac{p}{p-1}$ is the conjugate exponent of $p$, and by $s_q$ we denote the smallest positive zero of the confluent hypergeometric function ${}_1F_1(-\frac{q}{2}, \frac12, \frac{x^2}{2})$.
+\end{quote}
+
+\subsection*{Precise restatement}
+On $\{-1,1\}^n$ let $\E_nf=2^{-n}\sum_xf(x)$ and $|\nabla f|^2(x)=\sum_{y\sim x}\bigl(\frac{f(x)-f(y)}{2}\bigr)^2$. Equivalently, $s_\alpha$ is the smallest positive zero of the solution $N_\alpha$ of $N''-xN'+\alpha N=0$, $N(0)=1$, $N'(0)=0$. For $1<p<2$ let $\kappa_p$ be the largest constant such that
+\[
+\kappa_p\,\bigl(\E_n|f|^p-|\E_nf|^p\bigr)^{1/p}\le\bigl(\E_n|\nabla f|^p\bigr)^{1/p}\qquad\text{for all }n\ge1\text{ and all }f:\{-1,1\}^n\to\R .
+\]
+In the companion paper \cite{INV18} the same constant appears as $c_p=\kappa_p^p$.
+
+\begin{question*}
+Determine $\kappa_p$ for $1<p<2$. Is $\kappa_p=s_{p'}$ for $p$ close to $2$, or at least $\kappa_p/s_{p'}\to1$ as $p\to2$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source and the companion paper.} $\kappa_p\ge s_{p'}$ (Theorem~1.1), and $\kappa_2=s_2=1$ (classical Poincar\'e inequality). As $p\to1^+$, $s_{p'}\to0$, whereas $\kappa_p$ stays bounded below. Indeed \cite[Section~3.5]{INV18} shows $2c_p\ge T_p$ for $p\in(1,2)$, where $T_p$ is the best constant in $T_p\,\E|f-\E f|^p\le\E|\nabla f|^p$. Ben-Efraim--Lust-Piquard \cite{BELP} prove $\frac2\pi(\E|f-\E f|^p)^{1/p}\le(\E|\nabla f|^p)^{1/p}$ for $1\le p\le2$, i.e.\ $T_p\ge(2/\pi)^p$. Hence
+\[
+\kappa_p^p=c_p\ge\tfrac12\,(2/\pi)^p\qquad(1<p<2).
+\]
+Also $s_{p'}\ge\sqrt{2/p'}$ \cite{INV18}.
+\item \textbf{Upper bound.} By the central limit theorem, $\kappa_p$ is at most the best constant in the Gaussian analogue of (3), which is also unknown.
+\item \textbf{Later work.} No work after 2018 gives new bounds for $1<p<2$. The endpoint $p=1$ (problem N206, the constant $\sqrt{2/\pi}$ for $c_1=T_1$) is claimed in unrefereed 2026 preprints. Durcik--Ivanisvili--Roos--Xie \cite{DIRX} prove the sharp $L^1$ inequality only for Boolean $f$.
+\item \textbf{Most recent confirmation of openness.} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026), for $p=1$: ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. Nothing newer for $1<p<2$ was found (December 2026).
+\item \textbf{What remains open.} The value of $\kappa_p$ for every $p\in(1,2)$, and whether $s_{p'}$ is sharp near $p=2$. No candidate extremizer is known: neither half-cubes nor Gaussian limits are known to be extremal.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076.
+\bibitem{INV18} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1; arXiv:1706.01930.
+\bibitem{Tal} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity}, Geom.\ Funct.\ Anal.\ \textbf{3} (1993), no.~3, 295--314.
+\bibitem{BG} S.~G.~Bobkov, F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab.\ Theory Related Fields \textbf{114} (1999), 245--277.
+\bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+\bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).
+\end{thebibliography}
+\end{document}

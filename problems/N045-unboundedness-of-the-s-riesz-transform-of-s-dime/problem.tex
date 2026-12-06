@@ -1,0 +1,91 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N045. Unboundedness of the $s$-Riesz transform of $s$-dimensional measures for non-integer $s\in(1,d-1)$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} (two formulations)
+(1) V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23, DOI~10.1007/s11854-014-0001-1; arXiv:1109.2260; \S21 ``Concluding remarks'', p.~22, and Introduction, p.~2 \cite{ENV14}.
+(2) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013; preliminary version of the series \cite{JN18,JN19}); \S1, p.~2, property ($\dagger$) \cite{JN13}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+For $0<s<1$, it has been proved by Prat \cite{Pra04} using Melnikov's curvature techniques introduced in \cite{Mel95}. Unfortunately this tool is ``cruelly missing'' (by the expression of Guy David) for $s>1$, because the natural analog of the squared Menger curvature can be negative.
+\end{quote}
+\noindent\hfill --- \cite[Introduction, p.~2]{ENV14}
+\begin{quote}
+The same proof works in any dimension $d$ for $s\in(d-1,d)$. To cover the other values of $s$, we need some form of the maximum principle (no matter how week [sic]; the equilibrium measure idea should allow one to turn any decent statement of the kind ``small on the support, hence small everywhere'' into the desired $L^2$ bound). Of course, more direct ways to get the lower bound may be even more interesting.
+\end{quote}
+\noindent\hfill --- \cite[\S21, p.~22]{ENV14}
+\begin{quote}
+($\dagger$) \emph{Let $\mu$ be an s-dimensional measure. If $T_{\mu}$ is bounded in $L^2(\mu)$, then $\mu$ is the zero measure.}
+
+[\dots] A measure $\mu$ is said to be $s$-dimensional if there is a constant $\Lambda>0$ such that $\mu(B(x,r))\le\Lambda r^s$ for any ball $B(x,r)\subset\R^d$, and $\mathcal H^s(\operatorname{supp}(\mu))<\infty$. [\dots] Our interest in this problem comes from a well-known conjecture, which predicts that the $s$-Riesz transform ($K(x)=\tfrac{x}{|x|^{s+1}}$, $x\in\R^d$) has the property ($\dagger$) if $s\notin\Z$. (Simple examples show that integer dimensional Riesz transforms fail to satisfy this property.) This conjecture has been proved by Prat \cite{Pra04} in the case when $s\in(0,1)$, and by Eiderman, Nazarov and Volberg \cite{ENV14} if $s\in(d-1,d)$. The remaining cases remain open.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~2]{JN13}
+
+\subsection*{Precise restatement}
+Let $d\ge3$ and $s\in(1,d-1)\setminus\Z$. Let $\mu$ be a finite positive Borel measure on $\R^d$ with $\mu(B(x,r))\le\Lambda r^s$ for all balls and $\mathcal H^s(\operatorname{supp}\mu)<\infty$. Write $R^s_\mu f(x)=\int\frac{x-y}{|x-y|^{s+1}}f(y)\,d\mu(y)$; boundedness on $L^2(\mu)$ means that the truncations $R^s_{\mu,\varepsilon}$ are bounded on $L^2(\mu)$ uniformly in $\varepsilon>0$.
+\begin{problem*}
+Prove that if $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mu=0$. Equivalently, in the form of \cite{ENV14}: for every finite $\mu\ne0$ with $\mathcal H^s(\operatorname{supp}\mu)<\infty$ one has $\|R^s\mu\|_{L^\infty(m_d)}=\infty$, where $m_d$ is Lebesgue measure (the concluding theorem of \cite{ENV14}, p.~22, also records the forms $\sup_\varepsilon|R^s_\varepsilon\mu|=\infty$ $\mu$-a.e.\ and $\|R^s_\mu\|_{L^2(\mu)\to L^2(\mu)}=\infty$).
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$s\in(0,1)$:} Prat \cite{Pra04}, via Melnikov's curvature method; also a consequence of Mateu--Prat--Verdera \cite{MPV05}.
+\item \emph{$s\in(d-1,d)$:} Eiderman--Nazarov--Volberg \cite{ENV14} for $d=2$, $1<s<2$, with the remark that the proof works in every dimension for $s\in(d-1,d)$; the key tool is a maximum principle for $R^*$ of vector measures (\S17 of \cite{ENV14}). A different proof: Jaye--Nazarov \cite[Theorem~1.1 and Proposition~1.3]{JN13} (no nonzero reflectionless measures for $s\in(d-1,d)$). Quantitative versions: \cite{JNV13}, \cite[Theorem~1.3]{JN19}, and the full Wolff-energy characterization of Jaye--Nazarov--Reguera--Tolsa \cite{JNRT20}.
+\item \emph{Any non-integer $s$, extra hypotheses:} Vihtil\"a \cite{Vih96}: $R^s_\mu$ is unbounded if $\liminf_{r\to0}\mu(B(x,r))/r^s>0$ for $\mu$-a.e.\ $x$ (so it suffices to treat totally lower irregular measures). Ruiz de Villa--Tolsa \cite{RdVT10}: for an $s$-dimensional $\mu\ne0$, the principal value of $R^s\mu$ cannot exist $\mu$-a.e. Cantor-type sets: Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}.
+\item \emph{Reductions:} by \cite[Theorem~1.1]{JN13}, the problem would follow from the non-existence of nonzero reflectionless measures for $R^s$, $s\in(1,d-1)\setminus\Z$ (problem N052(a)); in the approach of \cite{ENV14} the missing ingredient is a maximum principle for $s<d-1$ (problem N047).
+\item \emph{Most recent confirmations of openness:} Jaye--Nazarov \cite{JN19}: ``For $s\in(1,d-1)$ with $s\notin\Z$ even showing that this qualitative property holds remains an open problem.'' Eiderman--Nazarov \cite{EN18}: ``The obstacle for extension of this result to all noninteger $s$ between $1$ and $d-1$ is the lack of the maximum principle.'' Prat--Tolsa \cite{PT15}: ``(1.2) remains open for non-integer values $s\in(1,d-1)$.'' No progress was found for 2019--2026 (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{ENV14} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23; arXiv:1109.2260.
+\bibitem{JN13} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013).
+\bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583. DOI~10.4171/JEMS/844; arXiv:1507.08329.
+\bibitem{Pra04} L.~Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}, Int.\ Math.\ Res.\ Not.\ \textbf{2004}, no.~19, 937--981.
+\bibitem{Mel95} M.~Melnikov, \emph{Analytic capacity: a discrete approach and the curvature of measure}, Mat.\ Sb.\ \textbf{186} (1995), no.~6, 57--76; English transl.\ Sb.\ Math.\ \textbf{186} (1995), 827--846.
+\bibitem{MPV05} J.~Mateu, L.~Prat, J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J.\ Reine Angew.\ Math.\ \textbf{578} (2005), 201--223.
+\bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
+\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+\bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
+\bibitem{RdVT10} A.~Ruiz de Villa, X.~Tolsa, \emph{Non existence of principal values of signed Riesz transforms of non integer dimension}, Indiana Univ.\ Math.\ J.\ \textbf{59} (2010), no.~1, 115--130.
+\bibitem{Tol11} X.~Tolsa, \emph{Calder\'on--Zygmund capacities and Wolff potentials on Cantor sets}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 195--223.
+\bibitem{EV11} V.~Eiderman, A.~Volberg, \emph{$L^2$-norm and estimates from below for Riesz transforms on Cantor sets}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), no.~4, 1077--1112.
+\bibitem{EN18} V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, 2018, 257--266. DOI~10.1007/978-3-319-59078-3\_12; arXiv:1701.04500.
+\bibitem{PT15} L.~Prat, X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{40} (2015), 957--968. DOI~10.5186/aasfm.2015.4055.
+\end{thebibliography}
+\end{document}

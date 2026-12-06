@@ -1,0 +1,77 @@
+% Nazarov problem collection -- N158
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N158. Sogge's local smoothing conjecture}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92; arXiv:0902.0943, DOI 10.1007/s11511-011-0059-x \cite{HNS}. Location: \S1 ``Statement of results'', discussion of inequality (1.2) before Theorem~1.2, p.~3 of arXiv v2. The conjecture is due to Sogge \cite{So}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In [sogge] Sogge raised the question whether the averaged inequality (1.2) could hold with a gain of almost $1/q$ derivatives compared to the fixed time estimate, \emph{i.e.}, with $\alpha>\alpha(q)=d(1/2-1/q)-1/2$, in the best possible range $q>2d/(d-1)$ for such an estimate. This conjecture is at the top of a tree of other conjectures in harmonic analysis (including the cone multiplier, Bochner-Riesz, Fourier-restriction and Kakeya conjectures) and the relation between the different questions is discussed, for example, in [taorestrbr]. The current techniques seem to be insufficient to settle this problem, as well as many of its consequences, in the full range of $q$'s.
+\end{quote}
+\hfill --- \cite[\S1, p.~3]{HNS}; [sogge] is \cite{So}, [taorestrbr] is \cite{Tao99}, and (1.2) is
+\[
+\Bigl(\int_I\|e^{it\sqrt{-\Delta}}f\|_q^q\,dt\Bigr)^{1/q}\le C_I\|f\|_{L^q_\alpha},\qquad I\ \text{a compact interval}.
+\]
+
+\subsection*{Precise restatement}
+Here $L^q_\alpha(\R^d)$ is the Sobolev (potential) space with $\alpha$ derivatives. For fixed $t$, $e^{it\sqrt{-\Delta}}$ maps $L^q_\beta$ to $L^q$ iff $\beta\ge(d-1)|\frac12-\frac1q|$ (Miyachi, Peral).
+\begin{conjecture*}[Sogge]
+Let $d\ge2$, $q>\frac{2d}{d-1}$ and $\alpha>\alpha(q)=d\bigl(\frac12-\frac1q\bigr)-\frac12$. Then
+\[
+\Bigl(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^q(\R^d)}^q\,dt\Bigr)^{1/q}\le C_{d,q,\alpha}\|f\|_{L^q_\alpha(\R^d)}.
+\]
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Up to 2011} (as summarized in \cite{HNS}): Wolff \cite{Wo} proved the case $d=2$, $q>74$; extensions to higher dimensions by \L aba--Wolff \cite{LW}; via Wolff's inequality for plate decompositions, $q>20$ for $d=2$ and $q>2+\frac8{d-2}\cdot\frac{2d+1}{2d+2}$ for $d\ge3$ (Garrig\'os--Seeger, Garrig\'os--Schlag--Seeger \cite{GSS}). HNS \cite[Thm.~1.2]{HNS} obtained the \emph{endpoint} $\alpha=\alpha(q)$ for $d\ge4$, $q>2+\frac4{d-3}$.
+\item \emph{Decoupling.} Bourgain--Demeter \cite{BD}: the conjecture holds for $q\ge\frac{2(d+1)}{d-1}$, all $d\ge2$.
+\item \emph{$d=2$ (solved).} Guth--Wang--Zhang \cite{GWZ}: the sharp square function estimate for the cone in $\R^3$ gives the conjecture for all $q>4$ when $d=2$.
+\item \emph{$d\ge3$, refereed or preprint results before the 2026 claim.} Gan--He--Li--Wu \cite{GHLW} (2025): the conjecture for $q\ge p(d)$, where $p(d)=2+\frac8{3d-3}$ for odd $d$ and $p(d)=2+\frac8{3d-2-\omega(d)}$ for even $d$, $\omega(d)=\frac{4(7d-2)}{3d^2+5d+14}$. X.~Wang \cite{Wa1} (2026): refinements for Fourier integral operators in even dimensions.
+\item \emph{Claimed full solution.} An unrefereed, machine-generated preprint \emph{Local smoothing for the Euclidean wave equation} (59 pp., dated 25 October 2026) states, for $n\ge2$, $2\le p<\infty$, $\varepsilon>0$: $\|e^{-iT|D|}f\|_{L^p(\R^n\times[1,2])}\le C\|(1-\Delta)^{(s_+(p)+\varepsilon)/2}f\|_p$ with $s_+(p)=\max\{0,\frac{n-1}2-\frac np\}$, which is exactly the conjecture. The argument rests on a critical annular estimate at $p_c=\frac{2n}{n-1}$ with a loss $[\log(2+N)]^{2/p_c}$, obtained through an auxiliary quaternionic Monge--Amp\`ere equation. Its authors report a computer formalization of six target statements, which has not been independently built; an earlier preprint of the same group (24 September 2026) claimed only $d=3$. An exposition is X.~Wang \cite{Wa2}.
+\item \emph{Why UNCLEAR.} Rigorously the conjecture is known for $d=2$; for $d\ge3$ only for $q\ge\frac{2(d+1)}{d-1}$ (refereed) or $q\ge p(d)$ (preprint). The all-dimensional proof is a very recent unrefereed claim; as of 29 November 2026 public status trackers list no named expert review and no peer review.
+\item \emph{Endpoint.} The endpoint $\alpha=\alpha(q)$ is known only for $d\ge4$, $q>2+\frac4{d-3}$ \cite{HNS}; the 2026 preprint (\S8) states that the endpoint fails for $p\le p_c$.
+\item \emph{Most recent confirmation of openness.} Gan--He--Li--Wu \cite{GHLW}: ``Prior to this work, the decoupling range $p>2+\frac4{n-1}$ is the best-known result \dots\ when $n\ge3$''; and the tracker status of 29 November 2026 quoted above.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
+\bibitem{So} C.~D.~Sogge, \emph{Propagation of singularities and maximal functions in the plane}, Invent.\ Math.\ \textbf{104} (1991), 349--376.
+\bibitem{Tao99} T.~Tao, \emph{The Bochner--Riesz conjecture implies the restriction conjecture}, Duke Math.\ J.\ \textbf{96} (1999), 363--375.
+\bibitem{Wo} T.~Wolff, \emph{Local smoothing type estimates on $L^p$ for large $p$}, Geom.\ Funct.\ Anal.\ \textbf{10} (2000), 1237--1288.
+\bibitem{LW} I.~\L aba, T.~Wolff, \emph{A local smoothing estimate in higher dimensions}, J.\ Anal.\ Math.\ \textbf{88} (2002), 149--171.
+\bibitem{GSS} G.~Garrig\'os, W.~Schlag, A.~Seeger, \emph{Improvements in Wolff's inequality for decompositions of cone multipliers}, preprint (cited in \cite{HNS}).
+\bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ \textbf{182} (2015), 351--389.
+\bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ \textbf{192} (2020), 551--581; arXiv:1909.10693.
+\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
+\bibitem{Wa1} X.~Wang, \emph{Wave packet density in local smoothing: refinements and limitations}, arXiv:2609.34675 (2026).
+\bibitem{Wa2} X.~Wang, expository account of the 2026 claimed proof of the local smoothing conjecture, arXiv:2611.30274 (2026).
+\end{thebibliography}
+\end{document}

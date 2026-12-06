@@ -5,7 +5,7 @@ LB(n) = (1/2) * Pi_G * ( n*ln(min(h,z)/2) - n - 2 ),  where (q = 1 - 1/N, N = n+
   h = 1 + (n-1)(1-q^k1)/2,  z = (n-1) q^k2 / 2,  k1 = ceil(alpha N), k2 = floor(beta N).
 UB2_i(n)  = N + 2^(-n/4) (N ln 64 + N + 1)                      (p=2, eps=1/4)
 UB2_ii(n) = N + 2^(-sqrt(n)/2) (N ln(16 n) + N + 1)             (p=2, eps=1/(2 sqrt n))
-Also the analytic simplification used in the text (Lemma 2.8) is checked against the exact LB.
+Also the analytic simplification used in the text (Prop. 2.11) is checked against the exact LB.
 """
 import math
 import numpy as np
@@ -26,7 +26,7 @@ def LB(n, alpha=math.log(5 / 4), beta=math.log(5)):
 
 
 def LB_simplified(n):
-    """Analytic lower bound of Lemma 2.8 (alpha=ln(5/4), beta=ln 5), valid for n >= 1000."""
+    """Analytic lower bound of Prop. 2.11 (alpha=ln(5/4), beta=ln 5), valid for n >= 1000."""
     PiG = 0.6 - 102 / (n - 1)
     second = n * (math.log(n - 1) - math.log(20) - 1) - 4
     return 0.5 * PiG * second

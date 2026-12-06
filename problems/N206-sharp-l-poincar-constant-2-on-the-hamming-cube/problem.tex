@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N206. Sharp $L^1$ Poincar\'e constant $\sqrt{2/\pi}$ on the Hamming cube}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: $L^1$ Poincar\'e inequality on the discrete cube).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~1, after Corollary~1.2, around eq.~(3), p.~2; repeated in Section~3.5.1, p.~12.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+On the other hand $s_{p'}$ degenerates to $0$ when $p\to 1+$ which should not be the case for the best possible constant by a result of Talagrand (see Section~3.5). For this endpoint case, when $p$ is close to $1$, the result of Ben-Efraim--Lust-Piquard [2] gives the better bounds
+\[
+\frac{2}{\pi} (\mathbb{E}|f-\mathbb{E}f|^{p})^{1/p}\leq (\mathbb{E}|\nabla f|^{p})^{1/p} \quad 1\leq p\leq 2, \tag{3}
+\]
+and when $p=1$ it is widely believed that the sharp constant in the left hand side of (3) should be $\sqrt{2/\pi}$ instead of $2/\pi$ (see Section~3.5 for more details).
+\end{quote}
+\noindent --- \cite[Section~1, p.~2]{INV}; [2] $=$ \cite{BELP}. And \cite[Section~3.5.1, p.~12]{INV}:
+\begin{quote}
+However, due to the inequalities of Bobkov--G\"otze and Maurey--Pisier (see the next section), it is widely believed that $c_{1}=T_{1}=\sqrt{\frac{2}{\pi}}$.
+\end{quote}
+
+\subsection*{Precise restatement}
+For $f:\{-1,1\}^n\to\R$ let $\partial_jf(x)=\frac12(f(x)-f(S_jx))$, where $S_j$ flips the $j$-th coordinate, let $|\nabla f|=(\sum_{j=1}^n(\partial_jf)^2)^{1/2}$, and let $\E$ be the uniform average. Here $T_1=c_1$ is the best constant in $T_1\,\E|f-\E f|\le\E|\nabla f|$ over all $n$ and $f$ (see N207). Equivalently, $C=1/T_1$ is the best constant in $\E|f-\E f|\le C\,\E|\nabla f|$.
+
+\begin{conjecture*}
+For every $n\ge1$ and every $f:\{-1,1\}^n\to\R$,
+\[
+\sqrt{2/\pi}\;\E|f-\E f|\le\E|\nabla f|,
+\]
+i.e.\ $T_1=\sqrt{2/\pi}$, $C=\sqrt{\pi/2}$.
+\end{conjecture*}
+\noindent The constant cannot be improved: the sharp Gaussian inequality $\int|f-\int f\,d\gamma|\,d\gamma\le\sqrt{\pi/2}\int|\nabla f|\,d\gamma$ (eq.~(48) of \cite{INV}) follows from the cube inequality by the central limit theorem.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{What is claimed, and by whom.}
+\begin{itemize}
+\item Tomar \cite{Tom}, a self-archived preprint (21 Oct 2026), proves that the optimal constant is $C=\sqrt{\pi/2}$. It comes with a public Lean~4 development (tag v3), whose README states that the main theorems use only the standard axioms and contain no \texttt{sorry}.
+\item B.-X.~Han and Y.-H.~Wang \cite{HW} (6 Nov 2026; AI tools acknowledged) give an independent proof via a Beckmann-boundary relaxation and a Fourier positivity principle: ``the optimal dimension-free constant in the classical L1-Poincar\'e inequality on the Hamming cube is $\sqrt{\pi/2}$, answering a question of Ivanisvili et al.''
+\end{itemize}
+\item \textbf{Why it is not counted as solved.} Neither proof is refereed, and there is no refereed human-readable proof yet. The online table of optimization constants maintained by T.~Tao and collaborators \cite{Tao} (entry 11a, consulted 6 Dec 2026) lists $\sqrt{\pi/2}$ as an unverified claim. It records the verified bounds $\sqrt{\pi/2}\le C\le\pi/2-0.00013$, the upper bound being due to Ivanisvili--Stone \cite{IS}.
+\item \textbf{Earlier bounds.} $C\le\pi/2$, i.e.\ $T_1\ge2/\pi$ (Ben-Efraim--Lust-Piquard \cite{BELP}, eq.~(3) above); $C<\pi/2$ (Ivanisvili--Li--van Handel--Volberg \cite{ILHV}); $C\le\pi/2-0.00013$ \cite{IS}. Talagrand \cite{Tal}: $T_p>0$ for all $p\ge1$. Theorem~1.1 of \cite{INV} gives nothing at $p=1$, since $s_{p'}\to0$.
+\item \textbf{Most recent confirmation of openness (before the claims).} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026): ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. They prove the sharp inequality for Boolean $f$.
+\item \textbf{What would settle the status.} Refereeing of \cite{Tom} or \cite{HW}, or an independent check of the Lean development and of the faithfulness of its formal statement.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
+\bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+\bibitem{Tom} Tomar, \emph{The L1 Poincar\'e constant of the Hamming cube}, preprint (21 Oct 2026), DOI 10.5281/zenodo.23524863.
+\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, arXiv:2611.09620 (6 Nov 2026).
+\bibitem{Tao} T.~Tao et al., online table of optimization constants, entry 11a (consulted 6 Dec 2026).
+\bibitem{IS} P.~Ivanisvili, Y.~Stone, \emph{Sharpening the gap between $L^1$ and $L^2$ norms}, arXiv:2407.04835 (2024).
+\bibitem{ILHV} P.~Ivanisvili, D.~Li, R.~van Handel, A.~Volberg, \emph{Improving constant in end-point Poincar\'e inequality on Hamming cube}, arXiv:1811.05584.
+\bibitem{Tal} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity}, Geom.\ Funct.\ Anal.\ \textbf{3} (1993), no.~3, 295--314.
+\bibitem{DIRX} P.~Durcik, P.~Ivanisvili, J.~Roos, X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: the critical exponent}, arXiv:2602.20462 (2026).
+\end{thebibliography}
+\end{document}

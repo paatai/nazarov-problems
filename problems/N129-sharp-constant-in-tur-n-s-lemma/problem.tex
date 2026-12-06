@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+% the T2A font encoding (Cyrillic quotes) predefines \C
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N129. Sharp constant in Tur\'an's lemma}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Tur\'an--Nazarov inequalities for exponential sums).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. Parenthetical remark in the sentence preceding inequality $(*)$, p.~119 (bottom) of the Russian original.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\begin{otherlanguage}{russian}
+Основным препятствием к доказательству неулучшаемого (если не интересоваться точным значением постоянной, а она неизвестна даже для двух отрезков) неравенства
+\[
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}e^{|I|\max_j|\mathrm{Im}\,\lambda_j|}\sup_E|p| \qquad (*)
+\]
+\ldots
+\end{otherlanguage}
+\end{quote}
+\noindent --- \cite[p.~119]{N92}. \emph{Translation:} ``The main obstacle to proving the unimprovable (if one is not interested in the exact value of the constant, which is unknown even for two intervals) inequality $(*)$ \ldots'' Here $p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$, $I\subset\R$ is an interval, $E\subset I$ is a set of positive measure and $A$ is an absolute constant. Havin's first question in \cite[p.~117]{N92} recalls Tur\'an's lemma $\sup_I|p|\le(4e|I|/|J|)^{n-1}\sup_J|p|$ for real $\lambda_k$ and intervals $J\subset I$.
+
+\subsection*{Precise restatement}
+For $n\ge2$ let $A_n$ be the least constant $A$ such that
+\[
+\sup_{t\in I}|p(t)|\le\Bigl(\frac{A|I|}{|J|}\Bigr)^{n-1}\sup_{t\in J}|p(t)|
+\]
+for all $p(t)=\sum_{k=1}^nc_ke^{i\lambda_kt}$ with $c_k\in\C$, $\lambda_k\in\R$, and all intervals $J\subset I\subset\R$; let $A_n^{\rm meas}\ge A_n$ be the analogous constant with a measurable $E\subset I$, $|E|>0$, in place of $J$.
+\begin{problem*}
+Determine $A_n$, or at least $A_\infty=\limsup_{n\to\infty}A_n$; likewise for $A_n^{\rm meas}$. In particular, is $A_\infty=4$, the value for algebraic polynomials?
+\end{problem*}
+\noindent The paper only says that the optimal constant is unknown ``even for two intervals''; the guess $A_\infty=4$ is a natural reading, not a conjecture of the author.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Intervals, upper bounds.} Tur\'an's power-sum lemma, as stated in \cite[\S1.1, (1.2)]{N93}: if $|z_j|\ge1$ and $S_m=\sum_{k=1}^nb_kz_k^m$, then
+$|S_0|\le n\{2e(m+n-1)/n\}^{n-1}\max_{m<k\le m+n}|S_k|\le\{4e(m+n-1)/n\}^{n-1}\max_{m<k\le m+n}|S_k|$ for $m\in\Z_+$. Applied at equally spaced points this gives Tur\'an's constant $A_n\le4e$ \cite{Tur}. Applying the first inequality with nodes spaced $|J|/n$ inside $J$ gives $\sup_I|p|\le n(2e|I|/|J|)^{n-1}\sup_J|p|$, i.e.\ $A_n\le2e\,n^{1/(n-1)}$ and $A_\infty\le2e\approx5.44$ (elementary remark recorded in the project's openness check).
+\item \textbf{Lower bound.} Exponential sums with frequencies $k\varepsilon$, $0\le k\le n-1$, $\varepsilon\to0$, approximate all algebraic polynomials of degree $n-1$, and the Chebyshev polynomial gives $T_{n-1}(2|I|/|J|-1)\approx\frac12(4|I|/|J|)^{n-1}$ for large $|I|/|J|$; hence $\liminf_nA_n\ge4$. For algebraic polynomials of degree $d$ Remez's inequality $\sup_I|P|\le T_d(2|I|/|E|-1)\sup_E|P|$ \cite{Rem} shows that $4$ is the exact asymptotic constant, both for intervals and for measurable sets.
+\item \textbf{Measurable sets.} $A_n^{\rm meas}\le316$ \cite[Theorem~1.5]{N93} ($315$ is announced in \cite[p.~119]{N92}). For trigonometric polynomials $p(z)=\sum_{k=1}^nc_kz^{m_k}$ on the unit circle (integer frequencies, $I=\mathbb T$, normalized measure): $\sum_k|c_k|\le\{\frac{16e}{\pi}\frac1{\mu(E)}\}^{n-1}\sup_E|p|\le\{14/\mu(E)\}^{n-1}\sup_E|p|$ \cite[Theorem~1.4]{N93}.
+\item \textbf{Recent work.} O.~Friedland \cite{Fri} gives a new proof of the measurable inequality $\sup_I|p|\le e^{|I|M_{\Re}}(C|I|/|E|)^{m-1}\operatorname{ess\,sup}_E|p|$ with an absolute $C$ and the sharp exponent $m-1$, and states: ``No sharpness is claimed for the absolute constant in the algebraic base.''
+\item \textbf{Best known results now.} Intervals: $4\le\liminf_nA_n\le A_\infty\le2e$, and $A_n\le2e\,n^{1/(n-1)}\le4e$ for every $n$. Measurable sets: $4\le\liminf_nA_n^{\rm meas}$, $A_n^{\rm meas}\le316$. Integer frequencies on $\mathbb T$: $16e/\pi<14$.
+\item \textbf{Most recent confirmation of openness.} Friedland, arXiv:2606.24823 (2026), quoted above; no determination of the optimal constant was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Tur} P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Akad\'emiai Kiad\'o, Budapest, 1953.
+\bibitem{Rem} E.~J.~Remez, \emph{Sur une propri\'et\'e des polyn\^omes de Tchebycheff}, Comm.\ Inst.\ Sci.\ Kharkov \textbf{13} (1936), 93--95.
+\bibitem{Fri} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, arXiv:2606.24823 (2026).
+\end{thebibliography}
+\end{document}

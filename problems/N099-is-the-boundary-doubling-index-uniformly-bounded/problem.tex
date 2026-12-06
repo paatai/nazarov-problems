@@ -1,0 +1,115 @@
+% Nazarov problem collection, problem N099 (catalog id P132-Q1).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N099. Is the boundary doubling index uniformly bounded in Lipschitz domains?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
+nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244;
+arXiv:2104.09012, DOI~10.1007/s00039-021-00581-5; \S3.2 ``The doubling index on the boundary'', remark after Lemma~4
+(p.~6 of the arXiv v1 PDF); the doubling index is defined in \S3.1 (p.~5).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+For each $x\in\overline{\Omega}$ and $r>0$, we define $H_h(x,r)=\int_{B(x,r)\cap\Omega}h^2$ and
+$N_h(x,r)=\log\frac{H_h(x,2r)}{H_h(x,r)}$, (3) and, with some abuse of language, we call $N_h(x,r)$ the doubling index
+of $h$ in $B=B(x,r)$. [\ldots]
+
+\textbf{Lemma 4.} Let $\Omega$ be a domain in $\R^d$. For any $\varepsilon>0$, there exists $\tau_\varepsilon>0$ such
+that if $\tau<\tau_\varepsilon$, $\partial\Omega\cap B\in Lip(\tau)$, where $B=B(x,R),\ x\in\partial\Omega$, and $h\in
+C(\overline{\Omega})$ is a non-zero harmonic function in $\Omega$, $h=0$ on $\partial\Omega\cap B$, then
+$N_h(x_0,r)\le (1+\varepsilon) N_h(x_0,2r)$, (8) for any $x_0\in \overline{\Omega}\cap \frac{1}{4}B$ and $r<R/16$.
+
+We remark that a stronger result holds when the boundary of the domain is smooth. For example for the case of a
+$C^{1,Dini}$ domain the inequality (8) can be replaced by $N_h(x_0,r_1)\le (1+\varepsilon)N(x_0, r_2)$ when
+$r_1<r_2<R/8$, see \cite{KN98}. [Footnote: We refer the reader also to the preceding works \cite{AEK95} and
+\cite{AE97} for related results.] Thus for $C^{1,Dini}$ domains, we know that the doubling index over balls centered on
+$\partial\Omega\cap B$ stays uniformly bounded. We do not know if this is still true for Lipschitz domains. For the case
+of the domains with small Lipschitz constant, we can conclude only that the doubling index $N_h(x_0,r)$ does not grow
+faster than $r^{-a}$ with some small positive $a$ as $r\to 0$, which is sufficient for our purposes.
+\end{quote}
+\hfill --- \cite[\S3.1, p.~5 and \S3.2, p.~6]{LMNN21}
+
+\noindent Here $\partial\Omega\cap B\in Lip(\tau)$ means (Definition in \S2.1 of \cite{LMNN21}) that, after an isometry,
+$\Omega\cap B=\{(y',y'')\in B^d(0,R):y''>f(y')\}$ with $f(0)=0$ and $f$ Lipschitz with constant at most $\tau\in(0,1)$.
+
+\subsection*{Precise restatement}
+Let $d\ge2$, $\Omega\subset\R^d$ a domain, $B=B(x,R)$ with $x\in\partial\Omega$, and suppose $\Omega\cap B$ is the
+region above a Lipschitz graph as above (with an arbitrary Lipschitz constant, or, in the weaker version, a small one).
+Let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B$.
+\begin{question*}
+Is $\sup\{N_h(x_0,r):\ x_0\in\partial\Omega\cap\tfrac14B,\ 0<r<R/16\}<\infty$, i.e.\ does $h$ have uniformly bounded
+frequency at the boundary points?
+\end{question*}
+\noindent The source does not specify whether ``Lipschitz'' means an arbitrary or a small constant; both versions are
+open for $d\ge3$, and even $C^1$ domains are not covered.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Bounded doubling index}: $C^{1,\mathrm{Dini}}$ domains (Adolfsson--Escauriaza \cite{AE97}; Kukavica--Nystr\"om
+\cite{KN98}; recalled in \cite{LMNN21}) and convex domains (Adolfsson--Escauriaza--Kenig \cite{AEK95}, monotonicity of
+the boundary frequency), in all dimensions.
+\item \emph{Polynomial growth only}: in $C^1$ domains, and in domains whose Lipschitz constant is small, one only
+knows $N_h(x_0,r)\lesssim r^{-a}$, where $a\to0$ as the Lipschitz constant tends to $0$ (Lemma~4 of \cite{LMNN21}; in
+\S3.4 for cubes: $N_h^*(Q_1)\le(2s(Q)/s(Q_1))^{2\varepsilon}N_h^*(Q)$). For quasiconvex Lipschitz domains only almost monotonicity of the
+doubling index is known (Zhu--Zhuge \cite{ZZ26}).
+\item \emph{Related examples}: the non-Dini domains of Kenig--Zhao \cite{KZ22} concern the $\mathcal H^{d-2}$-size of
+singular sets, not the doubling index.
+\item \emph{Dimension two}: the answer is yes for every Lipschitz (even chord-arc) domain, by a conformal map onto a
+half-disc, Schwarz reflection and quasisymmetry of the boundary correspondence. This is the checker's own remark in the
+catalog (not found stated in the literature); it is the conformal method of Vita \cite{Vit26}.
+\item \emph{What remains}: $d\ge3$, for general Lipschitz domains and already for $C^1$ (non-Dini), small-constant
+Lipschitz and quasiconvex Lipschitz domains.
+\item \emph{Most recent confirmation of openness}: Zhu--Zhuge, Adv.\ Math.\ (2026) \cite{ZZ26}: ``we prove the almost
+monotonicity of doubling index in quasiconvex domains. There is no obvious evidence showing that this property can be
+extended to more general domains.'' Searches of Dec.~6, 2026 (the 36 works citing \cite{LMNN21}, arXiv, zbMATH) found
+no answer for $d\ge3$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LMNN21} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
+nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244;
+arXiv:2104.09012.
+\bibitem{KN98} I.~Kukavica, K.~Nystr\"om, \emph{Unique continuation on the boundary for Dini domains}, Proc.\ Amer.\
+Math.\ Soc.\ \textbf{126} (1998), no.~2, 441--446.
+\bibitem{AEK95} V.~Adolfsson, L.~Escauriaza, C.~Kenig, \emph{Convex domains and unique continuation at the boundary},
+Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
+\bibitem{AE97} V.~Adolfsson, L.~Escauriaza, \emph{$C^{1,\alpha}$ domains and unique continuation at the boundary}, Comm.\
+Pure Appl.\ Math.\ \textbf{50} (1997), no.~10, 935--969.
+\bibitem{ZZ26} J.~Zhu, J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\
+Math.\ (2026), DOI 10.1016/j.aim.2026.111150; arXiv:2303.02046.
+\bibitem{KZ22} C.~Kenig, Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, arXiv:2212.01541 (2022).
+\bibitem{Vit26} S.~Vita, \emph{Boundary unique continuation in planar domains by conformal mapping}, Bull.\ Lond.\ Math.\
+Soc.\ \textbf{58} (2026), DOI 10.1112/blms.70356; arXiv:2405.04388.
+\end{thebibliography}
+\end{document}

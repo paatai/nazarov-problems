@@ -1,0 +1,71 @@
+% Nazarov problem collection -- N159
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cF}{\mathcal{F}}
+
+\title{N159. The cone Bochner--Riesz conjecture (a) and its weak-type endpoint (b)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 96--117; arXiv:1001.2789, DOI 10.1007/s12220-010-9171-y \cite{HNS2}. Location: \S1 ``Statement of results'', paragraph before Corollary~1.3, p.~3 of the arXiv version.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+It is conjectured that $\rho_\lambda$ is a multiplier of $\cF L^p(\R^{d+1})$ if $\lambda>d(1/p-1/2)-1/2$ and $1<p<\frac{2d}{d+1}$; this condition is necessary. This conjecture is open in the full $p$-range. The first sharp $L^p$ results for some range of $p$ were proved by T.~Wolff [wolff] in two dimensions, with extensions and improvements in [LW], [gs-lsm], [gss], [heo], [hns]. For the endpoint $\lambda=d(1/p-1/2)-1/2$ one conjectures a weak type $(p,p)$ inequality for $p<\frac{2d}{d+1}$. This endpoint inequality cannot be replaced by a stronger statement such as $L^p\to L^{p,\nu}$ boundedness for $\nu<\infty$.
+\end{quote}
+\hfill --- \cite[\S1, p.~3]{HNS2}; here $\rho_\lambda(\xi,\tau)=\bigl(1-\frac{|\xi|^2}{\tau^2}\bigr)^\lambda_+$ on $\R^d\times\R$.
+
+\subsection*{Precise restatement}
+Let $d\ge2$, $\rho_\lambda(\xi,\tau)=(1-|\xi|^2/\tau^2)_+^\lambda$ for $(\xi,\tau)\in\R^d\times\R$, and $T_\lambda f=\cF^{-1}[\rho_\lambda\widehat f]$ on $\R^{d+1}$.
+\begin{conjecture*}
+(a) If $1<p<\frac{2d}{d+1}$ and $\lambda>d\bigl(\frac1p-\frac12\bigr)-\frac12$, then $T_\lambda$ is bounded on $L^p(\R^{d+1})$.\\
+(b) If $1<p<\frac{2d}{d+1}$ and $\lambda=d\bigl(\frac1p-\frac12\bigr)-\frac12$, then $T_\lambda$ is bounded from $L^p(\R^{d+1})$ to $L^{p,\infty}(\R^{d+1})$.
+\end{conjecture*}
+The condition $\lambda>d(1/p-1/2)-1/2$ in (a) is necessary, and in (b) weak type cannot be improved to $L^p\to L^{p,\nu}$, $\nu<\infty$ \cite{HNS2}.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The source} \cite[Cor.~1.3]{HNS2}: if Hypothesis Sph$(p_1,d)$ holds (see problem N160), then (b) holds for $1<p<p_1$; in particular (b) holds for $d\ge4$ and $1<p<\frac{2(d-1)}{d+1}$ (using Sph from \cite{HNS}). Earlier sharp results for (a) in partial ranges: Wolff \cite{Wo} ($d=2$), \L aba--Wolff, Garrig\'os--Seeger, Garrig\'os--Schlag--Seeger, Heo, and \cite{HNS} (references in \cite{HNS2}).
+\item \emph{(a) for $d=2$ (solved).} The sharp square function estimate for the cone in $\R^3$ of Guth--Wang--Zhang \cite{GWZ}, combined with Mockenhaupt's reduction \cite{Mo}, gives the cone multiplier conjecture in $\R^3$. Chen--He--Li--Yan \cite{CHLY}: ``The sharp reverse square function estimate in $\R^3$ was recently obtained by Guth, Wang and Zhang, thereby resolving the cone multiplier conjecture and the local smoothing conjecture in $\R^3$.''
+\item \emph{(a) for $d\ge3$.} Wolff's plate inequality is known in its optimal range $p'>\frac{2(d+1)}{d-1}$ (Bourgain--Demeter \cite{BD}; cf.\ Seeger's Problem~10 in \cite{GOPSS}); together with the Garrig\'os--Seeger plate-decomposition argument this yields (a) for $1<p<\frac{2(d+1)}{d+3}$. This range is the openness check's inference from standard reductions; no single paper stating it was found.
+\item \emph{(b).} Known only for $d\ge4$ and $p<\frac{2(d-1)}{d+1}$ \cite{HNS2}; nothing is known for $d=2,3$.
+\item An unrefereed 2026 preprint claiming the local smoothing conjecture in all dimensions (problem N158) claims cone restriction but not cone multiplier bounds, and its \S8 (obstructions to endpoint smoothing) does not address (b).
+\item \emph{What remains.} (a) for $d\ge3$ and $\frac{2(d+1)}{d+3}\le p<\frac{2d}{d+1}$; (b) for $d=2,3$, and for $d\ge4$ with $\frac{2(d-1)}{d+1}\le p<\frac{2d}{d+1}$.
+\item \emph{Most recent confirmation of openness.} Gan--He--Li--Wu \cite{GHLW} (2025): ``It is open whether there are local smoothing estimates at the endpoint $\sigma=1/p$ for dimensions $n=2,3$.'' Seeger \cite[Problem~10]{GOPSS}: endpoint cone multiplier bounds in $\R^{d+1}$ follow from an inequality known only for $d>(p+2)/(2-p)$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{HNS2} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{On radial and conical Fourier multipliers}, J.\ Geom.\ Anal.\ \textbf{21} (2011), 96--117; arXiv:1001.2789.
+\bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
+\bibitem{Wo} T.~Wolff, \emph{Local smoothing type estimates on $L^p$ for large $p$}, Geom.\ Funct.\ Anal.\ \textbf{10} (2000), 1237--1288.
+\bibitem{GWZ} L.~Guth, H.~Wang, R.~Zhang, \emph{A sharp square function estimate for the cone in $\R^3$}, Ann.\ of Math.\ \textbf{192} (2020), 551--581; arXiv:1909.10693.
+\bibitem{Mo} G.~Mockenhaupt, \emph{A note on the cone multiplier}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{117} (1993), 145--152.
+\bibitem{CHLY} P.~Chen, D.~He, X.~Li, L.~Yan, \emph{On pointwise convergence of cone multipliers}, arXiv:2405.02607 (2024).
+\bibitem{BD} J.~Bourgain, C.~Demeter, \emph{The proof of the $\ell^2$ decoupling conjecture}, Ann.\ of Math.\ \textbf{182} (2015), 351--389.
+\bibitem{GOPSS} L.~Grafakos, D.~Oliveira e Silva, M.~Pramanik, A.~Seeger, B.~Stovall, \emph{Some problems in harmonic analysis}, arXiv:1701.06637 (2017), Problem~10 (A.~Seeger).
+\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,90 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N020. The one-sided (separated) bump conjecture}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653 [math.CA] (v4). Location: \S1.2 ``History of the question'', p.~2, displays (1), (4), (5); also the Abstract, p.~1 (arXiv PDF).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+This has been proved, as we already mentioned in [Le] and in [NRTV]. However, a very natural conjecture is that (3) can be weakening even more. Namely, we want to bump only one weight at a time. We get the following quite natural one-sided bump assumption:
+\begin{equation*}\tag{5}
+\begin{aligned}
+&\text{There exists a constant $C$, such that for any interval $I$ the following holds:}\\
+&\|u\|_{L^\Phi_I} \cdot \|v\|_{L^1(I, \frac{dx}{|I|})} \leqslant C, \quad\text{and}\quad
+\|u\|_{L^1(I, \frac{dx}{|I|})} \cdot \|v\|_{L^\Phi_I} \leqslant C.
+\end{aligned}
+\end{equation*}
+And now one-sided bump conjecture is the following statement: suppose (5) holds for all intervals (cubes), and suppose $\Phi$ satisfies integrability condition (4), then any Calder\'on--Zygmund operator is bounded from $L^2(u)$ into $L^2(v)$ in the sense (1) stated above.
+
+The attempt to prove this has been done in [CURV]. But we could do this only for {\it some} $\Phi$. [\dots] However, this ``reversibility'' feature probably indicates that the one sided bump conjecture in full generality (for all $\Phi$ subject to (4)) might be actually wrong.
+\end{quote}
+\hfill --- \cite{NRV}, \S1.2, p.~2 ([Le] $=$ \cite{LeA2} as listed in \cite{NRV}; Lerner's proof of the bump conjecture is \cite{Le13}; [NRTV] $=$ \cite{NRTV13}; [CURV] $=$ \cite{CURV}).
+
+\noindent Here (1) is the inequality $\|T(fu)\|_{L^2(v)}\le C\|f\|_{L^2(u)}$ for all $f\in C_0^\infty$; (3) is the bumped condition $\|u\|_{L^\Phi_I}\cdot\|v\|_{L^\Phi_I}\le C$; (4) reads ``$\Phi$ is convex increasing function such that $\int_1^\infty \frac{dt}{\Phi(t)}<\infty$''.
+
+\subsection*{Precise restatement}
+Let $u,v>0$ a.e.\ on $\R^n$, let $\langle u\rangle_I=|I|^{-1}\int_Iu$, and let $\|u\|_{L^\Phi_I}=\inf\{\lambda>0:|I|^{-1}\int_I\Phi(u/\lambda)\le1\}$ for cubes $I$.
+\begin{conjecture*}
+Let $\Phi$ be convex and increasing with $\int_1^\infty dt/\Phi(t)<\infty$. If
+\[
+\sup_I\|u\|_{L^\Phi_I}\langle v\rangle_I<\infty\quad\text{and}\quad\sup_I\langle u\rangle_I\|v\|_{L^\Phi_I}<\infty,
+\]
+then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|f\|_{L^2(u)}$ for $f\in C_0^\infty$.
+\end{conjecture*}
+\noindent Both weights are bumped, but never in the same product. The literature also uses two Young functions $\Phi_1,\Phi_2$ and general $1<p<\infty$ (Cruz-Uribe, Reznikov and Volberg \cite{CURV}).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Refereed partial results.} Cruz-Uribe, Reznikov and Volberg \cite{CURV}: true for all $1<p<\infty$ for log bumps and for loglog bumps with large exponent; for $p=2$, in the normalization above, $\Phi(t)=t\log^{1+\sigma}t$, $\sigma>0$, and $\Phi(t)=t\log t\,(\log\log t)^{1+\sigma}$ with $\sigma$ sufficiently large (as listed in \cite{NRV}, \S4). The source \cite{NRV}, Theorem~3.1: true when $\Phi$ satisfies additional $\varepsilon$-conditions (see problem N021), a slight extension of \cite{CURV}; Theorem~3.2: weak type from the single condition $\langle u\rangle_I\|v\|_{L^\Phi_I}\le C$. Lacey \cite{La16}: extension to $p\neq2$ and more general bumps (separated estimates with an additional penalty). Treil and Volberg \cite{TV}: separated entropy bumps suffice, with the \emph{square} $\alpha^2$ of the entropy penalty; removing the square would give the conjecture for sufficiently regular $\Phi$ (as noted in \cite{Zh}, \S1). Further sufficient conditions: Lacey and Spencer \cite{LS}, Rahm and Spencer \cite{RS}, Lerner \cite{Le22} (improved bounds).
+\item \emph{The claim (why UNCLEAR).} Y.~Zhou \cite{Zh} (unrefereed; v1 2026-10-24, v2 2026-11-08; the paper carries an AI-use disclosure). Theorem~2.5: for positive operators given by Carleson sequences on a filtered probability space (including all sparse operators), with \emph{doubling} Young functions $\Phi_1,\Phi_2$ such that $\int^\infty dt/\Phi_i(t)<\infty$ and $\Phi_i(t)/(t\log t)$ is increasing for large $t$, the two separated conditions imply the $L^2$ two-weight bound. Remark~7.2 transfers this to all CZOs (and maximal truncations) through Lerner's domination theorem \cite{Le13}. Section~8 only outlines the removal of the doubling and monotonicity assumptions. The core is a separated entropy bump theorem with the \emph{first} power of the penalty. Cen \cite{Ce} cites it as a theorem. By the collection's policy, a claim resting only on an AI-assisted unrefereed preprint is not counted as a solution (the openness check read \S\S3--7 and found no gap; this is not a referee report).
+\item \emph{Most recent confirmation of openness:} Lerner \cite{Le22} (2022): ``This conjecture is still open. In the particular case when $A(t) = t^p/\log^{1+\varepsilon}(e+t)$ it was confirmed in [2, 5, 6]; in general, (5.1) and (5.2) represent the currently best known bounds towards this conjecture.'' No refereed paper after 2022 changes this.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
+\bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
+\bibitem{CURV} D.~Cruz-Uribe, A.~Reznikov and A.~Volberg, \emph{Logarithmic bump conditions and the two-weight boundedness of Calder\'on--Zygmund operators}, Adv.\ Math.\ \textbf{255} (2014), 706--729; DOI 10.1016/j.aim.2014.01.016; arXiv:1112.0676.
+\bibitem{La16} M.~T. Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math.\ J. \textbf{45} (2016), no.~2, 223--242; DOI 10.14492/hokmj/1470139402.
+\bibitem{TV} S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv.\ Math.\ \textbf{301} (2016), 499--548; DOI 10.1016/j.aim.2016.06.021.
+\bibitem{LS} M.~T. Lacey and S.~Spencer, \emph{On entropy bumps for Calder\'on--Zygmund operators}, Concr.\ Oper.\ \textbf{2} (2015), 47--52; DOI 10.1515/conop-2015-0003.
+\bibitem{RS} R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math.\ \textbf{223} (2018), no.~1, 197--204; DOI 10.1007/s11856-017-1613-9.
+\bibitem{Le22} A.~K. Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{150} (2022), no.~3, 1197--1208; DOI 10.1090/proc/15712; arXiv:2008.05866.
+\bibitem{Le13} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal.\ Math.\ \textbf{121} (2013), 141--161.
+\bibitem{LeA2} A.~K. Lerner, \emph{A simple proof of the $A_2$ conjecture}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2013}, no.~14, 3159--3170.
+\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, preprint (2026), arXiv:2610.35949.
+\bibitem{Ce} X.~Cen, \emph{A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calder\'on--Zygmund operators}, preprint (2026), arXiv:2611.22097.
+\end{thebibliography}
+\end{document}

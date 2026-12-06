@@ -1,0 +1,75 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N019. How can one bump general (non-absolutely-continuous) measures?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S5 ``Concluding remarks and open problems'', \S5.2 ``Estimates for general measures'', p.~22 (arXiv PDF).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Namely, if one defines measures $\mu$, $\nu$, $d\mu= w\,dx$, $d\nu=v\,dx$, then the $L^p$ boundedness of the operator $M_{v^{1/p} }T M_{w^{1/p'}}$ is equivalent (at least formally) to the boundedness of the operator $T_\mu :L^p(\mu)\to L^p(\nu)$, where
+\[
+T_\mu f (x) =\int K(x, y) f(y)\, d\mu(y);
+\]
+$K$ here is the kernel of the Calder\'on--Zygmund operator $T$. [\dots]
+
+This setting gives the most general form of the two weight problem, since $\mu$ and $\nu$ can be general measures, not necessarily absolutely continuous, they even can be purely singular. So the question arises, ``how one can bump general measures?'' The approach with Orlicz spaces, or any other function spaces works only for absolutely continuous measures.
+\end{quote}
+\hfill --- \cite{NRTV13}, \S5.2, p.~22.
+
+\subsection*{Precise restatement}
+Let $\mu,\nu$ be locally finite Borel measures on $\R^n$, possibly singular with respect to Lebesgue measure, and let $T_\mu f(x)=\int K(x,y)f(y)\,d\mu(y)$ for a Calder\'on--Zygmund kernel $K$, boundedness being understood as uniform boundedness of smooth truncations. The two-weight $A_2$ condition $\sup_Q\mu(Q)\nu(Q)/|Q|^2<\infty$ is not sufficient, already for absolutely continuous measures.
+\begin{problem*}
+Find a ``bump''-type condition on the pair $(\mu,\nu)$, defined for arbitrary measures (without densities) and strengthening the $A_2$ condition, that implies $\|T_\mu\|_{L^2(\mu)\to L^2(\nu)}<\infty$ for every Calder\'on--Zygmund operator $T$, and that reduces to an Orlicz bump condition of the type proved sufficient in \cite{NRTV13} when $\mu,\nu$ are absolutely continuous.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Absolutely continuous case.} If $d\mu=w\,dx$, $d\nu=v\,dx$ and $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$ with $\int^\infty dt/\Phi_i(t)<\infty$, all CZOs are bounded for $p=2$ \cite{NRTV13} (all $1<p<\infty$: Lerner \cite{Le13}). Entropy bumps (Treil and Volberg \cite{TV}) give further sufficient conditions, but they are still stated through densities.
+\item \emph{General measures.} The available sufficient conditions are of other kinds: pivotal conditions (Nazarov, Treil and Volberg \cite{NTVpiv}), and energy and testing conditions, which characterize the Hilbert transform (Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, Hyt\"onen \cite{Hy} for general measures). No paper proposes an Orlicz- or entropy-type bump for singular measures.
+\item \emph{Why UNCLEAR.} The question is vague: no notion of ``bump'' for singular measures is fixed, so ``solved'' has no precise meaning. Nobody claims an answer.
+\item \emph{Most recent confirmation of openness:} none found; the question is not restated after the source (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
+\bibitem{Le13} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal.\ Math.\ \textbf{121} (2013), 141--161.
+\bibitem{TV} S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv.\ Math.\ \textbf{301} (2016), 499--548; DOI 10.1016/j.aim.2016.06.021.
+\bibitem{NTVpiv} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, preprint (2010), arXiv:1003.1596.
+\bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
+\bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
+\bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+\end{thebibliography}
+\end{document}

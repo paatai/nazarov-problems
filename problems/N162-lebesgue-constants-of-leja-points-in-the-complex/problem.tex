@@ -1,0 +1,70 @@
+% Nazarov problem collection -- N162
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N162. Lebesgue constants of Leja points in the complex plane}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607, DOI 10.1016/j.jat.2022.105699 \cite{AN}. Location: \S2 ``Main results'', paragraph after Theorem~1, p.~5 of the arXiv version.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The disadvantage of our technique is that it is unclear how to generalize it to the complex setting. The main obstacle is that the \emph{Key Lemma} (Lemma~2) fails for complex points and we do not know a good substitute for it.
+\end{quote}
+\hfill --- \cite[\S2, p.~5]{AN}
+
+\subsection*{Precise restatement}
+Let $K$ be a compact set. A sequence $(x_n)_{n\ge0}\subset K$ is a \emph{Leja sequence} if each $x_k$, $k\ge1$, maximizes $\prod_{j<k}|x-x_j|$ over $x\in K$; it is \emph{$\tau$-quasi Leja} ($0<\tau\le1$) if $\prod_{j<k}|x_k-x_j|\ge\tau\max_{x\in K}\prod_{j<k}|x-x_j|$. Let $T_n$ be Lagrange interpolation at $x_0,\dots,x_{n-1}$ on $C(K)$ and $\Lambda_n=\|T_n\|$ the Lebesgue constant. For regular $K$ let $g$ be the Green function of $\overline\C\setminus K$ with pole at $\infty$ and $G(\delta)=\max\{g(z):\operatorname{dist}(z,K)\le2\delta\}$.
+
+\emph{Results of} \cite{AN} \emph{for $K\subset\R$ regular.} Theorem~1: $\Lambda_n\le2n\bigl[\frac{\operatorname{diam}K}{\delta}e^{nG(\delta)}\bigr]^{9/8}$ for every $\delta>0$; hence $\Lambda_n$ is subexponential, $\Lambda_n=O(n^{1+(9/8)/\beta})$ if $K$ is uniformly perfect (where $G(\delta)=O(\delta^\beta)$), and $\Lambda_n=O(n^{13/4})$ for finite unions of intervals. Theorem~2 ($\tau$-quasi Leja): the same with the factor $2/\tau^2$, $\delta$ replaced by $\tau\delta$, and exponent $\frac98+2\lambda^{-1}\log\frac1\tau$, where $\lambda=0.24565978\ldots$ is the positive root of $e^{e^\lambda}(e^\lambda-1)=1$. The \emph{Key Lemma} (Lemma~2): if $x_0,\dots,x_q\in\R$, $|x_0-x_j|\le D$ for $1\le j\le q$ and $|x_0-x_j|\ge\Delta$ for $1\le j\le q-1$, then
+\[
+I_\tau(x_0,\dots,x_q):=\min_{0=n_0<\dots<n_m=q}\tau^{-m}\,\frac{\prod_{l=0}^{m-1}\prod_{n_l\le j<n_{l+1}}|x_{n_{l+1}}-x_j|}{\prod_{j=1}^q|x_0-x_j|}\ \le\ \frac2{\tau^2}\Bigl(\frac D\Delta\Bigr)^{9/8+2\lambda^{-1}\log(1/\tau)}.
+\]
+For arbitrary points only the exponential bound $I_\tau\le\tau^{-1}(2/\tau)^{q-1}$ holds.
+
+\begin{problem*}
+Extend these bounds to compact sets $K\subset\C$: for Leja and $\tau$-quasi Leja sequences on a regular $K\subset\C$, prove subexponential growth of $\Lambda_n$, and for uniformly perfect $K\subset\C$ prove polynomial growth, e.g.\ $\Lambda_n\le Cn\bigl[\frac{\operatorname{diam}K}{\delta}e^{nG(\delta)}\bigr]^{C}$; in particular, find a substitute for the Key Lemma valid for complex points.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Subexponential growth in $\C$ (solved).} Totik \cite{To}: ``It is shown that on a set of positive logarithmic capacity the Lebesgue constants associated with Leja points are subexponential. Actually, the same result is verified for the so-called $\tau$-Leja points introduced by Andrievskii and Nazarov.'' Thus $\Lambda_n^{1/n}\to1$ for every nonpolar compact $K\subset\C$.
+\item \emph{Polynomial bounds in $\C$} are known only for the unit disk: Calvi--Phung \cite{CP}, Chkifa \cite{Ch}, and Ouna\"ies \cite{Ou} (a sharp bound confirming the Calvi--Phung conjecture).
+\item \emph{Real line, improved.} Pouchol \cite{Po} (2026) lowers the Key Lemma exponent from $9/8$ to $\gamma^\star\approx0.6304$ and localizes the separation argument, obtaining $\Lambda_n=O(n^{1+\gamma^\star})$ for finite unions of intervals (previously $O(n^{13/4})$). He also proves, for every nonpolar compact $K\subset\C$, $\limsup_{n\to\infty}\Lambda_n\sqrt{W_n(K)/n}\ge1/\sqrt2$, where $W_n(K)$ is the Chebyshev--Widom factor.
+\item \emph{What remains.} Polynomial growth of $\Lambda_n$ for (uniformly perfect) compact sets $K\subset\C$ other than the disk, and a complex substitute for the Key Lemma.
+\item \emph{Most recent confirmation of openness.} Pouchol \cite{Po}: ``since our approach is grounded in the estimate \dots\ of [AN] which crucially requires $K\subset\R$, an extension to more general regular compact sets $K\subset\C$ requires significantly new ideas.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{AN} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), 105699; arXiv:2111.04607.
+\bibitem{To} V.~Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J.\ Approx.\ Theory \textbf{287} (2023), 105863.
+\bibitem{CP} J.-P.~Calvi, V.~M.~Phung, \emph{On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation}, J.\ Approx.\ Theory \textbf{163} (2011), 608--622.
+\bibitem{Ch} A.~Chkifa, \emph{New bounds on the Lebesgue constants of Leja sequences on the unit disc and their projections $\Re$-Leja sequences}, arXiv:1503.01731 (2015).
+\bibitem{Ou} M.~Ouna\"ies, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, arXiv:1607.02006 (2016).
+\bibitem{Po} C.~Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, arXiv:2607.01836 (2026).
+\end{thebibliography}
+\end{document}

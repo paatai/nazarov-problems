@@ -58,3 +58,8 @@ $\sum T_n\approx\sum\alpha_n/L<\infty$, so $x$ reaches $0$ at finite $t'$. Energ
   NZ smoothing (flagged by literature role; not pursued yet).
 - 2026-12-05 23:20 PT — B1 **[proved — verified]**: hostile audit VALID + blind reconstruction (level 1) VALID (see AUDIT.md).
   Next: paper under `paper/backward-uniqueness/`.
+- 2026-12-05 23:55 PT — constructor B (alt) [claimed, audit pending] (`constructor_B.md`): independent counterexample with A = multiplication
+  by s on L²(0,1) (moving bump in log s; δ=γ/16, t′=256/(eγ²)); variants: compact diagonal A (Thm 4.3) and the indefinite kinetic
+  operator ξ₁/⟨ξ⟩ (Cor 4.1); positive results: A ≤ 0 ⇒ backward uniqueness (Prop 4.2); A ≥ 0 with G linear or C² gradient ⇒ backward
+  uniqueness (settles B4); Q2 for A ≥ 0 reduces to one lemma on a linear equation with C¹ non-self-adjoint coupling, which fails for
+  Hölder couplings of exponent < 1 (Prop 5.5). Hostile audit (all claims) + blind reconstruction (C1 indefinite A, C2, C3) launched.

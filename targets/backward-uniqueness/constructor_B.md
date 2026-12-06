@@ -21,7 +21,7 @@ Every pair of times, including far-apart pairs and the pair involving the end po
 | T4.3 | Compact version: $A=\mathrm{diag}(e^{-nh_0})$ on $\ell^2$ with explicit $h_0=h_0(\gamma)$; the solution is a wave packet over $\gtrsim 2\delta/h_0$ modes. | [proved] |
 | P5.1 | (Q2/B3) The curve of T1 cannot be realised by any $\mathcal G$ that is Fréchet differentiable at $0$. | [proved] |
 | P5.2 | (Q2) $A\ge0$, $\mathcal G=L$ linear, $\|L\|<1$: backward uniqueness HOLDS (analytic semigroup). | [proved mod cited] |
-| P5.3 | (Q2) $A\ge0$, $\mathcal G\in C^2$ with $D\mathcal G(z)$ self-adjoint $\forall z$, $\sup\|D\mathcal G\|<1$: backward uniqueness HOLDS among $C^1$ solutions, hence among $L^\infty$ solutions when $\mathcal G$ is as in the paper's main theorem. | [proved] |
+| P5.3 | (Q2; NOTE B4) $A\ge0$, $\mathcal G\in C^2$ with $D\mathcal G(z)$ self-adjoint $\forall z$, $\sup\|D\mathcal G\|<1$: backward uniqueness HOLDS among $C^1$ solutions, hence among $L^\infty$ solutions when $\mathcal G$ is as in the paper's main theorem. | [proved] |
 | R5.4 | (Q2, $A\ge0$) Reduction of Q2 to an explicit missing lemma ML (nonautonomous, non-symmetric, $C^1$-in-time coefficient). | [proved] reduction; ML [open] |
 | P5.5 | (Q2) ML is sharp on the Hölder scale: it FAILS for rank-one couplings $P\in C^\beta$, any $\beta<1$, with $P\to0$ at extinction (modulated wave). | [proved] |
 
@@ -353,8 +353,8 @@ $\frac{d}{dt}\|y-z\|^2=-2\mathrm{Re}\,k(y-z,y-z)\le0$, so $y(t)=e^{-(t-a)K}y(a)$
 $\zeta\mapsto e^{-\zeta K}y(a)$ vanishes on $[t'-a,\infty)$, hence on the whole sector. So $y(a)=\lim_{\zeta\downarrow0}e^{-\zeta K}y(a)=0$. As $a\in(0,t')$ was arbitrary,
 $A^{1/2}x=0$ a.e., and $x=0$ a.e. $\square$
 
-So, for $A\ge0$, every counterexample needs a genuinely nonlinear (equivalently, time-dependent) coupling. The Lipschitz counterexample is a linear
-equation with a *time-irregular* coefficient (§5.4).
+So, for $A\ge0$, every counterexample needs a genuinely nonlinear (equivalently, time-dependent) coupling. Along a counterexample, $e$ solves a linear
+equation with a time-dependent coefficient whose regularity must break down at the extinction time (§5.3–5.4).
 
 ### 5.3 Gradient-type smooth $\mathcal G$ and $A\ge0$: backward uniqueness holds
 
@@ -436,6 +436,9 @@ $\|dP/d\ell\|\le C_P:=3.7C_1+C_2$ for all $\ell\le-1$, and $P\in C^1([0,t'))$.
 So $P\in C^\beta([0,\infty);\mathcal L(\mathbb H))$. $\square$
 (Numerically, for $\kappa=\frac13$, i.e. $\beta=\frac12$, and $\gamma=1$, the quotient $\|P(t)-P(s)\|/|t-s|^{1/2}$ has the same maximum $0.126$ at every scale
 $\ell\in[-45,-2]$, attained at $|\ell(t)-\ell(s)|\approx\delta/2$; with exponent $0.6$ it grows without bound as $\ell\to-\infty$ [numerical, `check_modulated.py`].)
+Context: the NOTE ledger (literature role) cites Miller's parabolic examples (LNM 316, 1973; ARMA 54, 1974), which give a linear time-dependent
+version $(Ax)'=-x-M(t)x$ of non-uniqueness. Proposition 5.5 is of the same type, set in ML's framework with an explicit Hölder exponent and
+$\|P\|\le\gamma/4$. I have not checked how its regularity class compares with Miller's coefficients.
 
 Status of ML:
 * true for self-adjoint $P$ (5.3′, even with $\int\|P'\|<\infty$ only);
@@ -446,8 +449,8 @@ Status of ML:
 
 So the whole difficulty of Q2 for $A\ge0$ is a time-regular, non-self-adjoint coupling, and on the Hölder scale the borderline is exactly the
 Lipschitz regularity of $P$ at the extinction time that NZ Thm 1.3 provides. **Question for the coordinator** [open]: does ML hold for $P$ of bounded
-variation? This is what Q2 needs, and it is true for self-adjoint $P$. The couplings of T1 and Proposition 5.5 have infinite variation: numerically
-$\|dP/d\ell\|\asymp1$ on $\ell\in(-\infty,-1]$.
+variation? A positive answer would settle Q2 for $A\ge0$ (as $C^1\subset BV$), and it is true for self-adjoint $P$. The couplings of T1 and Proposition 5.5
+have infinite variation: numerically $\|P(\ell)-P(\ell-\delta/2)\|\asymp\delta$ uniformly in $\ell$, so $\int\|dP/d\ell\|\,d\ell=\infty$ [numerical].
 *For ML* [heuristic]: near $b$ the solution lives on time scales $\to0$ while $P$ varies on scale $O(1)$, so the coefficient is effectively frozen at $P(b)$, where
 5.2 applies.
 *Difficulty* [heuristic]: the skew part of $A^{-1/2}P(t)A^{-1/2}$ is of the same order as the principal part (form-bounded with relative bound
@@ -504,6 +507,8 @@ Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
   the same with $A$ compact ($\mathrm{diag}(e^{-nh_0})$). Corollary 4.1 [proved]: the same for the kinetic multiplication operator.
 * P4.2 [proved]: $A\le0$ gives backward uniqueness for $\mathrm{Lip}<1$.
 * **B2** — §5.5 table [proved items as tagged]; P5.1 [proved]: our $\mathcal G$ is necessarily non-differentiable at $0$.
+* **B4** (NOTE §7, "Lions–Malgrange + NZ smoothing") — settled by P5.3 [proved]: for $A\ge0$ injective and $\mathcal G$ as in NZ Thm 1.3 with self-adjoint
+  $D\mathcal G$, backward uniqueness holds.
 * **Q2 partial** — P5.2 [proved mod cited Kato/Lions]: linear $\mathcal G$ with $A\ge0$ gives BU. P5.3 [proved]: $C^2$ gradient $\mathcal G$ with $A\ge0$ gives BU. R5.4
   [proved]: Q2($A\ge0$) $\Leftarrow$ ML. ML [open]. P5.5 [proved]: ML fails for $C^\beta$ couplings, $\beta<1$, so Lipschitz regularity of the coupling at
   the extinction time is exactly what remains. Question: ML for BV couplings [open].
@@ -511,7 +516,8 @@ Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
   differentiable at $0$, and (b) a $C^1$ extension.
 * Lacunary-spectrum backward uniqueness [heuristic/open].
 * Numerics in §6 [numerical].
-* [failed]: none. The first attempt to find a *linear* counterexample with $A\ge0$ via a Fourier-multiplier $L_\infty$ was abandoned; it is ruled out by P5.2.
+* [failed]: none. An explicit closed-form $\mathcal G$ "acting as a shift" was not attempted: by P5.1, any realisation of the T1 curve is non-differentiable
+  at $0$, so Kirszbraun was used instead.
 
 ## 8. Pointers for the hostile auditor / blind reconstructor
 
@@ -519,7 +525,7 @@ Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
    point $\tau_2=\infty$.
 2. **Formula (3.2)** for $Ug$, and the factor $\mu/\delta=\delta$ in $g$. The equation was also checked numerically in the original variables.
 3. **Regularity at $t'$** (§3.2): uses $1/\mu>1$ and $\mu<1$; the definition of $g$ for $t\ge t'$ must be $0$, which is consistent with $g=Ax'+x$.
-4. **Constants:** Lemma 3.4 (three ranges) and Lemma 3.5 (exact integrals) give $\delta M\le0.45\gamma<\gamma/\sqrt3$ and $\delta\|\tilde\Gamma\|<0.13\gamma<\gamma\|\psi\|$.
+4. **Constants:** Lemma 3.4 (four ranges of $c$) and Lemma 3.5 (exact integrals) give $\delta M\le0.45\gamma<\gamma/\sqrt3$ and $\delta\|\tilde\Gamma\|<0.13\gamma<\gamma\|\psi\|$.
 5. **Kirszbraun–Valentine** is used only for a subset of a Hilbert space into itself; well-definedness on the image follows from (c) itself.
 6. **P5.1:** complexification, the Bochner-integral identity $T_\ell(\varphi*f)=\int\varphi(c)T_{\ell+c}f\,dc$, and $\hat\Gamma(2\pi/\delta)\ne0$.
 7. **P5.2:** check that the cited statements (K1, K2, L1, L2) are used with their exact hypotheses (closed sectorial densely defined form; coercive bounded form

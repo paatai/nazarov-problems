@@ -1,0 +1,76 @@
+% Nazarov problem collection -- N157
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cF}{\mathcal{F}}
+
+\title{N157. Radial $L^p$ multiplier characterization for all $d\ge2$ and $1<p<2d/(d+1)$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), no.~1, 55--92; arXiv:0902.0943, DOI 10.1007/s11511-011-0059-x \cite{HNS}. Location: \S1 ``Statement of results'', the paragraph after Theorem~1.1 (p.~2) and the remark after Theorem~1.2 (p.~3) of arXiv v2.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We have no reason to believe that the range for $p$ in Theorem 1.1 is even close to the optimal one. It is conceivable that the characterization holds in low dimensions or even in the optimal range $p<\frac{2d}{d+1}$, but proving that will certainly require new ideas.
+\end{quote}
+\begin{quote}
+A downside of our method is, of course, that it currently does not yield $L^p$ results in two and three dimensions.
+\end{quote}
+\hfill --- \cite[\S1, pp.~2--3]{HNS}
+
+\subsection*{Precise restatement}
+For a bounded radial function $m$ on $\R^d$ let $T_mf=\cF^{-1}[m\widehat f]$. \emph{Theorem 1.1 of} \cite{HNS}: if $d\ge4$, $1<p<p_d:=\frac{2d-2}{d+1}$, $m$ is radial and $\eta$ is a fixed Schwartz function, $\eta\not\equiv0$, then
+\[
+\|T_m\|_{L^p\to L^p}\asymp\sup_{t>0}t^{d/p}\,\|T_m[\eta(t\cdot)]\|_{L^p},
+\]
+equivalently $T_m$ is bounded on $L^p$ iff $\sup_{t>0}\|\cF^{-1}[m(t\cdot)\widehat\eta]\|_p<\infty$. In particular, if $m$ is compactly supported away from the origin, $T_m$ is bounded on $L^p(\R^d)$ iff the radial kernel $\widehat m$ belongs to $L^p(\R^d)$; and in this range $L^p$ boundedness is equivalent to $L^p_{\rm rad}$ boundedness.
+
+\begin{question*}
+Does the same characterization hold for every $d\ge2$ and every $1<p<\frac{2d}{d+1}$? In particular, for radial $m$ supported in $\{1/2<|\xi|<2\}$, is $T_m$ bounded on $L^p(\R^d)$ iff $\widehat m\in L^p(\R^d)$, for all $d\ge2$ and $1<p<\frac{2d}{d+1}$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{The source} \cite{HNS}: $d\ge4$ and $1<p<\frac{2d-2}{d+1}$ (Theorem 1.1). For radial functions, the characterization of $L^p_{\rm rad}$ boundedness is due to Garrig\'os--Seeger \cite{GS}.
+\item \emph{Cladek} \cite{Cl}: in $\R^4$, for radial $m$ supported in $\{1/2<|\xi|<2\}$, $T_m$ is bounded on $L^p$ iff $\widehat m\in L^p$, for $1<p<\frac{36}{29}$ (HNS: $p<\frac65$). In $\R^3$: $\widehat m\in L^p$ implies that $T_m$ is of restricted strong type $(p,p)$, i.e.\ $\|\widehat m*f\|_p\lesssim\|\widehat m\|_p\|f\|_{L^{p,1}}$, for $1<p<\frac{13}{12}$. Her method uses the size of multiple intersections of annuli; she states the full question as the ``Radial Fourier Multiplier Conjecture'' (Conjecture~1.2) and notes that it implies the Bochner--Riesz conjecture.
+\item \emph{Related versions in the HNS range:} J.~Kim \cite{Ki1,Ki2,Ki3} (quasiradial multipliers, maximal operators, spectral multipliers on compact manifolds); Denson \cite{De} (multipliers for spherical harmonic expansions on $S^d$, range $\frac1{d-1}<|\frac1p-\frac12|<\frac12$).
+\item An unrefereed 2026 preprint claiming Sogge's local smoothing conjecture in all dimensions (see problem N158) claims the Bochner--Riesz conjecture as a consequence; that is only a special case of the present question, and the preprint cites \cite{HNS} as the only lossless result.
+\item \emph{What remains.} $d=2$ (only the $L^p_{\rm rad}$ characterization \cite{GS} and Hardy-space results of \cite{HNS} are known) and $d=3$ (only Cladek's restricted strong type for $p<\frac{13}{12}$); for $d\ge5$ the range $\frac{2d-2}{d+1}\le p<\frac{2d}{d+1}$; for $d=4$ the range $\frac{36}{29}\le p<\frac85$ for compactly supported $m$ (and $\frac65\le p<\frac85$ in general).
+\item \emph{Most recent confirmation of openness.} Seeger's Problem~10 in \cite{GOPSS} (2017): the key inequality ``holds in dimensions $d>(p+2)/(2-p)$. This gives a known nontrivial range of $p$ in dimensions $d>3$.'' Gan--He--Li--Wu \cite{GHLW} (2025): ``It is open whether there are local smoothing estimates at the endpoint $\sigma=\frac1p$ for dimensions $n=2,3$.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{HNS} Y.~Heo, F.~Nazarov, A.~Seeger, \emph{Radial Fourier multipliers in high dimensions}, Acta Math.\ \textbf{206} (2011), 55--92; arXiv:0902.0943.
+\bibitem{GS} G.~Garrig\'os, A.~Seeger, \emph{Characterizations of Hankel multipliers}, Math.\ Ann.\ \textbf{342} (2008), 31--68.
+\bibitem{Cl} L.~Cladek, \emph{Radial Fourier multipliers in $\R^3$ and $\R^4$}, Anal.\ PDE \textbf{11} (2018), 467--498; arXiv:1610.03201.
+\bibitem{Ki1} J.~Kim, \emph{Endpoint bounds for quasiradial Fourier multipliers}, Ann.\ Mat.\ Pura Appl.\ (2017); arXiv:1511.00019.
+\bibitem{Ki2} J.~Kim, \emph{A characterization of maximal operators associated with radial Fourier multipliers}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{145} (2017), 1077--1085; arXiv:1501.07669.
+\bibitem{Ki3} J.~Kim, \emph{Endpoint bounds for a class of spectral multipliers on compact manifolds}, Indiana Univ.\ Math.\ J.\ \textbf{67} (2018), 937--969; arXiv:1602.05978.
+\bibitem{De} J.~Denson, \emph{Multipliers for spherical harmonic expansions}, arXiv:2410.23505 (2024).
+\bibitem{GOPSS} L.~Grafakos, D.~Oliveira e Silva, M.~Pramanik, A.~Seeger, B.~Stovall, \emph{Some problems in harmonic analysis}, arXiv:1701.06637 (2017), Problem~10 (A.~Seeger).
+\bibitem{GHLW} S.~Gan, D.~He, X.~Li, S.~Wu, \emph{On local smoothing estimates for wave equations}, arXiv:2502.05973 (2025).
+\end{thebibliography}
+\end{document}

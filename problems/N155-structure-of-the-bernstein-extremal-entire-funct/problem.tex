@@ -1,0 +1,83 @@
+% Nazarov problem collection -- N155
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N155. Structure of the Bernstein extremal entire function (Conjecture 7.1 of Nazarov--Peherstorfer--Volberg--Yuditskii)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), no.~1, 23--39; arXiv:0903.3652, DOI 10.1007/s00365-008-9007-1 \cite{NPVY}. Location: \S7 ``Appendix 1'', Conjecture~7.1 with equations (7.1) and (7.6)--(7.7), p.~13 of the arXiv version; announced at the end of \S1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Conjecture 7.1.} For the Bernstein Problem, $a=0$, we conjecture that the extremal entire function $F$ is of the form (7.1), where $\phi$ is the conformal map of the upper half plane onto the region in the upper half plane above the curve
+\[
+\gamma=\{u+iv=\phi(x):\ x\in\R\}
+\]
+such that
+\begin{equation}\tag{7.6}
+L\sin v(x)\sinh u(x)=x,\quad x\in\R
+\end{equation}
+and normalized by $\phi(0)=0$, $\phi(z)\sim z$, $z\to\infty$.
+\end{quote}
+\hfill --- \cite[\S7, Conjecture 7.1]{NPVY}, where (7.1) reads $F(z)=z^p+(-1)^{[\frac p2]}E\cos\phi(z)$.
+
+\noindent From the introduction:
+\begin{quote}
+Note, that up to the last step in this problem, we can follow the same program in the most intriguing case $a=0$. However, on the contrary to the linear equation appearing in the considered case $a>0$, [\dots] we get a kind of quadratic equation (7.5) involving an unknown function, its Hilbert transform and an independent variable. The trigonometric form (7.7) might be preferable for the equation. But, in any case, at the moment we are unable to find a way to get its explicit solution and for this reason we do not discuss this subject in the main part of the paper and just formulate corresponding conjecture in Appendix 1.
+\end{quote}
+\hfill --- \cite[\S1]{NPVY}
+
+\subsection*{Precise restatement}
+Let $p>0$ not be an even integer, and let $E_n(p)$ be the error of best uniform approximation of $|x|^p$ on $[-1,1]$ by polynomials of degree at most $n$. By Bernstein \cite{Bern1,Bern2}, $\mu(p)=\lim_{n\to\infty}n^pE_n(p)$ exists, is positive, and equals the error of best uniform approximation of $|x|^p$ on $\R$ by entire functions of exponential type $1$; the best approximant $F$ is the ``extremal entire function'' of the Bernstein problem (the case $a=0$ of the two-interval problem on $[-1,-a]\cup[a,1]$ treated in \cite{NPVY}).
+
+\begin{conjecture*}[NPVY]
+$F(z)=z^p+(-1)^{[p/2]}E\cos\phi(z)$ with $E=\mu(p)$, where $\phi$ maps the upper half-plane conformally onto the region above a curve $\gamma=\{u(x)+iv(x):x\in\R\}$ that satisfies $L\sin v(x)\sinh u(x)=x$ for a constant $L$, with $\phi(0)=0$ and $\phi(z)\sim z$ as $z\to\infty$. Writing $\rho=\pi-v$ and $u=\tilde\rho+x$, where $\tilde\rho$ is the (Hilbert-type) conjugate of $\rho$ determined by $\frac1\pi\int_0^\infty\frac{\rho\,dx}{x-z}=-\tilde\rho+i\rho$, the curve equation becomes
+\[
+L\sin\rho(x)\,\sinh\bigl(\tilde\rho(x)+x\bigr)=x\qquad(7.7).
+\]
+\end{conjecture*}
+The problem is to prove (or disprove) this structure, ideally with an explicit description of $\phi$ (equivalently of the solution $\rho$ of the nonlinear equation (7.7)).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Bernstein} \cite{Bern1,Bern2}: existence of $\mu(p)$ and of the extremal entire function $F$.
+\item \emph{The case $a>0$} \cite[Thms.~3.1 and 4.1]{NPVY}: the analogous representation leads to a \emph{linear} equation, solved explicitly; it gives $\lim_{m\to\infty}\bigl(\frac{1+a}{1-a}\bigr)^{m+1}m^{\frac p2+1}E_{2m}(p,a)=a^{\frac p2-1}\frac{(1+a)^2}{2|\Gamma(-\frac p2)|}$. For $a=0$ the corresponding equation (7.5) is quadratic in the unknown function and its Hilbert transform, and contains the unknown constant $L$.
+\item \emph{Comb functions.} Eremenko--Yuditskii \cite{EY} represent extremal functions of this kind through comb (MacLane-class) conformal maps; such maps in general have no simple closed form.
+\item \emph{Limit theorems.} Ganzburg \cite{Ga21} and Gorbachev \cite{Go26} prove limit and existence theorems of Bernstein type for related (weighted, complex-exponent) problems; these are not structure results.
+\item \emph{Most recent confirmation of openness.} Lubinsky's survey \cite{Lu17} poses ``Problem 2.2. Give an explicit description of the function $H^*_\alpha$'' (the extremal entire function), referring to the comb-function approach. No statement from 2023--2026 and no claim of a solution was found; no paper proves or refutes Conjecture~7.1 (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NPVY} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\operatorname{sgn}(x)$ on two symmetric intervals}, Constr.\ Approx.\ \textbf{29} (2009), 23--39; arXiv:0903.3652.
+\bibitem{Bern1} S.~Bernstein, \emph{Sur la meilleure approximation de $|x|$ par des polynomes des degr\'es donn\'es}, Acta Math.\ \textbf{37} (1914), 1--57.
+\bibitem{Bern2} S.~Bernstein, \emph{On the best approximation of $|x|^p$ by polynomials of very high degree}, Izv.\ Akad.\ Nauk SSSR (1938), 169--180.
+\bibitem{EY} A.~Eremenko, P.~Yuditskii, \emph{Comb functions}, Contemp.\ Math.\ \textbf{578} (2012), 99--118; arXiv:1109.1464.
+\bibitem{Ga21} M.~I.~Ganzburg, \emph{Asymptotic behaviour of the error of polynomial approximation of functions like $|x|^{\alpha+i\beta}$}, Comput.\ Methods Funct.\ Theory \textbf{21} (2021), 73--94; arXiv:2103.09376.
+\bibitem{Go26} D.~V.~Gorbachev, \emph{A Bernstein--Ganzburg limit theorem for best weighted approximation}, arXiv:2607.02669 (2026).
+\bibitem{Lu17} D.~S.~Lubinsky, \emph{Scaling limits of polynomials and entire functions of exponential type}, in: Approximation Theory XV (San Antonio 2016), Springer Proc.\ Math.\ Stat.\ \textbf{201}, Springer, 2017.
+\end{thebibliography}
+\end{document}

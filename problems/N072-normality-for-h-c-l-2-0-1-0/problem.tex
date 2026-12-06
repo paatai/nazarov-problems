@@ -1,0 +1,102 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N072. Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} (1) F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited},
+Int.\ Math.\ Res.\ Not.\ IMRN 2011, no.~24, 5720--5759; arXiv:1003.4251; DOI 10.1093/imrn/rnr007~\cite{NS11}, Section~1.4
+``Few questions'', second sentence (p.~4 of the arXiv v1 PDF).
+(2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
+Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.3.3 ``Comments and questions''
+(p.~6 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Also, we believe that the assertion of Theorem~1.2 can be extended to functions $h\in C^{\alpha}\cap L^2_0$ with $-1<\alpha<0$
+but our current techniques seem insufficient to handle this case properly.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1.4]{NS11}; the same sentence appears in \cite[Section~1.3.3]{NS10}.
+
+\noindent Theorem~1.2 of~\cite{NS11} reads: ``Suppose that $h\in C^\alpha_0$ with some $\alpha>0$, and that for some
+$\epsilon>0$ and each sufficiently big $R$, we have $\sigma(R,h)>R^{-\alpha+\epsilon}$. Then the linear statistics $n(R,h)$
+have asymptotically normal fluctuations.'' In \cite[Theorem~1.2]{NS10} the same statement is given for $\alpha\ge0$, where $C^0_0$
+is the class of bounded compactly supported measurable functions.
+
+\subsection*{Precise restatement}
+Let $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian),
+$\mathcal{Z}_F$ its zero set, $n(R,h)=\sum_{a\in\mathcal{Z}_F}h(a/R)$ and $\sigma(R,h)^2=\operatorname{Var}n(R,h)$, which are
+defined for real $h\in(L^1\cap L^2)(\R^2)$. For $-1<\alpha<0$, $C^\alpha$ is not defined in the source; the natural reading is
+the H\"older--Zygmund space of negative order $\alpha$ (the Besov space $B^\alpha_{\infty,\infty}(\R^2)$), and $L^2_0$ the
+compactly supported $L^2$-functions. A typical example in this reading is $|x|^\alpha\psi(x)$ with $\psi$ a smooth cut-off;
+it lies in $L^2$ exactly when $\alpha>-1$.
+
+\begin{conjecture*}[Nazarov--Sodin]
+Let $-1<\alpha<0$ and let $h\in C^\alpha\cap L^2_0$ be real-valued. If $\sigma(R,h)>R^{-\alpha+\epsilon}$ for some $\epsilon>0$ and
+all sufficiently large $R$, then $(n(R,h)-\E n(R,h))/\sigma(R,h)$ converges in distribution to the standard Gaussian law.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Positive smoothness} \cite[Theorem~1.2]{NS11}: the statement holds for $h\in C^\alpha_0$, $\alpha>0$. The proof
+  approximates $n(R,h)$ by a sum of many independent random variables (Bernstein's method) after separating high and low
+  frequencies of $h$, using the almost independence of the GEF at large distances.
+\item \emph{Bounded test functions} ($\alpha=0$): if $h$ is bounded, compactly supported, and $\sigma(R,h)$ grows at least as a
+  positive power of $R$, the fluctuations are asymptotically normal (Nazarov--Sodin~\cite{NS12}, via strong clustering of the
+  correlation functions of the zeros; stated as the case $\alpha=0$ of \cite[Theorem~1.2]{NS10}).
+\item \emph{Variance} \cite[Theorem~1.1]{NS11}: the exact formula
+  $\sigma(R,h)^2=R^2\int|\widehat h(\lambda)|^2M(R^{-1}\lambda)\,dA(\lambda)$, $M(\lambda)\simeq\min(|\lambda|^4,1)$, holds for
+  every $h\in L^1\cap L^2$, so it covers the class in question.
+\item \emph{Negative smoothness: nothing is known.} No paper treats unbounded test functions of negative smoothness for the
+  zeros of the GEF. The general CLT of Krishnapur--Yogeshwaran \cite[Theorem~4.5]{KY26} for H\"older statistics of stationary
+  point processes covers only $\alpha\in[0,1]$, with a power-gain variance assumption.
+\item \emph{What remains:} the whole range $-1<\alpha<0$. According to the project's openness check, the main difficulty is that
+  the clustering method of~\cite{NS12} uses $\|h\|_\infty$, which is infinite here.
+\item \emph{Most recent confirmation of openness:} the ICM survey (2010), which repeats the sentence above; no later statement
+  was found, and~\cite{KY26} (2026) implicitly confirms it by treating only $\alpha\ge0$ (OpenAlex screening of the works
+  citing~\cite{NS11} and~\cite{NS10}, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and
+central limit theorems}, Indian J.\ Pure Appl.\ Math.\ (2026); DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NS11} F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int.\
+Math.\ Res.\ Not.\ IMRN 2011, no.~24, 5720--5759; arXiv:1003.4251.
+\bibitem{NS12} F.~Nazarov and M.~Sodin, \emph{Correlation functions for random complex zeroes: strong clustering and local
+universality}, Comm.\ Math.\ Phys.\ \textbf{310} (2012), 75--98; arXiv:1005.4113.
+\end{thebibliography}
+\end{document}

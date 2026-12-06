@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N204. Improved Beckner inequalities on the Hamming cube for $p\in(1,2)\setminus\{3/2\}$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: functional inequalities on the discrete cube; Bellman functions and duality).\\
+\textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076; DOI 10.1016/j.crma.2017.09.013 (no arXiv version; it announces results of arXiv:1706.01930) \cite{INV}. Section~4 ``Questions'', first paragraph, p.~1075.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In [6], we improved the Beckner inequality, not only for $p = 3/2$, but for all exponents $p \in (1, 2)$. However, we managed to do this not on the Hamming cube, but only in the situation when all $\mathbb{E}_n$ averages are understood as integrals with respect to the Gaussian measure $\gamma_n$ on $\mathbb{R}^n$. In other words, in [6] we treated the continuous case of the improved Beckner inequalities. We still do not know how to extend this to the discrete case of functions on the Hamming cube (except for the special case of $p = 3/2$, where formula (16) saves the day).
+\end{quote}
+\noindent --- \cite[Section~4, p.~1075]{INV}; [6] $=$ \cite{IV17}. Formula (16) is the identity, for $x\in\R$, $y\ge0$,
+\[
+\tfrac{1}{\sqrt2}\bigl(2x-\sqrt{x^2+y^2}\bigr)\sqrt{\sqrt{x^2+y^2}+x}=\min_{q\le0}\sup_{p\ge0}\Bigl(px+qy-\tfrac{4}{27}(p^3-3pq^2)\Bigr).
+\]
+
+\subsection*{Precise restatement}
+On $\{-1,1\}^n$ let $\E_nf=2^{-n}\sum_xf(x)$ and $|\nabla f|^2(x)=\sum_{y\sim x}\bigl(\frac{f(x)-f(y)}{2}\bigr)^2$, the sum running over the $n$ neighbours of $x$. The source's mechanism is its Theorems~1.3--1.4: if $M(x,y)$ satisfies the two-point inequality
+\[
+M(x,\|y\|)\ge\tfrac12\Bigl[M\bigl(x+a,\sqrt{a^2+\|y+b\|^2}\bigr)+M\bigl(x-a,\sqrt{a^2+\|y-b\|^2}\bigr)\Bigr]\tag{8}
+\]
+for all $x,a\in\R$ with $x\pm a$ in a convex set $J$, all $y,b\in\R^N$ and all $N\ge1$, then $\E_nM(f,|\nabla f|)\le M(\E_nf,0)$ for every $n$ and every $f:\{-1,1\}^n\to J$. Functions satisfying (8) arise as duals $M(x,y)=\min_{q\le0}\sup_p(px+qy+U(p,|q|))$ of martingale Bellman functions $U$ satisfying $2U(p,|q|)\ge U(p+a,\sqrt{q^2+a^2})+U(p-a,\sqrt{q^2+a^2})$ (Theorem~2.3).
+\begin{itemize}
+\item For $p=3/2$ (Theorem~1.2): $M(x,y)=\operatorname{Re}(x+iy)^{3/2}$, the left side of (16), satisfies (8). Since $x^{3/2}-\frac38x^{-1/2}y^2\le M(x,y)$ for $x\ge0$, this improves Beckner's inequality $\E_nf^{3/2}-(\E_nf)^{3/2}\le\frac38\E_n(f^{-1/2}|\nabla f|^2)$ for $f\ge0$.
+\item In Gauss space, Ivanisvili--Volberg \cite{IV17} proved for every $p\in(1,2)$ an improved Beckner inequality $\int M_p(f,|\nabla f|)\,d\gamma_n\le M_p(\int f\,d\gamma_n,0)$, with an explicit majorant $M_p$ built from Hermite functions. Here Beckner-type inequalities bound $\E f^p-(\E f)^p$ by a multiple of $\E(f^{p-2}|\nabla f|^2)$.
+\end{itemize}
+
+\begin{question*}
+For $p\in(1,2)\setminus\{3/2\}$, does the improved Beckner inequality $\E_nM_p(f,|\nabla f|)\le M_p(\E_nf,0)$ hold on $\{-1,1\}^n$ for all $n$ and all admissible $f$? A sufficient condition is that $M_p$ satisfy (8).
+\end{question*}
+\noindent The question becomes fully precise once the Gaussian majorant $M_p$ of \cite{IV17} is fixed.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{On the cube only $p=3/2$ is known.} \cite[Theorem~1.2]{INV}, via the cubic $U(p,q)=-\frac{4}{27}(p^3-3pq^2)$, for which the Bellman inequality is an identity. The first proof was a computer-assisted verification of (8), by Ivanisvili--Volberg \cite{IV32}.
+\item \textbf{Gauss space.} All $p\in(1,2)$ \cite{IV17}. Y.~Hariya \cite{Har} (Apr 2026) gives a different, stochastic improvement of Beckner's inequality for $4/3\le p<2$, again only in Gauss space and with no discrete statement.
+\item \textbf{Most recent confirmation of openness.} No later paper restates the cube question. Among the works citing \cite{INV}, \cite{INV18}, \cite{IV17} and \cite{IV32} (checked December 2026), none treats another exponent on the cube.
+\item \textbf{What remains open.} Every $p\in(1,2)\setminus\{3/2\}$ on the cube. The difficulty is a two-point inequality for a transcendental special function: at $p=3/2$ the dual Bellman function is a harmonic cubic polynomial, and nothing analogous is available for other $p$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076.
+\bibitem{IV17} P.~Ivanisvili, A.~Volberg, \emph{Improving Beckner's bound via Hermite functions}, Anal.\ PDE \textbf{10} (2017), no.~4, 929--942.
+\bibitem{IV32} P.~Ivanisvili, A.~Volberg, \emph{Poincar\'e inequality $3/2$ on the Hamming cube}, Rev.\ Mat.\ Iberoam.\ \textbf{36} (2020), no.~1, 79--97; arXiv:1608.04021.
+\bibitem{INV18} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1; arXiv:1706.01930.
+\bibitem{Har} Y.~Hariya, \emph{Stochastic analysis of Beckner's and related functional inequalities}, arXiv:2604.12462 (2026).
+\end{thebibliography}
+\end{document}

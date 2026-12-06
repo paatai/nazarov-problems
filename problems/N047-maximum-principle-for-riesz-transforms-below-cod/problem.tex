@@ -1,0 +1,90 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N047. Maximum principle for Riesz transforms below codimension 1}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} (four formulations)
+(1) V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces (A Tribute to Victor Havin), Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, Cham, 2018, 257--266, DOI~10.1007/978-3-319-59078-3\_12; arXiv:1701.04500; Abstract and \S1, Conjecture~1.1 and pp.~1--2 \cite{EN18}.
+(2) F.~Nazarov, X.~Tolsa, A.~Volberg, Acta Math.\ \textbf{213} (2014), 237--321, DOI~10.1007/s11511-014-0120-7; arXiv:1212.5229; Introduction, p.~3 \cite{NToV14}.
+(3) B.~Jaye, F.~Nazarov, A.~Volberg, St.~Petersburg Math.~J.\ \textbf{24} (2013), 903--938, DOI~10.1090/S1061-0022-2013-01272-6; arXiv:1204.2135; Introduction, p.~3 (with Proposition~6.8) \cite{JNV13}.
+(4) Attribution: B.~Jaye (joint work with F.~Nazarov), talk abstract \emph{Reflectionless measures and the $s$-Riesz transform}, Oberwolfach Report 34/2017, Question \cite{Jay17}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We consider the following well-known conjecture.
+
+\textbf{Conjecture 1.1.} \emph{Let $\mu$ be a nonnegative finite Borel measure with compact support and continuous density with respect to the Lebesgue measure in $\R^d$. There is a constant $C$ such that}
+\[ \sup_{x\in\R^d}|R^s\mu(x)|\le C\sup_{x\in\operatorname{supp}\mu}|R^s\mu(x)|. \]
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~1]{EN18}; the abstract adds: ``This relation was known for $d-1\le s<d$, and is still an open problem in the general case.''
+\begin{quote}
+However, in another part of the argument we will make use of a certain maximum principle for the Riesz transform with $s\geq d-1$ (see Proposition [6.8]), and we do not know if some analogue of this result is available for $s<d-1$.
+\end{quote}
+\noindent\hfill --- \cite[p.~3]{JNV13}
+\begin{quote}
+\textbf{Question.} Fix $s\in(1,d-1)$, and set $K(x)=\frac{x}{|x|^{s+1}}$ to be the s-Riesz kernel. Is there a constant $C>0$ such that whenever $f$ is a non-negative smooth function with compact support, $\max_{\R^d}|K*f|\le C\max_{\text{Support of }f}|K*f|$. The answer to this question is `yes' in the range $s\in(0,1)\cup[d-1,d)$. The answer is `no' in general if one drops the assumption that the function f is non-negative.
+\end{quote}
+\noindent\hfill --- \cite{Jay17}
+\noindent See also \cite[p.~3]{NToV14}: ``\dots the reliance of the [ENV] scheme on a certain maximum principle, of which no analogue is known in codimensions higher than $1$'' (quoted in full in problem N046).
+
+\subsection*{Precise restatement}
+Let $d\ge3$ and $0<s<d$, and for a finite positive Borel measure $\mu$ on $\R^d$ let $R^s\mu(x)=\int\frac{y-x}{|y-x|^{s+1}}\,d\mu(y)$ (defined everywhere if $\mu$ has a continuous density).
+\begin{problem*}
+Let $1\le s<d-1$. Is there $C=C(d,s)$ such that $\sup_{\R^d}|R^s\mu|\le C\sup_{\operatorname{supp}\mu}|R^s\mu|$ for every $\mu=\rho\,dm_d$ with $\rho\ge0$ continuous and compactly supported? (Jaye's formulation: $1<s<d-1$, $\rho\ge0$ smooth.) More broadly (formulations (2), (3)): find any substitute of the type ``small on the support, hence small everywhere'' that can replace the maximum principles used in the Eiderman--Nazarov--Volberg and Nazarov--Tolsa--Volberg schemes when $s<d-1$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$s=d-1$:} each component of $R^s\mu$ is harmonic off $\operatorname{supp}\mu$, so the inequality holds componentwise with $C=1$ \cite[\S1]{EN18}.
+\item \emph{$d-1<s<d$:} Eiderman--Nazarov--Volberg \cite{ENV14} (for $\rho\in C^\infty$), componentwise with $C=1$, via a formula recovering $\rho$ from the potential $U^s_\mu=\frac1{s-1}\int|y-x|^{1-s}d\mu(y)$; this method fails for $s<d-1$. The more general principle used in \cite[Proposition~6.8]{JNV13} (taken from \cite{ENV14}) is also proved only for $s\in(d-1,d)$.
+\item \emph{$0<s<1$:} proved by Eiderman--Nazarov \cite[Theorem~2.3]{EN18}, by a compactness (blow-up) argument and Cotlar's inequality: a failing sequence would produce a nonzero reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$, which does not exist for $0<s<1$ by Prat--Tolsa \cite{PT15}. The same argument shows that, for non-integer $s\in(1,d-1)$, the conjecture would follow from the non-existence of such reflectionless measures (problem N052(a)).
+\item \emph{Radial densities:} the conjecture holds for $d\mu=h(|x|)\,dm_d(x)$ and all $s\in(0,d)$ \cite[Proposition~3.1]{EN18}.
+\item \emph{Counterexamples to stronger versions:} for $0<s<d-1$ the inequality fails for each individual component of $R^s\mu$, even with an arbitrarily large constant \cite[Proposition~2.1]{EN18}; it fails for signed measures, even radial ones with $C^\infty$ density ($d=5$, $s=2$; \cite[\S4]{EN18}), which disproves Conjecture~7.3 of the survey \cite{VE13}, where it was formulated for signed measures.
+\item \emph{David--Semmes motivation of (2):} an unrefereed 2026 preprint claims the David--Semmes problem in codimension $>1$ by a different route (problem N046); this does not settle the maximum principle itself.
+\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite{Tol26}: ``The main obstacle to answer this question by the same techniques as in [NToV] is the absence of a suitable maximum principle for functions of the form $\mathcal R^n\eta$ for $n<d-1$.'' OpenAlex records no works citing \cite{EN18} (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{EN18} V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
+\bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+\bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
+\bibitem{Jay17} B.~Jaye, \emph{Reflectionless measures and the $s$-Riesz transform} (joint work with F.~Nazarov), talk abstract, Oberwolfach Report 34/2017, workshop ``Real Analysis, Harmonic Analysis and Applications'' (2017).
+\bibitem{ENV14} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23; arXiv:1109.2260.
+\bibitem{PT15} L.~Prat, X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{40} (2015), 957--968.
+\bibitem{VE13} A.~L.~Volberg, V.~Ya.~Eiderman, \emph{Nonhomogeneous harmonic analysis: 16 years of development}, Uspekhi Mat.\ Nauk \textbf{68} (2013), no.~6, 3--58; English transl.\ Russian Math.\ Surveys \textbf{68} (2013), no.~6, 973--1026.
+\bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\end{thebibliography}
+\end{document}

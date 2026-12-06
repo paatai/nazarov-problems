@@ -1,0 +1,82 @@
+% Nazarov problem collection -- N153
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N153. The Erd\H{o}s--Herzog--Piranian lemniscate conjecture}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} A.~Fryntov, F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s--Herzog--Piranian lemniscate}, in: \emph{Linear and Complex Analysis} (dedicated to V.~P.~Havin), Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{226}, Amer.\ Math.\ Soc., Providence, RI, 2009, 49--60; arXiv:0808.0717, DOI 10.1090/trans2/226/05 \cite{FN}. Location: Abstract and \S1 ``Introduction'', pp.~1--2 of arXiv v1. The conjecture is Problem~12 of Erd\H{o}s--Herzog--Piranian (1958) \cite{EHP}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Let $p(z)$ be a monic polynomial of a fixed degree $n\ge1$. Consider the lemniscate
+\[
+L_p:=\{z:\,|p(z)|=1\}.
+\]
+Let $|L_p|$ be the length of $L_p$. Erd\H{o}s, Herzog, and Piranian conjectured that
+\[
+|L_p|\le|L_{p_0}|=2n+O(1)
+\]
+where $p_0(z)=z^n-1$. Despite the efforts of many people, the conjecture still remains unresolved.
+\end{quote}
+\hfill --- \cite[Abstract]{FN}
+\begin{quote}
+In 1958 Erd\H{o}s, Herzog, and Piranian ([ErHePi], Problem 12) asked whether the polynomial $p_0(z)=z^n-1$ has the maximal length of the lemniscate $L=L_p=\{z\in\C:\,|p(z)|=1\}$ among all monic polynomials $p(z)=z^n+\dots$ of degree $n$. After 50 years, this conjecture still remains unresolved. [\dots] The goal of this note is to present a new approach to the problem based on an explicit formula for the length. Unfortunately, we haven't been able to get a full solution either but, at least, we managed to show that $|L_p|$ attains a local maximum when $p=p_0$ and to obtain an upper bound of the form $2n+o(n)$.
+\end{quote}
+\hfill --- \cite[\S1, pp.~1--2]{FN}; [ErHePi] is \cite{EHP}.
+
+\subsection*{Precise restatement}
+\begin{conjecture*}[Erd\H{o}s--Herzog--Piranian]
+For every $n\ge1$ and every monic polynomial $p$ of degree $n$,
+\[
+|\{z\in\C:|p(z)|=1\}|\ \le\ |\{z\in\C:|z^n-1|=1\}|=2^{1/n}B\Bigl(\frac12,\frac1{2n}\Bigr)=2n+4\log2+O(1/n),
+\]
+where $|\cdot|$ denotes length and $B$ is Euler's beta function.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Upper bounds before 2008} (as listed in \cite{FN}): $4\pi n$ (Dolzhenko, 1960/1963), $74n^2$ (Pommerenke, 1961), $8e\pi n$ (Borwein, 1995), $9.173n$ together with the case $n=2$ and the fact that all critical points of an extremal polynomial lie on the lemniscate (Eremenko--Hayman \cite{EH}, 1999), and $2\pi n$ (Danchenko \cite{Da}, 2007).
+\item \emph{Fryntov--Nazarov} \cite{FN}: $|L_p|$ has a local maximum at $p=p_0$; the simple bound $|L|\le2\pi(2n-1)$, improved to $|L|\le2\pi(n-1+\sqrt n)$; and $|L|\le2n+O(n^{7/8})$.
+\item \emph{Tao} \cite{Tao} (arXiv 2025; J.\ Anal.\ Math., to appear): in all degrees $|L_p|\le2n+O(\sqrt n)$, $|L_p|\le2n+O(1)$ and $|L_p|\le2n+4\log2+o(1)$ (the last is sharp); and (Theorem~1.1(iv)) for all sufficiently large $n$, $|L_p|\le|L_{p_0}|$, with equality iff $p=(z-z_0)^n-e^{i\theta}$. Tao notes that all implied constants are effectively computable, so the conjecture is reduced to an explicitly bounded number of degrees, but the bound is not computed.
+\item \emph{Small degrees.} $n=1$ is trivial and $n=2$ is due to Eremenko--Hayman \cite{EH}; $n=3$ is treated in a 2026 preprint of Dahlke \cite{Dah}.
+\item \emph{Claimed full solution.} Teng Zhang \cite{Zh} (arXiv, 9 November 2026, 63 pp., unrefereed) claims the conjecture in every degree, with equality iff $p=(z-z_0)^n-e^{i\theta}$. The method uses M\"obius variations of the critical values and estimates for inverse branches of $p$; uniform estimates for $n\ge256$, rigorous interval arithmetic for $4\le n\le255$, and Dahlke's preprint for $n=3$.
+\item \emph{Why UNCLEAR.} Rigorously (refereed or accepted) the conjecture is known for $n\le2$ and for all $n\ge n_0$ with $n_0$ effective but not computed. The all-degree proof is a recent unrefereed claim that relies on computer-assisted verification in the middle range of degrees and on an unrefereed $n=3$ preprint.
+\item \emph{Most recent confirmation of openness.} The Erd\H{o}s problems website, problem~114 \cite{EP114} (fetched 2026-12-06), still credits only Tao's large-$n$ theorem and lists one unreviewed proof claim; an unreviewed independent audit reports a computer formalization of Zhang's argument, and no expert assessment has been recorded.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{FN} A.~Fryntov, F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s--Herzog--Piranian lemniscate}, in: Linear and Complex Analysis, Amer.\ Math.\ Soc.\ Transl.\ (2) \textbf{226} (2009), 49--60; arXiv:0808.0717.
+\bibitem{EHP} P.~Erd\H{o}s, F.~Herzog, G.~Piranian, \emph{Metric properties of polynomials}, J.\ Analyse Math.\ \textbf{6} (1958), 125--148.
+\bibitem{EH} A.~Eremenko, W.~Hayman, \emph{On the length of lemniscates}, Michigan Math.\ J.\ \textbf{46} (1999), no.~2, 409--415.
+\bibitem{Da} V.~I.~Danchenko, \emph{The lengths of lemniscates. Variations of rational functions}, Mat.\ Sb.\ \textbf{198} (2007), no.~8, 51--58; Sb.\ Math.\ \textbf{198} (2007), 1111--1117.
+\bibitem{Tao} T.~Tao, \emph{The maximal length of the Erd\H{o}s--Herzog--Piranian lemniscate in high degree}, arXiv:2512.12455 (2025); J.\ Anal.\ Math., to appear.
+\bibitem{Dah} B.~E.~Dahlke, \emph{The cubic Erd\H{o}s--Herzog--Piranian lemniscate inequality}, preprint, Zenodo (2026), doi:10.5281/zenodo.20318611.
+\bibitem{Zh} T.~Zhang, \emph{A proof of the Erd\H{o}s--Herzog--Piranian lemniscate conjecture}, arXiv:2611.12830 (2026).
+\bibitem{EP114} T.~F.~Bloom, \emph{Erd\H{o}s problems}, problem~114, \url{https://www.erdosproblems.com/114} (accessed 2026-12-06).
+\end{thebibliography}
+\end{document}

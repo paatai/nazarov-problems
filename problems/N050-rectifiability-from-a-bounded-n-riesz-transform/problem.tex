@@ -1,0 +1,77 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N050. Rectifiability from a bounded $n$-Riesz transform in codimension $>1$, non-AD-regular version}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ.\ Mat.\ \textbf{58} (2014), no.~2, 517--532, DOI~10.5565/PUBLMAT\_58214\_26; arXiv:1212.5431; Introduction, p.~3 \cite{NToV14b}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Theorem 1.1.} \emph{Let $E\subset\R^{n+1}$ be a set such that $\mathcal H^n(E)<\infty$. If $R_{\mathcal H^n|E}$ is bounded in $L^2(\mathcal H^n|E)$, then $E$ is $n$-rectifiable.}
+
+[\dots] Let us remark that we do not know if Theorem 1.1 can be extended to codimensions higher than $1$, that is, to the $n$-dimensional Riesz transform and sets $E\subset\R^d$ with $0<\mathcal H^n(E)<\infty$, $d>n+1$. This is due to the fact that the corresponding analogs of the results from \cite{NToV14a} and \cite{ENV14} are also open in this case.
+\end{quote}
+\noindent\hfill --- \cite[Introduction, pp.~2--3]{NToV14b}
+
+\noindent For context, the two ingredients are described in the same introduction: ``from some new results in [ENV] it follows that the Riesz transform $R_{\mathcal H^n|E}$ cannot be bounded in $L^2(\mathcal H^n|E)$ if $E$ is a set with finite $\mathcal H^n$ measure and vanishing lower $n$-dimensional density $\theta^n_*(x,\mathcal H^n|E)=\liminf_{r\to0}r^{-n}\mathcal H^n(B(x,r)\cap E)$ for $\mathcal H^n$-a.e.\ $x\in E$'', and the David--Semmes conjecture in codimension~1 (AD-regular case) follows from \cite{NToV14a} and David--Semmes.
+
+\subsection*{Precise restatement}
+Let $1<n<d-1$ be integers (so $d\ge4$) and let $E\subset\R^d$ with $0<\mathcal H^n(E)<\infty$. Let $R_{\mathcal H^n|E}f(x)=\int_E\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mathcal H^n(y)$; it is bounded on $L^2(\mathcal H^n|E)$ if its truncations are bounded uniformly in $\varepsilon>0$. The set $E$ is $n$-rectifiable if $\mathcal H^n\bigl(E\setminus\bigcup_i f_i(\R^n)\bigr)=0$ for some countable family of Lipschitz maps $f_i:\R^n\to\R^d$.
+\begin{problem*}
+If $R_{\mathcal H^n|E}$ is bounded on $L^2(\mathcal H^n|E)$, must $E$ be $n$-rectifiable?
+\end{problem*}
+Following the codimension-one proof, it would suffice to have (a) the David--Semmes problem in codimension $>1$ for AD-regular measures (problem N046) and (b) unboundedness of $R_{\mathcal H^n|E}$ when $\theta^n_*(x,\mathcal H^n|E)=0$ for $\mathcal H^n$-a.e.\ $x\in E$, in codimension $>1$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$n=1$:} L\'eger \cite{Leg99} (Menger curvature method).
+\item \emph{$n=d-1$:} Nazarov--Tolsa--Volberg \cite[Theorem~1.1]{NToV14b}, by combining Pajot's covering theorem \cite{Paj96} with the codimension-one David--Semmes theorem \cite{NToV14a} and the zero-lower-density result of Eiderman--Nazarov--Volberg \cite{ENV14}. As a consequence, a compact $E\subset\R^{n+1}$ with $\mathcal H^n(E)<\infty$ is removable for Lipschitz harmonic functions iff it is purely $n$-unrectifiable \cite[Theorem~1.2]{NToV14b}.
+\item \emph{All $n$, stronger hypothesis:} Tolsa \cite{Tol08}: if the principal values $\lim_{\varepsilon\to0}R_\varepsilon(\mathcal H^n|E)(x)$ exist for $\mathcal H^n$-a.e.\ $x\in E$, then $E$ is $n$-rectifiable.
+\item \emph{Ingredient (a)} is claimed only in an unrefereed 2026 preprint \cite{UR26} (see N046, status UNCLEAR); that preprint treats only AD-regular measures, and the openness check found no lower-density or non-AD-regular statement in it. \emph{Ingredient (b)} is open in codimension $>1$: the ENV scheme relies on a maximum principle that is not available there (problem N047).
+\item \emph{Most recent confirmation of openness:} Tolsa's ICM 2026 survey \cite{Tol26} states the $\mathcal H^n(E)<\infty$ theorem only for $n=1$ or $n=d-1$: ``In the case $n=1$, this result was proved \dots\ by L\'eger \dots\ The case $n=d-1$, $d>2$, is again due to Nazarov, the author, and Volberg.'' Nothing after the 2026 claim addresses (b) (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NToV14b} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ.\ Mat.\ \textbf{58} (2014), no.~2, 517--532; arXiv:1212.5431.
+\bibitem{NToV14a} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321. DOI~10.1007/s11511-014-0120-7; arXiv:1212.5229.
+\bibitem{ENV14} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23; arXiv:1109.2260.
+\bibitem{Leg99} J.-C.~L\'eger, \emph{Menger curvature and rectifiability}, Ann.\ of Math.\ (2) \textbf{149} (1999), no.~3, 831--869.
+\bibitem{Paj96} H.~Pajot, \emph{Th\'eor\`eme de recouvrement par des ensembles Ahlfors-r\'eguliers et capacit\'e analytique}, C.~R.\ Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{323} (1996), no.~2, 133--135.
+\bibitem{Tol08} X.~Tolsa, \emph{Principal values for Riesz transforms and rectifiability}, J.\ Funct.\ Anal.\ \textbf{254} (2008), no.~7, 1811--1863.
+\bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw.
+\bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\end{thebibliography}
+\end{document}

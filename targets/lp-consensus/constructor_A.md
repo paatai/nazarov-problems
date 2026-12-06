@@ -170,7 +170,8 @@ $\ge(J_0+1)-\frac{n(me^{1/n}-1)}{m}\ge n\ln m-ne^{1/n}\ge n\ln m-n-2$, using $e^
 **Lemma 2.10 (law of the split).** Let $w_j:=v_{\sigma_o+j}$ ($j\ge1$), i.i.d. uniform on $V$ and independent of
 $\mathcal F_{\sigma_o}\ni A$; let $\Lambda=\min\{j:w_j=\ell\}$ and $Y_j$ = number of leaves $u\neq\ell$ not among $w_1,\dots,w_j$. On $A$,
 $\sigma_\ell=\sigma_o+\Lambda$, $|Z|=Y_{\Lambda-1}$ and $|H|=n-Y_{\Lambda-1}$. Consequently, if $v_1>\epsilon$,
-$$\mathbb E\tau_p(\epsilon)\ \ge\ \tfrac12\,\mathbb E\Big[\Big(n\ln\frac{Y_{\Lambda-1}(n-Y_{\Lambda-1})}{n}-n-2\Big)_+\Big]. \tag{2.1}$$
+$$\mathbb E\tau_p(\epsilon)\ \ge\ \tfrac12\,\mathbb E\Big[\Big(n\ln\frac{Y_{\Lambda-1}(n-Y_{\Lambda-1})}{n}-n-2\Big)_+\Big] \tag{2.1}$$
+(the integrand is read as $0$ when $Y_{\Lambda-1}=0$, i.e. $Z=\emptyset$).
 For integers $0\le k_1\le k_2$, with $h=1+\frac{n-1}{2}(1-q^{k_1})$, $z=\frac{n-1}{2}q^{k_2}$ and
 $$\Pi=q^{k_1}-q^{k_2+1}-\frac{4}{(n-1)q^{k_2}}-\frac{4q^{k_1}}{(n-1)(1-q^{k_1})^2},$$
 one has $\mathbb E\tau_p(\epsilon)\ge\frac12\,\Pi\,\big(n\ln\frac{\min(h,z)}{2}-n-2\big)$ whenever both factors are $\ge0$. [proved, unaudited]
@@ -193,9 +194,10 @@ Moreover $\liminf_{n\to\infty}\mathbb E\tau_p(\epsilon)/(N\ln n)\ge\frac12$, uni
 $q^{k_1}\ge0.8e^{-(\alpha+1)/n}\ge0.8-\frac{0.9786}{n}$; $q^{k_1}\le0.8$, so $1-q^{k_1}\ge0.2$; $q^{k_2+1}\le e^{-\beta}=0.2$;
 $q^{k_2}\ge0.2\cdot5^{-1/n}$. Hence for $n\ge1000$, $\Pi\ge0.6-\frac{0.9786}{n}-\frac{20.04}{n-1}-\frac{80}{n-1}\ge0.6-\frac{102}{n-1}$,
 and $\frac12\min(h,z)\ge0.05(n-1)5^{-1/n}$, so $n\ln\frac{\min(h,z)}{2}-n-2\ge n(\ln(n-1)-\ln20-1)-4$. At $n\ge1000$ both factors are
-positive, which gives the first inequality via Lemma 2.10. For the second: for $n\ge1000$ the first factor is $\ge0.4979$, and
-$\ln(n-1)\ge\ln n-\frac{1}{n-1}$, so the bound is $\ge0.24895(n\ln n-3.9957n-5.01)$, which is $\ge0.1(n+1)\ln n$ iff
-$0.14895\,n\ln n\ge0.99473\,n+1.248+0.1\ln n$; this holds at $n=1000$ ($6.9078\ge6.691$) and the margin increases with $n$.
+positive, which gives the first inequality via Lemma 2.10. For the second: for $n\ge1000$ the first factor
+$0.6-\frac{102}{n-1}$ is $\ge0.4978$, and $\ln(n-1)\ge\ln n-\frac{1}{n-1}$, $\ln20+1\le3.9958$, so the bound is
+$\ge0.2489(n\ln n-3.9958n-5.01)$, which is $\ge0.1(n+1)\ln n$ iff $0.1489\,n\ln n\ge0.99456\,n+1.247+0.1\ln n$. At $n=1000$ this
+needs $\ln n\ge6.693$ (true: $\ln1000=6.9078$), and the margin increases with $n$.
 (`code_A/check_constants.py` evaluates the exact bound and the simplification on a grid up to $10^{12}$; min ratio $0.1047$.) For the
 $\liminf$: for fixed $\alpha,\beta>0$, $\Pi\to e^{-\alpha}-e^{-\beta}$ and $\ln\frac{\min(h,z)}2=\ln n+O_{\alpha,\beta}(1)$, so
 $\liminf\ge\frac12(e^{-\alpha}-e^{-\beta})$; let $\alpha\downarrow0$, $\beta\uparrow\infty$. $\square$
@@ -285,9 +287,10 @@ law is invariant under relabelling the bristles, which maps $\pi$ to the relabel
 **B.4 (suffix lemma).** Fix $\gamma\in(0,1)$ and an integer $K^*\ge1$. Let $\mathcal R^-$ (resp. $\mathcal R^+$) be the event that for
 every $K\in[K^*,n]$ the last $K$ entries of $\pi$ contain at least $(\rho'-\gamma)K$ (resp. at most $(\rho'+\gamma)K$) elements of
 $U_1$. Then $P((\mathcal R^\pm)^c\mid\mathcal F_{s_1})\le e^{-2\gamma^2K^*}/(1-e^{-2\gamma^2})$. *Proof:* the last $K$ entries form a
-uniform $K$-subset, so the count is hypergeometric. Hoeffding's inequality for sampling without replacement (W. Hoeffding, JASA 58
-(1963), Theorem 4: the bound $P(\bar X-\mu\ge t)\le e^{-2Kt^2}$ for $[0,1]$-valued populations holds for samples without replacement)
-bounds each tail by $e^{-2\gamma^2K}$; then take a union bound over $K\ge K^*$. [proved, unaudited]
+uniform $K$-subset, so the count is hypergeometric. W. Hoeffding (J. Amer. Statist. Assoc. 58 (1963), §6, Theorem 4) shows that
+the bound $P(\bar X-\mu\ge t)\le e^{-2Kt^2}$ for the mean of $K$ draws from a finite population of numbers in $[0,1]$ holds for
+draws without replacement too. Applied to both tails, it bounds each by $e^{-2\gamma^2K}$; then take a union bound over $K\ge K^*$.
+[proved, unaudited]
 
 **B.5 (race lemma).** Let $J^{(K^*)}$ be the number of hub updates at times $t\in(s_1,T_1]$ with $1\le K(t)<K^*$. Then
 $\mathbb E[e^{J^{(K^*)}/2}\mid\mathcal F_{s_1}]\le2.85\,(K^*)^{0.97}$, so $P(J^{(K^*)}\ge j\mid\mathcal F_{s_1})\le2.85(K^*)^{0.97}e^{-j/2}$.
@@ -299,13 +302,16 @@ with $g(2)=0.7843$. Hence $\mathbb Ee^{J/2}\le2.8467\exp(0.785\sum_{K=2}^{K^*-1}
 [proved, unaudited]
 
 **B.6 (crude bound for $p=2$, any connected graph).** For $f\in[0,1]^V$ and $\epsilon>0$:
-$\mathbb E_f\tau_2(\epsilon)\le\frac{N\,\mathrm{vol}\,D}{2}\big(\ln_+\frac{D|E|}{\epsilon^2}+1\big)+1$, where $\mathrm{vol}=2|E|$ and $D$ is
-the diameter. *Proof:* with $\mathcal E(f)=\sum_{uv\in E}(f(u)-f(v))^2$, updating $v$ to the neighbour average lowers $\mathcal E$ by
-$d_v(f(v)-A_vf)^2$, so $\mathbb E[\Delta\mathcal E\mid f]=-\frac1N(Lf)^\top D_{\deg}^{-1}(Lf)\le-\frac{\lambda_1}{N}\mathcal E(f)$. Here
-$\lambda_1$ is the spectral gap of $D_{\deg}^{-1/2}LD_{\deg}^{-1/2}$; with $g=D_{\deg}^{1/2}f$ the two forms are $g^\top\mathcal L^2g$ and
-$g^\top\mathcal Lg$. Also $\lambda_1\ge\frac{2}{\mathrm{vol}\,D}$: for $\sum_vd_vf(v)=0$,
-$\sum_vd_vf(v)^2=\frac{1}{2\mathrm{vol}}\sum_{u,v}d_ud_v(f(u)-f(v))^2\le\frac{\mathrm{vol}\,D}{2}\mathcal E(f)$ by Cauchy–Schwarz along shortest
-paths. Finally $\mathrm{osc}\le\sqrt{D\mathcal E}$ and $\mathcal E(f)\le|E|$, and the summation is as in Proposition 2.4. [proved, unaudited]
+$\mathbb E_f\tau_2(\epsilon)\le\frac{N\,\mathrm{vol}\,\mathrm{Diam}}{2}\big(\ln_+\frac{\mathrm{Diam}\,|E|}{\epsilon^2}+1\big)+1$, where
+$\mathrm{vol}=2|E|$. *Proof:* let $\mathcal E(f)=\sum_{uv\in E}(f(u)-f(v))^2$, $d_v$ the degree, $A_vf$ the neighbour average and
+$(\mathsf Lf)(v)=d_v(f(v)-A_vf)$. Updating $v$ to $A_vf$ lowers $\mathcal E$ by $d_v(f(v)-A_vf)^2=(\mathsf Lf)(v)^2/d_v$. So the expected
+one-step decrease is $\frac1N\sum_v(\mathsf Lf)(v)^2/d_v=\frac1N g^\top\mathcal N^2g$ with $g=D^{1/2}f$, $D=\mathrm{diag}(d_v)$ and
+$\mathcal N=D^{-1/2}\mathsf LD^{-1/2}$, while $\mathcal E(f)=g^\top\mathcal Ng$. The eigenvalues of $\mathcal N$ lie in $\{0\}\cup[\lambda_1,2]$, so
+$g^\top\mathcal N^2g\ge\lambda_1g^\top\mathcal Ng$ and $\mathbb E[\mathcal E(f_t)\mid\mathcal F_{t-1}]\le(1-\frac{\lambda_1}{N})\mathcal E(f_{t-1})$. Also
+$\lambda_1=\min\{\mathcal E(f)/\sum_vd_vf(v)^2:\ f\neq0,\ \sum_vd_vf(v)=0\}\ge\frac{2}{\mathrm{vol}\,\mathrm{Diam}}$, because for such $f$,
+$\sum_vd_vf(v)^2=\frac{1}{2\mathrm{vol}}\sum_{u,v}d_ud_v(f(u)-f(v))^2\le\frac{\mathrm{vol}\,\mathrm{Diam}}{2}\mathcal E(f)$ by Cauchy–Schwarz along
+shortest paths. Finally $\mathrm{osc}(f)\le\sqrt{\mathrm{Diam}\,\mathcal E(f)}$ and $\mathcal E(f)\le|E|$, and the summation is as in
+Proposition 2.4 with $q$ replaced by $1-\lambda_1/N$. [proved, unaudited]
 
 **B.7 (handle stays low).** For every $t$ and $m>0$:
 $\mathbb E f_t(z_L)\le P(\mathrm{Bin}(t,\frac1N)>m)+4e^{-L^2/(2m)}$. *Proof:* let $\tilde f$ be the handle process with the hub frozen at
@@ -326,7 +332,7 @@ update at time $t\le T_1$: the originals contribute $K_1(t)$ to the sum, the $n-
 so $y_j\le\frac{K_1(t)+(n+1-K(t))Y^*_{j-1}}{n+1}$. Also $y_1=\frac{k'}{n+1}\le b$. On $\mathcal R^+$, if $K(t)\ge K_2^*$ then
 $K_1(t)\le bK(t)$, so $y_j\le\max(b,Y^*_{j-1})$; if $K(t)<K_2^*$ then $y_j\le Y^*_{j-1}+\frac{K_2^*}{n+1}$. So on $E_2$ all hub values in
 $[s_1,T_1]$ are $\le B$. At $T_1$ every bristle is a copy, so by B.2 all values lie in $[0,B]\subseteq[0,\frac14]$, hence
-$\tau_2\le T_1$ on $E_2$. By the strong Markov property at $T_1$ and B.6 (with $\epsilon=\frac14$, $D=L+1$),
+$\tau_2\le T_1$ on $E_2$. By the strong Markov property at $T_1$ and B.6 (with $\epsilon=\frac14$, $\mathrm{Diam}=L+1$, $|E|=n+L$),
 $\mathbb E\tau_2\le\mathbb ET_1+P(E_2^c)C_{\rm cr}$. Next, $\mathbb ET_1=\mathbb Es_1+NH_n\le N(\ln n+2)$ (coupon collector on $n$ of $N$
 vertices). By B.4 and B.5, $P(E_2^c)$ is at most the bracket in (C2b), which gives the claim. $\square$
 
@@ -388,15 +394,19 @@ needs $n$ that large qualitatively.)
 | 16000 | 127 | 0.22, 0 | 30 | 9.28 | 1076 | 116 |
 | 64000 | 253 | 0.22, 0 | 10 | 9.82 | 4112 | 419 |
 
-The construction of Theorem B (hub starting at 0) has a bimodal $p=3$ time: when the hub's first update is late, too many
-1-bristles have already copied $0$, and the run is fast. This matches event $\mathcal A$ in the proof. Starting the hub at $0.2$
-with $\rho=0.2$ removes most of the fast runs. With long handles the $p=3$ time saturates at $\approx528$ rounds ($n=4000$,
-$L\in\{160,320\}$) and $\approx2100$–$2200$ rounds ($n=16000$, $L\in\{160,320\}$), with $\mathbb E\tau_2/N\approx7.1$, resp. $8.9$. There
-the bottleneck is the drift of the lock (the hub is $\approx0.25$ at $\tau_3$), and it scales roughly linearly in $n$. This suggests
+The construction of Theorem B (hub starting at 0) has a bimodal $p=3$ time: the minimum over runs is $5.5$ rounds ($n=4000$)
+and $6.9$ rounds ($n=16000$), the maximum $908$, resp. $2955$. When the hub's first update is late, too many 1-bristles have already
+copied $0$, and the run is fast. This matches event $\mathcal A$ in the proof. Starting the hub at $0.2$ with $\rho=0.2$ removes the
+fast runs: the minimum $p=3$ time is $96$ rounds ($n=4000$, 20 runs) and $168$ rounds ($n=16000$, 10 runs). With such long handles
+the mean $p=3$ time is $528$ rounds ($n=4000$, both $L=160$ and $L=320$; the runs use the same seeds and are strongly coupled) and
+$2056$, resp. $2186$, rounds ($n=16000$,
+$L=160$, resp. $320$), while $\mathbb E\tau_2/N=7.1$, resp. $9.3$. There the bottleneck is the drift of the lock (the mean hub value at
+$\tau_3$ is $0.25$), and the time scales roughly linearly in $n$. This suggests
 $\mathbb E\tau_3\asymp N\,n$ on brooms with $L\gtrsim\sqrt n$, i.e. ratio $\asymp n/\ln n$, versus the proved $\sqrt n/\ln n$. Heuristic
 reason: the handle's first vertex tracks the hub, and its gap decays like $R^{-1/2}$ after $R$ rounds (heat equation), so the
-cumulative $3$-mean drift after $R$ rounds is $\sum_r(nr)^{-1/2}\asymp\sqrt{R/n}$ [heuristic]. The pair $p_2=2.5$ (with $\rho=0.2$,
-hub$_0=0.2$) gives ratios $25$ ($n=4000$) and $181$ ($n=16000$).
+cumulative $3$-mean drift after $R$ rounds is $\sum_r(nr)^{-1/2}\asymp\sqrt{R/n}$ [heuristic]. The pair $(2,2.5)$ (with $\rho=0.2$,
+hub$_0=0.2$, $L=\lceil\sqrt n\rceil$) gives $\mathbb E\tau_{2.5}/N=174.6$ against $\mathbb E\tau_2/N=6.86$ ($n=4000$, 20 runs; ratio 25), and
+$1611$ against $9.27$ ($n=16000$, 10 runs; ratio 174).
 
 ### 3.7 General fixed $1<p_1<p_2<\infty$, $\epsilon\in(0,\frac12)$ [sketch]
 
@@ -404,7 +414,7 @@ $M_p(\rho):=M_p(\rho\,\delta_1+(1-\rho)\delta_0)=\big(1+((1-\rho)/\rho)^{1/(p-1)
 So there is $\rho$ with $M_{p_1}(\rho)<\epsilon<M_{p_2}(\rho)$. The same broom with a $\rho$-fraction of 1-bristles should give
 $\mathbb E\tau_{p_1}(\epsilon)=O(N\ln n)$ and $\mathbb E\tau_{p_2}(\epsilon)\gtrsim N\,n^{1/(p_2-1)}$, with $L\ge n^{1/(2(p_2-1))+\delta}$. The
 $p_2$ part repeats B.9 with $\psi_{p_2}$: the threshold $a$ solves $(\rho_0-2\gamma)(1-a)^{p_2-1}=(1-\rho_0+2\gamma)a^{p_2-1}$, so
-$\phi(a)\ge\gamma2^{2-p_2}$, and the losses come from Lemma 2.1(f). The $p_1$ part repeats B.8 using Lemma 2.1(g): the lock condition
+$\phi(a)=\gamma((1-a)^{p_2-1}+a^{p_2-1})\ge\gamma\min(1,2^{2-p_2})$, and the losses come from Lemma 2.1(f). The $p_1$ part repeats B.8 using Lemma 2.1(g): the lock condition
 becomes $K_1(1-b)^{p_1-1}\le K_0b^{p_1-1}$, and each tail update raises the bound by $\le(K^*/(n+1-K^*))^{1/(p_1-1)}$. The crude bound
 can be replaced by the source's Theorem 1.1(b) ($\mathbb E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac n\epsilon$ for $f_0\in[0,1]^V$,
 $\epsilon\in(0,\frac12]$). Not written out. For $\epsilon/\mathrm{osc}(f_0)\ge\frac12$ the construction does not apply (the lock values

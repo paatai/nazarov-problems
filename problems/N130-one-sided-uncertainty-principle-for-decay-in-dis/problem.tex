@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+% the T2A font encoding (Cyrillic quotes) predefines \C
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N130. One-sided uncertainty principle for decay in distribution}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Amrein--Berthier--Nazarov inequality and Morgan-type theorems).\\
+\textbf{Source:} (1) F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034 \cite{N92}; passage after the uniqueness theorem for decreasing rearrangements, p.~121 of the Russian original. (2) F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717 \cite{N93}; introduction to Chapter~2 and end of \S2.3 (before Theorem~2.4). No arXiv versions.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\begin{otherlanguage}{russian}
+Последний результат интересно сравнить с теоремой Моргана ([6], 1934~г.), утверждающей, что из условий $|f(x)|=O(e^{-B|x|^p})$, $|\hat f(x)|=O(e^{-B'|x|^{p'}})$ $(x\to\pm\infty)$ следует, что $f\equiv0$, если только $B^{1/p}B'^{1/p'}>a(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\bigl|\cos\frac{\pi p'}{2}\bigr|^{1/p'}$ $(p\ge2,\ p'=\frac{p}{p-1})$, причем постоянная $a(p)$ неулучшаема. Заключение теоремы Моргана остается справедливым, если ограничиться быстрым убыванием $f$ и $\hat f$ лишь на левой полуоси $\R_-$ (константу $a(p)$ в этом случае надо заменить на $b(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac{\pi}{p'}$). Хорошего аналога для убывания по распределению здесь получить не удается. Я могу доказать лишь, что носители функций $f$ и $\hat f$ не могут одновременно пересекаться с $\R_-$ по множеству конечной меры. Верно также некоторое промежуточное утверждение: $\hat f$ не может убывать по распределению как $e^{-\varepsilon x^q}$ на левой полуоси, если $f\not\equiv0$ убывает по распределению как $e^{-\varepsilon x^p}$ на всей оси и $\frac1p+\frac1q<1$.
+\end{otherlanguage}
+\end{quote}
+\noindent --- \cite[p.~121]{N92}. \emph{Translation:} ``It is interesting to compare the last result [two-sided uniqueness for decay in distribution] with Morgan's theorem ([6] = \cite{Mor}, 1934), which asserts that the conditions $|f(x)|=O(e^{-B|x|^p})$, $|\hat f(x)|=O(e^{-B'|x|^{p'}})$ $(x\to\pm\infty)$ imply $f\equiv0$ provided $B^{1/p}B'^{1/p'}>a(p)$ \ldots, and the constant $a(p)$ is unimprovable. The conclusion of Morgan's theorem remains valid if one restricts oneself to fast decay of $f$ and $\hat f$ only on the left half-line $\R_-$ (in this case $a(p)$ must be replaced by $b(p)$). A good analogue for decay in distribution cannot be obtained here. I can only prove that the supports of $f$ and $\hat f$ cannot both intersect $\R_-$ in a set of finite measure. A certain intermediate statement is also true: $\hat f$ cannot decay in distribution like $e^{-\varepsilon x^q}$ on the left half-line if $f\not\equiv0$ decays in distribution like $e^{-\varepsilon x^p}$ on the whole line and $\frac1p+\frac1q<1$.''
+\begin{quote}
+``What happens if the condition of fast distribution decrease is one-sided (i.e., it holds only on one of the semiaxis)? \ldots\ If the condition of fast decrease is one-sided for both $f$ and $\hat f$, we know much less: in \S5 it will be shown only that the intersections of $\R_-$ with the supports of $f$ and $\hat f$ cannot have finite measure simultaneously.''
+\end{quote}
+\noindent --- \cite[end of \S2.3]{N93}; cf.\ the introduction to Chapter~2 of \cite{N93}: the one-sided case is treated in Theorems~2.4 and 2.6 ``(though we do not succeed very much)''.
+
+\subsection*{Precise restatement}
+Let $f\in L^2(\R)$, $f\not\equiv0$. A decreasing $\Phi\colon(0,\infty)\to[0,\infty]$ \emph{majorizes $|f|$ in distribution on $S\subset\R$} if $\mu\{t\in S:|f(t)|>y\}\le\mu\{t>0:\Phi(t)>y\}$ for all $y>0$ \cite[\S2.2]{N93} (for $S=\R$ this is the definition of \cite{N93}; ``$f$ decays in distribution like $e^{-Bx^p}$'' means that some $\Phi=O(e^{-Bx^p})$ majorizes $|f|$). Let $\Phi$, $\Psi$ majorize $|f|$, $|\hat f|$ in distribution on $\R_-$ only.
+\begin{problem*}
+Prove a genuinely quantitative uniqueness theorem in this doubly one-sided setting. For instance: (a) is there an absolute $C$ such that $\liminf_{a,b\to+\infty}e^{Cab}\bigl(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\bigr)>0$? (b) (Morgan type) do $\Phi(x)=O(e^{-Bx^p})$, $\Psi(x)=O(e^{-B'x^{p'}})$, $\frac1p+\frac1{p'}=1$, with $B^{1/p}B'^{1/p'}$ large in terms of $p$, force $f\equiv0$? (c) (weakest form) do $\Phi=O(e^{-\varepsilon x^p})$, $\Psi=O(e^{-\varepsilon x^q})$ with $\frac1p+\frac1q<1$ force $f\equiv0$?
+\end{problem*}
+\noindent As in the two-sided case \cite[after Corollary~2.3]{N93}, (a) implies (b), and (b) implies (c).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Two-sided decay in distribution.} \cite[Corollary~2.3]{N93}: if $\Phi,\Psi$ majorize $|f|,|\hat f|$ on $\R$, then $\int_a^\infty\Phi^2+\int_b^\infty\Psi^2\ge\frac1{130}e^{-66ab}\|f\|_2^2$; hence the majorants cannot decay like $e^{-Bx^p}$, $e^{-B'x^{p'}}$ with $B^{1/p}B'^{1/p'}>33$ (announced in \cite[p.~120]{N92}).
+\item \textbf{Semi-one-sided case} ($f$ on $\R$, $\hat f$ on $\R_-$): \cite[Theorem~2.4]{N93}, $\liminf_{a,b\to+\infty}e^{97ab\log ab}(\int_a^\infty\Phi^2+\int_b^\infty\Psi^2)=0$ implies $f\equiv0$ (see N134). This gives the ``intermediate statement'' quoted above, i.e.\ (c) when the decay of $f$ is two-sided.
+\item \textbf{Doubly one-sided case.} Only the one-sided Amrein--Berthier theorem \cite[\S2.5]{N93}: $\mu(\operatorname{supp}f\cap\R_-)$ and $\mu(\operatorname{supp}\hat f\cap\R_-)$ cannot both be finite (cf.\ \cite{AB,Ben} for the two-sided version).
+\item \textbf{Pointwise one-sided decay.} Morgan's theorem \cite{Mor}, \cite[\S2.3, (B)]{N93}: $f(x)=O(e^{-B|x|^p})$, $\hat f(x)=O(e^{-B'|x|^{p'}})$ as $x\to-\infty$ with $B^{1/p}B'^{1/p'}>b_2(p)=\frac{2\pi}{p^{1/p}p'^{1/p'}}\sin\frac\pi{p'}$ imply $f\equiv0$, and $b_2(p)$ is sharp. The proof uses analytic continuation and the Phragm\'en--Lindel\"of principle, which have no analogue for smallness in distribution. Extensions (distributions, quadratic forms, higher dimension) are in \cite{BD,Dem}; for the critical case \cite[\S1.6]{Dem} states: ``Unlike the case of Morgan's Theorem, we do not know examples of solutions for $ab=\sin(\pi/p)$.''
+\item \textbf{Most recent confirmation of openness.} No paper treating one-sided decay in distribution was found; recent Morgan/Hardy-type papers are pointwise, discrete or dynamical, e.g.\ \cite{CGP,Lys,JPR,HW} (openness check of 6 December 2026). Questions (a)--(c) remain open.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Mor} G.~W.~Morgan, \emph{A note on Fourier transforms}, J.\ London Math.\ Soc.\ \textbf{9} (1934), no.~3, 187--192, DOI 10.1112/jlms/s1-9.3.187.
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, DOI 10.1016/0022-1236(77)90056-8.
+\bibitem{Ben} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), no.~1, 180--183, DOI 10.1016/0022-247X(85)90140-4.
+\bibitem{BD} A.~Bonami, B.~Demange, \emph{A survey on uncertainty principles related to quadratic forms}, Collect.\ Math.\ \textbf{2006}, Vol.\ Extra, 1--36.
+\bibitem{Dem} B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.) \textbf{119} (2009), DOI 10.24033/msmf.431.
+\bibitem{CGP} E.~Cordero, G.~Giacchi, E.~Pucci, \emph{Anisotropic uncertainty principles for metaplectic operators}, arXiv:2601.16279 (2026).
+\bibitem{Lys} T.~K.~Lysen, \emph{A discrete Hardy uncertainty principle}, arXiv:2605.03679 (2026).
+\bibitem{JPR} T.~S.~Jensen, D.~Pilod, J.~P.~G.~Ramos, \emph{Discrete unique continuation for Schr\"odinger equations}, arXiv:2611.17073 (2026).
+\bibitem{HW} S.~Huang, Z.~Wang, \emph{Dynamical versions of Morgan's uncertainty principle and electromagnetic Schr\"odinger evolutions}, arXiv:2502.02255 (2025).
+\end{thebibliography}
+\end{document}
