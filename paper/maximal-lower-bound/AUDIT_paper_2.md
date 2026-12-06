@@ -414,3 +414,113 @@ None of these tests replaces the proofs; they only confirm the lemmas on small i
   - §5.3 sketches route (ii), localization plus hull lemmas. Its constants agree with the record.
 - **Theorem 1.2 and Corollary 3.6** are M1 ($n=1$), which is verified. M2 ($n=2$) is subsumed.
 - **Non-attainment** (C10, not verified) appears only as the open Problem 6.1, which explicitly does not address it. The paper therefore stays within the verified record.
+
+---
+
+## Re-review of the revision
+
+**Final verdict: PASS.**
+
+All five required revisions are made correctly, and the other changed passages contain no new error. The bibliographic data of all eight references are correct. The new sentence on later work describes [PD] and [Le2] accurately, and the novelty statement remains accurate in view of that work. The revised paper compiles cleanly. No required or optional revision remains.
+
+Scope:
+
+- Re-review date: 2026-12-06.
+- Revised `main.tex`: 606 lines, md5 `ee169f38b284288149d48d83800caa73`. Revised `main.pdf`: 12 pages, md5 `bb61321bf93a58477c934b37f03bbed5`. Both match `REVISIONS.md`.
+- I compared the revised source with the audited version (600 lines, md5 `13cedeff8f7dd2a630d0661287ac03f6`) by a word-level diff of copies in `/tmp/audit2`, and I read every changed passage. Lines 1–577 keep their numbers; the bibliography grew by six lines.
+- `AUDIT_paper_1.md` was not read. No git write command was run, and no file other than this report was modified. Downloads are in `/tmp/audit2/rr`.
+
+### A. The five required revisions
+
+- **R1 (line 45): done.** The abstract now reads "Our near-extremizers are indicator functions of multiscale ``Swiss cheeses'': in every cube of a grid one removes the subcubes whose index sum is divisible by $m$, and one iterates this at much finer scales." It no longer suggests that every near-extremizer is of this kind.
+- **R2 (lines 69 and 586–587): done.**
+  - Line 69 no longer gives a year: "The same question appears in the poster \cite{IJNP} that preceded \cite{IJN} (panel ``Conclusions and Questions''), first for the real line: ``Is the constant $(\frac{p}{p-1})^{1/p}$ the best possible? The same question in the case of parallelepipeds.''"
+  - The entry, now labelled [IJNP] instead of [IJN13], reads "P. Ivanisvili, B. Jaye and F. Nazarov, *Lerner's inequality in arbitrary dimension*, undated poster (PDF dated April 2015), `https://web.archive.org/web/20150811005626/http://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf`".
+  - The URL is the https form of the snapshot I proposed. It returned HTTP 200, `application/pdf`, 115,756 bytes, md5 `d32262aa013e905d5c99211db7b12af5`. The file is byte-identical to `data/pdf/P089.pdf`.
+  - The archived poster has the title "Lerner's inequality in arbitrary dimension" and a PDF creation date of 2015-04-14.
+  - It has a panel headed "Conclusions and Questions". Its bullet on the real line states Lerner's bound and asks "Is the constant … the best possible? The same question in the case of parallelepipeds." The quotation, the panel name and "first for the real line" are therefore accurate.
+- **R3 (line 106): done.** "By slicing (Lemma~\ref{lem:slice}), $M_Sf$ dominates the one-dimensional maximal function of $f$ along almost every coordinate line, so a near-extremizer must be near-extremal, in an averaged sense, along the lines in each coordinate direction; …"
+  - The second half used to say "along almost every line". The new wording is more accurate. By Tonelli, the slice ratios must be close to $p/(p-1)$ only on average, weighted by $\|f(\cdot,x')\|_p^p$.
+- **R4 (line 314): done.** "Given an integer $K\ge2$ with $(p-1)K>\log K$, the choice $m=\frac{(p-1)K}{2\log K}-\frac12$ gives $2m+1=\frac{(p-1)K}{\log K}$ and …"
+  - The condition $m>0$ is equivalent to $(p-1)K>\log K$.
+  - Section 3 allows any real $m>0$ (lines 88, 210 and 267), so the choice is admissible.
+- **R5 (line 564): done.** "an extremizer would have to satisfy $Mf=M_Rf=M_Lf$ almost everywhere and $\int f(M_Rf)^{p-1}=\int f^p$, i.e., $M_Rf=f$ almost everywhere on $\{f>0\}$."
+
+### B. Other changed passages
+
+- **Line 61.** The attribution is reordered: "Ivanisvili, Jaye and Nazarov \cite{IJN}, answering a question of Lerner, proved that …". The content is unchanged and correct.
+- **Line 69, new sentence.** It reads: "Later work includes lower $L^p$ bounds greater than $1$ for uncentered maximal operators with respect to Radon measures satisfying mild conditions, with constants independent of the measure \cite{PD}, and an improved restricted reverse weak-type bound for the maximal operator over cubes \cite{Le2}, proved with the method of \cite{IJN}; neither addresses the sharpness of the constant $(\frac{p}{p-1})^{1/p}$." Each part checks out.
+  - **[PD].** Its abstract states uniform lower $L^p$ bounds, independent of $\mu$ and strictly greater than 1, for Radon measures $\mu$ on $\mathbb R^d$. These require a mild continuity assumption and $\mu(\mathbb R^d)=\infty$, and counterexamples show the continuity condition cannot be dropped. The description is accurate.
+  - **[Le2].** The paper works with cubes and states that its proof follows a method from the paper of Ivanisvili, Jaye and Nazarov. The description is accurate.
+  - **"Neither addresses the sharpness."** This is accurate.
+    - In the source of [PD], "sharp" occurs only in the title of a cited work (its line 652), and "best possible" and "optimal" do not occur. Its one-dimensional remark extends Lerner's constant to measures without discussing optimality.
+    - The source of [Le2] contains none of these words and says nothing on the sharpness of $(p/(p-1))^{1/p}$.
+- **Line 318 (Remark 3.8).** It reads: "unions of $N$ intervals achieve $\eps\le\frac{\log2}{\log N}\big(1+\frac{2\log\log_2N}{p-1}\big)$ whenever $N\ge4$ and $(p-1)\log_2N>\log\log_2N$; for fixed $p$ this is $O\big(\frac{\log\log N}{\log N}\big)$." It is correct.
+  - With $K=\log_2N$ one has $\frac1K=\frac{\log2}{\log N}$ and $K\ge2\iff N\ge4$, and the condition on $K$ becomes the stated condition on $N$.
+  - The words "for fixed $p$" settle my optional point S2.
+  - Here $N=2^K$ is a power of 2. The bound in Problem 6.3, which is stated for every $N$, still follows, because $\eps_p(N)$ is nonincreasing in $N$.
+- **Problem 6.3 (line 572).** "$\eps_p(N)=O\big(\frac{\log\log N}{\log N}\big)$ for each fixed $p$." Correct, as above.
+- **§5.3 (lines 545–559).** Three changes.
+  - The opening now reads "We sketch a second route to Theorem~\ref{thm:main}, … The details of steps (i) and (ii) below are omitted." This adopts S3.
+  - The side lengths are renamed $h_i$, which removes the clash with the $\lambda_i$ of Section 4.
+  - A justification is added: "Since the density of $\mu$ is at most $1/\max_ih_i$ and its support has length at most $n\max_ih_i$, one has $T_ng\le n\,Mg$; letting all side lengths but one tend to $0$ gives $Mg\le T_ng$." Both claims are correct.
+    - **Upper bound.** Convolving the uniform density on $[0,\max_ih_i]$ with probability measures keeps the density at most $1/\max_ih_i$. The support $J=[\sigma,\sigma+\sum_ih_i]$ has length at most $n\max_ih_i$. Hence $\int g\,d\mu\le\frac{n}{|J|}\int_Jg\le n\,Mg(u)$ for every $u\in J$.
+    - **Lower bound.** Given an interval $I\ni u$, take $\sigma$ to be the left endpoint of $I$, $h_1=|I|-(n-1)\delta$, and $h_j=\delta$ for $j\ge2$. For small $\delta$ the densities are bounded by $2/|I|$, are supported in $I$, and converge almost everywhere to $|I|^{-1}\mathbf 1_I$. Dominated convergence gives $\int g\,d\mu_\delta\to\frac1{|I|}\int_Ig$, and the supremum over $I\ni u$ gives $Mg\le T_ng$.
+- **Lines 506, 508, 514 and 538.** The sequence of Proposition 4.8 is renamed $E^{(j)}$ (S6), consistently. No $E_j$ in the sense of that sequence remains.
+- **Problem 6.1 (line 564).** The phrase "so it suffices to treat the real line" became a precise implication: "By Lemma~\ref{lem:slice} and Tonelli's theorem, if $\|M_Sf\|_p^p=\frac{p}{p-1}\|f\|_p^p$ for some $0\le f\ne0$, then almost every slice $f(\cdot,x')$ is an extremizer for $n=1$ (or vanishes); hence, if the infimum is not attained for $n=1$, it is not attained for any $n$."
+  - This is correct. Lemma 2.5, Lerner's bound on almost every slice and Tonelli's theorem give $\|M_Sf\|_p^p\ge\int\|M[f(\cdot,x')]\|_p^p\,dx'\ge\frac{p}{p-1}\|f\|_p^p$, so equality forces equality on almost every slice.
+  - The statement is conditional and asserts no non-attainment. The paper therefore still stays within the verified record, where non-attainment (C10) is not verified.
+- **Problem 6.2 (line 568).** The convex body is renamed $\mathcal K$, with $M_{\mathcal K}$ and $c_{\mathcal K}(p)$ (S6). No `c_K` or `M_K` remains.
+- **Bibliography (lines 578–604).** The following changed, and all of it is correct (see §C):
+  - the widest label is now declared as `{IJNP}`;
+  - DOIs were added to six entries, and "no. 1" to [Le1] and [Ri];
+  - [IJN] now ends with "Theorem, corollary and section numbers and page references are those of the arXiv version";
+  - the entries [Le2] and [PD] are new;
+  - the citation key `Le` of [Le1] is unchanged.
+
+### C. Bibliographic data
+
+All eight entries are cited, and every citation resolves. All six DOIs resolve at doi.org (HTTP 301 or 302), and their registered metadata match the printed data.
+
+| Entry | Verified data | Status |
+|---|---|---|
+| [GMS] | Bull. London Math. Soc. 29, no. 1, 60–64, 1997; the DOI is an alias of 10.1112/S0024609396002081 | correct |
+| [IJN] | DOI registered for the advance article, online 2016-06-14; issue 2017, no. 8, 2464–2479 (see §8); arXiv:1602.05895 (Ivanisvili, Jaye, Nazarov; 2016-02-18) | correct |
+| [IJNP] | the archived PDF (see R2) | correct |
+| [Le1] | J. Anal. Math. 112, no. 1, 329–349, 2010 | correct |
+| [Le2] | Bull. London Math. Soc. 58, no. 6, article e70419, June 2026; title and author as printed; arXiv:2601.19272 (A. K. Lerner, 2026-01-27) | correct |
+| [MNS] | Proc. Amer. Math. Soc. 141, no. 9, 3171–3181, 2013 | correct |
+| [PD] | arXiv:2210.00526v1 (2022-10-02), by Wu-yi Pan and Xin-han Dong, title as printed; no journal reference on arXiv, and no published version found by title search | "preprint (2022)" is correct |
+| [Ri] | J. London Math. Soc. s1-7, no. 1, 10–13, 1932 | correct; printed as vol. 7, the usual form |
+
+### D. Novelty in view of the later work
+
+- As shown in §B, neither of the two works cited in the new sentence addresses the sharpness of $(p/(p-1))^{1/p}$.
+- I also looked at the works citing them, using a citation index on 2026-12-06. None concerns the sharpness question.
+  - [PD] is cited by two 2022 preprints of W.-Y. Pan. One is on fixed points of the uncentered maximal operator (arXiv:2211.15147), the other on comparing the centered and uncentered operators (arXiv:2211.03121).
+  - [Le2] is cited by one preprint, on the maximal operator on variable Lebesgue spaces (arXiv:2603.09388).
+  - [IJN] is cited by five works, the same five as at the first audit.
+- Further searches of arXiv abstracts and of DOI-registered titles found four more related works. None addresses the sharpness of the lower constant.
+  - Z. Wu and Q. Guo, Canad. Math. Bull. 69 (2026), no. 1, 344–352, determine the $L^p$ operator norm of $M_\mu$ on $\mathbb R$. That is an upper constant.
+  - X. Nie, D. Wu and P. Wang, J. Geom. Anal. (2023), arXiv:2305.00703, prove a rearrangement inequality $cf^{**}\le(M_\mu f)^*\le Cf^{**}$ and compute the norm of $M_\mu$ on $L^{p,\infty}$.
+  - S.-Y. Liao, J. Madrid, E. Palsson and J. Weigt, arXiv:2607.10753 (2026), treat characteristic functions on $\mathbb Z$. Their case $k=0$, $C_{0,p}=(\frac{p+1}{p-1})^{1/p}$, is the sharp *upper* constant, approached by intervals.
+  - F. Liu, Y. Lian and Y. Wang, arXiv:2611.15377 (2026), concern maximal operators on finite graphs.
+- Hence both the hedged statement "As far as we know, the question has been open also for $n=1$" and the new sentence remain accurate.
+
+### E. Compilation and writing rules
+
+- **Compilation.** I compiled a copy in `/tmp/audit2/build2` with three `pdflatex` passes, each with exit status 0.
+  - The log has no errors, no warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - The output has 12 pages, in US letter format.
+  - The PDF metadata give the author as "Paata Ivanisvili". The Creator, Producer, Subject and Keywords fields are empty.
+  - The text of my build, extracted with `pdftotext -layout`, is identical to that of the committed `main.pdf`.
+- **Rendering.** I rendered and inspected pages 1, 2, 6, 11 and 12, which between them contain every changed passage.
+  - Everything typesets correctly. The long archived URL breaks cleanly, and the [IJNP] label fits the label column.
+  - Page 12 now holds the end of §6, the acknowledgment and all eight references, which resolves S7.
+- **Writing rules.** Paata Ivanisvili is the sole author. In both the source and the PDF text, the only mention of companies or tools is the prescribed acknowledgment sentence at line 576. The revision introduces no overclaim and removes the one in the abstract (R1).
+
+### F. The optional suggestions
+
+- S2, S3, S5 and S6 were adopted; for S6 that covers $E^{(j)}$, $\mathcal K$ and $h_i$. S2 was adopted in the form "for fixed $p$". S7 was resolved by the longer bibliography.
+- S4 was adopted only as the context sentence on later work, without the inequality I derived from [Le2]. This is acceptable: the inequality was optional context, and it lies outside the verified record.
+- S1, the title, was declined. This is acceptable for two reasons. The abstract and Theorem 1.1 state the scope precisely. And the bound $(p/(p-1))^{1/p}$ is known in all dimensions, by Corollary 1 of [IJN], only for parallelepipeds, which is the case the paper settles.

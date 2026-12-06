@@ -17,4 +17,5 @@
     arXiv-numbering note, and later work [PD], [Le2]), except the title change, which is left to the author.
   - Revised main.tex md5 ee169f38b284288149d48d83800caa73 (606 lines); main.pdf md5 bb61321bf93a58477c934b37f03bbed5, 12 pages.
     The build is clean.
-- Paper audit 1 re-review: **PASS** (2026-12-06 06:01 PT; optional: 'over cubes contained in a fixed cube' to match [Le2]). Paper audit 2 re-review: running.
+- Paper audit 1 re-review: **PASS** (2026-12-06 06:01 PT; optional: 'over cubes contained in a fixed cube' to match [Le2]). Paper audit 2 re-review: **PASS** (2026-12-06 06:04 PT).
+- Status: **FINAL** (passed two independent paper audits).

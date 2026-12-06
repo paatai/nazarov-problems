@@ -122,3 +122,7 @@ Revisions made on 2026-12-06 in response to `AUDIT_paper_1.md` (6 required items
 - **S4** (numbering of [IJN]): applied, l. 584. The [IJN] entry now ends with "Theorem, corollary and section numbers and page references are those of the arXiv version."
 - **S5** (layout): this is audit 2 S7, resolved.
 - **S6** (title): this is audit 2 S1, not applied.
+
+## After both re-reviews (both PASS)
+- Optional wording nit of audit 1's re-review applied (l. 69): "the maximal operator over cubes [Le2]" → "the maximal operator over cubes
+  contained in a fixed cube [Le2]" (matches the setting of [Le2]; no other change). Recompiled, 12 pages.
