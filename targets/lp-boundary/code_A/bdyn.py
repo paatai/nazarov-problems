@@ -120,6 +120,18 @@ def broom_bd(L, M, top=1.0):
     return L + M + 2, e, [b0, b1], [0.0, top]
 
 
+def dumbbell_bd(m, L, top=1.0):
+    """cliques A = 0..m-1 and C = m..2m-1 joined by a path of L interior vertices (A's vertex m-1 to
+    C's vertex m); b0 (value 0) attached to vertex 0 of A, b1 (value top) to vertex 2m-1 of C."""
+    e = [(i, j) for i in range(m) for j in range(i + 1, m)]
+    e += [(m + i, m + j) for i in range(m) for j in range(i + 1, m)]
+    chain = [m - 1] + [2 * m + i for i in range(L)] + [m]
+    e += [(chain[i], chain[i + 1]) for i in range(len(chain) - 1)]
+    b0, b1 = 2 * m + L, 2 * m + L + 1
+    e += [(0, b0), (2 * m - 1, b1)]
+    return 2 * m + L + 2, e, [b0, b1], [0.0, top]
+
+
 def tree_bd(depth, rng):
     """complete binary tree of given depth (interior); each leaf gets its own boundary child with
     a uniform random value in [0,1]."""

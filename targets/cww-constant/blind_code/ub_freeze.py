@@ -15,7 +15,8 @@ DEG = int(sys.argv[2]) if len(sys.argv) > 2 else 10
 XC = float(sys.argv[3]) if len(sys.argv) > 3 else 1.02
 KAPPA = float(sys.argv[4]) if len(sys.argv) > 4 else 0.1
 OUT = sys.argv[5] if len(sys.argv) > 5 else "ub_design.json"
-TAU0, QMIN = 0.085, 0.002
+QMIN = float(sys.argv[6]) if len(sys.argv) > 6 else 0.002
+TAU0 = 0.085
 
 
 def q_row(d, x, t):

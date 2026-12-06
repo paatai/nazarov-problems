@@ -60,6 +60,10 @@ def exp_scale(p=3.0, K=10, R=200):
         fams.append((f"broom L={L} M={M} data(0,1)", B.broom_bd(L, M, top=1.0)))
     for d in [3, 4, 5]:
         fams.append((f"binary tree depth={d} random leaf data", B.tree_bd(d, rng)))
+    for m, L in [(6, 4), (12, 8), (24, 16)]:
+        fams.append((f"dumbbell m={m} L={L} data(0,1)", B.dumbbell_bd(m, L, top=1.0)))
+    for m, L in [(8, 8), (16, 16), (32, 32)]:
+        fams.append((f"lollipop m={m} L={L} constant data 0", B.lollipop_bd(m, L, top=0.0)))
     for name, (N, e, bnd, vals) in fams:
         t0 = time.time()
         ip, ix, interior, h = B.setup(N, e, bnd, vals, p)

@@ -1,6 +1,6 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.9in]{geometry}
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
@@ -164,9 +164,6 @@ For (A2), (A1) and the boundedness of all gradient curves, which follows from th
 For Theorem~B we exhibit explicit entire functions with a double edge and a bridge that persist under all perturbations of size $10^{-7}$ in the supremum norm on a disk. Persistence is reduced to finitely many strict inequalities for $f$, $f'$, $f''$ on boxes, segments and circles, which are certified in ball arithmetic for all such perturbations at once. The full support of the GEF and its translation invariance then give positive probability. The conclusion contradicts the identification of neighbours with saddles made in \cite{NSV07,NS10,Abr22}, and in \cite[eq.~(9)]{CPP18} for the peaks of Gaussian random fields. For energy landscapes of atomic clusters, Doye and Massen observed empirically that excluding loops and multiple edges from the graph of minima and transition states reduces the number of edges by roughly $30\%$ \cite{DM05}.
 
 Monte Carlo simulations (Section~\ref{sec:numerics}) agree with (A2) and (A3) to three or four digits. They suggest that double edges are extremely rare, about $8\cdot10^{-7}$ per saddle, so that $\frac83-\E N_0\approx2\cdot10^{-6}$, while bridges are common, about $2\%$ of the saddles, so that $\E^0_\cM[M]\approx7.922$. No loop saddle was found among $2.5$ million saddles.
-
-\subsection{Organisation}
-Section~\ref{sec:prelim} collects notation and deterministic facts about the flow. Sections~\ref{sec:A1}--\ref{sec:A2} prove Theorem~A: (A1) in Section~\ref{sec:A1}, the endpoints of the separatrices in Section~\ref{sec:global}, (A3) in Section~\ref{sec:A3} and (A2) in Section~\ref{sec:A2}. Section~\ref{sec:counting} relates $N$, $S$, $M$ and $\deg$. Section~\ref{sec:robust} proves the robust configurations, Section~\ref{sec:cert} describes the computer-assisted verification and how to reproduce it, and Section~\ref{sec:B} completes the proof of Theorem~B. Section~\ref{sec:numerics} reports the numerical evidence and Section~\ref{sec:open} lists open problems.
 
 \begin{figure}[t]
 \centering
@@ -465,7 +462,7 @@ Let $Q=[0,1)^2$ and $\lambda_Z=\frac1\pi$, $\lambda_S=\frac4{3\pi}$, $\lambda_M=
 \E^0_\cZ[\varphi]=\frac1{\lambda_Z}\E\sum_{a\in\cZ_f\cap Q}\varphi(T_af),\qquad
 \E^0_\cM[\varphi]=\frac1{\lambda_M}\E\sum_{m\in\cM_f\cap Q}\varphi(T_mf).
 \]
-These are the Palm expectations of the stationary point processes $\cZ_f$ and $\cM_f$ \cite{Mec67}. Since $B\mapsto\E\sum_{a\in\cZ_f\cap B}\varphi(T_af)$ is translation invariant, and locally finite for bounded $\varphi$, the set $Q$ may be replaced by any Borel set of area one (for unbounded $\varphi$ by monotone convergence from $\min(\varphi,n)$). By covariance, $\deg_f(m)=\deg_{T_mf}(0)$ and $M_f(m)=M_{T_mf}(0)$, so $\E^0_\cM[\deg]=\lambda_M^{-1}\E\sum_{m\in\cM_f\cap Q}\deg(m)$, and similarly for $M$.
+These are the Palm expectations of the stationary point processes $\cZ_f$ and $\cM_f$ \cite{Mec67}. Since the measure $B\mapsto\E\sum_{a\in\cZ_f\cap B}\varphi(T_af)$ is translation invariant, and locally finite for bounded $\varphi$, the set~$Q$ may be replaced by any Borel set of area one (for unbounded $\varphi$ by monotone convergence from $\min(\varphi,n)$). By covariance, $\deg_f(m)=\deg_{T_mf}(0)$ and $M_f(m)=M_{T_mf}(0)$, so $\E^0_\cM[\deg]=\lambda_M^{-1}\E\sum_{m\in\cM_f\cap Q}\deg(m)$, and similarly for $M$.
 
 \subsection{Measurability}
 Let $\cP$ be the set of $f\in\cG$ (Proposition~\ref{prop:global}) for which the conclusions of (N2) hold. It is invariant under every $T_w$ and under multiplication by unimodular constants, and it contains a Borel set of full measure.
@@ -781,7 +778,7 @@ All checks pass (Table~\ref{tab:checks}), in about one and two seconds. We made 
 \end{itemize}
 
 \subsection{Reproducibility}
-The programs accompany the source of this paper in the directory \texttt{code}: \texttt{walls} contains the wall vertices (binary64 numbers, written so that they are read back exactly), \texttt{cert\_main} the proof above and the checks (a), (b), (e), \texttt{cert\_design} check (c), \texttt{cert\_other} check (d), and \texttt{figure} the floating-point script for Figure~\ref{fig:configs}. We used Python~3.12.3, python-flint~0.9.0 (an interface to the ball arithmetic of Arb \cite{Joh17}), mpmath~1.3.0 and NumPy~2.5.5; the wall generator of (c) also uses SciPy~1.18.1. Table~\ref{tab:repro} lists the commands. The printed output of \texttt{name.py} is stored in \texttt{name\_output.txt}, except for the negative controls (\texttt{negative\_controls\_output.txt}) and the robustness runs (\texttt{robustness\_output.txt}); every run except the negative controls ends by stating that all checks passed. The program \texttt{ivcheck.py} reads the cells written by \texttt{cert\_D.py} or \texttt{cert\_B.py}, which must be run first.
+The programs accompany the source of this paper in the directory \texttt{code}: \texttt{walls} contains the wall vertices (binary64 numbers, written so that they are read back exactly), \texttt{cert\_main} the proof above and the checks (a), (b), (e), \texttt{cert\_design} check (c), \texttt{cert\_other} check (d), and \texttt{figure} the floating-point script for Figure~\ref{fig:configs}. We used Python~3.12.3, python-flint~0.9.0 (an interface to the ball arithmetic of Arb \cite{Joh17}), mpmath~1.3.0 and NumPy~2.5.5; the programs of (c) also use SciPy~1.18.1. Table~\ref{tab:repro} lists the commands. The printed output of each run is stored in a file whose name ends in \texttt{output.txt}. Every run ends by stating that all checks passed, except the negative controls: those of \texttt{cert\_main} end by stating that all controls behave as expected, and \texttt{test\_core.py}, which contains negative and positive controls for the routines of (d), prints one truth value per control, with the expected values stated in its source. The program \texttt{ivcheck.py} reads the cells written by \texttt{cert\_D.py} or \texttt{cert\_B.py}, which must be run first.
 
 \begin{table}[t]
 \small
@@ -833,7 +830,7 @@ Since $\E^0_\cM[\deg]=8$, this gives $\E^0_\cM[M]\le8-\P(A_B)/\lambda_M=8-3\pi\,
 \end{proof}
 
 \begin{proof}[Proof of Theorem~B and of the Corollary]
-Theorem~B follows from Theorem~\ref{thm:B}. For every $z$, $N_z(f)=N_0(T_zf)$ and $T_z$ preserves $\gamma$, so $\E N_z=\E N_0<\frac83$. The remaining statements of the Corollary are Theorem~\ref{thm:B}(ii) and (A2).
+Theorem~B follows from Theorem~\ref{thm:B}. For every $z$ we have $N_z(f)=N_0(T_zf)$, and $T_z$ preserves $\gamma$, so $\E N_z=\E N_0<\frac83$. The remaining statements of the Corollary are Theorem~\ref{thm:B}(ii) and (A2).
 \end{proof}
 
 \begin{remark}
@@ -868,7 +865,7 @@ loop saddles per saddle & $0$ in $2{,}506{,}802$ ($95\%$ bound $1.2\cdot10^{-6}$
 \label{tab:mc}
 \end{table}
 
-\emph{Results.} Table~\ref{tab:mc} agrees with (A2) and (A3) to three or four digits. The two double edges found have the same shape: two saddles and a maximum of degree $2$ between them are nearly collinear and nearly degenerate ($|\det\Hess U|\le0.023$ at all three), close to a cusp. Each double edge lowers $N$ by one at both of its zeros, so these counts suggest $\frac83-\E N_0\approx2.1\cdot10^{-6}$ ($95\%$: $0.26$--$7.7\cdot10^{-6}$), far below the statistical error of a direct estimate of $\E N_0$; indeed $N(a)=S(a)$ at all but one of the $1{,}152{,}023$ zeros in the windows. The function $(z^2-1)\exp(0.51z^2+0.58z^4+0.23z^6)$ has a double edge, formed by the saddles $\pm0.2393\,i$ and the zeros $\pm1$, which survived $20$ random perturbations of size $10^{-4}$ but none of $20$ of size $3\cdot10^{-3}$. Bridges, in contrast, are common, and they account for the deficit of $M$: $\deg(m)-M(m)$ equalled the number of bridges at $m$ at all $12{,}938$ maxima tested, and $\E^0_\cM[\deg-M]=0.0777(5)$ agrees with $(\lambda_S/\lambda_M)\cdot0.01946=0.0778$. In $926$ of $950$ bridges examined ($97.5\%$), the zero enclosed by the two ascending separatrices satisfies $S(a)=1$. No maximum of degree $1$ was found among $383{,}906$ maxima.
+\emph{Results.} Table~\ref{tab:mc} agrees with (A2) and (A3) to three or four digits. The two double edges found have the same shape: two saddles and a maximum of degree $2$ between them are nearly collinear and nearly degenerate ($|\det\Hess U|\le0.023$ at all three), close to a cusp. Each double edge lowers $N$ by one at both of its zeros, so these counts suggest $\frac83-\E N_0\approx2.1\cdot10^{-6}$ ($95\%$: $0.26$--$7.7\cdot10^{-6}$), far below the statistical error of a direct estimate of $\E N_0$; indeed $N(a)=S(a)$ at all but one of the $1{,}152{,}023$ zeros in the windows. Bridges, in contrast, are common, and they account for the deficit of $M$: $\deg(m)-M(m)$ equalled the number of bridges at $m$ at all $12{,}938$ maxima tested, and $\E^0_\cM[\deg-M]=0.0777(5)$ agrees with $(\lambda_S/\lambda_M)\cdot0.01946=0.0778$. In $926$ of $950$ bridges examined ($97.5\%$), the zero enclosed by the two ascending separatrices satisfies $S(a)=1$. No maximum of degree $1$ was found among $383{,}906$ maxima.
 
 \emph{Tails.} At all zeros $N\le6$, and $\P(N=n)$ for $n=1,\dots,6$ was $0.02536$, $0.38438$, $0.49134$, $0.09594$, $0.00296$ and $1.7(4)\cdot10^{-5}$. The values of $\log\P(N=n)$ for $n=4,5,6$ are $-2.34$, $-5.82$, $-10.96$, with second difference $-1.7(2)$, which suggests decay faster than exponential, roughly Gaussian in $n$. The tail of $M$ is much heavier: $\P(M>10)=0.1885(7)$, $\P(M>15)=0.0170(2)$ and $\P(M>20)=7.1(4)\cdot10^{-4}$, and the ratio $\P(M>m+1)/\P(M>m)$ decreases slowly, from $0.56$ to $0.49$ for $m=15,\dots,20$. The largest observed values were $M=26$ and $\deg=31$.
 
@@ -904,11 +901,7 @@ Is $\deg(m)-M(m)$ almost surely equal to the number of bridges at $m$?
 If so, the mass transport principle gives $8-\E^0_\cM[M]=4p$, where $p$ is the probability that a typical saddle is a bridge.
 
 \subsection{Tails}
-Question~12.4 of \cite{NSV07} remains open. Every saddle $s$ with $n(s,a_0)\ge1$ lies in the closure of $B(a_0)$, which contains $0$, so $N_0\le S_0\le2\#(\cS_f\cap\bar D(0,\diam B(a_0)))$. Hence, for $\rho\ge1$,
-\[
-\P(N_0>n)\le\P(\diam B(a_0)>\rho)+\P\bigl(\#(\cS_f\cap\bar D(0,\rho))>n/2\bigr),
-\]
-and the first term is at most $Ce^{-c\rho(\log\rho)^{3/2}}$ by \cite[Theorem~1.3]{NSV07}. With $\rho$ a small multiple of $\sqrt n$, the second term concerns saddle counts far above their mean $\frac43\rho^2$, so a large deviation estimate of the same strength for the number of saddles in a disk would give $\P(N_0>n)\le Ce^{-c\sqrt n(\log n)^{3/2}}$. The simulations suggest much faster decay. We have no lower bound. For $M$, Nazarov, Sodin and Volberg suggest that a lower bound may come from perturbations of $z^n-1$, and the simulated tail of $M$ is indeed much heavier than that of $N$.
+Question~12.4 of \cite{NSV07} remains open. Every saddle $s$ with $n(s,a_0)\ge1$ lies in the closure of $B(a_0)$, which contains $0$, so $N_0\le S_0\le2\#(\cS_f\cap\bar D(0,\diam B(a_0)))$. Hence $\P(N_0>n)\le\P(\diam B(a_0)>\rho)+\P(\#(\cS_f\cap\bar D(0,\rho))>n/2)$ for $\rho\ge1$, and the first term is at most $Ce^{-c\rho(\log\rho)^{3/2}}$ by \cite[Theorem~1.3]{NSV07}. With $\rho$ a small multiple of $\sqrt n$, the second term concerns saddle counts far above their mean $\frac43\rho^2$, so a large deviation estimate of the same strength for the number of saddles in a disk would give $\P(N_0>n)\le Ce^{-c\sqrt n(\log n)^{3/2}}$. The simulations suggest much faster decay. We have no lower bound. For $M$, Nazarov, Sodin and Volberg suggest that a lower bound may come from perturbations of $z^n-1$, and the simulated tail of $M$ is indeed much heavier than that of $N$.
 
 \subsection{The skeleton}
 Theorem~B answers a part of \cite[Question~12.5]{NSV07}: loops and $2$-edge cuts of the skeleton occur with positive probability, so neither is excluded by an almost sure topological restriction. More generally, the proof of Theorem~\ref{thm:B} shows that every configuration of finitely many critical points and separatrices that can be certified, as in Section~\ref{sec:robust}, for all $f$ in a set $\{\sup_{|z|\le R}|f-g|\le\eps\}$ occurs with positive probability. The almost sure restrictions found here are that every local maximum has degree at least $1$ (Lemma~\ref{lem:sectors}) and that the maximum of a bridge has degree at least $3$ (Lemma~\ref{lem:bridge}); by the Remark above, the absence of loop saddles would imply that every local maximum has degree at least $2$.

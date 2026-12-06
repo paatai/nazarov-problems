@@ -46,7 +46,8 @@ def chebder_exact(c):
 A0 = [Fraction(v) for v in D["coef"]]
 A1 = chebder_exact(A0)
 A2 = chebder_exact(A1)
-A0a, A1a, A2a = ([arb(v.numerator) / v.denominator for v in L] for L in (A0, A1, A2))
+A3 = chebder_exact(A2)
+A0a, A1a, A2a, A3a = ([arb(v.numerator) / v.denominator for v in L] for L in (A0, A1, A2, A3))
 
 C = arb(D["C"])
 US, UE = arb(D["US"]), arb(D["UE"])
@@ -67,6 +68,14 @@ def cheb(c, w):
     return c[0] + w * b1 - b2
 
 
+def cheb_mv(c, dc, w):
+    """mean-value form: c(w) in c(mid w) + c'(w) [-rad w, rad w]; tighter than Clenshaw on balls."""
+    r = w.rad()
+    if r == 0:
+        return cheb(c, w)
+    return cheb(c, w.mid()) + cheb(dc, w) * arb(0, r)
+
+
 def Phi(x):
     return SQ * (x / R2).erfc()
 
@@ -80,19 +89,19 @@ def wof(x):
 
 
 def P(x):
-    return cheb(A0a, wof(x))
+    return cheb_mv(A0a, A1a, wof(x))
 
 
 def dP(x):
-    return -cheb(A1a, wof(x)) * (2 / DU) * gauss(x)
+    return -cheb_mv(A1a, A2a, wof(x)) * (2 / DU) * gauss(x)
 
 
 def sig1(x):
-    return cheb(A1a, wof(x)) * (2 / DU)
+    return cheb_mv(A1a, A2a, wof(x)) * (2 / DU)
 
 
 def sig2(x):
-    return cheb(A2a, wof(x)) * (2 / DU) ** 2
+    return cheb_mv(A2a, A3a, wof(x)) * (2 / DU) ** 2
 
 
 def Bt(y):          # only used for y > 0 in the cover computations

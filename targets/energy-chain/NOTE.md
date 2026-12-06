@@ -49,3 +49,8 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
   has growth rate ≤ c* = 1.1219 ⇒ sup u(t) ≤ 3/4 + √(9/16 + 1.122t) (√t growth). [conditional on exact periodic front] pointwise arguments
   cannot beat √t (excess oscillates along the level-1 front with zero drift). Missing lemma ML-Ψ (time-averaged sup_t Ψ ≤ K_Ψ ⇒ C ≈ 1.84).
   Hostile audit + blind reconstruction of A0, B1, B2 launched; round-3 constructor C on ML-Ψ launched.
+- 2026-12-06 04:42 PT — constructor C (round 3) [claimed, audit pending]: C1 exact weighted identity (Σθ^k(u_k−c)², three dissipation
+  terms); C2 site-wise all-time bound u_k(t) ≤ 1 + 1.2√(k+5) (any forcing; bound 100 at all sites k ≤ 6800 forever); C3 constant forcing
+  f ≡ c²: exponential decay of Σ2^{−k}(u_k−c)², convergence at sites j < ct/ln 2, data in c+ℓ² bounded; C4 weighted ℓ² contraction for
+  constant forcing; "dam-regress" lemma; no coordinatewise comparison principle. Boundary-anchored functionals cannot beat √k at site k;
+  a uniform bound needs a translation-invariant time-averaged statement (ML-Ψ). Hostile audit + blind reconstruction of C1–C4 launched.
