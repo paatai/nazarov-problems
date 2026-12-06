@@ -18,7 +18,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Weighted inequalities, Bellman functions and dyadic analysis
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N002 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | Nazarov–Treil' (1996) | UNCLEAR | No progress yet. | [PDF](problems/N002-is-the-strong-a-p-0-condition-sufficient-for-any/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N004 | two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent? | Nazarov–Treil–Volberg (1997) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N004-two-weight-l-p-p-2-bounds-for-the-haar-multiplie/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -48,7 +48,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N036 | Mutual (non-)implications between four weak-boundedness conditions | Nazarov–Treil–Volberg (2003) | STILL OPEN | No progress yet. | [PDF](problems/N036-mutual-non-implications-between-four-weak-bounde/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N037 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | Nazarov–Volberg (2008) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N037-multidimensional-curvature-type-criterion-for-l/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -73,7 +73,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Random analytic functions and random zeros
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N061 | $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument | Nazarov–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N061-1-as-0-in-coarse-equidistribution-of-the-argumen/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N062 | Marshall–Smith angular-mass inequality without univalence | Nazarov–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N062-marshall-smith-angular-mass-inequality-without-u/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -96,7 +96,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Nodal sets, eigenfunctions and unique continuation
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N081 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N081-remove-the-loss-in-the-local-asymmetry-bound-on/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N082 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | Nazarov–Polterovich–Sodin (2004) | STILL OPEN | No progress yet. | [PDF](problems/N082-can-the-quasiconformal-map-in-f-u-h-be-chosen-bi/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -119,7 +119,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Convex and geometric analysis
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N101 | Reinhardt's problem (the smoothed octagon is the worst packer) | Nazarov (1986) | UNCLEAR | No progress yet. | [PDF](problems/N101-reinhardt-s-problem-the-smoothed-octagon-is-the/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N104 | deriving the sharp dimensional dilation inequality from the dimension-free one | Bobkov–Nazarov (2008) | UNCLEAR | No progress yet. | [PDF](problems/N104-deriving-the-sharp-dimensional-dilation-inequali/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -143,7 +143,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Uncertainty principles, exponential sums and quasianalyticity
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N125 | Zeros of exponential sums with bounded complex frequencies in discs of radius δl | Nazarov (1992) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N125-zeros-of-exponential-sums-with-bounded-complex-f/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N127 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | Nazarov (1992) | STILL OPEN | No progress yet. | [PDF](problems/N127-kislyakov-type-conjecture-p-sets-versus-uniform/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -171,7 +171,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Approximation theory and Fourier analysis
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N149 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | Nazarov–Peherstorfer–Volberg–Yuditskii (2003) | UNCLEAR | No progress yet. | [PDF](problems/N149-jacobi-counterpart-of-simon-s-higher-order-szeg/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N150 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | Mashreghi–Nazarov–Havin (2006) | UNCLEAR | No progress yet. | [PDF](problems/N150-common-approach-to-bm1-positive-majorants-and-bm/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -190,7 +190,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Operator theory and partial differential equations
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N164 | Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | Kiselev–Nazarov–Volberg (2006) | STILL OPEN | No progress yet. | [PDF](problems/N164-global-regularity-or-blow-up-for-supercritical-d/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N165 | Sharpness of the KNV double-exponential gradient bound for critical SQG | Kiselev–Nazarov–Volberg (2006) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N165-sharpness-of-the-knv-double-exponential-gradient/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -210,7 +210,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Probability, combinatorics and the Hamming cube
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N185 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | Holtz–Nazarov–Peres (2008) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N185-bernoulli-factory-rate-n-for-integer-zygmund-cas/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N186 | Bernoulli factories with a finite α-th moment of the number of tosses | Holtz–Nazarov–Peres (2008) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N186-bernoulli-factories-with-a-finite-th-moment-of-t/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -245,7 +245,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Problems from Nazarov's own problem page
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N227 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | Nazarov (web page) (2008) | UNCLEAR | No progress yet. | [PDF](problems/N227-the-positivity-set-of-a-harmonic-polynomial-in-r/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N228 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N228-joel-shapiro-s-question-z-n-f-z-n-0-for-self-map/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -259,7 +259,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 ### Problems attributed to Nazarov in later papers
 
-| ID | Problem | Source (year) | Literature status | Our progress | PDF | |
+| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |
 |---|---|---|---|---|---|:-:|
 | N219 | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | attributed () | STILL OPEN | No progress yet. | [PDF](problems/N219-endpoint-0-local-smoothing-for-the-wave-equation/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
 | N223 | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | attributed () | STILL OPEN | No progress yet. | [PDF](problems/N223-lebesgue-constants-nn-for-dilates-of-any-bounded/problem.pdf) | <img src="assets/status/open.svg" width="14" alt="open"> |
@@ -269,7 +269,7 @@ Status: <img src="assets/status/solved.svg" width="14" alt="solved"> solved by t
 
 Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). Paper names link to the journal page (DOI) or, failing that, to arXiv.
 
-| ID | Problem | Source (year) | Solution | |
+| ID | Problem | Source (year) | Solution | Status |
 |---|---|---|---|:-:|
 | N001 | the exact Bellman function of the dyadic Carleson embedding theorem | Nazarov–Treil' (1996) | - A. Melas, "The Bellman functions of dyadic-like maximal operators and related inequalities", Adv. Math. 192 (2005) 310–340, DOI 10.1016/j.aim.2004.04.013, found the formula by combinatorial arguments. - V. Vasyunin and A. Volberg, "Monge–Ampère equation and Bellman optimization of Carleson embedding theorems", Amer. Math. Soc. Transl. (2) 226 (2009) 195–238, DOI 10.1090/trans2/226/16, arXiv:0803 | <img src="assets/status/known.svg" width="14" alt="known"> |
 | N003 | matrix Jones factorization and Rubio de Francia extrapolation | Nazarov–Treil' (1996) | M. Bownik and D. Cruz-Uribe, "Extrapolation and factorization of matrix weights", arXiv:2210.09443, Math. Ann. 395 (2026), DOI 10.1007/s00208-026-03465-x. They prove a Rubio de Francia extrapolation theorem for matrix A_p weights, and a Jones-type factorization of matrix A_p weights in terms of matrix A_1 weights. D. Cruz-Uribe's survey arXiv:2508.13352 says of these problems: "These problems were | <img src="assets/status/known.svg" width="14" alt="known"> |

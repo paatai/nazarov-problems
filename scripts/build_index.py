@@ -5,7 +5,7 @@ Links: `solution_refs` (SOLVED entries) and `status_refs` (PARTIALLY SOLVED / UN
 {label, url, locator?}; every url must have been checked to resolve to the right paper (DOI preferred, else arXiv).
 Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists.
 
-Status disks (last column): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
+Status disks (last column, headed "Status" so that GitHub's table layout cannot collapse it): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
 `our_status` starts with "verified" (passed hostile audit and blind reconstruction) and `progress` is `full` resp. `partial`;
 red in every other case (no progress, `progress: none`, or claims still under audit)."""
 import os
@@ -122,7 +122,7 @@ def main():
         if not group:
             continue
         lines += [f"### {area}", "",
-                  "| ID | Problem | Source (year) | Literature status | Our progress | PDF | |",
+                  "| ID | Problem | Source (year) | Literature status | Our progress | PDF | Status |",
                   "|---|---|---|---|---|---|:-:|"]
         for p in sorted(group, key=lambda q: q["id"]):
             d = f"problems/{p['id']}-{p['slug']}"
@@ -141,7 +141,7 @@ def main():
     lines += [f"## Solved problems ({len(solved)})", "",
               "Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). "
               "Paper names link to the journal page (DOI) or, failing that, to arXiv.", "",
-              "| ID | Problem | Source (year) | Solution | |", "|---|---|---|---|:-:|"]
+              "| ID | Problem | Source (year) | Solution | Status |", "|---|---|---|---|:-:|"]
     for p in sorted(solved, key=lambda q: q["id"]):
         sol = render_refs(p.get("solution_refs")) or esc(p.get("solution_citation"))
         lines.append(f"| {p['id']} | {esc(p['title'])} | {esc(p['source_short'])} ({p['year']}) | {sol} | "
