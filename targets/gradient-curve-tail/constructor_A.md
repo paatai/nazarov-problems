@@ -15,11 +15,15 @@ Write $\Lambda(R)=-\log\mathbb P(\ell_0>R)$. Known before: $\Lambda(R)\le CR^{8/
 | Lemma 2.5 | Palm formula: $\mathbb E\sum_{a\in\mathcal Z\cap Q}\varphi(T_af)=\frac1\pi\mathbb E[\lvert\xi_1\rvert^2\varphi(f^{(0)})]$, $f^{(0)}=\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$ | [proved] §2 (standard Kac–Rice) |
 | **Theorem 1** | $\mathbb P(\ell_z>R)\le C\,R\,e^{-2R}$ for $R\ge1$; i.e. $\Lambda(R)\ge2R-\log R-C$ | [proved] §2 |
 | Prop. 3 | reduction: $\mathbb P(\ell_0>2L)\le e^{-L^2/M}+e^{-e^{2M}}+\mathbb P^*(\mathrm{SL}_{M,L})$ (long arcs in deep sublevel sets) | [proved] §3 |
-| Conjecture | $\Lambda(R)=R^{3/2+o(1)}$; the length tail is strictly heavier than the distance tail $e^{-R^{8/5}}$ | [heuristic] §4–5 |
-| Spiral model | explicit entire function with an Archimedean-spiral crest; long gradient curve of small diameter | [numerical] §6 |
-| Missing lemmas | (SL) sublevel length–area estimate (upper bound $3/2$); (RS) robust spiral lemma (lower bound $3/2$) | §7 |
+| Lemma 5.1 | tentacle lemma for an arbitrary curved strip (flux form of the NSV §9 argument): area $\ge\frac W4e^{-6L/v}$ | [proved] §5 |
+| Prop. 5.2 | robust strip conditions on an event $E$ $\Rightarrow$ $\mathbb P(\ell_0\ge\frac L2)\ge\mathbb P(E)\frac{W}{4\pi r^2}e^{-6L/v}$ | [proved] §5 |
+| Cor. 5.3 | $\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$ (spiral crest), strictly below the distance exponent $8/5$ | [conditional on Lemma RS] §5 |
+| Conjecture | $\Lambda(R)=R^{3/2+o(1)}$; the length tail is strictly heavier than the distance tail $e^{-R^{8/5}}$ | [heuristic] §4 |
+| Spiral model | explicit entire function with an Archimedean-spiral crest: arcs of length up to 1213 in a disc of diameter 80, robust | [numerical] §6 |
+| Missing lemmas | (RS) robust spiral lemma (deterministic asymptotics); (SL) sublevel length–area estimate | §7 |
 
-So after this file: $\;2R-\log R-C\;\le\;\Lambda(R)\;\le\;CR^{8/5}$ [proved], conjecturally $\Lambda(R)=R^{3/2+o(1)}$.
+So after this file: $\;2R-\log R-C\;\le\;\Lambda(R)\;\le\;CR^{8/5}$ [proved], $\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$ [conditional on RS],
+conjecturally $\Lambda(R)=R^{3/2+o(1)}$.
 
 ## 1. Setting
 
@@ -216,9 +220,14 @@ $$\tfrac2\pi\!\int D\,dm_2+\tfrac{2L}{v}+O(gL\log L)=\tfrac{g}{\pi}vL^2+\tfrac{2
 using $\int D\,dm_2=v\int_0^r\frac{\pi(r^2-\rho^2)}{g}2\pi\rho\,d\rho=\frac{\pi^2v}{2g}r^4=\frac{v\,gL^2}{2}$. Optimum
 $v=\sqrt{2\pi/(gL)}$, cost $\approx2\sqrt{2g/\pi}\,L^{3/2}$.
 The arm spacing is limited below by interference: with coherent-state arms (§5) the neighbouring arm changes $U$ near a crest by
-$\approx2e^{-g^2}\cos(2gx)$ (exact for straight parallel crests, a theta function), and inside the strip $|y|\le g/4$ the induced
-tangential slope is $\lesssim2ge^{-g^2/2}$, which must be $\le v/2$: $g\asymp\sqrt{\log L}$. Adjacent turns differ in depth by
-$2\pi\rho v\le2\pi rv\approx2\pi\sqrt2=O(1)\ll g^2$, so the deeper arm is not swamped. Net heuristic cost:
+$\approx2e^{-g^2}\cos(2gx)$ (exact for straight parallel crests at equal depth: $e^{z^2/2}\sum_je^{-2ijgz-j^2g^2}$, a theta function,
+$U\approx-(y-jg)^2$, zeros spaced $\pi/g$ on the troughs, density $1/\pi$). Adjacent turns differ in depth by $\Delta=2\pi\rho v$; the
+shallower outer turn then dominates on the outer side earlier: the trough sits at distance $(g^2-\Delta)/(2g)$ from the deeper
+crest, and at offset $y$ towards it the neighbour's relative size is $\lesssim e^{2gy-g^2+\Delta}$ (crude absolute bound
+$e^{-(g-y)^2/2+y^2+\Delta}$). Keeping its tangential effect $\le v/4$ on a strip of half-width $W$ needs roughly
+$g^2/2\ge\Delta+gW+\log(Cg/v)$. At the optimum $\Delta\le2\pi rv\approx2\pi\sqrt2=O(1)$, so $g\asymp\sqrt{\log L}$ suffices
+(§6: $g=3.5$, $\Delta\approx5$ fails; $g=4$, $\Delta\le3.8$ passes). The ends of the arm must be tapered smoothly: an abrupt end
+leaks $\asymp e^{-g^2/2}/g$ (not $e^{-g^2}$) onto the next turn (§6). Net heuristic cost:
 $$\Lambda(L)\lesssim L^{3/2}(\log L)^{1/4}.$$
 
 **Why not cheaper.** Let the curve have length $2L$ and travel time $T$ (cost $2T$, Lemma 2.2). By Proposition 3, if $T<L^2/(2M)$
@@ -230,3 +239,138 @@ and the area×depth cost) together make up Lemma SL (§7).
 ### Conjecture 4.1 [heuristic]
 $\Lambda(R)=-\log\mathbb P(\ell_z>R)=R^{3/2+o(1)}$; more precisely $cR^{3/2}(\log R)^{-C}\le\Lambda(R)\le CR^{3/2}(\log R)^{C}$.
 In particular the length tail is much heavier than the distance tail: $\mathbb P(\ell_z>R)\gg\mathbb P(|z-a_z|>R)\approx e^{-R^{8/5}}$.
+
+## 5. Lower bound: the tentacle lemma [proved] and the spiral [conditional on Lemma RS]
+
+### Lemma 5.1 (tentacle) [proved]
+Let $p:[s_a,s_b]\to\mathbb C$ be $C^2$, unit speed, curvature $|\kappa|\le\kappa_0$, $t=p'$, $n=it$; let $0<W\le\frac1{2\kappa_0}$ and
+assume $\Psi(s,y)=p(s)+yn(s)$ is injective on $Q=[s_a,s_b]\times[-W,W]$. Put $S=\Psi(Q)$, $J(s)=\Psi(\{s\}\times[-W,W])$. Let $f\ne0$
+on $S$ and assume
+(i') $\langle-\nabla U(\Psi(s,\pm W)),\pm n(s)\rangle>0$ for all $s$ (the field leaves $S$ through its sides);
+(ii') $\frac v2\le\langle-\nabla U(\Psi(s,y)),t(s)\rangle\le2v$ on $Q$.
+Let $\mathcal T$ be the set of $z\in S$ whose forward gradient curve stays in $S$ until it meets $J(s_b)$. Then
+$$m_2\bigl(\mathcal T\cap\Psi([s_a,s_a+1]\times[-W,W])\bigr)\ge\tfrac W4\,e^{-6(s_b-s_a)/v},$$
+and every $z$ in this set that lies in a basin has $\ell_z\ge\frac12(s_b-s_a-1)$.
+
+*Proof.* In the coordinates $(s,y)$ the Jacobian of $\Psi$ is $1-\kappa y\in[\frac12,\frac32]$ and $|\nabla s|=(1-\kappa y)^{-1}\le2$.
+Along a gradient curve in $S$, $\frac{ds}{d\tau}=\langle-\nabla U,t\rangle/(1-\kappa y)\in[\frac v3,4v]$. By (i'), a curve can leave $S$
+forwards only through the sides, and a backward curve starting in $S$ cannot leave through the sides (that would be a forward
+entry). Let $\Gamma_s=\mathcal T\cap J(s)$ and $F(s)=\int_{\Gamma_s}\langle-\nabla U,t(s)\rangle\,d\sigma$ (flux through $\Gamma_s$); by (ii'),
+$\frac v2|\Gamma_s|\le F(s)\le2v|\Gamma_s|$. For $s<s'$ the first-hitting map $\Theta:\Gamma_s\to\Gamma_{s'}$ is a bijection: forwards, $s$
+increases, so the curve meets $J(s')$ before $J(s_b)$; backwards, a curve from $\Gamma_{s'}$ stays in $S$ and $s$ decreases at
+rate $\ge v/3$, so it meets $J(s)$, at a point of $\Gamma_s$. Its hitting time $t_{s'}(\sigma)$ is smooth (transversality) and
+$t_{s'}\le3(s'-s)/v$. For the flux form $\omega=\iota_X(dx\wedge dy)$ of $X=-\nabla U$, $L_X\omega=\iota_X(\operatorname{div}X\,dx\wedge dy)
+=2\omega$, so $(\Phi^t)^*\omega=e^{2t}\omega$; since $\omega(X)=0$, the variable hitting time does not matter and
+$\Theta^*\omega=e^{2t_{s'}(\sigma)}\omega$ on $\Gamma_s$. Hence $F(s')=\int_{\Gamma_s}e^{2t_{s'}}\omega\le e^{6(s'-s)/v}F(s)$. With
+$s'=s_b$, $\Gamma_{s_b}=J(s_b)$ and $F(s_b)\ge vW$, so $|\Gamma_s|\ge F(s)/(2v)\ge\frac W2e^{-6(s_b-s)/v}$. Integrating over
+$s\in[s_a,s_a+1]$ with Jacobian $\ge\frac12$ gives the area bound. For $z$ in the set, the curve from $z$ to $J(s_b)$ stays in $S$ and
+$s$ increases by $\ge s_b-s_a-1$ along it; since $|\nabla s|\le2$ its length is $\ge\frac12(s_b-s_a-1)$, and $\ell_z$ is at least this. $\square$
+
+(This is the flux argument of [NSV §9, source label `lemma8.2`] in Liouville form, for an arbitrary curved strip.)
+
+### Proposition 5.2 [proved]
+Let $E\subset H$ be Borel and suppose every $f\in E$ satisfies the hypotheses of Lemma 5.1 with the same $p,W,v,s_a,s_b$ and
+$S\subset D(0,r)$. Then $\mathbb P\bigl(\ell_0\ge\frac12(s_b-s_a-1)\bigr)\ge\mathbb P(E)\,\frac{W}{4\pi r^2}\,e^{-6(s_b-s_a)/v}$.
+
+*Proof.* By Tonelli and stationarity, $\pi r^2\,\mathbb P(\ell_0>\lambda)=\mathbb E\,m_2\{z\in D(0,r):\ell_z>\lambda\}$ ($\ell_z$ is Borel in
+$(z,f)$ as in Lemma 2.2: it is the increasing limit of the lengths down to the level $U(z)-k$). On $E$ the integrand is at least the
+area in Lemma 5.1, since a.e. point lies in a basin. $\square$
+
+### The spiral function
+Fix the gap $g>0$, radii $\rho_{\rm in}<\rho_{\rm out}$, drift $v$, taper $\sigma_0$. Let $p$ be the Archimedean spiral
+$b\theta e^{i\theta}$, $b=g/2\pi$, $\theta\in[\rho_{\rm in}/b,\rho_{\rm out}/b]$, traversed inwards, parametrised by arclength $s\in[0,L]$,
+$L\approx\pi(\rho_{\rm out}^2-\rho_{\rm in}^2)/g$. Put
+$$g_*(z)=\int_0^LA(s)e^{i\psi(s)}k_{p(s)}(z)\,ds,\qquad k_p(z)=e^{z\bar p-|p|^2/2},\quad \psi'=\Im(\bar pp'),\quad
+A(s)=e^{-vs}\chi(s),$$
+with $\chi$ a product of two erf ramps of width $\sigma_0$ at the ends. Then $g_*$ is entire, with
+$g_*(z)e^{-|z|^2/2}=\int Ae^{i\psi+i\Im(z\bar p)}e^{-|z-p|^2/2}ds$ and $g_*'(z)e^{-|z|^2/2}=\int Ae^{i\psi+i\Im(z\bar p)}\,\bar p\,e^{-|z-p|^2/2}ds$.
+$\psi$ makes the phase stationary to second order along the arm ($\frac{d}{ds}[\psi+\Im(z\bar p)]=\Im((z-p)\bar p')$ vanishes at $z=p(s)$,
+and so does its derivative), so on the arm $|g_*|e^{-|z|^2/2}\approx\sqrt{2\pi}A(s)$, $U\approx\log\sqrt{2\pi}-vs-y^2$ at normal
+offset $y$ (exact for a straight line: $\int e^{zs-s^2/2-vs}ds=\sqrt{2\pi}e^{(z-v)^2/2}$). Its Fock coefficients are a chirp:
+$c_k=\int Ae^{i\psi}\bar p^k e^{-|p|^2/2}ds/\sqrt{k!}$, whose phase is stationary exactly where $|p|=\sqrt k$, giving
+$|c_k|\approx\pi\sqrt2(2\pi)^{-1/4}g^{-1/2}e^{-D(\sqrt k)}$ with $D(\rho)=v\,s(\rho)$, $s(\rho)=\pi(\rho_{\rm out}^2-\rho^2)/g$ [heuristic;
+confirmed to 2.2% in §6].
+
+**Pinning event.** $E=\{|\xi_k-c_k|\le\varepsilon_k,\ k\le K_0\}\cap E_{\rm tail}$ with $\varepsilon_k=\eta e^{-D(\sqrt k)}$,
+$K_0=(\rho_{\rm out}+a)^2$, and $E_{\rm tail}=\{|\xi_k|\le1+\log k,\ k>K_0\}$ ($\mathbb P(E_{\rm tail})\ge c>0$). By independence and
+$\mathbb P(|\xi-c|\le\varepsilon)\ge\varepsilon^2e^{-(|c|+\varepsilon)^2}$:
+$$-\log\mathbb P(E)\le\sum_{k\le K_0}\bigl(2D(\sqrt k)+2\log\tfrac1\eta+(|c_k|+\varepsilon_k)^2\bigr)+C
+=\tfrac2\pi\!\int D\,dm_2\,(1+o(1))+O(K_0\log\tfrac1\eta).\quad\text{[proved, given the }c_k\text{]}$$
+
+### Lemma RS (robust spiral) — the missing lemma for the lower bound [to prove]
+There are absolute $A_0,C$ such that for $L\ge L_0$, with $g=\sqrt{A_0\log L}$, $\rho_{\rm in}=L^{1/4}$, $\pi\rho_{\rm out}^2=gL$,
+$v=(gL)^{-1/2}$, $W=\frac12$, $\eta=L^{-C}$, $a=C\sqrt{\log L}$, $\sigma_0=2$: every $f\in E$ satisfies (i') and (ii') of Lemma 5.1 on
+the strip of half-width $W$ around $p([s_a,s_b])$, $s_a=C$, $s_b=L-C$ (around the crest line of $U_f$, which lies within
+$O(1/\rho_{\rm in})$ of $p$).
+
+Content of RS: (a) deterministic uniform Laplace/stationary-phase asymptotics for $g_*$ on the strip of half-width 1, with
+$|g_*|e^{-|z|^2/2}\ge ce^{-vs-y^2}$ and errors $O(\kappa)=O(1/\rho)$ in $\nabla U$ transversally. Tangentially the curvature
+correction to $U$ on the crest is $O(\kappa^2+v^2)$ (the cubic phase $\kappa\sigma^3/3$ enters at second order), with $s$-derivative
+$O(\kappa|\kappa'|)=O(g\rho^{-4})\le v/10$ for $\rho\ge\rho_{\rm in}=L^{1/4}$. The inner disc costs only $O(\rho_{\rm in}^2vL)=O(L)$
+(pin $k<\rho_{\rm in}^2$ at precision $\eta e^{-vL}$) and loses only $O(\rho_{\rm in}^2/g)$ of length. (b) the other turns, bounded crudely by $\int Ae^{-|z-p|^2/2}$, contribute
+$\lesssim e^{-(g-1)^2/2+\Delta+1}$ relative, with $\Delta\le2\pi\rho_{\rm out}v=2\sqrt\pi$, and their effect on $\nabla U$ is $\le v/10$ once
+$g^2\ge A_0\log L$; (c) on $E$, $|h|e^{-|z|^2/2}\le L^{-C'}e^{-D}$ and the same for $h'$ (sum of $\varepsilon_k|z|^ke^{-|z|^2/2}/\sqrt{k!}$:
+the $k$-th term is $\lesssim e^{-(k-|z|^2)^2/(4k)}$ relative to its peak at $|z|=\sqrt k$, while
+$D(\sqrt k)-D(|z|)=-v\pi(k-|z|^2)/g$; optimising, the mismatch costs a factor $e^{(v\pi/g)^2k}\le e^{\pi/g^2}$), so
+$\nabla U_f-\nabla U_{g_*}=O(L^{-C''})$ on the strip. Items
+(b) and (c) are routine; (a) is a careful but standard computation, done numerically in §6 and not yet written with constants.
+
+### Corollary 5.3 [conditional on Lemma RS]
+$\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$ for $R\ge2$.
+
+*Proof given RS.* Proposition 5.2 with $s_b-s_a\ge L-2C$, $r=\rho_{\rm out}+1$, $W=\frac12$:
+$\Lambda(\frac L2-C)\le-\log\mathbb P(E)+\frac{6L}{v}+O(\log L)$. Here $\frac2\pi\int D\,dm_2=\frac{vgL^2}{\pi}=\frac{\sqrt g\,L^{3/2}}{\pi}$,
+$K_0\log\frac1\eta=O(gL\log L)$, $\frac{6L}{v}=6\sqrt g\,L^{3/2}$, and $\sqrt g=O((\log L)^{1/4})$. $\square$
+
+Together with Theorem 1 and the trivial bound, RS would give $2R-\log R-C\le\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$. That would prove that
+the length tail is heavier than the distance tail ($3/2<8/5$), i.e. it is not governed by $|z-a_z|$; the exact order would still
+need Lemma SL.
+
+## 6. Numerical evidence for Lemma RS [numerical]
+
+Code: `code_A/spiral.py` (model, perturbations, RK4 flows), `code_A/run_checks.py` (checks), output `code_A/results_A.txt`.
+Grid $ds=0.04$ along the arm, taper $\sigma_0=1.5$, $\rho_{\rm in}=6$, $W=0.5$, 240 normal sections (9 offsets each) for (i')/(ii').
+The ascending flow $\dot z=+\nabla U$ is integrated from a point near the inner end of the arm. Backwards in time the crest
+attracts, so this is numerically stable, unlike the forward flow, which needs a starting point within $e^{-2T}$ of the crest. Every
+point of the ascending curve has a descending gradient curve that runs back along the arm through the start point and into the sink.
+
+| gap | $\rho_{\rm out}$ | $v$ | arm $L$ | sections violating (i')/(ii') | drift range in strip | min outward push | ascending curve: length (time) | max dist. to arm | end-to-end | disc diameter |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 20 | 0.03 | 286 | 0/240 | [0.026, 0.032] | 0.967 | 270.7 (9138) | 0.020 | 20.6 | 40 |
+| 4 | 30 | 0.02 | 679 | 0/240 | [0.0185, 0.0216] | 0.967 | 663.3 (33304) | 0.020 | 30.1 | 60 |
+| 4 | 40 | 0.015 | 1229 | 0/240 | [0.0126, 0.0163] | 0.967 | 1213.0 (81024) | 0.020 | 41.3 | 80 |
+| 3.5 | 20 | 0.05 | 327 | 71/240 | [−0.38, 0.36] | 0.73 | 312 | 0.027 | 21 | 40 |
+
+- On the arm, $U+vs-\log\sqrt{2\pi}\in[-0.002,0.003]$ in all runs (the coherent-state asymptotics are accurate).
+- The descending curve from the start point reaches a zero after length $\approx2.1$, so the full gradient curves have length
+  $\approx L-16$, inside a disc of diameter $2\rho_{\rm out}\approx2\sqrt{gL/\pi}$.
+- Chirp check: $|c_k|e^{D(\sqrt k)}$ divided by the predicted constant lies in $[0.978,1.011]$ over the arm range (all runs).
+- Robustness (worst case over the pinning event, $|\xi_k-c_k|\le\varepsilon_k$, $\eta=10^{-6}$, $K_0=(\rho_{\rm out}+3)^2$):
+  $\sup|\delta\nabla U|\le3.4\cdot10^{-4},\ 6.6\cdot10^{-4},\ 1.04\cdot10^{-3}$ against drift margins $v/2=0.015,0.010,0.0075$. A random
+  perturbation (pinned part plus a free GEF tail for $K_0<k\le(\rho_{\rm out}+10)^2$) leaves 0 violations and the same ascending curve.
+- Failure modes seen and explained: (1) gap 3.5 with $v=0.05$ has turn-to-turn depth difference $\Delta=2\pi\rho v\approx5$, and the
+  shallower outer turn swamps the strip; this matches the criterion $g^2/2\gtrsim\Delta+gW+\log(Cg/v)$. (2) Untapered ends create a
+  critical point on the next turn (seen at $s\approx114$ before tapering, drift reversed to $-0.18$).
+- Cost bookkeeping at these sizes ($-\log\mathbb P(E)$ bound / $\sum2D_k$ / $6L/v$): 18423/3748/57255, 42885/12717/203730,
+  81351/30162/491588. The tentacle term dominates; finite sizes say nothing about exponents.
+
+## 7. The smallest missing lemmas
+
+**Lemma RS** (§5): deterministic uniform asymptotics for the explicit spiral $g_*$ plus routine perturbation bounds. Given RS,
+Corollary 5.3 holds: $\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$, strictly below the distance exponent $8/5$. Evidence: §6.
+
+**Lemma SL** (sublevel length–area, for the upper bound). For $L\ge2$ and $\log^2L\le M\le L$:
+$\mathbb P^*(\exists$ gradient arc of length $\ge L$ in $\bar D(0,2L)\cap\{U\le-M\})\le C\exp(-cLM/(\log L)^{C})$.
+Given SL, Corollary 3.1 gives $\Lambda(R)\ge cR^{3/2}(\log R)^{-C}$, matching RS. Status: [heuristic]. The case of large diameter
+reduces to [NSV, Thm 4.3] (§3 Remark (a)); the open case is a winding arc with diameter $\le L/\sqrt M$. Heuristic support: spiral
+packing realises $LM$ (§4), and a fat region at depth $M$ costs (area)$\times M$ by the coefficient count of §4 item 2. Missing: a
+deterministic packing statement (distinct turns of one gradient curve in $\{U\le-M\}$ are at distance $\gtrsim1$, or else force many
+zeros or a much deeper set), combined with an area×depth large-deviation bound for $\log|f|$.
+
+## 8. Status
+- [proved] Lemma 2.2 ($\mathbb P(\tau_z>t)=e^{-2t}$), Lemma 2.5 (Palm formula), Lemma 2.7 (sink depth tail), **Theorem 1**
+  ($\mathbb P(\ell_z>R)\le CRe^{-2R}$), Proposition 3 (reduction), Lemma 5.1 (tentacle lemma for curved strips), Proposition 5.2.
+- [conditional on RS] $\Lambda(R)\le CR^{3/2}(\log R)^{1/4}$.  [conditional on SL] $\Lambda(R)\ge cR^{3/2}(\log R)^{-C}$.
+- [numerical] spiral crests with lengths up to $1213$ inside discs of diameter $80$, robust under the pinning event.
+- [heuristic] Conjecture 4.1: $\Lambda(R)=R^{3/2+o(1)}$.
+- Proved window: $2R-\log R-C\le\Lambda(R)\le CR^{8/5}$.

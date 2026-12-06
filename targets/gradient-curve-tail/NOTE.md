@@ -73,10 +73,23 @@ The catalogue entry P037-Q2 cites the distance theorem as "Thm 1.4"; the correct
 - Numerics never count as proof.
 
 ## 6. Claims ledger
-- T [to prove] $\mathbb P(\tau_0>t)=e^{-2t}$ (NSV assert it without proof).
-- U1 [to prove] $\mathbb P(\ell_0>R)\le Ce^{-cR}$ with explicit $c$.
-- L1 [to prove / heuristic] $\mathbb P(\ell_0>R)\ge e^{-CR^{3/2+o(1)}}$ via a robust spiral; at least the precise missing lemma.
-- Q (open) the order of $\Lambda(R)$; known window after U1: $cR\le\Lambda(R)\le CR^{8/5}$.
+- T [proved, constructor_A Lemma 2.2] $\mathbb P(\tau_0>t)=e^{-2t}$ (NSV assert it without proof).
+- U1 [proved, constructor_A Thm 1] $\mathbb P(\ell_0>R)\le CRe^{-2R}$.
+- L1 [conditional on Lemma RS, constructor_A Cor 5.3] $\mathbb P(\ell_0>R)\ge e^{-CR^{3/2}(\log R)^{1/4}}$ via a robust spiral.
+- U2 [conditional on Lemma SL, constructor_A Cor 3.1] $\mathbb P(\ell_0>R)\le e^{-cR^{3/2}(\log R)^{-C}}$.
+- Q (open) the order of $\Lambda(R)$; proved window: $2R-\log R-C\le\Lambda(R)\le CR^{8/5}$.
 
 ## 7. Ledger updates
-- 2026-12-06 (constructor A, in progress): see `constructor_A.md`.
+- 2026-12-06 (constructor A, `constructor_A.md`):
+  - T [proved] Lemma 2.2: $\mathbb P(\tau_z>t)=e^{-2t}$, via Liouville in each basin and the mass transport principle.
+  - U1 [proved] Theorem 1: $\mathbb P(\ell_z>R)\le CRe^{-2R}$ ($C\le1.1\cdot10^5$). Inputs: the travel-time law, Cauchy–Schwarz
+    $\ell^2\le\tau\Delta U$, a terminal cone disc at the sink, and a Palm tail $\le14620e^{-2K}$ for its depth (Kac–Rice Palm formula,
+    Lemma 2.5). Window: $2R-\log R-C\le\Lambda(R)\le CR^{8/5}$.
+  - [proved] Prop. 3: reduction of better upper bounds to winding arcs in deep sublevel sets (Lemma SL).
+  - [proved] Lemma 5.1 / Prop. 5.2: tentacle lemma for curved strips, in flux form; robust strip conditions give a lower bound.
+  - L1 [conditional on Lemma RS] Cor. 5.3: $\Lambda(R)\le CR^{3/2}(\log R)^{1/4}<R^{8/5}$ via an explicit coherent-state Archimedean
+    spiral crest. RS is deterministic: uniform stationary-phase asymptotics for one explicit entire function, plus routine
+    perturbation bounds. [numerical] RS checked at arm lengths 286, 679 and 1229 (0/240 violations; worst-case perturbation below
+    1/7 of the margin).
+  - [conditional on Lemma SL] $\Lambda(R)\ge cR^{3/2}(\log R)^{-C}$. [heuristic] Conjecture: $\Lambda(R)=R^{3/2+o(1)}$.
+  - Forbidden route confirmed: plain Cauchy–Schwarz stops at exponent 1 (cheap deep sinks).

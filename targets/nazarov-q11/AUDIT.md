@@ -44,3 +44,15 @@ All claims (1)–(5) verified (hostile audit VALID + blind reconstructions VALID
 - Paper audit 2 found that [PRY, Theorem 3.7] already gives one direction of the equivalence (a weight for which {e^{int}} is not
   hereditarily complete in L²(w) yields a counterexample to Nazarov's question). The paper now credits this. Open check (running): whether
   such a weight was already known, which would make a negative answer implicit before our explicit counterexample.
+
+# New claim from paper audit 1 (round 2): Theorem 6.4(a) disproves the p = 2 case of Cheng–Miamee–Pourahmadi (PAMS 126 (1998)), Theorem 1
+- Origin: paper auditor 1 (`paper/nazarov-q11/AUDIT_paper_1.md`, Re-review round 2, V3(c), proposed Remark rem:CMP).
+- Check: fresh subagent, `check_CMP.md` (2026-12-06): Phase 1 blind reconstruction (before reading the auditor's argument) — [proved]:
+  projection formulas for σ₂(w,S) and σ₂(1/w,S^c); Π(S) ≥ 1 with equality iff ĥ(0) = 0 on L²_A(w) ⊖ E_A(w); the identity holds for all S iff
+  {e_n} is hereditarily complete in L²(w); for w₁, S = A★∖{0} already gives Π ≥ 1.0173 (rigorous certificate; ≈ 1.108 numerically); the
+  proviso of [CMP, Thm 1] is automatic at p = 2; the quoted statement of [CMP, Thm 1] was confirmed (normalized measure). Phase 2: the
+  auditor's argument and Remark rem:CMP are correct, with two wording insertions (why k exists and k ∈ A★; E_A = E_S + ℂ). The Q1
+  statements about Urbanik 2000 and Frank–Klotz 2002 are accurate (precisions: "ℤ-exact"; weights W with W, W^{−1} integrable; credit
+  Miamee–Pourahmadi 1988, Lemma 3.6, for half-lines).
+- Verdict (2026-12-06 09:59 PT): **VALID** — two independent derivations (auditor; blind checker) plus a line-by-line hostile check. The p = 2 case
+  of [CMP, Theorem 1] is false, and it is equivalent to a positive answer to Nazarov's question.

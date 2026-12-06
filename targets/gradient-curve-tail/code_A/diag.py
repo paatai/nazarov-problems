@@ -1,4 +1,5 @@
-"""Per-section diagnostics of the spiral crest (evidence only). Usage: python3 diag.py gap rho_in rho_out v."""
+"""Per-section diagnostics of the spiral crest (evidence only). Usage: python3 diag.py gap rho_in rho_out v.
+Scans the full window |y| <= gap/2, so a shallower neighbouring turn can win the argmax; run_checks.py uses |y| <= 0.6."""
 import os
 import sys
 
