@@ -731,6 +731,236 @@ def flow_assign(pts, B, L, Rstop, zpos, zcap, zh0, zh1, zh2, atol, hmax, Lmax, m
 
 
 # ----------------------------------------------------------------------------------------------------------
+# version 2 of the tracer: the crossing with the capture circle is located exactly (bisection on the RK step),
+# so the cyclic order of arrivals at a zero / maximum is reliable (capture circles are transverse to the flow)
+# ----------------------------------------------------------------------------------------------------------
+@nb.njit(cache=True)
+def _rk_step(p, h, k1, sgn, B, L):
+    k2 = _field(p + h * (0.2 * k1), sgn, B, L)
+    k3 = _field(p + h * (3.0 / 40 * k1 + 9.0 / 40 * k2), sgn, B, L)
+    k4 = _field(p + h * (44.0 / 45 * k1 - 56.0 / 15 * k2 + 32.0 / 9 * k3), sgn, B, L)
+    k5 = _field(p + h * (19372.0 / 6561 * k1 - 25360.0 / 2187 * k2 + 64448.0 / 6561 * k3
+                         - 212.0 / 729 * k4), sgn, B, L)
+    k6 = _field(p + h * (9017.0 / 3168 * k1 - 355.0 / 33 * k2 + 46732.0 / 5247 * k3
+                         + 49.0 / 176 * k4 - 5103.0 / 18656 * k5), sgn, B, L)
+    pn = p + h * (35.0 / 384 * k1 + 500.0 / 1113 * k3 + 125.0 / 192 * k4 - 2187.0 / 6784 * k5 + 11.0 / 84 * k6)
+    k7 = _field(pn, sgn, B, L)
+    err = h * abs(71.0 / 57600 * k1 - 71.0 / 16695 * k3 + 71.0 / 1920 * k4 - 17253.0 / 339200 * k5
+                  + 22.0 / 525 * k6 - 1.0 / 40 * k7)
+    return pn, k7, err
+
+
+@nb.njit(cache=True)
+def _hit(p, n, L, tpos, tcap, hstart, hcount, horder):
+    i, j, zz = locate(p, L, n)
+    best = -1
+    for di in range(-1, 2):
+        for dj in range(-1, 2):
+            ii = i + di
+            jj = j + dj
+            if ii < 0 or jj < 0 or ii >= n or jj >= n:
+                continue
+            cid = ii * n + jj
+            for q in range(hstart[cid], hstart[cid] + hcount[cid]):
+                k = horder[q]
+                if abs(p - tpos[k]) < tcap[k]:
+                    best = k
+    return best
+
+
+@nb.njit(cache=True)
+def trace_c(p0, sgn, B, L, Rstop,
+            tpos, tcap, hstart, hcount, horder,
+            spos, sstart, scount, sorder, own,
+            atol, hmax, Lmax, maxsteps):
+    """As trace(), but the returned final point lies on the capture circle of the target (|p - t| = r_c up to
+    ~1e-11), obtained by bisection in the step size of the last RK step."""
+    n = B.shape[0]
+    p = p0
+    h = 1e-4
+    k1 = _field(p, sgn, B, L)
+    length = 0.0
+    mind = 1e9
+    for step in range(maxsteps):
+        i, j, zz = locate(p, L, n)
+        for di in range(-1, 2):
+            for dj in range(-1, 2):
+                ii = i + di
+                jj = j + dj
+                if ii < 0 or jj < 0 or ii >= n or jj >= n:
+                    continue
+                cid = ii * n + jj
+                for q in range(sstart[cid], sstart[cid] + scount[cid]):
+                    k = sorder[q]
+                    if k != own:
+                        d = abs(p - spos[k])
+                        if d < mind:
+                            mind = d
+        if abs(p) > Rstop:
+            return -1, -1, length, mind, step, p
+        if length > Lmax:
+            return -2, -1, length, mind, step, p
+        while True:
+            pn, k7, err = _rk_step(p, h, k1, sgn, B, L)
+            if err <= atol:
+                break
+            if h < 1e-13:
+                return -2, -1, length, mind, step, p
+            if err != err:
+                h = h * 0.1
+            else:
+                h = h * max(0.1, 0.9 * (atol / err) ** 0.2)
+        best = _hit(pn, n, L, tpos, tcap, hstart, hcount, horder)
+        if best >= 0:
+            t = tpos[best]
+            rc = tcap[best]
+            if abs(p - t) >= rc:
+                lo = 0.0
+                hi = h
+                pc = pn
+                for it in range(60):
+                    mid = 0.5 * (lo + hi)
+                    pm, km, em = _rk_step(p, mid, k1, sgn, B, L)
+                    if abs(pm - t) < rc:
+                        hi = mid
+                        pc = pm
+                    else:
+                        lo = mid
+                    if hi - lo < 1e-13:
+                        break
+                return 1, best, length + hi, mind, step, pc
+            return 1, best, length + h, mind, step, pn
+        p = pn
+        k1 = k7
+        length += h
+        if err == 0.0:
+            fac = 5.0
+        else:
+            fac = min(5.0, 0.9 * (atol / err) ** 0.2)
+        h = min(h * fac, hmax)
+    return -2, -1, length, mind, maxsteps, p
+
+
+@nb.njit(cache=True)
+def trace_all_c(sadd, sidx_list, B, L, Rstop,
+                zpos, zcap, zh0, zh1, zh2,
+                mpos, mcap, mh0, mh1, mh2,
+                sh0, sh1, sh2,
+                eps, atol, hmax, Lmax, maxsteps):
+    """As trace_all(), also returning the final points (on the capture circles) and the ascending direction."""
+    ns = sidx_list.shape[0]
+    st = np.zeros((ns, 4), np.int64)
+    tg = np.full((ns, 4), -1, np.int64)
+    ln = np.zeros((ns, 4))
+    md = np.zeros((ns, 4))
+    fp = np.zeros((ns, 4), np.complex128)
+    adir = np.zeros(ns, np.complex128)
+    for q in range(ns):
+        k = sidx_list[q]
+        s = sadd[k]
+        hp, Dh = hprime(s, B, L)
+        alpha = cmath.phase(hp)
+        a_dir = cmath.exp(-0.5j * alpha)
+        d_dir = 1j * a_dir
+        adir[q] = a_dir
+        for r in range(4):
+            if r == 0:
+                p0 = s + eps * d_dir
+                sgn = -1.0
+            elif r == 1:
+                p0 = s - eps * d_dir
+                sgn = -1.0
+            elif r == 2:
+                p0 = s + eps * a_dir
+                sgn = 1.0
+            else:
+                p0 = s - eps * a_dir
+                sgn = 1.0
+            if sgn < 0:
+                res = trace_c(p0, sgn, B, L, Rstop, zpos, zcap, zh0, zh1, zh2, sadd, sh0, sh1, sh2, k,
+                              atol, hmax, Lmax, maxsteps)
+            else:
+                res = trace_c(p0, sgn, B, L, Rstop, mpos, mcap, mh0, mh1, mh2, sadd, sh0, sh1, sh2, k,
+                              atol, hmax, Lmax, maxsteps)
+            st[q, r] = res[0]
+            tg[q, r] = res[1]
+            ln[q, r] = res[2]
+            md[q, r] = res[3]
+            fp[q, r] = res[5]
+    return st, tg, ln, md, fp, adir
+
+
+# ----------------------------------------------------------------------------------------------------------
+# other entire functions g with the same potential structure U = log|g| - |z|^2/2
+# ----------------------------------------------------------------------------------------------------------
+@nb.njit(cache=True)
+def apply_tilt(B, valid, L, v):
+    """Patches of g = f * exp(-conj(v) z): U_g = U_f - Re(conj(v) z), grad U_g = grad U_f - v."""
+    n = 2 * L + 1
+    e = np.empty(DT, np.complex128)
+    e[0] = 1.0
+    for m in range(1, DT):
+        e[m] = e[m - 1] * (-v.conjugate()) / m
+    out = np.zeros_like(B)
+    for i in range(n):
+        for j in range(n):
+            if not valid[i, j]:
+                continue
+            w = complex(i - L, j - L)
+            c0 = cmath.exp(-v.conjugate() * w)
+            for m in range(DT):
+                acc = 0j
+                for k in range(m + 1):
+                    acc += B[i, j, k] * e[m - k]
+                out[i, j, m] = acc * c0
+    return out
+
+
+@nb.njit(cache=True)
+def build_patches_zeros(zs, L, Rp):
+    """Patches for the polynomial g(z) = prod_j (z - zs[j]):  P_w(z) = c_w g(w+z) exp(-z conj(w)), so that
+    U(w+z) = log|P_w(z)| - |z|^2/2 + const_w.  (Constants per patch do not affect the gradient flow.)"""
+    n = 2 * L + 1
+    B = np.zeros((n, n, DT), np.complex128)
+    valid = np.zeros((n, n), np.bool_)
+    zc = np.empty(NF, np.complex128)
+    tw = np.empty((DT, NF), np.complex128)
+    for j in range(NF):
+        zc[j] = RHO * cmath.exp(2j * math.pi * j / NF)
+    for m in range(DT):
+        for j in range(NF):
+            tw[m, j] = cmath.exp(-2j * math.pi * ((m * j) % NF) / NF)
+    lv = np.empty(NF, np.complex128)
+    vals = np.empty(NF, np.complex128)
+    for i in range(n):
+        for j in range(n):
+            wr = i - L
+            wi = j - L
+            if wr * wr + wi * wi > Rp * Rp:
+                continue
+            valid[i, j] = True
+            w = complex(wr, wi)
+            for jj in range(NF):
+                acc = 0j
+                p = w + zc[jj]
+                for q in range(zs.shape[0]):
+                    acc += cmath.log(p - zs[q])
+                lv[jj] = acc - zc[jj] * w.conjugate()
+            mre = 0.0
+            for jj in range(NF):
+                mre += lv[jj].real
+            mre /= NF
+            for jj in range(NF):
+                vals[jj] = cmath.exp(lv[jj] - mre)
+            for m in range(DT):
+                acc = 0j
+                for jj in range(NF):
+                    acc += vals[jj] * tw[m, jj]
+                B[i, j, m] = acc / (NF * RHO ** m)
+    return B, valid
+
+
+# ----------------------------------------------------------------------------------------------------------
 # python-level helpers
 # ----------------------------------------------------------------------------------------------------------
 def build_hash(pts, L):

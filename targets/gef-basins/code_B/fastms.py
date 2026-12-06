@@ -38,6 +38,32 @@ class Field:
         return np.log(np.abs(g)) - 0.5 * np.abs(z) ** 2
 
 
+class QexpPField:
+    """g = Q(z) exp(P(z)) with polynomials Q, P (coeffs low->high)."""
+
+    def __init__(self, qc, pc):
+        self.qc = np.asarray(qc, dtype=complex)
+        self.pc = np.asarray(pc, dtype=complex)
+        self.p1 = P_.polyder(self.pc)
+        self.p2 = P_.polyder(self.pc, 2)
+
+    def LLp(self, z):
+        q, q1, q2 = horner3(self.qc, z)
+        a1 = P_.polyval(z, self.p1)
+        a2 = P_.polyval(z, self.p2)
+        L = q1 / q + a1
+        Lp = q2 / q - (q1 / q) ** 2 + a2
+        return L, Lp, q * np.exp(P_.polyval(z, self.pc))
+
+    def grad(self, z):
+        L, _, _ = self.LLp(z)
+        return np.conj(L) - z
+
+    def U(self, z):
+        q, _, _ = horner3(self.qc, z)
+        return np.log(np.abs(q)) + P_.polyval(z, self.pc).real - 0.5 * np.abs(z) ** 2
+
+
 def gef(K, rng):
     k = np.arange(K + 1)
     xi = (rng.standard_normal(K + 1) + 1j * rng.standard_normal(K + 1)) / np.sqrt(2)
@@ -139,9 +165,9 @@ def trace_all(F, z0, sign, zeros, crit, ds=0.01, nmax=6000, rz=0.03, rc=0.03, bo
     return end, z
 
 
-def morse_smale(F, B, Bt, delta=1e-5, **kw):
-    crit, Lp = crit_points(F, B)
-    zer = zeros_of(F, B + 1.0)
+def morse_smale(F, B, Bt, delta=1e-5, zeros=None, h=0.1, **kw):
+    crit, Lp = crit_points(F, B, h=h)
+    zer = zeros_of(F, B + 1.0) if zeros is None else np.asarray(zeros, dtype=complex)
     sad = np.abs(Lp) > 1
     S = crit[sad]
     al = np.angle(Lp[sad])

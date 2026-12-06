@@ -3,7 +3,8 @@
 First-pass independent attack (Constructor A). Sources used: `NOTE.md` (§§1–6) and the TeX source `data/src/P134/main.tex`
 (equation (1.1) = `maineq`, lines 432–434; hypotheses (1.2) = `gprop`, lines 436–440; definition of weak $L^2_{loc}$ solution,
 lines 442–444; Remark `gammarmk`, lines 466–477; Theorem 1.1 = `mainthm`, lines 481–493; the question, lines 1785–1796).
-Sanity-check code (evidence only, never used as proof): `scratch_A/sym_check.py`, `scratch_A/num_check.py`, `scratch_A/num_check2.py`.
+Sanity-check code (evidence only, never used as proof): `scratch_A/sym_check.py`, `scratch_A/node_check.py`, `scratch_A/num_check.py`,
+`scratch_A/num_check2.py`.
 
 Tags: **[proved]** = complete written proof below (not yet audited); **[numerical]** = evidence only; **[heuristic]**;
 **[open]**; **[literature]** = classical theorem quoted with its exact hypotheses.
@@ -134,7 +135,7 @@ $$\tfrac{dF_1}{d\ell}=-\eta\cos\phi(k\sigma+\eta)-\sin\phi\bigl(k\eta\cos2\phi+\
 \tfrac{dF_2}{d\ell}=-\eta\sin\phi(k\sigma+q\eta)+\cos\phi\bigl(k\eta\cos2\phi+q\tfrac{d\eta}{d\ell}\bigr).$$
   Hence $|F_i|\le\frac{3k}2$, $\bigl|\frac{dF_i}{d\ell}\bigr|\le k\cdot\frac{3k}2+k\cdot k+\frac{4k^2}\pi\le k^2\bigl(\frac32+1+\frac43\bigr)=\frac{23}6k^2$
   (using $\frac4\pi<\frac43$), and $\bigl|\frac{da}{d\ell}\bigr|=2k\sigma\eta\le k^2$. So
-$$\Bigl|\frac{dP_i}{d\ell}\Bigr|\le\frac{|F_i'|}{a}+\frac{|F_i||a'|}{a^2}\le\frac87\cdot\frac{23}6k^2+\frac{64}{49}\cdot\frac{3k}2\cdot k^2
+$$\Bigl|\frac{dP_i}{d\ell}\Bigr|\le\frac{|dF_i/d\ell|}{a}+\frac{|F_i|\,|da/d\ell|}{a^2}\le\frac87\cdot\frac{23}6k^2+\frac{64}{49}\cdot\frac{3k}2\cdot k^2
 \le\Bigl(\frac{92}{21}+\frac{12}{49}\Bigr)k^2=\frac{680}{147}k^2 ,$$
   where $k\le\frac18$ was used in the last term. Then $\|dP/d\ell\|\le\sqrt2\max_i|dP_i/d\ell|$, and $\frac{680\sqrt2}{147}k^2\le\frac{680\sqrt2}{1176}k<0.818k$.
 * (P4): by (P2) and (P3), $(\frac{12}7+0.818)k<2.54k\le3k$.
@@ -244,9 +245,9 @@ $$\|y(\Theta_1)-y(\Theta_2)\|\ge\|y(\Theta_1)\|-\|y(\Theta_2)\|=\varepsilon(e^{-
 
 *Remarks.* (1) Relation to the requested "derivative bound + chord–arc". Along the curve $\bigl\|\frac{dx}{dt}\bigr\|=\sqrt{1+\eta^2}\,\bigl|\frac d{dt}\|x\|\bigr|$.
 So the usual chord–arc estimate holds with constant $\sqrt{1+k^2}$:
-$\mathrm{length}(x|_{[s,t]})\le\sqrt{1+k^2}(\|x(s)\|-\|x(t)\|)\le\sqrt{1+k^2}\|x(s)-x(t)\|$ for all $s<t$.
-Combined with $\|\frac{dg}{dt}\|\le\frac{3k}{\sqrt{1+\eta^2}}\|\frac{dx}{dt}\|$, this gives the same result. The proof above shortcuts this by measuring
-$\|dg\|$ against $|d\|x\||$ directly.
+$\mathrm{length}(x|_{[s,t]})\le\sqrt{1+k^2}(\|x(s)\|-\|x(t)\|)\le\sqrt{1+k^2}\|x(s)-x(t)\|$ for all $s<t$, across epochs and up to $t'$.
+Combined with the derivative bound $\|\frac{dg}{dt}\|\le3k\|\frac{dx}{dt}\|$, this gives $\|g(s)-g(t)\|\le3k\sqrt{1+k^2}\|x(s)-x(t)\|$.
+The proof above avoids the factor $\sqrt{1+k^2}$ by measuring $\|dg\|$ against $|d\|x\||$ directly.
 (2) The time scale shrinks like $q^n$ near $t'$, but $\frac d{dt}=\frac1{\langle AE,E\rangle}\frac d{d\Theta}$ acts identically on $g$ and $x$. All ratios
 are scale-invariant, which is why one constant serves all epochs.
 (3) Energy identity check (NOTE §4): $\langle g,x\rangle=\varepsilon^2e^{-2\Theta}\langle\Gamma,E\rangle=-\varepsilon^2e^{-2\Theta}\frac{k\sigma\eta}a$. A direct
@@ -279,9 +280,10 @@ occupied for a time $\sim\alpha_nL$, and since $\sum\alpha_nL<\infty$ the soluti
 | $x$ weak $L^2_{loc}$, $x\in L^\infty$ (small) | ✓ (even $x,Ax\in C^1$) |
 
 Conclusions of Theorem 1.1. Exponential decay holds trivially ($x=0$ after $t'$). $C^\infty$-smoothness fails, consistently, since $\mathcal G\notin C^\infty$.
-Our $x$ is $C^1$ but not $C^2$: at each junction time, $\frac{d^2x}{dt^2}$ has one-sided limits $\propto\frac{\pi^3}{4L^2}e_{n}$ and
-$\propto\frac{\pi^3}{4L^2}e_{n+2}$ (from $\ddot E=\frac{d\eta}{d\ell}E^\perp$ at the ends of the profile), which differ [proved, routine].
-The part of the source's argument that only uses $\|\Delta_\tau\mathcal G(x)\|\le\frac14\|\Delta_\tau x\|$ (steps 1–2, lines 663–731: $x\in H^1(t,\infty)$
+Our $x$ is $C^1$ but not $C^2$ [proved, routine]. At a junction ($\Theta=(n+1)L$, where $\dot E=0$ and $\frac{d}{d\Theta}\langle AE,E\rangle=2\langle AE,\dot E\rangle=0$)
+one has $\frac{d^2x}{dt^2}=\varepsilon e^{-\Theta}q^{-2(n+1)}(\ddot E+E)$ from each side, and $\ddot E=\frac{d\eta}{d\ell}E^\perp$ there.
+So the one-sided limits of $\frac{d^2x}{dt^2}$ differ by $\varepsilon e^{-\Theta}q^{-2(n+1)}\frac{\pi^3}{4L^2}(e_{n+2}-e_n)\neq0$.
+The part of the source's argument that only uses $\|\Delta_\tau\mathcal G(x)\|\le\frac14\|\Delta_\tau x\|$ (steps 1–2, lines 663–753: $x\in H^1(t,\infty)$
 and exponential decay) is consistent with our $x$. So is forward uniqueness (lines 1790–1794): $x$ and $0$ differ at $t=0$ and coincide from $t'$ on.
 Finite dimensions are impossible (an injective $A$ is invertible, so (1.1) is a Lipschitz ODE). Our $x$ indeed visits every $e_n$.
 
@@ -301,9 +303,11 @@ At the midpoints $w_n:=y((n+\frac12)L)=\varepsilon e^{-(n+\frac12)L}\frac{e_n+e_
 with $\|\Gamma((n+\frac12)L)\|=\|P(L/2)\|\ge\frac k2$ by (P5). Also $\|Mw_n\|/\|w_n\|\le\|Me_n\|+\|Me_{n+1}\|\to0$. Thus
 $\|\mathcal F(w_n)-Mw_n\|/\|w_n\|\ge\frac k2-o(1)$, contradicting $o(\|z\|)$. $\square$
 
-The same argument shows that the cosine profile makes $\Theta\mapsto G(\Theta)$ fail to be $C^1$ at the nodes. Its one-sided derivatives there are
-$-\frac{d\eta}{d\ell}(L)\,e_{n}\,\varepsilon e^{-\Theta}$ from the left and $q\frac{d\eta}{d\ell}(0)\,e_{n+2}\,\varepsilon e^{-\Theta}$ from the right, which differ.
-So no extension is $C^1$ near the nodes either. This defect is removable: use a profile all of whose derivatives vanish at the ends (§5.5).
+*Also [proved, routine]:* with the cosine profile, no extension is $C^1$ near the nodes either. At the node $\Theta=(n+1)L$ we have $\Gamma=0$, so
+$\dot G=\varepsilon e^{-\Theta}\dot\Gamma$. From the formulas for $dP_i/d\ell$, the left derivative is $\dot G=-\frac1q\frac{d\eta}{d\ell}(L)\,\varepsilon e^{-\Theta}e_{n}=\frac{\pi^3}{4qL^2}\varepsilon e^{-\Theta}e_n$
+and the right derivative is $\dot G=q\frac{d\eta}{d\ell}(0)\,\varepsilon e^{-\Theta}e_{n+2}=\frac{q\pi^3}{4L^2}\varepsilon e^{-\Theta}e_{n+2}$, which differ.
+If $\mathcal F$ were $C^1$ near $y((n+1)L)$, then $\Theta\mapsto\mathcal F(y(\Theta))=G(\Theta)$ would have the continuous derivative $D\mathcal F(y)\dot y$.
+This defect is removable: use a profile all of whose derivatives vanish at the ends (§5.5).
 
 ### 5.3 Prop V: variable ratios remove the obstruction at the origin
 
@@ -315,7 +319,9 @@ replaced on $J_n$ by $(k_n,q_n,L_n,\phi_n,\alpha_n)$ and $\ell:=\Theta-\Theta_n$
 * (ii) There is $\mathcal F:H\to H$ with $\mathcal F(0)=0$, $\mathrm{Lip}(\mathcal F)\le\frac78\gamma$, and $\mathrm{Lip}(\mathcal F|_{\bar B(0,r_N)})\le21k_{N-1}\to0$
   for $N\ge1$, where $r_N:=\varepsilon e^{-\Theta_N}$. So $\mathcal F$ is strictly Fréchet differentiable at $0$ with $D\mathcal F(0)=0$, and moreover
   $\|\mathcal F(z)\|\le17\bigl(\log\frac\varepsilon{\|z\|}\bigr)^{-1/2}\|z\|$ for $0<\|z\|\le r_1$.
-* (iii) $x$ (extended by $0$ after $t'$) has all the properties listed in Theorem B1, with $\mathcal G$ replaced by $\mathcal F$.
+* (iii) $x$ (extended by $0$ after $t'$) is continuous on $[0,\infty)$ and $C^1$ on $[0,t')$, with $Ax\in C^1([0,\infty);H)$ and
+  $\frac d{dt}(Ax)=-x+\mathcal F(x)$ at every $t\ge0$. Also $\|x(0)\|=\varepsilon$, $\|x(t)\|$ is strictly decreasing on $[0,t']$, $x(t)\ne0$ for $t<t'$,
+  and $x=0$ on $[t',\infty)$. So $x$ and $0$ violate backward uniqueness for $\mathcal F$.
 
 *Proof.*
 **(1) Per-epoch facts.** On $J_n$, $A$ restricted to $\mathrm{span}(e_n,e_{n+1})$ is $\alpha_n\mathrm{diag}(1,q_n)$. The proof of (3.2) goes through
@@ -325,7 +331,7 @@ $\|\Gamma\|\le\frac{12}7k_n$, $\|\Gamma-\dot\Gamma\|\le3k_n$, and $\Gamma=0$ at 
 **(2) Time.** $\int_{J_n}\langle AE,E\rangle=\alpha_nL_n(1-\frac{k_n}2)\le\alpha_nL_n$. Since $1-u\le e^{-u}$ and $\sum_{j<n}\frac1{j+N_0}\ge\log\frac{n+N_0}{N_0}$,
 we get $\alpha_n\le(\frac{N_0}{n+N_0})^3$. With $L_n=\frac{\pi^2(n+N_0)}{12}$ this gives (i). In particular $\alpha_n\to0$.
 
-**(3) Solution.** Lemma 4.1(a)–(e) hold verbatim: they used only Lemma E, (3.2), $\|\Gamma\|\le C$ and $\|y(\Theta)\|=\varepsilon e^{-\Theta}$.
+**(3) Solution.** Lemma 4.1(a)–(e) hold verbatim: they used only Lemma E, (3.2), $\|\Gamma\|\le C$, $\|y(\Theta)\|=\varepsilon e^{-\Theta}$ and $\tau(\Theta)\uparrow t'<\infty$.
 
 **(4) Lipschitz bounds on tails of the curve.** Let $S:=\{y(\Theta):\Theta\ge0\}\cup\{0\}$, $\mathcal G_0(y(\Theta)):=G(\Theta)$, $\mathcal G_0(0):=0$,
 and $S_N:=\{y(\Theta):\Theta\ge\Theta_N\}\cup\{0\}=S\cap\bar B(0,r_N)$ (because $\|y(\Theta)\|=\varepsilon e^{-\Theta}$ is decreasing). Exactly as in Prop L
@@ -380,8 +386,8 @@ Consequently:
 * (b) $\mathcal F$ is not $C^{1,\alpha}$ near $0$ for any $\alpha>0$;
 * (c) $\mathcal F$ is not $C^2$ with bounded $D^2\mathcal F$ near $0$.
 
-In particular, no spiral of type $\mathcal C$ solves (1.1) for any $\mathcal G$ satisfying the hypotheses of Theorem 1.1. By Prop V, the exponent
-$\frac12$ in (a) is sharp within type $\mathcal C$.
+In particular, no spiral of type $\mathcal C$ with finite extinction time $t'$ solves (1.1) for any $\mathcal G$ satisfying the hypotheses of
+Theorem 1.1. By Prop V, the exponent $\frac12$ in (a) is sharp within type $\mathcal C$.
 
 *Proof.*
 **Step 0.** As in Lemma E, $E\in C^1$, so $x\in C^1([0,t');H)$ and the weak derivative of $Ax$ is $A\frac{dx}{dt}$. Both sides of
@@ -432,9 +438,11 @@ merging point. This was not attempted.
   their local Lipschitz constant tends to $0$ at the accumulation point $0$, and $D\mathcal F(0)=0$ is consistent with Prop V. There is room to
   lose a universal multiplicative constant in the Lipschitz bound, since $k_0$ can be taken as small as desired.
 
-  Difficulty: Theorem KV gives no smoothness. A naive explicit extension that is 1-homogeneous in each sector $\mathrm{span}^+(e_n,e_{n+1})$
-  (constant along rays) fails. Near the nodes $\Gamma$ behaves like $\sqrt{\text{angle}}$, so it is not Lipschitz in the angle.
-  Any extension must use the radial direction. A proof would presumably combine an explicit $C^1$ extension on a scale-invariant tubular
+  Difficulty: Theorem KV gives no smoothness. No Lipschitz extension can be positively 1-homogeneous near the node directions [proved, routine].
+  Such an extension would satisfy $\mathcal F(E(\Theta))=\Gamma(\Theta)$ on the unit sphere. At $\Theta=\Theta_n+\ell$ we have $\|\Gamma\|\ge q\eta(\ell)$,
+  $\|E-e_n\|\le\phi(\ell)$ and $\mathcal F(e_n)=0$, so its Lipschitz constant would be at least $q\eta(\ell)/\phi(\ell)\ge q/\ell\to\infty$ whenever $\eta$
+  is nondecreasing near $\ell=0$ (since then $\phi(\ell)\le\ell\eta(\ell)$; for the cosine profile $\|\Gamma\|\sim\sqrt{\text{angle}}$).
+  So any extension must genuinely use the radial direction. A proof would presumably combine an explicit $C^1$ extension on a scale-invariant tubular
   neighbourhood of $S\setminus\{0\}$ with a smooth Lipschitz approximation theorem on separable Hilbert space (fine approximation with Lipschitz
   control, cf. the Hájek–Johanis monograph *Smooth Analysis in Banach Spaces*, 2014, Ch. 7 **[literature pointer, exact statement NOT checked]**).
   Even a positive answer would not touch P134-Q2, by Prop H.
@@ -473,6 +481,7 @@ merging point. This was not attempted.
 
 * `scratch_A/sym_check.py` (sympy): verifies (3.2), $\langle AE,E\rangle=q^na$, $g=\varepsilon e^{-\Theta}\Gamma$ via the chain rule, the formula
   for $dP/d\ell$ used in (P3), $P=0$ at the nodes, and the polar form of $P$. All differences simplify to $0$.
+  `scratch_A/node_check.py` confirms the one-sided values $\frac{dP}{d\ell}(L)=(\frac{\pi^3}{4qL^2},0)$ and $\frac{dP}{d\ell}(0)=(0,\frac{q\pi^3}{4L^2})$ used in §5.2.
 * `scratch_A/num_check.py`:
   - $\sup_\ell\|P-dP/d\ell\|/\gamma_0=0.199,\,0.191,\,0.189,\,0.188,\,0.1875$ for $\gamma_0=1,0.5,0.25,0.1,0.01$, against the written bound $0.375$.
   - A finite-difference check of $g=\frac d{dt}(Ax)+x$ in real time has relative error $\le1.2\times10^{-8}$.

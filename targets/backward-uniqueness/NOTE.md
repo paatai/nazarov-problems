@@ -44,3 +44,10 @@ $\sum T_n\approx\sum\alpha_n/L<\infty$, so $x$ reaches $0$ at finite $t'$. Energ
 ## 6. Forbidden / false routes
 - Finite-dimensional examples are impossible (paper's remark); do not try them.
 - The Lipschitz bound must hold for ALL pairs $s,t$ (global), not only infinitesimally; check far-apart pairs and the pair with $x=0$.
+
+## 7. Ledger updates
+- 2026-12-05 22:30 PT — B1 [claimed, audit pending]: constructor A (`constructor_A.md`) gives a complete construction: $A=\mathrm{diag}(q^n)$,
+  $q=1-\gamma_0/8$, spiral in log-radius parameter, $\mathrm{Lip}(\mathcal G)\le\frac38\gamma_0$, extinction at $t'=(16\pi^2/\gamma_0^2)(1-\gamma_0/16)$;
+  key estimate $\|g'\|\le 3k\,(-\tfrac{d}{dt}\|x\|)$ which yields the global Lipschitz bound because $\|x\|$ is strictly decreasing.
+  Hostile audit and blind reconstruction (level 1) launched.
+- B3 [partial]: spiral mechanisms cannot give $C^{1,\alpha}$ or bounded $D^2\mathcal G$; $C^1$ extension open (one lemma).

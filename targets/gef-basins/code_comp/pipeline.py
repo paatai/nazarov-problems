@@ -19,16 +19,35 @@ class Sample:
     pass
 
 
+def poisson_zeros(seed, R0):
+    """Poisson points of intensity 1/pi in the disk |z| < R0."""
+    rng = np.random.default_rng(seed)
+    n = rng.poisson(R0 * R0)
+    r = R0 * np.sqrt(rng.random(n))
+    th = 2 * np.pi * rng.random(n)
+    return r * np.exp(1j * th)
+
+
 def compute_structure(seed, R, Rint, eps=1e-6, atol=1e-10, hmax=0.05, G_newton=6, check_cells=True,
-                      trace_radius=None):
-    """Zeros, critical points (classified), capture radii, separatrix endpoints for saddles with |s| < Rint."""
+                      trace_radius=None, model="gef", tilt=0j, zeros_in=None, R0=None, tracer="v1"):
+    """Zeros, critical points (classified), capture radii, separatrix endpoints for saddles with |s| < Rint.
+    model: 'gef' (optionally tilted: g = f exp(-conj(tilt) z)), 'poisson' (polynomial with Poisson zeros of
+    intensity 1/pi in |z| < R0), 'zeros' (polynomial with the zeros zeros_in).  tracer: 'v1' or 'c' (exact
+    capture-circle crossings, needed for the cyclic consistency check)."""
     t0 = time.time()
     S = Sample()
-    S.seed, S.R, S.Rint = seed, R, Rint
-    K = G.trunc_K(R + 3.6)
-    xi = G.sample_xi(seed, K)
+    S.seed, S.R, S.Rint, S.model, S.tilt = seed, R, Rint, model, tilt
     L = int(math.ceil(R + 2))
-    B, valid, nflag = G.build_patches(xi, L, R + 2.0)
+    if model == "gef":
+        K = G.trunc_K(R + 3.6)
+        xi = G.sample_xi(seed, K)
+        B, valid, nflag = G.build_patches(xi, L, R + 2.0)
+        if tilt != 0:
+            B = G.apply_tilt(B, valid, L, complex(tilt))
+    else:
+        zs = poisson_zeros(seed, R0) if model == "poisson" else np.asarray(zeros_in, complex)
+        K, xi, nflag = 0, zs, 0
+        B, valid = G.build_patches_zeros(zs.astype(np.complex128), L, R + 2.0)
     S.K, S.L, S.B, S.valid, S.nflag, S.xi = K, L, B, valid, nflag, xi
     n = 2 * L + 1
     Rkeep = R + 1.25
@@ -133,26 +152,38 @@ def compute_structure(seed, R, Rint, eps=1e-6, atol=1e-10, hmax=0.05, G_newton=6
     # ---- separatrices
     rt = Rint if trace_radius is None else trace_radius
     sidx = np.where(np.abs(sad) < rt)[0].astype(np.int64)
-    st, tg, ln, md = G.trace_all(sad, sidx, B, L, R + 0.5,
-                                 Z, zcap, zh[0], zh[1], zh[2],
-                                 mx, mcap, mh[0], mh[1], mh[2],
-                                 sh[0], sh[1], sh[2],
-                                 eps, atol, hmax, 40.0, 400000)
+    if tracer == "v1":
+        st, tg, ln, md = G.trace_all(sad, sidx, B, L, R + 0.5,
+                                     Z, zcap, zh[0], zh[1], zh[2],
+                                     mx, mcap, mh[0], mh[1], mh[2],
+                                     sh[0], sh[1], sh[2],
+                                     eps, atol, hmax, 40.0, 400000)
+        S.fp, S.adir = None, None
+    else:
+        st, tg, ln, md, fp, adir = G.trace_all_c(sad, sidx, B, L, R + 0.5,
+                                                 Z, zcap, zh[0], zh[1], zh[2],
+                                                 mx, mcap, mh[0], mh[1], mh[2],
+                                                 sh[0], sh[1], sh[2],
+                                                 eps, atol, hmax, 40.0, 400000)
+        S.fp, S.adir = fp, adir
     S.sidx, S.st, S.tg, S.ln, S.md = sidx, st, tg, ln, md
     S.t_total = time.time() - t0
     return S
 
 
-def graph_stats(S, Rw):
-    """Window statistics from a computed structure."""
+def graph_stats(S, Rw, Rwm=None):
+    """Window statistics from a computed structure (zeros and saddles in |z| < Rw, maxima in |z| < Rwm)."""
+    if Rwm is None:
+        Rwm = Rw
     Z, sad, mx = S.Z, S.sad, S.mx
     sidx, st, tg, md = S.sidx, S.st, S.tg, S.md
     out = {}
     nz_all, ns_all, nm_all = len(Z), len(sad), len(mx)
     zin = np.abs(Z) < Rw
     sin_ = np.abs(sad) < Rw
-    min_ = np.abs(mx) < Rw
+    min_ = np.abs(mx) < Rwm
     out["nz"], out["ns"], out["nm"] = int(zin.sum()), int(sin_.sum()), int(min_.sum())
+    out["ns_m"] = int(np.sum(np.abs(sad) < Rwm))
 
     ok = np.all(st == 1, axis=1)
     # incidence lists
@@ -339,8 +370,8 @@ def graph_stats(S, Rw):
 
     # ---- validation quantities
     out["S_total_check"] = int(Svals.sum()) - 2 * out["ns"]       # mean 0 (boundary terms)
-    out["deg_total_check"] = int(degv.sum()) - 2 * out["ns"]      # mean 0 (boundary terms)
-    out["euler"] = out["nz"] - out["ns"] + out["nm"]              # mean 0
+    out["deg_total_check"] = int(degv.sum()) - 2 * out["ns_m"]    # mean 0 (boundary terms)
+    out["euler"] = out["nz"] - out["ns"] + int(np.sum(np.abs(mx) < Rw))   # mean 0
     # Palm histogram of det Hess at critical points in the window
     Dw = np.concatenate([S.Ds[np.abs(sad) < Rw], S.Dm[np.abs(mx) < Rw]])
     out["hD"] = np.histogram(np.clip(Dw, -5, 0.999999), bins=np.linspace(-5, 1, NDH + 1))[0]
@@ -370,3 +401,81 @@ def window_windings(S, Rw):
     ns = int(np.sum(np.abs(S.sad) < Rw))
     nm = int(np.sum(np.abs(S.mx) < Rw))
     return wf, wF, nz, ns - nm
+
+
+def arrivals(S):
+    """Arrivals of separatrices at zeros and maxima, with the labels of the two sides.
+    Saddle with ascending direction A, descending D = iA; separatrices r=0 (+D), 1 (-D), 2 (+A), 3 (-A).
+    Left/right of the direction of travel: r=0: faces (tg3, tg2); r=1: (tg2, tg3); r=2: basins (tg0, tg1);
+    r=3: (tg1, tg0).  Arriving at a target from angle phi, the left side is the clockwise side."""
+    sidx, st, tg, fp = S.sidx, S.st, S.tg, S.fp
+    zarr, marr = {}, {}
+
+    def lab(q, r):
+        return int(tg[q, r]) if st[q, r] == 1 else -1
+
+    for q in range(len(sidx)):
+        for r in (0, 1):
+            if st[q, r] != 1:
+                continue
+            a = int(tg[q, r])
+            ang = float(np.angle(fp[q, r] - S.Z[a]))
+            lr = (lab(q, 3), lab(q, 2)) if r == 0 else (lab(q, 2), lab(q, 3))
+            zarr.setdefault(a, []).append((ang, lr[0], lr[1], q))
+        for r in (2, 3):
+            if st[q, r] != 1:
+                continue
+            m = int(tg[q, r])
+            ang = float(np.angle(fp[q, r] - S.mx[m]))
+            lr = (lab(q, 0), lab(q, 1)) if r == 2 else (lab(q, 1), lab(q, 0))
+            marr.setdefault(m, []).append((ang, lr[0], lr[1], q))
+    return zarr, marr
+
+
+def cycle_violations(lst):
+    """Number of consecutive (counterclockwise) arrival pairs whose common sector labels disagree."""
+    lst = sorted(lst)
+    n = len(lst)
+    bad = 0
+    for i in range(n):
+        if lst[i][2] != lst[(i + 1) % n][1] or lst[i][2] < 0:
+            bad += 1
+    return bad
+
+
+def graph_stats2(S, Rw, Rwm):
+    """graph_stats with maxima in |m| < Rwm, plus: planar cyclic consistency around zeros (|a|<Rw) and maxima
+    (|m|<Rwm), and a loop / double-edge search over ALL saddles whose four separatrices are resolved."""
+    out = graph_stats(S, Rw, Rwm)
+    zarr, marr = arrivals(S)
+    zin = np.where(np.abs(S.Z) < Rw)[0]
+    min_ = np.where(np.abs(S.mx) < Rwm)[0]
+    out["cyc_bad_zero"] = int(sum(cycle_violations(zarr.get(int(a), [])) > 0 for a in zin))
+    out["cyc_bad_max"] = int(sum(cycle_violations(marr.get(int(m), [])) > 0 for m in min_))
+    # M from the sectors around each maximum (independent of the saddle-based count)
+    nbad = 0
+    for m in min_:
+        lst = marr.get(int(m), [])
+        secs = set(x[1] for x in lst) | set(x[2] for x in lst)
+        qs = set(x[3] for x in lst)
+        bs = set()
+        for q in qs:
+            bs.add(int(S.tg[q, 0]))
+            bs.add(int(S.tg[q, 1]))
+        if secs != bs:
+            nbad += 1
+    out["M_sector_mismatch"] = nbad
+    ok = np.all(S.st == 1, axis=1)
+    out["n_res_all"] = int(ok.sum())
+    tg = S.tg
+    loop_all = ok & (tg[:, 0] == tg[:, 1])
+    keys = {}
+    for q in np.where(ok)[0]:
+        if tg[q, 0] != tg[q, 1]:
+            k = (min(tg[q, 0], tg[q, 1]), max(tg[q, 0], tg[q, 1]))
+            keys[k] = keys.get(k, 0) + 1
+    out["n_loop_all"] = int(loop_all.sum())
+    out["n_multi_pairs_all"] = int(sum(1 for v in keys.values() if v > 1))
+    out["multi_pairs_all"] = [[int(k[0]), int(k[1]), int(v)] for k, v in keys.items() if v > 1]
+    out["loop_rows_all"] = [int(q) for q in np.where(loop_all)[0]]
+    return out
