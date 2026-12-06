@@ -31,7 +31,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - turan-constant (P004-Q5): VERIFIED partial: TC1, Theorem A / Cor A1 (lim_{κ→0} A_∞(κ) = 4), A′, Theorem B, Prop 6.1 (corrected), Prop H (EC
   false for n ≥ 3, h < 0.0065). Paper written (14 pp.); paper audits 1, 2 running (bc-5896408b…, bc-151ea5d2…). Also consider N234 (W001-Q6) with Theorem A′.
 - nodal-concentration (P040-Q1): VERIFIED (14:08 PT): Theorem C c(ε) = c_γ ε^{3+γ}, Var N ≤ n^{10/3+γ} (Lemma 7 blind-checked). Paper writer
-  launched.
+  running (bc-88792aac…).
 - five-conditions (P011-Q2): N005 ANSWERED (11:48 PT): round 2 verified — the five NTV conditions are NOT independent ((1.1) + (T0-1) ⇒ (1.2),
   constant (16/3)Q + 3T; mirror). Paper writer running (bc-84a15a1c…); blind check of the auditor's five extra table cells and the (N3)
   reductions: table 13/7/12, Lemma 3.1, Prop 3.3 VERIFIED (blind C, 12:08 PT); Prop 3.2 VERIFIED (12:35 PT, inclusive reading).
