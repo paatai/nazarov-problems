@@ -2923,7 +2923,7 @@ problems:
   year: 2025
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no |B| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a per-scale lemma. Interior-only bound for p ≥ 2 (uniform in |B|) passed the hostile audit, blind check pending. Conjecture open'
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-boundary
 - id: N219

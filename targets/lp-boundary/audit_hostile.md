@@ -318,8 +318,8 @@ Martingale checks at $t=t_\epsilon$ (smallest admissible $\epsilon$):
   - $k=0$: 4574; $k=1$: 2395; $k=10$: 111; $k=100$: 54; $k=10^3$ and $k=10^4$: $53.8\approx nH_n=54.1$;
   - $\mathbb E\tau^-$ behaves the same way.
 
-  The time never grows with $\lvert B\rvert$, whereas GPZ's bound grows like $\lvert V\rvert^3$. This is consistent with T2, but it does not
-  test T2's constant.
+  The time never grows with $\lvert B\rvert$, whereas GPZ's bound grows like $\lvert V\rvert^3\log\lvert V\rvert$. This is consistent with T2,
+  but it does not test T2's constant.
 
 ### 4.4 ML (independent replication of the constructor's §7)
 Lollipop with data $0$ at the path end and $1$ on clique vertex 0, $\delta=2^{-k}$ for $k=0,\dots,8$, 100 runs.
@@ -345,38 +345,57 @@ $$\mathbb E\tau_2(\epsilon)\le2n^2(2\lvert E_I\rvert+\lvert\partial E\rvert)\lce
 This is log-free in GPZ's normalization, but it grows with $\lvert\partial E\rvert$. T1's weights $\mathcal G(v,v)\le1+d_I(v)$ at
 boundary-adjacent vertices are exactly what removes $\lvert\partial E\rvert$.
 
-## Appendix B. Simulation kernel (numba; graph in CSR form, interior vertices $0,\dots,n-1$)
+## Appendix B. Simulation kernel (as run; numba, CSR adjacency, interior vertices $0,\dots,n-1$, boundary $n,\dots$)
 ```python
-@nb.njit
-def pmean(f, ip, ix, v, p):                       # argmin_y sum_{w~v} |y - f(w)|^p
-    a, b = ip[v], ip[v + 1]; d = b - a
-    if p == 2.0 or d <= 2:                        # degree <= 2: average for every p (P4)
-        return sum([f[ix[k]] for k in range(a, b)]) / d
-    lo = min([f[ix[k]] for k in range(a, b)]); hi = max([f[ix[k]] for k in range(a, b)])
-    if hi - lo < 1e-300: return lo
-    y = 0.5 * (lo + hi)
-    for it in range(200):                         # safeguarded Newton on F(y) = sum U(y - f(w))
+@nb.njit(cache=True)
+def pmean(f, ip, ix, v, p):                   # argmin_y sum_{w~v} |y - f(w)|^p
+    a, b = ip[v], ip[v + 1]
+    d = b - a
+    if p == 2.0 or d <= 2:                    # (P4): degree <= 2 gives the average for every p
+        s = 0.0
+        for k in range(a, b):
+            s += f[ix[k]]
+        return s / d
+    lo, hi, s = 1e300, -1e300, 0.0
+    for k in range(a, b):
+        x = f[ix[k]]; s += x; lo = min(lo, x); hi = max(hi, x)
+    if hi - lo < 1e-300:
+        return lo
+    y = s / d
+    for it in range(200):                     # Newton on F(y) = sum_w U(y - f(w)), safeguarded by bisection
         F = 0.0; dF = 0.0
         for k in range(a, b):
-            z = y - f[ix[k]]; F += math.copysign(abs(z) ** (p - 1), z); dF += (p - 1) * abs(z) ** (p - 2)
+            z = y - f[ix[k]]; az = abs(z)
+            F += math.copysign(az ** (p - 1.0), z); dF += (p - 1.0) * az ** (p - 2.0)
         if F > 0: hi = y
         else: lo = y
         yn = y - F / dF if dF > 0 else 0.5 * (lo + hi)
         if not (lo < yn < hi): yn = 0.5 * (lo + hi)
-        if abs(yn - y) <= 1e-15 * (1 + abs(y)): return yn
+        if abs(yn - y) <= 1e-15 * (1.0 + abs(y)) or hi - lo <= 1e-15:
+            return yn
         y = yn
     return y
 
-@nb.njit
-def run_monotone(ip, ix, n, f0, h, p, eps, seed):  # f0 superharmonic, f0 >= h; eps decreasing
-    np.random.seed(seed); f = f0.copy(); out = np.full(eps.size, -1); k = 0; t = 0
-    am = np.argmax(f[:n] - h[:n]); mx = f[am] - h[am]
-    while k < eps.size and mx <= eps[k]: out[k] = 0; k += 1
-    while k < eps.size:
-        t += 1; v = np.random.randint(n); f[v] = pmean(f, ip, ix, v, p)
-        if v == am:                               # f - h is pointwise nonincreasing
-            am = np.argmax(f[:n] - h[:n]); mx = f[am] - h[am]
-            while k < eps.size and mx <= eps[k]: out[k] = t; k += 1
+@nb.njit(cache=True)
+def run_monotone(ip, ix, n, f0, h, p, eps, seed, tmax):   # f0 superharmonic, f0 >= h, eps decreasing
+    np.random.seed(seed)
+    f = f0.copy(); K = eps.shape[0]; out = np.full(K, -1, np.int64)
+    am = 0; mx = -1e300
+    for v in range(n):
+        if f[v] - h[v] > mx: mx = f[v] - h[v]; am = v
+    k = 0
+    while k < K and mx <= eps[k]: out[k] = 0; k += 1
+    t = 0
+    while k < K and t < tmax:
+        t += 1
+        v = np.random.randint(n)
+        f[v] = pmean(f, ip, ix, v, p)
+        if v == am:                           # f - h is pointwise nonincreasing: only the arg-max can lower the max
+            mx = -1e300
+            for u in range(n):
+                if f[u] - h[u] > mx: mx = f[u] - h[u]; am = u
+            while k < K and mx <= eps[k]: out[k] = t; k += 1
     return out
-# Green function: G = inv(I - P_II); Tr G = trace(G); t_B = max row sum; R_eff(v<->B) = diag(inv(Dirichlet Laplacian)).
+# Green function: G = inv(Id - P restricted to I x I); Tr G = trace(G); t_B = max row sum of G;
+# R_eff(v <-> B) = diagonal of the inverse Dirichlet Laplacian (unit conductances, B shorted).
 ```
