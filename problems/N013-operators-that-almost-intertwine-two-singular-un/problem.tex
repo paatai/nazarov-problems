@@ -1,0 +1,69 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N013. Operators that almost intertwine two singular unitary operators}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal.\ Math.\ \textbf{87} (2002), 385--414; DOI 10.1007/BF02868482; zbMATH 1035.42010 (no arXiv version). Location: \S7 ``Concluding remarks'', item~1, pp.~28--29 of the archived preprint (page numbers refer to the preprint, not the journal).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+1. Scattering theory treats the case when two unitary operators are intertwined by a certain operator $Z$, but only almost---meaning that they are intertwined up to a compact operator. Then the scattering theory builds another operator $\tilde Z$ that intertwines (and not almost but exactly) the absolutely continuous parts of those unitary operators. For singular unitary operators this classical scheme gives just $\tilde Z = 0$. However, it is an interesting and important question, what can be said about $Z$ if it almost intertwines two singular unitary operators? Even if ``almost'' means ``up to rank-one operator'' the question is quite interesting. The reader can notice that this question is really close to the one considered in the present paper. Actually, it leads again to two-weight Hilbert transform and to the critirea of its boundedness. We hope to come back to this question in a short while.
+\end{quote}
+\hfill --- \cite{NV02}, \S7, item 1, pp.~28--29.
+
+\subsection*{Precise restatement}
+Let $U_1,U_2$ be unitary operators on Hilbert spaces $\mathcal H_1,\mathcal H_2$ whose spectral measures are purely singular (no absolutely continuous part). A bounded operator $Z:\mathcal H_1\to\mathcal H_2$ \emph{almost intertwines} $U_1$ and $U_2$ if $ZU_1-U_2Z$ is compact; the most restrictive version asks that $ZU_1-U_2Z$ have rank one. For such pairs the wave operators of scattering theory vanish.
+\begin{question*}
+Describe the operators $Z$ that almost intertwine $U_1$ and $U_2$, in particular when $ZU_1-U_2Z$ has rank one, so as to obtain a ``singular'' substitute for the wave operators. In the rank-one cyclic case the question reduces to the boundedness of two-weight Cauchy (Hilbert) transforms between the spectral measures, which the authors point out. The question is an open-ended research direction, not a precise statement.
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source.} \S6 of \cite{NV02} constructs a rank-one perturbation $T_\rho=V_{z,\rho}+\alpha\otimes\beta$ of a unitary operator with discrete (thin) spectrum such that $T_\rho$ is similar to the unitary operator $V_{z,\sigma}$, but only via a similarity $S$ of arbitrarily large norm, although the resolvent grows linearly on the vector $1$ ((6.7)--(6.8)).
+\item \emph{Rank-one perturbations and the Clark model.} Liaw and Treil describe rank-one perturbations of (in particular singular) unitary operators through the Clark model and two-weight singular integral (Cauchy transform) operators: \emph{Clark model in the general situation} \cite{LT16}, \emph{Regularizations of general singular integral operators} \cite{LT13}, and \emph{Singular integrals, rank one perturbations and Clark model in general situation} \cite{LT17}. These works do not classify almost intertwiners.
+\item \emph{The two-weight Hilbert transform}, to which the authors reduce the question, has since been characterized by the Poisson-$A_2$ and testing conditions (Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}; Lacey \cite{L}; Hyt\"onen \cite{Hy} for general measures).
+\item \emph{Why UNCLEAR.} The question is an open-ended research direction with no precise target, so no paper can settle it as stated, and none was found that addresses it. \emph{Most recent confirmation of openness:} none found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NV02} F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal.\ Math.\ \textbf{87} (2002), 385--414; DOI 10.1007/BF02868482.
+\bibitem{LT16} C.~Liaw and S.~Treil, \emph{Clark model in the general situation}, J. Anal.\ Math.\ \textbf{130} (2016), 287--328; DOI 10.1007/s11854-016-0038-4.
+\bibitem{LT13} C.~Liaw and S.~Treil, \emph{Regularizations of general singular integral operators}, Rev.\ Mat.\ Iberoam.\ \textbf{29} (2013), 53--74; DOI 10.4171/rmi/712.
+\bibitem{LT17} C.~Liaw and S.~Treil, \emph{Singular integrals, rank one perturbations and Clark model in general situation}, in: Harmonic Analysis, Partial Differential Equations, Complex Analysis, Banach Spaces, and Operator Theory, Vol.~2, 2017, 85--132; DOI 10.1007/978-3-319-51593-9\_4.
+\bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
+\bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
+\bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+\end{thebibliography}
+\end{document}

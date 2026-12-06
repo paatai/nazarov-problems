@@ -18,6 +18,46 @@ XTOL = 1e-14
 # (e.g. the 1.5-mean of {1,0,0} is exactly 1/5), which double rounding would otherwise break randomly.
 EPS_REL_TIE = 1e-10
 
+# xoshiro256** with splitmix64 seeding (one independent stream per replicate).
+_U = np.uint64
+
+
+@njit(cache=True, inline="always")
+def _rotl(x, k):
+    return (x << _U(k)) | (x >> _U(64 - k))
+
+
+@njit(cache=True)
+def rng_seed(s, seed):
+    z = _U(seed)
+    for i in range(4):
+        z = z + _U(0x9E3779B97F4A7C15)
+        x = z
+        x = (x ^ (x >> _U(30))) * _U(0xBF58476D1CE4E5B9)
+        x = (x ^ (x >> _U(27))) * _U(0x94D049BB133111EB)
+        s[i] = x ^ (x >> _U(31))
+
+
+@njit(cache=True, inline="always")
+def rng_next(s):
+    result = _rotl(s[1] * _U(5), 7) * _U(9)
+    t = s[1] << _U(17)
+    s[2] ^= s[0]
+    s[3] ^= s[1]
+    s[1] ^= s[2]
+    s[0] ^= s[3]
+    s[2] ^= t
+    s[3] = _rotl(s[3], 45)
+    return result
+
+
+@njit(cache=True, inline="always")
+def rng_below(s, n):
+    """uniform integer in [0, n) (53-bit resolution: bias <= n/2^53)."""
+    u = np.float64(rng_next(s) >> _U(11)) * (1.0 / 9007199254740992.0)
+    r = np.int64(u * n)
+    return r if r < n else n - 1
+
 
 @njit(cache=True)
 def wpmean(v, w, k, p, guess):
@@ -131,7 +171,8 @@ def pmean_buf(buf, ones, k, p, guess):
 @njit(cache=True)
 def run_once(indptr, indices, f0, p, eps, tmax, seed):
     """One run of the dynamics on a CSR graph; returns tau_p(eps) (or -1 if > tmax)."""
-    np.random.seed(seed)
+    st = np.empty(4, np.uint64)
+    rng_seed(st, seed)
     eps = eps * (1.0 + EPS_REL_TIE)
     n = f0.size
     f = f0.copy()
@@ -152,7 +193,7 @@ def run_once(indptr, indices, f0, p, eps, tmax, seed):
     if f[imax] - f[imin] <= eps:
         return 0
     for t in range(1, tmax + 1):
-        v = np.random.randint(0, n)
+        v = rng_below(st, n)
         a = indptr[v]
         k = indptr[v + 1] - a
         if k == 1:
@@ -188,8 +229,9 @@ def run_many(indptr, indices, f0, p, eps, tmax, seeds):
 
 @njit(cache=True)
 def run_trajectory(indptr, indices, f0, p, tsteps, seed):
-    """Returns the sequence of updated vertices and final profile (for validation)."""
-    np.random.seed(seed)
+    """Final profile and brute-force oscillation after each step (for validation)."""
+    st = np.empty(4, np.uint64)
+    rng_seed(st, seed)
     n = f0.size
     f = f0.copy()
     maxdeg = 1
@@ -202,7 +244,7 @@ def run_trajectory(indptr, indices, f0, p, tsteps, seed):
     osc = np.empty(tsteps + 1)
     osc[0] = f.max() - f.min()
     for t in range(1, tsteps + 1):
-        v = np.random.randint(0, n)
+        v = rng_below(st, n)
         a = indptr[v]
         k = indptr[v + 1] - a
         for j in range(k):
@@ -220,7 +262,8 @@ def run_trajectory(indptr, indices, f0, p, tsteps, seed):
 # ---------------------------------------------------------------------------------------------
 @njit(cache=True)
 def star_once(nleaves, c0, init_vals, init_cnt, p, eps, tmax, seed):
-    np.random.seed(seed)
+    st = np.empty(4, np.uint64)
+    rng_seed(st, seed)
     eps = eps * (1.0 + EPS_REL_TIE)
     N = nleaves + 1
     cap = init_vals.size + 64
@@ -251,7 +294,7 @@ def star_once(nleaves, c0, init_vals, init_cnt, p, eps, tmax, seed):
     wbuf = np.empty(cap)
     vbuf = np.empty(cap)
     for t in range(1, tmax + 1):
-        u = np.random.randint(0, N)
+        u = rng_below(st, N)
         if u == nleaves:
             # centre update: p-mean of leaf values (weighted by counts)
             kk = 0

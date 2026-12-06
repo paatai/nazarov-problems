@@ -1,0 +1,112 @@
+% Nazarov problem collection, problem N092 (catalog id P067-Q19).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N092. Nodal components of high-energy eigenfunctions on a perturbed sphere}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S6.5
+``Comments and questions'', last two paragraphs (p.~30 of the arXiv v1 PDF).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Nothing is known about the number of connected components of the nodal set for `randomly chosen' high-energy Laplace
+eigenfunction $f_\lambda$ on an arbitrary compact surface $M$ without boundary endowed with a smooth Riemannian metric
+$g$. It is tempting to expect that Theorem~5.7 models what is happening when $M$ is the two-dimensional sphere
+$\mathbb S^2$ endowed with a generic Riemannian metric $g$ that is sufficiently close (with several derivatives) to the
+constant one.
+
+Instead of perturbing the `round metric' on the sphere $\mathbb S^2$, one can add a small potential $V$ to the Laplacian
+on the sphere. The question remains just as hard.
+\end{quote}
+\hfill --- \cite[\S6.5, p.~30]{NS10}
+
+\noindent Theorem~5.7 of \cite{NS10} (= Theorem~1.1 of \cite{NS09}): for the Gaussian spherical harmonic $f_n$ of degree
+$n$ there is $a>0$ with $\mathcal P\{|N(f_n)/n^2-a|>\varepsilon\}\le C(\varepsilon)e^{-c(\varepsilon)n}$, where
+$N(\cdot)$ is the number of connected components of the nodal set.
+
+\subsection*{Precise restatement}
+Let $g$ be a generic smooth metric on $\mathbb S^2$ that is $C^k$-close to the round metric (for some $k$), normalised
+to have area $4\pi$, with eigenvalues $\lambda_1\le\lambda_2\le\dots$ and an orthonormal eigenbasis $(\varphi_j)$; or
+let $g$ be round and replace $-\Delta$ by $-\Delta+V$ with a small generic potential $V$. The normalisation makes
+Weyl's law read $\#\{j:\lambda_j\le\lambda\}\sim\lambda$, as on the round sphere, where $\lambda=n(n+1)$ and
+Theorem~5.7 says $N\approx a\lambda$. The statement is vague (``randomly chosen''); two readings are natural.
+\begin{problem*}
+(i) \emph{Random combinations.} For a Gaussian random combination $f=\sum\xi_j\varphi_j$ of the eigenfunctions with
+$\lambda_j$ in a window around $\lambda$ (for instance the cluster of eigenvalues near $n(n+1)$), prove
+$N(f)/\lambda\to a$ in probability (or with exponential concentration), $a$ being the constant of Theorem~5.7.
+
+\noindent(ii) \emph{Individual eigenfunctions.} Prove $N(\varphi_j)=(a+o(1))\lambda_j$ along a density-one subsequence
+of $j$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Why UNCLEAR}: the question is vague, and the two readings have different status. No 2023--2026 source
+discusses the perturbed-sphere question specifically.
+\item \emph{Reading (i), plausibly known but not written up}: Nazarov--Sodin 2016 \cite{NS16} prove that the number of
+nodal components, divided by the scaled area, converges in mean to a constant for ``tame'' Gaussian parametric
+ensembles, i.e.\ ensembles whose rescaled local limits are translation-invariant fields satisfying their spectral
+conditions. Canzani--Hanin \cite{CH20} show that random
+waves with spectral windows $[\lambda,\lambda+1]$ have the random plane wave as local limit on manifolds without
+self-focal points, a generic condition that fails for the round metric. Combining the two plausibly gives (i) for
+generic metrics; the limiting constant is determined by the local limit, the random plane wave, which is also the local
+limit of spherical harmonics, so it would be the constant $a$ of Theorem~5.7. This combination is
+recorded in the catalog as plausible; it was not found written up, and the hypotheses (genericity near the round metric,
+window size) have not been checked.
+\item \emph{Reading (ii), open}: this is a quantitative form of Berry's random wave conjecture for individual
+eigenfunctions. Only conditional results exist: Ingremeau \cite{Ing21} (local weak limits of eigenfunctions) and
+Romaniega--Sartori \cite{RS22} (Nazarov--Sodin-type component counts for monochromatic waves that satisfy the random
+wave model). Nothing unconditional is known, for perturbed spheres or for any other surface.
+\item \emph{Most recent related statement}: Muirhead--Wigman, arXiv:2604.22567 (2026) \cite{MW26}, formulate a ``natural
+conjecture on the sign-balance of deterministic Laplace eigenfunctions'', a related open problem for individual
+eigenfunctions. Searches of Dec.~6, 2026 (arXiv, OpenAlex, the 38 works citing \cite{NS10}) found nothing more specific.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
+1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
+\bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
+Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+\bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
+components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3,
+205--278; arXiv:1507.02017.
+\bibitem{CH20} Y.~Canzani, B.~Hanin, \emph{Local universality for zeros and critical points of monochromatic random
+waves}, Comm.\ Math.\ Phys.\ \textbf{378} (2020); arXiv:1610.09438.
+\bibitem{Ing21} M.~Ingremeau, \emph{Local weak limits of Laplace eigenfunctions}, Tunis.\ J.\ Math.\ \textbf{3} (2021),
+481--515; arXiv:1712.03431.
+\bibitem{RS22} A.~Romaniega, A.~Sartori, \emph{Nodal set of monochromatic waves satisfying the random wave model}, J.\
+Differential Equations \textbf{333} (2022), 1--54; arXiv:2011.03467.
+\bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\end{thebibliography}
+\end{document}

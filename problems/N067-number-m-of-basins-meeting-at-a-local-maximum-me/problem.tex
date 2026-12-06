@@ -1,0 +1,117 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N067. Number $M$ of basins meeting at a local maximum: mean $8$ and tails}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} (1) F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
+Section~12.3 ``Statistics of the basins'', paragraph after Question~12.4 (p.~52 of the arXiv v3 PDF).
+(2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
+Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
+(p.~14 of the arXiv v1 PDF).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} claimed, audit pending
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Another characteristic of the random partition is the number $M$ of basins that meet at the same local maximum. Taking into
+account the result from~\cite{DSZ04}, we expect that its average equals $8$. It is also interesting to look at the decay of the
+tails of $M$. Probably, some lower bound can be extracted from the analysis of perturbations of the polynomial $z^n-1$ similar to
+the one we did in Section~9.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin--Volberg~\cite[Section~12.3]{NSV07}.
+
+\begin{quote}
+Another characteristic of the random partition is the number of basins that meet at the same local maximum. Taking into
+account the result from~\cite{DSZ04}, we expect that its average equals $8$.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~2.2.3]{NS10}.
+
+\noindent Here \cite{DSZ04} is the computation of the density $\frac4{3\pi}$ of saddle points of $U$ (for the elliptic model of
+Gaussian polynomials).
+
+\subsection*{Precise restatement}
+Let $f(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian),
+$U(z)=\log|f(z)|-\frac12|z|^2$, and let $\{B(a)\}_{a\in\mathcal{Z}_f}$ be the basins of the gradient flow
+$\frac{dZ}{dt}=-\nabla U(Z)$ (bounded, of area $\pi$, bounded by finitely many smooth gradient curves
+\cite[Theorem~1.2]{NSV07}). For a local maximum $p$ of $U$ let $M(p)$ be the number of distinct basins whose closures contain $p$.
+The local maxima form a translation-invariant point process (of intensity $\frac1{3\pi}$, see below); let $\P^0$, $\E^0$ denote
+its Palm probability and expectation (the law seen from a typical local maximum), and $M=M(p)$ for the typical maximum $p$.
+
+\begin{problem*}
+\textup{(a)} Prove that $\E^0M=8$.
+\textup{(b)} Determine the order of decay of $\P^0\{M>m\}$ as $m\to\infty$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Critical-point densities} (Abreu \cite[Theorem~1]{Ab22}; earlier Douglas--Shiffman--Zelditch~\cite{DSZ04} for the
+  elliptic polynomial model): per zero there are on average $1/3$ local maxima and $4/3$ saddle points of $U$; i.e.\ local
+  maxima have intensity $\frac1{3\pi}$, saddle points $\frac4{3\pi}$, zeros $\frac1\pi$.
+\item \emph{The mean is only heuristic.} Abreu states the heuristic as identity (2): the mean number of basins meeting at a
+  local maximum is $2\,\frac{\text{saddles}}{\text{local maxima}}=2\cdot\frac{4/3}{1/3}=8$, and writes \cite[Remark~6]{Ab22}:
+  ``To provide an answer for the questions in [NSV] it is necessary to show the identities (1) and (2).'' (Identity (1) is
+  the analogue for $\E N_z=8/3$, problem N065.)
+\item \emph{Reduction for the mean} (observation recorded in the project's openness check; not refereed). If almost surely no
+  gradient curve joins two saddle points, then the two ascending gradient curves of each saddle end at local maxima, and these
+  curves are the boundary curves of the basins (the edges of the skeleton, problem N068). Mass transport then gives that the
+  mean number of boundary curves ending at a typical maximum is exactly $2\cdot\frac{4/(3\pi)}{1/(3\pi)}=8$. These curves cut
+  a neighbourhood of $p$ into sectors, each lying in one basin, so $M(p)$ is at most their number, with equality unless one
+  basin meets $p$ in two different sectors. Hence $\E^0M\le8$, with equality iff such configurations almost surely do not
+  occur.
+\item \emph{What remains for (a):} a proof of identity (2): exclude almost surely saddle--saddle connections and the
+  configurations in which the same basin meets a maximum in two sectors (or show that they occur with positive probability,
+  which would give $\E^0M<8$).
+\item \emph{Tails (b): nothing is proved.} Nazarov--Sodin--Volberg suggest that a lower bound can be extracted from perturbations
+  of $z^n-1$, as in their Section~9. A heuristic recorded in the project's openness check (unverified): a hole of radius $r$
+  with about $er^2$ zeros near its edge, as in the conditional picture of Ghosh--Nishry~\cite{GN19}, and one local maximum
+  inside, suggests $\P^0\{M>m\}\ge e^{-Cm^2}$. No upper bound is known.
+\item \emph{Most recent confirmation of openness:} Abreu (2022), Remark~6 quoted above. None of the 11 works citing~\cite{Ab22}
+  in OpenAlex (as of 2026-12-06) treats identity (2) or the tails of $M$.
+\end{itemize}
+
+\section{Our progress}
+claimed, audit pending. A project target (\texttt{gef-basins}) contains a claimed argument concerning part~(a), now under
+audit; this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
+Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{DSZ04} M.~Douglas, B.~Shiffman and S.~Zelditch, \emph{Critical points and supersymmetric vacua.\ I}, Comm.\ Math.\
+Phys.\ \textbf{252} (2004), 325--358; arXiv:math/0402326.
+\bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
+Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019); DOI 10.1002/cpa.21800; arXiv:1609.00084.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N200. Extended Persistence Conjecture (endotactic $\kappa$-variable systems)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial dynamical systems with time-dependent rates).\\
+\textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~4 ``Endotactic networks'', end of the section after Lemma~4.4 (p.~10 of arXiv v2).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Because of its relation to complex-balancing, weak reversibility is a widespread assumption in much of the work done in Chemical Reaction Network Theory ([Feinberg 1979]). On the other hand, the results of the present paper naturally lend themselves to the much larger class of endotactic networks. In the subsequent sections we will prove persistence and permanence of endotactic $\kappa$-variable mass-action systems with two species. We conjecture that the same results are true for any number of species:
+
+\textbf{Extended Persistence Conjecture.} \emph{Any endotactic $\kappa$-variable mass-action system is persistent.}
+
+[\ldots] Here ``extended'' refers to two different generalizations: the assumption of an endotactic, and not necessarily weakly reversible network, and for the use of the $\kappa$-variable mass-action kinetics, and not the usual mass-action kinetics, where $\kappa$ is a fixed vector of parameters.
+\end{quote}
+\noindent --- \cite[Section~4, p.~10]{CNP}; [Feinberg 1979] $=$ \cite{Fei79}. The omitted line is the Extended Permanence Conjecture (problem N201).
+
+\subsection*{Precise restatement}
+Let $\mathcal R$ be a finite set of reactions $P\to P'$ between complexes $P\neq P'\in\Z^d_{\ge0}$. A \emph{$\kappa$-variable mass-action system} \cite[Section~2]{CNP} is
+\[
+\dot c(t)=\sum_{P\to P'\in\mathcal R}\kappa_{P\to P'}(t)\,c(t)^P\,(P'-P),\qquad\kappa:[0,\infty)\to(\eta,1/\eta)^{\mathcal R}\ \text{piecewise differentiable},
+\]
+for some $\eta\in(0,1)$. For $v\in\R^d\setminus\{0\}$ let $\mathcal R_v=\{P\to P'\in\mathcal R:(P'-P)\cdot v\neq0\}$ and $m_v=\min\{P\cdot v:P\text{ a source of a reaction in }\mathcal R_v\}$. The network is \emph{endotactic} \cite[Definition~4.3]{CNP} if for every $v$ with $\mathcal R_v\neq\emptyset$ no reaction $P\to P'$ with $P\cdot v=m_v$ has $P'\cdot v<m_v$. In words, it passes the ``parallel sweep test'': sweeping with a hyperplane orthogonal to $v$, the first sources met (of reactions not parallel to it) have no reaction pointing back into the swept region. The paper writes the definition for two species; the same definition is used in $\R^d$. Weakly reversible networks are endotactic \cite[Lemma~4.4]{CNP}. \emph{Persistent} means $\liminf_{t\to\infty}c_i(t)>0$ for all $i$, for every trajectory with $c(0)\in\R^d_{>0}$.
+
+\begin{conjecture*}[Extended Persistence Conjecture]
+For every $d$, every endotactic network on $d$ species and every rate function $\kappa$ as above, every trajectory with $c(0)\in\R^d_{>0}$ satisfies $\liminf_{t\to\infty}c_i(t)>0$ for $i=1,\ldots,d$.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} True for $d=2$ \cite[Theorem~6.2]{CNP}, in fact with permanence (Theorem~6.4). The $\kappa$-variable Lotka--Volterra system, which is not endotactic, is not persistent \cite[Section~8.3]{CNP}, so the endotactic hypothesis cannot simply be dropped for $\kappa$-variable rates.
+\item \textbf{Strongly endotactic networks.} M.~Gopalkrishnan, E.~Miller, A.~Shiu \cite{GMS}: strongly endotactic networks (a subclass of endotactic networks) with $\kappa$-variable (``tempered'') rates are permanent, hence persistent, in every dimension.
+\item \textbf{First-order networks.} C.~Xu \cite{Xu} (v2, 30 Nov 2025): the permanence conjecture holds for first-order endotactic networks.
+\item \textbf{The 2026 claims do not cover it.} The unrefereed AI-generated preprints of Sep/Oct 2026 and Craciun's 2026 revision (see N199) concern weakly reversible networks with constant rates. E.~Feliu \cite{Fel}: ``Nor would Theorem~A follow from the extended permanence conjecture [14], which concerns endotactic networks''.
+\item \textbf{Unverified deposits (not counted).} Two AI-assisted Zenodo deposits of Oct 2026 claim the stronger Extended Permanence Conjecture:
+\begin{itemize}
+\item S.~Shimizu \cite{Shi}: the claim is ``conditional on'' inputs taken from the machine-generated preprints, and the record disclaims external peer review, formal verification and resolution of the general problem.
+\item M.~Mislan \cite{Mis}: claims a compact convex invariant absorbing set in every positive stoichiometric class for rates in a fixed positive compact box; not peer reviewed and not independent of the same construction.
+\end{itemize}
+\item \textbf{Most recent confirmation of openness.} Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture of \cite{CNP} that every endotactic ($\kappa$-variable) mass-action system is permanent.
+\item \textbf{What remains open.} Nonlinear endotactic networks that are not strongly endotactic, with $d\ge3$ species. No Lyapunov-type function is known for them.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{Fei79} M.~Feinberg, \emph{Lectures on chemical reaction networks}, lecture notes, Mathematics Research Center, University of Wisconsin (1979).
+\bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
+\bibitem{Xu} C.~Xu, \emph{First order endotactic reaction networks}, arXiv:2409.01598 (v2, 30 Nov 2025).
+\bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (Jan 2026).
+\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
+\bibitem{Shi} S.~Shimizu, \emph{Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates}, Zenodo deposit (11 Oct 2026), DOI 10.5281/zenodo.23252813.
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, Zenodo deposit (17 Oct 2026), DOI 10.5281/zenodo.23442568.
+\end{thebibliography}
+\end{document}

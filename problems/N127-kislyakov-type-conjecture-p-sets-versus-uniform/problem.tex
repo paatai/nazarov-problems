@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+% the T2A font encoding (Cyrillic quotes) predefines \C
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N127. Kislyakov-type conjecture: $\Lambda(p)$-sets versus uniform log-integrability}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary Fourier series, $\Lambda(p)$-sets).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. ``\foreignlanguage{russian}{ГИПОТЕЗА} (\foreignlanguage{russian}{осторожный вариант})'' (Conjecture, cautious version), p.~122 of the Russian original; attributed there to S.~V.~Kislyakov.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\begin{otherlanguage}{russian}
+Под конец я хотел бы привести некоторые соображения относительно того, как мог бы здесь выглядеть правильный результат. Одну из теорем Мандельбройта ([4]) можно сформулировать следующим образом:
+
+ТЕОРЕМА. Пусть $\Lambda\subset\mathbb Z$, $0<\alpha<1$. Следующие утверждения равносильны:
+
+(a) для всех $k\in\mathbb Z$, $N\in\mathbb N$ $\mathrm{card}(\Lambda\cap[k-N,k+N])\le\mathrm{Const}\cdot N^\alpha$
+
+(в) для всех дуг $J\subset\mathbb T$ и функций $f\in L^2(\mathbb T)$ со спектром $\mathrm{spec}\,f\subset\Lambda$ $\int_J|f|^2\le\mathrm{Const}\,|J|^{1-\alpha}\|f\|^2_{L^2(\mathbb T)}$
+
+(с) для всех дуг $J\subset\mathbb T$ и функций $f\in L^2(\mathbb T)$ со спектром $\mathrm{spec}\,f\subset\Lambda$ $\|f\|^2_{L^2(\mathbb T)}\le\exp\{\mathrm{Const}\,|J|^{-\frac{\alpha}{1-\alpha}}\}\int_J|f|^2$.
+
+Утверждения (в) и (с) имеют естественные аналоги, в которых дуга $J$ заменяется на произвольное множество $E\subset\mathbb T$ положительной меры. При этом (в) превращается почти в определение $S_p$-системы с $p=\frac2\alpha$, а (с) --- почти в суммируемость $\log^{\frac{1-\alpha}{\alpha}}(1+\frac1{|f|})$. В результате возникает такая, на мой взгляд довольно симпатичная, гипотеза (ее, видимо, следует приписать С.В.Кислякову):
+
+ГИПОТЕЗА (осторожный вариант). Пусть $\Lambda\subset\mathbb Z$, $2<p<+\infty$. Следующие утверждения почти равносильны (т.е. $(\text{в})_p\Rightarrow(\text{с})_{p-\varepsilon}$, $(\text{с})_p\Rightarrow(\text{в})_{p-\varepsilon}$ для любого $\varepsilon>0$)
+
+$(\text{в})_p$: $\Lambda$ --- $S_p$-система
+
+$(\text{с})_p$: $\sup\bigl\{\int_{\mathbb T}\log^{\frac{p-2}{2}}(1+\frac1{|f|}) : f\in L^2(\mathbb T),\ \|f\|_{L^2(\mathbb T)}=1,\ \mathrm{spec}\,f\subset\Lambda\bigr\}<+\infty$.
+
+Насколько я знаю, пока не известна никакая импликация типа $(\text{в})_p\Rightarrow(\text{с})_q$ или $(\text{с})_p\Rightarrow(\text{в})_q$, а вопрос о том, что следует поставить в качестве $(\text{а})_p$ (т.е. вопрос о полном арифметическом описании $S_p$-систем), вообще представляется трансцендентно трудным.
+\end{otherlanguage}
+\end{quote}
+\noindent --- \cite[p.~122]{N92}; [4] $=$ \cite{Man}. \emph{Translation:}
+\begin{quote}
+In conclusion I would like to present some considerations on what the correct result could look like here. One of Mandelbrojt's theorems ([4]) can be formulated as follows. THEOREM. Let $\Lambda\subset\Z$, $0<\alpha<1$. The following statements are equivalent: (a) for all $k\in\Z$, $N\in\N$, $\mathrm{card}(\Lambda\cap[k-N,k+N])\le\mathrm{Const}\cdot N^\alpha$; (b) for all arcs $J\subset\mathbb T$ and functions $f\in L^2(\mathbb T)$ with spectrum $\mathrm{spec}\,f\subset\Lambda$, $\int_J|f|^2\le\mathrm{Const}\,|J|^{1-\alpha}\|f\|^2_{L^2(\mathbb T)}$; (c) for all arcs $J\subset\mathbb T$ and such $f$, $\|f\|^2_{L^2(\mathbb T)}\le\exp\{\mathrm{Const}\,|J|^{-\frac{\alpha}{1-\alpha}}\}\int_J|f|^2$. Statements (b) and (c) have natural analogues in which the arc $J$ is replaced by an arbitrary set $E\subset\mathbb T$ of positive measure. Then (b) turns almost into the definition of an $S_p$-system with $p=\frac2\alpha$, and (c) almost into the summability of $\log^{\frac{1-\alpha}{\alpha}}(1+\frac1{|f|})$. As a result there arises the following conjecture, rather nice in my opinion (apparently it should be attributed to S.~V.~Kislyakov): CONJECTURE (cautious version). Let $\Lambda\subset\Z$, $2<p<+\infty$. The following statements are almost equivalent (i.e.\ $(b)_p\Rightarrow(c)_{p-\varepsilon}$, $(c)_p\Rightarrow(b)_{p-\varepsilon}$ for every $\varepsilon>0$): $(b)_p$: $\Lambda$ is an $S_p$-system; $(c)_p$: $\sup\{\int_{\mathbb T}\log^{\frac{p-2}2}(1+\frac1{|f|}): f\in L^2(\mathbb T),\ \|f\|_{L^2(\mathbb T)}=1,\ \mathrm{spec}\,f\subset\Lambda\}<+\infty$. As far as I know, not a single implication of the type $(b)_p\Rightarrow(c)_q$ or $(c)_p\Rightarrow(b)_q$ is known yet, and the question of what should be put as $(a)_p$ (i.e.\ the question of a complete arithmetic description of $S_p$-systems) seems to be transcendentally difficult.
+\end{quote}
+
+\subsection*{Precise restatement}
+Let $\mathbb T$ be the unit circle with normalized Lebesgue measure $\mu$, and for $f\in L^2(\mathbb T)$ let $\mathrm{spec}\,f=\{k\in\Z:\hat f(k)\ne0\}$. For $p>2$, a set $\Lambda\subset\Z$ is an \emph{$S_p$-system} (Rudin's $\Lambda(p)$-set; definition on p.~121 of \cite{N92}) if $\|f\|_{L^p(\mathbb T)}\le C\|f\|_{L^2(\mathbb T)}$ for all $f\in L^2(\mathbb T)$ with $\mathrm{spec}\,f\subset\Lambda$. Write
+\[
+K_p(\Lambda)=\sup\Bigl\{\int_{\mathbb T}\log^{\frac{p-2}2}\Bigl(1+\frac1{|f|}\Bigr)d\mu:\ f\in L^2(\mathbb T),\ \|f\|_2=1,\ \mathrm{spec}\,f\subset\Lambda\Bigr\}.
+\]
+\begin{conjecture*}
+Let $2<p<\infty$ and $0<\varepsilon<p-2$. (i) If $\Lambda$ is a $\Lambda(p)$-set, then $K_{p-\varepsilon}(\Lambda)<\infty$. (ii) If $K_p(\Lambda)<\infty$, then $\Lambda$ is a $\Lambda(p-\varepsilon)$-set.
+\end{conjecture*}
+\noindent The weakest open pieces singled out by the author: any implication ``$\Lambda(p)$ $\Rightarrow$ $K_q<\infty$'' or ``$K_p<\infty$ $\Rightarrow$ $\Lambda(q)$'' for some $p,q>2$. A uniform bound $C(E,\Lambda)\le\exp(B/\mu(E)^{\beta})$ in $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2d\mu$ (all $E$, all $f$ with $\mathrm{spec}\,f\subset\Lambda$) gives $K_q(\Lambda)<\infty$ whenever $(q-2)/2<1/\beta$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{General $\Lambda(p)$-sets: only qualitative results.} Mikheev's theorem \cite{Mik} (in the form quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ of positive measure when $\Lambda$ is a $\Lambda(p)$-set, $p>2$, with no bound in terms of $\mu(E)$; the author notes that his own approach ``does not extend to arbitrary $S_p$-systems with $p>2$'' \cite[p.~121]{N92}.
+\item \textbf{Zygmund spectra} ($R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\}<\infty$; a special class of $\Lambda(4)$-sets). Announced in \cite[p.~121]{N92}: $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$, hence $\log^{1/4-\varepsilon}$-summability. Proved and improved in \cite[Theorem~3.6, Corollary~3.7]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$, hence $\int_{\mathbb T}\log^{1/2-\varepsilon}(1+1/|f|)\,d\mu<\infty$. For $p=4$ the conjecture would predict $\log^{1-\varepsilon}$.
+\item \textbf{Difference-set hypothesis.} Nazarov's unpublished 1995 preprint \cite{N95}, Theorem~2: if $R(\Lambda)<\infty$ and the difference set $D\Lambda=\{\lambda-\lambda':\lambda\ne\lambda'\in\Lambda\}$ is a $\Lambda(p)$-set, then $C(E)\le\exp\{B/\mu(E)^{4/p+\varepsilon}\}$, hence uniform $\log^{p/4-\varepsilon}$-integrability; the author adds that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''. A refereed proof is in Sartori \cite{Sar} (Theorem~4.3 with proof in Appendix~A of arXiv v3, stated there for integer $p>2$). The hypothesis is on $D\Lambda$, not on $\Lambda$, and the exponent $p/4$ is far from what the conjecture predicts.
+\item \textbf{Best known results now.} $R(\Lambda)<\infty$ and $D\Lambda\in\Lambda(p)$: uniform $\log^{p/4-\varepsilon}$-integrability; Zygmund spectra: $\log^{1/2-\varepsilon}$; general $\Lambda(p)$-sets: qualitative finiteness of $C(E,\Lambda)$ only. Direction (ii) has no known instance.
+\item \textbf{Most recent confirmation of openness.} No paper restating the conjecture was found (openness check of 6 December 2026). Sartori (2023) still needs the difference-set hypothesis, which indicates that no implication from the $\Lambda(p)$ property alone was available.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
+\bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
+\bibitem{Mik} I.~M.~Mikheev, \emph{On series with gaps}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian).
+\bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, GIITL, Moscow--Leningrad, 1937 (Russian).
+\end{thebibliography}
+\end{document}

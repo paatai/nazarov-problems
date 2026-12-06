@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N199. Persistence Conjecture (weakly reversible mass-action systems are persistent)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial dynamical systems on the positive orthant).\\
+\textbf{Source:} (1) G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}, Section~1 (Introduction) with footnote, pp.~1--2 of arXiv v2. (2) Grouped twin, the persistence and (extended) permanence conjectures as attributed to Craciun--Nazarov--Pantea in: M.~Gopalkrishnan, E.~Miller, A.~Shiu, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), 758--797, arXiv:1305.5303, Introduction \cite{GMS}; B.~Boros, J.~Hofbauer, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), 352--365, arXiv:1903.03071, Introduction \cite{BH}; C.~Xu, arXiv:2409.01598 \cite{Xu}; E.~Feliu, arXiv:2610.11679 \cite{Fel}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In the context of biochemical networks we formulate the following conjecture:
+
+\textsc{Persistence Conjecture.} \emph{Any weakly reversible mass-action system is persistent.}
+
+Here a \emph{weakly reversible} mass-action system is one for which its directed reaction graph has the property that each of its connected components is strongly connected [\ldots]. A version of this conjecture was first mentioned in [Feinberg 1987]\footnote{The version in [Feinberg 1987] only required that no positive trajectory converges to a boundary point; we conjecture that even more is true: no positive trajectory has an $\omega$-limit point on the boundary.}.
+
+In this paper we prove the Persistence Conjecture for two-species networks. [\ldots] On the other hand, note that the Persistence Conjecture for three or more species remains open.
+\end{quote}
+\noindent --- \cite[Section~1, pp.~1--2]{CNP}; [Feinberg 1987] $=$ \cite{Fei87}. Attributions of the twin:
+\begin{quote}
+This connection was anticipated to a certain extent by the ``extended permanence conjecture'' [\ldots] of Craciun, Nazarov, and Pantea, which implies the Global Attractor Conjecture [CNP]. \hfill \cite[Introduction]{GMS}
+
+The Permanence Conjecture states that all weakly reversible mass-action systems with bounded kinetics are permanent in each positive stoichiometric class. \hfill \cite[Introduction]{BH}
+\end{quote}
+
+\subsection*{Precise restatement}
+A reaction network on $d$ species is a finite set $\mathcal R$ of reactions $P\to P'$ between complexes $P\ne P'\in\Z^d_{\ge0}$; it is \emph{weakly reversible} if every connected component of the directed graph of complexes and reactions is strongly connected. With rate constants $\kappa\in(0,\infty)^{\mathcal R}$ the mass-action system is
+\[
+\dot c(t)=\sum_{P\to P'\in\mathcal R}\kappa_{P\to P'}\,c(t)^P\,(P'-P),\qquad c^P=\prod_{i=1}^dc_i^{P_i},
+\]
+and $\R^d_{>0}$ is forward invariant. The system is \emph{persistent} \cite[Section~2]{CNP} if every forward trajectory with $c(0)\in\R^d_{>0}$ satisfies $\liminf_{t\to\infty}c_i(t)>0$ for all $i$. It is \emph{permanent} if on each stoichiometric compatibility class $\Sigma=(c(0)+\mathrm{span}\{P'-P\})\cap\R^d_{\ge0}$ there is $\varepsilon>0$ with $\varepsilon<\liminf_tc_i(t)\le\limsup_tc_i(t)<1/\varepsilon$ for all positive trajectories in $\Sigma$.
+
+\begin{conjecture*}[Persistence Conjecture]
+For every $d$, every weakly reversible network on $d$ species and every $\kappa\in(0,\infty)^{\mathcal R}$, the mass-action system is persistent. The natural strengthening (the Permanence Conjecture of the twin) asks that it be permanent.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{What is claimed, and by whom.}
+\begin{itemize}
+\item Two unrefereed AI-generated preprints, \emph{Boundedness and persistence of weakly reversible mass-action systems} (25 Sep 2026) and \emph{Uniform permanence in weakly reversible mass-action systems} (5 Oct 2026) \cite{AI1,AI2}, come with a Lean formalization. According to the openness check, which inspected the formal statement: for every finite weakly reversible network with positive constant rates and every positive initial state, a global forward solution exists and one $\varepsilon\in(0,1)$ gives $\varepsilon\le c_i(t)\le1/\varepsilon$ for all $i$ and all $t\ge0$. This is boundedness plus persistence and matches the conjecture. The second preprint claims permanence on each class.
+\item G.~Craciun, arXiv:1501.02860 v3 (23 Sep 2026, ``a major revision'') \cite{Cra}, unrefereed: its Theorem~C (``Toric dynamical systems are persistent'') covers complex-balanced systems, and it claims persistence for \emph{bounded} trajectories of weakly reversible $\kappa$-variable systems. Boundedness is supplied only by the AI-generated claim.
+\end{itemize}
+\item \textbf{Why it is not counted as solved.} Neither claim has been refereed or independently validated, and the community says so explicitly. E.~Feliu \cite{Fel} (Oct 2026): ``Theorem~A does not follow from the recently proposed proof of the GAC by Craciun [12] or the AI-generated proofs of the persistence and permanence conjectures [32, 33], all of which still await validation by the mathematical community.'' This is also the most recent confirmation of openness. The axioms used in the formalization would also have to be checked.
+\item \textbf{Refereed results.}
+\begin{itemize}
+\item Two species: \cite[Theorems~6.2, 6.4]{CNP} prove permanence, even for endotactic networks with $\kappa$-variable rates.
+\item Strongly endotactic networks are permanent in every dimension (Gopalkrishnan--Miller--Shiu \cite{GMS}); this includes weakly reversible networks with a single linkage class, for which Boros--Hofbauer \cite{BH} give a shorter proof.
+\item Anderson \cite{And11}: boundedness and the Global Attractor Conjecture for a single linkage class.
+\item Feliu \cite{Fel} (preprint): bounded trajectories of positively transverse networks have no $\omega$-limit points on the boundary.
+\end{itemize}
+\item \textbf{Relation to other problems.} A proof would imply the Global Attractor Conjecture (N202), since complex-balanced systems are weakly reversible. The extended persistence and permanence conjectures for endotactic $\kappa$-variable systems (N200, N201) contain it, and stay open even if the 2026 claims are correct.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{Fei87} M.~Feinberg, \emph{Chemical reaction network structure and the stability of complex isothermal reactors~I. The deficiency zero and deficiency one theorems}, Chem.\ Eng.\ Sci.\ \textbf{42} (1987), no.~10, 2229--2268.
+\bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
+\bibitem{BH} B.~Boros, J.~Hofbauer, \emph{Permanence of weakly reversible mass-action systems with a single linkage class}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{19} (2020), no.~1, 352--365; arXiv:1903.03071.
+\bibitem{Xu} C.~Xu, \emph{First order endotactic reaction networks}, arXiv:2409.01598 (v2, 30 Nov 2025).
+\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
+\bibitem{AI1} \emph{Boundedness and persistence of weakly reversible mass-action systems}, AI-generated preprint with Lean formalization (25 Sep 2026), unrefereed.
+\bibitem{AI2} \emph{Uniform permanence in weakly reversible mass-action systems}, AI-generated preprint (5 Oct 2026), unrefereed.
+\bibitem{Cra} G.~Craciun, \emph{Toric differential inclusions and a proof of the global attractor conjecture}, arXiv:1501.02860 (v3, 23 Sep 2026).
+\bibitem{And11} D.~F.~Anderson, \emph{A proof of the global attractor conjecture in the single linkage class case}, SIAM J.\ Appl.\ Math.\ \textbf{71} (2011), no.~4, 1487--1508.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,121 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N065. $\E N_z=8/3$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} (1) F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
+Section~12.3 ``Statistics of the basins'', Question~12.3 (p.~52 of the arXiv v3 PDF).
+(2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
+Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
+(p.~14 of the arXiv v1 PDF).
+(3) Attributed in L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier
+Anal.\ Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721~\cite{Ab22}, Section~1 and Remark~6.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} claimed, audit pending
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+There are several interesting questions related to the statistics of our random partition of the plane. We say that two
+basins are neighbours if they have a common gradient curve on the boundary. By $N_z$ we denote the number of basins $B$
+neighbouring the basin $B_z$. Clearly, $N_z$ equals the number of saddle points of the potential $U$ connected with the sink
+$a_z$ by gradient curves. Heuristically, since almost surely each saddle point is connected with two sinks,
+\[
+\mathbb{E}N_z=2\,\frac{\text{mean number of saddle points per unit area}}{\text{mean number of zeroes per unit area}}\,.
+\]
+Douglas, Shiffman and Zelditch proved in~\cite{DSZ04} that the mean number of saddle points of $U$ per unit area is
+$\frac4{3\pi}$. (They proved this for another closely related ``elliptic model'' of Gaussian polynomials. It seems that their
+proof also works for G.E.F.) Hence the question:
+
+\smallskip\noindent\textbf{Question 12.3} \emph{Prove that $\mathbb{E}N_z=\frac83$.}
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin--Volberg~\cite[Section~12.3]{NSV07}.
+
+\noindent The ICM survey~\cite[Section~2.2.3]{NS10} repeats this text almost verbatim and ends: ``(They proved this for another
+closely related `elliptic model' of Gaussian polynomials. It seems that their proof also works for G.E.F.'s) This suggests that
+$\mathcal{E}N_z=\frac83$.'' (there $\mathcal{E}$ denotes expectation).
+
+\subsection*{Precise restatement}
+Let $f(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian), with
+zero set $\mathcal{Z}_f$ of intensity $1/\pi$, and $U(z)=\log|f(z)|-\frac12|z|^2$. The basin $B(a)$ of $a\in\mathcal{Z}_f$ is
+the set of points whose trajectory under $\frac{dZ}{dt}=-\nabla U(Z)$ ends at $a$. Almost surely every basin is bounded by
+finitely many smooth gradient curves and has area $\pi$, and the basins cover $\C$ up to measure zero
+\cite[Theorem~1.2]{NSV07}. Two basins are \emph{neighbours} if they share a boundary gradient curve; $B_z$ is the basin
+containing $z$ (a.s.\ defined for fixed $z$), $a_z$ its sink, and $N_z$ the number of basins neighbouring $B_z$. The law of
+$N_z$ does not depend on $z$; since all basins have area $\pi$, $\E N_z$ is also the mean number of neighbours of the basin of
+a Palm-typical zero.
+
+\begin{problem*}
+Prove that $\E N_z=8/3$ \textup{(}or determine $\E N_z$\textup{)}.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Partition theorem} \cite[Theorem~1.2 in arXiv v3]{NSV07}: basins are bounded, have area $\pi$, and are bounded by
+  finitely many smooth gradient curves. Since $\Delta U=-2$ off $\mathcal{Z}_f$, the critical points of $U$ are saddle points
+  and local maxima (no local minima).
+\item \emph{Critical-point densities.} Douglas--Shiffman--Zelditch~\cite{DSZ04} computed the saddle density $\frac4{3\pi}$ for
+  the elliptic (SU(2)) model of Gaussian polynomials. For the GEF this is proved by Abreu \cite[Theorem~1]{Ab22}: per zero
+  there are on average $5/3$ critical points of $|f(z)|^2e^{-|z|^2}$ (equivalently of $U$) off the zero set, namely $1/3$ local
+  maxima and $4/3$ saddle points (Abreu normalizes the zeros to have density $1$). In the normalization above the intensities
+  are: saddles $\frac4{3\pi}$, local maxima $\frac1{3\pi}$, zeros $\frac1\pi$. Hence the right-hand side of the heuristic
+  identity equals $2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$.
+\item \emph{The heuristic identity is not proved.} Abreu writes the heuristic as identity (1),
+  $\E N_z=2\,\frac{\text{saddles}}{\text{zeros}}$, and states \cite[Remark~6]{Ab22}: ``To provide an answer for the questions in
+  [NSV] it is necessary to show the identities (1) and (2).'' (Identity (2) concerns local maxima; see problem N067.)
+\item \emph{Reduction to a structural question} (observation recorded in the project's openness check; not refereed). If almost
+  surely no gradient curve joins two saddle points, then by mass transport (all basins have area $\pi$, so $a_z$ is a
+  Palm-typical zero) the mean number of saddle--sink incidences at $a_z$ (descending separatrices of saddles ending at $a_z$)
+  is exactly $2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$. Hence $\E N_z\le\frac83$, with equality iff almost surely no saddle has both
+  descending separatrices ending at the same zero and no two saddles join the same pair of zeros.
+\item \emph{What remains:} to prove identity (1), i.e.\ that almost surely there are no saddle--saddle connections (in
+  \cite[Section~7]{NSV07} a gradient curve is only shown to end at a zero or at a critical point), that each saddle is connected with two \emph{distinct}
+  sinks and no two saddles connect the same pair of sinks, together with the averaging argument; or else to show that such
+  configurations occur with positive probability, which would make $\E N_z<8/3$.
+\item \emph{Most recent confirmation of openness:} Abreu (2022), Remark~6 quoted above. None of the 11 works citing~\cite{Ab22}
+  in OpenAlex (as of 2026-12-06; the latest is Abreu--Shirai, arXiv:2605.17296) addresses $N_z$.
+\end{itemize}
+
+\section{Our progress}
+claimed, audit pending. A project target (\texttt{gef-basins}) contains a claimed argument concerning this question, now under
+audit; this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
+Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{DSZ04} M.~Douglas, B.~Shiffman and S.~Zelditch, \emph{Critical points and supersymmetric vacua.\ I}, Comm.\ Math.\
+Phys.\ \textbf{252} (2004), 325--358; arXiv:math/0402326.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\end{thebibliography}
+\end{document}

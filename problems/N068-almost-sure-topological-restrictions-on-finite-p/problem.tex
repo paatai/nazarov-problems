@@ -1,0 +1,112 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N068. Almost-sure topological restrictions on finite parts of the skeleton}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} (1) F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
+Section~12.4 ``The skeleton topology'', Question~12.5 (p.~53 of the arXiv v3 PDF).
+(2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
+Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
+(p.~14 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+By the \emph{skeleton} of the gradient flow we mean the connected planar graph with vertices at local maxima of $U$ and edges
+corresponding to the boundary curves of the basins. The graph may have multiple edges and loops. Our question is
+
+\smallskip\noindent\textbf{Question 12.5} \emph{Are there any non-trivial topological restrictions on finite parts of the
+skeleton that hold almost surely?}
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin--Volberg~\cite[Section~12.4]{NSV07}.
+
+\begin{quote}
+The next question concerns the topology of our random partition of the plane. By the \emph{skeleton} of the gradient flow we
+mean the connected planar graph with vertices at local maxima of $U$ and edges corresponding to the boundary curves of the
+basins. The graph may have multiple edges and loops. We do not know whether there are any non-trivial topological restrictions
+on finite parts of the skeleton that hold almost surely.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~2.2.3]{NS10}.
+
+\subsection*{Precise restatement}
+Let $f(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian),
+$U(z)=\log|f(z)|-\frac12|z|^2$, and consider the basins of the zeros of $f$ under the gradient flow $\frac{dZ}{dt}=-\nabla U(Z)$;
+almost surely they are bounded, have area $\pi$, are bounded by finitely many smooth gradient curves and cover $\C$ up to
+measure zero \cite[Theorem~1.2]{NSV07}. The skeleton $\mathcal{S}$ is the infinite connected plane multigraph described above;
+its faces are the basins, each containing exactly one zero. A \emph{finite part} of $\mathcal{S}$ is a finite subgraph together
+with its embedding in the plane, considered up to orientation-preserving homeomorphisms of $\C$.
+
+\begin{problem*}
+Describe the finite embedded plane multigraphs \textup{(}loops and multiple edges allowed\textup{)} that occur as finite parts of
+$\mathcal{S}$ with positive probability. In particular: does some finite configuration, not excluded for trivial reasons,
+almost surely never occur? Equivalently, is every admissible finite configuration realized with positive probability?
+\end{problem*}
+\noindent The source does not specify which restrictions count as trivial; formalizing this is part of the problem.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{No paper addresses realizability} of finite configurations. Known facts are the partition theorem
+  \cite[Theorem~1.2 in arXiv v3]{NSV07} and the remark in the source that the graph may have multiple edges and loops (stated
+  without proof).
+\item \emph{Averaged information only.} The intensities of local maxima, saddle points and zeros of $U$ are $\frac1{3\pi}$,
+  $\frac4{3\pi}$ and $\frac1\pi$ (Abreu \cite[Theorem~1]{Ab22}), so ``vertices $-$ edges $+$ faces'' has density
+  $\frac13-\frac43+1=0$ per zero, as Euler's formula requires. Heuristically (each saddle point giving one edge between two
+  basins) the mean vertex degree of $\mathcal{S}$ is $8$ and the mean number of edges of a face is $8/3$; these averages are
+  exactly the open identities of problems N067 and N065 \cite[Remark~6]{Ab22}.
+\item \emph{Sphere.} For $N$ uniform points on the sphere, Holden, Peres and Zhai \cite[Theorem~4]{HPZ21} prove that the expected
+  number of vertices (local maxima) of the skeleton is between $N/(C\log N)$ and $CN/\log N$; they give no description of
+  which skeletons occur (see problem N069).
+\item \emph{Numerical observation} (recorded in the project's openness check; unverified). Loops of $\mathcal{S}$ do occur in a
+  numerical example: a saddle point whose two ascending gradient curves end at the same local maximum, around a basin bounded by
+  a single saddle (square lattice of zeros with cells of area $\pi$, two adjacent zeros moved apart). The configuration seems
+  structurally stable, so by local approximation of entire functions by the GEF it should occur with positive probability;
+  this is consistent with the remark of Nazarov--Sodin--Volberg quoted above.
+\item \emph{Most recent confirmation of openness:} the ICM survey (2010) quoted above: ``We do not know whether there are any
+  non-trivial topological restrictions on finite parts of the skeleton that hold almost surely.'' No later statement or result
+  was found (arXiv, zbMATH and web searches, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
+Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
+Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\end{thebibliography}
+\end{document}

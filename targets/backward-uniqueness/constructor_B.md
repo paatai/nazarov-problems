@@ -1,7 +1,8 @@
 # Constructor B — P134-Q3: backward uniqueness fails for small-Lipschitz $\mathcal G$ (transport construction)
 
 Role: alternate constructor (first pass; `constructor_A.md` not read). Inputs read: `targets/ROLES.md`, `NOTE.md`, source
-`data/src/P134/main.tex` (§1, §2 step 1–2, Lemma 2.1 = `2.1lem`, Lemma `Tbds`, §4, §5). Numerics: `scratch_B/*.py`.
+`data/src/P134/main.tex` (§1 incl. Thm 1.3 = `mainthm`, §2 steps 1–2 and Lemma 2.3 = `2.1lem`, Lemma `Tbds`, §4, §5; numbering is the
+compiled one, from the shared theorem counter). Numerics: `scratch_B/*.py`.
 Tags: **[proved]** = complete written proof below, *pending* the audit + blind reconstruction required by `ROLES.md`;
 **[proved mod cited]** = proof complete up to precisely stated standard theorems; **[numerical]**; **[heuristic]**; **[failed]**; **[open]**.
 
@@ -22,6 +23,7 @@ Every pair of times, including far-apart pairs and the pair involving the end po
 | P5.2 | (Q2) $A\ge0$, $\mathcal G=L$ linear, $\|L\|<1$: backward uniqueness HOLDS (analytic semigroup). | [proved mod cited] |
 | P5.3 | (Q2) $A\ge0$, $\mathcal G\in C^2$ with $D\mathcal G(z)$ self-adjoint $\forall z$, $\sup\|D\mathcal G\|<1$: backward uniqueness HOLDS among $C^1$ solutions, hence among $L^\infty$ solutions when $\mathcal G$ is as in the paper's main theorem. | [proved] |
 | R5.4 | (Q2, $A\ge0$) Reduction of Q2 to an explicit missing lemma ML (nonautonomous, non-symmetric, $C^1$-in-time coefficient). | [proved] reduction; ML [open] |
+| P5.5 | (Q2) ML is sharp on the Hölder scale: it FAILS for rank-one couplings $P\in C^\beta$, any $\beta<1$, with $P\to0$ at extinction (modulated wave). | [proved] |
 
 Numerics (evidence only): the exact global Lipschitz constant of the T1 curve is $\approx 2.09\,\delta$, i.e. $\approx0.13\gamma$ for $\delta=\gamma/16$
 [numerical]; the equation residual in the original variables is at finite-difference level [numerical] (§6).
@@ -29,8 +31,8 @@ Numerics (evidence only): the exact global Lipschitz constant of the T1 curve is
 ## 1. Setting and conventions
 
 $\mathbb H$ is a real separable Hilbert space (for a complex space, regard it as real with $\mathrm{Re}\langle\cdot,\cdot\rangle$: norms, hence Lipschitz
-constants and Kirszbraun's theorem, are unchanged). $A$ is bounded self-adjoint. Equation (1.1): $\frac{d}{dt}(Ax)=-x+\mathcal G(x)$. A *weak
-$L^2_{loc}$ solution* (NZ §1) is $x\in L^2_{loc}((0,\infty);\mathbb H)$ with $Ax\in H^1_{loc}((0,\infty);\mathbb H)$ and (1.1) in $L^2_{loc}$.
+constants and Kirszbraun's theorem, are unchanged). $A$ is bounded self-adjoint. NZ denotes the source paper (F. Nazarov, K. Zumbrun,
+arXiv:2203.14862). Equation (1.1): $\frac{d}{dt}(Ax)=-x+\mathcal G(x)$. A *weak $L^2_{loc}$ solution* (NZ §1) is $x\in L^2_{loc}((0,\infty);\mathbb H)$ with $Ax\in H^1_{loc}((0,\infty);\mathbb H)$ and (1.1) in $L^2_{loc}$.
 
 Notation: $(T_cf)(u)=f(u-c)$ (unitary on $L^2(\mathbb R)$, $T_aT_b=T_{a+b}$); $\|\cdot\|$ is the $L^2$ norm; $\hat f(\xi)=\int f(v)e^{-iv\xi}dv$, so that
 $\|f\|^2=\frac1{2\pi}\|\hat f\|^2$. Throughout,
@@ -219,8 +221,8 @@ itself (indefinite and injective). This does *not* concern the bilinear $\mathca
 **Proposition 4.2.** [proved] Let $A\le0$ be bounded self-adjoint, $\mathrm{Lip}(\mathcal G)\le\gamma<1$, and let $x_1,x_2$ be weak $L^2_{loc}$ solutions of (1.1)
 on $(0,\infty)$ with $x_1=x_2$ a.e. on $[t',\infty)$. Then $x_1=x_2$ a.e. on $(0,\infty)$. No smallness or boundedness of $x_i$ is needed.
 
-*Proof.* $e:=x_1-x_2$ satisfies $e\in L^2_{loc}$, $Ae\in H^1_{loc}$ and $(Ae)'=-e+f$ with $\|f(t)\|=\|\mathcal G(x_1)-\mathcal G(x_2)\|\le\gamma\|e(t)\|$. By NZ Lemma 2.1
-(`2.1lem`; it only needs $e\in L^2_{loc}$, $Ae\in H^1_{loc}$ and $A$ bounded self-adjoint), $Q(t):=\langle Ae,e\rangle$ is absolutely continuous with
+*Proof.* $e:=x_1-x_2$ satisfies $e\in L^2_{loc}$, $Ae\in H^1_{loc}$ and $(Ae)'=-e+f$ with $\|f(t)\|=\|\mathcal G(x_1)-\mathcal G(x_2)\|\le\gamma\|e(t)\|$. By NZ Lemma 2.3
+(label `2.1lem`; it only needs $e\in L^2_{loc}$, $Ae\in H^1_{loc}$ and $A$ bounded self-adjoint), $Q(t):=\langle Ae,e\rangle$ is absolutely continuous with
 $Q'=2\langle(Ae)',e\rangle=-2\|e\|^2+2\langle f,e\rangle\le-2(1-\gamma)\|e\|^2\le0$ a.e. Hence $Q$ is nonincreasing and $Q(t')=0$, so $Q\ge0$ on $(0,t']$. But
 $Q\le0$ because $A\le0$. So $Q\equiv0$ on $(0,t']$, and $0=Q(t')-Q(t)\le-2(1-\gamma)\int_t^{t'}\|e\|^2$, giving $e=0$ a.e. $\square$
 
@@ -302,7 +304,8 @@ $\mathcal G$ as in NZ's main theorem, realises this curve.
 $\|g(t)-Lx(t)\|=o(\|x(t)\|)$ as $t\uparrow t'$. Let $J:L^2(-\infty,0)\to L^2(\mathbb R)$ be zero extension and $\tilde L:=J(ULU^{-1})J^*$, so $\|\tilde L\|\le\|L\|$.
 By (3.2), dividing by $\|Ux(t)\|=b_0e^{-\tau}\|\Psi\|$, the function
 $\eta(\ell):=\sup_{\ell'\le\ell}\|T_{\ell'}\Gamma-\tilde LT_{\ell'}\Psi\|$ tends to $0$ as $\ell\to-\infty$, since $\ell(\tau(t))$ decreases continuously from $-1$ to $-\infty$.
-Complexify: all operators extend to $L^2(\mathbb R;\mathbb C)$ with the same norms, commuting with translations.
+Complexify: $\tilde L$ and the translations extend complex-linearly to $L^2(\mathbb R;\mathbb C)$ with the same norms ($\tilde L$ need not commute
+with translations, and this is not used).
 
 Fix $N>0$ and $\varphi\in L^1(\mathbb R;\mathbb C)$ supported in $[0,N]$. For $f\in L^2$, $\varphi*f=\int\varphi(c)T_cf\,dc$ as a Bochner integral, so for $\ell\le-1-N$
 $$\big\|T_\ell(\varphi*\Gamma)-\tilde LT_\ell(\varphi*\Psi)\big\|=\Big\|\int\varphi(c)\big[T_{\ell+c}\Gamma-\tilde LT_{\ell+c}\Psi\big]dc\Big\|\le\|\varphi\|_1\,\eta(\ell+N).$$
@@ -323,9 +326,10 @@ $1+\mu-i\mu\xi_*\ne0$. So $\hat\Gamma(\xi_*)\ne0=\|L\|\,|\hat\Psi(\xi_*)|$, a co
 $\hat\psi$ and $\hat\Gamma$ were checked against quadrature [numerical].)
 
 *Meaning.* Any $\mathcal G$ realising Theorem 1 is necessarily non-differentiable at the equilibrium, and the self-similar travelling wave, as built here, is
-incompatible with Q2. The obstruction is asymptotic linearity: differentiability at $0$ would force $\Gamma=L_\infty\Psi$ for a translation-invariant bounded
-$L_\infty$, i.e. pointwise Fourier domination $|\hat\Gamma|\le C|\hat\Psi|$. This also explains why no closed-form Lipschitz $\mathcal G$ "acting as a shift" was
-attempted: near $0$ any realisation must be genuinely non-smooth.
+incompatible with Q2. The obstruction is asymptotic linearity: differentiability at $0$ forces the pointwise Fourier domination
+$|\hat\Gamma|\le\|D\mathcal G(0)\|\,|\hat\Psi|$, which fails at the real zeros of $\hat\Psi$. This also explains why no closed-form Lipschitz $\mathcal G$ "acting as a
+shift" was attempted: near $0$ any realisation must be genuinely non-smooth. (The obstruction disappears if the coupling ratio $\|g\|/\|x\|$ tends to $0$
+at extinction; see Proposition 5.5.)
 
 ### 5.2 Linear $\mathcal G$ and $A\ge0$: backward uniqueness holds
 
@@ -367,7 +371,7 @@ $E(t)\ge E(t_0)e^{-2N_*(t'-t_0)}$. Letting $t\uparrow t'$ (continuity of $e$) gi
 
 **Proposition 5.3.** [proved] Let $A\ge0$ be injective and $\mathcal G\in C^2(\mathbb H;\mathbb H)$ with $D\mathcal G(z)$ self-adjoint for every $z$ (that is,
 $\mathcal G=\nabla\Phi$) and $\sup\|D\mathcal G\|\le\gamma<1$. If $x_1,x_2\in C^1((0,\infty);\mathbb H)$ solve (1.1) and $x_1=x_2$ on $[t',\infty)$, then $x_1=x_2$.
-In particular, for $\mathcal G$ as in NZ's main theorem (so $L^\infty$ weak solutions are $C^\infty$, NZ Thm 1.1) with symmetric $D\mathcal G$, Q2 has a POSITIVE
+In particular, for $\mathcal G$ as in NZ's main theorem (so $L^\infty$ weak solutions are $C^\infty$, NZ Thm 1.3) with symmetric $D\mathcal G$, Q2 has a POSITIVE
 answer when $A\ge0$.
 
 *Proof.* Let $e:=x_1-x_2$ and $P(t):=\int_0^1D\mathcal G(x_2(t)+\theta e(t))d\theta$. Then $P(t)$ is self-adjoint, $\|P\|\le\gamma$, $\mathcal G(x_1)-\mathcal G(x_2)=P(t)e$, and
@@ -383,32 +387,79 @@ Lions–Malgrange (Math. Scand. 1960) and Bardos–Tartar (ARMA 1973), transcrib
 
 ### 5.4 Reduction of Q2 (for $A\ge0$) to one missing lemma; heuristics
 
-**R5.4 (reduction).** [proved] Let $A\ge0$ be injective and $\mathcal G$ as in NZ's main theorem. For two $L^\infty$ solutions agreeing on $[t',\infty)$, NZ Thm 1.1
+**R5.4 (reduction).** [proved] Let $A\ge0$ be injective and $\mathcal G$ as in NZ's main theorem. For two $L^\infty$ solutions agreeing on $[t',\infty)$, NZ Thm 1.3
 gives $x_i\in C^\infty((0,\infty);\mathbb H)$ with $\sup_{t\ge t_0}\|x_i'(t)\|<\infty$ (estimate (1.3), $k=1$). Then $e$ solves $(Ae)'=-(I-P(t))e$ with
 $P=\int_0^1D\mathcal G(x_2+\theta e)d\theta\in C^1([t_0,t'];\mathcal L(\mathbb H))$ and $\|P\|\le\gamma$. Hence Q2 for $A\ge0$ follows from:
 
 > **ML (missing lemma).** Let $A\ge0$ be bounded, self-adjoint and injective, $\gamma$ small, and $P\in C^1([a,b];\mathcal L(\mathbb H))$ with $\|P\|\le\gamma$, *not necessarily
 > self-adjoint*. If $e\in C^1([a,b];\mathbb H)$, $(Ae)'=-(I-P(t))e$ and $e(b)=0$, then $e\equiv0$. **[open]**
 
+**Proposition 5.5 (ML is sharp on the Hölder scale).** [proved] Let $A=M_s$ on $L^2(0,1)$, $\gamma\in(0,1]$ and $\beta\in(0,1)$. There are $t'<\infty$,
+$e\in C^1([0,\infty);\mathbb H)$ with $e\ne0$ on $[0,t')$ and $e=0$ on $[t',\infty)$, and rank-one $P(t)\in\mathcal L(\mathbb H)$ with
+$$(Ae)'=-(I-P(t))e\ \text{ on }[0,\infty),\qquad \|P(t)\|\le\tfrac\gamma4,\qquad P(t)\to0\ (t\uparrow t'),\qquad P\in C^1([0,t');\mathcal L(\mathbb H))\cap C^\beta([0,\infty);\mathcal L(\mathbb H)).$$
+So ML fails as soon as "$P\in C^1([a,b])$" is weakened to "$P\in C^1([a,b))\cap C^\beta([a,b])$" for some $\beta<1$.
+
+*Construction (a modulated version of T1).* Put $\kappa:=\beta/(1+\beta)\in(0,\frac12)$, $\nu:=1-2\kappa$, $\psi:=\psi_4$ (§4.3; $C^3$, supported in $[-1,1]$),
+$\delta_0:=\gamma/16$, and for $\ell\le-1$
+$$\delta(\ell):=\delta_0e^{\kappa(\ell+1)},\quad\mu:=\delta^2,\quad\alpha(\ell):=\exp\Big(-\!\int_\ell^{-1}\!\frac{d\ell'}{\mu(\ell')}\Big)=\exp\Big(-\frac{e^{-2\kappa(\ell+1)}-1}{2\kappa\delta_0^2}\Big),\quad
+t(\ell):=\int_\ell^{-1}\frac{e^{\ell'}d\ell'}{\mu(\ell')} .$$
+Then $t(\cdot)$ is a smooth decreasing bijection $(-\infty,-1]\to[0,t')$, with $t'-t(\ell)=\frac{e^{-2\kappa}}{\nu\delta_0^2}e^{\nu\ell}$ and $t'=\frac{e^{-1}}{\nu\delta_0^2}$; write $\ell(t)$
+for its inverse. In the coordinates of §3.1 let $X(\ell)(u):=\alpha(\ell)\psi(w)$, $w:=(u-\ell)/\delta(\ell)$. Set $e(t):=U^{-1}X(\ell(t))$ for $t<t'$ and $e(t):=0$
+for $t\ge t'$. Finally $g:=Ae'+e$, $P(t):=\langle\cdot,e(t)\rangle g(t)/\|e(t)\|^2$ for $t<t'$, and $P(t):=0$ for $t\ge t'$.
+
+*Proof.* (1) *Equation.* As $\psi\in C^3_c$, $\ell\mapsto X(\ell)$ is $C^1$ into $L^2$; its derivative is the pointwise one, which is jointly continuous
+with locally uniformly compact support. Using $\alpha'=\alpha/\mu$, $\delta'=\kappa\delta$ and $\partial_\ell w=-(1+\kappa\delta w)/\delta$:
+$\partial_\ell X=\alpha[\mu^{-1}\psi(w)-\delta^{-1}(1+\kappa\delta w)\psi'(w)]$. As $d\ell/dt=-\mu e^{-\ell}$, $U(Ae')=e^u\partial_tX=-\mu e^{u-\ell}\partial_\ell X$, so
+$$Ug=\alpha\big[(1-e^{\delta w})\psi+\delta e^{\delta w}(1+\kappa\delta w)\psi'\big]=\alpha\delta\,\tilde\Gamma_\delta(w),\qquad
+\tilde\Gamma_d:=p_d\psi+e^{dw}(1+\kappa dw)\psi',\ \ p_d:=\tfrac{1-e^{dw}}d .$$
+Hence $P(t)e(t)=g(t)$, i.e. $(Ae)'=Ae'=-(I-P)e$ on $[0,t')$; on $[t',\infty)$ both sides vanish.
+(2) *Size.* $\|e(t)\|=\alpha\delta^{1/2}\|\psi\|$ and $\|g(t)\|=\alpha\delta^{3/2}\|\tilde\Gamma_\delta\|$, so $\|P(t)\|=\|g\|/\|e\|=\delta\|\tilde\Gamma_\delta\|/\|\psi\|$. On $[-1,1]$:
+$|p_d|\le e^{1/16}|w|\le e^{1/16}$ and $|\kappa dw|\le\frac1{32}$. Hence $\|\tilde\Gamma_d\|\le e^{1/16}(\|\psi\|+\frac{33}{32}\|\psi'\|)$, and with the exact ratio
+$\|\psi_4'\|/\|\psi_4\|=2\pi/\sqrt7$ (from $\|\psi_4\|^2=\frac{35}{64}$, $\|\psi_4'\|^2=\frac{5\pi^2}{16}$), $\|P(t)\|\le3.7\,\delta(\ell(t))\le3.7\gamma/16<\gamma/4$. Since
+$\delta(\ell(t))\to0$, $P(t)\to0$. (Numerically $\|P\|\approx2.59\,\delta$ [numerical].)
+(3) *Regularity at $t'$.* $\|\partial_\ell X\|\le C\alpha\delta^{1/2}\mu^{-1}$, so $\|e'(t)\|=\mu e^{-\ell}\|\partial_\ell X\|\le Ce^{-\ell}\alpha\delta^{1/2}$. Also
+$\|e(t)\|/(t'-t)=C\alpha\delta^{1/2}e^{-\nu\ell}$. Both tend to $0$ as $\ell\to-\infty$, because $\alpha$ decays faster than any exponential in $|\ell|$. As in §3.2,
+$e\in C^1([0,\infty);\mathbb H)$.
+(4) *Lipschitz bound in $\ell$.* In $U$-coordinates $P=\langle\cdot,\hat x\rangle k$, with $\hat x:=T_\ell S_\delta\psi/\|\psi\|$, $k:=\delta\,T_\ell S_\delta\tilde\Gamma_\delta/\|\psi\|$, and
+$S_\delta$ the unitary dilation of §3.5. For $f\in C^1_c$ supported in $[-1,1]$, $\ell\mapsto T_\ell S_{\delta(\ell)}f$ is $C^1$ into $L^2$ with derivative
+$-\delta^{-1}T_\ell S_\delta[f'+\kappa\delta(\frac12f+wf')]$, of norm $\le\delta^{-1}(2\|f'\|+\|f\|)$. Apply this to $f=\psi$ and to $f=\tilde\Gamma_\delta\in C^2_c$ (here
+$\psi\in C^3$ is used), adding the term from the $d$-dependence of $\tilde\Gamma_d$. This gives $\|d\hat x/d\ell\|\le C_1\delta^{-1}$, $\|k\|\le3.7\delta$ and
+$\|dk/d\ell\|\le C_2$. Here $C_1,C_2$ depend only on $\psi$ through $\sup_{0<d\le1/16}(\|\tilde\Gamma_d\|+\|\tilde\Gamma_d'\|+\|\partial_d\tilde\Gamma_d\|)<\infty$. Hence
+$\|dP/d\ell\|\le C_P:=3.7C_1+C_2$ for all $\ell\le-1$, and $P\in C^1([0,t'))$.
+(5) *Hölder bound.* Let $t<s$ (if $t\ge t'$ there is nothing to prove, so let $t<t'$), $\ell_t:=\ell(t)$, $E:=e^{\ell_t}\le e^{-1}$, $c_0:=e^{-2\kappa}\delta_0^{-2}$, and note $\delta(\ell_t)=\delta_0e^\kappa E^\kappa$.
+* If $s<t'$, put $\Delta:=\ell_t-\ell(s)>0$. Then $s-t=\frac{c_0}{\nu}E^\nu(1-e^{-\nu\Delta})$ and, by (2) and (4), $\|P(t)-P(s)\|\le\min(C_P\Delta,\,7.4\,\delta_0e^\kappa E^\kappa)$.
+  * If $\nu\Delta\le1$, then $s-t\ge(1-e^{-1})c_0E^\nu\Delta$, and $\min(a,b)\le a^\beta b^{1-\beta}$ gives $\|P(t)-P(s)\|\le C\,\Delta^\beta E^{\kappa(1-\beta)}=C(E^\nu\Delta)^\beta\le C'(s-t)^\beta$,
+    because $\kappa(1-\beta)=\nu\beta$ is exactly the choice $\kappa=\beta/(1+\beta)$.
+  * If $\nu\Delta>1$, then $s-t\ge(1-e^{-1})\frac{c_0}\nu E^\nu$, so $\|P(t)-P(s)\|\le C(s-t)^{\kappa/\nu}\le C'(s-t)^\beta$, since $\kappa/\nu=\beta/(1-\beta)\ge\beta$ and $s-t\le t'$.
+* If $t<t'\le s$, then $\|P(t)-P(s)\|=\|P(t)\|$ and $s-t\ge t'-t=\frac{c_0}{\nu}E^\nu$, which is the second sub-case; if $s-t>t'$, use $\|P(t)-P(s)\|\le\gamma/2$.
+
+So $P\in C^\beta([0,\infty);\mathcal L(\mathbb H))$. $\square$
+(Numerically, for $\kappa=\frac13$, i.e. $\beta=\frac12$, and $\gamma=1$, the quotient $\|P(t)-P(s)\|/|t-s|^{1/2}$ has the same maximum $0.126$ at every scale
+$\ell\in[-45,-2]$, attained at $|\ell(t)-\ell(s)|\approx\delta/2$; with exponent $0.6$ it grows without bound as $\ell\to-\infty$ [numerical, `check_modulated.py`].)
+
 Status of ML:
 * true for self-adjoint $P$ (5.3′, even with $\int\|P'\|<\infty$ only);
 * true for constant $P$ (5.2);
-* **false for merely bounded, continuous-on-$[a,b)$ $P$:** Theorem 1 with $P(t):=\langle\cdot,x(t)\rangle g(t)/\|x(t)\|^2$, which is continuous on $[0,t')$ with
-  $\|P(t)\|=\|g\|/\|x\|\le\gamma$ [proved].
+* false for the rank-one coupling of Theorem 1, $P(t):=\langle\cdot,x(t)\rangle g(t)/\|x(t)\|^2$: norm-$C^1$ on $[0,t')$ and strongly continuous on $[0,t']$ with
+  $P(t'):=0$, since $\|P(t)z\|\le\gamma|\langle z,x(t)/\|x(t)\|\rangle|\to0$ [proved];
+* false for $P\in C^1([a,b))\cap C^\beta([a,b])$ with any $\beta<1$, even with $P(b)=0$ (Proposition 5.5) [proved].
 
-So the whole difficulty of Q2 for $A\ge0$ is the time-regular, non-self-adjoint coupling.
+So the whole difficulty of Q2 for $A\ge0$ is a time-regular, non-self-adjoint coupling, and on the Hölder scale the borderline is exactly the
+Lipschitz regularity of $P$ at the extinction time that NZ Thm 1.3 provides. **Question for the coordinator** [open]: does ML hold for $P$ of bounded
+variation? This is what Q2 needs, and it is true for self-adjoint $P$. The couplings of T1 and Proposition 5.5 have infinite variation: numerically
+$\|dP/d\ell\|\asymp1$ on $\ell\in(-\infty,-1]$.
 *For ML* [heuristic]: near $b$ the solution lives on time scales $\to0$ while $P$ varies on scale $O(1)$, so the coefficient is effectively frozen at $P(b)$, where
 5.2 applies.
 *Difficulty* [heuristic]: the skew part of $A^{-1/2}P(t)A^{-1/2}$ is of the same order as the principal part (form-bounded with relative bound
 $\gamma$). As far as I know, the classical abstract theorems assume symmetric principal parts with lower-order or commutator-controlled skew parts; their
 exact hypotheses were not re-verified here. Neither analyticity (which needs time-independence) nor log-convexity (which needs symmetry) applies directly.
 
-*B3 ($C^1$ or $C^{1,\alpha}$ $\mathcal G$)* [heuristic, open]. Proposition 5.1 excludes the T1 curve. A modulated variant with $\delta=\delta(\ell)\downarrow0$ slowly
-(e.g. $\mu(\ell)=\delta(\ell)^2=1/|\ell|$) still has finite extinction time $\int_{-\infty}^{\ell_0}e^{\ell}\mu(\ell)^{-1}d\ell<\infty$ (as $dt=-e^\ell d\ell/\mu$), and its
-local Lipschitz ratio $\sim\delta(\ell)\to0$. That is compatible with $D\mathcal G(0)=0$ and gives a coupling $P(t)$ continuous on $[0,t']$ with $P(t')=0$. Two
-steps are missing: (a) the Lipschitz estimate under slow modulation (Lemma 3.2 is no longer exact); (b) a $C^1$ Whitney-type extension from the curve, with
-prescribed $D\mathcal G$ along it, in Hilbert space (Kirszbraun gives only Lipschitz). By 5.3′, no such variant can come from a $C^2$ gradient-type
-$\mathcal G$ when $A\ge0$.
+*B3 ($C^1$ or $C^{1,\alpha}$ $\mathcal G$)* [heuristic, open]. Proposition 5.1 excludes the T1 curve, but not the modulated curve of Proposition 5.5,
+whose coupling ratio is $\|g\|/\|x\|\le3.7\,\delta(\ell)\to0$. Suppose that curve satisfies the global estimate $\|g(t_1)-g(t_2)\|\le\gamma\|x(t_1)-x(t_2)\|$; this is
+point (a), and it is open because Lemma 3.2 is no longer exact once the profile changes along the curve. Then Kirszbraun on dyadic annuli
+$\{2^{-j-1}\le\|z\|\le2^{-j}\}$, glued by a radial Lipschitz partition of unity, should give a Lipschitz $\mathcal G$ with local constants $\to0$, hence
+differentiable at $0$ with $D\mathcal G(0)=0$ [heuristic]. A $C^1$ map $\mathcal G$ also needs (b): a $C^1$ Whitney-type extension, with prescribed
+$D\mathcal G$ along the curve, for maps $\mathbb H\to\mathbb H$ (Kirszbraun gives only Lipschitz). By 5.3, no such $\mathcal G$ can be a $C^2$ gradient when $A\ge0$.
 
 *Dependence on the spectrum of $A$* [heuristic]. The mechanism needs the spectrum of $A$ near $0$ to be dense on the logarithmic scale at resolution
 $\lesssim\delta\lesssim\gamma$: Theorem 4.3 needs gaps $h_0\lesssim\delta$, and numerics fail at $h_0=2\delta$. For lacunary $A=\mathrm{diag}(q^n)$ with $q$ fixed and
@@ -443,6 +494,9 @@ Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
 * `check_fourier_compact.py`: confirms the Fourier obstruction of P5.1, and gives the sampled (compact-$A$) Lipschitz ratio for $\psi_4$, $\delta=1/32$:
   $0.081$ for $h_0\le\delta/4$, $0.091$ at $h_0=\delta/2$, $0.215$ at $h_0=\delta$, and $\infty$ at $h_0=2\delta$.
 * `constants_cos4.py`: the constants of §4.3 ($K_4^{\rm true}\approx1.05$ vs rigorous $\pi^2/1728$; $M_0\le9.05$, $M_1\approx6.98$, $M_2\le44.4$).
+* `check_modulated.py`: for Proposition 5.5 ($\kappa=\frac13$, $\gamma=1$): the equation residual is $3\cdot10^{-8}$ (finite differences in $\ell$, for $\ell$ down to
+  $-40$); $\|g\|/\|x\|=2.586\,\delta(\ell)$; and the $C^{1/2}$ quotient of $P$ has the same maximum $0.1257$ at every scale, while the $C^{0.6}$ quotient
+  blows up.
 
 ## 7. Claim ledger (for `NOTE.md`)
 
@@ -451,8 +505,10 @@ Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
 * P4.2 [proved]: $A\le0$ gives backward uniqueness for $\mathrm{Lip}<1$.
 * **B2** — §5.5 table [proved items as tagged]; P5.1 [proved]: our $\mathcal G$ is necessarily non-differentiable at $0$.
 * **Q2 partial** — P5.2 [proved mod cited Kato/Lions]: linear $\mathcal G$ with $A\ge0$ gives BU. P5.3 [proved]: $C^2$ gradient $\mathcal G$ with $A\ge0$ gives BU. R5.4
-  [proved]: Q2($A\ge0$) $\Leftarrow$ ML. ML [open]; it fails without time-regularity of $P$ [proved].
-* **B3** [open]: $C^1$ variant via slowly modulated $\delta$ [heuristic]; missing (a) the modulated Lipschitz estimate and (b) a $C^1$ extension.
+  [proved]: Q2($A\ge0$) $\Leftarrow$ ML. ML [open]. P5.5 [proved]: ML fails for $C^\beta$ couplings, $\beta<1$, so Lipschitz regularity of the coupling at
+  the extinction time is exactly what remains. Question: ML for BV couplings [open].
+* **B3** [open]: via the modulated curve of P5.5 [heuristic]. Missing (a) the global Lipschitz estimate for that curve, which would give a Lipschitz $\mathcal G$
+  differentiable at $0$, and (b) a $C^1$ extension.
 * Lacunary-spectrum backward uniqueness [heuristic/open].
 * Numerics in §6 [numerical].
 * [failed]: none. The first attempt to find a *linear* counterexample with $A\ge0$ via a Fourier-multiplier $L_\infty$ was abandoned; it is ruled out by P5.2.
@@ -469,3 +525,4 @@ Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
 7. **P5.2:** check that the cited statements (K1, K2, L1, L2) are used with their exact hypotheses (closed sectorial densely defined form; coercive bounded form
    on $V\hookrightarrow\mathbb H\hookrightarrow V'$).
 8. **T4.3:** the sampling lemma's support condition ($u\le-1+\delta<-h_0$) and the need for $\psi_4\in H^3$ (for $\tilde\Gamma''\in L^2$).
+9. **P5.5:** the identity $\kappa(1-\beta)=\nu\beta$ in step (5); the uniformity in $\ell$ of $C_P$ in step (4); and the time change $t'-t(\ell)=\frac{c_0}{\nu}e^{\nu\ell}$.

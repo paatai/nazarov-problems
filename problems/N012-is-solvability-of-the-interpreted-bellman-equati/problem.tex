@@ -1,0 +1,77 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N012. Is solvability of the (interpreted) Bellman equation necessary or sufficient?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman function in stochastic control and harmonic analysis}, in: Systems, Approximation, Singular Integral Operators, and Related Topics (Bordeaux, 2000), Oper.\ Theory Adv.\ Appl.\ \textbf{129}, Birkh\"auser, Basel, 2001, 393--423; DOI 10.1007/978-3-0348-8362-7\_16; zbMATH 0999.60064 (no arXiv version). Location: \S5 ``Conclusions'', fifth bullet, p.~30 of the preprint version (page numbers refer to the preprint); the Bellman equation is (1.8) in \S1.1.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The Bellman equation is best to interpret as a system of inequalities. There are several reasons for that. First of all, if we just formally write the equation (1.8), in our situation any supersolution, i.\,e.\ any function satisfying the inequalities satisfies the equation as well (supremum is attained and equal $0$ at $\alpha = 0$). So something else is needed to get the equation: for example one can require that the supremum is attained at some non-zero $\alpha$.
+
+Moreover, if we find a way to interpret the equation, its solvability is not equivalent to our original problem. We do not know if it is necessary, because we do not know apriori that $B$ is smooth, and we do not know if it is sufficient.
+\end{quote}
+\hfill --- \cite{NTV01}, \S5, fifth bullet, p.~30.
+
+\subsection*{Precise restatement}
+In stochastic control (\S1.1 of \cite{NTV01}) a controlled diffusion $dx^s=\sigma(\alpha_s,x^s)\,dw^s+b(\alpha_s,x^s)\,ds$ with profit density $f^\alpha(x)$ has Bellman function $v$, and formally
+\[
+\sup_{\alpha\in A}\bigl[L^\alpha(x)v(x)+f^\alpha(x)\bigr]=0,\qquad L^\alpha=\sum_k b_k(\alpha,x)\partial_k+\sum_{i,j}a^{ij}(\alpha,x)\partial_i\partial_j,\quad a^{ij}=\tfrac12\sum_k\sigma^{ik}\sigma^{jk}, \tag{1.8}
+\]
+while supersolutions satisfy $\sup_\alpha[L^\alpha V+f^\alpha]\le0$ and majorize $v$. In the dyadic harmonic-analysis problems of \cite{NTV01} the Bellman function $B(x)$ is a supremum of a dyadic sum over functions (weights) whose averages over the top interval equal $x$. It satisfies a discrete concavity-type ``main inequality'' on its domain, whose infinitesimal form is a system of differential inequalities: for example $-d^2B\ge 8(dw/w)^2$ for the $A_\infty$ inequality of Theorem 2.1, and $-d^2B\ge 8|du||dv|$ for the two-weight inequality of \S3.1. The corresponding Bellman equation is, e.g.\ for Theorem 2.1,
+\[
+\sup_\alpha\Bigl[\frac12\sum_{j,k=1}^2\frac{\partial^2B(x)}{\partial x_j\partial x_k}\alpha_j\alpha_k+4\,\frac{\alpha_2^2}{x_2^2}\Bigr]=0, \tag{2.7}
+\]
+where the control $\alpha$ is the direction of the jump $x_\pm=x\pm\alpha$. The supremum is always attained at $\alpha=0$, so every supersolution trivially ``solves'' the equation.
+\begin{question*}
+Fix an interpretation of (1.8) that is not satisfied trivially, for example by requiring the supremum to be attained at some $\alpha\neq0$ (degeneracy in some direction). (i) \emph{Necessity:} is the true Bellman function, which need not be smooth, a solution in this sense? (ii) \emph{Sufficiency:} does solvability of the interpreted equation on the domain, with the required bounds and boundary conditions, imply the estimate, or identify the true Bellman function? The difficulty is the passage from infinitesimal to discrete inequalities when the domain is not convex. The question is methodological, with no fixed class of problems.
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source.} If $B$ is $C^2$-smooth, then (under some additional assumption) the Bellman function must satisfy the equation (\cite{NTV01}, \S2.3.4, p.~12); but smoothness is usually hard to prove, or false. The same page notes that ``in rare cases when we can solve the equation, it is usually possible to show that the solution is indeed the Bellman function''. Supersolutions always give the estimate; on non-convex domains extra work is needed to pass from the differential inequality to the discrete one (pp.~17--18).
+\item \emph{An example where the supersolution is the true Bellman function.} For the two-weight inequality (3.1) of \cite{NTV01}, Vasyunin and Volberg \cite{VV} computed the exact Bellman function. In the normalization of \cite{NTV01} it is the supersolution $16\sqrt{uv}-4uv$, so the constant $16$ is sharp.
+\item \emph{Complete answers for specific classes.} For Bellman functions of integral functionals on BMO-type (parabolic strip) domains, and more generally for minimal locally concave functions on simple non-convex planar domains, Paata Ivanisvili, Osipov, Stolyarov, Vasyunin and Zatitskiy \cite{IOSVZ}, Stolyarov and Zatitskiy \cite{SZ}, and Paata Ivanisvili, Stolyarov, Vasyunin and Zatitskiy \cite{ISVZ} show that the true Bellman function is the minimal locally concave function, built from Monge--Amp\`ere foliations, i.e.\ it is characterized by a homogeneous Monge--Amp\`ere equation. This gives necessity and sufficiency within these classes, not in general.
+\item \emph{Why UNCLEAR.} The question is methodological, with no fixed class of problems, so no paper can settle it as stated; no paper poses the general question. \emph{Most recent confirmation of openness:} none found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV01} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman function in stochastic control and harmonic analysis}, in: Systems, Approximation, Singular Integral Operators, and Related Topics (Bordeaux, 2000), Oper.\ Theory Adv.\ Appl.\ \textbf{129}, Birkh\"auser, Basel, 2001, 393--423; DOI 10.1007/978-3-0348-8362-7\_16.
+\bibitem{VV} V.~Vasyunin and A.~Volberg, \emph{The Bellman functions for a certain two-weight inequality: a case study}, Algebra i Analiz \textbf{18} (2006), no.~2, 24--56; English transl.\ St.\ Petersburg Math.\ J. \textbf{18} (2007), 201--222; DOI 10.1090/S1061-0022-07-00953-3.
+\bibitem{IOSVZ} Paata Ivanisvili, N.~Osipov, D.~Stolyarov, V.~Vasyunin and P.~Zatitskiy, \emph{Bellman function for extremal problems in BMO}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), 3415--3468; DOI 10.1090/tran/6460.
+\bibitem{SZ} D.~Stolyarov and P.~Zatitskiy, \emph{Theory of locally concave functions and its applications to sharp estimates of integral functionals}, Adv.\ Math.\ \textbf{291} (2016), 228--273; DOI 10.1016/j.aim.2015.11.048.
+\bibitem{ISVZ} Paata Ivanisvili, D.~Stolyarov, V.~Vasyunin and P.~Zatitskiy, \emph{Bellman functions on simple non-convex domains in the plane}, Mem.\ Eur.\ Math.\ Soc.\ (2026); DOI 10.4171/mems/30; arXiv:2305.03523.
+\end{thebibliography}
+\end{document}

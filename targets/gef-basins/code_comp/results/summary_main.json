@@ -12,7 +12,15 @@
    "deg1": 0,
    "deg2": 0,
    "pendant": 7386
-  }
+  },
+  "runs": [
+   {
+    "tag": "main",
+    "seed0": 100000,
+    "nsamp": 4000,
+    "v2": false
+   }
+  ]
  },
  "n_samples": 4000,
  "window_area": 452.3893421169302,
@@ -163,7 +171,8 @@
   "dual_multi": {
    "est": 0.5408023174934807,
    "se": 0.0008463217019659191
-  }
+  },
+  "exposure_note": "window saddles (all runs) = 767726; all resolved saddles in v2 runs = 0"
  },
  "maxima": {
   "E_deg": {
@@ -758,11 +767,13 @@
    "time_s": 26.49200749397278
   }
  },
- "example_counts": {
-  "loop": 0,
-  "double": 0,
-  "deg1": 0,
-  "deg2": 0,
-  "pendant": 7386
- }
+ "example_counts": [
+  {
+   "loop": 0,
+   "double": 0,
+   "deg1": 0,
+   "deg2": 0,
+   "pendant": 7386
+  }
+ ]
 }

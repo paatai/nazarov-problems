@@ -1,0 +1,75 @@
+% Nazarov problem collection -- N150
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N150. A common approach to admissibility for BM1 (positive majorants) and BM2 (majorants vanishing on a discrete set)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{17} (2006), no.~5, 699--744; DOI 10.1090/S1061-0022-06-00926-5 (no arXiv version) \cite{MNH}. Location: \S3.3 ``On the second theorem of Beurling and Malliavin'', last paragraph, p.~729 of the English translation.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In essence, in the second part of the proof of Theorem BM2, we again encounter an admissibility (more precisely, $2\pi r$-admissibility) problem, but this time for majorants $\omega$ of the special form $\omega=\chi_{\R\setminus\Lambda}$, where $\Lambda$ is a discrete subset of $\R$. The inequality $r>\mathrm{BM}(\Lambda)$ turns out to be a sufficient condition (also sharp in a sense) for the admissibility of such a majorant $\omega$. But $\omega$ is not covered by Theorem BM1: it is discontinuous and (in the first place!) vanishes somewhere. Theorem BM1 interferes in the admissibility proof for such $\omega$'s only in an indirect way. It would be interesting to find an approach to the admissibility problem suitable for the two classes of majorants, either positive as in Theorem BM1, or vanishing on a discrete set as in Theorem BM2.
+\end{quote}
+\hfill --- \cite[\S3.3, p.~729]{MNH}
+
+\subsection*{Precise restatement}
+\emph{Notation} \cite[\S\S0--1]{MNH}. For $f\in L^2(\R)$, $\operatorname{spec}f$ is the support of its Fourier transform; $H^2_\sigma=\{f\in L^2(\R):\operatorname{spec}f\subset[0,\sigma]\}$. A function $\omega$ on $\R$ is \emph{$\sigma$-admissible} if there is a nonzero $f\in H^2_\sigma$ with $|f|\le\omega$, and \emph{fully admissible} if it is $\sigma$-admissible for every $\sigma>0$. $L(\omega)=\frac1\pi\int_\R\frac{\log\omega(x)}{1+x^2}\,dx$.
+
+\emph{Theorem BM1} \cite{BM1}, \cite[\S0.2]{MNH}. If $\omega$ is continuous, $0<\omega\le1$, $L(\omega)>-\infty$, and $\log\omega$ is Lipschitz, then for every $\sigma>0$ there is a nonzero $f\in L^2(\R)$ with $\operatorname{spec}f$ in a segment of length $\sigma$ and $|f|\le\omega$ on $\R$. (BM1 is equivalent to the Beurling--Malliavin multiplier theorem.)
+
+\emph{Theorem BM2} \cite{BM2}. For a discrete $\Lambda\subset\R$ let $R(\Lambda)=\sup\{r>0:(e^{2\pi i\lambda x})_{\lambda\in\Lambda}\text{ is dense in }L^2(-r,r)\}$. Then $R(\Lambda)=\mathrm{BM}(\Lambda)$, the Beurling--Malliavin density of $\Lambda$. The hard half: for $r>\mathrm{BM}(\Lambda)$ one must produce a nonzero entire function $\psi$ of exponential type $2\pi r$, square integrable on $\R$ (the Fourier transform of a function in $L^2(-r,r)$), with $\psi|_\Lambda=0$; this is the admissibility of $\omega=\chi_{\R\setminus\Lambda}$ in the sense of the quote. In all known proofs one first finds a Cartwright-class function of type $<2\pi r$ vanishing on $\Lambda$ and then applies the multiplier theorem.
+
+\begin{problem*}
+Find a single method for the admissibility problem that treats both classes of majorants: positive majorants $\omega$ as in Theorem BM1, and majorants $\omega=\chi_{\R\setminus\Lambda}$ with $\Lambda\subset\R$ discrete, where admissibility for every $r>\mathrm{BM}(\Lambda)$ is the hard half of BM2. In particular, find a proof of the hard half of BM2 that does not pass through BM1 or the multiplier theorem (for instance by extending the real-variable, Hilbert-transform method of \cite{MNH}).
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Proofs of BM1.} At least seven proofs are known: the original one \cite{BM1}, the expositions and proofs of Koosis \cite{Koo} and Havin--J\"oricke \cite{HJ}, proofs via the ``fundamental lemma'' (Kargaev, Sj\"ogren, Nazarov), and the real-variable proof of \cite{MNH}, which uses only the Hilbert transform. None of them applies to majorants that vanish.
+\item \emph{BM2.} Makarov and Poltoratski \cite{MP} reformulated BM2 in terms of Toeplitz kernels and meromorphic inner functions; in their approach too BM1 is ``(so far) a necessary step in the proof of BM2''. Every known proof of BM2 uses BM1 or the multiplier theorem.
+\item \emph{Related work that does not address the question.} Vasilyev's generalization of the BM majorant theorem \cite{Va24} and his several-dimensional version \cite{Va25}; Bergman's results on inner approximations of doubling weights and on several variables \cite{Be1,Be2}; Wei's characterization of radial BM multipliers \cite{Wei}. These concern positive majorants only.
+\item \emph{Why UNCLEAR.} The question is programmatic (``it would be interesting to find an approach''), so it has no sharp solved/unsolved criterion; in substance no unified approach is known.
+\item \emph{Most recent confirmation of openness.} Poltoratski's 2026 survey \cite{Po26}: ``The non-triviality half of the theory passes through a generalization of the famous Beurling--Malliavin multiplier theorem.'' Limani's 2026 lecture notes \cite{Li26} also say that the proof of BM2 hinges on the BM multiplier theorem.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{MNH} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; St.\ Petersburg Math.\ J.\ \textbf{17} (2006), 699--744.
+\bibitem{BM1} A.~Beurling, P.~Malliavin, \emph{On Fourier transforms of measures with compact support}, Acta Math.\ \textbf{107} (1962), 291--309.
+\bibitem{BM2} A.~Beurling, P.~Malliavin, \emph{On the closure of characters and the zeros of entire functions}, Acta Math.\ \textbf{118} (1967), 79--93.
+\bibitem{Koo} P.~Koosis, \emph{The Logarithmic Integral}, Vols.\ I and II, Cambridge Univ.\ Press, 1988 and 1992.
+\bibitem{HJ} V.~Havin, B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Springer, Berlin, 1994.
+\bibitem{MP} N.~Makarov, A.~Poltoratski, \emph{Beurling--Malliavin theory for Toeplitz kernels}, Invent.\ Math.\ \textbf{180} (2010); arXiv:math/0702497.
+\bibitem{Va24} I.~Vasilyev, \emph{A generalization of the Beurling--Malliavin majorant theorem}, Anal.\ PDE \textbf{17} (2024), no.~9, 3355--3369; arXiv:2203.16674.
+\bibitem{Va25} I.~Vasilyev, \emph{The Beurling and Malliavin theorem in several dimensions}, Math.\ Ann.\ \textbf{391} (2025), 6057--6072; arXiv:2306.12397.
+\bibitem{Be1} A.~Bergman, \emph{Inner approximations of doubling weights with applications to Beurling--Malliavin theory in Toeplitz kernels}, arXiv:2509.21229 (2025).
+\bibitem{Be2} A.~Bergman, \emph{A remark on the Beurling--Malliavin theorem in several variables}, arXiv:2512.07271 (2025).
+\bibitem{Wei} L.~Wei, \emph{Radial Beurling--Malliavin multipliers: a characterization and sharp logarithmic criteria}, arXiv:2611.35593 (2026).
+\bibitem{Po26} A.~Poltoratski, \emph{Complex analysis in completeness, spectral and scattering problems}, arXiv:2608.28801 (2026).
+\bibitem{Li26} A.~Limani, \emph{The uncertainty principle in harmonic analysis -- lecture notes on selected topics}, arXiv:2604.24900 (2026).
+\end{thebibliography}
+\end{document}

@@ -683,7 +683,8 @@ $(z,x)\mapsto\phi_0(\tau_zx)$ holds because $\tau$ is jointly continuous; if $\p
 replace it by a Borel version, which changes $\int_{D_R}\phi_0\circ\tau_z\,dz$ only for $x$ in a null set (by invariance
 and Tonelli).
 
-For $K>0$, (S6) and ergodicity give $\frac1{\pi R^2}\int_{D_R}\min(\phi_0,K)\circ\tau_z\,dz\to\mathbb E\min(\phi_0,K)$ a.s.
+For each $K\in\mathbb N$ (countably many a.s. events), (S6) and ergodicity give
+$\frac1{\pi R^2}\int_{D_R}\min(\phi_0,K)\circ\tau_z\,dz\to\mathbb E\min(\phi_0,K)$ a.s.
 The left side is at most $\frac1{\pi R^2}\int_{D_R}\phi$, which by Lemma 6.3(c), Step 1 and (i) tends to
 $\pi\cdot\frac8{3\pi}=\frac83$. So $\mathbb E\min(\phi_0,K)\le\frac83$ for all $K$, and by monotone convergence
 $\mathbb E\phi_0\le\frac83<\infty$. Now (S6) applies to $\phi_0\in L^1$: $\frac1{\pi R^2}\int_{D_R}\phi\to\mathbb E\phi_0$
@@ -740,16 +741,16 @@ No mathematical gap is known to me. The points an auditor should check, in decre
 * F. Nazarov, M. Sodin, A. Volberg, *Transportation to random zeroes by the gradient flow*, GAFA 17 (2007) 887–935.
 * L. D. Abreu, *Local maxima of white noise spectrograms and Gaussian entire functions*, J. Fourier Anal. Appl. 28 (2022);
   arXiv:2210.06721. Haimi–Koliander–Romero (2022), as quoted in NOTE.
-* J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Wiley 2009 (Ch. 6).
+* J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, 2009 (Ch. 6).
 * M. E. Becker, *Multiparameter groups of measure-preserving transformations: a simple proof of Wiener's ergodic
   theorem*, Ann. Probab. 9 (1981) 504–509; N. Wiener, *The ergodic theorem*, Duke Math. J. 5 (1939) 1–18.
-* G. B. Folland, *Real Analysis*, 2nd ed., Wiley 1999.
-* P. Hartman, *Ordinary Differential Equations*, Wiley 1964 / SIAM 2002.
-* M. Hirsch, C. Pugh, M. Shub, *Invariant Manifolds*, LNM 583, Springer 1977.
+* G. B. Folland, *Real Analysis*, 2nd ed., 1999.
+* P. Hartman, *Ordinary Differential Equations*, 1964 (reprinted 2002).
+* M. Hirsch, C. Pugh, M. Shub, *Invariant Manifolds*, Lecture Notes in Math. 583, 1977.
 * J. B. Hough, M. Krishnapur, Y. Peres, B. Virág, *Zeros of Gaussian Analytic Functions and Determinantal Point
-  Processes*, AMS 2009.
-* S. Janson, *Gaussian Hilbert Spaces*, Cambridge 1997.
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer 1995.
-* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill 1987.
+  Processes*, Univ. Lecture Ser. 51, 2009.
+* S. Janson, *Gaussian Hilbert Spaces*, Cambridge Tracts in Math. 129, 1997.
+* A. S. Kechris, *Classical Descriptive Set Theory*, Grad. Texts in Math. 156, 1995.
+* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, 1982.
+* W. Rudin, *Real and Complex Analysis*, 3rd ed., 1987.
 

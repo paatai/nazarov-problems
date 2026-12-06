@@ -88,3 +88,8 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   Peixoto genericity, prevalence results). C3 heuristic KNOWN (NSV §12.3, Nazarov–Sodin ICM 2010, Abreu's identities, Codis–Pogosyan–Pichon
   2018), rigorous multiplicity version NEW (mass transport routine: Last–Thorisson Ex. 4.9). Theorem B NEW (all prior works assume
   equality). Context: Doye–Massen 2005 observe ~30% fewer edges than transition states in deterministic energy landscapes.
+- 2026-12-05 23:32 PT — constructor A2 [claimed]: second, largely independent proof of Theorem A (`constructor_A2.md`): A1′ via Fubini
+  over (ξ_0,…,ξ_N) (bad coefficient vectors lie on countably many C¹ hypersurfaces; the splitting-function derivative
+  Im∫e^{−2t}(P/f)′(γ)γ̇ dt/|F| cannot vanish for all polynomials P by Mergelyan on the arc); A2′ via spatial ergodic averages (a.s.
+  empirical limits). Gaps: stable-manifold theorem with parameters (cited), measurability Lemma 3.9 only sketched. Both constructors
+  independently found the same Melnikov/Mergelyan non-degeneracy mechanism (convergent evidence).

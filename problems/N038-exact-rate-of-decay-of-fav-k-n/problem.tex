@@ -1,0 +1,77 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N038. Exact rate of decay of $\mathrm{Fav}(\mathcal K_n)$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; English transl.\ St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72, DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942; Abstract (p.~1) and \S1, Remarks after Theorem~1 (p.~3) \cite{NPV}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Let $\mathcal C_n$ be the $n$-th generation in the construction of the middle-half Cantor set. The Cartesian square $\mathcal K_n$ of $\mathcal C_n$ consists of $4^n$ squares of side-length $4^{-n}$. The chance that a long needle thrown at random in the unit square will meet $\mathcal K_n$ is essentially the average length of the projections of $\mathcal K_n$, also known as the Favard length of $\mathcal K_n$. A classical theorem of Besicovitch implies that the Favard length of $\mathcal K_n$ tends to zero. It is still an open problem to determine its exact rate of decay. Until recently, the only explicit upper bound was $\exp(-c\log_* n)$, due to Peres and Solomyak.
+\end{quote}
+\noindent\hfill --- \cite[Abstract]{NPV}
+\begin{quote}
+In \cite{PS}, Theorem 2.2, a random analog of the Cantor set $\mathcal K$ is analyzed, and it is shown that, with high probability, the Favard length of the $n$-th stage in the construction has upper and lower bounds that are constant multiples of $n^{-1}$. However, it is not clear to us whether $\operatorname{Fav}(\mathcal K_n)$ also decays at this rate.
+\end{quote}
+\noindent\hfill --- \cite[\S1, Remarks after Theorem~1, p.~3]{NPV}
+
+\subsection*{Precise restatement}
+Let
+\[\mathcal C_n=\bigcup_{a_j\in\{0,3\},\ j=1,\dots,n}\Bigl[\sum_{j=1}^n a_j4^{-j},\ \sum_{j=1}^n a_j4^{-j}+4^{-n}\Bigr],\qquad \mathcal K_n=\mathcal C_n\times\mathcal C_n\subset[0,1]^2 .\]
+For a planar set $E$, the Favard length is $\operatorname{Fav}(E)=\frac1\pi\int_0^\pi|\operatorname{Proj}(\mathcal R_\theta E)|\,d\theta$, where $\operatorname{Proj}$ is the orthogonal projection onto the horizontal axis, $\mathcal R_\theta$ is the counterclockwise rotation by $\theta$, and $|\cdot|$ is one-dimensional Lebesgue measure. Here $\log_*n=\min\{k\ge0:\log\log\cdots\log n\ (k\text{ times})\le1\}$.
+\begin{problem*}
+Find an explicit function $\phi$ with $c\,\phi(n)\le\operatorname{Fav}(\mathcal K_n)\le C\phi(n)$ for all $n\ge2$ (absolute constants $0<c\le C<\infty$). In particular, determine whether $\operatorname{Fav}(\mathcal K_n)=n^{-p+o(1)}$ for some $p$, and find $p$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Lower bounds.} $\operatorname{Fav}(\mathcal K_n)\ge c/n$ follows from Mattila \cite{Mat90} (as noted in \cite{NPV}). Bateman--Volberg \cite{BV10}: $\operatorname{Fav}(\mathcal K_n)\ge c\,\frac{\log n}{n}$; in particular the rate $n^{-1}$ of the random model is \emph{not} the rate for $\mathcal K_n$.
+\item \emph{Refereed upper bounds.} Peres--Solomyak \cite{PS}: $\operatorname{Fav}(\mathcal K_n)\le C\exp(-c\log_*n)$. Nazarov--Peres--Volberg \cite[Theorem~1]{NPV}: for every $\delta>0$ there is $C$ with $\operatorname{Fav}(\mathcal K_n)\le C\,n^{\delta-1/6}$ for all $n$. The authors remark that $1/6$ can be improved slightly by their methods but that decay faster than $O(n^{-1/4})$ ``would require new ideas'' (problem N040).
+\item \emph{Unrefereed upper bounds.} Marshall \cite{Mar25} (arXiv:2509.02882, latest version 2026) claims $\operatorname{Fav}(\mathcal K_n)\le C_u\,n^{-1/5+u}$ for every $u>0$; an earlier version claimed the exponent $1/4$, a claim since withdrawn. He writes: ``Anything beyond this 1/5 barrier would require either a significant reworking of the combinatorial arguments \dots\ or else another perspective''. A formal proof, machine-checked in Lean~4/Mathlib and produced with AI assistance, of $\operatorname{Fav}(\mathcal K_n)\le C\,n^{-156307/625000}=C\,n^{-0.2500912}$ was posted in a public code repository in September 2026 \cite{Lin26}; it has no refereed human-readable counterpart (see N040, status UNCLEAR).
+\item \emph{Best known now:} $c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le C_\delta\,n^{-1/6+\delta}$ in the refereed literature; the gap between the exponents $1$ and $1/6$ (or $1/5$, resp.\ $0.2500912$, using the unrefereed claims) is wide open.
+\item \emph{Most recent confirmation of openness:} Dabrowski's survey \cite{Dab26} (October 2026) asks ``What is the rate of decay of $\operatorname{Fav}(K_n)$? \dots'', reports that the upper bound was ``improved in a very recent preprint of Marshall to $\operatorname{Fav}(K_n)\lesssim_\varepsilon n^{-(1/5-\varepsilon)}$'', and says of $\log n/n$ that ``currently this is the best lower bound for $\operatorname{Fav}(K_n)$''. \L{}aba--McDonald--Taylor \cite{LMT26} (July 2026) also treat the rate as open.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPV} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72. DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942.
+\bibitem{PS} Y.~Peres, B.~Solomyak, \emph{How likely is Buffon's needle to fall near a planar Cantor set?}, Pacific J.\ Math.\ \textbf{204} (2002), no.~2, 473--496. DOI~10.2140/pjm.2002.204.473.
+\bibitem{Mat90} P.~Mattila, \emph{Orthogonal projections, Riesz capacities and Minkowski content}, Indiana Univ.\ Math.\ J.\ \textbf{39} (1990), 185--198.
+\bibitem{BV10} M.~Bateman, A.~Volberg, \emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~5, 959--967. DOI~10.4310/MRL.2010.v17.n5.a12.
+\bibitem{Mar25} C.~Marshall, \emph{Improved power laws for the Favard length problem in all dimensions}, arXiv:2509.02882 (v1 September 2025, v2 August 2026), unrefereed.
+\bibitem{Lin26} Y.~Lin, Lean~4/Mathlib formalization of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$ (theorem \texttt{favard\_le\_rpow\_beyond\_quarter}), public code repository, September 2026, unrefereed.
+\bibitem{Dab26} D.~Dabrowski, \emph{Survey on Favard length and rectifiability}, arXiv:2610.35502 (October 2026).
+\bibitem{LMT26} I.~\L{}aba, A.~McDonald, K.~Taylor, \emph{Favard length and generalized projections}, arXiv:2607.28793 (July 2026).
+\end{thebibliography}
+\end{document}

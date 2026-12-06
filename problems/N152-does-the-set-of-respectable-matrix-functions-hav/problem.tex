@@ -1,0 +1,76 @@
+% Nazarov problem collection -- N152
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\T}{\mathbb{T}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+
+\title{N152. Does the set of respectable matrix functions have nonempty interior in $L^p(\M_{m,n})$?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} L.~Baratchart, F.~L.~Nazarov, V.~V.~Peller, \emph{Analytic approximation of matrix functions in $L^p$}, J.\ Approx.\ Theory \textbf{158} (2009), no.~2, 242--278; arXiv:0805.4366, DOI 10.1016/j.jat.2008.08.009 \cite{BNP}. Location: \S5 ``Weird matrix functions'', closing Remark after Theorem~5.4, p.~24 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Secondly, if $\Phi\in L^p(\M_{m,n})$ and $Q$ is an arbitrary function in $H^\infty(\M_{m,n})$, then $\Phi$ is respectable if and only if $\Phi-Q$ is. Thus to characterize the set of respectable matrix functions, we can restrict ourselves to the case of $p$-badly approximable respectable matrix functions. It is easy to see that the set of respectable badly approximable matrix functions has nonempty interior in the set of $p$-badly approximable matrix functions. Indeed, it is easy to verify that the $p$ badly approximable matrix function
+\begin{equation}\tag{5.5}
+\Phi=\begin{pmatrix}\bar z&\boldsymbol{0}\\ \boldsymbol{0}&\boldsymbol{0}\end{pmatrix}
+\end{equation}
+belongs to the interior of the set of respectable $p$-badly approximable functions.
+
+However, we do not know whether the set of respectable matrix functions has nonempty interior in the space $L^p(\M_{m,n})$. In particular, we do not know whether the matrix function $\Phi$ defined in (5.5) belongs to the interior of the set of respectable matrix functions has nonempty interior in the space $L^p(\M_{m,n})$.
+\end{quote}
+\hfill --- \cite[\S5, closing Remark]{BNP} (the last sentence is quoted as printed).
+
+\subsection*{Precise restatement}
+Throughout $2\le p<\infty$ and $\frac1p+\frac1q=\frac12$. For an $m\times n$ matrix function $\Psi$ on the unit circle $\T$, $\|\Psi\|_{L^p}=\bigl(\int_\T\|\Psi(\zeta)\|^p_{\M_{m,n}}\,dm(\zeta)\bigr)^{1/p}$, where $\|\cdot\|_{\M_{m,n}}$ is the operator norm and $m$ is normalized Lebesgue measure. For $\Phi\in L^p(\M_{m,n})$ the Hankel operator $H_\Phi:H^q(\C^n)\to H^2_-(\C^m)$ is $H_\Phi f=P_-(\Phi f)$, and always $\|H_\Phi\|\le\dist_{L^p}(\Phi,H^p(\M_{m,n}))$. A function $\Phi\in L^p(\M_{m,n})\setminus H^p(\M_{m,n})$ is \emph{respectable} if
+\[
+\|H_\Phi\|=\dist_{L^p}\bigl(\Phi,H^p(\M_{m,n})\bigr),
+\]
+and \emph{weird} otherwise. $\Phi$ is \emph{$p$-badly approximable} if $\|\Phi\|_{L^p}=\dist_{L^p}(\Phi,H^p(\M_{m,n}))$.
+
+\begin{question*}
+Let $m,n\ge2$. Does the set of respectable functions have nonempty interior in $L^p(\M_{m,n})$? In particular, is $\Phi_0=\begin{pmatrix}\bar z&\boldsymbol 0\\ \boldsymbol 0&\boldsymbol 0\end{pmatrix}$ an interior point, i.e.\ is there $\varepsilon>0$ such that every $\Psi$ with $\|\Psi-\Phi_0\|_{L^p}<\varepsilon$ is respectable?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Characterization} \cite[Thm.~4.4]{BNP}. For $\Phi\in L^p\setminus H^p$ the following are equivalent: (i) $\Phi$ is respectable; (ii) $\Phi$ lies in the $L^p$-closure of the regularly approximable functions; (iii) $\Phi$ has a dual extremal function $\Psi$ with $\rank\Psi(\zeta)=1$ on a set of positive measure; (iv) the same with $\rank\Psi(\zeta)=1$ for all $\zeta\in\T$; (v) for a best approximant $Q$, $\Phi-Q$ admits a factorization $W^*\begin{pmatrix}\bar z\bar\vartheta\bar h/h^{2/q}&\boldsymbol0\\ \boldsymbol0&\Phi_\#\end{pmatrix}V^*$ with thematic $V,W^{\rm t}$, scalar inner $\vartheta$, scalar outer $h\in H^2$ and $\|\Phi_\#(\zeta)\|\le|h(\zeta)|^{2/p}$. Consequently the respectable set is closed and the weird set is open in $L^p$.
+\item \emph{Weird functions exist} \cite[\S5]{BNP}. For $m=n=2$ there is a unitary-valued weird $p$-badly approximable function $U=\bar zQ^{-1}A$ (Theorem~5.4), built from a matrix function $B$ for which no constant rank-one self-adjoint $C$ satisfies $\operatorname{trace}B(\zeta)C=1$. So the weird set is open and nonempty.
+\item \emph{Partial interior results} \cite[\S5]{BNP}. Respectability is invariant under $\Phi\mapsto\Phi-Q$, $Q\in H^\infty$, and $\Phi_0$ is an interior point of the respectable set \emph{within the set of $p$-badly approximable functions}. Nothing is known about interior points in all of $L^p(\M_{m,n})$.
+\item \emph{Later literature.} Among the works citing \cite{BNP}, Chiotis--Lykova--Young \cite{CLY} only restate the definitions; Bessonov \cite{Bes} and Condori \cite{Con} treat other questions. None addresses the interior question.
+\item \emph{Most recent confirmation of openness.} No paper after 2009 returns to the question (openness check of 2026-12-06); the original paper is the only statement of it.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{BNP} L.~Baratchart, F.~L.~Nazarov, V.~V.~Peller, \emph{Analytic approximation of matrix functions in $L^p$}, J.\ Approx.\ Theory \textbf{158} (2009), no.~2, 242--278; arXiv:0805.4366.
+\bibitem{CLY} D.~Chiotis, Z.~Lykova, N.~Young, \emph{Exterior products of operators and superoptimal analytic approximation}, arXiv:2004.06415 (2020); Trans.\ London Math.\ Soc.\ (2021).
+\bibitem{Bes} R.~V.~Bessonov, \emph{Analytic approximation in $L^p$ and coinvariant subspaces of the Hardy space}, J.\ Approx.\ Theory (2013); arXiv:1301.7209.
+\bibitem{Con} A.~A.~Condori, \emph{On the sum of superoptimal singular values}, J.\ Funct.\ Anal.\ \textbf{257} (2009), no.~3, 659--682; arXiv:0810.3425.
+\end{thebibliography}
+\end{document}

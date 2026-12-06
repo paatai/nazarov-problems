@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 233).
+Counts: STILL OPEN: 123, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 47 (total 256).
 
 ## Summary
 
@@ -83,16 +83,20 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 | P082-Q2 | / P083-Q3 / P118-Q1: Maximum principle for Riesz transforms below codimension 1 | STILL OPEN |
 | P086-Q1 | Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version | STILL OPEN |
 | P087-Q3 | does the Bellman function B with properties (27) exist? | STILL OPEN |
+| P089-Q2 | / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | STILL OPEN |
 | P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN |
 | P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN |
 | P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN |
 | P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN |
 | P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN |
+| P099-Q3 | / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | STILL OPEN |
 | P104-Q3 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | STILL OPEN |
+| P107-Q1 | the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\) | STILL OPEN |
 | P108-Q2 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | STILL OPEN |
 | P110-Q4 | Structure of \(\varphi\)-symmetric measures | STILL OPEN |
 | P111-Q2 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | STILL OPEN |
 | P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN |
+| P114-Q2 | better matrix-weighted estimates for (positive) sparse operators | STILL OPEN |
 | P117-Q1 | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2} | STILL OPEN |
 | P117-Q2 | Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2 | STILL OPEN |
 | P120-Q4 | Is the two-point Bellman condition necessary for gradient inequalities on the cube? | STILL OPEN |
@@ -110,6 +114,8 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 | P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN |
 | P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN |
 | P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN |
+| P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | STILL OPEN |
+| P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | STILL OPEN |
 | P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | STILL OPEN |
 | P137-Q4 | Gardner's Problem 7.6 (uniqueness) | STILL OPEN |
 | P137-Q5 | the planar Barker–Larman problem | STILL OPEN |
@@ -119,6 +125,15 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 | P142-Q1 | Monotonicity in p of the ε-consensus time (absolute constant) | STILL OPEN |
 | P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN |
 | P144-Q2 | a continuum of affinely inequivalent non-elliptic solutions | STILL OPEN |
+| W001-Q10 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | STILL OPEN |
+| W001-Q11 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and /f//g/ integrable? | STILL OPEN |
+| W001-Q2 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | STILL OPEN |
+| W001-Q3 | Almost periodicity at the centre from almost periodicity on the circle | STILL OPEN |
+| W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | STILL OPEN |
+| W001-Q5 | Uniform Zygmund-type inequality for random sparse spectra, /A/ = n^p, 1/2<p<1 | STILL OPEN |
+| W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | STILL OPEN |
+| W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN |
+| W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN |
 | ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED |
 | ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED |
 | ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED |
@@ -148,11 +163,14 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED |
+| P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED |
+| P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED |
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED |
 | P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED |
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED |
 | P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED |
+| P114-Q3 | does scalar sparse domination imply convex body domination? | PARTIALLY SOLVED |
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED |
 | P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED |
 | P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED |
@@ -194,12 +212,14 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 | P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR |
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR |
 | P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR |
+| P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR |
 | P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR |
 | P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR |
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR |
+| W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR |
 | ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED |
 | ATT-nazarov-bitree-partial-energy | Partial energy without total energy on the bi-tree | SOLVED |
 | ATT-nazarov-density-square-function-wolff | Square function of density differences vs. Wolff energy for non-integer $s$ | SOLVED |
@@ -237,13 +257,16 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 | P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED |
 | P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED |
+| P099-Q1 | / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)? | SOLVED |
 | P102-Q1 | Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$ | SOLVED |
 | P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED |
 | P108-Q3 | Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary? | SOLVED |
+| P114-Q1 | the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\)) | SOLVED |
 | P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED |
 | P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED |
+| W001-Q8 | Is every F_σδ subset of the circle a set of convergence of a power series? | SOLVED |
 
 ## Details
 
@@ -3306,6 +3329,70 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 - Searches done: citing works of P087 (7, all titles scanned); zbMATH "one-sided bump Bellman" (3: P087, Lacey 2016, Treil–Volberg 2016); local TeX source of P087 read. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=passing from local concavity on the non-convex Ω̂ to the concavity of B_0 = sup_L B, which Lemma 9.3 needs; suggested angle=run Lemma 9.3's dyadic Carleson-sequence argument directly on B along admissible splittings, choosing L as a concave function of (u,v) along the extremal process, so that (31) is never needed.
 
+### P089-Q1: Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\))
+- Statement: for which \((n,p)\) is there \(\varepsilon>0\) with \(\|M_0f\|_p\ge(1+\varepsilon)\|f\|_p\) for all \(0\le f\in L^p(\mathbb R^n)\)? Here \(M_0\) is the centered maximal operator over balls, or over dilates of a symmetric convex body \(K\).
+- Status: PARTIALLY SOLVED (\(n=1,2\) fully; \(n\ge3\) only near \(p=1\); failure for balls at \(p\ge n/(n-2)\)).
+- Evidence:
+  - Zbarsky, "Lower bounds and fixed points for the centered Hardy–Littlewood maximal operator", J. Geom. Anal. 31 (2021) 817–824, doi 10.1007/s12220-019-00301-4, arXiv:1908.08487.
+    - Proves the inequality for \(d=1,2\), all \(p\in(1,\infty)\) and every centrally symmetric convex \(K\).
+    - For \(d\ge3\) it proves only that \(q_0(K)>d/(d-2)\) for generic \(K\), where \(q_0(K)\) is the infimum of the \(p\) for which fixed points exist in \(L^p\).
+  - Paata Ivanisvili–Zbarsky, "Centered Hardy–Littlewood maximal operator on the real line: lower bounds", C. R. Math. 357 (2019) 339–344, doi 10.1016/j.crma.2019.03.003, arXiv:1807.04399. Theorem 1: \(\|Mf\|_p\ge(p/(2(p-1)))^{1/p}\|f\|_p\) on \(\mathbb R\), which is nontrivial for \(p<2\).
+  - Pérez Lázaro, "Lower bounds for the centered Hardy–Littlewood maximal operator on the real line", J. Math. Anal. Appl. 486 (2020) 123928, doi 10.1016/j.jmaa.2020.123928, arXiv:1908.08425: \(n=1\), all \(p\), with an explicit \(\varepsilon_p\).
+  - Case \(n\ge3\), \(p\) near 1: comparison \(M_0f\ge2^{-n}M_uf\) together with P107, as noted by Paata Ivanisvili–Zbarsky and by Zbarsky.
+  - Case \(n\ge3\), \(p>n/(n-2)\) (balls): fixed points \(\min(|x|^{2-n},1)\) give failure (Korry, Collect. Math. 2001; P089 Remark 1).
+  - Endpoint \(p=n/(n-2)\) (balls), argument found in this check:
+    - Let \(u=\min(|x|^{2-n},1)\), which is superharmonic, so \(M_0u=u\). Set \(f_R=(u-R^{2-n})_+\).
+    - Then \(M_0f_R\le f_R+R^{2-n}\) on \(B_R\), \(M_0f_R\le R^{2-n}\) on \(B_{2R}\setminus B_R\), and \(M_0f_R\lesssim R^2|x|^{-n}\) off \(B_{2R}\).
+    - At \(p=n/(n-2)\) this gives \(\|M_0f_R-f_R\|_p=O(1)\), while \(\|f_R\|_p^p\gtrsim\log R\). Hence \(\|M_0f_R\|_p/\|f_R\|_p\to1\), and the inequality fails at the endpoint too.
+    - Korry's theorem says there are no fixed points at \(p=n/(n-2)\); this shows the inequality fails there anyway.
+- Most recent confirmation of openness:
+  - Zbarsky (arXiv 2019 / JGA 2021): "It is natural to ask what is the maximal \(p_{0}(K)\) for which if \(1<p<p_{0}(K)\) then [Lerner's inequality] holds." His results cover only \(d\le2\) and fixed points in \(d\ge3\).
+  - No paper citing Zbarsky or Paata Ivanisvili–Zbarsky treats \(d\ge3\).
+- Best known results now:
+  - \(n=1,2\): yes for all \(p\) and all \(K\).
+  - \(n\ge3\), balls: yes for \(1<p<p_1(n)\), where \(p_1(n)\) solves \(1+\frac1{(p-1)B(n)}=2^{np}\). Here \(B(n)\) is the Besicovitch constant of P107, so \(p_1(n)-1\) is exponentially small. No for \(p\ge n/(n-2)\); unknown for \(p_1(n)\le p<n/(n-2)\).
+  - \(n\ge3\), generic \(K\): unknown between \(p_1\) and \(q_0(K)\).
+- Searches done:
+  - OpenAlex: citing P107 (5), Zbarsky (2), Paata Ivanisvili–Zbarsky (3), Pérez Lázaro (1); full text "Lerner's inequality" (27, mostly unrelated).
+  - arXiv: `centered maximal operator lower bounds` (22), `maximal operator fixed points` (295, noise).
+  - zbMATH: `ti:centered & ti:maximal & py:2017-2026` (16), `ab:"Lerner" & ab:"lower bound" & ab:"maximal"` (2).
+  - WebSearch (centered lower bounds, Korry fixed points).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=near the endpoint the extremal candidates are truncated Newtonian potentials, so one needs a quantitative "almost superharmonic implies \(|x|^{2-n}\) tails" statement with a power-type (not logarithmic) gain;
+  suggested angle=for balls and \(n=3\), show \(\|M_0f-f\|_p\gtrsim\|f\|_p\) by comparing \(f\) with its least superharmonic majorant (Riesz decomposition). The tail \(|x|^{2-n}\notin L^p\) gives a power gap for \(p<n/(n-2)\).
+
+### P089-Q2 / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
+- Statement: is \(\inf_{0\le f\ne0}\|M_{\mathcal Q}f\|_p^p/\|f\|_p^p=p/(p-1)\)? Here \(\mathcal Q\) is the family of all intervals on \(\mathbb R\), or, in \(\mathbb R^n\), of all parallelepipeds with sides parallel to \(n\) fixed independent vectors (the strong maximal function after a linear change of variables).
+- How each formulation differs: P089-Q2 (2013 poster) asks it first for the real line and then "the same question in the case of parallelepipeds". P107-Q2 (IMRN 2017) asks it for parallelepipeds in \(\mathbb R^n\), with \(n=1\) as the special case. The mathematical content is identical.
+- Status: STILL OPEN in the literature for all n (our unpublished argument for n=1 is recorded as project progress, audit pending: targets/mini-observations O3; n ≥ 2 open).
+- Evidence:
+  - Lower bound \(p/(p-1)\): Lerner (J. Anal. Math. 112 (2010)) for \(n=1\); P107 Corollary 1 (Paata Ivanisvili–Jaye–Nazarov, IMRN 2017 no. 8, 2464–2479, arXiv:1602.05895, doi 10.1093/imrn/rnw106) for parallelepipeds.
+  - No paper after 2016 addresses sharpness; the citing works and searches below found nothing.
+  - Proof of sharpness for \(n=1\) (this check):
+    - Construction:
+      - Fix \(N\ge2\), \(m\ge1\), \(K\ge1\). Let \(E\) be the hierarchical set in which every level-\(k\) cluster (\(k<K\)) of length \(\ell_k\) consists of \(N\) level-\((k+1)\) clusters separated by gaps of length \(\ell_{k+1}/m\). Level-\(K\) clusters are intervals, so \(\ell_k=(N+(N-1)/m)\ell_{k+1}\).
+      - Let \(D_k=|E\cap C|/|C|\) for a level-\(k\) cluster \(C\). Then \(D_K=1\), \(D_0=(1+\frac{N-1}{Nm})^{-K}\), and \(D_k\) increases in \(k\). Put \(\rho=m/(m+1)\).
+    - Covering step: on \(\mathbb R\), \(M=\max(M_L,M_R)\). If \(s<\rho D_{k+1}\), every level-\(k\) cluster lies, up to a null set, in both \(\{M_R1_E>s\}\) and \(\{M_L1_E>s\}\). Indeed, a point in a level-\(j\) gap (\(j\ge k+1\)) sees an adjacent level-\(j\) cluster on each side with average at least \(\rho D_j\ge\rho D_{k+1}\).
+    - Level-set bound: the rising-sun lemma gives \(|\{M_{R}1_E>s\}|\le|E|/s\), and likewise for \(M_L\). Inclusion–exclusion then gives \(|\{M1_E>s\}|\le2|E|/s-|E|/D_k\). So \(s|\{M1_E>s\}|/|E|\le2-s/D_k\le2-\rho\) for \(s\in[\rho D_k,\rho D_{k+1})\) (with \(\rho D_{K+1}:=1\)), and \(\le2\) for \(s<\rho D_0\).
+    - Integration: \(\|M1_E\|_p^p/|E|\le\frac p{p-1}\big[2(\rho D_0)^{p-1}+(2-\rho)(1-(\rho D_0)^{p-1})\big]\). This tends to \(p/(p-1)\) as \(m\to\infty\) and \(K/m\to\infty\).
+    - Numerical cross-check with exact level-set computations: the level-set bound had no violations (e.g. \(N=2,m=9,K=12\)). Full ratios for moderate parameters are consistent with the bound: 1.140 for \(p=10\) (target 1.111), 1.322 for \(p=5\) (1.25), 1.690 for \(p=3\) (1.5).
+  - Case \(n\ge2\):
+    - The fiberwise lower bound \(p/(p-1)\) holds.
+    - For products, \(M_S(f_1\otimes f_2)=Mf_1\otimes Mf_2\), so products of the one-dimensional near-extremizers give \((p/(p-1))^n\).
+    - For product functions the ratio is exactly the product of the one-dimensional ratios, and their level sets carry a factor \(\log(1/s)^{n-1}\). So products cannot go below \((p/(p-1))^n\), and no non-product example doing better is known.
+- Most recent confirmation of openness: P107 (2017): "We wonder if the constant \(\bigl(\frac{p}{p-1}\bigl)^{1/p}\) is the best possible in Corollary 1 … We think that the argument presented in [ler] … does not extend to high dimensions \(n>1\)." No later statement was found. The 5 works citing P107 (Pérez Lázaro, Zbarsky, Paata Ivanisvili–Zbarsky, Lerner 2026, arXiv:1706.07539) do not address it.
+- Best known results now:
+  - \(n=1\): the infimum equals \(p/(p-1)\) (this check).
+  - \(n\ge2\) (rectangles): \(p/(p-1)\le\inf\|M_Sf\|_p^p/\|f\|_p^p\le(p/(p-1))^n\).
+- Searches done:
+  - OpenAlex: citing P107 (5) and P089 (0); full text "lower bounds" + "uncentered maximal" (2017–2026, 21).
+  - arXiv: `uncentered maximal function lower bounds` (3), `Lerner maximal lower bound` (2).
+  - zbMATH: `ti:maximal & ti:"lower bounds" & py:2017-2026` (21).
+  - WebSearch: the "(p/(p-1))" sharp-constant query (5; nothing relevant).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for writing up and checking \(n=1\), medium for \(n=2\); key difficulty=for rectangles the level sets of \(M_S\) carry \(\log(1/s)\) factors for product-like sets, so one needs non-product sets whose strong maximal function behaves like a one-parameter operator, or a genuinely two-dimensional improvement of the lower bound;
+  suggested angle=compute \(\|M_S1_E\|_p^p/|E|\) exactly for unions of axis-parallel rectangles arranged hierarchically in both directions ("staircase" Cantor sets). In parallel, try a two-parameter rising-sun or Bellman argument for a bound \(A^p\ge(p/(p-1))^{1+\delta}\).
+
 ### P090-Q1: Range of Gaussian Taylor series in the critical regime (Question 1.4)
 - Statement: If $a_k$ "decays regularly" with $\sum|a_k|^2<\infty$ and $\sum|a_k|/\sqrt k=\infty$, is $F(\mathbb D)=\mathbb C$ a.s. for $F=\sum\xi_ka_kz^k$ with i.i.d. standard complex Gaussian $\xi_k$?
 - Status: UNCLEAR. The claimed solution is in an unrefereed preprint, and "decaying regularly" is vague.
@@ -3435,6 +3522,72 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 - Searches done: OpenAlex citing P097 (11+4); WebSearch (Cauchy transform vanishing on support / principal value / finite measure); 2026-12-06.
 - Attack assessment: precision=vague as a classification, precise for the positive-measure sub-question; tractability=low; key difficulty=no growth control; suggested angle=positive measures without growth, via Tolsa's Cotlar-type inequality.
 
+### P099-Q1 / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)?
+- Statement: with \(\varphi_T(Q)=\sup_{[w]_{A_1}\le Q}\|T\|_{L^1(w)\to L^{1,\infty}(w)}\) and the upper bound \(\varphi_T(Q)\lesssim Q\log(e+Q)\) (Lerner–Ombrosi–Pérez, Math. Res. Lett. 16 (2009)), is \(\varphi_T(Q)\gtrsim Q\log(e+Q)\)? Here \(T\) is the Hilbert transform or a dyadic martingale transform with dyadic \(A_1\). Equivalently, what is the sharp power \(\alpha\) in \(C(Q)\asymp Q\log^\alpha Q\)?
+- How each formulation differs:
+  - P099-Q1 (2015) asks about both the Hilbert transform and the martingale transform with \(\varepsilon_J=\pm1\).
+  - P109-Q1 (2018) asks for the sharp power of \(\log Q\) for the dyadic constant \(C(Q)\), with the supremum over \(|\varepsilon_J|\le1\). That supremum contains the \(\pm1\) case, so lower bounds transfer.
+  - The upper bound \(cQ\log Q\) holds in both settings (P109 Theorem 1.2).
+- Status: SOLVED (\(\alpha=1\) in both settings).
+- Evidence:
+  - Hilbert transform: Lerner–Nazarov–Ombrosi (= P119), "On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture", Anal. PDE 13 (2020) 1939–1954, arXiv:1710.07700, doi 10.2140/apde.2020.13.1939. Theorem: "There exists \(c'>0\) such that for all \(t\ge1\), \(\varphi_H(t)\ge c't\log(e+t)\)".
+  - Martingale transforms: Osękowski, "Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture", Math. Z. 298 (2021) 1727–1734, doi 10.1007/s00209-020-02656-9.
+    - Theorem 1.1 assumes that \(w\{x\in[0,1):T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w\) holds for a nondecreasing \(\varphi\), for every sign sequence \(\varepsilon\in\{-1,1\}\), and for all \(f\) and dyadic \(A_1\) weights \(w\), with \([w]_{A_1}=\|M_dw/w\|_\infty\).
+    - Under that assumption, \(\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432\).
+    - The normalization is the same as P109's (1.1) with \(I=[0,1)\), \(\lambda=1\).
+  - Also: Paata Ivanisvili–Volberg, "Martingale transform and square function: some weak and restricted weak sharp weighted estimates", arXiv:1711.10578 (2017; unrefereed, no journal reference). Theorem 3.2 gives \(c[w]_{A_1^d}\log[w]_{A_1^d}\) for martingale transforms, following P119.
+- Most recent confirmation of openness: not applicable (closed). Osękowski, arXiv:2609.14430 (2026), on the Lerner–Ombrosi–Pérez bound: "Furthermore, it turns out that the \(L\log L\) dependence on the \(A_1\) characteristic in (sss) is optimal (cf. [LNO])."
+- Best known results now: \(\varphi_H(Q)\asymp Q\log(e+Q)\) and \(C(Q)\asymp Q\log(e+Q)\). The best explicit constant in the dyadic lower bound is \(1/432\) (Osękowski).
+- Searches done:
+  - OpenAlex: citing P099 (25), P109 (19), P119 (33); full text "weak Muckenhoupt-Wheeden conjecture" (32).
+  - arXiv: `weak Muckenhoupt Wheeden` (8), `"weak Muckenhoupt-Wheeden"` (1).
+  - zbMATH: `ti:"Muckenhoupt-Wheeden" & py:2018-2026` (7).
+  - WebSearch (Osękowski explicit counterexamples).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (closed); key difficulty=none left; suggested angle=none (at most, optimize the constant \(1/432\)).
+
+### P099-Q2: does allowing multipliers \(|\varepsilon_J|\le1\) instead of \(\pm1\) change the weighted weak-type norm?
+- Statement: for each \(Q\), is \(\sup_{|\varepsilon_J|\le1}\) of the weighted weak-type constant over \([w]_{A_1}\le Q\) equal to the supremum over \(\varepsilon_J\in\{-1,1\}\)?
+- Status: PARTIALLY SOLVED (equal up to an absolute factor, both \(\asymp Q\log Q\); exact equality known only without weights).
+- Evidence:
+  - P109 §2.6 (Stein–Weiss lemma, valid for any measure): the \([-1,1]\) supremum is at most an absolute constant, \(2(2+\log2\cdot\sum_kk2^{-k})\), times the \(\pm1\) supremum. Both are \(\asymp Q\log Q\) (previous block).
+  - Exact equality in the unweighted case:
+    - P109 Corollary 2.7 ("the fact of this coincidence is absolutely not evident").
+    - Reznikov–Volberg, "The weak type estimates of two different martingale transforms coincide", Trends in Mathematics (2019) 259–274, doi 10.1007/978-3-030-14640-5_11.
+  - The motivation in P099 (turning the \(2/7\) exponent into an unconditional \(\pm1\) statement) is moot now that \(\alpha=1\) is known for \(\pm1\).
+- Most recent confirmation of openness: none. No paper after 2019 addresses exact equality with weights.
+- Best known results now: comparability with an absolute constant; exact equality for Lebesgue measure.
+- Searches done:
+  - OpenAlex: citing P099 (25) and P109 (19).
+  - WebSearch "Reznikov Volberg weak type estimates of two different martingale transforms coincide".
+  - zbMATH: `ti:"weak weighted" & ti:martingale` (1).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise (exact equality); tractability in a 2-day intense effort=low; key difficulty=the weak-type quantity is not convex in \(\varepsilon\), and the unweighted proof uses the exact Bellman function, which is unknown with weights (P109-Q2);
+  suggested angle=low priority, since the growth question is settled.
+
+### P099-Q3 / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
+- Statement:
+  - P099-Q3: find a function \(B(F,f,\lambda,w,m)\) on the natural domain with the bi-concavity and obstacle properties of P099 §4, of size \(\lesssim Q\log Q\cdot F/\lambda\). This would be a Bellman-function proof of the sharp upper bound.
+  - P109-Q2: determine the exact five-variable Bellman function \(\mathbf B_Q(x_1,\dots,x_5)=\sup\frac1{|I|}w\{\psi\ge0\}\) by solving the associated Monge–Ampère boundary-value problem.
+- How each formulation differs: P099-Q3 asks for any supersolution of the sharp size, i.e. a Bellman proof of the Lerner–Ombrosi–Pérez bound. P109-Q2 asks for the exact function, which would also give exact constants, and hence P099-Q2 with weights.
+- Status: STILL OPEN.
+- Evidence:
+  - No construction of either object was found. The upper bound \(Q\log Q\) is known only via Lerner–Ombrosi–Pérez-type and sparse arguments.
+  - Related Bellman-function works with different targets:
+    - Osękowski, "A weighted weak-type bound for Haar multipliers", Proc. Roy. Soc. Edinburgh A 148 (2018) 643–658, doi 10.1017/s0308210517000415. This treats the dual Fefferman–Stein-type problem \(w(|T_\varepsilon f|\ge\lambda)\lesssim\lambda^{-1}\int|f|M_rw\), via a Bellman function plus extrapolation.
+    - Holmes Fay–Rey–Škreb, "Sharp restricted weak-type estimates for sparse operators", J. Funct. Anal. (2025), doi 10.1016/j.jfa.2025.110854, arXiv:2403.06751.
+    - Holmes Fay–Pence–Small–Zhou, "The Bellman function for level sets of sparse operators", IMRN (2026), doi 10.1093/imrn/rnag044, arXiv:2506.12315. This is unweighted.
+    - Vasyunin–Volberg, "The Bellman function technique in harmonic analysis" (book, 2020), doi 10.1017/9781108764469.
+- Most recent confirmation of openness: no 2023–2026 statement found. The latest is the source, P109 (Anal. PDE 2018): "for now this task is too difficult for us".
+- Best known results now: \(C(Q)\asymp Q\log Q\) by non-Bellman methods; the seven structural properties of \(\mathbf B_Q\) listed in P109 §3.1.
+- Searches done:
+  - OpenAlex: citing P099 (25), P109 (19); full text "weighted weak type" + "martingale transform" + "Bellman" (2019–2026, 8).
+  - arXiv: `Bellman function weak type A_1 weight martingale` (0), `Monge-Ampere Bellman weighted martingale transform` (0), `Muckenhoupt-Wheeden Bellman` (2).
+  - WebSearch "Bellman function proof weighted weak type (1,1) martingale transform A_1 …" and the Osękowski 2017/2018 queries.
+  - All on 2026-12-06.
+- Attack assessment: precision=semi (P109-Q2 is well defined but "solve" is open-ended); P099-Q3=vague; tractability in a 2-day intense effort=low; key difficulty=five variables, a non-standard splitting concavity and an obstacle condition, with no known exact solution even for simpler weighted weak-type problems;
+  suggested angle=build an explicit supersolution of size \(Q\log Q\) by turning the sparse proof into a Bellman function. Start from the sparse level-set Bellman functions of Holmes Fay et al. and add the weight variables \((w,m)\).
+
 ### P100-Q1: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
 - Statement: For a stationary Gaussian $F$ on $\mathbb R^m$ satisfying $(\rho1)$–$(\rho4)$, with $G_0$ the nodal domain containing $0$: is $\mathbb P\{\operatorname{vol}(G_0)<\infty\}=1$, and what are the tails of $\mathbb P\{\operatorname{vol}(G_0)>t\}$?
 - Status: PARTIALLY SOLVED
@@ -3521,6 +3674,28 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
   - Source greps of arXiv:1808.08566, 2402.09853, 2608.16731.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the residual (sharp $N$-dependence); key difficulty=the residual needs a quantitative version of the referee's construction; suggested angle=reconstruct the counterexample via the cataloguer's reduction, $\sum_k\|(g_k(A_1)-g_k(A_2))w_k\|^2$ with arbitrary 1-Lipschitz $g_k$, and test whether $\sqrt{\log N}$ or $\log N$ growth is attainable.
 
+### P103-Q1: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
+- Statement: methodological question from the Lerner–Nazarov lecture notes: which properties of a Calderón–Zygmund operator \(T\) (cancellation, sharp weighted constants, two-weight boundedness, endpoint behaviour) are not captured by pointwise or form domination \(|Tf|\lesssim\sum\mathcal A_{\mathcal S}|f|\)?
+- Status: UNCLEAR (programmatic; there are many partial answers but no precise target).
+- Evidence (partial answers):
+  - Two-weight boundedness is lost:
+    - Reguera–Scurry, "On joint estimates for maximal functions and singular integrals in weighted spaces", Proc. AMS 141 (2013) 1705–1717, arXiv:1109.2027. Theorem 1.9 gives measures for which \(H\) is bounded but \(M\) is not. Since sparse operators dominate \(M\), they are not uniformly bounded there either, so sparse domination cannot detect the boundedness of \(H\).
+    - Hoang–Moen, "Muckenhoupt–Wheeden conjectures for sparse operators", arXiv:1609.03889. There, \(M\) is bounded in both directions but a sparse operator is unbounded, and the sparse weak endpoint fails.
+  - Cancellation (Hardy spaces) is lost by positive forms. Conde-Alonso–Lorist–Rey, "Cancellative sparse domination", arXiv:2603.08446 (2026 preprint), introduce cancellative sparse forms to recover \(H^p\)/\(H^1\) information.
+  - Matrix weights, where a loss is now quantified:
+    - Domelevo–Petermichl, "A surprising bound for the \(2\times2\) matrix weighted martingale multiplier", arXiv:2611.29784 (2026 preprint). For \(2\times2\) weights the martingale multiplier norm is \(\le CQ\sqrt{1+\log Q}\), and this is attained.
+    - The convex-body sparse bound is \(Q^{3/2}\), and sparse-type operators attain it (Treil–Volberg 2025; DPTV). So the domination loses about \(Q^{1/2}/\sqrt{\log Q}\) for \(d=2\), while for \(d\ge3\) the growth \(Q^{3/2}\) is reported as attained.
+  - No loss in the one-weight scalar sharp-constant problems (the \(A_2\) theorem, and weak \(A_1\) with \(Q\log Q\) for both \(H\) and sparse operators), or for the matrix Hilbert transform (\(3/2\) for both).
+  - Lerner–Lorist–Ombrosi, "Operator-free sparse domination" (Forum Math. Sigma 2022), characterize when pointwise sparse domination holds.
+- Most recent confirmation of openness: not applicable (no precise statement). Duarte's survey (Expo. Math. 2024) and Conde-Alonso–Lorist–Rey (2026) treat cancellation as the main thing positive sparse domination misses.
+- Best known results now: as listed.
+- Searches done:
+  - OpenAlex: citing P103 (288 total); keyword-filtered subsets: full text "sparse operators" + "information" (2020–2026, 26), titles sharp|sparse (2023–2026, 49).
+  - WebSearch "Reguera Scurry joint estimates …".
+  - arXiv abstract pages: 1609.03889, 2603.08446, 2611.29784.
+  - All on 2026-12-06.
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=n/a; key difficulty=no precise question; suggested angle=if a concrete sub-question is wanted: find the sharp \(L^2(W)\) growth for \(2\times2\) weights for a cancellative Haar shift of complexity 1. That is between \(Q\sqrt{\log Q}\) (Domelevo–Petermichl) and \(Q^{3/2}\) (DPTV for a sparse paraproduct).
+
 ### P104-Q3: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
 - Statement: for \(d\ge3\), \(1<s<d-1\) and a nonzero \(\Lambda\)-nice reflectionless measure \(\mu\) for \(R^s\), is \(\mu(B(0,R))\ge R^{s/2+\varepsilon}\) for some \(\varepsilon>0\) and all large \(R\)? Ideally \(\mu(B(0,R))\gtrsim R^s\).
 - Status: STILL OPEN.
@@ -3532,6 +3707,31 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 - Best known results now: no power lower bound valid for all large \(R\) is known.
 - Searches done: OpenAlex citing P104 (15); WebSearch "reflectionless measure s-Riesz transform growth at infinity mu(B(0,R)) R^{s/2} lower bound Jaye Nazarov" (5 results, all JN papers); 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=large-scale cancellation for measures whose mass is sparse at large scales; suggested angle=make the Lemma 10.1 argument quantitative (test the reflectionless identity with \(\psi(\cdot/R)\) along doubling radii) and see what growth exponent it forces.
+
+### P107-Q1: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
+- Statement: for the almost-centered operators \(M_\lambda\) over dilates of a symmetric convex body \(K\subset\mathbb R^n\), find the order of the best \(\varepsilon(n,p,\lambda)\) in \(\|M_\lambda f\|_p\ge(1+\varepsilon)\|f\|_p\). There are two parts: (a) as \(n\to\infty\), e.g. \(\lambda=1\) with balls or cubes; (b) as \(\lambda\to0\).
+- Status: STILL OPEN.
+- Evidence:
+  - P107: \(A(n,p,1)=(1+\frac1{(p-1)B(n)})^{1/p}\), with \(B(n)\) the Besicovitch overlap constant (exponential in \(n\)). The dependence on \(\lambda\) is only qualitative (compactness).
+  - Later works only re-use Besicovitch-type constants:
+    - Pan–Dong, "Lower bounds for uncentered maximal functions on metric measure space", arXiv:2210.00526. These are uniform lower bounds on spaces with the Besicovitch covering property.
+    - Lerner, "On an improved restricted reverse weak-type bound for the maximal operator", Bull. LMS 58 (2026), doi 10.1112/blms.70419, arXiv:2601.19272. This bounds a related quantity, \(C_n(\lambda)\ge1+(1-\lambda)/(B_n\lambda)\), and states that its proof follows the method of P107.
+  - Case \(n=1,2\): \(\varepsilon(n,p,\lambda)\) is bounded below uniformly in \(\lambda\), since \(M_\lambda\ge M_0\) and Zbarsky's centered result applies.
+  - Balls, \(n\ge3\), \(p\ge n/(n-2)\) (observation of this check): \(\varepsilon(n,p,\lambda)\le(1+\lambda)^n-1\).
+    - Pointwise \(M_\lambda f\le(1+\lambda)^nM_0f\), because a ball \(B(c,r)\) with \(|x-c|\le\lambda r\) lies in \(B(x,(1+\lambda)r)\).
+    - In this range \(\inf\|M_0f\|_p/\|f\|_p=1\) (fixed points for \(p>n/(n-2)\); the endpoint by P089-Q1 above).
+  - Case \(n\ge3\), \(p_1(n)\le p<n/(n-2)\): tied to P089-Q1.
+  - Parallelepipeds have the dimension-free bound \((p/(p-1))^{1/p}\); this does not transfer to cubes or balls.
+- Most recent confirmation of openness: no explicit later statement. Lerner (BLMS 2026) still obtains constants through the Besicovitch constant: "Observe that the constant \(B_n\) in Lemma … comes from the Besicovitch covering theorem." No dimension-free lower bound for the ball or cube maximal operator was found.
+- Best known results now: \(\varepsilon(n,p,1)\ge(1+\frac1{(p-1)B(n)})^{1/p}-1\approx\frac1{p(p-1)B(n)}\), which is exponentially small in \(n\). No test functions are known with ratio tending to 1 as \(n\to\infty\).
+  - As \(\lambda\to0\): the upper bound \(\varepsilon\le(1+\lambda)^n-1=O(n\lambda)\) holds for balls when \(n\ge3\), \(p\ge n/(n-2)\). There is no quantitative lower bound (P107's is qualitative).
+- Searches done:
+  - OpenAlex: citing P107 (5); full text "lower bounds" + "uncentered maximal" (21).
+  - arXiv: `uncentered maximal function lower bounds` (3).
+  - zbMATH: `ti:maximal & ti:"lower bounds" & py:2017-2026` (21).
+  - All on 2026-12-06.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=every known lower-bound proof goes through a covering lemma with exponential overlap, while known dimension-free maximal estimates are upper bounds;
+  suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
 
 ### P108-Q2: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
 - Statement: for \(s\notin\mathbb Z\) and non-atomic \(\mu\), suppose every operator with kernel \(\Omega(x/|x|)|x|^{-s}\) (\(\Omega\) odd, \(\|\Omega\|_{C^1}\le1\)) is uniformly \(L^2(\mu)\)-bounded. Does \(\mathcal W_2(\mu,Q)\le C\mu(Q)\) follow? Only \(s\in(1,d-1)\), \(d\ge3\), is open.
@@ -3637,6 +3837,73 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
   - WebSearch `function supported on set of finite measure spectrum "uniform density" zero Nazarov Olevskii open question solved` (5): no resolution.
   - MathOverflow via WebSearch: nothing.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium–low; key difficulty=the Nazarov–Olevskii iteration F_n = F_{n−1} + F_{n−1}(1−F_{n−1}) cos(k_n t) doubles spectral intervals, and a negative answer would need an uncertainty principle for thick sets ℝ∖Q with S unbounded (no Logvinenko–Sereda-type inequality is available for such S); suggested angle=for a positive answer, replace cos(k_n t) by sparse multi-frequency (Riesz-product-like) modulations whose spectra are spread at all scales; for a negative answer, use uniform density to manufacture "almost periodic" gaps of S and adapt Amit–Olevskii.
+
+### P114-Q1: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
+- Statement: is \(\|T\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}\) for the Hilbert transform (and other CZOs) and \(d\times d\) matrix weights \(W\), \(d\ge2\)?
+- Status: SOLVED (negative; the sharp exponent is \(3/2\)).
+- Evidence:
+  - Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found).
+    - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\).
+    - Lower bounds are also proved for a sparse paraproduct, the Haar shift and the dyadic Hilbert transform.
+    - This matches the upper bound \(Q^{3/2}\) of P114 for all CZOs.
+  - Follow-ups:
+    - Petermichl, "The matrix \(\mathbf A_2\) conjecture", 9ECM (2026), doi 10.4171/9ecm/29 (survey).
+    - Domelevo–Kakaroumpas–Petermichl–Treil–Volberg, arXiv:2605.19637: Poisson \(\mathbf A_2\) characteristic, where \(3/2\) persists.
+    - Jiao–Quan–Wu–Xie, "On the matrix \(A_p\) conjecture", arXiv:2609.14584: Hilbert transform lower bound \(t^{1+1/(p(p-1))}\) for all \(p\), sharp with Cruz-Uribe–Isralowitz–Moen. Seen only as cited in arXiv:2609.33560.
+    - Bu–Yang–Yuan, arXiv:2609.33560: all non-degenerate convolution CZOs; and arXiv:2611.22671: weak type.
+    - Cen–Lu, arXiv:2611.39524: Christ–Goldberg maximal operator.
+- Most recent confirmation of openness: not applicable (closed).
+- Best known results now: \(\|T\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{3/2}\) for all CZOs (P114), sharp for \(H\) and for non-degenerate convolution CZOs.
+- Searches done:
+  - OpenAlex: citing P114 (95; 14 filtered 2024–2026 titles read), citing DPTV (49).
+  - arXiv: `matrix A_2 conjecture` (26).
+  - zbMATH: `ti:"matrix" & ti:"A_2" & py:2024-2026` (2), `ti:"matrix weights" & py:2024-2026` (32).
+  - WebSearch "Domelevo Petermichl Treil Volberg matrix A_2 conjecture fails published journal".
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (closed); key difficulty=none; suggested angle=none.
+
+### P114-Q2: better matrix-weighted estimates for (positive) sparse operators
+- Statement: for the Lerner sparse operator \(L_{\mathcal S}f=\sum_{Q\in\mathcal S}\langle f\rangle_Q1_Q\) acting coordinatewise on \(\mathbb C^d\)-valued functions, is \(\|L_{\mathcal S}\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{\alpha}\) for some \(\alpha<3/2\), ideally \(\alpha=1\)? The bound must be uniform over sparse families, possibly with scalar \(A_\infty\)-type refinements as in P114.
+- Status: STILL OPEN.
+- Evidence:
+  - Upper bound \(3/2\):
+    - Bickel–Wick, "A study of the matrix Carleson embedding theorem with applications to sparse operators", arXiv:1503.06493, Theorem 1.4.
+    - Isralowitz–Kwon–Pott, "Matrix weighted norm inequalities for commutators and paraproducts with matrix symbols", J. London Math. Soc. 96 (2017) 243–270, doi 10.1112/jlms.12053.
+    - P114.
+  - Linear bound for "simple" (chain-like) sparse families: P114 Lemma 5.7. Petermichl's 9ECM survey: "simple sparse operators … enjoy linear matrix weighted bounds", and DPTV "use a sparse collection that just fails to be simple and construct on top of it a dyadic sparse paraproduct". That paraproduct is cancellative, not positive.
+  - Treil–Volberg, "Matrix weights and a maximal function with exponent 3/2", Adv. Nonlinear Stud. 25 (2025) 285–297, doi 10.1515/ans-2023-0170.
+    - Theorem 2.4 is a \(cQ^{3/2}\) lower bound for the weighted sparse-type operator \(\widetilde L_{E,W}f=\sum_I\langle W^{-1}\rangle_I\langle Wf\rangle_I1_{E_I}\), not for \(L_{\mathcal S}\otimes I_d\).
+    - Cruz-Uribe's survey (arXiv:2508.13352) summarizes this as "also the best possible for sparse operators: see Treil and Volberg". That refers to \(\widetilde L_{E,W}\).
+- Most recent confirmation of openness: Treil–Volberg (2025). On \(\widetilde M_W\): "The upper bound is an open question, but we suspect that it is \(\lesssim[W]^{3/2}\)". Also: "To get the upper bound for \(\widetilde M_W\) it is sufficient to estimate the linear operators \(\widetilde L_{E,W}\), which, unfortunately, we are not able to do at the moment." No 2024–2026 paper gives a lower bound \(>Q\) or an upper bound \(<Q^{3/2}\) for \(L_{\mathcal S}\otimes I_d\).
+- Best known results now: \(Q\lesssim\sup_{\mathcal S}\|L_{\mathcal S}\|_{L^2(W)}\lesssim Q^{3/2}\). The upper bound is linear for simple sparse families.
+- Searches done:
+  - OpenAlex: full text "sparse operator" + "matrix weight" + "lower bound" (2024–2026, 10); citing P114 (95, filtered).
+  - arXiv: `"maximal function with exponent"` (0), `Treil Volberg matrix weights maximal function exponent 3/2` (0).
+  - WebSearch on Treil–Volberg and on positive sparse operators with matrix weights.
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=positivity of \(L_{\mathcal S}\) does not reduce the matrix problem to a scalar one, and both known \(Q^{3/2}\) examples use either cancellation (DPTV) or weighted averaging (Treil–Volberg);
+  suggested angle=numerically evaluate \(\|L_{\mathcal S}\otimes I_2\|_{L^2(W)}\) on the DPTV and Treil–Volberg \(2\times2\) weights, with their sparse families, as \(Q\) grows. If the growth is \(Q^{3/2}\), extract a proof; if it is about \(Q\), look for a stopping-time argument beyond simple families.
+
+### P114-Q3: does scalar sparse domination imply convex body domination?
+- Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
+- Status: PARTIALLY SOLVED (form version proved in an unrefereed 2026 preprint; pointwise version and optimal constants open).
+- Evidence:
+  - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
+    - Theorem A: for \(1\le r,s<\infty\) with \(1/r+1/s>1\), an \((r,s)\)-sparse form bound for \(T\) with constant \(C_{\mathrm{Sp}}\) implies an \((r,s)\)-convex-body sparse form bound for the \(\mathbb C^n\)-valued extension, with constant \(\lesssim n^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}\) and a \(1/(2\cdot3^d)\)-sparse family (\(d\) is the ambient dimension, \(\eta\) the sparseness of the scalar bound). Dyadic versions are Theorems 2.6 and 2.8.
+    - Quote: "It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] … In this paper we provide a proof of the full general statement." Here [35] is P114.
+  - Hytönen, "Some remarks on convex body domination", J. Math. Anal. Appl. 529 (2024) 127565, doi 10.1016/j.jmaa.2023.127565, arXiv:2301.00617: localized sparse estimates imply convex body domination (Corollary 5.4), with an \(n^{3/2}\)-type loss.
+- Most recent confirmation of openness: Laukkarinen–Lorist treat the form version as the conjecture; a pointwise-to-pointwise statement is not claimed.
+- Best known results now:
+  - Form version: constant \(n^{1+1/r+1/s}\), which is \(n^3\) for \((1,1)\) forms.
+  - Pointwise version: only under Hytönen's localized hypotheses.
+- Searches done:
+  - arXiv: `convex body domination` (37).
+  - zbMATH: `ti:"convex body" & py:2023-2026` (41), `ti:sparse & ti:"convex body"` (2).
+  - OpenAlex: citing P114 (95, filtered).
+  - WebSearch "Laukkarinen Lorist Sparse domination implies convex body domination".
+  - All on 2026-12-06.
+- Attack assessment: precision=semi (pointwise versus form, and constants); tractability in a 2-day intense effort=medium; key difficulty=pointwise convex-body domination needs one sparse family serving all directions of \(\mathbb C^n\) at once;
+  suggested angle=test whether operator-free sparse domination (Lerner–Lorist–Ombrosi: pointwise sparse domination via the grand maximal truncation operator) passes to \(\mathbb C^n\)-valued functions with John-ellipsoid averaging. Also check whether the power of \(n\) in Theorem A can be lowered to \(n^{1/2}\).
 
 ### P116-Q1: Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)
 - Statement: For a convex body K ⊂ R^n with centroid at 0, a k-dimensional subspace E, and θ ∈ E ∩ S^{n−1}, find the sharp c(n,k) with vol_k(K ∩ E ∩ {⟨x,θ⟩ ≥ 0}) ≥ c(n,k)·vol_k(K ∩ E).
@@ -4099,6 +4366,48 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
   - WebSearch "existence of large-amplitude Boltzmann shock profiles structure problem open 2026": 5 links; open, with only small-amplitude results.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=global analysis far from the fluid regime (no small parameter); suggested angle=none for a 2-day effort.
 
+### P135-Q1: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
+- Statement: \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\int f=0,\ \|Sf\|_\infty\le1\}\) for dyadic Haar sums on \([0,1]\) is the least supersolution of \(B(x)\ge\frac12[B(\frac{x+\tau}{\sqrt{1-\tau^2}})+B(\frac{x-\tau}{\sqrt{1-\tau^2}})]\) with \(B=1\) on \((-\infty,0]\). Find \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\), where \(\Phi(x)=\int_x^\infty e^{-y^2/2}dy\).
+- Status: STILL OPEN.
+- Evidence:
+  - No work cites P135 (OpenAlex 0).
+  - Nearby results solve different problems:
+    - Stolyarov–Vasyunin–Zatitskiy–Zlotnikov, "Sharp moment estimates for martingales with uniformly bounded square functions", Math. Z. 302 (2022) 181–217, arXiv:2102.11568. This covers general (continuous-type) filtrations and sharp exponential and moment constants, not the dyadic tail.
+    - Karagulyan, "On the best constants in Khintchine type inequalities for martingales", Proc. AMS 154 (2026) 267–281, arXiv:2401.16153: moments.
+    - Wu, "From Hoeffding's inequality to Chang–Wilson–Wolff theorem—a unified approach", J. Geom. Anal. 35 (2025) 261, doi 10.1007/s12220-025-02097-y.
+    - Li–Pipher–Wu, arXiv:2611.39239, and Han–Li–Wick–Wu, arXiv:2611.39778: multi-parameter and flag square functions, with non-sharp constants.
+  - Numerics in this check (non-rigorous, method in the shared log):
+    - \(c\approx1.286\); the values were 1.2839, then 1.2859, as the grid step went from \(\sqrt3/1200\) to \(\sqrt3/4800\).
+    - The result is insensitive to the \(\tau\)-cutoff at the finer grid.
+    - Also \(\mathbb B(\sqrt3)\approx0.1342\) and \(\mathbb B(1)=0.5000\). \(\mathbb B/\Phi\) rises from 1.2571 at \(x=1\) to 1.2717 at \(1.25\) and 1.2855 at \(1.5\).
+- Most recent confirmation of openness: P135 (SPMJ 33 (2022), arXiv:2204.01336): "There exists a positive constant \(c\) (whose exact value remains unknown to us) such that \(\mathbb B(x)=c\Phi(x)\) for all \(x\ge\sqrt 3\)". There is no later mention, since P135 has no citing works.
+- Best known results now: rigorous bounds \(1/(2\Phi(1))\approx1.2573\le c\le\frac14/\Phi(\sqrt3)\approx2.3956\). These follow from \(\mathbb B(1)=1/2\), the monotonicity of \(\mathbb B/\Phi\), and \(\mathbb B\le1/(1+x^2)\).
+- Searches done:
+  - OpenAlex: citing P135 (0); full text "Chang-Wilson-Wolff" + "Bellman" (2022–2026, 2), "dyadic suspension bridge" (1).
+  - arXiv: `"Chang-Wilson-Wolff"` (10).
+  - zbMATH: `ti:Chang-Wilson-Wolff` (4).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for rigorous digits, low for a closed form; key difficulty=a rigorous upper bound needs an explicit global supersolution verified for all \(\tau\in(-1,1)\), including the small-\(\tau\) regime near \(\sqrt3\);
+  suggested angle=computer-assisted two-sided bounds.
+  - Lower bound: monotone step-function iteration rounded downward, which corresponds to explicit Haar sums.
+  - Upper bound: a numerical supersolution glued to \(c'\Phi\) beyond \(\sqrt3\), checked with interval arithmetic. The target is something like \(1.28\le c\le1.29\).
+
+### P135-Q2: what is \(\mathbb B\) on \((1,\sqrt3)\)?
+- Statement: with \(\mathbb B\) as in P135-Q1, describe \(\mathbb B\) on \((1,\sqrt3)\): give a formula, or say which splittings \(\tau\) are extremal. It is known exactly on \((-\infty,1]\) (\(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\)) and up to the factor \(c\) on \([\sqrt3,\infty)\).
+- Status: STILL OPEN.
+- Evidence:
+  - No work cites P135.
+  - Coarse numerics in this check (grid step \(\sqrt3/1200\), tentative):
+    - At most points of \((1,\sqrt3)\) the maximum in the Bellman inequality is attained at the smallest \(\tau\) on the grid. That is the local regime, where the inequality reduces to \(B''+xB'\le0\), the equation solved by \(\Phi\).
+    - At some points a long jump is also nearly active, e.g. \(x\approx1.4\) with \(\tau\approx0.60\), linking \(x\) to \(\approx1.0\) and \(\approx2.5\).
+    - At \(x=1\) the extremal move is \(\tau\to1\), giving \(\mathbb B(1)=\frac12[\mathbb B(0)+\mathbb B(\infty)]\).
+    - Since \(\mathbb B(1)=1/2<c\,\Phi(1)\), \(\mathbb B\) cannot equal \(c\Phi\) near 1. So the transition must mix local (\(\Phi\)-harmonic) pieces with long jumps.
+- Most recent confirmation of openness: P135 (2022): "do not have any clear idea about what \(\mathbb B\) may be between \(1\) and \(\sqrt 3\)."
+- Best known results now: \(\mathbb B\circ\Phi^{-1}\) is concave, \(\mathbb B/\Phi\) is nondecreasing, \(\mathbb B\le1/(1+x^2)\), and the endpoint values \(\mathbb B(1)=1/2\), \(\mathbb B(\sqrt3)=c\Phi(\sqrt3)\).
+- Searches done: as for P135-Q1; 2026-12-06.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);
+  suggested angle=solve the fixed-point problem on a fine non-uniform grid. Record the active set of \(\tau\) at each \(x\), then fit piecewise \(\alpha_i\Phi+\beta_i\) on the local-regime intervals, with matching conditions at the long-jump points.
+
 ### P137-Q3: Gardner's Problem 7.6 (existence): constant perimeters of central sections
 - Statement: Is there an origin-symmetric convex body K ⊂ R³, not a ball, all of whose central planar sections have the same perimeter?
 - Status: STILL OPEN
@@ -4374,4 +4683,345 @@ Counts: STILL OPEN: 108, PARTIALLY SOLVED: 42, UNCLEAR: 39, SOLVED: 44 (total 23
 - Searches done (2026-12-06): the same as for P144-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=high; key difficulty=α(s) is chosen by an intermediate-value argument, so continuity of α(s) and of φ_{s,α} is not automatic;
   suggested angle=prove that the corrector φ_{s,α} depends continuously on (s, α). Then either use the crossing lemma (the zero set of the error E(s, α) on [s₁, s₂] × [α_l − η, α_l + η] contains a connected set joining s = s₁ to s = s₂), or use the implicit function theorem if ∂_α(E/s) ≈ μ_l′(α_l) ≠ 0. The ratio of the l-th Fourier coefficient to the 0-th is then a continuous affine invariant on a connected set, taking all values in an interval.
+
+### W001-Q1: The positivity set of a harmonic polynomial in R^3 is not polynomially small
+- Statement: For every $d>0$, is there $c_d>0$ with $|\{x\in B:P(x)>0\}|\ge c_dN^{-d}$ for every harmonic polynomial $P$ on $\mathbb R^3$ of degree $N\ge1$ with $P(0)>0$ ($B$ the unit ball)?
+- Status: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
+- Evidence:
+  - Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 (v1 10 Sep 2026, v2 22 Sep 2026; unrefereed; AI assistance disclosed).
+    - Claimed theorem: for $n\ge3$, $B=B(p,1)$, and nonzero harmonic $u$ on $4B$ with $u(p)=0$, $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{\frac12B}|u|)$; the order is claimed optimal.
+  - Reduction to W001-Q1 (my remark):
+    - If $P>0$ on $B(0,\frac18)$ there is nothing to prove.
+    - Otherwise take a zero $p$ with $|p|<\frac18$. On every line through $p$, Chebyshev's inequality bounds the growth from radius $\frac1{16}$ to radius $\frac18$ by $T_N(2)\le(2+\sqrt3)^N$, so the doubling index on $B(p,\frac18)$ is at most $N\log_2(2+\sqrt3)$.
+    - The claimed theorem, rescaled, then gives $|\{P>0\}\cap B|\ge c(\log N)^{-2}$, which is far stronger than $N^{-d}$.
+    - The refereed "easy" bound of Nazarov–Polterovich–Sodin, $c\beta^{-(n-1)}$ (P034 §7.4), gives only $c N^{-2}$, i.e. $d=2$.
+  - No work specific to harmonic polynomials was found.
+- Most recent confirmation of openness: Nazarov–Polterovich–Sodin (Amer. J. Math. 2005, §7.4): "we believe that this estimate is very far from being sharp" (general harmonic functions). Nothing later is specific to polynomials.
+- Best known results now:
+  - refereed: $|\{P>0\}\cap B|\ge cN^{-2}$;
+  - claimed (unrefereed, AI-assisted): $c(\log N)^{-2}$.
+- Searches done (2026-12-06):
+  - OpenAlex full text, 2006–2026:
+    - "positivity set of a harmonic" → 0;
+    - "set of positive values of a harmonic polynomial" → 0;
+    - "volume of the positivity set" → 5 (free-boundary papers and Mangoubi's 2011 note on nodal sets; irrelevant);
+    - "local asymmetry of the sign" → 3 (irrelevant);
+    - "harmonic polynomial" → 5098 (too broad; not scanned).
+  - arXiv API: all:"positivity set" AND all:harmonic → 3 (2609.11444; 2607.16444, a fractional Bernoulli problem; 1411.1203, physics).
+  - arXiv web:
+    - "positivity set" harmonic → 3 (the same three);
+    - "local asymmetry" nodal → 2 (Mangoubi math/0703663; Nazarov–Polterovich–Sodin math/0402412);
+    - "harmonic polynomial" "positive set" → 0.
+  - Also the P034-Q4 block of `openness/C2_nodal.md` (55 citing works of P034 scanned there).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (not to be attacked: claimed solved, UNCLEAR by policy); key difficulty=no argument-principle tools in dimension 3;
+  suggested angle=none (policy).
+
+### W001-Q10: Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)
+- Statement: For analytic $f:\mathbb D\to\overline{\mathbb D}$ that is not a rotation, does $\int_{\mathbb T}f(\zeta)^n\zeta^{-n}\,dm(\zeta)=[z^n]f^n$ tend to $0$? The page excludes only the identity, but other rotations are counterexamples.
+- Status: STILL OPEN
+- Evidence:
+  - This is the main diagonal of the WAT conjecture (P044-Q1; `attributed/nazarov-shapiro-wat-conjecture.md`, status OPEN after a December 2026 recheck).
+  - OpenAlex: 21 works cite Nazarov–Shapiro 2007 (W2134736558); none claims the conjecture or its $k=0$ case.
+  - Partial results:
+    - Cesàro convergence (Nazarov–Shapiro 2007, Thm 2.2; Shapiro, J. Math. Anal. Appl. 333 (2007), $(C,\alpha)$ for every $\alpha>0$);
+    - Shayya, Proc. AMS 139 (2011) (diagonal means; a torus version);
+    - Abi-Khuzam, arXiv:1909.06634 (decay estimates; higher-dimensional version).
+  - Reformulation (mine, Lagrange–Good): if $f(0)\ne0$ and $z(w)$ solves $z=wf(z)$ near $0$, then $\sum_{n\ge0}w^n[z^n]f^n=wz'(w)/z(w)$. So $[z^n]f^n=n\,[w^n]\log(z(w)/w)$, and the question asks whether the Taylor coefficients of $\log(z(w)/w)$ are $o(1/n)$.
+- Most recent confirmation of openness: Abi-Khuzam (arXiv:1909.06634, 2019) and Shayya (2011) state it as open; the December 2026 recheck in the attributed entry found nothing newer.
+- Best known results now: true when $f(0)=0$, when $|f|<1$ a.e. on $\mathbb T$, when $C_f$ is compact, and for inner $f$ whose singular set has measure zero (P044). True in Cesàro mean for all non-rotations.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "asymptotically Toeplitz" → 11 (1909.06634 is partial; the rest are unrelated operator-theory papers);
+    - "WAT conjecture" → 0.
+  - OpenAlex cites:W2134736558 → 21 (all titles scanned).
+  - Also the attributed entry's December 2026 recheck.
+- Attack assessment: precision=precise (after excluding all rotations); tractability in a 2-day intense effort=low; key difficulty=$f(0)\ne0$ with $|f|=1$ on a set of positive measure, which requires the pushforward of $\zeta^k\mathbf 1_E\,dm$ under $\bar\zeta f$ to have Fourier coefficients tending to $0$;
+  suggested angle=saddle-point asymptotics of $[z^n]f^n$ via the Lagrange–Good form, for $f$ with angular derivatives on $\{|f|=1\}$.
+
+### W001-Q11: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?
+- Statement: If $f,g\in L^1(\mathbb T)$, $|f||g|\in L^1(\mathbb T)$ and $\hat f(n)\hat g(n)=0$ for all $n$ (disjoint spectra), must $\int_{\mathbb T}f\bar g\,dm=0$?
+- Status: STILL OPEN
+- Evidence:
+  - No work on this question was found (searches below). The "disjoint spectra" literature concerns other things: Boolean functions; almost unimodular systems on compact groups (arXiv:math/0406153); Pai–Rocha–Yu, "Woven weighted exponentials", arXiv:2608.14393 (2026), on products $pf$, $pg$ with disjoint spectra in weighted $L^2$.
+  - Known cases (mine):
+    - yes for $f\in L^p$, $g\in L^{p'}$, $1\le p\le\infty$ (Fejér means);
+    - yes when a cut separates the spectra ($\operatorname{spec}f\subset[a,\infty)$, $\operatorname{spec}g\subset(-\infty,a)$). Then $f\bar g$ lies in the Smirnov class $N^+$ and in $L^1$, hence in $H^1$, and $\int f\bar g$ is its value at $0$, which vanishes.
+    - yes for arithmetic separations such as even/odd spectra (symmetry).
+  - A natural counterexample shape: $f=1/\bar g$ with $g,1/g\in L^1$ and $\operatorname{spec}g\cap(-\operatorname{spec}(1/g))=\emptyset$, so that $f\bar g\equiv1$.
+- Most recent confirmation of openness: none (the question appears only on the page).
+- Best known results now: the special cases above.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "disjoint spectra" → 8 (Boolean functions; math/0406153; none relevant);
+    - "disjoint spectrum" integrable → 0;
+    - "disjoint Fourier supports" integrable product → 0.
+  - MathOverflow:
+    - "disjoint spectra" → 17 (homotopy theory etc.; irrelevant);
+    - "disjoint Fourier support product integrable" → 0;
+    - "disjoint spectra integrable product" → 0 (coordinator's list).
+  - Math.SE "disjoint spectra integrable" → 0.
+  - OpenAlex full text:
+    - "disjoint spectra" (2000–2026) → 268 (first page scanned; irrelevant);
+    - "functions with disjoint spectra" → 17 (Boolean functions);
+    - "disjoint spectra" AND "integrable" AND "orthogonal" AND "Nazarov" → 2 (unrelated; coordinator's log item 42).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=for general $L^1$ pairs no summation method makes Parseval's identity work, and no cut separates the spectra;
+  suggested angle=look for $g$ with $g,1/g\in L^1$ whose spectrum and the reflected spectrum of $1/g$ are disjoint (e.g. $g$ built from a lacunary or "interlaced" exponent $h$, $g=e^h$ times a correcting factor); otherwise try to prove it via Smirnov-class arguments after splitting the spectra into finitely many cuts.
+
+### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
+- Statement: Determine the set $S$ of $n$ for which a closed equilateral triangle is the union of $n$ pairwise congruent pieces with disjoint interiors, each piece a finite union of polygons (not necessarily connected).
+- Status: STILL OPEN
+- Evidence:
+  - Math.SE 1838617, "Dividing an equilateral triangle into N equal (possibly non-connected) parts" (asked by Grigory M, 2016; question last edited 2021; answers up to 2025). It contains:
+    - M. Patrakeev's 5-piece dissection with non-connected pieces, which gives $5k^2$ and $10k^2$;
+    - P. Guzenko's 15 and 30 pieces (2020 answer);
+    - dissections into $5k^2$ simply connected quadrilaterals for $k\ge6$ (from MathOverflow);
+    - M. Reid's claimed, unpublished, dissection into $7k^2$ trapezoids for some $k$;
+    - Laczkovich's and Beeson's congruent-triangle dissections.
+    - The question for 7 pieces is unanswered.
+  - M. A. Patrakeev, "Dissection of an equilateral triangle into five congruent open sets", Amer. Math. Monthly 124(6) (2017), 547, DOI 10.4169/amer.math.monthly.124.6.547.
+  - G. Damásdi, blog post "Unusual tilings" (15 May 2025): "The natural question is if we can cut an equilateral triangle into n equal pieces for any n. The question is already open for n=7. I tried running a SAT solver to find solutions but no luck so far."
+  - Results for triangular tiles only. These do not settle the question for polygons or disconnected pieces:
+    - Laczkovich, "Tilings of triangles", Discrete Math. 140 (1995), Theorem 3.3: dissections into $|xy(x+2y)(y+2x)|k^2$ congruent triangles, with squarefree parts 5, 6, 10, 13, 14, 15, 21, 30, ….
+    - Feng–Liu–Pan–Tian, arXiv:2405.11132 (2024): $n>3$ is a "tiling number" (the triangle can be cut into $nk^2$ congruent triangles for some $k$) iff one of the curves $\pm ny^2=x(x-1)(x+3)$ has positive rank.
+    - Beeson, arXiv:1811.09723: no triangle can be cut into 7 or 11 congruent triangles.
+    - Beeson, arXiv:1812.07014 (v4, Nov 2026; theorems formalized in a proof assistant): an equilateral triangle cannot be cut into a prime number $N>3$ of congruent triangles.
+    - Beeson, arXiv:2607.19572 (2026): the same for isosceles triangles.
+    - Beeson–Laczkovich–Zhang, arXiv:2604.03609 (2026): Erdős Problem 633.
+- Most recent confirmation of openness:
+  - Damásdi, 15 May 2025 ("already open for n=7");
+  - Math.SE 1838617, where the latest answer (2 Aug 2025) only gives new 6-piece dissections.
+- Best known results now:
+  - $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2\}$, since $n\in S$ implies $nk^2\in S$.
+  - For $n\le20$ the open values are 7, 11, 13, 14, 17, 19 (my tabulation of the known constructions).
+  - No impossibility result is known for polygonal or disconnected pieces. For triangular tiles, primes $N>3$ are impossible.
+- Searches done (2026-12-06):
+  - MathOverflow:
+    - "equilateral triangle congruent" → 30;
+    - "triangle into congruent pieces" → 30;
+    - "dissect equilateral triangle" → 4;
+    - "equilateral triangle 5 congruent" → 8;
+    - "equilateral triangle quadrilaterals congruent" → 7;
+    - "equilateral triangle 7 congruent" → 5;
+    - "Michael Reid trapezoids" → 0.
+  - Math.SE:
+    - "equilateral triangle congruent parts" → 3;
+    - "divide equilateral triangle into 7 congruent" → 1;
+    - "triangle into congruent pieces" → 14.
+  - arXiv web:
+    - "equilateral triangle" congruent → 19;
+    - "congruent pieces" triangle → 1 (1012.3106, unrelated).
+  - WebSearch "Damásdi equilateral triangle congruent pieces "open for n=7" blog 2025" → 5 (the blog post).
+  - Crossref author "Patrakeev" + "equilateral triangle congruent" → 1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no invariant is known that excludes disconnected polygonal pieces, and computer searches (Damásdi's SAT solver) have found nothing for 7;
+  suggested angle=exhaustive search for 7 pieces made of cells of a fine triangular grid, imposing the symmetry types allowed by a 7-fold count of corner angles.
+
+### W001-Q3: Almost periodicity at the centre from almost periodicity on the circle
+- Statement: If $f_k\in A(\mathbb D)$ ($k\in\mathbb Z$) and $(f_k(z))_k$ is Bohr almost periodic for every $z\in\mathbb T$, must $(f_k(0))_k$ be almost periodic? The natural version adds $\sup_k\|f_k\|_\infty<\infty$.
+- Status: STILL OPEN in its natural (uniformly bounded) form. The literal statement is refuted by a simple construction of the openness checker (not in the literature); recorded as project observation O5 in targets/mini-observations (audit pending).
+- Evidence:
+  - One-sided index ($k\ge0$): $f_k(z)=z^k$. Here $(z^k)_{k\ge0}$ is almost periodic for $|z|=1$, but $f_k(0)=\delta_{k0}$ is not.
+  - Two-sided index, no uniform bound (my construction):
+    - Take pairwise disjoint closed arcs $J_m\subset\mathbb T$ ($m\ge1$).
+    - Take outer functions $\varphi_m=\exp(h_m+i\tilde h_m)$, where $h_m\in C^\infty(\mathbb T)$, $h_m=-m$ off $J_m$, $\int_{\mathbb T}h_m\,dm=0$ and $\tilde h_m(0)=0$. Then $\varphi_m\in A(\mathbb D)$, $\varphi_m(0)=1$, and $|\varphi_m|=e^{-m}$ on $\mathbb T\setminus J_m$.
+    - Put $f_0=0$ and $f_k=\varphi_{\nu_2(k)+1}$ for $k\ne0$, where $\nu_2$ is the 2-adic valuation.
+    - For $z\in\mathbb T$, $f_k(z)=\sum_m\varphi_m(z)\mathbf 1[k\equiv2^{m-1}\bmod2^m]$. This is a series of $2^m$-periodic sequences with $\sum_m|\varphi_m(z)|<\infty$, because $z$ lies in at most one $J_m$. So $(f_k(z))_k$ is limit-periodic, hence almost periodic.
+    - But $f_k(0)=1-\delta_{k0}$, which is not almost periodic.
+  - Bounded version, partial reduction (mine). Assume $|f_k|\le C$.
+    - The Bohr coefficients $a_\lambda(z)=\lim_K(2K+1)^{-1}\sum_{|k|\le K}f_k(z)e^{-ik\lambda}$ ($z\in\mathbb T$) are boundary values of bounded analytic functions: the averages are uniformly bounded functions in $A(\mathbb D)$, and their Poisson integrals converge by dominated convergence.
+    - Bessel's inequality $\sum_\lambda|a_\lambda(z)|^2\le C^2$ then shows that only countably many $\lambda$ (a set $\Lambda_0$) have $a_\lambda\not\equiv0$.
+    - If the Bohr spectrum of $(f_k(z))_k$ lies in $\Lambda_0$ for a.e. $z$, then $z\mapsto(f_k(z))_k$ is a bounded, strongly measurable map into the separable space $AP_{\Lambda_0}(\mathbb Z)$; measurability follows from the countable norming set of coordinate functionals. Its Bochner integral is $(f_k(0))_k$, so the answer is yes.
+    - Hence a bounded counterexample needs frequencies that depend on $z$, each frequency outside $\Lambda_0$ occurring only for a null set of $z$.
+  - No literature found (searches below).
+- Most recent confirmation of openness: none (no literature at all).
+- Best known results now:
+  - literal version false (above);
+  - bounded version true when the boundary Bohr spectra lie a.e. in one countable set; otherwise unknown.
+- Searches done (2026-12-06):
+  - MathOverflow:
+    - "almost periodic sequence analytic functions" → 0;
+    - "almost periodic analytic disk boundary sequence" → 0;
+    - "pointwise almost periodic" → 6 (irrelevant).
+  - Math.SE, same three queries → 2, 0, 13 (irrelevant).
+  - OpenAlex full text:
+    - "almost periodic sequence of analytic functions" → 0 (run twice);
+    - "sequence f_k(z) is almost periodic" → 0;
+    - "pointwise almost periodic" → 108 (topological dynamics; irrelevant).
+  - arXiv web:
+    - "almost periodic" "analytic in the unit disk" → 0;
+    - "almost periodic sequence" analytic disk → 0;
+    - "almost periodic" sequence "unit circle" "pointwise" → 0.
+- Attack assessment: precision=semi (literal version refuted; the bounded two-sided version is precise); tractability in a 2-day intense effort=medium; key difficulty=the boundary Bohr spectra may vary with $z$ and fill an uncountable set, so the Bochner-integral argument breaks down;
+  suggested angle=look for a bounded counterexample in which the frequencies on $\mathbb T$ are given by a continuous function $\lambda(z)$ (e.g. through the arguments of finite Blaschke products), or prove a measurable-selection version of the reduction above.
+
+### W001-Q4: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
+- Statement: For fixed $0<p<2$ and every $\varepsilon>0$, are there $\delta>0$ and $N_0$ such that $\int_J|f|^p\le\varepsilon\int_{\mathbb T}|f|^p$ for every $N\ge N_0$, every trigonometric polynomial $f$ whose frequencies are pairwise more than $N$ apart, and every arc $J$ with $|J|\le\delta$?
+- Status: STILL OPEN
+- Evidence:
+  - "Salem inequality" is the Ingham-type inequality $\sum|c_k|^2\le\frac4{|J|}\int_J|f|^2$ for $\Delta$-separated frequencies and $|J|>4\pi/\Delta$ (Zygmund, *Trigonometric Series* I, Ch. V, Thm 9.1). MathOverflow 28295, "Salem Inequality" (2010), discusses only $p=2$.
+  - No work on local $L^p$ versions with $p<2$ for separated spectra was found.
+  - My remarks:
+    - (a) $p=2$: true (Ingham, Salem).
+    - (b) $p>2$: false. Take $m$ unimodular exponentials with frequencies $2jN+\xi_j$, with $\xi_j\in\{0,\dots,N-1\}$ random.
+      - The peak at $0$ and the decaying peaks at $\pi k/N$ ($k$ small) carry $\gtrsim m^{p-1}/N$ of $\int|f|^p$.
+      - The rest carries $O(m^{p/2})$ in expectation.
+      - So for $m^{p/2-1}\gg N$ an arc of length $O(1/N)$ carries almost all the mass.
+    - (c) Hadamard-lacunary spectra: true, by the Zygmund-type equivalence of $L^p$ norms on arcs of length $\gtrsim1/N$.
+    - (d) Hölder plus the $L^2$ inequality: a counterexample must satisfy $\|f\|_p\le(C|J|/\varepsilon)^{1/p}\|f\|_2$. For $p<2$ single peaks carry negligible $L^p$ mass. A counterexample must therefore be flat on $J$ and peaky (small $L^p/L^2$ ratio) off $J$, with equal $L^2$ mass density, as Ingham's inequality forces.
+- Most recent confirmation of openness: none (the question appears only on the page).
+- Best known results now: $p=2$ (Ingham 1936; Salem); Hadamard-lacunary spectra. Nothing for general separated spectra with $p<2$.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - Ingham inequality "L^1" → 0;
+    - Ingham "L^p" gaps → 0;
+    - "spectral gaps" "L^p" arcs → 0;
+    - "lacunary" "L^p" "small arc" → 0.
+  - MathOverflow:
+    - "Ingham inequality L^p" → 0;
+    - "Salem inequality" → 3 (→ MO 28295);
+    - "Ingham inequality p<2" → 0;
+    - "lacunary L^p small interval" → 0.
+  - OpenAlex full text:
+    - "Salem inequality" → 8 (Littlewood–Salem inequality, uncertainty principles, Vandermonde matrices; irrelevant);
+    - "Ingham inequality in L^p" → 0;
+    - "L^p version of Ingham" → 0;
+    - "Ingham-type inequalities in L^p" → 0.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=for $p<2$ the $L^p$ norm is not controlled by the coefficients, and one must rule out functions that are flat on one small arc and peaky elsewhere;
+  suggested angle=try to build such an $f$ (flat on $J$, a sum of narrow peaks off $J$) for $p<1$ first; for a proof, try $p=1$ by $H^1$–BMO duality with a test function adapted to $J$.
+
+### W001-Q5: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
+- Statement: For $\frac12<p<1$ and a uniformly random $A_n\subset\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements, is there $F>0$ independent of $n$ with the following property? With probability at least $0.99$, $\int_E|P|^2\ge F(|E|)\int_0^{2\pi}|P|^2$ for every trigonometric polynomial $P$ with spectrum in $A_n$ and every measurable $E\subset[0,2\pi]$.
+- Status: STILL OPEN
+- Evidence:
+  - No work on this random model was found (searches below).
+  - Case $p<\frac12$ (my remark): with high probability every nonzero difference of $A_n$ has at most $R(p)$ representations. Nazarov's Theorem 3.6 (P005: $C(E,\Lambda)=\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$) then gives a positive answer. Kovrizhkin (arXiv:math/0212129): "Moreover, Nazarov showed [9] that actually C(E,Λ) can be replaced with C(|E|,R)".
+  - Case $\frac12<p<1$: the difference multiplicity is unbounded (about $n^{2p-1}$ on average).
+    - $A_n$ is a $\Lambda(q)$ set for $q<2/p$ with constants independent of $n$ (Bourgain, Acta Math. 162 (1989)).
+    - This handles $|E|$ close to $2\pi$, by Hölder: $\int_{E^c}|P|^2\le C|E^c|^{1-2/q}\|P\|_2^2$.
+    - No estimate uniform in small $|E|$ is known for $\Lambda(q)$ sets. Whether $\Lambda(p)$ implies uniform estimates is P004-Q3, still open, as is the union of two Zygmund spectra, P005-Q3 (see `openness/E1_uncertainty.md`).
+- Most recent confirmation of openness: indirect. The neighbouring deterministic questions P004-Q3 and P005-Q3 are still open (checked December 2026). Nothing specific to the random model was found.
+- Best known results now: $p<\frac12$, positive answer with $F(x)=\exp(-B/x^{2+\varepsilon})$. For $\frac12<p<1$, only the case $|E|$ close to $2\pi$, from the uniform $\Lambda(q)$ property.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "random sparse" uncertainty → 4 (irrelevant);
+    - "sparse spectrum" random polynomials → 0;
+    - "annihilating pair" random → 0.
+  - OpenAlex full text, 2000–2026:
+    - "random sparse spectrum" → 3 (irrelevant);
+    - "polynomials with random spectrum" → 0;
+    - "random subset of characters" → 10 (irrelevant);
+    - "Turan lemma for random" → 0;
+    - "uncertainty principle" + "random subset" + "trigonometric polynomial" + "Turan" → 1 (irrelevant).
+  - Also the P004-Q3 and P005-Q3 searches in `openness/E1_uncertainty.md`.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a uniform bound over all measurable $E$ of small measure, at densities where differences have unbounded multiplicity;
+  suggested angle=iterate a Zygmund-type $|P|^2-\|P\|_2^2$ argument, using that the additive energy of a random set is nearly minimal (the multiplicities concentrate around $n^{2p-1}$).
+
+### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
+- Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?
+- Status: STILL OPEN
+- Evidence:
+  - It is the sup-norm form of remark (i) at the end of Nazarov's 1995 preprint of P017: "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I" (P017 note in `openness/E1_uncertainty.md`).
+  - Nazarov's Turán lemma (1993) gives only $B(x)=\log A+O(x)$. The sharp $A$ is itself open (P004-Q5). Friedland, arXiv:2606.24823 (2026), gives a modular proof of the measurable Turán–Nazarov inequality, without $B(0+)=0$.
+  - Lower bound (my remark): $B(x)\ge2\sqrt x\,(1+o(1))$. Limits of exponential sums include algebraic polynomials of degree $n-1$. For $T_{n-1}(2t/(1-x)-1)$ with $E=[1-x,1]$ the ratio is $T_{n-1}(\frac{1+x}{1-x})\approx\frac12e^{2(n-1)\sqrt x}$.
+  - Periodic analogue (my remark): for integer frequencies on $\mathbb T$, P017 with $q=2$ and Cauchy–Schwarz give $\sup_{\mathbb T}|p|\le\sqrt n\,e^{A(n-1)|\mathbb T\setminus E|}\sup_E|p|$, i.e. $B(x)=Ax$.
+  - Borwein–Erdélyi's Remez-type inequalities for exponential sums concern real exponents and do not cover purely imaginary ones.
+- Most recent confirmation of openness:
+  - the 1995 preprint remark;
+  - the P017 note in `openness/E1_uncertainty.md` (December 2026), which found no proof of the expected $e^{A(n-1)\sqrt\varepsilon}$ bound for complex coefficients.
+- Best known results now: $2\sqrt x\,(1+o(1))\le B_{\rm opt}(x)\le\log A+O(x)$; $B(x)=Ax$ in the periodic setting.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "Turan lemma" → 0;
+    - "Turan's lemma" → 0;
+    - "Turán's lemma" → 2 (1601.04850, 1301.6033; neither addresses this);
+    - "Nazarov-Turan" → 0;
+    - "Turan-Nazarov" → 1 (1312.6050, Brudnyi–Yomdin, norming sets);
+    - "exponential polynomials" Remez → 3 (2610.31876; 2606.24823; 1312.6050);
+    - "exponential sums" Remez inequality → 0.
+  - MathOverflow "Turan lemma exponential sums" → 0 (coordinator's list).
+  - Also the P004-Q5 and P017 searches in `openness/E1_uncertainty.md`.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Nazarov's induction on the number of frequencies loses a constant factor per frequency, whatever the size of $E$;
+  suggested angle=first prove $B(x)=O(\sqrt x)$ when $E$ is an end interval, then transfer the periodic bound $B(x)=Ax$ to the interval by local approximate periodization.
+
+### W001-Q7: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
+- Statement: For $0\le f(t)\le1$ and $0\le u_j(0)\le1$, do the solutions of $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$) satisfy $\sup_{j,t}u_j(t)\le C$ for an absolute constant $C$ (e.g. 100)?
+- Status: STILL OPEN
+- Evidence:
+  - No work on the constant-coefficient chain (ratio $\lambda=1$) with bounded, infinite-energy data was found.
+    - The dyadic-model literature treats $u_j'=\lambda^ju_{j-1}^2-\lambda^{j+1}u_ju_{j+1}$ (with forcing or viscosity) for $\lambda>1$. Examples: Katz–Pavlović; Kiselev–Zlatoš (arXiv:math/0507129); Cheskidov–Friedlander–Pavlović (arXiv:math/0610814, math/0610815, forced inviscid model); Barbato–Flandoli–Morandin (arXiv:0811.1689); Cheskidov–Zaya (arXiv:1310.7612).
+    - Recent blow-up results concern other shell models (Palasek, arXiv:2605.13827).
+  - Nazarov's note to Katz (`nets.tex`) proves bounds for the dissipative model only for large $A$; Tao (JAMS 2016) cites it as "an unpublished argument of Nazarov". Its remark singles out $A$ close to 1: "the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the 'Gibbs effect'". W001-Q7 is the case $A=1$ without dissipation.
+  - Basic facts (mine):
+    - positivity is preserved;
+    - $\frac d{dt}\sum u_j^2=2fu_0$ formally;
+    - $u\equiv\sqrt c$ is the equilibrium for $f\equiv c$.
+  - Numerics (mine; RK4 on chains truncated at 360–3200 levels, last 50–100 levels excluded; outputs in `data/pdf/W001/q7_*_out.txt`):
+    - $f\equiv1$, $u(0)=0$: a front moves with speed 2 (front index $\approx2t$ up to $t=1400$). The overshoot at the front settles at 1.3274, and the overall supremum is 1.4007, reached in an early transient.
+    - Switching $f$ off at $t=300$ leaves a slowly decaying pulse (maximum 1.11 at $t=1400$).
+    - Square-wave forcings, feedback forcing and random initial data in $[0,1]$ (`q7_probe.py`) stayed at or below 1.4007.
+    - 1,024 random switching forcings combined with random initial data (`q7_search.py`) never exceeded 1.4022.
+- Most recent confirmation of openness: the page itself (2006–2010); no later mention found.
+- Best known results now: only positivity and the energy identity; no uniform $\ell^\infty$ bound is known.
+- Searches done (2026-12-06):
+  - OpenAlex full text "energy-preserving chain" → 1 (irrelevant).
+  - OpenAlex search "simple energy pump surface quasi-geostrophic equation" → checked Kiselev–Nazarov 2012 (a different model).
+  - arXiv web:
+    - "dyadic model" forced → 6;
+    - "dyadic model" inviscid → 19;
+    - "Katz-Pavlovic" → 4;
+    - "Obukhov" "dyadic" → 4.
+    - All concern $\lambda>1$ or other models.
+  - MathOverflow "infinite chain u_j dyadic model bound" → 0 (coordinator's list).
+  - OpenAlex (u_{j-1}^2 OR "dyadic model" OR Obukhov) AND Nazarov → 188 (coordinator's log item 42; mostly dyadic harmonic analysis).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=bounding the overshoot of moving fronts uniformly in time, under arbitrary switching forcing and infinite-energy data;
+  suggested angle=analyse the speed-2 travelling wave for $f\equiv1$, then look for an invariant region of the form $u_j\le\Phi(u_{j-1},u_{j+1})$, or a weighted local energy that moves with the front.
+
+### W001-Q8: Is every F_σδ subset of the circle a set of convergence of a power series?
+- Statement: Is every $F_{\sigma\delta}$ set $A\subset\mathbb T$ the set of convergence of some $\sum c_kz^k$ with $c_k\to0$?
+- Status: SOLVED (negative, already before the page was written)
+- Evidence:
+  - T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 in the paper.)" Since $G_\delta\subset F_{\sigma\delta}$, the answer to Nazarov's question is no.
+  - S. Yu. Lukashenko, "On sets of divergence and non-summability for trigonometric series", Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70, zbMATH 0386.42002. A 2013 comment on MathOverflow 49395 credits it with the same result: "there is a $G_\delta$-set which is not a set of convergence".
+  - Background: Herzog–Piranian, Duke Math. J. 16 (1949), 529–534: $F_\sigma$ sets are sets of convergence (Thm 1), and sets of convergence are $F_{\sigma\delta}$ (Thm 4). Duke Math. J. 20 (1953), 41–54: some sets of convergence are not $F_\sigma$.
+- Most recent confirmation of openness (for what remains): MathOverflow 49395 (answer by A. Caicedo, updated 2012–2013). It reports that Körner "didn't know of additional results". Still open: a characterization of sets of convergence, and Körner's question "Is every $G_{\delta\sigma}$ set of Lebesgue measure zero the complement of a set of convergence?"
+- Best known results now: as above.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "sets of convergence" "power series" → 6 (2509.02729 on random power series, others irrelevant);
+    - "set of convergence" "Taylor series" → 1 (irrelevant);
+    - "convergence sets" "power series" → 4 (several complex variables);
+    - "F_{\sigma\delta}" "power series" → 0.
+  - zbMATH API:
+    - au:Lukashenko ti:divergence → 12 (→ 0386.42002);
+    - au:Körner ti:"power series on their circle of convergence" → 1 (→ 0518.30005);
+    - ti:"sets of convergence" ti:"power series" → 1 (1968, $B_0$-algebras; irrelevant).
+  - WebSearch "Körner "behaviour of power series on their circle of convergence" set of convergence G_delta Lukashenko Herzog Piranian F_sigma" → 5 (→ MathOverflow 49395; Math.SE 3011200).
+  - MathOverflow "set of convergence power series boundary" → 8 and "F sigma delta set of convergence" → 15 (coordinator's list).
+  - OpenAlex (coordinator's log item 42) → 0 and 2.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a for the question as posed (solved); low for the remaining characterization problem; key difficulty=the class of sets of convergence is not determined by topology alone;
+  suggested angle=Körner's null-set $G_{\delta\sigma}$ question, if anything.
+
+### W001-Q9: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)
+- Statement: Is $|\{\sup_{t>0}\sum_kA(f_k,x,\lambda_kt)>y\}|\le\frac Cy\sum_k\|f_k\|_1$, with $C$ absolute, for all $\lambda_k>0$ and all $0\le f_k\in L^1(\mathbb R)$? Here $A(f,x,h)$ is the average of $f$ over $(x-h,x+h)$.
+- Status: STILL OPEN
+- Evidence:
+  - No work found (searches below).
+  - Easy cases and trivial bound (mine):
+    - equal $\lambda_k$: the Hardy–Littlewood maximal function of $\sum f_k$;
+    - equal $f_k$: a maximal function for dilates of one even kernel that decreases on $(0,\infty)$;
+    - in general $M\le\sum_kM_{HL}f_k$, which with the Stein–N. Weiss lemma gives $C(1+\log K)$ for $K$ functions of equal mass.
+  - Numerics (mine, `q9_probe.py`; output in `data/pdf/W001/q9_probe_out.txt`):
+    - Point masses $f_k=\delta_{x_k}$ were tested; by approximation they are the extremal case.
+    - Configurations: up to 160 masses, with $\lambda$ equal, random, proportional to $|x_k|$, or clustered, plus a hill-climbing search.
+    - The ratio $y|\{M>y\}|/\sum\|f_k\|_1$ never exceeded 1.52 (attained with $\lambda_k\propto|x_k|$). For comparison, the sharp constant for the centred Hardy–Littlewood operator is about 1.5675 (Melas).
+- Most recent confirmation of openness: the page itself (2006–2010).
+- Best known results now: $O(1+\log K)$ in general; bounded in the special cases above.
+- Searches done (2026-12-06):
+  - OpenAlex full text "Fancy maximal function" → 0 (run twice).
+  - arXiv web "maximal function" "weak type (1,1)" "sum" dilations → 0.
+  - MathOverflow:
+    - "fancy maximal function" → 0;
+    - "maximal function weak type sum of averages different dilations" → 0.
+  - Math.SE "maximal function sum of averages weak type (1,1) dilations" → 0.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the common parameter $t$ couples intervals at $K$ different scales, so the usual Vitali selection is not directly available;
+  suggested angle=reduce to point masses and prove a covering lemma for the families $\{(x_k-\lambda_kt,x_k+\lambda_kt)\}_k$ indexed by one $t$; or look for a counterexample with geometric $\lambda_k$ whose level sets overlap.
 

@@ -1,0 +1,96 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N066. Tails of the number $N_z$ of neighbouring basins}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
+Section~12.3 ``Statistics of the basins'', Question~12.4 (p.~52 of the arXiv v3 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We say that two basins are neighbours if they have a common gradient curve on the boundary. By $N_z$ we denote the number of
+basins $B$ neighbouring the basin $B_z$. [\dots]
+
+We are also interested in the behaviour of the tails of the random variable $N_z$:
+
+\smallskip\noindent\textbf{Question 12.4} \emph{Find the order of decay of $\mathbb{P}\{N_z>N\}$ as $N\to\infty$.}
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin--Volberg~\cite[Section~12.3]{NSV07}.
+
+\subsection*{Precise restatement}
+Let $f(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function ($\zeta_n$ i.i.d.\ standard complex Gaussian),
+$U(z)=\log|f(z)|-\frac12|z|^2$, and partition $\C$ into the basins $B(a)$, $a\in\mathcal{Z}_f$, of the gradient flow
+$\frac{dZ}{dt}=-\nabla U(Z)$; almost surely each basin is bounded by finitely many smooth gradient curves and has area $\pi$
+\cite[Theorem~1.2]{NSV07}. Two basins are neighbours if they share a boundary gradient curve; $B_z$ is the basin containing the
+point $z$ and $N_z<\infty$ the number of its neighbours. The law of $N_z$ does not depend on $z$.
+
+\begin{problem*}
+Determine the order of decay of $\P\{N_z>N\}$ as $N\to\infty$; e.g.\ find $\phi$ with
+$ce^{-C\phi(N)}\le\P\{N_z>N\}\le Ce^{-c\phi(N)}$ for large $N$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Nothing is proved about the tails of $N_z$.} Even the mean is not established: the heuristic value $\E N_z=8/3$
+  (problem N065) rests on the saddle density $\frac4{3\pi}$, proved for the GEF by Abreu~\cite[Theorem~1]{Ab22}, and on an
+  identity that Abreu explicitly leaves open \cite[Remark~6]{Ab22}.
+\item \emph{Related tails} \cite{NSV07} (theorem numbers of arXiv v3). Basin diameter:
+  $ce^{-CR(\log R)^{3/2}}\le\P\{\operatorname{diam}B_z>R\}\le Ce^{-cR(\log R)^{3/2}}$ (Theorem~1.3). Distance to the sink:
+  $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ (Theorem~1.5). Overcrowding of zeros (Krishnapur~\cite{Kr06}): for fixed
+  $r$, $\P\{\#(\mathcal{Z}_f\cap r\mathbb{D})\ge m\}=\exp\bigl(-(\tfrac12+o(1))m^2\log m\bigr)$ as $m\to\infty$.
+\item \emph{Heuristics} (recorded in the project's openness check; unverified, not published results).
+  (a) A zero surrounded by about $N$ zeros at distance $\approx1$ (a $z(z^N-1)$-type overcrowding) costs about
+  $e^{-\frac12N^2\log N}$, suggesting $\P\{N_z\ge N\}\ge e^{-CN^2\log N}$.
+  (b) If long basins (diameter $\asymp R$, probability $e^{-R(\log R)^{3/2}}$) have $\asymp R$ neighbours along their
+  ``tentacles'', one would get the much larger lower bound $e^{-CN(\log N)^{3/2}}$.
+  (c) No upper bound is known; one would have to show that many boundary saddle points force a long basin or a basin of large
+  perimeter.
+\item \emph{Openness.} No paper studies the question; the 71 works citing~\cite{NSV07} and the 11 citing~\cite{Ab22} in
+  OpenAlex were screened (2026-12-06), and web searches found nothing relevant.
+\item \emph{Most recent confirmation of openness:} only the source, \cite[Question~12.4]{NSV07} (2007); no later mention was
+  found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
+Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
+\bibitem{Kr06} M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions},
+J.\ Stat.\ Phys.\ \textbf{124} (2006), 1399--1423; arXiv:math/0510588.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\end{thebibliography}
+\end{document}

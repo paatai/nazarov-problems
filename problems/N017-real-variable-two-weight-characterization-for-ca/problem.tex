@@ -1,0 +1,89 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N017. Real-variable two-weight characterization for Calder\'on--Zygmund operators (background)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} (two sources, the same problem)\\
+(a) F.~Nazarov, S.~Treil and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math.\ Res.\ Lett.\ \textbf{15} (2008), no.~3, 583--597; DOI 10.4310/MRL.2008.v15.n3.a16; arXiv:math/0702758. Location: \S0 ``Introduction'', p.~1, including footnote~1 (arXiv PDF).\\
+(b) F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S1.1 ``Preliminaries'', p.~1 (arXiv PDF).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+One of the most interesting cases is the case when $T$ is the Hilbert transform, $Tf(s) = \frac1\pi \int\frac{f(t)}{s-t}\, dt$, although the case of more general Calder\'on--Zygmund operators seems to be of great interest as well. For such operators no ``real variable'' necessary and sufficient condition is known.
+
+\smallskip
+(Footnote 1) For the Hilbert transform a necessary and sufficient condition of Helson--Szeg\H{o} type was obtained by M.~Cotlar and C.~Sadosky [CS1]. Their condition was stated in the language of complex analysis: the Hilbert transform is a bounded operator from $L^2(w)\to L^2(v)$ if and only if one can find a function $h$ in the analytic Hardy class $H^1$ such that for some $C>0$ the matrix $\begin{pmatrix} Cw-v & Cw+v-h \\ Cw+v-\overline h & Cw-v \end{pmatrix}$ is positive semidefinite a.e. No generalization of this condition to other Calder\'on--Zygmund operators is known.
+\end{quote}
+\hfill --- \cite{NTV08}, \S0, p.~1 ([CS1] $=$ \cite{CS1}).
+\begin{quote}
+The original (still open) question about two weight estimates for the singular integral operators is to find a necessary and sufficient condition on the weights $u$ and $v$ such that a Calder\'on--Zygmund operator $T: L^p(u)\to L^p (v)$ is bounded, i.e.~the inequality
+\[
+\int |Tf|^p v \,dx \le C \int |f|^p u \,dx \qquad \forall f \in L^p(u)
+\]
+holds.
+\end{quote}
+\hfill --- \cite{NRTV13}, \S1.1, p.~1.
+
+\subsection*{Precise restatement}
+\begin{problem*}
+Let $T$ be a Calder\'on--Zygmund operator on $\R^n$ (the Hilbert transform, the Riesz transforms, or a general CZO) and $1<p<\infty$. Characterize, by ``real-variable'' conditions (conditions of Muckenhoupt/Sawyer type on averages and testing conditions), the pairs of weights (or measures) $u,v$ for which $\int|Tf|^pv\le C\int|f|^pu$ for all $f$; for measures, the boundedness of $T(\cdot\,\sigma):L^p(\sigma)\to L^p(\omega)$. Also find an analogue of the Cotlar--Sadosky (Helson--Szeg\H{o}-type) criterion for CZOs other than the Hilbert transform. This is a background problem stated as open in both sources.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the sources.} For dyadic models (individual Haar multipliers, Haar shifts, band operators, well-localized operators for general measures) the Sawyer-type testing conditions are necessary and sufficient \cite{NTV08}. The joint $A_p$ condition is necessary but not sufficient, and bumped $A_2$ conditions are sufficient for all CZOs when $p=2$ \cite{NRTV13}.
+\item \emph{Hilbert transform, $p=2$: solved.} Boundedness of $H(\cdot\,\sigma):L^2(\sigma)\to L^2(w)$ is characterized by the Poisson-$A_2$ condition and the two testing conditions: Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, and Hyt\"onen \cite{Hy} (general measures, common point masses allowed).
+\item \emph{Riesz transforms and general CZOs, $p=2$.} Lacey and Wick \cite{LW} treat vector Riesz transforms for weights of uniformly full dimension (doubling-type measures). Alexis, Sawyer and Uriarte-Tuero \cite{AST23} prove a partial $T1$ theorem for general smooth CZOs with doubling weights. Sawyer, Shen and Uriarte-Tuero \cite{SSU} show that the energy condition is not necessary for some CZOs.
+\item \emph{$p\neq2$.} The scalar $T1$ (testing) theorem fails for the Hilbert transform \cite{AST25}, and for Riesz transforms with pairs of doubling measures \cite{AST26}; the latter paper proves a \emph{quadratic} $T1$ theorem for vector Riesz transforms and doubling measures, improving Sawyer and Wick \cite{SW}.
+\item \emph{Cotlar--Sadosky analogue:} no analogue for other CZOs was found.
+\item \emph{What remains (why PARTIALLY SOLVED).} Complete for $H$ with $p=2$. Open: Riesz transforms (and general CZOs) with general measures for $p=2$; a characterization for $p\neq2$ beyond quadratic testing for doubling measures; a Cotlar--Sadosky-type criterion beyond $H$.
+\item \emph{Most recent confirmation of openness:} Alexis--Sawyer--Uriarte-Tuero \cite{AST26} (2026): ``In the case that $\sigma$ and $\omega$ are doubling measures, this result was extended to vector Riesz transforms in [LaWi], and partial progress towards a $T1$ theorem for Calder\'on-Zygmund operators was made in [SaShUr7, AlSaUr].''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV08} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math.\ Res.\ Lett.\ \textbf{15} (2008), no.~3, 583--597; DOI 10.4310/MRL.2008.v15.n3.a16; arXiv:math/0702758.
+\bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
+\bibitem{CS1} M.~Cotlar and C.~Sadosky, \emph{On the Helson--Szeg\H{o} theorem and a related class of modified Toeplitz kernels}, in: Harmonic Analysis in Euclidean Spaces, Proc.\ Sympos.\ Pure Math.\ \textbf{35}, Amer.\ Math.\ Soc., Providence, RI, 1979, 383--407.
+\bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
+\bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
+\bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+\bibitem{LW} M.~Lacey and B.~Wick, \emph{Two weight inequalities for Riesz transforms: uniformly full dimension weights}, arXiv:1312.6163.
+\bibitem{AST23} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{A $T1$ theorem for general smooth Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II}, J. Funct.\ Anal.\ \textbf{285} (2023), 110139; DOI 10.1016/j.jfa.2023.110139.
+\bibitem{SSU} E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Energy counterexamples in two weight Calder\'on--Zygmund theory}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2021}, 16273ff.; DOI 10.1093/imrn/rnz269.
+\bibitem{AST25} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
+\bibitem{AST26} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond.\ Math.\ Soc.\ \textbf{113} (2026); DOI 10.1112/jlms.70385; arXiv:2308.15739.
+\bibitem{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$ fractional vector Riesz transforms and doubling measures}, J. Geom.\ Anal.\ \textbf{35} (2025), 44.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N201. Extended Permanence Conjecture (endotactic $\kappa$-variable mass-action / power-law systems)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial and power-law dynamical systems with time-dependent rates).\\
+\textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~4 ``Endotactic networks'', displayed conjecture with footnote (p.~10 of arXiv v2).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We conjecture that endotactic $\kappa$-variable mass action systems are permanent for any number of species.
+\end{quote}
+\noindent --- \cite[Section~1, p.~2]{CNP}; and, after ``We conjecture that the same results are true for any number of species:'',
+\begin{quote}
+\textbf{Extended Permanence Conjecture.} \emph{Any endotactic $\kappa$-variable mass-action\footnote{Same for power-law.} system is permanent.}
+\end{quote}
+\noindent --- \cite[Section~4, p.~10]{CNP}.
+
+\subsection*{Precise restatement}
+Let $\mathcal R$ be a finite set of reactions $P\to P'$ between complexes $P\ne P'\in\Z^d_{\ge0}$, and consider the $\kappa$-variable mass-action system
+\[
+\dot c(t)=\sum_{P\to P'\in\mathcal R}\kappa_{P\to P'}(t)\,c(t)^P\,(P'-P),
+\]
+where $\kappa:[0,\infty)\to(\eta,1/\eta)^{\mathcal R}$ is piecewise differentiable for some $0<\eta<1$. \emph{Endotactic}: for every $v\neq0$ with $\mathcal R_v=\{P\to P':(P'-P)\cdot v\ne0\}\neq\emptyset$, no reaction whose source $P$ minimizes $P\cdot v$ over the sources of $\mathcal R_v$ has its target $P'$ with $P'\cdot v<P\cdot v$ \cite[Definition~4.3]{CNP} (written there for two species; weakly reversible networks are endotactic). \emph{Permanent} \cite[Section~2]{CNP}: for each stoichiometric compatibility class $\Sigma=(c^0+\mathrm{span}\{P'-P\})\cap\R^d_{\ge0}$ there is $\varepsilon>0$ such that every trajectory with $c(0)\in\Sigma\cap\R^d_{>0}$ satisfies $\varepsilon<\liminf_tc_i(t)\le\limsup_tc_i(t)<1/\varepsilon$ for all $i$. Equivalently, all positive trajectories in $\Sigma$ eventually enter one compact subset of $\R^d_{>0}$.
+
+\begin{conjecture*}[Extended Permanence Conjecture]
+For every $d$, every endotactic network on $d$ species and every rate function $\kappa$ as above, the system is permanent. The same is conjectured (footnote) for power-law systems \cite[Section~8.2]{CNP}
+\[
+\dot c(t)=\sum_{P\in\mathcal{SC}}\ \sum_{v\in V(P)}\kappa_{P,v}(t)\,c^P\,v,\qquad\kappa_{P,v}(t)\in(\eta,1/\eta),
+\]
+with a finite set of sources $\mathcal{SC}\subset\R^d$ (real exponents), reaction vectors $V(P)$, and endotacticity defined for the reactions $P\to P+v$.
+\end{conjecture*}
+\noindent The conjecture implies the Extended Persistence Conjecture (N200), the Persistence Conjecture (N199) and the Global Attractor Conjecture (N202); Gopalkrishnan--Miller--Shiu \cite{GMS} call it the ``extended permanence conjecture''.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} True for $d=2$ \cite[Theorem~6.4]{CNP}, including power-law systems with real exponents \cite[Section~8.2]{CNP}. A consequence for $d=2$: autonomous endotactic systems with $\kappa=\kappa(c)$ have a positive equilibrium (remark after Theorem~6.4, via Brouwer's theorem).
+\item \textbf{Strongly endotactic networks.} Gopalkrishnan--Miller--Shiu \cite{GMS}: strongly endotactic networks with $\kappa$-variable (``tempered'') rates are permanent in every dimension.
+\item \textbf{First-order networks.} C.~Xu \cite{Xu} (v2, 30 Nov 2025): first-order endotactic systems are permanent.
+\item \textbf{Weakly reversible networks with constant rates.} Permanence is claimed in an unrefereed AI-generated preprint of 5 Oct 2026 (see N199). That class is neither contained in nor equal to the endotactic $\kappa$-variable class, and the claim awaits validation (Feliu \cite{Fel}).
+\item \textbf{Unverified deposits (not counted).} AI-assisted Zenodo deposits claim the conjecture itself: S.~Shimizu \cite{Shi} (11 Oct 2026) and M.~Mislan \cite{Mis} (17 Oct 2026; abstract: ``For a finite ordinary endotactic reaction network, measurable reaction rates in a fixed positive compact box admit a compact convex invariant absorbing set in every positive stoichiometric class.''). Both rely on the unvalidated machine-generated preprints. Shimizu's claim is explicitly conditional, and its record disclaims peer review, formal verification and resolution of the general problem. Neither is peer reviewed.
+\item \textbf{Most recent confirmation of openness.} Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture; Feliu \cite{Fel} (Oct 2026) still lists the (extended) permanence conjecture as a conjecture.
+\item \textbf{What remains open.} Nonlinear endotactic but not strongly endotactic systems with $d\ge3$ species. For genuinely power-law (real-exponent) endotactic systems nothing beyond $d=2$ was found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{CNP} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050.
+\bibitem{GMS} M.~Gopalkrishnan, E.~Miller, A.~Shiu, \emph{A geometric approach to the Global Attractor Conjecture}, SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{13} (2014), no.~2, 758--797; arXiv:1305.5303.
+\bibitem{Xu} C.~Xu, \emph{First order endotactic reaction networks}, arXiv:2409.01598 (v2, 30 Nov 2025).
+\bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (Jan 2026).
+\bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
+\bibitem{Shi} S.~Shimizu, \emph{Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates}, Zenodo deposit (11 Oct 2026), DOI 10.5281/zenodo.23252813.
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, Zenodo deposit (17 Oct 2026), DOI 10.5281/zenodo.23442568.
+\end{thebibliography}
+\end{document}

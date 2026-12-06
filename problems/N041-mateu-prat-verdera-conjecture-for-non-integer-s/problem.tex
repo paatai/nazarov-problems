@@ -1,0 +1,103 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N041. Mateu--Prat--Verdera conjecture for non-integer $s$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} (seven formulations of the same conjecture)
+\begin{itemize}[nosep,leftmargin=2.2em]
+\item[(1)] V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{101} (2010), no.~3, 727--758, DOI~10.1112/plms/pdq003; arXiv:0801.1855; \S11, last paragraph (after Corollary~4.8), p.~32 \cite{ENV10}.
+\item[(2)] B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938, DOI~10.1090/S1061-0022-2013-01272-6; arXiv:1204.2135; Introduction, display (1.3), p.~2, and \S7 ``The exponential potential and capacity'', Conjecture, p.~45 \cite{JNV13}.
+\item[(3)] B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638, DOI~10.1007/s11854-018-0047-6; arXiv:1409.8556; \S1.1, Part~II paragraph, p.~2 \cite{JN18}.
+\item[(4)] B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S1.3, p.~4 and footnote \cite{JN19}.
+\item[(5)] B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, arXiv:1604.02014 (2016); \S1, p.~3 \cite{JN16}.
+\item[(6)] B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S1.1, p.~4 \cite{JNT18}.
+\item[(7)] B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293, DOI~10.1090/memo/1293; arXiv:1602.02821; \S1, p.~3 \cite{JNRT20}.
+\end{itemize}
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+For integer $s\in(0,d)$ the opposite inequality $\gamma_{s,+}(E)\le C\cdot C_{\frac23(d-s),\frac32}(E)$ is false. In fact, for a smooth $s$-dimensional manifold $E$ in $\R^d$ we have $\gamma_{s,+}(E)>0$ by the obvious reason that natural Lebesgue measure on it gives bounded Riesz transform operator (this is from the classical Calder\'on-Zygmund theory). On the other hand, it has been noticed (for example in \cite{MPV05}) that any measure $\mu$ with finite Wolff's energy should have $\mu(B(x,r))=o(r^s)$ for $\mu$ a.\,e.\ $x$. On a smooth $s$-dimensional manifold it can be only zero measure, so $C_{\frac23(d-s),\frac32}(E)=0$. The question about validity of the inequality $\gamma_{s,+}(E)\le C\cdot C_{\frac23(d-s),\frac32}(E)$ for all non-integer $s\in(0,d)$ remains open. We believe that this is the case.
+\end{quote}
+\noindent\hfill --- \cite[\S11, p.~32]{ENV10}
+\begin{quote}
+Here we settle the case of $s\in (d-1,d)$. The case of $s\in (1,d-1)\backslash \Z$ remains open.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~3]{JNRT20}
+\begin{quote}
+It is an open problem whether the boundedness of the $s$-Riesz transform is equivalent to the Wolff energy condion [$\mathcal W_2(\mu,Q)\le C\mu(Q)$ for all cubes $Q$] if $s\in (1,d-1)\backslash \N$.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~3]{JN16}
+
+\subsection*{Precise restatement}
+Let $d\ge2$ and $s\in(0,d)$. For a positive Borel measure $\mu$ on $\R^d$ let $R^s_\mu f(x)=\int\frac{x-y}{|x-y|^{s+1}}f(y)\,d\mu(y)$ ($L^2(\mu)$-boundedness means uniform boundedness of the truncations), and define the Wolff energy of a cube $Q$ and the Wolff potential by
+\[\mathcal W(\mu,Q)=\int_Q\int_0^\infty\Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigr)^2\frac{dr}{r}\,d\mu(x),\qquad W^\mu(x)=\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}{r}.\]
+For compact $E\subset\R^d$ let $\gamma_{s,+}(E)=\sup\{\|\mu\|:\mu\ge0,\ \operatorname{supp}\mu\subset E,\ \|R^s\mu\|_{L^\infty(\R^d)}\le1\}$, and let $C_{\alpha,p}(E)=\sup_{\mu\ge0,\,\operatorname{supp}\mu\subset E}\bigl(\mu(E)/\|I_\alpha*\mu\|_{L^{p'}}\bigr)^p$ be the nonlinear Riesz capacity, with $I_\alpha(x)=c_{d,\alpha}|x|^{\alpha-d}$. For $\alpha=\frac23(d-s)$, $p=\frac32$, Wolff's inequality gives $\|I_\alpha*\mu\|_{L^3}^3\asymp\int W^\mu\,d\mu$.
+\begin{conjecture*}[Mateu--Prat--Verdera]
+Let $s\in(0,d)\setminus\Z$. If $\mu$ is non-atomic and $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mathcal W(\mu,Q)\le C\mu(Q)$ for every cube $Q$, with $C$ depending on $d$, $s$ and the operator norm. Equivalently (capacity form), $\gamma_{s,+}(E)\le C(d,s)\,C_{\frac23(d-s),\frac32}(E)$ for all compact $E\subset\R^d$.
+\end{conjecture*}
+The open case is $d\ge3$, $s\in(1,d-1)\setminus\Z$, which is exactly the range of (5)--(7); (1), (2), (4) are stated for all non-integer $s$ (resp.\ $s>1$), and (3) for $s\in(d-1,d)$ ``and conjecturally all non-integer $s$''.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}[itemsep=1pt]
+\item \emph{$s\in(0,1)$:} proved by Mateu--Prat--Verdera \cite{MPV05} via Menger-curvature-type symmetrization, including the capacity comparability $\gamma_{s,+}\asymp C_{\frac23(d-s),\frac32}$.
+\item \emph{Sufficiency, all $s\in(0,d)$:} the Wolff energy condition implies boundedness of all $s$-dimensional singular integrals with smooth odd kernels (MPV's method; see \cite[Theorem~B]{JNT18} and \cite[Appendix~A]{JN19}); in capacity form, $\gamma_{s,+}(E)\ge c\,C_{\frac23(d-s),\frac32}(E)$ for all $0<s<d$ \cite[Corollary~4.8]{ENV10}. Volberg's comparability $\gamma_{s,+}\asymp\gamma_{\rm op}$ \cite{Vol03} links the capacity and measure forms.
+\item \emph{$s\in(d-1,d)$: proved.} After the qualitative result of Eiderman--Nazarov--Volberg \cite{ENV14} and the partial quantitative results \cite{JNV13} (an exponential potential) and \cite[Theorem~1.3]{JN19} ($\int W_p^\mu\,d\mu<\infty$ for some large $p$, $W^\mu_p$ defined like $W^\mu$ with exponent $p$), Jaye--Nazarov--Reguera--Tolsa \cite[Theorem~1.1]{JNRT20} proved that $R^s_\mu$ is bounded on $L^2(\mu)$ iff the Wolff energy condition holds (quantitative form: \cite[Theorem~4.1]{JNRT20}). Hence (3) is solved as stated, and (1), (2), (4) are solved on $(0,1)\cup(d-1,d)$.
+\item \emph{Larger operator classes, all non-integer $s$:} all $s$-dimensional CZOs with antisymmetric kernels bounded $\Leftrightarrow$ Wolff condition \cite{JN16}; all Mattila--Preiss-type SIOs, or the associated square function, bounded $\Leftrightarrow$ Wolff condition \cite{JNT18}.
+\item \emph{Special supports:} uniformly disconnected sets (Reguera--Tolsa \cite{RT16}); Cantor sets (Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}).
+\item \emph{$s\in(1,d-1)\setminus\Z$:} only Vihtil\"a's qualitative theorem \cite{Vih96} (unboundedness if the lower $s$-density is positive $\mu$-a.e.) is known; even the qualitative ENV-type statement is open (problem N045).
+\item \emph{Most recent confirmation of openness:} the quotes of \cite{JNRT20} (2020) and \cite{JN16} above. No 2021--2026 paper revisits the conjecture; Tolsa's ICM 2026 survey does not discuss non-integer $s$ (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{ENV10} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
+\bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
+\bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556 (``Basic Theory'').
+\bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+\bibitem{JN16} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, arXiv:1604.02014 (2016).
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112; arXiv:1612.04754.
+\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293; arXiv:1602.02821.
+\bibitem{MPV05} J.~Mateu, L.~Prat, J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J.\ Reine Angew.\ Math.\ \textbf{578} (2005), 201--223. DOI~10.1515/crll.2005.2005.578.201.
+\bibitem{ENV14} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23; arXiv:1109.2260.
+\bibitem{Vol03} A.~Volberg, \emph{Calder\'on--Zygmund capacities and operators on nonhomogeneous spaces}, CBMS Regional Conf.\ Ser.\ Math.\ \textbf{100}, Amer.\ Math.\ Soc., 2003.
+\bibitem{RT16} M.~C.~Reguera, X.~Tolsa, \emph{Riesz transforms of non-integer homogeneity on uniformly disconnected sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~10, 7045--7095.
+\bibitem{Tol11} X.~Tolsa, \emph{Calder\'on--Zygmund capacities and Wolff potentials on Cantor sets}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 195--223.
+\bibitem{EV11} V.~Eiderman, A.~Volberg, \emph{$L^2$-norm and estimates from below for Riesz transforms on Cantor sets}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), no.~4, 1077--1112.
+\bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
+\end{thebibliography}
+}
+\end{document}

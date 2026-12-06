@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T2A,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+% the T2A font encoding (Cyrillic quotes) predefines \C
+\renewcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N125. Zeros of exponential sums with bounded complex frequencies in discs of radius $\delta l$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: zeros of exponential polynomials, Tur\'an-type lemmas).\\
+\textbf{Source:} (1) F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. Problem~1 (``\foreignlanguage{russian}{ПРОБЛЕМА}~1''), p.~120 of the Russian original, motivated at the end of p.~119.
+(2) F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~4, \S4.1, proof sketch of Proposition~4.1, paragraph just before Lemma~4.3 (quoted from the author's archived English draft, which has no page numbers).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\begin{otherlanguage}{russian}
+Основным препятствием к доказательству неулучшаемого (если не интересоваться точным значением постоянной, а она неизвестна даже для двух отрезков) неравенства
+\[
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}e^{|I|\max_j|\mathrm{Im}\,\lambda_j|}\sup_E|p| \qquad (*)
+\]
+является отсутствие такой же полной информации о комплексных нулях $p(z)$, какую в случае $\lambda_j\in\mathbb R$ доставляет лемма Лангера. Для доказательства $(*)$ вполне достаточно положительного решения следующего вопроса:
+
+ПРОБЛЕМА 1. Существует ли абсолютная постоянная $\delta>0$, такая что никакой экспоненциальный полином $p(z)=\sum_{k=1}^n c_ke^{i\lambda_kz}$ с показателями $\lambda_j\in\mathbb C$, $|\lambda_j|\le1$ не может иметь $l+n-1$ нулей в круге радиуса $\delta l$ ни при каком $l\in\mathbb N$?
+
+Насколько я понимаю, это неясно даже при $l=1$. Лемма Турана в сочетании с неравенством Иенсена позволяет увидеть лишь, что в любом круге радиуса $l$ не более $A(l+n-1)$ нулей, а это приводит к лишнему постоянному множителю в показателе степени.
+\end{otherlanguage}
+\end{quote}
+\noindent --- \cite[pp.~119--120]{N92}. \emph{Translation:}
+\begin{quote}
+The main obstacle to proving the unimprovable (if one is not interested in the exact value of the constant, which is unknown even for two intervals) inequality $(*)$ is the absence of the same complete information on the complex zeros of $p(z)$ that Langer's lemma provides when $\lambda_j\in\R$. For the proof of $(*)$ a positive solution of the following question is quite sufficient: PROBLEM 1. Does there exist an absolute constant $\delta>0$ such that no exponential polynomial $p(z)=\sum_{k=1}^n c_ke^{i\lambda_kz}$ with exponents $\lambda_j\in\C$, $|\lambda_j|\le1$, can have $l+n-1$ zeros in a disc of radius $\delta l$, for any $l\in\N$? As far as I understand, this is unclear even for $l=1$. Tur\'an's lemma combined with Jensen's inequality only shows that every disc of radius $l$ contains at most $A(l+n-1)$ zeros, and this leads to a superfluous constant factor in the exponent.
+\end{quote}
+The same question reappears in \cite{N93}:
+\begin{quote}
+But the information we get from Lemma~4.2 is not sufficient to investigate the set where $Q(z)$ is small: though for every $z\in\bigl[-\frac12,\frac12\bigr]$, except, may be, a set of measure $44h$, the Kartan type estimate $|z-z_j|\ge\frac{jh}{(n-1)}$ is still valid (as above, $z_j$ are the complex zeros of the polynomial $Q(z)$ enumerated so that the numbers $|z-z_j|$ are monotone nondecreasing), Lemma~4.2 provides us with a nontrivial \emph{a priori} estimate of $|z-z_j|$ only for $j>4(n-1)$, not for $j>(n-1)$ (as we need). I do not know whether in our case one can prove the inequality $|z-z_j|\ge\gamma\frac{j-(n-1)}{(n-1)}$ with some universal constant $\gamma>0$; we shall pass over this difficulty in another way.
+\end{quote}
+\noindent --- \cite[\S4.1]{N93}. There $\tilde p(z)=\sum_{k=1}^n c_ke^{\tilde\lambda_kz}$ with $|\tilde\lambda_k|\le n-1$ has the Hadamard factorization $\tilde p=ce^{az}Q(z)R(z)$, and Lemma~4.2 of \cite{N93} says that ``the number of zeros of $p(z)$ inside each disk of radius $r>0$ does not exceed $4(n-1)+7\lambda r$'', where $\lambda=\max_k|\lambda_k|$.
+
+\subsection*{Precise restatement}
+For $n\in\N$ let $\mathcal E_n$ be the set of entire functions $p(z)=\sum_{k=1}^n c_ke^{i\lambda_kz}\not\equiv0$ with $c_k\in\C$, $\lambda_k\in\C$, $|\lambda_k|\le1$. For a disc $D$ let $N_p(D)$ be the number of zeros of $p$ in $D$, counted with multiplicity.
+
+\begin{problem*}
+Is there an absolute constant $\delta>0$ such that $N_p(D)\le l+n-2$ for all $n,l\in\N$, all $p\in\mathcal E_n$ and all discs $D\subset\C$ of radius $\delta l$?
+\end{problem*}
+
+\noindent Up to the value of the absolute constant, this is equivalent to each of the following: (i) $N_p(D(z_0,r))\le(n-1)+r/\delta$ for all $p\in\mathcal E_n$, $z_0\in\C$, $r>0$; (ii) (the form in \cite{N93}) for every $\tilde p(z)=\sum_{k=1}^nc_ke^{\tilde\lambda_kz}\not\equiv0$ with $|\tilde\lambda_k|\le n-1$, every $z\in\C$ and every enumeration $z_1,z_2,\dots$ of the zeros of $\tilde p$ with $|z-z_j|$ nondecreasing, $|z-z_j|\ge\gamma\,(j-(n-1))/(n-1)$ for all $j$. Form (ii) is (i) after the substitution $z\mapsto(n-1)z$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the sources.} Tur\'an's lemma with Jensen's inequality gives at most $A(l+n-1)$ zeros in every disc of radius $l$ \cite[p.~120]{N92}; \cite[Lemma~4.2]{N93} gives $4(n-1)+7\lambda r$ for discs of radius $r$. The motivating inequality $(*)$ was later proved in \cite{N93} (Theorem~I, Proposition~4.1) by another route (Lemma~4.3, a lower bound for a product over the zeros with indices $n,\dots,11(n-1)$), so the problem survives as an independent question about zeros.
+\item \textbf{The case $l=1$ was settled before the question was asked.} Hayman \cite[Theorem~7]{Hay}: an exponential polynomial of order $n$ whose frequencies satisfy $\max|\omega_\nu|=\Delta$ ``has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$''. Hence $\delta=0.025$ works for $l=1$.
+\item \textbf{Large $l$.} Tijdeman \cite{Tij} (as quoted in \cite{Hay}): every disc of radius $R$ contains at most $3(n-1)+4R\Delta$ zeros, $\Delta=\max|\lambda_k|$. With $R=\delta l$, $\Delta\le1$ and $0<\delta<\frac14$ this is $\le l+n-2$ as soon as $l\ge(2n-1)/(1-4\delta)$, so the problem has a positive answer for $l\ge Cn$ (elementary remark from the project's openness check).
+\item \textbf{Spectra of bounded path length.} Khovanskii--Yakovenko \cite[Theorem~2]{KY}: in a bounded convex domain $U$, a quasipolynomial of degree $d$ with spectrum $\Lambda$ has at most $d-1+\frac1\pi\ell(\Lambda)\operatorname{diam}U$ isolated zeros, where $\ell(\Lambda)$ is the length of the shortest polygonal line through $\Lambda$, and this is $<d-1+2(\sqrt{\#\Lambda}+1)\operatorname{diam}\Lambda\cdot\operatorname{diam}U$. For a disc of radius $r$ this gives $N_p\le(n-1)+\frac{2r}{\pi}\ell(\Lambda)$, and $\frac{2r}\pi\ell(\Lambda)<8(\sqrt n+1)r$ when $|\lambda_k|\le1$. Consequences (openness-check remarks): the problem has a positive answer with an absolute $\delta$ whenever $\ell(\Lambda)=O(1)$ (for instance real frequencies, or frequencies on a curve of bounded length); in general it holds with $\delta\asymp n^{-1/2}$ in place of an absolute constant. The method goes back to Voorhoeve's index \cite{Voo}.
+\item \textbf{Best known bounds now and what remains open.} A disc of radius $r$ contains at most $\min\{3(n-1)+4r,\;(n-1)+\frac{2r}\pi\ell(\Lambda)\}$ zeros of $p\in\mathcal E_n$, and at most $n-1$ if $r\le0.025$. Open: the range $2\le l<Cn$ when the frequencies are spread over the unit disc ($\ell(\Lambda)\gg1$). The coefficient $1$ in front of $n-1$ must survive; Tijdeman's bound loses a factor $3$ there, the Khovanskii--Yakovenko bound a factor $\asymp\sqrt n$ in front of $r$.
+\item \textbf{Most recent confirmation of openness.} No paper restating the problem was found (openness check of 6 December 2026). The Khovanskii--Yakovenko bound (1996) is the latest general zero count found, and none of its 36 citing works listed by OpenAlex addresses the question.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Hay} W.~K.~Hayman, \emph{Differential inequalities and local valency}, Pacific J.\ Math.\ \textbf{44} (1973), no.~1, 117--137.
+\bibitem{Tij} R.~Tijdeman, \emph{On the number of zeros of general exponential polynomials}, Nederl.\ Akad.\ Wetensch.\ Proc.\ Ser.~A \textbf{74} = Indag.\ Math.\ \textbf{33} (1971), 1--7, DOI 10.1016/S1385-7258(71)80003-3.
+\bibitem{KY} A.~Khovanskii, S.~Yakovenko, \emph{Generalized Rolle theorem in $\mathbb R^n$ and $\mathbb C$}, J.\ Dynam.\ Control Systems \textbf{2} (1996), no.~1, 103--123, DOI 10.1007/BF02259625.
+\bibitem{Voo} M.~Voorhoeve, \emph{On the oscillation of exponential polynomials}, Math.\ Z.\ \textbf{151} (1976), no.~3, 277--294, DOI 10.1007/BF01214940.
+\end{thebibliography}
+\end{document}

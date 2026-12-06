@@ -1,0 +1,89 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N015. The Iwaniec conjecture $\|B\|_{L^p\to L^p}=p^*-1$ for the Beurling--Ahlfors transform}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} A.~Volberg and F.~Nazarov, \emph{Heating of the Ahlfors--Beurling operator, and estimates of its norm}, Algebra i Analiz \textbf{15} (2003), no.~4, 142--158 (Russian); English transl.\ St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~4, 563--573; DOI 10.1090/S1061-0022-04-00822-2; zbMATH 1061.47042 (no arXiv version). Location: \S0 (Introduction, ``Main objects and results''), formula (0.1), p.~142 of the Russian original (Russian journal pagination; section numbers agree with the translation), and the abstract.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+The original is in Russian; quoted from the published English translation (\S0 and the English abstract):
+\begin{quote}
+Our goal is to present a new estimate of the norm of $T$. This estimate falls short of the proof of the well-known conjecture saying that
+\[
+\|T\|_{L^p\to L^p} = p-1, \qquad p \ge 2. \tag{0.1}
+\]
+Here we show that $\|T\|_{L^p\to L^p} \le 2(p-1)$ for all $p \ge 2$, which is two times worse than (0.1).
+
+\smallskip
+(Abstract) The method of Bellman function is used; however, the exact Bellman function of the problem has not been found. Instead, a certain approximation to the Bellman function is employed, which leads to the factor $2$ on the right (in place of the conjectural $1$).
+\end{quote}
+\hfill --- \cite{NV03}, \S0, p.~142, and abstract. Here $T$ is the Beurling--Ahlfors operator.
+
+\subsection*{Precise restatement}
+Let $B\varphi(z)=-\frac1\pi\,\mathrm{p.v.}\int_{\C}\frac{\varphi(\zeta)}{(z-\zeta)^2}\,dA(\zeta)$ be the Beurling--Ahlfors transform on $\C\cong\R^2$, i.e.\ the Fourier multiplier with symbol $\bar\xi/\xi$; equivalently $B=R_2^2-R_1^2+2iR_1R_2$, where $R_j$ are the Riesz transforms (symbols $-i\xi_j/|\xi|$). For $1<p<\infty$ let $p^*=\max\{p,\,p/(p-1)\}$.
+\begin{conjecture*}[Iwaniec, 1982 \cite{Iw}]
+$\|B\|_{L^p(\C)\to L^p(\C)}=p^*-1$ for all $1<p<\infty$; since $\|B\|_p=\|B\|_{p'}$, this is the same as $\|B\|_p=p-1$ for $p\ge2$.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Lower bound} $\|B\|_p\ge p^*-1$: Lehto \cite{Le}.
+\item \emph{Upper bounds before 2026:} $4(p^*-1)$ (Ba\~nuelos--Wang \cite{BW}); $2(p^*-1)$ (\cite{NV03}, and independently Ba\~nuelos--M\'endez-Hern\'andez \cite{BMH} via space-time Brownian motion); $1.575(p^*-1)$ (Ba\~nuelos--Janakiraman \cite{BJ}); $\|B\|_p\le1.4\,p$ for $p\ge1000$ and $\limsup_{p\to\infty}\|B\|_p/p\le1.3922$ (Borichev--Janakiraman--Volberg \cite{BJV}).
+\item \emph{Parts of $B$.} \cite{NV03}, Theorem 3.1: $\|R_1^2-R_2^2\|_p\le p-1$ and $\|2R_1R_2\|_p\le p-1$ for $p\ge2$; the factor $2$ comes from combining them. Geiss, Montgomery-Smith and Saksman \cite{GMSS} proved the matching lower bound, so the real part has norm exactly $p^*-1$.
+\item \emph{Reduction to quasiconvexity.} Baernstein and Montgomery-Smith \cite{BMS} showed that quasiconvexity of the Burkholder--\v{S}ver\'ak integrand $L(A)=|a_+|^2-|a_-|^2$ for $|A|\le1$, $L(A)=2|a_+|-1$ for $|A|>1$ (where $Az=a_+z+a_-\bar z$ and $|A|=|a_+|+|a_-|$) on $2\times2$ matrices implies the conjecture. Guerra \cite{Gu} proved this quasiconvexity on symmetric matrices, i.e.\ for test fields $\varphi=Du$.
+\item \emph{The claim (why UNCLEAR).} A.~Agazzi, K.~Astala, R.~Ba\~nuelos and seventeen coauthors (full list in the bibliography) \cite{AAB}, in an unrefereed preprint (v2, 2026-10-08), state in the abstract: ``We confirm a conjecture posed by T.\ Iwaniec in 1982: the $L^p$ norm of the Beurling--Ahlfors transform is $p-1$ if $p\geq 2$, and $(p-1)^{-1}$ if $1<p\leq 2$.'' Their Theorem~1 is the full quasiconvexity of $L$ on $2\times2$ matrices, $\int_Q[L(A+D\varphi)-L(A)]\,dx\ge0$ for periodic $\varphi:\R^2/\Z^2\to\R^2$; Corollary~2 gives $\|B\|_p=p^*-1$ through the reduction of \cite{BMS}. The paper's AI disclosure states that its key ideas were machine-generated. Under the project's status policy, a claim resting only on an AI-assisted unrefereed preprint (or only on a machine-checked formalization) is marked UNCLEAR (``claimed solved''); it is not to be attacked.
+\item \emph{Supporting evidence for the claim.} A public machine-checked formalization of Corollary~2 exists in a public code repository (last updated 2026-11-24); it was inspected but not rebuilt in the openness check. Later 2026 preprints treat the result as known: Cantero, Clop, Faraco and Horas \cite{CCFH} (``with norm recently found to be $\|B\|_p=p-1$ for $p>2$''), Moen and P\'erez Moreno \cite{MP} (``see [AABetal26] for the sharp norm''); \cite{MTY} and \cite{BKS} also cite it. No dispute was found. The project's openness check followed the proof of Theorem~1 by hand, tested its key identity numerically (maximal error $3.3\cdot10^{-6}$) and tested the inequality on $3000$ random trigonometric test fields (minimum $-1.1\cdot10^{-16}$, i.e.\ zero up to rounding); no gap was found.
+\item \emph{Most recent confirmation of openness} (before the claim): the best proved bound was about $1.575(p^*-1)$ \cite{BJ}.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NV03} A.~Volberg and F.~Nazarov, \emph{Heating of the Ahlfors--Beurling operator, and estimates of its norm}, Algebra i Analiz \textbf{15} (2003), no.~4, 142--158 (Russian); English transl.\ St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~4, 563--573; DOI 10.1090/S1061-0022-04-00822-2.
+\bibitem{Iw} T.~Iwaniec, \emph{Extremal inequalities in Sobolev spaces and quasiconformal mappings}, Z. Anal.\ Anwendungen \textbf{1} (1982), no.~6, 1--16; DOI 10.4171/ZAA/37.
+\bibitem{Le} O.~Lehto, \emph{Remarks on the integrability of the derivatives of quasiconformal mappings}, Ann.\ Acad.\ Sci.\ Fenn.\ Ser.~A~I No.~371 (1965), 8~pp.
+\bibitem{BW} R.~Ba\~nuelos and G.~Wang, \emph{Sharp inequalities for martingales with applications to the Beurling--Ahlfors and Riesz transforms}, Duke Math.\ J. \textbf{80} (1995), no.~3, 575--600.
+\bibitem{BMH} R.~Ba\~nuelos and P.~J. M\'endez-Hern\'andez, \emph{Space-time Brownian motion and the Beurling--Ahlfors transform}, Indiana Univ.\ Math.\ J. \textbf{52} (2003), 981--990; DOI 10.1512/iumj.2003.52.2218.
+\bibitem{BJ} R.~Ba\~nuelos and P.~Janakiraman, \emph{$L^p$-bounds for the Beurling--Ahlfors transform}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{360} (2008), no.~7, 3603--3612; DOI 10.1090/S0002-9947-08-04537-6.
+\bibitem{BJV} A.~Borichev, P.~Janakiraman and A.~Volberg, \emph{Subordination by conformal martingales in $L^p$ and zeros of Laguerre polynomials}, Duke Math.\ J. \textbf{162} (2013), no.~5, 889--924.
+\bibitem{GMSS} S.~Geiss, S.~Montgomery-Smith and E.~Saksman, \emph{On singular integral and martingale transforms}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{362} (2010), no.~2, 553--575; DOI 10.1090/S0002-9947-09-04953-8.
+\bibitem{BMS} A.~Baernstein~II and S.~J. Montgomery-Smith, \emph{Some conjectures about integral means of $\partial f$ and $\bar\partial f$}, in: Complex Analysis and Differential Equations (Uppsala, 1997), Acta Univ.\ Upsaliensis Skr.\ Uppsala Univ.\ C Organ.\ Hist.\ \textbf{64}, Uppsala Univ., Uppsala, 1999, 92--109.
+\bibitem{Gu} A.~Guerra, \emph{Quasiconvexity of the Burkholder function on symmetric matrices}, arXiv:2608.23388 (2026).
+\bibitem{AAB} A.~Agazzi, K.~Astala, R.~Ba\~nuelos, G.~Bruno, G.~Cassese, D.~Faraco, A.~Guerra, M.~Hormozi, B.~Kirchheim, A.~Koski, V.~Kova\v{c}, J.~Kristensen, F.~Pasqualotto, I.~Prause, E.~Saksman, V.~\v{S}ver\'ak, L.~Sz\'ekelyhidi, R.~Tione, A.~Volberg and H.~Yang, \emph{Sharp Higher Integrability Theory, Part~I: The $L^p$-norm of the Beurling--Ahlfors transform}, arXiv:2609.28311 (v2, 2026), unrefereed.
+\bibitem{CCFH} J.~C. Cantero, A.~Clop, D.~Faraco and D.~Horas, \emph{Well-posedness of compressible 2D nonlinear transport equations and quasiconformal maps}, arXiv:2611.23073 (2026).
+\bibitem{MP} K.~Moen and C.~P\'erez Moreno, \emph{Pointwise Riesz potential bounds for rough singular integrals}, arXiv:2610.31888 (2026).
+\bibitem{MTY} G.~N. Memana, N.~S. Trudinger and P.-L. Yung, \emph{Fractional elementary symmetric functions and Hessian estimates in the plane}, arXiv:2610.19410 (2026).
+\bibitem{BKS} A.~Braides, J.~Kristensen and S.~Scalabrino, \emph{Energies with values in networks and geometric quasiconvexity}, arXiv:2610.32444 (2026).
+\end{thebibliography}
+\end{document}

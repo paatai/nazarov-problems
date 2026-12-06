@@ -22,3 +22,9 @@ The checker's half-page argument is in catalog/openness/A2_weights.md (block "P0
 
 ## O4 (P089-Q1) — the centered Lerner inequality fails at the endpoint $p=n/(n-2)$ for balls, $n\ge3$ [claimed]
 Claim and argument: catalog/openness/A2_weights.md (block "P089-Q1"); the failure for $p>n/(n-2)$ is the known part.
+
+## O5 (W001-Q3, Nazarov's unsolved-problems page, problem 3) — the literal question has a negative answer [claimed]
+Claim: with two-sided index and no uniform bound, f_k = φ_{ν_2(k)+1} (outer functions φ_m with |φ_m| = e^{-m} off disjoint arcs J_m,
+φ_m(0) = 1), f_0 = 0, gives (f_k(z))_k limit-periodic (hence almost periodic) for every z ∈ T while f_k(0) = 1 − δ_{k0} is not almost
+periodic; the one-sided index case is trivially false (f_k = z^k). Natural bounded version open (partial reduction in the checker's
+block). Source: catalog/openness/W001_unsolved_page.md (block W001-Q3).

@@ -3015,3 +3015,148 @@ problems:
   solution_citation: 'Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball''s upper and Nazarov''s lower bound, $n^{1/4}$.'
   our_status: No progress yet.
   openness_file: catalog/openness/ATT_attributed.md
+- id: N227
+  slug: the-positivity-set-of-a-harmonic-polynomial-in-r
+  title: The positivity set of a harmonic polynomial in R^3 is not polynomially small
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q1
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N228
+  slug: joel-shapiro-s-question-z-n-f-z-n-0-for-self-map
+  title: 'Joel Shapiro''s question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)'
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q10
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N229
+  slug: does-f-0-hold-for-integrable-f-g-with-disjoint-s
+  title: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q11
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N230
+  slug: dividing-an-equilateral-triangle-into-n-congruen
+  title: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q2
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N231
+  slug: almost-periodicity-at-the-centre-from-almost-per
+  title: Almost periodicity at the centre from almost periodicity on the circle
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q3
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+  target: mini-observations
+- id: N232
+  slug: the-salem-ingham-inequality-in-l-p-0-p-2-for-spe
+  title: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q4
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N233
+  slug: uniform-zygmund-type-inequality-for-random-spars
+  title: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q5
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N234
+  slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
+  title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q6
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N235
+  slug: uniform-l-bound-for-the-forced-constant-coeffici
+  title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q7
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+  target: energy-chain
+- id: N236
+  slug: is-every-f-subset-of-the-circle-a-set-of-converg
+  title: Is every F_σδ subset of the circle a set of convergence of a power series?
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q8
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: SOLVED
+  solution_citation: '- T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 '
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md
+- id: N237
+  slug: weak-1-1-bound-for-the-fancy-maximal-function-su
+  title: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)
+  area: Problems from Nazarov's own problem page
+  catalog_ids:
+  - W001-Q9
+  source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
+  source_short: Nazarov (web page)
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/W001_unsolved_page.md

@@ -1,0 +1,78 @@
+% Nazarov problem collection -- N151
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N151. A real-variable proof of the Beurling--Malliavin ``energy'' theorem}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl.\ St.\ Petersburg Math.\ J.\ \textbf{17} (2006), no.~5, 699--744; DOI 10.1090/S1061-0022-06-00926-5 (no arXiv version) \cite{MNH}. Location: \S3.4 ``Comments on the proofs of Theorem BM1'', pp.~729--730 of the English translation (foreshadowed in \S0.7, p.~701).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The main result of the paper [BM1] covered both Theorem BM1 (as stated in Subsection 0.2) and the multiplier theorem (see Subsection 3.1). Precisely these two statements became widely known. Moreover, the reading of [BM1] suggests that the authors of that paper treated their most general results merely as a tool for the proof of Theorem BM1 and the multiplier theorem, which were viewed as principal: the general result was even not mentioned in the introductory description of the paper and appeared at the end as a remark. In our opinion, that result is interesting for its own sake, and we regret to note that, as yet, we have not managed to prove it by using our elementary approach, which leads directly to Theorem BM1 and to the equivalent multiplier theorem.
+
+[\dots]
+
+\textbf{Theorem} (see [BM1]). If $L(\Omega)<+\infty$ and $E(k)<+\infty$, then for every $p\in[1,+\infty)$ there exists a nonzero function $f$ in $L^p_\omega$ with spectrum of arbitrarily small width.
+\end{quote}
+\hfill --- \cite[\S3.4, pp.~729--730]{MNH}; [BM1] is \cite{BM1}.
+
+\subsection*{Precise restatement}
+\emph{Notation} \cite[\S3.4]{MNH}. Let $\omega\in L^\infty(\R)$, $0\le\omega\le1$, $\Omega=|\log\omega|$, $k(x)=\Omega(x)/x$,
+\[
+L(\Omega)=\frac1\pi\int_\R\frac{\Omega(x)}{1+x^2}\,dx,\qquad
+E(k)=\iint_{\R\times\R}\Bigl(\frac{k(x)-k(y)}{x-y}\Bigr)^2dx\,dy,
+\]
+and $L^p_\omega=\{f\text{ measurable on }\R: f/\omega\in L^p(dx)\}$, $p\in[1,+\infty]$. A majorant is \emph{fully admissible} if for every $\sigma>0$ it dominates (in modulus) a nonzero $L^2$ function with spectrum in $[0,\sigma]$. For $p=\infty$ the result of \cite{BM1} reads \cite[\S3.4]{MNH}: if $L(\Omega)<\infty$ and $E(k)<\infty$, then for every $\varepsilon>0$ the regularized majorant
+\[
+\omega_\varepsilon(x)=\exp\Bigl(\frac{\varepsilon}{\pi}\int_\R\frac{\log\omega(t)}{|t-(x+i\varepsilon)|^2}\,dt\Bigr)
+\]
+is fully admissible; if $\Omega$ is Lipschitz, $\varepsilon$ can be dropped (this is Theorem BM1).
+
+\begin{problem*}
+Prove the Beurling--Malliavin ``energy'' theorem above (finite logarithmic integral $L(\Omega)<\infty$ and finite energy $E(\Omega/x)<\infty$ imply nonzero functions in $L^p_\omega$, $1\le p<\infty$, with spectrum of arbitrarily small width; and the full admissibility of $\omega_\varepsilon$ for $p=\infty$) by the elementary real-variable approach of \cite{MNH}, i.e.\ using only the Hilbert transform and no potential theory, energy (Dirichlet-integral) methods, or complex analysis.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Existing proofs.} The energy theorem is known only through the original proof \cite{BM1} and its expositions, which use energy or potential-theoretic methods (Koosis \cite{Koo}, Havin--J\"oricke \cite{HJ}). The real-variable method of \cite{MNH} proves BM1 (Lipschitz $\Omega$) and the multiplier theorem, but not the energy theorem.
+\item \emph{Partial real-variable extension.} Vasilyev \cite[Thm.~1.1]{Va24} proved, by real-variable methods, full admissibility for $\Omega\in L^1(dP)\cap V_\beta$: $\Omega$ is $\beta$-H\"older on dyadic blocks $J_j$ with constants $\kappa_j$ such that $\sum_j2^{-|j|}\kappa_j^{1/(1-\beta)}<\infty$ (here $dP=dx/(\pi(1+x^2))$). This is strictly more general than BM1 but does not contain the general finite-energy case.
+\item The survey of Belov and Havin \cite{BH} records no elementary proof of the energy theorem.
+\item \emph{What remains.} A real-variable proof of the theorem under the sole assumptions $L(\Omega)<\infty$, $E(k)<\infty$.
+\item \emph{Most recent confirmation of openness.} Limani's 2026 lecture notes \cite{Li26}, on this theorem: ``The proof is, again, long, and we refer the reader to [Koosis] and [Havin--J\"oricke] for details.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{MNH} J.~Mashreghi, F.~L.~Nazarov, V.~P.~Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; St.\ Petersburg Math.\ J.\ \textbf{17} (2006), 699--744.
+\bibitem{BM1} A.~Beurling, P.~Malliavin, \emph{On Fourier transforms of measures with compact support}, Acta Math.\ \textbf{107} (1962), 291--309.
+\bibitem{Koo} P.~Koosis, \emph{The Logarithmic Integral}, Vol.\ II, Cambridge Univ.\ Press, 1992.
+\bibitem{HJ} V.~Havin, B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Springer, Berlin, 1994.
+\bibitem{Va24} I.~Vasilyev, \emph{A generalization of the Beurling--Malliavin majorant theorem}, Anal.\ PDE \textbf{17} (2024), no.~9, 3355--3369; arXiv:2203.16674.
+\bibitem{BH} Yu.~Belov, V.~Havin, \emph{The Beurling--Malliavin multiplier theorem and its analogs for the de Branges spaces}, arXiv:1309.7130 (2013).
+\bibitem{Li26} A.~Limani, \emph{The uncertainty principle in harmonic analysis -- lecture notes on selected topics}, arXiv:2604.24900 (2026).
+\end{thebibliography}
+\end{document}

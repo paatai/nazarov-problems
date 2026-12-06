@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N203. Sample complexity of worst-case trace reconstruction}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: deletion channel; trace reconstruction).\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, in: Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2017, Montreal), 1042--1046; arXiv:1612.03599, DOI 10.1145/3055399.3055494 \cite{NP}. Section~1 (Introduction), paragraph before Theorem~1 (p.~1 of arXiv v1); also the abstract.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Given $T$ i.i.d.\ samples (known as \emph{traces}) $\widetilde{X}^{1}, \dots, \widetilde{X}^{T}$, all obtained from passing the same unknown string $x$ through the deletion channel, a trace reconstruction algorithm outputs an estimate $\widehat{X}$ which is a function of $\widetilde{X}^{1}, \dots, \widetilde{X}^{T}$. The main question is: Given $\delta>0$, how many samples are needed so that there is a choice of $\widehat{X}$ that satisfies $\P_x[\widehat{X} =x] \ge 1- \delta$ for every $x \in \{0,1\}^n$?\\
+(Here $\P_x$ is the law of $\widetilde{X}_{1}, \dots, \widetilde{X}_{T}$ when the original string was $x$.) Prior to this work, the best available upper bound, due to [HMPW08], was $T=\exp(\widetilde{O}(n^{1/2}))$.
+\end{quote}
+\noindent --- \cite[Section~1, p.~1]{NP}; [HMPW08] $=$ \cite{HMPW}.
+
+\subsection*{Precise restatement}
+Fix a deletion probability $q\in(0,1)$ and let $p=1-q$. The deletion channel maps $x=(x_0,\ldots,x_{n-1})\in\{0,1\}^n$ to the random string $\widetilde X$ obtained by deleting each bit independently with probability $q$ and concatenating the retained bits in order. For $\delta\in(0,1)$ let $T(n)=T(n,q,\delta)$ be the least $T$ for which there is an estimator $\widehat X=\widehat X(\widetilde X^1,\ldots,\widetilde X^T)$, the $\widetilde X^t$ being i.i.d.\ traces of $x$, with $\P_x[\widehat X=x]\ge1-\delta$ for every $x\in\{0,1\}^n$.
+
+\begin{question*}
+Determine the growth of $T(n)$ as $n\to\infty$ for fixed $q$ and $\delta$. In particular, is $T(n)$ bounded by a polynomial in $n$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} \cite[Theorem~1]{NP}: $T(n)\le\exp(Cn^{1/3})$ for every $q<1$, with $C=C(q,\delta)$, using only single-bit statistics. \cite[Theorem~2]{NP}: estimators that use only the laws of individual output bits need $\exp(\Omega(n^{1/3}))$ traces. Thus any better upper bound must use multi-bit statistics. The same results were found independently by De, O'Donnell and Servedio \cite{DOS}. Before: $\exp(\widetilde O(n^{1/2}))$ \cite{HMPW}.
+\item \textbf{Refereed bounds.}
+\begin{itemize}
+\item Upper bound: Z.~Chase \cite{Cha21b} (STOC 2021), $T(n)\le\exp(\widetilde O(n^{1/5}))$.
+\item Lower bound: Z.~Chase \cite{Cha21a}, $T(n)\ge\widetilde\Omega(n^{3/2})$, improving $\widetilde\Omega(n^{5/4})$ of Holden--Lyons \cite{HL}.
+\end{itemize}
+\item \textbf{Quasipolynomial upper bound (unrefereed human preprint).} A.~Burudgunte, P.~Valiant, H.~Wang \cite{BVW} (5 Jul 2026; no AI involvement stated): $\exp\bigl(p^{-7/3}(\log_2n)^c\bigr)$ traces suffice for retention probability $p$, with $c$ an absolute constant. This is quasipolynomial for constant $q$.
+\item \textbf{Claims only in AI-generated preprints (not counted).} Two unrefereed AI-generated preprints \cite{AIT} (24 Sep and 5 Oct 2026) claim $T(n)\ge n^{\Omega(\log\log n)}$ at every fixed $q$, so $T(n)$ would not be polynomial. Their Lean-formalized statement is that the sample complexity is at least $n^{c\log(q^3\log n)}$ for every $c<1/(4\ln2)$; the openness check found it faithful. They also claim, without formalization, a decoder using $\exp(O(\log^3n\,(\log\log n)^6))$ traces. These are excluded as unvalidated.
+\item \textbf{Restricted models.} Chen--De--Lee--Servedio \cite{CDLS}: lower bounds for reconstruction from local statistical queries.
+\item \textbf{Most recent confirmation of openness.} Burudgunte--Valiant--Wang \cite{BVW} (Jul 2026): ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher''.
+\item \textbf{What remains open.} The order of growth of $T(n)$. Rigorously refereed: $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$; with the 2026 human preprint, $T(n)\le\exp((\log n)^{O(1)})$. Whether $T(n)$ is polynomial is open in the refereed literature (the AI-generated claims say no). Even granting all claims, the gap between $n^{\Omega(\log\log n)}$ and $\exp(O(\log^3n(\log\log n)^6))$ remains.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NP} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, Proc.\ 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017), 1042--1046; arXiv:1612.03599.
+\bibitem{HMPW} T.~Holenstein, M.~Mitzenmacher, R.~Panigrahy, U.~Wieder, \emph{Trace reconstruction with constant deletion probability and related results}, Proc.\ 19th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2008), 389--398.
+\bibitem{DOS} A.~De, R.~O'Donnell, R.~A.~Servedio, \emph{Optimal mean-based algorithms for trace reconstruction}, Proc.\ STOC 2017, 1047--1056; Ann.\ Appl.\ Probab.\ \textbf{29} (2019), no.~2, 851--874; arXiv:1612.03148.
+\bibitem{Cha21b} Z.~Chase, \emph{Separating words and trace reconstruction}, Proc.\ 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), 21--31.
+\bibitem{Cha21a} Z.~Chase, \emph{New lower bounds for trace reconstruction}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~2, 627--643; arXiv:1905.03031.
+\bibitem{HL} N.~Holden, R.~Lyons, \emph{Lower bounds for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{30} (2020), no.~2, 503--525; arXiv:1808.02336.
+\bibitem{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, arXiv:2607.04073 (5 Jul 2026).
+\bibitem{AIT} AI-generated preprints on lower bounds for worst-case trace reconstruction, with Lean formalization (24 Sep and 5 Oct 2026), unrefereed.
+\bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, arXiv:2407.11177 (2024).
+\end{thebibliography}
+\end{document}

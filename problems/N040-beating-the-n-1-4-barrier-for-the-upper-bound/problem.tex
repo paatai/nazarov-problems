@@ -1,0 +1,71 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N040. Beating the $n^{-1/4}$ barrier for the upper bound}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; English transl.\ St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72, DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942; \S1, first Remark after Theorem~1 (p.~3) \cite{NPV}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+The main result of \cite{NPV} is Theorem~1: ``For every $\delta>0$, there exists $C>0$ such that $\operatorname{Fav}(\mathcal K_n)\le C n^{\delta-1/6}$ for all $n\in\N$.'' It is followed by:
+\begin{quote}
+\textbf{Remarks.} The $1/6$ in the exponent is certainly not optimal, and, indeed, can be improved slightly with the methods of this paper. However, a bound decaying faster than $O\bigl(n^{-1/4}\bigr)$ would require new ideas.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~3]{NPV}
+
+\subsection*{Precise restatement}
+Let $\mathcal C_n=\bigcup_{a_j\in\{0,3\}}\bigl[\sum_{j=1}^n a_j4^{-j},\,\sum_{j=1}^n a_j4^{-j}+4^{-n}\bigr]$ (union of $2^n$ intervals of length $4^{-n}$) and $\mathcal K_n=\mathcal C_n\times\mathcal C_n$, the $n$-th generation of the four-corner Cantor set. The Favard length of a planar set $E$ is $\operatorname{Fav}(E)=\frac1\pi\int_0^\pi|\operatorname{Proj}(\mathcal R_\theta E)|\,d\theta$, where $\operatorname{Proj}$ is the orthogonal projection onto the horizontal axis, $\mathcal R_\theta$ the rotation by $\theta$, and $|\cdot|$ Lebesgue measure.
+\begin{problem*}
+Prove that there are $p>1/4$ and $C<\infty$ such that $\operatorname{Fav}(\mathcal K_n)\le C\,n^{-p}$ for all $n\ge1$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Refereed results.} The best refereed bound is $\operatorname{Fav}(\mathcal K_n)\le C_\delta n^{-1/6+\delta}$ \cite[Theorem~1]{NPV}; the lower bound is $\operatorname{Fav}(\mathcal K_n)\ge c\log n/n$ (Bateman--Volberg \cite{BV10}). See problem N038 for the full history.
+\item \emph{Unrefereed human-written preprint.} Marshall \cite{Mar25} (arXiv:2509.02882): an earlier version claimed the exponent $1/4$; this claim has been withdrawn, and the latest version (August 2026) claims $\operatorname{Fav}(\mathcal K_n)\le C_u n^{-1/5+u}$ for every $u>0$, adding that ``Anything beyond this 1/5 barrier would require either a significant reworking of the combinatorial arguments \dots\ or else another perspective''.
+\item \emph{Claimed solution (why UNCLEAR).} A public code repository by Yongxi Lin (September 2026) \cite{Lin26} contains a Lean~4/Mathlib proof of
+\[\exists\,C>0\ \ \forall n\ge1:\quad \operatorname{Fav}(\mathcal K_n)\le C\,n^{-156307/625000},\qquad \tfrac{156307}{625000}=0.2500912,\]
+(theorem \texttt{favard\_le\_rpow\_beyond\_quarter}). According to its README, the informal manuscripts were written with an AI tool and the Lean proof was produced by AI agents. In the openness check (2026-12-06) the Lean definitions of $\mathcal C_n$, $\mathcal K_n$, the projection and $\operatorname{Fav}$ were found to match the definitions above exactly; the project was rebuilt locally (Lean and Mathlib v4.35.0-rc2), and the main theorem depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, with no \texttt{sorry} outside the challenge file. The gain over $1/4$ is only $9.1\cdot10^{-5}$. Following the project's policy, a claim supported only by a machine-generated formalization without a refereed human-readable proof is not counted as a solution; hence the status UNCLEAR.
+\item \emph{Most recent confirmation of openness:} not applicable (claimed solved). For context, Dabrowski's survey \cite{Dab26} (October 2026) cites Marshall's $n^{-(1/5-\varepsilon)}$ as the latest upper bound.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPV} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72. DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942.
+\bibitem{BV10} M.~Bateman, A.~Volberg, \emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~5, 959--967. DOI~10.4310/MRL.2010.v17.n5.a12.
+\bibitem{Mar25} C.~Marshall, \emph{Improved power laws for the Favard length problem in all dimensions}, arXiv:2509.02882 (v1 September 2025, v2 August 2026), unrefereed.
+\bibitem{Lin26} Y.~Lin, Lean~4/Mathlib formalization of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$ (theorem \texttt{favard\_le\_rpow\_beyond\_quarter}), public code repository, September 2026, unrefereed.
+\bibitem{Dab26} D.~Dabrowski, \emph{Survey on Favard length and rectifiability}, arXiv:2610.35502 (October 2026).
+\end{thebibliography}
+\end{document}

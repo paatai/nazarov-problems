@@ -1,0 +1,83 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N044. A direct proof that $A_2$ implies Helson--Szeg\H{o}}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} F.~Nazarov, S.~Treil, A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, arXiv:1003.1596 (2010; unpublished preprint, according to its arXiv comment written in 2005), \S2 ``Two weight estimate for the Hilbert transform. Preliminaries.'', p.~5 \cite{NTV10}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+In 1960 Helson and Szeg\H{o} in \cite{HS60} described the weights such that, say, for all $f$ smooth with compact support on the real line $\R$
+\begin{equation*}\tag{W}
+\int_{\R}|Hf|^2w\,dx\le C\int_{\R}|f|^2w\,dx,
+\end{equation*}
+where the Hilbert transform $H$ is defined as follows
+\[ Hf(x):=\frac1\pi\,\mathrm{p.v.}\!\int\frac{f(t)}{x-t}\,dt. \]
+Here is the description of Helson and Szeg\H{o}: the weight satisfies (W) if and only if
+\begin{equation*}\tag{HS}
+\log w=u+Hv,\qquad u,v\in L^\infty,\quad \|v\|_\infty<\frac{\pi}{2}.
+\end{equation*}
+In 1971 a new description of such weights appeared. This description was due to Hunt, Muckenhaupt and Wheeden \cite{HMW73}, and it was in totally different terms:
+\begin{equation*}\tag{HMW}
+Q_w:=\sup_{I\subset\R}\langle w\rangle_I\langle w^{-1}\rangle_I<\infty.
+\end{equation*}
+Here $I$ run over all finite intervals of the real line. It took some time to find the correct analog of this result in vector-valued situation (matrix weights), this has been done in \cite{TV97} and \cite{Vol97} only in the 90's. Note that so far there is no direct proof that (HMW) implies (HS).
+\end{quote}
+\noindent\hfill --- \cite[\S2, p.~5]{NTV10} (display labels (W), (HS), (HMW) are ours; ``1971'' and ``Muckenhaupt'' as in the original)
+
+\subsection*{Precise restatement}
+Let $w>0$ a.e.\ on $\R$ with $w,w^{-1}\in L^1_{\rm loc}(\R)$, and write $\langle w\rangle_I=|I|^{-1}\int_I w\,dx$. The weight $w$ is in $A_2$ if $Q_w=\sup_I\langle w\rangle_I\langle w^{-1}\rangle_I<\infty$ (supremum over bounded intervals $I$). The Helson--Szeg\H{o} condition (HS) asks for real $u,v\in L^\infty(\R)$ with $\|v\|_\infty<\pi/2$ and $\log w=u+Hv$.
+\begin{problem*}
+Give a direct proof that every $w\in A_2$ satisfies (HS), i.e.\ one that does not pass through the weighted estimate (W) (the classical route combines the Hunt--Muckenhoupt--Wheeden theorem (HMW)$\Leftrightarrow$(W) with the Helson--Szeg\H{o} theorem (W)$\Leftrightarrow$(HS)). Ideally the proof should be constructive, producing $u$ and $v$ from $w$ with bounds depending only on $Q_w$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Classical (indirect) equivalence.} Helson--Szeg\H{o} \cite{HS60}: (W)$\Leftrightarrow$(HS). Hunt--Muckenhoupt--Wheeden \cite{HMW73}: (W)$\Leftrightarrow$(HMW). The paper \cite{HMW73} appeared in Trans.\ Amer.\ Math.\ Soc.\ \textbf{176} in 1973 (the source dates it 1971). Together these give $A_2\Leftrightarrow$(HS), but only through the boundedness of $H$ on $L^2(w)$. The matrix-weight analogue of (W)$\Leftrightarrow A_2$ is due to Treil--Volberg \cite{TV97} and Volberg \cite{Vol97}.
+\item \emph{Claimed direct proof (why UNCLEAR).} Grigoriadis--Paparizos--Psaromiligkos \cite{GPP26} (arXiv:2610.32922, 23 October 2026, 15 pp., unrefereed) state: ``Our proof derives the Helson--Szeg\H{o} representation directly from the Muckenhoupt $\mathcal A_2$ condition, without using boundedness of $H$ on $L^2(w)$.'' They work on the unit circle $\mathbb T$ with the periodic Hilbert transform; the openness check notes that the circle and line versions are equivalent by conformal invariance of the Poisson-$A_2$ formulation. According to the openness check, the argument uses a Bellman-type superharmonic function together with a Hahn--Banach step, so it is direct but not constructive. Since the preprint is very recent, unrefereed and not independently checked, and since the question is methodological (``direct'', possibly ``constructive''), the problem is classified UNCLEAR rather than solved.
+\item \emph{Most recent confirmation of openness:} before the 2026 preprint, the question was still posed in 2017 lecture slides of J.~Garnett, as recorded by the openness check \cite{Gar17}; the preprint \cite{GPP26} is the only claimed solution found (searches of 2026-12-06: zbMATH ``Helson-Szego A2'', OpenAlex full text ``Helson-Szeg\H{o} condition'', web search).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV10} F.~Nazarov, S.~Treil, A.~Volberg, \emph{Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures}, arXiv:1003.1596 (2010).
+\bibitem{HS60} H.~Helson, G.~Szeg\H{o}, \emph{A problem in prediction theory}, Ann.\ Mat.\ Pura Appl.\ \textbf{51} (1960), 107--138. DOI~10.1007/BF02410947.
+\bibitem{HMW73} R.~Hunt, B.~Muckenhoupt, R.~Wheeden, \emph{Weighted norm inequalities for the conjugate function and Hilbert transform}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{176} (1973), 227--251. DOI~10.1090/S0002-9947-1973-0312139-8.
+\bibitem{TV97} S.~Treil, A.~Volberg, \emph{Wavelets and the angle between past and future}, J.\ Funct.\ Anal.\ \textbf{143} (1997), no.~2, 269--308.
+\bibitem{Vol97} A.~Volberg, \emph{Matrix $A_p$ weights via $S$-functions}, J.\ Amer.\ Math.\ Soc.\ \textbf{10} (1997), no.~2, 445--466.
+\bibitem{GPP26} C.~Grigoriadis, M.~Paparizos, G.~Psaromiligkos, \emph{A direct proof of the equivalence of the $\mathcal A_2$ and the Helson--Szeg\H{o} conditions}, arXiv:2610.32922 (October 2026), unrefereed.
+\bibitem{Gar17} J.~Garnett, lecture slides (2017), as recorded in the project's openness check; exact title not recorded.
+\end{thebibliography}
+\end{document}

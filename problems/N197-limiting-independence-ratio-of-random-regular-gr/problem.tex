@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N197. Limiting independence ratio of random regular graphs}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: random regular graphs; independent sets; replica symmetry breaking).\\
+\textbf{Source:} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}. Section~1 (Introduction), p.~3 of arXiv v3 (background open question, not posed by the authors).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+An open question is to determine the limiting independence ratio for random regular graphs as the number of vertices tends to infinity. The existence of this limit, but not its value, has recently been established by Bayati, Gamarnik, and Tetali (2010).
+\end{quote}
+\noindent --- \cite[Section~1, p.~3]{LN}; Bayati, Gamarnik, and Tetali (2010) $=$ \cite{BGT}.
+
+\subsection*{Precise restatement}
+For fixed $d\ge3$ let $G_{n,d}$ be a uniformly random $d$-regular graph on $n$ vertices ($nd$ even) and let $\alpha(G)$ be the independence number (the maximum size of a set of pairwise non-adjacent vertices). By \cite{BGT} there is a constant $\alpha^*_d$ with
+\[
+\frac{\alpha(G_{n,d})}{n}\longrightarrow\alpha^*_d\qquad\text{in probability as }n\to\infty .
+\]
+\begin{question*}
+Determine $\alpha^*_d$ for each fixed $d\ge3$ (in particular $\alpha^*_3$).
+\end{question*}
+\noindent In \cite{LN} this is background for factor-of-i.i.d.\ independent sets on the $d$-regular tree, whose densities can be realized on random regular graphs; Frieze and \L{}uczak \cite{FL} showed $\alpha^*_d\sim2\log d/d$ as $d\to\infty$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Large $d$: solved.} J.~Ding, A.~Sly, N.~Sun \cite{DSS}: for $d\ge d_0$ ($d_0$ an absolute but non-explicit constant), $\alpha^*_d$ equals the explicit one-step replica-symmetry-breaking (1RSB) formula of statistical physics.
+\item \textbf{Upper bounds for small $d$.} By the interpolation method the 1RSB formula is an upper bound for every $d\ge3$. V.~Harangi \cite{Har} (v4, Dec 2022) obtains rigorous $r$-RSB upper bounds ($r=2,3,4,5$) for each $3\le d\le19$; for $d=3$,
+\[
+\alpha^*_3\le0.45078521\quad(5\text{-RSB}),\qquad\text{compared with the 1RSB bound }0.45085966,
+\]
+and he conjectures $\alpha^*_3=0.45078\ldots$. His abstract: ``For $d\le19$ this bound is not tight and full-RSB is expected'' (``this bound'' being the 1RSB bound); 1RSB is conjectured for $d\ge20$.
+\item \textbf{Lower bounds for small $d$.} For $d=3$: $\alpha^*_3\ge0.4361$ rigorously (Cs\'oka--Gerencs\'er--Harangi--Vir\'ag \cite{CGHV}); $0.4453$ (Cs\'oka \cite{Cso}), a bound that Harangi's Table~3 marks as not fully rigorous because it requires computer simulation or estimation. B.~Gerencs\'er and V.~Harangi \cite{GH} (2025) give explicit lower bounds for every given $d$ by a direct second-moment method boosted by local modifications, beating the previous best bounds for every $d\ge10$.
+\item \textbf{Most recent confirmation of openness.} Gerencs\'er--Harangi \cite{GH} (Oct 2025): ``Determining the asymptotic independence ratio of random regular graphs is a key challenge in the area of sparse random graphs.'' No later determination of $\alpha^*_d$ for any $d<d_0$ was found (December 2026).
+\item \textbf{What remains open.} The exact value of $\alpha^*_d$ for $3\le d<d_0$, in particular $0.4361\le\alpha^*_3\le0.45078521$. For $d\le19$ the answer is expected to be given by a full-RSB formula, which is beyond current rigorous methods.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LN} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+\bibitem{BGT} M.~Bayati, D.~Gamarnik, P.~Tetali, \emph{Combinatorial approach to the interpolation method and scaling limits in sparse random graphs}, Proc.\ 42nd ACM Symposium on Theory of Computing (2010), 105--114; journal version Ann.\ Probab.\ \textbf{41} (2013), no.~6, 4080--4115.
+\bibitem{FL} A.~M.~Frieze, T.~\L{}uczak, \emph{On the independence and chromatic numbers of random regular graphs}, J.\ Combin.\ Theory Ser.\ B \textbf{54} (1992), 123--132.
+\bibitem{DSS} J.~Ding, A.~Sly, N.~Sun, \emph{Maximum independent sets on random regular graphs}, Acta Math.\ \textbf{217} (2016), no.~2, 263--340; arXiv:1310.4787.
+\bibitem{Har} V.~Harangi, \emph{Improved replica bounds for the independence ratio of random regular graphs}, arXiv:2204.01353 (v4, 2022).
+\bibitem{CGHV} E.~Cs\'oka, B.~Gerencs\'er, V.~Harangi, B.~Vir\'ag, \emph{Invariant Gaussian processes and independent sets on regular graphs of large girth}, Random Structures Algorithms \textbf{47} (2015), no.~2, 284--303.
+\bibitem{Cso} E.~Cs\'oka, \emph{Independent sets and cuts in large-girth regular graphs}, arXiv:1602.02747 (2016).
+\bibitem{GH} B.~Gerencs\'er, V.~Harangi, \emph{Boosted second moment method in random regular graphs}, arXiv:2510.12600 (2025).
+\end{thebibliography}
+\end{document}

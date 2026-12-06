@@ -1,0 +1,76 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N016. How to use Burkholder's function without subordination}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} A.~Volberg and F.~Nazarov, \emph{Heating of the Ahlfors--Beurling operator, and estimates of its norm}, Algebra i Analiz \textbf{15} (2003), no.~4, 142--158 (Russian); English transl.\ St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~4, 563--573; DOI 10.1090/S1061-0022-04-00822-2; zbMATH 1061.47042 (no arXiv version). Location: \S4 ``Existence of the Bellman function. Proof of Theorem 3.2'', p.~153 of the Russian original (Russian journal pagination; section numbers agree with the translation).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+The original is in Russian; quoted from the published English translation of \S4:
+\begin{quote}
+We wish we could use this Bellman function of Burkholder in our problem. But we are unable to do that. The reason is simple. The variables in Burkholder's function stand for certain martingales, which in his case are related to each other: one is subordinate to the other. In our case we replace this variables not by martingales but by functions: the first is $R_1^2 \varphi$, and the second is $\varphi$, where $\varphi$ is a test function. There is no subordination here. The only differential relation between these two functions (actually, between their heat extensions) is the following:
+\[
+\frac{\partial}{\partial t} R_1^2 \varphi = \frac{\partial^2}{\partial x_1^2} \varphi .
+\]
+[\ldots] That is exactly the obstruction to using Burkholder's function and composing it with our second order Riesz transforms. We do not see the way to win over this difficulty. We prefer another approach, which follows the approach in [30].
+\end{quote}
+\hfill --- \cite{NV03}, \S4, p.~153 ([30] $=$ \cite{PV}). The omitted passage explains that this is a second-order identity, unrelated to subordination, which would interact with the convexity of Burkholder's function only if it were of first order.
+
+\subsection*{Precise restatement}
+For $p\ge2$, Burkholder's function (as written in \cite{NV03}) is $b(x,y)=(|x|-(p-1)|y|)(|x|+|y|)^{p-1}$. Its special convexity, combined with the differential subordination of one martingale to another, yields the sharp bound $\sup_\sigma\|T_\sigma\|_p\le p-1$ for martingale transforms with signs $\sigma$ \cite{Bu84,Bu91}. For the heat extensions of a test function $\varphi$ on $\R^2$ and of $R_1^2\varphi$ ($R_j$ the Riesz transforms) there is no subordination; the only link is the second-order identity displayed above.
+\begin{question*}
+Find a way to compose Burkholder's function (or the exact Bellman function of the problem) with heat extensions of second-order Riesz transforms, despite the absence of subordination. The implicit aim is to remove the factor $2$ in $\|B\|_{L^p\to L^p}\le2(p-1)$ for the Beurling--Ahlfors transform $B$, i.e.\ to reach the conjectured $p-1$ (see N015). The question is methodological, not a precise statement.
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source.} The authors bypass the obstruction by dualizing Burkholder's inequality (Lemma 4.1, Theorem 4.2), which gives the function of Theorem 3.2, following the approach of Petermichl and Volberg \cite{PV}. This yields $\|R_1^2-R_2^2\|_p\le p-1$ and $\|2R_1R_2\|_p\le p-1$ (Theorem 3.1), hence $\|B\|_p\le2(p-1)$ for $p\ge2$.
+\item \emph{Other routes that avoid the question.} Ba\~nuelos and M\'endez-Hern\'andez \cite{BMH} represent the operators through martingale transforms of space-time Brownian motion, where subordination is available, and recover $2(p^*-1)$. Using the conformality of the associated martingale, Ba\~nuelos and Janakiraman \cite{BJ} get $1.575(p^*-1)$, and Borichev, Janakiraman and Volberg \cite{BJV} get $\|B\|_p\le1.4\,p$ for $p\ge1000$.
+\item \emph{Quasiconvexity route.} Guerra \cite{Gu} proved quasiconvexity of the Burkholder function on symmetric matrices. The unrefereed AI-assisted preprint \cite{AAB} claims full quasiconvexity on $2\times2$ matrices and hence the sharp norm $\|B\|_p=p^*-1$; under the project's policy this claim is UNCLEAR (see N015). This route reaches the aim without composing Burkholder's function with heat extensions.
+\item \emph{Why UNCLEAR.} The question is methodological, with no fixed target, and its main aim is claimed achieved by a different route. \emph{Most recent confirmation of openness:} none (the question is not posed in later work).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NV03} A.~Volberg and F.~Nazarov, \emph{Heating of the Ahlfors--Beurling operator, and estimates of its norm}, Algebra i Analiz \textbf{15} (2003), no.~4, 142--158 (Russian); English transl.\ St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~4, 563--573; DOI 10.1090/S1061-0022-04-00822-2.
+\bibitem{Bu84} D.~L. Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann.\ Probab.\ \textbf{12} (1984), 647--702.
+\bibitem{Bu91} D.~L. Burkholder, \emph{Explorations in martingale theory and its applications}, in: \'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIX---1989, Lecture Notes in Math.\ \textbf{1464}, Springer, Berlin, 1991, 1--66.
+\bibitem{PV} S.~Petermichl and A.~Volberg, \emph{Heating of the Ahlfors--Beurling operator: weakly quasiregular maps on the plane are quasiregular}, Duke Math.\ J. \textbf{112} (2002), no.~2, 281--305.
+\bibitem{BMH} R.~Ba\~nuelos and P.~J. M\'endez-Hern\'andez, \emph{Space-time Brownian motion and the Beurling--Ahlfors transform}, Indiana Univ.\ Math.\ J. \textbf{52} (2003), 981--990; DOI 10.1512/iumj.2003.52.2218.
+\bibitem{BJ} R.~Ba\~nuelos and P.~Janakiraman, \emph{$L^p$-bounds for the Beurling--Ahlfors transform}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{360} (2008), no.~7, 3603--3612; DOI 10.1090/S0002-9947-08-04537-6.
+\bibitem{BJV} A.~Borichev, P.~Janakiraman and A.~Volberg, \emph{Subordination by conformal martingales in $L^p$ and zeros of Laguerre polynomials}, Duke Math.\ J. \textbf{162} (2013), no.~5, 889--924.
+\bibitem{Gu} A.~Guerra, \emph{Quasiconvexity of the Burkholder function on symmetric matrices}, arXiv:2608.23388 (2026).
+\bibitem{AAB} A.~Agazzi, K.~Astala, R.~Ba\~nuelos, G.~Bruno, G.~Cassese, D.~Faraco, A.~Guerra, M.~Hormozi, B.~Kirchheim, A.~Koski, V.~Kova\v{c}, J.~Kristensen, F.~Pasqualotto, I.~Prause, E.~Saksman, V.~\v{S}ver\'ak, L.~Sz\'ekelyhidi, R.~Tione, A.~Volberg and H.~Yang, \emph{Sharp Higher Integrability Theory, Part~I: The $L^p$-norm of the Beurling--Ahlfors transform}, arXiv:2609.28311 (v2, 2026), unrefereed.
+\end{thebibliography}
+\end{document}

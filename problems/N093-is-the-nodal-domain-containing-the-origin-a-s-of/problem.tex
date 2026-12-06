@@ -1,0 +1,110 @@
+% Nazarov problem collection, problem N093 (catalog id P100-Q1).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N093. Is the nodal domain containing the origin a.s.\ of finite volume? Tails of $\operatorname{vol}(G_0)$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
+components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ (Kharkov) \textbf{12} (2016),
+no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.1.3 ``What can be said about the constant $\nu$?''
+(p.~4 of the arXiv v1 PDF).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+It is worth noting that the limiting constant $\bar\nu$ equals the expectation $ \mathcal E \bigl\{ {\rm
+vol}(G_0)^{-1} \bigr\} $, where $G_0$ is the connected component of $\mathbb R^m\setminus Z(F)$ containing the origin
+(or any other given point in $\mathbb R^m$). The random variable $ {\rm vol}(G_0) $ is, perhaps, even more mysterious
+than $N(R; F)$. Our theorem shows that $\mathcal P \bigl\{ {\rm vol}(G_0) < +\infty \bigr\} > 0 $, but we still do not
+even know how to prove that this probability is $1$, not mentioning any efficient tail estimate for its distribution.
+\end{quote}
+\hfill --- \cite[\S1.1.3, p.~4]{NS16}
+
+\noindent Here $\mathcal E,\mathcal P$ denote expectation and probability, $\bar\nu$ is the limiting constant $\nu$ of
+Theorem~1 of \cite{NS16} (recalled below), and $N(R;F)$ is the number of components of $Z(F)$ contained in the ball of
+radius $R$ centred at $0$.
+
+\subsection*{Precise restatement}
+Let $F$ be a continuous translation-invariant Gaussian function on $\R^m$ with covariance $\E F(x)F(y)=k(x-y)$,
+$k=\int e^{2\pi i x\cdot\lambda}\,d\rho(\lambda)$. Theorem~1 of \cite{NS16}: if the spectral measure $\rho$ satisfies
+$(\rho1)$ $\int|\lambda|^4d\rho(\lambda)<\infty$, $(\rho2)$ $\rho$ has no atoms, $(\rho3)$ $\rho$ is not supported on a
+linear hyperplane, then $N(R;F)/\operatorname{vol}(B_R)\to\nu\ge0$ almost surely and in $L^1$; and $\nu>0$ under
+$(\rho4)$: there are a finite compactly supported Hermitian measure $\mu$ with $\operatorname{spt}\mu\subset
+\operatorname{spt}\rho$ and a bounded domain $D$ with $\mathcal F\mu<0$ on $\partial D$ and $\mathcal F\mu(u_0)>0$ for
+some $u_0\in D$. Let $G_0$ be the component of $\R^m\setminus Z(F)$ containing $0$.
+\begin{question*}
+Assume $(\rho1)$--$(\rho4)$. (a) Is $\P\{\operatorname{vol}(G_0)<\infty\}=1$? (b) Give efficient estimates for the tail
+$\P\{t<\operatorname{vol}(G_0)<\infty\}$ as $t\to\infty$.
+\end{question*}
+\noindent Known in \cite{NS16}: $\P\{\operatorname{vol}(G_0)<\infty\}>0$ and $\nu=\E\{\operatorname{vol}(G_0)^{-1}\}$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$m\ge3$: negative in general.} Duminil-Copin--Rivera--Rodriguez--Vanneuville \cite{DRRV23} prove, for the
+Bargmann--Fock field and other positively correlated fields with fast decay of correlations in dimension $d\ge3$, that
+the critical level is $\ell_c(d)>0$. Hence $\{F>0\}$ percolates and $\P\{\operatorname{vol}(G_0)=\infty\}>0$, so the
+answer to (a) is no for such fields.
+\item \emph{$m=2$, nonnegative covariance (with symmetry assumptions): positive.} Alexander \cite{Ale96} proved that level
+lines are bounded, so $G_0$ is a.s.\ bounded. Quantitatively, the Russo--Seymour--Welsh theory of Beffara--Gayet
+\cite{BG17} gives polynomial one-arm decay, hence $\P\{\operatorname{vol}(G_0)>t\}\le Ct^{-c}$ (an inference recorded in
+the catalog by the checker, using $\operatorname{vol}(G_0)\le\pi\operatorname{diam}(G_0)^2$; the exponent is not
+quantified).
+\item \emph{$m=2$, oscillating covariance: open.} Notably the random plane wave (spectral measure on a circle).
+Muirhead--Rivera--Vanneuville--K\"ohler-Schindler \cite{MRV23} state as a conjecture that ``$\{f = 0\}$ has no unbounded
+connected components'' for $D_4$-symmetric fields such as the random plane wave, and prove only the versions for
+half-planes, slabs and quarter-planes.
+\item \emph{What remains}: (a) for planar fields with sign-changing covariance (in particular the random plane wave); (b)
+efficient tail estimates in essentially all cases, with explicit exponents even for nonnegative planar covariances.
+\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, Probab.\ Theory Related Fields (2025)
+\cite{MW25}: ``for the band-limited random plane waves $h_\alpha$ (in particular, the notoriously difficult
+monochromatic case $h_1$), it is not known whether there is percolation at criticality''. Searches of Dec.~6, 2026 (the
+162 works citing \cite{NS16}, arXiv, zbMATH) found no resolution for the random plane wave.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
+components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3,
+205--278; arXiv:1507.02017.
+\bibitem{DRRV23} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal
+hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), DOI
+10.1214/22-aop1594; erratum, Ann.\ Probab.\ (2024), DOI 10.1214/23-aop1661; arXiv:2108.08008.
+\bibitem{Ale96} K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann.\ Probab.\
+\textbf{24} (1996).
+\bibitem{BG17} V.~Beffara, D.~Gayet, \emph{Percolation of random nodal lines}, Publ.\ Math.\ Inst.\ Hautes \'Etudes
+Sci.\ \textbf{126} (2017); arXiv:1605.08605.
+\bibitem{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville, L.~K\"ohler-Schindler, \emph{The phase transition for planar
+Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), DOI 10.1214/23-aop1633; arXiv:2010.11770.
+\bibitem{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles:
+existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8;
+arXiv:2406.09659.
+\end{thebibliography}
+\end{document}

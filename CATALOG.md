@@ -5,7 +5,7 @@ followed by problems attributed to Nazarov in later papers. Compiled by `scripts
 and `catalog/attributed/*.md`. Paper list: `data/master_list.json` (zbMATH author `nazarov.fedor-l`, arXiv, OpenAlex,
 archived MSU publication page). Problem IDs are `<paper id>-Q<k>`; openness verdicts are in [OPEN_STATUS.md](OPEN_STATUS.md).
 
-Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 255. Attributed-problem files: 26.
+Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 266. Attributed-problem files: 26.
 
 ## Paper index
 
@@ -6312,6 +6312,233 @@ Notation (p. 93–94): for a planar body K and 0 < D < 1, K^D = ∩_θ W^−(θ,
 #### Hints for openness check
 - Earlier partial results on the homothety conjecture: Schütt–Werner (1994, homothety for all small δ ⇒ ellipsoid), Stancu (C^2_+ bodies, small δ), Werner–Ye (Indiana Univ. Math. J., 2011?) — check whether any global result for origin-symmetric planar bodies exists.
 - Compare Ryabogin's negative answer to Ulam's floating body problem (Ann. of Math. 2022) — related bifurcation-type constructions.
+
+## Nazarov's own problem lists (non-paper sources)
+
+## W001 — Nazarov's 'Unsolved problems' web page (archived 2006–2010)
+- Authors: Fedor (Fedja) L. Nazarov. Problem 10 is credited on the page to Joel H. Shapiro ("Joel Shapiro's question").
+- Year, venue: personal web page, Department of Mathematics, University of Wisconsin–Madison, `http://www.math.wisc.edu/~nazarov/unsolved.html`. This is a frameset that loads `unsolvedhead.html` and `unsolvedbody.html`, and it is undated. The Internet Archive captured it on 2006-09-02, 2008-08-28 and 2010-06-16, with identical content each time. The next capture of the frameset (2016-09-10) is a 404, and the page's images are 404 from 2011-04-26. It was not published elsewhere.
+- Links: arXiv: none; DOI: none; zbMATH: none. Snapshots of the problem text:
+  - https://web.archive.org/web/20060902115904/http://www.math.wisc.edu/~nazarov/unsolvedbody.html (2006-09-02)
+  - https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html (2008-08-28)
+  - https://web.archive.org/web/20100616231409/http://www.math.wisc.edu/~nazarov/unsolvedbody.html (2010-06-16)
+  - frameset: https://web.archive.org/web/20100616231304/http://www.math.wisc.edu/~nazarov/unsolved.html (captures from 2008-07-23 to 2010-06-16)
+- Text used: whole page read, from the raw archived HTML of `unsolvedbody.html`.
+  - The three captures are byte-identical: md5 c2c34084dbb3a45b258164b6d4c17050, archive digest 7M53OGM457FUZB4BD7BGHSPVNOWVXB67.
+  - The archive's CDX index for `math.wisc.edu/~nazarov/` lists no other version. So the 11-problem list never changed, even though the page ends with "More later...".
+  - The page has no pictures and no TeX; formulas are written in HTML. Quotation conventions below: `<sup>…</sup>` is written `^{…}`, `<sub>…</sub>` is written `_{…}`, bold markup is dropped, and the original spelling is kept ("sparce", "If is clear").
+  - Also read for context:
+    - the archived "Selected Papers" page (`papersbody.html`, captures of 2006-09-02 and 2010-06-16);
+    - Nazarov's note to N. Katz, `papers/nets.tex` (captures of 2006-09-03 and 2010-06-21), which is the background of problem 7.
+  - All saved in `data/pdf/W001/`.
+- Area: mixed analysis:
+  - harmonic functions (Q1);
+  - combinatorial geometry (Q2);
+  - almost periodic sequences and bounded analytic functions (Q3);
+  - lacunary Fourier series and the uncertainty principle (Q4, Q5, Q6, Q11);
+  - dyadic models of fluid equations (Q7);
+  - boundary behaviour of power series (Q8);
+  - maximal functions (Q9);
+  - composition operators (Q10).
+
+Page introduction (verbatim): "Here are some problems I tried but could not solve. They reflect only my personal taste and (lack of) mathematical abilities. [...] If you get interested in and can make some progress on any of these questions, I would be happy to hear from you."
+
+Cross-references to other catalogue entries:
+- W001-Q1 ↔ P034-Q4 (and `catalog/attributed/nps-higher-dim-positivity-volume.md`);
+- W001-Q10 ↔ P044-Q1 (and `catalog/attributed/nazarov-shapiro-wat-conjecture.md`);
+- W001-Q5 ↔ P005-Q3 and P004-Q3;
+- W001-Q6 ↔ the P017 note (remark (i) of the 1995 preprint) and P004-Q5;
+- W001-Q7 ↔ the soft remark on `nets.tex` below.
+
+#### Open problems stated in the paper
+
+##### W001-Q1: The positivity set of a harmonic polynomial in R^3 is not polynomially small
+- Type: explicit question ("Is it true that ...?").
+- Location: problem 1, anchor `unsolvedbody.html#pr1`; snapshot 2008-08-28 (20080828193020), identical in the 2006-09-02 and 2010-06-16 captures.
+- Verbatim:
+  > 1) Set of positive values of a harmonic polynomial cannot be too small
+  >
+  > Let P be a harmonic polynomial of degree N>0 in R^{3} such that P(0)>0. Is it true that, for every d>0, there exists c_{d}>0 such that the measure of the set of points x in the unit ball satisfying P(x)>0 is at least c_{d}N^{-d}?
+- Restatement: Let $B\subset\mathbb R^3$ be the unit ball. Is it true that for every $d>0$ there is $c_d>0$ such that every harmonic polynomial $P$ on $\mathbb R^3$ of degree $N\ge1$ with $P(0)>0$ satisfies $|\{x\in B:P(x)>0\}|\ge c_dN^{-d}$? Equivalently, is the infimum of $|\{P>0\}\cap B|$ over such $P$ of order $N^{-o(1)}$?
+- Known in the paper: nothing.
+- Context (my remark): the "easy" bound of Nazarov–Polterovich–Sodin (P034-Q4) gives the exponent $d=2$.
+  - That bound is $\operatorname{Vol}\{u>0\}\ge c\beta^{-(n-1)}$ for harmonic $u$ with $u(0)=0$ and doubling exponent $\beta$.
+  - Apply it as follows. Either $P>0$ on $B(0,\frac18)$, or $P$ vanishes at some $p$ with $|p|<\frac18$.
+  - On every line through $p$, Chebyshev's inequality bounds the growth of $P$ from radius $\frac1{16}$ to radius $\frac18$ by $T_N(2)\le(2+\sqrt3)^N$. So the doubling index on $B(p,\frac18)$ is at most $N\log_2(2+\sqrt3)$, which gives $c\,N^{-2}$.
+  - The question asks for every $d>0$.
+- Assessment: precision=precise, difficulty=hard, note=special case (polynomials, dimension 3) of P034-Q4 (Nazarov–Polterovich–Sodin, §7.4). It was claimed solved in 2026, in the strong form $c(\log N)^{-2}$, together with P034-Q4; see the openness file.
+- Cross-reference: W001-Q1 ↔ P034-Q4.
+
+##### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
+- Type: explicit question ("For which integer n ...?").
+- Location: problem 2, anchor `#pr2`; same snapshots.
+- Verbatim:
+  > 2) Divide a triangle into congruent pieces
+  >
+  > For which integer n is it possible to divide an equilateral triangle into n congruent polygons (not necessarily connected)?
+- Restatement: Determine the set $S$ of integers $n\ge1$ such that a closed equilateral triangle $\Delta$ is the union of $n$ sets $P_1,\dots,P_n$ with pairwise disjoint interiors, where:
+  - each $P_i$ is a finite union of closed polygons;
+  - $P_i=\varphi_i(P_1)$ for isometries $\varphi_i$ of the plane. A single isometry moves a whole piece; the pieces need not be connected.
+
+  Trivially $S\supseteq\{k^2,2k^2,3k^2,6k^2\}$, and $n\in S$ implies $nk^2\in S$.
+- Known in the paper: nothing.
+- Assessment: precision=precise (up to the convention on pieces), difficulty=hard, note=elementary to state, but already $n=7$ is open; tools for impossibility proofs exist only for triangular tiles (Laczkovich, Beeson).
+
+##### W001-Q3: Almost periodicity at the centre from almost periodicity on the circle
+- Type: explicit question ("Does it follow ...?").
+- Location: problem 3, anchor `#pr3`; same snapshots.
+- Verbatim:
+  > 3) Almost periodic sequence of analytic functions
+  >
+  > Suppose that the functions f_{k} are analytic in the unit disk and continuous up to the boundary. Suppose also that, for each z on the unit circumference, the sequence f_{k}(z) is almost periodic. Does it follow that the sequence f_{k}(0) is almost periodic?
+- Restatement: Let $f_k$ ($k\in\mathbb Z$) belong to the disc algebra $A(\mathbb D)$. Suppose that for every $z\in\mathbb T$ the sequence $(f_k(z))_{k\in\mathbb Z}$ is Bohr almost periodic. Must $(f_k(0))_{k\in\mathbb Z}$ be almost periodic?
+  - Interpretation notes (mine):
+    - (a) The index set is not specified. For $k\ge0$ the answer is trivially no: take $f_k(z)=z^k$, so that $f_k(0)=\delta_{k0}$. So the index set should be $\mathbb Z$.
+    - (b) No uniform bound is assumed. Without one, the answer is still no, by an elementary construction (in the openness file).
+  - The meaningful version: the same question with $k\in\mathbb Z$ and $\sup_k\sup_{\overline{\mathbb D}}|f_k|<\infty$.
+- Known in the paper: nothing.
+- Assessment: precision=semi (index set and boundedness unspecified; the bounded two-sided version is precise), difficulty=medium, note=the literal version fails. The bounded version reduces to frequencies that depend on $z$ (see openness file).
+
+##### W001-Q4: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
+- Type: explicit question ("Is it true that ...?").
+- Location: problem 4, anchor `#pr4`; same snapshots.
+- Verbatim:
+  > 4) Salem inequality in L^{p}
+  >
+  > Let 0<p<2. Let f be a function on the unit circumference T whose spectrum is sparce in the sense that the difference between any two its elements is greater than some very large number N. Is it true that the integral of |f|^{p} over any sufficiently small arc is much smaller than the integral over the entire circumference?
+- Restatement: Fix $0<p<2$. Is it true that for every $\varepsilon>0$ there are $\delta>0$ and $N_0$ such that, for every $N\ge N_0$, every trigonometric polynomial $f$ whose spectrum $\Lambda\subset\mathbb Z$ satisfies $|\lambda-\lambda'|>N$ ($\lambda\ne\lambda'$), and every arc $J\subset\mathbb T$ with $|J|\le\delta$, we have $\int_J|f|^p\le\varepsilon\int_{\mathbb T}|f|^p$?
+  - "Salem inequality" is the Ingham-type inequality $\sum|c_k|^2\le\frac{4}{|J|}\int_J|f|^2$ for $\Delta$-separated frequencies and $|J|>4\pi/\Delta$ (Zygmund, *Trigonometric Series* I, Ch. V, Thm 9.1). With the matching upper bound, it gives the case $p=2$: $\int_J|f|^2\asymp\frac{|J|}{2\pi}\int_{\mathbb T}|f|^2$ for $|J|\gtrsim1/N$.
+- Known in the paper: nothing beyond the title. The case $p=2$ is the classical inequality.
+- Assessment: precision=precise, difficulty=hard, note=Hölder plus the $L^2$ inequality shows that a counterexample needs $\|f\|_p\ll\|f\|_2$, i.e. very peaky $f$. For $p>2$ the analogue fails (peaky random sums), so $p<2$ is the natural range.
+
+##### W001-Q5: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
+- Type: explicit question ("Is it true that there exists ...?").
+- Location: problem 5, anchor `#pr5`; same snapshots.
+- Verbatim:
+  > 5) Polynomials with random sparce spectrum
+  >
+  > Let 1/2<p<1. Let I=[0,2π]. Let A be a random subset of the set 1,2,...,n with n^{p} elements. Is it true that there exists a positive function F independent of n such that, with probability 0.99, for any trigonometric polynomial P with spectrum A and for any measurable subset E of I of positive measure, the integral of |P|^{2} over E is at least  F(|E|) times the integral of |P|^{2} over I?
+- Restatement: For $\frac12<p<1$, let $A_n$ be a uniformly random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements. Is there $F:(0,2\pi]\to(0,\infty)$, independent of $n$, such that for all large $n$, with probability at least $0.99$, the following holds? For every $P(t)=\sum_{a\in A_n}c_ae^{iat}$ and every measurable $E\subset[0,2\pi]$ with $|E|>0$, $\int_E|P|^2\ge F(|E|)\int_0^{2\pi}|P|^2$.
+- Known in the paper: nothing.
+- Context (my remark): for $p<\frac12$, with high probability every nonzero difference of $A_n$ has at most $R(p)$ representations. Nazarov's Theorem 3.6 in P005 then gives $F(x)=\exp(-B/x^{2+\varepsilon})$. This explains the range $\frac12<p<1$. For $p=1$ the statement is false (Fejér kernels).
+- Assessment: precision=precise, difficulty=hard, note=a random special case of the uniformity problems P005-Q3 (union of two Zygmund spectra) and P004-Q3 ($\Lambda(p)$ versus uniform estimates). A random set of size $n^p$ is a $\Lambda(2/p)$ set uniformly in $n$ (Bourgain), but no uniform estimate in $E$ is known for $\Lambda(q)$ sets.
+- Cross-reference: W001-Q5 ↔ P005-Q3, P004-Q3.
+
+##### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
+- Type: explicit question ("Does there exist ...?").
+- Location: problem 6, anchor `#pr6`; same snapshots.
+- Verbatim:
+  > 6) Variant of Turan's lemma
+  >
+  > Let I=[0,1]. Let E be a measurable subset of I of very small measure. Does there exist a function B(x) tending to 0 as x tends to 0 such that for any exponential polynomial P(t)=∑_{1≤k≤n}exp(iρ_{k}t), which is a linear combination of n arbitrary purely imaginary exponents (ρ_{k}belong to R), the maximum of |P| over the complement of E in I is at least e^{-B(|E|) n+o(n)} times the maximum over the entire I?
+- Restatement: Is there $B:(0,x_0)\to(0,\infty)$ with $B(x)\to0$ as $x\to0+$, and a sequence $\epsilon_n=o(n)$ independent of $P$ and $E$, with the following property? For all $n$, all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($c_k\in\mathbb C$, $\rho_k\in\mathbb R$) and all measurable $E\subset I=[0,1]$ with $|E|<x_0$, $\sup_{I\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_I|P|$.
+  - The formula on the page omits the coefficients, but the text says "linear combination".
+- Known in the paper: nothing on the page.
+  - Nazarov's Turán lemma gives $\sup_I|P|\le(A|I|/|I\setminus E|)^{n-1}\sup_{I\setminus E}|P|$ (Theorem I of P005), i.e. $B(x)=\log A+O(x)$, which does not tend to $0$.
+- Assessment: precision=precise, difficulty=hard, note=the conjectured order is $B(x)\asymp\sqrt x$.
+  - Lower bound: algebraic polynomials (frequencies tending to 0) and Chebyshev polynomials force $B(x)\ge2\sqrt x\,(1+o(1))$.
+  - The periodic analogue holds with $B(x)=Ax$ (integer frequencies on the whole circle, P017 plus Cauchy–Schwarz).
+  - This is the sup-norm form of remark (i) of the 1995 preprint of P017: "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I".
+- Cross-reference: W001-Q6 ↔ P017 note, P004-Q5.
+
+##### W001-Q7: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
+- Type: explicit question ("Can one conclude ...?").
+- Location: problem 7, anchor `#pr7`; same snapshots.
+- Verbatim:
+  > 7) L^{∞}-bound for an energy-preserving chain
+  >
+  > Consider the infinite chain of differential equations du_{0}/dt=f(t)-u_{0}u_{1}, du_{j}/dt=u_{j-1}^{2}-u_{j}u_{j+1} (j≥1). Suppose that at the initial moment 0≤u_{j}≤1 for all j and 0≤f(t)≤1 for all t. Can one conclude that u_{j}(t)≤100, say, for all j and for all t.
+- Restatement: Let $f:[0,\infty)\to[0,1]$ be measurable, and let $(u_j)_{j\ge0}$ solve $u_0'=f-u_0u_1$ and $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$), with $0\le u_j(0)\le1$ for all $j$. Is $\sup_{j\ge0,\,t\ge0}u_j(t)\le C$ for an absolute constant $C$ (Nazarov suggests $C=100$)?
+  - Basic facts (mine):
+    - The right-hand side is locally Lipschitz on $\ell^\infty$, so solutions exist locally.
+    - $u_j\ge0$ is preserved.
+    - Formally $\frac{d}{dt}\sum_ju_j^2=2fu_0$, so the chain conserves energy when $f=0$.
+    - $u\equiv\sqrt c$ is the equilibrium for $f\equiv c$.
+- Known in the paper: nothing on the page.
+  - The chain is the case $A=1$, $\delta=0$ of the model $u_j'=A^ju_{j-1}^2-A^{j+1}u_ju_{j+1}-\delta a^ju_j$ in Nazarov's note to N. Katz (`nets.tex`). That note proves the decay bounds only for large $A$, and remarks: "For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the 'Gibbs effect'".
+- Assessment: precision=precise, difficulty=medium, note=elementary infinite ODE system. My numerics suggest the true bound is about 1.40 (a speed-2 front with overshoot 1.33). The difficulty is that energy can pile up at moving fronts.
+
+##### W001-Q8: Is every F_σδ subset of the circle a set of convergence of a power series?
+- Type: explicit question ("The question is whether ...").
+- Location: problem 8, anchor `#pr8`; same snapshots.
+- Verbatim:
+  > 8) Sets of convergence of Taylor series
+  >
+  > Let c_{k} be a sequence of complex numbers converging to 0. Consider the Taylor series ∑_{k≥0}c_{k}z^{k}. Let A be the set of all z on the unit circumference for which this series converges. If is clear that A is an F_{σδ}-set. The question is whether every F_{σδ}-set is a set of convergence for some Taylor series. The best known result (which is fairly easy) is that every F_{σ}-set is a set of convergence.
+- Restatement: For $c_k\to0$ let $A(c)=\{z\in\mathbb T:\sum_kc_kz^k\text{ converges}\}$, which is always $F_{\sigma\delta}$. Is every $F_{\sigma\delta}$ set $A\subset\mathbb T$ of the form $A(c)$?
+- Known in the paper: every $F_\sigma$ set is a set of convergence (Herzog–Piranian, Duke Math. J. 16 (1949), Theorem 1).
+- Assessment: precision=precise, difficulty=hard (as a characterization problem), note=it was answered negatively before the page was written: there is a $G_\delta$ set that is not a set of convergence (Lukashenko 1978; Körner 1983, Theorem 6.2). The characterization of sets of convergence remains open.
+
+##### W001-Q9: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)
+- Type: explicit question ("Is it true that ...?").
+- Location: problem 9, anchor `#pr9`; same snapshots.
+- Verbatim:
+  > 9) Fancy maximal function
+  >
+  > For a non-negative integrable function f, denote by A(f,x,h) the average of f over the interval (x-h,x+h). Let λ_{1}, λ_{2}, λ_{3},...  be a sequence of positive numbers. Let f_{1},f_{2},f_{3},... be a sequence of non-negative integrable functions. Consider the maximal function M(x)=sup_{t>0}∑_{k≥1}A(f_{k},x,λ_{k}t) . Is it true that the measure of the set where M(x)>y does not exceed some absolute constant times the sum of the integrals of f_{k} divided by y?
+- Restatement: For $\lambda_k>0$ and $0\le f_k\in L^1(\mathbb R)$, let
+  $$M(x)=\sup_{t>0}\sum_k\frac1{2\lambda_kt}\int_{x-\lambda_kt}^{x+\lambda_kt}f_k.$$
+  Is there an absolute $C$ with $|\{M>y\}|\le\frac Cy\sum_k\|f_k\|_1$ for all $y>0$, all $(\lambda_k)$ and all $(f_k)$?
+- Known in the paper: nothing.
+- Easy cases (mine):
+  - all $\lambda_k$ equal: $M$ is the Hardy–Littlewood maximal function of $\sum f_k$;
+  - all $f_k$ equal: $M$ is a maximal function for dilates of a single even kernel that decreases on $(0,\infty)$.
+  - In general $M\le\sum_kM_{HL}f_k$ gives only $C(1+\log K)$ for $K$ functions of equal mass (Stein–N. Weiss lemma).
+- Assessment: precision=precise, difficulty=medium, note=one common dilation parameter acts on $K$ functions at different fixed scales. In my point-mass numerics the ratio never exceeds about 1.52.
+
+##### W001-Q10: Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)
+- Type: explicit question, credited to J. H. Shapiro.
+- Location: problem 10, anchor `#pr10`; same snapshots.
+- Verbatim:
+  > 10) Joel Shapiro's question about an analytic function in the unit disk
+  >
+  > Let f be an analytic function in the unit disk such that |f(z)|≤1 for all z in the unit disk and f is not the identity function. Is it true that the integrals of f(z)^{n}z^{-n} over the unit circumference with respect to the Lebesgue measure tend to 0 as n tends to infinity?
+- Restatement: Let $f:\mathbb D\to\overline{\mathbb D}$ be analytic and not a rotation $z\mapsto\omega z$ ($|\omega|=1$). Does $c_n:=\int_{\mathbb T}f(\zeta)^n\zeta^{-n}\,dm(\zeta)=[z^n]f(z)^n$ tend to $0$?
+  - The page excludes only the identity. Rotations $\omega z$ with $\omega\ne1$ give $c_n=\omega^n\not\to0$, so they must be excluded too, as in the published conjecture.
+  - This is the main diagonal ($k=0$) of the WAT conjecture of Nazarov–Shapiro (P044-Q1).
+  - Easy cases: $f(0)=0$ (then $c_n=f'(0)^n$); $|f|<1$ a.e. on $\mathbb T$ (dominated convergence).
+- Known in the paper: nothing.
+- Assessment: precision=precise (after the rotation correction), difficulty=hard, note=see P044-Q1 and the attributed entry for partial results (Cesàro convergence, special classes).
+- Cross-reference: W001-Q10 ↔ P044-Q1.
+
+##### W001-Q11: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?
+- Type: explicit question ("Is it true that ... must be 0?").
+- Location: problem 11, anchor `#pr11`; same snapshots.
+- Verbatim:
+  > 11) Product of two integrable functions with disjoint spectra
+  >
+  > Let f and g be two integrable functions on the unit circumference such that |f||g| is integrable and the spectra of f and g are disjoint. Is it true that the integral of f times g-bar over the unit circumference with respect to the Lebesgue measure must be 0?
+- Restatement: Let $f,g\in L^1(\mathbb T)$ with $|f||g|\in L^1(\mathbb T)$ and $\operatorname{spec}f\cap\operatorname{spec}g=\emptyset$, where $\operatorname{spec}h=\{n\in\mathbb Z:\hat h(n)\ne0\}$. Must $\int_{\mathbb T}f\bar g\,dm=0$?
+- Known in the paper: nothing.
+- Standard cases (mine):
+  - true if $f\in L^p$ and $g\in L^{p'}$, $1\le p\le\infty$ (Fejér means);
+  - true if the spectra are separated by a cut, e.g. $\operatorname{spec}f\subset[0,\infty)$ and $\operatorname{spec}g\subset(-\infty,-1]$. Then $f\bar g$ is in the Smirnov class $N^+$ and in $L^1$, hence in $H^1$, and it vanishes at $0$.
+- Assessment: precision=precise, difficulty=medium, note=a question about whether Parseval's identity can fail for pairs of $L^1$ functions. A counterexample could take $f=1/\bar g$, which needs $g,1/g\in L^1$ with $\operatorname{spec}g\cap(-\operatorname{spec}(1/g))=\emptyset$.
+
+#### Soft remarks
+- Page introduction: "I tried to avoid well-known questions here, so, despite I spent a lot of time on, say, the two-weight problem for the Hilbert transform (with very limited success), I'm not putting the corresponding question here: it is very well known without my advertising it on my web page." That problem was later solved by Lacey–Sawyer–Shen–Uriarte-Tuero and Lacey (Duke Math. J. 163 (2014)); see P043 for Nazarov–Treil–Volberg's dyadic work. It is not a W001 problem.
+- "At last, keep in mind that this page is permanently under construction." The page ends with "More later...", but no problem was added between 2006 and 2010.
+- Archived "Selected Papers" page (2006 and 2010 captures):
+  - On Nazarov–Polterovich–Sodin (P034): "It remains an open question what happens in dimensions greater than 2." This is P034-Q4, and W001-Q1 is its polynomial special case.
+  - On the Gaussian perimeter paper (P029): "I encourage everyone to look for an alternative proof that is more elegant than mine." This is already recorded as a P029 soft remark.
+  - On the Katz–Pavlovich dyadic model: "In the paper it is done under the assumptions that a>A^{2/3} and that A is large enough, which is enough to cover the particular values that arise in the Katz-Pavlovich model."
+- Note `nets.tex`, Remark: "The natural guess would be that the proposition and the corollary are valid with arbitrary $A>1$, $a>A^{\frac{2}{3}}$ [...] This would be enough to solve even ``non-branching" dyadic Navie-Stokes ($A=4\sqrt2$, $a=4$). Unfortunately, I can prove that only for sufficiently large $A$." This is a conjecture in an unpublished note; W001-Q7 is its limiting case $A=1$ without dissipation. Tao (JAMS 2016, arXiv:1402.0290) cites the global regularity of the Katz–Pavlović equation as "an unpublished argument of Nazarov".
+
+#### Problems solved in this paper (posed by others)
+- None (a list of problems).
+
+#### Hints for openness check
+- Q1: Zhehui Wang, arXiv:2609.11444 (2026) claims $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$. Check its status under the AI-assistance policy; P034-Q4 is UNCLEAR in `openness/C2_nodal.md`.
+- Q2: Math.SE 1838617 (2016–2025 answers); Patrakeev, Amer. Math. Monthly 124 (2017) 547; Laczkovich, "Tilings of triangles" (1995), Thm 3.3; Beeson's triangle-tile impossibility results (arXiv:1811.09723, 1812.07014, 2607.19572); Feng–Liu–Pan–Tian, arXiv:2405.11132 (tiling numbers and elliptic curves).
+- Q3: no literature found. Try the literal statement (unbounded counterexamples) and the bounded version (Bohr–Fourier coefficients are $H^\infty$ functions).
+- Q4: MathOverflow 28295 ("Salem Inequality"); Zygmund, Vol. I, Ch. V §9; search "Ingham inequality L^p".
+- Q5: Bourgain's $\Lambda(p)$ theorem for random sets (Acta Math. 1989); Kovrizhkin, arXiv:math/0212129; P005 Thm 3.6.
+- Q6: P017 (1995 preprint remark (i)); Borwein–Erdélyi Remez-type inequalities for exponential sums; Friedland, arXiv:2606.24823.
+- Q7: Kiselev–Zlatoš, arXiv:math/0507129; Cheskidov–Friedlander–Pavlović (forced inviscid dyadic model, $\lambda>1$); Tao (JAMS 2016).
+- Q8: Körner, LNM 995 (1983) 54–94, Thm 6.2; S. Yu. Lukashenko, Vestnik Moskov. Univ. 1978, no. 2, 65–70; MathOverflow 49395.
+- Q9: no literature found; look for covering-lemma arguments for sums of averages at fixed scale ratios.
+- Q10: see P044-Q1 and `attributed/nazarov-shapiro-wat-conjecture.md`.
+- Q11: no literature found; the "disjoint spectra" literature is about other questions (e.g. Pai–Rocha–Yu, arXiv:2608.14393, weighted $L^2$).
 
 ## Problems attributed to Nazarov in later papers
 

@@ -1,0 +1,369 @@
+# Openness check — W001: Nazarov's 'Unsolved problems' web page (archived 2006–2010)
+
+- Scope: W001-Q1 to W001-Q11 (`catalog/papers/W001.md`). Problem text from the archived `unsolvedbody.html`, snapshots of 2006-09-02, 2008-08-28 and 2010-06-16 (identical).
+- Date of all searches: 2026-12-06.
+- Status counts (by ID):
+  - SOLVED 1 (Q8);
+  - PARTIALLY SOLVED 0;
+  - STILL OPEN 8 (Q2, Q4, Q5, Q6, Q7, Q9, Q10, Q11);
+  - UNCLEAR 2 (Q1, Q3).
+  - Q1 is claimed solved in an unrefereed, AI-assisted 2026 preprint. Q3 is refuted as literally stated by an elementary construction given here (not in the literature); its natural bounded version is open.
+- Tools:
+  - OpenAlex API (full-text search, relevance search, citing works);
+  - arXiv API and arXiv web search;
+  - zbMATH Open API (bibliographic records only; no review texts were returned);
+  - StackExchange API (MathOverflow, Math.SE);
+  - Crossref API;
+  - WebSearch (5 results per query);
+  - the Internet Archive CDX index.
+  - Scripts, logs and outputs are in `data/pdf/W001/`: `search.py`, `searchlog.jsonl`, `arxiv_batch_out.txt`; numerics in `q7_probe.py`, `q7_search.py`, `q7_long.py` and `q9_probe.py`, with outputs `*_out.txt`.
+- Searches for the page itself:
+  - OpenAlex full text:
+    - "math.wisc.edu/~nazarov" → 1 (Kiselev–Nazarov, "A simple energy pump for the surface quasi-geostrophic equation", 2012; not about the problem page);
+    - "nazarov/unsolved" → 0;
+    - "Nazarov's web page" → 0;
+    - "Nazarov's homepage" → 0;
+    - "Nazarov's home page" → 0;
+    - "problems I tried but could not solve" → 0.
+  - The coordinator's earlier searches (ATTRIBUTED_INDEX, log items 40–42, and the StackExchange list) found no paper or post that cites the page. So the problems were checked one by one, by content.
+
+### W001-Q1: The positivity set of a harmonic polynomial in R^3 is not polynomially small
+- Statement: For every $d>0$, is there $c_d>0$ with $|\{x\in B:P(x)>0\}|\ge c_dN^{-d}$ for every harmonic polynomial $P$ on $\mathbb R^3$ of degree $N\ge1$ with $P(0)>0$ ($B$ the unit ball)?
+- Status: UNCLEAR (claimed solved by Zhehui Wang, arXiv:2609.11444, an unrefereed 2026 preprint that discloses AI assistance; same status as P034-Q4 in `openness/C2_nodal.md`)
+- Evidence:
+  - Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 (v1 10 Sep 2026, v2 22 Sep 2026; unrefereed; AI assistance disclosed).
+    - Claimed theorem: for $n\ge3$, $B=B(p,1)$, and nonzero harmonic $u$ on $4B$ with $u(p)=0$, $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$, where $\mathcal N=\log_2(\sup_B|u|/\sup_{\frac12B}|u|)$; the order is claimed optimal.
+  - Reduction to W001-Q1 (my remark):
+    - If $P>0$ on $B(0,\frac18)$ there is nothing to prove.
+    - Otherwise take a zero $p$ with $|p|<\frac18$. On every line through $p$, Chebyshev's inequality bounds the growth from radius $\frac1{16}$ to radius $\frac18$ by $T_N(2)\le(2+\sqrt3)^N$, so the doubling index on $B(p,\frac18)$ is at most $N\log_2(2+\sqrt3)$.
+    - The claimed theorem, rescaled, then gives $|\{P>0\}\cap B|\ge c(\log N)^{-2}$, which is far stronger than $N^{-d}$.
+    - The refereed "easy" bound of Nazarov–Polterovich–Sodin, $c\beta^{-(n-1)}$ (P034 §7.4), gives only $c N^{-2}$, i.e. $d=2$.
+  - No work specific to harmonic polynomials was found.
+- Most recent confirmation of openness: Nazarov–Polterovich–Sodin (Amer. J. Math. 2005, §7.4): "we believe that this estimate is very far from being sharp" (general harmonic functions). Nothing later is specific to polynomials.
+- Best known results now:
+  - refereed: $|\{P>0\}\cap B|\ge cN^{-2}$;
+  - claimed (unrefereed, AI-assisted): $c(\log N)^{-2}$.
+- Searches done (2026-12-06):
+  - OpenAlex full text, 2006–2026:
+    - "positivity set of a harmonic" → 0;
+    - "set of positive values of a harmonic polynomial" → 0;
+    - "volume of the positivity set" → 5 (free-boundary papers and Mangoubi's 2011 note on nodal sets; irrelevant);
+    - "local asymmetry of the sign" → 3 (irrelevant);
+    - "harmonic polynomial" → 5098 (too broad; not scanned).
+  - arXiv API: all:"positivity set" AND all:harmonic → 3 (2609.11444; 2607.16444, a fractional Bernoulli problem; 1411.1203, physics).
+  - arXiv web:
+    - "positivity set" harmonic → 3 (the same three);
+    - "local asymmetry" nodal → 2 (Mangoubi math/0703663; Nazarov–Polterovich–Sodin math/0402412);
+    - "harmonic polynomial" "positive set" → 0.
+  - Also the P034-Q4 block of `openness/C2_nodal.md` (55 citing works of P034 scanned there).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low (not to be attacked: claimed solved, UNCLEAR by policy); key difficulty=no argument-principle tools in dimension 3;
+  suggested angle=none (policy).
+
+### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
+- Statement: Determine the set $S$ of $n$ for which a closed equilateral triangle is the union of $n$ pairwise congruent pieces with disjoint interiors, each piece a finite union of polygons (not necessarily connected).
+- Status: STILL OPEN
+- Evidence:
+  - Math.SE 1838617, "Dividing an equilateral triangle into N equal (possibly non-connected) parts" (asked by Grigory M, 2016; question last edited 2021; answers up to 2025). It contains:
+    - M. Patrakeev's 5-piece dissection with non-connected pieces, which gives $5k^2$ and $10k^2$;
+    - P. Guzenko's 15 and 30 pieces (2020 answer);
+    - dissections into $5k^2$ simply connected quadrilaterals for $k\ge6$ (from MathOverflow);
+    - M. Reid's claimed, unpublished, dissection into $7k^2$ trapezoids for some $k$;
+    - Laczkovich's and Beeson's congruent-triangle dissections.
+    - The question for 7 pieces is unanswered.
+  - M. A. Patrakeev, "Dissection of an equilateral triangle into five congruent open sets", Amer. Math. Monthly 124(6) (2017), 547, DOI 10.4169/amer.math.monthly.124.6.547.
+  - G. Damásdi, blog post "Unusual tilings" (15 May 2025): "The natural question is if we can cut an equilateral triangle into n equal pieces for any n. The question is already open for n=7. I tried running a SAT solver to find solutions but no luck so far."
+  - Results for triangular tiles only. These do not settle the question for polygons or disconnected pieces:
+    - Laczkovich, "Tilings of triangles", Discrete Math. 140 (1995), Theorem 3.3: dissections into $|xy(x+2y)(y+2x)|k^2$ congruent triangles, with squarefree parts 5, 6, 10, 13, 14, 15, 21, 30, ….
+    - Feng–Liu–Pan–Tian, arXiv:2405.11132 (2024): $n>3$ is a "tiling number" (the triangle can be cut into $nk^2$ congruent triangles for some $k$) iff one of the curves $\pm ny^2=x(x-1)(x+3)$ has positive rank.
+    - Beeson, arXiv:1811.09723: no triangle can be cut into 7 or 11 congruent triangles.
+    - Beeson, arXiv:1812.07014 (v4, Nov 2026; theorems formalized in a proof assistant): an equilateral triangle cannot be cut into a prime number $N>3$ of congruent triangles.
+    - Beeson, arXiv:2607.19572 (2026): the same for isosceles triangles.
+    - Beeson–Laczkovich–Zhang, arXiv:2604.03609 (2026): Erdős Problem 633.
+- Most recent confirmation of openness:
+  - Damásdi, 15 May 2025 ("already open for n=7");
+  - Math.SE 1838617, where the latest answer (2 Aug 2025) only gives new 6-piece dissections.
+- Best known results now:
+  - $S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2\}$, since $n\in S$ implies $nk^2\in S$.
+  - For $n\le20$ the open values are 7, 11, 13, 14, 17, 19 (my tabulation of the known constructions).
+  - No impossibility result is known for polygonal or disconnected pieces. For triangular tiles, primes $N>3$ are impossible.
+- Searches done (2026-12-06):
+  - MathOverflow:
+    - "equilateral triangle congruent" → 30;
+    - "triangle into congruent pieces" → 30;
+    - "dissect equilateral triangle" → 4;
+    - "equilateral triangle 5 congruent" → 8;
+    - "equilateral triangle quadrilaterals congruent" → 7;
+    - "equilateral triangle 7 congruent" → 5;
+    - "Michael Reid trapezoids" → 0.
+  - Math.SE:
+    - "equilateral triangle congruent parts" → 3;
+    - "divide equilateral triangle into 7 congruent" → 1;
+    - "triangle into congruent pieces" → 14.
+  - arXiv web:
+    - "equilateral triangle" congruent → 19;
+    - "congruent pieces" triangle → 1 (1012.3106, unrelated).
+  - WebSearch "Damásdi equilateral triangle congruent pieces "open for n=7" blog 2025" → 5 (the blog post).
+  - Crossref author "Patrakeev" + "equilateral triangle congruent" → 1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no invariant is known that excludes disconnected polygonal pieces, and computer searches (Damásdi's SAT solver) have found nothing for 7;
+  suggested angle=exhaustive search for 7 pieces made of cells of a fine triangular grid, imposing the symmetry types allowed by a 7-fold count of corner angles.
+
+### W001-Q3: Almost periodicity at the centre from almost periodicity on the circle
+- Statement: If $f_k\in A(\mathbb D)$ ($k\in\mathbb Z$) and $(f_k(z))_k$ is Bohr almost periodic for every $z\in\mathbb T$, must $(f_k(0))_k$ be almost periodic? The natural version adds $\sup_k\|f_k\|_\infty<\infty$.
+- Status: STILL OPEN in its natural (uniformly bounded) form. The literal statement is refuted by a simple construction of the openness checker (not in the literature); recorded as project observation O5 in targets/mini-observations (audit pending).
+- Evidence:
+  - One-sided index ($k\ge0$): $f_k(z)=z^k$. Here $(z^k)_{k\ge0}$ is almost periodic for $|z|=1$, but $f_k(0)=\delta_{k0}$ is not.
+  - Two-sided index, no uniform bound (my construction):
+    - Take pairwise disjoint closed arcs $J_m\subset\mathbb T$ ($m\ge1$).
+    - Take outer functions $\varphi_m=\exp(h_m+i\tilde h_m)$, where $h_m\in C^\infty(\mathbb T)$, $h_m=-m$ off $J_m$, $\int_{\mathbb T}h_m\,dm=0$ and $\tilde h_m(0)=0$. Then $\varphi_m\in A(\mathbb D)$, $\varphi_m(0)=1$, and $|\varphi_m|=e^{-m}$ on $\mathbb T\setminus J_m$.
+    - Put $f_0=0$ and $f_k=\varphi_{\nu_2(k)+1}$ for $k\ne0$, where $\nu_2$ is the 2-adic valuation.
+    - For $z\in\mathbb T$, $f_k(z)=\sum_m\varphi_m(z)\mathbf 1[k\equiv2^{m-1}\bmod2^m]$. This is a series of $2^m$-periodic sequences with $\sum_m|\varphi_m(z)|<\infty$, because $z$ lies in at most one $J_m$. So $(f_k(z))_k$ is limit-periodic, hence almost periodic.
+    - But $f_k(0)=1-\delta_{k0}$, which is not almost periodic.
+  - Bounded version, partial reduction (mine). Assume $|f_k|\le C$.
+    - The Bohr coefficients $a_\lambda(z)=\lim_K(2K+1)^{-1}\sum_{|k|\le K}f_k(z)e^{-ik\lambda}$ ($z\in\mathbb T$) are boundary values of bounded analytic functions: the averages are uniformly bounded functions in $A(\mathbb D)$, and their Poisson integrals converge by dominated convergence.
+    - Bessel's inequality $\sum_\lambda|a_\lambda(z)|^2\le C^2$ then shows that only countably many $\lambda$ (a set $\Lambda_0$) have $a_\lambda\not\equiv0$.
+    - If the Bohr spectrum of $(f_k(z))_k$ lies in $\Lambda_0$ for a.e. $z$, then $z\mapsto(f_k(z))_k$ is a bounded, strongly measurable map into the separable space $AP_{\Lambda_0}(\mathbb Z)$; measurability follows from the countable norming set of coordinate functionals. Its Bochner integral is $(f_k(0))_k$, so the answer is yes.
+    - Hence a bounded counterexample needs frequencies that depend on $z$, each frequency outside $\Lambda_0$ occurring only for a null set of $z$.
+  - No literature found (searches below).
+- Most recent confirmation of openness: none (no literature at all).
+- Best known results now:
+  - literal version false (above);
+  - bounded version true when the boundary Bohr spectra lie a.e. in one countable set; otherwise unknown.
+- Searches done (2026-12-06):
+  - MathOverflow:
+    - "almost periodic sequence analytic functions" → 0;
+    - "almost periodic analytic disk boundary sequence" → 0;
+    - "pointwise almost periodic" → 6 (irrelevant).
+  - Math.SE, same three queries → 2, 0, 13 (irrelevant).
+  - OpenAlex full text:
+    - "almost periodic sequence of analytic functions" → 0 (run twice);
+    - "sequence f_k(z) is almost periodic" → 0;
+    - "pointwise almost periodic" → 108 (topological dynamics; irrelevant).
+  - arXiv web:
+    - "almost periodic" "analytic in the unit disk" → 0;
+    - "almost periodic sequence" analytic disk → 0;
+    - "almost periodic" sequence "unit circle" "pointwise" → 0.
+- Attack assessment: precision=semi (literal version refuted; the bounded two-sided version is precise); tractability in a 2-day intense effort=medium; key difficulty=the boundary Bohr spectra may vary with $z$ and fill an uncountable set, so the Bochner-integral argument breaks down;
+  suggested angle=look for a bounded counterexample in which the frequencies on $\mathbb T$ are given by a continuous function $\lambda(z)$ (e.g. through the arguments of finite Blaschke products), or prove a measurable-selection version of the reduction above.
+
+### W001-Q4: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
+- Statement: For fixed $0<p<2$ and every $\varepsilon>0$, are there $\delta>0$ and $N_0$ such that $\int_J|f|^p\le\varepsilon\int_{\mathbb T}|f|^p$ for every $N\ge N_0$, every trigonometric polynomial $f$ whose frequencies are pairwise more than $N$ apart, and every arc $J$ with $|J|\le\delta$?
+- Status: STILL OPEN
+- Evidence:
+  - "Salem inequality" is the Ingham-type inequality $\sum|c_k|^2\le\frac4{|J|}\int_J|f|^2$ for $\Delta$-separated frequencies and $|J|>4\pi/\Delta$ (Zygmund, *Trigonometric Series* I, Ch. V, Thm 9.1). MathOverflow 28295, "Salem Inequality" (2010), discusses only $p=2$.
+  - No work on local $L^p$ versions with $p<2$ for separated spectra was found.
+  - My remarks:
+    - (a) $p=2$: true (Ingham, Salem).
+    - (b) $p>2$: false. Take $m$ unimodular exponentials with frequencies $2jN+\xi_j$, with $\xi_j\in\{0,\dots,N-1\}$ random.
+      - The peak at $0$ and the decaying peaks at $\pi k/N$ ($k$ small) carry $\gtrsim m^{p-1}/N$ of $\int|f|^p$.
+      - The rest carries $O(m^{p/2})$ in expectation.
+      - So for $m^{p/2-1}\gg N$ an arc of length $O(1/N)$ carries almost all the mass.
+    - (c) Hadamard-lacunary spectra: true, by the Zygmund-type equivalence of $L^p$ norms on arcs of length $\gtrsim1/N$.
+    - (d) Hölder plus the $L^2$ inequality: a counterexample must satisfy $\|f\|_p\le(C|J|/\varepsilon)^{1/p}\|f\|_2$. For $p<2$ single peaks carry negligible $L^p$ mass. A counterexample must therefore be flat on $J$ and peaky (small $L^p/L^2$ ratio) off $J$, with equal $L^2$ mass density, as Ingham's inequality forces.
+- Most recent confirmation of openness: none (the question appears only on the page).
+- Best known results now: $p=2$ (Ingham 1936; Salem); Hadamard-lacunary spectra. Nothing for general separated spectra with $p<2$.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - Ingham inequality "L^1" → 0;
+    - Ingham "L^p" gaps → 0;
+    - "spectral gaps" "L^p" arcs → 0;
+    - "lacunary" "L^p" "small arc" → 0.
+  - MathOverflow:
+    - "Ingham inequality L^p" → 0;
+    - "Salem inequality" → 3 (→ MO 28295);
+    - "Ingham inequality p<2" → 0;
+    - "lacunary L^p small interval" → 0.
+  - OpenAlex full text:
+    - "Salem inequality" → 8 (Littlewood–Salem inequality, uncertainty principles, Vandermonde matrices; irrelevant);
+    - "Ingham inequality in L^p" → 0;
+    - "L^p version of Ingham" → 0;
+    - "Ingham-type inequalities in L^p" → 0.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=for $p<2$ the $L^p$ norm is not controlled by the coefficients, and one must rule out functions that are flat on one small arc and peaky elsewhere;
+  suggested angle=try to build such an $f$ (flat on $J$, a sum of narrow peaks off $J$) for $p<1$ first; for a proof, try $p=1$ by $H^1$–BMO duality with a test function adapted to $J$.
+
+### W001-Q5: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1
+- Statement: For $\frac12<p<1$ and a uniformly random $A_n\subset\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements, is there $F>0$ independent of $n$ with the following property? With probability at least $0.99$, $\int_E|P|^2\ge F(|E|)\int_0^{2\pi}|P|^2$ for every trigonometric polynomial $P$ with spectrum in $A_n$ and every measurable $E\subset[0,2\pi]$.
+- Status: STILL OPEN
+- Evidence:
+  - No work on this random model was found (searches below).
+  - Case $p<\frac12$ (my remark): with high probability every nonzero difference of $A_n$ has at most $R(p)$ representations. Nazarov's Theorem 3.6 (P005: $C(E,\Lambda)=\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$) then gives a positive answer. Kovrizhkin (arXiv:math/0212129): "Moreover, Nazarov showed [9] that actually C(E,Λ) can be replaced with C(|E|,R)".
+  - Case $\frac12<p<1$: the difference multiplicity is unbounded (about $n^{2p-1}$ on average).
+    - $A_n$ is a $\Lambda(q)$ set for $q<2/p$ with constants independent of $n$ (Bourgain, Acta Math. 162 (1989)).
+    - This handles $|E|$ close to $2\pi$, by Hölder: $\int_{E^c}|P|^2\le C|E^c|^{1-2/q}\|P\|_2^2$.
+    - No estimate uniform in small $|E|$ is known for $\Lambda(q)$ sets. Whether $\Lambda(p)$ implies uniform estimates is P004-Q3, still open, as is the union of two Zygmund spectra, P005-Q3 (see `openness/E1_uncertainty.md`).
+- Most recent confirmation of openness: indirect. The neighbouring deterministic questions P004-Q3 and P005-Q3 are still open (checked December 2026). Nothing specific to the random model was found.
+- Best known results now: $p<\frac12$, positive answer with $F(x)=\exp(-B/x^{2+\varepsilon})$. For $\frac12<p<1$, only the case $|E|$ close to $2\pi$, from the uniform $\Lambda(q)$ property.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "random sparse" uncertainty → 4 (irrelevant);
+    - "sparse spectrum" random polynomials → 0;
+    - "annihilating pair" random → 0.
+  - OpenAlex full text, 2000–2026:
+    - "random sparse spectrum" → 3 (irrelevant);
+    - "polynomials with random spectrum" → 0;
+    - "random subset of characters" → 10 (irrelevant);
+    - "Turan lemma for random" → 0;
+    - "uncertainty principle" + "random subset" + "trigonometric polynomial" + "Turan" → 1 (irrelevant).
+  - Also the P004-Q3 and P005-Q3 searches in `openness/E1_uncertainty.md`.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a uniform bound over all measurable $E$ of small measure, at densities where differences have unbounded multiplicity;
+  suggested angle=iterate a Zygmund-type $|P|^2-\|P\|_2^2$ argument, using that the additive energy of a random set is nearly minimal (the multiplicities concentrate around $n^{2p-1}$).
+
+### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
+- Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?
+- Status: STILL OPEN
+- Evidence:
+  - It is the sup-norm form of remark (i) at the end of Nazarov's 1995 preprint of P017: "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I" (P017 note in `openness/E1_uncertainty.md`).
+  - Nazarov's Turán lemma (1993) gives only $B(x)=\log A+O(x)$. The sharp $A$ is itself open (P004-Q5). Friedland, arXiv:2606.24823 (2026), gives a modular proof of the measurable Turán–Nazarov inequality, without $B(0+)=0$.
+  - Lower bound (my remark): $B(x)\ge2\sqrt x\,(1+o(1))$. Limits of exponential sums include algebraic polynomials of degree $n-1$. For $T_{n-1}(2t/(1-x)-1)$ with $E=[1-x,1]$ the ratio is $T_{n-1}(\frac{1+x}{1-x})\approx\frac12e^{2(n-1)\sqrt x}$.
+  - Periodic analogue (my remark): for integer frequencies on $\mathbb T$, P017 with $q=2$ and Cauchy–Schwarz give $\sup_{\mathbb T}|p|\le\sqrt n\,e^{A(n-1)|\mathbb T\setminus E|}\sup_E|p|$, i.e. $B(x)=Ax$.
+  - Borwein–Erdélyi's Remez-type inequalities for exponential sums concern real exponents and do not cover purely imaginary ones.
+- Most recent confirmation of openness:
+  - the 1995 preprint remark;
+  - the P017 note in `openness/E1_uncertainty.md` (December 2026), which found no proof of the expected $e^{A(n-1)\sqrt\varepsilon}$ bound for complex coefficients.
+- Best known results now: $2\sqrt x\,(1+o(1))\le B_{\rm opt}(x)\le\log A+O(x)$; $B(x)=Ax$ in the periodic setting.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "Turan lemma" → 0;
+    - "Turan's lemma" → 0;
+    - "Turán's lemma" → 2 (1601.04850, 1301.6033; neither addresses this);
+    - "Nazarov-Turan" → 0;
+    - "Turan-Nazarov" → 1 (1312.6050, Brudnyi–Yomdin, norming sets);
+    - "exponential polynomials" Remez → 3 (2610.31876; 2606.24823; 1312.6050);
+    - "exponential sums" Remez inequality → 0.
+  - MathOverflow "Turan lemma exponential sums" → 0 (coordinator's list).
+  - Also the P004-Q5 and P017 searches in `openness/E1_uncertainty.md`.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Nazarov's induction on the number of frequencies loses a constant factor per frequency, whatever the size of $E$;
+  suggested angle=first prove $B(x)=O(\sqrt x)$ when $E$ is an end interval, then transfer the periodic bound $B(x)=Ax$ to the interval by local approximate periodization.
+
+### W001-Q7: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
+- Statement: For $0\le f(t)\le1$ and $0\le u_j(0)\le1$, do the solutions of $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$) satisfy $\sup_{j,t}u_j(t)\le C$ for an absolute constant $C$ (e.g. 100)?
+- Status: STILL OPEN
+- Evidence:
+  - No work on the constant-coefficient chain (ratio $\lambda=1$) with bounded, infinite-energy data was found.
+    - The dyadic-model literature treats $u_j'=\lambda^ju_{j-1}^2-\lambda^{j+1}u_ju_{j+1}$ (with forcing or viscosity) for $\lambda>1$. Examples: Katz–Pavlović; Kiselev–Zlatoš (arXiv:math/0507129); Cheskidov–Friedlander–Pavlović (arXiv:math/0610814, math/0610815, forced inviscid model); Barbato–Flandoli–Morandin (arXiv:0811.1689); Cheskidov–Zaya (arXiv:1310.7612).
+    - Recent blow-up results concern other shell models (Palasek, arXiv:2605.13827).
+  - Nazarov's note to Katz (`nets.tex`) proves bounds for the dissipative model only for large $A$; Tao (JAMS 2016) cites it as "an unpublished argument of Nazarov". Its remark singles out $A$ close to 1: "the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the 'Gibbs effect'". W001-Q7 is the case $A=1$ without dissipation.
+  - Basic facts (mine):
+    - positivity is preserved;
+    - $\frac d{dt}\sum u_j^2=2fu_0$ formally;
+    - $u\equiv\sqrt c$ is the equilibrium for $f\equiv c$.
+  - Numerics (mine; RK4 on chains truncated at 360–3200 levels, last 50–100 levels excluded; outputs in `data/pdf/W001/q7_*_out.txt`):
+    - $f\equiv1$, $u(0)=0$: a front moves with speed 2 (front index $\approx2t$ up to $t=1400$). The overshoot at the front settles at 1.3274, and the overall supremum is 1.4007, reached in an early transient.
+    - Switching $f$ off at $t=300$ leaves a slowly decaying pulse (maximum 1.11 at $t=1400$).
+    - Square-wave forcings, feedback forcing and random initial data in $[0,1]$ (`q7_probe.py`) stayed at or below 1.4007.
+    - 1,024 random switching forcings combined with random initial data (`q7_search.py`) never exceeded 1.4022.
+- Most recent confirmation of openness: the page itself (2006–2010); no later mention found.
+- Best known results now: only positivity and the energy identity; no uniform $\ell^\infty$ bound is known.
+- Searches done (2026-12-06):
+  - OpenAlex full text "energy-preserving chain" → 1 (irrelevant).
+  - OpenAlex search "simple energy pump surface quasi-geostrophic equation" → checked Kiselev–Nazarov 2012 (a different model).
+  - arXiv web:
+    - "dyadic model" forced → 6;
+    - "dyadic model" inviscid → 19;
+    - "Katz-Pavlovic" → 4;
+    - "Obukhov" "dyadic" → 4.
+    - All concern $\lambda>1$ or other models.
+  - MathOverflow "infinite chain u_j dyadic model bound" → 0 (coordinator's list).
+  - OpenAlex (u_{j-1}^2 OR "dyadic model" OR Obukhov) AND Nazarov → 188 (coordinator's log item 42; mostly dyadic harmonic analysis).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=bounding the overshoot of moving fronts uniformly in time, under arbitrary switching forcing and infinite-energy data;
+  suggested angle=analyse the speed-2 travelling wave for $f\equiv1$, then look for an invariant region of the form $u_j\le\Phi(u_{j-1},u_{j+1})$, or a weighted local energy that moves with the front.
+
+### W001-Q8: Is every F_σδ subset of the circle a set of convergence of a power series?
+- Statement: Is every $F_{\sigma\delta}$ set $A\subset\mathbb T$ the set of convergence of some $\sum c_kz^k$ with $c_k\to0$?
+- Status: SOLVED (negative, already before the page was written)
+- Evidence:
+  - T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 in the paper.)" Since $G_\delta\subset F_{\sigma\delta}$, the answer to Nazarov's question is no.
+  - S. Yu. Lukashenko, "On sets of divergence and non-summability for trigonometric series", Vestnik Moskov. Univ. Ser. I Mat. Mekh. 1978, no. 2, 65–70, zbMATH 0386.42002. A 2013 comment on MathOverflow 49395 credits it with the same result: "there is a $G_\delta$-set which is not a set of convergence".
+  - Background: Herzog–Piranian, Duke Math. J. 16 (1949), 529–534: $F_\sigma$ sets are sets of convergence (Thm 1), and sets of convergence are $F_{\sigma\delta}$ (Thm 4). Duke Math. J. 20 (1953), 41–54: some sets of convergence are not $F_\sigma$.
+- Most recent confirmation of openness (for what remains): MathOverflow 49395 (answer by A. Caicedo, updated 2012–2013). It reports that Körner "didn't know of additional results". Still open: a characterization of sets of convergence, and Körner's question "Is every $G_{\delta\sigma}$ set of Lebesgue measure zero the complement of a set of convergence?"
+- Best known results now: as above.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "sets of convergence" "power series" → 6 (2509.02729 on random power series, others irrelevant);
+    - "set of convergence" "Taylor series" → 1 (irrelevant);
+    - "convergence sets" "power series" → 4 (several complex variables);
+    - "F_{\sigma\delta}" "power series" → 0.
+  - zbMATH API:
+    - au:Lukashenko ti:divergence → 12 (→ 0386.42002);
+    - au:Körner ti:"power series on their circle of convergence" → 1 (→ 0518.30005);
+    - ti:"sets of convergence" ti:"power series" → 1 (1968, $B_0$-algebras; irrelevant).
+  - WebSearch "Körner "behaviour of power series on their circle of convergence" set of convergence G_delta Lukashenko Herzog Piranian F_sigma" → 5 (→ MathOverflow 49395; Math.SE 3011200).
+  - MathOverflow "set of convergence power series boundary" → 8 and "F sigma delta set of convergence" → 15 (coordinator's list).
+  - OpenAlex (coordinator's log item 42) → 0 and 2.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a for the question as posed (solved); low for the remaining characterization problem; key difficulty=the class of sets of convergence is not determined by topology alone;
+  suggested angle=Körner's null-set $G_{\delta\sigma}$ question, if anything.
+
+### W001-Q9: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)
+- Statement: Is $|\{\sup_{t>0}\sum_kA(f_k,x,\lambda_kt)>y\}|\le\frac Cy\sum_k\|f_k\|_1$, with $C$ absolute, for all $\lambda_k>0$ and all $0\le f_k\in L^1(\mathbb R)$? Here $A(f,x,h)$ is the average of $f$ over $(x-h,x+h)$.
+- Status: STILL OPEN
+- Evidence:
+  - No work found (searches below).
+  - Easy cases and trivial bound (mine):
+    - equal $\lambda_k$: the Hardy–Littlewood maximal function of $\sum f_k$;
+    - equal $f_k$: a maximal function for dilates of one even kernel that decreases on $(0,\infty)$;
+    - in general $M\le\sum_kM_{HL}f_k$, which with the Stein–N. Weiss lemma gives $C(1+\log K)$ for $K$ functions of equal mass.
+  - Numerics (mine, `q9_probe.py`; output in `data/pdf/W001/q9_probe_out.txt`):
+    - Point masses $f_k=\delta_{x_k}$ were tested; by approximation they are the extremal case.
+    - Configurations: up to 160 masses, with $\lambda$ equal, random, proportional to $|x_k|$, or clustered, plus a hill-climbing search.
+    - The ratio $y|\{M>y\}|/\sum\|f_k\|_1$ never exceeded 1.52 (attained with $\lambda_k\propto|x_k|$). For comparison, the sharp constant for the centred Hardy–Littlewood operator is about 1.5675 (Melas).
+- Most recent confirmation of openness: the page itself (2006–2010).
+- Best known results now: $O(1+\log K)$ in general; bounded in the special cases above.
+- Searches done (2026-12-06):
+  - OpenAlex full text "Fancy maximal function" → 0 (run twice).
+  - arXiv web "maximal function" "weak type (1,1)" "sum" dilations → 0.
+  - MathOverflow:
+    - "fancy maximal function" → 0;
+    - "maximal function weak type sum of averages different dilations" → 0.
+  - Math.SE "maximal function sum of averages weak type (1,1) dilations" → 0.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the common parameter $t$ couples intervals at $K$ different scales, so the usual Vitali selection is not directly available;
+  suggested angle=reduce to point masses and prove a covering lemma for the families $\{(x_k-\lambda_kt,x_k+\lambda_kt)\}_k$ indexed by one $t$; or look for a counterexample with geometric $\lambda_k$ whose level sets overlap.
+
+### W001-Q10: Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)
+- Statement: For analytic $f:\mathbb D\to\overline{\mathbb D}$ that is not a rotation, does $\int_{\mathbb T}f(\zeta)^n\zeta^{-n}\,dm(\zeta)=[z^n]f^n$ tend to $0$? The page excludes only the identity, but other rotations are counterexamples.
+- Status: STILL OPEN
+- Evidence:
+  - This is the main diagonal of the WAT conjecture (P044-Q1; `attributed/nazarov-shapiro-wat-conjecture.md`, status OPEN after a December 2026 recheck).
+  - OpenAlex: 21 works cite Nazarov–Shapiro 2007 (W2134736558); none claims the conjecture or its $k=0$ case.
+  - Partial results:
+    - Cesàro convergence (Nazarov–Shapiro 2007, Thm 2.2; Shapiro, J. Math. Anal. Appl. 333 (2007), $(C,\alpha)$ for every $\alpha>0$);
+    - Shayya, Proc. AMS 139 (2011) (diagonal means; a torus version);
+    - Abi-Khuzam, arXiv:1909.06634 (decay estimates; higher-dimensional version).
+  - Reformulation (mine, Lagrange–Good): if $f(0)\ne0$ and $z(w)$ solves $z=wf(z)$ near $0$, then $\sum_{n\ge0}w^n[z^n]f^n=wz'(w)/z(w)$. So $[z^n]f^n=n\,[w^n]\log(z(w)/w)$, and the question asks whether the Taylor coefficients of $\log(z(w)/w)$ are $o(1/n)$.
+- Most recent confirmation of openness: Abi-Khuzam (arXiv:1909.06634, 2019) and Shayya (2011) state it as open; the December 2026 recheck in the attributed entry found nothing newer.
+- Best known results now: true when $f(0)=0$, when $|f|<1$ a.e. on $\mathbb T$, when $C_f$ is compact, and for inner $f$ whose singular set has measure zero (P044). True in Cesàro mean for all non-rotations.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "asymptotically Toeplitz" → 11 (1909.06634 is partial; the rest are unrelated operator-theory papers);
+    - "WAT conjecture" → 0.
+  - OpenAlex cites:W2134736558 → 21 (all titles scanned).
+  - Also the attributed entry's December 2026 recheck.
+- Attack assessment: precision=precise (after excluding all rotations); tractability in a 2-day intense effort=low; key difficulty=$f(0)\ne0$ with $|f|=1$ on a set of positive measure, which requires the pushforward of $\zeta^k\mathbf 1_E\,dm$ under $\bar\zeta f$ to have Fourier coefficients tending to $0$;
+  suggested angle=saddle-point asymptotics of $[z^n]f^n$ via the Lagrange–Good form, for $f$ with angular derivatives on $\{|f|=1\}$.
+
+### W001-Q11: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?
+- Statement: If $f,g\in L^1(\mathbb T)$, $|f||g|\in L^1(\mathbb T)$ and $\hat f(n)\hat g(n)=0$ for all $n$ (disjoint spectra), must $\int_{\mathbb T}f\bar g\,dm=0$?
+- Status: STILL OPEN
+- Evidence:
+  - No work on this question was found (searches below). The "disjoint spectra" literature concerns other things: Boolean functions; almost unimodular systems on compact groups (arXiv:math/0406153); Pai–Rocha–Yu, "Woven weighted exponentials", arXiv:2608.14393 (2026), on products $pf$, $pg$ with disjoint spectra in weighted $L^2$.
+  - Known cases (mine):
+    - yes for $f\in L^p$, $g\in L^{p'}$, $1\le p\le\infty$ (Fejér means);
+    - yes when a cut separates the spectra ($\operatorname{spec}f\subset[a,\infty)$, $\operatorname{spec}g\subset(-\infty,a)$). Then $f\bar g$ lies in the Smirnov class $N^+$ and in $L^1$, hence in $H^1$, and $\int f\bar g$ is its value at $0$, which vanishes.
+    - yes for arithmetic separations such as even/odd spectra (symmetry).
+  - A natural counterexample shape: $f=1/\bar g$ with $g,1/g\in L^1$ and $\operatorname{spec}g\cap(-\operatorname{spec}(1/g))=\emptyset$, so that $f\bar g\equiv1$.
+- Most recent confirmation of openness: none (the question appears only on the page).
+- Best known results now: the special cases above.
+- Searches done (2026-12-06):
+  - arXiv web:
+    - "disjoint spectra" → 8 (Boolean functions; math/0406153; none relevant);
+    - "disjoint spectrum" integrable → 0;
+    - "disjoint Fourier supports" integrable product → 0.
+  - MathOverflow:
+    - "disjoint spectra" → 17 (homotopy theory etc.; irrelevant);
+    - "disjoint Fourier support product integrable" → 0;
+    - "disjoint spectra integrable product" → 0 (coordinator's list).
+  - Math.SE "disjoint spectra integrable" → 0.
+  - OpenAlex full text:
+    - "disjoint spectra" (2000–2026) → 268 (first page scanned; irrelevant);
+    - "functions with disjoint spectra" → 17 (Boolean functions);
+    - "disjoint spectra" AND "integrable" AND "orthogonal" AND "Nazarov" → 2 (unrelated; coordinator's log item 42).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=for general $L^1$ pairs no summation method makes Parseval's identity work, and no cut separates the spectra;
+  suggested angle=look for $g$ with $g,1/g\in L^1$ whose spectrum and the reflected spectrum of $1/g$ are disjoint (e.g. $g$ built from a lacunary or "interlaced" exponent $h$, $g=e^h$ times a correcting factor); otherwise try to prove it via Smirnov-class arguments after splitting the spectra into finitely many cuts.

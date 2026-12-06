@@ -218,7 +218,7 @@ def test_exact():
             for eps in [0.25, 0.1]:
                 t0 = time.time()
                 surv, ex = exact_truncated(n, e, f0, p, eps, T)
-                t = np.minimum(L.mc(ip, ix, f0, p, eps, 1_000_000, 12345 + 7919 * len(res)), T + 1)
+                t = np.minimum(L.mc(ip, ix, f0, p, eps, 1_000_000, 10_000_000 * (1 + len(res))), T + 1)
                 m, s = L.summary(t)
                 z = (m - ex) / s
                 res.append(dict(case=name, p=p, eps=eps, T=T, exact_E_min_tau_T1=ex, P_tau_gt_T=surv[-1],
@@ -236,9 +236,10 @@ def test_star_grouped():
         f0 = np.zeros(n); f0[1] = 1.0
         for p in [2.0, 3.0, 10.0]:
             for eps in [0.25, 0.05]:
-                tg = L.mc(ip, ix, f0, p, eps, 20000, 1)
+                base = 10 ** 9 + 10 ** 6 * len(res)
+                tg = L.mc(ip, ix, f0, p, eps, 100000, base)
                 ts = L.star_many(nl, 0.0, np.array([0.0, 1.0]), np.array([nl - 1, 1], np.int64), p, eps,
-                                 np.int64(2_000_000_000), np.arange(5000000, 5020000, dtype=np.int64))
+                                 np.int64(2_000_000_000), np.arange(base + 500000, base + 600000, dtype=np.int64))
                 mg, sg = L.summary(tg)
                 ms, ss = L.summary(ts)
                 z = (mg - ms) / np.hypot(sg, ss)

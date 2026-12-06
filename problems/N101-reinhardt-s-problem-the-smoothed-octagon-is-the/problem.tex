@@ -1,0 +1,155 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+% The verbatim source is in Russian; Cyrillic is typeset only if the standard
+% TeX Live Cyrillic support is installed, otherwise only the translation is printed.
+\newif\ifcyrillic
+\IfFileExists{t2aenc.def}{\IfFileExists{russianb.ldf}{\cyrillictrue}{}}{}
+\ifcyrillic
+\usepackage[T2A,OT1]{fontenc}
+\usepackage[russian,english]{babel}
+\fi
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\let\C\relax % with T2A loaded, fontenc and hyperref define an accent \C
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N101. Reinhardt's problem (the smoothed octagon is the worst packer)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} F.~L.~Nazarov, \emph{On the Reinhardt problem of lattice packings of convex regions. Local extremality of the
+Reinhardt octagon} (Russian), Zap. Nauchn. Sem. Leningrad. Otdel. Mat. Inst. Steklov. (LOMI) \textbf{151} (1986), 104--114;
+English transl.: \emph{Reinhardt's problem of lattice packings of convex domains: local extremality of the Reinhardt octagon},
+J. Soviet Math. \textbf{43} (1988), no.~5, 2687--2693, DOI 10.1007/BF01727653; no arXiv version. Location: \S1, p.~104 (first
+paragraph and the Theorem) \cite{Naz86}.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\ifcyrillic
+Original (Russian), \cite[\S1, p.~104]{Naz86}:
+\begin{quote}
+\begin{otherlanguage*}{russian}\sloppy
+1. Рейнхардт [6] поставил задачу об отыскании двумерной выпуклой центрально-симметричной относительно начала координат $O$
+площадки $\mathfrak N$, для которой плотность $\delta(\mathfrak N)$ плотнейшей решетчатой упаковки $\mathfrak N$ является
+наименьшей возможной. Это равносильно вопросу об отыскании площадки $\mathfrak N$ наименьшей площади $V(\mathfrak N)$, имеющей
+критический определитель $\Delta(\mathfrak N)=1$ (основные понятия геометрии чисел см.~[3]). Рейнхардт предположил, что такой
+площадкой является $\mathfrak M_0$~--- правильный восьмиугольник, сглаженный дугами гипербол (построение см.~[6]). Проблеме
+Рейнхардта посвящены работы [6,4,5,2,1]. Мы покажем, что величина $\delta(\mathfrak M)$ имеет на $\mathfrak M_0$ строгий
+локальный минимум, точнее, что выполняется
+
+ТЕОРЕМА. Существует такое $\varepsilon>0$, что для любой выпуклой центрально-симметричной относительно $O$ площадки
+$\mathfrak M$, удовлетворяющей условиям
+\[
+\mathfrak M\subset(1+\varepsilon)\mathfrak M_0,\qquad \Delta(\mathfrak M)=\Delta(\mathfrak M_0)=1 \qquad (1)
+\]
+имеет место неравенство $\delta(\mathfrak M)\ge\delta(\mathfrak M_0)$ (равносильное в данном случае неравенству
+$V(\mathfrak M)\ge V(\mathfrak M_0)$), причем случай равенства возможен лишь если $\mathfrak M$~--- аффинный образ
+$\mathfrak M_0$.
+
+Несколько искусственный выбор условий (1), характеризующих близость $\mathfrak M$ и $\mathfrak M_0$, связан с удобством их
+дальнейшего использования. Они могут быть заменены условием близости в какой-либо другой естественной метрике.
+\end{otherlanguage*}
+\end{quote}
+English translation (from the project catalogue):
+\else
+The original is in Russian (it is reproduced in \texttt{catalog/papers/P001.md}); English translation from the project
+catalogue, \cite[\S1, p.~104]{Naz86}:
+\fi
+\begin{quote}
+``Reinhardt [6] posed the problem of finding a two-dimensional convex region $\mathfrak N$, centrally symmetric with respect
+to the origin $O$, for which the density $\delta(\mathfrak N)$ of the densest lattice packing of $\mathfrak N$ is the smallest
+possible. This is equivalent to finding the region $\mathfrak N$ of least area $V(\mathfrak N)$ with critical determinant
+$\Delta(\mathfrak N)=1$. Reinhardt conjectured that such a region is $\mathfrak M_0$, the regular octagon smoothed by arcs of
+hyperbolas. [\ldots] We show that $\delta(\mathfrak M)$ has a strict local minimum at $\mathfrak M_0$, namely: THEOREM. There
+is $\varepsilon>0$ such that for every convex region $\mathfrak M$ symmetric about $O$ satisfying
+$\mathfrak M\subset(1+\varepsilon)\mathfrak M_0$, $\Delta(\mathfrak M)=\Delta(\mathfrak M_0)=1$, one has
+$\delta(\mathfrak M)\ge\delta(\mathfrak M_0)$ (equivalently $V(\mathfrak M)\ge V(\mathfrak M_0)$), with equality only if
+$\mathfrak M$ is an affine image of $\mathfrak M_0$. The somewhat artificial choice of conditions (1) [\ldots] can be replaced
+by closeness in some other natural metric.''
+\end{quote}
+(The bracketed numbers in the quotation refer to the bibliography of \cite{Naz86}; [6] there is Reinhardt's paper \cite{Rei34}.)
+
+\subsection*{Precise restatement}
+Let $K\subset\R^2$ be a centrally symmetric convex body ($K=-K$, compact, convex, with non-empty interior). A lattice
+$\Lambda\subset\R^2$ is \emph{$K$-admissible} if $\Lambda\cap\operatorname{int}K=\{0\}$; the \emph{critical determinant}
+$\Delta(K)$ is the infimum of $\det\Lambda$ over $K$-admissible lattices. The density of the densest lattice packing of
+translates of $K$ is $\delta_L(K)=|K|/(4\Delta(K))$; it is invariant under $GL(2)$.
+\begin{problem*}[Reinhardt's conjecture]
+Among all centrally symmetric convex bodies $K\subset\R^2$, the minimum of $\delta_L(K)$ is attained exactly by the affine
+images of the smoothed octagon (the regular octagon with its corners clipped by arcs of hyperbolas, Reinhardt's
+construction \cite{Rei34,Hal11}), and
+\[
+\min_K\delta_L(K)=\delta_{\rm oct}=\frac{8-4\sqrt2-\ln 2}{2\sqrt2-1}\approx 0.902414 .
+\]
+Equivalently: minimize the area $|K|$ subject to $\Delta(K)=1$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Local extremality} \cite{Naz86}: there is $\varepsilon>0$ such that every centrally symmetric convex region
+$\mathfrak M$ with $\mathfrak M\subset(1+\varepsilon)\mathfrak M_0$ and $\Delta(\mathfrak M)=\Delta(\mathfrak M_0)=1$ satisfies
+$\delta(\mathfrak M)\ge\delta(\mathfrak M_0)$, with equality only for affine images of the smoothed octagon $\mathfrak M_0$.
+\item \textbf{Optimal-control programme.} T.~C.~Hales reformulated the problem as an optimal control problem
+\cite{Hal11,Hal17}; see also Hales--Vajjha \cite{HV24} on packings of smoothed polygons.
+\item \textbf{Claimed solutions (2026), none refereed.}
+ \begin{itemize}
+ \item An AI-generated, machine-checked proof in Lean~4, in a public code repository (\texttt{lean4-\allowbreak smoothed-\allowbreak octagon}),
+ entered in a public registry of formal proofs on 2026-11-09 and posted as an AI-generated preprint on a preprint server for
+ AI-generated papers (identifier 2611.01240 on that server; it is not an arXiv identifier). According to the project's
+ openness check, which read the main formal statement, it bounds the density of every packing of the plane by congruent copies of
+ a centrally symmetric convex body; for such bodies this is equivalent to the lattice statement, because packing density equals
+ lattice packing density (L.~Fejes T\'oth \cite{FT50}, Rogers \cite{Rog51}).
+ \item Independent human proofs: F.~Xue \cite{Xue26} (arXiv, Nov.~2026, about 430 pages) and L.~Schmutz \cite{Sch26}.
+ \item T.~C.~Hales, note ``Streamlining three recent proofs \ldots'' (Nov.~25, 2026) \cite{Hal26}, compares and streamlines
+ the three proofs.
+ \end{itemize}
+\item \textbf{Why UNCLEAR rather than SOLVED.} All three proofs are recent and unrefereed (one of them AI-generated, though
+formally verified); no refereed proof exists yet. If they are correct, the answer is
+$\min\delta_L=\delta_{\rm oct}\approx0.902414$, attained only by affine images of the smoothed octagon.
+\item \textbf{Most recent confirmation of openness:} not applicable (the problem is claimed solved).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{Hal11}
+\bibitem[FT50]{FT50} L.~Fejes T\'oth, \emph{Some packing and covering theorems}, Acta Sci. Math. (Szeged) \textbf{12} (1950), Pars A,
+62--67.
+\bibitem[Hal11]{Hal11} T.~C.~Hales, \emph{On the Reinhardt conjecture}, Vietnam J. Math. \textbf{39} (2011); arXiv:1103.4518.
+\bibitem[Hal17]{Hal17} T.~C.~Hales, \emph{The Reinhardt conjecture as an optimal control problem}, arXiv:1703.01352 (2017).
+\bibitem[Hal26]{Hal26} T.~C.~Hales, \emph{Streamlining three recent proofs \ldots}, note dated November 25, 2026.
+\bibitem[HV24]{HV24} T.~C.~Hales, K.~Vajjha, \emph{Packings of smoothed polygons}, arXiv:2405.04331 (2024).
+\bibitem[Naz86]{Naz86} F.~L.~Nazarov, \emph{On the Reinhardt problem of lattice packings of convex regions. Local extremality of the
+Reinhardt octagon}, Zap. Nauchn. Sem. LOMI \textbf{151} (1986), 104--114 (Russian); English transl. in J. Soviet Math.
+\textbf{43} (1988), no.~5, 2687--2693, DOI 10.1007/BF01727653.
+\bibitem[Rei34]{Rei34} K.~Reinhardt, \emph{\"Uber die dichteste gitterf\"ormige Lagerung kongruenter Bereiche in der Ebene und eine
+besondere Art konvexer Kurven}, Abh. Math. Sem. Univ. Hamburg \textbf{10} (1934), 216--230, DOI 10.1007/BF02940676.
+\bibitem[Rog51]{Rog51} C.~A.~Rogers, \emph{The closest packing of convex two-dimensional domains}, Acta Math. \textbf{86} (1951),
+309--321, DOI 10.1007/BF02392671.
+\bibitem[Sch26]{Sch26} L.~Schmutz, \emph{A proof of the Reinhardt conjecture}, preprint (2026), Zenodo, DOI 10.5281/zenodo.24268922.
+\bibitem[Xue26]{Xue26} F.~Xue, \emph{A proof of the Reinhardt conjecture}, arXiv:2611.21470 (2026).
+\end{thebibliography}
+\end{document}

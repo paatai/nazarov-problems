@@ -1,4 +1,4 @@
-"""Estimates with error bars from results/mc_<tag>.npz.  Usage: python3 analyze.py [TAG]
+"""Estimates with error bars from results/mc_<tag>.npz (several tags are pooled).  Usage: python3 analyze.py [TAG ...]
 All errors are 1-sigma, computed from the between-sample variation (samples are independent; points within a
 sample are correlated, so ratio estimators use the delta method on per-sample totals).  For events never observed
 the one-sided 95% Poisson upper bound 3.0/exposure is reported."""
@@ -13,11 +13,23 @@ import numpy as np
 from scipy import integrate
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TAG = sys.argv[1] if len(sys.argv) > 1 else "main"
-d = np.load(os.path.join(HERE, "results", f"mc_{TAG}.npz"))
-with open(os.path.join(HERE, "results", f"mc_{TAG}_examples.json")) as fh:
-    exj = json.load(fh)
-P = exj["params"]
+TAGS = sys.argv[1:] or ["main"]
+TAG = "+".join(TAGS)
+parts, exjs = [], []
+for t in TAGS:
+    parts.append(dict(np.load(os.path.join(HERE, "results", f"mc_{t}.npz"))))
+    with open(os.path.join(HERE, "results", f"mc_{t}_examples.json")) as fh:
+        exjs.append(json.load(fh))
+assert len({(e["params"]["R"], e["params"]["Rint"], e["params"]["Rw"]) for e in exjs}) == 1
+common = set.intersection(*[set(p) for p in parts])
+d = {k: np.concatenate([p[k] for p in parts]) for k in common}
+assert len(np.unique(d["seed"])) == len(d["seed"])
+V2KEYS = ["cyc_bad_zero", "cyc_bad_zero_ms", "cyc_bad_max", "M_sector_mismatch", "n_res_all", "n_loop_all",
+          "n_multi_pairs_all", "n_M_gt_deg"]
+d2 = {k: np.concatenate([p[k] for p in parts if k in p]) for k in V2KEYS if any(k in p for p in parts)}
+P = dict(exjs[0]["params"])
+P["runs"] = [dict(tag=t, seed0=e["params"]["seed0"], nsamp=e["n_samples"], v2=e["params"].get("v2", False))
+             for t, e in zip(TAGS, exjs)]
 Rw = P["Rw"]
 A = math.pi * Rw ** 2
 n = len(d["seed"])
@@ -155,8 +167,15 @@ for k in ("z_ann", "s_ann", "m_ann"):
 V["mean_time_per_sample_s"] = float(d["t_total"].mean())
 with open(os.path.join(HERE, "results", "validation.json")) as fh:
     V["single_sample_validation"] = json.load(fh)
+if d2:
+    V["v2_runs"] = {k: int(np.sum(v)) for k, v in d2.items()}
+    V["v2_runs"]["n_samples"] = int(len(d2["n_res_all"]))
+    V["v2_runs"]["loop_or_double_upper95_all_resolved"] = 3.0 / max(int(np.sum(d2["n_res_all"])), 1)
 out["validation"] = V
-out["example_counts"] = P.get("example_counts_total")
+out["example_counts"] = [e["params"].get("example_counts_total") for e in exjs]
+allres = int(d["ns_ok"].sum()) if not d2 else int(d2["n_res_all"].sum())
+out["saddles"]["exposure_note"] = ("window saddles (all runs) = %d; all resolved saddles in v2 runs = %d"
+                                   % (int(d["ns_ok"].sum()), allres if d2 else 0))
 
 with open(os.path.join(HERE, "results", f"summary_{TAG}.json"), "w") as fh:
     json.dump(out, fh, indent=1)

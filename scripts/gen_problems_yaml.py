@@ -100,6 +100,8 @@ def main():
                 "our_status": prev.get("our_status", "No progress yet.") if prev else "No progress yet.",
                 "openness_file": os.path.relpath(f, ROOT),
             }
+            if prev and prev.get("target"):
+                entry["target"] = prev["target"]
             out.append(entry)
     out.sort(key=lambda e: (AREA_ORDER.index(e["area"]) if e["area"] in AREA_ORDER else 99, e["catalog_ids"][0]))
     n = 1
