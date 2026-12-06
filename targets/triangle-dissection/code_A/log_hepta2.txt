@@ -3,3 +3,5 @@
 [7-iamond tri L=35] cells=1225 tiles needed=175.0 placements=3072 vars=23348 clauses=60834
 [7-iamond tri L=35] result=False time=12.5s
 [7-iamond tri L=42] cells=1764 tiles needed=252.0 placements=4563 vars=34737 clauses=90528
+[7-iamond tri L=42] result=False time=123.0s
+[7-iamond tri L=49] cells=2401 tiles needed=343.0 placements=6348 vars=48380 clauses=126102

@@ -41,8 +41,12 @@ def region_trap(L):
 
 
 def solve(Kc, cells, label, time_limit=None):
+    return solve_tile([cell_verts(c) for c in straight(Kc)], cells, label, time_limit)
+
+
+def solve_tile(tile, cells, label, time_limit=None, quiet=False):
+    """tile: list of cells given by vertex triples (scaled coordinates); cells: region as ('U'|'D', a, b)."""
     idx = {frozenset(cell_verts(c)): i for i, c in enumerate(cells)}
-    tile = [cell_verts(c) for c in straight(Kc)]
     xs = [p[0] for c in cells for p in cell_verts(c)]
     ys = [p[1] for c in cells for p in cell_verts(c)]
     places = set()
@@ -77,8 +81,9 @@ def solve(Kc, cells, label, time_limit=None):
             return False, None
         cl.append(cov[c][:])
         cl += CardEnc.atmost(lits=cov[c], bound=1, vpool=pool, encoding=EncType.seqcounter).clauses
-    print(f"[{label}] cells={N} tiles needed={N/Kc} placements={len(places)} vars={pool.top} clauses={len(cl)}",
-          flush=True)
+    if not quiet:
+        print(f"[{label}] cells={N} tiles needed={N/len(tile)} placements={len(places)} vars={pool.top} "
+              f"clauses={len(cl)}", flush=True)
     t0 = time.time()
     with Solver(name="cadical195", bootstrap_with=cl) as S:
         if time_limit:

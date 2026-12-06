@@ -37,9 +37,9 @@ nry-constant (14), smooth-backward-uniqueness (16).
   exponent B(|E|)n) using Theorem A′.
 - nodal-concentration (P040-Q1): hostile VALID WITH FIXES (Thm A power 9, Thm C power 3+γ, Cor 13 Var ≤ n^{10/3+γ}); blind running
   (bc-1d7ce5cf…).
-- five-conditions (P011-Q2): round 1 VERIFIED ((1.1) independent of the other four); round 2 (constructor B): (1.1) + (T0-1) ⇒ (1.2), so the
-  five conditions are NOT independent — hostile audit (bc-f760e0d8…) and blind reconstruction (bc-eaaada0e…) running. If verified: N005 green,
-  paper (rounds 1 + 2).
+- five-conditions (P011-Q2): N005 ANSWERED (11:48 PT): round 2 verified — the five NTV conditions are NOT independent ((1.1) + (T0-1) ⇒ (1.2),
+  constant (16/3)Q + 3T; mirror). Paper writer running (bc-84a15a1c…); blind check of the auditor's five extra table cells and the (N3)
+  reductions running (bc-11c565e7…) — remove those from the paper if it fails.
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
 ## Fifth wave (launched 10:52 PT)
