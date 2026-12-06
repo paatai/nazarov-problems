@@ -1189,7 +1189,7 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (improving ε^15); corollary Var N ≤ C_γ n^{10/3+γ}'
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-concentration
 - id: N088
