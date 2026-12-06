@@ -4,7 +4,7 @@ import os
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NONSOLVED = ("OPEN", "PARTIALLY SOLVED", "UNCLEAR")
+NONSOLVED = ("STILL OPEN", "OPEN", "PARTIALLY SOLVED", "UNCLEAR")
 
 
 def esc(s):

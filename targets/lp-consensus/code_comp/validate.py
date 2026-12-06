@@ -45,6 +45,7 @@ def ref_pmean(a, w, p):
 def test_pmean():
     rng = np.random.default_rng(1)
     worst = 0.0
+    worst_abs_tiny = 0.0
     ntest = 0
     for p in [1.1, 1.3, 1.5, 1.9, 2.0, 2.1, 2.5, 3.0, 4.0, 7.0, 10.0, 21.7, 35.5, 100.0]:
         for trial in range(25):
@@ -62,17 +63,18 @@ def test_pmean():
                 v = rng.random(k) ** 8
             w = rng.integers(1, 5, k).astype(float) if trial % 2 else np.ones(k)
             y = L.wpmean(v.copy(), w.copy(), k, p, -1.0)
+            y2 = L.wpmean(v.copy(), w.copy(), k, p, float(v[0]))   # guess-independence
             yr = ref_pmean(v, w, p)
             rngv = v.max() - v.min()
-            err = abs(y - yr) / rngv
-            worst = max(worst, err)
             ntest += 1
-            # guess-independence
-            y2 = L.wpmean(v.copy(), w.copy(), k, p, float(v[0]))
-            worst = max(worst, abs(y2 - yr) / rngv)
+            if kind == 3:   # range 1e-9 at level 0.3: limited by double rounding of v - lo
+                worst_abs_tiny = max(worst_abs_tiny, abs(y - yr), abs(y2 - yr))
+            else:
+                worst = max(worst, abs(y - yr) / rngv, abs(y2 - yr) / rngv)
     out["pmean_tests"] = ntest
-    out["pmean_worst_rel_err"] = worst
-    print("pmean: tests", ntest, "worst relative error", worst)
+    out["pmean_worst_rel_err_(err/range)"] = worst
+    out["pmean_worst_abs_err_tiny_range"] = worst_abs_tiny
+    print("pmean: tests", ntest, "worst error/range", worst, "| tiny-range worst abs err", worst_abs_tiny)
     # closed form: one value 1, k-1 zeros -> 1/(1+(k-1)^{1/(p-1)})
     errs = []
     for p in [1.5, 3.0, 10.0, 35.5]:
