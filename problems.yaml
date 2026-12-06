@@ -1641,7 +1641,7 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open; paper final'
   progress: partial
   result: partial
   short_title: Exponential concentration of the number of nodal domains of random spherical harmonics

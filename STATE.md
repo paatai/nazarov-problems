@@ -11,10 +11,10 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   `problems/REVIEW_NOTES.md` still TO DO.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 27
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 28
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), burgers-continuity (14), chemotaxis-bound (13), cww-constant (17), energy-chain (23),
 five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21),
-maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9 (19), nazarov-q11 (14), nodal-variance (12), nonsmooth-decay (19),
+maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19),
 nry-constant (14), small-order-argument (13), smooth-backward-uniqueness (16).
 
 ## Papers in progress
@@ -26,8 +26,7 @@ nry-constant (14), small-order-argument (13), smooth-backward-uniqueness (16).
 - gradient-curve-tail (P037-Q2): VERIFIED through rate 4 (see Papers in progress).
 - turan-constant (P004-Q5): VERIFIED partial: TC1, Theorem A / Cor A1 (lim_{κ→0} A_∞(κ) = 4), A′, Theorem B, Prop 6.1 (corrected), Prop H (EC
   false for n ≥ 3, h < 0.0065). Paper written (14 pp.); paper audits 1, 2 running (bc-5896408b…, bc-151ea5d2…). Also consider N234 (W001-Q6) with Theorem A′.
-- nodal-concentration (P040-Q1): VERIFIED (14:08 PT): Theorem C c(ε) = c_γ ε^{3+γ}, Var N ≤ n^{10/3+γ} (Lemma 7 blind-checked). Paper written
-  (18 pp.); paper audits 1, 2 running (bc-e54fab52…, bc-66c4f592…).
+- nodal-concentration (P040-Q1): paper FINAL (15:31 PT).
 - five-conditions (P011-Q2): N005 ANSWERED; paper FINAL (14:15 PT).
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
