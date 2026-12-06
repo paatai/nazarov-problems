@@ -7,7 +7,13 @@ Tools: Galilean-boosted L¹-comparison (Lemma 7), Oleinik bound u_x ≤ 1/t, lay
 half (non-increasing, Prop. 8) and a compression half (subdivision Lemma 9, Theorem 11).
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 12:05 PT (bc-c947c1a0…, `audit_hostile.md`). Pending.
+- Launched 2026-12-06 12:05 PT; finished 12:37 PT (`audit_hostile.md`). Theorem A **VALID**, no fixes required.
+- VALID line by line: Lemmas 1–5, Proposition 6, Lemma 7, (5.1)–(5.2), Proposition 8, Lemma 9, Corollary 10, Theorem 11 (constants), Theorem A(a)–(c).
+  Remark 10.4 (extensions: line, W^{r,q}, other dissipations) labelled as sketches, not audited.
+- Identification: the limit does not depend on the KNS subsequence, the approximation or p; the open uniqueness question N170 does not affect it.
+- Numerics: independent solver, no violations (rough, multi-scale and shock-forming data); constructor's code reproduces all quoted numbers.
+- Novelty: Theorem A, Proposition 8, Corollary 10, Theorem 11 NEW AS FAR AS WE CAN TELL; Lemmas 1–5 and Proposition 6(a)–(c) KNOWN.
+- Optional: each error term is ≤ ½C(u_0), giving [u(t)]_r² ≤ R(u_0) + K_r C(u_0); A_2 can be made smaller.
 
 ## Blind reconstruction (level 2)
 - Launched 2026-12-06 12:05 PT (bc-b9af6034…, `blind_reconstruction.md`). Pending.

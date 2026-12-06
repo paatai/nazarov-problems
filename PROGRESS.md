@@ -213,3 +213,4 @@
 - 2026-12-06 12:19 PT — small-order-argument hostile audit: Theorem A (κ*(ρ) ≥ 1 − 86ρ, the NS04 conjecture) VALID WITH FIXES, new as far as we can tell (C_A = 85.19); Theorem B VALID (κ* < 1 implicit in NS04; explicit bound new). Blind reconstruction pending.
 - 2026-12-06 12:22 PT — nonsmooth-decay paper written (18 pp.); writer resumed for the second blind reconstruction's fixes before the paper audits.
 - 2026-12-06 12:36 PT — five-conditions: Proposition 3.2 (relative A_∞ makes (T0-2) imply (T0-1)) VERIFIED by a corrected blind check (inclusive reading I ⊆ J); every statement planned for the paper is verified.
+- 2026-12-06 12:38 PT — burgers-continuity hostile audit: Theorem A (H^r continuity at t = 0 for the KNS rough solution, 0 < r < 1/2) VALID, no fixes; new as far as we can tell. Blind reconstruction pending.

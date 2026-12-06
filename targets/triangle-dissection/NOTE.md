@@ -93,10 +93,28 @@ instance; (D) is speculative.
   exact checker (coordinates in $\mathbb Q(\sqrt3)$, exact areas, interior-disjointness, union $=\Delta$, explicit
   isometries $\varphi_i$ with $\varphi_i(P_1)=P_i$).
 
-## 6. Claims ledger (constructor A; updated as work proceeds)
-- L1 [to prove] Orientation identity in $F_{\rm unit}(s,n)$: if $P_1$ has $a$ up- and $b$ down-cells and $p$ (resp.
-  $q$) of the $\varphi_i$ preserve (resp. swap) cell orientation, then $s=(p-q)(a-b)$.
-- C1 [to prove, computer] Exhaustive status of $F_{\rm unit}(7,7)$ and other small $F_{\rm unit}$ instances.
-- C2 [to prove, computer] Status of $F_{\rm bary}(7,n)$ for $n\in\{7,14,21,42\}$ (found / UNSAT / unresolved).
-- C3 [to prove] Any dissection found: exact-arithmetic verification (independent checker) + figure.
-- C4 [to prove, computer] Calibration: the SAT model recovers $5$ on $F_{\rm bary}(5,5)$ and $30$ on $F_{\rm bary}(5,30)$.
+## 6. Claims ledger (constructor A; details and proofs in constructor_A.md)
+None of the items below settles whether $7\in S$ (or any other open $n$). All are statements about precisely
+defined finite search families.
+- L1 [proved] Orientation identity in $F_{\rm unit}(s,n)$: if $P_1$ has $a$ up- and $b$ down-cells and $p$ (resp.
+  $q$) of the $\varphi_i$ preserve (resp. swap) cell orientation, then $s=(p-q)(a-b)$. Barycentric analogues for the
+  three non-trivial characters of $D_6$ (constructor_A.md, Lemma 9.1). These are constraints, not obstructions.
+- C1 [proved, computer; DRAT-certified] $F_{\rm unit}(7,7)=\emptyset$.
+- C2 [proved, computer] $F_{\rm bary}(7,n)=\emptyset$ for $n\in\{7,14,21,42\}$: the side-7 triangle with its 294
+  barycentric tiles has no partition into 7, 14, 21 or 42 congruent unions of tiles moved by grid symmetries. DRAT
+  proofs checked by drat-trim for $n=7,14,42$ ($n=21$: see constructor_A.md Section 7); $n=7$ also confirmed by an
+  independent encoding with a different solver.
+- C2' [proved, computer; solver only] $120^\circ$-symmetric (orbit type $1+3+3$) and mirror-symmetric 7-piece
+  dissections of the side-14 barycentric grid do not exist; the tilted lattice triangles of area 7, 13, 19, 21 cells
+  (vertices $0,v,Rv$) admit no dissection into $N(v)$ (and $2N(v)$, etc.) congruent unions of faces of the
+  $G$-invariant line arrangement used (constructor_A.md Section 5).
+- C3 No new dissection was found, so there is nothing new to verify. The exact checker (arithmetic in
+  $\mathbb Q(\sqrt3)$) passes the calibration dissections ($n=5,10,15,30$ on side 5; the straight-pentiamond tiling of
+  the side-30 triangle).
+- C4 [proved, computer] Calibration: the SAT model recovers 5, 10, 15, 30 on $F_{\rm bary}(5,\cdot)$, and the
+  polyiamond tiler recovers the known pentiamond facts.
+- P1 [proved, computer] Polyiamond route to $7k^2$: no heptiamond tiles an equilateral triangle of side $\le42$; 22 of
+  the 24 heptiamonds tile no equilateral triangle at all (corner test, Lemma 8.2). Open: the straight heptiamond
+  (Reid's unpublished claim) and one zigzag heptiamond.
+- P2 [proved] No colouring obstruction for straight $(2m+1)$-iamonds: every weighting that vanishes on all copies is a
+  constant $c$ with $(2m+1)c=0$ (constructor_A.md, Lemma 8.1).

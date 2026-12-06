@@ -309,7 +309,7 @@ By Lemma~\ref{lem:basic}(b), $M_I/b_I=\ell_I+M^{\sm}_I/b_I\le16Q_J+8\sqrt{Q_JT^{
 \end{proof}
 
 \begin{remark}[On the constant]\label{rem:constant}
-The constant $\frac{16}3Q+3T$ cannot be improved much along the direction it points to, and the coefficient of $Q$ cannot be below~$4$. Let $n\ge2$, $0\le c\le\frac14$, $0<\eps\le1$, and $J_k=[0,2^{-k})$. Put $w=\eps+2^n\chi_{J_n}$, and let $v=1-c$ on $J_n$, $v=1+c$ on $J_{n-1}\setminus J_n$, and $v=1$ elsewhere. Then $\av{v}{I}=1$ for all $I\in\D$ except those contained in $J_n$ (where it is $1-c$) or in $J_{n-1}\setminus J_n$ (where it is $1+c$). So $\Delta_Iv\ne0$ only for $I=J_{n-1}$, where $x_{J_{n-1}}=-c$. Further, $b_{J_k}=\eps+2^k$ for $0\le k\le n$ and $\Delta_{J_k}w=2^{k+1}$ for $k<n$, so
+The constant $\frac{16}3Q+3T$ cannot be replaced by $\kappa(\frac{16}3Q+3T)$ with $\kappa<\frac{27}{34}$, and in any bound of the form $\alpha Q+\beta T$ the coefficient $\alpha$ is at least~$4$. Let $n\ge2$, $0\le c\le\frac14$, $0<\eps\le1$, and $J_k=[0,2^{-k})$. Put $w=\eps+2^n\chi_{J_n}$, and let $v=1-c$ on $J_n$, $v=1+c$ on $J_{n-1}\setminus J_n$, and $v=1$ elsewhere. Then $\av{v}{I}=1$ for all $I\in\D$ except those contained in $J_n$ (where it is $1-c$) or in $J_{n-1}\setminus J_n$ (where it is $1+c$). So $\Delta_Iv\ne0$ only for $I=J_{n-1}$, where $x_{J_{n-1}}=-c$. Further, $b_{J_k}=\eps+2^k$ for $0\le k\le n$ and $\Delta_{J_k}w=2^{k+1}$ for $k<n$, so
 \[
 \frac{P_{J_0}}{b_{J_0}}=\frac{1}{1+\eps}\sum_{k<n}4^{k+1}2^{-k}=\frac{4(2^n-1)}{1+\eps}.
 \]
@@ -339,7 +339,7 @@ Let $\beta_1,\beta_2,\dots$ be a finite or infinite sequence of blocks. Define $
 \end{lemma}
 
 \begin{proof}
-Integer translations preserve $\D$. So for a dyadic $J\subseteq[j,j+1)$ every quantity at $J$ is the corresponding quantity of $\beta_j$ at $J-j$, in both readings. This gives the lower bounds. Now let $J\in\D$ be arbitrary. If $|J|\le1$, then $J$ lies in a unit interval $[i,i+1)$, $i\in\Z$. That interval is either a block, and we are in the case just treated, or background, where $v=w=1$, so $s_J=1$ and the other left sides vanish. If $|J|\ge2$, then $J$ is the union of the unit intervals $U\subseteq J$, and $\av{v}{U}=\av{w}{U}=1$ for each of them (blocks are normalized). Hence every $I\in\D(J)$ with $|I|\ge1$ has $\av{v}{I}=\av{w}{I}=1$ and $\Delta_Iv=\Delta_Iw=0$, so $s_I=1$ and $f_I=g_I=0$. Consequently $s_J=1$, and only intervals inside the unit intervals $U\subseteq J$ contribute to the sums at~$J$:
+Integer translations preserve $\D$. So for a dyadic $J\subseteq[j,j+1)$ every quantity at $J$ is the corresponding quantity of $\beta_j$ at $J-j$, in both readings. This gives the lower bounds. Now let $J\in\D$ be arbitrary. If $|J|\le1$, then $J$ lies in a unit interval $[i,i+1)$, $i\in\Z$. That interval is either a block, and we are in the case just treated, or background, where $v=w=1$, so $s_J=1$ and the other left sides vanish. If $|J|\ge2$, then $J$ is the union of the unit intervals $U\subseteq J$, and $\av{v}{U}=\av{w}{U}=1$ for each of them (blocks are normalized). Hence every $I\in\D(J)$ with $|I|\ge1$ has $\av{v}{I}=\av{w}{I}=1$, so $s_I=1$; if moreover $|I|\ge2$, then both halves of $I$ are unions of unit intervals, so $\Delta_Iv=\Delta_Iw=0$ and $f_I=g_I=0$. Consequently $s_J=1$, and only the intervals $I\subseteq U$, for the unit intervals $U\subseteq J$, contribute to the sums at~$J$:
 \[
 \frac{P_J}{b_J}=\frac{1}{|J|}\sum_{U\subseteq J}|U|\,P_U=\frac{1}{|J|}\sum_{U\subseteq J}\frac{P_U}{b_U},\qquad
 \frac{M_J}{b_J}=\frac{1}{|J|}\sum_{U\subseteq J}\int_UF_U^2v=\frac{1}{|J|}\sum_{U\subseteq J}\frac{M_U}{b_U},
@@ -435,7 +435,7 @@ and $b_{J_0}=1$. For $\eta=1/L$ we have $(1-\frac1{2L})^L\le e^{-1/2}$, so $\sum
 \end{proof}
 
 \begin{remark}
-In Example~\ref{ex:spine} the failure of \eqref{t1} also follows from Theorem~\ref{thm:local}. Since $Q_{J_0}=s_{J_0}=1$, we get $M_{J_0}/b_{J_0}\ge\frac13(P_{J_0}/b_{J_0}-\frac43)$.
+In Example~\ref{ex:spine} the failure of \eqref{t1} in the $\subseteq$ reading also follows from Theorem~\ref{thm:local}. Indeed $Q_{J_0}=s_{J_0}=1$, and $T_{J_0}=C_{\Tone}$, so $C_{\Tone}\ge\frac13(C_{1.2}-\frac43)$.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:C}]
@@ -730,7 +730,7 @@ E.~T. Sawyer, \emph{A characterization of a two-weight norm inequality for maxim
 E.~T. Sawyer, \emph{A characterization of two weight norm inequalities for fractional and Poisson integrals}, Trans. Amer. Math. Soc. \textbf{308} (1988), no.~2, 533--545.
 
 \bibitem[Tr]{Tr}
-S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-Related Function Theory and Time-Frequency Analysis (K.~Gr\"ochenig, Yu.~Lyubarskii, K.~Seip, eds.), Abel Symp. \textbf{9}, Springer, Cham, 2015, 185--195; arXiv:1201.1455.
+S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-Related Function Theory and Time-Frequency Analysis (K.~Gr\"ochenig, Yu.~Lyubarskii, K.~Seip, eds.), Abel Symp. \textbf{9}, 2015, 185--195; arXiv:1201.1455.
 
 \bibitem[VV]{VV}
 V.~Vasyunin and A.~Volberg, \emph{The Bellman functions for a certain two-weight inequality: a case study}, Algebra i Analiz \textbf{18} (2006), no.~2, 24--56; English transl. in St. Petersburg Math. J. \textbf{18} (2007), no.~2, 201--222.

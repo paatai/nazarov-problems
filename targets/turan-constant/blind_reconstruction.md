@@ -244,4 +244,58 @@ $|I|=r|J|$, $\Lambda|I|\le\kappa(n-1)$.
 
 *Phase 1 saved before any other file of `targets/turan-constant/` was opened.*
 
-<!-- PHASE2 -->
+# PHASE 2 — comparison with `constructor_A.md` (read only after Phase 1 was saved)
+
+Constructor A's mechanism differs from mine:
+- Constructor A: global Hadamard factorization $p=Ce^{\beta z}QR$ with a window $|\mathrm{Re}\,z|\le W=L/(2\theta)$; Langer count; $|\mathrm{Re}\,\beta|$
+  from the vertical argument bound (L′); far zeros through $\sum|\mathrm{Re}\,z_j|^{-2}$. It uses **no Turán lemma**.
+- My Phase 1: local Poisson–Jensen on $D(x_0,\rho)$, with Turán (4e) as the a priori bound and the half-plane majorization.
+- Common to both: near-$J$ zeros via sharp Remez/Chebyshev, and zeros beyond the first $n-1$ charged $\log(1+c/\mathrm{dist})$ with Langer density, so no $\log r$ multiplies $\Lambda|I|$.
+
+## Line-by-line check of constructor A
+
+| Item | Check | Agreement with Phase 1 |
+|---|---|---|
+| §1 TC1, reduction $q=\mathrm{Re}(\xi p)$, $q=R\cos(\omega t/2-\phi)$ | correct ($\lvert q\rvert\le\lvert p\rvert$, $q(x_0)=\lvert p(x_0)\rvert$) | different reduction from mine (I reduce to $\lvert c_1\rvert=\lvert c_2\rvert$); same conclusion |
+| Lemma 1.1 ($d$ 1-Lipschitz, $w\ge h/2$, $d\le sw$, concavity / Jordan) | every step verified | same bound $2r-1$ |
+| TC1 lower bound $p_\varepsilon\to 2t/\ell-1$ | correct | same (polynomial limit, $J$ at an end) |
+| TC1 content | sup $=2r-1$, $A_2=2$; it does **not** state strictness for $\Lambda>0$ or the exact value at fixed spread | my Theorem A2 adds both; their §4 "Checks $n=2$" formula $\sin(\omega x/2)/\sin(\omega/2)$ equals my $M_2^{=}$ ($J=[-1,1]$, $x=2r-1$) |
+| §2.1 (H) Hadamard, genus $\le1$ | correct (order $\le1$, $\sum\lvert z_j\rvert^{-2}<\infty$; genus-0 case absorbed in $e^{\beta z}$) | not used by me |
+| (L) Langer, (L′) vertical argument $\le\pi(n-1)$ | correct; (L′) is the side estimate inside my Lemma L proof (they make $q(s_1)=0$; I kill the top coefficient — equivalent) | agrees |
+| (C) Chebyshev with $\lvert x-a\rvert\le L-\ell/2$ | correct | = my (R) |
+| (2.1) $\sup_I/\sup_J\le\frac{\sup_I\lvert Q\rvert}{\sup_J\lvert Q\rvert}e^{\lvert\mathrm{Re}\beta\rvert L+\mathrm{osc}_I\log\lvert R\rvert}$ | correct ($R\ne0$ on $I$ since $W\ge L$) | — |
+| Lemma 2.1 $\Sigma_W\le\frac{n-1}{W^2}+\frac{2\Lambda}{\pi W}$ | Stieltjes step re-derived; correct | same integration-by-parts device as my 3.7 |
+| (2.2), (2.3) $\mathrm{osc}_I\log\lvert R\rvert\le\frac{\theta^2}{1-\theta}(n-1)+\frac{\theta}{1-\theta}\frac{\Lambda L}\pi$ | correct ($R'/R=\sum z/(z_j(z-z_j))$, $L^2/4=\theta^2W^2$) | — |
+| (2.4) $\lvert\mathrm{Re}\beta\rvert L\le3\sqrt\pi\theta(n-1)+\frac{3}{2\sqrt\pi}\Lambda L$ | correct ($\Delta\arg e^{\beta z}=2\omega\mathrm{Re}\beta$; optimize $\omega$; AM–GM $\sqrt{(2u+v)(u+2v)}\le\frac32(u+v)$) | replaces my Turán + majorization step; nicer (self-contained) |
+| §2.6 near zeros, ordering $d_{(i)}\ge\pi(i-n+1)/\Lambda$, charging, $\int_0^M\log(1+b/x)dx$ | all correct; $M/b=1/(4\theta)$ | same mechanism as my 3.7 (they use $\log(1+2L/d)$ and threshold $\ell$; I use $\log(1+1/\delta)$ and threshold $u_0$) |
+| §2.7 arithmetic $3\sqrt\pi+1=6.3174<6.32$; $\frac{\log4+3}\pi+\frac3{2\sqrt\pi}=1.3962+0.8463=2.2425<2.25$ | recomputed; correct | consistent with the claimed 6.4, 2.3 |
+| Remark (ii) numbers ($4e^{0.2467}=5.119$) | correct | — |
+| Corollary A1 $A(\kappa)=4e^{\kappa(8.7+\frac2\pi\log(1+\frac1{4\kappa}))}$, $4\cdot2^{-1/(n-1)}\le A_n(\kappa)$ | correct (sup over $r$ inside) | = my 3.9 |
+| §3 Theorem A′ (fixed $r$: limit $\rho(r)=s_r$) | sketch checked: $s=\max\{1,\frac12+\frac r{\rho(r)-1}\}$ makes each $N_2$ factor $\le\rho(r)$; rest as in §2 | = my 3.9 quantifier caveat (I get it from Theorem B's $s_r^{n-1}$) |
+| §4 Theorem B (local exactness), §5 numerics, §6 gap | outside the claims audited here; not re-proved | their numerics (EC for $n\le6$, ratio decreasing in spread) agree with my $n=3,4$ LP table and with my exact $n=2$ monotonicity |
+
+## Discrepancies found
+1. **Range of $\theta$.** Constructor A proves Theorem A only for $\theta\in(0,\frac12]$, because (2.7) uses $\theta/(1-\theta)\le1$. The claim as given to me
+   says $\theta\in(0,1]$. That range is still true: for $\theta\ge1/6.4$ it follows from Turán's lemma (my Sec. 3.8 (i)), and my Theorem B also covers all
+   $\theta$. *Fix (minor, fully specified):* add "for $\theta\in(\frac12,1]$ the bound follows from Turán's lemma, since $e^{6.4\theta}\ge e^{3.2}>e$", or state the
+   theorem for $\theta\le\frac12$ only. The asymptotic consequence uses only small $\theta$ and is unaffected.
+2. **Turán constant cited.** Constructor A writes "Turán's $2e$" (§2.7 Remark (ii), §6.1 "$A_\infty\in[4,2e]$"). The record of Nazarov 1992 in
+   `catalog/papers/P004.md` and arXiv:2607.17505 (1.3) give $4e$. No proof in constructor A uses this constant, so the claims are unaffected. But the
+   stated open window $[4,2e]$ needs a primary source for $2e$; otherwise it should read $[4,4e]$.
+3. **Constants.** Constructor A gets $6.32\,\theta$ and $2.25$ (inside the claimed $6.4$, $2.3$). My Theorem B gets $s_r^{n-1}$ in place of $(4r)^{n-1}$,
+   with margin $\ge0.83$ in the $\Lambda|I|$-coefficient, and a leading regime exponent $(\frac1\pi+o(1))\kappa\log\frac1\kappa$ vs $(\frac2\pi+o(1))\kappa\log\frac1\kappa$.
+   This is not a conflict: different trade-offs, and both imply (TA) on their ranges.
+4. **(A2) precision.** Constructor A's TC1 gives the supremum. My Theorem A2 adds that it is strict for every $\Lambda>0$ ($r>1$) and gives the exact
+   fixed-spread value. No conflict.
+5. **Quantifier for "$\lim A_\infty=4$".** Both need $\sup_r$ inside $A_\infty$ (constructor A: "for all $n$ and all $r$"). For fixed $r$ both get $s_r=\rho(r)$
+   (their Theorem A′, my Sec. 3.9). No conflict.
+6. **Dependence on Turán's lemma.** My proof uses it as an a priori bound; constructor A's does not. So constructor A's route is the better one for
+   the ledger, and mine is an independent confirmation that also covers $\theta\in(\frac12,1]$.
+
+## Verdicts (level 1)
+- **(A2): VALID.** The independent reconstruction (Theorem A2) succeeded and agrees with TC1; constructor A's proof was checked line by line.
+- **(TA): VALID.** My independent proof (Theorem B) gives the inequality for all $\theta\in(0,1]$, using Turán's lemma ($4e$; any $A_T\le50e$ suffices) as a black box.
+  Constructor A's self-contained proof was checked line by line and is correct for $\theta\in(0,\frac12]$; the range $(\frac12,1]$ needs the one-line Turán remark
+  (discrepancy 1).
+- **Consequence $\lim_{\kappa\to0}A_\infty(\kappa)=4$, with 4 optimal: VALID**, provided $\sup_{r\ge1}$ is inside $A_\infty$. For fixed $r$ the limit is $s_r/r=(1+\sqrt{1-1/r})^2<4$
+  (agreeing with constructor A's Theorem A′).

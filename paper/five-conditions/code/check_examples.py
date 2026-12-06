@@ -40,7 +40,7 @@ def dyadic_log_expected(L, n):
 
 
 def part_dyadic_log():
-    print("== Example 4.2 (dyadic logarithm), truncated at level L on the window [0,4)")
+    print("== Example 4.4 (dyadic logarithm), truncated at level L on the window [0,4)")
     W = dyadic_log_window(4)
     nodes, N = build(W, W)
     br = brute(W, W)
@@ -80,7 +80,7 @@ def part_dyadic_log():
 
 
 def spine_block(L, eta):
-    """The spine block S_{L,eta} on [0,1) with cells of length 2^-L (Example 4.3)."""
+    """The spine block S_{L,eta} on [0,1) with cells of length 2^-L (Example 4.5)."""
     n = 2 ** L
     v, w = [], []
     for c in range(n):
@@ -95,7 +95,7 @@ def spine_block(L, eta):
 
 
 def part_spine():
-    print("\n== Example 4.3 (spine blocks S_{L,eta}), exact")
+    print("\n== Example 4.5 (spine blocks S_{L,eta}), exact")
     v, w = spine_block(4, Fr(1, 4))
     nodes, N = build(v, w)
     br = brute(v, w)
@@ -123,7 +123,7 @@ def part_spine():
         diag_s = diag - 16 * (1 - eta) ** 4 / (2 - eta) ** 2
         t1_0, t1s_0 = nodes[(0, 0)]["t1"], nodes[(0, 0)]["t1s"]
         assert t1_0 >= diag and t1s_0 >= diag_s
-        assert 3 * t1_0 >= c12_0 - Fr(4, 3)      # Theorem 3.2 (local form) with Q_J = s_J = 1
+        assert 3 * sup["t1"] >= c12_0 - Fr(4, 3)      # Remark 4.6: Theorem 3.2 with Q_J = s_J = 1, T_J = sup
         print(f"  L={L:2d}, eta={str(eta):5s}: (1.1)=1, (1.2)={float(c12_0):8.4f} (strict {float(c12_0 - 4 * (1 - eta) ** 2):8.4f}),"
               f" (1.3)={float(sup['c13']):.4f} < 8/3, (T0-1)={float(t1_0):8.4f} (strict {float(t1s_0):8.4f}),"
               f" (T0-2)={float(sup['t2']):.4f} <= 16")
