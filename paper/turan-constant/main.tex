@@ -336,7 +336,7 @@ The function $\kappa\mapsto\kappa\log(1+\frac1{4\kappa})$ is increasing, so $A(\
 \[
 (n-1)\Bigl(6.4\,\theta+0.057\Bigl(2.3+\frac2\pi\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr)\Bigr)<0.3056\,(n-1)<(1-\log2)(n-1),
 \]
-so $\sup_I|p|\le(5.431\,r)^{n-1}\sup_J|p|$. As $5.431<2e$, in this regime Theorem~A improves the asymptotic bound $A_\infty\le2e$. For a fixed $n$ it improves the classical bound $A_n\le2^{n/(n-1)}(n-1)/((n-1)!)^{1/(n-1)}$ of~\eqref{eq:range} only if that bound exceeds $5.431$, which happens only for $n\ge4308$. For $|I|\le2|J|$ and large $n$, Theorem~A is weaker than the classical bound~\eqref{eq:rle2}. The numerical constants in Section~\ref{sec:A} and Appendix~\ref{app:turan} are checked in ball arithmetic by the script \texttt{check\_constants.py} (Section~\ref{subsec:code}).
+so $\sup_I|p|\le(5.431\,r)^{n-1}\sup_J|p|$. As $5.431<2e$, in this regime Theorem~A improves the asymptotic bound $A_\infty\le2e$. For a fixed $n$ it improves the classical bound $A_n\le2^{n/(n-1)}(n-1)/((n-1)!)^{1/(n-1)}$ of~\eqref{eq:range} only if that bound exceeds $5.431$, which happens only for $n\ge4308$. The numerical constants in Section~\ref{sec:A} and Appendix~\ref{app:turan} are checked in ball arithmetic by the script \texttt{check\_constants.py} (Section~\ref{subsec:code}).
 \end{remark}
 
 \begin{remark}
@@ -541,7 +541,7 @@ The first example has $n=3$, $\eps=10^{-3}$, $a_0=-0.13i$, $a_1=1$, $b=0.29$, $\
 \[
 q(t)=999.87\,i-1000\,i\,e^{it/1000}+0.29\,e^{1.58i}e^{22it},\qquad J=[-1,1],\quad I=[-1,1.05].
 \]
-For this example the certified bounds are $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$. Hence $M_3(1.025)\ge1.0175\,T_2(1.05)$; an optimized example in Table~\ref{tab:cert} gives $M_3(1.025)\ge1.0359\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
+For this example the certified bounds are $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$. Hence $M_3(1.025)\ge1.0175\,T_2(1.05)$. An optimized example in Table~\ref{tab:cert} improves this to $M_3(1.025)\ge1.0359\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
 
 \begin{table}[ht]
 \centering

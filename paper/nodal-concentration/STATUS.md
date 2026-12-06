@@ -92,3 +92,6 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
 - 2026-12-06 15:17 PT: paper audit 2: PASS WITH MINOR REVISIONS (no mathematical error; bookkeeping and Var N ≤ n^{10/3+γ} hold; scripts reproduce).
   Required: rename C_m, c_m to C^{ML}_m, c^{ML}_m in §1.3(b′) and §7 (notation clash); Remark 1.4(a): only C′_m depends on n_m, c_m is explicit.
   To be applied with audit 1's list.
+- 2026-12-06 15:19 PT: paper audit 1: PASS WITH MINOR REVISIONS (no mathematical errors; quotes verbatim; nothing beats ε^15 in the literature).
+  Required wording: Remark 1.3(c); C^{ML}_m, c^{ML}_m; rename q in Cor. 1.3's proof; Lemma 7.1 'strip'; cite NS09 §§4.1, 4.4; §9 'p_* ≥ 1/2'
+  conditional. Writer resumed with both lists.
