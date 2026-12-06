@@ -52,7 +52,7 @@ if __name__ == "__main__":
     print("consecutive integers {0,...,2N-2}: rho = H_N/S_N and the bound (1+log N)/(pi log(N+1) - 8)")
     print("        N        rho     bound   S_N - pi*log N")
     rows = {}
-    for N in [10, 100, 1000, 10**4, 10**5, 10**6]:
+    for N in [10, 64, 100, 1000, 10**4, 10**5, 10**6]:
         x, a, c, S, H = data(N)
         rows[N] = (c, S, H)
         bnd = (1 + np.log(N)) / (np.pi * np.log(N + 1) - 8) if N >= 13 else np.nan
@@ -64,9 +64,9 @@ if __name__ == "__main__":
         eps = 1 - g / 2
         line = []
         for N, (c, S, H) in rows.items():
-            if N < 100:
+            if N < 64:
                 continue
             r = dilated_l1(c, g) / S
             bnd = (1 + np.log(N) + 2 / np.pi / np.tan(np.pi * eps)) / ((2 - 2 * eps) * (np.pi * np.log(N + 1) - 8))
-            line.append(f"N={N:.0e}: {r:.4f} (<= {bnd:.4f}, T={tail(c, H, eps):.4f})")
+            line.append(f"N={N}: {r:.4f} (<= {bnd:.4f}, T={tail(c, H, eps):.4f})")
         print(f"  g={g}: limit 1/(g pi) = {1 / (g * np.pi):.4f};  " + ";  ".join(line))
