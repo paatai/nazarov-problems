@@ -26,8 +26,8 @@ nry-constant (14), small-order-argument (13), smooth-backward-uniqueness (16).
 - gradient-curve-tail (P037-Q2): VERIFIED through rate 4 (see Papers in progress).
 - turan-constant (P004-Q5): VERIFIED partial: TC1, Theorem A / Cor A1 (lim_{κ→0} A_∞(κ) = 4), A′, Theorem B, Prop 6.1 (corrected), Prop H (EC
   false for n ≥ 3, h < 0.0065). Paper written (14 pp.); paper audits 1, 2 running (bc-5896408b…, bc-151ea5d2…). Also consider N234 (W001-Q6) with Theorem A′.
-- nodal-concentration (P040-Q1): VERIFIED (14:08 PT): Theorem C c(ε) = c_γ ε^{3+γ}, Var N ≤ n^{10/3+γ} (Lemma 7 blind-checked). Paper writer
-  running (bc-88792aac…).
+- nodal-concentration (P040-Q1): VERIFIED (14:08 PT): Theorem C c(ε) = c_γ ε^{3+γ}, Var N ≤ n^{10/3+γ} (Lemma 7 blind-checked). Paper written
+  (18 pp.); paper audits 1, 2 running (bc-e54fab52…, bc-66c4f592…).
 - five-conditions (P011-Q2): N005 ANSWERED; paper FINAL (14:15 PT).
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 

@@ -4,7 +4,7 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Exponential concentration of the number of nodal domains of random spherical harmonics},
+  pdftitle={Exponential concentration of the number of nodal domains of random spherical harmonics: from epsilon\textasciicircum 15 to epsilon\textasciicircum(3+gamma)},
   pdfauthor={Curated by Paata Ivanisvili},
   pdfcreator={},
   pdfproducer={}
@@ -209,8 +209,8 @@ If $x_1,\dots,x_k$ are pairwise at distance at least $2r/n$, the disks $D(x_j,r/
 We use the following facts; $C_0,C_1\ge1$ and $\cFK\in(0,1]$ denote absolute constants.
 \begin{itemize}
 \item[(MV)] For $u\in\Hn$ and $x\in\Sph$: $|u(x)|+n^{-1}|\nabla u(x)|+n^{-2}|\nabla\nabla u(x)|\le C_0H_u(x)$ \cite[Claim~2.2]{NS09}.
-\item[(Len)] For $u\in\Hn\setminus\{0\}$, the length of $Z(u)$ is at most $C_1n$ \cite[Claim~2.4]{NS09}.
-\item[(FK)] Every nodal domain of $u\in\Hn\setminus\{0\}$ has $\sigma$-measure at least $\cFK n^{-2}$ \cite[Claim~2.5]{NS09}. For $n=1$ the nodal domains are hemispheres, so $\cFK\le\frac12$.
+\item[(Len)] For $u\in\Hn\setminus\{0\}$, the length of $Z(u)$ is at most $C_1n$ \cite[Claim~2.3]{NS09}.
+\item[(FK)] Every nodal domain of $u\in\Hn\setminus\{0\}$ has $\sigma$-measure at least $\cFK n^{-2}$ \cite[Claim~2.4]{NS09}. For $n=1$ the nodal domains are hemispheres, so $\cFK\le\frac12$.
 \item[(Hom)] Every $u\in\Hn$ is the restriction to $\Sph$ of a homogeneous harmonic polynomial of degree $n$ on $\R^3$, which we denote by $P_u$.
 \item[(Cov)] $\E f(x)f(y)=P_n(\cos d(x,y))$ \cite[Claim~2.7]{NS09}. Equivalently, $\sum_kY_k(x)Y_k(y)=(2n+1)P_n(\cos d(x,y))$. In particular $\sum_kY_k^2\equiv2n+1$, and by the Cauchy--Schwarz inequality $\sup_{\Sph}|u|\le(2n+1)^{1/2}\|u\|$ for $u\in\Hn$.
 \item[(Ind)] For each $x$, $f(x)$ and $\nabla f(x)$ are independent, and $\nabla f(x)$ is a centred Gaussian vector in $T_x\Sph$ with rotation-invariant distribution \cite[Claim~2.12]{NS09}. Moreover $\E|\nabla f(x)|^2=n(n+1)$: applying $\frac12\Delta$ to $\sum_kY_k^2\equiv2n+1$ gives $\sum_k|\nabla Y_k|^2=n(n+1)(2n+1)$. Consequently, for $A,B>0$,
@@ -638,7 +638,7 @@ Let $n\ge n_*$. \emph{Stability:} let $u\notin E$ and $\|g\|\le\rho$. Lemma~\ref
 \[
 \Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le4e^{-c_L\rho^2n/4}+4\Prob\{f\in\End(\alpha,\delta)\}+4\Prob\{f\in\EML(\theta)\}.
 \]
-We have $\log(e/\delta)\le(3+\log A)L$. By \eqref{eq:alphastar}, $\alpha\ge c_4\eps/(2A(3+\log A)L^2)$, so $\rho^2\ge c\,\eps^3/L^5$. By Proposition~\ref{prop:exc}, $\Prob\{f\in\End(\alpha,\delta)\}\le3\exp(-c\,\eps^3n/L^5)$, because $\delta^3/\log^2(e/\delta)\ge\eps^3/(8A^3(3+\log A)^2L^5)$. By Proposition~\ref{prop:mult}(i), $\Prob\{f\in\EML(\theta)\}\le3\exp(-c^{\mathrm{ML}}_m\theta^{3+6/m}n)$, and $\theta^{3+6/m}\ge\eps^{3+6/m}/(AL)^5$ because $3+6/m\le5$ and $\theta\le1$. Here $c>0$ depends only on $m$. Since $\eps^3\ge\eps^{3+6/m}$, we obtain, for $n\ge n_*$,
+We have $\log(e/\delta)\le(3+\log A)L$. By \eqref{eq:alphastar}, $\alpha\ge c_4\eps/(2A(3+\log A)L^2)$, so $\rho^2\ge c\,\eps^3/L^5$. By Proposition~\ref{prop:exc}, $\Prob\{f\in\End(\alpha,\delta)\}\le3\exp(-c\,\eps^3n/L^5)$, because $\delta^3/\log^2(e/\delta)\ge\eps^3/(8A^3(3+\log A)^2L^5)$. By Proposition~\ref{prop:mult}(i), $\Prob\{f\in\EML(\theta)\}\le3\exp(-c^{\mathrm{ML}}_m\theta^{3+6/m}n)$, and $\theta^{3+6/m}\ge\eps^{3+6/m}/(AL)^5$ because $3+6/m\le5$ and $AL\ge1$. Here $c>0$ depends only on $m$. Since $\eps^3\ge\eps^{3+6/m}$, we obtain, for $n\ge n_*$,
 \[
 \Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le28\exp\Bigl(-c_m\frac{\eps^{3+6/m}}{L^5}n\Bigr)
 \]
