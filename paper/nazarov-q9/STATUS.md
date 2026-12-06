@@ -114,3 +114,6 @@ Three pdflatex runs gave no warnings, no undefined references and no overfull or
 ## Coordinator note (06:21 PT) — resolved
 
 The audits it mentions have returned, and every listed item was verified (`targets/nazarov-q9/AUDIT.md`). Nothing was removed.
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 07:34 PT; no mathematical error; 2 cosmetic items: l. 643 '1.02' → '1.01'; l. 123
+  'W_k ≈ 8^k' → 'W_k = (3k+1)2^{3k+1}'; the tight 0.972816 step confirmed, and the conclusion P(ℰ_k) ≥ 0.07158 also holds with 0.97281).
+  Paper audit 2: running.
