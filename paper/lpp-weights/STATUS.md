@@ -5,7 +5,7 @@
   2176–2188; arXiv:1801.05777 (TeX data/src/P121/exponentially-many-paths-finite5.tex, line 290), Section 1, p. 2:
   "Similarly, the argument may extend to countable sets Θ, and even to unbounded random variables under some mild moment
   assumptions."
-- Paper: main.tex / main.pdf (20 pp., pdflatex, three passes, no warnings), "Exponentially many maximal paths in directed
+- Paper: main.tex / main.pdf (21 pp., pdflatex, three passes, no warnings), "Exponentially many maximal paths in directed
   last-passage percolation with countable or unbounded weights", author Paata Ivanisvili.
 
 ## Contents
@@ -16,7 +16,7 @@
 | Case I (sup Θ not an atom): surgery Lemma 4.2 + Lemma 5.1, no DKNPS Lemmas 9/10/12 | §§4–5 | verified |
 | Case II (max Θ an atom): DKNPS Lemmas 9, 10, 12 adapted; gap replaced by chain bound | §6 | verified |
 | Proposition B: E\|ω_0\| < ∞ and E e^{tω^+} = ∞ ∀t ⇒ (T1), (T2) fail (unique maximal path w.p. e^{−o(n)}) | §8 | verified |
-| Corollary 1.1 (iff, under a light lower tail) | §1 | immediate from A and B |
+| Corollary 1.1 (iff, under a light lower tail) | §1 | one-line proof from A and B |
 | Where DKNPS uses finiteness of Θ, items (U1)–(U7), and the radius R+2 (Remark 4.4) | §1.4, §4 | written in full |
 | Proposition B without E\|ω_0\| < ∞ | Remark 8.1(2) | NOT claimed; mentioned only as "seems to hold" |
 | Open: is the lower exponential moment needed? Missing lemma (M): ≥ κ‖x‖ turns w.p. ≥ 1 − e^{−κ‖x‖} | §10 | open |
@@ -34,6 +34,8 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
   broken variants are caught).
 - propB_mechanism.py → propB_output.txt (Table 3; staircase unique in 980/980 trials; −ln(LB_n)/n → 0 for the laws without
   exponential moment).
+- RUNS.txt: exact invocations of the stored outputs (surgery_check.py: seed 2026, N_PER_LAW 5000 for none and boxR, 2000
+  for nog3 and sep2, 6-process pool; count_paths.py: B = 4000, seed 2026, validate seed 7; propB_mechanism.py: seed 20261206).
 
 ## Status
 
