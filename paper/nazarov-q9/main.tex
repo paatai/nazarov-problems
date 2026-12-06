@@ -7,18 +7,6 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov},pdfauthor={Paata Ivanisvili}}
 
-% ---------------------------------------------------------------------------
-% F1 switch.  \Fonetrue keeps the material on the lower bound C(K) >= c ln K:
-% the last sentence of the abstract, one paragraph in Section 1.2, one sentence
-% each in Sections 1.4 and 1.5, Section 8, one sentence in the numerics section,
-% and the first open question (in its F1 form).  \Fonefalse removes all of it
-% and switches the first open question to its other form.  Every such passage
-% is enclosed in \ifFone ... \fi and marked F1; nothing outside these passages
-% refers to Section 8.
-% ---------------------------------------------------------------------------
-\newif\ifFone
-\Fonetrue
-
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -56,10 +44,7 @@
 \maketitle
 
 \begin{abstract}
-For nonnegative integrable functions $f_1,f_2,\dots$ on the line and positive numbers $\lambda_1,\lambda_2,\dots$, F.~Nazarov asked whether the maximal function $M(x)=\sup_{t>0}\sum_kA(f_k,x,\lambda_kt)$, where $A(f,x,h)$ is the average of $f$ over $(x-h,x+h)$, satisfies $|\{M>y\}|\le\frac Cy\sum_k\|f_k\|_1$ with an absolute constant~$C$. We show that it does not. For every $A>0$ there is a partition of $[0,1)$ into finitely many sets $E_0,\dots,E_T$, each a finite union of dyadic intervals, such that, with $f_t=\1_{E_t}$ and $\lambda_t=2^{-t}$, the set $\{M>A\}$ has measure at least $\frac12$, while $\sum_t\|f_t\|_1=1$. The sets are level sets of a weighted sum of binary digits; the proof combines a comparison with a dyadic model, the Berry--Esseen theorem and Kolmogorov's maximal inequality. A second construction, by level sets of a stopping time, uses no limit theorem. If $C(K)$ is the best constant for configurations with at most $K$ nonzero functions, then $c\ln\ln K-C'\le C(K)\le\CHL(1+\frac43\ln 4K)$, where $\CHL$ is the weak type $(1,1)$ constant of the centred Hardy--Littlewood maximal operator; if all $\lambda_k$ lie in an interval $[\lambda,\Lambda\lambda]$, the best constant is $O(\log\log\Lambda)$. The answer remains negative for $\lambda_k=\vartheta^{-k}$ with any $\vartheta>1$ and for $\lambda_k=k$, and no estimate $L^p(\ell^1)\to L^{p,\infty}$ holds for any $p\in[1,\infty]$.
-\ifFone % ===== F1 BEGIN (abstract sentence) =====
-We also prove that $C(K)\ge c'\ln K-C''$, so that $C(K)$ is of order $\log K$ and, when all $\lambda_k$ lie in $[\lambda,\Lambda\lambda]$, the best constant is of order $\log\log\Lambda$.
-\fi % ===== F1 END =====
+For nonnegative integrable functions $f_1,f_2,\dots$ on the line and positive numbers $\lambda_1,\lambda_2,\dots$, F.~Nazarov asked whether the maximal function $M(x)=\sup_{t>0}\sum_kA(f_k,x,\lambda_kt)$, where $A(f,x,h)$ is the average of $f$ over $(x-h,x+h)$, satisfies $|\{M>y\}|\le\frac Cy\sum_k\|f_k\|_1$ with an absolute constant~$C$. We show that it does not. For every $A>0$ there is a partition of $[0,1)$ into finitely many sets $E_0,\dots,E_T$, each a finite union of dyadic intervals, such that, with $f_t=\1_{E_t}$ and $\lambda_t=2^{-t}$, the set $\{M>A\}$ has measure at least $\frac12$, while $\sum_t\|f_t\|_1=1$. The sets are level sets of a weighted sum of binary digits; the proof combines a comparison with a dyadic model, the Berry--Esseen theorem and Kolmogorov's maximal inequality. A second construction, by level sets of a stopping time, uses no limit theorem. If $C(K)$ is the best constant for configurations with at most $K$ nonzero functions, then $c\ln K-C'\le C(K)\le\CHL(1+\frac43\ln 4K)$, where $\CHL$ is the weak type $(1,1)$ constant of the centred Hardy--Littlewood maximal operator. Thus $C(K)$ is of order $\log K$, and if all $\lambda_k$ lie in an interval $[\lambda,\Lambda\lambda]$, the best constant is of order $\log\log\Lambda$. The answer remains negative for $\lambda_k=\vartheta^{-k}$ with any $\vartheta>1$ and for $\lambda_k=k$, and no estimate $L^p(\ell^1)\to L^{p,\infty}$ holds for any $p\in[1,\infty]$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -94,7 +79,7 @@ For every $A>0$ there are an integer $T\ge1$ and a partition $[0,1)=E_0\sqcup E_
 Consequently the answer to Nazarov's question is negative. We note three features of the construction.
 \begin{enumerate}[label=(\alph*)]
 \item The sequence $\lambda_t=2^{-t}$ does not depend on $A$. So~\eqref{eq:Q} fails even if $C$ is allowed to depend on the sequence $(\lambda_k)$.
-\item The $f_t$ are indicators of pairwise disjoint sets and $\sum_tf_t=\1_{[0,1)}$. So even the restricted weak type estimate fails, and so does every estimate for bounded data (Theorem~\ref{thm:D}(iii)).
+\item The $f_t$ are indicators of pairwise disjoint sets and $\sum_tf_t=\1_{[0,1)}$. So even the restricted weak type estimate fails, and so does every estimate $L^p(\ell^1)\to L^{p,\infty}$, $1\le p\le\infty$ (Theorem~\ref{thm:D}(iii)).
 \item A second construction (Theorem~\ref{thm:stages}), with level sets of a stopping time of the binary digits, gives measure at least $\frac34$ and avoids limit theorems.
 \end{enumerate}
 
@@ -113,7 +98,7 @@ C(K)\ge6.1\cdot10^{-6}\ln\ln K-10^{-4}\qquad\text{and}\qquad C(K)\ge\tfrac3{344}
 Both bounds are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$. Consequently, for $\Lambda\ge4$ the best constant in Theorem~\ref{thm:B}\textup{(ii)} is at least $\frac3{344}\ln\ln\log_2\Lambda-0.03$.
 \end{mainthm}
 
-\begin{mainthm}[other sequences, bounded data]\label{thm:D}
+\begin{mainthm}[other sequences, $L^p$ estimates]\label{thm:D}
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item For every integer $q\ge1$, Theorem~\ref{thm:A} holds with $\lambda_t=2^{-qt}$ and with $2^q$-adic intervals in place of dyadic ones.
 \item Let $(\lambda_k)_{k\ge1}$ be positive numbers. Suppose that there are an integer $q\ge1$ and a real number $\theta\ge1$ such that for arbitrarily large $T$ there exist $c_T>0$ and pairwise distinct indices $k_0,\dots,k_T$ with $c_T2^{-qt}\le\lambda_{k_t}\le\theta c_T2^{-qt}$ for $0\le t\le T$. Then for every $A>0$ there are nonnegative $f_k$, finitely many of them nonzero, with $\sum_k\|f_k\|_1=1$ and $|\{M>A\}|\ge\frac12$. This applies to $\lambda_k=k$, and to $\lambda_k=\vartheta^{-k}$ and $\lambda_k=\vartheta^k$ for every $\vartheta>1$.
@@ -123,9 +108,7 @@ Both bounds are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K
 
 In Section~\ref{sec:dichotomy} we show that in the dyadic model behind Theorem~\ref{thm:A} the worst-case distribution function of the relevant maximal quantity is submultiplicative. Hence either its averages over $[0,1)$ are bounded uniformly over all labelled partitions, with exponential tails, or for every level $\lambda$ there are partitions for which it exceeds $\lambda$ on sets of measure arbitrarily close to~$1$; the proof of Theorem~\ref{thm:A} shows that the second alternative holds. The examples also give a negative answer in $\R^d$ for every $d$ (Remark~\ref{rem:dim}).
 
-\ifFone % ===== F1 BEGIN (results paragraph) =====
-In Section~\ref{sec:F1} we revisit the configurations of Theorem~\ref{thm:A}. Choosing the diagonal of the dyadic model with hindsight, we show that the configuration with $m$ phases satisfies $|\{M\ge3.75\cdot10^{-6}\,m\}|\ge\frac1{40}$, while it uses at most $2^{6m+29}$ functions. Hence $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$ for every $K\ge2$, so that $C(K)$ is of order $\log K$ by Theorem~\ref{thm:B}(i), and the best constant in Theorem~\ref{thm:B}(ii) is of order $\log\log\Lambda$ (Theorem~\ref{thm:F1} and Corollary~\ref{cor:F1span}).
-\fi % ===== F1 END =====
+In Section~\ref{sec:order} we revisit the configurations of Theorem~\ref{thm:A}. Choosing the diagonal of the dyadic model with hindsight, we show that the configuration with $m$ phases satisfies $|\{M\ge3.75\cdot10^{-6}\,m\}|\ge\frac1{40}$, while it uses at most $2^{6m+29}$ functions. Hence $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$ for every $K\ge2$, so that $C(K)$ is of order $\log K$ by Theorem~\ref{thm:B}(i), and the best constant in Theorem~\ref{thm:B}(ii) is of order $\log\log\Lambda$ (Theorem~\ref{thm:order} and Corollary~\ref{cor:orderspan}).
 
 \subsection{The mechanism}
 
@@ -141,18 +124,10 @@ In Section~\ref{sec:F1} we revisit the configurations of Theorem~\ref{thm:A}. Ch
 
 \subsection{Relation to other work}
 
-We are not aware of earlier work on Nazarov's question. His maximal function lies between two classical objects: for a single function it is controlled by $\MHL$, and with independent dilation parameters for the different functions it becomes $\sum_k\MHL f_k$, whose weak type constant grows like $\log K$. Theorems~\ref{thm:A} and~\ref{thm:C} show that the coupling through one parameter does not give a bound independent of $K$.
-\ifFone % ===== F1 BEGIN (relation sentence) =====
-By Theorem~\ref{thm:F1} it does not even improve the order of growth.
-\fi % ===== F1 END =====
-The case of equal $\lambda_k$ is the Hardy--Littlewood maximal theorem with Melas's sharp constant~\cite{Mel}; Lemma~\ref{lem:sum} is a version of the lemma of Stein and N.~Weiss~\cite{SW}.
+We are not aware of earlier work on Nazarov's question. His maximal function lies between two classical objects: for a single function it is controlled by $\MHL$, and with independent dilation parameters for the different functions it becomes $\sum_k\MHL f_k$, whose weak type constant grows like $\log K$. Theorems~\ref{thm:A} and~\ref{thm:C} show that the coupling through one parameter does not give a bound independent of $K$. By Theorem~\ref{thm:order} it does not even improve the order of growth. The case of equal $\lambda_k$ is the Hardy--Littlewood maximal theorem with Melas's sharp constant~\cite{Mel}; Lemma~\ref{lem:sum} is a version of the lemma of Stein and N.~Weiss~\cite{SW}.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} fixes notation and proves the comparison with the dyadic model. Section~\ref{sec:upper} proves Theorem~\ref{thm:B}. Theorem~\ref{thm:A} is proved in Section~\ref{sec:main}, and Theorems~\ref{thm:C} and~\ref{thm:D} in Sections~\ref{sec:cons} and~\ref{sec:stages}. Section~\ref{sec:dichotomy} contains the dichotomy for the dyadic model.
-\ifFone % ===== F1 BEGIN (organization sentence) =====
-Section~\ref{sec:F1} proves the lower bound of order $\log K$.
-\fi % ===== F1 END =====
-Section~\ref{sec:numerics} describes the verification of the numerical constants and some numerical experiments, and Section~\ref{sec:open} lists open questions.
+Section~\ref{sec:prelim} fixes notation and proves the comparison with the dyadic model. Section~\ref{sec:upper} proves Theorem~\ref{thm:B}. Theorem~\ref{thm:A} is proved in Section~\ref{sec:main}, and Theorems~\ref{thm:C} and~\ref{thm:D} in Sections~\ref{sec:cons} and~\ref{sec:stages}. Section~\ref{sec:dichotomy} contains the dichotomy for the dyadic model. Section~\ref{sec:order} proves the lower bound of order $\log K$. Section~\ref{sec:numerics} describes the verification of the numerical constants and some numerical experiments, and Section~\ref{sec:open} lists open questions.
 
 \section{Preliminaries and the dyadic model}\label{sec:prelim}
 
@@ -431,7 +406,7 @@ C(K)\ge\frac{\gamma\ell}4\ge7.5\cdot10^{-5}\Bigl(\frac{\ln m}{12.22}-1\Bigr)\ge7
 where we used $2\ln450\le12.22$.
 \end{proof}
 
-The bound is non-trivial only for $K\ge2^{6\cdot450^2}$; we have not tried to optimize the constants. A better constant is obtained in Section~\ref{sec:stages}.
+The right-hand side is positive only for $\log_2K>1.9\cdot10^7$; we have not tried to optimize the constants. Better bounds are obtained in Sections~\ref{sec:stages} and~\ref{sec:order}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(i)}]
 Let $d_i(x)\in\{0,\dots,2^q-1\}$ be the digits of $x$ in base $2^q$ (in the expansion that does not end in digits $2^q-1$), and let $c_i(x)=\lfloor d_i(x)/2^{q-1}\rfloor\in\{0,1\}$ be the leading binary digit of $d_i(x)$. Let $\cF^{(q)}_j=\sigma(d_1,\dots,d_j)$; its atoms are the $2^q$-adic intervals $D^{(q)}_j(x)$ of length $2^{-qj}$. Under normalized Lebesgue measure on an atom of $\cF^{(q)}_j$, the digits $d_1,\dots,d_j$ are constant and $d_{j+1},d_{j+2},\dots$ are independent and uniform on $\{0,\dots,2^q-1\}$; hence $c_1,\dots,c_j$ are constant and $c_{j+1},c_{j+2},\dots$ are independent fair bits. Define $E'_t=\{x:\sum_{i\le D}w_ic_i(x)=t\}$ with the weights of Section~\ref{sec:param}, and $\cS'(x)=\sup_a\sum_{j\ge0}\dens(E'_{j-a},D^{(q)}_j(x))$. Sections~\ref{sec:laws}--\ref{sec:runs} used only the property just stated (for $b_i$ and $\cF_j$), so they apply verbatim with $b_i$, $\cF_j$, $D_j$ replaced by $c_i$, $\cF^{(q)}_j$, $D^{(q)}_j$; in particular Lemma~\ref{lem:runs} holds for $\cS'$. In the proof of Lemma~\ref{lem:transfer}, take $s=2^{-qa}$; for $t+a\ge0$ the interval $D^{(q)}_{t+a}(x)$ is a half-open interval of length $r_t=2^{-q(t+a)}$ containing $x$, so it lies in $(x-r_t,x+r_t)$, and we obtain $M\ge\frac12\cS'$ for the configuration $(\1_{E'_t},2^{-qt})$. The rest of the proof of Theorem~\ref{thm:A} is unchanged. The $E'_t$ are finite unions of $2^q$-adic intervals and partition $[0,1)$.
@@ -566,7 +541,7 @@ and let $\omega(\lambda)=\sup|\{x\in Q:\cS_Q(x)>\lambda\}|/|Q|$, the supremum be
 \begin{proposition}\label{prop:submult}
 For all $\lambda,\lambda'\ge0$ we have $\omega(\lambda+\lambda')\le\omega(\lambda)\,\omega(\lambda')$, and similarly for $\omega_K$. Consequently exactly one of the following holds:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $\omega(\lambda_1)<1$ for some $\lambda_1$; then $\omega(\lambda)\le\omega(\lambda_1)^{\lfloor\lambda/\lambda_1\rfloor}$ for all $\lambda\ge0$, and $\sup_{Q,(E_t)}\frac1{|Q|}\int_Q\cS_Q\le\lambda_1/(1-\omega(\lambda_1))<\infty$;
+\item $\omega(\lambda_1)<1$ for some $\lambda_1>0$; then $\omega(\lambda)\le\omega(\lambda_1)^{\lfloor\lambda/\lambda_1\rfloor}$ for all $\lambda\ge0$, and $\sup_{Q,(E_t)}\frac1{|Q|}\int_Q\cS_Q\le\lambda_1/(1-\omega(\lambda_1))<\infty$;
 \item $\omega(\lambda)=1$ for every $\lambda\ge0$.
 \end{enumerate}
 By Lemma~\ref{lem:runs}, alternative~\textup{(b)} holds.
@@ -581,7 +556,7 @@ Let $Q=D_{J^*}(x)\in\cQ$ and $x'\in Q$. Splitting the sum in~\eqref{eq:S} at $j=
 \]
 where $\cS_Q$ refers to the labelled partition $(E_t\cap Q)_t$ of $Q$; here we used that $V_{J^*-1}$ is constant on $D_{J^*-1}(x)\supset Q$, and that $\dens(E_t,D_j(x'))=\dens(E_t\cap Q,D_j(x'))$ for $j\ge J^*$. By the minimality of $J^*$, $V_{J^*-1}(x)\le\lambda$. Hence $|\{x'\in Q:\cS(x')>\lambda+\lambda'\}|\le|\{x'\in Q:\cS_Q(x')>\lambda'\}|\le\omega(\lambda')|Q|$. Since $\{\cS>\lambda+\lambda'\}\subset\bigcup\cQ$, summing over $Q\in\cQ$ gives $|\{\cS>\lambda+\lambda'\}|\le\omega(\lambda')\omega(\lambda)$, and the supremum over partitions gives the inequality. Restricting a partition to $Q$ does not increase the number of nonempty labels, so the same proof applies to $\omega_K$.
 
-If $\omega(\lambda_1)<1$, then $\omega(i\lambda_1)\le\omega(\lambda_1)^i$ by induction, $\omega$ is nonincreasing, and
+Since $\omega$ is nonincreasing, (a) holds whenever (b) fails. If $\omega(\lambda_1)<1$ with $\lambda_1>0$, then $\omega(i\lambda_1)\le\omega(\lambda_1)^i$ by induction, hence $\omega(\lambda)\le\omega(\lambda_1)^{\lfloor\lambda/\lambda_1\rfloor}$, and
 \[
 \frac1{|Q|}\int_Q\cS_Q=\int_0^\infty\frac{|\{\cS_Q>\lambda\}|}{|Q|}\,d\lambda\le\sum_{i\ge0}\lambda_1\,\omega(\lambda_1)^i=\frac{\lambda_1}{1-\omega(\lambda_1)} .
 \]

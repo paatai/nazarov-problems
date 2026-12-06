@@ -63,6 +63,9 @@ def run(N, scale=1.0):
     coef, r, eps = make(N, scale)
     zeros = np.polynomial.polynomial.polyroots(coef)
     zeros = zeros[np.abs(zeros) < 0.9]
+    for _ in range(30):                      # polish: companion-matrix roots are inaccurate here
+        f0, f1, _ = ev(coef, zeros)
+        zeros = zeros - f0 / f1
     rhs = rhs_factory(coef)
     good = 0
     c = 1 - r * r
@@ -102,7 +105,7 @@ def run(N, scale=1.0):
 if __name__ == '__main__':
     import sys
     import time
-    runs = [(30, 1.0), (60, 1.0), (100, 1.0), (100, 30.0)]
+    runs = [(30, 1.0), (60, 1.0), (100, 1.0), (100, 30.0), (100, 300.0), (100, 3000.0)]
     if len(sys.argv) > 1:
         runs = [(int(sys.argv[1]), float(sys.argv[2]))]
     for N, sc in runs:
