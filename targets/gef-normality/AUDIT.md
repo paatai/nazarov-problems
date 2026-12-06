@@ -61,3 +61,8 @@ Paper (paper/gef-normality/, 18 pp.) written; two paper audits launched, told to
 ## Conclusion (all claims), 2026-12-06 05:37 PT
 The qualification of the coordinator re-check is lifted: Lemma M, Theorem 1.4(a),(b) are now hostile + blind VALID ⇒ every claim of the paper is
 **verified (passed hostile audit and blind reconstruction)**.
+
+## Note on numbering (2026-12-06 05:43 PT)
+The compiled paper (paper/gef-normality/main.pdf) numbers theorems one higher than this file: Lemma M = Theorem 1.6, the L^p theorem =
+Theorem 1.4 (parts (a)–(c)), the Besov counterexample = Theorem 1.5. Paper audits: audit 1 PASS WITH MINOR REVISIONS (3 items), audit 2 PASS
+WITH MINOR REVISIONS (2 items: the misattributed Hölder step at l. 154, shared with audit 1 and the blind check; §7.1 is a sketch). Reviser launched.
