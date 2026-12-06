@@ -73,13 +73,14 @@ def zeros_of(coef, N):
         pass
     z = np.concatenate(cand)
     with np.errstate(all='ignore'):
-        for _ in range(60):
+        for _ in range(100):
             f0, f1, _ = ev(coef, z)
             z = z - f0 / f1
-    z = z[np.isfinite(z) & (np.abs(z) < 0.9)]
+        f0, f1, _ = ev(coef, z)
+        z = z[np.isfinite(z) & (np.abs(z) < 0.9) & (np.abs(f0 / f1) < 1e-12)]
     zs = []
     for w in z[np.argsort(np.abs(z))]:
-        if all(abs(w - u) > 1e-9 for u in zs):
+        if all(abs(w - u) > 1e-8 for u in zs):
             zs.append(w)
     return np.array(zs)
 

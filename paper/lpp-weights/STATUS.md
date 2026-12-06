@@ -38,3 +38,6 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
 ## Status
 
 - Status: **awaiting two independent paper audits**.
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 09:54 PT; R1 restrict '(M) ⇒ (T2) for every purely atomic law' to laws with
+  E e^{t₀ω₀⁺} < ∞ and say where the lower moment enters; R2 'the only change' is wrong — the gap is replaced in both parts of Lemma 6.2).
+  Paper audit 2: running.

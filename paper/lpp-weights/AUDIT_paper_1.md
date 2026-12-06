@@ -6,24 +6,24 @@
 
 I found no mathematical error.
 - Theorem A, Proposition B and Corollary 1.1 are correct as stated, including constants, quantifiers and uniformity in n.
-- Theorem A assumes E e^{t_0|ω_0|} < ∞; Proposition B assumes E|ω_0| < ∞.
+- Theorem A assumes E e^{t_0|ω_0|} < ∞. Proposition B assumes E|ω_0| < ∞ and E e^{tω_0^+} = ∞ for all t > 0.
 - Fixes F-1 to F-4 from the hostile audit are applied.
 - The integrability-free form of Proposition B appears only as a hedged remark.
 - Both required revisions are wording or scope corrections. Neither changes a theorem, a proof, a constant or a rate.
 
 ### Required revisions
 
-**R1. Lines 108 and 705: a claim beyond the verified record, and an inaccurate "only".**
+**R1. Lines 108 and 706: a claim beyond the verified record, and an inaccurate "only".**
 - Line 108 says the lower exponential moment is used "only to show that every maximal path has a positive density of turns (Proposition 3.1 and Corollary 3.3)".
   - Proposition 3.1 is also used in Section 7, in case (a) of Proposition 7.1.
-  - Remark 3.4 (line 316) states this correctly.
-- Lines 108 and 705 also assert that (M) implies (T2) "for every purely atomic, non-degenerate law". This drops the upper exponential moment.
+  - Remark 3.4 (line 315) states this correctly.
+- Lines 108 and 706 also assert that (M) implies (T2) "for every purely atomic, non-degenerate law". This drops the upper exponential moment.
   - The verified record says that apart from Proposition 3′ the proof needs E e^{tω_0^+} < ∞ and P(ω_0 < −K) → 0 (constructor_A.md §10; audit_hostile.md §2.3; AUDIT.md "Open: …").
   - I checked the stronger statement and found it true (§3.8 below), but it is not in the record.
   - Question 10.1 assumes E e^{t_0ω_0^+} < ∞ anyway, so restricting the statement loses nothing.
-- Replace the second and third sentences of line 108 by:
+- Replace the second sentence of line 108, from "The lower exponential moment" to the end of the paragraph, by:
   > The lower exponential moment is used in our proof only through Proposition~\ref{prop:mu}, that is, in Corollary~\ref{cor:turns} (every maximal path has a positive density of turns) and in Section~\ref{sec:T1}; by Remark~\ref{rem:reduction}, for purely atomic, non-degenerate laws with $\E e^{t_0\omega_0^+}<\infty$ the conclusion of Corollary~\ref{cor:turns} alone implies (T2).
-- At line 705, read: "*For every purely atomic, non-degenerate law with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$, (M) implies (T2).*" The "Indeed …" justification is unchanged.
+- At line 706, read: "*For every purely atomic, non-degenerate law with $\E e^{t_0\omega_0^+}<\infty$ for some $t_0>0$, (M) implies (T2).*" The "Indeed …" justification is unchanged.
 - Alternative: keep the general statement only after it has been added to the verified record.
 
 **R2. Lines 503 and 117: the gap is replaced in both parts of Lemma 6.2, not only in the bound on |S_π|.**
@@ -44,7 +44,7 @@ I found no mathematical error.
   - After checking the publisher's PDF, consider adding: "The paragraph containing this remark does not appear in the published version."
 - **O2 (line 67).** [CPV] and [KS] count paths with a prescribed proportion of open sites, not open paths.
   - [KS] counts N_n(α), the number of paths with at least αn sites of weight e^b.
-  - The published DKNPS describes [CPV, KS] as dealing with "paths having a weight which is close to the maximal one".
+  - The published DKNPS text, in the rendering reached through the DOI, describes [CPV, KS] as dealing with "paths having a weight which is close to the maximal one".
   - Suggested wording: "where the number of open paths, and of paths with a prescribed density of open sites, in Bernoulli environments has been studied in [GGM, Lac] and [CPV, KS]".
 - **O3 (line 126).** Consider citing Y. Zhang, "A phase transformation for the number of optimal paths in first passage percolation", arXiv:1905.12819, next to [Nak]. It concerns first-passage percolation and does not affect novelty.
 - **O4 (code/, STATUS.md).** Record the `surgery_check.py` invocation that produced `surgery_output.txt`:
@@ -106,7 +106,7 @@ I found no further use. One more spot depends on boundedness above rather than f
 - **Lemma 2.8 (a), (b).** Correct.
 
 ### 3.2 Turns (Section 3, lines 282–316)
-- **Proposition 3.1** (F-1 applied, line 287).
+- **Proposition 3.1** (F-1 applied, line 288).
   - ℓ = min(x_{i_0}, r) ≥ β′n and 2ℓ ≤ n.
   - The n+1 summands of Y are independent, since y* ∉ π° and the partners lie on distinct levels.
   - E Y − μn ≥ ¼β′Δ(n+1).
@@ -125,7 +125,7 @@ I found no further use. One more spot depends on boundedness above rather than f
 
 ### 3.4 Case I (Section 5, lines 402–442)
 - **Lemma 5.1.**
-  - The F-2 argument for s* > −K is correct (line 406).
+  - The F-2 argument for s* > −K is correct (line 407).
   - The choices of a_0, an atom a, and an atom b ∈ (a, s*) are valid.
   - G_2 and G_3 follow from Lemma 2.1(a).
   - Discards (1)–(5) leave κn − 6εn − 2R − 4 ≥ κn/2 good turns.
@@ -174,7 +174,7 @@ I found no further use. One more spot depends on boundedness above rather than f
 - The claim "(M) ⇒ (T2) for every purely atomic, non-degenerate law" is true. Sections 4–6 use the law only through:
   - Corollary 3.3;
   - Lemma 2.1(a), which needs only small probabilities;
-  - the limits listed at line 705.
+  - the limits listed at line 706.
 - Prop B is consistent with this: for its laws (M) fails, since the staircase is the unique maximal path with probability e^{−o(n)}.
 - The (M′) argument for (T1) is correct.
 - The remark's statement is nevertheless broader than the record, hence R1.
@@ -188,8 +188,8 @@ I found no further use. One more spot depends on boundedness above rather than f
 | Corollary 1.1 (lines 104–106) | immediate from A and B | consistent |
 | Integrability-free B | not verified | appears only in Remark 8.1(2), hedged; consistent |
 | Lower exponential moment needed? (Question 10.1) | open | stated as open; consistent |
-| "(M) ⇒ (T2) for every law" (lines 108, 705) | record states it only with E e^{tω_0^+} < ∞ | **R1** |
-| F-1 / F-2 / F-3 / F-4 | required fixes | applied at lines 287 / 406 / 364 / 446 |
+| "(M) ⇒ (T2) for every law" (lines 108, 706) | record states it only with E e^{tω_0^+} < ∞ | **R1** |
+| F-1 / F-2 / F-3 / F-4 | required fixes | applied at lines 288 / 407 / 364 / 446 |
 | Numerics | evidence only | labelled "numerical evidence only" (line 609, all captions) |
 
 ## 5. Quotation, credits, bibliography
@@ -254,4 +254,4 @@ The tables against the stored outputs:
 - Table 2: the totals and the violated conditions (c1)–(c4) are identical.
 - Table 3: it equals `propB_output.txt` rounded to 3 decimals, and to 2 decimals for the medians.
 
-The laws and parameters in the code match the descriptions in Section 9. The truncation statement at line 609 is a correct upper bound: about 9·10^{−4} expected occurrences over the three affected laws.
+The laws and parameters in the code match the descriptions in Section 9. The truncation statement at line 611 is a correct upper bound: about 9·10^{−4} expected occurrences over the three affected laws.
