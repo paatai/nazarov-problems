@@ -441,14 +441,14 @@ Theorems~\ref{thm:B1} and~\ref{thm:B2} together give Theorem~\ref{thm:B}. Only t
 \begin{corollary}\label{cor:B}
 Let $0\le u_j(0)\le1$ for all $j$ and $M(t)=\sup_ju_j(t)$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $M(t)\le\min\{1+t,\frac34+\sqrt{\frac9{16}+c_*t}\}$; the second bound is the smaller one for $t>1.0834$, and at $t=5,10,100$ it gives $3.24$, $4.19$, $11.37$.
+\item $M(t)\le\min\{1+t,\frac34+\sqrt{\frac9{16}+c_*t}\}$; the second bound is the smaller one for $t>1.0834$, and it gives $M(5)<3.24$, $M(10)<4.19$ and $M(100)<11.37$.
 \item If the data are only assumed to lie in $[0,\rho]$ with $\rho\ge1$, then $M(t)\le\rho\bigl(\frac34+\sqrt{\frac9{16}+c_*\rho t}\bigr)$.
 \item If $u_k(t)\ge1+\delta$ for $i\le k\le j$, where $\delta>0$, then $(j-i+1)\,\delta(1+\delta)\le c_*t+\frac12M(t)$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-(a) The crossover solves $(t+\frac14)^2=\frac9{16}+c_*t$, whose positive root is $1.08338\ldots$; the values are computed with $1.122$ in place of $c_*$. (b) Apply Theorem~\ref{thm:B2} to $v(s)=\rho^{-1}u(s/\rho)$ (Lemma~\ref{lem:scaling}), which has forcing in $[0,1]$ and data in $[0,1]$. (c) $\phi(u)\ge\delta(1+\delta)$ for $u\ge1+\delta$, so $(j-i+1)\delta(1+\delta)-\frac12M\le\Psi_{i,j}\le\Psi\le c_*t$.
+(a) The crossover solves $(t+\frac14)^2=\frac9{16}+c_*t$, whose positive root is $1.08338\ldots$; the three values follow from $c_*<1.122$. (b) Apply Theorem~\ref{thm:B2} to $v(s)=\rho^{-1}u(s/\rho)$ (Lemma~\ref{lem:scaling}), which has forcing in $[0,1]$ and data in $[0,1]$. (c) $\phi(u)\ge\delta(1+\delta)$ for $u\ge1+\delta$, so $(j-i+1)\delta(1+\delta)-\frac12M\le\Psi_{i,j}\le\Psi\le c_*t$.
 \end{proof}
 
 \section{The weighted relative-entropy identity: proof of Theorem~\ref{thm:C}}\label{sec:entropy}
@@ -764,7 +764,7 @@ Theorems~\ref{thm:D} and~\ref{thm:E} come from functionals anchored at the force
 \end{remark}
 
 \begin{remark}[heuristic: cones cannot overtake the front]
-For constant forcing, Theorem~\ref{thm:E}(b) controls the cone $j\le vt$, $v<c/\ln2\approx1.4427c$, while the front moves at speed $2c$ [numerical]. Weights with ratio $\theta<\frac12$ would give faster cones, but by Remark~\ref{rem:tips} they fail exactly at front tips. If the values never exceed $1.4461c$ [numerical], keeping $q_\theta(x,0)\ge0$ requires $\theta\ge(x^2-1)/(2x^2-1)=0.3429$ for $x=1.4461429$, that is, a cone speed $c(1-\theta)/(\theta\ln(1/\theta))\le1.79c$, still below the front speed $2c$.
+For constant forcing, Theorem~\ref{thm:E}(b) controls the cone $j\le vt$, $v<c/\ln2\approx1.4427c$, while the front moves at speed $2c$ [numerical]. Weights with ratio $\theta<\frac12$ would give faster cones, but by Remark~\ref{rem:tips} they fail exactly at front tips. If the values never exceed $xc$ with $x=1.4461429$ [numerical], keeping $q_\theta(xc,0)\ge0$ requires $\theta\ge(x^2-1)/(2x^2-1)=0.34289\ldots$, that is, a cone speed $c(1-\theta)/(\theta\ln(1/\theta))<1.791c$, still below the front speed $2c$.
 \end{remark}
 
 \subsection{The cleanest open case}

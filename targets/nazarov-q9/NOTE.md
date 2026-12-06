@@ -71,7 +71,7 @@ These come from the openness block and the catalogue ("mine" there). No literatu
   - covering lemmas for {(x_k − λ_k t, x_k + λ_k t)}_k;
   - vector-valued Calderón–Zygmund arguments from L^q(ℓ¹) → L^q;
   - restricted weak type for families of disjoint indicators;
-  - the "local exponential integrability" (Lemma L) route of constructor_A §5.
+  - proving uniform local exponential integrability of the dyadic quantity 𝒮 (alternative (α) of constructor_A §5).
 - Small-K numerics are uninformative. The proved obstruction is a log log K effect, driven by the longest run of
   "successful phases" (constructor_A §3). The constants in the proof are tiny (gain γ = 3·10⁻⁴ per phase, success
   probability ≥ 1/450).
@@ -83,8 +83,8 @@ These come from the openness block and the catalogue ("mine" there). No literatu
 ## 6. Claims ledger
 "[proved — §k]" means: full written proof in `constructor_A.md` §k by constructor A, with **hostile audit and blind
 reconstruction pending** (ROLES.md).
-- **C1** [proved — §1] Transfer. Suppose E_t ⊂ R (t ∈ Z) with finitely many nonempty, f_t = 1_{E_t} and λ_t = 2^{−t}. Then
-  M(x) ≥ ½ sup_a Σ_{j≥0} dens(E_{j−a}, D_j(x)).
+- **C1** [proved — §1] Transfer. Suppose E_t ⊂ R (t ∈ Z) have finite measure and finitely many are nonempty, and put
+  f_t = 1_{E_t} and λ_t = 2^{−t}. Then M(x) ≥ ½ sup_a Σ_{j≥0} dens(E_{j−a}, D_j(x)) for x ∈ [0,1).
 - **C2** [proved — §2] Upper bounds:
   - C(K) ≤ C_HL(1 + (4/3) ln 4K);
   - if λ_max/λ_min ≤ Λ, the constant is ≤ 2 C(⌊log₂Λ⌋ + 1).
@@ -101,9 +101,8 @@ reconstruction pending** (ROLES.md).
 - **C4** [proved — §4.1] C(K) ≥ c ln ln K − C′, with c = 6·10⁻⁶. The bound is non-vacuous only for astronomically large K.
 - **C5** [proved — §4.2] C3 also holds:
   - for λ_t = 2^{−Lt}, any L ≥ 1, via base-2^L digits;
-  - inside any family of λ's containing infinitely many powers of 2 (for example λ_k = k).
-- **C6** [proved — §4.3] For every 1 ≤ p < ∞, sup_K ‖F ↦ M‖_{L^p(ℓ¹) → L^{p,∞}} = ∞. (The case p = ∞ is the L^∞ → L^∞ bound,
-  which already fails.)
+  - inside any family of λ's that contains c_T·{1, 2, 4, …, 2^T} for arbitrarily large T (for example λ_k = k).
+- **C6** [proved — §4.3] For every 1 ≤ p ≤ ∞, sup ‖M‖_{L^{p,∞}}/‖Σ_k f_k‖_{L^p} = ∞ over finite configurations.
 - **C7** [proved — §5] Dichotomy for the local dyadic quantity.
   - Define W(s) = sup |{𝒮_Q > s}|/|Q| over labelled partitions of dyadic Q.
   - Then W(s+1+t) ≤ W(s)W(t) for all s, t ≥ 0. Hence either W ≡ 1, or sup ⨍_Q 𝒮_Q < ∞.
@@ -113,7 +112,12 @@ reconstruction pending** (ROLES.md).
   - Exact dyadic LP and alternating search (`code_A/dyadic_lp.py`, `search2.py`, `search3.py`): best weak ratios 1.691 (D=6),
     1.748 (D=8), 1.800 (D=10).
   - Monte Carlo of the square-root-weight cascade (`code_A/cascade_mc.py`, checked against brute force in `check_mc.py`):
-    the mean of 𝒮 grows from 2.09 (N=64) to 2.22, 2.36 and 2.57 (N=128, 256, 512), at c = 1.
+    - at c = 1, the mean of 𝒮 is 2.09, 2.22, 2.36, 2.57 and 2.69 for N = 64, 128, 256, 512 and 1024;
+    - at N = 1024, P(𝒮 > 2) = 0.79 (c = 1) and 0.91 (c = 2);
+    - the steady increase per doubling of N looks more like log K than log log K growth, but the range is too short to
+      tell.
   - Phase construction (`code_A/block_mc.py`): per-phase occupation ≈ 0.34; success frequencies 0.017–0.075.
-- **C9** [to prove] The order of C(K). Candidates: Θ(log log K), or a power of log K. A proof of any o(log K) upper bound, or
-  of an ω(log log K) lower bound, would be new.
+- **C9** [to prove] The order of C(K), which lies between Θ(log log K) and Θ(log K). The cascade numerics (C8) mildly suggest
+  Θ(log K). A proof of any o(log K) upper bound, or of any ω(log log K) lower bound, would be new.
+  - Smallest missing lemma on the lower side: a mechanism that re-captures a single diagonal after a failed phase with
+    probability bounded below, for example through past-dependent digit weights (constructor_A §7).

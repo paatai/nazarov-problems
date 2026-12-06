@@ -1,6 +1,7 @@
 7bc439c2dec7b8bb7dabcb559b961bcd  chain_value.py
 a6283a323bca1440812f804141a24752  check_lower.py
 2dc77ce30149cb6c8e84f341b123e5f9  constants.py
+6f92c7ac7fbf773d51fd667a225b8aa1  enclosure_table.py
 5fd3ea0e1392cd94da8e2900f91743c4  lower_rigorous.py
 f0f486d7a8421d9b35be487e9b70b358  negclaim.py
 0ebdfc317096db27039115dac127c847  negtest_full.py
@@ -14,4 +15,4 @@ dd1ac334bd14f958dd2240edfd9eae5f  upper_selftest.py
 b940ba10e83caf8888a4c4171d108ffa  upper_verify.py
 8352d70665be732ab5d75914cf5aa33f  lr_u3200.npz
 d6f7827b034731367122892a8431c7b4  rf2f.npz
-047d2c283f27c00a313d0860585ffe21  replay.sh
+7139c505d74a6e4c447b9ae85d01563d  replay.sh

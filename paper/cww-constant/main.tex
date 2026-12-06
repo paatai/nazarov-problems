@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{enumitem}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={On the Gaussian constant of a Bellman function associated with the Chang--Wilson--Wolff theorem},pdfauthor={Paata Ivanisvili}}
 \setlist{itemsep=1pt,topsep=3pt}
@@ -187,9 +188,9 @@ handled by an explicit lemma, and the remaining compact region by an interval-ar
 
 \subsection{Computations}
 All computer-assisted steps are replayed by the script \code{replay.sh} in the ancillary directory \code{code/}, which
-also records the outputs (\code{out\_*.txt}) and run times (\code{timings.txt}); see Sections~\ref{sec:replayA}
-and~\ref{sec:replayC}. On an 8-core machine the certificate of Theorem~\ref{thmA} is replayed in about $13$ seconds
-and the verification of Theorem~\ref{thmC} takes about $9$ seconds.
+also records the outputs (\code{out\_*.txt}) and run times (\code{timings.txt}); see Sections~\ref{sec:replayA},
+\ref{sec:replayC} and~\ref{sec:replay}. On an 8-core machine the certificate of Theorem~\ref{thmA} is replayed in about
+$12$ seconds and the verification of Theorem~\ref{thmC} takes about $9$ seconds.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -388,14 +389,16 @@ $\dn\big(\dn(\lambda'w_j)+\dn(w_l\,\dn(1-\lambda'))\big)$. All values on the rig
 If $(w_k)$ satisfies~\eqref{eq:inv}, then so do the values after each of the steps (S1)--(S4).
 \end{lemma}
 \begin{proof}
-(S1) By~\ref{N2}(a), Lemma~\ref{lem:landing} and the rounding conventions (all quantities are non-negative, so each
-$\dn$ only decreases), $\BB(\xi_i)\ge\frac12[\BB(X(\xi_i,\tau))+\BB(X(\xi_i,-\tau))]\ge\frac12(L_++L_-)\ge R$. After
+(S1) Each product $\lambda'_\pm w_{k_\pm}$, $\mu'_\pm w_{k_\pm+1}$ is a product of two binary64 numbers rounded down,
+and the subsequent sums and the multiplication by $\frac12$ are non-decreasing in their arguments and rounded down;
+hence $L_\pm\le\lambda'_\pm w_{k_\pm}+\mu'_\pm w_{k_\pm+1}$ and $R\le\frac12(L_++L_-)$. By~\ref{N2}(a) and
+Lemma~\ref{lem:landing}, $\BB(\xi_i)\ge\frac12[\BB(X(\xi_i,\tau))+\BB(X(\xi_i,-\tau))]\ge\frac12(L_++L_-)\ge R$. After
 (S1) the values are lower bounds but need not be monotone. (S2) $\max_{j\ge k}w_j\le\max_{j\ge k}\BB(\xi_j)=\BB(\xi_k)$
 since $\BB$ is non-increasing; the result is monotone. (S3) We have $0<\nu\le T_k-T_l$ and $\delta\ge T_j-T_l>0$, so
 $\lambda'\le\lambda^*:=(T_k-T_l)/(T_j-T_l)\in(0,1)$. By Lemma~\ref{lem:chord} (with $V_\BB(0)=0$ if $l=K+1$),
-$\BB(\xi_k)=V_\BB(T_k)\ge\lambda^*w_j+(1-\lambda^*)w_l\ge\lambda'w_j+(1-\lambda')w_l$, as $w_j\ge w_l\ge0$, and the new
-value is at most the last expression. The hull step needs only the lower-bound property; (S4) restores monotonicity as
-in (S2).
+$\BB(\xi_k)=V_\BB(T_k)\ge\lambda^*w_j+(1-\lambda^*)w_l\ge\lambda'w_j+(1-\lambda')w_l$, as $w_j\ge w_l\ge0$; since
+$\dn(1-\lambda')\le1-\lambda'$ and $w_l\ge0$, the new value is at most the last expression. The hull step needs only
+the lower-bound property; (S4) restores monotonicity as in (S2).
 \end{proof}
 
 \subsection{The bound for $c$}\label{sec:cbound}
@@ -415,7 +418,7 @@ including those beyond $\sqrt3$, for which $w_k/\Phi(\xi_k)\le c$ by~\ref{N6}; t
 
 \subsection{The function $W_*$}\label{sec:Wstar}
 The nodes of Theorem~\ref{thmA}(ii) are selected by the function \code{prepare\_W} of \code{upper\_verify.py}. Start
-with $x_0=1$, $\omega_0=\frac12$, and all grid nodes $\xi\in(1,x_v]$ with their stored values ($4072$ nodes). Let
+with $x_0=1$, $\omega_0=\frac12$, and the $4071$ grid nodes $\xi\in(1,x_v]$ with their stored values. Let
 $s_k=(\omega_{k+1}-\omega_k)/(\Phi(x_{k+1})-\Phi(x_k))$ be the slope of $V_{W_*}$ on $[\Phi(x_{k+1}),\Phi(x_k)]$ and
 $c_W=\omega_N/\Phi(x_v)$. In $106$-bit ball arithmetic, check the strict inequalities
 \begin{equation}\label{eq:slopes}
@@ -423,7 +426,7 @@ s_0<s_1<\dots<s_{N-1}<c_W ;
 \end{equation}
 if some inequality $s_{k-1}<s_k$ (or $s_{N-1}<c_W$) cannot be certified, delete node $x_k$ (resp.\ $x_{N-1}$), never
 the first or last node and never two adjacent nodes in one round, and repeat. The procedure stops with $N+1=3035$
-nodes ($1037$ deleted) for which~\eqref{eq:slopes} is certified. Since $\Phi$ is decreasing, \eqref{eq:slopes} says
+nodes ($1037$ deleted; $x_1=1.0004375$) for which~\eqref{eq:slopes} is certified. Since $\Phi$ is decreasing, \eqref{eq:slopes} says
 that the slopes of $V_{W_*}$ decrease as $t$ increases, including at the junction $t=\Phi(x_v)$ with the linear piece
 $c_Wt$; thus $V_{W_*}$ is concave on $(0,\Phi(1)]$. Also $s_0\ge0$ since $\omega_1\le\omega_0$.
 
@@ -463,7 +466,7 @@ In the directory \code{code/}:
 \begin{verbatim}
 python3 check_lower.py rf2f.npz
 \end{verbatim}
-runs in $13$ seconds on one core and prints (file \code{out\_check\_lower.txt})
+runs in $12$ seconds on one core and prints (file \code{out\_check\_lower.txt})
 \begin{verbatim}
 precompute 1.4s, nodes 7649, grid 5600, moves 67200
 replayed 191 sweeps; stored w dominated by replay: True
@@ -664,17 +667,18 @@ these expressions with $y$ and $\tau$ replaced by the balls $[y_0,y_1]$ and $[t_
 \emph{Subdivision.} In each strip $[y_0,y_1]$ the range $[\tau_0,1]$ is cut at $\tau_0,2\tau_0,4\tau_0,\dots$ (up to
 $\frac12$) and at $\frac34,\frac78,\frac{15}{16},\frac{31}{32}$. Each box is tested by (A), then (B), then (C); if all
 fail it is bisected, in the coordinate with the larger first-order term of (B) (in $y$ if $y_1-y_0>4(1-t_0)$, else in
-$\tau$, for boxes with $t_1=1$, where only (A) is available). A box at depth $>60$, or any box after $2\cdot10^6$ boxes
-in a strip, is recorded as a failure. The verification succeeds if there is no failure.
+$\tau$, for boxes with $t_1=1$, where only (A) is available). Here ``first-order term'' means the part of the error
+terms of (B) attributed to that coordinate, $|g_y|R_y+\frac12|H_{yy}|R_y^2+\frac12|H_{yt}|R_yR_t$ for $y$ and
+similarly for $\tau$ (the longer side is split if (B) was not evaluated). A box at depth $>60$, or any box after
+$2\cdot10^6$ boxes in a strip, is recorded as a failure. The verification succeeds if there is no failure.
 
 \subsection{The computation}\label{sec:replayC}
 The interval $[1,x^*]$ is divided into $192$ strips of equal width (in binary64). The command
 \begin{verbatim}
 python3 upper_verify.py rf2f.npz 21 14 192
 \end{verbatim}
-(arguments: certificate, $p$, bridge level $n$, number of strips; $8$ worker processes) takes $9$ seconds
-($24$ seconds in an earlier run on a busier machine) and prints, besides one line per strip (file
-\code{out\_upper\_verify\_p21.txt}),
+(arguments: certificate, $p$, bridge level $n$, number of strips; $8$ worker processes) takes $9$ seconds and prints,
+besides one line per strip (file \code{out\_upper\_verify\_p21.txt}),
 \begin{verbatim}
 PL nodes: 3035  xv = 1.7310625  cW = [1.286112477243329356760405287625 +/- 7.76e-31]
                                     xstar = 1.7320508075688774
@@ -683,9 +687,9 @@ TOTAL {'nbox': 329369, 'nmono': 1090, 'ntay': 164900, 'fails': 0}  time 8.4s
 VERIFIED: U = W(lam x) is a supersolution; rigorous upper bound  c <= 1.286114748407
 \end{verbatim}
 Thus $329{,}369$ boxes were examined, $1{,}090$ certified by (A) and $164{,}900$ by (B) or (C) (the others were
-bisected), with no failure. The values of $\tau_0$ range from $0.00120$ in the first strip to $0.01424$ in the last;
-the deepest subdivision (depth $59$) occurs in the first strip, near $y=1$, where $D(y,\tau)\to0$ as $y\to1^+$,
-$\tau\to1^-$.
+bisected), with no failure. The values of $\tau_0$ range from $0.00120$ in the first strip to $0.01424$ in the last.
+The deepest subdivision (depth $59$) occurs in the first strip $[1,1.0038]$, which also contains the smallest sampled
+value of $D$ on the box region, $5.1\cdot10^{-13}$ at $(y,\tau)\approx(1.0012,0.0012)$ (Section~\ref{sec:controls}).
 
 \emph{Where~\ref{N7} enters.} Only through Lemma~\ref{lem:pointwise}(d), i.e.\ through the upper bounds $\Wup(z)$ for
 $0<z<1$ and the candidates $\ell_j^B$ in the choice of $\ell_A,\ell_B$; these use exactly the inequalities
