@@ -14,6 +14,7 @@ import sys
 import time
 
 import numpy as np
+from numba import njit
 
 import lpdyn as L
 
@@ -34,6 +35,20 @@ def tree(M, K, A):
     f0 = np.zeros(n)
     f0[0] = 1.0
     return n, ip, ix, f0
+
+
+@njit(cache=True)
+def first_update(n, v, seeds):
+    """step at which vertex v is first chosen, for each seed (same vertex sequence as run_once)."""
+    out = np.empty(seeds.size, np.int64)
+    st = np.empty(4, np.uint64)
+    for r in range(seeds.size):
+        L.rng_seed(st, seeds[r])
+        t = 1
+        while L.rng_below(st, n) != v:
+            t += 1
+        out[r] = t
+    return out
 
 
 def paired_ratio(t2, t1):
@@ -74,15 +89,19 @@ def main():
             t0 = time.time()
             t1 = L.mc(ip, ix, f0, p1, eps, RR, seed0)
             t2 = L.mc(ip, ix, f0, p2, eps, RR, seed0)
+            ts = first_update(n, 0, np.arange(seed0, seed0 + RR, dtype=np.int64))
             m1, s1 = L.summary(t1 / n)
             m2, s2 = L.summary(t2 / n)
             r, rs = paired_ratio(t2, t1)
             row = dict(M=M, n=n, R=RR, Etau1_over_n=m1, se1=s1, Etau2_over_n=m2, se2=s2, ratio=r, ratio_se=rs,
                        pred_lnM_gamma=float(np.log(M) + 0.5772), frac_tau1_gt_3n=float(np.mean(t1 > 3 * n)),
-                       q90_tau2_over_n=float(np.quantile(t2 / n, 0.9)), secs=time.time() - t0)
+                       q90_tau2_over_n=float(np.quantile(t2 / n, 0.9)),
+                       frac_tau1_eq_Ts=float(np.mean(t1 == ts)), frac_tau2_eq_Ts=float(np.mean(t2 == ts)),
+                       Ets_over_n=float(ts.mean() / n), secs=time.time() - t0)
             rows.append(row)
             print(f"M={M:6d} n={n:8d} R={RR:5d}  Etau_p1/n={m1:.3f}+-{s1:.3f}  Etau_p2/n={m2:.3f}+-{s2:.3f}  "
-                  f"ratio={r:.3f}+-{rs:.3f}  (lnM+0.577={np.log(M)+0.5772:.3f})  [{time.time()-t0:.0f}s]", flush=True)
+                  f"ratio={r:.3f}+-{rs:.3f}  (lnM+0.577={np.log(M)+0.5772:.3f})  "
+                  f"P(tau_p1=Ts)={row['frac_tau1_eq_Ts']:.3f} P(tau_p2=Ts)={row['frac_tau2_eq_Ts']:.3f}  [{time.time()-t0:.0f}s]", flush=True)
         fit = None
         if len(rows) >= 3:
             beta, se, chi2 = wls_line([np.log(r["M"]) for r in rows], [r["ratio"] for r in rows], [r["ratio_se"] for r in rows])

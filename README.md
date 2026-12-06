@@ -135,7 +135,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N118 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf) |
 | N120 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N120-the-sharp-constant-in-nry-s-auxiliary-inequality/problem.pdf) |
 | N121 | other size functionals and other pairs of centers (A25 in general) | Nazarov–Ryabogin–Yaskin (2023) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N121-other-size-functionals-and-other-pairs-of-center/problem.pdf) |
-| N122 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | Arman et al. (2024) | STILL OPEN | No progress yet. | (pending) |
+| N122 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | Arman et al. (2024) | STILL OPEN | No progress yet. | [PDF](problems/N122-the-blaschke-lebesgue-problem-in-dimensions-n-3/problem.pdf) |
 | N123 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | Alfonseca et al. (2026) | STILL OPEN | No progress yet. | (pending) |
 | N124 | a continuum of affinely inequivalent non-elliptic solutions | Alfonseca et al. (2026) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | (pending) |
 
@@ -251,10 +251,10 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N230 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N230-dividing-an-equilateral-triangle-into-n-congruen/problem.pdf) |
 | N231 | Almost periodicity at the centre from almost periodicity on the circle | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N231-almost-periodicity-at-the-centre-from-almost-per/problem.pdf) |
 | N232 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N232-the-salem-ingham-inequality-in-l-p-0-p-2-for-spe/problem.pdf) |
-| N233 | Uniform Zygmund-type inequality for random sparse spectra, \|A\| = n^p, 1/2<p<1 | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N234 | Turán's lemma with exponent B(\|E\|)n, B(0+)=0, when E has small measure | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N235 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
-| N237 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | (pending) |
+| N233 | Uniform Zygmund-type inequality for random sparse spectra, \|A\| = n^p, 1/2<p<1 | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N233-uniform-zygmund-type-inequality-for-random-spars/problem.pdf) |
+| N234 | Turán's lemma with exponent B(\|E\|)n, B(0+)=0, when E has small measure | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N234-tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h/problem.pdf) |
+| N235 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N235-uniform-l-bound-for-the-forced-constant-coeffici/problem.pdf) |
+| N237 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N237-weak-1-1-bound-for-the-fancy-maximal-function-su/problem.pdf) |
 
 ### Problems attributed to Nazarov in later papers
 

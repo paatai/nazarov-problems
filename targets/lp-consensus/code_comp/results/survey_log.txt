@@ -100,3 +100,73 @@ dumbbell       m=20,L=5       one clique=1         n=   45  E1=    72653.8+-    
 ER giant       n=500,c=1.5    max-degree vertex=1  n=  303  E1=     2163.2+-   247.1  E2=     3702.9+-   447.6  ratio=  1.712+-0.070  [0s]
 ER giant       n=500,c=1.5    random vertex=1      n=  303  E1=      765.5+-    94.1  E2=     1146.3+-   139.9  ratio=  1.498+-0.070  [0s]
 ER giant       n=500,c=1.5    BFS ball 10%=1       n=  303  E1=    21147.2+-   177.2  E2=    25802.0+-   187.7  ratio=  1.220+-0.006  [0s]
+ER giant       n=500,c=1.5    BFS half=1           n=  303  E1=    70526.3+-   343.9  E2=    50077.0+-   318.7  ratio=  0.710+-0.002  [1s]
+ER giant       n=500,c=4      max-degree vertex=1  n=  471  E1=     1199.8+-    97.8  E2=     2018.9+-   128.6  ratio=  1.683+-0.076  [0s]
+ER giant       n=500,c=4      random vertex=1      n=  471  E1=      786.0+-    82.4  E2=     1198.4+-   106.3  ratio=  1.525+-0.076  [0s]
+ER giant       n=500,c=4      BFS ball 10%=1       n=  471  E1=     4661.8+-    80.8  E2=     5932.8+-    91.8  ratio=  1.273+-0.019  [0s]
+ER giant       n=500,c=4      BFS half=1           n=  471  E1=     6555.4+-    94.9  E2=     6826.1+-   109.2  ratio=  1.041+-0.007  [0s]
+BA             n=500,m=1      max-degree vertex=1  n=  500  E1=     5457.4+-   543.9  E2=     8664.1+-   704.3  ratio=  1.588+-0.051  [0s]
+BA             n=500,m=1      random vertex=1      n=  500  E1=     1736.8+-   208.6  E2=     2863.4+-   418.2  ratio=  1.649+-0.095  [0s]
+BA             n=500,m=1      BFS ball 10%=1       n=  500  E1=   305117.1+-  2264.1  E2=    73583.6+-   437.1  ratio=  0.241+-0.001  [1s]
+BA             n=500,m=1      BFS half=1           n=  500  E1=   361214.0+-  2054.9  E2=    81055.4+-   355.9  ratio=  0.224+-0.001  [2s]
+BA             n=500,m=2      max-degree vertex=1  n=  500  E1=     1912.9+-   128.0  E2=     2572.1+-   141.9  ratio=  1.345+-0.040  [0s]
+BA             n=500,m=2      random vertex=1      n=  500  E1=      468.2+-    50.8  E2=      507.6+-    68.6  ratio=  1.084+-0.048  [0s]
+BA             n=500,m=2      BFS ball 10%=1       n=  500  E1=     5130.8+-    66.6  E2=     5559.4+-    66.3  ratio=  1.084+-0.009  [0s]
+BA             n=500,m=2      BFS half=1           n=  500  E1=     6035.3+-    55.2  E2=     6226.1+-    58.2  ratio=  1.032+-0.008  [0s]
+random regular n=500,d=3      max-degree vertex=1  n=  500  E1=     1245.4+-   114.3  E2=     1677.8+-   173.2  ratio=  1.347+-0.045  [0s]
+random regular n=500,d=3      random vertex=1      n=  500  E1=     1155.5+-   111.6  E2=     1383.1+-   141.8  ratio=  1.197+-0.037  [0s]
+random regular n=500,d=3      BFS ball 10%=1       n=  500  E1=    11428.4+-   101.1  E2=    14648.8+-   109.3  ratio=  1.282+-0.008  [0s]
+random regular n=500,d=3      BFS half=1           n=  500  E1=    14771.2+-    69.6  E2=    15495.6+-    67.2  ratio=  1.049+-0.003  [0s]
+== 2_3_0.25 top forward ratios E tau_p2/E tau_p1:
+     4.528+-0.436  star of stars br=8x8 root=1 n=73
+     4.147+-0.410  star of stars br=10x6x10 1 hub=1 n=671
+     4.142+-1.042  star of stars br=8x8x8 1 hub=1 n=585
+     4.095+-0.256  star of stars br=30x6x10 root=1 n=2011
+     3.747+-0.347  K_{a,b} a=10,b=100 1 small-side=1 n=110
+     3.474+-0.533  star of stars br=30x6x10 1 hub=1 n=2011
+     3.057+-0.190  star of stars br=8x8x8 1 deepest leaf=1 n=585
+     2.973+-0.231  star of stars br=100x6 1 deepest leaf=1 n=701
+     2.961+-0.320  star of stars br=30x6 root=1 n=211
+     2.904+-0.283  star of stars br=8x8 1 deepest leaf=1 n=73
+     2.836+-0.158  star of stars br=10x6x10 root=1 n=671
+     2.603+-0.137  star of stars br=8x8x8 root=1 n=585
+== 2_3_0.25 top reverse ratios E tau_p1/E tau_p2:
+    10.853  double star a=b=256 hub+its leaves=1 n=514
+     9.998  dumbbell m=20,L=5 one clique=1 n=45
+     9.894  broom L=100,M=100 bristles=1 n=200
+     8.739  broom L=100,M=100 hub=1 n=200
+     8.645  double star a=b=256 hub=1 n=514
+     8.590  binary tree depth=10 left subtree=1 n=2047
+     5.071  double star a=b=64 hub+its leaves=1 n=130
+     4.723  binary tree depth=8 left subtree=1 n=511
+     4.456  BA n=500,m=1 BFS half=1 n=500
+     4.147  BA n=500,m=1 BFS ball 10%=1 n=500
+     3.913  double star a=b=64 hub=1 n=130
+     3.622  dumbbell m=10,L=0 one clique=1 n=20
+== 2_3_0.25 done in 92s
+star           m=16           centre=1             n=   17  E1=       51.0+-     2.6  E2=       66.7+-     3.0  ratio=  1.307+-0.045  [0s]
+star           m=16           1 leaf=1             n=   17  E1=       18.9+-     1.7  E2=       35.6+-     3.2  ratio=  1.881+-0.123  [0s]
+star           m=16           m/8 leaves=1         n=   17  E1=       26.3+-     2.0  E2=       47.4+-     3.1  ratio=  1.803+-0.096  [0s]
+star           m=16           m/4 leaves=1         n=   17  E1=       37.4+-     2.0  E2=       58.9+-     2.4  ratio=  1.572+-0.070  [0s]
+star           m=16           half leaves=1        n=   17  E1=       52.7+-     2.5  E2=       68.5+-     2.3  ratio=  1.300+-0.048  [0s]
+star           m=64           centre=1             n=   65  E1=      283.1+-    11.1  E2=      348.3+-    10.3  ratio=  1.230+-0.034  [0s]
+star           m=64           1 leaf=1             n=   65  E1=       54.8+-     5.3  E2=       69.6+-     8.8  ratio=  1.271+-0.088  [0s]
+star           m=64           m/8 leaves=1         n=   65  E1=      174.4+-     7.9  E2=      256.8+-    10.7  ratio=  1.472+-0.064  [0s]
+star           m=64           m/4 leaves=1         n=   65  E1=      216.9+-     8.0  E2=      329.5+-    10.2  ratio=  1.519+-0.055  [0s]
+star           m=64           half leaves=1        n=   65  E1=      273.7+-     7.5  E2=      329.1+-     7.9  ratio=  1.202+-0.031  [0s]
+star           m=256          centre=1             n=  257  E1=     1484.7+-    43.0  E2=     1714.9+-    42.3  ratio=  1.155+-0.024  [0s]
+star           m=256          1 leaf=1             n=  257  E1=      246.7+-    26.3  E2=      259.1+-    30.6  ratio=  1.051+-0.036  [0s]
+star           m=256          m/8 leaves=1         n=  257  E1=     1123.7+-    37.9  E2=     1561.4+-    41.0  ratio=  1.389+-0.045  [0s]
+star           m=256          m/4 leaves=1         n=  257  E1=     1182.0+-    26.2  E2=     1660.7+-    40.1  ratio=  1.405+-0.038  [0s]
+star           m=256          half leaves=1        n=  257  E1=     1583.5+-    41.1  E2=     1832.5+-    40.8  ratio=  1.157+-0.021  [0s]
+star           m=1024         centre=1             n= 1025  E1=     7158.7+-   176.0  E2=     8689.5+-   156.8  ratio=  1.214+-0.026  [0s]
+star           m=1024         1 leaf=1             n= 1025  E1=     1253.0+-   119.8  E2=     1255.8+-   121.1  ratio=  1.002+-0.002  [0s]
+star           m=1024         m/8 leaves=1         n= 1025  E1=     5365.8+-   119.3  E2=     7450.2+-   183.6  ratio=  1.388+-0.038  [0s]
+star           m=1024         m/4 leaves=1         n= 1025  E1=     6476.6+-   144.2  E2=     8157.9+-   159.3  ratio=  1.260+-0.030  [0s]
+star           m=1024         half leaves=1        n= 1025  E1=     7242.9+-   134.2  E2=     8430.0+-   144.9  ratio=  1.164+-0.021  [0s]
+double star    a=b=16         hub=1                n=   34  E1=     5548.8+-   475.8  E2=      239.4+-     9.8  ratio=  0.043+-0.003  [0s]
+double star    a=b=16         hub+its leaves=1     n=   34  E1=    11437.7+-    27.6  E2=      312.2+-     5.7  ratio=  0.027+-0.001  [0s]
+double star    a=b=16         1 leaf=1             n=   34  E1=       35.2+-     3.3  E2=       93.0+-     8.4  ratio=  2.642+-0.186  [0s]
+double star    a=b=64         hub=1                n=  130  E1=   377656.2+- 29050.9  E2=     1438.2+-    42.3  ratio=  0.004+-0.000  [4s]
+double star    a=b=64         hub+its leaves=1     n=  130  E1=   687069.8+-   438.2  E2=     1753.2+-    19.4  ratio=  0.003+-0.000  [8s]
+double star    a=b=64         1 leaf=1             n=  130  E1=      123.6+-    15.5  E2=      164.6+-    30.6  ratio=  1.332+-0.105  [0s]

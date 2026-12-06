@@ -38,3 +38,11 @@
   "SOLVED 2" (stale) — fix the table in cleanup. The π/2 refutation is project target abn-constant (audit running).
 - N146 (P026-Q1): literal |E|^c fails by factor 2^{c−1} (mini-observation O2, unaudited).
 - Sartori theorem numbering differs between versions; Tijdeman "Indag. Math. 74" is volume 33; P026 misprints P022's arXiv number.
+
+## b7 (approximation / operators / PDE)
+- Catalog corrections (PDFs follow the papers): P046 F(t) = (∫_0^t G)^{-1}; P096 equations (1.7)–(1.10); arXiv:2112.06416 is by
+  Hyungjun Choi; arXiv:2405.02607 is Chen–He–Li–Yan; arXiv:2512.18677 has five authors; P044 Abi-Khuzam constant log(16/|φ(0)|^4),
+  Shayya bound C/log(N/π); P048 bound 2π(n−1+√n) conflated with 2π(2n−1); P057 trigeq is (7.7), Bernstein Acta Math. vol. 37.
+- P038, P062 openness restatements differ from the papers (check).
+- N153, N158, N177 rest on unrefereed 2026 preprints (UNCLEAR). N170 partial status: supported by published entropy/kinetic theory
+  (Alibaud 2007; Alibaud–Andreianov–Ouédraogo 2020) — OK.

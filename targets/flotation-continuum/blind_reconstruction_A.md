@@ -379,8 +379,8 @@ They give (c_µ s/2 − C_D(2s)^{3/2})|α − α'| ≤ (C_E + √2 C_D)√s|s �
 * *Homothety and convexity.* F_{α(s)}(ρ_s) = 0 means ρ_{(K_s)_δ} = cos α(s)·ρ_{K_s} with δ = δ(α(s)), i.e.
   (K_s)_δ = cos α(s)·K_s. Since (K_s)_δ is an intersection of closed half-planes, it is convex, and so is
   K_s = (cos α(s))⁻¹(K_s)_δ. K_s is compact with nonempty interior.
-* *Density.* vol(K_s) = π + O(s²) and δ(α(s)) → δ(α_l) < π/2, so D(s) := δ(α(s))/vol(K_s) ∈ (0, ½) and
-  λ(s) = cos α(s) ∈ (0, 1).
+* *Density.* vol(K_s) = ½∫ρ_s² = π + O(s^{3/2}) (using ‖φ_s‖ ≤ Ks^{3/2}), and
+  δ(α(s)) ≤ δ(α_l + η) < π/2. So D(s) := δ(α(s))/vol(K_s) ∈ (0, ½) for s small, and λ(s) = cos α(s) ∈ (0, 1).
 * *Not an ellipse.* Suppose K_s were an ellipse E. Let R be the rotation by 2π/l. Since ρ_s ∈ C_l, R K_s = K_s.
   * The centroid of E is fixed by R, hence equals 0, so E = {x : ⟨Qx, x⟩ ≤ 1} with Q > 0 uniquely determined.
   * R E = E gives R Q Rᵀ = Q, i.e. Q commutes with R.

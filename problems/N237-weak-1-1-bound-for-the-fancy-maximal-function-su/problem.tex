@@ -1,0 +1,100 @@
+% Nazarov problem collection, problem N237 (catalog id W001-Q9).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N237. Weak $(1,1)$ bound for the ``fancy'' maximal function $\sup_t\sum_kA(f_k,x,\lambda_kt)$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~9
+(anchor \texttt{\#pr9}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q9.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{9) Fancy maximal function}
+
+\smallskip
+For a non-negative integrable function $f$, denote by $A(f,x,h)$ the average of $f$ over the interval $(x-h,x+h)$. Let
+$\lambda_{1},\lambda_{2},\lambda_{3},\ldots$ be a sequence of positive numbers. Let $f_{1},f_{2},f_{3},\ldots$ be a
+sequence of non-negative integrable functions. Consider the maximal function
+$M(x)=\sup_{t>0}\sum_{k\ge1}A(f_{k},x,\lambda_{k}t)$. Is it true that the measure of the set where $M(x)>y$ does not
+exceed some absolute constant times the sum of the integrals of $f_{k}$ divided by $y$?
+\end{quote}
+\hfill --- \cite[problem~9]{Naz}
+
+\subsection*{Precise restatement}
+For $\lambda_k>0$ and $0\le f_k\in L^1(\R)$ ($k\ge1$) let
+\[
+M(x)=\sup_{t>0}\sum_{k\ge1}\frac1{2\lambda_kt}\int_{x-\lambda_kt}^{x+\lambda_kt}f_k(s)\,ds .
+\]
+\begin{problem*}
+Is there an absolute constant $C$ such that
+\[
+\bigl|\{x\in\R:\ M(x)>y\}\bigr|\ \le\ \frac Cy\sum_{k\ge1}\|f_k\|_{L^1(\R)}
+\]
+for all $y>0$, all sequences $(\lambda_k)$ and all sequences $(f_k)$?
+\end{problem*}
+\noindent One common dilation parameter $t$ acts on the functions $f_k$ at the different fixed scales $\lambda_k$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Literature.} No work on this maximal function was found (searches of 6~Dec 2026: OpenAlex full text
+``Fancy maximal function'', arXiv, MathOverflow and Math.SE on weak type $(1,1)$ bounds for sums of averages at different
+dilations). Items below are remarks of this project's openness check.
+\item \emph{All $\lambda_k$ equal:} $M=M_{HL}\bigl(\sum_kf_k\bigr)$, where $M_{HL}$ is the centred Hardy--Littlewood
+maximal operator, so the answer is yes; the best constant for the centred Hardy--Littlewood maximal operator on $\R$ is $(11+\sqrt{61})/12\approx1.5675$
+(Melas \cite{Mel}).
+\item \emph{All $f_k$ equal} ($f_k=f$): $\sum_kA(f,x,\lambda_kt)=(f*\Phi_t)(x)$ with $\Phi_t(s)=t^{-1}\Phi(s/t)$ and
+$\Phi=\sum_k(2\lambda_k)^{-1}\mathbf 1_{[-\lambda_k,\lambda_k]}$, an even kernel that decreases on $(0,\infty)$; hence
+$M\le\|\Phi\|_{1}\,M_{HL}f$ with $\|\Phi\|_1=\#\{k\}$, and the answer is yes.
+\item \emph{General case, trivial bound:} $M\le\sum_kM_{HL}f_k$; with the Stein--N.~Weiss lemma on sums of functions in
+weak $L^1$ \cite{SW} this gives the bound with $C(1+\log K)$ in place of $C$ for $K$ functions of equal mass.
+\item \emph{Numerics} (openness check; not proofs). Point masses $f_k=\delta_{x_k}$ (by approximation the extremal case)
+were tested: up to $160$ masses, with $\lambda_k$ equal, random, proportional to $|x_k|$, or clustered, plus a
+hill-climbing search. The ratio $y\,|\{M>y\}|/\sum_k\|f_k\|_1$ never exceeded $1.52$ (attained with $\lambda_k\propto|x_k|$),
+below Melas's constant $1.5675$.
+\item \emph{Most recent confirmation of openness:} the page itself (2006--2010); no later mention was found.
+\item \emph{Best known results now:} $O(1+\log K)$ for $K$ functions of equal mass in general; an absolute constant in the
+special cases above.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{Mel} A.~D.~Melas, \emph{The best constant for the centered Hardy--Littlewood maximal inequality}, Ann.\ of
+Math.\ (2) \textbf{157} (2003), no.~2, 647--688; DOI~10.4007/annals.2003.157.647.
+\bibitem{SW} E.~M.~Stein, N.~J.~Weiss, \emph{On the convergence of Poisson integrals}, Trans.\ Amer.\ Math.\ Soc.\
+\textbf{140} (1969), 35--54; DOI~10.1090/S0002-9947-1969-0241685-X.
+\end{thebibliography}
+\end{document}
