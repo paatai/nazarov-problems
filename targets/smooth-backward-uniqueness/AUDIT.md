@@ -29,3 +29,9 @@ Theorem A, Corollaries B, B′, C, Theorem L (and the counterexample-structure s
 audit and blind reconstruction)**, with the Remark (ii) wording fix. Backward uniqueness (P134-Q2) now holds for real-analytic 𝒢 (any bounded
 self-adjoint A, incl. indefinite; NZ's bilinear Boltzmann-type model for solutions below 1/(48‖B‖)) and for linear 𝒢 with ‖L‖ < 1. Statements for
 1/4 < γ < 1 rest on NZ Remark 1.2 (a sketch). The general C^∞ case remains open (ML∞).
+
+## Novelty correction from paper audit 1 (2026-12-06 07:25 PT)
+Paper audit 1 (`paper/smooth-backward-uniqueness/AUDIT_paper_1.md`) points out that Theorem L's method is classical (Lyubič 1960;
+Agmon–Nirenberg, CPAM 1963, Ch. III §8), and that for injective A Theorem L follows from their theorem via v = Ae; the closed-range and A ≤ 0
+cases are in the companion paper [Iv, Thm 1.3(a),(b)]. Theorem L is therefore to be presented as a (partly) known result with credit; the
+novelty claim rests on Theorem A and Corollaries B, B′, C. The mathematics is unaffected.

@@ -30,3 +30,6 @@
 - Names: the mandated acknowledgment is the last line before the bibliography; no other names of companies, labs or software agents
   appear in the paper, the PDF metadata, or the code.
 - Status: **awaiting two independent paper audits**.
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 07:25 PT; NZ's bounded-derivative hypothesis in the abstract; l. 80 claim about the
+  companion paper's nonlinearities; credits for Theorem L: companion paper Thm 1.3(a),(b), Lyubič 1960, Agmon–Nirenberg 1963 — tone down novelty).
+  Paper audit 2: running. Revisions after audit 2.

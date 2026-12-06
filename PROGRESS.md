@@ -158,3 +158,4 @@
 - 2026-12-06 07:15 PT — FOURTEENTH FINAL PAPER: paper/cww-constant (17 pp.) passed two independent paper audits (audit 2 re-review PASS; audit 1 PASS after round 2). N033, N034 updated (paper final).
 - 2026-12-06 07:18 PT — lpp-weights hostile audit: Theorem A VALID WITH FIXES (cosmetic), Prop B VALID; novelty NEW. Blind reconstruction pending.
 - 2026-12-06 07:21 PT — FIFTEENTH FINAL PAPER: paper/lp-boundary (21 pp.) passed two independent paper audits (both re-reviews PASS). N218 updated (paper final).
+- 2026-12-06 07:25 PT — smooth-backward-uniqueness paper: audit 1 PASS WITH MINOR REVISIONS; Theorem L's method is classical (Lyubič; Agmon–Nirenberg) — novelty claim to be toned down; revisions after audit 2.
