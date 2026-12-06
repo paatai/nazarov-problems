@@ -39,3 +39,8 @@ blind reconstruction launched.
 
 ## Final conclusion
 All claims (1)–(5) verified (hostile audit VALID + blind reconstructions VALID), 2026-12-06 02:55 PT.
+
+## Novelty update (2026-12-06 04:40 PT)
+- Paper audit 2 found that [PRY, Theorem 3.7] already gives one direction of the equivalence (a weight for which {e^{int}} is not
+  hereditarily complete in L²(w) yields a counterexample to Nazarov's question). The paper now credits this. Open check (running): whether
+  such a weight was already known, which would make a negative answer implicit before our explicit counterexample.

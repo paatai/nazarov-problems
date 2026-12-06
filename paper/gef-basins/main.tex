@@ -59,7 +59,7 @@
 \author{Paata Ivanisvili}
 
 \subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60G15, 65G40}
-\keywords{Gaussian entire function, gradient flow, basins of attraction, saddle connection, Morse--Smale, mass transport, Palm measure, computer-assisted proof}
+\keywords{Gaussian entire function, gradient flow, saddle connection, mass transport, computer-assisted proof}
 
 \begin{abstract}
 Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg showed that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$. They asked for a proof that the mean number of basins neighbouring a typical basin equals $\frac83$, and they expected that on average $8$ basins meet at a local maximum of $U$. We prove that almost surely $U$ has no saddle--saddle connections. Consequently the descending separatrices of the saddles end at zeros and the ascending ones end at local maxima, and a mass transport argument gives the identities behind both predictions: the expected number of descending separatrices ending at the sink of the basin of the origin is $\frac83$, and the expected number of ascending separatrices ending at a typical local maximum is $8$. The separatrices do not match neighbours one to one. By a computer-assisted proof in ball arithmetic, with positive probability two distinct saddles join the same two zeros, and with positive probability both ascending separatrices of a saddle end at the same local maximum. Hence the expected number of neighbours of a typical basin is strictly smaller than $\frac83$, and the mean number of basins meeting at a typical local maximum is strictly smaller than $8$. Simulations indicate that the first deficit is about $2\cdot10^{-6}$ and the second about $0.078$.
@@ -130,7 +130,7 @@ Let $f$ be the GEF.
 \end{itemize}
 \end{thmB}
 
-Quantitatively (Theorem~\ref{thm:B}), $\E N_0\le\frac83-\P(\sup_{|z|\le3}|f-g_D|\le10^{-7})$ and $\E^0_\cM[M]\le 8-3\pi\,\P(\sup_{|z|\le3.5}|f-g_B|\le10^{-7})$, where
+Quantitatively, $\E N_0\le\frac83-\P(A_D)$ and $\E^0_\cM[M]\le 8-3\pi\,\P(A_B)$ (Theorem~\ref{thm:B}), where $A_D=\{\sup_{|z|\le3}|f-g_D|\le10^{-7}\}$, $A_B=\{\sup_{|z|\le3.5}|f-g_B|\le10^{-7}\}$ and
 \[
 g_D(z)=\Bigl(z^2-\frac{41}{20}\Bigr)e^{z^4/5},\qquad g_B(z)=z\,e^{z}.
 \]
@@ -473,7 +473,7 @@ Let $\cP$ be the set of $f\in\cG$ (Proposition~\ref{prop:global}) for which the 
 \begin{lemma}\label{lem:meas}
 There are Borel functions on $H$, respectively on $\C\times H$, which coincide at every $f\in\cP$ with:
 \begin{itemize}
-\item[(a)] the incidence measures $\mu^{SZ}_f(E)=\sum_{s\in\cS_f}\sum_{a\in\cZ_f}n(s,a)\one_E(s,a)$ and $\mu^{SM}_f(E)=\sum_{s\in\cS_f}\sum_{m\in\cM_f}n'(s,m)\one_E(s,m)$, for Borel $E\subset\C^2$;
+\item[(a)] the values on Borel sets $E\subset\C^2$ of the incidence measures $\mu^{SZ}_f=\sum_{s,a}n(s,a)\delta_{(s,a)}$ and $\mu^{SM}_f=\sum_{s,m}n'(s,m)\delta_{(s,m)}$, where $s$, $a$, $m$ run over $\cS_f$, $\cZ_f$, $\cM_f$;
 \item[(b)] $f\mapsto\#(\cK_f\cap B)$ and $f\mapsto\sum_{x\in\cK_f\cap B}\varphi(T_xf)$, for $\cK\in\{\cZ,\cS,\cM\}$, Borel $B$ and Borel $\varphi\ge0$;
 \item[(c)] for $z\notin\cZ_f\cup\Crit(f)$, the indicator of $\{(z,f):z\in\bigcup_aB_f(a)\}$, and $(z,f)\mapsto a_z(f)$ on this set;
 \item[(d)] $f\mapsto\sum_{a\in\cZ_f\cap B_1}\varphi(T_af)\Leb(B_f(a)\cap B_2)$, for Borel $B_1,B_2$ and $\varphi\ge0$.
@@ -745,7 +745,7 @@ Let $|g(z)|>e_0$. Then $f(z)\ne0$ and, with $g,g',g'',L_g=g'/g$ evaluated at $z$
 because $|f|\ge|g|-e_0$, $L_f-L_g=(h'g-g'h)/(fg)$, $f''/f-g''/g=(h''g-g''h)/(fg)$, $w=f''/f-L^2$ and $L_f^2-L_g^2=(L_f-L_g)(2L_g+L_f-L_g)$. The bounds increase when $|g|$ decreases or $|g'|,|g''|,|L_g|$ increase, so a lower bound for $|g|$ and upper bounds for $|g'|,|g''|,|L_g|$ on a set $K$ give bounds on all of $K$. By \eqref{eq:grad} and \eqref{eq:hess}, each item of (D1)--(D5) and (B1)--(B4) follows from one of the following predicates for $g$ on $K$, each including $|g|>e_0$: $\Re L_g-x-\delta_L>0$ (for $U_x>0$) and its analogues for $U_x<0$ and $\pm U_y>0$, with $U_y=-\Im L-y$; $\Re w_g+\delta_w<-1$; $|w_g|+\delta_w<1$; $|\overline{L_g}-z|-\delta_L>0$ (for $\nabla U\ne0$ and $f\ne0$); $\sigma\ip{\overline{L_g}-z}{n}-\delta_L|n|>0$ (for $\sigma\ip{\nabla U}{n}>0$); $|g'|-|z||g|-e_1-|z|e_0>0$ (for $|f'|>|z||f|$); and $|g_D|>\eps$ on $\partial D_+$, for Rouch\'e's theorem.
 
 \subsection{Ball arithmetic and coverings}
-The predicates are evaluated in midpoint--radius (ball) arithmetic \cite{Joh17} with $128$-bit midpoints. Every operation, including $\exp$, $\cos$, $\sin$ and $\pi$, returns a ball containing the exact results for all points of the input balls, and a comparison is reported true only if it holds for all of them. A set $K$ is replaced by a complex ball containing it, so a certified predicate holds at every point of $K$ and, by the enclosures, for every $f$ in the class. The sets are boxes, bisected along the longer side; segments $[a,b]$ with binary64 endpoints, written exactly as $a+t(b-a)$ with $t$ in dyadic intervals; full circles $c+re^{i\varphi}$, cut into $64$ arcs that are bisected in $\varphi$; and the grid cells of (D5) and (B4). A piece is bisected until the predicate is certified, up to a maximal depth at which a failure would be reported; none occurs. In the flux predicates the normal is formed in ball arithmetic from the binary64 vertices, for example $n=-i(w_{k+1}-w_k)$, and $n=e^{i\varphi}$ is enclosed on each arc of a circle. Every evaluation that uses the bounds for $h$ first certifies that the piece lies in $\{|z|<R-1\}$, and stops the program otherwise.
+The predicates are evaluated in midpoint--radius (ball) arithmetic \cite{Joh17} with $128$-bit midpoints: each operation, including $\exp$, $\cos$, $\sin$ and $\pi$, returns a ball containing all exact results, and a comparison is true only if it holds for all points of the balls. A set $K$ is replaced by a complex ball containing it, so a certified predicate holds on all of $K$ and, by the enclosures, for every $f$ in the class. The sets are boxes, bisected along the longer side; segments $[a,b]$ with binary64 endpoints, written exactly as $a+t(b-a)$ with $t$ in dyadic intervals; full circles $c+re^{i\varphi}$, cut into $64$ arcs that are bisected in $\varphi$; and the grid cells of (D5) and (B4). A piece is bisected until the predicate is certified, up to a maximal depth at which a failure would be reported. The normals are formed in ball arithmetic from the binary64 vertices, for example $n=-i(w_{k+1}-w_k)$, or enclosed as $n=e^{i\varphi}$ on each arc. Every evaluation that uses the bounds for $h$ first certifies that the piece lies in $\{|z|<R-1\}$, and stops the program otherwise.
 
 \subsection{Exact geometry}
 The conditions (G) and the selection of the cells in (D5) and (B4) are decided in exact rational arithmetic on the binary64 data: intersections of segments by orientation tests, including a test that consecutive collinear segments do not fold back; squared distances from $Z_0$ or $M_0$ to segments; and intersections of segments with closed cells by clipping. A cell is omitted only if its four corners lie in the open disk, hence the cell lies in its interior. A cell that meets no edge of the polygon lies in one component of its complement, so its parity is constant; it is computed at the centre by a floating-point ray-crossing test, which is exact here, because the centre has distance more than $h/2$ from every edge. The grids cover the bounding boxes of $\Pi$ and $\Pi_B$, which lie in $\{\Re z\ge d_x\}$ and $\{\Im z\ge d_y\}$, respectively.
@@ -771,42 +771,34 @@ total & & $17133$ & total & & $16527$\\
 \end{table}
 
 \subsection{Results and cross-checks}
-All checks pass; Table~\ref{tab:checks} lists the number of pieces. The two programs run in about one and two seconds. We made the following cross-checks.
+All checks pass (Table~\ref{tab:checks}), in about one and two seconds. We made the following cross-checks.
 \begin{itemize}
-\item[(a)] \emph{A second library.} All predicates of (D1)--(D5) and (B1)--(B4) were checked again with the interval arithmetic of mpmath at $80$ bits, using the same cells for (D5) and (B4), with a different treatment of the perturbation: $f,f',f''$ are enclosed directly by $g+[-\eps,\eps]^2$, $g'+[-\eps,\eps]^2$ and $g''+[-2\eps,2\eps]^2$, and $L$, $w$ are computed from these enclosures. All $17073$ and $20539$ evaluations pass.
-\item[(b)] \emph{Negative controls.} The predicates are refused in situations where they are false: wrong signs or normals on the sides and walls, the flux of the ascending instead of the descending flow, boxes containing a saddle, a maximum or a zero, a Rouch\'e circle through a zero, $\eps=5\cdot10^{-2}$, and a piece outside the disk of the Cauchy bounds. With $\eps=10^{-2}$ the condition $\Re w<-1$ on $Q_+$ still holds and is correctly accepted, while $U_y>0$ on its top side is refused.
-\item[(c)] \emph{The design programs.} The walls were obtained in floating point as integral curves of the gradient field of $U_g$ rotated by a small angle. Independent verification programs written with them ($96$-bit balls, other subdivisions, floating-point geometric tests and a polygonal approximation of the arcs) certify the same inequalities with $5095$ and $9157$ pieces. When run without the option \texttt{--load}, they regenerate the wall files bit for bit before certifying them.
-\item[(d)] \emph{An independent proof.} A separately written program certifies a double edge for all $f$ with $\sup_{|z|\le5/2}|f-g_N|\le2^{-30}$ and a bridge for all $f$ with $\sup_{|z|\le3}|f-g_M|\le2^{-30}$, where $g_N(z)=(z^2-d^2)(z^4+r^4)$ with $d=\frac{287}{200}$, $r=\frac32$, and $g_M(z)=(z-\frac3{10})((\frac{2z}5)^{12}-1)$. It uses finite Taylor expansions of $g$ with Cauchy bounds, the Krawczyk test to isolate critical points, a cone condition for the exit of the separatrices from a block around the saddle, trapping tubes whose freedom from zeros is certified by the argument principle, and, for the bridge, a flood fill of a superlevel set of $U$. With these functions in place of $g_D$ and $g_B$, the proof in Section~\ref{sec:B} gives Theorem~B again.
-\item[(e)] \emph{Robustness.} With $\eps=10^{-6}$ and $\eps=10^{-5}$ all checks pass with the same pieces, and with the grid $h=2^{-6}$ the checks of (D5) and (B4) pass as well. So Propositions~\ref{prop:D} and~\ref{prop:B} hold with $10^{-5}$ in place of $10^{-7}$.
+\item[(a)] \emph{A second library.} All predicates were checked again with the interval arithmetic of mpmath at $80$ bits, using the cells of (D5) and (B4), with a different treatment of the perturbation: $f,f',f''$ are enclosed by $g+[-\eps,\eps]^2$, $g'+[-\eps,\eps]^2$, $g''+[-2\eps,2\eps]^2$, and $L$, $w$ are computed from these enclosures. All $17073$ and $20539$ evaluations pass.
+\item[(b)] \emph{Negative controls.} The predicates are refused where they are false: wrong signs or normals on sides and walls, the ascending instead of the descending flux, boxes containing a critical point or a zero, a Rouch\'e circle through a zero, $\eps=5\cdot10^{-2}$, and a piece outside the disk of the Cauchy bounds. The one control printed as true, $\Re w<-1$ on $Q_+$ for $\eps=10^{-2}$, is a true statement.
+\item[(c)] \emph{The design programs.} The walls were computed in floating point as integral curves of slightly rotated gradient fields. The verification programs written together with them ($96$-bit balls, other subdivisions, floating-point geometric tests) certify the same inequalities ($5095$ and $9157$ pieces), and they regenerate the wall files bit for bit when run without the option \texttt{--load}.
+\item[(d)] \emph{An independent proof.} A separately written program certifies, with Krawczyk tests for the critical points, cone conditions at the saddle, trapping tubes checked by the argument principle and a flood fill of a superlevel set, a double edge for all $f$ within $2^{-30}$ of $g_N(z)=(z^2-d^2)(z^4+r^4)$, $d=\frac{287}{200}$, $r=\frac32$, on $\{|z|\le\frac52\}$, and a bridge for all $f$ within $2^{-30}$ of $g_M(z)=(z-\frac3{10})((\frac{2z}5)^{12}-1)$ on $\{|z|\le3\}$. With these results in place of Propositions~\ref{prop:D} and~\ref{prop:B}, Section~\ref{sec:B} proves Theorem~B again.
+\item[(e)] \emph{Robustness.} All checks pass with the same pieces for $\eps=10^{-6}$ and $\eps=10^{-5}$, and also with the grid $h=2^{-6}$. So Propositions~\ref{prop:D} and~\ref{prop:B} hold with $10^{-5}$ in place of $10^{-7}$.
 \end{itemize}
 
 \subsection{Reproducibility}
-The programs and the wall files accompany the source of this paper, in the directory \texttt{code} with the subdirectories \texttt{walls} (the binary64 vertices of $W_+$, $W_1$, $W_2$, one per line, written so that they are read back exactly), \texttt{cert\_main} (the proof above and the checks (a), (b), (e)), \texttt{cert\_design} (check (c)), \texttt{cert\_other} (check (d)) and \texttt{figure} (the floating-point script for Figure~\ref{fig:configs}). They were run with Python~3.12.3, python-flint~0.9.0 (the interface to the ball arithmetic of Arb \cite{Joh17}), mpmath~1.3.0 and NumPy~2.5.5; the wall generator of (c) also uses SciPy~1.18.1. Table~\ref{tab:repro} lists the commands, with the files that contain their printed output and the running times. The program \texttt{ivcheck.py} reads the list of cells written by \texttt{cert\_D.py} or \texttt{cert\_B.py}, which must be run first. Except for the negative controls, every run ends with a line stating that all checks passed.
+The programs accompany the source of this paper in the directory \texttt{code}: \texttt{walls} contains the wall vertices (binary64 numbers, written so that they are read back exactly), \texttt{cert\_main} the proof above and the checks (a), (b), (e), \texttt{cert\_design} check (c), \texttt{cert\_other} check (d), and \texttt{figure} the floating-point script for Figure~\ref{fig:configs}. We used Python~3.12.3, python-flint~0.9.0 (an interface to the ball arithmetic of Arb \cite{Joh17}), mpmath~1.3.0 and NumPy~2.5.5; the wall generator of (c) also uses SciPy~1.18.1. Table~\ref{tab:repro} lists the commands. The printed output of \texttt{name.py} is stored in \texttt{name\_output.txt}, except for the negative controls (\texttt{negative\_controls\_output.txt}) and the robustness runs (\texttt{robustness\_output.txt}); every run except the negative controls ends by stating that all checks passed. The program \texttt{ivcheck.py} reads the cells written by \texttt{cert\_D.py} or \texttt{cert\_B.py}, which must be run first.
 
 \begin{table}[t]
 \small
-\begin{tabular}{@{}llr@{}}
+\begin{tabular}{@{}lll@{}}
 \toprule
-command & printed output in & time\\
+directory & commands & times\\
 \midrule
-\multicolumn{3}{@{}l}{in \texttt{code/cert\_main}:}\\
-\texttt{python3 cert\_D.py} & \texttt{cert\_D\_output.txt} & 1.1 s\\
-\texttt{python3 cert\_B.py} & \texttt{cert\_B\_output.txt} & 1.8 s\\
-\texttt{python3 ivcheck.py D} & \texttt{ivcheck\_D\_output.txt} & 3.6 s\\
-\texttt{python3 ivcheck.py B} & \texttt{ivcheck\_B\_output.txt} & 2.5 s\\
-\texttt{python3 negctl.py}; \texttt{python3 negctl\_iv.py} & \texttt{negative\_controls\_output.txt} & 0.6 s\\
-\texttt{python3 cert\_D.py 1e-5}, and the other robustness runs & \texttt{robustness\_output.txt} & 6 s\\
-\multicolumn{3}{@{}l}{in \texttt{code/cert\_design}:}\\
-\texttt{python3 verify\_D.py --load} & \texttt{verify\_D\_output.txt} & 5.9 s\\
-\texttt{python3 verify\_B.py --load} & \texttt{verify\_B\_output.txt} & 29 s\\
-\multicolumn{3}{@{}l}{in \texttt{code/cert\_other}:}\\
-\texttt{python3 test\_core.py} & \texttt{test\_core\_output.txt} & 0.2 s\\
-\texttt{python3 cert\_N.py} & \texttt{cert\_N\_output.txt} & 0.4 s\\
-\texttt{python3 cert\_M.py 0.02 0.1} & \texttt{cert\_M\_output.txt} & 2 s\\
+\texttt{cert\_main} & \texttt{python3 cert\_D.py}; \texttt{python3 cert\_B.py} & 1.1 s; 1.8 s\\
+ & \texttt{python3 ivcheck.py D}; \texttt{python3 ivcheck.py B} & 3.6 s; 2.5 s\\
+ & \texttt{python3 negctl.py}; \texttt{python3 negctl\_iv.py} & 0.3 s; 0.3 s\\
+ & \texttt{python3 cert\_D.py} $\eps$ $h$; \texttt{python3 cert\_B.py} $\eps$ $h$ & about 1 s each\\
+\texttt{cert\_design} & \texttt{python3 verify\_D.py --load}; \texttt{python3 verify\_B.py --load} & 5.9 s; 29 s\\
+\texttt{cert\_other} & \texttt{python3 test\_core.py}; \texttt{python3 cert\_N.py}; \texttt{python3 cert\_M.py 0.02 0.1} & 0.2 s; 0.4 s; 2 s\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Reproducing the computations. The robustness runs are \texttt{cert\_D.py} and \texttt{cert\_B.py} with the arguments \texttt{1e-6}, \texttt{1e-5} and \texttt{1e-7 0.015625}; the first argument is $\eps$ and the second is $h$.}
+\caption{Commands, run in the subdirectories of \texttt{code}, and running times. The robustness runs use $(\eps,h)=(10^{-6},2^{-7})$, $(10^{-5},2^{-7})$ and $(10^{-7},2^{-6})$, entered as \texttt{1e-6}, \texttt{1e-5} and \texttt{1e-7 0.015625}; the default is $(10^{-7},2^{-7})$.}
 \label{tab:repro}
 \end{table}
 
@@ -845,16 +837,16 @@ Theorem~B follows from Theorem~\ref{thm:B}. For every $z$, $N_z(f)=N_0(T_zf)$ an
 \end{proof}
 
 \begin{remark}
-The inequality $M\le\deg-1$ at a bridge depends on a third ascending separatrix at its maximum (Lemma~\ref{lem:bridge}(ii)), which comes from outside the certified region: without it the two sectors at $m$ would lie in the two different basins $B(a_{\rm in})$ and $B(a_{\rm out})$. For $g_B$ itself there is no third separatrix. Its only critical points are $s^*=\frac{1-\sqrt5}2$ and $m^*=\frac{1+\sqrt5}2$, so $\deg(m^*)=2$, and outside the loop formed by the ascending separatrices of $s^*$ the descending flow escapes to infinity; so $g_B\notin\cP_0$. Lemma~\ref{lem:bridge}(ii) uses the existence of other saddles (Lemma~\ref{lem:S0}), which holds for almost every $f$, in particular for almost every $f\in\cF_B$. Double edges do not lower $M$: the maximum between the two saddles of a double edge lies on the boundary of both basins.
+The inequality $M\le\deg-1$ at a bridge uses a third ascending separatrix at its maximum (Lemma~\ref{lem:bridge}(ii)), which comes from outside the certified region; without it the two sectors at $m$ would lie in the different basins $B(a_{\rm in})$ and $B(a_{\rm out})$. For $g_B$ itself there is none: its only critical points are $\frac{1\pm\sqrt5}2$, so the maximum has degree $2$, and outside the loop the descending flow escapes to infinity, so $g_B\notin\cP_0$. Lemma~\ref{lem:bridge}(ii) uses the existence of other saddles (Lemma~\ref{lem:S0}), which holds for almost every $f\in\cF_B$.
 \end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
 
 The results of this section are numerical evidence, not proofs, and nothing else in the paper depends on them.
 
-\emph{Method.} We used $8000$ independent samples, in two runs of $4000$, of the GEF with the coefficients $\xi_0,\dots,\xi_{870}$; the omitted terms are below $e^{-52}$ times the largest term on $\{|z|\le22.6\}$. For each Gaussian integer $w$ in the region, $36$ Taylor coefficients of $T_wf$ were computed from $64$ values on the circle $|z|=1.5$ by the discrete Fourier transform, and $U(w+z)$ was evaluated from the expansion at the nearest lattice point. Zeros were found from companion matrices and critical points by Newton's method from $36$ starting points per unit cell; in every cell the winding number of $f$ was checked against the number of zeros and that of $F=f'-\bar zf$ against the number of saddles minus the number of maxima. Separatrices were integrated with an adaptive Dormand--Prince $5(4)$ method in arc length (local error $10^{-10}$) until they entered a capture disk, around a zero or a maximum, on whose boundary the flow had been checked to point inward. Points were computed in $\{|z|\le20.25\}$, separatrices were traced from all saddles in $\{|s|<18.5\}$, and Palm statistics use the points in $\{|z|<12\}$. Errors are one standard deviation, estimated from the variation between samples; intervals for rare events are exact Poisson $95\%$ intervals.
+\emph{Method.} We used $8000$ independent samples of the GEF, in two runs of $4000$, with the coefficients $\xi_0,\dots,\xi_{870}$. Around each Gaussian integer $w$, $36$ Taylor coefficients of $T_wf$ were computed from $64$ values on the circle $|z|=1.5$ by the discrete Fourier transform. Critical points were found by Newton's method, and in every unit cell the winding number of $F=f'-\bar zf$ was checked against the number of saddles minus the number of maxima, and that of $f$ against the number of zeros. Separatrices were integrated with an adaptive Dormand--Prince $5(4)$ method (local error $10^{-10}$) until they entered a disk around a zero or a maximum on whose boundary the flow had been checked to point inward. Separatrices were traced from all saddles in $\{|s|<18.5\}$, and Palm statistics use the points in $\{|z|<12\}$. Errors are one standard deviation, from the variation between samples; intervals for rare events are exact Poisson $95\%$ intervals.
 
-\emph{Validation.} The expansions agree with $60$-digit evaluations to relative error $1.7\cdot10^{-13}$, and the index check holds in every cell. By the weighted Rice formula and \eqref{eq:detDF}, $\det\Hess U$ at a typical critical point has the density $\frac35\cdot8|x|/(3-x)^3$ on $(-\infty,1)$; the sample of $1{,}919{,}769$ critical points fits it with $\chi^2=53.6$ on $59$ degrees of freedom, and the fraction of maxima is $0.19998$, against $\frac15$. The mean area of $23$ basins, obtained by assigning the points of a grid of mesh $0.04$ to their sinks, is $3.1408$ and $3.1400$ in two samples. Separatrix endpoints did not change when the tolerances were tightened.
+\emph{Validation.} The expansions agree with $60$-digit evaluations to relative error $1.7\cdot10^{-13}$. By the weighted Rice formula and \eqref{eq:detDF}, $\det\Hess U$ at a typical critical point has the density $\frac35\cdot8|x|/(3-x)^3$ on $(-\infty,1)$; $1{,}919{,}769$ critical points fit it with $\chi^2=53.6$ on $59$ degrees of freedom, and the fraction of maxima is $0.19998$, against $\frac15$. Assigning the points of a grid of mesh $0.04$ to their sinks gave mean basin areas $3.1408$ and $3.1400$ in two samples.
 
 \begin{table}[t]
 \small
@@ -862,9 +854,9 @@ The results of this section are numerical evidence, not proofs, and nothing else
 \toprule
 quantity & estimate & exact value\\
 \midrule
-intensities of zeros, saddles, maxima & $0.31832(5)$, $0.42438(11)$, $0.10608(10)$ & $0.31831$, $0.42441$, $0.10610$\\
+intensities of zeros, saddles, maxima & $0.31832(5)$, $0.42438(11)$, $0.10608(10)$ & $\frac1\pi$, $\frac4{3\pi}$, $\frac1{3\pi}$\\
 $\E S(a_0)$, $\E^0_\cM[\deg]$ & $2.6668(6)$, $8.0003(54)$ & $\frac83$, $8$\\
-$\E^0_\cM[M]$ & $7.9226(51)$; $7.9223(5)$ with control variate $\deg$ & $<8$\\
+$\E^0_\cM[M]$ & $7.9226(51)$; with control variate $\deg$: $7.9223(5)$ & $<8$\\
 $\P^0_\cM(M<\deg)$ & $0.0675(4)$ & \\
 bridges per saddle; zeros with $S(a)=1$ per zero & $0.01946(12)$; $0.02536(15)$ & \\
 double edges per saddle & $8.0\cdot10^{-7}$ ($2$ in $2{,}506{,}802$; $95\%$: $0.97$--$29\cdot10^{-7}$) & $>0$\\
@@ -876,7 +868,7 @@ loop saddles per saddle & $0$ in $2{,}506{,}802$ ($95\%$ bound $1.2\cdot10^{-6}$
 \label{tab:mc}
 \end{table}
 
-\emph{Results.} Table~\ref{tab:mc} confirms (A2) and (A3) to three or four digits. The two double edges found have the same shape: two saddles and a maximum of degree $2$ between them are nearly collinear and nearly degenerate ($|\det\Hess U|\le0.023$ at all three), close to a cusp. Each double edge lowers $N$ by one at both of its zeros, so these counts suggest $\frac83-\E N_0\approx2.1\cdot10^{-6}$ ($95\%$: $0.26$--$7.7\cdot10^{-6}$), far below the statistical error of a direct estimate of $\E N_0$; indeed $N(a)=S(a)$ at all but one of the $1{,}152{,}023$ zeros in the windows. The function $(z^2-1)\exp(0.51z^2+0.58z^4+0.23z^6)$ has a double edge, formed by the saddles $\pm0.2393\,i$ and the zeros $\pm1$, which survived $20$ random perturbations of size $10^{-4}$ but none of $20$ of size $3\cdot10^{-3}$. Bridges, in contrast, are common, and they account for the deficit of $M$: $\deg(m)-M(m)$ equalled the number of bridges at $m$ at all $12{,}938$ maxima tested, and $\E^0_\cM[\deg-M]=0.0777(5)$ agrees with $(\lambda_S/\lambda_M)\cdot0.01946=0.0778$. In $926$ of $950$ bridges examined ($97.5\%$), the zero enclosed by the two ascending separatrices satisfies $S(a)=1$. No maximum of degree $1$ was found among $383{,}906$ maxima.
+\emph{Results.} Table~\ref{tab:mc} agrees with (A2) and (A3) to three or four digits. The two double edges found have the same shape: two saddles and a maximum of degree $2$ between them are nearly collinear and nearly degenerate ($|\det\Hess U|\le0.023$ at all three), close to a cusp. Each double edge lowers $N$ by one at both of its zeros, so these counts suggest $\frac83-\E N_0\approx2.1\cdot10^{-6}$ ($95\%$: $0.26$--$7.7\cdot10^{-6}$), far below the statistical error of a direct estimate of $\E N_0$; indeed $N(a)=S(a)$ at all but one of the $1{,}152{,}023$ zeros in the windows. The function $(z^2-1)\exp(0.51z^2+0.58z^4+0.23z^6)$ has a double edge, formed by the saddles $\pm0.2393\,i$ and the zeros $\pm1$, which survived $20$ random perturbations of size $10^{-4}$ but none of $20$ of size $3\cdot10^{-3}$. Bridges, in contrast, are common, and they account for the deficit of $M$: $\deg(m)-M(m)$ equalled the number of bridges at $m$ at all $12{,}938$ maxima tested, and $\E^0_\cM[\deg-M]=0.0777(5)$ agrees with $(\lambda_S/\lambda_M)\cdot0.01946=0.0778$. In $926$ of $950$ bridges examined ($97.5\%$), the zero enclosed by the two ascending separatrices satisfies $S(a)=1$. No maximum of degree $1$ was found among $383{,}906$ maxima.
 
 \emph{Tails.} At all zeros $N\le6$, and $\P(N=n)$ for $n=1,\dots,6$ was $0.02536$, $0.38438$, $0.49134$, $0.09594$, $0.00296$ and $1.7(4)\cdot10^{-5}$. The values of $\log\P(N=n)$ for $n=4,5,6$ are $-2.34$, $-5.82$, $-10.96$, with second difference $-1.7(2)$, which suggests decay faster than exponential, roughly Gaussian in $n$. The tail of $M$ is much heavier: $\P(M>10)=0.1885(7)$, $\P(M>15)=0.0170(2)$ and $\P(M>20)=7.1(4)\cdot10^{-4}$, and the ratio $\P(M>m+1)/\P(M>m)$ decreases slowly, from $0.56$ to $0.49$ for $m=15,\dots,20$. The largest observed values were $M=26$ and $\deg=31$.
 
@@ -903,13 +895,13 @@ If a local maximum $m$ has $\deg(m)=1$, the saddle $s$ of its unique ascending s
 In the simulations of Section~\ref{sec:numerics} no loop saddle and no maximum of degree $1$ occurred. On the other hand, along $167$ of $168$ descending separatrices traced in six further samples, $W_s<U(s)$ held everywhere, so Lemma~\ref{lem:maxmod} alone does not explain the absence of loops.
 
 \subsection{The deficits}
-The bounds of Theorem~\ref{thm:B} are positive but extremely small, while the simulations suggest $\frac83-\E N_0\approx2\cdot10^{-6}$ and $8-\E^0_\cM[M]\approx0.078$. It would be interesting to obtain lower bounds of the right order. The simulations also suggest the following.
+The bounds of Theorem~\ref{thm:B} are extremely small, while the simulations suggest $\frac83-\E N_0\approx2\cdot10^{-6}$ and $8-\E^0_\cM[M]\approx0.078$. Lower bounds of the right order would be interesting.
 
 \begin{question}
-Is $\deg(m)-M(m)$ almost surely equal to the number of bridges at $m$? If so, $8-\E^0_\cM[M]=4p$, where $p$ is the Palm probability that a typical saddle is a bridge.
+Is $\deg(m)-M(m)$ almost surely equal to the number of bridges at $m$?
 \end{question}
 
-The second statement follows from the first by the mass transport principle, as in the proof of (A2), since $\lambda_S/\lambda_M=4$.
+If so, the mass transport principle gives $8-\E^0_\cM[M]=4p$, where $p$ is the probability that a typical saddle is a bridge.
 
 \subsection{Tails}
 Question~12.4 of \cite{NSV07} remains open. Every saddle $s$ with $n(s,a_0)\ge1$ lies in the closure of $B(a_0)$, which contains $0$, so $N_0\le S_0\le2\#(\cS_f\cap\bar D(0,\diam B(a_0)))$. Hence, for $\rho\ge1$,
@@ -925,7 +917,6 @@ Theorem~B answers a part of \cite[Question~12.5]{NSV07}: loops and $2$-edge cuts
 This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{HKPV09}
-\small
 
 \bibitem[Abr22]{Abr22}
 L.~D. Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J. Fourier Anal. Appl. \textbf{28} (2022), no.~6, Paper No.~88.

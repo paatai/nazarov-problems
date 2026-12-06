@@ -296,3 +296,103 @@ The scripts are in `/tmp/audit1/`: `indep_sn.py`, `lemma_consts.py`, `vn_table.p
 | Monte Carlo table vs. `code_A/mc_run.log` | 8 rows, plus the $20n\times40n$ row | all match after rounding; error bars $\widehat{\rm Var}\sqrt{2/(M-1)}$ reproduce | ✓ |
 
 I did not recompute the table entries for $n=320$, $640$ and $1280$. They are consistent with the computed trend and with the limit 0.1937.
+
+---
+
+## Re-review of revised version
+
+### VERDICT: PASS
+
+**Revised files.**
+- `main.tex`: sha256 `1b1fcfadb248b8a6…`, 64 801 bytes, mtime 2026-12-06 11:11 UTC.
+- `REVISIONS.md`, and the 14 files in `code/`.
+
+`AUDIT_paper_2.md` was not read. No git write command was run; only `git status`, `log`, `show`, `ls-files` and `check-ignore`.
+
+**Summary.**
+- All nine required revisions, and the optional item 10, are addressed correctly.
+- No new error was found in the changed passages. The proofs are unchanged apart from rewording.
+- Every number in the revised §8 matches the archived outputs in `code/`. Those I re-computed with my own code also match.
+- Three archived scripts were re-run on a copy, and each reproduces its archived output exactly.
+- A temporary copy compiles to 12 pages with no warnings.
+- One packaging point remains: `code/mc_run.log` is git-ignored, and commit `ef14cfe` (11:33 UTC) left it out. It concerns the repository, not the paper text, and does not affect the verdict.
+
+**Incident during this re-review.** A compile command meant for a copy in `/tmp` ran in `paper/nodal-variance/` instead. `rsync` is not installed, so the `&&` chain stopped before its `cd`, and the commands after it ran in the repository directory.
+- They deleted and rebuilt `main.pdf` in place and wrote six build files: `main.aux`, `main.fdb_latexmk`, `main.fls`, `main.log`, `main.out` and `latexmk_stdout.txt`. I deleted those six files again.
+- `main.pdf` is now my rebuild of the unchanged revised `main.tex`. It has 12 pages, and once the CreationDate, ModDate and trailer `/ID` fields are masked it is byte-identical to a clean build in `/tmp`. Commit `ef14cfe` (11:33 UTC, not made by me) contains this rebuilt file (sha256 `04e2fbe69c5615b7…`).
+- The author's own build of the revised version was never committed, and no copy survives outside the other auditor's directories, which I did not open. It therefore could not be restored byte for byte. Its content should be identical; rebuild if the original timestamps matter.
+- Nothing else was touched; `code/` still has its 11:09 mtime.
+
+### Item-by-item check of my revisions
+
+| # | Requested change | Revised text | Status |
+|---|---|---|---|
+| 1 | Overstated "limit of the method" | §1.4: the majorant $V(n)\ge cn^{7/2}$, so "the chain of estimates used here … cannot give an exponent below $\frac72$"; the same is expected for every bound that discards the signs of the kernel, "but we have not proved this". Remark 8.1 adds: "This concerns the majorants only: a lower bound of order $n^{7/2}$ for the first quantity in the chain … would require a lower bound for the density of pairs of pivotal critical points." | ✓ |
+| 2 | BMM25/BMM24 sentence | $\operatorname{Var}N(R)=\sigma^2R^d+o(R^d)$ with $\sigma^2\ge0$ [BMM25, Theorem 3], positivity known only for a restricted class; a CLT with volume-order normalization when the moving-average kernel decays with exponent $>9d$ [BMM24]. Checked against the sources: BMM25 Theorem 3 assumes $K\in L^1$. BMM24 Assumption 1.1(3) is $\max_{\lvert\alpha\rvert\le2}\lvert\partial^\alpha q(x)\rvert\le c\lvert x\rvert^{-\beta}$ with $\beta>9d$, for $f=q*W$, and their Theorem 1.2 is the CLT. | ✓ |
+| 3 | Abstract vs. §1.1 | "the number of nodal lines (connected components of the zero set) …; the number of nodal domains is $N(f_n)+1$". | ✓ |
+| 4 | Framing of the quotation | "We quote an excerpt (its third to sixth sentences, arXiv version), with displayed formulas set inline and citation labels adapted". Re-counted in the source: the excerpt is sentences 3–6. | ✓ |
+| 5 | Plane-wave minimum | "$2.643\cdot10^{-6}$ on $[1,5]$ (attained at $\rho=1$)", and for large $n$ "tends to $s_\infty(1)\approx2.643\cdot10^{-6}$". The exact value is $s_\infty(1)=2.6425138\cdot10^{-6}$. | ✓ |
+| 6 | $V(5)/5^{7/2}$; optional $V(7)/7^4$ | 1.070; 0.263. | ✓ |
+| 7 | Provenance of the "independent" numerics | §8 names the script behind each number. All scripts are in `code/` with their outputs and seeds; see "Provenance" below. | ✓ (see the packaging note) |
+| 8 | `Cov` notation | A convention is stated at line 109: $\operatorname{Cov}U$ and $\operatorname{Cov}(U,V)$. Proposition 5.2 now says "$\Sigma_t$ … is the covariance matrix of the six-dimensional vector". Every other use (F1, (2.1), Lemma 6.1(a), Lemma 6.4) follows the convention. | ✓ |
+| 9 | `\texorpdfstring` | The §3 title is fixed, and the hyperref warnings are gone. | ✓ |
+| 10 | Optional: Remark 3.7 | Uses the band-move argument as suggested; it is correct. | ✓ |
+
+**Provenance (item 7).**
+- These files are byte-identical to the originals in `targets/nodal-variance/code_A/`: `nondeg_mp.py`, `v_small.py`, `legendre_tools.py`, `mc_variance.py`, their outputs, and `mc_run.log`. The one exception is a docstring wording change in `nondeg_mp.py`, which `REVISIONS.md` declares.
+- `v_quadrature.py` takes $s_n$ from `nondeg_checks.py`, which has its own recurrences and determinant, and uses nothing from `legendre_tools.py`. "Independently written" is therefore accurate. Its largest relative difference from `nondeg_mp.py`/`v_small.py` is $4.0\cdot10^{-5}$ (at $n=5$), within the stated $10^{-4}$.
+- `mc_domains.py` (union-find across the seam) and `mc_variance.py` (sparse connected components) are different implementations. `mc_domains_output.txt` matches the scratch results I found in round 1 (same variances and error bars).
+- **Packaging note (non-blocking).** `code/mc_run.log`, the raw output behind the main Monte Carlo table, matches the pattern `*.log` in the repository's `.gitignore`, as `git check-ignore` confirms. Commit `ef14cfe` added the other 13 files of `code/` but not this one, although §8 says the outputs are in `code/`. Force-add it with `git add -f`, or rename it (e.g. to `mc_run_output.txt`) and update `mc_run_commands.txt`.
+
+### Numbers in the revised §8
+
+| Claim in the paper | Archived output | Independent check (auditor #1) | |
+|---|---|---|---|
+| $\min s_n/\min(\rho,1)^{10}$ on $[0.0441,3]$, at $\rho=1$: $8.10\cdot10^{-7}$ ($n=3$), $2.38\cdot10^{-6}$ ($n=10$) | $8.1035\cdot10^{-7}$, $2.3795\cdot10^{-6}$; at $\rho=1$ for all 34 tested $n$ | $s_3(1)=8.103486\cdot10^{-7}$, $s_{10}(1)=2.379525\cdot10^{-6}$ | ✓ |
+| $\min s_n$ on $[3,\pi\nu/2]$, at $\rho=3$: 0.0102, 0.0212, ≈0.0227 | 0.01024, 0.02125, 0.02266 ($n=800$) | 0.010237, 0.021247, 0.022664 | ✓ |
+| $\min s_n/(c_1\rho^{10})\approx17.5$ on $[10^{-4},\rho_1]$ | 17.494 ($n=3$, $\rho=\rho_1$) | 17.4935 | ✓ |
+| Lemma 6.2: ≈2.72; Lemma 6.6: $\max\rho\beta\approx5.0$ | 2.7187; 5.0 | round 1: 2.7187; 5.000 | ✓ |
+| Plane wave: $2.643\cdot10^{-6}$, 0.136, 0.213, 0.237 | $2.6425\cdot10^{-6}$, 0.13605, 0.21277, 0.23694 | round 1: $2.6425\cdot10^{-6}$, 0.1361, 0.2128, 0.2369 | ✓ |
+| Table of $V(n)/n^{7/2}$ (10 values); $V(3)\approx116$ | `v_quadrature_output.txt` | round 1 ($n\le160$): same to the printed digits | ✓ |
+| $V(n)/n^4=0.748$, 0.343, 0.263, 0.213, 0.178 | 0.74785, 0.34274, 0.26346, 0.21266, 0.17787 | round 1: agrees | ✓ |
+| Independent Monte Carlo: $0.115\pm0.004$, $0.124\pm0.006$, $0.137\pm0.011$ | $0.1147\pm0.0036$, $0.1240\pm0.0055$, $0.1374\pm0.0112$ | — | ✓ |
+| §1.4: $\operatorname{Var}N/n^2$ "roughly between 0.11 and 0.14" | table: 0.115–0.131; independent runs: 0.115–0.137 | — | ✓ |
+
+**Correction to my round-1 table (§6).** Three entries in my auditor column were grid values near $\rho=1$, not exact minima: $8.11\cdot10^{-7}$ ($n=3$), $2.382\cdot10^{-6}$ ($n=10$) and $2.645\cdot10^{-6}$ ($n=800$). The exact minima, all attained at $\rho=1$, are $8.1035\cdot10^{-7}$, $2.3795\cdot10^{-6}$ and $2.6425\cdot10^{-6}$. The original paper's "$8.11\cdot10^{-7}$" was therefore also a small misprint, and the revised "$8.10\cdot10^{-7}$" is correct.
+
+### Re-runs of archived scripts
+
+All runs used a copy of `code/` in `/tmp`.
+
+| Script | Run time | Result |
+|---|---|---|
+| `v_quadrature.py` (also exercises $s_n$ from `nondeg_checks.py`) | 37 s | identical to `v_quadrature_output.txt` (15 lines) |
+| `mc_domains.py 20 2000 11` | 61 s | identical to line 1 of `mc_domains_output.txt` |
+| `nondeg_checks.py` | 2 min 21 s | identical to `nondeg_checks_output.txt` (51 lines) |
+
+### New-error check
+
+I compared the revised `main.tex` with the version audited in round 1 (word diff). I re-checked every changed passage, including those made in response to the second report.
+- **Proofs.** They are unchanged apart from rewording, and each reworded statement still matches its proof.
+- **Lemma 6.6, "non-empty only for $n\ge25$".** $40\le\pi\nu/2$ holds iff $n(n+1)\ge6400/\pi^2\approx648.5$, i.e. iff $n\ge25$. ✓
+- **New citation.** §1.3 and Proposition 4.3 now also cite [GMPPS25, Corollary 2.19], on Betti numbers of nodal sets of random spherical harmonics. I verified this corollary in round 1. ✓
+- **Removed Remark 8.2.** It was merged into §1.4. No reference to it dangles: the log has no undefined references, and both `Remark~\ref` calls point to `rem:limit`. ✓
+- **§8 grid description.** It matches `nondeg_checks.py`: 400 log-spaced points on $[0.0441,3]$; on $[3,\pi\nu/2]$ more than $5L$ intervals, where $L=\pi\nu/2-3$ is the length of that interval, so the mesh is below 0.2; at least 40 digits; golden-section refinement. ✓
+- **Transposed Monte Carlo table.** Its values are unchanged and agree with `mc_run.log`. ✓
+- **Writing rules.** The author is "Paata Ivanisvili" only, in both `\author` and `pdfauthor`. The only company names are in "This work was done with Grok Bot and Cursor agents." ✓
+
+No new error was found.
+
+**Optional nits (not required).**
+- §1.4: "To go further one has to exploit cancellations in this kernel" is slightly stronger than the preceding "we have not proved this". "One would have to" would match it.
+- §8 says the script "substitutes $\theta=u^3$ near the endpoints". In fact `v_quadrature.py` folds the integral onto $[0,\pi/2]$ using $\theta\mapsto\pi-\theta$ (valid by Lemma 6.1(c)) and substitutes only near $\theta=0$. The two are equivalent, but the wording could say so.
+
+### Compilation
+
+- `main.tex` was copied alone to `/tmp/audit1_rr/compile/nodal-variance/` and built with `latexmk -pdf`: 3 passes, success, **12 pages**.
+- There are no warnings of any kind (the two round-1 hyperref warnings are gone), no undefined references or citations, and no overfull or underfull boxes.
+- PDF metadata: the paper's title, author "Paata Ivanisvili", and empty creator and producer fields.
+
+### Final verdict: PASS
+
+All required revisions are made correctly, no new error was introduced, the archived scripts reproduce the reported numbers, and the paper compiles cleanly. To complete the code archive in the repository, `code/mc_run.log` still has to be committed (see the packaging note).

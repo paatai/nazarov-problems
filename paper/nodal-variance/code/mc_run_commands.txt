@@ -1,4 +1,4 @@
-Commands that produced the nine lines of mc_run.log, in order.
+Commands that produced the nine lines of mc_run_output.txt, in order.
 Arguments: n, number of samples M, seed, and optionally res (default 12); the grid is (res*n) x (2*res*n).
 
 python3 mc_variance.py 10 4000 7

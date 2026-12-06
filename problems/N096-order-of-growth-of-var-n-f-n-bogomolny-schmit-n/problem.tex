@@ -93,7 +93,20 @@ whether a CLT holds in this case.''
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (upper bound).
+
+\begin{quote}
+\textbf{Theorem.} For the number $N(f_n)$ of nodal domains of the random spherical harmonic of degree $n$,
+$\operatorname{Var}N(f_n)\le Cn^{7/2}$ for all $n$ (with a non-effective constant $C$), improving the bound $n^{4-2/15}$ of Nazarov--Sodin.
+\end{quote}
+The proof is a spherical adaptation of the method of Beliaev--McAuley--Muirhead (planar $R^{7/2}$): an exact variance identity along the
+Gaussian (Ornstein--Uhlenbeck) interpolation for the bounded-variation function $N$ on coefficient space, a pivotal-jump bound, two-point
+Kac--Rice estimates (with a non-degeneracy condition proved for large $n$ by compactness), and the decay of Legendre correlations. The
+conjectured order is $n^2$ (Monte Carlo: $\operatorname{Var}N/n^2\approx0.12$--$0.13$ for $n\le160$; numerical evidence only). Lower bounds
+remain open.
+
+Audit record: \texttt{targets/nodal-variance/AUDIT.md}. Paper: P.~Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of
+nodal domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}

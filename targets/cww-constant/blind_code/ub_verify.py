@@ -204,6 +204,9 @@ def check_Q(nx0=200, nt0=8):
             m = 0.5 * (xa + xb); stack += [(xa, m, ta, tb), (m, xb, ta, tb)]
         else:
             m = 0.5 * (ta + tb); stack += [(xa, xb, ta, m), (xa, xb, m, tb)]
+        if n % 1000000 == 0:
+            print(f"    ... Q: {n} boxes, stack {len(stack)}, last x=[{xa:.6f},{xb:.6f}] t=[{ta:.6f},{tb:.6f}] "
+                  f"Q={q}, {time.time()-t0:.0f}s", flush=True)
     print(f"  QS  Q<0 on cover x [0,{TAU0}]: OK ({n} boxes, {time.time()-t0:.0f}s)", flush=True)
 
 
