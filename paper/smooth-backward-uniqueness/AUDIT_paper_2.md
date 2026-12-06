@@ -423,3 +423,94 @@ Scripts and outputs: `/tmp/sbu-audit2-6a79/numerics2.py`, `numA.txt`, `numB.txt`
 
 - **Required:** R1, the case M = 0 in Lemma 5.1 (lines 480, 484 and 518).
 - **Optional:** O1, a footnote on NZ's "for all k" (lines 59–61 and 182); O2, the citation for the Boltzmann reductions (line 64); O3, the Pazy publisher (lines 660–661).
+
+## Re-review of the revision
+
+**Files re-reviewed:** `main.tex` (677 lines, md5 `0889e701ab1c2731b65bf4085c5af603`) and `main.pdf` (16 pages, md5 `65124772bad531376d4419b53af88080`). Both checksums match `REVISIONS.md`. In this section, line numbers refer to the revised `main.tex`. I located the changes from `REVISIONS.md` and from a word-by-word comparison with my saved copy of the audited version, and I read every changed passage. I did not read the other audit report.
+
+### Final verdict: PASS
+
+All four items of my report are resolved correctly. The other changed passages are correct, the new credits and locators match the cited sources, the new bibliographic data are right, and the paper compiles cleanly. I found no new errors and request no further revisions.
+
+### My items
+
+- **R1 (Lemma 5.1): resolved.** Line 484 now chooses R₀ with |F_ε| ≤ M + η on Σ ∩ {|z| ≥ R₀}. Such an R₀ exists for every η > 0, including when M = 0, because F_ε → 0 at infinity in Σ.
+  - The maximum principle on Σ ∩ {|z| < R}, for R ≥ R₀, gives |F_ε| ≤ M + η there, and hence on all of Σ.
+  - The resulting bound does not involve R₀, so letting η → 0 and then ε → 0 is legitimate.
+  - The statement (line 480) still allows M ≥ 0. So Step 4 of the proof of Theorem L (lines 518–522) is now covered; there M = δ⁻¹‖f‖_{L¹} vanishes when f = ψ′Ae = 0.
+- **O1 (footnote to line 182): resolved.** The footnote does four things:
+  - it quotes NZ's "for all k";
+  - it notes that the case k = 0 would also require 𝒢 to be bounded;
+  - it says that the constants of NZ Theorem 1.3 depend only on sup‖D^j𝒢‖ for 1 ≤ j ≤ k+1 (NZ TeX line 493);
+  - it replaces 𝒢 by 𝒢∘π_R, where π_R(z) = h(‖z‖)z/‖z‖, with h(r) = r for r ≤ R, 0 ≤ h′ ≤ 1, and h constant for large r.
+
+  I checked its claims:
+  - Dπ_R(z) is self-adjoint. Writing r = ‖z‖, it has eigenvalue h′(r) in the radial direction and h(r)/r on the orthogonal complement. Since h(r) ≤ r, its norm is at most 1.
+  - Because h is constant for large r, π_R has bounded derivatives of all orders.
+  - So 𝒢∘π_R vanishes at 0, satisfies ‖D(𝒢∘π_R)‖ ≤ 1/4, and has bounded higher derivatives.
+  - 𝒢∘π_R is bounded, because π_R has bounded range and 𝒢 is Lipschitz.
+  - 𝒢∘π_R agrees with 𝒢 on the ball of radius R ≥ ‖x‖_{L^∞}.
+- **O2 (line 64): resolved.** The reductions are now credited to [PZ, Z1]. The new entry [Z1] (line 672) agrees with NZ's own entry for this work (NZ TeX line 2107) and with the online records. Those records give arXiv:1612.06489 and publication in the proceedings of the XVI International Conference on Hyperbolic Problems (Aachen, 2016), "Theory, Numerics and Applications of Hyperbolic Problems II", volume 237 of a proceedings series, 2018, pages 691–714.
+- **O3 (line 664): resolved.** The Pazy entry now gives the series (Applied Mathematical Sciences 44), the publisher, the place (New York) and the year (1983). These are the standard data for this monograph.
+
+### Other changed passages
+
+- **Abstract (line 44).** NZ's hypothesis now reads "𝒢 is smooth with bounded derivatives, 𝒢(0) = 0 and sup‖D𝒢‖ ≤ 1/4". This agrees with (1.2) and the new footnote. The linear result is now attributed to "the Fourier–Laplace transform method of Lyubič and of Agmon and Nirenberg" ✓.
+- **Line 80 and Remark 6.2 (line 565).**
+  - The new sentence on the companion's constructions matches its source. For the construction of [Iv, Theorem 1.1], [Iv, Proposition 7.4] concludes that no continuous nonlinearity for which the curve is a solution is differentiable at 0. That proposition is at companion TeX line 799, the fourth numbered item of its Section 7 ✓.
+  - Remark 6.2 now treats all three cases of [Iv, Theorem 1.2]:
+    - Case (a): the norm (√3/2)ε(1 − t/t′)^{256/γ₀²} is that of the solution in [Iv, Theorem 5.5] ✓.
+    - Case (b): [Iv, Corollary 5.6] is the time-rescaled solution, with norm ‖x(t/η)‖ at time t ✓.
+    - Case (c): the proof of [Iv, Theorem 5.11] gives ‖x(t)‖² ≥ ½‖X(Θ(t))‖². By [Iv, §5.1 and Lemma 5.1(c)], ‖X(Θ(t))‖ = b₀δ^{1/2}‖χ‖e^{−Θ(t)} with e^{−Θ(t)} = (1 − t/t′)^{1/μ}. So ‖x(t)‖ ≥ c(1 − t/t′)^{1/μ} with c = b₀δ^{1/2}‖χ‖/√2 ✓.
+  - So in each case the solution vanishes only to finite order. Proposition 6.1(a) excludes such solutions, and so does NZ Theorem 1.3 directly. If x were C^∞ at t′, all its derivatives there would vanish, since x ≡ 0 after t′. That would force ‖x(t)‖ = o((t′ − t)^N) for every N ✓.
+  - The added phrase "by a classical method" agrees with the new credits.
+- **Line 104.** Two additions, both correct ✓: "and λ > 0" in the scaling remark, and "letting ρ → ∞ in (1.5), one can take Q = 40" for linear 𝒢, which agrees with my earlier check of (1.5).
+- **Credits for Theorem L (line 144) and related passages (lines 152, 157, 159 and 477).**
+  - **Special cases.** The case L = 0 follows from NZ §3 (Lemma 3.5 and Remark 3.6). The cases of closed range and A ≤ 0 follow from [Iv, Theorem 1.3(a),(b)], which the companion states for every 𝒢 with Lipschitz constant less than 1, without assuming bounded solutions (companion line 119). The case A ≥ 0 injective is [Iv, Theorem 1.3(c)], proved by the semigroup argument of [Iv, Proposition 6.4] ✓.
+  - **The method** is credited to Lyubič [Ly] and to [AN1, §1]. I checked this against a scanned copy of the journal version of AN1.
+    - Section 1 ("Finite Cauchy problem", p. 130) introduces its Theorem 1.1 as "essentially the same as a result of Yu. I. Lyubič".
+    - Theorem 1.1 concerns Lu = (1/i)u′ − Au = 0 on [0, T] with u(T) = 0. It assumes that R(λ) = (λ − A)⁻¹ exists on a simple Jordan arc going to infinity inside a closed angle in the open upper half-plane, with ‖R(λ)‖ = O(e^{a Im λ}) for some a ≥ 0. If T > a, then u = 0 for t ≥ a.
+    - The proof extends u by 0, takes the Fourier transform, and applies the Phragmén–Lindelöf and Paley–Wiener theorems.
+
+    So the description at line 157 is accurate. Moving AN1 out of the list of logarithmic-convexity papers there is a correction.
+  - **The deduction for injective A (line 144) is correct.**
+    - From (Ae)′ = −(I − L)e, the function v := Ae satisfies (1/i)v′ = i(I − L)A⁻¹v. This is AN1's convention, with D = (1/i)d/dt and L = D − 𝒜.
+    - The operator 𝒜 = i(I − L)A⁻¹, with domain ran A, is closed, since A⁻¹ is closed and I − L is invertible.
+    - A direct computation confirms that (λ − 𝒜)·iA(I − L + iλA)⁻¹ = I on H and that iA(I − L + iλA)⁻¹(λ − 𝒜) = I on ran A.
+    - By Step 3, ‖(I − L + iλA)⁻¹‖ ≤ δ⁻¹ when |cos arg λ| ≥ ‖L‖ + δ. So the resolvent is bounded by ‖A‖/δ on each such ray in the upper half-plane, and AN1's Theorem 1.1 applies with a = 0.
+    - AN1 state the theorem for regular solutions: u(t) lies in the domain and Du is piecewise continuous. A mollification in time commutes with the constant-coefficient equation and supplies such solutions. Injectivity of A then gives e = 0 ✓.
+  - **Novelty (line 159).** The paragraph now says that Theorem L "is new, if at all, only in the generality stated" and lists the known special cases, consistently with line 144 ✓.
+- **Line 155.** [AN1, Chapter IV, Theorem 4.4] lies in §12 ("Sufficient conditions") of Chapter IV ("Regularity of solutions").
+  - Hypothesis: the resolvent exists in a double sector |arg(±λ)| ≤ α < π/2, |λ| ≥ N₀, with ‖R(λ)‖ = O(exp{A|Im λ| + ε|λ|}) for every ε > 0.
+  - Conclusion: a C¹ solution of Lu = f with values in the domain, where f is analytic on |t| < a, is analytic on |t| < a − A.
+
+  The paper summarizes this accurately. Its application is also right. Under the hypotheses of Theorem A with 𝒢 = L, NZ make x, and hence v = Ax, smooth. Step 3 gives a bounded resolvent in a double sector, so A = 0. Hence v is analytic, and so is x = −(I − L)⁻¹v′ ✓. The added sentence on what Theorem A gives beyond this (nonlinear 𝒢, non-injective A, a radius independent of A) is accurate.
+- **Line 409.** The citation "[NZ, Remark 2.4]" is right ✓.
+  - NZ's Section 2 contains Lemma 2.1, Corollary 2.2 and Lemma 2.3 (TeX lines 569, 589 and 612), and then this remark (TeX line 1147).
+  - The remark uses the diagonal flow Ax′ = −x on ℓ², with initial data e_n evaluated at t = a_n, to show that t^{−k} cannot be improved as t → 0⁺.
+  - It says that the maximum of z^{−k}e^{−t/z} is e^{−1}t^{−k}, attained at z = t. The maximum is in fact (k/(et))^k, attained at z = t/k. But the value at z = t is a valid lower bound, so NZ's conclusion and the paper's citation stand. The paper's own Remark 3.4 uses the correct value.
+- **Line 421.** "the constant 48 in the bilinear case by 12/γ" is right, since 48 = 12/(1/4) ✓.
+- **Remark 5.2 (line 530).** The new observation that a bound on a single ray in the open upper half-plane suffices is correct ✓. On the real axis ‖V(ζ)‖ ≤ ‖w‖_{L¹}. So Lemma 5.1 applies in each of the two sectors between the real axis and the ray, both of opening less than π, with the exponential-type bound of Step 4.
+- **New entry [Ly] (lines 648–649).** Yu. I. Lyubič, "Conditions for the uniqueness of the solution to Cauchy's abstract problem", Dokl. Akad. Nauk SSSR 130 (1960), no. 5, 969–972; English translation in Soviet Math. Dokl. 1 (1960), 110–113 ✓.
+  - The original data match the online contents of that journal issue and an online index of the author's papers.
+  - The translation data match AN1's own bibliography and a later journal citation.
+- **Entry [AN1].** It is unchanged (Comm. Pure Appl. Math. 16 (1963), 121–239), and it agrees with the journal ✓.
+
+### Compilation, metadata and writing rules
+
+- **Compilation.** I compiled a copy of the revised `main.tex` in `/tmp/sbu-audit2-6a79/rebuild`.
+  - Three pdflatex runs exited normally, with no warnings, no undefined or multiply defined references, and no overfull or underfull boxes.
+  - The output has 16 pages and no Type 3 fonts.
+  - Its pdftotext output is identical to that of the shipped `main.pdf`. The PDF checksums differ only because the two files carry different creation dates.
+- **Bibliography.** There are 21 entries. Each is cited, and every citation resolves. [Ly] and [Z1] are numbered [13] and [21], as `REVISIONS.md` states.
+- **Authorship and metadata.** Paata Ivanisvili is the sole author (line 38). In both the shipped and the rebuilt PDF, the title is correct, the Author field is "Paata Ivanisvili", and the Creator and Producer fields are empty.
+- **Mentions of the tools.** They still appear only in the mandated acknowledgment sentence (line 608). No company names appear in `main.tex` apart from publishers in bibliography entries, which the naming rule does not cover.
+- **Constants script.** `code/` is unchanged, and rerunning `code/check_constants.py` reproduces the shipped output exactly.
+
+### Note on a declined item of the other audit
+
+According to `REVISIONS.md`, a suggestion of the other audit was not applied: dropping the locator "lines 1785–1786 of its source file" (line 70). The reason given is that the brief specifies that location. The locator is accurate, since NZ's TeX lines 1785–1786 contain the backward-uniqueness question, and it does not affect correctness.
+
+### Summary
+
+Final verdict: **PASS**. No revisions are required.

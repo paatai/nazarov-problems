@@ -47,3 +47,4 @@
   kept because the brief specifies it) are applied; see REVISIONS.md. No statement was changed; the only change to a proof is
   Lemma 5.1 (M + η, η → 0).
 - Status: **revisions applied, awaiting confirmation by both auditors**.
+- Paper audit 2 re-review: **PASS** (2026-12-06 08:23 PT). Paper audit 1 re-review: running.

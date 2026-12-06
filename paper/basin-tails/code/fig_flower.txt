@@ -1,0 +1,5 @@
+model N = 12: saddle on the ray at |z| = 0.3984; U_xx = -70.058 (radial), U_yy = 68.058 (tangential)
+grid 500 x 500 on [-4.0,4.0]^2: undecided points 0, escaped 91084
+area of the central basin  ~ 3.153  (pi = 3.142)
+areas of the petals        ~ min 3.140, max 3.142
+(areas are computed on a grid, so they are accurate only to a few percent)

@@ -1,4 +1,4 @@
-"""The family P_N = G_N^2, G_N(s) = sum_{k<N} (k+1)^{-1/2} e(ks), of Section 5 (removable section).
+"""The family P_N = G_N^2, G_N(s) = sum_{k<N} (k+1)^{-1/2} e(ks), of Section 5.
 
 P_N has positive coefficients a_n on {0,...,2N-2}, ||P_N||_{L^1(T)} = H_N and sum_n a_n/(n+1) = S_N.  For the dilated
 frequencies g*{0,...,2N-2} the ranks are n+1, so W(a) = S_N, and since |P_N| = |G_N|^2,
@@ -56,7 +56,7 @@ if __name__ == "__main__":
         x, a, c, S, H = data(N)
         rows[N] = (c, S, H)
         bnd = (1 + np.log(N)) / (np.pi * np.log(N + 1) - 8) if N >= 13 else np.nan
-        print(f"  {N:8d}   {H / S:.5f}   {bnd:.5f}   {S - np.pi * np.log(N):.4f}")
+        print(f"  {N:8d}   {H / S:.7f}   {bnd:.5f}   {S - np.pi * np.log(N):.4f}")
     print()
     print("dilated frequencies g*{0,...,2N-2}, g = 2 - 2 eps: rho_N(g), the bound"
           " [1+log N+(2/pi)cot(pi eps)]/[(2-2eps)(pi log(N+1)-8)], and T_N(eps)")
@@ -68,5 +68,5 @@ if __name__ == "__main__":
                 continue
             r = dilated_l1(c, g) / S
             bnd = (1 + np.log(N) + 2 / np.pi / np.tan(np.pi * eps)) / ((2 - 2 * eps) * (np.pi * np.log(N + 1) - 8))
-            line.append(f"N={N}: {r:.4f} (<= {bnd:.4f}, T={tail(c, H, eps):.4f})")
+            line.append(f"N={N}: {r:.6f} (<= {bnd:.4f}, T={tail(c, H, eps):.4f})")
         print(f"  g={g}: limit 1/(g pi) = {1 / (g * np.pi):.4f};  " + ";  ".join(line))

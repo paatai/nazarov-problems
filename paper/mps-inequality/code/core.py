@@ -65,6 +65,57 @@ def l1norm_acc(lam, a, per_unit=8, nodes=32, chunk=8192):
     return total
 
 
+def breakpoints(lam, a, chunk=8192):
+    """-1/2, the local minima of |f|^2 on I (located to ~1e-11), and 1/2.
+
+    Kinks of |f| sit at zeros of f, and near-kinks at small local minima of |f|, so every candidate is a local minimum
+    of |f|^2.  The sampling step is 1/64 of the shortest period present.
+    """
+    from scipy.optimize import minimize_scalar
+    lam = np.asarray(lam, float)
+    a = np.asarray(a, complex)
+    lam = lam - 0.5 * (lam.max() + lam.min())
+    K = int(64 * max(lam.max() - lam.min(), 1.0)) + 1024
+    t = np.linspace(-0.5, 0.5, K + 1)
+    v = np.concatenate([np.abs(evalp(lam, a, t[s:s + chunk])) ** 2 for s in range(0, len(t), chunk)])
+    idx = np.where((v[1:-1] <= v[:-2]) & (v[1:-1] <= v[2:]))[0] + 1
+    f2 = lambda s: float(np.abs(np.exp(2j * np.pi * lam * s) @ a) ** 2)
+    pts = [minimize_scalar(f2, bounds=(t[i - 1], t[i + 1]), method="bounded", options={"xatol": 1e-14}).x
+           for i in idx]
+    return np.unique(np.concatenate([[-0.5], pts, [0.5]]))
+
+
+def l1norm_graded(lam, a, nodes=20, q=0.25, levels=14, bps=None, chunk=8192):
+    """int_I |f| by Gauss-Legendre on panels graded geometrically (ratio q) toward every breakpoint.
+
+    Each interval between consecutive breakpoints is halved, and each half is cut into the panels
+    [u + h q^(k+1), u + h q^k], k < levels, and [u, u + h q^levels], where u is the breakpoint end and h the half-length.
+    Comparing nodes=10 with nodes=20 gives an error estimate.
+    """
+    lam = np.asarray(lam, float)
+    a = np.asarray(a, complex)
+    c = 0.5 * (lam.max() + lam.min())
+    if bps is None:
+        bps = breakpoints(lam, a)
+    x, wq = leggauss(nodes)
+    rel = np.concatenate([[1.0], q ** np.arange(1, levels + 1), [0.0]])
+    ts, ws = [], []
+    for u, v in zip(bps[:-1], bps[1:]):
+        h = 0.5 * (v - u)
+        for end, sgn in ((u, 1.0), (v, -1.0)):
+            e = end + sgn * h * rel
+            lo, hi = np.minimum(e[:-1], e[1:]), np.maximum(e[:-1], e[1:])
+            ts.append((0.5 * (lo + hi))[:, None] + (0.5 * (hi - lo))[:, None] * x[None, :])
+            ws.append((0.5 * (hi - lo))[:, None] * wq[None, :])
+    t = np.concatenate([z.ravel() for z in ts])
+    w = np.concatenate([z.ravel() for z in ws])
+    lam = lam - c
+    total = 0.0
+    for s in range(0, len(t), chunk):
+        total += float(w[s:s + chunk] @ np.abs(evalp(lam, a, t[s:s + chunk])))
+    return total
+
+
 def mps_sum(a):
     a = np.asarray(a)
     j = np.arange(1, len(a) + 1)
