@@ -940,18 +940,30 @@ def build_patches_zeros(zs, L, Rp):
                 continue
             valid[i, j] = True
             w = complex(wr, wi)
+            nfin = 0
+            mre = 0.0
             for jj in range(NF):
                 acc = 0j
                 p = w + zc[jj]
+                hitzero = False
                 for q in range(zs.shape[0]):
-                    acc += cmath.log(p - zs[q])
+                    dd = p - zs[q]
+                    if dd == 0:
+                        hitzero = True
+                    else:
+                        acc += cmath.log(dd)
                 lv[jj] = acc - zc[jj] * w.conjugate()
-            mre = 0.0
+                if hitzero:
+                    lv[jj] = complex(-1e300, 0.0)
+                else:
+                    mre += lv[jj].real
+                    nfin += 1
+            mre /= max(nfin, 1)
             for jj in range(NF):
-                mre += lv[jj].real
-            mre /= NF
-            for jj in range(NF):
-                vals[jj] = cmath.exp(lv[jj] - mre)
+                if lv[jj].real < -1e299:
+                    vals[jj] = 0j
+                else:
+                    vals[jj] = cmath.exp(lv[jj] - mre)
             for m in range(DT):
                 acc = 0j
                 for jj in range(NF):

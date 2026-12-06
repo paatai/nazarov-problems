@@ -75,3 +75,11 @@ happens; nothing in NSV excludes them.
 ## 6. Expected outcome
 Theorem A: $\mathbb E S_0 = 8/3$ and $\mathbb E^0_{\max}\deg = 8$ (rigorous form of the heuristics). Theorem B: $\mathbb E N_0<8/3$ and
 $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ are false as literally stated).
+
+## 7. Ledger updates
+- 2026-12-05 22:40 PT — Theorem A [claimed, audit pending] (`constructor_A.md`): A1 by a Melnikov formula
+  $X(p)\wedge\partial_t\Delta=\int e^{-2\tau}\,\mathrm{Im}\,(G\,\overline{(h/f)'})\,d\tau$ ($G=f'/f-\bar z$), Mergelyan polynomials with Gaussian-rational
+  coefficients, isolated bad parameters on lines $f+th$, Fubini + Cameron–Martin; A2 by boundedness of ascending separatrices (NSV long
+  gradient curve theorem, orientation-free) + mass transport; A3 by Rice's formula (agrees with Abreu 2022 Thm 1; Abreu's subsequent
+  remark is off by a factor $\pi$). Cited, not proved: joint $C^1$ dependence of local unstable manifolds on parameters.
+  Hostile audit + blind reconstruction (level 1) launched.

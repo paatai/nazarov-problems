@@ -443,6 +443,15 @@ def cycle_violations(lst):
     return bad
 
 
+def cycle_multiset_bad(lst):
+    """Order-free necessary condition for the arrivals to chain into one cycle (left_i -> right_i -> ...):
+    every label occurs equally often as a left and as a right label, and no label is unresolved."""
+    from collections import Counter
+    lefts = Counter(x[1] for x in lst)
+    rights = Counter(x[2] for x in lst)
+    return int(lefts != rights or (-1 in lefts) or (-1 in rights) or len(lst) == 0)
+
+
 def graph_stats2(S, Rw, Rwm):
     """graph_stats with maxima in |m| < Rwm, plus: planar cyclic consistency around zeros (|a|<Rw) and maxima
     (|m|<Rwm), and a loop / double-edge search over ALL saddles whose four separatrices are resolved."""
@@ -451,7 +460,8 @@ def graph_stats2(S, Rw, Rwm):
     zin = np.where(np.abs(S.Z) < Rw)[0]
     min_ = np.where(np.abs(S.mx) < Rwm)[0]
     out["cyc_bad_zero"] = int(sum(cycle_violations(zarr.get(int(a), [])) > 0 for a in zin))
-    out["cyc_bad_max"] = int(sum(cycle_violations(marr.get(int(m), [])) > 0 for m in min_))
+    out["cyc_bad_zero_ms"] = int(sum(cycle_multiset_bad(zarr.get(int(a), [])) for a in zin))
+    out["cyc_bad_max"] = int(sum(cycle_multiset_bad(marr.get(int(m), [])) for m in min_))
     # M from the sectors around each maximum (independent of the saddle-based count)
     nbad = 0
     for m in min_:

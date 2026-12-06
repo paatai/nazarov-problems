@@ -29,20 +29,21 @@ def random_Q(m):
     return [mp.mpf(x) for x in xs], [mp.mpf(u) for u in up], [mp.mpf(l) for l in lo]
 
 
-maxdiff = 0
-best = -1
-cnt = 0
-while cnt < 3000:
-    r = random_Q(random.randint(0, 6))
-    if r is None:
-        continue
-    xs, up, lo = r
-    if not check_admissible(xs, up, lo):
-        continue
-    cnt += 1
-    V = polygon_from_profiles(xs, up, lo)
-    v1 = value_polygon(V)
-    v2 = value_via_reduction(xs, up, lo)
-    maxdiff = max(maxdiff, abs(v1 - v2))
-    best = max(best, v1)
-print("tested", cnt, "max |direct - reduction| =", mp.nstr(maxdiff, 5), " best value seen", mp.nstr(best, 10))
+if __name__ == "__main__":
+    maxdiff = 0
+    best = -1
+    cnt = 0
+    while cnt < 3000:
+        r = random_Q(random.randint(0, 6))
+        if r is None:
+            continue
+        xs, up, lo = r
+        if not check_admissible(xs, up, lo):
+            continue
+        cnt += 1
+        V = polygon_from_profiles(xs, up, lo)
+        v1 = value_polygon(V)
+        v2 = value_via_reduction(xs, up, lo)
+        maxdiff = max(maxdiff, abs(v1 - v2))
+        best = max(best, v1)
+    print("tested", cnt, "max |direct - reduction| =", mp.nstr(maxdiff, 5), " best value seen", mp.nstr(best, 10))

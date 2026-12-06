@@ -24,9 +24,9 @@ Nothing in this file is conditional on an unproved lemma. The external inputs ar
 their hypotheses in §1.5. Section 7 lists the points a hostile auditor should check first.
 
 **Idea of the A1 proof.** Fix two saddles, a descending branch of the first, an ascending branch of the second, and a level
-$\ell$ between their heights. All of these are localised by rational data (a "type"). Let $\Delta$ be the distance, on the
-level set $\{U=\ell\}$, between the points where the two branches cross that level. A connection along these branches is
-exactly $\Delta=0$. Each gradient curve crosses each level at most once, which is what makes the level set a canonical
+$\ell$ between their heights. All of these are localised by rational data (a "type"). Let $\Delta=p^u-p^s\in\mathbb C$ be the
+displacement between the points $p^u$, $p^s$ where the two branches cross the level set $\{U=\ell\}$. A connection along
+these branches is exactly $\Delta=0$. Each gradient curve crosses each level at most once, which is what makes the level set a canonical
 transversal. Perturb $f\mapsto f+th$ with $h$ a polynomial, which is a Cameron–Martin direction. A variational computation
 that uses $\operatorname{div}(-\nabla U)\equiv2$ gives the classical Melnikov formula
 $$X(p)\wedge\partial_t\Delta=\int_{\mathbb R}e^{-2\tau}\,\operatorname{Im}\Big(G\,\overline{(h/f)'}\Big)(\gamma(\tau))\,d\tau,
@@ -121,14 +121,16 @@ law as $(U(z))_z$.
   gives the square, which is also what NSV use in the proof of their Lemma 7.2.)
 * **R3** (NSV Lemma 7.2). Almost surely every critical point of $U_f$ is nondegenerate, and $\operatorname{Crit}(f)$ has no
   accumulation point in $\mathbb C$.
-* **R4** (NSV Thm 1.3, long gradient curve). Let $Q(0,s)=\{|\operatorname{Re}z|,|\operatorname{Im}z|\le s\}$. For $R\ge1$, the
-  probability that some gradient curve contains an arc with one endpoint on $\partial Q(0,R)$ and the other on
-  $\partial Q(0,2R)$ is at most $Ce^{-cR(\log R)^{3/2}}$.
-  *This concerns unoriented arcs.* The proof in NSV §6 starts from an arbitrary such arc $\Gamma$ of a gradient curve. It uses
-  only that $U\le R^\delta$ on $Q(0,2R)$ outside an exceptional event (their Lemma 4.1), that $\Gamma$ meets $\{U=-R^\delta\}$
-  at most once, and that $\int_{\Gamma'}|\nabla U|\,|dz|=|U(\text{end})-U(\text{start})|$ on sub-arcs $\Gamma'$. All three hold
-  for arcs of integral curves regardless of orientation. (I checked this against `section6_c.tex`.) So R4 controls ascending
-  curves too.
+* **R4** (NSV Thm 1.3, long gradient curve; verbatim: "Let $R\ge1$. The probability of the event that there exists a gradient
+  curve joining $\partial Q(0,R)$ with $\partial Q(0,2R)$ does not exceed $Ce^{-cR(\log R)^{3/2}}$", where $Q(w,s)$ is the
+  square centred at $w$ with side $2s$). "Gradient curve" here means any arc of an integral curve of $\nabla U$.
+  *This concerns unoriented arcs.* The proof in NSV §6 (`section6_c.tex`) starts from an arbitrary such arc $\Gamma$ and uses
+  only four facts. (1) $U\le R^\delta$ on $Q(0,2R)$ outside an exceptional event (their Lemma 4.1). (2) $\Gamma$ meets
+  $\{U=-R^\delta\}$ at most once. (3) Their Thm 4.3, a bound on the probability that some curve $\gamma\subset\rho^4\mathbb D$
+  with $\operatorname{diam}\gamma\ge\beta\rho$ has $\max_\gamma U<-M$, applied to the part of $\Gamma$ where $U<-R^\delta$.
+  (4) $\int_{\Gamma'}|\nabla U|\,|dz|=|U(\text{end})-U(\text{start})|\le2R^\delta$ on the part where $|U|\le R^\delta$; after
+  that, NSV explicitly use only that $\Gamma$ is a curve satisfying this integral bound. All four facts are insensitive to the
+  orientation of $\Gamma$. So R4 controls ascending curves as well.
 * **R5** (NSV Thm 1.1, partition). Almost surely each basin is bounded by finitely many smooth gradient curves and has area
   exactly $\pi$, and $\mathbb C=\bigcup_aB(a)$ up to a Lebesgue-null set. Consequently, for each fixed $z$, almost surely $z$
   lies in some basin (NSV, after Thm 1.1).
@@ -268,7 +270,8 @@ type $\kappa$.
 $b_1$ and $b_2$ share a point and therefore coincide; this trajectory starts at $s_1$ and terminates at $s_2$.
 
 (iv) Let $\Gamma$ go from $s_1$ to $s_2$. Nondegenerate critical points are isolated (inverse function theorem), zeros are
-isolated, and critical points do not accumulate at zeros (Lemma 2.2). So there are rational discs $D_i\ni s_i$ with
+isolated, and critical points do not accumulate at zeros: near a zero $a$ of order $k$,
+$X_f=-k/\overline{(z-a)}+O(1)\neq0$. So there are rational discs $D_i\ni s_i$ with
 $\bar D_i\cap(Z_f\cup\operatorname{Crit}(f))=\{s_i\}$. Choose $\ell\in\mathbb Q\cap(U_f(s_2),U_f(s_1))$, choose
 $e_i\in\mathbb Q+i\mathbb Q$ not orthogonal to $v_u(s_1)$ (for $i=1$) or to $v_s(s_2)$ (for $i=2$), and choose $\sigma_i$ so
 that $b_1=b_2=\Gamma$ (Lemma 2.3). The curve $\Gamma$ meets $\{U=\ell\}$ by continuity of $U\circ\Gamma$. Then $f\in O_\kappa$,
@@ -325,8 +328,9 @@ $a\wedge b=\operatorname{Im}(\bar ab)$. Write $X_t:=X_{f+th}$; by Lemma 3.1(ii),
 $\psi^u(t,x):=\psi^u_{X_t}(x)$, which is $C^1$ in $(t,x)$. As in Lemma 3.1, let $q(t):=s_1+x_*e_u+\psi^u(t,x_*)e_s\in b_1(f+th)$,
 let $\tau_c(t)$ be its ($C^1$) crossing time to level $\ell$, and set
 $$\gamma^u_t(\tau):=\Phi_t^{\tau+\tau_c(t)}(q(t)),\qquad\tau\le0 .$$
-Then $\gamma^u_t(0)=p^u(f+th)$, and $\gamma^u_0=\gamma$ on $(-\infty,0]$. For fixed $\tau$, the map $(t,\tau)\mapsto\gamma^u_t(\tau)$
-is $C^1$ (R6(a)), and $\partial_\tau\gamma^u_t=X_t(\gamma^u_t)$ is $C^1$ in $(t,\tau)$. By Schwarz's theorem on mixed partials,
+Then $\gamma^u_t(0)=p^u(f+th)$, and $\gamma^u_0=\gamma$ on $(-\infty,0]$. By R6(a), the map $(t,\tau)\mapsto\gamma^u_t(\tau)$ is
+$C^1$ on an open set containing $\{0\}\times(-\infty,0]$ (the flow domain is open), and $\partial_\tau\gamma^u_t=X_t(\gamma^u_t)$
+is $C^1$ in $(t,\tau)$ there. By Schwarz's theorem on mixed partials (Rudin, *Principles*, Thm 9.41),
 $\xi^u(\tau):=\partial_t\gamma^u_t(\tau)|_{t=0}$ is $C^1$ and satisfies $\xi^{u\prime}=DX(\gamma)\xi^u+Y(\gamma)$. By Lemma 2.4 and
 $\operatorname{div}X=2$, the function $\vartheta_u:=X(\gamma)\wedge\xi^u$ satisfies
 $$\big(e^{-2\tau}\vartheta_u\big)'=e^{-2\tau}(X\wedge Y)(\gamma).\tag{3.2}$$
@@ -345,7 +349,8 @@ Next, $x(\tau):=x(0,\tau)$ solves $x'=g(x)$ with $g(x)=e_u^*X(s_1+xe_u+\psi^u(0,
 $g'(0)=e_u^*DX(s_1)(e_u+\partial_x\psi^u(0,0)e_s)=\lambda_u$. Fix $\eta\in(0,\lambda_u-2)$, possible by (1.1). There is $r_\eta$
 with $g(x)/x\ge\lambda_u-\eta$ for $|x|\le r_\eta$. Since $x(\tau)\to0$ as $\tau\to-\infty$ with constant sign, there is $\tau_2$
 such that $\frac{d}{d\tau}\log|x|\ge\lambda_u-\eta$ for $\tau\le\tau_2$, hence $|x(\tau)|\le Ce^{(\lambda_u-\eta)\tau}$. Using
-$|\psi^u(0,x)|\le|x|$ and the Lipschitz bound on $X$,
+$|\psi^u(0,x)|\le|x|$ (because $\psi^u(0,0)=0$, the graph passing through $z_{X}=s_1$, and $|\partial_x\psi^u|\le1$), and the
+Lipschitz bound $|X(z)|\le L|z-s_1|$ on $B$,
 $$|X(\gamma(\tau))|\le C'e^{(\lambda_u-\eta)\tau}\qquad(\tau\le\tau_2).\tag{3.3}$$
 So $e^{-2\tau}|\vartheta_u(\tau)|\le KC'e^{(\lambda_u-2-\eta)\tau}\to0$ as $\tau\to-\infty$. Moreover
 $e^{-2\tau}|X\wedge Y|(\gamma)\le\|Y\|_{L^\infty(K_\Gamma)}C'e^{(\lambda_u-2-\eta)\tau}$ is integrable on $(-\infty,0]$, where
@@ -368,20 +373,22 @@ uses exactly $\lambda_u>2=\operatorname{div}X$, i.e. $\lambda_s<0$. Formula (3.1
 
 **Lemma 3.3 [proved].** Let $f\in H\setminus\{0\}$ and let $\gamma$ be a saddle–saddle connection of $U_f$ between saddles
 $s_1,s_2$. Then there is $h\in\mathcal P:=(\mathbb Q+i\mathbb Q)[z]$ with $M_f(h)<0$, where $M_f(h)$ is the integral in (3.1)
-along $\gamma$.
+along $\gamma$. Shifting the time origin multiplies $M_f(h)$ by a positive constant, so the sign does not depend on the
+parametrisation.
 
 *Proof.* Let $K=\gamma(\mathbb R)\cup\{s_1,s_2\}$. The map $u\mapsto\gamma(\operatorname{artanh}u)$, $u\in(-1,1)$, extended by
 $\mp1\mapsto s_1,s_2$, is a continuous injection $[-1,1]\to\mathbb C$: injective by Lemma 2.1(a) and because
 $U(s_1)>U(\gamma(\tau))>U(s_2)$. So it is an embedding, and $K$ is an arc. Also $K\cap Z_f=\emptyset$, since $U>-\infty$ on $K$.
 By R9, $\mathbb C\setminus K$ is connected.
 
-Put $G:=G_f$, continuous on $K$, with $|G(\gamma(\tau))|=|X(\gamma(\tau))|>0$ for $\tau\in\mathbb R$. By (3.3) and boundedness of
-$G$ on $K$,
+Put $G:=G_f$, continuous on $K$, with $|G(\gamma(\tau))|=|X(\gamma(\tau))|>0$ for $\tau\in\mathbb R$. The bound (3.3) holds here
+as well, since its proof used only R7 at $s_1$ and not the parameter $t$. By (3.3) and boundedness of $G$ on $K$,
 $$A:=\int_{\mathbb R}e^{-2\tau}|G(\gamma(\tau))|^2d\tau\in(0,\infty),\qquad B:=\int_{\mathbb R}e^{-2\tau}|G(\gamma(\tau))|\,d\tau<\infty .$$
 For any $h$, writing $\operatorname{Im}(G\overline{(h/f)'})=\operatorname{Im}(G\,\overline{iG})+\operatorname{Im}\big(G\,\overline{((h/f)'-iG)}\big)=-|G|^2+\dots$,
 we get
 $$M_f(h)\le-A+B\,\|(h/f)'-iG\|_{L^\infty(K)} .$$
-By R8 there is a polynomial $P$ with $\|P-iG\|_{L^\infty(K)}<A/(6B)$. Let $Q$ be a polynomial with $Q'=P$. The Taylor
+An arc has empty interior, so R8 applies to the continuous function $iG$ on $K$. It gives a polynomial $P$ with
+$\|P-iG\|_{L^\infty(K)}<A/(6B)$. Let $Q$ be a polynomial with $Q'=P$. The Taylor
 polynomials $T_n$ of the entire function $fQ$ satisfy $T_n\to fQ$ and $T_n'\to(fQ)'$ uniformly on $K$. Since $f\ne0$ on $K$,
 $$(T_n/f)'=T_n'/f-T_nf'/f^2\;\to\;(fQ)'/f-fQf'/f^2=Q'=P$$
 uniformly on $K$. Pick $n$ with $\|(T_n/f)'-P\|_K<A/(6B)$. Then replace the coefficients of $T_n$ by Gaussian rationals close
@@ -537,9 +544,10 @@ Consider $F(z):=f'(z)-\bar zf(z)$ as a map $\mathbb R^2\to\mathbb R^2$.
   multiple zero of $f$ (excluded by Lemma 1.1).
 
 *Translation identity.* For $g:=T_zf$ one checks $F_f(z+w)=e^{w\bar z+|z|^2/2}F_g(w)$ for all $w$, directly from the definition
-of $T_z$. Let $c:=e^{|z|^2/2}$. At $w=0$, on $\{F_g(0)=0\}$ this gives $F_f(z)=cF_g(0)$ and $DF_f(z)=c\,DF_g(0)$. Gaussian
-regression on $F_f(z)$ is the same as on $F_g(0)$, because the linear spans coincide and the term $F_g(0)\cdot Dm(0)$ vanishes on
-the conditioning set. Hence, for $\phi\in\{(\cdot)_+,(\cdot)_-,|\cdot|\}$,
+of $T_z$. Let $c:=e^{|z|^2/2}$. Differentiating at $w=0$ gives $F_f(z)=cF_g(0)$ and
+$DF_f(z)v=c\,\big(DF_g(0)v+\bar z v\,F_g(0)\big)$. The second term is a linear function of $F_g(0)$. So the Gaussian-regression
+residual of $DF_f(z)$ given $F_f(z)$ is exactly $c$ times the residual of $DF_g(0)$ given $F_g(0)$. Hence, for
+$\phi\in\{(\cdot)_+,(\cdot)_-,|\cdot|\}$, all positively homogeneous of degree 1,
 $$\mathbb E[\phi(\det DF_f(z))\mid F_f(z)=0]\,p_{F_f(z)}(0)=c^2\,\mathbb E[\phi(\det DF_g(0))\mid F_g(0)=0]\cdot c^{-2}p_{F_g(0)}(0),$$
 and $g$ is again a GEF. So all three Rice densities are constant in $z$.
 
@@ -556,7 +564,9 @@ $g_k(A)=\min(1,k(\det A)_+)$, which is bounded and continuous, over compact $I$,
 $g_k\uparrow\mathbf 1_{\det>0}$, so monotone convergence gives
 $\mathbb E\#(S_f\cap I)=|I|\,\pi^{-1}\mathbb E(2E_2-E_0)_+=\frac4{3\pi}|I|$. Use $(\cdot)_-$ for maxima, which gives
 $\frac1{3\pi}|I|$. Both sides are measures in $I$, so the identities extend to all Borel sets. For zeros, apply R10 to $f$
-itself: $\det Df=|f'|^2$, giving $\pi^{-1}\mathbb E|\xi_1|^2=1/\pi$. This also follows from Prop. 6.4 with $\varphi\equiv1$.
+itself. Hypothesis (iii) holds since $\mathbb E|f(z)|^2=e^{|z|^2}$, and (iv) is Lemma 1.1. Here $\det Df=|f'|^2$; the density at
+$0$ is $\pi^{-1}\mathbb E|\xi_1|^2=1/\pi$ ($f(0)=\xi_0$ and $f'(0)=\xi_1$ are independent), and it is constant in $z$ by the same
+translation argument. The value $1/\pi$ also follows from Prop. 6.4 with $\varphi\equiv1$.
 $\square$
 
 ### 5.3 Second proof (only the unweighted Thm 6.2), via the winding number of $F$
@@ -584,7 +594,8 @@ Hence $\lambda_S-\lambda_M=1/\pi$, so $\lambda_S=\frac4{3\pi}$ and $\lambda_M=\f
 ### 5.4 Comparison with Abreu (2022) and numerics
 
 L. D. Abreu, *Local maxima of white noise spectrograms and Gaussian entire functions*, J. Fourier Anal. Appl. 28 (2022),
-arXiv:2210.06721. Theorem 1 (checked in the e-print source) states, for
+arXiv:2210.06721. Theorem 1 (checked in the e-print source; exact statements and line references are in
+`scratch_A/abreu_notes.md`) states, for
 $F(z)=\sum a_kz^k/\sqrt{k!}$ and $H=|F|^2e^{-|z|^2}$ (so $\log\sqrt H=U$, the same normalisation as NSV), that the expected
 average numbers are $\mathcal N^{crit}=5/3$, $\mathcal N^{\max}=1/3$, $\mathcal N^{sadd}=4/3$. These averages are densities
 with respect to $d\nu=\frac1\pi\,dm$ (his eq. (Expectation); the zeros have $\mathcal N^{zer}=1$). The covariance $e^{z\bar w}$

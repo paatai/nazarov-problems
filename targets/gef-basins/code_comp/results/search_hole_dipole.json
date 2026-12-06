@@ -1,0 +1,293 @@
+{
+ "scan": [
+  {
+   "r_hole": 2.0,
+   "d": 1.2,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 2.0,
+   "d": 1.2,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 2.0,
+   "d": 1.5,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.0,
+   "d": 1.5,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.5,
+   "d": 1.2,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 2.5,
+   "d": 1.2,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 2.5,
+   "d": 1.5,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.5,
+   "d": 1.5,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.5,
+   "d": 1.8,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.5,
+   "d": 1.8,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.5,
+   "d": 2.1,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 2.5,
+   "d": 2.1,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 1.2,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 3.0,
+   "d": 1.2,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 3.0,
+   "d": 1.5,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 1.5,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 1.8,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 1.8,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 2.1,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 2.1,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 2.4,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 2.4,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 2.7,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.0,
+   "d": 2.7,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 1.2,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 3.5,
+   "d": 1.2,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 2
+  },
+  {
+   "r_hole": 3.5,
+   "d": 1.5,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 1.5,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 1.8,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 1.8,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 2.1,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 2.1,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 2.4,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 2.4,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 2.7,
+   "rot": 0.0,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  },
+  {
+   "r_hole": 3.5,
+   "d": 2.7,
+   "rot": 0.5235987755982988,
+   "n_loops": 0,
+   "n_doubles": 0,
+   "n_max_center": 1
+  }
+ ],
+ "found": []
+}

@@ -1,0 +1,37 @@
+== 4. harmonic measure checks: (r, x, total mass, Poisson integral, exact u(x)) ==
+Traceback (most recent call last):
+  File "/workspace/targets/abn-constant/code/ab1_numerics.py", line 226, in <module>
+    main()
+  File "/workspace/targets/abn-constant/code/ab1_numerics.py", line 166, in main
+    for row in hm_checks():
+               ^^^^^^^^^^^
+  File "/workspace/targets/abn-constant/code/ab1_numerics.py", line 152, in hm_checks
+    mass = mp.quad(lambda e: dens(e, 1), [0, 1, 5, mp.inf]) + mp.quad(lambda e: dens(e, -1), [0, 1, 5, mp.inf])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 746, in quad
+    v, err = rule.summation(f, points[0], prec, epsilon, m, verbose)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 233, in summation
+    result = self.sum_next(f, nodes, degree, prec, results, verbose)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 308, in sum_next
+    S += self.ctx.fdot((w,f(x)) for (x,w) in nodes)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/ctx_mp_python.py", line 938, in fdot
+    for a, b in A:
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/calculus/quadrature.py", line 308, in <genexpr>
+    S += self.ctx.fdot((w,f(x)) for (x,w) in nodes)
+                          ^^^^
+  File "/workspace/targets/abn-constant/code/ab1_numerics.py", line 152, in <lambda>
+    mass = mp.quad(lambda e: dens(e, 1), [0, 1, 5, mp.inf]) + mp.quad(lambda e: dens(e, -1), [0, 1, 5, mp.inf])
+                             ^^^^^^^^^^
+  File "/workspace/targets/abn-constant/code/ab1_numerics.py", line 151, in <lambda>
+    dens = lambda eta, sgn: hm_density(r, x, sgn * r * mp.cosh(eta)) * r * mp.sinh(eta)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/abn-constant/code/ab1_numerics.py", line 143, in hm_density
+    return mp.sqrt(r * r - x * x) / (mp.pi * abs(t - x) * mp.sqrt(t * t - r * r))
+           ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
