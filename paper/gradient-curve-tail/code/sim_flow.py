@@ -24,7 +24,10 @@ grid (8 radii x 48 angles) together with the winding number of f on the
 circle (192 points); Dep is minus the minimum of U on the circle |z-a| = rho
 (128 grid points refined by golden-section search).
 
-Run as:  python3 sim_flow.py > sim_flow.txt
+Run as:  python3 sim_flow.py 8000000 8000000 > sim_flow.txt
+(arguments: number of curves, number of Palm samples; about 15 minutes on
+8 threads).  Each batch of 20000 samples has its own seed, so smaller runs
+reproduce the first batches of larger ones.
 """
 import math
 import sys

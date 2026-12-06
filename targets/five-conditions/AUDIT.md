@@ -54,3 +54,15 @@ only. N2, N3 open; constructor B running.
 - **VERIFIED (hostile + blind): the five NTV conditions are NOT independent** — Theorem 1 and its mirror; the list reduces to (1.1), (T0-1), (T0-2),
   which are mutually independent (round-1 verified examples). With round 1, problem N005 (P011-Q2) is answered (negatively).
 - Hostile only, under a blind check launched 11:50 PT: the five extra realised cells (E1, E1', unions) and the §3 reductions of (N3).
+
+## Round 2 — blind check C (level 1), finished 2026-12-06 12:08 PT (`blind_reconstruction_C.md`)
+- (C1) block E1 (v ≡ 1, w = (3/4)x^{−1/4}) has fail-set exactly {1.1, 1.2}: **VALID** (exact sums: Σ_{I⊆[0,h)}|Δ_Iw|²|I| = h^{1/2}/2).
+- (C2) mirror E1' and the three unions; tally **13 realised, 7 impossible, 12 open: VALID** (the glued examples must be normalised pairs on [0,1)).
+- (C3a) (N3) ⟺ {(1.1), (1.2), (T0-2)} ⇏ (T0-1) (Lemma 3.1): **VALID**.
+- (C3c) the Cauchy–Schwarz bound (T0-1) ≤ 4·(1.2) + 4√((1.2)·M) (Proposition 3.3): **VALID** (the 4·(1.2) term is sharp).
+- (C3b) reported INVALID — but for a mis-specified statement: the coordinator's prompt defined V as the w-walk sum of x_I² (Σ π_w a_I²),
+  whereas constructor B's Proposition 3.2 uses V := sup_J Σ_{I⊆J} π_w(J→I)(y_I − x_I)²/(1 − y_I²) (relative A_∞ of v with respect to w).
+  The counterexample refutes only the mis-specified version. Proposition 3.2 as stated: hostile VALID, not yet blind-verified;
+  corrected blind check launched 12:10 PT. (The reconstructor's own variant C_T1 ≤ 2√(C_{1.2}·C_T2·V) is not verified.)
+## Verdict update (12:10 PT)
+- VERIFIED (hostile + blind) in addition: the corrected table (13 / 7 / 12), Lemma 3.1, Proposition 3.3. Pending: Proposition 3.2.
