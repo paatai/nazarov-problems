@@ -153,7 +153,7 @@ I checked the paper's text independently, line by line, and only afterwards comp
 
 **Comparison with the blind reconstruction.**
 - The notation is renamed: s_k → σ_k, e_k → σ_{k−1}, D_k → d_k, K stages → n stages, β → i₀, Φ → χ, L → H.
-- The paper merges the blind reconstruction's Lemma 3.1(ii) into Lemma 6.2(ii).
+- The paper's Lemma 6.2(ii) combines the blind reconstruction's Lemma 3.1(ii) (structure on an atom) and Lemma 3.2 (window lemma).
 - All constants are identical (1/40, 86, 12W_n, 0.115, e^{−3}, 3/344, 0.0234). There is no substantive difference.
 
 **Numerics** (evidence only).

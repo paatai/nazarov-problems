@@ -64,4 +64,14 @@ of growth (constructor A's open item C9 and its log log K heuristic are supersed
 - Paper discrepancies cosmetic. (The flag about the acknowledgment line is not an issue: that line is the one required by the brief.)
 
 ## Hostile audit
-- Pending (`audit_hostile_additions.md`).
+- Agent: fresh subagent; file `audit_hostile_additions.md` (code in /tmp).
+- Theorem D(ii) **VALID** (the same-centre comparison loses exactly the factor θ; applications to λ_k = k and ϑ^{±k} hold). Remark 5.2 **VALID**
+  (Q_j ⊂ ball of radius √d·2^{−j}, constant ω_d d^{d/2}; cubes 2^{−d}). Section 6 **VALID** (constants re-derived; exact window probabilities
+  ≥ 0.122 vs the 1/40 used). Proposition 7.1 **VALID** (splitting at J* removes the +1; optional: state λ₁ > 0). Corollary 5.1 **VALID** (at most K
+  functions; sweep margins ≥ 1.7·10⁻⁵). Other statements VALID with cosmetic fixes: Q10.3 should ask about C_d(K); §1.2(b) should name the L^p
+  estimates instead of "bounded data"; the §9 N = 10 check used weights c = 0.5 and 2, not 1; the l. 434 threshold is loose.
+
+## Conclusion (paper additions), 2026-12-06 06:54 PT
+Theorem D(ii) (approximate geometric progressions; λ_k = ϑ^{±k} for every ϑ > 1, and λ_k = k), Remark 5.2 (ℝ^d, balls and cubes), Section 6
+(second construction; |{M > A}| ≥ 3/4), Proposition 7.1 (exact submultiplicativity and dichotomy), Corollary 5.1 (explicit constants): hostile +
+blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**. Together with F1, every result in the draft paper is now verified.

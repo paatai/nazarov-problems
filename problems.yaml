@@ -3174,6 +3174,6 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: for every A a partition of [0,1) into sets E_t with f_t = 1_{E_t}, λ_t = 2^{−t} gives |{M > A}| ≥ 1/2 while Σ‖f_t‖₁ = 1; the best constant for K functions is C(K) ≍ log K (≍ log log Λ for scale span Λ)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: for every A a partition of [0,1) into sets E_t with f_t = 1_{E_t}, λ_t = 2^{−t} gives |{M > A}| ≥ 1/2 while Σ‖f_t‖₁ = 1; the best constant for K functions is C(K) ≍ log K (≍ log log Λ for scale span Λ); also negative for λ_k = ϑ^{±k} (any ϑ > 1) and in ℝ^d'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: nazarov-q9
