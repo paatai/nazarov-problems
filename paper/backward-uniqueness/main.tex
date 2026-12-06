@@ -1,6 +1,6 @@
-\documentclass[11pt]{amsart}
+\documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=1.1in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -229,7 +229,7 @@ At a node $\Theta=(n+1)L$, both formulas (from $J_n$ with $\ell=L$, and from $J_
 \end{lemma}
 
 \begin{proof}
-(a) On $J_n$, $E$ is a combination of two fixed orthonormal vectors with $C^\infty$ coefficients, and $\frac{d}{d\ell}(\cos\phi,\sin\phi)=\eta(-\sin\phi,\cos\phi)$. At a node both one-sided derivatives vanish, because $\eta(0)=\eta(L)=0$. Hence $E$ is $C^1$ across the nodes.
+(a) On $J_n$, $E$ is a combination of two fixed orthonormal vectors with $C^\infty$ coefficients, and the derivative of $(\cos\phi,\sin\phi)$ with respect to $\ell$ is $\eta\,(-\sin\phi,\cos\phi)$. At a node both one-sided derivatives vanish, because $\eta(0)=\eta(L)=0$. Hence $E$ is $C^1$ across the nodes.
 
 (b) The map $(u,v)\mapsto ue_n+ve_{n+1}$ is an isometry from $\R^2$ into $\HH$. On $J_n$ it carries $P(\ell)$ to $\Gamma(\Theta)$ and $P'(\ell)$ to $\dot\Gamma(\Theta)$. Continuity at the nodes was noted above, and the bounds follow from Lemma~\ref{lem:P}(b),(d).
 
@@ -329,7 +329,7 @@ If $t'\le s<t$, both sides vanish.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The operator $A$ of Section~\ref{s:construction} has the stated properties. By Lemma~\ref{lem:regularity}, $x\in C^1([0,\infty);\HH)$ vanishes on $[t',\infty)$, and $Ax\in C^1([0,\infty);\HH)$. Proposition~\ref{prop:lip} is condition \eqref{eq:chord} with $\Lambda=3k=\frac38\gamma_0$. Lemma~\ref{lem:reduction} gives $\cG$ with $\cG(0)=0$ and $\Lip(\cG)\le\frac38\gamma_0\le\gamma$, such that (i) holds at every $t\ge0$ and $x_1=x$, $x_2=0$ are weak $L^2_{\loc}$ solutions. Properties (ii) and (iii), $\sup_t\|x(t)\|=\eps$, and $x(t)\ne0$ for $t<t'$ follow from Lemma~\ref{lem:regularity}(a) and \eqref{eq:x}.
+The operator $A$ of Section~\ref{s:construction} has the stated properties. By Lemma~\ref{lem:regularity}, the functions $x$ and $Ax$ belong to $C^1([0,\infty);\HH)$, and $x$ vanishes on $[t',\infty)$. Proposition~\ref{prop:lip} is condition \eqref{eq:chord} with $\Lambda=3k=\frac38\gamma_0$. Lemma~\ref{lem:reduction} gives $\cG$ with $\cG(0)=0$ and $\Lip(\cG)\le\frac38\gamma_0\le\gamma$, such that (i) holds at every $t\ge0$ and $x_1=x$, $x_2=0$ are weak $L^2_{\loc}$ solutions. Properties (ii) and (iii), $\sup_t\|x(t)\|=\eps$, and $x(t)\ne0$ for $t<t'$ follow from Lemma~\ref{lem:regularity}(a) and \eqref{eq:x}.
 \end{proof}
 
 \section{Remarks and open problems}\label{s:remarks}
@@ -387,7 +387,7 @@ Consequently, if $\inf_nk_n>0$, as for the solution of Theorem~\ref{thm:main}, t
 \end{proposition}
 
 \begin{proof}
-\emph{Step 0.} The proofs of Lemmas~\ref{lem:curve}(a),(c) and~\ref{lem:regularity}(b),(c) on $[0,t')$ used only that $A$ acts on $\operatorname{span}\{e_n,e_{n+1}\}$ as $q^n\diag(1,q)$, together with $\phi'=0$ at the endpoints. They therefore apply on each $J_n$ with $(k,q,\phi,q^n)$ replaced by $(k_n,q_n,\phi_n,\alpha_n)$. Thus $x\in C^1([0,t');\ell^2)$, and $(Ax)'+x=\eps e^{-\Theta}\Gamma(\Theta)$ at $\Theta=\Theta(t)$, where on $J_n$ the vector $\Gamma$ is given by \eqref{eq:E} and \eqref{eq:P} with $(k,q,\phi)$ replaced by $(k_n,q_n,\phi_n)$. The two sides of $\cF(x(t))=(Ax)'(t)+x(t)$, which holds almost everywhere, are continuous on $[0,t')$. Hence
+\emph{Step 0.} On $J_n$ the vectors $E$ and $\dot E$ lie in $\operatorname{span}\{e_n,e_{n+1}\}$, on which $A$ acts as $\alpha_n\diag(1,q_n)$, and $\ip{AE}{E}\ge\alpha_{n+1}>0$. The proofs of Lemma~\ref{lem:curve}(a),(c), of the statements about $\Theta(\cdot)$ in Lemma~\ref{lem:time}, and of Lemma~\ref{lem:regularity}(b),(c) on $[0,t')$ used only these facts and $\phi'=0$ at the endpoints. They therefore apply with $(k,q,\phi,q^n)$ replaced by $(k_n,q_n,\phi_n,\alpha_n)$ on $J_n$. Thus $x\in C^1([0,t');\ell^2)$, and $(Ax)'+x=\eps e^{-\Theta}\Gamma(\Theta)$ at $\Theta=\Theta(t)$, where on $J_n$ the vector $\Gamma$ is given by \eqref{eq:E} and \eqref{eq:P} with $(k,q,\phi)$ replaced by $(k_n,q_n,\phi_n)$. The two sides of $\cF(x(t))=(Ax)'(t)+x(t)$, which holds almost everywhere, are continuous on $[0,t')$. Hence
 \[
 \cF\bigl(\eps e^{-\Theta}E(\Theta)\bigr)=\eps e^{-\Theta}\Gamma(\Theta)\qquad\text{for all }\Theta\ge0 .
 \]

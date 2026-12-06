@@ -1,0 +1,80 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N051. Flatness of AD-regular reflectionless measures for the $n$-Riesz transform (higher-dimensional Jaye--Nazarov scheme)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229, DOI~10.1007/978-3-319-09477-9\_15; arXiv:1307.1156; \S1 Introduction, p.~1, together with Proposition~9.1 \cite{JN14}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Subsequently, Mattila's theorem was generalized to the case of singular integrals in higher dimensions by Mattila and Preiss in \cite{MP95}. To find the analogous generalization of the proof we carry out here would answer a longstanding problem of David and Semmes \cite{DS93}. Very recently, Nazarov, Tolsa, and Volberg \cite{NToV14} completed the solution of the problem of David and Semmes in the case of singular integral operators of co-dimension 1.
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~1]{JN14}
+
+\noindent The proof in \cite{JN14} reduces the Mattila--Melnikov--Verdera theorem to the following classification:
+\begin{quote}
+\textbf{Proposition 9.1.} Suppose that $\mu$ is a non-trivial reflectionless good AD-regular measure. Then $\mu=c\mathcal H^1_{L}$ for a line $L$, and a positive constant $c>0$.
+\end{quote}
+\noindent\hfill --- \cite[\S9]{JN14}
+
+\subsection*{Precise restatement}
+Let $1\le n<d$ be integers and $R_\mu f(x)=\int\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu(y)$. Following \cite{JN14} (where $n=1$, $d=2$): a measure $\mu$ on $\R^d$ is \emph{$C_0$-good} if $\mu(B(x,r))\le C_0r^n$ for all balls and the smoothly regularized operators $R_{\mu,\delta}$ satisfy $\sup_{\delta>0}\|R_{\mu,\delta}\|_{L^2(\mu)\to L^2(\mu)}\le C_0$; it is \emph{AD-regular} if moreover $\mu(B(x,r))\ge c_0r^n$ for all $x\in\operatorname{supp}\mu$, $r>0$; it is \emph{reflectionless} if $\langle R_\mu(\varphi\mu),1\rangle_\mu=0$ for every compactly supported Lipschitz $\varphi$ with $\int\varphi\,d\mu=0$ (the pairing being defined through weak limits of the regularized operators, as in \cite{JN14,JN18}).
+\begin{problem*}
+Let $2\le n\le d-1$. Is every non-trivial good $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform of the form $c\,\mathcal H^n|_L$ for an $n$-plane $L$ and a constant $c>0$?
+\end{problem*}
+By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer would give a new proof of the David--Semmes theorem in codimension~1 and would solve the David--Semmes problem in codimension $>1$ (problem N046).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~9.1]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S10 of \cite{JN14}); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
+\item \emph{$n\ge2$:} open, \emph{including} the AD-regular codimension-one case $n=d-1$. Although AD-regular measures with bounded $(d-1)$-Riesz transform are uniformly rectifiable \cite{NToV14}, uniform rectifiability does not force flatness of reflectionless measures; for the same reason the unrefereed 2026 David--Semmes claim (N046) does not settle this problem.
+\item \emph{Special classes, all $n$:} Chen--Liu--Liu \cite{CLL26} (arXiv:2609.32179, September 2026, unrefereed) prove flatness, under polynomial growth and a large-scale lower mass bound, for (i) measures on Lipschitz graphs with finite $\dot H^{1/2}$ energy and an $L^2$-perturbed density, and (ii) measures that are flat outside a compact set.
+\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite[Question~4.10]{Tol26}: ``Only in the case $n=1$ is the answer to this question known, and it is true, as shown by Jaye and Nazarov''. Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. Chen--Liu--Liu \cite{CLL26}: ``That survey records the classification for $n=1$ and lists the case $2\le n\le d-1$ as open, including the AD-regular codimension-one case.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JN14} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+\bibitem{MP95} P.~Mattila, D.~Preiss, \emph{Rectifiable measures in $\R^n$ and existence of principal values for singular integrals}, J.\ London Math.\ Soc.\ (2) \textbf{52} (1995), no.~3, 482--496.
+\bibitem{DS93} G.~David, S.~Semmes, \emph{Analysis of and on uniformly rectifiable sets}, Math.\ Surveys Monogr.\ \textbf{38}, Amer.\ Math.\ Soc., Providence, RI, 1993.
+\bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+\bibitem{MMV96} P.~Mattila, M.~Melnikov, J.~Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann.\ of Math.\ (2) \textbf{144} (1996), no.~1, 127--136.
+\bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
+\bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+\bibitem{CLL26} L.~Chen, H.~Liu, H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, arXiv:2609.32179 (September 2026), unrefereed.
+\bibitem{Tol25} X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, arXiv:2512.14534 (v2 February 2026).
+\bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\end{thebibliography}
+\end{document}

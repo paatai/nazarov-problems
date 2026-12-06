@@ -152,8 +152,23 @@ def bounds1(P, iv):
     return bounds2(P2, ((mpq(0), mpq(0)), iv))
 
 
-def part_B():
-    Db = coeffs(D_t, (Tt,))
+def exact_identities():
+    """D(t*) = D'(t*) = 0 for kappa = kappa(t*) (both computed in Q(t*) = Q[T]/p6), and kappa(t*) = J(sigma(t*), t*, 0)."""
+    T = sp.symbols('T')
+    p6T = sp.Poly(T ** 6 + 2 * T ** 5 + 8 * T ** 4 + 6 * T ** 3 + 7 * T ** 2 + 16 * T - 4, T)
+    kT = T ** 5 / 30 + T ** 4 / 20 + T ** 3 / 30 + T ** 2 / 60 + T / 10 + sp.Rational(1, 15)
+    sT = T ** 5 / 36 - T ** 4 / 12 + 5 * T ** 3 / 36 - 19 * T ** 2 / 36 + sp.Rational(4, 3) * T + sp.Rational(7, 9)
+    red = lambda e: sp.Poly(sp.expand(e), T).rem(p6T)
+    # kappa*Den - Num at (sigma, T, 0) must vanish  <=>  J(sigma(t*), t*, 0) = kappa(t*)  (Den(t*) != 0)
+    ok0 = red((K * Den - Num).subs({C: 0, S: sT, Tt: T, K: kT})).is_zero
+    ok1 = red(D_t.subs({Tt: T, K: kT})).is_zero
+    ok2 = red(sp.diff(D_t, Tt).subs({Tt: T, K: kT})).is_zero
+    print("exact in Q(t*): J(sigma,t*,0) = kappa(t*): %s;  D(t*) = 0: %s;  D'(t*) = 0: %s" % (ok0, ok1, ok2))
+    assert ok0 and ok1 and ok2
+
+
+def part_B(D_shift=0):
+    Db = coeffs(D_t - D_shift, (Tt,))
     D2b = coeffs(D2_t, (Tt,))
     bb = coeffs(b_t, (Tt,))
     # I* around t*
@@ -207,8 +222,11 @@ def part_B():
     print("Part B: alpha(s,1) = 24k(1+s) > 0; a(t) = (1-t)^2 (t^2+(2-12k)t+3) > 0 on [0,1) since 12k < 2.  PASSED")
 
 
-def part_C(max_depth=40):
-    Pb, P2, P3a, P3b = (coeffs(e, (S, Tt)) for e in (beta, G2, G3a, G3b))
+def part_C(max_depth=40, beta_shift=0):
+    """beta_shift != 0 is only used by the mutation tests (test_certify_F.py)."""
+    bet = beta - beta_shift
+    Pb, P2, P3a, P3b = (coeffs(e, (S, Tt)) for e in (
+        bet, sp.expand(12 * alpha - bet ** 2), sp.expand(bet + 6 * cmax), sp.expand(alpha + bet * cmax + 3 * cmax ** 2)))
     stats = dict(C1=0, C2=0, C3=0, empty=0, partA=0, maxdepth=0)
     minC2 = None
     stack = [((mpq(0), mpq(16)), (mpq(0), mpq(1)), 0)]
@@ -255,6 +273,8 @@ if __name__ == "__main__":
     Jf = sp.lambdify((S, Tt), (-Num / Den).subs(C, 0) * -1, 'mpmath')
     print("J(sigma(t*),t*,0) =", mp.nstr(Jf(mp.mpf(int(sigma(tl).numerator)) / int(sigma(tl).denominator),
                                             mp.mpf(int(tl.numerator)) / int(tl.denominator)), 45))
+    assert sp.expand(alpha + beta * C + 3 * C ** 2 - Phi) == 0 and sp.expand(G3b - (alpha + beta * cmax + 3 * cmax ** 2)) == 0
+    exact_identities()
     part_B()
     part_C()
     print("total time %.1fs" % (time.time() - t0))

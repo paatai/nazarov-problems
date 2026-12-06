@@ -1,0 +1,76 @@
+% Nazarov problem collection -- N163
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cH}{\mathcal{H}}
+
+\title{N163. Schwartz-convergent interpolation formula for supercritical Fourier uniqueness pairs}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} A.~Kulikov, F.~Nazarov, M.~Sodin, \emph{Fourier uniqueness and non-uniqueness pairs}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{21} (2025), no.~1, 84--130; arXiv:2306.14013, DOI 10.15407/mag21.01.04 \cite{KNS}. Location: \S2.2 ``Interpolation formula'', remark after Corollary~2, p.~8 of arXiv v1. The question is also recorded as attributed to KNS by Cassese--Ramos \cite{CR}.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+On the other hand, it is important to note that the functions $a_\lambda,b_\mu$ depend on $s$ and that we do not know whether there exists a similar interpolation formula convergent in the topology of the Schwartz space $\cS$.
+\end{quote}
+\hfill --- \cite[\S2.2, after Corollary 2]{KNS}
+
+\subsection*{Precise restatement}
+Fourier transform: $\widehat f(\xi)=\int_\R f(x)e^{-2\pi i\xi x}\,dx$. Let $\Lambda=(\lambda_j)_{j\in\Z}$, $M=(\mu_j)_{j\in\Z}$ be increasing sequences tending to $\pm\infty$ as $j\to\pm\infty$, and $1<p,q<\infty$, $\frac1p+\frac1q=1$. The pair $(\Lambda,M)$ is \emph{supercritical} if
+\[
+\limsup_{|j|\to\infty}|\lambda_j|^{p-1}(\lambda_{j+1}-\lambda_j)<\tfrac12,\qquad
+\limsup_{|j|\to\infty}|\mu_j|^{q-1}(\mu_{j+1}-\mu_j)<\tfrac12,
+\]
+and \emph{subcritical} if the corresponding $\liminf$'s are $>\frac12$. Example: $\Lambda=\{\operatorname{sign}(j)(\frac p2a|j|)^{1/p}\}$, $M=\{\operatorname{sign}(j)(\frac q2a|j|)^{1/q}\}$ is supercritical for $a<1$ and subcritical for $a>1$; $p=q=2$, $a=1$ is the Radchenko--Viazovska pair \cite{RV}. \emph{Theorem 1 of} \cite{KNS}: supercritical pairs are uniqueness pairs for $\cS$, subcritical pairs are not. \emph{Corollary 2 of} \cite{KNS}: if $(\Lambda,M)$ is supercritical and $s\min(p,q)\ge1$, there are $a_\lambda,b_\mu$ in a Hilbert space $\cH_{s,p,q}$ (defined by Sobolev-type conditions of orders $ps$ and $qs$ on $f$ and $\widehat f$) such that
+\[
+f=\sum_{\lambda\in\Lambda}f(\lambda)a_\lambda+\sum_{\mu\in M}\widehat f(\mu)b_\mu\qquad(f\in\cH_{s,p,q}),
+\]
+with convergence in $\cH_{s,p,q}$ and $\|a_\lambda\|\le C(1+|\lambda|)^{(s-\frac12)p+\frac12}$, $\|b_\mu\|\le C(1+|\mu|)^{(s-\frac12)q+\frac12}$; the series converges uniformly together with $n$ derivatives if $s\min(p,q)\ge n+1$. The functions $a_\lambda,b_\mu$ depend on $s$.
+
+\begin{question*}
+For every supercritical pair $(\Lambda,M)$, are there $a_\lambda,b_\mu\in\cS$ (independent of $s$) such that the formula above holds for every $f\in\cS$ with convergence in the Fr\'echet topology of $\cS$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Cassese--Ramos} \cite{CR} (2025 preprint). Theorem~1.3: if $(x_n)$, $(y_n)$ are even sequences with $\max\bigl(\limsup|x_{n+1}|^D|x_{n+1}-x_n|,\ \limsup|y_{n+1}|^D|y_{n+1}-y_n|\bigr)\le c$, where $D>\frac72$ and $c$ is small enough, then there are $h_n,g_n\in\cS$ with $f=\sum f(x_n)h_n+\sum\widehat f(y_n)g_n$ converging in $\cS$ for all $f\in\cS$. In particular, for $\alpha,\beta<\frac29$ and a suitable constant $c$, the power pair $(\{\pm cn^\alpha\},\{\pm cn^\beta\})$ admits such a formula. They call this ``a first partial answer to a question posed by the authors of [KNS]''.
+\item Cassese--Ramos also prove (Corollary~4.2) that for a supercritical pair an absolutely Schwartz-convergent formula exists iff $\{(f(x_n),\widehat f(y_n)):f\in\cS\}$ is complemented in $\mathfrak s\oplus\mathfrak s$ (equivalently, iff a strong Schauder frame exists), and (Theorem~1.2) give Schwartz-convergent formulas for perturbed Radchenko--Viazovska nodes $\sqrt{n+\varepsilon_n}$ with $|\varepsilon_n|<c(1+n)^{-5/4-\delta}$, improving the fixed-order Sobolev regularity of Ramos--Sousa \cite{RS}. They remark that better decay estimates for the Radchenko--Viazovska basis functions would automatically enlarge the admissible range.
+\item \emph{Related.} Berghaus--Bondarenko--Radchenko--Seip--Sun \cite{BBRSS}: the Radchenko--Viazovska basis is not a Riesz basis of the even part of the KNS space. Lysen \cite{Ly}: critical and asymmetric uniqueness pairs. Radchenko's survey \cite{Ra} asks, for the critical case, whether there is a well-behaved interpolation formula.
+\item \emph{What remains.} General supercritical pairs: e.g.\ power pairs $(\{\pm cn^\alpha\},\{\pm cn^\beta\})$, which are supercritical whenever $\alpha+\beta<1$, but are covered only for $\alpha,\beta<\frac29$; and non-even sequences.
+\item \emph{Most recent confirmation of openness.} Cassese--Ramos call their result a ``first partial answer''; none of their three citing works goes further (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNS} A.~Kulikov, F.~Nazarov, M.~Sodin, \emph{Fourier uniqueness and non-uniqueness pairs}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{21} (2025), no.~1, 84--130; arXiv:2306.14013.
+\bibitem{RV} D.~Radchenko, M.~Viazovska, \emph{Fourier interpolation on the real line}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{129} (2019), 51--81.
+\bibitem{CR} G.~Cassese, J.~P.~G.~Ramos, \emph{On the regularity of Fourier interpolation formulas}, arXiv:2503.15733 (2025).
+\bibitem{RS} J.~P.~G.~Ramos, M.~Sousa, \emph{Perturbed interpolation formulae and applications}, Anal.\ PDE \textbf{16} (2023), 2327--2384.
+\bibitem{BBRSS} D.~Berghaus, A.~Bondarenko, D.~Radchenko, K.~Seip, Q.~Sun, \emph{The basis functions of Fourier interpolation}, arXiv:2512.18677 (2025).
+\bibitem{Ly} T.~K.~Lysen, \emph{Critical and asymmetric Fourier uniqueness pairs}, arXiv:2509.17600 (2025).
+\bibitem{Ra} D.~Radchenko, \emph{Fourier uniqueness pairs and interpolation formulas}, in: Proceedings of the 9th European Congress of Mathematics, EMS Press, 2026, doi:10.4171/9ecm/40.
+\end{thebibliography}
+\end{document}

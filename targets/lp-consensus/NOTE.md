@@ -28,3 +28,10 @@ coupon-collector pass: $\mathbb E\tau_{p_2}(\epsilon)\ge(0.19-o(1))N\ln n$. Admi
 - L2 [open/stretch] Fixed $p_1<p_2$ and fixed $\epsilon$ (e.g. $p_1=2,p_2=3,\epsilon=1/4$): is $\sup_{G,f_0}\mathbb E\tau_{p_2}/\mathbb E\tau_{p_1}<\infty$?
   Either a family of graphs with unbounded ratio, or a bound $C(p_1,p_2,\epsilon)$.
 - L3 [optional] the reverse comparison / worst-profile versions.
+
+## 4. Ledger updates
+- 2026-12-06 00:00 PT — constructor A [claimed, audit pending]: L1 (star; explicit constants, n ≥ 1000: E τ_2 ≤ 1.0002N, E τ_{p_2} ≥ 0.1 N ln n
+  in both versions). L2 answered NEGATIVELY for (p_1,p_2,ε) = (2,3,1/4): broom (hub with n leaves, 22% at 1, plus a path of length ⌈√n⌉):
+  E τ_2(1/4) ≤ N(ln n+3), E τ_3(1/4) ≥ 0.0038 N √n for n ≥ 4·10^10 (mechanism: p=2 hub settles at 0.22 < 1/4, p=3 hub ≈ 0.35 while the far
+  end of the path stays near 0). Simulations suggest ratio ≈ n/ln n. General fixed (p_1,p_2,ε) only sketched.
+  Hostile audit + blind reconstruction launched.

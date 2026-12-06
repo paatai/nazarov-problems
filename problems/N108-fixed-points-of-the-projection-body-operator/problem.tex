@@ -1,0 +1,136 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N108. Fixed points of the projection body operator}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the intersection body
+operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010), \S1, p.~2 \cite{FNRZ10}; published as
+\emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642,
+DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+We also note that a similar question for projection bodies (see [Ga], [K]) is much better understood. It is quite easy to
+observe that the projection body of a cube is again (a dilation of) a cube. W.~Weil (see [W]) described the polytopes that
+are stable under the projection body operation. Still the general question of the description of all fixed points remains
+open.
+\end{quote}
+\noindent\cite[\S1, p.~2]{FNRZ10}; the same text is on p.~2631 of \cite{FNRZ11}. The ``similar question'' is the
+question of fixed and periodic points of the intersection body operator (problem N107). Here [Ga] $=$ \cite{Gar95},
+[K] $=$ \cite{Kol05}, [W] $=$ \cite{Wei71}.
+
+\subsection*{Precise restatement}
+For a convex body $K\subset\R^d$ the projection body $\Pi K$ is the origin-symmetric convex body with support function
+\[
+h_{\Pi K}(u)=\mathrm{vol}_{d-1}(K|u^\perp),\qquad u\in S^{d-1},
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ onto $u^\perp$. Since $\Pi(TK)=|\det T|\,T^{-t}\,\Pi K$ for
+$T\in GL(d)$ and $\Pi$ is translation invariant, $\Pi$ acts on convex bodies modulo affine maps. For the cube
+$Q=[-1,1]^d$ one has $h_{\Pi Q}(u)=2^{d-1}\|u\|_1$, i.e.\ $\Pi Q=2^{d-1}Q$; ellipsoids are also fixed points.
+\begin{problem*}
+For $d\ge3$, describe all convex bodies $K\subset\R^d$ with $\Pi K=TK$ for some $T\in GL(d)$ (fixed points of $\Pi$
+modulo linear maps; such $K$ are necessarily centrally symmetric). A closely related task is to classify all convex
+bodies $K$ with $\Pi^2K=cK$, $c>0$.
+\end{problem*}
+The second equation is relevant to Petty's conjectured projection inequality: Petty conjectured that for $n\ge3$ the
+functional $|\Pi K|\,|K|^{1-n}$ is minimized exactly by ellipsoids, and Schneider observed that every minimizer satisfies
+$\Pi^2K=\frac{|\Pi K|}{|K|}K$ (as recalled in \cite[\S9.2]{MSY25}).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Polytopes.} W.~Weil \cite{Wei71} described the polytopes that are stable under the projection body operation;
+in the words of \cite[\S9.2]{MSY25}, ``The polytopes $K$ satisfying (9.6) were completely classified by Weil'', where
+(9.6) is $\Pi^2K=cK$. According to the project's openness check, the solutions are the products of centrally symmetric
+polytopes of dimension $1$ or $2$; in $\R^3$ these are the prisms over centrally symmetric polygons (cubes included).
+\item \textbf{Local results near the ball.}
+ \begin{itemize}
+ \item Saroglou--Zvavitch \cite{SZ17}: if a convex body has absolutely continuous surface area measure whose density is
+ sufficiently close to a constant, then $\Pi^mK$ converges to the ball in the Banach--Mazur distance as $m\to\infty$; in
+ particular the ellipsoid is a local solution of Petty's conjectured inequality, and $\Pi^2K$ homothetic to $K$ forces
+ an ellipsoid in this regime.
+ \item Ivaki \cite{Iva18}: in a $C^2(S^{n-1})$-neighbourhood of the unit ball, the only solutions of $\Pi^2K=cK$ are
+ origin-centred ellipsoids. Ivaki \cite{Iva17} gives partial answers for the fixed points of the second mixed projection
+ operator and for iterates of the projection and centroid operators (Open Problems 4.5, 4.6 of Gardner's book and 12.9
+ of Lutwak's survey).
+ \item Ortega-Moreno--Schuster \cite{OMS21}: for every sufficiently regular even Minkowski valuation $\Phi$ that is
+ homogeneous and intertwines rigid motions, balls are the only solutions of $\Phi^2K=\alpha K$ in a neighbourhood of the
+ unit ball.
+ \end{itemize}
+\item \textbf{Related problems.} Y.~Zhang \cite{Zha26} treats Petty's polar projection problem ($\Pi K=cK^\circ$ forces an
+ellipsoid), a different equation. Petty's projection inequality itself, whose minimizers would satisfy $\Pi^2K=cK$, is
+reported proved for $n=3$ in an AI-assisted 2026 paper by Chen, Feng, Li, Xi and Xu (as reported in Gardner's update
+\cite{Gar26}; not checked by us) and for bodies of revolution by Mielke-Sulz \cite{MS26}. Neither result classifies the
+fixed points; the cube is a fixed point that is not a minimizer.
+\item \textbf{Best known now:} complete classification for polytopes \cite{Wei71}; near the ball (in the
+curvature-function or $C^2$ sense) the only solutions of $\Pi^2K=cK$ are ellipsoids \cite{SZ17,Iva18,OMS21}. Since
+non-smooth bodies (Weil's products) are solutions, the task is a classification, not a rigidity statement for
+ellipsoids.
+\item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``It is therefore
+very interesting to classify those convex bodies $K$ in $\R^n$ ($n\ge3$) such that $\Pi^2K=cK$, (9.6) [\ldots] even
+$K=B_\infty^n$ satisfies (9.6). The polytopes $K$ satisfying (9.6) were completely classified by Weil [77].'' Gardner's
+update \cite{Gar26} (September 14, 2026), in its report on Problem 4.4 of \cite{Gar06}, lists only the local results
+above.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{FNRZ10}
+\bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
+intersection body operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010).
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The unit ball is an attractor of the
+intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, DOI 10.1016/j.aim.2010.07.018.
+\bibitem[Gar95]{Gar95} R.~J.~Gardner, \emph{Geometric Tomography}, Cambridge Univ. Press, New York, 1995.
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+Cambridge Univ. Press, Cambridge, 2006.
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[Iva17]{Iva17} M.~N.~Ivaki, \emph{The second mixed projection problem and the projection centroid conjectures},
+J. Funct. Anal. \textbf{272} (2017), no.~12, 5144--5161, DOI 10.1016/j.jfa.2017.02.005.
+\bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection
+inequality}, Mathematika \textbf{64} (2018), 1--19, DOI 10.1112/S0025579317000444.
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer.
+Math. Soc., Providence, RI, 2005.
+\bibitem[MS26]{MS26} F.~Mielke-Sulz, \emph{The Petty conjecture for convex bodies of revolution}, arXiv:2609.13517
+(2026).
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body
+operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
+\bibitem[OMS21]{OMS21} O.~Ortega-Moreno, F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math.
+\textbf{392} (2021), 108017, DOI 10.1016/j.aim.2021.108017; arXiv:2104.11552.
+\bibitem[SZ17]{SZ17} C.~Saroglou, A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's
+conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630, DOI 10.1016/j.jfa.2016.08.015;
+arXiv:1511.03381.
+\bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel)
+\textbf{22} (1971), 664--672.
+\bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).
+\end{thebibliography}
+\end{document}

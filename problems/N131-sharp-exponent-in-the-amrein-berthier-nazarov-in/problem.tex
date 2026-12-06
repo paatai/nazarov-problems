@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N131. Sharp exponent in the Amrein--Berthier--Nazarov inequality ($\pi/2$ conjecture)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Amrein--Berthier--Nazarov inequality, annihilating pairs).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~2, \S2.2 (``Strong annihilation of sets of finite measure''), remark right after the proof of Theorem~2.2.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Of course, the constant factor in the exponent is estimated very roughly. Analyzing the proof thoroughly one may observe that our method provides a possibility to estimate the constants $C$ and $C'$ from above by $A_\delta e^{(w+\delta)\mu(E)\mu(\Sigma)}$, where $\delta>0$ is an arbitrary small positive number, $A_\delta$ is a constant depending on $\delta$ only, and $w:=\inf_{\alpha\in(0,1)}\bigl(\frac2\alpha\log\frac{16e}\pi\frac1{1-\alpha}\bigr)<10.6$, which is nevertheless very far from the conjectured inequality $C\le A_\delta e^{(\frac\pi2+\delta)\mu(E)\mu(\Sigma)}$ (the latter cannot be essentially improved, which can be shown by the example $f=e^{-\pi x^2}$, $E=\Sigma=[-a,a]$, $a\to+\infty$).
+\end{quote}
+\noindent --- \cite[\S2.2, after the proof of Theorem~2.2]{N93}.
+
+\subsection*{Precise restatement}
+Let $\hat f(\lambda)=\int_\R f(x)e^{-2\pi i\lambda x}\,dx$ and $\mu=|\cdot|$ be Lebesgue measure. For measurable $E,\Sigma\subset\R$ of finite measure let $C(E,\Sigma)$ be the best constant in
+\[
+\|f\|_{L^2(\R)}^2\le C\Bigl(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2\Bigr)\qquad(f\in L^2(\R)),
+\]
+and $C'(E,\Sigma)$ the best constant in $\int_\Sigma|\hat f|^2\le C'\int_{\R\setminus\Sigma}|\hat f|^2$ for $f$ supported in $E$. If $\cos\alpha=\|P_\Sigma P_E\|$, where $P_E$ is multiplication by $\mathbf 1_E$ and $P_\Sigma$ the Fourier multiplier by $\mathbf 1_\Sigma$, then $C=1/(2\sin^2\frac\alpha2)=1/(1-\cos\alpha)$ and $C'=\cot^2\alpha$ \cite[\S2.2]{N93}. Put
+\[
+\kappa^*:=\limsup_{t\to\infty}\frac1t\sup\{\log C(E,\Sigma):\ \mu(E)\mu(\Sigma)\le t\}.
+\]
+\begin{problem*}
+Determine $\kappa^*$, the optimal exponent in $C(E,\Sigma)\le A_\delta e^{(\kappa^*+\delta)\mu(E)\mu(\Sigma)}$. The author conjectured $\kappa^*=\pi/2$. In the form recorded in the project's openness check: are two intervals the worst case, i.e.\ is $\kappa^*$ equal to the exponent of $C([-a,a],[-b,b])$ as $ab\to\infty$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Qualitative and quantitative theorems.} $f\not\equiv0$ and $\hat f$ cannot both be supported on sets of finite measure (Benedicks \cite{Ben}), and $C(E,\Sigma)<\infty$ (Amrein--Berthier \cite{AB}). Nazarov \cite[Theorem~2.2]{N93}: $\|f\|_2^2\le130e^{66\mu(E)\mu(\Sigma)}(\int_{\R\setminus E}|f|^2+\int_{\R\setminus\Sigma}|\hat f|^2)$; the proof gives the exponent $w+\delta$ with $w\approx10.59$ (infimum attained at $\alpha\approx0.81$; evaluation in the openness check). For $\mu(E)\mu(\Sigma)<1$ one has $\|f\|_2\le(1-\mu(E)\mu(\Sigma))^{-1/2}(\ldots)$ \cite[\S2.2]{N93}. Jaming \cite{Jam} extended the inequality to $\R^d$, with unspecified constants.
+\item \textbf{Lower bound in the source.} The Gaussian $f=e^{-\pi x^2}$ with $E=\Sigma=[-a,a]$ gives $\kappa^*\ge\pi/2$ \cite{N93}.
+\item \textbf{Intervals.} For $E=[-a,a]$, $\Sigma=[-b,b]$, $\|P_\Sigma P_E\|^2=\lambda_0(c)$ is the top eigenvalue of the time--frequency limiting (sinc-kernel) operator with $c=2\pi ab=\frac\pi2\mu(E)\mu(\Sigma)$, and $1-\lambda_0(c)\sim4\sqrt\pi\,c^{1/2}e^{-2c}$ as $c\to\infty$ (Fuchs \cite{Fuc}, Slepian \cite{Sle}); non-asymptotic bounds are in Bonami--Jaming--Karoui \cite{BJK}. With the formula $C=1/(1-\cos\alpha)$ this gives $C([-a,a],[-b,b])\sim e^{\pi\mu(E)\mu(\Sigma)}/(\pi\sqrt{2\mu(E)\mu(\Sigma)})$, so the exponent for intervals is $\pi$, and the literal value $\pi/2$ cannot be the answer. This combination was not found in the literature; it is recorded in the project's openness check and its audit is part of the project target (Section~3). A numerical check there ($a=b=1.5$) gives $\log C/(\mu(E)\mu(\Sigma))\approx2.86$.
+\item \textbf{What remains open.} The optimal exponent for general sets: only $\pi\le\kappa^*\le w<10.6$ is known (the lower bound by the interval computation above; $66$ in place of $w$ as stated in Theorem~2.2). No rearrangement inequality showing that intervals maximize $\|P_\Sigma P_E\|$ among sets of given measures is known.
+\item \textbf{Most recent confirmation of openness.} Recent papers still use Nazarov's inequality in the form $Ce^{C'\mu(E)\mu(\Sigma)}$ with unspecified constants, e.g.\ Gan--Yang \cite{GY} (2026): ``how to control the size of the constant governing the inequality is more important''. No sharp exponent for general sets was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet. This problem is an active project target (\texttt{targets/abn-constant}); this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{AB} W.~O.~Amrein, A.~M.~Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J.\ Funct.\ Anal.\ \textbf{24} (1977), no.~3, 258--267, DOI 10.1016/0022-1236(77)90056-8.
+\bibitem{Ben} M.~Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J.\ Math.\ Anal.\ Appl.\ \textbf{106} (1985), no.~1, 180--183, DOI 10.1016/0022-247X(85)90140-4.
+\bibitem{Jam} P.~Jaming, \emph{Nazarov's uncertainty principles in higher dimension}, J.\ Approx.\ Theory \textbf{149} (2007), no.~1, 30--41, DOI 10.1016/j.jat.2007.04.005, arXiv:math/0612367.
+\bibitem{Fuc} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J.\ Math.\ Anal.\ Appl.\ \textbf{9} (1964), no.~3, 317--330, DOI 10.1016/0022-247X(64)90017-4.
+\bibitem{Sle} D.~Slepian, \emph{Some asymptotic expansions for prolate spheroidal wave functions}, J.\ Math.\ and Phys.\ \textbf{44} (1965), 99--140, DOI 10.1002/sapm196544199.
+\bibitem{BJK} A.~Bonami, P.~Jaming, A.~Karoui, \emph{Non-asymptotic behavior of the spectrum of the sinc-kernel operator and related applications}, J.\ Math.\ Phys.\ \textbf{62} (2021), no.~3, 033511, DOI 10.1063/1.5140496.
+\bibitem{GY} W.~Gan, Y.~Yang, \emph{Uncertainty principle on $\mathbb T^m\times\mathbb R^n$}, arXiv:2611.11361 (2026).
+\end{thebibliography}
+\end{document}
