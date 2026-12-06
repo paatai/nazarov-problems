@@ -147,8 +147,10 @@
 
 ### W001-Q4: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - Statement: For fixed $0<p<2$ and every $\varepsilon>0$, are there $\delta>0$ and $N_0$ such that $\int_J|f|^p\le\varepsilon\int_{\mathbb T}|f|^p$ for every $N\ge N_0$, every trigonometric polynomial $f$ whose frequencies are pairwise more than $N$ apart, and every arc $J$ with $|J|\le\delta$?
-- Status: STILL OPEN
-- Evidence:
+- Status: SOLVED
+- Solution: A. Bonami and Sz. Gy. Révész, "Integral concentration of idempotent trigonometric polynomials with gaps", Amer. J. Math. 131 (2009), no. 4, 1065–1108, DOI 10.1353/ajm.0.0065, arXiv:0707.3023: Theorem 7, Propositions 9–10 and Remark 15 (arXiv v2 numbering). For 0<p<2, Proposition 10 (via Propositions 16, 19 and Lemma 17) gives, for every arc length, every gap N and every c<1, an idempotent polynomial with gaps >N that puts at least a fraction c of ∫|f|^p on an arc centred at 1/2; so every reading of the question (including the lower-bound one) has a negative answer.
+- Correction (2026-12-06 10:17 PT): the earlier verdict STILL OPEN missed this paper; found by the project target `targets/salem-lp/` (constructor A and hostile audit, `targets/salem-lp/audit_hostile.md`).
+- Evidence (earlier check):
   - "Salem inequality" is the Ingham-type inequality $\sum|c_k|^2\le\frac4{|J|}\int_J|f|^2$ for $\Delta$-separated frequencies and $|J|>4\pi/\Delta$ (Zygmund, *Trigonometric Series* I, Ch. V, Thm 9.1). MathOverflow 28295, "Salem Inequality" (2010), discusses only $p=2$.
   - No work on local $L^p$ versions with $p<2$ for separated spectra was found.
   - My remarks:

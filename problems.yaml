@@ -2836,7 +2836,7 @@ problems:
   year: 2018
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — DKNPS theorems (exponentially many maximal paths with probability ≥ 1 − e^{−δn}) extended to countable atomic weights with E e^{t|ω|} < ∞; an exponential upper tail is necessary for this rate (for integrable weights); lower-tail condition open'
+  our_status: verified (passed hostile audit and blind reconstruction) — DKNPS theorems (exponentially many maximal paths with probability ≥ 1 − e^{−δn}) extended to countable atomic weights with E e^{t|ω|} < ∞; an exponential upper tail is necessary for this rate (for integrable weights); lower-tail condition open
   openness_file: catalog/openness/G_prob_comb.md
   target: lpp-weights
 - id: N212
@@ -3113,11 +3113,15 @@ problems:
   source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
   source_short: Nazarov (web page)
   year: 2008
-  literature_status: STILL OPEN
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'A. Bonami and Sz. Gy. Révész, "Integral concentration of idempotent trigonometric polynomials with gaps", Amer. J. Math. 131 (2009), no. 4, 1065–1108, DOI 10.1353/ajm.0.0065, arXiv:0707.3023: Theorem 7, Propositions 9–10, Remark 15 — negative answer for every 0<p<2 (an idempotent with gaps >N concentrating any fraction c<1 of ∫|f|^p on an arbitrarily short arc).'
+  our_status: found already solved in the literature (Bonami–Révész 2009; our openness check had missed it); a possibly new m-term arc-concentration bound passed the hostile audit only (not pursued)
   openness_file: catalog/openness/W001_unsolved_page.md
   target: salem-lp
+  solution_refs:
+  - label: A. Bonami, Sz. Gy. Révész, Integral concentration of idempotent trigonometric polynomials with gaps, Amer. J. Math. 131 (2009)
+    url: https://doi.org/10.1353/ajm.0.0065
+    locator: Theorem 7, Propositions 9–10, Remark 15
 - id: N233
   slug: uniform-zygmund-type-inequality-for-random-spars
   title: Uniform Zygmund-type inequality for random sparse spectra, |A| = n^p, 1/2<p<1

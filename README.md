@@ -12,7 +12,7 @@ Supporting files: [CATALOG.md](CATALOG.md) (paper-by-paper catalogue), [OPEN_STA
 Progress labels: **verified** (passed hostile audit and blind reconstruction), **claimed, audit pending**,
 **conditional on X**, **gap found**, **No progress yet.**
 
-## Open, partially solved and unclear problems (195)
+## Open, partially solved and unclear problems (194)
 
 ### Weighted inequalities, Bellman functions and dyadic analysis
 
@@ -250,7 +250,6 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N229 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and \|f\|\|g\| integrable? | Nazarov (web page) (2008) | STILL OPEN | verified (passed hostile audit and blind reconstruction) — negative answer: explicit counterexample on the circle and on the line — paper (in preparation): [P. Ivanisvili, Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) | [PDF](problems/N229-does-f-0-hold-for-integrable-f-g-with-disjoint-s/problem.pdf) |
 | N230 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N230-dividing-an-equilateral-triangle-into-n-congruen/problem.pdf) |
 | N231 | Almost periodicity at the centre from almost periodicity on the circle | Nazarov (web page) (2008) | STILL OPEN | verified (passed hostile audit and blind reconstruction) — the literal question is false (limit-periodic construction); the natural bounded version remains open — paper (final): [P. Ivanisvili, Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) | [PDF](problems/N231-almost-periodicity-at-the-centre-from-almost-per/problem.pdf) |
-| N232 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N232-the-salem-ingham-inequality-in-l-p-0-p-2-for-spe/problem.pdf) |
 | N233 | Uniform Zygmund-type inequality for random sparse spectra, \|A\| = n^p, 1/2<p<1 | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N233-uniform-zygmund-type-inequality-for-random-spars/problem.pdf) |
 | N234 | Turán's lemma with exponent B(\|E\|)n, B(0+)=0, when E has small measure | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N234-tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h/problem.pdf) |
 | N235 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | Nazarov (web page) (2008) | STILL OPEN | verified (passed hostile audit and blind reconstruction) — partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² contraction; uniform bound open — paper (final): [P. Ivanisvili, On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | [PDF](problems/N235-uniform-l-bound-for-the-forced-constant-coeffici/problem.pdf) |
@@ -264,7 +263,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N223 | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | attributed () | STILL OPEN | No progress yet. | [PDF](problems/N223-lebesgue-constants-nn-for-dilates-of-any-bounded/problem.pdf) |
 | N225 | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | attributed () | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N225-large-components-and-component-count-variance-fo/problem.pdf) |
 
-## Solved problems (42)
+## Solved problems (43)
 
 Problems stated in Nazarov's papers that have since been solved (no PDF; details in OPEN_STATUS.md). Paper names link to the journal page (DOI) or, failing that, to arXiv.
 
@@ -311,4 +310,5 @@ Problems stated in Nazarov's papers that have since been solved (no PDF; details
 | N222 | Square function of density differences vs. Wolff energy for non-integer $s$ | attributed () | Chousionis–Prat–Tolsa, "Square functions of fractional homogeneity and Wolff potentials", IMRN 2016, DOI 10.1093/imrn/rnv202, arXiv:1410.5272, Theorem 1.1. It "answers a question of F. Nazarov (private communication)". The comparability fails for integer $s$. - The motivating problem, Wolff energy vs. $\\|R^s\mu\\|^2_{L^2(\mu)}$ for non-integer $s\in(1,d-1)$, is the Mateu–Prat–Verdera block of `B_ri |
 | N224 | Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture) | attributed () | Caspers–Potapov–Sukochev–Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. They prove $\\|f(X)-f(Y)\\|_{1,\infty}\le c_{abs}\\|f'\\|_\infty\\|X-Y\\|_1$ in semifinite von Neumann algebras, which contains the conjecture with matching hypotheses. |
 | N226 | Maximal $\gamma_p$-surface area of convex bodies | attributed () | Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball's upper and Nazarov's lower bound, $n^{1/4}$. |
+| N232 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | Nazarov (web page) (2008) | [A. Bonami, Sz. Gy. Révész, Integral concentration of idempotent trigonometric polynomials with gaps, Amer. J. Math. 131 (2009)](https://doi.org/10.1353/ajm.0.0065), Theorem 7, Propositions 9–10, Remark 15 |
 | N236 | Is every F_σδ subset of the circle a set of convergence of a power series? | Nazarov (web page) (2008) | - T. W. Körner, "The behavior of power series on their circle of convergence", in *Banach Spaces, Harmonic Analysis, and Probability Theory* (Storrs 1980–81), Lecture Notes in Math. 995, 1983, pp. 54–94, DOI 10.1007/BFb0061888, zbMATH 0518.30005, Theorem 6.2. MathOverflow 49395 quotes it: "Theorem (Körner). There is a $G_\delta$ subset of $C$ that is not a set of convergence. (This is theorem 6.2 |

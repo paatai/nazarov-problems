@@ -6,6 +6,7 @@ Targets:
   N3  : T1(root) / max(Q, sup P2, sup P3, sup T2)
   N3w : T1(root) / max(Q, sup P2, sup T2)          ((1.3) dropped; it is implied by (1.1)+(T0-2))
   M3' : T1(root) / max(Q, sup P2, sup P3)          ((T0-2) dropped)
+  W12 : T1(root) / max(Q, sup P2)                  (only the w-side Carleson data)
   N2  : P2(root) / max(Q, sup P3, sup T1, sup T2)  (bounded by Theorem 1; sanity check)
 """
 import sys
@@ -66,6 +67,8 @@ def make_obj(N, target, beta):
             num = anp.log(t1root); den = [logs["s"], logs["P2"], logs["T2"]]
         elif target == "M3p":
             num = anp.log(t1root); den = [logs["s"], logs["P2"], logs["P3"]]
+        elif target == "W12":
+            num = anp.log(t1root); den = [logs["s"], logs["P2"]]
         elif target == "N2":
             num = anp.log(p2root); den = [logs["s"], logs["P3"], logs["T1"], logs["T2"]]
         return -(num - lse(anp.concatenate(den), beta))
@@ -81,6 +84,8 @@ def exact_ratio(theta, N, target):
         return float(t1root) / max(mx["s"], mx["P2"], mx["T2"]), mx, float(t1root)
     if target == "M3p":
         return float(t1root) / max(mx["s"], mx["P2"], mx["P3"]), mx, float(t1root)
+    if target == "W12":
+        return float(t1root) / max(mx["s"], mx["P2"]), mx, float(t1root)
     return float(p2root) / max(mx["s"], mx["P3"], mx["T1"], mx["T2"]), mx, float(p2root)
 
 

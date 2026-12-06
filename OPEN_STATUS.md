@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 123, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 47 (total 256).
+Counts: STILL OPEN: 122, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 48 (total 256).
 
 ## Summary
 
@@ -129,7 +129,6 @@ Counts: STILL OPEN: 123, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 47 (total 25
 | W001-Q11 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and /f//g/ integrable? | STILL OPEN |
 | W001-Q2 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | STILL OPEN |
 | W001-Q3 | Almost periodicity at the centre from almost periodicity on the circle | STILL OPEN |
-| W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | STILL OPEN |
 | W001-Q5 | Uniform Zygmund-type inequality for random sparse spectra, /A/ = n^p, 1/2<p<1 | STILL OPEN |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | STILL OPEN |
 | W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN |
@@ -266,6 +265,7 @@ Counts: STILL OPEN: 123, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 47 (total 25
 | P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED |
+| W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED |
 | W001-Q8 | Is every F_σδ subset of the circle a set of convergence of a power series? | SOLVED |
 
 ## Details
@@ -4855,8 +4855,10 @@ Counts: STILL OPEN: 123, PARTIALLY SOLVED: 45, UNCLEAR: 41, SOLVED: 47 (total 25
 
 ### W001-Q4: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - Statement: For fixed $0<p<2$ and every $\varepsilon>0$, are there $\delta>0$ and $N_0$ such that $\int_J|f|^p\le\varepsilon\int_{\mathbb T}|f|^p$ for every $N\ge N_0$, every trigonometric polynomial $f$ whose frequencies are pairwise more than $N$ apart, and every arc $J$ with $|J|\le\delta$?
-- Status: STILL OPEN
-- Evidence:
+- Status: SOLVED
+- Solution: A. Bonami and Sz. Gy. Révész, "Integral concentration of idempotent trigonometric polynomials with gaps", Amer. J. Math. 131 (2009), no. 4, 1065–1108, DOI 10.1353/ajm.0.0065, arXiv:0707.3023: Theorem 7, Propositions 9–10 and Remark 15 (arXiv v2 numbering). For 0<p<2, Proposition 10 (via Propositions 16, 19 and Lemma 17) gives, for every arc length, every gap N and every c<1, an idempotent polynomial with gaps >N that puts at least a fraction c of ∫|f|^p on an arc centred at 1/2; so every reading of the question (including the lower-bound one) has a negative answer.
+- Correction (2026-12-06 10:17 PT): the earlier verdict STILL OPEN missed this paper; found by the project target `targets/salem-lp/` (constructor A and hostile audit, `targets/salem-lp/audit_hostile.md`).
+- Evidence (earlier check):
   - "Salem inequality" is the Ingham-type inequality $\sum|c_k|^2\le\frac4{|J|}\int_J|f|^2$ for $\Delta$-separated frequencies and $|J|>4\pi/\Delta$ (Zygmund, *Trigonometric Series* I, Ch. V, Thm 9.1). MathOverflow 28295, "Salem Inequality" (2010), discusses only $p=2$.
   - No work on local $L^p$ versions with $p<2$ for separated spectra was found.
   - My remarks:

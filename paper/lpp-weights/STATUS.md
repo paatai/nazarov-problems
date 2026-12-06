@@ -39,7 +39,12 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
 
 ## Status
 
-- Status: **awaiting two independent paper audits**.
+- Status: **revisions applied, awaiting confirmation by both auditors**.
 - Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 09:54 PT; R1 restrict '(M) ⇒ (T2) for every purely atomic law' to laws with
   E e^{t₀ω₀⁺} < ∞ and say where the lower moment enters; R2 'the only change' is wrong — the gap is replaced in both parts of Lemma 6.2).
-  Paper audit 2: running.
+  Paper audit 2: PASS WITH MINOR REVISIONS (AUDIT_paper_2.md; item 1 'weights of order n' needs ∫_0^∞ P(ω₀⁺ > s)^{1/d} ds < ∞,
+  otherwise order n^d; item 2 'a single large weight' omits the d − 1 staircase corners; item 3 = R1).
+- Revisions: all required items (R1, R2; items 1–3) and the optional suggestions O2, O3, O4 and those of audit 2 applied;
+  O1 not applied (publisher's text not checkable). Request, exact change and new line numbers for each item: REVISIONS.md.
+  Audited main.tex md5 8e9b6cd179862f61f95ba8fb16872d4b (20 pp.); revised main.tex md5 c480fb802a4800d0100c69cc351f6b09,
+  main.pdf md5 5e9dd9872235a6c22e9b7775f91e1f6d (21 pp.). No theorem, proof, constant or rate changed.
