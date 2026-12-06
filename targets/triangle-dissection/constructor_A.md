@@ -98,6 +98,7 @@ orbit counts in $T_v$ must be divisible by $n$. For $T_{(2,1)}$: 378 faces in 9 
 | $T_{(3,1)}$, $n=13,26$ | 1248 | 384 | UNSAT (0.7 s) |
 | $T_{(3,2)}$, $n=19$ | 2508 | 564 | UNSAT (2.7 s) |
 | $T_{(4,1)}$, $n=21$ | 2772 | 633 | UNSAT (4.6 s) |
+| $T_{(5,3)}$ (area 49: side 7, not axis-parallel), $n=7$ | 15582 | 1500 | unresolved (orbit counts: no obstruction; encoding too large, stopped) |
 [proved, computer; solver only, no DRAT]. The obstruction is not purely local: requiring exact cover only of the faces
 whose centroid is within distance $0.6$ of a corner (66 faces) is satisfiable, within $0.8$ (132 of 378 faces) it is
 already UNSAT.

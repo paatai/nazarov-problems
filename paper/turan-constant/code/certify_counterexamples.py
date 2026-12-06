@@ -40,13 +40,13 @@ def C(re, im):
 
 def floor_dec(x, d=6):
     """Decimal string <= every point of the ball x."""
-    k = (x.lower() * 10 ** d).floor().unique_fmpz()
+    k = (x.lower() * 10 ** d).lower().floor().unique_fmpz()
     return f"{Fraction(int(k), 10 ** d):.{d}f}" if k is not None else "?"
 
 
 def ceil_dec(x, d=6):
     """Decimal string >= every point of the ball x."""
-    k = (x.upper() * 10 ** d).ceil().unique_fmpz()
+    k = (x.upper() * 10 ** d).upper().ceil().unique_fmpz()
     return f"{Fraction(int(k), 10 ** d):.{d}f}" if k is not None else "?"
 
 
@@ -112,12 +112,26 @@ EXAMPLES = [
     # n = 3, r = 1.025:  q(t) = u(t) - 0.13 i + 0.29 e^{i(22 t + 1.58)},  eps = 1/1000, i.e.
     # q(t) = 999.87 i - 1000 i e^{i t/1000} + 0.29 e^{1.58 i} e^{22 i t}.
     example("1.05", "0.001", [("0", "-0.13"), ("1", "0")], ("0.29", "0"), "22", "1.58"),
+    # The remaining coefficients are the floating-point optimisers of find_examples.py, rounded to 6 decimals.
+    example("1.03", "0.00001", [("0.000926", "-0.005288"), ("0.845162", "0.147994")],
+            ("-0.057078", "0.325957"), "22.26"),
+    example("1.1", "0.00001", [("0.010819", "-0.036250"), ("0.975615", "0.291165")],
+            ("-0.130220", "0.436332"), "9.12"),
+    example("1.12", "0.00001", [("0.036390", "-0.069282"), ("1.019526", "0.535505")],
+            ("0.293616", "-0.559004"), "5.69"),
+    example("1.03", "0.00001", [("-0.632328", "-0.118511"), ("0.003315", "-0.017689"),
+                                ("1.620717", "0.303754")], ("0.362846", "0.068004"), "35.91"),
+    example("1.1", "0.00001", [("-0.577957", "-0.115649"), ("0.015284", "-0.076382"),
+                               ("1.806353", "0.361452")], ("0.465752", "0.093197"), "16.48"),
+    example("1.01", "0.00001", [("0.000220", "-0.001365"), ("-2.058075", "-0.332549"),
+                                ("0.001292", "-0.007982"), ("3.008282", "0.485380")],
+            ("0.053427", "-0.332230"), "100.46"),
+    example("1.05", "0.00001", [("-0.003742", "0.018544"), ("-1.788032", "-0.355626"),
+                                ("0.010933", "-0.055179"), ("3.032428", "0.606198")],
+            ("0.096533", "-0.478481"), "30.63"),
 ]
 
 if __name__ == "__main__":
     print(__doc__.split("Run:")[0])
-    worst = None
-    for ex in EXAMPLES:
-        rho = certify(ex)
-        worst = rho if worst is None or float(rho.lower()) < float(worst.lower()) else worst
-    print("All certified ratios exceed 1:", all(True for _ in EXAMPLES) and bool(worst > 1))
+    ok = [bool(certify(ex) > 1) for ex in EXAMPLES]
+    print("All certified ratios exceed 1:", all(ok))

@@ -1,0 +1,102 @@
+Rigorous certification of exponential sums q in E_n with
+
+        sup_I |q| / sup_J |q|  >  T_{n-1}(2r - 1),      J = [-1, 1],  I = [-1, x0],  r = (1 + x0)/2,
+
+so that M_n(r) > T_{n-1}(2r - 1) (note 2r - 1 = x0).
+
+All arithmetic is Arb ball arithmetic (python-flint): every computed quantity is a ball that provably
+contains the exact value. All inputs are exact decimal (rational) numbers.
+
+The sums are
+        q(t) = sum_{k=0}^{n-2} a_k u(t)^k + b exp(i (Lam t + phi)),
+        u(t) = (exp(i eps t) - 1)/(i eps) = exp(i eps t/2) * 2 sin(eps t/2)/eps.
+Expanding u^k by the binomial theorem shows that q is a genuine exponential sum with the n distinct
+frequencies 0, eps, ..., (n-2) eps, Lam.
+
+Upper bound for sup_J |q|: J is split into N cells of half-width 1/N. On the cell with midpoint m,
+|q(t)| <= |q(m)| + Lip/N, where Lip >= sup_J |q'|. Since |u(t)| <= |t| and |u'(t)| = 1, the derivative
+of u^k has modulus <= k |t|^(k-1) <= k on J, so Lip = sum_k k |a_k| + Lam |b| is admissible.
+Lower bound for sup_I |q|: the value |q(x0)|.
+
+
+n = 3, x0 = 1.05, r = 1.025, eps = 0.001, Lam = 22, phi = 1.58
+   a_0..a_1 = [('0', '-0.13'), ('1', '0')],  b = ('0.29', '0')
+   frequencies: 0*eps, 1*eps, Lam
+   Lip <= 7.3801, N = 73800 cells, cushion Lip/N <= 0.00010001
+   max of |q| at the N midpoints (floating point, information only) = 1.08914616
+   certified: sup_J |q| <= 1.08924617
+   certified: |q(x0)| >= 1.33560589
+   T_2(x0) = 1.20500000000 (exact rational)
+   certified: sup_I|q| / (T_2(x0) sup_J|q|) >= 1.017572   [ratio > 1: True]
+
+n = 3, x0 = 1.03, r = 1.015, eps = 0.00001, Lam = 22.26, phi = 0
+   a_0..a_1 = [('0.000926', '-0.005288'), ('0.845162', '0.147994')],  b = ('-0.057078', '0.325957')
+   frequencies: 0*eps, 1*eps, Lam
+   Lip <= 8.2243, N = 82243 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000052
+   certified: sup_J |q| <= 1.00010053
+   certified: |q(x0)| >= 1.16784414
+   T_2(x0) = 1.12180000000 (exact rational)
+   certified: sup_I|q| / (T_2(x0) sup_J|q|) >= 1.040940   [ratio > 1: True]
+
+n = 3, x0 = 1.1, r = 1.05, eps = 0.00001, Lam = 9.12, phi = 0
+   a_0..a_1 = [('0.010819', '-0.036250'), ('0.975615', '0.291165')],  b = ('-0.130220', '0.436332')
+   frequencies: 0*eps, 1*eps, Lam
+   Lip <= 5.1710, N = 51710 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000037
+   certified: sup_J |q| <= 1.00010038
+   certified: |q(x0)| >= 1.43990105
+   T_2(x0) = 1.42000000000 (exact rational)
+   certified: sup_I|q| / (T_2(x0) sup_J|q|) >= 1.013913   [ratio > 1: True]
+
+n = 3, x0 = 1.12, r = 1.06, eps = 0.00001, Lam = 5.69, phi = 0
+   a_0..a_1 = [('0.036390', '-0.069282'), ('1.019526', '0.535505')],  b = ('0.293616', '-0.559004')
+   frequencies: 0*eps, 1*eps, Lam
+   Lip <= 4.7445, N = 47445 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000050
+   certified: sup_J |q| <= 1.00010051
+   certified: |q(x0)| >= 1.52072151
+   T_2(x0) = 1.50880000000 (exact rational)
+   certified: sup_I|q| / (T_2(x0) sup_J|q|) >= 1.007800   [ratio > 1: True]
+
+n = 4, x0 = 1.03, r = 1.015, eps = 0.00001, Lam = 35.91, phi = 0
+   a_0..a_2 = [('-0.632328', '-0.118511'), ('0.003315', '-0.017689'), ('1.620717', '0.303754')],  b = ('0.362846', '0.068004')
+   frequencies: 0*eps, 1*eps, 2*eps, Lam
+   Lip <= 16.5726, N = 165726 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000165
+   certified: sup_J |q| <= 1.00010165
+   certified: |q(x0)| >= 1.40966215
+   T_3(x0) = 1.28090800000 (exact rational)
+   certified: sup_I|q| / (T_3(x0) sup_J|q|) >= 1.100406   [ratio > 1: True]
+
+n = 4, x0 = 1.1, r = 1.05, eps = 0.00001, Lam = 16.48, phi = 0
+   a_0..a_2 = [('-0.577957', '-0.115649'), ('0.015284', '-0.076382'), ('1.806353', '0.361452')],  b = ('0.465752', '0.093197')
+   frequencies: 0*eps, 1*eps, 2*eps, Lam
+   Lip <= 11.5900, N = 115900 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000149
+   certified: sup_J |q| <= 1.00010150
+   certified: |q(x0)| >= 2.03577655
+   T_3(x0) = 2.02400000000 (exact rational)
+   certified: sup_I|q| / (T_3(x0) sup_J|q|) >= 1.005716   [ratio > 1: True]
+
+n = 5, x0 = 1.01, r = 1.005, eps = 0.00001, Lam = 100.46, phi = 0
+   a_0..a_3 = [('0.000220', '-0.001365'), ('-2.058075', '-0.332549'), ('0.001292', '-0.007982'), ('3.008282', '0.485380')],  b = ('0.053427', '-0.332230')
+   frequencies: 0*eps, 1*eps, 2*eps, 3*eps, Lam
+   Lip <= 45.0472, N = 450472 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000347
+   certified: sup_J |q| <= 1.00010347
+   certified: |q(x0)| >= 1.32113938
+   T_4(x0) = 1.16403208000 (exact rational)
+   certified: sup_I|q| / (T_4(x0) sup_J|q|) >= 1.134850   [ratio > 1: True]
+
+n = 5, x0 = 1.05, r = 1.025, eps = 0.00001, Lam = 30.63, phi = 0
+   a_0..a_3 = [('-0.003742', '0.018544'), ('-1.788032', '-0.355626'), ('0.010933', '-0.055179'), ('3.032428', '0.606198')],  b = ('0.096533', '-0.478481')
+   frequencies: 0*eps, 1*eps, 2*eps, 3*eps, Lam
+   Lip <= 26.1640, N = 261640 cells, cushion Lip/N <= 0.00010000
+   max of |q| at the N midpoints (floating point, information only) = 1.00000717
+   certified: sup_J |q| <= 1.00010717
+   certified: |q(x0)| >= 2.03680501
+   T_4(x0) = 1.90405000000 (exact rational)
+   certified: sup_I|q| / (T_4(x0) sup_J|q|) >= 1.069607   [ratio > 1: True]
+
+All certified ratios exceed 1: True

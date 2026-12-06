@@ -43,7 +43,8 @@ nry-constant (14), smooth-backward-uniqueness (16).
   paper audits 1, 2 running (bc-233517cb…, bc-c4e079c9…).
 - triangle-dissection (W001-Q2 / N230): constructor running (bc-187bb856…).
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): constructor running (bc-6550d817…), launched 11:25 PT.
-- burgers-continuity (P046-Q4 / N171): SOLVED (12:50 PT): H^r continuity at t = 0 on 𝕋 VERIFIED; paper writer running (bc-e129f255…).
+- burgers-continuity (P046-Q4 / N171): SOLVED (12:50 PT): H^r continuity at t = 0 on 𝕋 VERIFIED; paper written (13 pp.);
+  paper audits 1, 2 running (bc-e81979b8…, bc-3f9089b5…).
 
 ## Open but attacked (no full solution): energy-chain uniform bound (W001-Q7; round 4 reduced zero-data case to front stability ML-W);
 lp-boundary conjecture (ML); mps-inequality (C(1) > 0?); basin-tails exact order; smooth BU general C^∞ case (ML∞); cww exact value.
