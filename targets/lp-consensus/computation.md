@@ -7,10 +7,12 @@ $N=|V|$. Error bars are $\pm1$ standard error. Code: `code_comp/` (§6).
 
 ## 0. Bottom line
 
-1. **Star example of NOTE §2 (L1) confirmed** for $n\le10^5$ leaves, $R=10^4$ runs per point: $\mathbb E\tau_2/N$ is within
-   about 1% of 1 for $n\ge300$ ($1.040\pm0.011$ at $n=100$ in the $\epsilon=n^{-1/2}/4$ version; see §3), and $\mathbb E\tau_{p_2}/\mathbb E\tau_2 = 0.62(7)+0.503(10)\ln n$ for $(\epsilon=\frac14,\,p_2=1+3\ln n)$ and
-   $1.22(9)+0.522(12)\ln n$ for $(p_2=3,\,\epsilon=n^{-1/2}/4)$ (WLS fits, $\chi^2=2.2/5$ and $3.7/5$). At $n=10^5$: ratios
-   $6.34\pm0.09$ and $7.19\pm0.10$.
+1. **Star example of NOTE §2 (L1) confirmed** for $n\le10^5$ leaves, $R=10^4$ runs per point:
+   * $\mathbb E\tau_2/N$ is within about 1% of 1 for $n\ge300$, and $1.040\pm0.011$ at $n=100$ in the $\epsilon=n^{-1/2}/4$
+     version (§3);
+   * $\mathbb E\tau_{p_2}/\mathbb E\tau_2=0.62(7)+0.503(10)\ln n$ for $(\epsilon=\frac14,\,p_2=1+3\ln n)$ and
+     $1.22(9)+0.522(12)\ln n$ for $(p_2=3,\,\epsilon=n^{-1/2}/4)$ (WLS fits, $\chi^2=2.2/5$ and $3.7/5$);
+   * at $n=10^5$ the ratios are $6.34\pm0.09$ and $7.19\pm0.10$.
 2. **Fixed $(p_1,p_2,\epsilon)$ (L2): two families with growing ratio.**
    * **Broom** (constructor A's family, re-simulated independently and extended to all four parameter sets; hub with $n$
      bristles, a $\rho$-fraction of them at 1, plus a handle path of length $\lceil\sqrt n\rceil$): the ratio grows like a
@@ -39,17 +41,20 @@ $N=|V|$. Error bars are $\pm1$ standard error. Code: `code_comp/` (§6).
      | $(2,10,\frac14)$ | 50, 0 | $7.67\pm0.31$ | $18.28\pm1.11$ at $M=10^4$ ($n=510001$) | $b=1.56\pm0.10$ |
      | $(2,3,0.1)$ | 30, 5 | $5.93\pm0.21$ | $26.62\pm1.30$ at $M=3000$ ($n=543001$) | $b=3.41\pm0.12$ |
 
-     [heuristic] At fixed $(K,A)$ the growth must stop at some (astronomically large, for $A>0$) $M$; a control with $A=0$
-     shows this saturation already at $M\approx10$ (§4.2). A rigorous unbounded version needs $A\to\infty$ slowly.
+     [heuristic] At fixed $(K,A)$ the growth must eventually stop, because some hub creeps above $\epsilon$ under $p_1$ before
+     $T_s$. With anchors no such run occurred up to $M=10^4$, while the control with $A=0$ saturates already at $M\approx10$
+     (§4.2). A rigorous unbounded version needs $A\to\infty$ slowly.
 3. **Most promising family for an unbounded ratio at fixed $(p_1,p_2,\epsilon)$: the broom** (polynomial growth, already
    $\approx 800$ at $n=6.4\cdot10^4$ for $(2,3,\frac14)$). For large $p_2$ (here $p_2=10$) both families grow slowly: broom
    $17.5\to24.6$ over $n=6.4\cdot10^4\to10^6$; broadcast tree $18.3$ at $n=5.1\cdot10^5$.
 4. **Reverse direction** (context): $\mathbb E\tau_{p_1}\gg\mathbb E\tau_{p_2}$ happens polynomially, e.g. double stars with two
-   clusters: $\mathbb E\tau_2/\mathbb E\tau_3=5.1$ ($a=b=64$) and $10.9$ ($a=b=256$), consistent with $\sqrt a$; for $p_1=1.5$,
-   $p_2=4$ the reverse ratio is in the thousands (§4.4).
-5. A screening survey of the requested families at small sizes ($n\le2047$, $R\le100$, §4.3) found no other mechanism: the
-   largest forward ratios there come from star-of-stars configurations with the root at 1 (broadcast type) and brooms with
-   fractional bristles.
+   clusters: $\mathbb E\tau_2/\mathbb E\tau_3=5.1$ ($a=b=64$) and $10.9$ ($a=b=256$), consistent with $\sqrt a$. For
+   $(1.5,4,\frac14)$, $\mathbb E\tau_{1.5}/\mathbb E\tau_4$ is $392$ ($a=b=64$) and $4194$ ($a=b=256$), growing like
+   $a^{1.7}$ (heuristic $a^{5/3}$), and $4404$ on a 45-vertex dumbbell (§4.4).
+5. A screening survey of the requested families at small sizes ($n\le2047$, $R\le100$, §4.3) found no other mechanism. Its
+   largest forward ratios ($6.0$, $10.8$, $52$ and $10.3$ for the four parameter sets) come from brooms with fractional
+   bristles (lock type), and from stars of stars with the root or a hub at 1 or $K_{a,b}$ with one vertex at 1 (broadcast
+   type). No other family exceeded $4.1$.
 
 ## 1. Model and implementation
 
@@ -343,39 +348,51 @@ Largest forward ratios $\mathbb E\tau_{p_2}/\mathbb E\tau_{p_1}$:
 | $(2,3,\frac14)$ | broom $L=30,M=100$, 22% bristles, 130: $6.0\pm0.8$; star of stars $8\times8$, root, 73: $4.5\pm0.4$; $10\times6\times10$, one hub, 671: $4.2\pm0.4$; $30\times6\times10$, root, 2011: $4.1\pm0.3$ | $K_{10,100}$, one small-side vertex: $3.8\pm0.4$ |
 | $(2,10,\frac14)$ | star of stars $30\times30$, root, 931: $10.8\pm1.0$; $30\times6\times10$, root, 2011: $9.3\pm0.7$; broom $L=30,M=100$, 22%, 130: $8.9\pm0.6$; broom $L=100,M=100$, 22%, 200: $8.9\pm0.5$ | $K_{10,100}$, one small-side vertex: $5.0\pm0.3$ |
 | $(2,3,0.1)$ | broom $L=100,M=100$, 7%, 200: $52\pm6$; broom $L=30,M=100$, 7%, 130: $23\pm7$; star of stars $30\times30$, root, 931: $11.8\pm2.0$; broom $L=10,M=50$, 7%, 60: $9.8\pm0.7$ | $K_{30,30}$, one big-side vertex: $4.6\pm0.3$ |
-SURVEY_15_4_ROW
+| $(1.5,4,\frac14)$ | broom $L=100,M=100$, 30% bristles, 200: $10.3\pm1.0$; star of stars $8\times8\times8$, one hub, 585: $9.8\pm0.4$; $100\times6$, root, 701: $9.4\pm0.8$; broom $L=30,M=100$, 30%, 130: $9.0\pm0.7$ | $K_{10,100}$, one small-side vertex: $4.6\pm0.4$ |
+
+One cell was censored: for $(1.5,4,\frac14)$ the depth-10 binary tree with the left subtree at 1. All four $p_1$ pilot runs
+exceeded $5\cdot10^7$ steps, while $\tau_4\approx7.65\cdot10^5$; this is a reverse-direction cell (§4.4).
 
 Every large forward ratio in the screen comes from one of the two mechanisms of §4.1–4.2. The broadcast mechanism appears
-in the star of stars with the root at 1 and in $K_{a,b}$ with one vertex at 1: a single source is adjacent to many
+in the star of stars with the root or a hub at 1 and in $K_{a,b}$ with one vertex at 1: a single source is adjacent to many
 vertices whose $p_2$-response to it exceeds $\epsilon$ while the $p_1$-response does not. In $K_{a,b}$ these "hubs" are the
 vertices of the opposite side. For example, in $K_{10,100}$ under $p=10$ the big-side response is
 $1/(1+9^{1/9})=0.44>\frac14$, while under $p=2$ it is $0.1$. The ratio $5.0\pm0.3$ there is close to $\ln100+\gamma=5.2$.
 The brooms with fractional bristles use the lock mechanism. Stars, double stars, binary trees, lollipops, spiders, dumbbells
-and the random graphs never exceeded $4.1$ (with $p_2=10$) or $3.7$ (with $p_2=3$).
+and the random graphs never exceeded $4.1$ in any set. The largest of these, $3.6\pm0.2$ for $(1.5,4)$ on a random 3-regular
+graph with one vertex at 1, is again of broadcast type: each neighbour's 4-mean of $\{1,0,0\}$ is $0.44>\frac14$, while its
+1.5-mean is $0.2$.
 
 ### 4.4 Reverse direction ($\mathbb E\tau_{p_1}\gg\mathbb E\tau_{p_2}$)
 
 Here the larger exponent is much faster. The largest reverse ratios in the screen come from bottlenecks between two
 clusters:
 
-| family, profile | $n$ | $(2,3,\frac14)$ | $(2,10,\frac14)$ | $(2,3,0.1)$ |
-|---|---|---|---|---|
-| double star $a=b=16$, hub and its leaves at 1 | 34 | 2.47 | 3.26 | 2.63 |
-| double star $a=b=64$, same | 130 | 5.07 | 8.46 | 5.51 |
-| double star $a=b=256$, same | 514 | 10.9 | 24.2 | 11.6 |
-| binary tree depth 6, left subtree at 1 | 127 | 2.74 | 4.57 | 2.81 |
-| binary tree depth 8, same | 511 | 4.72 | 10.6 | 4.83 |
-| binary tree depth 10, same | 2047 | 8.59 | 26.5 | 8.73 |
-| dumbbell $m=20$, $L=5$, one clique at 1 | 45 | 10.0 | 30.4 | 10.0 |
-| broom $L=100$, $M=100$, all bristles at 1 | 200 | 9.9 | 43.5 | 3.7 |
+| family, profile | $n$ | $(2,3,\frac14)$ | $(2,10,\frac14)$ | $(2,3,0.1)$ | $(1.5,4,\frac14)$ |
+|---|---|---|---|---|---|
+| double star $a=b=16$, hub and its leaves at 1 | 34 | 2.47 | 3.26 | 2.63 | 36.6 |
+| double star $a=b=64$, same | 130 | 5.07 | 8.46 | 5.51 | 392 |
+| double star $a=b=256$, same | 514 | 10.9 | 24.2 | 11.6 | 4194 ($R=13$) |
+| double star $a=b=256$, hub only at 1 | 514 | 8.64 | 14.0 | 10.1 | 3281 ($R=14$) |
+| binary tree depth 6, left subtree at 1 | 127 | 2.74 | 4.57 | 2.81 | 52.7 |
+| binary tree depth 8, same | 511 | 4.72 | 10.6 | 4.83 | 399 ($R=14$) |
+| binary tree depth 10, same | 2047 | 8.59 | 26.5 | 8.73 | $>65$ (censored) |
+| dumbbell $m=20$, $L=5$, one clique at 1 | 45 | 10.0 | 30.4 | 10.0 | 4404 ($R=33$) |
+| preferential attachment $m=1$, $n=500$, BFS half at 1 | 500 | 4.46 | 7.39 | 4.75 | 319 ($R=30$) |
+| broom $L=100$, $M=100$, all bristles at 1 | 200 | 9.9 | 43.5 | 3.7 | 46.2 |
 
-Entries are $\mathbb E\tau_{p_1}/\mathbb E\tau_{p_2}$.
+Entries are $\mathbb E\tau_{p_1}/\mathbb E\tau_{p_2}$, from $R=100$ runs unless stated. Relative errors are $\le2.3\%$ in
+the two-cluster rows (double star with hub and leaves, binary tree, dumbbell, preferential attachment). There the times
+are nearly deterministic: a slow, law-of-large-numbers relaxation across the bottleneck. The hub-only double star rows
+have errors of 5–16%, and the broom rows 8–12%.
 
 [heuristic] On a double star the information crosses the bridge at rate $\asymp a^{-1/(p-1)}$ per hub update, since a hub
 of degree $a+1$ moves a fraction $\approx1/(1+a^{1/(p-1)})$ of the gap toward its single far neighbour. This predicts a
 reverse ratio $\asymp a^{1/(p_1-1)-1/(p_2-1)}$: $a^{1/2}$ for $(2,3)$ (observed growth factors $2.05$ and $2.15$ per factor
-4, i.e. exponent $0.52$–$0.55$) and $a^{8/9}$ for $(2,10)$ (observed exponent $0.69$–$0.76$ and increasing).
-REVERSE_15_4
+4, i.e. exponent $0.52$–$0.55$) and $a^{8/9}$ for $(2,10)$ (observed exponent $0.69$–$0.76$ and increasing). For
+$(1.5,4)$ it predicts $a^{5/3}$, and the observed growth factors are $10.7$ and $10.7$ per factor 4 (exponent $1.71$). So numerically
+the reverse ratio grows polynomially at fixed $(p_1,p_2,\epsilon)$, most steeply for $p_1<2$. There a vertex of degree $d$
+with a single dissenting neighbour moves only a fraction $\approx d^{-1/(p_1-1)}$ ($=d^{-2}$ at $p_1=1.5$) of the gap.
 
 ### 4.5 What the numerics do not show
 
@@ -417,6 +434,11 @@ All under `targets/lp-consensus/code_comp/` (run from that directory; `NUMBA_NUM
 * `star_example.py`: `python3 star_example.py 10000` (§3).
 * `broom.py`: e.g. `python3 broom.py 2_3_0.25 250,1000,4000,16000,64000 200,200,100,40,12 rho` (§4.1).
 * `broadcast.py`: e.g. `python3 broadcast.py 2_3_0.25 10,30,100,300,1000,3000,10000 400 200 3000` (§4.2).
-* `survey.py`: `python3 survey.py 2_3_0.25,1.5_4_0.25,2_10_0.25,2_3_0.1 100` (§4.3).
+* `survey.py`: `python3 survey.py SET[,SET...] R [filter]` (§4.3). Optional environment variables: `SURVEY_TPILOT` (pilot
+  step cap, default $2\cdot10^8$) and `SURVEY_BUDGET` (steps per cell, default $3\cdot10^9$). Runs used:
+  * `python3 survey.py 2_3_0.25 100`, run before the fractional-bristle broom profiles existed; those cells come from
+    `python3 survey.py 2_3_0.25 100 broom` → `survey_2_3_0.25_broom.json`;
+  * `python3 survey.py 2_10_0.25,2_3_0.1 100`;
+  * `SURVEY_TPILOT=5e7 SURVEY_BUDGET=6e8 python3 survey.py 1.5_4_0.25 100`.
 * `summarize.py`: prints the markdown tables of this file from `results/*.json`.
 * `results/`: JSON outputs and logs of every run quoted here.

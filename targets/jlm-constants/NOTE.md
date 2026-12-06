@@ -78,15 +78,35 @@ the one-sided ones. The question "for $\alpha\le 2$" is answered here only on $(
 - A Gaussian rate with variance $c_1R$ is false for $\alpha>1$ (JLM exponent $3\alpha-2>2\alpha-1$).
 - For $\delta>1$ (with $\alpha=2$) the lower tail is empty ($n\ge0$).
 
-## 6. Claims ledger
-- J0 [proved modulo the cited NS variance theorem; derivation in constructor_A.md §2] $\operatorname{Var}n(R)=c_1R+O(1)$.
-- J1 [to prove] Decoupling lemma: for disjoint arcs of length $r\le(\log R)^{4}$ on $R\mathbb T$ with gaps $\ge C\sqrt{\log R}$, the sum of
-  $\delta(f,I_j)$ equals a sum of i.i.d. copies up to error $\Lambda$ outside probability $e^{-c\Lambda/(r^2+\log R)\cdot\log R}$
-  (generalisation of NSV Lemma 12).
+## 6. Claims ledger (planned at launch)
+- J0 [to prove] $\operatorname{Var}n(R)=c_1R+O(1)$ from the NS variance theorem.
+- J1 [to prove] Decoupling lemma. For disjoint arcs of length $r\le(\log R)^{4}$ on $R\mathbb T$ with gaps $\ge C\sqrt{\log R}$, the sum of the
+  $\delta(f,I_j)$ equals a sum of i.i.d. copies up to an error $\Lambda$, outside an event of probability $e^{-c\Lambda\log R/(r^2+\log R)}$.
+  This generalises NSV Lemma 12.
 - J2 [to prove] Variance per unit length of long arcs: $N\operatorname{Var}\delta(f,I_L)=4\pi^2c_1R(1+o(1))$ for the long-arc family.
 - J3 [to prove] (T1) and (T1′).
 
 ## 7. Ledger updates
-- 2026-12-06 — constructor A [claimed, audit pending]: J1, J2, J3 written in `constructor_A.md` (T1′ with $K=16$: any $t_R$ with
-  $t_R/\sqrt R\to\infty$, $t_R(\log R)^{16}/R\to0$). Inputs: NSV Lemmas 5, 8, 10, 11 (hypotheses re-checked), NS variance theorem,
-  Gärtner–Ellis. Numerical evidence in `code_A/` (variance formula; Monte Carlo of arc increments).
+- 2026-12-06, constructor A. All entries below are [proved] in `constructor_A.md`: claimed, audit pending.
+  - J0 is Prop. 3.
+  - J1 is Lemma 6, with $\mathbb P\{|\sum E_j|\ge\Lambda\}\le4\pi Re^{-R^{40}/2}+2e^{-b_1r^2\Lambda/3}+R^{-3b\Lambda/(r^2+\log R)}$ and
+    $\mathbb EE_j^2\le R^{-9}$.
+  - J2 is Prop. 7.
+  - J3 is Theorem 1 = (T1′) with $K=15$: any $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$, plus the full LDP with
+    rate $z^2/(2c_1)$.
+  - J3′: $K=10+5\eta$ for any $\eta\in(0,2]$, by the same proof (§8.2).
+  - J4 is Corollary 2 = (T1): $\lim R^{1-2\alpha}\log\mathbb P\{|n(R)-R^2|>\delta R^\alpha\}=-2\sqrt\pi\,\delta^2/\zeta(3/2)$ for $\alpha\in(\frac12,1)$.
+  - Auxiliary: Lemma 4 (circular arcs are good curves); Lemma 5 (moment and mgf bounds for arc increments, from NSV Lemma 10).
+- Inputs:
+  - NSV Lemmas 5, 8, 10, 11. Hypotheses re-checked. NSV Lemma 11 holds for any cyclically listed collection of disjoint arcs, and its
+    "$R$ large" threshold is numerical.
+  - NS variance theorem (IMRN 2011, arXiv:1003.4251, Thm 1.1, TeX `data/src/P064/main.tex` lines 290–302), extended to $\mathbf 1_{\mathbb D}$
+    by mollification.
+  - Gärtner–Ellis and exponential equivalence (Dembo–Zeitouni Thms 2.3.6, 4.2.13).
+- Not used: cumulant bounds, i.e. the Statulevičius route suggested by the openness check. The suggested value $-\delta^2/(2c_1)$ is
+  confirmed by a different route.
+- Open:
+  - $\alpha=1$: needs an exponential-scale decoupling lemma (M) (constructor_A §8.3), and the rate is presumably non-quadratic.
+  - $\alpha\in(1,\frac43]$: untouched.
+  - The full range $t_R=o(R)$: untouched.
+- Numerical evidence in `code_A/`: the variance formula, and Monte Carlo of the arc increments.

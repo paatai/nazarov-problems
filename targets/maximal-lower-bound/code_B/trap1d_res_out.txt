@@ -62,3 +62,19 @@ delta=0.0625 K=4 q=128: ell=2314 rho_K=0.885 gaps=[8, 16, 34, 70] [39.3s] touch=
    p=1.5: R_p/ideal  cont_box=1.0151 disc_box=1.0111 disc_trap=1.0720
    p=2.0: R_p/ideal  cont_box=1.0148 disc_box=1.0107 disc_trap=1.0718
    p=3.0: R_p/ideal  cont_box=1.0141 disc_box=1.0100 disc_trap=1.0713
+delta=0.125 K=6 q=16: ell=1468 rho_K=0.698 gaps=[2, 4, 9, 19, 41, 86] [18.2s] touch=False
+   t       :  0.950  0.900  0.850  0.800  0.750
+   disc_box :  0.950  1.012  1.036  1.044  1.052
+   disc_trap:  1.128  1.125  1.109  1.122  1.124
+   cont_box :  1.050  1.056  1.053  1.056  1.056
+   p=1.5: R_p/ideal  cont_box=1.0482 disc_box=1.0280 disc_trap=1.1135
+   p=2.0: R_p/ideal  cont_box=1.0476 disc_box=1.0265 disc_trap=1.1127
+   p=3.0: R_p/ideal  cont_box=1.0462 disc_box=1.0234 disc_trap=1.1111
+delta=0.125 K=6 q=24: ell=2208 rho_K=0.696 gaps=[3, 6, 14, 29, 61, 130] [38.2s] touch=False
+   t       :  0.950  0.900  0.850  0.800  0.750
+   disc_box :  1.029  1.031  1.045  1.050  1.053
+   disc_trap:  1.148  1.125  1.116  1.127  1.124
+   cont_box :  1.050  1.056  1.053  1.058  1.057
+   p=1.5: R_p/ideal  cont_box=1.0487 disc_box=1.0358 disc_trap=1.1201
+   p=2.0: R_p/ideal  cont_box=1.0480 disc_box=1.0345 disc_trap=1.1196
+   p=3.0: R_p/ideal  cont_box=1.0466 disc_box=1.0320 disc_trap=1.1186

@@ -36,3 +36,7 @@ coupon-collector pass: $\mathbb E\tau_{p_2}(\epsilon)\ge(0.19-o(1))N\ln n$. Admi
   end of the path stays near 0). Simulations suggest ratio ≈ n/ln n. General fixed (p_1,p_2,ε) only sketched.
   Hostile audit + blind reconstruction launched.
 - 2026-12-06 01:00 PT — Theorems A (L1) and B (L2) **[proved — verified]** (AUDIT.md). Next: paper.
+- 2026-12-06 01:15 PT — Computation (`computation.md`) [numerical]: p-mean solver validated (9e-15); star ratio fits 0.62+0.503 ln n
+  (6.34±0.09 at n=10^5); broom ratio grows like a power: (2,3,1/4) 828±135 at n=64000 (≈ n^0.79); (2,3,0.1) ≈ n^0.78; (1.5,4,1/4) ≈ n^0.45;
+  (2,10,1/4) slow (17.5→24.6). Broadcast tree: ratio ≈ ln M. Reverse direction also fails numerically: for (1.5,4) on double stars
+  E τ_{p1}/E τ_{p2} grows like a^{1.7} (392 → 4194).

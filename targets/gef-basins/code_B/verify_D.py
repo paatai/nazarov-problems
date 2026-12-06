@@ -14,6 +14,8 @@ Checks (numbering as in constructor_B.md, Section 4):
       |f'| > |z| |f| on D;  |g| > EPS on the circle.
  (T)  grad U != 0 on every cell of a cover of T \\ int D, T = region bounded by L, W+, circle, W-.
 Usage: python3 verify_D.py   (writes the polyline to scratch_B/verify_D_wall.txt and a log to stdout)"""
+import os
+import sys
 import time
 import numpy as np
 from flint import arb, acb
@@ -24,6 +26,9 @@ EPS = 1e-7
 C_ARB = arb(41) / 20
 B_ARB = arb(1) / 5
 DX, DY, THETA, RZ = 0.01, 0.02, 0.02, 0.15
+YS = 0.26777          # Q+ = [-DX, DX] x [YS-DY, YS+DY]
+Z0 = 1.43178          # D+ = closed disk |z - Z0| <= RZ
+WALLFILE = "../scratch_B/verify_D_wall.txt"
 
 
 def build_model():
@@ -45,31 +50,58 @@ def build_wall(ys):
     return W
 
 
+def _orient(p, q, r):
+    return np.sign((q - p).real * (r - p).imag - (q - p).imag * (r - p).real)
+
+
 def segments_simple(W):
-    """float check that the polyline is simple (no two non-adjacent segments intersect)."""
-    def inter(a, b, c, d):
-        def orient(p, q, r):
-            return np.sign((q - p).real * (r - p).imag - (q - p).imag * (r - p).real)
-        return (orient(a, b, c) * orient(a, b, d) < 0) and (orient(c, d, a) * orient(c, d, b) < 0)
+    """float check (all pairs) that the polyline is simple: non-adjacent closed segments are disjoint
+    (bounding boxes padded by 1e-9 before the orientation test, so near-touching pairs are reported)."""
     n = len(W) - 1
-    # coarse bucketing for speed
+    xa = np.minimum(W[:-1].real, W[1:].real) - 1e-9
+    xb = np.maximum(W[:-1].real, W[1:].real) + 1e-9
+    ya = np.minimum(W[:-1].imag, W[1:].imag) - 1e-9
+    yb = np.maximum(W[:-1].imag, W[1:].imag) + 1e-9
     for i in range(n):
-        for j in range(i + 2, min(n, i + 400)):
-            if inter(W[i], W[i + 1], W[j], W[j + 1]):
+        cand = np.nonzero((xa[i + 2:] <= xb[i]) & (xb[i + 2:] >= xa[i]) & (ya[i + 2:] <= yb[i]) & (yb[i + 2:] >= ya[i]))[0] + i + 2
+        for j in cand:
+            a, b, c, d = W[i], W[i + 1], W[j], W[j + 1]
+            if _orient(a, b, c) * _orient(a, b, d) <= 0 and _orient(c, d, a) * _orient(c, d, b) <= 0:
                 return False
     return True
+
+
+def seg_dist(c, a, b):
+    d = b - a
+    t = ((c - a) * np.conj(d)).real / abs(d) ** 2
+    t = min(1.0, max(0.0, t))
+    return abs(a + t * d - c)
+
+
+def meets_disk_only_last(W, c, r, margin=1e-6):
+    """all segments except the last stay at distance > r + margin from c; the last ends inside the disk."""
+    ok = all(seg_dist(c, W[k], W[k + 1]) > r + margin for k in range(len(W) - 2))
+    return ok and abs(W[-1] - c) < r - margin and abs(W[-2] - c) > r + margin
 
 
 def main():
     t0 = time.time()
     assert selftest()
     M = build_model()
-    ys = D.saddle_y()
-    W = build_wall(ys)
-    z0 = float(np.sqrt(2.05))
-    np.savetxt("../scratch_B/verify_D_wall.txt", np.c_[W.real, W.imag], fmt="%.17g")
+    ys = YS
+    z0 = Z0
+    if "--load" in sys.argv and os.path.exists(WALLFILE):
+        A = np.loadtxt(WALLFILE)
+        W = A[:, 0] + 1j * A[:, 1]
+        print("loaded wall certificate", WALLFILE)
+    else:
+        W = build_wall(ys)
+        np.savetxt(WALLFILE, np.c_[W.real, W.imag], fmt="%.17g")
+    assert W[0] == DX + 1j * (ys + DY)
+    assert abs(W[-1] - z0) < RZ and all(abs(W[k] - z0) > RZ for k in range(len(W) - 1))
     print("ys = %.12f, wall vertices %d, last %s, |last - z0| = %.5f" % (ys, len(W), W[-1], abs(W[-1] - z0)))
-    assert np.all(W.real >= DX - 1e-15) and np.all(W.imag > 0)
+    assert np.all(W.real >= DX - 1e-15) and np.all(W.imag > 0) and np.all(W[1:].real > DX + 1e-9)
+    assert meets_disk_only_last(W, z0, RZ)
     assert np.abs(W).max() < 2 and z0 + RZ < 2
     assert segments_simple(W)
     allok = True

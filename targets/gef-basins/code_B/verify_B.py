@@ -8,15 +8,19 @@ f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2.5 (Cauchy, ra
  (M)  D_m = closed disk |z - m0| <= rm, m0 = (1+sqrt5)/2 (float):  |w| < 1 on D_m;  <grad U, e^{i phi}> < 0 on the circle.
  (T)  grad U != 0 on a cover of T_a \\ int D_m, T_a bounded by the top side of Q_s, W2, the circle, W1.
 Usage: python3 verify_B.py"""
+import os
+import sys
 import time
 import numpy as np
 from flint import arb, acb
 from ivlib import Model, cbox, check_box_adaptive, check_segment, check_arc, selftest
-from verify_D import cell_meets_poly, segments_simple
+from verify_D import cell_meets_poly, segments_simple, meets_disk_only_last
 import design_B as DB
 
 EPS = 1e-7
 DX, DY, TH, RM = 0.05, 0.05, 0.3, 0.4
+S0, M0 = -0.61803, 1.61803     # Q_s = [S0-DX, S0+DX] x [-DY, DY],  D_m = closed disk |z - M0| <= RM
+F1, F2 = "../scratch_B/verify_B_W1.txt", "../scratch_B/verify_B_W2.txt"
 
 
 def decimate(W, k=4):
@@ -30,16 +34,27 @@ def main():
     t0 = time.time()
     assert selftest()
     M = Model([arb(0), arb(1)], [arb(0), arb(1)], EPS, EPS, 2 * EPS)
-    s0, m0 = DB.S, DB.MX
-    W1f, ok1, W2f, ok2 = DB.walls(TH, DX, DY, RM)
-    assert ok1 and ok2
-    W1, W2 = decimate(W1f), decimate(W2f)
-    W1[0] = s0 - DX + 1j * DY
-    W2[0] = s0 + DX + 1j * DY
-    np.savetxt("../scratch_B/verify_B_W1.txt", np.c_[W1.real, W1.imag], fmt="%.17g")
-    np.savetxt("../scratch_B/verify_B_W2.txt", np.c_[W2.real, W2.imag], fmt="%.17g")
+    s0, m0 = S0, M0
+    if "--load" in sys.argv and os.path.exists(F1) and os.path.exists(F2):
+        A1, A2 = np.loadtxt(F1), np.loadtxt(F2)
+        W1, W2 = A1[:, 0] + 1j * A1[:, 1], A2[:, 0] + 1j * A2[:, 1]
+        print("loaded wall certificates")
+    else:
+        DB.S, DB.MX = s0, m0
+        W1f, ok1, W2f, ok2 = DB.walls(TH, DX, DY, RM)
+        assert ok1 and ok2
+        W1, W2 = decimate(W1f), decimate(W2f)
+        W1[0] = s0 - DX + 1j * DY
+        W2[0] = s0 + DX + 1j * DY
+        np.savetxt(F1, np.c_[W1.real, W1.imag], fmt="%.17g")
+        np.savetxt(F2, np.c_[W2.real, W2.imag], fmt="%.17g")
+    assert W1[0] == s0 - DX + 1j * DY and W2[0] == s0 + DX + 1j * DY
+    for W in (W1, W2):
+        assert abs(W[-1] - m0) < RM and all(abs(W[k] - m0) > RM for k in range(len(W) - 1))
     assert np.abs(W1).max() < 2.5 and np.abs(W2).max() < 2.5 and m0 + RM < 2.5
     assert W1.imag.min() >= DY - 1e-15 and W2.imag.min() >= DY - 1e-15
+    assert np.all(W1[1:].imag > DY + 1e-9) and np.all(W2[1:].imag > DY + 1e-9)
+    assert meets_disk_only_last(W1, m0, RM) and meets_disk_only_last(W2, m0, RM)
     assert segments_simple(W1) and segments_simple(W2)
     assert walls_disjoint(W1, W2)
     print("s0=%.12f m0=%.12f  W1: %d vertices end %s ; W2: %d vertices end %s" % (s0, m0, len(W1), W1[-1], len(W2), W2[-1]))
