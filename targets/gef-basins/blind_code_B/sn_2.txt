@@ -28,3 +28,14 @@
 1427 zeros 13 conf 0 38s
 1428 zeros 11 conf 0 36s
 1429 zeros 10 conf 0 39s
+1430 zeros 11 conf 0 40s
+1431 zeros 11 conf 0 31s
+1432 zeros 11 conf 0 24s
+1433 zeros 11 conf 0 27s
+1434 zeros 11 conf 0 33s
+1435 zeros 13 conf 0 43s
+1436 zeros 10 conf 0 37s
+1437 zeros 8 conf 0 25s
+1438 zeros 11 conf 0 23s
+1439 zeros 11 conf 0 23s
+1440 zeros 10 conf 0 16s

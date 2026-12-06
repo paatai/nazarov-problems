@@ -27,3 +27,15 @@
 1226 zeros 11 conf 0 44s
 1227 zeros 10 conf 0 41s
 1228 zeros 10 conf 0 37s
+1229 zeros 12 conf 0 43s
+1230 zeros 8 conf 0 38s
+1231 zeros 13 conf 0 23s
+1232 zeros 11 conf 0 23s
+1233 zeros 13 conf 0 31s
+1234 zeros 12 conf 0 41s
+1235 zeros 12 conf 0 41s
+1236 zeros 12 conf 0 29s
+1237 zeros 11 conf 0 20s
+1238 zeros 10 conf 0 19s
+1239 zeros 12 conf 0 19s
+1240 zeros 12 conf 0 15s

@@ -246,7 +246,7 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: verified (passed hostile audit and blind reconstruction) — the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate
   openness_file: catalog/openness/A1_bellman.md
   target: mini-observations
 - id: N019
@@ -312,8 +312,9 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — complement: failure at the endpoint p = n/(n−2) for balls (outside the asked range); main question open'
   openness_file: catalog/openness/A2_weights.md
+  target: mini-observations
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
@@ -1966,7 +1967,7 @@ problems:
   year: 2003
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: verified (passed hostile audit and blind reconstruction) — the ideal bound fails even up to constants (κ(c)=0); the exponent c+ε version remains open
   openness_file: catalog/openness/E1_uncertainty.md
   target: mini-observations
 - id: N147
@@ -3088,7 +3089,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: verified (passed hostile audit and blind reconstruction) — the literal question is false (limit-periodic construction); the natural bounded version remains open
   openness_file: catalog/openness/W001_unsolved_page.md
   target: mini-observations
 - id: N232

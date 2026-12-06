@@ -316,4 +316,149 @@ Let $k\ge2$. By multilinearity, $\kappa_k(A_g+N_\phi)=\sum_{j=0}^k\binom kj\kapp
 - $g=0$: $|\kappa_k(N_\phi)|\le C_k\|\phi\|_k^k$ for bounded compactly supported $\phi$ and $k\ge2$ (a variant of P063 Claim 4.4).
 - $\phi=0$: $|\kappa_k(A_g)|\le C_k\|g\|_k^k$.
 
+---
+
+## 2. Part C — Hölder test functions ($0\le\alpha\le1$): Q1 and Q2
+
+### 2.1 Splitting lemma (NS §4, constants tracked) [proved]
+*Let $0\le\alpha\le1$, $h$ real, bounded, measurable, compactly supported, $[h]_\alpha<\infty$, and $R\ge1$. Then $h_L\in C^\infty_c$, $h_H$ is bounded with compact
+support, and:*
+1. $\|h_H\|_\infty\le c_1[h]_\alpha R^{-\alpha}$, with $c_1=1+\int|y|\chi(y)\,dy$.
+2. $\|\Delta h_L\|_\infty\le c_2[h]_\alpha R^{2-\alpha}$, with $c_2=\int(1+|y|)|\Delta\chi(y)|\,dy$.
+3. $\|h_H\|_2^2\le(C_\chi/c_M)R^{-2}\sigma(R,h)^2$.
+4. $\|\Delta h_L\|_2^2\le(16\pi^4C'_\chi/c_M)R^2\sigma(R,h)^2$.
+
+*Proof.*
+1. For $\alpha>0$: $h_H(x)=\int(h(x)-h(x-y))\chi_R(y)\,dy$, so $|h_H(x)|\le[h]_\alpha\int|y|^\alpha\chi_R=[h]_\alpha R^{-\alpha}\int|y|^\alpha\chi$, and $|y|^\alpha\le1+|y|$.
+   For $\alpha=0$: $|h_H|\le2\|h\|_\infty=[h]_0$.
+2. $\int\Delta\chi_R=0$ and $\Delta\chi_R(y)=R^4(\Delta\chi)(Ry)$. So $|\Delta h_L(x)|=|\int(h(x-y)-h(x))\Delta\chi_R(y)\,dy|\le[h]_\alpha R^{2-\alpha}\int|y|^\alpha|\Delta\chi(y)|\,dy$.
+   For $\alpha=0$ use $|\Delta h_L|\le\|h\|_\infty R^2\|\Delta\chi\|_1\le[h]_0R^2c_2$.
+3. $\widehat{\chi_R}(\lambda)=\hat\chi(\lambda/R)$. Plancherel gives $\|h_H\|_2^2=\int|\hat h|^2|1-\hat\chi(\lambda/R)|^2\le C_\chi\int|\hat h|^2\min(|\lambda/R|^4,1)$, and
+   $\min(|\lambda/R|^4,1)\le c_M^{-1}M(\lambda/R)$. Conclude with [V].
+4. $\widehat{\Delta h_L}=-4\pi^2|\lambda|^2\hat h\,\hat\chi(\lambda/R)$, so $\|\Delta h_L\|_2^2=16\pi^4R^4\int|\hat h|^2|\lambda/R|^4|\hat\chi(\lambda/R)|^2\le16\pi^4R^4C'_\chi c_M^{-1}\int|\hat h|^2M(\lambda/R)$.
+   Conclude with [V]. $\square$
+
+### 2.2 Theorem C [proved, given Lemma M]
+*Let $0\le\alpha\le1$ and let $h$ be real, bounded, measurable, compactly supported, with $[h]_\alpha<\infty$. For $R\ge1$ and $k\ge3$:*
+$$|\kappa_k(n(R,h))|\le C_k\,[h]_\alpha^{k-2}R^{-\alpha(k-2)}\,\sigma(R,h)^2,$$
+*where $C_k$ depends only on $k$ (and the fixed $\chi$). Consequently $|\kappa_k(\bar n(R,h)/\sigma(R,h))|\le C_k\big([h]_\alpha/(R^\alpha\sigma(R,h))\big)^{k-2}$. If $R^\alpha\sigma(R,h)\to\infty$,
+then $\bar n(R,h)/\sigma(R,h)\Rightarrow N(0,1)$ by [MM]. The same holds along any sequence $R_\nu\to\infty$ with $R_\nu^\alpha\sigma(R_\nu,h)\to\infty$.*
+
+*Proof.*
+- *Decomposition.* $n(R,h)=n(R,h_L)+n(R,h_H)$. By [EK] applied to $h_L(\cdot/R)\in C^\infty_c$, $n(R,h_L)-\mathbb En(R,h_L)=A_{g_R}$ with $g_R=(2\pi R^2)^{-1}(\Delta h_L)(\cdot/R)$.
+  Also $n(R,h_H)=N_{\phi_R}$ with $\phi_R=h_H(\cdot/R)$. Both $g_R$ and $\phi_R$ are bounded and compactly supported.
+- *Lemma M.* For $k\ge2$, $\kappa_k(n(R,h))=\kappa_k(A_{g_R}+N_{\phi_R})$, so $|\kappa_k(n(R,h))|\le C_k(\|g_R\|_k^k+\|\phi_R\|_k^k)$.
+- *Low part.* Using $\|f\|_k^k\le\|f\|_\infty^{k-2}\|f\|_2^2$ and §2.1,
+  $$\|g_R\|_k^k=(2\pi)^{-k}R^{2-2k}\|\Delta h_L\|_k^k\le(2\pi)^{-k}R^{2-2k}(c_2[h]_\alpha R^{2-\alpha})^{k-2}\tfrac{16\pi^4C'_\chi}{c_M}R^2\sigma^2=c_3^{(k)}[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma^2.$$
+  The exponent is $2-2k+(2-\alpha)(k-2)+2=-\alpha(k-2)$.
+- *High part.* $\|\phi_R\|_k^k=R^2\|h_H\|_k^k\le R^2(c_1[h]_\alpha R^{-\alpha})^{k-2}\frac{C_\chi}{c_M}R^{-2}\sigma^2=c_4^{(k)}[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma^2$. $\square$
+
+*Remark (why there is no loss).* Lemma M bounds cumulants by $L^k$ norms. Interpolating between $L^\infty$ and $L^2$, the $L^2$ factors are exactly
+$\sigma^2$ by NS's two-sided Fourier estimates. Hyperuniformity is therefore used only through [V], and enters the bound for every $k$ simultaneously.
+No block decomposition or almost-independence at scale $\sqrt{\log R}$ is used. NS needed these, and they cost a power $R^{\epsilon}$.
+
+### 2.3 Corollaries
+**Corollary C2 (Q2) [proved, given Theorem C].**
+- For $0<\alpha\le1$, every real $h\in C^\alpha_0$ with $R^\alpha\sigma(R,h)\to\infty$ is normal. This answers Q2 affirmatively. (For $\alpha>1$ the answer was known: NS Cor 1.3.)
+- For $\alpha=0$: every real bounded compactly supported measurable $h$ with $\sigma(R,h)\to\infty$ is normal. For GEF zeros this improves P063 Thm 1.5 [thm_norm],
+  which assumes $\sigma\ge R^\delta$.
+- *Sharpness* (NS [thm-abnormal], P064 l. 1692–1775). $h=|x|^\alpha\psi$, $0<\alpha<1$, has $R^\alpha\sigma\to c>0$ and is not normal. So "$\to\infty$" cannot be relaxed to
+  "$\ge c$".
+
+**Lemma C4 ($R\sigma\to\infty$ off $W^2_2$) [proved].** *If $h\in L^1\cap L^2$ is real and $h\notin W^2_2$, then $R\sigma(R,h)\to\infty$.*
+*Proof.* $R^2\sigma^2=R^4\int|\hat h|^2M(\lambda/R)\ge c_M\int|\hat h(\lambda)|^2\min(|\lambda|^4,R^4)\,d\lambda$. This increases to $c_M\int|\lambda|^4|\hat h|^2=\infty$ by monotone
+convergence. $\square$
+
+**Proposition C3 ($W^2_2$) [proved, given [V], [V1], [V3] and Lemma M].** *Every real compactly supported $h\in W^2_2$, $h\not\equiv0$, is normal.*
+*Proof.*
+
+(i) *Variance.* $R^4M(\lambda/R)=\pi^3|\lambda|^4\sum_aa^{-3}e^{-\pi^2|\lambda|^2/(aR^2)}$ increases to $\pi^3\zeta(3)|\lambda|^4$. By monotone convergence,
+$R^2\sigma^2\to\pi^3\zeta(3)\int|\lambda|^4|\hat h|^2=\frac{\zeta(3)}{16\pi}\|\Delta h\|_2^2=:s_h^2$. Here $s_h>0$, since a compactly supported $h$ with $\Delta h=0$ vanishes.
+
+(ii) *Representation.* Let $h_\varepsilon=h*\chi_\varepsilon$ (mollifier at scale $\varepsilon$). By [EK], $\bar n(R,h_\varepsilon)=A_{g^\varepsilon_R}$ with $g^\varepsilon_R=(2\pi R^2)^{-1}(\Delta h_\varepsilon)(\cdot/R)$. As $\varepsilon\to0$:
+- $\bar n(R,h_\varepsilon)\to\bar n(R,h)$ in $L^2(\mathbb P)$ by [V1];
+- $A_{g^\varepsilon_R}\to A_{g_R}$ in $L^2(\mathbb P)$ by [V3], with $g_R=(2\pi R^2)^{-1}(\Delta h)(\cdot/R)\in L^2$ compactly supported, because $\Delta h_\varepsilon=(\Delta h)*\chi_\varepsilon\to\Delta h$ in $L^2$.
+
+Hence $\bar n(R,h)=A_{g_R}$ a.s.
+
+(iii) *Truncation.* Write $\Delta h=a_T+b_T$ with $a_T=\Delta h\,\mathbb 1_{|\Delta h|\le T}$, and split $A_{g_R}=A_{g_R^T}+A_{e_R^T}$ accordingly.
+- By [V3], $\|A_{e^T_R}\|_2\le C_V(2\pi)^{-1}R^{-1}\|b_T\|_2$.
+- By Lemma M with $\phi=0$, for $k\ge3$:
+  $|\kappa_k(A_{g^T_R})|\le C_k(2\pi)^{-k}R^{2-2k}\|a_T\|_k^k\le C_k(2\pi)^{-k}R^{2-2k}T^{k-2}\|\Delta h\|_2^2$.
+
+(iv) *Conclusion.* Take $T=T(R)=\log R$.
+- $\|A_{e^T_R}\|_2/\sigma\to0$, because $R^{-1}/\sigma\to1/s_h$ and $\|b_{T(R)}\|_2\to0$.
+- $|\kappa_k(A_{g_R^T}/\sigma)|\lesssim(\log R)^{k-2}R^{2-k}\to0$ for $k\ge3$.
+- $\operatorname{Var}(A_{g^T_R}/\sigma)\to1$.
+
+By [MM] and Slutsky, $\bar n(R,h)/\sigma\Rightarrow N(0,1)$. $\square$
+
+This $W^2_2$ case is also covered by the Sodin–Tsirelson CLT together with NS's footnote (P064 l. 318–323). The proof above is self-contained
+given Lemma M.
+
+**Corollary C1 (Q1) [proved, given Theorem C and Prop C3].** *Every real compactly supported Lipschitz $h\not\equiv0$ is normal; in particular
+every $h\in C^1_0\setminus\{0\}$ is.* This answers Q1 affirmatively.
+
+*Proof.* If $h\notin W^2_2$, then $R\sigma\to\infty$ (Lemma C4), and Theorem C with $\alpha=1$ applies. If $h\in W^2_2$, Prop C3 applies. $\square$
+
+Example: $|x|\psi$ has $\sigma^2\asymp R^{-2}\log R$ (openness block), so $R\sigma\asymp\sqrt{\log R}\to\infty$, and Theorem C applies even though NS's $\epsilon$-condition fails.
+
+---
+
+## 3. Part L — Q3 in readings (L) and (wL)
+
+Throughout, $2<p<\infty$ and $\alpha=-2/p\in(-1,0)$. For $T>0$ write $h^{\le}=h\mathbb 1_{|h|\le T}$ and $h^{>}=h\mathbb 1_{|h|>T}$.
+
+### 3.1 Theorem L [proved, given Lemma M and [J]]
+*Let $h\in L^p(\mathbb R^2)$ be real and compactly supported, with $\liminf_{R\to\infty}R^{-2/p}\sigma(R,h)>0$. Then $h$ is normal.* This is NS's conjecture in
+reading (L), with $\epsilon=0$.
+
+*Proof.* Fix $c>0$ and $R_0$ with $\sigma(R,h)\ge cR^{2/p}$ for $R\ge R_0$. Take $T=R^{2/p}$ and let $\varepsilon(t)=\int_{|h|>t}|h|^p\to0$ as $t\to\infty$.
+
+(i) *Tail.* $\|h^>\|_2^2\le T^{2-p}\varepsilon(T)$. By [V1], $\operatorname{Var}n(R,h^>)\le C_MR^2T^{2-p}\varepsilon(T)=C_MR^{4/p}\varepsilon(R^{2/p})=o(\sigma^2)$.
+
+(ii) *Main part.* $X_R=n(R,h^{\le})=N_{\phi_R}$ with $\phi_R=h^{\le}(\cdot/R)$ bounded and compactly supported. By Lemma M ($g=0$), $|\kappa_k(X_R)|\le C_kR^2\|h^{\le}\|_k^k$.
+For $k>p$ and $\delta\in(0,1)$, $\|h^{\le}\|_k^k\le(\delta T)^{k-p}\|h\|_p^p+T^{k-p}\varepsilon(\delta T)$. Since $R^2T^{k-p}=R^{2k/p}$,
+$$|\kappa_k(X_R)|/\sigma^k\le C_kc^{-k}\big(\delta^{k-p}\|h\|_p^p+\varepsilon(\delta R^{2/p})\big).$$
+Let $R\to\infty$ and then $\delta\to0$: $\kappa_k(X_R/\sigma)\to0$ for every $k>p$.
+
+(iii) *Variance.* By (i) and Minkowski, $\operatorname{Var}(X_R)/\sigma^2\to1$.
+
+(iv) *Conclusion.* Apply [J] to $\tilde X_R=(X_R-\mathbb EX_R)/\sigma$ with $m=\lfloor p\rfloor+1\ge3$; only cumulants of order $j\ge m>p$ are needed. So $\tilde X_R\Rightarrow N(0,1)$.
+Then $\bar n(R,h)/\sigma=\tilde X_R+\bar n(R,h^>)/\sigma$, where the last term tends to $0$ in $L^2$ by (i). Slutsky. $\square$
+
+### 3.2 Theorem wL [proved, given Lemma M and [J]]
+*Let $h$ be real and compactly supported with $w:=\sup_{t>0}t^p|\{|h|>t\}|<\infty$ (that is, $h\in L^{p,\infty}$), and $R^{-2/p}\sigma(R,h)\to\infty$. Then $h$ is normal.* This
+is the exact analogue of Q2. In particular NS's conjecture holds in reading (wL): $\sigma>R^{2/p+\epsilon}$ implies normality.
+
+*Proof.* $h\in L^q$ for all $q<p$, so $h\in L^1\cap L^2$. Take $T=R^{2/p}$.
+- *Tail.* $\|h^>\|_2^2=T^2|\{|h|>T\}|+2\int_T^\infty t|\{|h|>t\}|\,dt\le\frac p{p-2}wT^{2-p}$. So $\operatorname{Var}n(R,h^>)\le C_M\frac p{p-2}wR^{4/p}=o(\sigma^2)$.
+- *Main part.* For $k>p$, $\|h^{\le}\|_k^k\le k\int_0^Tt^{k-1}|\{|h|>t\}|\,dt\le\frac k{k-p}wT^{k-p}$. So $|\kappa_k(X_R)|/\sigma^k\le C_k\frac k{k-p}w\,(R^{2/p}/\sigma)^k\to0$.
+- *Conclusion.* As in 3.1 (iii)–(iv). $\square$
+
+### 3.3 Proposition S (sharpness of Theorem wL) [proved]
+*Let $0<s<1$ and $p=2/s$. Let $\psi\in C^\infty_c(\mathbb R^2)$ be radial with $0\le\psi\le1$, $\psi=1$ on $D(0,\frac12)$ and $\mathrm{spt}\,\psi\subset D(0,\varrho)$. Set $h_s=|x|^{-s}\psi$. Then
+$h_s\in L^{p,\infty}\setminus L^p$, and:*
+- *(a) $R^{-s}\bar n(R,h_s)\to X_\infty$ in $L^2(\mathbb P)$, where $X_\infty\notin L^{2/s}(\mathbb P)$. In particular $X_\infty\neq0$ and $X_\infty$ is not Gaussian;*
+- *(b) $R^{-s}\sigma(R,h_s)\to c_s=\|X_\infty\|_2\in(0,\infty)$;*
+- *(c) $\bar n(R,h_s)/\sigma(R,h_s)\to X_\infty/c_s$ in $L^2$, so $h_s$ is not normal.*
+
+*So in Theorem wL the hypothesis "$R^{-2/p}\sigma\to\infty$" cannot be weakened to "$\liminf R^{-2/p}\sigma>0$". By Theorem L, for $h\in L^p$ it can. This is the
+negative-$\alpha$ analogue of NS [thm-abnormal].*
+
+*Proof.*
+- *Scaling.* $n(R,h_s)=R^s\,n(1,G_R)$ with $G_R(x)=|x|^{-s}\psi(x/R)$. Write $G_R=G_1+m_R$, $m_R=|x|^{-s}(\psi(x/R)-\psi(x))$, for $R\ge1$. Then $m_R\in C^\infty_c$, and
+  $m_R=0$ on $D(0,\frac12)$.
+- *Derivative bound.* On $\mathrm{spt}\,\nabla[\psi(\cdot/R)]$ we have $R/2\le|x|\le\varrho R$. Expanding
+  $\Delta(|x|^{-s}u)=s^2|x|^{-s-2}u-2s|x|^{-s-2}x\cdot\nabla u+|x|^{-s}\Delta u$ gives $|\Delta m_R(x)|\le C_\psi|x|^{-s-2}$ for $|x|\ge\frac12$, uniformly in $R\ge1$.
+  Moreover $m_R-m_{R'}=0$ on $D(0,\frac12\min(R,R'))$.
+- *Cauchy.* By [V2] at scale $1$, $\operatorname{Var}n(1,m_R-m_{R'})\lesssim\int_{|x|\ge\min(R,R')/2}|x|^{-2s-4}\to0$. So $\bar n(1,m_R)\to Y_\infty$ in $L^2$.
+- *Limit.* $G_1\in L^1\cap L^2$ because $s<1$, so $\bar n(1,G_1)\in L^2$ by [V1]. Hence $R^{-s}\bar n(R,h_s)\to X_\infty:=\bar n(1,G_1)+Y_\infty$ in $L^2$.
+- *$Y_\infty$ has all moments.* By [EK], $\bar n(1,m_R)=\frac1{2\pi}\int\Delta m_R\,\bar U$. By Minkowski's integral inequality and stationarity,
+  $\|\bar n(1,m_R)\|_q\le\frac1{2\pi}\|\Delta m_R\|_1\|\bar U(0)\|_q$, and $\|\Delta m_R\|_1\le C_\psi\int_{|x|\ge1/2}|x|^{-s-2}<\infty$ uniformly in $R$. Fatou along an a.s.
+  subsequence gives $Y_\infty\in L^q$ for all $q<\infty$.
+- *$\bar n(1,G_1)$ is heavy-tailed.* $G_1\ge0$, so $(\sum_aG_1(a))^q\ge\sum_aG_1(a)^q$, and $\mathbb E\sum_aG_1(a)^q=\pi^{-1}\int|x|^{-sq}\psi^q=\infty$ for $q\ge2/s$. Hence $X_\infty\notin L^{2/s}$.
+  Gaussian variables have all moments, so $X_\infty$ is not Gaussian and $X_\infty\ne0$.
+- (b) and (c) follow from (a). Finally, $|\{h_s>t\}|\le\pi t^{-2/s}$ and $\int|x|^{-2}\psi^p=\infty$ give $h_s\in L^{p,\infty}\setminus L^p$. $\square$
+
 <!-- CONTINUE -->

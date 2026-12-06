@@ -28,3 +28,14 @@
 1827 zeros 11 conf 0 38s
 1828 zeros 10 conf 0 37s
 1829 zeros 12 conf 0 42s
+1830 zeros 12 conf 0 38s
+1831 zeros 11 conf 0 24s
+1832 zeros 8 conf 0 25s
+1833 zeros 9 conf 0 33s
+1834 zeros 10 conf 0 38s
+1835 zeros 11 conf 0 43s
+1836 zeros 10 conf 0 32s
+1837 zeros 11 conf 0 20s
+1838 zeros 11 conf 0 21s
+1839 zeros 11 conf 0 17s
+1840 zeros 10 conf 0 14s

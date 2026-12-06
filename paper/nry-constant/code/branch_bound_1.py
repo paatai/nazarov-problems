@@ -96,7 +96,7 @@ def iv(lo, hi):
 
 
 def main(DM_exp=11, Bm=(835, 837, 10), Bt=(227, 229, 10), BG_exp=6, maxdepth=40):
-    t0 = time.time()
+    t0 = time.process_time()
     tb, mb, kb = kappa_and_pstar()
     print("t* in", tb.str(25), "\nm* in", mb.str(25), "\nkappa in", kb.str(30))
     DM = arb(1) / 2 ** DM_exp
@@ -185,7 +185,7 @@ def main(DM_exp=11, Bm=(835, 837, 10), Bt=(227, 229, 10), BG_exp=6, maxdepth=40)
             stack.append(((ml, mh), (tl, th), (gl, md), d + 1))
             stack.append(((ml, mh), (tl, th), (md, gh), d + 1))
     print("cube certified:", stats, " smallest certified lower bound of Phi on a 'rest' box:", minmargin)
-    print("time %.1fs" % (time.time() - t0))
+    print("cpu time %.1fs" % (time.process_time() - t0))
 
 
 if __name__ == "__main__":

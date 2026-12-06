@@ -50,11 +50,11 @@ A negative answer therefore needs, for every Young function $\Phi$, one pair $(v
 
 ### (b) Full proof
 
-**Lemma 1.1.** Let $\Phi:[0,\infty)\to[0,\infty)$ be a Young function (convex, increasing, $\Phi(0)=0$, not identically zero). Put $t_\Phi:=\sup\{t:\Phi(t)\le1\}\in(0,\infty]$. Then $\|v\|_{L^\Phi(I)}\le\|v\|_{L^\infty(I)}/t_\Phi$.
+**Lemma 1.1.** Let $\Phi:[0,\infty)\to[0,\infty)$ be a Young function (convex, increasing, $\Phi(0)=0$, finite-valued, not identically zero). Put $t_\Phi:=\sup\{t:\Phi(t)\le1\}$. Then $t_\Phi\in(0,\infty)$, and $\|v\|_{L^\Phi(I)}\le\|v\|_{L^\infty(I)}/t_\Phi$.
 
 *Proof.*
-- If $t_\Phi=\infty$ the bound reads $\|v\|_{L^\Phi(I)}\le 0$ in the limit, and in fact $\int_I\Phi(v/\lambda)\le|I|$ for every $\lambda>0$, so the norm is $0$.
-- Otherwise $\Phi(t_\Phi)=1$ by continuity. With $\lambda=\|v\|_\infty/t_\Phi$ we have $v/\lambda\le t_\Phi$ a.e. on $I$, so $\Phi(v/\lambda)\le1$ and the normalized average is $\le1$. $\square$
+- $\Phi$ is continuous with $\Phi(0)=0$, so $t_\Phi>0$. A convex, non-zero, increasing function tends to $\infty$, so $t_\Phi<\infty$, and $\Phi(t_\Phi)=1$ by continuity.
+- With $\lambda=\|v\|_\infty/t_\Phi$ we have $v/\lambda\le t_\Phi$ a.e. on $I$, so $\Phi(v/\lambda)\le1$ and the normalized average is $\le1$. $\square$
 
 So a bound for $\sup_I\langle w\rangle_I\|v\|_{L^\infty(I)}$ gives the one-sided condition for every $\Phi$, with constant multiplied by $1/t_\Phi$. The checker's "$\le3$ for every $\Phi$" is exact only when $\Phi(1)\le1$. Otherwise the constant is $3/t_\Phi$. This is harmless (fix F1.1).
 
@@ -129,7 +129,7 @@ Then $0\le v\le1$, $\|w\|_1=\sum_k2r_k<\infty$, and the following hold:
   - The $J_j$ are disjoint, so $\langle w\rangle_I\le|I|^{-1}\sum_{j:W_j\cap I\ne\emptyset}2r_j\le9$.
 - (ii) For $f$ supported in $W_k$ we have $w^{1/2}f=w_k^{1/2}f$ and $v\ge v_k$. So the norm is at least the copy-$k$ norm, which is $\ge\pi^{-2}\log\frac1{2\eta_k}=\pi^{-2}(k-\log2)\to\infty$. $\square$
 
-Numerics: sampling $\approx 7.5\cdot10^4$ intervals at all scales ($25$ copies) gives a supremum of $1.998$, below the proven bound $9$.
+Numerics: sampling $\approx 6.5\cdot10^4$ intervals at all scales ($25$ copies) gives a supremum of $1.998$, below the proven bound $9$.
 
 Consequences:
 - The answer is negative even with $v\in L^\infty$ and the $L^\infty$ "bump", with $w\in L^1$, and with compact supports. No bump on $v$ of any strength helps.
@@ -149,7 +149,10 @@ Consequences:
 - It is correct for, e.g., $\delta_k=e^{-k}$ with $a_{k+1}-a_k\ge2+2/\delta_{k+1}$.
   - Suppose $I$ meets the $v$-supports of copies $l<\dots<L$.
   - Then $|I|\ge a_L-a_{L-1}-2\ge2/\delta_L$, $\sup_Iv\le2/\delta_L$, and $\langle w\rangle_I\le\sum_k\delta_k/|I|\le1/|I|$, so the product is $\le1$.
-- The phrase "$\gg\delta_k^{-2}$" alone is not sufficient for arbitrary $\delta_k\downarrow0$. Take plateaus: $\delta_k=\varepsilon_j$ on blocks of length $N_j=\varepsilon_j^{-6}$, with $\varepsilon_{j+1}=\varepsilon_j^4$ and gaps $C\delta_k^{-2}$. An interval covering block $j$ and the first copy of block $j+1$ has product $\asymp1/(2C\varepsilon_j)\to\infty$.
+- The phrase "$\gg\delta_k^{-2}$" alone is not sufficient for arbitrary $\delta_k\downarrow0$. Take plateaus: $\delta_k=\varepsilon_j$ on blocks of $N_j=\varepsilon_j^{-6}$ consecutive copies, with $\varepsilon_{j+1}=\varepsilon_j^4$ and the gap before copy $k$ equal to $C\delta_k^{-2}$. Let $I$ run from the start of block $j$ to the near edge of the $v$-support of the first copy of block $j+1$.
+  - Then $|I|\approx N_jC\varepsilon_j^{-2}+C\varepsilon_{j+1}^{-2}=2C\varepsilon_j^{-8}$.
+  - The $w$-mass in $I$ is $N_j\varepsilon_j=\varepsilon_j^{-5}$, and $\sup_Iv\approx1/\varepsilon_{j+1}=\varepsilon_j^{-4}$, because $v$ is largest at the edges of each copy.
+  - So the product is $\approx1/(2C\varepsilon_j)\to\infty$.
 - This is fix F1.2. Proposition 1.4 makes the gluing unnecessary.
 
 **Why the literal question is easy: the mechanism.**
@@ -157,14 +160,23 @@ Consequences:
 - Testing on $f=w^{1/2}\mathbf 1_I$ therefore gives the necessary "one-tailed $A_2$" condition
   $$\sup_I\ \langle w\rangle_I\int_{\mathbb R\setminus I}\frac{v(x)\,|I|}{(|I|+\operatorname{dist}(x,I))^2}dx\ \le\ \pi^2\|M_{v^{1/2}}HM_{w^{1/2}}\|^2 .$$
 - A condition local to $I$ in $v$, such as $\|v\|_{L^\Phi(I)}$, can never control the Poisson tail of $v$.
-- In two-sided bump theory the tail of $v$ is controlled by the bump on $w$, through $\|w\|_{L^\Phi(2^kI)}\gg2^{-k}\langle w\rangle_I$ and $\int^\infty dt/\Phi<\infty$.
-- Hence a single bump on $v$ must fail. Both of the checker's examples are instances: the tail integral diverges for $I=[0,1]$, resp. equals $\asymp\log(1/\delta)$ for $I=[0,\delta]$.
-- The same authors' later paper P087 (§1.2, display (5), `data/src/P087/main.tex` lines 337–351) formulates "bump only one weight at a time" as the pair of separated conditions. That is the meaningful question (P087-Q1). It is not touched: the examples violate the second separated condition $\sup_I\langle v\rangle_I\|w\|_{L^\Phi(I)}<\infty$ for every $\Phi$ with $\Phi(t)/t\to\infty$. For $I=[-R,R]$ in the tail example it equals $\frac{R+1}{2}\cdot\frac1{\Phi^{-1}(2R)}\to\infty$.
+- The tail is controlled precisely by a bump on $w$.
+  - The tail integral is $\lesssim\sum_{k\ge1}2^{-k}\langle v\rangle_{2^kI}$.
+  - Generalized Hölder on $2^kI$ with $\|\mathbf 1_I\|_{L^{\bar\Phi}(2^kI)}=1/\bar\Phi^{-1}(2^k)$, where $\bar\Phi$ is the complementary function, gives $\langle w\rangle_I\le2^{k+1}\|w\|_{L^\Phi(2^kI)}/\bar\Phi^{-1}(2^k)$.
+  - Hence $\langle w\rangle_I\cdot\text{tail}\lesssim K\sum_k1/\bar\Phi^{-1}(2^k)$, with $K=\sup_J\langle v\rangle_J\|w\|_{L^\Phi(J)}$. The sum is finite for the usual bumps, e.g. $L^2$ and log bumps.
+- So the bump on $w$, not the bump on $v$, kills the tail, and a single bump on $v$ must fail.
+- Both of the checker's examples are instances: the tail integral diverges for $I=[0,1]$, resp. equals $\asymp\log(1/\delta)$ for $I=[0,\delta]$.
+- The same authors' later paper P087 (§1.2 "History of the question", display `1sba2`, `data/src/P087/main.tex` lines 337–351) formulates "bump only one weight at a time" as the pair of separated conditions. That is the meaningful question (P087-Q1), and it is not touched.
+  - The examples violate the second separated condition $\sup_I\langle v\rangle_I\|w\|_{L^\Phi(I)}<\infty$ for every $\Phi$ with $\Phi(t)/t\to\infty$, as they must by the previous bullet.
+  - For $I=[-R,R]$ in the tail example it equals $\frac{R+2}{2}\cdot\frac1{\Phi^{-1}(2R)}\to\infty$.
 
 **Side remark in the openness block: "weak type does hold under this condition (P087, Theorem 3.2)".**
 - This is overstated. P087 Theorem 3.2 assumes "$\Phi$ satisfies all conditions from the theorem above", that is, the restrictive $\varepsilon$-hypotheses of P087 Theorem 3.1.
 - Cruz-Uribe–Reznikov–Volberg (Adv. Math. 255 (2014), arXiv:1112.0676, Introduction) state that the weak-type one-sided conjecture "is only known for log bumps". We did not check later progress.
-- For the specific $f=\mathbf 1_{[0,1]}$ of the tail example, $\lambda^2v\{|Hf|>\lambda\}$ is indeed bounded. It is $\approx2\lambda/\pi+\pi^{-2}$ as $\lambda\to0$ and tends to $0$ as $\lambda\to\infty$.
+- For the specific $f=\mathbf 1_{[0,1]}$ of the tail example, $\lambda^2v\{|Hf|>\lambda\}$ is indeed bounded.
+  - It equals $2\lambda/\pi+\pi^{-2}+\lambda^2/4+o(\lambda^2)$ as $\lambda\to0$, from $|Hf(x)|=\pi^{-1}(|x|^{-1}\pm\tfrac12x^{-2}+\dots)$.
+  - It tends to $0$ as $\lambda\to\infty$.
+  - Its maximum is about $0.29$, attained near $\lambda\approx0.3$ (computed by root finding).
 - This is fix F1.3.
 
 ### (c) Novelty
@@ -299,11 +311,14 @@ Numerics for Proposition 2.3. The levels are computed by bisection in $y=-\log x
 | 1/2, 3.773 | 0.01 | −165.97 | 0.0859918 | 0.384 | 0.0859918 |
 | 1/2, 3.773 | 0.001 | −1641.6 | 0.0271317 | 0.122 | 0.0271317 |
 | 1/2, 3.773 | 0.0001 | −16388 | 0.00857785 | 0.0384 | 0.00857785 |
-| 1/4, 6.545 | 0.0001 | −28430 | 0.000794452 | 0.00457 | 0.000794452 |
+| 1/4, 6.545 | 0.0001 | −28429 | 0.000794452 | 0.00457 | 0.000794452 |
 | 3/4, 2.848 | 0.0001 | −12375 | 0.0926167 | 0.323 | 0.0926167 |
 
 Further checks:
-- For $c=\frac12$ and $m=0.01$ the ratio is $0.0859918$ for every $\delta\in\{1.5,2,4,10,40\}$, i.e. independent of $\delta$ once $c\delta>\log2$.
+- For $c=\frac12$ and $m=0.01$ the ratio is $0.085991818$ for every $\delta\in\{1.5,2,4,10,40\}$, identical to 8 digits.
+  - The exact ratio is $e^{-(1-c)(H(m)/m-\log2)}\cdot\frac{(1-x_{c\delta}/2)^{-(1-m)/m}}{(1-x_\delta/2)^{-c(1-m)/m}}$, because $x_t=e^{-(t+H(m)-\log2)/m}(2-x_t)^{-(1-m)/m}$.
+  - So $\delta$ enters only through factors that are $1-O(x_t/m)$, which are astronomically close to $1$ for small $m$.
+  - This also explains the small gap between the "ratio" and "asymptotic" columns at $m=\frac14$.
 - Along the family, ratio $\times(\log\frac1{|E|})^{1/2}\approx1.68,\,1.67,\,1.67$ for $m=10^{-2},10^{-3},10^{-4}$, in line with Corollary 2.4.
 - Already $m=\frac14$ gives $0.459<0.488$.
 
@@ -387,13 +402,14 @@ with $K_n$ depending only on $n$. In particular the centered Lerner inequality f
 
 8. Conclusion: by Minkowski, $\|M_0f_R\|_p\le\|f_R\|_p+\|D\|_p$, which gives the stated bound. $\square$
 
-The argument is exactly endpoint-sharp. For $p<n/(n-2)$, steps 6 and 7 are both of order $R^{n-(n-2)p}$, and the ratio no longer tends to $1$. This is consistent with the middle range being genuinely different.
+The argument is exactly endpoint-sharp. For $p<n/(n-2)$, steps 6 and 7 are both of order $R^{n-(n-2)p}$, so this argument gives no information there. We did not investigate whether the ratio for this family still tends to $1$; the middle range stays open.
 
 Numerics ($n=3$, $p=3$).
 - $M_0f_R$ was computed exactly for the radial $f_R$, using sphere-cap areas: $|S_t\cap B(x,\rho)|=\pi t(\rho^2-(s-t)^2)/s$ for $|s-\rho|\le t\le s+\rho$, where $s=|x|$.
 - The resulting polynomial integrals were written in the centred variable $\tau=t-s$.
 - The supremum over $\rho$ was taken on a 400-point log grid, refined by bounded scalar minimization.
-- The cap formula was validated against 40-digit quadrature at 300 random $(s,\rho,R)$, with maximal relative error $5\cdot10^{-14}$. A first, uncentred floating-point version showed spurious violations of step 3 at radii $\sim10^{-4}$, caused by cancellation; it was discarded.
+- The cap formula was validated against mpmath quadrature at 300 random $(s,\rho,R)$, with maximal relative error $4.6\cdot10^{-14}$.
+- A first, uncentred floating-point version showed a spurious violation of step 3 ($+1.0\cdot10^{-4}$ at $s\approx1.02$, $\rho\approx10^{-4}$), caused by cancellation. mpmath showed it was spurious, and that version was discarded.
 
 | $R$ | $10$ | $10^2$ | $10^3$ | $10^4$ | $10^6$ | $10^8$ |
 |---|---|---|---|---|---|---|
@@ -403,7 +419,7 @@ Numerics ($n=3$, $p=3$).
 | $\|M_0f_R\|_3/\|f_R\|_3$ | 1.00182 | 1.00068 | 1.00039 | 1.00028 | 1.00017 | 1.00013 |
 
 Reading the table:
-- All three pointwise bounds of the proof hold with margin.
+- All three pointwise bounds of the proof hold with margin. On $R\le|x|\le2R$, $\max(M_0f_R-R^{-1})$ takes the same values as the first row.
 - $\|f_R\|_3^3$ grows like $4\pi\log R$ (increments $\approx28.9=4\pi\ln10$ per decade).
 - The ratio tends to $1$, roughly as $0.027/\|f_R\|_3^3\asymp1/\log R$. This is faster than the proven $(\log R)^{-1/3}$.
 
@@ -458,9 +474,11 @@ Proof of the two properties.
 - Thus $(f_k(z))_k$ is the uniform-in-$k$ limit of the $2^M$-periodic partial sums. It is limit-periodic, hence Bohr almost periodic.
 - On the other hand $f_k(0)=1-\delta_{k0}$. If it were almost periodic, so would be $\delta_{k0}=1-f_k(0)$. But an $\varepsilon$-almost period $\tau\ne0$ with $\varepsilon<1$ gives $|\delta_{\tau0}-\delta_{00}|=1$. $\square$
 
-Numerical sanity check (FFT with $2^{18}$ points; arcs wide enough to be resolved):
-- $\varphi_m(0)=\int_{\mathbb T}\varphi_m=1.00000000$ for $m=1,\dots,4$, and $\big||\varphi_m|-e^{-m}\big|\le6\cdot10^{-17}$ off $J_m$.
-- For very short arcs, $|\varphi_m|$ reaches $e^{10^2}$ or more on $J_m$ and the discrete mean is meaningless. The analytic statement is unaffected.
+Numerical sanity check (FFT with $2^{18}$ points). The setup uses four disjoint arcs of length $\approx1.47$ and smooth flat-top bumps, which keeps $\max|\varphi_m|$ moderate.
+- The FFT mean, which equals $\varphi_m(0)$, is $1.0000000000$ for $m=1,2,3$ and $1.0000000002$ for $m=4$, where $\max|\varphi_4|=3.9\cdot10^7$.
+- Off $J_m$, $\big||\varphi_m|-e^{-m}\big|\le1.1\cdot10^{-16}$.
+- For the variant 5.3 the means are $2.0000000000$, $4.0000000000$ and $8.0000001$ for $m=1,2,3$.
+- For short arcs, as in a first attempt with arcs $\subset[2\pi2^{-m},3\pi2^{-m}]$ and peaked bumps, $|\varphi_m|$ reaches $10^{17}$ or more on $J_m$ and the discrete mean is pure rounding noise. The analytic statement is unaffected.
 
 **5.3. Variant robust under mean notions (recommended addition).**
 - Under Besicovitch or Weyl almost periodicity, which are mean notions, $1-\delta_{k0}$ and $\delta_{k0}$ *are* almost periodic: they differ from constants on a set of density $0$. So 5.1 and 5.2 use Bohr's definition in an essential way.

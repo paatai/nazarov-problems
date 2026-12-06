@@ -13,4 +13,17 @@
 - O5 (W001-Q3 literal question false): **VALID** (same 2-adic construction with outer functions).
 
 ## Hostile audit
-- Pending (`audit_hostile.md`); O2′ to be checked separately.
+- Agent: fresh subagent, 2026-12-06 01:55 PT. File: `audit_hostile.md`.
+- O1: **VALID WITH FIXES** — genuine counterexample to the question as literally posed (also a stronger single pair supported in [0,1]
+  with v ≤ 1); folklore-level; the intended question (P087's two-condition separated bump conjecture) untouched. Fixes: explicit constant,
+  explicit gluing condition, qualified weak-type remark.
+- O2: **VALID WITH FIXES** — |E|^c fails, numbers check; and the corrected form κ(c)|E|^c is FALSE: κ(c) = 0 for every c ∈ (0,1), proved
+  with masses m at 0 and 1−m at 2 — the same construction found independently (blind Phase 1) by the blind reconstructor (O2′).
+- O4: **VALID**, apparently new; the endpoint lies outside the range the source asks about (complements the question).
+- O5: **VALID** for Bohr almost periodicity; a variant also works for Besicovitch/Weyl almost periodicity.
+
+## Conclusion
+Hostile + blind both VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 02:50 PT, for O1 (literal
+question of P077-Q2: one-sided bump insufficient; folklore-level), O2′ (P026-Q1: no bound κ(c)|E|^c with κ(c) > 0 — the "ideal" bound fails
+even up to constants; the question with exponent c+ε remains open), O4 (P089-Q1 endpoint p = n/(n−2) fails for balls; outside the
+asked range), O5 (W001-Q3 literal question false; natural bounded version open).

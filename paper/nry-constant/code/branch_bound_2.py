@@ -74,7 +74,7 @@ def enclosures():
 
 
 def main(Bs=(1074, 1076, 10), Bt=(227, 229, 10), Bc_exp=9, maxdepth=60):
-    t0 = time.time()
+    t0 = time.process_time()
     tb, sb, kb = enclosures()
     print("t* in", tb.str(22), " s* in", sb.str(22), " kappa in", kb.str(28))
     # analytic part: 3/(4(1+8)) < kappa
@@ -124,7 +124,7 @@ def main(Bs=(1074, 1076, 10), Bt=(227, 229, 10), Bc_exp=9, maxdepth=60):
             stack += [((a0, a1), (b0, mt), (e0, e1), d + 1), ((a0, a1), (mt, b1), (e0, e1), d + 1)]
         else:
             stack += [((a0, a1), (b0, b1), (e0, mc), d + 1), ((a0, a1), (b0, b1), (mc, e1), d + 1)]
-    print("certified:", st, " time %.1fs" % (time.time() - t0))
+    print("certified:", st, " cpu time %.1fs" % (time.process_time() - t0))
 
 
 if __name__ == "__main__":
