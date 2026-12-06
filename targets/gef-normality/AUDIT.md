@@ -48,5 +48,5 @@ reconstructed blind — Lemma M (paper Theorem 1.5, the mixed cumulant bound; bl
 did not assess M1, M5–M6), the L^p statement with liminf R^{−2/p}σ > 0 (paper Theorem 1.3(a); blind 1 proved it blind only under
 R^{−2/p}σ → ∞ and checked the liminf version after reading), and the positive weak-L^p statement (paper Theorem 1.3(b); blind 2 used it
 only conditionally). Until a blind check returns, these three are **hostile-verified only**; the "Final conclusion" above is
-qualified accordingly. Blind reconstruction (level 1) of (M), (Lp-a), (Lp-b) launched: .
+qualified accordingly. Blind reconstruction (level 1) of (M), (Lp-a), (Lp-b) launched: `blind_reconstruction_3.md`.
 Paper (paper/gef-normality/, 18 pp.) written; two paper audits launched, told to scrutinize these three proofs.
