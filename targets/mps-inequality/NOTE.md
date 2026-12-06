@@ -190,3 +190,9 @@ reconstruction are pending** (ROLES.md).
     incompatible directions;
   - Kadec-type expansion;
   - L²/Schur window arguments.
+
+## Ledger updates (coordinator)
+- 2026-12-06 06:32 PT — hostile audit (`audit_hostile.md`) + blind reconstruction (`blind_reconstruction.md`): P1, P2 (wording fix), P3 (bounded
+  windows) **verified (passed hostile audit and blind reconstruction)**; P4 folklore. Correction: uniform minimality is NOT open — Ingham (1950)
+  proves ∫_I|f| ≥ ½ max_j|a_j|; and P1(a) is known in the stronger form C_N(1) ≥ 1/(2H_N) (Ingham 1950). New candidate (hostile auditor):
+  C(Δ) ≤ 1/(2π) on [1,2) via Hardy's extremal functions — under check.
