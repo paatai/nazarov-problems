@@ -1,0 +1,5 @@
+it 25: best 1.400719  sigma 0.394  (10s)
+it 50: best 1.400721  sigma 0.309  (18s)
+it 75: best 1.400730  sigma 0.279  (26s)
+it 100: best 1.400733  sigma 0.225  (37s)
+it 125: best 1.400736  sigma 0.192  (52s)

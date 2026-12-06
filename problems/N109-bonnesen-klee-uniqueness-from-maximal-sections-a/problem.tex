@@ -1,0 +1,132 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N109. Bonnesen--Klee uniqueness from maximal sections and projections in odd dimensions}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} (1) F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
+of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
+arXiv:1112.3976; \S1, p.~2 of the arXiv version \cite{NRZ13}. (2) M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin,
+\emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and
+Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI
+10.1515/9783110775389-011; \S7, Problem~2, p.~22, and \S6, p.~19 (page numbers of the authors' preprint)
+\cite{ANRY23}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S1, p.~2]{NRZ13}:
+\begin{quote}
+In 1929 T.~Bonnesen asked whether \emph{every} convex body $K\subset {\mathbb R}^3$ is uniquely defined by $P_K$ and
+$M_K$, (see [BF], page 51). [\ldots] Theorem 2 answers the analogue of the question of Bonnesen in even dimensions.
+\end{quote}
+\cite[\S7, p.~22]{ANRY23}:
+\begin{quote}
+Problem 2. (Bonnesen [BF, page 51]). Do there exist two convex bodies $K_1, K_2\subset\mathbb R^3$ such that
+$M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$ but $K_1$ cannot be obtained from $K_2$ by a rigid motion?
+
+[\ldots] We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
+\end{quote}
+\cite[\S6, p.~19]{ANRY23}:
+\begin{quote}
+In this section, we shall construct two essentially different convex bodies $K_1$ and $K_2$ in $\mathbb R^{2n}$ that have
+equal $(2n-1)$-dimensional volumes of central sections, maximal sections and projections in every direction. This answers
+negatively an old question of Bonnesen and Klee in even dimensions. The case of odd dimensions still remains open as far
+as we know.
+\end{quote}
+Here [BF] $=$ \cite{BF87}.
+
+\subsection*{Precise restatement}
+For a convex body $K\subset\R^d$ with the origin in its interior and $u\in S^{d-1}$ let
+\[
+A_K(u)=\mathrm{vol}_{d-1}(K\cap u^\perp),\quad
+M_K(u)=\max_{t\in\R}\mathrm{vol}_{d-1}\bigl(K\cap(u^\perp+tu)\bigr),\quad
+P_K(u)=\mathrm{vol}_{d-1}(K|u^\perp),
+\]
+the central section, maximal section and projection functions; $A_K\le M_K\le P_K$. $M_K$ and $P_K$ are invariant under
+translations, and all three functions are unchanged when $K$ is replaced by $-K$, so congruence has to be understood up
+to isometries of $\R^d$ (rigid motions and reflections). For origin-symmetric convex bodies each of $A_K=M_K$ and $P_K$
+alone determines $K$ \cite{Gar06}; the question concerns general convex bodies.
+\begin{problem*}
+Let $d\ge3$ be odd (the main case is $d=3$). Do there exist convex bodies $K_1,K_2\subset\R^d$ with
+$M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$ on $S^{d-1}$ such that $K_2$ is not the image of $K_1$ under an
+isometry of $\R^d$? Stronger version (the odd-dimensional analogue of \cite[Theorem~2]{NRZ13}): can one in addition
+have $A_{K_1}\equiv A_{K_2}$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Dimension $2$} (classical, \cite{BF87}): every body of constant width $1$ satisfies $M_K\equiv P_K\equiv1$,
+so non-congruent bodies of constant width (for instance a disc and a Reuleaux triangle of the same width) have equal $M$
+and $P$.
+\item \textbf{Even dimensions} \cite[Theorem~2]{NRZ13}: ``If $d\ge4$ is even, there exist two essentially different
+convex bodies of revolution $K_1$, $K_2\subset\R^d$ such that $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$, and
+$P_{K_1}\equiv P_{K_2}$.'' The bodies are small perturbations of the unit ball (small ``ears'' and a ``cap''), and the
+construction uses a Borsuk--Ulam argument; the exposition in \cite[\S6]{ANRY23} follows \cite{NRZ13}.
+\item \textbf{Klee's questions} (1969) \cite{Kle69}: whether $M_{K_1}\equiv M_{K_2}$ implies $K_1=K_2$ (up to translation
+and reflection in the origin), and whether $M_K\equiv c$ implies that $K$ is a ball. The first was answered negatively by
+Gardner--Ryabogin--Yaskin--Zvavitch \cite{GRYZ12} (one origin-symmetric and one non-symmetric body of revolution with the
+same $M$), the second by \cite[Theorem~1]{NRZ13} for $d=4$ and by Nazarov--Ryabogin--Zvavitch \cite{NRZ14} in all
+dimensions $d\ge3$. These results concern $M_K$ alone.
+\item \textbf{Gardner's update} \cite{Gar26} (September 2026), report on Problem 8.9 of \cite{Gar06}: \cite{NRZ13} gives
+``a strong negative answer to part (i) of this problem when $n\ge4$ is even''; no odd-dimensional result is reported.
+\item \textbf{Why odd dimensions resist} (catalogue remark): the construction of \cite{NRZ13} needs an even number of free
+moment parameters for the Borsuk--Ulam argument, and this parity fails in odd dimensions.
+\item \textbf{Best known now:} negative answers in $d=2$ and in every even $d\ge4$; nothing is known in odd $d\ge3$, not
+even near the ball. According to the openness check, searches of 2023--2026 literature found no further results.
+\item \textbf{Most recent confirmation of openness:} the survey \cite{ANRY23} (2023): ``The case of odd dimensions still
+remains open as far as we know'' (\S6) and ``We do not know the answer to any of these questions even in a small
+neighborhood of the unit ball'' (\S7).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{GRYZ12}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[BF87]{BF87} T.~Bonnesen, W.~Fenchel, \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987
+(translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+Cambridge Univ. Press, Cambridge, 2006.
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[GRYZ12]{GRYZ12} R.~J.~Gardner, D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{A problem of Klee on inner section
+functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), 261--279, DOI 10.4310/jdg/1344430824.
+\bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly
+\textbf{76} (1969), 539--542.
+\bibitem[NRZ13]{NRZ13} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
+of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
+arXiv:1112.3976.
+\bibitem[NRZ14]{NRZ14} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of
+constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), 43--68, DOI 10.1090/S0894-0347-2013-00777-8; arXiv:1201.0393.
+\end{thebibliography}
+\end{document}

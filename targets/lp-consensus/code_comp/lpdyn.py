@@ -59,9 +59,48 @@ def rng_below(s, n):
     return r if r < n else n - 1
 
 
+@njit(cache=True, inline="always")
+def _sums(b, w, k, y, e, mode):
+    """scaled sums at y (b in [0,1]): S = sum w (|y-b|/m)^(p-1), T = sum w (|y-b|/m)^(p-2), split L/R."""
+    m = y if y > 1.0 - y else 1.0 - y
+    im = 1.0 / m
+    SL = 0.0
+    SR = 0.0
+    TL = 0.0
+    TR = 0.0
+    hit = False
+    for i in range(k):
+        d = y - b[i]
+        if d == 0.0:
+            hit = True
+            continue
+        r = (d if d > 0.0 else -d) * im
+        if mode == 1:
+            t = r
+        elif mode == 2:
+            t = r * r
+        elif mode == 3:
+            t = r * r
+            t = t * t
+            t = t * t
+        elif mode == 4:
+            t = 1.0 / np.sqrt(r)
+        elif mode == 5:
+            t = np.sqrt(r)
+        else:
+            t = r ** e
+        if d > 0.0:
+            SL += w[i] * t * r
+            TL += w[i] * t
+        else:
+            SR += w[i] * t * r
+            TR += w[i] * t
+    return m, SL, SR, TL, TR, hit
+
+
 @njit(cache=True)
 def wpmean(v, w, k, p, guess):
-    """argmin_y sum_i w_i |v_i - y|^p over i < k (w_i > 0)."""
+    """argmin_y sum_{i<k} w_i |v_i - y|^p  (w_i > 0).  NOTE: v[0:k] is overwritten (normalised)."""
     lo = v[0]
     hi = v[0]
     for i in range(1, k):
@@ -84,23 +123,14 @@ def wpmean(v, w, k, p, guess):
             y = hi
         return y
     rng = hi - lo
+    inv = 1.0 / rng
+    s = 0.0
+    ws = 0.0
+    for i in range(k):
+        v[i] = (v[i] - lo) * inv
+        s += w[i] * v[i]
+        ws += w[i]
     q = p - 1.0
-    L = 0.0
-    R = 1.0
-    if guess > lo and guess < hi:
-        y = (guess - lo) / rng
-    else:
-        s = 0.0
-        ws = 0.0
-        for i in range(k):
-            s += w[i] * (v[i] - lo)
-            ws += w[i]
-        y = s / (ws * rng)
-        if p > 3.0:
-            y = 0.5 + (y - 0.5) / (p - 2.0)
-    if y <= 0.0 or y >= 1.0:
-        y = 0.5
-    # exact fast paths for r^(p-2)
     e = q - 1.0
     mode = 0
     if e == 1.0:
@@ -113,41 +143,21 @@ def wpmean(v, w, k, p, guess):
         mode = 4
     elif e == 0.5:
         mode = 5
+    usephi = p > 4.0
+    if guess > lo and guess < hi:
+        y = (guess - lo) * inv
+    else:
+        y = s / ws
+        if p > 3.0:
+            y = 0.5 + (y - 0.5) / (p - 2.0)
+    if y <= 0.0 or y >= 1.0:
+        y = 0.5
+    L = 0.0
+    R = 1.0
     dx = 1.0
     dxold = 1.0
-    for it in range(300):
-        m = y if y > 1.0 - y else 1.0 - y
-        SL = 0.0
-        SR = 0.0
-        TL = 0.0
-        TR = 0.0
-        hit = False
-        for i in range(k):
-            d = y - (v[i] - lo) / rng
-            if d == 0.0:
-                hit = True
-                continue
-            r = (d if d > 0.0 else -d) / m
-            if mode == 1:
-                t = r
-            elif mode == 2:
-                t = r * r
-            elif mode == 3:
-                t = r * r
-                t = t * t
-                t = t * t
-            elif mode == 4:
-                t = 1.0 / np.sqrt(r)
-            elif mode == 5:
-                t = np.sqrt(r)
-            else:
-                t = r ** e
-            if d > 0.0:
-                SL += w[i] * t * r
-                TL += w[i] * t
-            else:
-                SR += w[i] * t * r
-                TR += w[i] * t
+    for it in range(400):
+        m, SL, SR, TL, TR, hit = _sums(v, w, k, y, e, mode)
         if SL > SR:
             R = y
         elif SL < SR:
@@ -158,24 +168,45 @@ def wpmean(v, w, k, p, guess):
             break
         dn = 2.0
         if not (hit and q < 1.0):
-            aL = SL ** (1.0 / q)
-            aR = SR ** (1.0 / q)
-            dphi = TL * SL ** ((1.0 - q) / q) + TR * SR ** ((1.0 - q) / q)
-            if dphi > 0.0 and np.isfinite(dphi):
-                dn = -m * (aL - aR) / dphi
+            if usephi:
+                # Newton on phi = ||(y-b)_+||_{p-1} - ||(b-y)_+||_{p-1} (nearly linear for large p)
+                den = TL * SL ** ((1.0 - q) / q) + TR * SR ** ((1.0 - q) / q)
+                if den > 0.0 and np.isfinite(den):
+                    dn = -m * (SL ** (1.0 / q) - SR ** (1.0 / q)) / den
+            else:
+                # Newton on psi'
+                den = q * (TL + TR)
+                if den > 0.0 and np.isfinite(den):
+                    dn = -m * (SL - SR) / den
+        if abs(dn) <= 1e-15:
+            y = y + dn
+            if q >= 1.0:
+                break
+            # p < 2: psi'' is unbounded near data points; confirm the root by a sign change
+            a = y - 2e-15
+            c = y + 2e-15
+            if a > L and c < R:
+                _, SLa, SRa, _, _, _ = _sums(v, w, k, a, e, mode)
+                _, SLc, SRc, _, _, _ = _sums(v, w, k, c, e, mode)
+                if SLa <= SRa and SLc >= SRc:
+                    break
+                if SLa > SRa:
+                    R = a
+                if SLc < SRc:
+                    L = c
+            dxold = dx
+            dx = 0.5 * (R - L)
+            y = L + dx
+            continue
         # rtsafe rule: bisect if Newton leaves the bracket or does not halve the step size
         if y + dn <= L or y + dn >= R or abs(dn) > 0.5 * abs(dxold):
             dxold = dx
             dx = 0.5 * (R - L)
-            ynew = L + dx
+            y = L + dx
         else:
             dxold = dx
             dx = dn
-            ynew = y + dn
-        if abs(ynew - y) < 0.25 * XTOL:
-            y = ynew
-            break
-        y = ynew
+            y = y + dn
     res = lo + rng * y
     if res < lo:
         res = lo

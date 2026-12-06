@@ -1,0 +1,80 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N024. Is $(p/(p-1))^{1/p}$ sharp for the uncentered maximal function on $\R$ and over parallelepipeds?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} (two sources, the same problem)\\
+(a) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no arXiv id or DOI). Location: panel ``Conclusions and Questions'', second bullet.\\
+(b) Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895. Location: \S1.2 ``Other maximal functions'', after Corollary~1, p.~3; Remark~4.1, p.~9 (arXiv PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+For the uncentered maximal function operator on the real line, we obtain by Theorem 2
+\[
+\|Mf\|_{L^p(\R)} \ge \Bigl(\frac{p}{p-1}\Bigr)^{1/p} \|f\|_{L^p(\R)}.
+\]
+Is the constant $(\frac{p}{p-1})^{1/p}$ the best possible? The same question in the case of parallelepipeds.
+\end{quote}
+\hfill --- \cite{IJN13}, panel ``Conclusions and Questions''.
+\begin{quote}
+We wonder if the constant $\bigl(\frac{p}{p-1}\bigr)^{1/p}$ is the best possible in Corollary~1. In [11] Lerner obtained (1.2) in one dimensional case, i.e., $n=1$. We think that the argument presented in [11] (see also Remark~4.1 in Section~4) does not extend to high dimensions $n>1$.
+\end{quote}
+\hfill --- \cite{IJN17}, \S1.2, p.~3 ([11] $=$ \cite{Le10}; (1.2) is the inequality of Corollary~1 below). Remark~4.1 ends: ``Unfortunately it is unclear how to use this argument to obtain the lower bounds for the maximal function operator defined over the $\lambda$-dense family in $\R^{n}$, $n \geq 2$.''
+
+\subsection*{Precise restatement}
+Fix $n$ linearly independent vectors in $\R^n$ and let $\mathcal Q$ be the family of all parallelepipeds with sides parallel to them (for $n=1$, all intervals); $M_{\mathcal Q}f(x)=\sup_{x\in Q\in\mathcal Q}|Q|^{-1}\int_Qf$. Corollary~1 of \cite{IJN17} states (1.2): $\|M_{\mathcal Q}f\|_p\ge(p/(p-1))^{1/p}\|f\|_p$ for all $0\le f\in L^p(\R^n)$, $1<p<\infty$.
+\begin{question*}
+Is $\displaystyle\inf_{0\le f\in L^p,\ f\ne0}\frac{\|M_{\mathcal Q}f\|_p^p}{\|f\|_p^p}=\frac{p}{p-1}$? In particular, is this so for the uncentered Hardy--Littlewood maximal function on $\R$ ($n=1$)?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Lower bounds.} Lerner \cite{Le10}: (1.2) for $n=1$. The proof uses the one-sided operator and the identity
+\[
+M_Rf(x)=\sup_{b>x}\frac1{b-x}\int_x^bf,\qquad t\,|\{M_Rf>t\}|=\int_{\{M_Rf>t\}}f .
+\]
+\cite{IJN17}, Theorem~2: if $\mathcal Q$ is exhaustive and $\lambda$-dense ($\lambda>1$), then $\|M_{\mathcal Q}f\|_p\ge(\frac{\lambda^p-1}{\lambda^p-\lambda})^{1/p}\|f\|_p$; parallelepipeds are $\lambda$-dense for every $\lambda>1$, which gives (1.2) as $\lambda\to1^+$. For dyadic cubes ($\lambda=2^n$) this is $(\frac{2^{np}-1}{2^{np}-2^n})^{1/p}$, the sharp constant of Melas, Nikolidakis and Stavropoulos \cite{MNS}.
+\item \emph{Test functions (elementary).} For $f=\mathbf 1_{[0,1]}$ on $\R$, $Mf(x)=1/(1+\operatorname{dist}(x,[0,1]))$ and $\|Mf\|_p^p/\|f\|_p^p=\frac{p+1}{p-1}$. For axis-parallel rectangles $M_{\mathcal Q}(f_1\otimes\dots\otimes f_n)=Mf_1\otimes\dots\otimes Mf_n$, so products of such indicators give $(\frac{p+1}{p-1})^n$. Thus $\frac{p}{p-1}\le\inf\le(\frac{p+1}{p-1})^n$ from these facts alone.
+\item \emph{Later literature.} No paper after 2016 addresses sharpness. The five works citing \cite{IJN17} (P\'erez L\'azaro; Zbarsky; Paata Ivanisvili and Zbarsky; Lerner 2026; arXiv:1706.07539) do not address it (openness check, 2026-12-06).
+\item \emph{Most recent confirmation of openness:} \cite{IJN17} (2017), quoted above. No later statement was found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet. Project targets exist for this problem (\texttt{targets/maximal-lower-bound} and \texttt{targets/mini-observations}); this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013.
+\bibitem{IJN17} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895.
+\bibitem{Le10} A.~K. Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal.\ Math.\ \textbf{112} (2010), 329--349.
+\bibitem{MNS} A.~Melas, E.~Nikolidakis and Th.~Stavropoulos, \emph{Sharp local lower $L^p$-bounds for dyadic-like maximal operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), 3171--3181.
+\end{thebibliography}
+\end{document}

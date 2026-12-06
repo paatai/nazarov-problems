@@ -1,0 +1,131 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N077. Tsirelson's moderate deviations under the natural condition $t/r\to0$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237;
+DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.4 ``Moderate deviations for smooth linear statistics'', paragraph
+after Theorem~1.4 (pp.~8--9 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Here is a recent result of Tsirelson~\cite{Ts08}:
+
+\textbf{Theorem 1.4.} \emph{Let $h\in C^2_0$. Then
+\[
+\log\mathbb P\bigl\{rn(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}
+=(1+o(1))\log\Bigl(\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\,{\rm d}x\Bigr)
+\]
+and
+\[
+\log\mathbb P\bigl\{rn(r,h)<-t\sigma\|\Delta h\|_{L^2}\bigr\}
+=(1+o(1))\log\Bigl(\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\,{\rm d}x\Bigr)\,,
+\]
+as $r\to\infty$, $t>0$, and $t\tfrac{\log^2r}{r}\to0$. Here, $\sigma^2=\frac{\zeta(3)}{16\pi}$ (cf.~(1.1)).}
+
+The proof of this theorem is quite intricate. Note that it gives bounds that are much sharper than the ones in
+Theorem~1.3. In the case $t={\rm const}$, Theorem~1.4 gives another proof of the asymptotic normality of smooth linear
+statistics of random complex zeroes.
+
+It is not clear whether the assumption $t\tfrac{\log^2r}{r}\to0$ can be replaced by a more natural one $\tfrac tr\to0$.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1.4.4]{NS10}.
+
+\subsection*{Precise restatement}
+Let $\mathcal Z$ be the zero set of the Gaussian entire function $F(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$, let
+$n(r,h)=\sum_{a\in\mathcal Z}h(a/r)$ and $\bar n(r,h)=n(r,h)-\E n(r,h)$, where $\E n(r,h)=\frac{r^2}{\pi}\int_{\R^2}h$. For
+$h\in C^2_0$ one has $\operatorname{Var}n(r,h)=\frac{\zeta(3)+o(1)}{16\pi r^2}\|\Delta h\|_{L^2}^2$ \cite[(1.1)]{NS10}. Put
+$\bar\Phi(t)=\frac1{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\,dx$ and $\sigma=\frac14\sqrt{\zeta(3)/\pi}$.
+
+\begin{question*}
+Let $h\in C^2_0$ be real-valued and not identically zero. Is it true that
+\[
+\log\P\bigl\{\pm r\,\bar n(r,h)>t\sigma\|\Delta h\|_{L^2}\bigr\}=(1+o(1))\log\bar\Phi(t)
+\]
+(for both signs) as $r\to\infty$, $t>0$ and $t/r\to0$, i.e.\ without the extra factor $\log^2r$ in the assumption
+$t\log^2r/r\to0$?
+\end{question*}
+\noindent The centring $\bar n$ is the intended one: Theorem~1.4 in \cite{NS10} writes $n(r,h)$, which Tsirelson
+\cite[footnote~4]{Ts19} points out is a slip for $n(r,h)-\E n(r,h)$. Since $\log\bar\Phi(t)=-(\frac12+o(1))t^2$ as
+$t\to\infty$, the question is whether the Gaussian moderate deviation principle holds in the whole range $1\ll t\ll r$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Tsirelson's theorem.} Announced in the preprint \cite{Ts08}, which (according to \cite{Ts19}) gave the result
+  ``without the value of $\sigma$, and with rather sketchy proofs''. Detailed proofs are in the series \cite{Ts-I,Ts-II,Ts-III,
+  Ts-IV,Ts19}; Part~V \cite[(1.6)]{Ts19} states
+  \[
+  \lim_{\substack{r\to\infty,\ c\to\infty\\ (c\log^2r)/r\to0}}\frac1{c^2}\log\P\Bigl(n(r,h)-\E n(r,h)\ge\frac{c\sigma}{r}
+  \|\Delta h\|\Bigr)=-\frac12,\qquad\sigma=\frac14\sqrt{\frac{\zeta(3)}{\pi}},
+  \]
+  together with the linear response (1.5) under $\lambda\log^2r\to0$, and asymptotic normality of $r\,\bar n(r,h)$ with
+  convergence of all moments. The $\log^2r$ condition is inherited from Tsirelson's general theorem for splittable planar random
+  fields \cite[(1.2)--(1.3)]{Ts19}, applied to $X_z=\log|F(z)|-\frac12|z|^2+\frac12\gamma_{\rm Euler}$.
+\item \emph{Asymptotic normality} ($t$ bounded) for $h\in C^2_0$ was proved earlier by Sodin and Tsirelson \cite{ST04}; the
+  variance asymptotics go back to Forrester and Honner \cite{FH99} (see \cite[Sections~1.3.1--1.3.2]{NS10}).
+\item \emph{Window $r/\log^2r\lesssim t\ll r$:} no asymptotics are known. Sodin's general Offord-type estimate
+  \cite[Theorem~3]{So00}, $\P\{|\bar n(r,h)|\ge\lambda\}\le3e^{-2\pi\lambda/\|\Delta h\|_{L^1}}$, gives only $\exp(-ct/r)$ in
+  the present normalization ($\lambda=t\sigma\|\Delta h\|_{L^2}/r$), which is trivial when $t/r\to0$. The JLM law \cite[Theorem~1.3]{NS10} concerns
+  $n(r)$, i.e.\ indicator functions, not $h\in C^2_0$.
+\item \emph{Most recent confirmation of openness:} Tsirelson V \cite{Ts19} (2019), the latest paper of the series, still assumes
+  $(c\log^2r)/r\to0$. No later moderate-deviation result for smooth linear statistics of GEF zeros was found (OpenAlex full-text,
+  arXiv and web searches, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},
+J.\ Phys.\ A \textbf{32} (1999), 2961--2981.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{So00} M.~Sodin, \emph{Zeros of Gaussian analytic functions}, Math.\ Res.\ Lett.\ \textbf{7} (2000), 371--381;
+arXiv:math/0007030.
+\bibitem{ST04} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J.\ Math.\
+\textbf{144} (2004), 125--149.
+\bibitem{Ts08} B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint (2008);
+arXiv:0801.1050.
+\bibitem{Ts-I} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ I}, preprint (2016);
+arXiv:1612.08396.
+\bibitem{Ts-II} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ II}, preprint (2017);
+arXiv:1706.00991.
+\bibitem{Ts-III} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ III}, preprint (2017);
+arXiv:1711.05247.
+\bibitem{Ts-IV} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ IV}, preprint (2018);
+arXiv:1810.05673.
+\bibitem{Ts19} B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach.\ V}, preprint (2019);
+arXiv:1909.03238.
+\end{thebibliography}
+\end{document}

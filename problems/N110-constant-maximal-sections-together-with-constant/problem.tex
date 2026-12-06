@@ -1,0 +1,123 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N110. Constant maximal sections together with constant projections}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} (1) F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
+of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
+arXiv:1112.3976; \S1, p.~2 of the arXiv version \cite{NRZ13}. (2) M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin,
+\emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and
+Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI
+10.1515/9783110775389-011; \S7, Problem~1, p.~22 (page numbers of the authors' preprint) \cite{ANRY23}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S1, p.~2]{NRZ13}:
+\begin{quote}
+In 1929 T.~Bonnesen asked whether \emph{every} convex body $K\subset {\mathbb R}^3$ is uniquely defined by $P_K$ and
+$M_K$, (see [BF], page 51). We note that in any dimension $d\ge 3$, it is not even known whether the conditions
+$M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$.
+\end{quote}
+\cite[\S7, pp.~21--22]{ANRY23}:
+\begin{quote}
+We will finish this survey with five open problems that we would like to see resolved. [\ldots]
+
+Problem 1. (Bonnesen [BF, page 51]). Does there exist a convex body $K\subset\mathbb R^3$ for which all maximal sections and
+all projections have the same area (possibly different for sections and projections) but which is not a ball?
+
+[\ldots] We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
+\end{quote}
+Here [BF] $=$ \cite{BF87}.
+
+\subsection*{Precise restatement}
+For a convex body $K\subset\R^d$ and $u\in S^{d-1}$ let
+$M_K(u)=\max_{t\in\R}\mathrm{vol}_{d-1}(K\cap(u^\perp+tu))$ (maximal section function) and
+$P_K(u)=\mathrm{vol}_{d-1}(K|u^\perp)$ (projection, or brightness, function). Every section projects injectively into
+$K|u^\perp$, so $M_K\le P_K$.
+\begin{problem*}
+Let $d\ge3$ (the main case is $d=3$). Does there exist a convex body $K\subset\R^d$ that is not a Euclidean ball but
+satisfies $M_K(u)=c_1$ and $P_K(u)=c_2$ for all $u\in S^{d-1}$, for some constants $c_1,c_2$? Since $c_1=c_2$ forces a
+ball (see below), equivalently: are the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ incompatible when $c_1<c_2$? The
+question is open also for bodies with $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$, $\varepsilon$ small.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Equal constants.} Ryabogin--Yaskin--Zvavitch \cite{RYZ12}, after stating Bonnesen's question (their
+Question~10, for $n\ge3$): ``If the inner section function and the brightness function of a body $K$ are both equal to
+the same constant, then the answer is known to be affirmative. A simple proof of this result was communicated to us by
+Nazarov.''
+\item \textbf{Each condition alone has non-ball solutions.} Non-spherical convex bodies of constant brightness ($P_K\equiv
+c$) exist (going back to Blaschke; see \cite{Gar06} and, for constant $k$-brightness, Firey \cite{Fir70}). Non-ball
+convex bodies with $M_K\equiv c$ exist for $d=4$ \cite[Theorem~1]{NRZ13} and in every dimension $d\ge3$
+\cite{NRZ14}, answering Klee's question \cite{Kle69}; for these bodies $P_K$ is not constant. Gardner's update
+\cite{Gar26} reports the latter result under Problem 8.8 of \cite{Gar06}.
+\item \textbf{Dimension $2$.} Bodies of constant width $1$ satisfy $M_K\equiv P_K\equiv1$ without being discs
+\cite{BF87}, so the planar analogue (with $c_1=c_2$) has non-trivial solutions.
+\item \textbf{Local behaviour} (catalogue remark): at the ball both linearizations (of the section and the projection
+functions, given by Radon-type and cosine transforms) vanish on odd perturbations, so the problem is decided at second
+order.
+\item \textbf{Best known now:} $c_1=c_2$ forces a ball; each condition separately has non-ball solutions. According to the
+openness check, nothing new appeared in 2023--2026.
+\item \textbf{Most recent confirmation of openness:} the survey \cite{ANRY23} (2023), Problem~1 followed by ``We do not
+know the answer to any of these questions even in a small neighborhood of the unit ball''; and \cite{NRZ13}: ``in any
+dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for
+$c_1<c_2$.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{ANRY23}
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
+\bibitem[BF87]{BF87} T.~Bonnesen, W.~Fenchel, \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987
+(translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
+\bibitem[Fir70]{Fir70} W.~J.~Firey, \emph{Convex bodies of constant outer $p$-measure}, Mathematika \textbf{17} (1970),
+21--27.
+\bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+Cambridge Univ. Press, Cambridge, 2006.
+\bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
+(September 14, 2026).
+\bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly
+\textbf{76} (1969), 539--542.
+\bibitem[NRZ13]{NRZ13} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
+of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
+arXiv:1112.3976.
+\bibitem[NRZ14]{NRZ14} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{An asymmetric convex body with maximal sections of
+constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), 43--68, DOI 10.1090/S0894-0347-2013-00777-8; arXiv:1201.0393.
+\bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
+geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer,
+New York, 2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
+\end{thebibliography}
+\end{document}

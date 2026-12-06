@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N211. Countable value sets and unbounded weights}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics (topic: directed last-passage percolation; number of maximal paths).\\
+\textbf{Source:} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777, DOI 10.1214/19-AOP1419 \cite{DKNPS}. Section~1 (Introduction), paragraph after the proof strategy, p.~2 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Similarly, the argument may extend to countable sets $\Theta$, and even to unbounded random variables under some mild moment assumptions. In order to highlight as much as possible the ideas in this paper, we chose not to produce too long a proof, and in particular not to discuss these types of problems here.
+\end{quote}
+\noindent --- \cite[Section~1, p.~2]{DKNPS}. Here $\Theta\subset\R$ is the set of values of the i.i.d.\ weights, assumed finite in Theorems~1--2 of \cite{DKNPS}.
+
+\subsection*{Precise restatement}
+Let $d\ge2$ and let $(\omega_x)_{x\in\Z^d}$ be i.i.d.\ real random variables. A directed path is a sequence of sites $\pi=(\pi_1,\dots,\pi_k)$ with $\pi_{i+1}-\pi_i\in\{e_1,\dots,e_d\}$. Its length is the number $k$ of sites, and its weight is $W_\pi=\sum_{x\in\pi}\omega_x$. Let $\vec\Pi^{(n)}_{\max}$ be the set of directed paths of length $n$ from $0$ maximizing $W_\pi$. For $x\in\Z_+^d$ let $\vec\Pi^{(x)}_{\max}$ be the set of maximal directed paths from $0$ to $x$. Let $\|x\|=\sum_i|x_i|$, and for $\beta>0$ let $C_\beta=\{x\in\Z_+^d:0\le x_i\le(1-\beta)\|x\|\ \forall i\}$.
+
+\noindent\textbf{Theorems 1--2 of \cite{DKNPS}.} If $\omega_0$ takes values in a finite set $\Theta$, there is $\delta>0$ with $\P(|\vec\Pi^{(n)}_{\max}|\le2^{\delta n})\le e^{-\delta n}$ for all large $n$. For every $\beta>0$ there is $\delta(\beta)>0$ with $\P(|\vec\Pi^{(x)}_{\max}|\le2^{\delta\|x\|})\le e^{-\delta\|x\|}$ for all $x\in C_\beta$ with $\|x\|$ large.
+
+\begin{question*}
+Do these conclusions remain true \textup{(a)} when $\omega_0$ takes values in a countable set $\Theta\subset\R$, and \textup{(b)} when $\Theta$ is countable and unbounded, under mild moment assumptions on $\omega_0$ (to be identified)?
+\end{question*}
+\noindent Some atomic structure is necessary. If the law of $\omega_0$ has no atoms, two distinct directed paths of the same length (or with the same endpoints) have a.s.\ different weights. Hence the maximal path is a.s.\ unique. The authors did not specify the moment conditions in (b).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} Only finite $\Theta$ (Theorems~1--2), in every $d\ge2$; $\delta$ depends on the law of $\omega_0$, with no uniformity claimed. The proof shows that every maximal path has a positive density of turns. It then shows that some maximal path has a positive density of bifurcations (turns $x$ with $\omega_x=\omega_{x^*}$), by local modifications and a multi-valued map principle (Lemma~6). Finiteness is used as follows. The proof normalizes $\min\Theta=0$, $\max\Theta=1$ and uses $p=\min\{\P(\omega_0=0),\P(\omega_0=1)\}>0$ (Notation paragraph of Section~1). It uses a gap $c>0$ between $1$ and the second largest element of $\Theta$ (proof of Lemma~10). Lemma~6 needs a constant $\varepsilon>0$ bounding probability ratios under local modifications. For countable $\Theta$ the extreme values need not exist or be atoms, and such a gap need not exist.
+\item \textbf{Related results.} Nakajima \cite{Nak} proves the analogous exponential growth of the number of optimal paths in first-passage percolation on $\Z^d$ when the passage-time distribution has an atom (under the standing assumptions of \cite{Nak}). His proof uses a configuration-flipping argument of van den Berg and Kesten. No last-passage analogue for countable or unbounded $\Theta$ was found.
+\item \textbf{Most recent confirmation of openness.} None since \cite{DKNPS} (2020); the question has not been restated. None of the six works citing \cite{DKNPS} treats countable or unbounded weights (searches of 6 December 2026).
+\item \textbf{What remains open.} Both (a) and (b), including the identification of the right moment conditions. A natural route is truncation: the weights lie in a finite set except at sparse large sites. The effect of these sites on maximal paths would be controlled by greedy-lattice-animal bounds, so that the local modifications of \cite{DKNPS} can be performed away from them.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{DKNPS} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.
+\bibitem{Nak} S.~Nakajima, \emph{On properties of optimal paths in first passage percolation}, J.\ Stat.\ Phys.\ \textbf{174} (2019), no.~2, 259--275; arXiv:1709.03647.
+\end{thebibliography}
+\end{document}

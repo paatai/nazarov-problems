@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N133. Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
+\textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4, Corollary~3.7 and the remark after it; Chapter~4, \S4.3 (``The Mandelbrojt theorem'').\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+As to the sharpness of Theorem 3.6, it is not so bad as one could think: from a result due to Mandelbrojt it follows that for each $\varepsilon>0$ there exists a spectrum $\Lambda$ satisfying (3.1) for which the constant $C(E,\Lambda)$ cannot be taken less than $\exp\bigl\{\frac B{\mu(E)^{1-\varepsilon}}\bigr\}$ even if we restrict ourselves to arcs $E\subset\mathbb T$.
+\end{quote}
+\noindent --- \cite[\S3.4, after Corollary~3.7]{N93}, together with
+\begin{quote}
+\textbf{Corollary 3.7} (the ``logarithm summability'' theorem). Under the same assumptions on $\Lambda$, if $f\in L^2(\mathbb T)$ and $\operatorname{spec}f\subset\Lambda$, then for each $\varepsilon>0$ $\int_{\mathbb T}\log^{\frac12-\varepsilon}\bigl(1+\frac1{|f|}\bigr)\,d\mu<+\infty$ unless $f\equiv0$.
+\end{quote}
+\noindent --- \cite[\S3.4]{N93}. Here (3.1) is $R(\Lambda):=\sup_{r\ne0}\operatorname{card}\{(k',k''):m_{k'}-m_{k''}=r\}<\infty$ for $\Lambda=\{m_k\}\subset\Z$; $C(E,\Lambda)$ is the best constant in $\|f\|_{L^2(\mathbb T)}^2\le C(E,\Lambda)\int_E|f|^2d\mu$ for all $f$ with $\operatorname{spec}f\subset\Lambda$; and Theorem~3.6 states $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$.
+
+\subsection*{Precise restatement}
+Let $\beta^*$ be the infimum of those $\beta>0$ for which, for every $R$, there is $B=B(R,\beta)$ with $C(E,\Lambda)\le\exp\{B/\mu(E)^\beta\}$ for all $\Lambda$ with $R(\Lambda)\le R$ and all measurable $E\subset\mathbb T$, $\mu(E)>0$.
+\begin{problem*}
+The source shows $1\le\beta^*\le2$. Determine $\beta^*$; in particular, is $\beta^*=1$? Relatedly: what is the optimal power $s$ in the uniform $\log^{s}(1+1/|f|)$-summability of Corollary~3.7? A bound with exponent $\beta$ gives every $s<1/\beta$, so $\beta^*=1$ would give $\log^{1-\varepsilon}$-summability (compare Havin's question, N128).
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Upper bound $\beta^*\le2$.} \cite[Theorem~3.6]{N93}, with Corollary~3.7 ($s=\frac12-\varepsilon$) as a consequence.
+\item \textbf{Lower bound $\beta^*\ge1$.} Mandelbrojt's theorem \cite{Man}, as stated in \cite[\S4.3]{N93}: for $0<\sigma<1$, ``at most $\mathrm{const}\,N^\sigma$ elements of $\Lambda$ among every $N$ successive integers'' is equivalent to $\|f\|_2^2\le\exp\{\mathrm{const}\,|\mathfrak L|^{-\sigma/(1-\sigma)}\}\int_{\mathfrak L}|f|^2d\mu$ for arcs $\mathfrak L$. The random set $\{n:\xi_n=1\}$ with independent $\P(\xi_n=1)=n^{-1/2-\varepsilon}$ satisfies (3.1) and $\operatorname{card}(\Lambda\cap[0,N])\ge cN^{1/2-\varepsilon}$, which gives the lower bound $\exp\{B/\mu(E)^{1-\varepsilon}\}$ on arcs \cite[\S4.3]{N93}.
+\item \textbf{Subclasses.} Nazarov's unpublished 1995 preprint \cite{N95}: if $R(\Lambda)<\infty$ and $D\Lambda=\{\lambda-\lambda'\}$ is a $\Lambda(p)$-set, the exponent is $4/p+\varepsilon$ (the author notes that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''); for Hadamard gaps $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$, where ``the power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$''. Sartori \cite{Sar} gives a refereed proof of the bound $\exp(C/\mu(E)^{4/p+\varepsilon})$ under the hypothesis on $D\Lambda$ (Theorem~4.3 and Appendix~A of arXiv v3, integer $p>2$).
+\item \textbf{Best known results now.} $1\le\beta^*\le2$ for the whole Zygmund class; $\beta\le4/p+\varepsilon$ when $D\Lambda$ is a $\Lambda(p)$-set; $\log^{10}$ for Hadamard gaps. No improvement of $\beta^*\le2$ was found.
+\item \textbf{Most recent confirmation of openness.} No paper states the problem; the latest related result (Sartori 2023) concerns a subclass only (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
+\bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
+\bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, GIITL, Moscow--Leningrad, 1937 (Russian).
+\end{thebibliography}
+\end{document}

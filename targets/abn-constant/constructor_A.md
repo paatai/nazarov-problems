@@ -219,6 +219,8 @@ With $s=u^2/2$, $\int_0^{X}e^{-2s}s^{-1/2}ds=\sqrt2\int_0^{\sqrt{2X}}e^{-u^2}du=
 
 *Remark 5.2* [numerical]. The Kaiser–Bessel defect $\mathrm{Out}/(\mathrm{In}+\mathrm{Out})$ exceeds the true $1-\lambda_0(c)$ only by a factor $\approx(\log c+\log4+\gamma_{\rm Euler})/\pi$: 1.376 at $c=10$, 1.715 at $c=30$. So $w_c$ is an almost-optimal explicit trial function. It is the window of J. F. Kaiser, a classical stand-in for the prolate $\psi_0$.
 
+A sharper bound, $1-\lambda_0(c)\le18.34\,c^{1/2}e^{-2c}$ for $c\ge10\pi$, with constants established in ball arithmetic, is Theorem 1 of an unrefereed 2026 preprint (`literature.md`, V3). It is not used here. Proposition 5.1 is the computer-free substitute and covers $c\ge2$.
+
 ---
 
 ## 6. Lower bound for $1-\lambda_0(c)$ (exponent $\pi$ from above) [proved]
@@ -452,7 +454,7 @@ Ph. Jaming, *On the Fourier transform of the symmetric decreasing rearrangements
 
 **Claim.** If Conjecture 1 holds for $d=1$ with $\kappa_1$, then for all $E,\Sigma$ of finite positive measure, $C'(E,\Sigma)\le\kappa_1(1+M(\frac\pi2L))$ and $C\le2C'+\frac32$. So the corrected conjecture holds in the sharp form $O((1+L)e^{\pi L})$.
 
-*Proof.* Let $\varphi\in L^2(E)$. Then $|\varphi|^*\in L^2(E^*)$ with the same norm, where $E^*=(-\frac{|E|}2,\frac{|E|}2)$. By Theorem 7.1, $\int_{\mathbb R\setminus\Sigma^*}|\widehat{|\varphi|^*}|^2\ge(1-\lambda_0(c))\|\varphi\|^2$ with $c=\frac\pi2L$. So $\int_{\mathbb R\setminus\Sigma}|\hat\varphi|^2\ge\kappa_1^{-1}(1-\lambda_0(c))\|\varphi\|^2$, i.e. $1-\gamma^2\ge\kappa_1^{-1}(1-\lambda_0)$. Then $C'\le1/(1-\gamma^2)\le\kappa_1/(1-\lambda_0)\le\kappa_1(1+M)$. $\square$
+*Proof.* Let $\varphi\in L^2(E)$. Then $|\varphi|^*\in L^2(E^*)$ with the same norm, where $E^*=(-\frac{|E|}2,\frac{|E|}2)$. By Propositions 2.1(a) and 3.2 applied to the intervals $E^*,\Sigma^*$, $\int_{\mathbb R\setminus\Sigma^*}|\widehat{|\varphi|^*}|^2=\||\varphi|^*\|^2-\|P_{\widehat{\Sigma^*}}|\varphi|^*\|^2\ge(1-\lambda_0(c))\|\varphi\|^2$ with $c=\frac\pi2L$. So $\int_{\mathbb R\setminus\Sigma}|\hat\varphi|^2\ge\kappa_1^{-1}(1-\lambda_0(c))\|\varphi\|^2$, i.e. $1-\gamma^2\ge\kappa_1^{-1}(1-\lambda_0)$. Then $C'\le1/(1-\gamma^2)\le\kappa_1/(1-\lambda_0)\le\kappa_1(1+M)$. $\square$
 
 Jaming states that Conjecture 1 would imply his Conjecture 2, $C\le C_de^{C_d(|S||\Sigma|)^{1/d}}$, with unspecified constants. The point here is that, combined with the interval computation, it would give the sharp exponent $\pi$.
 

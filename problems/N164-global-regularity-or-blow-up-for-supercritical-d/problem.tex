@@ -1,0 +1,93 @@
+% Nazarov problem collection -- N164
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+
+\title{N164. Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Sources} (the same problem is stated in three papers):\\
+(1) A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), no.~3, 445--453; arXiv:math/0604185, DOI 10.1007/s00222-006-0020-3 \cite{KNV}; \S1, first and fourth paragraphs, p.~1 of arXiv v1.\\
+(2) A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}; \S1, paragraph after Theorem~1.4, p.~4 of arXiv v1.\\
+(3) A.~Kiselev, F.~Nazarov, \emph{Global regularity for the critical dispersive dissipative surface quasi-geostrophic equation}, Nonlinearity \textbf{23} (2010), no.~3, 549--554; arXiv:0908.0925, DOI 10.1088/0951-7715/23/3/006 \cite{KN}; \S1, second paragraph, p.~1 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The $2D$ quasi-geostrophic equation attracted quite a lot of attention lately from various authors. Mainly it is due to the fact that it is the simplest evolutionary fluid dynamics equation for which the problem of existence of smooth global solutions remains unsolved. In this paper we will consider the so-called dissipative quasi-geostrophic equation
+\[
+\left\{\begin{aligned}&\theta_t=u\cdot\nabla\theta-(-\Delta)^\alpha\theta\\ &u=(u_1,u_2)=(-R_2\theta,R_1\theta)\end{aligned}\right.
+\]
+where $\theta:\R^2\to\R$ is a scalar function, $R_1$ and $R_2$ are the usual Riesz transforms in $\R^2$ and $\alpha>0$. It is well known (see [CW,R]) that for $\alpha>\frac12$ (the so-called subcritical case), the initial value problem $\theta(x,0)=\theta_0(x)$ with $C^\infty$-smooth periodic initial data $\theta_0$ has a global $C^\infty$ solution. [\dots] The aim of this paper is to demonstrate that, in the critical case, smooth global solutions exist for any $C^\infty$ periodic initial data $\theta_0$, with no additional qualifications or assumptions. What happens in the supercritical case $0\le\alpha<\frac12$ remains an open question.
+\end{quote}
+\hfill --- \cite[\S1, p.~1]{KNV}
+\begin{quote}
+The blow up or global regularity for $\alpha<1/2$ remains open for the surface quasi-geostrophic equation. The problem is that the conservative surface quasi-geostrophic dynamics is not well understood, in contrast to the non-viscous Burgers equation where finite time shock formation is both well-known and simple. Existence of blow up in the non-viscous quasi-geostrophic equation remains a challenging open question (see e.g.\ [Cord1]). Still, some elements of the blow up construction we present here may turn out to be useful in future attempts to attack the question of blow up or regularity for the dissipative surface quasi-geostrophic equation.
+\end{quote}
+\hfill --- \cite[\S1, p.~4]{KNS}
+\begin{quote}
+[\dots] Global regularity for the SQG equation without dispersion is known in the subcritical regime, when the dissipative term is $(-\Delta)^\alpha$, $\alpha\ge1/2$. The subcritical case $\alpha>1/2$ goes back to Resnick [Res] while the critical case $\alpha=1/2$ was recently settled in [KNV] and [CV]. The supercritical case $\alpha<1/2$ in general remains open.
+\end{quote}
+\hfill --- \cite[\S1, p.~1]{KN}; [CW] $=$ \cite{CW}, [R], [Res] $=$ \cite{Res}, [CV] $=$ \cite{CV}, [Cord1] $=$ \cite{Cor98}.
+
+\subsection*{Precise restatement}
+\begin{problem*}
+Fix $0<\alpha<\frac12$ and consider $\theta_t+u\cdot\nabla\theta+(-\Delta)^\alpha\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta=(-R_2\theta,R_1\theta)$ (up to the sign convention of \cite{KNV}), on $\T^2$ or $\R^2$, with $C^\infty$ initial data $\theta_0$ (periodic, or smooth and decaying). Is every solution global and smooth, or does some smooth datum produce a finite-time singularity?
+\end{problem*}
+The endpoint $\alpha=0$ (inviscid SQG), also included in \cite{KNV,KN}, is problem N169.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$\alpha\ge\frac12$:} global regularity for $\alpha>\frac12$ (Resnick \cite{Res}, Constantin--Wu \cite{CW}) and for $\alpha=\frac12$ (Kiselev--Nazarov--Volberg \cite{KNV}; Caffarelli--Vasseur \cite{CV}). In \cite{KNS} the fractal Burgers analogue $u_t=uu_x-(-\Delta)^\alpha u$ blows up in finite time for every $0<\alpha<\frac12$ and is globally regular for $\alpha\ge\frac12$.
+\item \emph{Slightly supercritical:} global regularity for logarithmically supercritical dissipation (Dabkowski--Kiselev--Vicol \cite{DKV}; Dabkowski--Kiselev--Silvestre--Vicol \cite{DKSV}).
+\item \emph{Data-dependent window} (Coti Zelati--Vicol \cite{CZV}): if $\|\theta_0\|_{L^2}^{\gamma/2}\|\theta_0\|_{\dot H^2}^{1-\gamma/2}\le R$, the solution is global and smooth for every dissipation order $\gamma=2\alpha\in[\gamma_1(R),1)$.
+\item \emph{Eventual regularity and partial regularity:} Leray--Hopf weak solutions become smooth after a finite time for every $\alpha\in(0,\frac12)$ (Silvestre \cite{Si}; Dabkowski \cite{Da}); the singular set has bounded dimension (Colombo--Haffter \cite{CH}).
+\item \emph{Special global solutions:} small data in critical spaces; small perturbations of large radial data (Bulut--Dong \cite{BuD}); specially constructed large data (Zhang--Li \cite{ZL}); large dispersive forcing (Cannone--Miao--Xue \cite{CMX}).
+\item No paper proves global regularity for large data at any fixed $\alpha<\frac12$, and none constructs a singularity.
+\item \emph{Most recent confirmation of openness.} Kumar \cite{Ku} (May 2026): ``global regularity remains an outstanding open problem in the supercritical regime''; Guo--Luo \cite{GL} (2026): ``Global regularity remains open in general''; the 2026 revision of \cite{ZL}: ``whether or not classical solutions to the supercritical dissipation SQG equation can develop finite time singularities remains an outstanding open problem''.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{KNV} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), 445--453; arXiv:math/0604185.
+\bibitem{KNS} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), 211--240; arXiv:0804.3549.
+\bibitem{KN} A.~Kiselev, F.~Nazarov, \emph{Global regularity for the critical dispersive dissipative surface quasi-geostrophic equation}, Nonlinearity \textbf{23} (2010), 549--554; arXiv:0908.0925.
+\bibitem{Res} S.~Resnick, \emph{Dynamical problems in nonlinear advective partial differential equations}, Ph.D.\ thesis, University of Chicago, 1995.
+\bibitem{CW} P.~Constantin, J.~Wu, \emph{Behavior of solutions of 2D quasi-geostrophic equations}, SIAM J.\ Math.\ Anal.\ \textbf{30} (1999), 937--948.
+\bibitem{CV} L.~Caffarelli, A.~Vasseur, \emph{Drift diffusion equations with fractional diffusion and the quasi-geostrophic equation}, Ann.\ of Math.\ \textbf{171} (2010), 1903--1930.
+\bibitem{Cor98} D.~C\'ordoba, \emph{Nonexistence of simple hyperbolic blow-up for the quasi-geostrophic equation}, Ann.\ of Math.\ \textbf{148} (1998), 1135--1152.
+\bibitem{DKV} M.~Dabkowski, A.~Kiselev, V.~Vicol, \emph{Global well-posedness for a slightly supercritical surface quasi-geostrophic equation}, Nonlinearity \textbf{25} (2012), 1525--1535.
+\bibitem{DKSV} M.~Dabkowski, A.~Kiselev, L.~Silvestre, V.~Vicol, \emph{Global well-posedness of slightly supercritical active scalar equations}, Anal.\ PDE \textbf{7} (2014), 43--72.
+\bibitem{CZV} M.~Coti Zelati, V.~Vicol, \emph{On the global regularity for the supercritical SQG equation}, Indiana Univ.\ Math.\ J.\ \textbf{65} (2016), 535--552.
+\bibitem{Si} L.~Silvestre, \emph{Eventual regularization for the slightly supercritical quasi-geostrophic equation}, Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire \textbf{27} (2010), 693--704.
+\bibitem{Da} M.~Dabkowski, \emph{Eventual regularity of the solutions to the supercritical dissipative quasi-geostrophic equation}, Geom.\ Funct.\ Anal.\ \textbf{21} (2011), 1--13.
+\bibitem{CH} M.~Colombo, S.~Haffter, \emph{Estimate on the dimension of the singular set of the supercritical surface quasigeostrophic equation}, Ann.\ PDE \textbf{7} (2021).
+\bibitem{BuD} A.~Bulut, H.~Dong, \emph{Global well-posedness for supercritical SQG with perturbations of radially symmetric data}, Int.\ Math.\ Res.\ Not.\ IMRN (2024); arXiv:2402.19439.
+\bibitem{ZL} H.~Zhang, J.~Li, \emph{Global large, smooth solutions of the 2D surface quasi-geostrophic equations}, Math.\ Methods Appl.\ Sci.\ (2021); arXiv:1911.08210 (v3, 2026).
+\bibitem{CMX} M.~Cannone, C.~Miao, L.~Xue, \emph{Global regularity for the supercritical dissipative quasi-geostrophic equation with large dispersive forcing}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{106} (2013), 650--674.
+\bibitem{Ku} A.~Kumar, \emph{Asymptotic study of supercritical generalized SQG equations in critical Sobolev spaces}, arXiv:2605.13176 (2026).
+\bibitem{GL} D.~Guo, X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int.\ Math.\ Res.\ Not.\ IMRN (2026); arXiv:2512.08816.
+\end{thebibliography}
+\end{document}

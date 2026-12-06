@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Backward non-uniqueness for a degenerate evolution equation with a Lipschitz nonlinearity},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -189,15 +190,15 @@ For all $\ell\in[0,L]$:
 
 (b) Since $\eta\ge0$, $\sigma\ge0$ and $q\le1$, we have $0\le k\sigma+q\eta\le k\sigma+\eta\le\frac32k$. Hence
 \[
-|F|=\bigl(\sin^2\phi\,(k\sigma+\eta)^2+\cos^2\phi\,(k\sigma+q\eta)^2\bigr)^{1/2}\le k\sigma+\eta\le\tfrac32k ,
+|W|=\bigl(\sin^2\phi\,(k\sigma+\eta)^2+\cos^2\phi\,(k\sigma+q\eta)^2\bigr)^{1/2}\le k\sigma+\eta\le\tfrac32k ,
 \]
-and $|P|=|F|/a\le\frac{3k}{2q}\le\frac{12}7k$.
+and $|P|=|W|/a\le\frac{3k}{2q}\le\frac{12}7k$.
 
 (c) Using $\phi'=\eta$ and $\sigma'=\eta\cos2\phi$, one finds
 \[
-F'=-\eta\bigl((k\sigma+\eta)\cos\phi,\ (k\sigma+q\eta)\sin\phi\bigr)+k\eta\cos2\phi\,(-\sin\phi,\cos\phi)+\eta'\,(-\sin\phi,\ q\cos\phi).
+W'=-\eta\bigl((k\sigma+\eta)\cos\phi,\ (k\sigma+q\eta)\sin\phi\bigr)+k\eta\cos2\phi\,(-\sin\phi,\cos\phi)+\eta'\,(-\sin\phi,\ q\cos\phi).
 \]
-As in (b), the first term has norm at most $\eta(k\sigma+\eta)\le\frac32k^2$. The second has norm at most $k\eta\le k^2$, and the third at most $|\eta'|\le\frac{4}{\pi}k^2<\frac43k^2$. Hence $|F'|\le(\frac32+1+\frac43)k^2=\frac{23}6k^2$. Since $P'=F'/a-a'F/a^2$, with $|a'|=2k\sigma\eta\le k^2$, $a\ge\frac78$ and $k\le\frac18$,
+As in (b), the first term has norm at most $\eta(k\sigma+\eta)\le\frac32k^2$. The second has norm at most $k\eta\le k^2$, and the third at most $|\eta'|\le\frac{4}{\pi}k^2<\frac43k^2$. Hence $|W'|\le(\frac32+1+\frac43)k^2=\frac{23}6k^2$. Since $P'=W'/a-a'W/a^2$, with $|a'|=2k\sigma\eta\le k^2$, $a\ge\frac78$ and $k\le\frac18$,
 \[
 |P'|\le\frac87\cdot\frac{23}6k^2+\frac{64}{49}\cdot\frac32k\cdot k^2\le\Bigl(\frac{92}{21}+\frac{12}{49}\Bigr)k^2=\frac{680}{147}k^2\le\frac{85}{147}k .
 \]
@@ -206,7 +207,7 @@ As in (b), the first term has norm at most $\eta(k\sigma+\eta)\le\frac32k^2$. Th
 
 (e) At $\ell=L/2$ we have $\phi=\frac\pi4$, $\sigma=\frac12$ and $\eta=k$. Since $a\le1$,
 \[
-|P|^2\ge|F|^2=\tfrac12\bigl(\tfrac k2+k\bigr)^2+\tfrac12\bigl(\tfrac k2+qk\bigr)^2\ge\tfrac98k^2\ge k^2. \qedhere
+|P|^2\ge|W|^2=\tfrac12\bigl(\tfrac k2+k\bigr)^2+\tfrac12\bigl(\tfrac k2+qk\bigr)^2\ge\tfrac98k^2\ge k^2. \qedhere
 \]
 \end{proof}
 
@@ -393,7 +394,7 @@ Consequently, if $\inf_nk_n>0$, as for the solution of Theorem~\ref{thm:main}, t
 \]
 At the nodes $\Gamma=0$, so $\cF(r_ne_n)=0$. Since $r_n\to0$ and $\cF$ is continuous, $\cF(0)=0$. The function $\beta$ is nondecreasing, and $\beta(r)\to0$ as $r\downarrow0$.
 
-\emph{Step 1 (lower bound).} On $J_n$ we have $\eta=\phi_n'\ge0$ and $\sigma\ge0$, so $0\le k_n\sigma+q_n\eta\le k_n\sigma+\eta$. As in the proof of Lemma~\ref{lem:P}(b), $\|\Gamma\|=|F|/a\ge|F|\ge k_n\sigma+q_n\eta$.
+\emph{Step 1 (lower bound).} On $J_n$ we have $\eta=\phi_n'\ge0$ and $\sigma\ge0$, so $0\le k_n\sigma+q_n\eta\le k_n\sigma+\eta$. As in the proof of Lemma~\ref{lem:P}(b), $\|\Gamma\|=|W|/a\ge|W|\ge k_n\sigma+q_n\eta$.
 
 \emph{Step 2 (upper bound).} We have $\|Me_n\|=\|\cF(r_ne_n)-Mr_ne_n\|/r_n\le\beta(r_n)$, and similarly $\|Me_{n+1}\|\le\beta(r_{n+1})\le\beta(r_n)$. For $\Theta\in J_n$ the point $y=\eps e^{-\Theta}E(\Theta)$ satisfies $\|y\|\le r_n$, so
 \[

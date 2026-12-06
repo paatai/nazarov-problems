@@ -1,0 +1,74 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N053. An AD-regular purely unrectifiable measure with bounded $\bar z/z^2$ singular integral?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Three revolutions in the kernel are worse than one}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2018}, no.~23, 7305--7317, DOI~10.1093/imrn/rnx101; arXiv:1307.3678; \S1 Introduction, paragraph after Theorem~1.1, p.~2 \cite{JN18}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Theorem 1.1.} \emph{There exists a $1$-dimensional purely unrectifiable probability measure $\mu$ with the property that $\|T_{\mu}(1)\|_{L^{\infty}(\C\setminus\operatorname{supp}(\mu))}<\infty$.}
+
+In other words, the kernel $K$ in [$K(z)=\bar z/z^2$] fails to satisfy property ($*$). At this point, we would also like to mention Huovinen's thesis work \cite{Huo97}, regarding the kernel function $K(z)$ from [$K(z)=\bar z/z^2$]. It is proved that if $\liminf_{r\to0}\frac{\mu(B(z,r))}{r}\in(0,\infty)$ $\mu$-a.e.\ (essentially the AD-regularity of $\mu$), then the $\mu$-almost everywhere existence of $T_{\mu}(1)$ in the sense of principal value implies that $\mu$ is rectifiable. [\dots] Unfortunately the measure in Theorem 1.1 does not satisfy the AD-regularity condition. In view of Huovinen's work it would be of interest to construct an AD-regular measure supported on an unrectifiable set for which the conclusion of Theorem 1.1 holds. We have not been able to construct such a measure (yet).
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~2]{JN18}
+
+\subsection*{Precise restatement}
+Let $K(z)=\bar z/z^2=e^{-3i\theta}/r$ ($z=re^{i\theta}$) and, for a finite Borel measure $\mu$ on $\C$, $T_\mu f(z)=\int K(z-\xi)f(\xi)\,d\mu(\xi)$, $z\notin\operatorname{supp}\mu$. In \cite{JN18}, $\mu$ is \emph{$1$-dimensional} if $\mathcal H^1(\operatorname{supp}\mu)<\infty$ and $\mu(B(z,r))\le Cr$ for all $z,r$; property ($*$) says that for every $1$-dimensional $\mu$, $\|T_\mu(1)\|_{L^\infty(\C\setminus\operatorname{supp}\mu)}<\infty$ implies that $\mu$ is rectifiable. The condition $\|T_\mu(1)\|_{L^\infty(\C\setminus\operatorname{supp}\mu)}<\infty$ is equivalent to the $L^2(\mu)$-boundedness of $T_\mu$. $\mu$ is \emph{AD-regular} if moreover $\mu(B(z,r))\ge cr$ for $z\in\operatorname{supp}\mu$, $0<r<\operatorname{diam}(\operatorname{supp}\mu)$, and \emph{purely unrectifiable} if $\mathcal H^1(\Gamma\cap\operatorname{supp}\mu)=0$ for every rectifiable curve $\Gamma$.
+\begin{problem*}
+Is there an AD-regular $1$-dimensional measure $\mu$ on $\C$ with purely unrectifiable support such that $\|T_\mu(1)\|_{L^\infty(\C\setminus\operatorname{supp}\mu)}<\infty$ (equivalently, $T_\mu$ is bounded on $L^2(\mu)$)? A negative answer would be a David--Semmes-type rectifiability theorem for this kernel on AD-regular measures.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Non-AD-regular example:} \cite[Theorem~1.1]{JN18}, a sparse Cantor-type construction modelled on $m_2|_{\mathbb D}$, which is reflectionless for $K$; for this $\mu$ the principal value of $T_\mu(1)$ fails to exist $\mu$-a.e.\ \cite[\S8]{JN18}. By Huovinen \cite{Huo97}, any AD-regular example must likewise have principal values failing on a set of positive measure.
+\item \emph{The family $k_t(z)=\frac{(\Re z)^3}{|z|^4}+t\frac{\Re z}{|z|^2}$:} one has $\Re(\bar z/z^2)=\frac{4(\Re z)^3-3(\Re z)|z|^2}{|z|^4}=4k_{-3/4}(z)$. Property ($*$) for $k_t$ is known for $t\in(-\infty,-2]\cup(0,\infty)$ (Chunaev \cite{Chu17}), for $t\in(-2,-\sqrt2)$ (Chunaev--Mateu--Tolsa \cite{CMT19a}), and for $t\in(-t_0,0)$ with some $t_0>0$, where AD-regularity even gives uniform rectifiability (Chunaev--Mateu--Tolsa \cite{CMT19b}). The value $t=-3/4$ lies in the unresolved window $[-\sqrt2,-t_0]$, so none of these results rules out an AD-regular example for $K$.
+\item \emph{AD-regular counterexample for a related kernel:} Huovinen \cite{Huo01} constructed a purely unrectifiable AD-regular set $E$ for which the operator with kernel $\frac{\Re z}{|z|^2}-\frac{(\Re z)^3}{|z|^4}=-k_{-1}$ is bounded on $L^2(\mathcal H^1|_E)$ (with principal values existing a.e.). Chunaev--Mateu--Tolsa list exactly two known counterexamples to property ($*$) in this family: $t=-1$ (Huovinen) and $t=-3/4$ (Jaye--Nazarov, not AD-regular).
+\item \emph{Later analogues:} Jaye--Vempati \cite{JV24} build even kernels whose operators are well behaved on a purely unrectifiable set; this does not give an AD-regular example for $K$.
+\item \emph{Most recent confirmation of openness:} Mattila's survey \cite{Mat23} on the Jaye--Nazarov set: ``This set is not AD-regular''; no AD-regular example appears among the 16 works citing \cite{JN18} (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Three revolutions in the kernel are worse than one}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2018}, no.~23, 7305--7317; arXiv:1307.3678.
+\bibitem{Huo97} P.~Huovinen, \emph{Singular integrals and rectifiability of measures in the plane}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ Diss.\ \textbf{109} (1997).
+\bibitem{Huo01} P.~Huovinen, \emph{A nicely behaved singular integral on a purely unrectifiable set}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{129} (2001), no.~11, 3345--3351.
+\bibitem{Chu17} P.~Chunaev, \emph{A new family of singular integral operators whose $L^2$-boundedness implies rectifiability}, J.\ Geom.\ Anal.\ \textbf{27} (2017), no.~4, 2725--2757. DOI~10.1007/s12220-017-9780-9.
+\bibitem{CMT19a} P.~Chunaev, J.~Mateu, X.~Tolsa, \emph{Singular integrals unsuitable for the curvature method whose $L^2$-boundedness still implies rectifiability}, J.\ Anal.\ Math.\ \textbf{138} (2019), no.~2, 741--764. DOI~10.1007/s11854-019-0043-5; arXiv:1607.07663.
+\bibitem{CMT19b} P.~Chunaev, J.~Mateu, X.~Tolsa, \emph{A family of singular integral operators which control the Cauchy transform}, Math.\ Z.\ \textbf{294} (2020), 1283--1340 (online 2019). DOI~10.1007/s00209-019-02332-7; arXiv:1803.02854.
+\bibitem{JV24} B.~Jaye, M.~N.~Vempati, \emph{Even singular integral operators that are well behaved on a purely unrectifiable set}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{152} (2024), 5105--5116. DOI~10.1090/proc/16994; arXiv:2210.09522.
+\bibitem{Mat23} P.~Mattila, \emph{Rectifiability; a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\end{thebibliography}
+\end{document}
