@@ -244,7 +244,8 @@ $|\lambda|\le\epsilon_1$, because $G(\lambda)$ is invertible, and $f_\lambda(t)=
   - *Near an interior node $y_j$.* $T(y_j)=\pm1$, $T'(y_j)=0$, $T''(y_j)\neq0$. So $|T(t)|\le1-a(t-y_j)^2$ for $|t-y_j|\le u_0$,
     with some $a>0$, and $|F(t)|\le1-au^2+C\sigma^2|u|\le1+\frac{C^2\sigma^4}{4a}$, where $u=t-y_j$.
   - *Near the endpoint $t=1$.* $T(1)=1$ and $T'(1)=(n-1)^2$, so $T(t)\le1-\frac{(n-1)^2}2(1-t)$ on $[1-u_0,1]$. Hence
-    $1\ge F(t)\ge1-O(u_0)>0$ for small $\sigma$. The endpoint $t=-1$ is the same with the sign $(-1)^{n-1}$.
+    $F(t)\le1-\bigl(\frac{(n-1)^2}2-C\sigma^2\bigr)(1-t)\le1$ and $F(t)\ge1-O(u_0)>0$ for small $\sigma$. The endpoint $t=-1$ is the
+    same with the sign $(-1)^{n-1}$.
   - *Elsewhere on $J$.* $|T|\le1-c(u_0)$, so $|F|<1$ for small $\sigma$.
   
   Therefore $\sup_J|f_\lambda|\le\sqrt{(1+O(\sigma^4))^2+O(\sigma^6)}=1+O(\sigma^4)$.

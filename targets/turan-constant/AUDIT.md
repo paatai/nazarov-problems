@@ -30,3 +30,6 @@ polynomial limit, with second-order deficit); a single far frequency costs nothi
   Theorem A′ (sharp growth rate for each fixed ratio).
 - Hostile only, blind check launched 12:41 PT: Theorem B (local exactness), Proposition 6.1 (far outlier), and the auditor's Proposition H
   (EC fails for every n ≥ 3 near r = 1).
+- 2026-12-06 12:52 PT: constructor applied the audit fixes (EC marked FALSE; Theorem B with lower bound F1, active-frequency ε_0 F2, O(σ⁴) remainder
+  F3; Theorem A Turán remark for θ ∈ (1/2, 1]; Turán sources: Nazarov 1993 §1.1, Turán 1953 Satz VII (exponent n) — the asymptotic A_∞ ≤ 2e needs
+  the (n−1)-exponent forms, book pages unverified, so the README states the classical 4 ≤ A_∞ ≤ 4e).

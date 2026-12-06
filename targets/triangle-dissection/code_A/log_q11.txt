@@ -2,4 +2,12 @@
 [tilt] |G'|=1500 (416.0s)
 [orbits] 53 orbits; counts not divisible by n: []
 1186 free 11-iamonds (2.0s)
-SAT encoding: 15582 faces, |G'|=1500; unresolved]
+corner test r=22: 2 survivors: [1106, 1185]
+[poly11#1106 tri L=11] result=False time=0.0s
+[poly11#1185 tri L=11] result=False time=0.0s
+[poly11#1106 tri L=22] result=False time=0.0s
+[poly11#1185 tri L=22] result=False time=0.0s
+[poly11#1106 tri L=33] result=False time=0.7s
+[poly11#1185 tri L=33] result=False time=0.1s
+[model] s=11 n=11 mode=unit units=121 piece size=11 |G'|=3246 (0.3s)
+[solve] vars=252407 clauses=978452 solver=cadical195
