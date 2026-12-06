@@ -1,41 +1,53 @@
-"""E4: build the extremal configuration of Theorem B2 directly and check
-(i) the maximizing window is the intended one, (ii) dPsi/dt approaches c* ~ 1.1219.
-Left end: x = u_{i-1} = 1, A = u_i = 2.  Middle: plateau at level 2 (no internal dissipation).
-Right end: B = u_j, z = u_{j+1}, w = u_{j+2} just below the admissibility threshold
-2w^2 - 2w <= 1 + z - 2z^2, followed by the minimal continuation p_{m+1} = z + 2 P_m."""
+"""E4: (i) evaluate the right-end bound C_R of Theorem B2 and the constant c* = 1 + C_R;
+(ii) targeted hill-climb for the true sup of dPsi/dt at maximizing windows (dissipation included),
+starting near the configurations that saturate the left bound (x=1, A=2) and the right bound
+(B ~ 0.73, z ~ 0.34, w ~ 1.4).  Ties (phi(0)=phi(1)=0) are broken by tiny perturbations."""
 import numpy as np
 from e2_psi_check import psi_max, dpsi
 
-phi = lambda p: p * (p - 1.0)
 zs = np.linspace(0, 1, 200001)
 Rz = zs * (1 + np.sqrt(3 + 2 * zs - 4 * zs ** 2)) / 4 - zs ** 2
-z = zs[np.argmax(Rz)]
-print("optimal z=%.5f  C_R=%.6f  c*=%.6f" % (z, Rz.max(), 1 + Rz.max()))
-for eps in [1e-2, 1e-3, 1e-4, 1e-6]:
-    B = (1 + np.sqrt(1 + 8 * z)) / 4 + 1e-9
-    wthr = (1 + np.sqrt(3 + 2 * z - 4 * z ** 2)) / 2
-    w = wthr - eps
-    tail = [z, w]
-    P = phi(z) + phi(w)
-    while True:
-        q = z + 2 * P
-        if q <= 0:
-            break
-        tail.append(q); P += phi(q)
-        if len(tail) > 400:
-            break
-    left = [0.0, 0.0, 1.0]            # u_{i-1} = 1 preceded by zeros (phi<=0 keeps window from extending)
-    middle = [2.0] * 6 + [1.5, 1.2]
-    u = np.array(left + middle + [B] + tail + [0.0] * 5)
-    s = 0.0
-    Pm, i, j = psi_max(u, s, len(u) - 3)
-    d = dpsi(u, s, i, j)
-    print("eps=%.0e  window [%d,%d] (intended [3,%d])  Psi=%.4f  dPsi=%.6f  tail len %d" %
-          (eps, i, j, 3 + len(middle), Pm, d, len(tail)))
-    # remove the internal dissipation by using a flat plateau 2,...,2 then B: report bound pieces
-    xx, A = u[i - 1], u[i]
-    Lv = 2 * xx * xx * A - xx * xx - 0.5 * A * A
-    zz, ww, BB = u[j + 1], u[j + 2], u[j]
-    Rv = -2 * BB * BB * zz + 0.5 * BB * BB + BB * zz - 0.5 * (BB * BB - zz * ww)
-    diss = np.sum((u[i:j] - u[i + 1:j + 1]) ** 2)
-    print("      L=%.6f R=%.6f diss/2=%.6f  L+R-diss/2=%.6f" % (Lv, Rv, diss / 2, Lv + Rv - diss / 2))
+print("C_R = %.6f at z=%.5f ; c* = 1 + C_R = %.6f" % (Rz.max(), zs[np.argmax(Rz)], 1 + Rz.max()))
+
+rng = np.random.default_rng(5)
+NL, NM, NR = 4, 12, 10
+
+
+def full(left, mid, right):
+    return np.concatenate([left, mid, right, np.zeros(5)])
+
+
+def obj(v, s):
+    u = v
+    P, i, j = psi_max(u, s, len(u) - 3)
+    return dpsi(u, s, i, j), i, j
+
+
+best = -1e9; bestu = None
+for rep in range(300):
+    left = np.array([0.5, 0.5, 0.5, 0.999]) + 0.01 * rng.standard_normal(NL)
+    mid = np.full(NM, 1.5 + rng.random()) + 0.05 * rng.standard_normal(NM)
+    mid[0] = 2.0
+    zz = 0.2 + 0.3 * rng.random()
+    right = np.concatenate([[0.8 + 0.4 * rng.random(), zz, 1.2 + 0.25 * rng.random()],
+                            rng.random(NR - 3)])
+    u = np.clip(full(left, mid, right), 0, None); s = 0.5
+    val, i, j = obj(u, s)
+    step = 0.1
+    nfree = NL + NM + NR
+    for it in range(8000):
+        u2 = u.copy(); k = rng.integers(0, nfree)
+        u2[k] = max(0.0, u2[k] + rng.normal(0, step))
+        s2 = s if rng.random() < 0.9 else min(1.0, max(0.0, s + rng.normal(0, 0.05)))
+        v2, i2, j2 = obj(u2, s2)
+        if v2 > val:
+            val, u, s, i, j = v2, u2, s2, i2, j2
+        if it % 2000 == 1999:
+            step *= 0.5
+    if val > best:
+        best, bestu, bests, bi, bj = val, u.copy(), s, i, j
+        x = s if i == 0 else u[i - 1]
+        print("rep %3d sup-candidate %.5f window [%d,%d] x=%.4f A=%.4f B=%.4f z=%.4f w=%.4f u_{j-1}=%.4f"
+              % (rep, val, i, j, x, u[i], u[j], u[j + 1], u[j + 2], u[j - 1] if j > 0 else -1), flush=True)
+print("best found %.6f (rigorous bound %.6f)" % (best, 1 + Rz.max()))
+np.save("e4_best_state.npy", np.concatenate([[bests], bestu]))

@@ -42,7 +42,8 @@ induction and the Hölder trick.
 - $\mathcal Z_F$ is the zero set: a.s. simple ([S] below), translation invariant, with $k$-point functions $\rho_k$ and $\rho_1=1/\pi$.
 - Notation for the random variables:
   - $N_\phi=\sum_{a\in\mathcal Z_F}\phi(a)$.
-  - $A_g=\int_{\mathbb C}g(x)\bar U(x)\,dA(x)$, for real bounded compactly supported $g,\phi$.
+  - $A_g=\int_{\mathbb C}g(x)\bar U(x)\,dA(x)$, for real bounded compactly supported $g,\phi$. ($A_g$ is also defined for compactly supported
+    $g\in L^2$, since $\mathbb E\int|g||\bar U|=\|g\|_1\mathbb E|\bar U(0)|<\infty$.)
   - $n(R,h)=N_{h(\cdot/R)}$, $\bar n=n-\mathbb E n$, $\sigma(R,h)^2=\operatorname{Var}n(R,h)$.
 - $\hat h(\lambda)=\int h(x)e^{-2\pi i\langle\lambda,x\rangle}dA(x)$ and $M(\lambda)=\pi^3|\lambda|^4\sum_{a\ge1}a^{-3}e^{-\pi^2|\lambda|^2/a}$.
   We fix $0<c_M\le C_M<\infty$ with $c_M\min(|\lambda|^4,1)\le M(\lambda)\le C_M\min(|\lambda|^4,1)$. This is NS "$M\simeq\min(|\lambda|^4,1)$";
@@ -60,7 +61,10 @@ induction and the Hölder trick.
 - **[V1] NS [cor_Var_A]** (l. 647–656). $\operatorname{Var}n(R,h)\lesssim R^2\|h\|_2^2$ for $h\in L^1\cap L^2$. This is immediate from [V] and $M\le C_M$.
 - **[V2] NS [cor_Var_B]** (l. 662–667). $\operatorname{Var}n(R,h)\lesssim R^{-2}\|\Delta h\|_2^2$ for $h\in L^1\cap W^2_2$. Immediate from [V] and $M(\xi)\le C_M|\xi|^4$.
 - **[V3] NS [remark-var]** (l. 634–640). For $g\in L^2$ with compact support, $\operatorname{Var}\int g\,U\,dA\lesssim\|g\|_2^2$, where $U=\log|F^*|$. Since $\mathbb E A_g=0$,
-  this says $\|A_g\|_{L^2(\mathbb P)}\le C_V\|g\|_2$.
+  this says $\|A_g\|_{L^2(\mathbb P)}\le C_V\|g\|_2$. NS only sketch it ("can be proven in a similar way"); a complete proof follows.
+  - By NS Lemma [lemma_covar] (l. 509–518), $\operatorname{Cov}(\bar U(x),\bar U(y))=K(x-y)$ with $K(w)=\frac14\sum_{a\ge1}a^{-2}e^{-a|w|^2}$, and
+    $\|K\|_{L^1(\mathbb R^2)}=\frac\pi4\zeta(3)$.
+  - By Fubini and Young, $\operatorname{Var}A_g=\iint g(x)g(y)K(x-y)\le\|K\|_1\|g\|_2^2$. So $C_V^2=\frac\pi4\zeta(3)$ works.
 - **[EK] Edelman–Kostlan.** $n_F=\frac1{2\pi}\Delta\log|F|$ in $\mathcal D'$ (P064 l. 563; HKPV §2.4). Hence, for $\phi\in C^2_c$,
   $N_\phi-\frac1\pi\int\phi=\frac1{2\pi}\int\Delta\phi\,\bar U\,dA$. This uses $\Delta(|x|^2/2)=2$ and $\int\Delta\phi=0$. In particular
   $\bar n(R,h)=A_g$ with $g=(2\pi R^2)^{-1}(\Delta h)(\cdot/R)$ for $h\in C^2_c$.
@@ -84,9 +88,9 @@ induction and the Hölder trick.
   - $g:U\times C(W,\mathbb R^n)\to\mathbb R$ is bounded and continuous (topology of uniform convergence on compacts on $C(W,\mathbb R^n)$).
   
   Conclusion: for each compact $I\subset U$,
-  $\mathbb E\sum_{t\in I,Z(t)=0}g(t,Y^t)=\int_I\mathbb E[\,|\det Z'(t)|\,g(t,Y^t)\mid Z(t)=0]\,p_{Z(t)}(0)\,dt$, with the conditional expectation given by
-  Gaussian regression. The statement was checked against the authors' book draft, Ch. 6; the same statement is Thm 2 in
-  Azaïs–Wschebor, "A general expression for the distribution of the maximum of a Gaussian field...".
+  $\mathbb E\sum_{t\in I,Z(t)=0}g(t,Y^t)=\int_I\mathbb E[\,|\det Z'(t)|\,g(t,Y^t)\mid Z(t)=0]\,p_{Z(t)}(0)\,dt$ (their (6.6), at level $u=0$), with the conditional
+  expectation given by Gaussian regression. The statement and hypotheses were checked against the book text: Ch. 6, §6.1.2 "Rice formulas for
+  Gaussian random fields — main results", Thm 6.2 and Thm 6.4, pp. 164–165.
 - **[S] Simple zeros.** A.s. $F$ has no multiple zeros. Proof (Bulinskaya-type): fix a compact disc $K$ and $M>0$, and let
   $E_M=\{\sup_{2K}|F''|\le M\}$. Cover $K$ by $O(\delta^{-2})$ discs of radius $\delta$ with centres $t_c$. If $F(t)=F'(t)=0$ for some $t$ in such
   a disc, then on $E_M$ we have $|F'(t_c)|\le M\delta$ and $|F(t_c)|\le M\delta^2$. The density of $(F(t_c),F'(t_c))$ on $\mathbb C^2$ is bounded uniformly for
@@ -173,8 +177,10 @@ Hence $\mathbb E[\prod_i\bar U(x_i)\sum^{\neq}\Phi(a)]=\int\Phi(t)\mu(x;t)\,dt$ 
 - $\lambda_1(B)=\mathbb E[\prod\bar U(x_i)\,\#\{t\in B:Z(t)=0\}]$, a signed measure with $|\lambda_1|(B)\le\mathbb E[\prod|\bar U(x_i)|N(K)^m]<\infty$;
 - $\lambda_2(B)=\int_B\mu(x;t)\,dt$, a signed measure with $|\lambda_2|(B)\le K_{j,m}\int_B\mathcal N<\infty$.
 
-They agree on $C_c(U_m)$, hence on all Borel subsets of $U_m$ (Riesz uniqueness). The diagonal and the sets $\{t_l=x_i\}$ are Lebesgue-null and contain
-no $m$-tuple of distinct zeros a.s. Therefore, for bounded Borel compactly supported $\phi_l$:
+They agree on $C_c(U_m)$, hence on all relatively compact Borel subsets of $U_m$ (Riesz uniqueness). For each compact $K\subset\mathbb C$ both have finite
+total variation on $U_m\cap K^m$: $|\lambda_1|\le\mathbb E[\prod|\bar U(x_i)|N(K)^m]$ and $|\lambda_2|\le K_{j,m}\int_{K^m}\mathcal N$. Exhausting $U_m\cap K^m$ by compacts, they agree on all
+Borel subsets of $U_m\cap K^m$. The diagonal is not in $U_m$ and is Lebesgue-null; the sets $\{t_l=x_i\}$ are Lebesgue-null and a.s. contain no zero
+($F(x_i)\neq0$ a.s.). Therefore, for bounded Borel compactly supported $\phi_l$:
 $$\mathbb E\Big[\prod_i\bar U(x_i)\sum^{\neq}\prod_l\phi_l(a_l)\Big]=\int_{\mathbb C^m}\prod_l\phi_l(z_l)\,\mu(x;z)\,dz.\tag{1.2}$$
 
 *Step 4 (integrate in $x$).* Multiply (1.2) by $\prod g_i(x_i)$ and integrate over $x$ (a.e. $x$ has distinct coordinates).
@@ -362,7 +368,7 @@ No block decomposition or almost-independence at scale $\sqrt{\log R}$ is used. 
 - For $0<\alpha\le1$, every real $h\in C^\alpha_0$ with $R^\alpha\sigma(R,h)\to\infty$ is normal. This answers Q2 affirmatively. (For $\alpha>1$ the answer was known: NS Cor 1.3.)
 - For $\alpha=0$: every real bounded compactly supported measurable $h$ with $\sigma(R,h)\to\infty$ is normal. For GEF zeros this improves P063 Thm 1.5 [thm_norm],
   which assumes $\sigma\ge R^\delta$.
-- *Sharpness* (NS [thm-abnormal], P064 l. 1692–1775). $h=|x|^\alpha\psi$, $0<\alpha<1$, has $R^\alpha\sigma\to c>0$ and is not normal. So "$\to\infty$" cannot be relaxed to
+- *Sharpness* (NS Prop. [thm-abnormal], P064 l. 1763–1775). $h=|x|^\alpha\psi$, $0<\alpha<1$, has $R^\alpha\sigma\to c>0$ and is not normal. So "$\to\infty$" cannot be relaxed to
   "$\ge c$".
 
 **Lemma C4 ($R\sigma\to\infty$ off $W^2_2$) [proved].** *If $h\in L^1\cap L^2$ is real and $h\notin W^2_2$, then $R\sigma(R,h)\to\infty$.*
@@ -461,4 +467,194 @@ negative-$\alpha$ analogue of NS [thm-abnormal].*
   Gaussian variables have all moments, so $X_\infty$ is not Gaussian and $X_\infty\ne0$.
 - (b) and (c) follow from (a). Finally, $|\{h_s>t\}|\le\pi t^{-2/s}$ and $\int|x|^{-2}\psi^p=\infty$ give $h_s\in L^{p,\infty}\setminus L^p$. $\square$
 
-<!-- CONTINUE -->
+---
+
+## 4. Part Z — Q3 in reading (Z) is false
+
+### 4.1 Besov space and two Fourier facts
+**Littlewood–Paley pieces.**
+- Fix a radial, radially nonincreasing $\hat\varphi_0\in C^\infty_c(D(0,2))$ with $0\le\hat\varphi_0\le1$ and $\hat\varphi_0=1$ on $D(0,1)$.
+- Put $\hat\varphi_1=\hat\varphi_0(\cdot/2)-\hat\varphi_0$ (supported in $1\le|\xi|\le4$, values in $[0,1]$) and $\hat\varphi_j=\hat\varphi_1(2^{1-j}\cdot)$ for $j\ge1$ (supported in $2^{j-1}\le|\xi|\le2^{j+1}$).
+- $\Delta_jf=\mathcal F^{-1}(\hat\varphi_j\hat f)$ and $\|f\|_{B^\alpha_{\infty,\infty}}=\sup_{j\ge0}2^{j\alpha}\|\Delta_jf\|_\infty$. This is the standard definition (e.g. Bahouri–Chemin–Danchin, *Fourier
+  Analysis and Nonlinear PDE*, Ch. 2); other admissible choices give equivalent norms.
+
+**Facts.**
+- (B1) $\|\Delta_jf\|_\infty\le K_0\|f\|_\infty$, with $K_0=\max(\|\mathcal F^{-1}\hat\varphi_0\|_1,\|\mathcal F^{-1}\hat\varphi_1\|_1)$. ($L^1$ norms are dilation invariant.)
+- (B2) $\|\Delta_jf\|_\infty\le\int_{\mathrm{spt}\hat\varphi_j}|\hat f|$.
+- (B3) If $0<\beta<1$ and $f\in C^\beta_c$, then $\|\Delta_jf\|_\infty\le C[f]_\beta2^{-j\beta}$ for $j\ge1$. Indeed $\int\mathcal F^{-1}\hat\varphi_j=0$, so
+  $|\Delta_jf(x)|\le[f]_\beta\int|y|^\beta|\mathcal F^{-1}\hat\varphi_j(y)|\,dy=[f]_\beta2^{-(j-1)\beta}\int|y|^\beta|\mathcal F^{-1}\hat\varphi_1|$. Hence $C^\beta_c\subset B^\beta_{\infty,\infty}\subset B^\alpha_{\infty,\infty}$ for $\alpha<\beta$.
+
+**Fourier asymptotics of $|t|^\beta$** (one variable). Let $\beta\in(-1,1)\setminus\{0\}$, let $\psi_2\in C^\infty_c(\mathbb R)$ be even with $0\le\psi_2\le1$ and $\psi_2=1$ on $[-1,1]$, and
+let $u(t)=|t|^\beta\psi_2(t)$. Then:
+- (F1) $|\hat u(\eta)|\le C_u(1+|\eta|)^{-1-\beta}$;
+- (F2) $\hat u(\eta)=\hat c_\beta|\eta|^{-1-\beta}+r(\eta)$ with $|r(\eta)|\le C_N|\eta|^{-N}$ for $|\eta|\ge1$, where $\hat c_\beta=2(2\pi)^{-1-\beta}\Gamma(1+\beta)\cos(\tfrac{\pi(1+\beta)}2)\neq0$.
+
+*Proof of (F1)–(F2).*
+- $\widehat{|t|^\beta}=\hat c_\beta|\eta|^{-1-\beta}$ as tempered distributions (Gel'fand–Shilov, *Generalized Functions* I, Ch. II §2.3). Also $\cos(\pi(1+\beta)/2)\ne0$ for $\beta\in(-1,1)\setminus\{0\}$.
+- $v=|t|^\beta(1-\psi_2)$ is smooth with $|v^{(N)}(t)|\le C_N(1+|t|)^{\beta-N}$, so $v^{(N)}\in L^1$ for $N\ge2$. Distributionally $(2\pi i\eta)^N\hat v=\widehat{v^{(N)}}$, so on $|\eta|\ge1$
+  $\hat v$ is a function bounded by $\|v^{(N)}\|_1(2\pi|\eta|)^{-N}$. This gives (F2).
+- (F1) follows from (F2) for $|\eta|\ge1$, and from $|\hat u|\le\|u\|_1$ otherwise. $\square$
+
+### 4.2 Statement
+**Theorem Z [proved].** *Let $\alpha\in(-1,0)$ and $a=-\alpha$. There exist a real compactly supported $h\in L^2(\mathbb R^2)\cap B^\alpha_{\infty,\infty}(\mathbb R^2)$,
+$\beta\in(-\frac12,\frac12)$ with $\frac12-\beta>a$, $c_1>0$ and $R_*$ such that:*
+- *(i) $\sigma(R,h)\ge c_1R^{1/2-\beta}$ for all $R\ge R_*$. In particular $\sigma(R,h)>R^{-\alpha+\epsilon}$ for all large $R$, with $\epsilon=\frac12(\frac12-\beta-a)$;*
+- *(ii) there is a sequence $R_k\to\infty$ along which $\bar n(R_k,h)/\sigma(R_k,h)\not\Rightarrow N(0,1)$.*
+
+*So the assertion of NS Thm 1.2 does not extend to $B^\alpha_{\infty,\infty}\cap L^2_0$ for any $\alpha\in(-1,0)$.*
+
+### 4.3 Construction
+**Parameters.**
+- (P1) Choose $\beta\in(\max(\alpha,-\frac12),\alpha+\frac12)$ with $\beta\neq0$. Then $a<\frac12-\beta<1$.
+- (P2) Choose $\theta\in(\max(1,(\frac12-\beta)/a),\,1/a)$. Then $\theta>1$ and $\theta a\in(\max(a,\frac12-\beta),1)$.
+- (P3) *Background.* $h_0(x)=|x_2|^\beta\psi_1(x_1)\psi_2(x_2)$, with $\psi_1,\psi_2$ as $\psi_2$ in 4.1, and $u=|t|^\beta\psi_2$.
+  - $\hat h_0(\lambda)=\hat\psi_1(\lambda_1)\hat u(\lambda_2)$, where $\hat\psi_1$ is real, even, continuous and $\hat\psi_1(0)=\int\psi_1>0$.
+  - Fix $\delta\in(0,1]$ with $\hat\psi_1\ge\hat\psi_1(0)/2$ on $[-\delta,\delta]$, and $\eta_0\ge1$ with $|\hat u(\eta)|\ge\frac12|\hat c_\beta||\eta|^{-1-\beta}$ for $|\eta|\ge\eta_0$ (by (F2)).
+- (P4) *Bump profile.* Fix a real $\phi_0\in C^\infty_c(D(0,1))$, $\phi_0\not\equiv0$, and $L\ge1$ such that $\phi:=\phi_0(\cdot/L)$ has $\kappa^\infty(\phi)<0$ (Lemma Z3), where
+  $\kappa^\infty(\phi):=\frac34\int|\widehat{\phi^2}|^2(M-\frac1{2\pi})$.
+- (P5) *Bumps.* $h_k(x)=A_k\cos(2\pi\nu_kx_1)\,\phi(R_kx)$, with $\nu_k=R_k^\theta$ and $A_k=\nu_k^a=R_k^{\theta a}$. Then $\mathrm{spt}\,h_k\subset D(0,L)$, and
+  $$\hat h_k(\lambda)=\tfrac{A_k}2R_k^{-2}\big[\hat\phi((\lambda-\nu_ke_1)/R_k)+\hat\phi((\lambda+\nu_ke_1)/R_k)\big],\qquad|\hat\phi(\xi)|\le C_N(1+|\xi|)^{-N}.$$
+- (P6) *Exponent.* Fix $N\ge2$ with $(\theta-1)N\ge\theta(2+a)+\theta(1+\beta)$. This makes the exponents in Lemmas Z1 and Z2 at most $-1$ and $-2$.
+
+**Growth conditions.** Choose $R_1<R_2<\dots$ inductively (each condition is a lower bound on $R_k$ given $R_1,\dots,R_{k-1}$):
+- (G1) $R_1\ge\max(\eta_0,4)$ and $R_{k+1}\ge16R_k$. Hence $\nu_{k+1}\ge16\nu_k$ and $\nu_k\ge4\ge4\delta$.
+- (G2) $\sum_kR_k^{\theta a-1}\le1$, $\sum_kC''_NR_k^{-1}\le1$ (Lemma Z1), and $\sum_kC_\Omega R_k^{-1}\le\frac12$ (Lemma Z2).
+- (G3) $R_k\ge2^k\sum_{j<k}\|\Delta h_j\|_2$ and $R_k^{1-\theta a}\ge2^kR_{k-1}$.
+
+Set $h=h_0+\sum_kh_k$. The series converges in $L^2$, since $\|h_k\|_2\le A_kR_k^{-1}\|\phi\|_2=R_k^{\theta a-1}\|\phi\|_2$. The function $h$ is real, supported in the fixed compact
+$(\mathrm{spt}\,\psi_1\times\mathrm{spt}\,\psi_2)\cup\overline{D(0,L)}$, and in $L^1\cap L^2$ ($h_0\in L^2$ because $2\beta>-1$). A.s. $F(0)\ne0$, so for each $R$ only finitely many $h_k(\cdot/R)$ meet $\mathcal Z_F$. Hence $n(R,h)=n(R,h_0)+\sum_kn(R,h_k)$ a.s.,
+with the series also converging in $L^2(\mathbb P)$ by [V1].
+
+### 4.4 Lemmas
+**Lemma Z1 ($h\in B^\alpha_{\infty,\infty}$).** $\|\sum_kh_k\|_{B^\alpha_{\infty,\infty}}\le4^aK_0\|\phi\|_\infty+1$, and $h_0\in B^\alpha_{\infty,\infty}$.
+
+*Proof.* Fix $k$ and split $j$ into three ranges.
+- *Resonant* ($\nu_k/4<2^j<4\nu_k$). By (B1), $2^{j\alpha}\|\Delta_jh_k\|_\infty\le K_0\|\phi\|_\infty A_k2^{-ja}=K_0\|\phi\|_\infty(2^j/\nu_k)^{-a}\le4^aK_0\|\phi\|_\infty$.
+- *Low* ($2^j\le\nu_k/4$). $\mathrm{spt}\hat\varphi_j\subset D(0,\nu_k/2)$, where $|\lambda\mp\nu_ke_1|\ge\nu_k/2$. By (B2), with $2^{j\alpha}\le1$,
+  $2^{j\alpha}\|\Delta_jh_k\|_\infty\le\pi(\nu_k/2)^2A_kR_k^{-2}C_N(2R_k/\nu_k)^N\le C2^NR_k^{\theta(2+a-N)+N-2}$.
+- *High* ($2^j\ge4\nu_k$). On $\mathrm{spt}\hat\varphi_j$, $|\lambda|\ge2\nu_k$ and $|\lambda\mp\nu_ke_1|\ge|\lambda|/2$. So $2^{j\alpha}\|\Delta_jh_k\|_\infty\le C_NA_kR_k^{-2}\int_{|\lambda|\ge2\nu_k}(|\lambda|/2R_k)^{-N}\le C'_NR_k^{\theta(2+a-N)+N-2}$.
+
+By (P6), $\theta(2+a-N)+N-2\le-1$, so both off-resonant contributions are $\le C''_NR_k^{-1}$. By (G1), each $j$ is resonant for at most one $k$. The series
+converges in $L^2$, and $\|\Delta_jf\|_\infty\le\|\hat\varphi_j\|_2\|f\|_2$, so $\Delta_j\sum h_k=\sum\Delta_jh_k$ in $L^\infty$. With (G2) this gives the bound.
+
+For $h_0$:
+- If $\beta>0$, then $h_0\in C^\beta_c$, and (B3) applies since $\beta>\alpha$.
+- If $\beta<0$, then (B2) and (F1) give $\|\Delta_jh_0\|_\infty\le\|\hat\psi_1\|_1C_u\int_{|\eta|\le2^{j+1}}(1+|\eta|)^{-1-\beta}d\eta\le C2^{-j\beta}$, so $h_0\in B^\beta_{\infty,\infty}\subset B^\alpha_{\infty,\infty}$. $\square$
+
+**Lemma Z2 (variance lower bound at every scale).** Let $\Omega_R=\{|\lambda_1|\le\delta,\ |\lambda_2|\ge R\}$ with $R\ge\eta_0$. Then $\|\hat h_0\|^2_{L^2(\Omega_R)}\ge c_0R^{-1-2\beta}$, with
+$c_0=\frac{4\delta}{1+2\beta}(\hat\psi_1(0)|\hat c_\beta|/4)^2$, and $\|\hat h_k\|_{L^2(\Omega_R)}\le C_\Omega R_k^{-1}\|\hat h_0\|_{L^2(\Omega_R)}$ for all $k$. Consequently
+$\sigma(R,h)^2\ge\frac{c_M}4R^2\|\hat h_0\|^2_{L^2(\Omega_R)}\ge c_1^2R^{1-2\beta}$ for $R\ge R_*:=\eta_0$, with $c_1^2=c_Mc_0/4$.
+
+*Proof.*
+- *Lower bound.* On $\Omega_R$, $|\hat h_0|\ge\frac{\hat\psi_1(0)}2\cdot\frac{|\hat c_\beta|}2|\lambda_2|^{-1-\beta}$. Integrate, using $1+2\beta>0$.
+- *Upper bound.* On $\Omega_R$, $|\lambda_1|\le\delta\le\nu_k/2$, so $|\lambda\mp\nu_ke_1|\ge\max(\nu_k/2,|\lambda_2|)\ge(\nu_k+|\lambda_2|)/4$. Hence
+  $\|\hat h_k\|^2_{L^2(\Omega_R)}\le C_NA_k^2R_k^{2N-4}(\nu_k+R)^{1-2N}$. Dividing by $c_0R^{-1-2\beta}$ and using $R^{1+2\beta}\le(\nu_k+R)^{1+2\beta}$, $N\ge2$:
+  $$\frac{\|\hat h_k\|^2_{L^2(\Omega_R)}}{c_0R^{-1-2\beta}}\le C_NA_k^2R_k^{2N-4}\nu_k^{2+2\beta-2N}=C_NR_k^{-2N(\theta-1)+2\theta a+2\theta(1+\beta)-4}\le C_\Omega^2R_k^{-2}\quad\text{by (P6)}.$$
+- *Conclusion.* By (G2), $\|\hat h\|_{L^2(\Omega_R)}\ge\frac12\|\hat h_0\|_{L^2(\Omega_R)}$. Finally, $M(\lambda/R)\ge c_M$ on $\Omega_R$, and [V] applies. $\square$
+
+**Lemma Z3 (wide bumps have negative $\kappa^\infty$).** *For real $\phi_0\in C^\infty_c$, $\phi_0\not\equiv0$, and $\phi=\phi_0(\cdot/L)$:*
+$L^{-2}\kappa^\infty(\phi)=\frac34\int|\widehat{\phi_0^2}(\eta)|^2(M(\eta/L)-\frac1{2\pi})\,d\eta\to-\frac3{8\pi}\|\phi_0^2\|_2^2<0$ *as $L\to\infty$.*
+
+*Proof.* Change variables. Then use dominated convergence ($0\le M\le C_M$ and $M(\eta/L)\to0$). $\square$
+
+**Lemma Z4 (moments of the oscillating statistic).** *Let $\phi$ be real, bounded, compactly supported, and $S_\tau=\sum_{a\in\mathcal Z_F}\cos(2\pi\tau\,\mathrm{Re}\,a)\,\phi(a)$. As
+$\tau\to\infty$, for each $q\ge1$:*
+$$\mathbb ES_\tau^q\to\mu_q:=\sum_{\pi\in\Pi([q])}\prod_{B\in\pi}m_{|B|}\int\prod_{B\in\pi}\phi(z_B)^{|B|}\rho_{|\pi|}(z_\pi)\,dz_\pi,\qquad m_b=\frac1{2\pi}\int_0^{2\pi}\cos^bt\,dt.$$
+*In particular $\mu_1=0$, $\mu_2=v_\infty:=\frac1{2\pi}\int\phi^2$, and $\mu_4-3\mu_2^2=\kappa^\infty(\phi)$.*
+
+*Proof.*
+- *Moment formula.* Grouping coincident zeros, $\mathbb ES_\tau^q=\sum_\pi\int\prod_B[\cos^{|B|}(2\pi\tau\,\mathrm{Re}\,z_B)\phi^{|B|}(z_B)]\rho_{|\pi|}(z_\pi)$. The integrand is in $L^1$ by [ρ].
+- *Limit.* Expand $\cos^b t=\sum_{r=0}^b2^{-b}\binom bre^{i(2r-b)t}$; the $t$-independent part is $m_b$. Every other product term carries a non-zero integer frequency vector in
+  $(\mathrm{Re}\,z_B)_B$, and tends to $0$ by Riemann–Lebesgue.
+- *Low moments.* $m_1=m_3=0$, $m_2=\frac12$, $m_4=\frac38$. So $\mu_2=\frac1{2\pi}\int\phi^2$, and
+  $\mu_4=\frac3{8\pi}\int\phi^4+\frac34\iint\phi^2(z)\phi^2(w)\rho_2(z,w)$.
+- *Fourth cumulant.* Use $\iint ff(\rho_2-\pi^{-2})=\operatorname{Var}N_f-\frac1\pi\int f^2$ and $\operatorname{Var}N_f=\int|\hat f|^2M$ ([V], $R=1$) with $f=\phi^2$. This gives
+  $\mu_4-3\mu_2^2=\frac34\int|\hat f|^2M-\frac3{8\pi}\int|\hat f|^2=\kappa^\infty(\phi)$. $\square$
+
+**Lemma Z5 (background upper bound).** $\operatorname{Var}n(R,h_0)\le C_{h_0}^2R^{1-2\beta}$ for $R\ge1$.
+
+*Proof.* $\min(|\lambda/R|^4,1)\le\min(2\lambda_1^4/R^4,1)+\min(2\lambda_2^4/R^4,1)$. With (F1) and [V],
+$$\operatorname{Var}\le C_MR^2\Big[2R^{-4}\textstyle\int\lambda_1^4|\hat\psi_1|^2\,\|u\|_2^2+\|\hat\psi_1\|_2^2C_u^2\big(2R^{-4}\int_{|\eta|\le R}(1+|\eta|)^{2-2\beta}+\int_{|\eta|>R}|\eta|^{-2-2\beta}\big)\Big]\lesssim R^{1-2\beta}.$$
+Here $u\in L^2$ since $2\beta>-1$, $3-2\beta>0$ and $1-2\beta>-2$. $\square$
+
+### 4.5 Proof of Theorem Z
+(i) is Lemma Z2.
+
+(ii) *Decomposition at $R=R_k$.* $n(R_k,h_k)=A_kS_{\tau_k}$ with $\tau_k=\nu_k/R_k=R_k^{\theta-1}\to\infty$. Let $E_k=n(R_k,h_0)+\sum_{j\ne k}n(R_k,h_j)$. By Lemma Z5, [V2], [V1] and (G3),
+$$\|\bar E_k\|_2\le C_{h_0}R_k^{1/2-\beta}+\Big(\tfrac{C_M}{16\pi^4}\Big)^{1/2}R_k^{-1}\sum_{j<k}\|\Delta h_j\|_2+C_M^{1/2}\|\phi\|_2\sum_{j>k}R_kR_j^{\theta a-1}\le C_{h_0}R_k^{1/2-\beta}+C_M^{1/2}(1+\|\phi\|_2).$$
+(Here [V2] holds with constant $C_M/16\pi^4$, since $\int|\lambda|^4|\hat f|^2=\|\Delta f\|_2^2/16\pi^4$, and (G3) gives $\sum_{j>k}R_kR_j^{\theta a-1}\le\sum_{j>k}R_{j-1}R_j^{\theta a-1}\le1$.)
+Since $A_k=R_k^{\theta a}$ with $\theta a>\frac12-\beta$, we get $\|\bar E_k\|_2=o(A_k)$. By Lemma Z4, $\operatorname{Var}S_{\tau_k}\to v_\infty>0$, so $\sigma(R_k,h)^2=A_k^2v_\infty(1+o(1))$.
+
+*Contradiction.* Suppose $\bar n(R_k,h)/\sigma(R_k,h)\Rightarrow N(0,1)$. Write $\bar S_k=S_{\tau_k}-\mathbb ES_{\tau_k}$.
+- $\bar n(R_k,h)/\sigma(R_k,h)-\bar S_k/\sqrt{v_\infty}\to0$ in $L^2$, so $\bar S_k/\sqrt{v_\infty}\Rightarrow N(0,1)$.
+- By Lemma Z4, $\sup_k\mathbb E\bar S_k^6<\infty$, so $\bar S_k^4$ is uniformly integrable and $\mathbb E\bar S_k^4\to3v_\infty^2$.
+- But Lemma Z4 (with $\mathbb ES_{\tau_k}\to0$) gives $\mathbb E\bar S_k^4\to\mu_4=3v_\infty^2+\kappa^\infty(\phi)\neq3v_\infty^2$ by (P4).
+
+This contradiction proves (ii). $\square$
+
+*Remarks.*
+1. *Mechanism.* For $\alpha<0$, $B^\alpha_{\infty,\infty}$ controls only frequency-localized sup norms. Oscillation at frequency $\nu_k\gg R_k$ keeps $h_k$ $B^\alpha$-bounded while
+   its height $A_k=R_k^{\theta a}$ far exceeds the critical height $R_k^{a}$. At scale $R_k$ the bump sees $O(1)$ zeros with asymptotically independent uniform
+   phases. The $\mu_q$ are the moments of $\sum_a\phi(a)\cos\Theta_a$, where the phases $\Theta_a$ are i.i.d. uniform and independent of the zeros. This is a
+   mixture law whose fourth cumulant is non-zero for wide $\phi$. The line singularity $h_0$ keeps NS's variance hypothesis at all scales.
+2. *Consistency with Part L.* $h\notin L^{2/a,\infty}$: on a set of area $\asymp R_k^{-2}$, $|h|\gtrsim A_k$, so $t^{2/a}|\{|h|>t\}|\gtrsim A_k^{(2/a)(1-1/\theta)}\to\infty$. This is consistent with Theorem wL.
+3. *Why $\alpha>-1$ matters.* $L^2$ summability needs $A_k\ll R_k$, while the $B^\alpha$ bound needs $A_k\le\nu_k^a$ with $\nu_k\gg R_k$. Both hold iff $a<1$.
+
+---
+
+## 5. Numerics [numerical] (evidence only; not used in any proof)
+Script `code_A/kappa4_check.py`; output `code_A/kappa4_check.out`.
+
+**Kernel $M$.**
+- $\max M/\min(\pi^3\zeta(3)r^4,1/\pi)=1.039$. So $M>1/\pi$ somewhere ($\max\pi M\approx1.039$), and "$M\le1/\pi$" is false. Only $M\simeq\min(r^4,1)$ is used.
+- $\min M/\min(r^4,1)=0.318$ on the grid ($c_M\approx0.318$).
+- $M$ is not monotone, and $\pi M(20)=0.9998$.
+
+**Sign of $\kappa^\infty(\phi)$** for the Gaussian profile $\phi=e^{-|x|^2/2L^2}$ (not compactly supported; illustration only):
+
+| $L$ | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|---|---|---|
+| $\kappa^\infty$ | +4.6e-4 | +1.8e-3 | +6.3e-3 | +1.1e-2 | +1.1e-2 | −0.110 | −0.709 | −2.987 |
+
+The large-$L$ prediction $-\frac3{8\pi}\int\phi^4=-\frac3{16}L^2$ gives $-3.0$ at $L=4$, consistent with Lemma Z3. Both signs occur; the proof only needs $L$ large (Lemma Z3,
+proved).
+
+---
+
+## 6. Claims ledger (constructor A) and remaining gaps
+
+| ID | Claim | Tag | Rests on |
+|---|---|---|---|
+| C1 | Lemma M (M1–M6) | [proved] §1 | [AW], [S], [KR], [ρ], [D], [H], Fock-space RKHS facts |
+| C2 | Theorem C, $0\le\alpha\le1$ | [proved] §2.2 | C1, [V], [EK] |
+| C2' | Q2 YES for $0<\alpha\le1$; $\alpha=0$ with $\sigma\to\infty$ | [proved] §2.3 | C2 |
+| C3 | Q1 YES (all compactly supported Lipschitz $h\not\equiv0$) | [proved] §2.3 | C2, Lemma C4, Prop C3 ([V1], [V3], C1) |
+| C4 | Theorem L ($\epsilon=0$) and Theorem wL | [proved] §3.1–3.2 | C1 ($g=0$), [V1], [J] |
+| C5 | Prop S (sharpness of wL) | [proved] §3.3 | [V1], [V2], [EK], $\rho_1=1/\pi$ |
+| C6 | Theorem Z (Q3 false in reading (Z)) | [proved] §4 | [V], [V1], [V2], [ρ], (B1)–(B3), (F1)–(F2) |
+| N | sign change of $\kappa^\infty$; $M$ overshoots $1/\pi$ | [numerical] §5 | — |
+
+**Remaining gaps (smallest concrete items for the auditor / blind reconstruction).**
+1. **[AW] in M1.** The statement of Azaïs–Wschebor Thm 6.4 was checked against the book text (pp. 164–165). What remains is to check its
+   application:
+   - $W=\{1,\dots,j\}$ is discrete, and $Y^t(i)=F(x_i)$ does not depend on $t$.
+   - $g(t,y)=\Phi(t)\prod_iG_{M,i}(y_i)$ is bounded and continuous on $U_m\times(\mathbb R^2)^j$; $G_{M,i}$ is continuous at $0$, where it equals $-M$.
+   - Hypothesis (iv) follows from [S].
+   - The passage to the unbounded weights $\log|F^*(x_i)|$ (Step 2 of M1) uses only Lemma M3 and dominated convergence.
+2. **M3.** The conditional-variance lower bound $\tilde s_i^2\ge(4^mm!)^{-1}\prod_l\min(1,|x_i-z_l|^2)$, via the RKHS formula and the explicit test polynomial. It is the
+   only source of the log singularity in $\mathcal N$.
+3. **M4.** Applying P063 Claim 3.3 to mixed configurations. Values at potential points are functionals with $\beta_i=0$. Each zero point contributes
+   both $F$ and $F'$, inside a single functional per side. Check that $C(k)$ and $\Delta(k)$ are uniform in the coefficients; the statement says so (l. 893–909).
+4. **M2/M5.** The bijection in M2(b); the vanishing $\tilde\mu^T(Y)=0$ for the decoupled functional; supermultiplicativity of $\mathcal N$ under the telescoping.
+5. **Part Z.** The Besov facts (B1)–(B3) and the Fourier asymptotics (F2) of $|t|^\beta\psi_2$ (sign and non-vanishing of $\hat c_\beta$). Also check that reading (Z) is
+   a fair reading of NS's "$C^\alpha\cap L^2_0$, $-1<\alpha<0$".
+   - Any reading imposing only frequency-localized sup-norm control is covered by Theorem Z. Locally this is the same class as
+     $g_0+\partial_1g_1+\partial_2g_2$ with $g_i\in C^{1+\alpha}$.
+   - Readings with integrability ((L), (wL)) are answered positively by Part L.
+6. **Not addressed.** Rates of convergence (Berry–Esseen); other Gaussian analytic functions (the proof of Lemma M uses only P063-type inputs, which
+   P063 proves for the GEF).
+
+**Main remaining gap.** Everything in Parts C and L rests on Lemma M. Its non-standard steps are the weighted Kac–Rice identity with logarithmic
+weights (M1, M3) and the decorrelation of mixed configurations (M4). These need hostile audit and blind reconstruction before any [proved] tag is
+promoted. Part Z (Theorem Z) is independent of Lemma M.
+

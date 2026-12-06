@@ -29,3 +29,13 @@ Claims (1), (2), (3): hostile VALID (fixes recorded) + blind VALID ⇒ **verifie
 2026-12-06 02:32 PT: the answer to Nazarov's problem 11 is negative on the circle and on the line. Claims (4) (equivalence with
 hereditary completeness of exponentials in weighted L²) and (5) (positive results for eventually periodic spectra): hostile VALID only;
 blind reconstruction launched.
+
+## Blind reconstruction of claims (4), (5) (level 1)
+- Agent: fresh subagent, 2026-12-06 02:33 PT. File: `blind_reconstruction_2.md`.
+- (4-i) VALID — own counterexample with spec f = {0,2,4,…} ∪ {−1,−3,…}, spec g = {1,5,9,…} ∪ {−2,−6,…}, f\bar g ≡ −1 (a constant product is
+  possible already at period 2). (4-ii) VALID — the two definitions of hereditary completeness proved equivalent; failing weight
+  w = (1+|g|)/(1+|f|) (also w = |g|). (5) VALID — same proof (summed residue-class product + Smirnov's theorem); nestedness cannot be
+  dropped for period 2.
+
+## Final conclusion
+All claims (1)–(5) verified (hostile audit VALID + blind reconstructions VALID), 2026-12-06 02:55 PT.
