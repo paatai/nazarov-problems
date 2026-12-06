@@ -34,7 +34,7 @@
 (anchor \texttt{\#pr7}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q7.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: global existence;
-$\sup_ju_j(t)\le\frac34+\sqrt{\frac9{16}+1.122\,t}$; $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (so $\le100$ for $k\le6800$); the
+$\sup_ju_j(t)\le3/4+\sqrt{9/16+1.122\,t}$; $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (so $\le100$ for $k\le6800$); the
 uniform bound remains open; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -124,10 +124,10 @@ controlled.
 Mechanism: (iii)--(v) come from an exact identity for weighted energies $\sum_k\chi_k(u_k-c)^2$ anchored at the forced end, in
 which every dissipation term is nonnegative as long as consecutive weights have ratios in $[\frac12,1]$; (ii) comes from
 windowed excess functionals such as $\Psi=\sup_{i\le j}\bigl[\sum_{k=i}^ju_k(u_k-1)-\frac12u_{j+1}\bigr]$, whose growth rate is
-at most $1.12187\ldots$. Numerical simulations (evidence only, not proof) of truncated chains with many forcings and data,
+at most $1.12187\ldots$ per unit time. Numerical simulations (evidence only, not proof) of truncated chains with many forcings and data,
 including adversarially optimized ones, never produced $\sup_{j,t}u_j(t)$ above about $1.45$ (largest value found $1.4461$).
 
-Audit record: \texttt{targets/energy-chain/AUDIT.md}.\\
+\noindent Audit record: \texttt{targets/energy-chain/AUDIT.md}.\\
 Paper in preparation: \texttt{paper/energy-chain/}.
 
 \begin{thebibliography}{99}

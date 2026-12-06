@@ -19,6 +19,7 @@ B5 = arb(1) / 5
 DX, DY, YS, Z0, RZ = 0.01, 0.02, 0.26777, 1.43178, 0.15
 YT, YB = YS + DY, YS - DY          # the doubles used for the box sides (and for w_0)
 WALL = "../walls/wall_D.txt"
+NPIECES = [0]
 
 
 def gD(z):
@@ -34,6 +35,7 @@ def gD(z):
 def report(name, ok, st=None):
     s = "%-62s %s" % (name, "PASS" if ok else "FAIL")
     if st is not None:
+        NPIECES[0] += st.get('n', 0)
         s += "   [%d boxes%s]" % (st.get('n', 0), (", fails %s" % st['fail'][:3]) if st.get('fail') else "")
     print(s, flush=True)
     return ok
@@ -104,7 +106,13 @@ def main():
     ok1 = cover_circle(lambda z, e: M.flux(z, e, +1), complex(Z0, 0), RZ, st=st)
     allok &= report("D4a <grad U, e^{i phi}> > 0 on the full circle dD+", ok1, st)
 
+    def guard(z):
+        # (D4b) and (D4c) do not go through Pert.q; they apply the same radius test
+        if not (abs(z) < M.rmax):
+            raise ValueError("box leaves the Cauchy disk")
+
     def nocrit(z):
+        guard(z)
         g, g1, g2 = gD(z)
         az = up(abs(z))
         return bool(abs(g1) - abs(z) * abs(g) - M.e1 - az * M.e0 > 0)
@@ -129,8 +137,12 @@ def main():
             ok2 &= cover_box(nocrit, x0, x1, y0, y1, st=st)
     # the cells cover [Z0-RZ, Z0+RZ] x [-RZ, RZ] with a 1e-9 pad (pad >> rounding of Z0-RZ)
     allok &= report("D4b |f'| > |z||f| on D+ (no critical point, zero simple)", ok2, st)
+
+    def rouche(z, e):
+        guard(z)
+        return bool(abs(gD(z)[0]) > EPS)
     st = {}
-    ok3 = cover_circle(lambda z, e: bool(abs(gD(z)[0]) > EPS), complex(Z0, 0), RZ, st=st)
+    ok3 = cover_circle(rouche, complex(Z0, 0), RZ, st=st)
     allok &= report("D4c |g_D| > EPS on dD+ (Rouche)", ok3, st)
 
     # ---------------- (D5) cover of T' \ int D+ ----------------
@@ -180,6 +192,8 @@ def main():
     print("sanity parity: (0.5,0) in P:", alib.crossing_parity(np.array([0.5]), np.array([0.0]), poly)[0],
           " (0.5,0.5) in P:", alib.crossing_parity(np.array([0.5]), np.array([0.5]), poly)[0])
     print("total Pert evaluations %d, time %.1f s" % (M.nevals, time.time() - t0))
+    print("pieces evaluated %d (the %d Pert evaluations and the %d pieces of D4b and D4c)" % (
+        NPIECES[0], M.nevals, NPIECES[0] - M.nevals))
     print("ALL CHECKS PASSED" if allok else "SOME CHECK FAILED")
     return allok
 
