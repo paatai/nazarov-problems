@@ -81,3 +81,25 @@ We attack:
 - A5 [to prove] Chaos remark: $J_1N=J_2N=0$, i.e. the second Wiener chaos of $N$ vanishes (Berry-type cancellation).
 - A6 [open] Explicit lower-bound exponent (L).
 - A7 [optional] Same method for Kostlan curves on $\mathbb S^2$: $\operatorname{Var}N=O(n)$ (P100-Q2; the conjectured order).
+
+## 7. Ledger update after constructor A, first pass (2026-12-06; nothing audited yet)
+Full proofs are in `constructor_A.md`. Tags there are "[proved — full proof below; audit pending]".
+- A1 → claimed (Thm A(i),(ii)): $\operatorname{Var}N(f_n)\le Cn^{7/2}$ for all $n$; $\limsup n^{-7/2}\operatorname{Var}N\le1/(\pi\sqrt2)$. Also claimed
+  (Thm A(iii)): explicit $\operatorname{Var}N\le V(n)$ for every $n\ge3$ with (ND$_n$): $s_n(\rho)>0$ on $(0,\pi\nu)$. Audit pending.
+- A2 → claimed (Thm B, §§3–4), under (ND$_n$). Audit pending.
+- A3 → claimed (Prop. 5.2 and area formula (★)). Audit pending.
+- A4 → claimed for $n\ge n_0$ with $n_0$ non-explicit (Prop. 6.9: Mehler–Heine compactness plus non-degeneracy of the RPW limit). Explicit
+  parts: $s_n\ge5.6\cdot10^{-8}\rho^{10}$ for $\rho\le0.044$, all $n\ge3$; $s_n\ge\frac14(1-14.49/\rho)$ on $[40,\pi\nu/2]$, $n\ge4$.
+  [numerical] (ND$_n$) for all tested $3\le n\le800$. Audit pending.
+- A5 → claimed (Prop. C: $\Pi_{odd}N=\Pi_2N=0$). Audit pending.
+- A6 → [open]. The smallest missing lemma (L\*) is stated in `constructor_A.md` §10.
+- A7 → [sketch — not proved] (`constructor_A.md` §9.3).
+- New [numerical]: Monte Carlo $\operatorname{Var}N/n^2\approx0.12$–$0.13$ for $20\le n\le160$; $V(n)/n^{7/2}\to0.194$. The method is capped at
+  $n^{7/2}$ (§5 above; `constructor_A.md` Remark 9.2).
+
+## Ledger updates (coordinator)
+- 2026-12-06 01:48 PT — constructor A [claimed, audit pending]: Var N(f_n) ≤ C n^{7/2} for all n (limsup n^{−7/2}Var N ≤ 1/(π√2)) via a
+  BV/heat-flow variance identity on coefficient space + two-point Kac–Rice bound on pivotal configurations (non-degeneracy (ND_n), n ≥ n_0
+  by compactness; numerically verified n = 3..800); odd and second chaos components vanish. [numerical] Var N/n² ≈ 0.12–0.13 (n ≤ 160).
+  Gaps: below n^{7/2} needs cancellation in the pivotal kernel; lower bound open; n_0 not explicit. Hostile audit (+literature) and blind
+  reconstruction launched.

@@ -29,11 +29,12 @@ Notation:
 Facts used. All are standard; references are to P. L. Duren, *Theory of H^p spaces*, Academic Press 1970.
 - **(F1)** Let h ∈ L¹(T) with ĥ(n) = 0 for all n < 0, and let F = P[h] be its Poisson integral. Then
   F(z) = Σ_{n≥0} ĥ(n) z^n is analytic in D, sup_ρ ∫|F(ρe^{iθ})| dm ≤ ‖h‖_1 (so F ∈ H¹), and F* = h a.e. (Fatou's theorem).
-  Conversely, every F ∈ H¹ has F* ∈ L¹ with F = P[F*] (Duren Thm 3.1/3.4). Hence the coefficients of F* are the Taylor
-  coefficients for n ≥ 0 and 0 for n < 0, and ∫ F* dm = F(0).
+  Conversely, every F ∈ H¹ has F* ∈ L¹ with F = P[F*] (Duren, Ch. 2–3: H¹ functions are Poisson integrals of their boundary
+  functions). Hence the coefficients of F* are the Taylor coefficients for n ≥ 0 and 0 for n < 0, and ∫ F* dm = F(0).
 - **(F2)** (Hölder on circles) If F ∈ H^p and G ∈ H^q with p, q ∈ (0,∞], then FG ∈ H^r with 1/r = 1/p + 1/q, and
   (FG)* = F*G* a.e. Each H^r is a vector space.
-- **(F3)** H^p ⊂ N⁺ for every p > 0, by the canonical factorisation F = B S_μ O (Duren Thm 2.8).
+- **(F3)** H^p ⊂ N⁺ for every p > 0, by the canonical factorisation F = B S_μ O of H^p functions, with B Blaschke, S_μ
+  singular inner and O outer (Duren, Ch. 2).
 - **(F4)** (Smirnov) If F ∈ N⁺ and F* ∈ L^p(T) for some p ∈ (0,∞], then F ∈ H^p (Duren Thm 2.11).
 - **(F5)** (consequence of F3 and F4) If U ∈ H^{1/2} and U* ∈ L¹(T), then U ∈ H¹, hence ∫ U* dm = U(0).
 
@@ -597,3 +598,149 @@ C ∖ {r,s} are neither. d and C are unchanged. Apply the neither case, then Lem
 - But then 3 | s − r, contradicting r ≡ 0 ≢ s (mod 3).
 
 ---------------------------------------------------------------------------------------------------------------------------------
+
+## §9. Open cases and the smallest missing lemmas
+
+### 9.1 The complementary-pattern set A_III [open]
+
+A_III = 3Z_{≥0} ∪ (1 + 3Z_{<0}) ∪ (2 + 3Z_{<0}): class 0 is plus-only, and classes 1 and 2 are minus-only.
+
+Neither Theorem N (the patterns are not nested) nor Theorem F (Remark 8.1) applies. With ζ = e^{3it}, a pair (f, g) for A_III has:
+- F_0 ∈ H¹ and conj(F_1), conj(F_2) ∈ H¹_0;
+- conj(G_0) ∈ H¹_0 and G_1, G_2 ∈ H¹.
+
+By Lemma P(iii):
+- T_0 = U + conj(V), with U = F_0 conj(G_0) and V = conj(F_1) G_1 + conj(F_2) G_2, both in H^{1/2}_0;
+- T_1 = e^{it} [F_1 conj(G_0) + F_2 conj(G_1) + ζ̄ F_0 conj(G_2)];
+- T_2 = e^{−it} [ζ F_2 conj(G_0) + F_0 conj(G_1) + F_1 conj(G_2)].
+
+The task is to decide whether T_0, T_1, T_2 ∈ L¹ forces ∫ T_0 = 0.
+
+**Positive direction: the smallest missing lemma.**
+- In Lemma 2C the conclusion came from |UV|^{1/2} ∈ L¹, via the inequality of §7. That inequality applies verbatim here:
+  *if |UV|^{1/2} ∈ L¹, then ∫ f ḡ = 0.*
+- Expanding the product [proved, direct expansion]:
+
+  T_1 T_2 = U·conj(V) + R,  R = ζF_1F_2 conj(G_0)² + F_1² conj(G_0 G_2) + ζF_2² conj(G_0 G_1) + F_0F_2 conj(G_1)²
+                                   + F_1F_2 conj(G_1 G_2) + ζ̄F_0² conj(G_1 G_2) + ζ̄F_0F_1 conj(G_2)².
+
+- T_1 T_2 ∈ L^{1/2}. So **"R ∈ L^{1/2}"**, or any other bound on |UV|^{1/2} in L¹, would prove P(A_III).
+- Nothing in hand controls R. Each of its terms is a product of four components, with no individual integrability.
+
+**Negative direction: a tool for an f = 1/ḡ construction.**
+
+**Lemma 9.1 [proved, algebra as in §2 Step 3].** Let f = F_0 + e^{it} F_1 + e^{2it} F_2, with F_ρ functions of ζ = e^{3it}, and
+assume 𝒩 := F_0³ + ζF_1³ + ζ²F_2³ − 3ζF_0F_1F_2 ≠ 0 a.e. Then g = 1/f̄ has polyphase components g_ρ = e^{iρt} G_ρ(ζ) with
+
+  conj(G_0) = (F_0² − ζF_1F_2)/𝒩,  conj(G_1) = ζ(F_1² − F_0F_2)/𝒩,  conj(G_2) = ζ(ζF_2² − F_0F_1)/𝒩.
+
+*Proof.*
+1. Put X = conj(F_0), Y = e^{−it} conj(F_1), Z = e^{−2it} conj(F_2). Then conj(f(t_k)) = X + η_k Y + η_k² Z with
+   η_k = ω^{−k}, and Π_k (X + η_kY + η_k²Z) = X³ + Y³ + Z³ − 3XYZ = conj(𝒩).
+2. The product of the two other factors is (X² − YZ) + η(Z² − XY) + η²(Y² − XZ). Hence
+   g(t_k) = [(X² − YZ) + ω^{−k}(Z² − XY) + ω^{−2k}(Y² − XZ)] / conj(𝒩).
+3. Read off the ρ = 0, 2, 1 components and conjugate. ∎
+
+*Check.* Theorem G with (N, s) = (3, 1) is the case F_0 = a, F_1 = ζ̄ā, F_2 = 0. It gives 𝒩 = ζ̄ and conj(G_2) = −ζ|a|², which
+is not anti-analytic. That is why it does not serve A_III.
+
+So a counterexample for A_III with f ḡ ≡ 1 exists iff there are F_0 ∈ H¹ and conj(F_1), conj(F_2) ∈ H¹_0 with 𝒩 ≠ 0 a.e.
+such that:
+- conj(G_0) = (F_0² − ζF_1F_2)/𝒩 ∈ H¹_0;
+- conj(G_1) = ζ(F_1² − F_0F_2)/𝒩 and conj(G_2) = ζ(ζF_2² − F_0F_1)/𝒩 have spectra in Z_{≤0}, i.e. G_1, G_2 ∈ H¹;
+- f = F_0 + e^{it}F_1 + e^{2it}F_2 and g lie in L¹.
+
+**Status [open].**
+- We have no construction.
+- An earlier exploratory leading-order computation by constructor A (pure powers of (1+ζ), one singular point) was not
+  recorded in reproducible form and produced no counterexample. It counts as **no evidence** until redone; this is a task for
+  the computation/killer roles.
+- Natural next attempt: F_j = c_j ζ^{n_j} (1+ζ)^{−β_j} with 3β_j ∈ Z and β_1 + β_2 ∈ Z. Then 𝒩 is rational in ζ, as D was
+  in §2, and the conditions above become finitely many sign/degree conditions.
+
+### 9.2 Mixed cosets [open]
+
+Smallest case: N = 4, R_+ = {0}, R_− = {1}, class 2 neither, class 3 both. So A_mix = 4Z_{≥0} ∪ (1+4Z_{<0}) ∪ (3+4Z).
+- Theorem N does not apply (not nested). Theorem F does not apply (d = 1, C = Z/4, and the other classes are of different types).
+- Here f may use class 3 freely, while g must vanish there; g may use class 2 freely.
+- Corollary F1(a) does not apply, since s − r = 1 has order 4.
+- A counterexample would need a variant of Theorem G in which f also carries a full class-3 component.
+
+### 9.3 Not eventually periodic A [open, untouched]
+
+Examples: lacunary A, or sets defined by density conditions. The polyphase method needs some arithmetic structure. For general A
+the reformulation of Prop E (hereditary completeness in L²(w)) may be the better language.
+
+### 9.4 A question
+
+Is P(A), for eventually periodic A, equivalent to nestedness of R_+ and R_−? For N = 2 it is (Cor F1(b)). For N = 3 the answer
+hinges on A_III alone.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §10. Numerical evidence [numerical]
+
+All scripts are in `code_A/`, use mpmath, and save their output to `*_out.txt`. Numerics are evidence only; none of the proofs
+above depends on them.
+
+- `check_N2.py` (Theorem 1, 30 digits):
+  - the closed forms of (d) agree with the definitions to 1.4e−27;
+  - mean of f ḡ = 1.0000000000000000001;
+  - |f̂| ≈ 1e−16 on Z∖A_★ and |ĝ| ≈ 2e−16 on A_★ (quadrature limited);
+  - nonzero coefficients equal binom(−1/2,k).
+- `check_N3.py` (§2.3, N = 3):
+  - max |f ḡ − 1| = 1.3e−28;
+  - ∫|f| dm = 1.3333 and ∫|g| dm = 1.8203;
+  - |ĝ| ≤ 1.7e−11 on spec f (quadrature limited), and |f̂| ≤ 1.4e−21 off it.
+- `check_general.py` (Theorem G; (N,s) = (3,1), (4,1), (5,1), (5,2), (5,3), (6,1), (7,3), (7,5)):
+  - the polyphase components g_ρ, computed by averaging g = 1/f̄ over the N translates, agree with the closed forms of Theorem
+    G(c) to ≤ 8e−22 at 40 random points per case;
+  - its direct coefficient quadrature is degraded for small α by the endpoint singularity |t−τ|^{α−1} (error ≈ 10^{−25α});
+    this is superseded by the next script.
+- `check_general_coeffs.py` (same 8 cases):
+  - Lemma G5's arc formula, checked against the definition, has relative error ≤ 7e−30;
+  - coefficients are computed by tanh-sinh in the distance to each arc endpoint, after the substitution ε = (π/N)u^k with
+    k ≥ max(1/α, 1/(1−α));
+  - max |ĝ(n)| over n ∈ spec f, |n| ≤ 2N+2, is ≤ 2.5e−20 in every case, against max |ĝ| ≈ 1–2.7 off spec f; this is consistent
+    with the step-halving error estimates (≤ 5e−19);
+  - |f̂(n) − formula of Theorem G(a)| ≤ 3e−30.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §11. Hypotheses check for cited results
+
+- **(F1)** is used for H¹ identifications of L¹ functions with one-sided spectra, in Thm N, Lemma 2C and Thm G Step 5.
+  Hypothesis: h ∈ L¹ with one-sided spectrum. Checked each time via Lemma P(ii).
+- **(F2)** is used for products of an H¹ and an H¹_0 function, giving H^{1/2}, in Thm N and Lemma 2C. Hypotheses: both factors
+  are in Hardy spaces. Checked.
+- **(F3) and (F4)** are used only through (F5). Hypotheses: U ∈ H^{1/2} and U* ∈ L¹. In Thm N, U* = 𝒯 or V* = conj(𝒯) with
+  𝒯 ∈ L¹ by Lemma P(iii). In Lemma 2C, |U*|, |V*| ≤ 2|𝒯| + √2|U*V*|^{1/2}.
+- **Fejér** (Cor 2.8(i), Thm L): σ_n h → h in L^p for 1 ≤ p < ∞; a.e. and boundedly for h ∈ L^∞.
+- **Hunt–Muckenhoupt–Wheeden** is used only in a remark (§4(i)) and in no proof.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §12. Claims ledger (constructor A)
+
+All "[proved]" entries have complete written proofs above; hostile audit and blind reconstruction are pending (ROLES.md).
+
+| id | claim | tag | where |
+|----|-------|-----|-------|
+| C1 | Theorem 1: explicit f, g ∈ L^{2−}(T), spec f = A_★, spec g = Z∖A_★, f ḡ = 1 + sgn cos t, ∫ f ḡ = 1 | [proved] | §1 |
+| C2 | Theorem G: f ḡ ≡ 1 family; f ∈ L^p ⟺ p < 1/α, g ∈ L^q ⟺ q < 1/(1−α), α = (N−s−1)/N | [proved] | §2.2 |
+| C2' | Lemma G5 (arc formula, zeros, sharpness) | [proved] | §2.2 |
+| C3 | Cor 2.8: Q_{p,q} ⟺ 1/p + 1/q ≤ 1 | [proved] | §2.4 |
+| C4 | Theorem L: the line, spectra at distance ≥ 1/2 | [proved] | §3 |
+| C5 | Prop E / Cor E1: Q ⟺ hereditary completeness of {e^{int}} in all L²(w), w, 1/w ∈ L¹ | [proved]; novelty unchecked | §4 |
+| C5' | Cor E2: explicit weight w = \|cos t\|^{(1/2)sgn cos t} | [proved] | §4 |
+| C6 | Lemma I, Cor I1: invariances | [proved] | §5 |
+| C7 | Theorem N: nested end patterns ⇒ P(A); Cor N1 | [proved] | §6 |
+| C8 | Lemma 2C: two-class obstruction for M ≥ 3 | [proved] | §7 |
+| C9 | Lemma F0, Theorem F: clean coset ⇒ ¬P(A) | [proved] | §8 |
+| C10 | Cor F1: N = 2 classification; N = 3 except A_III | [proved] | §8 |
+| C11 | P(A_III)? Missing lemma: \|UV\|^{1/2} ∈ L¹, e.g. via R ∈ L^{1/2} (positive); or the f = 1/ḡ system of Lemma 9.1 (negative) | [to prove / disprove] | §9.1 |
+| C12 | Mixed cosets (A_mix); non-periodic A | [to prove / disprove] | §9.2–9.3 |
+| C13 | Numerics for C1, C2 | [numerical] | §10 |
+| F1 | N = 2 symmetric pure-power ansatz with f ḡ ≡ 1 | [failed] (forces exponent 1/2, gives C1) | — |
+| F2 | General N with a = (1+ζ)^{−1/N} | [failed] (D has interior zeros for N ≥ 4) | — |
+| F3 | Exponent index k = N−s+1 | [failed] (conj(G_0) does not vanish at 0) | — |

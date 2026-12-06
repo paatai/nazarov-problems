@@ -113,7 +113,7 @@ $\det\Sigma_1=\det A\cdot s_n$. This needs $D\ge6$, i.e. $n\ge3$.
 (ND$_n$) holds for all $n\ge n_0$ (Prop. 6.9). [proved — full proof below; audit pending]
 
 [numerical] (ND$_n$) holds for all tested $3\le n\le800$. $V(n)/n^{7/2}$ decreases from $2.49$ ($n=3$) to $0.194$ ($n=1280$), and $V(n)<n^4$
-for $n\ge5$ (§11).
+for every tested $n\ge4$ ($n=4,\dots,10$ and $20,40,\dots,1280$; §11). At $n=3$, $V(3)\approx116>81=3^4$.
 
 **Theorem B (pivotal identity).** Let $n\ge3$ satisfy (ND$_n$). Then:
 - $H^{D-1}(\Delta_{sing})=0$.
@@ -605,9 +605,12 @@ $\max|\lambda_j|=n/\nu<1$.
 |---|---|---|---|---|---|---|---|---|---|---|
 | $V(n)/n^{7/2}$ | 2.487 | 1.071 | 0.483 | 0.299 | 0.234 | 0.210 | 0.200 | 0.197 | 0.195 | 0.194 |
 
-*Monte Carlo for $\operatorname{Var}N$ (nodal domains).* Grid $12n\times24n$; $\pm$ is the bootstrap standard error.
+Also (`v_small.py`): $V(n)/n^4=0.748,\,0.343,\,0.264,\,0.213,\,0.178$ for $n=4,6,7,8,9$.
 
-| $n$ | samples | $\mathbb EN/n^2$ | $\operatorname{Var}N$ | $\operatorname{Var}N/n^2$ |
+*Monte Carlo for $\operatorname{Var}N$ (nodal domains).* Grid $12n\times24n$; $\pm$ is the normal-approximation standard error
+$\widehat{\operatorname{Var}}\sqrt{2/(M-1)}$, where $M$ is the number of samples.
+
+| $n$ | samples | mean $\#$domains$/n^2$ | $\operatorname{Var}N$ | $\operatorname{Var}N/n^2$ |
 |---|---|---|---|---|
 | 10 | 4000 | 0.101 | $11.5\pm0.26$ | 0.115 |
 | 20 | 4000 | 0.072 | $47.8\pm1.1$ | 0.120 |

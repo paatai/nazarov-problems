@@ -28,3 +28,22 @@ conjectured C ≤ A_δ e^{(π/2+δ)|E||Σ|} is false (also for C′). (AB3, unco
   as a remark (high folklore risk; cf. Kulikov 2026).
 - AB3 (2π): hostile VALID WITH FIXES + blind VALID ⇒ **verified**, 2026-12-06 00:55 PT.
 - AB3′ (sharp π when one set is an interval, via Tikhonov–Yuditskii 2020): **claimed, audit pending** (separate verification launched).
+
+---
+
+# Claim AB3′ (constructor_A2.md): sharp exponent π when one of the sets is an interval
+Statement: if E has finite measure and Σ is an interval (or E an interval, Σ arbitrary), then for every η > 0,
+C(E,Σ) ≤ (2π/η + 3/2) e^{(π+η)|E||Σ|} (and C′ ≤ δ^{−1}cosh²(π(1+δ)T/2)); the exponent π is sharp. Uses Tikhonov–Yuditskii, "Sharp
+Remez inequality", Constr. Approx. 52 (2020) 233–246, arXiv:1809.09726.
+
+## Blind reconstruction (level 1)
+- Agent: fresh subagent, 2026-12-06 01:31 PT. File: `blind_reconstruction_2.md`.
+- Phase 1: periodizing TY Thm 1.1 gives a sharp Remez bound for entire functions of exponential type τ (|g| ≤ 1 off a set of measure s ⇒
+  sup|g| ≤ cosh(τs/2)); Chebyshev on the level set {|P_Σ f| > t} gives C ≤ 8 + 4e^π x e^{πx} (x = |E||Σ|), A_η = 8 + 4e^{π−1}/η;
+  symmetry C(E,Σ) = C(Σ,−E) gives the other case; lower bound C ≥ e^{πx}/(356√x) for intervals (x ≥ 1) via a test function built from
+  cos(τ′√(z²−b²)) — sharpness confirmed independently.
+- Phase 2: constructor_A2 Theorem 3 uses the same method on the Fourier side with better constants; no gaps; second proof has one harmless
+  sign typo. Verdict: **VALID**.
+
+## Hostile audit
+- Pending (`audit_hostile_2.md`).
