@@ -55,3 +55,4 @@ revisions applied, awaiting confirmation by both auditors.
 - Paper audit 1: PASS WITH MINOR REVISIONS (R1–R6). Paper audit 2: PASS WITH MINOR REVISIONS (R1–R4). Both verify §5.
 - All required items of both audits, and the optional items S1, S2/O2, S3/O5, S4, S5, S6, S7 and O4, are applied; see `REVISIONS.md`.
 - The Hardy switch is removed; §5 is part of the paper.
+- Paper audit 1 re-review: PASS WITH MINOR REVISIONS (two table entries rounded up) → round 2 **PASS** (2026-12-06 09:00 PT). Paper audit 2 re-review: running.

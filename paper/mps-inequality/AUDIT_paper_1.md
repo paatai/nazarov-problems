@@ -455,3 +455,34 @@ All scratch work is in `/tmp/audit1`:
 - `rev_build`: the compiled copy.
 
 Nothing in the repository was changed except the addition of this section. All runs used at most 2 CPU cores.
+
+## Re-review, round 2
+
+**Final verdict: PASS.** The one remaining item, M1, is fixed correctly. Nothing else in the paper or its code has changed since the
+re-review above.
+
+- **Scope.** `main.tex` is now md5 9980951a197184913c0e87d32b3b3211 (454 lines), and `main.pdf` is md5
+  3d8b3789ded0198878f903ca5cae95ab (10 pages). Line numbers refer to this version.
+- **The change.** Against the re-reviewed version (md5 fbb5600deead59df7f04ba4a34bc4ee5), the diff is exactly two lines:
+  - l. 370 now prints ‖D_8‖₁ = 1.83239;
+  - l. 372 now prints ‖D_32‖₁ = 2.39406.
+
+  The exact values are 1.8323840768 and 2.3940528382, so both entries are correctly rounded up. All six entries of the column
+  (1.83239, 2.11317, 2.39406, 2.67497, 2.95589, 3.23681) now follow the rule at l. 328, which is itself unchanged.
+- **Nothing else changed.** Since the re-reviewed commit, the paper directory has gained only:
+  - the new "Second round" section of `REVISIONS.md`, which describes exactly this change;
+  - the recompiled `main.pdf`;
+  - this report;
+  - the second audit file, which I did not open.
+
+  `code/` is identical to my copy from the re-review.
+- **Compilation.** I compiled a copy in /tmp with three pdflatex passes.
+  - The log has no warnings, overfull boxes or undefined references, and the text has no "??".
+  - It has 10 pages, the author is Paata Ivanisvili, and the Creator and Producer fields are empty.
+  - Its text is identical to the committed `main.pdf`, and differs from my previous build only in the two Table 2 entries.
+- **Optional, unchanged.** O1 above still applies to `delta_profile_N32.txt`. In the same spirit, `verify_tables.txt` still prints
+  the ‖D_N‖₁ column rounded to nearest, giving 1.83238 and 2.39405 at N = 8 and 32. Printing the exact values, as that file does for
+  its other columns, would let a reader match Table 2 to its source directly. Neither point affects the paper.
+
+The scratch build for this round is in `/tmp/audit1/rev2_build`. Nothing in the repository was changed except the addition of this
+section.
