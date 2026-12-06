@@ -4,10 +4,10 @@ f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2.5 (Cauchy, ra
 EPSR >= 10^-7, and every evaluated box lies in |z| < 2.5 (Model raises otherwise).
 Checks (numbering as in Proposition B of the paper: Q = B1, W = B2, M = B3, T = B4; the asserts are
 floating-point versions of the exact geometric checks G0-G5 made in ../cert_main/cert_B.py):
- (Q)  Q_s = [s-dx, s+dx] x [-dy, dy], s = (1-sqrt5)/2:  Re w < -1 on Q_s;  U_y > 0 on top, U_y < 0 on bottom,
+ (Q)  Q_s = [S0-dx, S0+dx] x [-dy, dy], S0 = -0.61803:  Re w < -1 on Q_s;  U_y > 0 on top, U_y < 0 on bottom,
       U_x > 0 on left, U_x < 0 on right.
  (W)  W1 (from top-left corner): <grad U, n_right> > 0;  W2 (from top-right corner): <grad U, n_left> > 0.
- (M)  D_m = closed disk |z - m0| <= rm, m0 = (1+sqrt5)/2 (float):  |w| < 1 on D_m;  <grad U, e^{i phi}> < 0 on the circle.
+ (M)  D_m = closed disk |z - M0| <= RM, M0 = 1.61803, RM = 0.4:  |w| < 1 on D_m;  <grad U, e^{i phi}> < 0 on the circle.
  (T)  grad U != 0 on a cover of T_a \\ int D_m, T_a bounded by the top side of Q_s, W2, the circle, W1.
 Usage: python3 verify_B.py --load   (certifies the stored walls ../walls/wall_B1.txt, ../walls/wall_B2.txt)
        python3 verify_B.py          (regenerates the walls with design_B.py, overwrites them, certifies)"""

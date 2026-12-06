@@ -216,3 +216,65 @@ The framing is honest.
 - No undefined references or citations, and no overfull or underfull boxes.
 - The only warnings are the two hyperref ones in revision 5.
 - The text of the recompiled PDF is identical to the shipped `main.pdf`.
+
+---
+
+## Re-review of revised version
+
+### Final verdict: PASS
+
+All five of my required changes are made correctly. I found no new error, and the revised paper compiles cleanly.
+
+**Method.** I word-diffed the revised `main.tex` against my compiled copy of the audited version. I re-checked the new statements against the BMM25, BMM24 and NS20 sources and recomputed the new numbers independently. I did not read `/workspace/targets/` or `AUDIT_paper_1.md`.
+
+### The five required changes
+
+1. **Termwise claim: fixed.**
+   - Section 1.4 now says that the majorant $V(n)$ is at least $c\,n^{7/2}$, "so the chain of estimates used here, like the planar majorant of [BMM25], cannot give an exponent below 7/2".
+   - The extension to all sign-discarding bounds is now labelled "We expect … but we have not proved this."
+   - Remark 8.1 now speaks only of "the chain of estimates in Section 5". It adds that a lower bound for $\int_0^1\iint|JJK|\gamma_t$ "would require a lower bound for the density of pairs of pivotal critical points".
+   - The original non sequitur is gone, and every remaining statement is correct.
+2. **BMM24 and BMM25: fixed.**
+   - BMM25 is now cited as "$\operatorname{Var}N(R)=\sigma^2R^d+o(R^d)$ with an explicit constant $\sigma^2\ge0$ [BMM25, Theorem 3]; its positivity is known only for a restricted class of fields". This matches BMM25 Theorem 3, which assumes Assumption 1 and $K\in L^1$ and gives $\sigma^2\in[0,\infty)$; BMM25 states positivity as an open question.
+   - The BMM24 CLT is now stated under "polynomial decay … with an exponent greater than $9d$ (more precisely, of the kernel of a moving-average representation …; the Bargmann–Fock field is an example)". This matches BMM24 Assumption 1.1 ($f=q*W$ with $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$, $\beta>9d$) and Theorem 1.2 (CLT with $\sqrt{\mathrm{Vol}}$ normalization).
+3. **Excerpt wording: fixed.**
+   - The lead-in is now "We quote an excerpt (its third to sixth sentences, arXiv version), with displayed formulas set inline and citation labels adapted".
+   - I re-counted the sentences of NS20's first paragraph: the quote is exactly sentences 3–6, and it is still verbatim.
+4. **Numerical corrections: fixed.** Each value below I recomputed myself.
+   - Table: $V(5)/5^{7/2}=1.070$; my value is 1.07042.
+   - $V(7)/7^4=0.263$; my value is 0.263455.
+   - $\min_{[1,5]}s_\infty=2.643\cdot10^{-6}$, attained at $\rho=1$; my value is $2.6425138\cdot10^{-6}$.
+   - The large-$n$ statement is now "tends to $s_\infty(1)\approx2.643\cdot10^{-6}$"; I get $s_{800}(1)=2.64247\cdot10^{-6}$.
+   - The author also fixed the same grid artefact at $n=3$: $8.10\cdot10^{-7}$, where I get $s_3(1)=8.10349\cdot10^{-7}$.
+   - The new claims that the minima are attained at $\rho=1$ (on $[0.0441,3]$) and at $\rho=3$ (on $[3,\pi\nu/2]$) are correct. For $n=3,4,10,30,100,800$, $s_n/\rho^{10}$ is decreasing on $[0.0441,1]$ and $s_n$ is increasing on $[1,3]$. The values at $\rho=3$ are 0.01024, 0.02125 and 0.02266.
+   - Narrowing "$\approx17.5$ on $(0,\rho_1]$" to "on $[10^{-4},\rho_1]$" is accurate; the minimum is 17.494, attained at $\rho_1$.
+5. **`\texorpdfstring`: fixed.** The Section 3 title now uses `\texorpdfstring{$N$}{N}`, and the two hyperref warnings are gone.
+
+### No new errors
+
+- **Other edits checked.** None changes any mathematics:
+  - the abstract's definition of $N$ as the number of nodal lines;
+  - the covariance convention ($\operatorname{Cov}U$ and $\operatorname{Cov}(U,V)$), whose six uses are all consistent with it;
+  - Proposition 5.2, Lemma 6.1(b) and Lemma 6.3(c) now say "covariance matrix of";
+  - the Remark 3.7 justification (band moves compatible with the co-orientation change the curve count by $\pm1$), which is correct;
+  - the GMPPS25 Corollary 2.19 citation, which treats Betti numbers of nodal sets of random spherical harmonics;
+  - the remark merging the old Remark 8.2 into Section 1.4;
+  - the range note "non-empty only for $n\ge25$" in Lemma 6.6, which is correct ($24\cdot25<(80/\pi)^2=648.5\le25\cdot26$);
+  - the rewordings of Theorem 4.1, Remark 4.2, Lemma 3.6 and Lemma 6.7.
+- **Monte Carlo table.** The transposed table is unchanged, and every entry matches `code/mc_run.log` after rounding. The `mc_domains.py` figures match `code/mc_domains_output.txt`.
+- **Archived outputs.** `code/nondeg_checks_output.txt` and `code/v_quadrature_output.txt` agree with my independent computations to every printed digit.
+- **"Relative accuracy $10^{-4}$".** `v_small.py` differs from `v_quadrature.py` by at most $3.7\cdot10^{-5}$ relative error, so the claim holds.
+- **Writing rules.** Still satisfied: the only author is Paata Ivanisvili, and company names appear only in the acknowledgment line.
+
+### Compilation
+
+I compiled a temporary copy in `/tmp/audit2/recompile` with `latexmk -pdf`.
+
+- Exit status 0, 12 pages.
+- No warnings of any kind: no undefined references, no overfull or underfull boxes, no hyperref warnings.
+- PDF metadata: Author "Paata Ivanisvili", Creator and Producer empty.
+- The recompiled text is identical to the shipped `main.pdf`.
+
+### Optional wording nit
+
+Section 1.4 says "To go further one has to exploit cancellations in this kernel", directly after "We expect the same … but we have not proved this." The word "has to" depends on that unproved expectation, so "one would presumably have to" would be more accurate. This does not affect the verdict.

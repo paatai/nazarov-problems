@@ -26,3 +26,17 @@ M1 and M2: hostile VALID + blind VALID ⇒ **verified (passed hostile audit and 
 c_1(p) = c_2(p) = p/(p−1) — Lerner's constant (p/(p−1))^{1/p} is sharp on R and for axis-parallel rectangles in R² (answers the
 question of Ivanisvili–Jaye–Nazarov for n = 1, 2). Corollary c_n ≤ (p/(p−1))^{⌈n/2⌉} verified (hostile VALID; blind did not object).
 n ≥ 3: conditional / sketched (round-2 constructor launched).
+
+---
+
+# Claim C (constructor_C.md): c_n(p) = p/(p−1) for all n ≥ 1
+## Blind reconstruction (level 1)
+- Agent: fresh subagent, 2026-12-06 03:46 PT. File: `blind_reconstruction_C.md`.
+- Phase 1: proved c_n(p) = p/(p−1) for every n independently (level-by-level construction removing, in each surviving cube, subcubes
+  with index sum a_1+…+a_n ≡ 0 (mod m); every axis-parallel line sees exactly the 1D Cantor structure, so thin boxes gain nothing).
+- Phase 2: route (i) VALID (in substance the same construction and proof); route (ii) VALID (new parts check; relies on A's audited 1D
+  lemmas, re-checked). Non-attainment (C10) not assessed.
+- Verdict: **VALID** (routes (i) and (ii)).
+
+## Hostile audit
+- Pending (`audit_hostile_C.md`).

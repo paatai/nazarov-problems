@@ -1,0 +1,81 @@
+# Revisions after the two paper audits
+
+Both audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) returned PASS WITH MINOR REVISIONS. Below, "A1 k" and "A2 k" refer to item k of the respective audit. All changes concern wording, citations, notation or the evidence section. No proof changed mathematically.
+
+## Required changes
+
+1. **"Termwise arguments stop at 7/2" (A1 1, A2 1).**
+   - Section 1.4. The audited text read: "Hence any argument that bounds the pivotal kernel termwise stops at the exponent 7/2, on the sphere as in the plane." It now reads: since s_n ≤ 1/4, the majorant V(n) is itself at least c n^{7/2}, so the chain of estimates used here, like the planar majorant of [BMM25], cannot give an exponent below 7/2 (Remark 8.1). "We expect the same for every bound that discards the signs of the kernel J(ξ)J(η)K(p(ξ),p(η)) of Theorem 4.1, but we have not proved this."
+   - Remark 8.1. "every argument that bounds |J(ξ)J(η)K| termwise is limited to the exponent 7/2" became "the chain of estimates in Section 5 cannot give an exponent below 7/2". A new sentence was added: "This concerns the majorants only: a lower bound of order n^{7/2} for the first quantity in the chain, ∫₀¹∬|J(ξ)J(η)K| γ_t, would require a lower bound for the density of pairs of pivotal critical points."
+
+2. **BMM25/BMM24 sentence (A1 2, A2 2).** The second paragraph of Section 1.4 now reads:
+   > For stationary fields on R^d more is known. [...] For fields with integrable correlations, Var N(R) = σ²R^d + o(R^d) with an explicit constant σ² ≥ 0 [BMM25, Theorem 3]; its positivity is known only for a restricted class of fields. Under polynomial decay of correlations with an exponent greater than 9d (more precisely, of the kernel of a moving-average representation of the field; the Bargmann–Fock field is an example), a central limit theorem with volume-order normalization holds [BMM24].
+
+   I re-checked both hypotheses in the sources. BMM25 Theorem 3 assumes K ∈ L¹. BMM24 assumes decay exponent β > 9d.
+
+3. **Abstract vs. Section 1.1 (A1 3).** The abstract now says: "Let N(f_n) be the number of nodal lines (connected components of the zero set) of [...] f_n of degree n; the number of nodal domains is N(f_n)+1." This matches Section 1.1.
+
+4. **NS20 quotation (A1 4, A2 3).** The lead-in now reads: "We quote an excerpt (its third to sixth sentences, arXiv version), with displayed formulas set inline and citation labels adapted:". The quoted words themselves are unchanged and verbatim.
+
+5. **Numerical slips (A1 5–6, A2 4).**
+   - Plane-wave minimum on [1,5]: 2.665·10⁻⁶ → 2.643·10⁻⁶. The text now adds "attained at ρ = 1"; s_∞(1) = 2.6425138·10⁻⁶.
+   - Table: V(5)/5^{7/2} = 1.071 → 1.070 (computed value 1.07042).
+   - V(7)/7⁴ = 0.264 → 0.263 (computed value 0.263455).
+   - The same grid artefact was corrected in two more places:
+     - Large n: "about 2.645·10⁻⁶" → "tends to s_∞(1) ≈ 2.643·10⁻⁶ as n → ∞".
+     - n = 3: 8.11·10⁻⁷ → 8.10·10⁻⁷. The refined minimum is 8.1035·10⁻⁷ at ρ = 1; 8.11 was the value on a 300-point grid.
+   - The text now says where these minima are attained: at ρ = 1 on [0.0441, 3] and at ρ = 3 on [3, πν/2]. The latter minimum is given for n = 3, 10 and large n.
+   - "min s_n/(c₁ρ¹⁰) ≈ 17.5 on (0, ρ₁]" → "on [10⁻⁴, ρ₁]", the range actually computed.
+
+6. **Provenance of the numerics (A1 7).** Section 8 now names every script. The scripts and their outputs are in `code/`, and the opening of Section 8 says so.
+   - New scripts written for this revision, replacing the scratch files that existed only in /tmp:
+     - `nondeg_checks.py` → `nondeg_checks_output.txt`. Contents: the (ND_n) minima for n = 3,…,30, 40, 60, 100, 200, 400, 800, computed in arithmetic of at least 40 digits with refined minima. Also the Section 6 constant checks (2.72, 17.5, 5.0) and the plane-wave minima.
+     - `v_quadrature.py` → `v_quadrature_output.txt`. Contents: V(n) for the table and the values of V(n)/n⁴. It imports `nondeg_checks.py`.
+     - `mc_domains.py` → `mc_domains_output.txt`. Contents: the independent Monte Carlo runs at n = 20, 40, 80 with seeds 11, 12, 13.
+     - All three were re-run and reproduce their outputs exactly.
+   - Copied from the project record (`targets/nodal-variance/code_A/`):
+     - The earlier V(n) implementation: `legendre_tools.py`, `nondeg_mp.py` with `nondeg_mp_output.txt`, and `v_small.py` with `v_small_output.txt`.
+     - The script that produced the Monte Carlo table: `mc_variance.py` with `mc_run.log`.
+     - The only edit to these copies: the docstring of `nondeg_mp.py` now says "condition (ND_n)" instead of an internal lemma label.
+     - New file `mc_run_commands.txt` lists the exact command, including the seed, for each line of `mc_run.log`.
+     - Re-running `nondeg_mp.py`, `v_small.py` and three rows of `mc_variance.py` (n = 10, n = 40 on the 20n×40n grid, and n = 160) reproduced the archived outputs exactly.
+   - Wording changes in Section 8:
+     - The claim "an independent computation reproduced the values for n = 3, 10, 20" is replaced. The paper now says that the earlier, independently written implementation (`nondeg_mp.py`, `v_small.py`) agrees with `v_quadrature.py` to a relative accuracy of 10⁻⁴. The actual agreement is better than 5·10⁻⁵ at every common n.
+     - "An independent implementation on the same grid size" is replaced by a sentence naming `mc_domains.py`, "written independently of `mc_variance.py`".
+     - The (ND_n) paragraph now describes `nondeg_checks.py`. The audited text described the earlier 80-digit, 300-point scan.
+
+7. **Cov notation and hyperref warning (A1 8–9, A2 5).**
+   - Section 2 now fixes the convention: Cov U := E[UUᵀ] is the covariance matrix and Cov(U,V) := E[UVᵀ] the cross-covariance matrix.
+   - Several matrices were previously written as Cov(·,·) of several vectors. Each is now described as "the covariance matrix of" the stacked vector:
+     - Σ_t in Proposition 5.2, which clashed with B = Cov(U_X(p), U_X(q)) in (2.1);
+     - G₄ in Lemma 6.1(b);
+     - D₄(n) in Lemma 6.3(c).
+   - The same wording is used in the proof of (F2), "(a,b) has covariance matrix σ_n² I₂", and in the proof of Lemma 6.1(b).
+   - The title of Section 3 uses `\texorpdfstring{$N$}{N}`, so the two hyperref warnings are gone.
+
+## Optional audit suggestions also applied
+
+- Remark 3.7 (A1 10). J ∈ {−2, 0, 2} is now justified as follows. Each surgery is a band move compatible with the co-orientation given by the sign of f, so it merges two curves or splits one.
+- Section 1.4 (A2, optional). "stays between 0.11 and 0.14" → "lies roughly between 0.11 and 0.14".
+- Lemma 6.6 (A2, optional). Added "(a range that is non-empty only for n ≥ 25)".
+- GMPPS25 Corollary 2.19 (A2, optional).
+  - It is now cited both in Section 1.3 and before Proposition 4.3.
+  - Section 1.3 now says that the vanishing of the first two chaos components is known, and that the higher odd components vanish because N is even.
+
+## Other edits
+
+- The former Remark 8.2 (Lower bound) was merged into the end of the first paragraph of Section 1.4: "We do not improve the lower bound Var N(f_n) ≥ n^σ of [NS20], in which σ > 0 is not quantified; by Proposition 4.3, the lowest Wiener chaos that can contribute to Var N is the fourth." Its speculative last sentence, about the off-diagonal part of (4.1) not cancelling the diagonal part as t → 1, was dropped.
+- The Monte Carlo table was transposed. Its rows are now n, M, mean number of domains/n², Var N, standard error of Var N, and Var N/n². The numbers are unchanged; each matches `mc_run.log` after rounding.
+- Several short rewordings keep the note at 12 pages:
+  - the sentence after Theorem 1.1, where the list of tested n now appears only in Section 8;
+  - the Legendre-factor sentence in Section 1.3;
+  - the constant-factor sentence in Section 2;
+  - (F5);
+  - Step 1 of Lemma 3.6;
+  - the continuity step in Theorem 4.1;
+  - Remark 4.2, where the classical identity is now inline;
+  - the statement of Lemma 6.7.
+
+## Compilation
+
+`latexmk -pdf main.tex` produces a 12-page `main.pdf`. The final log has no errors and no warnings: no undefined references or citations, no overfull or underfull boxes, and no hyperref warnings. The PDF creator and producer fields are blank. `latexmk -c` was run afterwards. No git write command was used.

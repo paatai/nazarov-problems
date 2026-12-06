@@ -1,0 +1,144 @@
+$ python3 cert_D.py 1e-6
+EPS upper bound used: [1.0000000000000000000000000000000000000e-6 +/- 6.49e-45]   grid h = 0.0078125   wall vertices: 727
+G0 w_0 = dx + i(ys+dy) (top-right corner of Q+)                PASS
+G1 Im w_k > 0 for all k (W+ in open upper half-plane)          PASS
+G2 Re w_k > dx for k >= 1 (W+ meets L only at w_0)             PASS
+G3 W+ simple (exact, incl. no back-tracking) None              PASS
+G4 only the last segment meets D+, w_last in int D+ (exact)    PASS
+G5 max Re w_k < Z0 + r (rightward ray from Z0+r misses alpha)  PASS
+G6 orientation premises (Im W+ > 0, Re J_r >= dx)              PASS
+G7 g_D has exactly one zero (sqrt(41/20)) in D+                PASS
+geometry time 0.0 s
+D1+ Re w < -1 on Q (all f)                                     PASS   [3 boxes]
+D1+ sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right    PASS   [4 boxes]
+D1- Re w < -1 on Q (all f)                                     PASS   [3 boxes]
+D1- sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right    PASS   [4 boxes]
+D2 U_x < 0 on L = {dx} x [-(ys+dy), ys+dy]                     PASS   [1 boxes]
+D3 descending inflow across W+ and W- (exact normals)          PASS   [2644 boxes]
+D4a <grad U, e^{i phi}> > 0 on the full circle dD+             PASS   [64 boxes]
+D4b |f'| > |z||f| on D+ (no critical point, zero simple)       PASS   [484 boxes]
+D4c |g_D| > EPS on dD+ (Rouche)                                PASS   [64 boxes]
+cover: 494 boundary cells, 13368 interior cells (of 15548 non-boundary candidates)
+D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [13862 boxes]
+sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
+total Pert evaluations 16585, time 0.9 s
+ALL CHECKS PASSED
+
+$ python3 cert_D.py 1e-5
+EPS upper bound used: [1.0000000000000000000000000000000000000e-5 +/- 5.37e-44]   grid h = 0.0078125   wall vertices: 727
+G0 w_0 = dx + i(ys+dy) (top-right corner of Q+)                PASS
+G1 Im w_k > 0 for all k (W+ in open upper half-plane)          PASS
+G2 Re w_k > dx for k >= 1 (W+ meets L only at w_0)             PASS
+G3 W+ simple (exact, incl. no back-tracking) None              PASS
+G4 only the last segment meets D+, w_last in int D+ (exact)    PASS
+G5 max Re w_k < Z0 + r (rightward ray from Z0+r misses alpha)  PASS
+G6 orientation premises (Im W+ > 0, Re J_r >= dx)              PASS
+G7 g_D has exactly one zero (sqrt(41/20)) in D+                PASS
+geometry time 0.0 s
+D1+ Re w < -1 on Q (all f)                                     PASS   [3 boxes]
+D1+ sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right    PASS   [4 boxes]
+D1- Re w < -1 on Q (all f)                                     PASS   [3 boxes]
+D1- sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right    PASS   [4 boxes]
+D2 U_x < 0 on L = {dx} x [-(ys+dy), ys+dy]                     PASS   [1 boxes]
+D3 descending inflow across W+ and W- (exact normals)          PASS   [2644 boxes]
+D4a <grad U, e^{i phi}> > 0 on the full circle dD+             PASS   [64 boxes]
+D4b |f'| > |z||f| on D+ (no critical point, zero simple)       PASS   [484 boxes]
+D4c |g_D| > EPS on dD+ (Rouche)                                PASS   [64 boxes]
+cover: 494 boundary cells, 13368 interior cells (of 15548 non-boundary candidates)
+D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [13862 boxes]
+sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
+total Pert evaluations 16585, time 0.7 s
+ALL CHECKS PASSED
+
+$ python3 cert_D.py 1e-7 0.015625
+EPS upper bound used: [1.0000000000000000000000000000000000000e-7 +/- 5.09e-46]   grid h = 0.015625   wall vertices: 727
+G0 w_0 = dx + i(ys+dy) (top-right corner of Q+)                PASS
+G1 Im w_k > 0 for all k (W+ in open upper half-plane)          PASS
+G2 Re w_k > dx for k >= 1 (W+ meets L only at w_0)             PASS
+G3 W+ simple (exact, incl. no back-tracking) None              PASS
+G4 only the last segment meets D+, w_last in int D+ (exact)    PASS
+G5 max Re w_k < Z0 + r (rightward ray from Z0+r misses alpha)  PASS
+G6 orientation premises (Im W+ > 0, Re J_r >= dx)              PASS
+G7 g_D has exactly one zero (sqrt(41/20)) in D+                PASS
+geometry time 0.0 s
+D1+ Re w < -1 on Q (all f)                                     PASS   [3 boxes]
+D1+ sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right    PASS   [4 boxes]
+D1- Re w < -1 on Q (all f)                                     PASS   [3 boxes]
+D1- sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right    PASS   [4 boxes]
+D2 U_x < 0 on L = {dx} x [-(ys+dy), ys+dy]                     PASS   [1 boxes]
+D3 descending inflow across W+ and W- (exact normals)          PASS   [2644 boxes]
+D4a <grad U, e^{i phi}> > 0 on the full circle dD+             PASS   [64 boxes]
+D4b |f'| > |z||f| on D+ (no critical point, zero simple)       PASS   [484 boxes]
+D4c |g_D| > EPS on dD+ (Rouche)                                PASS   [64 boxes]
+cover: 246 boundary cells, 3268 interior cells (of 3872 non-boundary candidates)
+D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [4186 boxes]
+sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
+total Pert evaluations 6909, time 0.3 s
+ALL CHECKS PASSED
+
+$ python3 cert_B.py 1e-6
+EPS upper bound used: [1.0000000000000000000000000000000000000e-6 +/- 6.49e-45]  grid h = 0.0078125  W1, W2 vertices: 755 614
+G0 v_0 = top-left, u_0 = top-right corner of Q_s                   PASS
+G1 Im > dy for all vertices after the first (both walls)           PASS
+G2 W1, W2 simple (exact) None None                                 PASS
+G3 W1, W2 disjoint (exact) None                                    PASS
+G4 only last segments meet D_m, last vertices in int D_m (exact)   PASS
+G5 alpha_B in {Im >= dy}: downward ray from M0 - i RM misses alpha_B PASS
+   angles of last vertices about M0: W2 128.11 deg, W1 96.37 deg
+   min |W1|, |W2| = 0.6405, 0.5702 ; max = 1.6230, 1.4072
+geometry time 0.1 s
+B1 Re w < -1 on Q_s                                                PASS   [1 boxes]
+B1 sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right         PASS   [4 boxes]
+B2 ascending inflow across W1 and W2 (exact normals)               PASS   [1367 boxes]
+B3a <grad U, e^{i phi}> < 0 on the full circle dD_m                PASS   [84 boxes]
+B3b |w| < 1 on D_m (strict concavity; f != 0)                      PASS   [4762 boxes]
+cover: 917 boundary cells, 9392 interior cells
+B4 grad U != 0 and f != 0 on every cell meeting P_B minus int D_m  PASS   [10309 boxes]
+sanity parity: (0,0.3) in P_B: False  (0, 0.8) in P_B: True
+total Pert evaluations 16527, time 1.6 s
+ALL CHECKS PASSED
+
+$ python3 cert_B.py 1e-5
+EPS upper bound used: [1.0000000000000000000000000000000000000e-5 +/- 5.37e-44]  grid h = 0.0078125  W1, W2 vertices: 755 614
+G0 v_0 = top-left, u_0 = top-right corner of Q_s                   PASS
+G1 Im > dy for all vertices after the first (both walls)           PASS
+G2 W1, W2 simple (exact) None None                                 PASS
+G3 W1, W2 disjoint (exact) None                                    PASS
+G4 only last segments meet D_m, last vertices in int D_m (exact)   PASS
+G5 alpha_B in {Im >= dy}: downward ray from M0 - i RM misses alpha_B PASS
+   angles of last vertices about M0: W2 128.11 deg, W1 96.37 deg
+   min |W1|, |W2| = 0.6405, 0.5702 ; max = 1.6230, 1.4072
+geometry time 0.1 s
+B1 Re w < -1 on Q_s                                                PASS   [1 boxes]
+B1 sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right         PASS   [4 boxes]
+B2 ascending inflow across W1 and W2 (exact normals)               PASS   [1367 boxes]
+B3a <grad U, e^{i phi}> < 0 on the full circle dD_m                PASS   [84 boxes]
+B3b |w| < 1 on D_m (strict concavity; f != 0)                      PASS   [4762 boxes]
+cover: 917 boundary cells, 9392 interior cells
+B4 grad U != 0 and f != 0 on every cell meeting P_B minus int D_m  PASS   [10309 boxes]
+sanity parity: (0,0.3) in P_B: False  (0, 0.8) in P_B: True
+total Pert evaluations 16527, time 1.6 s
+ALL CHECKS PASSED
+
+$ python3 cert_B.py 1e-7 0.015625
+EPS upper bound used: [1.0000000000000000000000000000000000000e-7 +/- 5.09e-46]  grid h = 0.015625  W1, W2 vertices: 755 614
+G0 v_0 = top-left, u_0 = top-right corner of Q_s                   PASS
+G1 Im > dy for all vertices after the first (both walls)           PASS
+G2 W1, W2 simple (exact) None None                                 PASS
+G3 W1, W2 disjoint (exact) None                                    PASS
+G4 only last segments meet D_m, last vertices in int D_m (exact)   PASS
+G5 alpha_B in {Im >= dy}: downward ray from M0 - i RM misses alpha_B PASS
+   angles of last vertices about M0: W2 128.11 deg, W1 96.37 deg
+   min |W1|, |W2| = 0.6405, 0.5702 ; max = 1.6230, 1.4072
+geometry time 0.1 s
+B1 Re w < -1 on Q_s                                                PASS   [1 boxes]
+B1 sides: U_y>0 top, U_y<0 bottom, U_x>0 left, U_x<0 right         PASS   [4 boxes]
+B2 ascending inflow across W1 and W2 (exact normals)               PASS   [1367 boxes]
+B3a <grad U, e^{i phi}> < 0 on the full circle dD_m                PASS   [84 boxes]
+B3b |w| < 1 on D_m (strict concavity; f != 0)                      PASS   [4762 boxes]
+cover: 460 boundary cells, 2232 interior cells
+B4 grad U != 0 and f != 0 on every cell meeting P_B minus int D_m  PASS   [3528 boxes]
+sanity parity: (0,0.3) in P_B: False  (0, 0.8) in P_B: True
+total Pert evaluations 9746, time 0.4 s
+ALL CHECKS PASSED
+

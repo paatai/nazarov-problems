@@ -1,0 +1,14 @@
+Commands that produced the nine lines of mc_run.log, in order.
+Arguments: n, number of samples M, seed, and optionally res (default 12); the grid is (res*n) x (2*res*n).
+
+python3 mc_variance.py 10 4000 7
+python3 mc_variance.py 20 4000 7
+python3 mc_variance.py 30 3000 7
+python3 mc_variance.py 40 2000 7
+python3 mc_variance.py 60 1200 7
+python3 mc_variance.py 80 800 7
+python3 mc_variance.py 120 600 11
+python3 mc_variance.py 160 400 13
+python3 mc_variance.py 40 1000 17 20
+
+The script mc_domains.py records its seeds in mc_domains_output.txt.

@@ -51,7 +51,7 @@
 \author{Paata Ivanisvili}
 
 \subjclass[2020]{Primary 42A16; Secondary 30H10, 42A65, 46B15}
-\keywords{Parseval identity, disjoint spectra, Hardy spaces, Smirnov class, hereditary completeness, weighted exponential systems}
+\keywords{Parseval identity, disjoint spectra, Hardy spaces, Smirnov class, hereditary completeness, strong Markushevich basis, weighted exponential systems}
 
 \begin{abstract}
 F.~Nazarov asked whether $\int_{\T} f\bar g\,dm=0$ whenever $f$ and $g$ are integrable functions on the circle with disjoint spectra such that $|f||g|$ is integrable. We show that the answer is negative: there are $f,g\in\bigcap_{p<2}L^p(\T)$ with complementary spectra such that $f\bar g=1+\sgn(\cos t)$, so that $\int f\bar g\,dm=1$. There are also real even counterexamples and counterexamples with $f\bar g\equiv1$. On the Lebesgue scale the answer is complete: for $f\in L^p$ and $g\in L^q$ the identity $\int f\bar g\,dm=0$ is forced if $1/p+1/q\le1$, while for $1/p+1/q>1$ it fails, with $f\bar g\equiv 1$. The identity also fails on the real line, even for spectra at positive distance. We show that Nazarov's question is equivalent to the hereditary completeness of the exponentials $\{e^{int}\}_{n\in\Z}$ in every space $L^2(w)$ with $w,1/w\in L^1(\T)$, and we give explicit weights for which this system is complete and minimal, with complete biorthogonal system, but not hereditarily complete. Finally, we study the sets $A\subset\Z$ for which the identity holds whenever $\spec f\subset A$ and $\spec g\subset\Z\setminus A$. It holds when $A$ is eventually periodic with nested end patterns, for instance when $A$ is a finite union of intervals; nestedness cannot be dropped for period two; and the first undecided case has period three.
@@ -101,7 +101,7 @@ The question has an equivalent formulation in terms of exponentials in weighted 
 Nazarov's question has a positive answer if and only if $\{e_n\}_{n\in\Z}$ is hereditarily complete in $L^2(w)$ for every admissible weight $w$. For $w(t)=|\cos t|^{\frac12\sgn(\cos t)}$, the mixed system $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ with $A=\{0,2,4,\dots\}\cup\{-1,-3,\dots\}$ is not complete in $L^2(w)$.
 \end{mainthm}
 
-Theorem~\ref{thm:equiv} gives a version of the equivalence for each fixed spectral set. The weights that occur are never Muckenhoupt $A_2$ weights (Remark~\ref{rem:A2}).
+Theorem~\ref{thm:equiv} gives a version of the equivalence for each fixed spectral set. The weights that occur are never Muckenhoupt $A_2$ weights (Remark~\ref{rem:A2}). The `only if' direction of Theorem~\ref{thm:C} can also be derived from a characterization of woven completeness due to Pai, Rocha and Yu \cite[Theorem~3.7]{PRY}; see Section~\ref{sec:lit} and Remark~\ref{rem:woven}.
 
 It is natural to ask which spectral sets force Parseval's identity. For $A\subset\Z$ let $L^1_A=\{h\in L^1:\spec h\subset A\}$, and say that $\Pa(A)$ holds if
 \[
@@ -118,12 +118,12 @@ Let $A\subset\Z$ be eventually $N$-periodic with end patterns $R_+,R_-\subset\Z/
 
 Theorem~\ref{thm:D} is proved in Section~\ref{sec:periodic}, together with a more general negative result (Theorem~\ref{thm:coset}). Open problems are collected in Section~\ref{sec:open}.
 
-\subsection{Relation to the literature}
-We have not found Nazarov's question, its answer, or the examples above in the literature, and as far as we can tell the results of this note are new. The constructions are short, however, and we cannot rule out that some of them are known in some form.
+\subsection{Relation to the literature}\label{sec:lit}
+We have not found Nazarov's question, its answer, or the examples above in the literature, and as far as we can tell the results of this note are new, with one exception: the `only if' direction of Theorem~\ref{thm:C} is essentially contained in recent work of Pai, Rocha and Yu~\cite{PRY}, as explained at the end of this subsection. The constructions are short, however, and we cannot rule out that some of them are known in some form.
 
 Through Theorem~\ref{thm:C} the question is connected with hereditary completeness of complete minimal systems, a notion going back to Markus~\cite{Ma}; we refer to \cite[Section~1]{BBB} for its history and for the classical constructions of systems that are complete and minimal, with complete biorthogonal system, but not hereditarily complete. Baranov, Belov and Borichev~\cite{BBB} solved the spectral synthesis problem for exponential systems on an interval: every complete and minimal system $\{e^{i\lambda_nt}\}$ in $L^2(-\pi,\pi)$ is hereditarily complete up to a defect of dimension at most one \cite[Theorem~1.1]{BBB}; a mixed system is complete when the part taken from the biorthogonal system has positive upper density \cite[Theorem~1.2]{BBB}; and a one-dimensional defect does occur \cite[Theorem~1.3]{BBB}. Semenov~\cite{Se} showed that such defects also occur in $L^2(w)$ for weights $w(t)\asymp(\pi-|t|)^\alpha$, $0<\alpha<1$. In these works the weight is $1$ or a Muckenhoupt $A_2$ weight, for which the integer system is a basis~\cite{HMW}, and the failure of hereditary completeness comes from the choice of non-integer frequencies. Theorem~\ref{thm:C} concerns the opposite situation: the frequencies are the integers, the weights are not $A_2$, and the incomplete mixed system splits $\Z$ into two sets of density $1/2$, so that nothing like \cite[Theorem~1.2]{BBB} holds there.
 
-Two sources that are close to Section~\ref{sec:hc} could be consulted only in part. Kazarian~\cite{Kaz} characterizes, in terms of a Muckenhoupt-type condition, when systems of the form $\{M(x)e^{inx}\}$, with finitely many consecutive frequencies removed, are bases for Abel summation in $L^p$; since summation bases are hereditarily complete, this bears on the positive side of Theorem~\ref{thm:C}. We have seen only a review of~\cite{Kaz}. Chapter~4 of Nikolski's book~\cite{Ni}, ``An introduction to weighted Fourier analysis'', treats minimal sequences, bases, and exponential bases in $L^2(\T,\mu)$; we have seen only its table of contents. We cannot exclude that these sources contain observations related to Section~\ref{sec:hc}. Finally, Pai, Rocha and Yu~\cite{PRY} study ``woven'' systems $\{\varphi e_n\}_{n\in J}\cup\{\psi e_n\}_{n\notin J}$; Theorem~\ref{thm:C} shows that the boundedness assumption in one of their sufficient conditions for completeness cannot be weakened to square integrability (Remark~\ref{rem:woven}).
+Two sources that are close to Section~\ref{sec:hc} could be consulted only in part. Kazarian~\cite{Kaz} characterizes, in terms of a Muckenhoupt-type condition, when systems of the form $\{M(x)e^{inx}\}$, with finitely many consecutive frequencies removed, are bases for Abel summation in $L^p$; since summation bases are hereditarily complete, this bears on the positive side of Theorem~\ref{thm:C}. We have seen only a review of~\cite{Kaz}. Chapter~4 of Nikolski's book~\cite{Ni}, ``An introduction to weighted Fourier analysis'', treats minimal sequences, bases, and exponential bases in $L^2(\T,\mu)$; we have seen only its table of contents. We cannot exclude that these sources contain observations related to Section~\ref{sec:hc}. Since the passage between Nazarov's question and hereditary completeness (Theorem~\ref{thm:equiv}) is elementary, an earlier example of an admissible weight for which $\{e_n\}$ is not hereditarily complete would already answer the question, so this residual risk concerns the answer itself and not only Section~\ref{sec:hc}. Finally, Pai, Rocha and Yu~\cite{PRY} study ``woven'' systems $\{\varphi e_n\}_{n\in J}\cup\{\psi e_n\}_{n\notin J}$, $J\subset\Z$, with $\varphi,\psi\in L^2$, and characterize when all of them are complete \cite[Theorem~3.7]{PRY}. Through the unitary map of Remark~\ref{rem:woven}, with $\varphi=w^{1/2}$ and $\psi=w^{-1/2}$, their characterization yields the `only if' direction of Theorem~\ref{thm:C}: if $\{e_n\}$ is not hereditarily complete in $L^2(w)$ for some admissible $w$, it provides a pair satisfying~\eqref{eq:Q} with $\int f\bar g\,dm>0$. This is the argument of the first half of the proof of Theorem~\ref{thm:equiv}, so that direction of Theorem~\ref{thm:C} is not new. Nazarov's question, the converse direction (the weight $w=(1+|g|)/(1+|f|)$ in the proof of Theorem~\ref{thm:equiv}), and the weights of Theorem~\ref{thm:weights} do not appear in~\cite{PRY}. Theorem~\ref{thm:weights}(a) shows that the boundedness assumption in one of their sufficient conditions for completeness cannot be weakened to square integrability, contrary to \cite[Remark~3.8]{PRY} (Remark~\ref{rem:woven}). Their observation \cite[Remark~3.18(c)]{PRY} on the spectra of $f$ and $1/\bar f$ is discussed after Example~\ref{ex:N3}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -219,8 +219,10 @@ This vanishes where $\sigma=-1$, and equals $2\cdot2\cos t\cdot|\Phi|^2=2$ where
 For (d): if $|t|<\frac\pi2$, then $\tau=t$, $f=2\Phi$ and $g=2\cos t\,\Phi$. If $\frac\pi2<t<\frac{3\pi}2$, then $\tau=t-\pi$, so $\Phi=i(2|\cos t|)^{-1/2}e^{-it/2}$, $f=0$, and $g=(e^{it}-e^{-it})\Phi=2i\sin t\,\Phi$.
 \end{proof}
 
+Theorem~\ref{thm:A} is Theorem~\ref{thm:main}(a)--(c).
+
 \begin{remark}\label{rem:infinite}
-In any counterexample to \eqref{eq:Q} both spectra are infinite: if, say, $\spec g$ is finite, then $g$ is a trigonometric polynomial and $\int f\bar g\,dm=\sum_{n\in\spec g}\hat f(n)\overline{\hat g(n)}=0$. Note also that $f,g\notin L^2$ in Theorem~\ref{thm:main}, in accordance with Theorem~\ref{thm:scale}.
+In any pair satisfying \eqref{eq:Q} with $\int f\bar g\,dm\neq0$, both spectra are infinite: if, say, $\spec g$ is finite, then $g$ is a trigonometric polynomial and $\int f\bar g\,dm=\sum_{n\in\spec g}\hat f(n)\overline{\hat g(n)}=0$. By Theorem~\ref{thm:scale}(i), $f$ and $g$ cannot both lie in $L^2$ in such a pair; for the pair of Theorem~\ref{thm:main}, neither of them does.
 \end{remark}
 
 \begin{corollary}[real even counterexamples]\label{cor:real}
@@ -263,11 +265,11 @@ Expanding, $f\bar g=(a+\bar z\bar a)(\bar z\bar b+z^2b)=2\re(z^2ab)+2\re(\bar z 
 \end{proof}
 
 \begin{remark}[where Parseval's identity breaks]\label{rem:abel}
-Let $f,g$ be as in Theorem~\ref{thm:main}, and let $f_r=\sum_nr^{|n|}\hat f(n)e_n$ and $g_r=\sum_nr^{|n|}\hat g(n)e_n$, $0\le r<1$, be their Abel--Poisson means. With $w=r^2e^{2it}$ and $F(w)=(1+w)^{-1/2}$, Theorem~\ref{thm:main}(b) gives $f_r=F(w)+re^{-it}\overline{F(w)}$ and $g_r=re^{it}F(w)+r^2e^{-2it}\overline{F(w)}$, and therefore
+Let $f,g$ be as in Theorem~\ref{thm:main}, and let $f_r=\sum_nr^{|n|}\hat f(n)e_n$ and $g_r=\sum_nr^{|n|}\hat g(n)e_n$, $0\le r<1$, be their Abel--Poisson means. Put $\zeta_r=r^2e^{2it}$ and $\Phi_r=(1+\zeta_r)^{-1/2}=\sum_{k\ge0}c_k\zeta_r^k$. Theorem~\ref{thm:main}(b) gives $f_r=\Phi_r+re^{-it}\overline{\Phi_r}$ and $g_r=re^{it}\Phi_r+r^2e^{-2it}\overline{\Phi_r}$, and therefore
 \[
-f_r\overline{g_r}=u_r+v_r,\qquad u_r=2\re\frac{w}{1+w}=1-P_{r^2}(2t-\pi),\qquad v_r=\frac{re^{-it}+r^3e^{it}}{|1+w|},
+f_r\overline{g_r}=u_r+v_r,\qquad u_r=2\re\frac{\zeta_r}{1+\zeta_r}=1-P_{r^2}(2t-\pi),\qquad v_r=\frac{re^{-it}+r^3e^{it}}{|1+\zeta_r|},
 \]
-where $P_\rho(\varphi)=(1-\rho^2)/(1-2\rho\cos\varphi+\rho^2)$ is the Poisson kernel. Since $|re^{-it}+r^3e^{it}|=r|1+w|$, we have $|v_r|=r$, and $v_r\to\sgn(\cos t)$ wherever $\cos t\neq0$, hence in $L^1$. On the other hand, $P_{r^2}(2t-\pi)\,dm(t)$ converges weakly to $\frac12(\delta_{\pi/2}+\delta_{-\pi/2})$. Consequently $f_r\overline{g_r}\to f\bar g$ almost everywhere and $\int f_r\overline{g_r}\,dm=\sum_nr^{2|n|}\hat f(n)\overline{\hat g(n)}=0$ for every $r<1$, while
+where $P_\rho(\varphi)=(1-\rho^2)/(1-2\rho\cos\varphi+\rho^2)$ is the Poisson kernel. Since $|re^{-it}+r^3e^{it}|=r|1+\zeta_r|$, we have $|v_r|=r$, and $v_r\to\sgn(\cos t)$ wherever $\cos t\neq0$, hence in $L^1$. On the other hand, $P_{r^2}(2t-\pi)\,dm(t)$ converges weakly to $\frac12(\delta_{\pi/2}+\delta_{-\pi/2})$. Consequently $f_r\overline{g_r}\to f\bar g$ almost everywhere and $\int f_r\overline{g_r}\,dm=\sum_nr^{2|n|}\hat f(n)\overline{\hat g(n)}=0$ for every $r<1$, while
 \[
 f_r\overline{g_r}\,dm\ \longrightarrow\ f\bar g\,dm-\tfrac12\bigl(\delta_{\pi/2}+\delta_{-\pi/2}\bigr)\qquad\text{weakly}.
 \]
@@ -289,14 +291,14 @@ f=a+\bar\lambda\,e^{i(s-N)t}\,\bar a,\qquad g=1/\bar f.
 \]
 Then:
 \begin{enumerate}
-\item[(a)] $f\in L^p$ for every $p<1/\alpha$, and $\spec f=A_{N,s}$; more precisely $\hat f(Nj)=\binom{-\alpha}{j}$ and $\hat f(s-N(j+1))=\bar\lambda\binom{-\alpha}{j}$ for $j\ge0$;
+\item[(a)] $f\in L^p$ for every $p<1/\alpha$, and $\spec f=A_{N,s}$; more precisely $\hat f(Nl)=\binom{-\alpha}{l}$ and $\hat f(s-N(l+1))=\bar\lambda\binom{-\alpha}{l}$ for $l\ge0$;
 \item[(b)] $f\neq0$ almost everywhere, $g\in L^q$ for every $q<1/(1-\alpha)$, and $\spec g\cap A_{N,s}=\emptyset$;
 \item[(c)] $f\bar g\equiv1$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) follows from Lemmas~\ref{lem:binom} and~\ref{lem:dil}, since $|f|\le2|a|$, and $e^{i(s-N)t}\bar a$ has Fourier coefficients $\binom{-\alpha}{j}$ at $s-N-Nj$, $j\ge0$. Statement (c) is clear once $f\neq0$ a.e.
+(a) follows from Lemmas~\ref{lem:binom} and~\ref{lem:dil}, since $|f|\le2|a|$, and $e^{i(s-N)t}\bar a$ has Fourier coefficients $\binom{-\alpha}{l}$ at $s-N-Nl$, $l\ge0$. Statement (c) is clear once $f\neq0$ a.e.
 
 Fix $t$ with $\zeta\neq-1$, and use the notation of Lemma~\ref{lem:poly} with this $N$. Since $a(t_j)=a(t)$ and $e^{i(s-N)t_j}=\omega^{sj}e^{i(s-N)t}$,
 \[
@@ -339,6 +341,8 @@ f=a+e^{-2it}\bar a,\qquad g=e^{it}a^2+e^{-3it}\bar a^{\,2}-e^{-it}|a|^2.
 One checks directly that $\bar f g=e^{3it}a^3+e^{-3it}\bar a^{\,3}=2\re\frac{\zeta}{1+\zeta}=1$. Here $\spec f=\{0,3,6,\dots\}\cup\{-2,-5,-8,\dots\}$, the three terms of $g$ have spectra in $1+3\Zp$, $3\Zm$ and $2+3\Z$, $f\in L^p$ for $p<3$, and $g\in L^q$ for $q<3/2$.
 \end{example}
 
+In Theorem~\ref{thm:G} we have $g=1/\bar f$, so the spectra of $f$ and of $1/\bar f$ are disjoint. Pai, Rocha and Yu \cite[Remark~3.18(c)]{PRY} observe that this cannot happen if $f$ has an absolutely summable Fourier series and does not vanish. This is a special case of Theorem~\ref{thm:scale}(i) below, which shows that it cannot happen whenever $f\in L^p$ and $1/f\in L^{p'}$ for some $1\le p\le\infty$, since then $\int f\,\overline{(1/\bar f)}\,dm=1$. In Theorem~\ref{thm:G}, $f\in L^p$ and $1/f\in L^q$ for all $p<1/\alpha$ and $q<1/(1-\alpha)$, exponents with $1/p+1/q>1$.
+
 \begin{theorem}\label{thm:scale}
 Let $1\le p,q\le\infty$.
 \begin{enumerate}
@@ -360,7 +364,7 @@ Theorem~\ref{thm:scale} is Theorem~\ref{thm:B}. For $p,q<2$ the pair of Proposit
 For $h\in L^1(\R)$ let $\hat h(\xi)=\int_\R h(x)e^{-ix\xi}\,dx$; this is a continuous function, and the spectrum of $h$ is the closed set $\supp\hat h$.
 
 \begin{theorem}\label{thm:line}
-Let $f,g$ be as in Theorem~\ref{thm:main}, regarded as $2\pi$-periodic functions on $\R$, let $\varphi(x)=\bigl(\frac{\sin(x/8)}{x/8}\bigr)^2$, and put $F=f\varphi$ and $G=g\varphi$. Then $F,G\in L^1(\R)$, $|F||G|\le2\varphi^2\in L^1(\R)$,
+Let $f,g$ be as in Theorem~\ref{thm:main}, regarded as $2\pi$-periodic functions on $\R$, let $\varphi(x)=\bigl(\frac{\sin(x/8)}{x/8}\bigr)^2$, and put $F=f\varphi$ and $G=g\varphi$. Then $F,G\in L^p(\R)$ for every $1\le p<2$, $|F||G|\le2\varphi^2\in L^1(\R)$,
 \[
 \supp\hat F\subset\As+[-\tfrac14,\tfrac14],\qquad \supp\hat G\subset(\Z\setminus\As)+[-\tfrac14,\tfrac14],
 \]
@@ -372,18 +376,18 @@ We have $0\le\varphi\le\min(1,64/x^2)$ and $\hat\varphi(\xi)=8\pi(1-4|\xi|)_+$, 
 \[
 \int_\R|h|\psi\,dx\le2\pi\,S(\psi)\,\|h\|_{L^1(\T)},\qquad S(\psi)=\sum_{l\in\Z}\ \sup_{|x-2\pi l|\le\pi}\psi(x),
 \]
-and $S(\varphi)<\infty$. Hence $F,G\in L^1(\R)$, and $|F\bar G|=|f\bar g|\varphi^2\le2\varphi^2$. By the same bound, $(\sigma_nf)\varphi\to F$ in $L^1(\R)$, so the Fourier transforms converge uniformly. The transform of $(\sigma_nf)\varphi$ is $\sum_{|k|\le n}(1-\frac{|k|}{n+1})\hat f(k)\hat\varphi(\xi-k)$, which vanishes if $\dist(\xi,\spec f)>\frac14$; hence so does $\hat F(\xi)$, and similarly for $\hat G$. Since $\spec f$ and $\spec g$ are disjoint subsets of $\Z$, the two neighbourhoods are at distance at least $\frac12$. Finally $F\bar G=(1+\sgn\cos x)\varphi^2\ge0$, and this is positive on $(-\frac\pi2,\frac\pi2)$.
+and $S(\varphi^p)<\infty$ for $p\ge1$. Applied to $|f|^p$ and $\varphi^p$, the bound gives $\int_\R|F|^p\,dx\le2\pi S(\varphi^p)\|f\|_p^p<\infty$ for $1\le p<2$, and similarly for $G$; also $|F\bar G|=|f\bar g|\varphi^2\le2\varphi^2$. By the same bound with $p=1$, $(\sigma_nf)\varphi\to F$ in $L^1(\R)$, so the Fourier transforms converge uniformly. The transform of $(\sigma_nf)\varphi$ is $\sum_{|k|\le n}(1-\frac{|k|}{n+1})\hat f(k)\hat\varphi(\xi-k)$, which vanishes if $\dist(\xi,\spec f)>\frac14$; hence so does $\hat F(\xi)$, and similarly for $\hat G$. Since $\spec f$ and $\spec g$ are disjoint subsets of $\Z$, the two neighbourhoods are at distance at least $\frac12$. Finally $F\bar G=(1+\sgn\cos x)\varphi^2\ge0$, and this is positive on $(-\frac\pi2,\frac\pi2)$.
 \end{proof}
 
 The same argument applies to the pairs of Proposition~\ref{prop:minus1} and Theorem~\ref{thm:G}, and then $F\bar G=\pm\varphi^2$.
 
 \begin{remark}\label{rem:line}
-In any counterexample on $\R$ both spectra are unbounded. Indeed, if $F,G\in L^1(\R)$ and $\supp\hat G$ is compact, then $\hat G\in L^1(\R)$, $G(x)=\frac1{2\pi}\int\hat G(\xi)e^{ix\xi}\,d\xi$ a.e., and Fubini's theorem gives $\int_\R F\bar G\,dx=\frac1{2\pi}\int_\R\hat F\,\overline{\hat G}\,d\xi=0$ when $\supp\hat F\cap\supp\hat G=\emptyset$.
+If $F,G\in L^1(\R)$ have disjoint spectra, $F\bar G\in L^1(\R)$, and $\int_\R F\bar G\,dx\neq0$, then both spectra are unbounded. Indeed, if $F,G\in L^1(\R)$ and $\supp\hat G$ is compact, then $\hat G\in L^1(\R)$, $G(x)=\frac1{2\pi}\int\hat G(\xi)e^{ix\xi}\,d\xi$ a.e., and Fubini's theorem gives $\int_\R F\bar G\,dx=\frac1{2\pi}\int_\R\hat F\,\overline{\hat G}\,d\xi=0$ when $\supp\hat F\cap\supp\hat G=\emptyset$.
 \end{remark}
 
 \section{Hereditary completeness of exponentials in weighted spaces}\label{sec:hc}
 
-Let $\mathcal H$ be a Hilbert space. A system $\{x_n\}_{n\in\Z}\subset\mathcal H$ is \emph{exact} if it is complete and minimal, that is, no $x_m$ lies in the closed linear span of the others; it then has a unique biorthogonal system $\{x_n'\}$, with $\langle x_m,x_n'\rangle=\delta_{mn}$. An exact system is \emph{hereditarily complete} if every $x\in\mathcal H$ lies in the closed linear span of $\{\langle x,x_n'\rangle x_n\}_{n\in\Z}$; see \cite{Ma} and \cite[Section~1]{BBB}.
+Let $\mathcal H$ be a Hilbert space. A system $\{x_n\}_{n\in\Z}\subset\mathcal H$ is \emph{exact} if it is complete and minimal, that is, no $x_m$ lies in the closed linear span of the others; it then has a unique biorthogonal system $\{x_n'\}$, with $\langle x_m,x_n'\rangle=\delta_{mn}$. An exact system is \emph{hereditarily complete} if every $x\in\mathcal H$ lies in the closed linear span of $\{\langle x,x_n'\rangle x_n\}_{n\in\Z}$; see \cite{Ma} and \cite[Section~1]{BBB}. In Banach-space terminology, a hereditarily complete exact system is a \emph{strong Markushevich basis} (strong M-basis); see, e.g., \cite{LL}.
 
 \begin{lemma}\label{lem:mixed}
 Let $\{x_n\}$ be exact with biorthogonal system $\{x_n'\}$. For $J\subset\Z$ let $X_J$ be the closed linear span of $\{x_n\}_{n\in J}$, and let $M_J=\{x\in\mathcal H:\langle x,x_n'\rangle=0\text{ for all }n\notin J\}$. Then $X_J\subset M_J$, and the orthogonal complement of the mixed system $\{x_n\}_{n\in J}\cup\{x_n'\}_{n\notin J}$ is $M_J\ominus X_J$. Consequently the following are equivalent: (a) $\{x_n\}$ is hereditarily complete; (b) $X_J=M_J$ for every $J\subset\Z$; (c) every mixed system $\{x_n\}_{n\in J}\cup\{x_n'\}_{n\notin J}$ is complete.
@@ -398,6 +402,8 @@ For a weight $w\ge0$ with $w\in L^1$ let $\langle h,k\rangle_w=\int h\bar k\,w\,
 \begin{lemma}\label{lem:exact}
 Let $w$ be an admissible weight. Then $\|h\|_{L^1}\le\|1/w\|_{L^1}^{1/2}\|h\|_{L^2(w)}$, so the maps $h\mapsto\hat h(n)$ are continuous on $L^2(w)$ and $E_A(w)\subset L^2_A(w)$. The system $\{e_n\}$ is exact in $L^2(w)$, its biorthogonal system $\{e_n/w\}$ is complete, and the orthogonal complement of $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ is $L^2_A(w)\ominus E_A(w)$. In particular, $\{e_n\}$ is hereditarily complete in $L^2(w)$ if and only if $E_A(w)=L^2_A(w)$ for every $A\subset\Z$. Conversely, if $w\in L^1$ and $\{e_n\}$ is minimal in $L^2(w)$, then $1/w\in L^1$.
 \end{lemma}
+
+For $w\in L^1$, the equivalence of the minimality of $\{e_n\}$ in $L^2(w)$ with $1/w\in L^1$ is Kolmogorov's minimality criterion for stationary sequences~\cite{Ko}; we include the short proof.
 
 \begin{proof}
 The first inequality is the Cauchy--Schwarz inequality, and $L^2_A(w)$ is closed. If $h\in L^2(w)$ is orthogonal to every $e_n$, then $h w\in L^1$ has vanishing Fourier coefficients, so $hw=0$ a.e., and $h=0$ a.e. because $w>0$ a.e.; thus $\{e_n\}$ is complete. Next, $e_n/w\in L^2(w)$ because $\int|e_n/w|^2w\,dm=\int\frac1w\,dm$, and $\langle e_m,e_n/w\rangle_w=\delta_{mn}$. Since $\langle h,e_n/w\rangle_w=\hat h(n)$, the system $\{e_n/w\}$ is complete, and Lemma~\ref{lem:mixed} applies with $M_A=L^2_A(w)$ and $X_A=E_A(w)$. Conversely, if $\{e_n\}$ is minimal, there is $k\in L^2(w)$ with $\langle e_m,k\rangle_w=\delta_{m0}$ for all $m$; then $\bar k w\in L^1$ has the Fourier coefficients of the constant $1$, so $\bar kw=1$ a.e. and $\int\frac1w\,dm=\int|k|^2w\,dm<\infty$.
@@ -437,7 +443,11 @@ If $w\in A_2$, then the conjugate function operator is bounded on $L^2(w)$ \cite
 \end{remark}
 
 \begin{remark}[a unitary picture; woven systems]\label{rem:woven}
-For an admissible $w$, the map $h\mapsto w^{1/2}h$ is a unitary operator from $L^2(w)$ onto $L^2$ that sends $e_n$ to $w^{1/2}e_n$ and $e_n/w$ to $w^{-1/2}e_n$. Hence $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ is complete in $L^2(w)$ if and only if $\{w^{1/2}e_n\}_{n\in A}\cup\{w^{-1/2}e_n\}_{n\notin A}$ is complete in $L^2$. By Theorem~\ref{thm:weights}(a), the latter system is incomplete for $w=w_1$ and $A=\As$, although $\varphi=w_1^{1/2}$ and $\psi=w_1^{-1/2}$ are positive square-integrable functions with $\varphi\bar\psi\equiv1$. In the terminology of Pai, Rocha and Yu~\cite{PRY}, who work on $[0,1]$ instead of $\T$, the woven system generated by $\varphi$ and $\psi$ is not wovenly complete. Thus the assumption $\varphi,\psi\in L^\infty$ in their sufficient condition for woven completeness \cite[Proposition~3.4]{PRY} ($\varphi\bar\psi>0$ a.e.) cannot be replaced by $\varphi,\psi\in L^2$; compare \cite[Remark~3.8]{PRY}.
+For an admissible $w$, the map $h\mapsto w^{1/2}h$ is a unitary operator from $L^2(w)$ onto $L^2$ that sends $e_n$ to $w^{1/2}e_n$ and $e_n/w$ to $w^{-1/2}e_n$. Hence $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ is complete in $L^2(w)$ if and only if $\{w^{1/2}e_n\}_{n\in A}\cup\{w^{-1/2}e_n\}_{n\notin A}$ is complete in $L^2$. In the terminology of Pai, Rocha and Yu~\cite{PRY}, who work on $[0,1]$ instead of $\T$, Lemma~\ref{lem:mixed} therefore says that $\{e_n\}$ is hereditarily complete in $L^2(w)$ if and only if the woven system generated by $\varphi=w^{1/2}$ and $\psi=w^{-1/2}$ is wovenly complete.
+
+By \cite[Theorem~3.7]{PRY}, for $\varphi,\psi\in L^2$ that are nonzero a.e., the woven system generated by $\varphi$ and $\psi$ fails to be wovenly complete if and only if there are $p\in L^2\setminus\{0\}$ and $J\subset\Z$ with $\spec(p\varphi)\subset J$ and $\spec(p\psi)\subset\Z\setminus J$. For $\varphi=w^{1/2}$ and $\psi=w^{-1/2}$, the functions $f=p\varphi$ and $g=p\psi$ then satisfy~\eqref{eq:Q} and $\int f\bar g\,dm=\|p\|_2^2>0$. This is the first half of the proof of Theorem~\ref{thm:equiv}, where $f=w^{-1/2}p$ and $g=w^{1/2}p$ with $p=w^{1/2}h$.
+
+By Theorem~\ref{thm:weights}(a), the woven system generated by $\varphi=w_1^{1/2}$ and $\psi=w_1^{-1/2}$ is not wovenly complete, although $\varphi$ and $\psi$ are positive square-integrable functions with $\varphi\bar\psi\equiv1$. Thus the assumption $\varphi,\psi\in L^\infty$ in the sufficient condition for woven completeness of \cite[Proposition~3.4]{PRY} ($\varphi\bar\psi>0$ a.e.) cannot be replaced by $\varphi,\psi\in L^2$. In particular, Theorem~\ref{thm:weights}(a) contradicts \cite[Remark~3.8]{PRY}, which asserts that for nonzero $\varphi,\psi\in L^2$ with $\varphi\bar\psi>0$ the functions $p\varphi$ and $p\psi$ never have disjoint spectra when $p\in L^2\setminus\{0\}$: if $h$ is as in the proof of Theorem~\ref{thm:equiv} for $w=w_1$ and $A=\As$, then $p=w_1^{1/2}h\in L^2\setminus\{0\}$, and $p\psi=h$ and $p\varphi=w_1h$ have spectra in $\As$ and in $\Z\setminus\As$, respectively.
 \end{remark}
 
 \section{Eventually periodic spectra}\label{sec:periodic}
@@ -567,7 +577,7 @@ Let $A$ be eventually $N$-periodic with end patterns $R_\pm$.
 \end{corollary}
 
 \begin{proof}
-(a) Here $s-r$ has order $2$ in $\Z/N\Z$, so $C=\{r,s\}$ and Theorem~\ref{thm:coset} applies. (b) If the patterns are not nested, there are a plus-only class and a minus-only class, and they are $0$ and $1$; apply (a). The converse is Theorem~\ref{thm:nested}. (c) Let $r$ be plus-only and $s$ minus-only, and let $t$ be the third class. Then $d=1$ and $C=\Z/3\Z$, so Theorem~\ref{thm:coset} applies if $t$ is of type neither or both. Otherwise $t$ is plus-only or minus-only, and $(R_+,R_-)$ is $(\{r,t\},\{s\})$ or $(\{r\},\{s,t\})$. If $R_+=\{\rho\}$ is a single class, translation by $-\rho$ gives the end patterns $(\{0\},\{1,2\})$ of $\AIII$; if $R_-$ is a single class, pass to the complement first.
+(a) Here $s-r$ has order $2$ in $\Z/N\Z$, so $C=\{r,s\}$ and Theorem~\ref{thm:coset} applies. (b) If the patterns are not nested, there are a plus-only class and a minus-only class, and they are $0$ and $1$; apply (a). The converse is Theorem~\ref{thm:nested}. (c) Let $r$ be plus-only and $s$ minus-only, and let $\ell$ be the third class. Then $d=1$ and $C=\Z/3\Z$, so Theorem~\ref{thm:coset} applies if $\ell$ is of type neither or both. Otherwise $\ell$ is plus-only or minus-only, and $(R_+,R_-)$ is $(\{r,\ell\},\{s\})$ or $(\{r\},\{s,\ell\})$. If $R_+=\{\rho\}$ is a single class, translation by $-\rho$ gives the end patterns $(\{0\},\{1,2\})$ of $\AIII$; if $R_-$ is a single class, pass to the complement first.
 \end{proof}
 
 Theorem~\ref{thm:D} follows from Theorem~\ref{thm:nested} and Corollaries~\ref{cor:nested} and~\ref{cor:N23}.
@@ -620,6 +630,12 @@ Y.~Katznelson, \emph{An introduction to harmonic analysis}, 3rd ed., Cambridge M
 \bibitem[Kaz]{Kaz}
 K.~S. Kazarian, \emph{Summability of generalized Fourier series and Dirichlet's problem in $L^p(d\mu)$ and weighted $H^p$-spaces $(p>1)$}, Anal. Math. \textbf{13} (1987), no.~3, 173--197.
 
+\bibitem[Ko]{Ko}
+A.~N. Kolmogorov, \emph{Stationary sequences in Hilbert's space}, Bull. Moskov. Gos. Univ. Mat. \textbf{2} (1941), no.~6, 1--40 (Russian).
+
+\bibitem[LL]{LL}
+M.~S. Lambrou and W.~E. Longstaff, \emph{Some counterexamples concerning strong M-bases of Banach spaces}, J. Approx. Theory \textbf{79} (1994), no.~2, 243--259.
+
 \bibitem[Ma]{Ma}
 A.~S. Markus, \emph{The problem of spectral synthesis for operators with point spectrum}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{34} (1970), 662--688 (Russian); English transl., Math. USSR-Izv. \textbf{4} (1970), 670--696.
 
@@ -630,10 +646,10 @@ F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, Unive
 N.~Nikolski, \emph{Hardy spaces}, Cambridge Studies in Advanced Mathematics, vol.~179, Cambridge, 2019 (translated from the French).
 
 \bibitem[PRY]{PRY}
-R.~Pai, I.~Rocha, and P.-T. Yu, \emph{Woven weighted exponentials}, preprint, arXiv:2608.14393 (2026).
+R.~Pai, I.~Rocha, and P.-T. Yu, \emph{Woven weighted exponentials}, preprint, arXiv:2608.14393v1 (2026).
 
 \bibitem[Se]{Se}
-A.~V. Semenov, \emph{Hereditary completeness for systems of exponentials in weighted $L^2$-spaces}, preprint, arXiv:2503.18131 (2025).
+A.~V. Semenov, \emph{Hereditary completeness for systems of exponentials in weighted $L^2$-spaces}, preprint, 2025, revised 2026, arXiv:2503.18131v4.
 
 \end{thebibliography}
 

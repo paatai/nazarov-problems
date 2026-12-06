@@ -954,7 +954,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal)'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N071
@@ -969,7 +969,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES (cumulant bounds give normality for C^α test functions with R^ασ → ∞; every Lipschitz h is normal)'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-normality
 - id: N072

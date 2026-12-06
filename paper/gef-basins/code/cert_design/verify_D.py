@@ -12,7 +12,7 @@ floating-point versions of the exact geometric checks G0-G7 made in ../cert_main
  (L)  U_x < 0 on the wall {dx} x [-(ys+dy), ys+dy].
  (W)  W+ (polyline P0 -> ... , P0 = dx + i(ys+dy)) : <-grad U, n> > 0, n = right normal;
       W- = conj(W+) : <-grad U, n> > 0, n = left normal.
- (Z)  D = closed disk |z - z0| <= rz, z0 = sqrt(41/20) (float):  radial component of -grad U < 0 on the circle;
+ (Z)  D = closed disk |z - Z0| <= RZ, Z0 = 1.43178, RZ = 0.15:  radial component of -grad U < 0 on the circle;
       |f'| > |z| |f| on D;  |g| > EPSR on the circle.
  (T)  grad U != 0 on every cell of a cover of T \\ int D, T = region bounded by L, W+, circle, W-.
 Usage: python3 verify_D.py --load   (certifies the stored wall ../walls/wall_D.txt)

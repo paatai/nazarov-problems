@@ -18,4 +18,15 @@ not normal), Besov B^α_{∞,∞} (false; oscillating bumps + line singularity).
   needs NS's power margin).
 
 ## Blind reconstruction (level 1)
-- Pending (`blind_reconstruction.md`).
+- Agent: fresh subagent, 2026-12-06 02:58 PT. File: `blind_reconstruction.md`.
+- Cumulant bound |κ_k| ≤ C_k[h]_α^{k−2}R^{−α(k−2)}σ² proved blind by a different mechanism (cumulant measure of the zero process, charge and
+  dipole sum rules from Gaussian decay of log-potential cumulants, second-order Taylor remainders). Q2 VALID (method of moments). Q1 VALID
+  (both proofs need a separate argument when Δh ∈ L², where Rσ stays bounded). L^p VALID (bounded h: σ → ∞ suffices; 2 < p < ∞ blind under
+  σR^{−2/p} → ∞; the sharper liminf R^{−2/p}σ > 0 via Janson and the weak-L^p sharpness example verified only after reading). Not
+  assessed: the weighted Kac–Rice step / Ursell decay (M1, M5–M6) of the constructor's route, and the Besov counterexample (Theorem Z).
+- Verdict: **VALID** (cumulant bound, Q2, Q1, L^p).
+
+## Conclusion (so far)
+Verified (hostile VALID + blind VALID), 2026-12-06 04:35 PT: Theorem C (cumulant bound), Q2 YES (R^ασ → ∞ ⇒ normality for h ∈ C^α_0,
+0 < α ≤ 1), Q1 YES (every compactly supported Lipschitz h ≢ 0 gives asymptotic normality), normality for bounded h with σ → ∞ and for
+h ∈ L^p (2 < p < ∞) under σR^{−2/p} → ∞. Pending blind reconstruction: weak-L^p sharpness example and the Besov counterexample.

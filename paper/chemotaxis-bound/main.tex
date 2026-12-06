@@ -1,0 +1,642 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On gamma-uniform L-infinity bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\rad}{\mathrm{rad}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\newenvironment{kquote}{\begin{quote}\small}{\end{quote}}
+\raggedbottom
+
+\begin{document}
+
+\title[$\gamma$-uniform $L^\infty$ bounds for a chemotaxis Fokker--Planck flow]{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 35K15, 35Q92; Secondary 60J60, 92C17}
+\keywords{Chemotaxis, Fokker--Planck equation, flat-top potential, $L^1\to L^\infty$ bounds, hitting times, reaction half-time}
+
+\begin{abstract}
+Kiselev, Nazarov, Ryzhik and Yao studied chemotaxis-enhanced reactions through the planar Fokker--Planck flow $\partial_t\rho=\Delta\rho-\nabla\cdot(\rho\nabla H)$, where $H$ is an explicit potential of strength $\gamma$ whose ground state $e^H$ is constant on the disk $|x|<1/\sqrt2$. They proved $\|\rho(t)\|_\infty\le C\gamma\|\rho_0\|_1$ for $t\ge1$, and remarked that because of the flat top the bound should hold without the factor $\gamma$. We show that it does not. For $\gamma\ge10^8$ and $1\le T\le10^{-4}\gamma^{1/2}$ there are bounded, compactly supported probability densities $\rho_0$ with $\|\rho(T)\|_\infty\ge4.5\cdot10^{-4}\,\gamma^{1/2}/T$, and radial ones with $\|\rho(T)\|_\infty\ge4.9\cdot10^{-3}\,\gamma^{1/4}/T^{1/2}$. The cause is a nearly synchronous arrival of mass at the edge of the flat top. Consequently an $L^1\to L^\infty$ bound independent of $\gamma$ can hold only from times of order $\gamma^{1/2}$ on, although at a fixed distance inside the flat top a $\gamma$-free bound holds for $t\ge1$ by a standard interior estimate. For radial data we also prove the lower bound $\tau_C\gtrsim L^2/\gamma$ for the chemotactic half-time, which matches their upper bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ in a nonempty range of parameters. Two independent numerical solvers indicate growth like $\gamma^{1/2}$, up to a slowly varying factor, for general data and like $\gamma^{1/4}$ for radial data; we state the corresponding conjectures and open problems.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Chemotaxis-enhanced reactions}
+Kiselev, Nazarov, Ryzhik and Yao~\cite{KNRY} study how chemotaxis can speed up reactions in which one species is attracted by a chemical secreted by the other, as in broadcast spawning; earlier work in this direction includes~\cite{KR1,KR2}. After a normalization their model is the system \cite[(1.4)]{KNRY}
+\begin{equation}\label{eq:system}
+\partial_t\rho_1-\Delta\rho_1+\chi\nabla\cdot\big(\rho_1\nabla(-\Delta)^{-1}\rho_2\big)=-\epsilon\rho_1\rho_2,\qquad\partial_t\rho_2=-\epsilon\rho_1\rho_2
+\end{equation}
+in $\R^2$, where $(-\Delta)^{-1}$ is convolution with $-(2\pi)^{-1}\log|x|$. The initial data are $\rho_2(\cdot,0)=\theta\eta$, where $\theta>0$ and $\eta\in C_0^\infty(\R^2)$ is radial, close to $\chi_{B_1}$ in $L^1$, and satisfies $0\le\chi_{B_1}\le\eta\le1$; and a smooth, rapidly decaying $\rho_1(\cdot,0)\ge0$, located at distance $\sim L$ from the origin in the sense of \cite[(1.5)]{KNRY}:
+\[
+\int_{|x|\le L}\rho_1(x,0)\,dx\ge M_0,\qquad\int_{|x|\le1}\rho_1(x,0)\,dx\ll M_0 .
+\]
+The strength of chemotaxis is $\gamma:=\theta\chi$. Quotations from~\cite{KNRY} below are verbatim from its arXiv version (arXiv:\allowbreak2004.06441v1); they keep the numbering of~\cite{KNRY}, and page numbers refer to that version. The reaction time is defined in~\cite[p.~5]{KNRY}:
+\begin{kquote}
+More precisely, we will say that half-time $\tau_C$ is the time by which the mass of $\rho_2$ decreases by the amount~$\pi\theta/2$.
+\end{kquote}
+We formalize this as
+\begin{equation}\label{eq:tauC}
+\tau_C:=\inf\big\{t\ge0:\ \|\rho_2(\cdot,0)\|_1-\|\rho_2(\cdot,t)\|_1\ge\pi\theta/2\big\}\qquad(\inf\emptyset:=+\infty).
+\end{equation}
+The main nonlinear result of~\cite{KNRY} is the following \cite[Theorem~1.1, p.~5]{KNRY}.
+\begin{kquote}
+\textbf{Theorem 1.1.} \itshape Assume that the initial conditions $\rho_1(\cdot,0)$ and $\rho_2(\cdot,0)$ are as above and, in addition, radially symmetric. Let $\frac{\chi\gamma}{\epsilon}\ge c>0.$ There exists $B>0$ sufficiently large that depends only on $c$, so that if
+\begin{equation*}\tag*{(1.6)}
+\frac{M_0\epsilon}{\gamma},\gamma,\frac{M_0}{\theta}\ge B,
+\end{equation*}
+then the half-time for the solution of the system (1.4) satisfies
+\begin{equation*}\tag*{(1.7)}
+\tau_C\lesssim\frac{L^2}{\gamma}+\log\gamma.
+\end{equation*}
+On the other hand, if $\chi=0$ and $\rho_1(x,0)$ is supported in $\{|x|\ge L/2\}$, then the pure reaction-diffusion half-time satisfies $\tau_D\gtrsim L^2/\log(\epsilon M_0).$
+\end{kquote}
+Here, as stated in~\cite[p.~5]{KNRY}, ``The notation $\lesssim,\gtrsim$ and $\sim$ means, as usual, bounds with universal constants independent of the key parameters of the problem.'' The theorem is followed by \cite[p.~5]{KNRY}:
+\begin{kquote}
+We believe that, possibly up to a logarithmic in $\gamma$ correction, the result of Theorem~1.1 is sharp. It provides an indication that the presence of chemotaxis can significantly improve reaction rates if $\gamma\gg\log(M_0\epsilon)$. In particular, in the framework of (1.4), one can expect chemotaxis to provide significant improvement only if $\gamma$ is sufficiently large.
+\end{kquote}
+
+\subsection{The Fokker--Planck flow with the flat-top potential}
+Theorem~1.1 is proved by comparing $\rho_1$ with solutions of a linear Fokker--Planck equation whose potential is generated by $g:=\theta(\chi_{B_1}-\chi_{B_{1/\sqrt2}})$, the least concentrated admissible part of $\rho_2$ \cite[(4.10) and Proposition~4.3]{KNRY}. With $r=|x|$, the potential is \cite[(4.11), p.~16]{KNRY}
+\begin{kquote}
+\begin{equation*}\tag*{(4.11)}
+H(x):=\chi(-\Delta)^{-1}g=\begin{cases}(\gamma/8)(1-\log2)&\text{for }0\le r<1/\sqrt2,\\(\gamma/4)(\log r+1-r^2)&\text{for }1/\sqrt2\le r<1,\\-(\gamma/4)\log r&\text{for }r\ge1,\end{cases}
+\end{equation*}
+\end{kquote}
+and the flow is \cite[(5.1), p.~17]{KNRY}
+\begin{kquote}
+\begin{equation*}\tag*{(5.1)}
+\partial_t\rho-\Delta\rho+\nabla\cdot(\rho\nabla H)=0\quad\text{in }\R^2\times[0,+\infty).
+\end{equation*}
+\end{kquote}
+Its ground state is \cite[(5.2), p.~18]{KNRY}
+\begin{kquote}
+\begin{equation*}\tag*{(5.2)}
+e^{H(x)}=\begin{cases}(e/2)^{\gamma/8},&|x|<1/\sqrt2,\\e^{\gamma/4}|x|^{\gamma/4}e^{-\gamma|x|^2/4},&1/\sqrt2\le|x|\le1,\\|x|^{-\gamma/4},&|x|\ge1,\end{cases}
+\end{equation*}
+\end{kquote}
+and $f:=\rho e^{-H}$ solves the dual equation \cite[(5.3)]{KNRY} $\partial_tf-\Delta f-\nabla H\cdot\nabla f=0$. We write $\rho_0:=\rho(\cdot,0)$ and $f_0:=f(\cdot,0)$, so that $\|f(\cdot,t)e^H\|_\infty=\|\rho(\cdot,t)\|_\infty$ and $\|f_0e^H\|_1=\|\rho_0\|_1$.\footnote{The introduction of~\cite{KNRY} states that $H(x)\approx-(\gamma\pi/2)\log|x|$ for $|x|\gg1$ (p.~6). The exact formula (4.11), used in~\cite[Sections~5--6]{KNRY} and here, gives $H(x)=-(\gamma/4)\log|x|$ for $|x|\ge1$, in agreement with~\cite[(4.2)]{KNRY} and $\|g\|_1=\pi\theta/2$.} Thus $e^H$ is constant on the disk $B_{r_1}$, where, as in~\cite[(5.8)]{KNRY},
+\[
+r_1:=1/\sqrt2 .
+\]
+We call the circle $\{|x|=r_1\}$ the \emph{rim} of the flat top.
+
+\subsection{The question}
+Since $\Delta H=-\gamma$ on the annulus $r_1<|x|<1$ and $\Delta H=0$ elsewhere, the $L^1\to L^\infty$ estimate \cite[Theorem~3.1, p.~11]{KNRY}, whose proof follows~\cite[Theorem~5]{CL}, applies to (5.1). It concerns the equation $\rho_t-\Delta\rho+\nabla\cdot(\rho\nabla\Phi(x,t))=-h(x,t)\rho$ \cite[(3.1)]{KNRY}:
+\begin{kquote}
+\textbf{Theorem 3.1.} \itshape Let the initial condition $\rho_0$ for (3.1) satisfy $\rho_0\in L^1(\R^d)\cap L^\infty(\R^d).$ Assume that $h\in L^\infty(\R^d\times[0,\infty))$ is non-negative, and $\Phi$ is $H^2_{loc}$ in space for all time and $\nabla\Phi\in L^\infty(L^\infty(\R^d);[0,\infty)).$ If there exists $\gamma>0$ such that $\Delta\Phi(\cdot,t)\ge-\gamma$ for all $t\ge0$, then
+\begin{equation*}\tag*{(3.2)}
+\|\rho(\cdot,t)\|_\infty\le C(d)\max\left\{t^{-d/2},\gamma^{d/2}\right\}\|\rho_0\|_1,\quad\text{for all }t\ge0.
+\end{equation*}
+\end{kquote}
+With $d=2$, $\Phi=H$ and $h=0$ this gives
+\begin{equation}\label{eq:CL}
+\|\rho(\cdot,t)\|_\infty\le C\max\{t^{-1},\gamma\}\|\rho_0\|_1,\qquad\text{in particular}\qquad\|\rho(\cdot,t)\|_\infty\le C\gamma\|\rho_0\|_1\quad(t\ge1).
+\end{equation}
+This bound enters the analysis of convergence to equilibrium in~\cite[Section~6]{KNRY}. There one controls $Z(t):=\int_{\R^2}(f-\bar f)^2e^H\,dx$, where $\bar f:=\int f_0e^H\,dx\big/\!\int e^H\,dx$ \cite[(5.4)]{KNRY}, until it reaches $Z^\sigma:=\sigma e^{-H(0)}\|f_0e^H\|_1^2$ \cite[(6.14)]{KNRY}. The result is \cite[Theorem~6.2, p.~31]{KNRY}:
+\begin{kquote}
+\textbf{Theorem 6.2.} \itshape Let $f(x,t)$ be the solution to (5.3) with initial condition $f_0\in L^\infty(\R^2)\cap L^2(e^H)$, and let $Z(t)$ and $Z^\sigma$ be given as in (5.4) and (6.14) respectively. Let $t_1:=C(1+\log\sigma^{-1}+\log\gamma),$ where $C$ is a sufficiently large universal constant. Then for all $t\ge t_1$, we have
+\begin{equation*}\tag*{(6.15)}
+Z(t)\le\max\left\{Z^\sigma,(c\gamma(t-t_1))^{-\frac{\gamma-8}{8}}\|f_0\|_\infty^2\right\}.
+\end{equation*}
+\end{kquote}
+The term $\log\gamma$ in $t_1$ comes from~\eqref{eq:CL} via the bound \cite[(6.8), p.~30]{KNRY}
+\begin{kquote}
+\begin{equation*}\tag*{(6.8)}
+I_1(t)=\int_{B_{r_1}}|f-\tilde f(r_1)|^2e^H\,dx\le C\gamma^2\|f_0e^H\|_1^2e^{-H(0)}=:Q_1\quad\text{for all }t\ge1,
+\end{equation*}
+\end{kquote}
+where $\tilde f(r)$ is the average of $f$ over the circle $\{|x|=r\}$, and the step $t_{13}=c^{-1}\log(Q_1/Z^\sigma)\le c^{-1}\log(\gamma^2/\sigma)$ in the proof of Theorem~6.2. The authors then write \cite[Remark~6.3, pp.~32--33]{KNRY}:
+\begin{kquote}
+\textbf{Remark 6.3.} The appearance of $\log\gamma$ in the definition of $t_1$ is likely not optimal. In fact, as far as pure transport of the density goes (without estimate on the rate of convergence to equilibrium), in Section~7 we outline a different method that yields a bound on transport without extra delay terms. In the context of convergence to equilibrium estimates, this extra correction comes from the $\gamma^2$ factor in $Z_1$ and $Z_2$, which is due to the $\gamma$ factor in our $L^\infty$ estimate of $\rho$ in Theorem~3.1
+\[
+\|\rho(\cdot,t)\|_\infty\le C\gamma\|\rho_0\|_1\ \text{ for all } t\ge1.
+\]
+Such a bound would be optimal if we had $H=(-\Delta)^{-1}\chi_{B(0,1)}$, and our argument can also be adapted to this case. But for the weight $e^H$ in (5.2), the top is flat and $\|e^H\|_1\sim\|e^H\|_\infty$, which suggests that there should not be a $\gamma$ factor, and we should have
+\[
+\|f(\cdot,t)e^H\|_{L^\infty}\le C\|f_0e^H\|_1\ \text{ for } t\ge1.
+\]
+We can not show this and settle here for the $\log\gamma$ correction that in most situations is not very significant.
+\end{kquote}
+The quantities $Z_1,Z_2$ in the remark are the constants $Q_1,Q_2$ of~\cite[(6.8)--(6.9)]{KNRY}. The remark thus raises the following question.
+\begin{itemize}
+\item[\textbf{(Q)}] Is there an absolute constant $C$ such that, for all sufficiently large $\gamma$, every solution of (5.1) with $0\le\rho_0\in L^1\cap L^\infty(\R^2)$ satisfies $\|\rho(\cdot,t)\|_\infty\le C\|\rho_0\|_1$ for all $t\ge1$?
+\end{itemize}
+
+\subsection{Results}
+Let $P_t$ be the solution operator of (5.1) (Lemma~\ref{lem:rep}), and put
+\[
+\|P_t\|_{1\to\infty}:=\sup\big\{\|P_t\rho_0\|_\infty:\ 0\le\rho_0\in L^1\cap L^\infty(\R^2),\ \|\rho_0\|_1=1\big\};
+\]
+let $\|P_t\|_{1\to\infty}^\rad$ denote the same supremum over radial $\rho_0$. By~\eqref{eq:CL}, $\sup_{t\ge1}\|P_t\|_{1\to\infty}\le C\gamma$. At equilibrium the bound in (Q) does hold: the stationary probability density $e^H/\|e^H\|_1$ is at most $1/|B_{r_1}|=2/\pi$.
+
+\begin{mainthm}\label{thm:A}
+Let $\gamma\ge10^8$ and $1\le T\le10^{-4}\gamma^{1/2}$, and put
+\[
+R_0:=\Big(1+\big(\tfrac\gamma2-4\big)\big(T-6T\gamma^{-1/2}\big)\Big)^{1/2}.
+\]
+There is $\delta=\delta(\gamma,T)>0$ with the following properties.
+\begin{enumerate}
+\item[(i)] Every probability density $\rho_0$ vanishing outside the disk $B_\delta((R_0,0))$ satisfies
+\[
+\|P_T\rho_0\|_\infty\ge4.5\cdot10^{-4}\,\gamma^{1/2}\,T^{-1}.
+\]
+\item[(ii)] Every probability density $\rho_0$ vanishing outside the annulus $\{x:\,\big||x|-R_0\big|<\delta\}$, in particular every radial one, satisfies
+\[
+\|P_T\rho_0\|_\infty\ge4.9\cdot10^{-3}\,\gamma^{1/4}\,T^{-1/2}.
+\]
+\end{enumerate}
+\end{mainthm}
+Here $R_0^2\approx\gamma T/2$, and the data reach the unit circle at time $T-6T\gamma^{-1/2}$ on average (Lemma~\ref{lem:arrival}).
+
+\begin{maincor}\label{cor:B}
+Let $\gamma\ge10^8$.
+\begin{enumerate}
+\item[(a)] For all $t\in[1,10^{-4}\gamma^{1/2}]$,
+\[
+\|P_t\|_{1\to\infty}\ge4.5\cdot10^{-4}\,\gamma^{1/2}\,t^{-1}\qquad\text{and}\qquad\|P_t\|^\rad_{1\to\infty}\ge4.9\cdot10^{-3}\,\gamma^{1/4}\,t^{-1/2}.
+\]
+In particular the answer to (Q) is negative, even for radial data: for every $C>0$, the bound in (Q) fails at $t=1$ for some data as soon as $\gamma>\max\{10^8,4.94\cdot10^6C^2\}$, and for some radial data as soon as $\gamma>\max\{10^8,1.74\cdot10^9C^4\}$.
+\item[(b)] Let $K>0$ and $t_0>0$, and suppose that $\|P_t\|_{1\to\infty}\le K$ for all $t\ge t_0$. If $t_0\ge1$ or $\gamma>(K/(4.5\cdot10^{-4}))^2$, then
+\[
+t_0\ge\min\big\{10^{-4},\,4.5\cdot10^{-4}K^{-1}\big\}\,\gamma^{1/2}.
+\]
+Likewise, if $\|P_t\|^\rad_{1\to\infty}\le K$ for all $t\ge t_0$, and $t_0\ge1$ or $\gamma>(K/(4.9\cdot10^{-3}))^4$, then $t_0\ge\min\{10^{-4},(4.9\cdot10^{-3}/K)^2\}\,\gamma^{1/2}$.
+\end{enumerate}
+\end{maincor}
+
+Thus $\gamma^{1/2}\lesssim\sup_{t\ge1}\|P_t\|_{1\to\infty}\lesssim\gamma$ and $\gamma^{1/4}\lesssim\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\lesssim\gamma$, and by (b) an $L^1\to L^\infty$ bound uniform in $\gamma$ can only hold from times of order $\gamma^{1/2}$ on. The alternative hypothesis in (b) cannot simply be dropped: by~\eqref{eq:CL}, $t_0=\gamma^{-1}$ is admissible with $K=C\gamma$. Section~\ref{sec:numerics} gives numerical evidence that the true orders are $\gamma^{1/2}\log\gamma$ and $\gamma^{1/4}$ (Conjecture~\ref{conj:rates}). Theorem~\ref{thm:A} is consistent with Theorem~6.2 (Remark~\ref{rem:consistent}), but it shows that the route proposed in Remark~6.3 cannot remove $\log\gamma$ from $t_1$ (Remark~\ref{rem:route}).
+
+The flat top does matter away from the rim: inside $B_{r_1}$ the flow is the heat flow, and a standard interior estimate gives a $\gamma$-free bound at a fixed depth.
+
+\begin{mainprop}\label{prop:C}
+Let $\gamma>0$, $0\le\rho_0\in L^1(\R^2)$, $\rho(\cdot,t):=P_t\rho_0$ and $0<\delta\le r_1$. Then
+\[
+\rho(x,t)\le40\,\delta^{-2}\,\|\rho_0\|_1\qquad\text{for all }|x|\le r_1-\delta\text{ and }t\ge\delta^2 .
+\]
+\end{mainprop}
+
+In the proof of Theorem~\ref{thm:A} the mass is captured within distance $7(12T)^{1/2}\gamma^{-1/4}$ inside and $(12T)^{1/2}\gamma^{-1/4}$ outside the rim, so the failure of (Q) is a boundary-layer effect at the rim. We do not prove that the supremum of $\rho(x,t)$ over $t\ge1$ and $|x|<r_1$ is unbounded in $\gamma$; numerically, however, the supremum of $\rho(\cdot,t)$ over the open disk $B_{r_1}$ agrees with its global supremum to within $0.1\%$ (Table~\ref{tab:plateau}).
+
+Our second topic is the sharpness of (1.7). Write $\log^+s:=\max\{\log s,0\}$.
+
+\begin{mainthm}\label{thm:D}
+Let $\rho_2(\cdot,0)=\theta\eta$ with $\eta\in C_0^\infty(\R^2)$ radial, $\chi_{B_1}\le\eta\le1$ and $\supp\eta\subset B_2$, and put $\omega:=\|\eta\|_1/\pi\in[1,4]$. Let $\rho_1(\cdot,0)\in L^1\cap H^2(\R^2)$ be nonnegative and radial, with $\|\rho_1(\cdot,0)\|_1=M_0$ and $\rho_1(\cdot,0)=0$ on $B_{L/2}$, where $L\ge8$. Let $\gamma=\theta\chi\ge1$ and $\epsilon>0$. Then the solution of~\eqref{eq:system} satisfies:
+\begin{enumerate}
+\item[(i)] if $\epsilon M_0L^2<4\pi(\omega+4)\gamma e^{\gamma/8}$, then $\tau_C>\dfrac{L^2}{16(\omega+4)\gamma}$;
+\item[(ii)] in general, $\tau_C>\dfrac{L^2}{16(\omega+4)\Lambda}$, where $\Lambda:=\max\{\gamma,8\log^+(\epsilon M_0L^2)\}$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{maincor}\label{cor:E}
+Let $c>0$, and let $B=B(c)$ and $C_1=C_1(c)$ be the constants of \cite[Theorem~1.1]{KNRY}, $C_1$ being the implicit constant in (1.7). Assume the hypotheses of Theorem~1.1, including $\chi\gamma/\epsilon\ge c$ and (1.6), and in addition that $\supp\eta\subset B_{1.04}$, $\supp\rho_1(\cdot,0)\subset\{L/2\le|x|\le L\}$, $\|\rho_1(\cdot,0)\|_1=M_0$, and
+\begin{equation}\label{eq:regime}
+\max\{64,\gamma\log\gamma\}\le L^2,\qquad\epsilon M_0L^2<20\pi\gamma e^{\gamma/8}.
+\end{equation}
+Then
+\[
+\frac{L^2}{82\gamma}<\tau_C\le2C_1\frac{L^2}{\gamma}.
+\]
+This regime is nonempty for all large $\gamma$: take $c=1$, $\theta=1$, $\chi=\gamma\ge B(1)$, $\epsilon=1$, $M_0=B(1)\gamma$, and $L$ with $\max\{64,\gamma\log\gamma\}\le L^2<20\pi e^{\gamma/8}/B(1)$; the function $\eta$ may be any admissible one with $\supp\eta\subset B_{1.04}$, and so may be taken arbitrarily close to $\chi_{B_1}$ in $L^1$.
+\end{maincor}
+
+So in this regime $\tau_C\asymp L^2/\gamma$, and the belief quoted above holds there even without the logarithmic correction. Part~(ii) of Theorem~\ref{thm:D} also gives $\tau_C\ge L^2/(1024\log(\epsilon M_0L^2))$ whenever $1\le\gamma\le8\log(\epsilon M_0L^2)$, a counterpart of the bound for $\tau_D$ in Theorem~1.1 and of the second sentence of the belief: chemotaxis cannot reduce $\tau_C$ below the order $L^2/\log(\epsilon M_0L^2)$ unless $\gamma\gtrsim\log(\epsilon M_0L^2)$. Radial symmetry enters the proof of Theorem~\ref{thm:D} only through a drift bound, and a lower bound of the same order holds for non-radial data (Remark~\ref{rem:nonradial}).
+
+\subsection{Mechanism}
+For $|x|\ge1$ the drift is $\nabla H=-\gamma x/(4|x|^2)$, and $|X_t|^2$ for the associated diffusion decreases at the constant rate $\nu=\gamma/2-4$ up to a martingale (Lemma~\ref{lem:arrival}). Mass started on the circle $|x|^2=1+\nu m$ therefore reaches the unit circle at time $m\pm O(m\gamma^{-1/2})$, with an angular spread of order $(\gamma^{-1}\log\gamma)^{1/2}$. In the annulus $r_1<|x|<1$ the inward drift has size of order $\gamma(|x|-r_1)$, so the mass is swept to the rim in a time much shorter than the spread of the arrival times; there it is held by the drift from outside and spreads into the plateau only diffusively (Lemma~\ref{lem:capture}). At time $T$ a fixed fraction of the mass therefore lies in a region of area $O(T\gamma^{-1/2})$ at the rim, or in an annulus of area $O(T^{1/2}\gamma^{-1/4})$ for radial data. The flatness of $e^H$, a property of the equilibrium, does not prevent this transient concentration.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects facts about $H$ and about the diffusion associated with (5.1). Sections~\ref{sec:arrival} and~\ref{sec:capture} contain the two probabilistic estimates, arrival at the unit circle and capture at the rim, and Section~\ref{sec:proofA} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Proposition~\ref{prop:C} is proved in Section~\ref{sec:interior}, and Theorem~\ref{thm:D} and Corollary~\ref{cor:E} in Section~\ref{sec:halftime}. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems. To our knowledge Theorems~\ref{thm:A} and~\ref{thm:D} are new; Proposition~\ref{prop:C} is standard (compare~\cite{Mo}) and is included with an explicit constant.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The potential}
+We write $H(x)=H(r)$ with $r=|x|$, and $H'(r):=\partial_rH$. By (4.11),
+\begin{equation}\label{eq:Hprime}
+H'(r)=0\ \ (0\le r<r_1),\qquad H'(r)=-\frac{\gamma(r^2-r_1^2)}{2r}\ \ (r_1\le r\le1),\qquad H'(r)=-\frac{\gamma}{4r}\ \ (r\ge1).
+\end{equation}
+Thus $\nabla H(x)=H'(|x|)\,x/|x|$ is continuous and $|\nabla H|\le\gamma/4$. Since $|H''|\le\gamma$ and $|H'(r)|/r\le\gamma/4$ wherever $H''$ exists, $\nabla H$ is globally Lipschitz with constant $\gamma$. Moreover $\Delta H=H''+H'/r$ equals $-\gamma$ for $r_1<r<1$ and $0$ for $r<r_1$ and $r>1$. The radial drift
+\begin{equation}\label{eq:b}
+b(r):=H'(r)+\frac1r\qquad(r>0)
+\end{equation}
+satisfies
+\begin{gather}
+b(r)=\frac1r>0\quad(0<r<r_1),\qquad b(r)=\Big(1-\frac\gamma4\Big)\frac1r\quad(r\ge1),\label{eq:b1}\\
+b(r)\le\sqrt2-\frac{1+r_1}{2}\,\gamma\,(r-r_1)\quad(r_1\le r\le1);\label{eq:b2}
+\end{gather}
+for~\eqref{eq:b2} note that $\frac{r^2-r_1^2}{2r}=(r-r_1)\big(\frac12+\frac{r_1}{2r}\big)\ge(r-r_1)\frac{1+r_1}2$ and $\frac1r\le\sqrt2$ there. Finally, $2rH'(r)=-\gamma/2$ for $r\ge1$.
+
+\subsection{Probabilistic representation}
+Let $W$ be a standard planar Brownian motion. For $y\in\R^2$ let $X^y$ solve
+\begin{equation}\label{eq:SDE}
+dX_t=\nabla H(X_t)\,dt+\sqrt2\,dW_t,\qquad X_0=y .
+\end{equation}
+
+\begin{lemma}\label{lem:rep}
+\begin{enumerate}
+\item[(a)] Equation~\eqref{eq:SDE} has a pathwise unique strong solution, and $(X^y)_{y\in\R^2}$ is a strong Markov process.
+\item[(b)] For $0\le\rho_0\in L^1(\R^2)$ and $t>0$, the measure $\mu_t(A):=\int\rho_0(y)\,\P(X^y_t\in A)\,dy$ is absolutely continuous; we write $P_t\rho_0$ for its density, and $P_0\rho_0:=\rho_0$. The family $(\mu_t)_{t\ge0}$ is the unique weakly continuous family of finite nonnegative measures with $\mu_0=\rho_0\,dx$ such that
+\[
+\int\varphi\,d\mu_t-\int\varphi\,\rho_0\,dx=\int_0^t\!\!\int(\Delta\varphi+\nabla H\cdot\nabla\varphi)\,d\mu_s\,ds\qquad(\varphi\in C_c^\infty(\R^2),\ t\ge0).
+\]
+In particular, every nonnegative solution $\rho\in C([0,\infty);L^1(\R^2))$ of (5.1) in the sense of distributions, with $\rho(\cdot,0)=\rho_0$, equals $P_t\rho_0$; and $\|P_t\rho_0\|_1=\|\rho_0\|_1$.
+\item[(c)] For Borel $D\subset\R^2$ with $0<|D|<\infty$,
+\[
+\|P_t\rho_0\|_\infty\ge\frac1{|D|}\int_DP_t\rho_0\,dx=\frac1{|D|}\int\rho_0(y)\,\P(X^y_t\in D)\,dy .
+\]
+\item[(d)] For open $D$ and $t>0$, the function $y\mapsto\P(X^y_t\in D)$ is lower semicontinuous.
+\item[(e)] For every rotation $U$ of $\R^2$, $\P(X^{Uy}_t\in UD)=\P(X^y_t\in D)$.
+\item[(f)] If $y\ne0$, then a.s.\ $X^y_t\ne0$ for all $t\ge0$. Writing $X^y_t=R_te^{i\Theta_t}$ with $\Theta$ continuous and $\Theta_0=\arg y$, there are independent standard Brownian motions $\beta,\beta'$ such that
+\[
+dR_t=b(R_t)\,dt+\sqrt2\,d\beta_t,\qquad d\Theta_t=\sqrt2\,R_t^{-1}\,d\beta'_t,\qquad d(R_t^2)=\big(4+2R_tH'(R_t)\big)\,dt+2\sqrt2\,R_t\,d\beta_t .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds because $\nabla H$ is Lipschitz \cite[Ch.~IX]{RY}. (b) Since $\nabla H$ is bounded, Girsanov's theorem (Novikov's condition holds) shows that the law of $X^y$ on $C([0,t];\R^2)$ is equivalent to that of $y+\sqrt2W$, so $\P(X^y_t\in\cdot)$ and hence $\mu_t$ are absolutely continuous. The identity follows from It\^o's formula for $\varphi(X^y_t)$, integrated against $\rho_0(y)\,dy$, and weak continuity from the continuity of paths. Uniqueness of weakly continuous, finite, nonnegative solutions of the Fokker--Planck--Kolmogorov equation with bounded Lipschitz drift and identity diffusion matrix is classical \cite[Ch.~9]{BKRS}, and a nonnegative distributional solution in $C([0,\infty);L^1)$ is such a solution. (c) is the definition of $\mu_t$. (d) Let $X^y$ and $X^{y'}$ be driven by the same $W$. By Gronwall's inequality, $|X^y_t-X^{y'}_t|\le e^{\gamma t}|y-y'|$. If $y_n\to y$, then $X^{y_n}_t\to X^y_t$ a.s.; as $D$ is open, $\liminf_n\one_D(X^{y_n}_t)\ge\one_D(X^y_t)$, and Fatou's lemma gives $\liminf_n\P(X^{y_n}_t\in D)\ge\P(X^y_t\in D)$. (e) holds because $\nabla H(Ux)=U\nabla H(x)$ and $UW$ is a Brownian motion. (f) While $X$ is in $B_{r_1}$, where $\nabla H=0$, its increments are those of $\sqrt2W$; since planar Brownian motion does not hit points \cite[Ch.~V]{RY}, the strong Markov property at the successive entrance times into $B_{r_1/2}$ shows that $X$ does not hit $0$. Away from $0$ the functions $|x|$, $|x|^2$ and (locally) $\arg x$ are smooth, with $\Delta|x|=1/|x|$, $\Delta|x|^2=4$ and $\Delta\arg x=0$, and $\nabla H$ is radial. It\^o's formula for the generator $\Delta+\nabla H\cdot\nabla$ gives the three equations, with $\beta:=\int|X|^{-1}X\cdot dW$ and $\beta':=\int|X|^{-1}X^\perp\cdot dW$; these are independent standard Brownian motions by L\'evy's characterization.
+\end{proof}
+
+\subsection{Brownian estimates}
+\begin{lemma}\label{lem:BM}
+Let $\beta$ be a standard Brownian motion and $s,x,\mu>0$. Then
+\begin{enumerate}
+\item[(a)] $\P(\beta_s\ge x)\le\frac12e^{-x^2/(2s)}$;
+\item[(b)] $\P\big(\sup_{0\le u\le v\le s}|\beta_v-\beta_u|\ge x\big)\le2e^{-x^2/(8s)}$;
+\item[(c)] $\P\big(\sup_{v\ge0}(\sqrt2\beta_v-\mu v)\ge x\big)=e^{-\mu x}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is the Gaussian tail bound $\P(N\ge z)\le\frac12e^{-z^2/2}$, $z\ge0$. (b) The oscillation is at most $2\sup_{u\le s}|\beta_u|$, and by the reflection principle and (a), $\P(\sup_{u\le s}|\beta_u|\ge x/2)\le2\P(\sup_{u\le s}\beta_u\ge x/2)=4\P(\beta_s\ge x/2)\le2e^{-x^2/(8s)}$. (c) The process $e^{\mu(\sqrt2\beta_v-\mu v)}$ is a martingale and $\sqrt2\beta_v-\mu v\to-\infty$ a.s.; optional stopping at the first passage time at level $x$ gives the claim \cite[Ch.~II, \S3]{RY}.
+\end{proof}
+
+\section{Arrival at the unit circle}\label{sec:arrival}
+
+\begin{lemma}\label{lem:arrival}
+Let $\gamma>16$, $\nu:=\gamma/2-4$, $y\in\R^2$ with $s_0:=|y|^2>1$, and $\tau_1:=\inf\{t\ge0:|X^y_t|\le1\}$. Then $\tau_1<\infty$ a.s., and with $\Theta$ as in Lemma~\textup{\ref{lem:rep}(f)},
+\begin{equation}\label{eq:arrival}
+\E\tau_1=\frac{s_0-1}{\nu},\qquad\Var\tau_1\le\frac{4(s_0^2-1)}{\nu^2(\nu-4)},\qquad\E(\Theta_{\tau_1}-\Theta_0)^2=\frac4\gamma\log s_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Z:=R^2$. On $[0,\tau_1]$ we have $R\ge1$, so Lemma~\ref{lem:rep}(f) and $2rH'(r)=-\gamma/2$ give
+\begin{equation}\label{eq:Z}
+dZ=-\nu\,dt+d\cM,\qquad\cM_t:=2\sqrt2\int_0^tR\,d\beta,\qquad d\langle\cM\rangle=8Z\,dt,
+\end{equation}
+and by It\^o's formula, still on $[0,\tau_1]$,
+\begin{equation}\label{eq:Z2}
+d(Z^2)=(16-\gamma)Z\,dt+2Z\,d\cM,\qquad d\log Z=-\frac\gamma2Z^{-1}\,dt+2\sqrt2\,R^{-1}\,d\beta .
+\end{equation}
+For $N,n\in\mathbb N$ let $S_N:=\inf\{t:R_t\ge N\}$ and $\tau:=\tau_1\wedge S_N\wedge n$. The stochastic integrals stopped at $\tau$ have bounded integrands, so taking expectations in~\eqref{eq:Z} and~\eqref{eq:Z2} and using $Z_\tau\ge1$ we get
+\[
+\nu\,\E\tau=s_0-\E Z_\tau\le s_0-1,\qquad(\gamma-16)\,\E\!\int_0^\tau Z\,dt=s_0^2-\E Z_\tau^2\le s_0^2-1 .
+\]
+Since $S_N\to\infty$ as $N\to\infty$, monotone convergence gives $\E\tau_1\le(s_0-1)/\nu$, so $\tau_1<\infty$ a.s., and $\E\int_0^{\tau_1}Z\,dt\le(s_0^2-1)/(\gamma-16)$. Hence $\cM$ stopped at $\tau_1$ is an $L^2$-bounded martingale, $\E\cM_{\tau_1}=0$ and $\E\cM_{\tau_1}^2=8\,\E\int_0^{\tau_1}Z\,dt$. As $Z_{\tau_1}=1$, \eqref{eq:Z} gives $\nu\tau_1=s_0-1+\cM_{\tau_1}$, which yields the first identity and
+\[
+\Var\tau_1=\frac{\E\cM_{\tau_1}^2}{\nu^2}\le\frac{8(s_0^2-1)}{\nu^2(\gamma-16)}=\frac{4(s_0^2-1)}{\nu^2(\nu-4)} .
+\]
+In~\eqref{eq:Z2} the integrand $2\sqrt2R^{-1}$ is bounded by $2\sqrt2$ on $[0,\tau_1]$ and $\E\tau_1<\infty$, so the martingale term has mean zero at $\tau_1$; since $\log Z_{\tau_1}=0$, we get $\E\int_0^{\tau_1}R^{-2}\,dt=\frac2\gamma\log s_0$. Finally $\Theta_{\tau_1}-\Theta_0=\sqrt2\int_0^{\tau_1}R^{-1}\,d\beta'$, and the It\^o isometry gives $\E(\Theta_{\tau_1}-\Theta_0)^2=2\,\E\int_0^{\tau_1}R^{-2}\,dt=\frac4\gamma\log s_0$.
+\end{proof}
+
+For $|x|\ge1$ the process $|X|^2/2$ is a squared Bessel process of dimension $2-\gamma/4$, so the law of $\tau_1$ can be described explicitly \cite{GJY}; the moments~\eqref{eq:arrival} suffice here.
+
+\section{Capture at the rim}\label{sec:capture}
+
+\begin{lemma}\label{lem:capture}
+Let $\gamma\ge4$, $0<\rho_+\le0.29$, $0<\rho_-<r_1$ and $\alpha>0$, and assume that $\mu:=0.4267\,\gamma\rho_+-\sqrt2>0$. Let $|z|=1$, and let $R,\Theta$ be as in Lemma~\textup{\ref{lem:rep}(f)} for $X=X^z$.
+\begin{enumerate}
+\item[(a)] If $s\ge0.6/\mu$, then $\P(R_s\ge r_1+\rho_+)\le2e^{-1/(16s)}+\frac12e^{-0.0375\mu}+e^{-\mu\rho_+/2}$.
+\item[(b)] For $s>0$, $\P(\min_{[0,s]}R\le r_1-\rho_-)\le2e^{-\rho_-^2/(16s)}$.
+\item[(c)] For $s>0$, $\P\big(|\Theta_s-\Theta_0|\ge\alpha,\ \min_{[0,s]}R>r_1-\rho_-\big)\le\dfrac{2s}{(r_1-\rho_-)^2\alpha^2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $(1+r_1)/4>0.4267$, \eqref{eq:b2} gives $b\le-\mu$ on $[r_1+\rho_+/2,1]$. For $r\in[1,2]$, \eqref{eq:b1} gives $b(r)\le\frac12-\frac\gamma8\le\sqrt2-0.4267\gamma\rho_+$, because $\gamma\ge4$ and $0.4267\rho_+<\frac18$. Hence
+\begin{equation}\label{eq:drift}
+b\le-\mu\ \text{ on }[r_1+\rho_+/2,\,2],\qquad b\le0\ \text{ on }[1,2],\qquad b>0\ \text{ on }(0,r_1).
+\end{equation}
+
+(a) Let $E:=\{R_s\ge r_1+\rho_+\}$; we consider three cases. \emph{(i) $R$ reaches $2$ by time $s$.} Let $u_2\le s$ be the first time with $R=2$, and $g':=\sup\{u\le u_2:R_u\le1\}$. On $(g',u_2]$ we have $R\in(1,2]$, where $b\le0$, so $1=R_{u_2}-R_{g'}\le\sqrt2(\beta_{u_2}-\beta_{g'})$; by Lemma~\ref{lem:BM}(b) this case has probability at most $2e^{-1/(16s)}$. \emph{(ii) $R<2$ and $R>r_1+\rho_+/2$ on $[0,s]$.} Then $R_s\le1-\mu s+\sqrt2\beta_s$ by~\eqref{eq:drift}, so on $E$ we have $\sqrt2\beta_s\ge\mu s-(1-r_1)\ge\mu s-0.293\ge\mu s/2$, as $\mu s\ge0.6$. By Lemma~\ref{lem:BM}(a) this has probability at most $\frac12e^{-\mu^2s/16}\le\frac12e^{-0.0375\mu}$. \emph{(iii) $R<2$ on $[0,s]$, and $R_u\le r_1+\rho_+/2$ for some $u\le s$.} Let $g:=\sup\{u\le s:R_u\le r_1+\rho_+/2\}$. On $E$ we have $g<s$, $R_g=r_1+\rho_+/2$ and $R\in(r_1+\rho_+/2,2)$ on $(g,s]$, so by~\eqref{eq:drift}, $\rho_+/2\le R_s-R_g\le-\mu(s-g)+\sqrt2(\beta_s-\beta_g)$. With the Brownian motion $\widehat\beta_v:=\beta_s-\beta_{s-v}$ ($0\le v\le s$), continued after time $s$ by an independent Brownian motion, this gives $\sup_{v\ge0}(\sqrt2\widehat\beta_v-\mu v)\ge\rho_+/2$, which by Lemma~\ref{lem:BM}(c) has probability at most $e^{-\mu\rho_+/2}$.
+
+(b) Let $u_-\le s$ be the first time with $R=r_1-\rho_-$, and $g'':=\sup\{u\le u_-:R_u\ge r_1\}$. On $(g'',u_-]$ we have $R\in[r_1-\rho_-,r_1)$, where $b>0$, so $-\rho_-=R_{u_-}-R_{g''}>\sqrt2(\beta_{u_-}-\beta_{g''})$. Lemma~\ref{lem:BM}(b) with $x=\rho_-/\sqrt2$ gives the bound.
+
+(c) Let $S:=\inf\{u:R_u\le r_1-\rho_-\}$. Then $\Theta_{s\wedge S}-\Theta_0=\sqrt2\int_0^{s\wedge S}R^{-1}\,d\beta'$ with $R^{-1}\le(r_1-\rho_-)^{-1}$ on $[0,S]$, so $\E(\Theta_{s\wedge S}-\Theta_0)^2\le2s/(r_1-\rho_-)^2$. On $\{\min_{[0,s]}R>r_1-\rho_-\}$ we have $S>s$, and Chebyshev's inequality gives the claim.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A} and Corollary~\ref{cor:B}}\label{sec:proofA}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $\nu:=\gamma/2-4$ and
+\[
+w:=12T\gamma^{-1/2},\qquad\rho_+:=a:=\sqrt w,\qquad\rho_-:=\alpha:=7\sqrt w,\qquad m:=T-w/2,\qquad s_0:=1+\nu m=R_0^2,
+\]
+\[
+\cD:=\big\{x=|x|e^{i\varphi}:\ r_1-\rho_-<|x|<r_1+\rho_+,\ |\varphi|<a+\alpha\big\},\qquad\cD_\rad:=\big\{x:\ r_1-\rho_-<|x|<r_1+\rho_+\big\},
+\]
+with $\varphi\in(-\pi,\pi]$, and $y_0:=(R_0,0)$. Since $\gamma\ge10^8$ and $1\le T\le10^{-4}\gamma^{1/2}$, we have the following numerical facts.
+\begin{enumerate}
+\item[(N1)] $w\le1.2\cdot10^{-3}$ and $\sqrt w\le0.034642$; hence $\rho_+\le0.29$, $\rho_-\le0.2426$, $r_1-\rho_-\ge0.4646$ and $a+\alpha\le0.278<\pi$.
+\item[(N2)] $\gamma\sqrt w=(12T)^{1/2}\gamma^{3/4}\ge3.46\cdot10^6$, so $\mu:=0.4267\gamma\sqrt w-\sqrt2\ge0.4266\gamma\sqrt w\ge1.47\cdot10^6$; and $0.6/\mu\le1.41/(\gamma\sqrt w)\le0.1w$, because $\gamma w^{3/2}=(12T)^{3/2}\gamma^{1/4}\ge4150$.
+\item[(N3)] $\mu\rho_+/2\ge0.2133\gamma w\ge2.5\cdot10^4$, and $1/(16s)\ge57$ for $s\le0.9w$.
+\end{enumerate}
+
+\emph{Step 1: arrival.} Let $|y|=R_0$ and let $\tau_1$ be as in Lemma~\ref{lem:arrival}, so that $\E\tau_1=m$. Since $s_0<1+\nu T$, $\nu T\ge5\cdot10^7-4$ and $\nu-4=\frac\gamma2(1-16/\gamma)$,
+\[
+\Var\tau_1<\frac{4(1+\nu T)^2}{\nu^2(\nu-4)}=\frac{8T^2}{\gamma}\cdot\frac{(1+(\nu T)^{-1})^2}{1-16/\gamma}\le8.000002\,\frac{T^2}{\gamma},
+\]
+and Chebyshev's inequality gives
+\begin{equation}\label{eq:P1}
+\P(|\tau_1-m|>0.4w)\le\frac{8.000002\,T^2\gamma^{-1}}{0.16\cdot144\,T^2\gamma^{-1}}<0.34723 .
+\end{equation}
+If moreover $y=y_0$, so that $\Theta_0=0$, then, as $s_0<\gamma T/2$ and the functions $T\mapsto T^{-1}\log(\gamma T/2)$ on $[1,\infty)$ and $\gamma\mapsto\gamma^{-1/2}\log(\gamma/2)$ on $[10^8,\infty)$ are decreasing,
+\begin{equation}\label{eq:P2}
+\P(|\Theta_{\tau_1}|\ge a)\le\frac{4\log s_0}{\gamma w}<\frac{\log(\gamma T/2)}{3T\gamma^{1/2}}\le\frac{\log(\gamma/2)}{3\gamma^{1/2}}<5.91\cdot10^{-4}.
+\end{equation}
+Let $G:=\{|\tau_1-m|\le0.4w,\ |\Theta_{\tau_1}|<a\}$. Then $\P(G)\ge1-0.34723-0.00060\ge0.6521$, and on $G$ we have $T-\tau_1\in[0.1w,0.9w]$, while $X_{\tau_1}=e^{i\Theta_{\tau_1}}$ lies on the unit circle with $|\arg X_{\tau_1}|<a$.
+
+\emph{Step 2: after arrival.} Let $|z|=1$ with $|\arg z|<a$, and let $s\in[0.1w,0.9w]$. By (N1)--(N2), Lemma~\ref{lem:capture} applies with these $\rho_\pm$, $\alpha$, $\mu$, and $s\ge0.6/\mu$. If $\min_{[0,s]}R>r_1-\rho_-$, $R_s<r_1+\rho_+$ and $|\Theta_s-\Theta_0|<\alpha$, then $X^z_s\in\cD$, because $|\Theta_s|<a+\alpha<\pi$. Hence, by Lemma~\ref{lem:capture} and (N1)--(N3),
+\[
+\P(X^z_s\notin\cD)\le\big(2e^{-57}+\tfrac12e^{-5\cdot10^4}+e^{-2.5\cdot10^4}\big)+2e^{-49w/(16s)}+\frac{2s}{49w\,(r_1-\rho_-)^2}\le10^{-24}+2e^{-49/14.4}+\frac{1.8}{49\cdot0.4646^2},
+\]
+which is at most $0.23675$, since $2e^{-49/14.4}\le0.066563$ and $1.8/(49\cdot0.4646^2)\le0.170186$. In the same way, for every $z$ with $|z|=1$, $\P(X^z_s\notin\cD_\rad)\le10^{-24}+0.066563\le0.06657$.
+
+\emph{Step 3: strong Markov property.} Let $q(s,z):=\P(X^z_s\in\cD)$. By the strong Markov property at $\tau_1$ and Steps~1--2,
+\[
+\P(X^{y_0}_T\in\cD)\ge\E\big[\one_G\,q(T-\tau_1,X_{\tau_1})\big]\ge0.6521\cdot0.76325\ge0.4977 .
+\]
+Similarly, by~\eqref{eq:P1}, for every $y$ with $|y|=R_0$ we have $\P(X^y_T\in\cD_\rad)\ge(1-0.34723)(1-0.06657)\ge0.6093$.
+
+\emph{Step 4: areas.} Since $(r_1+\rho_+)^2-(r_1-\rho_-)^2=8\sqrt w\,(\sqrt2-6\sqrt w)\le8\sqrt2\,\sqrt w$,
+\[
+|\cD|=(a+\alpha)\cdot8\sqrt w\,(\sqrt2-6\sqrt w)\le64\sqrt2\,w\le1086.2\,T\gamma^{-1/2},\qquad|\cD_\rad|\le8\sqrt2\,\pi\sqrt w\le123.13\,T^{1/2}\gamma^{-1/4}.
+\]
+
+\emph{Step 5: conclusion.} By Lemma~\ref{lem:rep}(d), applied to the open sets $\cD$ and $\cD_\rad$, there is $\delta>0$ such that $\P(X^y_T\in\cD)>0.4970$ and $\P(X^y_T\in\cD_\rad)>0.6086$ for $|y-y_0|<\delta$; by Lemma~\ref{lem:rep}(e), the latter holds whenever $\big||y|-R_0\big|<\delta$. If $\rho_0$ is as in (i), Lemma~\ref{lem:rep}(c) gives
+\[
+\|P_T\rho_0\|_\infty\ge\frac{0.4970}{|\cD|}\ge\frac{0.4970}{1086.2}\cdot\frac{\gamma^{1/2}}{T}\ge4.5\cdot10^{-4}\,\frac{\gamma^{1/2}}{T},
+\]
+and if $\rho_0$ is as in (ii), $\|P_T\rho_0\|_\infty\ge0.6086/|\cD_\rad|\ge(0.6086/123.13)\,\gamma^{1/4}T^{-1/2}\ge4.9\cdot10^{-3}\,\gamma^{1/4}T^{-1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:B}]
+(a) Apply Theorem~\ref{thm:A} with $T=t$ to a bounded density, for instance the normalized indicator of $B_\delta(y_0)$, or of the annulus $\{||x|-R_0|<\delta\}$ for the radial bound. If $\gamma>\max\{10^8,4.94\cdot10^6C^2\}$, then $4.5\cdot10^{-4}\gamma^{1/2}>C$, so $\|P_1\|_{1\to\infty}>C$; similarly, $\gamma>\max\{10^8,1.74\cdot10^9C^4\}$ gives $4.9\cdot10^{-3}\gamma^{1/4}>C$. (b) If $t_0<1$, then $\gamma>(K/(4.5\cdot10^{-4}))^2$ by assumption, while (a) at $t=1$ gives $K\ge\|P_1\|_{1\to\infty}\ge4.5\cdot10^{-4}\gamma^{1/2}$, a contradiction. So $t_0\ge1$. If $t_0\le10^{-4}\gamma^{1/2}$, then (a) at $t=t_0$ gives $K\ge4.5\cdot10^{-4}\gamma^{1/2}/t_0$, that is, $t_0\ge4.5\cdot10^{-4}K^{-1}\gamma^{1/2}$. The radial statement is proved in the same way.
+\end{proof}
+
+\begin{remark}[Consistency with Theorem~6.2]\label{rem:consistent}
+Theorem~\ref{thm:A} does not contradict~\cite[Theorem~6.2]{KNRY}. For the data in Theorem~\ref{thm:A}(i) with $\delta\le1/2$, the function $f_0=\rho_0e^{-H}=\rho_0|x|^{\gamma/4}$ is supported where $|x|^2\ge0.4\gamma T$, so $\|f_0\|_\infty^2\ge(0.4\gamma T)^{\gamma/4}\|\rho_0\|_\infty^2$ with $\|\rho_0\|_\infty\ge4/\pi$. Hence, for large $\gamma$, the second term in the maximum in (6.15) exceeds $Z^\sigma\le\sigma\|\rho_0\|_1^2$ for all $t\in(t_1,T]$. What fails is the $\gamma$-free version of~\eqref{eq:CL} suggested in Remark~6.3; the proof of Theorem~6.2 uses~\eqref{eq:CL} only through $Q_1$ and $Q_2$.
+\end{remark}
+
+\begin{remark}[The route of Remark~6.3]\label{rem:route}
+Suppose that $\|\rho(\cdot,t)\|_\infty\le K_*\|\rho_0\|_1$ for all data and all $t\ge1$. On $\overline{B_{r_1}}$ both $f$ and $\tilde f(r_1)$ take values in $[0,K_*\|\rho_0\|_1e^{-H(0)}]$, so $I_1(t)\le\frac\pi2K_*^2\|f_0e^H\|_1^2e^{-H(0)}=:Q_1'$ for $t\ge1$, and the argument of~\cite[Section~6]{KNRY} runs with $Q_1'$ in place of $Q_1$; the corresponding delay is $t_{13}'=c^{-1}\log(Q_1'/Z^\sigma)=c^{-1}\log(\pi K_*^2/(2\sigma))$. By Corollary~\ref{cor:B}(a), every admissible $K_*$ satisfies $K_*\ge4.5\cdot10^{-4}\gamma^{1/2}$ when $\gamma\ge10^8$, hence
+\[
+t_{13}'\ge c^{-1}\big(\log\gamma+\log\sigma^{-1}-15\big).
+\]
+So this route cannot remove $\log\gamma$ from $t_1$; at best it halves its coefficient. Numerically, for the data of Section~\ref{sec:numerics}, even $\max_tI_1(t)/(e^{-H(0)}\|f_0e^H\|_1^2)$ grows at least as fast as $\gamma^{1/2}$ in the tested range (item~(g) there).
+\end{remark}
+
+\section{The interior bound}\label{sec:interior}
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}]
+Fix $x_0$ with $|x_0|\le r_1-\delta$ and $t_0\ge\delta^2$, and let $M:=\|\rho_0\|_1$. By Lemma~\ref{lem:rep}(b), $\rho\ge0$ and $\|\rho(\cdot,t)\|_1=M$ for all $t$. Since $\nabla H=0$ on $B_{r_1}$, $\rho$ is a distributional, hence smooth, solution of the heat equation $\partial_t\rho=\Delta\rho$ in $B_{r_1}\times(0,\infty)$.
+
+Fix a nonincreasing $p\in C^\infty([0,\infty))$ with $p=1$ on $[0,\frac12]$, $p=0$ on $[0.99,\infty)$, $|p'|\le4.2$ and $|p''|\le17.5$; for instance, mollify at scale $0.005$ the $C^{1,1}$ function that equals $1$ on $[0,0.505]$, equals $0$ on $[0.985,\infty)$, and is quadratic on each half of $[0.505,0.985]$. Let $\psi(x):=p(|x-x_0|/\delta)$. Then $\supp\psi\subset B_{r_1}$, $\psi(x_0)=1$, the derivatives of $\psi$ vanish outside the annulus $A:=\{\delta/2\le|x-x_0|\le\delta\}$, and, since $p'(u)=0$ for $u\le\frac12$,
+\[
+|\nabla\psi|\le\frac{4.2}{\delta},\qquad|\Delta\psi|=\delta^{-2}\Big|p''(u)+\frac{p'(u)}{u}\Big|_{u=|x-x_0|/\delta}\le\frac{17.5+8.4}{\delta^2}\le\frac{26}{\delta^2}.
+\]
+Fix also a nondecreasing $\vartheta\in C^\infty(\R)$ with $\vartheta=0$ on $(-\infty,t_0-0.9\delta^2]$ and $\vartheta=1$ on $[t_0-\delta^2/2,\infty)$. The function $v:=\vartheta\psi\rho$ is smooth on $\R^2\times[t_0-0.9\delta^2,t_0]$, compactly supported in space, vanishes at time $t_0-0.9\delta^2$, and satisfies $\partial_tv-\Delta v=\vartheta'\psi\rho-\vartheta(2\nabla\psi\cdot\nabla\rho+\rho\Delta\psi)$. Let $G(z,u):=(4\pi u)^{-1}e^{-|z|^2/(4u)}$ be the heat kernel. Duhamel's formula, followed by an integration by parts in the term containing $\nabla\rho$, gives
+\[
+\rho(x_0,t_0)=v(x_0,t_0)=\iint G\,\vartheta'\psi\rho\,dy\,ds+\iint\vartheta\rho\,\big(2\nabla_yG\cdot\nabla\psi+G\,\Delta\psi\big)\,dy\,ds,
+\]
+where $G=G(x_0-y,t_0-s)$, the variable $s$ ranges over $[t_0-0.9\delta^2,t_0]$, and the second integrand vanishes unless $y\in A$. In the first integral $t_0-s\ge\delta^2/2$ on $\supp\vartheta'$, so $G\le(2\pi\delta^2)^{-1}$; as $\int\vartheta'=1$, the first integral is at most $M/(2\pi\delta^2)$. In the second integral $|x_0-y|\ge\delta/2$, and
+\[
+\sup_{u>0}G(z,u)=\frac{1}{\pi e|z|^2}\le\frac{4}{\pi e\delta^2},\qquad\sup_{u>0}|\nabla_zG(z,u)|=\frac{8}{\pi e^2|z|^3}\le\frac{64}{\pi e^2\delta^3}\qquad(|z|\ge\delta/2).
+\]
+Since $\int_A\rho(y,s)\,dy\le M$ and the time interval has length less than $\delta^2$, the second integral is at most
+\[
+\Big(2\cdot\frac{64}{\pi e^2\delta^3}\cdot\frac{4.2}{\delta}+\frac{4}{\pi e\delta^2}\cdot\frac{26}{\delta^2}\Big)M\delta^2=\Big(\frac{537.6}{\pi e^2}+\frac{104}{\pi e}\Big)\frac M{\delta^2}.
+\]
+Altogether $\rho(x_0,t_0)\le\big(\frac1{2\pi}+\frac{537.6}{\pi e^2}+\frac{104}{\pi e}\big)M\delta^{-2}\le35.6\,M\delta^{-2}$.
+\end{proof}
+
+\section{The half-time}\label{sec:halftime}
+
+Throughout this section $(\rho_1,\rho_2)$ is the global solution of~\eqref{eq:system} given by \cite[Theorem~3.3, p.~12]{KNRY} for nonnegative data in $L^1\cap H^2(\R^2)$; these are the solutions to which \cite[Theorem~1.1]{KNRY} refers. We use the following facts, which are contained in, or immediate from, \cite[Section~3]{KNRY}.
+\begin{enumerate}
+\item[(S1)] $\rho_1,\rho_2\ge0$, $\rho_i\in C([0,\infty);L^1\cap H^2)$, and~\eqref{eq:system} holds in the sense of distributions on $\R^2\times(0,\infty)$.
+\item[(S2)] $\|\rho_1(\cdot,t)\|_1\le\|\rho_1(\cdot,0)\|_1$, and $0\le\rho_2(\cdot,t)\le\rho_2(\cdot,0)$ because $\partial_t\rho_2=-\epsilon\rho_1\rho_2\le0$.
+\item[(S3)] $\Phi:=\chi(-\Delta)^{-1}\rho_2$ satisfies $\sup_{t\ge0}\|\nabla\Phi(\cdot,t)\|_\infty<\infty$, by (S2) and \cite[(3.5)]{KNRY}.
+\item[(S4)] The solution is unique (it is constructed by a contraction argument), hence radial when the data are radial, since~\eqref{eq:system} is rotation invariant.
+\end{enumerate}
+
+\begin{lemma}\label{lem:lyap}
+Assume the hypotheses of Theorem~\ref{thm:D}. Let $\Lambda\ge1$ and $t_\Lambda:=L^2/(16(\omega\gamma+4\Lambda))$. Then for $0\le t\le t_\Lambda$,
+\[
+\int_{B_2}\rho_1(x,t)\,dx\le2M_0e^{-\Lambda/8}\qquad\text{and}\qquad\|\rho_2(\cdot,0)\|_1-\|\rho_2(\cdot,t)\|_1\le2\epsilon\theta M_0\,t\,e^{-\Lambda/8}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Drift.} By (S4), $\rho_2(\cdot,t)$ is radial, and~\cite[(4.2)]{KNRY}, applied to $\Phi(\cdot,t)=(-\Delta)^{-1}(\chi\rho_2(\cdot,t))$, gives
+\begin{equation}\label{eq:radialdrift}
+x\cdot\nabla\Phi(x,t)=-\frac{\chi}{2\pi}\int_{B_{|x|}}\rho_2(y,t)\,dy\ge-\frac{\chi}{2\pi}\|\rho_2(\cdot,0)\|_1=-\frac{\gamma\omega}2 .
+\end{equation}
+
+\emph{Weak form.} By (S1), for $\psi\in C_c^\infty(\R^2\times[0,\infty))$ and $t>0$,
+\begin{equation}\label{eq:weak}
+\int\rho_1(t)\psi(t)\,dx-\int\rho_1(0)\psi(0)\,dx=\int_0^t\!\!\int\rho_1\big(\partial_s\psi+\Delta\psi+\nabla\Phi\cdot\nabla\psi-\epsilon\rho_2\psi\big)\,dx\,ds .
+\end{equation}
+Let $\lambda:=\Lambda/L^2$, $\kappa:=\omega\gamma+4\Lambda$ and $\phi(x,s):=\exp(-\lambda(|x|^2+\kappa s))$. Applying~\eqref{eq:weak} to $\psi_n:=\phi\,\zeta(\cdot/n)$, where $\zeta\in C_c^\infty(\R^2)$ equals $1$ on $B_1$, and letting $n\to\infty$, we obtain~\eqref{eq:weak} for $\psi=\phi$: the terms containing derivatives of $\zeta(\cdot/n)$ are bounded by $Cn^{-1}\rho_1$, because $\phi$, $\nabla\phi$ and $\nabla\Phi$ are bounded on $\R^2\times[0,t]$, the other terms converge by dominated convergence, since $\partial_s\phi$, $\Delta\phi$, $\nabla\phi$ and $\rho_2$ are bounded there, and $\sup_{s\le t}\|\rho_1(s)\|_1<\infty$.
+
+\emph{Lyapunov inequality.} We have $\partial_s\phi=-\lambda\kappa\phi$, $\Delta\phi=(4\lambda^2|x|^2-4\lambda)\phi$ and, by~\eqref{eq:radialdrift}, $\nabla\Phi\cdot\nabla\phi=-2\lambda(x\cdot\nabla\Phi)\phi\le\lambda\gamma\omega\phi$. Hence
+\[
+\partial_s\phi+\Delta\phi+\nabla\Phi\cdot\nabla\phi\le4\lambda\big(\lambda|x|^2-\Lambda\big)\phi .
+\]
+This is $\le0$ for $|x|\le L$. For $|x|>L$ it is at most $4\lambda^2|x|^2e^{-\lambda|x|^2}\le4\lambda\Lambda e^{-\Lambda}=4\Lambda^2L^{-2}e^{-\Lambda}$, since $ue^{-u}$ is decreasing for $u\ge1$ and $\lambda|x|^2>\Lambda\ge1$. Since $\rho_1,\rho_2,\phi\ge0$, \eqref{eq:weak} with $\psi=\phi$, (S2) and $\phi(\cdot,0)\le e^{-\Lambda/4}$ on $\supp\rho_1(\cdot,0)\subset\{|x|\ge L/2\}$ give
+\[
+\int\rho_1(t)\phi(t)\,dx\le M_0e^{-\Lambda/4}+4\Lambda^2L^{-2}e^{-\Lambda}M_0\,t .
+\]
+
+\emph{Conclusion.} For $|x|<2$ and $s\le t_\Lambda$ we have $\lambda(|x|^2+\kappa s)\le\lambda(4+L^2/16)\le\lambda L^2/8=\Lambda/8$, since $L\ge8$. Hence, for $t\le t_\Lambda$,
+\[
+\int_{B_2}\rho_1(t)\,dx\le e^{\Lambda/8}\int\rho_1(t)\phi(t)\,dx\le M_0e^{-\Lambda/8}\big(1+4\Lambda^2L^{-2}t_\Lambda e^{-3\Lambda/4}\big)\le2M_0e^{-\Lambda/8},
+\]
+because $4\Lambda^2L^{-2}t_\Lambda=\Lambda^2/(4\kappa)\le\Lambda/16$ and $\Lambda e^{-3\Lambda/4}\le4/(3e)$. Finally, integrating the second equation of~\eqref{eq:system} over $\R^2\times[0,t]$ and using $0\le\rho_2(\cdot,s)\le\theta\eta\le\theta\one_{B_2}$,
+\[
+\|\rho_2(\cdot,0)\|_1-\|\rho_2(\cdot,t)\|_1=\epsilon\int_0^t\!\!\int\rho_1\rho_2\,dx\,ds\le\epsilon\theta\int_0^t\!\!\int_{B_2}\rho_1\,dx\,ds\le2\epsilon\theta M_0\,t\,e^{-\Lambda/8}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+The consumed mass $t\mapsto\|\rho_2(\cdot,0)\|_1-\|\rho_2(\cdot,t)\|_1$ is continuous and nondecreasing. If it is less than $\pi\theta/2$ on $[0,t_\Lambda]$, then $\tau_C>t_\Lambda$ by~\eqref{eq:tauC}. By Lemma~\ref{lem:lyap} this holds whenever
+\[
+2\epsilon\theta M_0\,t_\Lambda\,e^{-\Lambda/8}=\frac{\epsilon\theta M_0L^2e^{-\Lambda/8}}{8(\omega\gamma+4\Lambda)}<\frac{\pi\theta}2,\quad\text{i.e.}\quad\epsilon M_0L^2<4\pi(\omega\gamma+4\Lambda)e^{\Lambda/8}.
+\]
+(i) Take $\Lambda=\gamma$; then $t_\gamma=L^2/(16(\omega+4)\gamma)$ and the condition is the hypothesis. (ii) Take $\Lambda$ as in the statement, so that $\Lambda\ge\gamma\ge1$. Then $e^{\Lambda/8}\ge\max\{1,\epsilon M_0L^2\}$ and $4\pi(\omega\gamma+4\Lambda)\ge16\pi$, so the condition holds, and $t_\Lambda\ge L^2/(16(\omega+4)\Lambda)$ because $\gamma\le\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:E}]
+The data satisfy the hypotheses of Theorem~\ref{thm:D}: $\rho_1(\cdot,0)$ is smooth with compact support in $\{|x|\ge L/2\}$, $L\ge8$, $\gamma\ge B\ge1$ (we may assume $B\ge1$), and $1\le\omega\le1.04^2=1.0816$. Since $\epsilon M_0L^2<20\pi\gamma e^{\gamma/8}\le4\pi(\omega+4)\gamma e^{\gamma/8}$, Theorem~\ref{thm:D}(i) gives $\tau_C>L^2/(16\cdot5.0816\,\gamma)>L^2/(82\gamma)$. The upper bound is (1.7) together with $\log\gamma\le L^2/\gamma$. For the example, $\chi\gamma/\epsilon=\gamma^2\ge1=c$, $M_0\epsilon/\gamma=B(1)$, $M_0/\theta=B(1)\gamma\ge B(1)$, and $\epsilon M_0L^2=B(1)\gamma L^2<20\pi\gamma e^{\gamma/8}$; the range for $L^2$ is nonempty once $\max\{64,\gamma\log\gamma\}<20\pi e^{\gamma/8}/B(1)$. A radial $\rho_1(\cdot,0)\in C_c^\infty$ supported in $\{L/2\le|x|\le L\}$ with mass $M_0$ satisfies (1.5).
+\end{proof}
+
+\begin{remark}[Non-radial data]\label{rem:nonradial}
+Drop the radial symmetry in Theorem~\ref{thm:D} and assume $\supp\eta\subset B_{R_\eta}$ with $1\le R_\eta\le2$. The solution still exists by \cite[Theorem~3.3]{KNRY}, and~\eqref{eq:radialdrift} is replaced by $x\cdot\nabla\Phi\ge-2R_\eta^2\gamma$. Indeed, $x\cdot\nabla\Phi(x)=-\frac\chi{2\pi}\int\frac{x\cdot(x-y)}{|x-y|^2}\rho_2(y)\,dy$, and $\frac{x\cdot(x-y)}{|x-y|^2}\le\frac{|x|}{|x-y|}$. If $|x|\ge2R_\eta$, then $|x|/|x-y|\le2$ on $\supp\rho_2$, so $x\cdot\nabla\Phi\ge-\frac\chi\pi\|\rho_2\|_1\ge-\gamma\omega\ge-\gamma R_\eta^2$. If $|x|<2R_\eta$, then $\int_{B_{R_\eta}}|x-y|^{-1}dy\le2\pi R_\eta$ gives $x\cdot\nabla\Phi\ge-\frac{\chi}{2\pi}\,2R_\eta\cdot2\pi R_\eta\theta=-2R_\eta^2\gamma$. The rest of the proof is unchanged with $\omega$ replaced by $4R_\eta^2$; for instance,
+\[
+\tau_C>\frac{L^2}{64(R_\eta^2+1)\gamma}\qquad\text{whenever}\qquad\epsilon M_0L^2<16\pi(R_\eta^2+1)\gamma e^{\gamma/8}.
+\]
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+The computations in this section are evidence only; no proof uses them. They cannot reach the range $\gamma\ge10^8$ of Theorem~\ref{thm:A}: they test the mechanism and the rates, not the constants.
+
+\emph{Data and reported quantity.} Unit mass is placed in one radial cell at radius $\ell$, where $\ell^2=1+T(\gamma-8)/2$, so that $\E\tau_1=T$ by Lemma~\ref{lem:arrival}: either uniformly on the circle (\emph{ring data}, which are radial) or at the point $(\ell,0)$ (\emph{point data}). We report the peak $\max_t\sup_x\rho(x,t)$ over the window $t\in[T-8s_T,T+30s_T]$, where $s_T\approx2\sqrt2\,T\gamma^{-1/2}$ is the standard deviation of $\tau_1$.
+
+\emph{Solvers.} We used two independently written solvers. (I) A hybrid scheme. For $|x|\ge1$ the process $|X|^2/2$ is a squared Bessel process of dimension $2-\gamma/4$; its hitting time of $0$ from $y_0$ has the law of $y_0/(2\Gamma)$, where $\Gamma$ has the Gamma distribution with shape parameter $\gamma/8$ \cite{GJY}. The influx through the circle $|x|=3/2$ is taken from this law, shifted by the mean of the remaining, sharply concentrated, time, with a Gaussian angular profile of variance $\frac4\gamma\log(\ell^2/(3/2)^2)$ (cf.\ Lemma~\ref{lem:arrival}). Inside $|x|\le3/2$ the equation is solved in angular Fourier modes by finite volumes with exponentially fitted fluxes, which keep $e^H$ as an exact discrete equilibrium, and second-order backward differentiation in time; the results are stable to four digits under grid and time-step refinement. (II) A direct solve of (5.1) on a large disk, with the same type of fluxes on a different mesh (far-field mesh width $\gamma^{-1/2}$ or $2\gamma^{-1/2}$), a two-stage L-stable diagonally implicit Runge--Kutta method in time, and, for point data, all angular modes up to order about $7V^{-1/2}$, where $V=\frac4\gamma\log\ell^2$; it conserves mass to $10^{-12}$.
+
+\begin{table}[ht]
+\caption{Peaks at $T=1$. The column ``eq.'' is the equilibrium value $\max e^H/\|e^H\|_1$.}\label{tab:peaks}
+\small
+\begin{tabular}{rccccccc}
+\toprule
+$\gamma$ & eq. & ring (I) & ring (II) & ring$/\gamma^{1/4}$ & point (I) & point (II) & point$/\gamma^{1/2}$\\
+\midrule
+$10^3$ & 0.570 & 0.5892 & 0.5893 & 0.105 & 2.770 & 2.768 & 0.088\\
+$3\cdot10^3$ & 0.597 & -- & -- & -- & 5.152 & 5.150 & 0.094\\
+$10^4$ & 0.615 & 0.8842 & 0.8843 & 0.088 & 10.225 & 10.225 & 0.102\\
+$3\cdot10^4$ & -- & -- & -- & -- & 19.14 & 19.14 & 0.111\\
+$10^5$ & 0.630 & 1.4736 & 1.4738 & 0.083 & 38.02 & -- & 0.120\\
+$3\cdot10^5$ & -- & -- & -- & -- & 70.98 & -- & 0.130\\
+$10^6$ & 0.634 & 2.5364 & 2.5357 & 0.080 & 140.3 & -- & 0.140\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Ring data, solver (II): $\sup_{t\ge T/2}\sup_{|x|<r_1-\delta}\rho(x,t)$, with its ratio to the global peak in brackets. These runs used a coarser time step than Table~\ref{tab:peaks}; the global peaks differ by less than $0.1\%$.}\label{tab:plateau}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+$(\gamma,T)$ & global & $\delta=0$ & $\delta=0.01$ & $\delta=0.03$ & $\delta=0.1$ & $\delta=0.3$\\
+\midrule
+$(10^4,1)$ & 0.8844 & 0.8838 (0.9993) & 0.8650 (0.978) & 0.8295 (0.938) & 0.7270 (0.822) & 0.6144 (0.695)\\
+$(10^5,1)$ & 1.4746 & 1.4740 (0.9996) & 1.4046 (0.953) & 1.2822 (0.870) & 0.9547 (0.648) & 0.6145 (0.417)\\
+$(10^5,4)$ & 0.8449 & 0.8449 (1.0000) & 0.8293 (0.982) & 0.8010 (0.948) & 0.7179 (0.850) & 0.6295 (0.745)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We draw the following conclusions from Tables~\ref{tab:peaks} and~\ref{tab:plateau}.
+\begin{enumerate}
+\item[(a)] Wherever both solvers were run they agree to within $0.1\%$.
+\item[(b)] For ring data the local exponents $\Delta\log(\text{peak})/\Delta\log\gamma$ are $0.176$, $0.222$ and $0.236$ on the successive decades. They increase towards $1/4$, while peak$/\gamma^{1/4}$ decreases towards the value $0.0771$ of the heuristic model of Section~\ref{sec:open}. This is consistent with $\gamma^{1/4}$, the rate in Theorem~\ref{thm:A}(ii), being the true radial rate.
+\item[(c)] For point data the local exponent between $10^3$ and $3\cdot10^4$ is about $0.57$. This is consistent with $\gamma^{1/2}$ times a slowly growing factor, such as $\log\gamma$; the data cannot distinguish $\gamma^{1/2}\log\gamma$ from a power such as $\gamma^{0.57}$.
+\item[(d)] In all runs the peak is at the rim, at radius $r\in[0.707,0.711]$, at a time $t\approx T+(0.25\text{--}1)\,s_T$. At $\gamma=400$ no burst is visible yet: the ring peak $0.5347$ exceeds the equilibrium value $0.5346$ by only $10^{-4}$.
+\item[(e)] Dependence on $T$ (solver (I), $\gamma=10^5$, $T=1,4,16$): the ring peaks are $1.4736$, $0.8442$ and $0.6352$, the last being close to the equilibrium value $0.630$. The point peaks are $38.02$, $12.05$ and $3.762$, so that peak$\cdot T/\gamma^{1/2}=0.120$, $0.152$, $0.190$; the slow increase is consistent with the factor $\log(\gamma T^2)$ in Conjecture~\ref{conj:rates}.
+\item[(f)] Inside the plateau (Table~\ref{tab:plateau}) the supremum at depth $\delta=0.3$ stays at the equilibrium level, $0.614$--$0.630$, as Proposition~\ref{prop:C} predicts, whereas the supremum over the open disk ($\delta=0$) coincides with the global peak to within $0.1\%$. The burst occupies a layer of width of order $\gamma^{-1/4}$ on the inner side of the rim.
+\item[(g)] The quantity $e^{H(0)}\max_tI_1(t)=\max_t\int_{B_{r_1}}|\rho-\tilde\rho(r_1)|^2\,dx$ of (6.8), with $\tilde\rho(r_1)$ the average of $\rho$ over the rim (solver (I), unit mass), equals $0.047$, $0.372$, $1.87$, $7.36$ for ring data and $\gamma=10^3,\dots,10^6$, that is $(0.0015,\,0.0037,\,0.0059,\,0.0074)\cdot\gamma^{1/2}$, and $0.379$, $1.95$, $7.67$ for point data and $\gamma=10^3,10^4,10^5$, that is $(0.012,\,0.020,\,0.024)\cdot\gamma^{1/2}$.
+\end{enumerate}
+
+\section{Open problems}\label{sec:open}
+
+\subsection{Sharp rates}
+A heuristic model reproduces the numbers in Table~\ref{tab:peaks}. After arriving at the unit circle, a particle reaches the rim within time $O(\gamma^{-1}\log\gamma)$ and then moves, to leading order, as $\sqrt2$ times a Brownian motion in the plateau reflected at the rim: outside the rim, the layer of width $\sim\gamma^{-1/2}$ in which $H\approx H(0)-\gamma(|x|-r_1)^2/2$ acts as a wall. By Lemma~\ref{lem:arrival}, arrival times are approximately $N(T,8T^2/\gamma)$-distributed, with density $g$, and arrival angles approximately $N(0,V)$-distributed with $V=\frac4\gamma\log\ell^2$. Treating the rim locally as a straight reflecting wall gives
+\[
+\rho(r_1,t)\approx\frac{1}{2\pi r_1}\int_0^\infty\frac{g(t-u)}{(\pi u)^{1/2}}\,du\ \ \text{(ring)},\qquad
+\rho(r_1e_1,t)\approx\int_0^\infty\frac{g(t-u)}{2\pi u}\Big(1+\frac{r_1^2V}{2u}\Big)^{-1/2}du\ \ \text{(point)}.
+\]
+The maximum over $t$ of the first expression equals $c_\rad\,\gamma^{1/4}T^{-1/2}$, where $c_\rad:=\max_\tau F(\tau)/(2^{5/4}\pi^{3/2})\approx0.0771$, $F(\tau):=\int_0^\infty\phi(\tau-v)\,v^{-1/2}\,dv$, $\phi$ is the standard normal density and $\max F\approx1.0211$. The maximum of the second is asymptotic to $\gamma^{1/2}T^{-1}\log(\gamma T^2)/(16\pi^{3/2})$ as $\gamma\to\infty$.
+
+\begin{conjecture}\label{conj:rates}
+As $\gamma\to\infty$,
+\[
+\sup_{t\ge1}\|P_t\|_{1\to\infty}=\Big(\frac{1}{16\pi^{3/2}}+o(1)\Big)\gamma^{1/2}\log\gamma,\qquad\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}=(c_\rad+o(1))\,\gamma^{1/4}.
+\]
+More generally, for $1\le T\ll\gamma^{1/2}$, $\sup_{t\ge T}\|P_t\|_{1\to\infty}\asymp\gamma^{1/2}T^{-1}\log(\gamma T^2)$ and $\sup_{t\ge T}\|P_t\|^\rad_{1\to\infty}\asymp\gamma^{1/4}T^{-1/2}$.
+\end{conjecture}
+
+Theorem~\ref{thm:A} gives the lower bounds up to constants and, for general data, the factor $\log\gamma$; \eqref{eq:CL} gives the upper bound $C\gamma$ in both cases.
+
+\subsection{A \texorpdfstring{$\gamma$}{gamma}-uniform kernel bound at the rim}
+The upper bounds in Conjecture~\ref{conj:rates} seem to require a kernel estimate that we could not prove. Let $q_u(r,r')$ be the transition density of the radial process $R=|X|$ of Lemma~\ref{lem:rep}(f) with respect to its symmetrizing measure $m(dr)=re^{H(r)}\,dr$. For radial data, $P_t\rho_0(r)=e^{H(r)}\int_0^\infty q_t(r',r)\rho_0(r')\,r'\,dr'$.
+
+\begin{problem}\label{prob:kernel}
+Prove that $e^{H(0)}q_u(r_1,r_1)\le C(1+u^{-1/2})$ for all $u>0$, with $C$ independent of $\gamma$.
+\end{problem}
+
+Combined with the first-passage decomposition $q_t(r_0,r)=\int\P_{r_0}(\tau_1\in ds)\,q_{t-s}(1,r)$ for $r<1<r_0$, and with estimates for the density of $\tau_1$, which are accessible through the squared Bessel representation~\cite{GJY}, such a bound should give $\sup_{t\ge1}\|P_t\|^\rad_{1\to\infty}\lesssim\gamma^{1/4}$. For general data a two-dimensional version, combined with the angular law of the arrivals, would be needed. Standard tools do not seem to give such bounds. The estimate~\cite[Theorem~3.1]{KNRY} uses only $\Delta H\ge-\gamma$, and within this class the factor $\gamma$ is attained: $\widetilde H:=\gamma(-\Delta)^{-1}\chi_{B_1}$ satisfies $\Delta\widetilde H\ge-\gamma$, and its stationary probability density $e^{\widetilde H}/\|e^{\widetilde H}\|_1$ has maximum $(1+o(1))\gamma/(4\pi)$ (cf.\ Remark~6.3). Nash-type arguments with the weight $e^H$, and criteria based on volume doubling and Poincar\'e inequalities, are not uniform in $\gamma$, because $m$ is not uniformly doubling across the annulus $r_1<r<1$.
+
+\subsection{The delay in Theorem~6.2}
+\begin{problem}\label{prob:delay}
+Does the conclusion of~\cite[Theorem~6.2]{KNRY} hold with $t_1=C(1+\log\sigma^{-1})$?
+\end{problem}
+By Remark~\ref{rem:route}, the route proposed in Remark~6.3 cannot give this, and numerically (item~(g) in Section~\ref{sec:numerics}) the quantity $I_1$ itself is not bounded by a $\gamma$-free multiple of $e^{-H(0)}\|f_0e^H\|_1^2$; a different argument would be needed. For transport alone, \cite[Section~7]{KNRY} shows by comparison principles, without a delay term, that a significant portion of the mass enters a ball of radius less than $1$ within time of order $L^2/\gamma$.
+
+\subsection{Non-radial data}
+Theorem~1.1 assumes radial data. As \cite[p.~6]{KNRY} explains, ``As the chemical concentration is $(-\Delta)^{-1}\rho_2$, the $\rho_1$ species concentrates near the center of the support of $\rho_2$, and, in general, it may arrive there without ever meeting $\rho_2$, so that reaction is not enhanced at all. This is prohibited in the radial geometry where $\rho_1$-species will have to see $\rho_2$ as they move toward the origin.'' By Remark~\ref{rem:nonradial}, the lower bound $\tau_C\gtrsim L^2/\gamma$ survives without symmetry, so the open part is the upper bound.
+
+\begin{problem}\label{prob:nonradial}
+Under (1.6) and the support assumptions of Corollary~\ref{cor:E}, but without radial symmetry, is $\tau_C\lesssim L^2/\gamma+\log\gamma$? If not, what is the order of $\tau_C$?
+\end{problem}
+
+\subsection*{Acknowledgments}
+The question studied here was raised by A.~Kiselev, F.~Nazarov, L.~Ryzhik and Y.~Yao in~\cite[Remark~6.3]{KNRY}.
+
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{BKRS}
+
+\bibitem[BKRS]{BKRS}
+V.~I.~Bogachev, N.~V.~Krylov, M.~R\"ockner, and S.~V.~Shaposhnikov, \emph{Fokker--Planck--Kolmogorov Equations}, Mathematical Surveys and Monographs, Vol.~207, American Mathematical Society, Providence, RI, 2015.
+
+\bibitem[CL]{CL}
+E.~A.~Carlen and M.~Loss, \emph{Optimal smoothing and decay estimates for viscously damped conservation laws, with applications to the 2-D Navier--Stokes equation}, Duke Math. J. \textbf{81} (1995), no.~1, 135--157.
+
+\bibitem[GJY]{GJY}
+A.~G\"oing-Jaeschke and M.~Yor, \emph{A survey and some generalizations of Bessel processes}, Bernoulli \textbf{9} (2003), no.~2, 313--349.
+
+\bibitem[KNRY]{KNRY}
+A.~Kiselev, F.~Nazarov, L.~Ryzhik, and Y.~Yao, \emph{Chemotaxis and reactions in biology}, J. Eur. Math. Soc. (JEMS) \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441.
+
+\bibitem[KR1]{KR1}
+A.~Kiselev and L.~Ryzhik, \emph{Biomixing by chemotaxis and enhancement of biological reactions}, Comm. Partial Differential Equations \textbf{37} (2012), no.~2, 298--318.
+
+\bibitem[KR2]{KR2}
+A.~Kiselev and L.~Ryzhik, \emph{Biomixing by chemotaxis and efficiency of biological reactions: the critical reaction case}, J. Math. Phys. \textbf{53} (2012), no.~11, 115609.
+
+\bibitem[Mo]{Mo}
+J.~Moser, \emph{A Harnack inequality for parabolic differential equations}, Comm. Pure Appl. Math. \textbf{17} (1964), 101--134.
+
+\bibitem[RY]{RY}
+D.~Revuz and M.~Yor, \emph{Continuous Martingales and Brownian Motion}, 3rd ed., Grundlehren der mathematischen Wissenschaften, Vol.~293, Berlin, 1999.
+
+\end{thebibliography}
+
+\end{document}
