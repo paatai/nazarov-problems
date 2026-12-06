@@ -110,6 +110,8 @@ def main():
     assert np.all(W.real >= DX - 1e-15) and np.all(W.imag > 0) and np.all(W[1:].real > DX + 1e-9)
     assert meets_disk_only_last(W, z0, RZ)
     assert np.abs(W).max() < 2 and z0 + RZ < 2
+    # the ray {z0 + RZ + t : t > 0} misses W+, W- and L (used to identify the region T' = T u D+)
+    assert W.real.max() < z0 + RZ - 1e-6
     assert segments_simple(W)
     allok = True
     st = {}

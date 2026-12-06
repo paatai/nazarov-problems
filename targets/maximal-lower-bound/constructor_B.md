@@ -58,7 +58,7 @@ For a window $(\alpha,\beta)$ write $\Delta(\alpha,\beta)=G(\beta)-G(\alpha)=|E\
 *Proof.* The gap lies in a level-$j$ cluster $C$ after sub-cluster $D_i$, $i\le m-1$. For $x$ in it, $G(\mathrm{end}C)-G(x)\ge G(\mathrm{end}C)-G(\mathrm{end}D_i)=(m-i)P_j>0$, since $t<\tau_{k-1}\le\tau_j$. ∎
 
 **Lemma 2.4 (Claim B).** Let $\tau_k\le t<\tau_{k-1}$ with $1\le k\le K$. Let $g=(e,s)$ be a gap of level $\ge k$. Then $V_t\cap g=(e,e+S/t)$ and $U_t\cap g=(s-S/t,s)$, with $S/t\le d_k\le|g|$. On the outer half-lines, $U_t\cap(-\infty,\mathrm{start}E)$ and $V_t\cap(\mathrm{end}E,\infty)$ have length $S/t$, and the other two pieces are empty. [proved]
-*Proof.* For $x\in g$: $x\in V_t\iff G(x)>\inf_{y<x}G=G(e)-S$ (Lemma 2.2, with $G$ decreasing on $(e,x)$) $\iff x-e<S/t$. Similarly for $U_t$. Finally $S/t=(\rho_{k-1}/t-1)\ell_{k-1}\le(\rho_{k-1}/\tau_k-1)\ell_{k-1}=\delta\ell_{k-1}=d_k$. ∎
+*Proof.* For $x\in g$: $G$ decreases on $(e,x)$ and $\inf_{y\le e}G=G(e)-S$ by Lemma 2.2. So $x\in V_t\iff G(x)>G(e)-S\iff x-e<S/t$. Similarly for $U_t$. Finally $S/t=(\rho_{k-1}/t-1)\ell_{k-1}\le(\rho_{k-1}/\tau_k-1)\ell_{k-1}=\delta\ell_{k-1}=d_k$. ∎
 
 **Theorem 2.5.** For all $p\in(1,\infty)$, $m\ge2$, $\delta>0$, $K\ge1$:
 $$\|M\chi_{E}\|_p^p\le c\,\bigl(1+\delta+\tau_K^{p-1}\bigr)|E|,\qquad \tau_K=\frac{(1+(1-1/m)\delta)^{-(K-1)}}{1+\delta}. \quad\text{[proved]}$$
@@ -96,7 +96,7 @@ Table [numerical], ratio$/c$ from Prop 3.1 (`closed_form_out.txt`), $m=2$:
 | 0.001 | 3 | 1.3300 | 1.3017 | 1.1230 | 1.0005 | 1.000499 |
 
 - As $K=\infty$ the excess is $\approx\frac{m+2}{4m}\delta$: $\delta/2$ for $m=2$, $5\delta/12$ for $m=3$. [numerical; leading term from a first-order expansion of $J$]
-- For $p=2$, $m=2$ the table matches $1+\delta/(2(1+\delta))$ to all printed digits. [numerical observation]
+- For $p=2$, $m=2$, $K\to\infty$ the closed form simplifies exactly to ratio$/c=1+\delta/(2(1+\delta))$ (`p2_identity_check.py`, symbolic). This matches the $p=2$, $m=2$ rows of `closed_form_out.txt` for $\delta=0.4,0.1,0.01,0.001$. [proved by symbolic computation from Prop 3.1]
 - Convergence in $K$ is slow, since $\tau_K^{p-1}\approx e^{-(p-1)K\delta/2}$. This is why direct 1D quadrature with $2^K$ intervals ($K\le16$) only shows the trend: ratio$/c=1.269$, $1.162$, $1.133$ at $\delta=0.4$, $K=16$ for $p=1.5,2,3$. [numerical]
 
 ## 4. Non-attainment
@@ -126,7 +126,7 @@ Let $f$ be constant on unit pixels of an $N\times N$ grid and $0$ outside. For $
 $$\mathrm{Low}(c,r)\le M_Sf(x)\le\mathrm{Up}(c,r).$$
 - $\mathrm{Low}$ is the maximum, over grid row-intervals $J\ni r$, of $\max(M^d_Lg_J(c),M^d_Rg_J(c))$.
 - $\mathrm{Up}$ is the maximum of $\max\bigl(g_J(c),M^d_Rg_J(c+1),M^d_Lg_J(c-1)\bigr)$ over grid $J$ with $J\ni r$, $J=[r+1,\cdot]$, or $J=[\cdot,r-1]$.
-- Here $g_J$ is the column average over $J$, and $M^d_R$, $M^d_L$ are discrete one-sided maxima, computed in $O(N)$ by a monotone stack. The total cost is $O(N^3)$. [proved]
+- Here $g_J$ is the column average over $J$, and $M^d_R$, $M^d_L$ are discrete one-sided maxima, computed in $O(N)$ by a monotone stack. The total cost is $O(N^3)$. [proved; the proof below is a sketch with routine details omitted]
 
 *Proof sketch.* For fixed $I$, the average over $I\times J$ is a Möbius, hence monotone, function of each endpoint of $J$ inside a pixel row. So the supremum is over $J$ with endpoints in $\mathbb Z\cup\{x_2\}$; the same holds for $I$.
 An endpoint at $x_2$ splits $J$ into a convex combination of row $r$ and a grid interval starting at $r+1$ (or ending at $r-1$). Sublinearity of the 1D maximal function then reduces to grid $J$.
@@ -148,7 +148,7 @@ where $C_0$ is the absolute constant in $|\{M_S\chi_F>t\}|\le C_0|F|t^{-1}(1+\lo
 *Proof.* (a) The average of $\chi_A(x+y)$ over $R=[\alpha,\alpha+a]\times[\beta,\beta+b]$ is $\int\chi_A\,dT_R$, and $R\ni(x,y)$ forces $x+y\in\mathrm{supp}\,T_R$; monotonicity gives the inequality. (b) A rectangle containing $(x,y)$ and meeting the band has $a+b>\Delta$. The density of $T_R$ is $\le1/\max(a,b)<2/\Delta$. (c) For $t\ge t_0$, (a) and (b) with $\Delta=2|A|/t$ put $\{M_Sf_L>t\}$ inside a set of area $\frac12|\{M_T\chi_A>t\}|(L+4|A|/t)$. For $t<t_0$ use the classical $L\log L$ weak-type bound for $M_S$. ∎
 
 So if sets $A_j$ and $t_j\to0$ satisfy $\sup_{t\in[t_j,1)}e^{A_j}_T(t)\to1$, then $c_2(p)=p/(p-1)$: let $L\to\infty$, then $j\to\infty$. [proved implication]
-Any non-axis direction gives the same kernel family, since $a,b$ are free. Useful reformulation: for a center $c$ let $F_c(L)=|A\cap[c-\frac L2,c+\frac L2]|$. Then $M_T\chi_A(u)>t$ iff there exist $c$ and $0\le L_1<L_2$ with $|u-c|\le L_2/2$ and $\int_{L_1}^{L_2}(F_c(L)-tL)\,dL>0$. This uses the layer-cake form $\int\chi_A\,dT=\frac{1}{2ab}\int_{a-b}^{a+b}F_c$. It is a rising-sun condition for $\Phi_c(L)=\int_0^L(F_c-tL')\,dL'$. [proved]
+Any non-axis direction gives the same kernel family, since $a,b$ are free. Useful reformulation: for a center $c$ let $F_c(L)=|A\cap[c-\frac L2,c+\frac L2]|$. Then $M_T\chi_A(u)>t$ iff there exist $c$ and $0\le L_1<L_2$ with $|u-c|\le L_2/2$ and $\int_{L_1}^{L_2}(F_c(L)-tL)\,dL>0$. This uses the layer-cake form $\int\chi_A\,dT=\frac{1}{2ab}\int_{|a-b|}^{a+b}F_c$, where $c$ is the center of $T$, with $L_1=|a-b|$, $L_2=a+b$ and $2ab=\int_{L_1}^{L_2}L\,dL$. It is a rising-sun condition for $\Phi_c(L)=\int_0^L(F_c-tL')\,dL'$. [proved]
 
 ### 6.4 Numerical results
 (i) $M_T$ vs $M$ on the hierarchical sets, $m=2$. The discrete trapezoid operator equals the grid-rectangle strong maximal function of the infinite pixel-stripe image (`trap1d*.py`). [numerical]
@@ -194,7 +194,7 @@ Answer to Task 2: the numerics do **not** indicate that $c_2(p)$ must exceed $p/
 - `oned.py`: exact level sets $|U_t|,|V_t|,|U_t\cup V_t|$ for unions of intervals, hierarchical sets, and quadrature. Sanity output in `oned_sanity_out.txt`.
 - `check_bruteforce.py`: pointwise brute force vs level sets (`check_bruteforce_out.txt`).
 - `scan1d.py`: direct quadrature for $m=2$, $\delta=0.4$, $K\le16$ (`scan1d_out.txt`).
-- `closed_form.py`: Prop 3.1, its validation, and tables (`closed_form_out.txt`).
+- `closed_form.py`: Prop 3.1, its validation, and tables (`closed_form_out.txt`). `p2_identity_check.py`: symbolic $p=2$, $m=2$, $K=\infty$ identity (`p2_identity_check_out.txt`; needs sympy).
 - `trap1d.py`, `trap1d_res.py`, `trap1d_delta.py`: discrete box vs trapezoid operators (`trap1d_out.txt`, `trap1d_res_out.txt`, `trap1d_delta_out.txt`). Run with `python3 trap1d_res.py <delta> <K> <q list>` and `python3 trap1d_delta.py <delta:K:q> ...`.
 - `strong2d.py`: $O(N^3)$ bracket for the continuous $M_S$ of pixel images. `test2d_square.py` validates it (`test2d_square_out.txt`). `exp2d.py` runs product, diamond and stripes experiments (`exp2d_out.txt`): `python3 exp2d.py 0.25 4 24 product,diamond,stripes 2.0`.
 - Dependencies: numpy, scipy, numba. All runs take $\le2$ min on 8 cores.

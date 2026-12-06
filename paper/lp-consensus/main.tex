@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Consensus times of asynchronous lp-energy minimization are not monotone in p},pdfauthor={Paata Ivanisvili}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -116,7 +117,7 @@ Consequently $\E\tau_3(\frac14)/\E\tau_2(\frac14)\ge0.0038\sqrt n/(\ln n+3)\to\i
 The threshold $4\cdot10^{10}$ comes from crude union bounds. In simulations the effect is clearly visible for $n\approx10^3$, and the ratio appears to grow faster than $\sqrt n/\ln n$ (Section~\ref{sec:numerics}).
 
 \begin{remark}[the reverse comparison]\label{rem:reverse}
-The reverse inequality $\E\tau_{p_1}(\epsilon)\le C\,\E\tau_{p_2}(\epsilon)$ also fails, as suggested by \cite{ANP}: if $1<p_1<3$ and $p_2>p_1$, then $\beta_{p_2}<\beta_{p_1}$, and the converse part of \cite[Theorem~1.2]{ANP} gives graphs with at most $N$ vertices and profiles with $\tau_{p_1}(\frac12)\ge\tilde c_{p_1}N^{\beta_{p_1}}$, while $\E\tau_{p_2}(\frac12)\le C_{p_2}N^{\beta_{p_2}}\log(2N)$ on the same graphs. Thus, for single profiles, neither expectation is bounded by a constant multiple of the other.
+The reverse inequality $\E\tau_{p_1}(\epsilon)\le C\,\E\tau_{p_2}(\epsilon)$ also fails, as suggested by \cite{ANP}: if $1<p_1<3$ and $p_2>p_1$, then $\beta_{p_2}<\beta_{p_1}$, and the converse part of \cite[Theorem~1.2]{ANP} gives graphs with at most $N$ vertices and profiles with $\tau_{p_1}(\frac12)\ge\tilde c_{p_1}N^{\beta_{p_1}}$, while $\E\tau_{p_2}(\frac12)\le C_{p_2}N^{\beta_{p_2}}\log(2N)$ on the same graphs. Thus neither expectation is bounded by a constant multiple of the other.
 \end{remark}
 
 \subsection{The mechanism}
@@ -214,7 +215,7 @@ Let $B=\cE_p(f)(2/\epsilon)^p$. By Lemmas~\ref{lem:basic}(a) and~\ref{lem:energy
 Hence $\E\tau_p(\epsilon)=\sum_{t\ge0}\Prob(\tau_p(\epsilon)>t)\le\sum_{t\ge0}\min(1,Bq^t)$. If $B\le1$ this is at most $\sum_tq^t=N$. If $B>1$, let $t_0=\lceil\ln B/\ln(1/q)\rceil$; since $\ln(1/q)\ge\frac1N$, $t_0\le N\ln B+1$, and the sum is at most $t_0+Bq^{t_0}/(1-q)\le N\ln B+1+N$.
 \end{proof}
 
-\subsection{The centre while $\ell$ still holds $1$}
+\subsection{The centre while \texorpdfstring{$\ell$}{l} still holds \texorpdfstring{$1$}{1}}
 
 Let $\sigma_o$ and $\sigma_\ell$ be the first times at which the centre, respectively the leaf $\ell$, is chosen, let $A=\{\sigma_o<\sigma_\ell\}$, let $K$ be the number of centre updates in $[1,\sigma_\ell)$, let $c_j$ be the centre value after its $j$-th update, and let $v_1=v_1(n,p)=(1+(n-1)^{1/(p-1)})^{-1}$.
 
@@ -232,7 +233,7 @@ Let $\sigma_o$ and $\sigma_\ell$ be the first times at which the centre, respect
 
 After $\sigma_\ell$ the centre can fall below $v_1$ (for example to $M_p(c,0^{n-1})=c\,v_1$); centre values after $\sigma_\ell$ are never used below.
 
-\subsection{The upper bound for $p=2$}
+\subsection{The upper bound for \texorpdfstring{$p=2$}{p=2}}
 
 \begin{proposition}\label{prop:p2star}
 For $0<\epsilon<2$ and $f_0=\1_{\{\ell\}}$: $\ \E\tau_2(\epsilon)\le N+2^{-\epsilon n}\bigl(N\ln(4/\epsilon^2)+N+1\bigr)$.
@@ -242,7 +243,7 @@ For $0<\epsilon<2$ and $f_0=\1_{\{\ell\}}$: $\ \E\tau_2(\epsilon)\le N+2^{-\epsi
 Here $v_1=\frac1n$. At time $\sigma_\ell$ the leaf $\ell$ copies the centre value, which is $0$ if $K=0$ and $c_K$ otherwise. By Lemma~\ref{lem:centre}(b),(c), all values at time $\sigma_\ell$ lie in $[0,1-(1-\frac1n)^K]\subseteq[0,\frac Kn]$, so $\osc(f_{\sigma_\ell})\le\frac Kn$. Let $\tau'$ be the consensus time of the dynamics restarted at time $\sigma_\ell$; then $\tau_2(\epsilon)\le\sigma_\ell+\tau'$, and $\tau'=0$ on $\{K\le\epsilon n\}$. By Proposition~\ref{prop:starupper} with $p=2$ and Lemma~\ref{lem:energy}(a), $\E[\tau'\mid\cF_{\sigma_\ell}]\le N\ln(4\cE_2(f_{\sigma_\ell})/\epsilon^2)_++N+1\le N\ln(4/\epsilon^2)+N+1$, because $\cE_2(f_{\sigma_\ell})\le\cE_2(f_0)=1$. Finally $\E\sigma_\ell=N$, $K$ is $\cF_{\sigma_\ell}$-measurable, and $\Prob(K>\epsilon n)\le2^{-\epsilon n}$ by Lemma~\ref{lem:centre}(a).
 \end{proof}
 
-\subsection{The lower bound for general $p$}
+\subsection{The lower bound for general \texorpdfstring{$p$}{p}}
 
 On $A$ define, at time $\sigma_\ell$: $J$ is the set of leaves chosen at some time in $(\sigma_o,\sigma_\ell)$ (it does not contain $\ell$), $H=J\cup\{\ell\}$, and $Z=\{1,\dots,n\}\setminus H$. For $S\subseteq V$ let $R_S=\min\{j\ge0:S\subseteq\{v_{\sigma_\ell+1},\dots,v_{\sigma_\ell+j}\}\}$.
 
@@ -403,7 +404,7 @@ For every $p>1$, every $t\ge0$ and every $m>0$,
 Let $(h_t)$ be the process on $\{z_0,\dots,z_L\}$ with $h_t(z_0)=1$ for all $t$ and $h_0(z_i)=0$ for $i\ge1$, updated by the handle rules of Lemma~\ref{lem:local}(a) at the steps choosing $z_1,\dots,z_L$. The handle rules are monotone and $f_t(o)\le1$, so $f_t(z_i)\le h_t(z_i)$ by induction. Each update of $h$ applies a stochastic matrix chosen according to $v_t$, independently of $h_{t-1}$. Hence $\E h_t(z_L)=\Prob_{z_L}(X_t=z_0)$, where $(X_s)$ is the lazy walk that at each step moves with probability $\frac1N$ (from $z_i$, $1\le i<L$, to $z_{i\pm1}$ with equal probabilities, from $z_L$ to $z_{L-1}$) and is absorbed at $z_0$. Its number of moves up to time $t$ is $\Bin(t,\frac1N)$, and the distance of its jump chain from $z_L$ is distributed as $|S_k|$ for a simple random walk $(S_k)$, up to absorption, which needs $\max_k|S_k|\ge L$. By the reflection principle and Hoeffding's inequality \cite[Theorem~2]{Hoe}, $\Prob(\max_{k\le m}|S_k|\ge L)\le4\Prob(S_{\lfloor m\rfloor}\ge L)\le4e^{-L^2/(2m)}$.
 \end{proof}
 
-\subsection{The upper bound for $p=2$}
+\subsection{The upper bound for \texorpdfstring{$p=2$}{p=2}}
 
 \begin{proposition}\label{prop:B2}
 Let $\gamma_2=0.02$, $K_2^*=\lceil\sqrt n\rceil$, $j_2=\lceil8\ln n\rceil$, $b=\frac kn+\gamma_2$ and $B=b+j_2K_2^*/(n+1)$. Assume
@@ -426,7 +427,7 @@ At time $T_1$ every bristle is a copy, so on $\mathcal E_2$ all bristle values a
 Here $\E T_1=\E s_1+N\sum_{i=1}^n\frac1i\le N+N(\ln n+1)$: $s_1$ is geometric with mean $N$, and after $s_1$ the time until all $n$ bristles have been chosen is a coupon-collector time. By Lemmas~\ref{lem:suffix} and~\ref{lem:race}, $\Prob(\mathcal E_2^c)$ is at most the bracket in (C2b), so $\Prob(\mathcal E_2^c)\,C_{\rm cr}\le N$ and $\E\tau_2(\frac14)\le N(\ln n+3)$.
 \end{proof}
 
-\subsection{The lower bound for $p=3$}\label{ss:p3}
+\subsection{The lower bound for \texorpdfstring{$p=3$}{p=3}}\label{ss:p3}
 
 \begin{proposition}\label{prop:B3}
 Let $\gamma_3=0.02$, $K_3^*=15540$, $j_3=32$, $\rho_0=0.187$, $\theta=0.05$, $\eta=0.01$, $T=\lfloor\theta N\sqrt n\rfloor$ and
@@ -505,7 +506,7 @@ This section is numerical evidence only; no proof uses it. We simulated the exac
 \emph{Broom.} Table~\ref{tab:broom} concerns the setting of Theorem~\ref{thm:B}. For $p=2$, every run (up to $n=10^6$) had $\tau_2(\frac14)\le T_1$ and hub values at most $0.233$. The time $\tau_3(\frac14)$ is bimodal. If the first hub update comes late, many bristles at $1$ have already copied $0$, the lock value falls below $\frac14$, and the run is fast. This is why Proposition~\ref{prop:B3} works on the event $\cA$; for $10^3\le n\le10^6$, every run in $\cA$ had $\tau_3(\frac14)>T$ and $f_T(z_L)=0$. In the simulated range the ratio grows like $n^{0.69}$. With the hub started at $0.22$ the fast runs disappear, and $\E\tau_3(\frac14)/N$ grows like $n^{0.93}$, in line with the heuristic in Question~\ref{q:order}. Brooms with $m_{p_1}(\rho)<\epsilon<m_{p_2}(\rho)$ also give growing ratios for $(2,3,0.1)$, for $(1.5,4,\frac14)$ (with the hub started at $0$), and, slowly, for $(2,10,\frac14)$; the fitted exponents of $\E\tau_{p_2}(\epsilon)/N$ are close to $2/(p_2-1)$. A different, coupon-collector mechanism gave a ratio growing like $\ln M$ on a tree with a root at $1$ joined to $M$ hubs with small fixed subtrees.
 
 \begin{table}[ht]
-\centering
+\centering\small
 \begin{tabular}{rrrccr}
 \toprule
 $n$ & $L$ & runs & $\E\tau_2(\frac14)/N$ & $\E\tau_3(\frac14)/N$ & ratio\\
@@ -517,7 +518,7 @@ $16000$ & $127$ & $60$ & $8.56\pm0.14$ & $876\pm152$ & $102$\\
 $64000$ & $253$ & $16$ & $10.5\pm0.4$ & $2760\pm1000$ & $263$\\
 \bottomrule
 \end{tabular}
-\caption{Simulated consensus times on the broom $\Br_n$ with $k=\lceil0.22n\rceil$ bristles at $1$ and handle length $L=\lceil\sqrt n\rceil$ ($\pm$ one standard error). Numerical evidence only.}
+\caption{Simulated consensus times on $\Br_n$ with $k=\lceil0.22n\rceil$ and $L=\lceil\sqrt n\rceil$ (numerical evidence only).}
 \label{tab:broom}
 \end{table}
 

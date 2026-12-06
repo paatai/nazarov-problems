@@ -56,4 +56,5 @@ T = 60.0; dt = 0.01; ns = int(T / dt); N = len(u) + int(4 * L * T) + 100
 u0 = np.zeros(N); u0[:len(u)] = u
 for fval in [1.0, 0.0]:
     uu, sitemax, gmax = run(u0, np.full(ns, fval), dt, 10)
-    print("f=%.0f: max_{j,t} u_j = %.4f  (ratio to L: %.4f)" % (fval, gmax, gmax / L))
+    m = sitemax.max(); jm = int(sitemax.argmax())
+    print("f=%.0f: max_{j,t} u_j = %.4f at site %d (ratio to L: %.4f)" % (fval, m, jm, m / L))

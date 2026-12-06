@@ -36,6 +36,8 @@ $$C'(E,\Sigma)\le e\pi T\,e^{\pi T},\qquad C(E,\Sigma)\le 2e\pi T\,e^{\pi T}+\tf
 
 So AB3′ holds with $A_\eta=\frac{2\pi}\eta+\frac32$. The exponent $\pi$ is sharp. For $E=\Sigma=[-a,a]$ with $T\ge4/\pi$, AB1 gives $C\ge e^{\pi T}/(5\pi T)$ (`constructor_A.md` Theorem 7.1(d), audited VALID).
 
+In the language of `NOTE.md` [proved; input: TY]: the corrected conjecture $C\le A_\delta e^{(\pi+\delta)\mu(E)\mu(\Sigma)}$ (AB3) holds whenever one of the two sets is an interval. Nazarov's literal $\frac\pi2$ version is false already for two intervals, by AB1.
+
 A second, independent proof (Theorem 4, §5) uses Nazarov's random periodization with Tikhonov–Yuditskii's Theorem 1.2 in place of his Turán lemma. It gives the same exponent $\pi+\eta$, with a worse $A_\eta$.
 
 | id | claim | tag | where |
@@ -354,7 +356,7 @@ It uses neither the Abreu–Speckbacher preprint nor Erdélyi's theorem.
 
 ## 5. Second proof: Nazarov's random periodization plus TY Theorem 1.2 (Route A)
 
-This is the hostile audit's Proposition 12.2′ (`audit_hostile.md` §3.4), written out completely. Each step was re-derived for this file. It shows how TY combines with Nazarov's own reduction (draft Lemma 2.1, Proposition 2.2 and the proof of Theorem 2.2, lines 1979–2063). His Turán lemma is replaced by TY Theorem 1.2. This replacement is possible only because, when $\Sigma$ is an interval, the sampled frequencies form a block of consecutive integers.
+This is the hostile audit's Proposition 12.2′ (`audit_hostile.md` §3.4), written out completely. Each step was re-derived for this file. It shows how TY combines with Nazarov's own reduction: the draft's Lemma 2.1 (line 1703), Proposition 2.2 (line 1783), and the statement and proof of Theorem 2.2 (lines 1970–2063). His Turán lemma is replaced by TY Theorem 1.2. This replacement is possible only because, when $\Sigma$ is an interval, the sampled frequencies form a block of consecutive integers.
 
 **Theorem 4** [proved; input: TY Theorem 1.2].
 
@@ -612,7 +614,9 @@ The same code reproduces `constructor_A.md` §10 at $c=\frac\pi2T=1,2,5$: $C=4.1
 **AB3′ (Theorems 3 and 4): NEW AS FAR AS WE CAN TELL. Folklore risk: moderate.**
 
 - The sharp exponent needs TY 2020. With Erdélyi's earlier Remez inequalities the same argument gives only $2\pi$.
-- None of the 21 works citing TY in the citation index concerns annihilating pairs, Amrein–Berthier–Nazarov constants or Logvinenko–Sereda constants. Three are quantum-computing preprints, and one of those matches "annihilating" in full text.
+- None of the 21 works citing TY in the citation index concerns annihilating pairs, Amrein–Berthier–Nazarov constants or Logvinenko–Sereda constants [metadata only, titles; full texts as listed in §10.2].
+  - 17 records (some are translations or duplicates) are in approximation theory or potential theory: Bojanov–Naidenov and Kolmogorov-type inequalities, Remez-type inequalities, the pointwise Remez inequality, conformal mappings, integer-coefficient approximation, Gorbachev's Bernstein–Nikolskii paper, Nursultanov's monograph, discretization of the uniform norm, and harmonic nodal sets.
+  - The other 4 are two quantum query-complexity preprints, one sum-check-protocol preprint and one physics paper. The single full-text match for "annihilating" is one of the quantum preprints.
 - The only papers found that track the exponent treat two intervals: Kulikov 2026 and Bonami–Jaming–Karoui.
 - Risk factor 1: the mechanism "Chebyshev's inequality creates an exceptional set of controlled measure, then a sharp Remez inequality" is standard in the Remez-to-Nikolskii literature.
   - Temlyakov–Tikhonov, *Remez-type and Nikol'skii-type inequalities: general relations and the hyperbolic cross polynomials*, Constr. Approx. 46 (2017) 593–615 [metadata only].
@@ -649,7 +653,7 @@ Full text unless marked otherwise.
   - Friedland, arXiv:2606.24823: Turán–Nazarov via a disk-growth Remez principle.
   - Hartmann–Jaming–Kellay, arXiv:1707.07880: sampling constants in model spaces.
   - Eichinger–Yuditskii, arXiv:2007.01607: pointwise Remez.
-  - Becker–Klein–Slote–Volberg–Zhang, arXiv:2310.07926.
+  - Becker–Klein–Slote–Volberg–Zhang, arXiv:2310.07926: dimension-free discretization of the uniform norm of polynomials.
   - Wang, arXiv:2609.11444: uses "[TY, Theorem 1.1]" for nodal sets.
 - **Gorbachev**, arXiv:2609.32072 [source-checked]: quoted in §10.1.
 - **Nursultanov–Tikhonov**, *A sharp Remez inequality for trigonometric polynomials*, Constr. Approx. 38 (2013) 101–132 (open preprint version) [source-checked].
@@ -694,7 +698,7 @@ Full text unless marked otherwise.
 | `all:"sharp Remez" AND all:"entire"` | 0 | – |
 | `abs:"annihilating pair" AND abs:interval` | 0 | – |
 | `Amrein-Berthier` | 10 | 0 |
-| `Logvinenko-Sereda AND sharp` (twice, with different syntax) | 1 | 0 (2207.01369, spherical) |
+| `abs:"Logvinenko-Sereda" AND abs:sharp` | 1 (2207.01369, spherical) | 0 |
 | `Paneyah / Panejah / Paneah` | 8 | 0 |
 | `abs:"Paneah" AND abs:"Logvinenko"` | 3 | 0 by title (1912.05077, 1808.02149, 2509.25500) |
 | `Remez AND "Paley-Wiener"` | 1 | 0 |
@@ -760,10 +764,11 @@ for _ in range(3000):
 print(worst)                       # 0.99942 <= 1
 
 # N2: Lemma 2, one family shown (Kaiser-Bessel windows); F computed by quadrature
-def lemma2_ratio(a, fvals_on_gl_nodes, x, w):
-    lam = np.linspace(-60/a, 60/a, 24001)
-    F = np.abs((np.exp(-2j*np.pi*np.outer(lam, x))*(w*fvals_on_gl_nodes)).sum(1))
-    m = np.quantile(F, 0.9); U = np.sum(F > m)*(lam[1]-lam[0])
+def lemma2_ratio(a, fvals_on_gl_nodes, x, w, q):     # q uniform in (0.80, 0.995)
+    Fh = lambda lam: np.abs((np.exp(-2j*np.pi*np.outer(lam, x))*(w*fvals_on_gl_nodes)).sum(1))
+    lam = np.linspace(-60/a, 60/a, 24001); F = Fh(lam)
+    m = np.quantile(F, q); U = np.sum(F > m)*(lam[1]-lam[0])
+    if Fh(np.array([60, -60, 80, -80])/a).max() > m: return None   # tail check: discard
     return (F.max()/m)/np.cosh(np.pi*a*U)            # must be <= 1
 
 # N3 and N4: C' = g2/(1-g2), g2 = top eigenvalue of P_E P_Sigma^ P_E, E = [-a,a]
