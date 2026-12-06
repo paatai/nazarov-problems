@@ -11,7 +11,7 @@ from polyiamond_tiling import cell_verts
 
 
 def find_isometry(P1, Pi):
-    target = set(frozenset(t) for t in Pi)
+    target = set(frozenset(tuple(p) for p in t) for t in Pi)
     tmx = min(p[0] for t in Pi for p in t)
     tmy = min(p[1] for t in Pi for p in t)
     for mi in range(12):

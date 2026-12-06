@@ -13,7 +13,8 @@ def run_cadical(clauses, nvars, time_limit=None):
         f.write(f"p cnf {nvars} {len(clauses)}\n")
         for c in clauses:
             f.write(" ".join(map(str, c)) + " 0\n")
-    cmd = [CADICAL, "-q"] + (["-t", str(int(time_limit))] if time_limit else []) + [path]
+    # CaDiCaL 3.x omits some variables from the printed witness unless --modelalllits=true
+    cmd = [CADICAL, "-q", "--modelalllits=true"] + (["-t", str(int(time_limit))] if time_limit else []) + [path]
     out = subprocess.run(cmd, capture_output=True, text=True).stdout
     os.remove(path)
     status, model = None, set()

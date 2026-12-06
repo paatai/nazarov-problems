@@ -20,10 +20,9 @@ nry-constant (14), smooth-backward-uniqueness (16).
 ## Papers in progress
 - beckner-cube (P117-Q1, VERIFIED full answer for all p ∈ (1,2)): paper written (12 pp.); paper audits 1, 2 running (bc-1bbbf66a…, bc-c9553ec6…);
   blind check of Cor 1.2(b)/Rem 5.3, Cor 1.4, Prop 6.2 running (bc-c3345a89…).
-- nonsmooth-decay (P134-Q1, Lipschitz version): ALL claims now VERIFIED (Thms 1–3, Prop 5, Cor 6; second blind 11:21 PT: Thm 7, Thm 9,
-  Cor 10, C¹ corollary). Paper writer running (bc-198bdbb6…). When it returns, resume it with the second blind's fixes: vector-valued CZ
-  theorem with the Hörmander kernel condition; Johanis–Zajíček 'Theorem 34 (arXiv v2 numbering)', (LA1) constant not explicit; reduction
-  lemma variant for decaying curves on (0,∞); drop the 'pending confirmation' labels. Do NOT add the unverified C_p ≍ √p.
+- nonsmooth-decay (P134-Q1, Lipschitz version): ALL claims VERIFIED. Paper written (18 pp., 'Failure of instantaneous smoothing for a
+  degenerate evolution equation with Lipschitz nonlinearity'); writer resumed (12:22 PT) for the second blind's fixes (Hörmander condition,
+  JZ v2 numbering, reduction lemma for decaying curves, verified constants, drop 'pending' labels); then two paper audits.
 - gradient-curve-tail (P037-Q2): Theorem 1′ P(ℓ_z > R) ≤ C R⁴ e^{−4R}, Lemma I, E ℓ_0 = π/4 VERIFIED (11:25 PT); paper written (12 pp.);
   paper audits 1, 2 running (bc-97bb028e…, bc-1fcf428e…).
 

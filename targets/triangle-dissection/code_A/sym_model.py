@@ -112,9 +112,10 @@ def run(s, n, unitmode, symmode, tl=None, keep=False):
     t0 = time.time()
     pool, x, u = write_cnf(M, symmode, path)
     print(f"[cnf] {path} vars={pool.top} ({time.time()-t0:.1f}s)", flush=True)
-    cmd = [CAD, "-q", path]
+    # CaDiCaL 3.x omits some variables from the printed witness unless --modelalllits=true
+    cmd = [CAD, "-q", "--modelalllits=true", path]
     if tl:
-        cmd = [CAD, "-q", "-t", str(int(tl)), path]
+        cmd = [CAD, "-q", "--modelalllits=true", "-t", str(int(tl)), path]
     t0 = time.time()
     p = subprocess.run(cmd, capture_output=True, text=True)
     dt = time.time() - t0
