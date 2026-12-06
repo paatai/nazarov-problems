@@ -327,7 +327,7 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — c_1 = c_2 = p/(p−1): the constant is sharp on R and for rectangles in R²; n ≥ 3 in progress'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: YES, (p/(p−1))^{1/p} is sharp in every dimension (c_n(p) = p/(p−1) for all n)'
   openness_file: catalog/openness/A2_weights.md
   target: maximal-lower-bound
 - id: N025

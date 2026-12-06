@@ -51,9 +51,17 @@ def certify(ystrs):
     return rows, best
 
 
+def floor_decimal(x, digits):
+    """decimal string <= x (x an exact arb, e.g. a ball endpoint), truncated to `digits` decimals."""
+    man, exp = x.man_exp()
+    q = Fraction(int(man)) * Fraction(2) ** int(exp)
+    k = (q.numerator * 10 ** digits) // q.denominator
+    s = str(k).rjust(digits + 1, "0")
+    return s[:-digits] + "." + s[-digits:]
+
+
 if __name__ == "__main__":
     rows, best = certify(Y_FLOAT)
     for m, a, L in rows:
-        print(f"m={m:2d}  a_m in {a.str(20)}   c >= {L.lower().str(20, radius=False)}")
-    print("CERTIFIED: c >=", best.lower().str(16, radius=False))
-    print("as decimal lower endpoint:", float(best.lower()))
+        print(f"m={m:2d}  a_m in {a.str(20)}   c >= {floor_decimal(L.lower(), 19)}")
+    print("CERTIFIED: c >=", floor_decimal(best.lower(), 15))

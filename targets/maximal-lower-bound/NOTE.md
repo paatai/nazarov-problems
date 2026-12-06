@@ -39,3 +39,4 @@ $\|M1_E\|_p^p/|E|\to p/(p-1)$ as $m\to\infty$, $K/m\to\infty$.
   cheese (remove subcubes with index sum ≡ 0 mod m; each axis-parallel line meets one hole per cell; Lemma 4.1 via integration along the
   longest side); (ii) A's localization + n-dimensional hull lemmas proved. Numerics n=3: no violations. Non-attainment conditional on B's
   1D Prop. 4.1. Hostile audit + blind reconstruction launched.
+- 2026-12-06 04:50 PT — c_n(p) = p/(p−1) for all n **[proved — verified]**. Next: paper (M1, M2, all n).

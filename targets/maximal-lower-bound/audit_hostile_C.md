@@ -34,7 +34,7 @@ Every displayed inequality and constant in §§1–7 and §9 was re-derived by h
 The independent numerics found no violation. They used:
 - an exact evaluator of $M_S$ on 3D pixel sets, validated against brute force;
 - an exhaustive per-line test of Lemma 4.1 (every pixel line, every interval, up to $P=512$, $k=4$);
-- Monte Carlo ratios on 13 Swiss-cheese configurations;
+- Monte Carlo ratios on 15 Swiss-cheese configurations ($k=2,3,4$; $m=2,\dots,5$; $P\le512$);
 - exact-kernel estimates of $T_3$ for route (ii).
 
 The remarks in §5 are non-blocking. They concern presentation and C's numerics, and none changes a statement used in either proof.
@@ -192,7 +192,7 @@ The maximum is $(m-1)/(2m)$ at level $k-1$ and shrinks by a factor $1-\rho$ per 
 
 **Columns.**
 - "Nontrivial" counts the sampled hole points where the (B1) bound is $<1$.
-- "Max ratio" is the maximum of $M_S/$(B1) over all sampled hole points of all levels. Values printed as 1.0000 by the driver are 0.99994–0.999996, at points where the bound is the trivial 1.
+- "Max ratio" is the maximum of $M_S/$(B1) over all sampled hole points of all levels. Values printed as 1.0000 by the driver are 0.99995–0.999996, at points where the bound is the trivial 1.
 - The deep-point columns refer to level 1. "Line" is the largest of the three axis-line maximal functions through the point.
 - "Aspect" is the median aspect ratio (longest/shortest side) of the optimal box at level-1 points.
 
@@ -209,10 +209,10 @@ The maximum is $(m-1)/(2m)$ at level $k-1$ and shrinks by a factor $1-\rho$ per 
 | 5 | (1,10) | 250 | 16/25 | 196 | 0.999996 | 0.795 vs 0.8 | 1.178 | 1.8 | 0.611 |
 | 2 | (1,2,2) | 32 | 1/8 | 0 | 0.9995 | 0.285 vs 0.25* | 1.219 | 17 | 0.087 |
 | 2 | (1,4,4) | 128 | 1/8 | 21 | 0.9993 | 0.225 vs 0.25 | 1.118 | 57 | 0.099 |
-| 2 | (1,8,8) | 512 | 1/8 | 367 | K3A | 0.211 vs 0.25 | 1.048 | 174 | 0.105 |
-| 2 | (1,16,4) | 512 | 1/8 | 280 | K3B | 0.206 vs 0.25 | 1.024 | 341 | 0.108 |
-| 3 | (1,4,4) | 432 | 8/27 | K3C | K3D | K3E | K3F | K3G | K3H |
-| 2 | (1,4,4,2) | 512 | 1/16 | K4A | K4B | K4C | K4D | K4E | K4F |
+| 2 | (1,8,8) | 512 | 1/8 | 367 | 0.999996 | 0.211 vs 0.25 | 1.048 | 174 | 0.105 |
+| 2 | (1,16,4) | 512 | 1/8 | 280 | 0.99996 | 0.206 vs 0.25 | 1.024 | 341 | 0.108 |
+| 3 | (1,4,4) | 432 | 8/27 | 57 | 0.99995 | 0.425 vs 0.444 | 1.288 | 12 | 0.290 |
+| 2 | (1,4,4,2) | 512 | 1/16 | 50 | 0.9989 | 0.111 vs 0.125 | 1.109 | 111 | 0.052 |
 
 \* At $N=(1,2,2)$ the (B1) bound is the trivial 1 at every sampled point, so exceeding $D_1$ there is allowed.
 
@@ -251,8 +251,8 @@ The maximum is $(m-1)/(2m)$ at level $k-1$ and shrinks by a factor $1-\rho$ per 
 | 2 | (1,4,4) | 2.769 | 2.75 | 2.134 | 3.63 ± 0.16 | 3.25 | 6.40 | 17.62 | 2 |
 | 2 | (1,8,8) | 2.580 | 2.75 | 2.136 | 4.16 ± 0.30 | 3.25 | 6.74 | 16.56 | 2 |
 | 2 | (1,16,4) | 2.723 | 2.75 | 2.168 | 4.24 ± 0.22 | 3.25 | 6.96 | 16.88 | 2 |
-| 3 | (1,4,4) | K3I | K3J | K3K | K3L | K3M | K3N | K3O | 2 |
-| 2 | (1,4,4,2) | K4G | K4H | K4I | K4J | K4K | K4L | K4M | 2 |
+| 3 | (1,4,4) | 2.074 | 2.056 | 1.822 | 8.48 ± 0.36 | 7.70 | 10.55 | 17.47 | 2 |
+| 2 | (1,4,4,2) | 3.237 | 2.875 | 2.336 | 2.19 ± 0.15 | 1.625 | 5.43 | 17.27 | 2 |
 
 At $p=1.5$ and $p=3$ the interior shows the same pattern relative to the level model. For example, at $(2,(1,64))$: interior 2.384 vs 2.707 at $p=1.5$, and 1.878 vs 2.250 at $p=3$. The exterior is within 0.6–5% of the far field at $p=1.5$.
 
@@ -302,7 +302,7 @@ The bound converges, at rate $O(1/j)$; it is dominated by the shell term $2n3^{n
 - boxes long in several directions do beat axis lines on holes for $m\ge3$, but never beat $D_i+\lambda_i/d_H$;
 - as $N$ grows, the interior ratio settles at or below the level model, and the box-versus-line gain at deep points tends to 1 ($m=2$);
 - as $m$ grows, interior/level model tends to 1 from below (0.86, 0.97, 0.99, 0.996 for $m=2,3,4,5$);
-- the 3D Swiss cheese beats the product set by a factor of 1.2–2.8 at $p=2$;
+- the 3D Swiss cheese beats the product set by a factor of 1.2–3.2 at $p=2$, with the largest factor at $k=4$;
 - the route (ii) constants hold with room to spare.
 
 **They do not show** the total ratio approaching $p/(p-1)$. At feasible resolutions $\lvert E\rvert\ge1/16$, and the exterior term (about $\lvert E\rvert^{p-1}K_{3,p}$) dominates, as C says. Reaching the asymptotic regime needs $m\to\infty$, $k\gg m$ and $N\to\infty$ simultaneously, with $P=N_1m^k\prod_{i\ge2}N_i$ pixels per side. The level model itself tends to $p/(p-1)$ only as $m\to\infty$; for $k=\infty$ it equals $1+\frac{\rho/(1-\rho)}{1-(1-\rho)^{p-1}}$, which is $\frac{2m-1}{m-1}$ at $p=2$. The convergence rests on the proof, i.e. on Theorem 7.1's explicit bound (§3.6), which these checks support term by term.
@@ -349,4 +349,7 @@ The bound converges, at rate $O(1/j)$; it is dominated by the shell term $2n3^{n
    - At $m=64$, $K=4$, the observed hull maximum is at least 1.0306 (§3.5), not 1.019.
    - The sentence "the proven $\eta_{m,3}$ is 4.5–14 times the observed excess" should read about 3.6–14.
    - This is still below $1+\eta_{64,3}=1.111$.
-8. **Rate (informational).** Along Remark 7.3 the explicit bound converges like $2n3^{n-1}/j$ (§3.6). With $r_0=\delta_j/j^2$, that term would become $2n3^{n-1}/j^2$, and the other three terms still vanish for $N=\lceil e^{j^3}\rceil$. C claims no rate.
+8. **Rate (informational).** Along Remark 7.3 the explicit bound is $\frac p{p-1}+O(1/j)$, and the shell term $2n3^{n-1}/j$ dominates the constant (§3.6).
+   - With $r_0=\delta_j/j^2$, that term becomes $2n3^{n-1}/j^2$, and the other terms still vanish for $N=\lceil e^{j^3}\rceil$, since $8je^{4j-j^3}\le1$ for $j\ge3$.
+   - The bound would then be $\frac p{p-1}+\frac p{(p-1)j}+O(j^{-2})$, where the remaining $1/j$ comes from $(1-\frac1j)^{-p}$.
+   - C claims no rate.

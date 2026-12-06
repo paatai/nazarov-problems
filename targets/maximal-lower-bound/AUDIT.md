@@ -39,4 +39,14 @@ n ≥ 3: conditional / sketched (round-2 constructor launched).
 - Verdict: **VALID** (routes (i) and (ii)).
 
 ## Hostile audit
-- Pending (`audit_hostile_C.md`).
+- Agent: fresh subagent, 2026-12-06 03:46 PT. File: `audit_hostile_C.md`.
+- Route (i): **VALID**. Route (ii): **VALID**. No fixes needed. Lemma 4.1 is a per-line bound integrated by Fubini in any direction (box
+  shape irrelevant); boundaries cost ≤ two partial cells per line per level; the hierarchy enters only through λ_i/g_i ≤ 4ρ/N; no
+  n-dimensional rising-sun argument used; parameters chosen in order; route (ii)'s new lemmas hold. Numerics: exact M_S on 3D sets up to
+  512³, exhaustive per-line test of Lemma 4.1 (15 configurations): no violation (totals at feasible sizes stay above p/(p−1); convergence
+  rests on the proof). Non-blocking: C's M_S code fails within 1e-9 of grid planes; two table entries low.
+
+## Conclusion (claim C)
+Hostile VALID + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 04:50 PT: c_n(p) = p/(p−1) for
+every n ≥ 1 and 1 < p < ∞ — the constant (p/(p−1))^{1/p} in the lower bound ||M f||_p ≥ (p/(p−1))^{1/p}||f||_p for the uncentered maximal
+operator over parallelepipeds (Lerner; Ivanisvili–Jaye–Nazarov) is sharp in every dimension. Non-attainment (C10) not verified.

@@ -1,0 +1,16 @@
+N=8 gmax=3.0 starts=200 time=7s
+  best per init: {'chirp': 0.4271, 'blocks': 0.4271, 'int': 0.4271, 'dil': 0.4271, 'rand': 0.4271}
+  best ratio 0.42709 (polished SOCP 0.42709);  integer best 0.62560;  real/int 0.6827
+  gaps-1 of best: [0.58, 0.689, 0.735, 0.751, 0.747, 0.719, 0.646]
+N=16 gmax=3.0 starts=200 time=24s
+  best per init: {'dil': 0.3591, 'chirp': 0.3591, 'int': 0.365, 'blocks': 0.365, 'rand': 0.421}
+  best ratio 0.35907 (polished SOCP 0.35907);  integer best 0.56436;  real/int 0.6363
+  gaps-1 of best: [0.619, 0.732, 0.787, 0.818, 0.836, 0.848, 0.855, 0.858, 0.858, 0.854, 0.846, 0.832, 0.81, 0.769, 0.686]
+N=24 gmax=3.0 starts=200 time=73s
+  best per init: {'chirp': 0.331, 'blocks': 0.331, 'dil': 0.3311, 'int': 0.3382, 'rand': 0.3819}
+  best ratio 0.33104 (polished SOCP 0.33102);  integer best 0.53684;  real/int 0.6166
+  gaps-1 of best: [0.633, 0.746, 0.801, 0.834, 0.855, 0.869, 0.88, 0.887, 0.892, 0.896, 0.898, 0.899, 0.899, 0.898, 0.896, 0.892, 0.887, 0.878, 0.867, 0.851, 0.826, 0.783, 0.699]
+N=32 gmax=3.0 starts=200 time=153s
+  best per init: {'chirp': 0.3171, 'dil': 0.3291, 'int': 0.3313, 'blocks': 0.332, 'rand': 0.4101}
+  best ratio 0.31707 (polished SOCP 0.31653);  integer best 0.52015;  real/int 0.6085
+  gaps-1 of best: [0.632, 0.743, 0.798, 0.831, 0.851, 0.866, 0.876, 0.883, 0.888, 0.892, 0.895, 0.897, 0.899, 0.901, 0.901, 0.901, 0.901, 0.9, 0.899, 0.897, 0.895, 0.893, 0.891, 0.887, 0.882, 0.873, 0.861, 0.844, 0.818, 0.775, 0.691]

@@ -1,7 +1,8 @@
 # Target lp-boundary — convergence time to the p-harmonic extension with boundary (P142-Q2)
 
-Status: literature verdict PARTIALLY SOLVED (catalog/openness/G_prob_comb.md, block P142-Q2). Note written 2026-12-06 by the
-note-writer (also constructor A). Claim tags: [proved], [conditional on X], [numerical], [failed], [to prove].
+Author: Paata Ivanisvili. Status: literature verdict PARTIALLY SOLVED (catalog/openness/G_prob_comb.md, block P142-Q2). Note written
+2026-12-06 by the note-writer (also constructor A). Claim tags: [proved] (after audit), [proved, unaudited], [conditional on X],
+[numerical], [failed], [open], [to prove].
 
 ## 1. Source (verbatim)
 G. Amir, F. Nazarov, Y. Peres, *Convergence rate of ℓ^p-energy minimization on graphs: sharp polynomial bounds and a phase
@@ -63,7 +64,7 @@ page numbers of our compilation of the v2 source, kept in /tmp)
   because $h$ is constant).
 - **GPZ Proposition 3.2** (p. 12): for $p\ge2$ and $f$ $p$-superharmonic in $I$, $\mathbb E[\mathcal E_p(f)-\mathcal E_p(f^\sharp)]\ge
   c_pF_*(N,p,D_G)(\mathcal E_p(f)-\mathcal E_p(h))$; the $\log(N/\epsilon)$ comes from Markov's inequality with $\mathcal E_p(f_0)\le N^2$
-  and $\mathcal E_p(f)-\mathcal E_p(h)\ge c\,\epsilon^pN^{1-p}D^{-1}$ when $\|f-h\|_\infty>\epsilon$ (proof of Thm 1.3(b), p. 28).
+  and $\mathcal E_p(f)-\mathcal E_p(h)\ge c\,\epsilon^pN^{-p}D_G^{-1}$ when $\|f-h\|_\infty>\epsilon$ (proof of Thm 1.3(b), p. 28).
 - **GPZ Proposition 1.6 / 5.1** ($p=2$): $\mathbb E\tau_2(\epsilon)\le 4t_B|I|\log(N/\epsilon)$, $t_B=\max_{v\in I}\mathbb E_v\tau_B$;
   for $f_0=\mathbb 1_I$: $\mathbb E\tau_2(\epsilon)\ge\max\{(1-\epsilon)t_B|I|/2,\ |I|H_{|I|}\}$. **Remark 5.6** (p. 47): on the star
   (centre in $B$) a log factor is necessary in any bound with prefactor $|I|t_B$; "This example does not settle whether the
@@ -93,13 +94,16 @@ page numbers of our compilation of the v2 source, kept in /tmp)
   concentrate on one vertex of a clique; constructor A §6) [heuristic].
 - The literal "every $\epsilon>0$" statement is false (§2).
 
-## 6. Claims ledger
-- C1 [to prove] $p=2$: $\mathbb E\tau_2(\epsilon)\le 2n\,\mathrm{Tr}(\mathcal G_B)\lceil\log_2(1/\epsilon)\rceil<2n^4\lceil\log_2(1/\epsilon)\rceil$,
-  $\mathcal G_B$ the Green kernel of SRW killed on $B$, $n=|I|$; no $|B|$-dependence.
-- C2 [to prove] (b): for all $p>1$, interior degrees $\le2$: $\mathbb E\tau_p(\epsilon)\le 4n^3\lceil\log_2(1/\epsilon)\rceil$.
-- C3 [to prove] (S2), $p\ge2$: $\mathbb E\tau_p(\epsilon)\le C_pF_*(n,p,D)^{-1}\log(2n/\epsilon)\le C_pn^{\beta_p}\log(2n/\epsilon)$, $n=|I|$.
-- C4 [to prove] reduction: (S1) follows from the per-scale lemma ML: $\sup_{G,\varphi,\delta\in(0,1]}S^\pm(\delta)\le C_pn^{\beta_p}$, where
-  $S^\pm(\delta)$ = mean time for the process from $h\pm\delta\mathbb 1_I$ to reach $\|f-h\|_\infty\le\delta/2$.
-- C5 [to prove] (c), $p>2$, constant boundary data: $\mathbb E\tau_p(\epsilon)\le C_pF_*(n,p,D)^{-1}(1+\log D+\log(1/\epsilon))$; in
-  particular $C_pn^3\log(2/\epsilon)$ (no $\log n$) when $D=O(1)$.
-- C6 [open] ML for $p>2$ and non-constant boundary data (numerical tests planned).
+## 6. Claims ledger (proofs in constructor_A.md; nothing here is audited yet)
+- C1 [proved, unaudited] (T1) $p=2$, $\epsilon\in(0,1)$: $\mathbb E\tau_2(\epsilon)\le 2n\,\mathrm{Tr}(\mathcal G)\lceil\log_2\frac1\epsilon\rceil\le2n^4\lceil\log_2\frac1\epsilon\rceil$,
+  $\mathcal G$ the Green function of SRW killed on $B$, $n=|I|$; no $|B|$-dependence; order $n^4$ attained (lollipop).
+- C2 [proved, unaudited] (C1) any $p>1$, all interior degrees $\le2$: $\mathbb E\tau_p(\epsilon)\le 2n^3\lceil\log_2\frac1\epsilon\rceil$.
+- C3 [proved, unaudited] (T2) (S2) for $p\ge2$: $\mathbb E\tau_p(\epsilon)\le2nH_n+C_pF_*(n,p,D)^{-1}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon$,
+  $n=|I|$, $D$ = interior average degree, uniform in $B$.
+- C4 [proved, unaudited] (T3) reduction: $\mathbb E\tau_p(\epsilon)\le\sum_{k<\lceil\log_2(1/\epsilon)\rceil}(S^+(2^{-k})+S^-(2^{-k}))$, where $S^\pm(\delta)$ =
+  mean time from $h\pm\delta\mathbb 1_I$ to $\|f-h\|_\infty\le\delta/2$. Hence (S1) follows from ML: $S^\pm(\delta)\le C_pn^{\beta_p}$ uniformly.
+- C5 [proved, unaudited] (T4) $p\ge2$, constant boundary data: $\mathbb E\tau_p(\epsilon)\le nH_n+C_pF_*(n,p,D)^{-1}(1+\log D+\log\frac1\epsilon)$;
+  $=O(n^3\log\frac2\epsilon)$ (no $\log n$) when $D=O(1)$.
+- C6 [open] ML for $p>2$ with non-constant data. [numerical] on lollipops, brooms, dumbbells, binary trees ($n\le64$,
+  $p\in\{2.5,3,4\}$, $\delta=2^{-k}$, $k\le10$): $\max_kS^+(2^{-k})/S^+(1)\le1.11$, not growing with $n$.
+- C7 [open] removal of $\log D$ in C5 for dense graphs; $1<p<2$ interior-only analogue; a $\log\frac1\epsilon$ lower bound.

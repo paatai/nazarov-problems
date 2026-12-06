@@ -107,3 +107,68 @@ My own searches (general web, MathOverflow, the Wayback captures of Nazarov's pa
 - The only company or AI-related names are in the final acknowledgment line, verbatim: "This work was done with Grok Bot and Cursor agents."
 - The bibliography names no publishers. "Cambridge" appears only as a place and in series titles, "University of Wisconsin–Madison" is an institution, and `web.archive.org` appears only inside the required URL.
 - Creator and Producer metadata are blank.
+
+---
+
+# Re-review of revised version
+
+Revised files: `main.tex` (md5 `bc6086a8…`, 656 lines) and `main.pdf` (13 pages), with `REVISIONS.md`. I diffed the revision against the exact copy I audited, which I had kept in `/tmp`, and checked every changed passage. I also re-read PRY v1 (source compiled, to confirm its numbering), searched the literature again, and compiled a temporary copy. I did not read `AUDIT_paper_1.md` or `targets/`.
+
+## FINAL VERDICT: PASS WITH MINOR REVISIONS
+
+No mathematical error was found, and the revision introduces none. All of my earlier requests are addressed accurately. One wording addition is required, R1 below: it cites a 1993 paper that explicitly posed the strong M-basis question for exponentials in L^p(μ). One further wording change, R2, is optional.
+
+### Exact wording changes
+
+**R1 (required).** In §1.1, at the end of the second paragraph, after "…so that nothing like \cite[Theorem~1.2]{BBB} holds there.", insert:
+
+> In connection with prediction theory, Miamee~\cite{Mi} raised the problem of finding conditions on a measure $\mu$ on $\T$ under which the exponentials form a strong M-basis of $L^p(\mu)$ (that is, are hereditarily complete; see Section~\ref{sec:hc}), called it an important open question, and obtained partial results. For $p=2$ and $\mu=w\,dm$ the exponentials form an M-basis exactly when $w$ is admissible (Lemma~\ref{lem:exact}); Theorem~\ref{thm:weights} shows that this does not imply the strong M-basis property, whereas $w\in A_2$ does (Remark~\ref{rem:A2}).
+
+Add the following entry to the bibliography, between [Ma] and [Naz]:
+
+> \bibitem[Mi]{Mi} A.~G. Miamee, \emph{On basicity of exponentials in $L^p(d\mu)$ and general prediction problems}, Period. Math. Hungar. \textbf{26} (1993), no.~2, 115--124.
+
+**R2 (optional).** In Remark 6.6, second paragraph, the remark sets f = pφ = w^{1/2}p, while in the proof of Theorem 6.3 f = h = w^{−1/2}p, so the roles of f and g are swapped. Replace "This is the first half of the proof of Theorem~\ref{thm:equiv}, where $f=w^{-1/2}p$ and $g=w^{1/2}p$ with $p=w^{1/2}h$." with:
+
+> Up to interchanging $f$ and $g$, this is the first half of the proof of Theorem~\ref{thm:equiv}, where $f=h=w^{-1/2}p$ and $g=hw=w^{1/2}p$ with $p=w^{1/2}h$.
+
+### My earlier requests
+
+| Request | Status |
+|---|---|
+| 1. Credit [PRY, Theorem 3.7] | **Done, accurate.** The PRY v1 statement says: for f, g ∈ L²[0,1], W(f, g) is wovenly complete iff f and g are nonzero a.e. and there are no p ∈ L²∖{0} and J with pf, pg in the L¹-closed spans of {e_n}_{n∈J} and {e_n}_{n∉J}. By PRY Lemma 3.6 this is the spectral form used in Remark 6.6. With φ = w^{1/2} and ψ = w^{−1/2} (both in L² for admissible w), f = pφ and g = pψ satisfy (1.1) with f ḡ = \|p\|², which gives the "only if" direction of Theorem C. Section 1.1 now says this direction "is not new", and the sentence after Theorem C is correct. |
+| 2. Cite [PRY, Remark 3.18(c)] | **Done, accurate.** PRY state that there is no f with σ(f) and −σ(1/f) disjoint when f has absolutely summable coefficients and never vanishes. Since σ(1/f̄) = −σ(1/f), this is the case p = ∞ of Theorem 4.3(i), as the new paragraph after Example 4.2 says. Its claims ∫ f·conj(1/f̄) = 1 and 1/p + 1/q > 1 are correct. |
+| 3. Remark 6.6 and [PRY, Remark 3.8] | **Done.** PRY Remark 3.8 is stated for nonzero L² functions with f ḡ > 0 and asserts that pf and pg never have disjoint spectra for p ∈ L². The wording is garbled, but this is its only reading. The witness p = w₁^{1/2}h is correct: p ∈ L²∖{0}, pψ = h has spectrum in A⋆, and pφ = w₁h has spectrum in ℤ∖A⋆. |
+| 4. Notation | **Done.** Remark 3.5 uses ζ_r and Φ_r; I checked the formulas again, including the Abel means and \|re^{−it} + r³e^{it}\| = r\|1+ζ_r\|, and there are no clashes. The proof of Corollary 7.9(c) uses ℓ. Remark 3.2 now separates "not both in L²" from "neither in L²". |
+
+### Novelty statement: does any source already make a counterexample implicit?
+
+I found no source that gives an admissible weight for which {e_n} is not hereditarily complete. The narrowed novelty claim is accurate.
+
+- **PRY.** Its only concrete incomplete weavings are those of Theorem 1.2, where f and g have disjoint spectra and p = 1. Since f, g ∈ L², Parseval gives ∫ f ḡ = 0, so no counterexample arises. The only other case is a generator that vanishes on a set of positive measure, in the proof of Theorem 3.7; this cannot happen here because w^{±1/2} > 0 almost everywhere. Example 3.16 concerns minimality, not completeness. PRY Remark 3.8 asserts the opposite of Theorem 6.4(a).
+- **Literature on exponential systems:**
+  - BBB §1, the Baranov–Belov–Borichev–Yakubovich survey (arXiv:1212.6014), Baranov's survey in the EMS Newsletter (2017) and Semenov v4 treat only non-integer frequencies with weight 1 or A₂.
+  - The classical constructions of Hamburger, Markus, Nikolski and Dovbysh–Nikolski–Sudakov are abstract.
+  - The operator-algebra M-basis examples (Larson–Wogen 1990, Azoff–Shehada 1993, Katavolos–Lambrou–Papadakis 1993, Lambrou–Longstaff 1994) are "staircase" M-bases of ℓ², not integer exponentials in L²(w).
+- **Prediction theory.** Miamee, Period. Math. Hungar. 26 (1993), 115–124, explicitly calls conditions on μ for {e^{inθ}} to be a strong M-basis of L^p(dμ) "an important open question", with partial results. The zbMATH review (Zbl 0844.60019) describes only a description of the annihilator. The 9 works citing Miamee (OpenAlex) concern prediction errors and duality, and none gives such a weight. This is directly relevant prior literature, hence R1.
+- **Residual risk.** The table of contents of Nikolski's book, including its exercises, shows no hereditary-completeness topic, but I could not see the full text. The paper's residual-risk sentence covers this honestly.
+
+### Other new text (no errors)
+
+- **Theorem 5.1.** The new L^p claim holds, since S(φ^p) ≤ S(φ) because 0 ≤ φ ≤ 1, and the bound is applied to \|f\|^p.
+- **Theorem 4.1.** The rename from j to l is consistent.
+- **Remark 5.2 and the cross-reference "Theorem A is Theorem 3.1(a)–(c)":** both correct.
+- **"Strong M-basis".** The definition matches [LL], since hereditary completeness forces the biorthogonal system to be total.
+- **Kolmogorov attribution:** correct, and consistent with Lemma 6.2.
+- **New and updated references:**
+  - [Ko] is verified: Zbl 0063.03291, Bull. Mosk. Gos. Univ. Mat. 2, no. 6, 1–40 (1941).
+  - [LL] is verified: Crossref, J. Approx. Theory 79(2), 243–259 (1994).
+  - [PRY] is v1 (14 Aug 2026, the only version), and [Se] is v4 (29 Sep 2026); both confirmed with the arXiv API.
+
+### Compilation
+
+- I copied `main.tex` to `/tmp/audit2_rev` and ran `latexmk -pdf`. Exit status 0, 13 pages.
+- `main.log` has no warnings, no undefined references and no over- or underfull boxes.
+- `pdftotext` output is identical to the shipped `main.pdf`.
+- Metadata: Author "Paata Ivanisvili", Creator and Producer empty.
+- Company names appear only in the final acknowledgment line, verbatim.
