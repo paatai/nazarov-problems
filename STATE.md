@@ -43,7 +43,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
 ## Fifth wave (launched 10:52 PT)
-- small-order-argument (P031-Q1 / N061): constructor running (bc-c09c51fd…).
+- small-order-argument (P031-Q1 / N061): constructor claims κ*(ρ) ≥ 1 − 86ρ and κ*(ρ) < 1; hostile (bc-ae8015e7…) and blind (bc-b207f3c0…) running.
 - triangle-dissection (W001-Q2 / N230): constructor running (bc-187bb856…).
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): constructor running (bc-6550d817…), launched 11:25 PT.
 - burgers-continuity (P046-Q4 / N171): constructor running (bc-d875cdfe…), launched 11:25 PT.

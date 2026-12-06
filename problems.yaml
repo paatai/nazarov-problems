@@ -1130,7 +1130,7 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES: κ*(ρ) ≥ 1 − 86ρ (so κ*(ρ) → 1 as ρ → 0), and κ*(ρ) < 1 for every ρ ∈ (0,1); true rate open'
   openness_file: catalog/openness/C1_random_zeros.md
   target: small-order-argument
 - id: N062

@@ -4,3 +4,5 @@
 7-iamond trap L=14: False
 7-iamond tri L=14: False
 7-iamond tri L=21: False
+7-iamond trap L=21: False
+7-iamond tri L=28: False

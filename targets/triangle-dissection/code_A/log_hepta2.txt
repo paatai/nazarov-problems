@@ -1,0 +1,3 @@
+[7-iamond tri L=28] cells=784 tiles needed=112.0 placements=1875 vars=14213 clauses=37020
+[7-iamond tri L=28] result=False time=1.2s
+[7-iamond tri L=35] cells=1225 tiles needed=175.0 placements=3072 vars=23348 clauses=60834
