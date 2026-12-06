@@ -311,7 +311,8 @@ def graph_stats(S, Rw, Rwm=None):
     out["deg2_sum"], out["M2_sum"] = int((degv ** 2).sum()), int((Mv ** 2).sum())
     out["hdeg"] = np.bincount(np.minimum(degv, HMAX - 1), minlength=HMAX)
     out["hM"] = np.bincount(np.minimum(Mv, HMAX - 1), minlength=HMAX)
-    out["hdM"] = np.bincount(np.minimum(degv - Mv, HMAX - 1), minlength=HMAX)
+    out["hdM"] = np.bincount(np.clip(degv - Mv, 0, HMAX - 1), minlength=HMAX)
+    out["n_M_gt_deg"] = int(np.sum(Mv > degv))
     out["dm_max"] = float(max(dm_edges)) if dm_edges else 0.0
     out["dm_hist"] = np.histogram(dm_edges, bins=np.arange(0, 8.25, 0.25))[0]
     out["deg1_idx"] = [int(m) for m, d in zip(np.where(min_)[0], degv) if d == 1]

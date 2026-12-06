@@ -1,0 +1,6 @@
+{
+ "pmean_tests": 350,
+ "pmean_worst_rel_err": 8.921519445388391e-08,
+ "pmean_closed_form_err": 1.3627987627273797e-14,
+ "deg2_p_independent": true
+}

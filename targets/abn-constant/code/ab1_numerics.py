@@ -114,8 +114,13 @@ def kb_in(c):
 def kb_out(c):
     """int_{|xi|>c} |F|^2 dxi = 8 int_0^inf sin(v)^2/(v sqrt(c^2+v^2)) dv."""
     c = mp.mpf(c)
-    f = lambda v: 8 * mp.sin(v) ** 2 / (v * mp.sqrt(c * c + v * v)) if v != 0 else mp.mpf(0)
-    return mp.quadosc(f, [0, mp.inf], omega=2)
+    V = 40 * mp.pi
+    f = lambda v: mp.sin(v) ** 2 / (v * mp.sqrt(c * c + v * v)) if v != 0 else mp.mpf(0)
+    head = mp.quad(f, mp.linspace(0, V, 81))
+    # tail: sin^2 = (1 - cos 2v)/2; int_V^inf dv/(v sqrt(c^2+v^2)) = asinh(c/V)/c
+    tail_mono = mp.asinh(c / V) / (2 * c)
+    tail_osc = mp.quadosc(lambda v: mp.cos(2 * v) / (v * mp.sqrt(c * c + v * v)), [V, mp.inf], omega=2) / 2
+    return 8 * (head + tail_mono - tail_osc)
 
 
 def kb_total_direct(c):

@@ -1,0 +1,26 @@
+# Target maximal-lower-bound — sharpness of $(p/(p-1))^{1/p}$ in the lower bound for uncentered maximal functions (P089-Q2 / P107-Q2)
+
+Status: literature verdict STILL OPEN (catalog/openness/A2_weights.md); an unpublished $n=1$ argument was found by the openness
+checker (to be proved/audited here). Attack launched 2026-12-05 23:05 PT. Claim tags: [proved], [conditional], [numerical], [failed].
+
+## 1. Sources (verbatim)
+P. Ivanisvili, B. Jaye, F. Nazarov, *Lower bounds for uncentered maximal functions in any dimension*, IMRN 2017, no. 8, 2464–2479,
+arXiv:1602.05895 (catalog P107-Q2):
+> We wonder if the constant $\bigl(\frac{p}{p-1}\bigr)^{1/p}$ is the best possible in Corollary 1 [...] We think that the argument
+> presented in [Lerner] [...] does not extend to high dimensions $n>1$.
+(Corollary 1: for the uncentered maximal function over parallelepipeds with sides parallel to $n$ fixed independent vectors,
+$\|M f\|_p\ge (p/(p-1))^{1/p}\|f\|_p$.) Also P089-Q2 (Ivanisvili–Jaye–Nazarov, "Lerner's inequality in arbitrary dimension", 2013
+poster): the same question first for the real line, then for parallelepipeds. Lerner (J. Anal. Math. 112 (2010)) proved the $n=1$ bound.
+
+## 2. Precise statements
+$c_n(p):=\inf_{0\le f\in L^p(\mathbb R^n),\,f\ne0}\|M_Sf\|_p^p/\|f\|_p^p$ ($M_S$ = strong maximal function = uncentered over axis-parallel
+rectangles, after a linear change of variables). Known: $p/(p-1)\le c_n(p)\le (p/(p-1))^n$. Questions: (Q-a) $c_1(p)=p/(p-1)$? (Q-b) $c_n(p)$ for $n\ge2$.
+
+## 3. Checker's argument for (Q-a) (catalog/openness/A2_weights.md, unverified)
+Hierarchical set $E$ ($N$ subclusters per cluster, gaps of relative size $1/m$, $K$ levels); $M=\max(M_L,M_R)$; rising-sun lemma
+$|\{M_R1_E>s\}|\le|E|/s$; inclusion–exclusion gives $|\{M1_E>s\}|\le 2|E|/s-|E|/D_k$ for $s\in[\rho D_k,\rho D_{k+1})$; integrating yields
+$\|M1_E\|_p^p/|E|\to p/(p-1)$ as $m\to\infty$, $K/m\to\infty$.
+
+## 4. Claims ledger
+- M1 [to prove] $c_1(p)=p/(p-1)$ for all $1<p<\infty$.
+- M2 [stretch] $n=2$: determine $c_2(p)$ or improve either bound (non-product near-extremizers; or a genuinely 2D lower bound $>p/(p-1)$).

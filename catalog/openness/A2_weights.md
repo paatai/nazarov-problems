@@ -8,7 +8,7 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 
 | Status | Count | IDs |
 |---|---|---|
-| SOLVED | 3 | P099-Q1 and P109-Q1 (twins; Hilbert transform by Lerner–Nazarov–Ombrosi 2020, dyadic martingale transforms by Osękowski 2021), P114-Q1 (negative; Domelevo–Petermichl–Treil–Volberg 2024 preprint) |
+| SOLVED | 3 | P099-Q1 and P109-Q1 (twins; Hilbert transform by Lerner–Nazarov–Ombrosi 2020, dyadic martingale transforms by Osękowski 2021), P114-Q1 (negative; Domelevo–Petermichl–Treil–Volberg (DPTV) 2024 preprint) |
 | PARTIALLY SOLVED | 5 | P089-Q1, P089-Q2 and P107-Q2 (twins; \(n=1\) only, by an argument found in this check), P099-Q2, P114-Q3 (sparse-form version, unrefereed 2026 preprint) |
 | STILL OPEN | 6 | P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
 | UNCLEAR | 1 | P103-Q1 (methodological question) |
@@ -67,12 +67,12 @@ Search results:
   - Lerner block: `Lerner maximal lower bound` 2; `centered maximal operator lower bounds` 22; `uncentered maximal function lower bounds` 3; `maximal operator fixed points` 295 (noise; first 35 titles scanned).
   - Weak \(A_1\) block: `weak Muckenhoupt Wheeden` 8; `"weak Muckenhoupt-Wheeden"` 1; `Muckenhoupt-Wheeden Bellman` 2; `Bellman function weak type A_1 weight martingale` 0; `Monge-Ampere Bellman weighted martingale transform` 0.
   - Sparse and matrix blocks: `convex body domination` 37; `matrix A_2 conjecture` 26; `"maximal function with exponent"` 0; `Treil Volberg matrix weights maximal function exponent 3/2` 0.
-  - CWW block: `"Chang-Wilson-Wolff"` 10.
+  - Chang–Wilson–Wolff block: `"Chang-Wilson-Wolff"` 10.
 - zbMATH Open (hits):
   - Lerner block: `ab:"Lerner" & ab:"lower bound" & ab:"maximal"` 2; `ti:centered & ti:maximal & py:2017-2026` 16; `ti:maximal & ti:"lower bounds" & py:2017-2026` 21.
   - Weak \(A_1\) block: `ti:"Muckenhoupt-Wheeden" & py:2018-2026` 7; `ti:"weak weighted" & ti:martingale` 1.
   - Matrix and convex-body blocks: `ti:"matrix" & ti:"A_2" & py:2024-2026` 2; `ti:"matrix weights" & py:2024-2026` 32; `ti:"convex body" & py:2023-2026` 41 (2 relevant); `ti:sparse & ti:"convex body"` 2.
-  - CWW block: `ti:Chang-Wilson-Wolff` 4.
+  - Chang–Wilson–Wolff block: `ti:Chang-Wilson-Wolff` 4.
   - These queries returned HTTP 404 (no hits or unsupported syntax): `ti:"Lerner" & ti:"maximal"`, `ti:"centered maximal" & ti:"lower bound"`, `ti:"Bellman function" & ti:"square function" & py:2021-2026`.
 - WebSearch, 5 results per query:
   - "Osękowski "Explicit counterexamples to the weak Muckenhoupt-Wheeden conjecture" Haar multipliers A_1 log sharp martingale transform"
@@ -121,11 +121,11 @@ Search results:
     - At \(p=n/(n-2)\) this gives \(\|M_0f_R-f_R\|_p=O(1)\), while \(\|f_R\|_p^p\gtrsim\log R\). Hence \(\|M_0f_R\|_p/\|f_R\|_p\to1\), and the inequality fails at the endpoint too.
     - Korry's theorem says there are no fixed points at \(p=n/(n-2)\); this shows the inequality fails there anyway.
 - Most recent confirmation of openness:
-  - Zbarsky (arXiv 2019 / JGA 2021): "It is natural to ask what is the maximal \(p_{0}(K)\) for which if \(1<p<p_{0}(K)\) then (\ref{ineq:Lerner}) holds." His results cover only \(d\le2\) and fixed points in \(d\ge3\).
+  - Zbarsky (arXiv 2019 / JGA 2021): "It is natural to ask what is the maximal \(p_{0}(K)\) for which if \(1<p<p_{0}(K)\) then [Lerner's inequality] holds." His results cover only \(d\le2\) and fixed points in \(d\ge3\).
   - No paper citing Zbarsky or Paata Ivanisvili–Zbarsky treats \(d\ge3\).
 - Best known results now:
   - \(n=1,2\): yes for all \(p\) and all \(K\).
-  - \(n\ge3\), balls: yes for \(1<p<p_1(n)\), where \(p_1(n)\) solves \(1+B(n)/(p-1)=2^{np}\) (so \(p_1(n)-1\) is exponentially small); no for \(p\ge n/(n-2)\); unknown for \(p_1(n)\le p<n/(n-2)\).
+  - \(n\ge3\), balls: yes for \(1<p<p_1(n)\), where \(p_1(n)\) solves \(1+\frac1{(p-1)B(n)}=2^{np}\). Here \(B(n)\) is the Besicovitch constant of P107, so \(p_1(n)-1\) is exponentially small. No for \(p\ge n/(n-2)\); unknown for \(p_1(n)\le p<n/(n-2)\).
   - \(n\ge3\), generic \(K\): unknown between \(p_1\) and \(q_0(K)\).
 - Searches done:
   - OpenAlex: citing P107 (5), Zbarsky (2), Paata Ivanisvili–Zbarsky (3), Pérez Lázaro (1); full text "Lerner's inequality" (27, mostly unrelated).
@@ -139,7 +139,7 @@ Search results:
 ### P089-Q2 / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
 - Statement: is \(\inf_{0\le f\ne0}\|M_{\mathcal Q}f\|_p^p/\|f\|_p^p=p/(p-1)\)? Here \(\mathcal Q\) is the family of all intervals on \(\mathbb R\), or, in \(\mathbb R^n\), of all parallelepipeds with sides parallel to \(n\) fixed independent vectors (the strong maximal function after a linear change of variables).
 - How each formulation differs: P089-Q2 (2013 poster) asks it first for the real line and then "the same question in the case of parallelepipeds". P107-Q2 (IMRN 2017) asks it for parallelepipeds in \(\mathbb R^n\), with \(n=1\) as the special case. The mathematical content is identical.
-- Status: PARTIALLY SOLVED (\(n=1\): yes, by an argument found in this check, unpublished; \(n\ge2\): open).
+- Status: STILL OPEN in the literature for all n (our unpublished argument for n=1 is recorded as project progress, audit pending: targets/mini-observations O3; n ≥ 2 open).
 - Evidence:
   - Lower bound \(p/(p-1)\): Lerner (J. Anal. Math. 112 (2010)) for \(n=1\); P107 Corollary 1 (Paata Ivanisvili–Jaye–Nazarov, IMRN 2017 no. 8, 2464–2479, arXiv:1602.05895, doi 10.1093/imrn/rnw106) for parallelepipeds.
   - No paper after 2016 addresses sharpness; the citing works and searches below found nothing.
@@ -154,7 +154,7 @@ Search results:
   - Case \(n\ge2\):
     - The fiberwise lower bound \(p/(p-1)\) holds.
     - For products, \(M_S(f_1\otimes f_2)=Mf_1\otimes Mf_2\), so products of the one-dimensional near-extremizers give \((p/(p-1))^n\).
-    - Products always multiply the ratios, because the level sets carry a factor \(\log(1/s)^{n-1}\). Nothing better than \((p/(p-1))^n\) is known.
+    - For product functions the ratio is exactly the product of the one-dimensional ratios, and their level sets carry a factor \(\log(1/s)^{n-1}\). So products cannot go below \((p/(p-1))^n\), and no non-product example doing better is known.
 - Most recent confirmation of openness: P107 (2017): "We wonder if the constant \(\bigl(\frac{p}{p-1}\bigl)^{1/p}\) is the best possible in Corollary 1 … We think that the argument presented in [ler] … does not extend to high dimensions \(n>1\)." No later statement was found. The 5 works citing P107 (Pérez Lázaro, Zbarsky, Paata Ivanisvili–Zbarsky, Lerner 2026, arXiv:1706.07539) do not address it.
 - Best known results now:
   - \(n=1\): the infimum equals \(p/(p-1)\) (this check).
@@ -175,11 +175,16 @@ Search results:
   - P107: \(A(n,p,1)=(1+\frac1{(p-1)B(n)})^{1/p}\), with \(B(n)\) the Besicovitch overlap constant (exponential in \(n\)). The dependence on \(\lambda\) is only qualitative (compactness).
   - Later works only re-use Besicovitch-type constants:
     - Pan–Dong, "Lower bounds for uncentered maximal functions on metric measure space", arXiv:2210.00526. These are uniform lower bounds on spaces with the Besicovitch covering property.
-    - Lerner, "On an improved restricted reverse weak-type bound for the maximal operator", Bull. LMS 58 (2026), doi 10.1112/blms.70419, arXiv:2601.19272. This bounds a related quantity, \(C_n(\lambda)\ge1+(1-\lambda)/(B_n\lambda)\), "follow[ing] a method from the paper by Ivanishvili–Jaye–Nazarov".
-  - Case \(n=1,2\): \(\varepsilon(n,p,\lambda)\) is bounded below uniformly in \(\lambda\), since \(M_\lambda\ge M_0\) and Zbarsky's centered result applies. So for (b) the decay as \(\lambda\to0\) is forced only for \(n\ge3\), \(p>n/(n-2)\) (balls). The case \(n\ge3\), \(p_1(n)\le p<n/(n-2)\) is tied to P089-Q1.
+    - Lerner, "On an improved restricted reverse weak-type bound for the maximal operator", Bull. LMS 58 (2026), doi 10.1112/blms.70419, arXiv:2601.19272. This bounds a related quantity, \(C_n(\lambda)\ge1+(1-\lambda)/(B_n\lambda)\), and states that its proof follows the method of P107.
+  - Case \(n=1,2\): \(\varepsilon(n,p,\lambda)\) is bounded below uniformly in \(\lambda\), since \(M_\lambda\ge M_0\) and Zbarsky's centered result applies.
+  - Balls, \(n\ge3\), \(p\ge n/(n-2)\) (observation of this check): \(\varepsilon(n,p,\lambda)\le(1+\lambda)^n-1\).
+    - Pointwise \(M_\lambda f\le(1+\lambda)^nM_0f\), because a ball \(B(c,r)\) with \(|x-c|\le\lambda r\) lies in \(B(x,(1+\lambda)r)\).
+    - In this range \(\inf\|M_0f\|_p/\|f\|_p=1\) (fixed points for \(p>n/(n-2)\); the endpoint by P089-Q1 above).
+  - Case \(n\ge3\), \(p_1(n)\le p<n/(n-2)\): tied to P089-Q1.
   - Parallelepipeds have the dimension-free bound \((p/(p-1))^{1/p}\); this does not transfer to cubes or balls.
 - Most recent confirmation of openness: no explicit later statement. Lerner (BLMS 2026) still obtains constants through the Besicovitch constant: "Observe that the constant \(B_n\) in Lemma … comes from the Besicovitch covering theorem." No dimension-free lower bound for the ball or cube maximal operator was found.
-- Best known results now: \(\varepsilon(n,p,1)\gtrsim1/((p-1)B(n))\) for \(p\) near 1, which is exponentially small in \(n\). No test functions are known with ratio tending to 1 as \(n\to\infty\). There is no rate as \(\lambda\to0\).
+- Best known results now: \(\varepsilon(n,p,1)\ge(1+\frac1{(p-1)B(n)})^{1/p}-1\approx\frac1{p(p-1)B(n)}\), which is exponentially small in \(n\). No test functions are known with ratio tending to 1 as \(n\to\infty\).
+  - As \(\lambda\to0\): the upper bound \(\varepsilon\le(1+\lambda)^n-1=O(n\lambda)\) holds for balls when \(n\ge3\), \(p\ge n/(n-2)\). There is no quantitative lower bound (P107's is qualitative).
 - Searches done:
   - OpenAlex: citing P107 (5); full text "lower bounds" + "uncentered maximal" (21).
   - arXiv: `uncentered maximal function lower bounds` (3).
@@ -259,7 +264,7 @@ Search results:
 - Status: UNCLEAR (programmatic; there are many partial answers but no precise target).
 - Evidence (partial answers):
   - Two-weight boundedness is lost:
-    - Reguera–Scurry, "On joint estimates for maximal functions and singular integrals in weighted spaces", Proc. AMS 141 (2013) 1705–1717, arXiv:1109.2027. Theorem 1.9 gives measures for which \(H\) is bounded but \(M\) is not, so the dominating positive sparse operators are unbounded too.
+    - Reguera–Scurry, "On joint estimates for maximal functions and singular integrals in weighted spaces", Proc. AMS 141 (2013) 1705–1717, arXiv:1109.2027. Theorem 1.9 gives measures for which \(H\) is bounded but \(M\) is not. Since sparse operators dominate \(M\), they are not uniformly bounded there either, so sparse domination cannot detect the boundedness of \(H\).
     - Hoang–Moen, "Muckenhoupt–Wheeden conjectures for sparse operators", arXiv:1609.03889. There, \(M\) is bounded in both directions but a sparse operator is unbounded, and the sparse weak endpoint fails.
   - Cancellation (Hardy spaces) is lost by positive forms. Conde-Alonso–Lorist–Rey, "Cancellative sparse domination", arXiv:2603.08446 (2026 preprint), introduce cancellative sparse forms to recover \(H^p\)/\(H^1\) information.
   - Matrix weights, where a loss is now quantified:
@@ -306,7 +311,7 @@ Search results:
 - Evidence:
   - Upper bound \(3/2\):
     - Bickel–Wick, "A study of the matrix Carleson embedding theorem with applications to sparse operators", arXiv:1503.06493, Theorem 1.4.
-    - Isralowitz–Kwon–Pott.
+    - Isralowitz–Kwon–Pott, "Matrix weighted norm inequalities for commutators and paraproducts with matrix symbols", J. London Math. Soc. 96 (2017) 243–270, doi 10.1112/jlms.12053.
     - P114.
   - Linear bound for "simple" (chain-like) sparse families: P114 Lemma 5.7. Petermichl's 9ECM survey: "simple sparse operators … enjoy linear matrix weighted bounds", and DPTV "use a sparse collection that just fails to be simple and construct on top of it a dyadic sparse paraproduct". That paraproduct is cancellative, not positive.
   - Treil–Volberg, "Matrix weights and a maximal function with exponent 3/2", Adv. Nonlinear Stud. 25 (2025) 285–297, doi 10.1515/ans-2023-0170.
@@ -327,7 +332,7 @@ Search results:
 - Status: PARTIALLY SOLVED (form version proved in an unrefereed 2026 preprint; pointwise version and optimal constants open).
 - Evidence:
   - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
-    - Theorem A: for \(1\le r,s<\infty\) with \(1/r+1/s>1\), an \((r,s)\)-sparse form bound for \(T\) with constant \(C_{\mathrm{Sp}}\) implies an \((r,s)\)-convex-body sparse form bound for the \(\mathbb C^n\)-valued extension, with constant \(\lesssim n^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}\) and a \(1/(2\cdot3^d)\)-sparse family. Dyadic versions are Theorems 2.6 and 2.8.
+    - Theorem A: for \(1\le r,s<\infty\) with \(1/r+1/s>1\), an \((r,s)\)-sparse form bound for \(T\) with constant \(C_{\mathrm{Sp}}\) implies an \((r,s)\)-convex-body sparse form bound for the \(\mathbb C^n\)-valued extension, with constant \(\lesssim n^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}\) and a \(1/(2\cdot3^d)\)-sparse family (\(d\) is the ambient dimension, \(\eta\) the sparseness of the scalar bound). Dyadic versions are Theorems 2.6 and 2.8.
     - Quote: "It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] … In this paper we provide a proof of the full general statement." Here [35] is P114.
   - Hytönen, "Some remarks on convex body domination", J. Math. Anal. Appl. 529 (2024) 127565, doi 10.1016/j.jmaa.2023.127565, arXiv:2301.00617: localized sparse estimates imply convex body domination (Corollary 5.4), with an \(n^{3/2}\)-type loss.
 - Most recent confirmation of openness: Laukkarinen–Lorist treat the form version as the conjecture; a pointwise-to-pointwise statement is not claimed.
@@ -357,7 +362,7 @@ Search results:
     - \(c\approx1.286\); the values were 1.2839, then 1.2859, as the grid step went from \(\sqrt3/1200\) to \(\sqrt3/4800\).
     - The result is insensitive to the \(\tau\)-cutoff at the finer grid.
     - Also \(\mathbb B(\sqrt3)\approx0.1342\) and \(\mathbb B(1)=0.5000\). \(\mathbb B/\Phi\) rises from 1.2571 at \(x=1\) to 1.2717 at \(1.25\) and 1.2855 at \(1.5\).
-- Most recent confirmation of openness: P135 (SPMJ 33 (2022), arXiv:2204.01336): "There exists a positive constant \(c\) (whose exact value remains unknown to us) such that \(\B(x)=c\Phi(x)\) for all \(x\ge\sqrt 3\)". There is no later mention, since P135 has no citing works.
+- Most recent confirmation of openness: P135 (SPMJ 33 (2022), arXiv:2204.01336): "There exists a positive constant \(c\) (whose exact value remains unknown to us) such that \(\mathbb B(x)=c\Phi(x)\) for all \(x\ge\sqrt 3\)". There is no later mention, since P135 has no citing works.
 - Best known results now: rigorous bounds \(1/(2\Phi(1))\approx1.2573\le c\le\frac14/\Phi(\sqrt3)\approx2.3956\). These follow from \(\mathbb B(1)=1/2\), the monotonicity of \(\mathbb B/\Phi\), and \(\mathbb B\le1/(1+x^2)\).
 - Searches done:
   - OpenAlex: citing P135 (0); full text "Chang-Wilson-Wolff" + "Bellman" (2022–2026, 2), "dyadic suspension bridge" (1).
@@ -379,7 +384,7 @@ Search results:
     - At some points a long jump is also nearly active, e.g. \(x\approx1.4\) with \(\tau\approx0.60\), linking \(x\) to \(\approx1.0\) and \(\approx2.5\).
     - At \(x=1\) the extremal move is \(\tau\to1\), giving \(\mathbb B(1)=\frac12[\mathbb B(0)+\mathbb B(\infty)]\).
     - Since \(\mathbb B(1)=1/2<c\,\Phi(1)\), \(\mathbb B\) cannot equal \(c\Phi\) near 1. So the transition must mix local (\(\Phi\)-harmonic) pieces with long jumps.
-- Most recent confirmation of openness: P135 (2022): "do not have any clear idea about what \(\B\) may be between \(1\) and \(\sqrt 3\)."
+- Most recent confirmation of openness: P135 (2022): "do not have any clear idea about what \(\mathbb B\) may be between \(1\) and \(\sqrt 3\)."
 - Best known results now: \(\mathbb B\circ\Phi^{-1}\) is concave, \(\mathbb B/\Phi\) is nondecreasing, \(\mathbb B\le1/(1+x^2)\), and the endpoint values \(\mathbb B(1)=1/2\), \(\mathbb B(\sqrt3)=c\Phi(\sqrt3)\).
 - Searches done: as for P135-Q1; 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);

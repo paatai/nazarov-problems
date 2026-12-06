@@ -1,0 +1,3017 @@
+area_order:
+- Weighted inequalities, Bellman functions and dyadic analysis
+- Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+- Random analytic functions and random zeros
+- Nodal sets, eigenfunctions and unique continuation
+- Convex and geometric analysis
+- Uncertainty principles, exponential sums and quasianalyticity
+- Approximation theory and Fourier analysis
+- Operator theory and partial differential equations
+- Probability, combinatorics and the Hamming cube
+- Problems from Nazarov's own problem page
+- Problems attributed to Nazarov in later papers
+problems:
+- id: N001
+  slug: the-exact-bellman-function-of-the-dyadic-carleso
+  title: the exact Bellman function of the dyadic Carleson embedding theorem
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P009-Q1
+  source: 'Nazarov–Treil'', The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis, St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)'
+  source_short: Nazarov–Treil'
+  year: 1996
+  literature_status: SOLVED
+  solution_citation: '- A. Melas, "The Bellman functions of dyadic-like maximal operators and related inequalities", Adv. Math. 192 (2005) 310–340, DOI 10.1016/j.aim.2004.04.013, found the formula by combinatorial arguments. - V. Vasyunin and A. Volberg, "Monge–Ampère equation and Bellman optimization of Carleson embedding theorems", Amer. Math. Soc. Transl. (2) 226 (2009) 195–238, DOI 10.1090/trans2/226/16, arXiv:0803'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N002
+  slug: is-the-strong-a-p-0-condition-sufficient-for-any
+  title: is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P009-Q2
+  source: 'Nazarov–Treil'', The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis, St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)'
+  source_short: Nazarov–Treil'
+  year: 1996
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N003
+  slug: matrix-jones-factorization-and-rubio-de-francia
+  title: matrix Jones factorization and Rubio de Francia extrapolation
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P009-Q3
+  - ATT-nazarov-treil-matrix-factorization-extrapolation
+  source: 'Nazarov–Treil'', The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis, St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)'
+  source_short: Nazarov–Treil'
+  year: 1996
+  literature_status: SOLVED
+  solution_citation: 'M. Bownik and D. Cruz-Uribe, "Extrapolation and factorization of matrix weights", arXiv:2210.09443, Math. Ann. 395 (2026), DOI 10.1007/s00208-026-03465-x. They prove a Rubio de Francia extrapolation theorem for matrix A_p weights, and a Jones-type factorization of matrix A_p weights in terms of matrix A_1 weights. D. Cruz-Uribe''s survey arXiv:2508.13352 says of these problems: "These problems were'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N004
+  slug: two-weight-l-p-p-2-bounds-for-the-haar-multiplie
+  title: 'two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent?'
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P011-Q1
+  source: Nazarov–Treil–Volberg, Bellman functions and two weight inequalities for Haar multipliers, Journal of the American Mathematical Society 12, no. 4, 909-928 (1999), arXiv:math/9711209
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N005
+  slug: are-the-five-conditions-independent
+  title: are the five conditions independent?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P011-Q2
+  source: Nazarov–Treil–Volberg, Bellman functions and two weight inequalities for Haar multipliers, Journal of the American Mathematical Society 12, no. 4, 909-928 (1999), arXiv:math/9711209
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N006
+  slug: are-the-green-potential-sufficient-conditions-fo
+  title: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P011-Q3
+  source: Nazarov–Treil–Volberg, Bellman functions and two weight inequalities for Haar multipliers, Journal of the American Mathematical Society 12, no. 4, 909-928 (1999), arXiv:math/9711209
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N007
+  slug: sharp-dimensional-growth-of-the-vector-dyadic-ca
+  title: sharp dimensional growth of the vector dyadic Carleson embedding
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P013-Q1
+  source: Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: SOLVED
+  solution_citation: '- M. Goldberg, "Asymptotic properties of the vector Carleson embedding theorem", Proc. Amer. Math. Soc. 130 (2002) 529–531, DOI 10.1090/S0002-9939-01-06109-3: "The dyadic Carleson embedding operator acting on ℂ^n-valued functions has norm at least C log n." - F. Nazarov, G. Pisier, S. Treil and A. Volberg, "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts", J. Reine'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N008
+  slug: the-harmonic-poisson-embedding-instead-of-the-dy
+  title: the harmonic (Poisson) embedding instead of the dyadic one
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P013-Q2
+  source: Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: SOLVED
+  solution_citation: NPTV 2002 (above). The zbMATH review lists "Carleson measures in the upper half-plane" among its objects and says the paper finds "the sharp dimensional estimates for our objects"; the continuous embedding grows like log n. D. Rydhe, "Two more counterexamples to the infinite dimensional Carleson embedding theorem", Int. Math. Res. Not. IMRN 2018, 7655–7680, DOI 10.1093/imrn/rnx120, arXiv:1608.0672
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N009
+  slug: a-measure-that-embeds-analytic-but-not-antianaly
+  title: a measure that embeds analytic but not antianalytic vector functions
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P013-Q3
+  - ATT-ntv-analytic-vs-antianalytic-carleson
+  source: Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: SOLVED
+  solution_citation: D. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negativ
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N010
+  slug: characterize-the-measures-that-embed-analytic-ve
+  title: characterize the measures that embed analytic vector functions
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P013-Q4
+  source: Nazarov–Treil–Volberg, Counterexample to the infinite dimensional Carleson embedding theorem, Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)
+  source_short: Nazarov–Treil–Volberg
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N011
+  slug: solve-the-bellman-equation-for-the-two-weight-in
+  title: solve the Bellman equation for the two-weight inequality (3.1)
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P018-Q1
+  source: 'Nazarov–Treil–Volberg, Bellman function in stochastic control and harmonic analysis, Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop '
+  source_short: Nazarov–Treil–Volberg
+  year: 2001
+  literature_status: SOLVED
+  solution_citation: 'V. Vasyunin and A. Volberg, "The Bellman functions for a certain two-weight inequality: a case study", Algebra i Analiz 18 (2006), no. 2, 24–56; St. Petersburg Math. J. 18 (2007) 201–222, DOI 10.1090/S1061-0022-07-00953-3. Vasyunin''s "Cincinnati lectures on Bellman functions", arXiv:1508.07668, §2, summarizes the result. - Setting: B(x;m,M) = sup |J|^{-1} Σ |(u,h_I)||(v,h_I)| under m² ≤ ⟨u⟩_I⟨v⟩_I'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N012
+  slug: is-solvability-of-the-interpreted-bellman-equati
+  title: is solvability of the (interpreted) Bellman equation necessary or sufficient?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P018-Q2
+  source: 'Nazarov–Treil–Volberg, Bellman function in stochastic control and harmonic analysis, Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop '
+  source_short: Nazarov–Treil–Volberg
+  year: 2001
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N013
+  slug: operators-that-almost-intertwine-two-singular-un
+  title: operators that almost intertwine two singular unitary operators
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P024-Q1
+  source: Nazarov–Volberg, The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces \(K_\theta\), Journal d'Analyse Mathématique 87, no. , 385-414 (2002)
+  source_short: Nazarov–Volberg
+  year: 2002
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N014
+  slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
+  title: the NTV conjecture for the two-weight Hilbert transform (background)
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P024-Q2
+  source: Nazarov–Volberg, The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces \(K_\theta\), Journal d'Analyse Mathématique 87, no. , 385-414 (2002)
+  source_short: Nazarov–Volberg
+  year: 2002
+  literature_status: SOLVED
+  solution_citation: '- M. Lacey, E. Sawyer, C.-Y. Shen and I. Uriarte-Tuero, "Two-weight inequality for the Hilbert transform: a real variable characterization, I", Duke Math. J. 163 (2014) 2795–2820, DOI 10.1215/00127094-2826690, arXiv:1201.4319. - M. Lacey, "Two-weight inequality for the Hilbert transform: a real variable characterization, II", Duke Math. J. 163 (2014) 2821–2840, DOI 10.1215/00127094-2826799, arXiv:'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N015
+  slug: the-iwaniec-conjecture-b-l-p-l-p-p-1-for-the-beu
+  title: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P032-Q1
+  source: Volberg–Nazarov, Heating of the Ahlfors-Beurling operator, and estimates of its norm, St. Petersburg Mathematical Journal 15, no. 4, 563-573 (2004)
+  source_short: Volberg–Nazarov
+  year: 2004
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N016
+  slug: how-to-use-burkholder-s-function-without-subordi
+  title: how to use Burkholder's function without subordination
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P032-Q2
+  source: Volberg–Nazarov, Heating of the Ahlfors-Beurling operator, and estimates of its norm, St. Petersburg Mathematical Journal 15, no. 4, 563-573 (2004)
+  source_short: Volberg–Nazarov
+  year: 2004
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N017
+  slug: real-variable-two-weight-characterization-for-ca
+  title: real-variable two-weight characterization for Calderón–Zygmund operators (background)
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P043-Q1
+  - P077-Q1
+  source: Nazarov–Treil–Volberg, Two weight inequalities for individual Haar multipliers and other well localized operators, Math. Res. Lett. 15 (2008), no. 3, 583--597, arXiv:math/0702758
+  source_short: Nazarov–Treil–Volberg
+  year: 2007
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N018
+  slug: can-one-bump-only-one-weight
+  title: can one bump only one weight?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P077-Q2
+  source: Nazarov–Reznikov–Treil–Volberg, A Bellman function proof of the $L^2$ bump conjecture, Journal d'Analyse Mathématique 121, no. , 255-277 (2013), arXiv:1202.2406
+  source_short: Nazarov–Reznikov–Treil–Volberg
+  year: 2012
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+  target: mini-observations
+- id: N019
+  slug: how-can-one-bump-general-non-absolutely-continuo
+  title: how can one bump general (non-absolutely-continuous) measures?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P077-Q3
+  source: Nazarov–Reznikov–Treil–Volberg, A Bellman function proof of the $L^2$ bump conjecture, Journal d'Analyse Mathématique 121, no. , 255-277 (2013), arXiv:1202.2406
+  source_short: Nazarov–Reznikov–Treil–Volberg
+  year: 2012
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N020
+  slug: the-one-sided-separated-bump-conjecture
+  title: the one-sided (separated) bump conjecture
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P087-Q1
+  source: Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653
+  source_short: Nazarov–Reznikov–Volberg
+  year: 2013
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N021
+  slug: can-the-integrability-restriction-in-theorem-3-1
+  title: can the ε-integrability restriction in Theorem 3.1 be removed?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P087-Q2
+  source: Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653
+  source_short: Nazarov–Reznikov–Volberg
+  year: 2013
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N022
+  slug: does-the-bellman-function-b-with-properties-27-e
+  title: does the Bellman function B with properties (27) exist?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P087-Q3
+  source: Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653
+  source_short: Nazarov–Reznikov–Volberg
+  year: 2013
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A1_bellman.md
+- id: N023
+  slug: lerner-s-inequality-for-the-centered-maximal-fun
+  title: Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\))
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P089-Q1
+  source: Ivanisvili–Jaye–Nazarov, Lerner's inequality in arbitrary dimension
+  source_short: Ivanisvili–Jaye–Nazarov
+  year: 2013
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N024
+  slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
+  title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P089-Q2
+  - P107-Q2
+  source: Ivanisvili–Jaye–Nazarov, Lerner's inequality in arbitrary dimension
+  source_short: Ivanisvili–Jaye–Nazarov
+  year: 2013
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+  target: maximal-lower-bound
+- id: N025
+  slug: is-w-a-1-w-a-1-sharp-for-the-weighted-weak-type
+  title: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P099-Q1
+  - P109-Q1
+  source: 'Nazarov–Reznikov–Vasyunin–Volberg, A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators, Preprint, arXiv:1506.04710 [math.AP] (2015), arXiv:1506.04710'
+  source_short: Nazarov–Reznikov–Vasyunin–Volberg
+  year: 2015
+  literature_status: SOLVED
+  solution_citation: '- Hilbert transform: Lerner–Nazarov–Ombrosi (= P119), "On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture", Anal. PDE 13 (2020) 1939–1954, arXiv:1710.07700, doi 10.2140/apde.2020.13.1939. Theorem: "There exists \(c''>0\) such that for all \(t\ge1\), \(\varphi_H(t)\ge c''t\log(e+t)\)". - Martingale transforms: Osękowski, "Explicit counterexamples to the weak Muckenhoupt–Wheed'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N026
+  slug: does-allowing-multipliers-j-1-instead-of-1-chang
+  title: does allowing multipliers \(|\varepsilon_J|\le1\) instead of \(\pm1\) change the weighted weak-type norm?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P099-Q2
+  source: 'Nazarov–Reznikov–Vasyunin–Volberg, A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators, Preprint, arXiv:1506.04710 [math.AP] (2015), arXiv:1506.04710'
+  source_short: Nazarov–Reznikov–Vasyunin–Volberg
+  year: 2015
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N027
+  slug: a-bellman-function-for-the-weighted-weak-type-es
+  title: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P099-Q3
+  - P109-Q2
+  source: 'Nazarov–Reznikov–Vasyunin–Volberg, A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators, Preprint, arXiv:1506.04710 [math.AP] (2015), arXiv:1506.04710'
+  source_short: Nazarov–Reznikov–Vasyunin–Volberg
+  year: 2015
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N028
+  slug: what-information-is-lost-when-calder-n-zygmund-o
+  title: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P103-Q1
+  source: 'Lerner–Nazarov, Intuitive dyadic calculus: the basics, Expositiones Mathematicae 37, no. 3, 225-265 (2019), arXiv:1508.05639'
+  source_short: Lerner–Nazarov
+  year: 2015
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N029
+  slug: the-true-dependence-of-a-n-p-1-on-the-dimension
+  title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P107-Q1
+  source: Ivanisvili–Jaye–Nazarov, Lower bounds for uncentered maximal functions in any dimension, IMRN. International Mathematics Research Notices 2017, no. 8, 2464-2479 (2017), arXiv:1602.05895
+  source_short: Ivanisvili–Jaye–Nazarov
+  year: 2016
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N030
+  slug: the-matrix-a-2-conjecture-linear-bound-for-czos
+  title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P114-Q1
+  source: Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907
+  source_short: Nazarov–Petermichl–Treil–Volberg
+  year: 2017
+  literature_status: SOLVED
+  solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N031
+  slug: better-matrix-weighted-estimates-for-positive-sp
+  title: better matrix-weighted estimates for (positive) sparse operators
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P114-Q2
+  source: Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907
+  source_short: Nazarov–Petermichl–Treil–Volberg
+  year: 2017
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N032
+  slug: does-scalar-sparse-domination-imply-convex-body
+  title: does scalar sparse domination imply convex body domination?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P114-Q3
+  source: Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907
+  source_short: Nazarov–Petermichl–Treil–Volberg
+  year: 2017
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N033
+  slug: the-exact-constant-c-in-b-c-on-3-chang-wilson-wo
+  title: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P135-Q1
+  source: 'Nazarov–Vasyunin–Volberg, On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study, St. Petersburg Mathematical Journal 33, no. 4, 633-659 (2022), arXiv:2204.01336'
+  source_short: Nazarov–Vasyunin–Volberg
+  year: 2022
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N034
+  slug: what-is-b-on-1-3
+  title: what is \(\mathbb B\) on \((1,\sqrt3)\)?
+  area: Weighted inequalities, Bellman functions and dyadic analysis
+  catalog_ids:
+  - P135-Q2
+  source: 'Nazarov–Vasyunin–Volberg, On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study, St. Petersburg Mathematical Journal 33, no. 4, 633-659 (2022), arXiv:2204.01336'
+  source_short: Nazarov–Vasyunin–Volberg
+  year: 2022
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/A2_weights.md
+- id: N035
+  slug: principal-values-for-general-czos-on-nonhomogene
+  title: Principal values for general CZOs on nonhomogeneous spaces
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P030-Q1
+  source: Nazarov–Treil–Volberg, The \(Tb\)-theorem on non-homogeneous spaces., Acta Mathematica 190, no. 2, 151-239 (2003)
+  source_short: Nazarov–Treil–Volberg
+  year: 2003
+  literature_status: SOLVED
+  solution_citation: '- Jaye–Nazarov, "Three revolutions in the kernel are worse than one", IMRN 2018, doi 10.1093/imrn/rnx101, arXiv:1307.3678 (= P094), Thm 1.1 and §8. For \(K(z)=\bar z/z^2\) there is a purely unrectifiable probability measure with \(\mu(B(z,r))\le Cr\) and \(\mathcal H^1(\operatorname{supp}\mu)<\infty\). Its \(T_\mu\) is bounded on \(L^2(\mu)\), yet \(T_\mu(1)\) fails to exist as a principal value \'
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N036
+  slug: mutual-non-implications-between-four-weak-bounde
+  title: Mutual (non-)implications between four weak-boundedness conditions
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P030-Q2
+  source: Nazarov–Treil–Volberg, The \(Tb\)-theorem on non-homogeneous spaces., Acta Mathematica 190, no. 2, 151-239 (2003)
+  source_short: Nazarov–Treil–Volberg
+  year: 2003
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N037
+  slug: multidimensional-curvature-type-criterion-for-l
+  title: Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P049-Q1
+  source: Nazarov–Volberg, On analytic capacity of portions of continuum and a question of T.\,Murai, Mitrea, Dorina (ed.) et al., Perspectives in partial differential equations, harmonic analysis and applications. A volume in honor of Vladimir G. Maz'
+  source_short: Nazarov–Volberg
+  year: 2008
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N038
+  slug: exact-rate-of-decay-of-fav-k-n
+  title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P052-Q1
+  source: Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942
+  source_short: Nazarov–Peres–Volberg
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N039
+  slug: does-fav-k-n-decay-like-n-1
+  title: Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)?
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P052-Q2
+  source: Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942
+  source_short: Nazarov–Peres–Volberg
+  year: 2008
+  literature_status: SOLVED
+  solution_citation: 'Bateman–Volberg, "An estimate from below for the Buffon needle probability of the four-corner Cantor set", Math. Res. Lett. 17 (2010), no. 5, 959–967, doi 10.4310/MRL.2010.v17.n5.a12, proves \(\mathrm{Fav}(\mathcal K_n)\ge c\log n/n\). Dąbrowski (arXiv:2610.35502) notes the \(1/n\) rate "initially … was conjectured to be sharp. Surprisingly, Bateman and Volberg … found a geometric argument giving '
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N040
+  slug: beating-the-n-1-4-barrier-for-the-upper-bound
+  title: Beating the \(n^{-1/4}\) barrier for the upper bound
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P052-Q3
+  source: Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942
+  source_short: Nazarov–Peres–Volberg
+  year: 2008
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N041
+  slug: mateu-prat-verdera-conjecture-for-non-integer-s
+  title: Mateu–Prat–Verdera conjecture for non-integer \(s\)
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P053-Q1
+  - P083-Q1
+  - P097-Q1
+  - P104-Q2
+  - P108-Q1
+  - P110-Q2
+  - P111-Q1
+  source: 'Eiderman–Nazarov–Volberg, Vector-valued Riesz potentials: Cartan type estimates and related capacities, Proceedings of the London Mathematical Society. Third Series 101, no. 3, 727-758 (2010), arXiv:0801.1855'
+  source_short: Eiderman–Nazarov–Volberg
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N042
+  slug: is-the-pivotal-condition-necessary-for-two-weigh
+  title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P069-Q1
+  source: Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596
+  source_short: Nazarov–Treil–Volberg
+  year: 2010
+  literature_status: SOLVED
+  solution_citation: Lacey–Sawyer–Uriarte-Tuero, "The two weight inequality for Hilbert transform, coronas, and energy conditions", arXiv:1108.2319, show the pivotal condition is not necessary. The final characterization (next block) uses energy conditions instead.
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N043
+  slug: two-weight-t1-theorem-for-the-hilbert-transform
+  title: Two-weight T1 theorem for the Hilbert transform with no extra assumptions
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P069-Q2
+  - ATT-ntv-two-weight-hilbert-t1
+  source: Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596
+  source_short: Nazarov–Treil–Volberg
+  year: 2010
+  literature_status: SOLVED
+  solution_citation: '- Lacey–Sawyer–Shen–Uriarte-Tuero, Duke Math. J. 163 (2014) 2795–2820, doi 10.1215/00127094-2826690, and Lacey, Duke Math. J. 163 (2014) 2821–2840, doi 10.1215/00127094-2826799: the characterization for measures without common point masses. - Hytönen, "The two-weight inequality for the Hilbert transform with general measures", Proc. LMS 117 (2018) 483–526, doi 10.1112/plms.12136: general measures.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N044
+  slug: a-direct-proof-that-a-2-implies-helson-szeg
+  title: A direct proof that \(A_2\) implies Helson–Szegő
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P069-Q3
+  source: Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596
+  source_short: Nazarov–Treil–Volberg
+  year: 2010
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N045
+  slug: unboundedness-of-the-s-riesz-transform-of-s-dime
+  title: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P075-Q1
+  - P092-Q1
+  source: Eiderman–Nazarov–Volberg, The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$, Journal d'Analyse Mathématique 122, no. , 1-23 (2014), arXiv:1109.2260
+  source_short: Eiderman–Nazarov–Volberg
+  year: 2011
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N046
+  slug: david-semmes-problem-in-codimension-1-ad-regular
+  title: David–Semmes problem in codimension > 1 (AD-regular case)
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P082-Q1
+  - P110-Q1
+  source: 'Nazarov–Tolsa–Volberg, On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1, Acta Mathematica 213, no. 2, 237-321 (2014), arXiv:1212.5229'
+  source_short: Nazarov–Tolsa–Volberg
+  year: 2012
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N047
+  slug: maximum-principle-for-riesz-transforms-below-cod
+  title: Maximum principle for Riesz transforms below codimension 1
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P082-Q2
+  - P083-Q3
+  - P118-Q1
+  - ATT-eiderman-nazarov-riesz-maximum-principle
+  source: 'Nazarov–Tolsa–Volberg, On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1, Acta Mathematica 213, no. 2, 237-321 (2014), arXiv:1212.5229'
+  source_short: Nazarov–Tolsa–Volberg
+  year: 2012
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N048
+  slug: power-type-instead-of-logarithmic-dependence-on
+  title: Power-type instead of logarithmic dependence on the number of large-density scales
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P083-Q2
+  source: Jaye–Nazarov–Volberg, The fractional Riesz transform and an exponential potential, St. Petersburg Mathematical Journal 24, no. 6, 903-938 (2013), arXiv:1204.2135
+  source_short: Jaye–Nazarov–Volberg
+  year: 2012
+  literature_status: SOLVED
+  solution_citation: '- JNRT, Mem. AMS 266 (2020), arXiv:1602.02821, Theorem 4.1. Let \(s\in(d-1,d)\) and let \(\mu\) be finite with growth. If \(|\langle\mathcal R(f\mu),1\rangle_\mu|\le\|f\|_{L^2(\mu)}\sqrt{\mu(\mathbb R^d)}\) for all mean-zero \(f\in\operatorname{Lip}_0\), then \(\sum_{Q\in\mathcal D}D_\mu(Q)^2\mu(Q)\le C\mu(\mathbb R^d)\) "where \(C>0\) depends only on \(s\) and \(d\)". - From \(\|R\mu\|_{L^\infty}'
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N049
+  slug: hofmann-s-local-tb-problem-without-buffering-sup
+  title: Hofmann's local Tb problem without buffering, super-duality range
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P085-Q1
+  source: Hytönen–Nazarov, The local Tb theorem with rough test functions, Advances in Mathematics 372, no. , Article ID 107306, 35 p. (2020), arXiv:1206.0907
+  source_short: Hytönen–Nazarov
+  year: 2012
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N050
+  slug: rectifiability-from-a-bounded-n-riesz-transform
+  title: Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P086-Q1
+  source: Nazarov–Tolsa–Volberg, The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions, Publicacions Matemàtiques 58, no. 2, 517-532 (2014), arXiv:1212.5431
+  source_short: Nazarov–Tolsa–Volberg
+  year: 2012
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N051
+  slug: flatness-of-ad-regular-reflectionless-measures-f
+  title: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P091-Q1
+  source: 'Jaye–Nazarov, Reflectionless measures and the Mattila-Melnikov-Verdera uniform rectifiability theorem, Klartag, Bo''az (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2011--2013. Cham: Springer (ISBN 978-3, arXiv:1307.1156'
+  source_short: Jaye–Nazarov
+  year: 2013
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N052
+  slug: classification-of-reflectionless-measures-for-th
+  title: Classification of reflectionless measures for the \(s\)-Riesz transform
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P092-Q2
+  - P104-Q1
+  - ATT-jaye-nazarov-reflectionless-rigidity
+  source: Jaye–Nazarov, Reflectionless measures for Calderón-Zygmund operators, Preprint, arXiv:1309.6661 [math.AP] (2013), arXiv:1309.6661
+  source_short: Jaye–Nazarov
+  year: 2013
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N053
+  slug: an-ad-regular-purely-unrectifiable-measure-with
+  title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P094-Q1
+  source: Jaye–Nazarov, Three revolutions in the kernel are worse than one, IMRN. International Mathematics Research Notices 2018, no. 23, 7305-7317 (2018), arXiv:1307.3678
+  source_short: Jaye–Nazarov
+  year: 2013
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N054
+  slug: measures-in-c-whose-principal-value-cauchy-trans
+  title: Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P097-Q2
+  source: 'Jaye–Nazarov, Reflectionless measures for Calderón-Zygmund Operators I: Basic Theory, Journal d''Analyse Mathématique 135, no. 2, 599-638 (2018), arXiv:1409.8556'
+  source_short: Jaye–Nazarov
+  year: 2014
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N055
+  slug: growth-at-infinity-of-nonzero-reflectionless-mea
+  title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P104-Q3
+  source: 'Jaye–Nazarov, Reflectionless measures for Calderón-Zygmund operators II: Wolff potentials and rectifiability, Journal of the European Mathematical Society (JEMS) 21, no. 2, 549-583 (2019), arXiv:1507.08329'
+  source_short: Jaye–Nazarov
+  year: 2015
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N056
+  slug: does-boundedness-of-all-homogeneous-odd-czos-imp
+  title: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P108-Q2
+  source: Jaye–Nazarov, On the boundedness of non-integer dimension Calderón-Zygmund Operators with antisymmetric kernels, Preprint, arXiv:1604.02014 [math.CA] (2016), arXiv:1604.02014
+  source_short: Jaye–Nazarov
+  year: 2016
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N057
+  slug: integer-dimensional-analogue-is-the-girela-sarri
+  title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P108-Q3
+  source: Jaye–Nazarov, On the boundedness of non-integer dimension Calderón-Zygmund Operators with antisymmetric kernels, Preprint, arXiv:1604.02014 [math.CA] (2016), arXiv:1604.02014
+  source_short: Jaye–Nazarov
+  year: 2016
+  literature_status: SOLVED
+  solution_citation: 'Jaye–Nazarov–Tolsa, "The measures with an associated square function operator bounded in \(L^2\)", Adv. Math. 339 (2018) 60–112, doi 10.1016/j.aim.2018.09.025, arXiv:1612.04754 (= P110), Theorem 1.3 (`equivalences`). For non-atomic \(\mu\) the following are equivalent: - (i) all CZOs with smooth odd \(s\)-dimensional kernels are bounded; - (ii) all Mattila–Preiss CZOs are bounded; - (iii) the squa'
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N058
+  slug: direct-proof-of-the-implications-between-square
+  title: Direct proof of the implications between square-function and SIO boundedness
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P110-Q3
+  source: Jaye–Nazarov–Tolsa, The measures with an associated square function operator bounded in $L^2$, Advances in Mathematics 339, no. , 60-112 (2018), arXiv:1612.04754
+  source_short: Jaye–Nazarov–Tolsa
+  year: 2016
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N059
+  slug: structure-of-symmetric-measures
+  title: Structure of \(\varphi\)-symmetric measures
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P110-Q4
+  source: Jaye–Nazarov–Tolsa, The measures with an associated square function operator bounded in $L^2$, Advances in Mathematics 339, no. , 60-112 (2018), arXiv:1612.04754
+  source_short: Jaye–Nazarov–Tolsa
+  year: 2016
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N060
+  slug: full-description-of-reflectionless-measures-for
+  title: Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition
+  area: Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability
+  catalog_ids:
+  - P111-Q2
+  source: Jaye–Nazarov–Reguera–Tolsa, The Riesz transform of codimension smaller than one and the Wolff energy, Memoirs of the American Mathematical Society 1293, no. , v, 97~p. (2020), arXiv:1602.02821
+  source_short: Jaye–Nazarov–Reguera–Tolsa
+  year: 2016
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/B_riesz.md
+- id: N061
+  slug: 1-as-0-in-coarse-equidistribution-of-the-argumen
+  title: $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P031-Q1
+  source: Nazarov–Sodin, Coarse equidistribution of the argument of entire functions of finite order, Mat. Fiz. Anal. Geom. 11 (2004), 492--506., arXiv:math/0410341
+  source_short: Nazarov–Sodin
+  year: 2004
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N062
+  slug: marshall-smith-angular-mass-inequality-without-u
+  title: Marshall–Smith angular-mass inequality without univalence
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P031-Q2
+  source: Nazarov–Sodin, Coarse equidistribution of the argument of entire functions of finite order, Mat. Fiz. Anal. Geom. 11 (2004), 492--506., arXiv:math/0410341
+  source_short: Nazarov–Sodin
+  year: 2004
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N063
+  slug: matching-or-transport-to-gef-zeros-and-to-s-g-wi
+  title: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q1
+  - P067-Q9
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N064
+  slug: tail-of-the-length-of-the-gradient-curve-to-the
+  title: Tail of the length of the gradient curve to the sink
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q2
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N065
+  slug: en-z-8-3
+  title: $\mathbb EN_z=8/3$
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q3
+  - P067-Q11
+  - ATT-nsv-allocation-basin-neighbours
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: claimed, audit pending
+  openness_file: catalog/openness/C1_random_zeros.md
+  target: gef-basins
+- id: N066
+  slug: tails-of-the-number-n-z-of-neighbouring-basins
+  title: Tails of the number $N_z$ of neighbouring basins
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q4
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N067
+  slug: number-m-of-basins-meeting-at-a-local-maximum-me
+  title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q5
+  - P067-Q11
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: claimed, audit pending
+  openness_file: catalog/openness/C1_random_zeros.md
+  target: gef-basins
+- id: N068
+  slug: almost-sure-topological-restrictions-on-finite-p
+  title: Almost-sure topological restrictions on finite parts of the skeleton
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q6
+  - P067-Q12
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N069
+  slug: skeletons-realized-for-n-uniform-points-on-the-s
+  title: Skeletons realized for $N$ uniform points on the sphere
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P037-Q7
+  - ATT-nsv-allocation-maxima-graph
+  source: Nazarov–Sodin–Volberg, Transportation to random zeroes by the gradient flow, Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007), arXiv:math/0510654
+  source_short: Nazarov–Sodin–Volberg
+  year: 2005
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N070
+  slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
+  title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P064-Q1
+  - P067-Q1
+  source: 'Nazarov–Sodin, Fluctuations in random complex zeroes: Asymptotic normality revisited, Int. Math. Res. Not. IMRN 2011, no. 24, 5720-5759, arXiv:1003.4251'
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N071
+  slug: is-r-r-h-sufficient-for-normality-when-h-c-0
+  title: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$?
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P064-Q2
+  - P067-Q2
+  source: 'Nazarov–Sodin, Fluctuations in random complex zeroes: Asymptotic normality revisited, Int. Math. Res. Not. IMRN 2011, no. 24, 5720-5759, arXiv:1003.4251'
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N072
+  slug: normality-for-h-c-l-2-0-1-0
+  title: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P064-Q3
+  - P067-Q3
+  source: 'Nazarov–Sodin, Fluctuations in random complex zeroes: Asymptotic normality revisited, Int. Math. Res. Not. IMRN 2011, no. 24, 5720-5759, arXiv:1003.4251'
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N073
+  slug: zeros-as-weakly-correlated-perturbations-of-the
+  title: Zeros as weakly correlated perturbations of the lattice
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P067-Q10
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N074
+  slug: number-of-zeros-conditioned-on-the-hole-event
+  title: Number of zeros conditioned on the hole event
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P067-Q4
+  - ATT-nazarov-sodin-gef-hole-forbidden-region
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: SOLVED
+  solution_citation: '- Ghosh–Nishry, "Gaussian complex zeroes on the hole event: the emergence of a forbidden region", Comm. Pure Appl. Math. 72 (2019), DOI 10.1002/cpa.21800, arXiv:1609.00084, Zbl 1417.30002. - Thm 1: $\mathbb E[n(\varphi;r)\mid n(r)=0]=r^2\int\varphi\,d\mu_0+O(r\log^2r)$ for smooth $\varphi$, with $\mu_0=e\,m_{\{|w|=1\}}+\mathbf 1_{\{|w|\ge\sqrt e\}}\frac{dm}{\pi}$. - Thm 2: the annulus $r<|z|<\sqrt'
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N075
+  slug: hole-probability-for-general-domains-and-the-dep
+  title: Hole probability for general domains and the dependence of $\kappa(G)$ on $G$
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P067-Q5
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: SOLVED
+  solution_citation: '- Nishry–Wennman, "The forbidden region for random zeros: appearance of quadrature domains", Comm. Pure Appl. Math. (2023/24), DOI 10.1002/cpa.22142, arXiv:2009.08774. - Main theorem: the asymptotics hold with $\kappa(G)$ given by an explicit potential-theoretic minimization (balayage / obstacle problem). The conditional zero-free "forbidden region" is a quadrature domain. - For "disk-like" domain'
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N076
+  slug: exact-constants-in-the-jancovici-lebowitz-manifi
+  title: Exact constants in the Jancovici–Lebowitz–Manificat law
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P067-Q6
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N077
+  slug: tsirelson-s-moderate-deviations-under-the-natura
+  title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P067-Q7
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N078
+  slug: large-and-huge-deviations-for-smooth-linear-stat
+  title: Large and huge deviations for smooth linear statistics ($t\gtrsim r$)
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P067-Q8
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N079
+  slug: range-of-gaussian-taylor-series-in-the-critical
+  title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P090-Q1
+  source: Nazarov–Nishry–Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147--184, arXiv:1301.0529
+  source_short: Nazarov–Nishry–Sodin
+  year: 2013
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N080
+  slug: sharp-exponent-in-the-distributional-inequality
+  title: Sharp exponent in the distributional inequality for Rademacher Fourier series
+  area: Random analytic functions and random zeros
+  catalog_ids:
+  - P090-Q2
+  source: Nazarov–Nishry–Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147--184, arXiv:1301.0529
+  source_short: Nazarov–Nishry–Sodin
+  year: 2013
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C1_random_zeros.md
+- id: N081
+  slug: remove-the-loss-in-the-local-asymmetry-bound-on
+  title: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P034-Q1
+  source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
+  source_short: Nazarov–Polterovich–Sodin
+  year: 2004
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N082
+  slug: can-the-quasiconformal-map-in-f-u-h-be-chosen-bi
+  title: Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential?
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P034-Q2
+  source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
+  source_short: Nazarov–Polterovich–Sodin
+  year: 2004
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N083
+  slug: at-which-scale-does-local-quasisymmetry-break-ca
+  title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P034-Q3
+  source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
+  source_short: Nazarov–Polterovich–Sodin
+  year: 2004
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N084
+  slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
+  title: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P034-Q4
+  - ATT-nps-higher-dim-positivity-volume
+  source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
+  source_short: Nazarov–Polterovich–Sodin
+  year: 2004
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N085
+  slug: sharp-exponent-k-in-the-local-courant-donnelly-f
+  title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P034-Q5
+  source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
+  source_short: Nazarov–Polterovich–Sodin
+  year: 2004
+  literature_status: SOLVED
+  solution_citation: 'Chanillo, Logunov, Malinnikova, Mangoubi, "Local version of Courant''s nodal domain theorem", J. Differential Geom. 126 (2024), no. 1, 49–63, arXiv:2008.00677. Main theorem, verified in the source, for a $C^1$ metric: for any ball $B_{2r}$ and any component $\Omega_i$ of $B_{2r}\setminus Z_u$ meeting $B_r$, "$|\Omega_i|\ge c\min(\lambda^{-n/2}, r^n/(\sqrt\lambda\log\lambda)^{n-1})$". Components of '
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N086
+  slug: yau-s-conjecture-upper-bound-surfaces-via-mean-d
+  title: 'Yau''s conjecture, upper bound (surfaces: via mean doubling; all dimensions)'
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P034-Q6
+  - P067-Q13
+  - P132-Q3
+  - ATT-nps-doubling-index-conjecture
+  source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
+  source_short: Nazarov–Polterovich–Sodin
+  year: 2004
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N087
+  slug: improve-c-15-in-the-exponential-concentration-of
+  title: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P040-Q1
+  - P067-Q15
+  source: Nazarov–Sodin, On the Number of Nodal Domains of Random Spherical Harmonics, Amer. J. Math. 131 (2009), no. 5, 1337-1357, arXiv:0706.2409
+  source_short: Nazarov–Sodin
+  year: 2007
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N088
+  slug: variance-bn-2-and-gaussian-fluctuations-of-n-f-n
+  title: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P040-Q2
+  - P067-Q16
+  source: Nazarov–Sodin, On the Number of Nodal Domains of Random Spherical Harmonics, Amer. J. Math. 131 (2009), no. 5, 1337-1357, arXiv:0706.2409
+  source_short: Nazarov–Sodin
+  year: 2007
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N089
+  slug: sharp-asymptotic-upper-bound-for-the-number-of-n
+  title: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P067-Q14
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N090
+  slug: upper-excursion-sets-f-n-have-no-macroscopic-com
+  title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P067-Q17
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: SOLVED
+  solution_citation: 'Muirhead & Wigman, "The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration", Probab. Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8, arXiv:2406.09659. Proposition p:ce combined with Proposition p:lu(iii), verified in the source: for random spherical harmonics $T_\ell$, all $t\ge t''>0$ and $r\in[1/\ell,\pi]$, $\mathbb P(\'
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N091
+  slug: mean-number-of-large-nodal-components-diameter-n
+  title: Mean number of large nodal components (diameter $\asymp n^{-\alpha}$)
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P067-Q18
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N092
+  slug: nodal-components-of-high-energy-eigenfunctions-o
+  title: Nodal components of high-energy eigenfunctions on a perturbed sphere
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P067-Q19
+  source: Nazarov–Sodin, Random Complex Zeroes and Random Nodal Lines, Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010, arXiv:1003.4237
+  source_short: Nazarov–Sodin
+  year: 2010
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N093
+  slug: is-the-nodal-domain-containing-the-origin-a-s-of
+  title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P100-Q1
+  source: Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017
+  source_short: Nazarov–Sodin
+  year: 2015
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N094
+  slug: variance-of-the-total-number-of-nodal-components
+  title: Variance of the total number of nodal components for tame ensembles on manifolds
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P100-Q2
+  source: Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017
+  source_short: Nazarov–Sodin
+  year: 2015
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N095
+  slug: exponential-concentration-of-the-number-of-nodal
+  title: Exponential concentration of the number of nodal components
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P100-Q3
+  source: Nazarov–Sodin, Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions, Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278, arXiv:1507.02017
+  source_short: Nazarov–Sodin
+  year: 2015
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N096
+  slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
+  title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P127-Q1
+  source: Nazarov–Sodin, Fluctuations in the number of nodal domains, J. Math. Phys. 61, 123302 (2020), arXiv:2006.07730
+  source_short: Nazarov–Sodin
+  year: 2020
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N097
+  slug: landis-conjecture-sharp-exponential-form-for-rea
+  title: Landis' conjecture (sharp exponential form) for real potentials in the plane
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P128-Q1
+  source: Logunov–Malinnikova–Nadirashvili–Nazarov, The Landis conjecture on exponential decay, Inventiones Mathematicae 241, no. 2, 465-508 (2025), arXiv:2007.07034
+  source_short: Logunov–Malinnikova–Nadirashvili–Nazarov
+  year: 2020
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N098
+  slug: landis-conjecture-for-real-potentials-in-dimensi
+  title: Landis' conjecture for real potentials in dimensions $n\ge3$
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P128-Q2
+  source: Logunov–Malinnikova–Nadirashvili–Nazarov, The Landis conjecture on exponential decay, Inventiones Mathematicae 241, no. 2, 465-508 (2025), arXiv:2007.07034
+  source_short: Logunov–Malinnikova–Nadirashvili–Nazarov
+  year: 2020
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N099
+  slug: is-the-boundary-doubling-index-uniformly-bounded
+  title: Is the boundary doubling index uniformly bounded in Lipschitz domains?
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P132-Q1
+  source: Logunov–Malinnikova–Nadirashvili–Nazarov, The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions, Geometric and Functional Analysis. GAFA 31, no. 5, 1219-1244 (2021), arXiv:2104.09012
+  source_short: Logunov–Malinnikova–Nadirashvili–Nazarov
+  year: 2021
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N100
+  slug: boundary-uniqueness-conjecture-lin-for-harmonic
+  title: Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains
+  area: Nodal sets, eigenfunctions and unique continuation
+  catalog_ids:
+  - P132-Q2
+  source: Logunov–Malinnikova–Nadirashvili–Nazarov, The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions, Geometric and Functional Analysis. GAFA 31, no. 5, 1219-1244 (2021), arXiv:2104.09012
+  source_short: Logunov–Malinnikova–Nadirashvili–Nazarov
+  year: 2021
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/C2_nodal.md
+- id: N101
+  slug: reinhardt-s-problem-the-smoothed-octagon-is-the
+  title: Reinhardt's problem (the smoothed octagon is the worst packer)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P001-Q1
+  source: Nazarov, On the Reinhardt problem of lattice packings of convex area elements. Local extremality of the Reinhardt octagon, Zapiski Nauchnykh Seminarov Leningradskogo Otdeleniya Matematicheskogo Instituta Imeni V. A. Steklova 151, no. , 104-114 (1986)
+  source_short: Nazarov
+  year: 1986
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N102
+  slug: milman-s-question-on-directions
+  title: Milman's question on ψ₂-directions
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P025-Q1
+  source: Bobkov–Nazarov, Large deviations of typical linear functionals on a convex body with conditional basis, Giné, Evariste (ed.) et al., Stochastic inequalities and applications. Selected papers presented at the Euroconference on ``Stochastic inequalities an
+  source_short: Bobkov–Nazarov
+  year: 2003
+  literature_status: SOLVED
+  solution_citation: '- B. Letwin, D. Mikulincer, "Dimension-free Gaussian tail estimates for linear functionals on convex bodies", arXiv:2605.10939 (May 2026). Every centered convex body K ⊂ R^n of volume 1 admits an orthonormal set Θ with |Θ| ≥ 9n/10 such that c√p‖⟨·,v⟩‖₂ ≤ ‖⟨·,v⟩‖_p ≤ C√p‖⟨·,v⟩‖₂ for all v ∈ Θ and p ≥ 1, so ‖⟨·,v⟩‖_{ψ₂} ≤ C′‖⟨·,v⟩‖₂. - For isotropic K, ‖⟨·,v⟩‖₂ = L_K ≤ C by B. Klartag, J. Lehec, "Af'
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N103
+  slug: 1-3-without-unconditionality
+  title: (1.3) without unconditionality
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P027-Q1
+  source: 'Bobkov–Nazarov, On convex bodies and log-concave probability measures with unconditional basis, Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54'
+  source_short: Bobkov–Nazarov
+  year: 2003
+  literature_status: SOLVED
+  solution_citation: '- G. Paouris, "Concentration of mass on convex bodies", Geom. Funct. Anal. 16 (2006) 1021–1049, DOI 10.1007/s00039-006-0584-5: vol{x ∈ K : |x| ≥ c₁t√n·L_K} ≤ e^{−t√n} for t ≥ 1, for every isotropic K. - With L_K ≤ C (Klartag–Lehec, GAFA 2025, DOI 10.1007/s00039-025-00718-w), this gives (1.3) with t₀ = c₁C and c = 1/(c₁C). - Conversely, (1.3) forces L_K = O(1), since |x| concentrates around √n·L_K.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N104
+  slug: deriving-the-sharp-dimensional-dilation-inequali
+  title: deriving the sharp dimensional dilation inequality from the dimension-free one
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P051-Q1
+  source: Bobkov–Nazarov, Sharp dilation-type inequalities with a fixed parameter of convexity, Journal of Mathematical Sciences (New York) 152, no. 6, 826-839 (2008)
+  source_short: Bobkov–Nazarov
+  year: 2008
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N105
+  slug: a-transport-proof-of-the-sharp-dilation-inequali
+  title: a transport proof of the sharp dilation inequalities
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P051-Q2
+  source: Bobkov–Nazarov, Sharp dilation-type inequalities with a fixed parameter of convexity, Journal of Mathematical Sciences (New York) 152, no. 6, 826-839 (2008)
+  source_short: Bobkov–Nazarov
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N106
+  slug: symmetric-mahler-conjecture
+  title: symmetric Mahler conjecture
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P055-Q1
+  source: 'Nazarov–Petrov–Ryabogin–Zvavitch, A remark on the Mahler conjecture: local minimality of the unit cube, Duke Math. J. 154, no. 3 (2010), 419-430, arXiv:0905.0867'
+  source_short: Nazarov–Petrov–Ryabogin–Zvavitch
+  year: 2009
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N107
+  slug: fixed-and-periodic-points-of-the-intersection-bo
+  title: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P068-Q1
+  - P076-Q1
+  - ATT-fnrz-intersection-body-fixed-periodic
+  source: Fish–Nazarov–Ryabogin–Zvavitch, The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball, Preprint, arXiv:1003.4056 [math.MG] (2010), arXiv:1003.4056
+  source_short: Fish–Nazarov–Ryabogin–Zvavitch
+  year: 2010
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N108
+  slug: fixed-points-of-the-projection-body-operator
+  title: fixed points of the projection body operator
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P068-Q2
+  - P076-Q2
+  source: Fish–Nazarov–Ryabogin–Zvavitch, The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball, Preprint, arXiv:1003.4056 [math.MG] (2010), arXiv:1003.4056
+  source_short: Fish–Nazarov–Ryabogin–Zvavitch
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N109
+  slug: bonnesen-klee-uniqueness-from-maximal-sections-a
+  title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P073-Q1
+  - P137-Q2
+  - P137-Q9
+  source: Nazarov–Ryabogin–Zvavitch, Non-uniqueness of convex bodies with prescribed volumes of sections and projections, Mathematika 59, no. 1, 213-221 (2013), arXiv:1112.3976
+  source_short: Nazarov–Ryabogin–Zvavitch
+  year: 2011
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N110
+  slug: constant-maximal-sections-together-with-constant
+  title: constant maximal sections together with constant projections
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P073-Q2
+  - P137-Q1
+  source: Nazarov–Ryabogin–Zvavitch, Non-uniqueness of convex bodies with prescribed volumes of sections and projections, Mathematika 59, no. 1, 213-221 (2013), arXiv:1112.3976
+  source_short: Nazarov–Ryabogin–Zvavitch
+  year: 2011
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N111
+  slug: gr-nbaum-s-inequality-for-sections-fradelizi-mey
+  title: Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P116-Q1
+  source: Meyer–Nazarov–Ryabogin–Yaskin, Generalized Grünbaum inequality, Bulletin of the London Mathematical Society 50, no. 4, 745-752 (2018), arXiv:1706.02373
+  source_short: Meyer–Nazarov–Ryabogin–Yaskin
+  year: 2017
+  literature_status: SOLVED
+  solution_citation: '- S. Myroshnychenko, M. Stephen, N. Zhang, "Grünbaum''s inequality for sections", J. Funct. Anal. (2018), DOI 10.1016/j.jfa.2018.04.001, arXiv:1711.00998, prove c(n,k) = (k/(n+1))^k. The bound is sharp, with equality cases, and they also give a γ-concave functional version. - The hypotheses match FMY''s question exactly: P116 uses d for the ambient dimension and dim L = k. - Further generalization: '
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N112
+  slug: the-fifth-busemann-petty-problem
+  title: the fifth Busemann–Petty problem
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P130-Q1
+  - P137-Q8
+  source: Alfonseca–Nazarov–Ryabogin–Yaskin, A solution to the Fifth and the Eighth Busemann-Petty problems in a small neighborhood of the Euclidean ball, Advances in Mathematics 390, no. , Article ID 107920, 28 p. (2021), arXiv:2101.08384
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2021
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N113
+  slug: the-eighth-busemann-petty-problem
+  title: the eighth Busemann–Petty problem
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P130-Q2
+  source: Alfonseca–Nazarov–Ryabogin–Yaskin, A solution to the Fifth and the Eighth Busemann-Petty problems in a small neighborhood of the Euclidean ball, Advances in Mathematics 390, no. , Article ID 107920, 28 p. (2021), arXiv:2101.08384
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2021
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N114
+  slug: gardner-s-problem-7-6-existence-constant-perimet
+  title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P137-Q3
+  source: 'Alfonseca–Nazarov–Ryabogin–Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).'
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N115
+  slug: gardner-s-problem-7-6-uniqueness
+  title: Gardner's Problem 7.6 (uniqueness)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P137-Q4
+  source: 'Alfonseca–Nazarov–Ryabogin–Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).'
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N116
+  slug: the-planar-barker-larman-problem
+  title: the planar Barker–Larman problem
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P137-Q5
+  source: 'Alfonseca–Nazarov–Ryabogin–Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).'
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N117
+  slug: lutwak-s-question-ik-ck
+  title: Lutwak's question IK = cK
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P137-Q6
+  source: 'Alfonseca–Nazarov–Ryabogin–Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).'
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: SOLVED
+  solution_citation: '- MSY, Invent. Math. 241 (2025) 509–558, DOI 10.1007/s00222-025-01342-z, arXiv:2408.08171, Cor. 1.2: yes, even for star-shaped bounded Borel sets up to null sets. - Gardner''s update V3.0 (Sep 2026) reports this as a complete solution of the dilatate form of Problems 8.6/8.7. - See P068-Q1 / P076-Q1 for the periodic and GL-twisted versions.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N118
+  slug: the-koldobsky-paouris-zymonopoulou-conjecture-bu
+  title: the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P137-Q7
+  source: 'Alfonseca–Nazarov–Ryabogin–Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).'
+  source_short: Alfonseca–Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N119
+  slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
+  title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P139-Q1
+  source: Nazarov–Ryabogin–Yaskin, On the maximal distance between the centers of mass of a planar convex body and its boundary, Discrete \& Computational Geometry 73, no. 4, 1016-1036 (2025), arXiv:2305.15646
+  source_short: Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: SOLVED
+  solution_citation: '- Myroshnychenko, Ryabogin, Tatarko, Yaskin (MRTY), "The sharp bound on the distance between the centers of mass of a convex body and its boundary", arXiv:2611.11635 (Nov 8, 2026), Thm 1.1: |⟨c(∂K) − c(K), u⟩| ≤ D_n·w_K(u) and |c(∂K) − c(K)| ≤ D_n·diam K for all convex K ⊂ R^n, and both bounds are sharp. - Here D_n = max over affine ℓ ≥ 0 on [0,1] of I₂/I₁ − I₁/I₀, with I_j = ∫₀¹ t^j ℓ(t)^{n−2} dt'
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N120
+  slug: the-sharp-constant-in-nry-s-auxiliary-inequality
+  title: the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P139-Q2
+  source: Nazarov–Ryabogin–Yaskin, On the maximal distance between the centers of mass of a planar convex body and its boundary, Discrete \& Computational Geometry 73, no. 4, 1016-1036 (2025), arXiv:2305.15646
+  source_short: Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+  target: nry-constant
+- id: N121
+  slug: other-size-functionals-and-other-pairs-of-center
+  title: other size functionals and other pairs of centers (A25 in general)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P139-Q3
+  source: Nazarov–Ryabogin–Yaskin, On the maximal distance between the centers of mass of a planar convex body and its boundary, Discrete \& Computational Geometry 73, no. 4, 1016-1036 (2025), arXiv:2305.15646
+  source_short: Nazarov–Ryabogin–Yaskin
+  year: 2023
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N122
+  slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
+  title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P140-Q1
+  source: Arman et al., Small volume bodies of constant width, International Mathematics Research Notices, 2025 (2025), no. 4, 1-7, arXiv:2405.18501
+  source_short: Arman et al.
+  year: 2024
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N123
+  slug: restricted-versions-of-the-homothety-conjecture
+  title: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P144-Q1
+  source: Alfonseca et al., Two results on the homothety conjecture for convex bodies of flotation on the plane, Revista de la Unión Matemática Argentina 69, no. 1, 93-108 (2026)
+  source_short: Alfonseca et al.
+  year: 2026
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/D_convex.md
+- id: N124
+  slug: a-continuum-of-affinely-inequivalent-non-ellipti
+  title: a continuum of affinely inequivalent non-elliptic solutions
+  area: Convex and geometric analysis
+  catalog_ids:
+  - P144-Q2
+  source: Alfonseca et al., Two results on the homothety conjecture for convex bodies of flotation on the plane, Revista de la Unión Matemática Argentina 69, no. 1, 93-108 (2026)
+  source_short: Alfonseca et al.
+  year: 2026
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: claimed, audit pending
+  openness_file: catalog/openness/D_convex.md
+  target: flotation-continuum
+- id: N125
+  slug: zeros-of-exponential-sums-with-bounded-complex-f
+  title: Zeros of exponential sums with bounded complex frequencies in discs of radius δl
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P004-Q1
+  - P005-Q2
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source_short: Nazarov
+  year: 1992
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N126
+  slug: level-sets-of-cauchy-integrals-of-measures-proje
+  title: 'Level sets of Cauchy integrals of measures: projections and capacity'
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P004-Q2
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source_short: Nazarov
+  year: 1992
+  literature_status: SOLVED
+  solution_citation: '- (a), negative, already before the question was asked: J. M. Marstrand, "The distribution of the logarithmic derivative of a polynomial", J. London Math. Soc. 38 (1963) 495–500. He constructed polynomials Q_N of degree N (so C_μ = Q_N′/Q_N with N unit masses and ‖μ‖ = N) for which the projection of {|Q_N′/Q_N| > P} onto the real axis has measure > cP^{−1}N(log N)^{1/2}(log log N)^{−1/2} (as quote'
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N127
+  slug: kislyakov-type-conjecture-p-sets-versus-uniform
+  title: 'Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability'
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P004-Q3
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source_short: Nazarov
+  year: 1992
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N128
+  slug: havin-s-question-log-integrability-for-zygmund-l
+  title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P004-Q4
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source_short: Nazarov
+  year: 1992
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N129
+  slug: sharp-constant-in-tur-n-s-lemma
+  title: Sharp constant in Turán's lemma
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P004-Q5
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source_short: Nazarov
+  year: 1992
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N130
+  slug: one-sided-uncertainty-principle-for-decay-in-dis
+  title: One-sided uncertainty principle for decay in distribution
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P004-Q6
+  - P005-Q6
+  source: Nazarov, On the theorems of Turán, Amrein-Berthier, and Zygmund, Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)
+  source_short: Nazarov
+  year: 1992
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N131
+  slug: sharp-exponent-in-the-amrein-berthier-nazarov-in
+  title: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P005-Q1
+  source: Nazarov, Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type, St. Petersburg Mathematical Journal 5, no. 4, 3-66 (1994)
+  source_short: Nazarov
+  year: 1993
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+  target: abn-constant
+- id: N132
+  slug: quantitative-zygmund-theorem-for-a-union-of-two
+  title: Quantitative Zygmund theorem for a union of two Zygmund spectra
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P005-Q3
+  source: Nazarov, Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type, St. Petersburg Mathematical Journal 5, no. 4, 3-66 (1994)
+  source_short: Nazarov
+  year: 1993
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N133
+  slug: optimal-exponent-in-the-quantitative-zygmund-the
+  title: Optimal exponent β* in the quantitative Zygmund theorem
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P005-Q4
+  source: Nazarov, Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type, St. Petersburg Mathematical Journal 5, no. 4, 3-66 (1994)
+  source_short: Nazarov
+  year: 1993
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N134
+  slug: semi-one-sided-uniqueness-without-the-logarithmi
+  title: Semi-one-sided uniqueness without the logarithmic factor
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P005-Q5
+  source: Nazarov, Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type, St. Petersburg Mathematical Journal 5, no. 4, 3-66 (1994)
+  source_short: Nazarov
+  year: 1993
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N135
+  slug: can-l-log-converge-for-a-polygon-with-an-irratio
+  title: Can L_λ/log²λ converge for a polygon with an irrational slope?
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P006-Q1
+  source: Nazarov–Podkorytov, On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygones, St. Petersburg Mathematical Journal 7, no. 4, 214-238 (1996)
+  source_short: Nazarov–Podkorytov
+  year: 1995
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N136
+  slug: do-the-almost-sure-liminf-and-limsup-coincide
+  title: Do the almost-sure liminf and limsup coincide (ω = Ω)?
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P006-Q2
+  source: Nazarov–Podkorytov, On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygones, St. Petersburg Mathematical Journal 7, no. 4, 214-238 (1996)
+  source_short: Nazarov–Podkorytov
+  year: 1995
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N137
+  slug: discrete-versus-continuous-dirichlet-kernels-for
+  title: Discrete versus continuous Dirichlet kernels for convex domains
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P006-Q3
+  source: Nazarov–Podkorytov, On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygones, St. Petersburg Mathematical Journal 7, no. 4, 214-238 (1996)
+  source_short: Nazarov–Podkorytov
+  year: 1995
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N138
+  slug: littlewood-type-l-inequality-for-1-separated-rea
+  title: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P007-Q1
+  source: Nazarov, Some remarks on the Smith-Pigno-McGehee proof of Littlewood's conjecture, St. Petersburg Mathematical Journal 7, no. 2, 106-120 (1996)
+  source_short: Nazarov
+  year: 1995
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N139
+  slug: is-u-large-for-bessel-systems-with-j
+  title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P014-Q1
+  source: Nazarov, The Bang solution of the coefficient problem, St. Petersburg Mathematical Journal 9, no. 2, 1 (1998)
+  source_short: Nazarov
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N140
+  slug: is-h-large-in-h
+  title: Is H^∞(𝔻) large in H²(𝔻)?
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P014-Q2
+  source: Nazarov, The Bang solution of the coefficient problem, St. Petersburg Mathematical Journal 9, no. 2, 1 (1998)
+  source_short: Nazarov
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N141
+  slug: duality-characterization-of-large-spaces-believe
+  title: Duality characterization of large spaces (believed false by the author)
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P014-Q3
+  source: Nazarov, The Bang solution of the coefficient problem, St. Petersburg Mathematical Journal 9, no. 2, 1 (1998)
+  source_short: Nazarov
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N142
+  slug: is-largeness-determined-by-finite-subsystems
+  title: Is largeness determined by finite subsystems?
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P014-Q4
+  source: Nazarov, The Bang solution of the coefficient problem, St. Petersburg Mathematical Journal 9, no. 2, 1 (1998)
+  source_short: Nazarov
+  year: 1997
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N143
+  slug: bounding-the-bang-degree-by-the-degree-or-by-the
+  title: Bounding the Bang degree by the degree or by the Bernstein degree
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P022-Q1
+  source: Nazarov–Sodin–Volberg, Lower bounds for quasianalytic functions, I. How to control smooth functions?, Math. Scand. 95 (2004), 59--79., arXiv:math/0208233
+  source_short: Nazarov–Sodin–Volberg
+  year: 2002
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N144
+  slug: calculus-of-the-bang-degree
+  title: Calculus of the Bang degree
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P022-Q2
+  source: Nazarov–Sodin–Volberg, Lower bounds for quasianalytic functions, I. How to control smooth functions?, Math. Scand. 95 (2004), 59--79., arXiv:math/0208233
+  source_short: Nazarov–Sodin–Volberg
+  year: 2002
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N145
+  slug: invariance-of-the-bang-degree-under-real-analyti
+  title: Invariance of the Bang degree under real-analytic diffeomorphisms
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P022-Q3
+  source: Nazarov–Sodin–Volberg, Lower bounds for quasianalytic functions, I. How to control smooth functions?, Math. Scand. 95 (2004), 59--79., arXiv:math/0208233
+  source_short: Nazarov–Sodin–Volberg
+  year: 2002
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N146
+  slug: level-sets-of-logarithmic-potentials-and-the-ide
+  title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P026-Q1
+  source: Borichev–Nazarov–Sodin, Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions, Math. Scand. 95 (2004), 44--58., arXiv:math/0301217
+  source_short: Borichev–Nazarov–Sodin
+  year: 2003
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+  target: mini-observations
+- id: N147
+  slug: disc-version-with-capacity
+  title: Disc version with capacity
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P026-Q2
+  source: Borichev–Nazarov–Sodin, Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions, Math. Scand. 95 (2004), 44--58., arXiv:math/0301217
+  source_short: Borichev–Nazarov–Sodin
+  year: 2003
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N148
+  slug: constructive-proof-and-sharp-quantitative-form-o
+  title: Constructive proof and sharp quantitative form of Beurling's theorem
+  area: Uncertainty principles, exponential sums and quasianalyticity
+  catalog_ids:
+  - P026-Q3
+  source: Borichev–Nazarov–Sodin, Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions, Math. Scand. 95 (2004), 44--58., arXiv:math/0301217
+  source_short: Borichev–Nazarov–Sodin
+  year: 2003
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E1_uncertainty.md
+- id: N149
+  slug: jacobi-counterpart-of-simon-s-higher-order-szeg
+  title: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P028-Q1
+  source: Nazarov–Peherstorfer–Volberg–Yuditskii, On generalized sum rules for Jacobi matrices, IMRN. International Mathematics Research Notices 2005, no. 3, 155-186 (2005), arXiv:math/0311469
+  source_short: Nazarov–Peherstorfer–Volberg–Yuditskii
+  year: 2003
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N150
+  slug: common-approach-to-bm1-positive-majorants-and-bm
+  title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P038-Q1
+  source: 'Mashreghi–Nazarov–Havin, Beurling-Malliavin multiplier theorem: the seventh proof, St. Petersburg Mathematical Journal 17, no. 5, 699-744 (2006)'
+  source_short: Mashreghi–Nazarov–Havin
+  year: 2006
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N151
+  slug: real-variable-proof-of-the-beurling-malliavin-en
+  title: Real-variable proof of the Beurling–Malliavin "energy" theorem
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P038-Q2
+  source: 'Mashreghi–Nazarov–Havin, Beurling-Malliavin multiplier theorem: the seventh proof, St. Petersburg Mathematical Journal 17, no. 5, 699-744 (2006)'
+  source_short: Mashreghi–Nazarov–Havin
+  year: 2006
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N152
+  slug: does-the-set-of-respectable-matrix-functions-hav
+  title: Does the set of respectable matrix functions have nonempty interior in L^p?
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P045-Q1
+  source: Baratchart–Nazarov–Peller, Analytic approximation of matrix functions in $L^p$, Journal of Approximation Theory 158, no. 2, 242-278 (2009), arXiv:0805.4366
+  source_short: Baratchart–Nazarov–Peller
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N153
+  slug: erd-s-herzog-piranian-lemniscate-conjecture
+  title: Erdős–Herzog–Piranian lemniscate conjecture
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P048-Q1
+  source: 'Fryntov–Nazarov, New estimates for the length of the Erdos-Herzog-Piranian lemniscate, Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American , arXiv:0808.0717'
+  source_short: Fryntov–Nazarov
+  year: 2008
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N154
+  slug: error-term-below-n-1-2-in-l-2n-o-n-7-8
+  title: Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P048-Q2
+  source: 'Fryntov–Nazarov, New estimates for the length of the Erdos-Herzog-Piranian lemniscate, Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American , arXiv:0808.0717'
+  source_short: Fryntov–Nazarov
+  year: 2008
+  literature_status: SOLVED
+  solution_citation: 'T. Tao, arXiv:2512.12455 (2025; J. Anal. Math., to appear), Theorem 1.1: - (i) ℓ(∂E₁(p)) ≤ 2n + O(√n); - (ii) ℓ(∂E₁(p)) ≤ 2n + O(1); - (iii) ℓ(∂E₁(p)) ≤ 2n + 4 log 2 + o(1). Bound (iii) is sharp, because ℓ(∂E₁(zⁿ−1)) = 2n + 4 log 2 + O(1/n). Tao quotes the Fryntov–Nazarov sentence about 7/8 and 1/2.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N155
+  slug: structure-of-the-bernstein-extremal-entire-funct
+  title: Structure of the Bernstein extremal entire function (Conjecture 7.1)
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P057-Q1
+  source: Nazarov–Peherstorfer–Volberg–Yuditskii, Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\sgn(x)$ on two symmetric intervals, Constr. Approx. (2009) 29; 23-39, arXiv:0903.3652
+  source_short: Nazarov–Peherstorfer–Volberg–Yuditskii
+  year: 2009
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N156
+  slug: closed-form-of-the-bernstein-constant-p
+  title: Closed form of the Bernstein constant μ(p)
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P057-Q2
+  source: Nazarov–Peherstorfer–Volberg–Yuditskii, Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\sgn(x)$ on two symmetric intervals, Constr. Approx. (2009) 29; 23-39, arXiv:0903.3652
+  source_short: Nazarov–Peherstorfer–Volberg–Yuditskii
+  year: 2009
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N157
+  slug: radial-l-p-multiplier-characterization-for-all-d
+  title: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P062-Q1
+  source: Heo–Nazarov–Seeger, Radial Fourier multipliers in high dimensions, Acta Mathematica, 206, No 1 (2011), 55-92, arXiv:0902.0943
+  source_short: Heo–Nazarov–Seeger
+  year: 2009
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N158
+  slug: sogge-s-local-smoothing-conjecture
+  title: Sogge's local smoothing conjecture
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P062-Q2
+  source: Heo–Nazarov–Seeger, Radial Fourier multipliers in high dimensions, Acta Mathematica, 206, No 1 (2011), 55-92, arXiv:0902.0943
+  source_short: Heo–Nazarov–Seeger
+  year: 2009
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N159
+  slug: cone-bochner-riesz-conjecture-a-and-its-weak-typ
+  title: Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P065-Q1
+  source: Heo–Nazarov–Seeger, On radial and conical Fourier multipliers, Journal of Geometric Analysis, Vol 21 (2011), issue 1, 96-117, arXiv:1001.2789
+  source_short: Heo–Nazarov–Seeger
+  year: 2010
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N160
+  slug: range-of-validity-of-hypothesis-sph-p-d
+  title: Range of validity of Hypothesis Sph(p, d)
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P065-Q2
+  source: Heo–Nazarov–Seeger, On radial and conical Fourier multipliers, Journal of Geometric Analysis, Vol 21 (2011), issue 1, 96-117, arXiv:1001.2789
+  source_short: Heo–Nazarov–Seeger
+  year: 2010
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N161
+  slug: spectrum-of-uniform-density-zero-for-a-function
+  title: Spectrum of uniform density zero for a function supported on a set of finite measure
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P113-Q1
+  source: 'Nazarov–Olevskii, A function with support of finite measure and "small" spectrum, Baranov, Anton (ed.) et al., 50 years with Hardy spaces. A tribute to Victor Havin. Cham: Birkhäuser (ISBN 978-3-319-59077-6/hbk; 978-3-319-59078-3/eb, arXiv:1701.09114'
+  source_short: Nazarov–Olevskii
+  year: 2017
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N162
+  slug: lebesgue-constants-of-leja-points-in-the-complex
+  title: Lebesgue constants of Leja points in the complex plane
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P129-Q1
+  source: Andrievskii–Nazarov, A simple upper bound for Lebesgue constants associated with Leja points on the real line, Journal of Approximation Theory 275, no. , Article ID 105699, 13 p. (2022), arXiv:2111.04607
+  source_short: Andrievskii–Nazarov
+  year: 2021
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N163
+  slug: schwartz-convergent-interpolation-formula-for-su
+  title: Schwartz-convergent interpolation formula for supercritical pairs
+  area: Approximation theory and Fourier analysis
+  catalog_ids:
+  - P138-Q1
+  - ATT-kns-schwartz-convergent-interpolation
+  source: Kulikov–Nazarov–Sodin, Fourier uniqueness and non-uniqueness pairs, Journal of Mathematical Physics, Analysis, Geometry 21, no. 1, 84-130 (2025), arXiv:2306.14013
+  source_short: Kulikov–Nazarov–Sodin
+  year: 2023
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/E2_approx_fourier.md
+- id: N164
+  slug: global-regularity-or-blow-up-for-supercritical-d
+  title: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P039-Q1
+  - P046-Q1
+  - P059-Q1
+  source: Kiselev–Nazarov–Volberg, Global well-posedness for the critical 2D dissipative quasi-geostrophic equation, Inventiones Mathematicae 167, no. 3, 445-453 (2007), arXiv:math/0604185
+  source_short: Kiselev–Nazarov–Volberg
+  year: 2006
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N165
+  slug: sharpness-of-the-knv-double-exponential-gradient
+  title: Sharpness of the KNV double-exponential gradient bound for critical SQG
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P039-Q2
+  source: Kiselev–Nazarov–Volberg, Global well-posedness for the critical 2D dissipative quasi-geostrophic equation, Inventiones Mathematicae 167, no. 3, 445-453 (2007), arXiv:math/0604185
+  source_short: Kiselev–Nazarov–Volberg
+  year: 2006
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N166
+  slug: the-wat-conjecture
+  title: The WAT conjecture
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P044-Q1
+  - ATT-nazarov-shapiro-wat-conjecture
+  source: Nazarov–Shapiro, On the Toeplitzness of composition operators, Complex Variables and Elliptic Equations 52, no. 2-3 (2007)
+  source_short: Nazarov–Shapiro
+  year: 2007
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N167
+  slug: characterize-the-strongly-asymptotically-toeplit
+  title: Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P044-Q2
+  source: Nazarov–Shapiro, On the Toeplitzness of composition operators, Complex Variables and Elliptic Equations 52, no. 2-3 (2007)
+  source_short: Nazarov–Shapiro
+  year: 2007
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N168
+  slug: is-the-adjoint-c-strongly-asymptotically-toeplit
+  title: Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$?
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P044-Q3
+  - ATT-nazarov-shapiro-adjoint-toeplitz
+  source: Nazarov–Shapiro, On the Toeplitzness of composition operators, Complex Variables and Elliptic Equations 52, no. 2-3 (2007)
+  source_short: Nazarov–Shapiro
+  year: 2007
+  literature_status: SOLVED
+  solution_citation: '- Ž. Čučković, M. Nikpour, "On the Toeplitzness of the adjoint of composition operators", JMAA 408 (2013) 541–546, DOI 10.1016/j.jmaa.2013.06.030, zbMATH 1322.47031. For every disc automorphism $\varphi_\alpha(z)=(\alpha-z)/(1-\bar\alpha z)$ with $\alpha\neq0$ (which is not a rotation), $C^*_{\varphi_\alpha}$ is not SAT. - zbMATH review (K. Zhu): "answers in the negative an open question raised by'
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N169
+  slug: finite-time-blow-up-for-inviscid-sqg-from-smooth
+  title: Finite-time blow-up for inviscid SQG from smooth data
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P046-Q2
+  - P071-Q1
+  source: Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549
+  source_short: Kiselev–Nazarov–Shterenberg
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N170
+  slug: uniqueness-of-rough-data-l-p-solutions-of-the-cr
+  title: Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P046-Q3
+  source: Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549
+  source_short: Kiselev–Nazarov–Shterenberg
+  year: 2008
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N171
+  slug: continuity-at-t-0-in-h-r-0-r-12-for-the-critical
+  title: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P046-Q4
+  source: Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549
+  source_short: Kiselev–Nazarov–Shterenberg
+  year: 2008
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N172
+  slug: is-the-lipschitz-double-operator-integral-bounde
+  title: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture)
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P060-Q1
+  - P088-Q1
+  source: Nazarov–Peller, Lipschitz functions of perturbed operators, Comptes Rendus. Mathématique. Académie des Sciences, Paris 347, no. 15-16, 857-862 (2009), arXiv:0905.4855
+  source_short: Nazarov–Peller
+  year: 2009
+  literature_status: SOLVED
+  solution_citation: '- M. Caspers, D. Potapov, F. Sukochev, D. Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. - They prove $\|f(A)-f(B)\|_{1,\infty}\le c\|f''\|_\infty\|A-B\|_1$. - Thm 1.2: $\|T^{A,A}_{f^{[1]}}(V)\|_{1,\infty}\le c\|f''\|_\infty\|V\|_1$. - The two-measure version follows b'
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N173
+  slug: unbounded-growth-of-a-high-sobolev-norm-for-sqg
+  title: Unbounded growth of a high Sobolev norm for SQG
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P071-Q2
+  source: Kiselev–Nazarov, A simple energy pump for the surface quasi-geostrophic equation, Holden, Helge (ed.) et al., Nonlinear partial differential equations. The Abel symposium 2010. Proceedings of the Abel symposium, Oslo, Norway, Septem, arXiv:1106.4591
+  source_short: Kiselev–Nazarov
+  year: 2011
+  literature_status: SOLVED
+  solution_citation: '- S. He, A. Kiselev, "Small scale creation for solutions of the SQG equation", Duke Math. J. 170 (2021) 1027–1041, DOI 10.1215/00127094-2020-0064, arXiv:1903.07485. - Thm 1.1: there is smooth periodic data with $\sup_{t\le T}\|\nabla^2\theta(t)\|_\infty\ge e^{\gamma T}$ for all $T$ while the solution exists. They note that they do not prove global regularity, and that solutions which blow up also '
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N174
+  slug: a-probabilistic-proof-of-the-conditional-gauge-u
+  title: A probabilistic proof of the conditional-gauge upper bound (reverse Jensen)
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P096-Q1
+  source: Frazier–Nazarov–Verbitsky, Global estimates for kernels of Neumann series and Green's functions, Journal of the London Mathematical Society. Second Series 90, no. 3, 903-918 (2014), arXiv:1403.3945
+  source_short: Frazier–Nazarov–Verbitsky
+  year: 2014
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N175
+  slug: haagerup-tensor-triple-operator-integrals-s-p-s
+  title: Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P102-Q1
+  source: Aleksandrov–Nazarov–Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Advances in Mathematics 295, no. , 1-52 (2016), arXiv:1505.07173
+  source_short: Aleksandrov–Nazarov–Peller
+  year: 2015
+  literature_status: SOLVED
+  solution_citation: 'A. B. Aleksandrov, V. V. Peller, "Multiple operator integrals, Haagerup and Haagerup-like tensor products, and operator ideals", Bull. LMS 49 (2017), DOI 10.1112/blms.12034, arXiv:1603.04910, zbMATH 1441.47022. - Thm 3.1, with $m=3$: if $p,q\in[2,\infty]$, the integral lies in $\mathbf S_r$, $\frac1r=\frac1p+\frac1q$, with norm $\le\|\Psi\|_{\rm h}\|T\|_{\mathbf S_p}\|R\|_{\mathbf S_q}$. They cred'
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N176
+  slug: hilbert-schmidt-lipschitz-estimate-for-lipschitz
+  title: Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P102-Q2
+  source: Aleksandrov–Nazarov–Peller, Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals, Advances in Mathematics 295, no. , 1-52 (2016), arXiv:1505.07173
+  source_short: Aleksandrov–Nazarov–Peller
+  year: 2015
+  literature_status: SOLVED
+  solution_citation: '- The published version of the paper itself, Aleksandrov–Nazarov–Peller, Adv. Math. 295 (2016) 1–52, DOI 10.1016/j.aim.2016.02.030, contains a construction, due to an anonymous referee, showing that no such estimate holds. arXiv:1505.07173 has only v1, which still poses the Problem (7.5). - Source: Aleksandrov–Peller, "Functions of perturbed pairs of noncommuting contractions", Izv. Math. 83 (2019'
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N177
+  slug: a-uniform-upper-bound-for-the-extremal-solution
+  title: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P124-Q1
+  - ATT-gmn-gelfand-jet-extremal-bound
+  source: Gordon–Moroz–Nazarov, Gelfand-type problem for turbulent jets, J. Differential Equations 269 (2020), 5959-5996, arXiv:1905.11504
+  source_short: Gordon–Moroz–Nazarov
+  year: 2019
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N178
+  slug: sharpness-of-the-chemotactic-half-time-bound-c-l
+  title: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P126-Q1
+  source: Kiselev–Nazarov–Ryzhik–Yao, Chemotaxis and Reactions in Biology, Journal of the European Mathematical Society (JEMS) 25, no. 7, 2641-2696 (2023), arXiv:2004.06441
+  source_short: Kiselev–Nazarov–Ryzhik–Yao
+  year: 2020
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N179
+  slug: free-l-1-l-bound-for-the-fokker-planck-flow-with
+  title: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P126-Q2
+  source: Kiselev–Nazarov–Ryzhik–Yao, Chemotaxis and Reactions in Biology, Journal of the European Mathematical Society (JEMS) 25, no. 7, 2641-2696 (2023), arXiv:2004.06441
+  source_short: Kiselev–Nazarov–Ryzhik–Yao
+  year: 2020
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N180
+  slug: bounded-decaying-solutions-of-ax-x-g-x-that-are
+  title: Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P134-Q1
+  source: Nazarov–Zumbrun, Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation, Kinetic and Related Models 15, no. 4, 729-752 (2022), arXiv:2203.14862
+  source_short: Nazarov–Zumbrun
+  year: 2022
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N181
+  slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
+  title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P134-Q2
+  source: Nazarov–Zumbrun, Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation, Kinetic and Related Models 15, no. 4, 729-752 (2022), arXiv:2203.14862
+  source_short: Nazarov–Zumbrun
+  year: 2022
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N182
+  slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
+  title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P134-Q3
+  source: Nazarov–Zumbrun, Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation, Kinetic and Related Models 15, no. 4, 729-752 (2022), arXiv:2203.14862
+  source_short: Nazarov–Zumbrun
+  year: 2022
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: claimed, audit pending
+  openness_file: catalog/openness/F_operators_pde.md
+  target: backward-uniqueness
+- id: N183
+  slug: existence-of-large-amplitude-boltzmann-shock-pro
+  title: Existence of large-amplitude Boltzmann shock profiles (the "structure problem")
+  area: Operator theory and partial differential equations
+  catalog_ids:
+  - P134-Q4
+  source: Nazarov–Zumbrun, Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation, Kinetic and Related Models 15, no. 4, 729-752 (2022), arXiv:2203.14862
+  source_short: Nazarov–Zumbrun
+  year: 2022
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/F_operators_pde.md
+- id: N184
+  slug: busemann-petty-problem-in-4
+  title: Busemann–Petty problem in ℝ^4
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P016-Q1
+  source: 'Nazarov–Podkorytov, Ball, Haagerup, and distribution functions, Havin, V. P. (ed.) et al., Complex analysis, operators, and related topics. The S. A. Vinogradov memorial volume. Basel: Birkhäuser. Oper. Theory, Adv'
+  source_short: Nazarov–Podkorytov
+  year: 2000
+  literature_status: SOLVED
+  solution_citation: '- G. Zhang, "A positive solution to the Busemann–Petty problem in R^4", Ann. of Math. (2) 149 (1999), 535–543, DOI 10.2307/120974, arXiv:math/9903205 (Zbl 0937.52004). The answer in ℝ^4 is yes. - R. J. Gardner, A. Koldobsky, Th. Schlumprecht, "An analytic solution to the Busemann–Petty problem on sections of convex bodies", Ann. of Math. (2) 149 (1999), 691–703, DOI 10.2307/120978, arXiv:math/9903'
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N185
+  slug: bernoulli-factory-rate-n-for-integer-zygmund-cas
+  title: Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P047-Q1
+  source: Holtz–Nazarov–Peres, New coins from old, smoothly, Constr. Approx. 333 (2011), no. 3, 331-363, arXiv:0808.1936
+  source_short: Holtz–Nazarov–Peres
+  year: 2008
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N186
+  slug: bernoulli-factories-with-a-finite-th-moment-of-t
+  title: Bernoulli factories with a finite α-th moment of the number of tosses
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P047-Q2
+  source: Holtz–Nazarov–Peres, New coins from old, smoothly, Constr. Approx. 333 (2011), no. 3, 331-363, arXiv:0808.1936
+  source_short: Holtz–Nazarov–Peres
+  year: 2008
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N187
+  slug: uniformly-bounded-orthonormal-basis-of-span-e-i
+  title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P054-Q1
+  source: Nazarov–Oberlin–Thiele, A Calderon Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain, Mathematical Research Letters 17, no. 3, 529-545 (2010), arXiv:0912.3010
+  source_short: Nazarov–Oberlin–Thiele
+  year: 2009
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N188
+  slug: dimension-of-convolutions-of-arbitrary-self-simi
+  title: Dimension of convolutions of arbitrary self-similar measures (correlation dimension)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P058-Q1
+  source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
+  source_short: Nazarov–Peres–Shmerkin
+  year: 2009
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N189
+  slug: is-a-b-absolutely-continuous-when-d-a-d-b-1-and
+  title: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P058-Q2
+  source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
+  source_short: Nazarov–Peres–Shmerkin
+  year: 2009
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N190
+  slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
+  title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P058-Q3
+  source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
+  source_short: Nazarov–Peres–Shmerkin
+  year: 2009
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N191
+  slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
+  title: Packing measure of C_a + C_b in the subcritical case
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P058-Q4
+  source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
+  source_short: Nazarov–Peres–Shmerkin
+  year: 2009
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N192
+  slug: furstenberg-s-projection-question-for-the-one-di
+  title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P058-Q5
+  source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
+  source_short: Nazarov–Peres–Shmerkin
+  year: 2009
+  literature_status: SOLVED
+  solution_citation: 'M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy", Ann. of Math. 180 (2014), 773–822, arXiv:1212.1873, Theorem 1.6. The projections are F_t = {Σ_k i_k 3^{−k} : i_k ∈ {0, 1, t}}, and dim F_t = 1 for every t ∉ ℚ. Hochman credits the derivation to Shmerkin and Solomyak. I checked the theorem in the arXiv text.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N193
+  slug: factor-of-iid-chromatic-number-of-regular-trees
+  title: Factor-of-IID chromatic number of regular trees
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P061-Q1
+  source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
+  source_short: Lyons–Nazarov
+  year: 2009
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N194
+  slug: invariant-random-colourings-of-cayley-graphs-lyo
+  title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P061-Q2
+  source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
+  source_short: Lyons–Nazarov
+  year: 2009
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N195
+  slug: borel-measurable-k-nig-theorem-for-3-regular-bip
+  title: Borel/measurable König theorem for 3-regular bipartite graphs
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P061-Q3
+  source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
+  source_short: Lyons–Nazarov
+  year: 2009
+  literature_status: SOLVED
+  solution_citation: '- A. Marks, "A determinacy approach to Borel combinatorics", J. Amer. Math. Soc. 29 (2016), 579–600, arXiv:1304.3830: regular acyclic Borel bipartite graphs with no Borel perfect matching. - C. Conley, S. Jackson, A. Marks, B. Seward, R. Tucker-Drob, "Hyperfiniteness and Borel combinatorics", arXiv:1611.02204: "for every d > 1 there is a d-regular acyclic hyperfinite Borel bipartite graph with no '
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N196
+  slug: is-the-cayley-graph-of-the-only-cayley-graph-wit
+  title: Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching?
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P061-Q4
+  - ATT-lyons-nazarov-factor-iid-perfect-matchings
+  source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
+  source_short: Lyons–Nazarov
+  year: 2009
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N197
+  slug: limiting-independence-ratio-of-random-regular-gr
+  title: Limiting independence ratio of random regular graphs
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P061-Q5
+  source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
+  source_short: Lyons–Nazarov
+  year: 2009
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N198
+  slug: szegedy-s-conjecture-independent-set-densities-i
+  title: 'Szegedy''s conjecture: independent-set densities in G_{n,d} = FIID densities on T_d'
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P061-Q6
+  source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
+  source_short: Lyons–Nazarov
+  year: 2009
+  literature_status: SOLVED
+  solution_citation: '- D. Gamarnik, M. Sudan, "Limits of local algorithms over sparse random graphs", Ann. Probab. 45 (2017), arXiv:1304.1831: for large d, FIID (local) independent sets reach at most (1/2 + 1/(2√2) + o(1)) α_d*. - Rahman–Virág, Ann. Probab. 45 (2017), arXiv:1402.0258: at most (1/2 + o(1)) α_d*, while G_{n,d} contains independent sets of density α_d* ≈ 2 ln d/d. So the two sets differ for all large d.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N199
+  slug: persistence-conjecture-weakly-reversible-mass-ac
+  title: Persistence Conjecture (weakly reversible mass-action systems are persistent)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P066-Q1
+  - ATT-cnp-extended-permanence-conjecture
+  source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
+  source_short: Craciun–Nazarov–Pantea
+  year: 2010
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N200
+  slug: extended-persistence-conjecture-endotactic-varia
+  title: Extended Persistence Conjecture (endotactic κ-variable systems)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P066-Q2
+  source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
+  source_short: Craciun–Nazarov–Pantea
+  year: 2010
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N201
+  slug: extended-permanence-conjecture-endotactic-variab
+  title: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P066-Q3
+  source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
+  source_short: Craciun–Nazarov–Pantea
+  year: 2010
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N202
+  slug: global-attractor-conjecture-horn-1974
+  title: Global Attractor Conjecture (Horn 1974)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P066-Q4
+  source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
+  source_short: Craciun–Nazarov–Pantea
+  year: 2010
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N203
+  slug: sample-complexity-of-worst-case-trace-reconstruc
+  title: Sample complexity of worst-case trace reconstruction
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P112-Q1
+  source: Nazarov–Peres, Trace reconstruction with $\exp( O( n^{1/3} ) )$ samples, Hatami, Hamed (ed.) et al., Proceedings of the 49th annual ACM SIGACT symposium on theory of computing, STOC '17, Montreal, QC, Canada, June 19--23, 2, arXiv:1612.03599
+  source_short: Nazarov–Peres
+  year: 2016
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N204
+  slug: improved-beckner-inequalities-on-the-hamming-cub
+  title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2}
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P117-Q1
+  source: Ivanisvili–Nazarov–Volberg, Hamming cube and martingales, Comptes Rendus. Mathématique. Académie des Sciences, Paris 355, no. 10, 1072-1076 (2017)
+  source_short: Ivanisvili–Nazarov–Volberg
+  year: 2017
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N205
+  slug: sharp-constant-in-the-l-p-poincar-inequality-on
+  title: Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P117-Q2
+  source: Ivanisvili–Nazarov–Volberg, Hamming cube and martingales, Comptes Rendus. Mathématique. Académie des Sciences, Paris 355, no. 10, 1072-1076 (2017)
+  source_short: Ivanisvili–Nazarov–Volberg
+  year: 2017
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N206
+  slug: sharp-l-poincar-constant-2-on-the-hamming-cube
+  title: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P120-Q1
+  source: 'Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930'
+  source_short: Ivanisvili–Nazarov–Volberg
+  year: 2017
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N207
+  slug: best-constants-c-p-t-p-in-the-l-p-poincar-sobole
+  title: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P120-Q2
+  source: 'Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930'
+  source_short: Ivanisvili–Nazarov–Volberg
+  year: 2017
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N208
+  slug: discrete-surface-measure-constant-p-is-1-1
+  title: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P120-Q3
+  source: 'Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930'
+  source_short: Ivanisvili–Nazarov–Volberg
+  year: 2017
+  literature_status: SOLVED
+  solution_citation: '- P. Durcik, Paata Ivanisvili, J. Roos, X. Xie, "Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent", arXiv:2602.20462 (24 Feb 2026; computer-assisted with interval arithmetic; verification code public). - Theorem 1.1: E√(h_A) ≥ |A| √(log₂(1/|A|)) for |A| ≤ 1/2. - Consequence (1.4): E√(s_f) ≥ 1 for balanced Boolean f, which is exactly σ(1) = 1 (s_f = w_A). - Refereed: P'
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N209
+  slug: is-the-two-point-bellman-condition-necessary-for
+  title: Is the two-point Bellman condition necessary for gradient inequalities on the cube?
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P120-Q4
+  source: 'Ivanisvili–Nazarov–Volberg, Square functions and the Hamming cube: Duality, Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018), arXiv:1706.01930'
+  source_short: Ivanisvili–Nazarov–Volberg
+  year: 2017
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N210
+  slug: exponentially-many-maximal-self-avoiding-paths-n
+  title: Exponentially many maximal self-avoiding paths (non-directed case)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P121-Q1
+  source: Duminil-Copin et al., On the number of maximal paths in directed last-passage percolation, The Annals of Probability 48, no. 5, 2176-2188 (2020), arXiv:1801.05777
+  source_short: Duminil-Copin et al.
+  year: 2018
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N211
+  slug: countable-value-sets-and-unbounded-weights
+  title: Countable value sets and unbounded weights
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P121-Q2
+  source: Duminil-Copin et al., On the number of maximal paths in directed last-passage percolation, The Annals of Probability 48, no. 5, 2176-2188 (2020), arXiv:1801.05777
+  source_short: Duminil-Copin et al.
+  year: 2018
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N212
+  slug: weissler-s-conjecture-on-the-hamming-cube-comple
+  title: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P125-Q1
+  source: Ivanisvili–Nazarov, On Weissler's conjecture on the Hamming cube I, IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022), arXiv:1907.11359
+  source_short: Ivanisvili–Nazarov
+  year: 2019
+  literature_status: UNCLEAR
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N213
+  slug: heat-smoothing-conjecture-mendel-naor-real-value
+  title: Heat smoothing conjecture (Mendel–Naor), real-valued case
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P125-Q2
+  source: Ivanisvili–Nazarov, On Weissler's conjecture on the Hamming cube I, IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022), arXiv:1907.11359
+  source_short: Ivanisvili–Nazarov
+  year: 2019
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N214
+  slug: uniqueness-of-global-solutions-one-force-one-sol
+  title: Uniqueness of global solutions (one force, one solution) in weak disorder
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P131-Q1
+  source: Hurth–Khanin–Lameda–Nazarov, On a factorization formula for the partition function of directed polymers, Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023), arXiv:2107.12738
+  source_short: Hurth–Khanin–Lameda–Nazarov
+  year: 2021
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N215
+  slug: factorization-formula-in-the-fully-continuous-se
+  title: Factorization formula in the fully continuous setting
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P131-Q2
+  source: Hurth–Khanin–Lameda–Nazarov, On a factorization formula for the partition function of directed polymers, Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023), arXiv:2107.12738
+  source_short: Hurth–Khanin–Lameda–Nazarov
+  year: 2021
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N216
+  slug: tails-of-ln-z-and-growth-of-the-moments-of-z
+  title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P131-Q3
+  source: Hurth–Khanin–Lameda–Nazarov, On a factorization formula for the partition function of directed polymers, Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023), arXiv:2107.12738
+  source_short: Hurth–Khanin–Lameda–Nazarov
+  year: 2021
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N217
+  slug: monotonicity-in-p-of-the-consensus-time-absolute
+  title: Monotonicity in p of the ε-consensus time (absolute constant)
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P142-Q1
+  - ATT-anp-lp-relaxation-monotonicity
+  source: 'Amir–Nazarov–Peres, Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$, Preprint, arXiv:2508.19411 [math.PR] (2025), arXiv:2508.19411'
+  source_short: Amir–Nazarov–Peres
+  year: 2025
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+  target: lp-consensus
+- id: N218
+  slug: convergence-time-to-the-p-harmonic-extension-wit
+  title: Convergence time to the p-harmonic extension with boundary
+  area: Probability, combinatorics and the Hamming cube
+  catalog_ids:
+  - P142-Q2
+  source: 'Amir–Nazarov–Peres, Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$, Preprint, arXiv:2508.19411 [math.PR] (2025), arXiv:2508.19411'
+  source_short: Amir–Nazarov–Peres
+  year: 2025
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/G_prob_comb.md
+- id: N219
+  slug: endpoint-0-local-smoothing-for-the-wave-equation
+  title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-hns-endpoint-local-smoothing
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N220
+  slug: measurable-chromatic-number-of-the-free-group-sh
+  title: Measurable chromatic number of the free-group shift graph
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-lyons-nazarov-measurable-chromatic-free-group
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: SOLVED
+  solution_citation: '- Upper bound: Bernshteyn, Adv. Math. 353 (2019) 153–223, arXiv:1604.07349, via a measurable Lovász Local Lemma. The paper says it "answers a question of Lyons and Nazarov" up to a factor 2. - Matching lower bound: Rahman–Virág, Ann. Probab. 45 (2017), bound factor-of-i.i.d. independent sets of $T_{2n}$ by density $(1+o(1))\ln(2n)/(2n)$. - The details are in Bernshteyn, "Borel fractional colorings'
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N221
+  slug: partial-energy-without-total-energy-on-the-bi-tr
+  title: Partial energy without total energy on the bi-tree
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-nazarov-bitree-partial-energy
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: SOLVED
+  solution_citation: Mozolyako–Volberg, "Essential differences of potential theories on a tree and on a bi-tree", C. R. Math. Acad. Sci. Paris (2022), DOI 10.5802/crmath.362, Zbl 1503.31015 (arXiv:2109.00021). The published text contains "Here is the question asked by Fedor Nazarov", and its abstract says that the third counterexample "disproves the estimate $\int_{T^2}\mathbb V^\nu_x\,d\nu\le F(x)$ for any $F$ whatso
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N222
+  slug: square-function-of-density-differences-vs-wolff
+  title: Square function of density differences vs. Wolff energy for non-integer $s$
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-nazarov-density-square-function-wolff
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: SOLVED
+  solution_citation: Chousionis–Prat–Tolsa, "Square functions of fractional homogeneity and Wolff potentials", IMRN 2016, DOI 10.1093/imrn/rnv202, arXiv:1410.5272, Theorem 1.1. It "answers a question of F. Nazarov (private communication)". The comparability fails for integer $s$. - The motivating problem, Wolff energy vs. $\|R^s\mu\|^2_{L^2(\mu)}$ for non-integer $s\in(1,d-1)$, is the Mateu–Prat–Verdera block of `B_ri
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N223
+  slug: lebesgue-constants-nn-for-dilates-of-any-bounded
+  title: Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-nazarov-lebesgue-constants-ball-lower-bound
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: STILL OPEN
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N224
+  slug: weak-type-lipschitz-estimate-for-operator-functi
+  title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-nazarov-peller-weak-type-lipschitz
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: SOLVED
+  solution_citation: 'Caspers–Potapov–Sukochev–Zanin, "Weak type commutator and Lipschitz estimates: resolution of the Nazarov–Peller conjecture", Amer. J. Math. 141 (2019) 593–610, DOI 10.1353/ajm.2019.0019, arXiv:1506.00778. They prove $\|f(X)-f(Y)\|_{1,\infty}\le c_{abs}\|f''\|_\infty\|X-Y\|_1$ in semifinite von Neumann algebras, which contains the conjecture with matching hypotheses.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N225
+  slug: large-components-and-component-count-variance-fo
+  title: Large components and component-count variance for random nodal sets (Sodin's lecture notes)
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-nazarov-sodin-nodal-component-questions
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: PARTIALLY SOLVED
+  solution_citation: ''
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md
+- id: N226
+  slug: maximal-p-surface-area-of-convex-bodies
+  title: Maximal $\gamma_p$-surface area of convex bodies
+  area: Problems attributed to Nazarov in later papers
+  catalog_ids:
+  - ATT-nazarov-zvavitch-rotation-invariant-surface-area
+  source: attributed to Nazarov; see catalog/attributed/
+  source_short: attributed
+  year: ''
+  literature_status: SOLVED
+  solution_citation: 'Livshyts, "Maximal surface area of a convex set in $\mathbb R^n$ with respect to exponential rotation invariant measures", JMAA 404 (2013) 231–238, arXiv:1606.02129: the supremum is asymptotically $C_pn^{3/4-1/p}$. The problem was suggested by Nazarov and Zvavitch (acknowledgment). For $p=2$ this recovers Ball''s upper and Nazarov''s lower bound, $n^{1/4}$.'
+  our_status: No progress yet.
+  openness_file: catalog/openness/ATT_attributed.md

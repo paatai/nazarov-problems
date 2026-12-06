@@ -15,3 +15,10 @@ Source: catalog/openness/A1_bellman.md (P077-Q2 block).
 Claim: $u(x)=\tfrac12\log(4x(1-x))$ (a logarithmic potential of mass 1, $\max_{[0,1]}u=0$) gives
 $|\{u\le-c\delta\}|/|\{u\le-\delta\}|^c\to2^{c-1}<1$ as $\delta\to\infty$; unequal masses give a constant $\approx0.49$ for $c=1/2$.
 So only a bound $\kappa(c)|E|^c$ can hold. Source: catalog/openness/E1_uncertainty.md (P026-Q1 block). (Minor: constants only.)
+
+## O3 (P089-Q2 / P107-Q2, Ivanisvili–Jaye–Nazarov) — sharpness of $(p/(p-1))^{1/p}$ for the uncentered maximal function on $\mathbb R$ [claimed]
+Claim: on $\mathbb R$ ($n=1$) the constant $(p/(p-1))^{1/p}$ in $\|Mf\|_p\ge (p/(p-1))^{1/p}\|f\|_p$ (uncentered maximal function) is sharp.
+The checker's half-page argument is in catalog/openness/A2_weights.md (block "P089-Q2 / P107-Q2"). $n\ge2$ (parallelepipeds) open.
+
+## O4 (P089-Q1) — the centered Lerner inequality fails at the endpoint $p=n/(n-2)$ for balls, $n\ge3$ [claimed]
+Claim and argument: catalog/openness/A2_weights.md (block "P089-Q1"); the failure for $p>n/(n-2)$ is the known part.
