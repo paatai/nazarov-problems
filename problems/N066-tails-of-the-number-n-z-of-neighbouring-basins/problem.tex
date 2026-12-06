@@ -34,7 +34,9 @@
 Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
 Section~12.3 ``Statistics of the basins'', Question~12.4 (p.~52 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial:
+$e^{-\frac12N^2\log N-4N^2}\le\P\{N_z\ge N\}\le Ce^{-c\sqrt N(\log N)^{3/2}}$ for $N\ge100$; the exact order of decay is open; paper in
+preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -83,8 +85,34 @@ $ce^{-C\phi(N)}\le\P\{N_z>N\}\le Ce^{-c\phi(N)}$ for large $N$.
 \end{itemize}
 
 \section{Our progress}
-No progress yet. The project target \texttt{gef-basins} lists this question only as an optional item; this section will be
-completed by the coordinator.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Partial answer.} There are absolute constants $C,c>0$ such that, for every $z\in\C$,
+\[
+\exp\bigl(-\tfrac12N^2\log N-4N^2\bigr)\ \le\ \P\{N_z\ge N\}\ \le\ C\exp\bigl(-c\sqrt N(\log N)^{3/2}\bigr)\qquad(N\ge100).
+\]
+The upper bound holds for all $N\ge2$, and the lower bound holds for all $N\ge2$ if $4N^2$ is replaced by $C'N^2$ with an absolute
+constant $C'$. Hence $c\sqrt N(\log N)^{3/2}-O(1)\le-\log\P\{N_z>N\}\le\frac12N^2\log N+O(N^2)$.
+
+\textbf{Open:} the order of decay asked for in Question~12.4. The exponent is only known to lie between $\sqrt N(\log N)^{3/2}$ and
+$N^2\log N$, up to constant factors.
+\end{quote}
+Mechanism (for $z=0$; the law of $N_z$ does not depend on $z$). \emph{Lower bound:} put $g(w)=w(w^N-2^{-N})$ and
+$\lambda_N=((N+1)!)^{-1/2}$. A direct estimate of the Taylor coefficients of $f$ shows that
+$\sup_{|w|\le1}|f(w)-\lambda_Ng(w)|\le\lambda_N2^{-N-1}/(100N)$ with probability at least $\exp(-\frac12N^2\log N-4N^2)$. Every such
+$f$ is a robust ``flower'': it has exactly one zero $o$ in $\{|w|\le\frac14\}$, this disc lies in the basin of $o$, and there are $N$
+saddles, each with one descending separatrix ending at $o$ and the other at a different zero near the circle $|w|=\frac12$; almost
+surely, such saddles make the basins of these $N$ zeros neighbours of the basin of $o$. \emph{Upper bound:} the basin $B_0$ and its
+$N_0$ neighbours are disjoint, have area $\pi$ \cite[Theorem~1.2]{NSV07}, and their closures meet the closure of $B_0$. So on
+$\{N_0\ge N\}$ some basin whose closure meets $\{|w|\le\frac12\sqrt N\}$ has diameter larger than $\frac12\sqrt N$, and the
+long-gradient-curve theorem \cite[Theorem~1.4]{NSV07}, with a union bound over translated squares, bounds the probability of this by
+$C\exp(-c\sqrt N(\log N)^{3/2})$. Monte Carlo simulations of the project paper \texttt{paper/gef-basins/} (numerical evidence only, not
+proof) give, for the number $N$ of neighbours of the basin of a typical zero, $\P(N=n)\approx0.096$, $0.003$ and $1.7\cdot10^{-5}$ for
+$n=4,5,6$ (no larger values occurred): decay faster than exponential, over a range far too short to decide the order.
+
+\noindent Audit record: \texttt{targets/basin-tails/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/basin-tails/}.
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\

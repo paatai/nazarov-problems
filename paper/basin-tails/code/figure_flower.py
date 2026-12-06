@@ -4,7 +4,7 @@
     computed by integrating the unit-speed field -grad U / |grad U| (RK2, step 0.004) from a 500 x 500 grid.
     White: points that escape to infinity (g is a polynomial of degree N + 1).
 (b) The regions of Section 3 in the coordinate z = r exp(v/N) for N = 100: the saddle box Q, the channel T,
-    the disc D_a, the line x = x_c - 1 (the circle |z| = rho_1), the model saddle, and the model separatrices
+    the disc Delta, the line x = ell - 1 (the circle |z| = rho_1), the model saddle, and the model separatrices
     (the real axis); arrows indicate the direction of the descending flow across the boundaries.
 
 Writes fig_flower.pdf and prints a few facts about the model (saddle radius, Hessian, basin areas).
@@ -96,33 +96,33 @@ def main():
     ax1.set_title(r'(a) basins for $g(z)=z(z^{12}-2^{-12})$', fontsize=8)
 
     Nb = 100
-    xc = np.log(0.75 / Nb)
-    xs_ = xc + 0.0228
-    ax2.add_patch(Rectangle((xc - 1, -0.5), 2, 1, fc=(0.85, 0.85, 0.85), ec='k', lw=0.8))
-    ax2.add_patch(Rectangle((xc + 1, -0.5), -0.7 - xc - 1, 1, fc=(0.93, 0.93, 0.93), ec='k', lw=0.8))
+    ell = np.log(0.75 / Nb)
+    xs_ = ell + 0.0228
+    ax2.add_patch(Rectangle((ell - 1, -0.5), 2, 1, fc=(0.85, 0.85, 0.85), ec='k', lw=0.8))
+    ax2.add_patch(Rectangle((ell + 1, -0.5), -0.7 - ell - 1, 1, fc=(0.93, 0.93, 0.93), ec='k', lw=0.8))
     ax2.add_patch(Circle((0, 0), 1, fc=(0.93, 0.93, 0.93), ec='k', lw=0.8))
-    ax2.axvline(xc - 1, color='k', ls=':', lw=0.8)
+    ax2.axvline(ell - 1, color='k', ls=':', lw=0.8)
     ax2.annotate('', xy=(-7.6, 0), xytext=(xs_, 0), arrowprops=dict(arrowstyle='->', color='crimson', lw=1.0))
     ax2.annotate('', xy=(-0.03, 0), xytext=(xs_, 0), arrowprops=dict(arrowstyle='->', color='crimson', lw=1.0))
     ax2.plot([xs_], [0], 'x', color='crimson', ms=5, mew=1.0)
     ax2.plot([0], [0], 'k.', ms=5)
     kw = dict(arrowstyle='->', color='k', lw=0.6, mutation_scale=6)
-    for xx in [xc - 0.4, xc + 0.4]:
+    for xx in [ell - 0.4, ell + 0.4]:
         ax2.add_patch(FancyArrowPatch((xx, 0.85), (xx, 0.55), **kw))
         ax2.add_patch(FancyArrowPatch((xx, -0.85), (xx, -0.55), **kw))
     for xx in [-3.0, -1.8]:
         ax2.add_patch(FancyArrowPatch((xx, 0.85), (xx, 0.55), **kw))
         ax2.add_patch(FancyArrowPatch((xx, -0.85), (xx, -0.55), **kw))
-    ax2.add_patch(FancyArrowPatch((xc - 1 + 0.05, 0.3), (xc - 1 - 0.35, 0.3), **kw))
-    ax2.add_patch(FancyArrowPatch((xc - 1 + 0.05, -0.3), (xc - 1 - 0.35, -0.3), **kw))
+    ax2.add_patch(FancyArrowPatch((ell - 1 + 0.05, 0.3), (ell - 1 - 0.35, 0.3), **kw))
+    ax2.add_patch(FancyArrowPatch((ell - 1 + 0.05, -0.3), (ell - 1 - 0.35, -0.3), **kw))
     for ang in [0.75, 1.5, 2.25]:
         for sg in [1, -1]:
             p = np.exp(1j * sg * ang)
             ax2.add_patch(FancyArrowPatch((1.35 * p.real, 1.35 * p.imag), (1.02 * p.real, 1.02 * p.imag), **kw))
-    ax2.text(xc, 0.62, r'$Q$', ha='center', fontsize=8)
+    ax2.text(ell, 0.62, r'$Q$', ha='center', fontsize=8)
     ax2.text(-2.3, 0.15, r'$T$', ha='center', fontsize=8)
-    ax2.text(0.35, 0.35, r'$D_a$', ha='center', fontsize=8)
-    ax2.text(xc - 1.1, -1.35, r'$x=x_c-1$', ha='center', fontsize=7)
+    ax2.text(0.35, 0.35, r'$\Delta$', ha='center', fontsize=8)
+    ax2.text(ell - 1.1, -1.35, r'$x=\ell-1$', ha='center', fontsize=7)
     ax2.text(-7.5, 0.12, r'to $z=0$', fontsize=7)
     ax2.text(0.05, -0.25, r'$v=0$', fontsize=7)
     ax2.set_xlim(-7.8, 1.6)
