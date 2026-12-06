@@ -42,7 +42,7 @@ in each case with m, a, b > 1):
 | (1.1544115234, 0.0240350508) | −3.2789·10⁻¹¹ |
 
 The "depth limit" failure near (1.0011, 0.0011) is an artefact: D > 0 there. The project's verified record
-(`targets/cww-constant/AUDIT.md`, level-2 blind reconstruction) says the same on both points.
+(`targets/cww-constant/AUDIT.md`, level-2 blind reconstruction) says the same on both counts.
 
 Suggested text for lines 767–771: "For p = 22 the bound would be c ≤ 1.286113612825, but W((1−2⁻²²)·) is not a
 supersolution: at (y, τ) = (1.1306860061, 0.0468089860), where m, a, b ∈ (1, x_v), ball arithmetic gives
@@ -63,10 +63,10 @@ the title; the paper's title is the correct one.
 not claimed.** What is proved about W_* is exactly Theorem A(ii): W_* ≤ 𝔹 on [1, ∞) and V_{W_*} concave. No
 Bellman-type inequality for W_* is claimed or used. Moreover, W_* is not a supersolution: on each cell it equals
 αΦ+β with α > 0 on a subinterval of (1, √3), so the computation of Proposition B shows that it violates the
-Bellman inequality for small τ inside a cell. Numerically the violation is at most 5·10⁻¹³ (Section 4 below).
-Replace the term by "the lower bound W_*", as on line 124, or define it once. For example: "we call W_* a lower
-solution: it is the certified lower bound of Theorem A, and numerically it satisfies the Bellman equation to
-within 10⁻¹² (Section 6)".
+Bellman inequality for small τ inside a cell. On my samples the violation is at most about 5·10⁻¹³ (Section 4
+below). Replace the term by "the lower bound W_*", as on line 124, or define it once. For example: "we call W_* a
+lower solution: it is the certified lower bound of Theorem A, and numerically it satisfies the Bellman equation
+at its nodes to within 10⁻¹² (Section 6)".
 
 **R4. Line 129: grammar.** "There are no nondegenerate interval J ⊂ (0,√3) and no α, β ∈ ℝ such that 𝔹 = αΦ+β on
 J" should read "There is no nondegenerate interval J ⊂ (0,√3) on which 𝔹 = αΦ+β for some α, β ∈ ℝ."
@@ -222,8 +222,9 @@ With the dilation, the τ² coefficient becomes εye^{−y²/2}/2 > 0, so h > 0 
 
 **Computer algebra** (`/tmp/audit2/cas_check.py`):
 
-- Lemma 2.3's formula for h′ agrees with direct differentiation at 25 random points, with relative error
-  6·10⁻¹⁷¹ in 200-digit arithmetic. The ϑ series is correct.
+- Lemma 2.3's formula for h′ agrees with direct differentiation of h at 25 random rational points, evaluated
+  with 40 significant digits. The relative difference is below 10⁻¹⁷⁰, i.e. zero to working precision. The ϑ
+  series is correct.
 - For ε = 0, the series of h is −τ⁴y(4τ²y⁴ − 40τ²y² + 60τ² − 15y² + 45)e^{−y²/2}/180. So the τ² coefficient
   is 0 and the τ⁴ coefficient is −y(3−y²)e^{−y²/2}/12, as derived by hand.
 - For general ε, the τ² coefficient is εye^{−y²/2}/2 and the τ⁴ coefficient is
@@ -251,8 +252,7 @@ With the dilation, the τ² coefficient becomes εye^{−y²/2}/2 > 0, so h > 0 
 
 I tested both with my own code (`/tmp/audit2/wmodel.py`). It has its own bisection inverse of the bridge 𝒜, its
 own node selection from `rf2f.npz`, and its own evaluation of W in floating point and with 40–50 digits. For
-x in (0, 1), W is the exact 1 − 𝒜⁻¹ there, which corresponds to assuming (N7). The two sample counts quoted
-below come from separate runs.
+x in (0, 1), W is the exact 1 − 𝒜⁻¹ there, which corresponds to assuming (N7).
 
 | test | sample | result |
 |---|---|---|
@@ -321,7 +321,9 @@ are OK.
 - `constants.py`, `enclosure_table.py`, `chain_value.py`, `negclaim.py` and `upper_selftest2.py`–`upper_selftest4.py`
   all give outputs identical to the stored `out_*.txt` files, apart from timings.
 - The stored p = 22 output (`out_upper_verify_p22.txt`, 3,986,764 failed boxes in 5 strips, 393 s) matches the
-  table in Section 7. Its interpretation is the subject of R1.
+  table in Section 7. The first strip has 51 failures (the depth limit). Each of the other four has about
+  996,000, and these four strips contain the certified violation points of R1. Its interpretation is the
+  subject of R1.
 - Independently: c_W·Φ(λ√3)/Φ(√3) = 1.286114748406588 for p = 21 and 1.286113612824553 for p = 22. The width
   2.27116·10⁻⁶ equals the dilation cost c(1−λ)√3·e^{−3/2}/Φ(√3) = 2.27117·10⁻⁶. The bounds
   0.1342143200 ≤ 𝔹(√3) ≤ 0.1342145571 are correct. Tables 1 and 2 are reproduced, including the largest
@@ -332,7 +334,8 @@ are OK.
 - The sole author is Paata Ivanisvili, in both `\author` and `pdfauthor`.
 - The permitted disclosure sentence appears exactly once: line 950, the Acknowledgments, which is the last line
   of the text before the references. No other occurrence exists in `main.tex` or `code/`.
-- No company or product names appear in `main.tex` or `code/`. The only internal-file reference is R6.
+- Apart from that sentence, no company or product names appear in `main.tex` or `code/`. The only
+  internal-file reference is R6.
 - All data files are under 1 MB (`rf2f.npz` 874 KB, `lr_u3200.npz` 169 KB). Third-party sources are only under
   `data/src`.
 - I compiled a copy in `/tmp/audit2/compile` (pdflatex, three runs). It gives 17 pages, with no warnings, no

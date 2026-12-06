@@ -194,3 +194,114 @@ and ω'_z > b forces ω_z = ω'_z; for off-π sites, ω'_z = a allows ω_z ≥ a
 |𝒮(ω)| ≥ C(⌈δ_3n/L⌉, k_n) ≥ (δ_3/(Lδ))^{k_n}. By Claim L3.1 and DKNPS Lemma 8, |𝒯(ω')| ≤ 2^{5δn} ≤ 32·2^{5k_n}.
 *Conclusion.* Lemma 6 with P(ℰ') ≤ 1 gives P(ℰ) ≤ 32 [32 p_min^{−(2R+5)^d} Lδ/δ_3]^{k_n}. With
 δ = δ_4 := δ_3 p_min^{(2R+5)^d}/(32e²L) the bracket equals e^{−2}, so P(ℰ) ≤ 32e^{2}e^{−2δn} ≤ e^{−δn} for n large. ∎
+
+## 5. Case T1: the top of the support s* := sup Θ ∈ (−∞, +∞] is not an atom [proved]
+Then atoms accumulate at s* from below and P(ω_0 > a) → P(ω_0 ≥ s*) = 0 as a ↑ s*.
+
+**Lemma L4 (good turns are abundant).** Fix β > 0, κ = κ(β) from Cor 5', ε := min(κ/20, 1/(4d)). Choose K ≥ 0 with
+P(ω_0 < −K) ≤ (ε/2c_d)^d; then s* > −K (otherwise ν would have an atom at s* = −K). Choose a_0 ∈ [−K, s*) with
+P(ω_0 > a_0) ≤ (ε/c_d)^d, an atom a ∈ (a_0, s*), and an atom b ∈ (a, s*). Put D_0 := a + K ≥ 0,
+m := ⌊D_0/(b−a)⌋ + 1 (so m(b−a) > D_0), R := 2m, and define good turns by §4.2 with these a, b, D_0, R. Then for x ∈ C_β,
+‖x‖ = n large: P(∃ π ∈ Π^{(x)}_max with < κn/2 good turns) ≤ e^{−κn} + e^{−εn} + e^{−εn/2}.
+
+*Proof.* G_1 := {every maximal path has ≥ κn turns}: P(G_1^c) ≤ e^{−κn} (Cor 5').
+G_2 := {every directed path 0 → x has ≤ εn sites with ω > a}: paths from 0 to x lie in Λ_n, so L1(a) with ξ_z = 1{ω_z > a},
+q ≤ (ε/c_d)^d, s = ε ≤ 1/(2d) gives P(G_2^c) ≤ e^{−εn}.
+G_3 := {every directed path π: 0 → x has ≤ εn turns y with ω_{y*} < −K}: if π has more than εn such turns, more than εn/2 of
+them lie on levels of one parity; for two of them y, y' (y' later) we have ‖y'‖ − ‖y‖ ≥ 2 and y* < succ(y) ≤ pred(y') < y'*, so
+their y*'s form a chain in Λ_n of sites with ω < −K; L1(a) with s = ε/2, q ≤ (ε/2c_d)^d gives P(G_3^c) ≤ e^{−εn/2}.
+On G_1 ∩ G_2 ∩ G_3 fix π ∈ Π^{(x)}_max and A := {i : ω_{π_i} > a}, |A| ≤ εn. Among its ≥ κn turns discard
+(1) those with ω_y > a (≤ εn), (2) those with ω_{y*} < −K (≤ εn), (3) those violating (g1) (≤ 2R+6),
+(4) those at index k with |A ∩ [k−R, k−1]| > R − m = m: since each i ∈ A lies in ≤ R such windows, there are
+≤ R|A|/m = 2|A| ≤ 2εn of them, and (5) likewise ≤ 2εn for the after-windows.
+A remaining turn has ω_y ≤ a < b, ω_y − ω_{y*} ≤ a + K = D_0 (g2), and each window contains ≥ m indices with ω ≤ a, each
+contributing (b − ω)^+ ≥ b − a, so each window sum is ≥ m(b−a) > D_0 (g3). So there are ≥ κn − 6εn − 2R − 6 ≥ κn/2 good
+turns for n large. ∎
+
+**Theorem A-T1.** In Case T1 (and under the standing assumption of §3), (T2) holds. *Proof.* Given β, take a, b, D_0, R
+from L4, δ_3 := κ/2, δ_4 from L3, δ := min(δ_4, ε/4). Then P(|Π^{(x)}_max| ≤ 2^{δn}) ≤ [L3] e^{−δ_4n} + [L4]
+(e^{−κn} + e^{−εn} + e^{−εn/2}) ≤ e^{−δn} for n large. ∎
+*Remark.* Case T1 contains every law unbounded above (e.g. geometric, Poisson) and bounded laws whose supremum is not an
+atom. In this case the "saturated" regime of DKNPS (Lemmas 9, 10, 12) disappears: one can always pick the level a so high
+that sites above a are a sparse, greedy-path-controlled set, while an atom b > a still exists.
+
+## 6. Case T2: s* = max Θ is an atom [proved]
+Adding a constant to all weights does not change Π_max (all competing paths have the same number of sites), so assume
+max Θ = 1; p_1 := ν({1}) ∈ (0,1). Fix an atom a < 1. All three lemmas below are DKNPS Lemmas 9, 10, 12 with the uses of
+finiteness removed.
+
+**Lemma 9' (all weights maximal).** For every β > 0 there is δ_1 > 0 such that for x ∈ C_β, ‖x‖ = n large,
+P(∃ path 0 → x all of whose weights equal 1, and |Π^{(x)}_max| ≤ 2^{δ_1n}) ≤ e^{−δ_1n}.
+*Proof.* κ = κ(β) (Cor 5'), k_n := ⌊δn⌋, ε_1 := p_1(p_a/(p_a+p_1))^{2d−2}, δ := κε_1/(64e²). Lemma 6 with
+ℰ := {∃ all-1 path} ∩ {|Π_max| ≤ 2^{δn}} ∩ {all maximal paths have ≥ κn turns}, ℰ' := everything,
+𝒮(ω) := {(π,S): π ∈ Π_max, S ⊂ turn_π, |S| = k_n, pairwise distance ≥ 2}, and T(ω,π,S) =: ω' given by ω'_{y*} := 1 (y ∈ S);
+for z ∈ shield(y) := {w ∉ π : ‖w − y*‖ = 1}: ω'_z := a if ω_z = 1 and ω'_z := ω_z if ω_z < 1; ω' := ω elsewhere.
+Consistency: shield(y') lies on levels ‖y'‖ ± 1, so it never contains y* (y ∈ S), by the separation; shields lie off π and
+y* ∉ π, so π is unchanged and is an all-1 path of ω'. As ω' ≤ 1, Π_max(ω') = {all-1 paths of ω'}.
+*Locality.* (1) π ∈ Π_max(ω'). If z ∉ S is a turn with ω'_z = ω'_{z*} (= 1): z* ≠ y* for y ∈ S (levels), and z* is not in a
+shield (shield sites have ω' < 1), so ω'_{z*} = ω_{z*}: z was already a bifurcation. (2) Let π' ∈ Π_max(ω') (an all-1 path of
+ω') and π'(z_0,z_1) an excursion. As π(z_0,z_1) is all-1 in ω and ω ≤ 1, W_{π'(z_0,z_1)} ≤ W_{π(z_0,z_1)}. If equality fails, the
+excursion has a site u with ω_u < 1 = ω'_u; the only increased sites are the y*, so u = y* for some y ∈ S. The neighbours of u
+on π' have ω' = 1, while the neighbours of y* off π form shield(y) where ω' < 1; so both neighbours of u on π' lie on π, i.e.
+they are z_0 and z_1 and π'(z_0,z_1) = {y*}.
+*Cost.* For y*: ω'_{y*} = 1 from any value (ratio p_1); for a shield site with ω'_z = a the preimage is {a, 1} (ratio
+p_a/(p_a+p_1)); other shield values are unchanged. |shield(y)| ≤ 2d−2 (y* has 2d neighbours, two of them pred(y), succ(y) ∈ π).
+So ε := ε_1^{k_n}. *Counting.* Every other turn of a maximal path gives ≥ κn/2 turns at pairwise distance ≥ 2, so
+|𝒮(ω)| ≥ (κ/(2δ))^{k_n}; DKNPS Lemma 8 gives |𝒯(ω')| ≤ 2^{5δn} ≤ 32·2^{5k_n}. Hence
+P(ℰ) ≤ 32[64δ/(κε_1)]^{k_n} = 32e^{−2k_n} ≤ e^{−δn}, and with Cor 5', P(all-1 path, |Π| ≤ 2^{δn}) ≤ e^{−δn} + e^{−κn}.
+Take δ_1 := δ/2. ∎
+
+**Lemma 10' (near-maximal weight; no gap assumption).** Write W̃^{(x)}_max := W^{(x)}_max − ω_x (the n sites other than x).
+There are δ_2 > 0 and n_0 such that for every x ∈ ℤ_+^d with ‖x‖ = n ≥ n_0,
+P(W̃^{(x)}_max ≥ (1−δ_2)n and |Π^{(x)}_max| ≤ 2^{δ_2n}) ≤ e^{−δ_2n}.
+*Constants.* η_0 ∈ (0,1) with ρ_0 := P(ω_0 > 1 − η_0) < 1 (possible: P(ω_0 > 1−η) ↓ p_1 < 1); λ := ln(1/ρ_0).
+β_* ∈ (0, ½] with H(β_*) + β_* ln(d−1) ≤ λ/4; δ_1 := δ_1(β_*) (Lemma 9'). s_0 ∈ (0,½] with H(s_0) + s_0 ln(1/p_1) ≤ δ_1/4;
+s_1 := min(s_0/2, 1/(2d)); η ∈ (0, η_0] with q'(η) := P(1−η < ω_0 < 1) ≤ (s_1/c_d)^d (possible: q'(η) ↓ 0).
+δ > 0 with δ ≤ min(ηs_0/4, δ_1/4, η_0/4) and H(δ/η_0) ≤ λ/4. Finally δ_2 := min(δ, s_1/2, λ/16, δ_1/4).
+*(i) x ∉ C_{β_*}.* Then some x_i > (1−β_*)n, so a path from 0 to x has < β_*n steps ≠ e_i and there are at most
+e^{n(H(β_*) + β_* ln(d−1))} paths. For a fixed path π, with π̃ := π∖{x}: W_{π̃} ≥ (1−δ)n forces Σ_{π̃}(1−ω) ≤ δn, hence at most
+δn/η_0 sites of π̃ with ω ≤ 1 − η_0, hence at least n − δn/η_0 sites with ω > 1 − η_0; probability ≤ e^{nH(δ/η_0)}ρ_0^{n(1−δ/η_0)}.
+Union bound: P(W̃ ≥ (1−δ)n) ≤ exp(n[λ/4 + λ/4 − 3λ/4]) = e^{−λn/4}.
+*(ii) x ∈ C_{β_*}.* Let H_η := {every directed path 0 → x has ≤ s_1n sites with ω ∈ (1−η, 1)}; P(H_η^c) ≤ e^{−s_1n} by L1(a).
+Apply Lemma 6 with ℰ := {W̃ ≥ (1−δ)n} ∩ {|Π_max| ≤ 2^{δn}} ∩ H_η, ℰ' := {∃ all-1 path} ∩ {|Π_max| ≤ 2^{δn}},
+𝒮(ω) := {(π,S): π ∈ Π_max(ω), S = {z ∈ π : ω_z < 1}}, T(ω,π,S) := ω with all weights in S set to 1.
+- For maximal π, W_{π̃} = W̃_max ≥ (1−δ)n, so |S| ≤ δn/η + s_1n + 1 ≤ s_0n (n large): sites of π̃ with ω ≤ 1−η number
+  ≤ δn/η ≤ s_0n/4, sites with ω ∈ (1−η,1) number ≤ s_1n ≤ s_0n/2 on H_η, plus possibly x.
+- ω' ∈ ℰ': for any path π'', W'_{π''} = W_{π''} + Σ_{z∈S∩π''}(1−ω_z) ≤ W_max + Σ_{z∈S}(1−ω_z) = W'_π, with equality iff
+  π'' ∈ Π_max(ω) and S ⊂ π''. So Π_max(ω') = {π'' ∈ Π_max(ω): S ⊂ π''} has ≤ 2^{δn} elements, and π is all-1 in ω'.
+- Cost: preimages differ from ω' only on S, where ω' = 1 (prob. p_1) and ω ∈ Θ∖{1}; ε := p_1^{s_0n}.
+- |𝒮(ω)| ≥ 1; |𝒯(ω')| ≤ |Π_max(ω')| · #{S ⊂ π, |S| ≤ s_0n} ≤ 2^{δn} e^{(n+1)H(s_0)}.
+- P(ℰ') ≤ e^{−δ_1n} by Lemma 9' (x ∈ C_{β_*}, δ ≤ δ_1).
+Hence P(ℰ) ≤ 2^{δn}e^{(n+1)H(s_0)} p_1^{−s_0n} e^{−δ_1n} ≤ e·exp(n[δ_1/4 + δ_1/4 − δ_1]) = e^{1−δ_1n/2}, and
+P(W̃ ≥ (1−δ)n, |Π| ≤ 2^{δn}) ≤ e^{1−δ_1n/2} + e^{−s_1n}. Together with (i), and since the event shrinks when δ is replaced by
+δ_2 ≤ δ, the claim follows for n large. ∎ (The only change from DKNPS: their bound |S| ≤ δn/c + 1 used the gap c between
+max Θ and the second largest atom; here the near-maximal sites are controlled by the chain bound, at no cost in the rate.)
+
+**Lemma 12' (abundant good turns).** For every β > 0 there are K ≥ 0, R ≥ 1, δ_3 > 0 such that, with b := 1, D_0 := 1 + K
+and good turns as in §4.2 (a the fixed atom < 1), for x ∈ C_β, ‖x‖ = n large:
+P(|Π^{(x)}_max| ≤ 2^{δ_3n} and some π ∈ Π^{(x)}_max has < δ_3n good turns) ≤ e^{−δ_3n}.
+Note (g2) here reads ω_{y*} ≥ ω_y − 1 − K, implied by ω_{y*} ≥ −K; and (g3) reads Σ_{window}(1 − ω) > D_0.
+*Constants.* κ = κ(β) (Cor 5'); δ_2, n_0 (Lemma 10'); ε := min(κ/8, 1/(4d)); K with P(ω_0 < −K) ≤ (ε/2c_d)^d; D_0 := 1 + K;
+r an integer ≥ max(D_0/δ_2, n_0) with 2(r+1)^{d−1}e^{−δ_2rκ/4} ≤ e^{−1}; R := 2r;
+δ_3 := min(κ/8, δ_2κ/32, 1/(4r), ε/4).
+*Slab event.* m := ⌊n/r⌋; slab j (1 ≤ j ≤ m) := levels [(j−1)r, jr−1]. 𝒳 := {(x_0,…,x_m): x_0 = 0, x_j − x_{j−1} ∈ ℤ_+^d,
+‖x_j − x_{j−1}‖ = r}, |𝒳| ≤ (r+1)^{(d−1)m}. For such y, y' let A(y,y') := {|Π^{(y→y')}_max| ≤ 2^{δ_2r}} ∩
+{max_{σ: y→y'} W_{σ∖{y'}} ≥ r − D_0}; it depends only on weights on levels [‖y‖, ‖y'‖−1] (neither Π^{(y→y')}_max nor
+W_{σ∖{y'}} depends on ω_{y'}), and P(A(y,y')) ≤ e^{−δ_2r} by translation invariance and Lemma 10' (r − D_0 ≥ (1−δ_2)r).
+ℰ_slab := ∪_{(x_j)∈𝒳} ∪_{J⊂[m], |J|>κm/4} ∩_{j∈J} A(x_{j−1},x_j). For fixed (x_j), J the events are independent (disjoint
+levels), so P(ℰ_slab) ≤ |𝒳| 2^m e^{−δ_2rκm/4} ≤ e^{−m}.
+*Deterministic part.* Let G_1 (≥ κn turns on every maximal path) and G_3 (as in L4, with this ε, K) hold, ℰ_slab fail and
+|Π^{(x)}_max| ≤ 2^{δ_3n}. Fix π ∈ Π_max, x_j := π_{jr}. Call slab j saturated if Σ_{i=(j−1)r}^{jr−1}(1 − ω_{π_i}) ≤ D_0.
+Since π[x_{j−1},x_j] is maximal between its endpoints, a saturated slab with |Π^{(x_{j−1}→x_j)}| ≤ 2^{δ_2r} realises
+A(x_{j−1},x_j); as ℰ_slab fails there are ≤ κm/4 of them. Concatenating maximal pieces gives
+|Π^{(x)}_max| ≥ Π_j |Π^{(x_{j−1}→x_j)}|, so at most δ_3n/(δ_2r) ≤ 2δ_3m/δ_2 ≤ κm/16 slabs have > 2^{δ_2r} maximal pieces.
+So at most 5κm/16 slabs are saturated. A turn π_k in slab j, 2 ≤ j ≤ m−1, with slabs j±1 unsaturated satisfies (g3), because
+{k−R,…,k−1} ⊃ slab j−1 and {k+1,…,k+R} ⊃ slab j+1 (R = 2r) and all terms 1 − ω are ≥ 0. Discarding turns in slabs adjacent to
+saturated ones (≤ 2r·5κm/16 ≤ 5κn/8), in slabs 1, m and beyond level mr (≤ 3r), violating (g1) (≤ 4r+6), or with
+ω_{y*} < −K (≤ εn ≤ κn/8), leaves ≥ κn/4 − 7r − 6 ≥ δ_3n good turns for n large.
+Hence the probability in the lemma is ≤ e^{−⌊n/r⌋} + e^{−κn} + e^{−εn/2} ≤ e^{−δ_3n} for n large. ∎
+
+**Theorem A-T2.** In Case T2, (T2) holds. *Proof.* Given β: K, R, δ_3 from Lemma 12'; δ_4 from L3 (atoms a < b = 1,
+D_0 = 1 + K, this R, this δ_3); δ := min(δ_3, δ_4). Then P(|Π^{(x)}_max| ≤ 2^{δn}) ≤ P(|Π| ≤ 2^{δn}, some maximal path has
+≥ δ_3n good turns) + P(|Π| ≤ 2^{δ_3n}, some maximal path has < δ_3n good turns) ≤ e^{−δ_4n} + e^{−δ_3n} ≤ 2e^{−δn}, so (T2)
+holds with δ/2 for n large. ∎
