@@ -19,7 +19,7 @@ import numpy as np
 from core import best_coeffs, evalp, l1norm_graded, mps_sum
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RANDOM_STARTS = {16: 6, 32: 6, 64: 2, 128: 1}
+RANDOM_STARTS = 6
 
 
 def two_block(N):
@@ -56,7 +56,7 @@ if __name__ == "__main__":
         results.append((f"translate alpha={alpha:.4f}, before polishing", rho(lam, a_s), a_s))
         _, a = best_coeffs(lam, b0=a_s / np.abs(a_s))
         results.append((f"translate alpha={alpha:.4f}, polished", rho(lam, a), a))
-        for k in range(RANDOM_STARTS.get(N, 1)):
+        for k in range(RANDOM_STARTS):
             _, a = best_coeffs(lam, b0=np.exp(2j * np.pi * rng.random(N)))
             results.append((f"random phases #{k + 1}", rho(lam, a), a))
         for name, r, _ in results:

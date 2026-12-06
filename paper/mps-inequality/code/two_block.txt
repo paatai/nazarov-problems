@@ -1,0 +1,44 @@
+N=  16  common phase                               rho=0.585259730795  r_N=1.037039
+N=  16  translate alpha=1.4701, before polishing   rho=0.562467429616  r_N=0.996653
+N=  16  translate alpha=1.4701, polished           rho=0.536448528431  r_N=0.950549
+N=  16  random phases #1                           rho=0.566785616040  r_N=1.004304
+N=  16  random phases #2                           rho=0.536449769929  r_N=0.950551
+N=  16  random phases #3                           rho=0.566954227870  r_N=1.004603
+N=  16  random phases #4                           rho=0.566944865855  r_N=1.004587
+N=  16  random phases #5                           rho=0.564488046512  r_N=1.000233
+N=  16  random phases #6                           rho=0.536448516596  r_N=0.950549
+N=  16  best: random phases #6; rho=0.536448516596, integers 0.564356395029, r_N=0.950549; median phase step -0.891 pi per index  (3s)
+
+N=  32  common phase                               rho=0.535081245138  r_N=1.028707
+N=  32  translate alpha=1.9749, before polishing   rho=0.532621339687  r_N=1.023978
+N=  32  translate alpha=1.9749, polished           rho=0.525806283830  r_N=1.010875
+N=  32  random phases #1                           rho=0.516265171428  r_N=0.992532
+N=  32  random phases #2                           rho=0.524977185514  r_N=1.009281
+N=  32  random phases #3                           rho=0.525856074635  r_N=1.010971
+N=  32  random phases #4                           rho=0.498550345017  r_N=0.958475
+N=  32  random phases #5                           rho=0.526859922780  r_N=1.012901
+N=  32  random phases #6                           rho=0.524796053531  r_N=1.008933
+N=  32  best: random phases #4; rho=0.498550345017, integers 0.520149429852, r_N=0.958475; median phase step +0.945 pi per index  (8s)
+
+N=  64  common phase                               rho=0.497613548994  r_N=1.020995
+N=  64  translate alpha=0.0080, before polishing   rho=0.497363425738  r_N=1.020482
+N=  64  translate alpha=0.0080, polished           rho=0.493165941041  r_N=1.011869
+N=  64  random phases #1                           rho=0.469535393879  r_N=0.963385
+N=  64  random phases #2                           rho=0.491102269105  r_N=1.007635
+N=  64  random phases #3                           rho=0.492326579493  r_N=1.010147
+N=  64  random phases #4                           rho=0.493191802111  r_N=1.011922
+N=  64  random phases #5                           rho=0.483908673510  r_N=0.992875
+N=  64  random phases #6                           rho=0.492040981544  r_N=1.009561
+N=  64  best: random phases #1; rho=0.469535393879, integers 0.487381081499, r_N=0.963385; median phase step +0.973 pi per index  (59s)
+
+N= 128  common phase                               rho=0.469230555075  r_N=1.014735
+N= 128  translate alpha=2.0000, before polishing   rho=0.469230555075  r_N=1.014735
+N= 128  translate alpha=2.0000, polished           rho=0.469230555075  r_N=1.014735
+N= 128  random phases #1                           rho=0.468054338155  r_N=1.012192
+N= 128  random phases #2                           rho=0.462169491237  r_N=0.999465
+N= 128  random phases #3                           rho=0.467995355775  r_N=1.012064
+N= 128  random phases #4                           rho=0.466609861215  r_N=1.009068
+N= 128  random phases #5                           rho=0.447145403290  r_N=0.966975
+N= 128  random phases #6                           rho=0.466795819207  r_N=1.009470
+N= 128  best: random phases #5; rho=0.447145403290, integers 0.462416772409, r_N=0.966975; median phase step +0.987 pi per index  (201s)
+

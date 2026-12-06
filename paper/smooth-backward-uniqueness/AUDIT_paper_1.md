@@ -292,3 +292,79 @@ The proof is correct; see R4 for its attribution.
 - **Authorship.** The sole author is Paata Ivanisvili (l. 38, and the PDF Author field).
 - **Acknowledgment.** The mandated one-sentence acknowledgment (l. 608) is the only mention of the tools used, in both the TeX and the PDF text. It is the last line of text before the references. The PDF Creator and Producer fields are empty.
 - **Compilation.** I compiled a copy in `/tmp`: 15 pages, no warnings, no undefined references, no overfull or underfull boxes. The pdftotext output is identical to that of the shipped `main.pdf`.
+
+---
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+Revised version: `main.tex` (677 lines, md5 `0889e701ab1c2731b65bf4085c5af603`) and `main.pdf` (16 pp., md5 `65124772bad531376d4419b53af88080`), checked against `REVISIONS.md`. In this section, line numbers refer to the revised `main.tex`.
+
+All four required revisions are implemented correctly, and the reviser is right about the [AN1] locator. I compared the revised source with the audited one: every changed line is listed in `REVISIONS.md`, and there are no unreported changes. I found no new error in any changed passage. No further revision is required.
+
+### Required revisions
+
+- **R1 (abstract, l. 44): done.** The abstract now reads "when \(\mathcal G\) is smooth with bounded derivatives, \(\mathcal G(0)=0\) and \(\sup\|D\mathcal G\|\le\frac14\)". It also credits the Fourier–Laplace transform method to Lyubič and to Agmon and Nirenberg.
+- **R2 (l. 80 and Remark 6.2): done.**
+  - l. 80 now claims only what is proved. For [Iv, Theorem 1.1], no continuous nonlinearity is differentiable at the origin [Iv, Proposition 7.4]. The solutions for [Iv, Theorem 1.2] vanish only to finite order at the extinction time, so no \(\mathcal G\) satisfying (1.2) admits them (Remark 6.2).
+  - Remark 6.2 (l. 565) now covers all three cases of [Iv, Theorem 1.2]. I checked the companion's numbering on a compiled copy of it.
+    - Case (a): [Iv, Theorem 5.5] gives \(\|x(t)\|=\frac{\sqrt3}2\varepsilon(1-t/t')^{256/\gamma_0^2}\).
+    - Case (b): [Iv, Corollary 5.6] (`cor:transfer`) gives \(\|\hat x(t)\|=\|x(t/\eta)\|\).
+    - Case (c): the proof of [Iv, Theorem 5.11] gives the stated lower bound. Take \(\Theta_2=\infty\) in its profile bounds. Then \(\|x(t)\|^2=\|\mathcal S X(\Theta(t))\|^2\ge\frac12\|X(\Theta(t))\|^2\ge\frac12 b_0^2\delta K_4e^{-2\Theta(t)}\), and \(e^{-\Theta(t)}=(1-t/t')^{1/\mu}\). So one can take \(c=b_0(\delta K_4/2)^{1/2}\).
+  - The conclusion, by Proposition 6.1(a) with \(x_2=0\) or by [NZ, Theorem 1.3], is correct.
+- **R3 (l. 144 and l. 159): done.**
+  - l. 144 now credits [Iv, Theorem 1.3(a),(b)] for \(A\) with closed range or \(A\le0\). It correctly adds that these results hold for every \(\mathcal G\) with Lipschitz constant less than \(1\) and do not need bounded solutions (companion l. 119).
+  - l. 159 lists all four known special cases: \(L=0\), \(A\) with closed range, \(A\le0\), and \(A\ge0\) injective. The last is the companion's Theorem 1.3(c).
+- **R4 (l. 44, 144, 152, 155, 157, 159 and 477): done.**
+  - The method is credited to Lyubič [Ly] and to Agmon and Nirenberg [AN1, §1] at l. 44, 144, 152 and 477.
+  - l. 157 no longer groups [AN1] with the log-convexity papers. It describes Lyubič's theorem accurately:
+    - the operator is closed, with no symmetry assumed;
+    - the resolvent satisfies a growth condition along a curve to infinity inside a closed angle in the open upper half-plane;
+    - the proof uses the Fourier transform, Phragmén–Lindelöf and Paley–Wiener.
+  - The deduction for injective \(A\) at l. 144 is correct.
+    - The resolvent formula holds: \(v=Aw\) solves \((\lambda-\mathcal A)v=y\) if and only if \((I-L+i\lambda A)w=iy\).
+    - \(\mathcal A=i(I-L)A^{-1}\) is closed, because \(A^{-1}\) is closed and \(I-L\) is boundedly invertible.
+    - The rays with \(0<\phi<\pi\) and \(|\cos\phi|>\|L\|\) lie in the double sector of Step 3.
+    - So [AN1, Theorem 1.1] applies with \(a=0\) after mollification in time.
+    - My Schur-complement reduction for non-injective \(A\) is not reproduced. That is acceptable, because the paper's own proof covers non-injective \(A\).
+  - l. 155 adds [AN1, Chapter IV, Theorem 4.4] for interior analyticity in time. The description is accurate: a resolvent growth condition in a double sector, \(C^1\) solutions, and \(f\) analytic. So is the consequence for linear \(\mathcal G\) and injective \(A\), via \(v=Ax\) and \(x=-(I-L)^{-1}v'\).
+  - The novelty claim (l. 159) now rests on Theorem A and Corollaries B, B′ and C. Theorem L is described as "an application of the method of Lyubič and Agmon–Nirenberg" that "is new, if at all, only in the generality stated". This is accurate.
+
+### The [AN1] locator
+
+The reviser is right. In the journal version, Comm. Pure Appl. Math. 16 (1963), 121–239:
+
+- Lyubič's theorem is Theorem 1.1 in Chapter I, §1 ("Finite Cauchy problem"). There Agmon and Nirenberg note that it "is essentially the same as a result of Yu. I. Lyubič" and "holds also for weak solutions".
+- The analyticity result is Theorem 4.4 in Chapter IV ("Regularity of solutions"), §12 ("Sufficient conditions").
+
+My locator "Ch. III, §8, Theorem 3.1" used the numbering of the 1961 Courant Institute report, which the audit said it had checked. The paper's citations [AN1, §1], [AN1, Theorem 1.1] and [AN1, Chapter IV, Theorem 4.4] are accurate.
+
+The new [Ly] entry is also correct: Dokl. Akad. Nauk SSSR 130 (1960), no. 5, 969–972; English translation in Soviet Math. Dokl. 1 (1960), 110–113. It agrees with the reference list of [AN1] and with the table of contents of that issue of the Doklady.
+
+### Other changed passages
+
+- **Lemma 5.1 (l. 484): correct.** The audited proof chose \(R_0\) with \(|F_\epsilon|\le M\) outside a disc, which fails when \(M=0\). The revised proof works with \(M+\eta\) and therefore covers \(M=0\), a case that occurs in the proof of Theorem L.
+  - Since \(F_\epsilon\to0\) at infinity in \(\Sigma\), for each \(\eta>0\) there is an \(R_0\) with \(|F_\epsilon|\le M+\eta\) on \(\Sigma\cap\{|z|\ge R_0\}\).
+  - For \(R\ge R_0\), the maximum principle on \(\Sigma\cap\{|z|<R\}\) gives the same bound inside.
+  - Letting \(\eta\to0\) pointwise and then \(\epsilon\to0\) gives \(|F|\le M\).
+- **Footnote at l. 182 (O8): correct.**
+  - \(\pi_R\) is smooth, since it is the identity on the ball of radius \(R\).
+  - \(D\pi_R(z)\) is self-adjoint with eigenvalues \(h'(\|z\|)\) and \(h(\|z\|)/\|z\|\). Both lie in \([0,1]\), because \(h(r)\le r\) for \(r\ge R\). Hence \(\|D\pi_R\|\le1\).
+  - The higher derivatives are bounded. Where \(h\) is constant, \(z/\|z\|\) is homogeneous of degree \(0\); the remaining annulus is bounded and stays away from \(0\).
+  - So \(\mathcal G\circ\pi_R\) is bounded, satisfies (1.2) by the chain rule, and agrees with \(\mathcal G\) on the values of \(x\).
+  - The statement that NZ's constants depend only on \(D^j\mathcal G\) for \(1\le j\le k+1\) matches [NZ, Theorem 1.3].
+- **[Z1] (l. 64 and bibliography): correct.** Springer Proc. Math. Stat. 237 (2018), 691–714, and arXiv:1612.06489 agree with the publisher's record and with the arXiv listing.
+- **[Pa]: correct.** Applied Mathematical Sciences 44, Springer-Verlag, New York, 1983.
+- **Other optional items: all correct.**
+  - O2 (l. 104): \(\lambda>0\) is now stated, and \(Q=40\) is justified by letting \(\rho\to\infty\) in (1.5).
+  - O3 (l. 409): the observation that \(t^{-k}\) cannot be improved is credited to [NZ, Remark 2.4].
+  - O5 (l. 421): in Corollary C, \(\frac14\) becomes \(\gamma\) and \(48\) becomes \(12/\gamma\). This is right, since \(r_1=\gamma/(12\|B\|)\) when \(\ell_0=0\).
+  - O7 (l. 530): a bound on one ray suffices. Lemma 5.1 applies in the two sectors between the real axis and the ray, because \(\|V(\zeta)\|\le\|w\|_{L^1}\) on the real axis.
+  - O1 was declined: the source-line locator at l. 70 is kept because the project brief asks for it. This is the author's choice, not an error.
+
+### Compilation and writing rules
+
+- **Compilation.** I compiled a copy in `/tmp` with three runs: 16 pages, no warnings, no undefined references or citations, and no overfull or underfull boxes. The pdftotext output is identical to that of the shipped `main.pdf`, whose md5 matches `REVISIONS.md`. [Ly] is [13] and [Z1] is [21].
+- **Script.** Re-run on a copy, `code/check_constants.py` prints "All checks passed". Its output is identical to `code/check_constants_output.txt`.
+- **Writing rules.** The sole author is still Paata Ivanisvili. The acknowledgment (l. 608) is unchanged and is still the only mention of the tools used.

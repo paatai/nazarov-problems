@@ -5,17 +5,6 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
-% ---------------------------------------------------------------------------
-% Hardy switch.  \Hardytrue keeps the material on Hardy's extremal functions
-% (the bounds C_Z <= 1/pi and C(Delta) <= 1/(2 pi) on [1,2)): one sentence of
-% the abstract, one paragraph of Section 1.3, one sentence of Remark 3.3,
-% Section 5, and one sentence of Section 6.2.  \Hardyfalse removes all of it.
-% Every such passage is enclosed in \ifHardy ... \fi or \ifHardy ... \else ... \fi;
-% nothing outside these passages refers to Section 5.
-% ---------------------------------------------------------------------------
-\newif\ifHardy
-\Hardytrue
-
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -47,7 +36,7 @@
 \keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, Ingham's inequality, Hardy's inequality}
 
 \begin{abstract}
-Nazarov proved that if $\lambda_1<\dots<\lambda_N$ are real numbers with $\lambda_{j+1}-\lambda_j\ge1$ and $\Delta>1$, then the integral of $|\sum_ja_je^{2\pi i\lambda_jt}|$ over $[-\frac\Delta2,\frac\Delta2]$ is at least $c(\Delta)\sum_j|a_j|/j$, and he asked whether $\Delta=1$ is allowed. This question remains open. We record three observations about it. First, the optimal constant, suitably normalized, is non-decreasing and right-continuous in $\Delta$; hence the answer is positive if and only if Nazarov's constants stay bounded away from zero as $\Delta\downarrow1$. For each fixed $N$ the constant at $\Delta=1$ is positive by an inequality of Ingham. Second, arithmetic progressions with step $2-2/\log N$ show that the normalized constant is at most $2/\pi^2$ for every $\Delta\in[1,2)$. They also show that the $L^1$ norm over $[-\frac12,\frac12]$ of a sum of $N$ exponentials with $1$-separated real frequencies can be as small as $\frac2{\pi^2}\log N+O(\log\log N)$, about half the $L^1$ norm of the Dirichlet kernel. \ifHardy Near-extremal functions for Hardy's inequality improve the bound $2/\pi^2$ to $1/(2\pi)$. \fi Third, the diagonal-dominance step of Nazarov's proof cannot be carried out at $\Delta=1$. On two long blocks of consecutive integers with a non-integer relative shift it fails for every window, and uniformly for all windows with bounded sup-norm. Numerical minimization for $N\le128$ gives ratios that decrease slowly, from $0.43$ to $0.26$; the best frequency sets found are tapered dilations of the integers with gaps between $1.58$ and $1.98$.
+Nazarov proved that if $\lambda_1<\dots<\lambda_N$ are real numbers with $\lambda_{j+1}-\lambda_j\ge1$ and $\Delta>1$, then the integral of $|\sum_ja_je^{2\pi i\lambda_jt}|$ over $[-\frac\Delta2,\frac\Delta2]$ is at least $c(\Delta)\sum_j|a_j|/j$, and he asked whether $\Delta=1$ is allowed. This question remains open. We record three observations about it. First, the optimal constant, suitably normalized, is non-decreasing and right-continuous in $\Delta$; hence the answer is positive if and only if the best constants $c(\Delta)$ in Nazarov's inequality stay bounded away from zero as $\Delta\downarrow1$. For each fixed $N$ the constant at $\Delta=1$ is positive by an inequality of Ingham. Second, arithmetic progressions with step $2-2/\log N$ show that the normalized constant is at most $2/\pi^2$ for every $\Delta\in[1,2)$. They also show that the $L^1$ norm over $[-\frac12,\frac12]$ of a sum of $N$ exponentials with $1$-separated real frequencies can be as small as $\frac2{\pi^2}\log N+O(\log\log N)$, about half the $L^1$ norm of the Dirichlet kernel. Near-extremal functions for Hardy's inequality improve the bound $2/\pi^2$ to $1/(2\pi)$. Third, the diagonal-dominance step of Nazarov's proof cannot be carried out at $\Delta=1$. On two long blocks of consecutive integers with a non-integer relative shift it fails for every window, and uniformly for all windows with bounded sup-norm. Numerical minimization for $N\le128$ gives ratios that decrease slowly, from about $0.43$ to about $0.26$; the best frequency sets found are tapered dilations of the integers with gaps between $1.58$ and $1.98$.
 \end{abstract}
 
 \maketitle
@@ -68,7 +57,7 @@ with an absolute constant $c>0$. The case $a_j=1$ is Littlewood's conjecture, wh
 We are going to show that the same inequality is true for arbitrary exponential polynomial $p(t)=\sum_{j=1}^Na_je^{2\pi i\lambda_jt}$ with real exponents $\lambda_j\in\R$ satisfying $\lambda_{j+1}-\lambda_j\ge1$ if we replace the integral over $[-1/2,1/2]$ by that over $I=[-\Delta/2,\Delta/2]$ with any $\Delta>1$, the constant $c$ in the right hand part depending on $\Delta$ only (unfortunately I don't know whether it is possible to take $\Delta=1$).''
 \end{quote}
 
-\noindent We quote from the English \TeX{} file of \cite{Na} that the author posted on his web page; there [1] and [2] are \cite{Ko} and \cite{MPS}. We could not compare the file with the printed translation, so we give no page number. Below, $I$ denotes $[-\frac12,\frac12]$, not $[-\frac\Delta2,\frac\Delta2]$.
+\noindent We quote from the English \TeX{} file of \cite{Na} that the author posted on his web page, where the paper is titled ``Some remarks on the Smith-Pinio-McGehee proof of Littlewood's conjecture''; there [1] and [2] are \cite{Ko} and \cite{MPS}. We could not compare the file with the printed translation, so we give no page number. Below, $I$ denotes $[-\frac12,\frac12]$, not $[-\frac\Delta2,\frac\Delta2]$.
 
 The question in parentheses is open. It is stated as open in \cite{JKS} and \cite{JKSW}, and it is one of the open problems listed at the end of the survey \cite{JS}. We do not answer it. We record three observations and some numerical experiments.
 
@@ -94,7 +83,7 @@ For a $1$-separated $\Lambda$ the substitution $t=\Delta s$ gives
 and $\Lambda\mapsto\Delta\Lambda$ is a bijection from $1$-separated onto $\Delta$-separated sets that preserves ranks. Hence the best constant in Nazarov's inequality on $[-\frac\Delta2,\frac\Delta2]$ is $c(\Delta)=\Delta C(\Delta)$. Nazarov's theorem says that $C(\Delta)>0$ for $\Delta>1$, and his question asks whether $C(1)>0$.
 
 \subsection{Known results}
-Jaming, Kellay and Saba made Nazarov's argument quantitative for large $\Delta$: for $\Delta\ge72$ the left side of~\eqref{eq:scaling} is at least $\frac1{122}\sum_j|a_j|/(j+1)$ \cite{JKS}, so $C(\Delta)\ge\frac1{244}$. Jaming and Saba \cite{JS} showed that $C(1+\delta)\ge c\,\delta^{15/2}$ for $0<\delta\le\delta_*$, with absolute constants $c,\delta_*>0$. For arbitrary distinct real frequencies, Hudson and Leckband \cite{HL} proved the MPS inequality with the constant $\CZ$ for the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|f_{\Lambda,a}|$. Two results of Ingham concern $\Delta=1$ directly. Ingham \cite{In2} proved that
+Jaming, Kellay and Saba made Nazarov's argument quantitative for large $\Delta$: for $\Delta\ge72$ the left side of~\eqref{eq:scaling} is at least $\frac1{122}\sum_j|a_j|/(j+1)$ \cite{JKS}, so $C(\Delta)\ge\frac1{244}$. Jaming and Saba \cite{JS} showed that $C(1+\delta)\ge c\,\delta^{15/2}$ for $0<\delta<\delta_*$, with absolute constants $c,\delta_*>0$. For arbitrary distinct real frequencies, Hudson and Leckband \cite{HL} proved the MPS inequality with the constant $\CZ$ for the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|f_{\Lambda,a}|$. Two results of Ingham concern $\Delta=1$ directly. Ingham \cite{In2} proved that
 \begin{equation}\label{eq:ingham}
 \int_I|f_{\Lambda,a}|\ \ge\ \tfrac12\max_j|a_j|\qquad\text{for every $1$-separated $\Lambda$}
 \end{equation}
@@ -107,7 +96,7 @@ The first observation is elementary; part (a) is a direct consequence of~\eqref{
 \begin{enumerate}
 \item[(a)] For every $N$, $C_N(1)\ge1/(2H_N)$.
 \item[(b)] For each $\Delta\ge1$ the sequence $C_N(\Delta)$ is non-increasing in $N$, so $C(\Delta)=\lim_NC_N(\Delta)$. Each $C_N$ and $C$ are non-decreasing on $[1,\infty)$, and $C(\Delta)\le\CZ$ for every $\Delta\ge1$.
-\item[(c)] $C$ and every $C_N$ are right-continuous on $[1,\infty)$. In particular $C(1)=\lim_{\Delta\downarrow1}C(\Delta)=\lim_{\Delta\downarrow1}c(\Delta)$, and Nazarov's question has a positive answer if and only if Nazarov's constants $c(\Delta)$ stay bounded away from zero as $\Delta\downarrow1$.
+\item[(c)] $C$ and every $C_N$ are right-continuous on $[1,\infty)$. In particular $C(1)=\lim_{\Delta\downarrow1}C(\Delta)=\lim_{\Delta\downarrow1}c(\Delta)$, and Nazarov's question has a positive answer if and only if the best constants $c(\Delta)$ in Nazarov's inequality stay bounded away from zero as $\Delta\downarrow1$.
 \end{enumerate}
 \end{proposition}
 
@@ -128,9 +117,7 @@ Consequently $L_N(\Delta)\le\frac2{\pi^2}\log N+\frac1\pi\log\log N+O(1)$ as $N\
 
 Since $\|D_N\|_1=\frac4{\pi^2}\log N+O(1)$, the sums in (b) have about half the $L^1$ norm of the Dirichlet kernel. The number $\frac4{\pi^2}$ in (a) is the ratio $\lim_N\|D_N\|_1/H_N$ of the Dirichlet kernel; we do not claim that it is the value of $\CZ$ (Remark~\ref{rem:dirichlet}).
 
-\ifHardy
-In Section~\ref{sec:hardy} we combine the construction behind Theorem~\ref{thm:upper} with explicit near-extremal polynomials for Hardy's inequality. This gives $\CZ\le\frac1\pi$ and $C(\Delta)\le\frac{2m-1}{2m\pi}$ for $1\le\Delta<2m$, in particular $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$ (Proposition~\ref{prop:hardy}).
-\fi
+In Section~\ref{sec:hardy} we combine the construction behind Theorem~\ref{thm:upper} with explicit near-extremal polynomials for Hardy's inequality. This gives $\CZ\le\frac1\pi$, a restatement of the classical fact that the constant $\pi$ in Hardy's inequality is sharp, and $C(\Delta)\le\frac{2m-1}{2m\pi}$ for $1\le\Delta<2m$, in particular $C(\Delta)\le\frac1{2\pi}$ for $1\le\Delta<2$ (Proposition~\ref{prop:hardy}).
 
 The third observation concerns the proof. For $\Delta>1$ Nazarov uses a window $\varphi$ supported in $[-\frac\Delta2,\frac\Delta2]$ whose Fourier transform makes a weighted matrix diagonally dominant, with a margin $\eta>0$ (condition~\eqref{eq:DDnaz} in Section~\ref{sec:dd}). At $\Delta=1$ his window becomes $\frac\pi2\cos(\pi t)$ on $I$, and its margin is exactly $0$. Theorem~\ref{thm:dd} shows that no window works on the sets
 \[
@@ -156,8 +143,16 @@ Some special cases are easy and well known. If $\Lambda\subset g\Z+c$ with $g\ge
 \]
 The integrand $f_{(\Delta/\Delta_0)\Lambda,a}(t)$ is jointly continuous in $(\Delta,t)$, so letting $\Delta\downarrow\Delta_0$ gives $\rho(\Lambda,a)\ge c_+$. Taking the infimum over $(\Lambda,a)$ gives $C(\Delta_0)\ge c_+$. The same argument applies to $C_N$. Finally $c(\Delta)=\Delta C(\Delta)\to C(1)$ as $\Delta\downarrow1$. \qed
 
-\begin{remark}
-Left-continuity may fail; the computations of Section~\ref{sec:profile} suggest that $C_{32}$ jumps at $\Delta=2$ and $\Delta=4$.
+\begin{remark}\label{rem:lipschitz}
+Each $C_N$ is in fact Lipschitz on $[1,\infty)$: for $1\le\Delta<\Delta'$,
+\[
+C_N(\Delta)\ \le\ C_N(\Delta')\ \le\ \frac\Delta{\Delta'}\,C_N(\Delta)+N\Bigl(1-\frac\Delta{\Delta'}\Bigr)\ \le\ C_N(\Delta)+N(\Delta'-\Delta).
+\]
+The first inequality is Proposition~\ref{prop:reduction}(b). For the second, let $\Lambda$ be a $\Delta$-separated $N$-point set, $a\ne0$ and $\kappa=\Delta'/\Delta$. Then $\kappa\Lambda$ is $\Delta'$-separated with the same ranks. Since $|f_{\Lambda,a}|\le\sum_j|a_j|\le N\,W(a)$ on $[-\frac\kappa2,\frac\kappa2]\setminus I$, a set of length $\kappa-1$,
+\[
+\int_I|f_{\kappa\Lambda,a}|=\frac1\kappa\int_{-\kappa/2}^{\kappa/2}|f_{\Lambda,a}|\ \le\ \frac1\kappa\int_I|f_{\Lambda,a}|+\Bigl(1-\frac1\kappa\Bigr)N\,W(a).
+\]
+Dividing by $W(a)$ and taking the infimum over $(\Lambda,a)$ gives the second inequality. The third follows from $C_N(\Delta)\ge0$ and $1-\frac\Delta{\Delta'}\le\Delta'-\Delta$. The bound deteriorates as $N\to\infty$, and we do not know whether $C$ is left-continuous, for instance whether $\lim_{\Delta\uparrow2}C(\Delta)=C(2)$.
 \end{remark}
 
 \section{\texorpdfstring{Arithmetic progressions with step close to $2$}{Arithmetic progressions with step close to 2}}\label{sec:upper}
@@ -205,7 +200,7 @@ which is~\eqref{eq:explicit}, since $\frac{\kappa_0}2+\frac1\pi\log\frac2\pi<1.1
 \end{proof}
 
 \begin{remark}[the constant $\frac4{\pi^2}$]\label{rem:dirichlet}
-For $\Lambda=\{1,\dots,N\}$ and $a=(1,\dots,1)$ we have $\rho=\|D_N\|_1/H_N\to\frac4{\pi^2}$, by the classical asymptotics $\|D_N\|_1=\frac4{\pi^2}\log N+O(1)$ \cite[Chapter~II, (12.1)]{Zy}. Thus $\frac4{\pi^2}$ is the ratio of the Dirichlet kernel. It is an upper bound for $\CZ$, but we do not claim that it is the value of $\CZ$\ifHardy; in fact $\CZ\le\frac1\pi<\frac4{\pi^2}$ (Proposition~\ref{prop:hardy})\fi. The comparison with the Dirichlet kernel is meaningful in the Littlewood case $a=(1,\dots,1)$, where Theorem~\ref{thm:upper}(b) halves its $L^1$ norm up to lower-order terms. The mechanism is Lemma~\ref{lem:dilation}: after the substitution $s=gt$ the interval $I$ becomes $[-1+\eps,1-\eps]$, which covers the circle once, and a second time except for the arc $|s|<\eps$, where all but $O(\log\log N)$ of the mass of $|D_N|$ lies.
+For $\Lambda=\{1,\dots,N\}$ and $a=(1,\dots,1)$ we have $\rho=\|D_N\|_1/H_N\to\frac4{\pi^2}$, by the classical asymptotics $\|D_N\|_1=\frac4{\pi^2}\log N+O(1)$ \cite[Chapter~II, (12.1)]{Zy}, which is stated there for odd $N$; even $N$ follow because $\bigl|\|D_{N+1}\|_1-\|D_N\|_1\bigr|\le1$. Thus $\frac4{\pi^2}$ is the ratio of the Dirichlet kernel. It is an upper bound for $\CZ$ but not its value, since $\CZ\le\frac1\pi<\frac4{\pi^2}$ (Proposition~\ref{prop:hardy}). The comparison with the Dirichlet kernel is meaningful in the Littlewood case $a=(1,\dots,1)$, where Theorem~\ref{thm:upper}(b) halves its $L^1$ norm up to lower-order terms. The mechanism is Lemma~\ref{lem:dilation}: after the substitution $s=gt$ the interval $I$ becomes $[-1+\eps,1-\eps]$, which covers the circle once, and a second time except for the arc $|s|<\eps$, where all but $O(\log\log N)$ of the mass of $|D_N|$ lies.
 \end{remark}
 
 \section{\texorpdfstring{The diagonal-dominance step at $\Delta=1$}{The diagonal-dominance step at Delta = 1}}\label{sec:dd}
@@ -279,13 +274,12 @@ The middle rows alone show that continuous windows vanishing at $\pm\frac12$ fai
 \end{remark}
 
 \begin{remark}[Ingham's sets]\label{rem:ingham}
-For the unweighted analogue of $\DD$, the failure at $\Delta=1$ follows from Ingham's $L^2$ counterexample. If $\varphi$ is real and even and $\sum_{k\ne i}|\hat\varphi(\lambda_k-\lambda_i)|\le1-\eta$ for every $i$, then the real symmetric matrix $G=(\hat\varphi(\lambda_k-\lambda_i))_{i,k}$ satisfies $\|G-\mathrm{Id}\|\le1-\eta$ by Schur's test. Since $\sum_{i,k}a_i\bar a_k\hat\varphi(\lambda_k-\lambda_i)=\int_I\varphi|f_{\Lambda,a}|^2$, this gives $\eta\sum_j|a_j|^2\le\|\varphi\|_\infty\int_I|f_{\Lambda,a}|^2$, which Ingham's example rules out uniformly in $\Lambda$. The sets of that example \cite[\S2.2]{JS} are $\{\pm(n+\frac{1+\alpha}2):n\ge0\}$ with $0<\alpha<\frac12$: two half-lines of consecutive integers with a non-integer relative shift, like $\Lambda_M^\theta$. Theorem~\ref{thm:dd} shows that the weights $\frac{J+i_0}{J+i}$ in $\DD$ do not help.
+For the unweighted analogue of $\DD$, the failure at $\Delta=1$ follows from Ingham's $L^2$ counterexample. If $\varphi$ is real and even and $\sum_{k\ne i}|\hat\varphi(\lambda_k-\lambda_i)|\le1-\eta$ for every $i$, then the real symmetric matrix $G=(\hat\varphi(\lambda_k-\lambda_i))_{i,k}$ satisfies $\|G-\mathrm{Id}\|\le1-\eta$ by Schur's test. Since $\sum_{i,k}a_i\bar a_k\hat\varphi(\lambda_k-\lambda_i)=\int_I\varphi|f_{\Lambda,a}|^2$, this gives $\eta\sum_j|a_j|^2\le\|\varphi\|_\infty\int_I|f_{\Lambda,a}|^2$, which, by Ingham's example, cannot hold for all $1$-separated $\Lambda$ with a fixed $\eta>0$ and a fixed bound on $\|\varphi\|_\infty$. The sets of that example \cite[\S2.2]{JS} are $\{\pm(n+\frac{1+\alpha}2):n\ge0\}$ with $0<\alpha<\frac12$: two half-lines of consecutive integers with a non-integer relative shift, like $\Lambda_M^\theta$. Theorem~\ref{thm:dd} shows that the weights $\frac{J+i_0}{J+i}$ in $\DD$ do not help.
 \end{remark}
 
-\ifHardy
 \section{Hardy's extremal functions}\label{sec:hardy}
 
-For $\Lambda=\{0,1,\dots,N-1\}$ the rank of $n$ is $n+1$, so the MPS inequality for this $\Lambda$ is Hardy's inequality $\sum_{n\ge0}|\hat P(n)|/(n+1)\le\pi\int_\T|P|$ for analytic polynomials $P$ \cite[Corollary to Theorem~3.15, p.~48]{Du}, whose constant $\pi$ is sharp. We use an explicit family of near-extremal polynomials and combine it with Lemma~\ref{lem:dilation}.
+For $\Lambda=\{0,1,\dots,N-1\}$ the rank of $n$ is $n+1$, so the MPS inequality for this $\Lambda$ is Hardy's inequality $\sum_{n\ge0}|\hat P(n)|/(n+1)\le\pi\int_\T|P|$ for analytic polynomials $P$ \cite[Corollary to Theorem~3.15, p.~48]{Du}, whose constant $\pi$ is sharp; Proposition~\ref{prop:hardy}(a) below is a quantitative form of this classical fact. We use an explicit family of near-extremal polynomials and combine it with Lemma~\ref{lem:dilation}.
 
 \begin{lemma}\label{lem:hardyfamily}
 Let $N\ge1$, $x_k=(k+1)^{-1/2}$, $G_N(s)=\sum_{k=0}^{N-1}x_ke(ks)$ and $P_N=G_N^2=\sum_{n=0}^{2N-2}a_ne(ns)$. Then
@@ -316,7 +310,7 @@ and integrating over $1\le x\le N+1$ gives $S_N\ge\pi\log(N+1)-8\bigl(1-(N+1)^{-
 \end{proposition}
 
 \begin{proof}
-(a) By Lemma~\ref{lem:hardyfamily}(i) every $n\in\{0,\dots,2N-2\}$ carries a nonzero coefficient, so its rank is $n+1$ and $W(a)=S_N$. Now use (ii), (iii) and $H_N\le1+\log N$.
+(a) The rank of $n$ in $\{0,\dots,2N-2\}$ is $n+1$, and $a_n>0$ by Lemma~\ref{lem:hardyfamily}(i), so $W(a)=S_N$. Now use (ii), (iii) and $H_N\le1+\log N$.
 
 (b) Let $0<\eps\le\min\{\frac12,m-\frac\Delta2\}$ and $g=2m-2\eps\ge\Delta$. The set $g\cdot\{0,\dots,2N-2\}$ is $\Delta$-separated, the rank of $gn$ is $n+1$, and the corresponding sum is $P_N(gt)$. By Lemmas~\ref{lem:dilation} and~\ref{lem:hardyfamily},
 \[
@@ -328,17 +322,16 @@ Letting $N\to\infty$ gives $C(\Delta)\le\frac{2m-1}{(2m-2\eps)\pi}$, and letting
 \begin{remark}
 Since $\frac{2m-1}{2m\pi}=\frac\pi4\cdot\frac4{\pi^2}\bigl(1-\frac1{2m}\bigr)$, Proposition~\ref{prop:hardy}(b) improves Theorem~\ref{thm:upper}(a) by the factor $\frac\pi4$; Theorem~\ref{thm:upper}(b), which concerns $a=(1,\dots,1)$, is not affected. The gain in (b) comes from the concentration of $|P_N|$ near $s=0$, and the convergence in $N$ is slow. By the script \texttt{hardy\_family.py} (Section~\ref{sec:numerics}), for $N=10^6$, that is, about $2\cdot10^6$ frequencies, $\rho=0.3652$ in (a) and $\rho=0.2040$ in (b) with $g=1.9$; the limits are $\frac1\pi=0.3183$ and $\frac1{1.9\pi}=0.1675$. For $N=64$, that is, $127$ frequencies, the values are $0.4849$ in (a) and $0.3012$ for $g=1.8$, above the numerical optima $0.4624$ and $0.2626$ found in Section~\ref{sec:search} for $128$ frequencies.
 \end{remark}
-\fi
 
 \section{Numerical experiments}\label{sec:numerics}
 
 Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper. The best configurations found are stored there as text files, and the script \texttt{verify\_tables.py} recomputes every entry of Tables~\ref{tab:mps} and~\ref{tab:lw} from them by composite Gauss--Legendre quadrature at two resolutions, which agree to within $10^{-15}$ in Table~\ref{tab:mps} and within $10^{-5}$ in Table~\ref{tab:lw}. Every value of $\rho$ below is attained by an explicit configuration and is therefore an upper bound for the corresponding $C_N(\Delta)$. The optimization is local, so none of these values is a lower bound.
 
 \subsection{Method}
-For fixed $\Lambda$ and unimodular $b$ we minimize $\int_I|f_{\Lambda,a}|$ under the constraint $\re\sum_j\bar b_ja_j/j=1$, a second-order cone program once the integral is discretized by Gauss--Legendre quadrature, and then replace $b_j$ by $a_j/|a_j|$. This alternation does not increase $\rho(\Lambda,\cdot)$. Jointly in $(\Lambda,a)$ we use L-BFGS-B over the gaps (constrained to $[1,4]$ for $\Delta=1$) and the coefficients, with $|f|$ smoothed to $(|f|^2+\eps^2)^{1/2}$ for $\eps=10^{-3}$ and then $10^{-5}$, followed by the cone program. We used $200$ starts for $N\le32$, $96$ for $N=48$ and $64$ for $N=64$, cycling through random gaps, near-integer gaps, perturbed dilations, linear chirps and block shifts. We also used continuation in $N$: the gap profile and the sequence $ja_j$ of the best configuration for a smaller $N$ are interpolated and re-optimized. For $N=16$ and $24$ continuation reproduced the multi-start values. For $N=32,48,64$ it improved them, from $0.31653$, $0.30523$ and $0.29576$ to the values in Table~\ref{tab:mps}, and for $N=96,128$ only continuation was used.
+For fixed $\Lambda$ and unimodular $b$ we minimize $\int_I|f_{\Lambda,a}|$ under the constraint $\re\sum_j\bar b_ja_j/j=1$, a second-order cone program once the integral is discretized by Gauss--Legendre quadrature, and then replace $b_j$ by $a_j/|a_j|$. This alternation does not increase $\rho(\Lambda,\cdot)$. Jointly in $(\Lambda,a)$ we use L-BFGS-B over the gaps (constrained to $[1,4]$ for $\Delta=1$) and the coefficients, with $|f|$ smoothed to $(|f|^2+\eps^2)^{1/2}$ for $\eps=10^{-3}$ and then $10^{-5}$, followed by the cone program. We used $200$ starts for $N\le32$, $96$ for $N=48$ and $64$ for $N=64$, cycling through random gaps, near-integer gaps, perturbed dilations, linear chirps and block shifts. We also used continuation in $N$: the gap profile and the sequence $ja_j$ of the best configuration for a smaller $N$ are interpolated and re-optimized. For $N=32$, $48$ and $64$ it improved the multi-start values, and for $N=96$ and $128$ only continuation was used.
 
 \subsection{\texorpdfstring{The MPS ratio at $\Delta=1$}{The MPS ratio at Delta = 1}}\label{sec:search}
-Table~\ref{tab:mps} lists the smallest values of $\rho$ found. For comparison it lists the smallest value found for the consecutive integers $\{0,\dots,N-1\}$, optimized over $a$ only. For these $\Lambda$ the MPS inequality is Hardy's inequality, so every value in the fourth column is at least $\frac1\pi$ \cite{Du}\ifHardy; the true minima for these $\Lambda$ tend to $\frac1\pi$ by Proposition~\ref{prop:hardy}(a)\fi.
+Table~\ref{tab:mps} lists the smallest values of $\rho$ found. For comparison it lists the smallest value found for the consecutive integers $\{0,\dots,N-1\}$, optimized over $a$ only. For these $\Lambda$ the MPS inequality is Hardy's inequality, so every value in the fourth column is at least $\frac1\pi$ \cite{Du}; the true minima for these $\Lambda$ tend to $\frac1\pi$ by Proposition~\ref{prop:hardy}(a).
 
 \begin{table}[ht]
 \centering
@@ -366,7 +359,7 @@ All best configurations have the same shape, which we call a tapered dilation of
 For $N=32$ we repeated the search over $\Delta$-separated sets, with gaps constrained to $[\Delta,1+\max\{3,2\Delta\}]$ and starting from the configuration of Table~\ref{tab:mps} and from dilated lattices. That configuration is $1.641$-separated, so $C_{32}(\Delta)\le0.31474$ for $\Delta\le1.641$, and the searches at $\Delta=1.25$ and $1.5$ found nothing better. The best values found are $0.31476$, $0.31694$, $0.32546$ and $0.37895$ for $\Delta=1.65,1.75,1.85,1.95$; then $0.43095$ for $2\le\Delta\le3$, with gaps between $3.73$ and $3.93$; then $0.43894$ for $\Delta=3.9$ and $0.46424$ for $\Delta=4$. Thus the separation constraint is inactive at the optimum found for $\Delta\le1.64$. The apparent jumps near $\Delta=2$ and $\Delta=4$ match the mechanism of Lemma~\ref{lem:dilation}: steps slightly below $2m$ stop being admissible when $\Delta$ reaches $2m$.
 
 \subsection{The Littlewood case}
-For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t$ over $1$-separated $N$-point sets, with $16$ starts per $N$. Table~\ref{tab:lw} compares the best values found with the best uniform dilation $\{0,g,\dots,(N-1)g\}$, $1\le g<2$, and with $\|D_N\|_1$. The best sets found are nearly symmetric, with gaps about $1.6$ at both ends and between $1.8$ and $1.98$ inside. Over this range the best value grows like $\frac2{\pi^2}\log N$ plus an almost constant term.
+For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t$ over $1$-separated $N$-point sets, with $16$ starts per $N$. Table~\ref{tab:lw} compares the best values found with the best uniform dilation $\{0,g,\dots,(N-1)g\}$, $1\le g<2$, and with $\|D_N\|_1$. The best sets found are nearly symmetric, with gaps about $1.6$ at both ends and between $1.75$ and $1.98$ inside. Over this range the best value grows like $\frac2{\pi^2}\log N$ plus an almost constant term.
 
 \begin{table}[ht]
 \centering
@@ -434,7 +427,7 @@ This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{JKSW}
 
-\bibitem[Du]{Du} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics, vol.~38, New York and London, 1970.
+\bibitem[Du]{Du} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics, vol.~38, Academic Press, New York and London, 1970.
 
 \bibitem[HL]{HL} S.~Hudson and M.~Leckband, \emph{Hardy's inequality and fractal measures}, J. Funct. Anal. \textbf{108} (1992), no.~1, 133--160.
 
@@ -452,7 +445,7 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[MPS]{MPS} O.~C.~McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), no.~3, 613--618.
 
-\bibitem[Na]{Na} F.~L.~Nazarov, \emph{Some remarks on the Smith--Pigno--McGehee proof of Littlewood's conjecture}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl., St. Petersburg Math. J. \textbf{7} (1996), no.~2, 265--275.
+\bibitem[Na]{Na} F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl., St. Petersburg Math. J. \textbf{7} (1996), no.~2, 265--275.
 
 \bibitem[Zy]{Zy} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I and~II, 2nd ed., Cambridge, 1959.
 
