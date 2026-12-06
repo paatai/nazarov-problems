@@ -240,9 +240,9 @@ The metadata sources were Crossref DOIs, zbMATH Open, OpenAlex and the arXiv API
 | AN1 | CPAM 16 (1963) 121–239, doi 10.1002/cpa.3160160204 | log-convexity method | ✓ |
 | AN2 | CPAM 20 (1967) 207–229 | same | ✓ |
 | BT | ARMA 50 (1973) 10–25 | backward uniqueness | ✓ |
-| BL | AMS Colloq. Publ. 48 (2000) | Ch. 1 §2 "Extension of maps on Hilbert space" (Kirszbraun-type Thm 1.12) | ✓ |
+| BL | AMS Colloq. Publ. 48 (2000), Zbl 0946.46002 | Chapter 1 (Lipschitz extensions) contains the Kirszbraun–Valentine theorem | ✓ |
 | DP1 | JMPA (9) 84 (2005) no. 4, 471–491 | Osgood continuity is necessary and sufficient (zbMATH review: "this condition is also necessary") | ✓ |
-| DP2 | Ann. Mat. Pura Appl. (4) 201 (2022) no. 1, 93–110; arXiv:2009.05659 (title matches) | "see also" | ✓ |
+| DP2 | Ann. Mat. Pura Appl. (4) 201 (2022) no. 1, 93–110 (Zbl 1485.35257); arXiv:2009.05659 (title matches) | "see also" | ✓ |
 | ESS | ARMA 169 (2003) no. 2, 147–157 | half-space version, Navier–Stokes motivation | ✓ |
 | Fi | J. Math. Sci. 106 (2001) no. 3, 3078–3086 | divergence-form elliptic counterexample | ✓ |
 | Gh | Nonlinear Anal. 10 (1986) no. 8, 777–790 | backward uniqueness | ✓ |
@@ -251,10 +251,10 @@ The metadata sources were Crossref DOIs, zbMATH Open, OpenAlex and the arXiv API
 | LM | Math. Scand. 8 (1960) 277–286 | origin of abstract backward uniqueness | ✓ |
 | Ma | Math. Phys. Anal. Geom. 1 (1998) no. 3, 273–292 | divergence-form elliptic counterexample | ✓ |
 | MZ | KRM 2 (2009) no. 4, 667–705 | Boltzmann coordinate change (as cited by NZ) | ✓ |
-| Mi1 | LNM 316 (1973) 85–101 (Heriot-Watt symposium, March 1972) | Miller's constructions | ✓ |
+| Mi1 | LNM 316 (1973) 85–101 (Symposium on non-well-posed problems and logarithmic convexity, Edinburgh 1972; Zbl 0265.35019) | Miller's constructions | ✓ |
 | Mi2 | Bull. AMS 79 (1973) 350–354 | Theorem 1 there. Coefficients $C^\infty$ in $(x,y)$, $A(t),C(t)$ Hölder-$\frac16$ in $t$, ratio arbitrarily close to 1. $u\in C^\infty$, $u=0$ for $t\ge T$, never $\equiv0$ on open sets before $T$. All functions $2\pi$-periodic. Step $n$ passes from $\propto\cos\lambda_nx\,e^{-\lambda_n^2t}$ to $\propto\cos\lambda_{n+1}y\,e^{-\lambda_{n+1}^2t}$. | ✓ (every detail matches) |
 | Mi3 | ARMA 54 (1974) 105–117 | full version | ✓ |
-| NZ | KRM 15 (2022) no. 4, 729–752 (Zbl 1491.35344); arXiv:2203.14862 | source | ✓ |
+| NZ | KRM 15 (2022) no. 4, 729–752, doi 10.3934/krm.2022012 (Zbl 1491.35344, which links arXiv:2203.14862) | source | ✓ |
 | Pl | Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. 11 (1963) 95–100 (Zbl 0107.07901) | elliptic, Hölder coefficients, no unique continuation (also confirmed by Miller's introduction) | ✓ |
 | PZ | KRM 12 (2019) no. 1, 1–36 | $H^1$ stable manifolds | ✓ |
 | Va | Amer. J. Math. 67 (1945) 83–93 | Hilbert-space extension theorem | ✓ |

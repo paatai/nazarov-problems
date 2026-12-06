@@ -54,3 +54,9 @@
 - Hunt–Muckenhoupt–Wheeden is 1973 (P069). N053's Math. Z. paper is vol. 294 (2020). N058's Tolsa citation: Publ. Mat. 48 (2004).
 - Several theorem/section numbers in catalog P104, P083 wrong (PDFs follow sources). N054: positive-measure sub-question answered
   negatively by the arcsine measure (2008).
+
+## b9 (Nazarov's unsolved-problems page)
+- P004 English translation: J. Math. Sci. 78 (1996) 195–198 (Crossref), not pp. 117–123 (that is the Russian original).
+- Shayya's bound: C/log(N/π) (as quoted by Abi-Khuzam) vs C/log N in another openness file (N228 uses the quoted form).
+- N235: nets.tex assumes a close to A, "Selected papers" page says a > A^{2/3}; both quoted.
+- N230 cites the Q&A thread by title/number only.

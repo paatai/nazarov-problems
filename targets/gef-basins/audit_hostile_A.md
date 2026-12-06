@@ -1,7 +1,7 @@
 # Hostile audit of `constructor_A.md` (Theorem A: A1, A2, A3)
 
 **VERDICT: VALID WITH FIXES.** I found no fatal error and no gap that needs a new idea. The four required fixes
-(F1–F4 in §5) are local and fully specified, and none of them changes a statement, a constant or a tag. F5 lists optional
+(F1–F4 in §5) are local and fully specified, and none of them changes a statement of Theorem A, a constant or a tag. F5 lists optional
 citation and wording improvements. The Melnikov identity (Lemma 3.2) was derived independently (§1.3). It was also checked
 numerically on two genuinely curved, non-symmetric connections, in five polynomial directions each, with relative agreement
 $\le 2.3\cdot10^{-7}$ (§1.6). The intensities of A3 were reproduced by an independent winding-number Monte Carlo (§3.5).
