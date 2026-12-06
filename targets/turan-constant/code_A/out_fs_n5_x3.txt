@@ -1,0 +1,5 @@
+n=5 x0=3.0 Lambda=0.5: max V/T ~ 0.982460 (grid 0.982479); best lam = [0.   0.25 0.25 0.25 0.5 ]
+n=5 x0=3.0 Lambda=1.0: max V/T ~ 0.931653 (grid 0.931672); best lam = [0.  0.5 0.5 0.5 1. ]
+n=5 x0=3.0 Lambda=2.0: max V/T ~ 0.752982 (grid 0.752997); best lam = [0. 1. 1. 1. 2.]
+n=5 x0=3.0 Lambda=4.0: max V/T ~ 0.327919 (grid 0.327923); best lam = [0.     2.8316 2.8319 2.8324 4.    ]
+n=5 x0=3.0 Lambda=8.0: max V/T ~ 0.190258 (grid 0.190261); best lam = [0.    0.008 0.008 0.008 8.   ]

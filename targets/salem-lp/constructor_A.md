@@ -21,6 +21,11 @@ Statement attacked: `NOTE.md` §2, question **Q** (and the variants Q⁻, Q_m).
 - **Proposition 3 [proved, audit pending] (multi-scale reduction).** If P(x, y_1, …, y_r) is a trigonometric polynomial whose
   spectrum is a graph over the y-variables, then f_N(x) = P(x, Nx, N²x, …, N^r x) has (N/2)-separated spectrum for N large and
   ∫_J |f_N|^p → (2π)^{-r} ∫_J ∫_{T^r} |P(x,y)|^p dy dx for every arc J and every p > 0.
+- **Theorem 4 [proved, audit pending] (robustness).** The same holds with spec f = {jN + ξ_j : 0 ≤ j ≤ Y}, ξ_j ∈ {0,…,r}: a bounded
+  perturbation of an arithmetic progression, all consecutive gaps in [N − r, N + r] (§6).
+- **Proposition 6 and Theorem 5 [proved, audit pending] (quantitative, m terms; §7).** Let δ_p(m) be the infimum of arc lengths that
+  can carry half of ∫_T|f|^p for some f with ≤ m terms and gaps > N, in the limit N → ∞. For 0 < p < 2:
+  π(2/π)^p m^{−(2−p)/2} ≤ δ_p(m) ≤ C_p m^{−α_p} for an explicit (tiny) α_p > 0. The true order is open.
 - The mechanism in one line: as N → ∞ the local L^p density of f_{r,N} at x is h_p(cos(x/2))^r, where
   h_p(c) = (1/2π) ∫_0^{2π} (1 + 4cos²w + 4c cos w)^{p/2} dw is strictly concave (p < 2) / strictly convex (p > 2) / constant (p = 2)
   in c; the r-th power concentrates at the maximum.
@@ -178,3 +183,132 @@ The first inequality is Theorem 1 (|J_δ| = δ), the second is Theorem 2 (|J'_δ
    p ≠ 2, even for |J| = 2π − δ. So for p ≠ 2 neither half of the Ingham–Salem two-sided estimate survives.
 4. *Why p = 2 is exceptional.* For p = 2 every y-profile has the same L² norm (Parseval), so φ_P is constant for every P; for p ≠ 2 a
    single three-term factor already makes φ_P non-constant, and multiplying independent scales amplifies any non-constancy.
+
+## 5. Numerical evidence [numerical] (code_A/, evidence only)
+
+- `check_h.py` → `check_h_out.txt` (mpmath, 30 digits): h_1(1) = 1/3 + 2√3/π and h_1(0) = (2/π)√5 E(k² = 4/5) agree with quadrature to
+  all 30 digits; h_p(c) on c ∈ {0, .1, .25, .5, .75, .9, 1} is strictly decreasing for p ∈ {0.25, 0.5, 1, 1.5, 1.9}, constant (= 3) for
+  p = 2, strictly increasing for p ∈ {2.5, 3}. Limit ratios ∫_{J_δ}φ_g^r/∫_Tφ_g^r (grid quadrature), e.g. p = 1, δ = 0.5:
+  r = 1: 0.085, r = 100: 0.406, r = 1000: 0.910, r = 5000: 0.9998 (uniform share δ/2π = 0.080).
+- `simulate_product.py` → `simulate_product_out.txt`: direct evaluation of f_{r,N} on a uniform grid (≥ 24 points per shortest period)
+  for (r,N) = (1,200), (2,60), (3,30), (4,14); finite-N ratios vs predicted limits, e.g. r = 3, N = 30, p = 1, arc of length 2 at π:
+  0.3733 vs 0.3734; arc of length 2 at 0: 0.2515 vs 0.2577 (uniform share 0.3183). Agreement improves with N; (4,14) is outside the
+  asymptotic regime (N < 4r) and deviates by a few percent, as expected. Spectra: minimal gaps equal N (≥ N/2, as Lemma 2.1 predicts).
+
+## 6. Robustness: spectra that are bounded perturbations of an arithmetic progression (C4)
+
+**Theorem 4 [proved, audit pending].** Let p ∈ (0,2) ∪ (2,∞), δ ∈ (0,2π), η ∈ (0,1), and let r = r(p,δ,η) be such that
+∫_{J'_δ} φ_g^r ≤ (η/4) ∫_T φ_g^r (exists by (4.2)). For every N_0 there are N ≥ N_0, Y ≥ 1, integers ξ_0, …, ξ_Y ∈ {0,…,r} and nonzero
+c_0, …, c_Y such that f(x) = Σ_{j=0}^{Y} c_j e^{i(jN + ξ_j)x} satisfies ∫_{J_δ} |f|^p ≥ (1−η) ∫_T |f|^p. All consecutive gaps of
+spec f lie in [N − r, N + r]; spec f ⊂ Z_{≥0}.
+
+*Proof.* Step 1 (one fast variable). For an integer B ≥ 3 let Q_B(x,y) = Π_{i=1}^r g(x, B^{i−1}y) = Σ_{η∈{0,1,2}^r} e^{i(ξ(η)x + n_B(η)y)},
+n_B(η) = Σ_i η_i B^{i−1}, ξ(η) = #{i : η_i = 2}. Since B ≥ 3, n_B is injective (base-B digits in {0,1,2}); let Y_B = n_B({0,1,2}^r) ⊂ [0, Y],
+Y = 2(B^r − 1)/(B − 1). So Q_B has a graph spectrum over y.
+
+Step 2 (φ_{Q_B} → φ_g^r uniformly). Let G(x, y_1, …, y_r) = Π_i |g(x, y_i)|^p ∈ C(T^{1+r}) and ε > 0. Take a trigonometric polynomial R on
+T^{1+r} with sup|G − R| ≤ ε; let d be its degree in each y_i. For a character e^{i(k_0x + Σ k_i y_i)} with |k_i| ≤ d,
+(1/2π)∫_T e^{i(Σ_i k_i B^{i−1})y} dy = 1 if Σ_i k_iB^{i−1} = 0 and 0 otherwise; and if B ≥ d + 2 then Σ_i k_i B^{i−1} = 0 forces all
+k_i = 0 (if i* is the largest index with k_{i*} ≠ 0, |Σ| ≥ B^{i*−1} − d(B^{i*−1} − 1)/(B − 1) > 0). Hence, for B ≥ d + 2 and every x,
+(1/2π)∫_T R(x, y, By, …, B^{r−1}y) dy = (2π)^{-r}∫_{T^r} R(x, y) dy, and therefore
+sup_x |φ_{Q_B}(x) − φ_g(x)^r| ≤ 2ε, where φ_{Q_B}(x) = (1/2π)∫_T |Q_B(x,y)|^p dy.
+
+Step 3 (fill the missing rows). For τ > 0 let Q_{B,τ}(x,y) = Q_B(x,y) + τ R_B(y), R_B(y) = Σ_{j∈[0,Y]∖Y_B} e^{ijy}. Then
+Q_{B,τ}(x,y) = Σ_{j=0}^{Y} c_j e^{i(ξ_jx + jy)} with c_j ∈ {1, τ}, ξ_j = ξ(n_B^{-1}(j)) for j ∈ Y_B and ξ_j = 0 otherwise. Since
+|R_B| ≤ Y + 1: if p ≤ 1, ||a + b|^p − |a|^p| ≤ |b|^p gives sup_x|φ_{Q_{B,τ}} − φ_{Q_B}| ≤ τ^p(Y+1)^p; if p > 1, Minkowski in L^p(dy/2π)
+gives |φ_{Q_{B,τ}}^{1/p} − φ_{Q_B}^{1/p}| ≤ τ(Y+1), both p-th roots lie in [0, K], K = 3^r + τ(Y+1), and |a^p − b^p| ≤ pK^{p−1}|a − b|
+there, so sup_x|φ_{Q_{B,τ}} − φ_{Q_B}| ≤ pK^{p−1}τ(Y + 1). In both cases this tends to 0 as τ → 0 with B fixed.
+
+Step 4 (two-scale limit). f_N(x) := Q_{B,τ}(x, Nx) = Σ_{j=0}^Y c_j e^{i(jN + ξ_j)x}. Proposition 3 with one fast variable (F = {0,…,Y})
+gives ∫_J |f_N|^p → ∫_J Φ for every arc J, where Φ = φ_{Q_{B,τ}}. Consecutive gaps are N + ξ_{j+1} − ξ_j ∈ [N − r, N + r].
+
+Step 5. Let ε' = sup_T|Φ − φ_g^r| ≤ 2ε + sup|φ_{Q_{B,τ}} − φ_{Q_B}|. Choose ε, then B ≥ d(ε) + 2, then τ, so that
+2πε' ≤ (η/8)∫_Tφ_g^r. Then ∫_{J'_δ}Φ ≤ (η/4 + η/8)∫_Tφ_g^r and ∫_TΦ ≥ (1 − η/8)∫_Tφ_g^r, so ∫_{J'_δ}Φ/∫_TΦ ≤ (3η/8)/(1 − η/8) < η/2.
+By Step 4 choose N ≥ N_0 + r + 1 with ∫_{J'_δ}|f_N|^p ≤ η∫_T|f_N|^p. Then all gaps are ≥ N − r > N_0. ∎
+
+*Remark 6.1.* So even spectra {jN + ξ_j} with 0 ≤ ξ_j ≤ r (a bounded perturbation of NZ_{≥0}, "relatively dense", gaps in
+[N − r, N + r]) do not rescue Q. Any positive statement must use more arithmetic structure (e.g. Hadamard lacunarity, where Q holds).
+
+## 7. Quantitative version: how short can the arc be for m-term polynomials? (Q_m, C5)
+
+Definitions. For m ≥ 1, p > 0, δ ∈ (0, 2π), N ≥ 1 let Φ_p(δ, N; m) be Φ_p(δ, N) restricted to f with |spec f| ≤ m. It is
+nonincreasing in N; put Φ_p^∞(δ; m) = lim_{N→∞} Φ_p(δ, N; m) and δ_p(m) = inf{δ ∈ (0,2π) : Φ_p^∞(δ; m) ≥ 1/2}. δ_p(m) is
+nonincreasing in m. Theorem 1 says δ_p(m) → 0; here are polynomial bounds.
+
+**Lemma 7.1 [proved] (local L² upper bound).** If f(x) = Σ_k c_k e^{iλ_kx} with real λ_k satisfying |λ_k − λ_l| ≥ γ > 0 (k ≠ l), then for
+every interval J ⊂ R of length ℓ, ∫_J |f|² ≤ (π²/4)(ℓ + 2π/γ) Σ_k |c_k|².
+
+*Proof.* ψ(x) = (sin(γx/2)/(γx/2))² ∈ L¹(R) has ψ̂(ξ) = ∫ψ(x)e^{−iξx}dx = (2π/γ)(1 − |ξ|/γ)_+, which vanishes for |ξ| ≥ γ. For x_0 ∈ R,
+∫_R ψ(x − x_0)|f(x)|²dx = Σ_{k,l} c_k c̄_l e^{i(λ_k−λ_l)x_0} ψ̂(λ_l − λ_k) = (2π/γ)Σ_k|c_k|². Since sin t/t ≥ 2/π for |t| ≤ π/2, ψ ≥ 4/π² on
+|x| ≤ π/γ, so an interval I of length 2π/γ centred at x_0 has ∫_I|f|² ≤ (π²/4)(2π/γ)Σ|c_k|². Cover J by ⌈ℓγ/2π⌉ ≤ ℓγ/2π + 1 such
+intervals. ∎
+
+**Proposition 6 [proved] (lower bound, 0 < p < 2).** If spec f has at most m elements and gaps > N, then for every arc J
+
+  ∫_J |f|^p ≤ (1/2π)(π/2)^p |J|^{1−p/2} (|J| + 2π/N)^{p/2} m^{(2−p)/2} ∫_T |f|^p.
+
+Hence Φ_p^∞(δ; m) ≤ (π/2)^p δ m^{(2−p)/2}/(2π) and δ_p(m) ≥ π (2/π)^p m^{−(2−p)/2}.
+
+*Proof.* Let σ² = Σ|c_k|². Hölder (exponents 2/p, 2/(2−p)) and Lemma 7.1 (γ = N): ∫_J|f|^p ≤ |J|^{1−p/2}(∫_J|f|²)^{p/2}
+≤ |J|^{1−p/2}((π²/4)(|J| + 2π/N))^{p/2} σ^p. On the other hand ‖f‖_∞ ≤ Σ|c_k| ≤ √m σ and |f|² ≤ ‖f‖_∞^{2−p}|f|^p, so
+2πσ² = ∫_T|f|² ≤ (√m σ)^{2−p} ∫_T|f|^p, i.e. ∫_T|f|^p ≥ 2π m^{−(2−p)/2} σ^p. Divide. For the last claim let N → ∞ and require ratio ≥ 1/2. ∎
+
+**Theorem 5 [proved, audit pending] (upper bound: polynomially short arcs).** Let p ∈ (0,2) ∪ (2,∞). There is α_p > 0 (explicit
+below) such that for every η ∈ (0,1) there is S_0 with Φ_p^∞(80 m^{−α_p}; m) ≥ 1 − η for every m = 3^S, S ≥ S_0. Consequently
+δ_p(m) ≤ C_p m^{−α_p} for all m ≥ 1, and, for 0 < p < 2,
+
+  π(2/π)^p m^{−(2−p)/2} ≤ δ_p(m) ≤ C_p m^{−α_p}.
+
+Notation for the proof: x_* = π (p < 2) or 0 (p > 2); M = φ_g(x_*); G(t) = φ_g(x_* + t)/M, a continuous function T → (0,1] with
+G(0) = 1 and G(t) < 1 for t ≢ 0 (Corollary 3.3); ‖t‖ = dist(t, 2πZ); κ = 1 − max{G(t) : ‖t‖ ≥ 1/2} ∈ (0,1); ρ' = 1 − κ/4;
+α_p = log(1/ρ')/(2 log 3).
+
+**Lemma 7.2 [proved] (G near its maximum).** There are b > 0 and t_0 ∈ (0, π] with G(t) ≥ 1 − b t² for |t| ≤ t_0.
+
+*Proof.* p < 2: for |c| ≤ 1/2, u_c(w) ≥ 3/4, so h_p ∈ C²[−1/2, 1/2] (differentiate under the integral; all c-derivatives of
+u_c^{p/2} are bounded there), h_p'(0) = 0 (h_p even), and Taylor gives h_p(c) ≥ h_p(0) − b_0c², b_0 = max_{|c|≤1/2}|h_p''|/2. Since
+cos((π + t)/2) = −sin(t/2) and h_p is even, G(t) = h_p(sin(t/2))/M ≥ 1 − (b_0/4M)t² for |t| ≤ π/3. p > 2: the c-derivative of u_c^{p/2},
+(p/2)B u_c^{p/2−1}, is bounded on [−1,1] × T (u_c ≤ 9, p/2 − 1 > 0), so h_p ∈ C¹[−1,1] with b_1 = max|h_p'| < ∞; G(t) = h_p(cos(t/2))/h_p(1)
+≥ 1 − b_1(1 − cos(t/2))/h_p(1) ≥ 1 − (b_1/8h_p(1))t² for |t| ≤ π. ∎
+
+**Lemma 7.3 [proved] (counting).** Let L ≥ 48 be an integer, A ≥ 20 real, u ∈ (−π, π] with |u| ≥ A/L, and
+E = {n ∈ Z ∩ (L, 2L] : ‖nu‖ < 1/2}. Then |E| ≤ L/2 + 1. Consequently (1/L)Σ_{n=L+1}^{2L} G(nu) ≤ 1 − κ(1/2 − 1/L) ≤ ρ'.
+
+*Proof.* Let d_0 = min{d ≥ 1 : ‖du‖ < 1}. If n < n' are in E then ‖(n' − n)u‖ ≤ ‖nu‖ + ‖n'u‖ < 1, so n' − n ≥ d_0.
+Case d_0 ≥ 2: E is 2-separated in (L, 2L], so |E| ≤ ⌈L/2⌉ ≤ L/2 + 1. Case d_0 = 1: then |u| = ‖u‖ < 1; by symmetry (n u ↦ −nu) assume
+u > 0, so A/L ≤ u < 1. The points nu (L < n ≤ 2L) lie in (Lu, 2Lu]; the set {‖t‖ < 1/2} meets this interval in at most Lu/2π + 2
+intervals of length ≤ 1, each containing at most 1/u + 1 points of the progression uZ. Hence
+|E| ≤ (Lu/2π + 2)(1/u + 1) = L/2π + Lu/2π + 2/u + 2 ≤ L/π + 2L/A + 2 ≤ 0.419L + 2 ≤ L/2 (L ≥ 48, A ≥ 20).
+For the consequence: G ≤ 1 everywhere and G(nu) ≤ 1 − κ for n ∉ E, so (1/L)ΣG(nu) ≤ 1 − κ(L − |E|)/L ≤ 1 − κ(1/2 − 1/L) ≤ 1 − κ/4 (L ≥ 4). ∎
+
+*Proof of Theorem 5.* Let S ≥ 2, L = ⌊ρ'^{−S/2}⌋ (so ρ'^S ≤ L^{−2}), A = 20, and assume S is so large that L ≥ 48.
+Construction: for integers L_1, …, L_S ∈ (L, 2L] put P_s(x,y) = 1 + e^{iy} + e^{i(1−L_s)x_*} e^{i(L_sx + 2y)} = g(L_s(x − x_*) + x_*, y),
+and P(x, y_1, …, y_S) = Π_s P_s(x, y_s). P has a graph spectrum over y (F = {0,1,2}^S, ξ(η) = Σ_{s:η_s=2} L_s, unimodular coefficients),
+3^S terms, and by Fubini and Lemma 3.1, φ_P(x) = Π_s φ_g(L_s(x − x_*) + x_*) = M^S Π(x − x_*), Π(u) := Π_{s=1}^S G(L_su).
+By Proposition 3 (and Lemma 2.1, D = 2, X ≤ 2LS), for J = [x_* − A/L, x_* + A/L] (length 2A/L < 2π),
+lim_{N→∞} ∫_J|f_N|^p / ∫_T|f_N|^p = ∫_{|u|≤A/L}Π / ∫_T Π, where f_N(x) = P(x, Nx, …, N^S x) has (N/2−1)-separated spectrum.
+(i) Peak (deterministic, any choice of L_s ∈ (L, 2L]): if |u| ≤ min(t_0, (bS)^{−1/2})/(2L) then |L_su| ≤ 2L|u| ≤ t_0 and
+b(L_su)² ≤ 1/S, so by Lemma 7.2 Π(u) ≥ (1 − 1/S)^S ≥ 1/4. Hence ∫_{|u|≤A/L}Π ≥ (1/4L)min(t_0, (bS)^{−1/2}) ≥ c_0/(L√S),
+c_0 = min(t_0, b^{−1/2})/4 (note min(t_0, (bS)^{−1/2})/(2L) ≤ π/(2L) < A/L).
+(ii) Tail (random choice): let L_1, …, L_S be i.i.d. uniform on Z ∩ (L, 2L]. For A/L ≤ |u| ≤ π, independence and Lemma 7.3 give
+E Π(u) = Π_s E G(L_su) ≤ ρ'^S, so by Tonelli E∫_{A/L≤|u|≤π}Π ≤ 2πρ'^S ≤ 2πL^{−2}. By Markov's inequality some choice has
+∫_{A/L≤|u|≤π}Π ≤ 4πL^{−2}.
+(iii) For that choice, ∫_{|u|≥A/L}Π / ∫_{|u|≤A/L}Π ≤ 4πL^{−2} · L√S/c_0 = 4π√S/(c_0L) → 0 as S → ∞ (L ≥ ρ'^{−S/2} − 1 grows
+exponentially in S). So for S ≥ S_0(p, η) the limit ratio on J is ≥ 1 − η, with |J| = 2A/L = 40/L ≤ 80ρ'^{S/2} = 80·m^{−α_p}
+(m = 3^S; L ≥ ρ'^{−S/2}/2 for S large). The general-m statement follows from monotonicity of δ_p(m) in m (for 3^S ≤ m < 3^{S+1},
+δ_p(m) ≤ δ_p(3^S) ≤ 80·3^{α_p} m^{−α_p}), with C_p enlarged to cover m < 3^{S_0}. ∎
+
+*Numerical evidence for Theorem 5 [numerical]* (`code_A/random_freq.py` → `random_freq_out.txt`, p = 1, limit profile Π(u) on a grid of
+60L points, 5 random draws of L_s ∈ (L, 2L]): mass fraction of ∫_TΠ in |u| ≤ 3/L —
+L = 50: S = 40: 0.05, S = 160: 0.95–0.97, S = 640: 1.000; L = 200: S = 160: 0.90–0.91; L = 800: S = 160: 0.73–0.75, S = 640: 1.000
+(uniform shares 0.019, 0.0048, 0.0012). The mean of G over T is 0.939 (so the effective per-factor decay off the peak is ≈ 0.94, much
+better than the ρ' = 1 − κ/4 ≈ 0.9985 used in the proof); max of G on ‖t‖ ≥ 1/2 is 0.9943.
+
+*Remarks 7.4.* (1) The exponent α_p is far from optimal (κ is tiny: for p = 1, κ ≈ 6·10^{-3}, α_1 ≈ 7·10^{-4}); the proof only
+shows polynomial decay. The deterministic product of Theorem 1 gives only δ_p(3^r) = O(r^{−1/2}), i.e. O((log m)^{−1/2}) (Gaussian
+concentration of φ_g^r at x_*); random lacunary-free frequencies L_s ∈ (L, 2L] remove the near-coincidences of maxima that a
+geometric choice L_s = q^s produces (a geometric choice suffers from secondary peaks near q-adic rationals, whose total mass is not
+small unless the number of factors per scale grows like log S).
+(2) **Open (smallest concrete question left):** the true order of δ_p(m). Is δ_p(m) = m^{−(2−p)/2 + o(1)} (the Hölder bound), or is
+it ≥ m^{−β} for some β < (2−p)/2? Equivalently: how peaky (small ‖f‖_p/‖f‖_2) can an m-term polynomial with huge gaps be off an
+arc while staying flat on it?

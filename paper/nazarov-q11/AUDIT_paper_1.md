@@ -338,3 +338,123 @@ The novelty statement in Section 1.1 is accurate as it stands. It claims the res
 - **S2 (Remark 6.6, last sentence of paragraph 2).** Replace "This is the first half of the proof of Theorem 6.3, where f = w^{−1/2}p and g = w^{1/2}p with p = w^{1/2}h." by "Up to interchanging f and g (and J and ℤ∖J), this is the first half of the proof of Theorem 6.3, where f = w^{−1/2}p and g = w^{1/2}p with p = w^{1/2}h." The preceding sentence has f = pφ = w^{1/2}p, so the roles are swapped.
 - **S3 (Section 1.1, line 124).** After "…but not hereditarily complete" (the sentence citing [BBB, Section 1] for the classical constructions), optionally add "; see also [BBB2, Section 1.6]. None of these constructions is a system of integer exponentials in a weighted space". Here [BBB2] = A. Baranov, Yu. Belov, A. Borichev, *Spectral synthesis in de Branges spaces*, Geom. Funct. Anal. 25 (2015), no. 2, 417–452. This makes the literature check reproducible.
 - **S4 (Section 1.1, line 122).** Change "as far as we can tell the results of this note are new" to "as far as we can tell the main results of this note are new", because Lemma 6.1 and Theorem 4.3(i) are standard. Alternatively, mark Lemma 6.1 as standard.
+
+## Re-review, round 2
+
+### FINAL VERDICT: PASS WITH MINOR REVISIONS
+
+- **The round-2 edits are correct.** S1–S4, the Miamee sentence, [Mi] and [BBB2] are all correct, and the Miamee sentence is accurate and consistent with Lemma 6.2, Theorem 6.4 and Remark 6.5. Nothing else in `main.tex` changed, no new error was introduced, and a copy compiles cleanly.
+- **Why the verdict is not PASS.** While checking the Miamee citation I found prediction-theory literature that the paper must discuss (V3):
+  - Urbanik (2000) and Frank–Klotz (2002) studied the identity E_A(w) = L²_A(w) set by set. They proved it for half-lines, finite and cofinite sets and their finite modifications, which with Theorem 6.3 gives the finite-union-of-intervals case of Theorem D. Frank–Klotz called the general case "a difficult problem".
+  - Theorem 6.4(a) disproves the case p = 2 of a published theorem, Cheng–Miamee–Pourahmadi 1998, Theorem 1.
+- **What is needed.** The required changes Q1–Q3 (V4) only add text and references; no proof in the paper changes. Once Q1–Q3 are made (the wording may differ), the verdict is PASS.
+
+**Reviewed version.** `main.tex` md5 7f56c11ffc3068abb5e929366eb63b4d, 661 lines, committed in ed07875. Its parent holds the version I passed in the previous re-review (md5 bc6086a8…). `git diff ed07875~1 ed07875 -- main.tex` has 5 hunks, +9/−4 lines. `main.pdf` md5 3ee32d4087e3dff2a713e57b9ca7099c. Section H of REVISIONS.md matches the diff. AUDIT_paper_2.md was not read, and no git write command was run.
+
+### V1. Check of the round-2 edits
+
+| Edit | Where | Result |
+|---|---|---|
+| S1: credit to Pai–Rocha–Yu | abstract, line 57 | Correct, as suggested. |
+| S2: roles of f and g | Remark 6.6, line 448 | Correct (see below). |
+| S3: "see also [BBB2, Section 1.6]. None of these constructions is a system of integer exponentials in a weighted space." | Section 1.1, line 124 | Correct; consistent with my literature check (R4). |
+| S4: "main results" | Section 1.1, line 122 | Correct. |
+| Miamee sentence | Section 1.1, line 124 | Accurate and consistent (see below). |
+| [BBB2] | bibliography | A. Baranov, Yu. Belov, A. Borichev, *Spectral synthesis in de Branges spaces*, Geom. Funct. Anal. 25 (2015), no. 2, 417–452. Matches Crossref. |
+| [Mi] | bibliography | A. G. Miamee, *On basicity of exponentials in L^p(dμ) and general prediction problems*, Period. Math. Hungar. 26 (1993), no. 2, 115–124. Matches Crossref (DOI 10.1007/BF01876313) and the reference lists of four later papers. |
+
+- **S2 in detail.** The new text is "Up to interchanging f and g, … where f = h = w^{−1/2}p and g = hw = w^{1/2}p with p = w^{1/2}h". This agrees with f = h and g = hw in the proof of Theorem 6.3, and the swap it mentions is real, because the preceding sentence has f = pφ = w^{1/2}p. Leaving out "(and J and ℤ∖J)" is fine.
+- **The Miamee sentence, accuracy.** The Springer abstract of [Mi] reads: "Let μ be a nonnegative measure on the unit circle in the complex plane and 1<p<∞. It is of interest to find conditions on μ so that the set of exponentials e^{inθ} form a strong M-basis for L^p(dμ). Some partial results are proved which can shed some light on this important open question. These results are of fundamental importance in the prediction theory of stochastic processes…". The sentence ("In connection with prediction theory, Miamee raised the problem…, called it an important open question, and obtained partial results") reports this faithfully.
+- **Consistency with Lemma 6.2.** Let μ = w dm with 0 ≤ w ∈ L¹. The exponentials form an M-basis (an exact system with complete biorthogonal system) exactly when w is admissible. The 'if' part is the main statement of Lemma 6.2 (exactness, with complete biorthogonal system {e_n/w}). The 'only if' part is its last sentence (minimality forces 1/w ∈ L¹).
+- **Consistency with Theorem 6.4.** w₁ is admissible and {e_n} is not hereditarily complete in L²(w₁), so the M-basis property does not imply the strong M-basis property. Part (b) gives further examples.
+- **Consistency with Remark 6.5.** For w ∈ A₂, E_A(w) = L²_A(w) for every A. By Lemma 6.2 this is hereditary completeness, that is, the strong M-basis property.
+- **Two optional nits (O1 and O2 below).** "M-basis" without "strong" is not defined in the paper. The gloss "(that is, are hereditarily complete; see Section 6)" is literal only for p = 2, because Section 6 defines hereditary completeness in Hilbert space.
+- **Nothing else changed.** The five hunks are exactly: the abstract (S1); lines 122–124 (S4, S3 and the Miamee sentence); line 448 (S2); bibitem [BBB2]; and bibitem [Mi]. No label, statement, equation or proof outside these lines was touched.
+
+### V2. Compilation of a temporary copy
+
+I ran `latexmk -pdf` on a copy in `/tmp/audit1_nq11/rev3/`.
+- It exited with code 0 after three pdflatex passes. main.log contains no warnings, no undefined references or citations, and no overfull or underfull boxes.
+- The PDF has 13 pages. Its Title is "Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov" and its Author is "Paata Ivanisvili"; Creator, Producer, Subject and Keywords are empty.
+- The pdftotext output of the fresh PDF is identical to that of the committed `main.pdf`, so the committed PDF is current. The two files have the same size and differ in 70 bytes, consistent with timestamps and document IDs.
+- [Mi] and [BBB2] render correctly, and the bibliography is in alphabetical order ([BBB], [BBB2], [Du], …, [Ma], [Mi], [Naz], …).
+- The only company names in the paper are in the acknowledgment "This work was done with Grok Bot and Cursor agents."
+
+### V3. New finding: the prediction-theory literature
+
+I followed the works that cite [Mi] (OpenAlex and Semantic Scholar lists) and read the following papers.
+
+1. **K. Urbanik [Ur]**, *A duality principle for stationary random sequences*, Colloq. Math. 86 (2000), 153–162.
+   - For a stationary sequence X with dual sequence X*, Λ(X) is the family of index sets Q with [X,Q] = [X*,Q^c]^⊥.
+   - Suppose X has admissible spectral density w (his class K₀). The spectral isomorphism maps X_n to e_n and X*_n to e_n/w, so by Lemma 6.2 the condition Q ∈ Λ(X) becomes E_Q(w) = L²_Q(w).
+   - He proves that Λ(X) is invariant under finite modifications (Proposition 2.4) and contains every half-line (Proposition 2.6) and every finite and cofinite set (Proposition 2.7). Proposition 2.5 is invariance under complements for the dual sequence.
+2. **M. Frank and L. Klotz [FK]**, *A duality method in prediction theory of multivariate stationary sequences*, Math. Nachr. 244 (2002), 64–77 (arXiv:math/0106056), Section 3.
+   - After the inclusion M̃(S^c) ⊆ M(S′)^d (their (3.9)) they write: "However, whether equality really holds or not, seems to be a difficult problem, in general. It is related to basis properties of characters. Miamee and Pourahmadi [MiP] discussed this question and gave particular answers to it in case q = 1, cf. also [Mi]. In contrast to these careful investigations, in the proofs of [C, Thm. 4.1] and of [CMiP, Thm. 1] the equality … seems to be used in a rather general situation, but without any explanation how to prove it."
+   - They call S ℤ-exact if the identity holds for all weights, including matrix-valued ones. They prove invariance under complements (Lemma 3.8) and under finite modifications (Theorem 3.9), and they show that finite and cofinite sets (Corollary 3.10) and ℕ (Theorem 3.11) are exact.
+   - For scalar weights (q = 1), exactness of S means E_{ℤ∖S}(1/w) = L²_{ℤ∖S}(1/w) for every admissible w. By Theorem 6.3 and Lemma 7.1(i), this is equivalent to P(S).
+3. **R. Cheng, A. G. Miamee and M. Pourahmadi [CMP]**, *Some extremal problems in L^p(w)*, Proc. Amer. Math. Soc. 126 (1998), 2333–2340.
+   - Theorem 1, verbatim from the publisher's text (read through search results, because the AMS site blocks direct downloads): "Suppose that w is a nonnegative integrable function on the circle, and w^s is integrable. For any subset S ⊆ ℤ₀, we have σ_p(w,S) = σ_q(w^s,S^c)^{−1}, provided that σ_p(w,S) or σ_q(w^s,S^c) is positive."
+   - Here 1<p<∞, 1/p+1/q = 1, s = −1/(p−1), ℤ₀ = ℤ∖{0}, S^c = ℤ₀∖S, and σ_p(w,S)^p = inf{∫|1−φ|^p w dλ : φ ∈ H(S)}.
+   - The proof states that the relevant annihilator in L^q(w^s) "is spanned by H(ℤ∖[S∪{0}]) = H(S^c)". For p = 2 this is the equality L²_{S^c}(1/w) = E_{S^c}(1/w).
+
+**Consequences for the paper.**
+
+- **(a) The question had been studied.** The set-by-set identity E_A(w) = L²_A(w), which by Theorem 6.3 is equivalent to P(A) when it is required for every admissible w, was studied before Nazarov's question. [FK] described its general validity as an open and difficult problem. The paper currently mentions only Miamee's formulation.
+- **(b) Part of Theorem D was known.** The finite-union-of-intervals case of Theorem D follows from [Ur] (or [FK]) together with Theorem 6.3. Such a set is cofinite or a finite modification of ∅, ℤ or a half-line. Likewise, Lemma 7.1(i) and (iv) correspond to [FK, Lemma 3.8 and Theorem 3.9]. This needs credit. The rest of Theorem D (nested end patterns with N ≥ 2, the converse for N = 2, and the case N = 3) is not in these sources.
+- **(c) Theorem 6.4(a) disproves the case p = 2 of [CMP, Theorem 1].** I checked the following argument; it uses only Lemma 6.2.
+  - Let w be admissible, S ⊆ ℤ₀, A = S ∪ {0} and N = L²_A(w) ⊖ E_A(w).
+  - The functional ĥ(0) = ⟨h,1/w⟩_w vanishes on E_S(w), and E_A(w) = E_S(w) + ℂ. Hence σ₂(w,S) = dist(1,E_S(w)) = ‖P_{E_A(w)}(1/w)‖^{−1} > 0, so the proviso of [CMP, Theorem 1] holds.
+  - The map g ↦ g/w is unitary from L²(1/w) onto L²(w). It sends 1 to 1/w and sends E_{S^c}(1/w) onto the closed span of {e_n/w}_{n∉A}, whose orthogonal complement is L²_A(w). Hence σ₂(1/w,S^c) = ‖P_{L²_A(w)}(1/w)‖.
+  - Therefore σ₂(w,S)·σ₂(1/w,S^c) = (1 + ‖P_N(1/w)‖²/‖P_{E_A(w)}(1/w)‖²)^{1/2} ≥ 1, with equality if and only if ĥ(0) = 0 for every h ∈ N.
+  - Take 0 ≠ h ∈ L²_{A★}(w₁) ⊖ E_{A★}(w₁) (Theorem 6.4(a)) and k with ĥ(k) ≠ 0. Multiplication by e_{−k} is unitary on L²(w₁) and maps E_{A★} and L²_{A★} onto E_{A★−k} and L²_{A★−k}. So e_{−k}h lies in N for A = A★ − k, which contains 0, and its coefficient at 0 is ĥ(k) ≠ 0. For w = w₁ and S = (A★ − k)∖{0} the product is therefore > 1, which contradicts [CMP, Theorem 1].
+  - The same computation shows that, for a fixed admissible w, the identity holds for all S if and only if {e_n} is hereditarily complete in L²(w). By Theorem 6.3, the case p = 2 of [CMP, Theorem 1] is therefore *equivalent to a positive answer to Nazarov's question*. As with [PRY, Remark 3.8], the earlier literature asserted, in disguised form, the opposite of Theorem A. This strengthens the paper, but the paper must say it.
+  - Two later papers repeat or use the identity:
+    - Kasahara–Pourahmadi–Inoue (arXiv:0708.3895, (1.5)) present it for general S as a "fundamental duality principle", citing [CMP] and [Ur]. Urbanik himself asserts it only for Q ∈ Λ(X).
+    - Pourahmadi–Inoue–Kasahara (Proc. Amer. Math. Soc., DOI 10.1090/S0002-9939-06-08575-3, (2.4)) use it only for finite modifications of a half-line. There it is true, by [Ur] and the computation above.
+
+### V4. Required changes
+
+- **Q1 (Section 1.1, at the end of the paragraph containing the Miamee sentence).** Add, for example:
+
+  > In prediction theory the identity $E_A(w)=L^2_A(w)$ has also been studied for individual sets $A$. For a stationary sequence with spectral density $w$ it says that $A$ belongs to the family $\Lambda$ introduced by Urbanik~\cite{Ur}, and Frank and Klotz~\cite[Section~3]{FK} call a set exact if the corresponding identity holds for all (also matrix-valued) weights. Urbanik~\cite[Propositions~2.4--2.7]{Ur} (see also \cite[Lemma~3.8, Theorem~3.9, Corollary~3.10 and Theorem~3.11]{FK}) proved the identity for every admissible $w$ when $A$ is a half-line or a finite or cofinite set, and showed that it is preserved under finite modifications of $A$; by Theorem~\ref{thm:equiv}, this gives $\Pa(A)$ for every finite union of intervals. Frank and Klotz wrote that whether equality holds ``seems to be a difficult problem, in general''. Theorem~\ref{thm:weights}(a) shows that it fails for $A=\As$ and $w=w_1$; it also disproves the case $p=2$ of a duality theorem of Cheng, Miamee and Pourahmadi \cite[Theorem~1]{CMP} (Remark~\ref{rem:CMP}).
+
+- **Q2 (Section 6, a new remark after Remark 6.6).** Add, for example:
+
+  > \begin{remark}[a duality identity of prediction theory]\label{rem:CMP}
+  > For $S\subset\Z\setminus\{0\}$ put $S^c=(\Z\setminus\{0\})\setminus S$ and $\sigma(w,S)=\dist_{L^2(w)}(1,E_S(w))$. For $p=2$, \cite[Theorem~1]{CMP} asserts that $\sigma(w,S)\,\sigma(1/w,S^c)=1$ for every admissible $w$ and every such $S$, provided that one of the two factors is positive. This is false. Let $A=S\cup\{0\}$ and $N=L^2_A(w)\ominus E_A(w)$. The functional $h\mapsto\hat h(0)=\langle h,1/w\rangle_w$ vanishes on $E_S(w)$, and $E_A(w)=E_S(w)+\C$; hence $\sigma(w,S)=\|P_{E_A(w)}(1/w)\|_{L^2(w)}^{-1}>0$. The map $g\mapsto g/w$ is unitary from $L^2(1/w)$ onto $L^2(w)$, sends $1$ to $1/w$, and sends $E_{S^c}(1/w)$ onto the closed span of $\{e_n/w\}_{n\notin A}$, whose orthogonal complement is $L^2_A(w)$; hence $\sigma(1/w,S^c)=\|P_{L^2_A(w)}(1/w)\|_{L^2(w)}$. Therefore $\sigma(w,S)\,\sigma(1/w,S^c)\ge1$, with equality if and only if $\hat h(0)=0$ for every $h\in N$. Now let $0\neq h\in L^2_{\As}(w_1)\ominus E_{\As}(w_1)$ (Theorem~\ref{thm:weights}(a)) and choose $k$ with $\hat h(k)\neq0$. Then $e_{-k}h\in L^2_{\As-k}(w_1)\ominus E_{\As-k}(w_1)$ has coefficient $\hat h(k)\neq0$ at $0$, so the identity fails for $w=w_1$ and $S=(\As-k)\setminus\{0\}$. The same argument shows that the identity holds for a given admissible $w$ and all $S$ if and only if $\{e_n\}$ is hereditarily complete in $L^2(w)$; by Theorem~\ref{thm:equiv}, the case $p=2$ of \cite[Theorem~1]{CMP} is therefore equivalent to a positive answer to Nazarov's question. The proof in \cite{CMP} uses the equality $L^2_{S^c}(1/w)=E_{S^c}(1/w)$, which, as Frank and Klotz \cite[Section~3]{FK} pointed out, is used there without proof.
+  > \end{remark}
+
+- **Q3 (bibliography).** Add the following entries: [CMP] between [BBB2] and [Du], [FK] between [Du] and [HMW], and [Ur] after [Se]. Their data agree across the reference lists of the later papers I read: three lists for [FK] and [Ur], and four for [CMP]. The Frank–Klotz DOI (10.1002/1522-2616(200210)244:1<64::AID-MANA64>3.0.CO;2-P, Semantic Scholar) confirms volume 244, issue 1, first page 64.
+
+  > \bibitem[CMP]{CMP} R.~Cheng, A.~G. Miamee, and M.~Pourahmadi, \emph{Some extremal problems in $L^p(w)$}, Proc. Amer. Math. Soc. \textbf{126} (1998), no.~8, 2333--2340.
+  >
+  > \bibitem[FK]{FK} M.~Frank and L.~Klotz, \emph{A duality method in prediction theory of multivariate stationary sequences}, Math. Nachr. \textbf{244} (2002), 64--77.
+  >
+  > \bibitem[Ur]{Ur} K.~Urbanik, \emph{A duality principle for stationary random sequences}, Colloq. Math. \textbf{86} (2000), no.~2, 153--162.
+
+- **Test compilation.** I inserted Q1–Q3 verbatim into a scratch copy (`/tmp/audit1_nq11/rev3q/`) and compiled it. latexmk exited with code 0, the log has no warnings or undefined references, and the PDF still has 13 pages. The new remark is Remark 6.7, the reference in Q1 resolves to it, and [CMP], [FK] and [Ur] sort into place.
+
+**Optional suggestions.**
+
+- **O1.** Define "M-basis" at its first use, for example "form an M-basis (an exact system whose biorthogonal system is complete)", or define it in Section 6 next to "strong M-basis".
+- **O2.** Replace "(that is, are hereditarily complete; see Section 6)" with "(for p = 2: hereditarily complete; see Section 6)".
+- **O3.** After Theorem D or Lemma 7.1, note that the finite-union-of-intervals case also follows from [Ur] and Theorem 6.3, and that Lemma 7.1(i) and (iv) correspond to [FK, Lemma 3.8 and Theorem 3.9].
+- **O4.** Cite Miamee–Pourahmadi, *Best approximations in L^p(dμ) and prediction problems of Szegő, Kolmogorov, Yaglom, and Nakazi*, J. London Math. Soc. (2) 38 (1988), no. 1, 133–145. [FK] credit this paper with discussing the question for q = 1. I have not seen its full text.
+- **O5.** Start Section 1.1 with "We have not found Nazarov's question in this form, its answer, …", because equivalent forms ([Mi], [FK]) are now cited.
+
+### V5. Novelty status after this check
+
+This updates R5 of my previous re-review.
+
+- **Still new.** The following remain new:
+  - the negative answer (Theorem A and the other counterexamples);
+  - Theorem B(ii);
+  - the 'if' direction of Theorem C;
+  - the weights of Theorem 6.4;
+  - Theorem D, apart from the finite-union-of-intervals case.
+
+  I searched the papers above, Klotz–Riedel (*Some remarks on duality of stationary sequences*, DOI 10.4064/cm92-2-6), Klotz–Mädler (arXiv:1711.07708), and the lists of works citing [Mi] and [CMP]. None contains a non-exact set, an admissible weight for which {e_n} is not hereditarily complete, or a counterexample to P(A).
+- **Not new; to be credited (Q1).** Two items:
+  - the question in equivalent forms (Miamee 1993; Frank–Klotz 2002);
+  - the finite-union-of-intervals case of Theorem D (Urbanik 2000 together with Theorem 6.3).
+- **An additional new consequence (Q2).** Theorem 6.4(a) disproves the case p = 2 of [CMP, Theorem 1], which is equivalent to a positive answer to Nazarov's question.

@@ -1,0 +1,1 @@
+x0=3.0: max over grid of Vlow/T = 0.999543 at (a,b)=(np.float64(0.025), np.float64(0.05)), grid-UB/T there = 0.999573

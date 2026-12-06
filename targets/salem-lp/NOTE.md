@@ -1,7 +1,7 @@
 # salem-lp — The Salem (Ingham) inequality in L^p, 0 < p < 2, for spectra with huge gaps (W001-Q4)
 
-Status (2026-12-06, note-writer / constructor A, **audit pending**): constructor A expects a **NEGATIVE answer** for every
-p ∈ (0,2) (and p > 2), by an explicit multi-scale Riesz-product construction (claim C1 below; proof being written in `constructor_A.md`).
+Status (2026-12-06, note-writer / constructor A, **audit pending**): constructor A claims a **NEGATIVE answer** for every
+p ∈ (0,2) (and p > 2), by an explicit multi-scale Riesz-product construction (claim C1; full proof in `constructor_A.md` §2–§4).
 Nothing below is "proved" in the sense of ROLES.md until a hostile audit and a blind reconstruction are recorded in `AUDIT.md`.
 
 ## 1. Source
@@ -45,7 +45,8 @@ For 0 < p < ∞, δ ∈ (0, 2π], N ≥ 1 put
   so the L^p mass concentrates at x = π as r → ∞.
 - (b) Q⁻: claimed false for every p ≠ 2 (C3) by the same construction (mass avoids a neighbourhood of x = 0, even a half-circle).
 - (c) Robustness (C4): spectrum in Z_{≥0} (analytic f); spectrum a bounded perturbation {jN + ξ_j}, 0 ≤ ξ_j ≤ r, of an arithmetic progression.
-- (d) Q_m (C5): between a trivial lower bound c·m^{−(2−p)/2} and the upper bound O((log m)^{−1/2}) given by (a). Open.
+- (d) Q_m (C5): polynomial on both sides, c_p m^{−(2−p)/2} ≤ δ_p(m) ≤ C_p m^{−α_p} (the deterministic product of (a) alone gives only
+  O((log m)^{−1/2}); random x-frequencies give the polynomial bound). The true exponent is open (OPEN-1).
 
 ## 5. Forbidden / false routes
 - Any proof of Q for p ≠ 2 is impossible if C1 survives audit (it gives Φ_p(δ,N) = 1 for all δ, N).
@@ -54,13 +55,24 @@ For 0 < p < ∞, δ ∈ (0, 2π], N ≥ 1 put
 - Chirp/Schrödinger families P(x,y) = Σ e^{i(j²x + jy)} are peaky only at rational times with small denominators — wrong direction.
 
 ## 6. Claims ledger
-- **C1** [to prove] For every p ∈ (0,2) ∪ (2,∞), every δ ∈ (0,2π) and every N ≥ 1, Φ_p(δ,N) = 1.
+"[proved — §k]" = full written proof in `constructor_A.md` §k by constructor A; **hostile audit and blind reconstruction pending**.
+- **C1** [proved — §2–§4] For every p ∈ (0,2) ∪ (2,∞), every δ ∈ (0,2π) and every N ≥ 1, Φ_p(δ,N) = 1.
   Hence Q has a NEGATIVE answer: arcs of arbitrarily small fixed length can carry a fraction 1 − η of ∫_T|f|^p, with gaps > N arbitrary.
-- **C2** [to prove] Multi-scale reduction lemma: if P(x, y_1..y_r) is a trigonometric polynomial whose spectrum
-  is a graph over (y_1..y_r) and f_N(x) = P(x, N x, N² x, …, N^r x), then spec f_N is (N/2)-separated for N ≥ N_1(P) and
-  ∫_J |f_N|^p → (2π)^{-r}∫_J ∫_{T^r} |P(x,y)|^p dy dx for every arc J.
-- **C3** [to prove] Q⁻ fails for p ≠ 2: for every δ, η, N there is f (gaps > N) with ∫_{J}|f|^p ≤ η ∫_T|f|^p
-  for an arc J of length 2π − δ.
-- **C4** [to prove] Robustness: same with spec f = {jN + ξ_j : 0 ≤ j ≤ M}, ξ_j ∈ {0,…,r} (all consecutive gaps in [N − r, N + r]).
-- **C5** [to explore] Q_m: c_p m^{−(2−p)/2} ≤ δ_p(m) ≤ C_p (log m)^{−1/2}.
-- **C6** [numerical] h_p profile and direct simulation of f_{r,N} (code_A/).
+  Witness: f_{r,N}(x) = Π_{i=1}^r (1 + e^{iN^ix} + e^{i(2N^i+1)x}) (spec ⊂ Z_{≥0}, 3^r terms, gaps ≥ N/2 for N ≥ max(9,4r)),
+  J = [π−δ/2, π+δ/2] for p < 2 ([−δ/2, δ/2] for p > 2), r large, then N large.
+  Key facts: (i) lim_N ∫_J|f_{r,N}|^p = ∫_J h_p(cos(x/2))^r dx (C2); (ii) |1 + e^{iy} + e^{i(x+2y)}|² = 1 + 4cos²w + 4cos(x/2)cos w,
+  w = y + x/2; (iii) h_p strictly concave in c for p < 2 (strictly convex for p > 2), even, so cos(x/2) = 0 is the unique maximiser.
+- **C2** [proved — §2, Prop. 3] Multi-scale reduction: if P(x, y_1..y_r) is a trigonometric polynomial whose spectrum
+  is a graph over (y_1..y_r) and f_N(x) = P(x, N x, N² x, …, N^r x), then spec f_N is (N/2 − 1)-separated for N ≥ max(4D+1, 4X) and
+  ∫_J |f_N|^p → (2π)^{-r}∫_J ∫_{T^r} |P(x,y)|^p dy dx for every arc J (Weyl-type equidistribution, characters + Fejér).
+- **C3** [proved — §4, Thm 2] Q⁻ fails for p ≠ 2: for every δ, η, N there is f (gaps > N) with ∫_{J}|f|^p ≤ η ∫_T|f|^p
+  for an arc J of length 2π − δ. Neither half of the two-sided Ingham–Salem estimate survives for p ≠ 2.
+- **C4** [proved — §6, Thm 4] Robustness: same as C1 with spec f = {jN + ξ_j : 0 ≤ j ≤ Y}, ξ_j ∈ {0,…,r} (all consecutive gaps in
+  [N − r, N + r]); proof collapses the r fast variables to one (y, By, …, B^{r−1}y), then fills missing rows with tiny coefficients.
+- **C5** [proved — §7, Prop 6 + Thm 5] Q_m: for 0 < p < 2, π(2/π)^p m^{−(2−p)/2} ≤ δ_p(m) ≤ C_p m^{−α_p}, α_p > 0 explicit but tiny
+  (≈ 7·10^{-4} for p = 1). Lower bound: Hölder + local L² bound (Fejér majorant) + ‖f‖_∞ ≤ √m‖f‖_2. Upper bound: product of S
+  three-term factors with i.i.d. random x-frequencies L_s ∈ (L, 2L], S ≍ log L, plus a counting lemma for {n ∈ (L,2L] : ‖nu‖ < 1/2}.
+- **C6** [numerical] `code_A/check_h.py` (closed forms of h_1(0), h_1(1) to 30 digits; monotonicity of h_p for 9 values of p; limit
+  ratios → 1), `code_A/simulate_product.py` (finite-N mass ratios of f_{r,N}, r ≤ 4, match the predicted limits).
+- **OPEN-1** [to explore] True order of δ_p(m) (is the Hölder exponent (2−p)/2 attained?). **OPEN-2** Novelty check (literature
+  role): Riesz-product / multi-scale constructions against L^p Ingham-type inequalities; nothing found by the openness check.

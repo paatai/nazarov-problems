@@ -1,0 +1,8 @@
+n=2 x0=1.5 predicted coeff=6.74301e-07 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [8.0103e-07,6.4872e-07], [6.7676e-07,6.6998e-07], [2.0778e-06,4.0373e-07]
+n=2 x0=3.0 predicted coeff=0.0526813 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [0.052672,0.052672], [0.052679,0.052679], [0.052681,0.05268]
+n=3 x0=1.5 predicted coeff=0.0183484 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [0.018471,0.018279], [0.01884,0.018074], [0.020318,0.01725]
+n=3 x0=3.0 predicted coeff=3.62647 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [3.616,3.6151], [3.6257,3.622], [3.6336,3.6188]
+n=4 x0=1.5 predicted coeff=0.11283 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [0.11301,0.11257], [0.11368,0.11176], [0.1163,0.10847]
+n=4 x0=3.0 predicted coeff=3.98748 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [3.9869,3.9819], [3.9944,3.9731], [4.0177,3.9314]
+n=5 x0=1.5 predicted coeff=0.277561 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [0.28117,0.27602], [0.29191,0.27131], [0.33473,0.25237]
+n=5 x0=3.0 predicted coeff=47.2099 measured (T-V)/eps^2 [low,grid] for eps=.2,.1,.05: [47.231,47.105], [47.52,47.014], [48.5,46.477]

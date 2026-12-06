@@ -1,0 +1,13 @@
+p=1.0: mean of G over T = 0.93859; max of G on ||t||>=1/2: 0.99431
+L=50 S=10 (m=3^10) arc |u|<=3/L (length 0.1200, uniform share 0.0191): mass fraction over 5 random draws = 0.019 0.019 0.019 0.019 0.019
+L=50 S=40 (m=3^40) arc |u|<=3/L (length 0.1200, uniform share 0.0191): mass fraction over 5 random draws = 0.047 0.051 0.049 0.048 0.049
+L=50 S=160 (m=3^160) arc |u|<=3/L (length 0.1200, uniform share 0.0191): mass fraction over 5 random draws = 0.967 0.966 0.965 0.951 0.962
+L=50 S=640 (m=3^640) arc |u|<=3/L (length 0.1200, uniform share 0.0191): mass fraction over 5 random draws = 1.000 1.000 1.000 1.000 1.000
+L=200 S=10 (m=3^10) arc |u|<=3/L (length 0.0300, uniform share 0.0048): mass fraction over 5 random draws = 0.005 0.005 0.005 0.005 0.005
+L=200 S=40 (m=3^40) arc |u|<=3/L (length 0.0300, uniform share 0.0048): mass fraction over 5 random draws = 0.012 0.012 0.013 0.013 0.013
+L=200 S=160 (m=3^160) arc |u|<=3/L (length 0.0300, uniform share 0.0048): mass fraction over 5 random draws = 0.911 0.908 0.913 0.901 0.906
+L=200 S=640 (m=3^640) arc |u|<=3/L (length 0.0300, uniform share 0.0048): mass fraction over 5 random draws = 1.000 1.000 1.000 1.000 1.000
+L=800 S=10 (m=3^10) arc |u|<=3/L (length 0.0075, uniform share 0.0012): mass fraction over 5 random draws = 0.001 0.001 0.001 0.001 0.001
+L=800 S=40 (m=3^40) arc |u|<=3/L (length 0.0075, uniform share 0.0012): mass fraction over 5 random draws = 0.003 0.003 0.003 0.003 0.003
+L=800 S=160 (m=3^160) arc |u|<=3/L (length 0.0075, uniform share 0.0012): mass fraction over 5 random draws = 0.743 0.744 0.744 0.732 0.747
+L=800 S=640 (m=3^640) arc |u|<=3/L (length 0.0075, uniform share 0.0012): mass fraction over 5 random draws = 1.000 1.000 1.000 1.000 1.000

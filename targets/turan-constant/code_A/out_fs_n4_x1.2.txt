@@ -1,0 +1,5 @@
+n=4 x0=1.2 Lambda=0.5: max V/T ~ 0.997628 (grid 0.997629); best lam = [0.   0.25 0.25 0.5 ]
+n=4 x0=1.2 Lambda=1.0: max V/T ~ 0.990507 (grid 0.990515); best lam = [0.  0.5 0.5 1. ]
+n=4 x0=1.2 Lambda=2.0: max V/T ~ 0.962014 (grid 0.962019); best lam = [0. 1. 1. 2.]
+n=4 x0=1.2 Lambda=4.0: max V/T ~ 0.847579 (grid 0.847585); best lam = [0. 2. 2. 4.]
+n=4 x0=1.2 Lambda=8.0: max V/T ~ 0.789280 (grid 0.789297); best lam = [0.e+00 4.e-04 4.e-04 8.e+00]

@@ -1,0 +1,10 @@
+random: best ratio 0.9998525252454992 gaps [0.01456886 0.00046332 0.01952141]
+refined: ratio(Vlow/T) 0.9999986372925078 ratio(Vgrid/T) 1.000002071944859 lam [0.00000000e+00 2.55258683e-05 8.38745691e-04 8.58569048e-04]
+equal gaps spread 0.01 ratio 0.9999833493871404
+equal gaps spread 0.1 ratio 0.9988173558293071
+equal gaps spread 0.3 ratio 0.9894353055628234
+equal gaps spread 1 ratio 0.887595167640451
+equal gaps spread 2 ratio 0.6093302032018489
+equal gaps spread 4 ratio 0.08390899803726427
+equal gaps spread 8 ratio 0.01010084148595625
+equal gaps spread 16 ratio 0.010101000760337842
