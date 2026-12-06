@@ -280,3 +280,79 @@ $E\tau_2/N=8.0$ for all $L\in\{0,4,8,16,32\}$ (the coupon-collector value $\ln(n
 (ratio $1.1,1.1,1.7,4.6,13.0$), i.e. $E\tau_3/N\approx0.1L^2$. The same picture holds at $n=2000$. Hub diagnostic ($n=32000$,
 $L=24$, $S=14.4$): on runs with $s_1\le0.1$, the minimum hub value up to $S$ was $\ge0.312$ (Lemma B4 claims $\ge0.273$), and the
 far end stayed $\le1.3\cdot10^{-7}$. These are consistent with Lemmas B2-B4 but are not used in the proofs.
+
+---
+
+## Phase 2 — comparison with `constructor_A.md` (read only after Phase 1 above was written)
+
+Version audited: `constructor_A.md` as found on 2026-12-06, including the coordinator's "Post-audit fix F1" (monotone majorants in
+§3.5). Level 1. Constants re-computed independently in `blind_code/recheck_constructorA_constants.py`.
+
+### Theorem A (star): **VALID**
+
+*Agreement.* Same graph, same initial profile, same mechanism. The hub's first value $v_1(n,p)=\alpha_p(n)$ exceeds $\varepsilon$ for
+$p_2$ but not for $p=2$. Two leaf groups (one $\ge v_1$, one $=0$) are frozen and must each be fully refreshed. The constructor also
+requires $c\ge1/\ln3$ in version (i), as I found independently. The $p=2$ upper bound is the same argument as my Theorem A(b): after
+$K$ hub updates while $\ell$ is untouched, every other value is $\le K/n$; this is combined with an energy-based restart. The
+constructor uses $\mathcal E_2(f_{\sigma_\ell})\le\mathcal E_2(f_0)=1$, which is sharper than my $\mathcal E\le n$.
+
+*Differences (both valid).* The constructor freezes the groups at $\sigma_\ell$ (the first update of $\ell$), taking
+$H=\{\text{leaves updated in }(\sigma_o,\sigma_\ell)\}\cup\{\ell\}$. This works because every hub value on $[\sigma_o,\sigma_\ell)$ is
+$\ge v_1$, as the hub always sees $\ell=1$ (Lemma 2.5(c), monotonicity). I froze at the second hub update $h_2$, where the copied
+value is exactly $\alpha_p$. The constructor also gets the sharper constant
+$\liminf E\tau_{p_2}/(N\ln n)\ge\frac12$ (Lemma 2.9 bounds the conditional expectation via $|H||Z|/n$), against my $0.05$.
+
+*Line-by-line check.* Lemma 2.1(a)-(g); Lemma 2.3 and Prop. 2.4 (energy decay with factor $q=1-1/N$, and
+$\operatorname{osc}\le2\mathcal E_p^{1/p}$). Lemma 2.5, including the upper bound $c_j\le1-(1-v_1)^j$ by induction using
+$M_p(1,c^{n-1})=c+(1-c)v_1$. Prop. 2.6. Lemma 2.7. Lemma 2.8 ($\operatorname{Var}X\le EX$ since $(1-2/N)^j\le q^{2j}$).
+Lemma 2.9: the truncation at $J_0=\lfloor n\ln m\rfloor$ keeps only non-negative terms, and
+$\sum_{j\le J_0}e^{j/n}\le n(me^{1/n}-1)$. Lemma 2.10: $\Lambda$ and $(Y_j)$ are dependent, but only a union bound is used, so this is
+correct; the Chebyshev tails are correct. Prop. 2.11: re-derived $\Pi\ge0.6-102/(n-1)$, and at $n=1000$ the bound is $723.7\ge0.1N\ln n=691.5$.
+The numerics match mine ($E\tau_{p_2}/(N\ln n)\approx0.6$, $E\tau_2/N\approx1$). Remarks 2.12 and 2.15 are also correct. **No gap found.**
+
+### Theorem B (fixed $(2,3,\frac14)$, broom): **VALID** (as amended by fix F1)
+
+*Agreement.* Same family: a star with a fixed fraction of $1$-leaves ($0.22$ there, $\frac15$ here) and a path hanging from the
+hub; hub and path start at $0$. Same mechanism: the $p$-mean "lock" at the proportion of ones, below $\frac14$ for $p=2$ and above
+for $p=3$, while the far end of the path stays near $0$. Same tools: comparison with the hub frozen at $1$ plus a walk estimate for
+the far end (their B.7, my B3), and an event of constant probability that the first hub update comes early (their $\mathcal A$, my E1).
+
+*Differences.* My Phase 1 proves the weaker rate $E\tau_3/E\tau_2\ge c\,n^{1/4}/\ln n$ with $L=\lfloor n^{1/8}\rfloor$. My lock phase
+is time-based (Chernoff at each hub ring up to $\frac12\ln n$), followed by a crude loss factor $(1+1.2n^{-1/4})^{-1}$ per ring. The
+constructor gets $\sqrt n/\ln n$ with $L=\lceil\sqrt n\rceil$. It keeps the lock until only $K^*=15540$ originals remain (suffix
+lemma B.4 on the uniform first-refresh order $\pi$). It then bounds the number of hub updates in the tail by an exponential moment
+(race lemma B.5), and pays only $(1+n^{-1/2})^{-1}$ per update afterwards. It checks $\operatorname{osc}$ at the single time $T$ and
+uses its monotonicity. Both routes are correct, and my reconstruction independently confirms the qualitative claim
+($\sup$ ratio $=\infty$ at fixed $(2,3,\frac14)$).
+
+*Line-by-line check.* B.1, B.2.
+B.3: $\pi$ is uniform and independent of $\mathcal F_{s_1}$ by exchangeability of the post-$s_1$ i.i.d. sequence.
+B.4: Hoeffding 1963, Thm 4 (sampling without replacement) gives the hypergeometric tails, plus a union bound over $K\ge K^*$.
+B.5: $G_K$ is geometric with $P(G_K\ge j)=(K+1)^{-j}$, independent over $K$; $Ee^{G_K/2}=K/(K+1-e^{1/2})$; and $g$ is decreasing.
+B.6: $g^\top\mathcal N^2g\ge\lambda_1g^\top\mathcal Ng$, and $\lambda_1\ge2/(\mathrm{vol}\cdot\mathrm{Diam})$ via the variance identity and
+Cauchy–Schwarz on geodesics.
+B.7: lazy absorbed walk, folding, reflection plus Hoeffding.
+B.8: the recursion $y_j\le(K_1+(n+1-K)Y^*_{j-1})/(n+1)$, with $\le j_2-1$ increments of $K_2^*/(n+1)$; and
+$ET_1=Es_1+NH_n\le N(\ln n+2)$.
+B.9: $\phi(a)=\gamma((1-a)^2+a^2)$ follows from the defining equation of $a$; $K_3^*\gamma/2\ge\frac14$; tail factor $\beta$, post-$T_1$
+factor $\beta_0$.
+Recomputed at $n=4\cdot10^{10}$: $a=0.293351$, $a_T=0.260193>0.26$, $P((\mathcal R^-)^c)\le0.0049881$, $P(J\ge32)\le0.0037311$,
+$P_3=0.0763434$, $E\tau_3/(N\sqrt n)\ge0.00382$, $B=0.24098\le\frac14$. All agree with the file. **No gap found.**
+
+*Non-blocking remarks.*
+(1) In B.9(1), $\mathcal A$ is not $\mathcal F_{s_1}$-measurable, since $X'$ counts steps up to $0.1N$, possibly after $s_1$. This is
+harmless: only a union bound is used, and B.4/B.5 hold conditionally on every $\mathcal F_{s_1}$, hence unconditionally. Worth one
+sentence.
+(2) The value $0.0037311$ bounds $P(J\ge32)$ and is used for $P(J>32)$. That is conservative; the sharper exponent $0.785$ would give
+$\le4\cdot10^{-4}$.
+(3) The (C3a) margin at $n_0=4\cdot10^{10}$ is thin ($1.9\cdot10^{-4}$) but correct, and the majorant
+$a\exp(-32\sqrt{K_3^*/(n-K_3^*)}-0.1)$ is increasing in $n$.
+(4) §3.6 (ratio $\asymp n/\ln n$) and §3.7 (all fixed $p_1<p_2$, $\varepsilon<\frac12$) are correctly tagged
+[numerical]/[sketch]; they were not audited here.
+
+### Verdict summary (level 1)
+
+| Theorem | Verdict | Basis |
+|---|---|---|
+| A (star; $p_2=1+c\ln n$, $c\ge1/\ln3$, $\varepsilon=\frac14$; or $p_2=3$, $\varepsilon=\frac1{2\sqrt n}$) | **VALID** | independent reconstruction (same mechanism, different freezing time) + line-by-line check |
+| B (fixed $(2,3,\frac14)$; star + path, fixed fraction of ones) | **VALID** (with F1) | independent reconstruction on the same family (rate $n^{1/4}/\ln n$) + line-by-line check of the constructor's $\sqrt n/\ln n$ proof |

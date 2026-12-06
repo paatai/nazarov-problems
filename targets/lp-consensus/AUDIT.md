@@ -13,4 +13,14 @@ Claims: Theorem A (L1, star K_{1,n}: no absolute constant; explicit constants, n
   values); handle's far end provably < 0.01; τ_2 ≤ T_1 since all values stay ≤ 0.241.
 
 ## Blind reconstruction (level 1)
-- Pending (`blind_reconstruction.md`).
+- Agent: fresh subagent, 2026-12-06 00:00 PT. File: `blind_reconstruction.md` (code in `blind_code/`).
+- Phase 1 (independent): Theorem A by own proof (E τ_2 = O(n); E τ_p(ε) ≥ 0.05(n+1) ln n whenever the first hub value
+  1/(1+(n−1)^{1/(p−1)}) exceeds ε); Theorem B by own construction (star plus a path of length n^{1/8}; ratio of order n^{1/4}/ln n).
+- Phase 2: constructor's proofs check line by line (sharper constants; the √n/ln n broom bound and all constants reproduce, including
+  the post-audit fix F1); two minor wording fixes noted, not affecting correctness.
+- Verdict: **VALID** (Theorem A and Theorem B).
+
+## Conclusion
+Hostile audit (A VALID; B VALID WITH FIXES, F1 applied) + blind reconstruction (both VALID) ⇒ **verified (passed hostile audit and blind
+reconstruction)**, 2026-12-06 01:00 PT: Question 6.1 of Amir–Nazarov–Peres has a negative answer, even for the fixed triple
+(p_1, p_2, ε) = (2, 3, 1/4).

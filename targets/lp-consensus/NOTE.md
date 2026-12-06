@@ -35,3 +35,4 @@ coupon-collector pass: $\mathbb E\tau_{p_2}(\epsilon)\ge(0.19-o(1))N\ln n$. Admi
   E τ_2(1/4) ≤ N(ln n+3), E τ_3(1/4) ≥ 0.0038 N √n for n ≥ 4·10^10 (mechanism: p=2 hub settles at 0.22 < 1/4, p=3 hub ≈ 0.35 while the far
   end of the path stays near 0). Simulations suggest ratio ≈ n/ln n. General fixed (p_1,p_2,ε) only sketched.
   Hostile audit + blind reconstruction launched.
+- 2026-12-06 01:00 PT — Theorems A (L1) and B (L2) **[proved — verified]** (AUDIT.md). Next: paper.

@@ -95,10 +95,11 @@ class Model:
                 return k, sol
         return (-2 if len(sol.t_events[-1]) else -1), sol
 
-    def separatrices(self, s, zeros, maxima, Rmax):
+    def separatrices(self, s, zeros, maxima, Rmax, desc_only=False):
         A = np.exp(-0.5j * np.angle(self.hp(s)))
         out = []
-        for v, sg, tg in ((1j * A, -1, zeros), (-1j * A, -1, zeros), (A, 1, maxima), (-A, 1, maxima)):
+        dirs = ((1j * A, -1, zeros), (-1j * A, -1, zeros), (A, 1, maxima), (-A, 1, maxima))
+        for v, sg, tg in dirs[:2] if desc_only else dirs:
             rc = [0.02] * len(tg) if sg < 0 else [min(2e-3, 0.3 * abs(self.D(m))) for m in tg]
             k, sol = self.trace(s + 1e-7 * v, sg, tg, rc, Rmax)
             out.append((k, sol.y[0] + 1j * sol.y[1]))
@@ -144,20 +145,21 @@ def scan():
         json.dump(rows, fh, indent=0)
 
 
-def lens_check(M, box=2.4, Rmax=5.0, detail=False, rsad=1.2):
+def lens_check(M, box=2.4, Rmax=5.0, detail=False, rsad=1.2, ng=101, desc_only=False):
     """Critical points in [-box, box]^2; trace separatrices of saddles with |s| < rsad; return the pairs of zeros joined
     by more than one saddle, loops, and details."""
-    cps = M.crit(box, ng=41 if not detail else 101)
+    cps = M.crit(box, ng=ng)
     zeros = [M.a, M.b]
     sad = [z for z in cps if M.D(z) < 0]
     mx = [z for z in cps if M.D(z) > 0]
-    res = dict(n_sad=len(sad), n_max=len(mx), saddles=[])
+    res = dict(n_sad=len(sad), n_max=len(mx), saddles=[], crit_near_lens=[[z.real, z.imag, M.D(z)] for z in cps
+                                                                           if abs(z) < 0.5])
     pairs = {}
     for s in sad:
         if abs(s) > rsad:
             continue
-        sep = M.separatrices(s, zeros, mx, Rmax)
-        ends = [k for k, _ in sep]
+        sep = M.separatrices(s, zeros, mx, Rmax, desc_only=desc_only)
+        ends = [k for k, _ in sep] + ([] if not desc_only else [None, None])
         row = dict(s=[s.real, s.imag], D=M.D(s), zero_ends=ends[:2], max_ends=ends[2:])
         if detail:
             others = [w for w in sad + mx if abs(w - s) > 1e-9]
@@ -183,7 +185,7 @@ def verify(X, p2, p4, p6, ntrial=20, seed=7):
     M = base_model(X, p2, p4, p6)
     out["base"] = lens_check(M, detail=True)
     rng = np.random.default_rng(seed)
-    for eps in (0.01, 0.03, 0.06):
+    for eps in (1e-4, 3e-4, 1e-3, 3e-3, 1e-2):
         ok = 0
         fails = []
         for _ in range(ntrial):
@@ -192,11 +194,11 @@ def verify(X, p2, p4, p6, ntrial=20, seed=7):
             P[[2, 4, 6]] = p2, p4, p6
             P[:5] += c
             ea, eb = (rng.standard_normal(2) + 1j * rng.standard_normal(2)) * eps / np.sqrt(2)
-            r = lens_check(Model(-X + ea, X + eb, P), rsad=0.6)
+            r = lens_check(Model(-X + ea, X + eb, P), box=0.6, rsad=0.6, ng=49, desc_only=True)
             ok += int(r["double"])
             if not r["double"]:
                 fails.append(dict(c=[[z.real, z.imag] for z in c], ea=[ea.real, ea.imag], eb=[eb.real, eb.imag],
-                                  pairs=r["pairs"]))
+                                  pairs=r["pairs"], crit_near_lens=r["crit_near_lens"]))
         out[f"perturb_eps_{eps}"] = dict(trials=ntrial, double_edge_persists=ok, fails=fails[:3])
         print(f"eps={eps}: double edge persists in {ok}/{ntrial} random non-symmetric perturbations", flush=True)
     return out

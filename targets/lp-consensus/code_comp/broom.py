@@ -3,7 +3,7 @@ Profile: ceil(rho n) bristles at 1, hub at hub0, everything else 0.  rho is chos
 M_{p1}(rho) < eps < M_{p2}(rho), where M_p(rho) = 1/(1 + ((1-rho)/rho)^{1/(p-1)}) is the p-mean of
 a rho-fraction of ones (the hub's 'lock' value).
 
-Usage: python3 broom.py SET n1,n2,.. R1,R2,.. [hub0|rho] [lexp]
+Usage: python3 broom.py SET n1,n2,.. R1,R2,.. [hub0|rho] [lexp] [tag-suffix]
 p1 and p2 runs share seeds; ratio SE = paired ratio-estimator SE.
 """
 import json
@@ -47,7 +47,7 @@ def main():
     if len(sys.argv) > 4:
         hub0 = rho if sys.argv[4] == "rho" else float(sys.argv[4])
     lexp = float(sys.argv[5]) if len(sys.argv) > 5 else 0.5
-    tag = f"{name}_hub{hub0:g}_L{lexp:g}"
+    tag = f"{name}_hub{hub0:g}_L{lexp:g}" + (sys.argv[6] if len(sys.argv) > 6 else "")
     print(f"== broom {tag}: p1={p1} p2={p2} eps={eps} rho={rho} lock p1={lock(p1, rho):.4f} lock p2={lock(p2, rho):.4f}", flush=True)
     rows = []
     for n, R in zip(ns, Rs):

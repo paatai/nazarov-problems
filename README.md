@@ -238,7 +238,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N214 | Uniqueness of global solutions (one force, one solution) in weak disorder | Hurth–Khanin–Lameda–Nazarov (2021) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N214-uniqueness-of-global-solutions-one-force-one-sol/problem.pdf) |
 | N215 | Factorization formula in the fully continuous setting | Hurth–Khanin–Lameda–Nazarov (2021) | STILL OPEN | No progress yet. | [PDF](problems/N215-factorization-formula-in-the-fully-continuous-se/problem.pdf) |
 | N216 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | Hurth–Khanin–Lameda–Nazarov (2021) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N216-tails-of-ln-z-and-growth-of-the-moments-of-z/problem.pdf) |
-| N217 | Monotonicity in p of the ε-consensus time (absolute constant) | Amir–Nazarov–Peres (2025) | STILL OPEN | No progress yet. | [PDF](problems/N217-monotonicity-in-p-of-the-consensus-time-absolute/problem.pdf) |
+| N217 | Monotonicity in p of the ε-consensus time (absolute constant) | Amir–Nazarov–Peres (2025) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | [PDF](problems/N217-monotonicity-in-p-of-the-consensus-time-absolute/problem.pdf) |
 | N218 | Convergence time to the p-harmonic extension with boundary | Amir–Nazarov–Peres (2025) | PARTIALLY SOLVED | No progress yet. | [PDF](problems/N218-convergence-time-to-the-p-harmonic-extension-wit/problem.pdf) |
 
 ### Problems from Nazarov's own problem page

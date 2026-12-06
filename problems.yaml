@@ -2904,7 +2904,7 @@ problems:
   year: 2025
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: verified (passed hostile audit and blind reconstruction)
   openness_file: catalog/openness/G_prob_comb.md
   target: lp-consensus
 - id: N218

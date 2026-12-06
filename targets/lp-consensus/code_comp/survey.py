@@ -61,10 +61,13 @@ def instances(rng):
             "1 leaf=1": ones_at(n, [2])})
     for (Lp, M) in ((10, 50), (30, 100), (100, 100)):
         n, e = L.broom(Lp, M)
-        add("broom", f"L={Lp},M={M}", n, e, lambda ip, ix, n, Lp=Lp: {
+        add("broom", f"L={Lp},M={M}", n, e, lambda ip, ix, n, Lp=Lp, M=M: {
             "tip=1": ones_at(n, [0]),
             "hub=1": ones_at(n, [Lp - 1]),
-            "bristles=1": ones_at(n, range(Lp, n))})
+            "bristles=1": ones_at(n, range(Lp, n)),
+            "7% bristles=1": ones_at(n, range(Lp, Lp + round(0.07 * M))),
+            "22% bristles=1": ones_at(n, range(Lp, Lp + round(0.22 * M))),
+            "30% bristles=1": ones_at(n, range(Lp, Lp + round(0.30 * M)))})
     for (a, b) in ((2, 50), (5, 50), (10, 100), (30, 30)):
         n, e = L.complete_bipartite(a, b)
         add("K_{a,b}", f"a={a},b={b}", n, e, lambda ip, ix, n, a=a: {
@@ -130,15 +133,32 @@ def main():
     filt = sys.argv[3] if len(sys.argv) > 3 else ""
     rng = np.random.default_rng(20261206)
     inst = [x for x in instances(rng) if filt in x[0]]
+    # step budget per cell: a 4-run pilot capped at TPILOT steps per run; cells whose pilot hits the cap
+    # are reported as censored (lower bound); otherwise R is reduced so that R*(E tau_p1 + E tau_p2) <= BUDGET
+    TPILOT = np.int64(200_000_000)
+    BUDGET = 3e9
     tmax = np.int64(1_000_000_000)
     for name in sets:
         p1, p2, eps = SETS[name][:3]
         rows = []
+        cens = []
         t00 = time.time()
         for j, (fam, par, pname, ip, ix, f0) in enumerate(inst):
             n = f0.size
-            seeds = np.arange(8_000_000_000 + 100_000 * j, 8_000_000_000 + 100_000 * j + R, dtype=np.int64)
+            base = 8_000_000_000 + 100_000 * j
             t0 = time.time()
+            pil = np.arange(base, base + 4, dtype=np.int64)
+            q1 = L.run_many(ip, ix, f0, p1, eps, TPILOT, pil)
+            q2 = L.run_many(ip, ix, f0, p2, eps, TPILOT, pil)
+            if np.any(q1 < 0) or np.any(q2 < 0):
+                c = dict(family=fam, par=par, profile=pname, n=n, censored_p1=int(np.sum(q1 < 0)),
+                         censored_p2=int(np.sum(q2 < 0)), cap=int(TPILOT),
+                         pilot_p1=q1.tolist(), pilot_p2=q2.tolist())
+                cens.append(c)
+                print(f"{fam:14s} {par:14s} {pname:20s} n={n:5d}  CENSORED pilot (cap {TPILOT:.0e}): p1 {q1.tolist()}  p2 {q2.tolist()}", flush=True)
+                continue
+            RR = int(min(R, max(10, BUDGET / max(1.0, q1.mean() + q2.mean()))))
+            seeds = np.arange(base, base + RR, dtype=np.int64)
             t1 = L.run_many(ip, ix, f0, p1, eps, tmax, seeds)
             t2 = L.run_many(ip, ix, f0, p2, eps, tmax, seeds)
             if np.any(t1 < 0) or np.any(t2 < 0):
@@ -147,7 +167,7 @@ def main():
             m1, s1 = L.summary(t1)
             m2, s2 = L.summary(t2)
             r, rs = paired_ratio(t2, t1) if m1 > 0 else (float("nan"), float("nan"))
-            rows.append(dict(family=fam, par=par, profile=pname, n=n, R=R, Etau_p1=m1, se1=s1, Etau_p2=m2, se2=s2,
+            rows.append(dict(family=fam, par=par, profile=pname, n=n, R=RR, Etau_p1=m1, se1=s1, Etau_p2=m2, se2=s2,
                              ratio=r, ratio_se=rs, secs=time.time() - t0))
             print(f"{fam:14s} {par:14s} {pname:20s} n={n:5d}  E1={m1:11.1f}+-{s1:8.1f}  E2={m2:11.1f}+-{s2:8.1f}  "
                   f"ratio={r:7.3f}+-{rs:.3f}  [{time.time()-t0:.0f}s]", flush=True)
@@ -162,7 +182,7 @@ def main():
             print(f"   {1/x['ratio']:7.3f}  {x['family']} {x['par']} {x['profile']} n={x['n']}")
         print(f"== {name} done in {time.time()-t00:.0f}s", flush=True)
         with open(f"results/survey_{name}{'_' + filt.replace(' ', '_') if filt else ''}.json", "w") as fh:
-            json.dump(dict(set=name, p1=p1, p2=p2, eps=eps, R=R, rows=rows), fh, indent=1)
+            json.dump(dict(set=name, p1=p1, p2=p2, eps=eps, R=R, rows=rows, censored=cens), fh, indent=1)
     print("DONE", flush=True)
 
 
