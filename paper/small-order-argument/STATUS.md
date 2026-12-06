@@ -4,9 +4,11 @@
   functions of finite order", Mat. Fiz. Anal. Geom. 11 (2004), 492–506, arXiv:math/0410341, §1 right after Theorem 1.1 (p. 2 of
   arXiv v1; `data/src/P031/main.tex`, lines 79–94): "Plausibly, the statement of Theorem 1.1 can be complemented by κ(ρ) → 1 as ρ → 0".
   **Answered affirmatively, with a linear rate: κ*(ρ) ≥ 1 − 86ρ.** The true order of 1 − κ*(ρ) remains open (Problem 1.5).
-- Paper: `main.tex` / `main.pdf`, **12 pp.**, "On the coarse equidistribution of the argument of entire functions of small order",
-  author line "Curated by Paata Ivanisvili" (PDF Author set to the same, Creator and Producer empty). Three pdflatex passes: no
-  warnings, no undefined references, no overfull boxes. Auxiliary files removed with `latexmk -c`.
+- Paper: `main.tex` / `main.pdf`, **13 pp.** (12 pp. before the revision), "On the coarse equidistribution of the argument of
+  entire functions of small order", author line "Curated by Paata Ivanisvili" (PDF Author set to the same, Creator and Producer
+  empty). Three pdflatex passes: no warnings, no undefined references, no overfull boxes. Auxiliary files removed with
+  `latexmk -c`.
+- Revised after both paper audits; every change, with what each auditor asked, is listed in `REVISIONS.md`.
 
 ## Contents and status of the results
 | Item | Statement | Status |
@@ -15,13 +17,14 @@
 | Cor. 1.2 | κ*(ρ) ≥ 1 − C_Aρ > 1 − 86ρ, so κ*(ρ) → 1 as ρ → 0 | verified |
 | Cor. 1.3 | order zero: (1 − ε)α/2π ≤ A(r,S,f) ≤ α/2π + ε for all sectors; multiplicative, strengthens NS04 Thm. 1.2 | verified |
 | Cor. 1.4 | NS04 Thm. 1.1 holds with κ(ρ) = 1 − 86ρ for ρ < 1/86 | verified |
-| Lemmas 2.1–2.3 | genus-0 factorization with Jensen applied to g = f/z^m, i.e. to n − m; smoothed counting function H, φ = log H(e^u); measurability of {arg f ∈ Ω} and Borel measurability of s ↦ X(s) | verified; audit fixes F2, F4 applied |
+| Lemmas 2.1–2.3 | genus-0 factorization with Jensen applied to g = f/z^m, i.e. to n − m; smoothed counting function H, φ = log H(e^u), with (H3) stated as the identity H(t) = m + Σ_k min{1, t/\|a_k\|}; measurability of {arg f ∈ Ω} and Borel measurability of s ↦ X(s) | verified; audit fixes F2, F4 applied; (H3) identity and one-line proof added in the revision (paper audit 1 O7) |
 | Lemma 3.1 | counting with bounded variation (Koksma type), parts (a)–(c), full proof | verified |
 | Lemma 3.2 | per-circle lemma, δ = μ/η + 2μ/(1−η−β) + 12ημ/(1−η−β)² + V₀/λ², full proof in six steps | verified; fixes F1 (full-circle case), F5 (V₀/λ²), F6 (variation of the far series) applied |
+| Prop. 3.4 | sharpness of the order μ on one circle: m zeros at 0 and M aligned zeros at (1−d)e^{iθ_j} give liminf_{d→0}(1 − X(1)) ≥ μ/(2+μ) | new in the revision (paper audit 1 R4/O10, paper audit 2 R2); full proof; awaiting confirmation by both auditors |
 | Lemma 4.1, §4.3 | good circles; averaging over log r with weight 2e^{−2u} | verified |
 | Thm. B (§5) | 1 − κ*(ρ) ≥ c₀(ρ) > 0 for every ρ ∈ (0,1), and ≥ exp(−3.85/ρ − 3.5) for 0 < ρ ≤ 1/2 (Fryntov-type function tested on the complement of a thin sector) | verified; κ* < 1 credited as implicit in NS04 (§1.4, Remark 5.3(ii)); only the explicit bound is claimed new, as elementary |
-| Remark 5.3 | openings ≤ π; NS04's example for ρ > 1/2; T = e^{1/ρ} nearly optimal (limit constant 3.8387…) | — |
-| §6 | numerics, Table 1 | evidence only |
+| Remark 5.3 | openings ≤ π; NS04's example for ρ > 1/2; T = e^{1/ρ} nearly optimizes the bound of this argument (limit constant 3.8387…); for T = 10, ρ = 1/2 the flat discs are much larger than the discs D_k of the proof | — |
+| §6 | numerics, Table 1, from exact bin masses of the piecewise linear interpolant (regular configurations: deficiency < 10⁻⁴) | evidence only |
 | §7 | the rate between e^{−3.85/ρ−3.5} and 86ρ; ρ² heuristic labelled "Nothing in this section is proved"; two missing lemmas | heuristic, no claim; the reconstruction's constant 43 is not claimed |
 
 Audit items of `audit_hostile.md`: F1 Lemma 3.2 Step 6; F2 Lemma 2.3; F3 abstract, Thm. A and (4.1); F4 Lemma 2.1; F5 Lemma 3.2 and
@@ -40,13 +43,18 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   (smallest margin 0.3175); numerical c₀(ρ) for Remark 5.3(iii).
 - `thmB_check.py` → `thmB_check.txt`: max of log|P| on ∂D_k against the bound in the proof of Lemma 5.2 for (T, ρ) = (10, 0.5),
   (10, 0.3), (6, 0.8), (e⁴, 0.25), k ≤ 6; all pass; truncation tail ≤ 2.83e−27.
-- `percircle.py` → `percircle.txt`: observed deficiency against δ of Lemma 3.2 (K = 9, η = 0.14) for regular, equispaced and
-  cluster configurations; 0 violations.
-- `aligned.py` → `aligned.txt`: aligned zeros just inside the circle; deficiency ≈ μ/2 (sharpness of the order μ on one circle).
-- `cage.py` → `cage.txt`: the "cage" of zeros of §7 (oscillation of arg f down to 4e−12).
+- `percircle.py` → `percircle.txt`: observed deficiency δ_obs, from the exact masses of B bins under the piecewise linear
+  interpolant of the branch, against δ of Lemma 3.2 (K = 9, η = 0.14) for regular, equispaced and cluster configurations;
+  values for (J, B), (2J, B) and (2J, 4096); doubling J changes δ_obs by ≤ 3.0e−7; 0 violations. Regular: 1.6e−7 to 5.6e−5.
+- `aligned.py` → `aligned.txt`: the polynomials f_d of Proposition 3.4 (L = 5), same estimator; for d = 1e−4 the deficiency is
+  within 0.004 of μ/(2+μ); doubling J changes δ_obs by ≤ 1.0e−7.
+- `flat_discs.py` → `flat_discs.txt`: for T = 10, ρ = 1/2, the largest relative radii of discs around T^k with
+  |P| < sin(π/128): 0.4320, 0.3873, 0.3603 for k = 3, 4, 5, against e^{−Γ} = 0.0606 (Remark 5.3(iii)).
+- `cage.py` → `cage.txt`: the "cage" of zeros of §7 (oscillation of arg f 4e−8 for (4000, 0.1), at rounding level for
+  (16000, 0.05)).
 
 ## Status
-**awaiting two independent paper audits.**
+**revisions applied, awaiting confirmation by both auditors.**
 
 ## Audits
 - 2026-12-06 13:18 PT: paper audit 1 (bc-233517cb…) and paper audit 2 (bc-c4e079c9…) launched.
@@ -55,3 +63,8 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   'cannot be improved' rests on numerics — reword or prove. Optional C_A ≈ 67.4 via (H3) NOT adopted (unverified). To be applied with audit 2's list.
 - 2026-12-06 14:10 PT: paper audit 2: PASS WITH MINOR REVISIONS (R1: Table 1 regular/cluster deficiencies are histogram noise — recompute with exact
   bin masses; R2: prove or label as numerical the sharpness claim of Remark 3.3(iii)). Writer resumed with both lists.
+- 2026-12-06 14:40 PT: revisions applied (`REVISIONS.md`). All required changes of both audits: 'non-constant' in the abstract; §1.3 corrected
+  (and it now says that only logarithms are averaged, which is what Lemma 4.1 and §4.3 do); sharpness on one circle proved as the new Proposition 3.4
+  (liminf (1 − X(1)) ≥ μ/(2+μ)); Table 1, §6 and §7 recomputed with exact bin masses (regular deficiencies < 1e−4, "more than 9000 times smaller than
+  μ"). Optional items adopted except audit 1 O1 (C_A ≈ 67.4; C_A ≈ 85.19 and κ* ≥ 1 − 86ρ kept, as instructed) and O9; audit 2 O6 only in part
+  (flat-disc radii recomputed, area fractions not used). New references [MR], [ZK]. 13 pp.; clean log. Awaiting confirmation by both auditors.
