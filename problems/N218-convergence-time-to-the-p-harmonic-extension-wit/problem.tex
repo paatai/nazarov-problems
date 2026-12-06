@@ -92,10 +92,14 @@ with no factor $\log n$ and uniformly in $B$. Moreover $\mathrm{Tr}(\mathcal G)\
 while (2) gives $\E[\tau^*_p(\epsilon)]\le2n^3\lceil\log_2(1/\epsilon)\rceil$ on this graph. Hence, for $p\ge3$ (where $\beta_p=3$), the conjectured bound $C_pn^{\beta_p}\log\frac1\epsilon$ cannot be improved, either in $n$ or in $\epsilon$. The lower bounds known before for $p\ge2$ hold at a fixed $\epsilon$.
 \item[(4)] (Interior-only bounds for $p\ge2$.) For every $p\ge2$ there are $C_p,C_p'$ such that for every graph, every $f_0$ and every $\epsilon\in(0,\frac12]$,
 \[
-\E[\tau^*_p(\epsilon)]\le2nH_n+C_pn^3D^{\theta_p}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon,\qquad\theta_p=\max\Big\{\frac{3-p}{p-1},0\Big\},\quad H_n=\sum_{j=1}^n\frac1j,
+\E[\tau^*_p(\epsilon)]\le2nH_n+C_pn^3D^{\theta_p}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon,
 \]
-uniformly in $B$ and in the boundary data. This is the conjecture up to replacing $\log\frac1\epsilon$ by $\log\frac{2n}\epsilon$, with $n$ the number of interior vertices only (a bound that \cite{GPZ} do not claim). For constant boundary data, $\E[\tau^*_p(\epsilon)]\le nH_n+C_pn^3D^{\theta_p}(1+\log D+\log\frac1\epsilon)$; if $D\le D_0$ this is at most $C_{p,D_0}n^3\log\frac2\epsilon$, which is of the conjectured form.
-\item[(5)] (Reduction to a single scale.) For every $p\in(1,\infty)$ and $\epsilon\in(0,1)$, $\E[\tau^*_p(\epsilon)]\le\sum_{k=0}^{\lceil\log_2(1/\epsilon)\rceil-1}\bigl(S^+(2^{-k})+S^-(2^{-k})\bigr)$, where $S^\pm(\delta)$ is the expected time for the dynamics started from $h_p\pm\delta\mathbf 1_V$ (same boundary data) to reach $\|f_t-h_p\|_\infty\le\delta/2$. Hence the conjecture for a given $p>2$ would follow from a bound $S^\pm(\delta)\le C_pn^{\beta_p}$ uniform in the graph, the boundary data and $\delta\in(0,1]$; whether such a bound holds is open.
+where $\theta_p=\max\{\frac{3-p}{p-1},0\}$ and $H_n=\sum_{j=1}^n\frac1j$, uniformly in $B$ and in the boundary data. This is the conjecture up to replacing $\log\frac1\epsilon$ by $\log\frac{2n}\epsilon$, with $n$ the number of interior vertices only (a bound that \cite{GPZ} do not claim). For constant boundary data, $\E[\tau^*_p(\epsilon)]\le nH_n+C_pn^3D^{\theta_p}(1+\log D+\log\frac1\epsilon)$; if $D\le D_0$ this is at most $C_{p,D_0}n^3\log\frac2\epsilon$, which is of the conjectured form.
+\item[(5)] (Reduction to a single scale.) For every $p\in(1,\infty)$ and $\epsilon\in(0,1)$,
+\[
+\E[\tau^*_p(\epsilon)]\le\sum_{k=0}^{\lceil\log_2(1/\epsilon)\rceil-1}\bigl(S^+(2^{-k})+S^-(2^{-k})\bigr),
+\]
+where $S^\pm(\delta)$ is the expected time for the dynamics started from $h_p\pm\delta\mathbf 1_V$ (same boundary data) to reach $\|f_t-h_p\|_\infty\le\delta/2$. Hence the conjecture for a given $p>2$ would follow from a bound $S^\pm(\delta)\le C_pn^{\beta_p}$ uniform in the graph, the boundary data and $\delta\in(0,1]$; whether such a bound holds is open.
 \end{itemize}
 \emph{Open:} the conjecture for every $p>2$ on general graphs; joint lower bounds of order $n^{\beta_p}\log\frac1\epsilon$ for $2<p<3$ and $n^4\log\frac1\epsilon$ at $p=2$; whether the factor $\log D$ is needed for constant data; bounds in terms of $n$ alone for $1<p<2$.
 \end{quote}

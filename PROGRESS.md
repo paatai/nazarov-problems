@@ -129,3 +129,4 @@
 - 2026-12-06 05:54 PT — energy-chain paper finalized for audit (23 pp.; literature credits added: BFM 2010 for the contraction and ratio-1/2 identity, CFP for ratio 1, Kamke condition; Section 6 integral); two independent paper audits launched.
 - 2026-12-06 05:58 PT — gef-normality paper: revisions from both audits and the blind check applied (18 pp.); both auditors re-reviewing.
 - 2026-12-06 06:00 PT — lpp-weights (P121-Q2) constructor timed out without output; relaunched (note first, incremental saves, time-boxed).
+- 2026-12-06 06:01 PT — basin-tails (P037-Q4) constructor timed out without output; relaunched (lower bound first, time-boxed, incremental saves). maximal-lower-bound: audit 1 re-review PASS.
