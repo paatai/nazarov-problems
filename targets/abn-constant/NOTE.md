@@ -1,0 +1,30 @@
+# Target abn-constant — the exponent in the Amrein–Berthier–Nazarov uncertainty inequality (P005-Q1)
+
+Status: corrected question STILL OPEN; literal conjecture refuted by our observation (catalog/openness/E1_uncertainty.md).
+Attack launched 2026-12-05 22:25 PT. Claim tags: [proved], [conditional on X], [numerical], [failed].
+
+## 1. Source (verbatim)
+F. L. Nazarov, *Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle
+type*, Algebra i Analiz 5 (1993), no. 4, 3–66 (St. Petersburg Math. J. 5 (1994) 663–717); draft `data/pdf/arch_paper.tex`
+(lines ~2064–2078), Chapter 2, §2.2, remark after the proof of Theorem 2.2:
+
+> Of course, the constant factor in the exponent is estimated very roughly. Analyzing the proof thoroughly one may observe that our
+> method provides a possibility to estimate the constants $C$ and $C'$ from above by $A_\delta e^{(w+\delta)\mu(E)\mu(\Sigma)}$, [...]
+> $w:=\inf_{\alpha\in(0,1)}\bigl(\frac2\alpha\log\frac{16e}\pi\frac1{1-\alpha}\bigr)<10.6$, which is nevertheless very far from the conjectured
+> inequality $C\le A_\delta e^{(\frac\pi2+\delta)\mu(E)\mu(\Sigma)}$ (the latter cannot be essentially improved, which can be shown by the
+> example $f=e^{-\pi x^2}$, $E=\Sigma=[-a,a]$, $a\to+\infty$).
+
+Definitions: $\hat f(\lambda)=\int f(x)e^{-2\pi i\lambda x}dx$; $C=C(E,\Sigma)$ is the best constant in
+$\|f\|_2^2\le C\bigl(\int_{\mathbb R\setminus E}|f|^2+\int_{\mathbb R\setminus\Sigma}|\hat f|^2\bigr)$; $C'$ the best constant in
+$\int_\Sigma|\hat f|^2\le C'\int_{\mathbb R\setminus\Sigma}|\hat f|^2$ for $\operatorname{supp}f\subset E$.
+
+## 2. Observation to be proved rigorously
+For $E=[-a,a]$, $\Sigma=[-b,b]$: $C=1/(1-\|P_EP_\Sigma\|)=1/(1-\sqrt{\lambda_0(c)})$ with Slepian's $c=2\pi ab=\frac\pi2|E||\Sigma|$, and
+$1-\lambda_0(c)\sim4\sqrt\pi\,c^{1/2}e^{-2c}$ (Fuchs 1964; Slepian 1965), so $C\sim e^{\pi|E||\Sigma|}/(\pi\sqrt{2|E||\Sigma|})$: the exponent
+constant is $\pi$, not $\pi/2$; the conjectured inequality is false. Same for $C'$ (check: $C'=\lambda_0/(1-\lambda_0)$).
+
+## 3. Claims ledger
+- AB1 [to prove] Rigorous refutation: for every $\eta<\pi$ there are intervals with $C(E,\Sigma)\ge e^{\eta|E||\Sigma|}$ (use a rigorous,
+  non-asymptotic lower bound for $\lambda_0(c)$, e.g. Bonami–Jaming–Karoui 2021, or an explicit test function and an explicit estimate).
+- AB2 [to check] Novelty: is this observation in the literature (Jaming 2007; Bonami–Jaming–Karoui; surveys on Nazarov's UP)?
+- AB3 [open, stretch] Corrected conjecture $C\le A_\delta e^{(\pi+\delta)|E||\Sigma|}$; any improvement of $w\approx10.59$ for general sets.

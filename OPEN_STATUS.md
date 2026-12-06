@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 95, PARTIALLY SOLVED: 33, UNCLEAR: 29, SOLVED: 28 (total 185).
+Counts: STILL OPEN: 96, PARTIALLY SOLVED: 33, UNCLEAR: 29, SOLVED: 27 (total 185).
 
 ## Summary
 
@@ -14,6 +14,7 @@ Counts: STILL OPEN: 95, PARTIALLY SOLVED: 33, UNCLEAR: 29, SOLVED: 28 (total 185
 | P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN |
 | P004-Q5 | Sharp constant in Turán's lemma | STILL OPEN |
 | P004-Q6 | / P005-Q6: One-sided uncertainty principle for decay in distribution | STILL OPEN |
+| P005-Q1 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | STILL OPEN |
 | P005-Q3 | Quantitative Zygmund theorem for a union of two Zygmund spectra | STILL OPEN |
 | P005-Q4 | Optimal exponent β* in the quantitative Zygmund theorem | STILL OPEN |
 | P005-Q5 | Semi-one-sided uniqueness without the logarithmic factor | STILL OPEN |
@@ -169,7 +170,6 @@ Counts: STILL OPEN: 95, PARTIALLY SOLVED: 33, UNCLEAR: 29, SOLVED: 28 (total 185
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR |
 | P004-Q2 | Level sets of Cauchy integrals of measures: projections and capacity | SOLVED |
-| P005-Q1 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | SOLVED |
 | P016-Q1 | Busemann–Petty problem in ℝ^4 | SOLVED |
 | P025-Q1 | Milman's question on ψ₂-directions | SOLVED |
 | P027-Q1 | (1.3) without unconditionality | SOLVED |
@@ -381,7 +381,7 @@ Counts: STILL OPEN: 95, PARTIALLY SOLVED: 33, UNCLEAR: 29, SOLVED: 28 (total 185
 
 ### P005-Q1: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)
 - Statement: Is C(E, Σ) ≤ A_δ e^{(π/2+δ)|E||Σ|} for all E, Σ ⊂ ℝ of finite measure? Here C(E, Σ) is the best constant in ‖f‖²_2 ≤ C(∫_{ℝ∖E}|f|² + ∫_{ℝ∖Σ}|f̂|²) and f̂(λ) = ∫ f(x)e^{−2πiλx}dx.
-- Status: SOLVED (negatively, in the literal form): π/2 is false already for two intervals. The corrected question, whether π (the value for intervals) is the worst case, is STILL OPEN.
+- Status: STILL OPEN in the corrected form (is the exponent π — the value for intervals — the worst case?). The literal π/2 conjecture is refuted by combining classical prolate-spheroidal asymptotics (Fuchs 1964, Slepian 1965) with the two-projection formula; this refutation is our own observation (not found in the literature) and is treated as project progress in targets/abn-constant (audit pending).
 - Evidence:
   - For two orthogonal projections P_E and P_Σ, the best constant is C = 1/(1 − ‖P_ΣP_E‖) = 1/(1 − √λ_0), where λ_0 is the top eigenvalue of the time–frequency limiting operator (standard two-projection fact).
   - For E = [−a, a] and Σ = [−b, b], λ_0 = λ_0(c) with c = 2πab = (π/2)|E||Σ|, and 1 − λ_0(c) ~ 4√π c^{1/2}e^{−2c}. Sources: W. H. J. Fuchs, J. Math. Anal. Appl. 9 (1964) 317–330, DOI 10.1016/0022-247X(64)90017-4; D. Slepian, J. Math. and Phys. 44 (1965) 99–140, DOI 10.1002/sapm196544199; non-asymptotic bounds in A. Bonami, P. Jaming and A. Karoui, J. Math. Phys. 62 (2021) 033511, DOI 10.1063/1.5140496.
