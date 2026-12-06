@@ -32,4 +32,21 @@ Hostile audit VALID WITH FIXES (applied) + blind reconstruction VALID ⇒ **veri
 2026-12-06 00:45 PT. Scope: a partial result towards NSV Question 12.3 (rigorous E S(a_0) = 8/3 counted with multiplicity, Palm E deg = 8,
 no saddle connections a.s.); the question for N_z itself is Theorem B.
 
-## Theorem B (constructor_B.md) — pending
+## Theorem B (constructor_B.md)
+Statement: (i) robust double edge near g_D(z) = (z² − 41/20)e^{z⁴/5}; (ii) robust bridge (skeleton loop) near g_B(z) = z e^z; (iii) support
+lemma for the GEF; (iv) N ≤ S (strict at a double edge), M ≤ deg (M ≤ deg − 1 at a bridge on the a.s. event) ⇒ E N_0 < 8/3 and Palm
+E M < 8 (given Theorem A).
+
+### Hostile audit
+- Agent: fresh subagent, 2026-12-06 01:42 PT. File: `audit_hostile_B.md` (own code in `scratch_audit_B/`).
+- (i) VALID, (ii) VALID: Props D and B re-certified from scratch in two interval libraries (python-flint arb and mpmath.iv) with exact
+  wall normals and exact geometry; every condition holds for every f in the 1e-7 ball; D still passes at ε = 3e-4, B at 1e-3; negative
+  controls fail as they should; constructor's scripts pass on rerun. (iii) VALID.
+- (iv) and the deduction: VALID WITH FIXES — F1: measurability of N_0 and M was assumed; it follows from Theorem A's Lemma 6.2 by writing
+  N and M as counts over saddle–zero and saddle–maximum incidences. Caveat: deg ≥ 3 and M ≤ deg − 1 at the bridge hold on the a.s. event
+  (generic f), not for every f in the ball (g_B itself has deg 2) — state accordingly. Three floating-point shortcuts in the constructor's
+  scripts do not block the result (independent certification done).
+- Overall verdict: **VALID WITH FIXES**.
+
+### Blind reconstruction (level 1)
+- Pending (`blind_reconstruction_B.md`).

@@ -673,3 +673,11 @@ python3 verify_B.py            # regenerates W1, W2 (design_B.walls) and re-cert
 7. The radius guard in `Model.f012`.
 
 An independent re-implementation with `mpmath.iv` of the predicates in (D1)–(D5) and (B1)–(B4) is the most effective audit.
+
+
+## Post-audit fixes (coordinator, 2026-12-06 02:45 PT; from audit_hostile_B.md, verdict VALID WITH FIXES)
+- F1: measurability of N_0 and M follows from Theorem A's Lemma 6.2 (constructor_A.md, with its post-audit fix F3): N and M are
+  measurable functions of the (measurable) saddle–zero and saddle–maximum incidence point processes.
+- Caveat made explicit: at the bridge configuration, deg(m) ≥ 3 and M(m) ≤ deg(m) − 1 hold for every f in the certified ball that lies
+  in the almost-sure event of Theorem A / NSV (generic f); the unperturbed g_B itself has deg 2. The positive-probability conclusion only
+  uses the ball intersected with the full-measure event, so the deduction is unaffected.

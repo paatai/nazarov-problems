@@ -1,4 +1,4 @@
-"""Exact + ball-arithmetic verification of the one-variable inequality P >= 0 of the alternative proof
+"""Exact + ball-arithmetic verification of the one-variable inequality P >= 0 of the alternative argument
 (Remark 8.3 of the paper).
 
 For x = 1+p in [x1, 1/2], x1 = 2k/(1-2k), with eta = 1/2 - k/x, the certificate
@@ -8,9 +8,10 @@ k = kappa = unique positive root of S.  Steps:
  1. disc_x(P) = c * k^8 * S(k)  (exact, sympy);
  2. degree-1 subresultant s11(k) x + s10(k) of (P, P_x) over Z[k]; at k=kappa
     s11 != 0 so gcd(P,P_x) = x - x0 with x0 = -s10/s11 (exact in Q(kappa));
- 3. kappa enclosed by exact rational bisection of S (Descartes: one positive
-    root); Q = P/(x-x0)^2 by synthetic division in ball arithmetic (arb);
-    Q > 0 on [x1, 1/2] by subdivision.
+ 3. kappa enclosed by exact rational bisection of S (by a Sturm count S has
+    exactly one positive root, so a positive interval on which S changes sign
+    encloses kappa); Q = P/(x-x0)^2 by synthetic division in ball arithmetic
+    (arb); Q > 0 on [x1, 1/2] by subdivision.
 """
 import sympy as sp
 from flint import arb, ctx, fmpq
@@ -25,8 +26,8 @@ print("disc_x(P) =", sp.factor(sp.discriminant(P, x)))
 print("S irreducible over Q:", sp.Poly(S, k).is_irreducible)
 
 Sp = sp.Poly(S, k)
-signs = [c > 0 for c in Sp.all_coeffs() if c != 0]
-print("Descartes sign changes of S(k):", sum(a != b for a, b in zip(signs, signs[1:])))
+assert Sp.count_roots(0, None) == 1
+print("positive roots of S (Sturm count):", Sp.count_roots(0, None))
 lo, hi = sp.Rational(9028658295807, 10**14), sp.Rational(9028658295808, 10**14)
 assert Sp.eval(lo) < 0 < Sp.eval(hi)
 for _ in range(200):

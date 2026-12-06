@@ -1,4 +1,4 @@
-"""Symbolic verification of the algebraic identities of the alternative proof (Remark 8.3 of the paper).
+"""Symbolic verification of the algebraic identities of the alternative argument (Remark 8.3 of the paper).
 
 Generators of the cone C of nonnegative concave nondecreasing functions on
 [-1,0]:  1  and  h_s(t) = 1 + min(t,s), s in (-1,0].

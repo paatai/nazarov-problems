@@ -1,7 +1,7 @@
 """Computer-assisted part (Steps 2 and 3) of the proof of Lemma 5.2:  J(s,t,c) <= kappa on
 F = {s >= 0, 0 <= t <= 1, c >= 0, s(1-t) + c <= 1}, with equality only at (s*,t*,0).
 Exact arithmetic only: SymPy for the algebra, fractions.Fraction for all range bounds.
-Usage: python3 certificate.py      (about one second)
+Usage: python3 certificate.py      (a few seconds)
 """
 from fractions import Fraction as Fr
 from math import comb
@@ -22,6 +22,7 @@ assert sp.expand(a2 - (1 - t)**2*(t**2 + (2 - 12*k)*t + 3)) == 0
 assert sp.expand(a1 - 4*(t**3 - 1) + 12*k*(t**2 - 4*t + 1)) == 0
 assert sp.expand(be - (6*s - 4 - 4*s*t - 12*k*(1 + s*t))) == 0
 D = sp.expand(96*k*a2 - a1**2)                              # -(discriminant of alpha in s)
+assert sp.expand(D - (-144*k**2*(1 + t**2)**2 + 96*k*(t**5 - 3*t**4 + t**3 - t**2 + 2) - 16*(1 - t**3)**2)) == 0
 
 # Exact identities in Q(t*) = Q[T]/(p6):  J(s*,t*,0) = kappa,  D(t*) = D'(t*) = 0,  S(kappa) = 0.
 p6 = T**6 + 2*T**5 + 8*T**4 + 6*T**3 + 7*T**2 + 16*T - 4
@@ -66,22 +67,24 @@ def lower(P, box):
     for (n, a, b), v in d.items():
         x, y = v*KL**n, v*KH**n
         lo[a, b], hi[a, b] = lo.get((a, b), 0) + min(x, y), hi.get((a, b), 0) + max(x, y)
-    return lo.get((0, 0), 0) - sum(max(abs(lo[ab]), abs(hi[ab]))*rs**ab[0]*rt**ab[1]
-                                   for ab in lo if ab != (0, 0))
+    lb = lo.get((0, 0), 0) - sum(max(abs(lo[ab]), abs(hi[ab]))*rs**ab[0]*rt**ab[1]
+                                 for ab in lo if ab != (0, 0))
+    assert isinstance(lb, Fr)                                # no floating-point number has entered
+    return lb
 
 
 # Step 2 (face c = 0): alpha >= 0 for s >= 0, 0 <= t <= 1, with equality only at (s*, t*).
 cD, cD2, cb = coeffs(D), coeffs(sp.diff(D, t, 2)), coeffs(a1)
 tL, tR = Fr(212, 1000), Fr(234, 1000)
 assert tL < tlo and thi < tR
-assert all(lower(cD2, ((0, 0), (tL + (tR - tL)*i/64, tL + (tR - tL)*(i + 1)/64))) > 0 for i in range(64))
+assert all(lower(cD2, ((Fr(0), Fr(0)), (tL + (tR - tL)*i/64, tL + (tR - tL)*(i + 1)/64))) > 0 for i in range(64))
 st2 = {'b>0': 0, 'D>0': 0}
 
 
 def step2(t0, t1, depth=0):
-    if lower(cb, ((0, 0), (t0, t1))) > 0:
+    if lower(cb, ((Fr(0), Fr(0)), (t0, t1))) > 0:
         st2['b>0'] += 1
-    elif lower(cD, ((0, 0), (t0, t1))) > 0:
+    elif lower(cD, ((Fr(0), Fr(0)), (t0, t1))) > 0:
         st2['D>0'] += 1
     else:
         assert depth < 40, (t0, t1)

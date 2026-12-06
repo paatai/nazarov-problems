@@ -1,0 +1,5 @@
+unmodified certificate: passes
+mutation kappa - 1e-4: fails at the box [0.1767, 0.1767]
+mutation D - 1e-3    : fails at the box [0.2118, 0.2118]
+mutation beta - 1/20 : fails at the box [1.0253, 1.0253, 0.25, 0.25]
+range bounds: 841 calls of lower(), 132878 exact evaluations, no violation (value = bound in 2 cases)

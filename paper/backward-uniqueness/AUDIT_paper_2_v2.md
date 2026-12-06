@@ -195,3 +195,51 @@ I compiled a temporary copy with `cp -r` to `/tmp/audit2/build_v2`, cleaning the
   - Remark 7.5: "factor 6" can be sharpened to \(24/11\), using \(\eta=k\) at \(\phi=\frac\pi4\).
 - **O5. Lemma 5.4(b).** The margin in \(7.17\) is small: the printed decimals give \(7.1688\). It is correct. A reader might appreciate a note that the true constants are much smaller. For example, the sharp (P2) ratio is about \(0.23\gamma\), and the chord ratio for Theorem 5.5 is about \(0.13\gamma\).
 - **O6. Remark 5.8.** One could add "(the spectral theorem holds verbatim for real Hilbert spaces)", because §5 works over \(\mathbb R\).
+
+---
+
+## Re-review of revised version 2
+
+### Final verdict: **PASS**
+
+The revisions are wording, notation and clarity edits only. No statement, hypothesis, constant or proof step changed in substance, and no error was introduced.
+
+**Baseline.** I compared the current `main.tex` (sha256 prefix `f860fd2b3591e9cd`) with the version 2 I audited (sha256 prefix `59a2d6000c04c0ce`). The audited version is identical to the committed file and to my saved copy. The line diff has 28 changed lines; a word-level diff shows 73 edits. Each edit is one listed under "Version 2 — revisions after audit" in `REVISIONS.md`, and nothing else changed.
+
+### The changed passages
+
+- **Case (c).** In §1.2 the description now says "a bump of the same type, with a smoother profile and a smaller width, is sampled ... (Theorem 5.11)"; §1.3 says the same. This is accurate: \(\chi_4\in C^3\) while \(\chi_2\) is only \(C^{1,1}\), and \(\delta\approx4.18\cdot10^{-3}\gamma<\gamma/16\). It resolves my O1.
+- **[NZ, Remark 1.2].** Both statements now agree with the source and with each other.
+  - §1.1 says the authors state that the improvement works "with essentially no change in the arguments" and sketch it in a footnote. These are the remark's words, and the footnote exists.
+  - The text after Corollary 6.7 says only a sketch is given, so the corollary is stated under (1.2).
+  - Corollary 6.7 itself is unchanged. This resolves my O2.
+- **Other optional suggestions applied.**
+  - Theorem 1.3 now says the \(C^1\) assumption holds "after modification on a null set" (my O3).
+  - §1.4 now says "no **continuous** nonlinearity" (O4, first note).
+  - Remark 5.8 now notes that the spectral theorem holds in real Hilbert spaces (O6).
+  - After the proof of Theorem 5.5, a new sentence says the constants of Lemma 5.4 are not optimized and the best chord constant is about \(0.13\gamma\) (O5). This agrees with my computation: \(0.1324\gamma\) for \(\gamma=1\) and \(0.131\gamma\) for smaller \(\gamma\).
+- **Theorem 1.2, case (c).** It now gives \(t'=e^{-1}\delta^{-2}\), with \(\delta\) from (5.6). This is exactly the value \(t'=\lambda_0/\mu\) used in Theorem 5.11.
+- **Notation-only renames.**
+  - The unused macro `\cW` was deleted. Its removal is safe because it is not used anywhere, and the build succeeds.
+  - \(Q\to\mathcal E\) in Proposition 6.2.
+  - \(V\to\mathcal V\) for the form domain in Proposition 6.4, so it no longer clashes with the isometry \(V\) of Corollary 5.6.
+  - \(K\to K_\varphi\) in Lemma 5.9.
+  - In §6.3, \(B(t)\) is gone. The frequency is written directly as \(\langle(I-P)A^{-1/2}y,A^{-1/2}y\rangle/\|y\|^2\), which equals \(\mathcal D/\mathcal E\).
+  - Lemma 6.5 no longer introduces \(Q:=I-P\). I recomputed its rewritten identity: \(\mathcal D'=-\langle P'e,e\rangle+2\langle(I-P)e,e'\rangle=-\langle P'e,e\rangle-2\langle Ae',e'\rangle\), which is correct.
+  - A grep finds no leftover \(Q\) in Proposition 6.2 or Lemma 6.5, no bare \(V\) in Proposition 6.4, no bare \(K\) in Lemma 5.9, and no `\cW`.
+- **Clarifications of existing steps.** All three are correct.
+  - **Proposition 6.4.** \(d=y-y_a\) lives on \([a,\infty)\) and does not depend on \(a_1\), and \(\|d(t)\|\le\|d(a_1)\|\) for \(a<a_1\le t\le b\). Letting \(a_1\downarrow a\) through \((a,t]\) gives \(d=0\) on \((a,b]\).
+  - **Remark 7.6.** A segment not containing \(0\) stays at positive distance from \(0\). It therefore meets only finitely many spheres, and the bound \(21k_{N-1}\le21k_0\) on each annulus holds for any two points of that annulus. For a segment through \(0\), \(\|z-z'\|=\|z\|+\|z'\|\), and \(\|\mathcal F(z)\|\le3k_0\|z\|\) holds everywhere because \(\mathcal F\) is \(\mathcal F_0\) or a convex combination of \(\mathcal F_{N-1}\) and \(\mathcal F_N\). Together these give \(\mathrm{Lip}(\mathcal F)\le21k_0\). This settles my v1 note N2.
+  - **§7.3.** The note "(extend \(e\) by \(0\) beyond \(b\) and shift time)" is legitimate, because \(Ae\) stays in \(H^1\) since \(Ae(b)=0\).
+- **Not applied:** my optional sharpening of "factor 6" to \(24/11\) in Remark 7.5. The author's reason, that the sharper bound would need its own proof, is acceptable, and "factor 6" remains correct as stated.
+
+### Compilation and writing rules
+
+I compiled a temporary copy with `cp -r` to `/tmp/audit2/build_v2r`, cleaning the auxiliary files first, then `latexmk -pdf`.
+
+- `latexmk` exits with code 0 and produces 21 pages.
+- The log has 0 warnings, 0 overfull or underfull boxes, and no undefined references. The PDF text contains no "??".
+- The new cross-references render correctly: Theorem 5.11, (5.6), Lemmas 5.3 and 5.4, Corollary 6.7 and (1.2).
+- The pdftotext output is identical to that of the shipped `main.pdf`.
+- PDF metadata: Title and Author ("Paata Ivanisvili") only; Creator and Producer are empty. The author line is unchanged.
+- Company names occur only in the acknowledgment line "This work was done with Grok Bot and Cursor agents.", which is unchanged and directly precedes the 23 references.

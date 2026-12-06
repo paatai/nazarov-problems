@@ -270,3 +270,66 @@ I copied `main.tex` to `/tmp/audit1_v2/build` and ran `latexmk -pdf -interaction
 - Exit code 0, 20 pages, 480221 bytes.
 - No LaTeX or package warnings, no overfull or underfull boxes, and no undefined or multiply defined references.
 - The `pdftotext` output is identical to that of the committed `main.pdf`.
+
+## Re-review of revised version 2
+
+**Final verdict: PASS.**
+
+Both required changes are made correctly. The other edits are wording, notation and one clarified proof sketch; none changes a statement, and I found no new error.
+
+**What I compared.** The revised `main.tex` (941 lines, sha256 prefix `f860fd2b3591e9cd`) and `main.pdf` (21 pages, sha256 prefix `2fea37c3c49bf75a`) against the version audited above (sha256 prefix `59a2d6000c04c0ce`).
+- I made a line diff and a token-level diff. They show 29 hunks, all of them listed in `REVISIONS.md`, "Version 2 — revisions after audit".
+- Nothing else changed.
+
+**R1 (case (c)) is fixed.**
+- Line 104 now reads: "Case (c) is a compact version of (a): a bump of the same type, with a smoother profile and a smaller width, is sampled on a fine geometric grid of eigenvalues (Theorem 5.11)."
+- This is accurate: the profile is \(\chi_4\) instead of \(\chi_2\), and the width is \(\delta\approx4.18\cdot10^{-3}\gamma\) instead of \(\gamma/16\).
+- The sketch in §1.3 (line 132) was changed to match.
+
+**R2 ([NZ, Remark 1.2]) is fixed.**
+- Line 62 now reads: "In [NZ, Remark 1.2], the authors state that the constant \(\frac14\) can be replaced by any \(\gamma<1\) with essentially no change in the arguments, and they sketch the necessary changes in a footnote." This matches the source remark and its footnote (source lines 466–477).
+- Line 756 now reads: "… the necessary changes are sketched there in a footnote. Since only a sketch is given, we state Corollary 6.7 under (1.2)."
+- The two passages now agree, and Corollary 6.7 is unchanged.
+
+**My optional suggestions O1–O5 were applied correctly:**
+- "continuous" was added in §1.4 (line 145);
+- "after modification on a null set" was added in Theorem 1.3 (line 116);
+- Theorem 1.2(c) now gives \(t'=e^{-1}\delta^{-2}\), which equals \(\lambda_0/\mu\) in Theorem 5.11.
+
+The notation was cleaned up. Every occurrence was renamed and no stale symbol is left:
+- \(\mathcal V\) for the form domain in Proposition 6.4;
+- \(\mathcal E\) for the energy in Proposition 6.2;
+- \(Q:=I-P\) and \(B(t)\) were removed from §6.3;
+- \(K_\varphi\) in Lemma 5.9;
+- the unused macro `\cW` was deleted.
+
+The two rewritten passages are correct:
+- The rewritten derivative in Lemma 6.5, \(\mathcal D'=-\langle P'e,e\rangle+2\langle(I-P)e,e'\rangle=-\langle P'e,e\rangle-2\langle Ae',e'\rangle\), is correct.
+- The clarified end of the proof of Proposition 6.4 is correct: \(d\) is defined on \([a,\infty)\) independently of \(a_1\), \(\|d(t)\|\le\|d(a_1)\|\), hence \(d=0\) on \((a,b]\). So is the added parenthesis in §7.3.
+
+**Edits from the other report, all correct:**
+- **Remark 7.6.** "(or at \(0\))" is replaced by an explicit argument, which I checked.
+  - On a segment through \(0\), \(\|z-z'\|=\|z\|+\|z'\|\).
+  - Also \(\|\mathcal F(z)\|\le3k_0\|z\|\) for all \(z\). This is because \(\mathcal F=\mathcal F_0\) for \(\|z\|\ge r_1\), and on each annulus \(\mathcal F\) is a convex combination of maps that vanish at \(0\) and are \(3k_0\)-Lipschitz.
+  - So \(\|\mathcal F(z)-\mathcal F(z')\|\le3k_0\|z-z'\|\) on such a segment.
+  - A segment that avoids \(0\) meets only finitely many spheres, and the bound \(21k_{N-1}\) on an annulus does not need convexity.
+  - The conclusion \(\Lip(\mathcal F)\le21k_0\le\frac78\gamma\) is unchanged.
+- **New sentence after Theorem 5.5.** It says the best constant in the chord condition is "about \(0.13\gamma\)". I recomputed the supremum over \(h\) of the ratio given by the identity in the proof of Lemma 5.3:
+
+  | \(\gamma\) | Best constant |
+  |---|---|
+  | \(1\) | \(0.1325\gamma\) (attained as \(h\to0\)) |
+  | \(\frac12\) | \(0.1312\gamma\) |
+  | \(\frac14\) | \(0.1308\gamma\) |
+  | \(\frac1{16}\) | \(0.1307\gamma\) |
+
+  This agrees with the sentence and with the hostile audit's value \(0.1324\gamma\). The sentence is presented as a numerical observation and is not used anywhere.
+- **Remark 5.8.** The added remark that the spectral theorem holds in real Hilbert spaces is correct.
+
+**Compilation.** I ran `cp -r` to `/tmp/audit1_v2r`, then `latexmk -pdf`.
+- Exit code 0, 21 pages, 482514 bytes.
+- No warnings, no overfull or underfull boxes, no undefined references, and no "??".
+- The text is identical to the committed `main.pdf`.
+- The `.aux` label map is identical to that of the audited version, so all theorem and equation numbers are unchanged.
+- Metadata: author Paata Ivanisvili, empty Creator and Producer fields.
+- The writing rules still hold: the author line is unchanged, and company names appear only in the acknowledgment line.

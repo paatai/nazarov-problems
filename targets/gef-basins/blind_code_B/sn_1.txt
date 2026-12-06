@@ -21,3 +21,9 @@
 1220 zeros 11 conf 0 61s
 1221 zeros 13 conf 0 53s
 1222 zeros 12 conf 0 45s
+1223 zeros 10 conf 0 45s
+1224 zeros 12 conf 0 44s
+1225 zeros 11 conf 0 49s
+1226 zeros 11 conf 0 44s
+1227 zeros 10 conf 0 41s
+1228 zeros 10 conf 0 37s

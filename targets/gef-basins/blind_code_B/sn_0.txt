@@ -21,3 +21,9 @@
 1020 zeros 10 conf 0 63s
 1021 zeros 11 conf 0 51s
 1022 zeros 10 conf 0 48s
+1023 zeros 12 conf 0 43s
+1024 zeros 12 conf 0 46s
+1025 zeros 12 conf 0 47s
+1026 zeros 10 conf 0 43s
+1027 zeros 12 conf 0 38s
+1028 zeros 10 conf 0 38s

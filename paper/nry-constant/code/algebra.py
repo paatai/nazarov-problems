@@ -85,7 +85,7 @@ vals['J(s*,t*,0) direct'] = J0.subs({s: vals['s*'], t: ts})
 for name, v in vals.items():
     print('%-22s %s' % (name, sp.N(v, 40)))
 
-# Remark 8.3: the polynomial of the one-variable certificate of the alternative proof
+# Remark 8.3: the polynomial of the one-variable inequality of the alternative argument
 Pz = (z**2 - 2*k*z - 2*k)**3 + 3*z**4 - (2 + 6*k)*z**3 + 6*k*z**2
 dz = sp.factor(sp.discriminant(Pz, z))
 assert sp.expand(dz - 2**15*3**6*k**8*S) == 0
