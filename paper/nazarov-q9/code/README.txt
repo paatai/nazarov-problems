@@ -20,16 +20,19 @@ scripts are numerical experiments (evidence only).  Python 3 with numpy, scipy, 
       (checked in verify_constants_extra.py; the paper uses van Beek's C0 <= 0.7975).
       The m-dependent inequalities are proved for all m in the paper; the sampled m are a sanity check.
 
-  verify_constants_extra.py   -> verify_constants_extra_out.txt  (ALL OK; labels = paper numbering)
+  verify_constants_extra.py   -> verify_constants_extra_out.txt  (36 checks, ALL OK; labels = paper numbering)
       m-independent forms of (4.1), (4.6), (4.7); sqrt(0.99) > 0.994 (and < 0.99499, so nothing stronger is
       claimed); the threshold c* = 0.82233... on the Berry-Esseen constant in Lemma 4.4(iii) and the failure
-      at C0 = 1; all constants of Corollary 5.1 including the small-K cases; every constant of Section 6
+      at C0 = 1; all constants of Corollary 5.1 including the small-K cases, and the threshold
+      log2 K > 1.9e7 for its right-hand side to be positive; every constant of Section 6
       (Lemma 6.2, Theorem 6.3, Corollary 6.4).
 
-  verify_constants_F1.py      -> verify_constants_F1_out.txt     (ALL OK; Section 8)
+  verify_constants_F1.py      -> verify_constants_F1_out.txt     (23 checks, ALL OK; Section 8)
       The constants of Steps 1-4 of the proof of Theorem 8.1 (Xi_k and E_k are the variable Xi_k and the
-      event script-E_k of Step 2).  Records that 0.97281*phi(1.8326) = 0.0723879 < 0.072388, so the paper
-      uses 0.072387.  For information, prints the exact P(E_k) at the real parameters for m = 1, 2
+      event script-E_k of Step 2) and of Corollary 8.2 (span bound 1.56e-8 log2 log2 Lambda - 5.5e-7, also
+      tested on a grid of values of log2 log2 Lambda).  The window length in Step 2 is bounded by 0.972816:
+      with the shorter 0.97281 the product with phi(1.8326) is 0.07238788 < 0.0723879 (recorded as a
+      check).  For information, prints the exact P(E_k) at the real parameters for m = 1, 2
       (0.19-0.25, against the bound 0.07158 used in the proof).
 
 2. Numerical experiments (evidence only)
@@ -47,7 +50,8 @@ scripts are numerical experiments (evidence only).  Python 3 with numpy, scipy, 
       Square-root cascades tau = round(sum_i w_i (2 b_i - 1)), w_i = c sqrt((N-i+1)/2), weights rounded to
       multiples of 1/8; S computed exactly at random points, including the levels below the leaves.
   check_mc.py                              -> check_mc_out.txt
-      Exhaustive enumeration of all leaves for N = 8, 10 compared with cascade_mc.py.
+      Exhaustive enumeration of all leaves compared with cascade_mc.py (4000 points): N = 8 with c = 1, and
+      N = 10 with c = 0.5 and c = 2 (weights multiplied by c).
 
   dyadic_lp.py (library), search2.py D seed, search3.py D seed   (Section 9, dyadic LP model)
       Alternating LP / argmax heuristic search for small configurations in the dyadic model.

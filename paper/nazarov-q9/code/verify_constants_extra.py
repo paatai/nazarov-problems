@@ -2,7 +2,8 @@
 
 Section 4: the m-independent forms of (4.1), (4.6), (4.7); the corrected inequality sqrt(0.99) > 0.994; the
            threshold on the Berry-Esseen constant in Lemma 4.4(iii).
-Section 5: the explicit constant C' = 1e-4 in Corollary 5.1 for all K >= 2.
+Section 5: the explicit constant C' = 1e-4 in Corollary 5.1 for all K >= 2, and the threshold log2 K > 1.9e7 for
+           its right-hand side to be positive.
 Section 6: every constant of the stopping-time construction (Lemma 6.2, Theorem 6.3, Corollary 6.4).
 Usage: python3 verify_constants_extra.py
 """
@@ -57,6 +58,9 @@ check("log2 K < 245: 6.1e-6 ln(245 ln 2) < 1e-4", mpf("6.1e-6") * log(245 * log(
 check("m < 450^2: 6.1e-6 ln((6*450^2 + 29) ln 2) < 1e-4",
       mpf("6.1e-6") * log((6 * 450 ** 2 + 29) * log(2)) < mpf("1e-4"), mpf("6.1e-6") * log((6 * 450 ** 2 + 29) * log(2)))
 check("m >= log2(K)/7 when log2 K >= 245: (x-35)/6 >= x/7 at x = 245", (245 - 35) / mpf(6) >= mpf(245) / 7)
+thr = exp(mpf("1e-4") / mpf("6.1e-6")) / log(2)
+check("remark after Cor 5.1: 6.1e-6 ln ln K - 1e-4 > 0 iff log2 K > exp(1e-4/6.1e-6)/ln 2, which is > 1.9e7",
+      thr > mpf("1.9e7") and mpf("6.1e-6") * log(mpf("1.9e7") * log(2)) - mpf("1e-4") < 0, thr)
 
 print("# Section 6: stopping-time construction")
 check("W_k/W_{k-1} = 8(3k+1)/(3k-2) > 8 (k = 2..10^4)", all(8 * mpf(3 * k + 1) / (3 * k - 2) > 8 for k in range(2, 10 ** 4)))

@@ -68,3 +68,16 @@ lines 46–80):
 
 ## 7. Ledger updates
 - 2026-12-06 (constructor A, in progress): see `constructor_A.md`.
+- 2026-12-06 (constructor A, write-up complete; audit pending):
+  - U1 → **[proved, conditional on NSV Thm 1.3 (long gradient curve)]** `constructor_A.md` §2 (Theorem U):
+    $\mathbb P(N_0\ge N)\le C\exp(-c\sqrt N(\log N)^{3/2})$. Area $\pi$ plus NSV-LC (Lemma U1 deterministic, Lemma U2 union bound over a grid);
+    no saddle counting.
+  - L1 → **[proved]** `constructor_A.md` §3–5 (Proposition 3.7, Lemma 4.1, Theorem L): $\mathbb P(N_0\ge N)\ge\exp(-\frac12N^2\log N-CN^2)$
+    for all $N\ge2$, with $C=4$ for $N\ge100$. Robust flower $g=z(z^N-2^{-N})$, perturbation radius $\varepsilon_N=2^{-N-1}/(100N)$ in
+    $\sup_{|z|\le1}$. The proof uses only [P]'s deterministic lemmas (flow, sink, saddle box, trap, zero disk) and (F1).
+  - Q (open): $c\sqrt N(\log N)^{3/2}\le\gamma(N)\le\frac12N^2\log N+4N^2$. Missing lemmas: (M1) saddle overcrowding; (M2) length version
+    of NSV-LC (constructor A §6). [numerical, weak] Monte Carlo: $\log\mathbb P(N=n)\approx-0.9n^2$ for $3\le n\le6$.
+  - Correction to §5, third bullet: on $\{N_0\ge N\}$ some basin near $0$ *always* has diameter $\ge\frac12\sqrt N$, even for the flower,
+    whose petals are thin wedges (constructor A §6 (S1)). The correct statement: if $a_0$ and the $N$ neighbour sinks lie in a disc of
+    fixed radius, the cost is $e^{-\frac12N^2\log N(1+o(1))}$ [conditional on Krishnapur]. Beating $N^2\log N$ requires the sinks (or the
+    saddles of (F1)) to spread over a region whose radius grows with $N$.

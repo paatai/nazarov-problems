@@ -1,4 +1,5 @@
-"""Numerical inequalities of Section 8 (the terminal diagonal, C(K) >= c ln K), in 40-digit arithmetic.
+"""Numerical inequalities of Section 8 (the terminal diagonal, C(K) >= c ln K, and the span bound of Corollary 8.2),
+in 40-digit arithmetic.
 
 Also prints, for information, the exact probability of the event E_k (script E_k in the paper) of Step 2 at the real parameters for
 m = 1 and m = 2 (all k), computed from binomial laws; the proof only uses the lower bound 0.07158.
@@ -23,30 +24,49 @@ def check(name, cond, *vals):
 C0, eta, gamma, rho = mpf("0.7975"), mpf(1) / 100, mpf("3e-4"), mpf("0.05")
 check("Step 1: 0.5 + 0.01 + 0.2 + 0.2 = 0.91 (exact rationals)",
       Fraction(1, 2) + Fraction(1, 100) + Fraction(1, 5) + Fraction(1, 5) == Fraction(91, 100))
+check("Step 1: 32 * 1.033 <= 33.06 and eta/33.06 > gamma = 3e-4 (computation in the proof of Lemma 4.4(i))",
+      32 * mpf("1.033") <= mpf("33.06") and eta / mpf("33.06") > gamma, eta / mpf("33.06"))
 check("Step 2 (Kolmogorov): eta/0.2^2 = 0.25", eta / mpf("0.04") == mpf("0.25"))
 check("Step 2: sum_{q>=1} 16^-q = 1/15, sum_{q>=1} 4^-q = 1/3",
       (mpf(1) / 16) / (1 - mpf(1) / 16) == mpf(1) / 15 and (mpf(1) / 4) / (1 - mpf(1) / 4) == mpf(1) / 3)
 vmax = mpf("0.99") + mpf(1) / 15
-check("Step 2: window length n_k/sqrt(Var Xi_k) >= 1/sqrt(0.99 + 1/15) >= 0.97281", 1 / sqrt(vmax) >= mpf("0.97281"),
+check("Step 2: window length n_k/sqrt(Var Xi_k) >= 1/sqrt(0.99 + 1/15) > 0.972816", 1 / sqrt(vmax) > mpf("0.972816"),
       1 / sqrt(vmax))
 far = (mpf("0.99") + mpf(1) / 3 + mpf("0.5")) / sqrt(mpf("0.99"))
 check("Step 2: farthest standardised point (0.99 + 1/3 + 0.5)/sqrt(0.99) <= 1.8326", far <= mpf("1.8326"), far)
 check("Step 2: phi(1.8326) >= 0.074411", phi(mpf("1.8326")) >= mpf("0.074411"), phi(mpf("1.8326")))
-check("Step 2: 0.97281 * phi(1.8326) >= 0.072387", mpf("0.97281") * phi(mpf("1.8326")) >= mpf("0.072387"),
-      mpf("0.97281") * phi(mpf("1.8326")))
-check("Step 2: [correction] 0.97281 * phi(1.8326) < 0.072388 (the value 0.072388 of the first write-up is rounded up)",
-      mpf("0.97281") * phi(mpf("1.8326")) < mpf("0.072388"))
+check("Step 2: 0.972816 * phi(1.8326) >= 0.0723879", mpf("0.972816") * phi(mpf("1.8326")) >= mpf("0.0723879"),
+      mpf("0.972816") * phi(mpf("1.8326")))
+check("Step 2: [note] the length must not be rounded down to 0.97281: 0.97281 * phi(1.8326) < 0.0723879",
+      mpf("0.97281") * phi(mpf("1.8326")) < mpf("0.0723879"), mpf("0.97281") * phi(mpf("1.8326")))
 check("Step 2 (Berry-Esseen): sqrt(0.99)*2000 >= 1989.9 and 2 C0/1989.9 <= 0.000802",
       sqrt(mpf("0.99")) * 2000 >= mpf("1989.9") and 2 * C0 / mpf("1989.9") <= mpf("0.000802"))
-check("Step 2: 0.072387 - 0.000802 >= 0.07158", mpf("0.072387") - mpf("0.000802") >= mpf("0.07158"))
+check("Step 2: 0.0723879 - 0.000802 >= 0.07158", mpf("0.0723879") - mpf("0.000802") >= mpf("0.07158"),
+      mpf("0.0723879") - mpf("0.000802"))
 check("Step 2: 0.75 * 0.07158 >= 0.0536 > rho = 0.05", mpf("0.75") * mpf("0.07158") >= mpf("0.0536") > rho)
-check("Step 4: gamma rho^2 / 8 = 9.375e-8", gamma * rho ** 2 / 8 == mpf("9.375e-8"))
-check("Step 4: 9.375e-8 / (7 ln 2) >= 1.93e-8", mpf("9.375e-8") / (7 * log(2)) >= mpf("1.93e-8"),
-      mpf("9.375e-8") / (7 * log(2)))
-check("Step 4: log2 K < 245 => 1.93e-8 ln K < 3.3e-6 <= 1e-5", mpf("1.93e-8") * 245 * log(2) < mpf("3.3e-6"),
-      mpf("1.93e-8") * 245 * log(2))
-check("Step 4: m >= 35 when log2 K >= 245 ((245 - 35)/6 = 35)", (245 - 35) // 6 == 35)
-check("Step 4: gamma*rho/2 = 7.5e-6, gamma*rho/4 = 3.75e-6", gamma * rho / 2 == mpf("7.5e-6"))
+check("Step 3: gamma*rho/2 = 7.5e-6 and gamma*rho/4 = 3.75e-6",
+      gamma * rho / 2 == mpf("7.5e-6") and gamma * rho / 4 == mpf("3.75e-6"))
+check("Step 4: 3.75e-6/40 = gamma rho^2/8 = 9.375e-8",
+      mpf("3.75e-6") / 40 == mpf("9.375e-8") and gamma * rho ** 2 / 8 == mpf("9.375e-8"))
+check("Step 4: 9.375e-8 / 7 >= 1.339e-8", mpf("9.375e-8") / 7 >= mpf("1.339e-8"), mpf("9.375e-8") / 7)
+check("Step 4: 1.339e-8 / ln 2 >= 1.93e-8", mpf("1.339e-8") / log(2) >= mpf("1.93e-8"), mpf("1.339e-8") / log(2))
+check("Step 4: log2 K < 245 => 1.9e-8 ln K < 1.9e-8 * 245 ln 2 < 3.3e-6 <= 1e-5",
+      mpf("1.9e-8") * 245 * log(2) < mpf("3.3e-6"), mpf("1.9e-8") * 245 * log(2))
+check("Step 4: m = floor((log2 K - 29)/6) >= (log2 K - 35)/6 >= log2 K/7 for log2 K >= 245 (equality at 245: 210/6 = 35 = 245/7)",
+      Fraction(245 - 35, 6) == Fraction(245, 7) and Fraction(1, 6) > Fraction(1, 7))
+check("Cor 8.2: 1.56e-8 * 35 < 5.5e-7 (left-hand side negative when log2 log2 Lambda < 35)",
+      mpf("1.56e-8") * 35 < mpf("5.5e-7"), mpf("1.56e-8") * 35)
+check("Cor 8.2: m = floor((x - 29)/6) >= 1 for x = log2 log2 Lambda >= 35", (35 - 29) // 6 == 1)
+check("Cor 8.2: 9.375e-8/6 = 1.5625e-8 >= 1.56e-8", mpf("9.375e-8") / 6 == mpf("1.5625e-8") >= mpf("1.56e-8"))
+check("Cor 8.2: 9.375e-8 * 35/6 = 5.46875e-7 <= 5.5e-7",
+      mpf("9.375e-8") * 35 / 6 == mpf("5.46875e-7") and mpf("5.46875e-7") <= mpf("5.5e-7"))
+xs = [mpf(35) + mpf(i) / 8 for i in range(0, 8 * 200)] + [mpf(10) ** e for e in range(3, 30)]
+allx = True
+for x in xs:
+    mm = int(mp.floor((x - 29) / 6))
+    allx &= (mm >= 1 and 6 * mm + 29 <= x and mpf("9.375e-8") * mm >= mpf("1.56e-8") * x - mpf("5.5e-7"))
+check("Cor 8.2: for x = log2 log2 Lambda in [35, 235) (step 1/8) and x = 10^3..10^29: m >= 1, 6m + 29 <= x, "
+      "9.375e-8 m >= 1.56e-8 x - 5.5e-7", allx)
 
 # Information: exact P(E_k) at the real parameters.
 # Xi_k = sum over phases k' >= k of s_k' (n'_k' - 2 Bin(n'_k', 1/2)), with n'_k = 0.99 n_k and n'_k' = n_k' (k' > k);

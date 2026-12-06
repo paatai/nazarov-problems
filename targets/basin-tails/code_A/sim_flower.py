@@ -61,11 +61,12 @@ def saddle_newton(coef, z0, it=60):
 
 def run(N, scale=1.0):
     coef, r, eps = make(N, scale)
-    zeros = np.polynomial.polynomial.polyroots(coef)
-    zeros = zeros[np.abs(zeros) < 0.9]
-    for _ in range(30):                      # polish: companion-matrix roots are inaccurate here
+    # zeros of f in |z| < 0.9: Newton from the zeros of g (companion-matrix roots are too inaccurate here)
+    zeros = np.concatenate([[0j], r * np.exp(2j * np.pi * np.arange(N) / N)])
+    for _ in range(40):
         f0, f1, _ = ev(coef, zeros)
         zeros = zeros - f0 / f1
+    assert np.min(np.abs(zeros[:, None] - zeros[None, :]) + np.eye(N + 1)) > 0.5 * r / N
     rhs = rhs_factory(coef)
     good = 0
     c = 1 - r * r
@@ -90,7 +91,13 @@ def run(N, scale=1.0):
                 z = Y[0] + 1j * Y[1]
                 return np.min(np.abs(zeros - z)) - 0.05 * r / N
             near_zero.terminal = True
-            sol = solve_ivp(rhs, (0, 3), [p.real, p.imag], rtol=1e-9, atol=1e-13, events=near_zero,
+
+            def huge_field(t, Y):                # fallback: |X| ~ 1/dist near any simple zero
+                z = Y[0] + 1j * Y[1]
+                f0, f1, _ = ev(coef, z)
+                return 1e5 - abs(z - np.conj(f1 / f0))
+            huge_field.terminal = True
+            sol = solve_ivp(rhs, (0, 3), [p.real, p.imag], rtol=1e-9, atol=1e-13, events=[near_zero, huge_field],
                             max_step=0.2 * r / N)
             zend = sol.y[0, -1] + 1j * sol.y[1, -1]
             j = np.argmin(np.abs(zeros - zend))

@@ -1,19 +1,26 @@
 OK   Step 1: 0.5 + 0.01 + 0.2 + 0.2 = 0.91 (exact rationals)
+OK   Step 1: 32 * 1.033 <= 33.06 and eta/33.06 > gamma = 3e-4 (computation in the proof of Lemma 4.4(i)) 0.000302480338778
 OK   Step 2 (Kolmogorov): eta/0.2^2 = 0.25
 OK   Step 2: sum_{q>=1} 16^-q = 1/15, sum_{q>=1} 4^-q = 1/3
-OK   Step 2: window length n_k/sqrt(Var Xi_k) >= 1/sqrt(0.99 + 1/15) >= 0.97281 0.972816652688
+OK   Step 2: window length n_k/sqrt(Var Xi_k) >= 1/sqrt(0.99 + 1/15) > 0.972816 0.972816652688
 OK   Step 2: farthest standardised point (0.99 + 1/3 + 0.5)/sqrt(0.99) <= 1.8326 1.83251894982
 OK   Step 2: phi(1.8326) >= 0.074411 0.0744111179716
-OK   Step 2: 0.97281 * phi(1.8326) >= 0.072387 0.072387879674
-OK   Step 2: [correction] 0.97281 * phi(1.8326) < 0.072388 (the value 0.072388 of the first write-up is rounded up)
+OK   Step 2: 0.972816 * phi(1.8326) >= 0.0723879 0.0723883261407
+OK   Step 2: [note] the length must not be rounded down to 0.97281: 0.97281 * phi(1.8326) < 0.0723879 0.072387879674
 OK   Step 2 (Berry-Esseen): sqrt(0.99)*2000 >= 1989.9 and 2 C0/1989.9 <= 0.000802
-OK   Step 2: 0.072387 - 0.000802 >= 0.07158
+OK   Step 2: 0.0723879 - 0.000802 >= 0.07158 0.0715859
 OK   Step 2: 0.75 * 0.07158 >= 0.0536 > rho = 0.05
-OK   Step 4: gamma rho^2 / 8 = 9.375e-8
-OK   Step 4: 9.375e-8 / (7 ln 2) >= 1.93e-8 1.93218085833e-8
-OK   Step 4: log2 K < 245 => 1.93e-8 ln K < 3.3e-6 <= 1e-5 3.27754644328e-6
-OK   Step 4: m >= 35 when log2 K >= 245 ((245 - 35)/6 = 35)
-OK   Step 4: gamma*rho/2 = 7.5e-6, gamma*rho/4 = 3.75e-6
+OK   Step 3: gamma*rho/2 = 7.5e-6 and gamma*rho/4 = 3.75e-6
+OK   Step 4: 3.75e-6/40 = gamma rho^2/8 = 9.375e-8
+OK   Step 4: 9.375e-8 / 7 >= 1.339e-8 1.33928571429e-8
+OK   Step 4: 1.339e-8 / ln 2 >= 1.93e-8 1.93176865975e-8
+OK   Step 4: log2 K < 245 => 1.9e-8 ln K < 1.9e-8 * 245 ln 2 < 3.3e-6 <= 1e-5 3.22660012551e-6
+OK   Step 4: m = floor((log2 K - 29)/6) >= (log2 K - 35)/6 >= log2 K/7 for log2 K >= 245 (equality at 245: 210/6 = 35 = 245/7)
+OK   Cor 8.2: 1.56e-8 * 35 < 5.5e-7 (left-hand side negative when log2 log2 Lambda < 35) 5.46e-7
+OK   Cor 8.2: m = floor((x - 29)/6) >= 1 for x = log2 log2 Lambda >= 35
+OK   Cor 8.2: 9.375e-8/6 = 1.5625e-8 >= 1.56e-8
+OK   Cor 8.2: 9.375e-8 * 35/6 = 5.46875e-7 <= 5.5e-7
+OK   Cor 8.2: for x = log2 log2 Lambda in [35, 235) (step 1/8) and x = 10^3..10^29: m >= 1, 6m + 29 <= x, 9.375e-8 m >= 1.56e-8 x - 5.5e-7
 info: m=1 k=1: exact P(E_k) = 0.24431 (bound used: 0.07158)
 info: m=2 k=1: exact P(E_k) = 0.19045 (bound used: 0.07158)
 info: m=2 k=2: exact P(E_k) = 0.24418 (bound used: 0.07158)

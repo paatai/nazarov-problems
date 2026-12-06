@@ -203,3 +203,74 @@ I checked every place where this attribution matters. [GPZ, Theorem 1.3(b)] is m
 | 7.6 | 500 tests, $a_{ij}$ built from $p$-superharmonic snapshots of the dynamics, $p\in\{2,2.2,2.5,2.8,3,4,6\}$ | min $\lambda_{\min}/\lambda_I$ = 3.38; hypothesis (c) held to $3\cdot10^{-15}$ |
 | 7.3 | 150 runs, $p\in\{2,2.5,3,5\}$ | max of $\Phi(f_t)/(6p|E_I|)$ after the cover time = 0.019 |
 | 7.11 | 300 random parameter sets | max ratio = $1+9\cdot10^{-12}$ (equality case, quadrature error) |
+
+## Re-review of the revision
+
+**Final verdict: PASS.**
+
+Both required revisions are resolved. Every other changed passage is correct, and the revision introduces no new error. No statement, proof, constant or number changed.
+
+**Files.**
+- The revised `main.tex` (829 lines, md5 `470bfbdf84dfccf34cecf124b65e0665`) and `main.pdf` (md5 `1de3b325889a3697807cfada61e2babf`) match `REVISIONS.md`.
+- I diffed the revised source against my saved copy of the audited version, whose md5 `36eb89fcabc6f604c9bbb6d4b9141fb3` is the "before" value in `REVISIONS.md`. The diff has 13 hunks, each matching an item in `REVISIONS.md`; there are no unlisted changes.
+- I did not read the second audit; for its requests I relied only on `REVISIONS.md`.
+- Line numbers below refer to the revised file.
+
+### Required revisions
+
+- **R1 (line 432): resolved.**
+  - The sentence now reads "Theorem~\ref{thm:A} combined with the trace bound $\Tr(\cG)\le n(1+2|E_I|)\le2n^2D$, which follows from Lemma~\ref{lem:green}(c), gives $\E\tau_2(\epsilon)\le4n^3D\LK$".
+  - The conclusion now reads "Thus, by Corollary~\ref{cor:F3}, at $p=2$ the logarithmic factor in~\cite[Theorem~1.3(b)]{GPZ} … can be removed".
+  - Both now match the proof of Corollary 7.13. The switch from $|V|$ to $N$ is consistent, since $N:=|V|$ is defined at line 69.
+- **R2 (line 47, abstract): resolved.** The bound $4n^3D\LK$ is now introduced with "there we also deduce from the $p=2$ bound and a trace estimate for $\cG$", so it is no longer credited to the energy method.
+- **Other mentions.** I re-checked every mention of [GPZ, Theorem 1.3(b)] and of the bounds $4n^3D\LK$ and $4N^3D_G\LK$. They are at lines 47, 102 (the verbatim quotation of GPZ Remark 5.6), 104 (the consensus bound), 432, 679 (the statement of Corollary 7.13) and 690, and all are now correctly attributed. Lines 118, 315 and 778 are unchanged and correct.
+
+### Other changed passages (all correct)
+
+- **Line 63 (convergence citations).**
+  - In the sources, GPZ Fact 1.1 (p. 1) is stated for $p\in(1,\infty)$ and connected graphs. ANP (10) is the $p=\infty$ convergence, in the setting of ANP Fact 1.6, which is stated for a connected graph.
+  - The reduction to components is valid. A component of $G$ that meets $I$ contains a boundary vertex by the standing assumption at line 55. The updates that fall in it form an i.i.d. uniform sequence on its interior, and infinitely many of them occur a.s.
+- **Lines 102 and 136 (the "fixed threshold" sentences).** I re-checked every lower bound for $p\ge2$ in the sources.
+  - ANP:
+    - the converse of its main theorem, $\tau_p(\frac12)\ge\tilde c_pN^{\beta_p}$;
+    - the average-degree converse, $\tau_p(\frac12)\ge\tilde c_p/F(N,p,D)$;
+    - the cycle theorem, $\mathrm{osc}(f_t)\ge\frac12$ for $t\le n^3/2048$;
+    - the Lipschitz-learning converse, $\tau_\infty(\frac12)\ge cN\Diam(G)^2$;
+    - the converse in Theorem 1.7, on the segment.
+  - GPZ:
+    - the lower bounds of Theorems 1.2 and 1.3, all at $\tau_p(\frac12)$. The GPZ abstract itself says that for $p\ge2$ its lower bounds hold "at fixed accuracy".
+    - the converse in Proposition 1.6 and Proposition 5.1(b), both bounded in $\epsilon$;
+    - the star of Remark 5.6, where $\E\tau_2(\epsilon)=nH_n$.
+  - GPZ's lower bounds that grow as $\epsilon\to0$ (Proposition 4.4 and the joint construction in its Section 4) are restricted to $p\in(1,2)$.
+  - So both new sentences are accurate. The qualifier "worst-case data" fits. The only $\epsilon$-dependent consensus lower bound I found in the sources is in EPP: $\E\tau_\epsilon\ge C\epsilon^{-4}\log^2n$ for $\epsilon\ge n^{-1/9}$, for i.i.d. normal opinions on the cycle, i.e. random data, and it is not cited there. EPP's lower bounds for arbitrary opinions are at threshold $\frac12$.
+- **Lines 104 and 432 (the GPZ §1.4 display).** The quotation is correct.
+  - The GPZ v2 source, §1.4 "Background and history", reads: "Converting their continuous-time normalization, in which the total update rate is $n$, Theorem 2.1 (b) there implies that $\E[\tau_2^{\rm cons}(\epsilon)]\le8n|E|\cdot\Diam(G)\lceil\log_2(1/\epsilon)\rceil\le4n^3D\lceil\log_2(1/\epsilon)\rceil$".
+  - In GPZ, $n=|V|$ and $D=D_G$ is the average degree (GPZ §1.2). With $N=|V|$ this is exactly the paper's $8N|E|\Diam(G)\LK\le4N^3D_G\LK$. The second inequality holds because $|E|=ND_G/2$ and $\Diam(G)<N$.
+  - $D_G$ is defined at line 98, before its use at line 104. "As a consequence of [EPP, Theorem 2.1(b)]" matches the source.
+  - Describing Corollary 7.13 ($4n|E|\Diam(G)\LK$ and $4N^3D_G\LK$) as the boundary analogue of this display is accurate.
+- **Line 158.** GPZ p. 1 reads "for every $p>1$ they are linear whenever every interior vertex has degree at most 2". The new wording ("the update is the average for every $p$ (Lemma 2.1(d); cf. [GPZ, p. 1])") is accurate.
+- **Line 163.** Correct; it now also mentions Corollary 7.13.
+- **Line 504.** GPZ Lemma 3.8 lists its hypotheses as:
+  - (a) $a_{i,j}=0$ off $E$;
+  - (b) $x_i=0$ on $B$;
+  - (c) $\sum_{j<i}a_{j,i}\ge\sum_{j>i}a_{i,j}$ on $I$;
+  - (d) $a_{i,j}\le a_{i,k}$ for $i<j<k$ with $i\sim j$ and $i\sim k$.
+
+  The paper's (c) and (d) are GPZ's (c) and (d). GPZ's (a) and (b) are built into the paper's setting: weights only on edges, and $x|_B=0$. So "with the labels of [GPZ, Lemma 3.8]" is accurate.
+- **Line 694.** Correct. With $n=m$, $D=m-1$ and $\theta_3=0$, the bound of Theorem 7.12 has order $m^3\log m$.
+- **Line 763.** All nine tree instances in `out_scale_{2.5,3,4}.txt` have max ratio 1.000, i.e. the maximum is attained at $k=0$.
+- **Line 815.** The added title matches the `\title` of the GPZ v2 source.
+- **Scaffolding.**
+  - All six comment lines are gone, and no line of `main.tex` starts with `%`.
+  - The paragraph structure is unchanged: the abstract (lines 46–48) and the Organization paragraph (lines 162–164) are each still one paragraph.
+  - Section 7 starts at line 416 and is intact.
+
+### Compilation and writing rules
+
+- **Compilation.** I compiled a fresh copy in `/tmp/audP1/rev/build` with three pdflatex passes, all with exit code 0.
+  - The final log has no warnings, no undefined or multiply defined references, and no overfull or underfull boxes.
+  - The PDF has 21 pages, the correct title and author in its metadata, and no "??".
+  - Its `pdftotext` output is identical to that of the shipped `main.pdf`.
+- **Writing rules.** Paata Ivanisvili is still the sole author. The prescribed acknowledgment sentence is line 787, directly before the bibliography, and it is still the only place where the tools are named.
+
+No further revisions are required.

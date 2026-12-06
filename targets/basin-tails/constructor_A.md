@@ -1,15 +1,23 @@
 # Constructor A — tails of $N_0$ (NSV Question 12.4)
 
-Author role: constructor A (also note-writer). Status: in progress; sections are saved as they are completed.
+Author role: constructor A (also note-writer). Status: write-up complete (2026-12-06); pending hostile audit and blind reconstruction.
 Tags: [proved] = complete proof written here (pending hostile audit + blind reconstruction), [conditional on X],
 [numerical] (evidence only), [failed], [heuristic].
 
-## 0. Summary of results (updated at the end)
-- **Theorem U** [proved, given NSV's long gradient curve theorem] There are absolute constants $C,c>0$ with
+## 0. Summary of results
+Question (NSV, GAFA 2007, Q12.4): find the order of decay of $\mathbb P(N_0>N)$, where $N_0$ is the number of basins neighbouring the
+basin of the origin for the gradient flow of $U=\log|f|-\frac12|z|^2$ (GEF $f$). Equivalently: the order of $\gamma(N)=-\log\mathbb P(N_0\ge N)$.
+- **Theorem U** (Section 2) [proved, given NSV's long gradient curve theorem (NSV Thm 1.3)]. There are absolute constants $C,c>0$ with
   $\mathbb P(N_0\ge N)\le C\exp\big(-c\sqrt N(\log N)^{3/2}\big)$ for all $N\ge2$.
-- **Theorem L** [proved] There is an absolute constant $C$ with
-  $\mathbb P(N_0\ge N)\ge\exp\big(-\tfrac12N^2\log N-CN^2\big)$ for all $N\ge2$. (Section 3–5.)
-- Hence $c\sqrt N(\log N)^{3/2}\le-\log\mathbb P(N_0\ge N)\le\frac12N^2\log N+CN^2$. The order of decay remains open.
+  Mechanism: the $N_0+1$ basins have area $\pi$ each and touch $B(a_0)$, so some basin near $0$ has diameter $\ge\frac12\sqrt N$.
+- **Theorem L** (Sections 3–5) [proved; uses only [P]'s deterministic toolkit and the fact (F1) from [P]]. There is an absolute constant
+  $C$ with $\mathbb P(N_0\ge N)\ge\exp\big(-\tfrac12N^2\log N-CN^2\big)$ for all $N\ge2$ ($C=4$ for $N\ge100$).
+  Mechanism: a robust "flower" $f\approx\lambda z(z^N-2^{-N})$; for every perturbation of relative size $\varepsilon_N=2^{-N-1}/(100N)$ in
+  $\sup_{|z|\le1}$, $N$ saddles join the central zero to the $N$ ring zeros (Proposition 3.7); cost = overcrowding of $N+1$ zeros.
+- Hence $c\sqrt N(\log N)^{3/2}\le\gamma(N)\le\frac12N^2\log N+4N^2$. **The order of decay remains open** (Section 6). The leading
+  term $\frac12N^2\log N$ is optimal among mechanisms keeping the relevant sinks in a bounded disc [conditional on Krishnapur's
+  overcrowding theorem]. The smallest missing lemmas for improving the upper bound are a length version of NSV-LC and a saddle-overcrowding
+  bound (Section 6, (M1)–(M2)).
 
 ## 1. Conventions
 We use the definitions and the almost sure structure theory of `paper/gef-basins/main.tex` (cited as [P]):
@@ -112,8 +120,9 @@ $\operatorname{Re}P=\dfrac{N(e^x\cos y-e^{2x})}{|1-e^v|^2}$, $\operatorname{Im}P
 $|h|<|g|$:
 $$|E|\le\frac{|z||h'|+|h|(1+|P|)}{|g|-|h|}.$$
 If $V\subset S$ is open and $|h|<|g|$ on $\phi(V)$, then on $V$: $W_f=W_g+\operatorname{Re}\Psi$ with $\Psi=N\log(1+h/g)\circ\phi$ holomorphic
-(principal branch), $\Psi'=E\circ\phi$, $\nabla W_f=\nabla W_g+\overline{E}$, $\partial_{xx}W_f=\partial_{xx}W_g+\operatorname{Re}E'$,
-$\partial_{yy}W_f=\partial_{yy}W_g-\operatorname{Re}E'$ ($E'=dE/dv$), and $|E'(v)|\le\delta^{-1}\max_{|u-v|=\delta}|E|$ if $\bar D(v,\delta)\subset V$.
+(principal branch) and $\Psi'=E\circ\phi$. Writing $E$ also for $E\circ\phi$ and $E'=\frac{d}{dv}(E\circ\phi)$:
+$\nabla W_f=\nabla W_g+\overline{E}$, $\partial_{xx}W_f=\partial_{xx}W_g+\operatorname{Re}E'$, $\partial_{yy}W_f=\partial_{yy}W_g-\operatorname{Re}E'$, and
+$|E'(v)|\le\delta^{-1}\max_{|u-v|=\delta}|E(u)|$ if $\bar D(v,\delta)\subset V$.
 
 *Proof.* (a) For real $u$, $\nabla u=2\partial_{\bar z}u$ and $\partial_{\bar v}(u\circ\phi)=\overline{\phi'}\,(\partial_{\bar z}u)\circ\phi$. So
 $\nabla W_f=N\overline{\phi'}\,(\nabla U_f)\circ\phi=\bar z\,(\overline{f'/f}-z)$. (b) $\frac{d}{dt}\phi^{-1}(Z)=\frac{N}{Z}\dot Z=-\frac{N}{Z}\nabla U_f(Z)
@@ -256,7 +265,7 @@ Consequence: let $f=\lambda\tilde f$ with $\tilde f\in\mathcal F_N$ and $f\in\ma
 $B(o)$, so $a_0=o$. The saddles $s_0,\dots,s_{N-1}$ satisfy the hypothesis of (F1) with $a=o$ and $b_k=a_k$, so $N_0=N(o)\ge N$. $\square$
 
 *Remarks.* (i) Only descending separatrices are controlled; (F1) needs nothing else. In particular we do not need to know the shape of
-$B(o)$ (by area $\pi$ it cannot contain the whole flower region, since the ring zeros carry their own basins).
+$B(o)$ or of the petal basins $B(a_k)$.
 (ii) The constants are not optimised; $N\ge100$ is used only to make the numerical margins in Lemmas 3.2–3.3 comfortable.
 (iii) [numerical] `code_A/margins.py` (output `margins.txt`) evaluates the model quantities of Lemma 3.3 on fine grids for
 $N\in\{100,150,300,1000,10^4\}$; all agree with the analytic bounds (e.g. for $N=100$: $\min_Q\partial_{yy}W_g=0.243$, right-side
@@ -323,3 +332,62 @@ of radius $\frac12$; the choice of $\varepsilon_N$ (polynomially small relative 
 saddles, all within $\bar D(0,\frac12)$.
 (iii) The radius $r=\frac12$ was fixed for convenience. [heuristic, not checked] Other fixed $r\in(0,1)$ should work with the same proof
 and $r$-dependent margins; the leading term $\frac12N^2\log N$ would not change.
+
+## 6. The remaining gap [open]
+
+With $\gamma(N):=-\log\mathbb P(N_0\ge N)$, Theorems U and L give
+$$c\sqrt N(\log N)^{3/2}\ \le\ \gamma(N)\ \le\ \tfrac12N^2\log N+4N^2\qquad(N\ge N_1).$$
+The order of $\gamma(N)$ (NSV Question 12.4) remains open. What we can say about where the truth lies:
+
+**(S1) [proved, Lemma U1]** On $\{N_0\ge N\}\cap\mathcal P_0$, for every $\rho<\frac12\sqrt{N+1}$ some basin meeting $\bar D(0,\rho)$ has diameter
+$>\rho$. This holds even on the flower event: the $N$ petal basins have total area $N\pi$, so they are thin wedges reaching distance
+$\gtrsim\sqrt N$. Large diameters are therefore *necessary* but, as the flower shows, they need not be the expensive part.
+
+**(S2) [proved, from (F1)]** On $\{N_0\ge N\}\cap\mathcal P_0$ there are $N$ distinct saddles $s_1,\dots,s_N$ on $\partial B(a_0)$, each with a
+descending separatrix that terminates at $a_0$; minus its starting point, that separatrix lies in $B(a_0)$. (A saddle has two descending
+separatrices, so it serves at most one neighbour $b\ne a_0$.) If the $s_k$ have pairwise distances $\ge1$, the union of these $N$ arcs is a
+connected subset of $\overline{B(a_0)}$ of length $\ge\frac12(N-1)$: the discs $D(s_k,\frac12)$ are disjoint and at most one contains $a_0$.
+
+**(S3) [conditional on Krishnapur's overcrowding theorem]** Any mechanism that keeps $a_0$ and the sinks of $N$ neighbours in a disc of fixed
+radius costs $\exp(-\frac12N^2\log N(1+o(1)))$ (Section 4, Remark). So the flower is optimal to leading order among "bounded" mechanisms.
+
+**(S4) Dichotomy [heuristic].** By (S2), either many of the $N$ saddles crowd into a few unit discs, or $B(a_0)$, a set of area $\pi$, contains
+a connected union of gradient curves of length $\gtrsim N$ ("thin tree"). Saddle crowding is a critical-point overcrowding event. We expect it
+to cost about as much as zero overcrowding, $e^{-cm^2\log m}$ for $m$ saddles in a unit disc. A thin tree of length $L$ inside one basin
+is an NSV-type event: NSV-LC charges for diameter only, while a "length" version would charge for $L$. If costs were additive over clusters
+($m_j$ saddles in cluster $j$, $J$ clusters, $\sum m_j=N$: cost $\gtrsim\sum_jm_j^2+J\ge2N$ up to logs), this would give $\gamma(N)\gtrsim N$.
+
+**Smallest missing lemmas (either would improve Theorem U):**
+- (M1) *Saddle overcrowding*: $\mathbb P(U\text{ has}\ge m\text{ saddles in }D(w,1))\le e^{-cm^{\kappa}}$ with an explicit $\kappa>0$. Saddles are the zeros of
+  the non-holomorphic field $f'-\bar zf$, so Krishnapur's method (which uses analyticity) does not apply directly.
+- (M2) *Length version of NSV-LC*: $\mathbb P(B(a_0)\text{ contains }m\text{ points with pairwise distances}\ge1)\le e^{-cm^{\alpha}}$ for some $\alpha>\frac12$.
+  [not checked] NSV's proof of Theorem 1.3 charges for unit squares that a long gradient curve crosses, so it may already give this with
+  $\alpha=1$ (up to logarithms). This is the most promising next step.
+  With (M1) and (M2), the dichotomy (S4) with a single threshold $m=N^{\theta}$ gives $\gamma(N)\gtrsim N^{\kappa\alpha/(\kappa+\alpha)}$, up to
+  logarithms (for $\kappa=2$, $\alpha=1$: $N^{2/3}$). A multi-scale version would be needed to reach $N$.
+
+**Possible cheaper constructions [heuristic].** Beating $\frac12N^2\log N$ requires neighbour sinks spread over a region of radius growing
+with $N$ (S3). We tried two routes.
+(a) NSV's long-basin construction (§9 of NSV: dominant monomial, zero-free annulus, radial tentacles). Its tentacles are stacked side by
+side, and each is adjacent to about two others, because the annulus contains no zeros.
+(b) A "comb": a thin valley of $B(a_0)$ running past a chain of $N$ zeros. Along a valley floor (a transverse minimum, $U_{nn}\ge0$),
+$\Delta U=-2$ forces $U_{ss}\le-2$. So $|\nabla U|$ grows at rate $\ge2$ towards $a_0$, and $U$ drops by $\gtrsim\ell^2$ over a floor of length
+$\ell$. The floor then runs through a deep "trench" where $|f|e^{-|z|^2/2}$ is tiny. Zeros adjacent to the trench capture nearby flow unless
+other zeros crowd them. We could not decide whether this costs $e^{-O(N\,\mathrm{polylog}N)}$ or necessarily $e^{-cN^2}$.
+**We do not have a conjecture we would bet on.** Both $\gamma(N)\asymp N^2\log N$ (flower optimal) and $\gamma(N)=N^{1+o(1)}$ (decorated long
+basins) are consistent with everything proved here. The Monte Carlo values below weakly favour quadratic growth at small $N$.
+
+## 7. Numerics [numerical; evidence only]
+- `code_A/margins.py` → `margins.txt`: grid evaluation of the model ($h=0$) quantities of Lemma 3.3 for $N\in\{100,150,300,1000,10^4\}$.
+  All signs and margins agree with the analytic bounds, which are slightly weaker.
+- `code_A/lemmaG_check.py` → `lemmaG_check.txt`: exact evaluation of the bound (4.1). The excess over $\frac12N^2\log N$ is at most $1.90N^2$
+  for $100\le N\le2000$ and $N\in\{5000,10^4,3\cdot10^4\}$, compared with $4N^2$ in Lemma 4.1.
+- `code_A/sim_flower.py` → `sim_flower.txt`: for $f=g+h$ with a random polynomial $h$ (degree $N+30$, $\sum|h_k|=\text{scale}\cdot\varepsilon_N$),
+  locate the $N$ saddles near $\omega^k\phi(x_c)$ by Newton's method and trace both descending separatrices (adaptive RK45, Newton-polished
+  roots, stopping within $0.05r/N$ of a zero). Results are in §7.1 below.
+- Monte Carlo from [P] (numerics section, paragraph "Tails"; not recomputed). At a typical zero, $\mathbb P(N=n)$ for $n=3,4,5,6$ is
+  $0.491,\ 0.0959,\ 0.00296,\ 1.7(4)\cdot10^{-5}$, and $N\le6$ at all sampled zeros. This is also the law of $N_0$: all basins have area $\pi$,
+  so the area bias in the Palm inversion formula is constant ([P], Palm proposition).
+  The successive differences of $\log\mathbb P(N_0=n)$ are $-1.63,-3.48,-5.16$, with second differences $\approx-1.8,-1.7$, i.e.
+  $\log\mathbb P(N_0=n)\approx-0.9n^2+O(n)$ for $3\le n\le6$. This range is far too short to separate $n^2$ from $n^2\log n$ or to exclude a
+  late crossover, but it shows no sign of the $\sqrt n$-type decay that would make Theorem U sharp.

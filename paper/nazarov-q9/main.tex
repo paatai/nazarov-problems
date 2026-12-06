@@ -648,16 +648,13 @@ In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, a
 Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper.
 
 \emph{Constants.} The script \texttt{verify\_constants.py} checks, in $40$-digit arithmetic, the numerical inequalities of Section~\ref{sec:main} ($371$ checks, all passed): the divisibility conditions and~\eqref{eq:Tsize} for $m\in\{1,2,3,10,50\}$; for every phase $k$ of these $m$, the inequalities~\eqref{eq:varbounds}, \eqref{eq:tailratio}, $0.91\,n_k\le\sqrt{V_j}$ and $u_k\le\sqrt L/9$; the constants $0.26$, $\varphi(1.0091)\ge0.2397$, $0.7975/9\le0.0887$ and $0.0377\ge\frac1{32}$ of Lemma~\ref{lem:local}, with an exact evaluation of the binomial local bound for $L\in\{2500,10^4,4\cdot10^4\}$; the constants $33.06$, $\gamma$, $\eta/0.64$, the window centre, half-width and endpoint, $\varphi(1.9347)$, $0.003084$, $1989.9$, $0.000802$, $0.002282$ and the final product of Lemma~\ref{lem:phase}; and some constants of Corollary~\ref{cor:loglog}. Its labels follow an earlier numbering, translated in the file \texttt{README.txt}; its line ``C0$<$=1 suffices'' concerns Lemma~\ref{lem:local} only (Remark~\ref{rem:C0}). The script \texttt{verify\_constants\_extra.py} checks the $m$-independent forms of~\eqref{eq:Tsize}, \eqref{eq:varbounds} and~\eqref{eq:tailratio}, the threshold $c^*$ of Remark~\ref{rem:C0}, all constants of Corollary~\ref{cor:loglog} including the two small-$K$ cases, and every constant of Section~\ref{sec:stages}.
-\ifFone % ===== F1 BEGIN (checker sentence) =====
-The script \texttt{verify\_constants\_F1.py} checks the constants of Section~\ref{sec:F1} and evaluates, at the real parameters for $m=1,2$, the exact probability of the event $\cE_k$ of Step~2 (between $0.19$ and $0.25$, against the bound $0.07158$ used in the proof).
-\fi % ===== F1 END =====
-These scripts check arithmetic only.
+The script \texttt{verify\_constants\_F1.py} checks the constants of Section~\ref{sec:order}, including those of Corollary~\ref{cor:orderspan}, and evaluates, at the real parameters for $m=1,2$, the exact probability of the event $\cE_k$ of Step~2 (between $0.19$ and $0.25$, against the bound $0.07158$ used in the proof). These scripts check arithmetic only.
 
 \emph{Small configurations in a dyadic model.} Consider masses $\mu_0,\dots,\mu_D\ge0$ on $[0,1)$ that are constant on the dyadic intervals of length $2^{-D}$, and the dyadic analogue $\max_{n\in\Z}\sum_{a=0}^D2^{n+a}\mu_a(D_{n+a}(x))$ of $M$ for $\lambda_a=2^{-a}$ (for $n+a<0$, $D_{n+a}(x)$ is read as the dyadic interval of length $2^{-(n+a)}$ containing $[0,1)$; for $n+a>D$, the masses are spread uniformly on the intervals of length $2^{-D}$). Alternating between a linear program for the masses and the choice of the maximizing $n$ at each point, from several starting points, the largest weak type ratios we found were about $1.70$ for $D=6$, $1.76$ for $D=8$ and $1.80$ for $D=10$ (the search is heuristic, and repeated runs found slightly different values); for one function the dyadic maximal operator has ratio~$1$. The coupling thus increases the constant, but at these sizes only slightly.
 
 \emph{The phase construction at toy size.} For three phases with $s=(32,16,8)$ and a tail of $L=256$ unit digits ($120$ random points, exact label laws), the mean over the points of $\max_a\sum_{j\le D}\pi_j(j-a-\mu_j)$ was $2.09$. The diagonal that is central at the start of a phase collected on average about $0.34$ during that phase, and it ended the phase close to the centre (within $\varepsilon n_{k+1}$, and within $\varepsilon\sqrt L$ after the last phase) with frequencies $0.017$, $0.058$ and $0.075$ in the three phases. The constants $\gamma=3\cdot10^{-4}$ and $q_0=1/450$ of Lemma~\ref{lem:phase} are thus very pessimistic.
 
-\emph{Square-root cascades.} For labels $\tau=\mathrm{round}(\sum_{i\le N}w_i(2b_i-1))$ with $w_i=\sqrt{(N-i+1)/2}$ (weights rounded to multiples of $\frac18$), the quantity $\cS$ was computed exactly at $150$ random points, including the levels below the leaves; for $N=8$ and $N=10$ the Monte Carlo means agree with exhaustive enumeration of all leaves to within $0.012$. Table~\ref{tab:cascade} shows that the mean of $\cS$ grows slowly with $N$.
+\emph{Square-root cascades.} For labels $\tau=\mathrm{round}(\sum_{i\le N}w_i(2b_i-1))$ with $w_i=\sqrt{(N-i+1)/2}$ (weights rounded to multiples of $\frac18$), the quantity $\cS$ was computed exactly at $150$ random points, including the levels below the leaves. As a check of the program, Monte Carlo means over $4000$ points agree with exhaustive enumeration of all leaves to within $0.012$, for $N=8$ with these weights and for $N=10$ with the weights multiplied by $0.5$ and by $2$. Table~\ref{tab:cascade} shows that the mean of $\cS$ grows slowly with $N$.
 
 \begin{table}[ht]
 \centering\small
@@ -675,22 +672,16 @@ $\Prob(\cS>2)$ & $0.49$ & $0.66$ & $0.69$ & $0.80$ & $0.79$\\
 
 \section{Open questions}\label{sec:open}
 
-\ifFone % ===== F1 BEGIN (first open question, F1 form) =====
 \begin{question}[the constant in $C(K)\asymp\log K$]
-By Theorems~\ref{thm:B} and~\ref{thm:F1}, $1.9\cdot10^{-8}\ln K-10^{-5}\le C(K)\le\CHL(1+\frac43\ln4K)$. Does $\lim_{K\to\infty}C(K)/\ln K$ exist, and what is its value? The two bounds differ by a factor of order $10^8$.
+By Theorems~\ref{thm:B} and~\ref{thm:order}, $1.9\cdot10^{-8}\ln K-10^{-5}\le C(K)\le\CHL(1+\frac43\ln4K)$. Does $\lim_{K\to\infty}C(K)/\ln K$ exist, and what is its value? The two bounds differ by a factor of order $10^8$.
 \end{question}
-\else % ===== F1 removed: first open question, other form =====
-\begin{question}[the order of $C(K)$]
-By Theorems~\ref{thm:B} and~\ref{thm:C}, $c\ln\ln K-C'\le C(K)\le\CHL(1+\frac43\ln4K)$. What is the order of growth of $C(K)$? Correspondingly, the best constant for $\lambda_k\in[\lambda_*,\Lambda\lambda_*]$ lies between orders $\log\log\log\Lambda$ and $\log\log\Lambda$. The experiments of Section~\ref{sec:numerics} cover too small a range to distinguish these orders.
-\end{question}
-\fi % ===== F1 END =====
 
 \begin{question}[which sequences $(\lambda_k)$]
 For which sequences $(\lambda_k)$ does~\eqref{eq:Q} hold with a constant that depends only on $(\lambda_k)$? By Theorem~\ref{thm:B}(ii) it does when $\sup_k\lambda_k/\inf_k\lambda_k<\infty$, and by Theorem~\ref{thm:D}(ii) it does not when $(\lambda_k)$ contains arbitrarily long approximate geometric progressions of ratio $2^{-q}$, as the geometric sequences $\vartheta^{\pm k}$ do. What happens for very sparse sequences such as $\lambda_k=2^{-2^k}$, which do not contain long approximate geometric progressions?
 \end{question}
 
 \begin{question}[higher dimensions]
-In $\R^d$ the answer is negative as well, for averages over balls and over cubes (Remark~\ref{rem:dim}). How do the best constants depend on $d$?
+In $\R^d$ the answer is negative as well, for averages over balls and over cubes (Remark~\ref{rem:dim}). Let $C_d(K)$ be the best constant in the $d$-dimensional analogue of~\eqref{eq:Q} over configurations with at most $K$ nonzero functions. How does $C_d(K)$ depend on $d$ and on $K$?
 \end{question}
 
 \section*{Acknowledgments}

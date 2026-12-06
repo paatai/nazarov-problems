@@ -20,6 +20,7 @@ OK   min_{m>1} sqrt(m)/ln m = e/2 (at m = e^2); (e/2) ln 450 >= ln 2 8.303328344
 OK   log2 K < 245: 6.1e-6 ln(245 ln 2) < 1e-4 3.13219462688e-5
 OK   m < 450^2: 6.1e-6 ln((6*450^2 + 29) ln 2) < 1e-4 8.32269700514e-5
 OK   m >= log2(K)/7 when log2 K >= 245: (x-35)/6 >= x/7 at x = 245
+OK   remark after Cor 5.1: 6.1e-6 ln ln K - 1e-4 > 0 iff log2 K > exp(1e-4/6.1e-6)/ln 2, which is > 1.9e7 19000114.122
 # Section 6: stopping-time construction
 OK   W_k/W_{k-1} = 8(3k+1)/(3k-2) > 8 (k = 2..10^4)
 OK   sum_{q<=k} W_q <= (8/7) W_k: 1/(1 - 1/8) = 8/7

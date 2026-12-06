@@ -1,35 +1,39 @@
 # STATUS — paper/nazarov-q9
 
-**Status: awaiting two independent paper audits; F1 section pending its checks.**
+**Status: all results verified; awaiting two independent paper audits.**
 
-`main.tex` / `main.pdf` (19 pages; 17 pages with F1 removed), sole author Paata Ivanisvili:
+`main.tex` / `main.pdf` (19 pages), sole author Paata Ivanisvili:
 "The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov".
 
 The paper quotes Nazarov's Problem 9 ("Fancy maximal function") verbatim from his undated web page *Unsolved problems* (University of Wisconsin–Madison). It cites the archived copy of 2008-08-28; the copies of 2006-09-02, 2008-08-28 and 2010-06-16 are identical. The answer is negative. Novelty: "We are not aware of earlier work on Nazarov's question" (literature searches in `targets/nazarov-q9/audit_hostile.md` §9).
+
+Verification record: `targets/nazarov-q9/AUDIT.md`.
+- The main construction is verified.
+- Section 8 got hostile VALID WITH FIXES and blind VALID.
+- The additions got hostile VALID and blind VALID: Theorem D(ii), Remark 5.2, Section 6, Proposition 7.1 and Corollary 5.1.
+- The fixes requested by these audits are applied (see below).
 
 ## Contents
 
 1. **Introduction.**
    - The verbatim problem and its interpretation. `C(K)` is the best constant with at most `K` nonzero functions; the answer is positive iff `sup_K C(K) < ∞`.
    - The easy cases: equal `λ_k` (Melas's constant `C_HL`); equal `f_k`; `Σ M_HL f_k`.
-   - Theorems A–D, the mechanism, relation to other work, and organization.
+   - Theorems A–D, the order `log K` (Section 8), the mechanism, relation to other work, and organization.
 2. **Preliminaries.** Configurations, the reduction lemma, dyadic notation, and Lemma 2.2 (transfer `M ≥ S/2`).
 3. **Upper bounds.**
    - Lemma 3.1 (summation): `1 + (4/3) ln 4K`.
    - Proof of Theorem B: (i) `C(K) ≤ C_HL(1 + (4/3) ln 4K)`; (ii) span `[λ, Λλ]` gives `2C(⌊log₂Λ⌋ + 1)`.
 4. **Proof of Theorem A** (main construction).
    - Parameters; (4.1) `T + 1 ≤ 2^{6m+29}`; conditional laws; (4.6)–(4.7).
-   - Lemma 4.1: Berry–Esseen, stated exactly, with van Beek's `C₀ ≤ 0.7975`.
-   - Lemma 4.2: Kolmogorov's maximal inequality, stated exactly.
-   - Lemma 4.3: local lower bound (binomial local bound plus Berry–Esseen).
-   - Lemma 4.4: one phase, with `γ = 3e-4` and `q₀ = 1/450`.
+   - Lemma 4.1 is Berry–Esseen, stated exactly, with van Beek's `C₀ ≤ 0.7975`. Lemma 4.2 is Kolmogorov's maximal inequality.
+   - Lemma 4.3: local lower bound. Lemma 4.4: one phase, with `γ = 3e-4` and `q₀ = 1/450`.
    - Remark 4.5: the threshold `c* = 0.82233…` for `C₀`.
    - Lemma 4.6: runs of good phases; then the proof.
 5. **Consequences.**
-   - Corollary 5.1: `C(K) ≥ 6.1e-6 ln ln K − 1e-4` for all `K ≥ 2`.
+   - Corollary 5.1: `C(K) ≥ 6.1e-6 ln ln K − 1e-4` for all `K ≥ 2`. Its right-hand side is positive only for `log₂K > 1.9e7`.
    - Theorem D(i): `λ_t = 2^{-qt}`.
    - Theorem D(ii): general criterion, covering `λ_k = k` and `λ_k = ϑ^{±k}` for every `ϑ > 1`.
-   - Theorem D(iii): bounded data, `L^p(ℓ¹) → L^{p,∞}` fails for all `p ∈ [1, ∞]`.
+   - Theorem D(iii): `L^p(ℓ¹) → L^{p,∞}` fails for all `p ∈ [1, ∞]`.
    - Span lower bound of Theorem C.
    - Remark 5.2: higher dimensions (balls and cubes).
 6. **Second construction** (stopping time, no limit theorems).
@@ -37,69 +41,76 @@ The paper quotes Nazarov's Problem 9 ("Fancy maximal function") verbatim from hi
    - Theorem 6.3: measure `≥ 3/4`.
    - Corollary 6.4: `C(K) ≥ (3/344) ln ln K − 0.03`.
 7. **Dichotomy.**
-   - Proposition 7.1: `ω(λ + λ') ≤ ω(λ) ω(λ')`; either exponential tails and bounded averages, or `ω ≡ 1`. The latter holds.
+   - Proposition 7.1: `ω(λ + λ') ≤ ω(λ) ω(λ')`. Either `ω(λ₁) < 1` for some `λ₁ > 0` (then exponential tails and bounded averages), or `ω ≡ 1`; the latter holds.
    - Corollary 7.2: with `K` labels, `ω_K(λ) ≤ 2·2^{-λ/λ_K}`, `λ_K = 2 + (8/3) ln 4K`.
-8. **[F1]** The order of growth of `C(K)`.
-   - Theorem 8.1: the terminal diagonal; `|{M ≥ 3.75e-6 m}| ≥ 1/40`, so `C(K) ≥ 1.9e-8 ln K − 1e-5` and `C(K) ≍ log K`.
-   - Corollary 8.2: span constant `≍ log log Λ`.
+8. **The order of growth of `C(K)`.**
+   - Theorem 8.1 uses the terminal diagonal: `|{M ≥ 3.75e-6 m}| ≥ 1/40`. Hence `C(K) ≥ 1.9e-8 ln K − 1e-5` and `C(K) ≍ log K`.
+   - Corollary 8.2: `1.56e-8 log₂log₂Λ − 5.5e-7 ≤ C_span(Λ) ≤ 2C_HL(1 + (4/3) ln(4⌊log₂Λ⌋ + 4))`.
    - A remark with the toy numerics.
 9. **Verification of constants and numerical experiments.** Evidence only. The text says exactly what each checker checks.
 10. **Open questions.**
-    - The order of `C(K)`: with F1, the value of `lim C(K)/ln K`; without F1, `log log K` versus `log K`.
-    - Which sequences `(λ_k)` give a finite constant, for example `2^{-2^k}`.
-    - The dependence on the dimension `d`.
+    - Does `lim C(K)/ln K` exist?
+    - Which sequences `(λ_k)` give a finite constant, for example `2^{-2^k}`?
+    - How does `C_d(K)` depend on `d` and `K`?
 
 The acknowledgments section contains exactly the required one-line sentence and is the last text before the bibliography. No company, lab or software-agent names appear anywhere else in the paper, in this file or in `code/`.
 
-## F1 (Section 8): how to remove it
+## Fixes applied before the paper audits
 
-`main.tex` has the switch `\newif\ifFone \Fonetrue` near the top. Setting `\Fonefalse` removes:
-- the last sentence of the abstract;
-- one paragraph in §1.2, one sentence in §1.4 and one in §1.5;
-- Section 8;
-- the F1 checker sentence in the numerics section.
+From `targets/nazarov-q9/audit_hostile_F1.md` (the audit's Lemmas 3.1 and 3.2 are the paper's Lemmas 4.3 and 4.4):
+- **R1, Step 1.** The text now uses the computation in the proof of Lemma 4.4(i), not Lemma 4.4's statement.
+  - Lemma 4.4's statement assumes an `F_{J_k}`-measurable diagonal, which `a*` is not.
+  - The computation is pointwise and valid for every integer offset. It is now written out: `π_j ≥ 1/(33.06 n_k)` on each of the `ηn_k + 1` levels, so the sum is `≥ η/33.06 > γ`.
+- **F-1, Step 2.** The variance bracket is `Var Ξ_k ∈ [0.99, 0.99 + 1/15] n_k²`.
+- **F-2, Step 2.** The window length is bounded by `1/√(0.99 + 1/15) > 0.972816`, so the Gaussian mass is `≥ 0.972816·φ(1.8326) ≥ 0.0723879`.
+  - Then `P(E_k) ≥ 0.0723879 − 0.000802 ≥ 0.07158`.
+  - With the length rounded down to `0.97281`, the product is `0.07238788 < 0.0723879`. This is why the paper uses `0.972816`; the fact is recorded as a check in `code/verify_constants_F1.py`.
+- **F-3, Step 4.** The chain is `C(K) ≥ 9.375e-8 log₂K/7 ≥ 1.339e-8 log₂K ≥ 1.93e-8 ln K`.
+- **Span bound.** Corollary 8.2 now states `C_span(Λ) ≥ 1.56e-8 log₂log₂Λ − 5.5e-7` for `Λ ≥ 2`.
+  - The proof is the audit's, with `m = ⌊(log₂log₂Λ − 29)/6⌋`.
+  - This bound replaces `1.9e-8 ln ln Λ − 1e-5`.
 
-It also switches the first open question to the form "order of `C(K)`: `log log K` versus `log K`". Every such passage is wrapped in `\ifFone … \fi` and marked `F1 BEGIN/END`, and no reference to Section 8 lies outside them. A `\Fonefalse` build was tested: 17 pages, no warnings, no undefined references, and the numbering shifts automatically. `main.pdf` is built with `\Fonetrue`.
+From `targets/nazarov-q9/audit_hostile_additions.md`, item 6:
+- **F-a.** Proposition 7.1(a) has `λ₁ > 0`. The proof notes that (a) holds whenever (b) fails, since `ω` is nonincreasing, and derives `ω(λ) ≤ ω(λ₁)^{⌊λ/λ₁⌋}`.
+- **F-b.** Question 10.3 asks how `C_d(K)` depends on `d` and `K`.
+- **F-c.** §1.2(b) names "every estimate `L^p(ℓ¹) → L^{p,∞}`, `1 ≤ p ≤ ∞`", and Theorem D is titled "other sequences, `L^p` estimates".
+- **F-d.** §9 says what the brute-force check of the cascade program used: `N = 8` with the text's weights, and `N = 10` with the weights multiplied by 0.5 and by 2 (4000-point Monte Carlo, agreement within 0.012).
+- **F-e.** The remark after Corollary 5.1 now says that the right-hand side is positive only for `log₂K > 1.9·10⁷`. The exact threshold is `1.90001e7`, checked in `code/verify_constants_extra.py`.
 
-**For the F1 auditors.** `audit_hostile.md` §6 rounds the Gaussian mass up to 0.072388. The true value is 0.97281·φ(1.8326) = 0.0723879, so the paper uses 0.072387. The conclusion `P(E_k) ≥ 0.072387 − 0.000802 ≥ 0.07158` is unchanged; see `code/verify_constants_F1_out.txt`. The exact `P(E_k)` at the real parameters (m = 1, 2) is 0.19–0.25.
+Removed scaffolding:
+- The switch for Section 8, all toggle markers and comments, and the alternative form of open question 10.1 are deleted. Section 8 is a permanent part of the paper.
+- Internal labels are renamed `sec:order`, `thm:order` and `cor:orderspan`.
+- The abstract now states `c ln K − C' ≤ C(K) ≤ C_HL(1 + (4/3) ln 4K)` directly.
 
-## Fixes from the audits, incorporated
-
+Earlier fixes from the audits, incorporated before this round:
 - (4.6): only `√0.99 > 0.994` is claimed (`√0.99 = 0.994987…`).
-- Lemma 4.4(iii) needs a Berry–Esseen constant `C₀ < c* = 0.82233…` (it fails at `C₀ = 1`). The paper uses van Beek's `C₀ ≤ 0.7975` and does not claim that any `C₀ ≤ 1` suffices (Remark 4.5). The original checker's line "C0<=1 suffices" concerns Lemma 4.3 only; this is stated in the paper and in `code/README.txt`.
+- Lemma 4.4(iii) needs a Berry–Esseen constant `C₀ < c* = 0.82233…` (it fails at `C₀ = 1`).
+  - The paper uses van Beek's `C₀ ≤ 0.7975` and does not claim that any `C₀ ≤ 1` suffices (Remark 4.5).
+  - The original checker's line "C0<=1 suffices" concerns Lemma 4.3 only; this is stated in the paper and in `code/README.txt`.
 - Theorem D(ii), padding fix: indices `k_t` with `t > T₀` get `f = 0`.
-
-## Additions by the paper writer, to be checked by the paper auditors
-
-- **Theorem D(ii) with a ratio factor `θ ≥ 1`.** Its proof is Theorem D(i) plus `A(f,x,h) ≥ (h'/h) A(f,x,h')`. It covers `λ_k = ϑ^{-k}` and `ϑ^{k}` for every `ϑ > 1`, so lacunary ratios that are not powers of 2 are covered.
-- **Remark 5.2 (`R^d`).** `F_t = E_t × [0,1)^{d-1}` and dyadic cubes inside balls `B(x, √d 2^{-j})` give `M_d ≥ S(x₁)/(ω_d d^{d/2})`, and `2^{-d}` for cubes. The qualitative negative answer holds in every dimension; the dependence on `d` is not studied (open question 10.3).
-- **Proposition 7.1** is stated as `ω(λ + λ') ≤ ω(λ) ω(λ')`, sharper than the audited `ω(s + 1 + t) ≤ ω(s) ω(t)`. The stopping level `J*` is included in `S_Q`, and `V_{J*−1} ≤ λ` by minimality.
-- **Explicit constants:**
-  - `C' = 1e-4` in Corollary 5.1, with the small-`K` cases;
-  - `λ_K = 2 + (8/3) ln 4K` in Corollary 7.2;
-  - Theorem C's span bound, `(3/344) ln ln log₂ Λ − 0.03` for `Λ ≥ 4`.
-- The second construction (Section 6) comes from `blind_reconstruction.md`. It was checked within the blind reconstruction and again here, with all constants in `verify_constants_extra.py`, but it has had no separate hostile audit.
 
 ## Code (`code/`, see `code/README.txt`)
 
-- **Constant checkers** (all report `ALL OK`):
+- **Constant checkers.** All three were re-run in this round, and all report `ALL OK`:
   - `verify_constants.py`: copied unchanged from `targets/nazarov-q9/code_A/`; 371 checks. Its old labels are mapped to the paper's numbering in `README.txt`.
-  - `verify_constants_extra.py`: Sections 4–6.
-  - `verify_constants_F1.py`: Section 8.
+  - `verify_constants_extra.py`: Sections 4–6 and the Corollary 5.1 threshold; 36 checks.
+  - `verify_constants_F1.py`: Section 8 and Corollary 8.2; 23 checks, including a grid test of the span bound. It also prints the exact `P(E_k) = 0.19–0.25` at the real parameters for m = 1, 2.
+  - Outputs: `verify_constants_out.txt`, `verify_constants_extra_out.txt`, `verify_constants_F1_out.txt`.
 - **Experiments** (evidence only):
   - `terminal_toy.py` (m = 3–6);
   - `block_mc.py`;
-  - `cascade_mc.py` with `check_mc.py`;
+  - `cascade_mc.py` with `check_mc.py`, re-run in this round with identical output;
   - `dyadic_lp.py` with `search2.py` and `search3.py`.
-- **Re-runs.** The toy and cascade re-runs agree with the recorded runs. The LP search is heuristic, and its re-runs gave slightly larger best ratios: D = 6 gave 1.704 against 1.691 recorded, and D = 8 gave 1.755 against 1.748. The paper therefore says "about 1.70, 1.76, 1.80".
+- **Re-runs.**
+  - The toy and cascade re-runs agree with the recorded runs.
+  - The LP search is heuristic, and its re-runs gave slightly larger best ratios: 1.704 against 1.691 recorded for D = 6, and 1.755 against 1.748 for D = 8.
+  - The paper therefore says "about 1.70, 1.76, 1.80".
 - **Hygiene.** All files are under 1 MB, outputs are `.txt`, and there are no `.npy` files.
 
 ## Build
 
-Three pdflatex runs: no warnings, no undefined references, no overfull boxes. The auxiliary files have been removed.
+Three pdflatex runs gave no warnings, no undefined references and no overfull or underfull boxes; `latexmk -c` was then run. The PDF has 19 pages.
 
-## Coordinator note (06:21 PT)
-The draft contains material beyond the verified record: Theorem D(ii) (approximate geometric progressions, λ_k = ϑ^{±k}), Remark 5.2 (ℝ^d),
-Section 6 (second construction, measure ≥ 3/4; Cor. 6.4), Proposition 7.1 (sharpened submultiplicativity), explicit constants in Cor. 5.1.
-A hostile audit (`targets/nazarov-q9/audit_hostile_additions.md`) and a blind reconstruction (`blind_reconstruction_additions.md`) of these
-items are running, as is the hostile audit of F1. Paper audits start after these return; unverified items will be removed.
+## Coordinator note (06:21 PT) — resolved
+
+The audits it mentions have returned, and every listed item was verified (`targets/nazarov-q9/AUDIT.md`). Nothing was removed.
