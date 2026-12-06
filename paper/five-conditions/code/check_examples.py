@@ -127,12 +127,12 @@ def part_spine():
         print(f"  L={L:2d}, eta={str(eta):5s}: (1.1)=1, (1.2)={float(c12_0):8.4f} (strict {float(c12_0 - 4 * (1 - eta) ** 2):8.4f}),"
               f" (1.3)={float(sup['c13']):.4f} < 8/3, (T0-1)={float(t1_0):8.4f} (strict {float(t1s_0):8.4f}),"
               f" (T0-2)={float(sup['t2']):.4f} <= 16")
-    print("  all closed forms and bounds of Example 4.3 hold exactly (averages, (1.2) at every J_n, strict (1.2),"
-          " (1.3) and (T0-2) bounds, diagonal lower bounds for (T0-1) in both readings)")
+    print("  all closed forms and bounds of Example 4.5 hold exactly (averages, (1.2) at every J_n, strict (1.2),"
+          " (1.3) and (T0-2) bounds, diagonal lower bounds for (T0-1) in both readings), and Remark 4.6")
 
 
 def part_gluing():
-    print("\n== Lemma 4.1 (gluing), exact: blocks at [1,2), [2,3), [3,4) of the window [0,4), background 1")
+    print("\n== Lemma 4.2 (gluing), exact: blocks at [1,2), [2,3), [3,4) of the window [0,4), background 1")
     L = 4
     b1 = spine_block(L, Fr(1, 4))
     b2 = tuple(reversed(spine_block(L, Fr(1, 3))))           # mirrored block (w, v)

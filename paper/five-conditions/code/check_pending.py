@@ -1,7 +1,7 @@
 """Checks for Section 7 (statements under independent verification).
 
 Run: python3 check_pending.py > check_pending.txt
-Part 1 (block E1) is a floating-point check; Part 2 (Lemma 7.2, Propositions 7.3, 7.4, Corollary 7.5) is exact.
+Part 1 (Example 7.1) is a floating-point check; Part 2 (Lemma 7.4, Propositions 7.5, 7.7, Corollary 7.8) is exact.
 """
 import random
 from fractions import Fraction as Fr

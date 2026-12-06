@@ -1,4 +1,4 @@
-"""Exact rational checks of Lemma 2.1, Lemma 3.1, Theorem 3.2 (both readings) and Remark 3.6 on random trees.
+"""Exact rational checks of Lemma 2.1, Lemma 3.1, Theorem 3.2, Corollary 3.3 and Remark 3.4 on random trees.
 
 Run: python3 check_theorem1.py > check_theorem1.txt
 Everything is exact (fractions.Fraction); square roots are handled by squaring (fc_lib.sqrt_le).
@@ -64,11 +64,11 @@ def check_tree(v, w, do_brute, full_sum):
         stats["ineq"] += 2
         if bound1 + 4 * s > 0:
             worst = max(worst, nd["c12"] / (bound1 + 4 * s))
-        # Corollary 3.4 (strict reading): t1 <= (sqrt T1s + 4 sqrt Q)^2 and the resulting (1.2) bound
-        assert sqrt_le(nd["t1"] - T1s - 16 * Q, 8, Q * T1s), "Minkowski step"
-        assert sqrt_le(nd["t2"] - T2s - 16 * Q, 8, Q * T2s), "Minkowski step (mirror)"
-        assert sqrt_le(nd["c12"] - Fr(160, 3) * Q - 3 * T1s, 24, Q * T1s), "Corollary 3.4"
-        assert sqrt_le(nd["c13"] - Fr(160, 3) * Q - 3 * T2s, 24, Q * T2s), "Corollary 3.4 (mirror)"
+        # Corollary 3.3 (strict reading): t1 <= (sqrt T1s + 4 sqrt Q)^2 and the resulting (1.2) bound
+        assert sqrt_le(nd["t1"] - T1s - 16 * Q, 8, Q * T1s), "Corollary 3.3, first bound"
+        assert sqrt_le(nd["t2"] - T2s - 16 * Q, 8, Q * T2s), "Corollary 3.3, first bound (mirror)"
+        assert sqrt_le(nd["c12"] - Fr(160, 3) * Q - 3 * T1s, 24, Q * T1s), "Corollary 3.3"
+        assert sqrt_le(nd["c13"] - Fr(160, 3) * Q - 3 * T2s, 24, Q * T2s), "Corollary 3.3 (mirror)"
         assert nd["c12"] <= nd["c12s"] + 4 * Q and nd["c13"] <= nd["c13s"] + 4 * Q, "strict vs non-strict (1.2)"
         stats["ineq"] += 6
     root = loc[(0, 0)]
@@ -119,7 +119,7 @@ def family(rng, name, N):
 
 
 def spine_family(N, c, delta):
-    """Remark 3.6: y = 1 - delta on the left spine, v = 1 except x = -c at the last spine node."""
+    """Remark 3.4: y = 1 - delta on the left spine, v = 1 except x = -c at the last spine node."""
     def xy(k, i):
         if i == 0:
             return (-c if k == N - 1 else Fr(0)), 1 - delta
@@ -154,13 +154,13 @@ def main():
     print("largest ratio C12/((16/3)Q+3T) per family:",
           ", ".join(f"{k} {float(v):.5f}" for k, v in best.items()))
 
-    print("\nRemark 3.6, extremal spine family (c = 1/9, y = 1 - 2^-40 on the left spine):")
+    print("\nRemark 3.4, extremal spine family (c = 1/9, y = 1 - 2^-40 on the left spine):")
     for N in (4, 6, 8, 10):
         v, w = spine_family(N, Fr(1, 9), Fr(1, 2 ** 40))
         st, ratio, worst = check_tree(v, w, do_brute=(N <= 4), full_sum=(N <= 6))
         print(f"  N={N:2d}: C12/((16/3)Q+3T) = {float(ratio):.6f}   (limit 27/34 = {27 / 34:.6f};"
               f" (27/34)(1-2^-N) = {27 / 34 * (1 - 2 ** -N):.6f})")
-    print("\nRemark 3.6, c = 0 (T = 0): C12/Q")
+    print("\nRemark 3.4, c = 0 (T = 0): C12/Q")
     for N in (4, 8, 12):
         v, w = spine_family(N, Fr(0), Fr(1, 2 ** 40))
         nodes, _ = build(v, w)
