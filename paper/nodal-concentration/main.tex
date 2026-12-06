@@ -117,27 +117,29 @@ Theorem~\ref{thm:nine} uses only Sections~\ref{sec:prelim}--\ref{sec:stab}, and 
 For every $\gamma>0$ there is $C_\gamma<\infty$ such that $\Var N(f_n)\le C_\gamma n^{10/3+\gamma}$ for all $n\ge1$.
 \end{corollary}
 
-Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the companion paper \cite{Iva26}, which in turn improved the bound $n^{4-2/15}$ that follows from $c(\eps)\gtrsim\eps^{15}$ \cite{NS20}. A bound of the form \eqref{eq:main} with rate $\eps^p$ and a prefactor independent of $\eps$ gives $\Var N(f_n)\lesssim n^{4-2/p}$. This is why the prefactors matter, and why Theorem~\ref{thm:nine} (with $p$ slightly above $9$) does not improve $n^{7/2}$, while Theorem~\ref{thm:main} does.
+Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the companion paper \cite{Iva26}, which in turn improved the bound $n^{4-2/15}$ recorded in \cite[\S1]{NS20}; that bound follows from the proof of \cite{NS09}, which gives $c(\eps)\gtrsim\eps^{15}$ with a prefactor independent of $\eps$ for the concentration around the median. A bound of the form \eqref{eq:main} with rate $\eps^p$ and a prefactor independent of $\eps$ gives $\Var N(f_n)\lesssim n^{4-2/p}$. This is why the prefactors matter, and why Theorem~\ref{thm:nine} (with $p$ slightly above $9$) does not improve $n^{7/2}$, while Theorem~\ref{thm:main} does.
 
 \begin{remark}[Constants]\label{rem:constants}
-(a) The prefactors $16$ and $C'_m$ do not depend on $\eps$ or $n$. The constant $c_0$ in Theorem~\ref{thm:nine} is absolute; it could be made explicit in terms of the constants $C_0$, $C_1$, $\cFK$ of the facts quoted from \cite{NS09} in Section~\ref{sec:prelim}. The constants $c_m$ and $C'_m$ in Theorem~\ref{thm:main} are not effective, because they depend on a threshold $n_m$ that comes from the Mehler--Heine asymptotics (Lemma~\ref{lem:smallball}).
+(a) The prefactors $16$ and $C'_m$ do not depend on $\eps$ or $n$. The constant $c_0$ in Theorem~\ref{thm:nine} is absolute; it could be made explicit in terms of the constants $C_0$, $C_1$, $\cFK$ of the facts quoted from \cite{NS09} in Section~\ref{sec:prelim}. The constant $c_m$ in Theorem~\ref{thm:main} is explicit in terms of $C_m$ (Lemma~\ref{lem:smallball}) and the constants $C_0$, $C_1$, $\cFK$, $\CB$, $\CJ$. The prefactor $C'_m$ is not effective, because it depends on a threshold $n_m$ that comes from the Mehler--Heine asymptotics (Lemma~\ref{lem:smallball}).
 
 (b) The constant $c_m$ produced by the proof is at most an absolute constant times $C_m^{-2/m}$, where $C_m$ is the small-ball constant of Lemma~\ref{lem:smallball}, and $\log C_m\ge(\frac14-o(1))\,m^2\log m$ as $m\to\infty$ (Remark~\ref{rem:Cm}). Hence the constants $c_\gamma$ obtained from the proof decay faster than $e^{-C/\gamma}$ for every $C$ as $\gamma\to0$. Letting $m$ grow as $\eps\to0$ therefore does not help: the proof gives no bound $c(\eps)\ge\eps^{3+\gamma(\eps)}$ with $\gamma(\eps)\to0$, and we make no such claim.
 
-(c) Theorems~\ref{thm:main} and~\ref{thm:nine} concern the median $a_n$. Passing to the limit $a=\lim_n\E N(f_n)/n^2$ of \cite{NS09} costs only a factor $2$ in $\eps$ (Lemma~\ref{lem:median}).
+(c) Theorems~\ref{thm:main} and~\ref{thm:nine} concern the median $a_n$. Passing to the limit $a=\lim_n\E N(f_n)/n^2$ of \cite{NS09} costs a factor $2$ in $\eps$, and the prefactor then depends on $\eps$ (non-effectively, through the unknown rate of convergence of $a_n$ to $a$), as is allowed in \cite[Theorem~1.1]{NS09} (Lemma~\ref{lem:median}).
+
+(d) The proof gives \eqref{eq:main} with $\log^{3+6/m}(e/\eps)$ in place of $\log^5(e/\eps)$ (Section~\ref{sec:proofs}); we state the simpler form.
 \end{remark}
 
 \subsection{Where the powers of \texorpdfstring{$\varepsilon$}{epsilon} go}\label{sec:powers}
-The proof in \cite{NS09} has two parts. (i) A one-sided stability statement: outside an exceptional set of probability at most $e^{-c\tau^2n}$, every perturbation $g\in\Hn$ with $\|g\|\le\rho$ satisfies $N(f+g)\ge N(f)-\eps n^2$. (ii) Gaussian isoperimetry \cite[Claim~2.11]{NS09}, which turns (i) into concentration around the median with $c(\eps)\simeq\min(\rho^2,\tau^2)$ \cite[\S4.1]{NS09}. In \cite[\S\S4.2--4.4]{NS09} powers of $\eps$ are lost in three places.
+The proof in \cite{NS09} has two parts. (i) A one-sided stability statement: outside an exceptional set of probability at most $e^{-c\tau^2n}$, every perturbation $g\in\Hn$ with $\|g\|\le\rho$ satisfies $N(f+g)\ge N(f)-\eps n^2$. (ii) Gaussian isoperimetry \cite[Claim~2.11]{NS09}, which turns (i) into concentration around the median with $c(\eps)\simeq\min(\rho^2,\tau^2)$ \cite[\S\S4.1 and~4.4]{NS09}. In \cite[\S\S4.2--4.4]{NS09} powers of $\eps$ are lost in three places.
 \begin{itemize}
 \item[(a)] Stability is proved on disks of radius about $R/n$. The nodal lines of diameter larger than $R/n$ (there are $\lesssim n^2/R$ of them) are discarded, so $R\simeq1/\eps$.
 \item[(b)] Each of the at most $\delta n^2$ unstable disks may meet $\simeq R^2$ nodal lines (by the Faber--Krahn property), so $\delta R^2\ll\eps$, that is, $\delta\simeq\eps^3$. In the same way the perturbation radius must satisfy $\rho^2\ll\eps\alpha^2R^{-2}\simeq\eps^3\alpha^2$, where $\alpha$ is the level below which a point counts as near-critical.
 \item[(c)] In the estimate of the exceptional set, the Hessian of $f$ on most unstable disks is bounded only by $\delta^{-1/2}n^2$. This forces $\alpha\ll\delta^2\simeq\eps^6$.
 \end{itemize}
-Hence $\rho^2\simeq\eps^3\alpha^2\simeq\eps^{15}$, and the exceptional set costs $\tau^2\simeq\eps^{15}$ as well. We remove the three losses as follows.
+Hence $\rho^2\simeq\eps^3\alpha^2\simeq\eps^{15}$, and the exceptional set costs $\tau^2\simeq\eps^{15}$ as well; this is the outcome of the optimisation in \cite[\S4.4]{NS09}. We remove the three losses as follows.
 \begin{itemize}
 \item[(a$'$)] Stability is local (Lemma~\ref{lem:local}): a nodal line survives a small perturbation unless it passes within distance $2/n$ of a ``bad'' cell of radius $1/n$. No large disks are used and no lines are discarded.
-\item[(b$'$)] If $f$ is regular, then at most $C\theta^{1/3}n^2$ of its nodal lines pass within distance $2/n$ of any given $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c_m\theta^{3+6/m}n}$ this improves to $C_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of the nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
+\item[(b$'$)] If $f$ is regular, then at most $C\theta^{1/3}n^2$ of its nodal lines pass within distance $2/n$ of any given $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c^{\mathrm{ML}}_m\theta^{3+6/m}n}$ this improves to $C^{\mathrm{ML}}_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of the nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
 \item[(c$'$)] On all but a few near-critical cells the Hessian is at most $C\sqrt{\log(1/\delta)}\,n^2$, by Gaussian concentration of a local $L^2$ amplitude (Proposition~\ref{prop:exc}). Hence $\alpha\simeq\delta/\log(1/\delta)$.
 \end{itemize}
 Table~\ref{tab:powers} summarizes the bookkeeping.
@@ -296,9 +298,9 @@ The map $\Gamma\mapsto\Omega(\Gamma)$ is injective. Indeed, suppose that $\Omega
 \end{proof}
 
 \begin{lemma}\label{lem:count}
-Let $\CN=\frac9{4\cFK}+\frac{C_1}2$. For every $u\in\Hn\setminus\Esing$ and every finite set $P\subset\Sph$ with $k\ge1$ points,
+Let $\CN=\frac9{4\cFK}+\frac{C_1}2$. For every $u\in\Hn\setminus\Esing$ and every finite set $Q\subset\Sph$ with $k\ge1$ points,
 \[
-\#\{\Gamma\text{ component of }Z(u):\ d(\Gamma,z)<2/n\text{ for some }z\in P\}\le\CN\,k^{1/3}n^{4/3}.
+\#\{\Gamma\text{ component of }Z(u):\ d(\Gamma,z)<2/n\text{ for some }z\in Q\}\le\CN\,k^{1/3}n^{4/3}.
 \]
 \end{lemma}
 
@@ -408,7 +410,7 @@ Fix $\eps\in(0,1)$ and put $L=\log(e/\eps)$,
 \[
 \theta=(\eps/\CN)^3,\qquad\delta=\theta/2,\qquad\alpha=\alpha_*(\delta),\qquad\rho=\alpha\Bigl(\frac{\theta}{2M_0C_0^2}\Bigr)^{1/2},\qquad E=\End(\alpha,\delta)\cup\Esing .
 \]
-Since $\cFK\le\frac12$, we have $\CN\ge\frac92$, so $\theta\le1$ and $\delta\le\frac12$. Let $u\notin E$, $\|g\|\le\rho$ and $u+g\notin\Esing$. By Lemma~\ref{lem:stab} and Lemma~\ref{lem:count} (with $P=\{z_i\}_{i\in B}$; there is nothing to prove if $B=\varnothing$),
+Since $\cFK\le\frac12$, we have $\CN\ge\frac92$, so $\theta\le1$ and $\delta\le\frac12$. Let $u\notin E$, $\|g\|\le\rho$ and $u+g\notin\Esing$. By Lemma~\ref{lem:stab} and Lemma~\ref{lem:count} (with $Q=\{z_i\}_{i\in B}$; there is nothing to prove if $B=\varnothing$),
 \[
 N(u+g)\ge N(u)-\CN(\theta n^2)^{1/3}n^{4/3}=N(u)-\eps n^2 .
 \]
@@ -429,7 +431,7 @@ By \cite{NS09}, $\E N(f_n)/n^2$ converges to a positive limit $a$. Write $X_n=N(
 
 \section{Local multiplicity}\label{sec:mult}
 
-In this section we bound the number of nodal lines near a set of $\theta n^2$ cells by $C_m\theta\log(e/\theta)\,n^2$, outside an event of probability $3e^{-c_m\theta^{3+6/m}n}$. For $u\in\Hn$ and $z\in\Sph$ let $\Ann(z)=\{x:2/n\le d(x,z)\le3/n\}$ and
+In this section we bound the number of nodal lines near a set of $\theta n^2$ cells by $C^{\mathrm{ML}}_m\theta\log(e/\theta)\,n^2$, outside an event of probability $3e^{-c^{\mathrm{ML}}_m\theta^{3+6/m}n}$ (Proposition~\ref{prop:mult}). For $u\in\Hn$ and $z\in\Sph$ let $\Ann(z)=\{x:2/n\le d(x,z)\le3/n\}$ and
 \[
 K_0(u;z)=\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z)<2/n\},\qquad s_A(u;z)=\max_{x\in\Ann(z)}|u(x)| .
 \]
@@ -438,26 +440,26 @@ K_0(u;z)=\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z)<2/n\},\qquad s_A(u;z)=\
 For $\beta>0$ we write $S_\beta=\{\zeta\in\C:|\Imag\zeta|\le\beta\}$.
 
 \begin{lemma}\label{lem:twoconst}
-Let $g$ be an entire function, $\beta>0$, $\Ms=\sup_{S_\beta}|g|<\infty$, and let $\varphi_0\in\R$ with $|g(\varphi_0)|=\mu:=\sup_\R|g|>0$. Let $J=[c-\ell,c+\ell]\subset\R$ with $0<\ell<\beta/2$, and $D=|c-\varphi_0|$. Then
+Let $g$ be an entire function, $\beta>0$, $\Ms=\sup_{S_\beta}|g|<\infty$, and let $\varphi_0\in\R$ with $|g(\varphi_0)|=\mu:=\sup_\R|g|>0$. Let $J=[b-\ell,b+\ell]\subset\R$ with $0<\ell<\beta/2$, and $d_0=|b-\varphi_0|$. Then
 \[
-\max_J|g|\ge\mu\,(\mu/\Ms)^{K},\qquad K=\frac{\beta}{\ell}\exp\Bigl(\frac{\pi(D+\ell)}{\beta}\Bigr).
+\max_J|g|\ge\mu\,(\mu/\Ms)^{K},\qquad K=\frac{\beta}{\ell}\exp\Bigl(\frac{\pi(d_0+\ell)}{\beta}\Bigr).
 \]
 \end{lemma}
 
 \begin{proof}
-Let $\mu_J=\max_J|g|$. Then $\mu_J>0$, since otherwise $g\equiv0$. We may assume $\mu_J<\mu$. Put $L_1=\log(\mu/\mu_J)>0$, $L_2=\log(\Ms/\mu)\ge0$ and $v=\log|g|$, a subharmonic function with $v\le\log\Ms$ on $S_\beta$. On the half-strip $S_+=\{0<\Imag\zeta<\beta\}$ let $\omega_J$ be the harmonic measure of $J$ (a part of the lower boundary line). The map $\zeta\mapsto e^{\pi\zeta/\beta}$ takes $S_+$ onto the upper half-plane, and gives $\omega_J(\xi+iy)=\int_JP_y(x-\xi)\,dx$ with
+Let $\mu_J=\max_J|g|$. Then $\mu_J>0$, since otherwise $g\equiv0$. We may assume $\mu_J<\mu$. Put $L_1=\log(\mu/\mu_J)>0$, $L_2=\log(\Ms/\mu)\ge0$ and $v=\log|g|$, a subharmonic function with $v\le\log\Ms$ on $S_\beta$. On the strip $S_+=\{0<\Imag\zeta<\beta\}$ let $\omega_J$ be the harmonic measure of $J$ (a part of the lower boundary line). The map $\zeta\mapsto e^{\pi\zeta/\beta}$ takes $S_+$ onto the upper half-plane, and gives $\omega_J(\xi+iy)=\int_JP_y(x-\xi)\,dx$ with
 \[
 P_y(x)=\frac{\sin(\pi y/\beta)}{2\beta\,[\cosh(\pi x/\beta)-\cos(\pi y/\beta)]}\qquad(0<y<\beta).
 \]
 Define the bounded harmonic function $h(\zeta)=\log\mu-L_1\,\omega_J(\zeta)+L_2\Imag\zeta/\beta$ on $S_+$, and note that $h\ge\log\mu-L_1=\log\mu_J$. At points $x\in\R\setminus J$, $h(\zeta)\to\log\mu$ while $\limsup v\le v(x)\le\log\mu$; at interior points of $J$, $h(\zeta)\to\log\mu_J$ while $\limsup v\le\log\mu_J$; at the endpoints of $J$, $\limsup v\le\log\mu_J\le\liminf h$; on the upper line, $h(\zeta)\to\log\Ms\ge\limsup v$.
 
-We show that $v\le h$ on $S_+$. The function $w(\zeta)=\Real\cosh\bigl(\pi(\zeta-i\beta/2)/(2\beta)\bigr)$ is harmonic, and $w(\zeta)\ge\cosh(\pi\Real\zeta/(2\beta))/\sqrt2$ on $\overline{S_+}$, since $|\Imag(\pi(\zeta-i\beta/2)/(2\beta))|\le\pi/4$ there. Fix $t>0$. On the rectangle $Q_X=(-X,X)\times(0,\beta)$ the function $v-h-tw$ is subharmonic. Its upper limits at the horizontal sides are at most $0$ by the boundary behaviour above, and near the vertical sides $v-h-tw\le\log(\Ms/\mu_J)-t\cosh(\pi(X-1)/(2\beta))/\sqrt2<0$ when $X$ is large. By the maximum principle $v\le h+tw$ on $Q_X$ for all large $X$, hence on $S_+$, and letting $t\to0$ gives $v\le h$ on $S_+$. The same argument applied to $\zeta\mapsto h(\bar\zeta)$ and $\zeta\mapsto w(\bar\zeta)$ on $S_-=\{-\beta<\Imag\zeta<0\}$ gives $v(\zeta)\le h(\bar\zeta)$ there.
+We show that $v\le h$ on $S_+$. The function $w(\zeta)=\Real\cosh\bigl(\pi(\zeta-i\beta/2)/(2\beta)\bigr)$ is harmonic, and $w(\zeta)\ge\cosh(\pi\Real\zeta/(2\beta))/\sqrt2$ on $\overline{S_+}$, since $|\Imag(\pi(\zeta-i\beta/2)/(2\beta))|\le\pi/4$ there. Fix $t>0$. On the rectangle $Q_X=(-X,X)\times(0,\beta)$ the function $v-h-tw$ is subharmonic. Its upper limits at the horizontal sides (corners included) are at most $0$ by the boundary behaviour above, and on the vertical sides $v-h-tw\le\log(\Ms/\mu_J)-t\cosh(\pi X/(2\beta))/\sqrt2<0$ when $X$ is large. By the maximum principle $v\le h+tw$ on $Q_X$ for all large $X$, hence on $S_+$, and letting $t\to0$ gives $v\le h$ on $S_+$. The same argument applied to $\zeta\mapsto h(\bar\zeta)$ and $\zeta\mapsto w(\bar\zeta)$ on $S_-=\{-\beta<\Imag\zeta<0\}$ gives $v(\zeta)\le h(\bar\zeta)$ there.
 
 Let $0<s\le\beta/2$. By the sub-mean-value property at $\varphi_0$, using the two bounds on the upper and lower half-circles,
 \[
 \log\mu=v(\varphi_0)\le\frac1\pi\int_0^\pi h(\varphi_0+se^{i\psi})\,d\psi=\log\mu-L_1W+L_2\frac{2s}{\pi\beta},\qquad W=\frac1\pi\int_0^\pi\omega_J(\varphi_0+se^{i\psi})\,d\psi .
 \]
-For a lower bound on $W$ we use $\cosh a-\cos b\le2e^{|a|}$ and $\sin(\pi y/\beta)\ge2y/\beta$ for $0<y\le\beta/2$. For $\zeta=\varphi_0+se^{i\psi}$ and $x\in J$ we have $|x-\Real\zeta|\le D+\ell+s$, so $\omega_J(\zeta)\ge(\ell s\sin\psi/\beta^2)\,e^{-\pi(D+\ell+s)/\beta}$ and $W\ge\frac{2\ell s}{\pi\beta^2}e^{-\pi(D+\ell+s)/\beta}$. Therefore $L_1\le\frac{2s}{\pi\beta W}L_2\le\frac\beta\ell e^{\pi(D+\ell+s)/\beta}L_2$, and letting $s\to0$ gives $L_1\le KL_2$, which is the claim.
+For a lower bound on $W$ we use $\cosh(\pi x/\beta)-\cos(\pi y/\beta)\le2e^{\pi|x|/\beta}$ and $\sin(\pi y/\beta)\ge2y/\beta$ for $0<y\le\beta/2$. For $\zeta=\varphi_0+se^{i\psi}$ and $x\in J$ we have $|x-\Real\zeta|\le d_0+\ell+s$, so $\omega_J(\zeta)\ge(\ell s\sin\psi/\beta^2)\,e^{-\pi(d_0+\ell+s)/\beta}$ and $W\ge\frac{2\ell s}{\pi\beta^2}e^{-\pi(d_0+\ell+s)/\beta}$. Therefore $L_1\le\frac{2s}{\pi\beta W}L_2\le\frac\beta\ell e^{\pi(d_0+\ell+s)/\beta}L_2$, and letting $s\to0$ gives $L_1\le KL_2$, which is the claim.
 \end{proof}
 
 \begin{lemma}\label{lem:zeros}
@@ -469,7 +471,7 @@ Then the number of zeros of $g$ in $[\varphi_0-\pi,\varphi_0+\pi)$, counted with
 \end{lemma}
 
 \begin{proof}
-Let $J_j=[\varphi_0+(2j-1)\ell,\varphi_0+(2j+1)\ell]$ for $|j|\le p$; their union contains $[\varphi_0-\pi,\varphi_0+\pi]$. Pick $a_j\in J_j$ with $|g(a_j)|=\mu_j:=\max_{J_j}|g|$. Lemma~\ref{lem:twoconst} with $D=2|j|\ell$ gives $\log(\Ms/\mu_j)\le(1+K_j)\log(\Ms/\mu)$. The closed disk $\bar D(a_j,\beta)\subset\C$ lies in $S_\beta$, and $J_j\subset\bar D(a_j,2\ell)$. By Jensen's formula on $\bar D(a_j,\beta)$, every zero in $\bar D(a_j,2\ell)$ contributes at least $\log(\beta/(2\ell))>0$, so $g$ has at most $\log(\Ms/\mu_j)/\log(\beta/(2\ell))$ zeros in $J_j$. Summing over $j$ gives the claim.
+Let $J_j=[\varphi_0+(2j-1)\ell,\varphi_0+(2j+1)\ell]$ for $|j|\le p$; their union contains $[\varphi_0-\pi,\varphi_0+\pi]$. Pick $a_j\in J_j$ with $|g(a_j)|=\mu_j:=\max_{J_j}|g|$. Lemma~\ref{lem:twoconst} with $b=\varphi_0+2j\ell$ and $d_0=2|j|\ell$ gives $\log(\Ms/\mu_j)\le(1+K_j)\log(\Ms/\mu)$. The closed disk $\bar D(a_j,\beta)\subset\C$ lies in $S_\beta$, and $J_j\subset\bar D(a_j,2\ell)$. By Jensen's formula on $\bar D(a_j,\beta)$, every zero in $\bar D(a_j,2\ell)$ contributes at least $\log(\beta/(2\ell))>0$, so $g$ has at most $\log(\Ms/\mu_j)/\log(\beta/(2\ell))$ zeros in $J_j$. Summing over $j$ gives the claim.
 \end{proof}
 
 \subsection{A local count of nodal lines}
@@ -553,7 +555,7 @@ $\Sigma_\infty$ is positive definite. Indeed, by the integral representation $J_
 \]
 For $l\ge1$ the power series $J_l(\frac52)=\sum_{k\ge0}(-1)^k(\frac54)^{l+2k}/(k!(l+k)!)$ \cite[(10.2.2)]{DLMF} is alternating with terms decreasing in absolute value (the ratio of consecutive terms is at most $\frac{25}{32}$), so $0<J_l(\frac52)\le(\frac54)^l/l!$. If the form vanishes, then $\sum_jc_j\zeta_j^l=0$ for $l=1,\dots,m$, where $\zeta_j=e^{-i\psi_j}$ are distinct and nonzero; by the Vandermonde determinant, $c=0$.
 
-Hence $\det\Sigma_\infty>0$, and there is $n_m$ with $\det\Sigma_n\ge\frac12\det\Sigma_\infty$ for $n\ge n_m$. For such $n$ the density of $(f(x_1),\dots,f(x_m))$ is at most $(2\pi)^{-m/2}(\det\Sigma_\infty/2)^{-1/2}$, and
+Hence $\det\Sigma_\infty>0$, and there is $n_m$ with $\det\Sigma_n\ge\frac12\det\Sigma_\infty$ for $n\ge n_m$. Since (MH) is used only qualitatively, this argument gives no explicit value of $n_m$. For such $n$ the density of $(f(x_1),\dots,f(x_m))$ is at most $(2\pi)^{-m/2}(\det\Sigma_\infty/2)^{-1/2}$, and
 \[
 \Prob\{s_A(f;z)\le\eta\}\le\Prob\{\max_j|f(x_j)|\le\eta\}\le(2\eta)^m(2\pi)^{-m/2}(\det\Sigma_\infty/2)^{-1/2}=C_m\eta^m .\qedhere
 \]
@@ -642,24 +644,24 @@ We have $\log(e/\delta)\le(3+\log A)L$. By \eqref{eq:alphastar}, $\alpha\ge c_4\
 \[
 \Prob\Bigl\{\Bigl|\frac{N(f)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le28\exp\Bigl(-c_m\frac{\eps^{3+6/m}}{L^5}n\Bigr)
 \]
-with some $c_m>0$. For $n<n_*$ the left side is at most $1\le e^{c_mn_*}\exp(-c_m\eps^{3+6/m}n/L^5)$. This proves \eqref{eq:main} with $C'_m=\max(28,e^{c_mn_*})$.
+with some $c_m>0$. For $n<n_*$ the left side is at most $1\le e^{c_mn_*}\exp(-c_m\eps^{3+6/m}n/L^5)$. This proves \eqref{eq:main} with $C'_m=\max(28,e^{c_mn_*})$. Since $\eps^{6/m}L^{2-6/m}$ is bounded on $(0,1)$, $\eps^3/L^5$ is at least a constant depending only on $m$ times $\eps^{3+6/m}/L^{3+6/m}$; hence the same argument gives \eqref{eq:main} with $\log^{3+6/m}(e/\eps)$ in place of $\log^5(e/\eps)$.
 
 Given $\gamma>0$, choose $m\ge3$ with $6/m<\gamma$. Then $\eps^{3+6/m}/\log^5(e/\eps)\ge c'_\gamma\eps^{3+\gamma}$ for $\eps\in(0,1)$, and Lemma~\ref{lem:median}, with $\kappa(\eps)=c_mc'_\gamma\eps^{3+\gamma}$, shows that \cite[Theorem~1.1]{NS09} holds with $c(\eps)=c_mc'_\gamma2^{-3-\gamma}\eps^{3+\gamma}$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:var}]
-It suffices to consider $\gamma\in(0,1]$. Choose $m\ge3$ with $6/m\le9\gamma/4$, and put $q=3+6/m+9\gamma/4$, so that $q-3\le9\gamma/2$. Since $\log^5(e/\eps)\le C_\gamma\eps^{-9\gamma/4}$ on $(0,1)$, Theorem~\ref{thm:main} gives, with $X=N(f_n)/n^2$,
+It suffices to consider $\gamma\in(0,1]$. Choose $m\ge3$ with $6/m\le9\gamma/4$, and put $p_\gamma=3+6/m+9\gamma/4$, so that $p_\gamma-3\le9\gamma/2$. Since $\log^5(e/\eps)\le C_\gamma\eps^{-9\gamma/4}$ on $(0,1)$, Theorem~\ref{thm:main} gives, with $X=N(f_n)/n^2$,
 \[
-\Prob\{|X-a_n|>\eps\}\le C'_m e^{-c\eps^qn}\qquad(0<\eps<1),
+\Prob\{|X-a_n|>\eps\}\le C'_m e^{-c\eps^{p_\gamma}n}\qquad(0<\eps<1),
 \]
-where $c>0$ depends only on $\gamma$. By Lemma~\ref{lem:regular}, $0\le X\le1/\cFK$ and $a_n\in[0,1/\cFK]$, so $|X-a_n|\le1/\cFK$. For $1\le\eps\le1/\cFK$ we use $\Prob\{|X-a_n|>\eps\}\le\Prob\{|X-a_n|>\frac12\}\le C'_me^{-c2^{-q}n}$. Hence
+where $c>0$ depends only on $\gamma$. By Lemma~\ref{lem:regular}, $0\le X\le1/\cFK$ and $a_n\in[0,1/\cFK]$, so $|X-a_n|\le1/\cFK$. For $1\le\eps\le1/\cFK$ we use $\Prob\{|X-a_n|>\eps\}\le\Prob\{|X-a_n|>\frac12\}\le C'_me^{-c2^{-p_\gamma}n}$. Hence
 \begin{align*}
 \Var N(f_n)\le n^4\,\E(X-a_n)^2&=n^4\int_0^{1/\cFK}2\eps\,\Prob\{|X-a_n|>\eps\}\,d\eps\\
-&\le n^4\Bigl(\int_0^\infty2\eps\,C'_me^{-c\eps^qn}\,d\eps+\frac{C'_me^{-c2^{-q}n}}{\cFK^2}\Bigr).
+&\le n^4\Bigl(\int_0^\infty2\eps\,C'_me^{-c\eps^{p_\gamma}n}\,d\eps+\frac{C'_me^{-c2^{-p_\gamma}n}}{\cFK^2}\Bigr).
 \end{align*}
-The substitution $\eps=tn^{-1/q}$ shows that the first integral is $C n^{-2/q}$, and the second term is $O(n^{-2/q})$ as well. Thus $\Var N(f_n)\le Cn^{4-2/q}$, and
+The substitution $\eps=tn^{-1/p_\gamma}$ shows that the first integral is $C n^{-2/p_\gamma}$, and the second term is $O(n^{-2/p_\gamma})$ as well. Thus $\Var N(f_n)\le Cn^{4-2/p_\gamma}$, and
 \[
-4-\frac2q=\frac{10}3+\frac{2(q-3)}{3q}\le\frac{10}3+\frac{2(q-3)}9\le\frac{10}3+\gamma .\qedhere
+4-\frac2{p_\gamma}=\frac{10}3+\frac{2(p_\gamma-3)}{3p_\gamma}\le\frac{10}3+\frac{2(p_\gamma-3)}9\le\frac{10}3+\gamma .\qedhere
 \]
 \end{proof}
 
@@ -675,7 +677,7 @@ We explain why we expect the exponent $3$ to be the limit of the one-sided schem
 In all three items the count ``number of cells times squared level'' gives $\eps\cdot\eps^2=\eps^3$. This does not prove that no choice of parameters beats $3$; for instance, the values of $f$ on different cells are not independent ($\dim\Hn=2n+1$). We expect, however, that going below $3$ requires a genuinely two-sided argument, one that also accounts for the nodal lines a perturbation creates, or a decomposition of martingale or Efron--Stein type.
 \end{remark}
 
-In the other direction, a construction as in \cite[\S6]{NS09}, which makes $f$ close to a multiple of a zonal harmonic on a cap of radius $r$, lowers $N(f)/n^2$ by about $r^2$ and plausibly costs a probability of order $e^{-Crn}$. This suggests that $c(\eps)\lesssim\eps^{1/2}$, that is, $p_*\ge\frac12$. We have not verified this heuristic. We close with the questions that remain open.
+In the other direction, a construction as in \cite[\S6]{NS09}, which makes $f$ close to a multiple of a zonal harmonic on a cap of radius $r$, lowers $N(f)/n^2$ by about $r^2$ and plausibly costs a probability of order $e^{-Crn}$. If this heuristic is correct, then $c(\eps)\lesssim\eps^{1/2}$, which would give $p_*\ge\frac12$; we have not verified it. Rigorously we only know that $p_*\ge0$: for a fixed small $\kappa>0$, the bound $\Prob\{N(f)<\kappa n^2\}\ge e^{-C(\kappa)n}$ of \cite[Remark~1.2]{NS09} forces $c(\eps)\le C(\kappa)$ for all $\eps<a-\kappa$. We close with the questions that remain open.
 \begin{itemize}
 \item[(1)] Does \cite[Theorem~1.1]{NS09} hold with $c(\eps)\ge c_0\eps^3$? What is $p_*$? Theorem~\ref{thm:main} gives $p_*\le3$.
 \item[(2)] Can one take $c(\eps)\ge\eps^{3+\gamma(\eps)}$ with $\gamma(\eps)\to0$ as $\eps\to0$? Along our route this would require control of $C_m$ and $n_m$ in Lemma~\ref{lem:smallball} for $m$ growing with $1/\eps$, which our argument does not give (Remark~\ref{rem:constants}(b)).
@@ -693,7 +695,7 @@ T(\theta)=\max_{|S|=\lceil\theta n^2\rceil}\#\{\Gamma:\ d(\Gamma,z)<2/n\text{ fo
 from below by greedy maximum coverage and from above by the sum of the $\lceil\theta n^2\rceil$ largest values of $K_0$. Finally, it computes $s_A(z)$ by spline interpolation (at $5$ radii and $64$ angles in the annulus $\Ann(z)$), and $S_{36}(z)$, the largest value of $|f|$ at grid local maxima of $|f|$ in $D(z,36/n)$. Table~\ref{tab:mult} summarizes the runs.
 
 \begin{table}[ht]
-\caption{Local multiplicity of nodal lines (script \texttt{multiplicity.py}, outputs \texttt{multiplicity\_n40.txt}, \texttt{multiplicity\_n80.txt}, \texttt{multiplicity\_n120.txt}). Probabilities are frequencies over all disks $D(z,2/n)$ of all samples.}\label{tab:mult}
+\caption{Local multiplicity of nodal lines (script \texttt{multiplicity.py}, outputs \texttt{multiplicity\_n40.txt}, \texttt{multiplicity\_n80.txt}, \texttt{multiplicity\_n120.txt}). Probabilities are frequencies over all disks $D(z,2/n)$ of all samples. Overlapping disks of one sample are strongly correlated; for example, all $26$ disks with $s_A\le0.4$ at $n=40$ come from a single sample.}\label{tab:mult}
 \begin{tabular}{lccc}
 \toprule
  & $n=40$ & $n=80$ & $n=120$\\

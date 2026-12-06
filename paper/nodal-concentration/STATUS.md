@@ -5,19 +5,21 @@
   proof gives ε^{15}); consequently Var N(f_n) ≤ C_γ n^{10/3+γ}, improving the companion bound C n^{7/2}. Verified in
   `targets/nodal-concentration/AUDIT.md`: hostile audit VALID WITH FIXES (F1–F5, all minor), blind reconstruction VALID for the
   power-9 theorem, independent blind check of the local count (constructor Lemma 7) VALID.
-- Paper: `main.tex` / `main.pdf` (**18 pp.**, amsart 11pt), "Exponential concentration of the number of nodal domains of random
+- Paper: `main.tex` / `main.pdf` (**19 pp.**, amsart 11pt), "Exponential concentration of the number of nodal domains of random
   spherical harmonics: from ε^{15} to ε^{3+γ}". Author line "Curated by Paata Ivanisvili" (`\NoCaseChange`), pdfauthor set,
   Creator/Producer empty. The required acknowledgment line is the last line before the bibliography; it is the only place in the
   paper, the code and this file where such names occur.
-- Build: pdflatex run three times; final log clean (no errors, warnings, overfull/underfull boxes or undefined references);
-  auxiliary files removed.
-- Status: **awaiting two independent paper audits.**
+- Build: pdflatex run three times after the revisions; final log clean (no errors, warnings, overfull/underfull boxes or undefined
+  references); auxiliary files removed.
+- Status: **revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS
+  (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`); every requested change and the optional suggestions applied are listed in `REVISIONS.md`.
 
-## Contents (18 pages)
+## Contents (19 pages)
 1. Introduction: verbatim quotes of NS09 Theorem 1.1 and Remark 1.2 (arXiv version) and of the ICM 2010 restatement (Theorem 5.7,
-   §5.4); the problem (c(ε) ≥ c₀ε^p with p < 15; the exponent p_*); Theorems 1.1, 1.2, Corollary 1.3; Remark 1.4 (constants;
-   non-effectivity; explicitly no ε^{3+o(1)} claim); "where the powers of ε go" with Table 1 (NS09 vs. Theorem 1.2 vs. Theorem 1.1);
-   related work and novelty ("new as far as we can tell"); limitations.
+   §5.4); the problem (c(ε) ≥ c₀ε^p with p < 15; the exponent p_*); Theorems 1.1, 1.2, Corollary 1.3; Remark 1.4 (constants:
+   c_m explicit, C'_m not effective; explicitly no ε^{3+o(1)} claim; ε-dependent prefactor for the limit a; log^{3+6/m}
+   refinement); "where the powers of ε go" with Table 1 (NS09 vs. Theorem 1.2 vs. Theorem 1.1); related work and novelty ("new as
+   far as we can tell"); limitations.
 2. Preliminaries: local amplitude H_u, cells and net counts (M(1)=22, M₀=61, M₄=199, M₁=890), facts quoted from NS09 with arXiv
    numbering (Claims 2.2, 2.3, 2.4, 2.7, 2.9, 2.11, 2.12), Mehler–Heine, (Iso) with c_L = ½ proved from Sudakov–Tsirelson/Borell,
    (GC); Lemma 2.1 (regular harmonics).
@@ -28,8 +30,8 @@
 7. Local multiplicity: zeros of entire functions in a strip (Lemmas 7.1–7.2), Cauchy estimate (7.3), local count (7.4), radius
    remark (7.5), small ball (7.6) and the size of C_m (7.7), two rare events (7.8–7.9), multiplicity bound (Proposition 7.10).
 8. Proofs of Theorem 1.1 and Corollary 1.3.
-9. Discussion: heuristic Remark 9.1 (why 3 is the limit of the one-sided scheme; tagged as not a proof), heuristic p_* ≥ ½
-   (unverified), open questions.
+9. Discussion: heuristic Remark 9.1 (why 3 is the limit of the one-sided scheme; tagged as not a proof), conditional heuristic
+   p_* ≥ ½ (unverified), rigorous p_* ≥ 0 (from NS09 Remark 1.2), open questions.
 10. Numerical evidence (Tables 2, 3); acknowledgments; 13 references.
 
 ## Results and their sources
@@ -57,7 +59,7 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
 | Lemma 7.6 | P{s_A ≤ η} ≤ C_m η^m for n ≥ n_m | Lemma 8 | VERIFIED |
 | Remark 7.7 | n_m ≥ (m−1)/2; log C_m ≥ (¼ − o(1)) m² log m | new | proof sketched in text; numerics |
 | Lemmas 7.8, 7.9 | E_small, E_big rare | Lemmas 9, 10 | VERIFIED |
-| Proposition 7.10 | multiplicity bound C_m θ log(e/θ) n² off an event of prob. ≤ 3e^{−c θ^{3+6/m} n} | Proposition 11 | VERIFIED |
+| Proposition 7.10 | multiplicity bound C^{ML}_m θ log(e/θ) n² off an event of prob. ≤ 3e^{−c^{ML}_m θ^{3+6/m} n} | Proposition 11 | VERIFIED |
 | Remark 9.1 | exponent 3 is the limit of the one-sided scheme | §8 | heuristic (tagged) |
 
 ## Fixes and changes relative to the constructor's text
@@ -83,8 +85,10 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
 - `small_ball_constants.py` → `small_ball_constants.txt`: det Σ_∞ (two ways), C_m for m = 3…20, det Σ_n / det Σ_∞. Table 3.
 
 ## Open (stated in the paper)
-- p_* is not determined: p_* ≤ 3 is proved; whether the exponent 3 itself is admissible is open; p_* ≥ ½ only heuristically.
-- c_m and C'_m are not effective (threshold n_m from the Mehler–Heine asymptotics); c_γ decays faster than e^{−C/γ}.
+- p_* is not determined: p_* ≤ 3 is proved; whether the exponent 3 itself is admissible is open; p_* ≥ ½ only heuristically
+  (rigorously p_* ≥ 0).
+- C'_m is not effective (threshold n_m from the Mehler–Heine asymptotics); c_m is explicit in terms of C_m and C_0, C_1, c_FK, C_B,
+  C_J; c_γ decays faster than e^{−C/γ}.
 - Var N(f_n) remains far from the conjectured order n².
 
 ## Audits
@@ -95,3 +99,6 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
 - 2026-12-06 15:19 PT: paper audit 1: PASS WITH MINOR REVISIONS (no mathematical errors; quotes verbatim; nothing beats ε^15 in the literature).
   Required wording: Remark 1.3(c); C^{ML}_m, c^{ML}_m; rename q in Cor. 1.3's proof; Lemma 7.1 'strip'; cite NS09 §§4.1, 4.4; §9 'p_* ≥ 1/2'
   conditional. Writer resumed with both lists.
+- 2026-12-06 15:24 PT: revisions applied (`REVISIONS.md`): all required items of both audits (audit 1 R1–R6, audit 2 R1–R2) and all
+  optional suggestions (audit 1 O1–O6, audit 2 items 1–5; O6 and item 4 were checks that needed no change). Wording, notation and
+  citations only. Rebuilt: 19 pp., clean log. Awaiting confirmation by both auditors.

@@ -2,13 +2,15 @@
 
 **Title.** On the sharp constant in Turán's lemma for exponential sums
 **Author.** Curated by Paata Ivanisvili (no affiliation, address or e-mail).
-**Files.** `main.tex` (662 lines), `main.pdf` (**14 pages**, amsart, 509 KB), `code/` (five scripts, each with its output as `.txt`;
-every file < 6 KB).
-**Build.** pdflatex run twice after the last edit. The log has no errors, warnings, overfull or underfull boxes, or undefined
-references. `pdfinfo`: Title as above, Author "Curated by Paata Ivanisvili", empty Creator and Producer. Auxiliary files and
-`__pycache__` removed. The required acknowledgment line is the last line before the bibliography. The paper names no company, lab
-or software agent anywhere else. A scan of every file in this folder for company, lab and product names found nothing else.
-**Status.** Draft complete (2026-12-06 14:05 PT). **Awaiting two independent paper audits.**
+**Files.** `main.tex` (726 lines), `main.pdf` (**16 pages**, amsart, 525 KB), `code/` (five scripts, each with its output as `.txt`;
+every file < 7 KB), `REVISIONS.md` (every change made in response to the two paper audits).
+**Build.** pdflatex run twice from an empty directory after the last edit; `bookmark` is loaded, so a fresh build needs only two
+passes. The log has no errors, warnings, overfull or underfull boxes, or undefined references. `pdfinfo`: Title as above, Author
+"Curated by Paata Ivanisvili", empty Creator and Producer. Auxiliary files and `__pycache__` removed. The required acknowledgment
+line is the last line before the bibliography. The paper names no company, lab or software agent anywhere else. A scan of every
+file in this folder for company, lab and product names found nothing else.
+**Status.** Draft complete (2026-12-06 14:05 PT). Both paper audits: PASS WITH MINOR REVISIONS.
+**Revisions applied (2026-12-06 15:24 PT), awaiting confirmation by both auditors.** See `REVISIONS.md`.
 
 ## Problem addressed
 F. L. Nazarov, "К теоремам Турана, Амрейна–Бертье и Зигмунда" (On the theorems of Turán, Amrein–Berthier and Zygmund),
@@ -27,56 +29,79 @@ Source notes:
 - The quotation from Friedland, arXiv:2606.24823, "No sharpness is claimed for the absolute constant in the algebraic base.", was
   checked verbatim against the arXiv text.
 
-**Answer.** The question remains open in general (is A_∞ = 4?). The paper settles n = 2 completely and proves that the
-asymptotic constant is 4 in the polynomial-like regime Λ|I| = o(n). It shows that the polynomial value T_{n−1}(2r−1) is the
-exact extremal value near the polynomial limit, but that it is not the sharp constant for any n ≥ 3. The known range
-4 ≤ A_∞ ≤ 4e is stated as classical. A_∞ ≤ 2e is derived in Appendix A from the first form of Turán's inequality as stated in
-[Na2, (1.2)]. The exact form is given there.
+**Answer.** The question remains open in general (is A_∞ = 4?).
+
+What is classical. The sharp constant in Turán's first main theorem (Makai 1959, de Bruijn 1960; Dancs 1958 had the exponent
+n − 1), quoted via [Ge, p. 1], gives the following through the discretization of Appendix A:
+- A_n ≤ 2^{n/(n−1)}(n−1)/((n−1)!)^{1/(n−1)} < 2e for every n, so the range is 4 ≤ A_∞ ≤ 2e;
+- A_3 = 2√2, with M_3(1 + k/2) = T_2(k+1);
+- sup_I|p| ≤ e(4r)^{n−1} sup_J|p| for r = |I|/|J| ≤ 2.
+
+So A_∞ = 4 is open only for ratios r > 2. The paper now states all this and credits it (§1.2, Appendix A).
+
+What is new.
+- Asymptotic constant 4 in the polynomial-like regime Λ|I| = o(n), new for r > 2.
+- The sharp fixed-ratio rate ρ(r) in that regime, new for every r > 1. The classical rate 2r^r/(r−1)^{r−1} and the rate
+  ρ(r)^4 from Zhang (arXiv:2607.10501) are larger.
+- T_{n−1}(2r−1) is exact near the polynomial limit (Theorem B), but it is not the sharp constant for any n ≥ 3.
+
+**n = 2.** The classical result gives M_2(r) ≤ 2⌈r⌉ − 1, and hence M_2(r) = 2r − 1 at integer r only. It gives just A_2 ≤ 3.
+Proposition 1.1 (all r, every gap, A_2 = 2) does not follow from it. It is elementary, and the paper credits the agreement at
+integer r.
 
 ## Results (paper numbering; status from `targets/turan-constant/AUDIT.md`)
 | paper | statement | status |
 |---|---|---|
-| Prop. 1.1 | n = 2: exact ratio g_r(Λ\|J\|/4) for every gap Λ; M_2(r) = 2r − 1, approached only as Λ\|J\| → 0; A_2 = 2 | TC1: **VERIFIED (hostile + blind)** |
+| Prop. 1.1 | n = 2: exact ratio g_r(Λ\|J\|/4) for every gap Λ; M_2(r) = 2r − 1, approached only as Λ\|J\| → 0; A_2 = 2 | TC1: **VERIFIED (hostile + blind)**. At integer r, M_2(r) = 2r − 1 also follows from Makai–de Bruijn (credited in §1.4); the rest does not |
+| (1.4), (1.5), App. A | classical consequences of the Makai–de Bruijn factor: A_n ≤ c_n < 2e, A_3 = 2√2, M_3(1+k/2) = T_2(k+1), e(4r)^{n−1} for r ≤ 2, limsup_n M_n(r)^{1/(n−1)} ≤ 2r^r/(r−1)^{r−1} > ρ(r) | derivations written in the paper from the auditors' texts (audit 1 R1/R2, audit 2 R1, O3); credited as classical |
 | Theorem A | sup_I\|p\| ≤ (4r)^{n−1} exp{6.4θ(n−1) + Λ\|I\|(2.3 + (2/π) log(1 + 1/(4θ)))} sup_J\|p\|, θ ∈ (0, 1/2]; Remark 4.3 covers θ ∈ (1/2, 1] by Turán's lemma | **VERIFIED (hostile + blind)**; the Turán remark is the fix requested by the blind reconstruction |
 | Corollary A1 | A(κ) = 4 exp{κ(8.7 + (2/π) log(1 + 1/(4κ)))}, all n and r, Λ\|I\| ≤ κ(n−1), κ ≤ 1/2; lim_{κ→0} A_∞(κ) = 4, sharp | **VERIFIED (hostile + blind)** |
-| Remark 4.2 | A(κ) < 4e for κ ≤ 0.105; constant 5.431 < 2e when Λ\|I\| ≤ 0.057(n−1) (θ = 0.00555) | arithmetic certified in `check_constants.txt` |
+| Remark 4.2 | A(κ) < 4e for κ ≤ 0.105 and A(κ) < 2e for κ ≤ 0.0303; constant 5.431 < 2e when Λ\|I\| ≤ 0.057(n−1) (θ = 0.00555), which improves A_∞ ≤ 2e, and improves the classical A_n ≤ c_n only for n ≥ 4308 | arithmetic certified in `check_constants.txt` |
 | Theorem A′ | lim_{κ→0} limsup_n M_n(r;κ)^{1/(n−1)} = ρ(r) = 2r − 1 + 2√(r² − r) | **VERIFIED (hostile + blind)** |
 | Theorem B(a) | V(λ;x) = T_{n−1}(x) − γ_n(x)σ² + O(σ³), γ_n(x) = x(x²−1)U_{n−2}(x)/(2n(n+1)), stated and proved with O(σ³) | **VERIFIED** (hostile; blind check 2) |
 | Remark 5.1 | the remainder is O(σ⁴): w_j(−λ;x) = conj(w_j(λ;x)), so S is even and real-analytic | proof written by the paper writer (blind check 2 observed O(σ⁴) numerically): **check in paper audits** |
 | Theorem B(b) | sup_I\|p\| ≤ T_{n−1}(2r−1) sup_J\|p\| if σ(λ′)\|J\| ≤ ε_0(n,r), where λ′ are the active frequencies | **VERIFIED** (fix F2 applied); ε_0 not explicit |
-| Prop. 6.1 | \|c\| ≤ sup_J\|p\| once \|Ω − λ\|\|J\| ≥ 2(n−1)π; sup_I\|p\| ≤ B sup_J\|p\| + (B+1)\|c\|; the cluster form needs ω\|J\| ≥ (2n−1)π + δ\|J\| | **VERIFIED in the corrected form**. "Costs nothing" is not said anywhere |
+| Prop. 6.1 | \|c\| ≤ sup_J\|p\| once \|Ω − λ\|\|J\| ≥ 2(n−1)π; sup_I\|p\| ≤ B sup_J\|p\| + (B+1)\|c\|; the cluster form needs ω\|J\| ≥ 2(n−1)π + δ\|J\| (weakened from (2n−1)π + δ\|J\| as both audits suggested; immediate from the main hypothesis) | **VERIFIED in the corrected form**. "Costs nothing" is not said anywhere |
 | Example 6.2 | B + 1 cannot be lowered (p = t + 0.04 e^{iΩ(t−1.4)}, Ω = 15π/2) | explicit computation in the paper; inequality certified in `check_constants.txt` |
 | Corollary 6.3 | cluster plus one far outlier: ≤ 3(A(κ)r)^{n−2} | one-line consequence |
 | Prop. H(a) | M_3(1 + h/2) ≥ 1 + (3/4)h^{2/3} > T_2(1+h) for 0 < h ≤ 0.0065 | **VERIFIED with the corrected range** (valid for h < 0.0065277, not for h ≤ 10⁻²); no credit to any role |
 | Prop. H(b) | M_n(r) > T_{n−1}(2r−1) for every n ≥ 3 and 1 < r < 1 + 0.08(n−1)^{−6} | **VERIFIED** |
-| §7.2, Tables 1–2 | certified examples: n = 3 (r = 1.015, 1.025, 1.05, 1.06), n = 4 (r = 1.015, 1.05), n = 5 (r = 1.005, 1.025); ratio to the polynomial value up to 1.1348 | computer-assisted. Ball arithmetic with exact decimal inputs; method described in §7.2 |
-| §8 | Question 8.1 (A_∞ = 4?), 8.2 (one outlier at intermediate distance, "Lemma O"), 8.3 (Remez inequality for the class 𝒵_m(Λ), "Lemma Z"), 8.4 (threshold r_*) | open. No claims; only trivial implications are stated |
-| Appendix A | 4e from the second form of [Na2, (1.2)]; A_n ≤ 2e n^{1/(n−1)} (hence A_∞ ≤ 2e) from the first form; Satz VII (exponent n), quoted via [Ge, p. 1], gives (2er)^n | derivations in the paper (the citation fix requested by the blind reconstruction) |
+| §7.2, Tables 1–2 | 10 certified examples: n = 3 (r = 1.015, 1.025 hand-made, 1.025 optimized, 1.05, 1.06), n = 4 (r = 1.015, 1.025, 1.05), n = 5 (r = 1.005, 1.025); ratio to the polynomial value up to 1.1348; the two r = 1.025 optimized examples (1.0359, 1.0801) were added in the revision (audit 2 O5) | computer-assisted. Ball arithmetic with exact decimal inputs; method described in §7.2 |
+| §8 | Question 8.1 (A_∞ = 4?; only r > 2 open), 8.2 (one outlier at intermediate distance, "Lemma O"; only r > 2 open), 8.3 (Remez inequality for the class 𝒵_m(Λ), "Lemma Z"), 8.4 (threshold r_*); sharpened fixed-ratio question limsup_n M_n(r)^{1/(n−1)} = ρ(r)? | open. No claims; only trivial implications are stated |
+| Appendix A | Nazarov's form (A.1) (4e and 2e n^{1/(n−1)}); Satz VII (m ≥ −1, exponent n) and Dancs and Makai–de Bruijn, quoted via [Ge, p. 1] (checked on the scan); sharp factor ⇒ (A.3), c_n < 2e, n = 2 and n = 3, r ≤ 2, fixed r | derivations in the paper; constants certified in `check_constants.txt` |
 
-Novelty is stated as "new as far as we can tell" for Theorems A, A′, B and Proposition H. Proposition 1.1 and Proposition 6.1
-are called elementary.
+Novelty is stated as "new as far as we can tell" for Theorems A, A′, B and Proposition H, with the qualification that for
+|I| ≤ 2|J| the classical bound e(4r)^{n−1} is stronger than Theorem A for large n (new content: r > 2), while Theorem A′ is new for
+every r > 1. Proposition 1.1 and Proposition 6.1 are called elementary.
 
 ## Code (`code/`)
 | script | role | output |
 |---|---|---|
-| `certify_counterexamples.py` | **rigorous**: the 8 examples of Table 1. Arb ball arithmetic (python-flint 0.9.0, 128 bits); sup_J by cells plus a Lipschitz cushion of ≤ 10⁻⁴; T_{n−1}(x_0) exact | `certify_counterexamples.txt` ("All certified ratios exceed 1: True") |
-| `check_constants.py` | **rigorous**: every numerical constant in §§4, 6, 7 (6.32, 2.25, 5.431, A(0.105) < 4e, 5.681, 0.0526, h_1, 0.1415, 1.0101, 0.409, Example 6.2) | `check_constants.txt` ("All certified: True") |
+| `certify_counterexamples.py` | **rigorous**: the 10 examples of Table 1. Arb ball arithmetic (python-flint 0.9.0, 128 bits); sup_J by cells plus a Lipschitz cushion of ≤ 10⁻⁴; T_{n−1}(x_0) exact | `certify_counterexamples.txt` ("All certified ratios exceed 1: True") |
+| `check_constants.py` | **rigorous**: every numerical constant in §§4, 6, 7 (6.32, 2.25, 5.431, A(0.105) < 4e, 5.681, 0.0526, h_1, 0.1415, 1.0101, 0.409, Example 6.2) and the new ones in §1 and App. A (A(0.0303) < 2e; c_2 = c_3 = 4, c_10 < 4.69, c_100 < 5.30, c_n < 5.431 for 2 ≤ n ≤ 4307; 3 + 2√2 < 5.83; P_{m,2}, P_{m,3} identities) | `check_constants.txt` ("All certified: True") |
 | `check_prop_H.py` | sanity check (not needed for the analytic proof): sup_J\|p_h\| ≤ 1 for h ∈ {0.0065, 0.003, 0.001}; the inequality in Prop. H(b) for m = 2..60 | `check_prop_H.txt` |
 | `check_theorem_B.py` | floating-point illustration (mpmath 1.3.0, 60 digits): T − S ≈ γ_nσ², lower bound, σ⁴ coefficient, n = 3, 4, 5 | `check_theorem_B.txt` |
 | `find_examples.py` | floating-point second-order cone search that produced the coefficients; plays no role in the verification | `find_examples.txt` |
 
 On 2026-12-06 the first four scripts were re-run and reproduced their stored outputs byte for byte. Afterwards one heading in
-`check_constants.py` was renamed to the paper's numbering ("Example 6.2"), and `check_constants.txt` was regenerated. The search
-script was not re-run.
+`check_constants.py` was renamed to the paper's numbering ("Example 6.2"), and `check_constants.txt` was regenerated.
+In the revision (15:24 PT) `find_examples.py` was re-run with two added cases (the seven old cases reproduced exactly);
+`certify_counterexamples.py` and `check_constants.py` were extended and their outputs regenerated; both, and `check_prop_H.py`,
+reproduce their stored outputs byte for byte.
 
 ## Points for the paper audits / unresolved
 - Remark 5.1 (O(σ⁴) remainder): the evenness and real-analyticity argument was written by the paper writer.
 - Theorem B, Steps 2–5, are condensed (Grönwall on the convex set U; the lower-bound estimate near the nodes).
 - Lemma 2.3(b) repeats the argument of [Na2, proof of Lemma 1.3]; the bound π(n−1) is taken from that proof.
-- Appendix A: Satz VII is quoted via Geijsel (Report ZW 1968-013, p. 1). The page numbers in Turán's 1953 book were not checked, nor
-  whether (A.1) appears there in this form; the paper says so. The English edition [Tu2] is cited only as "see also".
-- We did not find A_∞ ≤ 2e stated explicitly in the literature. The paper says so and derives it.
-- Open: the main question (A_∞ = 4?) and Questions 8.2–8.4. The constant ε_0(n,r) in Theorem B(b) is not explicit.
+- Appendix A: Satz VII, Dancs and Makai–de Bruijn are quoted via Geijsel (Report ZW 1968-013, p. 1, checked on the scan). The three
+  original papers are cited with data checked against their DOI records, but were not read. The page numbers in Turán's 1953 book
+  were not checked, nor whether (A.1) appears there in this form; the paper says so. The English edition [Tu2] is cited only as
+  "see also".
+- A_∞ ≤ 2e and A_3 = 2√2 are classical (Dancs; Makai; de Bruijn), and so is e(4r)^{n−1} for r ≤ 2 through the discretization; the
+  paper credits them. We did not find the consequences for (1.1) stated explicitly; the paper derives them in Appendix A.
+- For confirmation by the auditors: the revisions listed in `REVISIONS.md`.
+- Open: the main question (A_∞ = 4?, only ratios r > 2) and Questions 8.2–8.4. The constant ε_0(n,r) in Theorem B(b) is not
+  explicit.
 
 ## Audits
 - 2026-12-06 14:07 PT: paper audit 1 (bc-5896408b…) and paper audit 2 (bc-151ea5d2…) launched; both asked to check the writer's new O(σ⁴) proof
@@ -87,3 +112,9 @@ script was not re-run.
 - 2026-12-06 14:59 PT: paper audit 1: PASS WITH MINOR REVISIONS (R1: credit Dancs 1958 and Makai/de Bruijn 1959–60 — classical range 4 ≤ A_∞ ≤ 2e;
   R2: the classical sharp constant gives e(4r)^{n−1} for |I| ≤ 2|J|, so only ratios above 2 are open; R3: cite arXiv:2607.10501). Writer resumed with
   both lists, including a re-examination of the novelty of n = 2.
+- 2026-12-06 15:24 PT: **revisions applied, awaiting confirmation by both auditors.** All required changes (audit 1 R1–R3, audit 2 R1–R2) and most
+  optional ones are applied; each is recorded in `REVISIONS.md`. Conclusion on n = 2: Proposition 1.1 does not follow from the classical results,
+  which give M_2(r) = 2r − 1 only at integer r and A_2 ≤ 3; this is credited in §1.4. 16 pages; clean two-pass build.
+- 2026-12-06 15:26 PT: revisions applied (REVISIONS.md; 16 pp.): classical constants credited (4 ≤ A_∞ ≤ 2e, A_3 = 2√2); the bound e(4r)^{n−1} for
+  r ≤ 2 proved in the paper; Theorem A new only for r > 2, Theorem A′ new for every r; n = 2 does not follow from the classical results (they give
+  M_2(r) = 2r − 1 only at integer r). Confirmations requested from audit 1 (bc-5896408b…) and audit 2 (bc-151ea5d2…).

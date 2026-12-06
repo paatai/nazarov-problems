@@ -1,0 +1,39 @@
+# Revisions — paper/nodal-concentration (after paper audits 1 and 2)
+
+Both audits: PASS WITH MINOR REVISIONS, no mathematical error. All changes below are wording, notation or citation changes; no
+statement, constant or proof step changed in substance. Rebuilt with pdflatex (three passes); clean log (no errors, warnings,
+overfull/underfull boxes or undefined references); auxiliary files removed. The paper now has **19 pages** (was 18; the last page
+holds the final two references).
+
+Numbering note: audit 1 calls the remark on constants "Remark 1.3"; in the paper it is Remark 1.4 (audit 2 uses 1.4).
+
+## Required changes
+
+| Audit | Item | Request | Done |
+|---|---|---|---|
+| 1 | R1 | Remark on constants, item (c): say that the prefactor depends on ε after passing from the median a_n to a | Remark 1.4(c) now uses the auditor's wording: "costs a factor 2 in ε, and the prefactor then depends on ε (non-effectively, through the unknown rate of convergence of a_n to a), as is allowed in [NS09, Theorem 1.1] (Lemma 6.3)". |
+| 1 + 2 | R2 / R1 | §1.3 item (b′) and the opening of §7: C_m, c_m clash with the small-ball constant C_m (Lemma 7.6) and with c_m of Theorem 1.1 | Both places now read C^{ML}_m θ log(e/θ) n² and 3e^{−c^{ML}_m θ^{3+6/m} n}; the opening of §7 also points to Proposition 7.10. |
+| 1 | R3 | Rename the exponent q in the proof of Corollary 1.3 (clash with q in (7.1)) | Renamed to p_γ throughout that proof. |
+| 1 | R4 | Proof of Lemma 7.1: "half-strip" → "strip" | Done ("On the strip S_+ = {0 < Im ζ < β}"). |
+| 1 | R5 | §1.3 (ii): c(ε) ≃ min(ρ², τ²) is stated in NS09 §4.4, not only §4.1 | Citation changed to [NS09, §§4.1 and 4.4]. |
+| 1 | R6 | §9: make "p_* ≥ 1/2" explicitly conditional | Now: "If this heuristic is correct, then c(ε) ≲ ε^{1/2}, which would give p_* ≥ 1/2; we have not verified it." |
+| 2 | R2 | Remark 1.4(a): only C′_m depends on n_m; c_m is explicit | Replaced by the auditor's wording: "The constant c_m in Theorem 1.1 is explicit in terms of C_m (Lemma 7.6) and the constants C_0, C_1, c_FK, C_B, C_J. The prefactor C′_m is not effective, because it depends on a threshold n_m that comes from the Mehler–Heine asymptotics (Lemma 7.6)." |
+
+## Optional suggestions
+
+| Audit | Item | Suggestion | Done |
+|---|---|---|---|
+| 1 | O1 | Reduce notation overload (e.g. point set in Lemma 4.2, interval centre in Lemma 7.1) | Applied: the point set of Lemma 4.2 is now Q (also in the proof of Theorem 1.2); in Lemma 7.1 the interval is J = [b − ℓ, b + ℓ] and the distance D is now d₀ (it clashed with the disks D̄(a_j, β) in the proof of Lemma 7.2, which now says "with b = φ₀ + 2jℓ and d₀ = 2\|j\|ℓ"); the dummy inequality "cosh a − cos b ≤ 2e^{\|a\|}" is written as cosh(πx/β) − cos(πy/β) ≤ 2e^{π\|x\|/β}. Other overloads (P, K, η, L, A) left as they are; each is local to one section. |
+| 1 | O2 | Lemma 7.1: use cosh(πX/(2β)) on the vertical sides (the X − 1 is unexplained slack) | Applied (also audit 2, item 3); the sentence now notes that the corners belong to the horizontal sides, where the boundary behaviour already gives upper limits ≤ 0. |
+| 1 | O3 | Add the rigorous bound p_* ≥ 0 from NS09 Remark 1.2 | Applied in §9: P{N(f) < κn²} ≥ e^{−C(κ)n} forces c(ε) ≤ C(κ) for ε < a − κ. |
+| 1 | O4 | Say that ρ² ≃ τ² ≃ ε^{15} is NS09's own optimisation in §4.4 | Applied in §1.3 ("this is the outcome of the optimisation in [NS09, §4.4]"). |
+| 1 | O5 | State in Lemma 7.6 that n_m is not effective | Applied in the proof of Lemma 7.6 ("Since (MH) is used only qualitatively, this argument gives no explicit value of n_m"). |
+| 1 | O6 | Spot-check LP26, BMM25 journal data and the page numbers p. 2 (NS09), p. 25 (NS10) | Checked, no change needed: Crossref gives LP26 = Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026), no. 3, 1926–1968 (DOI 10.1214/25-AIHP1574) and BMM25 = same journal 61 (2025), no. 1, 713–745 (DOI 10.1214/23-AIHP1430), as in the bibliography. NS09 Theorem 1.1 is on p. 2 of arXiv:0706.2409v1; the NS10 quote is on p. 25 of arXiv:1003.4237, inside §5.4 (which starts on p. 24). |
+| 2 | 1 | The proof gives log^{3+6/m} instead of log⁵ | Applied: one sentence at the end of the first paragraph of the proof of Theorem 1.1 (ε^{6/m}L^{2−6/m} is bounded on (0,1)) and a new item Remark 1.4(d). The statement of Theorem 1.1 is unchanged. |
+| 2 | 2 | Say that n^{4−2/15} needs an ε-independent prefactor | Applied in §1.2: "the bound n^{4−2/15} recorded in [NS20, §1]; that bound follows from the proof of [NS09], which gives c(ε) ≳ ε^{15} with a prefactor independent of ε for the concentration around the median." |
+| 2 | 3 | cosh(πX/(2β)) on the vertical sides in Lemma 7.1 | Applied (see audit 1, O2). |
+| 2 | 4 | Verify the NS10 quote and page, and the LP26 / BMM25 journal data | Done (see audit 1, O6); the quote matches the arXiv PDF verbatim. |
+| 2 | 5 | Table 2: frequencies over overlapping disks of one sample are strongly correlated | Applied in the caption of Table 2, with the checked example "all 26 disks with s_A ≤ 0.4 at n = 40 come from a single sample" (in `code/multiplicity_n40.txt` only one of the 20 samples has min s_A < 0.43). |
+
+## Files changed
+- `main.tex`, `main.pdf` (rebuilt), `STATUS.md` (status and page count), this file. `code/` unchanged.
