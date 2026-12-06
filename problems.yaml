@@ -1641,7 +1641,17 @@ problems:
   year: 2007
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (improving ε^15); corollary Var N ≤ C_γ n^{10/3+γ}'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: c(ε) ≳ ε⁹/log²(e/ε) (the power 15 reduced to 9 + o(1)); a further reduction to ε^{3+γ}, with Var N ≤ C n^{10/3+γ}, awaits an independent check of one lemma'
+  progress: partial
+  result: partial
+  short_title: Exponential concentration of the number of nodal domains of random spherical harmonics
+  keywords:
+  - random spherical harmonics
+  - nodal domains
+  - concentration of measure
+  - Gaussian random fields
+  - Nazarov–Sodin theory
+  - large deviations
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-concentration
 - id: N088

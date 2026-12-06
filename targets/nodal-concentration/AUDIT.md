@@ -17,3 +17,10 @@ components of Gaussian spherical harmonics (improving ε^{15}); Theorem A (power
 ## Blind reconstruction
 - First attempt (bc-1d7ce5cf…) timed out at 13:27 PT without saving a report. Relaunched at 13:28 PT as level 2 with key lemma statements and
   incremental saving (bc-5ee88d1d…).
+- Relaunched blind (level 2) finished 13:45 PT (`blind_reconstruction.md`): (A) Theorem A (c(ε) ≳ ε⁹/log²(e/ε)) **VALID** (from Lemmas 2–3 alone);
+  (C) Theorem C (exponent 3 + 6/m) **VALID WITH FIXES**, (V) Corollary 13 **VALID given (C)** — but the reconstructor took Lemma 7 (local Bezout
+  bound) on trust (proof sketch only), so (C), (V) rest on Lemma 7, which so far only the hostile audit checked. Discrepancies: Lemma 8 needs
+  n ≥ n_0(m) (as stated in constructor_A); the radius 36 in Lemma 7 unchecked; log powers not sharp.
+## Verdict (2026-12-06 13:47 PT)
+- **VERIFIED (hostile + blind): Theorem A — NS Theorem 1.1 holds with c(ε) ≳ ε⁹/log²(e/ε) (the power 15 reduced to 9 + o(1)).**
+- Theorem C (ε^{3+γ}) and Corollary 13 (Var N ≤ n^{10/3+γ}): pending an independent blind check of Lemma 7 (launched 13:47 PT, bc-56ec2297…).

@@ -8,7 +8,9 @@ Files NOT read: `constructor_A.md`, `audit_hostile.md`, `AUDIT.md`, `code_A/`, N
 Since the written proof was not available to me, "agreement" below means agreement with the claimed statements and with
 the lemma statements supplied in the task (exponents, log powers, parameter ranges).
 
-Status: lemmas reconstructed (§§2–3); main proofs §§4–7; verdicts §9.
+Status: COMPLETE. Lemmas §2, stability lemma §3, proofs of (C), (A), (V) §§4–6, bookkeeping §7, numerics §8, verdicts §9.
+Verdict summary: (C) VALID WITH FIXES (minor: (L8) needs n ≥ n_0(m)); (V) VALID given (C); (A) VALID.
+(L7) was taken on trust (sketch only); (C) and (V) depend on it, (A) does not.
 
 ## 0. Claims under reconstruction
 - (C) For every m ≥ 3 there are c_m > 0, C'_m with, for all n ≥ 1, ε ∈ (0,1):
@@ -152,8 +154,8 @@ Let E := {f singular} ∪ {Φ_t > A t log(e/t) n²} ∪ E_P(θ). Then P(E) ≤ 5
 every g ∈ H_n with ‖g‖ ≤ ρ:  N(f+g) ≥ N(f) − εn².
 
 Proof. (1) Parameter checks. log(e/t) = L + 2log L + log(A'/κ) ≤ L(3 + log(A'/κ)), so A t log(e/t) ≤ κε/L = θ by the choice of A'.
-log(e/θ) = L + log L + log(1/κ) ≤ L(2 + log(1/κ)), so 2C_m θ log(e/θ) ≤ 2C_m κ(2+log(1/κ)) ε ≤ ε. Also t ≤ ε ≤ 1/2 is not
-needed beyond t ≤ 1/2, which holds since κ/A' < 1/2.
+log(e/θ) = L + log L + log(1/κ) ≤ L(2 + log(1/κ)), so 2C_m θ log(e/θ) ≤ 2C_m κ(2+log(1/κ)) ε ≤ ε. Also t ≤ κ/A' < 1/2 (as
+Lemma U requires) and t ≤ ε, so log(e/t) ≥ L.
 (2) Deterministic step. Fix f ∉ E, ‖g‖ ≤ ρ. Put S' := {Q : inf_{Q*} s_f < t} (so |S'| = Φ_t ≤ θn²) and
 S_g := {Q : sup_{Q*}|g| ≥ t/2} (so |S_g| ≤ 4C_S ρ² n²/t² = θn²). For a component Γ of Z(f):
  (a) if inf_{Γ_{+1/n}} s_f < t: pick x with d(x,Γ) < 1/n, s_f(x) < t, and y ∈ Γ nearest to x; the cell Q ∋ y has x ∈ Q*,
@@ -198,7 +200,7 @@ Lemma U and (L3) hold for every n). (A) is reproduced exactly, including the pow
 X := N/n² − a_n satisfies |X| ≤ C (N ≤ Cn² by (F3); 0 ≤ a_n ≤ C). Var N ≤ E(N − a_n n²)² = n⁴ ∫_0^C 2ε P{|X| > ε} dε.
 Fix γ > 0; pick m ≥ 3 and δ > 0 with x := 6/m + δ ≤ 9γ/2, and p := 3 + 6/m. On (0,1), ε^p/L⁵ ≥ c_δ ε^{p+δ}, so
 ∫_0^1 2ε min(1, C'_m e^{−c ε^{p+δ} n}) dε ≤ C n^{−2/(p+δ)} (substitute u = ε n^{1/(p+δ)}); on [1,C], P{|X| > ε} ≤ P{|X| > 1/2}
-≤ C'_m e^{−c_m 2^{−p} n} (monotonicity in ε), negligible. Hence Var N ≤ C n^{4 − 2/(3+x)}, and
+≤ C'_m exp(−c_m 2^{−p} n / log⁵(2e)) (monotonicity in ε), negligible. Hence Var N ≤ C n^{4 − 2/(3+x)}, and
 4 − 2/(3+x) = 10/3 + 2x/(3(3+x)) ≤ 10/3 + 2x/9 ≤ 10/3 + γ. So Var N(f_n) ≤ C_γ n^{10/3+γ}. ∎
 (For comparison, NOTE §3: any exponent p gives Var N ≲ n^{4−2/p}; p = 3+ gives 10/3+ < 7/2.)
 
@@ -220,3 +222,42 @@ Fix γ > 0; pick m ≥ 3 and δ > 0 with x := 6/m + δ ≤ 9γ/2, and p := 3 + 6
 - Comparison with NS ε^{15}: NS need disks of radius R/n with R ≍ 1/ε (to discard large components and to fit the
   disk-version of the stability claim), δR² ≪ ε for unstable disks with ≤ CR² components each, and a crude Taylor bound for the
   exceptional set; (L2) with W_Γ = Γ_{+1/n} removes R, Lemma U replaces the Taylor/γ argument, (L3)/(P11) replace CR² per disk.
+
+## 8. Numerical sanity check of (L8) — [numerical; evidence only]
+Script `/tmp/l8_check.py` (not saved in the repo): m points in the planar annulus 2 < |w| < 3 (radii 2.3/2.7 alternating).
+Smallest eigenvalue of the J_0(|w_i − w_j|) Gram matrix: 2.6e-1 (m=3), 7.0e-3 (m=5), 1.2e-3 (m=8), 2.0e-7 (m=12), 6.4e-9 (m=16):
+positive, but very ill-conditioned for large m, so C_m (≈ det^{−1/2}, about e^{35} at m=16) and hence c_m in (C) deteriorate
+fast as m grows; this is allowed. The Legendre covariance P_n(cos d(x_i,x_j)) converges to it (max entry error ≈ 0.9/n).
+At n = 3 (2n+1 = 7) and m ≥ 8 the covariance is singular (smallest eigenvalue ~1e-16), confirming that (L8) needs n ≥ n_0(m).
+
+## 9. Verdicts and discrepancies
+
+**(C) — VALID WITH FIXES (one minor, fully specified fix).** The level-2 reconstruction succeeded: (L2), (L3), (L8)
+(for n ≥ n_0(m)), Lemma U, Lemma D and (P11) are proved above, (L7) is taken on trust (sketch in §2.3), and Lemma S + §4 give
+exactly P{|N/n² − a_n| > ε} ≤ C'_m exp(−c_m ε^{3+6/m} n / log⁵(e/ε)) for all n ≥ 1, ε ∈ (0,1), including the restriction m ≥ 3 and
+the power log⁵. The exponent 3+6/m = (3/m)(m+2) comes from (P11): the cube root in (L3) forces the "doubling" cells
+(s_A < η) to be ≤ θ³n², i.e. η = θ^{3/m} by (L8), and Lemma D at level η costs e^{−cη^{m+2}n}; then θ ≍ ε/log(e/ε).
+The bare ε³ comes from one-sided stability + Lévy (ρ² ≍ θt², θ ≍ t ≍ ε). The median is handled as in NS §3.1 (removing E before
+taking the ρ-neighbourhood for the upper tail; P(E) < 1/4 for the lower tail; the remaining cases go into C'_m).
+Fix: (L8) holds only for n ≥ n_0(m) (it is false for 2n+1 < m); with this restriction (P11) holds after shrinking c_m
+(c_m n_0(m) ≤ log 3) and (C) after enlarging C'_m (C'_m ≥ e^{c_m n_0(m)}).
+
+**(V) — VALID (given (C)).** Var N ≤ n⁴ ∫ 2ε P{|N/n² − a_n| > ε} dε ≤ C n^{4 − 2/(3+6/m+δ)}, and
+4 − 2/(3+x) ≤ 10/3 + 2x/9; letting m → ∞, δ → 0 gives C_γ n^{10/3+γ}. Same dependence on (L7) as (C).
+
+**(A) — VALID.** Fully reconstructed with absolute constants, using only (L2), (L3), Lemma U and the NS facts (F1)–(F7); it does
+not use (L7), (L8) or (P11). Parameters θ ≍ ε³, t ≍ ε³/L, ρ² ≍ ε⁹/L² give exactly ε⁹/log²(e/ε).
+
+Discrepancies / remarks (between the supplied statements and my reconstruction; the written proof was not seen):
+1. (L8) as supplied has no restriction on n; it is false for 2n+1 < m (covariance of m point values has rank ≤ 2n+1;
+   confirmed numerically). Needs n ≥ n_0(m). Harmless (fix above).
+2. (L7) was not independently proved: taken on trust with a Green-function ("Bernstein index") + complexification sketch;
+   the specific radius 36/n is unverified (any fixed radius works in (P11)). (C), (V) and (P11) depend on (L7); (A) does not.
+3. (L2) is used only with one fixed pair (μ,ν) = (3t/4, 3tn/4), so W_Γ = Γ_{+1/n}; the flow proof also covers
+   component-dependent pairs (disjoint annuli by uniqueness of integral curves). No cut-off of large components is needed.
+4. The log powers (log⁵ in (C), log² in (A)) are exactly what the crude bound E Φ_t ≲ t log(e/t) n² in Lemma U produces;
+   a Kac–Rice bound would save one log in each. This is not an error.
+5. m ≥ 3 is used only to bound log^{3+6/m}(e/ε) ≤ log⁵(e/ε). The constant 3 in (P11) is cosmetic.
+6. The constants c_m decay very fast in m (C_m in (L8) behaves like det^{−1/2} of an ill-conditioned Bessel Gram matrix). This is
+   allowed by the statements.
+7. NS 2009 typos (no effect): §3.1 "N(f) < a_n²" should read N(f) < a_n n²; Claim 3.3 "|∇f(x)| > ν" should read |∇F(x)| > ν.
