@@ -65,6 +65,18 @@ if __name__ == "__main__":
     work(seed0 + 10 ** 7)
     t0 = time.time()
     res = []
+
+    def save():
+        tot = dict(params=PAR, seed0=seed0, nseeds_done=len(res), seeds_done=sorted(r["seed"] for r in res),
+                   n_young=sum(r["n_young"] for r in res), n_traced=sum(r["n_traced"] for r in res),
+                   n_resolved=sum(r.get("n_resolved", 0) for r in res), n_sad_Rc=sum(r["n_sad_Rc"] for r in res),
+                   n_max_Rc=sum(r["n_max_Rc"] for r in res),
+                   found=[dict(f, seed=r["seed"]) for r in res for f in r["found"]], time_s=time.time() - t0)
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", f"lens_hunt_{tag}.json"),
+                  "w") as fh:
+            json.dump(tot, fh)
+        return tot
+
     with Pool(workers, initializer=init, initargs=(PAR,)) as pool:
         for i, r in enumerate(pool.imap_unordered(work, range(seed0, seed0 + nseeds), chunksize=4)):
             res.append(r)
@@ -74,10 +86,8 @@ if __name__ == "__main__":
             if (i + 1) % 500 == 0:
                 print(f"{i+1}/{nseeds} {time.time()-t0:.0f}s young {sum(x['n_young'] for x in res)} "
                       f"found {sum(len(x['found']) for x in res)}", flush=True)
-    tot = dict(params=PAR, seed0=seed0, nseeds=nseeds, n_young=sum(r["n_young"] for r in res),
-               n_traced=sum(r["n_traced"] for r in res), n_resolved=sum(r.get("n_resolved", 0) for r in res),
-               n_sad_Rc=sum(r["n_sad_Rc"] for r in res), n_max_Rc=sum(r["n_max_Rc"] for r in res),
-               found=[dict(f, seed=r["seed"]) for r in res for f in r["found"]], time_s=time.time() - t0)
-    print({k: v for k, v in tot.items() if k != "found"}, "found:", len(tot["found"]))
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", f"lens_hunt_{tag}.json"), "w") as fh:
-        json.dump(tot, fh, indent=1)
+            if (i + 1) % 1000 == 0:
+                save()
+    tot = save()
+    print({k: v for k, v in tot.items() if k not in ("found", "seeds_done")}, "found:", len(tot["found"]))
+    print("DONE", flush=True)

@@ -25,3 +25,23 @@ for (s, t) in [(mpq(21, 20), mpq(11, 50)), (mpq(105001511, 100000000), mpq(22282
         v = mpf_of(lo)
         print("  ell = 1e%d: admissible in the paper's setting: %s;  c_p - c_a = %s;  kappa - value = %s;  value < kappa: %s"
               % (e, ok, mp.nstr(v, 20), mp.nstr(KAPPA - v, 6), mpf_of(hi) < KAPPA))
+
+# the pentagons P_ell of section 6.3 (vertical left side): membership in the closed class Q of NOTE.md section 2
+from k1_check import hull, chord
+print("Pentagons P_ell (class Q, vertical left side):")
+s, t = mpq(105001511, 100000000), mpq(222821052, 1000000000)
+a = 1 - s * (1 - t)
+for e in (2, 4, 8):
+    ell = mpq(10) ** e
+    P = [(mpq(-1), mpq(0)), (-t, mpq(0)), (mpq(0), s * ell * t), (mpq(0), s * ell * t + ell), (mpq(-1), a * ell)]
+    H = hull(P)
+    convex = sorted(H) == sorted(P)
+    xs = [v[0] for v in P]
+    E = chord(H, mpq(0))
+    k = s * ell
+    in_strip = all(E[0] + k * x <= y <= E[1] + k * x for x, y in P)
+    lo, hi, A, ca = cp_minus_ca_bounds(H)
+    print("  ell = 1e%d: strictly convex %s, x-range [%s,%s], E = {0}x[%s,%s] (length ell: %s), in strip of slope s*ell: %s;"
+          " c_p - c_a = %s, kappa - value = %s"
+          % (e, convex, min(xs), max(xs), E[0], E[1], E[1] - E[0] == ell, in_strip, mp.nstr(mpf_of(lo), 18),
+             mp.nstr(KAPPA - mpf_of(lo), 6)))

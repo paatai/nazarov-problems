@@ -10,3 +10,7 @@ m=2 delta=0.40 K=12 p=1.5: ratio=3.966167 (+-6.6e-06)  ratio/c=1.322056  bound/c
 m=2 delta=0.40 K=12 p=2.0: ratio=2.365825 (+-2.8e-05)  ratio/c=1.182913  bound/c=1.496134  tauK=0.0961
 m=2 delta=0.40 K=12 p=3.0: ratio=1.702306 (+-4.5e-05)  ratio/c=1.134871  bound/c=1.409242  tauK=0.0961
    [6.4s, 4096 intervals]
+m=2 delta=0.40 K=16 p=1.5: ratio=3.807113 (+-1.4e-05)  ratio/c=1.269038  bound/c=1.615316  tauK=0.0464
+m=2 delta=0.40 K=16 p=2.0: ratio=2.324350 (+-2.0e-05)  ratio/c=1.162175  bound/c=1.446361  tauK=0.0464
+m=2 delta=0.40 K=16 p=3.0: ratio=1.699396 (+-4.4e-05)  ratio/c=1.132931  bound/c=1.402149  tauK=0.0464
+   [102.4s, 65536 intervals]

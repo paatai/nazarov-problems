@@ -116,4 +116,73 @@ E(t) ≥ E(t₁)e^{−2N̄(t−t₁)} for t < T*, and by continuity E(T*) ≥ E(
 Φ ∈ C² (G only C¹), this proof does not apply (the remainder R needs a modulus of continuity of DG times |x'|); I make no claim there.
 (c) A ≥ 0 is essential for the Cauchy–Schwarz step; I do not know whether the gradient case holds for indefinite A.
 
+## 4. (C1): counterexamples for every γ ∈ (0,1], ε > 0   — **proved** (explicit construction + Kirszbraun)
+
+**Reduction.** It suffices to find a curve x: (0,∞) → H, x ≢ 0, x(t) = 0 for t ≥ t', with Ax ∈ C¹((0,∞);H), sup|x| ≤ ε, such that
+F(t) := (Ax)'(t) + x(t) satisfies the two-point condition
+
+  |F(t₁) − F(t₂)| ≤ γ|x(t₁) − x(t₂)|  for all t₁,t₂ > 0   (and F(t) = 0 when x(t) = 0).                    (4.1)
+
+Then G₀(x(t)) := F(t) is a well-defined γ-Lipschitz map on S = x((0,∞)) ∋ 0 with G₀(0) = 0, and Kirszbraun's theorem (valid for
+arbitrary Hilbert spaces) extends it to G: H → H with Lip(G) ≤ γ. x is then a (classical, hence weak L²_loc) solution, x₂ ≡ 0 is
+another one (G(0) = 0), both have sup-norm ≤ ε, they coincide on [t',∞) and differ on (0,t').
+
+**Log variable.** H = L²(0,1), A = multiplication by s. U: L²(0,1) → L²(0,∞) ⊂ L²(ℝ), (Uf)(u) = e^{−u/2}f(e^{−u}), is unitary and
+UAU^{-1} = multiplication by e^{−u}. Write y = Ux; the equation reads e^{−u}∂_t y + y = UF.
+
+**Ansatz.** Fix κ ∈ (0,1/4], δ := √κ, χ ∈ C_c^∞(−1,1) real, χ ≢ 0, φ(v) := χ(v/δ), t' := 1, and for 0 < t < 1
+
+  σ(t) := κ(1 − t) = e^{−μ(t)},  b(t) := b_* σ(t)^{1/κ} = b_* e^{−μ(t)/κ},  y(t,u) := b(t) φ(u − μ(t)),  y(t) := 0 for t ≥ 1.
+
+So μ' = κe^{μ}, b' = −e^{μ}b, and with v = u − μ, e^{−u} = e^{−μ}e^{−v}, a direct computation gives
+
+  e^{−u}∂_t y + y = b(t) Ψ(u − μ(t)),  Ψ(v) := (1 − e^{−v})φ(v) − κ e^{−v} φ'(v).                         (4.2)
+
+(In the s variable: x(t,s) = b(t) s^{−1/2} φ(log(σ(t)/s)), a bump at s ≈ σ(t) → 0 of relative width √κ whose amplitude dies like
+(1−t)^{1/κ}; one checks s∂_t x + x = b s^{−1/2} Ψ(log(σ/s)) directly.) Support: s ∈ [σe^{−δ}, σe^{δ}] ⊂ (0, κe^{1/2}] ⊂ (0,1).
+Since φ ∈ C_c^∞, t ↦ y(t), e^{−u}y(t) are C¹ in L² on (0,1); |y(t)| = b|φ| → 0 and |(UAx)'(t)| = b|Ψ − φ| → 0 as t ↑ 1, so
+Ax ∈ C¹((0,∞);H) with Ax = 0 on [1,∞), x is continuous, and sup|x| = b_*κ^{1/κ}|φ| ≤ ε for b_* small.
+
+**Two-point condition ⇒ one static inequality.** For t₁ < t₂ < 1 put h := μ(t₂) − μ(t₁) > 0, ρ := e^{−h/κ} ∈ (0,1). Translation
+invariance of the L²(ℝ) norm gives |y(t₁) − y(t₂)| = b(t₁)|φ − ρτ_hφ|, and the same with Ψ for F, where τ_hf = f(· − h). With
+R_f(h) := ⟨f,τ_hf⟩ and ω(h) := γ²R_φ(h) − R_Ψ(h):
+
+  γ²|φ − ρτ_hφ|² − |Ψ − ρτ_hΨ|² = (1+ρ²)ω(0) − 2ρω(h) = 2ρ[cosh(h/κ) ω(0) − ω(h)].
+
+Now ω(0) − ω(h) = (γ²/2)|φ − τ_hφ|² − (1/2)|Ψ − τ_hΨ|² ≥ −(h²/2)|Ψ'|² (since |Ψ − τ_hΨ| ≤ h|Ψ'|), and cosh y − 1 ≥ y²/2, so
+
+  cosh(h/κ)ω(0) − ω(h) ≥ (h²/2)[ω(0)/κ² − |Ψ'|²] ≥ 0   provided   |Ψ|² + κ²|Ψ'|² ≤ γ²|φ|².                (4.3)
+
+The case t₂ ≥ 1 (x(t₂) = F(t₂) = 0) needs |Ψ| ≤ γ|φ|, implied by (4.3). So (4.3) implies (4.1).
+
+**Verification of (4.3) for small κ.** With a₁ := |χ'|/|χ|, a₂ := |χ''|/|χ| (L²(ℝ) norms): |φ| = δ^{1/2}|χ|, |φ'| = δ^{−1/2}|χ'|,
+|φ''| = δ^{−3/2}|χ''|. On supp φ ⊂ [−δ,δ] ⊂ [−1/2,1/2]: e^{−v} ≤ c₀ := e^{1/2}, |1 − e^{−v}| ≤ c₀δ. Hence
+|Ψ| ≤ c₀(δ|φ| + κ|φ'|) = c₀(1 + a₁)√κ |φ|, and from Ψ' = e^{−v}φ + (1 − e^{−v})φ' + κe^{−v}φ' − κe^{−v}φ'',
+|Ψ'| ≤ c₀(1 + a₁ + √κ a₁ + a₂)|φ| ≤ c₀(1 + 2a₁ + a₂)|φ|. Therefore
+
+  |Ψ|² + κ²|Ψ'|² ≤ c₀² κ [(1+a₁)² + (1+2a₁+a₂)²] |φ|²,
+
+and (4.3) holds as soon as κ ≤ min{1/4, γ² / (c₀²[(1+a₁)² + (1+2a₁+a₂)²])}. This gives (C1) for H = L²(0,1), A = mult. by s,
+for every γ ∈ (0,1] and ε > 0. ∎
+
+*Numerical sanity check (evidence only, not used in the proof):* with χ = (1−v²)⁴ on [−1,1], κ ∈ {10⁻², 10⁻³, 2·10⁻⁴}, a grid
+check gave max over h of |Ψ − ρτ_hΨ|/|φ − ρτ_hφ| = 0.2535, 0.0772, 0.0344, never above √(static ratio) = 0.2596, 0.0774, 0.0344.
+
+**Indefinite A = multiplication by a(ξ) = ξ₁/⟨ξ⟩ on L²(ℝ³) (with or without a positive smooth weight).** The construction lives in
+L²(0,c) for c = κe^{1/2}, and works verbatim on L²(0,c) for any c > 0 (choose t' with κt'e^{1/2} ≤ c). On {ξ₁ > 0, |ξ_⊥| < 1},
+(ξ₁,ξ_⊥) ↦ (a(ξ),ξ_⊥) is a diffeomorphism onto a set containing (0,2^{-1/2}) × B₁ with positive Jacobian j; for η ∈ L²(B₁), |η| = 1,
+Vf(ξ) := f(a(ξ)) η(ξ_⊥) (j/w)^{1/2}(ξ) (w the weight, j = ∂a/∂ξ₁ > 0) on that set, 0 elsewhere, is an isometry
+L²(0,2^{-1/2}) → H with V(sf) = aVf. Then x̃ := Vx solves (Ãx̃)' = −x̃ + G̃(x̃) with G̃ := VGV*, Lip(G̃) ≤ γ, G̃(0) = 0, |x̃| = |x|.
+
+**Consistency.** G is a Kirszbraun extension, neither linear nor a gradient, so there is no conflict with Sections 2–3. Along the
+trajectory the frequency N = ⟨x − G(x),x⟩/⟨Ax,x⟩ = (1 + κ/2)e^{μ(t)} → ∞ as t ↑ 1, which is exactly what Section 3 rules out for
+gradient G: the non-symmetric transport term −κe^{−v}φ' pushes mass toward s = 0.
+
+## Phase 1 summary (before reading the constructor)
+
+(C1) proved: explicit self-similar trajectory moving toward s → 0, plus Kirszbraun; works for every γ ∈ (0,1] and ε > 0.
+(C2) proved: the energy ⟨Ae,e⟩ is ≤ 0 and is nonincreasing, needs only γ < 1.
+(C3-linear) proved with Laplace transform and Phragmén–Lindelöf; needs only ‖L‖ < 1, any self-adjoint A.
+(C3-gradient) proved with a frequency function, using A ≥ 0, DG locally Lipschitz (G ∈ C²), γ < 1, and L^∞ solutions.
+
 <!-- CONTINUE -->

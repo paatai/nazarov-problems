@@ -54,7 +54,22 @@ Do there exist $\bH$, $A$ as above, a Lipschitz map $\cG:\bH\to\bH$ with $\cG(0)
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction)
 
-This section will be completed by the coordinator from the project's target folder \texttt{targets/backward-uniqueness}.
+\begin{quote}
+\textbf{Theorem} (answer: \emph{yes, backward uniqueness can fail}). For every $\gamma>0$ and $\varepsilon>0$ there exist a bounded,
+self-adjoint, injective, not boundedly invertible operator $A$ on $\ell^2$ (one may take $A=\mathrm{diag}(q^n)$ with $q=1-\gamma_0/8$,
+$\gamma_0=\min(\gamma,1)$), a Lipschitz map $\mathcal G:\ell^2\to\ell^2$ with $\mathcal G(0)=0$ and $\mathrm{Lip}(\mathcal G)\le\frac38\gamma_0$, and a
+solution $x$ of $\frac{d}{dt}(Ax)=-x+\mathcal G(x)$ with $\sup_t\|x(t)\|\le\varepsilon$, $x\not\equiv0$ on $(0,t')$ and $x(t)=0$ for
+$t\ge t'=\frac{16\pi^2}{\gamma_0^2}(1-\frac{\gamma_0}{16})$. Thus $x$ and the zero solution coincide on $[t',\infty)$ but not before.
+\end{quote}
+Mechanism: the solution spirals from the coordinate direction $e_n$ to $e_{n+1}$ while decaying at the natural rate; in the log-radius
+parameter each epoch has length $\pi^2/(4k)$, $k=\gamma_0/8$, and its duration in time is proportional to $q^n$, so the total time is finite.
+The forcing $g=(Ax)'+x$ satisfies $\|g'\|\le3k\,(-\frac{d}{dt}\|x\|)$, which gives a global Lipschitz bound along the trajectory; the
+Kirszbraun--Valentine theorem extends $\mathcal G$ to $\ell^2$. No map realizing such a trajectory can be differentiable at $0$; the smooth
+case (P134-Q2) remains open. An independent second construction uses $A$ = multiplication by $s$ on $L^2(0,1)$ (audit of further
+variants in progress).
+
+Audit record: \texttt{targets/backward-uniqueness/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Backward non-uniqueness for a degenerate
+evolution equation with a Lipschitz nonlinearity} (\texttt{paper/backward-uniqueness/main.pdf}; passed two independent paper audits).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

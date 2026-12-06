@@ -291,3 +291,89 @@ The novelty statement is suitably hedged ("We are not aware of earlier examples 
 | Compiles | Yes, clean; committed PDF in sync |
 | Writing rules | Satisfied |
 | Required changes | R1–R3 (wording precision only) |
+
+---
+
+## Re-review of revised version
+
+**Final verdict: PASS.**
+
+All three of my required changes are made correctly. The revisions introduce no mathematical error. One optional wording point remains (see the end of this section).
+
+**What was re-reviewed.**
+- Revised `main.tex`: 511 lines, sha256 prefix `d79d9e470ff48d58`. Revised `main.pdf`: 376 956 bytes.
+- I compared it with the version audited above (commit `c031889`) using a read-only `git diff`: 44 lines inserted and 40 deleted. I re-read every changed passage in context.
+- I also read `REVISIONS.md`. I did not read `AUDIT_paper_2.md`.
+
+### My required changes
+
+**R1 is done.**
+- The abstract now reads "no **continuous** nonlinearity for which this function is a solution can be differentiable at the origin". This matches Proposition 5.5 and the *Smoothness* paragraph of §1.4.
+
+**R2 is done.** All four "every spiral" statements now carry the finite-extinction-time condition, and each matches Proposition 5.5:
+- Abstract: "spirals of this type that vanish in finite time are incompatible with $C^{1,\alpha}$ nonlinearities".
+- §1.4 *Smoothness*: "for every spiral (Definition 5.4) that vanishes in finite time …".
+- Remark 5.6: "for every spiral with $t'<\infty$".
+- §5.4 has two consistent rewordings: in *The smooth case*, "a spiral that vanishes in finite time, paired with the zero solution"; in *Intermediate regularity*, "a spiral that vanishes in finite time and has $\inf_nk_n>0$". Both follow from Proposition 5.5. In the smooth case it applies because NZ's hypotheses (1.2) bound $D^2\mathcal G$. In the $C^1$ case it applies because $\mathcal G$ is differentiable at $0$.
+- Remark 5.6 also gained a new claim, which I checked: the Step 0 identity and the Step 1 bound use neither differentiability nor $t'<\infty$. This is true because $\mathcal F(0)=0$ needs only continuity and $r_n\to0$, which follows from $\sum L_n=\infty$. So $\mathrm{Lip}(\mathcal F)\ge\sup_nk_n/2$ holds for every spiral.
+
+**R3 is done.** Step 0 of Proposition 5.5 is rewritten. It now defines $\eta,\sigma,a\in[q_n,1],W,P,\Gamma$ epoch by epoch and transfers only the following:
+- $E\in C^1$ with $\dot E=\eta E_n^\perp$. This needs only $\phi_n\in C^1$, $\phi_n(0)=0$, $\phi_n(L_n)=\frac\pi2$ and $\phi_n'=0$ at both ends.
+- $\langle AE,E\rangle=\alpha_na\in[\alpha_{n+1},\alpha_n]$.
+- Identity (3.8). Its coefficient computation in Lemma 3.2(c) holds for a generic profile (sympy residual $0$, §5.3 above), and $\alpha_n$ cancels.
+
+From these, Step 0 derives what it needs:
+- $\tau$ is a $C^1$ bijection of $[0,\infty)$ onto $[0,t')$ with $C^1$ inverse, since its derivative is continuous and at least $\alpha_{n+1}>0$ on $J_n$;
+- the chain rule then gives $x\in C^1([0,t'))$ and $(Ax)'+x=\varepsilon e^{-\Theta}\Gamma$.
+
+Each step is correct. The cosine-specific bound $\|\dot E\|\le k$ is no longer claimed, and Lemma 3.2(b) is no longer invoked.
+
+### Other revisions (no new errors)
+
+**Remark 5.7: the new gluing sketch is correct.** I re-derived every constant.
+- *Setup.* $k_n=3/(n+N_0)\le3/N_0\le\gamma/24\le\frac18$, so Lemma 3.1 applies with $(k,L)=(k_n,L_n)$.
+- *Finite extinction.* $\alpha_n\le\exp(-\sum_{j<n}k_j)\le(N_0/(n+N_0))^3$, and $t'\le\frac{\pi^2N_0^3}{12}\sum_n(n+N_0)^{-2}<\infty$.
+- *Tails.* The $N$-th tail is exactly the set of trajectory points with $\|z\|\le r_N$, together with $0$, because $\|x\|=\varepsilon e^{-\Theta}$ decreases strictly. Its data are $3k_N$-Lipschitz by the argument of Prop 4.2, since $k_n$ decreases and $\frac{12}7k_N\le3k_N$ handles the pairs with $0$.
+- *Gluing.*
+  - On each sphere $\|z\|=r_N$ both formulas give $\mathcal F_{N-1}$, so the definition is consistent.
+  - The supports are as stated: $\psi_N$ equals $\lambda_N$ on the $N$-th annulus and $1-\lambda_{N+1}$ on the $(N+1)$-th, so $\operatorname{supp}\psi_N\subset\{r_{N+2}\le\|z\|\le r_N\}$.
+  - Trajectory points in the $N$-th annulus lie in both the $(N-1)$-th and the $N$-th tail, so $\mathcal F$ interpolates all the data.
+- *Local constant.* On the $N$-th annulus the Lipschitz constant is at most $3k_{N-1}+\frac2{r_N}\cdot6k_{N-1}r_N+6k_{N-1}=21k_{N-1}$. The bound $r_{N+1}\le r_N/2$ holds because $L_N\ge\pi^2N_0/12\ge6\pi^2>\log2$.
+- *Segment argument.* A segment that avoids $0$ meets only finitely many spheres, each at most twice, since the norm is strictly convex. For a segment through $0$, use $\|\mathcal F(z)\|\le3k_{N-1}\|z\|$. Then $21k_0=63/N_0\le\frac78\gamma$.
+- *Modulus.* $3k_{N-1}=\frac9{N+N_0-1}\le\frac{18}{N+N_0}$ (as $N+N_0\ge2$). Also $\Theta_{N+1}=\frac{\pi^2}{12}\bigl((N+1)N_0+\frac{N(N+1)}2\bigr)\le\frac{\pi^2}{12}(N+N_0)^2$, and $18\pi/\sqrt{12}\approx16.32<17$.
+- *Sharpness.* $\beta(r)\le17(\log\frac\varepsilon r)^{-1/2}$ makes $\int\beta^p\,dr/r$ finite for $p>2$. So the claim that the exponent 2 is sharp is now proved in outline, with all constants.
+
+**Remark 5.6 (factor 6).** $\mathrm{Lip}(\mathcal G)\ge k/2=\gamma_0/16$, and $\frac38\gamma_0=6\cdot\frac{\gamma_0}{16}$, so the new sentence is correct. Lemma 3.1(e) is deleted, and no reference to it remains.
+
+**Proposition 5.5, Step 1.** The lower bound is now written out: $|W|^2\ge(k_n\sigma+q_n\eta)^2$ and $\|\Gamma\|=|P|=|W|/a$. Correct.
+
+**New citation [NZ, Lemma 2.3].** Correct.
+- In the source, all theorem-like environments share one counter numbered by section.
+- §2 opens with Lemma 2.1 (`techlem`), Corollary 2.2 (`techcor`) and Lemma 2.3 (`2.1lem`).
+- Lemma 2.3 states exactly that $\frac d{dt}\langle Ax,x\rangle=2\langle(Ax)',x\rangle$ for bounded self-adjoint $A$, $x\in L^2_{loc}$ and $Ax\in H^1_{loc}$.
+
+**Other edits checked.**
+- $\xi_1/(1+|\xi|^2)^{1/2}$ matches the source's definition $\langle\xi\rangle:=\sqrt{1+|\xi|^2}$ (source line 1731).
+- "In Section 5 of [NZ]" is correct, and the block quote is unchanged.
+- Theorem 1.1 now says "real Hilbert space" and points to Remark 5.2(c).
+- §1.3 is now restricted to continuous curves that vanish for large $t$. The added "$\mathcal G(0)=0$ automatically" is correct, since for large $t$ the equation gives $0=\mathcal G(0)$.
+- "Kirszbraun … for finite-dimensional Euclidean spaces" is correct.
+- The Miller parenthetical only paraphrases the title of [Mi1] and claims nothing about its content.
+- The notation changes ($\Pi_{\mathcal K},\Pi_{\mathcal R}$; $Q$, $T_*$; $M_0$; $\theta_1,\theta_2$) are complete; a grep finds no leftovers.
+- The journal abbreviations are now consistent.
+- Not adding the LNM publisher was correct: my optional O9 conflicted with the rule against company names.
+
+### Compilation and writing rules
+
+- A copy of the folder (`cp -r` to `/tmp/audit1_rev`, with auxiliary files removed) compiles with `latexmk -pdf`: exit code 0, 10 pages.
+- The log has no warnings, undefined references, or overfull or underfull boxes.
+- `pdftotext` of the fresh build is identical to that of the committed `main.pdf`.
+- The PDF metadata lists the title and the author "Paata Ivanisvili", with empty Creator and Producer.
+- The author is unchanged. The acknowledgment line "This work was done with Grok Bot and Cursor agents." is unchanged and is still the only mention of a company or product; a grep found no others.
+
+### Remaining optional point (not required)
+
+**Line 103 (§1.4) is slightly broader than Proposition 5.5 as stated.**
+- The sentence now says "no nonlinearity for which it is a solution is of class $C^{1,\alpha}$ near the origin". Proposition 5.5 assumes $\mathcal F$ is continuous everywhere.
+- The sentence is still true. Suppose $\mathcal F$ is $C^{1,\alpha}$ on a ball $B(0,\rho)$. Then the a.e. identity becomes an everywhere identity on the part of the trajectory inside the ball. $\mathcal F(0)=0$ by continuity at $0$, and Steps 2–5 and the consequences use only large $n$.
+- Optional fixes: write "no continuous nonlinearity …", which mirrors the preceding sentence; or note in Proposition 5.5 that continuity of $\mathcal F$ near $0$ suffices for the $C^{1,\alpha}$ and $D^2$ conclusions.

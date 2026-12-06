@@ -205,3 +205,95 @@ The paper is well organized and complete for the main result. The idea section (
 - 0 LaTeX or package warnings, 0 overfull or underfull boxes, 0 undefined references or citations;
 - the rebuilt PDF's text is **identical** (`pdftotext` + `diff`) to the shipped `main.pdf`;
 - the visual check of pages 1 and 4 is fine.
+
+---
+
+## Re-review of revised version
+
+**Material reviewed:**
+- the revised `main.tex` (re-read in full) and the shipped `main.pdf`;
+- the author's `REVISIONS.md`;
+- a line-by-line `diff` against my saved copy of the original submission (`/tmp/audit2/orig_main.tex`).
+
+I still did not read `AUDIT_paper_1.md` or anything under `/workspace/targets/`. `REVISIONS.md` lists changes requested by the other report, labeled A1. I checked those only for new errors, and in context, not against that report.
+
+The verdict at the top of this file refers to the original submission. The verdict for the revised version is the one below.
+
+### FINAL VERDICT: **PASS**
+
+Both of my required changes are correctly made. None of the other revisions introduces a mathematical error, a wrong citation or locator, or a breach of the writing rules. The revised paper compiles cleanly. Every hunk of the `diff` corresponds to an item in `REVISIONS.md`; there are no unlisted changes. The three suggestions below are optional, and none affects correctness.
+
+### My required changes
+
+**R1 (abstract): addressed.**
+- Line 35 now reads "no **continuous** nonlinearity for which this function is a solution can be differentiable at the origin". This is exactly the conclusion of Proposition 5.5, which assumes $\mathcal F$ continuous and $\inf_nk_n>0$, and it matches the sentence in §1.4.
+- The second clause now reads "spirals of this type that vanish in finite time are incompatible with $C^{1,\alpha}$ nonlinearities". This matches the hypothesis $t'<\infty$ of Proposition 5.5. A globally $C^{1,\alpha}$ map is continuous, so the clause is fully covered.
+- "To our knowledge" now hedges the openness claim.
+
+**R2 (Remark 5.7 gluing): addressed, and the sketch now proves the stated constants.**
+- **Construction.** The gluing is explicit (lines 427–431):
+  - $\mathcal F=\mathcal F_0$ on $\{\|z\|\ge r_1\}$ and $\mathcal F(0)=0$;
+  - $\mathcal F=\mathcal F_{N-1}+\lambda_N(\|z\|)(\mathcal F_N-\mathcal F_{N-1})$ on $r_{N+1}\le\|z\|\le r_N$, with $\lambda_N$ affine, $\lambda_N(r_N)=0$ and $\lambda_N(r_{N+1})=1$.
+
+  I checked that the definitions agree on every sphere $\|z\|=r_N$: both sides give $\mathcal F_{N-1}$, and for $N=1$ both give $\mathcal F_0$.
+- **Partition of unity.** The equivalent partition of unity is right. $\psi_N=\lambda_N$ on $[r_{N+1},r_N]$, $\psi_N=1-\lambda_{N+1}$ on $[r_{N+2},r_{N+1}]$, and $\psi_N=0$ elsewhere. So each $\psi_N$ is continuous with support in the overlapping annulus $r_{N+2}\le\|z\|\le r_N$, $\psi_0$ is supported in $\{\|z\|\ge r_2\}$, and $\sum\psi_N=1$. This is the fix I proposed.
+- **Pairing and interpolation.** $\mathcal F_N$ extends the $N$-th tail. Trajectory points in the $N$-th annulus are those with $\Theta\in J_N$. They belong to the $N$-th and the $(N-1)$-st tails, so both extensions used there interpolate, and $\mathcal F$ interpolates all the data.
+- **Constants**, re-derived by hand and checked numerically for $\gamma\in\{1,0.5,0.1,0.01,0.003\}$:
+  - Lemma 3.1 applies on each $J_n$, because $k_n\le\gamma/24\le\tfrac18$ and $L_n=\pi^2/(4k_n)$.
+  - The $N$-th tail data are $3k_N$-Lipschitz. The reason is that $k_n$ is decreasing, so $\|\dot h\|\le3k_N\varepsilon e^{-\Theta}$ for $\Theta\ge\Theta_N$, and that $\tfrac{12}7k_n\le3k_N$ for pairs that include $0$.
+  - On the $N$-th annulus:
+    - $\mathrm{Lip}(\mathcal F_N-\mathcal F_{N-1})\le3k_N+3k_{N-1}\le6k_{N-1}$;
+    - $\|\mathcal F_N-\mathcal F_{N-1}\|\le6k_{N-1}r_N$, since both maps vanish at $0$;
+    - $\mathrm{Lip}\,\lambda_N\le2/r_N$, since $L_N\ge\pi^2N_0/12\approx59>\log2$.
+
+    Hence the local constant is $3+6+12=21$ times $k_{N-1}$.
+  - $21k_0=63/N_0\le\tfrac78\gamma$.
+  - $3k_{N-1}=9/(N-1+N_0)\le18/(N+N_0)$, because $N+N_0\ge2$.
+  - $\Theta_{N+1}=\tfrac{\pi^2}{12}\bigl((N+1)N_0+\tfrac{N(N+1)}2\bigr)\le\tfrac{\pi^2}{12}(N+N_0)^2$.
+  - $18\pi/\sqrt{12}\approx16.32<17$.
+  - $\alpha_n\le(N_0/(n+N_0))^3$ gives $t'<\infty$.
+
+  All of these are correct. The remark is now an honest sketch ("One can show …", "We sketch the construction") and no longer an unproved claim.
+
+### Other revisions, checked for new errors
+
+- **Proposition 5.5, Step 0 (line 385), rewritten: correct.**
+  - It imports only Lemma 3.2(a) ($E\in C^1$, $\dot E=\eta E_n^\perp$) and Lemma 3.2(c) ($\langle AE,E\rangle=\alpha_na\in[\alpha_{n+1},\alpha_n]$ and identity (3.8)). Both use only the two-dimensional action $\alpha_n\mathrm{diag}(1,q_n)$ and the boundary values of $\phi_n,\phi_n'$.
+  - The bijection $\tau\colon[0,\infty)\to[0,t')$ and the chain rule then give $(Ax)'+x=\varepsilon e^{-\Theta}\Gamma$.
+  - The bound $\|\dot E\|\le k$ is no longer claimed for general profiles.
+- **Step 1 (lines 391–395): correct.** $0\le\phi_n\le\frac\pi2$ follows from monotonicity and the boundary values. The displayed formula for $|W|^2$ and the inequality $\|\Gamma\|=|P|=|W|/a\ge k_n\sigma+q_n\eta$ are right.
+- **"Vanishes in finite time" / $t'<\infty$ (§1.4 line 103, Remark 5.6, §5.4): consistent with the hypothesis of Proposition 5.5.** Remark 5.6 says that the Step 0 identity and the Step 1 bound use neither differentiability nor $t'<\infty$. This is true: if $t'=\infty$, $\tau$ is a bijection onto $[0,\infty)$, and $\mathcal F(0)=0$ uses only continuity and $r_n\to0$. The new lower bound $\mathrm{Lip}(\mathcal G)\ge k/2=\gamma_0/16$ is correct, and so is "optimal up to a factor 6", since $3k/(k/2)=6$.
+- **Lemma 3.1(e) deleted.** Nothing references it.
+- **§1.3 (lines 84–88): correct.** The statement is now for a continuous curve that vanishes for all large $t$. "Then $\mathcal G(0)=0$ automatically" holds in both directions: $\mathcal G(0)=\mathcal G(x(t))=g(t)=0$ for large $t$.
+- **§1.4, [NZ, Lemma 2.3] for the energy identity: correct.** In the NZ source, §2 contains `techlem` (Lemma 2.1), `techcor` (Corollary 2.2, which shares the theorem counter) and `2.1lem` (Lemma 2.3). The last states $\frac{d}{dt}\langle Ax,x\rangle=2\langle (Ax)',x\rangle$ for $x\in L^2_{\rm loc}$ with $Ax\in H^1_{\rm loc}$, and so applies to $e=x_1-x_2$. My optional suggestion O5 above gave "Lemma 2.1", which was the wrong locator; the author's choice is the right one.
+- **Smaller edits: all correct.**
+  - The multiplier $\xi_1/(1+|\xi|^2)^{1/2}$ matches NZ's $\langle\xi\rangle$.
+  - "In Section 5 of [NZ]" is accurate, since NZ has appendices after §5. The block quote is unchanged and still verbatim.
+  - Theorem 1.1 now says "real Hilbert space $\mathbb H=\ell^2$" and points to Remark 5.2(c) for complex scalars.
+  - The parenthetical on [Mi1] claims only what its title states.
+  - Kirszbraun's theorem is now described as "for finite-dimensional Euclidean spaces".
+  - "To our knowledge" hedges were added in the abstract, §1.4 and §5.4.
+  - The journal abbreviation is now "Arch. Ration. Mech. Anal." for [BT], [ESS] and [Mi3] alike.
+- **Notation: applied consistently.** The changes are $\Pi_{\mathcal K},\Pi_{\mathcal R}$ in Proposition 5.1, $Q(t,\zeta)$ and $T_*$ for Miller, $\theta_1,\theta_2$ in Proposition 4.2, and $M_0=D\mathcal F(0)$ in Proposition 5.5. A `grep` finds no leftover $P_{\mathcal K}$, $P(t,\zeta)$, $Mz$, $Me_n$, $\Theta_{1,2}$, $\langle\xi\rangle$, "admissible" or "last section".
+
+### Optional suggestions (non-blocking)
+
+- **N1. §1.4, line 103.** The sentence reads "no nonlinearity for which it is a solution is of class $C^{1,\alpha}$ near the origin". Proposition 5.5 is stated for maps that are continuous on all of $\ell^2$. The sentence is still true. A $C^{1,\alpha}$-near-$0$ map is continuous on a ball around $0$, and conclusion (b) only uses the epochs $J_n$ inside that ball. Alternatively, the a.e. identity can be upgraded using continuity of $\Gamma$ and monotonicity of $\beta$, as in my original R1 alternative. The preceding sentence already says "continuous". For literal consistency with the proposition and the abstract, insert "continuous" before "nonlinearity".
+- **N2. Remark 5.7, "Splitting a segment … (or at $0$)".** A piece of a segment that ends at $0$ crosses infinitely many spheres. For such pieces, use the bound $\|\mathcal F(z)\|\le3k_0\|z\|$, which is immediate from the construction. It also handles segments through $0$, because then $\|z\|+\|z'\|=\|z-z'\|$. Half a sentence would close this.
+- **N3. Remark 5.6, factor 6.** For the cosine profile, at $\phi=\frac\pi4$ we also have $\eta=k$. So Step 1 gives $\|\Gamma\|\ge k/2+qk\ge\tfrac{11}8k$, hence $\mathrm{Lip}(\mathcal G)\ge\tfrac{11}8k$, and "factor 6" can be sharpened to "a factor $24/11<2.2$". Numerically, $\max\|\Gamma\|/k\in[1.500,1.550]$ for $k\in\{1/8,0.05,0.01,10^{-3}\}$, so the true factor is about $2$.
+
+### Compilation of the revised version
+
+`cp -r` to `/tmp/audit2/build_rev`, then `latexmk -pdf -interaction=nonstopmode main.tex`:
+- exit code 0, 10 pages;
+- 0 LaTeX or package warnings, 0 overfull or underfull boxes, 0 undefined references or citations, and no "??" in the PDF text;
+- theorem numbering matches every cross-reference;
+- the rebuilt PDF's text is identical (`pdftotext` + `diff`) to the shipped `main.pdf`.
+
+### Writing rules for the revised version
+
+- **Author.** Only "Paata Ivanisvili" appears, in `\author`, the running heads and `pdfauthor`.
+- **Company names.** The only ones are "Grok" and "Cursor", both in the acknowledgment line (line 442). It is unchanged, reads exactly "This work was done with Grok Bot and Cursor agents.", and is the last text before the references. The publisher of LNM 316 was correctly not added.
+- **PDF metadata.** Title and author only; Creator and Producer are empty. A `strings` scan of the PDF finds no company names.
+
+**Final verdict for the revised version: PASS.**
