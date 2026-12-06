@@ -47,3 +47,6 @@ gap precisely). Append to `AUDIT.md`.
 be given the statements of the key lemmas without proofs (level 2) — record the level. Reconstruct a complete proof independently,
 then compare with the written proof. Verdict: VALID (independent reconstruction succeeded and agrees) / INVALID (found a problem) /
 INCONCLUSIVE (could not reconstruct). Append to `AUDIT.md`.
+
+## Writing rule
+Never write company names (technology companies, AI labs, their products or email domains) in any file. Refer to such works neutrally, e.g. "an unrefereed 2026 preprint". Author name on any paper: Paata Ivanisvili.

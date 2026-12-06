@@ -5,10 +5,15 @@ Scope: questions, conjectures and problems that *other* authors attribute to Fed
 Search window: one session (about 2.5 h, 2026-12-06). The search is not exhaustive; see the search log at the end.
 
 ## Summary
-- **16 entries**: 14 are explicit attributions by other authors, and 2 are borderline (a coauthor restating a joint question).
-- **9 solved.** The fixed-point part of the Fish–Nazarov–Ryabogin–Zvavitch question is counted as solved.
-- **3 partially solved.**
-- **4 open**, of which 2 are borderline.
+- **25 entries**:
+  - 22 are explicit attributions by other authors.
+  - 3 are borderline: a coauthor restating a joint question, or a gap "left partially unresolved".
+- **12 solved.** The fixed-point part of the Fish–Nazarov–Ryabogin–Zvavitch question is counted as solved.
+- **1 claimed solved** in an unrefereed 2026 preprint: the Nazarov–Polterovich–Sodin higher-dimensional positivity volume.
+- **4 partially solved.**
+- **8 open**, of which 2 are borderline.
+  - Craciun–Nazarov–Pantea: there are unverified 2026 claims, from machine-generated preprints and Zenodo deposits.
+  - Nazarov–Polterovich–Sodin doubling index: one consequence (quasi-symmetry on smooth surfaces) is announced by Logunov–Nazarov but not yet published.
 
 ## Main table
 
@@ -24,19 +29,31 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 | `nazarov-density-square-function-wolff` | Square function of \(s\)-density differences \(\approx\) Wolff energy, for non-integer \(s\) | Chousionis–Prat–Tolsa, IMRN 2016, arXiv:1410.5272 | SOLVED. The motivating Wolff-energy vs. Riesz-transform problem is open for \(1<s<d-1\) | precise / was medium; motivating problem famous-hard |
 | `nazarov-shapiro-wat-conjecture` | WAT: \(\widehat{\varphi^n}(n-k)\to0\) for every holomorphic self-map \(\varphi\) of the disc that is not a rotation | Shayya, PAMS 2011; Abi-Khuzam arXiv:1909.06634 | OPEN (Cesàro and diagonal-mean versions known) | very precise / hard; **possibly tractable** |
 | `nazarov-shapiro-adjoint-toeplitz` | Is \(C_\varphi^*\), with \(\varphi\) a disc automorphism, strongly asymptotically Toeplitz? | Čučković–Nikpour, JMAA 2013 (zbMATH 1322.47031) | SOLVED (no) | precise / medium |
-| `nps-doubling-index-conjecture` | Surfaces: the average doubling index over \(\lambda^{-1/2}\)-discs on the nodal set is \(O(1)\) (equivalent to the 2D Yau upper bound); weak form implies sign quasi-symmetry | Logunov–Malinnikova, CDM 2018, arXiv:1908.01639 | OPEN | precise / famous-hard (weak form: hard) |
+| `nps-doubling-index-conjecture` | Surfaces: the average doubling index over \(\lambda^{-1/2}\)-discs on the nodal set is \(O(1)\) (equivalent to the 2D Yau upper bound); weak form implies sign quasi-symmetry. Also NPS's question on the scales at which quasi-symmetry persists | Logunov–Malinnikova, CDM 2018, arXiv:1908.01639; Muirhead–Wigman arXiv:2604.22567 (2026) | OPEN (quasi-symmetry at fixed scale on smooth surfaces announced by Logunov–Nazarov, to appear) | precise / famous-hard (weak form and scales: hard) |
 | `fnrz-intersection-body-fixed-periodic` | Fixed points and periodic points of the intersection body operator \(I\) | Milman–Shabelman–Yehudayoff, arXiv:2408.08171 | fixed points and period 2 SOLVED; general period PARTIAL | precise / hard |
 | `ntv-two-weight-hilbert-t1` | Two-weight \(L^2\) boundedness of the Hilbert transform \(\iff\) Poisson-\(A_2\) plus testing conditions | Lacey–Sawyer–Shen–Uriarte-Tuero and Lacey, Duke 2014; Alexis et al. arXiv:2301.10046 | SOLVED (yes); the \(p\ne2\) analogue fails | precise / was famous-hard |
 | `nazarov-zvavitch-rotation-invariant-surface-area` | Maximal \(\gamma_p\)-surface area of convex bodies in \(\mathbb R^n\) (problem suggested by Nazarov and Zvavitch) | Livshyts, JMAA 2013, arXiv:1606.02129 | SOLVED (\(\asymp n^{3/4-1/p}\)) | precise / medium |
 | `eiderman-nazarov-riesz-maximum-principle` *(borderline)* | For \(1<s<d-1\) and \(f\ge0\): \(\sup\lvert K_s*f\rvert\le C\sup_{\mathrm{supp} f}\lvert K_s*f\rvert\)? | Jaye (joint with Nazarov), Oberwolfach Report 34/2017 | OPEN | very precise / hard; **possibly tractable** (numerical counterexample search) |
 | `nazarov-sodin-nodal-component-questions` *(borderline)* | Random plane wave: no infinite nodal component; no macroscopic component of \(\{F>\varepsilon\}\); variance of the component count | Sodin, *Lectures on random nodal portraits* (2012/16) | OPEN (as far as checked) | precise / hard |
+| `jaye-nazarov-reflectionless-rigidity` | Reflectionless measures for the \(s\)-Riesz transform: (a) \(s\notin\mathbb Z\) implies \(\mu=0\); (b) \(s\in\mathbb Z\), AD-regular implies flat. Plus a growth-at-infinity sub-question | Chen–Liu–Liu arXiv:2609.32179 (2026); Tolsa ICM 2026 (arXiv:2607.16457) Question 4.10 | OPEN: (a) known for \(s\in(d-1,d)\); (b) known for \(n=1\) and special cases | precise / famous-hard (growth sub-question: medium–hard) |
+| `cnp-extended-permanence-conjecture` | Craciun–Nazarov–Pantea: endotactic \(\kappa\)-variable mass-action systems are permanent; weakly reversible systems are persistent | Gopalkrishnan–Miller–Shiu SIADS 2014; Xu arXiv:2409.01598; Feliu arXiv:2610.11679 (2026); Boros–Hofbauer 2020 | OPEN (2 species, strongly endotactic, single linkage class and first-order cases known; 2026 proposed proofs of the weakly reversible versions are unverified) | precise / hard |
+| `nazarov-treil-matrix-factorization-extrapolation` | Jones factorization and Rubio de Francia extrapolation for matrix \(A_p\) weights | Bownik–Cruz-Uribe arXiv:2210.09443 (Math. Ann. 2026); Cruz-Uribe survey arXiv:2508.13352 | SOLVED (2022) | precise / was hard |
+| `gmn-gelfand-jet-extremal-bound` *(borderline)* | Sharp asymptotics \(u^*_\alpha(0)\asymp A\), \(f'(A)\asymp\log\alpha\), for the extremal solution of the Gelfand-type turbulent-jet problem, without extra assumptions on \(f\) | Czemerinski et al. arXiv:2607.22306 (2026) | SOLVED | precise / medium |
+| `kns-schwartz-convergent-interpolation` | For supercritical Fourier uniqueness pairs \((\Lambda,M)\), is there an interpolation formula converging in the topology of \(\mathcal S\)? | Cassese–Ramos arXiv:2503.15733 (2025); Berghaus–Bondarenko–Radchenko arXiv:2512.18677 | PARTIAL (yes for \(\{\pm cn^\alpha\},\{\pm cn^\beta\}\), \(\alpha,\beta<2/9\)) | precise / medium–hard; **possibly tractable** (extend the range) |
+| `lyons-nazarov-measurable-chromatic-free-group` | Correct value of the measurable chromatic number of the shift graph of \(\mathbb F_n\) | Bernshteyn, Adv. Math. 2019 (arXiv:1604.07349), and arXiv:2105.11557; Marks, ICM erratum | SOLVED: \((2+o(1))\,n/\ln n\) | precise / was hard |
+| `nps-higher-dim-positivity-volume` | \(n\ge3\): optimal lower bound for \(\mathrm{Vol}\{u>0\}\) for harmonic \(u\) with \(u(0)=0\), in terms of the doubling index (NPS 2005 §7.4) | Zhehui Wang arXiv:2609.11444 (2026) | CLAIMED SOLVED: \(c_n(\log(1+\mathcal N))^{1-n}\), sharp (unrefereed) | precise / hard |
+| `anp-lp-relaxation-monotonicity` | Is \(\mathbb E\tau_{p_2}(\epsilon)\le C\,\mathbb E\tau_{p_1}(\epsilon)\) for \(p_1<p_2\), for every graph, profile and \(\epsilon\)? (Amir–Nazarov–Peres Question 6.1). Also the boundary-value rate question | Gan arXiv:2609.03856 (2026) | OPEN (partial: worst-profile comparison with \(p_1=2\) and a log loss) | precise / medium–hard; **possibly tractable** |
+| `hns-endpoint-local-smoothing` | Wave-equation local smoothing with \(\varepsilon=0\) for \(p>\frac{2d}{d-1}\) | Guth–Wang–Zhang, Ann. of Math. 2020 (arXiv:1909.10693); Roos–Seeger arXiv:2511.11283 | OPEN (known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\)) | precise / famous-hard |
 
 ## Most precise open items that may be tractable
 1. **Basin-neighbour counts** (`nsv-allocation-basin-neighbours`). Prove Abreu's identities (1) and (2), which would give \(\mathbb E N=8/3\) neighbours and 8 basins per local maximum, rigorously.
 2. **Eiderman–Nazarov maximum principle** (`eiderman-nazarov-riesz-maximum-principle`). A concrete inequality; a numerical search for counterexamples in \(d=3\), \(s\in(1,2)\) is feasible.
 3. **WAT conjecture** (`nazarov-shapiro-wat-conjecture`). An elementary statement about Fourier coefficients of \(\varphi^n\).
-4. **One-ended amenable Lyons–Nazarov case** (Bowen–Kun–Sabok Question 1.5).
-5. **Periodic points of the intersection body operator** for periods \(m\ge3\).
+4. **One-ended amenable Lyons–Nazarov case** (Bowen–Kun–Sabok Question 1.5). No progress found in Kun–Tóth arXiv:2512.17071 or Bernshteyn–Bowen–Weilacher arXiv:2606.11558.
+5. **Periodic points of the intersection body operator** for periods \(m\ge3\). Spektor (arXiv:2607.09412, 2026) confirms this is open. Lin (arXiv:2611.23812) handles a related operator with a strict Lyapunov functional, a template worth trying for \(I\).
+6. **Growth of reflectionless measures at infinity** (`jaye-nazarov-reflectionless-rigidity`, second question). Is \(\mu(B(0,R))\ge R^{s/2+\varepsilon}\) for nonzero \(\Lambda\)-nice reflectionless measures, \(1<s<d-1\)? Precise, and more approachable than the rigidity question itself.
+7. **Schwartz-convergent interpolation for supercritical pairs** (`kns-schwartz-convergent-interpolation`). Extend Cassese–Ramos beyond \(\alpha,\beta<2/9\). Per their remark, better decay estimates for \(a_n,\widehat a_n\) automatically enlarge the range.
+8. **Monotonicity in \(p\) of \(\ell^p\)-relaxation consensus times** (`anp-lp-relaxation-monotonicity`). Precise, and testable numerically on small graphs.
 
 ## Questions Nazarov posed on MathOverflow (user "fedja"; not counted above)
 I found no later paper attributing any of these to Nazarov, except the Sudler-sum question, which a paper answered.
@@ -46,16 +63,60 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
 | *What is the minimal volume of the intersection of a self-dual cone and the unit ball?* (MO 298653, 2018). Minimise \(\lvert K\cap B\rvert/\lvert B\rvert\) over cones with \(K\supseteq K^*\); conjectured order \(2^{-n}\) (the orthant). | **OPEN.** Nazarov's own lower bound is about \(2^{-(3/2+o(1))n}\); only the \(N\le n\) facets case is handled in an answer. Precise; possibly tractable. |
 | *Can all partial sums \(\sum_{k\le n}\log\lvert2\sin(ka/2)\rvert\) be non-negative?* (MO 406249, 2021). Arose in joint work with V. Andriyevskyy on Leja points. | **SOLVED (yes)**, e.g. \(a=\pi(\sqrt5-1)\), by M. Hauke, arXiv:2111.12974 (Sudler products); MO answer by A. Kulikov. |
 | *Can we always shift two disjoint convex bodies a little bit to decrease the volume of their convex hull?* (MO 317561, 2018). The question is D. Florentin's, relayed by Nazarov. | Answered negatively for \(d=3\) on MO. Not Nazarov's question. |
-| Others: *Two commuting mappings in the disk* (2009); *Moving one family of commuting self-adjoint operators to another without losing commutativity* (2011); *Best probabilistic estimate from below for a random polynomial on an arc* (2012); *Is the ball reducible in some high dimension?* (2012); *Does every geometric progression contain a small remainder modulo a large prime?* (2021); *An exponential polynomial with at least one bounded positivity component* (2011); *A toy model for the t-section problem* (2011); *Minimal covers instead of tilings in Maxwell Allman's problem* (2016). | Not checked in this session. |
+| Others: *Two commuting mappings in the disk* (2009); *Moving one family of commuting self-adjoint operators to another without losing commutativity* (2011); *Best probabilistic estimate from below for a random polynomial on an arc* (2012); *Is the ball reducible in some high dimension?* (2012); *Does every geometric progression contain a small remainder modulo a large prime?* (2021); *An exponential polynomial with at least one bounded positivity component* (2011); *A toy model for the t-section problem* (2011); *Minimal covers instead of tilings in Maxwell Allman's problem* (2016). | See the snapshot below. Answers were not read. |
+
+**MathOverflow status snapshot.** Source: StackExchange API, `GET /2.3/users/1131/questions?site=mathoverflow` (25 questions), on 2026-12-06. "Accepted" means fedja accepted an answer; "answered, none accepted" may be partial.
+- **Unanswered (0 answers):**
+  - MO 497485 (2025), Hartman–Grobman without Brouwer's theorem
+  - MO 472467 (2024), random shift in non-symmetric QR
+  - MO 372419 (2020), *Is every Baire metric space a complete metric space in disguise?*
+  - MO 271972 (2017), simpler proof of the Iriyeh–Shibata key lemma (3D Mahler)
+  - MO 248225 (2016), minimal covers in Maxwell Allman's problem
+  - MO 79331 (2011), reference request
+- **Accepted answer:**
+  - MO 406249 (Sudler sums)
+  - MO 381218 (geometric progressions modulo primes)
+  - MO 317561 (convex hulls; Florentin's question)
+  - MO 100794 (reducible ball)
+  - MO 2483 (Minkowski sums of small connected sets)
+- **Answered, none accepted:**
+  - MO 298653 (self-dual cones; treated as open above)
+  - MO 300651 (integro-differential bound)
+  - MO 116134 (random polynomial on an arc)
+  - MO 73340 (exponential polynomial)
+  - MO 70391 (constant maximal section function, odd dimensions)
+  - MO 66613 (toy *t*-section problem)
+  - MO 51345 (commuting self-adjoint families)
+  - MO 3332 (commuting disk maps: the classical common-fixed-point problem, not Nazarov's)
+- Of the unanswered ones, MO 372419 is the most precise research-level item.
 
 ## Related but not attributed (no files)
-- **Tolsa**, ICM 2026 survey, arXiv:2607.16457, §4, Question. Is every reflectionless measure for the \(n\)-Riesz transform, \(2\le n\le d-1\), \(n\)-flat? Jaye–Nazarov reduced the codimension > 1 David–Semmes problem to this and proved the case \(n=1\). The question is stated without attribution to Nazarov. OPEN, famous-hard.
+- **Tolsa**, ICM 2026 survey, arXiv:2607.16457, Question 4.10. This is the polynomial-growth form of Jaye–Nazarov's Question 1.2(b). Chen–Liu–Liu (2026) make the attribution explicit, so it is now catalogued as `jaye-nazarov-reflectionless-rigidity`.
+- **Kurlberg–Wigman**, "maximal Nazarov–Sodin constant" conjectures (arXiv:1406.7449): the uniform measure on \(S^1\) maximises \(c_{NS}\). They are named after the constant and posed by Kurlberg–Wigman, not by Nazarov.
+- **Erdős–Herzog–Piranian lemniscate problem.** This is Erdős's problem. Fryntov–Nazarov proved length \(\le(2+o(1))n\); Tao (arXiv 2025) made further progress; Teng Zhang (2026) claims a full solution. Not Nazarov's question.
+- **Weissler's conjecture on the Hamming cube.** This is Weissler's. Ivanisvili–Nazarov proved the diagonal case \(p=q\); Huang–Ivanisvili (arXiv:2607.19769, 2026) claim the remaining off-diagonal two-point cases.
+- **Jaming** (Ann. Inst. Fourier 2011). A \(d\)-dimensional conjecture extending Nazarov's uncertainty principle to general sets \(S,\Sigma\): known for \(d=1\) (Nazarov) and for convex \(S\) or \(\Sigma\). It is Jaming's conjecture.
+- **Matrix \(A_2\) conjecture** (Bickel–Petermichl–Wick; Pott–Stoica). Disproved by Domelevo–Petermichl–Treil–Volberg (arXiv:2402.06961); the sharp exponent is \(3/2\). Cruz-Uribe (2025) asks why extrapolation fails to give sharp dependence. Neither is Nazarov's question.
 - **Jaming–Kellay–Saba–Wang**, arXiv:2409.07093. "Nazarov's inequality" (Turán-type): its validity at \(T=1/\gamma\) and for symmetric sums is described as open. This is a question about Nazarov's theorem, not a question he posed.
 - **Doubtsov–Tselishchev–Vasilyev**, arXiv:2603.05233. Chui's conjecture; Nazarov's two-charge argument is used. No question attributed.
 - **Sarason's product problem.** Nazarov disproved Sarason's conjecture (unpublished preprint, 1997). Sarason's general problem (which \(f,g\) give a bounded \(T_fT_{\bar g}\)) is still described as open (Virtanen 2022). Sarason's problem, not Nazarov's.
 - **Favard length of the four-corner Cantor set.** The optimal decay exponent is open. The best bounds are \(N^{-1/5+\varepsilon}\) (Marshall, arXiv:2509.02882, improving Nazarov–Peres–Volberg's \(1/6\)) and the lower bound \(\log N/N\) (Bateman–Volberg). Others do not attribute it as a Nazarov conjecture.
 - **Dinghuai Wang**, arXiv:2609.08975. "Ombrosi and Nazarov have recently given negative answers to both the Fefferman–Stein-type question and the related weighted weak-type (1,1) question (personal communication)". These are Nazarov's results, not his questions.
 - **Engelstein–Jeznach–Mayboroda**, arXiv:2208.07342. Notes that the Jaye–Nazarov reflectionless approach is hard to check for other kernels. No question attributed.
+- **Nazarov's own "Unsolved problems" web page** (University of Wisconsin, live about 2006–2010, offline since 2011). Archived copy: `web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html`; the frameset is at `.../web/20100616231304/http://www.math.wisc.edu/~nazarov/unsolved.html`. It lists 11 "problems I tried but could not solve":
+  1. small positivity sets of harmonic polynomials in \(\mathbb R^3\) (see `nps-higher-dim-positivity-volume`);
+  2. dividing an equilateral triangle into \(n\) congruent polygons;
+  3. almost periodicity of \(f_k(0)\) given almost periodicity of \(f_k(z)\) on the circle;
+  4. a Salem-type inequality in \(L^p\), \(0<p<2\), for lacunary spectrum;
+  5. random sparse spectra \(A\subset\{1,\dots,n\}\) with \(\lvert A\rvert=n^p\), and \(\int_E\lvert P\rvert^2\ge F(\lvert E\rvert)\int_I\lvert P\rvert^2\);
+  6. a Turán-lemma variant with constant \(e^{-B(\lvert E\rvert)n+o(n)}\), \(B(0+)=0\);
+  7. an \(L^\infty\) bound for the chain \(u_j'=u_{j-1}^2-u_ju_{j+1}\);
+  8. is every \(F_{\sigma\delta}\) subset of the circle a set of convergence of a Taylor series with coefficients tending to 0?
+  9. weak (1,1) for \(\sup_t\sum_k A(f_k,x,\lambda_kt)\);
+  10. "Joel Shapiro's question", which is the WAT conjecture (see `nazarov-shapiro-wat-conjecture`);
+  11. \(\int f\bar g=0\) for \(f,g\in L^1\) with \(\lvert f\rvert\lvert g\rvert\in L^1\) and disjoint spectra.
+
+  These are Nazarov's own questions, not attributions by others. Two OpenAlex full-text searches (log items 40–41) found no paper citing the page. The list is recorded here as a lead for the main catalogue; problems 2–9 and 11 were **not** status-checked.
 
 ## Checked and discarded (Nazarov credited for ideas, proofs or remarks, not problems)
 - **Several complex variables, harmonic analysis, matrix analysis:** Huckleberry–Isaev; Culiuc–Di Plinio–Ou; Conde-Alonso–Rey; Treil 2007; Denisov; Lai 2014; Peláez–Rättyä; Mityagin 2008 (private communication of a proof); Luo–MacGregor 1998 (Nazarov suggested a formulation); Klemeš 1996 (condition removed by Nazarov, unpublished); Kiro 2020 (Nazarov suggested studying a splitting — too vague to count); Bergweiler–Eremenko (proof of a proposition).
@@ -67,7 +128,51 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
 - **Plank problems and Fourier restriction:** Ball 2001 (complex plank: uses Nazarov's theorem); Ortega-Moreno thesis; Quilodrán.
 - **Combinatorics and information theory:** Bernshteyn (cites a Lyons–Nazarov observation); Polyanskiy et al.; Kornell–Selinger (MathOverflow answer).
 - **Other:** Le Balc'h; DKPT 2026; Alexis stability results (concern the Sarason disproof).
-- **All A. I. Nazarov items** (e.g. the "Nazarov–Shcheglova conjecture" on 1D Sobolev constants), M. Nazarov (Yangians), S. A. Nazarov, and others.
+- **Second pass (proximity search), Nazarov's answers, ideas or results rather than his questions:**
+  - Brian, BLMS 2018, and Brian–Larson 2021: Nazarov's MathOverflow counterexample for four series.
+  - Kravitz–Lee 2023: Nazarov resolved Pasteczka's conjecture on MathOverflow.
+  - Artstein-Avidan–Florentin 2025: Nazarov's construction for constant width.
+  - Ransford 2026 (Esterle's conjecture: method suggested by Nazarov).
+  - Buhovsky–Logunov–Sodin 2019: construction suggested by Nazarov.
+  - Posobin–Shen 2018: Nazarov's Fourier argument.
+  - Holroyd–Liggett 2016: example suggested by Nazarov and Denisov.
+  - Vasilyev 2024: Nazarov's lemma; the question there is Baranov's and Dyakonov's.
+  - Yu–Huang 2026 and Jaming–Saba 2024: Turán–Nazarov and Nazarov inequalities.
+  - Gonçalves–Ramos 2021: Nazarov–Sodin work in progress.
+  - Kabluchko–Wigman, Eswarathasan–Wigman, Kurlberg–Wigman: Nazarov–Sodin method or constant.
+  - Alfonseca–Zawalski 2026 and Zawalski 2025: Nazarov–Ryabogin–Yaskin–Zawalski theorem; the Alfonseca–Nazarov–Ryabogin–Yaskin approach.
+  - Hamming-cube papers citing Ivanisvili–Nazarov results: Di Wu (two papers, 2026), Huang–Ivanisvili 2026, Cao–Fan–Han 2026, Jiao–Luo–Zanin 2026, Chang–Li–Wang 2026, Eskenazis–Ivanisvili 2020, Cordero-Erausquin–Eskenazis 2023, Volberg 2023, Ivanisvili–Li–van Handel 2018.
+  - Hytönen 2023 and Bownik–Cruz-Uribe: the convex body domination framework.
+  - Domelevo–Petermichl–Treil–Volberg 2024 and Oberwolfach Report 32/2025.
+  - Dąbrowski 2026 survey: the Favard problem is Peres–Simon–Solomyak's.
+  - Łaba 2014.
+  - Rubinstein 2024: Nazarov's approach to Mahler's conjecture.
+  - Pott–Reguera–Sawyer–Wick 2016 and Čolović 2025: Sarason counterexample.
+  - Kun–Tóth 2025 and Bernshteyn–Bowen–Weilacher 2026: Lyons–Nazarov theorem.
+  - Lin–Lu–Zu 2026: Nazarov–Shapiro theorem.
+  - Hayman–Lingham, *Research Problems in Function Theory*: problems solved by Nazarov; none posed by him.
+  - O'Donnell 2012 open problems: Nazarov's Gaussian surface area result.
+  - Verreault survey: the coefficient problem, solved by Nazarov.
+  - Guo–Gordon 2026 and Gordon–Peres 2026: acknowledgements and joint work.
+  - Oberwolfach Report 53/2009: talks by coauthors.
+  - Ferudun 2026: answers a Lyons–Schramm question.
+  - Eremenko's unsolved-problems page: Nazarov solved "zeros of sums of simple fractions".
+- **All A. I. Nazarov items:**
+  - the "Nazarov–Shcheglova conjecture" on 1D Sobolev constants (e.g. Jleli–Samet arXiv:2609.34516);
+  - the truncation conjecture for fractional Laplacians (Ignatev–Nazarov–Nichitenko–Tursunbaev arXiv:2608.05433);
+  - A. I. Nazarov–Petrov on Tabachnikov's DNA conjecture (Petrunin, Glazyrin–Morić, Larson).
+- **Third pass (arXiv abstract search, recent-citation and wider coauthor windows):**
+  - Kukavica–Xu, arXiv:2611.33801: the question is Kukavica's; a Logunov–Malinnikova–Nadirashvili–Nazarov bound is shown sharp.
+  - Connelly–Gortler–Solomonides, arXiv:1702.08442: a counterexample by Fedja.
+  - Mastrantonis–Rubinstein, arXiv:2206.06188: extends suggestions of Nazarov. Borderline; no problem is attributed.
+  - Myroshnychenko–Ryabogin et al., arXiv:2611.11635: the planar case was solved by Nazarov–Ryabogin–Yaskin.
+  - Sparse domination, Bellman-function and weights papers citing Nazarov's techniques: Osękowski arXiv:2609.14430; Rivera-Ríos arXiv:2609.39812; Gonçalves–Lorist; Chen–Nieraeth–Stockdale; Cruz-Uribe–Laukkarinen–Moen; Hytönen arXiv:2310.08926; Volberg arXiv:1112.6148; Reguera–Thiele; Domelevo et al. (three papers); Nikolski–Volberg; Bu–Yang–Yuan.
+  - Krishnapur; Beliaev–Wigman; Lloret–Tolsa; Kim–Montenegro–Peres: Nazarov's results or methods.
+  - BIRS 2020 workshop report: Nazarov *answered* Oleszkiewicz's question.
+  - Bombar–Fish, arXiv:1809.00459: the Ball–Nazarov theorem.
+- **M. Nazarov (Yangians):** the question answered by Chang–Hu, arXiv:2608.30293; also Gow (math/0605219), Rui–Song, and Gao–Rui.
+- **A. I. Nazarov, further:** Dyda–Lehrbäck–Vähäkangas (Musina–Nazarov); Garmanova (very likely A. I.).
+- **S. A. Nazarov** (asymptotic analysis), for example Grunau–Romani–Sweers, and others.
 
 ## Search log (reproducible)
 
@@ -87,6 +192,61 @@ Endpoint: `https://api.openalex.org/works?filter=fulltext.search:<query>`. Phras
 10. `"Nazarov for asking" OR "Nazarov for posing" OR "Nazarov for raising" OR "Nazarov for suggesting" OR "Nazarov for bringing" OR "Nazarov who asked" OR "Nazarov who suggested" OR "Nazarov for the question" OR "Nazarov for proposing" OR "Nazarov for pointing" OR "Nazarov who posed" OR "Nazarov who raised" OR "Nazarov for introducing"` → 107
 11. `"communicated by Nazarov" OR "communicated by F. Nazarov" OR "Nazarov informed us" OR "Nazarov told us" OR "Nazarov open problem" OR "Nazarov hypothesis" OR "гипотеза Назарова" OR "вопрос Назарова" OR "задача Назарова" OR "Ф. Л. Назаров" OR "Ф. Назаров" OR "Nazarov question" OR "Nazarov problem"` → 286 (mostly noise: reference-list adjacency and other Nazarovs)
 12. One `filter=openalex:W…|W…` lookup (25 IDs) to get open-access PDF links for non-arXiv hits.
+13. Author lookup `authorships.author.id:A5067919151` (Fedor Nazarov) → 146 works (143 retrieved). This was used to build the citing query below.
+14. Citing query: `cites:<about 50 question-bearing Nazarov works>` combined with a full-text answer-phrase family ("answer a question", "question of", "conjecture of", ...) → 1033 (first 600 retrieved). These were screened by title and keyword, and promising items were fetched.
+
+**Proximity search.** OpenAlex supports `"A B"~k`, and this found far more than exact phrases (for example 11 versus 1 for "Nazarov asked"). Every hit not authored by a Nazarov and not seen in an earlier query was screened by title, venue and area. Plausible items were fetched from arXiv and grepped.
+
+15. `"Nazarov asked"~5` → 11
+16. `"Nazarov question"~4` → 57
+17. `"Nazarov conjectured"~5` → 266
+18. `"Nazarov conjecture"~3` → 180
+19. `"Nazarov problem"~3` → 495 (almost all S. A. / A. I. Nazarov, or non-mathematics)
+20. `"Nazarov suggested"~4` → 96
+21. `"Nazarov posed"~5` → 19
+22. `"Nazarov raised"~5` → 13
+23. `"Nazarov asks"~5` → 11
+24. `"Nazarov wondered"~5` → 3
+25. `"Nazarov open question"~6` → 4
+26. `"Nazarov private communication"~4` → 32
+27. `"Nazarov personal communication"~4` → 18
+28. `"Fedja asked"~5 OR "Fedja question"~5 OR "Fedja suggested"~5 OR "Fedja conjectured"~5` → 14
+29. `"Nazarov Sodin question|asked|conjecture|problem"~5` (OR of four) → 9
+30. `"Nazarov Volberg question|asked|conjecture"~6 OR "Nazarov Treil question|asked"~6` → 35
+31. `"answer(s/ing) question Nazarov"~6` (OR of three) → 12
+32. Coauthor pairs. The pairs were Kiselev, Ryzhik, Peres, Shapiro, Lyons, Zvavitch, Ryabogin, Petrov, Logunov, Tolsa, Jaye, Eiderman, Nishry, Yakir, Pantea, Peller, Ivanisvili, Stolyarov, Sodin–Volberg and Polterovich, each combined with "Nazarov". Each pair was paired with a word:
+    - `question`~6 → 12
+    - `asked`~6 → 3
+    - `conjecture`~6 → 63
+    - `problem`~5 → 7
+
+    One HTTP 429 (rate limit) occurred and was retried after a pause.
+33. `cites:W1991482214` (Craciun–Nazarov–Pantea) plus `fulltext.search:"permanence conjecture"` → 20
+34. Status rechecks:
+    - `cites:W2134736558` (Nazarov–Shapiro), year > 2019 → 6 (no WAT progress found);
+    - `cites:<Jaye–Nazarov reflectionless I/II, 4 IDs>`, year > 2023 → 6.
+35. Three `openalex:` ID lookups for abstracts and open-access links: Oberwolfach Reports, Zenodo deposits, Glazyrin–Morić.
+36. Recent-citation sweep: `cites:<37 F. Nazarov works published 2018 or later>` combined with full-text proximity phrases (Nazarov plus question, asked, conjecture or problem, windows ~6–8) → 145 (33 not seen in earlier queries). Screened by title and fetched where plausible. This yielded `anp-lp-relaxation-monotonicity` and `kns-schwartz-convergent-interpolation`.
+37. `"Heo Nazarov Seeger conjecture"~6 OR "Heo Nazarov Seeger conjectured"~6` → 1 (Guth–Wang–Zhang; see `hns-endpoint-local-smoothing`).
+38. Wider-window coauthor groups. Each query was `"<coauthor> Nazarov <word>"~9`, with word ∈ {question, asked, conjecture, problem}, OR-ed over a group of coauthors:
+    - g1: Seeger, Heo, Kulikov, Amir, Reznikov, Vasyunin → 61
+    - g2: Ombrosi, Lerner, Petermichl, Skreb, Malinnikova, Nadirashvili → 84
+    - g3: Shterenberg, Zlatoš, Hytönen, Yaskin, Alfonseca, Fish → 10
+    - g4: Prymak, Radchenko, Bondarenko, Aleksandrov, Kislyakov, Belov → 1
+    - g5: Borichev, Nikolski, Zatitskii, Craciun, Reguera, Wick → 12
+    - g6: Peres, Sodin, Volberg, Treil, Logunov, Kiselev → 359 (mostly noise from Nazarov–Treil–Volberg and Bellman-function papers)
+    - g7: Ryabogin, Zvavitch, Tolsa, Jaye, Polterovich, Petrov → 31
+    - g8: Lyons, Shapiro, Peller, Pantea, Ivanisvili, Ryzhik → 70
+
+    New candidates were screened by title and the plausible ones fetched. This yielded `lyons-nazarov-measurable-chromatic-free-group` (Bernshteyn); the rest were discards (third-pass list above).
+39. Status rechecks:
+    - `cites:` Abreu 2022 (W4309583150) → 11 citing works (10 time-frequency papers, plus Abreu–Shirai arXiv:2605.17296, grepped); none proves the basin identities;
+    - `cites:` Bowen–Kun–Sabok since 2025 → 19; none claims Question 1.5;
+    - `cites:` the Eiderman–Nazarov Oberwolfach abstract (W4300538780) → 0;
+    - full text `"maximum principle" "Riesz" "Eiderman"` since 2024 → 3: Tolsa's ICM survey (arXiv:2607.16457), which calls the missing maximum principle the main obstacle; Merlo–Mourgoglou–Puliatti, arXiv:2505.23478; Mazalov–Paramonov–Fedorovskiy. None claims the maximum principle;
+    - intersection body operator: periodic, fixed point and Lyapunov queries, 2025–26 → found Spektor arXiv:2607.09412 and Lin arXiv:2611.23812.
+40. `"Nazarov web page"~5 OR "Nazarov homepage"~5 OR "Nazarov home page"~5 OR "Nazarov unsolved problems"~6 OR "Nazarov website"~5 OR "Nazarov webpage"~5` → 10. All noise; Bombar–Fish cite the Ball–Nazarov theorem.
+41. `"Nazarov disjoint spectra"~10 OR "Nazarov set of convergence"~10 OR "Nazarov equilateral triangle congruent"~12 OR "Nazarov Salem inequality"~8 OR "Nazarov almost periodic analytic"~10 OR "Nazarov harmonic polynomial positive"~10` → 2, both unrelated. Checks for problems on Nazarov's web page.
 
 ### zbMATH Open API (review and abstract text)
 Endpoint: `https://api.zbmath.org/v1/document/_search?search_string=<query>`.
@@ -103,16 +263,76 @@ Endpoint: `https://api.zbmath.org/v1/document/_search?search_string=<query>`.
 - `ab:Nazarov & ab:suggested` → 3
 - `ab:Nazarov & ab:open` → 32
 
-Snippets within ±200 characters of "Nazarov" were filtered for question, conjecture, problem, asked, posed, raised, answer, suggest or open. The only new item was Čučković–Nikpour.
+- Second pass:
+  - `ab:Nazarov & ab:problem` → 121 (100 retrieved)
+  - `ab:Nazarov & ab:counterexample` → 5
+  - `ab:Nazarov & ab:negative` → 26
+  - `ab:Nazarov & ab:solves` → 1
+  - `ab:Nazarov & ab:affirmative` → 2
+  - `ab:Nazarov & ab:hypothesis` → 4
+
+Snippets within ±200 characters of "Nazarov" were filtered for question, conjecture, problem, asked, posed, raised, answer, suggest or open. The only new item was Čučković–Nikpour; the second pass gave nothing new.
 
 ### arXiv
 - Export API title and author search, throttled to 3 s, for about 83 candidate papers taken from the OpenAlex and zbMATH hits. Run in two batches: 63 candidates, then 20.
 - e-print sources were fetched and grepped for `Nazarov|Fedja|Fedor`, followed by keyword triage (ask, question, conjectur, problem, posed, raised, wonder, suggest) near the match.
 - Mismatched title hits were corrected manually where possible.
+- Second pass: five more batches, with 33, 5, 12, 10 and 10 candidates, taken from the proximity hits and the citing set.
+- Direct fetches:
+  - 1507.08329 (Jaye–Nazarov II)
+  - 1010.3050 (Craciun–Nazarov–Pantea)
+  - 1305.5303 (Gopalkrishnan–Miller–Shiu)
+  - 2610.11679 (Feliu)
+  - 2409.01598 (Xu)
+  - 1903.03071 (Boros–Hofbauer)
+  - 2607.22306 (Gelfand-type REU)
+  - 2609.32179 (Chen–Liu–Liu)
+  - 2604.22567 (Muirhead–Wigman)
+  - 2210.09443 and 2508.13352 (Bownik–Cruz-Uribe; Cruz-Uribe)
+  - 1809.07200 (Hayman–Lingham)
+  - 1204.6447 (O'Donnell)
+  - 1811.05584 and 1608.04021 (Hamming-cube Poincaré)
+  - 2607.18487 (Gordon–Peres)
+  - 1212.0247 (Łaba)
+  - 2512.17071 (Kun–Tóth)
+  - 2606.11558 (Bernshteyn–Bowen–Weilacher)
+  - 2001.09454 (SVZ I)
+  - 2309.04874 (Osipov)
+- **Third pass: export-API abstract search** (`search_query=abs:Nazarov AND abs:<word>`, stemmed; hit counts):
+  - question 26 (questions 26)
+  - conjecture 37 (conjectured 37, conjectures 37)
+  - problem 31 (problems 31)
+  - asked 3; asks 3
+  - posed 3; raised 3
+  - open 11
+  - answer 13 (answers 13, answering 13)
+  - suggested 8
+  - negative 7; affirmative 0
+  - `abs:Fedja` 0
+
+  The identical counts for word variants confirm stemming. All abstracts were read; Fedor Nazarov items that were not his own papers were fetched.
+- A sixth candidate batch (from the recent-citation sweep) stalled after the export API slowed to 14–20 s per request and then timed out, so it was killed. The remaining candidates were fetched directly by arXiv ID, taken from OpenAlex `ids`:
+  - 2306.14013 (KNS) and 2503.15733 (Cassese–Ramos)
+  - 1604.07349 (Bernshteyn)
+  - 2508.19411 (Amir–Nazarov–Peres) and 2609.03856 (Gan)
+  - math/0402412 (NPS) and 2609.11444 (Z. Wang)
+  - 2607.09412 (Spektor) and 2611.23812 (Lin)
+  - 2511.11283 (Roos–Seeger) and 1909.10693 (Guth–Wang–Zhang)
+  - 1809.00459 (Bombar–Fish)
+  - plus the discards listed in the third pass
 
 ### Open-access PDFs (pdftotext + grep)
 - **Fetched and grepped:** Ball 2001; Ortega-Moreno thesis; Luo–MacGregor 1998; Klemeš 1996; David–Mattila 2000; Rydhe thesis 2017; Parfenov 2024; Oberwolfach Report 2025/53.
 - **Blocked by the publisher (HTML/captcha):** Čučković–Nikpour; Lust-Piquard 1997; Pott–Strouse 2006; Nikolski 2006; Erdélyi 2001.
+- **Second pass, fetched:** Oberwolfach Reports 32/2025 and 53/2009 (publications.mfo.de); Glazyrin–Morić (EPFL repository).
+- **Second pass, failed:** Oberwolfach Report 56/2006 (returned XML).
+- **Russian sources (Math-Net.Ru):**
+  - Shkredov 2008 and Arutyunyan–Kosov 2015: grepped, nothing attributed;
+  - Baranov–Havin and Shkredov 2010: download failed.
+- **Zenodo records (metadata and abstract via OpenAlex):**
+  - Shimizu 2026, an endotactic permanence claim (recorded in the Craciun–Nazarov–Pantea entry);
+  - Ferudun 2026, discarded;
+  - Uyar 2026, a "Left to Solve" problem-catalogue note (no Nazarov item).
 
 ### Web searches
 - "question of Nazarov" arxiv
@@ -143,14 +363,31 @@ Snippets within ±200 characters of "Nazarov" were filtered for question, conjec
 - "Linear and Complex Analysis Problem Book 3" Nazarov
 - Favard length Nazarov–Peres–Volberg conjecture
 - "question of Kiselev and Nazarov"
+- gilkalai.wordpress.com Nazarov question asked. Found only Nazarov's results, e.g. Schramm's constant-width problem solved by Arman–Bondarenko–Nazarov–Prymak–Radchenko.
+- terrytao.wordpress.com Fedja Nazarov question. Found only Nazarov's unpublished results and remarks.
+- "question of Nazarov" / "asked by Nazarov" / "Nazarov asked" arXiv 2026. Found only M. Nazarov (Yangians) and A. I. Nazarov items.
+- "conjectured by Nazarov" / "conjecture of Nazarov" 2025–2026. Found the NTV conjecture (already catalogued), the Cruz-Uribe survey, and MathDB entries.
+- "Left to Solve" open problems catalogue Nazarov. Then the site's JSON API `GET https://www.lefttosolve.com/api/problems?q=Nazarov` → 4 items, none posed by F. Nazarov.
+- mathdb.com Nazarov question open problem. Only the Kurlberg–Wigman Nazarov–Sodin-constant conjectures.
+- Eremenko, *Unsolved problems in function theory* (math.purdue.edu/~eremenko/uns1.html). Nazarov appears only as a solver or contributor.
+- "asked by F. Nazarov" / "Nazarov asked whether" (variants with 2025–2026). Nothing new.
+- "proposed by F. Nazarov". Surfaced the 2008 UW–Madison mathematics newsletter, which points to Nazarov's unsolved-problems page. The page was then recovered via the Wayback availability API (`archive.org/wayback/available?url=www.math.wisc.edu/~nazarov/unsolved.html`) and the CDX listing (`web.archive.org/cdx/search/cdx?url=math.wisc.edu/~nazarov/*`). See "Related but not attributed".
+- Verified the run time against external HTTP `Date` headers.
 
 ### Other sources
 - **MathOverflow:** fedja's question list (25 questions); exact-phrase site search "question of Nazarov" → 0.
-- **Semantic Scholar snippet search:** two attempts, both HTTP 429 (rate limited). Not used.
+- **MathOverflow, StackExchange API:** `GET /2.3/users/1131/questions?site=mathoverflow` → 25 questions (status snapshot above).
+- **Semantic Scholar snippet search:** five attempts across the session, spaced 40 s or more apart, all HTTP 429 (rate limited). Not used.
 - **Google Scholar:** blocked. Not used.
 
 ### Known gaps
 - Problem Book 3 was not read beyond its table of contents. Nazarov is not listed as a problem author there; Sarason's 7.9 is the related entry.
-- The Kalai and Tao blogs were not systematically searched.
-- Oberwolfach problem sessions other than 2017/34 and 2025/53 were not searched.
-- Status checks after 2023 for WAT, the Lyons–Nazarov one-ended case and random-plane-wave percolation should be redone before investing effort.
+- The Kalai and Tao blogs were checked only by web search, not by full crawl.
+- **Oberwolfach reports read:** 2009/53, 2017/34, 2025/32 and 2025/53. 2006/56 failed to download; other years were not searched.
+- **Status rechecks done in the second pass:** WAT (no progress found after 2019), the Lyons–Nazarov one-ended case (no progress in two 2025–26 papers), and Craciun–Nazarov–Pantea (status as of October 2026). Random-plane-wave percolation was not rechecked.
+- The Alfonseca–Nazarov–Ryabogin–Yaskin survey with open questions (2023) is cited only by coauthors, so it was not mined.
+- OpenAlex full text covers mainly open-access PDFs. Closed-access journal papers that attribute questions only in their body may be missed.
+- Semantic Scholar (always rate limited) and Google Scholar (blocked) were unavailable. The arXiv export API throttled heavily late in the session. Full-text search of arXiv itself (beyond abstracts) was therefore possible only through OpenAlex.
+- Questions that Nazarov's own papers list as open (for example the 2005 NPS §7 questions, or the KNS and ANP questions) were found only when a later paper cites them. A systematic pass over the "open questions" sections of all of Nazarov's papers was not part of this task.
+- Nazarov's archived unsolved-problems page (11 problems) was found late. Except for problems 1 and 10, its problems were not checked for later solutions or attributions.
+- Status of the 2026 claims (Z. Wang's positivity bound, the Craciun–Nazarov–Pantea Zenodo deposits, and Teng Zhang's lemniscate claim) is as stated by their authors; none was verified.

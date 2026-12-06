@@ -50,3 +50,6 @@ Write `catalog/openness/<your-file>.md` (name given in your task), one block per
 ## Final reply to the coordinator
 At most 300 words: counts per status, and a ranked list of the 3–6 STILL OPEN / PARTIALLY SOLVED problems you consider most
 precise and most tractable, one line each with the reason.
+
+## Writing rule
+Never write company names (technology companies, AI labs, their products or email domains) in any file. Refer to such works neutrally, e.g. "an unrefereed 2026 preprint". Author name on any paper: Paata Ivanisvili.

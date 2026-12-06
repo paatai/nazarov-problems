@@ -23,5 +23,11 @@ Let \(d\ge3\), \(1<s<d-1\), and \(K(x)=x/|x|^{s+1}\). Is there \(C=C(d,s)\) such
 \]
 Known: true for \(s\in(0,1)\cup[d-1,d)\); false without \(f\ge0\).
 
+## Status recheck (2026)
+X. Tolsa's ICM 2026 survey (arXiv:2607.16457, §4) still treats the maximum principle as missing for intermediate dimensions. After stating the open David–Semmes question for integers \(1<n<d-1\):
+> "The main obstacle to answer this question by the same techniques as in [NazarovTolsaVolberg1] is the absence of a suitable maximum principle for functions of the form \(\RR^n\eta\) for \(n<d-1\)."
+
+The Eiderman–Nazarov paper (OpenAlex W4300538780) has no recorded citing works there, and an OpenAlex full-text search for 2024–2026 found no claimed solution.
+
 ## Assessment
 Very precise, and natural for potential theory. Difficulty: hard. A positive answer would remove a key obstruction in the David–Semmes / Wolff-energy program for intermediate \(s\) (see `nazarov-density-square-function-wolff.md`). **Possibly tractable**: it is a concrete inequality, and a counterexample search (numerical, with radial or axisymmetric \(f\) in \(d=3\), \(s\in(1,2)\)) is feasible.

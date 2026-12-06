@@ -31,4 +31,12 @@ Question: for which \((\Gamma,S)\) is there a \(\Gamma\)-equivariant measurable 
 - **Open:** amenable non-bipartite Cayley graphs, in particular the one-ended case (Bowen–Kun–Sabok, Question 1.5).
 
 ## Assessment
-The remaining case (BKS Question 1.5) is precise. Difficulty: hard, requiring descriptive-combinatorics and measurable-matching technology. Possibly tractable for special classes (for example amenable groups of polynomial growth), but I found no partial progress during this search. Later literature after 2021 was not exhaustively checked.
+The remaining case (BKS Question 1.5) is precise. Difficulty: hard, requiring descriptive-combinatorics and measurable-matching technology. Possibly tractable for special classes (for example amenable groups of polynomial growth), but I found no partial progress during this search.
+
+## Status recheck (December 2026)
+OpenAlex lists 19 works citing Bowen–Kun–Sabok since 2025, and none claims Question 1.5. The nearest are:
+- Kun–Tóth, arXiv:2512.17071, and Bernshteyn–Bowen–Weilacher, *Measurable matchings in unbalanced graphs*, arXiv:2606.11558. No change to the Cayley-graph question.
+- S. Murray, arXiv:2501.07352 (2025). Proves only the linear relaxation: Borel *fractional* perfect matchings exist on quasi-transitive amenable Borel graphs that admit fractional perfect matchings.
+- Bowen–Girão–Jardón-Sánchez–Terlov, arXiv:2509.15000 (2025). Factor-of-i.i.d. one-ended spanning trees in one-ended hyperfinite graphs; not applied to matchings there.
+
+A route from fractional perfect matchings, or from one-ended spanning trees, to integral factor-of-i.i.d. perfect matchings in one-ended amenable Cayley graphs would settle the question for those graphs.

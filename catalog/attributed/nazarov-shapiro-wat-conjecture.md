@@ -34,6 +34,11 @@ Equivalently, \(S^{*n}C_\varphi S^n\) converges weakly on \(H^2\), where \(S\) i
 - **Cesàro \((C,\alpha)\) convergence to 0 for every \(\alpha>0\):** Shapiro (\(\alpha=1\) by Nazarov–Shapiro).
 - **Shayya:** decay of arithmetic means of the diagonal entries, plus torus versions.
 - The full pointwise statement is open, even for \(k=0\), as far as this search found.
+- **Origin note.** Nazarov's own "Unsolved problems" web page lists this as problem 10 and credits it to Shapiro. The page was archived in 2008 at `web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html`. Verbatim:
+  > "10) Joel Shapiro's question about an analytic function in the unit disk. Let f be an analytic function in the unit disk such that |f(z)|≤1 for all z in the unit disk and f is not the identity function. Is it true that the integrals of f(z)^n z^{-n} over the unit circumference with respect to the Lebesgue measure tend to 0 as n tends to infinity?"
+
+  So the question is Shapiro's, studied jointly and published as a Nazarov–Shapiro conjecture.
+- **Status recheck (December 2026):** OpenAlex lists 6 works citing Nazarov–Shapiro 2007 since 2020. None claims the conjecture (for example Lin–Lu–Zu, arXiv:2607.04102).
 
 ## Assessment
 Very precise and elementary to state; one-variable complex analysis. Difficulty: hard, but **possibly tractable**. Natural tools are saddle-point asymptotics of \(\varphi^n\) near boundary points where \(|\varphi|=1\), and the Julia–Carathéodory angular derivative. Recent literature (after about 2020) was not exhaustively checked; recheck before committing effort.

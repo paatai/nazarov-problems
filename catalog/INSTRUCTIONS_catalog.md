@@ -77,3 +77,6 @@ an assessment: precision (precise / semi-precise / vague), difficulty (famous-ha
 ## Final reply to the coordinator
 At most 250 words: papers processed, papers not accessed, and the list of problem IDs with one-line titles, marking with `*`
 the 3-6 that look most precise and possibly tractable in a short, intense research effort.
+
+## Writing rule
+Never write company names (technology companies, AI labs, their products or email domains) in any file. Refer to such works neutrally, e.g. "an unrefereed 2026 preprint". Author name on any paper: Paata Ivanisvili.

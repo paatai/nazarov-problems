@@ -1,6 +1,6 @@
 # Average doubling index of Laplace eigenfunctions on surfaces (Nazarov–Polterovich–Sodin conjecture)
 
-**Status: OPEN, both the strong and the weak form, for \(C^\infty\) metrics. (The weak form holds for real-analytic metrics, Donnelly–Fefferman.)**
+**Status: OPEN, both the strong and the weak form, for \(C^\infty\) metrics.** The weak form holds for real-analytic metrics (Donnelly–Fefferman). Its consequence, quasi-symmetry on smooth surfaces, is announced by Logunov–Nazarov (to appear; cited in Muirhead–Wigman 2026).
 
 ## Origin
 Associated with F. Nazarov, L. Polterovich, M. Sodin, *Sign and area in nodal geometry of Laplace eigenfunctions*, Amer. J. Math. 127 (2005). Logunov–Malinnikova state it as a conjecture of these three authors; I did not locate the statement in the 2005 paper itself.
@@ -31,7 +31,28 @@ Let \((M,g)\) be a closed smooth surface and \(\Delta\varphi_\lambda+\lambda\var
 - **Sign asymmetry:** NPS proved a local bound of order \(\log\lambda\log\log\lambda\).
 - **Real-analytic metrics:** Donnelly–Fefferman.
 
-A web summary claimed that Logunov–Nazarov proved quasi-symmetry. The cited slides do **not** say this, so the claim is treated as unverified.
+- **Quasi-symmetry on smooth surfaces is announced as proved by Logunov–Nazarov** (forthcoming). Confirmed by a citing paper:
+  S. Muirhead, I. Wigman, *Sign-balance of random Laplace eigenfunctions*, arXiv:2604.22567 (2026), §1:
+  > "Recently, Logunov-Nazarov [LoNa] extended the quasi-symmetry to *smooth* closed surfaces. For \(d=2\), Nazarov-Sodin-Polterovich [NPS05] posed the question at what scales the quasi-symmetry persists, and proved [Theorem 1.4] a small-scale analogue of this result".
+
+  Here [LoNa] is "Logunov, A. and Nazarov, F. To appear." The acknowledgments thank Logunov "for sharing the results of the forthcoming work". An earlier web summary making the same claim was marked unverified; it is now supported by this citation, though the paper itself is not yet public.
+
+## Related attributed question: scales of quasi-symmetry (NPS 2005)
+Muirhead–Wigman attribute to NPS "the question at what scales the quasi-symmetry persists". NPS's small-scale theorem: on a surface,
+\[
+\frac{|\{\varphi_\lambda>0\}\cap B_r(x)|}{|B_r(x)|}\ \ge\ \frac{a}{\log\lambda\,\sqrt{\log\log\lambda}}
+\]
+for every disc deeply intersected by \(\{\varphi_\lambda>0\}\). It is sharp up to the \(\sqrt{\log\log\lambda}\) factor, since spherical harmonics give \(C/\log\lambda\).
+
+- **Precise open sub-question:** remove the \(\sqrt{\log\log\lambda}\). NPS themselves (§7.1, "Quasi-conformal or \(C^1\)-smooth?") point to a route. In their reduction \(F=\varphi\cdot(U\circ h)\) of Schrödinger solutions to harmonic functions:
+  > "It remains unclear to us whether \(h\) can be chosen to be \(C^1\)-smooth (or Lipschitz) with controlled differential: \(\|dh\|, \|dh^{-1}\| \le C(\|q\|)\). Such a result would immediately remove the double logarithm in the area estimates presented in Theorems [thmsymmet] and [thmschro]. The refined estimates would be sharp in view of Theorem [thmsharp]."
+
+  NPS §7.2 also asks whether the \(C/\log\lambda\) examples can occur already at the wavelength scale \(r_i\sim\lambda_i^{-1/2}\).
+- **Higher dimensions (NPS §7.4):** a separate entry, `nps-higher-dim-positivity-volume.md`, claimed solved in 2026.
+- **Muirhead–Wigman:** prove sign-balance (finer than quasi-symmetry) at small scales for *random* spherical harmonics, and conjecture it for generic deterministic eigenfunctions.
 
 ## Assessment
-The strong form is famous-hard (Yau, 2D). The weak form / quasi-symmetry is hard, and Nazarov is reportedly working on it with Logunov (talks, unverified). Precise. Not a near-term target; recheck the 2024–2026 arXiv for Logunov–Nazarov.
+- **Strong form:** famous-hard (Yau, 2D).
+- **Quasi-symmetry at fixed scale on smooth surfaces:** reportedly settled by Logunov–Nazarov (to appear).
+- **Weak doubling-index form and the scale question:** hard. The \(\sqrt{\log\log\lambda}\) gap is a precise but hard target.
+- **Precision:** high.

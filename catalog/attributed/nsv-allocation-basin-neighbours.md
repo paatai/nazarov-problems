@@ -32,5 +32,8 @@ Abreu proves, via white-noise spectrograms, that per zero there are on average 5
 
 He then argues that the answers are \(2\cdot\frac{4/3}{1}=\frac83\) neighbours and \(2\cdot\frac{4/3}{1/3}=8\) basins per maximum. Both are conditional on two identities: (1) each saddle is connected to exactly two zeros and the averaging is legitimate; (2) the analogous statement for maxima. These are flagged as unproved in Remark 6.
 
+## Status recheck (December 2026)
+OpenAlex lists 11 works citing Abreu (2022). Ten are time-frequency or signal-processing papers. The eleventh is Abreu–Shirai, arXiv:2605.17296 (2026), whose source has no basin or gravitational-allocation identity. None proves identities (1) or (2).
+
 ## Assessment
 Precise once phrased as "prove \(\mathbb E N=8/3\)" (with suitable sampling, e.g. Palm or area-weighted). Difficulty: medium. It looks like an ergodic/mass-transport bookkeeping problem combined with genericity of the Morse–Smale structure of \(U\). **Possibly tractable.**
