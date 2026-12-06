@@ -18,4 +18,5 @@ reconstruction (targets/cww-constant/AUDIT.md).
 - **Revisions applied, awaiting confirmation by both auditors** (2026-12-06 06:55 PT; every required item; optional items applied except
   the certified chain bound (A1-O6 = A2-S4), a URL for [Iv] and the page numbers of the Russian original of NVV; see `REVISIONS.md`).
 - Paper audit 2 re-review: **PASS** (2026-12-06 07:12 PT; p22_failure.py matches its own check, D = −2.8207·10⁻¹⁰; monotonicity in λ and the
-  first-strip artefact arguments correct). Paper audit 1 re-review: running.
+  first-strip artefact arguments correct). Paper audit 1 re-review: PASS WITH MINOR REVISIONS (conditional wording for p = 21) → round 2 **PASS** (2026-12-06 07:15 PT).
+- Status: **FINAL** (passed two independent paper audits).

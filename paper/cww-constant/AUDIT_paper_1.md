@@ -461,3 +461,32 @@ The revised "no. 2" is correct.
 - Lines 763–764 say that the runs of the controls subsection "are not part of the proof". The $p=22$ paragraph now
   contains a certified statement. It is still not used in the proofs of the theorems, and saying so in one clause
   would prevent confusion.
+
+## Re-review, round 2
+
+This round checks the change listed under "Second round" in `REVISIONS.md`. The files checked are `main.tex`
+(md5 `bb9cf18b…`) and `main.pdf` (md5 `86b9732c…`).
+
+### Final verdict: PASS
+
+- **R3 is fixed (lines 789–791).** The sentence now makes two separate statements:
+  - the failure for $\lambda\in[1-2^{-22},1]$ does not use (N7);
+  - combined with Theorem C, which is conditional on (N7), $p=21$ is the largest exponent for which
+    $W((1-2^{-p})\,\cdot)$ is a supersolution, conditionally on (N7).
+
+  This is exactly what is proved. R1, R2 and R3 are now all made, and the paper claims nothing beyond what it proves.
+- **Nothing else changed.** I compared the files with the version re-reviewed above (`main.tex` md5 `99941d6d…`).
+  - In `main.tex`, the only changed lines are 789–791.
+  - Every file in `code/` is identical to my snapshot from that re-review, so the replay results above still hold.
+- **Compilation.** I compiled a copy in `/tmp` with three `pdflatex` runs.
+  - It has 17 pages, no warnings, no undefined references and all fonts embedded.
+  - Its extracted text is identical to that of the committed `main.pdf`.
+  - Compared word by word with the previous PDF, it differs only in the new words of this sentence and in the
+    extraction order of one paragraph that the reflow moved across a page break.
+
+Optional, not required:
+
+- The new sentence says "conditional on (N7)" and then "conditionally on (N7)"; one of the two would suffice.
+- "Largest integer $p$" would be more precise than "largest exponent", since non-integer $p\in(21,22)$ is not
+  decided. In the paper, however, $p$ takes only integer values (line 495 and the scripts), so the integer reading is
+  the natural one.
