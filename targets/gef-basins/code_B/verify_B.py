@@ -33,7 +33,7 @@ def decimate(W, k=4):
 def main():
     t0 = time.time()
     assert selftest()
-    M = Model([arb(0), arb(1)], [arb(0), arb(1)], EPS, EPS, 2 * EPS)
+    M = Model([arb(0), arb(1)], [arb(0), arb(1)], EPS, EPS, 2 * EPS, rmax=2.5)
     s0, m0 = S0, M0
     if "--load" in sys.argv and os.path.exists(F1) and os.path.exists(F2):
         A1, A2 = np.loadtxt(F1), np.loadtxt(F2)
@@ -112,6 +112,8 @@ def main():
     assert ph2 > ph1
     arc = m0 + RM * np.exp(1j * np.linspace(ph2, ph1, 30))
     poly = np.concatenate([W2, arc[1:-1], W1[::-1]])
+    from verify_D import point_in_poly
+    assert not point_in_poly(m0 + 0j, poly)
     okT, nc = cover(M, poly, m0, st)
     print("(T) grad U != 0 on cover of T_a minus disk: %s (%d top cells)" % (okT, nc))
     allok &= okT

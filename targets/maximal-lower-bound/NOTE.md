@@ -24,3 +24,10 @@ $\|M1_E\|_p^p/|E|\to p/(p-1)$ as $m\to\infty$, $K/m\to\infty$.
 ## 4. Claims ledger
 - M1 [to prove] $c_1(p)=p/(p-1)$ for all $1<p<\infty$.
 - M2 [stretch] $n=2$: determine $c_2(p)$ or improve either bound (non-product near-extremizers; or a genuinely 2D lower bound $>p/(p-1)$).
+
+## 5. Ledger updates
+- 2026-12-06 01:25 PT — constructor A [claimed, audit pending]: M1 c_1(p) = p/(p−1) (all steps of the sketch verified; error bound
+  (p/(p−1))[1 + 1/(m+1) + e^{−(p−1)K/(2m+1)}]; near p = 1 needs (p−1)K/m → ∞, shown necessary). M2 c_2(p) = p/(p−1): diagonal strips over
+  the 1D set, reduction to a 1D trapezoid-kernel operator T, localization lemma, density lemmas T ≤ (1+O(log m/m))M on the hull and
+  T ≤ (3/2)M outside. Consequences: c_n ≤ (p/(p−1))^{⌈n/2⌉} [claimed]; c_n = p/(p−1) for n ≥ 3 [conditional on an n-dimensional
+  localization lemma]. Hostile audit + blind reconstruction launched.

@@ -34,12 +34,15 @@ def poly3(coeffs, z):
 
 
 class Model:
-    def __init__(self, qc, pc, eps0, eps1, eps2):
+    def __init__(self, qc, pc, eps0, eps1, eps2, rmax):
+        """rmax: radius of the disk on which |h|<=eps0, |h'|<=eps1, |h''|<=eps2 are known; f012 refuses
+        (raises) any box not contained in the open disk |z| < rmax."""
         self.qc = [acb(c) for c in qc]
         self.pc = [acb(c) for c in pc]
         self.E0 = acb(arb(0, eps0), arb(0, eps0))
         self.E1 = acb(arb(0, eps1), arb(0, eps1))
         self.E2 = acb(arb(0, eps2), arb(0, eps2))
+        self.rmax = arb(rmax)
 
     def g012(self, z):
         q, q1, q2 = poly3(self.qc, z)
@@ -51,6 +54,8 @@ class Model:
         return g, g1, g2
 
     def f012(self, z):
+        if not (abs(z) < self.rmax):
+            raise ValueError("box outside the disk where the perturbation bounds hold")
         g, g1, g2 = self.g012(z)
         return g + self.E0, g1 + self.E1, g2 + self.E2
 

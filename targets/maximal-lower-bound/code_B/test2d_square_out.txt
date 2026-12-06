@@ -1,0 +1,14 @@
+square n=16 N=96 [3.1s]
+   t=0.95: e_low=0.9500  exact=1.1552  e_up=1.2023  touch=False
+   t=0.9: e_low=1.1250  exact=1.3214  e_up=1.3922  touch=False
+   t=0.8: e_low=1.4375  exact=1.6926  e_up=1.7250  touch=False
+   t=0.6: e_low=2.4562  exact=2.6433  e_up=2.8031  touch=False
+   t=0.4: e_low=3.8125  exact=4.0652  e_up=4.2062  touch=False
+   t=0.3: e_low=4.9172  exact=5.1159  e_up=5.3438  touch=False
+square n=64 N=364 [0.0s]
+   t=0.95: e_low=1.1309  exact=1.1552  e_up=1.1968  touch=False
+   t=0.9: e_low=1.3087  exact=1.3214  e_up=1.3781  touch=False
+   t=0.8: e_low=1.6320  exact=1.6926  e_up=1.7063  touch=False
+   t=0.6: e_low=2.5945  exact=2.6433  e_up=2.6818  touch=False
+   t=0.4: e_low=4.0027  exact=4.0652  e_up=4.1023  touch=False
+   t=0.3: e_low=5.0660  exact=5.1159  e_up=5.1724  touch=True

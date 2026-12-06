@@ -1,7 +1,7 @@
-"""Computer-assisted part of the proof of Lemma 5.2:  J(s,t,c) <= kappa on
+"""Computer-assisted part (Steps 2 and 3) of the proof of Lemma 5.2:  J(s,t,c) <= kappa on
 F = {s >= 0, 0 <= t <= 1, c >= 0, s(1-t) + c <= 1}, with equality only at (s*,t*,0).
 Exact arithmetic only: SymPy for the algebra, fractions.Fraction for all range bounds.
-Usage: python3 certificate.py
+Usage: python3 certificate.py      (about one second)
 """
 from fractions import Fraction as Fr
 from math import comb
@@ -94,15 +94,13 @@ step2(tR, Fr(1))
 
 # Step 3 (c > 0): on boxes covering [0,16] x [0,1], beta > 0 or 12 alpha - beta^2 > 0.
 cbe, cG = coeffs(be), coeffs(12*al - be**2)
-st3 = {'beta>0': 0, '12alpha-beta^2>0': 0, 'empty fibre': 0, 'st>=8': 0, 'max depth': 0}
+st3 = {'beta>0': 0, '12alpha-beta^2>0': 0, 'empty fibre': 0, 'max depth': 0}
 stack = [((Fr(0), Fr(16)), (Fr(0), Fr(1)), 0)]
 while stack:
     (s0, s1), (t0, t1), depth = stack.pop()
     st3['max depth'] = max(st3['max depth'], depth)
     if s0*(1 - t1) > 1:
         st3['empty fibre'] += 1
-    elif s0*t0 >= 8:
-        st3['st>=8'] += 1
     elif lower(cbe, ((s0, s1), (t0, t1))) > 0:
         st3['beta>0'] += 1
     elif lower(cG, ((s0, s1), (t0, t1))) > 0:

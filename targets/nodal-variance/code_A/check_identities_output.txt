@@ -1,0 +1,10 @@
+(a) d_t g - d_x d_y g = 0
+(b) d/dt antiderivative - integrand = 0 ; value at 1: 1/(a*sqrt(s))
+(c) n=3: Taylor(P_n(cos th)) - (1 + a1 th^2 + a2 th^4 + a3 th^6) = 0
+(c) n=4: Taylor(P_n(cos th)) - (1 + a1 th^2 + a2 th^4 + a3 th^6) = 0
+(c) n=7: Taylor(P_n(cos th)) - (1 + a1 th^2 + a2 th^4 + a3 th^6) = 0
+(c) n=12: Taylor(P_n(cos th)) - (1 + a1 th^2 + a2 th^4 + a3 th^6) = 0
+    m0 m4 - m2^2 = (lambda - 2)/(8*lambda) ; m2 m6 - m4^2 = (lambda - 6)*(lambda - 2)/(64*lambda**2) ; D4 = (lambda - 6)*(lambda - 2)**2/(512*lambda**3)
+(d) (n - 1)*(n + 2)/4  vs (nu^2-2)/4 = (n - 1)*(n + 2)/4 ; (n - 2)*(n + 3)/6  vs (nu^2-6)/6 = (n - 2)*(n + 3)/6
+    check d/dx C^{3/2}_m = 3 C^{5/2}_{m-1}: 0 ; P_n' = C^{3/2}_{n-1}: 0
+    check d/dx C^{3/2}_m = 3 C^{5/2}_{m-1}: 0 ; P_n' = C^{3/2}_{n-1}: 0

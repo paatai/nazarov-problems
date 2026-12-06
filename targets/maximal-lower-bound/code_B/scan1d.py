@@ -24,7 +24,7 @@ def integrate(xs, F, p, E, t_lo):
 if __name__ == "__main__":
     ps = (1.5, 2.0, 3.0)
     t_lo = 1e-14
-    configs = [(2, d, K) for d in (0.4, 0.2, 0.1) for K in (4, 8, 12, 16, 20)]
+    configs = [(2, 0.4, K) for K in (4, 8, 12, 16)]
     if len(sys.argv) > 1 and sys.argv[1] == "quick":
         configs = [(2, d, K) for d in (0.4, 0.2) for K in (4, 8, 12)]
     for (m, d, K) in configs:

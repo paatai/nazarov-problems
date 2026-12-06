@@ -1,0 +1,6 @@
+m=2 delta=0.5 K=3 p=1.5: brute=4.58004 levelset=4.58004
+m=2 delta=0.5 K=3 p=2.0: brute=2.67467 levelset=2.67467
+m=2 delta=0.5 K=3 p=3.0: brute=1.79959 levelset=1.79959
+m=3 delta=0.3 K=2 p=1.5: brute=4.71717 levelset=4.71717
+m=3 delta=0.3 K=2 p=2.0: brute=2.75474 levelset=2.75474
+m=3 delta=0.3 K=2 p=3.0: brute=1.81426 levelset=1.81426

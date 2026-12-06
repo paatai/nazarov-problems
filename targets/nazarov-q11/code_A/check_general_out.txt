@@ -1,0 +1,40 @@
+=== N=3, s=1, alpha=0.333333, lambda^N=(1.0 + 1.79297e-25j)
+  closed-form errors: G0 1.4e-21  Gs 1.4e-21  |G_rho| 1.4e-21
+  max |ghat| on spec-set of f (|n|<=9): 1.07e-6
+  max |fhat| off spec-set of f:            2.47e-18
+  (scale) max |ghat| off spec-set of f:     1.46
+=== N=4, s=1, alpha=0.5, lambda^N=(-1.0 - 1.82783e-25j)
+  closed-form errors: G0 8.78e-24  Gs 8.75e-24  |G_rho| 8.69e-24
+  max |ghat| on spec-set of f (|n|<=12): 2.15e-9
+  max |fhat| off spec-set of f:            5.56e-14
+  (scale) max |ghat| off spec-set of f:     1.0
+=== N=5, s=1, alpha=0.6, lambda^N=(1.0 + 4.29343e-25j)
+  closed-form errors: G0 4.76e-23  Gs 4.76e-23  |G_rho| 4.76e-23
+  max |ghat| on spec-set of f (|n|<=15): 8.15e-12
+  max |fhat| off spec-set of f:            2.73e-11
+  (scale) max |ghat| off spec-set of f:     1.1
+=== N=5, s=2, alpha=0.4, lambda^N=(1.0 + 4.29343e-25j)
+  closed-form errors: G0 8.64e-23  Gs 8.63e-23  |G_rho| 8.64e-23
+  max |ghat| on spec-set of f (|n|<=15): 9.84e-8
+  max |fhat| off spec-set of f:            9.3e-16
+  (scale) max |ghat| off spec-set of f:     1.28
+=== N=5, s=3, alpha=0.2, lambda^N=(1.0 + 4.29343e-25j)
+  closed-form errors: G0 4.02e-23  Gs 4.02e-23  |G_rho| 4.01e-23
+  max |ghat| on spec-set of f (|n|<=15): 0.000156
+  max |fhat| off spec-set of f:            2.17e-21
+  (scale) max |ghat| off spec-set of f:     2.07
+=== N=6, s=1, alpha=0.666667, lambda^N=(-1.0 - 4.39705e-25j)
+  closed-form errors: G0 6.49e-23  Gs 6.5e-23  |G_rho| 6.49e-23
+  max |ghat| on spec-set of f (|n|<=18): 2.65e-10
+  max |fhat| off spec-set of f:            9.25e-10
+  (scale) max |ghat| off spec-set of f:     1.0
+=== N=7, s=3, alpha=0.428571, lambda^N=(1.0 + 3.72606e-25j)
+  closed-form errors: G0 7.72e-22  Gs 7.73e-22  |G_rho| 7.72e-22
+  max |ghat| on spec-set of f (|n|<=21): 1.49e-8
+  max |fhat| off spec-set of f:            4.83e-15
+  (scale) max |ghat| off spec-set of f:     1.27
+=== N=7, s=5, alpha=0.142857, lambda^N=(1.0 + 3.72606e-25j)
+  closed-form errors: G0 5.02e-23  Gs 5.0e-23  |G_rho| 4.96e-23
+  max |ghat| on spec-set of f (|n|<=21): 0.00137
+  max |fhat| off spec-set of f:            3.29e-23
+  (scale) max |ghat| off spec-set of f:     2.69

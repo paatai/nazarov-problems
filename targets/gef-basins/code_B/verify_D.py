@@ -34,7 +34,7 @@ WALLFILE = "../scratch_B/verify_D_wall.txt"
 def build_model():
     qc = [-C_ARB, arb(0), arb(1)]
     pc = [arb(0), arb(0), arb(0), arb(0), B_ARB]
-    return Model(qc, pc, EPS, EPS, 2 * EPS)
+    return Model(qc, pc, EPS, EPS, 2 * EPS, rmax=2.0)
 
 
 def build_wall(ys):
@@ -187,6 +187,8 @@ def main():
     phip = np.angle(W[-1] - z0)
     arc = z0 + RZ * np.exp(1j * np.linspace(phip, 2 * np.pi - phip, 60))
     poly = np.concatenate([[DX - 1j * (ys + DY)], W, arc[1:-1], np.conj(W[::-1])])
+    # the centre of D+ is not enclosed by the polygon, i.e. T lies on the side of the arc facing the origin
+    assert not point_in_poly(z0 + 0j, poly)
     okT, ncell = cover_polygon_check(M, poly, z0, st)
     print("(T) grad U != 0 on cover of T minus disk: %s  (%d top cells)" % (okT, ncell))
     allok &= okT

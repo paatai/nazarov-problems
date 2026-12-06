@@ -1,0 +1,8 @@
+(1) T-dependence
+  ring  gamma=1e+05 T=   1 peak=1.4736 peak*sqrt(T)/g^.25=0.0829
+  ring  gamma=1e+05 T=   4 peak=0.8442 peak*sqrt(T)/g^.25=0.0949
+  ring  gamma=1e+05 T=  16 peak=0.6352 peak*sqrt(T)/g^.25=0.1429
+  ring  gamma=1e+06 T=   1 peak=2.5364 peak*sqrt(T)/g^.25=0.0802
+  ring  gamma=1e+06 T=   4 peak=1.3540 peak*sqrt(T)/g^.25=0.0856
+  ring  gamma=1e+06 T=  16 peak=0.7900 peak*sqrt(T)/g^.25=0.0999
+  point gamma=1e+05 T=   1 peak=38.023 peak*T/g^.5=0.1202

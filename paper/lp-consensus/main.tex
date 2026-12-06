@@ -1,7 +1,8 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.9in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
@@ -40,7 +41,7 @@
 \maketitle
 
 \begin{abstract}
-Amir, Nazarov and Peres studied the asynchronous $\ell^p$-energy minimization dynamics on a finite connected graph: at each step a uniformly random vertex $v$ replaces its value by the minimizer of $y\mapsto\sum_{w\sim v}|f(w)-y|^p$, where $f(w)$ are the current values of its neighbours. Writing $\tau_p(\epsilon)$ for the first time at which the oscillation of the profile is at most $\epsilon$, they asked whether there is an absolute constant $C$ such that $\E\tau_{p_2}(\epsilon)\le C\,\E\tau_{p_1}(\epsilon)$ for every graph, every initial profile, every $\epsilon>0$ and every $1<p_1<p_2<\infty$. We show that the answer is negative. On the star with $n$ leaves, started from the indicator of one leaf, $\E\tau_{p_2}(\epsilon)/\E\tau_{p_1}(\epsilon)\ge 0.0999\ln n$ for all $n\ge1000$, both for $(p_1,p_2,\epsilon)=(2,1+\ln n,\frac14)$ and for $(p_1,p_2,\epsilon)=(2,3,\frac1{2\sqrt n})$. The comparison fails even for fixed parameters: on a broom, that is, a star with $n$ leaves, $\lceil0.22n\rceil$ of them initially at $1$, with a path of length $\lceil\sqrt n\rceil$ attached to its centre, we prove $\E\tau_2(\frac14)\le N(\ln n+3)$ and $\E\tau_3(\frac14)\ge0.0038\,N\sqrt n$ for all $n\ge4\cdot10^{10}$, where $N$ is the number of vertices. The mechanism is a locking effect at a vertex of large degree: its value stays near the $p$-mean of the initial values of its leaves, which lies below $\frac14$ for $p=2$ and above $\frac14$ for $p=3$.
+In the asynchronous $\ell^p$-energy minimization dynamics on a finite connected graph, a uniformly random vertex repeatedly replaces its value by the $p$-mean of its neighbours' values. Amir, Nazarov and Peres asked whether the expected $\epsilon$-consensus time $\E\tau_p(\epsilon)$ satisfies $\E\tau_{p_2}(\epsilon)\le C\,\E\tau_{p_1}(\epsilon)$ for an absolute constant $C$, every graph, every initial profile, every $\epsilon>0$ and every $1<p_1<p_2<\infty$. We show that it does not. On the star with $n$ leaves, started from the indicator of one leaf, $\E\tau_{p_2}(\epsilon)/\E\tau_{p_1}(\epsilon)\ge 0.0999\ln n$ for all $n\ge1000$, both for $(p_1,p_2,\epsilon)=(2,1+\ln n,\frac14)$ and for $(2,3,\frac1{2\sqrt n})$. The comparison fails even for fixed parameters. On a broom with $n$ bristles, $\lceil0.22n\rceil$ of them initially at $1$, and a handle of length $\lceil\sqrt n\rceil$, we prove $\E\tau_2(\frac14)\le N(\ln n+3)$ and $\E\tau_3(\frac14)\ge0.0038\,N\sqrt n$ for all $n\ge4\cdot10^{10}$, where $N$ is the number of vertices. The mechanism is a hub whose value stays near the $p$-mean of its leaves' initial values, which is below $\frac14$ for $p=2$ and above $\frac14$ for $p=3$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -51,13 +52,13 @@ Let $G=(V,E)$ be a finite connected simple graph and let $f_0\colon V\to[0,1]$ b
 \begin{equation}\label{eq:dyn}
 f_t(v)=\begin{cases}\displaystyle\argmin_{y\in\R}\sum_{w\sim v}|f_{t-1}(w)-y|^p, & v=v_t,\\[1.5ex] f_{t-1}(v), & v\ne v_t.\end{cases}
 \end{equation}
-The minimizer is unique because $y\mapsto|y|^p$ is strictly convex. For $p=2$ the chosen vertex moves to the average of its neighbours' values, and \eqref{eq:dyn} is the asynchronous version of the DeGroot dynamics~\cite{DeG,EPP}; for $p\ne2$ the dynamics are nonlinear. The oscillation of a profile and the \emph{$\epsilon$-consensus time} are
+The minimizer is unique because $y\mapsto|y|^p$ is strictly convex. For $p=2$ the chosen vertex moves to the average of its neighbours' values, which gives the asynchronous DeGroot dynamics~\cite{DeG,EPP}; for $p\ne2$ the dynamics are nonlinear. The oscillation and the \emph{$\epsilon$-consensus time} are
 \[
 \osc(f)=\max_{v\in V}f(v)-\min_{w\in V}f(w),\qquad \tau_p(\epsilon)=\min\{t\ge0:\ \osc(f_t)\le\epsilon\},
 \]
 with time counted in single-vertex updates.
 
-Amir, Nazarov and Peres proved \cite[Theorem~1.2]{ANP} that for every $p\in(1,\infty)$ there is a constant $C_p$ such that $\E[\tau_p(\epsilon)]\le C_pn^{\beta_p}\log\frac n\epsilon$ for every connected graph with $n$ vertices, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,\frac12]$, where $\beta_p=\max\{\frac{2p}{p-1},3\}$, and that the exponent $\beta_p$ is optimal. The exponent $\beta_p$ is non-increasing in $p$, and in \cite[Section~6]{ANP} they write: ``The upper and lower bounds in our main theorems suggest that the $\epsilon$-consensus time should be monotone decreasing in $p$.'' They then ask:
+By \cite[Theorem~1.2]{ANP}, for every $p\in(1,\infty)$ there is $C_p$ such that $\E[\tau_p(\epsilon)]\le C_pn^{\beta_p}\log\frac n\epsilon$ for every connected graph with $n$ vertices, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,\frac12]$, where $\beta_p=\max\{\frac{2p}{p-1},3\}$; moreover, the exponent $\beta_p$ is optimal. Since $\beta_p$ is non-increasing in $p$, the authors write in \cite[Section~6]{ANP}: ``The upper and lower bounds in our main theorems suggest that the $\epsilon$-consensus time should be monotone decreasing in $p$.'' They then ask:
 
 \begin{quote}
 \textbf{Question 6.1 of \cite{ANP}.} \emph{Is there an absolute constant $C$ such that for every choice of integer $n> 1$, connected graph $G$ with $n$ vertices, initial profile $f_0$ and $\epsilon>0$, for every $1<p_1<p_2<\infty$, we have}
@@ -68,32 +69,30 @@ The comparison is made for each initial profile separately, with the same $f_0$ 
 
 \subsection{Results}
 
-We show that the answer is negative, in two strengths. From now on $N=|V|$ denotes the number of vertices (it is called $n$ in Question~6.1), and $n$ denotes the number of leaves of a star, or of bristles of a broom.
+We show that the answer is negative, in two strengths. From now on $N=|V|$ is the number of vertices (called $n$ in Question~6.1), and $n$ is the number of leaves of a star or of bristles of a broom.
 
 \begin{mainthm}[star]\label{thm:A}
 Let $n\ge1000$, let $G=K_{1,n}$ be the star with centre $o$ and leaves $1,\dots,n$ (so $N=n+1$), and let $f_0=\1_{\{1\}}$ be the indicator of the leaf $1$.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item Let $\epsilon=\frac14$, $p_1=2$ and $p_2=1+c\ln n$, where $c\ge1/\ln3$ is a constant (for instance $c=1$). Then
-\[\E\tau_2(\tfrac14)\le1.0002\,N\qquad\text{and}\qquad \E\tau_{p_2}(\tfrac14)\ge0.1\,N\ln n.\]
-\item Let $p_1=2$, $p_2=3$ and $\epsilon=\frac1{2\sqrt n}$. Then
-\[\E\tau_2(\epsilon)\le1.0002\,N\qquad\text{and}\qquad \E\tau_3(\epsilon)\ge0.1\,N\ln n.\]
+\item If $\epsilon=\frac14$, $p_1=2$ and $p_2=1+c\ln n$ with a constant $c\ge1/\ln3$ (for instance $c=1$), then $\E\tau_2(\frac14)\le1.0002\,N$ and $\E\tau_{p_2}(\frac14)\ge0.1\,N\ln n$.
+\item If $p_1=2$, $p_2=3$ and $\epsilon=\frac1{2\sqrt n}$, then $\E\tau_2(\epsilon)\le1.0002\,N$ and $\E\tau_3(\epsilon)\ge0.1\,N\ln n$.
 \end{enumerate}
 In both cases $\E\tau_{p_2}(\epsilon)\ge0.0999\ln n\cdot\E\tau_{p_1}(\epsilon)$. Moreover, in both cases the ratio $\E\tau_{p_2}(\epsilon)/\E\tau_{p_1}(\epsilon)$ is at least $(\frac12-o(1))\ln n$ and at most $O(\ln n)$ as $n\to\infty$.
 \end{mainthm}
 
-Since $0.0999\ln n\to\infty$, Theorem~\ref{thm:A} answers Question~6.1 in the negative. In Theorem~\ref{thm:A}, $p_2$ or $\epsilon$ depends on $n$. For the star with this profile this is unavoidable: for fixed $p_2$ and fixed $\epsilon\in(0,1)$ the ratio is at most $2p_2\ln(2/\epsilon)+3$ (Remark~\ref{rem:fixed}). The next theorem shows that no constant exists even when all three parameters are fixed.
+Since $0.0999\ln n\to\infty$, Theorem~\ref{thm:A} answers Question~6.1 in the negative. Here $p_2$ or $\epsilon$ depends on $n$, and for the star with this profile this is unavoidable: for fixed $p_2$ and $\epsilon\in(0,1)$ the ratio is at most $2p_2\ln(2/\epsilon)+3$ (Remark~\ref{rem:fixed}). The next theorem shows that no constant exists even for fixed parameters.
 
 \begin{mainthm}[broom]\label{thm:B}
-Let $n\ge4\cdot10^{10}$, $L=\lceil\sqrt n\rceil$ and $k=\lceil0.22\,n\rceil$. Let $\Br_n$ be the tree formed by a hub $o$, $n$ bristles $u_1,\dots,u_n$ (leaves adjacent to $o$) and a handle $o\sim z_1\sim z_2\sim\dots\sim z_L$ (a path of length $L$ attached to $o$), so that $N=n+L+1$. Let $g_0=\1_{\{u_1,\dots,u_k\}}$. Then
+Let $n\ge4\cdot10^{10}$, $L=\lceil\sqrt n\rceil$ and $k=\lceil0.22\,n\rceil$. Let $\Br_n$ be the tree formed by a hub $o$, $n$ bristles $u_1,\dots,u_n$ (leaves adjacent to $o$) and a handle $o\sim z_1\sim z_2\sim\dots\sim z_L$ (a path), so that $N=n+L+1$. Let $g_0=\1_{\{u_1,\dots,u_k\}}$. Then
 \[
 \E\tau_2(\tfrac14)\le N(\ln n+3)\qquad\text{and}\qquad\E\tau_3(\tfrac14)\ge0.0038\,N\sqrt n .
 \]
-Consequently $\E\tau_3(\frac14)/\E\tau_2(\frac14)\ge0.0038\sqrt n/(\ln n+3)\to\infty$. In particular, for $(p_1,p_2,\epsilon)=(2,3,\frac14)$ there is no constant $C$ such that $\E\tau_{p_2}(\epsilon)\le C\,\E\tau_{p_1}(\epsilon)$ for all connected graphs and all initial profiles.
+Consequently $\E\tau_3(\frac14)/\E\tau_2(\frac14)\ge0.0038\sqrt n/(\ln n+3)\to\infty$, so for $(p_1,p_2,\epsilon)=(2,3,\frac14)$ there is no constant $C$ with $\E\tau_{p_2}(\epsilon)\le C\,\E\tau_{p_1}(\epsilon)$ for all connected graphs and initial profiles.
 \end{mainthm}
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+\begin{tikzpicture}[scale=0.7, every node/.style={font=\small}]
 \foreach \i in {0,...,10}{
   \pgfmathsetmacro{\ang}{100+16*\i}
   \ifnum\i<3
@@ -108,41 +107,33 @@ Consequently $\E\tau_3(\frac14)/\E\tau_2(\frac14)\ge0.0038\sqrt n/(\ln n+3)\to\i
 \node[below] at (0,-0.12) {$o$};
 \node[below] at (0.8,-0.08) {$z_1$};
 \node[below] at (6.4,-0.08) {$z_L$};
-\node at (-2.6,1.55) {bristles $u_1,\dots,u_n$};
+\node[anchor=east] at (-1.75,1.55) {bristles $u_1,\dots,u_n$};
 \end{tikzpicture}
-\caption{The broom $\Br_n$ with initial profile $g_0$ (black: value $1$, white: value $0$). In Theorem~\ref{thm:B} there are $n$ bristles, $\lceil0.22n\rceil$ of them black, and the handle has length $\lceil\sqrt n\rceil$.}
+\caption{The broom $\Br_n$ with initial profile $g_0$ (black: value $1$, white: value $0$).}
 \label{fig:broom}
 \end{figure}
 
-The threshold $4\cdot10^{10}$ in Theorem~\ref{thm:B} comes from crude union bounds. In simulations the effect is clearly visible for $n\approx10^3$, and the ratio appears to grow faster than $\sqrt n/\ln n$ (Section~\ref{sec:numerics}).
+The threshold $4\cdot10^{10}$ comes from crude union bounds. In simulations the effect is clearly visible for $n\approx10^3$, and the ratio appears to grow faster than $\sqrt n/\ln n$ (Section~\ref{sec:numerics}).
 
 \begin{remark}[the reverse comparison]\label{rem:reverse}
-The reverse inequality $\E\tau_{p_1}(\epsilon)\le C\,\E\tau_{p_2}(\epsilon)$ also fails in general, but in the direction predicted by the bounds of \cite{ANP}; this follows directly from \cite[Theorem~1.2]{ANP}. Indeed, let $1<p_1<3$ and $p_2>p_1$, so that $\beta_{p_2}<\beta_{p_1}$. The converse part of that theorem provides graphs with at most $N$ vertices and profiles in $[0,1]^V$ with $\tau_{p_1}(\frac12)\ge\tilde c_{p_1}N^{\beta_{p_1}}$, while its upper bound gives $\E\tau_{p_2}(\frac12)\le C_{p_2}N^{\beta_{p_2}}\log(2N)$ on the same graphs. Together with Theorems~\ref{thm:A} and~\ref{thm:B}, this shows that for a single initial profile neither of $\E\tau_{p_1}(\epsilon)$ and $\E\tau_{p_2}(\epsilon)$ is bounded by a constant multiple of the other.
+The reverse inequality $\E\tau_{p_1}(\epsilon)\le C\,\E\tau_{p_2}(\epsilon)$ also fails, as suggested by \cite{ANP}: if $1<p_1<3$ and $p_2>p_1$, then $\beta_{p_2}<\beta_{p_1}$, and the converse part of \cite[Theorem~1.2]{ANP} gives graphs with at most $N$ vertices and profiles with $\tau_{p_1}(\frac12)\ge\tilde c_{p_1}N^{\beta_{p_1}}$, while $\E\tau_{p_2}(\frac12)\le C_{p_2}N^{\beta_{p_2}}\log(2N)$ on the same graphs. Thus, for single profiles, neither expectation is bounded by a constant multiple of the other.
 \end{remark}
 
 \subsection{The mechanism}
 
-A leaf copies its unique neighbour, so on a star the leaves only ever hold their initial values or earlier values of the centre. Suppose that a fraction $\rho$ of the leaves of a star hold $1$, the rest hold $0$, and the centre is updated. It moves to
-\[
-m_p(\rho)=\Bigl(1+\bigl(\tfrac{1-\rho}{\rho}\bigr)^{1/(p-1)}\Bigr)^{-1},
-\]
-the $p$-mean of this configuration, and for $\rho<\frac12$ this value is strictly increasing in $p$. A leaf that later copies the centre sits exactly at the centre's value, so it does not pull the centre in either direction as long as the centre does not move. The original ones and zeros are overwritten in uniformly random order, so their proportion stays close to $\rho$, and the centre stays close to $m_p(\rho)$ until almost all leaves have been refreshed. We call this the \emph{lock}.
+A leaf copies its unique neighbour, so the leaves of a star only hold their initial values or earlier values of the centre. If a fraction $\rho$ of the leaves hold $1$ and the rest hold $0$, an update moves the centre to the $p$-mean $m_p(\rho)=\bigl(1+(\frac{1-\rho}{\rho})^{1/(p-1)}\bigr)^{-1}$, which for $\rho<\frac12$ is strictly increasing in $p$. A leaf that later copies the centre sits at the centre's value and does not pull it while the centre stays put. The original ones and zeros are overwritten in uniformly random order, so their proportion stays close to $\rho$, and the centre stays close to $m_p(\rho)$ until almost all leaves have been refreshed. We call this the \emph{lock}.
 
-In Theorem~\ref{thm:B}, $\rho\approx0.22$ and $m_2(0.22)=0.22<\frac14<0.347\approx m_3(0.22)$. For $p=2$ the hub stays below $0.241$ with high probability. The handle only averages values that were at most the hub's past values, so once every bristle has been refreshed, after about $N\ln n$ steps, all values lie in $[0,0.241]$ and $\osc\le\frac14$. For $p=3$ the hub locks above $0.29$. After all bristles have been refreshed, its only neighbour that is not a copy of an earlier hub value is $z_1$, and a single neighbour among $n+1$ can lower a $3$-mean only by a factor $(1+n^{-1/2})^{-1}$. So the hub stays above $0.26$ for order $\sqrt n$ rounds of $N$ steps, while the far end $z_L$ of the handle, at distance $\lceil\sqrt n\rceil$, is still near $0$.
-
-In Theorem~\ref{thm:A} the same effect appears with a single leaf at $1$. The first centre value is $m_p(1/n)=(1+(n-1)^{1/(p-1)})^{-1}$. For $p=2$ it equals $1/n$, all values stay small, and $\tau_2(\epsilon)$ is essentially the first time the marked leaf is chosen, of order $N$. For $p_2$ it exceeds $\epsilon$ in both versions. Then two groups of leaves of linear size form, one at values at least $m_{p_2}(1/n)$ and one at $0$, and one of the two groups must be completely refreshed before $\osc\le\epsilon$. This costs a coupon-collector time of order $N\ln n$.
+In Theorem~\ref{thm:B}, $m_2(0.22)=0.22<\frac14<0.347\approx m_3(0.22)$. For $p=2$ the hub stays below $0.241$ with high probability; the handle only averages earlier hub values, so once every bristle has been refreshed, after about $N\ln n$ steps, all values lie in $[0,0.241]$. For $p=3$ the hub locks above $0.29$. Afterwards its only neighbour that is not a copy of an earlier hub value is $z_1$, which can lower a $3$-mean of $n+1$ values only by a factor $(1+n^{-1/2})^{-1}$. So the hub stays above $0.26$ for order $\sqrt n$ rounds of $N$ steps, while the far end of the handle is still near $0$. In Theorem~\ref{thm:A} a single leaf is at $1$, and the first centre value is $m_p(1/n)$. For $p=2$ this is $1/n$, all values stay small, and $\tau_2(\epsilon)$ is of order $N$. For $p_2$ it exceeds $\epsilon$; two groups of leaves of linear size form, one at values above $\epsilon$ and one at $0$, and one of them must be completely refreshed, which takes a coupon-collector time of order $N\ln n$.
 
 \subsection{Relation to other work}
 
-Gan~\cite{Gan} proved a comparison for worst-case profiles. For $\epsilon>0$ let $\mathsf T_p(G,\epsilon)=\sup_{f_0\in[-1,1]^V}\E\tau_p(\epsilon;f_0)$. By \cite[Corollary~4.6]{Gan}, for every finite connected graph with $n$ vertices, every $2\le p<\infty$ and every $0<\epsilon\le\frac12$,
+Gan~\cite{Gan} compared worst-case profiles. Let $\mathsf T_p(G,\epsilon)=\sup_{f_0\in[-1,1]^V}\E\tau_p(\epsilon;f_0)$. By \cite[Corollary~4.6]{Gan}, for every finite connected graph with $n$ vertices, every $2\le p<\infty$ and every $0<\epsilon\le\frac12$,
 \[
 \mathsf T_p(G,\epsilon)\le C_p\log\Bigl(\frac{en}{\epsilon}\Bigr)\,\mathsf T_2(G,\epsilon).
 \]
-As Gan notes \cite[Section~9]{Gan}, this ``compares independently maximized worst-profile times. It is therefore a partial answer to \cite[Question~6.1]{ANP}, which asks for a comparison for each common initial profile.'' Theorems~\ref{thm:A} and~\ref{thm:B} show that the comparison for each common initial profile is false, so a worst-profile formulation such as Gan's is needed. There is no conflict with \cite[Corollary~4.6]{Gan}, which bounds $\E\tau_3(\frac14;g_0)$ on $\Br_n$ by a multiple of $\log(eN)\,\mathsf T_2(\Br_n,\frac12)$: the worst-profile time for $p=2$ on $\Br_n$ is at least of order $Nn$ (Remark~\ref{rem:worst}), while $\E\tau_2(\frac14;g_0)=O(N\log n)$.
+As Gan notes \cite[Section~9]{Gan}, this ``compares independently maximized worst-profile times. It is therefore a partial answer to \cite[Question~6.1]{ANP}, which asks for a comparison for each common initial profile.'' Our theorems show that the comparison for each common initial profile is false, so a worst-profile formulation is needed. There is no conflict with Gan's bound: on $\Br_n$ the worst-profile time for $p=2$ is at least of order $Nn$ (Remark~\ref{rem:worst}), while $\E\tau_2(\frac14;g_0)=O(N\log n)$.
 
-Gan, Peres and Zuo~\cite{GPZ} study the dynamics with prescribed boundary values, and the $\epsilon$-approximation time, the first time at which the profile is within $\epsilon$ in the supremum norm of the $p$-harmonic extension of the boundary values. In \cite[Section~6]{GPZ} they write: ``As conjectured in~\cite{ANP} for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$.'' Their Question~6.1 asks whether, for every $1<p_1<p_2$, the worst-profile approximation times satisfy $T_{p_2}(G,B,\epsilon)\le C_{p_1,p_2}T_{p_1}(G,B,\epsilon)$ for all $\epsilon\in(0,\frac12]$, all finite connected graphs and all boundary sets. Our results concern single profiles and do not decide these worst-profile questions (Section~\ref{sec:open}).
-
-\paragraph{Organization.} Section~\ref{sec:prelim} collects facts about $p$-means and the dynamics. Theorem~\ref{thm:A} is proved in Section~\ref{sec:star} and Theorem~\ref{thm:B} in Section~\ref{sec:broom}. Section~\ref{sec:numerics} reports simulations, which are numerical evidence only and are not used in the proofs. Section~\ref{sec:open} lists open questions.
+Gan, Peres and Zuo~\cite{GPZ} study the dynamics with prescribed boundary values. In \cite[Section~6]{GPZ} they write: ``As conjectured in~\cite{ANP} for the $\epsilon$-consensus time of $\ell^p$-energy minimizing dynamics, we also conjecture that the $\epsilon$-approximation time should be approximately monotonically decreasing with respect to $p$.'' Their Question~6.1 asks for a worst-profile comparison $T_{p_2}(G,B,\epsilon)\le C_{p_1,p_2}T_{p_1}(G,B,\epsilon)$ of approximation times. Our single-profile results do not decide such worst-profile questions. Theorems~\ref{thm:A} and~\ref{thm:B} are proved in Sections~\ref{sec:star} and~\ref{sec:broom}; Section~\ref{sec:numerics} reports simulations and Section~\ref{sec:open} lists open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -191,7 +182,7 @@ Let $X$ be the number of elements of $S$ not among $u_1,\dots,u_j$. Then $\E X=s
 \end{proof}
 
 \begin{remark}[continuous time]\label{rem:cont}
-If the vertices carry independent rate-one Poisson clocks and a vertex is updated when its clock rings, then the ring times form a rate-$N$ Poisson process whose marks are i.i.d.\ uniform on $V$ and independent of the ring times. Hence the continuous-time consensus time is the sum of the first $\tau_p(\epsilon)$ inter-ring times, and Wald's identity gives $\E\tau_p^{\rm cont}(\epsilon)=\E\tau_p(\epsilon)/N$, as stated in \cite[Section~1]{ANP}. All ratios below are therefore the same in both time conventions.
+With independent rate-one Poisson clocks at the vertices, the ring times form a rate-$N$ Poisson process with i.i.d.\ uniform marks, so Wald's identity gives $\E\tau_p^{\rm cont}(\epsilon)=\E\tau_p(\epsilon)/N$ \cite[Section~1]{ANP}. All ratios below are the same in both time conventions.
 \end{remark}
 
 \section{The star: proof of Theorem~\ref{thm:A}}\label{sec:star}
@@ -218,7 +209,7 @@ In particular, for $f_0=\1_{\{\ell\}}$ we have $\cE_p(f_0)=1$ and $\E\tau_p(\eps
 \end{proposition}
 
 \begin{proof}
-Put $B=\cE_p(f)(2/\epsilon)^p$. By Lemma~\ref{lem:basic}(a), Lemma~\ref{lem:energy}(c), Markov's inequality and Lemma~\ref{lem:energy}(b),
+Let $B=\cE_p(f)(2/\epsilon)^p$. By Lemmas~\ref{lem:basic}(a) and~\ref{lem:energy}(c), Markov's inequality and Lemma~\ref{lem:energy}(b),
 \[\Prob(\tau_p(\epsilon)>t)\le\Prob\bigl(\cE_p(f_t)>(\epsilon/2)^p\bigr)\le Bq^t.\]
 Hence $\E\tau_p(\epsilon)=\sum_{t\ge0}\Prob(\tau_p(\epsilon)>t)\le\sum_{t\ge0}\min(1,Bq^t)$. If $B\le1$ this is at most $\sum_tq^t=N$. If $B>1$, let $t_0=\lceil\ln B/\ln(1/q)\rceil$; since $\ln(1/q)\ge\frac1N$, $t_0\le N\ln B+1$, and the sum is at most $t_0+Bq^{t_0}/(1-q)\le N\ln B+1+N$.
 \end{proof}
@@ -239,7 +230,7 @@ Let $\sigma_o$ and $\sigma_\ell$ be the first times at which the centre, respect
 (a) Restricted to the steps that choose $o$ or $\ell$, the choices are i.i.d.\ fair coin flips, and $K$ is the number of $o$'s before the first $\ell$. (b) A chosen leaf copies the current centre value, which is $0$ before the first centre update. (c) At its $j$-th update, at a time $r<\sigma_\ell$, the centre sees $f_{r-1}(\ell)=1$ and $n-1$ values in $[0,1]$, so $c_j\ge M_p(1,0^{n-1})=v_1$ by Lemma~\ref{lem:pmean}(b),(e). For the upper bound let $\bar c_j=1-(1-v_1)^j$. By (b) and induction, at the $j$-th update all leaves other than $\ell$ hold values at most $\bar c_{j-1}$ (for $j=1$ they hold $0=\bar c_0$). By Lemma~\ref{lem:pmean}(b),(e), $c_j\le M_p(1,\bar c_{j-1}^{\,n-1})=\bar c_{j-1}+(1-\bar c_{j-1})v_1=\bar c_j$.
 \end{proof}
 
-After $\sigma_\ell$ the centre can fall below $v_1$; for example, $M_p(c,0^{n-1})=c\,v_1<v_1$ if $\ell$ copies a value $c<1$ while all other leaves still hold $0$. The arguments below never use centre values after time $\sigma_\ell$.
+After $\sigma_\ell$ the centre can fall below $v_1$ (for example to $M_p(c,0^{n-1})=c\,v_1$); centre values after $\sigma_\ell$ are never used below.
 
 \subsection{The upper bound for $p=2$}
 
@@ -379,7 +370,7 @@ Fix $\gamma\in(0,1)$ and an integer $1\le K^*\le n$. Let $\cR^-$ \textup{(}resp.
 \end{lemma}
 
 \begin{proof}
-Conditionally on $\cF_{s_1}$, by Lemma~\ref{lem:phase}(c), the last $K$ entries of $\pi$ form a uniformly random $K$-subset of $U$. So the number $X_K$ of its elements in $U_1$ is the number of marked elements in a sample of size $K$, drawn without replacement from a population of $n$ elements of which $k'=\rho'n$ are marked. Hoeffding \cite[Theorem~1 and Theorem~4]{Hoe} showed that the bound $\Prob(\bar X-\mu\ge s)\le e^{-2Ks^2}$, valid for the mean $\bar X$ of $K$ independent $[0,1]$-valued random variables with mean $\mu$, also holds for samples drawn without replacement from a finite population of numbers in $[0,1]$. Applying it to the marked and to the unmarked elements gives $\Prob(X_K<(\rho'-\gamma)K\mid\cF_{s_1})\le e^{-2\gamma^2K}$ and $\Prob(X_K>(\rho'+\gamma)K\mid\cF_{s_1})\le e^{-2\gamma^2K}$. A union bound over $K\ge K^*$ completes the proof.
+Conditionally on $\cF_{s_1}$, by Lemma~\ref{lem:phase}(c), the last $K$ entries of $\pi$ form a uniformly random $K$-subset of $U$, so the number $X_K$ of its elements in $U_1$ counts the marked elements in a sample of size $K$ drawn without replacement from $n$ elements, $k'=\rho'n$ of them marked. By Hoeffding \cite[Theorems~1 and~4]{Hoe}, the bound $\Prob(\bar X-\mu\ge s)\le e^{-2Ks^2}$ for means of $K$ independent $[0,1]$-valued variables also holds for such samples. Applied to the marked and to the unmarked elements, it gives $\Prob(X_K<(\rho'-\gamma)K\mid\cF_{s_1})\le e^{-2\gamma^2K}$ and $\Prob(X_K>(\rho'+\gamma)K\mid\cF_{s_1})\le e^{-2\gamma^2K}$. Sum over $K\ge K^*$.
 \end{proof}
 
 \begin{lemma}[race lemma]\label{lem:race}
@@ -400,9 +391,7 @@ For $G=\Br_n$ and $\epsilon=\frac14$ the right-hand side equals $C_{\rm cr}:=N(n
 \end{lemma}
 
 \begin{proof}
-Let $\cE(f)=\sum_{uv\in E}(f(u)-f(v))^2$, let $d_v$ be the degree of $v$, $A_vf$ the average of the neighbours' values and $(\mathsf Lf)(v)=d_v(f(v)-A_vf)$. Since $\sum_{w\sim v}(y-f(w))^2=d_v(y-A_vf)^2+\text{const}$, updating $v$ lowers $\cE$ by $d_v(f(v)-A_vf)^2=(\mathsf Lf)(v)^2/d_v$. So the expected one-step decrease is $\frac1N\sum_v(\mathsf Lf)(v)^2/d_v=\frac1Ng^{\top}\mathcal N^2g$, where $g=D_0^{1/2}f$, $D_0=\operatorname{diag}(d_v)$ and $\mathcal N=D_0^{-1/2}\mathsf LD_0^{-1/2}$; also $\cE(f)=g^\top\mathcal Ng$. The matrix $\mathcal N$ is symmetric with eigenvalues in $\{0\}\cup[\lambda_1,2]$, where $\lambda_1>0$ is its smallest positive eigenvalue, so $g^\top\mathcal N^2g\ge\lambda_1g^\top\mathcal Ng$ and $\E[\cE(f_t)\mid\cF_{t-1}]\le(1-\frac{\lambda_1}N)\cE(f_{t-1})$. Next,
-\[\lambda_1=\min\Bigl\{\frac{\cE(f)}{\sum_vd_vf(v)^2}:\ f\ne0,\ \sum_vd_vf(v)=0\Bigr\}.\]
-For such $f$, $\sum_vd_vf(v)^2=\frac1{4|E|}\sum_{u,v}d_ud_v(f(u)-f(v))^2$. By the Cauchy--Schwarz inequality along a shortest path, $(f(u)-f(v))^2\le D\,\cE(f)$, so $\sum_vd_vf(v)^2\le|E|D\,\cE(f)$ and $\lambda_1\ge1/(|E|D)$. Finally, $\osc(f)^2\le D\,\cE(f)$ by the same argument, and $\cE(f)\le|E|$ for $f\in[0,1]^V$. Hence $\Prob(\tau_2(\epsilon)>t)\le\frac{D|E|}{\epsilon^2}(1-\frac{\lambda_1}N)^t$, and summing as in the proof of Proposition~\ref{prop:starupper}, with $q$ replaced by $1-\lambda_1/N$ and $N$ by $N/\lambda_1\le N|E|D$, gives the claim. For $\Br_n$, $|E|=n+L$ and $D=L+1$.
+Let $\cE(f)=\sum_{uv\in E}(f(u)-f(v))^2$, let $d_v$ be the degree of $v$, $A_vf$ the average of the neighbours' values and $(\mathsf Lf)(v)=d_v(f(v)-A_vf)$. Updating $v$ lowers $\cE$ by $d_v(f(v)-A_vf)^2=(\mathsf Lf)(v)^2/d_v$, so the expected one-step decrease is $\frac1Ng^{\top}\mathcal N^2g$, where $g=D_0^{1/2}f$, $D_0=\operatorname{diag}(d_v)$ and $\mathcal N=D_0^{-1/2}\mathsf LD_0^{-1/2}$; also $\cE(f)=g^\top\mathcal Ng$. The symmetric matrix $\mathcal N$ has spectrum in $\{0\}\cup[\lambda_1,2]$, where $\lambda_1$ is its smallest positive eigenvalue, so $\E[\cE(f_t)\mid\cF_{t-1}]\le(1-\frac{\lambda_1}N)\cE(f_{t-1})$. Moreover $\lambda_1=\min\{\cE(f)/\sum_vd_vf(v)^2:\ f\ne0,\ \sum_vd_vf(v)=0\}$, and for such $f$, $\sum_vd_vf(v)^2=\frac1{4|E|}\sum_{u,v}d_ud_v(f(u)-f(v))^2\le|E|D\,\cE(f)$, by the Cauchy--Schwarz inequality $(f(u)-f(v))^2\le D\,\cE(f)$ along a shortest path. So $\lambda_1\ge1/(|E|D)$. Also $\osc(f)^2\le D\,\cE(f)$ and $\cE(f)\le|E|$ for $f\in[0,1]^V$. Hence $\Prob(\tau_2(\epsilon)>t)\le\frac{D|E|}{\epsilon^2}(1-\frac{\lambda_1}N)^t$, and we sum as in the proof of Proposition~\ref{prop:starupper}, with $q$ replaced by $1-\lambda_1/N$ and $N$ by $N/\lambda_1\le N|E|D$.
 \end{proof}
 
 \begin{lemma}[the far end of the handle]\label{lem:far}
@@ -411,7 +400,7 @@ For every $p>1$, every $t\ge0$ and every $m>0$,
 \end{lemma}
 
 \begin{proof}
-Let $(h_t)$ be the process on $\{z_0,z_1,\dots,z_L\}$ with $h_t(z_0)=1$ for all $t$, $h_0(z_i)=0$ for $i\ge1$, which is updated by the handle rules of Lemma~\ref{lem:local}(a) at the steps choosing $z_1,\dots,z_L$, driven by the same choices $(v_t)$. The handle rules are monotone and $f_t(o)\le1$, so by induction $f_t(z_i)\le h_t(z_i)$ for all $i$ and $t$. Each update of $h$ is a fixed stochastic matrix applied to $h$, chosen according to $v_t$, which is independent of $h_{t-1}$. Hence $\E h_t=Q^th_0$, where $Q$ is the transition matrix of the lazy walk $(X_s)$ on $\{z_0,\dots,z_L\}$ that at each step moves with probability $\frac1N$ (from $z_i$, $1\le i<L$, to $z_{i\pm1}$ with equal probabilities; from $z_L$ to $z_{L-1}$) and is absorbed at $z_0$. Thus $\E h_t(z_L)=\Prob_{z_L}(X_t=z_0)$. The number of moves of $X$ up to time $t$ is dominated by a $\Bin(t,\frac1N)$ variable, and absorption requires at least $L$ moves. The distance of the jump chain from $z_L$, up to absorption, is distributed as $|S_k|$ for a simple random walk $(S_k)$ started at $0$. By the reflection principle and Hoeffding's inequality \cite[Theorem~2]{Hoe}, $\Prob(\max_{k\le m}|S_k|\ge L)\le2\Prob(\max_{k\le m}S_k\ge L)\le4\Prob(S_{\lfloor m\rfloor}\ge L)\le4e^{-L^2/(2m)}$. Hence $\E f_t(z_L)\le\E h_t(z_L)\le\Prob(\Bin(t,\frac1N)>m)+4e^{-L^2/(2m)}$.
+Let $(h_t)$ be the process on $\{z_0,\dots,z_L\}$ with $h_t(z_0)=1$ for all $t$ and $h_0(z_i)=0$ for $i\ge1$, updated by the handle rules of Lemma~\ref{lem:local}(a) at the steps choosing $z_1,\dots,z_L$. The handle rules are monotone and $f_t(o)\le1$, so $f_t(z_i)\le h_t(z_i)$ by induction. Each update of $h$ applies a stochastic matrix chosen according to $v_t$, independently of $h_{t-1}$. Hence $\E h_t(z_L)=\Prob_{z_L}(X_t=z_0)$, where $(X_s)$ is the lazy walk that at each step moves with probability $\frac1N$ (from $z_i$, $1\le i<L$, to $z_{i\pm1}$ with equal probabilities, from $z_L$ to $z_{L-1}$) and is absorbed at $z_0$. Its number of moves up to time $t$ is $\Bin(t,\frac1N)$, and the distance of its jump chain from $z_L$ is distributed as $|S_k|$ for a simple random walk $(S_k)$, up to absorption, which needs $\max_k|S_k|\ge L$. By the reflection principle and Hoeffding's inequality \cite[Theorem~2]{Hoe}, $\Prob(\max_{k\le m}|S_k|\ge L)\le4\Prob(S_{\lfloor m\rfloor}\ge L)\le4e^{-L^2/(2m)}$.
 \end{proof}
 
 \subsection{The upper bound for $p=2$}
@@ -492,7 +481,7 @@ is increasing in $n$ and $\bar P_3(n_0)=0.076341\ldots$.
 \end{proof}
 
 \begin{remark}
-The margins at $n_0$ are small but positive: $0.2601933-0.26\approx1.9\cdot10^{-4}$ in (C3a), and $\bar P_3(n_0)-0.0763\approx4\cdot10^{-5}$. All constants above were evaluated in high-precision arithmetic. As a consistency check, the exact quantities, with their ceilings and floors, were also evaluated on a geometric grid of ratio $1.05$ from $n_0$ to $10^{30}$; all conditions hold there with the same margins. As $n\to\infty$, $\bar B(n)\to0.24$, the bound in (C3a) increases to $ae^{-0.1}=0.2654\ldots$, and $\bar P_3(n)$ increases to $0.0864\ldots$. The threshold $n_0$ comes from crude union bounds: Lemma~\ref{lem:suffix} with $\gamma_3=0.02$ forces the large value of $K_3^*$, and then the factor $\beta^{j_3}$ in (C3a) is close to $1$ only for very large $n$.
+The margins at $n_0$ are small but positive: about $1.9\cdot10^{-4}$ in (C3a) and $4\cdot10^{-5}$ for $P_3$. All constants were evaluated in high-precision arithmetic; as a consistency check, the exact quantities, with their ceilings and floors, were also evaluated on a geometric grid of ratio $1.05$ from $n_0$ to $10^{30}$. The threshold $n_0$ comes from crude union bounds: Lemma~\ref{lem:suffix} with $\gamma_3=0.02$ forces the large value of $K_3^*$, and then $\beta^{j_3}$ is close to $1$ only for very large $n$.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:B}]
@@ -502,18 +491,18 @@ since $0.05\cdot0.0763=0.003815$. Dividing the two bounds gives the ratio bound;
 \end{proof}
 
 \begin{remark}[worst-profile times on the broom]\label{rem:worst}
-Theorem~\ref{thm:B} does not contradict \cite[Corollary~4.6]{Gan}, because on $\Br_n$ some profiles are much slower than $g_0$ for $p=2$. Let $n\ge36$, so that $L\ge6$. Let $P$ be the transition matrix of simple random walk on $\Br_n$, which is reversible, and let $\lambda>0$ be the smallest positive eigenvalue of $I-P$, with a real eigenfunction $\varphi$. The variational characterization $\lambda=\min_f\cE(f)/\sum_vd_v(f(v)-\bar f)^2$, where $\bar f=\sum_vd_vf(v)/\sum_vd_v$ and the minimum is over non-constant $f$, can be tested with $f(z_i)=i$ and $f=0$ on the hub and the bristles. Then $\cE(f)=L$. Since $L^2\le2(n+L)$, the denominator is at least $2\sum_{i<L}i^2+L^2-L^2\ge L^3/2$. Hence $\lambda\le2/L^2\le2/n$. Let $f_0=(\varphi-\min\varphi)/(\max\varphi-\min\varphi)\in[0,1]^V$. For $p=2$, $\E[f_t\mid\cF_{t-1}]=f_{t-1}-\frac1N(I-P)f_{t-1}$, so $\E[f_t(x)-f_t(y)]=(1-\frac\lambda N)^t$ for a maximizer $x$ and a minimizer $y$ of $\varphi$. Since $f_t(x)-f_t(y)\le1$, this gives $\Prob(\tau_2(\frac14)>t)\ge\frac43\bigl((1-\frac\lambda N)^t-\frac14\bigr)\ge\frac13$ as long as $(1-\frac\lambda N)^t\ge\frac12$, and therefore
+On $\Br_n$ some profiles are much slower than $g_0$ for $p=2$. Let $n\ge36$, so $L\ge6$. Let $P$ be the transition matrix of simple random walk on $\Br_n$, and let $\lambda$ be the smallest positive eigenvalue of $I-P$, with real eigenfunction $\varphi$. Testing $\lambda=\min_f\cE(f)/\sum_vd_v(f(v)-\bar f)^2$, where $\bar f=\sum_vd_vf(v)/\sum_vd_v$, with $f(z_i)=i$ and $f=0$ elsewhere gives $\cE(f)=L$ and, since $L^2\le2(n+L)$, a denominator at least $2\sum_{i<L}i^2\ge L^3/2$; so $\lambda\le2/L^2\le2/n$. Let $f_0=(\varphi-\min\varphi)/(\max\varphi-\min\varphi)$. For $p=2$, $\E[f_t\mid\cF_{t-1}]=f_{t-1}-\frac1N(I-P)f_{t-1}$, so $\E[f_t(x)-f_t(y)]=(1-\frac\lambda N)^t$ for a maximizer $x$ and a minimizer $y$ of $\varphi$. As $f_t(x)-f_t(y)\le1$, we get $\Prob(\tau_2(\frac14)>t)\ge\frac43((1-\frac\lambda N)^t-\frac14)\ge\frac13$ while $(1-\frac\lambda N)^t\ge\frac12$, hence
 \[\sup_{f_0\in[0,1]^V}\E\tau_2(\tfrac14;f_0)\ge\frac{\ln2}{3}\Bigl(\frac N\lambda-1\Bigr)\ge\frac{\ln2}{6}\,Nn-1.\]
-The dynamics commute with affine maps (Lemma~\ref{lem:pmean}(c)), and the map $x\mapsto2x-1$ from $[0,1]$ to $[-1,1]$ doubles oscillations, so this is also a lower bound for Gan's $\mathsf T_2(\Br_n,\frac12)$. It exceeds the lower bound $0.0038\,N\sqrt n$ for $\E\tau_3(\frac14;g_0)$ in Theorem~\ref{thm:B} by a factor of order $\sqrt n$, and the upper bound $N(\ln n+3)$ for $\E\tau_2(\frac14;g_0)$ by a factor of order $n/\ln n$.
+By affine invariance (Lemma~\ref{lem:pmean}(c)) this also bounds Gan's $\mathsf T_2(\Br_n,\frac12)$ from below. It exceeds the bound $N(\ln n+3)$ for $\E\tau_2(\frac14;g_0)$ by a factor of order $n/\ln n$, so Theorem~\ref{thm:B} does not contradict \cite[Corollary~4.6]{Gan}.
 \end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
 
-The following simulations are numerical evidence only; they are not used in any proof. We simulated the exact discrete-time dynamics \eqref{eq:dyn}, with $p$-means computed to relative precision about $10^{-14}$. Three independently written simulators were used. One was validated against exact expectations on small graphs; another reproduced a general-graph simulator step for step on common random numbers. The results below are consistent across the simulators.
+This section is numerical evidence only; no proof uses it. We simulated the exact dynamics \eqref{eq:dyn} with several independent simulators, validated against high-precision $p$-means, exact expectations on small graphs, and each other. All $\pm$ values are one standard error.
 
-\emph{Star (Theorem~\ref{thm:A}).} For $n=10^3,10^4,10^5$ ($4000$, $4000$ and $1000$ runs), the estimates of $\E\tau_2/N$ were $1.006\pm0.016$, $1.007\pm0.016$ and $0.947\pm0.032$ (standard errors). The estimates of $\E\tau_{p_2}/(N\ln n)$ were $0.588$, $0.567$, $0.554$ in version~(i) with $c=1/\ln3$, and $0.634$, $0.601$, $0.585$ in version~(ii). This agrees with $\E\tau_{p_2}=(\frac12+o(1))N\ln n+O(N)$; compare Proposition~\ref{prop:lower} and Remark~\ref{rem:fixed}.
+\emph{Star.} For the parameters of Theorem~\ref{thm:A} and $n=10^3,10^4,10^5$, the estimates of $\E\tau_2(\epsilon)/N$ were $1.006\pm0.016$, $1.007\pm0.016$ and $0.947\pm0.032$. Those of $\E\tau_{p_2}(\epsilon)/(N\ln n)$ were $0.588$, $0.567$, $0.554$ in version~(i) (with $c=1/\ln3$) and $0.634$, $0.601$, $0.585$ in version~(ii). Fits over $100\le n\le10^5$, for the closely related parameters $(\epsilon,p_2)=(\frac14,1+3\ln n)$ and $(\frac1{4\sqrt n},3)$, give ratios $0.63+0.503\ln n$ and $1.22+0.522\ln n$, so the constant $\frac12$ in Proposition~\ref{prop:lower} appears sharp.
 
-\emph{Broom (Theorem~\ref{thm:B}).} Table~\ref{tab:broom} shows estimates for the broom of Theorem~\ref{thm:B} with $\epsilon=\frac14$, far below the proven range of $n$. The time $\tau_3(\frac14)$ is bimodal. If the first hub update comes late, too many bristles at $1$ have already copied the value $0$, the lock value falls below $\frac14$, and the run is fast; otherwise the run is slow. This is why the proof of Proposition~\ref{prop:B3} works on the event $\cA$. On $\cA$, all simulated runs with $n\le10^6$ had $\tau_3(\frac14)>T$, the hub stayed above $0.306$, and $z_L$ was still exactly $0$ at time $T$. In the simulated range the ratio grows much faster than $\sqrt n/\ln n$; a least-squares fit gives roughly $n^{0.7}$.
+\emph{Broom.} Table~\ref{tab:broom} concerns the setting of Theorem~\ref{thm:B}. For $p=2$, every run (up to $n=10^6$) had $\tau_2(\frac14)\le T_1$ and hub values at most $0.233$. The time $\tau_3(\frac14)$ is bimodal. If the first hub update comes late, many bristles at $1$ have already copied $0$, the lock value falls below $\frac14$, and the run is fast. This is why Proposition~\ref{prop:B3} works on the event $\cA$; for $10^3\le n\le10^6$, every run in $\cA$ had $\tau_3(\frac14)>T$ and $f_T(z_L)=0$. In the simulated range the ratio grows like $n^{0.69}$. With the hub started at $0.22$ the fast runs disappear, and $\E\tau_3(\frac14)/N$ grows like $n^{0.93}$, in line with the heuristic in Question~\ref{q:order}. Brooms with $m_{p_1}(\rho)<\epsilon<m_{p_2}(\rho)$ also give growing ratios for $(2,3,0.1)$, for $(1.5,4,\frac14)$ (with the hub started at $0$), and, slowly, for $(2,10,\frac14)$; the fitted exponents of $\E\tau_{p_2}(\epsilon)/N$ are close to $2/(p_2-1)$. A different, coupon-collector mechanism gave a ratio growing like $\ln M$ on a tree with a root at $1$ joined to $M$ hubs with small fixed subtrees.
 
 \begin{table}[ht]
 \centering
@@ -535,19 +524,19 @@ $64000$ & $253$ & $16$ & $10.5\pm0.4$ & $2760\pm1000$ & $263$\\
 \section{Open questions}\label{sec:open}
 
 \begin{question}[other fixed triples]
-For which fixed $1<p_1<p_2<\infty$ and $\epsilon>0$ is $\sup_{G,f_0}\E\tau_{p_2}(\epsilon)/\E\tau_{p_1}(\epsilon)$ finite, the supremum being over connected graphs and profiles $f_0\colon V\to[0,1]$? Theorem~\ref{thm:B} shows that it is infinite for $(2,3,\frac14)$. For $\rho\in(0,\frac12)$ the lock value $m_p(\rho)$ is strictly increasing in $p$, so for every $\epsilon\in(0,\frac12)$ there is $\rho$ with $m_{p_1}(\rho)<\epsilon<m_{p_2}(\rho)$. A broom with a $\rho$-fraction of bristles at $1$ and a long enough handle should then give a ratio of order at least $n^{1/(p_2-1)}/\log n$. We have not carried out this extension. For $\epsilon\in[\frac12,1)$ the lock mechanism does not apply, because the relevant lock values are below $\frac12$, and we do not know the answer.
+Let $1<p_1<p_2<\infty$ and $\epsilon\in(0,1)$ be fixed. Is the supremum of $\E\tau_{p_2}(\epsilon)/\E\tau_{p_1}(\epsilon)$ over connected graphs and profiles $f_0\in[0,1]^V$ with $\osc(f_0)>\epsilon$ finite? It is infinite for $(2,3,\frac14)$. Since $m_p(\rho)$ is strictly increasing in $p$ for $\rho<\frac12$, for every $\epsilon\in(0,\frac12)$ there is $\rho$ with $m_{p_1}(\rho)<\epsilon<m_{p_2}(\rho)$, and brooms with a $\rho$-fraction of bristles at $1$ should give an unbounded ratio, of order at least $n^{1/(p_2-1)}/\log n$ by the argument of Proposition~\ref{prop:B3} (simulations suggest $n^{2/(p_2-1)}/\log n$); we have not carried this out. For $\epsilon\ge\frac12$ the lock mechanism fails, since $m_p(\rho)<\frac12$ for $\rho<\frac12$.
 \end{question}
 
-\begin{question}[the order of the ratio]
-Let $R_N$ be the supremum of $\E\tau_3(\frac14)/\E\tau_2(\frac14)$ over connected graphs with at most $N$ vertices and profiles in $[0,1]^V$. Theorem~\ref{thm:B} gives $R_N\ge c\sqrt N/\log N$, and \cite[Theorem~1.2]{ANP} gives the trivial bound $R_N=O(N^3\log N)$. What is the order of $R_N$? On $\Br_n$ itself, the simulations of Section~\ref{sec:numerics} suggest that $\E\tau_3(\frac14)$ grows faster than $N\sqrt n$. A heuristic suggests order $Nn$. The proof treats $f(z_1)$ as $0$, but in fact $z_1$ follows the hub, and the gap between them should decay like $r^{-1/2}$ after $r$ rounds (heat equation along the handle). The cumulative drift of the hub after $R$ rounds would then be of order $\sum_{r\le R}(nr)^{-1/2}\asymp\sqrt{R/n}$, which becomes of order one only when $R\asymp n$.
+\begin{question}[the order of the ratio]\label{q:order}
+Let $R_N$ be the supremum of $\E\tau_3(\frac14)/\E\tau_2(\frac14)$ over connected graphs with at most $N$ vertices and profiles in $[0,1]^V$ with $\osc(f_0)>\frac14$. Theorem~\ref{thm:B} gives $R_N\ge c\sqrt N/\log N$, and \cite[Theorem~1.2]{ANP} gives $R_N=O(N^3\log N)$. What is the order of $R_N$? On brooms a heuristic suggests $n/\log n$: the proof treats $f(z_1)$ as $0$, but $z_1$ follows the hub, their gap should decay like $r^{-1/2}$ after $r$ rounds, and the hub loses about $n^{-1/2}$ times this gap per update, so its drift after $R$ rounds is of order $\sum_{r\le R}(nr)^{-1/2}\asymp\sqrt{R/n}$.
 \end{question}
 
 \begin{question}[worst-profile versions]
-Is it true that $\mathsf T_{p_2}(G,\epsilon)\le C(p_1,p_2)\,\mathsf T_{p_1}(G,\epsilon)$ for all $1<p_1<p_2<\infty$, all finite connected graphs and all $\epsilon\in(0,\frac12]$? Gan's \cite[Corollary~4.6]{Gan} gives this for $p_1=2\le p_2$ with an extra factor $\log(en/\epsilon)$. Can this factor be removed, and can $p_1=2$ be replaced by any $p_1$, in particular by $p_1<2$? The boundary analogue is \cite[Question~6.1]{GPZ}. Our examples concern single profiles and are consistent with a positive answer: on $\Br_n$ the worst profile for $p=2$ is slower than $g_0$ by a polynomial factor (Remark~\ref{rem:worst}).
+Is $\mathsf T_{p_2}(G,\epsilon)\le C(p_1,p_2)\,\mathsf T_{p_1}(G,\epsilon)$ for all $1<p_1<p_2<\infty$, all finite connected graphs and all $\epsilon\in(0,\frac12]$? Gan's \cite[Corollary~4.6]{Gan} gives this for $p_1=2$ up to a factor $\log(en/\epsilon)$; can this factor be removed, and can $p_1$ be arbitrary? The boundary analogue is \cite[Question~6.1]{GPZ}. Our examples are consistent with a positive answer (Remark~\ref{rem:worst}).
 \end{question}
 
 \begin{question}[bounded degree]
-Both of our examples have a vertex of degree about $N$, and the lock relies on this. Is there, for every $\Delta$, a constant $C(\Delta,p_1,p_2,\epsilon)$ such that $\E\tau_{p_2}(\epsilon)\le C(\Delta,p_1,p_2,\epsilon)\,\E\tau_{p_1}(\epsilon)$ for all graphs of maximum degree at most $\Delta$? For $\Delta\le2$ the dynamics do not depend on $p$ (Lemma~\ref{lem:basic}(b)), so the constant $1$ works.
+Our examples have unbounded degrees. Is there $C=C(\Delta,p_1,p_2,\epsilon)$ with $\E\tau_{p_2}(\epsilon)\le C\,\E\tau_{p_1}(\epsilon)$ on all graphs of maximum degree at most $\Delta$? For $\Delta\le2$ the dynamics do not depend on $p$ (Lemma~\ref{lem:basic}(b)), so $C=1$ works.
 \end{question}
 
 \section*{Acknowledgments}
@@ -555,6 +544,7 @@ Both of our examples have a vertex of degree about $N$, and the lock relies on t
 This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{9}
+\small
 
 \bibitem{ANP}
 G.~Amir, F.~Nazarov, and Y.~Peres,
