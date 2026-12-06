@@ -1,0 +1,7 @@
+D=8 rep 0: ratio 1.7259  (36s)
+D=8 rep 1: ratio 1.7011  (67s)
+D=8 rep 2: ratio 1.6476  (90s)
+D=8 rep 3: ratio 1.7482  (119s)
+D=8 rep 4: ratio 1.7296  (166s)
+D=8 rep 5: ratio 1.6825  (205s)
+BEST 8 1.7482327206765012

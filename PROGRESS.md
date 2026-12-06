@@ -124,3 +124,4 @@
   - mps-inequality (P007-Q1): open; partial claims (C(1) = lim C(Δ); C(Δ) ≤ 2/π² on [1,2); Nazarov's step fails at Δ = 1); hostile audit and
     blind reconstruction launched. N138: claimed.
 - 2026-12-06 05:43 PT — chemotaxis paper: all 15 revisions applied (13 pp., new code/ folder); confirmations by both audits launched. gef-normality paper: audit 2 PASS WITH MINOR REVISIONS (Hölder-step credit; §7.1 is a sketch); reviser launched for both lists.
+- 2026-12-06 05:53 PT — maximal-lower-bound paper: revisions from both audits applied (12 pp.); both auditors re-reviewing.

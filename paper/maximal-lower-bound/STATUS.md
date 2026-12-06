@@ -6,6 +6,14 @@
   Non-attainment is not verified and appears only as an open problem.
 - Paper: main.tex / main.pdf (12 pp.), "Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions",
   author Paata Ivanisvili.
-- Paper audit 1: PASS WITH MINOR REVISIONS (6 items: 'Our near-extremizers'; attribution order l. 61; 'almost every' line l. 106;
-  integer K ≥ 2; rate not uniform in p (l. 318, 572); the reduction to the line in l. 563 is only for non-attainment, and Mf = M_R f = M_L f
-  only a.e.). Paper audit 2: running. Revisions after audit 2.
+- Paper audit 1 (AUDIT_paper_1.md): PASS WITH MINOR REVISIONS (6 required items, 6 optional suggestions).
+- Paper audit 2 (AUDIT_paper_2.md): PASS WITH MINOR REVISIONS (5 required items, 7 optional suggestions).
+- **Revisions applied, awaiting confirmation by both auditors** (2026-12-06; details and line numbers in REVISIONS.md).
+  - All required items of both audits are applied, overlapping items once. They are: 'Our near-extremizers'; the attribution order
+    (l. 61); the poster cited as the archived copy of 2015-08-11, undated (PDF dated April 2015), label [IJNP]; 'almost every'
+    coordinate line, in an averaged sense (l. 106); an integer K ≥ 2 (l. 314); the explicit p-dependent rate (l. 318) and 'for each
+    fixed p' (l. 572); and in Problem 6.1 the reduction is stated for non-attainment only, with Mf = M_R f = M_L f almost everywhere.
+  - The optional suggestions are applied (sketch label, h_i, the justification of Mg ≤ T_n g, E^{(j)}, the body 𝒦, DOIs, the
+    arXiv-numbering note, and later work [PD], [Le2]), except the title change, which is left to the author.
+  - Revised main.tex md5 ee169f38b284288149d48d83800caa73 (606 lines); main.pdf md5 bb61321bf93a58477c934b37f03bbed5, 12 pages.
+    The build is clean.

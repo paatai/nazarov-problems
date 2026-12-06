@@ -31,7 +31,7 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336. Location: ``Level 1: Setup and main results'' (\S1), last item of the summary of results, p.~4 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial answer: $1.286112477243\le c\le1.286114748407$, the upper bound conditional on a computer-assisted identity of \cite{NVV}; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,11 +67,26 @@ Determine $c$: a closed form, or a characterization from which it can be compute
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: partial.} Two-sided bounds for $c$; the exact value is not determined. Below, $\mathfrak A$ is the dyadic suspension bridge of \cite[\S2.7]{NVV}, and a \emph{supersolution} is a function $B$ with the properties listed in the restatement, so that $\mathbb B\le B$.
+\begin{itemize}
+\item[(A)] \emph{Lower bound} (unconditional; computer-assisted, in ball arithmetic with directed rounding; it uses only results of \cite{NVV} that are proved there without a computer): $c\ge1.286112477243$. More precisely, there is an explicit function $W_*$ on $[1,\infty)$, with $3035$ nodes $1=x_0<x_1<\dots<x_{3034}=1.7310625$, affine in the variable $t=\Phi(x)$ between consecutive nodes and equal to $c_W\Phi$ on $[1.7310625,\infty)$, where $c_W=1.2861124772433\ldots$, such that $W_*\le\mathbb B$ on $[1,\infty)$. Since $\mathbb B/\Phi$ is non-decreasing, $c\ge c_W$.
+\item[(B)] \emph{Upper bound} (conditional on the identity $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, whose proof in \cite{NVV} is computer-assisted; computer-assisted): let $W=\mathbb B$ on $(-\infty,1]$ and $W=W_*$ on $[1,\infty)$. Then $x\mapsto W((1-2^{-21})x)$ is a supersolution. Hence $W\le\mathbb B\le W((1-2^{-21})\,\cdot\,)$ on $\R$, $0\le\mathbb B-W<3.72\cdot10^{-7}$ on $\R$, and $c\le1.286114748407$.
+\item[(C)] \emph{The threshold $\sqrt3$ is sharp} (computer-free): $\mathbb B$ coincides with a function $\alpha\Phi+\beta$ on no subinterval of $(0,\sqrt3)$. Hence $\mathbb B/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$, $\mathbb B<c\,\Phi$ on $(-\infty,\sqrt3)$, and $\sqrt3$ is the least $x_0$ with $\mathbb B=c\,\Phi$ on $[x_0,\infty)$.
+\end{itemize}
+Thus $1.286112477243\le c\le1.286114748407$, the upper bound being conditional as in (B). \emph{Open:} the exact value of $c$ (a closed form, or a characterization from which it can be computed exactly), and an upper bound of this precision that does not use the computer-assisted identity on $[0,1]$.
+\end{quote}
+Mechanism: each application of the Bellman inequality to known lower values of $\mathbb B$ gives new lower values, and the concavity of $\mathbb B\circ\Phi^{-1}$ \cite[\S2.4]{NVV} interpolates between finitely many nodes with no discretization error. For the upper bound, the dilation of the lower solution creates a margin of order $2^{-21}\tau^2$ for splittings with small parameter $\tau$, which overcomes the failure of the Bellman inequality for $\alpha\Phi+\beta$ at small $\tau$ on $(0,\sqrt3)$ (the mechanism behind (C)); small $\tau$ is handled by an explicit lemma, and the remaining compact region by an interval-arithmetic subdivision. For comparison, the previously known rigorous range was $1.2573\le c\le2.1382$: the upper end comes from the tail bound $\mathbb B(x)\le e^{-x^2/2}$, $x\ge0$, of \cite[Theorem~3.1]{CWW}, which improves the value $2.3956$ quoted in Section~\ref{sec:prev}.
+
+\emph{Numerical evidence only:} lower bounds for $c$ given by finite chains of splittings with leaves in $\{1\}\cup[\sqrt3,\infty)$, evaluated in $50$-digit floating point but not certified, saturate at $1.28611247743893$, which suggests $c\approx1.2861124774$.
+
+Audit record: \texttt{targets/cww-constant/AUDIT.md}. Paper in preparation: \texttt{paper/cww-constant/}.
 
 \begin{thebibliography}{99}
 \bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
-\bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities for the Schr\"odinger operator}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities concerning the Schr\"odinger operators}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
 \bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
 \bibitem{Ka} G.~A. Karagulyan, \emph{On the best constants in Khintchine type inequalities for martingales}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{154} (2026), 267--281; DOI 10.1090/proc/17420; arXiv:2401.16153.
 \bibitem{Wu} L.~Wu, \emph{From Hoeffding's inequality to Chang--Wilson--Wolff theorem---a unified approach}, J. Geom.\ Anal.\ \textbf{35} (2025), no.~9, 261; DOI 10.1007/s12220-025-02097-y.

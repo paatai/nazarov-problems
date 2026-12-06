@@ -31,7 +31,7 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336. Location: ``Level 1: Setup and main results'' (\S1), paragraph after the summary of results, p.~4 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial answer: no piece $\alpha\Phi+\beta$ on $(0,\sqrt3)$, and $\mathbb B$ determined within $3.72\cdot10^{-7}$ (conditionally); no formula; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -60,11 +60,26 @@ Determine $\mathbb B(x)$ for $1<x<\sqrt3$: give a formula, or describe the extre
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: partial.} No formula for $\mathbb B$ on $(1,\sqrt3)$ is found; the local regime is excluded on every interval, and $\mathbb B$ is determined to within $3.72\cdot10^{-7}$ on $\R$ (the upper bound conditionally). Below, $\mathfrak A$ is the dyadic suspension bridge of \cite[\S2.7]{NVV} and $c=\mathbb B(\sqrt3)/\Phi(\sqrt3)$.
+\begin{itemize}
+\item[(A)] (Computer-free.) There are no nondegenerate interval $J\subset(0,\sqrt3)$ and no $\alpha,\beta\in\R$ with $\mathbb B=\alpha\Phi+\beta$ on $J$. Equivalently, $\mathbb B\circ\Phi^{-1}$ is affine on no subinterval of $(\Phi(\sqrt3),\Phi(0))$; in particular, on no subinterval of $(0,\sqrt3)$ is $\mathbb B$ a $C^2$ solution of $B''+xB'=0$. Consequently $\mathbb B/\Phi$ is strictly increasing on $(-\infty,\sqrt3]$, $\mathbb B<c\,\Phi$ on $(-\infty,\sqrt3)$, and $\sqrt3$ is the least $x_0$ with $\mathbb B=c\,\Phi$ on $[x_0,\infty)$.
+\item[(B)] (Unconditional; computer-assisted, in ball arithmetic with directed rounding; it uses only results of \cite{NVV} that are proved there without a computer.) There is an explicit function $W_*$ on $[1,\infty)$, with $3035$ nodes $1=x_0<x_1<\dots<x_{3034}=1.7310625$, affine in the variable $t=\Phi(x)$ between consecutive nodes and equal to $c_W\Phi$ on $[1.7310625,\infty)$, where $c_W=1.2861124772433\ldots$, such that $W_*\le\mathbb B$ on $[1,\infty)$.
+\item[(C)] (Conditional on the identity $\mathbb B=1-\mathfrak A^{-1}$ on $[0,1]$, whose proof in \cite{NVV} is computer-assisted; computer-assisted.) With $W=\mathbb B$ on $(-\infty,1]$ and $W=W_*$ on $[1,\infty)$, one has $W(x)\le\mathbb B(x)\le W((1-2^{-21})x)$ for all $x\in\R$; hence $0\le\mathbb B-W<3.72\cdot10^{-7}$ on $\R$.
+\end{itemize}
+\emph{Open:} a formula for $\mathbb B$ on $(1,\sqrt3)$, a rigorous description of the extremal splittings there, and part (C) without the computer-assisted identity.
+\end{quote}
+Part (A) rules out, on every subinterval of $(0,\sqrt3)$, the local regime ($\mathbb B$ solving $B''+xB'=0$) suggested by the coarse numerics recorded in Section~\ref{sec:prev}. Mechanism: (A) localizes the computation of \cite[\S2.6]{NVV}: for $0<x_0<\sqrt3$ the function $\Phi$ violates the Bellman inequality at $x_0$ for all small $\tau\ne0$, so a piece $\alpha\Phi+\beta$ around $x_0$, with $\alpha>0$ because $\mathbb B$ is strictly decreasing on $[0,\infty)$, would violate the Bellman inequality for $\mathbb B$. Parts (B) and (C) are the certified lower solution and the dilated supersolution of problem N033.
+
+\emph{Numerical evidence only} (extremal splittings of $W_*$, computed in floating point): on $(1,\sqrt3)$ a few intervals carry long-jump extremal splittings; the largest, $x\in[1.4053,1.4077]$, splits into $X(x,-\tau)=1$ and $X(x,\tau)\in[2.595,2.648]$, with $\tau\approx0.63$. Between these intervals the kinks of $W_*\circ\Phi^{-1}$ form cascades arranged as in the construction of $\mathfrak A$.
+
+Audit record: \texttt{targets/cww-constant/AUDIT.md}. Paper in preparation: \texttt{paper/cww-constant/}.
 
 \begin{thebibliography}{99}
 \bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
-\bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities for the Schr\"odinger operator}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
+\bibitem{CWW} S.-Y.~A. Chang, J.~M. Wilson and T.~H. Wolff, \emph{Some weighted norm inequalities concerning the Schr\"odinger operators}, Comment.\ Math.\ Helv.\ \textbf{60} (1985), 217--246.
 \bibitem{SVZZ} D.~Stolyarov, V.~Vasyunin, P.~Zatitskiy and I.~Zlotnikov, \emph{Sharp moment estimates for martingales with uniformly bounded square functions}, Math.\ Z. \textbf{302} (2022), no.~1, 181--217; DOI 10.1007/s00209-022-03064-x; arXiv:2102.11568.
 \end{thebibliography}
 \end{document}

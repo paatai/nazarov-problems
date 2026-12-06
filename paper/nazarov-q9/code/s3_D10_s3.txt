@@ -1,0 +1,7 @@
+D=10 init comp2: 1.7841 (147s)
+D=10 init comp3: 1.7973 (394s)
+D=10 init comp4: 1.7832 (582s)
+D=10 init rand0: 1.6395 (679s)
+D=10 init rand1: 1.6527 (890s)
+D=10 init rand2: 1.6529 (1023s)
+BEST 10 1.7973195568818552

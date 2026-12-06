@@ -24,7 +24,7 @@
 \noindent\textbf{Area:} Probability, combinatorics (topic: nonlinear opinion dynamics on graphs; $p$-harmonic extensions).\\
 \textbf{Source:} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025) \cite{ANP}. Section~6 ``Open problems and concluding remarks'', eq.~(133), Question~6.2 and the following paragraphs, p.~41 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial answer: log-free bounds at $p=2$, the conjectured form is optimal for $p\ge3$, the conjecture is open for $p>2$; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -74,10 +74,40 @@ Matching lower bounds: for $N\ge C^*_p$ there are graphs with at most $N$ vertic
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: partial; the conjecture remains open for every $p>2$.} Notation: $n=|V|$ is the number of interior vertices, $E_V$ the set of edges with both endpoints in $V$, $D=\max\{1,2|E_V|/n\}$ the interior average degree, $\mathcal G$ the Green function of simple random walk on $G$ killed on hitting $B$, $N=|V\cup B|$ and $D_G=2|E|/N$.
+\begin{itemize}
+\item[(1)] ($p=2$.) For every graph as above, every $f_0\colon V\cup B\to[0,1]$ and every $\epsilon\in(0,1)$,
+\[
+\E[\tau^*_2(\epsilon)]\le2n\,\mathrm{Tr}(\mathcal G)\,\lceil\log_2(1/\epsilon)\rceil\le2n^4\lceil\log_2(1/\epsilon)\rceil,
+\]
+with no factor $\log n$ and uniformly in $B$. Moreover $\mathrm{Tr}(\mathcal G)\le2n^2D$ and $\mathrm{Tr}(\mathcal G)\le2|E|\operatorname{Diam}(G)$, so $\E[\tau^*_2(\epsilon)]\le4n^3D\lceil\log_2(1/\epsilon)\rceil$ and $\E[\tau^*_2(\epsilon)]\le4n|E|\operatorname{Diam}(G)\lceil\log_2(1/\epsilon)\rceil$. Since $n^3D\le N^3D_G$, the first of these replaces $\log(N/\epsilon)$ by $\lceil\log_2(1/\epsilon)\rceil$ in the $p=2$ case $C\,N^3D_G\log(N/\epsilon)$ of \cite[Theorem~1.3(b)]{GPZ}, the question raised in \cite[Remark~5.6]{GPZ}; the second does the same for the bound $8n|E|\operatorname{Diam}(G)\log(N/\epsilon)$ displayed in \cite[Question~6.2]{GPZ}. At fixed $\epsilon$ the orders $n^4$ and $n^3D$ are attained, by the lower bounds of \cite{GPZ}.
+\item[(2)] (Interior degrees at most $2$.) If every interior vertex has degree at most $2$ in $G$ (boundary neighbours included), then for every $p\in(1,\infty)$, every $f_0$ and every $\epsilon\in(0,1)$, $\E[\tau^*_p(\epsilon)]\le2n^3\lceil\log_2(1/\epsilon)\rceil$. So the conjectured bound holds on such graphs, without $\log n$. With ``at most two interior neighbours'' in place of ``degree at most $2$'' this fails for $p\in(1,2)$, by the example in the quoted statement.
+\item[(3)] (A joint lower bound.) Let $G$ be the cycle $C_{n+1}$ with one boundary vertex $b$, $f_0(b)=0$ and $f_0=1$ on $V$. For every $p\in(1,\infty)$, every $n\ge33$ and every $\epsilon\in(0,\frac14]$ with $\log\frac1{2\epsilon}\le\frac{n^2}{1510}$,
+\[
+\E[\tau^*_p(\epsilon)]\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1,
+\]
+while (2) gives $\E[\tau^*_p(\epsilon)]\le2n^3\lceil\log_2(1/\epsilon)\rceil$ on this graph. Hence, for $p\ge3$ (where $\beta_p=3$), the conjectured bound $C_pn^{\beta_p}\log\frac1\epsilon$ cannot be improved, either in $n$ or in $\epsilon$. The lower bounds known before for $p\ge2$ hold at a fixed $\epsilon$.
+\item[(4)] (Interior-only bounds for $p\ge2$.) For every $p\ge2$ there are $C_p,C_p'$ such that for every graph, every $f_0$ and every $\epsilon\in(0,\frac12]$,
+\[
+\E[\tau^*_p(\epsilon)]\le2nH_n+C_pn^3D^{\theta_p}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon,\qquad\theta_p=\max\Big\{\frac{3-p}{p-1},0\Big\},\quad H_n=\sum_{j=1}^n\frac1j,
+\]
+uniformly in $B$ and in the boundary data. This is the conjecture up to replacing $\log\frac1\epsilon$ by $\log\frac{2n}\epsilon$, with $n$ the number of interior vertices only (a bound that \cite{GPZ} do not claim). For constant boundary data, $\E[\tau^*_p(\epsilon)]\le nH_n+C_pn^3D^{\theta_p}(1+\log D+\log\frac1\epsilon)$; if $D\le D_0$ this is at most $C_{p,D_0}n^3\log\frac2\epsilon$, the conjectured form.
+\item[(5)] (Reduction to a single scale.) For every $p\in(1,\infty)$ and $\epsilon\in(0,1)$, $\E[\tau^*_p(\epsilon)]\le\sum_{k=0}^{\lceil\log_2(1/\epsilon)\rceil-1}\bigl(S^+(2^{-k})+S^-(2^{-k})\bigr)$, where $S^\pm(\delta)$ is the expected time for the dynamics started from $h_p\pm\delta\mathbf 1_V$ (same boundary data) to reach $\|f_t-h_p\|_\infty\le\delta/2$. Hence the conjecture for a given $p>2$ would follow from a bound $S^\pm(\delta)\le C_pn^{\beta_p}$ uniform in the graph, the boundary data and $\delta\in(0,1]$; whether such a bound holds is open.
+\end{itemize}
+\emph{Open:} the conjecture for every $p>2$ on general graphs; joint lower bounds of order $n^{\beta_p}\log\frac1\epsilon$ for $2<p<3$ and $n^4\log\frac1\epsilon$ at $p=2$; whether the factor $\log D$ is needed for constant data; bounds in terms of $n$ alone for $1<p<2$.
+\end{quote}
+Mechanism: at $p=2$, the error is dominated by the zero-data process $g_t$ started from $\mathbf 1_V$, which stays superharmonic, and the Green-weighted potential $\sum_{v\in V}\mathcal G(v,v)\,g_t(v)$ decreases in expectation by at least $\frac1n\max_Vg_t$ per step; dyadic restarts, as for consensus without boundary in \cite{EPP}, then avoid any $\log n$, and when interior degrees are at most $2$ the $p$-mean of the neighbours is their average for every $p$. The lower bound (3) is a second-moment argument for the projection on the principal Dirichlet eigenfunction, and (4) is the energy method of \cite{GPZ} with all graph parameters taken over the interior, after a warm-up in which every interior vertex is updated once.
+
+\emph{Numerical evidence only:} on four families of graphs with non-constant boundary data ($n\le64$, $p\in\{2.5,3,4\}$), the single-scale times satisfied $\max_{0\le k\le10}S^+(2^{-k})/S^+(1)\le1.11$, with no growth in $n$.
+
+Audit record: \texttt{targets/lp-boundary/AUDIT.md}. Paper in preparation: \texttt{paper/lp-boundary/}.
 
 \begin{thebibliography}{99}
 \bibitem{ANP} G.~Amir, F.~Nazarov, Y.~Peres, \emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$}, preprint, arXiv:2508.19411 (2025).
 \bibitem{GPZ} C.~Gan, Y.~Peres, J.~Zuo, \emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values}, arXiv:2512.05424 (v1 Dec 2025, v2 Nov 2026).
+\bibitem{EPP} D.~Elboim, Y.~Peres, R.~Peretz, \emph{The asynchronous DeGroot dynamics}, Random Structures Algorithms \textbf{65} (2024), no.~4, 857--895; DOI 10.1002/rsa.21248; arXiv:2209.05764.
 \end{thebibliography}
 \end{document}

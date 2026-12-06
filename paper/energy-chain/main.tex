@@ -25,10 +25,6 @@
 \newcommand{\eps}{\varepsilon}
 \DeclareMathOperator*{\esssup}{ess\,sup}
 
-% Section "Further structural facts" and every reference to it disappear with \furtherfalse.
-\newif\iffurther
-\furthertrue
-
 \title{On Nazarov's $L^\infty$ problem for a forced\\ energy-preserving chain}
 \author{Paata Ivanisvili}
 \date{}
@@ -37,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-F.~Nazarov asked whether the solutions of the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$), with initial values in $[0,1]$ and forcing $0\le f\le1$, satisfy $u_j(t)\le100$ for all $j$ and all $t$. \textbf{This question remains open}; we prove partial results. Solutions exist for all time, are unique among locally bounded solutions, and stay nonnegative. The largest value grows at most like the square root of time: $\sup_ju_j(t)\le\min\{1+t,\ \frac34+\sqrt{\frac9{16}+c_*t}\}$, where $c_*=1.12187\ldots<1.122$ is certified by exact root isolation and interval arithmetic. Each fixed site is bounded uniformly in time: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t\ge0$ and every forcing, so $u_k(t)\le100$ for all time at every site $k\le6800$. This follows from an exact weighted relative-entropy identity anchored at the forced end of the chain. For constant forcing $f\equiv c^2>0$ the solution converges to the equilibrium $c$ exponentially fast, uniformly on every cone $j\le vt$ with $v<c/\ln2$, and the $2^{-k}$-weighted $\ell^2$ distance between two solutions with the same forcing never increases. We isolate the smallest missing statement, a time-averaged bound for a window functional, and report numerical evidence that the true supremum is about $1.446$.
+F.~Nazarov asked whether the solutions of the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$), with initial values in $[0,1]$ and forcing $0\le f\le1$, satisfy $u_j(t)\le100$ for all $j$ and all $t$. \textbf{This question remains open}; we prove partial results. Solutions exist for all time, are unique among locally bounded solutions, and stay nonnegative. The largest value grows at most like the square root of time: $\sup_ju_j(t)\le\min\{1+t,\ \frac34+\sqrt{\frac9{16}+c_*t}\}$, where $c_*=1.12187\ldots<1.122$ is certified by exact root isolation and interval arithmetic. Each fixed site is bounded uniformly in time: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t\ge0$ and every forcing, so $u_k(t)\le100$ for all time at every site $k\le6800$. This follows from an exact weighted relative-entropy identity anchored at the forced end of the chain, which interpolates between an identity of Barbato, Flandoli and Morandin and the constant-coefficient form of an estimate of Cheskidov, Friedlander and Pavlovi\'c. For constant forcing $f\equiv c^2>0$ the solution converges to the equilibrium $c$ exponentially fast, uniformly on every cone $j\le vt$ with $v<c/\ln2$. We isolate the smallest missing statement, a time-averaged bound for a window functional, and report numerical evidence that the true supremum is about $1.446$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -69,9 +65,9 @@ The chain belongs to the family of dyadic (or shell) models of the energy cascad
 \begin{equation}\label{eq:dyadic}
 a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1},\qquad\lambda>1 .
 \end{equation}
-Equations of this type go back to Desnyansky and Novikov~\cite{DN}. A tree version was introduced by Katz and Pavlovi\'c~\cite{KP} as a model of the Euler equations, a related vector model by Friedlander and Pavlovi\'c~\cite{FP}, and the chain~\eqref{eq:dyadic} was studied by Waleffe~\cite{W}; Obukhov's model~\cite{Ob} has the opposite, backward structure. For these models and their forced or viscous variants there is a substantial literature on finite-time blow-up \cite{KP,FP,W,KZ,Ch,JL}, on energy dissipation, fixed points, attractors and regularizing effects for the inviscid model \cite{CFP1,CFP2,BFM,CZ}, and on regularity \cite{KZ,BMR}; see~\cite{CDF}. In all of these works the coefficients grow geometrically in $j$, and this growth drives the cascade to small scales.
+Equations of this type go back to Desnyansky and Novikov~\cite{DN}. A tree version was introduced by Katz and Pavlovi\'c~\cite{KP} as a model of the Euler equations, a related vector model by Friedlander and Pavlovi\'c~\cite{FP}, and the chain~\eqref{eq:dyadic} was studied by Waleffe~\cite{W}; Obukhov's model~\cite{Ob} has the opposite, backward structure. For these models and their forced or viscous variants there is a substantial literature on finite-time blow-up \cite{Ch,FP,JL,KP,KZ,W}, on uniqueness, energy dissipation, fixed points, attractors and regularizing effects for the inviscid model \cite{BFM10,BFM,CFP1,CFP2,CZ}, and on regularity \cite{BM,BMR,KZ}; see~\cite{CDF}. In these works the coefficients grow geometrically in $j$, and this growth drives the cascade to small scales. The only exception we found is the uniqueness theorem of Barbato, Flandoli and Morandin~\cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy.
 
-Nazarov's chain is the borderline case $\lambda=1$, with a bounded forcing at the first site and bounded data of (typically) infinite energy. It is the case $A=1$, $\delta=0$ of the dissipative model $u_j'=A^ju_{j-1}^2-A^{j+1}u_ju_{j+1}-\delta a^ju_j$ considered in an unpublished note of Nazarov to N.~Katz~\cite{NazK}; in~\cite{Tao}, global regularity of the dissipative Katz--Pavlovi\'c tree model of~\cite{KP} is attributed to ``an unpublished argument of Nazarov''. The note proves bounds only for large $A$, and remarks: ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' As far as we can tell, the constant-coefficient case with bounded data of infinite energy has not been treated in the literature, and the results below are new.
+Nazarov's chain is the borderline case $\lambda=1$, with a bounded forcing at the first site and bounded data of (typically) infinite energy. It is the case $A=1$, $\delta=0$ of the dissipative model $u_j'=A^ju_{j-1}^2-A^{j+1}u_ju_{j+1}-\delta a^ju_j$ treated in Nazarov's unpublished note on the Katz--Pavlovi\'c model~\cite{NazK}, written for N.~Katz. Katz and Pavlovi\'c~\cite{KP} report Nazarov's result that, with enough dissipation, solutions of their dyadic model stay bounded in a certain $C^k$ space, and in~\cite{Tao} global regularity of the dissipative Katz--Pavlovi\'c tree model is attributed to ``an unpublished argument of Nazarov''. The note proves its bounds only for large $A$, and remarks: ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' For $\lambda>1$, weighted sup bounds have been derived from forward-invariant regions for pairs of neighbouring sites~\cite{BM,BMR}. These arguments use the strict imbalance between the gain and loss coefficients, which is absent at $\lambda=1$; there, fronts overshoot the level of the data (Section~\ref{sec:numerics}) and no box is invariant. Section~\ref{sec:lit} compares our results with the literature.
 
 \subsection{Results}
 
@@ -124,7 +120,7 @@ Let $u$ be a nonnegative solution of~\eqref{eq:chain} on $[0,\infty)$ with bound
 The same identity holds for the partial sums $\sum_{k\le N}\chi_k(u_k-c)^2$, with the sum on the right running over $k<N$ and an explicit remainder of size $O(\chi_N)$ (Theorem~\ref{thm:C-full}). If $\theta_k\in[\frac12,1]$ for every $k$, then $q_{\theta_k}(u_k,u_{k+1})\ge0$ for every $k$.
 \end{mainthm}
 
-The identity is anchored at the forced end: the only source term involves $u_0$ and $f$, and the weights decrease in the direction of transport. Choosing geometric weights gives bounds that are uniform in time at each site.
+The identity is anchored at the forced end: the only source term involves $u_0$ and $f$, and the weights decrease in the direction of transport. Choosing geometric weights gives bounds that are uniform in time at each site. For $\theta_k\equiv\frac12$ the identity reduces to an identity of Barbato, Flandoli and Morandin, and the case $\theta_k\equiv1$ (for data in $c+\ell^2$, as in Theorem~\ref{thm:E}(d) below) is the constant-coefficient form of an estimate of Cheskidov, Friedlander and Pavlovi\'c (Section~\ref{sec:lit}).
 
 \begin{mainthm}[bounds at each site, uniform in time]\label{thm:D}
 Let $0\le u_j(0)\le1$ for all $j$. Then for all $t\ge0$:
@@ -154,10 +150,12 @@ Thus the convergence to the equilibrium $c$ is exponential, uniformly on every c
 \end{enumerate}
 \end{mainthm}
 
-\begin{mainthm}[two solutions]\label{thm:F}
+Part~(a) and the first assertions of~(d) follow directly from known identities (Section~\ref{sec:lit}); the cone bounds in~(b) and the site bounds in~(c) are new as far as we can tell.
+
+\begin{mainthm}[two solutions, after Barbato--Flandoli--Morandin]\label{thm:F}
 Let $u,v$ be nonnegative solutions of~\eqref{eq:chain} on $[0,\infty)$ with bounded initial values and forcings $f,g$ (measurable, with values in $[0,1]$). Put $e=u-v$ and $\sigma=\frac12(u+v)$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For weights $\chi_k$ as in Theorem~\ref{thm:C}, for a.e.\ $t$,
+\item For weights $\chi_k$ as in Theorem~\ref{thm:C}, the function $\sum_k\chi_ke_k^2$ is locally Lipschitz and, for a.e.\ $t$,
 \[
 \frac12\frac{d}{dt}\sum_{k\ge0}\chi_ke_k^2=\chi_0(f-g)e_0+\sum_{k\ge0}\chi_k\bigl[(2\theta_k-1)\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr].
 \]
@@ -169,11 +167,25 @@ Hence, if $f=g$ a.e., the distance $\|u(t)-v(t)\|_*$ is nonincreasing in $t$, wh
 \end{enumerate}
 \end{mainthm}
 
+Without the forcing term, the identity in~(b) is due to Barbato, Flandoli and Morandin: it appears in the proof of~\cite[Theorem~2.1]{BFM10}, for coefficients $0\le k_n\le C2^n$ (in particular constant ones) and unforced solutions of finite energy, where it gives uniqueness. The forcing term and the general weights in~(a) are routine additions.
+
+\subsection{Relation to the literature}\label{sec:lit}
+
+Several ingredients of this paper are known or partially known.
+
+\emph{Global theory.} Positivity (Lemma~\ref{lem:pos}) is the standard variation-of-constants argument; cf.~\cite[Lemma~2.2]{BFM10} and~\cite[Proposition~2.2]{KZ}. The local theory (Proposition~\ref{prop:local}) is the Picard--Lindel\"of argument in~$\ell^\infty$. For constant coefficients, global existence and uniqueness were known for unforced data of finite energy with nonnegative entries~\cite[Corollary~2.4]{BFM10}. For bounded data of infinite energy and a forcing, Theorem~\ref{thm:A}(i) is new as far as we can tell; its proof of global existence rests on Theorem~\ref{thm:B}(i).
+
+\emph{Identities.} Theorem~\ref{thm:F}(b) is due to Barbato, Flandoli and Morandin, as explained after its statement, and the same functional is used in~\cite{BM,BMR}. Theorem~\ref{thm:C} is partially known. For $\theta_k\equiv\frac12$ it is Theorem~\ref{thm:F}(b) applied to $u$ and the constant solution $v\equiv c$ with forcing $g\equiv c^2$. The case $\theta_k\equiv1$, which enters through the limit $K\to\infty$ in the proof of Theorem~\ref{thm:E}(d), is the constant-coefficient form of the relative-energy estimate of Cheskidov, Friedlander and Pavlovi\'c~\cite{CFP2}, which is stated there as an inequality, for $\lambda>1$ and data in~$\ell^2$. As far as we can tell, the identity for general weights with ratios in $[\frac12,1]$, together with the decomposition~\eqref{eq:q}, is new.
+
+\emph{Consequences.} The exponential decay in Theorem~\ref{thm:E}(a) follows directly from the identity of~\cite{BFM10}. For $\lambda>1$, exponential convergence to the fixed point is proved in~\cite{CFP2}, and the first assertions of Theorem~\ref{thm:E}(d) are the constant-coefficient form of the $\ell^2$ estimate there. Proposition~\ref{prop:noorder} is an instance of the classical sign condition of Kamke for order-preserving systems~\cite{Smi}.
+
+\emph{New results.} As far as we can tell, the following are new: Theorem~\ref{thm:B}; Theorem~\ref{thm:D} and its localized form, Proposition~\ref{prop:wake}; the cone bounds and the site bounds in Theorem~\ref{thm:E}(b)(c); the variants of the identity of~\cite{BFM10} in Propositions~\ref{prop:nodrop} and~\ref{prop:derivative}; Lemma~\ref{lem:dam} and Proposition~\ref{prop:records}; Proposition~\ref{prop:MLT}; and the observations on fronts at $\lambda=1$ in Section~\ref{sec:numerics}. In particular, we did not find in the literature any bound for the constant-coefficient chain with general data in $[0,1]$ that is uniform in time at a fixed site.
+
 \subsection{Discussion and organization}
 
 Theorems~\ref{thm:B} and~\ref{thm:D} bound the solution in complementary ways: Theorem~\ref{thm:B} is uniform in the site and grows like $\sqrt t$, while Theorem~\ref{thm:D} is uniform in time and grows like $\sqrt k$. Together with Theorem~\ref{thm:E}(b) they say where a counterexample to the uniform bound would have to live. For data in $[0,1]$, a value $U$ can occur only at a site $j\ge(U-1)^2/1.44-5$ (Theorem~\ref{thm:D}(c)) and only at a time $t\ge(U^2-\frac32U)/c_*$ (Theorem~\ref{thm:B}); with constant forcing $f\equiv c^2$, a value $U>1+\sqrt2$ can occur only at a site $j>ct/\ln2$ (Theorem~\ref{thm:E}(b)). Section~\ref{sec:missing} explains why the methods of this paper stop short of a uniform bound and isolates the smallest missing statement: a uniform bound $\Psi(t)\le K_\Psi$ would give $\sup_{j,t}u_j(t)\le\frac34+\sqrt{\frac9{16}+K_\Psi}$. Numerically (Section~\ref{sec:numerics}) the supremum over all data and forcings appears to be about $1.4461$, attained near the forced end at an early time, so the constant $100$ in Nazarov's question is very generous.
 
-Section~\ref{sec:prelim} contains the local theory and two elementary identities. Section~\ref{sec:growth} proves Theorems~\ref{thm:A} and~\ref{thm:B}, Section~\ref{sec:entropy} proves Theorem~\ref{thm:C}, and Section~\ref{sec:consequences} proves Theorems~\ref{thm:D}, \ref{thm:E} and~\ref{thm:F}. \iffurther Section~\ref{sec:further} collects further structural facts (a localized form of Theorem~\ref{thm:D}, two further contraction properties, a dam-regress lemma and a lemma on records, the absence of an orthant comparison principle, and a reformulation of the problem); they are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. \fi Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:missing} discusses what is missing.
+Section~\ref{sec:prelim} contains the local theory and two elementary identities. Section~\ref{sec:growth} proves Theorems~\ref{thm:A} and~\ref{thm:B}, Section~\ref{sec:entropy} proves Theorem~\ref{thm:C}, and Section~\ref{sec:consequences} proves Theorems~\ref{thm:D}, \ref{thm:E} and~\ref{thm:F}. Section~\ref{sec:further} collects further structural facts (a localized form of Theorem~\ref{thm:D}, two further contraction properties, a dam-regress lemma and a lemma on records, the absence of an orthant comparison principle, and a reformulation of the problem); they are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:missing} discusses what is missing.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -224,6 +236,8 @@ Let $u$ be a solution on $[0,T)$ with $u_j(0)\ge0$ for all $j$. Then $u_j(t)\ge 
 \begin{proof}
 Fix $j\ge0$ and let $E(t)=\exp\int_0^tu_{j+1}$; it is $C^1$ and positive, because $u_{j+1}$ is continuous. On every compact subinterval the product $Eu_j$ is absolutely continuous, and $(Eu_j)'=E\,(u_j'+u_{j+1}u_j)=E\,u_{j-1}^2\ge0$ a.e. (for $j=0$, $u_{-1}^2=f\ge0$). Hence $E(t)u_j(t)\ge u_j(0)$. No sign of $u_{j+1}$ is used.
 \end{proof}
+
+This is the standard argument; cf.~\cite[Lemma~2.2]{BFM10} and~\cite[Proposition~2.2]{KZ}.
 
 \begin{proposition}[maximal solution]\label{prop:max}
 For every bounded real sequence $a$ there are $T^*\in(0,\infty]$ and a solution $u$ on $[0,T^*)$ with $u(0)=a$ such that every solution with the same initial values on some $[0,T)$ has $T\le T^*$ and coincides with $u$ on $[0,T)$. If $T^*<\infty$, then $\sup_{0\le t<T^*}\|u(t)\|=\infty$.
@@ -516,6 +530,8 @@ For $\chi_k=2^{-k}$ (all $\theta_k=\frac12$), $q_{1/2}(x,y)=\frac c2(y-c)^2+y(x-
 $\sum_k2^{-k}q_{1/2}(u_k,u_{k+1})=\sum_{k\ge1}2^{-k}c\,a_k^2+\sum_{k\ge0}2^{-k}u_{k+1}a_k^2$; together with the term $-ca_0^2$ from the boundary this gives $-\sum_k2^{-k}(c+u_{k+1})a_k^2$. All series converge absolutely.
 \end{proof}
 
+Identity~\eqref{eq:half} is the case $v\equiv c$ of the identity of Barbato, Flandoli and Morandin, Theorem~\ref{thm:F}(b); see Section~\ref{sec:lit}.
+
 \begin{remark}[ratios below $\frac12$]\label{rem:tips}
 Identity~\eqref{eq:C} holds for every non-increasing summable weight, but for $\theta<\frac12$ the first term of $q_\theta$ is negative. For instance $q_\theta(x,0)<0$ if and only if $x^2>c^2(1-\theta)/(1-2\theta)$: the production can be positive at a \emph{front tip}, where $u_{k+1}\approx0$ next to a large $u_k$.
 \end{remark}
@@ -570,21 +586,20 @@ Multiply by $\chi_ke_k$, sum over $k\le N$, and shift the index in the first ter
 \[
 \frac12\frac{d}{dt}\sum_{k=0}^N\chi_ke_k^2=\chi_0(f-g)e_0+\sum_{k=0}^{N-1}\chi_k\bigl[(2\theta_k-1)\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr]-\chi_N\bigl(\sigma_{N+1}e_N^2+\sigma_Ne_Ne_{N+1}\bigr).
 \]
-On $[0,T]$ all $|\sigma_k|,|e_k|\le M$, so the remainder is at most $2M^3\chi_N$ in absolute value and the series converge absolutely and uniformly. Passing to the limit in the integrated form exactly as in Step~4 of the proof of Theorem~\ref{thm:C-full} gives~(a).
+On $[0,T]$ all $|\sigma_k|,|e_k|\le M$, so the remainder is at most $2M^3\chi_N$ in absolute value and the series converge absolutely and uniformly. Passing to the limit in the integrated form exactly as in Step~4 of the proof of Theorem~\ref{thm:C-full} gives~(a); since the integrand of the integrated form is bounded on $[0,T]$, the sum $\sum_k\chi_ke_k^2$ is Lipschitz there.
 
 For~(b) take $\chi_k=2^{-k}$: the cross terms vanish because $2\theta_k-1=0$, and multiplying by $2$ (with $2\sigma_{k+1}=u_{k+1}+v_{k+1}$) gives the identity. If $f=g$ a.e., the right side is $\le0$ a.e., and $E=\|e\|_*^2$ is locally Lipschitz, hence nonincreasing. In general $E'\le2|f-g|\,|e_0|\le2|f-g|\sqrt E$ a.e., because $e_0^2\le E$. For $\eps>0$ the function $\sqrt{E+\eps}$ is locally Lipschitz, and $\frac{d}{dt}\sqrt{E+\eps}=E'/(2\sqrt{E+\eps})\le|f-g|$ a.e. Integrating and letting $\eps\to0$ gives $\|e(t)\|_*\le\|e(0)\|_*+\int_0^t|f-g|$. \qed
 
 Taking $v\equiv c$ and $g\equiv c^2$ in~(b) recovers~\eqref{eq:half}.
 
-\iffurther
 \section{Further structural facts}\label{sec:further}
 
-The results of this section have complete proofs, but they are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. As before, $f$ is measurable with values in $[0,1]$ and, unless stated otherwise, $0\le u_j(0)\le1$.
+The results of this section are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. As before, $f$ is measurable with values in $[0,1]$ and, unless stated otherwise, $0\le u_j(0)\le1$.
 
 \subsection{A localized form of Theorem~\ref{thm:D}}
 
 \begin{proposition}[wake lemma]\label{prop:wake}
-Let $p\ge1$, $Q\ge1$, $T>0$, and suppose $u_{p-1}(s)\le Q$ for all $s\in[0,T]$. Then for all $t\in[0,T]$ and $k\ge0$,
+Let $p\ge1$, $Q\ge1$, $T>0$, and suppose $u_{p-1}(s)\le Q$ for all $s\in[0,T]$. Then for all $t\in[0,T]$ and all integers $k\ge0$,
 \[
 u_{p+k}(t)\le Q\bigl(1+1.2\sqrt{k+5}\bigr),
 \]
@@ -606,28 +621,42 @@ Let $u,v$ be nonnegative solutions with the same forcing and bounded initial val
 \end{proposition}
 
 \begin{proof}
-Let $\chi=\chi^{(K)}$ be the flat-then-halving weight from the proof of Theorem~\ref{thm:E}(c), so $\theta_k=1$ for $k<K$ and $\theta_k=\frac12$ for $k\ge K$. By Theorem~\ref{thm:F}(a) with $f=g$,
+Fix $K\ge1$ and let $\chi=\chi^{(K)}$, $\chi_k=\min\{1,2^{K-k}\}$, be the flat-then-halving weight from the proof of Theorem~\ref{thm:E}(c); thus $\theta_k=1$ for $k<K$, $\theta_k=\frac12$ for $k\ge K$, and $\chi_K=1$. Write $W_K(t)=\sum_k\chi_ke_k(t)^2$. In Theorem~\ref{thm:F}(a) with $f=g$ the cross term at site $k$ carries the factor $2\theta_k-1$, which is $1$ for $k<K$ and $0$ for $k\ge K$. Hence, for a.e.\ $t$,
 \[
-\frac12\frac{d}{dt}\sum_k\chi_ke_k^2=\sum_{k<K}\bigl(\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr)-\sum_{k\ge K}\chi_k\sigma_{k+1}e_k^2 .
+\frac12W_K'=\sum_{k<K}\bigl(\sigma_ke_ke_{k+1}-\sigma_{k+1}e_k^2\bigr)-\sigma_{K+1}e_K^2-\sum_{k>K}\chi_k\sigma_{k+1}e_k^2 .
 \]
-Using $\sigma_ke_ke_{k+1}\le\frac12\sigma_k(e_k^2+e_{k+1}^2)$, the right side is at most $\sum_{k\le K}\gamma_ke_k^2$ with $\gamma_0=\frac12\sigma_0-\sigma_1$, $\gamma_k=\frac12(\sigma_k+\sigma_{k-1})-\sigma_{k+1}$ for $1\le k<K$, and $\gamma_K=\frac12\sigma_{K-1}-\sigma_{K+1}\le\frac12(\sigma_K+\sigma_{K-1})-\sigma_{K+1}$; all of these are $\le0$ by hypothesis. So $W_{\chi^{(K)}}$ is nonincreasing. Since $\chi^{(K)}_k=\min\{1,2^{K-k}\}$ increases to $1$ as $K\to\infty$, monotone convergence gives, for $s\le t$, $\|e(t)\|_{\ell^2}^2=\lim_KW_{\chi^{(K)}}(t)\le\lim_KW_{\chi^{(K)}}(s)=\|e(s)\|_{\ell^2}^2$.
+The last sum is nonnegative, and we drop it. For $k<K$ we use $\sigma_ke_ke_{k+1}\le\frac12\sigma_ke_k^2+\frac12\sigma_ke_{k+1}^2$ (recall $\sigma\ge0$) and collect the coefficient of each $e_k^2$ with $k\le K$: the site $k$ receives $\frac12\sigma_k$ from the cross term $\sigma_ke_ke_{k+1}$ if $k<K$, and $\frac12\sigma_{k-1}$ from the cross term $\sigma_{k-1}e_{k-1}e_k$ if $k\ge1$. This gives $\frac12W_K'\le\sum_{k\le K}\gamma_ke_k^2$ with
+\[
+\gamma_0=\tfrac12\sigma_0-\sigma_1,\qquad\gamma_k=\tfrac12(\sigma_k+\sigma_{k-1})-\sigma_{k+1}\quad(1\le k<K),\qquad\gamma_K=\tfrac12\sigma_{K-1}-\sigma_{K+1}
+\]
+(for $K=1$ the middle group is empty). The last coefficient is the boundary term of the truncated weight: at the site $K$ only the cross term from the left contributes, since the cross term $\sigma_Ke_Ke_{K+1}$ has the factor $2\theta_K-1=0$. It is absorbed because the hypothesis gives $\sigma_{K+1}\ge\frac12(\sigma_K+\sigma_{K-1})\ge\frac12\sigma_{K-1}$, so $\gamma_K\le0$. The hypothesis also gives $\gamma_k\le0$ for $k<K$. Hence $W_K'\le0$ a.e., and since $W_K$ is locally Lipschitz (Theorem~\ref{thm:F}(a)), $W_K$ is nonincreasing on $[0,\infty)$.
+
+Now let $0\le s\le t$. Since $\chi_k\le1$, $W_K(t)\le W_K(s)\le\|e(s)\|_{\ell^2}^2$ for every $K\ge1$. As $K\to\infty$, $\chi^{(K)}_k=\min\{1,2^{K-k}\}$ increases to $1$ for every $k$, so by monotone convergence $\|e(t)\|_{\ell^2}^2=\lim_KW_K(t)\le\|e(s)\|_{\ell^2}^2$. With $s=0$ this shows $\|e(t)\|_{\ell^2}\le\|e(0)\|_{\ell^2}<\infty$ for all $t$, and the inequality for general $s\le t$ is the claimed monotonicity.
 \end{proof}
 
 The hypothesis is dynamic and fails at fronts, where $\sigma$ drops.
 
 \begin{proposition}[a second Lyapunov functional for constant forcing]\label{prop:derivative}
-Let $f\equiv c^2$ with $c\in[0,1]$, and let $u$ be a nonnegative solution with bounded initial values. Then $t\mapsto\sum_k2^{-k}u_k'(t)^2$ is nonincreasing, and $|u_k'(t)|\le2^{(k+1)/2}\sup_j|u_j'(0)|$ for all $k$ and $t$.
+Let $f\equiv c^2$ with $c\in[0,1]$, and let $u$ be a nonnegative solution with bounded initial values. Then $Z(t)=\sum_k2^{-k}u_k'(t)^2$ is nonincreasing in $t$, and $|u_k'(t)|\le2^{(k+1)/2}\sup_j|u_j'(0)|$ for all $k$ and $t$.
 \end{proposition}
 
 \begin{proof}
-For constant $f$ every $u_k$ is $C^1$ on $[0,\infty)$. For $h>0$, $v(t)=u(t+h)$ is a nonnegative solution with the same forcing, so by Theorem~\ref{thm:F}(b), $E_h(t)=\sum_k2^{-k}\bigl((u_k(t+h)-u_k(t))/h\bigr)^2$ is nonincreasing in $t$. Fix $s<t$. For $h\le1$ the difference quotients at times $s$ and $t$ are bounded by $\max\{1,M^2\}$, where $M$ bounds $u$ on $[0,t+1]$, by~\eqref{eq:lip}; and they converge to $u_k'(s)$, $u_k'(t)$ as $h\downarrow0$. By dominated convergence, $E_h(s)\to\sum_k2^{-k}u_k'(s)^2$ and similarly at $t$, so $\sum_k2^{-k}u_k'(t)^2\le\sum_k2^{-k}u_k'(s)^2$. Finally $2^{-k}u_k'(t)^2\le\sum_j2^{-j}u_j'(0)^2\le2\sup_ju_j'(0)^2$.
+\emph{Regularity.} For constant $f=c^2$ the right-hand sides $u_{k-1}^2-u_ku_{k+1}$ (with $u_{-1}^2=c^2$) are continuous, so every $u_k$ is $C^1$ on $[0,\infty)$ and the equations hold at every $t$. Hence each $z_k:=u_k'=u_{k-1}^2-u_ku_{k+1}$ is a polynomial in $C^1$ functions, so $z_k$ is $C^1$, and for every $t\ge0$
+\[
+z_k'=2u_{k-1}z_{k-1}-u_{k+1}z_k-u_kz_{k+1}\qquad(k\ge0),
+\]
+where the first term is absent for $k=0$, because $(c^2)'=0$.
+
+\emph{Termwise differentiation.} Fix $T>0$ and $M\ge1$ with $0\le u_k\le M$ on $[0,T]$ for all $k$. By~\eqref{eq:lip}, $|z_k|\le M^2$, and then $|z_k'|\le2M\cdot M^2+M\cdot M^2+M\cdot M^2=4M^3$ on $[0,T]$. The series $Z=\sum_k2^{-k}z_k^2$ has $C^1$ terms bounded by $2^{-k}M^4$, and the series of their derivatives, $\sum_k2^{-k}\,2z_kz_k'$, has terms bounded by $2^{-k}\,8M^5$. Both converge uniformly on $[0,T]$, so by the theorem on termwise differentiation of series of $C^1$ functions, $Z$ is $C^1$ on $[0,T]$ and $Z'=2\sum_k2^{-k}z_kz_k'$ there.
+
+\emph{The identity.} Inserting the equation for $z_k'$ gives three absolutely convergent series. Shifting the index in the first one,
+\[
+\sum_{k\ge1}2^{-k}\,2z_k\cdot2u_{k-1}z_{k-1}=2\sum_{k\ge0}2^{-k}u_kz_kz_{k+1},
+\]
+which cancels the third one, $-2\sum_{k\ge0}2^{-k}u_kz_kz_{k+1}$. Hence $Z'(t)=-2\sum_k2^{-k}u_{k+1}(t)\,u_k'(t)^2\le0$ for all $t\in[0,T]$, and $T$ is arbitrary. Finally $2^{-k}u_k'(t)^2\le Z(t)\le Z(0)\le2\sup_ju_j'(0)^2$.
 \end{proof}
 
-One can also differentiate directly. For constant $f$ each $u_k'=u_{k-1}^2-u_ku_{k+1}$ is a polynomial in $C^1$ functions, hence $C^1$, and if $0\le u\le M$ on $[0,T]$ with $M\ge1$, then $|u_k''|=|2u_{k-1}u_{k-1}'-u_k'u_{k+1}-u_ku_{k+1}'|\le4M^3$ there (for $k=0$ the first term is absent). The partial sums satisfy
-\[
-\frac{d}{dt}\sum_{k\le N}2^{-k}(u_k')^2=-2\sum_{k\le N}2^{-k}u_{k+1}(u_k')^2-2^{1-N}u_Nu_N'u_{N+1}' ,
-\]
-the series $\sum_k2^{-k}(u_k')^2$ and $\sum_k2^{-k}\,2u_k'u_k''$ converge uniformly on $[0,T]$ (their terms are at most $2^{-k}M^4$ and $2^{-k}\,8M^5$), and termwise differentiation gives $\frac{d}{dt}\sum_k2^{-k}(u_k')^2=-2\sum_k2^{-k}u_{k+1}(u_k')^2\le0$.
+The monotonicity of $Z$ also follows from Theorem~\ref{thm:F}(b), that is, from the identity of Barbato, Flandoli and Morandin. For $h>0$, $v(t)=u(t+h)$ is a nonnegative solution with the same forcing, so $\sum_k2^{-k}\bigl((u_k(t+h)-u_k(t))/h\bigr)^2$ is nonincreasing in $t$. On bounded time intervals the difference quotients are bounded uniformly in $k$ and $h\le1$, by~\eqref{eq:lip}, so dominated convergence as $h\downarrow0$ gives the claim.
 
 \subsection{Dam regress and records}
 
@@ -657,18 +686,28 @@ Steps (1)--(3) above with $\int u_{m-1}^2=\mathcal A\tau$ in place of $W^2\tau$ 
 \subsection{No orthant comparison principle}
 
 \begin{proposition}\label{prop:noorder}
-Let $\eps_j\in\{-1,1\}$ for $j\ge0$, and write $u\preceq\tilde u$ if $\eps_j(\tilde u_j-u_j)\ge0$ for all $j$. The flow of~\eqref{eq:chain} does not preserve $\preceq$: there are data $u(0)\preceq\tilde u(0)$ in $[0,1]^{\mathbb N}$ such that $u(t)\not\preceq\tilde u(t)$ for all small $t>0$. The same holds for orders defined through coordinates $w_j=\varphi_j(u_j)$ with strictly monotone $\varphi_j$.
+Let $\eps_j\in\{-1,1\}$ for $j\ge0$, and write $u\preceq\tilde u$ if $\eps_j(\tilde u_j-u_j)\ge0$ for all $j$. For every forcing $f$, common to both solutions, there are data $u(0)\preceq\tilde u(0)$ with entries in $\{0,1\}$ such that $u(t)\not\preceq\tilde u(t)$ for all sufficiently small $t>0$. The same holds for the order defined by $\eps_j\bigl(\varphi_j(\tilde u_j)-\varphi_j(u_j)\bigr)\ge0$ for all $j$, for any strictly monotone functions $\varphi_j$ on $[0,\infty)$; no regularity of the $\varphi_j$ is assumed.
 \end{proposition}
 
 \begin{proof}
-An order in the coordinates $w_j=\varphi_j(u_j)$ is an orthant order in $u$ with the signs $\eps_j$ replaced by $-\eps_j$ where $\varphi_j$ is decreasing, so it suffices to treat orthant orders in $u$. Suppose the flow preserves $\preceq$. Let $u(0)\equiv\frac12$, fix $j\ge1$ and $\delta\in(0,\frac12]$, and let $\tilde u(0)=u(0)+\eps_j\delta\,\mathbf e_j$, where $\mathbf e_j$ is the $j$-th unit vector; then $u(0)\preceq\tilde u(0)$ and $\tilde u(0)\in[0,1]^{\mathbb N}$. The difference $e=\tilde u-u$ has $C^1$ components $e_{j-1}$ and $e_{j+1}$ (for $e_0$ the forcing cancels), $e_{j\pm1}(0)=0$, and
+Let $s_j=1$ if $\varphi_j$ is increasing and $s_j=-1$ if it is decreasing. For $a,b\ge0$ strict monotonicity gives $\operatorname{sgn}\bigl(\varphi_j(a)-\varphi_j(b)\bigr)=s_j\operatorname{sgn}(a-b)$, so the order defined through the $\varphi_j$ is the orthant order with the signs $\eps_js_j$. It therefore suffices to treat orthant orders.
+
+Let $u$ and $\tilde u$ be the solutions with the data below and the forcing $f$; they exist, are unique and are nonnegative by Theorem~\ref{thm:A}. Every $u_j$ with $j\ge1$ is $C^1$. The difference $\tilde u_0-u_0$ is absolutely continuous with derivative $u_0u_1-\tilde u_0\tilde u_1$ a.e., because the forcing cancels; since this function is continuous, $\tilde u_0-u_0$ is $C^1$ on $[0,\infty)$ and the formula holds everywhere.
+
+\emph{Case $\eps_1=\eps_0$.} Take $u_0(0)=\tilde u_0(0)=1$ and $\tilde u_1(0)-u_1(0)=\eps_1$, that is, $(u_1(0),\tilde u_1(0))=(0,1)$ if $\eps_1=1$ and $(1,0)$ if $\eps_1=-1$; all other entries are $0$. Then $u(0)\preceq\tilde u(0)$. The function $h=\eps_0(\tilde u_0-u_0)$ satisfies $h(0)=0$ and
 \[
-e_{j+1}'(0)=\tilde u_j(0)^2-u_j(0)^2=\eps_j\delta(1+\eps_j\delta),\qquad e_{j-1}'(0)=-u_{j-1}(0)\bigl(\tilde u_j(0)-u_j(0)\bigr)=-\tfrac12\eps_j\delta .
+h'(0)=\eps_0\bigl(u_0(0)u_1(0)-\tilde u_0(0)\tilde u_1(0)\bigr)=-\eps_0\eps_1=-1,
 \]
-Since $1+\eps_j\delta>0$, for small $t>0$ the sign of $e_{j+1}(t)$ is $\eps_j$ and the sign of $e_{j-1}(t)$ is $-\eps_j$. Preservation of the order forces $\eps_{j+1}e_{j+1}(t)\ge0$ and $\eps_{j-1}e_{j-1}(t)\ge0$, that is, $\eps_{j+1}=\eps_j$ and $\eps_{j-1}=-\eps_j$. With $j=1$ this gives $\eps_2=\eps_1$, and with $j=2$ it gives $\eps_1=-\eps_2$, a contradiction.
+so $h(t)<0$ for all small $t>0$, and the order fails at site~$0$.
+
+\emph{Case $\eps_1=-\eps_0$.} Take $\tilde u_0(0)-u_0(0)=\eps_0$, that is, $(u_0(0),\tilde u_0(0))=(0,1)$ if $\eps_0=1$ and $(1,0)$ if $\eps_0=-1$; all other entries are $0$. Then $u(0)\preceq\tilde u(0)$. The function $h=\eps_1(\tilde u_1-u_1)$ satisfies $h(0)=0$ and, since $u_1,u_2,\tilde u_1,\tilde u_2$ vanish at $t=0$,
+\[
+h'(0)=\eps_1\bigl(\tilde u_0(0)^2-u_0(0)^2\bigr)=\eps_1\eps_0=-1,
+\]
+so the order fails at site~$1$ for all small $t>0$.
 \end{proof}
 
-So comparison arguments of Kamke--M\"uller type are not available in any orthant order, even after monotone changes of the coordinates; the reason is the negative feedback loop $\partial u_{j+1}'/\partial u_j=2u_j>0$, $\partial u_j'/\partial u_{j+1}=-u_j<0$.
+Proposition~\ref{prop:noorder} is an instance of the classical sign condition of Kamke: a finite-dimensional $C^1$ system $x'=F(x)$ on an open convex set preserves the orthant order with signs $\eps$ if and only if $\eps_i\eps_j\,\partial F_i/\partial x_j\ge0$ for all $i\ne j$ (see~\cite{Smi}). For the chain, $\partial u_{j+1}'/\partial u_j=2u_j>0$ requires $\eps_j\eps_{j+1}=1$, while $\partial u_j'/\partial u_{j+1}=-u_j<0$ requires $\eps_j\eps_{j+1}=-1$; the two requirements are incompatible wherever $u_j>0$. So comparison arguments of Kamke--M\"uller type are not available in any orthant order, even after monotone changes of the coordinates.
 
 \subsection{A reformulation}
 
@@ -681,7 +720,6 @@ Let $t\ge1$. Since $\int_{t-1}^tu_j^2\le C$, there is $s\in[t-1,t]$ with $u_j(s)
 \end{proof}
 
 Conversely, a uniform bound $u\le K$ gives $\int_s^{s+1}u_j^2\le K^2$. So Nazarov's question is equivalent to a uniform bound on the local time averages $\int_s^{s+1}u_j^2$.
-\fi
 
 \section{Numerical evidence}\label{sec:numerics}
 
@@ -697,7 +735,24 @@ Simulations integrate a truncated chain $u_0,\dots,u_N$ with a closure for the m
 
 \subsection{Fronts and the largest value found}
 
-For $f\equiv1$ and zero data the solution develops a front moving with speed $2$ (measured $1.99999998$), behind which the chain relaxes to $1$. The front is a travelling wave $u_j(t)\approx\phi(j-2t)$, and every site far from the boundary reaches the same peak value $1.4006910$ $(\dagger)$. Behind the front the relaxation is fast: $|u_j(t)-1|\approx1.5\cdot10^{-11}$ at $j=1.6t$, $t=120$.
+For $f\equiv1$ and zero data the solution develops a front moving with speed $2$ (measured $1.99999998$), behind which the chain relaxes to $1$. The front is a travelling wave $u_j(t)\approx\phi(j-2t)$, and every site far from the boundary reaches the same peak value $1.4006910$ $(\dagger)$. Behind the front the relaxation is fast: $|u_j(t)-1|\approx1.5\cdot10^{-11}$ at $j=1.6t$, $t=120$. The speed $2$ is the one given by the Rankine--Hugoniot relation for the energy density $u_j^2$ and the energy flux $2u_{j-1}^2u_j$ of~\eqref{eq:W1}, between the states $1$ and $0$; for $f\equiv c^2$ the same relation gives the speed $2c$. Travelling waves in the shell index are known for $\lambda>1$, where self-similar pulses of shell models become travelling waves after a logarithmic renormalization of time~\cite{DG,Mai}, and lattice shocks and rarefaction waves occur for the discrete conservation law $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$~\cite{SCOHKH}. As far as we can tell, the fronts of the one-sided chain at $\lambda=1$, and their overshoot above the level of the data, have not been described before.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Quantity & Value & \\
+\midrule
+peak of the steady front ($f\equiv1$, zero data) & $1.4006910$ & $(\dagger)$\\
+largest value found (record data, $f\equiv1$) & $1.4461429$ & $(\dagger)$\\
+best binary data on $20$ sites (all $2^{20}$ patterns) & $1.444765$ & \\
+random data, $3000$ sites, $T\le400$ & $\le1.4023$ & \\
+$\sup_t\Psi(t)$ & $\approx0.616$ & \\
+production at maximal windows & $\ge1.0986$ (about $1.106$) & \\
+\bottomrule
+\end{tabular}
+\caption{Main numerical values. Values marked $(\dagger)$ are reproduced by the accompanying script.}
+\end{table}
 
 The largest value we found is
 \[
@@ -723,23 +778,6 @@ By time translation, Theorems~\ref{thm:B1} and~\ref{thm:B2} applied from every s
 \item The ratio of $\max_tu_k(t)$ to the bound $1+1.2\sqrt{k+5}$ of Theorem~\ref{thm:D}(c) is at most $0.37$ over $k<120$ for the record data and for zero data with $f\equiv1$ $(\dagger)$.
 \end{itemize}
 
-\begin{table}[h]
-\centering
-\begin{tabular}{lll}
-\toprule
-Quantity & Value & \\
-\midrule
-peak of the steady front ($f\equiv1$, zero data) & $1.4006910$ & $(\dagger)$\\
-largest value found (record data, $f\equiv1$) & $1.4461429$ & $(\dagger)$\\
-best binary data on $20$ sites (all $2^{20}$ patterns) & $1.444765$ & \\
-random data, $3000$ sites, $T\le400$ & $\le1.4023$ & \\
-$\sup_t\Psi(t)$ & $\approx0.616$ & \\
-production at maximal windows & $\ge1.0986$ (about $1.106$) & \\
-\bottomrule
-\end{tabular}
-\caption{Main numerical values. Values marked $(\dagger)$ are reproduced by the accompanying script.}
-\end{table}
-
 \section{What is missing}\label{sec:missing}
 
 \subsection{The smallest missing lemma}
@@ -750,7 +788,7 @@ Theorem~\ref{thm:B2} bounds the \emph{production} of $\Psi$ at near-maximal wind
 \noindent\textbf{ML-$\Psi$.} \emph{There is an absolute constant $K_\Psi$ such that $\Psi(t)\le K_\Psi$ for all $t\ge0$, all measurable $f$ with values in $[0,1]$, and all data in $[0,1]$.}
 \medskip
 
-By Step~4 of the proof of Theorem~\ref{thm:B2}, ML-$\Psi$ implies $\sup_{j,t}u_j(t)\le\frac34+\sqrt{\frac9{16}+K_\Psi}$, which answers Nazarov's question. Numerically $K_\Psi\approx0.616$, which would give the constant $1.84$. ML-$\Psi$ also implies the bounded-excess statement $\sup_t\cS(t)\le2K_\Psi+\frac34+\sqrt{\frac9{16}+K_\Psi}$, by the last line of the same proof; conversely, a uniform bound $\cS\le K$ gives $\sup u\le\sqrt{1+K}$ (numerically $\sup\cS\approx1.485$). \iffurther By Proposition~\ref{prop:MLT}, the question is also equivalent to a uniform bound on the local time averages $\int_s^{s+1}u_j^2$. \fi The extremal configurations for the production are transient. For instance, at the left extremum $x=1$, $A=2$, maximality forces $u_{i-2}\le1$, so $x'=u_{i-2}^2-xA\le1-2=-1$ and the configuration cannot persist. A proof of ML-$\Psi$ therefore has to average over time along the moving maximal window. An intermediate target is $\Psi(t)=o(t)$, which would give $\sup_ju_j(t)=o(\sqrt t)$.
+By Step~4 of the proof of Theorem~\ref{thm:B2}, ML-$\Psi$ implies $\sup_{j,t}u_j(t)\le\frac34+\sqrt{\frac9{16}+K_\Psi}$, which answers Nazarov's question. Numerically $K_\Psi\approx0.616$, which would give the constant $1.84$. ML-$\Psi$ also implies the bounded-excess statement $\sup_t\cS(t)\le2K_\Psi+\frac34+\sqrt{\frac9{16}+K_\Psi}$, by the last line of the same proof; conversely, a uniform bound $\cS\le K$ gives $\sup u\le\sqrt{1+K}$ (numerically $\sup\cS\approx1.485$). By Proposition~\ref{prop:MLT}, the question is also equivalent to a uniform bound on the local time averages $\int_s^{s+1}u_j^2$. The extremal configurations for the production are transient. For instance, at the left extremum $x=1$, $A=2$, maximality forces $u_{i-2}\le1$, so $x'=u_{i-2}^2-xA\le1-2=-1$ and the configuration cannot persist. A proof of ML-$\Psi$ therefore has to average over time along the moving maximal window. An intermediate target is $\Psi(t)=o(t)$, which would give $\sup_ju_j(t)=o(\sqrt t)$.
 
 \subsection{Why the present methods stop (heuristic)}
 
@@ -770,7 +808,7 @@ For constant forcing, Theorem~\ref{thm:E}(b) controls the cone $j\le vt$, $v<c/\
 
 \subsection{The cleanest open case}
 
-The simplest instance of Nazarov's question that we cannot settle is $f\equiv1$ with zero data. Here we know that $u_j(t)\le1+\sqrt{j+2}$ for all $t$ (Theorem~\ref{thm:E}(c)), that $|u_j(t)-1|\le\sqrt2$ for $j\le t/\ln2$ and $u_j(t)\to1$ exponentially fast, uniformly on every cone $j\le vt$ with $v<1/\ln2$ (Theorem~\ref{thm:E}(b)), and that $\sup_ju_j(t)\le\frac34+\sqrt{\frac9{16}+c_*t}$ (Theorem~\ref{thm:B}). Numerically the solution is a front at $j\approx2t$ with peak $1.4007$ and a wake that relaxes very fast to $1$. What is missing is control of the region $j>t/\ln2$, which contains the front: in effect, the stability of the travelling wave behind its own front. A proof that $\sup_{j,t}u_j(t)<\infty$ in this case would already require an idea beyond the anchored identities of Theorem~\ref{thm:C} and the pointwise production bound of Theorem~\ref{thm:B}.
+The simplest instance of Nazarov's question that we cannot settle is $f\equiv1$ with zero data. Here we know that $u_j(t)\le1+\sqrt{j+2}$ for all $t$ (Theorem~\ref{thm:E}(c)), that $|u_j(t)-1|\le\sqrt2$ for $j\le t/\ln2$ and $u_j(t)\to1$ exponentially fast, uniformly on every cone $j\le vt$ with $v<1/\ln2$ (Theorem~\ref{thm:E}(b)), and that $\sup_ju_j(t)\le\frac34+\sqrt{\frac9{16}+c_*t}$ (Theorem~\ref{thm:B}). Numerically the solution is a front at $j\approx2t$ with peak $1.4007$ and a wake that relaxes very fast to $1$. What is missing is control of the region $j>t/\ln2$, which contains the front: in effect, the stability of the travelling wave behind its own front. As a heuristic only, the numerics support this stability: in all our runs the solution approaches the travelling front profile and relaxes to $1$ behind it. A proof that $\sup_{j,t}u_j(t)<\infty$ in this case would already require an idea beyond the anchored identities of Theorem~\ref{thm:C} and the pointwise production bound of Theorem~\ref{thm:B}.
 
 \section*{Acknowledgments}
 
@@ -778,10 +816,20 @@ This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{99}
 
+\bibitem{BFM10}
+D.~Barbato, F.~Flandoli, and F.~Morandin,
+\emph{A theorem of uniqueness for an inviscid dyadic model},
+C. R. Math. Acad. Sci. Paris \textbf{348} (2010), no.~9--10, 525--528.
+
 \bibitem{BFM}
 D.~Barbato, F.~Flandoli, and F.~Morandin,
 \emph{Energy dissipation and self-similar solutions for an unforced inviscid dyadic model},
 Trans. Amer. Math. Soc. \textbf{363} (2011), no.~4, 1925--1946.
+
+\bibitem{BM}
+D.~Barbato and F.~Morandin,
+\emph{Positive and non-positive solutions for an inviscid dyadic model: well-posedness and regularity},
+NoDEA Nonlinear Differential Equations Appl. \textbf{20} (2013), no.~3, 1105--1123.
 
 \bibitem{BMR}
 D.~Barbato, F.~Morandin, and M.~Romito,
@@ -823,6 +871,11 @@ V.~N. Desnyansky and E.~A. Novikov,
 \emph{Simulation of cascade processes in turbulent flows},
 J. Appl. Math. Mech. \textbf{38} (1974), no.~3, 468--475; translated from Prikl. Mat. Mekh. \textbf{38} (1974), 507--513.
 
+\bibitem{DG}
+T.~Dombre and J.-L. Gilson,
+\emph{Intermittency, chaos and singular fluctuations in the mixed Obukhov--Novikov shell model of turbulence},
+Phys. D \textbf{111} (1998), no.~1--4, 265--287.
+
 \bibitem{FP}
 S.~Friedlander and N.~Pavlovi\'c,
 \emph{Blowup in a three-dimensional vector model for the Euler equations},
@@ -843,18 +896,33 @@ A.~Kiselev and A.~Zlato\v{s},
 \emph{On discrete models of the Euler equation},
 Int. Math. Res. Not. \textbf{2005}, no.~38, 2315--2339.
 
+\bibitem{Mai}
+A.~A. Mailybaev,
+\emph{Renormalization and universality of blowup in hydrodynamic flows},
+Phys. Rev. E \textbf{85} (2012), no.~6, 066317.
+
 \bibitem{Naz}
 F.~Nazarov,
 \emph{Unsolved problems}, web page, Department of Mathematics, University of Wisconsin--Madison (undated), Problem~7 (``$L^\infty$-bound for an energy-preserving chain''); archived copy of 28 August 2008: \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
 
 \bibitem{NazK}
 F.~Nazarov,
-untitled note to N.~Katz on a dissipative dyadic model (TeX file \texttt{nets.tex}), web page, Department of Mathematics, University of Wisconsin--Madison; archived copy of 3 September 2006: \url{https://web.archive.org/web/20060903140804/http://www.math.wisc.edu/~nazarov/papers/nets.tex}.
+\emph{Global well-posedness of Katz--Pavlovich dyadic model}, unpublished note (AMS-TeX file \texttt{nets.tex}), listed on his web page, Department of Mathematics, University of Wisconsin--Madison; archived copy of 3 September 2006: \url{https://web.archive.org/web/20060903140804/http://www.math.wisc.edu/~nazarov/papers/nets.tex}.
 
 \bibitem{Ob}
 A.~M. Obukhov,
 \emph{Some general properties of equations describing the dynamics of the atmosphere},
 Izv. Akad. Nauk SSSR Fiz. Atmos. Okeana \textbf{7} (1971), no.~7, 695--704.
+
+\bibitem{Smi}
+H.~L. Smith,
+\emph{Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems},
+Math. Surveys Monogr., vol.~41, Amer. Math. Soc., Providence, RI, 1995.
+
+\bibitem{SCOHKH}
+P.~Sprenger, C.~Chong, E.~Okyere, M.~Herrmann, P.~G. Kevrekidis, and M.~A. Hoefer,
+\emph{Hydrodynamics of a discrete conservation law},
+Stud. Appl. Math. \textbf{153} (2024), no.~4, e12767.
 
 \bibitem{Tao}
 T.~Tao,
