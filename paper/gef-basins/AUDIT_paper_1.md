@@ -204,8 +204,9 @@ Other checks:
   - "[NSV07, Question 12.5]" for the skeleton question and the phrase "may have multiple edges and loops" from §12.4 are
     both correct.
 - **Credit:**
-  - (A3) is attributed to Abreu [Abr22, Thm 1], with the $\dd m/\pi$ normalisation, to HKR [§6.8] ("first intensity of
-    the local maxima … 1/3 … saddle points … 4/3", per unit $\pi$-area), and to DSZ for the elliptic model.
+  - (A3) is attributed to Abreu [Abr22, Thm 1], with the $\dd m/\pi$ normalisation, to HKR [§6.8] ("the first
+    intensity of the local maxima of A is 1/3 whereas that of the saddle points is 4/3", in units where the zeros have
+    intensity 1), and to DSZ for the elliptic model.
   - The footnote on Abreu's $\frac13|\Omega|$ is correct (checked against his text, eq. (2.11), $d\nu=dz/\pi$).
   - The heuristic is credited to NSV, [NS10, §2.2.3] and [Abr22, §3, Remark 6].
   - The tools are credited: HP05 Thm 13, LT09 Ex. 4.9, Mecke, Rice (AW09 Thms 6.2, 6.4), Kelley, Walsh/Mergelyan, the

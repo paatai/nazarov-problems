@@ -94,3 +94,4 @@
   writer (paper/cww-constant/, upper bound in a separable section) launched. Repository: target computation logs/outputs (*.log, *.out,
   171 files, 0.45 MB) un-ignored as verification evidence; the CWW certificate rf2f.npz is now tracked.
 - 2026-12-06 04:15 PT — chemotaxis paper: audit 2 PASS WITH MINOR REVISIONS (7 expository/numerics fixes; own solver matches the paper's peaks within 0.15%). Both audits minor; reviser launched (then confirmations).
+- 2026-12-06 04:16 PT — maximal-lower-bound paper written (12 pp., "Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions"); two independent paper audits launched.
