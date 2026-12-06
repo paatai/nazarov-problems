@@ -93,3 +93,5 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   Im∫e^{−2t}(P/f)′(γ)γ̇ dt/|F| cannot vanish for all polynomials P by Mergelyan on the arc); A2′ via spatial ergodic averages (a.s.
   empirical limits). Gaps: stable-manifold theorem with parameters (cited), measurability Lemma 3.9 only sketched. Both constructors
   independently found the same Melnikov/Mergelyan non-degeneracy mechanism (convergent evidence).
+- 2026-12-06 00:45 PT — Theorem A **[proved — verified]** (hostile VALID WITH FIXES applied + blind VALID). Theorem B pending (constructor B,
+  computation, killer still running).

@@ -60,3 +60,11 @@
 - Shayya's bound: C/log(N/π) (as quoted by Abi-Khuzam) vs C/log N in another openness file (N228 uses the quoted form).
 - N235: nets.tex assumes a close to A, "Selected papers" page says a > A^{2/3}; both quoted.
 - N230 cites the Q&A thread by title/number only.
+
+## b5 (convex)
+- Summary table at top of catalog/openness/D_convex.md marks P001-Q1, P055-Q1 SOLVED (stale; yaml/blocks say UNCLEAR).
+- Openness-file errors: Reuter is Chase (not J.); arXiv:2605.09334 is the non-symmetric 3D Mahler case; Werner–Ye need no smoothness;
+  "2611.01240" is not an arXiv id (it is an id on an AI-preprint server).
+- Unverified/omitted: Weil's classification (N108); Hales 2011 journal ref and Fejes Tóth 1950 (N101); two Barker–Larman special cases (N116).
+- Planar BP Problem 8: ANRY cite Petty 1955, Zawalski calls the proof unpublished. Eggleston 0.2140d vs root 0.2139d (N121).
+  KPZ bound c·min{log n, k log k} vanishes at k = 1 as printed (N118).

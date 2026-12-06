@@ -786,3 +786,38 @@ Lemma 6.3 and Prop. 4.1(iii). So $\mathbb E^0_{\max}[\deg]=2\lambda_S/\lambda_M=
 * J. Milnor, Topology from the Differentiable Viewpoint (1965).
 * J. Mecke, Stationäre zufällige Maße auf lokalkompakten Abelschen Gruppen, Z. Wahrsch. 9 (1967) (refined Campbell
   theorem / Palm measures).
+
+
+## Post-audit fixes (applied by the coordinator, 2026-12-06 00:45 PT; verbatim from audit_hostile_A.md §5, verdict VALID WITH FIXES)
+
+* **F1 (Lemma 3.1(ii), statement).** Replace "For $f\in O_\kappa$ and $h\in H$" by "For all $f,h\in H$". The proof is
+  unchanged: near each $t_1\in I$, apply Steps 2–3 at $f+t_1h\in O_\kappa$. This is the form used in §3.5 Step 3 ("any
+  $f\in H$").
+* **F2 ((SM4), explicit argument).** Add after R7:
+  > The field $X_t=X_{f+th}$ is real-analytic in $(t,z)$ near $(t_1,s_1)$, $s_1=s_1(f+t_1h)$. The suspended field
+  > $V(t,z)=(0,X_t(z))$ on $\mathbb R\times\mathbb R^2$ has at $(t_1,s_1)$ the eigenvalues $0,\lambda_u,\lambda_s$. By the
+  > centre–unstable manifold theorem (Kelley 1967), $V$ has a local $C^1$ invariant manifold $W^{cu}$. It is tangent at
+  > $(t_1,s_1)$ to a plane that projects isomorphically onto the $(t,x)$-plane, so near that point it is a graph
+  > $y=\Psi(t,x)$ with $\Psi\in C^1$. It contains every point whose backward $V$-orbit stays in a small neighbourhood $N$
+  > of $(t_1,s_1)$. For $|t-t_1|$ and $r'$ small, the points of $W^u_{B'}(X_t)$, with $B'$ the box of size $r'$, have
+  > backward orbits in $\{t\}\times B'\subset N$. Hence the slice $\{y=\Psi(t,x)\}$ contains the graph of
+  > $\psi^u(t,\cdot)|_{[-r',r']}$, and both are graphs over $x$, so $\psi^u(t,x)=\Psi(t,x)$ for $|x|\le r'$. Therefore
+  > $(t,x)\mapsto\psi^u(t,x)$ is $C^1$. Apply the same argument to $-V$ for $W^s$.
+
+  Lemmas 3.1(ii) and 3.2 only need the graphs on a neighbourhood of the saddle, so $r'$ may replace $r$ there; the choice of
+  $x_*$ in Step 2 is then made in $(0,r')$.
+* **F3 (Lemma 6.2(a), ascending branches).**
+  * Call a branch type $\rho=(D,e,\sigma,\epsilon)$ *admissible at $f$* if $f\in O_\rho$ and $b'_\rho(f)$ contains a point
+    at level $U_f(s)+\epsilon$. Admissibility is an open condition: argue as in Lemma 3.1(i), Step 3, with the flow run
+    upward.
+  * Define first captures among admissible types only: $I'_j(f)=1$ iff $\rho_j$ is admissible at $f$, and no admissible
+    $\rho_i$ with $i<j$ has the same located saddle and the same branch sign
+    $\operatorname{sign}(\sigma\langle v_s,e\rangle)$.
+  * For $f\in P$, every ascending branch is captured by some admissible type: take $\epsilon<U(m)-U(s)$. On admissible
+    types, $P'_{\rho,k}(f)\to E'_\rho(f)$.
+  * Hence $\mu^{SM}_f(E)=\sum_jI'_j(f)\,\mathbf 1_E(x^S_{D_j}(f),E'_{\rho_j}(f))$ on $P$, and the right side is Borel.
+
+  Without this restriction, a first capture by a type with $\epsilon\ge U(m)-U(s)$ leaves $P'_{\rho,k}$ undefined, and that
+  branch would be dropped. (The descending side needs no such care, since $P_{\rho,k}$ exists for all $k$ on $P$.)
+* **F4 (§6.1).** After "So $Q$ may be replaced by any Borel set of unit area", add "(for unbounded $\varphi\ge0$, by monotone
+  convergence from $\varphi\wedge n$)".
