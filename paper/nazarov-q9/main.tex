@@ -109,18 +109,18 @@ For every $K\ge2$,
 \[
 C(K)\ge6.1\cdot10^{-6}\ln\ln K-10^{-4}\qquad\text{and}\qquad C(K)\ge\tfrac3{344}\ln\ln K-0.03 .
 \]
-Both bounds are attained by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$. Consequently, for $\Lambda\ge4$ the best constant in Theorem~\ref{thm:B}\textup{(ii)} is at least $\frac3{344}\ln\ln\log_2\Lambda-0.03$.
+Both bounds are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$. Consequently, for $\Lambda\ge4$ the best constant in Theorem~\ref{thm:B}\textup{(ii)} is at least $\frac3{344}\ln\ln\log_2\Lambda-0.03$.
 \end{mainthm}
 
 \begin{mainthm}[other sequences, bounded data]\label{thm:D}
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item For every integer $q\ge1$, Theorem~\ref{thm:A} holds with $\lambda_t=2^{-qt}$ and with $2^q$-adic intervals in place of dyadic ones.
-\item Let $(\lambda_k)_{k\ge1}$ be positive numbers. Suppose that there are an integer $q\ge1$ and a real number $\theta\ge1$ such that for arbitrarily large $T$ there exist $c_T>0$ and pairwise distinct indices $k_0,\dots,k_T$ with $c_T2^{-qt}\le\lambda_{k_t}\le\theta c_T2^{-qt}$ for $0\le t\le T$. Then for every $A>0$ there are nonnegative $f_k$, finitely many of them nonzero, with $\sum_k\|f_k\|_1=1$ and $|\{M>A\}|\ge\frac12$. This applies to $\lambda_k=k$ and to $\lambda_k=\vartheta^{-k}$ for every $\vartheta>1$.
+\item Let $(\lambda_k)_{k\ge1}$ be positive numbers. Suppose that there are an integer $q\ge1$ and a real number $\theta\ge1$ such that for arbitrarily large $T$ there exist $c_T>0$ and pairwise distinct indices $k_0,\dots,k_T$ with $c_T2^{-qt}\le\lambda_{k_t}\le\theta c_T2^{-qt}$ for $0\le t\le T$. Then for every $A>0$ there are nonnegative $f_k$, finitely many of them nonzero, with $\sum_k\|f_k\|_1=1$ and $|\{M>A\}|\ge\frac12$. This applies to $\lambda_k=k$, and to $\lambda_k=\vartheta^{-k}$ and $\lambda_k=\vartheta^k$ for every $\vartheta>1$.
 \item For every $p\in[1,\infty]$, $\sup\|M\|_{L^{p,\infty}}/\|\sum_kf_k\|_{L^p}=\infty$, the supremum being over configurations with finitely many nonzero $f_k$.
 \end{enumerate}
 \end{mainthm}
 
-In Section~\ref{sec:dichotomy} we show that in the dyadic model behind Theorem~\ref{thm:A} the distribution function of the relevant maximal quantity is submultiplicative, so that its average over $[0,1)$ is either uniformly bounded, with exponential tails, or the measure of its superlevel sets is not bounded away from~$1$; Theorem~\ref{thm:A} shows that the second alternative holds. The examples also give a negative answer in $\R^d$ for every $d$ (Remark~\ref{rem:dim}).
+In Section~\ref{sec:dichotomy} we show that in the dyadic model behind Theorem~\ref{thm:A} the worst-case distribution function of the relevant maximal quantity is submultiplicative. Hence either its averages over $[0,1)$ are bounded uniformly over all labelled partitions, with exponential tails, or for every level $\lambda$ there are partitions for which it exceeds $\lambda$ on sets of measure arbitrarily close to~$1$; the proof of Theorem~\ref{thm:A} shows that the second alternative holds. The examples also give a negative answer in $\R^d$ for every $d$ (Remark~\ref{rem:dim}).
 
 \ifFone % ===== F1 BEGIN (results paragraph) =====
 In Section~\ref{sec:F1} we revisit the configurations of Theorem~\ref{thm:A}. Choosing the diagonal of the dyadic model with hindsight, we show that the configuration with $m$ phases satisfies $|\{M\ge3.75\cdot10^{-6}\,m\}|\ge\frac1{40}$, while it uses at most $2^{6m+29}$ functions. Hence $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$ for every $K\ge2$, so that $C(K)$ is of order $\log K$ by Theorem~\ref{thm:B}(i), and the best constant in Theorem~\ref{thm:B}(ii) is of order $\log\log\Lambda$ (Theorem~\ref{thm:F1} and Corollary~\ref{cor:F1span}).
@@ -134,7 +134,7 @@ In Section~\ref{sec:F1} we revisit the configurations of Theorem~\ref{thm:A}. Ch
 \]
 (Lemma~\ref{lem:transfer}). For fixed $a$ (``diagonal $a$'') the sum reads the label $j-a$ at the dyadic level $j$; its integral over $[0,1)$ is at most $1$. Large values of $\cS$ must therefore come from the supremum over diagonals.
 
-\emph{Labels.} The sets $E_t$ are the level sets $\{\tau=t\}$ of $\tau(x)=\sum_iw_ib_i(x)$, a weighted sum of the binary digits $b_i(x)$ of $x$. Given the first $j$ digits, $\tau$ equals the known part $\mu_j(x)=\sum_{i\le j}w_ib_i(x)$ plus a sum of independent random terms, so $\dens(E_t,D_j(x))$ is a nearly Gaussian profile in $t$ with standard deviation $\sigma_j$ and height of order $1/\sigma_j$. Relative to the centre of this profile, diagonal $a$ moves by one unit per level, while the centre moves by $\pm w_{j+1}/2$. The weights come in $m$ phases; phase $k$ consists of $n_k=s_k^2$ digits of weight $2s_k$, with $s_k$ halving from phase to phase, followed by digits of weight~$1$ that smooth the profile at the integer scale. In phase $k$ the profile has width $\sigma_j\asymp n_k$. During the first $n_k/100$ levels of the phase a diagonal that starts near the centre stays within one standard deviation with probability at least $0.98$ (Kolmogorov's inequality), and then it collects at least $\gamma=3\cdot10^{-4}$ (Berry--Esseen gives the pointwise lower bound for the profile). Over the whole phase its random displacement has standard deviation $s_k\sqrt{n_k}=n_k$, comparable to the width; so with probability at least $1/450$ it ends the phase close to the centre of the next, four times narrower, profile. A run of $\ell$ consecutive successful phases gives $\cS\ge\gamma\ell$, and among $m$ phases such runs of length $\ell\asymp\log m$ occur with high probability. Since $\cS$ is a supremum over diagonals, one successful run suffices.
+\emph{Labels.} The sets $E_t$ are the level sets $\{\tau=t\}$ of $\tau(x)=\sum_iw_ib_i(x)$, a weighted sum of the binary digits $b_i(x)$ of $x$. Given the first $j$ digits, $\tau$ equals the known part $\mu_j(x)=\sum_{i\le j}w_ib_i(x)$ plus a sum of independent random terms, so $\dens(E_t,D_j(x))$ is a nearly Gaussian profile in $t$ with standard deviation $\sigma_j$ and height of order $1/\sigma_j$. Relative to the centre of this profile, diagonal $a$ moves by one unit per level, while the centre moves by $\pm w_{j+1}/2$. The weights come in $m$ phases, followed by a tail of digits of weight~$1$ that smooths the profile at the integer scale; phase $k$ consists of $n_k=s_k^2$ digits of weight $2s_k$, and $s_k$ halves from phase to phase. In phase $k$ the profile has width $\sigma_j\asymp n_k$. During the first $n_k/100$ levels of the phase a diagonal that starts near the centre stays within one standard deviation with probability at least $0.98$ (Kolmogorov's inequality), and then it collects at least $\gamma=3\cdot10^{-4}$ (Berry--Esseen gives the pointwise lower bound for the profile). Over the whole phase its random displacement has standard deviation $s_k\sqrt{n_k}=n_k$, comparable to the width; so with probability at least $1/450$ it ends the phase close to the centre of the next, four times narrower, profile. A run of $\ell$ consecutive successful phases gives $\cS\ge\gamma\ell$, and among $m$ phases such runs of length $\ell\asymp\log m$ occur with high probability. Since $\cS$ is a supremum over diagonals, one successful run suffices.
 
 \emph{Second construction.} In Section~\ref{sec:stages} the labels are level sets of a stopping time made of independent stages with geometric durations at scales $W_k\approx8^k$. Averaging over a window of diagonals reduces everything to the probability that the remaining time lies in an interval $[W_k,2W_k)$, which is bounded below during stage $k$; a long stage then gives a large value, and by independence some stage is long with high probability.
 
@@ -221,7 +221,7 @@ A(f_k,x,\lambda_ks)\le\frac{\Lambda_qs}{\lambda_ks}\,A(f_k,x,\Lambda_qs)\le2A(f_
 Let $F_q$ be the sum of the $f_k$ in class $q$; then $F_q\in L^1$ and, by monotone convergence, $\sum_{k\in q}A(f_k,x,h)=A(F_q,x,h)$. Hence $M(x)\le2\sup_{s>0}\sum_{q<N}A(F_q,x,\Lambda_qs)$. The right-hand side is twice the maximal function of a configuration with at most $N$ nonzero functions and total mass $\sum_k\|f_k\|_1$, so $|\{M>y\}|\le\frac{C(N)}{y/2}\sum_k\|f_k\|_1$. The last assertion follows from~(i).
 \end{proof}
 
-\section{The counterexample: proof of Theorem~\ref{thm:A}}\label{sec:main}
+\section{\texorpdfstring{The counterexample: proof of Theorem~\ref{thm:A}}{The counterexample: proof of Theorem A}}\label{sec:main}
 
 \subsection{Parameters and the partition}\label{sec:param}
 
@@ -250,9 +250,10 @@ Indeed, $T=\sum_kn_ku_k+L=2\sum_ks_k^3+324s_1^2$, $\sum_ks_k^3\le s_1^3\sum_{q\g
 \subsection{Conditional laws and the relative position}\label{sec:laws}
 
 Let $\mu_j(x)=\sum_{i\le j}w_ib_i(x)$ for $0\le j\le D$; it is $\cF_j$-measurable. On an auxiliary probability space let $\beta_1,\beta_2,\dots$ be independent fair bits, and for $0\le j\le D$ put
-\[
-R_j=\sum_{j<i\le D}w_i\beta_i,\qquad\pi_j(z)=\Prob(R_j=z)\ (z\in\Z),\qquad\kappa_j=\E R_j=\frac12\sum_{i>j}w_i,\qquad V_j=\Var R_j=\frac14\sum_{i>j}w_i^2 .
-\]
+\begin{gather*}
+R_j=\sum_{j<i\le D}w_i\beta_i,\qquad\pi_j(z)=\Prob(R_j=z)\quad(z\in\Z),\\
+\kappa_j=\E R_j=\frac12\sum_{i>j}w_i,\qquad V_j=\Var R_j=\frac14\sum_{i>j}w_i^2 .
+\end{gather*}
 Under $\Prob_I$, for an atom $I$ of $\cF_j$, the digits $b_1,\dots,b_j$ are fixed and $b_{j+1},\dots,b_D$ are independent fair bits, so $\tau$ has the law of $\mu_j(x)+R_j$ ($x\in I$). Hence, for $x\in[0,1)$, $0\le j\le D$ and $t\in\Z$,
 \begin{equation}\label{eq:dens}
 \dens(E_t,D_j(x))=\pi_j(t-\mu_j(x)).
@@ -294,7 +295,7 @@ Let $X_1,\dots,X_N$ be independent real random variables with $\E X_i=0$ and $\E
 Consequently, if $\Delta$ denotes the right-hand side, then $\Prob(\sigma\alpha\le X_1+\dots+X_N\le\sigma\beta)\ge\Phi(\beta)-\Phi(\alpha)-2\Delta$ for all $\alpha\le\beta$.
 \end{lemma}
 
-The summands need not be identically distributed; the value $C_0\le0.7975$ for this general case is due to van Beek~\cite{vB} (smaller constants are known, e.g.~\cite{Shev}, but we use only $C_0\le0.7975$). The consequence follows from $\Prob(S\le\sigma\beta)\le\Phi(\beta)+\Delta$, applied to $\beta$ and to $x\uparrow\alpha$ (with $S=X_1+\dots+X_N$), and from the continuity of $\Phi$: $\Prob(S<\sigma\alpha)=\lim_{x\uparrow\alpha}\Prob(S\le\sigma x)\le\Phi(\alpha)+\Delta$.
+The summands need not be identically distributed; the value $C_0\le0.7975$ for this general case is due to van Beek~\cite{vB} (smaller constants are known, e.g.~\cite{Shev}, but we use only $C_0\le0.7975$). For the consequence, let $S=X_1+\dots+X_N$; then $\Prob(S\le\sigma\beta)\ge\Phi(\beta)-\Delta$ and, by the continuity of $\Phi$, $\Prob(S<\sigma\alpha)=\lim_{x\uparrow\alpha}\Prob(S\le\sigma x)\le\Phi(\alpha)+\Delta$; subtract.
 
 \begin{lemma}[Kolmogorov's maximal inequality, see e.g.~\cite{Dur}]\label{lem:Kol}
 Let $\xi_1,\dots,\xi_N$ be independent random variables with $\E\xi_i=0$ and $\E\xi_i^2<\infty$, and let $Z_i=\xi_1+\dots+\xi_i$. Then for every $\lambda>0$,
@@ -357,7 +358,7 @@ Then, with $\gamma=3\cdot10^{-4}$ and $q_0=1/450$:
 \begin{proof}
 (i) Let $0\le i\le\eta n_k$ and $j=J_k+i$. The integer $z=j-a-\mu_j$ satisfies $z-\kappa_j=Y_j$, and on $A_k$, $|Y_j|\le0.91\,n_k\le\sqrt{V_j}$ by~\eqref{eq:varbounds}. By Lemma~\ref{lem:local} and~\eqref{eq:varbounds}, $\pi_j(z)\ge1/(32\cdot1.033\,n_k)\ge1/(33.06\,n_k)$. Summing over the $\eta n_k+1$ values of $i$ gives at least $\eta/33.06>3.02\cdot10^{-4}$.
 
-(ii) Let $I\subset\Gamma$ be an atom of $\cF_{J_k}$. On $I$ the integer $a$ and the number $Y_{J_k}$ are constant, and under $\Prob_I$ the variables $\xi_{J_k+1},\xi_{J_k+2},\dots$ are independent symmetric $\pm s_k$ steps. Let $Z_i=\sum_{i'=1}^i\xi_{J_k+i'}$. By~\eqref{eq:incr}, $Y_{J_k+i}=Y_{J_k}+i+Z_i$, so for $i\le\eta n_k$ we get $|Y_{J_k+i}|\le(\varepsilon+\eta)n_k+|Z_i|=0.11\,n_k+|Z_i|$, and $A_k^c\subset\{\max_{i\le\eta n_k}|Z_i|\ge0.8\,n_k\}$. By Lemma~\ref{lem:Kol},
+(ii) Let $I\subset\Gamma$ be an atom of $\cF_{J_k}$. On $I$ the integer $a$ and the number $Y_{J_k}$ are constant, and under $\Prob_I$ the variables $\xi_{J_k+1},\dots,\xi_{J_{k+1}}$ are independent symmetric $\pm s_k$ steps. Let $Z_i=\sum_{i'=1}^i\xi_{J_k+i'}$. By~\eqref{eq:incr}, $Y_{J_k+i}=Y_{J_k}+i+Z_i$, so for $i\le\eta n_k$ we get $|Y_{J_k+i}|\le(\varepsilon+\eta)n_k+|Z_i|=0.11\,n_k+|Z_i|$, and $A_k^c\subset\{\max_{i\le\eta n_k}|Z_i|\ge0.8\,n_k\}$. By Lemma~\ref{lem:Kol},
 \[
 \Prob_I(A_k^c)\le\frac{\eta n_ks_k^2}{(0.8\,n_k)^2}=\frac\eta{0.64}=0.015625 .
 \]
@@ -373,7 +374,7 @@ In standardized units the window has centre of modulus at most $1.9/\sqrt{0.99}<
 \end{proof}
 
 \begin{remark}\label{rem:C0}
-Lemma~\ref{lem:local} would survive with any Berry--Esseen constant $C_0\le1$, but Lemma~\ref{lem:phase}(iii) with $q_0=1/450$ needs $0.984375\,(0.003084-2C_0/1989.9)>1/450$, that is, $C_0<0.8223$. The value $C_0\le0.7975$ of Lemma~\ref{lem:BE} satisfies this.
+The proof of Lemma~\ref{lem:local} would work with any Berry--Esseen constant $C_0\le1$. The proof of Lemma~\ref{lem:phase}(iii) gives $q_0=1/450$ only if $0.984375\,(0.003084-2C_0/1989.9)>1/450$, that is, only if $C_0<c^*=0.82233\ldots$; it fails for $C_0=1$. The value $C_0\le0.7975$ of Lemma~\ref{lem:BE} satisfies this condition.
 \end{remark}
 
 \subsection{Runs of good phases}\label{sec:runs}
@@ -407,10 +408,10 @@ Let $A>0$ and $\ell=\lfloor2A/\gamma\rfloor+1$, so that $\gamma\ell>2A$. Choose 
 All numerical inequalities of this section were also checked in $40$-digit arithmetic; see Section~\ref{sec:numerics}. The checks concern the arithmetic only; the inequalities that depend on $m$ were proved above for all $m$.
 \end{remark}
 
-\section{Consequences: proofs of Theorems~\ref{thm:C} (first part) and~\ref{thm:D}}\label{sec:cons}
+\section{\texorpdfstring{Consequences: proofs of Theorems~\ref{thm:C} (first part) and~\ref{thm:D}}{Consequences: proofs of Theorems C (first part) and D}}\label{sec:cons}
 
 \begin{corollary}\label{cor:loglog}
-For every $K\ge2$, $C(K)\ge6.1\cdot10^{-6}\ln\ln K-10^{-4}$, and the bound is attained by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$.
+For every $K\ge2$, $C(K)\ge6.1\cdot10^{-6}\ln\ln K-10^{-4}$, and the bound is realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$.
 \end{corollary}
 
 \begin{proof}
@@ -442,11 +443,11 @@ Let $A>0$. By part~(i), applied with $\theta A$ in place of $A$, there are $T_0$
 \]
 Taking the supremum over $s$ gives $M\ge M'/\theta$, so $|\{M>A\}|\ge|\{M'>\theta A\}|\ge\frac12$, while $\sum_k\|f_k\|_1=1$.
 
-For $\lambda_k=k$ take $q=1$, $\theta=1$, $c_T=2^T$ and $k_t=2^{T-t}$. For $\lambda_k=\vartheta^{-k}$ with $\vartheta>1$, let $q=\lceil\log_2\vartheta\rceil$ (so $q\ge1$ and $\vartheta\le2^q$), $\theta=\vartheta$ and $c_T=\vartheta^{-1}$. The half-open interval $I_t=[\vartheta^{-1}2^{-qt},2^{-qt})$ has endpoint ratio $\vartheta$, so it contains exactly one number $\vartheta^{-k_t}$ with $k_t\in\Z$, and $k_t\ge1$ because $\vartheta^{-k_t}<2^{-qt}\le1$. Since $\vartheta\le2^q$, the right endpoint of $I_{t+1}$ is at most the left endpoint of $I_t$, so the intervals $I_0,\dots,I_T$ are pairwise disjoint and the indices $k_t$ are distinct.
+For $\lambda_k=k$ take $q=1$, $\theta=1$, $c_T=2^T$ and $k_t=2^{T-t}$. For $\lambda_k=\vartheta^{-k}$ with $\vartheta>1$, let $q=\lceil\log_2\vartheta\rceil$ (so $q\ge1$ and $\vartheta\le2^q$), $\theta=\vartheta$ and $c_T=\vartheta^{-1}$. The half-open interval $I_t=[\vartheta^{-1}2^{-qt},2^{-qt})$ has endpoint ratio $\vartheta$, so it contains exactly one number $\vartheta^{-k_t}$ with $k_t\in\Z$, and $k_t\ge1$ because $\vartheta^{-k_t}<2^{-qt}\le1$. Since $\vartheta\le2^q$, the right endpoint of $I_{t+1}$ is at most the left endpoint of $I_t$, so the intervals $I_0,\dots,I_T$ are pairwise disjoint and the indices $k_t$ are distinct. For $\lambda_k=\vartheta^k$ take the same $q$ and $\theta$ and $c_T=\vartheta2^{qT}$: the interval $[\vartheta2^{q(T-t)},\vartheta^22^{q(T-t)})$ contains exactly one number $\vartheta^{k_t}$, with $k_t\ge1$ because $\vartheta^{k_t}\ge\vartheta$, and these intervals are pairwise disjoint for the same reason.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:D}\textup{(iii)}]
-In Theorem~\ref{thm:A}, $\sum_tf_t=\1_{[0,1)}$, so $\|\sum_tf_t\|_{L^p}=1$, while $\|M\|_{L^{p,\infty}}=\sup_{y>0}y|\{M>y\}|^{1/p}\ge A\,2^{-1/p}$ for $p<\infty$ and $\|M\|_{L^\infty}\ge A$ for $p=\infty$. Let $A\to\infty$.
+In Theorem~\ref{thm:A}, $\sum_tf_t=\1_{[0,1)}$, so $\|\sum_tf_t\|_{L^p}=1$. On the other hand, $|\{M>A\}|\ge\frac12$ gives $\|M\|_{L^{p,\infty}}=\sup_{y>0}y\,|\{M>y\}|^{1/p}\ge2^{-1/p}A$ for $p<\infty$, and $\|M\|_{L^\infty}\ge A$. Let $A\to\infty$.
 \end{proof}
 
 \begin{proof}[Proof of the last assertion of Theorem~\ref{thm:C}]
@@ -454,15 +455,15 @@ Let $\Lambda\ge4$ and $K=\lfloor\log_2\Lambda\rfloor+1\ge3$. The configurations 
 \end{proof}
 
 \begin{remark}[higher dimensions]\label{rem:dim}
-Let $d\ge2$, let $A_d(f,x,h)$ be the average of $f$ over the open ball $B(x,h)\subset\R^d$, and let $M_d(x)=\sup_{s>0}\sum_kA_d(f_k,x,\lambda_ks)$. Let $E_t$ be the sets of Section~\ref{sec:param}, $F_t=E_t\times[0,1)^{d-1}$, $f_t=\1_{F_t}$ and $\lambda_t=2^{-t}$. For $x\in[0,1)^d$ let $Q_j(x)=D_j(x_1)\times Q'_j$ be the dyadic cube of side $2^{-j}$ containing $x$. Every $z\in Q_j(x)$ satisfies $|z_i-x_i|<2^{-j}$ for all $i$, so $Q_j(x)\subset B(x,\sqrt d\,2^{-j})$, and $|F_t\cap Q_j(x)|=|E_t\cap D_j(x_1)|\,2^{-j(d-1)}$. Taking $s=\sqrt d\,2^{-a}$ and arguing as in Lemma~\ref{lem:transfer}, we obtain $M_d(x)\ge\cS(x_1)/(\omega_dd^{d/2})$, where $\omega_d=|B(0,1)|$. Lemma~\ref{lem:runs} then gives, for every $A>0$, sets $F_t$ of total measure $1$ with $|\{M_d>A\}|\ge\frac12$. The same argument works for averages over cubes $x+(-h,h)^d$, with the factor $2^{-d}$. We have not tried to optimize the dependence on $d$.
+Let $d\ge2$, let $A_d(f,x,h)$ be the average of $f$ over the open ball $B(x,h)\subset\R^d$, and let $M_d(x)=\sup_{s>0}\sum_kA_d(f_k,x,\lambda_ks)$. Let $E_t$ be the sets of Section~\ref{sec:param}, $F_t=E_t\times[0,1)^{d-1}$, $f_t=\1_{F_t}$ and $\lambda_t=2^{-t}$. For $x\in[0,1)^d$ let $Q_j(x)$ be the dyadic cube of side $2^{-j}$ containing $x$; its first factor is $D_j(x_1)$. Every $z\in Q_j(x)$ satisfies $|z_i-x_i|<2^{-j}$ for all $i$, so $Q_j(x)\subset B(x,\sqrt d\,2^{-j})$, and $|F_t\cap Q_j(x)|=|E_t\cap D_j(x_1)|\,2^{-j(d-1)}$. Taking $s=\sqrt d\,2^{-a}$ and arguing as in Lemma~\ref{lem:transfer}, we obtain $M_d(x)\ge\cS(x_1)/(\omega_dd^{d/2})$, where $\omega_d=|B(0,1)|$. Lemma~\ref{lem:runs} then gives, for every $A>0$, sets $F_t$ of total measure $1$ with $|\{M_d>A\}|\ge\frac12$. The same argument works for averages over cubes $x+(-h,h)^d$, with the factor $2^{-d}$. We have not tried to optimize the dependence on $d$.
 \end{remark}
 
 \section{A construction without limit theorems}\label{sec:stages}
 
-In this section the labels are level sets of a stopping time, that is, of a map $\tau:[0,1)\to\{1,2,\dots\}\cup\{\infty\}$ with $\{\tau=i\}\in\cF_i$ for every $i$; then $\{\tau=i\}$ and $\{\tau>i\}$ are finite unions of dyadic intervals of length $2^{-i}$.
+In this section the labels are level sets of a stopping time, that is, of a map $\tau:[0,1)\to\{0,1,2,\dots\}\cup\{\infty\}$ with $\{\tau=i\}\in\cF_i$ for every $i$; then $\{\tau=i\}$ and $\{\tau>i\}$ are finite unions of dyadic intervals of length $2^{-i}$.
 
 \begin{lemma}\label{lem:stoptransfer}
-Let $\tau$ be a stopping time and $N\ge1$ an integer. Put $E_t=\{\tau=t+1\}$ for $0\le t\le N-1$, $E_N=\{\tau>N\}$, $f_t=\1_{E_t}$ and $\lambda_t=2^{-t}$ for $0\le t\le N$. Then $E_0,\dots,E_N$ partition $[0,1)$ into finite unions of dyadic intervals, and for every $x\in[0,1)$ and every integer $W\ge1$ with $2W-1\le N$,
+Let $\tau\ge1$ be a stopping time and $N\ge1$ an integer. Put $E_t=\{\tau=t+1\}$ for $0\le t\le N-1$, $E_N=\{\tau>N\}$, $f_t=\1_{E_t}$ and $\lambda_t=2^{-t}$ for $0\le t\le N$. Then $E_0,\dots,E_N$ partition $[0,1)$ into finite unions of dyadic intervals, and for every $x\in[0,1)$ and every integer $W\ge1$ with $2W-1\le N$,
 \[
 M(x)\ge\frac1{2W}\sum_{j=0}^{N-2W+1}\Prob\bigl(\tau-j\in[W,2W)\bigm|\cF_j\bigr)(x).
 \]
@@ -481,9 +482,9 @@ r_k=3k+1,\qquad p_k=2^{-r_k},\qquad W_k=r_k2^{r_k}=r_k/p_k .
 \]
 Then $p_k\le p_1=\frac1{16}$, $W_k/W_{k-1}=8(3k+1)/(3k-2)>8$, and hence $\sum_{q\le k}W_q\le W_k\sum_{i\ge0}8^{-i}=\frac87W_k$. The stages are run in the order $n,n-1,\dots,1$. Put $\sigma_n=0$. Given a finite $\sigma_k$, let
 \[
-G_k=\min\bigl\{g\ge1:\ b_{\sigma_k+(g-1)r_k+1}=\dots=b_{\sigma_k+gr_k}=1\bigr\}\in\{1,2,\dots\}\cup\{\infty\},\qquad d_k=r_kG_k,\qquad\sigma_{k-1}=\sigma_k+d_k ,
+G_k=\min\bigl\{g\ge1:\ b_{\sigma_k+(g-1)r_k+1}=\dots=b_{\sigma_k+gr_k}=1\bigr\}\in\{1,2,\dots\}\cup\{\infty\},
 \]
-and set all later quantities equal to $\infty$ if some $G_k=\infty$. Thus stage $k$ reads blocks of $r_k$ digits and ends with its first block of ones. Let $\tau=\sigma_0=d_1+\dots+d_n$. By induction on the stages, each $\sigma_k$ and $\tau$ is a stopping time, and $\tau\ge r_1+\dots+r_n\ge4$.
+$d_k=r_kG_k$ and $\sigma_{k-1}=\sigma_k+d_k$, and set all later quantities equal to $\infty$ if some $G_k=\infty$. Thus stage $k$ reads blocks of $r_k$ digits and ends with its first block of ones. Let $\tau=\sigma_0=d_1+\dots+d_n$. By induction on the stages, each $\sigma_k$ and $\tau$ is a stopping time, and $\tau\ge r_1+\dots+r_n\ge4$.
 
 \begin{lemma}\label{lem:window}
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -536,7 +537,7 @@ By independence, $\Prob(G_k\le g^*_k\text{ for all }k)\le(1-e^{-86A})^n\le\exp(-
 \end{proof}
 
 \begin{corollary}\label{cor:stages}
-For every $K\ge2$, $C(K)\ge\frac3{344}\ln\ln K-0.03$, and the bound is attained by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$.
+For every $K\ge2$, $C(K)\ge\frac3{344}\ln\ln K-0.03$, and the bound is realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$.
 \end{corollary}
 
 \begin{proof}
@@ -579,10 +580,14 @@ Let $Q=D_{J^*}(x)\in\cQ$ and $x'\in Q$. Splitting the sum in~\eqref{eq:S} at $j=
 \]
 where $\cS_Q$ refers to the labelled partition $(E_t\cap Q)_t$ of $Q$; here we used that $V_{J^*-1}$ is constant on $D_{J^*-1}(x)\supset Q$, and that $\dens(E_t,D_j(x'))=\dens(E_t\cap Q,D_j(x'))$ for $j\ge J^*$. By the minimality of $J^*$, $V_{J^*-1}(x)\le\lambda$. Hence $|\{x'\in Q:\cS(x')>\lambda+\lambda'\}|\le|\{x'\in Q:\cS_Q(x')>\lambda'\}|\le\omega(\lambda')|Q|$. Since $\{\cS>\lambda+\lambda'\}\subset\bigcup\cQ$, summing over $Q\in\cQ$ gives $|\{\cS>\lambda+\lambda'\}|\le\omega(\lambda')\omega(\lambda)$, and the supremum over partitions gives the inequality. Restricting a partition to $Q$ does not increase the number of nonempty labels, so the same proof applies to $\omega_K$.
 
-If $\omega(\lambda_1)<1$, then $\omega(i\lambda_1)\le\omega(\lambda_1)^i$ by induction, $\omega$ is nonincreasing, and $\frac1{|Q|}\int_Q\cS_Q=\int_0^\infty\frac{|\{\cS_Q>\lambda\}|}{|Q|}d\lambda\le\sum_{i\ge0}\lambda_1\omega(\lambda_1)^i$. Finally, given $\lambda\ge0$, choose $\ell$ with $\gamma\ell>\lambda$; by Lemma~\ref{lem:runs}, $|\{\cS>\lambda\}|\ge1-(1-q_0^\ell)^{\lfloor m/\ell\rfloor}$ for the partition of Section~\ref{sec:param} with $m\ge\ell$ phases, and this tends to $1$ as $m\to\infty$.
+If $\omega(\lambda_1)<1$, then $\omega(i\lambda_1)\le\omega(\lambda_1)^i$ by induction, $\omega$ is nonincreasing, and
+\[
+\frac1{|Q|}\int_Q\cS_Q=\int_0^\infty\frac{|\{\cS_Q>\lambda\}|}{|Q|}\,d\lambda\le\sum_{i\ge0}\lambda_1\,\omega(\lambda_1)^i=\frac{\lambda_1}{1-\omega(\lambda_1)} .
+\]
+Finally, given $\lambda\ge0$, choose $\ell$ with $\gamma\ell>\lambda$; by Lemma~\ref{lem:runs}, $|\{\cS>\lambda\}|\ge1-(1-q_0^\ell)^{\lfloor m/\ell\rfloor}$ for the partition of Section~\ref{sec:param} with $m\ge\ell$ phases, and this tends to $1$ as $m\to\infty$.
 \end{proof}
 
-Thus a counterexample could have been detected from the unboundedness of the averages $\int_0^1\cS$ alone. For a fixed number of labels the situation is different.
+Thus, to answer Nazarov's question in the negative, it would have been enough to show that the averages $\int_0^1\cS$ are unbounded over all labelled partitions of $[0,1)$. For a bounded number of labels they are bounded.
 
 \begin{corollary}\label{cor:Klabels}
 Let $\lambda_K=2+\frac83\ln(4K)$. For every labelled partition of $[0,1)$ with at most $K$ nonempty labels and every $\lambda\ge0$, $|\{\cS>\lambda\}|\le2\cdot2^{-\lambda/\lambda_K}$; in particular $\int_0^1\cS\le2\lambda_K/\ln2$.
@@ -593,7 +598,7 @@ Let $M^dg(x)=\sup_{j\ge0}\frac1{|D_j(x)|}\int_{D_j(x)}|g|$ be the dyadic maximal
 \end{proof}
 
 \ifFone % ===== F1 BEGIN (Section 8) =====
-\section{The order of growth of $C(K)$}\label{sec:F1}
+\section{\texorpdfstring{The order of growth of $C(K)$}{The order of growth of C(K)}}\label{sec:F1}
 
 In Lemma~\ref{lem:runs} the diagonal is chosen from the first digits of $x$ and has to survive consecutive phases. Since $\cS$ is a supremum over diagonals taken separately at each point, one may instead choose the diagonal with hindsight, from all the digits of $x$. The \emph{terminal diagonal} defined below gains in a positive proportion of all phases.
 
@@ -656,7 +661,7 @@ The upper bound is Theorem~\ref{thm:B}(ii). For the lower bound let $K=\lfloor\l
 \end{proof}
 
 \begin{remark}
-In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, and a run of good phases is needed because a diagonal that leaves the bulk of the profile is lost. The terminal diagonal $a^*$ is not adapted, but its relative position before phase $k$ is determined by the phases $k,k+1,\dots,m$, in which the displacements decrease geometrically. So it is near the centre of the profile at the start of each phase with probability bounded below, independently of what happened in the earlier phases. The numerical constants of this section were checked as described in Section~\ref{sec:numerics}. In exact computations at toy sizes (phases with $s_k=4\cdot2^{m-k}$, a tail of $256$ unit digits, $400$ random points; script \texttt{terminal\_toy.py}), the terminal diagonal gained on average between $0.31$ and $0.36$ in every phase, and its total gain was $1.02$, $1.33$ and $1.66$ for $m=3$, $4$ and $5$. This is evidence only.
+In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, and a run of good phases is needed because a diagonal that leaves the bulk of the profile is lost. The terminal diagonal $a^*$ is not adapted, but its relative position during the first $\eta n_k$ levels of phase $k$ is determined by the digits of the phases $k,k+1,\dots,m$, whose displacements decrease geometrically. So for each phase separately it stays near the centre of the profile with probability bounded below, and linearity of expectation replaces the search for runs. The numerical constants of this section were checked as described in Section~\ref{sec:numerics}. In exact computations at toy sizes (phases with $s_k=4\cdot2^{m-k}$, a tail of $256$ unit digits, $400$ random points; script \texttt{terminal\_toy.py}), the terminal diagonal gained on average between $0.31$ and $0.36$ in every phase, and its total gain was on average $1.02$, $1.33$, $1.66$ and $1.99$ for $m=3$, $4$, $5$ and $6$. This is evidence only.
 \end{remark}
 \fi % ===== F1 END =====
 
@@ -664,17 +669,17 @@ In Lemma~\ref{lem:runs} the diagonal $a_r$ is adapted to the digit filtration, a
 
 Nothing in this section is used in the proofs. The scripts and their outputs are in the directory \texttt{code} that accompanies this paper.
 
-\emph{Constants.} The script \texttt{verify\_constants.py} checks, in $40$-digit arithmetic, the numerical inequalities of Sections~\ref{sec:main} and~\ref{sec:cons} ($371$ checks, all passed): the divisibility conditions and~\eqref{eq:Tsize} for $m\in\{1,2,3,10,50\}$; for every phase $k$ of these $m$, the inequalities~\eqref{eq:varbounds}, \eqref{eq:tailratio}, $0.91\,n_k\le\sqrt{V_j}$ and $u_k\le\sqrt L/9$; the constants $0.26$, $\varphi(1.0091)\ge0.2397$, $0.7975/9\le0.0887$ and $0.0377\ge\frac1{32}$ of Lemma~\ref{lem:local}, with an exact evaluation of the binomial local bound for $L\in\{2500,10^4,4\cdot10^4\}$; the constants $33.06$, $\gamma$, $\eta/0.64$, the window centre, half-width and endpoint, $\varphi(1.9347)$, $0.003084$, $1989.9$, $0.000802$, $0.002282$ and the final product of Lemma~\ref{lem:phase}; and the constants of Corollary~\ref{cor:loglog}. (Its line labelled ``C0$<$=1 suffices'' concerns Lemma~\ref{lem:local} only; see Remark~\ref{rem:C0}.) The script \texttt{verify\_constants\_extra.py} checks the $m$-independent forms of~\eqref{eq:Tsize}--\eqref{eq:tailratio}, the threshold $C_0<0.8223$ of Remark~\ref{rem:C0}, the two small-$K$ cases in the proof of Corollary~\ref{cor:loglog}, and every constant of Section~\ref{sec:stages}.
+\emph{Constants.} The script \texttt{verify\_constants.py} checks, in $40$-digit arithmetic, the numerical inequalities of Section~\ref{sec:main} ($371$ checks, all passed): the divisibility conditions and~\eqref{eq:Tsize} for $m\in\{1,2,3,10,50\}$; for every phase $k$ of these $m$, the inequalities~\eqref{eq:varbounds}, \eqref{eq:tailratio}, $0.91\,n_k\le\sqrt{V_j}$ and $u_k\le\sqrt L/9$; the constants $0.26$, $\varphi(1.0091)\ge0.2397$, $0.7975/9\le0.0887$ and $0.0377\ge\frac1{32}$ of Lemma~\ref{lem:local}, with an exact evaluation of the binomial local bound for $L\in\{2500,10^4,4\cdot10^4\}$; the constants $33.06$, $\gamma$, $\eta/0.64$, the window centre, half-width and endpoint, $\varphi(1.9347)$, $0.003084$, $1989.9$, $0.000802$, $0.002282$ and the final product of Lemma~\ref{lem:phase}; and some constants of Corollary~\ref{cor:loglog}. Its labels follow an earlier numbering, translated in the file \texttt{README.txt}; its line ``C0$<$=1 suffices'' concerns Lemma~\ref{lem:local} only (Remark~\ref{rem:C0}). The script \texttt{verify\_constants\_extra.py} checks the $m$-independent forms of~\eqref{eq:Tsize}, \eqref{eq:varbounds} and~\eqref{eq:tailratio}, the threshold $c^*$ of Remark~\ref{rem:C0}, all constants of Corollary~\ref{cor:loglog} including the two small-$K$ cases, and every constant of Section~\ref{sec:stages}.
 \ifFone % ===== F1 BEGIN (checker sentence) =====
 The script \texttt{verify\_constants\_F1.py} checks the constants of Section~\ref{sec:F1} and evaluates, at the real parameters for $m=1,2$, the exact probability of the event $\cE_k$ of Step~2 (between $0.19$ and $0.25$, against the bound $0.07158$ used in the proof).
 \fi % ===== F1 END =====
 These scripts check arithmetic only.
 
-\emph{Small configurations in a dyadic model.} Consider masses $\mu_0,\dots,\mu_D\ge0$ on $[0,1)$ that are constant on the dyadic intervals of length $2^{-D}$, and the dyadic analogue $\max_{n\in\Z}\sum_{a=0}^D2^{n+a}\mu_a(D_{n+a}(x))$ of $M$ for $\lambda_a=2^{-a}$ (for $n+a<0$, $D_{n+a}(x)$ is read as the dyadic interval of length $2^{-(n+a)}$ containing $[0,1)$; for $n+a>D$, the masses are spread uniformly on the intervals of length $2^{-D}$). Alternating between a linear program for the masses and the choice of the maximizing $n$ at each point, from many starting points, we found weak type ratios of at most $1.70$ for $D=6$, $1.76$ for $D=8$ and $1.80$ for $D=10$; for one function the dyadic maximal operator has ratio~$1$. The coupling thus increases the constant, but at these sizes only slightly.
+\emph{Small configurations in a dyadic model.} Consider masses $\mu_0,\dots,\mu_D\ge0$ on $[0,1)$ that are constant on the dyadic intervals of length $2^{-D}$, and the dyadic analogue $\max_{n\in\Z}\sum_{a=0}^D2^{n+a}\mu_a(D_{n+a}(x))$ of $M$ for $\lambda_a=2^{-a}$ (for $n+a<0$, $D_{n+a}(x)$ is read as the dyadic interval of length $2^{-(n+a)}$ containing $[0,1)$; for $n+a>D$, the masses are spread uniformly on the intervals of length $2^{-D}$). Alternating between a linear program for the masses and the choice of the maximizing $n$ at each point, from several starting points, the largest weak type ratios we found were about $1.70$ for $D=6$, $1.76$ for $D=8$ and $1.80$ for $D=10$ (the search is heuristic, and repeated runs found slightly different values); for one function the dyadic maximal operator has ratio~$1$. The coupling thus increases the constant, but at these sizes only slightly.
 
-\emph{The phase construction at toy size.} For three phases with $s=(32,16,8)$ and a tail of $L=256$ unit digits ($120$ random points, exact label laws), the mean of the sum in~\eqref{eq:Slow} maximized over $a$ was $2.09$. The diagonal that is central at the start of a phase collected on average about $0.34$ during that phase, and it ended the phase within $\varepsilon n_{k+1}$ of the centre with frequency $0.017$, $0.058$ and $0.075$ in the three phases. The constants $\gamma=3\cdot10^{-4}$ and $q_0=1/450$ of Lemma~\ref{lem:phase} are thus very pessimistic.
+\emph{The phase construction at toy size.} For three phases with $s=(32,16,8)$ and a tail of $L=256$ unit digits ($120$ random points, exact label laws), the mean over the points of $\max_a\sum_{j\le D}\pi_j(j-a-\mu_j)$ was $2.09$. The diagonal that is central at the start of a phase collected on average about $0.34$ during that phase, and it ended the phase close to the centre (within $\varepsilon n_{k+1}$, and within $\varepsilon\sqrt L$ after the last phase) with frequencies $0.017$, $0.058$ and $0.075$ in the three phases. The constants $\gamma=3\cdot10^{-4}$ and $q_0=1/450$ of Lemma~\ref{lem:phase} are thus very pessimistic.
 
-\emph{Square-root cascades.} For labels $\tau=\mathrm{round}(\sum_{i\le N}w_i(2b_i-1))$ with $w_i=\sqrt{(N-i+1)/2}$ (weights rounded to multiples of $\frac18$), the quantity $\cS$ was computed exactly along $150$ random points, including the levels below the leaves; the method agrees with exhaustive enumeration for $N=8$ and $N=10$. Table~\ref{tab:cascade} shows that the mean of $\cS$ grows slowly with $N$.
+\emph{Square-root cascades.} For labels $\tau=\mathrm{round}(\sum_{i\le N}w_i(2b_i-1))$ with $w_i=\sqrt{(N-i+1)/2}$ (weights rounded to multiples of $\frac18$), the quantity $\cS$ was computed exactly at $150$ random points, including the levels below the leaves; for $N=8$ and $N=10$ the Monte Carlo means agree with exhaustive enumeration of all leaves to within $0.012$. Table~\ref{tab:cascade} shows that the mean of $\cS$ grows slowly with $N$.
 
 \begin{table}[ht]
 \centering\small
@@ -703,11 +708,11 @@ By Theorems~\ref{thm:B} and~\ref{thm:C}, $c\ln\ln K-C'\le C(K)\le\CHL(1+\frac43\
 \fi % ===== F1 END =====
 
 \begin{question}[which sequences $(\lambda_k)$]
-For which sequences $(\lambda_k)$ does~\eqref{eq:Q} hold with a constant that depends only on $(\lambda_k)$? By Theorem~\ref{thm:B}(ii) it does when $\sup_k\lambda_k/\inf_k\lambda_k<\infty$, and by Theorem~\ref{thm:D}(ii) it does not when $(\lambda_k)$ contains arbitrarily long approximate geometric progressions of ratio $2^{-q}$, as for all lacunary sequences $\vartheta^{-k}$. What happens for very sparse sequences such as $\lambda_k=2^{-2^k}$, which contain no such progressions of length three?
+For which sequences $(\lambda_k)$ does~\eqref{eq:Q} hold with a constant that depends only on $(\lambda_k)$? By Theorem~\ref{thm:B}(ii) it does when $\sup_k\lambda_k/\inf_k\lambda_k<\infty$, and by Theorem~\ref{thm:D}(ii) it does not when $(\lambda_k)$ contains arbitrarily long approximate geometric progressions of ratio $2^{-q}$, as for all lacunary sequences $\vartheta^{-k}$. What happens for very sparse sequences such as $\lambda_k=2^{-2^k}$, which do not contain long approximate geometric progressions?
 \end{question}
 
 \begin{question}[higher dimensions]
-In $\R^d$ the answer is negative as well (Remark~\ref{rem:dim}). What is the order of the best constant in terms of $K$ and $d$, and can the lower bounds be made independent of $d$?
+In $\R^d$ the answer is negative as well, for averages over balls and over cubes (Remark~\ref{rem:dim}). How do the best constants depend on $d$?
 \end{question}
 
 \section*{Acknowledgments}

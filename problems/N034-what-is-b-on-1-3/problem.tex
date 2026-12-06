@@ -73,7 +73,7 @@ verified (passed hostile audit and blind reconstruction)
 \end{quote}
 Part (A) rules out, on every subinterval of $(0,\sqrt3)$, the local regime ($\mathbb B$ solving $B''+xB'=0$) suggested by the coarse numerics recorded in Section~\ref{sec:prev}. Mechanism: (A) localizes the computation of \cite[\S2.6]{NVV}: for $0<x_0<\sqrt3$ the function $\Phi$ violates the Bellman inequality at $x_0$ for all small $\tau\ne0$, so a piece $\alpha\Phi+\beta$ around $x_0$, with $\alpha>0$ because $\mathbb B$ is strictly decreasing on $[0,\infty)$, would violate the Bellman inequality for $\mathbb B$. Parts (B) and (C) are the certified lower solution and the dilated supersolution of problem N033.
 
-\emph{Numerical evidence only} (extremal splittings of $W_*$, computed in floating point): on $(1,\sqrt3)$ a few intervals carry long-jump extremal splittings; the largest, $x\in[1.4053,1.4077]$, splits into $X(x,-\tau)=1$ and $X(x,\tau)\in[2.595,2.648]$, with $\tau\approx0.63$. Between these intervals the kinks of $W_*\circ\Phi^{-1}$ form cascades arranged as in the construction of $\mathfrak A$.
+\emph{Numerical evidence only} (extremal splittings of $W_*$, computed in floating point): on $(1,\sqrt3)$, six intervals of length at least $10^{-3}$ carry long-jump extremal splittings. The farthest jump occurs for $x\in[1.4053,1.4077]$, which splits into $X(x,-\tau)=1$ and $X(x,\tau)\in[2.595,2.648]$, with $\tau\approx0.63$. Between $1$ and this interval, and between the first few such intervals, the largest kinks of $W_*\circ\Phi^{-1}$ form cascades arranged as in the construction of $\mathfrak A$.
 
 Audit record: \texttt{targets/cww-constant/AUDIT.md}.\\
 Paper in preparation: \texttt{paper/cww-constant/}.

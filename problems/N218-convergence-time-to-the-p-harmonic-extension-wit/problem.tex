@@ -103,13 +103,13 @@ where $\theta_p=\max\{\frac{3-p}{p-1},0\}$ and $H_n=\sum_{j=1}^n\frac1j$, unifor
 \[
 \E[\tau^*_p(\epsilon)]\le\sum_{k=0}^{\lceil\log_2(1/\epsilon)\rceil-1}\bigl(S^+(2^{-k})+S^-(2^{-k})\bigr),
 \]
-where $S^\pm(\delta)$ is the expected time for the dynamics started from $h_p\pm\delta\mathbf 1_V$ (same boundary data) to reach $\|f_t-h_p\|_\infty\le\delta/2$. Hence the conjecture for a given $p>2$ would follow from a bound $S^\pm(\delta)\le C_pn^{\beta_p}$ uniform in the graph, the boundary data and $\delta\in(0,1]$; whether such a bound holds is open.
+where $S^+(\delta)$ (resp.\ $S^-(\delta)$) is the expected time for the dynamics started from $h_p+\delta\mathbf 1_V$ (resp.\ $h_p-\delta\mathbf 1_V$), with the same boundary data, to reach $\max_V(f_t-h_p)\le\delta/2$ (resp.\ $\min_V(f_t-h_p)\ge-\delta/2$). Hence the conjecture for a given $p>2$ would follow from a bound $S^\pm(\delta)\le C_pn^{\beta_p}$ uniform in the graph, the boundary data and $\delta\in(0,1]$; whether such a bound holds is open.
 \end{itemize}
 \emph{Open:} the conjecture for every $p>2$ on general graphs; joint lower bounds of order $n^{\beta_p}\log\frac1\epsilon$ for $2<p<3$ and $n^4\log\frac1\epsilon$ at $p=2$; whether the factor $\log D$ is needed for constant data; bounds in terms of $n$ alone for $1<p<2$.
 \end{quote}
 Mechanism: at $p=2$, the error is dominated by the zero-data process $g_t$ started from $\mathbf 1_V$, which stays superharmonic, and the Green-weighted potential $\sum_{v\in V}\mathcal G(v,v)\,g_t(v)$ decreases in expectation by at least $\frac1n\max_Vg_t$ per step; dyadic restarts, as for consensus without boundary in \cite{EPP}, then avoid any $\log n$, and when interior degrees are at most $2$ the $p$-mean of the neighbours is their average for every $p$. The lower bound (3) is a second-moment argument for the projection on the principal Dirichlet eigenfunction, and (4) is the energy method of \cite{GPZ} with all graph parameters taken over the interior, after a warm-up in which every interior vertex is updated once.
 
-\emph{Numerical evidence only:} on four families of graphs with non-constant boundary data ($n\le64$, $p\in\{2.5,3,4\}$), the single-scale times satisfied $\max_{0\le k\le10}S^+(2^{-k})/S^+(1)\le1.11$, with no growth in $n$.
+\emph{Numerical evidence only:} on four families of graphs with nonconstant boundary data ($n\le64$, $p\in\{2.5,3,4\}$; Monte Carlo, $200$ runs per scale), the estimated single-scale times satisfied $\max_{0\le k\le10}S^+(2^{-k})/S^+(1)\le1.11$.
 
 Audit record: \texttt{targets/lp-boundary/AUDIT.md}. Paper in preparation: \texttt{paper/lp-boundary/}.
 

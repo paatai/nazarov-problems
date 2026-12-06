@@ -132,3 +132,4 @@
 - 2026-12-06 06:01 PT — basin-tails (P037-Q4) constructor timed out without output; relaunched (lower bound first, time-boxed, incremental saves). maximal-lower-bound: audit 1 re-review PASS.
 - 2026-12-06 06:05 PT — TENTH FINAL PAPER: paper/maximal-lower-bound (12 pp.) passed two independent paper audits (both re-reviews PASS; novelty re-confirmed against later work [PD], [Le2]). N024 updated (paper final).
 - 2026-12-06 06:12 PT — ELEVENTH FINAL PAPER: paper/gef-normality (18 pp.) passed two independent paper audits (both re-reviews PASS). N070–N072 updated (paper final). smooth-backward-uniqueness: blind reconstruction VALID for Theorem A (analyticity in time), Cor. B/C (backward uniqueness for analytic 𝒢, Boltzmann form) and Theorem L (linear 𝒢); hostile audit pending.
+- 2026-12-06 06:16 PT — Problem PDFs N033, N034, N218, N237 synced with verified results (paper in preparation); README index refreshed.
