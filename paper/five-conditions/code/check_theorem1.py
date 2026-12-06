@@ -185,7 +185,7 @@ def main():
 
     eps = Fr(1, 2 ** 30)
     print("\nRemark 3.4 itself, on windows [0, 2^m), eps = 2^-30.  Checked exactly: P/b at J_k = [0, 2^-k) equals"
-          " 4(2^n - 2^-k)/(1 + 2^k eps)\n  for -m <= k <= n, Q = (1-c)(2^n + eps), T = 8c^2 2^n/(1 + 2^(1-n) eps)."
+          " 4(2^n - 2^k)/(1 + 2^-k eps)\n  for -m <= k <= n, Q = (1-c)(2^n + eps), T = 8c^2 2^n/(1 + 2^(1-n) eps)."
           "  Sup over dyadic J in [0, 2^m):")
     for c, plan in ((Fr(1, 9), ((2, 0), (2, 6), (2, 12), (6, 0), (6, 3), (6, 6), (6, 8))),
                     (Fr(0), ((2, 0), (2, 12), (6, 0), (6, 8)))):
@@ -193,7 +193,7 @@ def main():
             v, w, N = remark34_window(n, m, c, eps)
             nodes, _ = build(v, w)
             for k in range(-m, n + 1):
-                assert nodes[(m + k, 0)]["c12"] == 4 * (2 ** n - Fr(2) ** (-k)) / (1 + Fr(2) ** k * eps), (n, m, k)
+                assert nodes[(m + k, 0)]["c12"] == 4 * (2 ** n - Fr(2) ** k) / (1 + Fr(2) ** (-k) * eps), (n, m, k)
             loc = local_sups(nodes, N, ("s", "t1"))
             Q, T = loc[(0, 0)]["s"], loc[(0, 0)]["t1"]
             assert Q == (1 - c) * (2 ** n + eps), "Remark 3.4, Q"
