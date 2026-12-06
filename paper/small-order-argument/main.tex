@@ -139,9 +139,9 @@ For $|z|=s$ let $F_s(\theta)$ be a continuous branch of $\arg f(se^{i\theta})$. 
 For Theorem~\ref{thm:B} we use Fryntov's function $f=1+\prod_k(1-z/T^k)^{\lfloor T^{k\rho}\rfloor}$ from \cite{NS}. It is very close to $1$ on discs of radius $\sigma T^k$ around the points $T^k$, so the preimage of every thin sector around the positive axis occupies at least a fixed fraction $c\approx\sigma^2T^{-2}$ of every large disc $r\D$, and the preimage of the complementary sector, of opening $2\pi-\alpha$, occupies at most the fraction $1-c$.
 
 \subsection{Novelty}
-As far as we can tell, Theorem~\ref{thm:A} and Corollaries~\ref{cor:conj}--\ref{cor:explicit} are new. We found no later work on the question; zbMATH Open lists no works citing \cite{NS}, and a search of other citation indices found none. The ingredients are classical: the Poisson-kernel splitting of $zf'/f$, a counting estimate of Koksma type (compare \cite[Chapter~2]{KN}), and a choice of radii by averaging over $\log r$. The proof of \cite[Theorem~1.2]{NS} instead takes a disc of radius $U^2r_\delta$, where $r_\delta$ maximizes $n(r)/r^\delta$, a choice of the type of the P\'olya peaks of Edrei \cite{Ed}. That proof bounds the integral of $|z|\,|\nabla\arg f|$ over the preimage of $S$, and the zeros in the middle annulus cost an additive error proportional to their number and independent of $\alpha$; this is why the lower bound in \eqref{eq:NS12} is additive. Lemma~\ref{lem:circle} charges the middle zeros a relative error instead, uniformly in $\Omega$.
+As far as we can tell, Theorem~\ref{thm:A} and Corollaries~\ref{cor:conj}--\ref{cor:explicit} are new. We found no later work on the question; zbMATH Open lists no works citing \cite{NS}, and a search of other citation indices found none. The ingredients are classical: the Poisson-kernel splitting of $zf'/f$, a counting estimate of Koksma type (compare \cite[Chapter~2]{KN}), and a choice of radii by averaging over $\log r$. Lower bounds for $|zf'/f|$ by a fixed fraction of $n(r)$ on a set of $\theta$ of positive measure, for $r$ in a set of positive logarithmic density, are classical (see \cite[Theorem~1]{MR}); Lemma~\ref{lem:circle} needs a lower bound for $\re(zf'/f)$ outside a set of measure $O(M/N')$, together with control of its total variation there. For functions of order zero of strongly regular growth, the regular growth of $\log|f|$ and of $\arg f$ in the $L^p[0,2\pi]$ metric is studied in \cite{ZK}; we make no regularity assumptions. The proof of \cite[Theorem~1.2]{NS} instead takes a disc of radius $U^2r_\delta$, where $r_\delta$ maximizes $n(r)/r^\delta$, a choice of the type of the P\'olya peaks of Edrei \cite{Ed}. That proof bounds the integral of $|z|\,|\nabla\arg f|$ over the preimage of $S$, and the zeros in the middle annulus cost an additive error proportional to their number and independent of $\alpha$; this is why the lower bound in \eqref{eq:NS12} is additive. Lemma~\ref{lem:circle} charges the middle zeros a relative error instead, uniformly in $\Omega$.
 
-That $\kappa^*(\rho)<1$ for every $\rho\in(0,1)$ is implicit in \cite{NS}. To show that $\liminf_{r\to\infty}A(r,S,f)$ need not be small when $\alpha$ is small, Nazarov and Sodin use an entire function of order $\rho>\frac12$ that tends to $1$ uniformly in an angle, and Fryntov's function for $\rho\le\frac12$. Testing the definition of $\kappa^*$ on the complement of a thin sector around the positive axis (they use complementary sectors right after their Theorem~1.2) gives $\kappa^*(\rho)<1$. Only the explicit bound \eqref{eq:B}, and the observation that Fryntov's construction works for every $\rho\in(0,1)$, are new; both are elementary.
+That $\kappa^*(\rho)<1$ for every $\rho\in(0,1)$ is implicit in \cite{NS}. To show that $\liminf_{r\to\infty}A(r,S,f)$ need not be small when $\alpha$ is small, Nazarov and Sodin use an entire function of order $\rho>\frac12$ that tends to $1$ uniformly in an angle, and Fryntov's function for $\rho\le\frac12$. Testing the definition of $\kappa^*$ on the complement of a thin sector around the positive axis (they use complementary sectors right after their Theorem~1.2) gives $\kappa^*(\rho)<1$. Only the explicit bound \eqref{eq:B} is new; it is elementary. We also note that Fryntov's construction works for every $\rho\in(0,1)$.
 
 \subsection{Notation}
 $\D$ is the open unit disc and $r\D=\{|z|<r\}$. We identify $\T=\R/2\pi\Z$ with $[0,2\pi)$, and $|\cdot|$ denotes Lebesgue measure on $\R$ and on $\T$; $\Area$ is Lebesgue measure on $\C$. For a function $g$ on an interval $J$, $V_J(g)$ is the total variation of $g$ on $J$, and for a $2\pi$-periodic $g$ we write $V(g)=V_{[0,2\pi]}(g)$. Logarithms are natural.
@@ -163,7 +163,7 @@ Let $m$ be the order of the zero of $f$ at $0$ and $g(z)=f(z)/z^m$, so that $g(0
 \[
 n_g(t)\log2\le\int_t^{2t}\frac{n_g(\tau)}\tau\dd\tau\le\int_0^{2t}\frac{n_g(\tau)}\tau\dd\tau\le\log M(2t,g)-\log|c|.
 \]
-Hence $n(t)=m+n_g(t)=O(t^{\rho'})$ for every $\rho'>\rho$. Taking $\rho'<1$ and integrating by parts, $\sum_k|a_k|^{-1}=\int_{(0,\infty)}\tau^{-1}\dd n_g(\tau)=\int_0^\infty n_g(\tau)\tau^{-2}\dd\tau<\infty$. By Hadamard's factorization theorem \cite{Le}, $g=e^Q\prod_k(1-z/a_k)$ with a polynomial $Q$ of degree at most $\rho<1$, so $Q$ is constant. A zero-free $f$ would be constant, and an $f$ with finitely many zeros would be a polynomial.
+Hence $n(t)=m+n_g(t)=O(t^{\rho'})$ for every $\rho'>\rho$. Taking $\rho'<1$ and integrating by parts, $\sum_k|a_k|^{-1}=\int_{(0,\infty)}\tau^{-1}\dd n_g(\tau)=\int_0^\infty n_g(\tau)\tau^{-2}\dd\tau<\infty$. By Hadamard's factorization theorem \cite[Lecture~4, Section~4.2]{Le}, $g=e^Q\prod_k(1-z/a_k)$ with a polynomial $Q$ of degree at most $\rho<1$, so $Q$ is constant. A zero-free $f$ would be constant, and an $f$ with finitely many zeros would be a polynomial.
 \end{proof}
 
 \subsection{A smoothed counting function}
@@ -181,7 +181,7 @@ Let $f$ be as in Lemma~\ref{lem:hadamard}.
 \varphi'_+(u)=1-\frac{n(e^u)}{H(e^u)}\in[0,1],
 \]
 and $\varphi(b)-\varphi(a)=\int_a^b\varphi'_+(u)\dd u$ for $a<b$.
-\item[(H3)] For $T>0$ we have $H(T)=n(T)+T\sum_{|a_k|>T}|a_k|^{-1}$; in particular $\sum_{|a_k|>T}|a_k|^{-1}\le H(T)/T$.
+\item[(H3)] For $T>0$ we have $H(T)=m+\sum_k\min\{1,T/|a_k|\}=n(T)+T\sum_{|a_k|>T}|a_k|^{-1}$; in particular $\sum_{|a_k|>T}|a_k|^{-1}\le H(T)/T$.
 \end{enumerate}
 \end{lemma}
 
@@ -190,7 +190,7 @@ and $\varphi(b)-\varphi(a)=\int_a^b\varphi'_+(u)\dd u$ for $a<b$.
 
 (H2) The function $G(t)=\int_t^\infty n(\tau)\tau^{-2}\dd\tau$ is locally Lipschitz, and since $n$ is right-continuous, $G$ has the right derivative $-n(t)/t^2$ at every $t$. Hence $H=tG$ has the right derivative $G(t)-n(t)/t=(H(t)-n(t))/t$, and $\varphi'_+(u)=e^uH'_+(e^u)/H(e^u)=1-n(e^u)/H(e^u)$, which lies in $[0,1]$ because $0\le n\le H$. The function $\varphi$ is locally Lipschitz, hence absolutely continuous, and its derivative equals $\varphi'_+$ wherever it exists. So $\varphi(b)-\varphi(a)=\int_a^b\varphi'_+$, and $0\le\varphi'_+\le1$ gives the rest.
 
-(H3) Integration by parts for the Stieltjes measure $\dd n$ on $(T,R]$ gives $\sum_{T<|a_k|\le R}|a_k|^{-1}=n(R)/R-n(T)/T+\int_T^Rn(\tau)\tau^{-2}\dd\tau$. Let $R\to\infty$ and use $n(R)/R\to0$.
+(H3) Write $n(\tau)=m+\sum_k\one_{\{|a_k|\le\tau\}}$ in \eqref{eq:H}. By Tonelli's theorem, $H(T)=m+\sum_kT\int_{\max\{T,|a_k|\}}^\infty\tau^{-2}\dd\tau=m+\sum_k\min\{1,T/|a_k|\}$, and the terms with $|a_k|\le T$ add up to $n(T)-m$.
 \end{proof}
 
 \subsection{Circles and image measures}
@@ -353,8 +353,39 @@ Here $|G|/2\pi\ge1-\mu/\eta$ by Step~1, $p/\lambda\le2M/\lambda=2\mu/(1-\eta-\be
 
 (ii) Lemma~\ref{lem:count} charges only the total variation of $1/F_s'$ on the good set $G$, not the oscillation of $F_s'$ there. The rational structure \eqref{eq:levels}--\eqref{eq:critical} limits this variation to $O(\eta MN')$, and this is what makes $\delta$ linear in $\mu$.
 
-(iii) On a single circle the linear order in $\mu$ cannot be improved: in the numerical examples of Section~\ref{sec:numerics} with $M$ suitably aligned zeros just inside the circle, the deficiency $1-X(s)$ is about $\mu/2$ (Table~\ref{tab:circle}). The constants in $\delta$ are not optimal; in these examples $\delta$ is $27$ to $29$ times the observed deficiency.
+(iii) On a single circle the linear order in $\mu$ cannot be improved: by Proposition~\ref{prop:sharp}, for all integers $m,M\ge1$ and every $\eps>0$ there is a polynomial for which, at $s=1$ and for every $K\ge2$, we have $N'=m$, $M$ middle zeros, $\Phi=0$, and $1-X(1)\ge\mu/(2+\mu)-\eps$. The constants in $\delta$ are not optimal; in the examples of Table~\ref{tab:circle} with $d=10^{-4}$, $\delta$ is $28$ to $29$ times the observed deficiency.
 \end{remark}
+
+\begin{proposition}\label{prop:sharp}
+Let $m,M,L\ge1$ be integers with $(L-1)M<m-\frac12$, put $v:=m+\frac M2$ and $\theta_j:=\pi\bigl((2L-1)j+1\bigr)/v$ for $1\le j\le M$, and for $0<d<\frac12$ let
+\[
+f_d(z):=z^m\prod_{j=1}^M\Bigl(1-\frac z{(1-d)e^{i\theta_j}}\Bigr).
+\]
+For every $K\ge2$ the circle $\{|z|=1\}$ has $N'=m$, $M$ middle zeros and $\Phi=0$, so that $\mu=M/m$. If $X_d$ denotes the function \eqref{eq:X} for $f_d$, then
+\[
+\liminf_{d\to0^+}\bigl(1-X_d(1)\bigr)\ \ge\ \frac\mu{2+\mu}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\frac1K\le\frac12<1-d<1$, the zeros $a_j:=(1-d)e^{i\theta_j}$ are middle zeros, there are no near or far nonzero zeros, and $N'=m$. The condition on $L$ is equivalent to $(2L-1)M+1<2v$, so $0<\theta_1<\dots<\theta_M<2\pi$. Let $q=1-d$. By \eqref{eq:Fprime} and \eqref{eq:onefactor}, $F_1'(\theta)=v+\frac12\sum_jP_q(\theta-\theta_j)$, so
+\[
+G_d(\theta):=v\theta+\frac12\sum_{j=1}^M\int_{-\theta_j}^{\theta-\theta_j}P_q(t)\dd t
+\]
+is a branch of $\arg f_d(e^{i\theta})-\arg f_d(1)$. Replacing $F_1$ by $G_d$ rotates $\nu_1$, which does not change $X_d(1)$.
+
+Let $\theta\in[0,2\pi]$ with $\theta\ne\theta_j$ for all $j$. Since $0<\theta_j<2\pi$, the interval $[-\theta_j,\theta-\theta_j]$ has positive distance from $\pm2\pi$; it contains a neighbourhood of $0$ if $\theta>\theta_j$ and has positive distance from $0$ if $\theta<\theta_j$. As $q\to1$, $P_q\to0$ uniformly away from $2\pi\Z$, while its integral over a period is $2\pi$. Hence
+\[
+G_d(\theta)\to G_0(\theta):=v\theta+\pi\#\{j\colon\theta_j<\theta\}\qquad(d\to0^+).
+\]
+The function $G_0$ increases with slope $v$ between the points $\theta_j$, and $G_0(\theta_j-)=v\theta_j+\pi(j-1)=2\pi Lj$, $G_0(\theta_j+)=2\pi Lj+\pi$, $G_0(2\pi)=2\pi v+\pi M=2\pi(m+M)$. So $G_0$ maps $[0,2\pi]\setminus\{\theta_1,\dots,\theta_M\}$ injectively onto $[0,2\pi(m+M)]$ minus the $M$ disjoint intervals $[2\pi Lj,2\pi Lj+\pi]$.
+
+Let $I\subset(0,\pi)$ be an open interval and $\bar I$ its closure. The set $(\bar I+2\pi\Z)\cap[0,2\pi(m+M)]$ has measure $(m+M)|I|$, and it meets each removed interval $[2\pi Lj,2\pi Lj+\pi]$ in $\bar I+2\pi Lj$. Since $G_0$ has slope $v$, it follows that $|\{\theta\in[0,2\pi]\colon G_0(\theta)\in\bar I+2\pi\Z\}|=m|I|/v$. If $\theta\ne\theta_j$ for all $j$ and $G_0(\theta)$ lies outside the closed set $\bar I+2\pi\Z$, then $G_d(\theta)\notin I+2\pi\Z$ for all small $d$. By the reverse Fatou lemma,
+\[
+\limsup_{d\to0^+}\nu_1(I)=\limsup_{d\to0^+}\int_0^{2\pi}\one_{I+2\pi\Z}\bigl(G_d(\theta)\bigr)\dd\theta\le\bigl|\{\theta\colon G_0(\theta)\in\bar I+2\pi\Z\}\bigr|=\frac{m|I|}v,
+\]
+where $\nu_1$ is taken for $f_d$. Since $X_d(1)\le\nu_1(I)/|I|$ and $m/v=2/(2+\mu)$, we get $\limsup_{d\to0^+}X_d(1)\le2/(2+\mu)$, which is the assertion.
+\end{proof}
 
 \section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
 
@@ -369,7 +400,7 @@ C_3&:=\max\Bigl\{\frac{C_1\mu_0}{\ell_0},\frac1{\ell_0}\Bigr\}=\frac{C_1\mu_0}{\
 C_A&:=C_3(2\log K+1)+1=85.1856\ldots<85.19.
 \end{aligned}
 \end{equation}
-Here $1/\ell_0=15.494\ldots<C_1\mu_0/\ell_0$. The proof below works for any $K\ge2$, $\mu_0>0$ and $\eta\in(0,1)$ with $\eta+\beta_0<1$, with the constants defined by the same formulas. Numerically, the minimum of $C_A$ over these parameters is about $85.13$ (Section~\ref{sec:numerics}), so the choice above is essentially optimal for this argument.
+Here $1/\ell_0=15.494\ldots<C_1\mu_0/\ell_0$. The proof below works for any $K\ge2$, $\mu_0>0$ and $\eta\in(0,1)$ with $\eta+\beta_0<1$, with the constants defined by the same formulas. Numerically, the minimum of $C_A$ over these parameters is about $85.13$ (Section~\ref{sec:numerics}), so the choice above is essentially optimal for these formulas.
 
 \subsection{Good circles}
 
@@ -449,7 +480,7 @@ The radii depend only on $f$ and $\eps$, through the counting function $n$, and 
 \subsection{Proofs of the corollaries}
 
 \begin{proof}[Proof of Corollary~\ref{cor:conj}]
-Let $f$ have order $\rho\in(0,1)$, and let $0\le\kappa<1-C_A\rho$. Theorem~\ref{thm:A} with $\eps=1-C_A\rho-\kappa$ gives arbitrarily large $r$ with $A(r,S,f)\ge\kappa\alpha/2\pi$ for every sector $S$. So every such $\kappa$ is admissible, and $\kappa^*(\rho)\ge1-C_A\rho>1-86\rho$ by \eqref{eq:constants}.
+If $C_A\rho\ge1$ there is nothing to prove, since $\kappa=0$ is admissible. Otherwise, let $f$ have order $\rho$, and let $0\le\kappa<1-C_A\rho$. Theorem~\ref{thm:A} with $\eps=1-C_A\rho-\kappa$ gives arbitrarily large $r$ with $A(r,S,f)\ge\kappa\alpha/2\pi$ for every sector $S$. So every such $\kappa$ is admissible, and $\kappa^*(\rho)\ge1-C_A\rho>1-86\rho$ by \eqref{eq:constants}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:zero}]

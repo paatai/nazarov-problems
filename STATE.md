@@ -38,7 +38,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
 ## Fifth wave (launched 10:52 PT)
 - small-order-argument (P031-Q1 / N061): SOLVED (12:43 PT): κ*(ρ) ≥ 1 − 86ρ (NS04 conjecture true) and κ*(ρ) < 1 VERIFIED; paper written (12 pp.);
   paper audits 1, 2 running (bc-233517cb…, bc-c4e079c9…).
-- triangle-dissection (W001-Q2 / N230): constructor running (bc-187bb856…).
+- triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): first constructor timed out at 14:14 PT without saving; relaunched with strict incremental
   saving (bc-24313da0…).
 - burgers-continuity (P046-Q4 / N171): SOLVED (12:50 PT): H^r continuity at t = 0 on 𝕋 VERIFIED; paper written (13 pp.);

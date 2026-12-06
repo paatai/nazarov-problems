@@ -4210,7 +4210,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — no new admissible n found; finite impossibility results for grid-aligned pieces (certified SAT proofs): side 7 into 7, 14, 21 or 42 tile-made pieces, side 11 into 11 cell-made pieces; no heptiamond tiles a triangle of side ≤ 42; the question (e.g. n = 7) remains open; target paused'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: triangle-dissection
 - id: N231

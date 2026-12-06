@@ -210,9 +210,9 @@ Therefore $\E\,g(B_\tau,\tau)=\frac12\E\varphi_+(\tau)+\frac12\E\varphi_-(\tau)$
 \begin{remark}\label{rem:criterion}
 (a) Let $(x,y)\in J^\circ\times(0,\infty)$ and $N=1$. A Taylor expansion shows that the left side minus the right side of \eqref{eq:twopointM} equals $-\langle A_M(x,y)v,v\rangle+o(|v|^2)$ as $v=(a,b)\to0$. Hence (i) is necessary for \eqref{eq:twopointM}. Taking $a=0$ in \eqref{eq:twopointM} with $N=1$ shows that, for $x\in J$, the continuous function $y\mapsto M(x,|y|)$ is midpoint concave, hence concave, on $\R$; since it is even, it is nonincreasing on $[0,\infty)$. Hence (ii) is necessary as well (compare \cite[p.~8, footnote~1]{INV18}).
 
-(b) For $b=0$ the proof uses only (iii) and the inequality $M_{xx}+M_y/y\le0$ (the upper left entry of (i)); with $N=1$ this is the lemma of Barthe and Maurey~\cite{BM00} in the form of \cite[Lemma~A.4]{INV18}, whose proof we have followed, and the argument goes back to Davis~\cite{Dav76} (see \cite[Section~2]{INV18} for the history). The new ingredients are the correlated term $\beta B_t$ in the second coordinate, which produces the shift by $b$, and the observation that its It\^o correction $\beta^2(s_0+t)M_y/(2Y^3)$ in \eqref{eq:drift} is nonpositive by (ii). The shift $s_0>0$ keeps the process away from the line $y=0$, where $M$ need not be differentiable.
+(b) For $b=0$ the proof uses only (iii) and the inequality $M_{xx}+M_y/y\le0$ (the upper left entry of (i)); with $N=1$ this is the lemma of Barthe and Maurey~\cite{BM00} in the form of \cite[Lemma~A.4]{INV18}, whose proof we have followed, and the argument goes back to Davis~\cite{Dav76} (see \cite[Section~2]{INV18} for the history). The new ingredients are the correlated term $\beta B_t$ in the second coordinate, which produces the shift by $b$, and the observation that its It\^o correction $\beta^2(s_0+t)M_y/(2Q^3)$ in \eqref{eq:drift} is nonpositive by (ii). The shift $s_0>0$ keeps the process away from the line $y=0$, where $M$ need not be differentiable.
 
-(c) Hypothesis (iii) cannot simply be dropped: by the computation sketched in Remark~\ref{rem:pgt2}, for $2<p<9/4$ the function $M_p$ of \cite{IV17}, which satisfies (i) and (ii), violates \eqref{eq:twopointM} already for $N=1$ and $y=b=0$.
+(c) Hypothesis (iii) cannot simply be dropped: by the computation sketched in Remark~\ref{rem:pgt2} (whose expansions we verified symbolically but do not derive in full), for $2<p<9/4$ the function $M_p$ of \cite{IV17}, which satisfies (i) and (ii), violates \eqref{eq:twopointM} already for $N=1$ and $y=b=0$.
 \end{remark}
 
 \section{Hermite functions}\label{sec:hermite}
@@ -263,7 +263,7 @@ Let $k>1$.
 (c) Apply (b) with $(\nu,c)=(k,R_k)$, then with $(k-1,R_k)$, and, if $k>2$, with $(k-2,R_k)$. Finally, $H_{k+1}(R_k)=R_kH_k(R_k)-kH_{k-1}(R_k)=-H_k'(R_k)$ by \eqref{eq:recur}.
 \end{proof}
 
-Part (c) is consistent with the interlacing of zeros described in \cite[Lemma~7]{IV17}, which is based on \cite{EM99}; on the half-line $[R_k,\infty)$ the short argument above suffices.
+Part (c) says that $H_{k-1}$, $H_{k-2}$ and, for $k>2$, $H_{k-3}$ have no zeros in $[R_k,\infty)$. This is consistent with \cite[Lemma~7]{IV17}, taken from \cite[Theorem~3.1]{EM99}, which gives the number of real zeros of $H_\nu$ and states that each zero increases with $\nu$; on the half-line $[R_k,\infty)$ the short argument above suffices.
 
 \begin{lemma}[Turán-type inequality]\label{lem:turan}
 For $\nu\in\R$ let $T_\nu:=H_\nu^2-H_{\nu-1}H_{\nu+1}$ on $(0,\infty)$. Then
@@ -464,7 +464,7 @@ In \cite{INV17,INV18} functions satisfying \eqref{eq:twopointM} are produced as 
 \begin{equation}\label{eq:maininequality}
 2U(P,s)\ge U\big(P+a,\sqrt{s^2+a^2}\big)+U\big(P-a,\sqrt{s^2+a^2}\big),
 \end{equation}
-together with concavity, convexity and coercivity assumptions \cite[(11) and Theorem~2.3]{INV17}. For $p=3/2$ the function $M_{3/2}=\re(x+iy)^{3/2}$ arises in this way from the cubic $U_2$, which satisfies \eqref{eq:maininequality} with equality; this is formula (16) of \cite{INV17} mentioned in the quotation above. By Proposition~\ref{prop:dual}(c), for every $p\in(1,2)$ the function $M_p$ is obtained from $U_k$ by the same Legendre-type transformation, in the parametric form of \cite[(34)--(35)]{INV18} (with $q=-s$): $M_p(x,y)=Px-sy+U_k(P,s)$, $(x,y)=(-\partial_PU_k,\partial_sU_k)$. The next proposition shows that for $p<3/2$ the exact dual $U_k$ cannot be used in \cite[Theorem~2.3]{INV17}.
+together with concavity, convexity and coercivity assumptions \cite[(10)--(12) and Theorem~2.3]{INV17}. For $p=3/2$ the function $M_{3/2}=\re(x+iy)^{3/2}$ arises in this way from the cubic $U_2$, which satisfies \eqref{eq:maininequality} with equality; this is formula (16) of \cite{INV17} mentioned in the quotation above. By Proposition~\ref{prop:dual}(c), for every $p\in(1,2)$ the function $M_p$ is obtained from $U_k$ by the same Legendre-type transformation, in the parametric form of \cite[(34)--(35)]{INV18} (with $q=-s$): $M_p(x,y)=Px-sy+U_k(P,s)$, $(x,y)=(-\partial_PU_k,\partial_sU_k)$. The next proposition shows that for $p<3/2$ the exact dual $U_k$ cannot be used in \cite[Theorem~2.3]{INV17}.
 
 \begin{lemma}\label{lem:fourth}
 Let $V$ be of class $C^6$ in a neighbourhood of $(P,s)$, $s>0$, and assume $V_{PP}+V_s/s=0$ there. Then, as $a\to0$,
@@ -502,7 +502,7 @@ For $3/2<p<2$ we have $1<k<2$, so $-(k-2)>0$ and $H_{k-3}>0$ on $(0,\infty)$ by 
 \end{remark}
 
 \begin{remark}[$p>2$; sketch]\label{rem:pgt2}
-For $p>2$ put $k=1/(p-1)\in(0,1)$. Theorem~1 of \cite{IV17} covers these exponents as well, with $M_p(x,y)=x^pF_k(y/x)$ and $F_k$ defined by \eqref{eq:Fdef}, where now $R_k<0$ is the rightmost real zero of the Hermite function $H_k$ on $\R$ (see \cite[Section~1.2, Lemma~7, Corollary~10]{IV17}). We sketch why the cube analogue fails for $2<p<9/4$ already for $n=1$; we only outline the computation. Let $f(\pm1)=1\pm a$ with $a>0$ small, so that $\E f=1$ and $|\nabla f|\equiv a$. Only small values of $t$ enter, and as $t\to0$ we have $z(t)\to+\infty$. Inserting \eqref{eq:asympt} for $\nu=k-1,k,k+1$ into $t=kH_{k-1}(z)/H_k(z)$ and into \eqref{eq:Fdef} gives, as $z\to\infty$,
+For $p>2$ put $k=1/(p-1)\in(0,1)$. Theorem~1 of \cite{IV17} covers these exponents as well, with $M_p(x,y)=x^pF_k(y/x)$ and $F_k$ defined by \eqref{eq:Fdef}, where now $H_\nu$ denotes the Hermite function on all of $\R$ of \cite[Section~1.2]{IV17}, which coincides with \eqref{eq:Hdef} on $(0,\infty)$ by Lemma~\ref{lem:H}(d), and $R_k<0$ is the rightmost real zero of $H_k$ (see \cite[Section~1.2, Lemma~7, Corollary~10]{IV17}). We sketch why the cube analogue fails for $2<p<9/4$ already for $n=1$; we only outline the computation. Let $f(\pm1)=1\pm a$ with $a>0$ small, so that $\E f=1$ and $|\nabla f|\equiv a$. Only small values of $t$ enter, and as $t\to0$ we have $z(t)\to+\infty$. Inserting \eqref{eq:asympt} for $\nu=k-1,k,k+1$ into $t=kH_{k-1}(z)/H_k(z)$ and into \eqref{eq:Fdef} gives, as $z\to\infty$,
 \[
 t=\frac kz\Big(1+\frac{k-1}{z^2}+O(z^{-4})\Big),\qquad F_k=1-\frac{k+1}{2z^2}-\frac{7(k^2-1)}{8z^4}+O(z^{-6}),
 \]
@@ -514,7 +514,7 @@ and then, from $M_p(1\pm a,a)=(1\pm a)^pF_k(a/(1\pm a))$,
 \[
 \E M_p(f,|\nabla f|)-(\E f)^p=\frac{M_p(1+a,a)+M_p(1-a,a)}{2}-1=\frac{p(p-1)(p-2)(9-4p)}{12}\,a^4+O(a^6).
 \]
-Both expansions are valid for every $p>1$, and we checked them with a computer algebra system and numerically (Section~\ref{sec:numerics}). The coefficient of $a^4$ is negative for $1<p<2$, in accordance with Theorem~\ref{thm:main}, but positive for $2<p<9/4$; for these $p$ the inequality $\E M_p(f,|\nabla f|)\le(\E f)^p$ fails on $\{-1,1\}$. On the other hand, for $p>2$ the function $M_p$ satisfies (i) by \cite[(17)]{IV17} and (ii) because $F_k$ is decreasing \cite[Section~1.2]{IV17}; correspondingly, (iii) fails: for $0<k<1$ the computation in the proof of Proposition~\ref{prop:conditions}(iii) shows that $\tau\mapsto M_p(x,\sqrt\tau)$ is concave, since then $(\log\psi)'=(k-1)T_{k-1}/(H_kH_{k-1})<0$.
+Both expansions are valid for every $p>1$, and we checked them with a computer algebra system and numerically (Section~\ref{sec:numerics}). The coefficient of $a^4$ is negative for $1<p<2$, in accordance with Theorem~\ref{thm:main}, but positive for $2<p<9/4$; for these $p$ the inequality $\E M_p(f,|\nabla f|)\le(\E f)^p$ fails on $\{-1,1\}$. On the other hand, for $p>2$ the function $M_p$ satisfies (i) by \cite[(17)]{IV17} and (ii) because $F_k$ is decreasing \cite[Section~1.2]{IV17}; correspondingly, (iii) fails: for $0<k<1$ the computation in the proof of Proposition~\ref{prop:conditions}(iii) shows that $\tau\mapsto M_p(x,\sqrt\tau)$ is concave, since then $(\log\psi)'=(k-1)T_{k-1}/(H_kH_{k-1})<0$ on $(R_k,\infty)$: there $H_k>0$, while $H_{k-1}>0$ and $T_{k-1}>0$ on all of $\R$ because $k-1<0$ \cite[Lemmas~7 and~8]{IV17}.
 \end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
@@ -563,7 +563,7 @@ $1.9$ & $10/9$ & $0.1347856799$ & $0.9595424139$ & $1.042163416$ & $0.9585186178
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
 
-\begin{thebibliography}{INV18}
+\begin{thebibliography}{DIRX26}
 
 \bibitem[BM00]{BM00}
 F.~Barthe and B.~Maurey, \emph{Some remarks on isoperimetry of Gaussian type}, Ann. Inst. H. Poincaré Probab. Statist. \textbf{36} (2000), no.~4, 419--434.
@@ -571,8 +571,17 @@ F.~Barthe and B.~Maurey, \emph{Some remarks on isoperimetry of Gaussian type}, A
 \bibitem[Bec89]{Bec89}
 W.~Beckner, \emph{A generalized Poincaré inequality for Gaussian measures}, Proc. Amer. Math. Soc. \textbf{105} (1989), no.~2, 397--400.
 
+\bibitem[BIM27]{BIM}
+D.~Beltran, P.~Ivanisvili, and J.~Madrid, \emph{On sharp isoperimetric inequalities on the hypercube}, Trans. Amer. Math. Soc. \textbf{380} (2027), 533--552, doi:10.1090/tran/9743; arXiv:2303.06738.
+
 \bibitem[Dav76]{Dav76}
 B.~Davis, \emph{On the $L^p$ norms of stochastic integrals and other martingales}, Duke Math. J. \textbf{43} (1976), no.~4, 697--704.
+
+\bibitem[DIR26]{DIR}
+P.~Durcik, P.~Ivanisvili, and J.~Roos, \emph{Sharp isoperimetric inequalities on the Hamming cube near the critical exponent}, Adv. Math. \textbf{503} (2026), Paper No.~111264, doi:10.1016/j.aim.2026.111264; arXiv:2407.12674.
+
+\bibitem[DIRX26]{DIRX}
+P.~Durcik, P.~Ivanisvili, J.~Roos, and X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent}, preprint, 2026, arXiv:2602.20462.
 
 \bibitem[EM99]{EM99}
 Á.~Elbert and M.~E.~Muldoon, \emph{Inequalities and monotonicity properties for zeros of Hermite functions}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{129} (1999), no.~1, 57--75.
@@ -594,6 +603,9 @@ P.~Ivanisvili and A.~Volberg, \emph{Poincaré inequality $3/2$ on the Hamming cu
 
 \bibitem[MRT49]{MRT49}
 B.~S.~Madhava Rao and V.~R.~Thiruvenkatachar, \emph{On an inequality concerning orthogonal polynomials}, Proc. Indian Acad. Sci. Sect. A \textbf{29} (1949), 391--393.
+
+\bibitem[NR23]{NR23}
+P.~Nayar and J.~Rutkowski, \emph{A short direct proof of the Ivanisvili--Volberg inequality}, in: R.~Eldan, B.~Klartag, A.~Litvak, and E.~Milman (eds.), Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2020--2022, Lecture Notes in Math. \textbf{2327}, 2023, pp.~291--296, doi:10.1007/978-3-031-26300-2\_10.
 
 \end{thebibliography}
 
