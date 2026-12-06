@@ -70,7 +70,7 @@ out.append(r"\fill (%.4f,0) circle (0.022) (%.4f,0) circle (0.022);" % (a, -a))
 out.append(r"\draw (0,0) circle (0.022);")
 for s in (1, -1):
     out.append(r"\draw (-0.03,%.4f)--(0.03,%.4f) (0,%.4f)--(0,%.4f);" % (s * 0.26777, s * 0.26777, s * 0.26777 - 0.03, s * 0.26777 + 0.03))
-out.append(r"\node[below] at (%.3f,-0.03) {\small $a_+$}; \node[below] at (%.3f,-0.03) {\small $a_-$};" % (a, -a))
+out.append(r"\node[below] at (%.3f,-0.15) {\small $a_+$}; \node[below] at (%.3f,-0.15) {\small $a_-$};" % (a, -a))
 out.append(r"\node[above right] at (0.0,0.27) {\small $s_+$}; \node[below right] at (0.0,-0.27) {\small $s_-$};")
 out.append(r"\node[above] at (0.75,0.36) {\small $W_+$}; \node[below] at (0.75,-0.36) {\small $W_-$};")
 out.append(r"\end{tikzpicture}")

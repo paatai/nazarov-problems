@@ -1,0 +1,176 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Neighbouring basins of the gradient flow of the Gaussian entire function potential},pdfauthor={Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{corC}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Crit}{Crit}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Leb}{Leb}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\wind}{wind}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\diam}{diam}
+\renewcommand{\Re}{\re}
+\renewcommand{\Im}{\im}
+\raggedbottom
+
+\begin{document}
+
+\title[Neighbouring basins of the GEF gradient flow]{Neighbouring basins of the gradient flow of the Gaussian entire function potential}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60G15, 65G40}
+\keywords{Gaussian entire function, gradient flow, basins of attraction, saddle connection, Morse--Smale, mass transport, Palm measure, computer-assisted proof}
+
+\begin{abstract}
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg showed that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$. They asked for a proof that the mean number of basins neighbouring a typical basin equals $\frac83$, and they expected that on average $8$ basins meet at a local maximum of $U$. We prove that almost surely $U$ has no saddle--saddle connections. Consequently the descending separatrices of the saddles end at zeros and the ascending ones end at local maxima, and a mass transport argument gives the identities behind both predictions: the expected number of descending separatrices ending at the sink of the basin of the origin is $\frac83$, and the expected number of ascending separatrices ending at a typical local maximum is $8$. The separatrices do not match neighbours one to one. By a computer-assisted proof in ball arithmetic, with positive probability two distinct saddles join the same two zeros, and with positive probability both ascending separatrices of a saddle end at the same local maximum. Hence the expected number of neighbours of a typical basin is strictly smaller than $\frac83$, and the mean number of basins meeting at a typical local maximum is strictly smaller than $8$. Simulations indicate that the first deficit is about $2\cdot10^{-6}$ and the second about $0.078$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Transportation to random zeros}
+The Gaussian entire function (GEF) is the random entire function
+\begin{equation}\label{eq:gef}
+f(z)=\sum_{k\ge0}\xi_k\frac{z^k}{\sqrt{k!}},
+\end{equation}
+where $\xi_0,\xi_1,\dots$ are independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|w|^2}$ on $\C$. Its zero set $\cZ_f$ is a translation-invariant point process of intensity $1/\pi$ \cite{ST04,HKPV09}. Nazarov, Sodin and Volberg \cite{NSV07} studied the random potential
+\[
+U(z)=U_f(z)=\log|f(z)|-\tfrac12|z|^2,
+\]
+whose law is invariant under the isometries of the plane, and its gradient flow $\dot Z=-\nabla U(Z)$. In the sense of distributions $\Delta U=2\pi\sum_{a\in\cZ_f}\delta_a-2$, so the zeros are the sinks of the flow. The basin $B(a)$ of a zero $a$ consists of $a$ and of the points whose gradient curve terminates at $a$. Nazarov, Sodin and Volberg proved that almost surely each basin is bounded by finitely many smooth gradient curves and has area exactly $\pi$, and that the basins cover the plane up to a set of measure zero \cite[Theorem~1.2]{NSV07}. They also obtained sharp tail bounds for the diameter of a basin and for the distance from a point to the sink of its basin. Thus $z\mapsto a_z$, the zero whose basin contains $z$, is a translation-invariant allocation of Lebesgue measure to the zeros, with rapidly decaying tails.
+
+\subsection{The questions}
+Section~12.3 of \cite{NSV07} concerns the statistics of this random partition. We quote it verbatim; the reference [DSZ] is \cite{DSZ04}, and Section~9 is a section of \cite{NSV07}.
+
+\begin{quote}\small
+There are several interesting questions related to the statistics of our random partition of the plane. We say that two basins are neighbours if they have a common gradient curve on the boundary. By $N_z$ we denote the number of basins $B$ neighbouring the basin $B_z$. Clearly, $N_z$ equals the number of saddle points of the potential $U$ connected with the sink $a_z$ by gradient curves. Heuristically, since almost surely each saddle point is connected with two sinks,
+\[
+\E N_z = 2\, \frac{{\rm mean\ number\ of\ saddle\ points\ per\ unit\ area}}{{\rm mean\ number\ of\ zeroes\ per\ unit\ area}}\,.
+\]
+Douglas, Shiffman and Zelditch proved in [DSZ] that the mean number of saddle points of $U$ per unit area is $\frac4{3\pi}$. (They proved this for another closely related ``elliptic model'' of Gaussian polynomials. It seems that their proof also works for G.E.F.) Hence the question:
+
+\smallskip\noindent\textbf{Question 12.3.} \emph{Prove that $\E N_z = \frac83$.}
+
+\smallskip\noindent We are also interested in the behaviour of the tails of the random variable $N_z$:
+
+\smallskip\noindent\textbf{Question 12.4.} \emph{Find the order of decay of $\P\{N_z > N\}$ as $N\to \infty$.}
+
+\smallskip\noindent Another characteristic of the random partition is the number $M$ of basins that meet at the same local maximum. Taking into account the result from [DSZ], we expect that its average equals $8$. It is also interesting to look at the decay of the tails of $M$. Probably, some lower bound can be extracted from the analysis of perturbations of the polynomial $z^n-1$ similar to the one we did in Section~9.
+\end{quote}
+
+The same heuristic appears in \cite[\S2.2.3]{NS10} and in \cite[\S3]{Abr22}, where it is noted that an answer requires proving the two identities.
+
+\subsection{Results}
+Almost surely all critical points of $U$ are nondegenerate \cite[Lemma~7.2]{NSV07}. Since $\Delta U=-2$ off the zeros, each of them is either a local maximum or a saddle. A saddle $s$ has two \emph{descending separatrices}, the gradient curves that start at $s$ and along which $U$ decreases, and two \emph{ascending separatrices}, the gradient curves that terminate at $s$; we follow the latter upward from $s$. For a zero $a$ and a local maximum $m$ let
+\begin{align*}
+S(a)&=\#\{\text{descending separatrices that end at }a\},\\
+\deg(m)&=\#\{\text{ascending separatrices that end at }m\},
+\end{align*}
+where separatrices of all saddles are counted. These are incidence counts: a saddle both of whose descending separatrices end at $a$ contributes $2$ to $S(a)$. Let $N(a)$ be the number of basins neighbouring $B(a)$, in the sense of the quotation, and let $M(m)$ be the number of basins whose closure contains $m$. Let $a_0$ be the sink of the basin that contains the origin, which is almost surely well defined \cite{NSV07}, and put $N_0=N(a_0)$ and $S_0=S(a_0)$. By stationarity, the law of $N_z$ does not depend on $z$, so $N_0$ is the random variable of Question~12.3. Finally, $\E^0_\cM$ denotes the Palm expectation with respect to the point process of local maxima (Section~\ref{sec:A2}), that is, the expectation at a typical local maximum.
+
+\begin{thmA}
+Let $f$ be the GEF.
+\begin{itemize}
+\item[(A1)] Almost surely $U$ has no saddle--saddle connection, that is, no gradient curve starts at a saddle and terminates at a saddle. Consequently, almost surely every descending separatrix terminates at a zero of $f$, and every ascending separatrix, traced upward, terminates at a local maximum of $U$.
+\item[(A2)] $\E S(a_0)=\frac83$ and $\E^0_\cM[\deg]=8$.
+\item[(A3)] The saddles and the local maxima of $U$ form stationary point processes of intensities $\frac4{3\pi}$ and $\frac1{3\pi}$.
+\end{itemize}
+\end{thmA}
+
+Part (A3) is known. It is stated by Abreu \cite[Theorem~1]{Abr22}, with densities taken with respect to the measure $\dd m/\pi$, and by Haimi, Koliander and Romero \cite[\S6.8]{HKR22}; for the elliptic model of Gaussian polynomials it goes back to Douglas, Shiffman and Zelditch \cite{DSZ04}. We include a short proof (Section~\ref{sec:A3}) because the proof of (A2) uses it and because the hypotheses of the Rice formula have to be checked for the field whose zeros are the critical points.\footnote{The sentence right after \cite[Theorem~1]{Abr22} gives the expected number of local maxima in a set $\Omega$ as $\frac13|\Omega|$ with $|\Omega|$ the Lebesgue measure; with the normalisation $\dd m/\pi$ used in that theorem the value is $|\Omega|/(3\pi)$, in agreement with (A3).}
+
+Our second theorem shows that the separatrices do not match neighbours one to one. A \emph{double edge} consists of two distinct saddles $s\ne s'$ and two distinct zeros $a\ne b$ such that each of $s$ and $s'$ has one descending separatrix ending at $a$ and the other ending at $b$. A \emph{bridge} is a saddle both of whose ascending separatrices end at the same local maximum.
+
+\begin{thmB}
+Let $f$ be the GEF.
+\begin{itemize}
+\item[(i)] With positive probability $a_0$ is an endpoint of a double edge. Consequently $\P(N_0<S_0)>0$ and $\E N_0<\frac83$.
+\item[(ii)] With positive probability $U$ has a bridge, and at the local maximum $m$ of a bridge $M(m)\le\deg(m)-1$. Consequently $\E^0_\cM[M]<8$.
+\end{itemize}
+\end{thmB}
+
+Quantitatively (Theorem~\ref{thm:B}), $\E N_0\le\frac83-\P(\sup_{|z|\le3}|f-g_D|\le10^{-7})$ and $\E^0_\cM[M]\le 8-3\pi\,\P(\sup_{|z|\le3.5}|f-g_B|\le10^{-7})$, where
+\[
+g_D(z)=\Bigl(z^2-\frac{41}{20}\Bigr)e^{z^4/5},\qquad g_B(z)=z\,e^{z}.
+\]
+The two probabilities are positive but very small. The configurations of $g_D$ and $g_B$, drawn in Figure~\ref{fig:configs}, persist for all entire functions within $10^{-7}$ of them; this is proved with interval (ball) arithmetic, and the verification is described in detail in Section~\ref{sec:cert}.
+
+\begin{corC}
+Question~12.3 of \cite{NSV07} has a negative answer as stated: $\E N_z<\frac83$ for every $z$. The mean number of basins that meet at a typical local maximum is strictly smaller than $8$. The predicted values $\frac83$ and $8$ are the exact means of the incidence counts $S(a_z)$ and $\deg$.
+\end{corC}
+
+By Proposition~\ref{prop:palm} below, the law of the configuration seen from $a_0$ is the Palm law of the zero process, so $\E N_0$ is also the mean of $N$ at a typical zero, and Theorem~B(i) can be read in either way.
+
+\subsection{Where the word ``Clearly'' fails}
+By (A1), each saddle $s$ sends its descending separatrices to two zeros $a_1(s)$ and $a_2(s)$, and its ascending separatrices, together with $s$, form an arc of the common boundary of $B(a_1(s))$ and $B(a_2(s))$ (Lemma~\ref{lem:sides}). The boundaries of the basins consist of such arcs. Therefore (Lemma~\ref{lem:NS})
+\[
+N(a)\le\#\{s:\ \text{exactly one descending separatrix of $s$ ends at }a\}\le S(a),
+\]
+and $N(a)=S(a)$ unless one of the following occurs at $a$.
+\begin{itemize}
+\item[(L)] A \emph{loop saddle}: both descending separatrices of a saddle $s$ end at $a$. Then $s$ contributes $2$ to $S(a)$ and nothing to $N(a)$.
+\item[(D)] A double edge with endpoint $a$: two saddles contribute $2$ to $S(a)$ but only one neighbour.
+\end{itemize}
+The second sentence of the quotation asserts that $N(a)$ equals the number of saddles connected with $a$, which fails at (D). The heuristic ``each saddle point is connected with two sinks'' counts the sinks with multiplicity, which is how (A2) treats them. Theorem~B(i) shows that (D) happens with positive probability. We do not know whether (L) does (Section~\ref{sec:open}). For maxima, $M(m)\le\deg(m)$ always (Lemma~\ref{lem:sectors}), with strict inequality at a bridge (Lemma~\ref{lem:bridge}); double edges do not lower $M$.
+
+The two graphs behind these counts are dual to each other. Let $G$ be the plane graph whose vertices are the zeros and whose edges are the saddles, each saddle joining the endpoints of its descending separatrices. Let $K$ be the \emph{skeleton} of \cite[\S12.4]{NSV07}: its vertices are the local maxima, and its edges are the boundary curves of the basins, that is, the saddles together with their ascending separatrices. By (A1) both are well-defined locally finite plane graphs, and the faces of $G$ correspond to the maxima and the faces of $K$ to the basins. In these terms $S(a)$ is the degree of $a$ in $G$, $\deg(m)$ is the degree of $m$ in $K$, $N(a)$ is the number of distinct neighbours of $a$ in $G$, and $M(m)$ is the number of distinct vertices on the boundary of the face of $G$ that contains $m$. A loop saddle is a loop of $G$; a double edge is a pair of parallel edges of $G$, that is, a $2$-edge cut of $K$; and a bridge is a loop of $K$, that is, an isthmus (in graph-theoretic language, a bridge) of $G$. Nazarov, Sodin and Volberg remark that the skeleton ``may have multiple edges and loops'' and ask whether finite parts of the skeleton obey non-trivial topological restrictions almost surely \cite[Question~12.5]{NSV07}. Theorem~B shows that loops and $2$-edge cuts of the skeleton occur with positive probability.
+
+\subsection{Methods and related work}
+A saddle--saddle connection is a non-local event of codimension one. Bulinskaya-type lemmas for Gaussian fields \cite{AW09} exclude pointwise degeneracies, such as degenerate critical points, but not such events. The genericity of Morse--Smale gradient flows \cite{Sma61,Pei62,PdM82} is a Baire-category statement and says nothing about a particular Gaussian measure. Our proof of (A1) is a Gaussian version of the probe-family idea behind prevalence \cite{HSY92}. We perturb $f$ along lines $f+th$ with polynomial $h$. Along such a line the splitting of a connection is governed by a Melnikov integral \cite[\S4.10]{Per01}, \cite{Lic00}, whose weight $e^{-2\tau}$ comes from $\operatorname{div}(-\nabla U)=2$. By Walsh's theorem on polynomial approximation on arcs \cite{Wal27}, a special case of Mergelyan's theorem \cite[Theorem~20.5]{Rud87}, some polynomial $h$ makes the Melnikov integral of any given connection nonzero. On each line the parameters with a connection of a fixed type are then isolated, and the quasi-invariance of the law of $f$ under polynomial shifts, together with Fubini's theorem, gives (A1). The complex structure matters: for the GEF with real coefficients the real axis is invariant, and saddle connections along it occur with positive probability (Remark~\ref{rem:real}).
+
+For (A2), (A1) and the boundedness of all gradient curves, which follows from the long gradient curve theorem \cite[Theorem~1.4]{NSV07}, show that each saddle sends exactly two units of mass down to zeros and two units up to maxima. The mass transport principle and the fact that the allocation $z\mapsto a_z$ is balanced (all basins have area $\pi$) then give (A2); the identification of the law seen from $a_0$ with the Palm law is an instance of \cite[Theorem~13]{HP05} and \cite[Example~4.9]{LT09}.
+
+For Theorem~B we exhibit explicit entire functions with a double edge and a bridge that persist under all perturbations of size $10^{-7}$ in the supremum norm on a disk. Persistence is reduced to finitely many strict inequalities for $f$, $f'$, $f''$ on boxes, segments and circles, which are certified in ball arithmetic for all such perturbations at once. The full support of the GEF and its translation invariance then give positive probability. The conclusion contradicts the identification of neighbours with saddles made in \cite{NSV07,NS10,Abr22}, and in \cite[eq.~(9)]{CPP18} for the peaks of Gaussian random fields. For energy landscapes of atomic clusters, Doye and Massen observed empirically that excluding loops and multiple edges from the graph of minima and transition states reduces the number of edges by roughly $30\%$ \cite{DM05}.
+
+Monte Carlo simulations (Section~\ref{sec:numerics}) agree with (A2) and (A3) to three or four digits. They suggest that double edges are extremely rare, about $8\cdot10^{-7}$ per saddle, so that $\frac83-\E N_0\approx2\cdot10^{-6}$, while bridges are common, about $2\%$ of the saddles, so that $\E^0_\cM[M]\approx7.922$. No loop saddle was found among $2.5$ million saddles.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects notation and deterministic facts about the flow. Sections~\ref{sec:A1}--\ref{sec:A2} prove Theorem~A: (A1) in Section~\ref{sec:A1}, the endpoints of the separatrices in Section~\ref{sec:global}, (A3) in Section~\ref{sec:A3} and (A2) in Section~\ref{sec:A2}. Section~\ref{sec:counting} relates $N$, $S$, $M$ and $\deg$. Section~\ref{sec:robust} proves the robust configurations, Section~\ref{sec:cert} describes the computer-assisted verification and how to reproduce it, and Section~\ref{sec:B} completes the proof of Theorem~B. Section~\ref{sec:numerics} reports the numerical evidence and Section~\ref{sec:open} lists open problems.
+
+\begin{figure}[t]
+\centering
+\input{code/figure/fig_tikz.tex}
+\caption{Top: the double edge of $g_D$ (Proposition~\ref{prop:D}); the horizontal scale is the same as the vertical one. Bottom: the bridge of $g_B$ (Proposition~\ref{prop:B}). Zeros are drawn as dots, maxima as small circles and saddles as crosses. Thick curves are numerically traced separatrices: in the top panel the descending separatrices of the saddles $s_\pm$, which end at the zeros $a_\pm$; in the bottom panel the two ascending separatrices of the saddle $s$, which end at the maximum $m$, and, dashed, its descending separatrices along the real axis. Thin curves are the certified data: the saddle boxes, the zero and maximum disks, the segment $L$ and the walls $W_\pm$, $W_1$, $W_2$. The picture is an illustration; the proofs use only the certified inequalities.}
+\label{fig:configs}
+\end{figure}
+
+%PART2
+\end{document}

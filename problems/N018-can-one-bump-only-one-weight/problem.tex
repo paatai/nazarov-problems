@@ -63,7 +63,16 @@ Is there a reasonable Young function $\Phi$ (for instance with $\int^\infty dt/\
 \end{itemize}
 
 \section{Our progress}
-No progress yet. A project target exists for this problem (\texttt{targets/mini-observations}); this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction) --- answer to the literal question.
+
+The literal question has a negative answer: for $w=1_{[0,1]}$ and $v=1+|x|$ on $\mathbb R$ one has $\langle w\rangle_I\,\|v\|_{L^\infty(I)}\le3$ for every interval
+$I$ (so the one-sided bump condition holds for every Young function $\Phi$), while $M_{v^{1/2}}HM_{w^{1/2}}$ is unbounded on $L^2$ ($H$ the Hilbert
+transform): the tail $H(1_{[0,1]})(x)\sim1/(\pi x)$ is not square integrable against $v$. A single locally integrable pair supported in $[0,1]$
+also exists. This is a folklore-level observation; the separated (two-condition) bump conjecture is a different question (open in the
+refereed literature; an unrefereed 2026 preprint claims a proof for a class of $\Phi$).
+
+Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
+coauthors} (\texttt{paper/mini-observations/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.

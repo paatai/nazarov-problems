@@ -44,7 +44,7 @@
 \keywords{Random spherical harmonics, nodal domains, variance, Gaussian interpolation, Kac--Rice formula, functions of bounded variation}
 
 \begin{abstract}
-Let $N(f_n)$ be the number of nodal domains of the random Gaussian spherical harmonic $f_n$ of degree $n$. We prove that $\Var N(f_n)\le Cn^{7/2}$ for all $n$. This improves the bound $n^{4-2/15}$ that Nazarov and Sodin derived from their exponential concentration estimate; the conjectured order of growth is $n^2$. The proof adapts to the sphere the method by which Beliaev, McAuley and Muirhead proved the bound $R^{7/2}$ for the random plane wave in a box of side $R$. That method has two steps: an exact formula for the variance along the Gaussian (Ornstein--Uhlenbeck) interpolation, and a termwise estimate of this formula by two-point Kac--Rice bounds for pivotal critical points together with the decay of correlations. On the sphere we derive the formula from the fact that the component count is a function of bounded variation on the $(2n+1)$-dimensional coefficient space, whose jump set is the discriminant. The inputs specific to the sphere are the antipodal pairing of critical points on the zero set and non-degeneracy estimates for two-point Gaussian vectors that are uniform in $n$. The constant $C$ is not effective, but $\limsup_{n\to\infty}n^{-7/2}\Var N(f_n)\le1/(\pi\sqrt2)$. Monte Carlo experiments, reported as evidence only, are consistent with the conjectured order $n^2$.
+Let $N(f_n)$ be the number of nodal lines (connected components of the zero set) of the random Gaussian spherical harmonic $f_n$ of degree $n$; the number of nodal domains is $N(f_n)+1$. We prove that $\Var N(f_n)\le Cn^{7/2}$ for all $n$. This improves the bound $n^{4-2/15}$ that Nazarov and Sodin derived from their exponential concentration estimate; the conjectured order of growth is $n^2$. The proof adapts to the sphere the method by which Beliaev, McAuley and Muirhead proved the bound $R^{7/2}$ for the random plane wave in a box of side $R$. That method has two steps: an exact formula for the variance along the Gaussian (Ornstein--Uhlenbeck) interpolation, and a termwise estimate of this formula by two-point Kac--Rice bounds for pivotal critical points together with the decay of correlations. On the sphere we derive the formula from the fact that the component count is a function of bounded variation on the $(2n+1)$-dimensional coefficient space, whose jump set is the discriminant. The inputs specific to the sphere are the antipodal pairing of critical points on the zero set and non-degeneracy estimates for two-point Gaussian vectors that are uniform in $n$. The constant $C$ is not effective, but $\limsup_{n\to\infty}n^{-7/2}\Var N(f_n)\le1/(\pi\sqrt2)$. Monte Carlo experiments, reported as evidence only, are consistent with the conjectured order $n^2$.
 \end{abstract}
 
 \maketitle
@@ -54,7 +54,7 @@ Let $N(f_n)$ be the number of nodal domains of the random Gaussian spherical har
 \subsection{The question}
 Let $f_n=\sum_{k=1}^{2n+1}\xi_kY_k$, where $(Y_k)$ is an orthonormal basis of the space of spherical harmonics of degree $n$ in $L^2(\mathbb S^2)$ and $\xi_1,\dots,\xi_{2n+1}$ are independent standard Gaussian variables; the law of $f_n$ does not depend on the basis. Almost surely the zero set $\{f_n=0\}$ is a finite union of disjoint smooth closed curves. We denote their number by $N(f_n)$. The complement of $N$ disjoint smooth closed curves in $\mathbb S^2$ has $N+1$ components, so $f_n$ has $N(f_n)+1$ nodal domains and the two counts have the same variance.
 
-Nazarov and Sodin \cite{NS09} proved that $\E N(f_n)/n^2$ tends to a positive limit $a$, and that $N(f_n)/n^2$ concentrates exponentially around $a$: $\mathbb P(|N(f_n)/n^2-a|>\eps)\le C(\eps)e^{-c(\eps)n}$ for every $\eps>0$ \cite[Theorem~1.1]{NS09}. Their proof gives $c(\eps)\gtrsim\eps^{15}$ \cite[Remark~1.2]{NS09}. The first paragraph of the introduction (Section~1) of \cite{NS20} describes what is known about the variance. We quote it from the arXiv version, with the citation labels adapted to our bibliography:
+Nazarov and Sodin \cite{NS09} proved that $\E N(f_n)/n^2$ tends to a positive limit $a$, and that $N(f_n)/n^2$ concentrates exponentially around $a$: $\mathbb P(|N(f_n)/n^2-a|>\eps)\le C(\eps)e^{-c(\eps)n}$ for every $\eps>0$ \cite[Theorem~1.1]{NS09}. Their proof gives $c(\eps)\gtrsim\eps^{15}$ \cite[Remark~1.2]{NS09}. The first paragraph of the introduction (Section~1) of \cite{NS20} describes what is known about the variance. We quote an excerpt from it, namely its third to sixth sentences in the arXiv version, with the displayed formulas set inline and the citation labels adapted to our bibliography:
 
 \begin{quote}
 ``A beautiful Bogomolny-Schmit heuristics \cite{BS02} suggests that, for any $\eps>0$ and $n$ large enough, $n^{2-\eps}<\Var[N(f_n)]<n^{2+\eps}$. However, the rigorous bounds we are aware of are much weaker: $n^\sigma\lesssim\Var[N(f_n)]\lesssim n^{4-\sigma}$ with some $\sigma>0$. The upper bound with $\sigma=\frac2{15}$ follows from the exponential concentration of $N(f_n)$ around its mean (see \cite[Remark~1.2]{NS09}). The purpose of this paper is to prove the lower bound.''
@@ -91,7 +91,9 @@ Two features of the sphere need separate treatment. The first is the antipodal s
 We also record that the odd and second Wiener chaos components of $N$ vanish (Proposition~\ref{prop:chaos}); this is known \cite[Corollary~2.18]{GMPPS25}. We have not found in the literature a bound for $\Var N(f_n)$ better than $n^{4-2/15}$; this exponent is also quoted for spherical harmonics in \cite{BMM22}. Nevertheless, an expert will regard Theorem~\ref{thm:main} as the expected outcome of the method of \cite{BMM25} on the sphere. Our contribution is a complete proof in this setting.
 
 \subsection{Limitations}
-Since $s_n\le\frac14$, we have $V(n)\ge c\,n^{7/2}$ (Remark~\ref{rem:limit}). Hence any argument that bounds the pivotal kernel termwise stops at the exponent $\frac72$, on the sphere as in the plane. Going further would require cancellations in the sign-changing kernel $J(\xi)J(\eta)K(p(\xi),p(\eta))$ of Theorem~\ref{thm:identity}, i.e.\ decorrelation of pivotal events. In our Monte Carlo experiments $\Var N(f_n)/n^2$ stays between $0.11$ and $0.14$ for $10\le n\le160$ (Section~\ref{sec:remarks}), consistent with the conjectured order $n^2$. We do not improve the lower bound $\Var N(f_n)\ge n^\sigma$ of \cite{NS20}. For planar fields more is known. For the random plane wave at certain levels the variance is at least of order $R^3$ \cite{BMM22}. For fields with integrable correlations the variance is of volume order \cite{BMM25}, and a central limit theorem holds \cite{BMM24}.
+Since $s_n\le\frac14$, the majorant $V(n)$ is itself at least $c\,n^{7/2}$ (Remark~\ref{rem:limit}). So the chain of estimates used here cannot give an exponent below $\frac72$; the same is true of the planar majorant of \cite{BMM25}. We expect that every bound which discards the signs of the kernel $J(\xi)J(\eta)K(p(\xi),p(\eta))$ of Theorem~\ref{thm:identity} also stops at $\frac72$, but we have not proved this: it would require a lower bound for the density of pairs of pivotal critical points. To go further one has to exploit cancellations in this sign-changing kernel, i.e.\ decorrelation of pivotal events. In our Monte Carlo experiments the ratio $\Var N(f_n)/n^2$ lies roughly between $0.11$ and $0.14$ for $10\le n\le160$ (Section~\ref{sec:remarks}), consistent with the conjectured order $n^2$. We do not improve the lower bound $\Var N(f_n)\ge n^\sigma$ of \cite{NS20}.
+
+For stationary fields on $\R^d$ more is known. For the random plane wave at certain levels the variance is at least of order $R^3$ \cite{BMM22}. For fields with integrable correlations, $\Var N(R)=\sigma^2R^d+o(R^d)$ with an explicit constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}; its positivity is known only for a restricted class of fields. Under polynomial decay of correlations with an exponent greater than $9d$ (more precisely, of the kernel of a moving-average representation of the field; the Bargmann--Fock field is an example), a central limit theorem with volume-order normalization holds \cite{BMM24}.
 
 \section{Setting and standing facts}\label{sec:setting}
 
@@ -104,7 +106,7 @@ For $p\in\Sph$ we fix an orthonormal basis $(e_1,e_2)$ of $T_p\Sph$ and write $\
 \end{gather*}
 For $\xi\notin\Delta$, the zero set $Z(f_\xi)$ is a finite disjoint union of smooth closed curves, and $N(\xi)$ denotes their number. On $\Delta$, which is Lebesgue-null (Lemma~\ref{lem:regular}), we set $N:=0$. Thus $N(f_n)$ has the law of $N(X)$.
 
-Let $X,\tilde X$ be independent $N(0,I_D)$ vectors and $X^t:=tX+\sqrt{1-t^2}\,\tilde X$ for $t\in[0,1]$. For $0\le t<1$ let $\gamma_t$ be the density of $(X,X^t)$ on $\R^D\times\R^D$, and put $\Phi(t):=\E[N(X)N(X^t)]$. For $p,q\in\Sph$ let
+Let $X,\tilde X$ be independent $N(0,I_D)$ vectors and $X^t:=tX+\sqrt{1-t^2}\,\tilde X$ for $t\in[0,1]$. For $0\le t<1$ let $\gamma_t$ be the density of $(X,X^t)$ on $\R^D\times\R^D$, and put $\Phi(t):=\E[N(X)N(X^t)]$. For centred random vectors $U,V$ we write $\Cov U:=\E[UU^T]$ for the covariance matrix of $U$ and $\Cov(U,V):=\E[UV^T]$ for the cross-covariance matrix. For $p,q\in\Sph$ let
 \begin{equation}\label{eq:twopoint}
 A:=M(p)M(p)^T=\Cov U_X(p),\quad B:=M(p)M(q)^T=\Cov\big(U_X(p),U_X(q)\big),\quad S:=A-B^TA^{-1}B .
 \end{equation}
@@ -126,10 +128,10 @@ $S$ is the conditional covariance of $U_X(q)$ given $U_X(p)$. By (F5) below, $\d
 \noindent(F6) $Z(f_{\lambda\xi})=Z(f_\xi)$ for $\lambda\neq0$. Hence $N(\lambda\xi)=N(\xi)$ and $\lambda\Delta=\Delta$.
 
 \begin{proof}[Proof of (F2)]
-Rotations about the axis through $p$ preserve the law of $f_X$. Rotating the frame by an angle $\varphi$ fixes $f(p)$, multiplies $w:=e_1f(p)+ie_2f(p)$ by $e^{i\varphi}$, and multiplies $a+ib$ by $e^{2i\varphi}$. Hence $\E[(a+ib)f(p)]$, $\E[(a+ib)w]$, $\E[(a+ib)\bar w]$ and $\E[(a+ib)^2]$ are multiplied by $e^{2i\varphi}$, $e^{3i\varphi}$, $e^{i\varphi}$ and $e^{4i\varphi}$ respectively, so all four vanish. Thus $(a,b)$ is uncorrelated with, hence independent of, $U_X(p)$, and $\Cov(a,b)=\sigma_n^2I_2$ for some $\sigma_n^2$. To compute $\sigma_n^2$, integrate Bochner's formula $\frac12\Delta|\nabla g|^2=|\nabla^2g|^2+\langle\nabla g,\nabla\Delta g\rangle+\nu^{-2}|\nabla g|^2$ over $\Sph$ for $g\in\Hn$. This gives $\int|\nabla^2g|^2=(1-\nu^{-2})\int|\nabla g|^2=(1-\nu^{-2})\int g^2$. Apply it to $g=f_X$ and take expectations; by (F5), $\E|\nabla^2f_X(x)|^2$ does not depend on $x$, and $\E f_X(x)^2=1$, so $\E|\nabla^2f_X(p)|^2=1-\nu^{-2}$. Since $|\nabla^2f|^2=\frac{f^2}2+2(a^2+b^2)$, we get $\frac12+4\sigma_n^2=1-\nu^{-2}$.
+Rotations about the axis through $p$ preserve the law of $f_X$. Rotating the frame by an angle $\varphi$ fixes $f(p)$, multiplies $w:=e_1f(p)+ie_2f(p)$ by $e^{i\varphi}$, and multiplies $a+ib$ by $e^{2i\varphi}$. Hence $\E[(a+ib)f(p)]$, $\E[(a+ib)w]$, $\E[(a+ib)\bar w]$ and $\E[(a+ib)^2]$ are multiplied by $e^{2i\varphi}$, $e^{3i\varphi}$, $e^{i\varphi}$ and $e^{4i\varphi}$ respectively, so all four vanish. Thus $(a,b)$ is uncorrelated with, hence independent of, $U_X(p)$, and $(a,b)$ has covariance matrix $\sigma_n^2I_2$ for some $\sigma_n^2$. To compute $\sigma_n^2$, integrate Bochner's formula $\frac12\Delta|\nabla g|^2=|\nabla^2g|^2+\langle\nabla g,\nabla\Delta g\rangle+\nu^{-2}|\nabla g|^2$ over $\Sph$ for $g\in\Hn$. This gives $\int|\nabla^2g|^2=(1-\nu^{-2})\int|\nabla g|^2=(1-\nu^{-2})\int g^2$. Apply it to $g=f_X$ and take expectations; by (F5), $\E|\nabla^2f_X(x)|^2$ does not depend on $x$, and $\E f_X(x)^2=1$, so $\E|\nabla^2f_X(p)|^2=1-\nu^{-2}$. Since $|\nabla^2f|^2=\frac{f^2}2+2(a^2+b^2)$, we get $\frac12+4\sigma_n^2=1-\nu^{-2}$.
 \end{proof}
 
-\section{The discriminant and the structure of $N$}\label{sec:bv}
+\section{The discriminant and the structure of \texorpdfstring{$N$}{N}}\label{sec:bv}
 
 \begin{lemma}\label{lem:regular}
 \begin{enumerate}
@@ -289,7 +291,7 @@ Let $n\ge3$, assume \ND, and let $0<t<1$. Then
 \[
 \iint_{\Dreg^2}|K(p(\xi),p(\eta))|\,\gamma_t(\xi,\eta)\,d\Haus^{D-1}(\xi)\,d\Haus^{D-1}(\eta)=\frac14\iint_{\Sph^2}|K(p,q)|\,p_t(p,q)\,dA(p)\,dA(q),
 \]
-where $\Sigma_t:=\Cov\big(U_X(p),U_{X^t}(q)\big)=\begin{pmatrix}A&tB\\tB^T&A\end{pmatrix}$ and
+where $\Sigma_t=\begin{pmatrix}A&tB\\tB^T&A\end{pmatrix}$ is the covariance matrix of the six-dimensional vector $(U_X(p),U_{X^t}(q))$ and
 \[
 p_t(p,q):=(2\pi)^{-3}(\det\Sigma_t)^{-1/2}\,\E\Big[|\det\nabla^2f_X(p)|\,|\det\nabla^2f_{X^t}(q)|\ \Big|\ U_X(p)=0,\ U_{X^t}(q)=0\Big].
 \]
@@ -338,7 +340,7 @@ Let $0<\rho<\pi\nu$ and $\theta:=\rho/\nu$. Let $\gamma$ be the unit-speed great
 \begin{lemma}\label{lem:structure}
 \begin{enumerate}
 \item[(a)] $B=\begin{pmatrix}k&k'&0\\-k'&-k''&0\\0&0&\tilde q\end{pmatrix}$, where $k=k(\rho)$ and $\tilde q:=P_n'(\cos\theta)/\nu^2=-k'(\rho)/(\nu\sin\theta)$.
-\item[(b)] $s_n(\rho)=\det G_4(\rho)\,(1-g(\theta)^2)$, where $G_4(\rho):=\Cov\big(f(p),e_1f(p),f(q),e_1f(q)\big)$ and $g(\theta):=2\tilde q=P_n'(\cos\theta)/P_n'(1)$.
+\item[(b)] $s_n(\rho)=\det G_4(\rho)\,(1-g(\theta)^2)$, where $G_4(\rho)$ is the covariance matrix of $(f(p),e_1f(p),f(q),e_1f(q))$ and $g(\theta):=2\tilde q=P_n'(\cos\theta)/P_n'(1)$.
 \item[(c)] $s_n(\pi\nu-\rho)=s_n(\rho)$ and $0\le s_n\le\det A=\frac14$.
 \end{enumerate}
 \end{lemma}
@@ -367,7 +369,7 @@ Here we used $1-\cos\theta\ge\frac{\theta^2}2(1-\frac{\theta^2}{12})$, $\theta^2
 \begin{enumerate}
 \item[(a)] The process $\mathsf X(r):=f_X(\gamma(r))$ is stationary with covariance $k(r)=\sum_{j=0}^nw_j\cos(\lambda_jr)$, where $w_j=a_ja_{n-j}>0$, $\sum_jw_j=1$, $\lambda_j=(n-2j)/\nu\in(-1,1)$ and $a_j=\binom{2j}j4^{-j}$.
 \item[(b)] The spectral moments $m_{2i}:=\sum_jw_j\lambda_j^{2i}=(-1)^ik^{(2i)}(0)$ are $m_0=1$, $m_2=\frac12$, $m_4=\frac{3\lambda-2}{8\lambda}$ and $m_6=\frac{5\lambda^2-10\lambda+8}{16\lambda^2}$, where $\lambda:=\nu^2$; moreover $m_{2i}\le m_2$ for $i\ge1$.
-\item[(c)] $D_4(n):=\det\Cov(\mathsf X,\mathsf X',\mathsf X'',\mathsf X''')(0)=(m_0m_4-m_2^2)(m_2m_6-m_4^2)=\frac{(\lambda-2)^2(\lambda-6)}{512\lambda^3}$. It increases with $n$, and $D_4(3)=\frac{25}{36864}=(\frac5{192})^2$.
+\item[(c)] The determinant $D_4(n)$ of the covariance matrix of $(\mathsf X(0),\mathsf X'(0),\mathsf X''(0),\mathsf X'''(0))$ equals $(m_0m_4-m_2^2)(m_2m_6-m_4^2)=\frac{(\lambda-2)^2(\lambda-6)}{512\lambda^3}$. It increases with $n$, and $D_4(3)=\frac{25}{36864}=(\frac5{192})^2$.
 \end{enumerate}
 \end{lemma}
 
@@ -471,7 +473,7 @@ Since $s_n\le\frac14$, we have $s_n^{-1/6}\ge2^{1/3}$, and therefore
 \[
 V(n)\ge\frac1{2\pi}\,\nu^4\int_{-1}^1|P_n(x)|\,dx\ge c\,n^{7/2},
 \]
-because $\int_{-1}^1|P_n|\asymp n^{-1/2}$. Thus every argument that bounds $|J(\xi)J(\eta)K|$ termwise is limited to the exponent $\frac72$. The same applies to \cite{BMM25} in the plane, where $\widetilde K\approx|K|$ replaces $K$; compare the discussion after \cite[Corollary~2]{BMM25}. Using Lemma~\ref{lem:far} together with the Laplace--Heine asymptotics with uniform remainder \cite[Theorem~8.21.13]{Sz75} instead of the Cauchy--Schwarz inequality, one finds $\lim_nV(n)/n^{7/2}=\frac1{2\pi}\big(\frac2\pi\big)^{3/2}\int_0^\pi\sqrt{\sin\theta}\,d\theta\approx0.1937$. This would improve the constant in (ii) to $0.1937$; we omit the routine details.
+because $\int_{-1}^1|P_n|\asymp n^{-1/2}$. Thus the chain of estimates in Section~\ref{sec:twopoint} cannot give an exponent below $\frac72$. The same is true of the planar majorant of \cite{BMM25}, where $\widetilde K\approx|K|$ replaces $K$; compare the discussion after \cite[Corollary~2]{BMM25}. This lower bound concerns the majorant only. We have not shown that the first quantity in the chain, $\int_0^1\iint_{\Dreg^2}|J(\xi)J(\eta)K(p(\xi),p(\eta))|\,\gamma_t\,d\Haus^{D-1}\,d\Haus^{D-1}\,dt$, is also of order $n^{7/2}$; this would require a lower bound for the density of pairs of pivotal critical points. Using Lemma~\ref{lem:far} together with the Laplace--Heine asymptotics with uniform remainder \cite[Theorem~8.21.13]{Sz75} instead of the Cauchy--Schwarz inequality, one finds $\lim_nV(n)/n^{7/2}=\frac1{2\pi}\big(\frac2\pi\big)^{3/2}\int_0^\pi\sqrt{\sin\theta}\,d\theta\approx0.1937$. This would improve the constant in (ii) to $0.1937$; we omit the routine details.
 \end{remark}
 
 \begin{remark}[Lower bound]

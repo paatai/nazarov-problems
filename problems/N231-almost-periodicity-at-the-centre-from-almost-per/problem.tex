@@ -101,10 +101,15 @@ boundary Bohr spectra lie a.e.\ in one countable set (item (c)), and open in gen
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- answer to the literal question.
 
-This problem is attached to the project target \texttt{mini-observations} (item O5); the coordinator will complete this
-section.
+The literal question has a negative answer: with one-sided index, $f_k(z)=z^k$; with two-sided index, a limit-periodic construction
+$f_k=\varphi_{\nu_2(k)+1}$ from outer functions $\varphi_m$ with $|\varphi_m|=e^{-m}$ off disjoint arcs and $\varphi_m(0)=1$ makes $(f_k(z))_k$ almost
+periodic for every $|z|=1$ while $(f_k(0))_k$ is not (the construction also works for Besicovitch/Weyl almost periodicity). The natural
+version with a uniform bound $\sup_k\|f_k\|_\infty<\infty$ and $k\in\mathbb Z$ remains open.
+
+Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
+coauthors} (\texttt{paper/mini-observations/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

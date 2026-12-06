@@ -1,0 +1,3 @@
+n=20 M=2000 seed=11 grid=240x480: mean domains/n^2=0.0720  Var N=45.88 +- 1.45  Var N/n^2=0.1147 +- 0.0036
+n=40 M=1000 seed=12 grid=480x960: mean domains/n^2=0.0636  Var N=198.38 +- 8.88  Var N/n^2=0.1240 +- 0.0055
+n=80 M=300 seed=13 grid=960x1920: mean domains/n^2=0.0606  Var N=879.44 +- 71.93  Var N/n^2=0.1374 +- 0.0112

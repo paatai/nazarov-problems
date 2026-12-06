@@ -212,16 +212,30 @@ $k$-fold iterate), and $M^{[p]+1}$ cannot be replaced by $M^{[p]}$.
 
 \subsection*{Scope and novelty}
 Proposition~\ref{prop:bump} answers the question in the form in which it is stated, and nothing
-more. The example is classical in spirit: the failure of one-sided conditions for singular
-integrals is well known (Cruz-Uribe and P\'erez remark that ``any condition must also be
-sufficient for the dual inequality'' \cite[\S1.2]{CUP}), and for the maximal operator alone a
-single bump does suffice \cite{Per95}. We therefore regard the proposition as folklore. The
-question that remains open, and which the authors presumably had in mind, is the
-\emph{separated bump conjecture} (see \cite[\S1.2]{NRV}, \cite{CRV}, \cite{Ler22}): in the
-notation above, whether the two conditions
-$\sup_I\ave{w}_I\|v\|_{L^\Phi(I)}<\infty$ and $\sup_I\ave{v}_I\|w\|_{L^\Phi(I)}<\infty$, each
-with only one weight bumped and with $\int^\infty\dd t/\Phi(t)<\infty$, imply the bound. Our
-example says nothing about it: for $I=[-R,R]$, $R\ge1$, one has $\ave{v}_I\ge R/2$ and
+more; we regard it as folklore. For the maximal operator a single bump suffices when it is
+placed on $w$: by a result of P\'erez \cite{Per95}, as recalled in \cite[\S5.1]{NRTV}, if
+$\int^\infty\dd t/\Phi(t)<\infty$ and $\sup_I\ave{v}_I\|w\|_{L^\Phi(I)}<\infty$, then
+$M_{v^{1/2}}\cM M_{w^{1/2}}$ is bounded on $L^2$. With the bump on $v$, as in the question, even
+the maximal operator fails for the pair of Proposition~\ref{prop:bump}: for $f=\one_{[0,1]}$,
+\[
+v^{1/2}\cM(w^{1/2}f)=v^{1/2}\cM w=v^{-1/2},\qquad
+\int_\R v^{-1}=\int_\R\cM w=\infty .
+\]
+Proposition~\ref{prop:bump}(ii) is this maximal-function obstruction carried over to $H$ through
+the common tail $1/x$ of $\cM w$ and $\pi H\one_{[0,1]}$. More generally, the failure of
+one-sided conditions for singular integrals is well known: Cruz-Uribe and P\'erez remark that
+``any condition must also be sufficient for the dual inequality'' \cite[\S1.2]{CUP}.
+
+The question that the authors presumably had in mind is the \emph{separated bump conjecture}
+(see \cite[\S1.2]{NRV}, \cite{CRV}, \cite{Ler22}): in the notation above, whether the two
+conditions $\sup_I\ave{w}_I\|v\|_{L^\Phi(I)}<\infty$ and $\sup_I\ave{v}_I\|w\|_{L^\Phi(I)}<\infty$,
+each with only one weight bumped and with $\int^\infty\dd t/\Phi(t)<\infty$, imply the bound. It
+is open in the refereed literature; Lerner \cite{Ler22} writes ``This conjecture is still
+open.'' A recent unrefereed preprint \cite{Zho} claims a proof in $L^2$ for a class of doubling
+Young functions, first for sparse operators and then, through sparse domination, for
+Calder\'on--Zygmund operators, and outlines an argument that removes the doubling assumption; we
+have not checked it. Our example says nothing about the conjecture: for $I=[-R,R]$, $R\ge1$, one
+has $\ave{v}_I\ge R/2$ and
 $\|w\|_{L^\Phi(I)}=1/\Phi^{-1}(2R)$, where $\Phi^{-1}(s)=\sup\{t:\Phi(t)\le s\}$, so the second
 condition fails whenever $\Phi(t)/t\to\infty$, in particular whenever
 $\int^\infty\dd t/\Phi(t)<\infty$.
@@ -236,8 +250,8 @@ A minute reflection suggests that there could be a natural generalization of the
 lemma and comparison lemma for the logarithmic potentials of probability measures.
 
 Let $u$ be a subharmonic function in the complex plane $\C$ with compactly supported Riesz
-measure $\mu$, $\mu(\C)\le 1$, and let $u\big\vert_{[0,1]}\le 0$. Let $E\subset[0,1]$ be a
-subset of positive measure such that $u\big\vert_E\le-\delta$.
+measure $\mu$, $\mu(\C)\le 1$, and let $u\Big\vert_{[0,1]}\le 0$. Let $E\subset[0,1]$ be a
+subset of positive measure such that $u\Big\vert_E\le-\delta$.
 
 \textbf{Problem.} \emph{Given $c$, $0<c<1$, estimate from below the length of the set
 $\{x\in[0,1]:\,u(x)\le-c\delta\}$.}
@@ -252,12 +266,16 @@ seems more natural to treat this problem by means of potential theory.
 The Riesz measure of $u$ is $\mu=(2\pi)^{-1}\Delta u$, so that $\log|z-a|$ has Riesz measure
 $\delta_a$. Following the first sentence of the quotation, we consider $u=U^\mu+C$ with
 $U^\mu(z)=\int\log|z-\zeta|\dd\mu(\zeta)$, $\mu\ge0$ compactly supported, $\mu(\C)\le1$, and
-$C\in\R$. (If an arbitrary harmonic summand were allowed, only the trivial bound
-$|\{u\le-c\delta\}|\ge|E|$ would survive, up to a factor $2$: let $g$ be the continuous function
-equal to $-\frac32$ on $[0,\varepsilon]$, to $-\frac c2$ on $[2\varepsilon,1]$, and linear in
-between, and let $u$ be a real polynomial with $|u-g|<\min\{\frac c4,\frac14\}$ on $[0,1]$;
-then $u\le0$ on $[0,1]$, and for $\delta=1$ we have $|E|\ge\varepsilon$ but
-$|\{u\le-c\}|\le2\varepsilon$.) We call $(u,E,\delta)$ \emph{admissible} if
+$C\in\R$; such $u$ satisfy the hypotheses of the second paragraph of the quotation. All our
+examples have this form with $\mu(\C)=1$, so they are admissible whether the problem is read for
+potentials of probability measures or for subharmonic functions whose Riesz measure has mass at
+most $1$. (If an arbitrary harmonic summand were allowed, only the trivial bound $|\{u\le-c\delta\}|\ge|E|$
+would survive, up to a factor $2$: let $g$ be the continuous function equal to $-\frac32$ on
+$[0,\varepsilon]$, to $-\frac c2$ on $[2\varepsilon,1]$, and linear in between, and let
+$u=\re P$, where $P$ is a polynomial with real coefficients and $|P-g|<\frac c4$ on $[0,1]$.
+Then $u$ is harmonic on $\C$, so its Riesz measure is $0$; moreover $u=P\le0$ on $[0,1]$, and for
+$\delta=1$ we have $|E|\ge\varepsilon$ but $|\{u\le-c\}|\le2\varepsilon$.) We call
+$(u,E,\delta)$ \emph{admissible} if
 $u$ is as above, $u\le0$ on $[0,1]$, $\delta>0$, and $E\subset[0,1]$ is a set of positive
 measure with $u\le-\delta$ on $E$. For given $u$ and $\delta$ the largest such $E$ is
 $\{x\in[0,1]:u(x)\le-\delta\}$, and we always take this set; we write
@@ -402,7 +420,7 @@ translates and dilates. For $0\le k\le1$, the poster \cite{IJNp} of Ivanisvili, 
 whose results appeared in \cite{IJN}, considers
 $(M_kf)(x)=\sup_{S\in\mathcal K:\,kS\ni x}|S|^{-1}\int_Sf$, where $kS$ is the homothetic copy of
 $S$ with the same centre and ratio $k$; ``Note that $M_0f$ is the usual centered maximal
-function operator.'' The abstract of the poster reads:
+function operator.'' The abstract of the poster begins:
 \begin{quote}
 Lerner's inequality in high dimensions can be formulated as follows: for every
 $p\in(1,\infty)$ and every $n\ge1$ there exists a constant $A(p,n)>1$ such that
@@ -502,16 +520,18 @@ truncation of the fixed point of \cite[Remark~1]{IJNp}.
 \subsection*{The question}
 F.~Nazarov's web page ``Unsolved problems'' \cite{Naz} begins with ``Here are some problems I
 tried but could not solve.'' Its problem~3, ``Almost periodic sequence of analytic
-functions'', reads (formulas are plain text in the original):
+functions'', reads (in the original the formulas are written in HTML, not \TeX):
 \begin{quote}
 Suppose that the functions $f_k$ are analytic in the unit disk and continuous up to the
 boundary. Suppose also that, for each $z$ on the unit circumference, the sequence $f_k(z)$ is
 almost periodic. Does it follow that the sequence $f_k(0)$ is almost periodic?
 \end{quote}
 The statement does not specify the index set ($k\ge0$ or $k\in\Z$), whether the $f_k$ are
-uniformly bounded, or the notion of almost periodicity. We show that the answer is negative for
-both index sets when no uniform bound is assumed, for Bohr's notion (Theorem~\ref{thm:ap}) and
-for the weaker notions of Weyl and Besicovitch (Proposition~\ref{prop:apmean}).
+uniformly bounded, or the notion of almost periodicity. For $k\ge0$ and Bohr's notion the
+functions $z^k$ already give a negative answer (Proposition~\ref{prop:onesided}). Without a
+uniform bound we obtain negative answers for both index sets, for Bohr's notion
+(Theorem~\ref{thm:ap}) and for the weaker notions of Weyl and Besicovitch
+(Proposition~\ref{prop:apmean}).
 
 \subsection*{Definitions}
 A trigonometric polynomial on $\Z$ is a finite sum $P(k)=\sum_jc_je^{i\lambda_jk}$ with
@@ -525,7 +545,9 @@ $\Z$. For sequences on $\Z$ define the seminorms
 \]
 The sequence $a$ is \emph{Besicovitch} (resp.\ \emph{Weyl}) almost periodic if for every
 $\varepsilon>0$ there is a trigonometric polynomial $P$ with $\|a-P\|_B\le\varepsilon$ (resp.\
-$\|a-P\|_W\le\varepsilon$); compare \cite{Bes}. Since
+$\|a-P\|_W\le\varepsilon$); compare \cite{Bes}. As for Bohr's notion, a one-sided sequence
+$(a_k)_{k\ge0}$ is called Weyl (resp.\ Besicovitch) almost periodic if it is the restriction of
+a Weyl (resp.\ Besicovitch) almost periodic sequence on $\Z$. Since
 $\|a\|_B\le\|a\|_W\le\sup_k|a_k|$, Bohr almost periodicity implies Weyl, which implies
 Besicovitch.
 
@@ -624,8 +646,9 @@ Let $\varphi_l'\in A(\D)$ satisfy $|\varphi_l'|=e^{-l}$ on $\T\setminus J_l$ and
 $\varphi_l'(0)=2^l$ (Lemma~\ref{lem:outer} with $\beta=l$, $s=l\log2$), and define $f_k'$ as in
 Theorem~\ref{thm:ap} with $\varphi'_l$ in place of $\varphi_l$. Then for every $\zeta\in\T$
 the sequence $(f_k'(\zeta))_{k\in\Z}$ is limit-periodic, hence almost periodic in the sense of
-Bohr, Weyl and Besicovitch, whereas $\|(f_k'(0))_{k\in\Z}\|_B=\infty$, so $(f_k'(0))_k$ is
-almost periodic in none of these senses.
+Bohr, Weyl and Besicovitch, and so is its restriction to $k\ge0$. On the other hand, every
+sequence $b$ on $\Z$ with $b_k=f_k'(0)$ for $k\ge1$ has $\|b\|_B=\infty$; hence neither
+$(f_k'(0))_{k\in\Z}$ nor $(f_k'(0))_{k\ge0}$ is almost periodic in any of these senses.
 \end{proposition}
 
 \begin{proof}
@@ -637,26 +660,36 @@ $\lfloor K/2^j\rfloor-\lfloor K/2^{j+1}\rfloor\ge K/2^{j+1}-1$. Hence, using $2^
 \sum_{k=1}^K2^{\nu(k)+1}\ \ge\ \sum_{j=0}^J\big(K-2^{j+1}\big)\ \ge\ (J+1)K-2^{J+2}
 \ \ge\ (J-1)K\ \ge\ (\log_2K-3)\,K .
 \]
-Since $\nu(-k)=\nu(k)$, the averages $\frac1{2K+1}\sum_{|k|\le K}|f_k'(0)|$ tend to infinity,
-and Lemma~\ref{lem:ap}(c) applies.
+Therefore $\|b\|_B\ge\limsup_{K\to\infty}(\log_2K-3)K/(2K+1)=\infty$ for every such $b$, and
+Lemma~\ref{lem:ap}(c) applies to $(f_k'(0))_{k\in\Z}$ and to every extension of
+$(f_k'(0))_{k\ge0}$ to $\Z$. The same bound shows that the one-sided averages
+$\frac1{K+1}\sum_{k=0}^K|f_k'(0)|$ tend to infinity, so the conclusion persists if the
+one-sided notions are defined directly through one-sided means.
 \end{proof}
 
 \begin{remark}[Unboundedness is forced in this construction]
-In both constructions $\sup_k\max_{\overline\D}|f_k|=\infty$, and this is unavoidable with
-small arcs: by Jensen's inequality,
-$0=\log|\varphi_l(0)|\le\int_\T\log|\varphi_l|\dd m\le-l\,(1-m(J_l))+m(J_l)\log\|\varphi_l\|_\infty$,
-so $\|\varphi_l\|_\infty\ge\exp\big(l\,(1-m(J_l))/m(J_l)\big)\to\infty$.
+In both constructions $\sup_k\max_{\overline\D}|f_k|=\infty$. This is unavoidable for any
+$\varphi_l\in A(\D)$ with $|\varphi_l|\le e^{-l}$ on $\T\setminus J_l$ and $|\varphi_l(0)|\ge1$:
+by Jensen's inequality,
+\[
+0\le\log|\varphi_l(0)|\le\int_\T\log|\varphi_l|\dd m\le-l\,(1-m(J_l))+m(J_l)\log\|\varphi_l\|_\infty,
+\]
+so $\log\|\varphi_l\|_\infty\ge l\,(1-m(J_l))/m(J_l)$, which is at least $l$ as soon as
+$m(J_l)\le\frac12$ (and $m(J_l)\to0$, the arcs being disjoint).
 \end{remark}
 
 \subsection*{Scope and novelty}
 These answers exploit two gaps in the formulation, the index set and the absence of a uniform
-bound. They are elementary, and we found no literature on the problem. The natural version of
-the question, with $k\in\Z$ and $\sup_k\max_{\overline\D}|f_k|<\infty$, remains open. Two
-comments on it. First, analyticity must enter any proof: the functions $f_k(z)=z^k$ for $k\ge0$
-and $f_k(z)=\bar z^{|k|}$ for $k<0$ are harmonic, bounded by $1$ and continuous on
-$\overline\D$, the sequences $(f_k(\zeta))_{k\in\Z}=(\zeta^k)_{k\in\Z}$ are almost periodic for
-$\zeta\in\T$, but $f_k(0)=\delta_{k0}$. Second, for bounded $f_k$ one has
-$f_k(0)=\int_\T f_k\dd m$, so $(f_k(0))_k$ is the average over $\zeta\in\T$ of the almost
+bound. They are elementary, and we found no literature on the problem. With a uniform bound,
+our examples cover only $k\ge0$ with Bohr's notion (Proposition~\ref{prop:onesided}). The
+natural version of the question, with $k\in\Z$ and $\sup_k\max_{\overline\D}|f_k|<\infty$,
+remains open as far as we know, and so do the uniformly bounded versions with $k\ge0$ for the
+notions of Weyl and Besicovitch. Two comments on the natural version. First, analyticity must
+enter any proof: the functions $f_k(z)=z^k$ for $k\ge0$ and $f_k(z)=\bar z^{|k|}$ for $k<0$ are
+harmonic, bounded by $1$ and continuous on $\overline\D$, the sequences
+$(f_k(\zeta))_{k\in\Z}=(\zeta^k)_{k\in\Z}$ are almost periodic for $\zeta\in\T$, but
+$f_k(0)=\delta_{k0}$. Second, $f_k(0)=\int_\T f_k\dd m$ for every $f_k\in A(\D)$, so for
+uniformly bounded $f_k$ the sequence $(f_k(0))_k$ is the average over $\zeta\in\T$ of the almost
 periodic sequences $(f_k(\zeta))_k$; the harmonic example shows that such averages need not be
 almost periodic, and the question is whether analyticity prevents this.
 
@@ -750,6 +783,10 @@ arXiv:1908.08425.
 \bibitem[Zb]{Zb}
 S.~Zbarsky, \emph{Lower bounds and fixed points for the centered {H}ardy--{L}ittlewood maximal
 operator}, J. Geom. Anal. \textbf{31} (2021), no.~1, 817--824; arXiv:1908.08487.
+
+\bibitem[Zho]{Zho}
+Y.~Zhou, \emph{The separated {O}rlicz bump theorem in {$L^2$}}, unrefereed preprint (2026),
+arXiv:2610.35949.
 
 \end{thebibliography}
 

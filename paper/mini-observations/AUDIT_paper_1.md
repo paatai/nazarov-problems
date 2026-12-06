@@ -278,3 +278,103 @@ The paper was copied with `cp -r` to `/tmp/audit_paper1_compile/` and built with
 - The `pdftotext` output is identical to that of the shipped `main.pdf`.
 - No git write command was run, and no file other than this report was written in the
   repository.
+
+---
+
+## Re-review of revised version
+
+Revised `main.tex` (793 lines, SHA-1 `060384fe…`) was compared with the audited version using
+`diff`. All 15 changed hunks were read in context, and each corresponds to an item in
+`REVISIONS.md`. `AUDIT_paper_2.md` was not read.
+
+### FINAL VERDICT: PASS
+
+All four required changes are correctly made, and no new error was introduced. All five optional
+points (e1)–(e5) were also adopted.
+
+### Required changes
+
+- **(a) Separated bump conjecture.** Fixed in §1 "Scope and novelty", lines 229–237, and in the
+  Introduction, lines 72–76.
+  - The conjecture is now called "open in the refereed literature", with Lerner's sentence
+    "This conjecture is still open." quoted. I found that sentence verbatim in Lerner's arXiv
+    source (2008.05866, subsection "On the separated bump conjecture"). The published PAMS PDF is
+    paywalled (HTTP 403), so I could not compare it, but this is standard practice.
+  - The new sentence about [Zho] matches the preprint. Its Theorem `thm:1side-bump` covers
+    doubling Φ, and Remark `rem:sparse-cz` passes from sparse operators to Calderón–Zygmund
+    operators through Lerner's domination theorem. The section "Further Remarks" describes the
+    argument without the doubling assumption. The paper adds "we have not checked it", which is
+    the right hedge.
+  - The arXiv API confirms the bibliography data for [Zho]: Yuekai Zhou, v1 24 Oct 2026, v2
+    8 Nov 2026, no journal reference.
+  - The Introduction now says the intended problems are "untouched by our examples" and no longer
+    makes an unqualified openness claim.
+- **(b) Pérez's maximal-function result.** Fixed in lines 214–227.
+  - The condition sup_I⟨v⟩_I‖w‖_{L^Φ(I)} < ∞ with ∫^∞dt/Φ < ∞ matches NRTV §5.1 exactly.
+  - The new display is correct. Since w^{1/2}1_{[0,1]} = w and 𝓜w = 1/v, the operator gives
+    v^{1/2}𝓜w = v^{−1/2}, and ∫v^{−1} = ∫𝓜w = ∞.
+  - The "common tail 1/x" remark is accurate: πH1_{[0,1]}(x) = log(x/(x−1)), which is at least
+    1/x and asymptotic to 1/x.
+- **(c) Index sets in §4.** Fixed in the definitions (lines 548–550), Proposition 4.5 and its
+  proof (lines 644–667), the question paragraph (lines 529–534), the abstract (lines 59–60) and
+  §4 "Scope and novelty".
+  - One-sided Weyl and Besicovitch almost periodicity is now defined by restriction, in the same
+    way as the existing one-sided Bohr definition.
+  - The new claim of Proposition 4.5, that every b on ℤ with b_k = f′_k(0) for k ≥ 1 has
+    ‖b‖_B = ∞, follows from (2K+1)^{-1}Σ_{|k|≤K}|b_k| ≥ (log₂K−3)K/(2K+1) → ∞. Any almost
+    periodic one-sided sequence extends to a two-sided Besicovitch almost periodic sequence, so
+    Lemma 4.1(c) then covers both index sets.
+  - The added remark about one-sided means is also right, because those averages diverge as
+    well.
+  - The abstract now reads "the version with k∈ℤ and uniformly bounded f_k remains open".
+  - §4 "Scope and novelty" lists the bounded cases correctly. Only k ≥ 0 with Bohr's notion is
+    covered. The cases k ∈ ℤ, and k ≥ 0 with Weyl or Besicovitch, are described as open "as far
+    as we know". This is consistent with the paper's own examples, since (δ_{k0}) has Weyl
+    seminorm 0.
+- **(d) Line 691.** The sentence now reads "f_k(0) = ∫_T f_k dm for every f_k ∈ A(D), so for
+  uniformly bounded f_k …", which is exactly the requested wording.
+
+### Other changed passages
+
+All of these were checked and are correct:
+
+- **§2 Conventions.**
+  - Every example is U^μ + C with μ(ℂ) = 1, so it is admissible under both readings of the BNS
+    hypotheses.
+  - In the parenthetical example, u = Re P with real coefficients is harmonic with Riesz
+    measure 0.
+  - The tolerance c/4 is enough. On [0,1], g ≤ −c/2 gives P < −c/4 ≤ 0. On [0,ε], P < −5/4. On
+    [2ε,1], P > −3c/4 > −c.
+- **BNS quotation.** It uses `\Big\vert` again, as in the source.
+- **Poster abstract.** "begins:" is accurate, because the abstract continues with "We show
+  that…".
+- **Nazarov's page.** The formulas are indeed written in HTML (`<b>f<sub>k</sub></b>`), and the
+  quotation remains verbatim.
+- **Remark 4.6.** Jensen's inequality with |φ_l(0)| ≥ 1 gives log‖φ_l‖_∞ ≥ l(1−m(J_l))/m(J_l),
+  which is at least l once m(J_l) ≤ 1/2. The remark now applies to both constructions.
+- **Introduction.** The framing of §§1, 2 and 4 is accurate.
+
+### Compilation and writing rules
+
+Only `main.tex` and the shipped PDF were copied to `/tmp/audit_paper1_rereview/`, and the copy
+was built with `latexmk -pdf`.
+
+- The build exits 0 after 3 pdflatex passes and produces 9 pages.
+- The log has no warnings, no overfull or underfull boxes, and no undefined references or
+  citations.
+- The `pdftotext` output is identical to that of the shipped `main.pdf`.
+- All 20 bibliography items, including [Zho], are cited.
+- The PDF Author field is "Paata Ivanisvili", and the Creator and Producer fields are blank.
+- A sweep for company and AI-product names finds only the acknowledgment line (line 697). The
+  other hits were "llm" inside "Bellman", a false positive.
+- I rendered page 3 and checked the new display visually.
+
+### Optional, not required
+
+- Lines 277–279: "We call (u,E,δ) admissible if u is as above". The nearest u defined above is now the
+  parenthetical Re P, so "u = U^μ + C as above" would be clearer. This ambiguity was already in
+  the audited version.
+- Lines 532–533: Theorem 4.4 is stated only for k ∈ ℤ. The k ≥ 0 Bohr case is already settled by
+  Proposition 4.2, so citing "(Proposition 4.2 and Theorem 4.4)" would be more precise.
+
+No git write command was run. Only this file was modified in the repository.

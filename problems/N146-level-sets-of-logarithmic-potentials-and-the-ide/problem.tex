@@ -51,7 +51,14 @@ For $0<c<1$, find the optimal lower bound for $|\{x\in[0,1]:u(x)\le-c\delta\}|$ 
 \end{itemize}
 
 \section{Our progress}
-No progress yet. A related observation (item O2) is under audit in the project target \texttt{targets/mini-observations}; this section will be completed by the coordinator.
+verified (passed hostile audit and blind reconstruction) --- partial (negative) result.
+
+The ``ideal'' bound $|\{u\le-c\delta\}\cap[0,1]|\ge|\{u\le-\delta\}\cap[0,1]|^c$ fails, and not only by a constant factor: there is no bound of
+the form $\kappa(c)\,|E|^c$ with $\kappa(c)>0$, for any $c\in(0,1)$. The potentials $u=m\log|z|+(1-m)\log|z-2|+\mathrm{const}$ with $m\to0$ give
+ratios tending to $0$. The question with exponent $c+\varepsilon$ (which the paper's polynomial comparison lemma suggests) remains open.
+
+Audit record: \texttt{targets/mini-observations/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Four remarks on questions of F.~Nazarov and
+coauthors} (\texttt{paper/mini-observations/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.

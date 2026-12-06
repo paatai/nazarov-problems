@@ -264,3 +264,66 @@ Missing: Zhou, arXiv:2610.35949 (item 1).
 ## 6. Compilation: clean
 
 I ran `cp -r` to `/tmp/audit2_compile` and then `latexmk -pdf`. The build succeeded: 9 pages, 0 LaTeX warnings, no undefined references or citations, and no overfull or underfull boxes. The PDF metadata has title "Four remarks on questions of F. Nazarov and coauthors" and author "Paata Ivanisvili". The extracted text of the rebuilt PDF is identical to that of the shipped `main.pdf`. All labels resolve to the numbering used above (Proposition 1.1, Remarks 1.2–1.4; Proposition 2.1, Theorem 2.2, (2.1)–(2.2), Corollary 2.3, Remarks 2.4–2.5; Proposition 3.1, Remark 3.2; Lemma 4.1, Proposition 4.2, Lemma 4.3, Theorem 4.4, Proposition 4.5, Remark 4.6).
+
+---
+
+## Re-review of revised version
+
+### Final verdict: PASS
+
+All four of my required changes are correctly made. I found no new error, and a temporary copy compiles cleanly. All seven of my optional points were adopted as well. Line numbers below refer to the revised `main.tex`.
+
+**What I compared.** I read `REVISIONS.md` and diffed the revised `main.tex` against the version I audited (my unmodified copy in `/tmp/audit2_compile/main.tex`). The diff has 11 hunks, and I checked every changed line. As before, I did not read `/workspace/targets/` or `AUDIT_paper_1.md`, ran no git write commands, and wrote nothing in the repository except this section.
+
+### My four required changes
+
+1. **Status of the separated bump conjecture: addressed correctly.**
+   - §1 (lines 229–237) now says the conjecture "is open in the refereed literature". It quotes Lerner [Ler22], "This conjecture is still open.", which I confirmed verbatim in the text of Lerner's paper (§6.3).
+   - It cites [Zho] = arXiv:2610.35949 as an unrefereed preprint that claims a proof in $L^2$ for a class of doubling Young functions, first for sparse operators and then, through sparse domination, for Calderón–Zygmund operators. It adds that the preprint outlines how to remove the doubling assumption, and says "we have not checked it". This matches the preprint's Theorem 2.5, Remark 7.2 and §8.
+   - The Introduction now says the intended problems are "untouched by our examples" instead of "remains open".
+   - The new bibliography entry is correct, and `\cite{Zho}` resolves.
+2. **Abstract item (4): addressed correctly.** It now reads "the version with $k\in\mathbb Z$ and uniformly bounded $f_k$ remains open". Introduction item (4) adds "when the $f_k$ are not required to be uniformly bounded".
+3. **One-sided Weyl/Besicovitch notions: addressed correctly.**
+   - **Definitions (lines 548–550).** One-sided Weyl/Besicovitch almost periodicity is now defined as the restriction of a two-sided sequence, mirroring the Bohr definition.
+   - **Proposition 4.5 statement.** It now covers both index sets: every $b$ on $\mathbb Z$ with $b_k=f_k'(0)$ for $k\ge1$ has $\|b\|_B=\infty$.
+   - **Proposition 4.5 proof (lines 663–667).** It derives $\|b\|_B\ge\limsup_K(\log_2K-3)K/(2K+1)=\infty$ and applies Lemma 4.1(c) to every extension. It also notes, correctly, that the one-sided means diverge too.
+   - **§4 "The question" and "Scope and novelty".** These now state exactly what is covered: with a uniform bound, only $k\ge0$ with Bohr's notion is answered (Proposition 4.2). They state as open, hedged with "as far as we know", the bounded case $k\in\mathbb Z$ and the bounded case $k\ge0$ for Weyl/Besicovitch.
+   - **Check of the statement.** Proposition 4.5's claim for $k\ge0$ in Bohr's sense is right: it follows because Besicovitch fails and Bohr implies Besicovitch.
+4. **The Pérez remark: addressed correctly.**
+   - §1 (lines 214–227) now places the bump on $w$, i.e. $\sup_I\langle v\rangle_I\|w\|_{L^\Phi(I)}<\infty$ with $\int^\infty dt/\Phi<\infty$, "as recalled in [NRTV, §5.1]". This matches P077 lines 1345–1353.
+   - A new display shows that the maximal operator also fails for the pair of Proposition 1.1: $v^{1/2}\mathcal M(w^{1/2}\mathbf 1_{[0,1]})=v^{1/2}\mathcal Mw=v^{-1/2}$, and $\int v^{-1}=\int\mathcal Mw=\infty$. This is correct.
+   - The sentence about the common $1/x$ tail of $\mathcal Mw$ and $\pi H\mathbf 1_{[0,1]}$ is also correct: $\mathcal Mw=1/x$ and $\pi H\mathbf 1_{[0,1]}=\log\frac{x}{x-1}\sim1/x$ for $x\ge1$.
+
+### Search for new errors: none found
+
+**Hand checks.**
+- §2 Conventions: the example is now $u=\operatorname{Re}P$ with $|P-g|<c/4$. With this tolerance, $P<-c/4<0$ on $[0,1]$, $P<-5/4$ on $[0,\varepsilon]$, and $P>-3c/4>-c$ on $[2\varepsilon,1]$, so the claims hold.
+- The new sentence that all examples have $\mu(\mathbb C)=1$ is true of Proposition 2.1, Theorem 2.2 and Remark 2.5.
+- Remark 4.6 now displays the Jensen chain with $|\varphi_l|\le e^{-l}$ off $J_l$ and $|\varphi_l(0)|\ge1$. The step "$\log\|\varphi_l\|_\infty\ge l$ once $m(J_l)\le\frac12$" is correct, and so is "$m(J_l)\to0$".
+- §4 "Scope and novelty" now says the mean-value identity holds for every $f_k\in A(\mathbb D)$. Correct.
+- The verbatim-policy sentence, `\Big\vert`, "begins:" and the HTML remark are all accurate.
+
+**Numerical checks** (`/tmp/audit2_checks/rereview.py`, output in `rereview.out`).
+- The harmonic-summand example, using Chebyshev polynomials with real coefficients, for $(c,\varepsilon)=(0.5,0.02)$, $(0.9,0.01)$ and $(0.1,0.02)$:
+  - $\max|P-g|<c/4$ and $\max_{[0,1]}P<0$;
+  - $|E|\ge\varepsilon$ and $|\{u\le-c\}|\le2\varepsilon$ in all three cases.
+- Proposition 4.5:
+  - $\min_{2\le K\le2^{20}}[\sum_{k=1}^K2^{\nu(k)+1}-(\log_2K-3)K]=10$;
+  - the lower bound for $\|b\|_B$ from the terms $k\ge1$ alone reaches 11.0 at $K=2^{20}$ (it tends to infinity);
+  - the one-sided averages are 4.18, 10.11 and 22.00 at $K=10$, $10^3$ and $2^{20}$.
+- Remark 4.6: $l(1-m(J_l))/m(J_l)\ge l$ for $l=1,\dots,5$.
+
+**Optional wording nits (non-blocking).**
+- Zhou's §8 removes both the doubling assumption and the monotonicity assumption on $\Phi(t)/(t\log t)$; the note mentions only doubling.
+- In §2 Conventions, "such $u$ satisfy the hypotheses of the second paragraph" refers to the class of $u$; the condition $u\le0$ on $[0,1]$ is imposed separately in the definition of admissibility, which follows.
+
+The author's decision not to cite the commented-out NRTV draft is reasonable. I had offered it only as supporting evidence, not as a required change.
+
+### Compilation of a temporary copy
+
+I copied the file to `/tmp/audit2_rereview` and ran `latexmk -pdf`.
+- **Build:** exit code 0, 9 pages, 0 LaTeX warnings, no errors, no undefined references or citations, no overfull or underfull boxes, and no "??" in the PDF text.
+- **Metadata:** title "Four remarks on questions of F. Nazarov and coauthors", author "Paata Ivanisvili", empty creator and producer fields.
+- **Shipped PDF:** the extracted text matches the shipped revised `main.pdf` exactly.
+- **Numbering:** unchanged (Proposition 1.1 through Proposition 4.5 and Remark 4.6).
+- **Writing rules:** still satisfied. The only author is Paata Ivanisvili, and company names appear only in the acknowledgment line "This work was done with Grok Bot and Cursor agents." (line 697).
