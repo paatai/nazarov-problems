@@ -416,9 +416,91 @@ The deficits are not quantified: the probabilities are positive but astronomical
   number of distinct sinks around $m$.
 * The certificates are uniform over the whole sup-norm ball $\mathcal F_\varepsilon(g,R_0)$, not just generic $f$. Theorem A is
   invoked only for the GEF realisation, which lies in $\Omega_0$ almost surely.
+* Measurability of $N_0$ and of $m\mapsto M(m)$ is taken for granted, in the same framework in which Theorem A treats $S$ and
+  $\deg$.
 
 ---
 
 ## Phase 2 — comparison with `constructor_B.md`
 
-(Appended after Phase 1 was complete; see below.)
+I opened `constructor_B.md` only after §§0–10 above were written. I compared it with my reconstruction, re-ran its certificates
+on a copy in `/tmp` so that its folders were not modified, and traced its configurations in floating point with my own code.
+
+### P2.1 Agreement on the architecture
+The written proof has the same four-part structure as my reconstruction:
+
+| Step | `constructor_B.md` | blind reconstruction |
+|---|---|---|
+| $N\le S$, strict at a double edge (bigon) | Lemma 7.2 | Lemma 1 |
+| $M\le\deg$ | Lemma 7.4 | Lemma 2(1) |
+| bridge (loop saddle at a maximum) gives $\deg\ge3$ and $M\le\deg-1$ | Lemma 7.5 | Lemma 2(2) |
+| robust bigon | Prop. D: $g_D=(z^2-\frac{41}{20})e^{z^4/5}$, $\varepsilon=10^{-7}$ on $\lvert z\rvert\le3$ | Prop. N: $g_N=(z^2-d^2)(z^4+r^4)$, $\varepsilon=2^{-30}$ on $\lvert z\rvert\le\frac72$ |
+| robust bridge | Prop. B: $g_B=ze^z$ | Prop. M: $g_M=(z-\frac3{10})((\frac{2z}5)^{12}-1)$ |
+| support lemma, translations $T_p$, Palm | §§1.2, 6, 8 | §4 |
+
+In both, the bigon mechanism is a pitchfork of the saddle on the imaginary axis between two real zeros. The functions and
+margins differ, but the geometry is the same. In both, the bridge is a saddle whose two ascending separatrices wrap around a
+zero to the same maximum.
+
+### P2.2 Differences (none affecting validity)
+1. **$\deg(m)\ge3$ at a bridge.**
+   * Constructor: uses (S0), "infinitely many saddles", together with the topology of the ascending basin $A(m)$.
+   * Mine: uses NSV boundedness of basins. If $\deg(m)=2$, the outer sector would be an unbounded subset of one basin.
+
+   Both arguments are correct. This step matters for the constructor, since $g_B=ze^z$ itself has $\deg(m)=2$; the third
+   separatrix exists only for $f$ in the full-probability event. My $g_M$ already has $\deg=14$.
+2. **$\deg(m)\ge1$.**
+   * Constructor: basins are increasing unions of disks, hence simply connected.
+   * Mine: a compact clopen set argument.
+
+   Both are correct.
+3. **Lemma 7.2 is slightly sharper** than my Lemma 1: it counts only saddles with exactly one descending separatrix at $a$.
+4. **Certification machinery** (independent implementations). Constructor:
+   * degree-theory saddle boxes with $\operatorname{Re}w<-1$, with exits obtained from convexity of $U$ in the ascending
+     direction;
+   * wall-and-arc trap regions (Lemmas 2.2 and 2.7);
+   * covers of the trap interior by grid cells with $f\neq0$ and $\nabla U\ne0$.
+
+   Mine:
+   * Krawczyk boxes, plus convexity (cone) blocks;
+   * tubes whose zero-freeness comes from the argument principle on the boundary;
+   * superlevel floods.
+
+   Its saddle-box condition $\operatorname{Re}w<-1$ is exactly my condition $\operatorname{Re}\tilde\psi>1$ (with $\kappa=1$).
+5. **Hypotheses.** Both proofs rely on the same inputs:
+   * Theorem A: no saddle–saddle connections, separatrix endpoints, $\mathbb ES_0=8/3$, $\mathbb E^0\deg=8$;
+   * NSV Thm 1.1 and Lemmas 7.2–7.3.
+
+   The constructor also uses $\lambda_{\max}=1/(3\pi)$, but only for the explicit constant $3\pi$ in
+   $\mathbb E^0M\le8-3\pi\,\mathbb P(A_B)$; strictness does not depend on it. It also makes measurability of $N_0$ and $M$
+   explicit, resolved by cross-reference to a lemma in `constructor_A.md`, which I did not check. My Phase 1 took measurability
+   for granted, as Theorem A does for $S$ and $\deg$. I add this to my caveats.
+
+### P2.3 Checks performed in Phase 2
+* **Constructor's certificates re-run.** On a `/tmp` copy, `verify_D.py --load` reports ALL CHECKS PASSED (5 095 boxes,
+  5.7 s), and `verify_B.py --load` reports ALL CHECKS PASSED (9 157 boxes, 38.6 s).
+* **Independent floating-point traces** (`/tmp/cbcheck/float_check.py`, RK4, not rigorous):
+  * $g_D$: saddle $0.267767\,i$ with $|w|=1.05101$; its two descending separatrices reach $+1.4318$ and $-1.4318$.
+  * $g_B$: saddle $-0.618034$ with $|w|=2.618$; both ascending separatrices reach the maximum $1.618034$ with $|w|=0.382$.
+* **Line-by-line reading** of Lemmas 2.1–2.7, Props. D and B, Lemmas 7.1–7.5 and §8. The orientation and normal conventions in
+  (D3) and (B2) agree with the derived traversal directions. The trap $T'$ in Prop. D receives both right separatrices through
+  $L$, which contains the right sides of $Q_\pm$. The translations in §8 put the origin inside a clean zero disk (bigon) and
+  the maximum inside $[0,1)^2$ (bridge).
+
+### P2.4 Minor remarks (not errors)
+* **(m1)** The polyline simplicity, wall disjointness and cover selection in Props. D and B use double-precision geometry with
+  margins $\ge10^{-9}$, far above rounding error ($\sim10^{-15}$) on exact double inputs. This is acceptable. It could be made
+  fully exact cheaply, as in my implementation (rational arithmetic, plus the argument principle instead of interior covers).
+* **(m2)** The explicit constant $3\pi$ depends on the value of $\lambda_{\max}$; the qualitative conclusion does not.
+* **(m3)** Measurability is handled through a document outside this comparison.
+
+### P2.5 Verdict
+**VALID (level 1).** My blind reconstruction proves Theorem B independently, with different explicit functions and an
+independent certification pipeline. It agrees with `constructor_B.md` on every essential step:
+* the two deterministic inequalities and their strictness criteria;
+* robust certified double-edge and bridge configurations;
+* the support lemma, stationarity and the Palm argument.
+
+I found no gap in the constructor's proof. Its computer-assisted propositions re-run successfully, and independent numerics
+confirm both configurations. Both proofs are conditional on Theorem A as provided and on the NSV almost-sure structure, which
+are hypotheses of the task.

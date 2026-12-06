@@ -49,4 +49,17 @@ E M < 8 (given Theorem A).
 - Overall verdict: **VALID WITH FIXES**.
 
 ### Blind reconstruction (level 1)
-- Pending (`blind_reconstruction_B.md`).
+- Agent: fresh subagent, 2026-12-06 01:42 PT. File: `blind_reconstruction_B.md` (code in `blind_code_B/`).
+- Phase 1: N ≤ S and M ≤ deg with strict inequality in both configurations, certified robustly with 128-bit interval arithmetic for
+  independent functions g_N = (z² − d²)(z⁴ + r⁴) (double edge) and g_M = (z − 3/10)((2z/5)^{12} − 1) (skeleton loop); support lemma,
+  stationarity and Palm calculus ⇒ E N_0 < 8/3 and Palm E M < 8.
+- Phase 2: constructor's proof has the same structure with different functions and certification; its verifiers pass on a /tmp copy;
+  floating-point traces confirm both configurations; no gaps. Minor remarks: geometric checks in double precision with margins; explicit
+  constant 3π depends on λ_max; measurability rests on Theorem A's Lemma 6.2 (checked in the hostile audit, F1).
+- Verdict: **VALID** (conditional on Theorem A — verified — and NSV's results).
+
+### Conclusion for Theorem B
+Hostile audit VALID WITH FIXES (F1 applied) + blind reconstruction VALID ⇒ **verified (passed hostile audit and blind reconstruction)**,
+2026-12-06 03:35 PT: E N_0 < 8/3 and Palm E M < 8 — NSV Question 12.3 ("prove E N_z = 8/3") has a NEGATIVE answer as literally stated (the
+correct identity is E S = 8/3 with multiplicity, Theorem A), and NSV's expectation E M = 8 fails likewise (the correct identity is
+Palm E deg = 8).

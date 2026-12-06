@@ -882,7 +882,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — partial result (Theorem A); Theorem B in progress
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, E N_z < 8/3; the correct identity E S = 8/3 holds with multiplicity'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
 - id: N066
@@ -910,7 +910,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — partial result (Theorem A); Theorem B in progress
+  our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails)
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
 - id: N068

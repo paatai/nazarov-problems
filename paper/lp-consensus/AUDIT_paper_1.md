@@ -238,3 +238,109 @@ Yes.
 - The `pdftotext` output of the fresh build is identical to that of the shipped `main.pdf`.
 
 *Scope: no git write commands were run, `AUDIT_paper_2.md` was not read, and scratch scripts lived only in `/tmp`.*
+
+---
+
+## Re-review of revised version
+
+### Final verdict: PASS
+
+All five of my required changes are correctly made. The re-run Table 1 is labelled as numerical evidence and is internally consistent. My own independent simulation, at the same numbers of runs, reproduces every row within 1.2 standard errors, including the contested $n=4000$ row. The revision introduces no new error. The three remarks at the end are optional and do not block acceptance.
+
+I read the revised `main.tex` (HEAD `fa3c1c4`), its full diff against the audited version `73663aa` (27 changed lines), `REVISIONS.md`, and in `sim/`: the header of `broom_sim.c`, `jobs.txt`, `runjob.sh`, `analyze.py` and `summary.json`.
+
+### My five required changes
+
+| # | Revised text | Check |
+|---|---|---|
+| R1 | Line 329: "smaller than $1.858\cdot10^{-4}$ at $n=1000$" | Correct. The true value is $1.8574783\ldots\cdot10^{-4}$, and $\E\tau_2(\epsilon)\le1.0002N$ is unchanged. |
+| R2 | Line 473: "$\bar B(n_0)=0.24098149\ldots<\frac14$" | Correct. The true value is $0.2409814907\ldots$ |
+| R3 | Line 316: "provided that" | Correct. |
+| R4 | The $n=4000$ row was replaced by a 40000-run re-run, with ratio $33.73\pm0.21$ | Superseded, and correctly so. $33.733=248.407/7.36395$ uses the unrounded means. I reproduced the row independently (below). |
+| R5 | Line 506: my wording, inserted verbatim | Correct. The author's new hub-at-$0.22$ runs and mine both support it. In mine, fast runs make up 2.9–7.5%, and the median is 1.03–1.10 times the mean; the author's figures are similar. |
+
+### The revised numerical section
+
+**Labelling.** Section 5 still opens with "This section is numerical evidence only; no proof uses it" and "All $\pm$ values are one standard error". The Table 1 caption still says "(numerical evidence only)". No proof refers to Section 5.
+
+**Internal consistency.** The table, the text and the author's `summary.json` agree.
+- Every Table 1 entry is the rounding of the corresponding unrounded value in `summary.json`, and $L=\lceil\sqrt n\rceil$ in every row.
+- The local exponents of the ratio between consecutive rows are $0.576$, $0.706$, $0.777$ and $0.857\pm0.047$. The text says "from $0.58$ to $0.86\pm0.05$".
+- The text's percentages match the counts:
+  - hub values above $0.233$: $423/40000=1.06\%$ at $n=250$ (text: $1.1\%$) and $19/20000=0.095\%$ at $n=1000$ (text: $0.1\%$);
+  - the maximum hub value, $0.2923$, occurs at $n=250$;
+  - $\tau_2(\frac14)>T_1$: $58/40000=0.145\%$ (text: $0.15\%$).
+- The hub-at-$0.22$ fit slope is $0.923$, matching $n^{0.92}$.
+- The counts of runs in $\cA$ match `REVISIONS.md`.
+- None of the replaced claims survives anywhere in the paper: $n^{0.69}$, $n^{0.93}$, "every run had $\tau_2\le T_1$", "hub at most $0.233$", "fast runs disappear", and "close to $2/(p_2-1)$".
+
+**Independent replication.** I wrote my own simulator, `/tmp/audit1_rereview/mybroom.c`, without reusing the author's code.
+- **Generator and seeds.** It uses a different generator (PCG64), seeded through splitmix64 from the tuple $(n,\text{run},p,\text{hub start})$. The seeds are therefore unrelated to the author's.
+- **Unpaired runs.** The $p=2$ and $p=3$ runs use independent streams, so each ratio standard error comes from the delta method for independent means.
+- **Validation.** In 2880 runs (each a $p=2$ and a $p=3$ simulation) with $30\le n\le400$, hub starting at $0$ and at $0.22$, it gives output identical to a naive one-value-per-vertex implementation on the same streams, in all fields. Its $p=3$ mean is within $2.4\cdot10^{-16}$ of a 40-digit root in 3000 random weighted instances.
+- **Run counts.** They are the same as in Table 1. The table below shows my value against the paper's; "max $|z|$" is the largest standardized difference over the two means and the ratio.
+
+| $n$ | runs | $\E\tau_2/N$, mine / paper | $\E\tau_3/N$, mine / paper | median $\tau_3/N$, mine (bootstrap SE) / paper | ratio, mine / paper | max $\lvert z\rvert$ |
+|---|---|---|---|---|---|---|
+| 250 | 40000 | $4.628\pm0.008$ / $4.621\pm0.008$ | $26.43\pm0.13$ / $26.34\pm0.13$ | $11.73\ (0.12)$ / $11.8$ | $5.71\pm0.03$ / $5.70\pm0.03$ | 0.66 |
+| 1000 | 20000 | $5.969\pm0.009$ / $5.984\pm0.009$ | $76.3\pm0.6$ / $75.8\pm0.6$ | $19.6\ (1.0)$ / $19.3$ | $12.78\pm0.11$ / $12.67\pm0.10$ | 1.18 |
+| 4000 | 40000 | $7.359\pm0.006$ / $7.364\pm0.006$ | $246.6\pm1.5$ / $248.4\pm1.5$ | $41.5\ (2.3)$ / $43.4$ | $33.51\pm0.21$ / $33.73\pm0.21$ | 0.82 |
+| 16000 | 4000 | $8.734\pm0.020$ / $8.73\pm0.02$ | $890\pm18$ / $864\pm18$ | $97\ (25)$ / $101$ | $101.9\pm2.1$ / $99.0\pm2.0$ | 1.00 |
+| 64000 | 400 | $10.15\pm0.06$ / $10.08\pm0.06$ | $3591\pm220$ / $3270\pm200$ | $462\ (450)$ / $481$ | $354\pm22$ / $325\pm20$ | 1.06 |
+
+- **The contested row is confirmed.** My $n=4000$ mean of $246.6\pm1.5$ lies 2.8 old standard errors below the old $314.68\pm24.17$. This supports the author's explanation that the old 200-run batch landed high by chance.
+- **The text's claims for $p=2$ hold in my runs.**
+  - Hub values above $0.233$ occurred in $448/40000=1.12\%$ of runs at $n=250$ (maximum $0.281$) and $22/20000=0.11\%$ at $n=1000$. There were none for $4000\le n\le64000$; the maximum at $n=4000$ was $0.2300$.
+  - $\tau_2(\frac14)>T_1$ occurred in $58/40000=0.145\%$ of runs at $n=250$ and never for $n\ge1000$.
+- **The $\cA$ claim holds.** At $n=250$, 1000, 4000, 16000 and 64000, there were 3503, 1882, 3714, 382 and 46 runs in $\cA$. Every one had $\tau_3(\frac14)>T$ and $f_T(z_L)=0$.
+- **The growth exponents agree.** My local exponents of the ratio are $0.581\pm0.007$, $0.695\pm0.008$, $0.802\pm0.015$ and $0.898\pm0.047$, consistent with the paper's "from $0.58$ to $0.86\pm0.05$".
+- **The hub-at-$0.22$ runs agree.** The table compares mine with the author's.
+
+  | $n$ | runs, mine | $\E\tau_3/N$, mine / author | median $\tau_3/N$, mine / author | runs below a tenth of the median, mine / author |
+  |---|---|---|---|---|
+  | 250 | 10000 | $50.75\pm0.25$ / $50.51\pm0.25$ | $52.1$ / $51.7$ | $2.9\%$ / $3.0\%$ |
+  | 1000 | 4000 | $174.8\pm1.2$ / $173.6\pm1.2$ | $183.4$ / $181.8$ | $4.2\%$ / $4.0\%$ |
+  | 4000 | 6000 | $638.1\pm3.4$ / $646.7\pm5.7$ | $682.5$ / $685.9$ | $3.8\%$ / $3.4\%$ |
+  | 16000 | 400 | $2395\pm46$ / $2433\pm45$ | $2605$ / $2662$ | $4.5\%$ / $3.5\%$ |
+  | 64000 | 40 | $8628\pm585$ / $9545\pm503$ | $9518$ / $10372$ | 3 of 40 / 0 of 40 |
+
+  - At $n=4000$, my first 2000 runs gave $629.8\pm5.9$ ($z=-2.07$). 4000 further runs gave $642.3\pm4.1$, so the first figure was a fluctuation.
+  - My weighted log-log slope of $\E\tau_3/N$ is $0.916\pm0.002$, against the paper's $n^{0.92}$.
+
+**A correction to my first report.** In check (5) I said that the old claims "every run had $\tau_2\le T_1$" and "hub at most $0.233$" matched. They matched the project archive, but its small samples missed the rare exceptions at $n=250$. The revised, quantified sentence is the correct one, and my runs confirm it.
+
+### No new error
+
+I checked every other changed passage.
+- **Abstract:** "every connected graph". Correct.
+- **Lines 73, 84 and 137:** "Question 6.1 of [1]" and "Question 6.1 of [5]". Both are unambiguous and both questions exist; for [5] it is in the pinned version 2.
+- **Remark 1.1 (line 120):** "as the exponents in [1, Theorem 1.2] indicate". Correct.
+- **Line 127:** "if the centre is chosen before that leaf, its first value is $m_p(1/n)$". Correct.
+  - $m_p(1/n)=(1+(n-1)^{1/(p-1)})^{-1}$, which is $1/n$ for $p=2$ and about $1/(1+e)>\frac14$ for $p=1+\ln n$.
+  - If the leaf is chosen first, it copies $0$ and the run ends.
+- **Line 135:** "a positive comparison needs a weaker formulation, such as a worst-profile one". Correct.
+- **Remark 2.4 (line 186):** "[1, Section 1.4]". Correct. The cited passage is at line 646 of the ANP source, inside "Background and history" (lines 630–709). That subsection is Section 1.4, because the `\subsection` at line 211 is commented out.
+- **Lemma 3.7 (line 282):** "for integers $1\le k_1\le k_2$". Correct, and needed: the bound contains $4q^{k_1}/((n-1)(1-q^{k_1})^2)$, which is undefined at $k_1=0$. Proposition 3.8 applies the lemma with $k_1=\lceil\alpha N\rceil\ge1$.
+- **Line 356:** "with $K(s_1)=n$ and $K_1(s_1)=k'$". Correct.
+- **Line 452:** "(as $T\ge6N$ for $n>K_3^*$)". Correct, since $0.05\sqrt{15541}=6.23$.
+- **Question 6.1 of the paper (line 528):** the reworded sentence is grammatical and keeps its meaning. The bibliography change only drops "preprint,".
+
+**Compilation.**
+- I copied the directory to `/tmp/audit1_rereview/paper`, set the shipped PDF aside, and ran `latexmk -pdf -g`.
+- It exited with code 0 after three LaTeX passes and produced 14 pages, with no warnings, no overfull or underfull boxes, and no undefined references.
+- The `pdftotext` output is identical to that of the shipped `main.pdf`.
+
+**Writing rules.**
+- The author is "Paata Ivanisvili" only, in both `\author` and the PDF metadata.
+- The only company or product names are in the acknowledgment line "This work was done with Grok Bot and Cursor agents." (`main.tex` line 545).
+
+### Optional remarks
+
+- **P1. The median column of Table 1.**
+  - The fraction of fast runs is close to $\frac12$: in my runs, the share with $\tau_3/N<4\,\E\tau_2/N$ is $0.56$, $0.51$, $0.49$, $0.48$ and $0.45$ from $n=250$ to $n=64000$.
+  - So the median falls between the two modes and is poorly determined at large $n$. Its bootstrap standard error is about $2.3$ at $n=4000$, $25$ at $n=16000$ and $450$ at $n=64000$.
+  - The bimodality statement is robust. Still, the caption could say that medians carry no standard error, or the column could give the fraction of fast runs instead.
+- **P2. The phrase "grows like $n^{0.92}$".** A single power law fits poorly ($\chi^2=40$ on 3 degrees of freedom; local exponents 0.89 to 0.99). For consistency with the ratio sentence, it could read "$\approx n^{0.92}$ for $250\le n\le64000$ (local exponents $0.89$ to $0.99$)".
+- **P3.** "(maximum $0.292$)" could read "(maximum $0.292$, at $n=250$)".
+
+*Scope of the re-review: no git write commands were run, `AUDIT_paper_2.md` was not read, and every scratch file is in `/tmp/audit1_rereview`.*

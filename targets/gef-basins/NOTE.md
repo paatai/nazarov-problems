@@ -116,3 +116,5 @@ $\mathbb E^0_{\max}M<8$ (so Question 12.3 and the expectation $\mathbb E M=8$ ar
   whose two ascending separatrices end at the maximum near 1.618; deg ≥ 3, M ≤ deg − 1). Support lemma; N ≤ S (strict at a double edge),
   M ≤ deg ⇒ E N_0 < 8/3 and Palm E M < 8 (given Theorem A). Loop saddles (L) open. Hostile audit (with independent re-implementation of
   the ball-arithmetic checks) + blind reconstruction launched.
+- 2026-12-06 03:35 PT — Theorem B **[proved — verified]** (AUDIT.md). Target complete (Theorems A and B). Next: paper. Open: loop saddles;
+  tails (Question 12.4); quantitative size of 8/3 − E N_0 (numerically ≈ 2e-6) and 8 − E M (≈ 0.078).
