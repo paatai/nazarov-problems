@@ -1,0 +1,109 @@
+===== data/src/P126/main.tex (3541 lines, 12 hits)
+-----
+   283| In the mathematical literature, the studies of equations including both
+   284| chemotaxis and reactions focused mainly on existence and regularity
+   285| of solutions as well as general features of the long time dynamics (see  \cite{cpz,ESV,EW,MT,OTYM,TW,W1,W2,Winkler3} for further references).
+   286| To the best of our knowledge, there are very few works where the question of how chemotaxis affects
+   287| the reaction rates has been studied rigorously or even modeled computationally.
+   288| As far as we know, the first step in this direction has been taken in \cite{kr}, \cite{kr2}
+   289| where a generalization of \eqref{chemo1} including an
+   290| absorbing reaction and a fluid flow has been considered
+-----
+   350| The chemically attracted density is $\rho_1;$ the density $\rho_2$ that produces the attractant is assumed to be immobile, which is a realistic assumption
+   351| %While this is not a very good assumption for the coral modeling, where both densities are advected by the flow and diffuse,
+   352| %This is not an unreasonable first step even in the coral modeling setting, as eggs are larger and less mobile than sperm.
+   353| in many interesting problems: for example, the
+   354| inflamed tissue releasing chemokines and attracting monocytes,
+   355| plants attracting insects, or immobile eggs attracting sperm in the mammal reproduction tract are in this category.
+   356| We also maintain the parabolic-elliptic structure, with the assumption that the
+   357| signaling chemical diffusion time is much shorter than other relevant time scales.
+-----
+   388| Secondly, we present an initial nonlinear application of the techniques we develop which also involves the reaction term.
+   389| In the nonlinear case, this paper focuses on the radial setting and develops a general framework for applying the
+   390| linear techniques for analysis of reaction rates. Generalizations to more general settings will be addressed in future work;
+   391| the Section~\ref{Disc} outlines some of the avenues that we expect to pursue. An interesting by-product of our work is
+   392| a suggestion that the traditional Keller-Segel term may be ill-suited to accurately modeling reaction enhancement effects,
+   393| and a so-called flux-limited version may be more appropriate. This is also discussed in more detail below and in Section~\ref{Disc}.
+   394| 
+   395| To describe our main results, we begin from the nonlinear application that will motivate the linear problem.
+-----
+   507| 4. In Section~\ref{trancompsec}, we prove Theorem~\ref{mainalt1}, a variant of Theorem~\ref{main1}, that eliminates the $\log \gamma$ term
+   508| in \eqref{tauCfin} at the price of providing less precise information about the dynamics of the system. \\
+   509| 
+   510| We believe that, possibly up to a logarithmic in $\gamma$ correction, the result of Theorem~\ref{main1} is sharp. %The regime $M \epsilon >> 1$ is most natural from the point of view of applications.
+   511| %Thus Theorem~\ref{main1}
+   512| It provides an indication that %in what kind of situations
+   513| the presence
+   514| of chemotaxis can significantly improve reaction rates if
+-----
+   520| In particular, in the framework of  \eqref{eq:original_system}, one can expect chemotaxis
+   521| to provide significant improvement only if $\gamma$ is sufficiently large.
+   522| 
+   523| There are natural further questions discussed in some detail in Section~\ref{Disc}.
+   524| Here, let us just comment on the radial assumption on the initial data. The technical
+   525| reason behind this condition is an artifact of the Keller-Segel form of chemotaxis term.
+   526| %where the speed of directed motion is proportional to the gradient of
+   527| As the chemical concentration is $(-\Delta)^{-1}\rho_2$, the $\rho_1$ species concentrates
+-----
+   535| %More realistic models of chemotaxis incorporate saturation effect limiting the
+   536| %speed of the drift,
+   537| %leading to the so-called flux-limited chemotaxis (see e.g. \cite{BW,DS,HP,PVW} for further references).
+   538| We expect that
+   539| the techniques developed in this paper should apply to other chemotactic models and to a broader
+   540| class of initial data configurations, with
+   541| %In this paper, we decided to stay with the classical
+   542| %Keler-Segel form of chemotaxis term, and the extensions will be considered elsewhere; this will
+-----
+   550| %This appears to be true both for classical Keler-Segel model and for the models incorporating saturating effects.
+   551| 
+   552| 
+   553| The proof of Theorem~\ref{main1} relies on several ideas. We expect that the main positive
+   554| effect of chemotaxis is in speeding up transport of the species $\rho_1$ towards the origin
+   555| where the species~$\rho_2$
+   556| is concentrated. To capture this, we estimate the transport
+   557| stage by comparing the solutions of the coupled system to
+-----
+   591| subject, and
+   592| %as it describes a general parabolic-elliptic setting with chemical attraction
+   593| %of density to a stationary chemical-releasing target in dimension two.
+   594| the literature on this question %on rates of convergence to ground state
+   595| is vast.
+   596| The uniformly convex case $-D^2H(x)  \geq \lambda \hbox{Id}$ with $\lambda>0$,
+   597| can be viewed as a direct application
+   598| of Brascamp-Lieb ideas \cite{BrL}, and the operator $F_H$ has a spectral gap, so that
+-----
+   686| In Section~\ref{system}, we apply the results proved in previous sections to finalize the proof Theorem~\ref{main1} and Theorem~\ref{mainalt1}.
+   687| %In Section~\ref{zex}, we present an example showing that in some initial data configurations, chemotaxis can be in fact slow down the reaction process.
+   688| In Section~\ref{Disc}, we provide a preview
+   689| of more advanced applications that we believe may be possible using the developed techniques.
+   690| 
+   691| Throughout the paper, we will by denote $\|f\|_{p}$ the $L^p(\Rm^d)$-norm
+   692| of the function $f$ with respect to Lebesgue measure.
+   693| 
+-----
+  1429| \end{equation}
+  1430| As the evolution \eqref{eq:fp_const} conserves the integral of $\rho$,
+  1431| %\int \rho\,dx,$ so
+  1432| we expect theat
+  1433| \[
+  1434| \rho(t,x)\to e^{H(x)} \Big(\int \rho\,dx\Big)\Big( \int e^H\,dx\Big)^{-1},
+  1435| \hbox{ as $t\to+\infty$.}
+  1436| \]
+-----
+  1454| \]
+  1455| solving \eqref{eq:f}.
+  1456| The evolution \eqref{eq:f} conserves the integral of $f(x) \exp(H(x))$
+  1457| so we expect that
+  1458| \[
+  1459| f(x,t)\to\bar f := \Big(\int f_0e^H dx\Big)\Big(\int e^H dx\Big)^{-1}, \hbox{ as $t\to+\infty$,}
+  1460| \]
+  1461| where $f_0(x)=f(x,0)$.
+-----
+  3206| given by \eqref{biggs526} since not much reaction has happened during
+  3207| the passage through a narrow sector. Thus, even after the transport phase has taken place, the reaction rate is going to be penalized since $\rho_1$ is smaller than $M_0$
+  3208| by a factor that is exponential in $\gamma$ on most of the support of $\rho_2.$ As $\rho_2$ gets depleted near the origin the potential and so
+  3209| the configuration of $\rho_1$ will adjust, but this process is not straightforward to control. It seems clear that some essential extra time will be lost.
+  3210| 
+  3211| A similar issue applies in the "risky" regime $\epsilon M_0\ll 1$,
+  3212| even in the radial case. Then, little reaction happens on
+  3213| the pass through, while the reaction after the transport stage

@@ -1,0 +1,348 @@
+[
+ {
+  "title": "Ball, Haagerup, and distribution functions",
+  "year": 2000,
+  "authors": [
+   "Nazarov, Fedor L.",
+   "Podkorytov, Anatoliy N."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-0348-8378-8_21",
+  "zbl": "0969.46014",
+  "venue": "Havin, V. P. (ed.) et al., Complex analysis, operators, and related topics. The S. A. Vinogradov memorial volume. Basel: Birkhäuser. Oper. Theory, Adv",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Havin, V. P. (ed.) et al., Complex analysis, operators, and related topics. The S. A. Vinogradov memorial volume. Basel: Birkhäuser. Oper. Theory, Adv"
+  ],
+  "id": "P016"
+ },
+ {
+  "title": "On one property of concave functions and on an inequality for the Vandermonde determinants",
+  "year": 2004,
+  "authors": [
+   "Nazarov, A. I.",
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "1055.30002",
+  "venue": "Problemy Matematicheskogo Analiza 27, no. , 105-108 (2004)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Problemy Matematicheskogo Analiza 27, no. , 105-108 (2004)"
+  ],
+  "id": "P033"
+ },
+ {
+  "title": "New coins from old, smoothly",
+  "year": 2008,
+  "authors": [
+   "Olga Holtz",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "arxiv": "0808.1936",
+  "doi": "10.1007/s00365-010-9108-5",
+  "zbl": "1238.41007",
+  "venue": "Constr. Approx. 333 (2011), no. 3, 331-363",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Constructive Approximation 33, no. 3, 331-363 (2011)"
+  ],
+  "id": "P047"
+ },
+ {
+  "title": "A Calderon Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain",
+  "year": 2009,
+  "authors": [
+   "Fedor Nazarov",
+   "Richard Oberlin",
+   "Christoph Thiele"
+  ],
+  "arxiv": "0912.3010",
+  "doi": "10.4310/MRL.2010.v17.n3.a11",
+  "zbl": "1256.42023",
+  "venue": "Mathematical Research Letters 17, no. 3, 529-545 (2010)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematical Research Letters 17, no. 3, 529-545 (2010)"
+  ],
+  "id": "P054"
+ },
+ {
+  "title": "Convolutions of Cantor measures without resonance",
+  "year": 2009,
+  "authors": [
+   "Fedor Nazarov",
+   "Yuval Peres",
+   "Pablo Shmerkin"
+  ],
+  "arxiv": "0905.3850",
+  "doi": "10.1007/s11856-011-0164-8",
+  "zbl": "1258.28008",
+  "venue": "Israel J. Math. 187 (2012), 93--116",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Israel Journal of Mathematics 187, no. , 93-116 (2012)"
+  ],
+  "id": "P058"
+ },
+ {
+  "title": "Perfect Matchings as IID Factors on Non-Amenable Groups",
+  "year": 2009,
+  "authors": [
+   "Russell Lyons",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "0911.0092",
+  "doi": "10.1016/j.ejc.2011.03.008",
+  "zbl": "1229.05115",
+  "venue": "Europ. J. Combin. 32 (2011), 1115--1125",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "European Journal of Combinatorics 32, no. 7, 1115-1125 (2011)"
+  ],
+  "id": "P061"
+ },
+ {
+  "title": "Persistence and permanence of mass-action and power-law dynamical systems",
+  "year": 2010,
+  "authors": [
+   "Gheorghe Craciun",
+   "Fedor Nazarov",
+   "Casian Pantea"
+  ],
+  "arxiv": "1010.3050",
+  "doi": "10.1137/100812355",
+  "zbl": "1277.37106",
+  "venue": "SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013)"
+  ],
+  "id": "P066"
+ },
+ {
+  "title": "Growth of matrix products and mixing properties of the horocycle flow",
+  "year": 2012,
+  "authors": [
+   "Nazarov, Fëdor",
+   "Shulman, Ekaterina"
+  ],
+  "arxiv": "1008.3077",
+  "doi": "10.1007/s11854-012-0011-9",
+  "zbl": "1405.37033",
+  "venue": "Journal d'Analyse Mathématique 116, no. , 371-392 (2012)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal d'Analyse Mathématique 116, no. , 371-392 (2012)"
+  ],
+  "id": "P081"
+ },
+ {
+  "title": "How many matrices can be spectrally balanced simultaneously?",
+  "year": 2016,
+  "authors": [
+   "Ronen Eldan",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "arxiv": "1606.01680",
+  "doi": "10.1007/s11856-018-1652-x",
+  "zbl": "1396.15010",
+  "venue": "Israel Journal of Mathematics 224, no. , 385-406 (2018)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Israel Journal of Mathematics 224, no. , 385-406 (2018)"
+  ],
+  "id": "P106"
+ },
+ {
+  "title": "Trace reconstruction with $\\exp( O( n^{1/3} ) )$ samples",
+  "year": 2016,
+  "authors": [
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "arxiv": "1612.03599",
+  "doi": "10.1145/3055399.3055494",
+  "zbl": "1370.68087",
+  "venue": "Hatami, Hamed (ed.) et al., Proceedings of the 49th annual ACM SIGACT symposium on theory of computing, STOC '17, Montreal, QC, Canada, June 19--23, 2",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Hatami, Hamed (ed.) et al., Proceedings of the 49th annual ACM SIGACT symposium on theory of computing, STOC '17, Montreal, QC, Canada, June 19--23, 2"
+  ],
+  "id": "P112"
+ },
+ {
+  "title": "Hamming cube and martingales",
+  "year": 2017,
+  "authors": [
+   "Ivanisvili, Paata",
+   "Nazarov, Fedor",
+   "Volberg, Alexander"
+  ],
+  "arxiv": "",
+  "doi": "10.1016/j.crma.2017.09.013",
+  "zbl": "1379.42009",
+  "venue": "Comptes Rendus. Mathématique. Académie des Sciences, Paris 355, no. 10, 1072-1076 (2017)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Comptes Rendus. Mathématique. Académie des Sciences, Paris 355, no. 10, 1072-1076 (2017)"
+  ],
+  "id": "P117"
+ },
+ {
+  "title": "Square functions and the Hamming cube: Duality",
+  "year": 2017,
+  "authors": [
+   "Paata Ivanisvili",
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1706.01930",
+  "doi": "10.19086/da.3113",
+  "zbl": "1404.42027",
+  "venue": "Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Discrete Analysis 2018, no. , Paper No. 1, 18 p. (2018)"
+  ],
+  "id": "P120"
+ },
+ {
+  "title": "On the number of maximal paths in directed last-passage percolation",
+  "year": 2018,
+  "authors": [
+   "Hugo Duminil-Copin",
+   "Harry Kesten",
+   "Fedor Nazarov",
+   "Yuval Peres",
+   "Vladas Sidoravicius"
+  ],
+  "arxiv": "1801.05777",
+  "doi": "10.1214/19-AOP1419",
+  "zbl": "1459.60195",
+  "venue": "The Annals of Probability 48, no. 5, 2176-2188 (2020)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "The Annals of Probability 48, no. 5, 2176-2188 (2020)"
+  ],
+  "id": "P121"
+ },
+ {
+  "title": "On Weissler's conjecture on the Hamming cube I",
+  "year": 2019,
+  "authors": [
+   "Paata Ivanisvili",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1907.11359",
+  "doi": "10.1093/imrn/rnaa363",
+  "zbl": "1487.42069",
+  "venue": "IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022)"
+  ],
+  "id": "P125"
+ },
+ {
+  "title": "On a factorization formula for the partition function of directed polymers",
+  "year": 2021,
+  "authors": [
+   "Tobias Hurth",
+   "Konstantin Khanin",
+   "Beatriz Navarro Lameda",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "2107.12738",
+  "doi": "10.1007/s10955-023-03172-w",
+  "zbl": "1523.60172",
+  "venue": "Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Statistical Physics 190, no. 10, Paper No. 165, 32 p. (2023)"
+  ],
+  "id": "P131"
+ },
+ {
+  "title": "Convergence rate of $\\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$",
+  "year": 2025,
+  "authors": [
+   "Gideon Amir",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "arxiv": "2508.19411",
+  "doi": "",
+  "zbl": "arXiv:2508.19411",
+  "venue": "Preprint, arXiv:2508.19411 [math.PR] (2025)",
+  "src": [
+   "arxiv",
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:2508.19411 [math.PR] (2025)"
+  ],
+  "id": "P142"
+ }
+]

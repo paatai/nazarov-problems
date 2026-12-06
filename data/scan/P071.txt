@@ -1,0 +1,19 @@
+===== data/src/P071/main.tex (290 lines, 2 hits)
+-----
+    51| 
+    52| \begin{document}
+    53| \begin{abstract}
+    54| We consider the question of growth of high order Sobolev norms of solutions of the conservative
+    55| surface quasi-geostrophic equation. We show that if $s>0$ is large then for every given $A$ there is exist small in $H^s$
+    56| initial data such that the corresponding solution's $H^s$ norm exceeds $A$ at some time. The idea of the
+    57| construction is quasilinear. We use a small perturbation of a stable shear flow. The shear flow can be shown to
+    58| create small scales in the perturbation part of the flow. The control is lost once the nonlinear effects become too large.
+-----
+    85| of solution in the saddle point scenario for the initial data, and suggested the possibility of singularity formation
+    86| in finite time. Subsequent numerical experiments \cite{OY} suggested the solutions stay regular. Later,
+    87| Cordoba \cite{Cord1} ruled out singularity formation in the scenario suggested by \cite{CMT}. Despite significant effort by many researchers,
+    88| whether blow up for the solutions of \eqref{sqg1} can happen in a finite time remains open. Moreover, there are no examples that exhibit just infinite growth in time
+    89| for some high order Sobolev norm. This paper is a step towards better understanding of of this phenomenon.
+    90| 
+    91| Before stating the main result, we would like to compare the situation with what is known for two-dimensional Euler equation, which in vorticity form
+    92| coincides with \eqref{sqg1} but the velocity is given by $u= \nabla^\perp (-\Delta)^{-1}\theta.$ The global existence of smooth solutions is known in this

@@ -1,0 +1,28 @@
+===== data/src/P015/main.tex (899 lines, 3 hits)
+-----
+   174| $\nu$ can be obtained as a week limit of such measures; the
+   175| discussion of why one always may pass to the limit is equivalent
+   176| to the discussion of how to define $T\nu$ rigorously in the general
+   177| case. We leave this headache to the reader to take care of.
+   178| 
+   179| Also we can always assume that $||\nu||=\sum_j\a_j=1$ (this is just 
+   180| the
+   181| matter of normalization) and that the kernel
+-----
+   472| B(x,3R)}]\,d\mu.
+   473| \end{split}
+   474| \end{equation*}
+   475| We leave it as an excercise for the reader to show
+   476| that under the conditions of Obvious Lemma
+   477| $$
+   478| \int_{\C\setminus B(x,2\rho)}|T\eta|\,|\f|\,d\mu\le
+   479| A_4 M'\f(x)\,||\eta||,
+-----
+   652| The first step in the proof of $(*)$ is the same as in Key Lemma:
+   653| instead of $\s_r(x)$ it is enough to consider $\s_{3R}(x)$ with
+   654| some $R$ satisfying $\mu(B(x,9R))\le 81\mu(x,R))$. Here the factors
+   655| $\chi\ci{\C\setminus B(x_j,2r_j)}$ can only help and we leave this 
+   656| step
+   657| to the reader as an excercise.
+   658| 
+   659| Now consider the difference

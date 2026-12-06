@@ -1,0 +1,501 @@
+[
+ {
+  "title": "Cauchy integral and Calderón-Zygmund operators on nonhomogeneous spaces",
+  "year": 1997,
+  "authors": [
+   "Nazarov, F.",
+   "Treil, S.",
+   "Volberg, A."
+  ],
+  "arxiv": "",
+  "doi": "10.1155/S1073792897000469",
+  "zbl": "0889.42013",
+  "venue": "IMRN. International Mathematics Research Notices 1997, no. 15, 703-726 (1997)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 1997, no. 15, 703-726 (1997)"
+  ],
+  "id": "P012"
+ },
+ {
+  "title": "Weak type estimates and Cotlar inequalities for Calderón-Zygmund operators in nonhomogeneous spaces",
+  "year": 1997,
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "math/9711210",
+  "doi": "10.1155/S1073792898000312",
+  "zbl": "0918.42009",
+  "venue": "IMRN. International Mathematics Research Notices 1998, no. 9, 463-487 (1998)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 1998, no. 9, 463-487 (1998)"
+  ],
+  "id": "P015"
+ },
+ {
+  "title": "Accretive system \\(Tb\\)-theorems on nonhomogeneous spaces.",
+  "year": 2002,
+  "authors": [
+   "Nazarov, F.",
+   "Treil, S.",
+   "Volberg, A."
+  ],
+  "arxiv": "",
+  "doi": "10.1215/S0012-7094-02-11323-4",
+  "zbl": "1055.47027",
+  "venue": "Duke Mathematical Journal 113, no. 2, 259-312 (2002)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Duke Mathematical Journal 113, no. 2, 259-312 (2002)"
+  ],
+  "id": "P021"
+ },
+ {
+  "title": "The \\(Tb\\)-theorem on non-homogeneous spaces.",
+  "year": 2003,
+  "authors": [
+   "Nazarov, F.",
+   "Treil, S.",
+   "Volberg, A."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/BF02392690",
+  "zbl": "1065.42014",
+  "venue": "Acta Mathematica 190, no. 2, 151-239 (2003)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Acta Mathematica 190, no. 2, 151-239 (2003)"
+  ],
+  "id": "P030"
+ },
+ {
+  "title": "On analytic capacity of portions of continuum and a question of T.\\,Murai",
+  "year": 2008,
+  "authors": [
+   "Nazarov, Fedor",
+   "Volberg, Alexander"
+  ],
+  "arxiv": "",
+  "doi": "10.1090/pspum/079/2500497",
+  "zbl": "1175.47030",
+  "venue": "Mitrea, Dorina (ed.) et al., Perspectives in partial differential equations, harmonic analysis and applications. A volume in honor of Vladimir G. Maz'",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mitrea, Dorina (ed.) et al., Perspectives in partial differential equations, harmonic analysis and applications. A volume in honor of Vladimir G. Maz'"
+  ],
+  "id": "P049"
+ },
+ {
+  "title": "The power law for the Buffon needle probability of the four-corner Cantor set",
+  "year": 2008,
+  "authors": [
+   "Fedor Nazarov",
+   "Yuval Peres",
+   "Alexander Volberg"
+  ],
+  "arxiv": "0801.2942",
+  "doi": "10.1090/S1061-0022-2010-01133-6",
+  "zbl": "1213.28006",
+  "venue": "St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011)"
+  ],
+  "id": "P052"
+ },
+ {
+  "title": "Vector-valued Riesz potentials: Cartan type estimates and related capacities",
+  "year": 2008,
+  "authors": [
+   "V. Eiderman",
+   "F. Nazarov",
+   "A. Volberg"
+  ],
+  "arxiv": "0801.1855",
+  "doi": "10.1112/plms/pdq003",
+  "zbl": "1209.42008",
+  "venue": "Proceedings of the London Mathematical Society. Third Series 101, no. 3, 727-758 (2010)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Proceedings of the London Mathematical Society. Third Series 101, no. 3, 727-758 (2010)"
+  ],
+  "id": "P053"
+ },
+ {
+  "title": "Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures",
+  "year": 2010,
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1003.1596",
+  "doi": "",
+  "zbl": "arXiv:1003.1596",
+  "venue": "Preprint, arXiv:1003.1596 [math.AP] (2010)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1003.1596 [math.AP] (2010)"
+  ],
+  "id": "P069"
+ },
+ {
+  "title": "The $s$-Riesz transform of an $s$-dimensional measure in $\\R^2$ is unbounded for $1<s<2$",
+  "year": 2011,
+  "authors": [
+   "Vladimir Eiderman",
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1109.2260",
+  "doi": "10.1007/s11854-014-0001-1",
+  "zbl": "1305.28002",
+  "venue": "Journal d'Analyse Mathématique 122, no. , 1-23 (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal d'Analyse Mathématique 122, no. , 1-23 (2014)"
+  ],
+  "id": "P075"
+ },
+ {
+  "title": "On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1",
+  "year": 2012,
+  "authors": [
+   "Fedor Nazarov",
+   "Xavier Tolsa",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1212.5229",
+  "doi": "10.1007/s11511-014-0120-7",
+  "zbl": "1311.28004; 1577.28006",
+  "venue": "Acta Mathematica 213, no. 2, 237-321 (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Acta Mathematica 213, no. 2, 237-321 (2014)",
+   "Yau, Shing-Tung (ed.) et al., Proceedings of the international conference of basic science 2024, Beijing, China, July 14--26, 2024. Volume 1. Somervil"
+  ],
+  "id": "P082"
+ },
+ {
+  "title": "The fractional Riesz transform and an exponential potential",
+  "year": 2012,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1204.2135",
+  "doi": "10.1090/S1061-0022-2013-01272-6",
+  "zbl": "1281.42011",
+  "venue": "St. Petersburg Mathematical Journal 24, no. 6, 903-938 (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 24, no. 6, 903-938 (2013)"
+  ],
+  "id": "P083"
+ },
+ {
+  "title": "The local Tb theorem with rough test functions",
+  "year": 2012,
+  "authors": [
+   "Tuomas Hytönen",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1206.0907",
+  "doi": "10.1016/j.aim.2020.107306",
+  "zbl": "1445.42008",
+  "venue": "Advances in Mathematics 372, no. , Article ID 107306, 35 p. (2020)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 372, no. , Article ID 107306, 35 p. (2020)"
+  ],
+  "id": "P085"
+ },
+ {
+  "title": "The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions",
+  "year": 2012,
+  "authors": [
+   "Fedor Nazarov",
+   "Xavier Tolsa",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1212.5431",
+  "doi": "10.5565/PUBLMAT_58214_26",
+  "zbl": "1312.44005",
+  "venue": "Publicacions Matemàtiques 58, no. 2, 517-532 (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Publicacions Matemàtiques 58, no. 2, 517-532 (2014)"
+  ],
+  "id": "P086"
+ },
+ {
+  "title": "Reflectionless measures and the Mattila-Melnikov-Verdera uniform rectifiability theorem",
+  "year": 2013,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1307.1156",
+  "doi": "10.1007/978-3-319-09477-9_15",
+  "zbl": "1316.28005",
+  "venue": "Klartag, Bo'az (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2011--2013. Cham: Springer (ISBN 978-3",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Klartag, Bo'az (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2011--2013. Cham: Springer (ISBN 978-3"
+  ],
+  "id": "P091"
+ },
+ {
+  "title": "Reflectionless measures for Calderón-Zygmund operators",
+  "year": 2013,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1309.6661",
+  "doi": "",
+  "zbl": "arXiv:1309.6661",
+  "venue": "Preprint, arXiv:1309.6661 [math.AP] (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1309.6661 [math.AP] (2013)"
+  ],
+  "id": "P092"
+ },
+ {
+  "title": "Three revolutions in the kernel are worse than one",
+  "year": 2013,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1307.3678",
+  "doi": "10.1093/imrn/rnx101",
+  "zbl": "1423.28012",
+  "venue": "IMRN. International Mathematics Research Notices 2018, no. 23, 7305-7317 (2018)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2018, no. 23, 7305-7317 (2018)"
+  ],
+  "id": "P094"
+ },
+ {
+  "title": "Reflectionless measures for Calderón-Zygmund Operators I: Basic Theory",
+  "year": 2014,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1409.8556",
+  "doi": "10.1007/s11854-018-0047-6",
+  "zbl": "1402.42017",
+  "venue": "Journal d'Analyse Mathématique 135, no. 2, 599-638 (2018)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal d'Analyse Mathématique 135, no. 2, 599-638 (2018)"
+  ],
+  "id": "P097"
+ },
+ {
+  "title": "The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin",
+  "year": 2014,
+  "authors": [
+   "F. Nazarov",
+   "S. Treil",
+   "A. Volberg"
+  ],
+  "arxiv": "1401.2479",
+  "doi": "",
+  "zbl": "arXiv:1401.2479",
+  "venue": "Preprint, arXiv:1401.2479 [math.AP] (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1401.2479 [math.AP] (2014)"
+  ],
+  "id": "P098"
+ },
+ {
+  "title": "Reflectionless measures for Calderón-Zygmund operators II: Wolff potentials and rectifiability",
+  "year": 2015,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1507.08329",
+  "doi": "10.4171/JEMS/844",
+  "zbl": "1440.42059",
+  "venue": "Journal of the European Mathematical Society (JEMS) 21, no. 2, 549-583 (2019)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of the European Mathematical Society (JEMS) 21, no. 2, 549-583 (2019)"
+  ],
+  "id": "P104"
+ },
+ {
+  "title": "On the boundedness of non-integer dimension Calderón-Zygmund Operators with antisymmetric kernels",
+  "year": 2016,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1604.02014",
+  "doi": "",
+  "zbl": "arXiv:1604.02014",
+  "venue": "Preprint, arXiv:1604.02014 [math.CA] (2016)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1604.02014 [math.CA] (2016)"
+  ],
+  "id": "P108"
+ },
+ {
+  "title": "The measures with an associated square function operator bounded in $L^2$",
+  "year": 2016,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Xavier Tolsa"
+  ],
+  "arxiv": "1612.04754",
+  "doi": "10.1016/j.aim.2018.09.025",
+  "zbl": "1483.42012",
+  "venue": "Advances in Mathematics 339, no. , 60-112 (2018)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 339, no. , 60-112 (2018)"
+  ],
+  "id": "P110"
+ },
+ {
+  "title": "The Riesz transform of codimension smaller than one and the Wolff energy",
+  "year": 2016,
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Maria Carmen Reguera",
+   "Xavier Tolsa"
+  ],
+  "arxiv": "1602.02821",
+  "doi": "10.1090/memo/1293",
+  "zbl": "1447.42001",
+  "venue": "Memoirs of the American Mathematical Society 1293, no. , v, 97~p. (2020)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Memoirs of the American Mathematical Society 1293, no. , v, 97~p. (2020)"
+  ],
+  "id": "P111"
+ },
+ {
+  "title": "On the maximum principle for the Riesz transform",
+  "year": 2017,
+  "authors": [
+   "Vladimir Eiderman",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1701.04500",
+  "doi": "10.1007/978-3-319-59078-3_12",
+  "zbl": "1405.42018",
+  "venue": "Baranov, Anton (ed.) et al., 50 years with Hardy spaces. A tribute to Victor Havin. Cham: Birkhäuser (ISBN 978-3-319-59077-6/hbk; 978-3-319-59078-3/eb",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Baranov, Anton (ed.) et al., 50 years with Hardy spaces. A tribute to Victor Havin. Cham: Birkhäuser (ISBN 978-3-319-59077-6/hbk; 978-3-319-59078-3/eb"
+  ],
+  "id": "P118"
+ }
+]

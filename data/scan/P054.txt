@@ -1,0 +1,19 @@
+===== data/src/P054/main.tex (897 lines, 2 hits)
+-----
+   177| case that is thoroughly discussed in \cite{demeter09osm}, namely
+   178| $\xi_j-\xi_{j-1}>|I|^{-1}$ for all $j$, 
+   179| and in the well localized case when $\xi_N-\xi_1\le C_\epsilon N^{1-\epsilon}|I|^{-1}$.
+   180| However, we do not know a construction for such a basis in general, and the strength of the
+   181| argument by Borwein and Erdelyi is to circumvent the need for it.
+   182| 
+   183| 
+   184| We anticipate this Calder\'on Zygmund decomposition or variants thereof to be applicable in 
+-----
+   234| \end{multline*} 
+   235| \end{theorem}
+   236| 
+   237| In applications, for each $q$ one takes $r$ near $2$ to obtain exponents arbitrarily close to $N^{\frac{1}{p} - \frac{1}{2}}.$ We expect the full strength of the variational estimate to be used in forthcoming
+   238| work by the second author.
+   239| 
+   240| We will start with the short proof of Theorem \ref{cztheorem} in Section \ref{czproof}.
+   241| We then prove Theorem \ref{vmt} for the exponent $p=2$ in Sections \ref{trigsumsection} and 

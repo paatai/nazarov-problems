@@ -1,0 +1,49 @@
+===== data/src/P094/ThreerotationsJulyPV.tex (513 lines, 6 hits)
+-----
+    32| \newtheorem{cor}[thm]{Corollary}
+    33| \newtheorem{lem}[thm]{Lemma}
+    34| \newtheorem{prop}[thm]{Proposition}
+    35| \newtheorem{ques}[thm]{Question}
+    36| \newtheorem{alt}[thm]{Alternative}
+    37| \newtheorem*{thmb}{Conjecture}
+    38| \newtheorem{fact}[thm]{Fact}
+    39| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    40| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    41| \theoremstyle{definition}
+-----
+   103| For a kernel function $K:\mathbb{C}\backslash \{0\}\rightarrow \mathbb{C}$, and a finite measure $\mu$, we define the singular integral operator associated to $K$ by
+   104| $$T_{\mu}(f)(z) = \int_{\mathbb{C}}K(z-\xi) f(\xi) d\mu(\xi), \text{ for }z\not\in \supp(\mu).$$
+   105| 
+   106| A well-known problem in harmonic analysis is to determine geometric properties of $\mu$ from regularity properties of the operator $T_{\mu}$, see for instance the monograph of David and Semmes \cite{DS}.  This paper concerns the question of characterizing those functions $K$ with the following prope
+   107| %\begin{align*}\tag{$*$}
+   108| %&\text{Let }\mu \text{ be a 1-dimensional measure. Then, the boundedness of }T_{\mu} \\
+   109| %   &\text{ as an operator in }L^2(\mu) \text{ implies that }\mu \text{ is rectifiable.}
+   110| %\end{align*}
+-----
+   117| 
+   118| The property that $\|T_{\mu}(1)\|_{L^{\infty}(\mathbb{C}\backslash \supp(\mu))}<\infty$ is equivalent to the boundedness of $T_{\mu}$ as an operator in $L^2(\mu)$, see for instance \cite{NTV}.  A measure $\mu$ is rectifiable if $\supp(\mu)$ can be covered (up to an exceptional set of $\mathcal{H}^1$
+   119| 
+   120| David and L\'{e}ger  \cite{Leg} proved that the Cauchy kernel $\tfrac{1}{z}$ has property ($*$).  As is remarked in \cite{CMPT}, the proof in \cite{Leg} extends to the case when the Cauchy kernel is replaced by either its real or imaginary part, i.e. $\tfrac{\Re(z)}{|z|^2}$ or $\tfrac{\Im(z)}{|z|^2}
+   121| 
+   122| On the other hand, Huovinen \cite{Huo2} has shown that there is a purely unrectifiable Ahlfors-David (AD)-regular set $E$ for which the singular integral associcated to the kernel $\tfrac{\Re(z)}{|z|^2}-\tfrac{\Re(z)^3}{|z|^4}$ is bounded in $L^2(\mathcal{H}^1_{|E})$.  In fact, an essentially strong
+   123| 
+   124| The result of this paper is that a weakened version of Huovinen's theorem holds for a very simple kernel function.  Indeed, it is perhaps the simplest example of a kernel for which the Menger curvature method fails to be directly applicable.  From now on, we shall fix \begin{equation}\label{kernel}K
+-----
+   127| \begin{thm}\label{thm1}  There exists a $1$-dimensional purely unrectifiable probability measure $\mu$ with the property that $\|T_{\mu}(1)\|_{L^{\infty}(\mathbb{C}\backslash \supp(\mu))}<\infty.$
+   128| \end{thm}
+   129| 
+   130| In other words, the kernel $K$ in (\ref{kernel}) fails to satisfy property ($*$).  At this point, we would also like to mention Huovinen's thesis work \cite{Huo1}, regarding the kernel function $K(z)$ from (\ref{kernel}).  It is proved that if $\liminf_{r\rightarrow0}\frac{\mu(B(z,r))}{r}\in (0,\inf
+   131| 
+   132| For the measure $\mu$ constructed in Theorem \ref{thm1}, we show that $T_{\mu}(1)$ fails to exist in the sense of principal value $\mu$-almost everywhere.  Thus the two properties of $L^2(\mu)$ boundedness of the operator $T_{\mu}$, and the existence of $T_{\mu}(1)$ in the sense of principal value, 
+   133| 
+   134| %The work in \cite{Huo1} consists primarily of a study of the \textit{symmetric measures} associated to $K$, building upon the fundamental work of Mattila \cite{Mat95b} (and its extension by Mattila and Preiss in \cite{MP95}) studying Cauchy transform (and the Riesz transform in higher dimensions). 
+-----
+   501| 
+   502| \bibitem[MP]{MP95}P. Mattila and D. Preiss, \emph{Rectifiable measures in $\mathbb{R}^n$ and existence of principal values for singular integrals.} J. London Math. Soc. (2) \textbf{52} (1995), no. 3, 482--496.
+   503| 
+   504| \bibitem[NTV]{NTV} F. Nazarov, S. Treil and A. Volberg, \emph{The Tb-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}. Available at www.crm.cat/Paginas/Publications/02/Pr519.pdf.
+   505| 
+   506| %\bibitem[NTV]{NTV12} F. Nazarov, X. Tolsa, and A. Volberg \emph{On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1}. Preprint (2012). arXiv:1212.5229
+   507| 
+   508| %\bibitem[Pre]{P87} D. Preiss \emph{Geometry of measures in $\mathbb{R}^n$: distribution, rectifiability, and densities.} Ann. of Math. (2) \textbf{125} (1987), no. 3, 537--643.

@@ -1,0 +1,10 @@
+===== data/src/P075/main.tex (1083 lines, 1 hits)
+-----
+    75| 
+    76| For non-integer $s\in(0,2)$, the theorem has been known in the following cases.
+    77| 
+    78| For $0<s<1$, it has been proved by Prat \cite{P} using Melnikov's curvature techniques introduced  in \cite{M}. Unfortunately this tool is ``cruelly missing'' (by the expression of Guy David) for $s>1$, because the natural analog of the squared Menger curvature can be negative.
+    79| 
+    80| For Riesz transforms in $\R^d$ corresponding to non-integer $s\in(0,d)$, the unboundedness of $R\mu$ was established by Vihtil\"a \cite{Vi} under the additional assumption that the lower $s$-density of $\mu$ is positive for $\mu$-almost all $x\in\supp\mu$. The main tool in \cite{Vi} is the concept o
+    81| 
+    82| Note that our theorem, as well as the results of Prat and Vihtil\"a, apply to arbitrary $s$-dimensional measures. When $\mu$ is supported on a Cantor set of certain type in $\R^d$, the unboundedness of its Riesz transform follows immediately from explicit bounds for Calder\'on-Zygmund capacities of 

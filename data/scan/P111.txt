@@ -1,0 +1,251 @@
+===== data/src/P111/main.tex (2828 lines, 31 hits)
+-----
+    40| \newtheorem{cor}[thm]{Corollary}
+    41| \newtheorem{lem}[thm]{Lemma}
+    42| \newtheorem{prop}[thm]{Proposition}
+    43| \newtheorem{ques}[thm]{Question}
+    44| \newtheorem{alt}[thm]{Alternative}
+    45| \newtheorem{thmb}{Conjecture}
+    46| \newtheorem{fact}[thm]{Fact}
+    47| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    48| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    49| \theoremstyle{definition}
+-----
+   160| 
+   161| \vspace{0.1cm}
+   162| 
+   163|  This statement is by no means intuitive because there is no a priori reason for the boundedness of a Calder\'{o}n-Zygmund operator coming from the cancelation in the kernel to be equivalent to the boundedness of a (non-linear) positive operator.  The `only if' direction of the theorem fails for $s\
+   164| 
+   165| The `if' direction of Theorem \ref{introthm} holds for any $s\in (0,d)$, integer or not, and is not particularly subtle.  The proof is essentially contained in the paper \cite{MPV}, see also \cite{ENV1}.  A rather similar argument had also previously appeared in Mattila's paper \cite{Mat1}.  For a c
+   166| %It is an open problem whether the Theorem \ref{introthm} continues to hold if $s\in (1,d-1)$, $s\not\in \mathbb{Z}$.    We would be surprised if it didn't.
+   167| 
+-----
+   179| 
+   180| We remark that if one replaces the condition of the boundedness of the $s$-Riesz transform with the (morally stronger but more qualitative) condition of existence of principal values, then the situation is much better understood.  For instance, in \cite{RdVT} it is shown that if $s\in (0,d)$ and $\m
+   181| 
+   182| Theorem \ref{introthm} has an interesting consequence in the theory of the fractional Laplacian:   We say that a compact set $E$ is \emph{$\alpha$-removable (in the Lipschitz category)} if every function $u$ that is Lipschitz continuous in some open neighbourhood $U$ of $E$, grows slowly at infinity
+   183| 
+   184| \begin{thm}\label{remove} Fix $\alpha\in (1,2)$.  A compact set $E$ is $\alpha$-removable in the Lipschitz category if and only if it cannot support a non-zero measure $\mu$ with \begin{equation}\label{Wolffuniform}\sup_{x\in \R^d}\int_0^{\infty}\Bigl(\frac{\mu(B(x,r))}{r^{d-\alpha+1}}\Bigl)^2\frac{
+   185| which is to say that $\operatorname{cap}_{\tfrac{2}{3}(\alpha-1), \tfrac{3}{2}}(E)=0$ in the language of non-linear potential theory (see \cite{AH}).
+   186| \end{thm}
+-----
+   187| 
+   188| We refer to the book \cite{AH} for more information on the capacity $\operatorname{cap}_{\tfrac{2}{3}(\alpha-1), \tfrac{3}{2}}(E)$, including its role in approximation theory for Sobolev spaces.  It was previously known that non-removable sets for the $\alpha$-Laplacian with $\alpha\in (1,2)$ necess
+   189| 
+   190| The direct analogue of Theorem \ref{remove} fails for the Laplacian operator ($\alpha=2$), where hyperplanes are non-removable for the Lipschitz harmonic functions\footnote{Notice two things: (1) the function $\max(x_d,0)$ ($x=(x_1,\dots,x_d)\in \R^d$) is a Lipschitz harmonic function outside of the
+   191| 
+   192| 
+   193| \part*{Part 0: Preliminaries}
+   194| 
+-----
+   197| Fix $d\geq 2$ and $s\in (d-1,d)$.  We set $K(x) = \tfrac{x}{|x|^{s+1}}$ to be the $s$-Riesz kernel.
+   198| 
+   199| By a measure, we shall always mean a non-atomic non-negative locally finite Borel measure.  Consequently, the Borel regularity theorem (Chapter 1 of \cite{Mat}) will apply to any measure we consider, meaning that for every measure $\mu$, and Borel set $E\subset \R^d$ with $\mu(E)<\infty$, we have
+   200| \begin{equation}\nonumber\begin{split}\mu(E) &= \sup\bigl\{\mu(K): K\text{ compact, } K\subset E\bigl\} \\&= \inf\bigl\{\mu(U): U\text{ open, } U\supset E\bigl\}.\end{split}\end{equation}
+   201| 
+   202| We denote by $\supp(\mu)$ the closed support of $\mu$.
+   203| 
+   204| For a cube $Q\subset \R^d$, $\ell(Q)$ denotes its side-length.  We shall write $\ell(Q)\asymp \ell$ if $\tfrac{\ell}{2}\leq \ell(Q)\leq \ell$.  For $A>0$, we denote by $AQ$ the cube concentric to $Q$ of sidelength $A\ell(Q)$.
+-----
+   207| We define the ratio of two cubes $Q$ and $Q'$ by
+   208| $$[Q':Q]=\Bigl|\log_2 \frac{\ell(Q')}{\ell(Q)} \Bigl|.$$
+   209| 
+   210| The density of a cube $Q$ (with respect to a measure $\mu$) is given by $\displaystyle D_{\mu}(Q)=\frac{\mu(Q)}{\ell(Q)^s},$  while the density of an open ball $B(x,r)$ is defined by $\displaystyle D_{\mu}(B(x,r)) =  \frac{\mu(B(x,r))}{r^s}.$
+   211| 
+   212| 
+   213| For a set $U\subset \R^d$, we denote by $\Lip_0(U)$ the set of Lipschitz continuous functions that are compactly supported in the interior of $U$.
+   214| 
+-----
+   223| 
+   224| \subsection{The lattice $\mathcal{D}$ of triples of dyadic cubes}   Let $\mathcal{Q}$  denote a dyadic lattice.
+   225| 
+   226| Let $\mathcal{D}=\mathcal{D}(\mathcal{Q})$ denote the lattice of concentric triples of open dyadic cubes from $\mathcal{Q}$.  Cubes in $\mathcal{D}$ are therefore not disjoint on a given level, but have finite overlap.
+   227| 
+   228| Set $Q_0= 3(0,1)^d = (-1,2)^d$.  For a cube $Q\in \dy$, we set $\mathcal{L}_Q$ to be the canonical linear map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.  %We may write
+   229| %$$\mathcal{L}_Q(x) = x_Q=\frac{\ell(Q)}{\ell(Q_0)}x,
+   230| %$$
+-----
+   259| 
+   260| \begin{lem}[Semi-continuity of the weak limit]\label{semicontinuity}  Suppose that $\mu_k$ converge weakly to $\mu$.  Then
+   261| \begin{enumerate}
+   262| \item $\mu(U)\leq \liminf_{k\rightarrow \infty}\mu_k(U)$ for any open set $U$,
+   263| \item $\mu(K)\geq \limsup_{k\rightarrow \infty}\mu_k(K)$ for any compact set $K$,
+   264| \item If $K_k$ are compact sets that converge to a compact set $K$ in Hausdorff metric, then
+   265| $$\mu(K)\geq \limsup_{k\rightarrow \infty}\mu_k(K_k).$$
+   266| \end{enumerate}
+-----
+   293|  Let $k(\cdot,\cdot)$ be an anti-symmetric kernel satisfying $|k(x,y)|\leq \tfrac{1}{|x-y|^s}$ for $x,y\in \R^d$, $x\neq y$.
+   294| 
+   295| 
+   296|  A measure $\mu$ is said to be \textit{diffuse} in an open set $U\subset \R^d$ if the function $(x,y)\rightarrow \tfrac{\chi_U(x)\chi_U(y)}{|x-y|^{s-1}}$ belongs to $L^1_{\text{loc}}(U\times U, \mu\times\mu)$, that is, if for any compact set $K\subset U$,
+   297|  $$\iint_{K\times K}\frac{1}{|x-y|^{s-1}}d\mu(x)d\mu(y)<\infty.
+   298|  $$
+   299|  If we say that a measure is diffuse (without reference to an open set), we shall mean that it is diffuse in the entire space $\R^d$.
+   300| 
+-----
+   301|  For a measure $\mu$ that is diffuse in an open set $U$, and for $f,\psi \in \Lip_0(U)$, we may define
+   302| \begin{equation}\label{bilinT}\langle \TSO(f\mu),\psi \rangle_{\mu}=  \iint_{\mathbb{R}^d\times\mathbb{R}^d}k(x,y)H_{f,\psi}(x,y)d\mu(x)d\mu(y),
+   303| \end{equation}
+-----
+   304| where
+   305| $$H_{f,\psi} = \frac{1}{2}\bigl[f(y)\psi(x) - \psi(y) f(x)\bigl].
+-----
+   417| 
+   418| 
+   419| 
+   420| \subsection{Restricted growth at infinity and reflectionless measures} If $\mu$ is diffuse in an open set $U\subset \R^d$ and has restricted growth at infinity, in the sense that $\int_{|x|\geq 1}\tfrac{1}{|x|^{s+1}}d\mu(x)<\infty$, then we may define the pairing $\langle \RSO(f\mu),\varphi \rangle_
+   421| $$\langle \RSO(f\mu),\varphi \rangle_{\mu} = \langle \RSO(f\mu),\psi\varphi \rangle_{\mu}+ \int_{\mathbb{R}^d}\RSO(f\mu)(x)[1-\psi(x)]\varphi(x) \,d\mu(x).$$
+   422| The mean zero property of $f$ ensures that $|\RSO(f\mu)(x)|\leq \tfrac{C_{f,\psi}}{(1+|x|)^{s+1}}$ for $x\in \supp(1-\psi)$, which combined with the restricted growth at infinity implies that the second integral converges absolutely.  The value of $\langle \RSO(f\mu),\varphi \rangle_{\mu}$ does not 
+   423| 
+   424| We say that a measure $\mu$, diffuse in $U$ with restricted growth at infinity, is \textit{reflectionless} in $U$ if
+-----
+   425| $$\langle \RSO(f\mu),1 \rangle_{\mu}=0\text{ for every }f \in \Lip_0(U)\text{ satisfying } \int_{\mathbb{R}^d}f\,d\mu=0.
+   426| $$
+   427| If we say that a measure is reflectionless without reference to an open set $U$, we mean that it is reflectionless in the entire space $\R^d$.
+   428| 
+   429| 
+   430| \section{A revised statement}
+   431| 
+-----
+   511| 
+   512| The blow-up techniques presented in this paper (Sections \ref{energysec}--\ref{localize})  can be trivially adapted to any $s$-dimensional Calder\'{o}n-Zygmund operator with smooth (away from the diagonal) homogeneous kernel with $s\in (0,d)$.  It is the non-existence results that require the restri
+   513| 
+   514| Examples of diffuse measures with restricted growth at infinity that are reflectionless in $\R^d$ for the $s$-Riesz transform with $s\in (d-1,d)$ include $m_d$ (the $d$-dimensional Lebesgue measure on $\R^d$), $\mathcal{H}^{d-1}|_L$ for some hyperplane $L$ (the $d-1$-dimensional Hausdorff measure re
+   515| 
+   516| In lieu of a complete description of the reflectionless measures for the $s$-Riesz transform, we employ two non-existence results for reflectionless measures.  Firstly, we use Proposition \ref{regularprop} below, which is the main technical result for the Riesz transform from \cite{JN3}.  The second
+   517| 
+   518| %Once the rule $\mathcal{F}$ is introduced, there are two distinct components of the proof needed to establish (\ref{Deltgenest}):
+-----
+  1263| 
+  1264| \subsection{Density properties of $\mu$}\label{limitdensityprops}
+  1265| 
+  1266| Since cubes in $\mathcal{D}'$ are open, we may freely employ the lower-semicontinuity of the weak limit to deduce that if $Q'\in \mathcal{D}'$, and $Q'\supset \wh{Q}_0$, then
+  1267| $$D_{\mu}(Q')\leq C_1.$$
+  1268| Indeed, the open cube $Q'$ contains any of the compact sets $\wh{Q}_0^{\mu_k}$ for sufficiently large $k$, and also $Q'\in \mathcal{D}_k$ for large enough $k$.  Thus
+  1269| $$D_{\mu_k}(Q')\leq C_1 2^{\eps^{(k)}[Q':Q_0]},
+  1270| $$
+-----
+  1271| for large enough $k$ (see (\ref{betteratinfty})).  Since $\eps^{(k)}$ tends to zero, the property follows.
+  1272| 
+-----
+  1285| 
+  1286| \begin{cla}  $\mu(\wh{Q}_0)\leq 2\mu ((1-\tfrac{\lambda}{8})\wh{Q}_0)$.
+  1287| \end{cla}
+  1288| \begin{proof}To prove this claim, let $U$ be the open $\tfrac{\lambda}{16}\ell(\wh{Q}_0)$ neighbourhood of $\wh{Q}_0$.  Then
+  1289| $$\mu(\wh{Q}_0)\leq \mu(U)\leq \liminf_{k\rightarrow \infty}\mu_k(U),
+  1290| $$
+  1291| but $U\subset (1+\tfrac{\lambda}{8})\wh{Q}_0^{\mu_k}$ for large enough $k$.  For those $k$, $\mu_k(U)\leq 2\mu_k((1-\tfrac{\lambda}{8})\wh{Q}_0^{\mu_k})$.  However, since the sequence of closed cubes $\wh{Q}_0^{\mu_k}$ converges to $\wh{Q}_0$ in Hausdorff metric,
+  1292| \begin{equation}\label{Hausdupper}\mu((1-\tfrac{\lambda}{8})\wh{Q}_0)\geq \limsup_{k\rightarrow \infty}\mu_k((1-\tfrac{\lambda}{8})\wh{Q}_0^{\mu_k}),
+-----
+  1299| $$
+  1300| \end{cla}
+  1301| 
+  1302| \begin{proof}It is a straightforward exercise to show that the energy is lower-semicontinuous:  If $U\subset \mathbb{R}^d$ is open and bounded, then
+  1303| $$\mathbb{E}^{\mu}(U)\leq \liminf_{k\rightarrow \infty}\mathbb{E}^{\mu_k}(U).
+  1304| $$
+  1305| Now, let $U$ be the open $\tfrac{\lambda}{16}\ell(\wh{Q}_0)$ neighbourhood of $\wh{Q}_0$.   Then for $k$ large enough, $U\subset (1+\tfrac{\lambda}{8})\wh{Q}_0^{\mu_k}$.  But then  Lemma \ref{blowupshellenergy} ensures that
+  1306| $$\mathbb{E}^{\mu}(U)\leq \liminf_{k\rightarrow \infty}\mathbb{E}^{\mu_k}(U)\leq C\Bigl(a^{\eps_1}+\frac{1}{a^{\beta_3}B}\Bigl)\liminf_{k\rightarrow \infty}\mu_k(\wh{Q}_0^{\mu_k})\ell(\wh{Q}_0^{\mu_k}),
+-----
+  1307| $$
+  1308| which proves the claim after passing to the limit on the right hand side (cf. (\ref{Hausdupper})).
+  1309| \end{proof}
+-----
+  1616| 
+  1617| The main result about suppressed kernels that we shall use is the Nazarov-Treil-Volberg $\TSO(1)$-theorem, see \cite{NTV2} and also Chapter 5 of \cite{Tol}.
+  1618| 
+  1619| \begin{thm}\label{biggun}  Let $\mu$ be a finite measure.  Suppose that $\Omega$ is an open set, and put $\Phi(x) = \dist(x,\R^d\backslash \Omega)$.  Assume that
+  1620| \begin{enumerate}
+  1621| \item $D_{\mu}(B(x,r))\leq 1$ whenever $r\geq \Phi(x)$, and
+  1622| \item $\sup_{\delta>0}|\RSO_{\Phi, \delta}(\mu)(x)|\leq 1$ for every $x\in \R^d$.
+  1623| \end{enumerate}
+-----
+  1640| Consequently, for any Lipschitz function $\Phi$, the bilinear forms $\langle \RSO(\varphi\mu), \psi\rangle_{\mu}$ and $\langle \RSO_{\Phi}(\varphi\mu), \psi\rangle_{\mu}$ are well defined for $\varphi, \psi\in \Lip_0(\R^d)$.
+  1641| 
+  1642| 
+  1643| Fix an open set $\Omega$, and set $\Phi(x) = \dist(x,\R^d\backslash \Omega)$.  For $\eta>0$, put $g_{\eta} = (1-\tfrac{\dist(\,\cdot\, ,\R^d\backslash\Omega)}{\eta})_{+}$.  This function satisfies
+  1644| 
+  1645| $\bullet$  $g_{\eta}\equiv 1$ on $\R^d\backslash \Omega$,
+  1646| 
+  1647| $\bullet$  $g_{\eta}(x) = 0$ if $\dist(x, \R^d\backslash \Omega)>\eta$,
+-----
+  1684| $$\int\limits_{x\in \Omega: \,\Phi(x)<\eta}\overline{D}_{\mu}(x)d\mu(x).
+  1685| $$
+  1686| It remains to show that $$\lim_{\eta\rightarrow 0^+}\int\limits_{x\in \Omega: \,\Phi(x)<\eta}\overline{D}_{\mu}(x)d\mu(x)=0.$$
+  1687| But this follows readily from the Dominated Convergence Theorem as  $\overline{D}_{\mu}\in L^1(\mu)$, and $\chi_{\{x\in \Omega: \Phi(x)<\eta\}}$ tends to zero pointwise as $\eta\rightarrow 0^+$ ($\Omega$ is an open set).
+  1688| \end{proof}
+  1689| 
+  1690| \section{Step I: Calder\'{o}n-Zygmund theory (From a distribution to an $L^p$-function)}\label{CZreg}
+  1691| 
+-----
+  1703| 
+  1704| \subsection{Cotlar's lemma and the exceptional set $\Omega$}
+  1705| 
+  1706| \begin{lem}\label{omegacotlar}  There exists a constant $C(\mu)>0$ depending on $\|\overline{D}_{\mu}\|_{2,\infty}$, $\|\varphi\|_{\Lip}$, $A$, $A_1$, $d$, and $s$, such that for every $T>1$ there is an open set $\Omega=\Omega(T)\subset \R^d$ such that if $\Phi=\Phi^{(T)} = \dist(\cdot, \R^d\backsla
+  1707| 
+  1708| (i)   (small measure of $\Omega$) $\displaystyle \mu(\Omega)\leq \frac{C(\mu)}{T^2},$
+  1709| 
+  1710| (ii)  (controlled density) for every $x\in \R^d$ and $r>\tfrac{\Phi(x)}{2}$, $D_{\mu}(B(x,r))\leq 2^s T$, and
+-----
+  1847|  Readers with an advanced knowledge of non-homogeneous Calder\'{o}n-Zygmund theory can view this lemma as a corollary of the fact that the $L^2(\mu_{\varphi})$ boundedness of the operator $\RSO_{\Phi, \mu_{\varphi}}$ self-improves to yield that if $1<p<\infty$, then   $\RSO_{\Phi,\mu_{\varphi}}$  is
+  1848| 
+  1849| 
+  1850| \begin{proof}  Recall that $\Omega=\Omega(T)$ is an open set, so there is a sequence $f_{n}\in \Lip_0(\Omega)$ that pointwise increases to $\chi_{\Omega}$.  If $1\leq t\leq T$, then we set $\Omega(t)$ and $\Phi^{(t)}$ to be as in Lemma \ref{omegacotlar}.  Thus $\RSO_{\Phi^{(t)}, \mu_{\varphi}}$ is a
+  1851| $$\RSO_{\Phi, \mu_{\varphi}}(f_n)(x) =  \int_{\R^d}K(x-y)f_n(y)d\mu(y)=\RSO_{\Phi^{(t)}, \mu_{\varphi}}(f_n)(x).
+  1852| $$
+  1853| But $f_n$ converges to $\chi_{\Omega}$ in $L^2(\mu_{\varphi})$ as $n\rightarrow \infty$, and so we have that
+  1854| $$\RSO_{\Phi, \mu_{\varphi}}(\chi_{\Omega}) = \RSO_{\Phi^{(t)}, \mu_{\varphi}}(\chi_{\Omega})\; \mu_{\varphi}\text{-almost everywhere on }\R^d\backslash\Omega(t).
+-----
+  2624| Given Theorem \ref{introthm}, the proof that follows is quite standard, and strings together a collection of known (but non-trivial) results.
+  2625| 
+  2626| \begin{proof}  Fix a compact set $E$.  The left hand inequality holds for all $s$, interger or not.  Indeed, suppose first that there is a non-zero measure $\mu$ supported on $E$ such that $$\sup_{x\in \R^d}\int_0^{\infty}\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigl)^2\frac{dr}{r}\leq 1.$$
+  2627| Then certainly $\mathcal{W}_{2}(\mu, Q)\leq \mu(Q)$ for every cube $Q$, and hence the $s$-Riesz transform is bounded in $L^2(\mu)$ (as indicated in the introduction, this direction of Theorem \ref{introthm} is well-known and holds for all $s$).  But then non-homogeneous Calder\'{o}n-Zygmund theory e
+  2628| $$\int_{E}hd\mu\geq \frac{1}{2}\mu(E),
+  2629| $$
+  2630| while $\|K*(h\mu)\|_{L^{\infty}(m_d)}\leq 16C$.  It follows that $$\gamma_{+,s}(E)\geq \frac{1}{32C}\text{cap}_s(E).$$
+  2631| 
+-----
+  2651| 
+  2652| The fact that $\gamma_s(E)>0$ ensures that $E$ is non-removable is the easier assertion.  Indeed, in this case $E$ supports a non-trivial distribution $T$ with $K*T\in L^{\infty}(m_d)$.  But then $$u(x) = \frac{1}{|\,\cdot\,|^{d-\alpha}}*T$$ is a Lipschitz continuous function such that $(-\Delta)^{\
+  2653| 
+  2654| On the other hand suppose that $E$ is non-removable.   Then  there is a function $u$ that is Lipschitz continuous in some open neighbourhood $U$ of $E$ satisfying $\int_{\R^d}\frac{|u(x)|}{(1+|x|)^{d-\alpha}}dm_d(x)<\infty$ and  $$\langle (-\Delta)^{\alpha/2}u,\varphi\rangle=\langle T,\varphi\rangle
+  2655| $$\langle w, g\rangle = \langle T, \frac{1}{|\,\cdot\,|^{d-\alpha}}*g \rangle \text{ for }g\in \mathcal{S}_{\alpha}(\R^d).$$
+  2656| (Merely notice that $\frac{1}{|\,\cdot\,|^{d-\alpha}}*g\in C^{\infty}(\R^d)$ as $g$ and all its derivatives lie in $L^1(\R^d)\cap L^{\infty}(\R^d)$.)
+  2657| 
+  2658| Notice that $w$ can be represented by the smooth function $x\mapsto \langle T, \tfrac{1}{|x-\cdot|^{d-\alpha}}\rangle$ in $\R^d\backslash E$.  For any $f\in \mathcal{S}(\R^d)$, the mapping property (\ref{relabelschwartz}) ensures that
+-----
+  2665| $$\langle (u-v), (-\Delta)^{\alpha/2} f\rangle =0 \text{ for all }f\in C^{\infty}_0(U).
+  2666| $$
+  2667| 
+  2668| Now pick some open neighbourhood $V$ of $E$ that is compactly contained in $U$.  Fix $\rho = \tfrac{1}{4}\min(\dist(E, V^c), \dist(E, U^c))$.  For an open set $W$, we denote $W_{\rho} = \{x\in W: \dist(x, W^c)>\rho\}$.
+  2669| 
+  2670| Notice that $v\in \Lip(\R^d\backslash V_{\rho})$, and $\lim_{|x|\rightarrow \infty}v=0$.  From this we infer the following properties of the distribution $F=u-v$:
+  2671| 
+  2672| $\bullet$  $\langle (-\Delta)^{\alpha/2}F, \varphi\rangle=0$ for every $\varphi\in C^{\infty}_0(U)$,
+-----
+  2687| %Let's examine the convolution on the right hand side:
+  2688| %$$\int_{\R^d\backslash B(x_0,\rho)}\frac{c_{d,\alpha}\rho^{\alpha}}{(|x_0-y|^2-\rho^2)^{\alpha/2}}\frac{\nabla F_{\eps}}{|x_0-y|^d}dm_d(y).
+  2689| %$$
+  2690| Let us introduce a smooth function $\psi\in C^{\infty}(\R^d)$ such that $\psi\equiv 0$ in $\R^d\backslash U_{\rho}$, and $\psi\equiv 1$ inside $U_{2\rho}$ (an open set that contains $\overline{B(x_0, \rho)}$).  Then we split the convolution $P^{\alpha}_{x_0,\rho}*(\nabla F_{\eps})(x_0)$ into a local
+  2691| %$$I=\int_{\R^d\backslash B(x_0,\rho)}\frac{c_{d,\alpha}\rho^{\alpha}}{(|x_0-y|^2-\rho^2)^{\alpha/2}}\frac{\nabla F_{\eps}(y)\psi(y)}{|x_0-y|^d}dm_d(y),
+  2692| %$$
+  2693| a non-local term $II=P^{\alpha}_{x_0,\rho}*([1-\psi]\nabla F_{\eps})(x_0)$.
+  2694| %$$II=\int_{\R^d\backslash B(x_0,\rho)}\frac{c_{d,\alpha}\rho^{\alpha}}{(|x_0-y|^2-\rho^2)^{\alpha/2}}\frac{\nabla F_{\eps}(y)(1-\psi(y))}{|x_0-y|^d}dm_d(y).
+-----
+  2711| 
+  2712| 
+  2713| 
+  2714| Since $v$ can be represented by a Lipschitz function outside of any neighbourhood of $E$,  we conclude that  $v$ is a Lipschitz continuous function in $\R^d$, and so its derivative, $CK*T$, lies in $L^{\infty}(m_d)$.  The only obstruction to concluding that $\gamma_{s}(E)>0$ is that we do not know t
+  2715| $$\langle \psi T, 1\rangle = \langle T, \psi\rangle \neq 0.
+  2716| $$
+  2717| But then by the localization property of distributions which have bounded convolution with the Riesz kernel, see Lemma 4 of \cite{Pra} or Lemma 3.1 of \cite{MPV}, we have that $ K*(\psi T)\in L^{\infty}(m_d)$.   Thus $\gamma_{s}(E)>0$.
+  2718| 
+-----
+  2796| 
+  2797| \bibitem[NTV]{NTV} F. Nazarov, S. Treil, and A. Volberg, \emph{Weak type estimates and Cotlar inequalities for Calder\'{o}n-Zygmund operators on nonhomogeneous spaces.} Internat. Math. Res. Notices 1998, no. \textbf{9}, 463--487.
+  2798| 
+  2799| \bibitem[NTV2]{NTV2} F. Nazarov, S. Treil, and A. Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin.} Preprint (1999). arXiv:1401.2479.
+  2800| 
+  2801| %\bibitem[Pra]{Pra} L. Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}. Int. Math. Res. Not. 2004, no. \textbf{19}, 937--981.
+  2802| 
+  2803| \bibitem[Pra]{Pra} L. Prat, \emph{On the semiadditivity of the capacities associated with signed vector valued Riesz kernels.} Trans. Amer. Math. Soc. \textbf{364} (2012), no. 11, 5673--5691.

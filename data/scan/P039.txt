@@ -1,0 +1,50 @@
+===== data/src/P039/main.tex (547 lines, 6 hits)
+-----
+    69| attention lately from various authors. Mainly it is due to the
+    70| fact that it is the simplest evolutionary fluid dynamics equation
+    71| for which the problem of existence of smooth global solutions
+    72| remains unsolved. In this paper we will consider the so-called
+    73| dissipative quasi-geostrophic equation
+    74| \begin{equation}%\label{qg}
+    75| \left\{
+    76| \aligned
+-----
+   110| to demonstrate that, in the critical case, smooth global solutions
+   111| exist for any $C^\infty$ periodic initial data $\th_0,$ with no
+   112| additional qualifications or assumptions. What happens in the
+   113| supercritical case $0\le\alpha<\frac12$ remains an open question.
+   114| 
+   115| The main idea of our proof is quite simple: we will construct a
+   116| special family of moduli of continuity that are preserved by the
+   117| dissipative evolution, which will allow us to get an a priori
+-----
+   130| %$$
+   131| %\|\nabla\th\|_\infty\le C\|\nabla\th_0\|_\infty\exp\exp \{C\|\th_0\|_\infty\}\,.
+   132| %$$
+   133| At this moment we do not know how sharp the upper bound
+   134| \eqref{mainest} is. On the other hand, any a-priori bound for
+   135| $\|\nabla\th\|_\infty$ is sufficient for the proof of
+   136| well-posedness. Indeed, local existence and regularity results
+   137| then allow to extend the unique smooth solution indefinitely.
+-----
+   169| %\end{equation}
+   170| with some universal constant $A>0$.
+   171| \end{lemma}
+   172| The proof of this result is elementary but since we could not
+   173| readily locate it in the literature, we provide a sketch in the
+   174| appendix.
+   175| 
+   176| The flow term $u\cdot\nabla\th$ in the dissipative quasi-geostrophic equation
+-----
+   441| incompressible Navier-Stokes equations.
+   442| 
+   443| \rm This paper provides an elementary treatment of the
+   444| $\alpha=\frac{1}{2}$ case. Unfortunately, the argument does not
+   445| seem to extend to the Navier-Stokes equations due to the different
+   446| structure of nonlinearity. So, while our paper resolves the global
+   447| existence and regularity question in a physically relevant model,
+   448| it also suggests that there is a significant structural difference
+-----
+   449| between the critical $2D$ quasi-geostrophic equation and $3D$
+   450| Navier-Stokes equations.
+   451| 

@@ -1,0 +1,500 @@
+[
+ {
+  "title": "On the Reinhardt problem of lattice packings of convex area elements. Local extremality of the Reinhardt octagon",
+  "year": 1986,
+  "authors": [
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/BF01727653",
+  "zbl": "0606.52008; 0664.52012",
+  "venue": "Zapiski Nauchnykh Seminarov Leningradskogo Otdeleniya Matematicheskogo Instituta Imeni V. A. Steklova 151, no. , 104-114 (1986)",
+  "src": [
+   "zbmath",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Zapiski Nauchnykh Seminarov Leningradskogo Otdeleniya Matematicheskogo Instituta Imeni V. A. Steklova 151, no. , 104-114 (1986)",
+   "Journal of Soviet Mathematics 43, no. 5, 2687-2693 (1988)"
+  ],
+  "id": "P001"
+ },
+ {
+  "title": "Covering a convex polygon by triangles with fixed vertices",
+  "year": 1988,
+  "authors": [
+   "Bogomol'naya, A. V.",
+   "Nazarov, F. L.",
+   "Rukshin, S. E."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/BF01159252",
+  "zbl": "0666.52007; 0649.52007",
+  "venue": "Mathematical Notes 44, no. 1-2, 586-589 (1988)",
+  "src": [
+   "zbmath",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematical Notes 44, no. 1-2, 586-589 (1988)",
+   "Matematicheskie Zametki 44, no. 2, 191-195 (1988)"
+  ],
+  "id": "P002"
+ },
+ {
+  "title": "Location of pyramids in a convex polyhedron",
+  "year": 1988,
+  "authors": [
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0669.52005",
+  "venue": "Soobshcheniya Akademii Nauk Gruzinskoĭ SSR 132, no. 1, 29-32 (1988)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Soobshcheniya Akademii Nauk Gruzinskoĭ SSR 132, no. 1, 29-32 (1988)"
+  ],
+  "id": "P003"
+ },
+ {
+  "title": "Local dimension-free estimates for volumes of sublevel sets of analytic functions",
+  "year": 2001,
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "arxiv": "math/0108213",
+  "doi": "10.1007/BF02773070",
+  "zbl": "1031.32008",
+  "venue": "Israel Journal of Mathematics 133, no. , 269-283 (2003)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Israel Journal of Mathematics 133, no. , 269-283 (2003)"
+  ],
+  "id": "P019"
+ },
+ {
+  "title": "The geometric Kannan-Lovasz-Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions",
+  "year": 2001,
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "arxiv": "math/0108212",
+  "doi": "",
+  "zbl": "arXiv:math/0108212; 1030.60040",
+  "venue": "Preprint, arXiv:math/0108212 [math.CA] (2001)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:math/0108212 [math.CA] (2001)",
+   "St. Petersburg Mathematical Journal 14, no. 2, 214-234 (2003)"
+  ],
+  "id": "P020"
+ },
+ {
+  "title": "Large deviations of typical linear functionals on a convex body with conditional basis",
+  "year": 2003,
+  "authors": [
+   "Bobkov, Sergey G.",
+   "Nazarov, Fedor L."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-0348-8069-5_1",
+  "zbl": "1044.52003",
+  "venue": "Giné, Evariste (ed.) et al., Stochastic inequalities and applications. Selected papers presented at the Euroconference on ``Stochastic inequalities an",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Giné, Evariste (ed.) et al., Stochastic inequalities and applications. Selected papers presented at the Euroconference on ``Stochastic inequalities an"
+  ],
+  "id": "P025"
+ },
+ {
+  "title": "On convex bodies and log-concave probability measures with unconditional basis",
+  "year": 2003,
+  "authors": [
+   "Bobkov, S. G.",
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-540-36428-3_6",
+  "zbl": "1039.52004",
+  "venue": "Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54"
+  ],
+  "id": "P027"
+ },
+ {
+  "title": "On the maximal perimeter of a convex set in \\(\\mathbb{R}^n\\) with respect to a Gaussian measure",
+  "year": 2003,
+  "authors": [
+   "Nazarov, Fedor"
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-540-36428-3_15",
+  "zbl": "1036.52014",
+  "venue": "Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Milman, V. D. (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GAFA) 2001--2002. Berlin: Springer (ISBN 3-54"
+  ],
+  "id": "P029"
+ },
+ {
+  "title": "On the local equatorial characterization of zonoids and intersection bodies",
+  "year": 2008,
+  "authors": [
+   "Nazarov, Fedor",
+   "Ryabogin, Dmitry",
+   "Zvavitch, Artem"
+  ],
+  "arxiv": "",
+  "doi": "10.1016/j.aim.2007.08.013",
+  "zbl": "1151.52002",
+  "venue": "Advances in Mathematics 217, no. 3, 1368-1380 (2008)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 217, no. 3, 1368-1380 (2008)"
+  ],
+  "id": "P050"
+ },
+ {
+  "title": "Sharp dilation-type inequalities with a fixed parameter of convexity",
+  "year": 2008,
+  "authors": [
+   "Bobkov, S. G.",
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/s10958-008-9100-9",
+  "zbl": "1288.28002",
+  "venue": "Journal of Mathematical Sciences (New York) 152, no. 6, 826-839 (2008)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Mathematical Sciences (New York) 152, no. 6, 826-839 (2008)"
+  ],
+  "id": "P051"
+ },
+ {
+  "title": "A remark on the Mahler conjecture: local minimality of the unit cube",
+  "year": 2009,
+  "authors": [
+   "Fedor Nazarov",
+   "Fedor Petrov",
+   "Dmitry Ryabogin",
+   "Artem Zvavitch"
+  ],
+  "arxiv": "0905.0867",
+  "doi": "10.1215/00127094-2010-042",
+  "zbl": "1207.52005",
+  "venue": "Duke Math. J. 154, no. 3 (2010), 419-430",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Duke Mathematical Journal 154, no. 3, 419-430 (2010)"
+  ],
+  "id": "P055"
+ },
+ {
+  "title": "The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball",
+  "year": 2010,
+  "authors": [
+   "A. Fish",
+   "F. Nazarov",
+   "D. Ryabogin",
+   "A. Zvavitch"
+  ],
+  "arxiv": "1003.4056",
+  "doi": "10.1016/j.aim.2010.07.018",
+  "zbl": "arXiv:1003.4056",
+  "venue": "Preprint, arXiv:1003.4056 [math.MG] (2010)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1003.4056 [math.MG] (2010)"
+  ],
+  "id": "P068"
+ },
+ {
+  "title": "Non-uniqueness of convex bodies with prescribed volumes of sections and projections",
+  "year": 2011,
+  "authors": [
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Artem Zvavitch"
+  ],
+  "arxiv": "1112.3976",
+  "doi": "10.1112/S0025579312001027",
+  "zbl": "1267.52007",
+  "venue": "Mathematika 59, no. 1, 213-221 (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematika 59, no. 1, 213-221 (2013)"
+  ],
+  "id": "P073"
+ },
+ {
+  "title": "The unit ball is an attractor of the intersection body operator",
+  "year": 2011,
+  "authors": [
+   "Fish, Alexander",
+   "Nazarov, Fedor",
+   "Ryabogin, Dmitry",
+   "Zvavitch, Artem"
+  ],
+  "arxiv": "",
+  "doi": "10.1016/j.aim.2010.07.018",
+  "zbl": "1215.44002",
+  "venue": "Advances in Mathematics 226, no. 3, 2629-2642 (2011)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 226, no. 3, 2629-2642 (2011)"
+  ],
+  "id": "P076"
+ },
+ {
+  "title": "An asymmetric convex body with maximal sections of constant volume",
+  "year": 2012,
+  "authors": [
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Artem Zvavitch"
+  ],
+  "arxiv": "1201.0393",
+  "doi": "10.1090/S0894-0347-2013-00777-8",
+  "zbl": "1283.52005",
+  "venue": "Journal of the American Mathematical Society 27, no. 1, 43-68 (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of the American Mathematical Society 27, no. 1, 43-68 (2014)"
+  ],
+  "id": "P078"
+ },
+ {
+  "title": "The Hörmander proof of the Bourgain-Milman theorem",
+  "year": 2012,
+  "authors": [
+   "Nazarov, Fedor"
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-642-29849-3_20",
+  "zbl": "1291.52014",
+  "venue": "Klartag, Bo'az (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GFA) 2006--2010. Berlin: Springer (ISBN 978-",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Klartag, Bo'az (ed.) et al., Geometric aspects of functional analysis. Proceedings of the Israel seminar (GFA) 2006--2010. Berlin: Springer (ISBN 978-"
+  ],
+  "id": "P084"
+ },
+ {
+  "title": "Fine approximation of convex bodies by polytopes",
+  "year": 2017,
+  "authors": [
+   "Márton Naszódi",
+   "Fedor Nazarov",
+   "Dmitry Ryabogin"
+  ],
+  "arxiv": "1705.01867",
+  "doi": "10.1353/ajm.2020.0018",
+  "zbl": "1472.52009",
+  "venue": "American Journal of Mathematics 142, no. 3, 809-820 (2020)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "American Journal of Mathematics 142, no. 3, 809-820 (2020)"
+  ],
+  "id": "P115"
+ },
+ {
+  "title": "Generalized Grünbaum inequality",
+  "year": 2017,
+  "authors": [
+   "M. Meyer",
+   "F. Nazarov",
+   "D. Ryabogin",
+   "V. Yaskin"
+  ],
+  "arxiv": "1706.02373",
+  "doi": "10.1112/blms.12175",
+  "zbl": "1454.26039",
+  "venue": "Bulletin of the London Mathematical Society 50, no. 4, 745-752 (2018)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Bulletin of the London Mathematical Society 50, no. 4, 745-752 (2018)"
+  ],
+  "id": "P116"
+ },
+ {
+  "title": "A solution to the Fifth and the Eighth Busemann-Petty problems in a small neighborhood of the Euclidean ball",
+  "year": 2021,
+  "authors": [
+   "M. Angeles Alfonseca",
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Vladyslav Yaskin"
+  ],
+  "arxiv": "2101.08384",
+  "doi": "10.1016/j.aim.2021.107920",
+  "zbl": "1473.52014",
+  "venue": "Advances in Mathematics 390, no. , Article ID 107920, 28 p. (2021)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 390, no. , Article ID 107920, 28 p. (2021)"
+  ],
+  "id": "P130"
+ },
+ {
+  "title": "Analysis and geometry near the unit ball: proofs, counterexamples, and open questions",
+  "year": 2023,
+  "authors": [
+   "Alfonseca, M. Angeles",
+   "Nazarov, Fedor",
+   "Ryabogin, Dmitry",
+   "Yaskin, Vladyslav"
+  ],
+  "arxiv": "",
+  "doi": "10.1515/9783110775389-011",
+  "zbl": "1533.52002",
+  "venue": "Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023).",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Koldobsky, Alexander (ed.) et al., Harmonic analysis and convexity. Berlin: De Gruyter. Adv. Anal. Geom. 9, 445-468 (2023)."
+  ],
+  "id": "P137"
+ },
+ {
+  "title": "On the maximal distance between the centers of mass of a planar convex body and its boundary",
+  "year": 2023,
+  "authors": [
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Vladyslav Yaskin"
+  ],
+  "arxiv": "2305.15646",
+  "doi": "10.1007/s00454-024-00650-0",
+  "zbl": "1583.52004",
+  "venue": "Discrete \\& Computational Geometry 73, no. 4, 1016-1036 (2025)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Discrete \\& Computational Geometry 73, no. 4, 1016-1036 (2025)"
+  ],
+  "id": "P139"
+ },
+ {
+  "title": "Small volume bodies of constant width",
+  "year": 2024,
+  "authors": [
+   "Andrii Arman",
+   "Andriy Bondarenko",
+   "Fedor Nazarov",
+   "Andriy Prymak",
+   "Danylo Radchenko"
+  ],
+  "arxiv": "2405.18501",
+  "doi": "10.1093/imrn/rnaf020",
+  "zbl": "1581.52007",
+  "venue": "International Mathematics Research Notices, 2025 (2025), no. 4, 1-7",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2025, no. 4, Article ID rnaf020, 07 p. (2025)"
+  ],
+  "id": "P140"
+ },
+ {
+  "title": "Two results on the homothety conjecture for convex bodies of flotation on the plane",
+  "year": 2026,
+  "authors": [
+   "Alfonseca, M. Angeles",
+   "Nazarov, Fedor",
+   "Ryabogin, Dmitry",
+   "Stancu, Alina",
+   "Yaskin, Vladyslav"
+  ],
+  "arxiv": "",
+  "doi": "10.33044/revuma.5089",
+  "zbl": "None",
+  "venue": "Revista de la Unión Matemática Argentina 69, no. 1, 93-108 (2026)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Revista de la Unión Matemática Argentina 69, no. 1, 93-108 (2026)"
+  ],
+  "id": "P144"
+ }
+]

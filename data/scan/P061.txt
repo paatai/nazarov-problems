@@ -1,0 +1,77 @@
+===== data/src/P061/factor.tex (1479 lines, 9 hits)
+-----
+    99| degree\ftnote{*}{One of us (R.L.) noted that their example was incorrect
+   100| for some degrees,
+   101| but their example was corrected by \ref b.ConKech/.}.
+   102| However, it is still open whether there is a measurable version of
+   103| K\"onig's theorem for 3-regular graphs.
+   104| 
+   105| A somewhat related notion is the following.
+   106| Suppose we are given a finitely generated group $\gp$ and a Cayley graph
+-----
+   176| The \dfn{independence ratio} 
+   177| of a finite graph $\gh = (\vertex, \edge)$ is the maximum of $|K|/|\vertex|$
+   178| over all independent sets $K \subseteq \vertex$.
+   179| An open question is to determine the limiting independence ratio for
+   180| random regular graphs as the number of vertices tends to infinity.
+   181| The existence of this limit, but not its value, has recently been
+   182| established by \ref b.BGT/.
+   183| Any factor of IID random variables on a $d$-regular tree can be emulated on
+-----
+   193| regular graphs (see \ref b.Wormald:survey/), which were first obtained by other
+   194| techniques.
+   195| Furthermore, B.~Szegedy (personal communication, 2009) %\ref b.Szegedy:LG/ 
+   196| conjectures that the possible values for the
+   197| densities of independent sets in random $d$-regular graphs coincides with
+   198| the possible densities of independent sets as IID factors in $d$-regular
+   199| trees. (This is part of a much more general conjecture.)
+   200| %Some results on IID factors on trees that are independent sets or
+-----
+   201| %matchings with weights on the vertices or edges, with the goal of
+   202| %maximizing the weight, are in \ref b.GNS:maxwt/.
+   203| %\msnote{Do we want "IID" or "i.i.d."?}
+-----
+   224| Since matchings are independent sets in line graphs, we also discuss in
+   225| \ref s.hoff/ some
+   226| improvements in the classical Hoffman bound for independent sets.
+   227| We conclude with a few open questions in \ref s.question/.
+   228| 
+   229| 
+   230| \bsection{Perfect Matchings}{s.spec}
+   231| 
+-----
+  1087| In both cases, we give only sketches since we have no especially
+  1088| interesting applications to present.
+  1089| However, since the Hoffman bound has not been improved since its discovery,
+  1090| it seems worthwhile to explain our improvements.
+  1091| 
+  1092| There are various ways to improve the proof of \ref p.independent/. We give
+  1093| just one.
+  1094| Given the factor $\phi$ such that $\phi\omega$ is a.s.\ an independent set,
+-----
+  1385| 
+  1386| 
+  1387| 
+  1388| \bsection{Open Questions}{s.question}
+  1389| 
+  1390| It is interesting to consider the chromatic number with respect to
+  1391| invariant processes under increasing restrictions:
+  1392| For example, a regular tree has chromatic number 2, and there is an invariant
+-----
+  1410| This was shown more generally to hold for any factor by \ref b.KST:color/.
+  1411| 
+  1412| 
+  1413| Related to this is a simpler question due to Lyons and Schramm in 1997
+  1414| (unpublished):
+  1415| If $\gh$ is a Cayley graph of
+  1416| chromatic number $\chi$, then is there a random invariant $\chi$-coloring?
+  1417| It is easy to show a positive answer when $\gh$ is amenable.
+-----
+  1435| 
+  1436| \medbreak
+  1437| \noindent {\bf Acknowledgements.}\enspace We are very grateful to David
+  1438| Aldous, Yuval Peres, and Alexander Kechris for asking questions that
+  1439| inspired this work and to Benjy Weiss for describing a version of \ref
+  1440| t.spectra/.
+  1441| 
+  1442| 

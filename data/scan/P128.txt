@@ -1,0 +1,210 @@
+===== data/src/P128/Landis_4.tex (1600 lines, 27 hits)
+-----
+    71| \def\ddashint{\Xint=}
+    72| \def\dashint{\Xint-}
+    73| \begin{document}
+    74| \title[]{The Landis conjecture on exponential decay}
+    75| \subjclass{Primary 35J15; Secondary 30C62}
+    76| \keywords{Landis' conjecture, Schr\"odinger equation, quasiconformal mappings, vanishing order.}
+    77| %\thanks{ ... }
+    78| 
+-----
+    79| \author{A. Logunov}
+    80| \address{Alexander Logunov: Department of Mathematics, Princeton University, Princeton, NJ, USA}
+-----
+   111|  \Delta u + V u =0
+   112|  \end{equation}
+   113|   in $\mathbb{R}^n$, where $V$ is
+   114|   a measurable function with $|V | \leq 1 $ in the whole space. According to \cite{C15},\cite{KL88}, in the late 1960s Landis conjectured  that if 
+   115|   $$ |u(x)| \leq \exp(-C|x|), $$
+   116|   where $C>0$ is a sufficiently large constant, then $u\equiv0$. 
+   117|  The weaker statement, which was also conjectured by Landis  according to \cite{C15}, states that
+   118|  if $|u(x)|$ tends to $0$ faster than exponentially at $\infty$, i.e., $$|u(x)| \leq \exp(-|x|^{1+\varepsilon}),\varepsilon >0,$$ then $u\equiv 0$.
+-----
+   119|  
+   120|  There are two versions of Landis' conjectures: real and complex.
+   121|   Meshkov \cite{M92} constructed  a counter-example to the complex version of Landis' conjecture. He showed that there is a complex-valued potential $V$ with $|V|\leq 1$ and a non-zero solution $u$ to \eqref{eq:schr} on $\mathbb{R}^2$ such that $|u(x)| \leq  \exp(-c |x|^{4/3}).$
+-----
+   122|  Meshkov also showed (in any dimension $n$) that if 
+   123| $$ \sup_{\mathbb{R}^n} |u(x)| e^{-\tau |x|^{ 4/3}}< \infty \text{ for all }  \tau>0,$$
+   124| then $u\equiv 0$.
+-----
+   125| The question whether the Landis conjecture is true for real-valued $V$ is open.
+-----
+   126| The main result of this article confirms the weak version of the Landis conjecture in dimension two.
+   127| 
+   128|  
+   129| \begin{theorem} \label{main}
+-----
+   130| Suppose that $\Delta u +Vu=0$ on $\mathbb{R}^2$, where $u$ and $V$ are real-valued and $|V|\leq 1$. 
+-----
+   144| 
+   145|  The assumption that $u$ is real-valued is redundant because in the case of real-valued $V$
+   146| the real and imaginary parts of $u$ also satisfy \eqref{eq:schr}. But in the proof we will use that $u$ is real-valued.
+   147| The proof of Theorem \ref{main} combines the technique of quasiconformal mappings with two tricks. The tricks involve  nodal sets (zero sets) of $u$ and holes that are made in nodal domains (connected components of the complement of the zero set).  We describe the idea in Section \ref{Idea}. Some tw
+   148| 
+   149| 
+   150| 
+   151| 
+-----
+   152| 
+   153| 
+   154| 
+   155| Our second result is a local version of Landis' conjecture.
+   156| 
+   157| \begin{theorem} \label{local 1} Let $u$ be a real solution to $\Delta u+ Vu=0$ in $B(0,2R)\subset\mathbb{R}^2$, where $V$ is real-valued and $|V|\leq 1$. 
+   158| Suppose that $|u(0)|=\sup\limits_{B(0,2R)} |u|= 1 $. Then
+   159| for any $x_0$ with $|x_0|=R/2>2$, we have
+-----
+   167| 
+   168| 
+   169| 
+   170| Landis' conjecture was a subject to an extensive study. Under additional assumptions on $V$, some versions of Landis' conjecture are known, see \cite{B12},\cite{D19}, \cite{DKW19},\cite{EKPV},\cite{C05},\cite{C15},\cite{K98},\cite{Z16} and references therein. A related problem in a cylinder was stud
+   171| 
+   172| 
+   173| 
+   174| 
+-----
+   213|   
+   214|   It can be shown that 
+   215|   $$\Omega=\{z:|z| < R, z \notin F_0\cup F_1 \}$$
+   216|   is an open (possibly disconnected) set with the Poincare constant $\leq C'\varepsilon^2$, i.e., for every $u \in W_0^{1,2}(\Omega)$,
+   217|   we have 
+   218|   $$ \int_{\Omega} u^2 \leq C'\varepsilon^2 \int_{\Omega} |\nabla u|^2.$$ 
+   219|   \newpage
+   220| It allows one to construct a function $\varphi$ in $B(0,R)$ such that 
+-----
+   251| width $\sim C\varepsilon$ in which $h$ does not change sign.
+   252| 
+   253| \textbf{Description of Act III.}
+   254| By rescaling we get the following question:
+   255| Let $h$ be harmonic in a punctured domain $B(0,R') \setminus \cup_j D_j$ where $R' \sim \frac{R}{\varepsilon}\sim R \sqrt{\log R}$ and $D_j$ are $1000$-- separated unit disks. Assume also that $h$ does not change sign  in $5D_j\setminus D_j$. What can be said about the decay of $|h|$?
+   256| 
+   257| \begin{theorem} \label{exercise 1} Under the above assumptions, we have
+   258| 
+-----
+   308| 
+   309| \begin{remark}
+   310| Inequality \eqref{eq:B_r} implies that the vanishing order of $u$ at $0$ is bounded by $C (\sqrt{A \log A}+N)$.
+   311| This question was previously studied in \cite{B12},\cite{K98},\cite{Z16}.
+   312| \end{remark}
+   313| On any smooth two dimensional Riemannian manifold $(M,g)$ every equation $\Delta_g u+ Vu=0$ can
+   314| be simplified in local isothermal coordinates to $\Delta u + V'u=0$ (with ordinary Euclidean Laplacian $\Delta$). Corollary \ref{local 2} gives information on the distribution of solutions to Schrodinger equations on compact  manifolds of dimension 2.
+   315| \begin{corollary}\label{global} Let $(M,g)$ be a smooth closed (compact and without boundary) Riemannian manifold of dimension $2$.  Then for any function $u$ satisfying $\Delta_g u + V u =0$ on $M$ with $|V| \leq \lambda$, $\lambda >2$, we have
+-----
+   393| 
+   394| 
+   395|    For instance, one can get $F_1$ by 
+   396|   considering  the maximal number of open non-intersecting disks of radius $(C+1)\varepsilon$ in $B(0,R)\setminus F_0 $.  The centers of the disks are $(2C+2)\varepsilon$ -- separated.  There is no point $x$ in $B(0,R)\setminus F_0$ that is $(2C+2)\varepsilon$ far from the centers of the disks and f
+   397|   
+   398|  \noindent \textbf{Two points to avoid.} Now, let us remove from $F_1$ the disks that are $C\varepsilon$ close to $0$ or to the point $z_{\max} \in \overline{B(0,R/2)}$ such that $$|u(z_{\max})|= \sup_{B(0,R/2)}|u|.$$ The set $F_0\cup F_1\cup  \partial B(0,R) $ will still be a $10C\varepsilon$ -- ne
+   399|   The detail about avoiding those two points will be used only in the end of Act II.
+   400|  
+-----
+   407| \subsection{Solving $\Delta \varphi+ V\varphi=0$.}
+   408| The goal of this section is to construct an auxiliary solution to \eqref{eq:schr} in a domain with a small Poincare constant, so that the solution has boundary values $1$ and is uniformly close to $1$. 
+   409| \begin{lemma} \label{solving Schrodinger}
+   410| Let $\Omega$ be a bounded open set with the Poincare constant $k^2$. Let $V\in L^\infty(\Omega)$. Assume that 
+   411| 
+   412| $$k^2 \|V\|_\infty \ll 1.$$
+   413| Then there exists $\varphi=1+\tilde \varphi$ with
+   414|  $$\tilde \varphi \in W_{0}^{1,2}(\Omega), \|\tilde \varphi\|_\infty \leq Ck^2\|V\|_\infty$$
+-----
+   897| $$ | \textup{``cut-off terms"}| \lesssim (h^2+|\nabla h|^2)e^{kx_1}$$
+   898| (recall that $\Delta h =0$).
+   899| Note that $$\int_{3D_j\setminus 2D_j}  e^{kx_1} \lesssim  e^{-k/2}\int_{4D_j\setminus 3D_j}  e^{kx_1}$$
+   900| because $4D_j\setminus 3D_j$ contains an open disk of radius $\frac{1}{4}$, where the function $e^{kx_1}$
+   901| is pointwise bigger than $e^{k/2} \cdot \sup_{3D_j\setminus 2D_j}  e^{kx_1}$.
+   902| Now, assuming $5D_j \subset B_R$ we will use the sign condition in $5D_j\setminus D_j$. By the Harnack inequality and the Cauchy estimate
+   903| we know that there is a constant $a_j\geq 0$ such that 
+   904| $$ |h| \asymp a_j \textup{ and } |\nabla h| \lesssim a_j \textup{ in } 4D_j\setminus 2D_j.$$  
+-----
+   950| 
+   951| 
+   952| \begin{fact} \label{fact2}
+   953|  Let $\Omega$ be a bounded  open set and $g \in L^1(\Omega)$. Put $f= E* g$.
+   954|  Then 
+   955|  \begin{enumerate}
+   956|  \item $f\in L^p(\Omega)$ for all $p \geq 1$.
+   957|  \item $\Delta f =g $ in the sense that for every $h \in C_0^\infty(\Omega)$, we have 
+-----
+  1097|  WLOG, we will assume $|v|\leq 1$.
+  1098| 
+  1099|  \subsection{Uniform bound via Di Giorgi method}
+  1100| Let $\Omega$ be any bounded open set in $\mathbb{R}^2$ with
+  1101| Poincare constant $k^{2} \leq k_{0}^{2},$ i.e.,
+  1102| \[
+  1103| \int u^{2} \leq k^{2} \int|\nabla u|^{2} \text { for all } u \in C_{0}^{\infty}(\Omega).
+  1104| \]
+-----
+  1173| Note that we did not care in Claim I where the Poincare constant came from and what was special about the geometry of $\Omega$ that made it small. The next lemma gives a simple bound for the Poincare constant of ``thin" domains.
+  1174| 
+  1175| \begin{lemma}\label{le: thin}
+  1176| Assume $\Omega$ is open and $m_2(\Omega \cap Q)\leq c < 1$ for all unit squares $Q\subset \mathbb{R}^2$. Then the Poincare constant of $\Omega$ is at most $2 + \frac{2}{1-c}$.
+  1177| \end{lemma}
+  1178| \begin{proof}
+  1179| 
+  1180| Let $f \in C_0^{\infty}(\Omega)$. 
+-----
+  1320| \subsection{Other standard facts used in the proof.}
+  1321| 
+  1322| \begin{fact} \label{trivialities 1}
+  1323|   Let $\Omega$ be a bounded open set, let $u \in W^{1,2}_{0}(\Omega) $ satisfy $\| u\|_\infty \leq 1$. Then there exists a sequence $u_k 
+  1324| \in C^\infty_0(\Omega)$ with $\|u_k\|_\infty \leq 2$ such that $ u_k \to u, \nabla u_k \to \nabla u $ in $L^2(\Omega)$ and almost everywhere in $\Omega$.
+  1325| \end{fact}
+  1326| 
+  1327| \begin{proof}
+-----
+  1372|   \end{proof}
+  1373|   
+  1374|   \noindent \textbf{Fact \ref{product}.}
+  1375|   Let $\Omega$ be an open set. Assume that $u,v \in W^{1,2}_{loc}(
+  1376| \Omega)\cap L^{{}^{\scriptsize \infty}}_{loc}(\Omega)$. then $uv \in W^{1,2}_{loc}(
+  1377| \Omega)  $ and $\nabla(uv) = u \nabla  v + v \nabla u$.
+  1378|  
+  1379|  
+-----
+  1423| 
+  1424| 
+  1425| \begin{fact} \label{fact6}
+  1426| Let $\Omega$ be a bounded open set. Let $\varphi=1+\psi$, where $\psi \in W^{1,2}_0(\Omega)$,
+  1427| $\|\psi\|_\infty \leq \frac{1}{3}$. Then the functions
+  1428| $$ \tilde \varphi =
+  1429|  \begin{cases}
+  1430| \varphi \textup{ in } \Omega \\
+-----
+  1463| 
+  1464| \end{proof}
+  1465| 
+  1466| \begin{lemma} \label{le: W0} Let $\Omega$ be a bounded open set and let a function $f\in C^1(\overline{\Omega})$ be zero on $\partial \Omega$. Then $f \in W^{1,2}_{0}(\Omega)$.
+  1467| \end{lemma}
+  1468| 
+  1469| \begin{proof}
+  1470| Let $\varepsilon>0$, denote by $\Omega_\varepsilon$ the set of points $x$ in $\Omega$ with distance to the boundary of $\Omega$ at least $\varepsilon$.  Let $\eta$ be a function in $C_0^\infty(\Omega)$ with the following properties:
+-----
+  1489| \begin{proof}
+  1490| We may assume that $u$ is larger than a positive constant $\delta$ on $\partial B(x,r)$.
+  1491| Consider the set $\Omega=\{ x \in B(x,r): u(x)< \frac \delta 2 \}$.
+  1492| This is an open set strictly inside $B(x,r)$ and if $u$ is not positive in $B(x,r)$, then $\Omega$  is not empty.
+  1493| 
+  1494| Since $u \in C^1(\overline{\Omega})$ by Fact \ref{fact5} and $u=\frac \delta 2$ on $\partial \Omega$, we know by Lemma \ref{le: W0} that $(u-\frac \delta 2) \in W_0^{1,2}(\Omega)$. 
+  1495| 
+  1496| Note that $\overline{\Omega} \subset B(0,r) $, so $\Omega$ has a Poincare constant smaller than $Cr^2$.
+-----
+  1570| 
+  1571| 
+  1572| \bibitem{D19} B. Davey, J. Zhu, Quantitative uniqueness of solutions to second-order elliptic equations with singular lower order terms, Communications in Partial Differential Equations, 44:11, 2019, 1217--1251.
+  1573| \bibitem{DKW19} B. Davey, C. Kenig, J.-N. Wang, On Landis' conjecture in the plane when the potential has an exponentially decaying negative part, Algebra i Analiz, 31:2, 2019, 204--226.
+  1574| \bibitem{DF} H. Donnelly, C. Fefferman, Nodal sets of eigenfunctions on Riemannian manifolds, Invent. Math. 93, 1988, 161--183.
+  1575| \bibitem{EKPV} L. Escauriaza, C. E. Kenig, G. Ponce, L. Vega, Uniqueness properties of solutions to Schrödinger equations. Bull. Amer. Math. Soc. (N.S.) 49, no. 3, 2012, 415--442.
+  1576| %\bibitem{G79} A. L. Gusarov,
+  1577| %Liouville theorems for elliptic equations on a cylinder, (Russian) Uspekhi Mat. Nauk 34, no. 2(206), 1979, 195--196.
+-----
+  1581| Trudy Moskov. Mat. Obshch. 42, 1981, 254--266. 
+  1582| \bibitem{P} L. C. Evans, Partial differential equations, Grad. Stud. Math., vol. 19, Amer. Math. Soc., Providence, RI, 1998.
+  1583| \bibitem{C05} C. E. Kenig, Some recent quantitative unique continuation theorems, Séminaire Équations aux dérivées partielles, 2005--2006, 1--10.
+  1584| \bibitem{C15} C. E. Kenig, L. Silvestre, J.-N. Wang, On Landis’ Conjecture in the Plane, Communications in Partial Differential Equations, 40:4, 2015, 766--789.
+  1585| %\bibitem{CW15} C. E. Kenig and J.-N. Wang, Quantitative uniqueness estimates for second order elliptic equations with unbounded drift, Math. Res. Lett., 22(4), 2015, 1159--1175.
+  1586| \bibitem{KL88} V. A. Kondratiev, E. M. Landis, Qualitative theory of second order linear partial differential equations, Partial differential equations -- 3, Itogi Nauki i Tekhniki, Ser. Sovrem. Probl. Mat. Fund. Napr., 32, VINITI, Moscow, 1988, 99--215. 
+  1587| \bibitem{K98} I. Kukavica, Quantitative uniqueness for second-order elliptic operators, Duke Math. J. 91(2), 1998, 225--240. 
+  1588| %\bibitem{L63} E. M. Landis, Some problems of the qualitative theory of second order elliptic equations (case of several independent variables), Uspekhi Mat. Nauk, 18:1(109), 3--62; Russian Math. Surveys, 18:1, 1963, 1--62.

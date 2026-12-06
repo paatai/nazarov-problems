@@ -1,0 +1,83 @@
+===== data/src/P109/main.tex (1858 lines, 10 hits)
+-----
+   153| \subjclass[2010]{42B20, 42B35, 47A30}
+   154| \keywords{}
+   155| \begin{abstract} 
+   156| We consider several weak type estimates for  singular operators using the Bellman function approach. We disprove the $A_1$ conjecture, which stayed open after  Muckenhoupt--Wheeden's conjecture was  disproved by Reguera--Thiele.
+   157| \end{abstract}
+   158| \maketitle
+   159| 
+   160| \section{End-point estimates. Notation and facts.}
+-----
+   305| 
+   306| \subsection{Two problems of Muckenhoupt}
+   307| Theorem \ref{weakMT-t} is a subtle result and it will take some space below to prove. Recall that Muckenhoupt 
+   308| conjectured that for the Hilbert transform $H$ and any weight $w\in A_1$ the following 
+   309| two estimates hold on a unit interval $I$:
+   310| \begin{equation}
+   311| \label{MstrongConj}
+   312| w\{x\in I: |Hf(x)| >\la\} \le \frac{C}{\la} \int_I |f| Mw dx\,,
+-----
+   333| 
+   334| 
+   335| \subsection{Plan of the paper} The main results and main difficulties in getting them are in Section \ref{PropBEL-MT}. 
+   336| This is where the weighted problem is considered and $A_1$  question of Muckenhoupt is answered in 
+   337| the negative. But we start with unweighted case, where the weight $w$ is just identically $1$. 
+   338| This is done in Section \ref{MT} below. It has its own interest because of unexpected Corollary \ref{const1}.
+   339| But also it serves the goal by preparing the reader to the more sophisticated reasoning
+   340|  in Section \ref{PropBEL-MT}. It also has the following feature: in 
+-----
+  1281| To proceed we rewrite the third property of $\Bel$ (see subsection~\ref{subMain}) as a PDE 
+  1282| on $\cB$. Then, using the boundary conditions on $\cB$ on $\pd G$ (the domain $G$ is defined 
+  1283| in~\eqref{G3}), we may hope to solve this PDE.
+  1284| Unfortunately there are many roadblocks on this path, starting with the fact that 
+  1285| the third property of $\Bel$ is not a PDE, it is rather a partial differential inequality 
+  1286| in discrete form. In the not weighted case we pay no attention to this important fact. We simply assume
+  1287| the required smoothness of our function to find a smooth candidate. After such a candidate was found
+  1288| we have proved that it coincides with the required Bellman function. Now we cannot find a candidate
+-----
+  1289| and we will work with the abstractly defined Bellman function whose smoothness is unknown. 
+  1290| We will write the inequality in discrete form as a pointwise partial differential inequality, 
+  1291| but for that we will need a subtle result of Aleksandrov. 
+  1292| 
+  1293| 
+-----
+  1473| 
+  1474| The reader may wonder, why we are so keen to replace~\eqref{main38} by a virtually the same~\eqref{main39}? 
+  1475| The answer is because we can give a very good  pointwise estimate on $\gamma\cii \beta(x)$, $x\in G_1$.
+  1476| Unfortunately we cannot give any pointwise  estimate on $\gamma\cii \cB(x)$, $x\in G$. 
+  1477| 
+  1478| Our reduced concavity condition~\eqref{main39} is equivalent to the assertion that $\gamma\cii \beta\le0$ and
+  1479| the determinant of the matrix in~\eqref{main39} is non-negative, i.\,e.,
+  1480| \eq[det]{
+-----
+  1736| \frac{x_3^2m^2}{18R^2x_4}
+  1737| \Big[\Big(1+\frac{x_4}4\Big)\log\Big(1+\frac{x_4}4\Big)-\frac{x_4}4\Big]\le1\,.
+  1738| $$
+  1739| Since the behavior of the function $a(x_4)$ is unknown, we cannot choose the best possible value of $x_4$, we
+  1740| take the largest value $x_4=Q$:
+  1741| $$
+  1742| \frac{x_3^2m^2}{18R^2Q}
+  1743| \Big[\Big(1+\frac{Q}4\Big)\log\Big(1+\frac{Q}4\Big)-\frac Q4\Big]\le1\,,
+-----
+  1836| %{\color{red}\bibitem{NNTV}{N. Nadirashvili, V. Tkachev, S Vladut}, {\em Nonlinear Elliptic Equations and 
+  1837| %Nonassociative Algebras}, AMS Math. Surveys and Monographs, Vol.~200, 2014.}
+  1838| 
+  1839| \bibitem{NRVV0} {\sc F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg}, {\em A1 conjecture:
+  1840| weak norm estimates of weighted singular operators and Bellman function},\phantom{aaaaaaaaaaaaaaaaaa}
+  1841| http://sashavolberg.files.wordpress.com/2010/11/a11\_7loghilb11\_21\_2010.pdf.
+  1842| 
+  1843| \bibitem{NRVV} {\sc F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg}, 
+-----
+  1844| {\em A Bellman function counterexample to the  $A_1$ conjecture: the blow-up of weak norm 
+  1845| estimates of weighted singular operators}, arXiv:1506.04710v1, pp. 1--23.
+  1846| 
+  1847| \bibitem{adam}{\sc A. Os\c{e}kowski}, {\em Some sharp estimate for the Haar system and other bases in $L^2(0,1)$}, 
+  1848| Mathematica Scandinavica {\bf115} (2014), pp. 123--142.
+-----
+  1849| 
+  1850| \bibitem{R}{\sc M. C. Reguera}, {\em  On Muckenhoupt--Wheeden conjecture}, Adv. Math. {\bf227} (2011), no.~4, 1436--1450.
+  1851| 
+  1852| \bibitem{RT} {\sc M. C. Reguera, C. Thiele}, {\em The Hilbert transform does not map $L^1(Mw)$ to  $L^{1,\infty}(w)$},
+  1853| arXiv:1011.1767, Math. Res. Lett. {\bf19} (2012), no.~1, 1--7.
+  1854| 

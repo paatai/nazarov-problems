@@ -1,0 +1,52 @@
+===== data/src/P055/main.tex (736 lines, 7 hits)
+-----
+   107| 
+   108| 
+   109| \title
+   110| [Mahler conjecture: local minimality of the unit cube] {A remark on
+   111| the Mahler conjecture: local minimality of the unit cube}
+   112| 
+   113| \author{}
+   114| 
+-----
+   115| \author[F. Nazarov, F. Petrov, D. Ryabogin, and A. Zvavitch]{Fedor Nazarov, Fedor Petrov, Dmitry Ryabogin, and Artem Zvavitch}
+-----
+   126| \address{Department of Mathematics, Kent State University,
+   127| Kent, OH 44242, USA} \email{zvavitch@math.kent.edu}
+   128| \thanks{Supported in part by U.S.~National Science Foundation grants
+   129|  DMS-0652684, DMS-0800243, DMS-0808908.} \subjclass{Primary: 52A15, 52A21} \keywords{Convex body, Duality, Mahler Conjecture, Polytopes}
+   130| 
+   131| 
+   132| 
+   133| 
+-----
+   147| \maketitle
+   148| 
+   149| \section{Introduction}
+   150| In 1939 Mahler \cite{Ma}  asked  the following question.
+   151|  Let
+   152|  $K \subset \rn$, $n\ge 2$,  be a convex origin-symmetric body and let
+   153| $$
+   154| K^*:= \{ \xi \in \rn: x \cdot \xi \le  1 \,\,\forall x \in K \}
+-----
+   162| Mahler himself proved in \cite{Ma} that the answer is affirmative when $n=2$.
+   163|  There are
+   164| several other proofs of the two-dimensional result, see for example
+   165| the proof of M. Meyer, \cite{Me2}, but the question  is still open
+   166| even in the three-dimensional case.
+   167| 
+   168| In the $n$-dimensional case, the conjecture  has been  verified for
+   169| some special classes of bodies,  namely, for bodies  that are unit
+-----
+   170| balls of Banach spaces with $1$-unconditional bases, \cite{SR},
+   171| \cite{R2}, \cite{Me1}, and for zonoids, \cite{R1}, \cite{GMR}.
+   172| 
+-----
+   677| Math. Soc. 104 (1988), 273--276.
+   678| 
+   679| 
+   680| \bibitem[Ku]{Ku}{\sc G. Kuperberg}, {\it  From the Mahler Conjecture to Gauss
+   681| Linking Integrals,} Geometric And Functional Analysis,         18/
+   682| 3, (2008), 870-892.
+   683| 
+   684| 

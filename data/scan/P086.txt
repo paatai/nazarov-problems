@@ -1,0 +1,70 @@
+===== data/src/P086/main.tex (945 lines, 10 hits)
+-----
+   139| $$R_{\HH^n\rest E} f(x) = \int_{E} \frac{x-y}{|x-y|^{n+1}}\,f(y)d\HH^n(y)$$
+   140| is bounded in $L^2(\HH^n\rest E)$, then $E$ is $n$-rectifiable. From this result we deduce that
+   141| a compact set $E\subset\R^{n+1}$ with $\HH^n(E)<\infty$ is removable for
+   142| Lipschitz harmonic functions if and only if it is purely $n$-unrectifiable,  thus proving the analog of Vitushkin's conjecture in higher dimensions.
+   143| \end{abstract}
+   144| 
+   145| 
+   146| \maketitle
+-----
+   201|  if $\HH^1(E)<\infty$ and $c^2(\HH^1\rest E)<\infty$,
+   202| then $E$ is $1$-rectifiable.
+   203| 
+   204| In the higher dimensional setting, Theorem \ref{teo1} was an open problem (see \cite[p.\ 114]{Pajot},
+   205| for example). The main reason is that 
+   206| the curvature method is not available because for $n>1$, there is no relationship
+   207| between the $n$-dimensional Riesz transform and any notion as useful as curvature.
+   208| However, some partial results were known. For example, in \cite{Tolsa-jfa} it was shown that the
+-----
+   211| 
+   212| 
+   213| Very recently, the proof of the so called David-Semmes
+   214| conjecture in the codimension $1$ case was completed. The conjecture follows from the results
+   215| of our new paper \cite{NToV} and  deep results by David and Semmes
+   216| in \cite{DS2}.
+   217|  The assertion is that if $\HH^n\rest E\subset \R^{n+1}$ is Ahlfors--David regular,
+   218| and $R_{\HH^n\rest E}$ is bounded in $L^2(\HH^n\rest E)$, then $E$ is uniformly $n$-rectifiable and
+-----
+   226| 
+   227| A nice covering theorem due to Pajot \cite{Pajot1} will allow us to reduce Theorem \ref{teo1} to the  combination of this result with the one from \cite{ENV}.
+   228| 
+   229| Let us remark that we do not know if Theorem \ref{teo1} can be extended to codimensions higher than $1$, that
+   230| is, to the $n$-dimensional Riesz transform and sets $E\subset \R^d$ with $0<\HH^n(E)<\infty$, $d>n+1$.
+   231| This is due to the fact that the corresponding analogs of the results from \cite{NToV} and \cite{ENV} are also open in this case.
+   232| 
+   233| 
+-----
+   234| Theorem \ref{teo1} has a corollary regarding the removability of singularities for Lipschitz harmonic functions.
+   235| Recall that a subset $E\subset\R^{n+1}$ is removable for Lipschitz harmonic functions if, for each open set $
+-----
+   236| \Omega\subset\R^{n+1}$, every Lipschitz function $f:\Omega\to\R$ that is harmonic in $\Omega\setminus E$ is 
+   237| harmonic in the whole $\Omega$. By combining Theorem \ref{teo1} with the results on the Lipschitz harmonic 
+   238| capacity from \cite{Vo}, one gets the proof of the following analog of Vitushkin's conjecture in higher
+   239| dimensions.
+-----
+   240| 
+   241| \vv
+   242| \begin{theorem}\label{teo2}
+-----
+   248| \vv
+   249| Again, this theorem was already known in the case $n=1$. 
+   250| It was proved by David and Mattila in \cite{David-Mattila}. The analogous result for the removable
+   251| singularities for bounded analytic functions is the celebrated solution of Vitushkin's conjecture
+   252| by David \cite{David-vitus}. It is also worth mentioning that in \cite{NTrV2},
+   253| a $Tb$ type theorem suitable to prove the analytic part of Vitushkin's conjecture was obtained
+   254| very shortly after David's proof. The arguments in \cite{NTrV2}
+   255|  also work in the case $n>1$ and are an essential tool in the work  \cite{Vo}
+-----
+   256|  about Lipschitz harmonic capacity.
+   257| 
+-----
+   876| 
+   877| \bibitem[NTrV2]{NTrV2} {F. Nazarov, S. Treil and A. Volberg,}
+   878| {\em The Tb-theorem on non-homogeneous
+   879| spaces that proves a conjecture of Vitushkin }, CRM preprint No. 519 (2002), pp. 1--84.
+   880| 
+   881| \bibitem[NToV]{NToV} F.\ Nazarov, X.\ Tolsa and A.\ Volberg, {\em
+   882| On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension $1$}, to appear in Acta Math.
+   883| 

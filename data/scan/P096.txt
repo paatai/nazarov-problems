@@ -1,0 +1,28 @@
+===== data/src/P096/main.tex (1064 lines, 3 hits)
+-----
+   209| $\Omega \subseteq \R^n$.  Let $G(x,y)=G^{(\alpha)}(x,y)$ be the Green's kernel associated with the fractional Laplacian $(-\Delta)^{\alpha/2} $ on $\Omega$  (see \cite{L}, \cite{BBK}, \cite{H} for references and definitions).  
+   210| We note that $G(x,y)$ is non-negative and symmetric on $\R^n\times \R^n$, and $G(x, y) = 0$ if $x \in ({\overline{\Omega}})^c$, $y \in \R^n$. For regular domains $\Omega$, this is true if $x \in \Omega^c$. For the sake of simplicity we will assume throughout 
+   211| the paper that domains 
+   212| $\Omega$ are open and connected, so that $G(x, y)>0$ in $\Omega \times \Omega$, although most estimates remain true without the connectedness assumption. 
+   213| 
+   214| By $Gf$ we denote the 
+   215| corresponding Green potential operator, that is, 
+   216| \[ Gf(x) = \int_{\Omega} G(x,y) f(y) \, dy , \quad x \in \Omega. \] 
+-----
+   287| {E}_{x,y} \left[e^{\int_0^{\zeta} q(X_t) \, dt}\right ] \leq  e^{C 
+   288| \,{E}_{x,y} \left[\int_0^{\zeta} q(X_t) \, dt\right ]},
+   289| \end{equation} 
+   290| seems to be new. It would be interesting to see if it has a probabilistic proof.  
+   291| 
+   292| Some nonlinear analogues of Theorem \ref{mainschrothm} for quasilinear equations of the $p$-Laplace
+   293| type with natural growth terms are obtained in \cite{JV1}, \cite {JV2}. However, they are
+   294| less precise and do not determine sharp constants in the conditions on $q$. 
+-----
+   772| We also consider the measure $d \widetilde{\omega} = m^2 d \omega$ and the operator $\tilde{T}$ defined by 
+   773| \[ \widetilde{T} f(x) = \int_{\Omega} \widetilde{K} (x,y) f(y) \, d \tilde{\omega} (y).  \]
+   774| Various properties of a quasi-metrically modifiable kernel $K$ and the corresponding integral operator $T$ can be reduced to 
+   775| those of $\widetilde{K}$ and $\widetilde{T}$. The following properties are straightforward, and we leave their proofs to the reader. 
+   776| 
+   777|    \vspace{0.1in}
+   778| (a) $\widetilde{K}_j(x,y) = \frac{K_j(x,y)}{m(x) m(y)}$ for all $j \in \mathbb{N}$.    \vspace{0.1in}
+   779| 

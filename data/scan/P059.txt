@@ -1,0 +1,18 @@
+===== data/src/P059/main.tex (483 lines, 2 hits)
+-----
+   140| In the recent years, the SQG equation has been focus of intense
+   141| mathematical research, initiated by Constantin, Majda and Tabak
+   142| \cite{CMT}. The equation is physically motivated, and it is perhaps
+   143| the simplest equation of fluid dynamics for which the question of
+   144| global existence of smooth solutions is still poorly understood.
+   145| Global regularity for the SQG equation without dispersion is known
+   146| in the subcritical regime, when the dissipative term is
+   147| $(-\Delta)^\alpha,$ $\alpha \geq 1/2$. The subcritical case
+-----
+   148| $\alpha>1/2$ goes back to Resnick \cite{Res} while the critical case
+   149| $\alpha = 1/2$ was recently settled in \cite{KNV} and \cite{CV}. The
+   150| supercritical case $\alpha < 1/2$ in general remains open.
+   151| 
+   152| Mathematically, the key ingredient in regularity proofs in the
+   153| subcritical case is the maximum principle for
+   154| $\|\theta(x,t)\|_{L^\infty}$ (see e.g. \cite{Res}). In the critical

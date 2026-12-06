@@ -1,0 +1,94 @@
+===== data/src/P048/main.tex (1001 lines, 11 hits)
+-----
+    87|         L_p := \{z:\, |p(z)|=1\}\,.
+    88|         $$ 
+    89| Let $|L_p|$ be the length of $L_p$.
+    90| \Erdos, Herzog, and Piranian conjectured that
+    91|         \begin{equation}\label{eq:1}
+    92|         |L_p|\le |L_{p_0}|=2n+O(1)
+    93|         \end{equation}
+    94| where $p_0(z)=z^n-1$. Despite the efforts of many people, the conjecture
+-----
+    95| still remains unresolved. The goal of the note is to present a 
+    96| new approach to the problem that allows one to show that $|L_p|\le
+    97| |L_{p_0}|$ when $p$ is sufficiently close to $p_0$ and
+    98| to prove the asymptotic estimate $|L_p|\le 2n+o(n)$ as
+-----
+   104| In 1958 \Erdos, Herzog, and Piranian (\cite{ErHePi}, Problem 12) asked whether the polynomial $p_0(z)=z^n-1$ has the 
+   105| maximal length of the lemniscate $L=L_p=\{z\in\C:\,|p(z)|=1\}$ among all 
+   106| monic polynomials $p(z)=z^n+\dots$ of degree $n$.
+   107| After 50 years, this conjecture still remains unresolved. The first 
+   108| upper bound $|L|\le 4\pi n$ was obtained by Dolzhenko in 1960 in his
+   109| thesis \cite{Do1} and published in 1963 \cite{Do2}. Meanwhile, in 1961, Pommerenke \cite{Po} 
+   110| published a much worse estimate $74n^2$, which became known much wider than Dolzhenko's
+   111| result. Apparently unaware of Dolzhenko's work, Borwein \cite{Bo} published the estimate
+-----
+   112| $|L|\le 8e\pi n$ in 1995. The first real improvement came in 1999 when Eremenko
+   113| and Hayman \cite{ErHa} proved the conjecture for $n=2$, showed that all critical points
+   114| of the extremal polynomial must lie on the lemniscate, and obtained the estimate
+   115| $|L|\le 9.173n$ for all $n$. In 2007, this upper bound was superceded by the
+   116| estimate $|L|\le 2\pi n$ proved by Danchenko \cite{Da}, which remained the best published
+   117| upper bound by the moment of writing this article. Several more papers devoted
+-----
+   120| 
+   121| 
+   122| The goal of this note is to present a new approach to the problem
+   123| based on an explicit formula for the length. Unfortunately, we haven't been
+   124| able to get a full solution either but, at least, we managed to show that
+   125| $|L_p|$ attains a local maximum when $p=p_0$ and to obtain an upper bound
+   126| of the form $2n+o(n)$.
+   127| 
+-----
+   144| circumference $\{z\in \C:\,|z|=r\}$.   
+   145| We denote by $d(F,z)$ the distance from the point $z\in \C$ to the set $F\subset\C$.
+   146| 
+   147| If $f$ is a complex valued smooth function defined on an open set
+   148| $\Omega\subset\C$\,, we shall treat it as a function of complex 
+   149| variable $z=x+iy$ and use the complex notation for
+   150| the partial derivatives
+   151| 	$$
+-----
+   169| first appearance.
+   170| 
+   171| \subsection{The Stokes formula}
+   172| Let $E$ be a bounded open subset of the complex plane $\C$\,.
+   173| Suppose that the boundary of $E$ consists of finitely many smooth Jordan
+   174| arcs. Let $\omega$ be a differential 1-form on $\C$ with locally bounded coefficients
+   175| that are smooth outside a finite set $K$
+   176| whose differential $d\omega$ (which makes sense everywhere in
+-----
+   244| 	$$	
+   245| where the first sum is taken over all roots $\eta$ of $p$ and the second
+   246| sum is taken over all roots $\zeta$ of $p'$ (counted with multiplicities in both cases).	
+   247| It is not hard to see from here that $\omega$ is quasismooth and for every bounded open
+   248| set $G$, one has
+   249| $$
+   250| \Bigl|\iint_G d\omega\Bigr|\le \iint_G \Bigl(\sum_{\xi}\frac 1{|z-\xi|}\Bigr)\,dA(z)  
+   251| $$
+-----
+   346| property of polynomials, we conclude that for all $w$ sufficiently close
+   347| to $0$ whose argument is sufficiently close to $\alpha+\frac{\pi}2$, the 
+   348| line $\Gamma_w$ intersects $\wtL_p$ at strictly less than $n$ points, which
+   349| is more than enough to ensure the strict positivity of the integral in question. 
+   350| \end{proof}
+   351| 
+   352| A simple rescaling argument yields the following result. 
+   353| Let $p(z)=z^n+a_2z^{n-2}+a_3z^{n-3}+\dots+a_n$ satisfy $a_n\in\mathbb R$, 
+-----
+   939| |L|\le 2n+O(n^{7/8})\,.
+   940| $$
+   941| We have no doubt that the power $7/8$ can be substantially improved though to 
+   942| bring it below $1/2$ seems quite a challenging problem.
+   943| 	
+   944| \begin{thebibliography}{10}
+   945| 
+   946| 
+-----
+   947| \bibitem{ErHePi} P. \Erdos, F. Herzog, and G. Piranian, \emph{Metric properties of polynomials}, J. Anal. Math. 6 (1958), 125148. Also available at {\tt http://www.math-inst.hu/\raisebox{-6pt}{$\widetilde{\phantom{x}}$}p\_erdos/1958-05.pdf}
+   948| 
+   949| \bibitem{Do1} E.P. Dolzhenko, \emph{Differentiability properties of 
+   950| functions and certain questions of
+   951| approximation theory}, PhD (Candidate of science degree) Thesis, Moscow State University, Moscow 1960. (Russian)
+   952| 
+   953| \bibitem{Do2} E.P. Dolzhenko, \emph{Some metric properties of algebraic hypersurfaces}, 
+   954| Izv. Akad. Nauk SSSR Ser. Mat. 27:2 (1963), 241252. (Russian)

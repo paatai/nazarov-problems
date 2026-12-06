@@ -1,0 +1,10 @@
+===== data/src/P124/main.tex (2112 lines, 1 hits)
+-----
+   168|  
+   169|  In practical applications $\alpha\gg 1$ and hence one needs to understand the behavior
+   170|  of $\lambda^*(\alpha)$ for large $\alpha$.
+   171|  This observation raises the question of asymptotic behavior of $\lambda^*(\alpha)$ as $\alpha\to\infty$.
+   172|  Lower and upper bounds on $\lambda^*(\alpha)$ as $\alpha\to\infty$ were derived in \cite[Theorem 3.1]{GHH18} in the special case $f(u)=\exp(u).$
+   173|  In this paper we establish a sharp asymptotic of $\lambda^*(\alpha)$ and give quite precise 
+   174|  description of an extremal solution in this limit for a general class of nonlinearities $f(u)$
+   175|  and functions $\varphi, \psi$  under  very mild  regularity assumptions. Our main results are given by the following 

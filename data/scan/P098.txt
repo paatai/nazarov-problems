@@ -1,0 +1,335 @@
+===== data/src/P098/main.tex (5275 lines, 42 hits)
+-----
+   177| 
+   178| 
+   179| \begin{document}
+   180| \title{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}
+   181| 
+   182| 
+   183| \author{F. Nazarov, S. Treil
+   184| \ and A. Volberg\thanks{All  authors are partially supported by the NSF grant
+-----
+   198| However, recently CRM (Barcelona) erased all preprints dated before 2006 from its site, and this paper became inacessible. It has certain importance though, as the reader shall see. Meanwhile this paper in bits and pieces appeared in several book formats, namely in Volberg's lecture notes [Vo], in D
+   199| 
+   200| Formally this paper is a proof of the (qualitative version of the) Vitushkin
+   201| conjecture. The last section is concerned with the quantitative version. This quantitative version turns out to be very important.
+   202| It allowed Xavier Tolsa to close the subject concerning Vtushkin's conjectures: namely, using the quantitative nonhomogeneous 
+   203| $Tb$ theorem proved in the present paper, he proved the semiadditivity of analytic capacity.
+   204| Another ``theorem'', which is implicitly contained in this paper,
+   205| is the statement that any non-vanishing
+-----
+   206| $L^2$-function is accretive in the sense that
+-----
+   247| \tt{XXI. Negligible contours}{}                                     
+   248| \tt{XXII. Estimation of probability}{}                              
+   249| \tt{XXIII. Quantitative pulling ourselves up by the hair}{}         
+   250| \tt{XXIV. The quantitative version of Vitushkin's conjecture}{} 
+   251| \tt{XXV. Cotlar's inequality for non-uniformly Ahlfors measures}{}    
+   252|                                          
+   253| 
+   254| \bigskip
+-----
+   274| 
+   275| \bigskip
+   276| 
+   277| Vituskin's conjecture (1967): for sets $E$ such that $\mathcal{H}^1(E) <\infty$, $\gamma(E) =0$ if and only
+   278| if 
+   279| $\mathcal{H}^1(E\cap \Gamma)=0$ for every rectifiable curve $\Gamma$.
+   280| 
+   281| 
+-----
+   283| 
+   284| 
+   285| Alberto Calder\'on and Guy David found the geometric characterization of sets of positive analytic 
+   286| capacity and finite length (= finite $\mathcal{H}^1$-measure), thus proving one half of Vitushkin's conjecture each. 
+   287| 
+   288| \bigskip
+   289| 
+   290| {\bf Theorem:}
+-----
+   323| C_{\mu}g(z) =\lim_{\delta\rightarrow 0} \int_{E\setminus B(z,\delta)}\frac{g(\zeta)}{\zeta-z}\,d\mu(\zeta)\,.
+   324| $$
+   325| 
+   326| Actually, if $z\in E$, it is not clear when the limit exists (while outsude of $E$ the definition is always fine).
+   327| So we introduce the maximal Cauchy singular integral operator $C^*_{\mu}$:
+   328| 
+   329| $$
+   330| C^*_{\mu}g(z) =\sup_{\delta > 0}| \int_{E\setminus B(z,\delta)}\frac{g(\zeta)}{\zeta-z}\,d\mu(\zeta)|
+-----
+   369| \bigskip
+   370| 
+   371| Now we see that after constructing a {\bf positive} $\phi$ such that $|C^*_{\mu}\phi(z)|\leq 1, \quad \forall z\in \C$, 
+   372| one refers to the geometric papers [MV] and [L] to finish the proof of Vitushkin's conjecture.
+   373| 
+   374| How to find such a positive $\phi$?  We have only the information that $\gamma(E) > 0$ and $\mathcal{H}^1(E) <\infty$. 
+   375| The first condition means that there is a nonconstant bounded analytic function $f$ in $\C\setminus E$ vanishing at infinity. The
+   376| second condition quite easily shows that  this $f$ is represented as a Cauchy integral of $\phi \,d\,H^1|E=\phi \,d\,\mu$: $ f(z)
+-----
+   383| $$
+   384| 
+   385| 
+   386| But this is not at all what we need---even though it seems precisely what we wanted. The main problem is that $\phi$ is 
+   387| complex valued function! It is impossible to prove that it is positive. (Actually positivity will generically never happen.)
+   388| 
+   389| \bigskip
+   390| 
+-----
+   501| 
+   502| \noindent Recently Xavier Tolsa [XT3] used (INV) and a very clever ``induction on scales" that appeared  in the
+   503| preprint  by J. Mateu, X. Tolsa and J. Verdera [MTV],
+   504| in which it is shown  that the condition conjectured by Mattila characterizes the 
+   505| Cantor sets of vanishing analytic capacity, to prove:
+   506| . 
+   507| $$
+   508| \gamma_c \geq A \gamma_+\,.
+-----
+   509| $$
+   510| 
+   511| \noindent This solves an old open problem. Actually, this implies the positive answer to Vitushkin's question whether the analytic
+   512| capacity is semi-additive (with absolute constant). In fact, it is relatively easy to prove that $\gamma_+$ is semi-additive (see
+   513| [NTV2], [NTV3]). The uniform comparability of
+   514| $\gamma_c$ and
+   515| $\gamma_+$ implies uniform comparability of $\gamma$ and
+-----
+  1009| $$
+  1010| (``frequency'' reduction).
+  1011| 
+  1012| We expect both reductions to be just ``minor corrections''. Soon we will
+  1013| show that this really is the case, namely, that
+  1014| $$
+  1015| ||\f'_j||\ci{L^2(\mu)},
+  1016| ||(\wt\f_j)_{\text{bad}} ||\ci{L^2(\mu)}\le\frac{1}{10}\qquad\qquad (*)
+-----
+  1109| $$
+  1110| Now we would like to say that the norms of the functions
+  1111| $(\wt\f_j)_{\text{bad}}$ are small as well.
+  1112| Unfortunately, as constructed, each of them depends on both
+  1113| $\D_1$ and $\D_2$.
+  1114| So it seems that we can only apply the obvious estimate
+  1115| $
+  1116| ||(\wt\f_j)_{\text{bad}} ||\ci{L^2(\mu)}\le
+-----
+  1117| 2||(\wt\f_j)||\ci{L^2(\mu)}\le 2
+  1118| $,
+-----
+  1155| \sum_j r_j\,:\,E\subset\bigcup_j B(x_j,r_j),\quad x_j\in\C,\, r_j\le\e
+  1156| \Bigr\}
+  1157| $$
+  1158| (the infimum is taken over all (countable) coverings of $E$ by open disks
+  1159| $B(x_j,r_j)$ with radii $r_j\le\e$).
+  1160| 
+  1161| It is clear that $\mathcal{H}_\e$ is an outer measure and that if $\e'\le
+  1162| \e''$, then $\mathcal{H}_{\e'}(E)\ge\mathcal{H}_{\e''}(E)$ for every $E\subset\C$. Since every
+-----
+  1242| $\mathcal{H}F(E):=\mathcal{H}(E\cap F)$.
+  1243| 
+  1244| Recall that every finite Borel measure $\mu$ is regular in the sense that
+  1245| for every Borel set $E$ one can find an open set $G\supset E$ such that
+  1246| $\mu(G\setminus E)$ is as small as one wants. Therefore it is enough to
+  1247| prove this inequality for open sets only.
+  1248| 
+  1249| Recall also that for an open set $G$,
+-----
+  1250| $$
+  1251| |\nu|(G)=\sup\Bigl\{
+-----
+  1252| \Bigl|\int_\C\eta\,d\nu\Bigr|\,:\, \eta\in C_0(\C), \supp\eta\subset G,
+  1253| ||\eta||\ci{L^\infty}\le 1
+-----
+  1514| 
+  1515| \bigskip
+  1516| 
+  1517| The demand $\Phi(x)\ge\delta \mathcal{R}(x)$ is much less restrictive than it seems at
+  1518| first glance. Let us show that if $M$ is sufficiently large, then
+  1519| $\mathcal{R}(x)=0$ for most $x$. Indeed, for every non-Ahlfors point $x\in \C$, one can
+  1520| find a disk $B(x,r)$ such that $\mathcal{H}F(B(x,r))>Mr$. Using the Vitali covering
+  1521| theorem, we can construct a countable family of {\it pairwise disjoint}
+-----
+  1641| $x_0\in\C$ for which $h(x_0)\ne 0$, a measure $\mu$ (which is just $\mathcal{H}F$
+  1642| restricted to some small
+  1643| disk centered at $x_0$),
+  1644| a large constant $M$, an open set $H$, a Lipschitz
+  1645| function $\wt\Phi$ and a (large) constant $B$ (they are listed in the order
+  1646| one can choose them) such that the following properties hold:
+  1647| \medskip\it
+  1648| 
+-----
+  2083| $$
+  2084| The reader may be surprised by the fact that we are talking about good
+  2085| functions without defining the bad squares first. Actually, to tell the
+  2086| truth, the bad squares are those with which we do not know what to do.
+  2087| Almost all the statements below are very hard or even impossible to prove
+  2088| directly for {\it arbitrary} squares $Q\in\D_1$, $R\in\D_2$. But they become
+  2089| next to trivial, if we introduce some additional assumptions. All we need to
+  2090| do is to show that all our auxiliary assumptions hold with probability close
+-----
+  2140| \sum_{Q\in\D_1^{tr},\, R\in\D_2^{tr}}
+  2141| \langle\Dl\ci Q\f,K\ci\Theta\Dl\ci R\psi\rangle.
+  2142| $$
+  2143| The question arises of why this series converges in any reasonable sense. But
+  2144| let us observe that, since $\inf_\C\Theta>0$, the operator $K\ci\Theta$ is bounded
+  2145| in $L^2(\mu)$ and therefore we can restrict ourselves to the good functions
+  2146| $\f$ and $\psi$ that have only finitely many non-zero terms in their
+  2147| decompositions (clearly, if $\f$ is good, then any partial sum of the series
+-----
+  2148| $\Lambda\f+\sum_{Q\in\D_1}\Dl\ci Q\f$ is good as well). This not only removes any
+  2149| questions about the convergence, but also allows us to rearrange and to group
+  2150| the terms in the sum in any way we want.
+  2151| 
+  2152| Due to this observation and due to the (anti)symmetry, it is enough to
+  2153| estimate the sum over $Q\in\D_1^{tr}$ and $R\in\D_2^{tr}$, for which
+-----
+  3221| $$
+  3222| to estimate. Note that the inner product
+  3223| $\langle\Dl\ci Q\f, K\ci\Theta h\rangle$ {\it does not depend\/} on $R$ at all,
+  3224| so it seems to be a good idea to sum over $R$ for fixed $Q$ first.
+  3225| Recalling that
+  3226| $$
+  3227| c\ci{R,Q}=\frac{\langle \psi\rangle\ci{R\cci Q}}
+  3228| {\langle h\rangle\ci{R\cci Q}}-
+-----
+  3388| $$
+  3389| {\bf Lemma:}
+  3390| Let $G$ be a negligible contour splitting the complex plane $\C$ into two
+  3391| (open) regions $\Om_1$ and $\Om_2$. Then for any two functions
+  3392| $\eta_1,\eta_2\in L^2(\mu)$ such that $\eta_j$ vanishes outside
+  3393| $\Om_j\cup G$, one has
+  3394| $$
+  3395| |\langle\eta_1,K\ci\Theta\eta_2\rangle|\le 4\wt M
+-----
+  3573| 2^m+1)Q$, $l(R)\ge 2^{-(m+1)}l(Q)$ and $\partial R$ is not $\wt
+  3574| M$-negligible.
+  3575| \medskip\rm
+  3576| We leave it to the reader to check that every square $Q$ bad in the sense of
+  3577| Section XV, XVI or XXI is bad according to this new definition as well.
+  3578| 
+  3579| {\bf Choice of $m$}
+  3580| 
+-----
+  3634| $$
+  3635| \wt\mu(E):=\mu(E\cap B(x\ci Q,(4\cdot 2^m+2)l(Q)\,)\,).
+  3636| $$
+  3637| Though we do not know {\it much} about $\wt\mu$, there is one thing we can
+  3638| say for certain:
+  3639| $$
+  3640| \wt\mu(\C)\le (4\cdot 2^m+2)Ml(Q);
+  3641| $$
+-----
+  3704| characterization of Besicovitch rectifiable sets. 
+  3705| 
+  3706| The middle one is the theorem proved in the previous sections; it gives an alternative proof of the result of Guy David [D1], 
+  3707| thus solving the analytic part of Vitushkin's conjecture. 
+  3708| 
+  3709| The last one---and the most difficult---gives a quantitative information in the solution of Vitushkin's conjecture. 
+  3710| Namely, given a set $E$ of positive analytic capacity $\gamma$ and length $M$, this last theorem allows us to say  
+  3711| quantitatively what
+-----
+  3712| portion of the length is rectifiable, and ``how" rectifiable it is.
+  3713| 
+-----
+  4069| 
+  4070| \bigskip
+  4071| 
+  4072| The last claim completely solves the conjecture of Mattila [Ma]. Mattila proved this result with the extra assumption of 
+  4073| ``non-uniform homogeneity":
+  4074| $$
+  4075| \liminf_{r\rightarrow 0}\frac{\mathcal{H}^1(B(x,r))}{r}>0\,\,\text{for}\,\,\mathcal{H}^1\,\,\text{a.e.}\,\, x\in E\,.
+  4076| $$
+-----
+  4207| 
+  4208| Let $\Psi(x) =\dist(x,\C\setminus G_{L,M})$. The set $F_{\Psi} =\{x\in\supp\mu: \Psi(x) =0\}$ has  measure close to 
+  4209| the full measure 
+  4210| of $\mu$. Unfortunately, unlike 
+  4211| in Theorem 1a, we cannot say that $K_{\Psi}$ is  bounded on $L^2(\mu)$. The place where the proof will break down is Lemma 5. 
+  4212| The estimate
+  4213| for good functions will not work. This is because $\Delta_Q f$ is now adapted to the function $b$. On squares where accretivity of 
+  4214| $b$ becomes
+-----
+  4250| $$
+  4251| |(K_{\Phi_{\omega}} f, g)|\le ALM\,\eta^{-2} \|f\|\|g\| + \|K_{\Phi_{\omega}}\| R(\omega,f,g)
+  4252| $$
+  4253| with $R(\omega,f,g)$ having small average (exactly as in Lemma 5). But now it is not clear what to do with the random norm 
+  4254| $\|K_{\Phi_{\omega}}\|$. We can consider a sure function $\Phi=\sup \Phi_{\omega}$. It is again $1$-Lipschitz and again
+  4255| 
+  4256| $$
+  4257| |(K_{\Phi} f, g)|\le ALM\,\eta^{-2} \|f\|\|g\| + \|K_{\Phi}\| R(\omega,f,g)
+-----
+  4330| similar reasoning for non-uniformly  Ahlfors measures (i.e. measures having a non-uniform linear growth condition) can be found in
+  4331| Section XXV of the present paper. 
+  4332| 
+  4333| Theorem 2 gives the analytic part of Vitushkin's conjecture but  without the estimate of
+  4334| how  large the rectifiable part of Vitushkin's compact is, and how rectifiable it is. This is because the assumption (**) 
+  4335| does  not
+  4336| happen very often. In fact, why should an arbitrary non-zero complex function $b$ (and in applications we usually do not know 
+  4337| anything else  about $b$) 
+-----
+  4338| be accretive except for a small set? In our previous sections we achieve (**) by localizing our considerations to 
+  4339| an unspecified small disc
+  4340| around a Lebesgue point $x_0$ of $b$, where $b(x_0) \neq 0$. Clearly, this way will not lead us to the proof of 
+-----
+  4341| quantitative version of
+  4342| Vitushkin's conjecture.
+  4343| 
+  4344| However, there is one piece of information which is usually available about $b$, and which has not been used so far. 
+  4345| Namely, we have the 
+  4346| accretivity of $b$ in one---the highest---scale:
+-----
+  4371| 
+  4372| \bigskip 
+  4373| 
+  4374| The next theorem is the promised quantitative version of Vitushkin's conjecture. We will obtain it (easily) as a corollary of 
+  4375| Theorem 3.
+  4376| 
+  4377| \bigskip
+  4378| 
+-----
+  4379| {\bf Theorem 4 (quantitative version of Vitushkin's conjecture):}
+  4380| Let $E\subset \C$ be a compact set such that its length $\mathcal{H}^1(E) =M<\infty$ and its analytic capacity $\gamma(E)=
+  4381| \gamma >0$. 
+  4382| Then there exists a set $F$, $ \mathcal{H}^1(F) \ge \frac{\gamma}{16}$, such that 
+  4383| $$
+-----
+  4747| 
+  4748| \bigskip
+  4749| 
+  4750| {\bf XXIV. The proof of Theorem 4. The quantitative version of Vitushkin's conjecture.}
+  4751| 
+  4752| \bigskip
+  4753| 
+  4754| 
+-----
+  5000| \bigskip
+  5001| 
+  5002| {\bf Proof.}
+  5003| In this proof $B(x,\rho)$ denotes closed ball, $B^{'}(x,\rho)$ denotes open ball.
+  5004| Without loss of generality, we may assume
+  5005| that $\|\nu\|=\sum_i\al_i=1$ (this is just a matter of normalization).
+  5006| Thus we have to prove that
+  5007| 
+-----
+  5016| sufficiently large $\rho>0$,
+  5017| such $\rho_1$ exists and is strictly positive).
+  5018| 
+  5019| Note that for the corresponding {\it open} ball $B'(x_1,\rho_1):=
+  5020| \{y\in\C\,:\,\dist(x_1,y)<\rho_1\}$, we
+  5021| have $\mu(B'(x_1,\rho_1))=\lim_{\rho\to \rho_1-0}\mu(B(x_1,\rho))\le
+  5022| \dfrac{\al_1}{t}$.
+  5023| Since the measure $\mu$ is $\sigma$-finite and
+-----
+  5032| E_1)\ge\dfrac{\al_2}{t}$ (since $\mu(\C)>\frac1t$, the measure of the remaining
+  5033| part $\C\setminus E_1$ is still greater than
+  5034| $\dfrac{1-\al_1}{t}\ge\dfrac{\al_2}{t}$).
+  5035| Again for the corresponding open ball $B'(x_2,\rho_2)$,
+  5036| we have $\mu(B'(x_2,\rho_2)\setminus
+  5037| E_1)\le\dfrac{\al_2}{t}$, and therefore there exists a Borel set $E_2$
+  5038| satisfying
+  5039| $$
+-----
+  5223| 
+  5224| [D3] G. David, Analytic capacity, Calder\'on-Zygmund operators, and rectifiability. Publ. Mat. 43 (1999), no. 1, 3--25.
+  5225| 
+  5226| [Du] J. Doudziak, Vitushkin's conjecture for removal sets, Springer, 2010, 272 pp.
+  5227| 
+  5228| [GJ] J.~B~Garnett and P.~W.~Jones,  $BMO$ from dyadic $BMO$,
+  5229| Pacific J.~Math.,  99, (1982), no.~2, 351--371.
+  5230| 

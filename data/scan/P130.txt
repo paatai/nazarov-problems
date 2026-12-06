@@ -1,0 +1,10 @@
+===== data/src/P130/BP58-arxiv.tex (1596 lines, 1 hits)
+-----
+   238| \newcommand{\ec}{\end{corollary}}
+   239| \newcommand{\bl}{\begin{lemma}}
+   240| \newcommand{\el}{\end{lemma}}
+   241| \newcommand{\bprob}{\begin{problem}}
+   242| \newcommand{\eprob}{\end{problem}}
+   243| \newcommand{\br}{\begin{remark}}
+   244| \newcommand{\er}{\end{remark}}
+   245| \newcommand{\bd}{\begin{definition}}

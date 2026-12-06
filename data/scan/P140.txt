@@ -1,0 +1,45 @@
+===== data/src/P140/main.tex (562 lines, 6 hits)
+-----
+    94| \newtheorem{theorem}{Theorem}%[section]
+    95| \newtheorem{lemma}[theorem]{Lemma}
+    96| \newtheorem{proposition}[theorem]{Proposition}
+    97| \newtheorem{conjecture}[theorem]{Conjecture}
+    98| \newtheorem{corollary}[theorem]{Corollary}
+    99| \newtheorem{observation}[theorem]{Observation}
+   100| \theoremstyle{remark}
+   101| \newtheorem{remark}{Remark}
+-----
+   141| 
+   142| \begin{document}
+   143| \begin{abstract}
+   144| For every large enough $n$, we explicitly construct a body of constant width $2$ that has volume less than $0.9^n \text{Vol}(\mathbb{B}^{n}$), where $\B^{n}$ is the unit ball in $\mathbb{R}^{n}$. This answers a question of O.~Schramm. 
+   145| \end{abstract}
+   146| \maketitle
+   147| 
+   148| \section{Introduction}
+-----
+   150| 
+   151| A convex body $K$ in the $n$-dimensional Euclidean space $\R^n$ has constant width $w$ if the length of the orthogonal projection of $K$ onto any line is equal to $w$. 
+   152| 
+   153| By the isodiametric inequality in $\E^n$ (see, e.g., \cite{G}*{Th.~8.8, p. 152}), the greatest volume body of constant width 2 is the unit ball $\B^{n}$. On the contrast, the problem of finding the least volume body of constant width (Blaschke-Lebesgue problem) is more difficult and remains open for
+   154| 
+   155| Let $\Vol(K)$ denote the volume of a body $K$. A body $K$ is said to have effective radius~$r$ if $\Vol(K)=\Vol(r\B^n)$. Let $r_n$ denote the smallest effective radius of a body of constant width~$2$ in $\E^n$. Evidently, $r_n\leq 1$. Schramm~\cite{Schr} established the first non-trivial lower bound
+   156| We answer the question of Schramm in the affirmative by proving that $r_n<0.9$ for all sufficiently large $n$.
+   157| 
+-----
+   158| \begin{theorem}\label{thm:volumebound}
+   159| For every sufficiently large $n$, there is a body $M$ in $\R^n$ of constant width $2$ with $\Vol(M)< 0.9^n \Vol(\B^{n})$.
+   160| \end{theorem}
+-----
+   468|    author={Croft, Hallard T.},
+   469|    author={Falconer, Kenneth J.},
+   470|    author={Guy, Richard K.},
+   471|    title={Unsolved problems in geometry},
+   472|    series={Problem Books in Mathematics},
+   473|    note={Corrected reprint of the 1991;
+   474|    Unsolved Problems in Intuitive Mathematics, II},
+   475|    publisher={Springer-Verlag, New York},
+-----
+   476|    date={1994},
+   477|    pages={xvi+198},
+   478| %  isbn={0-387-97506-3},

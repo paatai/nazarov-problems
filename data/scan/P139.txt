@@ -1,0 +1,48 @@
+===== data/src/P139/Paper.tex (805 lines, 6 hits)
+-----
+    69| 
+    70| Let $\Omega$ be a compact convex set with non-empty interior in ${\mathbb R^d}$, $d\ge 2$. How far apart can the centers of mass $c(\Omega)$ and $c(\partial\Omega)$ of the body $\Omega$ and its boundary $\partial\Omega$ be relative to some natural linear size of $\Omega$?  
+    71| 
+    72| This question was posed in \cite[A25, page 36]{CFG} and still remains mostly unresolved. In this article we consider the case when $d=2$ and the ``size" is the width $w_{\Omega}(\theta)$ of $\Omega$ in some fixed direction $\theta$. We show that
+    73| $$
+    74| \Bigl|\langle c(\partial\Omega) -  c(\Omega),\theta\rangle\Bigr|\le \frac{1}{6}w_{\Omega}(\theta).
+    75| $$
+    76| It immediately implies that
+-----
+    80| where $d({\Omega})$ and $\mbox{length}(\partial \Omega)$ are the diameter and the perimeter of $\Omega$ respectively.
+    81| The constants in these estimates cannot be improved.
+    82| 
+    83| The proof is a mixture of elementary analytic and geometric tools and we believe that, despite being somewhat technical in places, it still contains several ideas and tricks worth presenting to the reader. 
+    84| 
+    85| 
+    86| 
+    87| 
+-----
+   178| 
+   179| Note that (\ref{**}) by itself is not sharp in the sense that the constant $\frac16$ on the right hand side can certainly be improved a bit and we suspect that the best value is actually $\frac{1}{12}$. However, this does not affect the sharpness of the final inequality because it is asymptotically 
+   180| 
+   181| Before these main parts, we will prove several auxiliary lemmas. We suspect that most of them are well-known but we could not locate them in the literature.
+   182| 
+   183| 
+   184| 
+   185| \section{Six elementary lemmas}
+-----
+   704| 
+   705| 
+   706| One can also consider other pairs of distinguished points and other notions of ``linear size" of a convex body. In \cite{E}  and \cite{S}, for instance, a sharp upper bound for the distance between the center of mass and the circumcenter  of a  planar convex body
+   707| was found in terms of the diameter and the circumradius respectively. However, as far as we know, many natural questions in this area still remain open even in dimension $2$.
+   708| 
+   709| 
+   710| 
+   711| 
+-----
+   743| 
+   744| \begin{thebibliography}{1}
+   745| 	\bibitem[CFG]{CFG}
+   746| 	{\sc H. T. Croft, K. J. Falconer, and R. K. Guy}, {\em Unsolved problems in geometry}, Problem Books in Mathematics,
+   747| 	Springer-Verlag, New York, 1991, Unsolved Problems in Intuitive Mathematics, II.
+   748| 	
+   749| 	
+   750| 	
+-----
+   751| 	

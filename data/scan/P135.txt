@@ -1,0 +1,37 @@
+===== data/src/P135/ChWW.tex (1928 lines, 4 hits)
+-----
+    89| are computer assisted. On the other hand, our standards for using computers in the proofs
+    90| are quite strict: we allow only algebraic symbolic manipulation of rational functions and basic integer
+    91|  arithmetic. All our computations were done using the Mathematica program by Wolfram Research run
+    92| on the Windows XP platform. We believe that there were no bugs in the software that could affect our 
+    93| results but, of course, the reader is welcome to check the computations using different programs 
+    94| on different platforms. 
+    95| 
+    96| \subsection{Notation and facts to remember throughout the entire text}
+-----
+   511| Since we must also have $\B(X(x,-\tau))\ge\B(x)=a$, we obtain $\B(X(x,-\tau))=a$, which contradicts
+   512| the minimality of $x$. It is worth mentioning that a 
+   513| similar argument can be used to derive continuity directly from the 
+   514| Bellman inequality. We leave the details to the reader.
+   515| 
+   516| The strict monotonicity property implies that $\B^{-1}$ is well defined. Also, since 
+   517| $\B(x)\le \wt\B(x)$, we must have $\B(x)\to 0+$ as $x\to\infty$. Thus, $\B^{-1}$ 
+   518| continuously maps the interval $(0,1]$ onto $[0,+\infty)$. The Bellman inequality
+-----
+   975| $$
+   976| x\le M\left[\frac{x+z}2,M[x,y]\right]\,.
+   977| $$
+   978| Unfortunately, we have managed to prove it only under the additional restriction $y-z\le\frac34$.
+   979| Fortunately, this restriction holds automatically almost always. If $n\ge 2$, then using 
+   980| property~$(6)$ of the nonlinear mean, we get
+   981| $$
+   982| y_j-z_j\le y_1-z_1=A(t_2)-A(t_0)\le \left(\frac34\right)^{n-1}\le \frac34 
+-----
+  1114| of one fixed variable with coefficients that are polynomials of other variables.
+  1115| In this way, checking the non-negativity of one polynomial of, say, $3$ variables
+  1116| is reduced to checking non-negativity of several polynomials of $2$ variables, to
+  1117| each of which we can apply our test again. It seems that the best way to program
+  1118| such a test is to write a recursive subroutine but, since the number of variables
+  1119| in all our applications does not exceed $3$ and since the sleekness of our programming 
+  1120| was the least of our concerns when working on this project, we just wrote the 
+  1121| test for $3$ variables as follows:

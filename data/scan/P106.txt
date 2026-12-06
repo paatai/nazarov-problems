@@ -1,0 +1,55 @@
+===== data/src/P106/main.tex (837 lines, 7 hits)
+-----
+    52| 
+    53| \newtheorem{theorem}{Theorem}
+    54| \newtheorem{lemma}[theorem]{Lemma}
+    55| \newtheorem{question}[theorem]{Question}
+    56| \newtheorem{fact}[theorem]{Fact}
+    57| \newtheorem{claim}[theorem]{Claim}
+    58| \newtheorem{conjecture}[theorem]{Conjecture}
+    59| \newtheorem{proposition}[theorem]{Proposition}
+-----
+    60| \newtheorem{corollary}[theorem]{Corollary}
+    61| \theoremstyle{definition}
+    62| \newtheorem{definition}[theorem]{Definition}
+-----
+    79| \maketitle
+    80| 
+    81| \begin{abstract}
+    82| We prove that any $\ell$ positive definite $d \times d$ matrices, $M_1,\ldots,M_\ell$, of full rank, can be simultaneously spectrally balanced in the following sense: for any $k < d$ such that $\ell \leq \lfloor \frac{d-1}{k-1} \rfloor$, there exists a matrix $A$ satisfying $\frac{\lambda_1(A^T M_i 
+    83|  Furthermore, in some cases we give quantitative bounds on the transience of such walks.
+    84| \end{abstract}
+    85| 
+    86| \section{Introduction}
+-----
+    87| 
+    88| The main objective of this note is to address the following question, raised in \cite{PPS}: given a set of $\ell$ symmetric bilinear positive-definite forms acting on a $d$-dimensional linear space, under which basis of this space are the corresponding matrices as spectrally balanced as possible, in
+    89| 
+    90|  For a square matrix $M$, denote by $\lambda_i(M)$
+    91| the $i$-th eigenvalue of $M$ in decreasing order (counting with multiplicity) and by $\mathrm{Tr}(M)$   the sum of the eigenvalues of $M$. Recall that for any positive definite symmetric matrix $M$, the operator norm
+    92| $\Vert M \Vert_{OP}$ (with respect to its action on Euclidean space) coincides with $\lambda_1(M)$.  Our main theorem reads:
+-----
+   108| To illustrate Theorem \ref{mainthm},  consider the case of two $3 \times 3$ positive definite invertible matrices $M_1,M_2$. We claim that there exists a matrix $A$  such that  $\mathrm{Tr}(A^T M_i A) > 2 \Vert M_A \Vert_{OP}$ for $i=1,2$. To see this, first remark that since $M_1$ is symmetric, we 
+   109|  to the $M_i$  (i.e., multiply each $M_i$ by the rotation from the right and by its transpose from the left) to transform $M_1$  to a diagonal matrix. Applying a suitable diagonal matrix and another rotation, we can transform $M_1$ to the identity $I$, and $M_2$  to a diagonal matrix $M_2'=\mathrm{d
+   110| 
+   111| In \cite{PPS}, it is demonstrated how the question addressed in  Theorem \ref{mainthm} arises from the topic of \emph{self-interacting random walks}: Given  centered measures $\mu_1,\ldots, \mu_\ell$, one can consider a generalized random walk, where the law of each step (given the history) is  one 
+   112| More precisely, let $\mu_1,\ldots,\mu_\ell$ be centered probability measures in $\RR^d$, with finite third moments. Let $\{\mathcal{F}_t\}$ be a filtration and for each $j=1,\ldots,\ell$ let $\{\xi_t^j\}_{t=1}^\infty$ be an independent sequence of random vectors with law $\mu_j$, adapted to this fil
+   113| (i.e., $\xi_t^j$ is $\mathcal{F}_t$--measurable for every $t \ge 1$). We say that $\{X_t\}$ is an  \emph{adaptive random walk using the measures $\mu_1,\ldots,\mu_k$} if there exists an  $\{\mathcal{F}_t\}$-adapted  process $\{I_t\}$,   such that for all $t \ge 0$
+   114| $$
+   115| X_{t+1} = X_t + \xi_{t+1}^{I_t} \,.
+-----
+   116| $$
+   117| 
+   118| 
+   119| The following question was originally raised by I. Benjamini: Is there a simple sufficient condition on the centered measures $\{\mu_i\}_{i=1}^\ell$, that implies every adaptive walk using these measures is transient? In \cite{PPS} such a condition is given  in terms of the spectrum of the correspon
+   120| 
+   121| \begin{theorem} \cite[Theorem 1.3]{PPS}
+   122| Suppose that there exists a matrix $A$ such that for all $i=1,\ldots,\ell$, one has $\mathrm{Tr}(A^T M_i A) > 2 \lambda_1(A^T M_i A)$. Then every adaptive random walk using $\mu_1,\ldots,\mu_\ell$, is transient.
+   123| \end{theorem}
+-----
+   124| 
+   125| The condition given by this theorem is not entirely satisfactory, as it is not clear when such a matrix $A$ exists. This loose end is tied by Theorem \ref{mainthm} above, yielding the immediate corollary
+   126| \begin{corollary}
+   127| Suppose that $d > \ell$ and the covariance matrices $M_1,\ldots,M_\ell$ of the centered measures $\mu_1,\ldots,\mu_\ell$ are invertible. Then any adaptive random walk using $\mu_1,\ldots,\mu_\ell$ is transient.
+   128| \end{corollary}
+   129| 

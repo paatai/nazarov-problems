@@ -1,0 +1,82 @@
+===== data/src/P114/main.tex (2476 lines, 10 hits)
+-----
+    42| \newtheorem{lm}[thm]{Lemma}
+    43| \newtheorem{cor}[thm]{Corollary}
+    44| \newtheorem{prop}[thm]{Proposition}
+    45| \newtheorem{conj}[thm]{Conjecture}
+    46| 
+    47| \theoremstyle{definition}
+    48| \newtheorem{df}[thm]{Definition}
+    49| \newtheorem*{df*}{Definition}
+-----
+   308| \section{Motivations, definitions and results}
+   309| \label{nr}
+   310| 
+   311| This paper started as an (unsuccessful) attempt to prove the so-called $A_2$-conjecture for the weighted estimates with matrix weights.  
+   312| 
+   313| Recall that a ($d$-dimensional) matrix weight on $\R^N$ is a locally integrable function on $\R^N$ with values in the set of positive-semidefinite $d\times d$ matrices. The weighted space $L^2(W)$ is defined as the space of all measurable functions $f:\R^N \to \F^d$, (here $\F=\R$, or $\F=\C$) for w
+   314| \[
+   315| \| f\|\ci{L^2(W)}^2:=\int (W(x)f(x), f(x)) \dd x <\infty\,;
+-----
+   343| %%
+   344| However in the scalar case $d=1$ there is just  $c [w]_{A_2} $ in the right hand side of \eqref{log}; such estimate in the scalar case is now proved for a wide class of \cz operators, as well as for their martingale analogues, and the constant $c$ there depends only on the operator $T$, but not the 
+   345| 
+   346| In the scalar case this was the instance of the famous $A_2$ conjecture proved first in \cite{W},  \cite{PV}, \cite{P}, and then in full generality by \cite{Hy}.
+   347| Let us mention that after \cite{Hy} many reproofs appeared one more elegant than the other, see, e. g. \cite{HyPTV}, \cite{Le}.
+   348| 
+   349| A natural question then would be whether it is possible to have only $C(T, N, d) [W]\ci{\bA_2}$ on the right hand side of \eqref{log}, or whether in the matrix case there are some new phenomena and the linear norm estimate in terms of $[W]\ci{\bA_2}$ fails. We still are not able to answer this quest
+   350| 
+-----
+   351| However, this is not the main results of the paper. 
+   352| 
+   353| One of  the main results of this paper is a theorem about domination of vector-valued \cz operators (and of their dyadic analogues) by sparse operators. In the scalar case, domination by sparse operators significantly simplified the proof of the $A_2$ and $A_p$ conjectures, and allowed to extend it 
+-----
+   354| 
+   355| In this paper we introduce a notion of domination by a sparse operator for operators in vector-valued spaces,   that can be considered a ``correct'' generalization of the scalar case. Our sparse operator $\bL\ci\cS$ acts to the space of function whose values are symmetric  convex sets in $\R^d$, and
+   356| \[
+   357| Tf(x) \in \bL\ci\cS f(x)\qquad \text{a.e.~on } \R^N. 
+-----
+   621| \end{lm}
+   622| 
+   623| \begin{proof}
+   624| The function $f\in L^1(Q)$ gives rise to a continuous non-zero linear map $F:L^{\infty} \to \R^d$ by $F(\varphi)=\la \varphi f \ra\ci Q$. Taking the subspace $E=\ran F$ of $\R^d$ and applying the open mapping theorem we conclude that the image of the open unit ball in $L^{\infty}$ is an open set in 
+   625| \end{proof}
+   626| 
+   627| So, for a set $\lla f\rra\ci Q$ its John ellipsoid is defined as John ellipsoid in the subspace $E$. 
+   628| 
+-----
+   724| The main result of this section is in Subsection \ref{s:Sc-vec}. Subsections \ref{s:dom-CZO} and \ref{s:HaarShift} essentially just give a different presentation of known results. These subsections are presented simply for the reader's convenience. 
+   725| \subsection{From scalar to vector domination}
+   726| \label{s:Sc-vec}
+   727| Informally speaking, if a scalar operator $T$ can be dominated by a sparse one, the same should hold for its  vector-valued version $T\otimes \bI_d$. Unfortunately, we are not able to prove a general theorem to that extend. However we are able to prove that  a scalar induction step (that can be used
+   728| 
+   729| 
+   730| 
+   731| 
+-----
+  2053| 
+  2054| \item Examples showing that linear in the $A_2$ characteristic of the scalar weight is optimal can be obtained by considering weights with one singularity (say behaving like $|x|^p$, $0<p<1$) and estimating the norms of the Hilbert transform as $p\to 1^-$. 
+  2055| 
+  2056| Note, that the same example gives the optimal lower bound for a simple sparse operator with the sparse family $[0, 2^{-n})$, $n\in\N$. So, if we want to get a counterexample to the matrix linear $A_2$ conjecture, we need something more complicated than weights with simple singularities and simple sp
+  2057| 
+  2058| %\item Finally, we do not know if one can get linear $A_2$ estimate of the maximal function \eqref{maxFn}. It is possible to get the estimate with exponent $3/2$, like the estimate in Lemma \ref{l:L-sc}. 
+  2059| \end{enumerate}
+  2060| 
+-----
+  2290| 
+  2291| \bibitem{HyPeR} {\sc T. Hyt\"onen, C. P\'erez, E. Rela}, {\em Sharp reverse H\"older properties for $A_\infty$ weights on spaces of homogeneous type}, arXiv: 1207.2394v2, pp. 1--16.
+  2292| 
+  2293| \bibitem{HyPTV} {\sc T. Hyt\"onen, C. P\'erez, S. Treil, A. Volberg}, {\em Sharp weighted estimates for dyadic shifts and the A2 conjecture}. J. Reine Angew. Math. 687 (2014), 43--86.
+  2294| 
+  2295| \bibitem{La} {\sc M. Lacey} {\em An elementary proof of the $A_2$ bound}, arXiv: 1501.05818v7, pp. 1--12.
+  2296| 
+  2297| \bibitem{LPR_shift_2010}
+-----
+  2301|   
+  2302| \bibitem{Lai_CET} {\sc J.~Lai,} \emph{The Bellman functions of the Carleson Embedding Theorem and the Doob's martingale inequality}, arXiv:1411.5408 [math.CA], 2014, 18 pp. 
+  2303| 
+  2304| \bibitem{Le} {\sc A. Lerner}, {\em A simple proof of $A_2$ conjecture.} Intern. Math. Res. Notices {\bf IMRN}, 2013, no. 14, 3159--3170. 
+  2305| 
+  2306| \bibitem{L_2016}
+  2307| {\sc A.~Lerner}, \emph{On pointwise estimates involving sparse operators},
+  2308|   New York J. Math. \textbf{22} (2016), 341--349, see also: arXiv:1512.07247 [math.CA].

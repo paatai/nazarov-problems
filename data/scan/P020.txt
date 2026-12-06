@@ -1,0 +1,45 @@
+===== data/src/P020/main.tex (1536 lines, 6 hits)
+-----
+   106| When choosing the style, we tried to make it an enjoyable reading for both a
+   107| senior undergraduate student and an expert.
+   108| 
+   109| As to the standard question ``What is new in the paper?" one is
+   110| supposed to address in the abstract, we believe that the answer to it
+   111| is a function of {\it two} variables, the first being ``what is written" and
+   112| the second being ``who is reading". Since we have no knowledge of the value 
+   113| of
+-----
+   114| the second variable, we can only give the range of answers with the first
+-----
+   115| variable fixed. We believe that for the targeted audience it will be
+   116| the standard range $[\operatorname{Nothing},
+   117| \operatorname{Everything}]$ (with both endpoints included).
+   118| 
+   119| \endabstract
+-----
+   232| for an {\it arbitrary} non-negative continuous
+   233| function $f$ and an arbitrary set $E\subset I$. It doesn't take a long
+   234| time to see that it is not the case, so
+   235| the next natural question to ask is ``What is so special about the
+   236| functions that express the volumes of cross-sections of convex bodies?".
+   237| The answer is given by the classical
+   238| Brunn-Minkowski theorem, one of several equivalent formulations of which
+   239| is that the function $f(x)^{\frac{1}{n-1}}$ is concave, i.e.,
+-----
+   973| %
+   974| %%%%%%%%%%%%%%%%%%%%%%%%%%%
+   975| %
+   976| Fix some open domain $G\subset \C$ and consider a family of analytic
+   977| functions
+   978| $f(\x;\cdot):G\to\C$, where
+   979| $\x$ runs over some parameter set $\Cal X$ endowed with
+   980| a finite measure $\mu$. Let
+-----
+  1236| Clearly, $E\ci{\la, I}$ is a closed set. If $E\ci{\la,I}$ is empty,
+  1237| there is nothing to prove.
+  1238| Otherwise, $(0,1)\setminus E\ci{\la,I}=\cup_j I_j$ where $I_j$ are disjoint
+  1239| open
+  1240| intervals each of which is shorter than the entire interval $(0,1)$.
+  1241| Consider one of these intervals $I_j=(a,b)$. We shall call it
+  1242| {\it regular} if either $a>0$ and $f$ is decreasing on $(a,b)$, or $b<1$
+  1243| and

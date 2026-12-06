@@ -1,0 +1,43 @@
+===== data/src/P091/JNCauchyNotes.tex (1129 lines, 6 hits)
+-----
+    33| \newtheorem{cor}[thm]{Corollary}
+    34| \newtheorem{lem}[thm]{Lemma}
+    35| \newtheorem{prop}[thm]{Proposition}
+    36| \newtheorem{ques}[thm]{Question}
+    37| \newtheorem{alt}[thm]{Alternative}
+    38| \newtheorem*{thmb}{Conjecture}
+    39| \newtheorem{fact}[thm]{Fact}
+    40| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    41| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    42| \theoremstyle{definition}
+-----
+   118| We shall adopt the following notation:
+   119| 
+   120| \begin{itemize}
+   121| \item  $B(z,r)$ denotes the open disc centred at $z$ with radius $r>0$.
+   122| 
+   123| \item For a square $Q$, we set $z_Q$ to be the centre of $Q$, and $\ell(Q)$ to denote the side-length of $Q$.
+   124| 
+   125| \item We shall denote by $\mathcal{D}$ the standard lattice of dyadic squares in the complex plane.  A dyadic square is any square of the form $[k2^{j}, (k+1)2^{j})\times [\ell 2^{j}, (\ell+1)2^{j})$ for $j, k$ and $\ell$ in $\mathbb{Z}$.
+-----
+   271| $$
+   272| Letting $\eps\rightarrow 0$, we arrive at the desired AD regularity.  The property that $\mu$ is $C_0$-nice is easier and left to the reader (it also follows from standard lower-semicontinuity properties of the weak limit).
+   273| 
+   274| It remains to show that $\mu$ is $C_0$-good.  Fix $f,g\in \Lip_0(\mathbb{C})$ and define $H$ and $S$ as before.  Note that $K_{\delta}(z-\xi)H(z,\xi)$ is a Lipschitz function in $\mathbb{C}^2$, and has support contained in $S\times S$.  Let $U\supset S$ be an open set with $\mu(U)\leq \mu(S)+1$.  Th
+   275| % Therefore, the function $K_{\delta}(z-\xi)H(z,\xi)$ may be approximated in the uniform norm in $\mathbb{C}^2$  by finite linear combinations of functions of the form $\varphi(z)\psi(\xi)$, where both $\varphi$ and $\psi$ are continuous and have support in $U$.   For any such tensor product,
+   276| $$\lim_{k\rightarrow \infty} \iint\limits_{\mathbb{C}\times\mathbb{C}} \varphi_j(z)\psi_j(\xi)d\mu_k(z)d\mu_k(\xi) = \iint\limits_{\mathbb{C}\times\mathbb{C}} \varphi_j(z)\psi_j(\xi)d\mu(z)d\mu(\xi).
+   277| $$
+   278| It therefore follows that $$\limsup_{k\rightarrow \infty}| I_{\delta, \mu_k}(f,g) - I_{\delta, \mu}(f,g)|\leq \eps (\limsup_{k\rightarrow \infty}\mu_k(U)^2+\mu(U)^2).$$  On the other hand, $\mu_k$ is $C_0$ nice, and so $\mu_k(U)\leq C(f,g)$.  Since $\eps>0$ was arbitrary, we conclude that  $I_{\delt
+-----
+   712| $$
+   713| However, as we saw in Section \ref{weaklims}, $K(z-\xi)(\psi(z)\varphi_j(\xi) - \psi(\xi)\varphi_j(z))\in L^1(\nu\times\nu)$ for each $j=1,2$.  Hence, by using the linearity of the integral, and applying Fubini's theorem, we see that the last line equals $I_{\nu}(\varphi_2,\psi)-I_{\nu}(\varphi_1,\p
+   714| 
+   715| We have seen that $\widetilde{\Cau}_{\nu}(1)$ is well-defined as a distribution.  For any bounded open set $U\subset\mathbb{C}$, if we choose $\varphi$ to be identically equal to $1$ on a neighbourhood of $U$, then $\widetilde{\Cau}_{\nu}(1)\in L^2(U, \nu)$.  Since Lipschitz functions with compact s
+   716| 
+   717| Finally, we note that the smoothness of the function $\varphi$ is not essential.  If $\psi\in \Lip_0(\mathbb{C})$, let $U$ be a bounded open set containing $\supp(\psi)$.  Then it is readily seen that $\langle\widetilde{\Cau}_{\nu}(1),\psi\rangle_{\nu}$ equals
+   718| \begin{equation}\begin{split}\nonumber
+   719| %\langle\widetilde{\Cau}_{\nu}(1),\psi\rangle_{\nu} =&
+-----
+   720| \langle\Cau_{\nu}(\chi_U),\psi\rangle_{\nu}- \Cau_{\nu}(\chi_U)(0)\cdot\langle 1,\psi\rangle_{\nu} +\Bigl\langle\int_{\mathbb{C}\backslash U}\!\! [K(\cdot-\xi)+K(\xi)]d\nu(\xi),\psi\Bigl\rangle_{\nu}.
+   721| %\langle\Cau_{\nu}(\chi_U),\psi\rangle_{\nu}- \Cau_{\nu}(\chi_U)(0)\cdot\!\int_{\mathbb{C}}\psi d\nu +\int_{\mathbb{C}}\psi(z)\int_{\mathbb{C}\backslash U} [K(z-\xi)+K(\xi)]d\nu(\xi)d\nu(z).

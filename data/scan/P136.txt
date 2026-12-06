@@ -1,0 +1,15 @@
+===== data/src/P136/FSmain-noConvexBodyfinal1.tex (1365 lines, 2 hits)
+-----
+    79| 
+    80| \newtheorem{lemma}[theorem]{Lemma}
+    81| \newtheorem{cor}[theorem]{Corollary}
+    82| \newtheorem{conj}[theorem]{Conjecture}
+    83| \newtheorem{prob}[theorem]{Problem}
+    84| \newtheorem{prop}[theorem]{Proposition}
+    85| \newtheorem*{prop*}{Proposition}
+    86| \newtheorem{question}[theorem]{Question}
+-----
+    87| %
+    88| %
+    89| \theoremstyle{remark}
+    90| \newtheorem{remark}[theorem]{Remark}

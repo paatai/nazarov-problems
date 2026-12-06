@@ -1,0 +1,92 @@
+===== data/src/P034/main.tex (1843 lines, 11 hits)
+-----
+    18| \newtheorem{lemma}[equation]{Lemma}
+    19| \newtheorem{prop}[equation]{Proposition}
+    20| \newtheorem{cor}[equation]{Corollary}
+    21| \newtheorem{conjecture}[equation]{Conjecture}
+    22| \newtheorem{definition}[equation]{Definition}
+    23| \newtheorem{problem}[equation]{Problem}
+    24| \newtheorem{note}[equation]{Note}
+    25| \newtheorem{myItem}[equation]{}
+-----
+    26| 
+    27| \newtheorem{que}[equation]{Question}
+    28| \newtheorem{claim}[equation]{Claim}
+    29| \newtheorem{rem}[equation]{Remark}
+    30| \newtheorem{ex}[equation]{Example}
+    31| 
+-----
+   176| $\lambda$, it becomes $(\log \lambda)^{-1}
+   177| (\log\log\lambda)^{-1/2}$. Moreover, we will show that even for
+   178| the standard spherical metric it cannot be better than
+   179| $(\log{\lambda})^{-1}$. We believe that the double logarithm
+   180| factor reflects a deficiency in our method (see discussion in
+   181| Section~\ref{subsec7.1}). The precise formulations follow.
+   182| 
+   183| \begin{thm}\label{thmsymmet}
+-----
+   355| that shows that our main result is already sharp for spherical
+   356| harmonics up to the double logarithm.
+   357| 
+   358| The paper concludes with discussion and questions. In particular,
+   359| we indicate a link between the expectation of the doubling
+   360| exponent of an eigenfunction $f_{\lambda}$ on a random disc of
+   361| radius $\sim 1/\sqrt{\lambda}$ and the length of its nodal line
+   362| $\{f_{\lambda} = 0\}$.
+-----
+   519| \end{equation}
+   520| 
+   521| Fix $r \in (1-2\delta,1-\delta)$ such that $r\T \cap \cN(f) =
+   522| \varnothing$. We call an open arc $I \subset r\mathbb T$ {\it a
+   523| traversing arc} if its image curve $f(I)$ traverses the right
+   524| half-plane, that is, a continuous branch of $\arg f$ maps $I$ onto
+   525| an interval $J=(-\frac{\pi}2 +2\pi m; \frac{\pi}2+ 2\pi m)$ for
+   526| some $m\in \Z$. Each traversing arc lies in the set $E_+$ which we
+-----
+  1574| 
+  1575| %77777
+  1576| 
+  1577| \section{Discussion and questions}\label{sect7}
+  1578| 
+  1579| \subsection{Quasi-conformal or $C^1$-smooth?}
+  1580| \label{subsec7.1}
+  1581| 
+-----
+  1668| which readily yields inequality \eqref{eqleng}.
+  1669| 
+  1670| Inequality \eqref{eqleng} clarifies the function-theoretic meaning
+  1671| of the Yau conjecture for surfaces, which states that
+  1672| $\text{Length}(L_{\lambda}) \simeq \sqrt{\lambda}$: {\em the
+  1673| expectation of the doubling exponent of $f_\la$ on a random metric
+  1674| disc of radius $\sim 1/\sqrt{\lambda}$ is bounded by a constant
+  1675| depending only on the Riemannian metric.} The Yau conjecture was
+-----
+  1676| proved in \cite{DF1} in any dimension for real analytic metrics
+  1677| $g$.
+  1678| 
+  1679| \subsection{What happens in higher dimensions?}
+-----
+  1680| 
+  1681| It would be interesting to extend Theorem \ref{thmsymmet} and to
+  1682| explore the local asymmetry of the sign distribution  for
+  1683| eigenfunctions on higher-dimensional manifolds. This problem has
+  1684| the following counterpart for harmonic functions on the unit ball
+  1685| $\mathbb B\subset \R^n$, $n\ge 3$. Let $u$ be a non-zero harmonic
+-----
+  1690| $$
+  1691| \mbox{Vol} (\{u>0\}) \ge \frac{c}{(\beta(\mathbb B, u))^{n-1}}\,.
+  1692| $$
+  1693| However, we believe that this estimate is very far from being
+  1694| sharp.
+  1695| 
+  1696| \begin{thebibliography}{}
+  1697| 
+-----
+  1781| order elliptic operators, Duke Math. J. {\bf 91} (1998), 225--240.
+  1782| 
+  1783| 
+  1784| \bibitem{Landis} {\sc E. M. Landis}, Some questions in the qualitative
+  1785| theory of second-order elliptic equations (case of several
+  1786| independent variables). Uspehi Mat. Nauk {\bf 18} no. 1 (1963),
+  1787| 3--62. (Russian)
+  1788| 

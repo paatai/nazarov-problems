@@ -1,0 +1,46 @@
+===== data/src/P115/NNR3.tex (1028 lines, 5 hits)
+-----
+   208| \newcommand{\ec}{\end{corollary}}
+   209| \newcommand{\bl}{\begin{lemma}}
+   210| \newcommand{\el}{\end{lemma}}
+   211| \newcommand{\bprob}{\begin{problem}}
+   212| \newcommand{\eprob}{\end{problem}}
+   213| \newcommand{\br}{\begin{remark}}
+   214| \newcommand{\er}{\end{remark}}
+   215| \newcommand{\bd}{\begin{definition}}
+-----
+   304| Our approach uses a mixture of geometric and probabilistic tools.
+   305| 
+   306| We refer the reader to the surveys of Bronshtein \cite{Br} and Gruber \cite{Gr} for the discussion of the history of the 
+   307| problem. Unfortunately, we will have to rely upon two non-trivial classical 
+   308| results (Blaschke-Santal\'o inequality and its reverse), which makes this paper a bit less reader-friendly than we would like 
+   309| it to be despite our best efforts to provide well-written and easily accessible 
+   310| references for all statements that we use without a proof.
+   311| 
+-----
+   341| A natural net to try is the Bronshtein--Ivanov net (see 
+   342| \cite{BI}), which allows one to approximate a point $x\in\partial K$ 
+   343| and the corresponding outer unit normal $\nu_x$ by a point in the net and its 
+   344| outer unit normal simultaneously. Unfortunately,
+   345| it works only for uniformly $2$-convex bodies, i.e., the bodies that can be 
+   346| touched by an outer sphere of fixed controllable radius at every boundary 
+   347| point.
+   348| 
+-----
+   389| The function $\varphi_{\delta}$ is a decreasing smooth function on 
+   390| $[0,+\infty)$; $r\mapsto r\varphi_{\delta}(r)$ is an increasing function 
+   391| mapping  $[0,+\infty)$ to $[0,\delta^{-\frac{1}{2}})$; $\Phi_{\delta}$ is a 
+   392| diffeomorphism of ${\mathbb R^d}$ onto the open ball $\delta^{-\frac{1}{2}} 
+   393| \operatorname{int} B$; if $\nu$ is a unit vector and $h>0$, then the image 
+   394| $\Phi_{\delta}(H_{\nu,h})$ of the half-space $H_{\nu,h}=\{x:\langle 
+   395| x,\nu\rangle\le h\}$ is the intersection of $\delta^{-\frac{1}{2}} 
+   396| \operatorname{int} B$ and the ball of radius $\sqrt{\frac{1}{4\delta^2 
+-----
+   976| 
+   977| 
+   978| 
+   979| \bibitem[K]{K}{\sc G. Kuperberg}, {\em From the Mahler Conjecture to Gauss
+   980| Linking Integrals,} Geometric And Functional Analysis,         18/
+   981| 3, (2008), 870-892.
+   982| 
+   983| https://arxiv.org/abs/math/0610904

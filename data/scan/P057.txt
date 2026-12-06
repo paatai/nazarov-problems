@@ -1,0 +1,66 @@
+===== data/src/P057/main.tex (1224 lines, 8 hits)
+-----
+    48| \theoremstyle{definition}
+    49| \newtheorem{definition}[theorem]{Definition}
+    50| \newtheorem{remark}[theorem]{Remark}
+    51| \newtheorem{conjecture}[theorem]{Conjecture}
+    52| \newtheorem{fact}[theorem]{Fact}
+    53| \newtheorem{example}[theorem]{Example}
+    54| \newtheorem{problem}[theorem]{Problem}
+    55| 
+-----
+   111| approximation is known explicitly.
+   112| 
+   113| Note that for $a=0$, that is for  the approximation of $|x|^p$ on
+   114| $[-1,1]$, the asymptotics for $ E_n(p)= E_n(p,0)$ is still the open
+   115| famous Bernstein
+   116|  problem, though the existence  of the limit
+   117|  \begin{equation}\label{E}
+   118|     \lim_{n\to\infty}n^p E_n(p)=\mu(p)>0
+-----
+   148| a Laurent polynomial of degree $(l,n)$.
+   149| 
+   150| 
+   151| \begin{problem}\label{p1.1} For $k,m\in\bbN$,
+   152| find the best
+   153| approximation of the function $\sgn(x)$,
+   154|  $|x|\in [a,1]$, by Laurent polynomials of degree $(2k-1,2m-1)$
+   155| and   the
+-----
+   170| extremal polynomial in  \eqref{221} is even.
+   171| \end{remark}
+   172| 
+   173| \begin{problem}\label{p1.3} For an integer $m$ and a real $p$,
+   174| $2m>p> 0$, find the polynomial of degree $2m$ of the best
+   175| approximation to $|x|^p$,
+   176|  $|x|$ belongs to $[a,1]$.
+   177| \end{problem}
+-----
+   218| equation. But, in any case, at the moment we are unable to find a
+   219| way to get its explicit solution and for this reason we do not
+   220| discuss this subject in the main part of the paper and just
+   221| formulate corresponding conjecture in Appendix 1.
+   222| 
+   223| \bigskip
+   224| 
+   225| \noindent{\bf Acknowledgment.} We are thankful to Alex Eremenko for
+-----
+   954| \left\{e^{\lambda}\rho-\frac{e^{-\lambda}\rho}{\tilde\rho^2+\rho^2}\right\}.
+   955| \end{equation}
+   956| 
+   957| \begin{conjecture}\label{c}
+   958| For the Bernstein Problem, $a=0$, we conjecture that the extremal
+   959| entire function $F$ is of the form \eqref{al1}, where $\phi$ is the
+   960| conformal map  of the upper half plane onto the region in the upper
+   961| half plane above the curve
+-----
+   962| $$
+-----
+   967|     L\sin v(x)\sinh u(x)=x,\quad x\in \bbR
+   968| \end{equation}
+   969| and normalized by $\phi(0)=0$, $\phi(z)\sim z$, $z\to\infty$.
+   970| \end{conjecture}
+   971| 
+   972| Let us rewrite the above equation in terms of the unknown function,
+   973| say $\rho$ and its Hilbert transform $\tilde\rho$. We use the
+   974| integral representation

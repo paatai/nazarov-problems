@@ -1,0 +1,19 @@
+===== data/src/P113/main.tex (249 lines, 2 hits)
+-----
+    53|             and a spectral gap; see \cite{Kr82}, where such an example was
+    54|             constructed with $F= 1_S$.
+    55| 
+    56|              Answering a question posed by Benedicks, Kargaev 
+    57|             and Volberg \cite{KV92} constructed an example of a function
+    58|             $F$ such that
+    59|       %
+    60|            $$ |S| < +\infty,   |\R \setminus Q| = +\infty $$
+-----
+   218|               In the conditions of the Theorem, it can not be bounded.
+   219|               However the proof above shows that it may increase
+   220|               arbitrarily slowly.   
+   221| It remains an open question, however, if $Q$ can have {\em uniform} density
+   222| $0$, i.e., if it is possible that 
+   223| $$
+   224| \lim_{R\to\infty}\sup_{x\in\R}\frac 1{2R}|Q \cap (x-R,x+R)|=0\,.
+   225| $$

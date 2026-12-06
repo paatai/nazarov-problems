@@ -1,0 +1,37 @@
+===== data/src/P031/main.tex (869 lines, 5 hits)
+-----
+    14| \newtheorem{lemma}[equation]{Lemma}
+    15| \newtheorem{prop}[equation]{Proposition}
+    16| \newtheorem{cor}[equation]{Corollary}
+    17| \newtheorem{conjecture}[equation]{Conjecture}
+    18| \newtheorem{definition}[equation]{Definition}
+    19| \newtheorem{problem}[equation]{Problem}
+    20| \newtheorem{note}[equation]{Note}
+    21| \newtheorem{myItem}[equation]{}
+-----
+    22| 
+    23| \newtheorem{que}[equation]{Question}
+    24| \newtheorem{claim}[equation]{Claim}
+    25| \newtheorem{rem}[equation]{Remark}
+    26| \newtheorem{ex}[equation]{Example}
+    27| 
+-----
+   164| \iint_{f^{-1}S} |f|\, d\A \ge \kappa (\alpha) \iint_{\D} |f|\,
+   165| d\A\,,
+   166| \end{equation}
+   167| where $\kappa$ depends only on $\alpha$. It remains an open
+   168| question whether \eqref{eq1.MS} persists for arbitrary analytic
+   169| functions $f$ in $\D$ vanishing at the origin.
+   170| 
+   171| \medskip\par\noindent{\sc Organization of the paper.} In Section~2, we
+-----
+   172| introduce a characteristic $\Omega (r, f)$ which measures
+-----
+   368| Let, as above, $S=\{w\colon 0<|w|<\infty, \theta_1<\arg w
+   369| <\theta_2\}$, $\theta_2-\theta_1=\alpha$. Fix $r\in [t,1]\setminus
+   370| |\Zf|$, and introduce two types of `traversing arcs' on $r\T$:
+   371| $T$-arcs and $S$-arcs. An open arc $J\subset r\T$ is called a
+   372| $T$-arc, if a continuous branch of $\arg f$ maps $J$ onto an
+   373| interval $(\theta_1 + 2\pi m, \theta_1 + 2\pi (m+1))$ for some
+   374| $m\in \mathbb Z$. Each $T$-arc $J$ contains a traversing $S$-arc
+   375| $I$ which is mapped by the same branch of $\arg f$ onto $(\theta_1

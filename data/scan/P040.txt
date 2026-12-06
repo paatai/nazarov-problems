@@ -1,0 +1,75 @@
+===== data/src/P040/main.tex (1284 lines, 10 hits)
+-----
+    29| \newtheorem{lemma}[equation]{Lemma}
+    30| \newtheorem{prop}[equation]{Proposition}
+    31| \newtheorem{cor}[equation]{Corollary}
+    32| \newtheorem{conjecture}[equation]{Conjecture}
+    33| \newtheorem{definition}[equation]{Definition}
+    34| \newtheorem{problem}[equation]{Problem}
+    35| \newtheorem{note}[equation]{Note}
+    36| \newtheorem{myItem}[equation]{}
+-----
+    37| 
+    38| 
+    39| \newtheorem{que}[equation]{Question}
+    40| \newtheorem{claim}[equation]{Claim}
+    41| \newtheorem{rem}[equation]{Remark}
+    42| \newtheorem{ex}[equation]{Example}
+    43| 
+-----
+    90| for all $f\in\HH_n$. On the other hand, H.~Lewy~\cite{Lewy} showed
+    91| that no non-trivial lower bound is possible: one can find
+    92| spherical harmonics $f$ of arbitrarily large degree with $N(f)\le
+    93| 3$. The question we want to discuss here is: \textit{What is the
+    94| ``typical'' value of $N(f)$ when the degree $n$ is large}? To give
+    95| the word ``typical'' a precise meaning, let us consider the random
+    96| spherical harmonic
+    97| $$
+-----
+   103| It is not hard to see that $f$ (as a random function) does not
+   104| depend on the choice of the basis $\{Y_k\}$ in $\HH_n$.
+   105| 
+   106| The same question can be raised in other instances of smooth
+   107| random functions of several real variables, e.g., for random
+   108| trigonometric polynomials of large degree $n$. We are not aware of
+   109| any {\em rigorous} treatment of this question, though we know two
+   110| encouraging attempts to tackle it in very different contexts. In
+-----
+   111| the paper \cite{Sw} (motivated by some engineering problems),
+   112| Swerling estimated from below and from above the mean number of
+   113| connected components of the {\em level lines} $Z(t, f) = \{ f=t\}$
+-----
+   115| of given degree $n$. His method is based on estimates of the
+   116| integral curvature of the level line $Z(t, f)$. The estimates are
+   117| rather good when the level $t$ is separated from zero, but as
+   118| $t\to 0$ they are getting worse and, unfortunately, give nothing
+   119| when $t=0$.
+   120| 
+   121| A few years ago Blum, Gnutzmann, and Smilansky \cite{BGS} raised
+   122| a question about the distribution of the number of nodal domains
+-----
+   123| of high-energy eigenfunctions. In the ergodic case, in accordance
+   124| with Berry's ``random wave conjecture'', they suggested to find
+   125| this distribution for Gaussian random plane waves and performed
+   126| the corresponding numerics. To compute this distribution,
+-----
+   127| Bogomolny and Schmit suggested in \cite{BS} an elegant
+   128| percolation-like lattice model for description of nodal domains of
+-----
+   195| Note that in the proof of Theorem~\ref{thm.main} we use only
+   196| relatively simple tools from the classical analysis, which we
+   197| believe may work in a more general setting of random functions of
+   198| several real variables, while it seems that the Bogomolny-Schmit
+   199| model is essentially a two-dimensional one.
+   200| 
+   201| \subsection*{Notation} Throughout the paper, we denote by $c$
+   202| and $C$ positive numerical constants whose values may vary from
+-----
+   721| boundary $\partial \mathfrak D$.
+   722| 
+   723| Thus, each component $\Gamma$ lies in an ``annulus'' $A_\Gamma =
+   724| \mathcal F(1)$ which is contained with its boundary in the open
+   725| disk $\mathfrak D$ and such that $F=1$ in one boundary curve of
+   726| $A_\Gamma$ and $F=-1$ on the other. By construction, the annuli
+   727| $A_\Gamma$  are pairwise disjoint. This proves the claim. \hfill
+   728| $\Box$

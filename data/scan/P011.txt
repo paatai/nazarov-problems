@@ -1,0 +1,116 @@
+===== data/src/P011/main.tex (2546 lines, 15 hits)
+-----
+   183| \end{array} \right. $$
+   184| denote a Haar function normalized in $L^{2}=L^{2}(R)$. Let $(\cdot, \cdot)$ denote the scalar
+   185| product in $L^2$. We are interested in the following
+   186| question: How to describe the pairs
+   187| $(\mu,\nu)$ of weights on $\R$ such that all operators $T_{\sigma}$, 
+   188| 
+   189| 
+   190| 
+-----
+   228| \sup_{I\in\cD} \langle v \rangle\ci I \langle u^{-1} \rangle\ci I < \infty,
+   229| $$
+   230| which can be considered as a two-weight analog of the Muckenhoupt $A_{2}$ 
+   231| condition. Unfortunately this condition is not sufficient. 
+   232| 
+   233| It is convenient to denote $w:=u^{-1}$. In this notation the unifrom 
+   234| boundedness of operator $T_{\sigma}L^{2}(u) \to L^{2}(v)$ is 
+   235| equivalent to the uniform boundedness of the operators 
+-----
+   267| %%
+   268| in the sense that $A_{a} \in {\mathcal M}$ for all $a \in \ell^{\infty}$.
+   269| 
+   270| We are going to investigate the question when \eqref{0.3} holds, that is when
+   271| the family of Haar multipliers contains $\ell^{\infty}$.
+   272| 
+   273| We are going to formulate three main results now. Notice that Theorems 
+   274| \ref{t0.2}
+-----
+   404| and was written above. It is clearly a metric, and balls in this metric are just all
+   405| dyadic intervals. Then kernel $k$ satisfies the regularity condition from [SW]. Using
+   406| the main result of [SW] we could have given an alternative proof of the theorem.
+   407| Unfortunately it is not clear why the new metric space has certain regularity properties.
+   408| For example, in [KV] one requires the property that all annuli be nonempty. This is false
+   409| in our new metric space. However, it is not clear to us how essential are those
+   410| regularity properties of the metric space for the application of the technique of [SW].
+   411| 
+-----
+   412| 
+   413| 
+-----
+  1152| 1\}$
+  1153| and $x = \frac{x_{+}+x_{-}}{2}, \; y = \frac{y_{+}+y_{-}}{2}$.
+  1154| 
+  1155| Unfortunately, $B = (xy)^{1/2}$ does not work. It is not concave enough near the diagonal $x
+  1156| = y$. Here is the function which satisfies (4.7), (4.8):
+  1157| $$
+  1158| B(x,y) = (xy)^{1/2} - \frac{1}{4} (xy)^{\alpha}. 
+  1159| $$
+-----
+  1393| and was written above. It is clearly a metric, and balls in this metric are just all
+  1394| dyadic intervals. Then kernel $k$ satisfies the regularity condition from [SW]. Using
+  1395| the main result of [SW] we could have given an alternative proof of  inequalities (5.2).
+  1396| Unfortunately it is not clear why the new metric space has certain regularity properties.
+  1397| For example, in [KV] one requires the property that all annuli be nonempty. This is false
+  1398| in our new metric space. However, it is not clear to us how essential are those
+  1399| regularity properties of the metric space for the application of the technique of [SW].
+  1400| 
+-----
+  1401| So we will give another proof.
+  1402| 
+-----
+  1449| \sqrt{\langle v\rangle_J \langle w\rangle_J},
+  1450| \end{equation}
+  1451| which is the conclusion of Lemma 3.3 for the case $\alpha = 1$, and so (5.7)
+  1452| follows from just (1.1). Unfortunately, (5.5), (5.6) themselves do not follow
+  1453| from (1.1).
+  1454| 
+  1455| On the other hand (5.7) is a particular case of our key estimate (5.1). In fact,
+  1456| (5.1) becomes (5.7) if $g = \chi_{J}v^{1/2}, f = \chi_{J}w^{1/2}$. The
+-----
+  1540| \subset J
+  1541| \end{equation}
+  1542| 
+  1543| Unfortunately, it is now not clear why (6.1) would hold with $\Psi_{J}$
+  1544| replacing $\Phi_{J}$. Conditioning as (6.1) makes unclear why $\{\Phi_{J}\}$ has
+  1545| even simple concavity property. In fact, by passing to $J_{-}, J_{+}$ from $J$ we did not
+  1546| deminished the set over which the supremum is taking. Unlike the case of $\Phi$ above we
+  1547| actually relaxed our requirements. Notice that inequality (6.2) for $J^{'}=J$ will not be
+-----
+  2000| In the case of equal measures Cotlar-Sadosky theorem is a direct analog of
+  2001| Helson-Szeg\"{o} characterization of $A_2$ weights.
+  2002| 
+  2003| On the other hand Cotlar-Sadosky theory leaves many questions. It does not provide any
+  2004| analog of the Hunt-Muckenhoupt-Wheeden characterization of $A_2$ weights. And it seems
+  2005| impossible to provide in their frame the treatment of general Calder\'{o}n-Zygmund
+  2006| operator between two weighted spaces.
+  2007| 
+-----
+  2008| 
+-----
+  2015| $$
+  2016| \sup_{z \in {\mathbb D}} v^{1 +\eta}(z) w^{1 +\eta}(z) < \infty \, .
+  2017| $$
+  2018| Sarason asked a question essentially equivalent to the question whether one can get rid of
+  2019| $\eta$. The counterexample of Nazarov [N] shows that
+  2020| $\eta$ cannot be made
+  2021| $0$. On the other hand, in [TVZ] it is shown that one can weaken the above assumption of
+  2022| Dechao Zheng if one uses certain Orlic norms instead of $L^{1 + \eta}$.
+-----
+  2023| 
+  2024| Here we add another  list of sufficient conditions to the existing collection of such
+  2025| conditions. We do not know whether our list represent necessary conditions. Most probably it
+  2026| does not. However, our conditions are completely different of those found before.
+  2027| We found them by the means of the same Bellman functions we have used above to solve the
+  2028| two weights problem for the Haar multiplies (which we consider as a ``discrete analog" of two
+  2029| weights problem for $H$).
+-----
+  2115| 
+  2116| \bigskip
+  2117| 
+  2118| We leave Theorem 8.3 to the reader. Now we prove Theorem 8.2.
+  2119| 
+  2120| {\bf Proof of Theorem 8.2}. Let $f,g$ be continuous real valued functions on $\mathbb{T}$.
+  2121| First of all we can assume $g(0)=0$. We also may assume that $w,v$ are continuous because the
+  2122| estimates we are going to get  are independent from these assumptions.

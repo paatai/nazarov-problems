@@ -1,0 +1,48 @@
+===== data/src/P121/exponentially-many-paths-finite5.tex (841 lines, 6 hits)
+-----
+    23| 
+    24| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% environments %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    25| \newtheorem{theorem}{Theorem}
+    26| \newtheorem{conj}{Conjecture}
+    27| 
+    28| \newtheorem{corollary}[theorem]{Corollary}
+    29| \newtheorem{lemma}[theorem]{Lemma}
+    30| \newtheorem{proposition}[theorem]{Proposition}
+-----
+    32| \newtheorem{example}[theorem]{Example}
+    33| \newtheorem{assumption}[theorem]{Assumption}
+    34| \newtheorem{remark}[theorem]{Remark}
+    35| \newtheorem{conjecture}[conj]{Conjecture}
+    36| \newtheorem{question}[conj]{Question}
+    37|   
+    38| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Equations et proof %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    39| \newcommand{\be}[1]{\begin{equation}\label{#1}}
+-----
+    40| \newcommand{\ee}{\end{equation}}
+-----
+   285| 
+   286| %\noindent Let us mention several possible extensions. First, the probability goes to 1 exponentially fast whenever $\Theta$ is bounded (which is the case in a number of applications). Second, the ingredients of the proof extend to other context. 
+   287| 
+   288| We use independence only in the first step. We did not attempt to prove this statement in a more general context, but it seems likely that such an extension exists. %The second step does not really rely on independence. In particular, the transformations performed with the help of Lemma~\ref{princip
+   289| 
+   290| It also seems very likely that the theorem can be generalized to the non-directed case. In this case, the maximization problem is done on self-avoiding paths of length $n$. The techniques applied here should extend, even though one should be careful to modify them accordingly, which would require a 
+   291| 
+   292| 
+-----
+   798| \begin{thebibliography}{GGM13}
+   799| 
+   800| \bibitem[CPV08]{ComPopVac08}
+   801| F.~Comets, S.~Popov, and M.~Vachkovskaia, \emph{The number of open paths in an
+   802|   oriented $\rho$-percolation model}, Journal of Statistical Physics
+   803|   \textbf{131} (2008), no.~2, 357--379.
+   804| 
+   805| \bibitem[FY12]{FukYos12}
+-----
+   808|   no.~2, 323--336.
+   809| 
+   810| \bibitem[GGM13]{GarGouMar13}
+   811| O.~Garet, J.-B. Gou{\'e}r{\'e}, and R.~Marchand, \emph{The number of open paths
+   812|   in oriented percolation}, arXiv preprint arXiv:1312.2571 (2013).
+   813| 
+   814| \bibitem[KS10]{KesSid10}
+   815| Harry Kesten and Vladas Sidoravicius, \emph{A problem in last-passage

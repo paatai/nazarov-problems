@@ -1,0 +1,21 @@
+===== data/src/P112/trace_reconstruction.tex (592 lines, 3 hits)
+-----
+   111| \newtheorem{claim}[theorem]{Claim}
+   112| \newtheorem{fact}[theorem]{Fact}
+   113| \newtheorem{corollary}[theorem]{Corollary}
+   114| \newtheorem{conjecture}[theorem]{Conjecture}
+   115| \newtheorem{question}[theorem]{Question}
+   116| \newtheorem{definition}[theorem]{Definition}
+   117| \newtheorem{assumption}[theorem]{Assumption}
+   118| \newtheorem{example}[theorem]{Example}
+-----
+   119| \newtheorem{exercise}{Exercise}[section]
+-----
+   171| Variants, such as including insertions and substitutions, are discussed in Section 5.
+   172| 
+   173| Given $T$ i.i.d.\ samples (known as {\em traces\/})  $\wt{X}^{1}, \dots, \wt{X}^{T}$, all  obtained from passing the same unknown string $x$  through the deletion channel, a trace reconstruction algorithm outputs an estimate
+   174| $\wh{X}$ which is a function of $  \wt{X}^{1}, \dots, \wt{X}^{T}$.   The main question is: Given $\delta>0$, how many samples are needed so that there is a choice of   $\wh{X}$ that satisfies  $\P_x[\wh{X} =x] \ge 1- \delta$ for every $x \in \{0,1\}^n$ ? \newline
+   175| (Here $\P_x$ is the law of $\wt{X}_{1}, \dots, \wt{X}_{T}$ when the original string was $x$.)
+   176| Prior to this work, the best available upper bound, due to \cite{HMPW08}, was $T=\exp(\wt{O}(n^{1/2}))$. Our main result, proved in Section 2, yields the following improvement.
+   177| 
+   178| \begin{theorem}\label{thm:main}

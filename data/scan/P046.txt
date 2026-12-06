@@ -1,0 +1,72 @@
+===== data/src/P046/main.tex (2468 lines, 10 hits)
+-----
+   262| \eqref{bur1} which is real analytic in $x$ for any $t>0.$
+   263| \end{theorem}
+   264| 
+   265| The corresponding question for the quasi-geostrophic equation has
+   266| been a focus of significant effort (see e.g. \cite{CMT,CCW,CC})
+   267| and has been recently resolved independently and by different
+   268| means in \cite{KNV} and \cite{CafVas}. The proof in \cite{KNV} is
+   269| similar to the argument presented here.
+-----
+   290| setting, and for a class of initial data satisfying certain
+   291| convexity assumption.
+   292| 
+   293| The blow up or global regularity for $\alpha <1/2$ remains open
+   294| for the surface quasi-geostrophic equation. The problem is that
+   295| the conservative surface quasi-geostrophic dynamics is not well
+   296| understood, in contrast to the non-viscous Burgers equation where
+   297| finite time shock formation is both well-known and simple.
+-----
+   298| Existence of blow up in the non-viscous quasi-geostrophic equation
+   299| remains a challenging open question (see e.g. \cite{Cord1}).
+   300| Still, some elements of the blow up construction we present here
+   301| may turn out to be useful in future attempts to attack the
+   302| question of blow up or regularity for the dissipative surface
+   303| quasi-geostrophic equation.
+-----
+   304| 
+   305| In Section~\ref{rough}, we prove existence of solutions with rough
+   306| initial data, $u_0 \in L^p,$ $1<p<\infty,$ when $\alpha=1/2$ (the
+-----
+   307| case $\alpha >1/2$ is similar). These solutions become smooth
+   308| immediately for $t>0,$ however the behavior near zero may be quite
+   309| singular. The uniqueness for such solutions is not known and
+   310| remains an interesting open problem.
+   311| 
+   312| The results of Theorems~\ref{subcritical}, \ref{thm1}, \ref{thm2},
+   313| \ref{thm3} remain valid for the case $s=3/2-2\alpha$, with slight
+   314| modifications. However, more subtle estimates are needed. This
+-----
+  1223| does not happen. In particular, this implies that there exists $N$
+  1224| such that $\|u(x,t)\|_{C^3} \leq N$ for $0 \leq t \leq T.$ This
+  1225| will lead to a contradiction. The overall plan of the proof is to
+  1226| reduce the blow up question for front-like data to the study of a
+  1227| system of differential equations on the properly measured
+  1228| steepness and size of the solution. To control the solution, the
+  1229| first tool we need is a time splitting approximation. Namely,
+  1230| consider a time step $h,$ and let $w(x,t)$ solve
+-----
+  1862| \end{equation}
+  1863| The same bound holds for any point $x_0$ where $M_N$ is attained
+  1864| and by continuity in some neighborhoods of such points. So, we
+  1865| have \eqref{infin1} in some open set $U_N$. Due to smoothness of
+  1866| the approximating solution, away from $U_N$ we have
+  1867| $$
+  1868| \max\limits_{x\not\in U_N}|u^N(x,\tau)|< M_N(\tau)
+  1869| $$
+-----
+  2058| 
+  2059| \noindent {\it Remark} 1. If $u_0\in H^s$ for some $s>1/2$ then
+  2060| $u$ converges to $u_0$ in the $H^s$ norm as well. However, the
+  2061| question whether we have convergence in $H^r$ norm if $u_0\in
+  2062| H^r$, $0<r<1/2$, is still open. For the case $r=1/2$ the answer is
+  2063| positive (see Section 6).
+  2064| 
+  2065| \noindent \it Remark \rm 2. Another interesting open question is
+-----
+  2066| the uniqueness of the solution from Theorem~\ref{thmrough}. Due to
+-----
+  2067| the highly singular nature of estimates as $t$ approaches zero,
+  2068| the usual uniqueness argument based on some sort of Gronwall
+  2069| inequality does not seem to go through.

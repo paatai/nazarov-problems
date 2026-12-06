@@ -1,0 +1,424 @@
+===== data/src/P100/main.tex (4029 lines, 54 hits)
+-----
+    32| 
+    33| \newtheorem{theorem}{Theorem}
+    34| \newtheorem{lemma}{Lemma}
+    35| \newtheorem{question}{Question}
+    36| \newtheorem{proposition}[equation]{Proposition}
+    37| \newtheorem{corollary}[equation]{Corollary}
+    38| \newtheorem{conjecture}[equation]{Conjecture}
+    39| \newtheorem{definition}{Definition}
+-----
+    40| \newtheorem{problem}[equation]{Problem}
+    41| \newtheorem{note}[equation]{Note}
+    42| \newtheorem{sublemma}{Sub-Lemma}
+-----
+   169| 
+   170| The result we present has two main versions. The first one treats zero sets of smooth
+   171| Gaussian functions on the Euclidean space $\bR^m$ with translation-invariant distributions.
+   172| The second version deals with parametric ensembles of smooth Gaussian functions in open
+   173| domains in $\bR^m$. We also show how to translate the second version
+   174| to parametric ensembles of smooth Gaussian functions on smooth manifolds without boundary.
+   175| 
+   176| In Appendix~\ref{App-A}, all parts of the theory of smooth Gaussian functions needed for understanding
+-----
+   200| of some finite symmetric positive Borel measure $\rho$ on $\bR^m$, which is called
+   201| {\em the spectral measure} of $F$.
+   202| 
+   203| We denote by $Z(F)=F^{-1}\{0\}$ the (random) zero set of $F$. Let $S$ be any bounded open convex set in $\bR^m$
+   204| containing the origin. By $S(R)$ we denote the set $\{x\in\bR^m\colon x/R\in S\}$.
+   205| By $N\ci S(R; F)$ we denote the number of the connected components of $Z(F)$ that are contained
+   206| in $S(R)$. When $S$ is the unit ball $B=\{x\colon |x|< 1\}$, we will write
+   207| $N(R; F)$ instead of $N\ci B(R; F)$.
+-----
+   230| 
+   231| \smallskip\par\noindent $(\rho3)$ $\rho$ is not supported on a linear hyperplane.
+   232| 
+   233| \smallskip\par\noindent Then there exists a constant $\nu \ge 0$ such that for every bounded open convex set $S\subset\bR^m$
+   234| containing the origin,
+   235| \begin{equation}
+   236| \label{eq:a.s.}
+   237| \lim_{R\to\infty} \frac{N\ci S(R; F)}{\vol S(R)} = \nu  \ {\rm almost\ surely\qquad and} \qquad \lim_{R\to\infty} \cE \Bigl| \frac{N\ci S (R; F)}{\vol S(R)} - \nu \Bigr| = 0\,.
+-----
+   274| 
+   275| 
+   276| \subsubsection{What can be said about the constant $\nu$?}\label{subsubsect:nu}
+   277| Unfortunately, the proof of Theorem~\ref{thm:Euclid-version} does not provide
+   278| much information about the value of the constant $\nu $.
+   279| There is a huge discrepancy between the lower
+   280| bounds that can be extracted from the ``barrier construction'' introduced in~\cite{NS}
+   281| and the upper bounds obtained by computing the mean number of
+-----
+   285| It is worth noting that the limiting constant $\bar\nu$ equals the expectation
+   286| $ \cE \bigl\{ {\rm vol}(G_0)^{-1}  \bigr\}  $, where $G_0$ is the connected component
+   287| of $\bR^m\setminus Z(F)$ containing the origin (or any other given point in $\bR^m$).
+   288| The random variable $ {\rm vol}(G_0) $ is, perhaps, even more mysterious than
+   289| $N(R; F)$. Our theorem shows that $\cP \bigl\{ {\rm vol}(G_0) < +\infty \bigr\} > 0 $,
+   290| but we still do not even know how to prove that this probability is $1$, not mentioning
+   291| any efficient tail estimate for its distribution.
+   292| 
+-----
+   318| 
+   319| \begin{definition}[\pge]\label{def:parametric}
+   320| {\rm
+   321| A \pge\ $(f\ci L)$ on an open set $U\subset\bR^m$ (or on an $m$-dimensional manifold $X$ without
+   322| boundary) is any family $(f\ci L)$ of \cgf s on $U$ (on $X$ respectively)
+   323| indexed by some countable set of numbers $L\ge 1$ accumulating only at $+\infty$.
+   324| }
+   325| \end{definition}
+-----
+   388| 
+   389| \subsubsection{Scaling and translation-invariant local limits}\label{subsubsect:tr-inv-local-limits}
+   390| 
+   391| Let $U$ be an open set in $\bR^m$ and let $(f\ci L)$ be a \pge\ on $U$.
+   392| Let $K\ci L$ be the covariance kernel of $f\ci L$.
+   393| 
+   394| We define the scaled covariance kernel $K_{x, L}$ at a point $x\in U$ by
+   395| \[
+-----
+   404| $U_{x,L}=\{u\in\bR^m\colon x+\frac uL\in U\}$ exhaust $\bR^m$.
+   405| 
+   406| \begin{definition}[translation-invariant limit]\label{def:loc_tr-inv}
+   407| {\rm Let $(f\ci L)$ be a \pge\ on an open set $U\subset\bR^m$ and let
+   408| $K\ci L$ be the covariance kernel of $f\ci L$. Let $x\in U$. We say that
+   409| the scaled covariance kernels $K_{x,L}$ have a
+   410| {\em translation-invariant
+   411| limit} if
+-----
+   437| 
+   438| It is natural to believe that if a \pge\ $(f\ci L)$ on $U$ has a translation invariant limit
+   439| at every point $x\in U$, then for large $L$, we can count the nodal components of $f\ci L$ in some
+   440| open set $V\subset U$ by partitioning $V$ into nice sets $V_j$ of size larger than $1/L$, choosing some
+   441| points $x_j\in V_j$, approximating
+   442| the number of nodal components of $f\ci L$ in each set $V_j$ by the number of nodal components of
+   443| $F_{x_j}$ in $(V_j)_{x_j,L}=\bigl\{v\in\bR^m\colon x_j + L^{-1}v\in V_j  \bigr\}$, and adding all these counts up. If we are lucky enough, the nodal components
+   444| of $F_x$ may have asymptotic intensity $\bar\nu(x)=\nu(F_x)$ and then the total count we get will be
+-----
+   531| 
+   532| \begin{definition}[local uniform non-degeneracy of $(f\ci L)$]\label{def:non-degen}
+   533| {\rm
+   534| We say that a \pge\ $(f\ci L)$ on some open set $U\subset\bR^m$ is locally
+   535| uniformly non-degenerate  if the corresponding kernels $K_L(x,y)$
+   536| are at least in $C^{1, 1}(U\times U)$ and
+   537| for every compact set $Q\subset U$,
+   538| $$
+-----
+   573| 
+   574| \begin{definition}[locally uniform controllability]\label{def:control}
+   575| {\rm
+   576| The \pge\ $(f\ci L)$ on an open set $U\subset\bR^m$ is {\em locally uniformly controllable}
+   577| if it is locally
+   578| uniformly non-degenerate and the corresponding covariance kernels $K_L$ satisfy
+   579| \[
+   580| \varlimsup_{L\to\infty} \| K_L \|_{L, Q, 2} < \infty
+-----
+   595| 
+   596| \begin{definition}[\tame\ ensembles]\label{def:tame}
+   597| {\rm
+   598| The \pge\ $(f\ci L)$ on an open set $U\subset\bR^m$ is {\em tame}
+   599| if
+   600| 
+   601| \medskip\noindent
+   602| (i) it is locally uniformly controllable,
+-----
+   621| \subsection{The main result}\label{subsect:main_result}
+   622| 
+   623| Before we state our second main theorem, we will introduce one more object.
+   624| Let $U$ be an open set in $\bR^m$ and let $f$ be a \cgf\ on $U$.
+   625| We say that a (depending on the implicit probability variable $\omega$) Borel measure $n$ on $U$
+   626| is {\em a \cccm} of $f$ if $\spt(n)\subset Z(f)$ and the $n$-mass
+   627| of each connected component of $Z(f)$ equals $1$.
+   628| Note that
+-----
+   632| ``the upper expectation'' $\cE^*$ instead of the usual one $\cE$.
+   633| 
+   634| \begin{theorem}\label{thm:main_thm}
+   635| Suppose that $(f\ci L)$ is a \tame\ \pge\ on an open set $U\subset \bR^m$.
+   636| Then
+   637| 
+   638| \smallskip\par\noindent {\rm (i)}
+   639| the function $x\mapsto \bar\nu(x)$ is measurable and locally bounded in $U$;
+-----
+   664| Theorem~\ref{thm:main_thm} can be transferred to \pge s on smooth manifolds without
+   665| boundary. Everywhere in this section $X$ is an $m$-dimensional $C^2$-manifold without boundary
+   666| (not necessarily compact) that can be covered by countably many charts, all charts being
+   667| assumed open and $C^2$-smooth, and $(f\ci L)$ is a \pge\ on $X$.
+   668| We start with two definitions.
+   669| \begin{definition}[\tame\ ensembles on manifolds]\label{def:tame_on_mflds}
+   670| {\rm
+   671| We say that a \pge\ $(f\ci L)$ on $X$ is {\em \tame} if, for every chart $\pi\colon U\to X$,
+-----
+   811| total number of nodal components of $f\ci L$ on $X$ as $L\to\infty$. Of course, this asymptotic law
+   812| is really useful only when $n_\infty(X)>0$. Finding an asymptotic formula (or even a decent
+   813| estimate) for the variance of the total number of nodal components in such regimes remains
+   814| an open problem.
+   815| 
+   816| \subsubsection{}
+   817| The proof of Theorem~\ref{thm:main_thm}  also shows that the value $\bar\nu (x)$
+   818| can be recovered as a double-scaling limit. In
+-----
+   825| %\end{equation}
+   826| \]
+   827| where $ N\bigl( x, \tfrac{R}{L}; f\ci L \bigr) = N(R, f_{x, L})$ is the number of the connected components of
+   828| the zero set $Z(f\ci L)$ contained in the open ball centered at $x$ of radius $R/L$.
+   829| 
+   830| \subsubsection{}
+   831| A few words should be said about the measurability issues. While we prove every measurability result
+   832| that is necessary for the completeness of the formal exposition, when possible, we circumvent
+-----
+   857| The observed value of the constant $\nu$ was very close to but still noticeably less than the
+   858| Bogomolny and Schmit prediction. It would be very interesting to reveal a hidden ``universality law'' that
+   859| provides the rigorous foundation for the work done by Bogomolny and Schmit.
+   860| Note also that it is not clear whether or to what degree their approach can be extended to make reasonably accurate
+   861| predictions about the behavior of nodal components of translation-invariant Gaussian functions corresponding
+   862| to other spectral measures in $\bR^2$ or in dimensions $m>2$.
+   863| 
+   864| \subsubsection{}
+-----
+   873| The exponential concentration of $N(f\ci L)/L^2$ is interesting since this model
+   874| has slowly decaying correlations.
+   875| 
+   876| We were unable to prove the exponential
+   877| concentration for other ensembles considered here. The difficulty is caused by the
+   878| small components, which do not exist when $f\ci L$ is an eigenfunction of the Laplacian. Even in the
+   879| univariate case, the question about the exponential concentration in
+   880| Theorem~\ref{thm:Euclid-version} remains open; cf. Tsirelson's lecture
+-----
+   881| notes~\cite{Tsirelson}.
+   882| 
+   883| Some lower bounds for
+-----
+   884| the number of connected components of the zero set and for other similar quantities were obtained in different settings
+-----
+  1029| 
+  1030| \section{Notation}\label{sect:Notation}
+  1031| 
+  1032| We denote by $B(x, r)$ the open ball of radius
+  1033| $r$ centered at $x$, $\bar B(x, r)$ denotes the corresponding closed ball.
+  1034| $B(r)$ always denotes the open ball of radius $r$ centered at the origin.
+  1035| 
+  1036| For a closed set $\Gamma\subset \bR^m$, we denote by $N(x, r; \Gamma)$
+-----
+  1037| the number of the connected components of $\Gamma$ that are contained
+  1038| in the open ball $B(x, r)$, and by $N^*(x, r; \Gamma)$ the number of
+-----
+  1039| the connected components of $\Gamma $ that intersect the closed ball $\bar B(x, r)$.
+  1040| If $\Gamma=Z(f)$ is the zero set of a continuous function $f$, we will abuse
+  1041| the notation slightly and write $N(x, r; f)$ instead of $N(x, r; Z(f))$.
+  1042| For a bounded open convex set $S$ and $R>0$, we denote by $N_S(R; \Gamma)$ the number of
+-----
+  1043| connected components of $\Gamma$ that are contained in $S(R)=\{u\colon R^{-1}u\in S\}$.
+  1044| 
+  1045| \smallskip Throughout the paper, we denote by $c$ and $C$ various positive constants, which may
+  1046| depend on the dimension $m$ and on the parameters of the Gaussian process or
+-----
+  1053| 
+  1054| 
+  1055| \medskip
+  1056| Quite frequently, we will use the smoothness class $C^{2-}(U)$ ($U\subset\bR^m$ is an open set), which
+  1057| we define as
+  1058| \[
+  1059| C^{2-}(U) = \bigcap_{0<\beta<1}\, C^{1+\beta}(U)\,.
+  1060| \]
+-----
+  1072| 
+  1073| The first result is taken from~\cite[Claim~5.1]{NS} where it appears in a slightly different form.
+  1074| \begin{lemma}\label{lemma:integr-geom}
+  1075| Suppose $ \Gamma\subset\bR^m $ is a closed set and $S \supset B(1)$ is a bounded open convex set.
+  1076| Then, for $0<r<R$,
+  1077| \[
+  1078| \int_{S(R-r)} \frac{N(u, r; \Gamma)}{\vol B(r)}\, {\rm d} \vol (u) \le N_S(R; \Gamma)
+  1079| \le \int_{S(R+r)} \frac{N^*(u, r; \Gamma)}{\vol B(r)}\, {\rm d}\vol (u)\,.
+-----
+  1094| G_*(\gamma) = \bigcap_{y\in\gamma} B(y, r), \quad G^*(\gamma) = \bigcup_{y\in\gamma} \bar B(y,
+  1095| r)\,.
+  1096| \]
+  1097| Note that since $\gamma$ is closed, $G_*(\gamma)$ is open and $G^*(\gamma)$ is closed.
+  1098| Also, for any $y\in\gamma$, $ G_*(\gamma) \subset B(y, r) \subset G^*(\gamma) $.
+  1099| Hence,
+  1100| \begin{align*}
+  1101| \int_{S(R-r)} N(u, r; \Gamma)\, \rd\vol (u)
+-----
+  1127| from~\cite[Claim~4.2]{NS} where it was proven in the two-dimensional case. The proof of the general
+  1128| case needs no changes.
+  1129| 
+  1130| Denote by $V_{+t}$ the open $t$-neighbourhood of a set $V\subset\bR^m$.
+  1131| \begin{lemma}\label{lemma:Claim4.2}
+  1132| Fix $\alpha, \beta >0$. Let $F$ be a $C^1$-smooth
+  1133| function on an open ball $B\subset \bR^m$ such that at every point $u\in B$, either
+  1134| $|F(u)|>\alpha$, or $|\nabla F(u)|>\beta$. Then each component $\gamma$ of the zero set $Z(F)$ with
+-----
+  1135| ${\rm dist}(\gamma, \partial B) > \alpha/\beta$ is contained in an open ``annulus''
+  1136| $A_\gamma\subset \gamma_{+\alpha/\beta}$ bounded by two smooth connected hypersufaces such that
+  1137| $ F=+\alpha$ on one boundary component of $A_\gamma$, and $F=-\alpha$ on the other one. Furthermore,
+-----
+  1138| the ``annuli'' $A_\gamma$ are pairwise disjoint.
+  1139| \end{lemma}
+-----
+  1154| well-known fact:
+  1155| 
+  1156| \begin{lemma}\label{lemma:indep}
+  1157| Suppose $U\subset\bR^n$ is an open set and
+  1158| $g\colon U\to \bR$ is a Gaussian $C^1$-function on $U$ that has constant
+  1159| variance. Then $g(u)$ and its gradient $\nabla g(u)$ are independent
+  1160| for every $u\in U$.
+  1161| \end{lemma}
+-----
+  1201| 
+  1202| \medskip
+  1203| Everywhere in this part, $B_R\subset \bR^m$ is a fixed ball of large radius $R>1$, $S=\partial B_R$,
+  1204| $U$ is an open neighbourhood of $B_{R+1}$,
+  1205| and $f$ is a continuous Gaussian function on $U$
+  1206| with the covariance kernel $K$. As usual, we will assume that
+  1207| the function $f$ is normalized, that is, $\cE |f(x)|^2 = K(x, x) =1 $, $x\in U$.
+  1208| We will impose certain bounds on the smoothness and non-degeneracy. These bounds are normalized versions
+-----
+  1612| measure-preserving transformations $\tau_v$, $v\in\bR^m$. Suppose that $\Phi\in
+  1613| L^1(\cP)$, and that the function $(v, \omega)\mapsto \Phi\circ\tau_v$
+  1614| is measurable with respect to the product $\sigma$-algebra $\mathfrak B(\bR^m) \times\mathfrak S$,
+  1615| where $\mathfrak B(\bR^m)$ is the Borel $\sigma$-algebra generated by open sets in $\bR^m$.
+  1616| Suppose that $S\subset\bR^m$ is a
+  1617| bounded open convex set containing the origin.
+  1618| Then the limit
+  1619| \[
+-----
+  1620| \lim_{R\to\infty} \frac1{\vol S(R)}\, \int_{S(R)} \Phi (\tau_v \omega) \, \rd\vol(v)
+  1621| = \bar\Phi (\omega)
+-----
+  1625| $\bar\Phi\circ\tau_v = \bar\Phi${\rm )}, and does not depend on the choice of the convex set $S$.}
+  1626| 
+  1627| \medskip This is a special case of a theorem proven in Becker~\cite[Theorems~2 and 3]{Becker}.
+  1628| Note that Becker's formulation of this theorem deals with rather general increasing families $( U_R )$ of open
+  1629| sets in $\bR^m$ satisfying two conditions:
+  1630| 
+  1631| \smallskip\noindent (A) {\em the Hardy-Littlewood maximal operator associated with
+  1632| the family $ ( U_R )$ is of weak type $(1,1)$},
+-----
+  1694| of Theorem~\ref{thm:Euclid-version}. By the moment assumption $(\rho1)$, with probability
+  1695| $1$ it is $C^{2-}$-smooth. Hence, it generates a Gaussian measure $\gamma_F$ on
+  1696| $(C^1(\bR^m), \mathfrak B(C^1(\bR^m)))$ where $\mathfrak B(C^1(\bR^m))$ is the Borel $\sigma$-algebra
+  1697| generated by open sets in $C^1(\bR^m)$. In what follows, it will be convenient to pass
+  1698| from $C^1(\bR^m)$ to its subset
+  1699| \[
+  1700| C^1_*(\bR^m) = \bigl\{ G\in C^1(\bR^m)\colon |G| + |\nabla G| \ne 0 \bigr\},
+  1701| \]
+-----
+  2037| 
+  2038| \section{Proof of Theorem~\ref{thm:main_thm}}\label{Sect:Proof_Thm2}
+  2039| 
+  2040| It remains to tie the ends together. Let $(f_L)$ be a \tame\ \pge\, on an open set $U\subset\bR^m$.
+  2041| This implies that,
+  2042| \begin{itemize}\item
+  2043| {\em for every compact set $Q\subset U$,
+  2044| there exist constants $M<\infty$ and $\kappa>0$  such that the covariance kernels of
+-----
+  2167| \]
+  2168| where, as above, $\nu_{R, L}(x, \omega) = ( \vol B(R) )^{-1} N(R; f_{x, L})$.
+  2169| 
+  2170| In order to estimate the RHS of~\eqref{eq:sandwich1}, we cover $Q_2$ by $\simeq \vol (Q_2) \bigl( \frac{L}{D} \bigr)^m $ open balls of
+  2171| diameter $D/L$. Denote by $\bigl\{ S_j \bigr\} $ the collection of boundary spheres of these balls.
+  2172| Due to the second statement in Lemma~\ref{lemma:Bulinskaya}, with probability $1$ there is no point $x$
+  2173| such that, for some $j$, $x\in S_j \cap Z(f_L)$ and $\nabla_{S_j} f_L (x) = 0$. Under this non-degeneracy condition,
+  2174| the number of connected components of $Z(f_L)$ that intersect the sphere $ S_j $ is bounded by the number $ \mathfrak N(S_j; f\ci L) $
+-----
+  2266| 
+  2267| \subsection{Smooth Gaussian functions and their covariance kernels under $C^2$-changes of variable}\label{subsect:invariance-diff}
+  2268| 
+  2269| Suppose that $U$, $V$ are open  subsets of $\bR^m$ and $\psi\colon V\to U$ is a $C^2$-diffeomorphism.
+  2270| Suppose that $f\colon U\to \bR$ is a continuous Gaussian function on $U$ with a $C^{2,2}$ covariance kernel
+  2271| $K(x, y)$. Then $f\circ\psi$ is a continuous Gaussian function on $V$ with the reproducing kernel
+  2272| $\widetilde{K}(x, y)=K(\psi(x), \psi(y))$. Note that for every pair of the multi-indices $\alpha, \beta$,
+  2273| the mixed partial derivative $\partial_x^\alpha\, \partial_y^\beta\,\widetilde{K}(x, y)$ is a linear
+-----
+  2344| $ f_L \circ \pi_\alpha$ is tame on $U_\alpha$  for some atlas $\bA=(U_\alpha, \pi_\alpha)$
+  2345| to be sure that
+  2346| $f_L\circ\pi$ is tame on $U$ for any chart $\pi\colon U\to X$. Indeed, take any compact
+  2347| $Q\subset \pi (U)$ and cover it by a finite union of open charts $ \bigcup_j \pi_{\alpha_j} (U_{\alpha_j})$.
+  2348| Then we can choose compact sets $Q_j \subset Q \cap \pi_{\alpha_j} (U_{\alpha_j}) $ so that
+  2349| $\bigcup_j Q_j = Q$. However, on each $Q_j$ the computations of all relevant quantities
+  2350| in the charts $(U, \pi)$ and  $(U_{\alpha_j}, \pi_{\alpha_j})$ give essentially the same results
+  2351| (up to bounded factors) because all partial derivatives of order $1$ and $2$ of the
+-----
+  2419| 
+  2420| In this appendix, we collect well-known facts about smooth Gaussian
+  2421| functions, which have been used throughout this paper.
+  2422| Our smooth Gaussian functions will be defined on open subsets of $\bR^m$.
+  2423| For a topological space $X$, by $\BB(X)$ we denote the Borel $\sigma$-algebra
+  2424| generated by all open subsets of $X$.
+  2425| As everywhere else in the paper, all Hilbert spaces are real and separable
+  2426| and all Gaussian random variables have zero mean.
+-----
+  2427| 
+  2428| \subsection{The space $C^k(V)$}\label{A_subsect_C^k}
+-----
+  2429| 
+  2430| Let $V\subset\bR^m$ be an open set.
+  2431| For $k\in\mathbb Z_+$, we denote by $C^k(V)$ the space of $C^k$-smooth functions on $V$.
+  2432| The topology in $C^k(V)$ is generated by the seminorms\footnote{
+  2433| The reader should be aware that the same notation was used in the main text for the seminorm
+  2434| in $C^{k, k}(V\times V)$. This should not lead to a confusion because the functions measured
+-----
+  2441| compact subsets of $V$ such that every compact set  $K\subset V$ is contained in each $Q_n$ with $n\ge n_0(K)$,
+  2442| then the {\em countable}
+  2443| family of the seminorms $\| g \|_{Q_n, k} $, $n=1, 2, $ \ldots \,, gives the same topology,
+  2444| so $C^k(V)$ is metrizable. Since it is separable as well, every open set in $C^k(V)$
+  2445| can be written as a countable union of ``standard neighbourhoods''
+  2446| \[
+  2447| \bB (Q, g_0, \e) = \bigl\{ g\in C^k(V)\colon \| g-g_0 \|_{Q, k} < \e \bigr\}.
+  2448| \]
+-----
+  2497| C^k(V) = \bigcap_{q\ge 1}\, \bigcap_{n \ge 1}\, \bigcup_{j>j(n)}\, \bigcap_{s', s'' > j}
+  2498| \bigl\{ g\in C(V)\colon \| g*\phi_{s'} - g* \phi_{s''} \|_{j,\, Q_n} < \tfrac1{q} \bigr\}.
+  2499| \]
+  2500| Clearly, the RHS is Borel in $C(V)$ (since each ``basic set'' on the RHS is open in $C(V)$).
+  2501| \mbox{}\hfill $\Box$
+  2502| 
+  2503| \subsection{The definition and basic properties of $C^k$-smooth Gaussian
+  2504| functions}\label{A_subsect_basic_defs}
+-----
+  2897| $\{x\colon \langle z, x \rangle \in [a, b) \}$, $z\in Z$, $a, b \in\bR$. Indeed,
+  2898| for every $x_0\in\mathfrak X$, the mapping
+  2899| $x\mapsto \| x-x_0 \| = \sup_Z \| \langle z, x \rangle - \langle z, x_0 \rangle \|$
+  2900| is $\BB'(\mathfrak X)$-measurable. Thus, every open ball in $\mathfrak X$ is
+  2901| $\BB'(\mathfrak X)$-measurable. Since $\mathfrak X$ is separable, every open
+  2902| set in $\mathfrak X$ is $\BB'(\mathfrak X)$-measurable, so
+  2903| $\BB (\mathfrak X)\subset \BB'(\mathfrak X)$. The inverse inclusion is obvious.
+  2904| 
+-----
+  2905| Next, we show that $S_n$ and $S-S_n$ are independent for every $n$. We need to check that
+-----
+  2989| Suppose that $f$ is a continuous Gaussian function on $V$ with the covariance
+  2990| kernel $K$. As before, we denote by $\gamma_f$ the corresponding Gaussian
+  2991| measure on $C(V)$.  The (closed) set $S(f)$ of functions $g\in C(V)$ for which
+  2992| $\cP \{ f\in U \} = \gamma_f(U) >0 $ for every open neighbourhood $U$ of $g$ in $C(V)$
+  2993| is called the {\em topological support of the measure} $\gamma_f$.
+  2994| 
+  2995| The following lemma gives a simple and useful description of the topological support of $\gamma_f$:
+  2996| \begin{lemma}\label{lemma:A_top_suppport} $S(f) = \operatorname{Clos}_{C(V)} \cH(K)$.
+-----
+  3146| 
+  3147| 
+  3148| Here, we formulate a version of the classical Kolmogorov's theorem for $C^{k, k}$ kernels.
+  3149| Let $k\in\bN$ and let, as before, $V\subset\bR^m$ be an open set.
+  3150| 
+  3151| \begin{definition}\label{def:A_C^k}
+  3152| {\rm We say that a symmetric function $K\colon V\times V \to \bR$
+  3153| belongs to $C^{k, k}(V \times V)$ if all partial derivatives of $K$ including
+-----
+  3192| \medskip
+  3193| It is also worth noting that
+  3194| in the assumptions of Kolmogorov's theorem we use that $N_{V, k} (K) < \infty $ instead of the more natural for a function
+  3195| defined on an open set assumption that $N_{Q, k} (K) < \infty $ for every compact set $Q\subset V$. This allows us to
+  3196| reduce the number of nested compact sets we need to choose before doing any estimate. Of course, this replacement it is harmless.
+  3197| 
+  3198| 
+  3199| \subsection{Proof of Kolmogorov's theorem}\label{A_subsect_proof_Kolmogorov}
+-----
+  3880| 
+  3881| \bibitem{BK}
+  3882| {\sc D Beliaev, Z Kereta},
+  3883| {\em On Bogomolny-Schmit conjecture}.
+  3884| J. Phys A: Math Theor {\bf 46} (2013), 45503.
+  3885| {\tt arXiv:1310.2747}
+  3886| 
+  3887| \bibitem{Bochner} {\sc S. Bochner},

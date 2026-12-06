@@ -1,0 +1,348 @@
+[
+ {
+  "title": "Coarse equidistribution of the argument of entire functions of finite order",
+  "year": 2004,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "math/0410341",
+  "doi": "",
+  "zbl": "1076.30031",
+  "venue": "Mat. Fiz. Anal. Geom. 11 (2004), 492--506.",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Matematicheskaya Fizika, Analiz, Geometriya 11, no. 4, 492-506 (2004)"
+  ],
+  "id": "P031"
+ },
+ {
+  "title": "Sign and area in nodal geometry of Laplace eigenfunctions",
+  "year": 2004,
+  "authors": [
+   "Fedor Nazarov",
+   "Leonid Polterovich",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "math/0402412",
+  "doi": "10.1353/ajm.2005.0030",
+  "zbl": "1079.58026",
+  "venue": "American Journal Math. 127 (2005), 879-910",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "American Journal of Mathematics 127, no. 4, 879-910 (2005)"
+  ],
+  "id": "P034"
+ },
+ {
+  "title": "Transportation to random zeroes by the gradient flow",
+  "year": 2005,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin",
+   "Alexander Volberg"
+  ],
+  "arxiv": "math/0510654",
+  "doi": "10.1007/s00039-007-0613-z",
+  "zbl": "1153.60027",
+  "venue": "Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Geometric and Functional Analysis. GAFA 17, no. 3, 887-935 (2007)"
+  ],
+  "id": "P037"
+ },
+ {
+  "title": "On the Number of Nodal Domains of Random Spherical Harmonics",
+  "year": 2007,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "0706.2409",
+  "doi": "10.1353/ajm.0.0070",
+  "zbl": "1186.60022",
+  "venue": "Amer. J. Math. 131 (2009), no. 5, 1337-1357",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "American Journal of Mathematics 131, no. 5, 1337-1357 (2009)"
+  ],
+  "id": "P040"
+ },
+ {
+  "title": "The Jancovici - Lebowitz - Manificat law for large fluctuations of random complex zeroes",
+  "year": 2007,
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "arxiv": "0707.3863",
+  "doi": "10.1007/s00220-008-0646-7",
+  "zbl": "1221.30008",
+  "venue": "Comm. Math. Phys. 284 (2008), no. 3, 833-865",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Communications in Mathematical Physics 284, no. 3, 833-865 (2008)"
+  ],
+  "id": "P042"
+ },
+ {
+  "title": "Correlation functions for random complex zeroes: strong clustering and local universality",
+  "year": 2010,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "1005.4113",
+  "doi": "10.1007/s00220-011-1397-4",
+  "zbl": "1238.60059",
+  "venue": "Comm. Math. Phys. 310 (2012), no. 1, 75-98",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Communications in Mathematical Physics 310, no. 1, 75-98 (2012)"
+  ],
+  "id": "P063"
+ },
+ {
+  "title": "Fluctuations in random complex zeroes: Asymptotic normality revisited",
+  "year": 2010,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "1003.4251",
+  "doi": "10.1093/imrn/rnr007",
+  "zbl": "1242.60051",
+  "venue": "Int. Math. Res. Not. IMRN 2011, no. 24, 5720-5759",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2011, no. 24, 5720-5759 (2011)"
+  ],
+  "id": "P064"
+ },
+ {
+  "title": "Random Complex Zeroes and Random Nodal Lines",
+  "year": 2010,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "1003.4237",
+  "doi": "10.1142/9789814324359_0106",
+  "zbl": "1296.30005",
+  "venue": "Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Bhatia, Rajendra (ed.) et al., Proceedings of the international congress of mathematicians (ICM 2010), Hyderabad, India, August 19--27, 2010. Vol. III"
+  ],
+  "id": "P067"
+ },
+ {
+  "title": "What is \\dots a Gaussian entire function?",
+  "year": 2010,
+  "authors": [
+   "Nazarov, Fedor",
+   "Sodin, Mikhail"
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "1198.30004",
+  "venue": "Notices of the American Mathematical Society 57, no. 3, 375-377 (2010)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Notices of the American Mathematical Society 57, no. 3, 375-377 (2010)"
+  ],
+  "id": "P070"
+ },
+ {
+  "title": "Log-integrability of Rademacher Fourier series, with applications to random analytic functions",
+  "year": 2013,
+  "authors": [
+   "Fedor Nazarov",
+   "Alon Nishry",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "1301.0529",
+  "doi": "10.1090/S1061-0022-2014-01300-3",
+  "zbl": "1304.42014",
+  "venue": "Algebra i Analiz 25 (2013), no. 3, 147--184",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 25, no. 3, 467-494 (2014)"
+  ],
+  "id": "P090"
+ },
+ {
+  "title": "Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions",
+  "year": 2015,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "1507.02017",
+  "doi": "10.15407/mag12.03.205",
+  "zbl": "1358.60057",
+  "venue": "Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Mathematical Physics, Analysis, Geometry 12, no. 3, 205-278 (2016)"
+  ],
+  "id": "P100"
+ },
+ {
+  "title": "Distribution of zeroes of Rademacher Taylor series",
+  "year": 2015,
+  "authors": [
+   "Fedor Nazarov",
+   "Alon Nishry",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "1507.02340",
+  "doi": "10.5802/afst.1510",
+  "zbl": "1352.30001",
+  "venue": "AFST (Toulouse) v. 25 (2016), 1-18",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Annales de la Faculté des Sciences de Toulouse. Mathématiques. Série VI 25, no. 4, 759-784 (2016)"
+  ],
+  "id": "P101"
+ },
+ {
+  "title": "On the probability that a stationary Gaussian process with spectral gap remains non-negative on a long interval",
+  "year": 2018,
+  "authors": [
+   "Naomi Feldheim",
+   "Ohad Feldheim",
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Shahaf Nitzan"
+  ],
+  "arxiv": "1801.10392",
+  "doi": "10.1093/imrn/rny248",
+  "zbl": "1456.60078",
+  "venue": "IMRN. International Mathematics Research Notices 2020, no. 23, 9210-9227 (2020)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2020, no. 23, 9210-9227 (2020)"
+  ],
+  "id": "P122"
+ },
+ {
+  "title": "Fluctuations in the number of nodal domains",
+  "year": 2020,
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "2006.07730",
+  "doi": "10.1063/5.0018588",
+  "zbl": "1455.60060",
+  "venue": "J. Math. Phys. 61, 123302 (2020)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Mathematical Physics 61, no. 12, 123302, 39 p. (2020)"
+  ],
+  "id": "P127"
+ },
+ {
+  "title": "The Landis conjecture on exponential decay",
+  "year": 2020,
+  "authors": [
+   "A. Logunov",
+   "E. Malinnikova",
+   "N. Nadirashvili",
+   "F. Nazarov"
+  ],
+  "arxiv": "2007.07034",
+  "doi": "10.1007/s00222-025-01340-1",
+  "zbl": "1573.35192",
+  "venue": "Inventiones Mathematicae 241, no. 2, 465-508 (2025)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Inventiones Mathematicae 241, no. 2, 465-508 (2025)"
+  ],
+  "id": "P128"
+ },
+ {
+  "title": "The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions",
+  "year": 2021,
+  "authors": [
+   "A. Logunov",
+   "E. Malinnikova",
+   "N. Nadirashvili",
+   "F. Nazarov"
+  ],
+  "arxiv": "2104.09012",
+  "doi": "10.1007/s00039-021-00581-5",
+  "zbl": "1486.35011",
+  "venue": "Geometric and Functional Analysis. GAFA 31, no. 5, 1219-1244 (2021)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Geometric and Functional Analysis. GAFA 31, no. 5, 1219-1244 (2021)"
+  ],
+  "id": "P132"
+ }
+]

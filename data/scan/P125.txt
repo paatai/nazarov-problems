@@ -1,0 +1,124 @@
+===== data/src/P125/Weissler_V2.tex (1090 lines, 17 hits)
+-----
+    98| \newtheorem{remark}[theorem]{Remark}
+    99| 
+   100| \newtheorem{conclusion}{Conclusion}
+   101| \newtheorem*{conjecture}{Conjecture}
+   102| \newtheorem{question}{Question}
+   103| \newtheorem{problem}{Problem}[section]
+   104| 
+   105| \numberwithin{equation}{section}
+-----
+   106| 
+-----
+   130| %DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+   131| 
+   132| \begin{document}
+   133| \title{On Weissler's conjecture on the Hamming cube I}
+   134| \author[P.~Ivanisvili and  F.~Nazarov]{P.~Ivanisvili and   F.~Nazarov}
+   135| %\thanks{The first author was partially supported by the NSF grants DMS-1856486 and CAREER-DMS-2052865; the second author was partially supported by the NSF grant DMS-1600239.}
+   136| \address{Department of Mathematics, North Carolina State University, Raleigh, NC, USA}
+   137| \email{pivanis@ncsu.edu \textrm{(P.\ Ivanisvili)}}
+-----
+   147| \subjclass[2010]{39B62, 42B35, 47A30}
+   148| \keywords{}
+   149| \begin{abstract} 
+   150| Let $1\leq p \leq q <\infty$, and let $w \in \mathbb{C}$.  Weissler conjectured 
+   151| that the Hermite operator $e^{w\Delta}$ is bounded as an operator from $L^{p}$ to $L^{q}$ on the Hamming cube $\{-1,1\}^{n}$ with the norm bound independent of $n$ if and only if 
+   152| \begin{align*}
+   153| |p-2-e^{2w}(q-2)|\leq p-|e^{2w}|q.
+   154| \end{align*}
+-----
+   155| It was proved by Bonami (1970), Beckner (1975),  and Weissler (1979) in all cases except $2<p\leq q <3$ and $3/2<p\leq q <2$, which stood open until now. The goal of this paper is to  give a full proof of Weissler's conjecture in the case $p=q$.  Several applications will be presented.
+   156| \end{abstract}
+   157| \maketitle 
+   158| 
+   159| 
+-----
+   177|  \end{align*}
+   178|  where $|S|$ denotes the cardinality of the set $S \subset \{1,\ldots, n\}$. Weissler~\cite{W1979} made the following
+   179|  
+   180|  \begin{conjecture}
+   181|  Let $1\leq p \leq q <\infty$, and let $z \in \mathbb{C}$. We have 
+   182|  \begin{align*}
+   183|  \sup_{\|f\|_{p}=1, \, n\geq 1} \|T_{z} f\|_{q}  =  C(p,q,z) <\infty
+   184|  \end{align*}
+-----
+   187|  |p-2-z^{2}(q-2)|\leq p-|z|^{2}q.
+   188|  \end{align}
+   189|  Moreover, $C(p,q,z)<\infty$ implies $C(p,q,z) = 1$, i.e., that $T_{z}$ is contractive.
+   190|  \end{conjecture}
+   191|  
+   192|  
+   193| 
+   194| In this paper we prove Weissler's conjecture for $p=q$. We intend to settle the general case in an upcoming manuscript. Our argument for the case $p<q$ requires checking the positivity of two polynomials with large integer coefficients, which is currently hard to present in a human verifiable way. 
+-----
+   195| 
+   196| 
+   197|  %The theorem solves Weissler's conjecture~\cite{W1979}, an old-standing open problem in complex hypercontractivity theory on the boolean cube, see the next section for the details. The present paper deals with the case $p=q$. The general case when $q>p$ is settled in the upcoming manuscript~\cite{I
+   198|  
+-----
+   208| 
+   209| In 1975, Gross in his celebrated paper \cite{Gross} gave a simple proof of the real hypercontractivity on the Hamming cube by showing its equivalence to log-Sobolev inequalities. Inspired by works of Nelson and Gross\footnote{Apparently not knowing about Bonami.}, Beckner in~\cite{Bec75} obtained th
+   210| 
+   211| It became an open problem under what conditions on the triples $(p,q,z)$ with $1\leq p\leq q <\infty$ and $z \in \mathbb{C}$ the operator $T^{G}_{z}$ is bounded from  $L^{p}(d\gamma)$ to  $L^{q}(d\gamma)$ with norm independent of  the dimension of the Euclidean space.  In 1979, Coifman, Cwikel, Roch
+   212|  Weissler writes in his paper that he believes the theorem should be true for all $1\leq p \leq q<\infty,\,  z \in \mathbb{C}$ that satisfy (\ref{inf13}). The main open problem was to prove that the two-point inequality of Bonami--Beckner 
+   213|  \begin{align}\label{tpb}
+   214|  \left(\frac{|a+zb|^{q}+|a-zb|^{q}}{2}\right)^{1/q}\leq  \left(\frac{|a+b|^{p}+|a-b|^{p}}{2}\right)^{1/p}
+   215|  \end{align}
+-----
+   216| holds for all  $a,b \in \mathbb{C}$ if the triple $(p,q,z)$ satisfies condition (\ref{inf13}). In 1989, Epperson~\cite{Epperson} proved the Gaussian counterpart of the conjecture by showing that  condition (\ref{inf13}) implies $\|T^{G}_{z}\|_{L^{p}(d\gamma) \to L^{q}(d\gamma)}\leq 1$. His proof avo
+-----
+   217|  
+   218|  In 1990, Lieb obtained a very general theorem~\cite{Lieb1}, which, in particular,  implied the result of Epperson.  After the work of Lieb, in 1997, Janson~\cite{Jan2} gave one more proof of the Gaussian complex hypercontractivity  via Ito calculus.  Janson's argument was later rewritten in terms o
+   219| Since 1979 no progress has been made on Weissler's conjecture. 
+   220| 
+-----
+   221| 
+   222| \subsection{Applications}
+   223| 
+-----
+   258| \|\Delta  f\|_{p} \geq  c_{3} d^{2-\alpha_{p}} \|f\|_{p}.
+   259| \end{align}
+   260| \end{corollary}
+   261| In \cite{MN14} Mendel and Naor showed that if  $f$ takes values in a K-convex Banach space $X$, i.e.,  $a_{S} \in X$ for all $S \in \{1, \ldots, n\}$,  then inequality (\ref{manor1}) holds with some $\alpha_{p}(X) \in (0,1)$. They asked  if  $\alpha_{p}(X)$ in the inequalities  (\ref{manor1}) and (\
+   262| 
+   263|  We know that the bounds (\ref{manor1}) and (\ref{manor2}) are not sharp in general; for example when $p>2$ is such that $\alpha_{p}>3/2$, i.e., $p>4+2\sqrt{2}$, then better bounds are available due to Meyer.
+   264| \begin{theorem}[Meyer~\cite{meyer11}]
+   265| For each $p\geq 2$, there exist $C_{p}, c_{p}>0$  such that for any  $f  = \sum_{S\subset \{1,\ldots, n\}, \; |S|\geq  d} a_{S}w_{S}$ and all $n\geq d$, we have 
+-----
+   369| \item[(iii)] $\|T_{z} f\|_{q} \leq \|f\|_{p}$ for all $f:\{-1,1\} \to \mathbb{C}$.
+   370| \end{itemize} 
+   371| \end{lemma} 
+   372| Clearly it follows from the lemma  that the conjecture will be  proved once the equivalence of the two-point inequality (iii) and the condition (\ref{inf13}) is verified.  
+   373| \begin{proof}
+   374| Obviously (ii) implies (i). To show that (i) implies (ii), consider $F(x) = f(x^{1})\cdots f(x^{k})$ where $x=(x^{1}, \ldots, x^{k})\in \{-1,1\}^{nk}$. Then $\|F\|_{p} = \|f\|_{p}^{k}$, $\|T_{z}F\|_{q} = \|T_{z} f\|_{q}^{k}$. Therefore, (i) implies $\|T_{z}F\|_{q} \leq C(p,q,z)\|F\|_{p}$, which in t
+   375| 
+   376| Obviously (ii) implies (iii). Next, we  show that (iii) implies (ii).  Let 
+-----
+   570| $\textup{(ii)}$ Suppose $a \in (\pi/2, \pi)$. Consider $a^{*} = \pi-a \in (0, \pi/2)$ and $t^{*} = 2\pi -t$. 
+   571| Then $|\cos(a^{*})|=|\cos(a)|$,  $|\cos(a^{*}+t^{*})| =|\cos(a+t)|$,  $c(t) = c(t^{*})$, and the inequality reduces to case $\textup{(i)}$. 
+   572| 
+   573| $\textup{(iii)}$ Suppose $a \in [\pi, 2\pi)$. Then replace $a$ by  $a^{*} = a - \pi$ and  reduce the inequality in question to the previous two cases.  The lemma is proved. 
+   574| \end{proof}
+   575| 
+   576| \subsection{Proof of (\ref{in3}) when $p\geq 3$ via ``mock log-Sobolev inequality''}\label{weiapp}
+   577| Let us give a proof of (\ref{in3}) for $p\geq 3$. This case was proved by Weissler~\cite{W1979}. His argument  is similar to the proof of the equivalence of the log-Sobolev inequality and the real  hypercontractivity. Indeed, let us briefly mention the connection. The real hypercontractivity is equi
+-----
+   593| s \mapsto &\left(1+\frac{x^{2}}{1+(p-2)\cos^{2}(s)}  + \frac{2x \cos(s)}{\sqrt{1+(p-2)\cos^{2}(s)}} \right)^{p/2} \\
+   594| + &\left(1+\frac{x^{2}}{1+(p-2)\cos^{2}(s)}  - \frac{2x \cos(s)}{\sqrt{1+(p-2)\cos^{2}(s)}} \right)^{p/2}\nonumber
+   595| \end{align}
+   596| is increasing on $[0, \pi/2]$ for all $x \geq 0$ (and the fact that for $p>2$ the left hand side of (\ref{in3}) is increasing in $c$). This statement  seems to be a right substitute for the log-Sobolev inequality in the complex contractivity case. The next lemma shows that,  unfortunately, this mono
+   597| \begin{lemma}[``Mock log-Sobolev inequality'']\label{imlog}
+   598| Let $p>2$. The map (\ref{map1}) is increasing on $[0, \pi/2]$ for all fixed $x \in \mathbb{R}$ if and only if  $p \geq 3$. 
+   599| \end{lemma}
+   600| 
+-----
+   634| 
+   635|  \end{proof} 
+   636| 
+   637| Clearly the lemma proves inequality (\ref{in3}) in the case $p\geq 3$. In particular, we just reproved the $p=q$ case of the theorem of Weissler, i.e.,  showed that the conjecture holds   for all $p \geq 1$ except $p \in (3/2,2)\cup(2,3)$. The reader may think that the argument presented in this sec
+   638| 
+   639| Before we move to the case $p \in (2,3)$, let us explain in the next section that  the monotonicity approach  we just presented  cannot be adapted to that case.
+   640| 
+   641| \subsection{Why is the case  $p \in (2,3)$  difficult? Uniqueness lemma}

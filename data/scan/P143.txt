@@ -1,0 +1,66 @@
+===== data/src/P143/p53af.tex (674 lines, 8 hits)
+-----
+    64| \setlength{\oddsidemargin}{0cm}
+    65| \setlength{\evensidemargin}{0cm}
+    66| \allowdisplaybreaks
+    67| \newtheorem{con}{Conjecture}
+    68| \newtheorem{claim}{Claim}
+    69| \newtheorem{prob}{Problem}
+    70| \newtheorem{prop}{Proposition}
+    71| \newtheorem{thm}{Theorem}
+-----
+   162| 
+   163| \section{Introduction}
+   164| 
+   165| Let $X$ be a separable metric space endowed with a Borel measure $\mu$, and let $\mathcal{B}$ be a collection of nonempty open sets of positive finite measure that covers $X$. Associated to $\mathcal{B}$ is the \emph{geometric maximal operator} $M_\mathcal{B}$ defined on measurable functions $f$ on 
+   166| 
+   167| We provide two examples. Let $X = \mathbb{R}^n$ and $\mu$ the standard Lebesgue measure on $\mathbb{R}^n$.   If $\mathcal{B}$ were the collection of open balls in $\mathbb{R}^n$, $M_\mathcal{B}$ would be the uncentered Hardy-Littlewood maximal operator $M_{HL}$.   If $\mathcal{B}$ were the collectio
+   168| 
+   169| The Hardy-Littlewood maximal operator satisfies the \emph{weak type} $(1,1)$ inequality
+-----
+   170| \[\left|\left\{x \in \mathbb{R}^n : M_{HL}f(x) > 1\right\}\right| \leq 3^n \left\|f\right\|_{L^1(\mathbb{R}^n)}\;,\]
+   171| as can be seen by the Vitali Covering Lemma. From this inequality one may prove the \emph{Lebesgue Differentiation Theorem}; see \cite{SI} for details. The strong maximal operator $M_S$ satisfies the weak type inequality
+-----
+   172| $$\left|\left\{x \in \mathbb{R}^n : M_{S}f(x) > 1\right\}\right| \leq C_n \int_{\mathbb{R}^n} \left|f\right|  \log \left( e + \left|f\right|\right)^{n-1}.$$ 
+   173| 
+   174| The weak type inequality for the strong maximal operator $M_S$ (seemingly first articulated by Fava in \cite{fava}; see also  \cite{G1}) may be used to prove the \emph{Jessen-Marcinkiewicz-Zygmund Theorem} \cite{JMZ}, namely that the basis of all open parallelepipeds in $\mathbb{R}^n$ with sides par
+   175| \\
+   176| 
+   177| The original proof of the weak type bounds for the strong maximal operator $M_S$ relied on the iteration of the weak type bounds for the Hardy-Littlewood maximal operator. However, this type of iteration is unable to provide weak type bounds on more general \emph{directional maximal operators} assoc
+   178| 
+-----
+   184| where $\frac{1}{p} + \frac{1}{q} = 1.$
+   185| \end{thm}
+   186| 
+   187| It is important to note here what C\'ordoba and Fefferman did \emph{not} prove. Observe that $p=1$ is not covered by this theorem, although clearly the \emph{if} part of Theorem \ref{t1} remains valid for $p=1$ (with the right-hand side in (ii) replaced by a constant). However, the proof of the \emp
+   188| \\
+   189| 
+   190| In this paper we resolve these issues. Our primary result is the following.
+   191| 
+-----
+   295| \end{lem}
+   296| 
+   297| \begin{proof}
+   298| Let $f$ be measurable on $X$.   Consider \[ \{x \in X : M_{\mathcal{B}}f(x) > 1\} = \bigcup \left\{R\in\mathcal{B}: \frac{1}{\mu(R)}\int_{R} |f|\;d\mu > 1 \right\} \,.\]  Since $X$ is separable and $\mathcal{B}$ consists of open sets, we can find a countable subfamily $\mathcal{S}_{0}\subset\mathcal
+   299| Hence, it suffices to show that, for every finite collection  $\mathcal{S}\subset\mathcal{S}_{0}$,  \[\mu\left(\bigcup_{R\in\mathcal{S}} R\right) \leq   \int_X \Phi\left(\gamma_\mathcal{B} |f|\right)\, d\mu\,.\]
+   300| 
+   301| Let $\widetilde{\mathcal{S}}$, $c_{\mathcal{B}}$, and $C_{\mathcal{B}}$ be as in the hypotheses of the lemma. We have
+   302| \begin{align}
+-----
+   339| The following theorem distills how linear programming can provide useful estimates for maximal functions of weak type on a metric space of finite measure.
+   340| 
+   341| \begin{thm}{\label{tlp}}
+   342| Let $(Q, \mu)$ be a separable metric space with Borel measure $\mu$ satisfying $\mu(Q) = 1$. Let $\mathcal{B}$ be a collection of open sets that covers $Q$ and let $$M_\mathcal{B}f(x) = \sup_{R \in \mathcal{B}:x\in R}\frac{1}{\mu(R)}\int_R |f|\;d\mu\;.$$   Suppose $M_\mathcal{B}$ satisfies the weak 
+   343| $$\mu(\{x \in Q : M_\mathcal{B}f(x) > 1\}) \leq \gamma_\mathcal{B}\|f\|_{L_\mu^\Phi(Q)}\;,$$ where $\Phi: [0, \infty) \rightarrow [0,\infty)$ is an everywhere finite Young's function with complementary Young's function $\Psi$ and $\gamma_\mathcal{B}\geq \tfrac{1}{2}$.
+   344| 
+   345| Assume $\mathcal{S} \subset \mathcal{B}$ is a finite collection that is $\frac{1}{2}$-sparse, i.e., there exist Borel sets $E_R\subset R$, for all $R\in\mathcal{S}$, that are disjoint and satisfy \[\mu(E_R)\geq \frac{1}{2} \mu(R)\,.\]
+   346| %satisfying the disjointness condition $$\mu\big(R  \cap \big(\cup_{S\in\mathcal{S}\setminus\{R\}} S\big)\big) \leq \frac{1}{2}\mu(R)$$ for each $R\in\mathcal{S}$.
+-----
+   354| \begin{proof}
+   355| 
+   356| Let \[T :=  \left\{(x_R)_{R \in \mathcal{S}} \in \mathbb{R}^{\mathcal{S}} : x_R \geq 0 \textup{ and } \sum_{R \in \mathcal{S}}x_R =  1\right\}.\]  For every point $(x_R)_{R \in \mathcal{S}}$  in the set  $T$  we can find a function $h\in L_\mu^\Phi(Q)$ with $\|h\|_{L_\mu^\Phi(Q) }=1$ satisfying the 
+   357| For every such $h$, the set of points $(t_R)_{R \in \mathcal{S}}$ in $\mathbb{R}^{\mathcal{S}}$ such that the inequality  \[\frac{1}{2}\left\|\sum_{R \in \mathcal{S}}t_R \chi_{R}  \right\|_{L_\mu^\Psi(Q)} <  \int_Q h \left(\sum_{R \in \mathcal{S}} t_R\chi_{R} \right)\, d\mu \]  holds is an open set.
+   358|  \[ \frac{1}{2}\left\|\sum_{R \in \mathcal{S}} x_R\chi_{R}\right\|_{L_\mu^\Psi(Q)} <  \max_{h \in \mathcal{H}} \int_Q h \left(\sum_{R \in \mathcal{S}} x_R \chi_{R} \right)\, d\mu\,. \]  By homogeneity, we have for every $(x_R)_{R \in \mathcal{S}} \in [0,\infty)^{\mathcal{S}}$ that  \[ \frac{1}{2}\le
+   359| %More pleasing notationally, this can be rexpressed as: 
+   360| %if $0 \leq x_R$ for every $R \in \mathcal{S}$, then
+   361|  %\[ \frac{1}{2}\left\|\sum_{R\in\mathcal{S}} x_R \chi_{R}\right\|_{L_\mu^\Psi(Q)} \leq  \max_{h \in \mathcal{H}} \int_Q h \left(\sum_{R\in\mathcal{S}} x_R \chi_{R} \right)\, d\mu\,. \]}

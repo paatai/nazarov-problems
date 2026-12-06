@@ -1,0 +1,63 @@
+===== data/src/P133/main-yuval-new.tex (1884 lines, 8 hits)
+-----
+   379|  This  is similar to the ``term coming from nowhere'' discussed in \cite{CM97}.
+   380| 
+   381| 
+   382| The preceding observation raises the question:  How does the solution of \eqref{eq:2} behave  near the unit sphere?
+   383| To answer this question, we will introduce  the $p$-potential of $K_s$ in a ball $B(0,R)$, namely, the Perron solution $V_R^s:{\mathbb R}^d \to [0,1]$ of
+   384| \begin{eqnarray}\label{eq:V}
+   385| \left\{
+   386| \begin{array}{lll}
+-----
+   387| \Delta_p V_R^s=0 &\mbox{in} & B(0,R)\setminus  K_s,\\
+-----
+   453| \section{Preliminaries}
+   454| 
+   455| \subsection{Notation}
+   456| Given an open set $\Omega\subset \mathbb{R}^d$,  let $H^{1,p}(\Omega)$ denote the   Sobolev space of $L^p(\Omega)$ functions with weak gradient in $L^p(\Omega)$, and let
+   457|  $H^{1,p}_0(\Omega)$ denote the closure in $H^{1,p}(\Omega)$ of   $C_0^\infty(\Omega)$.
+   458| %obtained as a completion of the compactly supported smooth functions $C_0^\infty(\Omega)$ with respect to the sum of the $L^p$ norm of a function and its gradient.
+   459| Write  $H_{loc}^{1,p}(\Omega)$ for the space of functions on $\Omega$ which, when restricted to every  subdomain $\Omega_1$ compactly contained in $\Omega$, are in  $H^{1,p}(\Omega_1)$.
+   460| \begin{definition}\cite[Chapters 6,7]{hkm}
+-----
+   461| Given an open set $\Omega\subset \mathbb{R}^d$, a continuous function $w\in H_{loc}^{1,p}(\Omega)$ is called $p$-{\bf harmonic} if $\Delta_p w=0$  weakly, i.e., if
+   462| $$ \int_\Omega |\nabla w|^{p-2} \nabla w  \cdot \nabla \eta=0 \,, \quad \forall \eta \in C_0^\infty(\Omega)\,. $$
+   463| A function $\psi:\Omega \to (-\infty,\infty] $ is $p$-{\bf superharmonic} if it is lower semi-continuous, not identically $\infty$ on any connected component of $\Omega$,
+   464| and satisfies the following comparison inequality on compactly contained subdomains $D \subset \Omega$: If $\psi \ge w$ on $\partial D$ and $w\in C(\bar{D})$ is $p$-harmonic in $D$, then $ \psi \ge w$ in $D$.
+   465| \end{definition}
+-----
+   467| \begin{lemma}[Comparison principle]\label{l:comp}
+   468| %\noindent{\bf Comparison principle.}
+   469| Let $v,w$  be bounded $p$-harmonic
+   470|   functions in an open set $\Omega \subset \R^d$.
+   471|  If
+   472|  $$\limsup_{x \to y} v(x) \le \liminf_{x \to y} w(x)$$
+   473|  for all $y \in \partial \Omega$
+   474|  (including $y=\infty$ if $\Omega$ is unbounded)
+-----
+   610| \subsection{Energy estimate on truncated cones}
+   611| 
+   612| \begin{definition}
+   613| Let  $y \in {\mathbb S}^{d-1}$ and let $Q_{\delta}(y):=B(y,\delta) \cap {\mathbb S}^{d-1}$ be the open  spherical cap of Euclidean radius $\delta$ centered at $y$.
+   614| We define the spherical cone
+   615| \begin{eqnarray}\label{a1}
+   616| \Lambda_{\delta}(y):=\{ r q: q\in Q_{\delta}(y)\; \, \text{\rm and} \; \, r>0\}.
+   617| \end{eqnarray}
+-----
+   619| 
+   620| 
+   621| \begin{lemma}\label{l:holder}
+   622| Let $Q$ be an open set  on the unit sphere,  and for $R>1$ set
+   623| \begin{eqnarray}\label{eqh:3}
+   624| \Lambda(Q,R):=\{ r q: q\in Q\; \, \text{\rm and} \; \, r > R\}\,.
+   625| \end{eqnarray}
+   626| Suppose that   a nonnegative function $v\in L^{1,p}(\Lambda(Q,R)) \cap C(\overline{\Lambda(Q,R)})$ satisfies
+-----
+  1385| 
+  1386| \medskip
+  1387| 
+  1388| (c) ~ Denote by $\xi$  the standard basis vector $(1,0,\ldots,0)$ in   ${\mathbb R}^d,$ and consider the open cored half-ball
+  1389| \begin{equation}
+  1390| H:=\{x=(x_1,\ldots,x_d) \in B(0,8)\setminus \bar{B}(4\xi,1) \; : x_1>0 \}.
+  1391| \end{equation}
+  1392| 

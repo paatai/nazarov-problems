@@ -1,0 +1,384 @@
+===== data/src/P067/ICM2010-final.tex (2174 lines, 53 hits)
+-----
+    19| \newtheorem{lemma}{Lemma}
+    20| \newtheorem{proposition}[equation]{Proposition}
+    21| \newtheorem{corollary}{Corollary}
+    22| \newtheorem{conjecture}[equation]{Conjecture}
+    23| \newtheorem{definition}{Definition}
+    24| \newtheorem{problem}[equation]{Problem}
+    25| \newtheorem{note}[equation]{Note}
+    26| \newtheorem{myItem}[equation]{}
+-----
+    27| 
+    28| 
+    29| \newtheorem{question}{Question}
+    30| \newtheorem{claim}{Claim}
+    31| \newtheorem{remark}[equation]{Remark}
+    32| \newtheorem{example}[equation]{Example}
+    33| 
+-----
+    34| \numberwithin{theorem}{section}
+    35| \numberwithin{claim}{section}
+    36| \numberwithin{question}{section}
+    37| \numberwithin{equation}{section}
+    38| \numberwithin{lemma}{section}
+    39| \numberwithin{corollary}{section}
+    40| \numberwithin{definition}{section}
+-----
+   101| This paves the way for using complex analysis tools, and
+   102| for this reason, the problems that we discuss in the first
+   103| part are pretty well understood by now,
+   104| though some intriguing questions still
+   105| remain open.
+   106| 
+   107| In the second part, we deal with topological properties
+   108| of the zero sets of random (real-valued) functions of several real variables.
+-----
+   109| This is an area with wealth of interesting and difficult questions and with
+-----
+   110| very few advances. In essence, in this part,
+   111| the reader will find a discussion of one recent theorem on
+   112| the number of connected components of zero sets of Gaussian
+   113| spherical harmonics along with various open questions.
+-----
+   114| 
+   115| \bigskip
+   116| 
+   117| \bigskip
+-----
+   280| It is known that the Ginibre point process is a special, explicitly solvable case of a one-component plasma
+   281| of charged particles of one sign confined by a uniform background of the opposite sign.
+   282| Though the one-component plasma has been studied by physicists for a long time,
+   283| it seems that most of rigorous results still pertain only to the very special case of
+   284| the Ginibre ensemble.
+   285| 
+   286| Resemblances and differences between the processes $\Z$, $\mathcal S$, and $\mathcal G$
+   287| were discussed both in the physical and the mathematical literature.
+-----
+   351| 
+   352| 
+   353| 
+   354| \subsubsection{Comments and questions}
+   355| Theorem~\ref{thm_normality} was preceded by a result of Sodin and Tsirelson~\cite[Part~I]{ST}.
+   356| Using the moment method and the diagrams, they showed that the fluctuations are
+   357| asymptotically normal provided that $h\in C_0^2$. Their technique works in several other
+   358| cases, for instance, when $h=\done_G$ is the indicator function of a bounded
+-----
+   359| domain $G$ with a piecewise smooth boundary. However, it seems very difficult
+   360| to adapt it for proving Theorem~\ref{thm_normality} in its full generality.
+   361| 
+   362| In the case $\alpha>0$, the proof of Theorem~\ref{thm_normality} uses
+   363| a classical idea of S.Bernstein to
+-----
+   367| In this approach, independence appears as a
+   368| consequence of the almost independence of the values of the G.E.F. at large distances, which we'll discuss
+   369| below in Section~\ref{subsect:Alm-Ind}.
+   370| We do not know whether asymptotic normality holds for all functions
+   371| $h\in C^1_0$, or whether the condition
+   372| $r^{2\alpha} \operatorname{Var} n(r, h)\to\infty$ is already sufficient for asymptotic
+   373| normality of linear statistics associated with a $C^\alpha_0$-function.
+   374| Also, we believe that the assertion of Theorem~\ref{thm_normality} can
+-----
+   375| be extended to functions  $h\in C^{\alpha}\cap L^2_0$ with $-1<\alpha<0$
+   376| but our current techniques seem insufficient to handle this case properly.
+   377| 
+   378| 
+-----
+   394| from~\cite[Part~I]{ST}) was recently found by Rider and Vir\'ag in \cite{RV}.
+   395| They proved that the fluctuations for linear statistics of process $\mathcal G$
+   396| are normal
+   397| when the test function $h$ belongs to the Sobolev space $W_1^2$. It is not clear whether there is
+   398| any meaningful statement interpolating between
+   399| the theorems of Soshnikov and Rider and Vir\'ag. It can happen that
+   400| our Theorem~\ref{thm_normality} simply has no interesting counterpart for the process $\mathcal G$.
+   401| It is also worth mentioning that the proofs in the determinantal case are quite different from ours.
+-----
+   463| \]
+   464| 
+   465| \subsubsection{\bf Jancovici-Lebowitz-Manificat Law}
+   466| Unfortunately, we do not know how to represent random complex zeroes as independent,
+   467| or weakly correlated, Gaussian perturbations of the lattice points, so we cannot
+   468| use the heuristics given above. Nevertheless, we can prove
+   469| \begin{theorem}[JLM Law for random complex zeroes]\label{thm-JLM}
+   470| For every $ \alpha \ge\tfrac12 $ and every $\epsilon>0$,
+-----
+   481| a clear explanation why {\em the same} Jancovici-Lebowitz-Manificat
+   482| law holds for the random processes $\Z$, $\mathcal S$, and $\mathcal G$ in the range $\alpha>1$.
+   483| 
+   484| \subsubsection{Comments and questions}
+   485| The function $\phi$ from the exponent in the Jancovici-Lebowitz-Manificat Law
+   486| loses smoothness at three points.
+   487| Accordingly, there are three different r\'egimes
+   488| ($\frac12<\alpha<1$, $1<\alpha<2$, and $\alpha > 2$).
+-----
+   509| \]
+   510| was recently obtained by Nishry~\cite{Nishry}; in~\cite{Nishry2} he extended this asymptotics
+   511| to a rather wide class of entire functions represented by Gaussian Taylor series.
+   512| There are two interesting questions pertaining to the hole probability.
+   513| We have no idea how to find the asymptotics of the expected number of random complex
+   514| zeroes in the disk $R\mathbb D$, $R\ge r$, conditioned on the hole $\{ n(r)=0 \}$.
+   515| We also do not know how to extend Nishry's result from the unit disk to other
+   516| bounded domains $G$. It seems plausible that for a large class of bounded domains
+-----
+   517| $G$,
+   518| \[
+   519| \log \PP\left\{ n(r G) = 0 \right\} = -(\kappa (G) + o(1) ) r^4\,,  \qquad r\to\infty,
+-----
+   520| \]
+-----
+   563| In the case $t={\rm const}$, Theorem~\ref{thm:tsirel} gives another proof
+   564| of the asymptotic normality of smooth linear statistics of random complex zeroes.
+   565| 
+   566| It is not clear whether the assumption $t \tfrac{\log^2 r}{r}\to 0$ can be replaced by a more
+   567| natural one $ \tfrac{t}{r} \to 0 $.
+   568| To the best of our knowledge, until now, there have been no results about large
+   569| or huge deviations
+   570| for smooth linear statistics of random complex zeroes when $t$ is comparable or
+-----
+   644| The theorem is almost optimal since
+   645| the probability that the disk of radius $\la\ge 1$ is
+   646| free of random complex zeroes is not less than $\exp \left( -C\la^4\right)$.
+   647| It seems that the question about the
+   648| existence of a matching between  the lattice and $\mathcal Z$  with tails decaying as
+   649| $ \exp \left( - c\la^4\right) $ remains open as well as the same question for the
+   650| Gaussian perturbations $\mathcal S$ of the lattice points and for the limiting
+   651| Ginibre process $\mathcal G$.
+-----
+   652| 
+   653| It would be interesting to find a version of Theorem~\ref{thm:existence} with weakly correlated
+-----
+   654| perturbations $\xi_{k,l}$ at large distances. This could shed some light to the reasons hidden behind
+   655| the Jancovici-Lebowitz-Manificat Law.
+   656| 
+   657| 
+-----
+   742| \subsection{Gradient transportation}\label{section:GradTransp}\mbox{}
+   743| 
+   744| \medskip\par\noindent
+   745| Unfortunately, the proof of Theorem~\ref{thm:existence} is a pure existence one. It
+   746| gives us no idea about what the (almost) optimal transportation of the Lebesgue measure
+   747| to the zero process $\Z$ looks like. Now, we discuss another approach, namely, the
+   748| transportation by the gradient flow of a random potential.
+   749| The main advantage of this approach is that it yields a quite
+-----
+   775| }
+   776| \end{definition}
+   777| 
+   778| Clearly, each basin $B(a)$ is a connected open set, and $B(a')\cap
+   779| B(a'')=\varnothing$ if $a'$ and $a''$ are two different zeroes of
+   780| $F$. Remarkably, {\em all bounded basins  have the same area $\pi$}.
+   781| Indeed, $\tfrac{\partial U}{\partial n} = 0$ on $\partial B(a)$
+   782| and therefore, applying the Green formula and recalling that the
+-----
+   834| gradient curve joining $\partial Q(R)$ with $\partial Q(2R)$ does not exceed
+   835| $Ce^{-cR(\log R)^{3/2}}$.
+   836| \end{theorem}
+   837| The proof of this theorem is, unfortunately, rather long and complicated.
+   838| It might be helpful for the reader to look at the first version of~\cite{NSV1}
+   839| posted in the {\tt arxiv}
+   840| where the authors gave a more transparent proof of a weaker upper bound
+   841| $Ce^{-cR\sqrt{\log R}}$ in the long gradient curve
+-----
+   842| theorem.
+   843| 
+   844| 
+   845| \subsubsection{Comments and questions}
+   846| Gradient transportation was introduced by Sodin and Tsirelson~\cite[Part~II]{ST}
+   847| and studied by Nazarov, Sodin, Volberg in~\cite{NSV1}.
+   848| 
+   849| There are several questions related to the statistics
+-----
+   850| of our random partition of the plane.
+   851| It is not difficult to show that, almost surely, any given
+   852| point $z\in\C$ belongs to some basin. We denote that basin by $B_z$,
+   853| and the corresponding sink by $a_z$.
+-----
+   866| Douglas, Shiffman and Zelditch proved in \cite{DSZ} that the mean
+   867| number of saddle points of $U$ per unit area is $\frac4{3\pi}$.
+   868| (They proved this for another closely related ``elliptic model''
+   869| of Gaussian polynomials. It seems that their proof also works for
+   870| G.E.F.'s) This suggests that $\E N_z = \frac83$.
+   871| Another characteristic of the random partition is the number
+   872| of basins that meet at the same local maximum. Taking into account
+   873| the result from \cite{DSZ}, we expect that its average equals $8$.
+-----
+   874| 
+   875| The next question concerns the topology of our random partition
+   876| of the plane. By the {\em skeleton} of the gradient flow we mean the connected
+   877| planar graph with vertices at local maxima of $U$ and edges
+-----
+   878| corresponding to the boundary curves of the basins. The graph may
+   879| have multiple edges and loops. We do not know
+-----
+   880| whether there are any non-trivial topological restrictions on finite parts
+   881| of the skeleton that hold almost surely.
+   882| 
+   883| 
+-----
+  1120| separated from each other, i.e.,
+  1121| \[ \min_{i\ne j}|z_i-z_j|\ge \delta >0, \] then some estimate similar
+  1122| to~\eqref{eq:cluster} holds with a factor $C(k, \delta)$ instead of $C_k$.
+  1123| Unfortunately, in this form the result is difficult to apply. For instance, it does not
+  1124| yield the boundedness of the $k$-point functions on the whole $\C^k$, and we could not
+  1125| use it for the proof of Theorem~\ref{thm_normality}. On the other hand, the result of
+  1126| Bleher, Shiffman and Zelditch is valid for a wider class of zero point processes.
+  1127| 
+-----
+  1128| 
+-----
+  1148| with the analysis of ocean waves. One of the reasons for the
+  1149| recent interest in random plane waves
+  1150| is the heuristic principle proposed by M.~V.~Berry~\cite{Berry}
+  1151| called `the random wave conjecture'.
+  1152| This principle says that the behaviour of high-energy Laplace
+  1153| eigenfunctions in the case when the corresponding geodesic flow is ergodic
+  1154| (the so called `highly excited quantum chaotic eigenfunctions')
+  1155| should resemble the behaviour of Gaussian
+-----
+  1303| 
+  1304| \section{Nodal portrait}
+  1305| 
+  1306| In most cases, the basic questions about the asymptotic behaviour of the nodal portrait of
+  1307| the Gaussian spherical harmonic $f_n$ as $n\to\infty$, and their counterparts
+  1308| for the Gaussian plane wave in the `large area limit' are equivalent
+  1309| to each other. In what follows, we concentrate on spherical harmonic versions
+  1310| which are somewhat easier to formulate.
+-----
+  1365| The lower bound is valid for any smooth Riemannian surface (this is a result
+  1366| of Br\"uning~\cite{Br}), while the upper bound was proven by Donnelly and Fefferman~\cite{DF1}
+  1367| for real-analytic surfaces.
+  1368| In the smooth category, it was conjectured by S.~T.~Yau,
+  1369| and still remains open in spite of many efforts.
+  1370| Note that one can easily deduce the upper bound in Theorem~\ref{length-estimate}
+  1371| from the fact that spherical harmonics are restrictions of polynomials (that is,
+  1372| without using the deep result of Donnelly and Fefferman).
+-----
+  1373| 
+-----
+  1376| \begin{theorem} $\E L(f_n) = \pi  \sqrt{2\la_n} = \sqrt{2}\,\pi n + O(1)$.
+  1377| \end{theorem}
+  1378| 
+  1379| The question about the variance is more delicate.
+  1380| Recently, Wigman~\cite{Wigman} confirmed a guess made
+  1381| by M.~V.~Berry~\cite{Berry2} in a slightly different context:
+  1382| \begin{theorem}
+  1383| For $n\to\infty$,
+-----
+  1411| observing the nodal curves only locally, one cannot make any definite conclusion about the
+  1412| number of connected components.
+  1413| Several years ago Blum, Gnutzmann, and Smilansky~\cite{BGS} raised
+  1414| a question about the distribution of the number of nodal domains
+  1415| of high-energy Laplace eigenfunctions. In the ergodic case, in accordance
+  1416| with Berry's heuristic principle, they suggested to find
+  1417| this distribution for Gaussian random plane waves and performed
+  1418| the corresponding numerics. To compute this distribution,
+-----
+  1471| the areas of nodal domains, based on the percolation
+  1472| theory.
+  1473| 
+  1474| It would be interesting to test numerically
+  1475| whether the Bogomolny-Schmit model persists
+  1476| for random linear combinations of plane waves $e^{{\rm i}k\cdot x}$
+  1477| with {\em different} wave numbers $k$.
+  1478| 
+-----
+  1510| On the other hand, our proof of Theorem~\ref{thm.main} gives a
+  1511| very small value $c(\epsilon) \simeq \epsilon^{15}$ and it would
+  1512| be nice to reduce the power $15$ of $\epsilon$ to something more
+  1513| reasonable. The question about the variance of $N(f_n)$ remains open.
+  1514| 
+  1515| \medskip The last but not least remark is
+  1516| that the proof of Theorem~\ref{thm.main} uses only
+  1517| relatively simple tools from the classical analysis, which we
+-----
+  1518| believe may work in a more general setting of random functions of
+  1519| several real variables (and for higher Betti numbers), while
+  1520| it seems that the Bogomolny-Schmit
+  1521| model is essentially a two-dimensional one.
+  1522| 
+  1523| 
+  1524| 
+-----
+  1526| 
+  1527| \medskip
+  1528| We are aware of several encouraging attempts to tackle
+  1529| similar questions in different contexts.
+  1530| In~\cite{Swerling} (motivated by some engineering problems),
+  1531| Swerling estimated from below and from above the mean number of
+  1532| connected components of the {\em level lines} $Z(t, f) = \{ f=t\}$
+  1533| of a random Gaussian trigonometric polynomial $f$ of two variables
+-----
+  1534| of a given degree $n$. His method is based on estimates of the
+  1535| integral curvature of the level line $Z(t, f)$. The estimates are
+  1536| rather good when the level $t$ is separated from zero, but as
+  1537| $t\to 0$ they are getting worse and, unfortunately, give nothing
+  1538| when $t=0$.
+  1539| 
+  1540| \medskip
+  1541| In the paper~\cite{Malevich}, Malevich considered $C^2$-smooth Gaussian
+-----
+  1554| 
+  1555| \medskip
+  1556| In the recent paper~\cite{MW}, Mischaikow and Wanner
+  1557| studied the following question. Suppose $f$ is a random smooth function on
+  1558| the square $[0, 1]^2$ with periodic boundary conditions and that the signs
+  1559| of $f$ are computed at the vertices of the grid with mesh $\delta$.
+  1560| {\em How small must $\delta$ be (in terms of the a priori smoothness constants of $f$) in order
+  1561| to recover the Betti numbers of the sets $\{f>0\}$
+-----
+  1797| \end{itemize}
+  1798| 
+  1799| Thus, each component $\Gamma$ lies in a topological annulus $A_\Gamma =
+  1800| A_\Gamma (\alpha)$ which is contained with its boundary in the open
+  1801| disk $3D_j$ and such that $f=+\alpha$ in one boundary curve of
+  1802| $A_\Gamma$ and $f=-\alpha$ on the other. Recalling that $|g|<\alpha$ in
+  1803| $3D_j$, we conclude that $Z(f+g)$ has at least one
+  1804| connected component in $A_\Gamma$.
+-----
+  1817| the ones we've already introduced, we just refer the reader to~\cite{Nazarov-Sodin}
+  1818| for the details.
+  1819| 
+  1820| \subsection{Comments and questions}\mbox{}
+  1821| 
+  1822| \medskip\par\noindent
+  1823| Making use of a non-critical version of their percolation model, Bogomolny and Schmit
+  1824| obtained in~\cite{BS2} a series of predictions for the behaviour of the
+-----
+  1825| components of level sets which agree with numerics.
+  1826| In a stark contrast, we do not have a rigorous answer even to
+  1827| the following most basic question:
+  1828| \begin{question}
+  1829| Prove that for each $\epsilon\!>\!0$ and each $\eta>0$, the probability
+  1830| that the level set $\bigl\{x\in\Ss\colon  f_n(x)\!>\! \epsilon \bigr\}$ has a component
+  1831| of diameter larger than $\eta$ tends to zero as $n\to\infty$.
+-----
+  1832| \end{question}
+-----
+  1833| 
+  1834| One of the reasons for our ignorance is the aforementioned non-locality of the
+  1835| number of connected components.
+  1836| Another essential difficulty is a very slow decay of the correlations
+-----
+  1837| which does not allow us to think of restrictions of
+  1838| our process to a collection of well-separated disks as of almost independent processes.
+  1839| 
+  1840| \begin{question}
+  1841| Estimate the mean number
+  1842| of large components of the nodal set whose diameter
+  1843| is much bigger than $1/n$. For instance, of those whose diameter
+  1844| is comparable to $n^{-\alpha}$ with $0<\alpha<1$.
+-----
+  1845| \end{question}
+  1846| 
+  1847| \medskip
+  1848| Nothing is known about the number of connected components of the nodal set
+  1849| for `randomly chosen' high-energy Laplace eigenfunction $f_\la$  on an
+-----
+  1855| 
+  1856| Instead of perturbing the `round metric' on the sphere $\Ss$,
+  1857| one can add a small potential $V$ to the Laplacian on the sphere.
+  1858| The question remains just as hard.
+  1859| 
+  1860| \subsection*{Acknowledgements}\mbox{}
+  1861| 
+  1862| \medskip\par\noindent

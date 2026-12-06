@@ -1,0 +1,12 @@
+===== data/src/P063/main.tex (1725 lines, 2 hits)
+-----
+   382| are well separated from each other, i.e.,
+   383| $\displaystyle \min_{i\ne j}|z_i-z_j|\ge \eta >0$, then some estimate similar
+   384| to~\eqref{eq_clustering} holds with a factor $C(k, \eta)$ on the right-hand side.
+   385| Unfortunately, in this form their result is difficult to apply. For instance, it does not
+   386| yield boundedness of the $k$-point functions on the whole $\C^k$, and we could not
+   387| use it for the proof of the asymptotic normality of some linear statistics, see
+   388| Theorem~\ref{thm_norm} below.
+   389| 
+-----
+   390| 

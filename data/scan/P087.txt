@@ -1,0 +1,148 @@
+===== data/src/P087/main.tex (1481 lines, 19 hits)
+-----
+    26| \DeclareMathOperator{\sig}{sign}
+    27| \newtheorem{theorem}{Theorem}[section]
+    28| \newtheorem{utv*}{Proposition}
+    29| \newtheorem{hyp*}{Conjecture}
+    30| \newtheorem{lemma}[theorem]{Lemma}
+    31| \newtheorem{collorary}[theorem]{Corollary}
+    32| \newtheorem{defin}{Definition}
+    33| \newtheorem{zamech}{Remark}
+-----
+   264|    weighted estimates}
+   265| 
+   266|    \begin{abstract}
+   267| We give again a proof of  weighted estimate of any \cz operator.  This is  under a universal sharp sufficient condition that is weaker than the so-called bump condition.  Bump conjecture was recently solved independently and simultaneously by A. Lerner and Nazarov--Reznikov--Treil--Volberg. The latt
+   268| Our proof consists of two main parts: reduction to a simple model operator, construction of Bellman function for estimating this simple operator. The newer feature is that the domain of definition of our Bellman function is infinitely dimensional.
+   269| \end{abstract}
+   270| 
+   271| 
+-----
+   275| 
+   276| 
+   277| \section{Introduction}
+   278| In this paper we consider a question about the sufficiency of certain ``bump'' conditions for the boundedness of all Calder\'on-Zygmund operators. Precisely, we consider two functions $u, v$, positive almost everywhere, and ask a question:
+   279| \begin{equation}
+   280| \label{mainquestion}
+   281| \begin{aligned}
+   282| &\text{ When there  exists a constant}\; C,\;\text{ such that for every function} 
+-----
+   308| Notice that $\Phi(t)=t$ gives the normalized $L^1$ norm, and $\Phi(t)=t^p$ gives the normalized $L^p$ norm. 
+   309| 
+   310| 
+   311| \subsection{History of the question}
+   312| \label{history}
+   313| 
+   314| An interesting ``bump" conjecture was open for quite a while, and it was recently 
+   315| solved independently and at the same time by two quite distinct (but having some 
+-----
+   316| fundamental similarity) methods . One solution, due to Andrei Lerner, uses {\it local sharp maximal function} approach, see \cite{Le}. Another solution, due to 
+   317| Nazarov--Reznikov--Treil--Volberg \cite{NRTV} used a Bellman function technique, 
+   318| but with a new twist, the Bellman function of \cite{NRTV} depends on infinitely many variables. This bump conjecture is the statement that replaces
+-----
+   319| the left hand side of \eqref{a2} by  its ``bumped-up" version, conjecturing that this version is now sufficient for the boundedness of all \cz operators. Thus, it introduces the bumped $A_2$ condition:
+   320| \begin{equation}
+   321| \label{ba2}
+   322| \|u\|_{L^\Phi_I} \cdot \|v\|_{L^\Phi_I} \leqslant C\,.
+-----
+   323| \end{equation}
+-----
+   329| \Phi \;\text{is convex increasing function such that}\;\int_1^\infty \frac{dt}{\Phi(t)} <\infty\,.
+   330| \end{equation}
+   331| 
+   332| The bump conjecture itself (see \cite{CUP99}, \cite{CUPpisa}, \cite{CUP00b}, \cite{CUMaP07}, \cite{CUMaP12}, \cite{CUMaPbook}) reads now: given that two weights $u, v$ satisfy \eqref{ba2} and $\Phi$ in \eqref{ba2} satisfies \eqref{intPhi}, prove that
+   333| any \cz operator is bounded from $L^2(u)$ into $L^(v)$ in the sense \eqref{mainquestion} stated above.
+   334| 
+   335| This has been proved, as  we already mentioned in \cite{Le} and in \cite{NRTV}. 
+   336| However, a very natural conjecture is that \eqref{ba2} can be weakening even more. 
+-----
+   337| Namely, we want to bump only one weight at a time. We get the following quite natural one-sided bump assumption:
+   338| \begin{equation}
+   339| \label{1sba2}
+   340| \begin{aligned}
+-----
+   346| \end{aligned}
+   347| \end{equation}
+   348| 
+   349| And now one-sided bump conjecture is the following statement:
+   350| suppose \eqref{1sba2} holds for all intervals (cubes), and suppose $\Phi$ 
+   351| satisfies integrability condition \eqref{intPhi}, then any \cz operator is bounded from $L^2(u)$ into $L^2(v)$ in the sense \eqref{mainquestion} stated above.
+   352| 
+   353| The attempt to prove this has been done in \cite{CURV}. But we could do this only for {\it some} $\Phi$. 
+-----
+   355| 
+   356| The present approach is slightly more propitious, because Bellman technique is ``reversible". 
+   357| We actually manage to prove by Bellman technique only slightly more general result than in \cite{CURV}. 
+   358| However, this ``reversibility" feature probably indicates that the one sided bump conjecture in full generality (for all $\Phi$ subject to \eqref{intPhi}) might be actually wrong.
+   359| 
+   360| Recently M. Lacey \cite{L} using a parallel corona argument generalized the results of this paper to the case $p\not=2$ and to a more general bump condition. 
+   361| \section{A construction from ~\cite{NRTV}}
+   362| \label{co}
+-----
+   404| 
+   405| \section{The main results. Boundedness and weak boundedness.}
+   406| \label{main}
+   407| Given a function $\Phi$, satisfying \eqref{intPhi}, build the corresponding function $\Psi$ as in Section \ref{co}.  We prove the following theorems. Regularity conditions are not very important, but the last condition in the statement of the theorem is actually an important restriction. This is the
+   408| We give a non-standard definition.
+   409| 
+   410| \begin{defin}\label{weaklyconc}
+   411| A function $f$ is ``weakly concave'' on its domain, if for any numbers $x_1, \ldots, x_n$ and $\la_1, \ldots, \la_n$, such that $0\leqslant \la_j\leqslant 1$, 
+-----
+  1048| \section{Why function $\ep$ was so needed?}
+  1049| \label{whyB2}
+  1050| 
+  1051| Integrability condition \eqref{intep} on function $\ep$ was used in constructing $B_2$ in a very essential way. A natural question arises, why not to get rid of $\ep$? 
+  1052| Suppose  we can build function $B$ in the domain $\widehat\Omega$ such that
+  1053| $$
+  1054| \widehat\Om = \{(u,v,L,A)\colon 0\leqslant A \leqslant 1; \; u,v,L \geqslant 0; \; uv\leqslant \delta; \; L\leqslant P\cdot \sqrt{uv}\}.
+  1055| $$
+-----
+  1070| Looking at the proof of Theorem \ref{mainineq} we immediately see that this $B$ can replace our $B_2$ in this proof and, thus, give us \eqref{glav}
+  1071| {\it without} any extra conditions on $\Phi$ or corresponding $\Psi$ apart a necessary condition of integrability: $\int^\infty\frac{dt}{\Phi(t)}<\infty$.
+  1072| 
+  1073| Hence, the existence of such a function would prove (as we have explained before) the one-sided bump conjecture in full generality. 
+  1074| 
+  1075| \medskip
+  1076| 
+  1077| \begin{zamech}
+-----
+  1149|  $B_0$ is attained either for $L(u,v, A)= uv$ or $L(u,v, A)=P\,\sqrt{uv}$.  It is easy to see that we can 
+  1150|  fix one of this choices (may be by making $S$ smaller).
+  1151|  So suppose maximum is attained for $v\in S_{A,u}$ for $L(u,v, A)= uv$. Let us start to vary $A,u$ a bit. 
+  1152|  We will see that the set of $A,u$, where the closure of $I_{A,u}$ is not the whole $[0,1/u]$ is an open set $G$.
+  1153|  Foliating $\{(u, v,  \,A)\colon (A,u)\in G, v\in S_{A,u}\}$ by surfaces $uv=const$ we see that $\frac{\pd L(u,v, A)}{\pd A} =0$ on $G$.
+  1154|  
+  1155|  Then again $\frac{\pd B}{\pd L}(u, v, L(u,v, A), A)\cdot \frac{\pd L}{\pd A}(u,v, A) =0$, and \eqref{oce} is thus  valid because of  equality \eqref{rav}.
+  1156| 
+-----
+  1335|   Birkhauser, Basel, (2011).
+  1336| 
+  1337| 
+  1338| \bibitem{CUMaP07} {\sc D. Cruz-Uribe, J. M. Martell, C. P\'erez,} {\em Sharp two-weight inequalities for singular integrals, with applications to the Hilbert transform and the Sarason conjecture}. Adv. Math. 216 (2007), no. 2, 647--676.
+  1339| 
+  1340| \bibitem{CUP99}
+  1341| {\sc D.~Cruz-Uribe and C.~P{\'e}rez},
+  1342| {\em Sharp two-weight, weak-type norm inequalities for singular integral
+-----
+  1378| 
+  1379| %\bibitem{HPTV} {\sc T. Hyt\"{o}nen, C. P\'erez, S. Treil, A. Volberg}, {\em  Sharp weighted estimates for dyadic shifts and the $A_2$ conjecture}, arXiv:1010.0755v2;
+  1380| 
+  1381| \bibitem{L}{\sc M. Lacey} {\it On the Separated Bumps Conjecture for Calderon-Zygmund Operators}, arXiv:1310.3507.
+  1382| 
+  1383| \bibitem{LeBLMS} {\sc A. Lerner} {\it A pointwise estimate for local sharp maximal function with applications to singular integrals.} Bull. London Math. Soc., 42:843--856, 2010.
+  1384| 
+  1385| \bibitem{Le} {\sc A. Lerner} {\it A simple proof of $A_2$ conjecture}, Intern. Math. Res. Notices {\bf IMRN}, 2012.
+-----
+  1386| 
+  1387| \bibitem{Ler} {\sc A. Lerner} {\it On an estimate of Calder\'on--Zygmund operators by dyadic positive operators,} arXiv:1202.1860.
+  1388| 
+  1389| %\bibitem{LPR} {\sc M. Lacey, S. Petermichl, M. Reguera}, {\it Sharp
+-----
+  1396| 
+  1397| %\bibitem{NRVV} {\sc F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg}, {\em $A_1$ conjecture: weak norm estimates of weighted singular operators and Bellman functions}, Preprint, 1--10, 2011, sashavolberg.wordpress.com.
+  1398| 
+  1399| \bibitem{NRTV} {\sc F. Nazarov, A. Reznikov, S. Treil, A. Volberg}, {\em A Bellman function proof of the $L^2$ bump conjecture},  arXiv:1202.2406.
+  1400| 
+  1401| \bibitem{NTV} {\sc F. Nazarov, S. Treil, A. Volberg,} {\it Bellman
+  1402|     function and two-weight inequality for martingale transform.},
+  1403|   J. of Amer. Math.Soc., {\bf 12}, (1999), no. 4, 909--928

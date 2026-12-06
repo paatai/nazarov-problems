@@ -1,0 +1,47 @@
+===== data/src/P102/Nekom_new.tex (3168 lines, 4 hits)
+-----
+  1400| It turns out, however, that unlike in the case when the integrand belongs to the projective tensor product $L^\be\hat\otimes L^\be\hat\otimes L^\be$, triple operator integrals with integrands in the Haagerup tensor product 
+  1401| $L^\be\!\otimes_{\rm h}\!L^\be\!\otimes_{\rm h}\!L^\be$ do not possess property
+  1402| \rf{bep} with $p<2$; this will be established in \S~\ref{2c}. As for property \rf{pq}, we will show in \S~\ref{SvNtoi} that for integrands in 
+  1403| $L^\be\!\otimes_{\rm h}\!L^\be\!\otimes_{\rm h}\!L^\be$, property \rf{pq} holds under the assumption $1/p+1/q\le1/2$. We do not know whether \rf{pq} can hold 
+  1404| if $1/p+1/q>1/2$.
+  1405| 
+  1406| \
+  1407| 
+-----
+  2269| \|f(A_1,B_1)-f(A_2,B_2)\|_{\bS_2}\le\const\|f\|_{\Lip}
+  2270| \max\big\{\|A_1-A_2\|_{\bS_2},\|B_1-B_2\|_{\bS_2}\big\}
+  2271| \ey
+  2272| for arbitrary pairs $(A_1,B_1)$ and $(A_2,B_2)$ of {\it commuting} self-adjoint operators such that $A_1-A_2\in\bS_2$ and $B_1-B_2\in\bS_2$. As we have mentioned in the introduction, the same is true in the Schatten--von Neumann norm $\bS_p$ with $1<p<\be$ which was proved recently in \cite{KPSS}. W
+  2273| 
+  2274| \
+  2275| 
+  2276| \section{\bf No Lipschitz type estimates in the operator norm\\ and in the 
+-----
+  2837| 
+  2838| By $\|\cdot\|_{\mB}$ we mean the operator norm in the space of $(2n+1)\times(2n+1)$ matrices.
+  2839| 
+  2840| Theorem \ref{razperu} can be proved straightforwardly. We leave it as an exercise.
+  2841| 
+  2842| \begin{cor}
+  2843| \label{sleu}
+  2844| Let $f$ be a trigonometric polynomial of degree at most $n$ in each variable.
+-----
+  3023| Translation of Math. Monogr., vol. 150, 1996.
+  3024| 
+  3025| \bibitem[Mc]{Mc}
+  3026| {\sc A. McIntosh}, {\em Counterexample to a question on commutators},
+  3027| Proc. Amer. Math. Soc. {\bf29} (1971) 337--340.
+  3028| 
+  3029| %\bibitem[NP1]{NP0} {\sc F.L. Nazarov} and {V.V. Peller}, {\em Lipschitz functions of perturbed operators}, C.R. Acad. Sci. Paris, S\'er I {\bf347} (2009), 857--862.
+  3030| 
+===== data/src/P102/classstartscr.tex (176 lines, 1 hits)
+-----
+   153| \newtheorem{prop}[thm]{Proposition}
+   154| \newtheorem{cor}[thm]{\hspace{\parindent}Corollary}
+   155| \newtheorem{lem}[thm]{\hspace{\parindent}Lemma}
+   156| \newtheorem{conj}[thm]{Conjecture}
+   157| \newtheorem{exa}[thm]{Example}
+   158| \newtheorem{defn}[thm]{Definition}
+   159| 
+   160| 

@@ -1,0 +1,19 @@
+===== data/src/P138/main.tex (2824 lines, 2 hits)
+-----
+   537| both on the space and the Fourier sides.
+   538| 
+   539| On the other hand, it is important to note that the functions $a_\lambda, b_\mu$ depend on $s$ and that
+   540| we do not know whether there exists a similar interpolation formula convergent in the topology of the Schwartz space $\mathcal S$.
+   541| 
+   542| \medskip\noindent{\em Proof of Corollary~\ref{thm-interpol}}:
+   543| By Claim~\ref{claim:separation}, we can assume that the pair $(\Lam, M)$ is separated.
+   544| 
+-----
+   871| Therefore, if $(\Lambda, M)$ is a supercritical pair with $p=q=2$, the linear space
+   872| $\{ f\in\mathcal H\colon f|_\Lambda = 0, \widehat{f}|_M = 0\}$
+   873| can be only finite-dimensional.
+   874| Unfortunately, we did not succeed in finding a short way to conclude from here
+   875| that this linear space contains only the identically vanishing function.
+   876| Nevertheless, the same idea based on the Poincar\'e--Wirtinger inequality
+   877| will play a crucial role in the proof of the uniqueness part of Theorem~\ref{thm-prelim}.
+   878| 

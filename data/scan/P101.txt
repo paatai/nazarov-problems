@@ -1,0 +1,34 @@
+===== data/src/P101/main.tex (1445 lines, 5 hits)
+-----
+    40| \newtheorem{theorem}{Theorem}
+    41| 
+    42| \newtheorem{lemma}{Lemma}
+    43| \newtheorem{question}[theorem]{Question}
+    44| \newtheorem{proposition}[equation]{Proposition}
+    45| \newtheorem{corollary}[theorem]{Corollary}
+    46| \newtheorem{conjecture}[equation]{Conjecture}
+    47| \newtheorem{definition}[equation]{Definition}
+-----
+    48| \newtheorem{note}[equation]{Note}
+    49| \newtheorem{myItem}[equation]{}
+    50| \newtheorem{claim}[equation]{Claim}
+-----
+   184| 
+   185| We find the asymptotics of the counting function of zeroes of random entire functions
+   186| represented by Rademacher Taylor series. We also give the asymptotics of the weighted counting
+   187| function, which takes into account the arguments of zeroes. These results answer several questions
+   188| left open after the pioneering work of Littlewood and Offord of 1948.
+   189| 
+   190| The proofs are based on our recent result on the logarithmic integrability of Rademacher Fourier series.
+   191| 
+-----
+   192| \end{abstract}
+-----
+   431| approach to this special case, which is based on estimates for the concentration function combined with some
+   432| tools from potential theory. Their approach works for a very general class of non-degenerate i.i.d.
+   433| random variables $\chi_k$ (it needs only that $\cE \bigl\{ \log^+|\chi_k| \bigr\} <\infty $).
+   434| However, it seems that their approach should not work when $|a_k|$ does not have a very regular behavior.
+   435| 
+   436| Yet another approach was recently developed by Borichev, Nishry and Sodin in~\cite{BNS}. That approach works for certain
+   437| correlated stationary sequences $\chi_k$ as well as for some pseudo-random sequences of arithmetic origin, but still
+   438| requires a high regularity of the non-random sequence $\{ |a_k| \}$.

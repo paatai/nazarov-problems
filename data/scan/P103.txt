@@ -1,0 +1,102 @@
+===== data/src/P103/lastversion.tex (1885 lines, 12 hits)
+-----
+    61| 
+    62| \theoremstyle{definition}
+    63| \newtheorem{definition}[theorem]{Definition}
+    64| \newtheorem{que}[theorem]{Question}
+    65| \newtheorem{con}[theorem]{Conjecture}
+    66| 
+    67| \theoremstyle{remark}
+    68| \newtheorem{remark}[theorem]{Remark}
+-----
+    69| 
+-----
+   151| of an artist or a town architect, but from that of a mason, a carpenter, or an engineer. When looking at an equine
+   152| statue, such a person marvels not so much at the flaring nostrils of the steed or the majestic posture of the rider, but rather at the amazing balance that allows the whole heavy composition to rest on its foundation touching it only by the two rear hoofs of the horse.
+   153| 
+   154| If you look at mathematics, or anything else, from this point of view, another landscape will open to your eyes:
+   155| not that of towers rising to the sky, wide streets and blossoming gardens, but that of the intricate machinery that makes
+   156| the whole city tick in unison: water pumps, electric lines, networks of tunnels and bridges, and so on up to
+   157| the concave shape of the pavements and the sewer ditches around them.
+   158| 
+-----
+   212| The (small) cost to pay
+   213| is that the formalization of the multiweight problem most suitable for our exposition is somewhat different from the
+   214| commonly used one, though the translation from our language to the standard one is immediate, and we state the main result in this
+   215| book (the ``$A_p$-conjecture" about the sharp dependence of the operator norms in weighted $L^p$ spaces on the
+   216| joint Muckenhoupt norm of weights) in both forms in the final sections.
+   217| 
+   218| The history of dyadic techniques and weighted norm inequalities merits a separate volume. If such a monograph were ever
+   219| written  it would probably be longer than our entire exposition even if restricted to stating merely who did what
+-----
+   233| 
+   234| 
+   235| \section{Dyadic cubes and lattices}
+   236| By a cube in ${\mathbb R}^n$ of sidelength $l$ we always mean a half-open cube
+   237| $$Q=[x_1,x_1+l)\times\dots\times[x_n,x_n+l)\quad(x=(x_1,\dots,x_n)\in {\mathbb R}^n,l>0)$$
+   238| with sides parallel to the coordinate axes. We will call the point $x$ the ``corner"
+   239| of the cube $Q$ and denote it by $x(Q)$. It will be also convenient to introduce the notation $c(Q)$
+   240| for the ``center" $x+\frac{1}{2}(l,\dots,l)$ of $Q$ and $\ell_Q$ for the sidelength of $Q$.
+-----
+   362| Let $Q',Q''\in \md$. Then $Q'\in{\mathcal D}(Q_{j'})$ and $Q''\in{\mathcal D}(Q_{j''})$ for some $j',j''$. The cube $Q_{\max(j',j'')}\in\md$ is a common ancestor of
+   363| $Q',Q''$.
+   364| \item
+   365| $\text{int}Q_j$ is an expanding chain of open sets covering the entire space, so any compact will get absorbed sooner or later.
+   366| \end{enumerate}
+   367| 
+   368| \medskip
+   369| 
+-----
+   485| We see that we can cover $Q$ by the union of few adjacent cubes of comparable size though. More precisely, if we take the dyadic cube $Q_2$
+   486| containing $x(Q)$ and such that $\ell_Q/2<\ell_{Q_2}\le \ell_Q$, then
+   487| $$Q\subset \widetilde Q_2=x(Q_2)+3(Q_2-x(Q_2))$$
+   488| (this cube with the same corner as $Q_2$ but of triple size is comprised of $3^n$ lattice cubes). Unfortunately, the set
+   489| $\widetilde\md=\{\widetilde Q:Q\in\md\}$ is not a dyadic lattice. Or is it? No, of course not: the cubes in $\widetilde \md$ overlap in fancy
+   490| ways, which is not allowed for cubes in one lattice. In {\em one} lattice? And now the next logical step is inevitable: $\widetilde \md$ is not a {\em single}
+   491| lattice, indeed, but it is a union of {\em several} ($3^n$) dyadic lattices.
+   492| 
+-----
+  1094| $$Tf(x)=\int_{{\mathbb R}^n}K(x,y)f(y)dy$$
+  1095| with the so-called Calder\'on-Zygmund kernels.
+  1096| The development of the classical non-weighted theory of linear Calder\'on-Zygmund operators (even for the special case of the Hilbert transform)
+  1097| is beyond the scope of this book. An interested reader can find a good exposition in \cite{GR,G,S}.
+  1098| We will just note here that the main 3 properties that make the whole theory work are the following.
+  1099| 
+  1100| \medskip
+  1101| \begin{enumerate}
+-----
+  1474| \section[Elementary weighted theory]{Elementary weighted theory of sparse multilinear forms}
+  1475| The result of the previous section shows that, when building the theory of weighted norm inequalities for Calder\'on-Zygmund
+  1476| operators, we can (at least, as a  first approximation) forget about the Calder\'on-Zygmund theory altogether and just
+  1477| consider sparse operators ${\mathcal A}_{\s,m}$ instead. How much information will be lost on this way? This question is still
+  1478| awaiting its answer because the fit is pretty tight but not perfectly tight. At this point we prefer to abstain from
+  1479| discussing this issue in the hope that more light will be shed on it in the near future.
+  1480| 
+  1481| Now fix $\s$ and consider the simplest linear one-weight problem of finding a necessary and sufficient condition for ${\mathcal A}_{\s,1}$ to be bounded on $L^p(v)$, where $0< v\in L^1_{\text{loc}}$ is some weight and $p\in (1,+\infty)$.
+-----
+  1585| \end{proof}
+  1586| 
+  1587| \section{A bound for weighted sparse multilinear forms}
+  1588| We now return to the questions of when the inequality
+  1589| \begin{equation}\label{first}
+  1590| \sum_{Q\in\s}\left(\prod_{i=1}^m(f_iw_i)_Q^{r_i}\right)|Q|\le K\prod_{i=1}^m\Big(\int_{{\mathbb R}^n}f_i^{p_i}w_i\Big)^{r_i/p_i},
+  1591| \end{equation}
+  1592|  holds for all nonnegative $f_i\in L^{p_i}(w_i)$ with some $K>0$ and of how to find a good estimate for $K$ in terms of some
+-----
+  1809| The main result of Section 10,
+  1810| Theorem \ref{oscbound}, has been well known in the local form, i.e., for functions defined on some cube $Q\subset {\mathbb R}^n$ (see, for instance, Hyt\"onen \cite{Hyt2}) .
+  1811| 
+  1812| The linear case of Theorem \ref{mainthm} with $p=2$ has become known as the ``$A_2$ conjecture''. It was first proved
+  1813| for the Hilbert transform by Petermichl \cite{P} and for general Calder\'on-Zygmund operators by Hyt\"onen \cite{Hyt1}.
+  1814| The approach based on dyadic sparse operators is due to Lerner \cite{L2},
+  1815| where a weaker form of Theorem \ref{point} with the Banach function space norm estimate instead of the pointwise estimate was obtained. 
+  1816| 
+-----
+  1855| M. Lacey, {\it An elementary proof of the $A_2$ bound}, preprint. Available at ArXiv: 1501.05818
+  1856| 
+  1857| \bibitem{L2}
+  1858| A.K. Lerner, {\it A simple proof of the $A_2$ conjecture}, Int. Math. Res. Not., 2013, no.  14,
+  1859| 3159--3170. Also see arXiv:1202.2824
+  1860| 
+  1861| \bibitem{LOPTT}
+  1862| A.K. Lerner, S. Ombrosi, C. P\'erez, R.H. Torres and R. Trujillo-Gonz\'alez,

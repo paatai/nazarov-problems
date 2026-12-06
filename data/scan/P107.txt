@@ -1,0 +1,88 @@
+===== data/src/P107/main.tex (670 lines, 10 hits)
+-----
+    55| \newtheorem{lm}[thm]{Lemma}
+    56| \newtheorem{cor}[thm]{Corollary}
+    57| \newtheorem{prop}[thm]{Proposition}
+    58| \newtheorem{conj}[thm]{Conjecture}
+    59| \newcommand{\dd}{\mathrm{d}}
+    60| 
+    61| \theoremstyle{definition}
+    62| \newtheorem{df}[thm]{Definition}
+-----
+    84| \newtheorem{problem}{Problem}
+    85| \newtheorem{lemma}{Lemma}
+    86| \newtheorem{corollary}{Corollary}
+    87| \newtheorem{conjecture}[theorem]{Conjecture}
+    88| \newtheorem{definition}{Definition}
+    89| \newtheorem{example}[theorem]{Example}
+    90| \newtheorem{remark}{Remark}
+    91| \newtheorem{conclusion}{Conclusion}
+-----
+    92| \newtheorem*{question}{Question}
+    93| \newtheorem{proposition}{Proposition}
+    94| 
+    95| \newcommand{\La}{\langle}
+    96| \newcommand{\Ra}{\rangle}
+-----
+   167| \keywords{The maximal function operator, centered maximal function, uncentered maximal function, lower bounds, singular integral operators, convex bodies, Bellman function, dyadic cubes}
+   168| 
+   169| \begin{abstract}
+   170| In this paper we address the following question: given $ p\in (1,\infty)$, $n \geq 1$, does there exists a constant $A(p,n)>1$ such that $\| M f\|_{L^{p}}\geq A(n,p) \| f\|_{L^{p}}$ for any nonnegative $f \in L^{p}(\mathbb{R}^{n})$, where $Mf$ is a maximal function operator defined over the family o
+   171| \end{abstract}
+   172| 
+   173| 
+   174| \date{}
+-----
+   193| \end{align}
+   194| \end{theorem}
+   195| 
+   196| This result answers a question raised to the authors by Andrei Lerner during his visit to Kent State. In the case $n=1$ and $\lambda =1$, Theorem~\ref{maxin} is due to Lerner \cite{ler}.  There had recently been some activity in understanding the analogous problem for dyadic maximal operators, see  
+   197| 
+   198| Theorem~\ref{mth} does not hold in general for the centered maximal function operator $M_{0}f$. Indeed, let $K$ be the unit ball in $\mathbb{R}^{n}$, $n \geq 3$. Take $f(x) = \min\{|x|^{2-n},1\}$ where $p>\frac{n}{n-2}$. Then $f \in L^{p}(\mathbb{R}^{n})$, and, since $f$ is superharmonic, we have $M
+   199| 
+   200| % (Commented) We do not have such examples for the remaining set of exponents $p$ and $n$  because if we had a function  $f \in L^{p}(\mathbb{R}^{n})$ with $\| M_{0} f \|_{p} = \| f\|_{p}$ then we would have $M_{0}f =f$, and thus $f$ would be superharominic.  
+-----
+   205| 
+   206| In Section~\ref{unc} we provide a simple proof of Theorem~\ref{mth} in the case when $\lambda=1$. In Section~\ref{acen} we adapt the proof to the general case  $\lambda\in (0,1)$.
+   207| 
+   208| Let us now make a few remarks about the nature of the constant $A(n,p,\lambda)$.  Our proof yields   $A(n,p,\lambda) = 1+\eps(n,p,\lambda)$, where $\eps(n,p,\lambda)$ decays exponentially with the dimension $n$.  This dependence is a direct consequence of our use of the Besicovitch covering lemma, a
+   209| 
+   210| 
+   211| 
+   212| 
+-----
+   250| \| M_{\mathcal{Q}} f\|_{L^{p}}\geq \left(\frac{p}{p-1}\right)^{1/p} \| f\|_{L^{p}} \quad \text{for all} \quad f\geq 0, \; f\in L^{p}(\mathbb{R}^{n}).
+   251| \end{align}
+   252| \end{corollary}
+   253| We wonder if the constant $\bigl(\frac{p}{p-1}\bigl)^{1/p}$ is the best possible in Corollary~\ref{cor1}. In~\cite{ler} Lerner obtained (\ref{sharp}) in one dimensional case, i.e., $n=1$. We think that the argument presented in~\cite{ler} (see also Remark~\ref{sun} in Section~\ref{belmanchik}) does 
+   254| 
+   255| \bigskip
+   256| 
+   257|  It is not difficult to see that the set of dyadic cubes $\mathcal{Q}$   in $\mathbb{R}^{n}$ is $2^{n}$-dense, and this is the smallest $\lambda$ one can choose. In this case we recover the inequality proved by  Melas, Nikolidakis and Stavropoulos (see~\cite{MNS1}).
+-----
+   322| 
+   323| %The first property is consequence of Lemma A. For the second property, notice that if $f(x)>t$ then there is the maximal set  $K' \in \mathcal{K}$ by inclusion with center at $x$ such that  $\av{f}{K'}=t$. Clearly $K$ belongs to $\mathcal{K}(t)$. Since the extracted cover has a set $K_{t,\ell}$ suc
+   324| 
+   325| Unfortunately it is not true that if $t> M_{\lambda}f(x)$ then $\psi(x,t)=0$, and therefore we cannot repeat the proof as in the previous section.  However, to compensate for the lack  of this property we  will prove the following dichotomy.
+   326| \begin{lemma}\label{either}
+   327| For every $\varepsilon \in (0,1)$  there exists $\eta>0$ such that for every $K \in \mathcal{K}$ and any function $f\geq 0$,  either
+   328| \begin{align}
+   329| &\int_{K}M_{\lambda}f(x)dx \geq  (1+\eta) \int_{K} f(x)dx, \quad \text{or} \label{pmd}\\
+-----
+   357| \frac{B(n)}{\eta(p-1)\lambda^{-n(p-1)}}(\|M_{\lambda}f\|_{p}^{p} - \|f\|_{p}^{p})&\geq \frac{1}{\eta}\int_{\mathbb{R}^{n}}\int_{0}^{\infty} [M_{\lambda}f(x)  - f(x)] \psi_{1}(x,t) t^{p-2}dt dx \nonumber\\
+   358| &\geq  \int_{\mathbb{R}^{n}} \int_{0}^{\infty} f(x) \psi_{1}(x,t) t^{p-2}dtdx. \label{pirbolo}
+   359| \end{align}
+   360| Unfortunately we do know that $\psi_{1} \geq 1$ on the set $\{t<f(x)\}$, but instead only that $\psi_{1} +\psi_{2} \geq 1$, and so we need to invoke the function $\psi_{2}$.
+   361| 
+   362| We have $\int_{K''_{t,\ell}} t dx= \int_{K''_{t,\ell}}f(x)dx$, and so $(1-\varepsilon)^{-n} \int_{(1-\varepsilon)K''_{t,\ell}} tdx = \int_{K''_{t,\ell}}f(x)dx$.   Tonelli's theorem  therefore yields that
+   363| \begin{align}\label{meore}
+   364| (1-\varepsilon)^{-n} \int_{\mathbb{R}^{n}} \int_{0}^{\infty} \psi^{\eps}_{2}(x,t) t^{p-1} dtdx  =   \int_{\mathbb{R}^{n}}\int_{0}^{\infty} f(x)\psi_{2}(x,t)t^{p-2}dtdx.
+-----
+   511| \begin{align}\label{grafakos}
+   512| t | \{x : (M_{R} f)(x)>t \}| = \int_{\{x\,  :\,  (M_{R} f)(x)>t \}}f(s)ds
+   513| \end{align} 
+   514| (for example, see Lemma~1 in \cite{gr}). Now multiplying  both sides of  (\ref{grafakos}) by $t^{p-2}$ and integrating from $0$ to $\infty$  with respect to $dt$ we obtain $\frac{\| M_{R}f\|_{p}^{p}}{p} = \frac{1}{p-1}\int_{\mathbb{R}}f (M_{R}f)^{p}$. Therefore $\frac{\| Mf \|^{p}_{p}}{p} \geq \frac
+   515| \bigskip 
+   516| \subsection*{Remark 2}
+   517|  We  omit  the explanation of why we consider this special function $B(x,y,z; \lambda)$ because it is not necessary for the formal proof. However, the reason lies in the geometry of the solution of the relevant homogeneous Monge--Amp\`ere equation. The function appeared for the first time in ~\cite{
+   518|  %We consider the following extremal problem 

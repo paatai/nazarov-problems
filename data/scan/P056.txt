@@ -1,0 +1,10 @@
+===== data/src/P056/main.tex (908 lines, 1 hits)
+-----
+   537| to consider provided $A$ was chosen large enough. The same bound
+   538| holds for any point $x_0$ where $M(s)$ is attained and by continuity
+   539| in some neighborhoods of such points. So, we have \eqref{infin1} in
+   540| some open set $U$. Due to smoothness of $\psi$, away from $U$ we
+   541| have
+   542| $$
+   543| \max\limits_{x\not\in U}|\psi(x,\tau)|< M(\tau)
+   544| $$

@@ -1,0 +1,41 @@
+===== data/src/P026/main.tex (875 lines, 5 hits)
+-----
+   699| $$
+   700| that proves (1.6). \hfill $ \Box $
+   701| 
+   702| \section{Remarks and questions}
+   703| 
+   704| {\bf 6.1 Beurling's theorem.} Beurling \cite[p.~396--403]{Beurling} gave
+   705| a general quasianalyticity condition which contains those of
+   706| Bernstein and Denjoy-Carleman. Here, we formulate a special case
+-----
+   725| proof which however is essentially weaker than Theorem~A above and
+   726| Theorem~B from the part I \cite{NSV} of this work.
+   727| 
+   728| It seems to be interesting to obtain another proof of Beurling's theorem
+   729| by means of the constructive function theory and to get its quantitative
+   730| version in a sharp form.
+   731| 
+   732| \medskip\par\noindent{\bf 6.2 Potential theory approach. } A minute
+-----
+   749| the trivial limiting cases $ c=0 $ and $ c=1 $. Probably, our 
+   750| polynomial comparison lemma (combined with a suitable atomization of the 
+   751| Riesz measure $ \mu $) yields an ``asymptotic'' lower bound $ 
+   752| |E|^{c+\epsilon} $. However, it seems more natural to treat this problem 
+   753| by means of potential theory.  
+   754| 
+   755| One can also ask a similar question replacing the unit interval by the 
+   756| unit disk. In this case, probably, one should deal with capacity instead 
+-----
+   757| of linear measure.
+   758| \bigskip
+   759| 
+-----
+   799| \newblock{German transl. Math. Ann. {\bf 77} (1916), 213--258.}
+   800| 
+   801| \bibitem{Mergelyan} {\sc S. Mergelyan},
+   802| \newblock{\em Some questions of the constructive function theory},
+   803| \newblock{Proc. of the Steklov Math. Inst., Vol. \rm{XXXVII}, Moscow,
+   804| 1951. (in Russian)}
+   805| 
+   806| %\bibitem{MMR} {\sc G. V. Milovanovi\'c, D.~S.~Mitrinovi\'c and 

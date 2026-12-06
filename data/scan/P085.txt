@@ -1,0 +1,64 @@
+===== data/src/P085/main.tex (1665 lines, 7 hits)
+-----
+    78| \newtheorem{proposition}[equation]{Proposition}
+    79| \newtheorem{corollary}[equation]{Corollary}
+    80| \newtheorem{lemma}[equation]{Lemma}
+    81| \newtheorem{conjecture}[equation]{Conjecture}
+    82| 
+    83| \theoremstyle{definition}
+    84| \newtheorem{definition}[equation]{Definition}
+    85| 
+-----
+   125| \maketitle
+   126| 
+   127| \begin{abstract}
+   128| We prove a local $Tb$ theorem under close to minimal (up to certain `buffering') integrability assumptions, conjectured by S.~Hofmann (El Escorial, 2008): Every cube is assumed to support two non-degenerate functions $b^1_Q\in L^p$ and $b^2_Q\in L^q$ such that $1_{2Q}Tb^1_Q\in L^{q'}$ and $1_{2Q}T^*
+   129| \end{abstract}
+   130| 
+   131| \setcounter{tocdepth}{1}
+   132| \tableofcontents
+-----
+   145| \begin{equation}\label{eq:Hofmann}
+   146|   b^1_Q\in L^p,\quad b^2_Q\in L^q,\quad 1_QTb^1_Q\in L^{q'},\quad 1_QT^*b^2_Q\in L^{p'}
+   147| \end{equation}
+   148| for any $p,q\in(1,\infty)$, where the different $L^r$ norms are appropriately scaled relative to $\abs{Q}$. The question then became whether these testing conditions for the model case also suffice for genuine singular integral operators. This was the first of the four open problems on local $Tb$ th
+   149| 
+   150| Towards the solution of Hofmann's problem, the following developments have taken place. First, Hofmann's \cite{Hof:unpubl} positive result concerning the case $b^i_Q\in L^2$, $T_i b^i_Q\in L^{2+\eps}$. Next, Auscher and Yang's \cite{AY} elimination of the $\eps>0$ by a reduction to the dyadic case. 
+   151| 
+   152| In the paper at hand, we solve a buffered version of Hofmann's problem for all exponents $p,q\in(1,\infty)$; namely, we strengthen the last two inclusions in \eqref{eq:Hofmann} to
+-----
+   165| \end{equation}
+   166| with appropriate uniform scaling. As we will prove, \eqref{eq:new} for $u=v<\min\{p,q,p',q'\}$ is a consequence of \eqref{eq:Hofmann}. But \eqref{eq:new} seems more natural in the sense that (unlike \eqref{eq:Hofmann} in the super-duality case $1/p+1/q>1$) it is obviously necessary for the $L^2$-bou
+   167| 
+   168| Our method of proving this result is new in the context of Hofmann's problem, although borrowed from other developments in the $Tb$ circle of ideas, in particular, the approach to Vitushkin's conjecture by Nazarov, Treil and Volberg \cite{NTV:Vitushkin}. Namely, we show that it is possible to pertur
+   169| \begin{equation*}
+   170|   T_\Phi f(x):=\int_{\R^d}K_\Phi(x,y)f(y)\ud y,\qquad K_\Phi(x,y):=\frac{\abs{x-y}^{2m}K(x,y)}{\abs{x-y}^{2m}+\Phi(x)^m\Phi(y)^m},
+   171| \end{equation*}
+   172| for a suitably chosen nonnegative Lipschitz function $\Phi$. We can then run a local $Tb$ argument for the suppressed operator $T_\Phi$ and the bounded test functions $\tilde{b}_Q$. Once the boundedness of $T_\Phi$ has been established, this can be used to construct yet another set of bounded test f
+-----
+   308| and it suffices to fix a small enough $\delta>0$ in order to absorb the last term and complete the proof of Theorem~\ref{thm:main} in general.
+   309| \end{proof}
+   310| 
+   311| Let us then discuss the proof of Theorem~\ref{thm:main} for $1<u=p<\infty$; we will not pay explicit attention to the linear dependence required by Lemma~\ref{lem:reduction}, as it will be obvious by inspection. The proof consists of a reduction to the easier case of Hofmann's conjecture with the he
+   312| \begin{equation*}
+   313|   T_\Phi f(x):=\int K_\Phi(x,y)f(y)\ud y,\qquad K_\Phi(x,y):=\frac{\abs{x-y}^{2m}K(x,y)}{\abs{x-y}^{2m}+\Phi(x)^m\Phi(y)^m},
+   314| \end{equation*}
+   315| where $m\geq d/2$ is fixed.
+-----
+   373| for all $f,g\in L^{s'}(Q_0)$ ($L^{s'}$ functions supported on $Q_0$).
+   374| \end{proposition}
+   375| 
+   376| Note that $(\infty,t)$ accretive systems are in particular $(r,r')$ accretive systems for $r=\max\{4,t'\}<\infty$, $r'=\min\{\tfrac43,t\}\leq t$. Hence, in principle, we are in the setting of Hofmann's conjecture in the known case that $1/p+1/q=2/r\leq 1/2<1$. But contrary to the usual, we only assu
+   377| 
+   378| 
+   379| Assuming all the auxiliary results formulated above, we can now give:
+   380| 
+-----
+  1653| 
+  1654| \bibitem{NTV:Vitushkin}
+  1655| F.~Nazarov, S.~Treil, and A.~Volberg.
+  1656| \newblock The {$Tb$}-theorem on non-homogeneous spaces that proves a conjecture
+  1657|   of {V}itushkin.
+  1658| \newblock {\em Centre de Recerca Matem\`atica (Barcelona) Preprint}, 519:1--84,
+  1659|   2002.
+  1660| \newblock arXiv:1401.2479.

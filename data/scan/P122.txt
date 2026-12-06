@@ -1,0 +1,37 @@
+===== data/src/P122/main.tex (1078 lines, 4 hits)
+-----
+   290| 
+   291| The inequality (\ref{main}) itself is not new: it appeared in \cite{FFN} already. The novelty here is
+   292| that the gap condition is the only one we impose on the spectral measure $\mu$; no other a priori
+   293| assumptions of any kind are made about it. This seems to put our setup beyond the scope of the techniques 
+   294| used in \cite{FFN} despite the fact that our present argument follows the same approach. 
+   295| 
+   296| 
+   297| 
+-----
+   594| \int_{\R}(f+\varphi)\,d\nu\le e^{-cn}\sigma\Bigr\}
+   595| $. 
+   596| 
+   597| Notice that on the event in question, for $k=m+3N,\dots,m+4N$, we must have 
+   598| $$
+   599| 0\le f(k)+\varphi(k)\le \frac{1}{\beta_k}\int_{\mathbb R}(f+\varphi)\,d\nu
+   600| \le (m+4N+1)e^{-cn}\sigma\le ne^{-cn}\sigma\,.
+   601| $$
+-----
+   609| (2\pi)^{-\frac{N+1}2}(\det A)^{-\frac 12}\le 1\cdot\sigma^{-N-1}=\sigma^{-N-1}\,.
+   610| $$
+   611| On the other hand, on the event under consideration, $F$ belongs to a cube with sidelength $ne^{-cn}\sigma$ 
+   612| whose Euclidean volume is $(ne^{-cn}\sigma)^{N+1}$. Hence, the probability in question is at most 
+   613| $(ne^{-cn})^{N+1}\le e^{-c'n^2}$, provided that $n$ is not too small. The lemma is completely proved. 
+   614| \end{proof}
+   615| 
+   616| Let us make two remarks:
+-----
+   975| 
+   976| We want to make sure that $\sum_{k>K}e^{-\frac 12a_k^2}$ stays
+   977| well below $e^{-\wt CK^2}$ so that the subtraction in the probability estimate is harmless. 
+   978| It can be achieved, say, by putting $a_k=\sqrt{2(\wt CK^2+k)}$ for $k>K$, in which case the sum in question is bounded by
+   979| $e^{-\wt CK^2}\sum_{k>K}e^{-k}\le \frac 12e^{-\wt CK^2}$, so we still have the lower bound   
+   980| $\frac 12e^{-\wt CK^2}$ for the probability of the event we are interested in. 
+   981| 
+   982| Since we have already ensured that $\sum_{1\le k\le K}\frac{L^k}{k!}a_k<\frac a2$, it remains to choose $K$ 

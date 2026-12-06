@@ -1,0 +1,48 @@
+===== data/src/P141/main.tex (617 lines, 6 hits)
+-----
+    57| \end{equation}
+    58| always holds with some $C(A)\in(0,+\infty)$ depending on $A$ only. One can find this estimate, for instance, in \cite{BEK}, which goes back to 1999. For reader's convenience, we also present a proof in the appendix.
+    59| 
+    60| The question then becomes if (or when) this bound is asymptotically sharp for large $n$ up to the value of the numerical constant $C(A)$. As far as we know, in this form it has not been previously answered even for such natural and well-known families as Littlewood polynomials ($E_k=\{-1,1\}$) and N
+    61| ($E_k=\{0,(-1)^k\}$). In both cases the best published lower bounds for $r$ seem to be polylogarithmic in terms of $n$.  Some more substantial progress has been made for the polynomials with integer coefficients of height $1$ ($E_k=\{-1,0,1\}$). In this case it was shown in \cite{E} that $r\ge cn^{1
+    62| 
+    63| To motivate our next definition, let us consider one simple obstacle that prevents polynomials in $\mathcal P(\mathcal E)$ from having many roots in $[0,1]$ regardless of their degree. Suppose that the sequence $E_k$ is $M$-periodic ($E_{k+M}=E_k$ for all $k\in\mathbb N$) and $\sum_{k=1}^M \max E_k\
+    64| $$
+-----
+    65| P_n(x)=1+\frac{P(x)(1-x^{\ell M})}{1-x^M}+Q(x)+R(x)\,,
+-----
+   382| Thus, we shall not lose control over $|\lambda_{n,k}|$ before we encounter $\psi_n$ with 
+   383| $|\psi_n|>\mu \Lambda$. Our task now is to show that if $\Lambda=\Lambda(A,a,M)$ is chosen large enough and $\delta=\delta(A,a,M)$ is chosen small enough (in this order), then we can keep $|\psi_n|$ under $\mu \Lambda$ for all $n$ by choosing our control $\eps_n$ in an appropriate way. 
+   384| 
+   385| From the technical standpoint, it becomes just a question about the controlled one-dimensional dynamics of $\psi_n$ given by \eqref{dynpsi}. It will suffice to show that there exists $\Psi\in[1,\mu \Lambda]$ such that if $|\psi_n|\le\Psi$, then also for some $m\in\mathbb N$,
+   386| we have $|\psi_{n+m}|\le\Psi$ while $|\psi_{n+1}|,|\psi_{n+2}|,\dots,|\psi_{n+m-1}|\le \mu \Lambda$ (but not necessarily $\le\Psi$). Then the set
+   387| $$
+   388| T=T_{\Psi,\Lambda}=
+   389| \left\{\psi w_0+\sum_{k=1}^\infty \lambda_k\mu^k w_k\,:\,|\psi|\le\Psi, |\lambda_k|\le\Lambda U_k \right\}
+-----
+   470| 
+   471| It should be clear now how to build an algorithm for finding a polynomial $P_n\in \mathcal P(\mathcal E)$ with a given number $r$ of roots in principle. Given $r$, one should choose $s\ge r+1$, $n\asymp r^2$, $L\asymp r$, $\eta\asymp 1$ and set $\alpha=\frac{\eta}{2s}$, $\mu=1-\frac\eta s$. Then one
+   472| 
+   473| The total running time is the time of the pre-computation of $\nu_k$ plus the time of the determination of the coefficients. Since each coefficient determination requires updating an array of length $n$, we get $n$ steps that take $\asymp n$ elementary arithmetic operations each. So it looks like we
+   474| 
+   475| In theory, we are just running the exponentially unstable dynamics
+   476| $$
+   477| W(0)=w_0,\qquad W(m+1)=\frac{L+m+1}{L+m}SW(m)+\eps_{m+1}w_0
+-----
+   537| $$
+   538| Since $s\asymp r$ and $n\asymp r^2$, we conclude that to keep the difference $W(n)-\wh W(n)$ bounded in this computational model, we need to choose $\tau=e^{-Cr}$ with sufficiently large $C$.
+   539| 
+   540| Now we can address the question on the required precision of the computation of $\mu $ and $\nu_k$. It should be clear at this point that to have our model justified, their values must be computed with the same precision $\tau$. That is not a big deal for $\mu $, which is given by a simple arithmeti
+   541| Recall that $\nu_k$ are obtained by elementary expressions from
+   542| $$
+   543| c_k=\oint_{\mathbb T}B(z)G_\ell(z)z^k\frac{dz}{2\pi i}\,,
+   544| $$
+-----
+   608| \bibitem[E]{E}
+   609| {\sc T. Erd\'elyi}, {\em Extensions of the Bloch-P\'olya theorem on the number of real zeros of polynomials}, Journal de th\'eorie des nombres de Bordeaux, v. 20, no. 2, 2008, pp. 281-287.
+   610| \bibitem[MOP]{MOP}
+   611| https://mathoverflow.net/questions/461631/number-of-real-roots-of-0-1-polynomial.
+   612| 
+   613| \end{thebibliography}
+   614| 
+   615| 

@@ -1,0 +1,50 @@
+===== data/src/P129/and.naz.21.1.tex (766 lines, 6 hits)
+-----
+   138| L_{k,n}(x)=\prod_{j: 0\le j\le n-1,j\neq k}\frac{x-x_j}{x_k-x_j}
+   139| 	\, .
+   140| $$
+   141| A natural question is for what classes of functions we have $T_nf\to f$
+   142| in $C(K)$ and what is the rate of convergence.  In \cite{rei, taytot, calman, pri} the reader can find  
+   143| known results,
+   144| a discussion of the rich history of this question, and further  references.
+   145| 
+-----
+   146| Let $E_m(f):=\inf\{\|f-p\|: p \mb{ is a polynomial of degree} \le m \}$ be the error of the best approximation of $f$ by polynomials of degree at most $m$ on $K$ and let $\La_n= \|T_n\|$ be the $n$-th {\it Lebesgue constant}.
+   147| Then, denoting by $p_{n-1}^*$ the polynomial of best approximation of degree at most $n-1$ and taking into account that $T_{n}p_{n-1}^*=p_{n-1}^*$, we can write
+   148| \begin{eqnarray*}
+-----
+   160| $\|T_n\Delta f\|$ by anything better than $\La_n \|\Delta f\|$, so, again, having a reasonably clear idea of what $\La_n$ is allows one to estimate a priori what level of noise is acceptable.
+   161| 
+   162| It is worth noting that in practice $\La_n$
+   163| can be evaluated a posteriori once the points $x_0,\ldots ,x_{n-1}$ have been chosen, so the a priori theoretical bounds are not necessarily a must, especially when they fall far short from what is really observed in the computations. Still, we believe that they may hold some value, if not as a pred
+   164| 
+   165| 	\absatz{Main results}
+   166| 
+   167| Let $K\subset\R$ be a regular compact set, i.e., the Green function $g(z)=g_{\ov{\C}\setminus K}(z,\infty)$  of $\ov{\C}\setminus K$ with pole at infinity  is continuous on $\C$ (by definition, $g_{|K}=0$).
+-----
+   198| In particular, when $K$ is a finite union of intervals, we have $\be=1/2$ and
+   199| $\La_n=O(n^{13/4})$.
+   200| 
+   201| The disadvantage of our technique is that it is unclear how to generalize it to the complex setting. The main obstacle is that the {\it  Key Lemma} (Lemma~\ref{lem2}) fails for complex points and we do not know a good substitute for it.
+   202| 
+   203| While Theorem \ref{th1} seems quite satisfactory from the purely theoretical point of view, in practice the issue is further complicated by the fact that one can find the maximum of a polynomial only with a certain precision, so to ensure that the Leja interpolation scheme is robust, we must also sh
+   204| 
+   205|  \begin{deff} Let $0<\tau\le 1$. A  sequence $x_0,\ldots,x_{n-1}\in K$ is called {\it $\tau$-quasi Leja} if for every $k=1,\ldots, n-1$, we have
+-----
+   225| \La_n=\sup_{x\in K}\sum_{k=0}^{n-1}|L_{k,n}(x)|\le n
+   226| \sup_{x\in K, 0\le k\le n-1}|L_{k,n}(x)|.
+   227| $$
+   228| Thus the main issue is to get a good bound for $|L_{k,n}(x)|$ for individual $k$. The question here is how to use the $\tau$-quasi
+   229| Leja condition in a simple but reasonably efficient way. Our suggestion is just to notice that for every $n'$ with
+   230| $k\le n'<n$, we can use the  $\tau$-quasi Leja property of $x_{n'}$ to write
+   231| \begin{eqnarray*}
+   232| \prod_{j:j<n}|x-x_j|&=&	
+-----
+   272| \eeq
+   273| This inequality makes one tempted to forget completely about the Leja (or $\tau$-quasi Leja) property from this point on and just bound $I_\tau(x_0,\ldots,x_q)$ for an  arbitrary sequence $x_0,\ldots,x_q$ of pairwise distinct real numbers.
+   274| 
+   275| Unfortunately, this strategy does not quite work as it can be seen by examining the sequence $x_0=0,x_j=(-\La)^{j-1}, j\ge 1$ with $\La=1+\tau^{-1}$ being the positive root of the equation $\La^2-1=\tau^{-1}(\La+1)$.
+   276| 
+   277| For this sequence, it is beneficial to switch at every step, resulting in
+   278| \begin{eqnarray*}
+   279| I_\tau(x_0,\ldots,x_q)&=&	

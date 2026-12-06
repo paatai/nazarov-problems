@@ -1,0 +1,96 @@
+===== data/src/P092/main.tex (1374 lines, 14 hits)
+-----
+    33| \newtheorem{cor}[thm]{Corollary}
+    34| \newtheorem{lem}[thm]{Lemma}
+    35| \newtheorem{prop}[thm]{Proposition}
+    36| \newtheorem{ques}[thm]{Question}
+    37| \newtheorem{alt}[thm]{Alternative}
+    38| \newtheorem{thmb}{Conjecture}
+    39| \newtheorem{fact}[thm]{Fact}
+    40| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    41| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    42| \theoremstyle{definition}
+-----
+   126| 
+   127| A measure $\mu$ is said to be $s$-dimensional if there is a constant $\Lambda >0$ such that $\mu(B(x,r))\leq \Lambda r^s$ for any ball $B(x,r)\subset\mathbb{R}^d$, and $\mathcal{H}^s(\supp(\mu))<\infty$.  The precise meaning of the boundedness of  $T_{\mu}$ in $L^2(\mu)$ is a rather standard one, na
+   128| 
+   129| Our interest in this problem comes from a well-known conjecture, which predicts that the $s$-Riesz transform ($K(x)= \tfrac{x}{|x|^{s+1}}$, $x\in \mathbb{R}^d$) has the property ($\dagger$) if $s\not\in \mathbb{Z}$.  (Simple examples show that integer dimensional Riesz transforms fail to satisfy thi
+   130| 
+   131| This conjecture remains one of the outstanding problems in the subfield of geometric measure theory that seeks to understand the regularity properties of non-integer dimensional sets.  For the remainder of this paragraph, fix $s\not\in \mathbb{Z}$.  In his fundamental work, Marstrand \cite{Mar} prov
+   132| 
+   133| Our first result reduces the question of whether a CZO $T$ has property ($\dagger$) to describing the reflectionless measures associated with $T$.  These are (non-negaive, non-atomic, possibly infinite) measures $\mu$ for which $T_{\mu}(1)$ (considered in a suitable weak sense) vanishes on the suppo
+-----
+   134| 
+   135| \begin{thm}\label{reducerefl}  If the only reflectionless measure for a CZO $T$ is the zero measure, then property $\operatorname{(}\dagger\operatorname{)}$ holds.
+-----
+   136| \end{thm}
+   137| 
+-----
+   141| 
+   142| This result is in a sense optimal for a general CZO.  Indeed, in the recent preprint \cite{JN2}, we observed that the two dimensional Lebesgue measure of a disc is a reflectionless measure for the CZO with kernel $K(z) = \tfrac{\overline{z}}{z^2}$, $z\in \mathbb{C}$.  This yields an example where $T
+   143| 
+   144| In the third part of the paper, we specialize to the case of the $s$-Riesz transform.   We pose the following question regarding the structure of reflectionless measures for the $s$-Riesz transform:
+   145| 
+   146| \begin{ques}\label{reflconj}  Suppose that $\mu$ is a reflectionless measure for the $s$-Riesz transform.  %Is it true that $\mu$ has the following structure?
+   147| \begin{enumerate}
+   148| \item If $s\not\in \mathbb{Z}$, then is $\mu$ necessarily the zero measure?
+-----
+   150| \end{enumerate}
+   151| \end{ques}
+   152| 
+   153| An affirmative answer to part (2) of this question would yield the solution to a well-known question of David and Semmes on the uniform $s$-rectifiability of an Ahlfors-David regular measure whose $s$-Riesz transform is bounded in $\mathbb{R}^d$.  The deduction of the uniform rectifiability property
+   154| 
+   155| In \cite{JN1}, we showed that all Ahlfors-David regular reflectionless measures for the Cauchy transform coincide with a constant multiple of the $1$-dimensional Hausdorff measure of a line.
+   156| 
+   157| If $s\in (d-1,d)$ we can answer Question \ref{reflconj} in the affirmative.  The following proposition, combined with Theorem \ref{reducerefl}, yields a new proof of the Eiderman-Nazarov-Volberg theorem.
+-----
+   158| 
+   159| \begin{prop}\label{onlytrivmeas}  There are no non-trivial reflectionless measures for the $s$-dimensional Riesz transform if $s\in (d-1,d)$.
+   160| \end{prop}
+   161| 
+-----
+   162| %The scheme of the proof in the Eiderman-Nazarov-Volberg theorem was one of the main technical innovations involved in Nazarov, Tolsa, and Volberg's result \cite{NTV12}.  Thus, the new proof of this theorem is of interest in its own right.
+   163| 
+   164| 
+   165| We are a long way from understanding the reflectionless measures for the Riesz transform well enough to answer Question \ref{reflconj} in either the affirmative or negative, but at least we are able to show that their structure is very different from reflectionless measures for general CZOs.
+   166| 
+   167| \begin{thm}\label{nodense}  Let $s\in (0,d)$.  The support of a reflectionless measure for the $s$-Riesz transform is nowhere dense.
+   168| \end{thm}
+   169| 
+-----
+   207| $$\|f\|_{\Lip} = \sup_{x,y\in \mathbb{R}^d,\; x\neq y} \frac{|f(x)-f(y)|}{|x-y|}<\infty.
+   208| $$
+   209| 
+   210| For an open set $U\subset \mathbb{R}^d$, $\Lip_0(U)$ denotes the set of Lipschitz continuous functions that are compactly supported in $U$.
+   211| 
+   212| For two $\mathbb{C}^{d'}$-valued functions $f,g\in L^2(\mu)$, we define
+   213| $$\langle f,g\rangle_{\mu} = \int_{\mathbb{R}^d} \bigl(f \cdot g\bigl) d\mu.
+   214| $$
+-----
+   215| Since a CZO maps scalar functions into $\mathbb{C}^{d'}$ valued functions, there shall be many formulae involving a mixture of scalar and vector functions.  We shall leave it to the reader to discern when a product is taken between vector or scalar valued functions.
+   216| 
+   217| We denote by $\mathcal{D}$ the standard lattice of half open dyadic cubes in $\mathbb{R}^d$.
+   218| 
+   219| The $s$-dimensional Hausdorff measure of a set $E$ is defined by
+-----
+   220| $$\mathcal{H}^s(E) = \sup_{\delta>0}\inf\bigl\{\sum_j r_j^s : E\subset \bigcup_j B(x_j, r_j),\, r_j\leq \delta\bigl\}.
+   221| $$
+-----
+   240| 
+   241| If $\mu$ is a $\Lambda $-nice measure, then for any $f\in L^2(\mu)$, and $x\in \mathbb{R}^d$, $$\int_{\mathbb{R}^d}\frac{|f(y)|}{(\delta+|x-y|)^s}d\mu(y)\leq \frac{C_2||f||_{L^2(\mu)}}{\delta^{s/2}}.$$
+   242| To see this, first note that by the Cauchy-Schwarz inequality, it suffices to show that $\int_{\mathbb{R}^d} \tfrac{1}{(\delta+|x-y|)^{2s}}d\mu(y)\leq \tfrac{C}{\delta^s}.$
+   243| The integral in question is smaller than $\int_{B(x,\delta)}\frac{1}{\delta^{2s}}d\mu(y) + \int_{\mathbb{R}^d\backslash B(z,\delta)}\frac{1}{|x-y|^{2s}}d\mu(y).
+   244| $
+   245| %But now $\int_{\mathbb{R}^d}|K_{\delta}(x-y)|^2d\mu(y) \leq \int_{B(x,\delta)}\frac{|x-y|^2}{\delta^{2s+2}}d\mu(y) + \int_{\mathbb{R}^d\backslash B(z,\delta)}\frac{1}{|x-y|^{2s}}d\mu(y).
+   246| %$
+   247| The first term here is trivially bounded by $\tfrac{\mu(B(x,\delta))}{\delta^{2s}}\leq \tfrac{\Lambda }{\delta^s}$, while the second term is bounded by $\tfrac{C}{\delta^s}$ due to the following standard estimate:
+-----
+   480| \begin{equation}\begin{split}\nonumber\T1_{\mu,\delta}(1)&(x)= T_{\mu,\delta}(\varphi)(x) - \int_{B'}\eta_{B'} T_{\mu}(\varphi)d\mu \\
+   481| &+ \int_{\mathbb{R}^d}(1-\varphi(y))\int_{B'}\eta_{B'}(z)\bigl[K_{\delta}(x-y)-K(z-y) \bigl]d\mu(z)d\mu(y).
+   482| \end{split}\end{equation}
+   483| Lemma \ref{taildiff} yields that $\int_{\mathbb{R}^d\backslash 2B}|K_{\delta}(x-y)-K(z-y)|d\mu(y)\leq C$ for any $x,z\in B$, and so $\widetilde{T}_{\mu, \delta}(1)$ is finite.  The value of $\widetilde{T}_{\mu,\delta}(1)(x)$ is independent of the particular choices of $B$ and $\varphi$.  This follow
+   484| 
+   485| The function $\T1_{\mu,\delta}(1)$ is H\"{o}lder continuous:
+   486| 
+   487| \begin{lem}\label{Lipest} Suppose that $\mu$ is a $\Lambda $-good measure.  There is a constant $C_6>0$ such that for any $\delta>0$, and $x,x'\in \mathbb{R}^d$, $$|\T1_{\mu, \delta}(1)(x)-\T1_{\mu,\delta}(1)(x')|\leq \frac{C_6|x-x'|^{\alpha}}{\delta^{\alpha}}\max\Bigl(1,\frac{|x-x'|}{\delta}\Bigl)^

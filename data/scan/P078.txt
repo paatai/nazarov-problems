@@ -1,0 +1,44 @@
+===== data/src/P078/NRZKlee5.tex (1976 lines, 5 hits)
+-----
+   254| 
+   255| \begin{abstract}
+   256| We show that in all dimensions $d\ge 3$, there exists an asymmetric convex body of revolution all of whose maximal hyperplane sections
+   257| have the same volume. This gives the negative answer to the question posed by V. Klee in 1969.
+   258| \end{abstract}
+   259| 
+   260| 
+   261| \maketitle
+-----
+   282| In  1969 V. Klee asked whether the condition $M_{K_1}\equiv M_{K_2}$ implies that $K_1$ and $K_2$ are essentially the same (i.e.,  differ by translation and/or reflection about the origin)
+   283| in general, or, at least, whether the condition $M_K\equiv c$ implies that  $K$ is a Euclidean ball, \cite{Kl}.
+   284| 
+   285| Recently,  R. Gardner and V. Yaskin, together with  the second and the third named authors gave the negative  answer to the first question of V. Klee by
+   286|  constructing two  bodies of revolution $K_1$, $K_2$ such that $K_1$ is origin-symmetric, $K_2$ is not origin-symmetric, but $M_{K_1}\equiv M_{K_2}$  (see \cite{GRYZ}). In \cite{NRZ} this result was  strengthened  for all  {\it even} dimensions. It was shown that there exist two essentially differen
+   287| $$
+   288| A_K(u)=\mathrm{vol}_{d-1}(K\cap u^{\perp}),\qquad P_K(u)=\mathrm{vol}_{d-1}(K|u^{\perp}),
+   289| $$
+-----
+   290| and
+   291| $K|u^{\perp}$ is the projection of $K$ to $u^{\perp}$.
+   292| 
+   293| In this paper we answer the second question of V. Klee. Our main result is the following
+   294| 
+   295| \bt\label{klee}
+   296| If  $d\ge 3$, there exists a convex body of revolution $K\subset {\mathbb R}^d$ satisfying $M_K\equiv const$ that is not a Euclidean ball.
+   297| \et
+-----
+   298| \begin{remark}\label{hryusha}
+   299| An alternative proof in  the case $d=4$ has been  given in \cite{NRZ}. Unfortunately, the elementary techniques used there fail for other dimensions.
+   300| \end{remark}
+   301| \medskip
+   302| 
+   303| Our bodies  will be {\it small perturbations of the Euclidean ball}.
+-----
+  1968| 
+  1969| 
+  1970| \bibitem[RY]{RY}{\sc D. Ryabogin and V. Yaskin}, {\em
+  1971| On counterexamples in questions of unique determination of convex bodies} ,  to appear in Proc. of AMS.
+  1972| 
+  1973| \end{thebibliography}
+  1974| \end{document}
+  1975| 

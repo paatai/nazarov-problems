@@ -1,0 +1,39 @@
+===== data/src/P068/main.tex (884 lines, 5 hits)
+-----
+   125| Thus,  $ B_d$ is a fixed point of $\I$ in $\S_d$.
+   126| 
+   127| 
+   128| \noindent{\bf Question:} {\it  Do there exist any other fixed or
+   129| periodic points of $\I$ in $\S_d$, $d \ge 3$?}
+   130| 
+   131| 
+   132| 
+-----
+   141| \end{theorem}
+   142| 
+   143|   More
+   144| information on this and analogous questions can be found in Chapter
+   145| 8 of \cite{Ga} (see Problems 8.6 and 8.7 page 337 and note
+   146|  8.6 on page 341) and \cite{Lu2}, \cite{GZ}.
+   147| 
+   148| We also note that a similar  question for projection bodies (see
+-----
+   149| \cite{Ga}, \cite{K}) is much better understood.  It is quite easy to
+   150| observe that the projection body of a cube is again (a dilation of) 
+   151| a cube.  W. Weil (see \cite{W}) described the polytopes
+   152| that are stable under the projection body  operation. Still the general
+-----
+   153| question of the description of all fixed points remains open.
+   154| 
+   155| 
+   156| \noindent{\bf Notation:} For a convex body $K \subset \R^d$,
+   157| consider the following two quantities:
+-----
+   232| \sim \sum\limits_{l\ge 1} H_{2l}^{\varphi}$ and the terms
+   233| $H_{2l}^{\varphi}$ are orthogonal. If all the products
+   234| $v_{d,2l}(d-1)$ were less than $1$, our task would be trivial.
+   235| Unfortunately, $v_{d,2}(d-1)=1$ (but $v_{d,2l}(d-1)\le \frac{3}{d+1}
+   236| \le \frac{3}{4}$, for $l>1$). Thus, we need to kill $H_2^\varphi$
+   237| somehow. It turns out that it can be done by first applying a
+   238| suitable linear transformation to $K$.
+   239| 

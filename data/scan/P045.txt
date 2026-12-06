@@ -1,0 +1,47 @@
+===== data/src/P045/classstart.tex (176 lines, 1 hits)
+-----
+   153| \newtheorem{prop}[thm]{Proposition}
+   154| \newtheorem{cor}[thm]{\hspace{\parindent}Corollary}
+   155| \newtheorem{lem}[thm]{\hspace{\parindent}Lemma}
+   156| \newtheorem{conj}[thm]{Conjecture}
+   157| \newtheorem{exa}[thm]{Example}
+   158| \newtheorem{defn}[thm]{Definition}
+   159| 
+   160| 
+===== data/src/P045/newestlpap.tex (2616 lines, 4 hits)
+-----
+   162| \ey
+   163| Clearly, generically for an $m\times n$ matrix $A$, the maximizing vectors of $A$ span a one-dimensional subspace.
+   164| 
+   165| This makes it plausible that for a dense subset of matrix functions $\Phi$ in $L^p(\mm_{m,n})$
+   166| the distance formula \rf{fla} holds which would imply that \rf{fla} holds for all
+   167|  matrix functions $\Phi$ in $L^p(\mm_{m,n})$.
+   168|  
+   169| {\it Surprisingly, this is false!} 
+-----
+   936| \medskip
+   937| 
+   938| It follows immediately from Theorem \ref{Rf} that the set of respectable functions is closed in $L^p$, while
+   939| the set of weird functions is open.
+   940| 
+   941| \medskip
+   942| 
+   943| {\bf Proof of Theorem \ref{Rf}.} We start with the proof of the implication
+-----
+  1387| we have to find another formula to compute the distance $\dist_{L^p}\big(\Phi,H^p(\mm_{m,n})\big)$.
+  1388| Such a formula will be obtained in the next section.
+  1389| 
+  1390| Let us explain that in a sense both the set of respectable matrix functions and the set of weird matrix functions are massive subsets of $L^p(\mm_{m,n})$. First of all, the set of weird matrix functions is open and nonempty, as we have just seen.
+  1391| 
+  1392| Secondly, if $\Phi\in L^p(\mm_{m,n})$ and $Q$ is an arbitrary function in $H^\be(\mm_{m,n})$, then
+  1393| $\Phi$ is respectable if and only if $\Phi-Q$ is. Thus to characterize the set of respectable matrix functions, we can restrict ourselves to the case of $p$-badly approximable respectable matrix functions.
+  1394| It is easy to see that the set of respectable badly approximable matrix functions has nonempty interior 
+-----
+  1399| \ey
+  1400| belongs to the interior of the set of respectable $p$-badly approximable functions.
+  1401| 
+  1402| However, we do not know whether the set of respectable matrix functions has nonempty interior in the space $L^p(\mm_{m,n})$. In particular, we do not know whether the matrix function $\Phi$ defined in \rf{Phi} belongs to the interior of the set of respectable matrix functions has nonempty interior i
+  1403| 
+  1404| \
+  1405| 
+  1406| \section{\bf Hankel operators on spaces of matrix-valued functions}

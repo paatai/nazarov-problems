@@ -1,0 +1,172 @@
+===== data/src/P104/main.tex (1744 lines, 23 hits)
+-----
+    33| \newtheorem{cor}[thm]{Corollary}
+    34| \newtheorem{lem}[thm]{Lemma}
+    35| \newtheorem{prop}[thm]{Proposition}
+    36| \newtheorem{ques}[thm]{Question}
+    37| \newtheorem{alt}[thm]{Alternative}
+    38| \newtheorem{thmb}{Conjecture}
+    39| \newtheorem{fact}[thm]{Fact}
+    40| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    41| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    42| \theoremstyle{definition}
+-----
+   131| \begin{rem}\label{growthnecessary}  For a wide class of non-degenerate CZOs including the $s$-Riesz transform, the condition (\ref{growth}) is in fact a necessary condition for the CZO associated to a non-atomic measure $\mu$ to be bounded in $L^2(\mu)$, see for instance \cite{Dav1}.
+   132| \end{rem}
+   133| 
+   134| The question of most interest for non-integer dimensional CZOs is to find the correct quantitative version of Vihtill\"{a}'s theorem.  Following Mateu, Prat and Verdera \cite{MPV}, we introduce the Wolff potential of a measure.  For $p\in (0,\infty)$, the $p$-Wolff potential of $\mu$ is defined by\f
+   135| \begin{equation}\label{powerwolff}\mathbb{W}_p(\mu)(x) = \int_0^{\infty}\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigl)^p \frac{dr}{r}.
+   136| \end{equation}
+   137| The Mateu-Prat-Verdera criterion states that \textit{if $s\in (0,d)$ and $\mu$ is a measure that satisfies the condition
+   138| \begin{equation}\label{MPVcond}\int_{Q}\mathbb{W}_2(\chi_{Q}\mu)d\mu\leq \mu(Q) \text{ for every cube }Q\subset \R^d,
+-----
+   154| \subsection{The Riesz transform}
+   155| 
+   156| 
+   157| Our interest in Propositions \ref{intcase} and \ref{thm1} comes from certain well known questions regarding  the $s$-Riesz transform, the CZO with kernel $K(x) = \tfrac{x}{|x|^{s+1}}, x\in \mathbb{R}^d$.  Throughout this section, $\mu$ will denote a measure for which the associated $s$-Riesz transfo
+   158| 
+   159| David and Semmes \cite{DS} asked whether, in the case when $s\in \mathbb{Z}$ and $\mu$ is AD-regular measure, $\mu$ is  $s$-uniformly rectifiable.  This was settled when $s=1$ by Mattila, Melnikov, and Verdera \cite{MMV}, and when $s=d-1$ by Nazarov, Tolsa and Volberg \cite{NToV12}.  At the same tim
+   160| \medskip
+   161| 
+-----
+   162| Regarding the non-integer dimensional case, Mateu, Prat and Verdera \cite{MPV} proved that if $s\in (0,1)$ then $\mu$ satisfies (\ref{MPVcond}).  Thus, if $s\in (0,1)$, then the $s$-Riesz transform associated to $\mu$ is bounded in $L^2(\mu)$ if and only if (\ref{MPVcond}) holds.
+   163| 
+-----
+   164| This result is rather surprising due to the fact that the Riesz kernel is a sign-changing vector field whereas the Wolff potential has a positive kernel.  In particular, the estimate implies that the Calder\'{o}n-Zygmund capacity defined by the Riesz transform is equivalent to a certain positive non
+   165| 
+   166| In \cite{MPV} (and elsewhere, for instance \cite{ENV, Tol11}) it was conjectured that (\ref{MPVcond}) should hold true for $s>1$, $s\not\in \mathbb{Z}$.  This conjecture is open for $s>1$\footnote{While this paper was in preparation, Reguera, Tolsa and the two authors proved this conjecture for $s\i
+   167| 
+   168| %A multi-scale analysis of Vihtil\"{a}'s theorem \cite{Vih}, combined with slight modifications of the proof in \cite{ENV}, yields a quantitative version of the \cite{ENV} where one replaces the power type Wolff potential appearing in (\ref{squarewolff}) with a much smaller potential of exponential 
+   169| 
+   170| The sharp estimate (\ref{MPVcond}) was recently verified for $s\in (d-1,d)$ for measures supported on uniformly disconnected sets by Reguera and Tolsa \cite{RT}.   The problem is understood for all $s\in (0,d)$ if the measure is precisely the $s$-dimensional Hausdorff measure restricted to a Cantor-
+-----
+   171| 
+   172| In short, the results that are known for general measures split into two cases:   $s\in (0,1]$ and $s\in [d-1,d)$.  In the first case, the powerful Menger curvature formula, first introduced to the area by Melnikov, is available.  In the latter case, one can make use of a strong maximum principle fo
+   173| 
+   174| The main challenge is to come up with techniques that can apply to intermediate cases in which neither the Menger curvature formula, nor the strong maximum principle, is readily available.  It is our hope that reflectionless measures may provide such a tool.  As such, we pose the following question 
+   175| 
+   176| \begin{ques}\label{reflconj}  Is the $s$-Riez transform sufficiently rigid?  In other words, suppose that $\mu$ is a reflectionless measure for the $s$-Riesz transform satisfying (\ref{growth}).
+   177| 
+   178| \indent (a).   If $s\not\in \mathbb{Z}$, then is $\mu$ necessarily the zero measure?
+-----
+   182| 
+   183| %It is possible that one could still solve the David-Semmes problem affirmatively by invoking the reflectionless measure machinery even if there is a counterexample to part (b), as there are weaker statements that would suffice for those purposes.
+   184| 
+   185| Out of the two parts of this question, we are more confident that part (a) of the question should be correct as stated, and in this paper we verify that this is the case when $s\in (d-1,d)$ (Proposition \ref{onlytrivmeas}).  Combining this with the non-integer rigidity result mentioned above (Propos
+   186| 
+   187| \begin{thm}  Let $s\in (d-1,d)$.  There exists $p\in (0,\infty)$, depending on $s$, $d$, such that if $\mu$ is a non-atomic measure for which the associated $s$-Riesz transform operator is bounded in $L^2(\mu)$, then
+   188| $$\int_{Q}\mathbb{W}_{p}(\chi_{Q}\mu)d\mu\leq C\mu(Q), \text{ for every cube }Q\subset \R^d,
+   189| $$
+-----
+   196| 
+   197| 
+   198| 
+   199| We are a long way from answering Question \ref{reflconj} either positively or negatively, but  at least we can say that reflectionless measures for the Riesz transform have some special structure.  More precisely, we show that for any $s\in (0,d)$, a reflectionless measure for the $s$-Riesz transfor
+   200| 
+   201| \begin{itemize}
+   202| \item nowhere dense support (Section \ref{porous}), and
+   203| \item infinite energy in the sense that $\iint_{\R^d\times\R^d}\frac{1}{|x-y|^{s-1}}d\mu(x)d\mu(y)=\infty$ (Section \ref{behaviourinfinity}).
+-----
+   242| \item A function $f$ (either scalar or vector valued) is called Lipschitz continuous if
+   243| $$\|f\|_{\Lip} = \sup_{x,y\in \mathbb{R}^d,\; x\neq y} \frac{|f(x)-f(y)|}{|x-y|}<\infty.
+   244| $$
+   245| \item For an open set $U\subset \mathbb{R}^d$, $\Lip_0(U)$ denotes the set of Lipschitz continuous functions that are compactly supported in $U$.
+   246| \item We denote by $\mathcal{D}$ a lattice of \textit{open dyadic cubes} in $\mathbb{R}^d$.  (Our approach involves several limiting operations in which lattices will be shifted and rescaled, so we shall always be dealing with some dyadic lattice, rather than the standard one.)
+   247| \item  We introduce a graph structure $\Gamma(\mathcal{D})$ on a dyadic lattice $\mathcal{D}$ by connecting each dyadic cube with an edge to its children, and all neighbouring cubes of the same sidelength.  The graph distance on $\mathcal{D}$, denoted by $d(Q, Q')$, is the shortest path from $Q$ to 
+   248| \item The \emph{density} of a measure $\mu$ at a cube $Q$ (not necessary dyadic) is denoted by $$D_{\mu}(Q)=\frac{\mu(Q)}{\ell(Q)^s}.$$We shall just write $D(Q)$ if the underlying measure is clear from the context.
+   249| \end{itemize}
+-----
+   250| %For two $\mathbb{C}^{d'}$-valued functions $f,g\in L^2(\mu)$, we define
+-----
+   378| for a constant $C>0$ depending on $s$, $d$, $\alpha$, $\Lambda$, and the $\|T_{\mu}\|_{L^2(\mu)\to L^2(\mu)}$.
+   379| \end{prop}
+   380| 
+   381| As we discussed in the introduction, we are able to answer Question \ref{reflconj} affirmatively if $s\in (d-1,d)$.
+   382| 
+   383| \begin{prop}\label{onlytrivmeas}  If $s\in (d-1,d)$, then the only nice reflectionless measure for the $s$-dimensional Riesz transform is the zero measure.
+   384| %
+   385| %Moreover, for every $\Lambda>0$, there exists $\eps>0$ so that there exists no reflectionless measure $\mu$ that satisfies $\mu(\overline{3Q_0})\geq 1$ and
+-----
+   486| The lemma is an immediate consequence of the inequality (\ref{rieszTbd2}).  Consequently, \textit{if we were able to show that} there exist positive constants $\Delta$ and $A$, so that (\ref{coeflowbd}) holds \textit{for every cube} $Q\in \mathcal{D}$, then we would arrive at
+   487| $$\sum_{Q\in \mathcal{D}}D_{\mu}(3Q)^2 \frac{\mu(3Q)^2}{\mu(B(x_{Q}, 3A\ell(Q)))}\leq C\mu(\mathbb{R}^d),
+   488| $$
+   489| from which the solution of the Mateu-Prat-Verdera conjecture would follow for the CZO $T$.  However,\textit{ the inequality (\ref{coeflowbd}) can easily fail for many cubes}, but the main point behind the proof of Proposition \ref{dyprop}  is that under the hypothesis of the non-existence of non-tri
+   490| 
+   491| \begin{defn}Let $\mu$ be a locally finite measure, and let $\eps>0$.  A cube $Q\in \mathcal{D}$ is called $\eps$-regular for $\mu$ if
+   492| \begin{equation}\label{regcube}D_{\mu}(3Q') \leq 2^{\eps d(Q,Q')}D_{\mu}(3Q), \text{ for every }Q'\in \mathcal{D}.
+   493| \end{equation}
+-----
+   519| $$
+   520| as well.
+   521| 
+   522| We therefore arrive at the following question:   When does the sum over regular $\eps$-cubes bound the entire sum?  In Section \ref{graph}, we shall prove the following lemma.
+   523| \begin{lem}\label{pdomination} Suppose that $\mu$ is a finite nice measure.  For each $\eps>0$, there exists $p=p(\eps,d)\geq 2$ such that
+   524| $$\sum_{Q\in \mathcal{D}}D_{\mu}(3Q)^p\mu(3Q)\leq C\sum_{\substack{Q\in \mathcal{D}:\\ Q \text{ is }\eps-\text{regular}}}D_{\mu}(3Q)^p\mu(3Q),
+   525| $$
+   526| where $C=C(\eps,d, s)>0$.
+-----
+   654| $$|\langle T(\psi\mu_k),1\rangle_{\mu_k}|\leq \frac{1}{k}  \text{ for all }\psi\in \Phi_{k}^{\mu_k}.
+   655| $$
+   656| 
+   657| By choosing a suitable subsequence, we may assume that $\mu_k$ converge weakly to a measure $\mu$ with $\mu(\overline{3Q_0})\geq 1$.  Passing to a further subsequence if necessary, we may assume that the lattices $\mathcal{D}_k$ stabilize to some lattice $\mathcal{D}'$, see Section \ref{stabdyadic}.
+   658| \end{proof}
+   659| 
+   660| %Provided $k>2A$, Lemma \ref{reasint} yields that
+   661| %$$|\langle \mathcal{R}_{\mu_k}(\psi), 1\rangle_{\widetilde{\mu_k}}|\leq \frac{1}{k} +\frac{C(A)}{\sqrt{k}} \text{ for all }\psi\in \Phi_{A}^{\mu_k}.$$
+-----
+  1054| %$$
+  1055| %and $\mu$ must be the zero measure.
+  1056| 
+  1057| \section{Behaviour at Infinity} \label{behaviourinfinity} The growth of a reflectionless measure at infinity is something we do not yet understand particularly well.  Studying tangent measures at infinity formed an important part of Preiss's proof of the rectifiability of a measure $\mu$ for which t
+  1058| 
+  1059| In this section, we make some elementary remarks about the behaviour of reflectionless measures at infinity in order to introduce a couple of simple ideas.
+  1060| 
+  1061| \begin{lem}\label{nomeanzero} Suppose that $\mu$ is a reflectionless measure for a CZO $T$ satisfying the following (uniform diffuseness at infinity) condition:  For every $\eps>0$ there exists $\delta>0$ such that $$\frac{1}{\mu(B(0,R))}\iint\limits_{\substack{x,y\in B(0,R):\\ |x-y|< \delta R}}\fra
+-----
+  1155| $$
+  1156| \end{ques}
+  1157| 
+  1158| We would be especially interested if one could answer this question with $\eps=\tfrac{s}{2}$.
+  1159| 
+  1160| 
+  1161| \appendix
+  1162| 
+-----
+  1686| 
+  1687| %A (non-negative) measure $\mu$ is said to be $\Lambda$-\textit{nice} if there is a constant $\Lambda >0$ such that $\mu(B(x,r))\leq \Lambda r^s$.  We shall say that a measure is nice if it is $\Lambda$-nice for some $\Lambda>0$.  A measure $\mu$ $s$-\textit{dimensional} if, in addition to being nic
+  1688| 
+  1689| Our interest in this problem comes from a well-known conjecture, which predicts that the $s$-Riesz transform ($K(x)= \tfrac{x}{|x|^{s+1}}$, $x\in \mathbb{R}^d$) has the property ($\dagger$) if $s\not\in \mathbb{Z}$.  (Simple examples show that integer dimensional Riesz transforms fail to satisfy thi
+  1690| 
+  1691| This conjecture remains one of the outstanding problems in the subfield of geometric measure theory that seeks to understand the regularity properties of non-integer dimensional sets.  For the remainder of this paragraph, fix $s\not\in \mathbb{Z}$.  In his fundamental work, Marstrand \cite{Mar} prov
+  1692| 
+  1693| Our first result reduces the question of whether a CZO $T$ has property ($\dagger$) to describing the reflectionless measures associated with $T$.  These are (non-negaive, non-atomic, possibly infinite) measures $\mu$ for which $T_{\mu}(1)$ (considered in a suitable weak sense) vanishes on the suppo
+-----
+  1694| 
+  1695| \begin{thm}\label{reducerefl}  If the only nice reflectionless measure for a CZO $T$ is the zero measure, then property $\operatorname{(}\dagger\operatorname{)}$ holds.
+-----
+  1696| \end{thm}
+  1697| 
+-----
+  1701| 
+  1702| This result is in a sense optimal for a general CZO.  Indeed, in the recent preprint \cite{JN2}, we observed that the two dimensional Lebesgue measure of a disc is a reflectionless measure for the CZO with kernel $K(z) = \tfrac{\overline{z}}{z^2}$, $z\in \mathbb{C}$.  This yields an example where $T
+  1703| 
+  1704| In the third part of the paper, we specialize to the case of the $s$-Riesz transform.   We pose the following question regarding the structure of reflectionless measures for the $s$-Riesz transform:
+  1705| 
+  1706| \begin{ques}\label{reflconj}  Suppose that $\mu$ is a nice reflectionless measure for the $s$-Riesz transform.  %Is it true that $\mu$ has the following structure?
+  1707| \begin{enumerate}
+  1708| \item If $s\not\in \mathbb{Z}$, then is $\mu$ necessarily the zero measure?
+-----
+  1711| \end{ques}
+  1712| 
+  1713| 
+  1714| An affirmative answer to part (2) of this question would yield the solution to a well-known question of David and Semmes on the uniform $s$-rectifiability of an Ahlfors-David regular measure whose $s$-Riesz transform is bounded in $\mathbb{R}^d$.  The deduction of the uniform rectifiability property
+  1715| 
+  1716| In \cite{JN1}, we showed that all Ahlfors-David regular reflectionless measures for the Cauchy transform coincide with a constant multiple of the $1$-dimensional Hausdorff measure of a line.
+  1717| 
+  1718| If $s\in (d-1,d)$ we can answer Question \ref{reflconj} in the affirmative.  The following proposition, combined with Theorem \ref{reducerefl}, yields a new proof of the Eiderman-Nazarov-Volberg theorem.
+-----
+  1719| 
+  1720| 
+  1721| 
+  1722| \section{The proof of Proposition \ref{intcase}}\label{davidsemmes}

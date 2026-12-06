@@ -1,0 +1,84 @@
+===== data/src/P099/main.tex (1875 lines, 12 hits)
+-----
+   196| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   197| \begin{document}
+   198| 
+   199| \title[$A_1$ conjecture]{A Bellman function counterexample to the $A_1$ conjecture:  the blow-up of the weak norm  estimates of weighted singular operators}
+   200| \author{Fedor Nazarov}
+   201| %\address{Universidad de Sevilla}
+   202| \author{Alexander Reznikov}
+   203| %\address{Dept. of Mathematics, Brown University}
+-----
+   215| 
+   216| 
+   217| \begin{abstract}
+   218| We consider several weak type estimates for  singular operators using the Bellman function approach. We disprove the $A_1$ conjecture, which is a weaker conjecture than Muckenhoupt--Wheeden conjecture  disproved by Reguera--Thiele.
+   219| \end{abstract}
+   220| 
+   221| \maketitle
+   222| 
+-----
+   224| \section{Introduction}
+   225| \label{intro}
+   226| 
+   227| Maria Reguera \cite{MR} disproved Muckenhoupt--Wheeden conjecture. Then Maria Reguera and Christoph Thiele disproved Muckenhoupt--Wheeden conjecture \cite{RT}, which required that the Hilbert transform would map $L^1(Mw)$ into $L^{1,\infty}(w)$.  It has been suggested in P\'erez' paper  \cite{P} tha
+   228| 
+   229| Here we strengthen Reguera and Reguera--Thiele results by disproving the so called $A_1$ conjecture (which also seems to be rather old and due to Muckenhoupt).
+   230| The reader can get acquainted with the best so far positive result on $A_1$ conjecture in the paper \cite{LOP}. 
+   231| 
+-----
+   232| The $A_1$ conjecture stated that the Hilbert transform would map $L^1(w)$ to $L^{1,\infty}(w)$ with norm bounded by constant times $[w]_{A_1}$ (the $A_1$ ``norm" of $w$). Recall that $[w]_{A_1}:=\sup\frac{Mw(x)}{w(x)}$. Therefore, $A_1$ conjecture is weaker than Muckenhoupt--Wheeden conjecture, and,
+   233| 
+-----
+   234| The $A_1$ conjecture is  also called a weak Muckenhoupt--Wheeden conjecture. We prove that the linear estimate in weak Muckenhoupt--Wheeden conjecture is impossible, and, moreover, the growth of the weak norm of the the martingale transform and the weak norm of the Hilbert transform from $L^1(w)$ in
+-----
+   235| 
+   236| The plan of the paper: first we repeat the result of \cite{RVaVo}, where the exact Bellman function for the unweighted weak estimate of the martingale transform has been constructed. Then we show the logarithmic blow-up for the weighted estimate of the martingale transform in the end-point case $w\i
+-----
+   237| 
+   238| \medskip
+-----
+  1359| 
+  1360| \bigskip
+  1361| 
+  1362| Notice that $\al_0$, $\gamma_0$, $\gamma_0/\al_0$ are all powers of $\frac{Q}{\hat{Q}}$, which we expect to be a sort of $\frac1{(\log Q)^{p}}$.
+  1363| 
+  1364| Then we get the estimate in terms of {\it powers} of $\frac{Q}{\hat{Q}}$:
+  1365| \begin{equation}
+  1366| \label{QhatQ1}
+-----
+  1383| \subsection{ A small improvement: from $1/5$ to $2/7$}
+  1384| \label{5}
+  1385| 
+  1386| Suppose that we are allowed to transform the martingale not just  by $\e_J=\pm 1$ but by any $|\e_j|\le 1$ (it is not clear whether this is the same for weak norm estimate, probably yes). The change will give us that $d\la|\le |df|$, and this will mean in articular, that we automatically have that f
+  1387| \begin{equation}
+  1388| \label{maxg}
+  1389| B(\al, \beta, \gamma)\le B(\al, \beta, 0),\, |\gamma|\le \al;\,\,B(\al, \beta, \gamma) \ge B(\al, \beta, 0)/2,\,  |\gamma|\le \al/2\,.
+  1390| \end{equation}
+-----
+  1659| H\phi (x)=  \sum_{n=1}^N\sum_{I\in \F, \ell(I)=4^{-n}}\sum_{J\, supervised\, by \, I} b_I \xi_J(x) sqc_J(x)\,.
+  1660| $$
+  1661| 
+  1662| Unfortunately, in \eqref{xi} we have $1$-periodic  $sqsin, sqcos$ and not their localized to $I_0$'s versions. But $H$ of any bounded highly oscillating function on interval $J$ goes to zero
+  1663| uniformly outside the neighborhood of the end-points of $J$. Therefore we can make up for the problem with localized to $J$ functions $sqs_J, sqc_J$ by writing
+  1664| \begin{equation}
+  1665| \label{Hphi}
+  1666| H\phi (x)=  \sum_{n=1}^N\sum_{I\in \F, \ell(I)=4^{-n}}\sum_{J\, supervised\, by \, I} b_I \xi_J(x) sqc_J(x)+\Theta(x)\,,
+-----
+  1709| We have to notice that the sequence $d(x)$ does not depend on $x$, depends only on $I'\in\mathcal{I}$, and hence the sequence
+  1710| $\{\theta_1,\dots, \theta_{m_0}\}$ does not depend on $y$ as long as $y\in J'$, and $J'$ is a red interval corresponding to $I'$.
+  1711| 
+  1712| But unfortunately $\xi_i(y)$ depend on $y$ very much. In different red intervals $J_1', J_2',\dots$ corresponding to  the same $I'$ the sequence $\{x_1,\dots, x_{m_0}\}$   is completely different.
+  1713| 
+  1714| Fix our $I'\in \mathcal{I}$, let $\mathcal{J}(I')$ be  the union of all red $J'$ corresponding to $I'$. On $Y:=\cup_{J'\in \mathcal{J}(I')} J'$ we introduce the probability measure as follows: choose any such $J'$ with equal probability $\PP'$, and then put a normalized Lebesgue measure on it.
+  1715| 
+  1716| Notice that the joint distribution of $\{x_1(y),\dots, x_{m_0}(y)$\}, $y\in Y$, with respect to this $\PP'$ is almost the same as the joint distribution of independent random variables $\{\xi_1,\dots \xi_{m_0}\}$ having the same distribution of our function $\xi$ on $[0,1]$. We can make closeness in
+-----
+  1857| 
+  1858| \bibitem{P} {\sc C. P\'erez,} {\em Weighted norm inequalities for singular integral operators}. J. London Math. Soc. (2) {\bf 49} (1994), no. 2, 296--308.
+  1859| 
+  1860| \bibitem{MR}{\sc M.C. Reguera}, {\em On Muckenhoupt--Wheeden conjecture}, preprint, August, 2010, pp. 1--14.
+  1861| 
+  1862| 
+  1863| \bibitem{RT} {\sc M.C. Reguera, C. Thiele}, The Hilbert transform does not map $L^1(Mw)$ to  $L^{1,\infty}(w)$.
+  1864| arXiv:1011.1767

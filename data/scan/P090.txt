@@ -1,0 +1,129 @@
+===== data/src/P090/Rademacher_v2b.tex (1331 lines, 17 hits)
+-----
+    25| \newtheorem{theorem}{Theorem}
+    26| 
+    27| \newtheorem{lemma}{Lemma}
+    28| \newtheorem{question}[theorem]{Question}
+    29| \newtheorem{proposition}[equation]{Proposition}
+    30| \newtheorem{corollary}[theorem]{Corollary}
+    31| \newtheorem{conjecture}[equation]{Conjecture}
+    32| \newtheorem{definition}[equation]{Definition}
+-----
+    33| \newtheorem{note}[equation]{Note}
+    34| \newtheorem{myItem}[equation]{}
+    35| \newtheorem{claim}[equation]{Claim}
+-----
+   164| We prove that any power of the logarithm of Fourier series with random signs
+   165| is integrable. This result has applications to the distribution of values
+   166| of random Taylor series, one of which answers a
+   167| long-standing question by J.-P. Kahane.
+   168| \end{abstract}
+   169| 
+   170| \maketitle
+   171| 
+-----
+   194| 
+   195| 
+   196| \subsection{Some motivation}\label{subsect:intro}
+   197| There are several long-standing questions pertaining to the distribution of
+   198| values of random Taylor series. For these questions, the Rademacher case already presents main
+   199| difficulties. Moreover, in many instances, due to Kahane's
+   200| ``reduction principle''~\cite[Section~1.7]{Kahane},
+   201| the case of more general random symmetric coefficients can be reduced to the
+-----
+   202| Rademacher case. Here, we explain the central  r\^{o}le played by the
+-----
+   203| logarithmic integrability of the Rademacher Fourier series in our approach to
+   204| some of these questions.
+   205| 
+   206| Put $\bT=\bR/\bZ$, and denote by $m$ the normalized Lebesgue measure on $\bT$.
+   207| Consider a random Taylor series
+   208| \[
+-----
+   286| In~\cite{L-O}, Littlewood
+   287| and Offord invented ingenious and formidable techniques to
+   288| circumvent this obstacle. Later, these techniques were further
+   289| developed by Offord in~\cite{Offord-1965, Offord-1995}, but unfortunately, they were
+   290| not sufficiently powerful to arrive to the same
+   291| conclusions as for the Gaussian and the Steinhaus coefficients.
+   292| Still, there is a reserve: note that in order to estimate the error
+   293| term in the Jensen formula we do not need to estimate
+-----
+   348| 
+   349| \subsection{The range of random Taylor series in the unit disk}
+   350| One of the consequences of the logarithmic integrability is the
+   351| answer to an old question from Kahane's
+   352| book~\cite[p.xii]{Kahane}:
+   353| 
+   354| \smallskip\par\noindent{\em Suppose that
+   355| \[
+-----
+   412| 
+   413| \medskip
+   414| Curiously enough, even in the case when $\zeta_k = \xi_k a_k$ with the standard complex
+   415| Gaussian $\xi_k$'s, the question when $F(\mathbb D)=\mathbb C$ almost surely is not completely
+   416| settled. Recall that in~\cite{Murai-lacunar} Murai proved Paley's conjecture,
+   417| which states that if $F$ is a (non-random) Taylor series with Hadamard gaps
+   418| and with the radius of convergence $1$, then $F$ assumes every complex value
+   419| infinitely often, provided that $ \sum_{k\ge 0} |a_k| = +\infty$.
+-----
+   420| Therefore, the same holds for random Taylor series with Hadamard gaps.
+-----
+   421| Even the case of sequences $a_k$ with a regular behaviour remains open:
+   422| \begin{question}\label{quest:gaussian}
+   423| Suppose that the non-random sequence $\{a_k\}$ is decaying regularly and satisfies
+   424| \begin{equation}\label{eq:Kahane_reg}
+   425| \sum_{k\ge 0} |a_k|^2<\infty\,, \qquad \sum_{k\ge 0} \Bigl|
+-----
+   426| \frac{a_k}{\sqrt{k}}\Bigr| = \infty\,,
+-----
+   429| complex-valued random variables. Does the range of the random Taylor
+   430| series $F(z)=\sum_{k\ge 0} \xi_k a_k z^k$ fill the
+   431| whole complex plane $\mathbb C$ {\rm a.s.}?
+   432| \end{question}
+   433| 
+   434| Note that convergence of the first series in \eqref{eq:Kahane_reg} yields
+   435| that, a.s., the function $F$ belongs to all
+   436| Hardy spaces $H^p$ with $p<\infty$. Moreover, by the Paley-Zygmund
+-----
+   448| \centerline{* \quad * \quad *}
+   449| \medskip
+   450| It is worth mentioning that our techniques can be applied to some
+   451| other questions about the distribution of zeroes of random Taylor series
+   452| including the one about the angular distribution of zeroes of random
+   453| entire functions in large disks. We plan to return to that question
+   454| in a separate paper.
+   455| 
+-----
+   456| \section{Proof of the distributional inequality for Rademacher Fourier series}
+   457| 
+-----
+  1016| It is easy to see that there are sets $E\subset Q$ of arbitrary small positive
+  1017| measure that do not satisfy condition $(C_E)$.
+  1018| We assume now that condition $(C_E)$ is satisfied, putting aside the
+  1019| question ``{\em What to do with the sets $E$ for which $(C_E)$ does not\
+  1020| hold}?'' till the next section.
+  1021| 
+  1022| Substituting the value $\Delta_{n\tau}=\tfrac1{2n}\, \mu(E)$ into the spreading
+  1023| estimate and taking into account that $n\le 2C''p^2 \, \mu(E)^{-\frac1p}$, we finally get
+-----
+  1283| 
+  1284| 
+  1285| \bibitem{Murai-lacunar} {\sc T. Murai},
+  1286| The value-distribution of lacunary series and a conjecture of Paley.
+  1287| Ann. Inst. Fourier (Grenoble) {\bf 31} (1981), 135--156.
+  1288| 
+  1289| \bibitem{Murai} {\sc T. Murai},
+  1290| The value-distribution of random Taylor series in the unit disk.
+===== data/src/P090/appendices_inp_file_v1_3.tex (801 lines, 2 hits)
+-----
+   161| Then the set $U$ is a union of at most $n$ intervals of length at most $\Delta$ each.
+   162| \end{claim}
+   163| 
+   164| \noindent{\em Proof of Claim~\ref{claim:U}}: $U$ is an open subset of $\bT$
+   165| which consists of open intervals (since $\Delta < 1$ and $A \ge 1$ we have that $U \ne \bT$ ).
+   166| The boundary points of these intervals satisfy the equation
+   167| $\bigl| q(e(s)) \bigr|^{2}=\left(\frac{\Delta}{A}\right)^{2n}$,
+   168| which can be rewritten as
+-----
+   169| \[

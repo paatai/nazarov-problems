@@ -1,0 +1,126 @@
+===== data/src/P062/main.tex (3750 lines, 18 hits)
+-----
+   564| 
+   565| \theoremstyle{plain}
+   566|    \newtheorem{theorem}{Theorem}[section]
+   567|    \newtheorem{conjecture}[theorem]{Conjecture}
+   568|    \newtheorem{problem}[theorem]{Problem}
+   569|    \newtheorem{assumption}[theorem]{Assumption}
+   570|    \newtheorem{heuristic}[theorem]{Heuristic}
+   571|    \newtheorem{proposition}[theorem]{Proposition}
+-----
+   649| \widehat {T_m f} =m\widehat f,
+   650| $$
+   651| with radial $m$.
+   652| The main question we will be interested in is when the operator $T_m$
+   653| is
+   654| bounded on $L^p(\bbR^d)$, $1\le p<\infty$.
+   655| By duality, the boundedness of $T_m$ on $L^p$ is equivalent
+   656| to its boundedness on $L^{p'}$ where $\frac 1p+\frac 1{p'}=1$, so we
+-----
+   679| obtained a perhaps  surprising
+   680| characterization of the radial multiplier transformations that are bounded
+   681| on  the invariant subspace $L^p_\rad$ of radial $L^p$ functions in the range
+   682| $1<p<\frac{2d}{d+1}$ (which is optimal for their result). This raised the question
+   683| whether the necessary and sufficient conditions
+   684| in \cite{gs} actually give a characterization of the radial
+   685| multiplier
+   686| transformations bounded on  the entire space $L^p(\bbR^d)$.
+-----
+   784| provided that
+   785| $\beta\ge (d-1)|1/2-1/q|$, $1<q<\infty$.
+   786| In \cite{sogge} Sogge
+   787| raised the question
+   788| whether  the averaged  inequality \eqref{lsmineq}
+   789| could hold with a
+   790| gain of almost $1/q$ derivatives compared to the fixed time estimate,  {\it i.e.},
+   791| with $\alpha> \alpha(q)= d(1/2-1/q)-1/2$, in the best possible range
+-----
+   792| $q>2d/(d-1)$ for such an estimate.
+   793|  This conjecture is at the top of a tree of other conjectures
+   794| in harmonic analysis (including the  cone multiplier,
+   795| Bochner-Riesz, Fourier-restriction and Kakeya conjectures)
+   796|  and the relation between  the different
+   797| questions is discussed, for example,  in \cite{taorestrbr}. The
+-----
+   798| current techniques  seem to be  insufficient to settle this
+   799| problem, as well as many of its consequences,  in the full range
+-----
+   800| of $q$'s. Some evidence for the smoothing conjecture can be found in
+   801| \cite{ms-adv} where the analogous question  for the
+-----
+   802| $L^q_\rad(L^2_\sph)$ scale  of spaces is settled.
+   803| For the $L^q$ spaces even partial results proved to be
+   804| rather hard and the first  result was  obtained
+-----
+   805| by Wolff \cite{wolff}; he established, in a deep and fundamental
+-----
+   806| paper, the validity of Sogge's conjecture
+   807| in two dimensions for the range $q>74$. Versions  of this result for
+   808| the higher dimensional cases were obtained by \L aba and Wolff
+   809|  \cite{LW}
+   810| and further  improvements on the range of $q$'s
+-----
+   820| in dimensions $d\ge 5$.
+   821| Secondly we
+   822| % to $q>q_d$ where  $q_d=p_d'=2+4d^{-1}+O(d^{-2})$ as $d\to \infty$.
+   823| strengthen Sogge's conjecture to obtain an  endpoint
+   824| result  in \eqref{lsmsobolev} in dimensions $d\ge 4$.
+   825| %, for $q>q_d$.
+   826| 
+   827| 
+-----
+   924| 
+   925| 
+   926| \section{$L^2$ bounds versus support: A simple model case}\label{modelsect}
+   927| Since we do not know how to exploit  cancellations in $L^p$ directly,
+   928|  we use the  strategy of controlling the $L^2$ norm and the size of the support
+   929| simultaneously to get our $L^p$
+   930| bounds. We start with describing
+   931|  a simple model case for which we have some limited
+-----
+  1042| %$p\le  \frac{2d}{2d-\beta}$
+  1043| $p\le  2d/(2d-\beta)$
+  1044| and, by interpolation, one deduces the
+  1045| inequality \eqref{lpimpr} in the open range
+  1046| $p<  2d/(2d-\beta)$
+  1047| %$p<  \frac{2d}{2d-\beta}$.
+  1048| \end{proof}
+  1049| 
+-----
+  2218| $|Q\cap \Omega_{j+1}|<|Q|/2$.
+  2219| We also set
+  2220| $$ \Omega_j^*= \{ x: M \chi\ci{\Omega_j}(x)>100^{-d}\}$$
+  2221| where $M$ is the Hardy-Littlewood maximal operator. $\Omega_j^*$ is an open set
+  2222| containing $\Omega_j$ and $|\Omega_j^*|\lc |\Omega_j|$.
+  2223| We work with a Whitney decomposition $\cW_j$ of $\Omega^*_j$ into
+  2224| dyadic cubes $W$. Specifically, $\cW_j$ is the set of all dyadic cubes $W$ such that the $20$-fold dilate of $W$ is contained in $\Omega_j^*$
+  2225| and $W$ is maximal with respect to this property.
+-----
+  2548| 
+  2549| Now assume that there exists at least one not identically zero function
+  2550| $\vphi_\circ\in\Theta$.
+  2551| Let $V$ be a non-empty open subset of $\bbR^{d+1}$ such that
+  2552| $|\vphi_\circ|>0$ on $V$. Let $\vphi$
+  2553| be any other $C^\infty$ function compactly supported away from the origin.
+  2554| For every $\xi\in\bbR^d\setminus\{0\}$, one can find a rotation $R_\xi$ and a number $\lambda_\xi>0$
+  2555| such that $\lambda_\xi R_\xi \xi\in V$ or, equivalently, $\xi\in \lambda_\xi^{-1}R_\xi^{-1}V$. Then the open sets
+-----
+  2556| $
+  2557| \lambda_\xi^{-1}R_\xi^{-1}V
+  2558| $,
+  2559| %\bigcup_{\xi\in\supp\,\vphi_\circ}
+-----
+  3727| in Euclidean spaces,
+  3728| Princeton Univ. Press, 1971.
+  3729| 
+  3730| \bibitem{taorestrbr} T. Tao, \emph{The Bochner-Riesz conjecture implies the restriction conjecture,}
+  3731| Duke Math. J. 96 (1999), no. 2, 363--375.
+  3732| 
+  3733| \bibitem{taowt}\bysame, \emph{The weak-type endpoint Bochner-Riesz
+  3734|  conjecture and related topics}, Indiana Univ. Math. J. 47 (1998),
+-----
+  3735| 1097--1124.
+  3736| 
+  3737| \bibitem{tao-lor} \bysame, \emph {Real interpolation of Lorentz spaces}, expository note.
+  3738| %at  http://www.math.ucla.edu/$\sim$tao/preprints/harmonic.html

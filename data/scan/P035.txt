@@ -1,0 +1,43 @@
+===== data/src/P035/main.tex (560 lines, 5 hits)
+-----
+    62| 
+    63| Consider a measure $\mu$ on the complex plane $\C$ of the form
+    64| $\mu=\nu+w\,dm+\sum_k \mu_k\delta_{z_k}$ where $\nu$ is an
+    65| arbitrary finite measure in the open unit disk $\D=\{z\in\C\,:\,|z|<1\}$,
+    66| $m$ is the Haar
+    67| measure on the unit circumference $\T$, $w\in L^1(m)$ is a strictly
+    68| positive function
+    69| satisfying the Szeg\"o condition $\int_{\T}\log w\,dm>-\infty$, $\mu_k>0$
+-----
+   116| They proved the theorem for the case when all masses lie on the real line.
+   117| An interesting attempt to deal with the
+   118| general case was made by Peherstorfer, Volberg, and Yuditskii in
+   119| \cite{PVY}.  There the analog of Theorem \ref{tau} was proved for the asymptotic of orthogonal system of {\it rational functions} (in the spirit of CMV matrices). Whether this approach can give the asymptotic of orthogonal {\it polynomials} is not clear to us at this moment.
+   120| 
+   121| \section{Proof of Theorem}
+   122| \label{taun}
+   123| 
+-----
+   321| 
+   322| Since $W\in L^1(m)$ implies $\int_{\T}\log W\,dm<+\infty$, we, indeed, can
+   323| make $F\in L^2(W\,dm)$ by choosing $V$ equal to $W$ or any
+   324| larger weight with integrable logarithm. Unfortunately, this is not
+   325| enough. We need more, namely, that $S_n\to F$ in $L^2(W\,dm)$.
+   326| In particular, it implies that we must have a uniform bound for the norms
+   327| $\|S_n\|\ci{L^2(W\,dm)}$. Since $S_n=z^{-n}\cP_+(z^n F)$, where
+   328| $\cP_+$ is the orthogonal projection from $L^2(m)$ to $H^2$, we are
+-----
+   329| naturally led to the question for which integrable weights $W\ge 1$ one
+   330| can find another weight $V\ge W$ with $\log V\in L^1(m)$ such that $\cP_+$
+   331| is bounded as an operator from $L^2(V\,dm)$ to $L^2(W\,dm)$.
+   332| The answer is given by the celebrated Theorem of Koosis:
+   333| 
+-----
+   512| 
+   513| \bibitem{PVY} F. Peherstorfer, A. Volberg, P. Yuditskii, {\em Asymptotic
+   514| of
+   515| orthogonal polynomials beyond the scope of Szeg\H{o}'s theorem},
+   516| Preprint, 2005, pp. 1--10.
+   517| 
+   518| \bibitem{Niki} E. M. Nikishin, {\em }  Trudy Sem. Petrovskii, {\bf 237}
+   519| (1984) , No. 10, pp. 3--77.

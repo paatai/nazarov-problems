@@ -1,0 +1,142 @@
+===== data/src/P082/main.tex (4509 lines, 16 hits)
+-----
+   107| The brilliant $350$-page monograph \cite{DS} by David and Semmes, which, like many other
+   108| research monographs, has been
+   109|   cited by many and read by few\footnote{Namely by four people: Guy David, Steven Semmes, Peter Jones, and Someone Else, as the saying goes.} is, in a
+   110| sense, devoted to a single question: {\em How to relate the boundedness of certain singular
+   111| integral operators in $L^2(\mu)$ to the geometric properties of the support of $\mu$?}. At the
+   112| moment of its writing, even the case of the Cauchy integral on the complex plane had not been understood.
+   113| This changed with the appearance of the pioneering work by Mattila, Melnikov, and Verdera
+   114| \cite{MMV}, which led to many far-reaching developments culminating in the full proof of Vitushkin's
+-----
+   115| conjecture by David \cite{D1} in 1998. Since then, there was a strong temptation to generalize the corresponding
+   116| results to kernels of higher dimensions. However, the curvature methods introduced by Melnikov, which
+   117| were an indispensable part of every approach known until very recently, fail miserably
+   118| above the dimension $1$. The development of curvature free techniques is still an urgent
+   119| necessity.
+-----
+   126| the boundedness in $L^2(\mu)$ of many reasonable $d$-dimensional \Calderon--Zygmund operators
+   127| (more precisely, the ones with smooth antisymmetric convolution type kernels).
+   128| 
+   129| It is the other direction that remains a challenging task. We do not know what \cite{DS} looked
+   130| like to its authors when they were writing it, but an unexperienced reader would,
+   131| most likely, perceive it as a desperate attempt to build a bridge in this direction
+   132| starting with the destination point. Formally, the book presents a variety of conditions
+   133| equivalent to the uniform rectifiability. Apparently, the hope was that one of those
+-----
+   202| and Mayboroda posted a paper \cite{HMM} on arXiv that contains a result equivalent to ours under
+   203| the additional assumption that $\mu$ is the surface measure on the boundary of a not
+   204| too weird connected domain in $\R^{d+1}$. They also expressed the hope that their techniques may
+   205| eventually provide an alternative approach to the full rectifiability conjecture. Unfortunately,
+   206| their proof is also heavily based on the harmonicity of the kernel, which seems to make it hard
+   207| to extend their techniques to the case of higher codimensions.
+   208| 
+   209| 
+-----
+   259| 
+   260| Due to the fact that the Riesz transform operator maps scalar valued measures (or functions)
+   261| to vector valued functions, scalar and vector valued quantities will be heavily mixed
+   262| in many formulae. We leave it to the reader to figure out in every particular case when
+   263| the product is a product of two scalars and when it is a product of a scalar and a vector
+   264| in $\R^{d+1}$. However, whenever the scalar product of two vector-valued quantities is
+   265| meant, we always use angular brackets $\langle\cdot,\cdot\rangle$. Whenever the
+   266| angular brackets are also used
+-----
+   269| writing something like $\langle\cdot,\cdot\rangle\ci{L^2(\mu)}$ or merely
+   270| $\langle\cdot,\cdot\rangle_\mu$ .
+   271| 
+   272| We will always denote by $B(x,r)$ an open ball of radius $r$ centered at $x\in\R^{d+1}$
+   273| and by $\bar B(x,r)$ the corresponding closed ball. The notation $\chi\ci E$ 
+   274| will always be used for the characteristic function of a set $E\subset\R^{d+1}$. 
+   275| 
+   276| By the support $\supp\mu$ of a measure
+-----
+   368| measure $\mu$ satisfying $\mu(B(x,r))\le Cr^d$ for every $x\in\R^{d+1}, r>0$ with some fixed $C>0$,
+   369| and a function $f\in L^p(\mu)$, $1<p<+\infty$,
+   370| then $R_\delta(f\mu)$ is well-defined pointwise for all $\delta>0$, so it
+   371| makes sense to ask whether the corresponding operators $R_{\mu,\delta}f=R_\delta(f\mu)$ are
+   372| bounded in $L^p(\mu)$.
+   373| 
+   374| The standard theory of \Calderon--Zygmund operators\footnote{Though the measure $\mu$
+   375| is not assumed to be doubling at this point, we will apply this theory only
+-----
+   465| regular (AD regular for short). The exact definition is as follows.
+   466| 
+   467| \begin{udef}
+   468| Let $U$ be an open subset of $\R^{d+1}$. A nice measure $\mu$ is called AD regular in $U$
+   469| with lower regularity constant $c>0$ if for every $x\in\supp\mu\cap U$ and every $r>0$ such that
+   470| $B(x,r)\subset U$, we have $\mu(B(x,r))\ge cr^d$.
+   471| \end{udef}
+   472| 
+-----
+   565| $\mu$ parallel to $H$ must be aligned. It would seem more natural to do exactly the
+   566| opposite and to concentrate on the orthogonal
+   567| component of $R$ for that purpose. However, the price one has to pay for its discontinuity
+   568| is very high and we could not make the ends meet in that way.
+   569| 
+   570| \begin{proof}
+   571| The statement about the harmonicity of $R^H(f\,m\ci L)$ follows from the observation
+   572| that $K^H(x)=c\nabla\ci H E(x)$ where $E(x)$ is the fundamental solution for the
+-----
+   946| value $\mu$-almost everywhere is strong enough to imply the rectifiability of $\mu$ (see \cite{MP}
+   947| and \cite{T2}),
+   948| so for a while there was a hope that the Mattila-Verdera result would eventually lead to the
+   949| proof of the rectifiability conjecture. However, as far as we can tell, nobody still knows
+   950| how to get a proof in this way and we will use a different route below.
+   951| 
+   952| We have just attained the first goal of this section: the construction of the limiting operator
+   953| $R_\mu$ for {\em one fixed} good measure $\mu$. Now we turn to the relations between the
+-----
+  1033| as well.
+  1034| 
+  1035| It remains to show that if $\mu_k$ are uniformly good, then $\mu$ is also good,
+  1036| so all the bilinear forms in question can be also interpreted as $L^2(\mu)$ couplings.
+  1037| Return to the regularized operators $R_{\mu,\delta}$ and note that the uniform $C$-goodness
+  1038| of $\mu_k$ implies that
+  1039| $$
+  1040| |\langle R_{\mu_k,\delta} f,g\rangle_{\mu_k}|\le C\|f\|\ci {L^2(\mu_k)}\|g\|\ci {L^2(\mu_k)}\,.
+-----
+  1046| $$
+  1047| However, the operators $R_{\mu,\delta} f$ are well-defined pointwise for every $f\in L^2(\mu)$
+  1048| and are bounded from $L^2(\mu)$ to $L^2_{\operatorname{loc}}(\mu)$ as soon as $\mu$ is merely nice.
+  1049| Using the fact that, for every bounded open set $U$,
+  1050| the space of compactly supported inside $U$ Lipschitz functions is dense in $L^2(U,\mu)$ and
+  1051| this a priori boundedness, we conclude that $\|R_{\mu,\delta}\|\ci{L^2(\mu)\to L^2(U,\mu)}\le C$
+  1052| regardless of the choice of $U$. The monotone convergence lemma then shows that
+  1053| $\|R_{\mu,\delta}\|\ci{L^2(\mu)\to L^2(\mu)}\le C$ as well, finishing the story.
+-----
+  1371| \end{claim}
+  1372| 
+  1373| \begin{proof}
+  1374| The reason is, of course, that we can check both conditions in question by looking at integrals 
+  1375| of finitely many continuous functions. It is completely obvious for the second claim because
+  1376| $$
+  1377| [R(\psi\ci{z,\delta ,\Delta}\nu)](z)=\int F\,d\nu=\lim_{k\to\infty}\int F\,d\nu_k
+  1378| =\lim_{k\to\infty}[R(\psi\ci{z,\delta ,\Delta }\nu_k)](z)
+-----
+  1550| Before proving this proposition (which we will call the ``Flattening Lemma'' from now on), let us discuss the
+  1551| meaning of the assumptions. In what follows, we will apply
+  1552| this result to restrictions of a fixed good AD regular
+  1553| measure $\mu$ to open balls at various scales and locations. The restriction of a good AD regular measure
+  1554| to a ball may easily fail to be AD regular in the entire space $\R^{d+1}$, which explains why we have
+  1555| introduced the local notion of Ahlfors-David regularity. Every restriction of a good measure to any set is,
+  1556| of course, good with the same goodness constant as the original measure.
+  1557| 
+-----
+  2109| It is worth mentioning that though we stated and proved our lemma only in one direction 
+  2110| (non-Carlesonness of a family implies the existence of non-Carleson layers in that family
+  2111| for arbitrary $M,\eta>0$), it is actually a complete characterization of non-Carleson
+  2112| families. We leave it to the reader to formulate and to prove the converse statement 
+  2113| (which we will not use in this paper). 
+  2114| 
+  2115| \section{Riesz systems and families}
+  2116| \label{Rfamilies}
+-----
+  4243| where the last identity is the definition of the constant $\tau$. 
+  4244| As explained in Sections \ref{reduction} and \ref{denselypackedcells}, 
+  4245| this finishes the proof of our theorem. So, the rest of the paper will be devoted just to the 
+  4246| proof of the incompatibility in question.
+  4247| 
+  4248| For non-negative $a\in L^{\infty}(m)$, define $\wt\nu_a=a\wt\nu$ and consider
+  4249| the extremal problem 
+  4250| $$

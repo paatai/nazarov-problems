@@ -1,0 +1,120 @@
+===== data/src/P077/main.tex (1592 lines, 15 hits)
+-----
+   149| \begin{document}
+   150| 
+   151| \title%[Bumps for Calder\'on--Zygmund operators]
+   152| {A Bellman function proof of the $L^2$ bump conjecture
+   153| %A solution of the  bump conjecture for all
+   154| %Calder\'on--Zygmund operators: the Bellman function approach
+   155| }
+   156| \author[F.~Nazarov]{Fedor Nazarov}
+-----
+   198| \label{intro}
+   199| 
+   200| \subsection{Preliminaries}
+   201| In this paper we give a simple Bellman function solution of the so-called ``bump conjecture'' for the two weight estimates of the singular integral operators.
+   202| 
+   203| The original (still open) question about two weight estimates for the singular integral operators is to find a necessary and sufficient condition on the weights $u$ and $v$ such that a \cz operator $T: L^p(u)\to L^p (v)$ is bounded, i.e.~the inequality
+   204| %%
+   205| \begin{align}
+-----
+   206| \label{two-weight_01}
+   207| \int |Tf|^p v dx \le C \int |f|^p u dx \qquad \forall f \in L^p(u)
+-----
+   249| \|f\|\ci{L^\Phi(I)} := \inf\left\{ \lambda>0 : \int_I \Phi\left( \frac{ f(x)}{\lambda } \right) \frac{dx}{|I|} \le 1 \right\}.
+   250| \end{align*}
+   251| %%
+   252| And it was conjectured (for $p=2$) that  if the Young functions $\Phi_1$ and $\Phi_2$ are integrable near infinity,
+   253| %satisfy the condition
+   254| \begin{equation}
+   255| \label{inte}
+   256| \int^\infty \frac{dx}{\Phi_{i}(x)} <\infty,\,\, i=1,2\,,
+-----
+   263| \end{align}
+   264| %%
+   265| implies that  for any bounded \cz operator $T$
+   266| the operator $M_{v^{1/2}} T M_{w^{1/2}}$ is bounded in $L^2$. Usually in the literature a more complicated (although equivalent) form of this conjecture was presented, but at least in the case $p=2$ condition \eqref{bump_01} seems more transparent.%
+   267| \footnote{The bump condition was also  stated for $p\ne 2$, but  in this paper we only deal with the case $p=2$.}
+   268| 
+   269| Condition \eqref{bump_01} was considered in numerous papers in the attempt to prove its universal sufficiency for {\bf all} \cz operators. The reader can find beautiful approaches in  \cite{CU-Ma-Pe}, \cite{CU-Ma-Pe07}, \cite{CU-Pe99},  \cite{CU-Pe00},  \cite{CU-Pe-pisa},  \cite{Le},  \cite{Pe94JL},
+   270| 
+-----
+   274| %although its core idea existed and  was circulated as a preprint \cite{NRTV} even before that.
+   275| 
+   276| \subsection{What is done in the paper}
+   277| Formally, in this paper we prove the $L^2$ case of the bump conjecture using Bellman function method. As it is now well-known, a general \cz operator can be represented as an average of dyadic  shift and paraproducts, so it is sufficient to prove the estimates for such operators, and that is exactly
+   278| 
+   279| 
+   280| However we think that the results obtained in the paper that were used to prove the bump conjecture are of significant  interest by themselves; probably they are even more interesting than the solution of the bump conjecture.
+   281| 
+-----
+   282| %Notice also that the main result is formally stronger than the bump conjecture because it uses not the Orlicz norm, but another quantity, which is generically %smaller than the Orlicz norm.
+   283| 
+   284| 
+-----
+   290| \item The application of the Bellman function method is by now standard.  The novelty of the argument belongs to the fact that Bellman function now is defined on an infinite-dimensional space.
+   291| \item The estimates for the Haar shifts and for the paraproducts are reduced to two embedding theorems, so   the operators are \emph{constructively} factorized through $\ell^2$. This essentially means that the bump condition is a rather rough one, since in  more delicate two weight situations no suc
+   292| \item Namely, it is known, see \cite{N83}, that in the case of  power bumps ($\Phi(t) =t^{1+\e}$) one can insert a Muckenhoupt $A_p$ weight between $w^{-1}$ and $C v$, so the boundedness follows immediately. For finer bumps such insertion of $A_p$ weights is impossible, but the constructive factoriz
+   293| \item Finally, the main estimates can be directly extended to general (non-homogeneous) martingale settings, and can be used in more general situations. In particular,  a word by word extension of our results gives the proof of the bump conjecture for the \cz operators on geometrically doubling metr
+   294| Indeed, since random ``dyadic'' lattices can be constructed on geometrically doubling metric spaces, and representation of \cz operators on such spaces as an average of Haar shifts is now known (see, for example, \cite{NRV}), everything follows from our results (see Theorem \ref{t:shift-para} below)
+   295| \end{itemize}
+   296| 
+   297| 
+-----
+  1325| Conclusion of the proof is exactly as in Section \ref{shainik1}: we first let $n\to \infty$, and then taking the sum over $I^0\in \cL_{-m}$ and letting $m\to\infty$ get the desired estimate. \hfill\qed
+  1326| 
+  1327| 
+  1328| \section{Concluding remarks and open problems}
+  1329| 
+  1330| 
+  1331| \subsection{One sided bumps}
+  1332| The famous theorem of P.~Koosis \cite{Koosis-1/w-1980}  states that given a weight $u$ on the unit circle, one can find a non-zero weight $v$ such that
+-----
+  1336| 
+  1337| 
+  1338| 
+  1339| So it is possible to have a situation when one has two weight estimates, but one cannot ``bump'' the $L^1$-norm of $1/u$ ($w$ in our notation). This leads to a very natural in our opinion) question ``can one ``bump'' only one weight to get the two weight estimate?'' For example, can one find a reaso
+  1340| \[
+  1341| \sup_{I} \left(|I|^{-1} \int_I w \right) \|v\|\ci{L^\Phi(I)} <\infty
+  1342| \]
+  1343| implies the boundedness in$L^2$ of the operator $M_{v^{1/2}} T M_{w^{1/2}}$ for all (bounded) \cz operators $T$?
+-----
+  1376| 
+  1377| In fact, everything can be interpreted absolutely rigorously. The boundedness of such operators can be interpreted  as uniform boundedness of the smooth truncations; in  fact such uniform boundedness is equivalent to the boundedness of the bilinear form on functions with separated compact supports, 
+  1378| 
+  1379| This setting gives the most general form of the two weight problem, since  $\mu$ and $\nu$ can be general measures, not necessarily absolutely continuous, they even can be purely singular. So the question arises, ``how one can bump general measures?'' The approach with Orlicz spaces, or any other fu
+  1380| 
+  1381| \def\cprime{$'$}
+  1382|   \def\lfhook#1{\setbox0=\hbox{#1}{\ooalign{\hidewidth\lower1.5ex\hbox{'}\hidewidth\crcr\unhbox0}}}
+  1383| \providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+-----
+  1407|   Birkhauser, Basel, (2011).
+  1408| 
+  1409| 
+  1410| \bibitem{CU-Ma-Pe07} {\sc D. Cruz-Uribe, J. M. Martell, C. P\'erez,} {\em Sharp two-weight inequalities for singular integrals, with applications to the Hilbert transform and the Sarason conjecture}. Adv. Math. 216 (2007), no. 2, 647--676.
+  1411| 
+  1412| \bibitem{CU-Pe99}
+  1413| {\sc D.~Cruz-Uribe and C.~P{\'e}rez},
+  1414| {\em Sharp two-weight, weak-type norm inequalities for singular integral
+-----
+  1447| 
+  1448| %\bibitem{HyPer} {\sc T. Hyt\"onen, C. P\'erez,} {\it Sharp weighted bounds involving $A_\infty$}, arXiv:1103.5562.
+  1449| 
+  1450| \bibitem{HPTV} {\sc T. Hyt\"{o}nen, C. P\'erez, S. Treil, A. Volberg}, {\em  Sharp weighted estimates for dyadic shifts and the $A_2$ conjecture}, arXiv:1010.0755v2.
+  1451| 
+  1452| \bibitem{Koosis-1/w-1980}
+  1453| {\sc P.~Koosis}, \emph{Moyennes quadratiques pond\'er\'ees de fonctions
+  1454|   p\'eriodiques et de leurs conjugu\'ees harmoniques}, C. R. Acad. Sci. Paris
+-----
+  1482| 
+  1483| \bibitem{NRTV} {\sc F. Nazarov, A. Reznikov, S. Treil,  A. Volberg}, {\em The sharp bump condition for the two-weight problem for classical singular integral operator: the Bellman function approach}, preprint, pp. 1--4,  October 2011.
+  1484| 
+  1485| \bibitem{NRTV1} {\sc F. Nazarov, A. Reznikov, S. Treil, A. Volberg}, {\em A solution of the  bump conjecture for all Calder\'on--Zygmund operators: the Bellman function approach},  see  the blog sashavolberg.wordpress.com.
+  1486| 
+  1487| 
+  1488| \bibitem{NRV} {\sc F. Nazarov, A. Reznikov, A. Volberg}, {\em The proof of $A_2$ conjecture in a geometrically doubling metric space}, arXiv:1106.1342.
+  1489| 
+-----
+  1490| \bibitem{NTV99} {\sc F. Nazarov, S. Treil, A. Volberg,} {\it Bellman
+  1491|    function and two-weight inequality for martingale transform.},
+  1492|   J. of Amer. Math.Soc., {\bf 12}, (1999), no. 4, 909--928

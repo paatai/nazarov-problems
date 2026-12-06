@@ -1,0 +1,525 @@
+[
+ {
+  "title": "On the theorems of Turán, Amrein-Berthier, and Zygmund",
+  "year": 1992,
+  "authors": [
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/BF02366034",
+  "zbl": "0842.42001",
+  "venue": "Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Mathematical Sciences (New York) 78, no. 2, 117-123 (1996)"
+  ],
+  "id": "P004"
+ },
+ {
+  "title": "Local estimates of exponential polynomials and their applications to inequalities of the uncertainty principle type",
+  "year": 1993,
+  "authors": [
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0822.42001; 0801.42001",
+  "venue": "St. Petersburg Mathematical Journal 5, no. 4, 3-66 (1994)",
+  "src": [
+   "zbmath",
+   "zbmath"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 5, no. 4, 3-66 (1994)",
+   "Algebra i Analiz 5, no. 4, 3-66 (1993)"
+  ],
+  "id": "P005"
+ },
+ {
+  "title": "On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygones",
+  "year": 1995,
+  "authors": [
+   "Nazarov, F. L.",
+   "Podkorytov, A. N."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0859.42011",
+  "venue": "St. Petersburg Mathematical Journal 7, no. 4, 214-238 (1996)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 7, no. 4, 214-238 (1996)"
+  ],
+  "id": "P006"
+ },
+ {
+  "title": "Some remarks on the Smith-Pigno-McGehee proof of Littlewood's conjecture",
+  "year": 1995,
+  "authors": [
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0846.42002",
+  "venue": "St. Petersburg Mathematical Journal 7, no. 2, 106-120 (1996)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 7, no. 2, 106-120 (1996)"
+  ],
+  "id": "P007"
+ },
+ {
+  "title": "The behavior of the Lebesgue constants for double Fourier sums over rectangles",
+  "year": 1995,
+  "authors": [
+   "Nazarov, F. L.",
+   "Podkorytov, A. N."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0846.42009",
+  "venue": "Algebra i Analiz 7, no. 4, 214-238 (1995)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Algebra i Analiz 7, no. 4, 214-238 (1995)"
+  ],
+  "id": "P008"
+ },
+ {
+  "title": "The Bang solution of the coefficient problem",
+  "year": 1997,
+  "authors": [
+   "Nazarov, F. L."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0908.42002",
+  "venue": "St. Petersburg Mathematical Journal 9, no. 2, 1 (1998)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 9, no. 2, 1 (1998)"
+  ],
+  "id": "P014"
+ },
+ {
+  "title": "Complete version of Turán's lemma for trigonometric polynomials on the unit circumference",
+  "year": 2000,
+  "authors": [
+   "Nazarov, Fedor L."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-0348-8378-8_20",
+  "zbl": "0991.42001",
+  "venue": "Havin, V. P. (ed.) et al., Complex analysis, operators, and related topics. The S. A. Vinogradov memorial volume. Basel: Birkhäuser. Oper. Theory, Adv",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Havin, V. P. (ed.) et al., Complex analysis, operators, and related topics. The S. A. Vinogradov memorial volume. Basel: Birkhäuser. Oper. Theory, Adv"
+  ],
+  "id": "P017"
+ },
+ {
+  "title": "Lower bounds for quasianalytic functions, I. How to control smooth functions?",
+  "year": 2002,
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "arxiv": "math/0208233",
+  "doi": "10.7146/math.scand.a-14449",
+  "zbl": "1064.30032",
+  "venue": "Math. Scand. 95 (2004), 59--79.",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematica Scandinavica 95, no. 1, 59-79 (2004)"
+  ],
+  "id": "P022"
+ },
+ {
+  "title": "Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions",
+  "year": 2003,
+  "authors": [
+   "Alexander Borichev",
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "math/0301217",
+  "doi": "10.7146/math.scand.a-14448",
+  "zbl": "1064.30033",
+  "venue": "Math. Scand. 95 (2004), 44--58.",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematica Scandinavica 95, no. 1, 44-58 (2004)"
+  ],
+  "id": "P026"
+ },
+ {
+  "title": "On generalized sum rules for Jacobi matrices",
+  "year": 2003,
+  "authors": [
+   "F. Nazarov",
+   "F. Peherstorfer",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "arxiv": "math/0311469",
+  "doi": "10.1155/IMRN.2005.155",
+  "zbl": "1089.47025",
+  "venue": "IMRN. International Mathematics Research Notices 2005, no. 3, 155-186 (2005)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2005, no. 3, 155-186 (2005)"
+  ],
+  "id": "P028"
+ },
+ {
+  "title": "Asymptotics of orthogonal polynomials via the Koosis theorem",
+  "year": 2005,
+  "authors": [
+   "F. Nazarov",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "arxiv": "math-ph/0510012",
+  "doi": "10.4310/MRL.2006.v13.n6.a12",
+  "zbl": "1110.41015",
+  "venue": "Mathematical Research Letters 13, no. 5-6, 975-983 (2006)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematical Research Letters 13, no. 5-6, 975-983 (2006)"
+  ],
+  "id": "P035"
+ },
+ {
+  "title": "On the decay rate of \\((p,A)\\)-lacunary series",
+  "year": 2005,
+  "authors": [
+   "Nazarov, F. L.",
+   "Shirokov, N. A."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/s10958-006-0361-x",
+  "zbl": "1080.30002",
+  "venue": "Zapiski Nauchnykh Seminarov POMI 327, no. , 135-149 (2005)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Zapiski Nauchnykh Seminarov POMI 327, no. , 135-149 (2005)"
+  ],
+  "id": "P036"
+ },
+ {
+  "title": "Beurling-Malliavin multiplier theorem: the seventh proof",
+  "year": 2006,
+  "authors": [
+   "Mashreghi, J.",
+   "Nazarov, F. L.",
+   "Havin, V. P."
+  ],
+  "arxiv": "",
+  "doi": "10.1090/S1061-0022-06-00926-5",
+  "zbl": "1102.42004",
+  "venue": "St. Petersburg Mathematical Journal 17, no. 5, 699-744 (2006)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 17, no. 5, 699-744 (2006)"
+  ],
+  "id": "P038"
+ },
+ {
+  "title": "Reflectionless measures with a point mass and singular continuous component",
+  "year": 2007,
+  "authors": [
+   "F. Nazarov",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "arxiv": "0711.0948",
+  "doi": "",
+  "zbl": "arXiv:0711.0948",
+  "venue": "Preprint, arXiv:0711.0948 [math-ph] (2007)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:0711.0948 [math-ph] (2007)"
+  ],
+  "id": "P041"
+ },
+ {
+  "title": "Analytic approximation of matrix functions in $L^p$",
+  "year": 2008,
+  "authors": [
+   "L. Baratchart",
+   "F. L. Nazarov",
+   "V. V. Peller"
+  ],
+  "arxiv": "0805.4366",
+  "doi": "10.1016/j.jat.2008.08.009",
+  "zbl": "1178.47018",
+  "venue": "Journal of Approximation Theory 158, no. 2, 242-278 (2009)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Approximation Theory 158, no. 2, 242-278 (2009)"
+  ],
+  "id": "P045"
+ },
+ {
+  "title": "New estimates for the length of the Erdos-Herzog-Piranian lemniscate",
+  "year": 2008,
+  "authors": [
+   "Alexander Fryntov",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "0808.0717",
+  "doi": "10.1090/trans2/226/05",
+  "zbl": "1181.30002",
+  "venue": "Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American ",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American "
+  ],
+  "id": "P048"
+ },
+ {
+  "title": "Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\\sgn(x)$ on two symmetric intervals",
+  "year": 2009,
+  "authors": [
+   "F. Nazarov",
+   "F. Peherstorfer",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "arxiv": "0903.3652",
+  "doi": "10.1007/s00365-008-9007-1",
+  "zbl": "1176.41032",
+  "venue": "Constr. Approx. (2009) 29; 23-39",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Constructive Approximation 29, no. 1, 23-39 (2009)"
+  ],
+  "id": "P057"
+ },
+ {
+  "title": "Radial Fourier multipliers in high dimensions",
+  "year": 2009,
+  "authors": [
+   "Yaryong Heo",
+   "Fedor Nazarov",
+   "Andreas Seeger"
+  ],
+  "arxiv": "0902.0943",
+  "doi": "10.1007/s11511-011-0059-x",
+  "zbl": "1219.42006",
+  "venue": "Acta Mathematica, 206, No 1 (2011), 55-92",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Acta Mathematica 206, no. 1, 55-92 (2011)"
+  ],
+  "id": "P062"
+ },
+ {
+  "title": "On radial and conical Fourier multipliers",
+  "year": 2010,
+  "authors": [
+   "Yaryong Heo",
+   "Fedor Nazarov",
+   "Andreas Seeger"
+  ],
+  "arxiv": "1001.2789",
+  "doi": "10.1007/s12220-010-9171-y",
+  "zbl": "1227.42011",
+  "venue": "Journal of Geometric Analysis, Vol 21 (2011), issue 1, 96-117",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "The Journal of Geometric Analysis 21, no. 1, 96-117 (2011)"
+  ],
+  "id": "P065"
+ },
+ {
+  "title": "A function with support of finite measure and \"small\" spectrum",
+  "year": 2017,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Olevskii"
+  ],
+  "arxiv": "1701.09114",
+  "doi": "10.1007/978-3-319-59078-3_19",
+  "zbl": "1405.42012",
+  "venue": "Baranov, Anton (ed.) et al., 50 years with Hardy spaces. A tribute to Victor Havin. Cham: Birkhäuser (ISBN 978-3-319-59077-6/hbk; 978-3-319-59078-3/eb",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Baranov, Anton (ed.) et al., 50 years with Hardy spaces. A tribute to Victor Havin. Cham: Birkhäuser (ISBN 978-3-319-59077-6/hbk; 978-3-319-59078-3/eb"
+  ],
+  "id": "P113"
+ },
+ {
+  "title": "On the Totik-Widom property for a Quasidisk",
+  "year": 2018,
+  "authors": [
+   "V. Andrievskii",
+   "F. Nazarov"
+  ],
+  "arxiv": "1802.06948",
+  "doi": "10.1007/s00365-018-9452-4",
+  "zbl": "1435.30005",
+  "venue": "Constructive Approximation 50, no. 3, 497-505 (2019)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Constructive Approximation 50, no. 3, 497-505 (2019)"
+  ],
+  "id": "P123"
+ },
+ {
+  "title": "A simple upper bound for Lebesgue constants associated with Leja points on the real line",
+  "year": 2021,
+  "authors": [
+   "Vladimir Andrievskii",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "2111.04607",
+  "doi": "10.1016/j.jat.2022.105699",
+  "zbl": "1497.41001",
+  "venue": "Journal of Approximation Theory 275, no. , Article ID 105699, 13 p. (2022)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Approximation Theory 275, no. , Article ID 105699, 13 p. (2022)"
+  ],
+  "id": "P129"
+ },
+ {
+  "title": "Fourier uniqueness and non-uniqueness pairs",
+  "year": 2023,
+  "authors": [
+   "Aleksei Kulikov",
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "arxiv": "2306.14013",
+  "doi": "10.15407/mag21.01.04",
+  "zbl": "1565.42003",
+  "venue": "Journal of Mathematical Physics, Analysis, Geometry 21, no. 1, 84-130 (2025)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Mathematical Physics, Analysis, Geometry 21, no. 1, 84-130 (2025)"
+  ],
+  "id": "P138"
+ },
+ {
+  "title": "The Newman algorithm for constructing polynomials with restricted coefficients and many real roots",
+  "year": 2024,
+  "authors": [
+   "Markus Jacob",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "2404.07971",
+  "doi": "10.33044/revuma.4883",
+  "zbl": "None",
+  "venue": "Revista de la Unión Matemática Argentina 68, no. 2, 745-759 (2025)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Revista de la Unión Matemática Argentina 68, no. 2, 745-759 (2025)"
+  ],
+  "id": "P141"
+ },
+ {
+  "title": "Covering lemmas associated to maximal operators of weak type",
+  "year": 2026,
+  "authors": [
+   "Paul Hagelstein",
+   "Fedor Nazarov",
+   "Blanca Radillo-Murguia"
+  ],
+  "arxiv": "2610.30327",
+  "doi": "",
+  "zbl": "arXiv:2610.30327",
+  "venue": "Preprint, arXiv:2610.30327 [math.CA] (2026)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:2610.30327 [math.CA] (2026)"
+  ],
+  "id": "P143"
+ }
+]

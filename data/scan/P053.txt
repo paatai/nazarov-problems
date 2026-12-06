@@ -1,0 +1,48 @@
+===== data/src/P053/ENV62.tex (1932 lines, 6 hits)
+-----
+    39| \newtheorem{claim}[theorem]{Claim}
+    40| \newtheorem{remark}[theorem]{Remark}
+    41| \newtheorem{example}[theorem]{Example}
+    42| \newtheorem{conjecture}[theorem]{Conjecture}
+    43| \newtheorem{definition}[theorem]{Definition}
+    44| \numberwithin{equation}{section}
+    45| \newcommand{\supp}{\mathop{\rm supp}\nolimits}
+    46| \newcommand{\Var}{\mathop{\rm Var}\nolimits}
+-----
+   417| 
+   418| To apply Theorem \ref{th45} we should be able to construct the auxiliary measure $\mu$ and to estimate
+   419| $\pmb|\mathfrak{R}_{\mu}^s\pmb|$. This
+   420| estimate has various applications (see for example Section~11 below) and as we believe is of independent interest.
+   421| 
+   422| \begin{theorem}\label{th46}
+   423| For every nonnegative Borel measure $\mu$ and $0<s<d$ we have
+   424| 
+-----
+   694| 
+   695| \medskip
+   696| 
+   697| Unfortunately, we do not have \eqref{f514}. And \eqref{f513} alone  seems (at the first glance) to be too weak to carry
+   698| through the proofs of \cite{NTV}. It  is a pity because it would be nice to  prove Theorem \ref{th46} without referring
+   699| the reader to the proof of non-homogeneous $T1$ theorem from \cite{NTV97}.
+   700| 
+   701| However, there is a way to use  \eqref{f513} and to avoid the non-homogeneous $T1$ theorem. To do that, let us first
+-----
+  1660| $$
+  1661| G:=\bigg\{x\in\R^d:W^\mu(x)>\frac2{\|\mu\|}\int_{\R^d}W^\mu(x)\,d\mu(x)\bigg\}.
+  1662| $$
+  1663| It is easy to see that $G$ is open and
+  1664| $$
+  1665| \mu(G)\le\frac12\|\mu\|.
+  1666| $$
+  1667| Let
+-----
+  1851| \end{proof}
+  1852| 
+  1853| For integer $s\in(0,d)$ the opposite inequality $\g_{s,+}(E)\le C\cdot C_{\frac23(d-s),\frac32}(E)$ is false. In fact, for a smooth $s$-dimensional manifold $E$ in $\R^d$ we have $\g_{s,+}(E)> 0$ by the obvious reason that natural Lebesgue measure on it gives bounded Riesz transform operator (this i
+  1854| The question about validity of the inequality $\g_{s,+}(E)\le C\cdot C_{\frac23(d-s),\frac32}(E)$ for all non-integer $s\in(0,d)$ remains open.
+  1855| We believe that this is the case.
+  1856| 
+  1857| 
+  1858| \begin{thebibliography}{99}
+-----
+  1859| 

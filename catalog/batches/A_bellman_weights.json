@@ -1,0 +1,516 @@
+[
+ {
+  "title": "The hunt for a Bellman function: Applications to estimates of singular integral operators and to other classical problems in harmonic analysis",
+  "year": 1996,
+  "authors": [
+   "Nazarov, F. L.",
+   "Treil', S. R."
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0873.42011",
+  "venue": "St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 8, no. 5, 32-162 (1997)"
+  ],
+  "id": "P009"
+ },
+ {
+  "title": "The weighted norm inequalities for Hilbert transform are now trivial",
+  "year": 1996,
+  "authors": [
+   "Nazarov, Fedor",
+   "Treil, Sergei"
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "0858.44004",
+  "venue": "Comptes Rendus de l'Académie des Sciences. Série I 323, no. 7, 717-722 (1996)",
+  "src": [
+   "zbmath"
+  ],
+  "zb_sources": [
+   "Comptes Rendus de l'Académie des Sciences. Série I 323, no. 7, 717-722 (1996)"
+  ],
+  "id": "P010"
+ },
+ {
+  "title": "Bellman functions and two weight inequalities for Haar multipliers",
+  "year": 1997,
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "math/9711209",
+  "doi": "10.1090/S0894-0347-99-00310-0",
+  "zbl": "0951.42007",
+  "venue": "Journal of the American Mathematical Society 12, no. 4, 909-928 (1999)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of the American Mathematical Society 12, no. 4, 909-928 (1999)"
+  ],
+  "id": "P011"
+ },
+ {
+  "title": "Counterexample to the infinite dimensional Carleson embedding theorem",
+  "year": 1997,
+  "authors": [
+   "Nazarov, Fedor",
+   "Treil, Serguei",
+   "Volberg, Alexander"
+  ],
+  "arxiv": "",
+  "doi": "10.1016/S0764-4442(97)85621-2",
+  "zbl": "0892.42013",
+  "venue": "Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Comptes Rendus de l'Académie des Sciences. Série I. Mathématique 325, no. 4, 383-388 (1997)"
+  ],
+  "id": "P013"
+ },
+ {
+  "title": "Bellman function in stochastic control and harmonic analysis",
+  "year": 2001,
+  "authors": [
+   "Nazarov, F.",
+   "Treil, S.",
+   "Volberg, A."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-3-0348-8362-7_16",
+  "zbl": "0999.60064",
+  "venue": "Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop ",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Borichev, A. A. (ed.) et al., Systems, approximation, singular integral operators, and related topics. Proceedings of the 11th international workshop "
+  ],
+  "id": "P018"
+ },
+ {
+  "title": "Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts",
+  "year": 2002,
+  "authors": [
+   "Nazarov, F.",
+   "Pisier, G.",
+   "Treil, S.",
+   "Volberg, A."
+  ],
+  "arxiv": "",
+  "doi": "10.1515/crll.2002.004",
+  "zbl": "0983.42006",
+  "venue": "Journal für die Reine und Angewandte Mathematik 542, no. , 147-171 (2002)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal für die Reine und Angewandte Mathematik 542, no. , 147-171 (2002)"
+  ],
+  "id": "P023"
+ },
+ {
+  "title": "The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces \\(K_\\theta\\)",
+  "year": 2002,
+  "authors": [
+   "Nazarov, F.",
+   "Volberg, A."
+  ],
+  "arxiv": "",
+  "doi": "10.1007/BF02868482",
+  "zbl": "1035.42010",
+  "venue": "Journal d'Analyse Mathématique 87, no. , 385-414 (2002)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal d'Analyse Mathématique 87, no. , 385-414 (2002)"
+  ],
+  "id": "P024"
+ },
+ {
+  "title": "Heating of the Ahlfors-Beurling operator, and estimates of its norm",
+  "year": 2004,
+  "authors": [
+   "Volberg, A.",
+   "Nazarov, F."
+  ],
+  "arxiv": "",
+  "doi": "10.1090/S1061-0022-04-00822-2",
+  "zbl": "1061.47042",
+  "venue": "St. Petersburg Mathematical Journal 15, no. 4, 563-573 (2004)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 15, no. 4, 563-573 (2004)"
+  ],
+  "id": "P032"
+ },
+ {
+  "title": "Two weight inequalities for individual Haar multipliers and other well localized operators",
+  "year": 2007,
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "math/0702758",
+  "doi": "10.4310/MRL.2008.v15.n3.a16",
+  "zbl": "1257.42025",
+  "venue": "Math. Res. Lett. 15 (2008), no. 3, 583--597",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Mathematical Research Letters 15, no. 2-3, 583-597 (2008)"
+  ],
+  "id": "P043"
+ },
+ {
+  "title": "A simple sharp weighted estimate of the dyadic shifts on metric spaces with geometric doubling",
+  "year": 2011,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1104.4893",
+  "doi": "10.1093/imrn/rns159",
+  "zbl": "1323.42016",
+  "venue": "IMRN. International Mathematics Research Notices 2013, no. 16, 3771-3789 (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2013, no. 16, 3771-3789 (2013)"
+  ],
+  "id": "P072"
+ },
+ {
+  "title": "The proof of $A_2$ conjecture in a geometrically doubling metric space",
+  "year": 2011,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1106.1342",
+  "doi": "10.1512/iumj.2013.62.5098",
+  "zbl": "1293.42017",
+  "venue": "Indiana University Mathematics Journal 62, no. 5, 1503-1533 (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Indiana University Mathematics Journal 62, no. 5, 1503-1533 (2013)"
+  ],
+  "id": "P074"
+ },
+ {
+  "title": "A Bellman function proof of the $L^2$ bump conjecture",
+  "year": 2012,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1202.2406",
+  "doi": "10.1007/s11854-013-0035-9",
+  "zbl": "1284.42037",
+  "venue": "Journal d'Analyse Mathématique 121, no. , 255-277 (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal d'Analyse Mathématique 121, no. , 255-277 (2013)"
+  ],
+  "id": "P077"
+ },
+ {
+  "title": "Carleson--Buckley measures beyond the scope of $A_\\infty$ and their applications",
+  "year": 2012,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1202.2931",
+  "doi": "",
+  "zbl": "arXiv:1202.2931",
+  "venue": "Preprint, arXiv:1202.2931 [math.CA] (2012)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1202.2931 [math.CA] (2012)"
+  ],
+  "id": "P079"
+ },
+ {
+  "title": "Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators",
+  "year": 2013,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1306.2653",
+  "doi": "",
+  "zbl": "arXiv:1306.2653",
+  "venue": "Preprint, arXiv:1306.2653 [math.CA] (2013)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1306.2653 [math.CA] (2013)"
+  ],
+  "id": "P087"
+ },
+ {
+  "title": "Lerner's inequality in arbitrary dimension",
+  "year": 2013,
+  "authors": [
+   "Paata Ivanisvili",
+   "Benjamin Jaye",
+   "Fëdor Nazarov"
+  ],
+  "arxiv": "",
+  "doi": "",
+  "zbl": "",
+  "venue": "",
+  "src": [
+   "openalex"
+  ],
+  "id": "P089"
+ },
+ {
+  "title": "The Buckley dyadic square function",
+  "year": 2013,
+  "authors": [
+   "Nazarov, Fedor",
+   "Wilson, Michael"
+  ],
+  "arxiv": "",
+  "doi": "10.1007/978-1-4614-4565-4_23",
+  "zbl": "1271.42032",
+  "venue": "Bilyk, Dmitriy (ed.) et al., Recent advances in harmonic analysis and applications. In honor of Konstantin Oskolkov on the occasion of his 65th birthd",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Bilyk, Dmitriy (ed.) et al., Recent advances in harmonic analysis and applications. In honor of Konstantin Oskolkov on the occasion of his 65th birthd"
+  ],
+  "id": "P093"
+ },
+ {
+  "title": "A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators",
+  "year": 2015,
+  "authors": [
+   "F. Nazarov",
+   "A. Reznikov",
+   "V. Vasyunin",
+   "A. Volberg"
+  ],
+  "arxiv": "1506.04710",
+  "doi": "",
+  "zbl": "arXiv:1506.04710",
+  "venue": "Preprint, arXiv:1506.04710 [math.AP] (2015)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Preprint, arXiv:1506.04710 [math.AP] (2015)"
+  ],
+  "id": "P099"
+ },
+ {
+  "title": "Intuitive dyadic calculus: the basics",
+  "year": 2015,
+  "authors": [
+   "Andrei K. Lerner",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1508.05639",
+  "doi": "10.1016/j.exmath.2018.01.001",
+  "zbl": "1440.42062",
+  "venue": "Expositiones Mathematicae 37, no. 3, 225-265 (2019)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Expositiones Mathematicae 37, no. 3, 225-265 (2019)"
+  ],
+  "id": "P103"
+ },
+ {
+  "title": "Lower bounds for uncentered maximal functions in any dimension",
+  "year": 2016,
+  "authors": [
+   "Paata Ivanisvili",
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1602.05895",
+  "doi": "10.1093/imrn/rnw106",
+  "zbl": "1405.42033",
+  "venue": "IMRN. International Mathematics Research Notices 2017, no. 8, 2464-2479 (2017)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "IMRN. International Mathematics Research Notices 2017, no. 8, 2464-2479 (2017)"
+  ],
+  "id": "P107"
+ },
+ {
+  "title": "On weak weighted estimates of martingale transform",
+  "year": 2016,
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Vasily Vasyunin",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1612.03958",
+  "doi": "10.2140/apde.2018.11.2089",
+  "zbl": "1425.42005",
+  "venue": "Analysis & PDE 11 (2018) 2089-2109",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Analysis \\& PDE 11, no. 8, 2089-2109 (2018)"
+  ],
+  "id": "P109"
+ },
+ {
+  "title": "Convex body domination and weighted estimates with matrix weights",
+  "year": 2017,
+  "authors": [
+   "Fedor Nazarov",
+   "Stefanie Petermichl",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "arxiv": "1701.01907",
+  "doi": "10.1016/j.aim.2017.08.001",
+  "zbl": "1382.42010",
+  "venue": "Advances in Mathematics 318, no. , 279-306 (2017)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 318, no. , 279-306 (2017)"
+  ],
+  "id": "P114"
+ },
+ {
+  "title": "On the sharp upper bound related to the weak Muckenhoupt-Wheeden conjecture",
+  "year": 2017,
+  "authors": [
+   "Andrei K. Lerner",
+   "Fedor Nazarov",
+   "Sheldy Ombrosi"
+  ],
+  "arxiv": "1710.07700",
+  "doi": "10.2140/apde.2020.13.1939",
+  "zbl": "1451.42029",
+  "venue": "Analysis & PDE 13 (2020) 1939-1954",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Analysis \\& PDE 13, no. 6, 1939-1954 (2020)"
+  ],
+  "id": "P119"
+ },
+ {
+  "title": "On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study",
+  "year": 2022,
+  "authors": [
+   "Fedor Nazarov",
+   "Vasily Vasyunin",
+   "Alexander Volberg"
+  ],
+  "arxiv": "2204.01336",
+  "doi": "10.1090/spmj/1719",
+  "zbl": "1495.42007",
+  "venue": "St. Petersburg Mathematical Journal 33, no. 4, 633-659 (2022)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "St. Petersburg Mathematical Journal 33, no. 4, 633-659 (2022)"
+  ],
+  "id": "P135"
+ },
+ {
+  "title": "The matrix-weighted dyadic convex body maximal operator is not bounded",
+  "year": 2022,
+  "authors": [
+   "F. Nazarov",
+   "S. Petermichl",
+   "K. A. Škreb",
+   "S. Treil"
+  ],
+  "arxiv": "2201.10337",
+  "doi": "10.1016/j.aim.2022.108711",
+  "zbl": "1504.42065",
+  "venue": "Advances in Mathematics 410, no. , Article ID 108711, 20 p. (2022)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 410, no. , Article ID 108711, 20 p. (2022)"
+  ],
+  "id": "P136"
+ }
+]

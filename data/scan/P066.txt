@@ -1,0 +1,158 @@
+===== data/src/P066/persistence1_SIAMv2.tex (1750 lines, 26 hits)
+-----
+   119| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   120| \begin{abstract}
+   121| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   122| Persistence and permanence are properties of dynamical systems that describe the long-term behavior of the solutions, and in particular specify whether positive solutions approach the boundary of the positive orthant. Mass-action systems (or more generally power-law systems) are very common in chemi
+   123| \end{abstract}
+   124| 
+   125| \begin{keywords}
+   126| persistence, permanence, global attractor conjecture, mass-action kinetics, power-law systems, biochemical networks, interaction networks
+-----
+   127| \end{keywords}
+   128| 
+   129| \pagestyle{myheadings}
+   130| \thispagestyle{plain}
+-----
+   137| 
+   138| Here we focus on the properties of {\it persistence and permanence} for mass-action systems, and the more general power-law systems. A dynamical system on $\mathbb{R}_{>0}^n$ is called persistent if no trajectory that starts in the positive orthant has an $\omega$-limit point on the boundary of $\ma
+   139| 
+   140| In the context of biochemical networks we formulate the following conjecture:
+   141| 
+   142| \smallskip
+   143| \noindent
+   144| \textbf{\textsc{Persistence Conjecture. }}{\em  Any weakly reversible mass-action system is persistent.}
+-----
+   145| \smallskip
+   146| 
+   147| \noindent Here a {\em weakly reversible} mass-action system is one for which its directed reaction graph has the property that each of its connected components is strongly connected\footnote{See Definition \ref{def:WR}.}  \cite{cinci}. 
+   148| A version of this conjecture was first mentioned in \cite{cincijumate}\footnote{The version in \cite{cincijumate} only required that no positive trajectory converges to a boundary point; we conjecture that even more is true: no positive trajectory has an $\omega$-limit point on the boundary.}.  
+-----
+   149| 
+   150| In this paper we prove the Persistence Conjecture for two-species networks. Moreover, we introduce a new class of networks called endotactic networks, which contains the class of weakly reversible networks, and we show that  {\em endotactic two-species  $\kappa$-variable mass action systems are perm
+   151| 
+   152| For two-species systems, this is a stronger statement than the Persistence Conjecture, in several ways. First, {\em permanence} here means that there is a compact set $K$ in the interior of the positive orthant such that all forward trajectories of positive initial condition end up in $K$. Therefore
+-----
+   153| 
+   154| On the other hand, note that the Persistence Conjecture for three or more species remains open.
+-----
+   155| 
+   156| The Persistence Conjecture is also strongly related to the Global Attractor Conjecture, which was first stated over 35 years ago \cite{patru}, and is one of the main open questions in Chemical Reaction Network Theory. It is concerned with the global asymptotic stability of positive equilibria for th
+-----
+   157| However, the existence of this Lyapunov function does not guarantee that $c_{\Sigma}$ is a global attractor, which is the object of the following conjecture:
+   158| %
+-----
+   159| \smallskip
+   160| 
+-----
+   161| \noindent
+-----
+   162| \textbf{\textsc{Global Attractor Conjecture.}} {\em Given a complex-balanced mass-action system and any of its stoichiometric compatibility classes ${\Sigma}$, the positive equilibrium point $c_{\Sigma}$ is a global attractor on $int({\Sigma}).$}
+   163| %
+   164| \smallskip
+   165| 
+   166| Trajectories of complex-balanced mass-action systems must converge to the set of equilibria  \cite{sase}. This makes the Global Attractor Conjecture equivalent to showing that any complex-balanced system is {\em persistent}, i.e. no trajectory with positive initial condition gets arbitrarily close t
+-----
+   167| 
+   168| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+   169| \section{Definitions and notation}  
+   170| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+-----
+   246| %
+   247| \indent Note that some authors call a dynamical system that satisfies the condition in Definition \ref{def:pers} {\em strongly persistent} \cite{LV}. In  their work, persistence requires only that  $\limsup_{t\to \infty} x_i(t)>0$ for all $i\in\{1,\ldots, d\}.$ 
+   248| 
+   249| Going back to Definition \ref{def:pers}, persistence means that no forward trajectory with positive initial condition approaches the coordinate axes arbitrarily close. Note that  a dynamical system with bounded trajectories is persistent if the open positive quadrant is forward invariant and there a
+   250| 
+   251| \begin{definition}
+   252| Let $T(c_0)=\{c(t)\mid t\geq 0\}$ denote a forward trajectory of a dynamical system with initial condition $c_0\in \mathbb R_{>0}^d.$ The {\em $\omega$-limit set of $T(c_0)$} is
+   253| %
+-----
+   493| \end{tabular}
+   494| \end{center}
+   495| %
+   496| \caption{Invariant polygons for the reactions in example (\ref{ex:Illustrative}), taken separately ((a),(b),(c)) and together (d). Outside the shaded regions the direction of the flow component corresponding to each reaction is known, while inside each shaded region at least one such reaction is unk
+   497| \end{figure}
+   498| 
+   499| Following up on the preceeding observation, we next try to characterize the polygons that are forward invariant for one component of the flow, i.e., corresponding to a single reversible reaction. Let us fix $t$ for a moment. The first reaction of (\ref{ex:Illustrative}) drives the flow along the vec
+   500| $\begin{bmatrix} -2 \\ 1 \\\end{bmatrix}$ with rate $k_1(t)x(t)^2 - k_{-1}(t)y(t).$ 
+-----
+   502| $\begin{bmatrix} -2 \\ 1 \\\end{bmatrix}$ or $\begin{bmatrix} 2 \\ -1 \\\end{bmatrix},$ 
+   503| according to which side of the curve 
+   504| $y=(k_1(t)/k_{-1}(t))x^2$  the phase point $c(t)$ belongs to. 
+   505| The coefficient $k_1(t)/k_{-1}(t)$ is unknown, but we know it is bounded, 
+   506| $k_1(t)/k_{-1}(t)\in(\eta^2, 1/\eta^2).$ 
+   507| Therefore, (see Figure \ref{Fig:ex} (a)) the component of $\dot c(t)$ in (\ref{ex:ODE}) corresponding to the first reaction is in direction 
+   508| $\begin{bmatrix} 2 \\ -1 \\\end{bmatrix}$ if $c(t)\in \{(x,y)\in\mathbb R^2_{>0}\mid y > (1/\delta) x^2\}$ 
+   509| and in direction 
+-----
+   809| \end{proof}
+   810| 
+   811| 
+   812| Because of its relation to complex-balancing, weak reversibility is a widespread assumption in much of the work done in Chemical Reaction Network Theory (\cite{cinci}). On the other hand, the results of the present paper naturally lend themselves to the much larger class of endotactic networks. In t
+   813| %
+   814| 
+   815| \smallskip
+   816| \noindent {\bf Extended Persistence Conjecture.} {\em Any endotactic $\kappa$-variable mass-action system is persistent.}\\
+-----
+   817| %
+   818| \noindent {\bf Extended Permanence Conjecture.} {\em Any endotactic $\kappa$-variable mass-action\footnote{Same for power-law.} system is permanent.}
+   819| %
+   820| \smallskip
+-----
+   821| 
+   822| Here ``extended" refers to two different generalizations: the assumption of an endotactic, and not necessarily weakly reversible network, and for the use of the $\kappa$-variable mass-action kinetics, and not the usual mass-action kinetics, where $\kappa$ is a fixed vector of parameters. 
+-----
+  1317| for all $c\in\mathbb R _{>0}^2$, then Theorem \ref{thm:perm} together with the Brouwer Fixed Point Theorem guarantees the existence of a positive equilibrium in $conv({\cal P}(\alpha_0)).$ 
+  1318| 
+  1319| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  1320| \section{The Global Attractor Conjecture for three-species networks} 
+  1321| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  1322| As mentioned in the Introduction, the Global Attractor Conjecture concerns the asymptotic behavior of complex-balances mass-action systems and is of central importance in Chemical Reaction Network Theory.
+  1323| 
+  1324| \begin{definition}
+-----
+  1325| A point $c_*\in \mathbb R_{\ge 0}^n$ of a mass-action system $({\cal R}, {\cal S}, {\cal C}, \kappa)$ is  called complex-balanced equilibrium if the aggregate flow at each complex of $\cal R$ is zero. More precisely, for each $P_0\in{\cal C}$ we have
+  1326| $$\sum_{P\to P_0}\kappa_{P\to P_0}{c_*}^P=\sum_{P_0\to P}\kappa_{P_0\to P}{c_*}^{P_0}.$$
+-----
+  1331| \noindent where $n,$ $l$ and $s$ denote the number of complexes, the number of linkage classes and the dimension of the stoichiometric subspace. Computing the deficiency of a network is straightforward, as opposed to checking the existence of a complex-balanced equilibrium. 
+  1332| 
+  1333| It is known that  a complex-balanced system admits a unique positive equilibrium $c_{\Sigma}$ in each stoichiometric compatibility class $\Sigma$ and this equilibrium is complex-balanced \cite{cinci}. Moreover, each such equilibrium  admits a strict Lyapunov function which guarantees that  $c_{\Sigm
+  1334| Recall from the Introduction that the Global Attractor Conjecture states that $c_{\Sigma}$ is in fact {\em globally} asymptotically  stable with respect to ${\Sigma}.$
+  1335| 
+  1336| It is known that for complex-balanced mass-action systems, all trajectories with positive initial condition converge to the set of equilibria \cite{sase}. As a consequence, showing that the unique positive equilibrium $c_{\Sigma}$ in the stoichiometric compatibility class $\Sigma$ is globally attrac
+  1337| 
+  1338| In particular, any condition that guarantees the non-existence of boundary equilibria for a stoichiometric compatibility class $\Sigma$ implies that $c_{\Sigma}$ is globally attractive. 
+-----
+  1340| For instance, it was shown that a face $F$ of $\Sigma$ contains boundary equilibria only if the species corresponding to coordinates that vanish on $F$ form a {\em semilocking set (siphon in Petri nets terminology)} \cite{angeli, sapte, noua}. It follows that if no face of $\Sigma$ corresponds to a 
+  1341| 
+  1342| Some progress has been made for the remaining case where boundary equilibria cannot be ruled out. 
+  1343| It was shown that $\omega$-limit points cannot be vertices of $\Sigma$ \cite{opt, sapte} and that codimension-one faces of $\Sigma$ are ``repelling" \cite{noua}. As a consequence, {\em  the Gobal Attractor Conjecture holds for systems with two-dimensional stoichiometric subspace} \cite{noua}. For sy
+  1344| 
+  1345| \begin{theorem}\label{gac3sp}
+  1346| The Global Attractor Conjecture holds for three-species networks.
+  1347| \end{theorem}
+-----
+  1348| \begin{proof} 
+  1349| Let $(\cal S,\cal C, \cal R, \kappa)$ denote a complex-balanced reaction system with ordered set of species $\{X, Y, Z\}$ and denote the corresponding concentration vector at time $t$ by $c(t)=(x(t), y(t), z(t)).$ Let $c_0\in\mathbb R_{>0}^3$ be arbitrary and let  $T(c_0)$ denote the forward traject
+  1350| 
+-----
+  1598| is neither endotactic nor lower endotactic. Since, {\em for fixed parameters} its trajectories are either constant or closed orbits, the system is not permanent (see Figure \ref{Fig:examples} (c)). On the other hand, the fixed-parameter system has bounded trajectories and is persistent, which seems 
+  1599| 
+  1600| 
+  1601| \subsection{Examples for the three-species Global Attractor Conjecture} 
+  1602| We present two examples of reaction networks for which no previously known results 
+  1603| can resolve the question of global asymptotic stability, but for which Theorem \ref{gac3sp} applies. 
+  1604| %
+  1605| \begin{equation}\label{ex:gac}
+-----
+  1606| \begin{tikzpicture}[very thin, scale = 1.1] 
+  1607| \node at (-6.7,.85) {$(a)\ A\rightleftharpoons B\rightleftharpoons A+B\rightleftharpoons A+C$};
+-----
+  1679| 
+  1680| \bibitem{patru}
+  1681| F. Horn, 
+  1682| {\em The dynamics of open reaction systems,} 
+  1683| Mathematical aspects of chemical and biochemical problems and quantum chemistry, 
+  1684| SIAM-AMS Proceedings, Vol. VIII, 125--137, 1974. 
+  1685| 
+  1686| \bibitem{paispe}

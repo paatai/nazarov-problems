@@ -1,0 +1,77 @@
+===== data/src/P108/main.tex (653 lines, 10 hits)
+-----
+    35| \newtheorem{cor}[thm]{Corollary}
+    36| \newtheorem{lem}[thm]{Lemma}
+    37| \newtheorem{prop}[thm]{Proposition}
+    38| \newtheorem{ques}[thm]{Question}
+    39| \newtheorem{alt}[thm]{Alternative}
+    40| \newtheorem{thmb}{Conjecture}
+    41| \newtheorem{fact}[thm]{Fact}
+    42| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    43| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    44| \theoremstyle{definition}
+-----
+   137| 
+   138| It is of great interest whether the boundedness of the $s$-Riesz transform alone (the CZO with (vector valued) kernel $K(x) =\tfrac{x}{|x|^{s+1}}$) already implies that the Wolff energy condition (\ref{wolffenergy}) holds. This was shown to be the case when $s\in (0,1)$ by Mateu-Prat-Verdera \cite{M
+   139| 
+   140| Together with Maria Carmen Reguera and Xavier Tolsa \cite{JNRT}, we recently showed that the Mateu-Prat-Verdera characterization for the boundedness of the Riesz transform continues to hold in the case $s\in (d-1,d)$.  It is an open problem whether the boundedness of the $s$-Riesz transform is equiv
+   141| 
+   142| %It was recently shown by Chousionis-Prat-Tolsa \cite{CPT} that, for $s\not\in \mathbb{Z}$ and any finite non-atomic measure $\mu$,
+   143| %$$\mathcal{W}_2(\mu, \R^d)\approx \!\int_{\R^d}\!\int_0^{\infty}\!\Bigl(\frac{\mu(B(x,r))}{r^s}-\frac{\mu(B(x,2r))}{(2r)^s}\Bigl)^2\frac{dr}{r}d\mu(x),
+   144| %$$
+-----
+   150| 
+   151| One can view Theorem \ref{thm1} as a non-integer variant of a theorem of David and Semmes \cite{DS}, which states that if $s\in \mathbb{Z}$ and $\mu$ is an Ahlfors-David regular measure, then all $s$-dimensional CZO's are bounded in $L^2(\mu)$ if and only if $\mu$ is uniformly rectifiable\footnote{I
+   152| 
+   153| We remark that no complete analogue of Theorem \ref{thm1} is known in the case of integer dimension CZOs except for $d=2$, in which case one can refer to Tolsa's recent memoir \cite{Tol}.  An intriguing sufficient condition for the boundedness of all integer dimensional CZOs, involving  Jones' $\bet
+   154| 
+   155| 
+   156| We follow the same high level scheme as in the aforementioned paper \cite{JNRT}, but the analysis is significantly simpler.   The boundedness of all CZO's allows one to argue, via a standard argument already used in \cite{DS}, that a certain collection of square functions is bounded.  More precisely
+   157| $$\int_{\R^d}\sum_{k\in \mathbb{Z}} \Bigl|\int_{\R^d}\frac{\varphi(\tfrac{x-y}{2^k})}{2^{ks}} f(y)d\mu(y)\Bigl|^2d\mu(x)\leq C(\varphi)\|f\|^2_{L^2(\mu)},
+-----
+   158| $$
+   159| for every $f\in L^2(\mu)$.  By introducing (a simplified version of) the machinery used in \cite{JN2, JNRT}, we reduce matters to describing the structure of \emph{smoothly reflectionless measures}, these are measures $\mu$ for which the convolution $\varphi*\mu$ is constant on the support of $\mu$ 
+   160| 
+   161| 
+   162| 
+   163| \section{Preliminaries}
+-----
+   167| \begin{itemize}
+   168| \item A constant $C>0$ shall refer to a constant that may change from line to line.  Any constant may depend on $d$ and $s$ without mention.  If a constant depends on parameters other than $d$ and $s$, then these parameters are indicated in parentheses after the constant.
+   169| \item We denote the closure of a set $E$ by $\overline{E}$.
+   170| \item For $x\in \R^d$ and $r>0$, $B(x,r)$ denotes the open ball centred at $x$ with radius $r$.
+   171| \item By a measure, we shall always mean a non-negative locally finite Borel measure.
+   172| \item We denote by $\supp(\mu)$ the closed support of $\mu$, that is, $$\supp(\mu) = \mathbb{R}^d\backslash \bigl\{\cup B : B \text{ is an open ball with }\mu(B)=0\bigl\}.$$
+   173| \item For a closed set $E$, we shall denote by $\mu|E$ the restriction of the measure $\mu$ to $E$.
+   174| \item For $\beta\geq 0$, we denote by $\mathcal{H}^{\beta}$ the $\beta$-dimensional Hausdorff measure.
+-----
+   175| \item We set $\langle f,g\rangle_{\mu} = \int_{\R^d}fg\,d\mu$.
+   176| \item For a cube $Q\subset \R^d$, $\ell(Q)$ denotes its side-length. For $A>0$, we denote by $AQ$ the cube concentric to $Q$ of side-length $A\ell(Q)$.
+-----
+   183| $$
+   184| for every $f\in C_0(\R^d)$ (the space of continuous functions on $\R^d$ with compact support).  We shall record some basic facts regarding weak convergence of measures, see for instance Chapter 1 of \cite{Mat} for details.  The weak limit enjoys the following two semi-continuity properties:
+   185| \begin{enumerate}
+   186| \item $\mu(U) \leq \liminf_{k\rightarrow \infty}\mu_k(U)$ for every open set  $U\subset \R^d$, and
+   187| \item $\mu(K) \geq \limsup_{k\rightarrow \infty}\mu_k(K)$  for every compact set $K\subset \R^d$.
+   188| \end{enumerate}
+   189| The separability of $C_0(\R^d)$ along with the Riesz representation theorem, yields the following weak compactness result: If $\mu_k$ is a sequence of measures such that $\sup_k \mu_k(B(0,R))<\infty$ for every $R>0$, then the sequence has a weakly convergent subsequence.
+   190| \end{itemize}
+-----
+   196| %$$
+   197| 
+   198| 
+   199| Let $\mathcal{D}=\mathcal{D}(\mathcal{Q})$ denote the lattice of concentric triples of open dyadic cubes from a dyadic lattice $\mathcal{Q}$.  Cubes in the lattice $\mathcal{D}$ are not disjoint on a given level, but have finite overlap.
+   200| 
+   201| Set $Q_0= 3(0,1)^d = (-1,2)^d$.  For a cube $Q\in \dy$, we set $\mathcal{L}_Q$ to be the canonical linear map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.  %We may write
+   202| %$$\mathcal{L}_Q(x) = x_Q=\frac{\ell(Q)}{\ell(Q_0)}x,
+   203| %$$
+-----
+   519| 
+   520| The proposition gives a complete description of smoothly reflectionless measures:  Any measure of the form $\sum_{x\in E}f(x)\mathcal{H}^k|(V+x)$, for a symmetric uniformly discrete set $E$, a  non-negative symmetric function $f$ on $E$, and a linear subspace $V$ of dimension $k$, is smoothly reflec
+   521| 
+   522| Notice that the characteristic function of an (open) ball can be expressed as the monotone non-decreasing limit of a sequence of functions in $\Lip_0(\R^d)$.  Consequently, we see that if $\mu$ is smoothly reflectionless, then for every (open) ball $B$, there is a constant $\Lambda_B\in \R$ such tha
+   523| $$\mu(x+B) - \mu(x-B) = [(\chi_{-B}-\chi_{B})*\mu](x)=\Lambda_B \text{ for all }x\in \supp(\mu).
+   524| $$
+   525| 
+   526| 

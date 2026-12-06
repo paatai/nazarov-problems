@@ -1,0 +1,86 @@
+===== data/src/P074/main.tex (1555 lines, 12 hits)
+-----
+    21| \DeclareMathOperator{\sig}{sign}
+    22| \newtheorem{theorem}{Theorem}[section]
+    23| \newtheorem{utv*}{Proposition}
+    24| \newtheorem{hyp*}{Conjecture}
+    25| \newtheorem{lemma}[theorem]{Lemma}
+    26| \newtheorem{collorary}[theorem]{Corollary}
+    27| \newtheorem{defin}{Definition}
+    28| \newtheorem{zamech}{Remark}
+-----
+   205| 
+   206| \begin{document}
+   207| 
+   208| \title{The proof of $A_2$ conjecture in a geometrically doubling metric space}
+   209| \author{Fedor Nazarov}
+   210| \address{Department of Mathematics, University of Wisconsin-Madison and Kent Sate University}
+   211| \email{nazarov@math.wisc.edu}
+   212| \thanks{Work of F.~Nazarov is supported  by the NSF grant  DMS-0758552}
+-----
+   255|    geometrically doubling metric space, homogeneous metric space}
+   256| 
+   257|    \begin{abstract}
+   258| We give a proof of the $A_2$ conjecture in geometrically doubling metric spaces (GDMS), i.e. a metric space where one can  fit not more than a fixed amount of disjoint balls of radius $r$ in a ball of radius $2r$. Our proof consists of three main parts: a construction of a random ``dyadic'' lattice 
+   259| \end{abstract}
+   260| 
+   261| 
+   262| \date{}
+-----
+   284| \label{A2log}
+   285| $\|T\|_{L^2(w)\rightarrow L^2(w)} \le C\cdot [w]_{A_2}\log (1+[w]_{A_2})$.
+   286| \end{theorem}
+   287| By $A_2$ conjecture people understand the strengthening of this claim, where the logarithmic term is deleted, in other words, a linear  (in weight's norm) estimate of  arbitrary weighted Calder\'on--Zygmund operator.
+   288| In \cite{HLRSVUT} the $A_2$ conjecture was proved for Calder\'on--Zygmund operators having more than $2d$ smoothness in $\mathbb{R}^d$. The $A_2$ conjecture was fully proved in a preprint of T. Hyt\"onen, see \cite{Hyt}. The proof is based on the main theorem in the paper  \cite{PTV1} of P\'erez--Tr
+   289| 
+   290|  The direct proof of $A_2$ conjecture (without going through \cite{PTV1}) was given in \cite{HPTV}, and it was based on two ingredients: 1) a formula for decomposing an arbitrary Calder\'on--Zygmund operators into (generalized) dyadic shifts by the averaging trick, 2) on a polynomial in complexity a
+   291| 
+-----
+   292|  The latter was quite complicated and was based on modification of the argument in Lacey--Petermichl-Reguera \cite{LPR}. The former was rooted in the works on non-homogeneous Harmonic Analysis, like e. g. \cite{NTV}-- \cite{NTVlost}, but with  a new twist, which appeared first in Hyt\"onen's \cite{H
+-----
+   293| 
+   294|  The averaging trick was a development of the bootstrapping argument used by Nazarov--Treil--Volberg \cite{NTV}--\cite{NTVlost}, where they exploited the fact that the bad part of a function can be made arbitrarily small. Using the original Nazarov--Treil--Volberg averaging trick would add an extra 
+-----
+   295| 
+   296| \subsection{Structure of the paper}
+   297| Here we give a proof of the $A_2$ conjecture in geometrically doubling metric spaces (GDMS), i.e. a metric space where one can  fit not more than a fixed amount of disjoint balls of radius $r$ in a ball of radius $2r$. 
+   298| 
+   299| The paper is organized as follows:
+   300| 
+   301| \begin{enumerate}
+-----
+   534| 
+   535| \noindent 2. Color $S$ into green;
+   536| 
+   537| \noindent 3. Elements of $\tilde S$ were all green before. We leave them green, but we find among them all those $y$ that now in the open ball $B(y,1)$  in $Y$ all elements are green. We call them yellow (temporarily) and denote them
+   538| $Z$;
+   539| 
+   540| \noindent 4. We enumerate $Z$ in any way (non-uniqueness is here, but we do not care);
+   541| 
+-----
+  1054| \begin{zamech}
+  1055| We should clarify one thing here. If $T$ was a Calderon-Zygmund operator, this estimate would be standard, see \cite{NTV}, \cite{NTV2} or, for metric spaces, \cite{HM}. We, however, subtracted from $T$ two operators: paraproduct and adjoint to paraproduct. However, an easy argument (see \cite{HPTV})
+  1056| \end{zamech}
+  1057| Suppose now that $D(Q,R)\sim \delta^{-s}\ell(Q)$. We ask the question: what is the probability
+  1058| $$
+  1059| \mathbb{P}(R\subset Q^{(s+s_0+10)} | Q,R\in D_{\omega}),
+  1060| $$
+  1061| where $s_0$ is a sufficiently big number.
+-----
+  1532| arXiv:1006.2530;
+  1533| 
+  1534| 
+  1535| \bibitem{HPTV} {\sc T. Hyt\"{o}nen, C. P\'erez, S. Treil, A. Volberg}, Sharp weighted estimates for dyadic shifts and the $A_2$ conjecture, arXiv:1010.0755v2;
+  1536| 
+  1537| 
+  1538|  \bibitem{HM2} {\sc H. Martikainen}, Vector-valued non-homogeneous $Tb$ theorem on metric measure spaces, arXiv:1004.3176;
+  1539| \bibitem{KV} {\sc S. Konyagin, A. Volberg}, On measures with the doubling condition. (Russian) Izv. Akad. Nauk SSSR Ser. Mat. {\bf 51} (1987), no. 3, 666--675; translation in Math. USSR-Izv. {\bf 30} (1988), no. 3, 629--638;
+-----
+  1548| \bibitem{NTVlost} {\sc F.~Nazarov, S.~Treil, and A.~Volberg,}   Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint 2005, 1-33. Put into arXive in 2010;
+  1549| 
+  1550| \bibitem{NV}  {\sc F. Nazarov, A. Volberg}, A simple sharp weighted estimate of the dyadic shifts on metric space with geometric doubling, arxiv 1104.4893, pp. 1-10;
+  1551| \bibitem{PTV1} {\sc C. P\'erez, S. Treil, A. Volberg}, On $A_2$ conjecture and corona decomposition of weights, arXiv:1006.2630;
+  1552| \bibitem{PTV2} {\sc C. P\'erez, S. Treil, A. Volberg}, A direct proof of $A_2$ conjecture, preprint, Sept. 2010, pp. 1--12;
+  1553| \bibitem{Tr} {\sc S.    Treil}, Sharp $A_2$ estimates of Haar shifts via Bellman function, arXiv:1105.2252v1;
+  1554| \end{thebibliography}
+  1555| \end{document}

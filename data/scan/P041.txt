@@ -1,0 +1,19 @@
+===== data/src/P041/main.tex (589 lines, 2 hits)
+-----
+    91| \newtheorem{claim}[theorem]{Claim}
+    92| \newtheorem{remark}[theorem]{Remark}
+    93| \newtheorem{example}[theorem]{Example}
+    94| \newtheorem{conjecture}[theorem]{Conjecture}
+    95| \newtheorem{definition}[theorem]{Definition}
+    96| \newtheorem{problem}[theorem]{Problem}
+    97| 
+    98| 
+-----
+   163| \section{Example.}
+   164| \label{example}
+   165| 
+   166| Example. We start with segment $[b_0, a_0]$ on the real axis, and we throw away open intervals $l_j:=(a_j, b_j)$ such that $l_{m}$ is to the left from $l_{m-1}$ and they accumulate to $b_0$ from the right.
+   167| We call $l_j$ gaps, and we call $[b_{j+1}, a_j]$ slits. $E:=  \cup_j [b_{j+1}, a_j]\cup\{b_0\}$.  In the future $j$-th slit will be very small with respect to $j$-th gap. Here is a function analytic in $\C\setminus E$:
+   168| $$
+   169| R(z) = -\frac{1}{\sqrt{(z-a_0)(z-b_0)}}\Pi_{j=1}^{\infty}\frac{z-x_j}{\sqrt{(z-a_j)(z-b_j)}}\,.
+   170| $$

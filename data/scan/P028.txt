@@ -1,0 +1,53 @@
+===== data/src/P028/main.tex (1795 lines, 6 hits)
+-----
+   450| 
+   451| In a sense our result is a kind of ``existence theorem".
+   452|  To balance the situation we derive from it the following
+   453|  application. (We conjectured this result in a note mentioned
+   454|  in \cite{Ku}).
+   455|  
+   456|  \begin{theorem}\label{A}
+   457|  	Let $A(x)$ be a nonnegative polynomial
+-----
+   843| Now we have to check that \eqref{l10}
+   844| holds true.
+   845| 
+   846| If  $k\not=N+1-l$ then  \eqref{l10}  holds by the induction conjecture
+   847| since
+   848| $$
+   849| \int_{ I}\rho(x_1,\ldots,x_N, x_{N+1}) dx_{N+1}=
+   850| \rho(x_1,\ldots,x_N).
+-----
+  1575| diagonal forms an $l^2$--sequence, as was to be proved.
+  1576| \end{proof}
+  1577| 
+  1578| \subsection{Simon's conjecture}
+  1579| Since  $H_A(J_0)=0$ 
+  1580| and $H_A(J)\ge 0$
+  1581| the decomposition of $H_A$ about $J_0$ begins with a
+  1582| quadratic form, more exactly:
+-----
+  1652| 
+  1653| 
+  1654| 
+  1655| We believe that related to
+  1656| this quadratic form condition
+  1657| \begin{equation}\label{r2}
+  1658| \langle A(J_0) dj,dj\rangle<\infty,
+  1659| \end{equation}
+-----
+  1660|  should play an important
+  1661| role in a counterpart of Simon's conjecture formulated for the unit
+  1662| circle  in several talks, for
+  1663| example \cite{S}. 
+  1664| Specifically, in Laptev--Naboko--Safronov case,
+  1665| where
+-----
+  1691| \begin{thebibliography}{13}
+  1692| 
+  1693| \bibitem{Akh} N. I. Akhiezer, \textit{ The classical moment problem and
+  1694| some related questions in analysis}. Translated by N. Kemmer, Hafner
+  1695| Publishing Co., New York 1965. 
+  1696| 
+  1697| 
+  1698|  

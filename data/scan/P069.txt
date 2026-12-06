@@ -1,0 +1,71 @@
+===== data/src/P069/main.tex (2759 lines, 13 hits)
+-----
+   271| 
+   272| 
+   273| 
+   274| Our paper is devoted to two weight case. And we believe that Sawyer's test condition (which we just showed to be equal to $T1$ condition of David--Journ\'e  in a one weight case) gives the correct generalization of $T1$ theorems to the two weight (two measures) situation. So for us the two weight $T
+   275| 
+   276| For a certain model Calder\'on-Zygmund operators 
+   277| we prove exactly this type of $T1$ theorem in  \cite{NTV-2w}, \cite{NTV6}.
+   278| These are certain dyadic Calder\'on-Zygmund operators, 
+-----
+   288| The interest to two weight problems for singular operators naturally appears from an attempt to understand
+   289| when the operator in the Hilbert space has an unconditional spectral decomposition. Due to Wermer \cite{W}, the following
+   290| rigidity claim holds: this unconditional spectral decomposition exists for $T$ if and only if $T=S^{-1} N S$, where $N$ is a
+   291| normal operator, and $S$ is invertible (similarity). This similarity to normal operator question got a large attention
+   292| recently for different classes of $T$. We mention here \cite{BeNi}, \cite{NiT}, \cite{Ku}, \cite{Ka},  \cite{N}, \cite{NV}. If $T$ is a small perturbation of
+   293| a unitary operator (even a rank one perturbation), then in general the criteria of similarity with a normal operator is
+   294| more or less totally open.  Even if $T$ is a contraction, the relation between the spectral data of $U$ and $N$ is very
+   295| subtle in general. This kind of questions very fast become related to two weight problems for the Cauchy transform, as
+-----
+   296| illustrated by \cite{NiT}. For example, \cite{NiT} is based on a remarkable example of Fedor Nazarov, which says that
+   297| Hunt-Muckenhoupt-Wheeden criterion for one weight boundedness of the Hilbert transform is not applicable in two weight
+   298| situation. The reader will find more details in \cite{N}, \cite{NV} and in Section \ref{TwoWeightPrelim},
+-----
+   299| \ref{necessityTW}.
+-----
+   401| 
+   402| Two weight inequality first attracted the attention because of its obvious relation to the one weight counterpart.
+   403| But recently it became clear that it can be very essential in perturbation theory of unitary and self-adjoint operators and in spectral theory of Jacobi matrices.
+   404| In particular, the question, when the a rank one perturbation of a unitary operator is similar to a unitary operator, is
+   405| essentially the question about the two weight estimate of the Hilbert transform, see \cite{NiT}, for example.
+   406| Subtle questions about the subspaces of the Hardy class $H^2$ invariant under the inverse shift operators
+   407| also are essentially the questions about the two weight Hilbert transform, see \cite{NV}.
+   408| And at last, see \cite{VoYu}, \cite{PVoYu} how the two weight Hilbert transform appears naturally in certain unsolved
+-----
+   409| questions concerning the orthogonal polynomials and  spectral theory of Jacobi matrices.
+-----
+   410| 
+-----
+   411| Let us formulate the two weight Hilbert transform problem in the form, which is more convenient to us than
+-----
+   412| \eqref{twoweight1}. Let $\mu,\nu$ be two positive measures on $\mathbb{R}$. We define the Hilbert transform $H_{\mu}$
+-----
+   413| from $L^2(\mu)$ to $L^2(\nu)$ as any bounded linear operator from $L^2(\mu)$ to $L^2(\nu)$ such that
+-----
+   653| is satisfied.
+   654| \end{thm}
+   655| 
+   656| We believe that the assumptions of the boundedness of Maximal operators is superflous in Theorem \ref{MainTwoWeight1}.
+   657| 
+   658| \vspace{.3in}
+   659| 
+   660| \section{Necessity in the Main Theorem}
+-----
+  2120| 
+  2121| \vspace{.1in}
+  2122| 
+  2123| \noindent{\bf Warning.} In all sums we meet below $J$ is {\it always} good. We have to add everywhere ``$J$ is good". For the sake of brevity we do not do that, but we ask the reader to keep this in mind.
+  2124| 
+  2125| \vspace{.1in}
+  2126| 
+  2127| This is what we are left to estimate.
+-----
+  2680| for non-homogeneous spaces}, Duke Math. J., {\bf 113} (2002), no. 3,  259-312.
+  2681| 
+  2682| \bibitem{NTV4}  {\sc F.~Nazarov, S.~Treil, and A.~Volberg,} {\em Nonhomogeneous 
+  2683| $Tb$ theorem which proves Vitushkin's conjecture}, Preprint No. 519, CRM, Barcelona, 2002, 1-84.
+  2684| 
+  2685| 
+  2686| \bibitem{NTV5} {\sc F.~Nazarov, S.~Treil, and A.~Volberg,} {\em $Tb$ theorems on nonhomogeneous spaces},  Acta Math., {\bf 190}  (2003), 151--239.
+  2687| 

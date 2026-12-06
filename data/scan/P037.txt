@@ -1,0 +1,202 @@
+===== data/src/P037/intro_a.tex (281 lines, 6 hits)
+-----
+    51| to the isometries of $\C$; i.e., rotations and translations, see
+    52| \cite[Part~I]{ST} for details and references. Note that the
+    53| intensity of the zero process $\mathcal Z_f $ equals
+    54| $\frac1{\pi}$. In \cite[part~II]{ST}, the question about the
+    55| existence of a well-localized transportation of the area measure
+    56| to the zero set of the Gaussian Entire Function in $\mathbb C$ was
+    57| studied. Using the Hall matching lemma and some potential theory,
+    58| the authors of \cite{ST} proved the existence of a transportation
+-----
+    59| with sub-Gaussian decay of the tail probability. Unfortunately,
+    60| the proof one obtains on this way is a pure existence proof giving
+    61| no idea of what the transportation in question looks like.
+    62| 
+    63| \medskip
+-----
+    64| 
+    65| The aim of this paper is to carry out another approach that was
+-----
+   103| basins $B(a)$ and trajectories of the gradient field}
+   104| \end{figure}
+   105| 
+   106| Clearly, each basin $B(a)$ is a connected open set, and $B(a')\cap
+   107| B(a'')=\varnothing$ if $a'$ and $a''$ are two different zeroes of
+   108| $f$. If the basin $B(a)$ is bounded and the boundary of $B(a)$ is
+   109| nice, then $\frac{\partial U}{\partial n} = 0$ on $\partial B(a)$
+   110| and therefore, applying the Green formula and observing that the
+-----
+   170| \end{theorem}
+   171| 
+   172| \medskip
+   173| The proof of this theorem is, unfortunately, quite involved. For a
+   174| weaker upper bound $Ce^{-cR\sqrt{\log R}}$ that has a simpler
+   175| proof, see the first version of this work posted in the {\tt
+   176| arxiv} \cite{NSV}. The approach in \cite{NSV} may be more suitable
+   177| for extensions to point processes of different nature: recently,
+-----
+   221| tentacles off and to get an almost optimal estimate for the
+   222| diameters of the modified basins.
+   223| \begin{theorem}[modified basins]\label{th.cutoff}
+   224| Given $\epsilon>0$, there exist open pairwise disjoint sets
+   225| $B'(a)$ with the following properties:
+   226| 
+   227| \smallskip\par\noindent (i) $m_2 B'(a) = \pi$;
+   228| 
+===== data/src/P037/preamble.tex (143 lines, 2 hits)
+-----
+     3| 
+     4| \newtheorem{theorem}[equation]{Theorem}
+     5| \newtheorem{lemma}[equation]{Lemma}
+     6| \newtheorem{question}[equation]{Question}
+     7| \newtheorem{proposition}[equation]{Proposition}
+     8| \newtheorem{corollary}[equation]{Corollary}
+     9| \newtheorem{conjecture}[equation]{Conjecture}
+    10| \newtheorem{definition}[equation]{Definition}
+-----
+    11| \newtheorem{problem}[equation]{Problem}
+    12| \newtheorem{note}[equation]{Note}
+    13| \newtheorem{myItem}[equation]{}
+===== data/src/P037/section11_b.tex (315 lines, 2 hits)
+-----
+    11| \subsection{Cutting off the tentacles}
+    12| 
+    13| Suppose we are given a partition of the plane $\displaystyle
+    14| \mathbb C = \cup_i E_i$ into bounded open domains of equal area,
+    15| say $\pi$, with marked points $c_i$, the ``centers'' of $E_i$. Let
+    16| \[
+    17| R_i = \inf\{R\colon E_i\subset D(c_i, R)\}\,.
+    18| \]
+-----
+    32| large tangles of different tentacles.
+    33| 
+    34| \begin{proposition}\label{prop11}
+    35| Given $\epsilon>0$, there exist open pairwise disjoint sets $E_i'$
+    36| with the following properties:
+    37| 
+    38| \smallskip\par\noindent (i) $m_2 E_i' = \pi$;
+    39| 
+===== data/src/P037/section12.tex (106 lines, 19 hits)
+-----
+     1| \section{Discussion and  questions}
+     2| 
+     3| \subsection{Optimal transportation to the zero set of G.E.F.}
+     4| \begin{question}
+     5| Does there exists a transportation $T$ of the Lebesgue measure
+-----
+     6| $\frac1{\pi} m_2$ to the random zero set $\mathcal Z_f$ such that
+     7| the tails $\displaystyle \sup_{z\in\C} \Pr {|T(z)-z|>R}$ decay as
+     8| $e^{-cR^4}$ as $R\to\infty$?
+-----
+     9| \end{question}
+    10| Recall that the estimate $e^{-cR^4 (\log R)^{-1}}$ can be achieved
+    11| by modification of the proof in \cite[Part~II]{ST}. Note that, in
+    12| view of the lower bound for the ``hole probability'' $\Pr {
+    13| \mathcal Z_f \cap R\D = \varnothing} \ge ce^{-CR^4}$ proved in
+-----
+    20| through the point $z$. Let $\ell_z$ be the length of the part of
+    21| the curve $\Gamma_z$ that starts at $z$ and terminates at $a_z$.
+    22| 
+    23| \begin{question}
+    24| Find the order of decay of the tails $\Pr {\ell_z >R}$ as
+    25| $R\to\infty$.
+    26| \end{question}
+    27| 
+-----
+    28| An interesting characteristic of the ``random landscape'' of the
+    29| potential $U$ is the time $\tau_z$ needed for the point $z$ to
+    30| roll down to the sink $a_z$ along the gradient curve $\Gamma_z$.
+-----
+    45| 
+    46| \subsection{Statistics of the basins}
+    47| 
+    48| There are several interesting questions related to the statistics
+    49| of our random partition of the plane. We say that two basins are
+    50| neighbours if they have a common gradient curve on the boundary.
+    51| By $N_z$ we denote the number of basins $B$ neighbouring the basin
+    52| $B_z$. Clearly, $N_z$ equals the number of saddle points of the
+-----
+    61| Douglas, Shiffman and Zelditch proved in \cite{DSZ} that the mean
+    62| number of saddle points of $U$ per unit area is $\frac4{3\pi}$.
+    63| (They proved this for another closely related ``elliptic model''
+    64| of Gaussian polynomials. It seems that their proof also works for
+    65| G.E.F.) Hence the question:
+    66| \begin{question}
+    67| Prove that $\mathbb E N_z = \frac83$.
+    68| \end{question}
+-----
+    69| 
+-----
+    70| We are also interested in the behaviour of the tails of the random
+-----
+    71| variable $N_z$:
+    72| \begin{question}
+-----
+    73| Find the order of decay of $\Pr { N_z > N}$ as $N\to \infty$.
+    74| \end{question}
+    75| 
+    76| Another characteristic of the random partition is the number $M$
+-----
+    77| of basins that meet at the same local maximum. Taking into account
+    78| the result from \cite{DSZ}, we expect that its average equals $8$.
+-----
+    79| It is also interesting to look at the decay of the tails of $M$.
+    80| Probably, some lower bound can be extracted from the analysis of
+    81| perturbations of the polynomial $z^n-1$ similar to the one we did
+    82| in Section~9.
+-----
+    86| By the {\em skeleton} of the gradient flow we mean the connected
+    87| planar graph with vertices at local maxima of $U$ and edges
+    88| corresponding to the boundary curves of the basins. The graph may
+    89| have multiple edges and loops. Our question is
+    90| \begin{question}
+    91| Are there any non-trivial topological restrictions on finite parts
+    92| of the skeleton that hold almost surely?
+    93| \end{question}
+-----
+    94| 
+-----
+    95| There is an interesting  finite counterpart of this question.
+    96| Choose $N$ independent points $ a_1, \,...\,, a_N $ uniformly
+    97| distributed on the Riemann sphere $\widehat{\mathbb C} $ and
+-----
+    98| consider the gradient flow of the random spherical potential
+    99| \[
+-----
+   100| V(z) = \sum_{i} \log|z-a_i| - \frac{N}2 \log(1+|z|^2)\,.
+   101| \]
+   102| \begin{question}
+   103| Describe all possible skeletons of the gradient flow on $\widehat
+   104| {\mathbb C}$ of the potential $V$ that are realized with positive
+   105| probability.
+   106| \end{question}
+===== data/src/P037/section3.tex (167 lines, 1 hits)
+-----
+    20| the function
+    21| $\sum_\ell\xi_\ell(w')\frac{(w+z)^\ell}{\sqrt{\ell!}}e^{-z\overline
+    22| w}e^{-\frac12|w|^2}$. Hence the absolute value of the covariance
+    23| in question is just $\sqrt{k!}$ times the absolute value of the
+    24| $k$-th Taylor coefficient of the function
+    25| $\frac1{\sqrt{j!}}(w+z)^je^{-z\overline w}e^{-\frac12|w|^2}$.
+    26| According to the Cauchy inequality, this coefficient does not
+    27| exceed
+===== data/src/P037/section9.tex (509 lines, 2 hits)
+-----
+   430| set was estimated in Lemma~\ref{lemma8.2}), then the trajectory
+   431| $\Gamma_z$ must traverse the whole set $\mathcal G \cap \{z\colon
+   432| \frac{\pi}2 < \arg z < \frac{\pi}2 + \frac1{10}\}$ before it hits
+   433| the radial interval $J$. Hence we expect that for such $z$'s the
+   434| distance from $z$ to its sink $a_z$ is comparable with $R$. We use
+   435| this idea to prove the following lemma.
+   436| 
+   437| \begin{lemma}\label{lemma8.4}
+-----
+   451| \end{figure}
+   452| 
+   453| \par\noindent{\em Proof:} After the trajectories from the tail
+   454| $\mathcal G$ leave the sector $\mathcal D$, they are attracted by
+   455| some of the zeroes of the function $f$. Let $a_1,\, ...\,, a_N$ be
+   456| the zeroes of $f$ that lie in the disk $2R\D$ and attract these
+   457| trajectories, and let $\mathcal G_i$ be the corresponding tails.
+   458| We discard the event $N\ge 100R^2$ since, by Theorem~2 in

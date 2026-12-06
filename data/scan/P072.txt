@@ -1,0 +1,142 @@
+===== data/src/P072/0237929.tex (788 lines, 11 hits)
+-----
+   295| \label{A2log}
+   296| $\|T\|_{L^2(w\,d\mu)\rightarrow L^2(w\,d\mu)} \le C\cdot \QQ\log (1+\QQ)$.
+   297| \end{thm}
+   298| By $A_2$ conjecture people understand the strengthening of this claim, where the logarithmic term is deleted, in other words, a linear  (in weight's norm) estimate of  arbitrary weighted \cz operator.
+   299| In \cite{HLRSVUT} the $A_2$ conjecture was proved for \cz operators having more than $2d$ smoothness in $\mathbb{R}^d$. 
+   300| 
+   301| A bit later a preprint \cite{H} of Tuomas Hyt\"onen has appeared, the $A_2$ conjecture is fully proved there.  It is based on the Main Theorem (={\it weighted} $T1$ {\it theorem}) in \cite{PTV1} of P\'erez--Treil--Volberg.  Both \cite{PTV1} and \cite {H} are neither short nor easy. 
+   302| 
+-----
+   303| Notice that the scheme of the proof in \cite{H}  goes like that: given a \cz operator $T$ and a $w\in A_2$ weight, one first uses the Main Theorem (={\it weighted} $T1$ {\it theorem}) of \cite{PTV1}, which says that to prove a linear estimate for $\|Tf\|_{w}$ it is enough to prove it uniformly only 
+-----
+   304| 
+   305|  The direct proof of $A_2$ conjecture (without going through \cite{PTV1}) was given in \cite{HPTV}, and it was based on two ingredients: 1) a formula for decomposing an arbitrary \cz operators into (generalized) dyadic shifts by the averaging trick, see \cite{H}, 2) on a polynomial in complexity and
+-----
+   306|  
+   307|  The latter was quite complicated and was based on modification of the argument in Lacey--Petermichl-Reguera \cite{LPR} and on the use of \cite{NTV6} with its careful reexamination. The former--as we already mentioned-- was rooted in the works on non-homogeneous Harmonic Analysis, like e. g. \cite{N
+-----
+   308|  
+   309|  The averaging trick was a development of the bootstrapping argument used by Nazarov--Treil--Volberg, where they exploited the fact that the bad part of a function can be made arbitrarily small. Using the original Nazarov--Treil--Volberg averaging trick would add an extra factor depending on $[w]\ci
+-----
+   372| \end{equation}
+   373| \end{thm}
+   374| 
+   375| In \cite{HPTV} $a=3$. Looks like here we have the same numerical value. But for its main application in \cite{HPTV}: the proof of $A_2$ conjecture, the value of $a$ (if finite) is not important.
+   376| The proof was hard and combinatorial, it was based on the ideas of \cite{LPR}, where such an estimate was proved with exponential dependence on $m+n$. We propose here a simple proof based on Bellman function technique. This  technique was  tried successfully for shifts of low complexity, first in \c
+   377| The proof below is a direct and simple readjustment of the proof in \cite{NV}, where it has been carried out if $X=\R$, $\mu=dx$.
+   378| 
+   379| \bigskip
+-----
+   717| %\bibitem{LSUT}{\sc M. Lacey, E. Sawyer, I. Uriarte-Tuero}, {\em A characterization of the two
+   718| %weight norm inequality for the Hilbert transform}, arXiv. Jan. 2010, pp. 1--42.
+   719| 
+   720| \bibitem{HPTV} {\sc T. Hyt\"onen, C. P\'erez, S. Treil, A. Volberg}, {A sharp estimated of weighted dyadic shifts that gives the proof of $A_2$ conjecture}, Preprint, pp. 1--36,  Sept. 2010.
+   721| 
+   722| 
+   723| \bibitem{LPR}{\sc M. Lacey, S. Petermichl, M. Riguera}, {\em Sharp ${A}_2$ inequality for {H}aar shift operators}  arXiv:0906.1941.
+   724| 
+-----
+   729|                   function with applications to singular integrals},  preprint, 2009.
+   730|                   
+   731|                   
+   732| \bibitem{NV}   {\sc F. Nazarov, A. Volberg}, Bellman function,  polynomial estimates  of weighted dyadic shifts, and  $A_2$ conjecture. Preprint, Nov. 2010, pp. 1--6.              
+   733| 
+   734| \bibitem{NTV5} {\sc F.~Nazarov, S.~Treil, and A.~Volberg,} {\em $Tb$ theorems on nonhomogeneous spaces},  Acta Math., {\bf 190}  (2003), 151--239.
+   735| 
+   736| \bibitem{NTV6} {\sc F.~Nazarov, S.~Treil, and A.~Volberg,} {\em Two weight inequalities for individual Haar multipliers and other well localized operators}, Preprint 2004, 1--14. Appeared in
+-----
+   762| 
+   763| \bibitem{Petm3} {\sc S. Petermichl}, {\em Dyadic shifts and a logarithmic estimate for Hankel operators with matrix symbol.} C. R. Acad. Sci. Paris S?r. I Math. 330 (2000), no. 6, 455--460.
+   764| 
+   765| \bibitem{PTV1}  {\sc C. P\'erez, S. Treil, A. Volberg}, {\em On $A_2$ conjecture and corona decomposition of weights}, arxiv1005.2630.
+   766| 
+   767| \bibitem{PTV2} {\sc C. P\'erez, S. Treil, A. Volberg}, {\em $A_2$ conjecture: reduction to a bilinear embedding, splines and less smooth \cz kernels}, Preprint,  pp. 1--17, July 3, 2010.
+   768| 
+   769| \bibitem{RTV} {\sc A. Reznikov, S. Treil, A. Volberg}, {\em A sharp estimate of weighted dyadic shifts of complexity $0$ and $1$}, Preprint, September 2010, pp. 1--9.
+-----
+   770| 
+   771| \bibitem{RV} {\sc A. Reznikov, A. Volberg}, {\em Random ``dyadic'' lattice in geometrically doubling metric space and $A_2$ conjecture}, Preprint arXiv: 1. arXiv:1103.5246, pp. 1--10.
+-----
+   772| 
+   773| \bibitem{VaVo1} {\sc V. Vasyunin, A. Volberg}, {\em Two weight inequality: the case study}, St. Petersburg Math. J., 2005?
+   774| 
+   775| \bibitem{Vo1} {\sc A. Volberg}, {\em \cz capacities and operators on non-homogeneous spaces}, CBMS conferences, AMS, vol. 100, 2003, 165pp.
+===== data/src/P072/SimpleMETRICShift4_24_2011.tex (790 lines, 13 hits)
+-----
+   268| 
+   269| 
+   270| \begin{abstract}
+   271| We give a short and simple polynomial estimate of the norm of weighted dyadic shift on metric space with geometric doubling, which is linear in the norm of the weight. Combined with the existence of special  probability space of dyadic lattices built in A. Reznikov, A. Volberg, `` Random ``dyadic'' 
+   272| Hytonen's
+   273| ``The sharp weighted bound for general Calderon-Zygmund operators", arXiv:1007.4330 (and later T. Hyt\"onen, C. P\'erez, S. Treil, A. Volberg, ``A sharp estimated of weighted dyadic shifts that gives the proof of $A_2$ conjecture",  arXiv 1010.0755.), we will be able to have a linear (in the norm of
+   274| \end{abstract}
+   275| 
+-----
+   276| \maketitle
+   277| 
+-----
+   297| \label{A2log}
+   298| $\|T\|_{L^2(w\,d\mu)\rightarrow L^2(w\,d\mu)} \le C\cdot \QQ\log (1+\QQ)$.
+   299| \end{thm}
+   300| By $A_2$ conjecture people understand the strengthening of this claim, where the logarithmic term is deleted, in other words, a linear  (in weight's norm) estimate of  arbitrary weighted \cz operator.
+   301| In \cite{HLRSVUT} the $A_2$ conjecture was proved for \cz operators having more than $2d$ smoothness in $\mathbb{R}^d$. 
+   302| 
+   303| A bit later a preprint \cite{H} of Tuomas Hyt\"onen has appeared, the $A_2$ conjecture is fully proved there.  It is based on the Main Theorem (={\it weighted} $T1$ {\it theorem}) in \cite{PTV1} of P\'erez--Treil--Volberg.  Both \cite{PTV1} and \cite {H} are neither short nor easy. 
+   304| 
+-----
+   305| Notice that the scheme of the proof in \cite{H}  goes like that: given a \cz operator $T$ and a $w\in A_2$ weight, one first uses the Main Theorem (={\it weighted} $T1$ {\it theorem}) of \cite{PTV1}, which says that to prove a linear estimate for $\|Tf\|_{w}$ it is enough to prove it uniformly only 
+-----
+   306| 
+   307|  The direct proof of $A_2$ conjecture (without going through \cite{PTV1}) was given in \cite{HPTV}, and it was based on two ingredients: 1) a formula for decomposing an arbitrary \cz operators into (generalized) dyadic shifts by the averaging trick, see \cite{H}, 2) on a polynomial in complexity and
+-----
+   308|  
+   309|  The latter was quite complicated and was based on modification of the argument in Lacey--Petermichl-Reguera \cite{LPR} and on the use of \cite{NTV6} with its careful reexamination. The former--as we already mentioned-- was rooted in the works on non-homogeneous Harmonic Analysis, like e. g. \cite{N
+-----
+   310|  
+   311|  The averaging trick was a development of the bootstrapping argument used by Nazarov--Treil--Volberg, where they exploited the fact that the bad part of a function can be made arbitrarily small. Using the original Nazarov--Treil--Volberg averaging trick would add an extra factor depending on $[w]\ci
+-----
+   374| \end{equation}
+   375| \end{thm}
+   376| 
+   377| In \cite{HPTV} $a=3$. Looks like here we have the same numerical value. But for its main application in \cite{HPTV}: the proof of $A_2$ conjecture, the value of $a$ (if finite) is not important.
+   378| The proof was hard and combinatorial, it was based on the ideas of \cite{LPR}, where such an estimate was proved with exponential dependence on $m+n$. We propose here a simple proof based on Bellman function technique. This  technique was  tried successfully for shifts of low complexity, first in \c
+   379| The proof below is a direct and simple readjustment of the proof in \cite{NV}, where it has been carried out if $X=\R$, $\mu=dx$.
+   380| 
+   381| \bigskip
+-----
+   719| %\bibitem{LSUT}{\sc M. Lacey, E. Sawyer, I. Uriarte-Tuero}, {\em A characterization of the two
+   720| %weight norm inequality for the Hilbert transform}, arXiv. Jan. 2010, pp. 1--42.
+   721| 
+   722| \bibitem{HPTV} {\sc T. Hyt\"onen, C. P\'erez, S. Treil, A. Volberg}, {A sharp estimated of weighted dyadic shifts that gives the proof of $A_2$ conjecture}, Preprint  Sept. 2010, Preprint arXiv 1010.0755.
+   723| 
+   724| 
+   725| \bibitem{LPR}{\sc M. Lacey, S. Petermichl, M. Riguera}, {\em Sharp ${A}_2$ inequality for {H}aar shift operators}  arXiv:0906.1941.
+   726| 
+-----
+   731|                   function with applications to singular integrals},  preprint, 2009.
+   732|                   
+   733|                   
+   734| \bibitem{NV}   {\sc F. Nazarov, A. Volberg}, Bellman function,  polynomial estimates  of weighted dyadic shifts, and  $A_2$ conjecture. Preprint, Nov. 2010, pp. 1--6.              
+   735| 
+   736| \bibitem{NTV5} {\sc F.~Nazarov, S.~Treil, and A.~Volberg,} {\em $Tb$ theorems on nonhomogeneous spaces},  Acta Math., {\bf 190}  (2003), 151--239.
+   737| 
+   738| \bibitem{NTV6} {\sc F.~Nazarov, S.~Treil, and A.~Volberg,} {\em Two weight inequalities for individual Haar multipliers and other well localized operators}, Preprint 2004, 1--14. Appeared in
+-----
+   764| 
+   765| \bibitem{Petm3} {\sc S. Petermichl}, {\em Dyadic shifts and a logarithmic estimate for Hankel operators with matrix symbol.} C. R. Acad. Sci. Paris S?r. I Math. 330 (2000), no. 6, 455--460.
+   766| 
+   767| \bibitem{PTV1}  {\sc C. P\'erez, S. Treil, A. Volberg}, {\em On $A_2$ conjecture and corona decomposition of weights}, arxiv1005.2630.
+   768| 
+   769| \bibitem{PTV2} {\sc C. P\'erez, S. Treil, A. Volberg}, {\em $A_2$ conjecture: reduction to a bilinear embedding, splines and less smooth \cz kernels}, Preprint,  pp. 1--17, July 3, 2010.
+   770| 
+   771| \bibitem{RTV} {\sc A. Reznikov, S. Treil, A. Volberg}, {\em A sharp estimate of weighted dyadic shifts of complexity $0$ and $1$}, Preprint, September 2010, pp. 1--9.
+-----
+   772| 
+   773| \bibitem{RV} {\sc A. Reznikov, A. Volberg}, {\em Random ``dyadic'' lattice in geometrically doubling metric space and $A_2$ conjecture}, Preprint arXiv:1103.5246, pp. 1--10.
+-----
+   774| 
+   775| \bibitem{VaVo1} {\sc V. Vasyunin, A. Volberg}, {\em Two weight inequality: the case study}, St. Petersburg Math. J., 2005?
+   776| 
+   777| \bibitem{Vo1} {\sc A. Volberg}, {\em \cz capacities and operators on non-homogeneous spaces}, CBMS conferences, AMS, vol. 100, 2003, 165pp.

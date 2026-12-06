@@ -1,0 +1,44 @@
+===== data/src/P064/main.tex (2181 lines, 6 hits)
+-----
+   310| the function $h$ and the $L^2$-norm of its Laplacian $\Delta h$.
+   311| 
+   312| \subsection{Normality of fluctuations}
+   313| The question about the asymptotic normality of fluctuations of $n(R, h)$
+   314| is more delicate. For compactly supported $C^2$-functions $h$, the asymptotic normality was proven
+   315| by Sodin and Tsirelson in \cite[Part~{\rm I}]{ST}.
+   316| The proof was based on the method
+   317| of moments, and the moments were computed using the diagram technique%
+-----
+   366| satisfying condition~\eqref{eq_ii} of Theorem~\ref{thm_normality}, like, say,
+   367| $h(x)=(1-|x|)_+^\alpha$ for which $\sigma(R,h)\simeq R^{\frac 12-\alpha}$.
+   368| 
+   369| \subsection{Few questions}
+   370| We do not know whether asymptotic normality holds for all functions
+   371| $h\in C^1_0$, or whether the condition
+   372| $R^\alpha\sigma(R,h)\to\infty$ is already sufficient for asymptotic
+   373| normality of linear statistics associated with a $C^\alpha_0$-function.
+-----
+   374| Also, we believe that the assertion of Theorem~\ref{thm_normality} can
+-----
+   375| be extended to functions  $h\in C^{\alpha}\cap L^2_0$ with $-1<\alpha<0$
+   376| but our current techniques seem insufficient to handle this case properly.
+   377| 
+   378| \subsection{Bounded test-functions}
+-----
+   412| from~\cite[Part~I]{ST}) was recently found by Rider and Vir\'ag in \cite{RV}.
+   413| They proved that the fluctuations for linear statistics of process $\mathcal G$
+   414| are normal
+   415| when the test function $h$ belongs to the Sobolev space $W_1^2$. It is not clear whether there is
+   416| any meaningful statement interpolating the theorems of Soshnikov and Rider and Vir\'ag. It can happen that
+   417| our Theorem~\ref{thm_normality} simply has no interesting counterpart for the process $\mathcal G$.
+   418| It is also worth mentioning that the proofs in the determinantal case are quite different from ours.
+   419| They are based on peculiar combinatorial identities for the cumulants of linear statistics that are a
+-----
+  1845| $\log |\zeta| - b$, whence by \eqref{eq-5.2-elementary1}
+  1846| $ \log \Ex \left\{ e^{t \U(x)} \right\} \le Ct\log t $ for $t \to + \infty$.
+  1847| Since the random variable $\xi$ is a weighted average of the random potential
+  1848| $\overline{U} (x)$, we expect that $ \Ex \left\{ e^{t\xi} \right\} \le e^{o(t^2)} $ for $t\to +\infty$,
+  1849| which forbids the random variable $\xi$ to be a Gaussian one.
+  1850| To implement this programme, we need to estimate some Laplace transforms.
+  1851| 
+  1852| \begin{lemma}\label{lemma-5.2.charfunct}

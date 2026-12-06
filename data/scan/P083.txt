@@ -1,0 +1,144 @@
+===== data/src/P083/JNVJul2012.tex (1592 lines, 18 hits)
+-----
+    32| \newtheorem{cor}[thm]{Corollary}
+    33| \newtheorem{lem}[thm]{Lemma}
+    34| \newtheorem{prop}[thm]{Proposition}
+    35| \newtheorem{ques}[thm]{Question}
+    36| \newtheorem{alt}[thm]{Alternative}
+    37| \newtheorem*{thmb}{Conjecture}
+    38| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+    39| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+-----
+    40| \theoremstyle{definition}
+    41| \newtheorem{defn}[thm]{Definition}
+-----
+    96| For any finite measure $\mu$, the integral defining $R(\mu)$ converges almost everywhere with respect to the Lebesgue measure in $\mathbf{R}^d$.  The aim of this paper is to show that the boundedness of the Riesz transform of a measure $\mu$ implies the $\mu$-almost everywhere finiteness of the Wolf
+    97| 
+    98| Define the measure $\mathcal{L}$ on $(0,\infty)$ by $\mathcal{L}(E) = \int_{E} \frac{dr}{r}$ for $E\subset (0,\infty)$. For each $x\in \mathbf{R}^d$ and $\Delta\in (0,\infty)$, we denote $$E(x,\Delta) = \Bigl\{r\in(0,\infty)\!:\! \frac{\mu(B(x,r))}{r^s}\! >\! \Delta\!\Bigl\}.$$
+    99| Here $B(x,r)$ is the open ball of radius $r$, centred at $x$.
+   100| Let $||\cdot||_{L^{\infty}}$ be the essential supremum norm with respect to the Lebesgue measure in $\mathbf{R}^d$.  Our main result is the following theorem.
+   101| 
+   102| \begin{thm}\label{thm1} Suppose that
+   103| $||R(\mu)||_{L^{\infty}}\leq 1$.  There exist positive constants $C$ and $\alpha$, depending on $s$ and $d$, such that
+-----
+   116| where $\Phi(t) = e^{-1/t^{\beta}}$ with any $\beta>1/\alpha$.
+   117| The estimate (\ref{exppot}) is strong enough to deduce that the Calder\'{o}n-Zygmund capacity associated to the $s$-dimensional Riesz transform is dominated by the non-linear capacity associated to $\Phi$, as we will see in Section \ref{exppotsec} below.
+   118| 
+   119| The almost everywhere finiteness of an exponential potential is substantially weaker than the well-known conjecture (see \cite{ENV10, Tol11}), which states that for any finite measure $\mu$,
+   120| \begin{equation}\label{strongtype}||R(\mu)||_{L^{\infty}}\leq 1 \implies \int_{\mathbf{R}^d}\int_0^{\infty}\Big(\frac{\mu(B(x,r))}{r^s}\Bigl)^2\frac{dr}{r}d\mu(x)<\infty.
+   121| \end{equation}
+   122| In \cite{MPV05}, Mateu, Prat, and Verdera proved (\ref{strongtype}) in the range $0<s<1$ by using curvature methods, but it is not known whether this result should continue to hold if $s>1$ and $s\not\in \mathbf{N}$.  Any such bound (even Theorem \ref{weaktype} above) is false in the case of integer
+   123| 
+-----
+   124| For a general measure $\mu$, the result here appears to be the first to show that a positive potential of any type can be controlled by the Riesz transform with $s$ outside the curvature range. It can be viewed as a quantitative version of the recent theorem of Eiderman, Nazarov and Volberg \cite{EN
+   125| \begin{equation}\label{lowirreg}\liminf_{r\rightarrow 0}\frac{\mu(B(x,r))}{r^s} = 0, \text{ for }\mu\text{-almost every } x\in \mathbf{R}^d.
+   126| \end{equation}
+-----
+   132| \begin{equation}\label{lowdensity}
+   133| \liminf_{r\rightarrow 0}\frac{\mu(B(x,r))}{r^s} > 0, \text{ for }\mu\text{-almost every } x\in \mathbf{R}^d.
+   134| \end{equation}
+   135| The result in \cite{V96} is proved for all $s\in (0,d)$, $s\not\in \mathbf{N}$.  In this paper we restrict our attention to $s\in (d-1,d)$.  This restriction is perhaps not so important for getting a quantitative version of Vihtil\"{a}'s theorem.  However, in another part of the argument we will mak
+   136| 
+   137| The general idea of our paper is to use multi-scale analysis to show that the Riesz transform of a measure $\mu$ is large provided $\mu$ possesses many scales of significant  density. We will then marry this with the fractal construction in \cite{ENV11}.   It was somewhat surprising that this proces
+   138| 
+   139| The result of \cite{V96} leans heavily on the theory of tangent measures.   By their definition as weak limits, tangent measures carry little quantitative information.  Therefore our first task is to derive a quantitative version of Vihtil\"{a}'s argument.  Since tangent measures have found several 
+-----
+   140| 
+   141| We remark that multi-scale methods are somewhat notorious for giving exponential (or logarithmic) dependence as in (\ref{weaktype}), even in those cases when the true dependence should be a power one; cf. \cite{Tao08} and \cite{NPV10}.  The bound here is therefore no indication the conjectured estim
+   142| 
+   143| \subsection{The plan of the paper} After a discussion of the preliminaries in Section \ref{prelim}, the paper splits into two almost independent parts.  In the first part (Section \ref{vihsec}), we develop the quantitative version of Vihtil\"{a}'s theorem.  That is formulated in Proposition \ref{qua
+   144| 
+   145| Assuming $\mathcal{L}(E(x,\Delta))$ is large on a noticeable set, we construct a certain Cantor type set.  This is carried out in Section \ref{Cantorsec}.  Section \ref{l2ests} begins with three $L^2$ estimates, from which we derive a contradiction and hence prove Theorem \ref{thm1}.  The remainder 
+-----
+   154| 
+   155| Throughout the paper, $m_d$ will denote the $d$-dimensional Lebesgue measure.  Given a function $f$, either scalar or vector valued, $||f||_{L^{\infty}}$ will always stand for the essential supremum norm of $f$ with respect to $m_d$.  The quantity $\text{osc}_{E}(f) = \sup\{|f(x) -f(y)|: x,y\in E\}$
+   156| 
+   157| We adopt the standard notation that $B(x,r)$ is an \textit{open} ball of radius $r$, centred at $x$.  The $\varepsilon$ neighbourhood of a set $E$ shall refer to the \textit{open} neighbourhood $\{y\in \mathbf{R}^d : |y-x|<\varepsilon \text{ for some }x\in E\}$.   We denote the closure of $E$ by $\o
+   158| 
+   159| We denote by $\mathbf{N}$ the set of natural numbers $\{1,2,3,4,\dots\}$, and by $\mathbf{Z}_+$ the set of nonnegative integers $\mathbf{N}\cup\{0\}$.
+   160| 
+   161| 
+-----
+   231| \end{split}
+   232| \end{equation}
+   233| 
+   234|  Note that the set $E_{\delta}^q(B_0)$ is open. To see this, let $(x_j)_j$ be a sequence in $\mathbf{R}^d\backslash E_{\delta}^q(B_0)$ that converges to some $x\in \mathbf{R}^d$.  For each $j$, we have $\mu(B(x_j,r_j))\leq \delta r_j^s$ for some $r_j \in [\frac{r_0}{2^{q}}, \frac{r_0}{4}]$. By passi
+   235| 
+   236| The quantitative version of Vihtil\"{a}'s theorem should read that, provided the Riesz transform is bounded, the measure of the exceptional set $E_{\delta}^{q}(B_0)$ should decrease with $q$ at a specific rate. %For a fixed $\varepsilon\in(0,1)$, the following proposition holds.
+   237| \begin{prop}\label{qualv}Suppose $||R(\mu)||_{L^{\infty}}\leq 1$.  Then there exist positive constants $C_{16}$ and $\beta$, depending on $s$ and $d$, such that
+   238| %for every
+-----
+   323| 
+   324| \begin{proof}  The existence of the ball follows from the pigeonhole principle.  Indeed, for a constant $a\in(0,\frac{1}{2}]$ to be chosen momentarily, consider a disjoint packing of balls $D_j$ with radius $a(2^{n(d-s)}\delta)^{1/d} r$ into the ball $\frac{1}{2} B$, such that $\operatorname{dist}(D
+   325| 
+   326| Let $\widetilde{D}_j$ be the $r$  neighbourhood of $D_j$.  Assume that $a(2^{n(d-s)}\delta)^{1/d}\!>\!1$, and each ball $D_j$ intersects $E(B_0)$.  Then for every $j$, we have $\widetilde{D}_j\subset B$ and $\mu(\widetilde{D}_j)>\delta r^s$.  Furthermore, the condition $a(2^{n(d-s)}\delta)^{1/d}\!>\
+   327| 
+   328| We are now in a position to derive a contradiction.  Indeed, the observations above yield the following chain of inequalities:
+   329| $$\mu(B)\geq \sum_j \mu(\widetilde{D}_j)\geq \delta r^s\cdot \frac{c2^{ns}}{a^d \delta}= \frac{c r_1^s}{a^d}.
+   330| $$
+-----
+   520| 
+   521| \subsection{The construction of one level}\label{topcover}
+   522| 
+   523| Consider two compact sets $\widetilde{E}$ and $\Omega$, both contained in an open ball $B$ of radius $\rho$.  Suppose $\widetilde{E}\subset \Omega$, and $\operatorname{dist}(\widetilde{E}, \partial\Omega)\geq\varepsilon \rho$.  A triple $(\Omega, \widetilde{E}, B)$ satisfying these properties is cal
+   524| 
+   525| %Let $m=\mu(\mathbf{R}^d)>0$.
+   526| 
+   527| (i) \textbf{\textit{The top cover.}}   At each point $x\in \widetilde{E}$, consider the set of all good scales $2^{-k}$ satisfying $2^{-k}\leq \varepsilon \rho/4$, and denote by $r_x$ the largest of those good scales.  We will apply the Vitali construction to the balls $\{B(x,r_x)\}_{x\in\widetilde{
+-----
+   557| %Note that each $x\in \widetilde{E}$ is covered by a ball $B(c_j, 3r_j)$, for $j\in \{1,\dots, J\}$, with $r_j\geq r_x$. Indeed, by inspection of the proof of the Vitali covering lemma, such a ball exists within the (possibly) infinite Vitali cover of $(B(c, r_c))_{c\in \widetilde{E}}$.  Since the f
+   558| 
+   559| (ii)  \textbf{\textit{From the top cover to the bottom cover.}}  Suppose that $M>1$ and $\delta<\min\bigl(1, \tfrac{\Delta}{2^{s+1}}\bigl)$.  Fix $q\in \mathbf{N}$ such that $q$ is slightly greater than $\varepsilon^{-1}\exp[C_{16}2^{s\beta}M^{s\beta}/\delta^{\beta}].$  For each $j\in \{1, \dots, J\
+   560| Then $F$ is an open set, and (\ref{meastj}) implies that $\mu(F) \leq \frac{C_{19}\varepsilon}{\Delta}\mu(\Omega)$.
+   561| 
+   562| Let $x\in \widetilde{E}\,\backslash F$.   Since $x\in(\frac{1}{2}T_{j(x)})\backslash E_{\delta/(2M)^s}^q(T_{j(x)})$, and $r_{j(x)}\geq r_x$, there exists a ball $B(x,M\tilde{t}_x)$ such that \begin{equation}\label{txrad}r_{j(x)}\geq  M \tilde{t}_x \geq 2^{-q}4r_{j(x)}\geq 2^{-(q-2)}r_x,\end{equation
+   563| \begin{equation}\label{smalldens}\mu(B(x, Mt_x))\leq \delta t_x^s.
+   564| \end{equation}
+-----
+   626| 
+   627| %To continue the cover, define $M_1 = \sup\{\rho(x): x\in \widetilde{E}\backslash (F \cup \bigcup_{j=1}^{n} B_j)$.  Choose a ball $B_{n+1}=B(x_{n+1}, \rho(x_{n+1}))$ with $x_{n+1}\in \widetilde{E}\backslash (F \cup \bigcup_{j=1}^{n} B_j)$ and $\rho(x_{n+1})\in (M_1/2, M_1]$.  We then follow the pack
+   628| 
+   629| A ball $B(x, \rho(x))$ would only remain unselected if $x\in B_j$ for a ball $B_j$ with $\rho_j \geq \rho(x)$.  Therefore, the balls $B_j$ form an open cover of the compact set $\widetilde{E}\backslash F$.  It follows from compactness that the selection algorithm terminates with a finite sequence $\
+   630| 
+   631| The selection rule guarantees that a centre $x_j$ does not lie in any ball $B_k$ for $k\neq j$.  This is immediate for $k<j$. If $k>j$ then $\rho_k\leq \rho_j$, and so $x_j\in B_k$ implies that $x_k\in B_j$, which contradicts the choice of $B_k$. Suppose now that $z$ lies in the intersection of two 
+   632| %$\displaystyle\Bigl|\frac{x_j}{|x_j|} - \frac{x_k}{|x_k|}\Bigl|\geq 1.$
+   633| %By compactness of the unit sphere, it follows that $p\leq C_{20}$.  Hence the Besicovitch balls $(B_j)_j$ have a finite covering number of $C_{20}$, with $C_{20}$ depending only on dimension.
+-----
+   667| 
+   668| e) \emph{Low density cells.}  For each $j=1,\dots,K$, the cell $\Omega_j \subset B_j$ and \begin{equation}\label{bottomlowdens}\mu(M B_j)\leq 2M^s\delta \rho_j^s.\end{equation}
+   669| 
+   670| f) \emph{Thick cells}.  By their definition, each cell $\Omega_j$ contains an open ball of radius $\varepsilon \rho_j$.
+   671| 
+   672| g) \emph{Associated top cover balls.}  Each cell $\Omega_j$ can be associated to a top cover ball $T_k = B(z_k, 4r_k)$, for some $k\in \{1,\dots, J\}$, so that $M\rho_j \leq r_k$, $\Omega_j\subset B_j \subset T_k$, and $\operatorname{dist}(B_j, \partial T_k)\geq r_k.$  To see this, note that the bot
+   673| %\begin{rem}[The uniform cost of a layer in good scales]\label{gdscrem}Suppose each $x\in E\cap \widetilde{B}$ has at least $S$ good scales $k$ with $2^{-k}<\varepsilon \rho/12$.  Then each $x\in \widetilde{B}_j\cap E$ has at least $S-\lfloor q+\log_2M + \log_2 \varepsilon +\log_2 12\rfloor$ good sc
+   674| 
+-----
+   982| 
+   983| We begin by showing that it suffices to work with a smooth approximation of $\mu'$.
+   984| 
+   985| \subsection{A smooth approximation of $\mu'$}  Recall that inside each Cantor cell $\Omega_j$, there is an open ball $\widetilde{\Omega}_j$ of radius $\varepsilon\rho_j$.  Define $\varphi_j\in C^{\infty}_0(\widetilde{\Omega}_j)$ so that
+   986| \begin{equation}\label{phijprops}\varphi_j\geq 0, \, \int_{\mathbf{R}^d} \varphi_j dm_d = \mu'(\Omega_j), \text{ and }||\varphi_j||_{L^{\infty}}\leq \frac{C_{25}\mu'(\Omega_j)}{(\varepsilon\rho_j)^d}.
+   987| \end{equation}
+   988| Let $\tilde{\mu} = \sum_j \tilde{\mu}_j$ where $\tilde\mu_j = \varphi_j m_d$.  By construction, $\tilde\mu(\mathbf{R}^d) = \mu'(\Omega)= m'$ and $\operatorname{supp}(\tilde\mu)\subset \Omega$.  The key properties of $\tilde{\mu}$ are contained in the following lemma.
+   989| \begin{lem}\label{smoothgrowthprop}The following two properties hold:
+-----
+  1493| \begin{equation}\label{czcapdef}\nonumber
+  1494| \gamma_s(E) = \sup\{\mu(E):\mu\in \mathcal{M}^+(\mathbf{R}^d),\, \operatorname{supp}(\mu)\subset E,\, ||R(\mu)||_{L^{\infty}}\leq 1\bigl\}.\end{equation}
+  1495|  %where  $\displaystyle \mathcal{E} = \bigl\{\mu\in \mathcal{M}^+(\mathbf{R}^d): \operatorname{supp}(\mu)\subset E,\, ||R(\mu)||_{L^{\infty}}\leq 1\bigl\}.$
+  1496| A well-known conjecture is the following (see \cite{ENV10,Tol11}):
+  1497| \begin{thmb}Suppose that $d\geq 2$ and $0<s<d$, $s\not\in \mathbf{N}$.  There exist positive constants $A_1$ and $A_2$, depending on $s$ and $d$, such that for every compact set $E\subset\mathbf{R}^d$,
+  1498| \begin{equation}\label{capconj}A_1\operatorname{cap}_{\Phi,s}(E)\leq \gamma_s(E) \leq A_2\operatorname{cap}_{\Phi,s}(E),
+  1499| \end{equation}
+  1500| with $\Phi(t)=t^2$.\end{thmb}
+-----
+  1501| 
+  1502| In the literature, the capacity $\text{cap}_{\Phi,s}(E)$, with $\Phi(t)=t^2$ is often denoted by $\text{cap}_{\frac{2}{3}(d-s), \frac{3}{2}}(E)$, see for example \cite{AH96}.  %While this notation is very useful is some contexts  (see for example \cite{AH96}), it is not particularly instructive here
+  1503| 
+  1504| The conjecture above has been proven for $s\in (0,1)$ by Mateu, Prat and Verdera \cite{MPV05}.  Recently, an analogue has been proven for $s=0$ by Adams and Eiderman \cite{AE12}.  Both of these papers use curvature methods in order to prove their results, a technique which appears absent when $s>1$,
+  1505| 
+  1506| In \cite{ENV10},  a symmetrization of the kernel in the Riesz transform is used to obtain the lower bound in (\ref{capconj}) for all $0<s<d$.  It is therefore the upper bound which remains open.
+  1507| 
+  1508| Now suppose $s\in (d-1,d)$.  Using Proposition \ref{aepot}, we will see that the upper bound in (\ref{capconj}) holds if one replaces $\Phi(t)=t^2$ with the potential function $\Phi(t) = e^{-1/t^{\beta}}$.  Although a long way from the optimal result, it appears to be the first such bound outside th
+-----
+  1509| 
+  1510| \begin{prop}\label{nonlinczineq}  Suppose $s\in (d-1,d)$, and $\Phi(t) = e^{-1/t^{\beta}}$.  There is a constant $C>0$ such that

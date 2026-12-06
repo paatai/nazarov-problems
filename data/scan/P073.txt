@@ -1,0 +1,36 @@
+===== data/src/P073/NRZMBall2.tex (739 lines, 4 hits)
+-----
+   285| 
+   286| In  1969 V. Klee asked whether the condition $M_{K_1}\equiv M_{K_2}$ implies $K_1=K_2$, or, at least, whether the condition $M_K\equiv c$ implies that  $K$ is a Euclidean ball, see \cite{Kl1}.
+   287| 
+   288| Recently,  R. Gardner and V. Yaskin, together with  the second and the third named authors constructed two bodies of revolution $K_1$, $K_2$ such that $K_1$ is origin-symmetric, $K_2$ is not origin-symmetric, but $M_{K_1}\equiv M_{K_2}$, thus answering the first version of Klee's question but not th
+   289| 
+   290| The main results we will present in this paper are the following.
+   291| 
+   292| \bt\label{klee}
+-----
+   297| If  $d\ge 4$ is  even,  there exist two essentially different convex bodies of revolution $K_1$, $K_2\subset {\mathbb R}^d$ such that $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$, and $P_{K_1}\equiv P_{K_2}$.
+   298|  \et
+   299| 
+   300| Theorem \ref{klee} answers the question of Klee in $\R^4$, and Theorem \ref{Bon} answers the analogue of the question of Bonnesen in even dimensions.
+   301| 
+   302| \begin{remark}
+   303| Theorem \ref{klee} is actually true in all dimensions, but the construction for $d\neq 4$ is long and rather technical, so we will present it 
+   304|  in a  separate paper.
+-----
+   677| \eprop
+   678| \bp
+   679| We  start with the proof of  (\ref{devenconNEW}).
+   680| We open parentheses
+   681| and observe that all we need to prove is
+   682| $$
+   683| \int\limits_{-x(s)}^{y(s)} f_+^{2j}(\xi)\xi^ld\xi= \int\limits_{-x(s)}^{y(s)} f_-^{2j}(\xi)\xi^ld\xi
+   684| $$
+-----
+   733| 
+   734| 
+   735| \bibitem[RY]{RY}{\sc D. Ryabogin and V. Yaskin}, {\em
+   736| On counterexamples in questions of unique determination of convex bodies},  to appear in Proc. of AMS.
+   737| 
+   738| \end{thebibliography}
+   739| \end{document} 

@@ -1,0 +1,20 @@
+===== data/src/P060/CR_slabo.tex (611 lines, 1 hits)
+-----
+   106| En particulier, si $A$ et $B$ sont des op\'erateurs 
+   107| autoadjoints tels que $A-B\in\bS_p$, alors $f(A)-f(B)\in\bS_{p+\e}$.
+   108| 
+   109| La question de savoir si la condition $T\in\bS_1$ implique que 
+   110| $$
+   111| \iint(f(x)-f(y))(x-y)^{-1}dE_1(x)TdE_2(y)\in\bS_{1,\be}
+   112| $$
+   113| est toujours ouverte. Une r\'eponse positive impliquerait que, dans le cas $1<p<\be$,  on a $f(A)-f(B)\in\bS_p$ pour toute paire d'op\'erateurs autoadjoints $A,B$ 
+===== data/src/P060/CRinput.tex (176 lines, 1 hits)
+-----
+   153| \newtheorem{prop}[thm]{Proposition}
+   154| \newtheorem{cor}[thm]{\hspace{\parindent}Corollary}
+   155| \newtheorem{lem}[thm]{\hspace{\parindent}Lemma}
+   156| \newtheorem{conj}[thm]{Conjecture}
+   157| \newtheorem{exa}[thm]{Example}
+   158| \newtheorem{defn}[thm]{Definition}
+   159| 
+   160| 

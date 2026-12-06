@@ -1,0 +1,66 @@
+===== data/src/P118/main.tex (408 lines, 10 hits)
+-----
+    44| \newtheorem{corollary}[theorem]{Corollary}
+    45| \newtheorem{proposition}[theorem]{Proposition}
+    46| \newtheorem{rem}[theorem]{Remark}
+    47| \newtheorem{conjecture}[theorem]{Conjecture}
+    48| \newtheorem{definition}[theorem]{Definition}
+    49| \newtheorem{example}[theorem]{Example}
+    50| \numberwithin{equation}{section}
+    51| 
+-----
+    68| $$
+    69| R^s\mu(x)=\int\frac{y-x}{|y-x|^{s+1}}\,d\mu(y),\ \ x,y\in\mathbb R^d,\ \ 0<s<d.
+    70| $$
+    71| We consider the following conjecture:
+    72| $$
+    73| \sup_{x\in\mathbb R^d}|R^s\mu(x)|\le C\sup_{x\in\text{supp}\,\mu}|R^s\mu(x)|,\quad C=C(d,s).
+    74| $$
+    75| This relation was known for $d-1\le s<d$, and is still an open problem in the general case. We prove the maximum principle for $0< s<1$, and also for $0<s<d$ in the case of radial measure. Moreover, we show that this conjecture is incorrect for non-positive measures.
+-----
+    76| \end{abstract}
+    77| \maketitle
+    78| 
+    79| \section{Introduction}\label{introd}
+-----
+    99| 
+   100| By $C,c$, possibly with indexes, we denote various constants which may depend only on $d$ and $s$.
+   101| 
+   102| We consider the following well-known conjecture.
+   103| 
+   104| \begin{conjecture}\label{conj11} Let $\mu$ be a nonnegative finite Borel measure with compact support and continuous density with respect to the Lebesgue measure in $\mathbb R^d$.
+   105| There is a constant $C$ such that
+   106| \begin{equation}\label{f2}
+-----
+   107| \sup_{x\in\R^d}|R^s\mu(x)|\le C\sup_{x\in\supp\mu}|R^s\mu(x)|.
+   108| \end{equation}
+-----
+   109| \end{conjecture}
+   110| 
+   111| For $s=d-1$ the proof is simple. Obviously,
+   112| \begin{equation}\label{f3}
+   113| R^s\mu(x)=\nabla U_\mu^s(x),
+-----
+   130| 
+   131| The maximum principle is important for other problems on the connection between geometric properties of a measure and boundedness of the operator $R_{\mu}^s$ on $L^2(\mu)$ -- see for example \cite{JNV}, \cite{JNRT}, \cite{NToV1}, \cite{NToV2}. All these results are established for $d-1<s<d$ or $s=d-
+   132| 
+   133| The problem of the lower estimate for $\|R^s_\mu\|$ in terms of the Wolff energy (a far going development of Theorem \ref{th12}) which is considered in \cite{JNV}, \cite{JNRT}, was known for $0<s<1$. And the results in \cite{NToV1}, \cite{NToV2} are $(d-1)$-dimensional analogs of classical facts kno
+   134| 
+   135| At the same time the validity of the maximum principle itself remained open even for $0<s<1$. It is especially interesting because the analog of \eqref{f2} does not hold for each component of $R^s\mu$ when $0<s<d-1$ unlike the case $d-1\le s<d$ -- see Proposition \ref{pr21} below.
+   136| 
+   137| We prove Conjecture \ref{conj11} for $0<s<1$ in Section \ref{sect2} (Theorem \ref{th23}). The proof is completely different from the proof in the case $d-1\le s<d$. In Section \ref{sect3} we prove Conjecture \ref{conj11} in the special case of radial density of $\mu$ (that is when $d\mu=h(|x|)\,dm_d
+-----
+   138| 
+   139| \section{The case $0<s<1$}\label{sect2}
+-----
+   140| 
+   141| We start with a statement showing that the maximum principle fails for every component of $R^s\mu$ if $0<s<d-1$.
+-----
+   303| 
+   304| \begin{proposition}\label{pr31} Let $d\mu(x)=h(|x|)\,dm_d(x)$, where $h(t)$ is a continuous function on $[0,\infty)$, and let $s\in(0,d-1)$. Then \eqref{f2} holds with a constant $C$ depending only on $d$ and $s$.
+   305| \end{proposition}
+   306| We remind that for $s\in[d-1,d)$ Conjecture \ref{conj11} is proved in \cite{ENV} for any compactly supported measure with $C^\infty$ density. Thus, for compactly supported radial measures with $C^\infty$ density \eqref{f2} holds for all $s\in(0,d)$.
+   307| 
+   308| \begin{proof} Because $\mu$ is radial, by \eqref{f22} we have
+   309| \begin{align*}
+   310| c_dr^{d-1}|R^s\mu(x)|&=\bigg|\int_{\partial B(0,r)}(R^s\mu\cdot\bold n)\,d\s\bigg|\\

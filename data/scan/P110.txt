@@ -1,0 +1,121 @@
+===== data/src/P110/main.tex (2166 lines, 15 hits)
+-----
+    42| \newtheorem{cor}[thm]{Corollary}
+    43| \newtheorem{lem}[thm]{Lemma}
+    44| \newtheorem{prop}[thm]{Proposition}
+    45| \newtheorem{ques}[thm]{Question}
+    46| \newtheorem*{principle}{General Principle}
+    47| \newtheorem{alt}[thm]{Alternative}
+    48| \newtheorem{thmb}{Conjecture}
+    49| \newtheorem{fact}[thm]{Fact}
+-----
+    50| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+    51| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    52| \theoremstyle{definition}
+-----
+   145|  Their description is given in terms of Jones' $\beta$-coefficients, which are defined for $s\in \mathbb{N}$ as
+   146|  $$\beta_{\mu}(B(x,r)) = \Bigl(\frac{1}{\mu(B(x,r))}\inf_{L\in \mathcal{P}_s}\int_{B(x,r)}\Bigl(\frac{\dist(y,L)}{r}\Bigl)^2d\mu(y)\Bigl)^{1/2},
+   147|  $$
+   148| where $B(x,r)$ denotes the open ball centred at $x\in \R^d$ with radius $r>0$, and $\mathcal{P}_s$ denotes the collection of affine $s$-planes in $\R^d$.   Jones introduced these coefficients (with $L^{\infty}(\mu)$ norm replacing the $L^2(\mu)$ mean) in order to give a new proof of the boundedness 
+   149| 
+   150|  Let us now state the David-Semmes theorem in the form most convenient for our purposes.
+   151| 
+   152| 
+-----
+   184| 
+   185| At this point we should mention that David and Semmes asked whether replacing the condition (i) with just the $L^2(\mu)$ boundedness of the $s$-Riesz transform -- the SIO with kernel $K(x) = \tfrac{x}{|x|^{s+1}}$ -- is already sufficient to conclude that (iii) holds.  The fact that $s\in \mathbb{Z}$
+   186| 
+   187| In this paper, we do not make any progress on the Riesz transform question, but instead give a complete solution to another problem of David and Semmes referred to (rather generously) in Section 21 of \cite{DS} as a ``glaring omission'' in their theorem.  Namely, we provide an analogue of Theorem~\r
+   188| 
+   189| 
+   190| 
+   191| %  Choose a non-negative non-increasing function $\varphi\in C^{\infty}([0,\infty))$, such that $\supp(\varphi)\subset [0,2)$ and $\varphi\equiv 1$ on $[0, 1)$.  We form the classical square function
+-----
+   206| \begin{thmx}[Mateu-Prat-Verdera]\label{suffwolff}  Fix $s\in (0,d)$.  If $\mu$ is a measure that satisfies (\ref{Wolffenergy}), then all $s$-dimensional SIOs with all smooth odd kernels are bounded in $L^2(\mu)$ (that is, statement (i) of Theorem \ref{DSthm} holds).
+   207| \end{thmx}
+   208| 
+   209| To find a proof of this theorem precisely as stated, one can consult Appendix A of \cite{JN2}.  The \emph{Mateu-Prat-Verdera conjecture} asks whether one may extend the necessity of the condition (\ref{Wolffenergy}) for the $L^2(\mu)$ boundedness of the $s$-Riesz transform in $L^2(\mu)$ to the range
+   210| 
+   211| \subsection{The integer condition:  The Jones Energy}  For the case of  integer $s$, we introduce the Jones energy of a cube $Q\subset \R^d$:
+   212| \begin{equation}\label{JWenergy}\mathcal{J}(\mu, Q) = \int_Q \int_0^{\infty} \Bigl[\beta_{\mu|_Q}(B(x,r))^2 \Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigl)^2\Bigl]\frac{dr}{r}d\mu(x).
+   213| \end{equation}
+-----
+   288| Following Section 3 of \cite{DS}, one obtains that $$ \|S_{\mu}(f)\|_{L^2(\mu)}^2\leq C \sup_{k_0\in \mathbb{N}}\int_{1}^2\mathbb{E}_{\omega}\|T_{t, k_0,\omega}(f)\|^2_{L^2(\mu)}\frac{dt}{t}\leq C\|f\|_{L^2(\mu}^2,$$
+   289| since all SIOs of Mattila-Preiss type are bounded in $L^2(\mu)$.
+   290| 
+   291| Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)
+   292| 
+   293| \subsection{The particular choice of the bump function $\varphi$ doesn't matter too much.}  It is natural to wonder the extent to which the mapping properties of $\S_{\mu}$ depend on the particular choice of the bump function $\varphi$.  Here we make three remarks in this regard, with the particular
+   294| 
+   295| (1)  Suppose that $\psi\in C^{\infty}([0,\infty))$ is a non-negative function that has bounded support and is identically equal to $1$ near $0$.  Then the proofs of Theorems \ref{thm2} and \ref{thm1} can be adapted so that the same conclusions are reached with the $L^2(\mu)$ boundedness of $\S_{\mu}
+-----
+   407| \begin{thmx}\label{suffwolff}  Fix $s\in (0,d)$.  If $\mu$ is a measure that satisfies (\ref{MPVcrit}), then all $s$-dimensional CZOs are bounded in $L^2(\mu)$.
+   408| \end{thmx}
+   409| 
+   410| On the other hand, the proof of the necessity of the Mateu-Prat-Verdera criterion (\ref{MPVcrit}) in Theorem \ref{MPVthm}  relies essentially on the restriction to $s\in (0,1)$, as it used a variant of the Menger curvature formula.  Very recently, with M.-C. Reguera, we showed that Theorem \ref{MPVt
+   411| 
+   412| Notice that the Mateu-Prat-Verdera condition is not a sharp condition in general for $s\in \mathbb{Z}$.  Indeed, all CZOs are bounded in $L^2$ with respect to the $s$-Hausdorff measure restricted to an $s$-plane, but the Wolff energy condition certainly fails for this measure\footnote{We should poin
+   413| \begin{equation}\label{JWenergy}\mathcal{J}_s(\mu, Q) = \int_Q \int_0^{\infty} \Bigl[\wt\beta_{\mu|_Q}(B(x,r))^2 \Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigl)^2\Bigl]\frac{dr}{r}d\mu(x),
+   414| \end{equation}
+-----
+   457| 
+   458| %Of course, we only need to prove the necessity of the conditions (\ref{jonesenergy}) and (\ref{wolffenergy}) for the boundedness of CZOs of Mattila-Preiss type.
+   459| 
+   460| We would ideally like to know if it is sufficient to know the boundedness of the $s$-Riesz transform alone is sufficient for the conditions (\ref{jonesenergy}) or (\ref{wolffenergy}) to hold, and we conjecture it to be the case.  As we mentioned above, this is only known at present in the range $s\i
+   461| \end{comment}
+   462| 
+   463| \section{Preliminaries}
+   464| 
+-----
+   467| \item By $C>0$  we denote a constant that may change from line to line.  Any constant may depend on $d$ and $s$ without mention.  If a constant depends on parameters other than $d$ and $s$, then these parameters are indicated in parentheses after the constant.
+   468| \item We denote the closure of a set $E$ by $\overline{E}$.
+   469| %\item We set $\langle f,g\rangle_{\mu} = \int_{\R^d}fg\,d\mu$.
+   470| \item For $x\in \R^d$ and $r>0$, $B(x,r)$ denotes the open ball centred at $x$ with radius $r$.
+   471| \item By a measure, we shall always mean a non-negative locally finite Borel measure.
+   472| \item  We denote by $\Lip(\R^d)$ the collection of Lipschitz continuous functions on $\R^d$.  For an open set $U$, we denote by $\Lip_0(U)$ the subset of $\Lip(\R^d)$ consisting of those Lipschitz continuous functions with compact support in $U$.  We define the homogeneous Lipschitz semi-norm
+   473|     $$\|f\|_{\Lip} = \sup_{x,y\in \R^d, x\neq y}\frac{|f(x)-f(y)|}{|x-y|}.
+   474|     $$
+-----
+   475| %\item  For $A\in (0,+\infty]$, we define by $C^1_0([0,A))$ as the set of functions in $C^1([0,\infty))$ with support contained in $[0, A']$ for some $A'<A$.
+   476| \item We denote by $\supp(\mu)$ the closed support of $\mu$, that is, $$\supp(\mu) = \mathbb{R}^d\backslash \bigl\{\cup B : B \text{ is an open ball with }\mu(B)=0\bigl\}.$$
+-----
+   477| \item For a closed set $E$, we shall denote by $\mu|_E$ the restriction of the measure $\mu$ to $E$, that is, $\mu|_E(A) = \mu(A\cap E)$ for a Borel set $A$.
+   478| \item For $n\geq 0$, we denote by $\mathcal{H}^{n}$ the $n$-dimensional Hausdorff measure.  When restricted to an $n$-plane, $\mathcal{H}^n$ is equal to a constant multiple of the $n$-dimensional Lebesgue measure $m_n$.
+   479| \item For a cube $Q\subset \R^d$, $\ell(Q)$ denotes its side-length. For $A>0$, we denote by $AQ$ the cube concentric to $Q$ of side-length $A\ell(Q)$.
+   480| \item Set $Q_0= (-\tfrac{1}{2},\tfrac{1}{2})^d$.  For a cube $Q$, we set $\mathcal{L}_Q$ to be the canonical affine map (a composition of a dilation and a translation) satisfying $\mathcal{L}_Q(Q_0)=Q$.
+-----
+   674| \end{equation}
+   675| where $\lambda = \frac{\mu(Q)}{\ell(Q)^s}$.
+   676| 
+   677| Set $\kap = \tfrac{1}{1000}$.   We first locate a cube $Q'\subset Q$ of side-length $\ell(Q')=2\kap A^{-1}\ell(Q)$ satisfying\footnote{The factor of $2$ in the sidelength here is due to the fact that our cubes are open.} $\mu(Q')\geq \kap^d A^{-d}\mu(Q)$. If the lemma fails to hold for a given $C_0>
+   678| 
+   679| Notice that, if $f=\chi_{Q''}$, then have $\S_{\mu}(f)(x) \geq c(A,\kap)\frac{\mu(Q'')}{\ell(Q)^s}$ for $x\in Q'$.  Squaring this bound and integrating over $Q'$ yields that
+   680| $$\frac{\mu(Q')\mu(Q'')^2}{\ell(Q)^{2s}}\leq C(A,\kap)\mu(Q''), \text{ and hence } \frac{\mu(Q')\mu(Q'')}{\ell(Q)^{2s}}\leq C(A,\kap).
+   681| $$
+-----
+   821| \end{equation}
+   822| \end{principle}
+   823| 
+   824| Comparing (\ref{Gammasum}) with (\ref{jonesdom}) and (\ref{wolffdom}), it is natural to attempt to verify (\ref{bigsquarecoef}) with the choice $$\Gamma_{\mu}(Q) = \begin{cases} \beta_{\mu}(Q)^2D_{\mu}(Q)^2  \text{ for }s\in \mathbb{Z},\\ \;\; D_{\mu}(Q)^2\text{ for }s\not\in \mathbb{Z}.\end{cases}$
+   825| 
+   826| The key to proving Theorems \ref{jonesthm} and \ref{wolffthm} is to first understand the properties of measures for which no non-zero square function constituent can be found in any cube.  Following Mattila \cite{Mat, Mat2}, we call such measures $\varphi$-\emph{symmetric}.
+   827| 
+   828| \section{The structure of $\varphi$-symmetric measures}
+-----
+   839| The reader may want to keep in mind the following example of a $\varphi$-symmetric measure: For a linear subspace $V$ of dimension $k\in \{0,\dots ,d\}$, a uniformly discrete set $E$ with $E\cap V=\{0\}$ that is symmetric about each of its points (that is, if $x\in E$, and $y\in E$, then $2y-x\in E$
+   840| $$\mu = \sum_{x\in E}f(x)\mathcal{H}^k|_{V+x}.
+   841| $$
+   842| Then $\mu$ is $\varphi$-symmetric.  Provided that $\varphi$ is reasonably `non-degenerate', we expect that every $\varphi$-symmetric measure (with $0\in \supp(\mu)$) takes the above form, but we do not explore this too much here.
+   843| %where $f$ is a non-negative symmetric function on $E$ (symmetry here means that if $x,y\in E$, then $f(x) = f(2y-x)$)
+   844| 
+   845| 
+   846| \begin{comment}
+-----
+  1185| \item there exists $R>0$ such that $\supp(\psi_k(x,\cdot))\subset B(x,R)$ for every $x\in \R^d$ and $k\in \mathbb{N}$, and
+  1186| \item $\sup_k\|\psi_k\|_{\Lip}<\infty$.
+  1187| \end{itemize}
+  1188| Then, for any bounded open set $U\subset \R^d$, %$j\in \{1,\dots,d\}$, and $M>0$,
+  1189| \begin{equation}\begin{split}\nonumber\liminf_{k\to\infty}&\int_{U}\Bigl|\int_{\R^d}\psi_k(x,y)d\nu_k(y)\Bigl|^2d\nu_k(x)\\&\geq \int_{U}\Bigl|\int_{\R^d}\psi(x,y)d\nu(y)\Bigl|^2d\nu(x)
+  1190| \end{split}\end{equation}
+  1191| \end{lem}
+  1192| 

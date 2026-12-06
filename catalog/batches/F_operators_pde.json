@@ -1,0 +1,370 @@
+[
+ {
+  "title": "Global well-posedness for the critical 2D dissipative quasi-geostrophic equation",
+  "year": 2006,
+  "authors": [
+   "A. Kiselev",
+   "F. Nazarov",
+   "A. Volberg"
+  ],
+  "arxiv": "math/0604185",
+  "doi": "10.1007/s00222-006-0020-3",
+  "zbl": "1121.35115",
+  "venue": "Inventiones Mathematicae 167, no. 3, 445-453 (2007)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Inventiones Mathematicae 167, no. 3, 445-453 (2007)"
+  ],
+  "id": "P039"
+ },
+ {
+  "title": "On the Toeplitzness of composition operators",
+  "year": 2007,
+  "authors": [
+   "Nazarov, Fedor",
+   "Shapiro, Joel H."
+  ],
+  "arxiv": "",
+  "doi": "10.1080/17476930601065342",
+  "zbl": "1122.47021",
+  "venue": "Complex Variables and Elliptic Equations 52, no. 2-3 (2007)",
+  "src": [
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Complex Variables and Elliptic Equations 52, no. 2-3, zbMATH Open Web Interface contents unavailable due to conflicting licenses. (2007)"
+  ],
+  "id": "P044"
+ },
+ {
+  "title": "Blow up and regularity for fractal Burgers equation",
+  "year": 2008,
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov",
+   "Roman Shterenberg"
+  ],
+  "arxiv": "0804.3549",
+  "doi": "10.4310/DPDE.2008.v5.n3.a2",
+  "zbl": "1186.35020",
+  "venue": "Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008)"
+  ],
+  "id": "P046"
+ },
+ {
+  "title": "A variation on a theme of Caffarelli and Vasseur",
+  "year": 2009,
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "0908.0923",
+  "doi": "10.1007/s10958-010-9842-z",
+  "zbl": "1288.35393",
+  "venue": "Journal of Mathematical Sciences (New York) 166, no. 1, 31-39 (2010)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Mathematical Sciences (New York) 166, no. 1, 31-39 (2010)"
+  ],
+  "id": "P056"
+ },
+ {
+  "title": "Global Regularity for the Critical Dispersive Dissipative Surface Quasi-Geostrophic Equation",
+  "year": 2009,
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "0908.0925",
+  "doi": "10.1088/0951-7715/23/3/006",
+  "zbl": "1185.35190",
+  "venue": "Nonlinearity 23, no. 3, 549-554 (2010)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Nonlinearity 23, no. 3, 549-554 (2010)"
+  ],
+  "id": "P059"
+ },
+ {
+  "title": "Lipschitz functions of perturbed operators",
+  "year": 2009,
+  "authors": [
+   "Fyodor Nazarov",
+   "Vladimir Peller"
+  ],
+  "arxiv": "0905.4855",
+  "doi": "10.1016/j.crma.2009.05.003",
+  "zbl": "1169.47015",
+  "venue": "Comptes Rendus. Mathématique. Académie des Sciences, Paris 347, no. 15-16, 857-862 (2009)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Comptes Rendus. Mathématique. Académie des Sciences, Paris 347, no. 15-16, 857-862 (2009)"
+  ],
+  "id": "P060"
+ },
+ {
+  "title": "A simple energy pump for the surface quasi-geostrophic equation",
+  "year": 2011,
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1106.4591",
+  "doi": "10.1007/978-3-642-25361-4_9",
+  "zbl": "1250.35034",
+  "venue": "Holden, Helge (ed.) et al., Nonlinear partial differential equations. The Abel symposium 2010. Proceedings of the Abel symposium, Oslo, Norway, Septem",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Holden, Helge (ed.) et al., Nonlinear partial differential equations. The Abel symposium 2010. Proceedings of the Abel symposium, Oslo, Norway, Septem"
+  ],
+  "id": "P071"
+ },
+ {
+  "title": "Functions of perturbed tuples of self-adjoint operators",
+  "year": 2012,
+  "authors": [
+   "Fedor Nazarov",
+   "Vladimir Peller"
+  ],
+  "arxiv": "1204.5134",
+  "doi": "10.1016/j.crma.2012.04.010",
+  "zbl": "1248.47007",
+  "venue": "Comptes Rendus. Mathématique. Académie des Sciences, Paris 350, no. 7-8, 349-354 (2012)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Comptes Rendus. Mathématique. Académie des Sciences, Paris 350, no. 7-8, 349-354 (2012)"
+  ],
+  "id": "P080"
+ },
+ {
+  "title": "Functions of perturbed $n$-tuples of commuting self-adjoint operators",
+  "year": 2013,
+  "authors": [
+   "Fyodor Nazarov",
+   "Vladimir Peller"
+  ],
+  "arxiv": "1308.5147",
+  "doi": "10.1016/j.jfa.2014.01.013",
+  "zbl": "1312.47009",
+  "venue": "Journal of Functional Analysis 266, no. 8, 5398-5428 (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Functional Analysis 266, no. 8, 5398-5428 (2014)"
+  ],
+  "id": "P088"
+ },
+ {
+  "title": "Functions of perturbed noncommuting self-adjoint operators",
+  "year": 2014,
+  "authors": [
+   "Aleksei Aleksandrov",
+   "Fedor Nazarov",
+   "Vladimir Peller"
+  ],
+  "arxiv": "1411.1815",
+  "doi": "10.1016/j.crma.2014.12.005",
+  "zbl": "1309.47009",
+  "venue": "Comptes Rendus. Mathématique. Académie des Sciences, Paris 353, no. 3, 209-214 (2015)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Comptes Rendus. Mathématique. Académie des Sciences, Paris 353, no. 3, 209-214 (2015)"
+  ],
+  "id": "P095"
+ },
+ {
+  "title": "Global estimates for kernels of Neumann series and Green's functions",
+  "year": 2014,
+  "authors": [
+   "Michael Frazier",
+   "Fedor Nazarov",
+   "Igor Verbitsky"
+  ],
+  "arxiv": "1403.3945",
+  "doi": "10.1112/jlms/jdu057",
+  "zbl": "1311.42035",
+  "venue": "Journal of the London Mathematical Society. Second Series 90, no. 3, 903-918 (2014)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of the London Mathematical Society. Second Series 90, no. 3, 903-918 (2014)"
+  ],
+  "id": "P096"
+ },
+ {
+  "title": "Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals",
+  "year": 2015,
+  "authors": [
+   "A. B. Aleksandrov",
+   "F. L. Nazarov",
+   "V. V. Peller"
+  ],
+  "arxiv": "1505.07173",
+  "doi": "10.1016/j.aim.2016.02.030",
+  "zbl": "1359.47012",
+  "venue": "Advances in Mathematics 295, no. , 1-52 (2016)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Advances in Mathematics 295, no. , 1-52 (2016)"
+  ],
+  "id": "P102"
+ },
+ {
+  "title": "Triple operator integrals in Schatten--von Neumann norms and functions of perturbed noncommuting operators",
+  "year": 2015,
+  "authors": [
+   "Aleksei Aleksandrov",
+   "Fedor Nazarov",
+   "Vladimir Peller"
+  ],
+  "arxiv": "1504.01189",
+  "doi": "10.1016/j.crma.2015.05.005",
+  "zbl": "1325.47033",
+  "venue": "Comptes Rendus. Mathématique. Académie des Sciences, Paris 353, no. 8, 723-728 (2015)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Comptes Rendus. Mathématique. Académie des Sciences, Paris 353, no. 8, 723-728 (2015)"
+  ],
+  "id": "P105"
+ },
+ {
+  "title": "Gelfand-type problem for turbulent jets",
+  "year": 2019,
+  "authors": [
+   "Peter V. Gordon",
+   "Vitaly Moroz",
+   "Fedor Nazarov"
+  ],
+  "arxiv": "1905.11504",
+  "doi": "10.1016/j.jde.2020.04.026",
+  "zbl": "1447.35138",
+  "venue": "J. Differential Equations 269 (2020), 5959-5996",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of Differential Equations 269, no. 7, 5959-5996 (2020)"
+  ],
+  "id": "P124"
+ },
+ {
+  "title": "Chemotaxis and Reactions in Biology",
+  "year": 2020,
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov",
+   "Lenya Ryzhik",
+   "Yao Yao"
+  ],
+  "arxiv": "2004.06441",
+  "doi": "10.4171/JEMS/1247",
+  "zbl": "1519.92032",
+  "venue": "Journal of the European Mathematical Society (JEMS) 25, no. 7, 2641-2696 (2023)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Journal of the European Mathematical Society (JEMS) 25, no. 7, 2641-2696 (2023)"
+  ],
+  "id": "P126"
+ },
+ {
+  "title": "A basic homogenization problem for the $p$-Laplacian in ${\\mathbb R}^d$ perforated along a sphere: $L^\\infty$ estimates",
+  "year": 2022,
+  "authors": [
+   "Peter V. Gordon",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "arxiv": "2205.07133",
+  "doi": "10.1007/s11118-024-10126-8",
+  "zbl": "1553.35121",
+  "venue": "Potential Analysis 61, no. 4, 701-729 (2024)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Potential Analysis 61, no. 4, 701-729 (2024)"
+  ],
+  "id": "P133"
+ },
+ {
+  "title": "Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation",
+  "year": 2022,
+  "authors": [
+   "Fedor Nazarov",
+   "Kevin Zumbrun"
+  ],
+  "arxiv": "2203.14862",
+  "doi": "10.3934/krm.2022012",
+  "zbl": "1491.35344",
+  "venue": "Kinetic and Related Models 15, no. 4, 729-752 (2022)",
+  "src": [
+   "arxiv",
+   "zbmath",
+   "openalex"
+  ],
+  "zb_sources": [
+   "Kinetic and Related Models 15, no. 4, 729-752 (2022)"
+  ],
+  "id": "P134"
+ }
+]

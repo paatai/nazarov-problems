@@ -1,0 +1,19 @@
+===== data/src/P116/MNRY.tex (565 lines, 2 hits)
+-----
+   267| 
+   268| 
+   269| 
+   270| The following question was asked in \cite{FMY}. Suppose that $L$ is a plane of codimension $n-1$ ($n\ge 2$) passing though the origin and $H_L\subset L$ is a half-plane with the origin on its boundary.
+   271| How small can
+   272| $\operatorname{vol}_{d-n+1}(K\cap H_L)$ be compared to $\operatorname{vol}_{d-n+1}(K\cap L)$?
+   273| 
+   274| 
+-----
+   275| 
+   276| 
+   277| 
+   278| This question has a direct analogue  for log-concave functions as well: Find the best constant $a$ such that the inequality
+   279| \begin{equation}\label{mda1}
+   280| \int\limits_0^{\infty}f(s\theta)ds\ge a\,\int\limits_{-\infty}^{\infty}f(s\theta)ds
+   281| \end{equation}
+   282| holds for  every non-negative integrable log-concave function $f:{\mathbb R^n}\to{\mathbb R}$ satisfying $\int\limits_{\mathbb R^n}xf(x)dx=0$ and for every  unit vector $\theta$.

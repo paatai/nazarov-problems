@@ -1,0 +1,56 @@
+===== data/src/P097/main.tex (1134 lines, 7 hits)
+-----
+    33| \newtheorem{cor}[thm]{Corollary}
+    34| \newtheorem{lem}[thm]{Lemma}
+    35| \newtheorem{prop}[thm]{Proposition}
+    36| \newtheorem{ques}[thm]{Question}
+    37| \newtheorem{alt}[thm]{Alternative}
+    38| \newtheorem{thmb}{Conjecture}
+    39| \newtheorem{fact}[thm]{Fact}
+    40| \newcommand{\abs}[1]{\left\vert#1\right\vert}
+-----
+    41| \newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+    42| \theoremstyle{definition}
+-----
+   133| 
+   134| In \cite{JN1}, we gave a new proof of the Mattila-Melnikov-Verdera theorem on the uniform rectifiability of an Ahlfors-David regular measure with bounded Cauchy transform operator, which relied on a description of the Ahlfors-David regular reflectionless measures associated to the Cauchy transform.
+   135| 
+   136| In Part II, a new quantitative version of a result of Eiderman, Nazarov and Volberg is proved.  This result states that, if $s\in (d-1,d)$, the boundedness of the $s$-Riesz transform of a non-atomic finite measure $\mu$ yields that $\int_{\mathbb{R}^d}\mathbb{W}_p(\mu)(x)\,d\mu(x)<\infty$ for some l
+   137| 
+   138| 
+   139| \textbf{Part III} studies \textit{relaxed} CZOs, i.e., the operators with an abundance of reflectionless measures.   For a relaxed CZO $T$, we show that there exists a measure $\mu$  supported on a `wild' set for which the associated CZO transform $T_{\mu}$ exhibits nice behaviour.  Here the wildnes
+   140| 
+-----
+   160| 
+   161| We conclude the introduction by making several remarks about previous literature where objects similar to (what we call) reflectionless measures have been considered.  In spectral theory, a Jacobi matrix is called reflectionless on a set $E\subset \mathbb{R}$ is its Green function has zero imaginary
+   162| 
+   163| Finally, it would be remiss if we did not mention Mattila's notion of a symmetric measure.  These are measures $\nu$ for which $$\int_{B(x,r)}|x-y|^sK(x-y)d\nu(y)=0$$ for $\nu$-almost every $x\in \supp(\nu)$ and every $r>0$.  Symmetric measures naturally arise as a useful tool in the study of measur
+   164| 
+   165| \section{Notation}  Fix an integer $d\geq  2$ and a real number $s\in (0,d)$.
+   166| 
+   167| By a measure, we shall always mean a non-negative locally finite Borel measure.  We shall also make use of (real valued) signed measures, but these shall always be explicitly identified as such. For a (signed) measure $\mu$, $\supp(\mu)$ denotes its closed support.  The $d$-dimensional Lebesgue meas
+-----
+   168| 
+   169| For a set $E$, and $\delta>0$, $E_{\delta}$ denotes the open $\delta$ neighbourhood of $E$.
+   170| 
+   171| Fix another integer $d'\geq 1$.  The integral kernels in this paper are $\mathbb{C}^{d'}$ valued.  This will be important in applications of this theory, but it causes a little bit of notational hassle that we now address.
+   172| 
+   173| For two scalar (complex) valued functions $f,g\in L^2(\mu)$, we define
+-----
+   929| 
+   930| It is easy to see that a measure $\mu$ is a diffuse if and only if for each $\eps>0$ and $R>0$, there exists $r>0$ such that (\ref{closesmall}) holds for $\mu$.  A measure $\mu$ has restricted growth at infinity if and only if  for every $\eps>0$, there exists $R>0$ such that (\ref{tailR}) holds for
+   931| 
+   932| We leave it to the reader to show that any sequence of $\Lambda$-nice measures $\mu_k$ is uniformly diffuse with uniformly restricted growth at infinity.  In future applications, it will be important to permit sequences of measures with more unusual growth conditions (see Section 5 of Part II), whic
+   933| 
+   934| We recall that a sequence of measures $\mu_k$ is said to \textit{converge weakly} to a measure $\mu$ if $\lim_{k\to \infty}\int_{\mathbb{R}^d} \varphi(x)\,d\mu_k(x) = \int_{\mathbb{R}^d}\varphi(x)\,d\mu(x)$ for any $\varphi\in C_0(\mathbb{R}^d)$ (the space of compactly supported continuous functions
+   935| 
+   936| \begin{lem} If $\mu_k$ is a weakly convergent sequence of uniformly diffuse measures (respectively measures with uniformly restricted growth), then the limit measure $\mu$ is diffuse (respectively has restricted growth at infinity).  
+-----
+   942| $$
+   943| for any $\varphi\in C_0(\mathbb{R}^d\times\mathbb{R}^d)$.  This is a standard exercise that can be proved by approximating a function in $  C_0(\mathbb{R}^d\times\mathbb{R}^d)$ by finite sums $\sum_j \psi_j\otimes\eta_j$ with $\psi_j,\eta_j\in C_0(\mathbb{R}^d)$ .
+   944| 
+   945| With this fact in hand, the proof of the lemma also becomes a simple exercise.  We shall prove the lemma in the case when the sequence of measures is uniformly diffuse, as the case of uniformly restricted growth is similar.  Fix $\eps>0$ and $R>0$.  Choose $r>0$ so that (\ref{closesmall}) holds for 
+   946| $$(x,y)\mapsto \frac{\chi_U(x,y)}{|x-y|^{s-1}}
+   947| $$
+   948|  is lower semi-continuous, and so is equal to the pointwise limit of a non-decreasing sequence of non-negative functions in $C_0(\mathbb{R}^d\times\mathbb{R}^d)$.  For each of these $C_0(\mathbb{R}^d\times\mathbb{R}^d)$ functions $\varphi$, we have $\int_{\mathbb{R}^d\times\mathbb{R}^d}\varphi(x,y)\
+   949| 

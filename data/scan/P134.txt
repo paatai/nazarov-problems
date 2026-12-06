@@ -1,0 +1,111 @@
+===== data/src/P134/main.tex (2116 lines, 15 hits)
+-----
+   416| We establish an instantaneous smoothing property for decaying solutions on the half-line $(0,+\infty)$
+   417| of certain degenerate Hilbert space-valued evolution equations arising in kinetic theory, including in 
+   418| particular the steady Boltzmann equation.
+   419| Our results answer the two main open problems posed by Pogan and Zumbrun in their treatment of $H^1$ stable manifolds
+   420| of such equations,
+   421| showing that $L^2_{loc}$ solutions that remain sufficiently small in $L^\infty$ (i) decay exponentially, and
+   422| (ii) are $C^\infty$ for $t>0$, hence lie eventually in the $H^1$ stable manifold constructed by Pogan and Zumbrun.
+   423| \end{abstract}
+-----
+   448| of $A$ essentially singular, or {\it one-to-one but not boundedly invertible}.
+   449| 
+   450| These conditions seem quite natural to impose just to make sense of the differential equation \eqref{maineq}.  
+   451| However it should be noted that our study was motivated by some questions that were left open in \cite{PZ1} 
+   452| where another notion of solution, the so-called ``mild solution,'' was introduced.
+   453| We relate our results to \cite{PZ1} by showing that any mild solution is in fact a solution in our sense as well.
+   454| 
+   455| \br\label{Brmk}
+-----
+   508| %hence, by Riesz--Thorin interpolation, for $x$ in $L^p(0,+\infty)$, $p \geq 2$.
+   509| \er
+   510| 
+   511| We believe that Theorem \ref{mainthm} may be of its own interest, but as far as the questions in \cite{PZ1} are
+   512| concerned, it implies, in the slightly different setting of Remark \ref{Brmk},
+   513| that $L^2_{loc}(0,+\infty)$ 
+   514| solutions remaining sufficiently small in sup norm must
+   515| by exponential decay of $\|x\|_{H^1(t,+\infty)}$
+-----
+   543| to make full sense of the remark.
+   544| 
+   545| In Section \ref{s:applications},
+   546| we discuss implications of our results for the questions considered 
+   547| in \cite{PZ1}, especially as they concern Boltzmann's equation.  
+   548| Finally, in Section \ref{s:discussion}, we 
+   549| describe some perspectives and open problems.
+   550| We delegate the proofs of one standard and one ``semi-standard'' Sobolev type embedding 
+-----
+   551| theorem (Lemmas \ref{ldiff}--\ref{ldiff2})
+   552| to be used in Section \ref{s:smooth} to an appendix so as not to interrupt the flow of the main argument.  
+   553| This appendix can be read completely independently of the main text.
+-----
+  1188| $$
+  1189| 
+  1190| \subsection{The linear boundary-value problem and prescription of data for weak $L^2_{loc}$ solutions}\label{s:weaksoln}
+  1191| The comparison of weak and mild solutions hinges ultimately on the question, of interest in its own right,
+  1192| of how or in what sense boundary data is attained for weak solutions that are merely $L^2_{loc}$.
+  1193| 
+  1194| Formalizing the discussion of the introduction, we make the following definition.
+  1195| 
+-----
+  1753| 
+  1754| The global problem of existence and structure of large-amplitude Boltzmann shocks, 
+  1755| as discussed by Truesdell, Ruggeri, Boillat, and others \cite{BR}, 
+  1756| is one of the fundamental open problems in Boltzmann theory.
+  1757| For this larger problem, it is important to know that the $H^1$ stable manifolds of \cite{PZ1} in fact
+  1758| contain all candidates for heteroclinic connections, i.e., that the $H^1(0,+\infty)$ regularity imposed on solutions
+  1759| in \cite{PZ1} is not too strong, eliminating potential connections.
+  1760| Thus, the questions of regularity considered in the present paper are not just technical,
+-----
+  1761| but central to the physical discussion.
+  1762| 
+  1763| In particular, we have answered here in the affirmative the two main open questions posed in \cite{PZ1}: 
+  1764| 
+-----
+  1765| 1. Do asymptotically decaying (or just sufficiently small) $L^2_{loc}(\R^+)$ solutions of \eqref{maineq} decay exponentially in $t$?
+  1766| 
+  1767| 2. Are small (in sup norm) $L^2_{loc}(\R^+)$ solutions necessarily in $H^1$ or higher Sobolev spaces?
+-----
+  1770| These results, together with those of \cite{PZ1}, imply that {\it the tail of any} (small- or large-amplitude)
+  1771| {\it Boltzmann shock or boundary layer is $C^\infty$ and lies in the $H^1$ stable manifold constructed in \cite{PZ1}}.
+  1772| 
+  1773| \section{Discussion and open problems}\label{s:discussion}
+  1774| The results of instantaneous smoothing obtained here are somewhat
+  1775| analogous to interior regularity results for more standard boundary-value problems, e.g., elliptic and other boundary-value ODE.  
+  1776| However, here, it should be noted, due to allowed degeneracy of $A$, there is in general no gain in regularity
+  1777| in solutions of the linear inhomogeneous problem $(d/dt)Ax+ x=f$ of Proposition \ref{excor}, with $L^2$ forcing $f$ leading to
+-----
+  1779| More, as discussed in \cite{PZ1,Z1}, the Fourier multiplier $(i\omega A+\Id)^{-1}$ is bounded on $L^p$ for $1<p<\infty$, but not $p=1$ or $\infty$;
+  1780| thus, the solution operator is not associated with an integrable kernel as in more standard cases.
+  1781| 
+  1782| An interesting remaining open problem is to construct $L^\infty$ decaying solutions of \eqref{maineq} that are not small in $H^1$, i.e., backward extensions of the manifold of $H^1$ solutions constructed in \cite{PZ1}.
+  1783| (Here, we showed that solutions that are eventually small in $L^\infty$ in fact decay to this manifold, 
+  1784| but did not produce any such.)
+  1785| A related very interesting open problem, moving toward construction of full heteroclinic orbits, is the question of backward uniqueness of solutions of \eqref{maineq}, 
+  1786| i.e., whether $L^\infty(0,+\infty)$ solutions agreeing on $t\geq t'>0$ must agree on $t>0$.
+-----
+  1787| Existence of large Boltzmann shocks- the ``structure problem of Ruggeri et al \cite{BR}-
+  1788| is a major open problem, involving in addition separate, and presumably more problem-dependent, issues of global analysis.
+  1789| 
+-----
+  1790| We note that forward uniqueness of small $L^\infty(0,+\infty)$ solutions holds for $\mathcal{G}$ Lipschitz 
+  1791| with small Lipschitz norm, by essentially the same argument as in step 1 of the proof of Theorem \ref{mainthm}
+  1792| applied to the error equation governing $e:=x_1-x_2$, where $x_1$ and $x_2$ are two solutions with $x_1(0)=x_2(0)$.
+-----
+  1793| This extends the result of forward uniqueness of
+  1794| $H^1(0,+\infty)$ solutions following from the $H^1$ stable manifold results of \cite{PZ1}.
+  1795| Thus, an interesting preliminary question is whether backward uniqueness of small $L^\infty(0,+\infty)$ solutions 
+  1796| can fail for the same class of Lipschitz $\mathcal{G}$ with small Lipschitz norm.
+  1797| 
+  1798| \appendix
+  1799| \section{Sobolev estimates for difference operators}\label{s:sob}
+-----
+  2012| \be\label{boch}
+  2013| 	y(t)=y_s(t)=\lim_{a\to 0^+}\int_{-\infty}^t A^{-1}T_s(t-\tau)f^a(\tau)d\tau.
+  2014| 	\ee
+  2015| The question is whether the righthand side of the above, or, equivalently, after the 
+  2016| change of variables $\sigma:=t-\tau$, expression
+  2017| $ \lim_{a\to 0^+}\int_0^{+\infty} A^{-1}T_s(\sigma)f^a(t-\sigma) d\sigma $,
+  2018| can be interpreted as a Bochner integral $\int_0^{+\infty} A^{-1}T_s(\sigma)f(\cdot-\sigma) d\sigma$
+  2019| in $L^2(\R, \bH)$,

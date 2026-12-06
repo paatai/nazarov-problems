@@ -1,0 +1,76 @@
+===== data/src/P079/main.tex (801 lines, 9 hits)
+-----
+   119| 
+   120| \begin{document}
+   121| 
+   122| \title[Carleson--Buckley measures]{Carleson--Buckley measures beyond the scope of $A_\infty$ and their applications}
+   123| \author{F. Nazarov, A. Reznikov, S. Treil, and A. Volberg}
+   124| 
+   125| \maketitle
+   126| 
+-----
+   175| \label{not}
+   176| 
+   177| What if $w$ is not an $A_\infty$ weight?
+   178| Obviously \eqref{Buc}, \eqref{Buc2} fail. It is known that \eqref{Buc} implies $A_\infty^d$, and we  even know the sharp dependence of $[w]_{A_\infty^d}$ on $C$ from \eqref{Buc}.  In what concerns \eqref{Buc2}, the maximal operator is not bounded in $L^1$ unfortunately.
+   179| 
+   180| But we are going to prove the following theorems for general $w$. They will of course imply the previous section trivially. But they also implied the bump conjecture, see \cite{NRTV1}, \cite{NRTV2} (we already mentioned another solution in \cite{AL}). See also immense amount of references in these p
+   181| 
+   182| To formulate the results we need Orlicz norms, and actually, something else expressed by function $\Psi$ below.
+-----
+   183| 
+   184| 
+-----
+   291| %holds for all $f\in L^2(w)$. 
+   292| \end{thm}
+   293| 
+   294| It is well known that the previous theorem will imply the following {\it differential embedding theorem}, which was instrumental in the solution of the bump conjecture in \cite{NRTV1}, \cite{NRTV2}.
+   295| 
+   296| \begin{thm}
+   297| \label{t:fd-embed}
+   298| Let $\Psi$ be as in the previous subsection. Then for any weight $w$  such that $\bn\ci \Psi(N_I^w)<\infty$ for all $I\in \cL$
+-----
+   317| \subsection{Embedding theorem with weight not satisfying $A_\infty$}
+   318| \label{E}
+   319| 
+   320| Another theorem, which was instrumental in the solution of the bump conjecture in \cite{NRTV1}, \cite{NRTV2}, is the analog of \eqref{Buc2} for weight not satisfying any $A_\infty$ conditions.
+   321| 
+   322| \begin{thm}
+   323| \label{C2}
+   324| Let $\{\al_I\}_{I\in \cD}$ be a Carleson sequence as in \eqref{C1}. Let $\Psi$ be as in subsection \ref{orlicz}.  Then for any weight $w$  such that $\bn\ci \Psi(N_I^w)<\infty$ for all $I\in \cL$
+-----
+   338| %holds for all $f\in L^2(w)$. 
+   339| \end{thm}
+   340| 
+   341| It is well known that the previous theorem will imply the following {\it differential embedding theorem}, which was instrumental in the solution of the bump conjecture in \cite{NRTV1}, \cite{NRTV2}.
+   342| 
+   343| \begin{thm}
+   344| \label{C22}
+   345| Let $\{\al_I\}_{I\in \cD}$ be a Carleson sequence as in \eqref{C1}. Let $\Psi$ be as in subsection \ref{orlicz}.  Then for any weight $w$  such that $\bn\ci \Psi(N_I^w)<\infty$ for all $I\in \cL$
+-----
+   513| \section{Application}
+   514| \label{appl}
+   515| 
+   516| We want to sketch the application from \cite{NRTV2} to the so-called ``bump conjecture".
+   517| 
+   518| 
+   519| \subsection{Bellman function and main differential inequality}
+   520| \label{s:Bell01-DE-01}
+-----
+   750| \label{n(N)1}
+   751| \bn\ci\Psi (N) := \int_0^\infty N(t)\Psi(N(t))\,dt\le C\|w\|\ci{L^\Phi(I)}\,.
+   752| \end{align}
+   753| It is clear from the proof that one can build the weights for which the left hand side is really much smaller than the right hand side. So our assumptions of the bump conjecture are slightly weaker (for general  weights) than the classical assumptions.
+   754| 
+   755| 
+   756| 
+   757| 
+-----
+   791|     \bibitem{NRTV1} {\sc F. Nazarov, A. Reznikov, S. Treil, A. Volberg}, {\em The sharp bump condition for the two-weight problem for classical
+   792| singular integral operator: the Bellman function approach}, preprint, Oct. 2011, 1--4.
+   793| 
+   794|  \bibitem{NRTV2} {\sc F. Nazarov, A. Reznikov, S. Treil, A. Volberg}, {\em A solution of the  bump conjecture for all Calder\'on--Zygmund operators: the Bellman function approach}, preprint, 9 Feb. 2012, 1--25, arXiv:1202.2406,
+   795|  version 1, Feb. 11, version 2,  March 7, 2012.
+   796| 
+   797|  
+   798| \end{thebibliography}

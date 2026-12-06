@@ -1,0 +1,45 @@
+===== data/src/P065/main.tex (2381 lines, 6 hits)
+-----
+   581| 
+   582| \theoremstyle{plain}
+   583|    \newtheorem{theorem}{Theorem}[section]
+   584|    \newtheorem{conjecture}[theorem]{Conjecture}
+   585|    \newtheorem{problem}[theorem]{Problem}
+   586|    \newtheorem{assumption}[theorem]{Assumption}
+   587|    \newtheorem{heuristic}[theorem]{Heuristic}
+   588|    \newtheorem{proposition}[theorem]{Proposition}
+-----
+   824| for the so-called Bochner-Riesz multipliers for the cone, defined by
+   825| \Be\label{br}\rho_\la(\xi,\tau)= \Big(1-\frac{|\xi|^2}{\tau^2}\Big)^\la_+.
+   826| \Ee
+   827| It is conjectured that $\rho_\la$ is a multiplier of $\cF L^p(\bbR^{d+1})$
+   828| if  $\la >d(1/p-1/2)-1/2$ and $1<p<\frac{2d}{d+1}$; this condition is necessary. This
+   829| conjecture is open in the full $p$-range. The first sharp $L^p$
+   830| results for some range of $p$ were proved by T. Wolff \cite{wolff}
+   831| in two dimensions, with extensions and improvements in
+-----
+   832| \cite{LW}, \cite{gs-lsm}, \cite{gss}, \cite{heo}, \cite{hns}.
+   833| For the endpoint $\la=d(1/p-1/2)-1/2$ one conjectures a weak type
+-----
+   834| $(p,p)$ inequality for $p<\frac{2d}{d+1}$. 
+   835| This endpoint inequality  cannot be replaced by a stronger statement
+   836| such as $L^p\to L^{p,\nu}$ boundedness for $\nu<\infty$. In
+   837| \S\ref{conemultwt}
+-----
+  1605| $|Q\cap \Omega_{j+1}|<|Q|/2$.
+  1606| We also set
+  1607| $$ \Omega_j^*= \{(x,t): M \chi\ci{\Omega_j}(x,t)>100^{-d-1}\}$$
+  1608| where $M$ is the Hardy-Littlewood maximal operator. $\Omega_j^*$ is an open set
+  1609| containing $\Omega_j$ and $|\Omega_j^*|\lc |\Omega_j|$.
+  1610| %We work with a Whitney decomposition $\cW_j$ of $\Omega^*_j$ into
+  1611| %dyadic cubes $W$. Specifically
+  1612| 
+-----
+  2363| %Duke Math. J. 96 (1999), no. 2, 363--375.
+  2364| %
+  2365| \bibitem{taowt}T. Tao, \emph{The weak-type endpoint Bochner-Riesz
+  2366|  conjecture and related topics}, Indiana Univ. Math. J. 47 (1998),
+  2367| 1097--1124.
+  2368| 
+  2369| 
+  2370| \bibitem{triebel} H. Triebel,   Theory of function spaces.

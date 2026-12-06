@@ -1,0 +1,91 @@
+===== data/src/P047/smooth.tex (1849 lines, 13 hits)
+-----
+    21| \newtheorem{definition}[proposition]{Definition}
+    22| \newtheorem{claim}[proposition]{Claim}
+    23| \newtheorem{remark}[proposition]{Remark}
+    24| \newtheorem{conjecture}[proposition]{Conjecture}
+    25| \def\bfi{\bf\textit\/}
+    26| \def\implies{\Longrightarrow}
+    27| \def\le{\leq}
+    28| \def\hatPhi{\widehat{\Phi}}
+-----
+   147| consider the problem of simulating a coin with probability of heads $f(p)$ by tossing a coin
+   148| with unknown heads probability $p$, as well as a fair coin, $N$ times each, where $N$ may be random. The work of Keane and O'Brien (1994) implies that such a simulation scheme with the probability $\P_p(N<\infty)$
+   149| equal to $1$ exists iff $f$ is continuous. Nacu and Peres (2005) proved that $f$ is real analytic in 
+   150| an open set $S \subset (0,1)$ iff such a simulation scheme exists with the probability $\P_p(N>n)$ decaying 
+   151| exponentially in $n$ for every $p \in S$.
+   152| We prove that for $\alpha>0$ non-integer, $f$ is in the space $C^\alpha [0,1]$   if and only if a simulation scheme as above exists with
+   153| $\P_p(N>n) \le C (\Delta_n(p))^\alpha$, where  $\Delta_n(x)\eqbd \max \{\sqrt{x(1-x)/n},1/n \}$. 
+   154| The key to the proof is a new result in approximation theory:
+-----
+   203| and output $1$ with probability $f(p)$.)
+   204| 
+   205| 
+   206| In \cite{NacuPeres}, it was shown that   if $D \subset (0,1)$ is closed and $f$ is real-analytic in an open neighborhood of $D$, then there is
+   207| a simulation of an $f(p)$-coin using $N$  tosses of  a $p$-coin where $N$ has uniform exponential tails for  $p \in D$, and conversely, if a simulation with exponential tails exists   for $p$ in an open set $S \subset (0,1)$,
+   208| then $f$ is real analytic in $S$. Moreover, the problem of simulation was recast in~\cite{NacuPeres} as
+   209| an approximation problem, and the question of characterizing simulation rates for non-analytic functions was posed.
+   210| 
+-----
+   211| \begin{definition}
+-----
+   212| Given a simulation algorithm, its {\bf\em simulation rate\/} is the probability
+   213| $\P_p \, (N>n)$ that  the number of required  inputs exceeds $n$.
+-----
+   254| 
+   255| Result~\ref{res_reduction} below was established in~\cite{NacuPeres} using
+   256| a simple probabilistic construction. This result reduces
+   257| the original simulation question to a problem in approximation theory, which we address
+   258| in this paper. In~\cite{NacuPeres} the goal was to obtain a simulation for $p$
+   259| in a closed subset of $(0,1)$; in this case a fair coin is not needed, as it can 
+   260| be produced from the $p$ coin using the von Neumann algorithm.
+   261| In the present paper we allow $p$ to range in the whole interval $[0,1]$,
+-----
+   433| \hbox{\rm for all} \;\; x\in [0,1].
+   434| \end{equation}
+   435| \end{result}
+   436| Lorentz~\cite{Lorentz_paper} also stated (without proof) a converse to this result; unfortunately, that converse is incorrect.
+   437|  We return to this point at the end of the section.
+   438| 
+   439| We will  use a variant of Lorentz' approach to establish our main result, that
+   440| with   the extra requirements (i), (iii), (iv) in place, we can still achieve the
+-----
+  1776| 
+  1777| 
+  1778| 
+  1779| \section{Further questions and remarks}  \label{sec_moments}
+  1780| In this section we will make a few additional remarks on this and some
+  1781| related problems.
+  1782| We begin by discussing a conjectural characterization of simulation rates
+  1783| in case $\alpha$ is an integer. In that case, the classical problem of
+-----
+  1784| approximating a given function by polynomials of degree at most $n$
+  1785| already has a somewhat different solution, as we now explain.
+  1786| 
+-----
+  1813| \;\; x\in [0,1] $$ if and only if $f\in {C^\alpha}^*[0,1]$.
+  1814| \end{result}
+  1815| 
+  1816| Motivated by this result on unrestricted polynomial approximation, we therefore conjecture
+  1817| a corresponding characterization of simulation rates.
+  1818| 
+  1819| \begin{conjecture}  Let $\alpha \in \N$.
+  1820| Let $f\in {C^\alpha}^* [0,1]$ be a function bounded strictly between $0$ and $1$.
+-----
+  1821| Then $f$ can be simulated at the rate $(\Delta_n(x))^\alpha$ on $[0,1]$. Precisely,
+  1822| there exist polynomials $g_n$ and $f_n$ satisfying conditions (i) -- (iv) of
+  1823| Result~\ref{res_reduction} and bound~(\ref{app_order}).
+-----
+  1824| \end{conjecture}
+  1825| 
+  1826| In Theorem~\ref{thm-int} of Section~\ref{sec-necessity}, we have already
+  1827| verified the converse: if $f$ is simulable at the rate $(\Delta_n(x))^\alpha$ on the interval
+  1828| $[0,1]$ where $\alpha \in \N$,  then $f\in {C^\alpha}^* [0,1]$.
+-----
+  1829| 
+  1830| 
+  1831| Finally, we note that that for any $\alpha>0$, it is natural to ask   which functions $f$    
+  1832| can be simulated with a finite $\alpha$ moment, i.e., when is there a simulation algorithm 
+  1833| for an $f(p)$-coin such that the number $N$ of tosses of $p$-coins  and fair coins it uses 
+  1834| satisfies $${\mathbf E}_p(N^\alpha) \; ( = \sum_{n=1}^\infty  n^\alpha \P_p (N>n) )\; <\; \infty.$$
+  1835| We suspect that the precise criterion should involve the Besov smoothness of $f$, with proper 

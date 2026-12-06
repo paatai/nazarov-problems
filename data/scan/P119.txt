@@ -1,0 +1,81 @@
+===== data/src/P119/main.tex (961 lines, 12 hits)
+-----
+    21| 
+    22| \theoremstyle{definition}
+    23| \newtheorem{definition}[theorem]{Definition}
+    24| \newtheorem{que}[theorem]{Question}
+    25| \newtheorem{con}[theorem]{Conjecture}
+    26| 
+    27| \theoremstyle{remark}
+    28| \newtheorem{remark}[theorem]{Remark}
+-----
+    29| 
+-----
+    59| \let \ga=\gamma
+    60| 
+    61| \begin{document}
+    62| \title[Weak Muckenhoupt-Wheeden conjecture: sharp bound]
+    63| {On the sharp upper bound related to the weak Muckenhoupt-Wheeden conjecture}
+    64| 
+    65| \author{Andrei K. Lerner}
+    66| \address{Department of Mathematics,
+-----
+    67| Bar-Ilan University, 5290002 Ramat Gan, Israel}
+-----
+   113| $$Hf(x)=\text{P.V.}\int_{{\mathbb R}}\frac{f(y)}{x-y}dy.$$
+   114| 
+   115| The inequality (\ref{fef-st}) with the maximal operator on the left-hand side replaced by the Hilbert transform
+   116| has become known as the Muckenhoupt-Wheeden conjecture. Only recently this conjecture has been disproved by M. Reguera and C. Thiele \cite{RT}
+   117| (see also \cite{CLO,CS,R} for some complements and extensions). Their result, however, left open the question whether a weaker form of the
+   118| Muckenhoupt-Wheeden conjecture holds, with $M$ replaced by $H$ on the left-hand side of (\ref{A1}).
+   119| 
+   120| In \cite{LOP2}, it was proved that
+-----
+   121| \begin{equation}\label{lop}
+-----
+   122| \|Hf\|_{L^{1,\infty}(w)}\le C[w]_{A_1}\log({\rm{e}}+[w]_{A_1})\|f\|_{L^1(w)}.
+-----
+   126| 
+   127| On the other hand, in \cite{NRVV1}, it was shown for the martingale transform (and explained how to transfer the result to the Hilbert transform case) that
+   128| the dependence of $[w]_{A_1}$ in the weighted weak type $(1,1)$ inequality cannot in general be made better than $[w]_{A_1}\log^{1/5}({\rm{e}}+[w]_{A_1})$, thus disproving the weak
+   129| Muckenhoupt-Wheeden conjecture. Later, in \cite{NRVV2}, the power of the logarithm was improved to $1/3$ (this was again done for the martingale transform).
+   130| 
+   131| Summarizing the results in \cite{LOP2,NRVV1,NRVV2}, if we denote by $\a_{H}$ the best possible exponent for which the inequality
+   132| $$
+   133| \|Hf\|_{L^{1,\infty}(w)}\le C[w]_{A_1}\log^{\a_H}({\rm{e}}+[w]_{A_1})\|f\|_{L^1(w)}
+-----
+   551| 
+   552| Consider the case when $J$ contains an interval carrying $\text{supp}\,w_{n-(l+1)}$ for some $l$. Out of
+   553| all such intervals choose the longest one. Note that
+   554| since $|J|\le\frac 23$, we must have $l\ge 0$ in this case. Thus, the interval in question
+   555| must be of the kind $R^{(2)}_m$ where $R$ is an interval carrying $w_{n-l}$. Since neither $R=R_0$,
+   556| nor $R^{(2)}_{m-1}$ (if $m\ge 1$) is contained in $J$, there are only three possible options:
+   557| 
+   558| \begin{itemize}
+-----
+   917| {\it On a counterexample related to weighted weak type estimates for singular integrals}, Proc. Amer. Math. Soc.  {\bf 145} (2017),  no. 7, 3005--3012.
+   918| 
+   919| \bibitem{CS}
+   920| A. Criado and F. Soria, {\it Muckenhoupt-Wheeden conjectures in higher dimensions},
+   921| Studia Math. {\bf 233} (2016),  no. 1, 25--45.
+   922| 
+   923| \bibitem{FS}
+   924| C. Fefferman and E.M. Stein, {\it Some maximal inequalities}, Amer.
+-----
+   937| 
+   938| \bibitem{NRVV1}
+   939| F. Nazarov, A. Reznikov, V. Vasyunin and A. Volberg,
+   940| {\it A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators},
+   941| preprint (2015). Available at https://arxiv.org/abs/1506.04710
+   942| 
+   943| \bibitem{NRVV2}
+   944| F. Nazarov, A. Reznikov, V. Vasyunin and A. Volberg,
+-----
+   945| {\it On weak weighted estimates of martingale transform}, preprint (2016). Available at https://arxiv.org/abs/1612.03958
+   946| 
+   947| \bibitem{R}
+   948| M.C. Reguera, {\it On Muckenhoupt-Wheeden conjecture}, Adv. Math., {\bf 227} (2011), no. 4, 1436–-1450.
+   949| 
+   950| \bibitem{RT}
+   951| M.C. Reguera and C. Thiele, {\it The Hilbert transform does not map $L^1(Mw)$ to $L^{1,\infty}(w)$}, Math. Res. Lett. {\bf 19} (2012),  no. 1, 1--7.
+   952| 

@@ -1,0 +1,28 @@
+===== data/src/P052/project.tex (431 lines, 3 hits)
+-----
+    12| \newcounter{zahl}\newcounter{zaehl}\def\lt{\left}\def\rt{\right}\def\lir{\liminf_{r \downarrow 0} \,(2r)^{-d}}\def\lek{\preceq}
+    13| %\def\LL{L}
+    14| %\newcommand{\e}{\varepsilon}
+    15| \newcommand{\F}{\Phi}\newcommand{\la}{\lambda}\newcommand{\Proj}{\operatorname{Proj}}\newcommand{\dist}{\operatorname{dist}}\newcommand{\ci}[1]{_{{}_{\scriptstyle{#1}}}}\newcommand{\Fav}{\operatorname{Fav}}\newcommand{\supp}{\operatorname{supp}}\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem
+    16| 
+    17| \title[Buffon needle probability of the four-corner Cantor set]{{The power law for the Buffon needle probability of the four-corner Cantor set}}
+    18| \author{Fedor Nazarov}\address{Fedor Nazarov, Department of  Mathematics, University of Wisconsin.
+    19| \newline{\tt nazarov@math.wisc.edu}}
+-----
+    28| 60D05,  %Geometric probability, stochastic geometry, random sets           
+    29| 28A78} %  Hausdorff and packing measures
+    30| \begin{abstract}Let $\Cant_n$ be the $n$-th generation in the construction of the middle-half Cantor set. The Cartesian square $\K_n$ of $\Cant_n$ consists of $4^n$ squares of side-length $4^{-n}$. The chance that a long needle thrown at random in the unit square will meet $\K_n$ is essentially the 
+    31| A classical theorem of Besicovitch implies that the Favard length of  $\K_n$ tends to zero. It is still an open problem to determine its exact rate of decay. Until recently, the only explicit upper bound was $\exp(- c\log_* n)$, due to Peres and Solomyak.  ($\log_* n$ is the number of times one need
+    32| 
+    33| \section{{\bf Introduction}} \label{sec:intro}%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    34| \begin{figure}[htbp]\centerline{\epsfxsize=2.in \epsffile{fig1.eps}} \caption{$\K_3$, the third stage of the construction of $\K$.}\end{figure}%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    35| The four-corner Cantor set $\K$ is constructed by replacing the unit square by four sub-squares of side length $1/4$ at its corners, and iterating this operation in a self-similar manner in each sub-square.  More formally,
+-----
+    70| \noindent {\bf Remarks.}
+    71| \begin{itemize}
+    72| \item The $1/6$ in the exponent is certainly not optimal, and, indeed, can be  improved slightly with the methods of this paper. However, a bound decaying faster than $O\Bigl(n^{-1/4}\Bigr)$ would require new ideas.
+    73| \item In \cite{PS}, Theorem 2.2,  a  random analog of the Cantor set $\K$ is analyzed, and it is shown that, with high probability,   the Favard length of the $n$-th stage in the construction has upper and lower bounds  that are constant multiples of $n^{-1}$. However, it is not clear to us whether 
+    74| \item It follows from the results of Kenyon \cite{kenyon} and Lagarias and Wang \cite{lawang} that $|\Proj \Rk_\Th\K|=0$ for all $\Th$ such that $\tan\Th$ is irrational.
+    75| %If $\tan\Th=\frac{p}{q}$ (in smallest terms), then
+    76| %$|\Proj_{\Th}\K| > 0$ if and only if $\lbrace p,q,p+q \rbrace\equiv \lbrace 1,2,3 \rbrace$ mod $4$.
+    77| As noted in \cite{PS}, this information does not seem to help obtain an upper bound for  $\Fav(\K_n)$.

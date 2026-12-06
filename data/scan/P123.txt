@@ -1,0 +1,18 @@
+===== data/src/P123/main.tex (594 lines, 2 hits)
+-----
+   118| \cite{csz}, \cite{smileb}-\cite{wid},  \cite{and17}. At the same time, $\tilde{\tau}_n$ and their zeros play
+   119| significant role in interpolation theory (cf. \cite[Chapter 1, \S 3]{smileb}).
+   120| 
+   121| Recently, Simon \cite{sim} asked the question whether the closed domain $K$
+   122| bounded by the Koch snowflake  obeys 
+   123| a {\it Totik-Widom bound}, i.e.,
+   124| \beq
+   125| \label{1.tw}
+-----
+   126| w_n(K)=O(1)\quad \mb{as }n\to\infty?
+   127| \eeq
+   128| To answer this question,
+   129| we will consider the case where $K=\ov{G}$ is the closure of a Jordan domain $G$ bounded
+   130| by a quasiconformal curve $L:=\partial G$ (a {\it quasidisk} for short),
+   131| see \cite{ahl} or \cite{ger}.
+   132| Note that by the Ahlfors criterion (see \cite[p. 100]{lehvir}) the Koch snowflake

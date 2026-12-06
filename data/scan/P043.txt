@@ -1,0 +1,49 @@
+===== data/src/P043/main.tex (1163 lines, 6 hits)
+-----
+   144| 
+   145| 
+   146| 
+   147| The main question of this paper concerns two weight estimates for singular 
+   148| integral  operators,
+   149| i.e.~the questions when an integral operator $T$ is bounded operator 
+   150| from a weighted
+   151| space $L^2(w)$ to $L^2(v)$.
+-----
+   152| 
+   153| One of the most interesting cases is the case when $T$ is the Hilbert
+-----
+   205| operator of
+   206| multiplication by $\phi$, is bounded in the non-weighted $L^2$ space.
+   207| 
+   208| In \cite{NTV-2weight} this question was studied for the family of Haar 
+   209| multipliers
+   210| $T^{\sigma\alpha}$, where $\alpha= \{\alpha\ci I\}\ci{I\in \cD}$ is 
+   211| fixed and
+   212| $\sigma= \{\sigma\ci I\}\ci{I\in \cD}$ is an arbitrary sequence of signs,
+-----
+   325| 
+   326| \begin{rem}
+   327| \label{r0.2}
+   328| A careful reader can ask a question here on how one can interpret the expressions $T(\chi\ci Q u)$ and $T^*(\chi\ci Q v)$. The problem is that the operator $T$ (and so its adjoint $T^*$) are  defined only on $L^2$, so if one only assumes that $u, v\in L^1_\text{loc}$, the above expressions formally 
+   329| 
+   330| However, it is easy to give the meaning to the conditions \eqref{0.1}, \eqref{0.2}. First of all, $T(\chi\ci Q u)$ and $T^*(\chi\ci Q v)$ are well defined if $u, v\in L^2_\text{loc}$. Second, it is trivial, that for any weight $v'\le v$ we have $\|M_{v'}^{1/2} T M_u^{1/}\| \le \|M_{v}^{1/2} T M_u^{1
+   331| 
+   332| Therefore, for any sequence of weights $u_n$, $u_n\in L^2(Q)$, $u_n \nearrow u$, the expression $Tu_n\chi\ci Q$ is well defined.  If, in addition, one assumes that the operator $M_v^{1/2} T M_u^{1/2}$ is bounded, then $\| v^{1/2} T u_n \chi\ci Q \|_{L^2}\le C<\infty$, and moreover $v^{1/2} T u_n \ch
+-----
+   375| so, as we discussed above in Remark \ref{r0.2}, this expression is well defined. 
+   376| 
+   377| \begin{rem}
+   378| Note, that in fact one does not even need the operator $T$ to be bounded in $L^2$. A bit more elaborate reasoning than in Remark \ref{r0.2} would allow us to interpret the conditions of Theorem \ref{t0.1} in the case when we only require  the bilinear form $\La Tf, g\Ra$ of the operator $T$ be defin
+   379| \end{rem}
+   380| 
+   381| 
+   382| \section{Well-localized operators for general measures}
+-----
+   394| $$
+   395| Such reduction is quite common in weighted estimates. For example, two weight estimates for integral operators $T$ can be reduced to estimates of operators $T_\mu:L^2(\mu)\to L^2(\nu)$ with appropriately chosen measures $\mu$ and $\nu$. One of the advantages of such representation is that the integr
+   396| 
+   397| Since a rank one operator $\La\fdot,f\Ra g$ is an integral operator with kernel $g(x) \overline{f(y)}$, one can formally represent any operator $T$ is $L^2$ as an integral operator by considering its matrix in an orthonormal basis (for example in the Haar basis) and writing it as a sum of rank one o
+   398| 
+   399| So, instead of  writing a band operator as an integral operator (which is not always possible, for example the identity $I$ is a band operator) and then trying to interpret the operator $T_\mu$, we pick an \emph{axiomatic approach}. 
+   400| 
+   401| Looking at the above  formal reasoning, one can figure out  what structure the matrix of the operator $T_\mu$ should have with respect to the weighted Haar bases in $L^2(\mu) $ and $L^2(\nu)$, if one start with a band operator $T$. It is not difficult to see, that while the matrix of $T_\mu$ in the 

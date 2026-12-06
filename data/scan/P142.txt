@@ -1,0 +1,95 @@
+===== data/src/P142/main.tex (2722 lines, 15 hits)
+-----
+    53| \newtheorem*{thm*}{Theorem}
+    54| \newtheorem{algo}[thm]{Algorithm}
+    55| \newtheorem{claim}[thm]{Claim}
+    56| \newtheorem{conj}[thm]{Conjecture}
+    57| \newtheorem{cor}[thm]{Corollary}
+    58| \newtheorem{defn}[thm]{Definition}
+    59| \newtheorem{exer}[thm]{Exercise}
+    60| \newtheorem{exmpl}[thm]{Example}
+-----
+    65| \newtheorem{notation}[thm]{Notation}
+    66| \newtheorem{axiom}[thm]{Axiom}
+    67| \newtheorem{test}[thm]{Test}
+    68| \newtheorem{question}[thm]{Question}
+    69| \newtheorem*{que*}{Question}
+    70| \newtheorem*{fact*}{Fact}
+    71| 
+    72| %\theoremstyle{remark}
+-----
+    73| \newtheorem{rem}[thm]{Remark}
+-----
+    74| \newtheorem{ques}[thm]{Question}
+    75| \newtheorem*{rem*}{Remark}
+    76| \newtheorem*{rems*}{Remarks}
+    77| 
+    78| \newcommand\Cref[1]{{Corollary~\ref{#1}}}
+-----
+    84| \newcommand\Tref[1]{{Theorem~\ref{#1}}}
+    85| \newcommand\Sref[1]{{\S \ref{#1}}}
+    86| \newcommand\Ssref[1]{{Subsection~\ref{#1}}}
+    87| \newcommand\Qref[1]{{Question~\ref{#1}}}
+    88| 
+    89| \newcommand{\N}{\mathbb{N}}
+    90| \newcommand{\Z}{\mathbb{Z}}
+    91| \newcommand{\R}{\mathbb{R}}
+-----
+   203|  %(opinions in $V\setminus{v_t}$ are unchanged.)
+   204|  The case $p=2$ yields  linear averaging dynamics, but for all $p \ne 2$ the dynamics are nonlinear. In the limiting case $p=\infty$ (known as {\em Lipschitz learning}), $f_t(v)$ is the average of the largest and smallest values of $f_{t-1}(w)$ among the neighbours $w$ of $v$.
+   205|   We show that the number of steps needed to reduce the oscillation of $f_t$ below $\epsilon$ is at most $n^{\beta_p}$ (up to logarithmic factors in $n$ and   $\epsilon$), where  $\beta_p:=\max(\frac{2p}{p-1},3)$; we prove that the exponent $\beta_p$ is optimal.
+   206|  The phase transition at $p=3$ is a new phenomenon. We also derive matching upper and lower bounds for convergence time as a function of $n$ and the average degree; these are the most challenging to prove. 
+   207|  %and the lower bounds apply to any sequence of update vertices $\{v_t\}$. 
+   208| \end{abstract}
+   209| \maketitle
+   210| \section{Introduction}
+-----
+  1537| $j=0,\dots,t$. In particular, $$f_t(w)=\sum_v \mu_t(v)f_0(v).$$
+  1538| We now apply the following result from \cite{paterson2009maximum}:
+  1539| \begin{prop}\label{p:mass bound}
+  1540|     If $\mu_t(B(w,r)^c)=\theta$, then $t\geq \theta^2 r^3/2$, where $B(w,r)$ is the open ball of radius $r$ in the graph distance. 
+  1541| \end{prop}
+  1542| For convenience we recall the short proof of the proposition.
+  1543| \begin{proof}
+  1544|     It suffices to consider the fragmentation process on $\Z$, with $w=0$. If some fragmentation steps were performed outside of $B(0,r)$, then removing the last of these steps will yield a new update sequence $\{\tilde{v}_s\}_{s\geq 1}$ for which $\tilde{\mu}_{t-1}(B(w,r)^c) \ge \theta$. 
+-----
+  2631|   
+  2632|     % By the choice of $\psi_0$ we have $\max_{v\in V_{-m}}\psi_0(v) = \lambda \frac{m^2+2}{2m^2}$. 
+  2633|     
+  2634| \section{Open problems and concluding remarks}\label{s:open}
+  2635|  The upper and lower bounds in our main theorems suggest that the $\epsilon$-consensus time should be monotone decreasing in $p$. 
+  2636| \begin{question} 
+  2637|        Is there an absolute constant $C$ such that for every choice of integer $n> 1$,     connected graph $G$ with $n$ vertices,   initial profile $f_0$and $\epsilon>0$, for every   $1<p_1<p_2<\infty$, we have
+  2638|        $$\E[\tau_{p_2}(\epsilon)]\leq C\E[\tau_{p_1}(\epsilon)] \, ?$$
+-----
+  2639|               
+  2640| \end{question}
+-----
+  2641| 
+  2642| \bigskip
+  2643| 
+  2644| Similar to the Lipschitz learning dynamics, the dynamics \eqref{eq:pdef} for $1<p<\infty$ can also be considered with prescribed boundary values. 
+-----
+  2652|  
+  2653|  
+  2654|  %even though the infinity-harmonic extension is the   $p\rightarrow \infty$ limit of the $p$-harmonic extensions (See, e.g., Egger and Huotari \cite{MR1028891}).
+  2655| It is natural to ask how quickly the dynamics converge  towards the unique $p$-harmonic extension $h_p$. To this end, we define the $\epsilon$-approximation time by:
+  2656| 
+  2657| \begin{equation}
+  2658|     \tau_p^*(\epsilon):= \min\{t\geq 0 :\, \|f_t -h_p\|_\infty \leq \epsilon\}\, .
+  2659| \end{equation}
+-----
+  2660| 
+  2661| \begin{question}
+  2662|     Given $1<p<\infty$, what can be said about the asymptotics of $\tau_p^*(\epsilon)$? 
+  2663|     \end{question}
+  2664|      
+  2665|     For $p>2$,  we expect that there are absolute constants $C_p,\beta^*_p$ such that for every connected graph $G=(V\cup B,E)$ with $|V|=n$ inner vertices, every initial profile $f_0:V\cup B \rightarrow [0,1]$ and every $\epsilon>0$, $$\E[\tau_p^*(\epsilon) ] < C_p n^{\beta^*_p} \log\frac{1}{\epsil
+-----
+  2666| we conjecture that this holds with $\beta^*_p=\beta_p$.
+  2667| 
+-----
+  2668| For $1<p<2$, a simple examples with $|V|=|B|=2$ shows that the dependence on $\epsilon$ is not logarithmic: Let $G$ be the complete graph on 4 vertices, and suppose that $f_0(b)=1$ for one vertex $b \in B$ while $f_0$
+  2669| vanishes on the other three vertices. Then a  direct calculation shows that 
+-----
+  2670| $$\forall p \in (1,2), \quad  \tau_p^*(\epsilon) \ge c_p \epsilon^{\frac{p-2}{p-1}} \, ,$$

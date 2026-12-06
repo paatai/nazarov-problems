@@ -1,0 +1,19 @@
+===== data/src/P120/ivanisvili2017.tex (1012 lines, 2 hits)
+-----
+    27| \newtheorem{remark}[theorem]{Remark}
+    28| 
+    29| \newtheorem{conclusion}{Conclusion}
+    30| \newtheorem{conjecture}{Conjecture}
+    31| \newtheorem{problem}{Problem}[section]
+    32| 
+    33| %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    34| %% AUTHOR: Fill in meta-data below:
+-----
+   513| \mathbb{E} \widetilde{O}(f, |\nabla f|)\leq \mathbb{E} M(f, |\nabla f|) \leq M(\mathbb{E} f, 0)\,.
+   514| \end{align}
+   515| 
+   516| Thus finding such $M$ is sufficient to obtain the estimate but it is unclear whether conditions (\ref{opa21}) and (\ref{opa22}) are \textbf{necessary} to obtain the bound $\mathbb{E} \widetilde{O}(f, |\nabla f|)\leq M(\mathbb{E} f, 0)$. In other words we do not know what is the corresponding extrema
+   517| 
+   518| Now we formulate an abstract theorem that formalizes our duality principle  in a general setting. 
+   519| \begin{theorem}
+   520| Let $I, J \subseteq \mathbb{R}$ be convex sets. Take an arbitrary  $O(p,q) \in C(I\times\mathbb{R}_{+})$, and let $U (p,q) : I\times \mathbb{R}_{+} \to \mathbb{R}$ satisfy properties (\ref{opa01}) and (\ref{opa02}). Assume that for each $(x,y) \in J\times \mathbb{R}_{+}$, we have 

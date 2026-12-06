@@ -1,0 +1,47 @@
+===== data/src/P022/main.tex (1202 lines, 6 hits)
+-----
+   192| }
+   193| 
+   194| \medskip The first result of that type was
+   195| conjectured by Borel and proved by Carleman in \cite[p.24--27]{Carleman}.
+   196| Carleman based the proof on the Fourier transform and harmonic estimation.
+   197| The theorem says that if $f\in
+   198| C^n([0,1])$ and satisfies
+   199| $$
+-----
+   251| the right hand side.
+   252| 
+   253| Theorems A and B show that Bang's degree is an important
+   254| characteristics of smooth functions. However, we do not know much
+   255| about its basic properties. For example, if $ f $ is a polynomial,
+   256| how to bound from above the Bang degree $\N$ by the usual
+   257| degree? If $ f $ is real analytic, the same question can be asked
+   258| about the upper bound of the Bang degree by the Bernstein degree.
+-----
+   259| Recently, N. Roytvarf \cite{R} and D. Novikov and S. Yakovenko
+   260| \cite{NYa} obtained useful estimates for the Bernstein degree of
+   261| linear combinations, products, (analytic) quotients and
+-----
+   262| derivatives of given functions. It seems to be interesting to get
+   263| results in that spirit for the Bang degree. At last, it looks
+   264| probable, that Bang's degree has a certain invariance under real
+   265| analytic diffeomorphisms of the interval $ [0,1] $.
+   266| 
+-----
+   836| extension to the unit complex disc.
+   837| 
+   838| \medskip Under a somewhat stronger assumption $f\in \DCA$,
+   839| this result was conjectured by Borel (see \cite[p.74]{Carleman})
+   840| and proved by Tacklind \cite{Tacklind} and Bang \cite{Bang}.
+   841| 
+   842| For the proof of Theorem~5.2.1, we set
+   843| $$
+-----
+   895| radius of convergence of the Taylor series which represents $f$
+   896| equals one.
+   897| 
+   898| This construction answers the question raised by P.~Milman
+   899| \footnote{A. Borichev indicated another construction of a
+   900| non-extendable quasianalytic function. He considers the absolutely
+   901| convergent series
+   902| $$

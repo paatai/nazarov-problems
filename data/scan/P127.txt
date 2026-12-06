@@ -1,0 +1,49 @@
+===== data/src/P127/variance-final-June2020.tex (3180 lines, 7 hits)
+-----
+    16| \newtheorem{theorem}{Theorem}
+    17| \newtheorem*{theorem*}{Theorem}
+    18| \newtheorem{lemma}{Lemma}
+    19| \newtheorem{question}{Question}
+    20| \newtheorem{proposition}{Proposition}
+    21| \newtheorem{corollary}{Corollary}
+    22| \newtheorem{conjecture}{Conjecture}
+    23| \newtheorem{definition}{Definition}
+-----
+    24| \newtheorem{problem}{Problem}
+    25| \newtheorem{note}{Note}
+    26| \newtheorem{sublemma}{Sub-Lemma}
+-----
+   342| the origin and of radius $L$, while, as usual, $\bS^2$ denotes the unit sphere in $\bR^3$.
+   343| By $d_L$ we denote the spherical distance on $\bS^2(L)$.
+   344| By $D(x, \rho)\subset \bS^2(L)$ we denote
+   345| the open spherical disk of radius $\rho$ centered at $x$.
+   346| \item $\overline{G}$ is the closure of the set $G$.
+   347| \item We use the abbreviations {\em a.s.} for ``almost surely'',
+   348| {\em w.o.p.} for ``with overwhelming probability'', which means
+   349| that the property in question holds outside an event of
+-----
+   350| probability $O(L^{-C})$ with {\em every} $C>0$,
+   351| and {\em w.h.p.} for ``with high probability'', which means the property in question holds
+   352| outside an event of probability $O(L^{-c})$ with {\em some} $c>0$.
+   353| \item $C$ and $c$ (with or without indices)
+-----
+   354| are positive constants that might only depend on the parameters
+   355| in the definition of the regular Gaussian ensemble $f_L$
+-----
+  1808| $\tfrac12 \le |a'|^2 + |b'|^2 \le 1$, we notice that
+  1809| $|a_1|+|a_2|+|b_1|+|b_2| \ge \tfrac12 $ as well.
+  1810| These remarks reduce the lower bound for $\la$ we are after
+  1811| to a question in harmonic analysis.
+  1812| 
+  1813| Given $\delta>0$, consider the exponential sum\footnote{
+  1814| Recall that the exponential sum is the expression
+  1815| \[
+-----
+  2491| vertex with itself.
+  2492| The vertices of the graph are the joints (see
+  2493| Section~\ref{subsect:saddle-points}), the edges are curves on $\bS^2$ connecting the vertices,
+  2494| and the faces are the connected components of the open set $\bS^2\setminus (V\cup E)$.
+  2495| 
+  2496| Each vertex $v\in V$ can be replaced by one of two possible ``avoided crossings'' at $v$:
+  2497| \begin{figure}[h]
+  2498| \includegraphics[width=0.4\textwidth]{zfigureI.pdf}
