@@ -73,3 +73,6 @@ Kružkov (with English translation), Miao–Wu, Oleinik (with English translatio
 - 2026-12-06 14:07 PT: paper audit 1: PASS WITH MINOR REVISIONS (mathematics correct, incl. the corrected Oleinik proof and the sharper bound; no
   prior answer found). Required wording: credit [AA, Prop. 3.1] for the Oleinik bound; KNS numbering = arXiv v1; abstract's 'no energy estimate';
   hedge the numerics and fix Table 1's time set; r < 3/2 − 2α in §9.2(3); soften 'false for c ≠ 0'. To be applied with audit 2's list.
+- 2026-12-06 14:21 PT: paper audit 2: PASS WITH MINOR REVISIONS (Theorem A, the corrected Oleinik proof, the sharper bound and K_r confirmed with an
+  independent ν = 0 solver; required: abstract 'no energy estimate in H^r'; KNS numbering = arXiv; §9.2(3) r < 3/2 − 2α citing KNS §6).
+  Writer resumed with both lists.
