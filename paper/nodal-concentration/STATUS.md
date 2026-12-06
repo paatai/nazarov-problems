@@ -102,3 +102,5 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
 - 2026-12-06 15:24 PT: revisions applied (`REVISIONS.md`): all required items of both audits (audit 1 R1–R6, audit 2 R1–R2) and all
   optional suggestions (audit 1 O1–O6, audit 2 items 1–5; O6 and item 4 were checks that needed no change). Wording, notation and
   citations only. Rebuilt: 19 pp., clean log. Awaiting confirmation by both auditors.
+- 2026-12-06 15:28 PT: revisions applied (REVISIONS.md; 19 pp.). Confirmations requested from audit 1 (bc-e54fab52…) and audit 2 (bc-66c4f592…),
+  including the writer's optional additions (p_* ≥ 0; log^{3+6/m} remark).
