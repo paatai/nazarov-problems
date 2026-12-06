@@ -1,0 +1,36 @@
+r=1 N=200: #freq=3 min gap=200 (N/2=100.0) max freq=401 grid K=16384
+   p=0.5 delta=2.0:  arc@pi finite=0.3336 limit=0.3337 | arc@0 finite=0.2994 limit=0.2998 | uniform=0.3183
+   p=0.5 delta=1.0:  arc@pi finite=0.1675 limit=0.1675 | arc@0 finite=0.1471 limit=0.1473 | uniform=0.1592
+   p=1.0 delta=2.0:  arc@pi finite=0.3364 limit=0.3366 | arc@0 finite=0.2966 limit=0.2974 | uniform=0.3183
+   p=1.0 delta=1.0:  arc@pi finite=0.1691 limit=0.1692 | arc@0 finite=0.1458 limit=0.1463 | uniform=0.1592
+   p=1.5 delta=2.0:  arc@pi finite=0.3302 limit=0.3305 | arc@0 finite=0.3038 limit=0.3049 | uniform=0.3183
+   p=1.5 delta=1.0:  arc@pi finite=0.1658 limit=0.1659 | arc@0 finite=0.1504 limit=0.1512 | uniform=0.1592
+   p=3.0 delta=2.0:  arc@pi finite=0.2837 limit=0.2844 | arc@0 finite=0.3508 limit=0.3530 | uniform=0.3183
+   p=3.0 delta=1.0:  arc@pi finite=0.1395 limit=0.1399 | arc@0 finite=0.1776 limit=0.1790 | uniform=0.1592
+r=2 N=60: #freq=9 min gap=60 (N/2=30.0) max freq=7322 grid K=262144
+   p=0.5 delta=2.0:  arc@pi finite=0.3490 limit=0.3490 | arc@0 finite=0.2812 limit=0.2818 | uniform=0.3183
+   p=0.5 delta=1.0:  arc@pi finite=0.1762 limit=0.1760 | arc@0 finite=0.1339 limit=0.1361 | uniform=0.1592
+   p=1.0 delta=2.0:  arc@pi finite=0.3550 limit=0.3550 | arc@0 finite=0.2759 limit=0.2772 | uniform=0.3183
+   p=1.0 delta=1.0:  arc@pi finite=0.1799 limit=0.1795 | arc@0 finite=0.1302 limit=0.1342 | uniform=0.1592
+   p=1.5 delta=2.0:  arc@pi finite=0.3430 limit=0.3428 | arc@0 finite=0.2898 limit=0.2918 | uniform=0.3183
+   p=1.5 delta=1.0:  arc@pi finite=0.1733 limit=0.1728 | arc@0 finite=0.1377 limit=0.1434 | uniform=0.1592
+   p=3.0 delta=2.0:  arc@pi finite=0.2530 limit=0.2521 | arc@0 finite=0.3843 limit=0.3883 | uniform=0.3183
+   p=3.0 delta=1.0:  arc@pi finite=0.1225 limit=0.1220 | arc@0 finite=0.1887 limit=0.1998 | uniform=0.1592
+r=3 N=30: #freq=27 min gap=30 (N/2=15.0) max freq=55863 grid K=2097152
+   p=0.5 delta=2.0:  arc@pi finite=0.3644 limit=0.3644 | arc@0 finite=0.2613 limit=0.2645 | uniform=0.3183
+   p=0.5 delta=1.0:  arc@pi finite=0.1863 limit=0.1845 | arc@0 finite=0.1259 limit=0.1255 | uniform=0.1592
+   p=1.0 delta=2.0:  arc@pi finite=0.3733 limit=0.3734 | arc@0 finite=0.2515 limit=0.2577 | uniform=0.3183
+   p=1.0 delta=1.0:  arc@pi finite=0.1934 limit=0.1898 | arc@0 finite=0.1239 limit=0.1227 | uniform=0.1592
+   p=1.5 delta=2.0:  arc@pi finite=0.3548 limit=0.3552 | arc@0 finite=0.2696 limit=0.2789 | uniform=0.3183
+   p=1.5 delta=1.0:  arc@pi finite=0.1849 limit=0.1798 | arc@0 finite=0.1380 limit=0.1359 | uniform=0.1592
+   p=3.0 delta=2.0:  arc@pi finite=0.2202 limit=0.2217 | arc@0 finite=0.4042 limit=0.4239 | uniform=0.3183
+   p=3.0 delta=1.0:  arc@pi finite=0.1113 limit=0.1055 | arc@0 finite=0.2268 limit=0.2212 | uniform=0.1592
+r=4 N=14: #freq=81 min gap=14 (N/2=7.0) max freq=82744 grid K=2097152
+   p=0.5 delta=2.0:  arc@pi finite=0.3824 limit=0.3796 | arc@0 finite=0.2535 limit=0.2478 | uniform=0.3183
+   p=0.5 delta=1.0:  arc@pi finite=0.1900 limit=0.1930 | arc@0 finite=0.1223 limit=0.1154 | uniform=0.1592
+   p=1.0 delta=2.0:  arc@pi finite=0.3977 limit=0.3917 | arc@0 finite=0.2492 limit=0.2391 | uniform=0.3183
+   p=1.0 delta=1.0:  arc@pi finite=0.1939 limit=0.2003 | arc@0 finite=0.1245 limit=0.1119 | uniform=0.1592
+   p=1.5 delta=2.0:  arc@pi finite=0.3764 limit=0.3675 | arc@0 finite=0.2809 limit=0.2664 | uniform=0.3183
+   p=1.5 delta=1.0:  arc@pi finite=0.1778 limit=0.1868 | arc@0 finite=0.1482 limit=0.1287 | uniform=0.1592
+   p=3.0 delta=2.0:  arc@pi finite=0.2063 limit=0.1936 | arc@0 finite=0.4889 limit=0.4594 | uniform=0.3183
+   p=3.0 delta=1.0:  arc@pi finite=0.0815 limit=0.0906 | arc@0 finite=0.2955 limit=0.2429 | uniform=0.1592

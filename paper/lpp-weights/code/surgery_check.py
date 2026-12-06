@@ -1,4 +1,4 @@
-"""Exact check of the locality claim for the surgery of Lemma 4.1 (Claim 4.3 of the paper), d = 2.
+"""Exact check of the locality claim for the surgery of Lemma 4.2 (Claim 4.3 of the paper), d = 2.
 Numerical evidence only; the claim is proved in the paper.
 
 Instance: a random integer environment w on the box [0, x], x = (X, Y); a uniformly random maximal path pi; parameters
