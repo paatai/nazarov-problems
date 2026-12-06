@@ -10,3 +10,11 @@ m=4 N=[1, 8] P=128 k=2 |E|=0.5625
    p=1.5: inside 1.615+-0.002, outside 93.872+-0.231 (far-field model |E|^(p-1)K_3p = 93.000); total 95.486; p/(p-1) = 3.000; 1D Swiss ratio 4.771; product E1^3 ratio 108.584
    p=2.0: inside 1.575+-0.003, outside 15.264+-0.907 (far-field model |E|^(p-1)K_3p = 14.625); total 16.839; p/(p-1) = 2.000; 1D Swiss ratio 2.795; product E1^3 ratio 21.826
    p=3.0: inside 1.510+-0.003, outside 2.706+-0.404 (far-field model |E|^(p-1)K_3p = 2.215); total 4.215; p/(p-1) = 1.500; 1D Swiss ratio 1.835; product E1^3 ratio 6.179
+m=2 N=[1, 4, 4] P=128 k=3 |E|=0.1250
+   p=1.5: inside 3.219+-0.044, outside 45.405+-0.414 (far-field model |E|^(p-1)K_3p = 43.841); total 48.624; p/(p-1) = 3.000; 1D Swiss ratio 4.402; product E1^3 ratio 85.329
+   p=2.0: inside 2.749+-0.043, outside 3.812+-0.328 (far-field model |E|^(p-1)K_3p = 3.250); total 6.561; p/(p-1) = 2.000; 1D Swiss ratio 2.603; product E1^3 ratio 17.641
+   p=3.0: inside 2.242+-0.040, outside 0.236+-0.059 (far-field model |E|^(p-1)K_3p = 0.109); total 2.478; p/(p-1) = 1.500; 1D Swiss ratio 1.810; product E1^3 ratio 5.932
+
+real	4m16.919s
+user	20m54.660s
+sys	0m0.407s

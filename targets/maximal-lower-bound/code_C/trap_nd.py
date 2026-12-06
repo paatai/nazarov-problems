@@ -94,7 +94,7 @@ def T_est(E, u, n, Lmax, nrand=3000, nref=6):
 
 
 def eta(m, n):
-    return (1 + 2 / m) * max(1 + 1 / m + (n - 1) / (m + 2), (1 + 1 / (2 * m)) ** (2 + math.log2(m * n))) - 1
+    return (1 + 2 / m) * (1 + 1 / (2 * m)) ** (2 + math.log2(m * n)) - 1
 
 
 if __name__ == '__main__':

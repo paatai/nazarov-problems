@@ -104,7 +104,24 @@ $L(\alpha,\delta)=\lim_{r\to\infty}r^{-\phi(\alpha)}\log\P\{|n(r)-r^2|>\delta r^
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (range $\frac12<\alpha<1$).
+
+\begin{quote}
+\textbf{Theorem.} Let $n(R)$ be the number of zeros of the Gaussian entire function in $\{|z|<R\}$. Then $\operatorname{Var}n(R)=c_1R+O(1)$ with
+$c_1=\zeta(3/2)/(4\sqrt\pi)$, and for every scale $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$,
+\[
+\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2>zt_R\}=\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2<-zt_R\}=-\frac{z^2}{2c_1}.
+\]
+In particular, for $\frac12<\alpha<1$ and $\delta>0$,
+$\lim_{R\to\infty}R^{1-2\alpha}\log\mathbb P\{|n(R)-R^2|>\delta R^\alpha\}=-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\delta^2$:
+the exact constant in the Jancovici--Lebowitz--Manificat law on this range.
+\end{quote}
+Method: reduction of $n(R)$ to increments of the argument along arcs of the circle, a decoupling lemma (blocks of polylogarithmic length
+separated by short gaps, extending Nazarov--Sodin--Volberg's Lemma 12 via their almost-independence lemmas), and the G\"artner--Ellis
+theorem. The variance constant is classical (Forrester--Honner; Shiffman--Zelditch; Kiro--Nishry). Open: $\alpha=1$ and $1<\alpha\le\frac43$.
+
+Audit record: \texttt{targets/jlm-constants/AUDIT.md}. Paper: P.~Ivanisvili, \emph{Gaussian moderate deviations for the number of zeros
+of the Gaussian entire function} (\texttt{paper/jlm-constants/main.pdf}; passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},

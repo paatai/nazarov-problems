@@ -230,3 +230,85 @@ I copied the paper directory to `/tmp` with `cp -r`, removed the auxiliary files
 - The text extracted from the rebuilt PDF with `pdftotext` is identical to that of the shipped `main.pdf`.
 
 **Result:** pass.
+
+---
+
+## Re-review of revised version
+
+**Files reviewed:** the revised `main.tex` (658 lines), `main.pdf` and the author's `REVISIONS.md`. I compared the revised source word by word with the version audited above.
+
+**Independence:** as before, I did not read `AUDIT_paper_1.md` or anything under `/workspace/targets/`, and I ran no git write command.
+
+### Final verdict: **PASS**
+
+All five of my required changes have been made correctly. Neither the changes made for the other report nor the optional ones introduce an error, and the paper compiles cleanly.
+
+**Numbering note.** A few item numbers in §2 of my original report were off:
+
+| my original report said | the paper's number |
+|---|---|
+| Theorem 2.4 | Theorem 2.3 |
+| Proposition 2.3 | Proposition 2.4 |
+| Theorems 2.5 and 2.6 | Theorems 2.11 and 2.12 |
+
+The line numbers I gave were correct, and the author found every item. The numbers below follow the compiled PDF.
+
+### My five required changes
+
+| item | change made | check |
+|---|---|---|
+| 1. Remark 2.9(b) | Now reads "contains **at least** $\lvert j-k\rvert_*-1$ of the arcs". | Correct. |
+| 2. Attribution of $M\simeq\min(\lvert\lambda\rvert^4,1)$ | Removed from Theorem 2.3. A direct proof that $M$ is bounded now follows the theorem, and the two-sided bound is attributed to the remark after [NS11, Thm. 1.1]. | Correct; details below. |
+| 3. Ghosh–Nishry in §6.4 | The lower bound for $a\in(1,2)$ is now something GN "assert, without proof", and (6.2) is introduced by "If this assertion is granted". The parameter $b$ is renamed $\tau$, both in §6.4 and in the point-probability sentence of §1.3. | Correct; no stray $b$ remains. |
+| 4. Dembo–Zeitouni index set | A new paragraph after Theorem 2.12; details below. The inaccurate sentence "stated with speed $1/\varepsilon$" after Theorem 2.11 is removed. | Correct. |
+| 5. Shiffman–Zelditch setting | The constant $\zeta(3/2)/(8\pi^{3/2})$ "also appears in [SZ, Thm. 1.1], in the setting of random holomorphic sections of powers of a positive line bundle over a compact Kähler manifold (for instance, random $SU(2)$ polynomials)". For the GEF, $c_1$ is attributed to [KN, Thm. 1.4] and [BS, Thm. 1]. | Correct. It matches the SZ abstract, Thm. 1.1 ($\nu_{11}$) and Cor. 1.2 ($SU(m+1)$ polynomials). |
+
+**Item 2 in detail.** The new argument is correct.
+
+- The function $s\mapsto s^{-3}e^{-x/s}$ has a single critical point, at $s=x/3$, where its value is $27e^{-3}x^{-3}$.
+- For a nonnegative unimodal $g$, comparing the sum with the integral separately on the increasing and on the decreasing part gives $-\max g\le\sum_{a\ge1}g(a)-\int_0^\infty g\le2\max g$. This gives the stated error bound $54e^{-3}x^{-3}$.
+- The substitution $u=x/s$ gives $\int_0^\infty s^{-3}e^{-x/s}\,ds=x^{-2}$. Hence $M(\lambda)=\pi^{-1}+O(\lvert\lambda\rvert^{-2})$. Since $M$ is also continuous, it is bounded.
+- **Numerical check.** I used direct summation plus the exact tail integral, for $x\in[0.01,10^4]$. The error $\lvert\sum_a a^{-3}e^{-x/a}-x^{-2}\rvert$ never exceeds $0.185$ times the stated bound, and $M(\lambda)\to0.3183098862=1/\pi$.
+
+**Item 4 in detail.** I could not open the book itself. As far as I could check without it, the paper's description of [DZ] is accurate:
+
+- **Theorem 2.3.6** is stated for a sequence $\mu_n$ with normalisation $1/n$; Assumption 2.3.2 reads $\Lambda(\lambda)=\lim n^{-1}\Lambda_n(n\lambda)$.
+  - Remarks (a)–(d) follow the theorem. Remark (d), the exponential example, is on p. 45 of the 2nd edition, as cited by Jacquier et al. (arXiv:1411.7256).
+  - Remark (a) extends the results of the section to other normalisations and to continuous-parameter families. Dembo himself uses it this way. Bryc–Dembo (J. Theoret. Probab., 1997) invoke "[DZ, Theorem 2.3.6 and Remark (a)] used with the normalization $a_n=m_n^2/n\to0$". The same paper applies Theorem 2.3.6 to a continuous-time family with $T\to\infty$.
+  - I have not checked the wording of Remark (a) verbatim.
+- **Theorem 4.2.13**, together with Definition 4.2.10, is formulated for families $\{\mu_\varepsilon\}$ with $\varepsilon\to0$ and speed $1/\varepsilon$. This matches the definition of the LDP in DZ §1.2.
+
+The mathematics of the new paragraph is also correct:
+
+- **Verbatim carry-over.** The proofs use only limits superior and inferior along the index. So they hold for $R\to\infty$ with any speed $a_R\to\infty$, monotone or not.
+- **The sequence route.** Every $\limsup$ or $\liminf$ as $R\to\infty$ is attained along some sequence $R_k\to\infty$. Along such a sequence the hypotheses of both theorems hold: the cumulant-generating-function limit of Step 2 and the super-exponential estimates of Step 3 hold as $R\to\infty$, hence along $R_k$.
+- **The sentence kept after Theorem 2.11** ("lower semicontinuous and essentially smooth, as required in [DZ, Thm. 2.3.6]") is correct, and $0\in\operatorname{int}D_\Psi=\mathbb R$.
+
+### Other revisions: no new error
+
+These are the changes made for the other report, plus the optional ones.
+
+- **NSV section numbers.** The printed numbers are §2.4 ("Operators $T_w$ and shift invariance") and §2.7 ("Upper bounds for the increment of the argument", where good curves are defined). In `JLM_15.tex`, §2 has seven numbered subsections, in this order:
+  1. combinatorial lemma;
+  2. probabilistic preliminaries;
+  3. mean number of zeroes;
+  4. operators $T_w$;
+  5. almost independence;
+  6. bounds for the GEF;
+  7. upper bounds for the increment.
+
+  Correct.
+- **Remark 3.2.** For the long arcs, the last term of Lemma 3.1(b) needs only $t_R(\log R)^5/R\to0$; in Step 1 its exponent is $\ge\frac{3b\eta}8R/(t_R(\log R)^5)$. The binding constraint $t_R(\log R)^{15}/R\to0$ comes from the cubic term in Step 2. Correct.
+- **§6.2.** "For every fixed $\eta>0$, the total decoupling error exceeds $\eta t_R$ only on events of probability $e^{-\omega(a_R)}$" is exactly (5.1). Correct.
+- **§6.4, Ghosh–Nishry Theorem 5.2.** The new wording says GN state the theorem and "indicate that it can be obtained by combining their results on the hole event with the approach of [Kri], but do not give the details". This matches GN (arXiv:1810.03268), §5: "Using the results of [32], together with the approach of [40] it is possible to establish … As an example we mention Theorem 5.2". There, [32] is Ghosh–Nishry on the hole event and [40] is Krishnapur, and no proof follows. The added identifier arXiv:1810.03268 is correct.
+- **Endpoint $\alpha=\frac12$.** The new sentence gives the limit $\log\mathbb P\{\lvert\xi\rvert>\delta/\sqrt{c_1}\}$. This follows from the CLT and $\operatorname{Var}n(R)\sim c_1R$. Correct.
+- **Renamed error term.** $\rho_R$ is now $\varepsilon_R$ in Step 2. No occurrence of $\rho_R$ remains, and $\varepsilon_R$ clashes with nothing.
+- **Partition proof.** (P3) is now proved first: $\frac{2\pi R}{L_0}\ge N\ge\frac{2\pi R}{L_0+\ell}-1\ge\frac{\pi R}{L_0}-1\ge\frac R{L_0}$, hence $N\ge L_0+\ell$. (P1) then follows from $(L_0+\ell)(1+1/N)\le L_0+\ell+1$. Correct.
+- **Everything else.** Theorem 1.1, Corollary 1.2 and all proofs are unchanged, apart from the items above.
+
+### Compilation and writing rules
+
+- **Compilation.** I compiled a fresh copy in `/tmp` with `latexmk -pdf`. It exited with code 0 and produced 16 pages, with no warnings, no overfull or underfull boxes, and no undefined references or citations. The text of the rebuilt PDF is identical to that of the shipped `main.pdf`.
+- **Writing rules.** The author is "Paata Ivanisvili" only, both in the source and in the PDF metadata, where Creator and Producer are empty. The only company names are in the final acknowledgment line, "This work was done with Grok Bot and Cursor agents." "American Mathematical Society" is still in [HKPV]; it is a learned society.
+
+**Optional, no action required.** The new §6.4 sentence refers to Ghosh–Nishry's separate paper on the hole event without citing it. A citation could be added: "Gaussian complex zeros on the hole event: the emergence of a forbidden region", arXiv:1609.00084.

@@ -173,3 +173,62 @@ Yes.
 - NSV locators were checked against arXiv:0707.3863, the version the paper declares, and GN locators against arXiv:1810.03268; the typeset CMP and Constr. Approx. versions were not compared.
 - The DZ book was not available, so the statements of Theorems 2.3.6 and 4.2.13 were checked against standard knowledge only (item 7).
 - The FH and SZ originals were checked through their arXiv abstracts and through NS11 and the ICM survey, not read in full.
+
+---
+
+## Re-review of revised version
+
+### FINAL VERDICT: PASS
+
+All five of my required revisions are correctly made, and the Dembo–Zeitouni sentence is accurate: I checked it against the book itself. None of the other changes introduces an error. The revised paper compiles cleanly to 16 pages, and its theorem and equation numbering is unchanged. One optional citation is suggested below.
+
+Scope: I read the revised `main.tex` (658 lines) against `REVISIONS.md`, diffed it against my pre-revision copy (`/tmp/paper_audit1/main.tex`), and re-read every changed passage in full. Line numbers below refer to the revised file. `AUDIT_paper_2.md` was not read.
+
+### R1. My five required revisions
+1. **NSV section numbers: fixed.** The citations are now `\cite[\S2.4]{NSV}` in (G1), (A1) and (A2) (lines 145, 174, 175), and `\cite[\S2.7]{NSV}` in Definition 2.1 (line 151). No `\S2.2` or `\S2.6` remains.
+2. **Remark 3.2 (line 407): fixed.** It now reads: "the last term in (b) only requires t_R(log R)^5/R → 0, which is weaker than (1.4); the binding constraint on t_R is the cubic term in Step 2 of Section 5". This is correct and consistent with §6.1.
+3. **§6.2 (line 566): fixed.** It now reads: "for every fixed η > 0, the total decoupling error exceeds ηt_R only on events of probability e^{−ω(a_R)}". This is exactly what §5 Step 1 and Lemma 4.2 give.
+4. **Shiffman–Zelditch (line 73): fixed and accurate.** This time I read SZ Theorem 1.1 in the full text (arXiv:math/0608743v3). It treats a positive Hermitian line bundle L over a compact m-dimensional Kähler manifold and sections in H^0(M, L^N), and states "In particular, ν_11 = ζ(3/2)/(8π^{3/2})". The polynomial case is their Corollary 1.2, which is SU(2) for m = 1. The new sentence describes this setting correctly. Display (1.2) now ends with a period.
+5. **Ghosh–Nishry (lines 576–584, 608): fixed and accurate.** I re-fetched arXiv:1810.03268.
+   - The paper now says GN "state" Theorem 5.2, which "can be obtained by combining their results on the hole event with the approach of [Kri], but [they] do not give the details". This matches the survey (p. 17): "Using the results of [32], together with the approach of [40] it is possible to establish …". There, [32] is Ghosh–Nishry, *Gaussian complex zeros on the hole event* (arXiv:1609.00084), and [40] is Krishnapur (J. Stat. Phys. 2006), i.e. the paper's `[Kri]`. The survey contains no proof.
+   - The formula exp(−(2|τ|³/3)R^{3a−2}(1+o(1))) for 4/3 < a < 2 is GN's, with their b renamed τ.
+   - The lower bound for a ∈ (1,2) is now presented as an assertion without proof, followed by "If this assertion is granted, it gives …". That is its correct status.
+   - The GN bibliography entry now ends with "arXiv:1810.03268".
+
+### R2. Dembo–Zeitouni indexing (line 333; line 327)
+I checked this against the book itself: *Large Deviations Techniques and Applications*, 2nd ed. (1998), corrected printing (2010), §2.3 and §4.2.2.
+- **Assumption 2.3.2 and Theorem 2.3.6** are formulated for a sequence {μ_n} with speed n: Λ(λ) = lim_{n→∞} (1/n) Λ_n(nλ), with bounds on limsup and liminf of (1/n) log μ_n.
+- **Remark (a) after Theorem 2.3.6** reads: "All results developed in this section are valid, as in the statement (1.2.14) of the LDP, when 1/n is replaced by a sequence of constants a_n → 0, or even when a continuous parameter family {μ_ε} is considered, with Assumption 2.3.2 properly modified."
+- **Definition 4.2.10 and Theorem 4.2.13** (exponential equivalence) are formulated for families {μ_ε}, ε → 0, with speed 1/ε, via limsup_{ε→0} ε log P_ε(Γ_δ) = −∞.
+- **Secondary sources** use the same numbering: Gerhold (arXiv:2009.01644) quotes Assumption 2.3.2 in sequence form, and Giuliano–Macci (Theory Probab. Math. Statist., 2014) cite the remarks after Theorem 2.3.6.
+
+So the paper's sentence is accurate on all counts:
+- "Theorem 2.3.6 is formulated for sequences with speed n (the remarks following it extend it to continuous-parameter families)" is correct.
+- "Theorem 4.2.13 for families indexed by ε → 0 with speed 1/ε" is correct.
+- The alternative route, applying the theorems along an arbitrary sequence R_k → ∞, is covered by Remark (a) with constants a_n → 0. It suffices because each limsup and liminf as R → ∞ is attained along some sequence.
+- Line 327 says that a finite, differentiable Ψ is lower semicontinuous and essentially smooth. This is correct: with domain ℝ, steepness holds vacuously.
+
+This also settles my optional item 7. The corresponding "Limitations" bullet above no longer applies.
+
+### R3. Other changes: no new errors
+- **Theorem 2.3 and the boundedness of M (lines 184–192).** The clause M ≃ min(|λ|⁴, 1) is no longer in the statement; it is now a parenthetical remark, attributed to NS11 (after their Thm 1.1).
+  - The new boundedness proof is correct. The function s ↦ s^{−3}e^{−x/s} peaks at s = x/3 with value 27e^{−3}x^{−3}, so the sum and the integral differ by at most 2·max = 54e^{−3}x^{−3}. The integral ∫_0^∞ s^{−3}e^{−x/s} ds equals x^{−2}. Hence M(λ) = π^{−1} + O(|λ|^{−2}).
+  - Numerical check (explicit sum plus Hurwitz-zeta tail): |Σ_a a^{−3}e^{−x/a} − x^{−2}| is at most 0.185 times the stated bound for x ∈ [0.5, 3000], and M(λ) → 1/π.
+  - Only sup M is used later (proof of Proposition 2.4, line 206), so dropping the ≃ clause leaves no gap.
+- **Remark 2.9(b) (line 287).** "at least |j−k|_* − 1 of the arcs" is correct.
+- **Endpoint α = ½ (line 117).** The new sentence is correct. Since φ(½) = 0, the normalisation is trivial, and by the CLT, Var n(R) ~ c_1R and Slutsky, P{|n(R) − R²| > δ√R} → P{|ξ| > δ/√c_1}. The point probabilities now use τ.
+- **§5 Step 2 (line 530).** The error term ρ_R has been renamed ε_R, and no ρ_R remains. ε_R is local and subscripted, so it does not clash with the other uses of ε.
+- **(P1)–(P3) (line 423).** (P3) is now proved first, and N ≥ L_0 + ℓ is derived from it before (P1) uses it. The original proof of (P1) said "as soon as N ≥ L_0 + ℓ" but never derived that condition. I rechecked each inequality: 2πR/L_0 ≥ N ≥ 2πR/(L_0+ℓ) − 1 ≥ πR/L_0 − 1 ≥ R/L_0; L ≥ L_0; 2πR/N < L_0 + ℓ + 1; ℓ ≤ 3Aρ.
+- **Unchanged parts.** No theorem statement, hypothesis or constant changed: the abstract, Theorem 1.1, Corollary 1.2 and (1.4) are identical to the previous version.
+
+### R4. Optional suggestion (does not affect correctness)
+- **Line 117.** The endpoint sentence invokes "the central limit theorem" for n(R) without a citation. NS11's normality theorem needs h ∈ C_0^α with α > 0, which excludes the indicator of the disk. The CLT for n(R) is in [NS12], which is already in the bibliography; its arXiv abstract (1005.4113) says it proves "asymptotic normality of fluctuations of … the number of zeroes in measurable domains of large area". I suggest writing "by the central limit theorem \cite{NS12}".
+
+### R5. Compilation of the revised version
+- **Procedure.** `cp -r /workspace/paper/jlm-constants /tmp/paper_audit1_rev`; the `AUDIT_paper_*.md` files and `main.pdf` were removed from the copy unread. Then `latexmk -pdf -interaction=nonstopmode main.tex`.
+- **Result.** Exit 0 after three pdflatex passes; 16 pages. No LaTeX or package warnings, no undefined references or citations, no overfull or underfull boxes.
+- **Numbering.** All 39 `\label` numbers are identical to those of the pre-revision version.
+- **Comparison.** `pdftotext` of the fresh PDF is identical to that of the committed `main.pdf`.
+- **Metadata.** Author "Paata Ivanisvili", Title correct, Creator and Producer empty.
+- **Company names.** The grep hits only the acknowledgment (line 587), which reads exactly "This work was done with Grok Bot and Cursor agents."
+- **Directory.** The paper directory contains no build leftovers.

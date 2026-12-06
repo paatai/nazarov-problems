@@ -1,0 +1,640 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov},
+  pdfauthor={Paata Ivanisvili},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Zp}{\mathbb{Z}_{\ge 0}}
+\newcommand{\Zm}{\mathbb{Z}_{<0}}
+\newcommand{\As}{A_\star}
+\newcommand{\AIII}{A_{\mathrm{III}}}
+\newcommand{\Pa}{\mathrm{P}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\cT}{\mathcal{T}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title[Parseval's identity for functions with disjoint spectra]{Parseval's identity for functions with disjoint spectra fails:\\ an answer to a question of F.~Nazarov}
+
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 42A16; Secondary 30H10, 42A65, 46B15}
+\keywords{Parseval identity, disjoint spectra, Hardy spaces, Smirnov class, hereditary completeness, weighted exponential systems}
+
+\begin{abstract}
+F.~Nazarov asked whether $\int_{\T} f\bar g\,dm=0$ whenever $f$ and $g$ are integrable functions on the circle with disjoint spectra such that $|f||g|$ is integrable. We show that the answer is negative: there are $f,g\in\bigcap_{p<2}L^p(\T)$ with complementary spectra such that $f\bar g=1+\sgn(\cos t)$, so that $\int f\bar g\,dm=1$. There are also real even counterexamples and counterexamples with $f\bar g\equiv1$. On the Lebesgue scale the answer is complete: for $f\in L^p$ and $g\in L^q$ the identity $\int f\bar g\,dm=0$ is forced if $1/p+1/q\le1$, while for $1/p+1/q>1$ it fails, with $f\bar g\equiv 1$. The identity also fails on the real line, even for spectra at positive distance. We show that Nazarov's question is equivalent to the hereditary completeness of the exponentials $\{e^{int}\}_{n\in\Z}$ in every space $L^2(w)$ with $w,1/w\in L^1(\T)$, and we give explicit weights for which this system is complete and minimal, with complete biorthogonal system, but not hereditarily complete. Finally, we study the sets $A\subset\Z$ for which the identity holds whenever $\spec f\subset A$ and $\spec g\subset\Z\setminus A$. It holds when $A$ is eventually periodic with nested end patterns, for instance when $A$ is a finite union of intervals; nestedness cannot be dropped for period two; and the first undecided case has period three.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\T=\R/2\pi\Z$ with the normalized Lebesgue measure $dm(t)=dt/2\pi$, let $e_n(t)=e^{int}$, and write $L^p=L^p(\T,m)$. For $h\in L^1$ let $\hat h(n)=\int_\T h\,\overline{e_n}\,dm$, and let $\spec h=\{n\in\Z:\hat h(n)\neq0\}$ be its spectrum. On his page of unsolved problems \cite{Naz}, F.~Nazarov asked the following question (Problem~11, ``Product of two integrable functions with disjoint spectra''):
+\begin{quote}
+Let $f$ and $g$ be two integrable functions on the unit circumference such that $|f||g|$ is integrable and the spectra of $f$ and $g$ are disjoint. Is it true that the integral of $f$ times $g$-bar over the unit circumference with respect to the Lebesgue measure must be $0$?
+\end{quote}
+In other words, do the conditions
+\begin{equation}\label{eq:Q}
+f,g\in L^1,\qquad f\bar g\in L^1,\qquad \spec f\cap\spec g=\emptyset
+\end{equation}
+imply $\int_\T f\bar g\,dm=0$? Formally, $\int f\bar g\,dm=\sum_n\hat f(n)\overline{\hat g(n)}=0$, and this computation can be justified in several situations: when $f\in L^p$ and $g\in L^{p'}$ (Theorem~\ref{thm:scale}); when the spectra are separated by a single cut, say $\spec f\subset[0,\infty)$ and $\spec g\subset(-\infty,-1]$, for then $f\bar g$ is the boundary function of a function in the Hardy space $H^{1/2}$ that vanishes at the origin, and Smirnov's theorem applies; and when $\spec f$ and $\spec g$ lie in disjoint unions of residue classes modulo some $N$ (Corollary~\ref{cor:nested}). Our first result shows that in general the answer is negative.
+
+\begin{mainthm}\label{thm:A}
+Let $\Phi(t)=(1+e^{2it})^{-1/2}$, with the principal branch, so that
+\[
+\Phi(t)\sim\sum_{k\ge0}\binom{-1/2}{k}e^{2ikt},
+\]
+and put
+\[
+f=\Phi+e^{-it}\,\overline{\Phi},\qquad g=e^{it}\,\Phi+e^{-2it}\,\overline{\Phi}.
+\]
+Then $f,g\in L^p$ for every $p<2$,
+\[
+\spec f=\{0,2,4,\dots\}\cup\{-1,-3,-5,\dots\},\qquad \spec g=\Z\setminus\spec f,
+\]
+and $f\bar g=1+\sgn(\cos t)$ almost everywhere. In particular $|f||g|\le2$ and $\int_\T f\bar g\,dm=1$.
+\end{mainthm}
+
+The key point is the identity $e^{it}\Phi(t)^2=1/(2\cos t)$. It shows that $e^{-it}\overline{\Phi}=\sgn(\cos t)\,\Phi$, so $f=2\Phi$ on the half-circle $\{\cos t>0\}$ and $f=0$ on the other half. Replacing $f(t)$ and $g(t)$ by $e^{it}f(2t)$ and $e^{it}g(2t)$ gives real-valued even counterexamples, namely two cosine series with spectra $\{n:|n|\equiv1\pmod 4\}$ and $\{n:|n|\equiv3\pmod 4\}$ (Corollary~\ref{cor:real}). There are also counterexamples in which $f\bar g$ is constant (Proposition~\ref{prop:minus1} and Theorem~\ref{thm:G}), and they settle the question on the Lebesgue scale.
+
+\begin{mainthm}\label{thm:B}
+Let $1\le p,q\le\infty$. If $1/p+1/q\le1$, then $\int_\T f\bar g\,dm=0$ for all $f\in L^p$ and $g\in L^q$ with disjoint spectra. If $1/p+1/q>1$, there exist $f\in L^p$ and $g\in L^q$ with disjoint spectra and $f\bar g\equiv1$.
+\end{mainthm}
+
+Multiplying the pair of Theorem~\ref{thm:A} by a Fej\'er kernel transfers it to the real line, with Fourier supports at distance at least $1/2$ (Theorem~\ref{thm:line}).
+
+The question has an equivalent formulation in terms of exponentials in weighted spaces. Call a measurable function $w\ge0$ on $\T$ an \emph{admissible weight} if $w\in L^1$ and $1/w\in L^1$. Then $\{e_n\}_{n\in\Z}$ is complete and minimal in $L^2(w)=L^2(\T,w\,dm)$, and its biorthogonal system $\{e_n/w\}$ is complete as well (Lemma~\ref{lem:exact}). The system $\{e_n\}$ is \emph{hereditarily complete} in $L^2(w)$ if and only if every mixed system $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$, $A\subset\Z$, is complete (Lemma~\ref{lem:mixed}).
+
+\begin{mainthm}\label{thm:C}
+Nazarov's question has a positive answer if and only if $\{e_n\}_{n\in\Z}$ is hereditarily complete in $L^2(w)$ for every admissible weight $w$. For $w(t)=|\cos t|^{\frac12\sgn(\cos t)}$, the mixed system $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ with $A=\{0,2,4,\dots\}\cup\{-1,-3,\dots\}$ is not complete in $L^2(w)$.
+\end{mainthm}
+
+Theorem~\ref{thm:equiv} gives a version of the equivalence for each fixed spectral set. The weights that occur are never Muckenhoupt $A_2$ weights (Remark~\ref{rem:A2}).
+
+It is natural to ask which spectral sets force Parseval's identity. For $A\subset\Z$ let $L^1_A=\{h\in L^1:\spec h\subset A\}$, and say that $\Pa(A)$ holds if
+\[
+\int_\T f\bar g\,dm=0\qquad\text{for all } f\in L^1_A \text{ and } g\in L^1_{\Z\setminus A} \text{ with } f\bar g\in L^1.
+\]
+Nazarov's question asks whether $\Pa(A)$ holds for every $A$ (take $A=\spec f$), and Theorem~\ref{thm:A} shows that $\Pa(\As)$ fails for $\As=\{0,2,4,\dots\}\cup\{-1,-3,\dots\}$. We study $\Pa(A)$ for \emph{eventually periodic} sets: those that, up to a finite set, consist of the nonnegative integers in a set $R_+$ of residue classes modulo $N$ and the negative integers in a set $R_-$ of residue classes (Definition~\ref{def:evper}).
+
+\begin{mainthm}\label{thm:D}
+Let $A\subset\Z$ be eventually $N$-periodic with end patterns $R_+,R_-\subset\Z/N\Z$. If $R_+\subset R_-$ or $R_-\subset R_+$, then $\Pa(A)$ holds; in particular, $\Pa(A)$ holds whenever $A$ is a finite union of intervals of $\Z$. If $N=2$, the converse holds. If $N=3$ and the end patterns are not nested, then $\Pa(A)$ fails, except possibly when $A$ is equivalent, under complementation, translation and finite modification, to
+\[
+\AIII=\{n\ge0:\ 3\mid n\}\cup\{n<0:\ 3\nmid n\}.
+\]
+\end{mainthm}
+
+Theorem~\ref{thm:D} is proved in Section~\ref{sec:periodic}, together with a more general negative result (Theorem~\ref{thm:coset}). Open problems are collected in Section~\ref{sec:open}.
+
+\subsection{Relation to the literature}
+We have not found Nazarov's question, its answer, or the examples above in the literature, and as far as we can tell the results of this note are new. The constructions are short, however, and we cannot rule out that some of them are known in some form.
+
+Through Theorem~\ref{thm:C} the question is connected with hereditary completeness of complete minimal systems, a notion going back to Markus~\cite{Ma}; we refer to \cite[Section~1]{BBB} for its history and for the classical constructions of systems that are complete and minimal, with complete biorthogonal system, but not hereditarily complete. Baranov, Belov and Borichev~\cite{BBB} solved the spectral synthesis problem for exponential systems on an interval: every complete and minimal system $\{e^{i\lambda_nt}\}$ in $L^2(-\pi,\pi)$ is hereditarily complete up to a defect of dimension at most one \cite[Theorem~1.1]{BBB}; a mixed system is complete when the part taken from the biorthogonal system has positive upper density \cite[Theorem~1.2]{BBB}; and a one-dimensional defect does occur \cite[Theorem~1.3]{BBB}. Semenov~\cite{Se} showed that such defects also occur in $L^2(w)$ for weights $w(t)\asymp(\pi-|t|)^\alpha$, $0<\alpha<1$. In these works the weight is $1$ or a Muckenhoupt $A_2$ weight, for which the integer system is a basis~\cite{HMW}, and the failure of hereditary completeness comes from the choice of non-integer frequencies. Theorem~\ref{thm:C} concerns the opposite situation: the frequencies are the integers, the weights are not $A_2$, and the incomplete mixed system splits $\Z$ into two sets of density $1/2$, so that nothing like \cite[Theorem~1.2]{BBB} holds there.
+
+Two sources that are close to Section~\ref{sec:hc} could be consulted only in part. Kazarian~\cite{Kaz} characterizes, in terms of a Muckenhoupt-type condition, when systems of the form $\{M(x)e^{inx}\}$, with finitely many consecutive frequencies removed, are bases for Abel summation in $L^p$; since summation bases are hereditarily complete, this bears on the positive side of Theorem~\ref{thm:C}. We have seen only a review of~\cite{Kaz}. Chapter~4 of Nikolski's book~\cite{Ni}, ``An introduction to weighted Fourier analysis'', treats minimal sequences, bases, and exponential bases in $L^2(\T,\mu)$; we have seen only its table of contents. We cannot exclude that these sources contain observations related to Section~\ref{sec:hc}. Finally, Pai, Rocha and Yu~\cite{PRY} study ``woven'' systems $\{\varphi e_n\}_{n\in J}\cup\{\psi e_n\}_{n\notin J}$; Theorem~\ref{thm:C} shows that the boundedness assumption in one of their sufficient conditions for completeness cannot be weakened to square integrability (Remark~\ref{rem:woven}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+For a set $S\subset\Z$ and integers $a,k$ we write $a+kS=\{a+ks:s\in S\}$, and $\Zp$, $\Zm$ denote the nonnegative and the negative integers. The Fej\'er means $\sigma_nh=\sum_{|k|\le n}(1-\frac{|k|}{n+1})\hat h(k)e_k$ of $h\in L^p$, $1\le p<\infty$, converge to $h$ in $L^p$, and an integrable function whose Fourier coefficients all vanish is zero almost everywhere \cite[Chapter~I]{Ka}. Since $|f\bar g|=|f||g|$, the hypothesis of Nazarov's question is $f\bar g\in L^1$. We identify $\T$ with the unit circle through $t\mapsto e^{it}$ when convenient. For $c\in\R$ and $\zeta\in\C$ with $|\zeta|\le1$, $\zeta\neq-1$, we put $(1+\zeta)^c=\exp(c\Log(1+\zeta))$, where $\Log$ is the principal logarithm; since $\re(1+\zeta)>0$, we have $(1+\zeta)^c(1+\zeta)^{c'}=(1+\zeta)^{c+c'}$ and $\overline{(1+\zeta)^c}=(1+\bar\zeta)^c$, and for integer $c$ this is the usual power.
+
+\subsection{Hardy spaces}
+Let $\D$ be the unit disc and $H^p$, $0<p\le\infty$, the Hardy spaces on $\D$. Every $F\in H^p$ has radial limits $F^*$ almost everywhere on $\T$. We use the following standard facts \cite[Chapters~2 and~3]{Du}.
+\begin{enumerate}
+\item[(H1)] If $h\in L^1$ and $\spec h\subset\Zp$, then $F(z)=\sum_{n\ge0}\hat h(n)z^n$, the Poisson integral of $h$, belongs to $H^1$, and $F^*=h$ a.e. Conversely, if $F\in H^1$, then $F^*\in L^1$, $\widehat{F^*}(n)$ is the $n$-th Taylor coefficient of $F$ for $n\ge0$ and vanishes for $n<0$; in particular $\int F^*\,dm=F(0)$. Accordingly we identify a function $h\in L^1$ with $\spec h\subset\Zp$ with its Poisson integral, write $h\in H^1$, and write $h\in H^1_0$ if moreover $\hat h(0)=0$.
+\item[(H2)] If $F,G\in H^1$, then $FG\in H^{1/2}$ and $(FG)^*=F^*G^*$ a.e.; $H^{1/2}$ is a vector space.
+\item[(H3)] (Smirnov) If $U\in H^{1/2}$ and $U^*\in L^1$, then $U\in H^1$; hence $\int U^*\,dm=U(0)$. Indeed, $H^{1/2}$ is contained in the Smirnov class $N^+$ \cite[Chapter~2]{Du}, and a function $F\in N^+$ with $F^*\in L^p$ belongs to $H^p$ \cite[Theorem~2.11]{Du}.
+\end{enumerate}
+
+\subsection{Three lemmas}
+
+\begin{lemma}[binomial functions]\label{lem:binom}
+Let $0<\beta<1$ and $h_\beta(\theta)=(1+e^{i\theta})^{-\beta}$ for $e^{i\theta}\neq-1$; thus $h_\beta(\theta)=(2\cos\frac\theta2)^{-\beta}e^{-i\beta\theta/2}$ for $|\theta|<\pi$. Then $h_\beta$ is the boundary function of $(1+z)^{-\beta}\in H^1$, $\hat h_\beta(k)=\binom{-\beta}{k}\neq0$ for $k\ge0$, and $\hat h_\beta(k)=0$ for $k<0$. Moreover $|h_\beta(\theta)|=|2\cos\frac\theta2|^{-\beta}$, so $h_\beta\in L^p$ if and only if $p\beta<1$.
+\end{lemma}
+
+\begin{proof}
+For $z=\rho e^{i\theta}\in\D$ we have $|1+z|^2=(1-\rho)^2+4\rho\cos^2\frac\theta2$, so $|1+z|\ge\sqrt2|\cos\frac\theta2|$ if $\rho\ge\frac12$ and $|1+z|\ge\frac12$ if $\rho<\frac12$. Hence $|(1+z)^{-\beta}|\le2+|\cos\frac\theta2|^{-\beta}$, an integrable function of $\theta$ since $\beta<1$. For $|\theta|<\pi$ the point $1+e^{i\theta}=2\cos\frac\theta2\,e^{i\theta/2}$ lies in the open right half-plane, where $\Log$ is continuous, so $(1+\rho e^{i\theta})^{-\beta}\to h_\beta(\theta)$ as $\rho\to1$. Since $(1+z)^{-\beta}=\sum_{k\ge0}\binom{-\beta}{k}z^k$ in $\D$, dominated convergence gives the Fourier coefficients of $h_\beta$, and the uniform bound shows that $(1+z)^{-\beta}\in H^1$. Finally $\binom{-\beta}{k}=(-1)^k\beta(\beta+1)\cdots(\beta+k-1)/k!\neq0$, and $\int_{-\pi}^{\pi}|\cos\frac\theta2|^{-p\beta}\,d\theta<\infty$ if and only if $p\beta<1$.
+\end{proof}
+
+\begin{lemma}[dilations]\label{lem:dil}
+Let $N\ge1$ and $c\in\R$. For every measurable $u\ge0$ on $\T$, $\int_\T u(Nt+c)\,dm(t)=\int_\T u\,dm$. If $h\in L^1$ and $H(t)=h(Nt+c)$, then $\|H\|_p=\|h\|_p$ for $1\le p\le\infty$, $\int H\,dm=\int h\,dm$, $\hat H(Nk)=e^{ikc}\hat h(k)$ for $k\in\Z$, and $\hat H(n)=0$ if $N\nmid n$.
+\end{lemma}
+
+\begin{proof}
+The map $t\mapsto Nt+c$ covers $\T$ exactly $N$ times, which gives the first two assertions and $\hat H(Nk)=\int h(\theta)e^{-ik(\theta-c)}\,dm(\theta)$. If $N\nmid n$, the substitution $t\mapsto t+2\pi/N$ leaves $h(Nt+c)$ unchanged and multiplies $e^{-int}$ by $e^{-2\pi in/N}\neq1$, so $\hat H(n)=0$.
+\end{proof}
+
+\begin{lemma}[polyphase components]\label{lem:poly}
+Let $N\ge1$, $\omega=e^{2\pi i/N}$ and $t_k=t+2\pi k/N$. For a measurable function $h$ on $\T$ that is finite almost everywhere and for $\rho\in\Z$, put
+\[
+h_\rho(t)=\frac1N\sum_{k=0}^{N-1}\omega^{-\rho k}h(t_k);
+\]
+this depends only on $\rho\bmod N$.
+\begin{enumerate}
+\item[(i)] $h=\sum_{\rho=0}^{N-1}h_\rho$ and $h_\rho(t+2\pi/N)=\omega^\rho h_\rho(t)$; hence $h(t_k)=\sum_{\rho=0}^{N-1}\omega^{\rho k}h_\rho(t)$.
+\item[(ii)] If $h\in L^p$, $1\le p\le\infty$, then $\|h_\rho\|_p\le\|h\|_p$, and $\hat h_\rho(n)=\hat h(n)$ if $n\equiv\rho\pmod N$ while $\hat h_\rho(n)=0$ otherwise. For $0\le\rho\le N-1$ there is $H_\rho\in L^p$ with $h_\rho(t)=e^{i\rho t}H_\rho(Nt)$ and $\hat H_\rho(j)=\hat h(\rho+Nj)$ for all $j\in\Z$.
+\item[(iii)] If $f,g\in L^1$ and $f\bar g\in L^1$, then for every $j\in\Z$, almost everywhere,
+\[
+T_j(t):=\frac1N\sum_{k=0}^{N-1}\omega^{-jk}(f\bar g)(t_k)=\sum_{\rho=0}^{N-1}f_{\rho+j}(t)\,\overline{g_\rho(t)},
+\]
+$T_j\in L^1$, and $\int T_0\,dm=\int f\bar g\,dm$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) follows from $\sum_{\rho=0}^{N-1}\omega^{-\rho k}=N\cdot\mathbf 1[N\mid k]$ and from reindexing $k$. (ii) The translate $h(\cdot+2\pi k/N)$ has Fourier coefficients $\omega^{nk}\hat h(n)$, so $\hat h_\rho(n)=\frac1N\sum_k\omega^{(n-\rho)k}\hat h(n)$. By (i), $e^{-i\rho t}h_\rho(t)$ is $2\pi/N$-periodic, hence of the form $H_\rho(Nt)$, and Lemma~\ref{lem:dil} gives $H_\rho\in L^p$ and $\hat H_\rho(j)=\hat h_\rho(\rho+Nj)$. (iii) By (i), $(f\bar g)(t_k)=\sum_{\rho,\sigma}\omega^{(\rho-\sigma)k}f_\rho(t)\overline{g_\sigma(t)}$, and averaging against $\omega^{-jk}$ keeps the terms with $\rho-\sigma\equiv j$. Finally, $T_j$ is an average of translates of $f\bar g$ multiplied by unimodular constants.
+\end{proof}
+
+\section{Counterexamples on the circle}\label{sec:circle}
+
+Throughout we use
+\[
+\As=\{0,2,4,\dots\}\cup\{-1,-3,-5,\dots\}=2\Zp\cup(1+2\Zm),\qquad \Z\setminus\As=(1+2\Zp)\cup2\Zm,
+\]
+and $c_k=\binom{-1/2}{k}=(-1)^k4^{-k}\binom{2k}{k}$ for $k\ge0$.
+
+\begin{theorem}\label{thm:main}
+Let $\Phi(t)=h_{1/2}(2t)=(1+e^{2it})^{-1/2}$ for $\cos t\neq0$; explicitly,
+\[
+\Phi(t)=(2|\cos t|)^{-1/2}e^{-i\tau/2},\qquad\text{where }\tau\in(-\tfrac\pi2,\tfrac\pi2),\ \tau\equiv t\pmod\pi.
+\]
+Put $f=\Phi+e^{-it}\overline\Phi$ and $g=e^{it}\Phi+e^{-2it}\overline\Phi$. Then:
+\begin{enumerate}
+\item[(a)] $f,g\in L^p$ for every $p<2$;
+\item[(b)] $\hat f(2k)=\hat f(-2k-1)=\hat g(2k+1)=\hat g(-2k-2)=c_k$ for $k\ge0$, and all other Fourier coefficients of $f$ and $g$ vanish; thus $\spec f=\As$ and $\spec g=\Z\setminus\As$;
+\item[(c)] $e^{-it}\,\overline{\Phi}=\sgn(\cos t)\,\Phi$; consequently
+\[
+f=(1+\sgn\cos t)\,\Phi,\qquad g=(e^{it}+\sgn(\cos t)\,e^{-it})\,\Phi,\qquad f\bar g=1+\sgn(\cos t)\quad\text{a.e.},
+\]
+so $|f||g|\le2$ and $\int_\T f\bar g\,dm=1$;
+\item[(d)] for $|t|<\frac\pi2$, $f(t)=\sqrt2(\cos t)^{-1/2}e^{-it/2}$ and $g(t)=\sqrt2(\cos t)^{1/2}e^{-it/2}$; for $\frac\pi2<t<\frac{3\pi}2$, $f(t)=0$ and $g(t)=-\sqrt2\,\sin t\,|\cos t|^{-1/2}e^{-it/2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemmas~\ref{lem:binom} and~\ref{lem:dil}, $|\Phi(t)|=(2|\cos t|)^{-1/2}$, $\Phi\in L^p$ for $p<2$, $\hat\Phi(2k)=c_k$ for $k\ge0$, and $\hat\Phi(n)=0$ for all other $n$. Since the $c_k$ are real, $e^{-it}\overline\Phi$ has Fourier coefficients $\overline{\hat\Phi(-n-1)}$, which equal $c_k$ for $n=-2k-1$ and vanish otherwise; similarly, the coefficients of $e^{it}\Phi$ and $e^{-2it}\overline\Phi$ are $\hat\Phi(n-1)$ and $\overline{\hat\Phi(-n-2)}$. This proves~(b), and (a) follows from $|f|,|g|\le2|\Phi|$.
+
+For (c), let $\cos t\ne0$. Then $\Phi(t)^2=(1+e^{2it})^{-1}$ and $1+e^{2it}=2\cos t\,e^{it}$, so
+\begin{equation}\label{eq:key}
+e^{it}\,\Phi(t)^2=\frac1{2\cos t}.
+\end{equation}
+Since $|\Phi|^2=1/(2|\cos t|)$, \eqref{eq:key} reads $e^{it}\Phi^2=\sgn(\cos t)|\Phi|^2$, that is, $e^{it}\Phi=\sgn(\cos t)\overline\Phi$; conjugating gives $e^{-it}\overline\Phi=\sgn(\cos t)\Phi$. Write $\sigma=\sgn\cos t$. Then $f=(1+\sigma)\Phi$, $e^{-2it}\overline\Phi=\sigma e^{-it}\Phi$, $g=(e^{it}+\sigma e^{-it})\Phi$, and
+\[
+f\bar g=(1+\sigma)(e^{-it}+\sigma e^{it})|\Phi|^2.
+\]
+This vanishes where $\sigma=-1$, and equals $2\cdot2\cos t\cdot|\Phi|^2=2$ where $\sigma=1$. Hence $f\bar g=1+\sigma$, and $\int f\bar g\,dm=1$ because $\{\cos t>0\}$ has measure $\frac12$.
+
+For (d): if $|t|<\frac\pi2$, then $\tau=t$, $f=2\Phi$ and $g=2\cos t\,\Phi$. If $\frac\pi2<t<\frac{3\pi}2$, then $\tau=t-\pi$, so $\Phi=i(2|\cos t|)^{-1/2}e^{-it/2}$, $f=0$, and $g=(e^{it}-e^{-it})\Phi=2i\sin t\,\Phi$.
+\end{proof}
+
+\begin{remark}\label{rem:infinite}
+In any counterexample to \eqref{eq:Q} both spectra are infinite: if, say, $\spec g$ is finite, then $g$ is a trigonometric polynomial and $\int f\bar g\,dm=\sum_{n\in\spec g}\hat f(n)\overline{\hat g(n)}=0$. Note also that $f,g\notin L^2$ in Theorem~\ref{thm:main}, in accordance with Theorem~\ref{thm:scale}.
+\end{remark}
+
+\begin{corollary}[real even counterexamples]\label{cor:real}
+Let $f,g$ be as in Theorem~\ref{thm:main}, and put $f_2(t)=e^{it}f(2t)$ and $g_2(t)=e^{it}g(2t)$. Then $f_2$ and $g_2$ are real-valued, even, and belong to $L^p$ for every $p<2$; their Fourier series are
+\[
+f_2\sim2\sum_{k\ge0}c_k\cos\bigl((4k+1)t\bigr),\qquad g_2\sim2\sum_{k\ge0}c_k\cos\bigl((4k+3)t\bigr),
+\]
+so $\spec f_2=\{n:|n|\equiv1\pmod4\}$ and $\spec g_2=\{n:|n|\equiv3\pmod4\}$. Moreover
+\[
+f_2=\frac{\sqrt2\,\sgn(\cos t)}{(\cos 2t)^{1/2}}\ \text{ on }\{\cos2t>0\},\qquad f_2=0\ \text{ on }\{\cos2t<0\},
+\]
+and
+\[
+f_2\,g_2=1+\sgn(\cos2t),\qquad \int_\T f_2\,g_2\,dm=1.
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:dil} and Theorem~\ref{thm:main}(b), $\hat f_2(4k+1)=\hat f(2k)=c_k$ and $\hat f_2(-4k-1)=\hat f(-2k-1)=c_k$ for $k\ge0$, and all other coefficients vanish; similarly for $g_2$. The coefficients are real and even in $n$, so $f_2$ and $g_2$ are real and even. Next, $f_2\overline{g_2}=(f\bar g)(2t)=1+\sgn(\cos2t)$, and $\overline{g_2}=g_2$. Finally, where $\cos 2t>0$ we have $f_2=2e^{it}\Phi(2t)=2(2\cos2t)^{-1/2}e^{i(t-\tau/2)}$ with $2t=\tau+2l\pi$, $|\tau|<\frac\pi2$, so $e^{i(t-\tau/2)}=(-1)^l=\sgn(\cos t)$; where $\cos2t<0$, $f_2=0$.
+\end{proof}
+
+The product $f\bar g$ in Theorem~\ref{thm:main} is not constant. Already at period two it can be made constant.
+
+\begin{proposition}[a constant product at period two]\label{prop:minus1}
+Let $\psi$ be the boundary function of $(1-z^2)^{-1/2}$, and let $a(\theta)=e^{i\pi/4}(1+e^{i\theta})\psi(\theta)$ and $b(\theta)=e^{-i\pi/4}\psi(\theta)$. Put
+\[
+f(t)=a(2t)+e^{-it}\,\overline{a(2t)},\qquad g(t)=e^{it}\,b(2t)+e^{-2it}\,\overline{b(2t)}.
+\]
+Then $f,g\in L^p$ for every $p<2$, $\spec f=\As$, $\spec g=\{1,5,9,\dots\}\cup\{-2,-6,-10,\dots\}\subset\Z\setminus\As$, and $f\bar g=-1$ almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Since $(1-z^2)^{-1/2}=(1+(-z^2))^{-1/2}$, we have $\psi(\theta)=h_{1/2}(2\theta+\pi)$. By Lemmas~\ref{lem:binom} and~\ref{lem:dil}, $|\psi(\theta)|=(2|\sin\theta|)^{-1/2}$, $\psi\in L^p$ for $p<2$, $\hat\psi(2k)=(-1)^kc_k=:\beta_k>0$ for $k\ge0$, and all other coefficients of $\psi$ vanish. Hence $\hat a(2k)=\hat a(2k+1)=e^{i\pi/4}\beta_k$ and $\hat b(2k)=e^{-i\pi/4}\beta_k$ for $k\ge0$, all other coefficients of $a$ and $b$ vanish, and $a,b\in L^p$ for $p<2$. By Lemma~\ref{lem:dil}, $a(2t)$ has spectrum $2\Zp$ and $e^{-it}\overline{a(2t)}$ has spectrum $1+2\Zm$; $e^{it}b(2t)$ has spectrum $1+4\Zp$ and $e^{-2it}\overline{b(2t)}$ has spectrum $-2-4\Zp$. This gives the spectra of $f$ and~$g$.
+
+For the product, fix $t$ with $\sin2t\neq0$, and write $z=e^{it}$, $\zeta=z^2$, $a=a(2t)$, $b=b(2t)$. As in Section~\ref{sec:prelim}, $\psi(2t)^2=(1-\zeta^2)^{-1}$ and $|\psi(2t)|^2=|1-\zeta^2|^{-1}$; hence
+\[
+ab=\frac{1+\zeta}{1-\zeta^2}=\frac1{1-\zeta},\qquad a\bar b=i(1+\zeta)|\psi(2t)|^2.
+\]
+Expanding, $f\bar g=(a+\bar z\bar a)(\bar z\bar b+z^2b)=2\re(z^2ab)+2\re(\bar z a\bar b)$. Here $z^2ab=\zeta/(1-\zeta)$ has real part $-\frac12$, because $\re\frac1{1-\zeta}=\frac12$ for $\zeta\in\T\setminus\{1\}$, while $\bar za\bar b=i(\bar z+z)|\psi(2t)|^2=2i\cos t\,|\psi(2t)|^2$ is purely imaginary. Thus $f\bar g=-1$.
+\end{proof}
+
+\begin{remark}[where Parseval's identity breaks]\label{rem:abel}
+Let $f,g$ be as in Theorem~\ref{thm:main}, and let $f_r=\sum_nr^{|n|}\hat f(n)e_n$ and $g_r=\sum_nr^{|n|}\hat g(n)e_n$, $0\le r<1$, be their Abel--Poisson means. With $w=r^2e^{2it}$ and $F(w)=(1+w)^{-1/2}$, Theorem~\ref{thm:main}(b) gives $f_r=F(w)+re^{-it}\overline{F(w)}$ and $g_r=re^{it}F(w)+r^2e^{-2it}\overline{F(w)}$, and therefore
+\[
+f_r\overline{g_r}=u_r+v_r,\qquad u_r=2\re\frac{w}{1+w}=1-P_{r^2}(2t-\pi),\qquad v_r=\frac{re^{-it}+r^3e^{it}}{|1+w|},
+\]
+where $P_\rho(\varphi)=(1-\rho^2)/(1-2\rho\cos\varphi+\rho^2)$ is the Poisson kernel. Since $|re^{-it}+r^3e^{it}|=r|1+w|$, we have $|v_r|=r$, and $v_r\to\sgn(\cos t)$ wherever $\cos t\neq0$, hence in $L^1$. On the other hand, $P_{r^2}(2t-\pi)\,dm(t)$ converges weakly to $\frac12(\delta_{\pi/2}+\delta_{-\pi/2})$. Consequently $f_r\overline{g_r}\to f\bar g$ almost everywhere and $\int f_r\overline{g_r}\,dm=\sum_nr^{2|n|}\hat f(n)\overline{\hat g(n)}=0$ for every $r<1$, while
+\[
+f_r\overline{g_r}\,dm\ \longrightarrow\ f\bar g\,dm-\tfrac12\bigl(\delta_{\pi/2}+\delta_{-\pi/2}\bigr)\qquad\text{weakly}.
+\]
+A mass $-1$ escapes to the two points where $e^{2it}=-1$; it accounts for $\int f\bar g\,dm=1$. See Remark~\ref{rem:mechanism} for the same phenomenon in terms of Hardy spaces.
+\end{remark}
+
+\section{Constant products and the Lebesgue scale}\label{sec:scale}
+
+For $N\ge2$ and $1\le s\le N-1$ put
+\[
+A_{N,s}=N\Zp\cup(s+N\Zm)=\{n\ge0:\ N\mid n\}\cup\{n<0:\ n\equiv s\pmod N\}.
+\]
+Thus $A_{2,1}=\As$.
+
+\begin{theorem}\label{thm:G}
+Let $N\ge3$, let $1\le s\le N-2$ with $\gcd(s,N)=1$, and put $k=N-1-s$ and $\alpha=k/N\in(0,1)$. Let $\lambda\in\C$ with $\lambda^N=(-1)^{N+1}$ (for odd $N$ one may take $\lambda=1$). With $\zeta=e^{iNt}$ let $a(t)=h_\alpha(Nt)=(1+\zeta)^{-\alpha}$, and put
+\[
+f=a+\bar\lambda\,e^{i(s-N)t}\,\bar a,\qquad g=1/\bar f.
+\]
+Then:
+\begin{enumerate}
+\item[(a)] $f\in L^p$ for every $p<1/\alpha$, and $\spec f=A_{N,s}$; more precisely $\hat f(Nj)=\binom{-\alpha}{j}$ and $\hat f(s-N(j+1))=\bar\lambda\binom{-\alpha}{j}$ for $j\ge0$;
+\item[(b)] $f\neq0$ almost everywhere, $g\in L^q$ for every $q<1/(1-\alpha)$, and $\spec g\cap A_{N,s}=\emptyset$;
+\item[(c)] $f\bar g\equiv1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) follows from Lemmas~\ref{lem:binom} and~\ref{lem:dil}, since $|f|\le2|a|$, and $e^{i(s-N)t}\bar a$ has Fourier coefficients $\binom{-\alpha}{j}$ at $s-N-Nj$, $j\ge0$. Statement (c) is clear once $f\neq0$ a.e.
+
+Fix $t$ with $\zeta\neq-1$, and use the notation of Lemma~\ref{lem:poly} with this $N$. Since $a(t_j)=a(t)$ and $e^{i(s-N)t_j}=\omega^{sj}e^{i(s-N)t}$,
+\[
+\overline{f(t_j)}=x+\omega^{-sj}y,\qquad x=\bar a,\quad y=\lambda e^{-ist}\zeta a.
+\]
+Now $a^N=(1+\zeta)^{-k}$ and $\overline{1+\zeta}=\bar\zeta(1+\zeta)$, so $x^N=\zeta^k(1+\zeta)^{-k}$ and, using $(-1)^N\lambda^N=-1$, $(-y)^N=-\zeta^{N-s}(1+\zeta)^{-k}$. As $N-s-k=1$,
+\[
+D:=x^N-(-y)^N=\zeta^k(1+\zeta)^{-k}(1+\zeta^{N-s-k})=\zeta^k(1+\zeta)^{1-k}\neq0.
+\]
+Since $\gcd(s,N)=1$, the numbers $\omega^{-sj}$, $0\le j\le N-1$, run through all $N$-th roots of unity, so $\prod_j\overline{f(t_j)}=\prod_{\eta^N=1}(x+\eta y)=D\neq0$. In particular $f\neq0$ a.e. Inserting $u=\omega^{-sj}y$ in the identity
+\[
+\frac1{x+u}=\sum_{m=0}^{N-1}\frac{x^{N-1-m}(-u)^m}{x^N-(-u)^N}
+\]
+gives
+\[
+g(t_j)=\frac1{\overline{f(t_j)}}=\frac1D\sum_{m=0}^{N-1}x^{N-1-m}(-y)^m\omega^{-smj}.
+\]
+For each $\rho$ there is exactly one $m=m(\rho)\in\{0,\dots,N-1\}$ with $sm\equiv-\rho\pmod N$, so the polyphase components of $g$ are
+\begin{equation}\label{eq:grho}
+g_\rho=\frac{x^{N-1-m(\rho)}(-y)^{m(\rho)}}{D},\qquad |g_\rho|=\frac{|a|^{N-1}}{|D|}=|1+\zeta|^{-(N-1)\alpha-1+k}=|1+\zeta|^{\alpha-1}.
+\end{equation}
+By Lemma~\ref{lem:poly}(i), $|g|\le N|1+\zeta|^{\alpha-1}$, so $g\in L^q$ for $q(1-\alpha)<1$ by Lemmas~\ref{lem:binom} and~\ref{lem:dil}; in particular $g\in L^1$, and Lemma~\ref{lem:poly}(ii) applies.
+
+For $\rho=0$ we have $m=0$ and, using $\overline D=\bar\zeta(1+\zeta)^{1-k}$ and $a^{N-1}(1+\zeta)^{k-1}=(1+\zeta)^{\alpha-1}$,
+\[
+\overline{g_0}=\frac{a^{N-1}}{\overline D}=\zeta(1+\zeta)^{\alpha-1}=e^{iNt}\,h_{1-\alpha}(Nt).
+\]
+By Lemmas~\ref{lem:binom} and~\ref{lem:dil}, $\spec\overline{g_0}\subset N\Z_{\ge1}$, so $\spec g_0\subset N\Zm$. For $\rho=s$ we have $m=N-1$, and since $N-1-k=s$,
+\[
+g_s=\frac{(-y)^{N-1}}{D}=(-1)^{N-1}\lambda^{N-1}e^{-i(N-1)st}\zeta^{s}(1+\zeta)^{\alpha-1}=(-1)^{N-1}\lambda^{N-1}e^{ist}\,h_{1-\alpha}(Nt),
+\]
+so $\spec g_s\subset s+N\Zp$. By Lemma~\ref{lem:poly}(ii), $\spec g\cap N\Z=\spec g_0$ and $\spec g\cap(s+N\Z)=\spec g_s$; hence $\spec g\cap A_{N,s}=\emptyset$.
+\end{proof}
+
+\begin{example}\label{ex:N3}
+For $N=3$, $s=1$, $\lambda=1$ and $a=(1+e^{3it})^{-1/3}$, formula~\eqref{eq:grho} (with $D=\zeta$) gives
+\[
+f=a+e^{-2it}\bar a,\qquad g=e^{it}a^2+e^{-3it}\bar a^{\,2}-e^{-it}|a|^2.
+\]
+One checks directly that $\bar f g=e^{3it}a^3+e^{-3it}\bar a^{\,3}=2\re\frac{\zeta}{1+\zeta}=1$. Here $\spec f=\{0,3,6,\dots\}\cup\{-2,-5,-8,\dots\}$, the three terms of $g$ have spectra in $1+3\Zp$, $3\Zm$ and $2+3\Z$, $f\in L^p$ for $p<3$, and $g\in L^q$ for $q<3/2$.
+\end{example}
+
+\begin{theorem}\label{thm:scale}
+Let $1\le p,q\le\infty$.
+\begin{enumerate}
+\item[(i)] If $1/p+1/q\le1$, then $\int_\T f\bar g\,dm=0$ for all $f\in L^p$ and $g\in L^q$ with $\spec f\cap\spec g=\emptyset$.
+\item[(ii)] If $1/p+1/q>1$, there are $f\in L^p$ and $g\in L^q$ with $\spec f\cap\spec g=\emptyset$ and $f\bar g\equiv1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $p'$ be the conjugate exponent of $p$. Since $1/q\le1/p'$, we have $g\in L^{p'}$, and $f\bar g\in L^1$ by H\"older's inequality. If $p<\infty$, then $\sigma_nf\to f$ in $L^p$, and $\int\sigma_nf\,\bar g\,dm=\sum_{|k|\le n}(1-\frac{|k|}{n+1})\hat f(k)\overline{\hat g(k)}=0$; hence $|\int f\bar g\,dm|\le\|f-\sigma_nf\|_p\|g\|_{p'}\to0$. If $p=\infty$, then $g\in L^1$, and the same argument with $\sigma_ng\to g$ in $L^1$ applies.
+
+(ii) If $1/p+1/q>1$, then $p,q<\infty$, and $J=(1-1/q,\,1/p)$ is a nonempty open subinterval of $(0,1)$. Choose a prime $N$ with $N|J|>2$. The interval $NJ\subset(0,N)$ contains two consecutive integers $j$ and $j+1$; then $1\le j\le N-2$. Put $s=N-1-j$, so that $1\le s\le N-2$ and $\gcd(s,N)=1$ because $N$ is prime; also $N\ge3$. The pair of Theorem~\ref{thm:G} has $\alpha=j/N\in J$, so $p\alpha<1$ and $q(1-\alpha)<1$, that is, $f\in L^p$ and $g\in L^q$.
+\end{proof}
+
+Theorem~\ref{thm:scale} is Theorem~\ref{thm:B}. For $p,q<2$ the pair of Proposition~\ref{prop:minus1}, with $g$ replaced by $-g$, also satisfies (ii).
+
+\section{The real line}\label{sec:line}
+
+For $h\in L^1(\R)$ let $\hat h(\xi)=\int_\R h(x)e^{-ix\xi}\,dx$; this is a continuous function, and the spectrum of $h$ is the closed set $\supp\hat h$.
+
+\begin{theorem}\label{thm:line}
+Let $f,g$ be as in Theorem~\ref{thm:main}, regarded as $2\pi$-periodic functions on $\R$, let $\varphi(x)=\bigl(\frac{\sin(x/8)}{x/8}\bigr)^2$, and put $F=f\varphi$ and $G=g\varphi$. Then $F,G\in L^1(\R)$, $|F||G|\le2\varphi^2\in L^1(\R)$,
+\[
+\supp\hat F\subset\As+[-\tfrac14,\tfrac14],\qquad \supp\hat G\subset(\Z\setminus\As)+[-\tfrac14,\tfrac14],
+\]
+two closed sets at distance at least $\frac12$, and $\int_\R F\bar G\,dx=\int_\R(1+\sgn\cos x)\varphi(x)^2\,dx>0$.
+\end{theorem}
+
+\begin{proof}
+We have $0\le\varphi\le\min(1,64/x^2)$ and $\hat\varphi(\xi)=8\pi(1-4|\xi|)_+$, so $\supp\hat\varphi=[-\frac14,\frac14]$. For a $2\pi$-periodic $h$ and a measurable $\psi\ge0$ on $\R$,
+\[
+\int_\R|h|\psi\,dx\le2\pi\,S(\psi)\,\|h\|_{L^1(\T)},\qquad S(\psi)=\sum_{l\in\Z}\ \sup_{|x-2\pi l|\le\pi}\psi(x),
+\]
+and $S(\varphi)<\infty$. Hence $F,G\in L^1(\R)$, and $|F\bar G|=|f\bar g|\varphi^2\le2\varphi^2$. By the same bound, $(\sigma_nf)\varphi\to F$ in $L^1(\R)$, so the Fourier transforms converge uniformly. The transform of $(\sigma_nf)\varphi$ is $\sum_{|k|\le n}(1-\frac{|k|}{n+1})\hat f(k)\hat\varphi(\xi-k)$, which vanishes if $\dist(\xi,\spec f)>\frac14$; hence so does $\hat F(\xi)$, and similarly for $\hat G$. Since $\spec f$ and $\spec g$ are disjoint subsets of $\Z$, the two neighbourhoods are at distance at least $\frac12$. Finally $F\bar G=(1+\sgn\cos x)\varphi^2\ge0$, and this is positive on $(-\frac\pi2,\frac\pi2)$.
+\end{proof}
+
+The same argument applies to the pairs of Proposition~\ref{prop:minus1} and Theorem~\ref{thm:G}, and then $F\bar G=\pm\varphi^2$.
+
+\begin{remark}\label{rem:line}
+In any counterexample on $\R$ both spectra are unbounded. Indeed, if $F,G\in L^1(\R)$ and $\supp\hat G$ is compact, then $\hat G\in L^1(\R)$, $G(x)=\frac1{2\pi}\int\hat G(\xi)e^{ix\xi}\,d\xi$ a.e., and Fubini's theorem gives $\int_\R F\bar G\,dx=\frac1{2\pi}\int_\R\hat F\,\overline{\hat G}\,d\xi=0$ when $\supp\hat F\cap\supp\hat G=\emptyset$.
+\end{remark}
+
+\section{Hereditary completeness of exponentials in weighted spaces}\label{sec:hc}
+
+Let $\mathcal H$ be a Hilbert space. A system $\{x_n\}_{n\in\Z}\subset\mathcal H$ is \emph{exact} if it is complete and minimal, that is, no $x_m$ lies in the closed linear span of the others; it then has a unique biorthogonal system $\{x_n'\}$, with $\langle x_m,x_n'\rangle=\delta_{mn}$. An exact system is \emph{hereditarily complete} if every $x\in\mathcal H$ lies in the closed linear span of $\{\langle x,x_n'\rangle x_n\}_{n\in\Z}$; see \cite{Ma} and \cite[Section~1]{BBB}.
+
+\begin{lemma}\label{lem:mixed}
+Let $\{x_n\}$ be exact with biorthogonal system $\{x_n'\}$. For $J\subset\Z$ let $X_J$ be the closed linear span of $\{x_n\}_{n\in J}$, and let $M_J=\{x\in\mathcal H:\langle x,x_n'\rangle=0\text{ for all }n\notin J\}$. Then $X_J\subset M_J$, and the orthogonal complement of the mixed system $\{x_n\}_{n\in J}\cup\{x_n'\}_{n\notin J}$ is $M_J\ominus X_J$. Consequently the following are equivalent: (a) $\{x_n\}$ is hereditarily complete; (b) $X_J=M_J$ for every $J\subset\Z$; (c) every mixed system $\{x_n\}_{n\in J}\cup\{x_n'\}_{n\notin J}$ is complete.
+\end{lemma}
+
+\begin{proof}
+$X_J\subset M_J$ by biorthogonality, and a vector $h$ is orthogonal to the mixed system if and only if $h\in M_J$ and $h\perp X_J$; this gives the second claim and (b)$\Leftrightarrow$(c). If (a) holds and $x\in M_J$, then $\langle x,x_n'\rangle x_n=0$ for $n\notin J$, so $x\in X_J$. If (b) holds and $x\in\mathcal H$, let $J=\{n:\langle x,x_n'\rangle\neq0\}$; then $x\in M_J=X_J$, which is the closed span of $\{\langle x,x_n'\rangle x_n\}_n$.
+\end{proof}
+
+For a weight $w\ge0$ with $w\in L^1$ let $\langle h,k\rangle_w=\int h\bar k\,w\,dm$ be the inner product of $L^2(w)$. For $A\subset\Z$ let $E_A(w)$ be the closed linear span of $\{e_n\}_{n\in A}$ in $L^2(w)$, and $L^2_A(w)=\{h\in L^2(w):\spec h\subset A\}$.
+
+\begin{lemma}\label{lem:exact}
+Let $w$ be an admissible weight. Then $\|h\|_{L^1}\le\|1/w\|_{L^1}^{1/2}\|h\|_{L^2(w)}$, so the maps $h\mapsto\hat h(n)$ are continuous on $L^2(w)$ and $E_A(w)\subset L^2_A(w)$. The system $\{e_n\}$ is exact in $L^2(w)$, its biorthogonal system $\{e_n/w\}$ is complete, and the orthogonal complement of $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ is $L^2_A(w)\ominus E_A(w)$. In particular, $\{e_n\}$ is hereditarily complete in $L^2(w)$ if and only if $E_A(w)=L^2_A(w)$ for every $A\subset\Z$. Conversely, if $w\in L^1$ and $\{e_n\}$ is minimal in $L^2(w)$, then $1/w\in L^1$.
+\end{lemma}
+
+\begin{proof}
+The first inequality is the Cauchy--Schwarz inequality, and $L^2_A(w)$ is closed. If $h\in L^2(w)$ is orthogonal to every $e_n$, then $h w\in L^1$ has vanishing Fourier coefficients, so $hw=0$ a.e., and $h=0$ a.e. because $w>0$ a.e.; thus $\{e_n\}$ is complete. Next, $e_n/w\in L^2(w)$ because $\int|e_n/w|^2w\,dm=\int\frac1w\,dm$, and $\langle e_m,e_n/w\rangle_w=\delta_{mn}$. Since $\langle h,e_n/w\rangle_w=\hat h(n)$, the system $\{e_n/w\}$ is complete, and Lemma~\ref{lem:mixed} applies with $M_A=L^2_A(w)$ and $X_A=E_A(w)$. Conversely, if $\{e_n\}$ is minimal, there is $k\in L^2(w)$ with $\langle e_m,k\rangle_w=\delta_{m0}$ for all $m$; then $\bar k w\in L^1$ has the Fourier coefficients of the constant $1$, so $\bar kw=1$ a.e. and $\int\frac1w\,dm=\int|k|^2w\,dm<\infty$.
+\end{proof}
+
+\begin{theorem}\label{thm:equiv}
+Let $A\subset\Z$. Then $\Pa(A)$ holds if and only if $E_A(w)=L^2_A(w)$ for every admissible weight $w$. Consequently, Nazarov's question has a positive answer if and only if $\{e_n\}$ is hereditarily complete in $L^2(w)$ for every admissible weight $w$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $E_A(w)\neq L^2_A(w)$ for some admissible $w$, and take $h\in L^2_A(w)\ominus E_A(w)$, $h\neq0$. Put $f=h$ and $g=hw$. Then $f\in L^1_A$ by Lemma~\ref{lem:exact}, $g\in L^1$ by the Cauchy--Schwarz inequality, and $\hat g(n)=\int hw\,\overline{e_n}\,dm=\overline{\langle e_n,h\rangle_w}=0$ for $n\in A$. Moreover $f\bar g=|h|^2w\in L^1$ and $\int f\bar g\,dm=\|h\|^2_{L^2(w)}>0$, so $\Pa(A)$ fails.
+
+Conversely, suppose that $f\in L^1_A$ and $g\in L^1_{\Z\setminus A}$ satisfy $f\bar g\in L^1$ and $\int f\bar g\,dm\neq0$. Let $w=(1+|g|)/(1+|f|)$. Then $w\le1+|g|$ and $1/w\le1+|f|$, so $w$ is admissible. Also $|f|^2w\le|f|+|fg|$, so $f\in L^2_A(w)$, and $|g|^2/w\le|g|+|fg|$, so the functional $\Lambda(h)=\int h\bar g\,dm$ satisfies $|\Lambda(h)|\le\|h\|_{L^2(w)}(\int|g|^2/w\,dm)^{1/2}$. Since $\Lambda(e_n)=\overline{\hat g(n)}=0$ for $n\in A$, $\Lambda$ vanishes on $E_A(w)$, while $\Lambda(f)\neq0$. Hence $f\notin E_A(w)$. The last statement follows from Lemma~\ref{lem:exact}.
+\end{proof}
+
+\begin{theorem}\label{thm:weights}
+\begin{enumerate}
+\item[(a)] Let $w_1(t)=|\cos t|^{\frac12\sgn(\cos t)}$, that is, $w_1=(\cos t)^{1/2}$ where $\cos t>0$ and $w_1=|\cos t|^{-1/2}$ where $\cos t<0$. Then $w_1$ is admissible, and for the pair $f,g$ of Theorem~\ref{thm:main} we have $f\in L^2_{\As}(w_1)$ and
+\[
+\dist_{L^2(w_1)}\bigl(f,E_{\As}(w_1)\bigr)\ge\Bigl(\int_\T\frac{|g|^2}{w_1}\,dm\Bigr)^{-1/2}>0.
+\]
+Thus $\{e_n\}$ is exact in $L^2(w_1)$, with complete biorthogonal system $\{e_n/w_1\}$, but the mixed system $\{e_n\}_{n\in\As}\cup\{e_n/w_1\}_{n\notin\As}$ is not complete, and $\{e_n\}$ is not hereditarily complete in $L^2(w_1)$.
+\item[(b)] Let $f,g$ be the pair of Proposition~\ref{prop:minus1} or of Theorem~\ref{thm:G}, so that $f\bar g$ is a constant of modulus one, and let $A=\spec f$. Then $w=|g|=1/|f|$ is admissible, and $\dist_{L^2(w)}(f,E_A(w))\ge(\int|g|\,dm)^{-1/2}>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Clearly $w_1$ and $1/w_1$ are integrable. By Theorem~\ref{thm:main}(d), $|f|^2w_1=2(\cos t)^{-1/2}$ and $|g|^2/w_1=2(\cos t)^{1/2}$ on $\{\cos t>0\}$, while $f=0$ and $|g|^2/w_1=2\sin^2t\,|\cos t|^{-1/2}$ on $\{\cos t<0\}$; all these functions are integrable. As in the proof of Theorem~\ref{thm:equiv}, $\Lambda(h)=\int h\bar g\,dm$ is a bounded functional on $L^2(w_1)$ of norm at most $(\int|g|^2/w_1\,dm)^{1/2}$, it vanishes on $E_{\As}(w_1)$, and $\Lambda(f)=1$. Hence $1=|\Lambda(f-e)|\le\|\Lambda\|\,\|f-e\|_{L^2(w_1)}$ for every $e\in E_{\As}(w_1)$. The remaining statements follow from Lemma~\ref{lem:exact}.
+
+(b) Here $w=|g|$ and $1/w=|f|$ are integrable, $\int|f|^2w\,dm=\int|f|\,dm<\infty$, $\int|g|^2/w\,dm=\int|g|\,dm<\infty$, and $|\Lambda(f)|=|\int f\bar g\,dm|=1$; argue as in (a).
+\end{proof}
+
+Theorem~\ref{thm:C} consists of Theorem~\ref{thm:equiv} and Theorem~\ref{thm:weights}(a).
+
+\begin{remark}[$A_2$ weights]\label{rem:A2}
+If $w\in A_2$, then the conjugate function operator is bounded on $L^2(w)$ \cite{HMW}. Since $A_2$ weights are admissible, the Riesz projection $P_+h=\sum_{n\ge0}\hat h(n)e_n=\frac12(h+i\tilde h+\hat h(0))$, where $\tilde h$ is the conjugate function, is bounded on $L^2(w)$; so are the partial sums $S_nh=\sum_{|k|\le n}\hat h(k)e_k=e_{-n}P_+(e_nh)-e_{n+1}P_+(e_{-n-1}h)$, uniformly in $n$. Hence $S_nh\to h$ in $L^2(w)$ for every $h\in L^2(w)$, and $E_A(w)=L^2_A(w)$ for every $A$. Therefore every weight with $E_A(w)\neq L^2_A(w)$ lies outside $A_2$. For instance, $w_1\notin A_2$: the averages of $w_1$ and of $1/w_1$ over the arc $(\frac\pi2-\varepsilon,\frac\pi2+\varepsilon)$ are both of order $\varepsilon^{-1/2}$. Since summation bases are hereditarily complete \cite[Section~1.1]{BBB}, Theorem~\ref{thm:weights} also shows that $\{e_n\}$ is not a summation basis of $L^2(w_1)$.
+\end{remark}
+
+\begin{remark}[a unitary picture; woven systems]\label{rem:woven}
+For an admissible $w$, the map $h\mapsto w^{1/2}h$ is a unitary operator from $L^2(w)$ onto $L^2$ that sends $e_n$ to $w^{1/2}e_n$ and $e_n/w$ to $w^{-1/2}e_n$. Hence $\{e_n\}_{n\in A}\cup\{e_n/w\}_{n\notin A}$ is complete in $L^2(w)$ if and only if $\{w^{1/2}e_n\}_{n\in A}\cup\{w^{-1/2}e_n\}_{n\notin A}$ is complete in $L^2$. By Theorem~\ref{thm:weights}(a), the latter system is incomplete for $w=w_1$ and $A=\As$, although $\varphi=w_1^{1/2}$ and $\psi=w_1^{-1/2}$ are positive square-integrable functions with $\varphi\bar\psi\equiv1$. In the terminology of Pai, Rocha and Yu~\cite{PRY}, who work on $[0,1]$ instead of $\T$, the woven system generated by $\varphi$ and $\psi$ is not wovenly complete. Thus the assumption $\varphi,\psi\in L^\infty$ in their sufficient condition for woven completeness \cite[Proposition~3.4]{PRY} ($\varphi\bar\psi>0$ a.e.) cannot be replaced by $\varphi,\psi\in L^2$; compare \cite[Remark~3.8]{PRY}.
+\end{remark}
+
+\section{Eventually periodic spectra}\label{sec:periodic}
+
+\begin{lemma}[symmetries]\label{lem:sym}
+Let $A\subset\Z$.
+\begin{enumerate}
+\item[(i)] $\Pa(A)$ holds if and only if $\Pa(\Z\setminus A)$ holds.
+\item[(ii)] $\Pa(A)$ holds if and only if $\Pa(A+m)$ holds, for every $m\in\Z$.
+\item[(iii)] $\Pa(A)$ holds if and only if $\Pa(-A)$ holds.
+\item[(iv)] $\Pa(A)$ holds if and only if $\Pa(A\,\triangle\,E)$ holds, for every finite $E\subset\Z$.
+\item[(v)] If $\Pa(A)$ fails, $k\ge1$, and $A'\subset\Z$ satisfies $A'\cap k\Z=kA$, then $\Pa(A')$ fails.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Exchange $f$ and $g$, and note $\int g\bar f\,dm=\overline{\int f\bar g\,dm}$. (ii) Replace $f,g$ by $e_mf,e_mg$; the product $f\bar g$ does not change. (iii) Replace $f,g$ by $f(-t),g(-t)$. (iv) Assume $\Pa(A)$, let $A'=A\triangle E$, and let $f\in L^1_{A'}$ and $g\in L^1_{\Z\setminus A'}$ with $f\bar g\in L^1$. The sets $\spec f\setminus A$ and $\spec g\cap A$ lie in $E$. Let $p=\sum_{n\in\spec f\setminus A}\hat f(n)e_n$ and $q=\sum_{n\in\spec g\cap A}\hat g(n)e_n$. Then $f-p\in L^1_A$, $g-q\in L^1_{\Z\setminus A}$, and $(f-p)\overline{(g-q)}=f\bar g-f\bar q-p\bar g+p\bar q\in L^1$, so $\int(f-p)\overline{(g-q)}\,dm=0$. Each of $\int f\bar q$, $\int p\bar g$, $\int p\bar q$ is a finite sum of terms $\hat f(n)\overline{\hat g(n)}=0$, hence $\int f\bar g\,dm=0$. The converse follows since $A=A'\triangle E$. (v) Let $f,g$ witness the failure of $\Pa(A)$, and put $f_k(t)=f(kt)$ and $g_k(t)=g(kt)$. By Lemma~\ref{lem:dil}, $\spec f_k=k\spec f\subset kA\subset A'$ and $\spec g_k\subset k(\Z\setminus A)=k\Z\setminus A'$, while $f_k\overline{g_k}=(f\bar g)(kt)$ is integrable with the same integral.
+\end{proof}
+
+\begin{definition}\label{def:evper}
+Let $N\ge1$ and $R_+,R_-\subset\Z/N\Z$, and put
+\[
+A(R_+,R_-)=\{n\ge0:\ n\bmod N\in R_+\}\cup\{n<0:\ n\bmod N\in R_-\}.
+\]
+A set $A\subset\Z$ is \emph{eventually $N$-periodic} if $A\triangle A(R_+,R_-)$ is finite for some $R_+,R_-$. These are then unique ($R_\pm$ is the set of classes $\rho$ such that $A$ contains all $n\equiv\rho$ with $\pm n$ large), and we call them the \emph{end patterns} of $A$. A class $\rho\in\Z/N\Z$ is \emph{plus-only} if $\rho\in R_+\setminus R_-$, \emph{minus-only} if $\rho\in R_-\setminus R_+$, of type \emph{both} if $\rho\in R_+\cap R_-$, and of type \emph{neither} otherwise. The end patterns are \emph{nested} if $R_+\subset R_-$ or $R_-\subset R_+$, that is, unless there are both a plus-only and a minus-only class.
+\end{definition}
+
+For example, $A_{N,s}=A(\{0\},\{s\})$, so $\As=A_{2,1}$ is not nested, and $\AIII=A(\{0\},\{1,2\})$ with $N=3$.
+
+Let $A=A(R_+,R_-)$, $f\in L^1_A$ and $g\in L^1_{\Z\setminus A}$, and write, as in Lemma~\ref{lem:poly}(ii),
+\[
+f_\rho(t)=e^{i\rho t}F_\rho(Nt),\qquad g_\rho(t)=e^{i\rho t}G_\rho(Nt),\qquad 0\le\rho\le N-1.
+\]
+Since $\rho+Nj\ge0$ if and only if $j\ge0$, Lemma~\ref{lem:poly}(ii) gives:
+\begin{equation}\label{eq:types}
+\begin{aligned}
+&\rho\text{ plus-only:}&& F_\rho\in H^1,\quad \overline{G_\rho}\in H^1_0; &\qquad &\rho\text{ of type both:}&& g_\rho=0;\\
+&\rho\text{ minus-only:}&& \overline{F_\rho}\in H^1_0,\quad G_\rho\in H^1; &\qquad &\rho\text{ of type neither:}&& f_\rho=0.
+\end{aligned}
+\end{equation}
+By Lemma~\ref{lem:poly}(iii), $T_0(t)=\sum_\rho f_\rho\overline{g_\rho}=\cT(Nt)$, where $\cT=\sum_\rho F_\rho\overline{G_\rho}$; by Lemma~\ref{lem:dil}, $\cT\in L^1$ and $\int\cT\,dm=\int T_0\,dm=\int f\bar g\,dm$. By \eqref{eq:types} and (H2),
+\begin{equation}\label{eq:UV}
+\cT=U^*+\overline{V^*},\qquad U=\sum_{\rho\text{ plus-only}}F_\rho\cdot\overline{G_\rho},\qquad V=\sum_{\rho\text{ minus-only}}\overline{F_\rho}\cdot G_\rho,
+\end{equation}
+where $U,V\in H^{1/2}$ are formed from the analytic extensions of the factors, and $U(0)=V(0)=0$.
+
+\begin{theorem}\label{thm:nested}
+If $A$ is eventually $N$-periodic with nested end patterns, then $\Pa(A)$ holds.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:sym}(iv) we may assume $A=A(R_+,R_-)$. Let $f\in L^1_A$ and $g\in L^1_{\Z\setminus A}$ with $f\bar g\in L^1$. If $R_+\subset R_-$, there is no plus-only class, so $U=0$ in \eqref{eq:UV} and $V^*=\overline{\cT}\in L^1$. By (H3), $V\in H^1$ and $\int f\bar g\,dm=\overline{\int V^*\,dm}=\overline{V(0)}=0$. If $R_-\subset R_+$, then $V=0$, $U^*=\cT\in L^1$, and $\int f\bar g\,dm=U(0)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:nested}
+$\Pa(A)$ holds in each of the following cases:
+\begin{enumerate}
+\item[(a)] $A$ is a finite union of (possibly unbounded) intervals of $\Z$; more generally, for some $K$ each of $A\cap[K,\infty)$ and $A\cap(-\infty,-K]$ is either empty or all of $\Z\cap[K,\infty)$, respectively $\Z\cap(-\infty,-K]$;
+\item[(b)] $A$ is periodic;
+\item[(c)] $A=2\Zp\cup\Zm$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In (a) take $N=1$: any two subsets of $\Z/1\Z$ are nested. In (b) $R_+=R_-$. In (c) $N=2$, $R_+=\{0\}$ and $R_-=\{0,1\}$.
+\end{proof}
+
+\begin{remark}[the mechanism at period two]\label{rem:mechanism}
+For the pair of Theorem~\ref{thm:main} and $N=2$, one finds $F_0=G_1=h_{1/2}$ and $\overline{G_0}=\overline{F_1}=\zeta h_{1/2}$, where $\zeta=e^{i\theta}$ denotes the variable on $\T$ (so that $\zeta=e^{2it}$ in $f_\rho$ and $g_\rho$). Hence
+\[
+U=V=\frac{\zeta}{1+\zeta},\qquad \cT=U^*+\overline{V^*}=2\re\frac{\zeta}{1+\zeta}=1.
+\]
+The function $\zeta/(1+\zeta)$ lies in $H^p$ for every $p<1$, but not in $H^1$; its boundary values have real part $\frac12$, while its value at the origin is $0$. The sum $U^*+\overline{V^*}$ is integrable although neither term is, and Smirnov's theorem cannot be applied to $U$ and $V$ separately. This is the Hardy-space form of the escaping mass in Remark~\ref{rem:abel}.
+\end{remark}
+
+The next result shows that a counterexample whose components occupy only one plus-only and one minus-only class must have $2(s-r)\equiv0\pmod N$; the pair of Theorem~\ref{thm:G} avoids this by giving $g$ nonzero components in all $N$ classes, see~\eqref{eq:grho}.
+
+\begin{proposition}[two classes]\label{prop:twoclass}
+Let $N\ge3$, let $r,s\in\{0,\dots,N-1\}$ be distinct with $2(s-r)\not\equiv0\pmod N$, and let $f,g\in L^1$ satisfy $f\bar g\in L^1$,
+\[
+\spec f\subset(r+N\Zp)\cup(s+N\Zm),\qquad \spec g\subset(r+N\Zm)\cup(s+N\Zp).
+\]
+Then $\int_\T f\bar g\,dm=0$.
+\end{proposition}
+
+\begin{proof}
+Only the components with $\rho\in\{r,s\}$ are nonzero, and as in \eqref{eq:types}, $F_r,G_s\in H^1$ and $\overline{G_r},\overline{F_s}\in H^1_0$. In Lemma~\ref{lem:poly}(iii), $T_0=f_r\overline{g_r}+f_s\overline{g_s}$. Since the residues $0$, $s-r$ and $r-s$ are distinct, $T_{s-r}=f_s\overline{g_r}$ and $T_{r-s}=f_r\overline{g_s}$; these are integrable, so $F_sG_r$ and $F_rG_s$ are integrable by Lemma~\ref{lem:dil}. Let $U=F_r\overline{G_r}$ and $V=\overline{F_s}G_s$, both in $H^{1/2}$ and vanishing at $0$, so that $\cT=U^*+\overline{V^*}\in L^1$. Moreover
+\[
+|U^*V^*|^{1/2}=\bigl(|F_rG_s|\,|F_sG_r|\bigr)^{1/2}\le\tfrac12\bigl(|F_rG_s|+|F_sG_r|\bigr)\in L^1.
+\]
+For complex numbers $u,v$ we have $|u|\le2|u+\bar v|+\sqrt2|uv|^{1/2}$: if $|v|\le|u|/2$ then $|u+\bar v|\ge|u|/2$, and otherwise $|u|^2<2|u||v|$. Since $|u+\bar v|=|v+\bar u|$, the same bound holds for $|v|$. Hence $|U^*|,|V^*|\le2|\cT|+\sqrt2|U^*V^*|^{1/2}\in L^1$, and (H3) gives $\int f\bar g\,dm=\int U^*\,dm+\overline{\int V^*\,dm}=U(0)+\overline{V(0)}=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:F0}
+Let $N\ge2$ and $1\le u\le N-1$ with $\gcd(u,N)=1$. Then $\Pa(A_{N,u})$ fails.
+\end{lemma}
+
+\begin{proof}
+For $u=1$ this is Theorem~\ref{thm:main} if $N=2$ and Theorem~\ref{thm:G} with $s=1$ if $N\ge3$. For general $u$, write $n=um$. Since $u$ is a unit modulo $N$ and $u>0$, we have $n\in N\Zp$ if and only if $m\in N\Zp$, and $n\in u+N\Zm$ (that is, $n<0$ and $n\equiv u$) if and only if $m<0$ and $m\equiv1\pmod N$. Hence $A_{N,u}\cap u\Z=uA_{N,1}$, and Lemma~\ref{lem:sym}(v) applies.
+\end{proof}
+
+\begin{theorem}[clean cosets]\label{thm:coset}
+Let $A$ be eventually $N$-periodic, let $r$ be a plus-only class and $s$ a minus-only class, let $d=\gcd(s-r,N)$, and let $C=\{\rho\in\Z/N\Z:\rho\equiv r\pmod d\}$, a set of $N/d$ classes containing $r$ and $s$. If all classes in $C\setminus\{r,s\}$ are of type neither, or all are of type both, then $\Pa(A)$ fails.
+\end{theorem}
+
+\begin{proof}
+Assume first that all classes in $C\setminus\{r,s\}$ are of type neither. By Lemma~\ref{lem:sym}(iv) we may assume $A=A(R_+,R_-)$; let $r,s\in\{0,\dots,N-1\}$ be the representatives. The set $r+d\Z$ is the union of the classes in $C$, so
+\[
+A\cap(r+d\Z)=\{n\ge0:\ n\equiv r\}\cup\{n<0:\ n\equiv s\}\pmod N,
+\]
+and $(A-r)\cap d\Z$ differs by a finite set from $\{n\ge0:N\mid n\}\cup\{n<0:n\equiv s-r\pmod N\}$. Let $N'=N/d$; then $N'\ge2$, as $s\not\equiv r$. Let $u\in\{1,\dots,N'-1\}$ with $u\equiv(s-r)/d\pmod{N'}$; it is a unit modulo $N'$, and $du\equiv s-r\pmod N$, so
+\[
+d\,A_{N',u}=N\Zp\cup(du+N\Zm)=\{n\ge0:\ N\mid n\}\cup\{n<0:\ n\equiv s-r\pmod N\}.
+\]
+Let $A''=((A-r)\setminus d\Z)\cup dA_{N',u}$. Then $A''\cap d\Z=dA_{N',u}$ and $A''\triangle(A-r)$ is finite. By Lemma~\ref{lem:F0} and Lemma~\ref{lem:sym}(v), $\Pa(A'')$ fails; by Lemma~\ref{lem:sym}(iv) and (ii), so do $\Pa(A-r)$ and $\Pa(A)$.
+
+If all classes in $C\setminus\{r,s\}$ are of type both, pass to $\Z\setminus A$: its end patterns are the complements of $R_\pm$, so $s$ is plus-only, $r$ is minus-only, the classes of $C\setminus\{r,s\}$ are of type neither, and $d$ and $C$ are unchanged. Apply the first case and Lemma~\ref{lem:sym}(i).
+\end{proof}
+
+\begin{corollary}\label{cor:N23}
+Let $A$ be eventually $N$-periodic with end patterns $R_\pm$.
+\begin{enumerate}
+\item[(a)] If there are a plus-only class $r$ and a minus-only class $s$ with $2(s-r)\equiv0\pmod N$, then $\Pa(A)$ fails.
+\item[(b)] If $N=2$, then $\Pa(A)$ holds if and only if $R_+$ and $R_-$ are nested.
+\item[(c)] If $N=3$ and $R_\pm$ are not nested, then $\Pa(A)$ fails unless $R_+$ and $R_-$ are nonempty, disjoint, and $R_+\cup R_-=\Z/3\Z$. Every set of this exceptional kind is obtained from $\AIII$ by translation, complementation and finite modification.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Here $s-r$ has order $2$ in $\Z/N\Z$, so $C=\{r,s\}$ and Theorem~\ref{thm:coset} applies. (b) If the patterns are not nested, there are a plus-only class and a minus-only class, and they are $0$ and $1$; apply (a). The converse is Theorem~\ref{thm:nested}. (c) Let $r$ be plus-only and $s$ minus-only, and let $t$ be the third class. Then $d=1$ and $C=\Z/3\Z$, so Theorem~\ref{thm:coset} applies if $t$ is of type neither or both. Otherwise $t$ is plus-only or minus-only, and $(R_+,R_-)$ is $(\{r,t\},\{s\})$ or $(\{r\},\{s,t\})$. If $R_+=\{\rho\}$ is a single class, translation by $-\rho$ gives the end patterns $(\{0\},\{1,2\})$ of $\AIII$; if $R_-$ is a single class, pass to the complement first.
+\end{proof}
+
+Theorem~\ref{thm:D} follows from Theorem~\ref{thm:nested} and Corollaries~\ref{cor:nested} and~\ref{cor:N23}.
+
+\begin{remark}\label{rem:AIII}
+Theorem~\ref{thm:coset} does not apply to $\AIII$ at any period. Indeed, regard $\AIII$ as eventually $3k$-periodic. Each class modulo $3k$ is plus-only (if it is divisible by $3$) or minus-only (otherwise), so the hypothesis of Theorem~\ref{thm:coset} requires $C=\{r,s\}$, that is, $s-r\equiv3k/2\pmod{3k}$. Then $k$ is even and $3\mid s-r$, which contradicts $3\mid r$ and $3\nmid s$.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}
+Does $\Pa(\AIII)$ hold?
+\end{problem}
+Neither Theorem~\ref{thm:nested} nor Theorem~\ref{thm:coset} applies (Remark~\ref{rem:AIII}). With $N=3$ and the notation \eqref{eq:types}--\eqref{eq:UV}, a pair for $\AIII$ has $F_0,G_1,G_2\in H^1$ and $\overline{G_0},\overline{F_1},\overline{F_2}\in H^1_0$, and $\cT=U^*+\overline{V^*}$ with $U=F_0\overline{G_0}$ and $V=\overline{F_1}G_1+\overline{F_2}G_2$. The argument of Proposition~\ref{prop:twoclass} shows that $\int f\bar g\,dm=0$ whenever $|U^*V^*|^{1/2}\in L^1$; we do not know whether this always holds.
+
+\begin{problem}
+Is $\Pa(A)$ equivalent to the nestedness of the end patterns for every eventually periodic set $A$?
+\end{problem}
+By Corollary~\ref{cor:N23} the answer is yes for $N=2$, and for $N=3$ it is yes if and only if $\Pa(\AIII)$ fails. Configurations with $N=4$ that are not covered by Theorem~\ref{thm:coset} include $A=4\Zp\cup(1+4\Zm)\cup(3+4\Z)$, whose classes $0,1,2,3$ are plus-only, minus-only, of type neither and of type both.
+
+\begin{problem}
+Describe $\Pa(A)$ for sets $A$ that are not eventually periodic, for example lacunary sets or sets defined by density conditions.
+\end{problem}
+
+\begin{problem}
+For admissible weights $w$ and sets $A\subset\Z$, which values can $\dim\bigl(L^2_A(w)\ominus E_A(w)\bigr)$ take? Can it be infinite? Compare \cite[Theorem~1.1]{BBB} and \cite[Question~1]{Se}.
+\end{problem}
+
+\begin{problem}
+Characterize the admissible weights $w$ for which $\{e_n\}$ is hereditarily complete in $L^2(w)$. By Remark~\ref{rem:A2}, every $A_2$ weight has this property.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HMW}
+
+\bibitem[BBB]{BBB}
+A.~Baranov, Yu.~Belov, and A.~Borichev, \emph{Hereditary completeness for systems of exponentials and reproducing kernels}, Adv. Math. \textbf{235} (2013), 525--554.
+
+\bibitem[Du]{Du}
+P.~L. Duren, \emph{Theory of $H^p$ spaces}, Pure and Applied Mathematics, vol.~38, New York--London, 1970.
+
+\bibitem[HMW]{HMW}
+R.~Hunt, B.~Muckenhoupt, and R.~Wheeden, \emph{Weighted norm inequalities for the conjugate function and Hilbert transform}, Trans. Amer. Math. Soc. \textbf{176} (1973), 227--251.
+
+\bibitem[Ka]{Ka}
+Y.~Katznelson, \emph{An introduction to harmonic analysis}, 3rd ed., Cambridge Mathematical Library, Cambridge, 2004.
+
+\bibitem[Kaz]{Kaz}
+K.~S. Kazarian, \emph{Summability of generalized Fourier series and Dirichlet's problem in $L^p(d\mu)$ and weighted $H^p$-spaces $(p>1)$}, Anal. Math. \textbf{13} (1987), no.~3, 173--197.
+
+\bibitem[Ma]{Ma}
+A.~S. Markus, \emph{The problem of spectral synthesis for operators with point spectrum}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{34} (1970), 662--688 (Russian); English transl., Math. USSR-Izv. \textbf{4} (1970), 670--696.
+
+\bibitem[Naz]{Naz}
+F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of Wisconsin--Madison (undated), Problem~11; archived copy of 28 August 2008: \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+
+\bibitem[Ni]{Ni}
+N.~Nikolski, \emph{Hardy spaces}, Cambridge Studies in Advanced Mathematics, vol.~179, Cambridge, 2019 (translated from the French).
+
+\bibitem[PRY]{PRY}
+R.~Pai, I.~Rocha, and P.-T. Yu, \emph{Woven weighted exponentials}, preprint, arXiv:2608.14393 (2026).
+
+\bibitem[Se]{Se}
+A.~V. Semenov, \emph{Hereditary completeness for systems of exponentials in weighted $L^2$-spaces}, preprint, arXiv:2503.18131 (2025).
+
+\end{thebibliography}
+
+\end{document}

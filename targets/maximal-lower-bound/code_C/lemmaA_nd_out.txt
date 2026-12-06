@@ -1,0 +1,12 @@
+n=3 m=2 N=[1, 2, 2] P=32: 8321 boxes; max(LHS-RHS)/|Q0| = -1.59e-08; max (LHS - D|R\G|)/(lam*sigma) = 0.250
+n=3 m=2 N=[2, 2, 2] P=64: 8280 boxes; max(LHS-RHS)/|Q0| = -2.47e-08; max (LHS - D|R\G|)/(lam*sigma) = 0.250
+n=3 m=3 N=[1, 2] P=18: 8319 boxes; max(LHS-RHS)/|Q0| = -5.54e-08; max (LHS - D|R\G|)/(lam*sigma) = 0.333
+n=3 m=4 N=[1, 2] P=32: 8311 boxes; max(LHS-RHS)/|Q0| = -6.99e-08; max (LHS - D|R\G|)/(lam*sigma) = 0.375
+n=3 m=2 N=[1, 4, 2] P=64: 8217 boxes; max(LHS-RHS)/|Q0| = -9.61e-09; max (LHS - D|R\G|)/(lam*sigma) = 0.250
+n=3 m=3 N=[1, 1, 2] P=54: 8142 boxes; max(LHS-RHS)/|Q0| = -8.71e-09; max (LHS - D|R\G|)/(lam*sigma) = 0.333
+n=2 m=2 N=[2, 2, 2] P=64: 9254 boxes; max(LHS-RHS)/|Q0| = -5.79e-07; max (LHS - D|R\G|)/(lam*sigma) = 0.250
+n=2 m=3 N=[2, 3] P=54: 9291 boxes; max(LHS-RHS)/|Q0| = -1.24e-06; max (LHS - D|R\G|)/(lam*sigma) = 0.333
+
+real	0m26.060s
+user	0m2.908s
+sys	0m0.180s
