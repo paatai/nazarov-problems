@@ -368,8 +368,8 @@ on a $40n\times80n$ grid (8-connectivity for $\{f>0\}$, 4-connectivity for $\{f<
 
 | $n$ | samples | $1-t$ | $\mathbb E(\Delta N)^2$ | bound ($J^2=4$) | ratio |
 |---|---|---|---|---|---|
-| 6 | MC6_M | $10^{-4}$ | MC6_A | 0.3601 | MC6_RA |
-| 6 | MC6_M | $4\cdot10^{-4}$ | MC6_B | 0.7203 | MC6_RB |
+| 6 | 20000 | $10^{-4}$ | $0.281\pm0.008$ | 0.3601 | $0.780\pm0.022$ |
+| 6 | 20000 | $4\cdot10^{-4}$ | $0.557\pm0.012$ | 0.7203 | $0.774\pm0.016$ |
 | 10 | 8000 | $10^{-4}$ | $0.834\pm0.024$ | 0.9723 | $0.857\pm0.024$ |
 | 10 | 8000 | $4\cdot10^{-4}$ | $1.685\pm0.039$ | 1.9447 | $0.866\pm0.020$ |
 
@@ -378,7 +378,7 @@ What this shows:
 - All observed jumps $N(X)-N(X^t)$ are even, consistent with $J\in\{-2,0,2\}$ (R1) and antipodal pairing.
 - The ratio is $<1$ and grows with $n$. Its $t\to1$ limit is the $\gamma$-weighted fraction of $\Delta_{reg}$ with $J\ne0$, which is
   large but not 1: $J=0$ occurs when the two antipodal saddles' changes cancel.
-- The sample variances agree with the constructor's Monte Carlo: $\operatorname{Var}N/n^2\approx$ MC6_V ($n=6$) and $0.113$ ($n=10$; the constructor reports $0.115$ at $n=10$).
+- The sample variances agree with the constructor's Monte Carlo: $\operatorname{Var}N/n^2\approx0.101$ ($n=6$) and $0.113$ ($n=10$; the constructor reports $0.115$ at $n=10$).
 
 This is a sanity check of the constants only, not a proof. Grid artefacts can bias $\mathbb E(\Delta N)^2$ either way: an unresolved
 narrow neck hides a true jump, and a spurious local change adds one. I reran the first 3000 $n=6$ samples (same seed) on a grid

@@ -15,3 +15,9 @@
 2014 zeros 13 conf 0 62s
 2015 zeros 13 conf 0 64s
 2016 zeros 10 conf 0 52s
+2017 zeros 9 conf 0 60s
+2018 zeros 12 conf 0 58s
+2019 zeros 11 conf 0 52s
+2020 zeros 11 conf 0 60s
+2021 zeros 9 conf 0 53s
+2022 zeros 11 conf 0 47s

@@ -675,3 +675,11 @@ Main points for the auditor:
 - [CH] R. Courant, D. Hilbert, Methods of Mathematical Physics I, VI §6 (nodal domain theorem).
 - [Ja] S. Janson, Gaussian Hilbert Spaces (1997) (Wiener chaos, Mehler formula).
 - Minkowski's determinant inequality; Hermite–Genocchi formula (e.g. C. de Boor, Divided differences, Surveys Approx. Theory 1 (2005)).
+
+
+## Post-audit fixes (coordinator, 2026-12-06 02:40 PT; from audit_hostile.md, verdict VALID WITH FIXES)
+- Correct the statement attributed to Beliaev–McAuley–Muirhead (see audit_hostile.md for the exact theorem); the topological-event
+  covariance formula (2020) is due to Beliaev–Muirhead–Rivera.
+- Prop. C (vanishing of the odd and second Wiener-chaos components of N) is already known (arXiv:2512.17076): cite it as known.
+- The constant C is non-effective (the threshold n_0 for (ND_n) comes from compactness).
+- Replace "not a transcription" by a neutral description: the argument adapts the BMM planar method to the sphere.

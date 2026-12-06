@@ -267,3 +267,105 @@ So $\tau_C\ge L^2/(82\gamma)$, while Theorem 1.1 gives $\tau_C\le C(L^2/\gamma+\
 - (R6.3) is false (even radially).
 - Claim 2: independently reconstructed, **true** (lower bound $L^2/(82\gamma)$ in an explicit nonempty sub-regime of Theorem 1.1).
 - Inputs not proved here: standard SDE/Fokker–Planck facts (F1)–(F4); Theorem 1.1 itself (only for the word "matching").
+
+---
+
+## 5. Phase 2 — comparison with `constructor_A.md` and verdicts (level 1)
+
+Written after Sections 0–4 were complete; Sections 0–4 were not changed after reading `constructor_A.md`. Per the task instructions
+the verdict is recorded here (this is the only file I was allowed to write); it can be copied to `AUDIT.md` unchanged.
+
+### 5.1 Claim 1 (A's Lemmas 1–5, Theorem A)
+
+**Same mechanism.** A and I use the same mechanism:
+- start at radius $\ell\approx(\gamma T/2)^{1/2}$;
+- the hitting time of the unit circle has mean $\approx T$ and standard deviation $\approx2\sqrt2\,T/\sqrt\gamma$;
+- the angle accumulated by that time has variance $\frac4\gamma\log r_0^2$;
+- after arrival the particle is captured in an $O(\sqrt{T}\gamma^{-1/4})$-neighbourhood of the rim $|x|=r_1$, where its angular spread is
+  $O(\sqrt T\gamma^{-1/4})$;
+- so a set of area $\asymp T/\sqrt\gamma$ carries probability $\ge1/2$.
+
+**Line-by-line check of A.**
+- **Lemma 2** coincides with my Lemma A. A's bound (b) equals my exact variance $4(s_0^2-1)/(\nu^2(\nu-4))$ with $\nu=(\gamma-8)/2$.
+  A's proof avoids my uniform-integrability step: it localizes, uses $Z_\tau\ge1$, then monotone convergence and an $L^2$-bounded
+  martingale. I checked the Itô identities $d(Z^2)=(16-\gamma)Z\,dt+dM'$ and $d\log Z=-\frac\gamma2Z^{-1}dt+2\sqrt2R^{-1}dW$. Correct.
+- **Lemma 3** (drawdown, via Lévy's $M-W\overset d=|W|$) is correct and sharper than my (F4a): exponent $x^2/(2u)$ instead of $x^2/(8u)$.
+- **Lemma 4** (drawup of $\sqrt2W-\beta t$) is correct. The scale function is $e^{\beta v}$, and the level-crossing probability is
+  $(e^{\beta\delta}-1)/(e^{\beta h}-1)$. The union bound over the levels $-j\delta$, $j<\lceil m/\delta\rceil$, followed by
+  $\delta\to0$, gives $\beta m/(e^{\beta h}-1)$. I also checked the covering argument on $\{-I_u<K\delta\}$.
+- **Lemma 5** is correct. I checked:
+  - the drift bounds (F1), including $b-\sqrt2=-(r-r_1)[\frac1{rr_1}+\frac\gamma2(1+\frac{r_1}r)]$;
+  - the three failure modes (G1)–(G3) via last-passage decompositions;
+  - the angular bound by Doob's $L^2$ inequality, stopped at the exit below $r_1-w$.
+- **Theorem A** is correct. I checked:
+  - $\mathbb E_yT_1\in[T,T+\delta_m]$ and $\operatorname{Var}_yT_1\le\sigma_*^2$ uniformly on $D$;
+  - Chebyshev on the window $\mathcal W$ (probability $\le1/4$) and on the angle (probability $\le1/8$);
+  - capture by the strong Markov property at $T_1$, plus rotation invariance;
+  - $t_*-T_1\in[u_0,u_1]$ on $E_1\cap E_2$;
+  - $|A|=4r_1w\alpha$.
+- **Arithmetic** (Step 0). I recomputed it from A's exact definitions (40-digit arithmetic, $\gamma\in\{10^8,10^{10},10^{12},10^{20}\}$,
+  $T$ from $1$ to $10^{-4}\gamma^{1/2}$) and obtained:
+  - $\Delta\sqrt\gamma/T=11.3137$, $w\le0.1771<r_1-\frac12$, $u_0/\Delta\le7\cdot10^{-5}$, $(\alpha_0+\alpha_1)/\alpha_2\le0.0063$;
+  - total tail $\le9.1\cdot10^{-5}$;
+  - general data: probability $\ge0.5078$, $|A|\sqrt\gamma/T\le1918.3$, hence a constant $\ge2.647\cdot10^{-4}\ (\ge2.4\cdot10^{-4})$;
+  - radial data: probability $\ge0.7031$, $|A_{\rm rad}|\gamma^{1/4}T^{-1/2}\le157.38$, hence a constant $\ge4.467\cdot10^{-3}\
+    (\ge4.4\cdot10^{-3})$.
+
+  These agree with A's stated values.
+
+**Differences (none affects validity).**
+- **Time of the bound.** A obtains the bound at a deterministic time $t_*\in[T,T(1+12\gamma^{-1/2})]$, not at the prescribed $T$.
+  Since $t_*\ge T$, A's bound also reads $\ge2.4\cdot10^{-4}\gamma^{1/2}/t_*$ at the time $t_*\ge1$, which is what the claim asserts.
+  My Theorem 1 gives the bound at exactly $T$ (constant $4.5\cdot10^{-4}$).
+- **Capture argument.** A uses a capture event that is uniform in time on $[u_0,u_1]$ (Lemmas 4–5). I use a fixed-time estimate after
+  arrival, via $\psi(T-\sigma,X_\sigma)$.
+- **Initial data.** A bounds all starting points of a small polar box uniformly. I use one point plus lower semicontinuity (F2).
+- **Constants.** A's radial constant ($4.4\cdot10^{-3}$) and mine ($4.9\cdot10^{-3}$) are consistent with each other and with A's
+  conjectured sharp value $0.0771$ (§8, numerical).
+
+### 5.2 Claim 2 (A's Theorem B, Corollary B′)
+
+**Different route, same conclusion.** A compares $\rho_1$ with the linear flow in the frozen potential $H_+=\gamma(-\Delta)^{-1}\eta$
+and then uses an exact hitting-time bound for the squared Bessel process. I used a Gaussian Lyapunov weight together with Newton's
+theorem.
+
+**Checks of A's proof.**
+- **Step 1** is correct: $\partial_r\Phi\ge H_+'$, by $\rho_2(t)\le\theta\eta$ and (4.2).
+- **Step 2** is correct:
+  - $\rho_1\le\hat\rho$ by positivity of the linear flow with source $\epsilon\rho_1\rho_2\ge0$;
+  - mass comparison either by Prop. 4.2 (its hypotheses hold: $H_2=\Phi$ radial, $\partial_rH_2\ge\partial_rH_1$, equal data), or
+    by 1D pathwise comparison with a time-dependent drift, which is Lipschitz on compact subsets of $(0,\infty)$; neither process
+    hits $0$.
+- **Step 3** is correct.
+- **Step 4** is correct:
+  - $f=q^{\nu-1}e^{-\lambda y/q}$ with $q=1+2\lambda(s-t)$ satisfies $\partial_tf+2yf_{yy}+(2-2\nu)f_y=0$ (verified);
+  - optimizing over $\lambda$ gives $e^{-(\nu-1)\mathsf h(y_0/(2s(\nu-1)))}$;
+  - the factor 2 comes from $\mathbb E_{y_\eta}T_0\le y_\eta/(2\nu-2)$ and Markov's inequality at $s'$.
+- **(B3) arithmetic.** I rechecked: $u\ge3.125/0.3025=10.3306$, $\mathsf h(10.3306)=6.9955$, $0.3025\,\mathsf h=2.1161$. The map
+  $n\mapsto n\,\mathsf h(c/n)$ is decreasing for $n<c$, since its derivative is $-\log(c/n)$. Also $25\pi=78.54$.
+- **(B4)** is correct ($\mathsf h(u)\ge u/2$ for $u\ge6$).
+- **Corollary B′.** The regime $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$, $\max(303,\gamma\log\gamma)\le L^2<78e^{2.11\gamma}/B$,
+  with data in $\{L/2\le|x|\le L\}$, satisfies every hypothesis of Theorem 1.1 and of (B3). So it gives
+  $L^2/(100\gamma)<\tau_C\le C(L^2/\gamma+\log\gamma)$.
+
+**Comparison with mine.** A's smallness condition ($\epsilon M_0L^2/\gamma<25\pi e^{2.11\gamma}$) is much weaker than mine
+($\epsilon M_0L^2<4\pi(\omega+4)\gamma e^{\gamma/8}$). In both, the lower bound is self-contained, and Theorem 1.1 (as published)
+is used only for the matching upper bound.
+
+### 5.3 Side remarks on parts of A outside the two claims
+
+- **Corollary A3.** Its last sentence holds only for $t_0\ge1$, which its first sentence assumes; as a free-standing statement it is
+  false for $t_0<1$. Counterexample: Theorem 3.1 gives $\|P_t\|_{1\to\infty}\le K:=C\gamma$ for all $t\ge t_0:=1/\gamma$, while
+  $\min\{10^{-4},2.4\cdot10^{-4}/K\}\gamma^{1/2}=2.4\cdot10^{-4}/(C\gamma^{1/2})>1/\gamma$ as soon as $\gamma^{1/2}>4167\,C$. For
+  $t_0<1$ the correct conclusion is $K\ge2.4\cdot10^{-4}\gamma^{1/2}$. Wording fix: restrict to $t_0\ge1$ (or to a γ-free $K$ and
+  $\gamma\ge\max\{10^8,(K/2.4\cdot10^{-4})^2\}$).
+- **Proposition C.** I rechecked the constant: $\frac1\pi+\frac{512}{\pi e^2}+\frac{128}{\pi e}\approx37.4\le40$.
+- **Not audited line by line here:** A4, E1, and §8. They are not part of the claims under review.
+
+### 5.4 Verdicts (level 1)
+
+| Claim | Verdict | Basis |
+|---|---|---|
+| (1) general data: (R6.3) false; ratio $\ge2.4\cdot10^{-4}\gamma^{1/2}/T$ for $\gamma\ge10^8$, $1\le T\le10^{-4}\gamma^{1/2}$ | **VALID** | independent proof (Theorem 1, constant $4.5\cdot10^{-4}$ at exactly $T$); A's proof checked, its constants recomputed ($\ge2.647\cdot10^{-4}$) |
+| (1) radial data: ratio $\gtrsim\gamma^{1/4}T^{-1/2}$ | **VALID** | independent proof (Theorem 1′, $4.9\cdot10^{-3}$); A's $4.4\cdot10^{-3}$ rechecked ($\ge4.467\cdot10^{-3}$) |
+| (2) radial: $\tau_C\gtrsim L^2/\gamma$ on a nonempty regime, matching $\tau_C\lesssim L^2/\gamma+\log\gamma$ | **VALID** | independent proof (Proposition 2, $\tau_C\ge L^2/(82\gamma)$); A's Theorem B / B′ checked ($\tau_C>L^2/(100\gamma)$); the matching upper bound is the published Theorem 1.1 |

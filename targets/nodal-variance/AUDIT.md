@@ -14,4 +14,16 @@ random spherical harmonics of degree n (previous best: n^{4−2/15}, Nazarov–S
 - Verdict: **VALID**.
 
 ## Hostile audit (+ literature)
-- Pending (`audit_hostile.md`).
+- Agent: fresh subagent, 2026-12-06 01:49 PT. File: `audit_hostile.md`.
+- Checked: BV/heat-flow identity; Kac–Rice constants; integrability near the diagonal; Courant for small n; constant 1/(π√2);
+  independent numerics and Monte Carlo agree.
+- Novelty: no prior Var N ≤ C n^{7/2} for spherical harmonics found (17 arXiv queries, citing works of three key papers, web) — NEW AS FAR
+  AS WE CAN TELL, but a direct spherical adaptation of Beliaev–McAuley–Muirhead's planar R^{7/2} bound; previous best n^{4−2/15}
+  (Nazarov–Sodin). Prop. C (vanishing of odd/second chaos) is already known (arXiv:2512.17076). The 2020 covariance-formula paper is by
+  Beliaev–Muirhead–Rivera.
+- Verdict: **VALID WITH FIXES** — correct the misquoted BMM theorem; cite Prop. C as known; state that C is non-effective (n_0 from
+  compactness); soften "not a transcription". All attribution/wording; no mathematical change.
+
+## Conclusion
+Hostile VALID WITH FIXES + blind VALID ⇒ **verified (passed hostile audit and blind reconstruction)**, 2026-12-06 02:40 PT:
+Var N(f_n) ≤ C n^{7/2} for all n (C non-effective), improving n^{4−2/15}; presented as a spherical adaptation of the BMM planar method.

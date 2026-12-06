@@ -1303,7 +1303,7 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: Var N(f_n) ≤ C n^{7/2} (improves n^{4−2/15})'
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-variance
 - id: N097

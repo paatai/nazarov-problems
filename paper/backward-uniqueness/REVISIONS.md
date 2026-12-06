@@ -186,3 +186,52 @@ Version 2 adds the results that have since been verified: these are claims (C1)�
 - **Cleanup.** `latexmk -c` was run afterwards. The folder contains `main.tex`, `main.pdf`, the two audit reports, `STATUS.md`, this file and `v1/`. Neither `v1/` nor `STATUS.md` was modified.
 - **Author, acknowledgments and names.** The author line and the acknowledgments are unchanged from version 1, and the company-name check gives the same result. The PDF metadata lists only the new title and the author.
 - **Git.** No git write command was run.
+
+# Version 2 — revisions after audit
+
+Version 2 received two independent audits: `AUDIT_paper_1_v2.md` (PASS WITH MINOR REVISIONS) and `AUDIT_paper_2_v2.md` (PASS, optional suggestions only). Below, A1 and A2 refer to these two reports. The audited file is the committed version 2 `main.tex`, whose sha256 prefix `59a2d6000c04c0ce` matches the one recorded in audit 1. No mathematical statement or proof was changed.
+
+## Required changes (audit 1)
+
+| Audit item | Where | How it was addressed |
+|---|---|---|
+| A1 R1 (also A2 O1): case (c) does not sample the solution of (a) | §1.2, the paragraph after Theorem 1.2 | Now reads: "Case (c) is a compact version of (a): a bump of the same type, with a smoother profile and a smaller width, is sampled on a fine geometric grid of eigenvalues (Theorem 5.11)." |
+| | §1.3, the paragraph on the transport mechanism | For consistency, "case (c) by sampling the bump" is now "case (c) by sampling a smoother and narrower bump of the same type". |
+| A1 R2 (also A2 O2): the two statements about [NZ, Remark 1.2] disagree | §1.1 | Now reads: "In [NZ, Remark 1.2], the authors state that the constant $\frac14$ can be replaced by any $\gamma<1$ with essentially no change in the arguments, and they sketch the necessary changes in a footnote." This matches the source remark and its footnote. |
+| | §6.3, after Corollary 6.7 | Now reads: "By [NZ, Remark 1.2], the constant $\frac14$ in (1.2) can be replaced by any $\gamma<1$; the necessary changes are sketched there in a footnote. Since only a sketch is given, we state Corollary 6.7 under (1.2)." Corollary 6.7 itself is unchanged. This also supersedes the statement in the Version 2 section above ("Hypotheses, and what is not claimed") that the remark is not proved in [NZ]. |
+
+## Optional suggestions applied
+
+- **A1 O1 (also A2 O4, first note).** §1.4, *Smoothness*, now says "no **continuous** nonlinearity for which it is a solution is of class $C^{1,\alpha}$ near the origin". This matches the hypothesis of Proposition 7.4.
+- **A1 O2 (also A2 O3).** The last sentence of Theorem 1.3 now says that the $C^1$ assumption holds "after modification on a null set", as the proof of Corollary 6.7 already did.
+- **A1 O3.** Theorem 1.2 now also gives $t'=e^{-1}\delta^{-2}$ in case (c), with $\delta$ from (5.6). This is the value $t'=\lambda_0/\mu$ used in Theorem 5.11.
+- **A1 O4 (notation).** These clashes were removed:
+  - the form domain in Proposition 6.4 is now $\mathcal V$, so it no longer clashes with the isometry $V$ of Theorem 1.2(b) and Corollary 5.6;
+  - the unused macro for $\mathcal W$ was deleted;
+  - the energy in Proposition 6.2 is now $\mathcal E(t)=\langle Ae(t),e(t)\rangle$, as in Lemma 6.5 (it was $Q$);
+  - Lemma 6.5 no longer introduces $Q:=I-P$;
+  - the introduction to §6.3 no longer introduces $B(t)$, and writes the frequency directly as $\langle(I-P(t))A^{-1/2}y,A^{-1/2}y\rangle/\|y\|^2$;
+  - the constant of Lemma 5.9 is now $K_\varphi$, consistent with $K_4$.
+
+  The other letters were not renamed: $K=A^{-1}$ in §1.4 and $K=-\Delta$ in the Miller paragraph (both version 1 text), the m-sectorial operator $K$ in Proposition 6.4, Miller's coefficient $Q(t,\zeta)$, the collision map $Q(w,w)$, the bilinear map $B$ and the constants $B_0$–$B_2$. Each is defined where it is used, and audit 1 notes that nothing is ambiguous.
+- **A1 O5.**
+  - In the proof of Proposition 6.4, the text now says that $d=y-y_a$ is defined on $[a,\infty)$ and does not depend on $a_1$. It then says that $\|d(t)\|\le\|d(a_1)\|$ for $a<a_1\le t\le b$, and hence $d=0$ on $(a,b]$.
+  - In §7.3, "Proposition 6.4 answers this for constant $P$" is followed by "(extend $e$ by $0$ beyond $b$ and shift time)".
+- **A2 O4 (second note).** In Remark 7.6, "(or at $0$)" is replaced by an explicit argument.
+  - A segment that does not contain $0$ is split at the finitely many spheres it crosses.
+  - For a segment that contains $0$, the argument uses $\|\mathcal F(z)\|\le3k_0\|z\|$. This holds for all $z$, because $\mathcal F=\mathcal F_0$ for $\|z\|\ge r_1$, and on each annulus $\mathcal F$ is a convex combination of maps $\mathcal F_N$ with $\mathcal F_N(0)=0$ and $\mathrm{Lip}(\mathcal F_N)\le3k_N\le3k_0$.
+  - The conclusion $\mathrm{Lip}(\mathcal F)\le21k_0\le\frac78\gamma$ is unchanged.
+- **A2 O5.** One sentence after the proof of Theorem 5.5 says that the constants of Lemma 5.4 are not optimized. It adds that, numerically, the best constant in the chord condition for that solution is about $0.13\gamma$. I recomputed this from the identity in the proof of Lemma 5.3: $0.1324\gamma$ for $\gamma=1$ (attained as $h\to0$), and about $0.131\gamma$ for smaller $\gamma$. This agrees with both audits and with the hostile audit.
+- **A2 O6.** Remark 5.8 now notes that the spectral theorem holds in real Hilbert spaces as well.
+
+## Optional suggestion not applied
+
+- **A2 O4, third note.** This suggests sharpening "factor 6" in Remark 7.5 to $24/11$. That would replace a proved lower bound by a sharper one that needs its own proof, so it changes the mathematics. Remark 7.5 is unchanged.
+
+## Compilation and checks (after audit)
+
+- **Build.** `latexmk -pdf main.tex` exits with code 0 and gives 21 pages; it was 20 before, and the added sentences push the last five references onto page 21. There are no LaTeX or package warnings, no undefined references or citations, no overfull or underfull boxes, and no "??" in the PDF text.
+- **Cleanup.** `latexmk -c` was run afterwards. The folder contains `main.tex`, `main.pdf`, the four audit reports, `STATUS.md`, this file and `v1/`. Neither `v1/` nor `STATUS.md` was modified.
+- **Diff.** A word-level diff of the audited `main.tex` against the revised one shows only the changes listed above.
+- **Author, acknowledgments and names.** The PDF metadata, the author line and the acknowledgments are unchanged. Company names appear only in the required acknowledgment line.
+- **Git.** No git write command was run.

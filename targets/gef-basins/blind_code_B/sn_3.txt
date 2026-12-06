@@ -15,3 +15,9 @@
 1614 zeros 11 conf 0 60s
 1615 zeros 10 conf 0 64s
 1616 zeros 10 conf 0 52s
+1617 zeros 12 conf 0 60s
+1618 zeros 12 conf 0 59s
+1619 zeros 13 conf 0 49s
+1620 zeros 12 conf 0 61s
+1621 zeros 12 conf 0 53s
+1622 zeros 9 conf 0 46s
