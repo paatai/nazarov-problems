@@ -46,7 +46,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - small-order-argument (P031-Q1 / N061): constructor claims κ*(ρ) ≥ 1 − 86ρ and κ*(ρ) < 1; hostile (bc-ae8015e7…) and blind (bc-b207f3c0…) running.
 - triangle-dissection (W001-Q2 / N230): constructor running (bc-187bb856…).
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): constructor running (bc-6550d817…), launched 11:25 PT.
-- burgers-continuity (P046-Q4 / N171): constructor running (bc-d875cdfe…), launched 11:25 PT.
+- burgers-continuity (P046-Q4 / N171): constructor claims YES (H^r continuity at t = 0 on 𝕋); hostile (bc-c947c1a0…) and blind (bc-b9af6034…) running.
 
 ## Open but attacked (no full solution): energy-chain uniform bound (W001-Q7; round 4 reduced zero-data case to front stability ML-W);
 lp-boundary conjecture (ML); mps-inequality (C(1) > 0?); basin-tails exact order; smooth BU general C^∞ case (ML∞); cww exact value.

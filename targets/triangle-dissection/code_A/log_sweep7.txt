@@ -1,0 +1,73 @@
+24 free polyiamonds with 7 cells
+[poly7#0 (U=4,D=3) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#1 (U=4,D=3) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#2 (U=4,D=3) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#3 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#4 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#5 (U=4,D=3) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#6 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#7 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#8 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#9 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#10 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#11 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#12 (U=2,D=5) tri L=14] result=False time=0.0s
+[poly7#13 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#14 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#15 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#16 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#17 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#18 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#19 (U=4,D=3) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#20 (U=4,D=3) tri L=14] result=False time=0.0s
+[poly7#21 (U=3,D=4) tri L=14] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#22 (U=3,D=4) tri L=14] result=False time=0.0s
+[poly7#23 (U=4,D=3) tri L=14] result=False time=0.0s
+[poly7#0 (U=4,D=3) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#1 (U=4,D=3) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#2 (U=4,D=3) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#3 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#4 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#5 (U=4,D=3) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#6 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#7 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#8 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#9 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#10 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#11 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#12 (U=2,D=5) tri L=21] result=False time=0.0s
+[poly7#13 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#14 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#15 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#16 (U=3,D=4) tri L=21] result=False time=0.1s
+[poly7#17 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#18 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#19 (U=4,D=3) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#20 (U=4,D=3) tri L=21] result=False time=0.0s
+[poly7#21 (U=3,D=4) tri L=21] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#22 (U=3,D=4) tri L=21] result=False time=0.0s
+[poly7#23 (U=4,D=3) tri L=21] result=False time=0.0s
+[poly7#0 (U=4,D=3) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#1 (U=4,D=3) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#2 (U=4,D=3) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#3 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#4 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#5 (U=4,D=3) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#6 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#7 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#8 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#9 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#10 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#11 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#12 (U=2,D=5) tri L=28] result=False time=0.0s
+[poly7#13 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#14 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#15 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#16 (U=3,D=4) tri L=28] result=False time=1.0s
+[poly7#17 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#18 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#19 (U=4,D=3) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#20 (U=4,D=3) tri L=28] result=False time=0.0s
+[poly7#21 (U=3,D=4) tri L=28] cell ('U', 0, 0) cannot be covered -> UNSAT
+[poly7#22 (U=3,D=4) tri L=28] result=False time=0.0s
+[poly7#23 (U=4,D=3) tri L=28] result=False time=0.0s

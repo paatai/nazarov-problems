@@ -37,24 +37,33 @@ def placements(tile, cells):
     return idx, sorted(sorted(p) for p in places)
 
 
-def solve_c3(tile, L, label, time_limit=None):
+def solve_c3(tile, L, label, time_limit=None, d3=False):
+    """d3=True: invariance under the full symmetry group of the triangle (r and the reflection p -> (p2, p1))."""
     cells = region_tri(L)
     idx, places = placements(tile, cells)
-    r = (2, 6 * L, 0)
-    rc = [idx[frozenset(K.gapply(r, p) for p in cell_verts(c))] for c in cells]
-    pset = {tuple(p): i for i, p in enumerate(places)}
+    gens = [(2, 6 * L, 0)] + ([(7, 0, 0)] if d3 else [])
+    perms = [[idx[frozenset(K.gapply(g, p) for p in cell_verts(c))] for c in cells] for g in gens]
     seen = set()
     orbits = []
     for p in places:
         t = tuple(p)
         if t in seen:
             continue
-        p1 = tuple(sorted(rc[c] for c in p))
-        p2 = tuple(sorted(rc[c] for c in p1))
-        seen.update([t, p1, p2])
-        u = set(t) | set(p1) | set(p2)
-        if len(u) == 3 * len(t):
-            orbits.append((t, p1, p2))
+        orb = {t}
+        frontier = [t]
+        while frontier:
+            q = frontier.pop()
+            for pm in perms:
+                q2 = tuple(sorted(pm[c] for c in q))
+                if q2 not in orb:
+                    orb.add(q2)
+                    frontier.append(q2)
+        seen |= orb
+        u = set()
+        for q in orb:
+            u |= set(q)
+        if len(u) == len(orb) * len(t):
+            orbits.append(tuple(sorted(orb)))
     pool = IDPool()
     y = [pool.id(("o", i)) for i in range(len(orbits))]
     cov = [[] for _ in cells]
@@ -89,15 +98,19 @@ def solve_c3(tile, L, label, time_limit=None):
 
 
 if __name__ == "__main__":
-    Kc, L = int(sys.argv[1]), int(sys.argv[2])
-    tl = float(sys.argv[3]) if len(sys.argv) > 3 else None
+    args = sys.argv[1:]
+    d3 = "--d3" in args
+    args = [a for a in args if a != "--d3"]
+    Kc, L = int(args[0]), int(args[1])
+    tl = float(args[2]) if len(args) > 2 else None
     tile = [cell_verts(c) for c in straight(Kc)]
-    label = f"{Kc}-iamond tri L={L} C3"
-    ok, res = solve_c3(tile, L, label, tl)
+    sym = "D3" if d3 else "C3"
+    label = f"{Kc}-iamond tri L={L} {sym}"
+    ok, res = solve_c3(tile, L, label, tl, d3=d3)
     with open("polyiamond_log.txt", "a") as f:
         f.write(f"{label}: {ok}\n")
     if ok:
         cells, chosen = res
-        fn = f"polyiamond_{Kc}_tri_{L}_c3.json"
+        fn = f"polyiamond_{Kc}_tri_{L}_{sym.lower()}.json"
         json.dump({"K": Kc, "region": "tri", "L": L, "cells": cells, "tiles": chosen}, open(fn, "w"))
         print("saved", fn)

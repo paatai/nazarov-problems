@@ -1,0 +1,5 @@
+[indep] result=SAT time=0.4s
+[indep] result=SAT time=0.7s
+[indep] result=SAT time=0.8s
+[indep] result=SAT time=0.3s
+[indep] result=UNSAT time=0.4s

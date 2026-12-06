@@ -61,7 +61,7 @@ def part_c():
           f"{mp.nstr(Fmax, 8)} at R = {mp.nstr(Rmax, 5)}")
     dF = [vals[i + 1] - vals[i] for i in range(len(vals) - 1)]
     print(f"  this function is decreasing on the grid: {all(d < 0 for d in dF)}")
-    print(f"  A + sup = {mp.nstr(A + Fmax, 10)}  (<= 1.5e6: {A + Fmax <= mpf('1.5e6')})")
+    print(f"  2 e^4 C_1 / log 3 + sup = {mp.nstr(A + Fmax, 10)}  (<= 1.5e6: {A + Fmax <= mpf('1.5e6')})")
     print(f"  1.5e6 * 3^4 e^(-12) = {mp.nstr(mpf('1.5e6') * 81 * exp(-12), 8)}  (> 1; R^4 e^(-4R) decreases on [1,oo))")
     worst = 0
     for R in [3 + j / mpf(10) for j in range(0, 1000)]:
@@ -87,13 +87,14 @@ def part_d():
 
 def part_e():
     print("\nPart E (truncation in sim_flow.py: N(r) = min(200, 30 + floor(r^2 + 12 r)) terms)")
+    # for r in [lo, hi]: N(r) >= N(lo), r^k <= hi^k and e^(r^2/2) >= e^(lo^2/2)
     worst = mpf(0)
-    for j in range(0, 76):
-        r = mpf(j) / 10
-        N = min(200, 30 + int(r * r + 12 * r))
-        tail = sum(6 * r ** k / sqrt(factorial(k)) for k in range(N, 400))
-        worst = max(worst, tail / exp(r * r / 2))
-    print(f"  max over r = 0, 0.1, ..., 7.5 of sum_(k>=N(r)) 6 r^k/sqrt(k!) / e^(r^2/2) = {mp.nstr(worst, 4)}")
+    for j in range(0, 75):
+        lo, hi = mpf(j) / 10, mpf(j + 1) / 10
+        N = min(200, 30 + int(lo * lo + 12 * lo))
+        tail = sum(6 * hi ** k / sqrt(factorial(k)) for k in range(N, 400))
+        worst = max(worst, tail / exp(lo * lo / 2))
+    print(f"  sup over 0 <= r <= 7.5 of sum_(k>=N(r)) 6 r^k/sqrt(k!) / e^(r^2/2) <= {mp.nstr(worst, 4)}")
     print("  (6 bounds |xi_k| for all k <= 400 except with probability <= 401 e^(-36) < 1e-13)")
 
 

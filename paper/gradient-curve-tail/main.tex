@@ -1,0 +1,600 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Tails of the length of the gradient curve to the sink for the Gaussian entire function potential},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{thmone}{Theorem 1}
+\newtheorem*{thmtwo}{Theorem 2}
+\newtheorem*{propthree}{Proposition 3}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Dep}{\operatorname{Dep}}
+\newcommand{\Cone}{\mathrm{C}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Crit}{Crit}
+\renewcommand{\Re}{\re}
+\renewcommand{\Im}{\im}
+\raggedbottom
+
+\begin{document}
+
+\title[Length of the gradient curve to the sink]{Tails of the length of the gradient curve to the sink for the Gaussian entire function potential}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60F10}
+\keywords{Gaussian entire function, gradient flow, travel time, Palm measure, mass transport, large deviations}
+
+\begin{abstract}
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg proved that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$, and asked for the order of decay of $\P\{\ell_z>R\}$, where $\ell_z$ is the length of the gradient curve from $z$ to the zero $a_z$ at which it terminates. We prove that $\P\{\ell_z>R\}\le CR^4e^{-4R}$ for $R\ge1$, with $C=1.5\cdot10^6$. Together with $\ell_z\ge|z-a_z|$ and their theorem on the distance to the sink, this gives
+\[
+4R-4\log R-C'\ \le\ -\log\P\{\ell_z>R\}\ \le\ C''R^{8/5}\qquad(R\ge1).
+\]
+The proof combines three facts. The travel time $\tau_z$ from $z$ to $a_z$ is exponential with mean $\frac12$, as stated by Nazarov, Sodin and Volberg. The travel time from the origin is independent of the landscape $U(a_0+\cdot)$ seen from its sink. The depth of the sink, measured on a small disc on which the gradient deviates from the radial direction by an angle of at most $\pi/3$, has a tail of order $e^{-2K}$ under the Palm law of the zeros. By the Cauchy--Schwarz inequality, $\ell_0-1$ is at most the square root of the travel time times the drop of $U$ before the disc. A long travel time and a deep sink are independent costs that must occur together, and the cheapest way to pay for them costs $\min_{x>0}(2x+2R^2/x)=4R$. We also show that $\E\ell_z=\pi/4$. The order of decay remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+The Gaussian entire function (GEF) is
+\begin{equation}\label{eq:gef}
+f(z)=\sum_{k\ge0}\xi_k\frac{z^k}{\sqrt{k!}},
+\end{equation}
+where $\xi_0,\xi_1,\dots$ are independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|w|^2}$ on $\C$. Its zero set $\cZ_f$ is a translation-invariant point process of intensity $1/\pi$ \cite{ST04,HKPV09}. Nazarov, Sodin and Volberg \cite{NSV07} studied the gradient flow $\dot Z=-\nabla U(Z)$ of the random potential
+\[
+U(z)=U_f(z)=\log|f(z)|-\tfrac12|z|^2 .
+\]
+Since $\Delta U=2\pi\sum_{a\in\cZ_f}\delta_a-2$ in the sense of distributions, the zeros of $f$ are the sinks of the flow, and away from them the flow expands area at the constant rate $2$. The \emph{basin} $B(a)$ of a zero $a$ consists of $a$ and of the points whose gradient curve terminates at $a$. Almost surely every basin is bounded by finitely many smooth gradient curves and has area $\pi$, and the basins cover the plane up to a set of measure zero \cite[Theorem~1.2]{NSV07}. If $a_z$ denotes the zero whose basin contains $z$, then \cite[Theorem~1.5]{NSV07}
+\begin{equation}\label{eq:nsv-distance}
+ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}\qquad(R\ge1).
+\end{equation}
+See also the survey \cite{NS10}.
+
+Section~12.2 of \cite{NSV07}, entitled ``Length of the gradient curve and the travel time'', is on pages 49--50 of arXiv:math/0510654v3. We quote it in full; Question~12.2 is the question that we address.
+
+\begin{quote}\small
+Given $z$, consider the gradient curve $\Gamma_z$ that passes through the point $z$. Let $\ell_z$ be the length of the part of the curve $\Gamma_z$ that starts at $z$ and terminates at $a_z$.
+
+\smallskip\noindent\textbf{Question 12.2.} \emph{Find the order of decay of the tails $\P\{\ell_z>R\}$ as $R\to\infty$.}
+
+\smallskip
+An interesting characteristic of the ``random landscape'' of the potential $U$ is the time $\tau_z$ needed for the point $z$ to roll down to the sink $a_z$ along the gradient curve $\Gamma_z$. By analogy with some models from astrophysics, Michael Douglas asked us about the \emph{order of decay of the tails $\P\{\tau_z>t\}$ as $t\to\infty$}. Since $\operatorname{div}(\nabla U)=-2$ everywhere on $\C\setminus\cZ_f$, one can show using Liouville's theorem that this probability \emph{equals} $e^{-2t}$ (cf.\ Section~8). The length $l$ measured along the gradient curve and the travel time $\tau$ are connected by relation $\frac{dl}{d\tau}=|\nabla U|$. Since we know the distribution of the gradient field (recall that $\nabla U=\overline{\frac{f'(z)}{f(z)}}-z$), it looks tempting to use this information to simplify the proofs of our main results and to achieve a better understanding of the properties of the random partition.
+\end{quote}
+
+Precisely, if $z$ lies in a basin and is not a zero, and $Z_z(\tau)$ is the gradient curve with $Z_z(0)=z$, then $\tau_z$ is the time at which $Z_z$ reaches $a_z$ and
+\[
+\ell_z=\int_0^{\tau_z}|\nabla U(Z_z(\tau))|\,d\tau .
+\]
+The laws of $\ell_z$ and $\tau_z$ do not depend on $z$ (Section~\ref{sec:prelim}), and we write
+\[
+\Lambda(R)=-\log\P\{\ell_z>R\}.
+\]
+
+\subsection{Results}
+
+\begin{thmone}
+For every $z\in\C$ and every $R\ge1$,
+\[
+\P\{\ell_z>R\}\le C R^4e^{-4R},\qquad C=1.5\cdot10^6 .
+\]
+\end{thmone}
+
+\begin{corollary}\label{cor:window}
+There is an absolute constant $C_0$ such that for $R\ge1$
+\[
+4R-4\log R-\log(1.5\cdot10^6)\ \le\ \Lambda(R)\ \le\ C_0R^{8/5}.
+\]
+\end{corollary}
+
+\begin{proof}
+The lower bound is Theorem~1. A curve is at least as long as the distance between its endpoints, so $\ell_z\ge|z-a_z|$, and the upper bound follows from the lower bound in \eqref{eq:nsv-distance}.
+\end{proof}
+
+Thus $\Lambda(R)$ grows at least linearly and at most like $R^{8/5}$. We do not know its order, and Question~12.2 remains open; Section~\ref{sec:gap} discusses what is missing.
+
+The proof of Theorem~1 rests on a property of the travel time. Let $a_0$ be the zero whose basin contains the origin and $\tau_0$ the travel time from $0$ to $a_0$. For $w\in\C$ put $T_wf(z)=f(z+w)e^{-z\bar w-|w|^2/2}$. Then $U_{T_wf}(z)=U_f(z+w)$, so $T_{a_0}f$ describes, up to a unimodular constant factor, the landscape $U(a_0+\cdot)$ seen from the sink. A function $\varphi$ on the space $H$ of entire functions is \emph{phase invariant} if $\varphi(cg)=\varphi(g)$ whenever $|c|=1$.
+
+\begin{thmtwo}
+\begin{itemize}
+\item[(a)] For every $z\in\C$ and $t\ge0$, $\P\{\tau_z>t\}=e^{-2t}$.
+\item[(b)] For every Borel phase-invariant function $\varphi:H\to[0,\infty]$ and every $t\ge0$,
+\[
+\E\big[\varphi(T_{a_0}f)\,\one\{\tau_0>t\}\big]=e^{-2t}\,\E\varphi(T_{a_0}f).
+\]
+Equivalently, $\tau_0$ is independent of the $\sigma$-algebra generated by the random variables $\varphi(T_{a_0}f)$, $\varphi$ Borel and phase invariant. In particular, $\tau_0$ is independent of the values $U(a_0+w)$, $w\in\C$, of the potential seen from the sink.
+\end{itemize}
+\end{thmtwo}
+
+\begin{propthree}
+For every $z\in\C$, $\E\ell_z=\pi/4$ and $\E\tau_z=\frac12$.
+\end{propthree}
+
+\emph{Novelty and related work.} Theorem~2(a) is stated in \cite[\S12.2]{NSV07}, quoted above, with a reference to the area identity $\frac{dA}{dt}=-2A$ of \cite[\S8.1]{NSV07}. The same Liouville computation gives the exponential law of the travel time in gravitational allocation \cite[\S4]{CPPR10a}, \cite[Lemma~4.2]{CPPR10b}, \cite[Lemma~12]{HPZ21}. We include a proof because Theorem~2(b) is proved in the same way. Theorem~2(b) is new as far as we can tell. It follows from the Liouville identity in each basin (Lemma~\ref{lem:liouville}) and the mass transport principle, in the spirit of \cite[Lemma~12 and identity~(1.8)]{HPZ21}, and it is what makes the exponent $4$ in Theorem~1 possible. Proposition~3 is the planar analogue of the identity \cite[(1.8)]{HPZ21}, which equates the mean flow length with a multiple of the mean force for gravitational allocation on the sphere, and of the computation behind \cite[Proposition~6]{HPZ21}, where the bound $\sqrt\pi/4$ for the mean allocation distance to the zeros of the spherical Gaussian polynomial at unit density is obtained in this way. After rescaling to unit density, our value $\pi/4$ becomes $\sqrt\pi/4$. Theorem~1 and the lower bound in Corollary~\ref{cor:window} are new as far as we can tell: we found no bound on the tail of $\ell_z$ in \cite{NSV07}, in the survey \cite{NS10}, or in the works citing \cite{NSV07} that we examined. The upper bound in Corollary~\ref{cor:window} is a direct consequence of \eqref{eq:nsv-distance}. The companion papers \cite{Iva,Iva2} treat Questions~12.3 and~12.4 of \cite{NSV07}, on the number of neighbouring basins; we use the measurability results, the mass transport principle and the identification of the law seen from the sink with the Palm law from \cite{Iva}.
+
+\subsection{Ideas of the proofs}
+All three results rest on a deterministic fact (Lemma~\ref{lem:liouville}). In each basin $B(a)$, the set of points whose travel time exceeds $t$ has area exactly $\pi e^{-2t}$, whatever the shape of the basin, because the time-$t$ map of the flow maps it onto $B(a)\setminus\{a\}$ with Jacobian $e^{2t}$. A mass transport argument, in which each zero $a$ sends mass $\varphi(T_af)\,dz$ to the points $z\in B(a)$ with $\tau_z>t$, turns this into Theorem~2(b). Heuristically, given the landscape seen from the sink, the origin is a uniform point of a basin of area $\pi$, and the travel time from a uniform point of any basin is exponential with mean $\frac12$; we prove only the averaged statement~(b).
+
+For Theorem~1 we use the Cauchy--Schwarz inequality along a gradient curve. Since $\frac{d}{d\tau}U(Z)=-|\nabla U(Z)|^2$ and the speed is $|\nabla U(Z)|$, the squared length of an arc is at most its duration times the drop of $U$ along it (Lemma~\ref{lem:cs}). The drop of $U$ along the curve from $0$ is infinite, because $U=-\infty$ at the sink. We therefore stop when the curve reaches the closed disc $\bar D(a_0,\rho(a_0))$, where $\rho(a_0)\le\frac12$ is the largest dyadic radius such that on this disc the gradient deviates from the radial direction by an angle of at most $\pi/3$. The rest of the curve has length at most $1$, and $U\ge-\Dep(a_0)$ on the boundary circle, so that
+\[
+\ell_0\le\sqrt{\tau_0\,\big(U(0)+\Dep(a_0)\big)_+}+1
+\]
+(Lemma~\ref{lem:terminal}). Here $U(0)=\log|\xi_0|$ has a doubly exponential tail and $\tau_0$ is exponential with mean $\frac12$. For the depth we use the Palm law: by a Kac--Rice computation and the identification of the law seen from $a_0$ with the Palm law \cite{Iva}, $T_{a_0}f$ has the law of $\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$ with $|\xi_1|^2$ size-biased (Corollary~\ref{cor:sink}). A deep sink forces $|\xi_1|^2\lesssim e^{-K}$, an event of size-biased probability $\lesssim e^{-2K}$ (Lemma~\ref{lem:deptail}). A union bound over the three events $\{\tau_0$ large$\}$, $\{U(0)$ large$\}$ and $\{\Dep(a_0)$ large$\}$ gives the exponent $2$ (Proposition~\ref{prop:warmup}). The exponent $4$ uses Theorem~2(b): $\tau_0$ is independent of $\Dep(a_0)$, so that, up to polynomial factors,
+\[
+\P\{\tau_0\Dep(a_0)>R^2\}\approx\sup_{K>0}e^{-2R^2/K}e^{-2K}=e^{-4R}.
+\]
+A long travel time and a deep sink are independent costs that must occur together; the best split of $R^2$ between them costs $4R$, and this is the limit of the method (Remark~\ref{rem:limit}).
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation and results from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:time} proves Theorem~2 and Proposition~3, Section~\ref{sec:depth} contains the estimates for the depth of the sink, and Section~\ref{sec:proof} proves Theorem~1. Section~\ref{sec:numerics} reports numerical evidence, which is not used in the proofs, and Section~\ref{sec:gap} discusses the gap in Corollary~\ref{cor:window}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Entire functions and translations}
+Let $H$ be the space of entire functions with the topology of locally uniform convergence, a Polish space, and let $\gamma$ be the law of $f$ on $H$. The map $(w,f)\mapsto T_wf$ is continuous, $U_{T_wf}=U_f(\cdot+w)$, $T_{w'}T_w=e^{-i\Im(w'\bar w)}T_{w+w'}$, and $T_w$ preserves $\gamma$ \cite[Lemmas~2.4--2.6]{NSV07}, \cite[\S2.1]{Iva}. We write $\ip uv=\Re(u\bar v)$ for $u,v\in\C$, $m_2$ for Lebesgue measure on $\C$, $D(w,r)$ for the open disc of radius $r$ centred at $w$, and $Q=[0,1)^2$.
+
+\subsection{Gradient curves and basins}
+Let $f\in H\setminus\{0\}$. On $\C\setminus\cZ_f$ the gradient of $U=U_f$ is $\nabla U=U_x+iU_y=\overline{f'/f}-z$, and we put $X=-\nabla U$. Since $\Delta U=-2$ off $\cZ_f$, $\operatorname{div}X=2$. The critical set is $\Crit(f)=\{z\notin\cZ_f:X(z)=0\}$. Let $\Phi^\tau=\Phi^\tau_f$ be the local flow of $X$ on $\C\setminus\cZ_f$. For $z\notin\cZ_f$ the curve $\tau\mapsto\Phi^\tau(z)$ is defined on a maximal interval $(\tau_-(z),\tau_+(z))\ni0$; it is the gradient curve through $z$, oriented in the direction of decreasing $U$, and it \emph{terminates} at $p$ if $\Phi^\tau(z)\to p$ as $\tau\uparrow\tau_+(z)$. Along a gradient curve,
+\begin{equation}\label{eq:flow}
+\frac{d}{d\tau}U(\Phi^\tau(z))=-|\nabla U(\Phi^\tau(z))|^2,\qquad\Big|\frac{d}{d\tau}\Phi^\tau(z)\Big|=|\nabla U(\Phi^\tau(z))| .
+\end{equation}
+We use two facts from \cite[\S2.3]{Iva}. First, if a gradient curve stays in a compact subset of $\C\setminus\cZ_f$ for $\tau\ge\tau_0$, then $\tau_+=\infty$, and the same holds in backward time \cite[Lemma~2.1(b)]{Iva}. Second \cite[Lemma~2.2]{Iva}, if $a$ is a simple zero of $f$, there is $\delta>0$ such that every gradient curve that meets $D(a,\delta)\setminus\{a\}$ stays in $D(a,\delta)$ afterwards and terminates at $a$ in finite time; in particular, a gradient curve with $\liminf_{\tau\uparrow\tau_+}|\Phi^\tau(z)-a|=0$ terminates at $a$, and then $\tau_+(z)<\infty$.
+
+The basin $B(a)$ of a simple zero $a$ is the set consisting of $a$ and of the points whose gradient curve terminates at $a$; it is open \cite[\S2.3]{Iva}. We write $B^*(a)=B(a)\setminus\{a\}$. For $z\in B^*(a)$ let $a_z=a$, let $\tau_z=\tau_+(z)<\infty$ be the \emph{travel time}, let $Z_z(\tau)=\Phi^\tau(z)$ for $0\le\tau<\tau_z$, and let
+\[
+\ell_z=\int_0^{\tau_z}|\nabla U(Z_z(\tau))|\,d\tau
+\]
+be the length of the gradient curve from $z$ to $a$; it is finite by Lemma~\ref{lem:terminal}(ii) below. A critical point is a constant gradient curve, so $B^*(a)\cap\Crit(f)=\varnothing$.
+
+\subsection{Almost sure properties}
+Following \cite[\S6.2]{Iva}, let $\cP$ be the set of $f\in H\setminus\{0\}$ such that
+\begin{itemize}
+\item[(P1)] every gradient curve is bounded, in both time directions; all critical points are nondegenerate and $\Crit(f)$ has no accumulation point in $\C$; all zeros are simple; and there is no gradient curve that starts and terminates at saddle points \cite[Proposition~4.1]{Iva};
+\item[(P2)] every basin is bounded by finitely many smooth gradient curves and has area $\pi$, and $\C=\bigcup_{a\in\cZ_f}B(a)$ up to a Lebesgue null set \cite[Theorem~1.2]{NSV07}.
+\end{itemize}
+The set $\cP$ is invariant under every $T_w$ and under multiplication by unimodular constants, and it contains a Borel set of full $\gamma$-measure \cite[\S6.2]{Iva}. Apart from the results of \cite{Iva} quoted below, we use only that the zeros are simple, that gradient curves are bounded in backward time, and (P2). Through \cite{Iva}, the fact that $\cP$ has full measure rests on \cite[Theorems~1.2 and~1.4 and Lemma~7.2]{NSV07}; Theorem~1.5 of \cite{NSV07} is used only for the upper bound in Corollary~\ref{cor:window}.
+
+For $f\in\cP$ let $\cB_f=\bigcup_{a\in\cZ_f}B^*(a)$, a disjoint union. By (P2), $m_2(\C\setminus\cB_f)=0$. For each fixed $z$, almost surely $z\in\cB_f$: indeed $\P\{f(z)=0\}=0$, and almost surely $z$ lies in a basin, by (P2), Fubini's theorem and translation invariance \cite[(N2)]{Iva}.
+
+The zeros, the flow and the basins of $T_wf$ are those of $f$ shifted by $-w$ \cite[\S2.1]{Iva}. Hence $\cB_{T_wf}=\cB_f-w$ and, for $z\in\cB_f$ and $0\le\tau<\tau_z(f)$,
+\begin{equation}\label{eq:cov}
+a_{z-w}(T_wf)=a_z(f)-w,\quad \tau_{z-w}(T_wf)=\tau_z(f),\quad \ell_{z-w}(T_wf)=\ell_z(f),\quad \Phi^\tau_{T_wf}(z-w)=\Phi^\tau_f(z)-w .
+\end{equation}
+With $w=z$ we get $\tau_z(f)=\tau_0(T_zf)$ and $\ell_z(f)=\ell_0(T_zf)$; since $T_z$ preserves $\gamma$, the laws of $\tau_z$ and $\ell_z$ do not depend on $z$. All these quantities are unchanged when $f$ is multiplied by a unimodular constant.
+
+\begin{lemma}\label{lem:meas}
+\begin{itemize}
+\item[(a)] Let $O=\{(z,f)\in\C\times H:f(z)\ne0\}$. The set $W=\{(t,z,f):(z,f)\in O,\ 0\le t<\tau_+(z,f)\}$ is open in $[0,\infty)\times\C\times H$, and $(t,z,f)\mapsto\Phi^t_f(z)$ is continuous on $W$.
+\item[(b)] There are a Borel set $\mathfrak B\subset\C\times H$ and Borel functions on $\C\times H$ such that, for every $f\in\cP$, $\{z:(z,f)\in\mathfrak B\}=\cB_f$, and the functions coincide with $a_z(f)$, $\tau_z(f)$ and $\ell_z(f)$ at every $z\in\cB_f$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The field $X_f(z)=z-\overline{f'(z)/f(z)}$ and its partial derivatives in $z$ are continuous in $(z,f)\in O$, since convergence in $H$ implies locally uniform convergence of derivatives. Statement (a) is the continuous dependence of solutions of ordinary differential equations on the initial point and on a parameter; the usual proof by Gronwall's inequality applies to parameters in a metric space.
+
+(b) By \cite[Lemma~6.1(c)]{Iva}, there are Borel functions on $\C\times H$ that coincide, at every $(z,f)$ with $f\in\cP$ and $z\notin\cZ_f\cup\Crit(f)$, with the indicator that $z$ lies in a basin, and with $a_z(f)$. The set of $(z,f)$ with $z\notin\cZ_f\cup\Crit(f)$ is open: it is the set where $f(z)\ne0$ and $f'(z)-\bar zf(z)\ne0$. Since points of $\cB_f$ are neither zeros nor critical points, this gives $\mathfrak B$ and $a_z$. By (a), $\tau_+$ is lower semicontinuous on $O$, hence Borel, and $\tau_z(f)=\tau_+(z,f)$ for $z\in\cB_f$. Finally,
+\[
+\ell_z(f)=\int_0^\infty\one_W(s,z,f)\,|X_f(\Phi^s_f(z))|\,ds ,
+\]
+where the integrand, continuous on $W$ and set to $0$ elsewhere, is Borel on $[0,\infty)\times O$; by Tonelli's theorem the integral is a Borel function of $(z,f)$.
+\end{proof}
+
+\subsection{Mass transport and the law seen from the sink}
+
+\begin{lemma}[{\cite[Lemma~6.2]{Iva}}]\label{lem:mtp}
+Suppose that for each $f$ in a translation-invariant set $\cP'\subset H$ containing a Borel set of full measure, $\mu_f$ is a measure on $\C\times\C$ such that $f\mapsto\mu_f(B_1\times B_2)$ is measurable for all Borel sets $B_1,B_2$, and $\mu_{T_kf}(B_1\times B_2)=\mu_f((B_1+k)\times(B_2+k))$ for all $f\in\cP'$ and $k\in\mathbb Z[i]$. Then $\E\mu_f(Q\times\C)=\E\mu_f(\C\times Q)$ in $[0,\infty]$.
+\end{lemma}
+
+\begin{proposition}[{\cite[Proposition~6.3]{Iva}}]\label{prop:palm}
+For every Borel phase-invariant $\varphi:H\to[0,\infty]$,
+\[
+\E\varphi(T_{a_0}f)=\pi\,\E\sum_{a\in\cZ_f\cap Q}\varphi(T_af).
+\]
+\end{proposition}
+
+The right-hand side is the Palm expectation of $\varphi$ for the zero process \cite[\S6.1]{Iva}. Here $a_0$ is defined almost surely, and $T_{a_0}f$ is a random element of $H$ by Lemma~\ref{lem:meas}(b).
+
+\section{The travel time}\label{sec:time}
+
+\begin{lemma}\label{lem:liouville}
+Let $f\in\cP$, $a\in\cZ_f$ and $t\ge0$, and let $E_t(a)=\{z\in B^*(a):\tau_z>t\}$. Then $E_t(a)$ is open, $\Phi^t$ maps $E_t(a)$ diffeomorphically onto $B^*(a)$, and for every Borel function $h:B^*(a)\to[0,\infty]$
+\begin{equation}\label{eq:liouville}
+\int_{E_t(a)}h(\Phi^t(z))\,dz=e^{-2t}\int_{B^*(a)}h(w)\,dw .
+\end{equation}
+In particular, $m_2(E_t(a))=\pi e^{-2t}$.
+\end{lemma}
+
+This is the area identity $\frac{dA}{dt}=-2A$ of \cite[\S8.1]{NSV07} in integrated form; compare \cite[Lemma~4.2]{CPPR10b} and \cite[Lemma~12]{HPZ21}.
+
+\begin{proof}
+The set $E_t(a)$ is the intersection of the open set $B^*(a)$ with the open set $\{z:(t,z,f)\in W\}$ of Lemma~\ref{lem:meas}(a). For $z\in E_t(a)$, the gradient curve through $\Phi^t(z)$ is a time shift of the curve through $z$, so $\Phi^t(z)\in B^*(a)$ and $\tau_{\Phi^t(z)}=\tau_z-t$. Conversely, let $w\in B^*(a)$. By (P1) the backward curve $\Phi^{-s}(w)$, $s\ge0$, is bounded, and by \eqref{eq:flow} it stays in $\{U\ge U(w)\}$, a closed set disjoint from $\cZ_f$. So it stays in a compact subset of $\C\setminus\cZ_f$, and it is defined for all $s\ge0$ by \cite[Lemma~2.1(b)]{Iva}. Then $z=\Phi^{-t}(w)$ lies in $B^*(a)$, $\tau_z=\tau_w+t>t$ and $\Phi^t(z)=w$. Thus $\Phi^t:E_t(a)\to B^*(a)$ is a bijection with inverse $\Phi^{-t}$, and both maps are smooth. By Liouville's formula,
+\[
+\det D\Phi^t(z)=\exp\Big(\int_0^t\operatorname{div}X(\Phi^s(z))\,ds\Big)=e^{2t},
+\]
+and the change of variables $w=\Phi^t(z)$ gives \eqref{eq:liouville}. For $h\equiv1$, (P2) gives $m_2(E_t(a))=e^{-2t}m_2(B^*(a))=\pi e^{-2t}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~2]
+Fix a Borel phase-invariant $\varphi\ge0$ and $t\ge0$. For $f\in\cP$ define a measure on $\C\times\C$ by
+\[
+\mu_f(E)=\int_{\cB_f}\one\{\tau_z>t\}\,\one_E(a_z,z)\,\varphi(T_{a_z}f)\,dz .
+\]
+By Lemma~\ref{lem:meas}(b) and the continuity of $(w,f)\mapsto T_wf$, the integrand coincides on $\C\times\cP$ with a Borel function of $(z,f)$, so $f\mapsto\mu_f(B_1\times B_2)$ is measurable by Tonelli's theorem. For $k\in\mathbb Z[i]$, the substitution $z=z'-k$, \eqref{eq:cov}, the relation $T_{a-k}T_k=cT_a$ with $|c|=1$ and the phase invariance of $\varphi$ give $\mu_{T_kf}(B_1\times B_2)=\mu_f((B_1+k)\times(B_2+k))$.
+
+Since $\cB_f$ is the disjoint union of the sets $B^*(a)$, Lemma~\ref{lem:liouville} gives
+\[
+\mu_f(Q\times\C)=\sum_{a\in\cZ_f\cap Q}\varphi(T_af)\,m_2(E_t(a))=\pi e^{-2t}\sum_{a\in\cZ_f\cap Q}\varphi(T_af),
+\]
+and by Proposition~\ref{prop:palm}, $\E\mu_f(Q\times\C)=e^{-2t}\E\varphi(T_{a_0}f)$. On the other hand,
+\[
+\mu_f(\C\times Q)=\int_Q\one\{z\in\cB_f,\ \tau_z>t\}\,\varphi(T_{a_z}f)\,dz .
+\]
+For fixed $z$, by \eqref{eq:cov}, the integrand equals $F(T_zf)$, where $F(g)=\one\{0\in\cB_g,\ \tau_0(g)>t\}\,\varphi(T_{a_0(g)}g)$; here we use $T_{a_0(T_zf)}T_zf=T_{a_z(f)-z}T_zf=cT_{a_z(f)}f$ with $|c|=1$. Since $T_z$ preserves $\gamma$, Tonelli's theorem gives $\E\mu_f(\C\times Q)=\E F(f)=\E[\varphi(T_{a_0}f)\one\{\tau_0>t\}]$. Lemma~\ref{lem:mtp} now gives the identity in~(b).
+
+For $\varphi\equiv1$ the identity reads $\P\{\tau_0>t\}=e^{-2t}$, and $\P\{\tau_z>t\}=\P\{\tau_0>t\}$ by \eqref{eq:cov}; this proves~(a). Let $\cG$ be the $\sigma$-algebra of the events $\{T_{a_0}f\in S\}$, where $S\subset H$ is Borel and $cS=S$ for $|c|=1$. Applying (b) to $\varphi=\one_S$ and using (a), we get $\P(G\cap\{\tau_0>t\})=\P(G)\P\{\tau_0>t\}$ for all $G\in\cG$ and $t\ge0$. The events $\{\tau_0>t\}$, $t\ge0$, form a $\pi$-system that generates the $\sigma$-algebra of $\tau_0$, so by the $\pi$--$\lambda$ theorem $\tau_0$ is independent of $\cG$. Every $\varphi(T_{a_0}f)$ with $\varphi$ Borel and phase invariant is $\cG$-measurable, and so is $U(a_0+w)=\log|T_{a_0}f(w)|-\frac12|w|^2$. Conversely, (b) follows from the independence and (a).
+\end{proof}
+
+\begin{lemma}\label{lem:push}
+For every Borel phase-invariant $g:H\to[0,\infty]$ and every $t\ge0$,
+\begin{equation}\label{eq:push}
+\E\big[g(T_{Z_0(t)}f)\,\one\{\tau_0>t\}\big]=e^{-2t}\,\E g(f),
+\end{equation}
+where $Z_0(t)=\Phi^t(0)$ for $t<\tau_0$.
+\end{lemma}
+
+\begin{proof}
+For $f\in\cP$ let
+\[
+\nu_f(E)=\int_{\cB_f}\one\{\tau_z>t\}\,\one_E(z,\Phi^t(z))\,g(T_{\Phi^t(z)}f)\,dz .
+\]
+As in the proof of Theorem~2, $f\mapsto\nu_f(B_1\times B_2)$ is measurable, now also by Lemma~\ref{lem:meas}(a), and $\nu_f$ is covariant, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-k}T_kf=cT_{\Phi^t_f(z)}f$. By Lemma~\ref{lem:liouville} and $m_2(\C\setminus\cB_f)=0$,
+\[
+\nu_f(\C\times Q)=\sum_{a\in\cZ_f}\int_{E_t(a)}\one_Q(\Phi^t(z))\,g(T_{\Phi^t(z)}f)\,dz=e^{-2t}\int_Qg(T_wf)\,dw,
+\]
+whose expectation is $e^{-2t}\E g(f)$, because $T_w$ preserves $\gamma$. For fixed $z$, the integrand of $\nu_f(Q\times\C)=\int_Q\one\{z\in\cB_f,\ \tau_z>t\}\,g(T_{\Phi^t(z)}f)\,dz$ equals $G(T_zf)$, where $G(h)=\one\{0\in\cB_h,\ \tau_0(h)>t\}\,g(T_{\Phi^t_h(0)}h)$, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-z}T_zf=cT_{\Phi^t_f(z)}f$. Hence $\E\nu_f(Q\times\C)$ is the left-hand side of \eqref{eq:push}, and Lemma~\ref{lem:mtp} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~3]
+By Theorem~2(a), $\E\tau_z=\int_0^\infty e^{-2t}\,dt=\frac12$. The function $g(h)=|h'(0)/h(0)|$ (with $g(h)=\infty$ if $h(0)=0$) is Borel and phase invariant. For $f(w)\ne0$ we have $(T_wf)(0)=f(w)e^{-|w|^2/2}$ and $(T_wf)'(0)=(f'(w)-\bar wf(w))e^{-|w|^2/2}$, so
+\[
+\frac{(T_wf)'(0)}{(T_wf)(0)}=\frac{f'(w)}{f(w)}-\bar w=\overline{\nabla U_f(w)},\qquad g(T_wf)=|\nabla U_f(w)| .
+\]
+On the event $\{0\in\cB_f\}$ the function $(t,f)\mapsto\one\{t<\tau_0\}|\nabla U(Z_0(t))|$ is Borel by Lemma~\ref{lem:meas}(a). By Tonelli's theorem and Lemma~\ref{lem:push},
+\[
+\E\ell_0=\int_0^\infty\E\big[|\nabla U(Z_0(t))|\,\one\{\tau_0>t\}\big]\,dt=\int_0^\infty e^{-2t}\,\E|\nabla U(0)|\,dt=\tfrac12\,\E\Big|\frac{\xi_1}{\xi_0}\Big|=\tfrac12\,\E|\xi_1|\,\E|\xi_0|^{-1}.
+\]
+For a standard complex Gaussian $\xi$, $|\xi|^2$ is exponential with mean $1$, so $\E|\xi|=\Gamma(\frac32)=\frac{\sqrt\pi}2$ and $\E|\xi|^{-1}=\Gamma(\frac12)=\sqrt\pi$. Hence $\E\ell_0=\pi/4$, and $\E\ell_z=\E\ell_0$ by \eqref{eq:cov}.
+\end{proof}
+
+\begin{remark}\label{rem:time}
+Lemma~\ref{lem:push} with $g\equiv1$ is another proof of Theorem~2(a). It uses only that almost every point lies in a basin, not that the basins have equal areas, whereas Theorem~2(b) uses the areas, through Lemma~\ref{lem:liouville} and Proposition~\ref{prop:palm}.
+\end{remark}
+
+\section{The depth of the sink}\label{sec:depth}
+
+\subsection{Length, time and the drop of the potential}
+
+\begin{lemma}\label{lem:cs}
+Let $f\in H\setminus\{0\}$, and let $Z:[\tau_1,\tau_2]\to\C\setminus\cZ_f$ be a piece of a gradient curve of length $\lambda$. Then
+\[
+\lambda^2\le(\tau_2-\tau_1)\,\big(U(Z(\tau_1))-U(Z(\tau_2))\big).
+\]
+\end{lemma}
+
+This is the Cauchy--Schwarz step in the proof of the length and area estimate \cite[Proposition~8.2]{NSV07}; see also \cite[Lemma~4.1]{CPPR10b}.
+
+\begin{proof}
+By \eqref{eq:flow} and the Cauchy--Schwarz inequality,
+$\lambda=\int_{\tau_1}^{\tau_2}|\nabla U(Z)|\,d\tau\le(\tau_2-\tau_1)^{1/2}\big(\int_{\tau_1}^{\tau_2}|\nabla U(Z)|^2d\tau\big)^{1/2}=(\tau_2-\tau_1)^{1/2}\big(U(Z(\tau_1))-U(Z(\tau_2))\big)^{1/2}$.
+\end{proof}
+
+\subsection{Cone radius and depth}\label{sec:cone}
+Let $a$ be a simple zero of $f\in H$. For $\rho>0$ we say that the \emph{cone condition} $\Cone(a,\rho)$ holds if for every $z\in\bar D(a,\rho)\setminus\{a\}$ we have $f(z)\ne0$ and
+\begin{equation}\label{eq:cone}
+\ip{\nabla U(z)}{z-a}\ \ge\ \tfrac12\,|\nabla U(z)|\,|z-a|\ >\ 0 ,
+\end{equation}
+that is, $\nabla U(z)\ne0$ and the angle between $\nabla U(z)$ and $z-a$ is at most $\pi/3$. If $\Cone(a,\rho)$ holds, then $\Cone(a,\rho')$ holds for $0<\rho'<\rho$. The \emph{cone radius} and the \emph{depth} of $a$ are
+\begin{equation}\label{eq:rhodep}
+\rho(a)=\max\{2^{-j}:\ j\ge1,\ \Cone(a,2^{-j})\text{ holds}\}\quad(\max\varnothing=0),\qquad \Dep(a)=-\min_{|z-a|=\rho(a)}U(z).
+\end{equation}
+By Lemma~\ref{lem:terminal}(i) below, $\rho(a)\in(0,\frac12]$, so $\Dep(a)$ is a well-defined real number. Both quantities are deterministic functionals of $U_f$.
+
+Write $f(z)=(z-a)h(z)$ with $h(a)\ne0$. On $\C\setminus\cZ_f$,
+\begin{equation}\label{eq:e}
+\nabla U(z)\,\overline{(z-a)}=1+e(z),\qquad e(z)=\Big(\overline{\frac{h'(z)}{h(z)}}-z\Big)\overline{(z-a)},
+\end{equation}
+so that $\ip{\nabla U(z)}{z-a}=\Re(1+e(z))$ and $|\nabla U(z)|\,|z-a|=|1+e(z)|$. Consequently,
+\begin{equation}\label{eq:quarter}
+|e(z)|\le\tfrac14\quad\Longrightarrow\quad\Re(1+e(z))\ge\tfrac34>\tfrac58\ge\tfrac12|1+e(z)|\quad\Longrightarrow\quad\eqref{eq:cone}\text{ holds at }z .
+\end{equation}
+
+\begin{lemma}\label{lem:terminal}
+Let $a$ be a simple zero of $f\in H$ and $\rho=\rho(a)$.
+\begin{itemize}
+\item[(i)] $\rho>0$.
+\item[(ii)] If a gradient curve $Z$ meets $\bar D(a,\rho)\setminus\{a\}$ at time $\tau_1$, then it stays in $\bar D(a,\rho)$ for $\tau\ge\tau_1$, terminates at $a$, and its length after time $\tau_1$ is at most $2|Z(\tau_1)-a|\le2\rho\le1$.
+\item[(iii)] For each $\theta$, the function $r\mapsto U(a+re^{i\theta})$ is strictly increasing on $(0,\rho]$.
+\item[(iv)] For every $z\in B^*(a)$,
+\[
+\ell_z\le\sqrt{\tau_z\,\big(U(z)+\Dep(a)\big)_+}+1 .
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Choose $r_0\in(0,1]$ with $h\ne0$ on $\bar D(a,r_0)$ and put $K=\sup_{\bar D(a,r_0)}|h'/h-\bar z|$. For $\rho'\le\min(r_0,\frac1{4K})$ and $z\in\bar D(a,\rho')\setminus\{a\}$ we have $f(z)\ne0$ and $|e(z)|\le K\rho'\le\frac14$, so $\Cone(a,\rho')$ holds by \eqref{eq:quarter}. Hence $\Cone(a,2^{-j})$ holds for all large $j$.
+
+(ii) Along a gradient curve, whenever $Z\in\bar D(a,\rho)\setminus\{a\}$, \eqref{eq:cone} and \eqref{eq:flow} give
+\begin{equation}\label{eq:radial}
+\frac{d}{d\tau}|Z-a|=-\frac{\ip{\nabla U(Z)}{Z-a}}{|Z-a|}\le-\tfrac12|\nabla U(Z)|=-\tfrac12|\dot Z|<0 .
+\end{equation}
+Let $\tau^*=\sup\{\tau\in[\tau_1,\tau_+):Z([\tau_1,\tau])\subset\bar D(a,\rho)\}$ and suppose that $\tau^*<\tau_+$. If $\tau^*>\tau_1$, then $Z([\tau_1,\tau^*])\subset\bar D(a,\rho)$, and by \eqref{eq:radial} $|Z(\tau^*)-a|<|Z(\tau_1)-a|\le\rho$, so $Z$ stays in the disc for a while after $\tau^*$. If $\tau^*=\tau_1$, then \eqref{eq:radial} at $\tau_1$ shows that $|Z-a|<\rho$ for a while after $\tau_1$. Both contradict the definition of $\tau^*$, so $Z$ stays in $\bar D(a,\rho)$, and by \eqref{eq:radial} its length after $\tau_1$ is $\int_{\tau_1}^{\tau_+}|\dot Z|\,d\tau\le2\int_{\tau_1}^{\tau_+}\big(-\frac{d}{d\tau}|Z-a|\big)d\tau\le2|Z(\tau_1)-a|$. Let $L=\lim_{\tau\uparrow\tau_+}|Z(\tau)-a|$. If $L>0$, then $Z$ stays in the compact annulus $\{L\le|w-a|\le\rho\}\subset\C\setminus\cZ_f$, on which $|\nabla U|\ge c>0$ by \eqref{eq:cone}. Then $\tau_+=\infty$ by \cite[Lemma~2.1(b)]{Iva}, while $|Z(\tau)-a|\le\rho-\frac c2(\tau-\tau_1)$ by \eqref{eq:radial}, which is absurd. So $L=0$, and $Z$ terminates at $a$.
+
+(iii) For $z=a+re^{i\theta}$ with $0<r\le\rho$, $\partial_rU(z)=\ip{\nabla U(z)}{e^{i\theta}}=\ip{\nabla U(z)}{z-a}/r>0$.
+
+(iv) If $z\in\bar D(a,\rho)$, then $\ell_z\le1$ by (ii). Otherwise, let $\tau_1$ be the first time at which $Z_z$ meets $\bar D(a,\rho)$; it exists because $Z_z(\tau)\to a$. The point $q=Z_z(\tau_1)$ satisfies $|q-a|=\rho$, so $U(q)\ge-\Dep(a)$. Since $U$ decreases along the curve, $0\le U(z)-U(q)\le U(z)+\Dep(a)$, and by Lemma~\ref{lem:cs} the length of $Z_z([0,\tau_1])$ is at most $\sqrt{\tau_1(U(z)-U(q))}\le\sqrt{\tau_z(U(z)+\Dep(a))}$. By (ii), the rest of the curve has length at most $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:depmeas}
+There are Borel phase-invariant functions $\hat\rho:H\to[0,\infty)$ and $\hat D:H\to\R$ such that $\hat\rho(g)=\rho_g(0)$ and $\hat D(g)=\Dep_g(0)$ for every $g\in H$ with $g(0)=0\ne g'(0)$. If $a$ is a simple zero of $f\in H$, then $\rho_f(a)=\hat\rho(T_af)$ and $\Dep_f(a)=\hat D(T_af)$.
+\end{lemma}
+
+\begin{proof}
+The space $H_0=\{g\in H:g(0)=0\}$ is closed, and $g\mapsto\psi_g=g/z$ is continuous from $H_0$ to $H$, by the maximum principle on discs centred at $0$. Let $g\in H_0$ with $\psi_g(0)=g'(0)\ne0$. With $a=0$ and $h=\psi=\psi_g$, \eqref{eq:e} reads $\nabla U_g(z)\bar z=1+e(z)$ with $e(z)=\overline{z\psi'(z)/\psi(z)}-|z|^2$, which extends continuously to $z=0$ with $e(0)=0$. Hence $\Cone(0,\rho)$ holds if and only if $\psi\ne0$ on $\bar D(0,\rho)$, $1+e\ne0$ on $\bar D(0,\rho)$, and $\Re(1+e)\ge\frac12|1+e|$ on $\bar D(0,\rho)$. The first two conditions define an open subset of $H_0$, on which $e$ is jointly continuous in $(z,g)$, and the third condition defines a relatively closed subset of it. So $\{g:\Cone(0,2^{-j})\}$ is Borel for every $j$, and so is $\hat\rho(g)=\max\{2^{-j}:\Cone(0,2^{-j})\}$ (put $\hat\rho=0$ if there is no such $j$, if $g\notin H_0$ or if $g'(0)=0$). Each map $g\mapsto\min_{|z|=2^{-j}}U_g(z)$ is continuous on the open set of $g$ without zeros on the circle $|z|=2^{-j}$, so $\hat D(g)=-\sum_j\one\{\hat\rho(g)=2^{-j}\}\min_{|z|=2^{-j}}U_g(z)$ is Borel. Both functions depend only on $U_g$, hence are phase invariant. If $f(a)=0\ne f'(a)$, then $(T_af)(0)=0$, $(T_af)'(0)=f'(a)e^{-|a|^2/2}\ne0$ and $U_{T_af}=U_f(\cdot+a)$, so $\Cone_f(a,\rho)$ holds if and only if $\Cone_{T_af}(0,\rho)$ holds.
+\end{proof}
+
+\subsection{The Palm law of the zeros}
+
+\begin{lemma}\label{lem:kacrice}
+Let $f^{(0)}(z)=\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$. For every Borel function $\varphi:H\to[0,\infty]$,
+\[
+\E\sum_{a\in\cZ_f\cap Q}\varphi(T_af)=\frac1\pi\,\E\big[|\xi_1|^2\varphi(f^{(0)})\big].
+\]
+\end{lemma}
+
+This is a Kac--Rice formula; compare the weighted Rice formula \cite[Theorem~6.4]{AW09}. We include the short proof because the weight $\varphi(T_af)$ depends on the whole function.
+
+\begin{proof}
+\emph{Step 1: $\varphi$ bounded and continuous, pathwise limit.} Almost surely all zeros of $f$ are simple and none lies on $\partial Q$, since $\E\#(\cZ_f\cap\partial Q)=0$. For $\eps>0$ let
+\[
+I_\eps(f)=\int_Q\frac1{\pi\eps^2}\,\one\{|f(w)|e^{-|w|^2/2}<\eps\}\,|f'(w)|^2e^{-|w|^2}\varphi(T_wf)\,dw .
+\]
+Around each of the finitely many zeros $a_i\in Q$ choose disjoint closed discs $D_i$ in the interior of $Q$ on which $f$ is injective. On the compact set $\bar Q\setminus\bigcup_i\operatorname{int}D_i$ the function $|f(w)|e^{-|w|^2/2}$ is bounded below by a positive constant, so the indicator vanishes there for small $\eps$. On $D_i$ the set $S_\eps=\{w\in D_i:|f(w)|<\eps e^{|w|^2/2}\}$ shrinks to $a_i$ as $\eps\to0$. By the change of variables $y=f(w)$, whose Jacobian is $|f'(w)|^2$,
+\[
+\int_{S_\eps}|f'(w)|^2e^{-|w|^2}\varphi(T_wf)\,dw=\int_{f(S_\eps)}e^{-|w(y)|^2}\varphi(T_{w(y)}f)\,dy ,
+\]
+where $w(y)=(f|_{D_i})^{-1}(y)$. Since $w\mapsto T_wf$ is continuous and $\varphi$ is continuous, the integrand tends to $e^{-|a_i|^2}\varphi(T_{a_i}f)$ uniformly on $f(S_\eps)$, and $m_2(f(S_\eps))=\pi\eps^2e^{|a_i|^2}(1+o(1))$ because $f(S_\eps)=\{y:|y|<\eps e^{|w(y)|^2/2}\}$ for small $\eps$. So the contribution of $D_i$ to $I_\eps$ tends to $\varphi(T_{a_i}f)$, and $I_\eps\to I:=\sum_{a\in\cZ_f\cap Q}\varphi(T_af)$ almost surely.
+
+\emph{Step 2: expectations.} For fixed $w$ put $g=T_wf$, which has the law of $f$. Then $|f(w)|e^{-|w|^2/2}=|g(0)|$ and $f'(w)e^{-|w|^2/2}=g'(0)+\bar wg(0)$. Writing $g=\xi_0+f^{(0)}$ in law, Tonelli's theorem gives
+\[
+\E I_\eps=\int_Q\frac1{\pi\eps^2}\,\E\big[\one\{|\xi_0|<\eps\}\,|\xi_1+\bar w\xi_0|^2\,\varphi(\xi_0+f^{(0)})\big]\,dw .
+\]
+Since $\xi_0$ is independent of $f^{(0)}$ with density $\pi^{-1}e^{-|u|^2}$, and $|\xi_1+\bar wu|^2\le2|\xi_1|^2+2|w|^2|u|^2$, dominated convergence gives $\E I_\eps\to\frac1\pi\E[|\xi_1|^2\varphi(f^{(0)})]$.
+
+\emph{Step 3: uniform integrability.} For $\varphi\equiv1$ write $J_\eps$ for $I_\eps$. By Steps 1 and 2, $J_\eps\to\#(\cZ_f\cap Q)$ almost surely and $\E J_\eps\to\frac1\pi=\E\#(\cZ_f\cap Q)$, so $J_\eps\to\#(\cZ_f\cap Q)$ in $L^1$ by Scheff\'e's lemma, and $\{J_{\eps_n}\}$ is uniformly integrable for every sequence $\eps_n\to0$. Since $0\le I_\eps\le\|\varphi\|_\infty J_\eps$ and $I_\eps\to I$ almost surely, $\E I_\eps\to\E I$. This proves the formula for bounded continuous $\varphi\ge0$.
+
+\emph{Step 4: Borel $\varphi$.} The maps $A\mapsto\E\sum_{a\in\cZ_f\cap Q}\one_A(T_af)$, which is a measure by \cite[Lemma~6.1(b)]{Iva}, and $A\mapsto\frac1\pi\E[|\xi_1|^2\one_A(f^{(0)})]$ are finite Borel measures on the metrisable space $H$ that agree on bounded continuous functions. Hence they are equal, and monotone convergence extends the formula to Borel $\varphi\ge0$.
+\end{proof}
+
+\begin{corollary}\label{cor:sink}
+For every Borel phase-invariant $\varphi:H\to[0,\infty]$,
+\[
+\E\varphi(T_{a_0}f)=\E\big[|\xi_1|^2\varphi(f^{(0)})\big].
+\]
+Thus, up to a unimodular factor, $T_{a_0}f$ has the law of $f^{(0)}$ in which $\xi_1$ is replaced by a random variable whose squared modulus has density $ue^{-u}$ on $(0,\infty)$ and whose argument is uniform and independent of it. In particular, $|(T_{a_0}f)'(0)|^2=|f'(a_0)|^2e^{-|a_0|^2}$ has density $ue^{-u}$.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:palm} with Lemma~\ref{lem:kacrice}. For the last statement take $\varphi(h)=\one\{|h'(0)|^2\in A\}$ and note that $(T_{a_0}f)'(0)=f'(a_0)e^{-|a_0|^2/2}$.
+\end{proof}
+
+\subsection{The tail of the depth}
+
+\begin{lemma}\label{lem:deptail}
+For every $K\ge0$,
+\[
+\P\{\Dep(a_0)>K\}\le C_1e^{-2K},\qquad C_1=14620 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:depmeas}, $\Dep(a_0)=\hat D(T_{a_0}f)$ almost surely, with $\hat D$ Borel and phase invariant, so Corollary~\ref{cor:sink} gives $\P\{\Dep(a_0)>K\}=\E[|\xi_1|^2\one\{\Dep_g(0)>K\}]$ for $g=f^{(0)}$. Write $g(z)=z\psi(z)$ with $\psi(z)=\xi_1+\sum_{k\ge2}\xi_kz^{k-1}/\sqrt{k!}$, and put
+\[
+s=|\xi_1|,\qquad B=\sum_{k\ge2}|\xi_k|\,\frac{(k-1)2^{2-k}}{\sqrt{k!}}\ \ge\ \sup_{|z|\le1/2}|\psi'(z)| .
+\]
+Then $B$ is independent of $\xi_1$, and almost surely $s>0$ and $B<\infty$. Let $\rho_*=\min\big(\frac1{2\sqrt2},\frac s{16B}\big)$. For $0<|z|\le\rho_*$ we have $|\psi(z)|\ge s-|z|B\ge\frac s2$, so $g(z)\ne0$, and by \eqref{eq:e} with $a=0$ and $h=\psi$,
+\[
+|e(z)|\le|z|\frac{|\psi'(z)|}{|\psi(z)|}+|z|^2\le\frac{2\rho_*B}s+\rho_*^2\le\frac18+\frac18=\frac14 .
+\]
+By \eqref{eq:quarter}, $\Cone(0,\rho)$ holds for every $\rho\le\rho_*$. Some dyadic radius $2^{-j}$ with $j\ge1$ lies in $[\rho_*/2,\rho_*]$, so $\rho(0)\ge\rho_1:=\rho_*/2$. By Lemma~\ref{lem:terminal}(iii) and $U(z)=\log|z|+\log|\psi(z)|-\frac12|z|^2$,
+\[
+\min_{|z|=\rho(0)}U\ \ge\ \min_{|z|=\rho_1}U\ \ge\ \log\frac{\rho_1s}2-\frac{\rho_1^2}2\ \ge\ \log\frac{\rho_*s}4-\frac1{16},
+\]
+and therefore
+\[
+\Dep(0)\le\log\frac4{\rho_*s}+\frac1{16}=\log\max\Big(\frac{8\sqrt2}s,\frac{64B}{s^2}\Big)+\frac1{16}.
+\]
+If $\Dep(0)>K$, then $8\sqrt2/s>e^{K-1/16}$ or $64B/s^2>e^{K-1/16}$, that is,
+\[
+s^2<X:=\max\big(128e^{1/8}e^{-2K},\ 64e^{1/16}Be^{-K}\big).
+\]
+Since $|\xi_1|^2$ is exponential with mean $1$, $\E[|\xi_1|^2\one\{|\xi_1|^2<x\}]=\int_0^xue^{-u}\,du\le x^2/2$. As $X$ is a function of $B$, which is independent of $\xi_1$,
+\[
+\E\big[|\xi_1|^2\one\{\Dep(0)>K\}\big]\le\tfrac12\E X^2\le\tfrac12\big(128^2e^{1/4}e^{-4K}+64^2e^{1/8}e^{-2K}\,\E B^2\big).
+\]
+By Minkowski's inequality and $\E|\xi_k|^2=1$, $(\E B^2)^{1/2}\le\sum_{k\ge2}(k-1)2^{2-k}/\sqrt{k!}\le1.32905$, so $\E B^2\le1.7664$. For $K\ge0$ the bound is at most $\frac12(21037.5+8198.6)e^{-2K}\le14620e^{-2K}$.
+\end{proof}
+
+\section{Proof of Theorem 1}\label{sec:proof}
+
+Let $D=\Dep(a_0)$ and work on the almost sure event $\{f\in\cP,\ 0\in\cB_f\}$. Lemma~\ref{lem:terminal}(iv) with $z=0$ and $a=a_0$ gives
+\begin{equation}\label{eq:basic}
+\ell_0\le\sqrt{\tau_0\,\big(U(0)+D\big)_+}+1 ,
+\end{equation}
+and $U(0)=\log|\xi_0|$ satisfies
+\begin{equation}\label{eq:U0}
+\P\{U(0)>M\}=\P\{|\xi_0|^2>e^{2M}\}=\exp(-e^{2M})\qquad(M\in\R).
+\end{equation}
+By \eqref{eq:cov} it suffices to consider $z=0$. We first prove a weaker bound by a union bound.
+
+\begin{proposition}\label{prop:warmup}
+For every $z\in\C$ and $R\ge1$, $\P\{\ell_z>R\}\le C'Re^{-2R}$ with $C'=e^2(C_1+2)\le1.1\cdot10^5$.
+\end{proposition}
+
+\begin{proof}
+Let $S\ge2$, $K_1=\log S$, and let $x>0$ solve $x^2+xK_1=S^2$. Then $2x=\sqrt{K_1^2+4S^2}-K_1\ge2S-K_1$, that is, $x\ge S-\frac12\log S$. If $\ell_0>S+1$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>S^2=x(x+K_1)$, so that $\tau_0>x$, or $U(0)>K_1$, or $D>x$. By Theorem~2(a), $\P\{\tau_0>x\}=e^{-2x}\le Se^{-2S}$; by \eqref{eq:U0}, $\P\{U(0)>K_1\}=e^{-S^2}\le Se^{-2S}$; and by Lemma~\ref{lem:deptail}, $\P\{D>x\}\le C_1e^{-2x}\le C_1Se^{-2S}$. Hence $\P\{\ell_0>S+1\}\le(C_1+2)Se^{-2S}$ for $S\ge2$. With $S=R-1$ this gives $\P\{\ell_0>R\}\le C'Re^{-2R}$ for $R\ge3$, and for $1\le R<3$ the right-hand side exceeds $3C'e^{-6}>1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1]
+Let $R\ge3$, $r=R-1$ and $M=\log R$. If $\ell_0>R$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>r^2$. If moreover $U(0)\le M$, then $M+D>0$ and $\tau_0(M+D)>r^2$. Hence, up to a null set,
+\begin{equation}\label{eq:incl}
+\{\ell_0>R\}\subset\{U(0)>M\}\cup\{M+D>0,\ \tau_0(M+D)>r^2\}.
+\end{equation}
+Let $h(K)=\exp(-2r^2/(M+K))$ for $K>-M$ and $h(K)=0$ for $K\le-M$. By Lemma~\ref{lem:depmeas}, $D$ is of the form $\varphi(T_{a_0}f)$ with $\varphi$ Borel and phase invariant, so by Theorem~2 the variable $\tau_0$ is exponential with mean $\frac12$ and independent of $D$. Therefore
+\[
+\P\{M+D>0,\ \tau_0(M+D)>r^2\}=\E\big[\one\{M+D>0\}\,e^{-2r^2/(M+D)}\big]=\E h(D).
+\]
+The function $h$ is nondecreasing, continuous on $\R$ and continuously differentiable on $(-M,\infty)$, with $h(K)=\int_{-M}^K h'(u)\,du$ for $K>-M$. By Tonelli's theorem,
+\[
+\E h(D)=\int_{-M}^\infty h'(K)\,\P\{D>K\}\,dK\le h(0)+C_1\int_0^\infty h'(K)e^{-2K}\,dK ,
+\]
+where we used $\P\{D>K\}\le1$ on $(-M,0)$ and Lemma~\ref{lem:deptail} on $(0,\infty)$. With $u=M+K$, and since $\frac{2r^2}u+2u\ge4r$ for $u>0$,
+\[
+\int_0^\infty h'(K)e^{-2K}\,dK=e^{2M}\int_M^\infty\frac{2r^2}{u^2}\exp\Big(-\frac{2r^2}u-2u\Big)\,du\le e^{2M}e^{-4r}\int_M^\infty\frac{2r^2}{u^2}\,du=e^{2M}e^{-4r}\frac{2r^2}M .
+\]
+Together with \eqref{eq:incl}, \eqref{eq:U0} and $h(0)=e^{-2r^2/M}$, this gives, for $R\ge3$,
+\begin{equation}\label{eq:final}
+\P\{\ell_0>R\}\le e^{-R^2}+\exp\Big(-\frac{2(R-1)^2}{\log R}\Big)+\frac{2e^4C_1}{\log R}\,R^2(R-1)^2e^{-4R}.
+\end{equation}
+For $R\ge3$ the last term is at most $\frac{2e^4C_1}{\log3}R^4e^{-4R}\le1.4532\cdot10^6\,R^4e^{-4R}$, and the sum of the first two terms is at most $1.64\,R^4e^{-4R}$. Indeed, the function $(e^{-R^2}+e^{-2(R-1)^2/\log R})e^{4R}R^{-4}$ has value $1.6301$ at $R=3$ (\texttt{code/check\_constants.py}) and is decreasing on $[3,\infty)$: the derivative of $-R^2+4R-4\log R$ is $-2R+4-4/R<0$, and the derivative of $-2(R-1)^2/\log R+4R-4\log R$ is negative because it equals
+\[
+-\frac{2(R-1)}{R\log R}\Big(2R-\frac{R-1}{\log R}-2\log R\Big)\quad\text{and}\quad 2R-\frac{R-1}{\log R}\ge R+1>2\log R .
+\] So $\P\{\ell_0>R\}\le1.5\cdot10^6R^4e^{-4R}$ for $R\ge3$. Since $R^4e^{-4R}$ decreases on $[1,\infty)$, for $1\le R<3$ the bound exceeds $1.5\cdot10^6\cdot81e^{-12}>746$, and there is nothing to prove. Finally, $\P\{\ell_z>R\}=\P\{\ell_0>R\}$ by \eqref{eq:cov}.
+\end{proof}
+
+\begin{remark}[The exponent $4$ is the limit of this route]\label{rem:limit}
+The bound \eqref{eq:incl} uses only $\tau_0$, $U(0)$ and $D$. A long travel time $\tau_0>x$ costs $e^{-2x}$, a deep sink $D>K$ costs at most $C_1e^{-2K}$, the two events are independent by Theorem~2(b), and the second event in \eqref{eq:incl} essentially requires $xK\ge R^2$; the cheapest split costs $\min_{x>0}(2x+2R^2/x)=4R$. Conversely, suppose that $\P\{D>K\}\ge ce^{-2K}$ for large $K$. Then, with $K=r-M$, $\E h(D)\ge h(K)\,\P\{D>K\}\ge ce^{2M}e^{-4r}$, so the second event in \eqref{eq:incl} has probability $e^{-4R+O(\log R)}$, and no estimate based on \eqref{eq:incl} can give a better exponent than $4$. We have not proved such a lower bound for $\P\{D>K\}$. Heuristically, $D>K$ happens when a second zero lies within distance of order $e^{-K/2}$ of $a_0$, which by Corollary~\ref{cor:sink} has probability of order $e^{-2K}$, and the simulations of Section~\ref{sec:numerics} give $e^{2K}\P\{D>K\}\approx5$ for $2\le K\le6$. The union bound of Proposition~\ref{prop:warmup} treats a long travel time and a deep sink as alternatives rather than as independent costs that must occur together, and therefore gives only the exponent $2$.
+\end{remark}
+
+\begin{remark}\label{rem:constants}
+We have not tried to optimise the constant or the polynomial factor in Theorem~1. The constant $C_1$ in Lemma~\ref{lem:deptail} is far from optimal (the simulations suggest that $\P\{D>K\}\le6e^{-2K}$), and the bound of Theorem~1 is trivial for $R\le5$. At the values of $R$ accessible to simulation, the empirical tail of $\ell_0$ lies far below this bound; its logarithm decreases faster than linearly there (Table~\ref{tab:tails}).
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+The simulations in this section are not used in the proofs. The script \texttt{code/sim\_flow.py} samples the GEF with $201$ coefficients and integrates the gradient curve from $0$ by an adaptive Dormand--Prince $5(4)$ method with relative tolerance $10^{-9}$, in the parameter $\sigma$ with $d\sigma=(1+|\nabla U|)\,d\tau$, until $|f/f'|<10^{-6}$. It then refines the sink by Newton's method and adds the remainders $|Z-a_0|^2/2$ to the travel time and $|Z-a_0|$ to the length. It computes $\rho(a_0)$ by testing the cone condition \eqref{eq:cone} on a polar grid of $8\times48$ points, together with the argument principle on the circle, and $\Dep(a_0)$ from $128$ points on the circle refined by golden-section search. Independently, it samples the Palm model of Corollary~\ref{cor:sink} and computes $\rho(0)$ and $\Dep(0)$. The series is truncated after at most $200$ terms; if $|\xi_k|\le6$ for $k<400$, which fails with probability below $10^{-13}$, the truncation error is below $10^{-16}e^{|z|^2/2}$ for $|z|\le7.5$ (\texttt{code/check\_constants.py}), while all curves stayed in the disc $|z|\le3.25$. The method reproduces the explicit flow of $f(z)=z$ to within $4\cdot10^{-10}$. We used $N=8\cdot10^6$ curves and $8\cdot10^6$ Palm samples; all curves reached a sink, and the full output is in \texttt{code/sim\_flow.txt}.
+
+\emph{Travel time and mean length.} The sample mean and variance of $\tau_0$ are $0.50011\pm0.00018$ and $0.25015$, against $\frac12$ and $\frac14$. The Kolmogorov--Smirnov test against the exponential law with mean $\frac12$ gives $p=0.53$, and for $t=0.25,0.5,1,1.5,\dots,3.5$ the empirical value of $\P\{\tau_0>t\}$ differs from $e^{-2t}$ by less than half a standard error. The sample mean of $\ell_0$ is $0.78546\pm0.00013$, against $\pi/4=0.78540$.
+
+\emph{Independence.} The variables $\Dep(a_0)$, $\rho(a_0)$ and $|(T_{a_0}f)'(0)|^2$ are phase-invariant functions of $T_{a_0}f$. Their sample correlation coefficients with $\tau_0$ are at most $2\cdot10^{-4}$ in absolute value, and chi-square tests of independence on $5\times5$ quantile bins give $p=0.65$ for the pair $(\tau_0,\Dep(a_0))$ and $p=0.25$ for $(\tau_0,|(T_{a_0}f)'(0)|^2)$. On the event $\{\Dep(a_0)>3\}$ ($111380$ curves) the law of $\tau_0$ is still consistent with the exponential law with mean $\frac12$ ($p=0.41$). By contrast, $U(0)=\log|\xi_0|$, which is not a function of $T_{a_0}f$, has correlation $0.55$ with $\tau_0$. The probability of the second event in \eqref{eq:incl}, computed directly, agrees with $\E h(D)$ computed from the empirical law of $D$ to within one standard error for $R=2,3,4$. The inequality \eqref{eq:basic} held for every curve.
+
+\emph{Law at the sink.} By Corollary~\ref{cor:sink}, $|(T_{a_0}f)'(0)|^2$ has density $ue^{-u}$. Its sample mean and variance are $1.99992$ and $2.00026$, against $2$ and $2$, and the Kolmogorov--Smirnov test gives $p=0.85$. By Lemma~\ref{lem:depmeas} and Corollary~\ref{cor:sink}, $\Dep(a_0)$ has the law of $\Dep(0)$ in the Palm model. The two-sample Kolmogorov--Smirnov test between the $8\cdot10^6$ values of each gives $p=0.56$. The cone radii agree as well: $\rho(a_0)=\frac12$ for $68.9\%$ of the curves and $\rho(a_0)\ge\frac14$ for $98.0\%$, with the same percentages in the Palm model, and the smallest observed value is $2^{-7}$.
+
+\emph{Tails.} Table~\ref{tab:tails} lists the empirical tails of $\ell_0$, $|a_0|$ and $\Dep(a_0)$. In this range $-\log\P\{\ell_0>R\}$ grows faster than linearly, from $1.3$ at $R=1$ to $12.0$ at $R=3$, and the ratio $\P\{\ell_0>R\}/\P\{|a_0|>R\}$ grows from $1.2$ at $R=1$ to $5.4$ at $R=2.5$. These values of $R$ are far too small to indicate the order of $\Lambda(R)$. The values of $e^{2K}\P\{\Dep(0)>K\}$ lie between $3.2$ and $5.6$ for $1\le K\le7$. This is consistent with a depth tail of exact order $e^{-2K}$, as in the heuristic of Remark~\ref{rem:limit}, with a constant much smaller than $C_1$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ccc}
+\hline
+$R$ & $\P\{\ell_0>R\}$ & $\P\{|a_0|>R\}$\\
+\hline
+$0.5$ & $7.60\cdot10^{-1}$ & $7.54\cdot10^{-1}$\\
+$1.0$ & $2.68\cdot10^{-1}$ & $2.23\cdot10^{-1}$\\
+$1.5$ & $3.91\cdot10^{-2}$ & $1.77\cdot10^{-2}$\\
+$2.0$ & $3.12\cdot10^{-3}$ & $8.79\cdot10^{-4}$\\
+$2.5$ & $1.70\cdot10^{-4}$ & $3.18\cdot10^{-5}$\\
+$3.0$ & $5.88\cdot10^{-6}$ & $3.75\cdot10^{-7}$\\
+$3.5$ & $1.25\cdot10^{-7}$ & $0$\\
+\hline
+\end{tabular}
+\qquad
+\begin{tabular}{cccc}
+\hline
+$K$ & $\P\{\Dep(a_0)>K\}$ & $\P\{\Dep(0)>K\}$ & $e^{2K}\P\{\Dep(0)>K\}$\\
+\hline
+$1$ & $4.37\cdot10^{-1}$ & $4.37\cdot10^{-1}$ & $3.23$\\
+$2$ & $9.48\cdot10^{-2}$ & $9.46\cdot10^{-2}$ & $5.16$\\
+$3$ & $1.39\cdot10^{-2}$ & $1.38\cdot10^{-2}$ & $5.57$\\
+$4$ & $1.70\cdot10^{-3}$ & $1.69\cdot10^{-3}$ & $5.04$\\
+$5$ & $2.36\cdot10^{-4}$ & $2.30\cdot10^{-4}$ & $5.07$\\
+$6$ & $3.26\cdot10^{-5}$ & $3.33\cdot10^{-5}$ & $5.41$\\
+$7$ & $4.13\cdot10^{-6}$ & $3.63\cdot10^{-6}$ & $4.36$\\
+\hline
+\end{tabular}
+\caption{Left: tails of $\ell_0$ and $|a_0|$ from $8\cdot10^6$ gradient curves from the origin. Right: tail of $\Dep(a_0)$ from the same curves, and tail of $\Dep(0)$ from $8\cdot10^6$ samples of the Palm model. The entries $5.88\cdot10^{-6}$, $3.75\cdot10^{-7}$ and $1.25\cdot10^{-7}$ come from $47$, $3$ and $1$ curves, and the entries for $K=7$ from $33$ and $29$ samples. Full output in \texttt{code/sim\_flow.txt}.}\label{tab:tails}
+\end{table}
+
+\section{The remaining gap}\label{sec:gap}
+
+Corollary~\ref{cor:window} leaves the window
+\[
+4R-4\log R-\log(1.5\cdot10^6)\ \le\ \Lambda(R)\ \le\ C_0R^{8/5}\qquad(R\ge1),
+\]
+and the order of decay of $\P\{\ell_z>R\}$ remains open.
+
+\emph{Where the method stops.} The proof of Theorem~1 uses only the travel time, the value $U(0)$ and the depth of the sink. By Remark~\ref{rem:limit}, the events that \eqref{eq:incl} cannot exclude have probability $e^{-4R+O(\log R)}$, provided the depth tail of Lemma~\ref{lem:deptail} has the right order. To improve the exponent $1$ on the left of the window one has to use more of the geometry of the curve: a long gradient curve needs either a large drop of $U$ spread along it, or a long arc in a region where $U$ is very negative.
+
+\emph{What seems to be needed for the lower side.} In the proof of the upper bound in \eqref{eq:nsv-distance} \cite[\S8.2]{NSV07}, the gradient curve through $z$ is cut at the level $U=-R^{2/5}$. The part above this level is controlled by the length and area estimate \cite[Proposition~8.2]{NSV07}, which is a statement about lengths and applies equally to $\ell_z$. The part below this level is controlled by \cite[Theorem~4.3]{NSV07}, which bounds the probability that a curve of large diameter lies in a region where $U<-M$; this is a statement about diameters, and a gradient curve could a priori have a long arc of small diameter in a deep sublevel set. An estimate of comparable strength for the lengths of arcs of gradient curves contained in $\{U<-M\}$, that is, a length version of \cite[Theorem~4.3]{NSV07} for gradient curves, therefore seems to be the main missing step towards a bound $\Lambda(R)\ge cR^\kappa$ with $\kappa>1$. We have not checked the details of such a reduction. Estimates for the lengths, rather than the diameters, of gradient curves are also what is missing for the tails of the number of neighbouring basins \cite[\S7]{Iva2}.
+
+\emph{The upper side.} The upper side of the window comes from the lower bound for $\P\{|z-a_z|>R\}$ in \eqref{eq:nsv-distance}, proved in \cite[\S9]{NSV07}. Configurations in which the gradient curve winds, so that $\ell_z$ is much larger than $|z-a_z|$, might be cheaper. We do not know whether $\Lambda(R)$ is of order $R^{8/5}$.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{CPPR10b}
+
+\bibitem[AW09]{AW09}
+J.-M. Aza\"is and M. Wschebor, \emph{Level sets and extrema of random processes and fields}, Hoboken, NJ, 2009.
+
+\bibitem[CPPR10a]{CPPR10a}
+S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Gravitational allocation to Poisson points}, Ann. of Math. (2) \textbf{172} (2010), no.~1, 617--671, arXiv:math/0611886.
+
+\bibitem[CPPR10b]{CPPR10b}
+S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Phase transitions in gravitational allocation}, Geom. Funct. Anal. \textbf{20} (2010), no.~4, 870--917, arXiv:0903.4647.
+
+\bibitem[HKPV09]{HKPV09}
+J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
+
+\bibitem[HPZ21]{HPZ21}
+N. Holden, Y. Peres and A. Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann. Probab. \textbf{49} (2021), no.~1, 287--321, arXiv:1704.08238.
+
+\bibitem[Iva]{Iva}
+Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, companion preprint, 2026.
+
+\bibitem[Iva2]{Iva2}
+Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, companion preprint, 2026.
+
+\bibitem[NS10]{NS10}
+F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484.
+
+\bibitem[NSV07]{NSV07}
+F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[ST04]{ST04}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
+
+\end{thebibliography}
+
+\end{document}

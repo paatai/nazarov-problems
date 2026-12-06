@@ -121,3 +121,72 @@ reflection of $\Delta_s$ in its altitude through $0$ ($p\mapsto(p_2,p_1)$). Mode
 | $F_{\rm bary}(7,7)$, `c3_1` / `m_1` | UNSAT / UNSAT (implied by Prop. 4.1) | 1.3 s / 8 s |
 | $F_{\rm unit}(14,7)$, `c3_1` / `m_1` | UNSAT / UNSAT | 16 s / 31 s |
 | $F_{\rm bary}(14,7)$, `c3_1` (1176 tiles, 3.2M variables) | UNSAT | 183 s |
+
+## 7. Certification of the UNSAT claims
+Two independent lines of evidence.
+
+(i) **DRAT proofs.** `code_A/certify.sh` writes the CNF of Section 2 to DIMACS (`sat_model.py dimacs`), solves it with
+standalone CaDiCaL 1.9 producing a DRAT refutation, and checks the refutation with drat-trim (backward mode). Proof
+files (up to ~175 MB) are kept outside the repository and deleted after checking; the log `code_A/cert_log.txt`
+records the md5 of the CNF, so a referee can regenerate and re-check. Status:
+
+| instance | CaDiCaL | proof size | drat-trim |
+|---|---|---|---|
+| $F_{\rm unit}(7,7)$ | UNSAT, 2 s | 7.1 MB | VERIFIED (3 s) |
+| $F_{\rm bary}(7,42)$ | UNSAT, 191 s | 139 MB | VERIFIED (351 s) |
+| $F_{\rm bary}(7,7)$ | UNSAT, 267 s | 174 MB | VERIFIED (373 s) |
+| $F_{\rm bary}(7,14)$ | (running) | | |
+| $F_{\rm bary}(7,21)$ | (queued) | | |
+
+A DRAT certificate certifies the CNF, not the encoding; the encoding is covered by Lemma 2.1 and by (ii).
+
+(ii) **Independent re-encoding** (`code_A/indep_model.py`): different coordinates ($X=12a+6b$, $Y=6b$), grid isometries
+found by matching ordered (vertex, midpoint, centre) triples over all tile pairs and all 12 linear parts (no group
+algebra shared with `kgrid.py`), ladder at-most-one, totalizer cardinalities, a different SAT solver (Glucose 4). Result:
+$F_{\rm bary}(7,7)$ UNSAT in 132 s with 1230 candidate isometries (log `code_A/log_indep_s7_n7.txt`), agreeing with the
+main model. On the calibration instances both encodings agree: $F_{\rm bary}(5,n)$ SAT for $n=5,10,15,30$ and
+$F_{\rm unit}(5,5)$ UNSAT (log `code_A/log_indep_calib.txt`).
+
+## 8. Polyiamond tilings: a route to $7k^2$ (`code_A/polyiamond_tiling.py`, `polyiamond_sym.py`, `polyiamond_all.py`)
+If a polyiamond with $k$ cells tiles the triangle of side $L$, then $n=L^2/k\in S$ (connected pieces, isometries in $G$).
+With $k=7$ this would give $n=7(L/7)^2$, squarefree part $7$, which is not in the known list. Reid's unpublished claim
+(MO 267095, see NOTE.md Section 3) is that the straight heptiamond (7 consecutive cells of a strip: an isosceles
+trapezoid with bases 3, 4 and legs 1) tiles some equilateral triangle; no tiling seems to be public. Since the
+1-1-1-2 trapezoid tiles every triangle of side divisible by 3, a tiling of the trapezoid $a$-$a$-$a$-$2a$ would suffice
+(it gives the triangle of side $3a$).
+
+Exact-cover SAT model: one variable per placement (image of the tile under $G$ contained in the region), each cell
+covered exactly once. `polyiamond_sym.py` restricts to tilings invariant under the rotation $r$ by $120^\circ$ about
+the centre (variables = $r$-orbits of placements; needs $3\mid L$ for tiles without 3-fold symmetry).
+
+Calibration (straight pentiamond; the known minimal triangle has side 30): trapezoid 15-15-15-30 tileable (SAT, 15 s;
+matches the MO thread), triangle of side 25 not tileable (UNSAT, 55 s), $r$-invariant tilings of the triangles of side
+30 and 45 found (10 s, 0.7 s).
+
+Straight heptiamond [proved, computer; solver results, no DRAT]:
+
+| region | cells | result | time |
+|---|---|---|---|
+| trapezoid 7-7-7-14 / 14-14-14-28 / 21-21-21-42 | 147 / 588 / 1323 | UNSAT / UNSAT / UNSAT | 0.0 / 0.6 / 43 s |
+| triangle, side 7, 14, 21, 28, 35, 42 | up to 1764 | UNSAT (each) | $\le$ 123 s |
+
+So the straight heptiamond does not tile any equilateral triangle of side $\le 42$. (Not a statement about $7\in S$.)
+
+**Lemma 8.1 (no colouring obstruction)** [proved]. Let $K=2m+1$ and let $w$ be a function from the cells of the
+triangular grid to an abelian group $A$ such that $w$ sums to $0$ over every copy of the straight $K$-iamond in the
+plane. Then $w$ is a constant $c$ with $Kc=0$. Hence the only necessary condition for tiling a region that comes from
+such weightings is $K\mid$ area.
+
+*Proof.* Copies of the straight $K$-iamond are exactly the windows of $K$ consecutive cells in a strip between two
+adjacent parallel grid lines (three directions, windows starting with an up- or a down-cell). Comparing two consecutive
+windows, $w$ is $K$-periodic along every strip. Write $f(a,b)=w(U_{a,b})$, $g(a,b)=w(D_{a,b})$, where $U_{a,b}$ has
+vertices $(a,b),(a+1,b),(a,b+1)$ and $D_{a,b}$ has vertices $(a+1,b),(a,b+1),(a+1,b+1)$ (lattice coordinates). The strips
+are: horizontal $U_{a,b},D_{a,b},U_{a+1,b},\dots$; along $e_2$: $U_{a,b},D_{a,b},U_{a,b+1},\dots$; along $e_2-e_1$:
+$U_{a,b},D_{a-1,b},U_{a-1,b+1},D_{a-2,b+1},\dots$. Periodicity gives $f(a,b)=g(a+m,b)$, $g(a,b)=f(a+m+1,b)$,
+$f(a,b)=g(a,b+m)$, $g(a,b)=f(a,b+m+1)$ and $f(a,b)=g(a-m-1,b+m)$. Hence
+$g(a,b)=f(a-m,b)=f(a,b-m)=f(a+m+1,b-m)$. The last equality gives period $m+1$ in $a$; with period $2m+1$ in $a$ and
+$\gcd(m+1,2m+1)=1$, $f$ does not depend on $a$. Then $f(a-m,b)=f(a,b-m)$ gives period $m$ in $b$, and with period
+$2m+1$ in $b$, $f$ is constant; so is $g=f$. A window has $K$ cells, so $Kc=0$. $\square$
+
+Consequently the UNSAT results above are boundary effects. Non-tileability proofs, if any exist, need finer tools
+such as Conway–Lagarias tiling groups.

@@ -1,0 +1,31 @@
+Part A (Lemma 4.6)
+  S = sum_(k>=2) (k-1) 2^(2-k)/sqrt(k!) = 1.32904959871  (<= 1.32905: True)
+  S^2 = 1.76637283582  (<= 1.7664: True)
+  128^2 e^(1/4) = 21037.47243,  64^2 e^(1/8) * 1.7664 = 8198.526679
+  (1/2)(sum) = 14617.99955  (<= C_1 = 14620: True)
+  2 rho_* B/s <= 1/8 and rho_*^2 <= 1/8, so |e| <= 1/4;  3/4 > 5/8 >= |1+e|/2 for |e| <= 1/4
+  8 sqrt2 e^(1/16) squared = 145.043002 = 128 e^(1/8) = 145.043002
+
+Part B (Proposition 5.1)
+  C = e^2 (C_1+2) = 108042.7783  (<= 1.1e5: True)
+  C * 3 e^(-6) = 803.43382  (> 1, so the bound is trivial for 1 <= R < 3)
+  e^(-S^2) <= S e^(-2S) on the grid S = 2, 2.1, ..., 201.9: True
+  min over the grid of x - (S - log(S)/2), where x^2 + x log S = S^2: 0.0174413 (>= 0)
+
+Part C (Theorem 1)
+  2 e^4 C_1 / log 3 = 1453151.329
+  sup over R in [3, 203) (step 0.01) of (e^(-R^2) + e^(-2(R-1)^2/log R)) e^(4R)/R^4 = 1.6301151 at R = 3.0
+  this function is decreasing on the grid: True
+  A + sup = 1453152.959  (<= 1.5e6: True)
+  1.5e6 * 3^4 e^(-12) = 746.5218  (> 1; R^4 e^(-4R) decreases on [1,oo))
+  max over R = 3, 3.1, ..., 102.9 of (bound (5.4)) / (1.5e6 R^4 e^(-4R)) = 0.43345032
+  r = 7: min over x in [r/2, 3r/2] of 2x + 2r^2/x = 28.0 (4r = 28)
+
+Part D (Proposition 3)
+  E|xi| = 0.886226925452758, sqrt(pi)/2 = 0.886226925452758
+  E|xi|^-1 = 1.77245385090552, sqrt(pi) = 1.77245385090552
+  (1/2) E|xi| E|xi|^-1 = 0.785398163397448, pi/4 = 0.785398163397448
+
+Part E (truncation in sim_flow.py: N(r) = min(200, 30 + floor(r^2 + 12 r)) terms)
+  sup over 0 <= r <= 7.5 of sum_(k>=N(r)) 6 r^k/sqrt(k!) / e^(r^2/2) <= 8.048e-17
+  (6 bounds |xi_k| for all k <= 400 except with probability <= 401 e^(-36) < 1e-13)

@@ -3038,7 +3038,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES on the circle: u ∈ C([0,∞); H^r) for H^r data, 0 < r < 1/2, with sup_t [u(t)]_r² ≤ K_r [u_0]_r²'
   openness_file: catalog/openness/F_operators_pde.md
   target: burgers-continuity
 - id: N172
