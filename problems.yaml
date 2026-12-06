@@ -1143,6 +1143,8 @@ problems:
   - equidistribution
   openness_file: catalog/openness/C1_random_zeros.md
   target: small-order-argument
+  recorded: 2026-12-06 12:43 PT
+  recorded_commit: b359b5d
 - id: N062
   slug: marshall-smith-angular-mass-inequality-without-u
   title: Marshall–Smith angular-mass inequality without univalence

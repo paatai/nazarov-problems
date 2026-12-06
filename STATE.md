@@ -44,7 +44,8 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
 ## Fifth wave (launched 10:52 PT)
-- small-order-argument (P031-Q1 / N061): constructor claims κ*(ρ) ≥ 1 − 86ρ and κ*(ρ) < 1; hostile (bc-ae8015e7…) and blind (bc-b207f3c0…) running.
+- small-order-argument (P031-Q1 / N061): SOLVED (12:43 PT): κ*(ρ) ≥ 1 − 86ρ (NS04 conjecture true) and κ*(ρ) < 1 VERIFIED; paper writer running
+  (bc-408f51bb…).
 - triangle-dissection (W001-Q2 / N230): constructor running (bc-187bb856…).
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): constructor running (bc-6550d817…), launched 11:25 PT.
 - burgers-continuity (P046-Q4 / N171): constructor claims YES (H^r continuity at t = 0 on 𝕋); hostile (bc-c947c1a0…) and blind (bc-b9af6034…) running.

@@ -24,6 +24,6 @@ Claims (constructor_A.md, all [proved — audit pending]):
 - (B) Theorem B: **VALID** for every ρ < 1 (the bound exp(−3.85/ρ − 3.5) holds with a factor ≥ e^{1.93} to spare). (C) order-zero corollary: **VALID**.
 - Notes on the lemma chain as summarised in the coordinator's prompt (the per-circle near/far terms must be O(1/(KN′)) with far zeros controlled
   separately; the averaging must use a truncated ratio) — constructor_A's actual Lemma 3.2 and Theorem A proof have these forms (hostile audit).
-## Verdict (2026-12-06 12:44 PT)
+## Verdict (2026-12-06 12:43 PT)
 - **VERIFIED (hostile + blind): Theorem A — κ*(ρ) ≥ 1 − 86ρ, hence κ*(ρ) → 1 as ρ → 0 (the NS04 conjecture is true); Theorem B (κ*(ρ) < 1 for
   every ρ ∈ (0,1), explicit bound); the multiplicative order-zero corollary.** Fixes from the hostile audit to be applied in the paper.
