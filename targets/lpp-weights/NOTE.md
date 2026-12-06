@@ -34,7 +34,7 @@ Conclusions to prove:
 (A0: the bounded countable case, Θ ⊂ [m, M], is the special case; it was the authors' first suggestion.)
 
 **Statement B (necessity of an exponential upper tail).** If E|ω_0| < ∞ and E e^{tω_0^+} = ∞ for every t > 0, then (T1) and
-(T2) fail: for every δ > 0, P(|Π_max| = 1) ≥ e^{−δn} along an infinite sequence of n (and of x_n ∈ C_β, any β ≤ 1 − 1/d).
+(T2) fail: for every δ > 0, P(|Π_max| = 1) ≥ e^{−δn} along an infinite sequence of n (and of x_n ∈ C_β, any β ∈ (0, 1 − 1/d)).
 So "mild moment assumptions" cannot be polynomial moments if the exponential rate e^{−δn} is kept.
 
 **Open sub-questions (not in the main target).** (C) Is the lower exponential moment E e^{tω_0^−} < ∞ needed? (Expected: no;
@@ -75,13 +75,17 @@ Case split by the top of the support s* = sup Θ ∈ (−∞, +∞]:
 - Continuous laws: maximiser a.s. unique, so atomic structure is necessary.
 
 ## 6. Claims ledger (constructor A writes proofs in constructor_A.md)
+All [proved] entries below are constructor A's first pass: written proofs exist, but no hostile audit or blind reconstruction yet.
 | # | Claim | Status |
 |---|-------|--------|
-| L1 | Chain (greedy directed path) bound for sparse Bernoulli sites, with exponential rate | [to prove] |
-| L2 | Many turns (Cor 5) under two-sided exponential moments | [to prove] |
-| L3 | General final surgery lemma (monotone maps, windows, bounded D_0) is local and gives the e^{−δn} bound | [to prove] |
-| A-T1 | Statement A in Case T1 | [to prove] |
-| A-T2 | Statement A in Case T2 (Lemmas 9', 10', 12' + L3) | [to prove] |
-| A-Thm1 | (T1) from (T2) (DKNPS §2.2) under exponential moments | [to prove] |
-| B | Statement B (necessity of exponential upper tail) | [to prove] |
-| C, D, E | open sub-questions of §2 | [not attacked] |
+| L1 | Chain (greedy directed path) bound for sparse Bernoulli sites, with exponential rate; corollary E G_N ≤ C(N+1) when ∫P(ω^+>s)^{1/d}ds < ∞ | [proved] constructor_A.md §1 |
+| L2 | Many turns (Props 3', 4', Cor 5') under two-sided exponential moments | [proved] constructor_A.md §3 |
+| L3 | General final surgery lemma (monotone maps, windows, bounded D_0) is local and gives the e^{−δn} bound | [proved] constructor_A.md §4 |
+| A-T1 | Statement A in Case T1 (Lemma L4 + L3; DKNPS Lemmas 9, 10, 12 not needed) | [proved] constructor_A.md §5 |
+| A-T2 | Statement A in Case T2 (Lemmas 9', 10' (no gap: chain bound), 12' + L3) | [proved] constructor_A.md §6 |
+| A-Thm1 | (T1) from (T2) (DKNPS §2.2) under exponential moments | [proved] constructor_A.md §7 |
+| A | Statement A (assembled; includes A0, every bounded countable Θ) | [proved] constructor_A.md §7, audit checklist §10 |
+| B | Statement B (necessity of exponential upper tail) | [proved] constructor_A.md §2 |
+| C | Lower exponential moment needed? Only Prop 3' uses it. Smallest missing lemma: Cor 5' under E e^{tω^+} < ∞ and E ω^− < ∞ only | open; one route [failed] (local straight-segment comparison, constructor_A.md §10) |
+| D, E | open sub-questions of §2 | [not attacked] |
+| N | d = 2 counts of maximal paths (bern, geom, bounded non-atomic sup, poly3), n ≤ 320 | [numerical] constructor_A.md §9 |

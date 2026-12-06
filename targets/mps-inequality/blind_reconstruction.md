@@ -281,3 +281,96 @@ Two solver failures (complex, $\theta=\frac12$: $M=128$ and $M=256$ with $J=4M$)
   $\sum_{k\ne0}|\hat\mu(k)|\ge\hat\mu(0)$.
 
 *Phase 1 saved before any other file in `targets/mps-inequality/` was opened.*
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## PHASE 2 (comparison with `constructor_A.md`, read only after Phase 1 was saved)
+
+Opened in Phase 2: `targets/mps-inequality/constructor_A.md` (all of §0–§7), and, for a numerical cross-check only,
+the `gaps` arrays of `code_A/littlewood_N{8,16,32}.json`. Phase 1 text was not changed after this point. The two edits made
+just before Phase 2 (a garbled sentence in §1.4.1, an index rename in the proof of 3(b), the explanation of the $B=1$ column)
+were made before `constructor_A.md` was opened.
+
+### 2.1 Claim P1 (A: Theorem 1)
+
+| item | constructor A | this reconstruction | comparison |
+|---|---|---|---|
+| (a) $C_N(1)>0$ | compactness: translate, extract limits of coefficients and gaps in $[1,\infty]$, split into runs with finite limiting gaps, test one run against $\overline{\operatorname{sgn}g_{c_0}}$, kill the other runs by Riemann–Lebesgue (steps 1–6) | explicit: cosine window and Fact W give $C_N(1)\ge2/(\pi NH_N)$ | different proofs, same statement. I checked A's steps 1–6; all valid (the test function is fixed, the runs separate, the limit run is a nonzero exponential sum). A's proof is not quantitative. |
+| (b) monotone | inclusion | inclusion | identical |
+| (c) $C(1)=\lim_{\Delta\downarrow1}C(\Delta)$ | fixed $(\Lambda,a)$; $\frac1\Delta\int_{-\Delta/2}^{\Delta/2}|f|\ge C(\Delta)W(a)\ge c_+W(a)$, then let $\Delta\downarrow1$ | the same dilation, written with an explicit modulus $(\kappa-1)N$ | equivalent |
+| $C_N$ non-increasing in $N$ | append a frequency with coefficient 0 | append a frequency with coefficient $\varepsilon\to0$ | A's version is cleaner and correct ($a\ne0$ only overall) |
+
+No discrepancy.
+
+### 2.2 Claim P2 (A: Lemmas 2.1, 2.2, Theorem 2)
+
+* **Same construction**: $\lambda_j=gj$, $g=2-2\varepsilon$, $\varepsilon=1/\log N$, all $a_j=1$.
+* **Lemma 2.1** (exact identity $\int_I|\sum e_{gj}|=\frac1g[(2m-1)L_N+\int_{\varepsilon\le|s|\le1/2}|D_N|]$): checked by redoing the period bookkeeping. Correct.
+* **Lemma 2.2** ($L_N\le\frac4{\pi^2}\log N+\kappa_0$ with $\kappa_0=3-\frac2\pi+\frac4{\pi^2}(1-\log2)=2.48774$): checked parts (i)–(iii) and the arithmetic. Correct.
+* **Theorem 2(a),(c)**: A bounds the side-peak tails by $2\int_\varepsilon^{1/2}ds/\sin\pi s=\frac2\pi\log\cot\frac{\pi\varepsilon}2$. That gives the coefficient $\frac1\pi$ in front
+  of $\log\log N$. I used $1/\sin\pi u\le1/(2u)$, which gives coefficient $\frac12$. Both are valid upper bounds and both give $O(\log\log N)$. Neither is claimed sharp. My
+  Phase 1 remark that the true coefficient for this family is $\frac2{\pi^2}$ is heuristic only.
+* **Theorem 2(b)**: $C(\Delta)\le2/\pi^2$ on $[1,2)$; identical conclusion. A's extension $C(\Delta)\le\frac4{\pi^2}(1-\frac1{2m})$ for $\Delta<2m$ is checked correct;
+  it goes beyond the claim.
+* **Numerical cross-check** (my code `/tmp/mps_blind/crosscheck_A.py`, independent quadrature). I reproduced A's §6.4 values: integer
+  $\|D_{256}\|_1=3.23681$ (mine 3.236807); dilation $N=256$, $g=1.814$: 2.21151 (mine 2.211527, consistent with $g$ being rounded); $N=8$, $g=1.788$: 1.40175
+  (mine 1.401749); A's Littlewood minimisers for $N=8,16,32$: 1.33354, 1.46491, 1.59929 (mine 1.333540, 1.464905, 1.599288). My values
+  $I_N(d_N)-\frac2{\pi^2}\log N=1.158\ldots1.226$ ($N=10^2\ldots10^6$) are consistent with A's bound.
+
+No discrepancy.
+
+### 2.3 Claim P3 (A: §4, Lemma 4.1, Theorems 4–5, Remarks 4.2, 5.1–5.3)
+
+* **Identification of the step.** A's condition $(N_\eta)$ is my DD, read off draft lines 100–170. A's list of steps that survive at $\Delta=1$ (MPS multiplier
+  with periodic analytic $H_m$, Bessel bound, $\mathcal J_2''$) and the remark that $\mathcal J_2'$ also needs decay agree with my §1.4.1. A does not mention the draft
+  typos at lines 122, 124 and 233; they are harmless.
+* **Configuration.** A's two-block configuration $\lambda_{J+i}=i$, $\lambda_{J+M+i}=M+i+\theta$ is my $\Lambda_M^\theta$ translated by 1.
+* **Key lemma.** A's Theorem 5(i) ("no $\varphi\in L^\infty$, $\operatorname{supp}\varphi\subset I$, $\hat\varphi(0)=1$, with $\sum_{k\ne0}|\hat\varphi(k)|<1$ and $\sum_{k\ge1}|\hat\varphi(k+\theta)|<\infty$") is
+  my Lemma 4, with the same one-sided twisted sum. The proofs differ.
+  * A: the twisted periodisation has a jump at $\frac12$. Subtracting the absolutely convergent analytic part leaves a bounded function with
+    vanishing positive spectrum and a jump. Its conjugate is an $H^\infty$ boundary function with a jump, which is impossible: Möbius map to the
+    half-plane, Poisson integral of the jump $\alpha'+(\beta'-\alpha')\arg w/\pi$, Vitali, homogeneity. This needs $\varphi\in L^\infty$.
+  * Mine: one-sided partial sums at the jump point. They grow like $\frac{|s|\sin\pi\theta}{\pi}\log N$, against $o(\log N)$ for the continuous part. This works
+    for complex measures.
+  * I checked A's steps 1–5 line by line; all valid. ("$g_{1/2}$ is not a.e. continuous" in Theorem 4, Case B2 should read "is not a.e. equal to a
+    continuous function"; wording only.)
+* **Fixed windows.** A's Theorem 4(ii) shows that every $L^1$ window violates $(N_\eta)$ on *some* configuration chosen by cases: a long integer block (cases A,
+  B1), or $\{0\}\cup\pm(\frac12+\mathbb Z_{\ge1})$, a single integer point between two half-integer blocks (case B2). I checked this; it is valid.
+  * Coverage difference with the claim's wording: for a fixed window in $L^1\setminus L^\infty$, A does not exhibit failure on *two-block*
+    configurations. Theorem 5(iii) needs $\|\varphi\|_\infty\le A$.
+  * For bounded fixed windows, A's Theorem 5(iii) with $A=\|\varphi\|_\infty$ gives it. My Theorem 3(a) gives it for every window (any complex measure),
+    every $\theta\in(0,1)$, all $M\ge M_0$, uniformly in $J$.
+  * Since Nazarov's scheme only uses bounded windows ($|F\varphi|\le\|\varphi\|_\infty/\varepsilon$), this difference does not affect the claim as it matters for the proof.
+* **Bounded adapted windows.** A's Theorem 5(iii) is my Theorem 3(b): the same weak-* compactness, and the same two rows (middle row and last row
+  of the first block). Differences, neither of which is an error:
+  * A fixes $J$ before $M_0$. A's proof in fact gives uniformity in $J$, as stated in mine.
+  * A assumes $\|\varphi\|_\infty\le A$; I assume only total variation $\le B$.
+* **Extras.**
+  * A's Remark 4.2 is an independent route for the *unweighted, universal* version: the Schur test turns uniform DD into an Ingham lower bound at the
+    critical length, which fails (A's (F4)). It is valid given (F4), a classical fact (Ingham 1936) that I did not re-derive here.
+  * A's Theorem 5(ii) (infinite configuration $\mathbb Z_{\le0}\cup(\theta+\mathbb Z_{\ge1})$) is valid.
+  * Mine: Theorem 3(c) (boundedness cannot be dropped: biorthogonal unbounded windows exist), 3(d) (the cosine window is exactly critical), and
+    Remark 2 (smooth windows fail on one long block). These agree with A's Remark 5.2 ("in-block dominance … forces the window not to vanish at
+    the endpoints").
+  * My LP/SOCP margins (§1.4.3) are evidence that A does not have; they are consistent with Theorem 5(iii).
+* **Novelty.** Lemma 4 is not new relative to constructor A (A's Theorem 5(i)). Its novelty relative to the literature was not checked by me. The phrase
+  "key new ingredient" in my §1.5 should be read as "key ingredient".
+
+### 2.4 Discrepancies (complete list; none affects validity)
+
+1. P3, fixed windows: A's two-block failure statement is proved for bounded windows only. Unbounded $L^1$ windows are handled on other
+   configurations (Theorem 4). My Theorem 3(a) closes this for all windows.
+2. P3: A's $M_0$ in Theorem 5(iii) is stated for fixed $J$; it can be taken uniform in $J$ by A's own argument.
+3. P3: wording in Theorem 4, Case B2 ("not a.e. continuous").
+4. P2: different (both valid) constants in front of $\log\log N$ ($\frac1\pi$ in A, $\frac12$ here).
+5. Not audited (outside P1–P3): A's (F3) quantitative bound $C(1+\delta)\gtrsim\delta^{15/2}$ (cited from a survey), Proposition 3, Lemma 6, §5, and the
+   optimisation numerics of §6 beyond the values cross-checked above.
+
+### 2.5 Verdicts (level 1)
+
+* **P1: VALID.** Independent reconstruction succeeded (with an explicit bound for $C_N(1)$) and agrees with A's Theorem 1.
+* **P2: VALID.** Same construction, independently re-derived and numerically confirmed. A's explicit constants were checked.
+* **P3: VALID**, for the precise statement: at $\Delta=1$, Nazarov's diagonal-dominance lemma fails for every fixed window and for every
+  family of windows with bounded sup-norm (here even bounded total variation), on the configurations $\Lambda_M^\theta$ (two integer blocks of
+  length $M$, relative shift $\theta\notin\mathbb Z$) for all large $M$. The mechanism, an endpoint/jump lemma, was reconstructed independently by a different
+  proof. The only caveat is discrepancy 1 (A's fixed-window statement on two blocks is for bounded windows), which my Theorem 3(a) removes.

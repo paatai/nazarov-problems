@@ -20,7 +20,7 @@ modified.
 | Claim | Verdict | Novelty |
 |---|---|---|
 | P1 = Thm 1: C_N(1) > 0; C non-decreasing; C(1) = lim_{Δ↓1} C(Δ) | VALID | (a) KNOWN, in explicit form: C_N(1) ≥ 1/(2H_N) by Ingham 1950. (b), (c) elementary (folklore level) |
-| P2 = Lemmas 2.1–2.2, Thm 2: C(Δ) ≤ 2/π² on [1,2); L_N(Δ) ≤ (2/π²) log N + (1/π) log log N + O(1) | VALID WITH FIXES (§2.6): "half of the integer value 4/π²" is wrong for C, and the same lemma gives C(Δ) ≤ 1/(2π) | NEW AS FAR AS WE CAN TELL (elementary) |
+| P2 = Lemmas 2.1–2.2, Thm 2: C(Δ) ≤ 2/π² on [1,2); L_N(Δ) ≤ (2/π²) log N + (1/π) log log N + O(1) | VALID WITH FIXES (§2.6): "half of the integer value 4/π²" is misleading for C (4/π² is one integer example; C_Z ≤ 1/π), and the same lemma gives C(Δ) ≤ 1/(2π) | NEW AS FAR AS WE CAN TELL (elementary) |
 | P3 = Thms 4, 5, Rem. 4.2: Nazarov's diagonal-dominance step is impossible at Δ = 1 | VALID (scope as stated; §3.4) | NEW AS FAR AS WE CAN TELL |
 | P4 = Prop 3: lattices, (1+η)-separated sets, O(ε/j) perturbations | VALID | KNOWN / folklore |
 
@@ -72,8 +72,8 @@ I re-derived every line.
 
 - **Lemma 2.1.** Correct. The substitution s = gt gives 2m − 2 full periods, and the two end pieces of length 1 − ε are
   reassembled by periodicity, which needs ε ≤ 1/2 (assumed). The proof uses only 1-periodicity of D_N, so the identity holds for
-  every 1-periodic integrable P (used in §2.4). Checked against brute-force quadrature: agreement to 19 digits (mpmath,
-  N = 8, 16, 32) and to 10⁻¹² in float64 up to N = 2²⁰.
+  every 1-periodic integrable P (used in §2.4). Checked against direct integration in t: agreement to 20 digits (mpmath,
+  N = 8, 16: 1.77362911950641291672 and 1.78882276141102026691) and to all 6 printed digits in float64 for N ≤ 4096.
 - **Lemma 2.2.** Correct.
   - (i) |sin πNs| ≤ N sin πs.
   - (ii) r(s) = 1/sin πs − 1/(πs) is increasing on (0, 1/2]. This is equivalent to (sin x/x)² ≥ cos x on (0, π/2], which follows
@@ -88,8 +88,9 @@ I re-derived every line.
 
 ### 2.2 Independent numerics (Littlewood example λ_j = g j, g = 2 − 2/log N, a_j = 1)
 
-Rows N = 8, 16, 32: mpmath, 30 digits, quoted to 10. Other rows: float64 Gauss–Legendre on panels between consecutive zeros,
-quoted to 6 digits (agreement with mpmath ≤ 10⁻¹² where both were computed).
+Rows N = 8, 16, 32, first two columns: mpmath (40-digit arithmetic, integration between consecutive zeros), quoted to 10
+digits. Other entries: float64 Gauss–Legendre on panels between consecutive zeros, quoted to 6 digits (they agree with the
+mpmath values to all printed digits where both were computed).
 
 | N | L_N = ‖D_N‖_{L¹(T)} | ∫_I \|f\| | Thm 2(a) bound for ∫_I \|f\| | ρ = ∫_I\|f\|/H_N | Thm 2(a) bound for ρ |
 |---|---|---|---|---|---|
@@ -111,7 +112,11 @@ quoted to 6 digits (agreement with mpmath ≤ 10⁻¹² where both were computed
   ρ approaches 2/π² = 0.2026 only at the rate (log log N)/log N.
 - A's `check_constants.txt` agrees with this table.
 
-### 2.3 Fix 1 (framing): "half the integer Dirichlet-kernel value 4/π²" is wrong for the constant C
+### 2.3 Fix 1 (framing): "half the integer Dirichlet-kernel value 4/π²" is misleading as a statement about constants
+
+The phrase is arithmetically true (2/π² = ½·4/π², and 4/π² is the Dirichlet kernel's ratio). What is compared, however, is one
+integer example with its dilation, not the real constant with the integer constant.
+
 
 - **4/π² is the MPS ratio of one integer example** (D_N with a_j = 1), **not the integer MPS constant C_Z.** In fact
   **C_Z ≤ 1/π = 0.3183 < 4/π² = 0.4053.**
@@ -125,7 +130,8 @@ quoted to 6 digits (agreement with mpmath ≤ 10⁻¹² where both were computed
     converges uniformly); W changes by o(1) as r ↑ 1.
 - **Explicit finite certificate.** Take N = 2¹⁴ and P = Σ_{n<N} binom(n − 0.02, n)(1 − 4/N)ⁿ zⁿ. Then ‖P‖_1/W = 0.40098
   (trapezoid rule on 8N and 16N points agree to 5 digits), which is below 4/π² = 0.405285. The same family gives 0.37435 at
-  N = 2²⁰.
+  N = 2²⁰. The coefficients are positive and strictly decreasing, so by Eneström–Kakeya P has no zeros in |z| ≤ 1; |P| is
+  real-analytic on T and the trapezoid rule converges geometrically.
 - Consequently "C(Δ) ≤ 2/π² = ½·(4/π²)" is not half of the integer constant. As a bound on C it is weaker than what the same
   lemma gives (§2.4).
 - **For the Littlewood quantity (a_j = 1) the comparison "half of (4/π²) log N" is correct.** There the integer comparison
@@ -147,8 +153,9 @@ Apply this to truncations of F_ε(rz) with r ↑ 1.
 **C(Δ) ≤ (1 − 1/(2m))/π for 1 ≤ Δ < 2m; in particular C(Δ) ≤ 1/(2π) = 0.15915 on [1, 2)**, against A's 2/π² = 0.20264
 (and (4/π²)(1 − 1/(2m)) in general).
 
-Exact limit values R(ε, g) = ε [ (2m−1)‖F_ε‖_1 + ∫_{1−g/2≤|s|≤1/2} |F_ε| ] / g with m = 1. These are closed form plus
-quadrature, cross-checked by the substitution s = u^{1/ε} (15 digits). Each value is an upper bound for C(Δ) for every Δ ≤ g.
+Exact limit values R(ε, g) = ε [ (2m−1)‖F_ε‖_1 + ∫_{1−g/2≤|s|≤1/2} |F_ε| ] / g with m = 1. ‖F_ε‖_1 is the closed form
+(cross-checked at ε = 0.1 by quadrature after the substitution s = u^{1/ε}: 15 digits); the tail is a smooth bounded integrand
+(plain quadrature). Each value is an upper bound for C(Δ) for every Δ ≤ g.
 
 | (ε, g) | (0.1, 1.9) | (0.05, 1.9) | (0.03, 1.95) | (0.01, 1.96) | (0.01, 1.98) | (10⁻³, 1.99) | (10⁻⁴, 1.999) | (10⁻⁵, 1.9999) |
 |---|---|---|---|---|---|---|---|---|
@@ -159,8 +166,8 @@ So C(Δ) < 2/π² already for Δ ≤ 1.9, and C(Δ) ≤ 0.1703 for Δ ≤ 1.96.
 Finite-N illustration, comparing the same family with A's numerical optima (A §6.2):
 - **Integer, undilated:** 0.63910, 0.57922, 0.53611, 0.50429, 0.48018 for N = 8, 16, 32, 64, 128. These are above A's integer
   SOCP optima 0.6256, 0.5644, 0.5202, 0.4874, 0.4624.
-- **Dilated, g = 1.9:** 0.49951, 0.44163, 0.40058, 0.36722, 0.34221 for the same N. These are above A's joint real optima
-  0.4271, 0.3591, 0.3147, 0.2844, 0.2626.
+- **Dilated** (ε = 0.02, best g on a grid, g = 1.78, 1.78, 1.76, 1.76, 1.80; direct integration in t): 0.50016, 0.44186,
+  0.40043, 0.36716, 0.34220 for the same N. These are above A's joint real optima 0.4271, 0.3591, 0.3147, 0.2844, 0.2626.
 - No inconsistency with A's numerics. At N = 2²⁰ the dilated family gives 0.23558, against 0.2795 for Theorem 2's dilated
   Dirichlet kernel.
 
@@ -183,8 +190,9 @@ concentrating polynomials. We did not try to prove this.
 
 ### 2.6 Fixes required (all minor, fully specified)
 
-1. Replace "half of the integer Dirichlet-kernel value 4/π²" (NOTE line 9; same reading of A §2, Thm 2(b)) by: "4/π² is the
-   MPS ratio of the integer Dirichlet kernel; the integer constant satisfies C_Z ≤ 1/π (Hardy's inequality, sharp constant π)".
+1. Replace "half of the integer Dirichlet-kernel value 4/π²" (NOTE line 9, and any summary of Thm 2(b) in these terms) by:
+   "4/π² is the MPS ratio of the integer Dirichlet kernel; the integer constant satisfies C_Z ≤ 1/π (Hardy's inequality, sharp
+   constant π)". A's own text in §2 ("The Dirichlet kernel gives ρ(Z ∩ [1,N], 1) = L_N/H_N → 4/π²") is literally correct.
 2. Add to Theorem 2(b): "C(Δ) ≤ 1/(2π) on [1, 2), and C(Δ) ≤ (1 − 1/(2m))/π for Δ < 2m". Proof: §2.4 (Lemma 2.1 holds
    verbatim for every 1-periodic P; apply it to Hardy extremals). Keep the Dirichlet-kernel construction for L_N(Δ).
 3. NOTE K1: "C_MPS ≤ 4/π² (Dirichlet kernel)" → "C_MPS ≤ 1/π (Hardy's inequality; the Dirichlet kernel gives 4/π²)".
@@ -202,15 +210,15 @@ concentrating polynomials. We did not try to prove this.
 
 - Lines 96–98: indices are shifted to J_δ + 1, …, J_δ + N.
 - Lines 100–108: the window φ = (π/2) η∗ψ, with η = cos(πt)·1_{(−1/2,1/2)} and ψ smooth (implicitly ≥ 0), supported in
-  (−δ/2, δ/2), ∫ψ = 1. Line 106 has a typo, "φ = (π/2)φ∗ψ", which should be η∗ψ. Then φ̂(λ) = cos(πλ) ψ̂(λ)/(1−4λ²).
+  (−δ/2, δ/2), ∫ψ = 1. Line 105 has a typo, "φ = (π/2)φ∗ψ", which should be η∗ψ. Then φ̂(λ) = cos(πλ) ψ̂(λ)/(1−4λ²).
 - Lines 109–113: the diagonal-dominance condition Σ_{j≠j0} |φ̂(λ_j − λ_{j0})|/j ≤ (1−η)/j0 for every j0 > J_δ.
 - Lines 115–152: its proof. **Δ > 1 enters exactly through sup_{|λ|≥1} |ψ̂(λ)| ≤ 1 − 3η**, which needs δ = Δ − 1 > 0.
   - At δ = 0 the window degenerates to (π/2)cos(πt)1_I. Then |φ̂(k)| = 1/(4k²−1) and Σ_{k≠0} = 1 exactly, so the condition holds
     on Z only with η = 0.
   - Theorem 4 shows that this is not an artefact of the particular window.
 - Lines 165–170: the condition's only use is |R_{j0}| ≤ Σ_{j≠j0} |φ̂(λ_j − λ_{j0})|/j for arbitrary unimodular b_j.
-- Lines 256–272: the final constant is proportional to η/((J_δ+1)‖φ‖_∞). A's Remark 5.1 is correct: εη/(3‖φ‖_∞) before
-  re-indexing, and 2εη/(3π) for ‖φ‖_∞ ≤ π/2.
+- Lines 256–273: with b_j = conj(sign a_j), the final constant is proportional to η/((J_δ+1)‖φ‖_∞). A's Remark 5.1 is
+  correct: εη/(3‖φ‖_∞) before re-indexing, and 2εη/(3π) for ‖φ‖_∞ ≤ π/2.
 
 A's (N_η) is exactly lines 109–113 together with 169–170, with J = J_δ. A's statement that the other ingredients (MPS
 multipliers, the Salem/Bessel bound, J₂″) survive at Δ = 1 is not needed for P3 and was not audited in detail; the obstruction
@@ -260,17 +268,18 @@ concerns (N_η) only.
 - **Wording.** NOTE line 10, "even for Λ-adapted windows", should add "with bounded sup-norm, on two-block configurations". The
   ledger entry C5 and A's Theorem 5 already say this.
 - **Non-quantitative M₀.** The obstruction is asymptotic, and M₀ in Thm 5(iii) is not quantified.
-  - Numerical check (auditor's SOCP). Windows are step functions on 8 cells per unit length, which can only overestimate the
-    true minimum.
+  - Numerical check (auditor's SOCP). Windows are complex step functions on n = 8(λ_max − λ_min + 2) equal cells of I.
+    Restricting to step functions can only overestimate the true minimum.
   - Quantity: the minimal s := max_{j0} j0 Σ_{j≠j0} |φ̂(λ_j − λ_{j0})|/j over windows with ‖φ‖_∞ ≤ A, supp φ ⊂ I, φ̂(0) = 1. Family:
     two blocks, θ = 1/2, J = 0. (N_η) ⟺ s ≤ 1 − η.
 
 | M (block length) | 8 | 16 | 32 | 64 | 128 |
 |---|---|---|---|---|---|
 | min s, A = 2 | 0.4633 | 0.5968 | 0.7054 | 0.7884 | 0.8508 |
-| min s, A = 8 | 0.3960 | 0.5573 | 0.6825 | 0.7729 | not run |
+| min s, A = 8 | 0.3960 | 0.5573 | 0.6825 | 0.7729 | 0.8367 |
 
-  - min s increases towards 1: 1 − s shrinks by a factor ≈ 0.72 per doubling of M. This is consistent with Thm 5(iii).
+  - min s increases towards 1: for A = 2, 1 − s shrinks by a factor 0.75, 0.73, 0.72, 0.70 per doubling of M. Raising the
+    sup-norm bound from 2 to 8 helps little (0.8367 against 0.8508 at M = 128). This is consistent with Thm 5(iii).
   - Every minimiser has |φ| = A at both endpoints, the mechanism of A's Remark 5.2.
   - So for moderate block lengths the step works (η ≈ 0.15 at M = 128, A = 2), and the failure needs long blocks. This does not
     affect the theorem.
@@ -348,10 +357,11 @@ impossible. Citing works of three papers that cite it were used as proxies (§6)
 
 - `dirichlet_check.py`: L_N and the dilated integrals.
   - Float64 Gauss–Legendre on panels between consecutive zeros, N = 8 … 2²⁰.
-  - mpmath (30 digits) for N = 8, 16, 32.
-  - Lemma 2.1 checked against brute-force integration in t.
-- `hardy_limit.py`: closed forms for ε‖F_ε‖_1 and R(ε, g), cross-checked by the substitution s = u^{1/ε}.
-- `hardy_check.py`, `hardy_cert.py`: finite-N Hardy polynomials, by FFT trapezoid with 8N and 16N points (agreement to 5 digits).
+  - mpmath (40-digit arithmetic) for N = 8, 16, 32.
+  - Lemma 2.1 checked against direct integration in t (float64 for N ≤ 4096; mpmath for N = 8, 16).
+- `hardy_limit.py`: closed form for ε‖F_ε‖_1 (cross-checked by the substitution s = u^{1/ε}) and R(ε, g).
+- `hardy_check.py`, `hardy_cert.py`: finite-N Hardy polynomials, by FFT trapezoid. Integer ratios agree on 8N and 16N points
+  to 5 digits; dilated ratios at small N were also integrated directly in t (§2.4 quotes the direct values).
 - `window_socp.py`: the window SOCP of §3.4 (cvxpy with the CLARABEL solver, 2 threads).
 - **Spot checks of A's files.** `code_A/check_constants.txt` agrees with §2.2. `littlewood_N64.json` and `littlewood_N256.json`
   recomputed (§2.5). A's integer and real optima (§6.2) are below every explicit family value computed here, so there is no

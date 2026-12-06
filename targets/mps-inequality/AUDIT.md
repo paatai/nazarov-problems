@@ -8,4 +8,10 @@ L_N(Δ) ≤ (2/π²) log N + O(log log N); (P3) Nazarov's diagonal-dominance ste
 - Launched 2026-12-06 05:41 PT (`audit_hostile.md`). Pending.
 
 ## Blind reconstruction (level 1)
-- Launched 2026-12-06 05:41 PT (`blind_reconstruction.md`). Pending.
+- Agent: fresh subagent; file `blind_reconstruction.md` (Phase 1 before reading the target files).
+- (P1) **VALID** (explicit C_N(1) ≥ 2/(πN H_N) instead of compactness; monotonicity by inclusion; C(1) = lim_{Δ↓1} C(Δ) by dilation).
+- (P2) **VALID** (same construction: an arithmetic progression with step 2 − 2/log N gives (2/π²) log N + O(log log N); numerics to N = 10⁶).
+- (P3) **VALID** once made precise: at Δ = 1 Nazarov's diagonal-dominance lemma fails on two long integer blocks with a non-integer relative
+  shift, for every fixed window and every window family with bounded sup-norm (the blind's proof of the endpoint lemma differs and also covers
+  measures and unbounded windows; constructor A's fixed-window two-block statement needs bounded windows).
+- (P4) not assessed.

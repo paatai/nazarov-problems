@@ -1,14 +1,21 @@
 # Constructor A — lpp-weights (P121-Q2)
 
-Status: written incrementally. Section 0 states what is claimed; later sections contain the proofs.
+Status: first pass complete (all sections written). Nothing here is audited yet.
 
 ## 0. Summary of claims (tags as in ROLES.md)
+- **Theorem A (sufficiency)** [proved, pending audit; §3–§7]: if the law of ω_0 is purely atomic (countable Θ), non-degenerate,
+  and E e^{t|ω_0|} < ∞ for some t > 0, then DKNPS Theorems 1 and 2 hold: (T1) P(|Π^{(n)}_max| ≤ 2^{δn}) ≤ e^{−δn} and
+  (T2) P(|Π^{(x)}_max| ≤ 2^{δ‖x‖}) ≤ e^{−δ‖x‖} for x ∈ C_β. Covers every bounded countable Θ.
 - **Prop B (necessity of an exponential upper tail)** [proved, §2]: if E|ω_0| < ∞ and E e^{tω_0^+} = ∞ for all t > 0, then
-  (T1) and (T2) of NOTE §2 fail (unique maximal path with probability e^{−o(n)} along a subsequence).
-- **Lemma L1 (chain bound for sparse sites)** [proved, §1].
-- **Theorem A (sufficiency)**: purely atomic non-degenerate law with E e^{t|ω_0|} < ∞ ⇒ (T1), (T2). Proof plan: §3 (many turns),
-  §4 (general final surgery lemma L3), §5 (Case T1: top of support not an atom), §6 (Case T2: top of support an atom), §7 ((T1) from (T2)).
-  Tags are given in §8 once the sections are written.
+  (T1) and (T2) fail (unique maximal path with probability e^{−o(n)} along a subsequence). So "mild moment assumptions" cannot
+  be polynomial moments at the exponential rate.
+- **Lemma L1 (chain bound for sparse sites)** [proved, §1]; **Lemma L3 (general final surgery)** [proved, §4].
+- Mechanism: split by the top of the support. Case T1 (sup Θ not an atom, e.g. any Θ unbounded above): choose atoms a < b so
+  high that {ω > a} is sparse; then the local surgery (π-sites ↦ max(ω,b), other sites in the box ↦ min(ω,a), y, y* ↦ b) works
+  at a positive density of turns, and DKNPS Lemmas 9, 10, 12 are not needed. Case T2 (max Θ an atom): DKNPS Lemmas 9, 10, 12
+  adapted; the gap assumption in their Lemma 10 is replaced by the chain bound for near-maximal atoms.
+- Lower tail: turns with ω_{y*} < −K are sparse (chain bound), which bounds ω_y − ω_{y*} by a constant D_0. The lower exponential
+  moment is used only in Prop 3' (§10: main remaining gap).
 
 Notation. d ≥ 2; ν = law of ω_0; Θ = set of atoms, p_θ = ν({θ}); ν(Θ) = 1. For x ∈ ℤ_+^d, n = ‖x‖, a directed path from 0 to x
 is π = (π_0, …, π_n) with π_0 = 0, π_n = x, π_{k+1} − π_k ∈ {e_1,…,e_d}; hence ‖π_k‖ = k ("level k") and ‖π_i − π_j‖ = |i − j|.
@@ -330,6 +337,49 @@ hold. *Proof.* Case T1: Theorem A-T1; Case T2: Theorem A-T2; (T1) from (T2): §7
 | Lemmas 9', 10', 12' + Theorem A-T2 (top of support an atom; no gap needed) | §6 | [proved] |
 | (T1) from (T2) | §7 | [proved] |
 | Theorem A (countable Θ, two-sided exponential moments) | §7 | [proved, pending audit] |
-| Lower exponential moment necessary? | — | open (NOTE sub-question C) |
+| Lower exponential moment necessary? | §10 | open (NOTE sub-question C); smallest missing lemma stated; local segment route [failed] |
 | Polynomial moments, conclusion without rate | — | open (NOTE sub-question D) |
+| Numerics (d = 2) consistent with Theorem A | §9 | [numerical] |
+
+## 9. Numerics (evidence only) [numerical]
+`code_A/count_paths.py`: d = 2, x = (n/2, n/2), exact integer weights (ties exact), dynamic programming for the number C of
+maximal point-to-point paths, B independent samples (one core); outputs `code_A/out_small.txt` (n ≤ 40, B = 4000) and
+`code_A/out_large.txt` (n ≥ 80, B = 2000). Laws: `bern` = {0,1} fair (DKNPS setting); `geom` = P(ω = k) = 2^{−k−1}
+(Case T1, unbounded); `nonatomic_sup` = P(ω = 1 − 2^{−k}) = 2^{−k}, k ≥ 1 (Case T1, bounded, sup not an atom; scaled by 2^{50},
+k truncated at 50); `poly3` = P(ω ≥ k) = (k+1)^{−3} (no exponential moment, regime of Prop B).
+
+| law | n | E[log₂C]/n | P(C = 1) | P(log₂C ≤ 0.05n) |
+|---|---|---|---|---|
+| geom | 40 / 80 / 160 / 320 | 0.1057 / 0.1006 / 0.0960 / 0.0946 | 0.02675 / 0 / 0 / 0 | 0.1855 / 0.0930 / 0.0395 / 0.0040 |
+| nonatomic_sup | 40 / 80 / 160 / 320 | 0.0812 / 0.0752 / 0.0715 / 0.0685 | 0.0485 / 0.0035 / 0.0005 / 0 | 0.3345 / 0.2555 / 0.1580 / 0.1005 |
+| bern | 40 / 80 / 160 / 320 | 0.2507 / 0.2457 / 0.2388 / 0.2342 | 0.00025 / 0 / 0 / 0 | 0.0045 / 0.0005 / 0 / 0 |
+| poly3 | 10 / 20 / 40 | 0.3618 / 0.3137 / 0.2864 | 0.0953 / 0.0250 / 0.0015 | 0.0953 / 0.0458 / 0.0065 |
+
+Reading: E[log₂C]/n decreases slowly and seems to level off at a positive value (≈ 0.09 for `geom`, ≈ 0.065 for
+`nonatomic_sup`), and the lower tail at the fixed level 0.05 decreases with n, consistent with Theorem A; for
+`nonatomic_sup` the level 0.05 is close to the mean, hence the slower decay. Prop B is not testable at these sizes: its
+lower bound for `poly3` (d = 2) is P(A ≤ a)·P(ω_0 > a) with a ≥ 2n, i.e. below (2n+1)^{−3} ≈ 1.5·10^{−5} already at n = 20,
+far below what B ≤ 4000 samples resolve; the observed fast decay of P(C = 1) for `poly3` at n ≤ 40 does not contradict it.
+
+## 10. Remaining gaps, and what an auditor should attack
+**Main remaining gap (sub-question C, lower tail).** The lower exponential moment is used only in Prop 3' (lower-tail Chernoff
+bound for Y), hence in Cor 5'. Everything else needs only: purely atomic law, E e^{tω_0^+} < ∞, and P(ω_0 < −K) → 0 (automatic).
+Smallest missing lemma: *Cor 5' (every maximal path to x ∈ C_β has ≥ κ‖x‖ turns, with probability ≥ 1 − e^{−κ‖x‖}) under
+E e^{tω_0^+} < ∞ and E ω_0^− < ∞ only.* Absolute statements like Prop 3' are false then (ω_0 and the sites at level 1 can be very
+negative with polynomial probability), so a relative comparison is needed. A purely local comparison along straight segments
+(the ℓ parallel shifted detours of a straight run of length ℓ ending at a turn) only gives a persistence probability ≈ ℓ^{−1/2}
+per segment, i.e. a rate (ln ℓ)/(2ℓ) per unit length, which does not beat the entropy κ ln(1/κ) of paths with κn turns
+(ℓ ≈ 1/κ): this route fails as stated.
+**Sub-question D** (polynomial moments, no rate) is untouched; Prop B shows only that the rate must then be slower than
+P(ω_0 > Cn)^{d−1}.
+
+**Audit checklist (the points most likely to hide an error).**
+1. Claim L3.1 (ii): the two sub-cases j ≤ R+1 (box argument, needs (G-b) with radius R+2) and j ≥ R+2 (window argument);
+   the multi-y* case; the use of (F1) for excursion sites that lie in other boxes.
+2. DKNPS Lemma 8 is applied as a black box; check that its proof uses only Def 7 (no property of Θ) — sketched in §4.1.
+3. Lemma 10' (ii): |S| ≤ s_0 n uses H_η (chain bound for near-maximal atoms); the event ℰ is intersected with H_η and
+   P(H_η^c) is added back.
+4. Lemma 12': the slab events must be measurable w.r.t. disjoint level sets (endpoint weights excluded via W̃).
+5. Case T1 parameter order: κ → ε → K → a_0, a → b → D_0 → m → R → δ_4; none depends on n or on later choices.
+6. Prop B: (2.1) needs A to be independent of the corner weights (A uses only sites off C).
 
