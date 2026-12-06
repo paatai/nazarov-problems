@@ -1,0 +1,472 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/1BlLHTwJfToKs1OR+HAIx1qib/Q</id>
+  <title>arXiv Query: search_query=au:"Nazarov F"&amp;id_list=&amp;start=0&amp;max_results=500</title>
+  <updated>2026-12-06T03:57:45Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=au:%22Nazarov+F%22&amp;start=0&amp;max_results=500&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>500</opensearch:itemsPerPage>
+  <opensearch:totalResults>20</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2201.10337v1</id>
+    <title>The matrix-weighted dyadic convex body maximal operator is not bounded</title>
+    <updated>2022-01-25T14:19:58Z</updated>
+    <link href="https://arxiv.org/abs/2201.10337v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.10337v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The convex body maximal operator is a natural generalisation of the Hardy Littlewood maximal operator. In the presence of a matrix weight it is not bounded.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-25T14:19:58Z</published>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>S. Petermichl</name>
+    </author>
+    <author>
+      <name>K. A. Škreb</name>
+    </author>
+    <author>
+      <name>S. Treil</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.09012v1</id>
+    <title>The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions</title>
+    <updated>2021-04-19T02:03:00Z</updated>
+    <link href="https://arxiv.org/abs/2104.09012v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.09012v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $Ω$ be a bounded domain in $\mathbb{R}^n$ with $C^{1}$ boundary and let $u_λ$ be a Dirichlet Laplace eigenfunction in $Ω$ with eigenvalue $λ$. We show that the $(n-1)$-dimensional Hausdorff measure of the zero set of $u_λ$ does not exceed $C(Ω)\sqrtλ$. This result is new even for the case of domains with $C^\infty$-smooth boundary.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-19T02:03:00Z</published>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>A. Logunov</name>
+    </author>
+    <author>
+      <name>E. Malinnikova</name>
+    </author>
+    <author>
+      <name>N. Nadirashvili</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.07034v1</id>
+    <title>The Landis conjecture on exponential decay</title>
+    <updated>2020-07-14T13:44:38Z</updated>
+    <link href="https://arxiv.org/abs/2007.07034v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.07034v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consider a solution $u$ to $Δu +Vu=0$ on $\mathbb{R}^2$, where $V$ is real-valued, measurable and $|V|\leq 1$. If $|u(x)| \leq \exp(-C |x| \log^{1/2}|x|)$, $|x|&gt;2$, where $C$ is a sufficiently large absolute constant, then $u\equiv 0$.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-14T13:44:38Z</published>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>A. Logunov</name>
+    </author>
+    <author>
+      <name>E. Malinnikova</name>
+    </author>
+    <author>
+      <name>N. Nadirashvili</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1802.06948v1</id>
+    <title>On the Totik-Widom property for a Quasidisk</title>
+    <updated>2018-02-20T03:35:54Z</updated>
+    <link href="https://arxiv.org/abs/1802.06948v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1802.06948v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $K$ be a quasidisk on the complex plane. We construct a sequence of monic polynomials $p_n=p_n(\cdot,K)$ with zeros on $K$ such that $||p_n||_K \le O(1) \mathrm{cap}(K)^n$ as $n\to\infty.$</summary>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-02-20T03:35:54Z</published>
+    <arxiv:primary_category term="math.CV"/>
+    <author>
+      <name>V. Andrievskii</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.02373v1</id>
+    <title>Generalized Grünbaum inequality</title>
+    <updated>2017-06-07T20:31:46Z</updated>
+    <link href="https://arxiv.org/abs/1706.02373v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.02373v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $f$ be an integrable log-concave function on ${\mathbb R^n}$ with the center of mass at the origin. We show that $\int\limits_0^{\infty}f(sθ)ds\ge e^{-n}\int\limits_{-\infty}^{\infty}f(sθ)ds$ for every $ θ\in S^{n-1}$, and the constant $e^{-n}$ is the best possible.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-07T20:31:46Z</published>
+    <arxiv:comment>8 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>M. Meyer</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>D. Ryabogin</name>
+    </author>
+    <author>
+      <name>V. Yaskin</name>
+    </author>
+    <arxiv:doi>10.1112/blms.12175</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1112/blms.12175" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1506.04710v1</id>
+    <title>A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators</title>
+    <updated>2015-06-15T19:20:50Z</updated>
+    <link href="https://arxiv.org/abs/1506.04710v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1506.04710v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider several weak type estimates for singular operators using the Bellman function approach. We disprove the $A_1$ conjecture, thus strengthening the counterexamples built by Reguera--Thiele. We show a certain logarithmic blow-up for the end-point estimates of important weighted singular operators.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-06-15T19:20:50Z</published>
+    <arxiv:comment>23 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>A. Reznikov</name>
+    </author>
+    <author>
+      <name>V. Vasyunin</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1505.07173v1</id>
+    <title>Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals</title>
+    <updated>2015-05-27T02:10:16Z</updated>
+    <link href="https://arxiv.org/abs/1505.07173v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1505.07173v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We define functions of noncommuting self-adjoint operators with the help of double operator integrals. We are studying the problem to find conditions on a function $f$ on ${\Bbb R}^2$, for which the map $(A,B)\mapsto f(A,B)$ is Lipschitz in the operator norm and in Schatten--von Neumann norms $\boldsymbol{S}_p$. It turns out that for functions $f$ in the Besov class $B_{\infty,1}^1({\Bbb R}^2)$, the above map is Lipschitz in the $\boldsymbol{S}_p$ norm for $p\in[1,2]$. However, it is not Lipschitz in the operator norm, nor in the $\boldsymbol{S}_p$ norm for $p&gt;2$. The main tool is triple operator integrals. To obtain the results, we introduce new Haagerup-like tensor products of $L^\infty$ spaces and obtain Schatten--von Neumann norm estimates of triple operator integrals. We also obtain similar results for functions of noncommuting unitary operators.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-05-27T02:10:16Z</published>
+    <arxiv:comment>43 pages</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>A. B. Aleksandrov</name>
+    </author>
+    <author>
+      <name>F. L. Nazarov</name>
+    </author>
+    <author>
+      <name>V. V. Peller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1401.2479v2</id>
+    <title>The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin</title>
+    <updated>2014-01-17T17:14:32Z</updated>
+    <link href="https://arxiv.org/abs/1401.2479v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1401.2479v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This article was written in 1999, and was posted as a preprint in CRM (Barcelona) preprint series $n^0\, 519$ in 2000. However, recently CRM erased all preprints dated before 2006 from its site, and this paper became inacessible. It has certain importance though, as the reader shall see.
+  Formally this paper is a proof of the (qualitative version of the) Vitushkin conjecture. The last section is concerned with the quantitative version. This quantitative version turns out to be very important. It allowed Xavier Tolsa to close the subject concerning Vtushkin's conjectures: namely, using the quantitative nonhomogeneous $Tb$ theorem proved in the present paper, he proved the semiadditivity of analytic capacity. Another "theorem", which is implicitly contained in this paper, is the statement that any non-vanishing $L^2$-function is accretive in the sense that if one has a finite measure $μ$ on the complex plane ${\mathbb C}$ that is Ahlfors at almost every point (i.e. for $μ$-almost every $x\in {\mathbb C}$ there exists a constant $M&gt;0$ such that $μ(B(x,r))\le Mr$ for every $r&gt;0$) then any one-dimensional antisymmetric Calderón-Zygmund operator $K$ (e.g. a Cauchy integral type operator) satisfies the following "all-or-nothing" princple: if there exists at least one function $φ\in L^2(μ)$ such that $φ(x)\ne 0$ for $μ$-almost every $x\in {\mathbb C}$ and such that {\it the maximal singular operator} $K^*φ\in L^2(μ)$, then there exists an everywhere positive weight $w(x)$, such that $K$ acts from $L^2(μ)$ to $L^2(wdμ)$.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-01-10T23:11:18Z</published>
+    <arxiv:comment>69 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>S. Treil</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1003.4056v1</id>
+    <title>The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball</title>
+    <updated>2010-03-22T04:15:47Z</updated>
+    <link href="https://arxiv.org/abs/1003.4056v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1003.4056v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The intersection body of a ball is again a  ball. So, the unit ball $B_d \subset \R^d$ is a fixed point of the intersection body operator acting on the space of all star-shaped origin symmetric bodies endowed with the Banach-Mazur distance.We show that this fixed point is a local attractor, i.e., that the iterations of the intersection body operator applied to any star-shaped origin symmetric body sufficiently close to $B_d$ in Banach-Mazur distance converge to $B_d$ in Banach-Mazur distance. In particular, it follows that the intersection body operator has no other fixed or periodic points in a small neighborhood of $B_d$.</summary>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-03-22T04:15:47Z</published>
+    <arxiv:comment>12 pages</arxiv:comment>
+    <arxiv:primary_category term="math.MG"/>
+    <author>
+      <name>A. Fish</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>D. Ryabogin</name>
+    </author>
+    <author>
+      <name>A. Zvavitch</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0903.3652v1</id>
+    <title>Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\sgn(x)$ on two symmetric intervals</title>
+    <updated>2009-03-21T10:34:08Z</updated>
+    <link href="https://arxiv.org/abs/0903.3652v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0903.3652v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We present a new method that allows us to get a direct proof of the classical Bernstein asymptotics for the error of the best uniform polynomial approximation of $|x|^p$ on two symmetric intervals. Note, that in addition, we get asymptotics for the polynomials themselves under a certain renormalization. Also, we solve a problem on asymptotics of the best approximation of $\sgn(x)$ on $[-1,-a]\cup[a,1]$ by Laurent polynomials.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2009-03-21T10:34:08Z</published>
+    <arxiv:primary_category term="math.CA"/>
+    <arxiv:journal_ref>Constr. Approx. (2009) 29; 23-39</arxiv:journal_ref>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>F. Peherstorfer</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+    <author>
+      <name>P. Yuditskii</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0805.4366v1</id>
+    <title>Analytic approximation of matrix functions in $L^p$</title>
+    <updated>2008-05-28T14:51:30Z</updated>
+    <link href="https://arxiv.org/abs/0805.4366v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0805.4366v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We consider the problem of approximation of matrix functions of class $L^p$ on the unit circle by matrix functions analytic in the unit disk in the norm of $L^p$, $2\le p&lt;\be$. For an $m\times n$ matrix function $Φ$ in $L^p$, we consider the Hankel operator $H_Φ:H^q(C^n)\to H^2_-(C^m)$, $1/p+1/q=1/2$. It turns out that the space of $m\times n$ matrix functions in $L^p$ splits into two subclasses: the set of respectable matrix functions and the set of weird matrix functions. If $Φ$ is respectable, then its distance to the set of analytic matrix functions is equal to the norm of $H_Φ$. For weird matrix functions, to obtain the distance formula, we consider Hankel operators defined on spaces of matrix functions. We also describe the set of $p$-badly approximable matrix functions in terms of special factorizations and give a parametrization formula for all best analytic approximants in the norm of $L^p$. Finally, we introduce the notion of $p$-superoptimal approximation and prove the uniqueness of a $p$-superoptimal approximant for rational matrix functions.</summary>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-05-28T14:51:30Z</published>
+    <arxiv:comment>43 pages</arxiv:comment>
+    <arxiv:primary_category term="math.FA"/>
+    <author>
+      <name>L. Baratchart</name>
+    </author>
+    <author>
+      <name>F. L. Nazarov</name>
+    </author>
+    <author>
+      <name>V. V. Peller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0801.1855v2</id>
+    <title>Vector-valued Riesz potentials: Cartan type estimates and related capacities</title>
+    <updated>2008-11-01T17:29:37Z</updated>
+    <link href="https://arxiv.org/abs/0801.1855v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0801.1855v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  There are many interesting problems about the electrostatic potential of finitely many charges. We consider one of them concerning the intensity of the field, in other words, about the magnitude of the gradient of this potential. We want to give a sharp estimate of the size of the set of points where this gradient is large. Of course we want the estimate to be sharp in number $N$ of charges. The size will be measured by the Hausdorff content with various gauge functions. Such a setting allows us to consider a wide class of measures (not necessarily with finitely many charges). The main technique will be Calderón-Zygmund capacities and nonhomogeneous Calderón-Zygmund operators. Here we establish a relationship between various types of capacities with singular kernels (e. g. analytic capacity, lipschitz harmonic capacity, etc) and non-linear capacity from the theory of potential á la Adams, Hedberg, Havin, Maz'ya, Wolff. "Capacitary" part of the paper extends the theorem of Mateu, Prat and Verdera [J. reine und angew. Math., 578 (2005), 201--223]. "Size estimates" part of the paper extends the theorem of M. Anderson and V. Eiderman [Annals of Math., 163 (2005), 1057--1076]. The difficulty lies in the fact that we cannot use Menger's curvature anymore because we are working in spaces of dimension bigger than two.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-01-11T22:20:49Z</published>
+    <arxiv:comment>33 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>V. Eiderman</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0711.0948v1</id>
+    <title>Reflectionless measures with a point mass and singular continuous component</title>
+    <updated>2007-11-06T18:49:06Z</updated>
+    <link href="https://arxiv.org/abs/0711.0948v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0711.0948v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We construct mesures supported on a compact subset E of the real line having zero principal value of their Cauchy integral a.e. on E with respect to Lebesgue measure and having singular components. E is sufficiently regular (Widom property is satisfied) but not homogeneous as for homogeneous spectrum such construction is impossible. This impossibility played an important role in characterizing almost periodic Jacobi matrices with homogeneous spectrum (Sodin-Yuditskii).</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-11-06T18:49:06Z</published>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+    <author>
+      <name>P. Yuditskii</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0707.3863v2</id>
+    <title>The Jancovici - Lebowitz - Manificat law for large fluctuations of random complex zeroes</title>
+    <updated>2007-09-03T19:55:30Z</updated>
+    <link href="https://arxiv.org/abs/0707.3863v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0707.3863v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  By random complex zeroes we mean the zero set of a random entire function whose Taylor coefficients are independent complex-valued Gaussian variables, and the variance of the k-th coefficient is 1/k!. This zero set is distribution invariant with respect to isometries of the complex plane. We study large fluctuations of random complex zeroes and show that they obey the asymptotic law that was discovered some time ago by Jancovici, Lebowitz and Manificat for charge fluctuations of a Coulomb system of particles.</summary>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-07-26T07:13:37Z</published>
+    <arxiv:comment>34 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="math.PR"/>
+    <arxiv:journal_ref>Comm. Math. Phys. 284 (2008), no. 3, 833-865</arxiv:journal_ref>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>M. Sodin</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0604185v1</id>
+    <title>Global well-posedness for the critical 2D dissipative quasi-geostrophic equation</title>
+    <updated>2006-04-08T16:53:43Z</updated>
+    <link href="https://arxiv.org/abs/math/0604185v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0604185v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We give an elementary proof of the global well-posedness for the critical 2D dissipative quasi-geostrophic equation. The argument is based on a non-local maximum principle involving appropriate moduli of continuity.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2006-04-08T16:53:43Z</published>
+    <arxiv:comment>7 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>A. Kiselev</name>
+    </author>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+    <arxiv:doi>10.1007/s00222-006-0020-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00222-006-0020-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math-ph/0510012v1</id>
+    <title>Asymptotics of orthogonal polynomials via the Koosis theorem</title>
+    <updated>2005-10-03T08:15:46Z</updated>
+    <link href="https://arxiv.org/abs/math-ph/0510012v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math-ph/0510012v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The main aim of this short paper is to advertize the Koosis theorem in the mathematical community, especially among those who study orthogonal polynomials. We (try to) do this by proving a new theorem about asymptotics of orthogonal polynomials for which the Koosis theorem seems to be the most natural tool. Namely, we consider the case when a Szegö measure on the unit circumference is perturbed by an arbitrary measure inside the unit disk and an arbitrary Blaschke sequence of point masses outside the unit disk.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2005-10-03T08:15:46Z</published>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+    <author>
+      <name>P. Yuditskii</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0311469v3</id>
+    <title>On generalized sum rules for Jacobi matrices</title>
+    <updated>2004-02-04T12:44:34Z</updated>
+    <link href="https://arxiv.org/abs/math/0311469v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0311469v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  This work is in a stream initiated by a paper of Killip and Simon [Ann. of Math. (2003)]. Using methods of Functional Analysis and the classical Szegö Theorem we prove sum rule identities in a very general form. Then, we apply the result to obtain new asymptotics for orthonormal polynomials.</summary>
+    <category term="math.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-11-26T11:53:31Z</published>
+    <arxiv:comment>Appendix was extended</arxiv:comment>
+    <arxiv:primary_category term="math.SP"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>F. Peherstorfer</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+    <author>
+      <name>P. Yuditskii</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0208233v2</id>
+    <title>Lower bounds for quasianalytic functions, I. How to control smooth functions?</title>
+    <updated>2003-01-20T14:48:38Z</updated>
+    <link href="https://arxiv.org/abs/math/0208233v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0208233v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Consider a class of functions of one real variable with the following uniqueness property: if a function f(x) from the class vanishes on a set of positive measure, then f is the zero function. In many instances, we would like to have a quantitative version of this property, e.g. a lower bound for f(x) outside a small exceptional set. Such estimates are well-known and useful for polynomials and analytic functions. In this work we prove similar results for the Denjoy-Carleman and the Bernstein classes of quasianalytic functions.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2002-08-29T15:06:45Z</published>
+    <arxiv:comment>Stylistic corrections have been made</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <arxiv:journal_ref>Math. Scand. 95 (2004), 59--79.</arxiv:journal_ref>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>M. Sodin</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0108213v2</id>
+    <title>Local dimension-free estimates for volumes of sublevel sets of analytic functions</title>
+    <updated>2001-11-04T10:15:27Z</updated>
+    <link href="https://arxiv.org/abs/math/0108213v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0108213v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  This is a companion to our previous paper. Here, we derive local dimension-free estimates for volumes of sub- and super-level sets of analytic functions of several variables.</summary>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2001-08-30T16:04:40Z</published>
+    <arxiv:comment>13 pages, minor corrections</arxiv:comment>
+    <arxiv:primary_category term="math.CV"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>M. Sodin</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0108212v2</id>
+    <title>The geometric Kannan-Lovasz-Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions</title>
+    <updated>2001-11-04T10:01:04Z</updated>
+    <link href="https://arxiv.org/abs/math/0108212v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0108212v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The goal of this paper is to attract attention of the reader to a dimension-free geometric inequality that can be proved using the classical needle decomposition. This inequality allows us to derive sharp dimension-free estimates for the distribution of values of polynomials in n-dimensional convex bodies. Such estimates, in their turn, lead to a surprising result about the distribution of zeroes of random analytic functions; informally speaking, we show that for simple families of analytic functions, there exists a "typical" distribution of zeroes such that the portion of the family occupied by the functions whose distribution of zeroes deviates from that typical one by some fixed amount, is about Const exp{-size of the deviation}.
+  The paper is essentially self-contained. When choosing the style, we tried to make it an enjoyable reading for both a senior undergraduate student and an expert.
+  As to the question "What is new in the paper?", we beleive that the answer to it is a function of two variables, the first being "what is written" and the second being "who is reading". Since we have no knowledge of the value of the second variable, we can only give the range of answers with the first variable fixed. For the targeted audience it will be the standard range [Nothing, Everything] (with both endpoints included).</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2001-08-30T15:57:26Z</published>
+    <arxiv:comment>22 pages, "Algebra &amp; Analysis" (St. Petersburg Math. Journ.), to appear</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>F. Nazarov</name>
+    </author>
+    <author>
+      <name>M. Sodin</name>
+    </author>
+    <author>
+      <name>A. Volberg</name>
+    </author>
+  </entry>
+</feed>

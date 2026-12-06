@@ -1,0 +1,1648 @@
+[
+ {
+  "arxiv": "math/9711209v1",
+  "date": "1997-11-18",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "Bellman functions and two weight inequalities for Haar multipliers",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/9711210v1",
+  "date": "1997-11-24",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "Weak type estimates and Cotlar inequalities for Calder\u00f3n-Zygmund operators in nonhomogeneous spaces",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0108213v2",
+  "date": "2001-08-30",
+  "primary": "math.CV",
+  "cats": [
+   "math.CV",
+   "math.CA"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "title": "Local dimension-free estimates for volumes of sublevel sets of analytic functions",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0108212v2",
+  "date": "2001-08-30",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.CV"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "title": "The geometric Kannan-Lovasz-Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0208233v2",
+  "date": "2002-08-29",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "title": "Lower bounds for quasianalytic functions, I. How to control smooth functions?",
+  "journal_ref": "Math. Scand. 95 (2004), 59--79."
+ },
+ {
+  "arxiv": "math/0301217v2",
+  "date": "2003-01-20",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Alexander Borichev",
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions",
+  "journal_ref": "Math. Scand. 95 (2004), 44--58."
+ },
+ {
+  "arxiv": "math/0311469v3",
+  "date": "2003-11-26",
+  "primary": "math.SP",
+  "cats": [
+   "math.SP",
+   "math-ph"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "F. Peherstorfer",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "title": "On generalized sum rules for Jacobi matrices",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0402412v2",
+  "date": "2004-02-25",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CV"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Leonid Polterovich",
+   "Mikhail Sodin"
+  ],
+  "title": "Sign and area in nodal geometry of Laplace eigenfunctions",
+  "journal_ref": "American Journal Math. 127 (2005), 879-910"
+ },
+ {
+  "arxiv": "math/0410341v1",
+  "date": "2004-10-14",
+  "primary": "math.CV",
+  "cats": [
+   "math.CV"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Coarse equidistribution of the argument of entire functions of finite order",
+  "journal_ref": "Mat. Fiz. Anal. Geom. 11 (2004), 492--506."
+ },
+ {
+  "arxiv": "math-ph/0510012v1",
+  "date": "2005-10-03",
+  "primary": "math-ph",
+  "cats": [
+   "math-ph",
+   "math.SP"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "title": "Asymptotics of orthogonal polynomials via the Koosis theorem",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0510654v3",
+  "date": "2005-10-30",
+  "primary": "math.CV",
+  "cats": [
+   "math.CV",
+   "math-ph",
+   "math.PR"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin",
+   "Alexander Volberg"
+  ],
+  "title": "Transportation to random zeroes by the gradient flow",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0604185v1",
+  "date": "2006-04-08",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "A. Kiselev",
+   "F. Nazarov",
+   "A. Volberg"
+  ],
+  "title": "Global well-posedness for the critical 2D dissipative quasi-geostrophic equation",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "math/0702758v1",
+  "date": "2007-02-26",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "Two weight inequalities for individual Haar multipliers and other well localized operators",
+  "journal_ref": "Math. Res. Lett. 15 (2008), no. 3, 583--597"
+ },
+ {
+  "arxiv": "0706.2409v1",
+  "date": "2007-06-18",
+  "primary": "math-ph",
+  "cats": [
+   "math-ph",
+   "math.PR"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "On the Number of Nodal Domains of Random Spherical Harmonics",
+  "journal_ref": "Amer. J. Math. 131 (2009), no. 5, 1337-1357"
+ },
+ {
+  "arxiv": "0707.3863v2",
+  "date": "2007-07-26",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math-ph",
+   "math.CV"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "M. Sodin",
+   "A. Volberg"
+  ],
+  "title": "The Jancovici - Lebowitz - Manificat law for large fluctuations of random complex zeroes",
+  "journal_ref": "Comm. Math. Phys. 284 (2008), no. 3, 833-865"
+ },
+ {
+  "arxiv": "0711.0948v1",
+  "date": "2007-11-06",
+  "primary": "math-ph",
+  "cats": [
+   "math-ph",
+   "math.CV"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "title": "Reflectionless measures with a point mass and singular continuous component",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0801.1855v2",
+  "date": "2008-01-11",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "V. Eiderman",
+   "F. Nazarov",
+   "A. Volberg"
+  ],
+  "title": "Vector-valued Riesz potentials: Cartan type estimates and related capacities",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0801.2942v1",
+  "date": "2008-01-18",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.MG"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Yuval Peres",
+   "Alexander Volberg"
+  ],
+  "title": "The power law for the Buffon needle probability of the four-corner Cantor set",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0804.3549v1",
+  "date": "2008-04-22",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov",
+   "Roman Shterenberg"
+  ],
+  "title": "Blow up and regularity for fractal Burgers equation",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0805.4366v1",
+  "date": "2008-05-28",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA",
+   "math.CV"
+  ],
+  "authors": [
+   "L. Baratchart",
+   "F. L. Nazarov",
+   "V. V. Peller"
+  ],
+  "title": "Analytic approximation of matrix functions in $L^p$",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0808.0717v1",
+  "date": "2008-08-05",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.CV"
+  ],
+  "authors": [
+   "Alexander Fryntov",
+   "Fedor Nazarov"
+  ],
+  "title": "New estimates for the length of the Erdos-Herzog-Piranian lemniscate",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0808.1936v3",
+  "date": "2008-08-14",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math.CA"
+  ],
+  "authors": [
+   "Olga Holtz",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "title": "New coins from old, smoothly",
+  "journal_ref": "Constr. Approx. 333 (2011), no. 3, 331-363"
+ },
+ {
+  "arxiv": "0902.0943v2",
+  "date": "2009-02-05",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Yaryong Heo",
+   "Fedor Nazarov",
+   "Andreas Seeger"
+  ],
+  "title": "Radial Fourier multipliers in high dimensions",
+  "journal_ref": "Acta Mathematica, 206, No 1 (2011), 55-92"
+ },
+ {
+  "arxiv": "0903.3652v1",
+  "date": "2009-03-21",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.CV"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "F. Peherstorfer",
+   "A. Volberg",
+   "P. Yuditskii"
+  ],
+  "title": "Asymptotics of the best polynomial approximation of $|x|^p$ and of the best Laurent polynomial approximation of $\\sgn(x)$ on two symmetric intervals",
+  "journal_ref": "Constr. Approx. (2009) 29; 23-39"
+ },
+ {
+  "arxiv": "0905.0867v1",
+  "date": "2009-05-06",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Fedor Petrov",
+   "Dmitry Ryabogin",
+   "Artem Zvavitch"
+  ],
+  "title": "A remark on the Mahler conjecture: local minimality of the unit cube",
+  "journal_ref": "Duke Math. J. 154, no. 3 (2010), 419-430"
+ },
+ {
+  "arxiv": "0905.3850v1",
+  "date": "2009-05-23",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.DS"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Yuval Peres",
+   "Pablo Shmerkin"
+  ],
+  "title": "Convolutions of Cantor measures without resonance",
+  "journal_ref": "Israel J. Math. 187 (2012), 93--116"
+ },
+ {
+  "arxiv": "0905.4855v1",
+  "date": "2009-05-29",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA",
+   "math.CV",
+   "math.SP"
+  ],
+  "authors": [
+   "Fyodor Nazarov",
+   "Vladimir Peller"
+  ],
+  "title": "Lipschitz functions of perturbed operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0908.0925v1",
+  "date": "2009-08-06",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov"
+  ],
+  "title": "Global Regularity for the Critical Dispersive Dissipative Surface Quasi-Geostrophic Equation",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0908.0923v2",
+  "date": "2009-08-06",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov"
+  ],
+  "title": "A variation on a theme of Caffarelli and Vasseur",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "0911.0092v3",
+  "date": "2009-10-31",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math.CO",
+   "math.DS"
+  ],
+  "authors": [
+   "Russell Lyons",
+   "Fedor Nazarov"
+  ],
+  "title": "Perfect Matchings as IID Factors on Non-Amenable Groups",
+  "journal_ref": "Europ. J. Combin. 32 (2011), 1115--1125"
+ },
+ {
+  "arxiv": "0912.3010v1",
+  "date": "2009-12-15",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Richard Oberlin",
+   "Christoph Thiele"
+  ],
+  "title": "A Calderon Zygmund decomposition for multiple frequencies and an application to an extension of a lemma of Bourgain",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1001.2789v1",
+  "date": "2010-01-15",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Yaryong Heo",
+   "Fedor Nazarov",
+   "Andreas Seeger"
+  ],
+  "title": "On radial and conical Fourier multipliers",
+  "journal_ref": "Journal of Geometric Analysis, Vol 21 (2011), issue 1, 96-117"
+ },
+ {
+  "arxiv": "1003.1596v1",
+  "date": "2010-03-08",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1003.4237v1",
+  "date": "2010-03-22",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math-ph",
+   "math.CV"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Random Complex Zeroes and Random Nodal Lines",
+  "journal_ref": "Proceedings of the International Congress of Mathematicians. Volume III, 1450-1484, Hindustan Book Agency, New Delhi, 2010"
+ },
+ {
+  "arxiv": "1003.4251v1",
+  "date": "2010-03-22",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math-ph",
+   "math.CV"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Fluctuations in random complex zeroes: Asymptotic normality revisited",
+  "journal_ref": "Int. Math. Res. Not. IMRN 2011, no. 24, 5720-5759"
+ },
+ {
+  "arxiv": "1003.4056v1",
+  "date": "2010-03-22",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG"
+  ],
+  "authors": [
+   "A. Fish",
+   "F. Nazarov",
+   "D. Ryabogin",
+   "A. Zvavitch"
+  ],
+  "title": "The behavior of iterations of the intersection body operator in a small neighborhood of the unit ball",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1005.4113v1",
+  "date": "2010-05-22",
+  "primary": "math-ph",
+  "cats": [
+   "math-ph",
+   "math.CV",
+   "math.PR"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Correlation functions for random complex zeroes: strong clustering and local universality",
+  "journal_ref": "Comm. Math. Phys. 310 (2012), no. 1, 75-98"
+ },
+ {
+  "arxiv": "1010.3050v2",
+  "date": "2010-10-15",
+  "primary": "math.DS",
+  "cats": [
+   "math.DS"
+  ],
+  "authors": [
+   "Gheorghe Craciun",
+   "Fedor Nazarov",
+   "Casian Pantea"
+  ],
+  "title": "Persistence and permanence of mass-action and power-law dynamical systems",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1104.4893v2",
+  "date": "2011-04-26",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG",
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "title": "A simple sharp weighted estimate of the dyadic shifts on metric spaces with geometric doubling",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1106.1342v2",
+  "date": "2011-06-07",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Alexander Volberg"
+  ],
+  "title": "The proof of $A_2$ conjecture in a geometrically doubling metric space",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1106.4591v1",
+  "date": "2011-06-22",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov"
+  ],
+  "title": "A simple energy pump for the surface quasi-geostrophic equation",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1109.2260v3",
+  "date": "2011-09-10",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA",
+   "math.MG"
+  ],
+  "authors": [
+   "Vladimir Eiderman",
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "title": "The $s$-Riesz transform of an $s$-dimensional measure in $\\R^2$ is unbounded for $1<s<2$",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1112.3976v1",
+  "date": "2011-12-16",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.FA",
+   "math.MG"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Artem Zvavitch"
+  ],
+  "title": "Non-uniqueness of convex bodies with prescribed volumes of sections and projections",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1201.0393v1",
+  "date": "2012-01-01",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Artem Zvavitch"
+  ],
+  "title": "An asymmetric convex body with maximal sections of constant volume",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1202.2406v3",
+  "date": "2012-02-11",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.AP"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "A Bellman function proof of the $L^2$ bump conjecture",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1202.2931v2",
+  "date": "2012-02-14",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.AP"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "Carleson--Buckley measures beyond the scope of $A_\\infty$ and their applications",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1204.2135v2",
+  "date": "2012-04-10",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA",
+   "math.MG"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "title": "The fractional Riesz transform and an exponential potential",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1204.5134v1",
+  "date": "2012-04-23",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA",
+   "math.CV",
+   "math.SP"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Vladimir Peller"
+  ],
+  "title": "Functions of perturbed tuples of self-adjoint operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1206.0907v2",
+  "date": "2012-06-05",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Tuomas Hyt\u00f6nen",
+   "Fedor Nazarov"
+  ],
+  "title": "The local Tb theorem with rough test functions",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1212.5229v2",
+  "date": "2012-12-20",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Xavier Tolsa",
+   "Alexander Volberg"
+  ],
+  "title": "On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1212.5431v2",
+  "date": "2012-12-21",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.AP"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Xavier Tolsa",
+   "Alexander Volberg"
+  ],
+  "title": "The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1301.0529v1",
+  "date": "2013-01-03",
+  "primary": "math.CV",
+  "cats": [
+   "math.CV",
+   "math.PR"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alon Nishry",
+   "Mikhail Sodin"
+  ],
+  "title": "Log-integrability of Rademacher Fourier series, with applications to random analytic functions",
+  "journal_ref": "Algebra i Analiz 25 (2013), no. 3, 147--184"
+ },
+ {
+  "arxiv": "1306.2653v4",
+  "date": "2013-06-11",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.AP"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Alexander Volberg"
+  ],
+  "title": "Bellman approach to the one-sided bumping for weighted estimates of Calder\u00f3n--Zygmund operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1307.1156v1",
+  "date": "2013-07-03",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "Reflectionless measures and the Mattila-Melnikov-Verdera uniform rectifiability theorem",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1307.3678v1",
+  "date": "2013-07-13",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.AP"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "Three revolutions in the kernel are worse than one",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1308.5147v1",
+  "date": "2013-08-23",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA",
+   "math.CV",
+   "math.SP"
+  ],
+  "authors": [
+   "Fyodor Nazarov",
+   "Vladimir Peller"
+  ],
+  "title": "Functions of perturbed $n$-tuples of commuting self-adjoint operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1309.6661v1",
+  "date": "2013-09-25",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "Reflectionless measures for Calder\u00f3n-Zygmund operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1401.2479v2",
+  "date": "2014-01-10",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA",
+   "math.CV"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "S. Treil",
+   "A. Volberg"
+  ],
+  "title": "The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1403.3945v1",
+  "date": "2014-03-16",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA",
+   "math.FA",
+   "math.SP"
+  ],
+  "authors": [
+   "Michael Frazier",
+   "Fedor Nazarov",
+   "Igor Verbitsky"
+  ],
+  "title": "Global estimates for kernels of Neumann series and Green's functions",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1409.8556v1",
+  "date": "2014-09-30",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "Reflectionless measures for Calder\u00f3n-Zygmund Operators I: Basic Theory",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1411.1815v1",
+  "date": "2014-11-07",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA",
+   "math.CV",
+   "math.SP"
+  ],
+  "authors": [
+   "Aleksei Aleksandrov",
+   "Fedor Nazarov",
+   "Vladimir Peller"
+  ],
+  "title": "Functions of perturbed noncommuting self-adjoint operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1504.01189v1",
+  "date": "2015-04-06",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA",
+   "math.CV",
+   "math.SP"
+  ],
+  "authors": [
+   "Aleksei Aleksandrov",
+   "Fedor Nazarov",
+   "Vladimir Peller"
+  ],
+  "title": "Triple operator integrals in Schatten--von Neumann norms and functions of perturbed noncommuting operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1505.07173v1",
+  "date": "2015-05-27",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA"
+  ],
+  "authors": [
+   "A. B. Aleksandrov",
+   "F. L. Nazarov",
+   "V. V. Peller"
+  ],
+  "title": "Functions of noncommuting self-adjoint operators under perturbation and estimates of triple operator integrals",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1506.04710v1",
+  "date": "2015-06-15",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "A. Reznikov",
+   "V. Vasyunin",
+   "A. Volberg"
+  ],
+  "title": "A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1507.02017v1",
+  "date": "2015-07-08",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math-ph",
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions",
+  "journal_ref": "Journ. Math. Phys., Analysis, Geometry (Kharkov) v.12 (2016), no. 3, 205-278"
+ },
+ {
+  "arxiv": "1507.02340v1",
+  "date": "2015-07-09",
+  "primary": "math.CV",
+  "cats": [
+   "math.CV",
+   "math.PR"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alon Nishry",
+   "Mikhail Sodin"
+  ],
+  "title": "Distribution of zeroes of Rademacher Taylor series",
+  "journal_ref": "AFST (Toulouse) v. 25 (2016), 1-18"
+ },
+ {
+  "arxiv": "1507.08329v1",
+  "date": "2015-07-29",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "Reflectionless measures for Calder\u00f3n-Zygmund operators II: Wolff potentials and rectifiability",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1508.05639v1",
+  "date": "2015-08-23",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Andrei K. Lerner",
+   "Fedor Nazarov"
+  ],
+  "title": "Intuitive dyadic calculus: the basics",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1602.02821v2",
+  "date": "2016-02-08",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Maria Carmen Reguera",
+   "Xavier Tolsa"
+  ],
+  "title": "The Riesz transform of codimension smaller than one and the Wolff energy",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1602.05895v1",
+  "date": "2016-02-18",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "Paata Ivanisvili",
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "Lower bounds for uncentered maximal functions in any dimension",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1604.02014v1",
+  "date": "2016-04-07",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov"
+  ],
+  "title": "On the boundedness of non-integer dimension Calder\u00f3n-Zygmund Operators with antisymmetric kernels",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1606.01680v1",
+  "date": "2016-06-06",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.PR"
+  ],
+  "authors": [
+   "Ronen Eldan",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "title": "How many matrices can be spectrally balanced simultaneously?",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1612.03599v1",
+  "date": "2016-12-12",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "cs.IT",
+   "math.ST"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "title": "Trace reconstruction with $\\exp( O( n^{1/3} ) )$ samples",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1612.03958v1",
+  "date": "2016-12-12",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA",
+   "math.FA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Reznikov",
+   "Vasily Vasyunin",
+   "Alexander Volberg"
+  ],
+  "title": "On weak weighted estimates of martingale transform",
+  "journal_ref": "Analysis & PDE 11 (2018) 2089-2109"
+ },
+ {
+  "arxiv": "1612.04754v1",
+  "date": "2016-12-14",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.FA",
+   "math.MG"
+  ],
+  "authors": [
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Xavier Tolsa"
+  ],
+  "title": "The measures with an associated square function operator bounded in $L^2$",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1701.01907v3",
+  "date": "2017-01-08",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.FA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Stefanie Petermichl",
+   "Sergei Treil",
+   "Alexander Volberg"
+  ],
+  "title": "Convex body domination and weighted estimates with matrix weights",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1701.04500v1",
+  "date": "2017-01-17",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Vladimir Eiderman",
+   "Fedor Nazarov"
+  ],
+  "title": "On the maximum principle for the Riesz transform",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1701.09114v1",
+  "date": "2017-01-31",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Alexander Olevskii"
+  ],
+  "title": "A function with support of finite measure and \"small\" spectrum",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1705.01867v1",
+  "date": "2017-05-04",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "M\u00e1rton Nasz\u00f3di",
+   "Fedor Nazarov",
+   "Dmitry Ryabogin"
+  ],
+  "title": "Fine approximation of convex bodies by polytopes",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1706.01930v2",
+  "date": "2017-06-06",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.PR"
+  ],
+  "authors": [
+   "Paata Ivanisvili",
+   "Fedor Nazarov",
+   "Alexander Volberg"
+  ],
+  "title": "Square functions and the Hamming cube: Duality",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1706.02373v1",
+  "date": "2017-06-07",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG",
+   "math.FA"
+  ],
+  "authors": [
+   "M. Meyer",
+   "F. Nazarov",
+   "D. Ryabogin",
+   "V. Yaskin"
+  ],
+  "title": "Generalized Gr\u00fcnbaum inequality",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1710.07700v1",
+  "date": "2017-10-20",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Andrei K. Lerner",
+   "Fedor Nazarov",
+   "Sheldy Ombrosi"
+  ],
+  "title": "On the sharp upper bound related to the weak Muckenhoupt-Wheeden conjecture",
+  "journal_ref": "Analysis & PDE 13 (2020) 1939-1954"
+ },
+ {
+  "arxiv": "1801.05777v1",
+  "date": "2018-01-17",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR"
+  ],
+  "authors": [
+   "Hugo Duminil-Copin",
+   "Harry Kesten",
+   "Fedor Nazarov",
+   "Yuval Peres",
+   "Vladas Sidoravicius"
+  ],
+  "title": "On the number of maximal paths in directed last-passage percolation",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1801.10392v2",
+  "date": "2018-01-31",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math-ph",
+   "math.CA"
+  ],
+  "authors": [
+   "Naomi Feldheim",
+   "Ohad Feldheim",
+   "Benjamin Jaye",
+   "Fedor Nazarov",
+   "Shahaf Nitzan"
+  ],
+  "title": "On the probability that a stationary Gaussian process with spectral gap remains non-negative on a long interval",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1802.06948v1",
+  "date": "2018-02-20",
+  "primary": "math.CV",
+  "cats": [
+   "math.CV"
+  ],
+  "authors": [
+   "V. Andrievskii",
+   "F. Nazarov"
+  ],
+  "title": "On the Totik-Widom property for a Quasidisk",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "1905.11504v1",
+  "date": "2019-05-27",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.CA"
+  ],
+  "authors": [
+   "Peter V. Gordon",
+   "Vitaly Moroz",
+   "Fedor Nazarov"
+  ],
+  "title": "Gelfand-type problem for turbulent jets",
+  "journal_ref": "J. Differential Equations 269 (2020), 5959-5996"
+ },
+ {
+  "arxiv": "1907.11359v3",
+  "date": "2019-07-26",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.FA"
+  ],
+  "authors": [
+   "Paata Ivanisvili",
+   "Fedor Nazarov"
+  ],
+  "title": "On Weissler's conjecture on the Hamming cube I",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2004.06441v1",
+  "date": "2020-04-14",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math-ph"
+  ],
+  "authors": [
+   "Alexander Kiselev",
+   "Fedor Nazarov",
+   "Lenya Ryzhik",
+   "Yao Yao"
+  ],
+  "title": "Chemotaxis and Reactions in Biology",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2006.07730v1",
+  "date": "2020-06-13",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math-ph",
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Fluctuations in the number of nodal domains",
+  "journal_ref": "J. Math. Phys. 61, 123302 (2020)"
+ },
+ {
+  "arxiv": "2007.07034v1",
+  "date": "2020-07-14",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math-ph",
+   "math.CA"
+  ],
+  "authors": [
+   "A. Logunov",
+   "E. Malinnikova",
+   "N. Nadirashvili",
+   "F. Nazarov"
+  ],
+  "title": "The Landis conjecture on exponential decay",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2101.08384v1",
+  "date": "2021-01-21",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG"
+  ],
+  "authors": [
+   "M. Angeles Alfonseca",
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Vladyslav Yaskin"
+  ],
+  "title": "A solution to the Fifth and the Eighth Busemann-Petty problems in a small neighborhood of the Euclidean ball",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2104.09012v1",
+  "date": "2021-04-19",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.DG",
+   "math.SP"
+  ],
+  "authors": [
+   "A. Logunov",
+   "E. Malinnikova",
+   "N. Nadirashvili",
+   "F. Nazarov"
+  ],
+  "title": "The sharp upper bound for the area of the nodal sets of Dirichlet Laplace eigenfunctions",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2107.12738v1",
+  "date": "2021-07-27",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR",
+   "math.DS"
+  ],
+  "authors": [
+   "Tobias Hurth",
+   "Konstantin Khanin",
+   "Beatriz Navarro Lameda",
+   "Fedor Nazarov"
+  ],
+  "title": "On a factorization formula for the partition function of directed polymers",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2111.04607v1",
+  "date": "2021-11-08",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Vladimir Andrievskii",
+   "Fedor Nazarov"
+  ],
+  "title": "A simple upper bound for Lebesgue constants associated with Leja points on the real line",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2201.10337v1",
+  "date": "2022-01-25",
+  "primary": "math.FA",
+  "cats": [
+   "math.FA",
+   "math.CA"
+  ],
+  "authors": [
+   "F. Nazarov",
+   "S. Petermichl",
+   "K. A. \u0160kreb",
+   "S. Treil"
+  ],
+  "title": "The matrix-weighted dyadic convex body maximal operator is not bounded",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2203.14862v1",
+  "date": "2022-03-28",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Kevin Zumbrun"
+  ],
+  "title": "Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2204.01336v1",
+  "date": "2022-04-04",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Vasily Vasyunin",
+   "Alexander Volberg"
+  ],
+  "title": "On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2205.07133v2",
+  "date": "2022-05-14",
+  "primary": "math.AP",
+  "cats": [
+   "math.AP",
+   "math.PR"
+  ],
+  "authors": [
+   "Peter V. Gordon",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "title": "A basic homogenization problem for the $p$-Laplacian in ${\\mathbb R}^d$ perforated along a sphere: $L^\\infty$ estimates",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2305.15646v1",
+  "date": "2023-05-25",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG"
+  ],
+  "authors": [
+   "Fedor Nazarov",
+   "Dmitry Ryabogin",
+   "Vladyslav Yaskin"
+  ],
+  "title": "On the maximal distance between the centers of mass of a planar convex body and its boundary",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2306.14013v1",
+  "date": "2023-06-24",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA",
+   "math.CV"
+  ],
+  "authors": [
+   "Aleksei Kulikov",
+   "Fedor Nazarov",
+   "Mikhail Sodin"
+  ],
+  "title": "Fourier uniqueness and non-uniqueness pairs",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2404.07971v1",
+  "date": "2024-04-11",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Markus Jacob",
+   "Fedor Nazarov"
+  ],
+  "title": "The Newman algorithm for constructing polynomials with restricted coefficients and many real roots",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2405.18501v2",
+  "date": "2024-05-28",
+  "primary": "math.MG",
+  "cats": [
+   "math.MG"
+  ],
+  "authors": [
+   "Andrii Arman",
+   "Andriy Bondarenko",
+   "Fedor Nazarov",
+   "Andriy Prymak",
+   "Danylo Radchenko"
+  ],
+  "title": "Small volume bodies of constant width",
+  "journal_ref": "International Mathematics Research Notices, 2025 (2025), no. 4, 1-7"
+ },
+ {
+  "arxiv": "2508.19411v1",
+  "date": "2025-08-26",
+  "primary": "math.PR",
+  "cats": [
+   "math.PR"
+  ],
+  "authors": [
+   "Gideon Amir",
+   "Fedor Nazarov",
+   "Yuval Peres"
+  ],
+  "title": "Convergence rate of $\\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$",
+  "journal_ref": ""
+ },
+ {
+  "arxiv": "2610.30327v1",
+  "date": "2026-10-21",
+  "primary": "math.CA",
+  "cats": [
+   "math.CA"
+  ],
+  "authors": [
+   "Paul Hagelstein",
+   "Fedor Nazarov",
+   "Blanca Radillo-Murguia"
+  ],
+  "title": "Covering lemmas associated to maximal operators of weak type",
+  "journal_ref": ""
+ }
+]
