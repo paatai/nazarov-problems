@@ -2583,7 +2583,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: reduction of the Banach-space question to a finite-dimensional core plus N142 (a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is trivially false'
   openness_file: catalog/openness/E1_uncertainty.md
   target: large-spaces
 - id: N142
@@ -2597,7 +2597,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — partial: yes for lattice norms, L²-closed balls, ℓ²-sums of finite blocks, and whenever the interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections)'
   openness_file: catalog/openness/E1_uncertainty.md
   target: large-spaces
 - id: N143

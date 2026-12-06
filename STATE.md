@@ -38,8 +38,8 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - small-order-argument (P031-Q1 / N061): SOLVED (12:43 PT): κ*(ρ) ≥ 1 − 86ρ (NS04 conjecture true) and κ*(ρ) < 1 VERIFIED; paper written (12 pp.);
   paper audits 1, 2 running (bc-233517cb…, bc-c4e079c9…).
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
-- large-spaces (P014-Q3, P014-Q4 / N141, N142): first constructor timed out at 14:14 PT without saving; relaunched with strict incremental
-  saving (bc-24313da0…).
+- large-spaces (P014-Q3, P014-Q4 / N141, N142): reduction Q3 ⟺ FD-Q3 + Q4 and partial positive results (unaudited); hostile (bc-ef1228bb…) and
+  blind (bc-26ed1971…) running.
 - burgers-continuity (P046-Q4 / N171): SOLVED (12:50 PT): H^r continuity at t = 0 on 𝕋 VERIFIED; paper written (13 pp.);
   paper audits 1, 2 running (bc-e81979b8…, bc-3f9089b5…).
 

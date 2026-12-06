@@ -239,4 +239,39 @@ Over K in [6, 24] (step 0.25) the MC mean of e^{2K} P is 5.288 vs the limit-mode
 [1.029, 1.362] (model: [1.042, 1.362) + o(1)). So **P{Dep(a_0) > K} ~ 5.3 e^{-2K}**, about 3200 times the claimed lower bound
 and 2800 times below the companion upper bound.
 
-**(f) Direct check of the Palm identity (P) for this functional.** (see below)
+**(f) Direct check of the Palm identity (P) for this functional.** `palm_check.py`: GEF with xi_0..xi_140; descend from 0
+along the trajectories of V = z|f|^2 - f conj(f') (= |f|^2 (-grad U), same oriented curves) with unit-speed RK4,
+h = min(0.01, 0.3|f/f'|), until |f/f'| < 1e-6; Newton-polish a_0; Taylor coefficients of T_{a_0} f by a 256-point FFT on
+|zeta| = 1; then the same Dep routine. n = 11000 (0 failed descents; max |a_0| = 2.53, median 0.73), compared with the
+size-biased MC of (d):
+
+| quantity | direct (T_{a_0} f) | size-biased g |
+|---|---|---|
+| E\|(T_{a_0}f)'(0)\|^2 = E\|f'(a_0)\|^2 e^{-\|a_0\|^2} | 2.009 +- 0.014 | 2 (exact; unbiased law would give 1) |
+| P{rho = 1/2} | 0.6916 | 0.6890 |
+| P{Dep > 1} | 0.4332 +- 0.0047 | 0.4362 +- 0.0029 |
+| P{Dep > 2} | 0.0924 +- 0.0028 | 0.0944 +- 0.0017 |
+| P{Dep > 3} | 0.0131 +- 0.0011 | 0.0139 +- 0.0007 |
+| Dep quantiles 5/25/50/75/95% | 0.187 0.551 0.886 1.472 2.274 | 0.197 0.552 0.890 1.475 2.288 |
+
+Two-sample KS on Dep: D = 0.0058, p = 0.95; on |(T_{a_0}f)'(0)| vs size-biased |xi_1|: p = 0.81. So (P), including the
+|xi_1|^2 size bias, is confirmed for this functional.
+
+## 8. Verdict and issue list
+
+**VALID** (level-1 blind reconstruction of the claim; written proof not seen).
+
+1. Claim holds: P{Dep(a_0) > K} >= e^{-2K}/347 for all K >= 9 (and >= e^{-2K}/15.02 for K >= 10.570), via (P) and Lemma A on
+   the event {0 < |xi_1| <= 1/250, |xi_2| >= 1, T <= 10}, exactly the event suggested. The constant 1/600 has a factor ~1.7
+   of room at K = 9 (where the cut-off s <= 1/250 binds) and much more for larger K.
+2. Exponent: **e^{-2K}**, and it is sharp: independent upper bound P{Dep(a_0) > K} <= 1010 e^{-2K} for K >= 9 (Lemma B,
+   subordination + explicit safe radius), consistent with the companion's 14620 e^{-2K}. True asymptotics:
+   e^{2K} P -> log-periodic curve in [4.92, 5.63] (limit model), MC 5.29 on average over K in [6, 24].
+3. Mechanism: Dep_g(0) = 2 log(1/|xi_1|) + log|xi_2| + O(1) when |xi_1| is small; the factor 2 comes from |g| ~ |xi_1| * rho
+   with rho ~ |xi_1|/|xi_2| (cone failure at 0.475 |z*|, second zero at |z*| = sqrt2 |xi_1|/|xi_2|).
+4. **Point to check in the written proof:** the route stated in the task ("min U <= log(Cs) + O(1), i.e.
+   Dep >= log(1/s) - C") would give only e^{-4K}; the proof must use the s^2 bound |g| <= s rho + |xi_2| rho^2/sqrt2 + T rho^3
+   <= C s^2 on |z| = rho(0) (§2(vi)). If it does, no fix is needed.
+5. The size-biased Palm description (P) is not stated in the companion paper; it follows from its Prop. `palm` plus the
+   standard Kac–Rice/Palm computation of §1 Step 2 (also confirmed numerically in §7(f)). A written proof should cite or
+   include that step.

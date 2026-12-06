@@ -216,8 +216,10 @@ spectrum in an interval — compare N139/N140.)
 **6.1 Zonoid criterion (positive direction).** [proved, via Nazarov] Call Z ⊂ ℝ^m a *Bessel zonoid* if
 Z = {∫ g ψ dμ : |g| ≤ 1} for a probability space (Ω, μ) and ψ: Ω → ℝ^m with ∫⟨θ,ψ⟩² dμ ≤ |θ|² for all θ. If K ⊃ Z
 and ∫|ψ_j| dμ ≥ β for all j, then L(K) ≤ 5β^{−2} (Nazarov's L^∞ theorem applied to ψ_j = ⟨e_j,ψ⟩, whose
-coefficient body is Z). Unconditional bodies with d ≥ c contain the Rademacher zonoid c·{E[g(ε)ε]} (β = c);
-ellipsoids and L^p-images contain Bessel zonoids by construction.
+coefficient body is Z). Unconditional bodies with d ≥ c contain cB_2 (proof of Prop 2.2(a) plus unconditionality),
+hence the Rademacher zonoid {E[g(ε)cε]} (Ω = {±1}^m, ψ = cε; β = c). An ellipsoid K = A(B_2^N), ‖A‖ ≤ 1, contains
+{E[g(ε)Aε]} (Bessel since ‖A‖ ≤ 1; widths E|⟨φ_j,ε⟩| ≥ |φ_j|/√2 ≥ d(K)/√2 by Szarek's sharp Khintchine inequality).
+L^∞-images are Bessel zonoids by definition. (For L^p-images, 2 < p < ∞, I did not check (ZS).)
 **Smallest missing lemma (ZS, zonoid selection):** d(K) ≥ c ⟹ K contains a Bessel zonoid with all widths
 ∫|ψ_j|dμ ≥ β(c). (ZS) ⟹ FD-Q3 with φ(c) = 5β(c)^{−2}. A counterexample to FD-Q3 must be a body with (D_c) containing
 no Bessel zonoid of uniformly large widths.
