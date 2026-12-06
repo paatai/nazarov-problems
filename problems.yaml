@@ -1669,7 +1669,7 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: claimed, audit pending
+  our_status: verified (passed hostile audit and blind reconstruction)
   openness_file: catalog/openness/D_convex.md
   target: flotation-continuum
 - id: N125

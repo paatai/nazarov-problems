@@ -1,0 +1,89 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N052. Classification of reflectionless measures for the $s$-Riesz transform}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} (two formulations of the same question)
+(1) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583, DOI~10.4171/JEMS/844; arXiv:1507.08329; \S1.3, Question~1.2, p.~4 (follow-up pp.~4--5) \cite{JN19}.
+(2) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013); \S1, Question~1.2, p.~3 (follow-up p.~4) \cite{JN13}.
+Later restated by Tolsa \cite[Question~4.10]{Tol26} and Chen--Liu--Liu \cite{CLL26} (attribution).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The main challenge is to come up with techniques that can apply to intermediate cases in which neither the Menger curvature formula, nor the strong maximum principle, is readily available. It is our hope that reflectionless measures may provide such a tool. As such, we pose the following question regarding the rigidity of the $s$-Riesz transform.
+
+\textbf{Question 1.2.} Is the $s$-Riez [sic] transform sufficiently rigid? In other words, suppose that $\mu$ is a reflectionless measure for the $s$-Riesz transform satisfying [$\mu(B(x,r))\le r^s$ for any $x\in\R^d$ and $r>0$].
+
+(a). If $s\not\in\Z$, then is $\mu$ necessarily the zero measure?
+
+(b). If $s\in\Z$, and $\mu$ is $s$-AD regular, then does $\mu$ coincide with a constant multiple of the $s$-dimensional Hausdorff measure restricted to an $s$-plane?
+
+Out of the two parts of this question, we are more confident that part (a) of the question should be correct as stated, and in this paper we verify that this is the case when $s\in(d-1,d)$ (Proposition [3.3]). [\dots] We are a long way from answering Question 1.2 either positively or negatively [\dots]
+\end{quote}
+\noindent\hfill --- \cite[\S1.3, pp.~4--5]{JN19}
+
+\noindent The 2013 version \cite[p.~4]{JN13} adds: ``An affirmative answer to part (2) of this question would yield the solution to a well-known question of David and Semmes on the uniform $s$-rectifiability of an Ahlfors-David regular measure whose $s$-Riesz transform is bounded in $\R^d$.''
+
+\subsection*{Precise restatement}
+Let $d\ge2$, $0<s<d$, $K(x)=x/|x|^{s+1}$. Following \cite[\S2.3]{JN19}, a measure $\mu$ on $\R^d$ with $\mu(B(x,r))\le r^s$ for all $x,r$ is \emph{reflectionless} for the $s$-Riesz transform if $\langle R(f\mu),1\rangle_\mu=0$ for every compactly supported Lipschitz $f$ with $\int f\,d\mu=0$; here $\langle R(f\mu),\varphi\rangle_\mu=\iint K(x-y)\frac12[f(y)\varphi(x)-\varphi(y)f(x)]\,d\mu(x)\,d\mu(y)$ for $\varphi\in\operatorname{Lip}_0$, extended to $\varphi\equiv1$ using $\int f\,d\mu=0$ and $\int_{|x|\ge1}|x|^{-s-1}d\mu<\infty$. (In \cite{JN13} the $L^2(\mu)$-boundedness of the regularized Riesz transforms is also assumed.) $\mu$ is \emph{$s$-AD regular} if moreover $\mu(B(x,r))\ge c_0r^s$ for $x\in\operatorname{supp}\mu$, $r>0$.
+\begin{problem*}
+(a) For $s\notin\Z$, is every such reflectionless $\mu$ equal to $0$? (b) For integer $s$, is every $s$-AD regular reflectionless $\mu$ of the form $c\,\mathcal H^s|_L$ for an affine $s$-plane $L$ and $c>0$?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Why it matters:} by \cite[Proposition~3.1]{JN19}, if the only $s$-AD regular reflectionless measures for an $s$-dimensional CZO $T$ are flat, then $T$ bounded on $L^2(\mu)$ for $s$-AD regular $\mu$ implies uniform rectifiability (so (b) implies the David--Semmes problem, N046); by \cite[Proposition~3.2]{JN19}, if the only nice reflectionless measure for $T$ is $0$, then $\int_Q\mathbb W_p(\chi_Q\mu)\,d\mu\le C\mu(Q)$ for some $p=p(d,s,\alpha)\in(0,\infty)$ (so (a) implies a Wolff-potential bound of Mateu--Prat--Verdera type, N041).
+\item \emph{(a), $s\in(d-1,d)$:} Jaye--Nazarov \cite[Proposition~3.3]{JN19} (also \cite[Proposition~1.3]{JN13}), via the maximum principle for $(-\Delta)^\alpha$, $\alpha\le1$; the sharp exponent $p=2$ was then obtained in \cite{JNRT20}.
+\item \emph{(a), $s\in(0,1)$:} Prat--Tolsa \cite{PT15}.
+\item \emph{(b), $s=1$:} Jaye--Nazarov \cite[Proposition~9.1]{JN14} (Cauchy transform in the plane); Tolsa \cite{Tol26} records the case $n=1$ as settled by Jaye and Nazarov.
+\item \emph{Structure for all $s\in(0,d)$:} a reflectionless measure with $\mu(B(x,r))\le r^s$ has nowhere dense support \cite[\S9.3]{JN19}, \cite[Theorem~1.4]{JN13}, and if $\mu\neq0$ it has infinite energy $\iint|x-y|^{1-s}\,d\mu(x)\,d\mu(y)=\infty$ \cite[Proposition~10.2]{JN19}. Neither property holds for general CZOs ($m_2|_{\mathbb D}$ is reflectionless for the kernel $\bar z/z^2$).
+\item \emph{(b), special classes:} Chen--Liu--Liu \cite{CLL26} (September 2026, unrefereed) prove flatness for $n$-reflectionless measures with polynomial growth and a large-scale lower mass bound that are (i) Lipschitz-graph measures with finite $\dot H^{1/2}$ energy and $L^2$ density deviation, or (ii) flat outside a compact set.
+\item \emph{What remains:} (a) for non-integer $s\in(1,d-1)$ (so $d\ge3$), where even the qualitative unboundedness ``remains an open problem'' \cite[p.~4]{JN19}; (b) for integers $2\le s\le d-1$, \emph{including} codimension one, where the David--Semmes theorem is known \cite{NToV14} but the classification is not.
+\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026, Question~4.10 (as quoted in \cite{CLL26}): ``Let $n$ be an integer such that $2\le n\le d-1$. If $\mu$ is a reflectionless measure with polynomial $n$-growth (or even $n$-Ahlfors regular) for the $n$-Riesz transform, then is $\mu$ $n$-flat?'', with ``Only in the case $n=1$ is the answer to this question known''; Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. None of the 15 works citing \cite{JN19} settles (a) (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+\bibitem{JN13} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013), preprint.
+\bibitem{JN14} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
+\bibitem{PT15} L.~Prat, X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{40} (2015), 957--968.
+\bibitem{JNRT20} B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293.
+\bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
+\bibitem{CLL26} L.~Chen, H.~Liu, H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, arXiv:2609.32179 (September 2026), unrefereed.
+\bibitem{Tol25} X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, arXiv:2512.14534 (v2 February 2026).
+\bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,78 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N023. Lerner's inequality for the centered maximal function ($n=1$, $n=2$, and $n\ge3$ with $1<p<n/(n-2)$)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013, \url{https://users.math.msu.edu/users/ivanisvi/PaataPoster.pdf} (no arXiv id or DOI; the research was published as \cite{IJN17}). Location: panel ``Conclusions and Questions'', first bullet; compare panel ``Maximal function operators and main results'', Remark~1 (the poster has no page numbers).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Does Lerner's inequality hold for the centered maximal function operator when $n = 1$? $n = 2$? What about $1 < p < \frac{n}{n-2}$ and $n \ge 3$?
+\end{quote}
+\hfill --- \cite{IJN13}, panel ``Conclusions and Questions''.
+\begin{quote}
+Remark 1. Theorem 1 does not hold in general for the centered maximal function operator $M_0f$. Indeed, let $K$ be the unit ball. Take $f(x) = \min\{|x|^{2-n}, 1\}$ where $p > \frac{n}{n-2}$. Then $f \in L^p(\R^n)$ and, since $f$ is superharmonic, we have $M_0f = f$. This gives a counterexample to Lerner's inequality.
+\end{quote}
+\hfill --- \cite{IJN13}, panel ``Maximal function operators and main results''.
+
+\subsection*{Precise restatement}
+Let $K\subset\R^n$ be a centrally symmetric convex body (the unit ball in the main case) and $M_0f(x)=\sup_{r>0}|x+rK|^{-1}\int_{x+rK}f$ the centered maximal operator. \emph{Lerner's inequality} for $(n,p)$ asks for $A=A(n,p)>1$ with
+\[
+\|M_0f\|_{L^p(\R^n)}\ge A\,\|f\|_{L^p(\R^n)}\qquad\text{for all }0\le f\in L^p(\R^n).
+\]
+\begin{question*}
+Does Lerner's inequality hold for $M_0$ when $n=1$ and $n=2$ (all $1<p<\infty$), and when $n\ge3$ and $1<p<n/(n-2)$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source and \cite{IJN17}.} The inequality holds for the uncentered and the almost centered operators (Theorem~1), and fails for balls when $n\ge3$, $p>n/(n-2)$ (Remark~1). For the uncentered operator $M_u$, $\|M_uf\|_p\ge(1+\frac1{(p-1)B(n)})^{1/p}\|f\|_p$, $B(n)$ the Besicovitch constant \cite{IJN17}.
+\item \emph{Fixed points.} Korry \cite{Ko}: the centered ball operator has non-zero fixed points in $L^p$ if and only if $n\ge3$ and $p>n/(n-2)$. Absence of fixed points does not imply the inequality.
+\item \emph{$n=1$.} Paata Ivanisvili and Zbarsky \cite{IZ}, Theorem~1: $\|M_0f\|_p\ge(\frac{p}{2(p-1)})^{1/p}\|f\|_p$ on $\R$ (non-trivial for $1<p<2$). P\'erez L\'azaro \cite{PL}: all $1<p<\infty$, with an explicit $\varepsilon_p>0$ in $\|M_0f\|_p\ge(1+\varepsilon_p)\|f\|_p$.
+\item \emph{$n=1,2$: solved.} Zbarsky \cite{Zb}: for $d=1,2$, all $1<p<\infty$ and every centrally symmetric convex $K$ there is $\epsilon(K,p)>0$ with $\|M_0f\|_p\ge(1+\epsilon)\|f\|_p$. For $d\ge3$ he shows only that there are no fixed points for $p\le d/(d-2)$, and for generic $K$ none for $p\le q$ with some $q>d/(d-2)$.
+\item \emph{$n\ge3$, $p$ near $1$.} For balls $M_0f\ge2^{-n}M_uf$, so the bound of \cite{IJN17} gives the inequality for $1<p<p_1(n)$, where $p_1(n)$ solves $1+\frac1{(p-1)B(n)}=2^{np}$; $p_1(n)-1$ is exponentially small (noted qualitatively in \cite{IZ,Zb}).
+\item \emph{What remains (why PARTIALLY SOLVED).} $n=1,2$ are settled. For $n\ge3$ and balls, the range $p_1(n)\le p<n/(n-2)$ is open; the endpoint $p=n/(n-2)$ is not settled in the literature either (there are no fixed points there). For general $K$ in $n\ge3$ the range above $p_1$ is open.
+\item \emph{Most recent confirmation of openness:} Zbarsky \cite{Zb} (arXiv 2019, J. Geom.\ Anal.\ 2021): ``It is natural to ask what is the maximal $p_{0}(K)$ for which if $1<p<p_{0}(K)$ then [Lerner's inequality] holds.'' No work citing \cite{Zb} or \cite{IZ} treats $d\ge3$ (openness check, 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet. A project target exists for this problem (\texttt{targets/mini-observations}); this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{IJN13} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lerner's inequality in arbitrary dimension}, poster, Michigan State University and Kent State University, 2013.
+\bibitem{IJN17} Paata Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2017}, no.~8, 2464--2479; DOI 10.1093/imrn/rnw106; arXiv:1602.05895.
+\bibitem{Ko} S.~Korry, \emph{Fixed points of the Hardy--Littlewood maximal operator}, Collect.\ Math.\ \textbf{52} (2001), no.~3, 289--294.
+\bibitem{IZ} Paata Ivanisvili and S.~Zbarsky, \emph{Centered Hardy--Littlewood maximal operator on the real line: lower bounds}, C. R. Math.\ Acad.\ Sci.\ Paris \textbf{357} (2019), no.~4, 339--344; DOI 10.1016/j.crma.2019.03.003; arXiv:1807.04399.
+\bibitem{PL} F.~J. P\'erez L\'azaro, \emph{Lower bounds for the centered Hardy--Littlewood maximal operator on the real line}, J. Math.\ Anal.\ Appl.\ \textbf{486} (2020), 123928; DOI 10.1016/j.jmaa.2020.123928; arXiv:1908.08425.
+\bibitem{Zb} S.~Zbarsky, \emph{Lower bounds and fixed points for the centered Hardy--Littlewood maximal operator}, J. Geom.\ Anal.\ \textbf{31} (2021), 817--824; DOI 10.1007/s12220-019-00301-4; arXiv:1908.08487.
+\end{thebibliography}
+\end{document}

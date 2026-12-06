@@ -14,7 +14,19 @@ function fills an interval; affine maps between such bodies are similarities (po
 - Phase 2: every load-bearing step of constructor_B.md matches; no error. Verdict: **VALID** (constructor_A.md not rated).
 
 ### Hostile audit
-- Pending (`audit_hostile_B.md`).
+- Agent: fresh subagent, 2026-12-05 22:52 PT. File: `audit_hostile_B.md`.
+- Checked: Lemma 2.3 re-derived (constants depend only on the α-interval); contraction ball independent of α and s; Poincaré–Miranda /
+  Whyburn crossing argument; convexity; δ = δ(α); classification of affine maps as λU (no normalization needed); r ∈ [2s₁, 5s₁];
+  numerics for l = 5 confirm signs and convexity.
+- Verdict: **VALID WITH FIXES** — (1) restrict B11's bound on zeros to s > 0; (2) C_∞ is not closed, use its closure. Both fixes are
+  unused in any proof; applied in `constructor_B.md` ("Post-audit fixes").
+- Note: F-B does not give continuity in s or non-equivalence for each pair of distinct s (that is claim F-A); B23 gives a connected set
+  of pairwise non-equivalent bodies after rescaling to mean radius 1.
+
+### Conclusion for F-B
+Hostile audit VALID (minor fixes applied) + blind reconstruction VALID ⇒ **verified (passed hostile audit and blind reconstruction)**,
+2026-12-06 00:05 PT: the construction yields continuum many pairwise affinely non-equivalent convex non-elliptic planar bodies
+homothetic to their convex bodies of flotation.
 
 ## Claim F-A (constructor_A.md, route R1, stronger)
 Statement: unique, locally Lipschitz α(s); Lipschitz family s ↦ K_s; pairwise affine non-equivalence for distinct s (invariant

@@ -51,3 +51,5 @@ factor $\ge10$ are non-equivalent via the frequency-ratio invariant.
   family K_s (Hausdorff), pairwise affine non-equivalence via strictly increasing invariant N_l(K_s)=s/(1+m_s) (Lemma 9); closes paper
   gaps G1 (uniqueness/continuity of α(s) never shown in §4) and G2 (reflections, isotropy). Not shown: C¹ regularity of E.
   Hostile audit + blind reconstruction of A's (stronger) claim launched.
+- 2026-12-06 00:05 PT — F-B **[proved — verified]** (continuum many affine classes; hostile audit VALID WITH FIXES (applied) + blind
+  reconstruction VALID). F-A (continuous family, pairwise non-equivalence for distinct s) still under audit.

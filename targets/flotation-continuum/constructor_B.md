@@ -605,3 +605,8 @@ a 20001-point grid left of $\alpha_l$ and $\mu_l<0$ right of it, inside $(\frac\
 
 $\beta_l\to0.7390851$, the root of $\cos\beta=\beta$, as stated on p. 103. These numbers agree with B1 and B2. They say nothing about the
 constants of Lemma 2.3, which are not explicit in the paper and are not needed.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-06 00:05 PT, from audit_hostile_B.md)
+1. The bound on zeros in B11 is stated for s > 0 only (at s = 0, E ≡ 0).
+2. The connected set C_∞ is not closed; wherever the word "continuum" (compact connected set) is used for it, read "the closure of
+   C_∞", which is a continuum meeting both vertical sides. Neither fix affects any argument.

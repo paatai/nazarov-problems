@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N210. Exponentially many maximal self-avoiding paths (non-directed case)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics (topic: last-passage percolation; number of optimal paths).\\
+\textbf{Source:} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777, DOI 10.1214/19-AOP1419 \cite{DKNPS}. Section~1 (Introduction), paragraph after the proof strategy, p.~2 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+It also seems very likely that the theorem can be generalized to the non-directed case. In this case, the maximization problem is done on self-avoiding paths of length $n$. The techniques applied here should extend, even though one should be careful to modify them accordingly, which would require a certain amount of work.
+\end{quote}
+\noindent --- \cite[Section~1, p.~2]{DKNPS}. ``The theorem'' is Theorem~1 below.
+
+\subsection*{Precise restatement}
+Let $d\ge2$ and let $(\omega_x)_{x\in\Z^d}$ be i.i.d.\ random variables taking values in a finite set $\Theta\subset\R$. In \cite{DKNPS} a path is a finite sequence of sites $\pi=(\pi_1,\dots,\pi_k)$; its \emph{length} is the number $k$ of sites, and its \emph{weight} is $W_\pi=\sum_{x\in\pi}\omega_x$. A path is \emph{directed} if $\pi_{i+1}-\pi_i\in\{e_1,\dots,e_d\}$ for all $i$. Let $\vec\Pi^{(n)}_{\max}$ be the set of directed paths of length $n$ from $\pi_1=0$ that maximize $W_\pi$ among such paths.
+
+\noindent\textbf{Theorem 1 of \cite{DKNPS}.} There is $\delta>0$ such that $\P\bigl(|\vec\Pi^{(n)}_{\max}|\le2^{\delta n}\bigr)\le\exp(-\delta n)$ for every $n$ large enough. Theorem~2 is the point-to-point version: for $\beta>0$ and $C_\beta=\{x\in\Z_+^d:0\le x_i\le(1-\beta)\|x\|_1\ \forall i\}$, there is $\delta(\beta)>0$ with $\P(|\vec\Pi^{(x)}_{\max}|\le2^{\delta\|x\|_1})\le\exp(-\delta\|x\|_1)$ for all $x\in C_\beta$ with $\|x\|_1$ large.
+
+\noindent Now let $\mathrm{SAW}_n$ be the set of self-avoiding nearest-neighbour paths $\pi=(\pi_1,\dots,\pi_n)$ in $\Z^d$ with $\pi_1=0$, $\|\pi_{i+1}-\pi_i\|_1=1$ and the $\pi_i$ distinct. Let $\Pi^{(n)}_{\max}$ be the set of $\pi\in\mathrm{SAW}_n$ maximizing $W_\pi$ over $\mathrm{SAW}_n$.
+
+\begin{conjecture*}
+For every such law of $\omega_0$ there is $\delta>0$ such that, for all $n$ large enough,
+\[
+\P\bigl(|\Pi^{(n)}_{\max}|\le2^{\delta n}\bigr)\le\exp(-\delta n).
+\]
+\end{conjecture*}
+\noindent As in \cite{DKNPS}, $\delta$ may depend on the law of $\omega_0$. If $\omega_0$ is a.s.\ constant then $\Pi^{(n)}_{\max}=\mathrm{SAW}_n$, which is exponentially large, so no non-degeneracy hypothesis is needed.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source (directed case).} Theorems~1 and~2 above, for every finite $\Theta$ and every $d\ge2$. The proof has two steps. First, \emph{every} maximal path has a positive density of turns; this is the only step that uses independence. Second, \emph{some} maximal path has a positive density of \emph{bifurcations}, i.e.\ turns $x=\pi_i$ with $\omega_x=\omega_{x^*}$, where $x^*=\pi_{i-1}+\pi_{i+1}-\pi_i$. This step uses a multi-valued map principle (Lemma~6). Local modifications near the bifurcations (passing through $x^*$ instead of $x$) then produce exponentially many maximal paths. Earlier results concerned Bernoulli environments; see the references in \cite{DKNPS}.
+\item \textbf{Closest analogue (first-passage percolation).} Nakajima \cite{Nak} studies optimal (minimal-passage-time) paths between two points of $\Z^d$, without a length constraint. He shows that ``the number of optimal paths has an exponential growth if the distribution has an atom''. The proof is a configuration-flipping argument of van den Berg and Kesten. Zhang \cite{Zh} finds a phase transition for the number of optimal paths in first-passage percolation on $\Z^2$. Neither treats maximization over self-avoiding paths of fixed length.
+\item \textbf{Later citing work.} None of the six works citing \cite{DKNPS} (among them Benjamini--Tzalik \cite{BT}, Fukushima--Junk \cite{FJ}, a survey and theses) treats self-avoiding or undirected maximal paths (searches of 6 December 2026).
+\item \textbf{Most recent confirmation of openness.} None since \cite{DKNPS} (2020); the question has not been restated.
+\item \textbf{What remains open.} The conjecture in full, in every dimension $d\ge2$. The difficulty is that local re-routings must preserve self-avoidance and the length $n$, and that maximal self-avoiding paths lack the monotone structure of directed paths used in \cite{DKNPS}. A natural approach is a Nakajima-type resampling argument: show that a maximal path meets linearly many local patterns (e.g.\ $2\times2$ squares with suitable weights) admitting an equal-length, equal-weight detour.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{DKNPS} H.~Duminil-Copin, H.~Kesten, F.~Nazarov, Y.~Peres, V.~Sidoravicius, \emph{On the number of maximal paths in directed last-passage percolation}, Ann.\ Probab.\ \textbf{48} (2020), no.~5, 2176--2188; arXiv:1801.05777.
+\bibitem{Nak} S.~Nakajima, \emph{On properties of optimal paths in first passage percolation}, J.\ Stat.\ Phys.\ \textbf{174} (2019), no.~2, 259--275; arXiv:1709.03647.
+\bibitem{Zh} Y.~Zhang, \emph{A phase transformation for the number of optimal paths in first passage percolation}, arXiv:1905.12819 (2019).
+\bibitem{BT} I.~Benjamini, E.~Tzalik, \emph{On the number of shortest paths in graphs}, arXiv:2311.10014 (2023).
+\bibitem{FJ} R.~Fukushima, S.~Junk, \emph{Number of paths in oriented percolation as zero temperature limit of directed polymer}, Probab.\ Theory Related Fields \textbf{183} (2022), no.~3--4, 1119--1151.
+\end{thebibliography}
+\end{document}
