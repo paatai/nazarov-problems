@@ -1,0 +1,124 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N062. Marshall--Smith angular-mass inequality without univalence}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order},
+Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341; Zbl 1076.30031~\cite{NS04}.
+Location: Section~1 ``Main results'', last paragraph before ``Organization of the paper'' (p.~3 of the arXiv v1 PDF). The
+question originates in D.~E.~Marshall and W.~Smith~\cite{MS99}, Section~1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Concluding this introduction, we mention a curious resemblance between Theorem~1.5 and a result of Marshall and
+Smith~\cite{MS99} that says that for any univalent analytic function $f$ in $\mathbb{D}$ and any sector $S$ of opening $\alpha$
+\begin{equation*}
+\iint_{f^{-1}S}|f|\,d\operatorname{Area}\ge\kappa(\alpha)\iint_{\mathbb{D}}|f|\,d\operatorname{Area}\,,\tag{1.6}
+\end{equation*}
+where $\kappa$ depends only on $\alpha$. It remains an open question whether (1.6) persists for arbitrary analytic functions
+$f$ in $\mathbb{D}$ vanishing at the origin.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1, p.~3]{NS04}.
+
+\smallskip\noindent
+Here Theorem~1.5 of~\cite{NS04} is the unweighted analogue recalled in Section~\ref{sec:prev}; sectors have their vertex at the
+origin, $S=\{w\colon\theta_1<\arg w<\theta_1+\alpha\}$.
+
+\subsection*{Precise restatement}
+Let $L^1_a$ be the Bergman space of analytic functions $f$ in $\mathbb{D}$ with $\|f\|_1=\int_{\mathbb{D}}|f|\,dA<\infty$
+($dA$ = area measure), and for $\varepsilon\in(0,\pi)$ let $\Sigma_\varepsilon=\{w\colon|\arg w|<\varepsilon\}$ (opening
+$2\varepsilon$). Since $L^1_a$ is invariant under $f\mapsto e^{-i\theta}f$, it suffices to consider the sectors
+$\Sigma_\varepsilon$.
+
+\begin{question*}
+Is it true that for every $\varepsilon\in(0,\pi)$ there is $\delta(\varepsilon)>0$ such that
+\[
+\int_{f^{-1}(\Sigma_\varepsilon)}|f|\,dA\;\ge\;\delta(\varepsilon)\,\|f\|_1\qquad\text{for every }f\in L^1_a\text{ with }f(0)=0\,?
+\]
+\end{question*}
+\noindent For univalent $f$ the answer is yes \cite[Theorem~1.1]{MS99}; the question is whether univalence can be dropped.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Univalent case} (Marshall--Smith \cite[Theorem~1.1]{MS99}): for every $\varepsilon>0$ there is $\delta>0$ such
+  that $\int_{f^{-1}(\Sigma_\varepsilon)}|f|\,dA>\delta\|f\|_1$ for every univalent $f\in L^1_a$ with $f(0)=0$.
+\item \emph{Wide sectors, all $f$} \cite[(1.2)]{MS99}: there are positive constants $C$ and $\eta$ such that
+  $C\int_{f^{-1}(\Sigma_{\pi/2-\eta})}|f|\,dA\ge\|f\|_1$ for all $f\in L^1_a$ with $f(0)=0$. Thus the answer is positive for
+  sectors of opening $\ge\pi-2\eta$ (in particular for half-planes). Marshall and Smith deduce this from the theorem of Ortel
+  and Smith below by the duality argument described next; they state only the existence of $\eta$. (Reading of the project's
+  openness check, not stated in~\cite{MS99}: with Huang's version of the Ortel--Smith theorem the argument seems to give every
+  opening $\alpha>\pi-2\arcsin\frac1{2C_0-1}$, with $C_0$ as below.)
+\item \emph{Equivalence with a conjecture on extremal dilatations} \cite[Section~1]{MS99}. By the Hamilton--Reich--Strebel
+  characterization, a dilatation $\kappa$ ($\|\kappa\|_\infty<1$) is extremal iff either $\kappa=kf/|f|$ with $f\in L^1_a$,
+  $k\in[0,1)$, or there are $f_n\in L^1_a$, $f_n\to0$ locally uniformly, $\|f_n\|_1=1$, with
+  $\int_{\mathbb{D}}f_n\kappa\,dA\to\|\kappa\|_\infty$. Ortel and Smith~\cite{OS88} proved: if
+  $\pi/2<\theta<\pi/2+\arctan\frac1{2C_0}$ and $\kappa(z)\in\Sigma_\theta\cup\{0\}$ a.e., then $\kappa$ is extremal iff it is
+  of the form $kf/|f|$; here $C_0$ is the best constant in $\int_{\mathbb{D}}|f|\,dA\le C\int_{\mathbb{D}}|\operatorname{Re}f|\,dA$
+  for $f\in L^1_a$ with $\operatorname{Im}f(0)=0$. X.~Huang~\cite{Hu93} replaced $\pi/2+\arctan\frac1{2C_0}$ by the larger
+  number $\pi/2+\arcsin\frac1{2C_0-1}$. Ortel and Smith conjectured that it can be replaced by $\pi$, i.e.\ that \emph{the
+  arguments of an extremal dilatation not of the form $kf/|f|$ are dense in the unit circle}. Marshall and Smith show that
+  this conjecture is \emph{equivalent} to the positive answer to the Question above.
+\item \emph{Powers $p>1$:} the analogue of the univalent theorem with $|f|^p$ and $\|f\|_p^p$, $p>1$, fails
+  \cite[Example~4.3]{MS99}.
+\item \emph{Unweighted analogue} \cite[Theorem~1.5]{NS04}: for every non-zero analytic $f$ in $\mathbb{D}$ with $f(0)=0$ and every
+  sector $S$ of opening $\alpha$, the relative area of $f^{-1}S$ in $\mathbb{D}$ is at least $c\alpha/\log\beta^*(\mathbb{D},f)$,
+  where $\beta(\mathbb{D},f)=\log\bigl(\sup_{\mathbb{D}}|f|/\max_{\frac12\mathbb{D}}|f|\bigr)$ is the doubling exponent,
+  $\beta^*=\max(\beta,2)$ and $c>0$ is numerical. The half-plane case $S=\{\operatorname{Re}w>0\}$ is
+  \cite[Theorem~2.2]{NPS05}. This bound depends on the doubling exponent; no $|f|$-weighted bound for non-univalent $f$ is
+  proved in~\cite{NS04}.
+\item \emph{Openness.} The later works citing~\cite{MS99} (12 in OpenAlex as of 2026-12-06) treat univalent functions or
+  weighted/Orlicz variants under the univalence assumption; the works citing~\cite{OS88} (9) do not settle the density
+  conjecture. The zbMATH review of~\cite{MS99} (Zbl 0936.30014) ends with ``The open problem remains\ldots''. arXiv, zbMATH,
+  OpenAlex and web searches (2026-12-06) found no result for non-univalent $f$.
+\item \emph{Most recent confirmation of openness:} Marshall--Smith (1999), where (1.1) is the inequality of the Question:
+  ``it is an open problem to prove (1.1) without the restriction that $f$ be univalent. This is equivalent to a conjecture
+  regarding quasiconformal mappings made by M.~Ortel and the second author''; Nazarov--Sodin (2004), quoted above. No later
+  paper claims progress.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Hu93} X.~Huang, \emph{The image domain of an extremal dilatation}, Adv.\ in Math.\ (China) \textbf{22} (1993),
+435--440.
+\bibitem{MS99} D.~E.~Marshall and W.~Smith, \emph{The angular distribution of mass by Bergman functions}, Rev.\ Mat.\
+Iberoam.\ \textbf{15} (1999), 93--116; DOI 10.4171/rmi/251.
+\bibitem{NPS05} F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), 879--910; arXiv:math/0402412.
+\bibitem{NS04} F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order},
+Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
+\bibitem{OS88} M.~Ortel and W.~Smith, \emph{The argument of an extremal dilatation}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{104}
+(1988), 498--502; DOI 10.1090/S0002-9939-1988-0962819-2.
+\end{thebibliography}
+\end{document}

@@ -14,6 +14,9 @@ import numpy as np
 from numba import njit, prange
 
 XTOL = 1e-14
+# osc <= eps is tested as osc <= eps*(1+EPS_REL_TIE): 0/1 profiles produce exact ties osc == eps
+# (e.g. the 1.5-mean of {1,0,0} is exactly 1/5), which double rounding would otherwise break randomly.
+EPS_REL_TIE = 1e-10
 
 
 @njit(cache=True)
@@ -129,6 +132,7 @@ def pmean_buf(buf, ones, k, p, guess):
 def run_once(indptr, indices, f0, p, eps, tmax, seed):
     """One run of the dynamics on a CSR graph; returns tau_p(eps) (or -1 if > tmax)."""
     np.random.seed(seed)
+    eps = eps * (1.0 + EPS_REL_TIE)
     n = f0.size
     f = f0.copy()
     maxdeg = 1
@@ -217,6 +221,7 @@ def run_trajectory(indptr, indices, f0, p, tsteps, seed):
 @njit(cache=True)
 def star_once(nleaves, c0, init_vals, init_cnt, p, eps, tmax, seed):
     np.random.seed(seed)
+    eps = eps * (1.0 + EPS_REL_TIE)
     N = nleaves + 1
     cap = init_vals.size + 64
     gval = np.empty(cap)

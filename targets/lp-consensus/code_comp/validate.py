@@ -148,7 +148,7 @@ def exact_truncated(n, edges, f0, p, eps, T):
     surv = []
     for t in range(T + 1):
         osc = S.max(1) - S.min(1)
-        alive = osc > eps
+        alive = osc > eps * (1.0 + L.EPS_REL_TIE)
         S, P = S[alive], P[alive]
         surv.append(float(P.sum()))
         if t == T or S.shape[0] == 0:
@@ -184,7 +184,7 @@ def test_tau_logic():
         eps = [0.25, 0.1, 0.02][trial % 3]
         tau = L.run_once(ip, ix, f0, p, eps, np.int64(10 ** 7), 1000 + trial)
         _, osc = L.run_trajectory(ip, ix, f0, p, int(tau) + 5, 1000 + trial)
-        first = int(np.argmax(osc <= eps))
+        first = int(np.argmax(osc <= eps * (1.0 + L.EPS_REL_TIE)))
         ok &= (first == tau)
         count += 1
     out["tau_logic_exact_match"] = dict(ok=bool(ok), trials=count)
@@ -218,7 +218,7 @@ def test_exact():
             for eps in [0.25, 0.1]:
                 t0 = time.time()
                 surv, ex = exact_truncated(n, e, f0, p, eps, T)
-                t = np.minimum(L.mc(ip, ix, f0, p, eps, 1_000_000, 12345), T + 1)
+                t = np.minimum(L.mc(ip, ix, f0, p, eps, 1_000_000, 12345 + 7919 * len(res)), T + 1)
                 m, s = L.summary(t)
                 z = (m - ex) / s
                 res.append(dict(case=name, p=p, eps=eps, T=T, exact_E_min_tau_T1=ex, P_tau_gt_T=surv[-1],

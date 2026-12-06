@@ -1,0 +1,17 @@
+{
+ "n_max": 12938,
+ "n_ok": 12938,
+ "n_bad": 0,
+ "n_bridge": 950,
+ "n_bridge_pendant": 926,
+ "hist_bridges_per_max": {
+  "0": 12111,
+  "1": 720,
+  "2": 92,
+  "3": 14,
+  "4": 1
+ },
+ "seed0": 400000,
+ "nseeds": 600,
+ "window": 8.0
+}

@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N196. Is the Cayley graph of $\mathbb{Z}$ the only Cayley graph without an FIID perfect matching?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: factors of i.i.d.\ processes on Cayley graphs; measurable perfect matchings).\\
+\textbf{Source:} (1) R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}, Section~1, second paragraph (p.~2 of arXiv v3). (2) Grouped twin: the same question as attributed to Lyons--Nazarov by M.~Bowen, G.~Kun, M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, arXiv:2106.01988 \cite{BKS}, Section~1, Question~1.5; it is also Question~13.5 of the Kechris--Marks survey \cite{KM} (as cited in \cite{BKS}).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+A random perfect matching of $G$ that is obtained as some measurable function of the configuration and that commutes with the action of $\Gamma$ is called a \emph{$\Gamma$-factor} perfect matching of the random variables. Does one exist? In the case of the usual Cayley graph of $\mathbb{Z}$, the answer is no since the only invariant measure on perfect matchings is not mixing, yet every factor of independent random variables is mixing. However, this may be the only exception. Tim\'ar (2009) shows a positive answer for the usual Cayley graphs of $\mathbb{Z}^d$ ($d > 1$). Our main contribution is to prove that the answer is yes when $\Gamma$ is non-amenable and $G$ is bipartite:
+\end{quote}
+\noindent --- \cite[Section~1, p.~2]{LN}; Tim\'ar (2009) $=$ \cite{Tim}. Here $G$ is a Cayley graph of $\Gamma$ and a \emph{configuration} is an assignment of independent uniform $[0,1]$ random variables to the vertices (or edges).
+
+\noindent Attributing text of the twin \cite[Section~1]{BKS}:
+\begin{quote}
+In [LN11] Lyons and Nazarov asked which Cayley graphs admit a.s.\ a factor of iid perfect matching. The question was popularized by Kechris and Marks in their survey [KM16, Question~13.5]. We use Corollary~1.2 to answer that question for bipartite Cayley graphs, extending the Lyons--Nazarov theorem. [\ldots] The non-bipartite case is much more technical, similarly as for finite graphs. Cs\'oka and Lippner [CL17] proved that every non-amenable Cayley graph a.s.\ admits a factor of iid perfect matching. We expect that this holds for amenable one-ended Cayley graphs.
+
+\textbf{Question 1.5.} Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?
+\end{quote}
+\noindent Here [LN11] $=$ \cite{LN}, [KM16] $=$ \cite{KM}, [CL17] $=$ \cite{CL}.
+
+\subsection*{Precise restatement}
+Let $G=\mathrm{Cay}(\Gamma,S)$ be the Cayley graph of an infinite finitely generated group $\Gamma$ with finite symmetric generating set $S$, and let $\omega=(\omega_v)_{v\in\Gamma}$ be i.i.d.\ uniform $[0,1]$ labels. A \emph{$\Gamma$-factor (FIID) perfect matching} is a measurable $\Gamma$-equivariant map $\omega\mapsto M(\omega)\subset E(G)$ such that $M(\omega)$ is a perfect matching of $G$ for almost every $\omega$.
+
+\begin{question*}
+For which $(\Gamma,S)$ does an FIID perfect matching exist? In particular: (a) is the usual Cayley graph of $\Z$ the only exception? (b) (Bowen--Kun--Sabok, Question~1.5) does every one-ended Cayley graph admit one?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} \cite[Theorem~1.1]{LN}: yes for bipartite Cayley graphs of non-amenable groups (even with an $\mathrm{Aut}(G)$-factor). Tim\'ar \cite{Tim}: yes for the usual Cayley graphs of $\Z^d$, $d\ge2$. No for the usual Cayley graph of $\Z$.
+\item \textbf{Non-amenable groups: solved.} E.~Cs\'oka and G.~Lippner \cite{CL}: every Cayley graph of a non-amenable group admits an FIID perfect matching.
+\item \textbf{Bipartite Cayley graphs: solved.} Bowen--Kun--Sabok \cite[Theorem~1.4]{BKS}: a bipartite Cayley graph admits an FIID perfect matching if and only if $\Gamma$ is not of the form $\Z\ltimes\Delta$ with $\Delta$ a finite normal subgroup of odd order. Bipartite Cayley graphs of $\Z\times C_3$ are therefore further exceptions, so question (a) read literally has a negative answer; the two-ended groups are the source of all bipartite exceptions.
+\item \textbf{Most recent confirmation of openness.} Question~1.5 of \cite{BKS} (quoted above). A recheck in December 2026 of the 19 works citing \cite{BKS} since 2025 found none that answers it. The nearest are:
+\begin{itemize}
+\item Kun--T\'oth \cite{KT} and Bernshteyn--Bowen--Weilacher \cite{BBW}, which do not change the Cayley-graph question;
+\item S.~Murray \cite{Mur}, who proves only the linear relaxation: Borel \emph{fractional} perfect matchings exist on quasi-transitive amenable Borel graphs admitting fractional perfect matchings;
+\item Bowen--Gir\~ao--Jard\'on-S\'anchez--Terlov \cite{BGJT}, who construct FIID one-ended spanning trees in one-ended hyperfinite graphs but do not apply them to matchings.
+\end{itemize}
+\item \textbf{What remains open.} Amenable non-bipartite Cayley graphs, in particular one-ended ones (Question~1.5), e.g.\ non-bipartite Cayley graphs of $\Z^2$ such as the triangular lattice. A route from fractional perfect matchings or from one-ended spanning trees to integral FIID perfect matchings would settle such cases.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LN} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+\bibitem{BKS} M.~Bowen, G.~Kun, M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, arXiv:2106.01988 (2021).
+\bibitem{KM} A.~S.~Kechris, A.~S.~Marks, \emph{Descriptive graph combinatorics}, survey (2016 version cited in \cite{BKS}; updated 2020).
+\bibitem{Tim} \'A.~Tim\'ar, \emph{Invariant matchings of exponential tail on coin flips in $\Z^d$}, preprint (2009).
+\bibitem{CL} E.~Cs\'oka, G.~Lippner, \emph{Invariant random perfect matchings in Cayley graphs}, Groups Geom.\ Dyn.\ \textbf{11} (2017), no.~1, 211--243; arXiv:1211.2374.
+\bibitem{KT} G.~Kun, L.~M.~T\'oth, \emph{Graphings with few circulations}, arXiv:2512.17071 (2025).
+\bibitem{BBW} A.~Bernshteyn, M.~Bowen, F.~Weilacher, \emph{Measurable matchings in unbalanced graphs}, arXiv:2606.11558 (2026).
+\bibitem{Mur} S.~Murray, \emph{Borel fractional perfect matchings in quasi-transitive amenable graphs}, arXiv:2501.07352 (2025).
+\bibitem{BGJT} M.~Bowen, A.~Gir\~ao, H.~Jard\'on-S\'anchez, G.~Terlov, \emph{Measurable one-ended spanning trees}, arXiv:2509.15000 (2025).
+\end{thebibliography}
+\end{document}

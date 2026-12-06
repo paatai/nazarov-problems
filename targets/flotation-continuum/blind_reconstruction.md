@@ -554,3 +554,103 @@ them. $\blacksquare$
 | Remark 10.2 (continuum through $(0,\alpha_l)$) | [proved] (sketch-level; not needed) |
 | Arc or graph structure; fixed $D$ or $\lambda$ | not claimed |
 | Numerical values for $l=5$; finite-difference check of the first-order formula (error/$\varepsilon\approx2.1\,\varepsilon$) | [numerical], sanity only |
+
+---
+---
+
+# Phase 2 — comparison with the constructor files, and verdict
+
+Files read only after Phase 1 above was complete and saved: `NOTE.md`, `constructor_B.md`, `constructor_A.md`.
+
+## Verdict on `constructor_B.md`: **VALID** (level used: 1)
+
+My independent reconstruction (Theorem C) proves the claimed conclusion. It agrees with Constructor B's Theorem B in
+architecture and in every load-bearing step:
+
+1. one contraction ball for all parameters;
+2. the parametric contraction principle, giving joint continuity in $(s,\alpha)$;
+3. continuity and boundary signs of $E$;
+4. a crossing lemma (Whyburn + Poincaré–Miranda);
+5. the affine map is a similarity;
+6. continuity of the invariant along the connected set.
+
+I checked every step of B line by line and found no error. B's only analytic black box is the paper's Lemma 2.3 (B's "P-L").
+B uses it only through its sup-norm consequence B3(a). My Prop. 2.1(d) proves exactly that consequence independently. So B's
+qualifier "proved modulo P-L" can be dropped.
+
+### Step-by-step correspondence
+
+| Constructor B | This reconstruction | Result of the check |
+|---|---|---|
+| P-L, then B3(a) (sup norm) | Prop. 2.1, proved from scratch | Agrees. B's constant $L_1=L_0(2\pi+4L_0)$ follows from $Q_\sigma\lvert f\rvert\le4\sigma\lVert f\rVert$ and $\Gamma'\le\sqrt{\Gamma'}$. |
+| B1 (sign of $\mu_l$, $\mu_l'(\alpha_l)<0$) | Lemma 4.1(a) | Identical ($h=-g$). Derivative formula checked; numerics agree ($-1.6526$ for $l=5$). |
+| B2 (multiplier bound) | Lemma 4.1(b)(c) | Identical. The threshold $m_0$ and the bound $\frac34c^*$ were checked. |
+| B3(b)–(e) | Prop. 2.1(c), Lemmas 3.1, 3.2 | Agree. The argument $t_K\ge t_->0$ in B3(d) and the uniqueness of $t_K$ for every body (§1.1, via connected interior) were checked. |
+| B4 (Lipschitz in $\alpha$ via scaling) | Lemma 3.2(4) | Same route. Checked: $\lVert t^{-1}\rho-1\rVert<\gamma$, and $\lVert(t^{-1}\rho)_\delta-\rho_\delta\rVert\le3L_2'\lvert t-1\rvert$. |
+| B5 ($S_\alpha$ via the resolvent identity) | Lemma 4.2 | Identical, including the formula for $\mu_k'$ (bounded uniformly in $k$). |
+| §2.5 constants (K1)–(K3), B6 | Prop. 5.1(1)(2) | Arithmetic checked: $\kappa\sqrt{2\Gamma_0}\le\frac14$ and $\kappa s_0^{3/2}\le\Gamma_0/2$. Also $H(\varphi_1)-H(\varphi_2)=S_\alpha P\mathcal N_\alpha$. |
+| B7–B9 (parametric contraction, joint continuity) | Prop. 5.1(4) | Identical. B also gives an explicit modulus and the Hausdorff bound $d_H\le\lVert\rho-\rho'\rVert$. |
+| B10 ($E$ continuous; $E=\mu_ls+O(s^{3/2})$) | Lemma 6.1 | Same. B evaluates at $\theta=0$, which is legitimate since $F_\alpha(\rho_{s,\alpha})=E\cos l\theta$. |
+| B11 (boundary signs; zeros near $\alpha_l$) | §6 (choice of $\eta,s_0$) | Same, with the explicit bound $m_\eta\ge\frac12\lvert\mu_l'(\alpha_l)\rvert\eta$ (mean value theorem on $J_0$). |
+| B12–B15 (crossing lemma) | Lemmas 7.1–7.3 | Same proof. B proves B12 and quotes Poincaré–Miranda; I cite Engelking 6.1.23 and prove Poincaré–Miranda from Brouwer. Checked: $M_1\cap M_2=\varnothing$, the Poincaré–Miranda sign conventions with $f=-E$, and that the closure of the connected set stays in $Z$. |
+| B16–B19 (convexity, symmetry, non-ellipticity, $r$) | Lemmas 8.1–8.2 | Same. B19(a) derives non-ellipticity from B17 (ellipse $\to$ disk via the similarity lemma), a valid alternative to my $QR=RQ$ argument. |
+| B20 (Theorem B) | §9 | Same. B's restriction $s_2\ge10s_1$ is harmless; B itself notes that $s_2/s_1>25/23$ suffices. |
+| B21–B22 (continuum emanating from the disk) | Remark 10.2 | B's version is sharper and correct (see check 3 below). |
+| B23 (inside the family, affine equivalence is an exact dilation) | — | Extra; checked (see check 4 below). |
+
+### Points checked with particular care
+
+1. **Joint continuity.** This is where [P] is actually incomplete. B's ball $X$ of radius $\Gamma_0$, independent of $(s,\alpha)$,
+   has contraction constant $\frac14$ for every parameter. The map $(s,\alpha)\mapsto H(s,\alpha,\varphi)$ is continuous (B8):
+   $\alpha$ enters through B4 and the norm-continuity of $S_\alpha$, and $s$ through the Lipschitz bound B3(b). This is
+   exactly what B7 needs.
+2. **Crossing lemma.** B13 is applied to $A=Z\cap\{s=s_1\}$ and $B=Z\cap\{s=s_2\}$, which are nonempty by (6.1) and the
+   intermediate value theorem. The Urysohn-type $g$ equals $\pm1$ on $M_{1,2}$. Poincaré–Miranda applied to $(g,f)$ gives a
+   point of $Z$ with $g=0$, a contradiction.
+3. **B21–B22.**
+   - $V$ is open in $X$ because $V=W\cap O$ with $O\subset X'$.
+   - $\tilde E=E/s$ (with $\tilde E(0,\cdot)=\mu_l$) is continuous at $s=0$ by B10(c).
+   - $\tilde E^{-1}(0)\cap\{s=0\}=\{(0,\alpha_l)\}$, because $\alpha_l$ is the only zero of $\mu_l$ in $J_0$.
+   - The closure statement follows because components are relatively closed.
+4. **B23.** From $\hat\rho_q(l)=\lambda e^{-il\psi}\hat\rho_p(l)$ with $\hat\rho_p(l)=s/2>0$ and $\hat\rho_q(l)=s'/2>0$ we get
+   $e^{-il\psi}=1$, so $\psi\in\frac{2\pi}l\mathbb Z$ and $\rho_q=\frac{s'}s\rho_p$. Evenness handles reflections.
+
+### Minor remarks on B (none affects validity)
+
+- (m1) "Modulo P-L" is discharged by Prop. 2.1 here. B3(a) is the only point where P-L enters.
+- (m2) Poincaré–Miranda is quoted. It is standard; Lemma 7.1 here gives a short proof from Brouwer.
+- (m3) The hypothesis $s_2\ge10s_1$ in Theorem B is unnecessary (B says so itself).
+- (m4) B's list of gaps in [P] (G1–G7) matches mine:
+  - no common contraction ball and no joint continuity in [P] (my §5 remark and §10.1);
+  - reflections are omitted in [P]'s affine paragraph (my remark after Lemma 8.2);
+  - the intermediate value step gives no continuous selection $\alpha(s)$ (my §6).
+
+  None of these is an error in [P]'s stated results. They are the reason [P] leaves the continuum open.
+
+## Comparison with `constructor_A.md` (no verdict requested; none given)
+
+Constructor A follows route R1 and claims strictly more:
+
+- a unique zero $\alpha(s)$ that depends Lipschitz-continuously on $s$;
+- a Lipschitz family $s\mapsto K_s$;
+- pairwise affine non-equivalence for **all** distinct $s$.
+
+These rest on new ingredients that my level-1 reconstruction neither uses nor verifies: Lemma 3 (Lipschitz radial functions of
+nearly round convex bodies), Lemma 4 ($\mathrm{Lip}(\rho_{s,\alpha})\le C\sqrt s$), Lemma 5 (the "mixed" estimate for the
+$\alpha$-increment of $\rho\mapsto\rho_{[\alpha]}$), and Props. 6–7.
+
+- If those are valid, they imply the level-1 claim. A's closing "robust weak form" remark in §8 coincides with my Theorem C.
+- A's re-check of [P] (Lemma 2.3, Claims 4.1 and 4.2 correct; gaps G1 and G2) agrees with mine and with B's.
+- I read A without auditing it and noticed no error, but I give it no rating. Its new lemmas need their own hostile audit and
+  blind reconstruction (level 2, with the statements of Lemma 4, Lemma 5 and Prop. 7, as A suggests).
+- B §8 isolates the missing statement for the stronger R1 conclusion as Lemma (M). A's Props. 6–7 are an attempt at exactly
+  that statement.
+
+## Summary for `AUDIT.md` (to be transferred by the coordinator; this task allowed writing only this file)
+
+- **Audited claim:** level-1 statement of the task (continuum of pairwise affinely non-equivalent, non-elliptic convex planar
+  bodies homothetic to their convex bodies of flotation, via a connected set of solutions on which $r$ fills an interval), as
+  proved in `constructor_B.md` (Theorem B, Corollary B′).
+- **Blind reconstruction:** succeeded at level 1 (Theorem C above). The paper's Lemma 2.3 was re-derived independently in the
+  sup-norm form that is used.
+- **Verdict on `constructor_B.md`:** **VALID**. No issues requiring fixes; minor remarks (m1)–(m4) above.

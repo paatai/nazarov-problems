@@ -1,0 +1,115 @@
+% Nazarov problem collection, problem N089 (catalog id P067-Q14).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N089. Sharp asymptotic upper bound for the number of nodal components of spherical harmonics}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Source:} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.2
+``The number of connected components'', after Theorem~5.6 (p.~23 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+There are few classical facts about the number of components $ N(g) $. The celebrated Courant nodal domain theorem
+yields
+
+\textbf{Theorem 5.6} For every $g\in\mathcal H_n$, $N(g)\le n^2$.
+
+\noindent For large $n$, this upper bound was improved by Pleijel~\cite{Ple56} to $ 0.69 n^2$. Apparently, the sharp
+asymptotic upper bound is not known yet. Simple examples show that it cannot be less than $(\tfrac 12 + o(1))n^2$.
+H.~Lewy~\cite{Lew77} gave an elegant construction of spherical harmonics of any degree $ n $ whose nodal sets have one
+component for odd $ n $ and two components for even $ n $, which proves that no non-trivial lower bound for $N(g)$ is
+possible.
+\end{quote}
+\hfill --- \cite[\S5.2, p.~23]{NS10}
+
+\noindent Here $\mathcal H_n$ is the space of real spherical harmonics of degree $n$ on $\mathbb S^2$ and $N(g)$ is the
+number of connected components of the nodal set $Z(g)=\{g=0\}$.
+
+\subsection*{Precise restatement}
+For $0\ne g\in\mathcal H_n$ let $N(g)$ be the number of connected components of $Z(g)$ and $D(g)$ the number of nodal
+domains (components of $\mathbb S^2\setminus Z(g)$). If $Z(g)$ is nonsingular it is a disjoint union of smooth closed
+curves and $D(g)=N(g)+1$; singular harmonics may have far more nodal domains than nodal components. Courant's theorem
+bounds $D(g)$, and \cite{NS10} deduces $N(g)\le n^2$.
+\begin{problem*}
+Determine
+\[
+\kappa_N=\limsup_{n\to\infty}\,n^{-2}\max_{0\ne g\in\mathcal H_n}N(g),
+\]
+and the companion constant $\kappa_D=\limsup_{n\to\infty}n^{-2}\max_{0\ne g\in\mathcal H_n}D(g)$.
+\end{problem*}
+\noindent The literal question of \cite{NS10} concerns $\kappa_N$; the ``simple examples'' giving $\frac12$ (separable
+harmonics, see below) concern $\kappa_D$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Upper bounds}: Courant gives $n^2$; Pleijel \cite{Ple56} gives $(2/j_{0,1})^2\approx0.691$ ($j_{0,1}$ the
+first zero of the Bessel function $J_0$). Bourgain \cite{Bou15} and Steinerberger \cite{Ste14} lowered Pleijel's
+constant by a tiny absolute amount for planar domains, and Donnelly \cite{Don14} carried this to closed manifolds. These
+bounds apply to $D(g)$, hence to $N(g)$.
+\item \emph{Lower bound for nodal domains}: the separable harmonics $P_n^m(\cos\theta)\cos m\varphi$ with $m\approx n/2$
+have $\frac12n^2+O(n)$ nodal domains (but a connected nodal set). Leydold's conjecture \cite{Ley96}: the maximum of
+$D(g)$ is $\frac12(n+1)^2$ for odd $n$ and $\frac12n(n+2)$ for even $n$; it is verified only for $n\le6$.
+\item \emph{Lower bound for nodal components}: Eremenko--Jakobson--Nadirashvili \cite{EJN07} perturb separable harmonics
+to obtain harmonics of degree $n$ whose nodal sets have $\sim n^2/4$ components (ovals), and write: ``It seems difficult
+to determine the largest possible number of components of the nodal set of a spherical harmonic of given degree.'' A
+count recorded in the catalog (checker's own, unverified) indicates that perturbing separable harmonics cannot give
+more than about $n^2/4$ ovals.
+\item \emph{Best known now}: $\kappa_D\in[\frac12,\,0.691-\delta]$ and $\kappa_N\in[\frac14,\,0.691-\delta]$, with a
+tiny absolute $\delta>0$. Lewy \cite{Lew77}: no nontrivial lower bound for $N(g)$ itself.
+\item \emph{Most recent confirmation of openness}: Badger--Jeznach, Ann.\ Henri Lebesgue (2026) \cite{BJ26}: ``Except
+for some low degrees ($d\le6$), the corresponding problem for spherical harmonics in $\R^3$ is also open
+[Leydold96]''; they also cite ``the (still to this day) state-of-the-art bounds on $M_{2,d}$''. For components, no
+statement newer than \cite{EJN07} was found. Searches of Dec.~6, 2026 (arXiv, OpenAlex, web) found no improvement.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
+1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
+\bibitem{Ple56} \AA.~Pleijel, \emph{Remarks on Courant's nodal line theorem}, Comm.\ Pure Appl.\ Math.\ \textbf{9}
+(1956), 543--550.
+\bibitem{Lew77} H.~Lewy, \emph{On the minimum number of domains in which the nodal lines of spherical harmonics divide
+the sphere}, Comm.\ Partial Differential Equations \textbf{2} (1977), 1233--1244.
+\bibitem{Bou15} J.~Bourgain, \emph{On Pleijel's nodal domain theorem}, Int.\ Math.\ Res.\ Not.\ IMRN (2015).
+\bibitem{Ste14} S.~Steinerberger, \emph{A geometric uncertainty principle with an application to Pleijel's estimate},
+Ann.\ Henri Poincar\'e \textbf{15} (2014).
+\bibitem{Don14} H.~Donnelly, \emph{Counting nodal domains in Riemannian manifolds}, Ann.\ Global Anal.\ Geom.\
+\textbf{46} (2014), 57--61.
+\bibitem{Ley96} J.~Leydold, \emph{On the number of nodal domains of spherical harmonics}, Topology \textbf{35} (1996),
+301--321.
+\bibitem{EJN07} A.~Eremenko, D.~Jakobson, N.~Nadirashvili, \emph{On nodal sets and nodal domains on $\mathbb S^2$ and
+$\R^2$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{57} (2007), 2345--2360; arXiv:math/0611627.
+\bibitem{BJ26} M.~Badger, C.~Jeznach, \emph{On the number of nodal domains of homogeneous caloric polynomials}, Ann.\
+Henri Lebesgue (2026), DOI 10.5802/ahl.266; arXiv:2401.07268.
+\end{thebibliography}
+\end{document}

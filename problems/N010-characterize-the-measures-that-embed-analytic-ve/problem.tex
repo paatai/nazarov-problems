@@ -1,0 +1,71 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N010. Characterize the measures that embed analytic vector functions}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C.~R. Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{325} (1997), no.~4, 383--388; DOI 10.1016/S0764-4442(97)85621-2; zbMATH 0892.42013 (no arXiv version). Location: \S4 ``Open questions'', item~4, p.~6 of the compiled archived \TeX{} draft \texttt{carl.tex} (page numbers refer to that compilation).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+How can one characterize measures, which provide an embedding for analytic vector valued functions only?
+\end{quote}
+\hfill --- \cite{NTV97}, \S4, item 4, p.~6.
+
+\subsection*{Precise restatement}
+Let $H$ be a separable Hilbert space with $\dim H=\infty$, $\mathbb D$ the unit disc, and $H^2(H)$ the Hardy space of $H$-valued analytic functions on $\mathbb D$. Let $\mu$ be a positive operator-valued measure on $\mathbb D$ (values are bounded positive operators on $H$). Its Carleson intensity is $\|\mu\|_C^2=\sup_I|I|^{-1}\|\mu(Q_I)\|$, the supremum over arcs $I\subset\mathbb T$ with Carleson boxes $Q_I$.
+\begin{problem*}
+Give a checkable characterization of those $\mu$ for which
+\[
+\int_{\mathbb D}\bigl(d\mu(z)f(z),f(z)\bigr)_H\le C\|f\|^2_{H^2(H)}\qquad\text{for all }f\in H^2(H),
+\]
+i.e.\ an operator analogue of Carleson's embedding theorem for analytic functions. In the scalar case the answer is $\|\mu\|_C<\infty$; for $\dim H=\infty$ this condition is necessary but not sufficient. The word ``checkable'' is not defined in the source, so the problem is not fully precise.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the source.} For the dyadic embedding $Af=\sum_I\langle f\rangle_I\chi_{T_I}$ and $n\times n$ matrix measures, $c(\log n)^{1/2}\le\sup_\mu\|A\|/\|\mu\|_C\le C\log n$ (Theorems 1.2 and 1.1 of \cite{NTV97}; the upper bound was obtained independently by N.~H.~Katz). Corollary 1.3: in infinite dimensions finite Carleson intensity does not imply a bounded (dyadic) embedding.
+\item \emph{Sharp growth.} The dimensional growth is $\asymp\log n$: the lower bound $c\log n$ is due to Goldberg \cite{Go} and to Nazarov, Pisier, Treil and Volberg \cite{NPTV}; the latter also covers the harmonic (Poisson) extension and vector paraproducts.
+\item \emph{Partial characterizations.} Rydhe \cite{Ry17} characterizes the boundedness of vectorial (fractional-derivative) Hankel operators by an antianalytic embedding condition and shows that the analytic and antianalytic embeddings are not equivalent. Rydhe \cite{Ry18} gives further explicit infinite-dimensional counterexamples (measures with tensor-square density), showing that the reproducing-kernel thesis fails. No real-variable characterization of analytic embedding measures is known.
+\item \emph{Most recent confirmation of openness:} Rydhe \cite{Ry17}, abstract: ``Obtaining concrete characterizations of $\mathrm{BMOA}_{\mathcal{NC}}(\mathcal L(H))$ has proven to be notoriously hard''. This is the space of symbols of bounded Hankel operators on $H^2(H)$, which Rydhe relates to operator Carleson embedding conditions.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV97} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Counterexample to the infinite dimensional Carleson embedding theorem}, C.~R. Acad.\ Sci.\ Paris S\'er.~I Math.\ \textbf{325} (1997), no.~4, 383--388; DOI 10.1016/S0764-4442(97)85621-2.
+\bibitem{Go} M.~Goldberg, \emph{Asymptotic properties of the vector Carleson embedding theorem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{130} (2002), 529--531; DOI 10.1090/S0002-9939-01-06109-3.
+\bibitem{NPTV} F.~Nazarov, G.~Pisier, S.~Treil and A.~Volberg, \emph{Sharp estimates in vector Carleson imbedding theorem and for vector paraproducts}, J. Reine Angew.\ Math.\ \textbf{542} (2002), 147--171; DOI 10.1515/crll.2002.004.
+\bibitem{Ry17} D.~Rydhe, \emph{Vectorial Hankel operators, Carleson embeddings, and notions of BMOA}, Geom.\ Funct.\ Anal.\ \textbf{27} (2017), 427--451; DOI 10.1007/s00039-017-0400-4; arXiv:1604.05505.
+\bibitem{Ry18} D.~Rydhe, \emph{Two more counterexamples to the infinite dimensional Carleson embedding theorem}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2018}, 7655--7680; DOI 10.1093/imrn/rnx120; arXiv:1608.06728.
+\end{thebibliography}
+\end{document}

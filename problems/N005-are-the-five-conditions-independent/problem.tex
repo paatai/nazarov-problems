@@ -1,0 +1,80 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N005. Are the five conditions independent?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S10 ``Concluding remarks'', item~2), p.~35 of the arXiv PDF; the conditions are (1.1)--(1.3) in \S1 and the two conditions of Theorem~0.3.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+2) One wonders whether the 5 conditions in our list in Section 1 are independent. This is most probably so, but the proof should be quite involved. At least it follows from [N] that (1.1) does not imply neither (1.2) nor (1.3).
+\end{quote}
+\hfill --- \cite{NTV}, \S10, item 2), p.~35 ([N] is Nazarov's counterexample \cite{N96}).
+
+\subsection*{Precise restatement}
+Let $\mathcal D$ be the dyadic intervals of $\R$, $I_\pm$ the left and right halves of $I$, $\langle f\rangle_I=|I|^{-1}\int_If$, and let $v,w$ be weights. Put
+\[
+\alpha_I=\Bigl|\frac{\langle v\rangle_{I_-}-\langle v\rangle_{I_+}}{\langle v\rangle_I}\Bigr|\,\Bigl|\frac{\langle w\rangle_{I_-}-\langle w\rangle_{I_+}}{\langle w\rangle_I}\Bigr|\,|I| .
+\]
+The five conditions are, for all $J\in\mathcal D$:
+\begin{align*}
+&\text{(1.1)}\quad \langle v\rangle_J\langle w\rangle_J\le C;\\
+&\text{(1.2)}\quad \frac1{|J|}\sum_{I\subset J}|\langle w\rangle_{I_-}-\langle w\rangle_{I_+}|^2\langle v\rangle_I|I|\le C\langle w\rangle_J;\\
+&\text{(1.3)}\quad \frac1{|J|}\sum_{I\subset J}|\langle v\rangle_{I_-}-\langle v\rangle_{I_+}|^2\langle w\rangle_I|I|\le C\langle v\rangle_J;\\
+&\text{(T0-1)}\quad \frac1{|J|}\int_J\Bigl(\sum_{I\subset J}\frac1{|I|}\chi_I\langle w\rangle_I\alpha_I\Bigr)^2v\,dx\le C\langle w\rangle_J;\\
+&\text{(T0-2)}\quad \frac1{|J|}\int_J\Bigl(\sum_{I\subset J}\frac1{|I|}\chi_I\langle v\rangle_I\alpha_I\Bigr)^2w\,dx\le C\langle v\rangle_J .
+\end{align*}
+By Theorems 0.2 and 0.3 of \cite{NTV}, the five together are equivalent to $\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty$ for the Haar multipliers $T_\sigma f=\sum_I\sigma_I(f,h_I)h_I$, $\sigma_I=\pm1$; (T0-1) and (T0-2) characterize the boundedness $L^2(w^{-1})\to L^2(v)$ of the positive operator $T_0f=\sum_I|I|^{-1}\langle f\rangle_I\chi_I\alpha_I$.
+\begin{problem*}
+For each of the five conditions, find weights $v,w$ satisfying the other four but not this one (or prove that it follows from the other four).
+\end{problem*}
+\noindent\emph{Interpretation note.} \S1 of the arXiv version displays only (1.1)--(1.3); reading ``the 5 conditions'' as (1.1)--(1.3) together with (T0-1), (T0-2) is the natural reading (it matches the five-condition characterization of Theorems 0.2--0.3), but it is an interpretation.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Known non-implications.} Nazarov's counterexample to Sarason's problem \cite{N96} shows that (1.1) implies neither (1.2) nor (1.3) (as stated in \cite{NTV}, \S1 and \S10).
+\item \emph{One-weight case.} If $v=w^{-1}$, then (1.1) is the Muckenhoupt $A_2$ condition and implies (1.2) and (1.3) (nontrivially; see \cite{FKP} or \cite{Bu}, as cited in \cite{NTV}, \S1).
+\item \emph{Later literature.} No later work on the independence question was found (all 273 citing works of \cite{NTV} recorded by OpenAlex were scanned in the openness check). The remaining non-implications are open.
+\item \emph{Most recent confirmation of openness:} \cite{NTV} itself (1999): ``This is most probably so, but the proof should be quite involved.''
+\item \emph{Unverified heuristic from the project's openness check} (not literature, not checked in detail): $v=w=\log(e+|x|)$ may satisfy (1.2), (1.3), (T0-1) and (T0-2), while $\langle v\rangle_J\langle w\rangle_J\approx\log^2|J|\to\infty$; this would show that (1.1) is not implied by the other four.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209.
+\bibitem{N96} F.~Nazarov, \emph{A counterexample to a problem of Sarason on boundedness of the product of two Toeplitz operators}, preprint, 1996.
+\bibitem{FKP} R.~A. Fefferman, C.~E. Kenig and J.~Pipher, \emph{The theory of weights and the Dirichlet problem for elliptic equations}, Ann.\ of Math.\ (2) \textbf{134} (1991), 65--124.
+\bibitem{Bu} S.~Buckley, \emph{Summation conditions on weights}, Michigan Math.\ J. \textbf{40} (1993), 153--170.
+\end{thebibliography}
+\end{document}

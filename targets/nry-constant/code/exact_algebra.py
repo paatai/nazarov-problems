@@ -78,6 +78,10 @@ def main():
     print("real roots of p6 in (0,1):", sp.Poly(p6, t).count_roots(0, 1), " total real:", sp.Poly(p6, t).count_roots())
     print("isolating interval of t*:", sp.Poly(p6, t).intervals(eps=sp.Rational(1, 10**30)))
     print("isolating interval of kappa:", [iv for iv in sp.Poly(pk, k).intervals(eps=sp.Rational(1, 10**30)) if iv[0][0] > 0])
+    print("all real roots of pk (isolating intervals):", sp.Poly(pk, k).intervals())
+    from sympy.polys.numberfields.galoisgroups import galois_group
+    print("Galois group of pk:", galois_group(sp.Poly(pk, k), by_name=True)[0],
+          "; of p6:", galois_group(sp.Poly(p6, t), by_name=True)[0])
 
     # other natural quantities at the optimum
     tt = [rt for rt in sp.Poly(p6, t).nroots(n=40) if rt.is_real and 0 < rt < 1][0]

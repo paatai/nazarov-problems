@@ -2,7 +2,7 @@
 (exploration only; NOT a proof)"""
 import sys
 import numpy as np
-from fastms import Field, gef, crit_points, zeros_of, trace_all
+from fastms import Field, gef, crit_points, zeros_of, trace_all2 as trace_all
 
 
 def crit_inner(F, B):
@@ -15,8 +15,8 @@ def classify(F, crit, Lp, zer, s, w, box):
     asc = np.exp(-0.5j * al)
     desc = 1j * asc
     st = np.array([s + 1e-7 * desc, s - 1e-7 * desc, s + 1e-7 * asc, s - 1e-7 * asc])
-    endd, _ = trace_all(F, st[:2], -1, zer, crit, ds=0.002, nmax=20000, rz=0.01, rc=0.002, box=box)
-    enda, _ = trace_all(F, st[2:], +1, zer, crit, ds=0.002, nmax=20000, rz=0.01, rc=0.002, box=box)
+    endd, _ = trace_all(F, st[:2], -1, zer, crit, ds=0.004, nmax=20000, rz=0.01, rc=0.003, box=box)
+    enda, _ = trace_all(F, st[2:], +1, zer, crit, ds=0.004, nmax=20000, rz=0.01, rc=0.003, box=box)
     return endd, enda
 
 
@@ -27,8 +27,9 @@ def max_degree(F, crit, Lp, zer, jmax, box):
     al = np.angle(W)
     asc = np.exp(-0.5j * al)
     st = np.concatenate([S + 1e-7 * asc, S - 1e-7 * asc])
-    enda, _ = trace_all(F, st, +1, zer, crit, ds=0.004, nmax=8000, rz=0.01, rc=0.003, box=box)
-    return sum(1 for e in enda if e[0] == "c" and e[1] == jmax)
+    enda, _ = trace_all(F, st, +1, zer, crit, ds=0.006, nmax=20000, rz=0.01, rc=0.004, box=box)
+    hit = [i % len(S) for i, e in enumerate(enda) if e[0] == "c" and e[1] == jmax]
+    return len(hit), [np.round(S[i], 3) for i in hit]
 
 
 if __name__ == "__main__":
@@ -51,9 +52,9 @@ if __name__ == "__main__":
                     if abs(z[i] - z[j]) < 0.1:
                         zer = zeros_of(F, B + 1.5)
                         endd, enda = classify(F, z, Lp, zer, z[i], Lp[i], B + 1.5)
-                        deg = max_degree(F, z, Lp, zer, j, B + 1.5)
+                        deg, who = max_degree(F, z, Lp, zer, j, B + 1.5)
                         loop = endd[0][0] == "z" and endd[1][0] == "z" and endd[0][1] == endd[1][1]
-                        print("seed %d t=%.5f s=%s m=%s |s-m|=%.4f |w_s|=%.4f |w_m|=%.4f desc=%s asc=%s degmax=%d %s" %
+                        print("seed %d t=%.5f s=%s m=%s |s-m|=%.4f |w_s|=%.4f |w_m|=%.4f desc=%s asc=%s degmax=%d %s %s" %
                               (seed, t, np.round(z[i], 4), np.round(z[j], 4), abs(z[i] - z[j]), abs(Lp[i]), abs(Lp[j]),
-                               endd, enda, deg, "LOOP" if loop else ""), flush=True)
+                               endd, enda, deg, who, "LOOP" if loop else ""), flush=True)
         prev = z

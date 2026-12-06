@@ -1,0 +1,110 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N064. Tail of the length of the gradient curve to the sink}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
+Section~12.2 ``Length of the gradient curve and the travel time'', Question~12.2 (p.~51 of the arXiv v3 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Given $z$, consider the gradient curve $\Gamma_z$ that passes through the point $z$. Let $\ell_z$ be the length of the part of
+the curve $\Gamma_z$ that starts at $z$ and terminates at $a_z$.
+
+\smallskip\noindent\textbf{Question 12.2} \emph{Find the order of decay of the tails $\mathbb{P}\{\ell_z>R\}$ as
+$R\to\infty$.}
+
+\smallskip
+An interesting characteristic of the ``random landscape'' of the potential $U$ is the time $\tau_z$ needed for the point $z$ to
+roll down to the sink $a_z$ along the gradient curve $\Gamma_z$. By analogy with some models from astrophysics, Michael Douglas
+asked us about the \emph{order of decay of the tails $\mathbb{P}\{\tau_z>t\}$ as $t\to\infty$}. Since
+$\operatorname{div}(\nabla U)=-2$ everywhere on $\C\setminus\mathcal{Z}_f$, one can show using Liouville's theorem that this
+probability \emph{equals} $e^{-2t}$ (cf.\ Section~8). The length $l$ measured along the gradient curve and the travel time
+$\tau$ are connected by relation $\displaystyle\frac{dl}{d\tau}=|\nabla U|$. Since we know the distribution of the gradient
+field (recall that $\displaystyle\nabla U=\overline{\frac{f'(z)}{f(z)}}-z$), it looks tempting to use this information to
+simplify the proofs of our main results and to achieve a better understanding of the properties of the random partition.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin--Volberg~\cite[Section~12.2]{NSV07}.
+
+\subsection*{Precise restatement}
+Let $f(z)=\sum_{n\ge0}\zeta_nz^n/\sqrt{n!}$ be the Gaussian entire function (GEF; $\zeta_n$ i.i.d.\ standard complex Gaussian),
+$\mathcal{Z}_f$ its zero set, and $U(z)=\log|f(z)|-\frac12|z|^2$. For $z\in\C$ let $\Gamma_z$ be the trajectory of
+$\frac{dZ}{d\tau}=-\nabla U(Z)$, $Z(0)=z$. Almost surely, for almost every $z$ the trajectory ends at a zero $a_z\in\mathcal{Z}_f$
+(the sink; $z$ lies in the basin $B(a_z)$, which has area $\pi$) \cite[Theorem~1.2]{NSV07}. Let $\ell_z\in(0,\infty)$ be the
+arclength of $\Gamma_z$ from $z$ to $a_z$ and $\tau_z$ the travel time. The law of $\ell_z$ does not depend on $z$, because
+the law of $U$ is translation invariant ($|f(z)|e^{-|z|^2/2}$ is a stationary random function).
+
+\begin{problem*}
+Determine the order of decay of $\P\{\ell_z>R\}$ as $R\to\infty$; e.g.\ find a function $\phi$ with
+$ce^{-C\phi(R)}\le\P\{\ell_z>R\}\le Ce^{-c\phi(R)}$ for $R\ge1$ \textup{(}as in \cite[Theorems~1.3 and~1.5]{NSV07} for the
+basin diameter and for the distance to the sink\textup{)}.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+Theorem numbers for~\cite{NSV07} refer to the arXiv v3 version.
+\begin{itemize}
+\item \emph{Lower bound.} Since $\ell_z\ge|z-a_z|$, the distance-to-the-sink theorem \cite[Theorem~1.5]{NSV07},
+  $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$, gives $\P\{\ell_z>R\}\ge ce^{-CR^{8/5}}$.
+\item \emph{Related tails} \cite{NSV07}. Basin diameter: $ce^{-CR(\log R)^{3/2}}\le\P\{\operatorname{diam}B_z>R\}\le
+  Ce^{-cR(\log R)^{3/2}}$ (Theorem~1.3). Long gradient curve: the probability that some gradient curve joins the boundaries of
+  the squares centred at $0$ with half-sides $R$ and $2R$ is at most $Ce^{-cR(\log R)^{3/2}}$ (Theorem~1.4). These results
+  control displacements, not arclength: a gradient curve could wind inside a bounded region, so no upper bound for
+  $\P\{\ell_z>R\}$ follows from them.
+\item \emph{Travel time} \cite[Section~12.2]{NSV07}: $\P\{\tau_z>t\}=e^{-2t}$ exactly, and $d\ell/d\tau=|\nabla U|$ with
+  $\nabla U=\overline{f'/f}-z$ (quoted above).
+\item \emph{Heuristic upper bound} (sketch recorded in the project's openness check; unverified, not a published result).
+  Along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz the length $\ell$ until the curve enters a small disc
+  $D(a_z,\delta)$ satisfies $\ell^2\le\tau_z\bigl(U(z)-\min_{\partial D(a_z,\delta)}U\bigr)$. Combined with the exact law of
+  $\tau_z$, Palm tails of $\log(|f'(a)|e^{-|a|^2/2})$ at zeros $a$, and a union bound over the zeros within distance $R$ of $z$,
+  this suggests $\P\{\ell_z>R\}\le Ce^{-cR}$. If this were made rigorous, $\log(1/\P\{\ell_z>R\})$ would lie between $cR$ and
+  $CR^{8/5}$ for large $R$.
+\item \emph{Openness.} No later paper studies $\ell_z$ for the GEF. The 71 works citing~\cite{NSV07} in OpenAlex were screened
+  (2026-12-06). Gravitational allocation to Poisson points~\cite{CPPR10} and to uniform points on the sphere~\cite{HPZ21}
+  study allocation distances and basin diameters, not lengths of gradient curves.
+\item \emph{Most recent confirmation of openness:} only the source, \cite[Question~12.2]{NSV07} (2007); the ICM survey of
+  Nazarov--Sodin (2010) does not restate it, and no later mention was found.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{CPPR10} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Gravitational allocation to Poisson points}, Ann.\ of
+Math.\ (2) \textbf{172} (2010), 617--671; arXiv:math/0611886.
+\bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
+Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\end{thebibliography}
+\end{document}

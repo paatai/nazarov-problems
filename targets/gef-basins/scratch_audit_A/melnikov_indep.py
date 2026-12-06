@@ -198,7 +198,7 @@ def find_real_connection(seed, N=30, lam_min=2.4):
                 continue
             ga, gb = F.gprime(complex(a)).real, F.gprime(complex(b)).real
             # s1 = a: unstable along R needs g' < -1 ; s2 = b: stable along R needs g' > 1
-            if ga < -1 and gb > 1 and 1 - ga > lam_min and 1 - gb < -0.3:
+            if ga < -1 and gb > 1 and lam_min < 1 - ga < 6.0 and -4.0 < 1 - gb < -0.3:
                 out.append((a, b, 1 - ga, 1 - gb))
     return c, out
 

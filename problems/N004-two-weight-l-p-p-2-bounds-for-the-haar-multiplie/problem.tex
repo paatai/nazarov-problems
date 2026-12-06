@@ -1,0 +1,81 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N004. Two-weight $L^p$ ($p\neq2$) bounds for the Haar multiplier family: is the copied list of conditions equivalent?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
+\textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209. Location: \S10 ``Concluding remarks'', item~1), p.~35 of the arXiv PDF.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+1) Seems like the case $p=2$ is a true miracle, because in this case we were able to give a finite list of simple conditions which are necessary and sufficient for two weight boundedness of our family $T_{\pm}$ of Calder\'on-Zygmund operators. As for $p \neq 2$ case, there are strong indications that the similar list of conditions (which can be actually copied from the ``$p=2$'' case) will not be equivalent to two weights estimate.
+\end{quote}
+\hfill --- \cite{NTV}, \S10, item 1), p.~35. The item continues: ``Let us notice that there exists an approach through Cotlar-Sadosky theory to two weight estimate for the Hilbert transform even for $p \neq 2$ (see [CS2])'' \cite{CS2}.
+
+\subsection*{Precise restatement}
+Let $\mathcal D$ be the dyadic intervals of $\R$, $h_I$ the $L^2$-normalized Haar functions, $I_\pm$ the halves of $I$, $\langle f\rangle_I=|I|^{-1}\int_If$, and for $\sigma=\{\sigma_I\}\in\{-1,1\}^{\mathcal D}$ let $T_\sigma f=\sum_{I\in\mathcal D}\sigma_I(f,h_I)h_I$. Let $v,w$ be weights. For $p=2$, \cite{NTV} characterizes the uniform estimate $\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty$ in two ways:
+\begin{itemize}
+\item[(a)] (Theorem 0.1, Sawyer-type testing) for all $J\in\mathcal D$,
+\[
+\sup_\sigma\frac1{|J|}\int_J|T_\sigma(\chi_Jw)|^2v\,dx\le C\langle w\rangle_J,\qquad \sup_\sigma\frac1{|J|}\int_J|T_\sigma(\chi_Jv)|^2w\,dx\le C\langle v\rangle_J ;
+\]
+\item[(b)] (Theorems 0.2 and 0.3) a finite list of real-variable conditions: the joint $A_2$ condition $\langle v\rangle_J\langle w\rangle_J\le C$, two Carleson-type conditions on $|\langle w\rangle_{I_-}-\langle w\rangle_{I_+}|^2\langle v\rangle_I|I|$ and $|\langle v\rangle_{I_-}-\langle v\rangle_{I_+}|^2\langle w\rangle_I|I|$, and two testing conditions for an explicit positive dyadic operator $T_0$ (see N005 for the full list).
+\end{itemize}
+\begin{question*}
+Fix $1<p<\infty$, $p\neq2$, and consider the uniform two-weight estimate
+\[
+\sup_\sigma\|T_\sigma(f\,w)\|_{L^p(v)}\le C\|f\|_{L^p(w)}
+\]
+(for $p=2$ this is the estimate above). Is it characterized by the literal $L^p$ copies of the $p=2$ conditions, i.e.\ by the testing conditions $\sup_\sigma\int_J|T_\sigma(\chi_Jw)|^pv\le C\,w(J)$ and $\sup_\sigma\int_J|T_\sigma(\chi_Jv)|^{p'}w\le C\,v(J)$, $J\in\mathcal D$, or by the $L^p$ analogue of the list (b)? The authors expect a negative answer.
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{$p=2$:} completely solved in \cite{NTV} (Theorems 0.1--0.3).
+\item \emph{The authors' own later statement.} The published version \cite{NTV}, p.~911, says: ``since the main result of our paper - Sawyer type theorem for Haar multipliers - fails in any $L^p$ with $p\neq 2$, we decided not to include the corresponding pieces.'' No proof is given there.
+\item \emph{Nazarov's unpublished counterexample.} Vuorinen \cite{Vu16}, \S4, reports that Nazarov's manuscript ``fixes an exponent $1<p<\infty$, $p\neq2$, and provides an example of a certain operator related to Haar multipliers for which the Sawyer type testing conditions with the exponent $p$ do not imply the corresponding quantitative two weight estimate''. Consequently no constant bounds all well-localized operators satisfying the $L^p$ testing conditions. Vuorinen \cite{Vu17} characterizes the two-weight $L^p\to L^q$ bounds of dyadic shifts (including Haar multipliers) by \emph{quadratic} ($\ell^2$-valued, i.e.\ $\mathcal R$-bound type) testing conditions and recalls Nazarov's example; see also Hyt\"onen--Vuorinen \cite{HV} for the related $L^p(\ell^2)$ setting.
+\item \emph{Published counterexample for the Hilbert transform.} Alexis, Sawyer and Uriarte-Tuero \cite{AST} prove that the two-weight $T1$ (testing) theorem fails for the Hilbert transform when $p\neq2$. Their Remark~2 states that for general Haar multipliers the two-weight $T1$ theorem fails for all $p\neq2$, and that ``a Bellman proof can be found in an unpublished note of F. Nazarov''.
+\item \emph{Why PARTIALLY SOLVED; what remains.} The expected negative answer is supported by the authors' 1999 statement, by Nazarov's unpublished example (a single operator related to Haar multipliers, as reported in \cite{Vu16}), and by the published Hilbert-transform counterexample \cite{AST}. What remains is a published proof for the uniform family $\{T_\sigma\}$ itself, with the full copied list of conditions: neither for the testing conditions (a) nor for the list (b), copied to $L^p$, does a published counterexample for $\sup_\sigma\|T_\sigma\|$ exist, and the precise form of Nazarov's note is not in print. Whether some other finite list of simple conditions characterizes the $L^p$ estimate is also open; the quadratic testing of \cite{Vu17} is the known substitute.
+\item \emph{Most recent confirmation:} the 2025 published record \cite{AST} still refers to the unpublished note for Haar multipliers.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman functions and two weight inequalities for Haar multipliers}, J. Amer.\ Math.\ Soc.\ \textbf{12} (1999), no.~4, 909--928; DOI 10.1090/S0894-0347-99-00310-0; arXiv:math/9711209.
+\bibitem{CS2} M.~Cotlar and C.~Sadosky, \emph{On some $L^p$ version of the Helson--Szeg\H{o} theorem}, in: Conference on Harmonic Analysis in honor of Antoni Zygmund (Chicago, 1981), Vol.~1, Wadsworth Math.\ Ser., Wadsworth, Belmont, CA, 1983, 306--317.
+\bibitem{Vu16} E.~Vuorinen, \emph{$L^p(\mu)\to L^q(\nu)$ characterization for well localized operators}, J. Fourier Anal.\ Appl.\ \textbf{22} (2016), 1059--1075; DOI 10.1007/s00041-015-9453-7; arXiv:1412.2127.
+\bibitem{Vu17} E.~Vuorinen, \emph{Two-weight $L^p$-inequalities for dyadic shifts and the dyadic square function}, Studia Math.\ \textbf{237} (2017), 25--56; DOI 10.4064/sm8288-9-2016; arXiv:1504.05759.
+\bibitem{HV} T.~Hyt\"onen and E.~Vuorinen, \emph{A two-weight inequality between $L^p(\ell^2)$ and $L^p$}, Mathematika \textbf{64} (2018), 284--302; DOI 10.1112/S0025579317000511.
+\bibitem{AST} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
+\end{thebibliography}
+\end{document}

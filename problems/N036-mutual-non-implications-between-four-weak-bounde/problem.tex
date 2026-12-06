@@ -1,0 +1,77 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N036. Mutual (non-)implications between four weak-boundedness conditions}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} F.~Nazarov, S.~Treil, A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239, DOI~10.1007/BF02392690 (no arXiv version), \S0.3.3 ``A priori boundedness'', last paragraphs (pp.~166--167 of the journal) \cite{NTV03}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+There are several possible definitions of weak boundedness for the regularized operators $T_\varepsilon$ (or $T_{r,\varepsilon}$). The simplest is to call the operator $T$ weakly bounded if there exist $A\ge 1$, $C<\infty$ such that
+\[ |\langle T\chi_Q,\chi_Q\rangle|\le C\mu(AQ) \]
+for any cube $Q$. Another possibility is to consider the cube $Q':=aQ$ (for some fixed $a>1$) and require that
+\[ |\langle T\chi_{Q'},\chi_Q\rangle|\le C\mu(AQ),\qquad |\langle T\chi_{Q},\chi_{Q'}\rangle|\le C\mu(AQ'). \]
+One can also replace cubes by balls, to obtain two more definitions.
+
+None of the four definitions above follows from any other (at least formally, we have not constructed any counterexamples), but any one of the definitions works if we assume a priori boundedness on compactly supported functions.
+\end{quote}
+\noindent\hfill --- \cite[\S0.3.3, pp.~166--167]{NTV03}
+
+\subsection*{Precise restatement}
+Let $\mu$ be a Borel measure on $\R^N$ with $\mu(B(x,r))\le r^d$ for all balls ($d>0$ need not be an integer). Let $K(s,t)$ be a Calder\'on--Zygmund kernel of dimension $d$ as in \cite{NTV03}: $|K(s,t)|\le C|s-t|^{-d}$, and for some $\alpha>0$,
+\[|K(s,t)-K(s_0,t)|,\ |K(t,s)-K(t,s_0)|\le C\,\frac{|s-s_0|^{\alpha}}{|t-s_0|^{d+\alpha}}\qquad\text{whenever } |t-s_0|\ge 2|s-s_0|.\]
+The regularized operators are the truncations $T_\varepsilon f(x)=\int_{|x-y|>\varepsilon}K(x,y)f(y)\,d\mu(y)$ (or the two-sided truncations $T_{r,\varepsilon}$, integrating over $\varepsilon<|x-y|<r$); every condition below is required for $T=T_\varepsilon$ (resp.\ $T_{r,\varepsilon}$) with constants independent of the truncation parameters. Fix $a>1$ and consider:
+\begin{itemize}
+\item[(W1)] there are $A\ge1$, $C<\infty$ with $|\langle T\chi_Q,\chi_Q\rangle|\le C\mu(AQ)$ for every cube $Q$;
+\item[(W2)] there are $A\ge1$, $C<\infty$ with $|\langle T\chi_{aQ},\chi_Q\rangle|\le C\mu(AQ)$ and $|\langle T\chi_{Q},\chi_{aQ}\rangle|\le C\mu(A\,aQ)$ for every cube $Q$;
+\item[(W3), (W4)] the same as (W1), (W2), with balls $B$ in place of cubes $Q$.
+\end{itemize}
+\begin{problem*}
+Determine which of the implications between (W1), (W2), (W3), (W4) hold for all measures $\mu$ and kernels $K$ as above, and construct counterexamples to the implications that fail.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Source.} In \cite{NTV03}, the $T1$- and $Tb$-theorems for general (not necessarily antisymmetric) kernels (Theorems~0.3 and 0.4) assume weak boundedness together with $BMO$ conditions on $T1,T^*1$ (resp.\ $Tb_1$, $T^*b_2$). The authors state already in \S0.1 that ``There are alternative definitions (not equivalent) that would also work'' (p.~155). Each of the four definitions suffices under the a priori assumption of boundedness on compactly supported functions (\S\S9--10), and \S10.4 (``Remarks about other weak boundedness conditions'', p.~225) shows that the results remain true with the condition $|\langle Tb_1\chi_{\Lambda Q},b_2\chi_Q\rangle|\le C\mu(AQ)$.
+\item \emph{Later literature.} The later nonhomogeneous $T1$/$Tb$ theory (e.g.\ Tolsa's monograph \cite{Tolsa14}) works with one fixed formulation of the weak boundedness property; no later work comparing the four conditions, or constructing the missing counterexamples, was found.
+\item \emph{Openness check (2026-12-06).} The OpenAlex list of 368 works citing \cite{NTV03} (titles keyword-filtered) and the first 100 full-text hits for ``weak boundedness property'' (189 hits) contain nothing on this question.
+\item \emph{Most recent confirmation of openness:} only the source itself (2003); the question is a technical side remark of \cite{NTV03} of limited interest, and the openness assessment has low confidence.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NTV03} F.~Nazarov, S.~Treil, A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math.\ \textbf{190} (2003), no.~2, 151--239. DOI~10.1007/BF02392690.
+\bibitem{Tolsa14} X.~Tolsa, \emph{Analytic capacity, the Cauchy transform, and non-homogeneous Calder\'on--Zygmund theory}, Progress in Mathematics \textbf{307}, Birkh\"auser/Springer, Cham, 2014.
+\end{thebibliography}
+\end{document}

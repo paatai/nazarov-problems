@@ -1,0 +1,120 @@
+% Nazarov problem collection, problem N088 (catalog ids P040-Q2, P067-Q16).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N088. Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny--Schmit)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Sources:} (1) F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\
+J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409, DOI~10.1353/ajm.0.0070; \S1, Remark~1.3 (p.~2 of
+the arXiv v1 PDF) [P040-Q2].
+(2) F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.3
+``Bogomolny--Schmit percolation-like model'' (p.~24) and \S5.4 (p.~25) [P067-Q16].\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statements}
+\begin{quote}
+\textbf{Remark 1.3.} The model proposed by Bogomolny and Schmit also predicts that the variance of the random variable
+$N(f)$ grows with $n$ as $bn^2$ with some constant $b>0$. \hfill \cite[\S1, p.~2]{NS09}
+\end{quote}
+\begin{quote}
+Then using some heuristics coming from statistical mechanics, Bogomolny and Schmit predicted that for $n\to\infty$,
+\[
+\mathcal E N(f_n) = ( a+o(1) ) n^2,
+\]
+and
+\[
+{\rm variance\ of\ } N(f_n) = ( b+ o(1) )n^2,
+\]
+with explicitly computed positive numerical constants $a$ and $b$. They also argued that the fluctuations of the random
+variable $ N(f_n) $ are asymptotically Gaussian when $n\to\infty$, and concluded their work with a remarkable prediction
+of the power distribution law for the areas of nodal domains, based on the percolation theory. \hfill \cite[\S5.3,
+p.~24]{NS10}
+
+[\ldots] The question about the variance of $N(f_n)$ remains open. \hfill \cite[\S5.4, p.~25]{NS10}
+\end{quote}
+\noindent Here $\mathcal E$ denotes expectation; the prediction is that of Bogomolny--Schmit \cite{BS02}.
+
+\subsection*{Precise restatement}
+Let $f_n$ be the Gaussian random spherical harmonic of degree $n$ on $\mathbb S^2$ (centred Gaussian, covariance
+$\E f_n(x)f_n(y)=P_n(\cos\Theta(x,y))$, $\Theta$ the angular distance) and $N(f_n)$ the number of connected components of
+its zero set. It is known that $\E N(f_n)=(a+o(1))n^2$ with $a>0$, with exponential concentration \cite{NS09}.
+\begin{conjecture*}[Bogomolny--Schmit]
+(a) $\operatorname{Var}N(f_n)=(b+o(1))n^2$ for some constant $b>0$; a weaker form is $\operatorname{Var}N(f_n)\asymp
+n^2$. (b) $\bigl(N(f_n)-\E N(f_n)\bigr)/\sqrt{\operatorname{Var}N(f_n)}$ converges in distribution to the standard
+normal law as $n\to\infty$.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Spherical harmonics}: only $n^\sigma\lesssim\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$. The lower bound,
+with a small unquantified $\sigma>0$, is Nazarov--Sodin 2020 \cite{NS20} (problem N096); the upper bound follows from the
+$\varepsilon^{15}$ exponential concentration of \cite{NS09} (problem N087). No central limit theorem is known.
+\item \emph{Random plane wave} (planar monochromatic analogue, components in a box of size $R$): $\operatorname{Var}\le
+cR^{7/2}$ at all levels (Beliaev--McAuley--Muirhead \cite{BMM25}): ``for the nodal set of the RPW the attained bound
+$cR^{7/2}$ improves the previously best-known bound $cR^{4-1/8}$ \cite{Pri26} (and moreover is valid at all levels)''.
+At nonzero levels $\operatorname{Var}\ge cR^3$ under a derivative condition \cite{BMM22}. The nodal level is expected to
+be anomalous: the Bogomolny--Schmit prediction is a variance of volume order ($R^2$) there.
+\item \emph{Short-range fields} (a different universality class): $\operatorname{Var}\sim\sigma^2R^d$ with $\sigma>0$
+and a CLT at all levels, the nodal level included (Beliaev--McAuley--Muirhead \cite{BMM24}; McAuley \cite{McA26}).
+These results need fast decay of correlations and do not cover the monochromatic or spherical case, whose covariance
+decays like $|x|^{-1/2}$ and changes sign.
+\item \emph{Most recent confirmation of openness}: McAuley, arXiv:2601.04002 (Jan.~2026) \cite{McA26}: ``For fields with
+slower covariance decay (i.e., long-range dependence), precise asymptotics have not been established, but lower and upper
+bounds are known''. Beliaev--McAuley--Muirhead (2025) \cite{BMM25}: ``one might expect that for the monochromatic random
+wave the variance has super-volume scaling $\asymp R^{d+1}$ for most levels, with the possibility of anomalous levels with
+lower-order variance. Again it is unclear whether a CLT holds in this case.'' Searches of Dec.~6, 2026 (citing works of
+\cite{NS09}, \cite{NS10}, \cite{NS20}; zbMATH; OpenAlex full text) found no proof of (a) or (b).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
+Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+\bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
+1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
+\bibitem{BS02} E.~Bogomolny, C.~Schmit, \emph{Percolation model for nodal domains of chaotic wave functions}, Phys.\ Rev.\
+Lett.\ \textbf{88} (2002), 114102.
+\bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}
+(2020), 123302; arXiv:2006.07730.
+\bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set
+components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1,
+713--745; arXiv:2303.07823.
+\bibitem{BMM22} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian
+fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), 105--144; arXiv:1908.10708.
+\bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set
+components of Gaussian fields}, Ann.\ Probab.\ (2024), DOI 10.1214/23-AOP1672; arXiv:2205.09085.
+\bibitem{Pri26} L.~Priya, \emph{Concentration for nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\
+Henri Poincar\'e Probab.\ Stat.\ (2026), DOI 10.1214/25-aihp1574; arXiv:2012.10302.
+\bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
+quasi-association}, arXiv:2601.04002 (2026).
+\end{thebibliography}
+\end{document}

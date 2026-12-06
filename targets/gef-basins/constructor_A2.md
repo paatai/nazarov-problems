@@ -100,9 +100,9 @@ local maximum $m$ (i.e. $\varphi_t(x)\to m$ as $t\to-\infty$ for $x\in c$).
   with $\partial Q(0,2R)$ is at most $Ce^{-cR(\log R)^{3/2}}$ ($Q(0,R)$ = square of side $2R$ centred at 0).
 * **(NSV-7.2)** A.s. every critical point of $U$ is nondegenerate, and ${\rm Crit}\,U$ is discrete. (I re-checked the
   proof: on ${\rm Crit}$, $\det{\rm Hess}\,U=1-|\bar w h''/(h'+\xi_1)-\bar w^2|^2$ does not involve $\xi_0$; for fixed
-  $w$, $|w|\ne1$, the bad $\xi_1$ lie on a circle or line; the map $w\mapsto\xi_0=g'(w)/\bar w-g(w)$ is $C^1$ on
-  $\mathbb C\setminus\{0\}$ and hence maps null sets to null sets. The argument is correct.) Also, a.s. all zeros of $f$
-  are simple (standard), so $\Phi=f'\ne0$ on $\mathcal Z_f$.
+  $w$, $|w|\ne1$, the bad $\xi_1$ lie on a circle or line; with $G:=\xi_1z+h$, the map $w\mapsto\xi_0=G'(w)/\bar w-G(w)$
+  is $C^1$ on $\mathbb C\setminus\{0\}$ and hence maps null sets to null sets. The argument is correct.) Also, a.s. all
+  zeros of $f$ are simple (standard), so $\Phi=f'\ne0$ on $\mathcal Z_f$.
 
 ### 1.3 Standard theorems used (with hypotheses)
 
@@ -226,8 +226,11 @@ Hence $\int e^{-2t}|\dot\gamma(t)|\,dt<\infty$, and $\mu_\gamma$ is a finite mea
 So $\bar\gamma$ is a continuous injection of a compact space into a Hausdorff space, hence a homeomorphism onto its image.
 $U\ge U(s_2)>-\infty$ on $K_\gamma$, so $f\ne0$ there.
 (b) By (S2) at $s_1$, for $t\le-T_0$ we have $\gamma(t)=w^u(u(t))$ with $\dot u=a(u)$, $a(0)=0$,
-$a'(0)=\lambda_u=1+\rho_1>2$ by (1.1). Fix $\kappa\in(2,\lambda_u)$ and $u_*>0$ with $a(u)/u\ge\kappa$ for $0<|u|\le u_*$.
-Then $\frac{d}{dt}|u|\ge\kappa|u|$ while $|u|\le u_*$, so $|u(t)|\le u_*e^{\kappa(t-t_*)}$ for $t\le t_*$. Also
+$a'(0)=\lambda_u=1+\rho_1>2$ by (1.1); here $a(u)=\langle F(w^u(u)),\partial_uw^u\rangle/|\partial_uw^u|^2$, and
+$a'(0)=\lambda_u$ because $\partial_uw^u(0)$ is a $\lambda_u$-eigenvector. Fix $\kappa\in(2,\lambda_u)$ and $u_*>0$ with
+$a(u)/u\ge\kappa$ for $0<|u|\le u_*$. Since $u(t)\to0$ as $t\to-\infty$, there is $t_*\le-T_0$ with $|u(t)|\le u_*$ for
+$t\le t_*$. There $\frac{d}{dt}|u|\ge\kappa|u|$, so Grönwall backwards gives $|u(t)|\le u_*e^{\kappa(t-t_*)}$ for
+$t\le t_*$. Also
 $|\dot\gamma|=|F(w^u(u))|\le C|u|$, because $F(s_1)=0$ and $F\circ w^u$ is Lipschitz. Finally $\dot\gamma=F(\gamma)$ is
 bounded on the compact set $K_\gamma\subset\mathbb C\setminus\mathcal Z_f$. $\square$
 
@@ -372,4 +375,381 @@ union over $N$ costs nothing in the Fubini step. (In the numerical toy, $P=i$ al
 the proof below shows that the bad $c$-set lies in countably many $C^1$ curves of the $c$-plane, which is the picture
 suggested in the task. Those curves are in fact real-analytic, by the analytic version of (S2), but this is not needed.
 
-<!-- CONTINUE -->
+### 3.3 Deterministic nullity in coefficient space
+
+**Proposition 3.6 [proved].** For an entire $h$ and $N\ge0$, let $Z_N(h)$ be the set of $\eta\in E_N$ such that
+$f_\eta\not\equiv0$ and $U_\eta$ has a saddle–saddle connection $\gamma$ between nondegenerate saddles with
+$\Lambda_\gamma(P)\ne0$ for some polynomial $P$ of degree $\le N$. Then $Z_N(h)$ is contained in a Lebesgue-null Borel
+subset of $E_N$.
+
+*Proof.* *Labels.* Let $\mathcal L$ be the countable set of tuples $\ell=(\beta,D_1,D_2,G_1,G_2)$ such that $\beta\subset E_N$
+is an open ball with centre in $(\mathbb Q[i])^{N+1}$ and rational radius, and $D_1,D_2,G_1,G_2\subset\mathbb C$ are open
+discs with centres in $\mathbb Q[i]$ and rational radii. For $\ell\in\mathcal L$, let $A_\ell$ be the set of $\eta\in\beta$
+such that $U_\eta$ has a saddle–saddle connection whose $\alpha$-limit is a critical point in $D_1$, whose $\omega$-limit
+is a critical point in $D_2$, and whose orbit meets both $G_1$ and $G_2$. $A_\ell$ depends only on $\ell$.
+
+*Claim.* Every $\eta_0\in Z_N(h)$ lies in some $A_\ell$ that is contained in a Lebesgue-null Borel set.
+
+Granting the claim, let $\mathcal L^*\subset\mathcal L$ be the labels with $A_\ell\subset\mathcal N_\ell$, $\mathcal N_\ell$
+Borel and null. Then $Z_N(h)\subset\bigcup_{\ell\in\mathcal L^*}\mathcal N_\ell$, a countable union of null Borel sets.
+
+*Proof of the claim.* Take $\gamma_0$ (from $s_1$ to $s_2$) and $P_0=P_{q_0}$ with $\Lambda_{\gamma_0}(P_0)\ne0$,
+$\deg P_0\le N$. Let $W$, $r$ and $d=\sigma^u-\sigma^s$ be given by Lemma 3.2. By Lemma 3.3,
+$\partial_{q_0}d(\eta_0)=\Lambda_{\gamma_0}(P_0)/|F_0|\ne0$. Shrink $W$ so that Lemma 3.4 holds and $\nabla d\ne0$ on $W$
+($d\in C^1$). Choose rational discs $D_i$ with $s_i\in D_i\subset D(s_i,r)$, rational discs $G_i'$ with
+$g_i\in G_i'\subset G_i$ (from Lemma 3.4), and a rational ball $\beta\ni\eta_0$ with $\bar\beta\subset W$ and
+$s_i(\eta)\in D_i$ for all $\eta\in\beta$. Put $\ell:=(\beta,D_1,D_2,G_1',G_2')$. Then $\eta_0\in A_\ell$, as witnessed by
+$\gamma_0$, which passes through $g_1$ and $g_2$.
+
+Let $\eta\in A_\ell$ and let $O$ be a connection as in the definition of $A_\ell$. Its $\alpha$-limit is a zero of
+$F(\eta,\cdot)$ in $D_1\subset D(s_1,r)$, hence equal to $s_1(\eta)$ by Lemma 3.2(a); similarly its $\omega$-limit is
+$s_2(\eta)$. Since $O$ meets $G_1'\subset G_1$ and $G_2'\subset G_2$, Lemma 3.4 gives $O=b^+(\eta)=c^+(\eta)$, so
+$d(\eta)=0$ by Lemma 3.2. Thus $A_\ell\subset H:=\{\eta\in\beta:d(\eta)=0\}$.
+
+$H$ is relatively closed in $\beta$, hence Borel. Since $\nabla d\ne0$ on $\beta$, the implicit function theorem shows that
+every point of $H$ has a neighbourhood in which $H$ is the graph of a $C^1$ function of $2N+1$ real variables. Such a graph
+is Lebesgue-null by Fubini, and countably many such neighbourhoods cover $H$ (Lindelöf). So $H$ is null. $\square$
+
+### 3.4 Fubini over $(\xi_0,\dots,\xi_N)$
+
+Let $\Omega_e:=\{\xi\in\mathbb C^{\mathbb N}:\sum_k|\xi_k|R^k/\sqrt{k!}<\infty\ \forall R\}$. It is a Borel subset of the
+Polish space $\mathbb C^{\mathbb N}$ and has full measure ($|\xi_k|=O(\sqrt{\log k})$ a.s. by Borel–Cantelli). For
+$\xi\in\Omega_e$, $f_\xi$ is entire. For $N\ge0$ write $\xi=(\eta,\zeta)$ with $\eta=(\xi_0,\dots,\xi_N)\in E_N$, so that
+$f_\xi=p_\eta+h_\zeta$. The coefficients are independent, so the law of $\xi$ is $\gamma_N\otimes\mathbf P_{\rm tail}$,
+where $\gamma_N(d\eta)=\pi^{-N-1}e^{-|\eta|^2}d\eta$ is absolutely continuous with respect to Lebesgue measure on $E_N$.
+
+**Lemma 3.7 (reduction) [proved].** Let $\mathbf B$ be the set of $\xi\in\Omega_e$ for which $U_{f_\xi}$ has a
+saddle–saddle connection. Let ${\rm Deg}$ be the set of $\xi$ for which some critical point is degenerate, and let
+$\mathbf B_N$ be the set of $\xi\in\Omega_e$ with $f_\xi\not\equiv0$ for which $U_{f_\xi}$ has a connection $\gamma$
+between nondegenerate saddles with $\Lambda_\gamma(P)\ne0$ for some $P$ of degree $\le N$. Then
+$\mathbf B\subset{\rm Deg}\cup\bigcup_{N\ge0}\mathbf B_N$, and for every tail $\zeta$ with $h_\zeta$ entire, the section
+$(\mathbf B_N)_\zeta=\{\eta:(\eta,\zeta)\in\mathbf B_N\}$ equals $Z_N(h_\zeta)$.
+
+*Proof.* If $\xi\in\mathbf B\setminus{\rm Deg}$, the connection is between nondegenerate saddles. By Lemma 3.5 some
+polynomial $P$ has $\Lambda_\gamma(P)\ne0$; take $N\ge\deg P$. The statement about sections is the definition of $Z_N$.
+$\square$
+
+**Theorem 3.8 (A1′) [proved mod Lemma 3.9].** Almost surely, $U$ has no saddle–saddle connection.
+
+*Proof.* $\Pr({\rm Deg})=0$ by NSV-7.2. Fix $N$. By Lemma 3.9, $\mathbf B_N$ lies in the completion of
+$\gamma_N\otimes\mathbf P_{\rm tail}$, so by Fubini–Tonelli (S9)
+$\Pr(\mathbf B_N)=\int\gamma_N\big((\mathbf B_N)_\zeta\big)\,d\mathbf P_{\rm tail}(\zeta)$. For $\mathbf P_{\rm tail}$-a.e.
+$\zeta$, $h_\zeta$ is entire and $(\mathbf B_N)_\zeta=Z_N(h_\zeta)$ is contained in a Lebesgue-null set (Lemma 3.7,
+Prop. 3.6). Since $\gamma_N\ll{\rm Leb}$, the integrand is $0$, so $\Pr(\mathbf B_N)=0$. By Lemma 3.7, $\mathbf B$ is
+contained in the null set ${\rm Deg}\cup\bigcup_N\mathbf B_N$. $\square$
+
+The only probabilistic input is that $(\xi_0,\dots,\xi_N)$ has a Lebesgue-absolutely-continuous law independent of
+$(\xi_{N+1},\dots)$. This is the NSV Lemma 7.2 mechanism, extended to finitely many coefficients; no quasi-invariance
+under shifts by kernel functions is used.
+
+**Lemma 3.9 (measurability) [proved; routine, sketched].** $\mathbf B_N$ is an analytic subset of the standard Borel
+space $\Omega_e$, hence universally measurable (S9). (By the same argument, so are $\mathbf B$ and all events and random
+variables of §6.)
+
+*Sketch.* The map $\xi\mapsto f_\xi$, $\Omega_e\to H(\mathbb C)$ (compact-open topology; Polish) is Borel: it is the
+pointwise limit of the continuous maps $\xi\mapsto\sum_{k\le n}\xi_kz^k/\sqrt{k!}$. Let $\mathcal C$ be the set of
+$(g,s_1,s_2,x,q)\in H(\mathbb C)\times\mathbb C^3\times E_N$ such that:
+
+1. $g(s_i)\ne0$, $\Phi_g(s_i)=0$ and $|(g'/g)'(s_i)|>1$;
+2. $g(x)\ne0$ and $F_g(x)\ne0$;
+3. the maximal solution $\varphi^g_t(x)$ exists for all rational $t$ (hence all real $t$), tends to $s_1$ as $t\to-\infty$
+   and to $s_2$ as $t\to+\infty$;
+4. ${\rm Im}\int_{\mathbb R}e^{-2t}(P_q/g)'(\varphi^g_tx)\,F_g(\varphi^g_tx)\,dt\ne0$.
+
+The flow $(g,t,x)\mapsto\varphi^g_t(x)$ is continuous on its open domain, because $F_g$ depends continuously on $g$ in
+$C^1$ on compact subsets of $\{(g,z):g(z)\ne0\}$. Conditions 1–3 are therefore countable Boolean combinations of open and
+closed conditions (e.g. "$\to s_2$" is $\bigcap_j\bigcup_T\bigcap_{t\in\mathbb Q,t\ge T}\{|\varphi^g_tx-s_2|<1/j\}$).
+Under 1–3 the integral in 4 converges absolutely (Lemma 3.1) and is the limit of the integrals over $[-n,n]$, each
+continuous where defined. So $\mathcal C$ is Borel. Since $\Lambda_\gamma(P_q)$ is the integral in 4 for the
+parametrisation with $\gamma(0)=x$, $\mathbf B_N$ is the projection to $\Omega_e$ of the Borel set
+$\{(\xi,s_1,s_2,x,q):(f_\xi,s_1,s_2,x,q)\in\mathcal C\}$. $\square$
+
+**Corollary 3.10 (separatrix endpoints) [proved].** Almost surely, for every saddle $s$ of $U$:
+(i) each of the two descending separatrices of $s$ terminates at a zero of $f$;
+(ii) each of the two ascending separatrices of $s$ emanates from a local maximum of $U$ (it cannot come from infinity, nor
+from another saddle).
+Moreover $S(a)<\infty$ for every zero $a$ and $\deg(m)<\infty$ for every local maximum $m$.
+
+*Proof.* Work on the intersection of the a.s. events of NSV-7.2, Lemma 1.1 and Theorem 3.8, and apply Lemma 1.2 with the
+remark after it. A branch of $W^s(s)$ has $\alpha$-limit a maximum or a saddle, and the latter would be a connection.
+A branch of $W^u(s)$ has $\omega$-limit a zero or a saddle, and the latter is excluded likewise. Finiteness of $S(a)$:
+the saddles counted lie in $\overline{B(a)}$, which is bounded (Lemma 1.1), and ${\rm Crit}$ is discrete. Finiteness of
+$\deg(m)$: the ascending separatrices from $m$ meet a small disc around $m$, so by Lemma 1.1 they lie in a bounded set,
+which contains finitely many saddles. $\square$
+
+So the claim "ascending separatrices end at local maxima" needs exactly two inputs: no escape (Lemma 1.1, from NSV-1.3)
+and no saddle–saddle connections (Theorem 3.8). It is equivalent to Theorem 3.8 once no-escape is known.
+
+---
+
+## 4. Intensities (Kac–Rice) [proved]
+
+**Proposition 4.1.** For every Borel $B\subset\mathbb C$:
+$\mathbb E\#({\rm Sad}\cap B)=\frac{4}{3\pi}|B|$, $\mathbb E\#({\rm Max}\cap B)=\frac1{3\pi}|B|$, and
+$\mathbb E\#(\mathcal Z\cap B)=\frac1\pi|B|$.
+
+*Proof.* $\Phi=f'-\bar zf$ is a $C^\infty$ Gaussian field $\mathbb R^2\to\mathbb R^2$; its real and imaginary parts are
+jointly Gaussian, being real-linear functionals of the $\xi_k$. A.s. ${\rm Crit}\,U=\Phi^{-1}(0)$: if $\Phi(z)=0$ and
+$f(z)=0$, then $f'(z)=0$, which would be a double zero.
+
+*Hypotheses of (S5).* The definition of $T_w$ gives $\Phi_{T_wf}(z)=\Phi_f(w+z)e^{-z\bar w-|w|^2/2}$. So
+$\Phi_f(w)=e^{|w|^2/2}\,\Phi_{T_wf}(0)=e^{|w|^2/2}(T_wf)'(0)$, and $(T_wf)'(0)$ is standard complex Gaussian (NSV-2); the
+law is nondegenerate. Degenerate zeros of $\Phi$ a.s. do not exist: by (1.2), $\det D\Phi=-|f|^2\det{\rm Hess}\,U\ne0$ at
+critical points (NSV-7.2).
+
+*Saddles only.* Take continuous $0\le g_k\uparrow\mathbf 1\{\det>0\}$, e.g. $g_k(M)=\min(1,k(\det M)_+)$, and apply (S5)
+with weight $g_k(D\Phi)$. Let $k\to\infty$ by monotone convergence on both sides (there are no zeros with $\det D\Phi=0$).
+This gives $\mathbb E\#({\rm Sad}\cap B)=\int_B\mathbb E[(\det D\Phi(w))_+\mid\Phi(w)=0]\,p_{\Phi(w)}(0)\,dw$, using (1.2):
+saddle $\iff\det D\Phi>0$. Maxima are handled the same way with $(\det)_-$.
+
+*The integrand is constant.* Let $m(z):=e^{z\bar w+|w|^2/2}$, so $\Phi_f(w+z)=m(z)\Phi_{T_wf}(z)$. Then
+$p_{\Phi_f(w)}(0)=|m(0)|^{-2}p_{\Phi_{T_wf}(0)}(0)$. On $\{\Phi_f(w)=0\}$ we have $D\Phi_f(w)=m(0)\,D\Phi_{T_wf}(0)$ (the
+term $(Dm)\Phi$ vanishes), so $\det D\Phi_f(w)=|m(0)|^2\det D\Phi_{T_wf}(0)$, with the same sign. As $T_wf$ is a GEF, the
+integrand at $w$ equals the integrand at $0$.
+
+*At $0$.* $\Phi(0)=\xi_1$, $\partial\Phi(0)=f''(0)=\sqrt2\,\xi_2$, $\bar\partial\Phi(0)=-f(0)=-\xi_0$. Hence
+$\det D\Phi(0)=|\partial\Phi|^2-|\bar\partial\Phi|^2=2|\xi_2|^2-|\xi_0|^2$ (re-checked symbolically,
+`scratch_A2/kacrice_check.py`). Since $(\xi_0,\xi_2)$ is independent of $\xi_1$, conditioning is trivial, and
+$p_{\xi_1}(0)=1/\pi$. With $E_0,E_2$ i.i.d. Exp(1) and $X=2E_2-E_0$:
+$\mathbb EX_+=\int_0^\infty(2a-1+e^{-2a})e^{-a}da=\frac43$ and $\mathbb EX_-=\int_0^\infty(b-2+2e^{-b/2})e^{-b}db=\frac13$.
+So the intensities are $\frac4{3\pi}$ and $\frac1{3\pi}$.
+
+*Zeros.* Apply the same formula to $f$ (holomorphic, $\det Df=|f'|^2$):
+$\mathbb E[|f'(0)|^2\mid f(0)=0]\,p_{f(0)}(0)=\mathbb E|\xi_1|^2/\pi=1/\pi$, constant in $w$ by the same $T_w$ argument
+(this is the classical Edelman–Kostlan / Sodin–Tsirelson value).
+
+*Checks.* Euler: $\frac1\pi-\frac4{3\pi}+\frac1{3\pi}=0$. Maxima of $U$ are the maxima of $|f|^2e^{-|z|^2}=e^{2U}$, in
+agreement with Abreu (J. Fourier Anal. Appl. 28 (2022), arXiv:2210.06721) and Haimi–Koliander–Romero (2022), as quoted in
+NOTE. $\square$
+
+---
+
+## 5. Mixing of the translation action [proved]
+
+*The dynamical system.* Let $H_*:=H(\mathbb C)\setminus\{0\}$, with $S^1$ acting by multiplication, and $X:=H_*/S^1$.
+The metric $d(g_1,g_2)=\sum_j2^{-j}\min(1,\max_{|z|\le j}|g_1-g_2|)$ is complete and $S^1$-invariant; the quotient metric
+$\bar d([g_1],[g_2])=\min_\theta d(e^{i\theta}g_1,g_2)$ makes $X$ Polish. Put $\tau_w[g]:=[T_wg]$. This is well defined,
+$\tau_{w+w'}=\tau_w\tau_{w'}$ (the phase in NSV-2 disappears), and $(w,[g])\mapsto\tau_w[g]$ is continuous. The law
+$\mathbf P$ of $[f]$ is $\tau$-invariant (NSV-2). Moreover $U_{[g]}=\log|g|-\frac12|z|^2$ depends only on $[g]$, and
+$U_{\tau_w[g]}=U_{[g]}(\cdot+w)$ (NSV-2). All objects of §6 (zeros, critical points, separatrices, basins, $S$, $\deg$)
+are functions of $U$, and translating them by $-w$ corresponds to applying $\tau_w$.
+
+**Proposition 5.1.** For all $G_1,G_2\in L^2(X,\mathbf P)$, $\mathbb E[G_1\cdot G_2\circ\tau_w]\to\mathbb EG_1\,\mathbb EG_2$
+as $|w|\to\infty$. In particular $(\tau_w)$ is ergodic.
+
+*Proof.* *Step 1: invariant monomials.* Let $G_1[g]=\prod_{i\le p}g(z_i)\overline{g(z_i')}$ and
+$G_2[g]=\prod_{k\le m}g(u_k)\overline{g(u_k')}$; both are $S^1$-invariant, hence functions on $X$. Then
+$\mathbb E[G_1\cdot G_2\circ\tau_w]=\mathbb E\big[\prod_if(z_i)\overline{f(z_i')}\prod_kT_wf(u_k)\overline{T_wf(u_k')}\big]$.
+All entries are complex-linear functionals of the $\xi_j$, so all pseudo-covariances vanish, and (S8) expresses the
+expectation as a sum over bijections between unbarred and barred factors of products of covariances.
+
+Covariances within a group do not depend on $w$ ($T_wf$ is a GEF, with covariance $e^{u\bar u'}$). Cross covariances
+satisfy
+$$\big|\mathbb Ef(z)\overline{T_wf(u)}\big|=\big|e^{z(\bar w+\bar u)}e^{-w\bar u-|w|^2/2}\big|
+\le e^{|w|(|z|+|u|)+|z||u|-|w|^2/2}\xrightarrow[|w|\to\infty]{}0,$$
+and they are bounded uniformly in $w$ by $e^{|z||u|+(|z|+|u|)^2/2}$ (the same for $\mathbb ET_wf(u)\overline{f(z)}$).
+The bijections that preserve the two groups contribute $\mathbb EG_1\cdot\mathbb EG_2$ (by (S8) for $G_1$ and $G_2$
+separately, and $T_wf\overset{d}{=}f$). Every other bijection contains a cross factor, which tends to $0$, while the
+remaining factors are bounded. By bilinearity, the convergence holds on the span $\mathcal P$ of such monomials.
+
+*Step 2: $\mathcal P$ is dense in $L^2(X,\mathbf P)$.* The Borel $\sigma$-algebra of $H(\mathbb C)$ is generated by the
+evaluations $g\mapsto g(z)$, $z\in\mathbb Q[i]$: indeed $d(g,g_0)$ is a function of these evaluations (the maxima can be
+taken over $\mathbb Q[i]$), and $H(\mathbb C)$ is separable. These evaluations, together with their real and imaginary
+parts, lie in the Gaussian Hilbert space of $f$. Given $G\in L^2(X,\mathbf P)$, let $\hat G:=G\circ\pi$ ($\pi:H_*\to X$).
+By (S7) there are polynomials $Q_n$ in finitely many $g(z),\overline{g(z)}$ with $Q_n\to\hat G$ in $L^2$ of the GEF law.
+The averaging operator $(\mathcal AQ)(g)=\frac1{2\pi}\int_0^{2\pi}Q(e^{i\theta}g)\,d\theta$ is an $L^2$-contraction
+(Jensen, and rotation invariance of the law). It fixes $\hat G$, and it maps a monomial with $p$ unbarred and $p'$ barred
+factors to $\delta_{pp'}$ times itself. Hence $\mathcal AQ_n\in\mathcal P\circ\pi$ and
+$\|\mathcal AQ_n-\hat G\|\le\|Q_n-\hat G\|\to0$.
+
+*Step 3: extension.* For $G_i^\varepsilon\in\mathcal P$ with $\|G_i-G_i^\varepsilon\|_2<\varepsilon$,
+$|\mathbb E[G_1G_2\circ\tau_w]-\mathbb E[G_1^\varepsilon G_2^\varepsilon\circ\tau_w]|
+\le\|G_1-G_1^\varepsilon\|\,\|G_2\|+\|G_1^\varepsilon\|\,\|G_2-G_2^\varepsilon\|$, using $\|G\circ\tau_w\|=\|G\|$.
+Ergodicity: if $\tau_w^{-1}A=A$ for all $w$, then $\mathbf P(A)=\mathbf P(A\cap\tau_w^{-1}A)\to\mathbf P(A)^2$. $\square$
+
+*Remark.* NSV's almost independence theorem (Thm 3.1) would give the same conclusion; the Wick computation is shorter.
+
+---
+
+## 6. (A2′) $\mathbb E S(a_0)=8/3$ and $\mathbb E^0_{\max}\deg=8$ via spatial ergodic averages
+
+Throughout, $\Omega^*$ denotes the a.s. event on which the following all hold: NSV-1.1; NSV-7.2; all zeros are simple;
+Lemma 1.1; Theorem 3.8; Lemma 6.2 below; and the a.s. conclusions of the ergodic theorem used in Theorem 6.4. On
+$\Omega^*$, Cor. 3.10 applies.
+
+**Definition 6.0 (Palm expectation of a mark).** For a stationary point process of intensity $\lambda\in(0,\infty)$ with
+nonnegative marks $M$, set $\mathbb E^0[M]:=(\lambda|A|)^{-1}\,\mathbb E\sum_{p\in A}M(p)$ for Borel $A$ with
+$0<|A|<\infty$. This is independent of $A$ as soon as the translation-invariant measure $A\mapsto\mathbb E\sum_{p\in A}M(p)$
+is finite on bounded sets; it is then a multiple of Lebesgue measure. We write $\mathbb E^0_{\mathcal Z}S$ for the marks
+$S$ on $\mathcal Z$ ($\lambda=1/\pi$) and $\mathbb E^0_{\max}\deg$ for the marks $\deg$ on ${\rm Max}$
+($\lambda=1/(3\pi)$). This is the Campbell definition only; no further Palm calculus is used.
+
+**Lemma 6.0 (ergodic theorem for stationary random measures) [proved from (S6) and Prop. 5.1].** Let $\nu$ be a locally
+finite random measure on $\mathbb C$, measurable as a function of $x=[g]\in X$, with $\nu_{\tau_wx}(A)=\nu_x(A+w)$. If
+$\mathbb E\nu(D_1)<\infty$, then a.s. $\nu(D_r)/(\pi r^2)\to\mathbb E\nu(D_1)/\pi$ as $r\to\infty$ ($r$ real).
+
+*Proof.* Let $G:=\nu(D_1)\in L^1$. By Tonelli,
+$\int_{D_R}G(\tau_wx)\,dw=\int_{D_R}\nu_x(D(w,1))\,dw=\int|D(y,1)\cap D_R|\,d\nu_x(y)$, which lies in
+$[\pi\nu_x(D_{R-1}),\pi\nu_x(D_{R+1})]$. By (S6) and ergodicity, $\frac1{\pi R^2}\int_{D_R}G\circ\tau_w\,dw\to\mathbb EG$
+a.s. Hence $\limsup_r\nu(D_r)/r^2\le\mathbb EG\le\liminf_r\nu(D_r)/r^2$, using $(R\pm1)^2/R^2\to1$. $\square$
+
+**Lemma 6.1 (separatrices lie in basin closures) [proved].** On $\Omega^*$, let $s$ be a saddle whose descending
+separatrices $b_\pm$ terminate at the zeros $a_\pm$ (possibly $a_+=a_-$).
+(i) $b_\pm\subset B(a_\pm)$, so $s,a_\pm\in\overline{B(a_\pm)}$ and $|s-a_\pm|\le{\rm diam}\,B(a_\pm)$.
+(ii) Every ascending separatrix $c$ of $s$ satisfies $c\subset\overline{B(a_+)}\cup\overline{B(a_-)}$. Hence the maximum
+$m$ from which $c$ emanates lies in $\overline{B(a_\epsilon)}$ for some $\epsilon\in\{+,-\}$, and
+$|m-s|\le{\rm diam}\,B(a_\epsilon)$.
+
+*Proof.* (i) Points of $b_\pm$ are regular and flow to $a_\pm$, so they lie in $B(a_\pm)$; $s$ and $a_\pm$ are limits of
+points of $b_\pm$.
+(ii) Let $x\in c$, and choose $T$ with $\varphi_Tx$ in a Hartman–Grobman neighbourhood $V$ of $s$ (S3). Let
+$h:V\to(-1,1)^2$ conjugate the flow to $\dot u=\lambda_uu$, $\dot v=\lambda_sv$, with $W^s_{\rm loc}=\{u=0\}$ and
+$W^u_{\rm loc}=\{v=0\}$. Then $e_\pm:=h^{-1}(\pm\frac12,0)\in b_\pm\subset B(a_\pm)$. Basins are open (NSV-1.1), so
+$h^{-1}(D((\pm\frac12,0),\varepsilon))\subset B(a_\pm)$ for some $\varepsilon>0$. In the model, the orbit of $(u_0,v_0)$
+with $0<|u_0|$ small and $|v_0|<1$ reaches $\{u=\pm\frac12\}$ (sign of $u_0$) at height
+$v_0(2|u_0|)^{|\lambda_s|/\lambda_u}$, which is $<\varepsilon$ for $|u_0|$ small. Take $y$ close to $x$ with
+$y\notin W^s(s)$; such $y$ exist arbitrarily close to $x$, because $W^s(s)$ is a union of two curves and a point. Then
+$h(\varphi_Ty)=(u_0,v_0')$ with $u_0\ne0$ small, so the orbit of $y$ enters $B(a_+)\cup B(a_-)$, and hence
+$y\in B(a_+)\cup B(a_-)$ (basins are unions of orbits). Thus $x\in\overline{B(a_+)\cup B(a_-)}$. Finally,
+$m\in\bar c\subset\overline{B(a_+)}\cup\overline{B(a_-)}$, and $s$ lies in both closures by (i). $\square$
+
+**Lemma 6.2 (diameter control) [proved from NSV-1.1, NSV-1.2].** Almost surely there is $R_0$ such that for every real
+$R\ge R_0$, every basin meeting $D_{3R}$ has diameter $\le\ell(R):=(\log(R+1))^2$.
+
+*Proof.* For an integer $R\ge6$ put $D:=(\log R)^2$ (so $D\ge e$), and let $N_{R,k}$ ($k\ge0$) be the number of basins meeting $D_{3R}$
+with $2^kD<{\rm diam}\le2^{k+1}D$. Each such basin lies in $D_{3R+2^{k+1}D}$. The basins are disjoint with area $\pi$,
+and $B_z$ is that basin for every $z$ in it. So on the event of NSV-1.1,
+$$\pi N_{R,k}\le\int_{D_{3R+2^{k+1}D}}\mathbf 1\{{\rm diam}\,B_z>2^kD\}\,dz .$$
+By Tonelli and NSV-1.2, and since $\log(2^kD)\ge1$,
+$\mathbb EN_{R,k}\le(3R+2^{k+1}D)^2\,Ce^{-c2^kD}\le C(18R^2+8\cdot4^kD^2)e^{-c2^kD}$. For $D\ge1$,
+$\sum_{k\ge0}4^ke^{-c2^kD}\le e^{-cD}\sum_k4^ke^{-c(2^k-1)}=C'e^{-cD}$. Hence the number $N_R$ of basins meeting $D_{3R}$
+with diameter $>D$ satisfies $\mathbb EN_R\le C''(R^2+D^2)e^{-cD}\le C'''R^2e^{-c(\log R)^2}$, which is summable over
+$R\in\mathbb N$. By Borel–Cantelli, a.s. $N_R=0$ for all integers $R\ge R_0$. For real $R\ge R_0$, a basin meeting $D_{3R}$
+meets $D_{3\lceil R\rceil}$, so its diameter is $\le(\log\lceil R\rceil)^2\le\ell(R)$. $\square$
+
+**Lemma 6.3 (incidence counting with boundary terms) [proved; deterministic on $\Omega^*$].** Let $R\ge R_0$ with
+$\ell:=\ell(R)<R/2$. For $\rho>0$ let $n_\rho:=\#\big({\rm Sad}\cap\{R-\rho\le|z|\le R+\rho\}\big)$. Define $\phi(z):=S(a_z)$
+for $z\in\bigcup_aB(a)$ and $\phi:=0$ elsewhere (a null set). Then
+$$\text{(a)}\ \Big|\sum_{a\in\mathcal Z\cap D_R}S(a)-2\#({\rm Sad}\cap D_R)\Big|\le2n_\ell,\qquad
+\text{(b)}\ \Big|\sum_{m\in{\rm Max}\cap D_R}\deg(m)-2\#({\rm Sad}\cap D_R)\Big|\le2n_\ell,$$
+$$\text{(c)}\ \Big|\int_{D_R}\phi(z)\,dz-\pi\sum_{a\in\mathcal Z\cap D_R}S(a)\Big|\le2\pi\,n_{2\ell}.$$
+
+*Proof.* Let $I_d$ be the set of pairs $(s,b)$ with $s$ a saddle and $b$ a descending branch of $s$; by Cor. 3.10, $b$ has an
+endpoint $e(s,b)\in\mathcal Z$. Let $I_a$ be the set of pairs $(s,c)$ with $c$ an ascending branch; $c$ emanates from a
+maximum $e'(s,c)$. Each saddle contributes exactly two pairs to $I_d$ and two to $I_a$.
+
+(a) $\sum_{a\in D_R}S(a)=\#\{(s,b)\in I_d:e(s,b)\in D_R\}$ and $2\#({\rm Sad}\cap D_R)=\#\{(s,b)\in I_d:s\in D_R\}$. The
+difference is at most the number of pairs with exactly one of $s$, $a:=e(s,b)$ in $D_R$. For such a pair,
+$s,a\in\overline{B(a)}$ (Lemma 6.1(i)), and one of them lies in $D_R$, so $B(a)$ meets $D_{R+1}\subset D_{3R}$. Lemma 6.2
+gives $|s-a|\le\ell$, hence $R-\ell\le|s|\le R+\ell$. Each saddle gives at most two pairs.
+
+(b) The same argument with $I_a$. For $(s,c)$ with $m=e'(s,c)$ and exactly one of $s,m$ in $D_R$, Lemma 6.1(ii) gives
+$\epsilon$ with $m,s\in\overline{B(a_\epsilon)}$. This basin meets $D_{R+1}$, so $|m-s|\le\ell$ by Lemma 6.2.
+
+(c) The basins are disjoint, cover $\mathbb C$ up to a null set, and $\phi\equiv S(a)$ on $B(a)$. Hence
+$\int_{D_R}\phi=\sum_aS(a)\,|B(a)\cap D_R|$. If $|a|<R-\ell$: $a\in\overline{B(a)}$, so $B(a)$ meets $D_{3R}$, has
+diameter $\le\ell$, and $B(a)\subset\bar D(a,\ell)\subset D_R$; thus $|B(a)\cap D_R|=\pi$. If $|a|>R+\ell$: were
+$B(a)\cap D_R\ne\varnothing$, then ${\rm diam}\,B(a)\le\ell$ and $B(a)\subset\bar D(a,\ell)$, which misses $D_R$; so
+$|B(a)\cap D_R|=0$. Therefore the difference is at most $\pi\sum_{a:\,R-\ell\le|a|\le R+\ell}S(a)$. This sum counts pairs
+$(s,b)\in I_d$ with $e(s,b)$ in that annulus; for them $|s-a|\le\ell$ as in (a), so $s$ lies in the annulus of half-width
+$2\ell$. $\square$
+
+**Theorem 6.4 (A2′) [proved].**
+(i) Almost surely, as $R\to\infty$,
+$\frac1{\pi R^2}\sum_{a\in\mathcal Z\cap D_R}S(a)\to\frac8{3\pi}$ and $\frac1{\pi R^2}\sum_{m\in{\rm Max}\cap D_R}\deg(m)\to\frac8{3\pi}$.
+Hence $\frac{\sum_{a\in\mathcal Z\cap D_R}S(a)}{\#(\mathcal Z\cap D_R)}\to\frac83$ and
+$\frac{\sum_{m\in{\rm Max}\cap D_R}\deg m}{\#({\rm Max}\cap D_R)}\to8$.
+(ii) $\mathbb E\,S(a_0)=\frac83$ (in particular $S(a_0)\in L^1$).
+(iii) $\mathbb E\sum_{a\in\mathcal Z\cap A}S(a)=\frac8{3\pi}|A|$ for Borel $A$, i.e. $\mathbb E^0_{\mathcal Z}S=\frac83$.
+(iv) $\mathbb E\sum_{m\in{\rm Max}\cap A}\deg(m)=\frac8{3\pi}|A|$, i.e. $\mathbb E^0_{\max}\deg=8$.
+
+*Proof.* *Step 0 (counts per area).* The counting measures of ${\rm Sad}$, ${\rm Max}$ and $\mathcal Z$ are stationary
+random measures on $(X,\mathbf P,\tau)$ (§5). By Prop. 4.1 their means on $D_1$ are $\frac43,\frac13,1$. By Lemma 6.0, a.s.
+$\#({\rm Sad}\cap D_r)/(\pi r^2)\to\frac4{3\pi}$, $\#({\rm Max}\cap D_r)/(\pi r^2)\to\frac1{3\pi}$ and
+$\#(\mathcal Z\cap D_r)/(\pi r^2)\to\frac1\pi$.
+
+*Step 1 (boundary terms vanish).* Since $\ell(R)=O((\log R)^2)$,
+$n_{2\ell}\le\#({\rm Sad}\cap D_{R+2\ell+1})-\#({\rm Sad}\cap D_{R-2\ell})$, and by Step 0,
+$n_{2\ell}/(\pi R^2)\to\frac4{3\pi}\big(\lim\frac{(R+2\ell+1)^2}{R^2}-\lim\frac{(R-2\ell)^2}{R^2}\big)=0$; also
+$n_\ell\le n_{2\ell}$. Lemma 6.3(a),(b) and Step 0 give
+$\frac1{\pi R^2}\sum_{D_R}S=\frac2{\pi R^2}\#({\rm Sad}\cap D_R)+o(1)\to\frac8{3\pi}$, and likewise for $\deg$. Dividing by
+the zero and maximum counts from Step 0 gives the ratios $\frac{8/(3\pi)}{1/\pi}=\frac83$ and
+$\frac{8/(3\pi)}{1/(3\pi)}=8$. This proves (i).
+
+*Step 2 (identification with $\mathbb E S(a_0)$; integrability by truncation).* $\phi_0:=S(a_0)$ is a nonnegative
+random variable on $X$, finite a.s. (Cor. 3.10). By translation covariance (the basin of $\tau_z[g]$ containing $0$ is
+$B_z-z$, with sink $a_z-z$), $\phi(z)=\phi_0\circ\tau_z$ for every $z$ in the union of the basins. Joint measurability of
+$(z,x)\mapsto\phi_0(\tau_zx)$ holds because $\tau$ is jointly continuous; if $\phi_0$ is only universally measurable,
+replace it by a Borel version, which changes $\int_{D_R}\phi_0\circ\tau_z\,dz$ only for $x$ in a null set (by invariance
+and Tonelli).
+
+For $K>0$, (S6) and ergodicity give $\frac1{\pi R^2}\int_{D_R}\min(\phi_0,K)\circ\tau_z\,dz\to\mathbb E\min(\phi_0,K)$ a.s.
+The left side is at most $\frac1{\pi R^2}\int_{D_R}\phi$, which by Lemma 6.3(c), Step 1 and (i) tends to
+$\pi\cdot\frac8{3\pi}=\frac83$. So $\mathbb E\min(\phi_0,K)\le\frac83$ for all $K$, and by monotone convergence
+$\mathbb E\phi_0\le\frac83<\infty$. Now (S6) applies to $\phi_0\in L^1$: $\frac1{\pi R^2}\int_{D_R}\phi\to\mathbb E\phi_0$
+a.s., and the same averages converge to $\frac83$. Hence $\mathbb E S(a_0)=\frac83$.
+
+*Step 3 (Palm forms).* $\nu_S:=\sum_{a\in\mathcal Z}S(a)\delta_a$ and $\nu_{\deg}:=\sum_{m\in{\rm Max}}\deg(m)\delta_m$ are
+stationary and locally finite (Cor. 3.10). The truncation $\nu_{S,K}:=\sum_a\min(S(a),K)\delta_a$ has
+$\mathbb E\nu_{S,K}(D_1)\le K$. By Lemma 6.0 and $\nu_{S,K}\le\nu_S$, together with (i),
+$\mathbb E\nu_{S,K}(D_1)/\pi\le\frac8{3\pi}$, so $\mathbb E\nu_S(D_1)\le\frac83$ by monotone convergence. Lemma 6.0 applied
+to $\nu_S$ and (i) then give $\mathbb E\nu_S(D_1)=\frac83$. The measure $A\mapsto\mathbb E\nu_S(A)$ is translation
+invariant and finite on bounded sets, hence equal to $\frac{8}{3\pi}|A|$ (uniqueness of Haar measure). Dividing by
+$\lambda_{\mathcal Z}|A|=|A|/\pi$ gives $\mathbb E^0_{\mathcal Z}S=\frac83$. The same argument for $\nu_{\deg}$ gives
+$\frac{8}{3\pi}|A|$ and $\mathbb E^0_{\max}\deg=\frac{8/(3\pi)}{1/(3\pi)}=8$. $\square$
+
+**Remarks.**
+1. Integrability was never assumed: $\mathbb E S(a_0)\le\frac83$ comes first, by truncation and Fatou-type monotonicity,
+   and equality follows. The same holds for $\mathbb E^0_{\max}\deg$.
+2. Part (ii) is the rigorous form of NSV's heuristic, with $N_z$ replaced by $S(a_z)$. Since $N(a)\le S(a)$ (NOTE §3), we
+   get $\mathbb E N_0\le\frac83$, with equality iff a.s. $N(a_0)=S(a_0)$ (no loop saddle and no double adjacency at
+   $a_0$). That is claim C4 of NOTE, which this file does not address. Similarly $\mathbb E^0_{\max}M\le8$.
+3. (ii) together with (iii) gives NOTE C3's "Palm of zeros = law seen from the sink of the basin of the origin" for the
+   mark $S$, with no Palm calculus: both sides are identified with the same a.s. spatial limit. The only geometric input is
+   that every basin has area exactly $\pi$ (Lemma 6.3(c)).
+4. The boundary control used NSV-1.2 (basin diameters) through the area-$\pi$ counting of Lemma 6.2. Using NSV-1.3
+   directly on gradient curves would work equally well.
+
+---
+
+## 7. What remains (smallest lemmas) and audit checklist
+
+No mathematical gap is known to me. The points an auditor should check, in decreasing order of risk:
+
+1. **(S2) with parameters, as used in Lemma 3.2(c).** The proof needs: $w^u\in C^3$ jointly in $(u,\eta)$, the
+   one-dimensional reduction $\dot u=a(u,\eta)$ with $a\in C^2$, and $\partial_\eta a(0,\eta)=0$. These are standard
+   consequences of the $C^k$ stable manifold theorem with parameters (e.g. apply HPS to the time-one map, with $C^k$
+   dependence of the fixed point of the graph transform on parameters). I cite it rather than reprove it. *Minimal lemma:*
+   for a $C^\infty$ family of planar vector fields with a hyperbolic saddle, the local unstable manifold admits a
+   parametrisation $w^u(u,\eta)$ that is $C^3$ jointly in $(u,\eta)$.
+2. **Lemma 3.2(d) / Lemma 3.4.** These are routine uniformity arguments (window of $U$-levels, continuity of local
+   manifolds); written as sketches with all choices specified.
+3. **Measurability (Lemma 3.9).** Standard analytic-set argument, sketched. Without it, Fubini cannot be applied to
+   $\mathbf B_N$ (a set with null sections need not be null).
+4. **Black boxes from NSV.** Theorems 1.1, 1.2, 1.3 and Lemma 7.2 (the proof of 7.2 was re-checked above). Openness of
+   basins (NSV intro, "clearly").
+5. **Kac–Rice hypotheses** (§4): checked (nondegenerate law via $T_w$; no degenerate zeros via NSV-7.2 and (1.2)).
+
+*Not proved here / out of scope:* whether $c=\xi_0$ alone (or $(\xi_0,\xi_1)$) suffices in the Fubini step (Remark
+3.5′); C4 (strict inequality for $N_0$); tails (Question 12.4).
+
+---
+
+## 8. References
+
+* F. Nazarov, M. Sodin, A. Volberg, *Transportation to random zeroes by the gradient flow*, GAFA 17 (2007) 887–935.
+* L. D. Abreu, *Local maxima of white noise spectrograms and Gaussian entire functions*, J. Fourier Anal. Appl. 28 (2022);
+  arXiv:2210.06721. Haimi–Koliander–Romero (2022), as quoted in NOTE.
+* J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Wiley 2009 (Ch. 6).
+* M. E. Becker, *Multiparameter groups of measure-preserving transformations: a simple proof of Wiener's ergodic
+  theorem*, Ann. Probab. 9 (1981) 504–509; N. Wiener, *The ergodic theorem*, Duke Math. J. 5 (1939) 1–18.
+* G. B. Folland, *Real Analysis*, 2nd ed., Wiley 1999.
+* P. Hartman, *Ordinary Differential Equations*, Wiley 1964 / SIAM 2002.
+* M. Hirsch, C. Pugh, M. Shub, *Invariant Manifolds*, LNM 583, Springer 1977.
+* J. B. Hough, M. Krishnapur, Y. Peres, B. Virág, *Zeros of Gaussian Analytic Functions and Determinantal Point
+  Processes*, AMS 2009.
+* S. Janson, *Gaussian Hilbert Spaces*, Cambridge 1997.
+* A. S. Kechris, *Classical Descriptive Set Theory*, Springer 1995.
+* J. Palis, W. de Melo, *Geometric Theory of Dynamical Systems*, Springer 1982.
+* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill 1987.
+

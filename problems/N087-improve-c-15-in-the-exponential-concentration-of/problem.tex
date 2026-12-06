@@ -1,0 +1,114 @@
+% Nazarov problem collection, problem N087 (catalog ids P040-Q1, P067-Q15).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N087. Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Sources:} (1) F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\
+J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409, DOI~10.1353/ajm.0.0070; \S1, Theorem~1.1 and
+Remark~1.2 ``Sharpness of Theorem~1.1'' (p.~2 of the arXiv v1 PDF) [P040-Q1].
+(2) F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S5.4
+``Rigorous results'', after Theorem~5.7 (p.~25) [P067-Q15].\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statements}
+\begin{quote}
+\textbf{Theorem 1.1.} There exists a constant $a>0$ such that, for every $\varepsilon>0$, we have
+\[
+\mathbb P\left\{\left|\frac{N(f)}{n^2}-a\right|>\varepsilon\right\}\le C(\varepsilon)e^{-c(\varepsilon)n}
+\]
+where $c(\varepsilon)$ and $C(\varepsilon)$ are some positive constants depending on $\varepsilon$ only.
+
+\textbf{Remark 1.2 (Sharpness of Theorem 1.1).} The exponential decay in $n$ in Theorem~1.1 cannot be improved: in
+Section~6 we show that, given a positive and arbitrarily small $\kappa$, $\mathbb P\left\{ N(f) < \kappa n^2 \right\}
+\ge e^{-C(\kappa)n}$. On the other hand, our proof of Theorem~1.1 gives a very small value $c(\varepsilon) \gtrsim
+\varepsilon^{15}$ and it would be nice to reduce the power $15$ of $\varepsilon$ to something more reasonable.
+\hfill \cite[\S1, p.~2]{NS09}
+\end{quote}
+\begin{quote}
+On the other hand, our proof of Theorem~5.7 gives a very small value $c(\varepsilon) \simeq \varepsilon^{15}$ and it
+would be nice to reduce the power $15$ of $\varepsilon$ to something more reasonable. The question about the variance of
+$N(f_n)$ remains open. \hfill \cite[\S5.4, p.~25]{NS10}
+\end{quote}
+\noindent Theorem~5.7 of \cite{NS10} is Theorem~1.1 of \cite{NS09} (with $f=f_n$, probability written $\mathcal P$).
+
+\subsection*{Precise restatement}
+Let $f_n$ be the Gaussian random spherical harmonic of degree $n$ on $\mathbb S^2$: the centred Gaussian function with
+covariance $\E f_n(x)f_n(y)=P_n(\cos\Theta(x,y))$ ($P_n$ the Legendre polynomial, $\Theta$ the angular distance);
+equivalently $f_n=\sum_{k=-n}^n\xi_kY_k$ with $\xi_k$ i.i.d.\ $N(0,\frac1{2n+1})$ and $\{Y_k\}$ an orthonormal basis of
+the degree-$n$ harmonics for the normalised area measure. Let $N(f_n)$ be the number of connected components of
+$\{f_n=0\}$ (almost surely a finite union of disjoint smooth closed curves). Theorem~1.1 holds with $c(\varepsilon)\ge
+c_0\varepsilon^{15}$ for $0<\varepsilon<1$.
+\begin{problem*}
+Prove Theorem~1.1 with $c(\varepsilon)\ge c_0\varepsilon^{p}$ for some $p<15$; ideally determine the optimal exponent
+$p_*=\inf\{p:\ \text{Theorem 1.1 holds with } c(\varepsilon)\ge c_0(p)\varepsilon^{p},\ 0<\varepsilon<1\}$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Best known exponent}: $p=15$ (Nazarov--Sodin \cite{NS09}); restated in \cite{NS10} and, as the source of
+the variance bound $\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$, in \cite[\S1]{NS20}. Rozenshein \cite{Roz17} carries
+the method to arithmetic random waves on the torus, with no better $\varepsilon$-dependence.
+\item \emph{Local versions}: L.~Priya \cite{Pri26} proves concentration on growing balls (planar monochromatic random
+wave) and on near-wavelength balls (spherical and arithmetic harmonics) with exponent $\varepsilon^{15.625}$, and notes
+that a union bound ``recovers Result 1 (with $\varepsilon^{16}$ in the exponent instead of $\varepsilon^{15}$ as in
+Result 1)''.
+\item \emph{The rate $n$ is sharp}: $\mathbb P\{N(f_n)<\kappa n^2\}\ge e^{-C(\kappa)n}$ for every $\kappa>0$
+\cite[\S6]{NS09}.
+\item \emph{Heuristic limit} (recorded in the catalog as the checker's own, unverified computation): forcing $f_n$ to be
+dominated by the zonal harmonic on a cap of radius $\delta$ costs about $e^{-c\delta n}$ and lowers $N/n^2$ by about
+$\delta^2$; this suggests $c(\varepsilon)\lesssim\sqrt\varepsilon$, i.e.\ $p_*\ge1/2$. The catalog's guess $p_*=2$ (via
+Gaussian concentration, if the continuity of $f\mapsto N(f)/n^2$ off an exceptional set could be made linear) is
+consistent with this. Any admissible $p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$.
+\item \emph{No improvement found}: none in the 204 works citing \cite{NS09} (all scanned) or in full-text searches
+(zbMATH, OpenAlex, arXiv; Dec.~6, 2026).
+\item \emph{Most recent confirmation of openness}: Priya \cite{Pri26} (published 2026; best exponent still $\ge15$) and
+McAuley, arXiv:2601.04002 (Jan.~2026) \cite{McA26}, who says that the concentration results of \cite{NS09,Pri26} ``rely
+heavily on specific properties of Laplace eigenfunctions'' and gives no better $\varepsilon$-dependence.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
+Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
+\bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
+1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
+\bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}
+(2020), 123302; arXiv:2006.07730.
+\bibitem{Roz17} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int.\ Math.\ Res.\
+Not.\ IMRN (2017), DOI 10.1093/imrn/rnw226; arXiv:1604.00638.
+\bibitem{Pri26} L.~Priya, \emph{Concentration for nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\
+Henri Poincar\'e Probab.\ Stat.\ (2026), DOI 10.1214/25-aihp1574; arXiv:2012.10302.
+\bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
+quasi-association}, arXiv:2601.04002 (2026).
+\end{thebibliography}
+\end{document}

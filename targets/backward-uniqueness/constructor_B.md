@@ -290,4 +290,182 @@ With the rigorous (crude) constants, $h_0/\delta\approx2.7\cdot10^{-3}$, so the 
 continuous Lipschitz ratio, $h_0=\delta$ inflates it by a factor $\approx2.6$, and $h_0=2\delta$ destroys injectivity: the bump fits between two sample points
 [numerical]. The mechanism needs spectral log-gaps $\lesssim\delta\lesssim\gamma$; see the heuristic in §5.4.
 
-<!-- CONTINUE-5 -->
+## 5. The smooth case (P134-Q2) and B2/B3: what the construction says
+
+### 5.1 The curve of Theorem 1 cannot come from a $\mathcal G$ differentiable at $0$
+
+**Proposition 5.1.** [proved] Let $x,g$ be as in Theorem 1 (any $\gamma\in(0,1]$, $\varepsilon>0$). There is no map $\mathcal G:\mathbb H\to\mathbb H$ that is Fréchet
+differentiable at $0$ and satisfies $\mathcal G(x(t))=g(t)$ for $t\in[0,t')$. The Lipschitz constant plays no role here. In particular no $C^1$ map, and a fortiori no
+$\mathcal G$ as in NZ's main theorem, realises this curve.
+
+*Proof.* Suppose such $\mathcal G$ exists, and let $L:=D\mathcal G(0)$. Continuity at $0$ gives $\mathcal G(0)=\lim_{t\uparrow t'}g(t)=0$, so
+$\|g(t)-Lx(t)\|=o(\|x(t)\|)$ as $t\uparrow t'$. Let $J:L^2(-\infty,0)\to L^2(\mathbb R)$ be zero extension and $\tilde L:=J(ULU^{-1})J^*$, so $\|\tilde L\|\le\|L\|$.
+By (3.2), dividing by $\|Ux(t)\|=b_0e^{-\tau}\|\Psi\|$, the function
+$\eta(\ell):=\sup_{\ell'\le\ell}\|T_{\ell'}\Gamma-\tilde LT_{\ell'}\Psi\|$ tends to $0$ as $\ell\to-\infty$, since $\ell(\tau(t))$ decreases continuously from $-1$ to $-\infty$.
+Complexify: all operators extend to $L^2(\mathbb R;\mathbb C)$ with the same norms, commuting with translations.
+
+Fix $N>0$ and $\varphi\in L^1(\mathbb R;\mathbb C)$ supported in $[0,N]$. For $f\in L^2$, $\varphi*f=\int\varphi(c)T_cf\,dc$ as a Bochner integral, so for $\ell\le-1-N$
+$$\big\|T_\ell(\varphi*\Gamma)-\tilde LT_\ell(\varphi*\Psi)\big\|=\Big\|\int\varphi(c)\big[T_{\ell+c}\Gamma-\tilde LT_{\ell+c}\Psi\big]dc\Big\|\le\|\varphi\|_1\,\eta(\ell+N).$$
+Since $T_\ell$ is unitary, $\|\varphi*\Gamma\|\le\|L\|\,\|\varphi*\Psi\|+\|\varphi\|_1\eta(\ell+N)$. Letting $\ell\to-\infty$ gives $\|\varphi*\Gamma\|\le\|L\|\|\varphi*\Psi\|$.
+Take $\varphi_N(c):=N^{-1/2}e^{i\xi_*c}\mathbf 1_{[0,N]}(c)$. Then $\frac1{2\pi}|\hat\varphi_N(\xi)|^2=F_N(\xi-\xi_*)$ with $F_N(\eta)=\frac{2}{\pi N}\frac{\sin^2(N\eta/2)}{\eta^2}$,
+the Fejér kernel: nonnegative, total mass $1$, and concentrating at $0$. By Plancherel,
+$\int F_N(\xi-\xi_*)|\hat\Gamma(\xi)|^2d\xi\le\|L\|^2\int F_N(\xi-\xi_*)|\hat\Psi(\xi)|^2d\xi$. Both $|\hat\Gamma|^2$ and $|\hat\Psi|^2$ are bounded continuous because
+$\Gamma,\Psi\in L^1$. Letting $N\to\infty$ gives $|\hat\Gamma(\xi_*)|\le\|L\|\,|\hat\Psi(\xi_*)|$ for every $\xi_*\in\mathbb R$.
+
+Now compute. $\hat\psi(\zeta)=\int_{-1}^1\cos^2(\pi w/2)e^{-iw\zeta}dw=\dfrac{\pi^2\sin\zeta}{\zeta(\pi^2-\zeta^2)}$, entire, so $\hat\Psi(\zeta)=\delta\hat\psi(\delta\zeta)$. Since
+$\Psi$ has compact support, $\widehat{e^vf}(\xi)=\hat f(\xi+i)$ and $\widehat{f'}(\zeta)=i\zeta\hat f(\zeta)$ for $f\in\{\Psi\}$, hence
+$$\hat\Gamma(\xi)=\hat\Psi(\xi)-(1+\mu-i\mu\xi)\,\hat\Psi(\xi+i).$$
+At $\xi_*:=2\pi/\delta$: $\hat\Psi(\xi_*)=\delta\hat\psi(2\pi)=0$, whereas
+$\hat\Psi(\xi_*+i)=\delta\pi^2\sin(2\pi+i\delta)/\big((2\pi+i\delta)(\pi^2-(2\pi+i\delta)^2)\big)$ with $\sin(2\pi+i\delta)=i\sinh\delta\ne0$, and
+$1+\mu-i\mu\xi_*\ne0$. So $\hat\Gamma(\xi_*)\ne0=\|L\|\,|\hat\Psi(\xi_*)|$, a contradiction. $\square$
+
+(Numerical check: $|\hat\Psi(k\pi/\delta)|\sim10^{-19}$ (rounding) vs $|\hat\Gamma(k\pi/\delta)|\approx5\cdot10^{-5}$ for $k=2$, $\delta=1/32$; the formulas for
+$\hat\psi$ and $\hat\Gamma$ were checked against quadrature [numerical].)
+
+*Meaning.* Any $\mathcal G$ realising Theorem 1 is necessarily non-differentiable at the equilibrium, and the self-similar travelling wave, as built here, is
+incompatible with Q2. The obstruction is asymptotic linearity: differentiability at $0$ would force $\Gamma=L_\infty\Psi$ for a translation-invariant bounded
+$L_\infty$, i.e. pointwise Fourier domination $|\hat\Gamma|\le C|\hat\Psi|$. This also explains why no closed-form Lipschitz $\mathcal G$ "acting as a shift" was
+attempted: near $0$ any realisation must be genuinely non-smooth.
+
+### 5.2 Linear $\mathcal G$ and $A\ge0$: backward uniqueness holds
+
+**Proposition 5.2.** [proved mod cited] Let $A\ge0$ be bounded, self-adjoint and injective, and $L\in\mathcal B(\mathbb H)$ with $\|L\|\le\gamma<1$. If $x$ is a weak
+$L^2_{loc}$ solution of $(Ax)'=-x+Lx$ on $(0,\infty)$ and $x=0$ a.e. on $[t',\infty)$, then $x=0$ a.e.
+
+*Proof.* Complexify if necessary. Let $V:=\mathrm{Ran}(A^{1/2})$ with $\|y\|_V:=\|A^{-1/2}y\|$; this is a Hilbert space isometric to $\mathbb H$, continuously and densely
+embedded ($\|y\|\le\|A\|^{1/2}\|y\|_V$; $\mathrm{Ran}A$ is dense because $A$ is injective and self-adjoint). The form $k(y,z):=\langle(I-L)A^{-1/2}y,A^{-1/2}z\rangle$ on $V$
+satisfies $|k(y,z)|\le(1+\gamma)\|y\|_V\|z\|_V$, $\mathrm{Re}\,k(y,y)\ge(1-\gamma)\|y\|_V^2$ and $|\mathrm{Im}\,k(y,y)|\le\frac{\gamma}{1-\gamma}\mathrm{Re}\,k(y,y)$.
+Cited facts:
+(K1) [Kato, *Perturbation theory*, 2nd ed., Thm VI.2.1] $k$ is a densely defined closed sectorial form, so it defines an m-sectorial operator $K$ with
+vertex $0$ and semi-angle $\theta=\arctan\frac\gamma{1-\gamma}<\frac\pi2$.
+(K2) [Kato, Thm IX.1.24] $-K$ generates a semigroup $e^{-\zeta K}$ that is holomorphic in $|\arg\zeta|<\frac\pi2-\theta$ and strongly continuous as $\zeta\to0$ in
+closed subsectors.
+(L1) [Lions–Magenes lemma; e.g. Dautray–Lions vol. 5, ch. XVIII §1] For
+$W(a,b)=\{y\in L^2(a,b;V):y'\in L^2(a,b;V')\}$ we have $W(a,b)\subset C([a,b];\mathbb H)$, and $\|y(t)\|^2$ is absolutely continuous with derivative $2\mathrm{Re}\langle y',y\rangle$.
+(L2) [ibid. §3] $t\mapsto e^{-(t-a)K}y_0$ lies in $W(a,b)$ and solves $z'=-\mathcal Kz$, where $\mathcal K:V\to V'$ is induced by $k$.
+Put $y:=A^{1/2}x$. Then $\|y(t)\|_V=\|x(t)\|$, so $y\in L^2_{loc}(V)$. For $z=A^{1/2}w\in V$, $\langle y,z\rangle=\langle Ax,w\rangle$ is absolutely continuous with derivative
+$-\langle(I-L)x,w\rangle=-k(y,z)$. Hence $y'=-\mathcal Ky$ and $y\in W(a,b)$ for $0<a<b$. By (L1) applied to $y-e^{-(\cdot-a)K}y(a)$,
+$\frac{d}{dt}\|y-z\|^2=-2\mathrm{Re}\,k(y-z,y-z)\le0$, so $y(t)=e^{-(t-a)K}y(a)$ for $t\ge a$. Since $y$ is continuous and vanishes on $[t',\infty)$, the holomorphic map
+$\zeta\mapsto e^{-\zeta K}y(a)$ vanishes on $[t'-a,\infty)$, hence on the whole sector. So $y(a)=\lim_{\zeta\downarrow0}e^{-\zeta K}y(a)=0$. As $a\in(0,t')$ was arbitrary,
+$A^{1/2}x=0$ a.e., and $x=0$ a.e. $\square$
+
+So, for $A\ge0$, every counterexample needs a genuinely nonlinear (equivalently, time-dependent) coupling. The Lipschitz counterexample is a linear
+equation with a *time-irregular* coefficient (§5.4).
+
+### 5.3 Gradient-type smooth $\mathcal G$ and $A\ge0$: backward uniqueness holds
+
+**Lemma 5.3′.** [proved] Let $A\ge0$ be bounded, self-adjoint and injective, $P\in C^1([t_0,t');\mathcal L(\mathbb H))$ with $P(t)$ self-adjoint, $\|P(t)\|\le\gamma<1$ and
+$\int_{t_0}^{t'}\|P'\|dt<\infty$. Suppose $e\in C([t_0,t'];\mathbb H)\cap C^1([t_0,t');\mathbb H)$ solves $(Ae)'=-(I-P(t))e$ on $[t_0,t')$. If $e(t_0)\ne0$ then $e(t')\ne0$.
+
+*Proof.* Put $Q:=I-P$, $E:=\langle Ae,e\rangle=\|A^{1/2}e\|^2$ and $D:=\langle Qe,e\rangle\ge(1-\gamma)\|e\|^2$. $E>0$ iff $e\ne0$, because $A^{1/2}$ is injective. On $[t_0,t')$:
+$E'=2\langle Ae',e\rangle=-2D$, and, using $Qe=-Ae'$,
+$D'=\langle Q'e,e\rangle+2\langle Qe,e'\rangle=-\langle P'e,e\rangle-2\langle Ae',e'\rangle$. Cauchy–Schwarz gives
+$D^2=\langle A^{1/2}e',A^{1/2}e\rangle^2\le\langle Ae',e'\rangle E$. On any subinterval where $E>0$, $N:=D/E$ therefore satisfies
+$$N'=\frac{D'}{E}+\frac{2D^2}{E^2}\le\frac{-\langle P'e,e\rangle}{E}\le\frac{\|P'\|\,\|e\|^2}{E}\le\frac{\|P'(t)\|}{1-\gamma}\,N .$$
+So $N\le N_*:=N(t_0)\exp\big(\frac1{1-\gamma}\int_{t_0}^{t'}\|P'\|\big)$ and $(\log E)'=-2N\ge-2N_*$ there. A continuity argument shows $E>0$ on $[t_0,t')$ with
+$E(t)\ge E(t_0)e^{-2N_*(t'-t_0)}$. Letting $t\uparrow t'$ (continuity of $e$) gives $E(t')>0$, i.e. $e(t')\ne0$. $\square$
+
+**Proposition 5.3.** [proved] Let $A\ge0$ be injective and $\mathcal G\in C^2(\mathbb H;\mathbb H)$ with $D\mathcal G(z)$ self-adjoint for every $z$ (that is,
+$\mathcal G=\nabla\Phi$) and $\sup\|D\mathcal G\|\le\gamma<1$. If $x_1,x_2\in C^1((0,\infty);\mathbb H)$ solve (1.1) and $x_1=x_2$ on $[t',\infty)$, then $x_1=x_2$.
+In particular, for $\mathcal G$ as in NZ's main theorem (so $L^\infty$ weak solutions are $C^\infty$, NZ Thm 1.1) with symmetric $D\mathcal G$, Q2 has a POSITIVE
+answer when $A\ge0$.
+
+*Proof.* Let $e:=x_1-x_2$ and $P(t):=\int_0^1D\mathcal G(x_2(t)+\theta e(t))d\theta$. Then $P(t)$ is self-adjoint, $\|P\|\le\gamma$, $\mathcal G(x_1)-\mathcal G(x_2)=P(t)e$, and
+$(Ae)'=-(I-P)e$. Moreover $P\in C^1((0,\infty);\mathcal L(\mathbb H))$ with $P'=\int_0^1D^2\mathcal G(\cdots)[x_2'+\theta e',\cdot\,]d\theta$, which is bounded on compact
+subintervals. Apply Lemma 5.3′ on $[t_0,t']$ for each $t_0<t'$. $\square$
+
+Remarks. (i) Lemma 5.3′ needs only $\int\|P'\|<\infty$. For Theorem 1, any self-adjoint $C^1$ choice of $P(t)$ with $P(t)x(t)=g(t)$ and $\|P\|\le\gamma$ must have
+$\int_0^{t'}\|P'\|=\infty$ [proved, contrapositive of 5.3′]. Such choices exist measurably: $P(t)=\frac{\|g\|}{\|x\|}H(t)$ with $H(t)$ the Householder reflection
+sending $x/\|x\|$ to $g/\|g\|$. (ii) The argument is the classical frequency-function (log-convexity) method of Agmon–Nirenberg (CPAM 1967),
+Lions–Malgrange (Math. Scand. 1960) and Bardos–Tartar (ARMA 1973), transcribed to the degenerate form $\frac d{dt}(Ae)$; it is not claimed as new.
+(iii) It needs $A\ge0$, since $E$ may vanish for indefinite $A$. The paper's kinetic case is indefinite, and its $\mathcal G=B(x,x)$ has non-symmetric $D\mathcal G$, so
+5.3 does not settle Q2 there.
+
+### 5.4 Reduction of Q2 (for $A\ge0$) to one missing lemma; heuristics
+
+**R5.4 (reduction).** [proved] Let $A\ge0$ be injective and $\mathcal G$ as in NZ's main theorem. For two $L^\infty$ solutions agreeing on $[t',\infty)$, NZ Thm 1.1
+gives $x_i\in C^\infty((0,\infty);\mathbb H)$ with $\sup_{t\ge t_0}\|x_i'(t)\|<\infty$ (estimate (1.3), $k=1$). Then $e$ solves $(Ae)'=-(I-P(t))e$ with
+$P=\int_0^1D\mathcal G(x_2+\theta e)d\theta\in C^1([t_0,t'];\mathcal L(\mathbb H))$ and $\|P\|\le\gamma$. Hence Q2 for $A\ge0$ follows from:
+
+> **ML (missing lemma).** Let $A\ge0$ be bounded, self-adjoint and injective, $\gamma$ small, and $P\in C^1([a,b];\mathcal L(\mathbb H))$ with $\|P\|\le\gamma$, *not necessarily
+> self-adjoint*. If $e\in C^1([a,b];\mathbb H)$, $(Ae)'=-(I-P(t))e$ and $e(b)=0$, then $e\equiv0$. **[open]**
+
+Status of ML:
+* true for self-adjoint $P$ (5.3′, even with $\int\|P'\|<\infty$ only);
+* true for constant $P$ (5.2);
+* **false for merely bounded, continuous-on-$[a,b)$ $P$:** Theorem 1 with $P(t):=\langle\cdot,x(t)\rangle g(t)/\|x(t)\|^2$, which is continuous on $[0,t')$ with
+  $\|P(t)\|=\|g\|/\|x\|\le\gamma$ [proved].
+
+So the whole difficulty of Q2 for $A\ge0$ is the time-regular, non-self-adjoint coupling.
+*For ML* [heuristic]: near $b$ the solution lives on time scales $\to0$ while $P$ varies on scale $O(1)$, so the coefficient is effectively frozen at $P(b)$, where
+5.2 applies.
+*Difficulty* [heuristic]: the skew part of $A^{-1/2}P(t)A^{-1/2}$ is of the same order as the principal part (form-bounded with relative bound
+$\gamma$). As far as I know, the classical abstract theorems assume symmetric principal parts with lower-order or commutator-controlled skew parts; their
+exact hypotheses were not re-verified here. Neither analyticity (which needs time-independence) nor log-convexity (which needs symmetry) applies directly.
+
+*B3 ($C^1$ or $C^{1,\alpha}$ $\mathcal G$)* [heuristic, open]. Proposition 5.1 excludes the T1 curve. A modulated variant with $\delta=\delta(\ell)\downarrow0$ slowly
+(e.g. $\mu(\ell)=\delta(\ell)^2=1/|\ell|$) still has finite extinction time $\int_{-\infty}^{\ell_0}e^{\ell}\mu(\ell)^{-1}d\ell<\infty$ (as $dt=-e^\ell d\ell/\mu$), and its
+local Lipschitz ratio $\sim\delta(\ell)\to0$. That is compatible with $D\mathcal G(0)=0$ and gives a coupling $P(t)$ continuous on $[0,t']$ with $P(t')=0$. Two
+steps are missing: (a) the Lipschitz estimate under slow modulation (Lemma 3.2 is no longer exact); (b) a $C^1$ Whitney-type extension from the curve, with
+prescribed $D\mathcal G$ along it, in Hilbert space (Kirszbraun gives only Lipschitz). By 5.3′, no such variant can come from a $C^2$ gradient-type
+$\mathcal G$ when $A\ge0$.
+
+*Dependence on the spectrum of $A$* [heuristic]. The mechanism needs the spectrum of $A$ near $0$ to be dense on the logarithmic scale at resolution
+$\lesssim\delta\lesssim\gamma$: Theorem 4.3 needs gaps $h_0\lesssim\delta$, and numerics fail at $h_0=2\delta$. For lacunary $A=\mathrm{diag}(q^n)$ with $q$ fixed and
+$\gamma\ll1-q$, a barrier heuristic suggests backward uniqueness might HOLD. For two neighbouring modes, $|g_m|\le\gamma\|x\|$ gives
+$\frac{d}{dt}\log\frac{|x_{n+1}|}{|x_n|}\le\alpha_n^{-1}\big[q^{-1}(-1+\gamma\tfrac{1+r}{r})+1+\gamma(1+r)\big]<0$ on a middle range of $r=|x_{n+1}|/|x_n|$ (for
+$q=\frac12$, $\gamma=0.05$: $0.13<r<16.9$). So energy cannot pass from a mode to the next, faster, one; but extinction at $t'$ forces
+$\int^{t'}\|x\|^2/\langle Ax,x\rangle\,dt=\infty$, i.e. an infinite cascade. This is not a proof: the forcing budget can be fed by other modes. **Open question
+for the coordinator:** is backward uniqueness true for lacunary $A$ and small $\gamma$?
+
+### 5.5 B2 summary (which hypotheses of the paper the counterexample meets)
+
+| Property | T1 / C4.1 / T4.3 |
+|---|---|
+| $A$ bounded, self-adjoint, injective, not boundedly invertible | yes ($A\ge0$; non-compact in T1, compact in T4.3, kinetic and indefinite in C4.1) |
+| $\mathcal G(0)=0$, $\mathrm{Lip}(\mathcal G)\le\gamma$ for any prescribed $\gamma$ | yes; can be bounded, $\|\mathcal G\|\le\gamma\varepsilon$ |
+| $\mathcal G\in C^\infty$ with bounded derivatives (NZ (1.2)) | **no**: not even differentiable at $0$ (P5.1) |
+| $\mathcal G$ bilinear (Boltzmann) | no |
+| solutions: weak $L^2_{loc}$, small in $L^\infty$ | yes; in fact classical $C^1$, in $L^2(0,\infty)$, compact support in time |
+| consistency checks: forward uniqueness, exponential decay, energy identity $\frac d{dt}\langle Ax,x\rangle=-2\|x\|^2+2\langle g,x\rangle$ | all consistent ($x(0)\ne0$; finite-time extinction; identity checked analytically and numerically) |
+
+## 6. Numerics (evidence only)
+
+Scripts in `scratch_B/` (numpy/mpmath, double precision unless stated):
+* `check_profile.py`: verifies Lemma 3.4's formula for $R$ (error $7\cdot10^{-12}$) and $\min\rho(c)/\min(c^2,1)=1.25$. It computes $\|\tilde\Gamma\|\approx1.81$
+  and $\|\tilde\Gamma'\|\approx5.70$, and the **exact global Lipschitz constant** $\sup_{h\in(0,\infty]}\|D_h\Gamma\|/\|D_h\Psi\|$ (Lemma 3.3 makes it a one-parameter sup):
+  $0.137,\,0.066,\,0.0328,\,0.0131,\,0.00131$ for $\gamma=1,\,\frac12,\,\frac14,\,0.1,\,0.01$ with $\delta=\gamma/16$. That is $\approx2.09\delta\approx0.13\gamma$, with the sup
+  attained as $h\to0$. A scan shows $\delta\approx0.105$ already gives $\mathrm{Lip}\le\frac14$.
+* `check_equation.py`, `check_equation2.py`: in the original variables $s\in(0,1)$, the relative residual of $s\,\partial_tx+x-g$ is $\sim2\cdot10^{-5}$
+  (finite-difference level) at intrinsic times $\tau\in\{0.5,3,20,200\}$; the energy identity holds to $10^{-6}$; random pairs, including $t_2\ge t'$, give
+  ratios $\le0.0327$ for $\gamma=\frac14$. (The amplitude $e^{-\tau}=(1-t/t')^{1/\mu}$ underflows double precision once $t/t'\gtrsim0.15$; this is numerical
+  only.)
+* `check_fourier_compact.py`: confirms the Fourier obstruction of P5.1, and gives the sampled (compact-$A$) Lipschitz ratio for $\psi_4$, $\delta=1/32$:
+  $0.081$ for $h_0\le\delta/4$, $0.091$ at $h_0=\delta/2$, $0.215$ at $h_0=\delta$, and $\infty$ at $h_0=2\delta$.
+* `constants_cos4.py`: the constants of §4.3 ($K_4^{\rm true}\approx1.05$ vs rigorous $\pi^2/1728$; $M_0\le9.05$, $M_1\approx6.98$, $M_2\le44.4$).
+
+## 7. Claim ledger (for `NOTE.md`)
+
+* **B1** — Theorem 1 [proved]: counterexample for every $\gamma\in(0,1]$ and $\varepsilon>0$ with $A=M_s$ on $L^2(0,1)$ (positive, injective, non-compact). Theorem 4.3 [proved]:
+  the same with $A$ compact ($\mathrm{diag}(e^{-nh_0})$). Corollary 4.1 [proved]: the same for the kinetic multiplication operator.
+* P4.2 [proved]: $A\le0$ gives backward uniqueness for $\mathrm{Lip}<1$.
+* **B2** — §5.5 table [proved items as tagged]; P5.1 [proved]: our $\mathcal G$ is necessarily non-differentiable at $0$.
+* **Q2 partial** — P5.2 [proved mod cited Kato/Lions]: linear $\mathcal G$ with $A\ge0$ gives BU. P5.3 [proved]: $C^2$ gradient $\mathcal G$ with $A\ge0$ gives BU. R5.4
+  [proved]: Q2($A\ge0$) $\Leftarrow$ ML. ML [open]; it fails without time-regularity of $P$ [proved].
+* **B3** [open]: $C^1$ variant via slowly modulated $\delta$ [heuristic]; missing (a) the modulated Lipschitz estimate and (b) a $C^1$ extension.
+* Lacunary-spectrum backward uniqueness [heuristic/open].
+* Numerics in §6 [numerical].
+* [failed]: none. The first attempt to find a *linear* counterexample with $A\ge0$ via a Fourier-multiplier $L_\infty$ was abandoned; it is ruled out by P5.2.
+
+## 8. Pointers for the hostile auditor / blind reconstructor
+
+1. **Lemma 3.3.** This is the step that replaces every near/far pair analysis; check $\ell(\tau_2)=\ell(\tau_1)-\mu h$, the sign of $a=e^{-h}>0$, and the end
+   point $\tau_2=\infty$.
+2. **Formula (3.2)** for $Ug$, and the factor $\mu/\delta=\delta$ in $g$. The equation was also checked numerically in the original variables.
+3. **Regularity at $t'$** (§3.2): uses $1/\mu>1$ and $\mu<1$; the definition of $g$ for $t\ge t'$ must be $0$, which is consistent with $g=Ax'+x$.
+4. **Constants:** Lemma 3.4 (three ranges) and Lemma 3.5 (exact integrals) give $\delta M\le0.45\gamma<\gamma/\sqrt3$ and $\delta\|\tilde\Gamma\|<0.13\gamma<\gamma\|\psi\|$.
+5. **Kirszbraun–Valentine** is used only for a subset of a Hilbert space into itself; well-definedness on the image follows from (c) itself.
+6. **P5.1:** complexification, the Bochner-integral identity $T_\ell(\varphi*f)=\int\varphi(c)T_{\ell+c}f\,dc$, and $\hat\Gamma(2\pi/\delta)\ne0$.
+7. **P5.2:** check that the cited statements (K1, K2, L1, L2) are used with their exact hypotheses (closed sectorial densely defined form; coercive bounded form
+   on $V\hookrightarrow\mathbb H\hookrightarrow V'$).
+8. **T4.3:** the sampling lemma's support condition ($u\le-1+\delta<-h_0$) and the need for $\psi_4\in H^3$ (for $\tilde\Gamma''\in L^2$).

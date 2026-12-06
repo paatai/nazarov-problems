@@ -1,0 +1,131 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N063. Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} (1) F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow},
+Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
+Section~12.1, Question~12.1 (p.~51 of the arXiv v3 PDF).
+(2) F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010 (Hyderabad),
+Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10},
+Section~2.1, paragraph after Theorem~2.1 (p.~10 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Question 12.1} \emph{Does there exists a transportation $T$ of the Lebesgue measure $\frac1{\pi}m_2$ to the random
+zero set $\mathcal{Z}_f$ such that the tails $\displaystyle\sup_{z\in\C}\mathbb{P}\{|T(z)-z|>R\}$ decay as $e^{-cR^4}$ as
+$R\to\infty$?}
+
+Recall that the estimate $e^{-cR^4(\log R)^{-1}}$ can be achieved by modification of the proof in [ST, Part~II]. Note that, in
+view of the lower bound for the ``hole probability'' $\mathbb{P}\{\mathcal{Z}_f\cap R\mathbb{D}=\varnothing\}\ge ce^{-CR^4}$
+proved in [ST, Part~III], one cannot get a better estimate than $ce^{-CR^4}$.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin--Volberg~\cite[Section~12.1]{NSV07}; [ST] $=$ \cite{ST06,ST05}.
+
+\begin{quote}
+\textbf{Theorem 2.1 (Existence of well-localized bijection).} \emph{There exists a translation invariant random function
+$\xi\colon\mathbb{Z}^2\to\C$ such that (a) the random set $\{\gamma+\xi(\gamma)\colon\gamma\in\sqrt\pi\,\mathbb{Z}^2\}$ is
+equidistributed with the random complex zeroes $\mathcal{Z}$; (b) $\mathcal{P}\{|\xi(0)|>R\}\le\exp(-cR^4/\log R)$ for some
+$c>0$ and every $R\ge2$.}
+
+The theorem is almost optimal since the probability that the disk of radius $\lambda\ge1$ is free of random complex zeroes is
+not less than $\exp(-C\lambda^4)$. It seems that the question about the existence of a matching between the lattice and
+$\mathcal{Z}$ with tails decaying as $\exp(-c\lambda^4)$ remains open as well as the same question for the Gaussian
+perturbations $\mathcal{S}$ of the lattice points and for the limiting Ginibre process $\mathcal{G}$.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~2.1, p.~10]{NS10}; there $\mathcal{P}$ denotes probability.
+
+\subsection*{Precise restatement}
+Let $F(z)=\sum_{n\ge0}\zeta_n z^n/\sqrt{n!}$ with i.i.d.\ standard complex Gaussian $\zeta_n$ (the Gaussian entire function,
+GEF), and let $\mathcal{Z}$ be its zero set, a translation-invariant point process of intensity $1/\pi$. Let
+$\mathcal{S}=\{\omega+\zeta_\omega\colon\omega\in\sqrt\pi\,\mathbb{Z}^2\}$ with i.i.d.\ standard complex Gaussian
+$\zeta_\omega$, and let $\mathcal{G}$ be the limiting Ginibre process (the determinantal process with kernel $e^{z\bar w}$
+with respect to $\pi^{-1}e^{-|z|^2}dm_2$), both of intensity $1/\pi$.
+
+\begin{problem*}
+\textup{(i)} Is there a transportation of $\frac1\pi m_2$ to $\mathcal{Z}$, i.e.\ a measurable map $z\mapsto T(z)\in\mathcal{Z}$
+with $m_2(T^{-1}\{a\})=\pi$ for all $a\in\mathcal{Z}$, such that $\sup_{z\in\C}\P\{|T(z)-z|>R\}\le Ce^{-cR^4}$ for
+$R\ge1$?
+\textup{(ii)} Is there a translation-invariant perfect matching between $\sqrt\pi\,\mathbb{Z}^2$ and $\mathcal{Z}$ (equivalently
+$\xi$ as in Theorem~2.1) with $\P\{|\xi(0)|>\lambda\}\le Ce^{-c\lambda^4}$?
+\textup{(iii)} The same as \textup{(ii)} with $\mathcal{Z}$ replaced by $\mathcal{S}$, and by $\mathcal{G}$.
+\end{problem*}
+\noindent Since $T(z)\notin D(z,R)$ on the event $\mathcal{Z}\cap D(z,R)=\emptyset$, every transportation or matching has tails at
+least the hole probability, $\exp\bigl(-(\tfrac{e^2}{4}+o(1))R^4\bigr)$ for $\mathcal{Z}$ \cite{Ni10}; so $R^4$ is the best
+conceivable exponent.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{GEF zeros, near-optimal.} Matching (ii) with tails $\exp(-cR^4/\log R)$: \cite[Theorem~2.1]{NS10}, obtained by a
+  modification of Sodin--Tsirelson~\cite{ST06} (an existence argument based on the locally finite marriage lemma of M.~Hall and
+  R.~Rado). Transportation (i) with
+  tails $e^{-cR^4(\log R)^{-1}}$: the same method \cite[Section~12.1]{NSV07}. Hole probability:
+  $\P\{\mathcal{Z}\cap r\mathbb{D}=\emptyset\}\ge ce^{-Cr^4}$ \cite{ST05}; in fact
+  $\log\P\{\mathcal{Z}\cap r\mathbb{D}=\emptyset\}=-\frac{e^2}{4}r^4+O(r^{18/5})$ (Nishry~\cite{Ni10}).\footnote{The ICM survey
+  \cite[Section~1.4.3]{NS10} prints the constant as $3e^2/4$; this is a misprint, the correct value is $e^2/4$.}
+\item \emph{Gradient transportation} \cite{NSV07} (a factor of $F$; theorem numbers refer to arXiv v3). Each basin has area
+  $\pi$ (Theorem~1.2). Basin diameter: $ce^{-CR(\log R)^{3/2}}\le\P\{\operatorname{diam}B_z>R\}\le Ce^{-cR(\log R)^{3/2}}$
+  (Theorem~1.3). Distance to the sink: $ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}$ (Theorem~1.5). Diameter of the core:
+  for $\epsilon>0$, $c(\epsilon)e^{-C(\epsilon)R^4}\le\P\{m_2(B_z\setminus D(a_z,R))\ge\epsilon\}\le C(\epsilon)e^{-c(\epsilon)R^4}$
+  (Theorem~1.6). Modified basins $\widetilde B$ of area $\pi$ with $\P\{\operatorname{diam}\widetilde B_z>R\}\le
+  C(\epsilon)e^{-cR^4(\log R)^{-3/2}}$ (Theorem~1.7). So the gradient flow alone cannot give $e^{-cR^4}$.
+\item \emph{Perturbed lattice $\mathcal{S}$: solved.} Elboim, Spinka and Yakir \cite[Theorem~1.1]{ESY26} construct, for perturbed
+  lattices satisfying mild regularity conditions (including all Gaussian perturbations), a perfect invariant matching $M$
+  between $\mathbb{Z}^d$ and the perturbed lattice with $\P(\|M(0)\|\ge r)\le h(r)^c$ for large $r$, where $h$ is the hole
+  probability; for Gaussian perturbations $\log h(r)\simeq-r^{d+2}$, i.e.\ $e^{-cr^4}$ in $d=2$. Their matching is not a factor
+  of the process (the proof uses compactness arguments).
+\item \emph{What remains open:} parts (i)--(ii) for the GEF zeros and part (iii) for $\mathcal{G}$.
+\item \emph{Most recent confirmation of openness} \cite[Section~1]{ESY26}: ``We do not know whether the logarithmic correction
+  can be removed for the GEF zeros, and it would be interesting to find out.'' On the Ginibre process: ``Can one construct a
+  translation invariant perfect matching which achieves this hole probability as a tail upper bound? We are not aware of any
+  results in this direction in the literature.''
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{ESY26} D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int.\ Math.\ Res.\
+Not.\ IMRN (2026); DOI 10.1093/imrn/rnag034; arXiv:2506.16873.
+\bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
+Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+\bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
+Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{Ni10} A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int.\ Math.\ Res.\
+Not.\ IMRN (2010); arXiv:0903.4970.
+\bibitem{ST06} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. II. Perturbed lattice}, Israel J.\ Math.\ \textbf{152}
+(2006), 105--124.
+\bibitem{ST05} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J.\ Math.\
+\textbf{147} (2005), 371--379.
+\end{thebibliography}
+\end{document}

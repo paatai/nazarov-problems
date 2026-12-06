@@ -1,0 +1,111 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N061. $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Random analytic functions and random zeros.\\
+\textbf{Source:} F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order},
+Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341; Zbl 1076.30031~\cite{NS04}.
+Location: Section~1 ``Main results'', the sentence right after Theorem~1.1 (p.~2 of the arXiv v1 PDF).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Given a sector $S=\{w\colon 0<|w|<\infty,\ \theta_1<\arg w<\theta_2\}$ of opening $\alpha=\theta_2-\theta_1$ and an entire
+function $f$ (everywhere below it will be assumed non-constant), consider the relative area of the preimage $f^{-1}S$:
+\[
+A(r,S,f)=\frac{\operatorname{Area}(f^{-1}S\cap r\mathbb{D})}{\operatorname{Area}(r\mathbb{D})}
+\]
+where $r\mathbb{D}=\{z\colon |z|<r\}$.
+
+\smallskip\noindent\textbf{Theorem 1.1} \emph{Let $f$ be an entire function of finite positive order $\rho$. Then there exist
+arbitrarily large $r$ such that for every sector $S$ of opening $\alpha$, we have
+\[
+A(r,S,f)\ge\frac{\alpha\cdot\kappa(\rho)}{2\pi}
+\]
+where $\kappa(\rho)>0$ depends only on $\rho$, and $\kappa(\rho)\sim\mathrm{const}\,\rho^{-1}$ for $\rho\to\infty$.}
+
+\smallskip
+Plausibly, the statement of Theorem~1.1 can be complemented by $\kappa(\rho)\to1$ as $\rho\to0$. For entire functions of
+order zero the equidistribution pattern is more visible since they behave like monomials $z^n$ on a sequence of wide annuli.
+\end{quote}
+\noindent\hfill--- Nazarov--Sodin~\cite[Section~1, p.~2]{NS04}.
+
+\subsection*{Precise restatement}
+For a non-constant entire function $f$, $r>0$ and a sector $S=\{w\ne0\colon\theta_1<\arg w<\theta_1+\alpha\}$ with vertex at
+the origin and opening $\alpha\in(0,2\pi]$, let $A(r,S,f)$ be as above. For $\rho>0$ let $\kappa^*(\rho)$ be the supremum of
+all $\kappa\ge0$ with the following property: for every entire function $f$ of order $\rho$ there exist arbitrarily large $r$
+such that $A(r,S,f)\ge\kappa\,\alpha/(2\pi)$ for every sector $S$ with vertex at $0$ (of any opening $\alpha$).
+(In the proof of Theorem~1.1 the radii $r$ are chosen in terms of $f$ only, so they serve all sectors simultaneously.)
+Partitioning the plane into $m$ congruent sectors shows that always $\kappa^*(\rho)\le1$, and Theorem~1.1 gives
+$\kappa^*(\rho)>0$.
+
+\begin{conjecture*}
+$\kappa^*(\rho)\to1$ as $\rho\to0^+$. Equivalently: for every $\varepsilon>0$ there is $\rho_0(\varepsilon)>0$ such that every
+entire function $f$ of order $\rho\in(0,\rho_0)$ admits arbitrarily large $r$ with
+$A(r,S,f)\ge(1-\varepsilon)\,\alpha/(2\pi)$ for all sectors $S$ with vertex at $0$ and opening $\alpha$.
+\end{conjecture*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Positive order} \cite[Theorem~1.1]{NS04}: for every $\rho>0$ some $\kappa(\rho)>0$ works, with
+  $\kappa(\rho)\sim\mathrm{const}\cdot\rho^{-1}$ as $\rho\to\infty$; the proof gives $A(r,S,f)\gtrsim\alpha/\rho$ (for
+  $\rho\ge2$). It is based on a Main Lemma bounding from below the area of $f^{-1}S$ in an annulus on which the maximal
+  increment of $\arg f$ along arcs of the circles $\{|z|=t\}$ is at least $2\pi$ and a monotone version of this quantity grows
+  at most by the factor~$2$. No explicit value of $\kappa(\rho)$ for small $\rho$ is given.
+\item \emph{Order zero} \cite[Theorem~1.2]{NS04}: if $f$ has order zero, then for every $\varepsilon>0$ there exist
+  arbitrarily large $r$ such that $\frac{\alpha-\varepsilon}{2\pi}\le A(r,S,f)\le\frac{\alpha+\varepsilon}{2\pi}$ for every
+  sector $S$ of opening $\alpha$. Consequently \cite[Corollary~1.4]{NS04}
+  $\liminf_{r\to\infty}A(r,S,f)\le\frac{\alpha}{2\pi}\le\limsup_{r\to\infty}A(r,S,f)$. Thus the conjectured value $1$ is
+  attained (in this additive form) at $\rho=0$; the proof uses that order-zero functions behave like monomials $z^n$ on a
+  sequence of wide annuli. The conjecture asks that this persist continuously for small positive order.
+\item \emph{Limits of the phenomenon} \cite[Section~1]{NS04}: for functions of positive order the lower limit
+  $\liminf_{r\to\infty}A(r,S,f)$ need not be small when $\alpha$ is small, i.e.\ the analogue of Corollary~1.4 fails for
+  every $\rho>0$. Examples: for $\rho>1/2$, an entire function tending to $1$ uniformly in an angle, with
+  $S=\{-\alpha/2<\arg w<\alpha/2\}$; for $\rho\le1/2$, the example of A.~Fryntov
+  $f(z)=1+\prod_{k\ge1}\bigl(1-z/T^k\bigr)^{[T^{k\rho}]}$ with $T$ a sufficiently large positive number.
+  Hence only the ``arbitrarily large $r$'' formulation is meaningful.
+\item \emph{Openness.} No later work treats the question. As of 2026-12-06, OpenAlex lists no work citing~\cite{NS04}, the only
+  Semantic Scholar citation is unrelated, and the zbMATH review (Zbl 1076.30031) only restates the results. Full-text
+  searches (OpenAlex ``coarse equidistribution'', ``equidistribution of the argument''), arXiv and zbMATH searches, and web
+  searches found nothing beyond~\cite{NS04}.
+\item \emph{Most recent confirmation of openness:} only the source itself (2004); the question has not been restated or
+  addressed later.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NS04} F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order},
+Mat.\ Fiz.\ Anal.\ Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
+\end{thebibliography}
+\end{document}

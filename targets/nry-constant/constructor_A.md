@@ -20,11 +20,11 @@ $$c_p(Q)-c_a(Q)\;<\;\kappa,\qquad \sup_{Q\in\mathcal Q}\big(c_p-c_a\big)=\kappa 
 $$\kappa = 0.09028\,65829\,58070\,28088\,90140\,91047\,95734\,87991\,16978\,99624\,31448\ldots,$$
 where $\kappa$ is the unique positive root of
 $$360k^6+1992k^5+3876k^4-1890k^3+129k^2+34k-3 .$$
-This polynomial is irreducible over $\mathbb Q$ with Galois group $S_6$ (sympy `galois_group`; this fact is not
-used anywhere), so $\kappa$ has no expression in radicals.
-The supremum is **not attained**. It is approached only in the wide limit $\ell\to\infty$ with support lines of
-slope $s^*\ell$, by the pentagons of §6.3. The same supremum holds for the paper's own class, i.e. polygons
-$\Omega$ without vertical sides (Lemma 0).
+This polynomial is irreducible over $\mathbb Q$ with Galois group $S_6$ (sympy `galois_group`, logged in
+`exact_algebra.out`; not used in any proof), so $\kappa$ has no expression in radicals.
+The supremum is **not attained**. It is approached in the wide limit $\ell\to\infty$ with support lines of
+slope $s^*\ell$, by the pentagons of §6.3. [numerical: every near-maximizer found by search has $\ell^{-1}\approx0$.]
+The same supremum holds for the paper's own class, i.e. polygons $\Omega$ without vertical sides (Lemma 0).
 
 Consequences:
 - (**) holds with $\kappa$ in place of $\tfrac16$, and $\kappa$ is best possible.
@@ -53,9 +53,12 @@ $\omega>0$. Then $Q=\Omega_0=\Omega\cap\{x\le0\}$, and $c_a,c_p$ are the $x$-coo
 of $\partial Q$. Since $\Omega$ has no vertical sides, $\Omega_{-1}$ is a single point. The perimeter of $Q$
 includes the right side $E_0$.
 
-**What Part 1 (§5 of the paper) uses.** Lemma 2 uses only convexity of $\Omega_0$ and the fact that $E_0$ is its
-right side. Lemma 3 and the monotonicity argument after (a(t)) use convexity and $\ell(t)\le\widetilde P(t)$.
-Inequality (3ineq3) uses $\ell(t)\le\ell(0)$. Lemmas 1, 4, 5, 6 and the parallelogram are used only in Part 2.
+**What Part 1 (§5 of the paper) uses.**
+- Lemma 2 (giving (3ineq1)) uses only convexity of $\Omega_0$ and the fact that $E_0$ is its right side.
+- Lemma 3 (giving (a(t))) uses convexity.
+- The step to (3ineq2) uses $\ell(t)\le\widetilde P(t)$ and the monotonicity in $z$.
+- (3ineq3) applies (a(t)) with $\ell'$ replaced by $\ell$, which needs $\ell(t)\le\ell(0)$.
+- Lemmas 1, 4, 5, 6 and the parallelogram are used only in Part 2.
 So (**) concerns exactly the sets $\Omega_0$, and the only properties used are convexity, the normalization, and
 the fact that $E_0$ is a longest vertical chord.
 
@@ -161,7 +164,7 @@ Then $(w,h)\in\mathcal C$, $h>0$ on $(-1,0)$, and $c_p(Q)-c_a(Q)=J_0(w,h)$.
 *Proof.*
 - $w\ge0$ by the inequality above, and $\int w=1-W(-1)\le1$.
 - $h$ is nondecreasing: $u$ is nonincreasing and $g_-$ decreasing, so $g_-(u)$ is nondecreasing; $g_+(\lambda)$ is
-  nondecreasing for the same reason.
+  nondecreasing because $\lambda$ is nondecreasing and $g_+$ increasing.
 - $w+h=\tfrac12\big(g_+(u)+g_-(\lambda)\big)$, and both terms are nonincreasing. So $(w,h)\in\mathcal C$.
 - The densities match: $\sqrt{\varepsilon^2+u^2}+\sqrt{\varepsilon^2+\lambda^2}=(u-\lambda)+g_-(u)+g_+(\lambda)=w+2h$.
 - Insert this into (3.1). Use $\int w=1-W(-1)$, and $\int xw\,dx=W(-1)-A$ (integration by parts; $W$ is absolutely
@@ -200,7 +203,8 @@ Moreover $n'=m_h+\beta\delta_1$, where $m_h$ is the measure defined below (so $h
    $$1-A=\int(1+x)w=\int\tfrac{r^2}2dm_w,\qquad M_a+\tfrac12=\tfrac12\int(1-x^2)w=\int\tfrac{r^2(3-r)}6dm_w,\qquad \int w=\int r\,dm_w\le1,$$
    $$H=\int(1-r)\,dm_h,\qquad X=-\tfrac12\int(1-r)^2dm_h.$$
    The second identity uses $\int_{-1}^{r-1}(1-x^2)dx=r^2-r^3/3$.
-6. *Free part.* $m_f:=m_w-m_h|_{(0,1)}\ge0$ on $(0,1]$. Put $\beta=\int r^2dm_f\le2$ and $n'=m_h+\beta\delta_1$. Then:
+6. *Free part.* $m_f:=m_w-m_h|_{(0,1)}\ge0$ on $(0,1]$. This is a well-defined measure because $m_h$ is finite.
+   Put $\beta=\int r^2dm_f\le\int r^2dm_w=2(1-A)\le1$ and $n'=m_h+\beta\delta_1$. Then:
    - $\int r^2dn'=\int r^2dm_w$ (the atom $h_0\delta_0$ contributes nothing);
    - $\int r^2(3-r)dn'=\int_{(0,1)}r^2(3-r)dm_h+2\beta\le\int r^2(3-r)dm_w$, using $2r^2\le r^2(3-r)$;
    - $\int r\,dn'\le\int r\,dm_w\le1$, using $r^2\le r$;
@@ -227,7 +231,8 @@ So $\sup_{\mathcal C}J_0\le\sup\Psi$ over two-atom measures. Writing $s=\alpha$,
 the constraint becomes $s(1-t)+c\le1$, and
 $$J(s,t,c):=\Psi(s\delta_{1-t}+c\delta_1)=-\frac{3c^2-4cst+6cs-4c+s^2t^4-4s^2t+3s^2+4st^3-4s}{12(1+st)\,(2-c-s(1-t)^2)} .\tag{4.1}$$
 Here $H=st$, $X=-st^2/2$, $A=1-\tfrac{s(1-t)^2}2-\tfrac c2$, and $M=-\tfrac12+\tfrac{s(1-t)^2(2+t)}6+\tfrac c3$.
-These are exactly the values for the shape with $U'\equiv s+c$ and $L'=s\,\mathbf 1_{(-t,0)}$. Formula (4.1) is
+These are exactly the wide-limit ($\varepsilon\to0$) values for normalized slopes $u\equiv s+c$ and
+$\lambda=s\,\mathbf 1_{(-t,0)}$: then $w=c+s\mathbf 1_{(-1,-t)}$, $h=s\mathbf 1_{(-t,0)}$, and $n'=n^*$. Formula (4.1) is
 checked symbolically against an independent direct derivation in `exact_algebra.py`.
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -236,7 +241,7 @@ checked symbolically against an independent direct derivation in `exact_algebra.
 
 **Pentagon face $c=0$** [proved, exact algebra in `exact_algebra.py`]:
 $$J(s,t,0)=\frac{s(1-t)\,[\,4(1+t+t^2)-s(1-t)(3+2t+t^2)\,]}{12(1+st)\,(2-s(1-t)^2)} .$$
-Its critical equations are $\partial_sJ=-12(t-1)E_s/d^2$ and $\partial_tJ=12sE_t/d^2$, where
+Its derivatives are $\partial_sJ=-12(t-1)E_s/d^2$ and $\partial_tJ=12sE_t/d^2$, where $d=12(1+st)(s(1-t)^2-2)$ and
 $$E_s=3s^2t^5-s^2t^4+2s^2t^3+2s^2t^2-9s^2t+3s^2+4st^3+4st^2+4st-12s+8t^2+8t+8,$$
 $$E_t=s^3(t^6-4t^5+3t^4+8t^3-17t^2+12t-3)+s^2(2t^5-20t^4+12t^3+16t^2-22t+12)+s(4t^4-40t^3+12t^2+8t-8)-24t^2 .$$
 Facts, all exact:
@@ -283,13 +288,15 @@ interval of $t^*$ of width $10^{-34}$.
   - $\partial_c\Phi>0$ on $B$, so $\Phi(m,t,c)\ge\Phi(m,t,0)$.
   - The Hessian of $\Phi(\cdot,\cdot,0)$ is positive definite on the $(m,t)$-projection $B_2$: entry $\Phi_{mm}>0$
     and determinant $>0$, both certified (302 sub-boxes).
-  - $\Phi(p^*)=0$ and $\nabla\Phi(p^*)=0$ exactly, since $\nabla\Phi=-\mathrm{Den}\,\nabla J$ at a critical point
-    where $J=\kappa$.
+  - $\Phi(p^*)=0$ and $\partial_m\Phi(p^*)=\partial_t\Phi(p^*)=0$ exactly. Indeed
+    $\nabla_{(m,t)}\Phi=(\kappa-J)\nabla_{(m,t)}\mathrm{Den}-\mathrm{Den}\,\nabla_{(m,t)}J$, and at $p^*$ both
+    $J=\kappa$ and $\nabla_{(m,t)}J(\cdot,\cdot,0)=0$.
   - Taylor's formula with integral remainder on the convex set $B_2$ then gives $\Phi(\cdot,\cdot,0)>0$ on
     $B_2\setminus\{p^*\}$.
 - *Rest of the cube.* A centered (mean-value) enclosure $\Phi(x_0)+\nabla\Phi(\text{box})\cdot(\text{box}-x_0)$ is
   certified $>0$ on 113,105 boxes (maximum depth 40). The smallest certified lower bound is $4.9\cdot10^{-10}$.
-- *Robustness.* A rerun with $DM=2^{-12}$ and a box $B$ of half the size also succeeds.
+- *Robustness.* A rerun with slab $m\le2^{-12}$ and the smaller box
+  $B=[\tfrac{1670}{2048},\tfrac{1673}{2048}]\times[\tfrac{455}{2048},\tfrac{458}{2048}]\times[0,2^{-7}]$ also succeeds.
 
 *Certificate 2* (`certify_bb2.py`, log `certify_bb2.out`). Original coordinates $(s,t,c)\in[0,16]\times[0,1]\times[0,1]$.
 - The polynomial is re-derived from the moment formulas: $\Phi'=2A(1+H)\kappa-[(-A+2X)A-2(1+H)M]$.
@@ -300,11 +307,13 @@ interval of $t^*$ of width $10^{-34}$.
 - On $F\cap\{st\le8\}$ one has $s\le16$, so this covers $F$.
 - There is no degenerate corner in these coordinates, because $2A(1+H)\ge1$.
 
-Either certificate alone, together with (i) (and with (ii) for certificate 2), proves Lemma F. ∎
+Certificate 1 together with (i), or certificate 2 together with (ii), proves Lemma F. Certificate 1 needs (i)
+because the face $t=1$ of $F$ collapses to the segment $\{m=0,t=1\}$, where $\mathrm{Den}=\Phi=0$. ∎
 
 **The ridge** [numerical, `ridge_profile.py`]. $K(c)=\max_{s,t}J(s,t,c)$ decreases almost linearly from $\kappa$ at
 $c=0$ to the trapezoid value $(2-\sqrt3)/3$ at $c=2-2/\sqrt3$, $m\to0$. Near $c=0$, $\kappa-K(c)\approx1.35\cdot10^{-3}c$.
-So the extra-slope direction $c$ is only weakly suboptimal, which is why the certificate needs boxes of side $\sim2^{-13}$.
+So the extra-slope direction $c$ is only weakly suboptimal. This is why the certificate needs deep subdivision near
+$p^*$ (maximum depth 40, i.e. boxes of side about $2^{-13}$).
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -357,9 +366,10 @@ In coordinates $(x,y/\ell)$ with $\ell\to\infty$, the limit shape is a pentagon:
 
 **Mechanism.** In the wide limit the boundary density is $W'+2h$, where $h$ is the half-excess created by the shear.
 - Unsheared ($h\equiv0$): $c_p=-\tfrac12\int W$, and the best is the trapezoid with $c_p-c_a=(2-\sqrt3)/3$.
-  This is also proved here: with $h\equiv0$, Lemma R2 gives $n'=\beta\delta_1$, and then F(i) applies.
-- Shearing adds boundary length on the right ($h=s$ on $[-t,0]$, density $2s$) and removes it on the left (the lower
-  left side becomes horizontal, of length $O(1)$ instead of $O(\ell)$).
+  This is also proved here: with $h\equiv0$, Lemma R2 gives $n'=\beta\delta_1$, i.e. $s=0$, and
+  $J(0,t,c)=c(4-3c)/(12(2-c))\le(2-\sqrt3)/3$ as in F(i).
+- Shearing adds boundary length on the right ($h=s$ on $[-t,0]$, density $2s$) and removes it on the left: on
+  $[-1,-t]$ the lower boundary is horizontal, so its length is $O(1)$ instead of $O(\ell)$.
 - The constraint "$w+h$ nonincreasing" forces a kink of $W$ wherever $h$ jumps.
 - The optimum uses exactly one such kink and no free slope ($c=0$).
 
@@ -373,9 +383,10 @@ The catalog's numerics (0.0902866 sheared limit, 0.09019 pentagon) agree with $\
   polygons ($\ell\in[0.03,3000]$, strip slopes up to $\pm3\ell$, vertical left sides allowed).
 - [numerical] `test_moment_chain.py`: on 2000 random polygons, $c_p-c_a=J_0\le\Psi(n')\le\Psi(n^*)\le\kappa$, with all
   violations at rounding level ($\le1.3\cdot10^{-30}$).
-- [numerical] `polygon_search.py`: Nelder–Mead with 80–150 random restarts per size, directly over polygons with
-  1–6 pieces and free $\varepsilon=1/\ell\in[0,2]$ and shear. Best value $0.0902832<\kappa$, always at
-  $\varepsilon\approx0$. This is consistent with the theorem; the optimizer is crude for $N\ge4$.
+- [numerical] `polygon_search.py`: Nelder–Mead with 80–150 random restarts per size, over admissible polygons with
+  $N\in\{1,2,3,4,6\}$ pieces, free shear and free $\varepsilon=1/\ell\in[0,2]$. The value is computed through the
+  identity of Lemma R1. Best value $0.0902832<\kappa$, always at $\varepsilon\approx0$. This is consistent with the
+  theorem; the optimizer is crude for $N\ge4$.
 - [numerical] The grid and SLSQP scans of $J(s,t,c)$ that located the maximizer before the proof.
 
 ---------------------------------------------------------------------------------------------------------------------

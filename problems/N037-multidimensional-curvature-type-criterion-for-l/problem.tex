@@ -1,0 +1,82 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N037. Multidimensional curvature-type criterion for $L^2$-boundedness of Riesz transforms}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
+\textbf{Source:} F.~Nazarov, A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, in: Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc.\ Sympos.\ Pure Math.\ \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~279--293, DOI~10.1090/pspum/079/2500497 (no arXiv version), \S1, Remark after Theorem~1.2, p.~281 \cite{NV08}. (The remark is absent from the 1999 preprint version, ESI preprint 718.)\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+Context: Theorem~1.1 of \cite{NV08} states that for a compact $E\subset\C$ with $0<\mathcal H^1(E)<\infty$ the Cauchy integral operator is bounded on $L^2(E,\mathcal H^1)$ if and only if (1.1) $\mathcal H^1(E\cap Q)\le C\gamma(E\cap Q)$ for every square $Q$ ($\gamma$ = analytic capacity). Theorem~1.2 is the curvature criterion of \cite{NTV97,Tol99}: boundedness on $L^2(\mu)$ is equivalent to $\mu(Q)\le C\ell(Q)$ and $c^2(\mu|Q)\le C\mu(Q)$ for all squares $Q$; for $\mu=\mathcal H^1|E$ the conditions read (1.5) $\mathcal H^1(E\cap Q)\le C\ell(Q)$ and (1.6) $c^2(E\cap Q)\le C\mathcal H^1(E\cap Q)$, where $c^2$ is Menger curvature. Then (wording as in the published text):
+\begin{quote}
+We will show below that Theorem 1.1 implies easily part 2) of Theorem 1.2. On the other hand, one can deduce Theorem 1.1 from Theorem 1.2, but this requires a much more efforts. [\dots] Another interesting feature of our criterion (1.1) is that one can prove its multidimensional analogs, however, the multi-dimensional analogs of criterion (1.6) from \cite{NTV97}, \cite{Tol99} are not known now (because they involve the notion of Menger's curvature that did not yet get multi-dimensional understanding).
+\end{quote}
+\noindent\hfill --- \cite[\S1, p.~281]{NV08}
+
+\subsection*{Precise restatement}
+Let $1\le m<n$ be integers and let $\mu$ be a positive Radon measure on $\R^n$ with $\mu(B(x,r))\le C_0r^m$ for all $x\in\R^n$, $r>0$. The $m$-dimensional Riesz transform is $R^m_\mu f(x)=\int\frac{x-y}{|x-y|^{m+1}}f(y)\,d\mu(y)$; it is \emph{bounded on $L^2(\mu)$} if its truncations $R^m_{\mu,\varepsilon}$ (integration over $|x-y|>\varepsilon$) are bounded on $L^2(\mu)$ uniformly in $\varepsilon>0$. For a ball $B(x,r)$ let
+\[\beta_{\mu,2}(x,r)^2=\inf_{L}\frac1{r^m}\int_{B(x,r)}\Bigl(\frac{\operatorname{dist}(y,L)}{r}\Bigr)^2d\mu(y),\]
+the infimum over affine $m$-planes $L$, and for a cube $Q$ define the Jones energy
+\[\mathcal J_m(\mu,Q)=\int_Q\int_0^\infty\beta_{\mu|_Q,2}(x,r)^2\,\frac{\mu(Q\cap B(x,r))}{r^m}\,\frac{dr}{r}\,d\mu(x).\]
+\begin{problem*}
+Find a geometric (curvature-type) condition on $\mu$ that is necessary and sufficient for $R^m_\mu$ to be bounded on $L^2(\mu)$, for $m=n-1$ and, more generally, for $1<m<n$. In the now-standard formulation (the source does not prescribe the form of the criterion): is it true that $R^m_\mu$ is bounded on $L^2(\mu)$ if and only if $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for every cube $Q\subset\R^n$? The open part is the necessity (``only if'') for $1<m<n-1$.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Capacity criteria (source).} Besides Theorem~1.1, \cite[\S6, Theorem~6.2]{NV08} proves the multidimensional analogue of (1.1): for compact $E\subset\R^n$ with $0<\mathcal H^{n-1}(E)<\infty$, the $(n-1)$-dimensional Riesz transform is bounded on $L^2(E,\mathcal H^{n-1})$ if and only if $\mathcal H^{n-1}(E\cap Q)\le C\gamma(E\cap Q)$ for every cube $Q$, where $\gamma$ is the Lipschitz harmonic capacity. This criterion is not geometric.
+\item \emph{Sufficiency, all $m$.} Girela-Sarri\'on \cite{GS19}: if $\mu(B(x,r))\le C_0r^m$ and $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$, then all $m$-dimensional singular integral operators with smooth odd kernels are bounded on $L^2(\mu)$.
+\item \emph{Codimension one ($m=n-1$): solved.} D\k{a}browski--Tolsa and Tolsa \cite{DT26,DT21,Tol21}: for every Radon measure $\mu$ on $\R^{n}$ with $\mu(B(x,r))\le r^{n-1}$,
+\[\|R^{n-1}\mu\|_{L^2(\mu)}^2+\|\mu\|\approx\int\!\!\int_0^\infty\beta_{\mu,2}(x,r)^2\,\frac{\mu(B(x,r))}{r^{n-1}}\,\frac{dr}{r}\,d\mu(x)+\|\mu\|,\]
+with constants depending only on $n$; the direction $\lesssim$ is \cite{GS19}. Applied to the restrictions $\mu|_Q$ (with the $T1$ theorem for the antisymmetric Riesz kernel), this characterizes $L^2(\mu)$-boundedness of $R^{n-1}_\mu$ by the condition in the Problem.
+\item \emph{$m=1$:} fully characterized by the Menger-curvature method; for $n=2$ (Cauchy transform) this is Theorem~1.2 above \cite{NTV97,Tol99}.
+\item \emph{Larger classes of kernels, all integer $m$.} Jaye--Nazarov--Tolsa \cite{JNT18}: if all singular integral operators of Mattila--Preiss type (kernels $\frac{x}{|x|^{m+1}}\psi(|x|)$ with $|\psi^{(k)}(t)|\le C_kt^{-k}$), or the associated square function, are bounded on $L^2(\mu)$, then $\mathcal J_m(\mu,Q)\le C\mu(Q)$ for all cubes $Q$.
+\item \emph{AD-regular case.} For $m$-AD-regular $\mu$ with $2\le m\le n-2$, necessity would follow from the David--Semmes problem in higher codimension, which is claimed only in an unrefereed 2026 preprint \cite{UR26} (see problem N046; not counted as solved).
+\item \emph{What remains:} the necessity of the $\beta$-number (Jones energy) condition for $L^2(\mu)$-boundedness of $R^m_\mu$ when $1<m<n-1$, for general measures with $m$-growth (and, in the refereed literature, even for AD-regular measures).
+\item \emph{Most recent confirmation of openness:} Mattila's survey \cite{Mat23}: ``The validity of `$\gtrsim$' in Theorem DT21 for $1<m<n-1$ is an open question, as it should be, since the David-Semmes conjecture is then open.'' No result for general measures was found through 2026-12-06.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NV08} F.~Nazarov, A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, in: Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc.\ Sympos.\ Pure Math.\ \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2008, 279--293. DOI~10.1090/pspum/079/2500497.
+\bibitem{NTV97} F.~Nazarov, S.~Treil, A.~Volberg, \emph{Cauchy integral and Calder\'on--Zygmund operators on nonhomogeneous spaces}, Int.\ Math.\ Res.\ Not.\ \textbf{1997}, no.~15, 703--726.
+\bibitem{Tol99} X.~Tolsa, \emph{$L^2$-boundedness of the Cauchy integral operator for continuous measures}, Duke Math.\ J.\ \textbf{98} (1999), no.~2, 269--304.
+\bibitem{GS19} D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\R^d$}, J.\ Anal.\ Math.\ \textbf{137} (2019), no.~1, 339--372. DOI~10.1007/s11854-018-0075-2; arXiv:1505.07264.
+\bibitem{DT21} D.~D\k{a}browski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform satisfying a subcritical Wolff-type energy condition}, arXiv:2106.00303 (2021).
+\bibitem{Tol21} X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem for Lipschitz harmonic functions}, arXiv:2106.00680 (2021).
+\bibitem{DT26} D.~D\k{a}browski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{321} (2026), no.~1634. DOI~10.1090/memo/1634 (published version of \cite{DT21,Tol21}).
+\bibitem{JNT18} B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112. DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754.
+\bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw.
+\bibitem{Mat23} P.~Mattila, \emph{Rectifiability: a survey}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{483}, Cambridge Univ.\ Press, 2023; arXiv:2112.00540.
+\end{thebibliography}
+\end{document}

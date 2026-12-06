@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N194. Invariant random $\chi$-colourings of Cayley graphs (Lyons--Schramm)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: invariant random processes on Cayley graphs; colourings).\\
+\textbf{Source:} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}. Section~5 ``Open Questions'', second paragraph (p.~14 of arXiv v3). The question is due to R.~Lyons and O.~Schramm (1997, unpublished).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Related to this is a simpler question due to Lyons and Schramm in 1997 (unpublished): If $G$ is a Cayley graph of chromatic number $\chi$, then is there a random invariant $\chi$-coloring? It is easy to show a positive answer when $G$ is amenable. Conley and Kechris (2009) prove some general results on invariant coloring, as well as a version of our Proposition~3.3, discovered independently.
+\end{quote}
+\noindent --- \cite[Section~5, p.~14]{LN}; Conley and Kechris (2009) $=$ \cite{CK}. Proposition~3.3 of \cite{LN} is the factor version of the Hoffman bound for independent sets. ``This'' refers to the factor-of-i.i.d.\ chromatic number (problem N193).
+
+\subsection*{Precise restatement}
+Let $\Gamma$ be a finitely generated group, $S=S^{-1}\not\ni1$ a finite generating set, and $G=\mathrm{Cay}(\Gamma,S)$ the Cayley graph ($g\sim gs$, $s\in S$), on which $\Gamma$ acts by left multiplication. Let $\chi=\chi(G)<\infty$ be its chromatic number.
+
+\begin{question*}
+Is there a $\Gamma$-invariant probability measure on the set of proper $\chi$-colourings of $G$, i.e.\ a random proper colouring $f:\Gamma\to\{1,\ldots,\chi\}$ whose law is invariant under $f\mapsto f(\gamma^{-1}\,\cdot)$ for all $\gamma\in\Gamma$? (No mixing or factor requirement is imposed.)
+\end{question*}
+
+\noindent If $\Gamma$ is amenable the answer is yes: average a fixed proper $\chi$-colouring over F\o{}lner sets and take a weak limit.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{What is claimed, and by whom.} A.~Ferudun \cite{Fer}, in an unrefereed AI-assisted preprint (12 Oct 2026), claims a \emph{negative} answer. The example is
+\[
+\Gamma=(C_5*(C_2\times C_2))\times C_2=(\langle a\rangle*\langle b,c\rangle)\times\langle t\rangle,\qquad S=\{a^{\pm1},\,a^{\pm1}t,\,bt,\,ct,\,bct\}.
+\]
+The $7$-regular Cayley graph $X$ has $\chi(X)=3$ but no $\Gamma$-invariant random proper $3$-colouring; its invariant chromatic number is $4$. The proof:
+\begin{itemize}
+\item Each coset of $\langle a,t\rangle$ induces a $5$-cycle blown up by the independent pairs $\{g,gt\}$. In any proper $3$-colouring at least $4$ of these $5$ pairs are monochromatic.
+\item Each coset of $\langle b,c,t\rangle$ induces $K_{4,4}$ minus a perfect matching, the removed matching consisting of the pairs $\{g,gt\}$. In any proper $3$-colouring at most $1$ of these $4$ pairs is monochromatic.
+\item For an invariant random proper $3$-colouring $f$, $q=\P(f(g)=f(gt))$ does not depend on $g$. Taking expectations in the two coset types gives $5q\ge4$ and $4q\le1$, a contradiction.
+\item $\chi(X)=3$ by greedy extension along the tree of cosets, and a finite quotient gives an invariant random $4$-colouring.
+\end{itemize}
+\item \textbf{Why it is not counted as solved.} The only source is an unrefereed AI-assisted preprint (a Zenodo deposit, DOI 10.5281/zenodo.23309993); there is no refereed confirmation and no independent human write-up. The argument is short and elementary. The openness check went through all of it, re-derived the $3$-colourability, and found no gap. An online AI-assisted verification report on the preprint also exists. Under the collection's status policy, a claim resting only on such sources is recorded as UNCLEAR.
+\item \textbf{Positive results.} Yes for amenable groups (invariant-mean argument, as noted in the source). On regular trees ($\chi=2$) an invariant ergodic $2$-colouring exists \cite{LN}. Conley and Kechris \cite{CK} prove general results on invariant colourings and measurable chromatic numbers.
+\item \textbf{Most recent confirmation of openness (before the claim).} The question is listed as open in the Kechris--Marks survey \cite[Problem~6.66]{KM} (2020 version) and in M.~Ab\'ert's problem list \cite[Question~31]{Abert}. Searches of arXiv, the web and citation indices (December 2026) found no other answer.
+\item \textbf{What would settle the status.} An independent (refereed or human-checked) write-up of the one-page argument above. Natural follow-ups are torsion-free or one-ended counterexamples.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{LN} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+\bibitem{CK} C.~T.~Conley, A.~S.~Kechris, \emph{Measurable chromatic and independence numbers for ergodic graphs and group actions}, Groups Geom.\ Dyn.\ \textbf{7} (2013), no.~1, 127--180 (preprint 2009).
+\bibitem{Fer} A.~Ferudun, \emph{A Cayley graph with chromatic number three and no invariant random three-coloring}, preprint (12 Oct 2026), DOI 10.5281/zenodo.23309993.
+\bibitem{KM} A.~S.~Kechris, A.~S.~Marks, \emph{Descriptive graph combinatorics}, survey (version of October 2020).
+\bibitem{Abert} M.~Ab\'ert, problem list on groups, graphs and measurable dynamics (online), Question~31.
+\end{thebibliography}
+\end{document}
