@@ -523,3 +523,15 @@ Results:
 ### Compilation
 
 A copy compiled in `/tmp/audit2r/build` with pdflatex over three passes. There were no errors, no warnings, no overfull or underfull boxes, and no undefined references or citations. The output has 10 pages, no "??" appears, and its text (via pdftotext) is identical to the shipped `main.pdf`.
+
+### Addendum: N1 has been applied
+
+After I wrote this re-review, commit c364e6a changed the two Table 2 entries on lines 370 and 372 to 1.83239 and 2.39406. This is the preferred fix for N1. I checked the following:
+
+* This is the only change to `main.tex` since the version re-reviewed above. The new md5 is 9980951a…, and `code/` is unchanged.
+* A copy compiles cleanly in `/tmp/audit2r/build2`: three passes, no warnings, no overfull or underfull boxes, 10 pages.
+* Its text is identical to the new `main.pdf` (md5 3d8b3789…). It differs from the re-reviewed version only in those two numbers.
+
+All six ‖D_N‖_1 entries are now upper bounds rounded up, as the rule on line 328 states.
+
+**Verdict for the current version: PASS.**

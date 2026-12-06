@@ -173,3 +173,4 @@
 - 2026-12-06 08:45 PT — Problem PDFs N181, N138, N066 synced with verified results (N181 paper final; N138, N066 papers in preparation).
 - 2026-12-06 08:49 PT — basin-tails paper written (13 pp.); two independent paper audits launched.
 - 2026-12-06 08:59 PT — mps paper: audit 1 re-review PASS WITH MINOR REVISIONS (two table entries rounded to nearest instead of up); fixed (1.83239, 2.39406); round-2 confirmation launched.
+- 2026-12-06 09:04 PT — EIGHTEENTH FINAL PAPER: paper/mps-inequality (10 pp.) passed two independent paper audits (both re-reviews PASS). N138 updated (paper final).

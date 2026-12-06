@@ -1864,7 +1864,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (question open): C(1) = lim_{Δ↓1} C(Δ), so the question is equivalent to Nazarov''s constants staying bounded as Δ ↓ 1; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2) (dilated near-extremizers of Hardy''s inequality; C_Z ≤ 1/π for integers; also 2/π² via arithmetic progressions); Nazarov''s diagonal-dominance step provably fails at Δ = 1 (bounded windows)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (question open): C(1) = lim_{Δ↓1} C(Δ), so the question is equivalent to Nazarov''s constants staying bounded as Δ ↓ 1; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2) (dilated near-extremizers of Hardy''s inequality; C_Z ≤ 1/π for integers; also 2/π² via arithmetic progressions); Nazarov''s diagonal-dominance step provably fails at Δ = 1 (bounded windows); paper final'
   openness_file: catalog/openness/E1_uncertainty.md
   target: mps-inequality
 - id: N139
