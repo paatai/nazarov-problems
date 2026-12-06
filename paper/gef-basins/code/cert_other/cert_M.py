@@ -1,7 +1,8 @@
 """Certificate for the M-configuration (a saddle whose two ascending separatrices end at the same maximum).
 
 g_M(z) = (z - 3/10) ((2z/5)^12 - 1).
-Claim: for every entire f with sup_{|z| <= R0+1} |f - g_M| <= eps (R0 = 3, eps = 2^-30):
+Claim: for every entire f with sup_{|z| <= R0+1} |f - g_M| <= eps, that is sup_{|z| <= 4} |f - g_M| <= 2^-30
+(R0 = 3, eps = 2^-30; every enclosure lies in the certified region |z| < R0 = 3):
   (i)   U_f has exactly one critical point m_f in D(m~, R_m); it is a strict local maximum;
   (ii)  U_f has exactly one critical point sigma_f in the block R_sigma; it is a saddle;
   (iii) the connected component of {U_f > c} containing sigma_f (c < U_f(sigma_f)) is covered by the

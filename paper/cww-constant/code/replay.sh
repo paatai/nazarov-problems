@@ -19,6 +19,8 @@ run out_check_lower.txt        python3 check_lower.py rf2f.npz
 run out_upper_verify_p21.txt   python3 upper_verify.py rf2f.npz 21 14 192
 # enclosures W(x) <= B(x) <= W(lam x) at sample points, and kink listing (numerical)
 run out_structure_p21.txt      python3 structure.py rf2f.npz 21
+# the same enclosures, rounded outward to the decimals quoted in the paper
+run out_enclosure_table.txt    python3 enclosure_table.py rf2f.npz 21
 # explicit constants (ball arithmetic)
 run out_constants.txt          python3 constants.py
 # negative controls
@@ -26,6 +28,7 @@ run out_negclaim.txt           bash -c 'for p in 21 30 34; do python3 negclaim.p
 run out_negtest_p34.txt        python3 negtest_full.py rf2f.npz 34 192 30000
 # floating-point cross-checks of the verifier (evidence only)
 run out_selftest1.txt          python3 upper_selftest.py rf2f.npz 21 14
+run out_range_recheck.txt      python3 range_recheck.py out_selftest1.txt rf2f.npz 21 14
 run out_selftest2.txt          python3 upper_selftest2.py
 run out_selftest3.txt          python3 upper_selftest3.py
 run out_selftest4.txt          python3 upper_selftest4.py rf2f.npz 21 14
@@ -33,7 +36,7 @@ run out_selftest4.txt          python3 upper_selftest4.py rf2f.npz 21 14
 run out_survey.txt             python3 structure_survey.py rf2f.npz 0.01
 rm -f survey_rows.npy
 run out_chain.txt              python3 chain_value.py
-# control: the same W fails at p = 22 (about 12 minutes on 8 cores)
+# control: the verifier does not certify the same W at p = 22 (about 10 minutes on 8 cores)
 run out_upper_verify_p22.txt   python3 upper_verify.py rf2f.npz 22 14 192
 rm -rf __pycache__
 md5sum *.py *.npz replay.sh > MD5SUMS.txt

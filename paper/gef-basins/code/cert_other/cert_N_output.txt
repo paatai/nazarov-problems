@@ -13,9 +13,11 @@ T_K endpoints in D(b, rT): True  (|L_K-b|=0.0795, |R_K-b|=0.0795)
 polygon: 1238 vertices, signed area 0.14001 (positive = counterclockwise)
 polygon simple (exact): True  (107103 candidate pairs)  (0.2s)
 winding number of f along the polygon = 0: True  (arg change in [-4.550e-07, 4.550e-07], 1239 pieces)  (0.3s)
+tube cover: grid h = 2^-7, 448 squares meet an edge, 2081 interior squares, 18 inside the open disk D(b, rT) omitted
+grad U != 0 and f != 0 on every square meeting the tube outside int D(b, rT): True  (2511 squares, 2511 pieces, fail_at=None)  (0.5s)
 min distance of wall vertices to sigma: 0.0345
-ALL N-CHECKS PASSED  (enclosure calls 8226, 0.3s)
+ALL N-CHECKS PASSED  (enclosure calls 13248, 0.5s)
 
-real	0m0.407s
-user	0m1.057s
-sys	0m0.024s
+real	0m0.644s
+user	0m1.168s
+sys	0m0.020s

@@ -1,0 +1,54 @@
+/workspace/targets/energy-chain/code_D/d04_zopt.py:88: RuntimeWarning: overflow encountered in exp
+  return np.log(np.sum(np.exp(soft * evs))) / soft
+/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py:870: RuntimeWarning: invalid value encountered in subtract
+  np.max(np.abs(fsim[0] - fsim[1:])) <= fatol):
+/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py:3572: RuntimeWarning: invalid value encountered in scalar subtract
+  if (fx2 - fval) > delta:
+/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py:3582: RuntimeWarning: invalid value encountered in scalar subtract
+  if 2.0 * (fx - fval) <= bnd:
+Traceback (most recent call last):
+  File "/workspace/targets/energy-chain/code_D/d04_zopt.py", line 110, in <module>
+    hard, z = run_opt(t0, fixed_p)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/energy-chain/code_D/d04_zopt.py", line 98, in run_opt
+    res = minimize(objective, res.x, method="Powell", options=dict(maxiter=20000, xtol=1e-6, ftol=1e-9))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 775, in minimize
+    res = _minimize_powell(fun, x0, args, callback, bounds, **options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 3567, in _minimize_powell
+    fval, x, direc1 = _linesearch_powell(func, x, direc1,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 3243, in _linesearch_powell
+    res = _recover_from_bracket_error(_minimize_scalar_brent,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 3136, in _recover_from_bracket_error
+    res = solver(fun, bracket, args, **options)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 2735, in _minimize_scalar_brent
+    brent.optimize()
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 2500, in optimize
+    xa, xb, xc, fa, fb, fc, funcalls = self.get_bracket_info()
+                                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 2467, in get_bracket_info
+    xa, xb, xc, fa, fb, fc, funcalls = bracket(func, args=args)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 3032, in bracket
+    fa = func(*(xa,) + args)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 3236, in myfunc
+    return func(p + alpha*xi)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/optimize/_optimize.py", line 561, in function_wrapper
+    fx = function(np.copy(x), *(wrapper_args + args))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/energy-chain/code_D/d04_zopt.py", line 87, in objective
+    evs = np.array([maxeig(P, vals, k1, k2, p)[0] for P in phases])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/energy-chain/code_D/d04_zopt.py", line 72, in maxeig
+    ev, vec = eigh_tridiagonal(diag, off, select="i", select_range=(m - 1, m - 1))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/_lib/_util.py", line 1102, in wrapper
+    @functools.wraps(f)
+
+KeyboardInterrupt

@@ -8,8 +8,8 @@ ys = 0.267770000000, wall vertices 727, last (1.3522577238471356+0.1268917181230
 (T) grad U != 0 on cover of T minus disk: True  (2166 top cells)
 total boxes evaluated: 5095 ; failures: []
 ALL CHECKS PASSED
-time 5.5 s
+time 5.8 s
 
-real	0m5.892s
-user	0m6.936s
-sys	0m0.076s
+real	0m6.222s
+user	0m7.202s
+sys	0m0.048s

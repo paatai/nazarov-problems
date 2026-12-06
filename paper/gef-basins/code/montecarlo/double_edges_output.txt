@@ -1,3 +1,7 @@
+Stored results of verify_double.py for the two double edges of Section 11. Rerunning the first command
+reproduces every numerical field; the note field of the current program names the maxima m1, m2
+instead of m_up, m_down.
+
 $ python3 verify_double.py   (sample 201963; writes results/double_201963_independent.json)
 {
  "seed": 201963,

@@ -19,6 +19,6 @@ sanity parity: (0,0.3) in P_B: False  (0, 0.8) in P_B: True
 total Pert evaluations 16527, time 1.6 s
 ALL CHECKS PASSED
 
-real	0m1.759s
-user	0m1.962s
-sys	0m0.473s
+real	0m1.705s
+user	0m1.842s
+sys	0m0.505s

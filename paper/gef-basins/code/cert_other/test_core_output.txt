@@ -6,7 +6,11 @@ left wall as left: True  as right: False
 krawczyk at 0.5+0.5j: False
 rouche at 0.8: False  trap outward at b: False
 cone block 0.3x0.3: False
+unit square: 32 edge and 4 interior squares? True
+grad != 0 cover around sigma: False
+grad != 0 cover around b: False
+grad != 0 cover right of T0: True
 
-real	0m0.195s
-user	0m0.851s
+real	0m0.189s
+user	0m0.724s
 sys	0m0.020s

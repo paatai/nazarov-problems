@@ -6,6 +6,7 @@ W+ seg with LEFT normal (wrong side): False
 W+ seg ascending inflow (wrong flow): False
 Re w<-1 on Q+ with eps=1e-2: True
 U_y>0 top of Q+ with eps=1e-2: False
+ALL NEGATIVE CONTROLS BEHAVE AS EXPECTED
 D: top side of Q+ with flipped sign (U_y<0)                    EXPECTED (fails)
 D: Re w<-1 on a box around the zero 1.432                      EXPECTED (fails)
 D: Rouche |g|>eps on a circle through the zero sqrt(2.05)      EXPECTED (fails)

@@ -1,4 +1,4 @@
-"""Validation of the numerics (see computation.md, section 'Validation')."""
+"""Validation of the numerics (Section 11 of the paper, paragraph 'Validation')."""
 import os
 import sys
 

@@ -53,5 +53,6 @@ for R in Rs:
         report["runs"].append(rec)
         print(json.dumps(rec, indent=1, default=float)[:4000])
 here = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(here, "results"), exist_ok=True)
 with open(os.path.join(here, "results", f"double_{seed}.json"), "w") as fh:
     json.dump(report, fh, indent=1, default=float)

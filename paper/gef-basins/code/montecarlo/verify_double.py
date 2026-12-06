@@ -143,5 +143,6 @@ if __name__ == "__main__":
                    "= maxima [m (lens), m1, m2] (indices 0,1,2); -1 = not reached within the arc length limit")
     print(json.dumps(out, indent=1))
     here = os.path.dirname(os.path.abspath(__file__))
+    os.makedirs(os.path.join(here, "results"), exist_ok=True)
     with open(os.path.join(here, "results", f"double_{SEED}_independent.json"), "w") as fh:
         json.dump(out, fh, indent=1)

@@ -11,6 +11,6 @@ cover (13862 cells)          PASS
 mpmath.iv evaluations: 17073, time 3.4 s
 ALL IV CHECKS PASSED
 
-real	0m3.596s
-user	0m4.242s
-sys	0m0.008s
+real	0m3.575s
+user	0m4.009s
+sys	0m0.016s

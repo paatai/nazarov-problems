@@ -67,5 +67,6 @@ if __name__ == "__main__":
     tot["hist_bridges_per_max"] = dict(sorted(h.items()))
     tot["seed0"], tot["nseeds"], tot["window"] = seed0, nseeds, RW
     print(tot)
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results"), exist_ok=True)
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "bridges_check.json"), "w") as fh:
         json.dump(tot, fh, indent=1)

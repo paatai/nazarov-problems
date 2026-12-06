@@ -1,0 +1,909 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Asymptotic normality of linear statistics of random complex zeroes for rough test functions},pdfauthor={Paata Ivanisvili},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ub}{\bar U}
+\newcommand{\nb}{\bar n}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Pt}{\mathsf P}
+\newcommand{\Zt}{\mathsf Z}
+\newcommand{\dA}{\,dA}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spt}{spt}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\raggedbottom
+
+\begin{document}
+
+\title[Normality of rough linear statistics of random zeroes]{Asymptotic normality of linear statistics of random complex zeroes for rough test functions}
+\author{Paata Ivanisvili}
+
+\subjclass[2020]{Primary 60G55; Secondary 30B20, 60F05, 60G15}
+\keywords{Gaussian entire function, random zeroes, linear statistics, asymptotic normality, cumulants, H\"older functions}
+
+\begin{abstract}
+Let $n(R,h)=\sum_a h(a/R)$ be the linear statistic of the zero set of the Gaussian entire function, and let $\sigma(R,h)^2$ be its variance. Let $0\le\alpha\le1$, let $h$ be compactly supported with H\"older seminorm $[h]_\alpha$, and put $[h]_0=2\|h\|_\infty$. We prove that the cumulants satisfy $|\kappa_k(n(R,h))|\le C_k[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2$ for all $k\ge3$. Hence $R^\alpha\sigma(R,h)\to\infty$ implies asymptotic normality, which answers a question of Nazarov and Sodin. For bounded $h$ the condition reads $\sigma(R,h)\to\infty$. We also prove that every non-zero compactly supported Lipschitz function, in particular every compactly supported $C^1$ function, has asymptotically normal linear statistics; this answers a second question of Nazarov and Sodin. Their third question concerns test functions of negative smoothness $\alpha\in(-1,0)$, and we treat it in three readings. Put $p=2/|\alpha|$. For $h\in L^p$, asymptotic normality holds as soon as $\liminf_{R\to\infty} R^{-2/p}\sigma(R,h)>0$. For $h$ in weak $L^p$ it holds when $R^{-2/p}\sigma(R,h)\to\infty$, and an example shows that this condition cannot be weakened. In the H\"older--Zygmund space $B^{\alpha}_{\infty,\infty}$, by contrast, the expected statement fails for every $\alpha\in(-1,0)$. The main tool is a bound on the joint cumulants of the logarithmic potential and the zero counting measure in terms of $L^k$ norms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Linear statistics of random zeroes}
+The Gaussian entire function is
+\[
+F(z)=\sum_{k\ge0}\zeta_k\frac{z^k}{\sqrt{k!}},
+\]
+where $\zeta_0,\zeta_1,\dots$ are independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|w|^2}$ on $\C$. Its covariance is $\E F(z)\overline{F(w)}=e^{z\bar w}$. Its zero set $\cZ_F$ is a translation-invariant point process in $\C\cong\R^2$ of intensity $1/\pi$ \cite{ST04,HKPV09}. For a real function $h$ on $\R^2$ and $R>0$ we consider the linear statistic, its centring and its variance:
+\[
+n(R,h)=\sum_{a\in\cZ_F}h\Big(\frac aR\Big),\qquad \nb(R,h)=n(R,h)-\E n(R,h),\qquad \sigma(R,h)^2=\Var n(R,h).
+\]
+Following \cite{NS11}, we say that $h$ is \emph{normal}, or that the linear statistics of $h$ have asymptotically normal fluctuations, if $\nb(R,h)/\sigma(R,h)$ converges in distribution to the standard Gaussian law $N(0,1)$ as $R\to\infty$.
+
+For $0<\alpha\le1$ put $[h]_\alpha=\sup_{x\ne y}|h(x)-h(y)|/|x-y|^\alpha$. Let $C^\alpha_0$ be the class of real compactly supported functions $h$ with $[h]_\alpha<\infty$. Thus $C^1_0$ consists of the compactly supported Lipschitz functions, and it contains every compactly supported continuously differentiable function. As in \cite{NS10}, $C^0_0$ denotes the class of real bounded measurable compactly supported functions; for these we put $[h]_0=2\|h\|_\infty$.
+
+The asymptotics of the variance was found by Forrester and Honner \cite{FH99} for $h\in C^2_0$ and for indicator functions of smooth domains. An exact formula for $h\in L^1\cap L^2$ was given by Nazarov and Sodin \cite[Theorem~1.1]{NS11} (Theorem~\ref{thm:variance} below). The zeros are hyperuniform: $\sigma(R,h)^2=o(R^2)$ for every $h\in L^1\cap L^2$ \cite[Corollary~2.5]{NS11}, and $\sigma(R,h)^2\asymp R^{-2}$ for $h\in C^2_0$, $h\not\equiv0$. Sodin and Tsirelson \cite{ST04} proved that every $h\in C^2_0$ with $h\not\equiv0$ is normal, using the method of moments and a diagram technique. Nazarov and Sodin observed that their argument extends to the Sobolev space $W^2_2$ \cite[footnote~1]{NS11}, and proved the following \cite[Theorem~1.2]{NS11}:
+\begin{quote}
+Suppose that $h\in C^\alpha_0$ with some $\alpha >0$, and that for some $\epsilon>0$ and each sufficiently big $R$, we have $\sigma (R, h)>R^{-\alpha+\epsilon}$. Then the linear statistics $n(R, h)$ have asymptotically normal fluctuations.
+\end{quote}
+Since $\sigma(R,h)\ge c(h)R^{-1}$ for every $h\not\equiv0$, every non-zero $h\in C^\alpha_0$ with $\alpha>1$ is normal \cite[Corollary~1.3]{NS11}. The condition on $\sigma$ cannot simply be dropped. For $0<\alpha<1$ the function $|x|^\alpha\psi(x)$, where $\psi$ is a radial cut-off equal to $1$ near the origin, has $R^\alpha\sigma(R,h)\to c_\alpha>0$ and is not normal \cite[Proposition~5.2]{NS11}. For bounded test functions, Nazarov and Sodin \cite[Theorem~1.5]{NS12} proved normality when $\sigma(R,h)\ge R^\delta$ for some $\delta>0$. That theorem holds for every point process with bounded and clustering correlation functions, and $\cZ_F$ is such a process.
+
+In \cite[\S1.4, ``Few questions'']{NS11}, Nazarov and Sodin wrote:
+\begin{quote}
+We do not know whether asymptotic normality holds for all functions $h\in C^1_0$, or whether the condition $R^\alpha\sigma(R,h)\to\infty$ is already sufficient for asymptotic normality of linear statistics associated with a $C^\alpha_0$-function. Also, we believe that the assertion of Theorem~1.2 can be extended to functions $h\in C^{\alpha}\cap L^2_0$ with $-1<\alpha<0$ but our current techniques seem insufficient to handle this case properly.
+\end{quote}
+Theorem~1.2 here is the result quoted above. The same questions appear in \cite[\S1.3.3]{NS10}. There the condition reads $r^{2\alpha}\Var n(r,h)\to\infty$, and the theorem being extended allows $\alpha\ge0$. We refer to the three questions as Q1 (all $h\in C^1_0$), Q2 (the threshold condition $R^\alpha\sigma(R,h)\to\infty$) and Q3 (negative smoothness).
+
+\subsection{H\"older test functions}
+For a random variable $X$ with finite moments of all orders, $\kappa_k(X)$ denotes its $k$-th cumulant.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge3$ there is a constant $C_k$ such that for all $\alpha\in[0,1]$, all $h\in C^\alpha_0$ and all $R>0$,
+\begin{equation}\label{eq:main}
+|\kappa_k(n(R,h))|\le C_k\,[h]_\alpha^{k-2}\,R^{-\alpha(k-2)}\,\sigma(R,h)^2 .
+\end{equation}
+\end{theorem}
+
+The normalized statistic $\nb(R,h)/\sigma(R,h)$ has mean $0$ and variance $1$. By \eqref{eq:main}, its cumulants of order $k\ge3$ are at most $C_k\big([h]_\alpha/(R^\alpha\sigma(R,h))\big)^{k-2}$ in absolute value. The method of moments gives the following corollary.
+
+\begin{corollary}\label{cor:Q2}
+\textup{(a)} Let $0<\alpha\le1$ and $h\in C^\alpha_0$. If $R^\alpha\sigma(R,h)\to\infty$ as $R\to\infty$, then $h$ is normal. More generally, $\nb(R_j,h)/\sigma(R_j,h)\to N(0,1)$ in distribution along every sequence $R_j\to\infty$ with $R_j^\alpha\sigma(R_j,h)\to\infty$.
+
+\textup{(b)} Every $h\in C^0_0$ with $\sigma(R,h)\to\infty$ is normal.
+\end{corollary}
+
+Part~(a) answers Q2 affirmatively. By \cite[Proposition~5.2]{NS11}, the condition $R^\alpha\sigma(R,h)\to\infty$ cannot be replaced by $R^\alpha\sigma(R,h)\ge c>0$. Part~(b) is the case $\alpha=0$ of Q2 in the form of \cite{NS10}. For the zeros of $F$ it removes the power growth hypothesis $\sigma(R,h)\ge R^\delta$ from \cite[Theorem~1.5]{NS12}.
+
+\begin{theorem}\label{thm:Q1}
+Every compactly supported Lipschitz function $h\not\equiv0$ is normal. In particular every $h\in C^1_0$ with $h\not\equiv0$ is normal.
+\end{theorem}
+
+This answers Q1 affirmatively. If $\int|\lambda|^4|\hat h(\lambda)|^2\dA(\lambda)=\infty$, that is, if $h\notin W^2_2$, then $R\sigma(R,h)\to\infty$ and Corollary~\ref{cor:Q2}(a) with $\alpha=1$ applies. If $h\in W^2_2$, then $R\sigma(R,h)$ has a finite positive limit and Theorem~\ref{thm:main} does not suffice. This case is covered by \cite{ST04} and \cite[footnote~1]{NS11}; we include a short proof based on Theorem~\ref{thm:mixed} below (Proposition~\ref{prop:W22}). For example, $h(x)=|x|\psi(x)$ has $\sigma(R,h)^2\asymp R^{-2}\log R$ (Remark~\ref{rem:xpsi}). Corollary~\ref{cor:Q2}(a) applies to it, while \cite[Theorem~1.2]{NS11} does not.
+
+\subsection{Negative smoothness}
+The class $C^\alpha$ is not defined in \cite{NS11,NS10} for $-1<\alpha<0$. Put $p=2/|\alpha|\in(2,\infty)$. The hypothesis of \cite[Theorem~1.2]{NS11} then reads $\sigma(R,h)>R^{2/p+\eps}$. We consider three readings of $C^\alpha$: the H\"older--Zygmund space $B^\alpha_{\infty,\infty}$, the space $L^p$, and the weak space $L^{p,\infty}$ of functions with $\sup_{t>0}t^p|\{|h|>t\}|<\infty$. Compactly supported functions in $L^p$ or in $L^{p,\infty}$ belong to $B^\alpha_{\infty,\infty}$ (see \S\ref{sec:besov}). The scale $\sigma\approx R^{2/p}$ is the natural threshold for these classes, as the example in part~(c) below shows. We write $D(x,r)$ for the open disc of radius $r$ centred at $x$.
+
+\begin{theorem}\label{thm:Lp}
+Let $2<p<\infty$ and let $h$ be real and compactly supported.
+\begin{enumerate}
+\item[(a)] If $h\in L^p$ and $\liminf_{R\to\infty}R^{-2/p}\sigma(R,h)>0$, then $h$ is normal.
+\item[(b)] If $h\in L^{p,\infty}$ and $R^{-2/p}\sigma(R,h)\to\infty$, then $h$ is normal.
+\item[(c)] Let $0<s<1$ and $h_s(x)=|x|^{-s}\psi(x)$, where $\psi\in C^\infty_c(\R^2)$, $0\le\psi\le1$ and $\psi=1$ on $D(0,\frac12)$. Then $h_s\in L^{2/s,\infty}\setminus L^{2/s}$, $R^{-s}\sigma(R,h_s)$ converges to a limit $c_s\in(0,\infty)$, and $h_s$ is not normal.
+\end{enumerate}
+\end{theorem}
+
+In the readings $L^p$ and $L^{p,\infty}$, therefore, Q3 has a positive answer. The hypothesis $\sigma(R,h)>R^{2/p+\eps}$ implies normality, and for $h\in L^p$ even $\eps=0$ suffices. Part~(c) is the analogue of \cite[Proposition~5.2]{NS11}. It shows that in (b) the condition $R^{-2/p}\sigma(R,h)\to\infty$ cannot be weakened to $\liminf R^{-2/p}\sigma(R,h)>0$. It also shows that the exponent $2/p$ in (a) cannot be lowered: for $0<s<2/p$ we have $h_s\in L^p$ and $\sigma(R,h_s)\asymp R^s$, yet $h_s$ is not normal.
+
+\begin{theorem}\label{thm:besov}
+Let $-1<\alpha<0$. There exist a real compactly supported function $h\in L^2(\R^2)\cap B^\alpha_{\infty,\infty}(\R^2)$ and $\eps>0$ such that $\sigma(R,h)>R^{-\alpha+\eps}$ for all sufficiently large $R$, but $h$ is not normal. More precisely, there is a sequence $R_k\to\infty$ such that every subsequential limit in distribution of $\nb(R_k,h)/\sigma(R_k,h)$ has an atom at $0$.
+\end{theorem}
+
+In the H\"older--Zygmund reading the answer to Q3 is therefore negative. The mechanism is simple. A function $A\cos(Nx_1)\omega(Rx)$ with a fixed profile $\omega$ and $N\ge R$ has $B^\alpha_{\infty,\infty}$ norm at most of order $AN^{\alpha}$. With $A=N^{|\alpha|}$ and $N\gg R$, its linear statistic at scale $R$ is a sum over the $O(1)$ zeros of $F$ in a fixed disc, with variance of order $A^2\gg R^{2|\alpha|}$. This sum vanishes whenever $F$ has no zeros in that disc, an event of positive probability. The function $h$ in Theorem~\ref{thm:besov} is a lacunary sum of such bumps plus a term that keeps the variance large at all scales. It is unbounded and does not belong to $L^{2/|\alpha|,\infty}$, so it lies outside the classes covered by Corollary~\ref{cor:Q2}(b) and Theorem~\ref{thm:Lp}(b).
+
+\subsection{The method}
+Put $F^*(x)=e^{-|x|^2/2}F(x)$ and
+\[
+\Ub(x)=\log|F^*(x)|+\tfrac12\gamma,
+\]
+where $\gamma$ is Euler's constant. Then $\Ub$ is a stationary random field with $\E\Ub(x)=0$ (\S\ref{sec:gef}). For real bounded Borel functions $g,\phi$ with compact support put
+\[
+A_g=\int_{\C}g\,\Ub\dA,\qquad N_\phi=\sum_{a\in\cZ_F}\phi(a).
+\]
+
+\begin{theorem}\label{thm:mixed}
+For every $k\ge2$ there is a constant $C_k$ such that for all real bounded Borel functions $g,\phi$ with compact support,
+\[
+|\kappa_k(A_g+N_\phi)|\le C_k\big(\|g\|_k^k+\|\phi\|_k^k\big).
+\]
+The constant $C_k$ does not depend on the supports of $g$ and $\phi$.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from Theorem~\ref{thm:mixed} and the splitting of Nazarov and Sodin \cite[\S4]{NS11}. Write $h=h_L+h_H$, where $h_L=h*\chi_R$ is a mollification at scale $1/R$. By the Edelman--Kostlan formula, $\nb(R,h_L)=A_g$ with $g=(2\pi R^2)^{-1}(\Delta h_L)(\cdot/R)$, and $n(R,h_H)=N_\phi$ with $\phi=h_H(\cdot/R)$. Nazarov and Sodin showed that $\|h_H\|_\infty\lesssim[h]_\alpha R^{-\alpha}$ and $\|\Delta h_L\|_\infty\lesssim[h]_\alpha R^{2-\alpha}$. From their variance formula they also obtained $\|h_H\|_2^2\lesssim R^{-2}\sigma^2$ and $\|\Delta h_L\|_2^2\lesssim R^2\sigma^2$. With $\|f\|_k^k\le\|f\|_\infty^{k-2}\|f\|_2^2$, Theorem~\ref{thm:mixed} gives \eqref{eq:main} at once. The $L^2$ factors in this interpolation are controlled by $\sigma^2$ itself. The hyperuniformity of $\cZ_F$ therefore enters the bound for every $k$ at once, and no decomposition into almost independent blocks is needed. The argument of \cite{NS11} uses such a decomposition and requires the margin $R^\eps$.
+
+The proof of Theorem~\ref{thm:mixed} adapts the approach of \cite{NS12} to clustering of correlation functions. We work with mixed configurations, which contain ``potential points'' carrying $\Ub$ and ``zero points'' carrying the counting measure. The steps are as follows:
+\begin{itemize}
+\item a weighted Kac--Rice formula \cite{AW09} expresses mixed moments through mixed correlation functions;
+\item the decorrelation estimate \cite[Claim~3.3]{NS12} gives Gaussian decay of their Ursell functions;
+\item a logarithmic majorant controls the singularities that occur when a potential point approaches a zero point;
+\item the H\"older argument of \cite[Claim~4.4]{NS12} gives the bound in terms of $L^k$ norms.
+\end{itemize}
+For $g=0$, Theorem~\ref{thm:mixed} is a minor variant of \cite[Claims~4.1--4.4]{NS12}. Section~\ref{sec:sumrules} sketches a second proof of Theorem~\ref{thm:main}, which uses sum rules for the cumulant measures of $\cZ_F$ instead of mixed configurations.
+
+\subsection{Related work}
+Krishnapur and Yogeshwaran \cite{KY26} prove central limit theorems for stationary point processes whose truncated correlation functions satisfy certain integral identities \cite[Assumption~4.2]{KY26}. Among their results is a theorem for H\"older statistics of order $\alpha\in[0,1]$ \cite[Theorem~4.5]{KY26}, which assumes $\Var\ge CL^{-2\alpha+\eps}$ at scale $L$, that is, the power margin of \cite[Theorem~1.2]{NS11}. For the zeros of $F$ they write that ``we cannot yet claim that Theorem 4.5 is a generalization of [47, Theorem 1.2], as it remains to verify condition (4.3) for zeros of the Gaussian entire function''; here [47] is \cite{NS11}. Zhu and Guo \cite{ZG26} proved these identities for the zeros of $F$, answering the marginal-identity part of a question in \cite{KY26}. These results keep the margin $\eps>0$ and do not address Q1--Q3. As far as we know, Q1--Q3 have not been answered before.
+
+Theorem, claim and section numbers of \cite{NS11}, \cite{NS12} and \cite{KY26} refer to the arXiv versions.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} collects the facts we use. Section~\ref{sec:mixed} proves Theorem~\ref{thm:mixed}. Section~\ref{sec:holder} proves Theorem~\ref{thm:main}, Corollary~\ref{cor:Q2} and Theorem~\ref{thm:Q1}. Sections~\ref{sec:Lp} and \ref{sec:besov} prove Theorems~\ref{thm:Lp} and \ref{thm:besov}. Section~\ref{sec:remarks} contains further remarks.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation and cumulants}
+We write $dA$ for the Lebesgue measure on $\C\cong\R^2$. Norms $\|\cdot\|_q$ refer to $(\R^2,dA)$, and $\|\cdot\|_{L^q(\P)}$ is used for random variables. The Fourier transform is $\hat h(\lambda)=\int h(x)e^{-2\pi i\langle\lambda,x\rangle}\dA(x)$. We put $\log^-t=\max(0,-\log t)$ for $t>0$, and $\log^-0=+\infty$. For a finite set $S$, $\Pi(S)$ is the set of partitions of $S$ into non-empty blocks, $|\pi|$ is the number of blocks of $\pi$, and $[m]=\{1,\dots,m\}$.
+
+For random variables $X_1,\dots,X_k$ with finite moments of all orders, the joint cumulant is
+\[
+\kappa(X_1,\dots,X_k)=\sum_{\pi\in\Pi([k])}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\E\prod_{i\in B}X_i ,
+\]
+and $\kappa_k(X)=\kappa(X,\dots,X)$. The joint cumulant is symmetric and multilinear, and $\kappa_k(X+c)=\kappa_k(X)$ for constants $c$ and $k\ge2$. For $C\subseteq[k]$ write $X_C=(X_i)_{i\in C}$. The family $(\kappa(X_C))_{C}$ is the unique family of numbers satisfying
+\begin{equation}\label{eq:mom-cum}
+\E\prod_{i\in S}X_i=\sum_{\sigma\in\Pi(S)}\prod_{C\in\sigma}\kappa(X_C)\qquad\text{for all non-empty }S\subseteq[k];
+\end{equation}
+uniqueness follows by induction on $|S|$. More generally, for a function $f$ on the non-empty subsets of a finite set, the relations
+\begin{equation}\label{eq:mobius}
+f^T(S)=\sum_{\pi\in\Pi(S)}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}f(B)\quad\text{and}\quad f(S)=\sum_{\pi\in\Pi(S)}\prod_{B\in\pi}f^T(B)\qquad(\text{all }S)
+\end{equation}
+are equivalent, and each determines $f^T$ uniquely (M\"obius inversion on the partition lattice; see \cite[\S4]{NS12}).
+
+We use two criteria for convergence to $N(0,1)$. In both, $X_R$ are random variables with finite moments of all orders and $\E X_R\to0$, $\Var X_R\to1$.
+\begin{itemize}
+\item[(MM)] If $\kappa_k(X_R)\to0$ for every $k\ge3$, then $X_R\to N(0,1)$ in distribution. Indeed, moments are polynomials in cumulants, and the normal law is determined by its moments.
+\item[(J)] (Janson \cite{Jan88}.) The same conclusion holds if $\kappa_k(X_R)\to0$ is assumed only for all $k\ge m$, for some fixed $m\ge3$.
+\end{itemize}
+
+\subsection{The Gaussian entire function}\label{sec:gef}
+We use the following facts.
+
+\smallskip
+\noindent\textbf{(F1) Stationarity.} For $w\in\C$, $T_wF(z)=F(z+w)e^{-z\bar w-|w|^2/2}$ is again a Gaussian entire function, since it is Gaussian with covariance $e^{z\bar z'}$. Moreover $|T_wF(z)|e^{-|z|^2/2}=|F^*(z+w)|$, and $T_wF$ has zero set $\cZ_F-w$. Hence the joint law of $\cZ_F$ and $(|F^*(x)|)_{x\in\C}$ is invariant under translations.
+
+\smallskip
+\noindent\textbf{(F2) The potential.} For each $x$, $F^*(x)$ is a standard complex Gaussian variable, and $|\E F^*(x)\overline{F^*(y)}|=e^{-|x-y|^2/2}$. Since $\E\log|\zeta|=-\gamma/2$ for standard complex Gaussian $\zeta$ \cite[Lemma~2.1]{NS11}, $\Ub(x)$ has the law of $\log|\zeta|+\gamma/2$. In particular $\E\Ub(x)=0$, and $\|\Ub(x)\|_{L^q(\P)}=\|\Ub(0)\|_{L^q(\P)}<\infty$ for all $q<\infty$. By \cite[Lemma~2.2]{NS11},
+\begin{equation}\label{eq:covU}
+\E\,\Ub(x)\Ub(y)=K(x-y),\qquad K(w)=\frac14\sum_{j\ge1}\frac{e^{-j|w|^2}}{j^2},\qquad \|K\|_1=\frac\pi4\zeta(3).
+\end{equation}
+
+\smallskip
+\noindent\textbf{(F3) Edelman--Kostlan formula.} Almost surely $\frac1{2\pi}\Delta\log|F|=\sum_{a\in\cZ_F}\delta_a$ in the sense of distributions \cite[\S2.4]{HKPV09}. Since $\Delta\frac{|x|^2}2=2$, we get $\frac1{2\pi}\Delta\Ub=\sum_a\delta_a-\frac1\pi dA$. Hence, for $\phi\in C^2_c(\R^2)$, almost surely
+\begin{equation}\label{eq:EK}
+N_\phi-\frac1\pi\int\phi\dA=\frac1{2\pi}\int\Delta\phi\,\Ub\dA,\qquad \E N_\phi=\frac1\pi\int\phi\dA .
+\end{equation}
+
+\begin{lemma}\label{lem:nondeg}
+For pairwise distinct $x_1,\dots,x_j,z_1,\dots,z_m\in\C$, the complex Gaussian vector formed by $F(x_1),\dots,F(x_j)$ and $F(z_1),F'(z_1),\dots,F(z_m),F'(z_m)$ is nondegenerate.
+\end{lemma}
+
+\begin{proof}
+Let $L_1,\dots,L_{j+2m}$ be the functionals $f\mapsto f(x_i)$, $f\mapsto f(z_l)$, $f\mapsto f'(z_l)$. If $\sum_uc_uL_uF=0$ almost surely, then, since $L_uF=\sum_k\zeta_kL_u(w^k)/\sqrt{k!}$ with independent $\zeta_k$, we get $0=\E|\sum_uc_uL_uF|^2=\sum_k|\sum_uc_uL_u(w^k)|^2/k!$. So $\sum_uc_uL_u$ vanishes on all polynomials. By Hermite interpolation there are polynomials with arbitrary prescribed values at the $x_i$ and arbitrary prescribed values and first derivatives at the $z_l$. Hence $c=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:simple}
+Almost surely all zeros of $F$ are simple.
+\end{lemma}
+
+\begin{proof}
+Fix a closed disc $K$, its closed $1$-neighbourhood $K'$, and $M>0$, and let $E_M=\{\sup_{K'}|F''|\le M\}$. For $\delta\in(0,1)$ cover $K$ by $O(\delta^{-2})$ discs $D(t_c,\delta)$ with $t_c\in K$. If $F(t)=F'(t)=0$ for some $t\in D(t_c,\delta)$, then on $E_M$, by Taylor's formula, $|F'(t_c)|\le M\delta$ and $|F(t_c)|\le M\delta^2$. By Lemma~\ref{lem:nondeg} the density of $(F(t_c),F'(t_c))$ on $\C^2$ is bounded uniformly in $t_c\in K$, so each such event has probability $O(M^4\delta^6)$. Summing over the discs gives $\P(E_M\cap\{F\text{ has a multiple zero in }K\})=O(M^4\delta^4)$, which tends to $0$ as $\delta\to0$. Finally let $M\to\infty$ and exhaust $\C$ by countably many discs.
+\end{proof}
+
+\smallskip
+\noindent\textbf{(F4) Correlation functions.} For $m\ge1$ and pairwise distinct $z_1,\dots,z_m$, let $W=(F(z_1),\dots,F(z_m))$ and let $p_W$ be its density. Then the $m$-point function of $\cZ_F$ is
+\begin{equation}\label{eq:KR}
+\rho_m(z_1,\dots,z_m)=p_W(0)\,\E\Big[\prod_{l=1}^m|F'(z_l)|^2\,\Big|\,W=0\Big],
+\end{equation}
+where the conditional expectation is defined by Gaussian regression \cite[Corollary~3.4.2]{HKPV09}. In particular $\rho_1=1/\pi$. By \cite[Theorem~1.3]{NS12}, $\rho_m\le C_m$ on $\C^m$ for every $m$. Consequently, for every compact $K\subset\C$ the number $n_F(K)=\#(\cZ_F\cap K)$ has finite moments of all orders, because its factorial moments are $\int_{K^k}\rho_k\le C_k|K|^k$. Hence $N_\phi$ has finite moments of all orders for bounded compactly supported $\phi$. The same holds for $A_g$, by Minkowski's integral inequality and (F2).
+
+\subsection{The variance}
+Let $h\in L^1(\R^2)$. Then $\E\sum_a|h(a/R)|=R^2\|h\|_1/\pi$, so the sum $n(R,h)$ converges absolutely almost surely. If moreover $h\in L^2$, then by (F4),
+\[
+\E\, n(R,|h|)^2\le\frac{R^2}\pi\|h\|_2^2+C_2R^4\|h\|_1^2<\infty .
+\]
+
+\begin{theorem}[{\cite[Theorem~1.1]{NS11}}]\label{thm:variance}
+For real $h\in L^1\cap L^2(\R^2)$ and $R>0$,
+\[
+\sigma(R,h)^2=R^2\int_{\R^2}|\hat h(\lambda)|^2M(\lambda/R)\dA(\lambda),\qquad M(\lambda)=\pi^3|\lambda|^4\sum_{j\ge1}\frac1{j^3}e^{-\pi^2|\lambda|^2/j}.
+\]
+\end{theorem}
+
+It is elementary that there are constants $0<c_M\le C_M<\infty$ with
+\begin{equation}\label{eq:M}
+c_M\min(|\lambda|^4,1)\le M(\lambda)\le C_M\min(|\lambda|^4,1)
+\end{equation}
+(cf.\ \cite[\S1.2]{NS11}). Moreover $M(\lambda)\le\pi^3\zeta(3)|\lambda|^4$, and $R^4M(\lambda/R)$ increases to $\pi^3\zeta(3)|\lambda|^4$ as $R\to\infty$. Since $\widehat{\Delta h}(\lambda)=-4\pi^2|\lambda|^2\hat h(\lambda)$, we obtain for real $h\in L^1\cap L^2$:
+\begin{align}
+&\sigma(R,h)^2\le C_MR^2\|h\|_2^2, \tag{V1}\label{V1}\\
+&\sigma(R,h)^2\le\frac{\zeta(3)}{16\pi}R^{-2}\|\Delta h\|_2^2\quad\text{if }\Delta h\in L^2, \tag{V2}\label{V2}\\
+&\sigma(R,h)^2\ge c_MR^2\int_{|\lambda|\ge R}|\hat h(\lambda)|^2\dA(\lambda). \tag{V3}\label{V3}
+\end{align}
+Thus $h\mapsto\sigma(R,h)=\|\nb(R,h)\|_{L^2(\P)}$ is a seminorm on $L^1\cap L^2$, continuous for the $L^2$ norm, and $\sigma(R,h)>0$ if $h\not\equiv0$. In particular, if $h=\sum_kh_k$ with convergence in $L^1\cap L^2$, then $\nb(R,h)=\sum_k\nb(R,h_k)$ in $L^2(\P)$, and $\sigma(R,h)\le\sum_k\sigma(R,h_k)$.
+
+\smallskip
+\noindent\textbf{(V4)} \emph{Let $g\in L^2(\R^2)$ have compact support. Then $A_g=\int g\Ub\dA$ converges absolutely almost surely, $\E A_g=0$ and $\|A_g\|_{L^2(\P)}\le C_V\|g\|_2$ with $C_V^2=\pi\zeta(3)/4$.}
+
+\smallskip
+Indeed, $\E\int|g||\Ub|\le\|g\|_1\|\Ub(0)\|_{L^1(\P)}<\infty$. By Fubini's theorem, \eqref{eq:covU} and Young's inequality, $\E A_g=0$ and $\E A_g^2=\iint g(x)g(y)K(x-y)\le\|K\|_1\|g\|_2^2$. This is \cite[Remark~2.4]{NS11} with a constant.
+
+\subsection{Tools from Gaussian analysis}
+\noindent\textbf{(D) Decorrelation} \cite[Claim~3.3]{NS12}. For each $k$ there are constants $\Delta_k\ge0$ and $C^\sharp_k$ with the following property. Let $z_1,\dots,z_k\in\C$ and let $[k]=I\sqcup J$ with $I,J\ne\emptyset$ and $d=\min_{i\in I,j\in J}|z_i-z_j|\ge\Delta_k$. Then for all functionals $L^If=\sum_{i\in I}(c_if(z_i)+c'_if'(z_i))$ and $L^Jf=\sum_{j\in J}(c_jf(z_j)+c'_jf'(z_j))$,
+\[
+|\E L^IF\,\overline{L^JF}|\le C^\sharp_ke^{-(d-\Delta_k)^2/2}\big(\E|L^IF|^2+\E|L^JF|^2\big).
+\]
+Applying this to $tL^I$ and $t^{-1}L^J$ and minimizing over $t>0$ gives
+\begin{equation}\label{eq:D}
+|\E L^IF\,\overline{L^JF}|\le r_k(d)\,\|L^IF\|_{L^2(\P)}\|L^JF\|_{L^2(\P)},\qquad r_k(d)=2C^\sharp_ke^{-(d-\Delta_k)^2/2}.
+\end{equation}
+
+\smallskip
+\noindent\textbf{(AW) Weighted Rice formula} \cite[Theorem~6.4]{AW09} (see also \cite[\S11.2]{AT07}). We use the following special case. Let $U\subset\R^d$ be open and let $Z:U\to\R^d$ be a random field such that: $Z$ is Gaussian; almost surely $t\mapsto Z(t)$ is $C^1$; $Z(t)$ has a nondegenerate distribution for each $t\in U$; and $\P\{\exists t\in U: Z(t)=0,\ \det Z'(t)=0\}=0$. Let $Y$ be a random vector in $\R^n$ such that $(Z,Y)$ is jointly Gaussian, and let $g:U\times\R^n\to\R$ be bounded and continuous. Then, for every compact $I\subset U$,
+\[
+\E\sum_{t\in I:\,Z(t)=0}g(t,Y)=\int_I\E\big[|\det Z'(t)|\,g(t,Y)\,\big|\,Z(t)=0\big]\,p_{Z(t)}(0)\,dt,
+\]
+where $p_{Z(t)}$ is the density of $Z(t)$ and the conditional expectation is defined by Gaussian regression.
+
+\smallskip
+\noindent\textbf{(H) Hypercontractivity} \cite[Chapter~V]{Jan97}. If $P$ is a polynomial of degree at most $D$ in the coordinates of a finite-dimensional centred Gaussian vector, then $\|P\|_q\le(q-1)^{D/2}\|P\|_2$ for $q\ge2$. Since $\|P\|_2\le\|P\|_1^{1/3}\|P\|_4^{2/3}$, this gives
+\begin{equation}\label{eq:H}
+\|P\|_2\le3^D\|P\|_1 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{(G) Complex Gaussian vectors.} All vectors formed by values and derivatives of $F$ are circularly symmetric complex Gaussian, since $\E F(z)F(w)=0$. A nondegenerate such vector with covariance $\Gamma=\E GG^*$ in $\C^N$ has density $p_\Gamma(u)=\pi^{-N}(\det\Gamma)^{-1}e^{-u^*\Gamma^{-1}u}$. Conditional laws given a nondegenerate subvector (Gaussian regression) are again centred and circularly symmetric. The conditional variance of $X$ given $W$ equals $\min_a\E|X-a\cdot W|^2$.
+
+\begin{lemma}\label{lem:fock}
+For pairwise distinct $w_1,\dots,w_m\in\C$,
+\[
+\Var\big(F(0)\,\big|\,F(w_1),\dots,F(w_m)\big)\ge\frac1{4^m\,m!}\prod_{l=1}^m\min(1,|w_l|^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cF$ be the Fock space of entire functions $f=\sum_kc_kz^k$ with $\|f\|_\cF^2=\sum_k|c_k|^2k!<\infty$. Its reproducing kernel is $K_w(z)=e^{z\bar w}$, the covariance of $F$. The map $\sum_ia_iF(y_i)\mapsto\sum_i\bar a_iK_{y_i}$ preserves norms, since $\E|\sum_ia_iF(y_i)|^2=\sum_{i,i'}a_i\bar a_{i'}e^{y_i\bar y_{i'}}$. Hence the conditional variance equals $\operatorname{dist}_\cF(K_0,\operatorname{span}\{K_{w_l}\})^2=\sup\{|f(0)|^2:\|f\|_\cF\le1,\ f(w_l)=0\ \forall l\}$. Take $p(w)=\prod_{|w_l|\le1}(w-w_l)\prod_{|w_l|>1}(1-w/w_l)$. Then $p(w_l)=0$ and $|p(0)|=\prod_l\min(1,|w_l|)$. Each factor has the form $a+bw$ with $|a|,|b|\le1$. So $p=\sum_{k\le m}c_kw^k$ with $\sum|c_k|\le2^m$, and $\|p\|_\cF\le\sum_k|c_k|\sqrt{k!}\le2^m\sqrt{m!}$. Testing with $p/\|p\|_\cF$ gives the claim.
+\end{proof}
+
+\section{Mixed configurations: proof of Theorem~\ref{thm:mixed}}\label{sec:mixed}
+
+\subsection{Mixed correlation functions}
+A \emph{configuration} $Y=(x;z)=(x_1,\dots,x_j;z_1,\dots,z_m)$, with $j,m\ge0$ and $n=j+m\ge1$, is a list of pairwise distinct points of $\C$. The $x_i$ are \emph{potential points} and the $z_l$ are \emph{zero points}. Let $\cO_{j,m}\subset\C^j\times\C^m$ be the open set of full measure formed by such lists. We regard $Y$ as a set of $n$ labelled points of two types. For a set $B$ of labels, $Y_B$ is the configuration formed by the points with labels in $B$, with their types. Let $\Pi(Y)$ be the set of partitions of the label set of $Y$.
+
+To $Y\in\cO_{j,m}$ we associate the complex Gaussian vector $G_Y=(V_Y,W_Y)$, where
+\[
+V_Y=(F(x_1),\dots,F(x_j),F'(z_1),\dots,F'(z_m))\in\C^{j+m},\qquad W_Y=(F(z_1),\dots,F(z_m))\in\C^m.
+\]
+By Lemma~\ref{lem:nondeg} it is nondegenerate. Let $p_Y$ be its density on $\C^{j+2m}$. For $v=(v_1,\dots,v_j,v'_1,\dots,v'_m)\in\C^{j+m}$ and $w\in\C$ put $\ell_i(w)=\log|w|-\frac12|x_i|^2+\frac12\gamma$, so that $\ell_i(F(x_i))=\Ub(x_i)$, and
+\[
+\Psi_Y(v)=\prod_{i=1}^j\ell_i(v_i)\prod_{l=1}^m|v'_l|^2,\qquad \widetilde\Psi_Y(v)=\prod_{i=1}^j\big(1+|\ell_i(v_i)|\big)\prod_{l=1}^m|v'_l|^2 .
+\]
+Define the \emph{mixed correlation function} $\mu$ and its majorant $\nu$ by
+\[
+\mu(Y)=\int_{\C^{j+m}}\Psi_Y(v)\,p_Y(v,0)\dA(v),\qquad \nu(Y)=\int_{\C^{j+m}}\widetilde\Psi_Y(v)\,p_Y(v,0)\dA(v).
+\]
+By Gaussian regression, $\mu(Y)=p_{W_Y}(0)\,\E[\prod_i\Ub(x_i)\prod_l|F'(z_l)|^2\mid W_Y=0]$. By \eqref{eq:KR}, $\mu(;z)=\nu(;z)=\rho_m(z)$, and $\mu(x;)=\E\prod_i\Ub(x_i)$. In particular $\mu((x_1;))=0$ and $\mu((;z_1))=1/\pi$. We also set $\mu(\emptyset)=1$. The integrals converge absolutely by Lemma~\ref{lem:major} below. The covariance of $G_Y$ depends continuously on $Y$ and is nonsingular, so $p_Y(v,0)\le Ce^{-c|v|^2}$ locally uniformly in $Y$. Hence $\mu$ and $\nu$ are continuous on $\cO_{j,m}$, by dominated convergence.
+
+The \emph{Ursell function} $\mu^T$ is defined by \eqref{eq:mobius}:
+\begin{equation}\label{eq:ursell}
+\mu^T(Y)=\sum_{\pi\in\Pi(Y)}(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}\mu(Y_B),\qquad \mu(Y)=\sum_{\pi\in\Pi(Y)}\prod_{B\in\pi}\mu^T(Y_B).
+\end{equation}
+For $j=0$ these are the truncated correlation functions $\rho^T_m$ of \cite[\S4]{NS12}. Finally we define the \emph{majorant}
+\[
+\cN(Y)=\prod_{i=1}^j\Big(1+\sum_{l=1}^m\log^-|x_i-z_l|\Big),
+\]
+with $\cN(Y)=1$ if $j=0$ or $m=0$. Then $\cN\ge1$, and $\cN$ depends only on the differences of the points of $Y$. It is supermultiplicative:
+\begin{equation}\label{eq:supermult}
+\prod_{B\in\pi}\cN(Y_B)\le\cN(Y)\qquad(\pi\in\Pi(Y)).
+\end{equation}
+Indeed, each potential point lies in exactly one block, and its factor there involves only the zero points of that block. For fixed $x$ with distinct coordinates, $z\mapsto\cN(x;z)$ is locally integrable on $\C^m$, because $\log^-|\cdot|\in L^q_{\rm loc}$ for all $q<\infty$. Moreover $\cN$ is locally integrable on $\C^j\times\C^m$: expanding the product, each term is $\prod_{i\in S}\log^-|x_i-z_{l(i)}|$ for some $S\subseteq[j]$ and $l:S\to[m]$, and each $x_i$ with $i\in S$ appears in exactly one factor.
+
+\subsection{The logarithmic majorant}
+
+\begin{lemma}\label{lem:major}
+For all $j,m\ge0$ there is $K_{j,m}<\infty$ such that $|\mu(Y)|\le\nu(Y)\le K_{j,m}\cN(Y)$ for all $Y\in\cO_{j,m}$.
+\end{lemma}
+
+\begin{proof}
+The inequality $|\mu|\le\nu$ is clear. Write $\E_c$ for expectation under the conditional law of $V_Y$ given $W_Y=0$. By (G) this law is centred, circularly symmetric and nondegenerate. Put $P=\prod_l|F'(z_l)|^2$. Then $\nu(Y)=p_{W_Y}(0)\E_c[\prod_i(1+|\Ub(x_i)|)P]$. H\"older's inequality with exponents $2,2j,\dots,2j$ gives
+\[
+\nu(Y)\le p_{W_Y}(0)\big(\E_cP^2\big)^{1/2}\prod_{i=1}^j\big\|1+|\Ub(x_i)|\big\|_{L^{2j}(\P_c)} .
+\]
+(For $m=0$ read $p_{W_Y}(0)=1$ and $P=1$; for $j=0$ the product is empty.)
+
+\emph{The derivative factor.} $P$ is a non-negative polynomial of degree $2m$ in the real coordinates of a Gaussian vector. By \eqref{eq:H}, $(\E_cP^2)^{1/2}\le9^m\E_cP$. By \eqref{eq:KR} and (F4), $p_{W_Y}(0)\E_cP=\rho_m(z)\le C_m$.
+
+\emph{The potential factors.} Let $\tilde s_i^2$ be the conditional variance of $F^*(x_i)$ given $W_Y=0$. Then $\tilde s_i^2\le\Var F^*(x_i)=1$. To bound it from below, let $G(w)=F(w+x_i)e^{-w\bar x_i-|x_i|^2/2}$. By (F1), $G$ is a Gaussian entire function. We have $G(0)=F^*(x_i)$, and each $G(z_l-x_i)$ is a non-zero multiple of $F(z_l)$. Lemma~\ref{lem:fock} applied to $G$ and $w_l=z_l-x_i$ gives
+\[
+\tilde s_i^2\ge\frac1{4^mm!}\prod_{l=1}^m\min(1,|x_i-z_l|^2).
+\]
+Under $\P_c$, the variable $F^*(x_i)$ is centred circularly symmetric Gaussian with variance $\tilde s_i^2$. So it has the law of $\tilde s_i\zeta$ with $\zeta$ standard, and $\Ub(x_i)$ has the law of $\log|\zeta|+\log\tilde s_i+\frac12\gamma$. By Minkowski's inequality,
+\[
+\big\|1+|\Ub(x_i)|\big\|_{L^{2j}(\P_c)}\le1+\tfrac12\gamma+\|\log|\zeta|\|_{2j}+\log\frac1{\tilde s_i}\le a_{j,m}\Big(1+\sum_{l=1}^m\log^-|x_i-z_l|\Big),
+\]
+with $a_{j,m}=1+\frac12\gamma+\|\log|\zeta|\|_{2j}+\frac12\log(4^mm!)$.
+
+Combining the two bounds gives $\nu(Y)\le9^mC_ma_{j,m}^j\,\cN(Y)$.
+\end{proof}
+
+\subsection{A weighted Kac--Rice formula}
+
+\begin{lemma}\label{lem:KR}
+Let $j,m\ge0$ with $j+m\ge1$. Let $g_1,\dots,g_j,\phi_1,\dots,\phi_m$ be real bounded Borel functions with compact support, and let $\sum^{\ne}$ denote summation over ordered $m$-tuples $(a_1,\dots,a_m)$ of pairwise distinct zeros of $F$. Then
+\[
+\E\Big[\prod_{i=1}^jA_{g_i}\cdot{\sum}^{\ne}\prod_{l=1}^m\phi_l(a_l)\Big]=\int_{\C^j\times\C^m}\prod_{i=1}^jg_i(x_i)\prod_{l=1}^m\phi_l(z_l)\,\mu(x;z)\dA(x)\dA(z),
+\]
+and the integral converges absolutely.
+\end{lemma}
+
+\begin{proof}
+For $m=0$ the claim follows from Fubini's theorem. Let $m\ge1$.
+
+\emph{Step 1: fixed potential points, clamped weights.} Fix $x\in\C^j$ with distinct coordinates and $T>0$. Put $G_{T,i}(w)=\max(-T,\min(T,\ell_i(w)))$, a bounded continuous function on $\C$ equal to $-T$ at $w=0$. Let $U_m=\{t\in\C^m:t_l\text{ pairwise distinct}\}$ and $Z(t)=(F(t_1),\dots,F(t_m))\in\C^m\cong\R^{2m}$. We apply (AW) with $Y=(F(x_1),\dots,F(x_j))$ and $g(t,y)=\Phi(t)\prod_iG_{T,i}(y_i)$, where $\Phi\in C_c(U_m)$, and with $I=\spt\Phi$. The hypotheses hold:
+\begin{itemize}
+\item $Z$ has analytic paths;
+\item $Z(t)$ is nondegenerate for $t\in U_m$, by Lemma~\ref{lem:nondeg};
+\item $Z'(t)$ is block diagonal, its blocks representing multiplication by $F'(t_l)$, so $\det Z'(t)=\prod_l|F'(t_l)|^2$, and by Lemma~\ref{lem:simple} almost surely $Z'(t)$ is nonsingular wherever $Z(t)=0$.
+\end{itemize}
+The zeros of $Z$ in $U_m$ are the ordered $m$-tuples of distinct zeros of $F$. Writing the conditional expectation through the joint density of $G_{(x;t)}$, valid for $(x;t)\in\cO_{j,m}$, that is, for almost every $t$, we obtain
+\begin{equation}\label{eq:KR1}
+\E\Big[\prod_iG_{T,i}(F(x_i))\,{\sum}^{\ne}\Phi(a)\Big]=\int_{U_m}\Phi(t)\int_{\C^{j+m}}\prod_iG_{T,i}(v_i)\prod_l|v'_l|^2\,p_{(x;t)}(v,0)\dA(v)\,dt .
+\end{equation}
+
+\emph{Step 2: $T\to\infty$.} Let $K\subset\C$ be a compact set with $\spt\Phi\subset K^m$. On the left of \eqref{eq:KR1} the integrand is bounded by $\|\Phi\|_\infty n_F(K)^m\prod_i|\Ub(x_i)|$, which is integrable by (F2), (F4) and H\"older's inequality. Since $F(x_i)\ne0$ almost surely, dominated convergence gives the limit $\E[\prod_i\Ub(x_i)\sum^{\ne}\Phi(a)]$. On the right, $|G_{T,i}|\le|\ell_i|$, so the inner integrand is dominated by $\widetilde\Psi_{(x;t)}(v)p_{(x;t)}(v,0)$ and converges to $\Psi_{(x;t)}(v)p_{(x;t)}(v,0)$ for $v_i\ne0$. The inner integrals therefore converge to $\mu(x;t)$, and they are bounded by $\nu(x;t)\le K_{j,m}\cN(x;t)$, which is integrable over $K^m$ in $t$. Hence
+\begin{equation}\label{eq:KR2}
+\E\Big[\prod_i\Ub(x_i){\sum}^{\ne}\Phi(a)\Big]=\int\Phi(t)\mu(x;t)\,dt\qquad(\Phi\in C_c(U_m)).
+\end{equation}
+
+\emph{Step 3: Borel test functions.} For bounded Borel sets $B\subset U_m$ consider
+\[
+\lambda_1(B)=\E\Big[\prod_i\Ub(x_i)\,\#\{t\in B:Z(t)=0\}\Big],\qquad\lambda_2(B)=\int_B\mu(x;t)\,dt .
+\]
+For every compact $K\subset\C$, both are finite signed measures on the Borel subsets of $U_m\cap K^m$. Indeed, $|\lambda_1(B)|\le\E[\prod_i|\Ub(x_i)|n_F(K)^m]$, countable additivity follows by dominated convergence, and $|\lambda_2(B)|\le K_{j,m}\int_{K^m}\cN(x;t)\,dt$. By \eqref{eq:KR2} they agree on $C_c(V)$ for every bounded open set $V$ with $\overline V\subset U_m$, hence on the Borel subsets of such $V$. Since $U_m$ is a countable increasing union of such sets, $\lambda_1$ and $\lambda_2$ agree on all bounded Borel subsets of $U_m$. The complement of $U_m$ is Lebesgue null and carries no ordered tuple of distinct zeros. Therefore, for bounded Borel $\phi_l$ supported in a compact set $K$,
+\begin{equation}\label{eq:KR3}
+\E\Big[\prod_i\Ub(x_i)\,{\sum}^{\ne}\prod_l\phi_l(a_l)\Big]=\int_{\C^m}\prod_l\phi_l(z_l)\,\mu(x;z)\dA(z).
+\end{equation}
+
+\emph{Step 4: integration over $x$.} Multiply \eqref{eq:KR3} by $\prod_ig_i(x_i)$ and integrate over $x$; almost every $x$ has distinct coordinates. On the left, Fubini's theorem applies because $\E[n_F(K)^m\int\prod_i|g_i(x_i)||\Ub(x_i)|\dA(x)]<\infty$, by H\"older's inequality and (F2). This gives $\E[\prod_iA_{g_i}\sum^{\ne}\prod_l\phi_l(a_l)]$. On the right, absolute convergence follows from Lemma~\ref{lem:major} and the local integrability of $\cN$.
+\end{proof}
+
+\subsection{Decoupling and Ursell functions}
+Let $\Delta^*_n=\max_{k\le n}\Delta_k$ and $C^*_n=\max(1,\max_{k\le n}C^\sharp_k)$, with $\Delta_k$, $C^\sharp_k$ from (D), and put
+\[
+r^*_n(d)=2C^*_n\exp\big(-\tfrac12((d-\Delta^*_n)_+)^2\big),\qquad D_N=2^N\big(N(4/3)^{N+1}+2\big).
+\]
+
+\begin{lemma}\label{lem:decouple}
+Let $Y\in\cO_{j,m}$ have $n=j+m\ge2$ points, and let $Y=Y_I\sqcup Y_J$ with $Y_I,Y_J\ne\emptyset$ and $d=\dist(Y_I,Y_J)$. If $r:=r^*_n(d)\le\frac14$, then
+\[
+|\mu(Y)-\mu(Y_I)\mu(Y_J)|\le D_{2n}\,r\,\nu(Y_I)\,\nu(Y_J).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Covariance sandwich.} Since $r\le\frac14<2C^*_n$, we have $d>\Delta^*_n\ge\Delta_n$, and $r_n(d)\le r$. Order $G_Y$ as $(G_{Y_I},G_{Y_J})$, let $\Gamma$ be its covariance and $\Gamma_0=\operatorname{diag}(\Gamma_{II},\Gamma_{JJ})$; both diagonal blocks are nonsingular by Lemma~\ref{lem:nondeg}. For $c=(a,b)$, the number $a^*\Gamma_{IJ}b$ equals $\E L^IF\,\overline{L^JF}$, where $L^IF=a^*G_{Y_I}$ is a combination of values and derivatives of $F$ at the points of $Y_I$, and similarly for $L^J$. By \eqref{eq:D},
+\[
+|a^*\Gamma_{IJ}b|\le r\sqrt{a^*\Gamma_{II}a}\sqrt{b^*\Gamma_{JJ}b}\le\tfrac r2\big(a^*\Gamma_{II}a+b^*\Gamma_{JJ}b\big).
+\]
+Hence $(1-r)\Gamma_0\le\Gamma\le(1+r)\Gamma_0$.
+
+\emph{Density comparison.} Let $N=j+2m\le2n$, $A=\Gamma_0^{-1/2}\Gamma\Gamma_0^{-1/2}$ and $w=\Gamma_0^{-1/2}u$ for $u\in\C^N$. The eigenvalues of $A$ lie in $[1-r,1+r]$. Hence:
+\begin{itemize}
+\item $|\det A^{-1}-1|\le Nr(1-r)^{-N-1}\le Nr(4/3)^{N+1}$;
+\item $w^*A^{-1}w\ge\frac45|w|^2$;
+\item $|w^*A^{-1}w-|w|^2|\le\frac r{1-r}|w|^2\le\frac43r|w|^2$.
+\end{itemize}
+The last two bounds give
+\[
+|e^{-w^*A^{-1}w}-e^{-|w|^2}|\le\tfrac43r|w|^2e^{-\frac45|w|^2}\le\tfrac{40}{9e}\,r\,e^{-|w|^2/2}\le2re^{-|w|^2/2}.
+\]
+Since
+\[
+p_\Gamma(u)=\frac{\det A^{-1}\,e^{-w^*A^{-1}w}}{\pi^N\det\Gamma_0},\qquad p_{\Gamma_0}(u)=\frac{e^{-|w|^2}}{\pi^N\det\Gamma_0},\qquad p_{2\Gamma_0}(u)=\frac{e^{-|w|^2/2}}{(2\pi)^N\det\Gamma_0},
+\]
+we obtain
+\[
+|p_\Gamma(u)-p_{\Gamma_0}(u)|\le D_N\,r\,p_{2\Gamma_0}(u)\le D_{2n}\,r\,p_{2\Gamma_0}(u).
+\]
+
+\emph{Factorization.} We have $\Psi_Y(v)=\Psi_{Y_I}(v_I)\Psi_{Y_J}(v_J)$ and $p_{\Gamma_0}=p_{\Gamma_{II}}\otimes p_{\Gamma_{JJ}}$. Hence
+\[
+|\mu(Y)-\mu(Y_I)\mu(Y_J)|=\Big|\int\Psi_Y(v)(p_\Gamma-p_{\Gamma_0})(v,0)\dA(v)\Big|\le D_{2n}\,r\prod_{\star\in\{I,J\}}\int|\Psi_{Y_\star}(v)|\,p_{2\Gamma_{\star\star}}(v,0)\dA(v).
+\]
+
+\emph{Doubling.} Let $Y_\star$ have $j_\star$ potential and $m_\star$ zero points, and put $N_\star=j_\star+2m_\star$. Substitute $v=\sqrt2v'$. The Jacobian is $2^{j_\star+m_\star}$, and $p_{2\Gamma_{\star\star}}(\sqrt2v',0)=2^{-N_\star}p_{\Gamma_{\star\star}}(v',0)$. Also $|\Psi_{Y_\star}(\sqrt2v')|\le2^{m_\star}\widetilde\Psi_{Y_\star}(v')$, since $\frac12\log2<1$. The powers of $2$ cancel, so each integral is at most $\nu(Y_\star)$.
+\end{proof}
+
+\begin{lemma}\label{lem:ursell}
+For each $n\ge1$ there is $K'_n<\infty$ such that, for every configuration $Y$ with $n$ points,
+\[
+\text{(a)}\ \ |\mu^T(Y)|\le K'_n\cN(Y);\qquad\text{(b)}\ \ |\mu^T(Y)|\le K'_n\,e^{-c_n\diam(Y)^2}\cN(Y),\quad c_n=\frac1{4(n-1)^2}\ (n\ge2).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K=\max(1,\max_{j+m\le n}K_{j,m})$. Part (a) follows from \eqref{eq:ursell}, Lemma~\ref{lem:major} and \eqref{eq:supermult}: $|\mu^T(Y)|\le\sum_\pi(|\pi|-1)!K^{|\pi|}\cN(Y)$. For $n=1$, (b) is (a).
+
+Let $n\ge2$ and $D=\diam Y$. Join two points of $Y$ by an edge when their distance is less than $D/(n-1)$. This graph is disconnected; otherwise any two points would be joined by a path of at most $n-1$ edges, and all distances would be less than $D$. Let $Y_I$ be a connected component and $Y_J$ the rest. Then $d=\dist(Y_I,Y_J)\ge D/(n-1)$.
+
+For a set $B$ of labels put $\tilde\mu(Y_B)=\mu(Y_{B\cap I})\mu(Y_{B\cap J})$. Expanding both factors by \eqref{eq:ursell}, $\tilde\mu(Y_B)=\sum_{\rho\in\Pi(B)}\prod_{C\in\rho}w(Y_C)$, where $w(Y_C)=\mu^T(Y_C)$ if $C\subseteq I$ or $C\subseteq J$, and $w(Y_C)=0$ otherwise. By uniqueness in \eqref{eq:mobius}, the Ursell function of $\tilde\mu$ is $w$; in particular it vanishes at $Y$. Therefore
+\[
+\mu^T(Y)=\sum_{\pi\in\Pi(Y)}(-1)^{|\pi|-1}(|\pi|-1)!\Big[\prod_{B\in\pi}\mu(Y_B)-\prod_{B\in\pi}\tilde\mu(Y_B)\Big].
+\]
+Telescope each bracket. Every resulting term contains one factor $\mu(Y_{B_0})-\tilde\mu(Y_{B_0})$, which vanishes unless $B_0$ meets both $I$ and $J$. In that case $\dist(Y_{B_0\cap I},Y_{B_0\cap J})\ge d$. If $r^*_n(d)\le\frac14$, Lemma~\ref{lem:decouple} applied to $Y_{B_0}$ bounds this factor by $D_{2n}r^*_n(d)K^2\cN(Y_{B_0\cap I})\cN(Y_{B_0\cap J})$; here we used that $r^*_{|B_0|}(d')\le r^*_n(d)$ for $d'\ge d$. The other factors are bounded by $K\cN(Y_B)$ or by $K^2\cN(Y_{B\cap I})\cN(Y_{B\cap J})$. In each term the $\cN$'s are taken over the blocks of a partition of $Y$, so by \eqref{eq:supermult} their product is at most $\cN(Y)$. This gives $|\mu^T(Y)|\le K''_nr^*_n(d)\cN(Y)$. If $r^*_n(d)>\frac14$, then (a) gives $|\mu^T(Y)|\le4K'_nr^*_n(d)\cN(Y)$.
+
+Finally, $(a-b)_+^2\ge\frac12a^2-b^2$ for $a,b\ge0$. With $a=D/(n-1)$ and $b=\Delta^*_n$ this gives $r^*_n(d)\le2C^*_ne^{(\Delta^*_n)^2/2}e^{-D^2/(4(n-1)^2)}$.
+\end{proof}
+
+\subsection{Cumulant expansion}
+Let $j,m\ge0$, $j+m\ge1$. Let $\Pt=\{1,\dots,j\}$ and $\Zt=\{1',\dots,m'\}$ be disjoint label sets. Consider the family $(X_u)_{u\in\Pt\sqcup\Zt}$ with $X_i=A_{g_i}$ for $i\in\Pt$ and $X_{l'}=N_{\phi_l}$ for $l'\in\Zt$, where $g_i,\phi_l$ are as in Lemma~\ref{lem:KR}. For a block $B\subseteq\Zt$ put $\phi_B=\prod_{l'\in B}\phi_l$. For $S\subseteq\Pt\sqcup\Zt$ write $S_\Pt=S\cap\Pt$ and $S_\Zt=S\cap\Zt$. For $\pi\in\Pi(S_\Zt)$, the configuration $(x_{S_\Pt};z_\pi)$ has the potential points $x_i$, $i\in S_\Pt$, and one zero point $z_B$ for each block $B\in\pi$. Its label set is $S_\Pt\sqcup\pi$.
+
+\begin{lemma}\label{lem:cumexp}
+For every non-empty $S\subseteq\Pt\sqcup\Zt$,
+\[
+\kappa(X_u:u\in S)=\sum_{\pi\in\Pi(S_\Zt)}\int\prod_{i\in S_\Pt}g_i(x_i)\prod_{B\in\pi}\phi_B(z_B)\,\mu^T(x_{S_\Pt};z_\pi)\dA(x)\dA(z_\pi)=:\Lambda(S),
+\]
+with absolutely convergent integrals. In particular, for real bounded Borel $g,\phi$ with compact support,
+\[
+\kappa(\underbrace{A_g,\dots,A_g}_{j},\underbrace{N_\phi,\dots,N_\phi}_{m})=\sum_{\pi\in\Pi([m])}\int\prod_{i=1}^jg(x_i)\prod_{B\in\pi}\phi^{|B|}(z_B)\,\mu^T(x;z_\pi)\dA(x)\dA(z_\pi).
+\]
+\end{lemma}
+
+\begin{proof}
+Absolute convergence follows from Lemma~\ref{lem:ursell}(a) and the local integrability of $\cN$. Grouping equal indices, $\prod_{l'\in S_\Zt}N_{\phi_l}=\sum_{\pi\in\Pi(S_\Zt)}\sum^{\ne}_{(a_B)_{B\in\pi}}\prod_{B\in\pi}\phi_B(a_B)$. Lemma~\ref{lem:KR} then gives
+\begin{equation}\label{eq:moments}
+\E\prod_{u\in S}X_u=\sum_{\pi\in\Pi(S_\Zt)}\int\prod_{i\in S_\Pt}g_i(x_i)\prod_{B\in\pi}\phi_B(z_B)\,\mu(x_{S_\Pt};z_\pi).
+\end{equation}
+We show that $\sum_{\sigma\in\Pi(S)}\prod_{C\in\sigma}\Lambda(C)$ equals \eqref{eq:moments}; by the uniqueness in \eqref{eq:mom-cum}, this proves $\Lambda(S)=\kappa(X_u:u\in S)$. Expanding the products, $\sum_\sigma\prod_C\Lambda(C)$ is a sum over pairs $(\sigma,(\pi_C)_{C\in\sigma})$ with $\pi_C\in\Pi(C_\Zt)$. Map such a pair to $(\pi,\tau)$, where $\pi=\bigsqcup_C\pi_C\in\Pi(S_\Zt)$ and $\tau$ is the partition of $S_\Pt\sqcup\pi$ into the blocks $T_C=C_\Pt\sqcup\pi_C$; these blocks are non-empty because $C\ne\emptyset$. The map is a bijection onto the pairs $(\pi,\tau)$ with $\pi\in\Pi(S_\Zt)$ and $\tau\in\Pi(S_\Pt\sqcup\pi)$. The inverse sends $(\pi,\tau)$ to the blocks $C_T=(T\cap S_\Pt)\cup\bigcup_{B\in T\cap\pi}B$, $T\in\tau$, with $\pi_{C_T}=T\cap\pi$. Different blocks involve disjoint variables. So, by Fubini's theorem, the term of $(\pi,\tau)$ equals $\int\prod g_i\prod_{B\in\pi}\phi_B\prod_{T\in\tau}\mu^T(Y_T)$ with $Y=(x_{S_\Pt};z_\pi)$, an absolutely convergent integral by Lemma~\ref{lem:ursell}(a) and \eqref{eq:supermult}. Summing over $\tau$ and using \eqref{eq:ursell} gives \eqref{eq:moments}.
+\end{proof}
+
+\subsection{The integrated bound}
+
+\begin{lemma}\label{lem:integrated}
+For each $n\ge1$ there is $B_n<\infty$ with the following property. Let $j+m=n$, let $u_1,\dots,u_j$ and $w_1,\dots,w_m$ be bounded integrable functions, and let the exponents $q_i,q'_l\in[1,\infty]$ satisfy $\sum_i1/q_i+\sum_l1/q'_l=1$. Then
+\[
+\int\prod_{i=1}^j|u_i(x_i)|\prod_{l=1}^m|w_l(z_l)|\,|\mu^T(x;z)|\dA(x)\dA(z)\le B_n\prod_i\|u_i\|_{q_i}\prod_l\|w_l\|_{q'_l}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $n=1$ this holds with $B_1=1/\pi$, since $\mu^T((x;))=0$ and $\mu^T((;z))=1/\pi$. Let $n\ge2$ and list the points of $Y=(x;z)$ as $y_1,\dots,y_n$. By Lemma~\ref{lem:ursell}(b), $|\mu^T(Y)|\le K'_n\Theta(y_2-y_1,\dots,y_n-y_1)$, where $\Theta(t_2,\dots,t_n)=e^{-c_n\diam(Y)^2}\cN(Y)$ depends only on the differences $t_k=y_k-y_1$. Write $f_1,\dots,f_n$ for the functions attached to $y_1,\dots,y_n$, with exponents $p_1,\dots,p_n$. Substituting $y_k=y_1+t_k$ (and $t_1=0$) and applying H\"older's inequality in $y_1$,
+\[
+\int\prod_k|f_k(y_k)|\,\Theta(y_2-y_1,\dots)\,dy=\int_{\C^{n-1}}\Theta(t)\int_\C\prod_k|f_k(y_1+t_k)|\dA(y_1)\,dt\le\|\Theta\|_{L^1(\C^{n-1})}\prod_k\|f_k\|_{p_k}.
+\]
+It remains to show that $\Theta\in L^1$. First, $\diam(Y)^2\ge\frac1{n-1}\sum_{k\ge2}|t_k|^2$. Next, expanding the product that defines $\cN(Y)$, we obtain a finite sum of terms of the form $\prod_{i\in S}\log^-|x_i-z_{l(i)}|$. In each term, first integrate over the variables $x_i$ with $i\in S$ and $x_i\ne y_1$. Each such variable appears in exactly one logarithmic factor; drop its Gaussian factor and use $\int\log^-|w|\dA(w)=\pi/2$. What remains is a product of Gaussian factors $e^{-c|t_k|^2}$, possibly times one factor $\log^-|t_k|$ (when $y_1=x_{i_0}$ with $i_0\in S$). This is integrable.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:mixed}}
+Let $k\ge2$. All moments are finite by (F4). By multilinearity,
+\[
+\kappa_k(A_g+N_\phi)=\sum_{j=0}^k\binom kj\kappa(\underbrace{A_g,\dots,A_g}_{j},\underbrace{N_\phi,\dots,N_\phi}_{k-j}).
+\]
+By Lemma~\ref{lem:cumexp} with $m=k-j$, each joint cumulant is a sum over $\pi\in\Pi([m])$ of integrals over configurations with $j+|\pi|$ points. Apply Lemma~\ref{lem:integrated} with exponent $q_i=k$ for each factor $g$ and $q'_B=k/|B|$ for each factor $\phi^{|B|}$. The exponents satisfy $j/k+\sum_B|B|/k=1$, and $\|\phi^{|B|}\|_{k/|B|}=\|\phi\|_k^{|B|}$. So each integral is at most $B_{j+|\pi|}\|g\|_k^j\|\phi\|_k^m\le B_{j+|\pi|}(\|g\|_k^k+\|\phi\|_k^k)$, by Young's inequality. Summing,
+\[
+|\kappa_k(A_g+N_\phi)|\le C_k\big(\|g\|_k^k+\|\phi\|_k^k\big),\qquad C_k=\sum_{j=0}^k\binom kj\sum_{\pi\in\Pi([k-j])}B_{j+|\pi|}.
+\]
+None of the constants depends on the supports of $g$ and $\phi$. \qed
+
+\section{H\"older test functions}\label{sec:holder}
+
+Fix a radial function $\chi\in C^\infty_c(D(0,1))$ with $\chi\ge0$ and $\int\chi=1$. Then $\hat\chi$ is real and even, $|\hat\chi|\le1$, $\hat\chi(0)=1$ and $\nabla\hat\chi(0)=0$. Hence
+\[
+C_\chi=\sup_\xi\frac{|1-\hat\chi(\xi)|^2}{\min(|\xi|^4,1)}<\infty,\qquad C'_\chi=\sup_\xi\frac{|\xi|^4|\hat\chi(\xi)|^2}{\min(|\xi|^4,1)}<\infty .
+\]
+Put $c_1=1+\int|y|\chi(y)\dA(y)$ and $c_2=\int(1+|y|)|\Delta\chi(y)|\dA(y)$. For $R>0$ let $\chi_R=R^2\chi(R\,\cdot)$.
+
+\begin{lemma}[{cf.\ \cite[Lemmas~4.1 and 4.2]{NS11}}]\label{lem:split}
+Let $0\le\alpha\le1$, $h\in C^\alpha_0$ and $R>0$. Put $h_L=h*\chi_R\in C^\infty_c$ and $h_H=h-h_L$. Then
+\begin{align*}
+&\|h_H\|_\infty\le c_1[h]_\alpha R^{-\alpha}, && \|\Delta h_L\|_\infty\le c_2[h]_\alpha R^{2-\alpha},\\
+&\|h_H\|_2^2\le\frac{C_\chi}{c_M}R^{-2}\sigma(R,h)^2, && \|\Delta h_L\|_2^2\le\frac{16\pi^4C'_\chi}{c_M}R^2\sigma(R,h)^2 .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $\alpha>0$. Since $h_H(x)=\int(h(x)-h(x-y))\chi_R(y)\dA(y)$, we get $|h_H(x)|\le[h]_\alpha\int|y|^\alpha\chi_R(y)\dA(y)=[h]_\alpha R^{-\alpha}\int|y|^\alpha\chi$, and $|y|^\alpha\le1+|y|$. Since $\int\Delta\chi_R=0$ and $\Delta\chi_R=R^4(\Delta\chi)(R\,\cdot)$,
+\[
+|\Delta h_L(x)|=\Big|\int(h(x-y)-h(x))\Delta\chi_R(y)\dA(y)\Big|\le[h]_\alpha R^{2-\alpha}\int|y|^\alpha|\Delta\chi(y)|\dA(y).
+\]
+For $\alpha=0$, use instead $|h_H|\le2\|h\|_\infty$ and $|\Delta h_L|\le\|h\|_\infty R^2\|\Delta\chi\|_1$. For the $L^2$ bounds, $\widehat{h_H}=(1-\hat\chi(\cdot/R))\hat h$ and $\widehat{\Delta h_L}=-4\pi^2|\lambda|^2\hat\chi(\lambda/R)\hat h(\lambda)$. By Plancherel's theorem and \eqref{eq:M},
+\[
+\|h_H\|_2^2\le C_\chi\int|\hat h|^2\min(|\lambda/R|^4,1)\le\frac{C_\chi}{c_M}\int|\hat h|^2M(\lambda/R),\qquad \|\Delta h_L\|_2^2\le16\pi^4R^4\frac{C'_\chi}{c_M}\int|\hat h|^2M(\lambda/R).
+\]
+Theorem~\ref{thm:variance} completes the proof.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Let $h\in C^\alpha_0$, $R>0$ and $k\ge3$, and split $h=h_L+h_H$ as in Lemma~\ref{lem:split}. By \eqref{eq:EK} applied to $h_L(\cdot/R)\in C^\infty_c$,
+\[
+\nb(R,h)=A_{g_R}+N_{\phi_R}-\E N_{\phi_R},\qquad g_R=\frac1{2\pi R^2}(\Delta h_L)\Big(\frac\cdot R\Big),\quad \phi_R=h_H\Big(\frac\cdot R\Big).
+\]
+Both $g_R$ and $\phi_R$ are bounded with compact support. Since $k\ge2$, Theorem~\ref{thm:mixed} gives $|\kappa_k(n(R,h))|\le C_k(\|g_R\|_k^k+\|\phi_R\|_k^k)$. We use $\|f\|_k^k\le\|f\|_\infty^{k-2}\|f\|_2^2$ and Lemma~\ref{lem:split}:
+\[
+\|g_R\|_k^k=\frac{R^{2-2k}}{(2\pi)^k}\|\Delta h_L\|_k^k\le\frac{R^{2-2k}}{(2\pi)^k}\big(c_2[h]_\alpha R^{2-\alpha}\big)^{k-2}\frac{16\pi^4C'_\chi}{c_M}R^2\sigma(R,h)^2=c_3[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2,
+\]
+because $2-2k+(2-\alpha)(k-2)+2=-\alpha(k-2)$. Similarly,
+\[
+\|\phi_R\|_k^k=R^2\|h_H\|_k^k\le R^2\big(c_1[h]_\alpha R^{-\alpha}\big)^{k-2}\frac{C_\chi}{c_M}R^{-2}\sigma(R,h)^2=c_4[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2 .
+\]
+The constants $c_3,c_4$ depend only on $k$ and $\chi$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:Q2}}
+Let $X_j=\nb(R_j,h)/\sigma(R_j,h)$. Then $\E X_j=0$ and $\Var X_j=1$. By \eqref{eq:main}, $|\kappa_k(X_j)|\le C_k([h]_\alpha/(R_j^\alpha\sigma(R_j,h)))^{k-2}\to0$ for every $k\ge3$, and (MM) applies. For (b) take $\alpha=0$, so that $[h]_0=2\|h\|_\infty$. \qed
+
+\subsection{Lipschitz functions}
+
+\begin{lemma}\label{lem:offW22}
+Let $h\in L^1\cap L^2$ be real with $\int|\lambda|^4|\hat h(\lambda)|^2\dA(\lambda)=\infty$. Then $R\sigma(R,h)\to\infty$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:variance} and \eqref{eq:M}, $R^2\sigma(R,h)^2\ge c_M\int|\hat h(\lambda)|^2\min(|\lambda|^4,R^4)\dA(\lambda)$. By monotone convergence, the right side tends to $\infty$.
+\end{proof}
+
+\begin{proposition}\label{prop:W22}
+Let $h$ be real and compactly supported with $h\in L^2$ and $\Delta h\in L^2$, and $h\not\equiv0$. Then $R\sigma(R,h)\to s_h:=(\zeta(3)/16\pi)^{1/2}\|\Delta h\|_2>0$, and $h$ is normal.
+\end{proposition}
+
+\begin{proof}
+\emph{Variance.} By Theorem~\ref{thm:variance} and monotone convergence, $R^2\sigma(R,h)^2=\int|\hat h|^2R^4M(\lambda/R)$ increases to $\pi^3\zeta(3)\int|\lambda|^4|\hat h|^2=s_h^2$; for $h\in C^2_0$ this asymptotics is due to Forrester and Honner \cite{FH99}. We have $s_h>0$ because a compactly supported $h$ with $\Delta h=0$ vanishes.
+
+\emph{Representation.} For $f$ with $\Delta f\in L^2$ put $g_R[f]=(2\pi R^2)^{-1}(\Delta f)(\cdot/R)$. Let $h_\eps=h*\chi_\eps$ with $\chi_\eps=\eps^{-2}\chi(\cdot/\eps)$. By \eqref{eq:EK}, $\nb(R,h_\eps)=A_{g_R[h_\eps]}$. As $\eps\to0$ we have $h_\eps\to h$ and $\Delta h_\eps\to\Delta h$ in $L^2$, with supports in a fixed compact set. By \eqref{V1} and (V4), $\nb(R,h)=A_{g_R}$ almost surely, where $g_R=g_R[h]$.
+
+\emph{Truncation.} Fix $T>0$, put $a_T=\Delta h\,\one_{|\Delta h|\le T}$ and $b_T=\Delta h-a_T$, and split $A_{g_R}=A_{g'_R}+A_{g''_R}$ with $g'_R=(2\pi R^2)^{-1}a_T(\cdot/R)$ and $g''_R=(2\pi R^2)^{-1}b_T(\cdot/R)$. By (V4), $\|A_{g''_R}\|_{L^2(\P)}\le C_V(2\pi)^{-1}R^{-1}\|b_T\|_2$. By Theorem~\ref{thm:mixed} with $\phi=0$, for $k\ge3$,
+\[
+|\kappa_k(A_{g'_R})|\le C_k\|g'_R\|_k^k=\frac{C_k}{(2\pi)^k}R^{2-2k}\|a_T\|_k^k\le\frac{C_k}{(2\pi)^k}R^{2-2k}T^{k-2}\|\Delta h\|_2^2 .
+\]
+
+\emph{Conclusion.} Take $T=\log R$. Then $\|A_{g''_R}\|_{L^2(\P)}/\sigma(R,h)\to0$, since $R\sigma(R,h)\to s_h$ and $\|b_{\log R}\|_2\to0$. Hence $\Var(A_{g'_R})/\sigma(R,h)^2\to1$, and $|\kappa_k(A_{g'_R}/\sigma(R,h))|\lesssim(\log R)^{k-2}R^{2-k}\to0$ for $k\ge3$. By (MM) and Slutsky's lemma, $\nb(R,h)/\sigma(R,h)\to N(0,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Q1}]
+Let $h$ be compactly supported and Lipschitz, $h\not\equiv0$. If $\int|\lambda|^4|\hat h|^2=\infty$, then $R\sigma(R,h)\to\infty$ by Lemma~\ref{lem:offW22}, and Corollary~\ref{cor:Q2}(a) with $\alpha=1$ applies. Otherwise $\Delta h\in L^2$, and Proposition~\ref{prop:W22} applies.
+\end{proof}
+
+\begin{remark}\label{rem:xpsi}
+Let $h(x)=|x|\psi(x)$ with $\psi\in C^\infty_c$ radial and equal to $1$ near the origin. Then $\Delta h=|x|^{-1}$ near $0$, so $h\notin W^2_2$, and $|\hat h(\lambda)|\asymp|\lambda|^{-3}$ for large $|\lambda|$. Theorem~\ref{thm:variance} and \eqref{eq:M} give $R^2\sigma(R,h)^2\asymp\int_{1\le|\lambda|\le R}|\lambda|^{-2}\dA(\lambda)+O(1)\asymp\log R$. Thus $R\sigma(R,h)\asymp\sqrt{\log R}$. Corollary~\ref{cor:Q2}(a) applies, although $\sigma(R,h)>R^{-1+\eps}$ fails for every $\eps>0$.
+\end{remark}
+
+\section{Integrability classes of negative smoothness}\label{sec:Lp}
+
+Throughout this section $2<p<\infty$. For $T>0$ and a function $h$ we write $h^{\le}=h\one_{|h|\le T}$ and $h^>=h\one_{|h|>T}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lp}\textup{(a)}]
+Since $h$ is compactly supported and $p>2$, $h\in L^1\cap L^2$. Fix $c>0$ and $R_0$ with $\sigma(R,h)\ge cR^{2/p}$ for $R\ge R_0$. Take $T=R^{2/p}$ and let $\eps(t)=\int_{|h|>t}|h|^p$, which tends to $0$ as $t\to\infty$.
+
+\emph{Tail.} Since $|h|^2\le T^{2-p}|h|^p$ on $\{|h|>T\}$, we have $\|h^>\|_2^2\le T^{2-p}\eps(T)$. By \eqref{V1}, $\Var n(R,h^>)\le C_MR^2T^{2-p}\eps(T)=C_MR^{4/p}\eps(R^{2/p})=o(\sigma(R,h)^2)$.
+
+\emph{Main part.} $X_R=n(R,h^{\le})=N_{\phi_R}$ with $\phi_R=h^{\le}(\cdot/R)$ bounded and compactly supported. By Theorem~\ref{thm:mixed} with $g=0$, $|\kappa_k(X_R)|\le C_kR^2\|h^{\le}\|_k^k$. For $k>p$ and $\delta\in(0,1)$,
+\[
+\|h^{\le}\|_k^k\le(\delta T)^{k-p}\|h\|_p^p+T^{k-p}\eps(\delta T).
+\]
+Since $R^2T^{k-p}=R^{2k/p}$, we get
+\[
+\frac{|\kappa_k(X_R)|}{\sigma(R,h)^k}\le C_kc^{-k}\big(\delta^{k-p}\|h\|_p^p+\eps(\delta R^{2/p})\big).
+\]
+Letting $R\to\infty$ and then $\delta\to0$ shows that $\kappa_k(X_R/\sigma(R,h))\to0$ for every $k>p$. By the tail bound and Minkowski's inequality, $\Var X_R/\sigma(R,h)^2\to1$.
+
+\emph{Conclusion.} Apply (J) with $m=\lfloor p\rfloor+1\ge3$ to $(X_R-\E X_R)/\sigma(R,h)$. Since $\nb(R,h)=(X_R-\E X_R)+\nb(R,h^>)$ and $\nb(R,h^>)/\sigma(R,h)\to0$ in $L^2(\P)$, Slutsky's lemma completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lp}\textup{(b)}]
+Let $w=\sup_{t>0}t^p|\{|h|>t\}|$. Since $h$ is compactly supported, $h\in L^q$ for every $q<p$, so $h\in L^1\cap L^2$. Take $T=R^{2/p}$.
+
+\emph{Tail.} By the layer cake formula,
+\[
+\|h^>\|_2^2=T^2|\{|h|>T\}|+\int_T^\infty2t|\{|h|>t\}|\,dt\le\frac p{p-2}\,wT^{2-p}.
+\]
+So $\Var n(R,h^>)\le C_M\frac p{p-2}wR^{4/p}=o(\sigma(R,h)^2)$, because $R^{-2/p}\sigma(R,h)\to\infty$.
+
+\emph{Main part.} For $k>p$, $\|h^{\le}\|_k^k\le\int_0^Tkt^{k-1}|\{|h|>t\}|\,dt\le\frac k{k-p}wT^{k-p}$. Hence, as in (a),
+\[
+\frac{|\kappa_k(X_R)|}{\sigma(R,h)^k}\le C_k\frac k{k-p}\,w\Big(\frac{R^{2/p}}{\sigma(R,h)}\Big)^k\to0 .
+\]
+The conclusion is the same as in (a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Lp}\textup{(c)}]
+Let $\spt\psi\subset D(0,\varrho)$. We have $|\{h_s>t\}|\le|\{|x|^{-s}>t\}|=\pi t^{-2/s}$, while $\int h_s^{2/s}\ge\int_{D(0,1/2)}|x|^{-2}=\infty$. So $h_s\in L^{2/s,\infty}\setminus L^{2/s}$.
+
+\emph{Scaling.} We have $n(R,h_s)=R^s\,n(1,G_R)$ with $G_R(x)=|x|^{-s}\psi(x/R)$. For $R\ge1$ write $G_R=G_1+m_R$, where $m_R(x)=|x|^{-s}(\psi(x/R)-\psi(x))$. Then $m_R=0$ on $D(0,\frac12)$, so $m_R\in C^\infty_c$. Note that $G_1=h_s\in L^1\cap L^2$, because $s<1$.
+
+\emph{Derivative bound.} For smooth $u$ and $x\ne0$,
+\[
+\Delta(|x|^{-s}u)=s^2|x|^{-s-2}u-2s|x|^{-s-2}\,x\cdot\nabla u+|x|^{-s}\Delta u .
+\]
+On the support of $\nabla[\psi(\cdot/R)]$ we have $R^{-1}\le\varrho/|x|$. Hence $|\Delta m_R(x)|\le C_\psi|x|^{-s-2}$ for all $x\ne0$ and $R\ge1$, with $C_\psi=s^2+4s\varrho\|\nabla\psi\|_\infty+2\varrho^2\|\Delta\psi\|_\infty$. Moreover $m_R-m_{R'}=0$ on $D(0,\frac12\min(R,R'))$.
+
+\emph{Convergence.} By \eqref{V2} with $R=1$,
+\[
+\Var n(1,m_R-m_{R'})\le\frac{\zeta(3)}{16\pi}\int_{|x|\ge\min(R,R')/2}4C_\psi^2|x|^{-2s-4}\dA(x)\to0\qquad(R,R'\to\infty).
+\]
+So $\nb(1,m_R)$ converges in $L^2(\P)$ to some $Y_\infty$, and
+\[
+R^{-s}\nb(R,h_s)=\nb(1,G_1)+\nb(1,m_R)\to X_\infty:=\nb(1,G_1)+Y_\infty\qquad\text{in }L^2(\P).
+\]
+The limit $X_\infty$ is the renormalized Riesz sum $\lim_{R\to\infty}\big(\sum_{a\in\cZ_F}|a|^{-s}\psi(a/R)-\frac1\pi\int|x|^{-s}\psi(x/R)\dA(x)\big)$.
+
+\emph{$Y_\infty$ has all moments.} By \eqref{eq:EK}, $\nb(1,m_R)=\frac1{2\pi}\int\Delta m_R\,\Ub\dA$. By Minkowski's integral inequality and (F2), for $q<\infty$,
+\[
+\|\nb(1,m_R)\|_{L^q(\P)}\le\frac1{2\pi}\|\Delta m_R\|_1\|\Ub(0)\|_{L^q(\P)}\le\frac{C_\psi}{2\pi}\int_{|x|\ge1/2}|x|^{-s-2}\dA(x)\,\|\Ub(0)\|_{L^q(\P)},
+\]
+uniformly in $R$. Applying Fatou's lemma along an almost surely convergent subsequence, $Y_\infty\in L^q(\P)$ for all $q<\infty$.
+
+\emph{Heavy tail.} Since $G_1\ge0$ and $q\ge1$, we have $(\sum_aG_1(a))^q\ge\sum_aG_1(a)^q$. For $q\ge2/s$, $\E\sum_aG_1(a)^q=\frac1\pi\int|x|^{-sq}\psi^q\dA=\infty$. Hence $\nb(1,G_1)\notin L^{2/s}(\P)$, and therefore $X_\infty\notin L^{2/s}(\P)$. In particular $X_\infty\ne0$, and $X_\infty$ is not Gaussian.
+
+Consequently $R^{-s}\sigma(R,h_s)\to c_s=\|X_\infty\|_{L^2(\P)}\in(0,\infty)$, and $\nb(R,h_s)/\sigma(R,h_s)\to X_\infty/c_s$ in $L^2(\P)$. The limit law is not $N(0,1)$.
+\end{proof}
+
+\section{The H\"older--Zygmund class}\label{sec:besov}
+
+\subsection{Besov spaces}
+Fix a radial $\hat\vartheta_0\in C^\infty_c(D(0,2))$ with $0\le\hat\vartheta_0\le1$ and $\hat\vartheta_0=1$ on $D(0,1)$. For $j\ge1$ put $\hat\vartheta_j(\xi)=\hat\vartheta_0(2^{-j}\xi)-\hat\vartheta_0(2^{1-j}\xi)=\hat\vartheta_1(2^{1-j}\xi)$, and let $P_jf$ be the function with Fourier transform $\hat\vartheta_j\hat f$. For $f\in L^1(\R^2)$ and $\alpha\in\R$,
+\[
+\|f\|_{B^\alpha_{\infty,\infty}}=\sup_{j\ge0}2^{j\alpha}\|P_jf\|_\infty ;
+\]
+other admissible choices of $\hat\vartheta_0$ give equivalent norms \cite[Chapter~2]{BCD11}. If $f\in L^{p,\infty}$ has compact support, then H\"older's inequality in Lorentz spaces gives $\|P_jf\|_\infty\le C\|f\|_{L^{p,\infty}}\|\vartheta_j\|_{L^{p',1}}=C'2^{2j/p}\|f\|_{L^{p,\infty}}$, where $p'=p/(p-1)$. So $f\in B^{-2/p}_{\infty,\infty}$, and the same holds for $f\in L^p$.
+
+Let $\cG_t(x)=t^{-2}e^{-\pi|x|^2/t^2}$, so that $\widehat{\cG_t}(\xi)=e^{-\pi t^2|\xi|^2}$.
+
+\begin{lemma}\label{lem:heat}
+There is $C$ such that $\|f\|_{B^\alpha_{\infty,\infty}}\le C\sup_{0<t\le1}t^{-\alpha}\|f*\cG_t\|_\infty$ for all $f\in L^1(\R^2)$ and $\alpha\in\R$.
+\end{lemma}
+
+\begin{proof}
+For $j\ge0$ let $G_j$ be the Schwartz function with $\widehat{G_j}(\xi)=\hat\vartheta_j(\xi)e^{\pi4^{-j}|\xi|^2}$. Then $P_jf=G_j*(f*\cG_{2^{-j}})$. For $j\ge1$, $\widehat{G_j}(\xi)=\widehat G(2^{-j}\xi)$ with $\widehat G(\zeta)=\hat\vartheta_1(2\zeta)e^{\pi|\zeta|^2}\in C^\infty_c$. So $\|G_j\|_1=\|G\|_1$, and $2^{j\alpha}\|P_jf\|_\infty\le\max(\|G\|_1,\|G_0\|_1)\,(2^{-j})^{-\alpha}\|f*\cG_{2^{-j}}\|_\infty$.
+\end{proof}
+
+\subsection{The construction}
+Let $-1<\alpha<0$ and $a=-\alpha\in(0,1)$. Choose parameters as follows:
+\begin{itemize}
+\item $b\in(\max(0,a-\frac12),\min(a,\frac12))$ and $\theta=\frac12+b$, so that $\max(a,\frac12)<\theta<1$;
+\item $\beta\in(\theta/a,1/a)$, so that $\beta>1$ and $\theta<\beta a<1$;
+\item $Q=\max(2,\beta(2+a))$, $R_1\ge2$ large, and $R_{k+1}=R_k^Q$;
+\item $N_k=R_k^\beta$, $A_k=N_k^a$ and $\Lambda_k=N_k/R_k=R_k^{\beta-1}$.
+\end{itemize}
+Then $N_{k+1}\ge2N_k$, $\Lambda_k\to\infty$, and $\sum_kR_k^{-\eta}<\infty$ for every $\eta>0$. We take $R_1$ so large that $\Lambda_1\ge4\pi$.
+
+Let $\eta\in C^\infty_c((-2,2))$ satisfy $0\le\eta\le1$ and $\eta=1$ on $[-1,1]$. Put $u(t)=|t|^{-b}\eta(t)$, choose $v\in C^\infty_c(\R)$ with $v\ge0$ and $v\not\equiv0$, and choose a real $\omega\in C^\infty_c(D(0,1))$ with $\omega\not\equiv0$. Define
+\[
+h_0(x)=v(x_1)u(x_2),\qquad h_k(x)=A_k\cos(N_kx_1)\,\omega(R_kx)\quad(k\ge1),\qquad h=h_0+\sum_{k\ge1}h_k .
+\]
+The function $h_0$ is singular along the $x_1$-axis; it provides a lower bound for the variance at every scale. The bumps $h_k$ are responsible for the failure of normality. We have $\|h_k\|_1\le\|\omega\|_1A_kR_k^{-2}$ and $\|h_k\|_2\le\|\omega\|_2A_kR_k^{-1}=\|\omega\|_2R_k^{\beta a-1}$. These are summable because $\beta a<1$, and $u\in L^1\cap L^2$ because $b<\frac12$. Hence the series converges in $L^1\cap L^2$, and $h$ is real with compact support. With $\nu_k=(N_k/2\pi)e_1$,
+\begin{equation}\label{eq:hk-hat}
+\widehat{h_k}(\lambda)=\frac{A_k}{2R_k^2}\Big[\hat\omega\Big(\frac{\lambda-\nu_k}{R_k}\Big)+\hat\omega\Big(\frac{\lambda+\nu_k}{R_k}\Big)\Big],\qquad|\hat\omega(\zeta)|\le C_J(1+|\zeta|)^{-J}\quad(J\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:uhat}
+$\hat u(\tau)=c_b|\tau|^{b-1}+O(\tau^{-2})$ for $|\tau|\ge1$, with $c_b=\pi^{b-1/2}\Gamma(\frac{1-b}2)/\Gamma(\frac b2)>0$. Consequently $|\hat u(\tau)|\le C(1+|\tau|)^{b-1}$ for all $\tau$, and $|\hat u(\tau)|\ge\frac12c_b|\tau|^{b-1}$ for $|\tau|\ge\tau_0$.
+\end{lemma}
+
+\begin{proof}
+From $|t|^{-b}=\frac{\pi^{b/2}}{\Gamma(b/2)}\int_0^\infty s^{b/2-1}e^{-\pi st^2}\,ds$ and $\int e^{-\pi st^2}e^{-2\pi it\tau}\,dt=s^{-1/2}e^{-\pi\tau^2/s}$, Fubini's theorem gives $\widehat{|t|^{-b}}=c_b|\tau|^{b-1}$ as tempered distributions. The function $w=|t|^{-b}(1-\eta)$ is smooth with $w''\in L^1$. So $(2\pi i\tau)^2\hat w=\widehat{w''}$ is a bounded function, and on $\{|\tau|>\frac12\}$, $\hat w$ is the function $-\widehat{w''}(\tau)/(4\pi^2\tau^2)=O(\tau^{-2})$. Finally $\hat u=c_b|\tau|^{b-1}-\hat w$, and $|\hat u|\le\|u\|_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:member}
+$h\in B^\alpha_{\infty,\infty}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:heat} it suffices to bound $t^a\|h*\cG_t\|_\infty$ for $0<t\le1$. Since the series for $h$ converges in $L^1$, $\|h*\cG_t\|_\infty\le\|h_0*\cG_t\|_\infty+\sum_k\|h_k*\cG_t\|_\infty$.
+
+\emph{The line part.} We have $\cG_t(x)=g_t(x_1)g_t(x_2)$ with $g_t(y)=t^{-1}e^{-\pi y^2/t^2}$. So $h_0*\cG_t(x)=(v*g_t)(x_1)(u*g_t)(x_2)$ and $\|v*g_t\|_\infty\le\|v\|_\infty$. Splitting the integral at $|y-y'|=t$,
+\[
+|u*g_t(y)|\le\int|y-y'|^{-b}g_t(y')\,dy'\le t^{-1}\int_{|w|<t}|w|^{-b}\,dw+t^{-b}=\Big(1+\frac2{1-b}\Big)t^{-b}.
+\]
+Hence $t^a\|h_0*\cG_t\|_\infty\le Ct^{a-b}\le C$, because $b<a$.
+
+\emph{The bumps.} By \eqref{eq:hk-hat}, $\|h_k*\cG_t\|_\infty\le\int|\widehat{h_k}|\widehat{\cG_t}$. Substitute $\lambda=\pm\nu_k+R_k\zeta$ and split at $|\zeta|=\Lambda_k/4\pi$. For $|\zeta|\le\Lambda_k/4\pi$ we have $|\lambda|\ge N_k/4\pi$, so $\widehat{\cG_t}(\lambda)\le e^{-(tN_k)^2/16\pi}$. This gives
+\[
+\|h_k*\cG_t\|_\infty\le A_k\big(\|\hat\omega\|_1e^{-(tN_k)^2/16\pi}+C_J\Lambda_k^{-J}\big),\qquad\text{and also}\qquad\|h_k*\cG_t\|_\infty\le A_k\|\omega\|_\infty .
+\]
+Since $t^aA_k=(tN_k)^a$, we get
+\[
+t^a\sum_k\|h_k*\cG_t\|_\infty\le\|\omega\|_\infty\sum_{tN_k\le1}(tN_k)^a+\|\hat\omega\|_1\sum_{tN_k>1}(tN_k)^ae^{-(tN_k)^2/16\pi}+C_J\sum_kA_k\Lambda_k^{-J}.
+\]
+Since $N_{k+1}\ge2N_k$, each dyadic interval contains at most one of the numbers $tN_k$. So the first two sums are bounded independently of $t$. The last sum is finite for $J>\beta a/(\beta-1)$, because $A_k\Lambda_k^{-J}=R_k^{\beta a-J(\beta-1)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:floor}
+There are $c_0>0$ and $R_0$ such that $\sigma(R,h)\ge c_0R^\theta$ for all $R\ge R_0$.
+\end{lemma}
+
+\begin{proof}
+Let $\Omega_R=\{\lambda:|\lambda_1|\le1,\ |\lambda_2|\ge R\}$. By \eqref{V3}, $\sigma(R,h)^2\ge c_MR^2\|\hat h\|^2_{L^2(\Omega_R)}$. We have $\widehat{h_0}(\lambda)=\hat v(\lambda_1)\hat u(\lambda_2)$, and $\hat v(0)=\int v>0$. By Lemma~\ref{lem:uhat}, for $R\ge\tau_0$,
+\[
+\|\widehat{h_0}\|^2_{L^2(\Omega_R)}=\int_{-1}^1|\hat v|^2\int_{|\tau|\ge R}|\hat u(\tau)|^2\,d\tau\ge c'R^{2b-1}.
+\]
+On $\Omega_R$ we have $|\lambda\mp\nu_k|\ge|\lambda_2|$ and $|\lambda\mp\nu_k|\ge N_k/2\pi-1\ge N_k/4\pi$. Hence $|\lambda\mp\nu_k|^J\ge|\lambda_2|(N_k/4\pi)^{J-1}$, and by \eqref{eq:hk-hat},
+\[
+\|\widehat{h_k}\|_{L^2(\Omega_R)}\le2C_J(4\pi)^{J-1}A_kR_k^{J-2}N_k^{1-J}R^{-1/2}=C'_JR_k^{\beta a+\beta-2-J(\beta-1)}R^{-1/2}.
+\]
+For $J$ large the right side is at most $C'_JR_k^{-1}R^{-1/2}$, which is summable in $k$. Therefore $\|\hat h\|_{L^2(\Omega_R)}\ge\sqrt{c'}R^{b-1/2}-C''R^{-1/2}\ge\frac12\sqrt{c'}R^{b-1/2}$ for large $R$, since $b>0$. Hence $\sigma(R,h)^2\ge cR^{1+2b}=cR^{2\theta}$.
+\end{proof}
+
+\begin{lemma}\label{lem:dominate}
+As $k\to\infty$:
+\begin{enumerate}
+\item[(i)] $\sigma(R_k,h_k)\ge c_1A_k$ for some $c_1>0$ and all large $k$;
+\item[(ii)] $\sigma(R_k,h-h_k)=o(A_k)$;
+\item[(iii)] $|\E n(R_k,h_k)|\le C_JA_k\Lambda_k^{-J}$ for every $J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By \eqref{V3} and Plancherel's theorem, $\sigma(R_k,h_k)^2\ge c_MR_k^2\big(\|h_k\|_2^2-\int_{|\lambda|<R_k}|\widehat{h_k}|^2\big)$. Next,
+\[
+\|h_k\|_2^2=\frac{A_k^2}{R_k^2}\int\cos^2(\Lambda_ky_1)\omega(y)^2\dA(y)=\frac{A_k^2}{2R_k^2}\big(\|\omega\|_2^2+O(\Lambda_k^{-J})\big),
+\]
+because $\int\cos(2\Lambda_ky_1)\omega^2$ is the real part of $\widehat{\omega^2}$ at $(\Lambda_k/\pi)e_1$. For $|\lambda|<R_k$ we have $|\lambda\mp\nu_k|/R_k\ge\Lambda_k/4\pi$. By \eqref{eq:hk-hat}, $\int_{|\lambda|<R_k}|\widehat{h_k}|^2\le\pi A_k^2R_k^{-2}C_J^2(4\pi/\Lambda_k)^{2J}$. Hence $\sigma(R_k,h_k)^2\ge c_MA_k^2(\frac12\|\omega\|_2^2-o(1))$.
+
+(ii) By the remark after \eqref{V3}, $\sigma(R_k,h-h_k)\le\sigma(R_k,h_0)+\sum_{k'\ne k}\sigma(R_k,h_{k'})$.
+\begin{itemize}
+\item \emph{Line part.} By Theorem~\ref{thm:variance} and \eqref{eq:M},
+\[
+\sigma(R,h_0)^2\le C_M\Big(R^{-2}\int_{|\lambda|\le R}|\lambda|^4|\widehat{h_0}|^2+R^2\int_{|\lambda|>R}|\widehat{h_0}|^2\Big).
+\]
+We use $|\hat v(\lambda_1)|\le C_J(1+|\lambda_1|)^{-J}$, $|\hat u(\lambda_2)|\le C(1+|\lambda_2|)^{b-1}$ and $|\lambda|^4\le2(\lambda_1^4+\lambda_2^4)$. For $R\ge1$ they give
+\[
+\int_{|\lambda|\le R}|\lambda|^4|\widehat{h_0}|^2\le C\big(1+R^{3+2b}\big),\qquad\int_{|\lambda|>R}|\widehat{h_0}|^2\le CR^{2b-1}.
+\]
+Hence $\sigma(R_k,h_0)\le CR_k^\theta=o(A_k)$, since $\theta<\beta a$.
+\item \emph{Later bumps.} By \eqref{V1},
+\[
+\sum_{k'>k}\sigma(R_k,h_{k'})\le C_M^{1/2}\|\omega\|_2R_k\sum_{k'>k}R_{k'}^{\beta a-1}\le CR_k^{1-Q(1-\beta a)} .
+\]
+This is $o(R_k^{\beta a})$ because $Q>1$.
+\item \emph{Earlier bumps.} With $\omega$ and its derivatives evaluated at $R_{k'}x$, we have
+\[
+\Delta h_{k'}=A_{k'}\big[-N_{k'}^2\cos(N_{k'}x_1)\,\omega-2N_{k'}R_{k'}\sin(N_{k'}x_1)\,\partial_1\omega+R_{k'}^2\cos(N_{k'}x_1)\,\Delta\omega\big].
+\]
+Put $\|\omega\|_W=\|\omega\|_2+\|\nabla\omega\|_2+\|\Delta\omega\|_2$. Since $1\le R_{k'}\le N_{k'}$, this gives $\|\Delta h_{k'}\|_2\le2\|\omega\|_WA_{k'}N_{k'}^2R_{k'}^{-1}\le2\|\omega\|_WN_{k'}^{2+a}$. By \eqref{V2} and $N_{k'+1}\ge2N_{k'}$,
+\[
+\sum_{k'<k}\sigma(R_k,h_{k'})\le CR_k^{-1}N_{k-1}^{2+a}=CR_k^{-1}R_{k-1}^{\beta(2+a)}\le C ,
+\]
+because $Q\ge\beta(2+a)$.
+\end{itemize}
+
+(iii) $\E n(R_k,h_k)=\frac1\pi\int h_k(x/R_k)\dA(x)=\frac{A_k}\pi\int\cos(\Lambda_kx_1)\omega(x)\dA(x)$, and the last integral is the real part of $\hat\omega((\Lambda_k/2\pi)e_1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:hole}
+For every $r>0$, $p_{\rm hole}(r)=\P\{F\ne0\text{ on }\overline{D(0,r)}\}>0$.
+\end{lemma}
+
+\begin{proof}
+Let $c_j=2^{-j-1}\sqrt{j!}\,r^{-j}$. On the event $E_2=\{|\zeta_j|\le c_j\ \forall j\ge1\}$ we have $\sup_{|z|\le r}|\sum_{j\ge1}\zeta_jz^j/\sqrt{j!}|\le\sum_j2^{-j-1}=\frac12$. So on $E_2\cap\{|\zeta_0|>1\}$, $|F|>\frac12$ on $\overline{D(0,r)}$. We have $\P\{|\zeta_0|>1\}=e^{-1}$ and $\P(E_2)=\prod_j(1-e^{-c_j^2})>0$, since every factor is positive and $\sum_je^{-c_j^2}<\infty$. The two events are independent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:besov}]
+By Lemmas~\ref{lem:member} and \ref{lem:floor}, $h\in L^2\cap B^\alpha_{\infty,\infty}$ is real, compactly supported, and satisfies $\sigma(R,h)\ge c_0R^\theta>R^{a+\eps}=R^{-\alpha+\eps}$ for large $R$, with $\eps=(\theta-a)/2$. By Lemma~\ref{lem:dominate}, $\sigma(R_k,h)=\sigma(R_k,h_k)(1+o(1))\ge\frac12c_1A_k$ for large $k$. Write
+\[
+Z_k=\frac{\nb(R_k,h)}{\sigma(R_k,h)}=V_k+W_k,\qquad V_k=\frac{\nb(R_k,h_k)}{\sigma(R_k,h)},\quad W_k=\frac{\nb(R_k,h-h_k)}{\sigma(R_k,h)} .
+\]
+Then $\|W_k\|_{L^2(\P)}\to0$. Moreover $n(R_k,h_k)=A_k\sum_{a\in\cZ_F}\cos(\Lambda_k\Re a)\,\omega(a)$ vanishes on the event $H=\{F\ne0\text{ on }\overline{D(0,1)}\}$. On $H$ we therefore have $|V_k|=|\E n(R_k,h_k)|/\sigma(R_k,h)\le2C_J\Lambda_k^{-J}/c_1\to0$. Given $\delta>0$, for large $k$,
+\[
+\P\{|Z_k|\le2\delta\}\ge\P(H)-\P\{|W_k|>\delta\}\to p_{\rm hole}(1)>0
+\]
+by Lemma~\ref{lem:hole}. The sequence $(Z_k)$ is tight, since $\E Z_k^2=1$. If $Z$ is a subsequential limit in distribution, the portmanteau theorem gives $\P\{|Z|\le2\delta\}\ge p_{\rm hole}(1)$ for every $\delta>0$, hence $\P\{Z=0\}\ge p_{\rm hole}(1)$. In particular $Z_k\not\to N(0,1)$.
+\end{proof}
+
+\begin{remark}
+Since $\theta>a$, the hypotheses on $\sigma$ in Corollary~\ref{cor:Q2}(b) and Theorem~\ref{thm:Lp}(b) hold for $h$. Hence $h$ is necessarily unbounded and does not belong to $L^{2/a,\infty}$. The negative answer therefore depends on the H\"older--Zygmund reading of $C^\alpha$. The line part $h_0$ alone lies in $L^q$ for every $q<1/b$, and the proof of Lemma~\ref{lem:floor} gives $\sigma(R,h_0)\ge cR^\theta$. For $q\in(4/(1+2b),1/b)$ we have $q>2$ and $2/q<\theta$, so $h_0$ is normal by Theorem~\ref{thm:Lp}(a). The failure of normality comes from the bumps.
+\end{remark}
+
+\section{Further remarks}\label{sec:remarks}
+
+\subsection{A proof of Theorem~\ref{thm:main} through sum rules}\label{sec:sumrules}
+An independent argument proves Theorem~\ref{thm:main} without mixed configurations. We sketch it. For $k\ge2$ let
+\[
+\kappa^\mu_k=\sum_{\gamma\in\Pi([k])}(\iota_\gamma)_*\big(\rho^T_{|\gamma|}\,dA^{|\gamma|}\big)
+\]
+be the cumulant measure of $\cZ_F$ on $\C^k$. Here $\iota_\gamma:\C^{|\gamma|}\to\C^k$ is the diagonal embedding attached to $\gamma$, and $\rho^T_j$ are the truncated correlation functions. By \cite[Claims~4.1--4.3]{NS12} and polarization, $\kappa(N_{f_1},\dots,N_{f_k})=\int f_1\otimes\dots\otimes f_k\,d\kappa^\mu_k$ for bounded compactly supported $f_i$.
+
+\emph{Step 1.} The joint cumulants $K_k(x)=\kappa(\Ub(x_1),\dots,\Ub(x_k))$ satisfy $|K_k(x)|\le C_ke^{-\diam(x)^2/(2(k-1)^2)}$. This follows by Gaussian interpolation between the covariance of $(F^*(x_i))_i$ and its block-diagonal part, together with $|\E F^*(x)\overline{F^*(y)}|=e^{-|x-y|^2/2}$ and a graph-splitting argument as in Lemma~\ref{lem:ursell}.
+
+\emph{Step 2 (sum rules).} Let $i$ be an index and $q\in\{1,\Re z,\Im z\}$. For every Borel function $\Psi$ of the remaining variables $z_{-i}$, of polynomial growth in $\diam z_{-i}$ and with one of these variables confined to a compact set,
+\[
+\int q(z_i)\,\Psi(z_{-i})\,d\kappa^\mu_k(z)=0 .
+\]
+Indeed, by \eqref{eq:EK}, $\kappa(N_{q\eta_T},N_{f_2},\dots,N_{f_k})=(2\pi)^{-k}\int\Delta(q\eta_T)(x_1)\prod_j\Delta f_j(x_j)K_k(x)\,dx$ for the cut-offs $\eta_T=\eta(\cdot/T)$. Since $\Delta q=0$, the function $\Delta(q\eta_T)$ is $O(1/T)$ and supported where $|x_1|\asymp T$, and Step~1 shows that the integral tends to $0$. These are a charge rule ($q=1$) and a dipole rule ($q$ linear).
+
+\emph{Step 3.} Let $H=h(\cdot/R)=H_L+H_H$ with $H_L=H*\chi$, a splitting at unit scale, and put $\eps(H)=\|H_H\|_\infty+\|D^2H_L\|_\infty$. By multilinearity, $\kappa_k(n(H))$ is a sum of terms with $k-l$ factors $H_L$ and $l$ factors $H_H$. For $l=0$, Step~1 and \eqref{eq:EK} bound the term by $C_k\eps(H)^{k-2}\|\Delta H_L\|_2^2$. For $l\ge1$, expand each $H_L(z_s)$ to first order around the anchor point $z_k$, which carries a factor $H_H$. By Step~2 the constant and linear Taylor terms do not contribute. The second-order remainders are bounded by $\|D^2H_L\|_\infty|z_s-z_k|^2$, and in the critical case $l=1$ by $|z_s-z_k|^2\int_0^1|D^2H_L(z_k+t(z_s-z_k))|\,dt$. Using the decay of $\kappa^\mu_k$ and $\|D^2H_L\|_2\le\|\Delta H_L\|_2$, one obtains
+\[
+|\kappa_k(n(H))|\le C_k\,\eps(H)^{k-2}\big(\|H_H\|_2+\|\Delta H_L\|_2\big)^2\le C'_k\,\eps(H)^{k-2}\sigma(R,h)^2 .
+\]
+Finally, $\eps(H)\lesssim[h]_\alpha R^{-\alpha}$ for $h\in C^\alpha_0$.
+
+Both sum rules are needed. With the charge rule alone, the remainder would be of first order, and the case $l=1$ would produce $\|\nabla H_L\|_2$, which is not controlled by $\sigma(R,h)$. In terms of truncated correlation functions, the charge rule says that
+\[
+\int\rho^T_k(z_1,\dots,z_k)\dA(z_k)=-(k-1)\rho^T_{k-1}(z_1,\dots,z_{k-1})\qquad\text{for almost every }(z_1,\dots,z_{k-1}).
+\]
+These are the identities of \cite[Assumption~4.2]{KY26}; for the zeros of $F$ they were proved, in a stronger pointwise form, in \cite{ZG26}. For $k=2$ this is the classical perfect screening identity $\int\rho_2^T(z,w)\dA(w)=-1/\pi$.
+
+\subsection{Perimeter-order cumulants}
+Theorem~\ref{thm:main} with $\alpha=0$ states that
+\[
+|\kappa_k(n(R,h))|\le C_k(2\|h\|_\infty)^{k-2}\sigma(R,h)^2,\qquad h\in C^0_0,\ k\ge3.
+\]
+Let $h=\one_{D(0,1)}$. Then $|\hat h(\lambda)|=|J_1(2\pi|\lambda|)|/|\lambda|$, and Theorem~\ref{thm:variance} and \eqref{eq:M} give $\sigma(R,h)^2\asymp R$. Hence the cumulants of the number of zeros in $D(0,R)$ are $O_k(R)$, of perimeter order. The bound of \cite[Claim~4.4]{NS12} is of area order $O_k(R^2)$. We have not tracked the dependence of $C_k$ on $k$, so these bounds do not yield moderate deviation estimates or rates of convergence.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{HKPV09}
+
+\bibitem[AT07]{AT07}
+R.~J. Adler and J.~E. Taylor, \emph{Random fields and geometry}, New York, 2007.
+
+\bibitem[AW09]{AW09}
+J.-M. Aza\"is and M. Wschebor, \emph{Level sets and extrema of random processes and fields}, Hoboken, NJ, 2009.
+
+\bibitem[BCD11]{BCD11}
+H. Bahouri, J.-Y. Chemin and R. Danchin, \emph{Fourier analysis and nonlinear partial differential equations}, Grundlehren Math. Wiss., vol.~343, Heidelberg, 2011.
+
+\bibitem[FH99]{FH99}
+P.~J. Forrester and G. Honner, \emph{Exact statistical properties of the zeros of complex random polynomials}, J. Phys. A \textbf{32} (1999), 2961--2981.
+
+\bibitem[HKPV09]{HKPV09}
+J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Providence, RI, 2009.
+
+\bibitem[Jan88]{Jan88}
+S. Janson, \emph{Normal convergence by higher semi-invariants with applications to sums of dependent random variables and random graphs}, Ann. Probab. \textbf{16} (1988), no.~1, 305--312.
+
+\bibitem[Jan97]{Jan97}
+S. Janson, \emph{Gaussian Hilbert spaces}, Cambridge Tracts in Math., vol.~129, Cambridge, 1997.
+
+\bibitem[KY26]{KY26}
+M. Krishnapur and D. Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and central limit theorems}, Indian J. Pure Appl. Math. (2026), doi:10.1007/s13226-026-01080-9; arXiv:2411.08848.
+
+\bibitem[NS10]{NS10}
+F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+
+\bibitem[NS11]{NS11}
+F. Nazarov and M. Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int. Math. Res. Not. IMRN \textbf{2011}, no.~24, 5720--5759; arXiv:1003.4251.
+
+\bibitem[NS12]{NS12}
+F. Nazarov and M. Sodin, \emph{Correlation functions for random complex zeroes: strong clustering and local universality}, Comm. Math. Phys. \textbf{310} (2012), no.~1, 75--98; arXiv:1005.4113.
+
+\bibitem[ST04]{ST04}
+M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149; arXiv:math/0210090.
+
+\bibitem[ZG26]{ZG26}
+X. Zhu and F. Guo, \emph{Higher-order sum rules for zeros of the planar Gaussian entire function}, preprint (2026), arXiv:2610.23697.
+
+\end{thebibliography}
+
+\end{document}

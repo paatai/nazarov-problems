@@ -1,0 +1,12 @@
+(gamma, T) = (1e+04, 1): s_T = 0.028313, equilibrium max e^H/||e^H||_1 = 0.614507 (13s)
+   T/2 <= t <= T + 10 s_T: global 0.884441; delta = 0, 0.01, 0.03, 0.1, 0.3: 0.883779, 0.864964, 0.829523, 0.726981, 0.614408; delta = 0.3 sup attained at t = 1.28256, minus equilibrium = -9.90e-05
+   T/2 <= t <= T + 30 s_T: global 0.884441; delta = 0, 0.01, 0.03, 0.1, 0.3: 0.883779, 0.864964, 0.829523, 0.726981, 0.614510; delta = 0.3 sup attained at t = 1.84881, minus equilibrium = +3.57e-06
+   T/2 <= t <= T + 100 s_T: global 0.884441; delta = 0, 0.01, 0.03, 0.1, 0.3: 0.883779, 0.864964, 0.829523, 0.726981, 0.614510; delta = 0.3 sup attained at t = 2.02152, minus equilibrium = +3.57e-06
+(gamma, T) = (1e+05, 1): s_T = 0.008945, equilibrium max e^H/||e^H||_1 = 0.629529 (139s)
+   T/2 <= t <= T + 10 s_T: global 1.474567; delta = 0, 0.01, 0.03, 0.1, 0.3: 1.473964, 1.404561, 1.282238, 0.954717, 0.614378; delta = 0.3 sup attained at t = 1.08934, minus equilibrium = -1.52e-02
+   T/2 <= t <= T + 30 s_T: global 1.474567; delta = 0, 0.01, 0.03, 0.1, 0.3: 1.473964, 1.404561, 1.282238, 0.954717, 0.629447; delta = 0.3 sup attained at t = 1.26825, minus equilibrium = -8.17e-05
+   T/2 <= t <= T + 100 s_T: global 1.474567; delta = 0, 0.01, 0.03, 0.1, 0.3: 1.473964, 1.404561, 1.282238, 0.954717, 0.629530; delta = 0.3 sup attained at t = 1.89441, minus equilibrium = +1.18e-06
+(gamma, T) = (1e+05, 4): s_T = 0.035780, equilibrium max e^H/||e^H||_1 = 0.629529 (356s)
+   T/2 <= t <= T + 10 s_T: global 0.844850; delta = 0, 0.01, 0.03, 0.1, 0.3: 0.844850, 0.829336, 0.800965, 0.717923, 0.629520; delta = 0.3 sup attained at t = 4.35730, minus equilibrium = -9.23e-06
+   T/2 <= t <= T + 30 s_T: global 0.844850; delta = 0, 0.01, 0.03, 0.1, 0.3: 0.844850, 0.829336, 0.800965, 0.717923, 0.629530; delta = 0.3 sup attained at t = 5.07291, minus equilibrium = +1.18e-06
+   T/2 <= t <= T + 100 s_T: global 0.844850; delta = 0, 0.01, 0.03, 0.1, 0.3: 0.844850, 0.829336, 0.800965, 0.717923, 0.629530; delta = 0.3 sup attained at t = 7.57752, minus equilibrium = +1.18e-06

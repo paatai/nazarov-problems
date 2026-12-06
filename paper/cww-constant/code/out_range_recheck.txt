@@ -1,0 +1,6 @@
+boxes flagged by the floating-point self-test: 4
+y in [1.6540862536, 1.6541516746], tau in [0.9374772545, 0.9377097685]: largest exact excess over the ranges -1.23e-16
+y in [1.1111234025, 1.1204911027], tau in [0.9235895360, 0.9525028810]: largest exact excess over the ranges -2.88e-17
+y in [1.4254818865, 1.4255502060], tau in [0.9438437301, 0.9444191917]: largest exact excess over the ranges -1.41e-16
+y in [1.5641414235, 1.5712937424], tau in [0.9474281194, 0.9477184054]: largest exact excess over the ranges -1.94e-16
+all exact sample values inside the computed ranges: True

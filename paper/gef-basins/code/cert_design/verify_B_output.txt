@@ -6,8 +6,8 @@ s0=-0.618030000000 m0=1.618030000000  W1: 755 vertices end (1.5736680115317527+0
 (T) grad U != 0 on cover of T_a minus disk: True (1676 top cells)
 total boxes 9157 ; failures []
 ALL CHECKS PASSED
-time 28.5 s
+time 28.3 s
 
-real	0m29.004s
-user	0m29.703s
-sys	0m0.076s
+real	0m28.696s
+user	0m29.664s
+sys	0m0.044s

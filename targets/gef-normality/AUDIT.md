@@ -41,3 +41,12 @@ h ∈ L^p (2 < p < ∞) under σR^{−2/p} → ∞. Q3 items verified next (see 
 ## Final conclusion
 All claims verified (hostile audit VALID + blind reconstructions VALID), 2026-12-06 04:55 PT: Q1 YES, Q2 YES, Q3 answered according to the
 reading of "C^α, −1 < α < 0": L^p — normality holds; weak L^p — holds under R^{−2/p}σ → ∞ and this is sharp; Besov B^α_{∞,∞} — fails.
+
+## Coordinator re-check of the verification scope (2026-12-06 04:45 PT)
+On re-reading the two blind reports before the paper audits: three items used by the paper passed the hostile audit but were not
+reconstructed blind — Lemma M (paper Theorem 1.5, the mixed cumulant bound; blind 1 proved the cumulant bound by a different route and
+did not assess M1, M5–M6), the L^p statement with liminf R^{−2/p}σ > 0 (paper Theorem 1.3(a); blind 1 proved it blind only under
+R^{−2/p}σ → ∞ and checked the liminf version after reading), and the positive weak-L^p statement (paper Theorem 1.3(b); blind 2 used it
+only conditionally). Until a blind check returns, these three are **hostile-verified only**; the "Final conclusion" above is
+qualified accordingly. Blind reconstruction (level 1) of (M), (Lp-a), (Lp-b) launched: .
+Paper (paper/gef-normality/, 18 pp.) written; two paper audits launched, told to scrutinize these three proofs.

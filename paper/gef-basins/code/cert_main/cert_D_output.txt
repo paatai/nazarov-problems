@@ -21,8 +21,9 @@ cover: 494 boundary cells, 13368 interior cells (of 15548 non-boundary candidate
 D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [13862 boxes]
 sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
 total Pert evaluations 16585, time 0.9 s
+pieces evaluated 17133 (the 16585 Pert evaluations and the 548 pieces of D4b and D4c)
 ALL CHECKS PASSED
 
-real	0m1.067s
-user	0m1.487s
-sys	0m0.253s
+real	0m1.058s
+user	0m1.430s
+sys	0m0.266s

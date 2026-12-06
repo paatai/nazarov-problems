@@ -22,6 +22,7 @@ cover: 494 boundary cells, 13368 interior cells (of 15548 non-boundary candidate
 D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [13862 boxes]
 sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
 total Pert evaluations 16585, time 0.9 s
+pieces evaluated 17133 (the 16585 Pert evaluations and the 548 pieces of D4b and D4c)
 ALL CHECKS PASSED
 
 $ python3 cert_D.py 1e-5
@@ -47,7 +48,8 @@ D4c |g_D| > EPS on dD+ (Rouche)                                PASS   [64 boxes]
 cover: 494 boundary cells, 13368 interior cells (of 15548 non-boundary candidates)
 D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [13862 boxes]
 sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
-total Pert evaluations 16585, time 0.7 s
+total Pert evaluations 16585, time 0.9 s
+pieces evaluated 17133 (the 16585 Pert evaluations and the 548 pieces of D4b and D4c)
 ALL CHECKS PASSED
 
 $ python3 cert_D.py 1e-7 0.015625
@@ -74,6 +76,7 @@ cover: 246 boundary cells, 3268 interior cells (of 3872 non-boundary candidates)
 D5 grad U != 0 and f != 0 on every cell meeting P minus int D+ PASS   [4186 boxes]
 sanity parity: (0.5,0) in P: True  (0.5,0.5) in P: False
 total Pert evaluations 6909, time 0.3 s
+pieces evaluated 7457 (the 6909 Pert evaluations and the 548 pieces of D4b and D4c)
 ALL CHECKS PASSED
 
 $ python3 cert_B.py 1e-6
@@ -117,7 +120,7 @@ B3b |w| < 1 on D_m (strict concavity; f != 0)                      PASS   [4762 
 cover: 917 boundary cells, 9392 interior cells
 B4 grad U != 0 and f != 0 on every cell meeting P_B minus int D_m  PASS   [10309 boxes]
 sanity parity: (0,0.3) in P_B: False  (0, 0.8) in P_B: True
-total Pert evaluations 16527, time 1.6 s
+total Pert evaluations 16527, time 1.5 s
 ALL CHECKS PASSED
 
 $ python3 cert_B.py 1e-7 0.015625

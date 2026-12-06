@@ -1,0 +1,8 @@
+gamma=4e+02 max e^H/||e^H||_1 = 0.53459
+gamma=1e+03 max e^H/||e^H||_1 = 0.56968
+gamma=3e+03 max e^H/||e^H||_1 = 0.59692
+gamma=1e+04 max e^H/||e^H||_1 = 0.61451
+gamma=3e+04 max e^H/||e^H||_1 = 0.62374
+gamma=1e+05 max e^H/||e^H||_1 = 0.62953
+gamma=3e+05 max e^H/||e^H||_1 = 0.63251
+gamma=1e+06 max e^H/||e^H||_1 = 0.63437

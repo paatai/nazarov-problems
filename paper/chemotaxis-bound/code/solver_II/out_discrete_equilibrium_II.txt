@@ -1,0 +1,3 @@
+(gamma, T) = (1e+04, 1): discrete equilibrium, max density = 0.6145105; exact max e^H/||e^H||_1 = 0.6145069
+(gamma, T) = (1e+05, 1): discrete equilibrium, max density = 0.6295303; exact max e^H/||e^H||_1 = 0.6295291
+(gamma, T) = (1e+05, 4): discrete equilibrium, max density = 0.6295303; exact max e^H/||e^H||_1 = 0.6295291

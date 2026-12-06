@@ -1,0 +1,4 @@
+POINT(II) gamma=1e+03 T=1 Kfac=7 K=45 N=1835 peak=2.7678 t_peak=1.03178 (t_peak-T)/s_T=0.35 r_peak=0.7112 peak/g^0.5=0.0875 (3s)
+POINT(II) gamma=3e+03 T=1 Kfac=7 K=71 N=3509 peak=5.1497 t_peak=1.01864 (t_peak-T)/s_T=0.36 r_peak=0.7094 peak/g^0.5=0.0940 (6s)
+POINT(II) gamma=1e+04 T=1 Kfac=7 K=120 N=8973 peak=10.2249 t_peak=1.00963 (t_peak-T)/s_T=0.34 r_peak=0.7079 peak/g^0.5=0.1022 (71s)
+POINT(II) gamma=3e+04 T=1 Kfac=6 K=168 N=23946 peak=19.1415 t_peak=1.00528 (t_peak-T)/s_T=0.32 r_peak=0.7075 peak/g^0.5=0.1105 (673s)

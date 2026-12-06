@@ -8,6 +8,6 @@ flood at level c from sigma (h=0.0200) ...
    flooded region: x in [-1.830, 1.470], y in [-1.730, 1.730], max |z| = 1.861
 ALL M-CHECKS PASSED (enclosure calls 45392, 2s)
 
-real	0m2.006s
-user	0m2.672s
-sys	0m0.008s
+real	0m1.963s
+user	0m2.431s
+sys	0m0.012s
