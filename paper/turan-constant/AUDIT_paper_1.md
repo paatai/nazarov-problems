@@ -362,3 +362,176 @@ the confluent/Chebyshev extremal; Remez-type inequalities for exponential sums; 
   the required acknowledgment line, which is the single line of the Acknowledgments section, placed just before the
   bibliography, with the exact required wording. The software named in §7.2 (open-source ball-arithmetic and
   multiprecision libraries) is not a company product.
+
+## Re-review
+
+**Date:** 2026-12-06.
+
+**Scope.**
+- I re-read the revised `main.tex` (726 lines), `main.pdf` (16 pages), `REVISIONS.md` and the changed scripts in `code/`.
+- I compared the revision sentence by sentence with the version I audited (commit 864bbac).
+- I did not read the other paper audit.
+- Scratch files for this re-review are in `/tmp/audit1_rr`. The scratch directory of the first review has since been
+  cleared.
+
+### Final verdict: **PASS**
+
+All three required items are resolved. The new proofs in Appendix A are correct, and every changed passage is accurate.
+No new error was introduced. The suggestions at the end are optional.
+
+### R1 (Dancs, Makai and de Bruijn; classical range): resolved
+
+- **(a)** (1.4) now reads `4·2^{−1/(n−1)} ≤ A_n ≤ c_n < 2e` (n ≥ 2) and `4 ≤ A_∞ ≤ 2e`, with
+  `c_n = 2^{n/(n−1)}(n−1)/((n−1)!)^{1/(n−1)}`. This is stronger than what I asked for.
+- **(b)** §1.2 now credits Satz VII, Dancs's factor, and the sharp factor `P_{m,n}` of Makai and de Bruijn, displayed as
+  (1.3), with the right attributions and the reference [Ge, p. 1]. The old "4 ≤ A_∞ ≤ 4e" is gone, and the paragraph ends
+  "We are not aware of any improvement of A_∞ ≤ 2e."
+- **(c)** Appendix A is retitled and divided into subsections. Satz VII is now stated for m ≥ −1, as in [Ge], and the
+  appendix says that the Dancs and Makai–de Bruijn statements are quoted from [Ge, p. 1].
+- **(d)** Remark 4.2 no longer suggests that Theorem A beats the classical bound for every n. Its new wording (Theorem A
+  improves `A_∞ ≤ 2e`, and improves `A_n ≤ c_n` only when `c_n > 5.431`, that is, only for n ≥ 4308) is correct.
+- **(e)** The bibliography entries [Da], [Ma] and [dB] agree with their DOI records in volume, issue, year and pages.
+
+New derivations, checked line by line:
+- **Discretization (A.2).**
+  - The bounds `m+1 ≤ ⌈(n−1)(r−1)⌉` and `m+n−1 < (n−1)r` are correct.
+  - The choice of m is optimal among equally spaced nodes. If `t_k = x_0 − kδ` and `t_{m+1}, …, t_{m+n} ∈ J`, then
+    `(m+1)δ ≥ x_0−β` and `(m+n)δ ≤ x_0−β+|J|`. These are compatible only if `m+1 ≥ (n−1)(x_0−β)/|J|`.
+- **(A.3) and `c_n < 2e`.**
+  - `P_{m,n} ≤ (2^n−1)·binom(m+n−1, n−1)`, with `binom(m+n−1, n−1) ≤ (m+n−1)^{n−1}/(n−1)!`.
+  - Then `M_n(r)^{1/(n−1)}/r < c_n`.
+  - Stirling's lower bound gives `c_n ≤ 2e·(4/(2π(n−1)))^{1/(2(n−1))} < 2e`.
+- **Numerical values** (independent computation with 50 significant digits):
+  - `c_2 = c_3 = 4`, `c_10 = 4.68780` and `c_100 = 5.29970`.
+  - `c_4307 = 5.4309990 < 5.431 < c_4308 = 5.4310002`, and `c_n` is nondecreasing for 2 ≤ n ≤ 5000.
+  - `A(0.0303) = 5.43478 < 2e < A(0.0304) = 5.43997`, and `A(0.105) = 10.8181 < 4e`.
+- **`A_3 = 2√2`.**
+  - For `1+(k−1)/2 < r ≤ 1+k/2` we have `m(r) = k−1` and `P_{k−1,3} = 2k²+4k+1 = T_2(k+1)`.
+  - Since `r > (k+1)/2`, `M_3(r)^{1/2}/r < 2√(2(k+1)²−1)/(k+1) < 2√2`.
+  - Lemma 2.2 gives `A_3 ≥ 4·2^{−1/2} = 2√2` and `M_3(1+k/2) ≥ T_2(k+1)`.
+  - So `A_3 = 2√2` and `M_3(1+k/2) = T_2(k+1)` are correct. The identities `P_{m,2} = 2m+3` and
+    `P_{m,3} = T_2(m+2)` are correct as polynomial identities.
+- **Dancs's form** gives `2e(2er)^{n−1}` because `m+n < nr`. This is correct.
+
+### R2 (the bound `e(4r)^{n−1}` for |I| ≤ 2|J|): resolved; the new proof checked in full
+
+The proof in Appendix A, "Ratios at most 2", is correct. Each step:
+- `s = m+1` satisfies `1 ≤ s ≤ ⌈K(r−1)⌉ ≤ K` (since r ≤ 2) and `s < K(r−1)+1`.
+- Since `2^j ≤ 2^K` and by the hockey-stick identity `Σ_{j=0}^{K} binom(m+j, j) = binom(m+K+1, K) = binom(K+s, K)`, we get
+  `P_{m,n} ≤ 2^K binom(K+s, K)`.
+- `binom(K+s, K) ≤ (1+s/K)^K (1+K/s)^s` is the standard bound `binom(a+b, a) ≤ (a+b)^{a+b}/(a^a b^b)`.
+- `(1+s/K)^K < (r+1/K)^K = r^K(1+1/(rK))^K ≤ e^{1/r} r^K ≤ e r^K`.
+- `x ↦ x log(1+K/x)` has derivative `log(1+K/x) − K/(x+K) > 0`. So `(1+K/s)^s ≤ 2^K` for `s ≤ K`.
+- The points `x_0 ∈ J` and the case r = 1 are trivial.
+
+The fixed-ratio bound (A.4) is also correct:
+- Since `s < s_*` and both factors are monotone, `M_n(r) ≤ 2^K (r+1/K)^K (1+K/s_*)^{s_*}`. Taking the (n−1)-th root gives
+  `2r^r/(r−1)^{r−1}` in the limit.
+- `2(1+1/a)^a` (a = r−1) is increasing in a > 0, equals 4 at a = 1 and tends to 2e. So the bound is below 4r for r < 2
+  and below 2er for every r.
+- The chain proving `ρ(r) < 2r^r/(r−1)^{r−1}` uses `(1+√x)² ≤ 2(1+x)`, then `log(1+u) > u/(1+u)` (strict), then
+  `1+y ≤ e^y`. Each step is correct, and the endpoints agree with `ρ(r)/r = (1+√(1−1/r))²`.
+
+The text changes are in place:
+- (1.5) and the sentence after it;
+- "By (1.5), the new information concerns ratios |I|/|J| > 2" before Theorem A;
+- the last paragraph of §1.3;
+- the paragraph after Question 8.1, where the open regime is now `Λ(p)|I| ≥ κ(n−1)`, κ > 0 fixed, r > 2;
+- the sentence after Question 8.2.
+
+The paper says that for r ≤ 2 the constant 4 *suffices*, not that it is sharp. That is the right wording, since for
+r ≤ 2 the polynomial lower bound is only `ρ(r)/r < 3`.
+
+### R3 (Zhang, arXiv:2607.10501): resolved
+
+I re-read the current version (v2, updated 2026-10-13; the arXiv record lists no later version). The paper's sentence
+matches its Theorem 1.1:
+- `|g(x)| ≲ k e^{4k·arcosh x} ‖g‖_{L²[−1,1]}` for x ≥ 1;
+- k terms with arbitrary real frequencies;
+- the exponent is optimal up to a constant factor, by Chebyshev polynomials (Proposition 4.3).
+
+The consequences the paper states are correct:
+- `M_n(r) ≤ C′n ρ(r)^{4n}`, via `‖g‖_{L²} ≤ √2 sup_J|g|` and `arcosh(2r−1) = log ρ(r)`;
+- the rate tends to 1 as r → 1;
+- this rate is better than `2r^r/(r−1)^{r−1}` only for r < 1.00865 (computed crossover), which the paper calls "r very
+  close to 1";
+- it does not improve `A_∞ ≤ 2e`.
+
+The bibliography entry has the correct author, title and number.
+
+### Novelty restatements
+
+- **Theorem A and Corollary A1 are new only for r > 2: accurate.**
+  - For r ≤ 2 the paper says that (1.5) "for large n, is stronger than Theorem A and Corollary A1". That is true, and if
+    anything cautious.
+  - Theorem A's bound is never below `(4r)^{n−1}`.
+  - The sharp classical bound `P_{m(r),n}` is at most `(4r)^{n−1}` for every 1 < r ≤ 2, in my exact-integer checks for
+    n ≤ 60 and n ∈ {80, 100, 150, 200, 300} (§3, R2).
+  - So for |I| ≤ 2|J| Theorem A does not improve the classical bound for any n in that range.
+- **Theorem A′ is new for every r > 1: accurate.**
+  - The only fixed-ratio bounds known for arbitrary real frequencies are `2r^r/(r−1)^{r−1}` (proved in Appendix A to
+    exceed ρ(r)) and `ρ(r)^4 > ρ(r)`.
+  - So the value ρ(r) in the polynomial-like regime does not follow from either.
+- **Proposition 1.1 does not follow from the classical results: accurate.**
+  - By the optimality of the discretization noted above, the sharp factor `P_{m,2} = 2m+3` gives exactly
+    `M_2(r) ≤ 2⌈r⌉−1`.
+  - This equals 2r−1 only at integer r, and `sup_r (2⌈r⌉−1)/r = 3` (approached as r ↓ 1) gives only `A_2 ≤ 3`.
+  - The identity `M_2(r) = 2r−1` at non-integer r, the value `A_2 = 2` and the exact ratio `g_r(Λ|J|/4)` for each gap do
+    not follow.
+  - The paper credits the integer case to (1.3) with Lemma 2.2 and claims no novelty for Proposition 1.1, which it calls
+    elementary. That is a fair statement.
+
+### Other changed passages
+
+- **Abstract.** The new sentence (Makai–de Bruijn: a constant below 2e for every n, `2√2` for n = 3, `e(4|I|/|J|)^{n−1}`
+  for |I| ≤ 2|J|) and the restated open question are correct.
+- **§1.3.**
+  - `A(κ) < 2e` for κ ≤ 0.0303 is correct, since A is increasing.
+  - The 5.431 comparison and "for each fixed n ≤ 4307 … below 5.431" are correct.
+  - The values 8 and `3+2√2 < 5.83` after Theorem A′ are correct.
+- **Proposition 6.1, Corollary 6.3, Example 6.2 and Question 8.2.**
+  - The weakened cluster condition `2(n−1)π + δ|J|` matches the proof: `|Ω−λ| ≥ |Ω−λ_c| − δ ≥ 2(n−1)π/|J|`.
+  - The §8 range and the upper limit in Question 8.2 were changed consistently.
+  - Example 6.2 now uses τ, and "already for n = 3" is right, since the example lies in `E_3`.
+- **§7.2 and Tables 1–2.**
+  - The two new rows match the script.
+  - `certify_counterexamples.py` certifies ratios ≥ 1.035960 (n = 3) and ≥ 1.080125 (n = 4) at r = 1.025.
+  - My own floating-point evaluation on 4·10⁶ points of J gives `sup_J|q| ≈ 0.9999997` and `1.0000030`, and ratios
+    1.03606 and 1.08023, consistent with the certified bounds.
+  - The remark on where Proposition 6.1 applies is still correct, and so is "exceeded by less than 14%".
+- **§8.**
+  - The sharpened fixed-ratio question and the bound `min{ρ(r)^4, 2r^r/(r−1)^{r−1}}` are correct.
+  - The remark after Question 8.4 (for n = 3 the identity holds at r ∈ {3/2, 2, 5/2, …}) follows from Appendix A.
+- **Citations and wording.**
+  - [TY] is described correctly, and its data agree with the DOI record.
+  - The [Ge] spelling note and the wording "We read the remark as saying" are fine.
+
+### Build, code, metadata, writing rule
+
+- **Build.**
+  - Fresh build of `main.tex` in an empty directory under `/tmp`, run on 2 cores.
+  - After the second pdflatex pass the log has no warnings, no overfull or underfull boxes and no undefined references.
+    A third pass leaves the `.aux` file unchanged.
+  - 16 pages; the text is identical to the repository PDF.
+- **Metadata.** `pdfinfo` on both PDFs: Title as in the paper, Author "Curated by Paata Ivanisvili", Creator and Producer
+  empty. The author block has no address or e-mail.
+- **Scripts.** `check_constants.py` (all checks certified) and `certify_counterexamples.py` (10 examples, 7.4 s)
+  reproduce their stored outputs byte for byte.
+- **Writing rule.** `main.tex`, the PDF text, `REVISIONS.md`, `STATUS.md` and `code/*` contain no company, AI-lab or
+  product names other than the single acknowledgment line.
+
+### Optional suggestions (not required)
+
+- **P1 (§1.2, line 98).** "Turán's lemma is a consequence of his first main theorem on power sums \cite[Satz~VII]{Tu1}"
+  sits uneasily with Appendix A, which notes that Satz VII as quoted (exponent n) does not give (1.1) uniformly in r.
+  Suggested wording: "Tur\'an's lemma is a consequence of his first main theorem on power sums \cite[Satz~VII]{Tu1}, in
+  the form with the exponent $n-1$ recalled in~\eqref{eq:powersums}."
+- **P2 ([Zh]).** Cite "arXiv:2607.10501v2". The constant 4 is from v2; v1 had `k² e^{3√2 k·arcosh x}`.
+- **P3 (line 185).** Replace `\mathrm{arcosh}` by the operator `\arccosh` defined at line 35 and used in §7.
+- **P4 (Remark 4.2).** The threshold n ≥ 4308 is correct for `c_n`, but conservative for what (A.3) actually gives.
+  - As r → ∞ the bound (A.3) tends to `2(n−1)/((n−1)!)^{1/(n−1)} = 2^{−1/(n−1)} c_n`.
+  - This limit is 4.3403 for n = 10 and 5.3400 for n = 200, and it first exceeds 5.431 at n = 5064.
+  - In my exact checks (n = 3, 5, 10, 20, 50, 100, 200, 1000, 5000) the supremum over r is this limit.
+  - A parenthetical remark would suffice.
+- **P5 (novelty paragraph).** One could note that for n = 3 and r ∈ {3/2, 2, 5/2, …} the conclusion of Theorem B(b)
+  holds for all p, by Appendix A. This does not affect the novelty of Theorem B.

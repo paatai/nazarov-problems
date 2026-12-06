@@ -118,3 +118,4 @@ reproduce their stored outputs byte for byte.
 - 2026-12-06 15:26 PT: revisions applied (REVISIONS.md; 16 pp.): classical constants credited (4 ≤ A_∞ ≤ 2e, A_3 = 2√2); the bound e(4r)^{n−1} for
   r ≤ 2 proved in the paper; Theorem A new only for r > 2, Theorem A′ new for every r; n = 2 does not follow from the classical results (they give
   M_2(r) = 2r − 1 only at integer r). Confirmations requested from audit 1 (bc-5896408b…) and audit 2 (bc-151ea5d2…).
+- 2026-12-06 15:37 PT: audit 1 re-review: **PASS** (new e(4r)^{n−1} proof checked; A_3 = 2√2 holds; novelty claims accurate incl. n = 2). Awaiting audit 2.
