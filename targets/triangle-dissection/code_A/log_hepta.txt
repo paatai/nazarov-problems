@@ -1,0 +1,9 @@
+[7-iamond trap L=7] cells=147 tiles needed=21.0 placements=249 vars=1843 clauses=4786
+[7-iamond trap L=7] result=False time=0.0s
+[7-iamond trap L=14] cells=588 tiles needed=84.0 placements=1362 vars=10306 clauses=26836
+[7-iamond trap L=14] result=False time=0.6s
+[7-iamond tri L=14] cells=196 tiles needed=28.0 placements=363 vars=2705 clauses=7032
+[7-iamond tri L=14] result=False time=0.0s
+[7-iamond tri L=21] cells=441 tiles needed=63.0 placements=972 vars=7332 clauses=19086
+[7-iamond tri L=21] result=False time=0.2s
+[7-iamond trap L=21] cells=1323 tiles needed=189.0 placements=3357 vars=25531 clauses=66526

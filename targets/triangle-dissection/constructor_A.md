@@ -96,5 +96,28 @@ orbit counts in $T_v$ must be divisible by $n$. For $T_{(2,1)}$: 378 faces in 9 
 | $T_{(3,1)}$, $n=13,26$ | 1248 | 384 | UNSAT (0.7 s) |
 | $T_{(3,2)}$, $n=19$ | 2508 | 564 | UNSAT (2.7 s) |
 | $T_{(4,1)}$, $n=21$ | 2772 | 633 | UNSAT (4.6 s) |
-[proved, computer; not yet DRAT-certified]. The speed suggests a short geometric obstruction near the corners of
-$T_v$ (not yet extracted).
+[proved, computer; not yet DRAT-certified]. The obstruction is not purely local: requiring exact cover only of the faces
+whose centroid is within distance $0.6$ of a corner (66 faces) is satisfiable, within $0.8$ (132 of 378 faces) it is
+already UNSAT.
+
+## 6. Symmetric sub-families on larger grids (`code_A/sym_model.py`; standalone CaDiCaL)
+$r$ = rotation by $120^\circ$ about the centre of $\Delta_s$ ($p\mapsto R^2p+6s\,e_1$ in scaled coordinates), $\sigma$ =
+reflection of $\Delta_s$ in its altitude through $0$ ($p\mapsto(p_2,p_1)$). Modes:
+- `c3_1`: the dissection is $r$-invariant, $P_1$ is $r$-invariant, the other pieces form $r$-orbits of size 3
+  (for $n=7$: orbit type $1+3+3$, the only $r$-invariant type with exactly one fixed piece). Encoding:
+  $x_a=x_{r(a)}$; $u_g\Rightarrow u_{rg}$ for $g\notin\{{\rm id},r,r^2\}$.
+  *Correctness* [proved]: given such a dissection choose representatives $\varphi,r\varphi,r^2\varphi$ on each orbit;
+  then $F$ is closed under $g\mapsto rg$ off $\{{\rm id},r,r^2\}$. Conversely the clauses force the set of pieces to
+  be $r$-invariant. A second $r$-invariant piece $g(S)$, $g\notin\{{\rm id},r,r^2\}$, would force $u_{rg}=1$ with
+  $rg(S)=g(S)$, a double cover; so the mode is exactly "orbit type $1+3+\dots+3$".
+- `c3_0`: all pieces in $r$-orbits of size 3 ($3\mid n$): $u_g\Rightarrow u_{rg}$ for all $g$.
+- `m_1`: $\sigma$-invariant dissection, $P_1$ $\sigma$-invariant, the other pieces in $\sigma$-orbits of size 2 ($n$ odd).
+
+| instance | result | time |
+|---|---|---|
+| $F_{\rm bary}(5,15)$, `c3_0` | SAT (exact checker VALID) | 0.9 s |
+| $F_{\rm bary}(5,10)$, `c3_1` | UNSAT | 0.5 s |
+| $F_{\rm bary}(5,5)$, `m_1` | UNSAT | 1.5 s |
+| $F_{\rm bary}(7,7)$, `c3_1` / `m_1` | UNSAT / UNSAT (implied by Prop. 4.1) | 1.3 s / 8 s |
+| $F_{\rm unit}(14,7)$, `c3_1` / `m_1` | UNSAT / UNSAT | 16 s / 31 s |
+| $F_{\rm bary}(14,7)$, `c3_1` (1176 tiles, 3.2M variables) | UNSAT | 183 s |

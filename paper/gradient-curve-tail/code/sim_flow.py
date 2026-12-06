@@ -252,9 +252,12 @@ def run_flow_batch(C, out):
             rho, dep = rho_dep(c, a)
             out[i, 5] = rho
             out[i, 6] = dep
+            _, fp = feval(c, a)
+            out[i, 8] = (abs(fp) ** 2) * math.exp(-abs(a) ** 2)
         else:
             out[i, 5] = np.nan
             out[i, 6] = np.nan
+            out[i, 8] = np.nan
 
 
 @nb.njit(parallel=True, cache=False)
@@ -300,7 +303,7 @@ def main():
     for b in range(0, n_flow, batch):
         m = min(batch, n_flow - b)
         C = coefficients(np.random.default_rng(10_000 + b // batch), m, False)
-        out = np.empty((m, 8))
+        out = np.empty((m, 9))
         run_flow_batch(C, out)
         rows.append(out)
     F = np.vstack(rows)
@@ -320,7 +323,7 @@ def main():
 def report(F, P, tf, tp):
     st = F[:, 0]
     ok = (st == 0) & np.isfinite(F[:, 6])
-    tau, ell, absa, U0, rho, dep, mx = (F[ok, j] for j in range(1, 8))
+    tau, ell, absa, U0, rho, dep, mx, s1 = (F[ok, j] for j in range(1, 9))
     n = ok.sum()
     print(f"\n[flow] samples {len(F)}, reached a sink {int((st == 0).sum())}, "
           f"max steps {int((st == 1).sum())}, left |z|<7.5 {int((st == 2).sum())}, "
@@ -372,12 +375,28 @@ def report(F, P, tf, tp):
         p2 = (depP > K).mean()
         print(f" {K:<4}  {p1:.4e}     {p2:.4e}     {math.exp(2 * K) * p2:.2f}")
 
+    print("\n== |f'(a_0)|^2 exp(-|a_0|^2) = |(T_{a_0} f)'(0)|^2 (Corollary 4.5: Gamma(2,1)) ==")
+    print(f"mean {s1.mean():.5f} (2), variance {s1.var(ddof=1):.5f} (2)")
+    ks3 = stats.kstest(s1, stats.gamma(2.0).cdf)
+    print(f"KS test against Gamma(2,1): D = {ks3.statistic:.2e}, p = {ks3.pvalue:.3f}")
+
     print("\n== independence of tau_0 and the landscape at the sink (Theorem 2(b)) ==")
     print(f"Pearson corr(tau, Dep) = {np.corrcoef(tau, dep)[0, 1]:+.4f},  "
           f"Spearman = {stats.spearmanr(tau, dep).statistic:+.4f}")
     print(f"Pearson corr(tau, rho) = {np.corrcoef(tau, rho)[0, 1]:+.4f}")
+    print(f"Pearson corr(tau, |(T_a f)'(0)|^2) = {np.corrcoef(tau, s1)[0, 1]:+.4f},  "
+          f"Spearman = {stats.spearmanr(tau, s1).statistic:+.4f}")
     print(f"control: Pearson corr(tau, U(0)) = {np.corrcoef(tau, U0)[0, 1]:+.4f},  "
           f"Spearman = {stats.spearmanr(tau, U0).statistic:+.4f}")
+    print("chi-square tests of independence on 5 x 5 quantile bins:")
+    qt = np.searchsorted(np.quantile(tau, [0.2, 0.4, 0.6, 0.8]), tau)
+    for name, v in (("(tau, Dep)", dep), ("(tau, |(T_a f)'(0)|^2)", s1),
+                    ("control (tau, U(0))", U0)):
+        qv = np.searchsorted(np.quantile(v, [0.2, 0.4, 0.6, 0.8]), v)
+        table = np.zeros((5, 5))
+        np.add.at(table, (qt, qv), 1)
+        chi = stats.chi2_contingency(table)
+        print(f" {name:<24} chi2 = {chi.statistic:10.1f} (16 d.f.),  p = {chi.pvalue:.3g}")
     print(" condition          n          P(tau>0.5|.)  P(tau>1|.)   KS p vs Exp(2)")
     conds = [("all", np.ones(n, bool)), ("Dep > 1", dep > 1), ("Dep > 2", dep > 2),
              ("Dep > 3", dep > 3), ("Dep < 0", dep < 0), ("rho = 1/2", rho == 0.5),

@@ -6,7 +6,8 @@ Status: **audit pending**. Every claim is tagged. Main results:
   Area{z ∈ rD : f(z) ≠ 0, arg f(z) ∈ Ω} ≥ (1 − C_A ρ − ε)·|Ω|·r²/2.
   Here C_A is an absolute constant (C_A ≈ 86 with the choices in §5). Hence **κ*(ρ) ≥ 1 − C_A ρ**, and in particular
   κ*(ρ) → 1 as ρ → 0, which is the NS04 conjecture. At the same radii |A(r,S,f) − α/2π| ≤ C_Aρ + ε for every sector.
-- **Theorem B [proved — audit pending].** For every ρ ∈ (0,1), 1 − κ*(ρ) ≥ c₀(ρ) > 0, with c₀(ρ) ≥ e^{−3.9/ρ−1} for small ρ.
+- **Theorem B [proved — audit pending].** For every ρ ∈ (0,1), 1 − κ*(ρ) ≥ c₀(ρ) > 0, with c₀(ρ) ≥ exp(−3.85/ρ − 3.5) for
+  ρ ≤ 1/2 (numerically log c₀(ρ) ≈ −3.84/ρ).
   This uses a Fryntov-type function f = 1 + ∏(1 − z/T^k)^{⌊T^{kρ}⌋}.
 - Remaining gap: the true order of 1 − κ*(ρ), somewhere between e^{−C/ρ} and Cρ. A heuristic (§8) suggests ρ².
 
@@ -28,11 +29,12 @@ Let n(t) := m + #{k : |a_k| ≤ t} (right-continuous, nondecreasing). Then for e
 - If f is not a polynomial it has infinitely many zeros (otherwise f = polynomial·e^{const}), so n(t) → ∞.
 
 **1.2 (the function H).** For t > 0 put H(t) := t∫_t^∞ n(τ)τ^{−2} dτ = ∫_1^∞ n(tv) v^{−2} dv, and φ(u) := log H(e^u).
-Assume n ≢ 0 (f is not a constant times e^{0}; if f has no zeros at all it is constant). Then:
-- (H1) 0 < n(t) ≤ H(t) < ∞ for large t. H is continuous and nondecreasing. For every ε with ρ + ε < 1,
+A non-constant f of order < 1 has at least one zero, because by 1.1 a zero-free f is constant. So n ≢ 0 and H(t) > 0 for all
+t > 0. Then:
+- (H1) n(t) ≤ H(t) < ∞, and n(t) > 0 for large t. H is continuous and nondecreasing. For every ε with ρ + ε < 1,
   H(t) ≤ C_ε t^{ρ+ε}/(1−ρ−ε) for t ≥ 1.
-- (H2) φ is nondecreasing and 1-Lipschitz. At **every** u it has a right derivative φ′₊(u) = 1 − n(e^u)/H(e^u) ∈ [0,1),
-  and φ(b) − φ(a) = ∫_a^b φ′₊ for a < b.
+- (H2) φ is nondecreasing and 1-Lipschitz. At **every** u it has a right derivative φ′₊(u) = 1 − n(e^u)/H(e^u) ∈ [0,1],
+  with φ′₊(u) < 1 whenever n(e^u) ≥ 1, and φ(b) − φ(a) = ∫_a^b φ′₊ for a < b.
 - (H3) For T > 0, Σ_{|a_k|>T} 1/|a_k| ≤ H(T)/T.
 
 *Proof.*
@@ -125,6 +127,8 @@ The bound is uniform in Ω; in particular it holds for arcs of every length α �
 
 *Proof.* Let B := {θ : |E_mid(θ)| > ηN′} (open) and G := circle \ B (closed).
 1. *Size of B.* By Chebyshev and 2.2, |B| ≤ ‖E_mid‖₁/(ηN′) ≤ 2πM/(ηN′), so |B|/2π ≤ μ/η. If M = 0 then E_mid ≡ 0 and B = ∅.
+   If G = ∅ then 1 = |B|/2π ≤ μ/η ≤ δ and the claim is trivial. If B ≠ ∅, then ∂B ⊂ Z (step 3) is finite, so B is a finite
+   union of open arcs and G a finite union of closed arcs and points.
 2. *Speed on G.* On G, |F′ − N′| ≤ ‖E_near‖_∞ + ‖E_far‖_∞ + ηN′ ≤ (β + η)N′, so F′ ≥ λ > 0 there.
 3. *Components of G.* If B = ∅, G is the whole circle.
    - Otherwise E_mid ≢ ±ηN′, so by 2.3 the set Z := {|E_mid| = ηN′} has at most 4M points.
@@ -186,11 +190,13 @@ point of n. These conditions exclude a countable set. Assume N′(s) = n(s/K) �
 - *If ℓ(s) > ℓ₀:* 1 − min{1, X(s)} ≤ 1 < ℓ(s)/ℓ₀ ≤ C₃ℓ(s).
 - In all cases: 1 − min{1, X(s)} ≤ min{1, C₃ℓ(s)} + min{1, C₂/N′(s)}.                                     (4.2)
 
-*Step 2 (splitting ℓ).* Let w = log s and c = log K. Then N′(s) = n(e^{w−c}), and by (H2),
+*Step 2 (splitting ℓ).* Let s be as in Step 1 with s ≥ s₁, and let w = log s and c = log K. Then N′(s) = n(e^{w−c}) ≥ 1,
+and by (H2),
   ℓ(s) = [φ(w+c) − φ(w−c)] + ψ(w−c),  ψ(u) := log(H(e^u)/n(e^u)) = −log(1 − φ′₊(u)).
 Hence, using min{1, a+b} ≤ a + min{1,b} for a, b ≥ 0,
   min{1, C₃ℓ(s)} ≤ h(w) := C₃[φ(w+c) − φ(w−c)] + (C₃+1)·φ′₊(w−c).                                         (4.3)
-The bound min{1, C₃ψ} ≤ (C₃+1)φ′₊ holds as follows; put x = φ′₊ ∈ [0,1).
+h is defined and ≥ 0 for every w ∈ R. The bound min{1, C₃ψ} ≤ (C₃+1)φ′₊ holds as follows; put x = φ′₊(w−c), which lies in
+[0,1) because n(e^{w−c}) ≥ 1.
 - If x ≤ 1/(C₃+1): −log(1−x) ≤ x/(1−x) ≤ x(C₃+1)/C₃.
 - If x > 1/(C₃+1): min{1, ·} ≤ 1 < (C₃+1)x.
 
@@ -304,3 +310,68 @@ and numerically log c₀(ρ) = −(3.84 + o(1))/ρ (`code_A/constants.py`: ρ·l
 - The deficiency in this example is exponentially small. The discs D_k are macroscopic only if m_k ≳ n_P(T^{k−1})/ρ, so the
   "flat" discs sit at log-scales spaced ≍ 1/ρ apart. The best radius r lies just below the next disc, where the flat area is
   a fraction ≍ T^{−2} = e^{−2/ρ}.
+
+## 8. Where the truth lies: e^{−C/ρ} ≤ 1 − κ*(ρ) ≤ 86ρ [heuristic discussion, nothing here is proved]
+
+**8.1 Why Theorem A is probably not sharp.** Lemma 3.2 charges every circle a deficiency ≍ μ(s) = #mid/#near, and for
+regularly distributed zeros μ ≍ 2ρ log K. The actual push-forward is much more uniform:
+- If F′ = N′(1 + g) with g smooth on scale 1, the push-forward is a Riemann sum of dθ and deviates from uniform by O(1/N′).
+- [numerical, §9] For zeros at radii k^{1/ρ} with random arguments (ρ = 0.05, 0.1, N ≈ 200–400), the observed deficiency is
+  0.002–0.004, against μ ≈ 0.25–0.55.
+- A real deficiency needs structure at the scale of one period 2π/N′:
+  - (i) zeros within relative distance ≲ 1/N′ of the circle, each worth ≲ 1/N′ ([numerical], `aligned.py`: the effect decays
+    like e^{−cN′d}). Their radial average is O(ρ/N′) → 0.
+  - (ii) "flat discs": regions where f is almost constant. There arg f is almost constant on an open set, so log f ≈ const.
+
+**8.2 Cost of a flat disc.** On |z| ≈ s, ∇log|f| ≈ N/s. Making log|f| almost constant on D(z₀, ℓs) needs nearby zeros
+(positive charges) cancelling a field of size N/s over length ℓs. A positive charge layer of density ∝ (1 + cos), a
+"Faraday cage", does this with ≍ Nℓ zeros. In Fryntov's function the cage is the level curve |P| = 1 around the multiple zero.
+
+[numerical, `code_A/cage.py`, `cage_out.txt`] The mechanism exists. Take the background z^N and put p equal-mass quantile
+points of dσ = (1/2π)[p + 2N Re(Re^{it}/(1+Re^{it}))]dt on |z − 1| = R. The continuous density has log-potential exactly
+−N log|z| + const inside |z−1| < R (a Fourier computation), and it is positive iff p > 2NR/(1−R).
+- With p ≈ 2.3–2.45·NR, the oscillation of arg f on {|z−1| ≤ 0.8R} is 4·10^{−8} for (N,R) = (4000, 0.1) and 4·10^{−12} for
+  (16000, 0.05).
+- Without the cage the oscillation would be ≈ 2NR·0.8, i.e. hundreds of radians.
+
+**8.3 Budget.**
+- Order ρ allows ≍ ρN new zeros per unit of log-radius.
+- The prover chooses r, so flat discs are needed at log-spacing Δ = O(1). Otherwise the best r sees only e^{−2Δ} of them.
+- With one cage per Δ log-units, p ≍ Nℓ ≤ ρNΔ, so ℓ ≲ ρΔ. The flat area fraction near any r is ≍ ℓ²e^{−2Δ} ≲ ρ²Δ²e^{−2Δ}.
+- Heuristic conclusion: **1 − κ*(ρ) ≍ ρ²**. Fryntov-type functions are far from optimal: they put flat discs only at
+  log-spacing 1/ρ.
+
+**8.4 Smallest concrete missing lemmas.**
+- (L-up) *Glued cage lemma.* The single cage around z^N is essentially settled by the Fourier construction above; its
+  discretization error is exponentially small in p (numerically). What is missing is the gluing.
+  - Construct cages C_k around e^k (k ≥ 1), with p_k ≈ (2+o(1))N_kR zeros on |z − e^k| = Re^k and N_k = #zeros in |z| < e^k/2,
+    so that arg f varies by ≤ ρ³ on each D(e^k, 0.8Re^k). Here f is the product over **all** cages.
+  - Each cage must cancel the field of all other cages, including the outer ones. That field is a smooth harmonic function on
+    D(e^k, Re^k) of relative size O(ρ). So this is a weakly coupled fixed-point problem for the densities σ_k, with positivity
+    slack from a slightly larger p_k.
+  - With R ≍ ρ this f has order ≍ ρ and a flat area fraction ≳ c R² ≍ ρ² near every r. It would give 1 − κ*(ρ) ≥ cρ².
+- (L-low) *Radially averaged per-circle lemma.* Replace μ(s) in Lemma 3.2 by a quantity whose log-average is O(ρ²): the
+  number of mid zeros in "clusters" (more than ≍ N′ℓ zeros in a box of relative size ℓ) plus O(1/N′). This would give
+  1 − κ*(ρ) = O(ρ²).
+
+## 9. Numerics [numerical — evidence only]
+
+Code: `code_A/percircle.py` (output `percircle_out.txt`), `code_A/aligned.py` (output `aligned_out.txt`),
+`code_A/cage.py` (output `cage_out.txt`, §8.2) and `code_A/constants.py` (constants of §5 and §7). Everything runs on ≤ 2
+cores in a few minutes.
+- Method: 2^21–2^22 grid points on the circle, an exact continuous branch of arg f, and a histogram of F mod 2π in 256–512
+  bins. δ_obs = 1 − B·(minimal bin mass) is the deficiency for arcs of length 2π/B.
+
+| configuration | N′ | M | δ_obs | proved δ (K=9, η=0.14) |
+|---|---|---|---|---|
+| regular, ρ=0.05, s=(200.37)^{20} | 179 | 44 | 0.0018 | 3.22 (vacuous, μ=0.25) |
+| regular, ρ=0.10, s=(400.37)^{10} | 321 | 177 | 0.0023 | 7.28 (vacuous) |
+| random cluster of 40 zeros at \|z\|≈1, m=200 | 200 | 40 | ≤ 0.012 | 2.60 |
+| aligned jumps, m=200, M=10, d=10^{−4} | 200 | 10 | 0.0239 (pred. μ/2=0.025) | 0.653 |
+| aligned jumps, m=400, M=40, d=10^{−4} | 400 | 40 | 0.0445 (pred. 0.05) | 1.30 |
+| aligned jumps, m=200, M=20, d=10^{−2} | 200 | 20 | 0.0027 | 1.30 |
+
+- In every case δ_obs ≤ proved δ. The order μ of Lemma 3.2 is attained for one circle (aligned jumps, Nd ≪ 1), as Remark (i)
+  predicts.
+- Regular configurations are far more uniform than the lemma, consistent with §8.1.
+- The constants in Lemma 3.2 are crude (factor ≈ 25 above the aligned worst case).

@@ -1,0 +1,3 @@
+[indep] s=7 n=7 tiles=294 isometries=1230 (19.1s)
+[indep] vars=204970 clauses=2508628
+[indep] result=UNSAT time=132.0s

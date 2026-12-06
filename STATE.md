@@ -18,7 +18,8 @@ maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9
 nry-constant (14), smooth-backward-uniqueness (16).
 
 ## Papers in progress
-- beckner-cube (P117-Q1, VERIFIED full answer for all p ∈ (1,2)): paper writer running (agent bc-ddbc8a5f…).
+- beckner-cube (P117-Q1, VERIFIED full answer for all p ∈ (1,2)): paper written (12 pp.); paper audits 1, 2 running (bc-1bbbf66a…, bc-c9553ec6…);
+  blind check of Cor 1.2(b)/Rem 5.3, Cor 1.4, Prop 6.2 running (bc-c3345a89…).
 - nonsmooth-decay (P134-Q1, Lipschitz version): ALL claims now VERIFIED (Thms 1–3, Prop 5, Cor 6; second blind 11:21 PT: Thm 7, Thm 9,
   Cor 10, C¹ corollary). Paper writer running (bc-198bdbb6…). When it returns, resume it with the second blind's fixes: vector-valued CZ
   theorem with the Hörmander kernel condition; Johanis–Zajíček 'Theorem 34 (arXiv v2 numbering)', (LA1) constant not explicit; reduction
