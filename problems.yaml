@@ -75,7 +75,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: (1.1) does not follow from the other four conditions (explicit weights); 8 of 32 fail-patterns realised; the remaining two non-implications open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (1.1) does not follow from the other four conditions (explicit weights, sharp constants 12 and 96 ln 2 − 48); 8 of 32 fail-patterns realised; the remaining two non-implications open'
   openness_file: catalog/openness/A1_bellman.md
   target: five-conditions
 - id: N006

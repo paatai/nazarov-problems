@@ -193,3 +193,4 @@
 - 2026-12-06 10:26 PT — NINETEENTH FINAL PAPER: paper/lpp-weights (21 pp.; DKNPS theorems for countable atomic weights with exponential moments; necessity of an exponential upper tail) passed two independent paper audits.
 - 2026-12-06 10:27 PT — nodal-concentration (P040-Q1): constructor A claims c(ε) = c_γ ε^{3+γ} (from ε^15) and Var N ≤ C_γ n^{10/3+γ} (from our n^{7/2}). Hostile audit + literature and blind reconstruction launched.
 - 2026-12-06 10:31 PT — gradient-curve-tail blind reconstruction: (T) P(τ_z > t) = e^{−2t} and (L) P(ℓ_z > R) ≤ C R e^{−2R} VALID (own constant C < 34); hostile audit pending.
+- 2026-12-06 10:32 PT — five-conditions hostile audit: N1, the gluing table and the necessary-features lemmas VALID (one published NTV proof gap repaired; the journal's 'one A_∞ weight suffices' remark found false); with the blind VALID ⇒ N1 and the partial table VERIFIED. N005 updated. Constructor B on N2/N3 running.
