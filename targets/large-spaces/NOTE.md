@@ -49,7 +49,9 @@ Finite-dimensional constants (K ⊂ B_2^m symmetric convex compact):
 d(K) = inf_{b∈S_+} max_{v∈K} Σ_j b_j|v_j|,  L(K) = sup_{a∈S_+} inf{λ > 0 : ∃ v ∈ λK, |v_j| ≥ a_j ∀ j}.
 
 **Problem Q3 (N141).** Does (D_c) for some c > 0 imply that X is large? The converse is trivial. Interpretation fixed:
-X any normed space (a counterexample is most convincing with X a Banach space and {ψ_j} orthonormal; we aim for that).
+**X a Banach space** (and w.l.o.g. {ψ_j} orthonormal). For merely normed X the conjecture is trivially false
+(X = span{ψ_j} with the L² norm satisfies (D_c) for all c < 1 and is not large; constructor_A.md Prop. 4.1), so the
+"normed space" wording of the N141 restatement must be read as "Banach space".
 **Problem FD-Q3 (finite-dimensional form).** Is there φ: (0,1] → (0,∞) with L(K) ≤ φ(d(K)) for every m and every symmetric
 convex body K ⊂ B_2^m?
 **Problem Q4 (N142).** X Banach, {ψ_j} orthonormal, I infinite. Does "finitely C-large for some C" imply "large"?
@@ -98,14 +100,19 @@ Q4. (a) L²-closed balls: yes. (b) lattices (unconditional norms): yes. (c) ℓ�
 
 ## 6. Claims ledger (tags: [proved] with pointer / [conditional on X] / [numerical] / [failed] / [to prove])
 
-- C1 [to prove → constructor_A.md §1] Large ⟺ C-large for some C, for every normed X (monotone gluing; no completeness).
-- C2 [to prove → constructor_A.md §1] Realization: every bounded symmetric convex K ⊂ B_{ℓ²(I)} that is the unit ball of a
-  norm on its span is the coefficient body of some normed X ⊂ L²[0,1] and an orthonormal system; X is Banach iff that norm is
-  complete.
-- C3 [to prove → constructor_A.md §2] (a) FD-Q3 positive + Q4 positive for X ⟹ Q3 for X. (b) FD-Q3 negative ⟹ Q3 false,
-  with X Banach and {ψ_j} orthonormal.
-- C4 [to prove → constructor_A.md §2] FD-Q3 holds for unconditional K with L(K) = 1/d(K); for ellipsoids L ≤ d^{−2}
-  (from Nazarov p = 2).
-- C5 [to prove → constructor_A.md §3] Q4 holds for lattice norms, L²-closed balls, ℓ²-sums of finite-dimensional blocks.
-- C6 [to prove] Main target: a counterexample to FD-Q3 (hence to Q3), or the smallest missing lemma.
-- C7 [to prove] Q4: positive principle or counterexample.
+All [proved] items below are written proofs by constructor A, NOT yet audited (protocol: needs AUDIT.md).
+- C1 [proved, constructor_A §1 Lemma 1.1] Large ⟺ C-large for some C, for every normed X (monotone gluing).
+- C2 [proved, §1 Lemma 1.4] Realization: every (V ⊂ ℓ²(I), ‖·‖_V ≥ ‖·‖_2) is the coefficient space of some X ⊂ L²[0,1]
+  with an orthonormal system; X Banach iff V complete.
+- C3 [proved, §2 Prop 2.1] (a) FD-Q3 negative ⟹ Q3 false with X Banach, {ψ_j} orthonormal (ℓ²-sum gluing).
+  (b) FD-Q3 positive ⟹ (D_c) implies finitely φ(c)-large; then large if Q4 holds for X (e.g. L²-closed ball).
+- C4 [proved, §2 Prop 2.2] FD-Q3 holds: unconditional K (L = 1/d); ellipsoids (L ≤ d^{−2}); L^p-images (L ≤ 5d^{−2})
+  (the last two via Nazarov's theorems).
+- C5 [proved, §3] Q4 holds for lattice norms, L²-closed balls, ℓ²-sums of finite-dimensional blocks.
+- C6 [proved, §4 Prop 4.1] Q3 with merely normed X is false (span example); completeness is essential.
+- C7 [proved, §4 Prop 4.3] Finitely C-large ⟹ (D_{1/C}); hence every Q4 counterexample is a Q3 counterexample, and
+  **Q3 ⟺ FD-Q3 ∧ Q4** (for Banach X, orthonormal systems).
+- C8 [proved, §5 Thm 5.1, Cor 5.2] Sections principle: if the interval sections cl K ∩ ℝ^B of the ℓ²-closure of the
+  coefficient body are uniformly M-large (one enumeration), X is 8M-large. In particular Q4 holds when the initial-segment
+  coordinate projections are uniformly bounded on cl K (constant 16·M_1·C).
+- C9 [open] FD-Q3 (core of Q3) and Q4 in general: no counterexample and no proof; see constructor_A §6 for routes.

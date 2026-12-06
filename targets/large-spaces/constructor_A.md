@@ -122,4 +122,93 @@ nor an ℓ²-sum of finite pieces, nor L²-closed (cf. disc algebra, U(𝕋), C_
 
 ---------------------------------------------------------------------------------------------------------------------
 
-## §4. Main attack (in progress)
+## §4. Structure of the two problems (new, elementary) [proved]
+
+**Proposition 4.1 (completeness is essential in Q3).** [proved] If X is only required to be a normed space, the
+conjecture of Q3 is false. Let {ψ_j}_{j∈ℕ} be orthonormal and X = span{ψ_j} (finite linear combinations) with
+‖·‖_X = ‖·‖_2. Then (D_c) holds for every c < 1, but X is not large.
+*Proof.* Given b ∈ S_+, pick N with Σ_{j≤N} b_j² ≥ c² and f = Σ_{j≤N} b_jψ_j/(Σ_{j≤N}b_j²)^{1/2}: ‖f‖_X = 1 and
+Σ_j b_j|(f,ψ_j)| = (Σ_{j≤N}b_j²)^{1/2} ≥ c. Every F ∈ X has (F,ψ_j) = 0 for all but finitely many j, while every
+a ∈ S_+ has all a_j > 0. ∎
+The same X is finitely 1-large, so Q4 also needs completeness (as N142 states). From now on X is a Banach space in Q3.
+(The precise restatement in N141, "X a normed space", is literally false for this trivial reason.)
+
+**Lemma 4.2 (mixed-strategy form of (D)).** [proved] For compact symmetric convex K ⊂ B_2^m and c > 0 the following are
+equivalent: (i) d(K) ≥ c; (ii) for every a ∈ S_+ there is a finitely supported probability measure ν on K with
+∫|v_j| dν(v) ≥ c a_j for all j; (iii) c·{a ≥ 0 : ‖a‖_2 ≤ 1} ⊂ conv(Sol|K|), Sol|K| = {u : 0 ≤ u ≤ |v|, v ∈ K}.
+*Proof.* (ii)⟹(iii) is clear and (iii)⟹(i): for b ∈ S_+, ⟨b,ca⟩ with a = b is ≤ max over conv(Sol|K|) of ⟨b,·⟩ =
+max_{v∈K}⟨b,|v|⟩. (i)⟹(iii): W = conv(Sol|K|) is compact, convex and solid in ℝ^m_+; if ca ∉ W, separate as in the
+proof of Prop. 2.2(a) to get θ^+ ≥ 0, θ^+ ≠ 0, with max_W⟨θ^+,u⟩ < c‖θ^+‖_2, contradicting (i) (max over W equals
+max_{v∈K}⟨θ^+,|v|⟩). (iii)⟹(ii) by Carathéodory and the definition of Sol. ∎
+So (D) = domination of c·a by a *convex combination* of the |v|, v ∈ K; largeness = domination by one |v|.
+
+**Proposition 4.3 (how Q3, Q4 and FD-Q3 are related).** [proved] Restrict Q3 to Banach X and orthonormal {ψ_j}.
+(a) Finitely C-large ⟹ (D_c) with c = 1/C (for any normed X). Hence every counterexample to Q4 is a counterexample
+to Q3, and "Q3 true" ⟹ "Q4 true".
+(b) "Q3 true" ⟹ "FD-Q3 true" (Prop. 2.1(a)), and "FD-Q3 true" + "Q4 true" ⟹ "Q3 true" (Prop. 2.1(b)).
+So **Q3 ⟺ FD-Q3 ∧ Q4**, i.e. Q3 = [(D) ⟹ closure of K is large] followed by [closure of K large ⟹ K large].
+*Proof of (a).* Let b ∈ S_+(I), ε ∈ (0,1). Pick a finite J with Σ_{j∈J} b_j² ≥ (1−ε)², and apply finite largeness to
+b_J/‖b_J‖_2: there is F, ‖F‖_X ≤ C, |(F,ψ_j)| ≥ b_j/‖b_J‖ ≥ b_j on J. Then f = F/C satisfies
+Σ_j b_j|(f,ψ_j)| ≥ Σ_{j∈J} b_j²/C ≥ (1−ε)²/C. ∎
+*Second formulation.* With K = Φ(B_X) and cl K its ℓ²-closure (= weak closure; weakly compact): X finitely C-large ⟺
+cl K is C-large (Lemma 3.2 applied to cl K, and density of K in cl K on finitely many coordinates). Since
+v ↦ Σ b_j|v_j| is ℓ²-continuous, (D) for K ⟺ (D) for cl K. So: FD-Q3 ⟺ "(D) ⟹ cl K large" (for all K) and
+Q4 ⟺ "cl K large ⟹ K large" (for all K that are balls of Banach spaces Y ⊂ ℓ² with ‖·‖_2 ≤ ‖·‖_Y).
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §5. A positive principle for Q4: finite *sections* of the closure [proved]
+
+Fix an enumeration of I = ℕ. For an interval B = (p, q] ∩ ℕ write ℝ^B for the vectors supported in B.
+
+**Theorem 5.1 (sections principle).** [proved] Let X be a Banach space with ‖·‖_2 ≤ ‖·‖_X, {ψ_j} a Bessel system,
+K = Φ(B_X) and cl K its ℓ²-closure. Suppose there is M < ∞ such that for every finite interval B the *section*
+cl K ∩ ℝ^B is M-large in ℝ^B (for every a ∈ S_+(B) some w ∈ M·cl K with w_j = 0 off B has |w_j| ≥ a_j on B).
+Then X is 8M-large.
+
+*Proof.* Step 0 (localized solutions). Let B be a finite interval, α ∈ ℝ^B with all α_j > 0, η > 0. Put
+α̂ = α/‖α‖_2 and take w ∈ 2M·cl K supported in B with |w_j| ≥ 2α̂_j on B (hypothesis applied to α̂, scaled by 2).
+Since w/(2M) lies in the ℓ²-norm closure of K = Φ(B_X), there is G_0 ∈ B_X with
+‖ΦG_0 − w/(2M)‖_2 ≤ min(η/‖α‖_2, min_B α̂_j)/(2M); put G = 2M G_0, so ‖G‖_X ≤ 2M and
+‖ΦG − w‖_2 ≤ min(η/‖α‖_2, min_B α̂_j). Then F = ‖α‖_2 G satisfies
+  (L1) ‖F‖_X ≤ 2M‖α‖_2;  (L2) |(F,ψ_j)| ≥ ‖α‖_2(|w_j| − min_B α̂) ≥ ‖α‖_2(2α̂_j − α̂_j) = α_j for j ∈ B;
+  (L3) ‖P_{ℕ∖B} ΦF‖_2 = ‖α‖_2‖P_{ℕ∖B}(ΦG − w)‖_2 ≤ η, in particular |(F,ψ_j)| ≤ η for every j ∉ B.
+Step 1 (recursion). Fix a ∈ S_+. Put M_0 = 0, r^{(0)} = 0. For n ≥ 1, given M_{n−1} and F_1,…,F_{n−1} with
+r^{(n−1)} = Σ_{k<n} ΦF_k ∈ ℓ²:
+ - choose M_n > M_{n−1} with ‖a·1_{(M_n,∞)}‖_2 ≤ 4^{−n} and ‖r^{(n−1)}·1_{(M_n,∞)}‖_2 ≤ 4^{−n};
+ - B_n = (M_{n−1}, M_n]; α_j = 2a_j + |r^{(n−1)}_j| (j ∈ B_n);
+ - η_n = 2^{−n} min({a_j : j ≤ M_{n−1}} ∪ {1}) (for n = 1: η_1 = 1/2);
+ - F_n := the function of Step 0 for (B_n, α, η_n).
+Step 2 (estimates). (i) Norms: for n ≥ 2, B_n ⊂ (M_{n−1},∞) and r^{(n−1)} = r^{(n−2)} + ΦF_{n−1} with
+‖P_{ℕ∖B_{n−1}}ΦF_{n−1}‖ ≤ η_{n−1} ≤ 2^{−(n−1)}, so
+‖α‖_2 ≤ 2‖a 1_{(M_{n−1},∞)}‖ + ‖r^{(n−2)}1_{(M_{n−1},∞)}‖ + η_{n−1} ≤ 3·4^{−(n−1)} + 2^{−(n−1)};
+for n = 1, ‖α‖_2 = 2‖a 1_{B_1}‖ ≤ 2. Hence Σ_n ‖F_n‖_X ≤ 2M(2 + Σ_{n≥2}(3·4^{1−n} + 2^{1−n})) = 2M(2+1+1) = 8M,
+so y := Σ_n F_n converges absolutely in X (X is complete), ‖y‖_X ≤ 8M, and Φy = Σ_n ΦF_n in ℓ² (Φ: X → ℓ² is
+bounded).
+(ii) Lower bound on the current block: for j ∈ B_n, by (L2), |r^{(n)}_j| ≥ |(F_n,ψ_j)| − |r^{(n−1)}_j| ≥ 2a_j.
+(iii) Later perturbations: for k > n and j ∈ B_n we have j ≤ M_n ≤ M_{k−1}, j ∉ B_k, so by (L3)
+|(F_k,ψ_j)| ≤ η_k ≤ 2^{−k}a_j; hence Σ_{k>n}|(F_k,ψ_j)| ≤ a_j.
+Therefore for j ∈ B_n: |(y,ψ_j)| = |r^{(n)}_j + Σ_{k>n}(F_k,ψ_j)| ≥ 2a_j − a_j = a_j. As ∪B_n = ℕ, X is
+8M-large. ∎
+
+Remarks. (1) Only the spill-over onto *earlier* blocks has to be small (L3); the spill-over onto later blocks is absorbed
+by choosing the later blocks after the fact and adding |r^{(n−1)}| to the target — this is what plain finite largeness
+cannot do, because it gives no control at all on the coefficients off J.
+(2) Sections vs projections: Q4's hypothesis is uniform largeness of the *projections* P_J(cl K); Theorem 5.1 needs it for
+the *sections* cl K ∩ ℝ^B (smaller sets), but only for intervals of one enumeration.
+
+**Corollary 5.2.** [proved] If X is finitely C-large and, for some enumeration of I, the initial-segment coordinate
+projections are uniformly bounded on the closure, P_{[1,N]}(cl K) ⊂ M_1·cl K for all N, then X is 16M_1C-large.
+*Proof.* P_{(p,q]} = P_{[1,q]} − P_{[1,p]} maps cl K into 2M_1·cl K (cl K is convex and symmetric). Given an interval
+B and a ∈ S_+(B), finite largeness gives v ∈ C·K with |v_j| ≥ a_j on B; then P_B v ∈ 2M_1C·cl K ∩ ℝ^B dominates a on
+B. Apply Thm 5.1 with M = 2M_1C. ∎
+
+**Consequence for counterexamples.** [proved] A counterexample to Q4 (hence the "Q4 route" to disproving Q3) must have,
+for *every* enumeration of the index set, interval sections of cl K that are not uniformly large; in particular no
+enumeration may make the coordinate projections uniformly bounded on cl K. (For X = C(T) or the disc algebra with the
+trigonometric system, cl K is the L^∞ / H^∞ coefficient body and the sections are trigonometric / analytic polynomials with
+spectrum in an interval — compare N139/N140.)
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §6. Remarks on routes for FD-Q3 (evidence, partial)

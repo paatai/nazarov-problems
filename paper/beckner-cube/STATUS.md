@@ -138,3 +138,4 @@ extended `compare_constants`.
 - 2026-12-06 14:31 PT: revisions applied (REVISIONS.md; 13 pp.; Nayar–Rutkowski cited — their Lemma 1 is the N = 1 two-point inequality for p = 3/2
   with b ≠ 0, so Theorem 1.3 is claimed new only as a general criterion; Remark 5.3 now an illustration with the [INV17] comparison). Confirmations
   requested from audit 1 (bc-1bbbf66a…) and audit 2 (bc-c9553ec6…).
+- 2026-12-06 14:44 PT: audit 1 re-review: **PASS** (all five items fixed; novelty wording 'new as a general criterion' accurate). Awaiting audit 2.

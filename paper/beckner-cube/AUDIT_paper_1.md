@@ -356,3 +356,122 @@ All files are in `/tmp/audit1/`:
 - `num_check3.py`: two-point tests, cube tests, the ratios in (1.10), and near-extremal families.
 - `iso_cmp.py`, `iso_cmp2.py`, `iso_cmp3.py`: the comparison of Remark 5.3 with [BIM] and [DIR].
 - `orig2/`: the recompiled original. `fixtest/`: the R5 fix compiled twice, giving a clean log.
+
+## Re-review
+
+This section covers the revised `main.tex` (617 lines, 13 pages) together with `REVISIONS.md`. I compared it with the version of my first audit (commit 953be4d, read from git without writing) using a word diff, and I read all 26 changed hunks. I did not read the other audit.
+
+### Verdict: **PASS**
+
+All five required changes are made correctly, and the revision introduces no new mathematical, citation or numbering errors. The suggestions O8–O10 below are optional.
+
+### Required items
+
+**R1 ([NR23] and the "direct proof" wording): resolved.**
+
+- [NR23] is now cited in five places: §1.1, the header of Corollary 1.4, the paragraph after Corollary 1.4, the novelty paragraph and the bibliography. The abstract now says "a short proof, via the criterion", and §1.3 says "another proof".
+- The bibliography entry is correct: the editors, Lecture Notes in Math. 2327, pp. 291–296, and the DOI.
+- The paragraph after Corollary 1.4 now says what [NR23] does: its Lemma 1 is the N = 1 case of (1.11) for Re(x+iy)^{3/2}, for all real x, a, y, b, proved directly for this function.
+
+*What I could read of [NR23].* I could obtain only the same free preview of pp. 291–292 that the writer used. I found no open full text, thesis or preprint version. The preview confirms the writer's reading:
+
+- Lemma 1 ("Main Inequality") is the inequality for all real x, y, a, b with M = Re(x+iy)^{3/2}.
+- Lemma 2 is the tensorization step, assuming t ↦ M(x,t) is nonincreasing.
+- Section 2 proves Lemma 1 and Section 3 proves Lemma 2.
+- The only references are Beckner 1989, [IV20] and [INV18].
+- The note contrasts its "short and direct proof of Lemma 1" with two earlier proofs. One is the computer-assisted proof of [IV20]. The other is the minimax argument of [INV18], which it calls indirect.
+
+The M of [NR23] is given by an explicit formula that is even in y. So its Lemma 1 for all real y is exactly the N = 1 case of (1.11), as the paper says.
+
+*Novelty judgment.* The new wording is accurate: "as far as we can tell, Theorem 1.3 is new as a general criterion for b ≠ 0; for the particular function Re(x+iy)^{3/2} its conclusion is the known two-point inequality …, whose case N = 1 has a short direct proof in [NR23, Lemma 1]".
+
+- Nothing in the accessible pages suggests a general statement in [NR23]. The title, the abstract and the outline of the note concern only this one inequality, and the note is six pages long.
+- The wording no longer claims anything about the particular function. It therefore stays correct whatever method [NR23] uses in its Section 2, including a stochastic one.
+- The hedge "as far as we can tell" covers the pages nobody could read.
+
+One precision is worth adding; see O8. [INV17, Theorem 2.3] is also a general sufficient condition for (1.11) with b ≠ 0. Its hypotheses, however, are stated for an M obtained from a dual function U by [INV17, (12)]. The paper describes this route in §1.4 and §6, and Proposition 6.2 shows that the two criteria differ in scope (the exact dual U_k fails for p < 3/2). This is therefore not an error.
+
+**R2 (Remark 5.3): resolved.** The remark is now labelled an illustration of (1.9). Part (a) compares it with [INV17, Theorem 1.1], and part (b) cites the sharp edge-isoperimetric results. I checked:
+
+- The identity |∇(2·1_A − 1)|² = w_A, and the resulting bound Σ_x w_A^{p/2} ≥ s_{p'}^p(1 − |1−2μ|^p)2^n.
+- The numbers in (a), recomputed with my own mpmath script, not the writer's code.
+  - At μ = 1/2 the [INV17] bound is the larger one at every p = 1.01, …, 1.99; the smallest ratio is 1.006, at p = 1.99.
+  - At p = 3/2 the two values are 0.7732 and 2 − √2 = 0.5858.
+  - For p = 3/2, the difference of the two bounds changes sign exactly once on (0, 1/2], at μ_* = 0.250262. The remark's bound is the larger one below μ_*.
+  - These values agree with `code/compare_constants.txt`.
+- The identity for Σ_x w_A^β in terms of h_A in (b).
+- The three citations in (b):
+  - [BIM, Theorem 1.1] for β ≥ log₂(3/2).
+  - [DIR, Theorem 1.1] for β ≥ 0.50057.
+  - [DIRX, Theorem 1.1], which I read in the arXiv source. It is the case β = 1/2, E√h_A ≥ |A|√(log₂(1/|A|)) for |A| ≤ 1/2, with the same h_A and the same normalized |A| as the paper.
+- The consequence at μ = 1/2, Σ_x w_A^{p/2} ≥ 2^n with equality for half-cubes. It follows for all 1 < p < 2 as stated, because h_A is integer-valued.
+- The bibliographic data.
+  - [BIM]: Trans. Amer. Math. Soc. 380, No. 1 (2027), 533–552, confirmed in zbMATH Open. The DOI registry so far lists only the online date, 20 August 2026.
+  - [DIR]: Adv. Math. 503, article 111264, October 2026, confirmed in the DOI registry.
+  - The titles and authors of all three entries are correct.
+
+**R3 (the [IV20] quotation): resolved.** It now ends "creates difficulty [\dots]''", which renders as "[. . . ]".
+
+**R4 ([IV17, Lemma 7]): resolved.** The sentence after Lemma 3.2 now says that the lemma, taken from [EM99, Theorem 3.1], gives the number of real zeros of H_ν and states that each zero increases with ν. It also restates Part (c) correctly: H_{k−1}, H_{k−2} and, for k > 2, H_{k−3} have no zeros on [R_k, ∞).
+
+**R5 (`\texorpdfstring`): resolved.** Both section titles use it. The hard-coded bookmark texts "Theorem 1.3" and "Theorem 1.1 and Corollaries 1.2 and 1.4" match the label numbers in the aux file. The `\clearpage` added before §3 leaves no visible gap, because page 5 is full.
+
+### Other changed passages
+
+- **Remark 2.1(a), the new argument that (ii) is necessary: correct.**
+  - With a = 0 and N = 1, (1.11) says that y ↦ M(x,|y|) is midpoint concave on ℝ, so it is concave because it is continuous.
+  - An even concave function is nonincreasing on [0, ∞), hence M_y ≤ 0.
+  - The pointer [INV18, p. 8, footnote 1] is correct. That footnote derives M_y ≤ 0 from the same inequality, via concavity at a = 0 and a Taylor argument at y = b = 0, so "compare" fits.
+  - §1.3 now correctly says that (ii) is necessary already for N = 1.
+- **The comparison paragraph after Corollary 1.2: correct.**
+  - Its statement of [INV17, Theorem 1.1] matches the source: 1 < p ≤ 2, real-valued f, the same gradient normalization, and s_q the smallest positive zero of 1F1(−q/2; 1/2; x²/2).
+  - The half-cube example at p = 3/2 is right: for E|∇1_A|^{3/2}, [INV17] gives 0.2734 and (1.9) gives 0.2071.
+- **Novelty paragraph.** The point that the new content of Corollary 1.2(b) is the constant agrees with Table 1.
+- **Table 1 caption: correct.**
+  - The ratio is 99.4073 at p = 1.01 and 1.00078 at p = 1.999, strictly decreasing on the stated grid.
+  - Both constants tend to 1, because H_1'(R_1) = 1 and s_2 = 1.
+  - I recomputed these values independently, and they agree with the code output.
+- **§6.** [INV17, (10)–(12)] are the coercivity condition, the main inequality and the definition of M. [INV17, Theorem 2.3] is the two-point inequality with b. The pointer is correct.
+- **Remark 6.4: correct.**
+  - H_ν on ℝ is the function of [IV17, §1.2], which agrees with (1.3) on (0, ∞) by Lemma 3.1(d).
+  - The sign of (log ψ)' = (k−1)T_{k−1}/(H_kH_{k−1}) on (R_k, ∞) follows from [IV17, Lemmas 7 and 8], since k − 1 < 0.
+- **Remaining small changes: all correct.**
+  - The qualifier added in Remark 2.1(c).
+  - The rename of Y to Q in §2, which is complete. The remaining Y's are the Gaussian variable of (1.3) in Lemma 3.1, and Q is not used elsewhere.
+  - The additions to §7.
+  - The new bibliography label width.
+  - The header of Corollary 1.4, the abstract and §1.1.
+
+### Compile, metadata, writing rule
+
+- **Compile.** I ran pdflatex twice in `/tmp/bk_audit1_rr/build/`.
+  - The second log has no warnings, no overfull or underfull boxes, no undefined references and no rerun request.
+  - Between the two runs, only the order of one citation entry in the aux file changes; all labels are identical.
+  - The PDF has 13 pages, and its extracted text equals that of the shipped `main.pdf`.
+- **Metadata.** I ran `pdfinfo` on both my rebuild and the shipped PDF.
+  - Title as in the paper, and Author "Curated by Paata Ivanisvili".
+  - Creator and Producer are empty, and there is no XMP stream or engine banner.
+  - The author line on p. 1 and in the running heads is exactly "Curated by Paata Ivanisvili", with no affiliation or e-mail.
+- **Writing rule.** I searched case-insensitively for company, lab and publisher names in `main.tex`, the PDF text, `REVISIONS.md`, `STATUS.md` and `code/`. The only hit is the acknowledgment line, apart from one false positive (a substring of "Bellman").
+- **First-audit optional items.** O1–O6 were adopted. O7 was not, which is fine since it was optional.
+
+### Optional suggestions (non-blocking)
+
+- **O8. Novelty paragraph.** Consider "Theorem 1.3 is new as a criterion for b ≠ 0 stated directly in terms of M". You could follow it with "(the duality theorem [INV17, Theorem 2.3] gives (1.11) for functions obtained from a dual function; see Section 6)". This forestalls the objection that [INV17, Theorem 2.3] is already a general route to b ≠ 0.
+- **O9. Remark 5.3, first sentence.** The claim "it is weaker than known results, in two ways" is shown in the remark only at μ = 1/2, and, for p = 3/2, at μ ≥ μ_*. Part (a) itself shows that for μ < μ_* the remark's bound beats the [INV17] bound. Consider writing "at μ = 1/2 it is weaker than known results".
+  - My first-audit comparison suggests that the results in (b) give a larger bound than the remark for every μ when p ≥ 1.07.
+  - For p close to 1 and very small μ, I could not confirm this from the known bounds, so the unqualified claim is not established.
+- **O10. Layout.** The `\clearpage` before §3 is harmless now, but it may leave a gap after later edits to §1–§2. If those sections change, re-check the layout.
+
+### Record of re-review checks (scratch, outside the repository)
+
+All files are in `/tmp/bk_audit1_rr/`:
+
+- `orig.tex`: the audited version, read from git.
+- `wdiff.txt`: the word diff.
+- `nr_7eb720.pdf` and `nr_preview.txt`: the preview of [NR23], pp. 291–292.
+- `dirx/`: the arXiv source of [DIRX].
+- `rr_numbers.py`: the independent recomputation of the ratio range, the μ = 1/2 comparison and μ_*.
+- `build/`: the two-run compile, its logs and the page render.
+
+### FINAL VERDICT (re-review): **PASS**

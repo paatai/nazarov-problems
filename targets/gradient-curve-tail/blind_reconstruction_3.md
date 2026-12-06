@@ -9,8 +9,9 @@ route suggested in the task message). Scratch code: `/tmp/br3/` (not saved in th
 
 **Verdict: VALID.** The claim holds, with room: for every K >= 9, P{Dep(a_0) > K} >= e^{-2K}/347, and
 P{Dep(a_0) > K} >= e^{-2K}/15.02 for K >= 10.57. The exponent **2** is correct and sharp: an independent elementary argument gives
-P{Dep(a_0) > K} <= 1010 e^{-2K} (K >= 9), consistent with the companion bound 14620 e^{-2K}. The quadratic limit model predicts
-e^{2K} P{Dep(a_0) > K} -> about 5 (see §6), confirmed by Monte Carlo (§7).
+P{Dep(a_0) > K} <= 1010 e^{-2K} (K >= 9), consistent with the companion upper bound 14620 e^{-2K} stated in the task. The
+quadratic limit model predicts that e^{2K} P{Dep(a_0) > K} oscillates log-periodically in [4.92, 5.63] (mean 5.29) for large K
+(§6), confirmed by Monte Carlo (§7: 5.288 averaged over K in [6, 24]; 5.68 +- 0.24 at K = 9).
 **Caveat on the suggested route:** the estimate "min_{|z|=rho(0)} U <= log(Cs) + O(1), i.e. Dep >= log(1/s) - C" is true but
 loses a factor 2 and only yields e^{-4K}. The correct estimate is |g| <= C s^2 on the circle (both the radius and the slope are
 O(s)), i.e. **Dep >= 2 log(1/s) - C**, which yields e^{-2K}. If the written proof literally uses Dep >= log(1/s) - C, it proves
@@ -46,7 +47,9 @@ mu_f(Q x C) = pi sum_{a in Q} phi(T_a f), mu_f(C x Q) = int_Q phi(T_{a_z} f) dz,
 stationarity. Correct.
 
 **Step 2 (Kac–Rice with marks; standard, re-derived).** The companion paper does not state the size-biased description, so I
-derive it. Let phi: H -> [0,inf) be bounded continuous and psi in C_c(C), psi >= 0. Put F = T_z f (law gamma, coefficients xi'_k
+derive it (it is the usual Palm description of GAF zeros; formally an instance of the weighted Rice formula
+[Azaïs–Wschebor 2009, Thm 6.4], which the companion paper also uses). Let phi: H -> [0,inf) be bounded continuous and
+psi in C_c(C), psi >= 0. Put F = T_z f (law gamma, coefficients xi'_k
 i.i.d. standard). Then f(z) = e^{|z|^2/2} F(0) and f'(z) = e^{|z|^2/2}(F'(0) + conj(z) F(0)). The Kac–Rice formula with a mark
 (area formula for the holomorphic map f, applied to Phi(z) = psi(z) phi(T_z f), with the approximate identity
 chi_eps = (pi eps^2)^{-1} 1_{D(0,eps)}; a.s. all zeros are simple, and Jensen's formula gives uniform integrability of the
@@ -181,10 +184,59 @@ r := rho(0)/|z*| = r_b 2^{-{log_2(r_b |z*|)}} in (0.2375, 0.4751], and (min over
 
     Dep_g(0) = 2 log(1/s) + log|xi_2| - (1/2) log 2 - log(r(1 - r)) + o(1),   -log(r(1-r)) in [1.389, 1.709).
 
-Thus e^{2K} P{Dep(a_0) > K} -> E[|xi_2|^2 p(K + log|xi_2| + 1.14177)] where p is (2 log 2)-periodic with values between
-(1/4)(0.2494)^{-2} = 4.02 and (1/4)(0.1811)^{-2} = 7.62 (the average over xi_2 damps the log-periodic oscillation). Numerical
-value: see §7.
+Thus, with p(kappa) := e^{2 kappa} int_0^inf y^3 1{F(y) > kappa} dy, F(y) = -2 log y - log(r(1-r)), r = r_b 2^{-{log_2 y}}
+(substitute y = r_b |z*|; the prefactor is exactly 1),
+
+    e^{2K} P{Dep(a_0) > K} - E[ |xi_2|^2 p(K + log|xi_2| + c_0) ] -> 0,   c_0 = -2 log(r_b sqrt2) + (1/2) log 2 = 1.141939 .
+
+p is (2 log 2)-periodic (F(y/2) = F(y) + 2 log 2); computed: p ranges over [4.021, 7.589] (a priori between
+(1/4)(0.2494)^{-2} = 4.02 and (1/4)(0.1811)^{-2} = 7.62), mean 5.283. Averaging over xi_2 damps the log-periodic oscillation:
+the limit curve oscillates in [4.92, 5.63] with period log 4 in K (e.g. 4.918 at K = 8, 5.316 at K = 9, 5.631 at K = 10).
 
 ## 7. Numerics (evidence only)
 
-(filled in below)
+Code in `/tmp/br3/` (not in the repository): `dep.py` (Dep_g(0) for g = sum_{k=1}^{32} xi_k z^k/sqrt(k!): coarse polar scan
+of the bad set {W not in S} outward from the rigorous safe radius of Lemma B(b), 32 radii/octave x 256 angles, fine re-check
+96 x 4096 of the annulus [0.8d, d] below the candidate dyadic d, then min of U on the circle on 4096 angles + golden-section
+refinement), `check_event.py`, `mc.py`, `model_const.py`, `palm_check.py`, `analyze*.py`, `cmp_model.py`. Double precision;
+grid checks are evidence, not proof.
+
+**(a) Limit model reproduced.** xi_1 = s, xi_2 = 1, rest 0: fine scan gives r_bad/|z*| = 0.47509 (theory 0.475087); Dep agrees
+with the closed form 2 log(1/s) - (1/2) log 2 - log(r(1-r)) to 1e-5 for s = 1e-2 ... 1e-5.
+
+**(b) Lemma A stress test.** 3000 random configurations in E (s log-uniform in [1e-6, 1/250], |xi_2|^2 = 1 + Exp(1), T <= 10)
+and 1152 adversarial ones (s = 1/250, |xi_2| = 1, the whole budget T = 10 put into xi_3 or xi_4, 24 x 24 phases): no violation;
+min over samples of Dep - (2 log(1/s) - c_A) = 1.519 (random), 1.599 (adversarial); max rho(0)/((2/3)|z*|) = 0.712 and 0.518.
+(The margin ~1.5 matches the limit model: Dep - 2 log(1/s) - log|xi_2| in [1.042, 1.362) vs the proven -0.473.)
+
+**(c) Lemma B check.** On all 60000 MC samples below: Dep <= log(4/(s rho)) + 1/8 (min slack 0.82), the combined bound of §5
+(min slack 1.14), and rho >= r_0/2: no violations.
+
+**(d) Plain MC under the size-biased law** (|xi_1|^2 ~ Gamma(2,1), n = 30000):
+
+| K | P{Dep > K} | e^{2K} P |
+|---|---|---|
+| 1 | 0.4362 +- 0.0029 | 3.22 |
+| 2 | 0.0944 +- 0.0017 | 5.16 |
+| 3 | 0.0139 +- 0.0007 | 5.62 |
+| 4 | 2.07e-3 +- 2.6e-4 | 6.2 +- 0.8 |
+
+**(e) Importance-sampled MC** (|xi_1| log-uniform on [1e-7, 3], weight 2 s^4 e^{-s^2} log(3e7); n = 30000):
+
+| K | P{Dep(a_0) > K} | e^{2K} P |
+|---|---|---|
+| 5 | 2.27e-4 | 4.99 +- 0.23 |
+| 8 | 5.62e-7 | 4.99 +- 0.24 |
+| **9** | **8.65e-8** | **5.68 +- 0.24** (claim: >= 1/600 = 0.00167; companion upper: <= 14620) |
+| 10 | 1.25e-8 | 6.06 +- 0.30 |
+| 12 | 1.80e-10 | 4.77 +- 0.21 |
+| 16 | 6.25e-14 | 4.94 +- 0.22 |
+| 20 | 2.33e-17 | 5.49 +- 0.27 |
+| 24 | 8.56e-21 | 6.01 +- 0.30 |
+
+Over K in [6, 24] (step 0.25) the MC mean of e^{2K} P is 5.288 vs the limit-model mean 5.288; per-K deviations from the
+(log-periodic) model curve have rms 1.05 standard errors. For s < 1e-4 the samples give Dep - 2 log(1/s) - log|xi_2| in
+[1.029, 1.362] (model: [1.042, 1.362) + o(1)). So **P{Dep(a_0) > K} ~ 5.3 e^{-2K}**, about 3200 times the claimed lower bound
+and 2800 times below the companion upper bound.
+
+**(f) Direct check of the Palm identity (P) for this functional.** (see below)
