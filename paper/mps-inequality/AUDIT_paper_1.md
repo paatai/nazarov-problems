@@ -312,3 +312,146 @@ The scratch scripts are in `/tmp/audit1/num`; they are not part of the repositor
 - `ingham_check.py`: the check of (1.2).
 
 All runs used at most 2 CPU cores.
+
+## Re-review of the revision
+
+**Final verdict: PASS WITH MINOR REVISIONS.** The six required revisions R1–R6 and the optional suggestions S1–S7 are all
+correctly carried out, and every changed number that I re-ran or recomputed is reproduced. The revision introduces one new
+inconsistency, M1 below: two table entries, a one-line fix. Once it is fixed the paper passes without another round.
+
+The re-review covers the revised `main.tex` (454 lines, md5 fbb5600deead59df7f04ba4a34bc4ee5), the committed `main.pdf` (10 pages,
+md5 f630d1d4d782c6379c19e38ab2680f61) and the changed files in `code/`. All md5s agree with `REVISIONS.md`. I read the full diff
+against commit 93ff685 (25 hunks). Line numbers in this section refer to the revised `main.tex`. The second audit file was not
+opened.
+
+### Remaining required item
+
+**M1. The ‖D_N‖₁ column of Table 2 (l. 370 and l. 372) contradicts the new rounding convention at l. 328.**
+Line 328 states that every value of ρ or of ∫_I|f_{Λ,a}| reported in §6 is attained by an explicit configuration and is rounded up
+in the last digit shown. ‖D_N‖₁ is such a value (Λ = {0, …, N−1}, a = (1, …, 1)), but the column is rounded to nearest. The exact
+values, computed in multiprecision with breakpoints at the zeros of D_N, are:
+
+| N | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|
+| ‖D_N‖₁ | 1.8323840768 | 2.1131659711 | 2.3940528382 | 2.6749660280 | 2.9558858034 | 3.2368072255 |
+
+The printed 1.83238 (N = 8) and 2.39405 (N = 32) therefore lie below the true values; the other four entries are rounded up.
+My first report said this column was unaffected by R2. That was true of the old wording; the new blanket sentence at l. 328 now
+covers it.
+
+*Required change:* print 1.83239 at l. 370 and 2.39406 at l. 372. Alternatively, add to l. 328 that the exact values ‖D_N‖₁ in
+Table 2 are rounded to nearest.
+
+### The six required items
+
+**R1: resolved.** Remark 2.1 (l. 146–156) now proves that, for 1 ≤ Δ < Δ′,
+
+C_N(Δ) ≤ C_N(Δ′) ≤ (Δ/Δ′) C_N(Δ) + N(1 − Δ/Δ′) ≤ C_N(Δ) + N(Δ′ − Δ).
+
+I checked the proof step by step.
+- The first inequality is the monotonicity stated in Proposition 1.1(b) (l. 98).
+- For the second, κΛ is Δ′-separated with the same ranks, and ∫_I|f_{κΛ,a}| = κ⁻¹∫_{−κ/2}^{κ/2}|f_{Λ,a}|. The added set has length
+  κ − 1, and on it |f_{Λ,a}| ≤ Σ_j|a_j| ≤ N·W(a), because every rank is at most N. Dividing by W(a) and taking the infimum gives
+  the bound.
+- The third inequality uses C_N(Δ) ≥ 0 and 1 − Δ/Δ′ = (Δ′ − Δ)/Δ′ ≤ Δ′ − Δ, which holds because Δ′ > 1.
+
+Hence |C_N(Δ′) − C_N(Δ)| ≤ N|Δ′ − Δ|, so "Lipschitz" is justified. The closing sentence, that left-continuity of C is open, is
+accurate. Line 359 now says "The steep increases just below Δ=2 and Δ=4 …" and adds "By Remark 2.1, C_32 itself is continuous";
+both are correct.
+
+**R2: resolved, apart from M1.** Line 328 states the rounding convention and says that the 10-node and 20-node graded rules agree to
+within 10⁻¹². The old "within 10⁻⁵" claim is gone.
+- *Re-run.* I re-ran `verify_tables.py` on a copy in /tmp; its output is byte-identical to the stored `verify_tables.txt`. The
+  largest 10-node versus 20-node difference is 6·10⁻¹³.
+- *Independent check.* The configurations behind Tables 1 and 2 are unchanged since the audited commit; only the §6.3 and two-block
+  configurations were added. My first-audit recomputation of Tables 1 and 2, with zero-aware quadrature at 20 and 40 nodes,
+  agrees with the new output to the 9 digits recorded. In this re-review the same quadrature, together with multiprecision for
+  the dilations, agrees with it to 12 digits for every §6.3 value, every two-block value and the best-dilation column.
+- *Table 1 (l. 342–349).* Both ρ columns are the recomputed values rounded up, exactly as requested.
+- *Table 2 (l. 370–375).* The "best found" column is rounded up, including N = 128, now 1.89197 (exact 1.8919662166).
+- *Best dilation in Table 2.* It is now evaluated at the printed three-decimal step (l. 362). My multiprecision values at those
+  steps are 1.401749163, 1.570156066, 1.735208002, 1.896724008, 2.055190150 and 2.211526585, in agreement with `verify_tables.txt`
+  to 12 digits. The printed 1.40175, 1.57016, 1.73521, 1.89673, 2.05520 and 2.21153 are correctly rounded up.
+- *Remark 5.3 (l. 322–323).* I re-ran `hardy_family.py`; its output is identical to the stored `hardy_family.txt`. The printed
+  0.3652, 0.2041, 0.4849 and 0.3013 are rounded up from 0.3651885, 0.204006, 0.4848773 and 0.301244.
+- *§6.3.* "C_32(Δ) ≤ 0.31475" (l. 359) is rounded up from 0.3147434089.
+
+**R3: resolved.** Line 383 says that Ingham's sets {±(n + (1+α)/2) : 0 ≤ n < N/2} are translates of Λ_{N/2}^α. This is correct:
+translating by N/2 − 1 + (1+α)/2 gives {0, …, N/2 − 1} ∪ {N/2 + α, …, N − 1 + α}. For the new α = 0.2 values I re-ran
+`families.py ingham 16,32,64,128 0.6`, and its output is identical to the stored `fam_ingham60.txt`. Divided by the integer values
+of Table 1, it gives r_N = 0.98861, 0.99545, 0.99784 and 1.00085, printed as 0.989, 0.995, 0.998 and 1.001.
+
+**R4: resolved.** Line 362 now says "between 1.75 and 1.98 inside". Dropping N/8 gaps at each end, the interior gaps of the stored
+configurations lie in [1.755, 1.973].
+
+**R5: resolved.** Lines 39 and 99 now say "the best constants c(Δ) in Nazarov's inequality".
+
+**R6: resolved.**
+- [Na] (l. 448) has the published title, with Algebra i Analiz 7:2 (1995), 106–120, and St. Petersburg Math. J. 7:2 (1996),
+  265–275.
+- The new clause at l. 60 quotes the title of the posted TeX file verbatim, including its spelling "Smith-Pinio-McGehee".
+- [Du] (l. 430) adds "Academic Press, New York and London, 1970".
+
+### Other changed passages
+
+- **New values of Δ in §6.3 (l. 359).** I re-ran `delta_profile.py configs/mps_N32.txt 32 1.96 1.97 1.98 1.99` on a copy in /tmp.
+  - The four output lines are identical to those in `delta_profile_N32.txt`, and the four configurations it writes are
+    byte-identical to the stored `configs/delta_N32_D1.96.txt` to `configs/delta_N32_D1.99.txt`.
+  - The script bounds gap − 1 by [Δ − 1, max{3, 2Δ}], which matches the gap range [Δ, 1 + max{3, 2Δ}] stated in the paper.
+  - Computing gaps exactly from the stored decimals, the configurations for Δ = 1.95, 1.96 and 1.97 are the arithmetic
+    progressions with step Δ, as stated. Their ρ are 0.3789628395, 0.3993029495 and 0.4252415450, printed rounded up as 0.37897,
+    0.39931 and 0.42525. They agree to within 2·10⁻⁵ with the optimizer-based dilation values in my R1 above.
+  - The configuration with gaps in [3.7256, 3.9305] has ρ = 0.4309530330 and is admissible for every Δ ≤ 3.7255. "For 1.98 ≤ Δ ≤ 3
+    the best value found is 0.43096" is therefore correct in the sense used by `verify_tables.py`, namely the best over all stored
+    Δ-separated configurations. The searches started at Δ = 1.99, 2.1 and 2.5 by themselves ended at 0.4316709.
+  - The other values also check: 0.31476, 0.31695 and 0.32547 at Δ = 1.65, 1.75 and 1.85 (from 0.3147597, 0.3169418 and
+    0.3254640); 0.43894 at Δ = 3.9 (0.4389389); and 0.46424 at Δ = 4 (0.4642389).
+- **Two-block optima (l. 383).** I re-ran `two_block.py`. Its log is identical to the stored `two_block.txt` apart from timings, and
+  the four configurations it writes are byte-identical to `configs/twoblock_N*.txt`. Exact rational arithmetic confirms that each
+  stored frequency set is exactly Λ_{N/2}^{1/2}. Recomputed with my own quadrature:
+
+| N | ρ found | ρ for {0, …, N−1} | r_N | printed |
+|---|---|---|---|---|
+| 16 | 0.536448517 | 0.564356395 | 0.950549 | ≤ 0.9506 |
+| 32 | 0.498550345 | 0.520149430 | 0.958475 | ≤ 0.9585 |
+| 64 | 0.469535394 | 0.487381081 | 0.963385 | ≤ 0.9634 |
+| 128 | 0.447145403 | 0.462416772 | 0.966975 | ≤ 0.9670 |
+
+  - The median phase steps are 0.891π, 0.945π, 0.973π and 0.987π in absolute value, matching "between 0.89π and 0.99π".
+  - The explanation is correct: Λ_{N/2}^{1/2} ⊂ ½Z makes f_{Λ,a} 2-periodic, and the factors e(λ_j/2) turn ∫_I into ∫_{I+1/2}.
+  - The three basic starts give r_N = 1.001, 1.009, 1.010 and 1.011. Dividing the values in the stored `fam_ingham75.txt` by the
+    integer values gives 1.00084, 1.00936, 1.00983 and 1.01086.
+  - The conclusions "all values found for them have r_N > 0.95" and "the ratios in Table 1 are below 0.64 for N ≥ 16" hold; the
+    largest such ratio is 0.636.
+- **Removed switch.** `\newif\ifHardy` and every `\ifHardy`, `\else` and `\fi` are gone. Section 5 and its references at l. 120 and
+  l. 282 are now unconditional and resolve.
+- **S1–S7.** All seven are applied correctly: S1 at l. 120 and l. 282, S2 at l. 86, S3 at l. 203, S4 at l. 277, S5 at l. 313, S6 at
+  l. 331 and S7 at l. 356.
+  - S3: the even case follows from |‖D_{N+1}‖₁ − ‖D_N‖₁| ≤ 1, which holds because |D_{N+1} − D_N| = 1 pointwise.
+  - S6: the sentence is now limited to logged or stored results. The best multi-start values after polishing are 0.31653,
+    0.30523 and 0.29576 for N = 32, 48 and 64. The stored continuation configurations attain 0.3147434, 0.2957048 and 0.2843892.
+    Their recorded sources are `cont_N*.json`; the N = 32 run log is not stored, as `REVISIONS.md` says.
+  - S7: the largest phase spread in Table 1 is 4.2·10⁻³, at N = 24.
+- **Compilation.** A copy compiled in /tmp with three pdflatex passes has no warnings, no overfull boxes and no undefined
+  references. It has 10 pages, its text is identical to the committed `main.pdf`, and the new references to Remarks 2.1 and 5.3
+  resolve. The author is Paata Ivanisvili, and the PDF Creator and Producer fields are empty.
+- **Writing rules.** These are unchanged. The tools are named only in the acknowledgment sentence (now l. 426), and nowhere in
+  `code/`.
+
+### Optional
+
+- **O1.** `delta_profile.py` (its l. 71) prints its search-quadrature value after "C_N(Delta) <=". In `delta_profile_N32.txt` these
+  values lie up to 9·10⁻⁶ below the verified ρ of the stored configurations, for example 0.378954 against 0.3789628 at Δ = 1.95,
+  and 0.399294 against 0.3993029 at Δ = 1.96. The "≤" in that log is therefore not established by the configuration. The paper
+  itself uses the verified values. Printing "≈" in the log, or the value from `verify_tables.py`, would remove the discrepancy.
+
+### Reproducibility of the re-review
+
+All scratch work is in `/tmp/audit1`:
+- `rev_code`: a copy of `code/`, run with bytecode caching disabled;
+- `rev_verify.out`, `rev_hardy.out`, `rev_twoblock.out`, `rev_delta196.out`, `rev_delta197.out` and `rev_ingham60.out`: the
+  re-runs;
+- `num/rev_checks.py`, with output `num/rev_checks.out`: the independent quadrature, exact-separation and dilation checks;
+- `rev_build`: the compiled copy.
+
+Nothing in the repository was changed except the addition of this section. All runs used at most 2 CPU cores.

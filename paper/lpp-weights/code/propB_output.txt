@@ -1,0 +1,26 @@
+Part 1: corners set to A + 1; number of trials in which the staircase is the unique maximal path
+  d=2 x=[10, 10] law=twosided trials=200 staircase unique maximal path in 200/200
+  d=2 x=[10, 10] law=heavy2   trials=200 staircase unique maximal path in 200/200
+  d=2 x=[20, 20] law=twosided trials=200 staircase unique maximal path in 200/200
+  d=2 x=[20, 20] law=heavy2   trials=200 staircase unique maximal path in 200/200
+  d=3 x=[5, 5, 5] law=twosided trials= 60 staircase unique maximal path in 60/60
+  d=3 x=[5, 5, 5] law=heavy2   trials= 60 staircase unique maximal path in 60/60
+  d=3 x=[8, 8, 8] law=twosided trials= 30 staircase unique maximal path in 30/30
+  d=3 x=[8, 8, 8] law=heavy2   trials= 30 staircase unique maximal path in 30/30
+
+Part 2: d = 2, x = (n/2, n/2), one corner; LB_n = E[Fbar(A_n)] <= P(|Pi_max^(x)| = 1)
+  law=geom     n=  50 B=400  -ln(LB_n)/n=1.2978  median(A_n)/n=2.140
+  law=geom     n= 100 B=400  -ln(LB_n)/n=1.4042  median(A_n)/n=2.225
+  law=geom     n= 200 B=400  -ln(LB_n)/n=1.4578  median(A_n)/n=2.295
+  law=geom     n= 400 B=400  -ln(LB_n)/n=1.5510  median(A_n)/n=2.334
+  law=geom     n= 800 B=400  -ln(LB_n)/n=1.5985  median(A_n)/n=2.361
+  law=sqrtexp  n=  50 B=400  -ln(LB_n)/n=0.3064  median(A_n)/n=5.080
+  law=sqrtexp  n= 100 B=400  -ln(LB_n)/n=0.2292  median(A_n)/n=5.470
+  law=sqrtexp  n= 200 B=400  -ln(LB_n)/n=0.1680  median(A_n)/n=5.830
+  law=sqrtexp  n= 400 B=400  -ln(LB_n)/n=0.1219  median(A_n)/n=6.058
+  law=sqrtexp  n= 800 B=400  -ln(LB_n)/n=0.0876  median(A_n)/n=6.195
+  law=poly3    n=  50 B=400  -ln(LB_n)/n=0.2160  median(A_n)/n=0.740
+  law=poly3    n= 100 B=400  -ln(LB_n)/n=0.1331  median(A_n)/n=0.840
+  law=poly3    n= 200 B=400  -ln(LB_n)/n=0.0782  median(A_n)/n=0.912
+  law=poly3    n= 400 B=400  -ln(LB_n)/n=0.0448  median(A_n)/n=0.971
+  law=poly3    n= 800 B=400  -ln(LB_n)/n=0.0252  median(A_n)/n=1.017

@@ -1,0 +1,28 @@
+mutant=none  law=geom0.5   instances= 5000 sum|S|=  7484 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=none  law=geom0.3   instances= 5000 sum|S|=  5654 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=none  law=twosided  instances= 5000 sum|S|=  6809 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=none  law=unif0-3   instances= 5000 sum|S|=  7892 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=none  law=heavy     instances= 5000 sum|S|=  7283 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=none  law=bern      instances= 5000 sum|S|= 11931 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+TOTAL mutant=none instances=30000 sum|S|=47053 instances with a violation=0
+mutant=nog3  law=geom0.5   instances= 2000 sum|S|=  4129 violations=    1 kinds={'c2': 1} examples(X,Y,R,a,b,D0)=[((20, 19, 1, 1, 2, 2), 3, ['c2'])]
+mutant=nog3  law=geom0.3   instances= 2000 sum|S|=  3322 violations=    6 kinds={'c1': 2, 'c2': 4, 'c4': 2} examples(X,Y,R,a,b,D0)=[((10, 26, 1, 1, 2, 1), 1, ['c1']), ((20, 16, 1, 1, 2, 3), 1, ['c2'])]
+mutant=nog3  law=twosided  instances= 2000 sum|S|=  3816 violations=    2 kinds={'c2': 2} examples(X,Y,R,a,b,D0)=[((25, 30, 1, -1, 0, 2), 4, ['c2']), ((26, 12, 1, -1, 0, 1), 2, ['c2'])]
+mutant=nog3  law=unif0-3   instances= 2000 sum|S|=  4133 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=nog3  law=heavy     instances= 2000 sum|S|=  3856 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+mutant=nog3  law=bern      instances= 2000 sum|S|=  5138 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+TOTAL mutant=nog3 instances=12000 sum|S|=24394 instances with a violation=9
+mutant=sep2  law=geom0.5   instances= 2000 sum|S|=  4713 violations=  712 kinds={'c3': 712} examples(X,Y,R,a,b,D0)=[((18, 27, 3, 2, 3, 3), 6, ['c3']), ((30, 20, 3, 2, 4, 3), 8, ['c3'])]
+mutant=sep2  law=geom0.3   instances= 2000 sum|S|=  2696 violations=  258 kinds={'c3': 258} examples(X,Y,R,a,b,D0)=[((12, 21, 3, 2, 4, 1), 3, ['c3']), ((29, 11, 2, 2, 4, 1), 2, ['c3'])]
+mutant=sep2  law=twosided  instances= 2000 sum|S|=  3801 violations=  511 kinds={'c3': 511} examples(X,Y,R,a,b,D0)=[((30, 24, 2, 2, 3, 0), 2, ['c3']), ((24, 24, 3, 2, 4, 3), 6, ['c3'])]
+mutant=sep2  law=unif0-3   instances= 2000 sum|S|=  5727 violations=  825 kinds={'c3': 825} examples(X,Y,R,a,b,D0)=[((23, 23, 2, 2, 4, 2), 6, ['c3']), ((20, 11, 2, 2, 4, 3), 3, ['c3'])]
+mutant=sep2  law=heavy     instances= 2000 sum|S|=  4399 violations=  702 kinds={'c3': 702} examples(X,Y,R,a,b,D0)=[((28, 17, 3, 2, 3, 1), 2, ['c3']), ((21, 24, 3, 1, 2, 0), 2, ['c3'])]
+mutant=sep2  law=bern      instances= 2000 sum|S|= 12582 violations= 1628 kinds={'c3': 1628} examples(X,Y,R,a,b,D0)=[((30, 10, 3, 1, 3, 3), 6, ['c3']), ((21, 28, 1, 2, 4, 0), 8, ['c3'])]
+TOTAL mutant=sep2 instances=12000 sum|S|=33918 instances with a violation=4636
+mutant=boxR  law=geom0.5   instances= 5000 sum|S|=  7539 violations=   11 kinds={'c2': 11, 'c4': 2} examples(X,Y,R,a,b,D0)=[((13, 17, 2, 2, 3, 2), 2, ['c2', 'c4']), ((25, 29, 2, 2, 3, 2), 2, ['c2'])]
+mutant=boxR  law=geom0.3   instances= 5000 sum|S|=  5688 violations=   10 kinds={'c2': 10, 'c4': 5} examples(X,Y,R,a,b,D0)=[((11, 17, 2, 2, 3, 2), 1, ['c2']), ((10, 29, 2, 1, 3, 1), 1, ['c2', 'c4'])]
+mutant=boxR  law=twosided  instances= 5000 sum|S|=  6788 violations=   11 kinds={'c1': 3, 'c2': 8, 'c4': 4} examples(X,Y,R,a,b,D0)=[((14, 20, 2, 2, 4, 2), 2, ['c1']), ((16, 21, 2, 2, 3, 1), 2, ['c2', 'c4'])]
+mutant=boxR  law=unif0-3   instances= 5000 sum|S|=  7833 violations=   19 kinds={'c2': 19, 'c4': 6} examples(X,Y,R,a,b,D0)=[((24, 16, 2, 2, 3, 1), 1, ['c2']), ((20, 28, 2, 1, 3, 1), 1, ['c2', 'c4'])]
+mutant=boxR  law=heavy     instances= 5000 sum|S|=  7382 violations=    6 kinds={'c2': 4, 'c1': 2} examples(X,Y,R,a,b,D0)=[((27, 28, 2, 1, 2, 1), 2, ['c2']), ((17, 22, 2, 2, 3, 3), 1, ['c2'])]
+mutant=boxR  law=bern      instances= 5000 sum|S|= 11813 violations=    0 kinds={} examples(X,Y,R,a,b,D0)=[]
+TOTAL mutant=boxR instances=30000 sum|S|=47043 instances with a violation=57

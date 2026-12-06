@@ -1,0 +1,8 @@
+validate law=bern        trials=300 mismatches so far=0
+validate law=geom        trials=300 mismatches so far=0
+validate law=twosided    trials=300 mismatches so far=0
+validate law=nonatomsup  trials=300 mismatches so far=0
+validate law=acc0.5      trials=300 mismatches so far=0
+validate law=sqrtexp     trials=300 mismatches so far=0
+validate law=poly3       trials=300 mismatches so far=0
+validation: 2100 random boxes with sides 1..6, mismatches = 0

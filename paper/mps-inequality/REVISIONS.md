@@ -132,3 +132,7 @@ l. 50) and new l. 99 (Proposition 1.1(c), old l. 110).
 | `two_block.txt` | its output; the configurations are in `configs/twoblock_N{16,32,64,128}.txt` | `f655b180b56f57c3cf48f1937335871d` |
 | `hardy_family.py` | prints more digits; "removable" removed from the docstring | `ca87f6f7be60827b294084bb9be25572` |
 | `hardy_family.txt` | its output | `8d04bdf660ded484a092502907b5c46e` |
+
+## Second round (after audit 1's re-review)
+- Table 2: ‖D_N‖₁ now rounded up like every other integral value (l. 328 rule): N = 8: 1.83238 → 1.83239 (exact 1.832384077); N = 32:
+  2.39405 → 2.39406 (exact 2.394052838); the other entries already agree with rounding up (recomputed with mpmath to 12 digits). Recompiled.

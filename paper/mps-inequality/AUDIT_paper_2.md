@@ -405,3 +405,121 @@ I did not recompute the complex-window column.
 * **Sole author is Paata Ivanisvili.** This holds for `\author` (line 44), `pdfauthor` (line 6) and the PDF Author field. The PDF Creator and Producer fields are empty.
 * **The tools used are named only in the acknowledgment sentence on line 433.** That is the last line of text before the bibliography. I do not repeat the names here, per the house rule. A case-insensitive search of `paper/mps-inequality/` (`main.tex`, `STATUS.md`, `code/`) found no other company or product name.
 * **Compilation.** A copy compiled in `/tmp/audit2/build` with pdflatex over three passes. There were no errors, no warnings, and no undefined references or citations. The output has 9 pages, and its text is identical to the shipped `main.pdf`.
+
+---
+
+## Re-review of the revision
+
+### Final verdict: PASS WITH MINOR REVISIONS
+
+All four required revisions R1–R4 are made correctly. The new Remark 2.1 is proved, and its bound is sharper than the one I proposed. I found no new mathematical error in any changed passage. Every changed number that I re-ran or recomputed independently agrees with the paper, and a copy compiles cleanly.
+
+One trivial inconsistency remains, and the revision introduced it: two entries of Table 2 contradict the new rounding rule on line 328 (N1 below). It affects no theorem, conclusion or other table entry, and it can be fixed by changing two digits.
+
+Material re-reviewed:
+
+* `main.tex` (454 lines, md5 fbb5600d…) and `main.pdf` (10 pages, md5 f630d1d4…);
+* `REVISIONS.md`;
+* `code/`.
+
+All md5 sums listed in `REVISIONS.md` match. I compared the source word by word with the version I audited (461 lines, md5 cfe35873…) and read every changed passage. I did not read `AUDIT_paper_1.md`. Scratch work was done in `/tmp/audit2r` on at most 2 cores. I ran no git write command and edited only this file.
+
+### Required revision
+
+**N1 — Table 2, lines 370 and 372, against the rounding rule on line 328.** Line 328 says that every value of ρ or of ∫_I|f_{Λ,a}| reported in §6 is attained by an explicit configuration, hence is an upper bound, "and is rounded up in the last digit shown".
+
+The column ‖D_N‖_1 consists of such values: Λ = {1, …, N} and a = (1, …, 1), which give upper bounds for L_N(1). Two of its six entries are rounded down:
+
+* N = 8: ‖D_8‖_1 = 1.8323840768…, printed 1.83238 (rounded up: 1.83239).
+* N = 32: ‖D_32‖_1 = 2.3940528382…, printed 2.39405 (rounded up: 2.39406).
+
+I confirmed both values by 25-digit mpmath quadrature and by closed-form integration over the lobes of the Dirichlet kernel. The other four entries (2.11317, 2.67497, 2.95589, 3.23681) are correct under either rounding. The docstring of `verify_tables.py` says that ‖D_N‖_1 is rounded to nearest, but the paper does not say so.
+
+Either fix works:
+
+* Print 1.83239 and 2.39406. This is preferred, since every entry is then an upper bound.
+* On line 328, change "Ratios and differences are rounded to the nearest digit" to "Ratios, differences and the column $\|D_N\|_1$ of Table 2 are rounded to the nearest digit".
+
+### Status of R1–R4
+
+* **R1, Remark 2.1 (lines 146–156): resolved.** The false sentence about jumps is gone. The new remark proves, for 1 ≤ Δ < Δ′,
+
+  C_N(Δ) ≤ C_N(Δ′) ≤ (Δ/Δ′)C_N(Δ) + N(1 − Δ/Δ′) ≤ C_N(Δ) + N(Δ′ − Δ).
+
+  I checked each step:
+  * κΛ, with κ = Δ′/Δ, is Δ′-separated and has the same ranks, so W(a) is unchanged.
+  * ∫_I|f_{κΛ,a}| = κ⁻¹∫_{κI}|f_{Λ,a}|.
+  * On κI ∖ I, a set of length κ − 1, |f_{Λ,a}| ≤ Σ|a_j| ≤ N·W(a).
+  * The last inequality uses C_N(Δ) ≥ 0 and 1 − Δ/Δ′ = (Δ′ − Δ)/Δ′ ≤ Δ′ − Δ.
+
+  The Lipschitz constant N is better than the πN(N−1) I suggested. The remark correctly leaves open whether C is left-continuous.
+* **R2, §6.3 (line 359): resolved.** It now reads "The steep increases just below Δ=2 and Δ=4 …", followed by "By Remark 2.1, C_32 itself is continuous."
+* **R3, §6.5 (line 383): resolved.**
+  * Part (a). Ingham's sets {±(n+(1+α)/2) : 0 ≤ n < N/2} are now stated to be translates of Λ^α_{N/2}, together with the translation invariance of ρ. With the definition on lines 124 and 247, the identity is exact: the sets equal Λ^α_{N/2} − (N/2 − 1 + (1+α)/2). The range 0 < α < ½ matches Remark 4.5 (line 277).
+  * Part (b). The paper now reports, from six random-phase starts, r_16 ≤ 0.9506, r_32 ≤ 0.9585, r_64 ≤ 0.9634 and r_128 ≤ 0.9670. For N = 16 and 32 these optima are slightly better than mine; N = 64 and 128 are new. The starting points behind r_N = 1.001, 1.009, 1.010, 1.011 are now stated.
+  * The added explanation of the near-π phase steps is correct. Since Λ^{1/2}_{N/2} ⊂ ½ℤ, f is 2-periodic, and multiplying a_j by e(½λ_j) turns f(t) into f(t + ½), which replaces I by I + ½.
+* **R4, drafting switch: resolved.** No `\newif`, `\ifHardy`, `\Hardytrue` or orphan `\fi` remains, and §5 (lines 280–324) is now unconditional.
+
+The optional items:
+
+* O2 (strict δ < δ_*, line 86), O4 (both titles of [Na], lines 60 and 448) and O5 (odd and even N for Zygmund's (12.1), line 203) are applied correctly.
+* O1 and O3 were declined with reasons. Both were optional, and the stated bounds remain valid.
+
+### Other changed passages
+
+I read every passage in the word diff. Besides the items above, these were:
+
+* the abstract (line 39), Proposition 1.1(c) (line 99) and line 120;
+* Remark 4.5 (line 277);
+* the opening of §5 (line 282), the proof of Proposition 5.2(a) (line 313) and Remark 5.3 (line 323);
+* the §6 introduction and method (lines 328 and 331), Tables 1 and 2, and §6.2–§6.5;
+* the bibliography.
+
+All are correct apart from N1. The details follow.
+
+* **Rounding.**
+  * Every ρ or ∫_I|f| value in Table 1, in Table 2 (best found and best dilation), in §6.3 and in Remark 5.3 is the logged 12-digit value rounded up. For example: 0.427094866926 → 0.42710, 0.262634079610 → 0.26264, 0.3651885 → 0.3652, 0.204006 → 0.2041.
+  * Ratios and differences are rounded to nearest: 0.683, …, 0.568 in Table 1 and 0.912, …, 0.908 in Table 2.
+  * The bounds r_N ≤ 0.9506, … are rounded in the safe direction.
+* **Statements derived from the stored configurations.**
+  * The exact minimum gaps are 1.580039 for N = 8 and 1.641315 for N = 32. These support "1.58-separated" (Question 7.2) and "C_32(Δ) ≤ 0.31475 for Δ ≤ 1.641" (§6.3).
+  * The largest phase spread in Table 1 is 4.16·10⁻³ radians (N = 24), within the stated 4.2·10⁻³ (line 356).
+  * The interior gaps in Table 2 lie in [1.755, 1.973], consistent with "between 1.75 and 1.98" (line 362).
+  * All 17 stored §6.3 configurations are exactly Δ-separated. Those for Δ = 1.95, 1.96 and 1.97 are arithmetic progressions with step Δ. The set for Δ = 1.98 has gaps 3.72555–3.93054, consistent with "between 3.726 and 3.931".
+* **Method text (line 331).**
+  * The multi-start values 0.31653, 0.30523 and 0.29576 are in `search_small.txt` and `search_large.txt`. The continuation values for N = 48 and 64 are in `continuation.txt`.
+  * As `REVISIONS.md` says, the N = 32 continuation log is not stored. I reproduced the run: `continuation.py`, seeded with `configs/mps_N24.txt`, gives 0.314743 with gaps in [1.6413, 1.9215] for all eight seeds. That is exactly the Table 1 entry.
+  * Storing that log would be good practice but is not required.
+* **Writing rules.**
+  * The tools are still named only in the acknowledgment sentence (line 426), which is the last line of text before the bibliography.
+  * No other company or product name occurs in `main.tex`, `REVISIONS.md`, `STATUS.md` or `code/`.
+  * The publisher added to [Du] (line 430) is a book publisher, which the house rule does not cover.
+  * The PDF Author field is Paata Ivanisvili, and the Creator and Producer fields are empty.
+
+### Numerics re-run
+
+I ran the following on one core from a copy of `code/` in `/tmp`, so nothing was written to the repository. Afterwards I checked that `code/` is unchanged.
+
+* `verify_tables.py` (10 s): output byte-identical to `verify_tables.txt`.
+* `hardy_family.py`: output byte-identical to `hardy_family.txt`.
+* `two_block.py` (3 min 43 s): log identical to `two_block.txt` apart from timings. The regenerated `configs/twoblock_N{16,32,64,128}.txt` are byte-identical to the stored files.
+* `families.py ingham 0.6`: output identical to `fam_ingham60.txt` apart from timings. The ratios 0.989, 0.995, 0.998 and 1.001 follow from it.
+* `continuation.py`: see the method text above.
+
+I also checked the numbers with my own code instead of `core.py`. It uses:
+
+* adaptive Gauss–Kronrod quadrature split at the minima of |f|²;
+* exact decimal gaps;
+* closed-form integration over the Dirichlet lobes;
+* 30-digit mpmath tanh–sinh quadrature with Newton-refined minima.
+
+Results:
+
+* All values of Table 1, Table 2, §6.3, §6.5 and Remark 5.3 are reproduced.
+* For §6.5, I get r_N = 0.950549, 0.958475, 0.963385 and 0.966975, and median phase steps of 0.891π, 0.945π, 0.973π and 0.987π.
+* For the best-found entries of Table 2, mpmath agrees with the logged 12-digit integrals to within 10⁻¹² for N = 8, 16, 32, 64 and 128. For N = 32, for example, it gives 1.59928667567739 against the logged 1.599286675677.
+* My Gauss–Kronrod values were low by up to 4·10⁻¹⁰ on these configurations, whose |f| has minima as small as 10⁻⁸. mpmath sides with the paper's graded quadrature, so the claim on line 328 of agreement to within 10⁻¹² holds.
+
+### Compilation
+
+A copy compiled in `/tmp/audit2r/build` with pdflatex over three passes. There were no errors, no warnings, no overfull or underfull boxes, and no undefined references or citations. The output has 10 pages, no "??" appears, and its text (via pdftotext) is identical to the shipped `main.pdf`.
