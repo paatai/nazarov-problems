@@ -1,0 +1,30 @@
+/workspace/targets/maximal-lower-bound/code_B/trap1d.py:36: NumbaWarning: Cannot cache compiled function "trap_max" as it uses dynamic globals (such as ctypes pointers and large global arrays)
+  @nb.njit(parallel=True, cache=True)
+m=2 delta=0.5 K=4 q=6: ell_K=238 |E|=96 rho_K=0.403 gaps=[3, 8, 19, 48] N=714 [5.5s] boundary_touch=False
+   t=0.950: e_cont_box=1.0501  e_disc_box=0.9499  e_disc_trap=0.9499
+   t=0.901: e_cont_box=1.0993  e_disc_box=0.9007  e_disc_trap=1.2010
+   t=0.801: e_cont_box=1.1995  e_disc_box=1.0674  e_disc_trap=1.2675
+   t=0.700: e_cont_box=1.1751  e_disc_box=1.1088  e_disc_trap=1.2255
+   t=0.600: e_cont_box=1.2000  e_disc_box=1.1502  e_disc_trap=1.3002
+   p=1.5: R_p(t0=0.411)/ideal: cont_box=1.1599 disc_box=1.0982 disc_trap=1.2483
+   p=2.0: R_p(t0=0.411)/ideal: cont_box=1.1553 disc_box=1.0884 disc_trap=1.2400
+   p=3.0: R_p(t0=0.411)/ideal: cont_box=1.1451 disc_box=1.0684 disc_trap=1.2221
+   max over t of e:  cont_box 1.2105  disc_box 1.2104  disc_trap 1.3453
+m=2 delta=0.25 K=5 q=6: ell_K=364 |E|=192 rho_K=0.527 gaps=[2, 4, 8, 18, 40] N=1092 [0.4s] boundary_touch=False
+   t=0.950: e_cont_box=1.0503  e_disc_box=0.9497  e_disc_trap=0.9497
+   t=0.900: e_cont_box=1.0997  e_disc_box=0.9003  e_disc_trap=1.2004
+   t=0.800: e_cont_box=1.1334  e_disc_box=1.0668  e_disc_trap=1.2002
+   t=0.700: e_cont_box=1.1167  e_disc_box=1.1082  e_disc_trap=1.1957
+   t=0.600: e_cont_box=1.1005  e_disc_box=1.0994  e_disc_trap=1.1744
+   p=1.5: R_p(t0=0.538)/ideal: cont_box=1.1031 disc_box=1.0398 disc_trap=1.1640
+   p=2.0: R_p(t0=0.538)/ideal: cont_box=1.1017 disc_box=1.0346 disc_trap=1.1606
+   p=3.0: R_p(t0=0.538)/ideal: cont_box=1.0984 disc_box=1.0241 disc_trap=1.1532
+   max over t of e:  cont_box 1.1428  disc_box 1.1408  disc_trap 1.2742
+m=2 delta=0.125 K=6 q=8: ell_K=731 |E|=512 rho_K=0.700 gaps=[1, 2, 4, 10, 20, 43] N=2193 [1.3s] boundary_touch=False
+   t=0.950: e_cont_box=1.0495  e_disc_box=0.9505  e_disc_trap=1.1287
+   t=0.900: e_cont_box=1.0563  e_disc_box=0.9563  e_disc_trap=1.0688
+   t=0.800: e_cont_box=1.0500  e_disc_box=1.0251  e_disc_trap=1.1126
+   p=1.5: R_p(t0=0.714)/ideal: cont_box=1.0476 disc_box=1.0134 disc_trap=1.0916
+   p=2.0: R_p(t0=0.714)/ideal: cont_box=1.0470 disc_box=1.0116 disc_trap=1.0898
+   p=3.0: R_p(t0=0.714)/ideal: cont_box=1.0456 disc_box=1.0080 disc_trap=1.0862
+   max over t of e:  cont_box 1.0617  disc_box 1.0610  disc_trap 1.1400

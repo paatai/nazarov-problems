@@ -44,4 +44,18 @@ Claims: (C1) counterexample with A = multiplication by s on L²(0,1) (and varian
 - Note: the constructor's proofs of (C3) are correct but narrower than the stated claim.
 
 ## Hostile audit
-- Pending (`audit_hostile_B.md`).
+- Agent: fresh subagent, 2026-12-05 23:57 PT. File: `audit_hostile_B.md` (scripts in `scratch_audit_B/`).
+- Theorem 1 (A = multiplication by s on L²(0,1)): VALID (240 pairs checked; true Lipschitz constant 0.1324γ). Theorem 4.3 (compact
+  diagonal A): VALID (ratio 0.0108γ at the rigorous parameters). Corollary 4.1 (indefinite kinetic A = ξ₁/⟨ξ⟩): VALID (A has all required
+  properties; V an exact isometry). Proposition 4.2 (A ≤ 0): VALID — covers any map with Lipschitz constant < 1 and all weak solutions;
+  neither injectivity nor smallness needed. P5.2 (linear G) and P5.3 (C² gradient G) for A ≥ 0: VALID WITH FIXES — the summaries must
+  state the hypotheses "A injective" and (P5.3) "C¹ solutions" (supplied by NZ's main theorem for C^∞ G); smallness never used. P5.1,
+  P5.5: VALID (one table extends P5.1 to the compact case without proof).
+
+## Conclusion (constructor B claims)
+Verified (hostile + blind both VALID), 2026-12-06 01:10 PT:
+- (C1) further counterexamples: A = multiplication by s on L²(0,1); compact diagonal A; indefinite kinetic A = ξ₁/⟨ξ⟩ (Boltzmann-type).
+- (C2) A ≤ 0 ⇒ backward uniqueness for every G with Lip(G) < 1 (all weak solutions).
+- (C3) A ≥ 0 injective: backward uniqueness for linear G with ‖G‖ small, and for C² gradient maps G with small Lipschitz constant
+  among C¹ solutions (e.g. for C^∞ G, by NZ smoothing).
+Claimed (blind reconstructor only, not hostile-audited): the generalizations of (C3) without injectivity / without the C¹ assumption.

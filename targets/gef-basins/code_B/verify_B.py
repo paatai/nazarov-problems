@@ -41,6 +41,7 @@ def main():
     assert np.abs(W1).max() < 2.5 and np.abs(W2).max() < 2.5 and m0 + RM < 2.5
     assert W1.imag.min() >= DY - 1e-15 and W2.imag.min() >= DY - 1e-15
     assert segments_simple(W1) and segments_simple(W2)
+    assert walls_disjoint(W1, W2)
     print("s0=%.12f m0=%.12f  W1: %d vertices end %s ; W2: %d vertices end %s" % (s0, m0, len(W1), W1[-1], len(W2), W2[-1]))
     st = {}
     allok = True
@@ -73,18 +74,20 @@ def main():
     allok &= okW
 
     # (M) max disk
-    okM1 = check_arc(lambda z, e: bool(M.grad(z)[0] * e.real + M.grad(z)[1] * e.imag < 0), m0, RM, 0.0, 2 * np.pi, stats=st)
+    okM1 = check_arc(lambda z, e: bool(M.grad(z)[0] * e.real + M.grad(z)[1] * e.imag < 0), m0, RM, 0.0, 2 * np.pi + 0.01, stats=st)
     okM2 = True
     n = 16
-    hs = 2 * RM / n
+    hs = (2 * RM + 2e-3) / n
+    bx, by = m0 - RM - 1e-3, -RM - 1e-3
     for i in range(n):
         for j in range(n):
-            x0, y0 = m0 - RM + i * hs, -RM + j * hs
-            cx = min(max(m0, x0), x0 + hs)
-            cy = min(max(0.0, y0), y0 + hs)
-            if (cx - m0) ** 2 + cy ** 2 > RM ** 2:
+            x0, x1 = bx + i * hs, bx + (i + 1) * hs
+            y0, y1 = by + j * hs, by + (j + 1) * hs
+            cx = min(max(m0, x0), x1)
+            cy = min(max(0.0, y0), y1)
+            if (cx - m0) ** 2 + cy ** 2 > (RM + 1e-6) ** 2:
                 continue
-            okM2 &= check_box_adaptive(lambda z: bool(abs(M.w(z)) < 1), x0, x0 + hs, y0, y0 + hs, maxdepth=8, stats=st)
+            okM2 &= check_box_adaptive(lambda z: bool(abs(M.w(z)) < 1), x0, x1, y0, y1, maxdepth=8, stats=st)
     print("(M) inward grad on circle: %s   |w|<1 on disk: %s" % (okM1, okM2))
     allok &= okM1 and okM2
 
@@ -103,6 +106,23 @@ def main():
     return allok
 
 
+def walls_disjoint(A, B):
+    from verify_D import seg_box_intersect
+    def orient(p, q, r):
+        return np.sign((q - p).real * (r - p).imag - (q - p).imag * (r - p).real)
+    for i in range(len(A) - 1):
+        a, b = A[i], A[i + 1]
+        for j in range(len(B) - 1):
+            c, d = B[j], B[j + 1]
+            if max(a.real, b.real) < min(c.real, d.real) or max(c.real, d.real) < min(a.real, b.real):
+                continue
+            if max(a.imag, b.imag) < min(c.imag, d.imag) or max(c.imag, d.imag) < min(a.imag, b.imag):
+                continue
+            if orient(a, b, c) * orient(a, b, d) <= 0 and orient(c, d, a) * orient(c, d, b) <= 0:
+                return False
+    return True
+
+
 def cover(M, poly, m0, st, h=0.02):
     y00 = DY
     xmin, xmax = poly.real.min(), poly.real.max()
@@ -116,11 +136,11 @@ def cover(M, poly, m0, st, h=0.02):
         return bool(ux < 0) or bool(ux > 0) or bool(uy < 0) or bool(uy > 0)
     ok = True
     nc = 0
-    for i in range(i0, i1):
-        for j in range(nyc):
+    for i in range(i0 - 1, i1 + 1):
+        for j in range(nyc + 1):
             x0, x1 = i * h, (i + 1) * h
             y0, y1 = y00 + j * h, y00 + (j + 1) * h
-            if all(abs(c - m0) < RM for c in (x0 + 1j * y0, x1 + 1j * y0, x0 + 1j * y1, x1 + 1j * y1)):
+            if all(abs(c - m0) < RM - 1e-9 for c in (x0 + 1j * y0, x1 + 1j * y0, x0 + 1j * y1, x1 + 1j * y1)):
                 continue
             if not cell_meets_poly(x0, x1, y0, y1, poly):
                 continue

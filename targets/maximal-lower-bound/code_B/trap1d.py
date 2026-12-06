@@ -106,7 +106,7 @@ if __name__ == "__main__":
         g = np.zeros(N)
         for (a, b) in blocks:
             g[margin + a: margin + b] = 1.0
-        W = N
+        W = ell + 2          # kernels with w > |E|/t (w >= h) have average < t for t > rho_K
         t0 = time.time()
         Mb = trap_max(g, W, True)
         Mt = trap_max(g, W, False)

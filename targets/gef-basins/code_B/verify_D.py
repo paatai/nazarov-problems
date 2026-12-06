@@ -117,28 +117,30 @@ def main():
     def radial_pred(z, e):
         ux, uy = M.grad(z)
         return bool(ux * e.real + uy * e.imag > 0)
-    okZ1 = check_arc(radial_pred, z0, RZ, 0.0, 2 * np.pi, stats=st)
+    okZ1 = check_arc(radial_pred, z0, RZ, 0.0, 2 * np.pi + 0.01, stats=st)
 
     def nocrit_pred(z):
         f, f1, f2 = M.f012(z)
         return bool(abs(f1) - abs(z) * abs(f) > 0)
     okZ2 = True
     n = 12
-    hs = 2 * RZ / n
+    hs = (2 * RZ + 2e-3) / n
+    bx, by = z0 - RZ - 1e-3, -RZ - 1e-3
     for i in range(n):
         for j in range(n):
-            x0, y0 = z0 - RZ + i * hs, -RZ + j * hs
-            # skip cells disjoint from the disk
-            cx = min(max(z0, x0), x0 + hs)
-            cy = min(max(0.0, y0), y0 + hs)
-            if (cx - z0) ** 2 + cy ** 2 > RZ ** 2:
+            x0, x1 = bx + i * hs, bx + (i + 1) * hs
+            y0, y1 = by + j * hs, by + (j + 1) * hs
+            # skip cells clearly disjoint from the disk
+            cx = min(max(z0, x0), x1)
+            cy = min(max(0.0, y0), y1)
+            if (cx - z0) ** 2 + cy ** 2 > (RZ + 1e-6) ** 2:
                 continue
-            okZ2 &= check_box_adaptive(nocrit_pred, x0, x0 + hs, y0, y0 + hs, maxdepth=8, stats=st)
+            okZ2 &= check_box_adaptive(nocrit_pred, x0, x1, y0, y1, maxdepth=8, stats=st)
 
     def rouche_pred(z, e):
         g, g1, g2 = M.g012(z)
         return bool(abs(g) > EPS)
-    okZ3 = check_arc(rouche_pred, z0, RZ, 0.0, 2 * np.pi, stats=st)
+    okZ3 = check_arc(rouche_pred, z0, RZ, 0.0, 2 * np.pi + 0.01, stats=st)
     print("(Z) inflow on circle: %s  no critical point in disk: %s  Rouche |g|>EPS on circle: %s" % (okZ1, okZ2, okZ3))
     allok &= okZ1 and okZ2 and okZ3
 
@@ -214,12 +216,12 @@ def cover_polygon_check(M, poly, z0, st, h=0.02):
         return bool(ux < 0) or bool(ux > 0) or bool(uy < 0) or bool(uy > 0)
     ok = True
     ncell = 0
-    for i in range(nx):
-        for j in range(ny0, ny1):
+    for i in range(nx + 1):
+        for j in range(ny0 - 1, ny1 + 1):
             x0, x1 = xs0 + i * h, xs0 + (i + 1) * h
             y0, y1 = j * h, (j + 1) * h
             # skip cells inside the open disk (all corners strictly inside)
-            if all(abs(c - z0) < RZ for c in (x0 + 1j * y0, x1 + 1j * y0, x0 + 1j * y1, x1 + 1j * y1)):
+            if all(abs(c - z0) < RZ - 1e-9 for c in (x0 + 1j * y0, x1 + 1j * y0, x0 + 1j * y1, x1 + 1j * y1)):
                 continue
             if not cell_meets_poly(x0, x1, y0, y1, poly):
                 continue
