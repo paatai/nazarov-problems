@@ -11,15 +11,14 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   `problems/REVIEW_NOTES.md` still TO DO.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 23
-abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), chemotaxis-bound (13), cww-constant (17), energy-chain (23),
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 24
+abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), chemotaxis-bound (13), cww-constant (17), energy-chain (23),
 five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21),
 maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9 (19), nazarov-q11 (14), nodal-variance (12), nonsmooth-decay (19),
 nry-constant (14), smooth-backward-uniqueness (16).
 
 ## Papers in progress
-- beckner-cube (P117-Q1, VERIFIED full answer for all p ∈ (1,2)): paper written (12 pp.); paper audits 1, 2 running (bc-1bbbf66a…, bc-c9553ec6…);
-  blind check of Cor 1.2(b)/Rem 5.3, Cor 1.4, Prop 6.2 running (bc-c3345a89…).
+- beckner-cube: paper FINAL (14:46 PT).
 - gradient-curve-tail (P037-Q2): Theorem 1′ P(ℓ_z > R) ≤ C R⁴ e^{−4R}, Lemma I, E ℓ_0 = π/4 VERIFIED (11:25 PT); paper written (12 pp.);
   paper audits 1, 2 running (bc-97bb028e…, bc-1fcf428e…).
 

@@ -52,8 +52,8 @@ d(K) = inf_{b∈S_+} max_{v∈K} Σ_j b_j|v_j|,  L(K) = sup_{a∈S_+} inf{λ > 0
 **X a Banach space** (and w.l.o.g. {ψ_j} orthonormal). For merely normed X the conjecture is trivially false
 (X = span{ψ_j} with the L² norm satisfies (D_c) for all c < 1 and is not large; constructor_A.md Prop. 4.1), so the
 "normed space" wording of the N141 restatement must be read as "Banach space".
-**Problem FD-Q3 (finite-dimensional form).** Is there φ: (0,1] → (0,∞) with L(K) ≤ φ(d(K)) for every m and every symmetric
-convex body K ⊂ B_2^m?
+**Problem FD-Q3 (finite-dimensional form).** Is there φ: (0,1] → (0,∞) with L(K) ≤ φ(d(K)) for every m and every compact
+symmetric convex set K ⊂ B_2^m (possibly lower-dimensional) with d(K) > 0?
 **Problem Q4 (N142).** X Banach, {ψ_j} orthonormal, I infinite. Does "finitely C-large for some C" imply "large"?
 
 Ambiguities resolved: "positive b_j / a_j" vs "nonnegative" changes nothing (perturbation); Bessel vs orthonormal changes
@@ -80,22 +80,29 @@ nothing at the level of coefficient bodies (realization lemma, ledger C2); "‖f
 ## 4. Case split / sub-questions
 
 Q3. (a) FD-Q3 is the core: a negative answer to FD-Q3 gives a counterexample to Q3 by gluing (ℓ²-sum of blocks), with X
-Banach and {ψ_j} orthonormal (ledger C3b). A positive answer to FD-Q3 gives Q3 for every X for which Q4 holds, e.g. all
-X with L²-closed ball (ledger C3a). (b) Classes where FD-Q3 holds: unconditional K (L = 1/d), ellipsoids (Hilbert X,
+Banach and {ψ_j} orthonormal (ledger C3a). A positive answer to FD-Q3 gives Q3 for every X for which Q4 holds, e.g. all
+X with L²-closed ball (ledger C3b). Exactly: Q3 ⟺ FD-Q3 ∧ Q4 (ledger C7); a Q4 counterexample is a Q3 counterexample. (b) Classes where FD-Q3 holds: unconditional K (L = 1/d), ellipsoids (Hilbert X,
 Nazarov p = 2: L ≤ d^{−2}), images of L^p balls (L ≤ 5 d^{−2}). A counterexample must be far from all of these.
 (c) Mechanism needed: (D_c) ⟺ every a ∈ S_+ is dominated (times c) by a *convex combination* Σλ_i|v^{(i)}| of absolute
 values of vectors of K; largeness needs domination by a single |v|. Counterexample = sign-incoherent K.
 Q4. (a) L²-closed balls: yes. (b) lattices (unconditional norms): yes. (c) ℓ²-sums of finite-dimensional blocks: yes.
-(d) General: open; a counterexample needs "infinite coupling" of coordinates (non-lattice, ball not L²-closed, not an
-ℓ²-sum of finite pieces); natural test spaces: disc algebra, U(𝕋), subspaces C_Λ of C(𝕋).
+(d) Uniformly large interval sections of the closed coefficient body (one enumeration), e.g. uniformly bounded coordinate
+projections on it: yes (ledger C8). (e) General: open; a counterexample needs "infinite coupling" of coordinates
+(non-lattice, ball not L²-closed, not an ℓ²-sum of finite pieces, interval sections of the closure not uniformly large in
+any enumeration); natural test spaces: disc algebra, U(𝕋), subspaces C_Λ of C(𝕋).
 
 ## 5. Forbidden / false routes
 
 - Looking for Q3 counterexamples among lattices/unconditional bodies, Hilbert spaces (ellipsoids), L^p- or C(T)-type spaces
   with respect to *any* Bessel system: the conjecture holds there (Nazarov + ledger C4).
-- Q4 counterexamples among lattice norms, spaces with L²-closed balls, or ℓ²/c_0-sums of finite-dimensional blocks: impossible
-  (ledger C5). Sign freedom kills "summability" examples such as Y = cs ∩ ℓ² with norm ‖y‖_2 + sup_n|Σ_{k≤n}y_k|
-  (greedy signs make Σ ε_k a_k converge with bounded partial sums), which is large with C = 2.
+- Q4 counterexamples among lattice norms, spaces with L²-closed balls, ℓ²-sums of finite-dimensional blocks, or spaces
+  whose closed coefficient body has uniformly large interval sections: impossible (ledger C5, C8). Sign freedom kills
+  "summability" examples such as Y = cs ∩ ℓ² with norm ‖y‖_2 + sup_n|Σ_{k≤n}y_k| (greedy signs make Σ ε_k a_k converge
+  with partial sums bounded by max a_k), which is large with C = 2.
+- Q3 with merely normed X (trivially false, ledger C6) — not a real counterexample.
+- For FD-Q3: the single mixed strategy for b = a is not enough (target-adapted widths fail even for L^∞,
+  constructor_A §6.2); families whose (D)-witnesses allow disjointly supported decompositions are large up to √(log m)
+  whatever the signs (§6.3).
 - Do not treat numerics in small dimension as evidence of *unboundedness* of L(K) over m; they can only exhibit ratios.
 
 ## 6. Claims ledger (tags: [proved] with pointer / [conditional on X] / [numerical] / [failed] / [to prove])

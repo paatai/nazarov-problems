@@ -139,3 +139,5 @@ extended `compare_constants`.
   with b ≠ 0, so Theorem 1.3 is claimed new only as a general criterion; Remark 5.3 now an illustration with the [INV17] comparison). Confirmations
   requested from audit 1 (bc-1bbbf66a…) and audit 2 (bc-c9553ec6…).
 - 2026-12-06 14:44 PT: audit 1 re-review: **PASS** (all five items fixed; novelty wording 'new as a general criterion' accurate). Awaiting audit 2.
+- 2026-12-06 14:46 PT: audit 2 re-review: **PASS** (the [NR23] preview confirms its Lemma 1 is exactly the N = 1 case; scripts byte-identical).
+  **FINAL**: both paper audits PASS on the current version (13 pp.).

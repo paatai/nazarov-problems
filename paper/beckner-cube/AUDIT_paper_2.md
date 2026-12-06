@@ -195,3 +195,126 @@ I copied `code/` to `/tmp` and ran each script as `python3 -B name.py > name.txt
 - **Metadata** (fresh and committed): Author `Curated by Paata Ivanisvili` exactly; Creator and Producer empty; no custom metadata (`\pdfsuppressptexinfo=-1`); Title set.
 - **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, with no affiliation, address, e-mail or thanks. The running heads carry the same string.
 - **Writing rule.** I scanned `main.tex`, `STATUS.md`, `code/*.py`, `code/*.txt` and the PDF text for company and AI-lab names. The only occurrences of the two tool names are in the single acknowledgment line, and no other company names appear (the keyword "Bellman" was a false positive for the substring "llm"). When adding NR23 (R1), omit the publisher's name from the entry.
+
+## Re-review
+
+**Re-reviewed version.**
+- Files: `main.tex` (sha256 prefix `7b557bab46ef26f9`, 617 lines, commit `16b775c`) and `main.pdf` (sha256 prefix `bfb65a0d31781e66`, 13 pages), together with `REVISIONS.md`.
+- Method: I compared the revision with the audited version using `git diff 953be4d` (read-only).
+- Independence: I still did not read `AUDIT_paper_1.md` or any other audit. I read only the writer's `REVISIONS.md`.
+- Scratch work: `/tmp/bc_paper_audit2_9c48/rereview/`, pinned to two cores.
+
+### FINAL VERDICT (re-review): PASS
+
+Both of my required changes have been made, and the new wording is accurate. I found no new error in any changed passage. The build is clean, the metadata are correct, and all scripts reproduce their stored outputs byte for byte. The suggestions below are optional.
+
+### My required changes
+
+**R1 (Nayar–Rutkowski): done, and the wording is accurate.**
+- *Edits.* All of the requested edits are in place:
+  - the abstract now reads "a short proof, via the criterion, of the known case $p=3/2$";
+  - §1.1 adds "and a short direct proof by Nayar and Rutkowski [NR23]";
+  - §1.3 now says "another proof";
+  - the header of Corollary 1.4 is [IV20, INV17, NR23];
+  - the paragraph after Corollary 1.4 lists [NR23] and describes it correctly.
+- *Bibliography entry.* It agrees with the DOI registry (title, authors, Lecture Notes in Math. 2327, 2023, pp. 291–296) and with the editors printed on p. 291 ("R. Eldan et al. (eds.)"). The publisher's name is omitted.
+- *What [NR23] contains.* I downloaded the publisher's free two-page preview (pp. 291–292) myself; it is byte-identical to the writer's copy. It contains:
+  - "Lemma 1 (Main Inequality) For any real numbers $x, y, a, b$, we have $2M(x,y)\ge M(x+a,\sqrt{a^2+(y+b)^2})+M(x-a,\sqrt{a^2+(y-b)^2})$", with $M=\operatorname{Re}(x+iy)^{3/2}$;
+  - "The proof of (2) given in [2] relies on the following four point inequality", where [2] is [IV20];
+  - "Here we give a short and direct proof of Lemma 1";
+  - Lemma 2: (3) together with monotonicity in $t$ implies (2), that is, tensorization.
+
+  So [NR23, Lemma 1] is exactly the case $N=1$ of (1.11) for this $M$, with arbitrary $b$. The paper's description ("its case $N=1$, for all real $x,a,y,b$, is [NR23, Lemma 1], where it is proved directly for this particular function") is accurate.
+- *Judgement on "Theorem 1.3 is new as a general criterion for $b\ne0$".* The wording is accurate and suitably hedged:
+  - [NR23] is a six-page note about one function.
+  - Its readable pages and its three references (Beckner, [IV20], [INV18]) show no general criterion and no stochastic argument.
+  - The proof pages (292–296) are inaccessible to me as well, so "as far as we can tell" is the right hedge.
+- *Consistency with the rest of the paper.* The related passages now agree with this claim:
+  - §1.3, "the new point is the case $b\ne0$", is relative to Barthe–Maurey;
+  - §1.4, "this was the obstacle for $p\ne3/2$", and the [IV20] quotation concern the Brownian-motion route;
+  - Remark 2.1(b), "new ingredients", is relative to Davis and Barthe–Maurey.
+
+  Nothing in the paper now suggests that the two-point inequality with $b\ne0$ for $\operatorname{Re}(x+iy)^{3/2}$ was open.
+
+**R2 ([IV17, Lemma 7]): done, and the wording is accurate.**
+- The new sentence matches the published text of [IV17, Lemma 7]: positivity for $k\le0$, $n+1$ real zeros for $n<k\le n+1$, "Each zero is increasing function of $k$", and a proof that is [EM99, Theorem 3.1].
+- Its paraphrase of Lemma 3.2(c), "$H_{k-1}$, $H_{k-2}$ and, for $k>2$, $H_{k-3}$ have no zeros in $[R_k,\infty)$", is correct; (c) states positivity there.
+
+### Other changed passages: all correct
+
+1. **Comparison paragraph after Corollary 1.2 (new).**
+   - [INV17, Theorem 1.1] is restated correctly (for $1<p\le2$ and real $f$, with $s_q$ as defined there; checked in `data/pdf/P117.txt`).
+   - "Same form for $f\ge0$" and "$H_k'(R_k)^{p-1}>s_{p'}^p$, at least numerically" are both correct.
+   - The half-cube example is correct. For $p=3/2$, applying [INV17] to $2\mathbf 1_A-1$ gives $\mathbb E|\nabla\mathbf 1_A|^{3/2}\ge2^{-3/2}\cdot0.7731990662=0.27337$, while (1.9) applied to $\mathbf 1_A$ gives $\sqrt2(\frac12-2^{-3/2})=0.20711$.
+2. **Remark 5.3(a).**
+   - The identity $|\nabla(2\mathbf 1_A-1)|^2=w_A$ and the bound $s_{p'}^p(1-|1-2\mu|^p)2^n$ are correct.
+   - "Better at $\mu=\frac12$ for $p\in\{1.01,\dots,1.99\}$": my own evaluator gives a maximum of (Remark 5.3 bound)/([INV17] bound) of $0.99939<1$ over this grid, attained at the added point $p=1.999$.
+   - The values $0.7731990662$ and $0.5857864376$ at $p=3/2$ are correct.
+   - $\mu_*=0.2502624$ (the paper gives $\approx0.2503$, and §7 gives $0.25026$).
+   - "Exactly when $\mu<\mu_*$" is correct. Let $D$ be the Remark 5.3 bound minus the [INV17] bound. Then $D(0)=0$ and $D'(0)>0$. $D$ is concave on $(0,1/(2+s_3^3))=(0,0.38494)$ and convex after that, and $D(0.38494)=-0.1034<0$. Hence $D$ has exactly one zero in $(0,\frac12]$; a 20 000-point grid shows one sign change.
+   - The crossover points and slope ratios for all tabulated $p$ agree with Part 3 of `compare_constants.txt` to every printed digit.
+3. **Remark 5.3(b).**
+   - *Theorem statements.* I checked them in the arXiv versions:
+     - [BIM, Theorem 1.1] is stated for $\beta_0=\log_2(3/2)$ and all $A$, with $\mu^*$. It adds "in particular" the bound for $\mu\le\frac12$ and all $\beta\ge\log_2(3/2)$, with equality for subcubes.
+     - [DIR, Theorem 1.1] covers $\beta\ge0.50057$ and $|A|\le\frac12$, with equality for subcubes.
+     - [DIRX, Theorem 1.1] covers $\beta=\frac12$ and $|A|\le\frac12$, with equality for subcubes.
+     - The definition of $h_A$ agrees with the paper's.
+   - *Identity and consequence.* $\sum_xw_A^\beta=2^n(\mathbb E h_A^\beta+\mathbb E h_{A^c}^\beta)$ is correct. The consequence at $\mu=\frac12$ (that $\sum_xw_A^{p/2}\ge2^n$, with equality for half-cubes) is also correct, including the step $h_A^{p/2}\ge h_A^{1/2}$ for integer-valued $h_A$.
+   - *Bibliographic data.* All three entries are correct:
+     - [BIM27], Trans. Amer. Math. Soc. 380 (2027), no. 1, 533–552, is confirmed by zbMATH Open; the DOI registry lists only online publication on 2026-08-20.
+     - [DIR26], Adv. Math. 503 (2026), 111264, with its DOI, is confirmed by the DOI registry and the arXiv record.
+     - [DIRX26] is arXiv:2602.20462 (February 2026), with no journal reference.
+   - *"It is weaker than known results."* This is true, but it needs more than the remark quotes. I combined the quoted bounds with the published bounds for sets of measure $>\frac12$:
+     - [BIM, (1.9)];
+     - [DIR, §1.3, (1.5)] for $\beta\in[0.50057,1]$;
+     - [DIRX, (2.5)–(2.6)] at $\beta=\frac12$;
+     - Talagrand's bound.
+
+     Together they exceed the Remark 5.3 bound for every $\mu\in(0,\frac12]$, down to $10^{-4000}$, at all 19 tested values $p\in[1.0005,1.999]$. The minimum ratio is $1.001$ (at $p=1.999$, $\mu=\frac12$); at $p=1.0005$ it is $1.06$ (at $\mu\approx10^{-1091}$). Without these complement bounds the claim fails to follow: for $p$ near 1 and tiny $\mu$, the quoted bound for $A$ alone (plus Talagrand for $A^c$) is smaller than the Remark 5.3 bound. See S1.
+4. **Remark 2.1(a): (ii) is necessary already for $N=1$.** The argument is correct: $y\mapsto M(x,|y|)$ is continuous, even and midpoint concave, hence concave and nonincreasing on $[0,\infty)$. The pointer to [INV18, p. 8, footnote 1] is right, and the sentence in §1.3 is consistent with it.
+5. **Remark 6.4.** The added justification is correct. [IV17, Lemma 7] gives positivity on $\mathbb R$ for $k\le0$. [IV17, Lemma 8] gives Turán's inequality for $x\ge L_k$, with $L_k=-\infty$ for $k\le0$. Both match the published text.
+6. **Novelty paragraph.**
+   - "On the cube, $p=3/2$ was the only exponent …" is supported by the quotation.
+   - "In Corollary 1.2(b) the new point is the constant" is accurate.
+7. **Table 1 caption.**
+   - I recomputed the grid $1.01,\dots,1.99,1.995,1.999$ independently. The ratio is $>1$ and strictly decreasing, from $99.407$ to $1.00078$.
+   - "Both constants tend to 1" is correct, since $H_1'(R_1)=1$ and $s_2=1$.
+8. **Smaller edits.** All of these are correct:
+   - the rename $Y\to Q$ in Step 3, (2.3) and Remark 2.1(b), with no stray $Y$ left in §2;
+   - the ellipsis in the [IV20] quotation;
+   - `\texorpdfstring` in two section titles;
+   - the parenthetical in Remark 2.1(c);
+   - "[INV17, (10)–(12) and Theorem 2.3]" in §6;
+   - "guard digits" and the new item 9 in §7.
+
+### Build, code, writing rule
+
+- **Build.**
+  - Two `pdflatex` runs in a fresh directory both exit with status 0.
+  - The second-run log has no warnings, no undefined references, no overfull or underfull boxes, and no rerun request.
+  - The two `.aux` files differ only in the position of one `\citation{INV17}` line (no label data), and a third run reproduces the second `.aux` exactly.
+  - The document has 13 pages, and its text (`pdftotext`) is identical to the committed `main.pdf`.
+- **Metadata.** Author is exactly `Curated by Paata Ivanisvili`; Creator and Producer are empty; there are no XMP or PTEX keys.
+- **Writing rule.**
+  - The two tool names occur only in the acknowledgment line.
+  - The new entries name journals only, with no publisher.
+  - There is no affiliation or e-mail address.
+  - `REVISIONS.md` is also clean.
+- **Code.**
+  - Changed files: `bc_lib.py` (the guard digits of my O4) and `compare_constants.py` (Parts 2–3).
+  - Because `bc_lib.py` is used everywhere, I reran all nine scripts. All exit with status 0, print nothing to stderr, and produce output byte-identical to the committed `.txt` files.
+  - The statements in §7 still hold. For example, the eigenvalue ratio is at most $1.2\cdot10^{-18}<10^{-17}$, the $F_2$ check gives $1.6\cdot10^{-35}<10^{-34}$, and the cube excess is $-2.309\cdot10^{-20}$.
+
+### Optional suggestions (none required)
+
+- **S1. Remark 5.3, first paragraph.** "It is weaker than known results, in two ways" is true, but the remark shows it only at $\mu=\frac12$. For $\mu<\frac12$ the complement has measure $>\frac12$, which is outside the quoted Theorems 1.1. Possible wording:
+  - replace the phrase with "it is weaker than known results; we illustrate this in two ways";
+  - append to (b): "For $\mu<\frac12$ one also needs lower bounds for sets of measure larger than $\frac12$, such as \cite[Theorem~1.1, (1.9)]{BIM} and \cite[Section~1.3]{DIR}."
+- **S2. Novelty sentence.** It is accurate as written. Optionally write "new as a general criterion for $b\ne0$ stated in terms of $M$ itself". This avoids a reading that no sufficient condition for $b\ne0$ existed, since [INV17, Theorem 2.3] gives one via a dual function $U$, as §6 explains.
+- **S3. `REVISIONS.md` only (the paper is unaffected).** It calls the outputs of `check_hermite` and `check_conditions` "Unchanged". Relative to `953be4d`, both changed at noise level:
+  - the Kummer formula vs $e^{x^2/4}D_\nu$: $2.29\cdot10^{-41}\to0.0$;
+  - the $F_2$ check: $9.99\cdot10^{-35}\to1.57\cdot10^{-35}$;
+  - the Hessian column at $p=1.02$: $1.97\cdot10^{-12}\to7.09\cdot10^{-18}$.
+- **S4. Cosmetic.**
+  - In Part 3 of `compare_constants.txt`, the column headed "sign changes of ours-inv" holds the crossover points $\mu_*$, not a count.
+  - The `\clearpage` before §3 leaves about 13 blank lines at the bottom of p. 5.

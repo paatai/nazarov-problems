@@ -3726,7 +3726,7 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2); paper final'
   progress: full
   result: solved
   short_title: Improved Beckner inequalities on the Hamming cube for p ∈ (1,2)

@@ -211,4 +211,54 @@ spectrum in an interval — compare N139/N140.)
 
 ---------------------------------------------------------------------------------------------------------------------
 
-## §6. Remarks on routes for FD-Q3 (evidence, partial)
+## §6. Routes for FD-Q3: what works, what cannot work
+
+**6.1 Zonoid criterion (positive direction).** [proved, via Nazarov] Call Z ⊂ ℝ^m a *Bessel zonoid* if
+Z = {∫ g ψ dμ : |g| ≤ 1} for a probability space (Ω, μ) and ψ: Ω → ℝ^m with ∫⟨θ,ψ⟩² dμ ≤ |θ|² for all θ. If K ⊃ Z
+and ∫|ψ_j| dμ ≥ β for all j, then L(K) ≤ 5β^{−2} (Nazarov's L^∞ theorem applied to ψ_j = ⟨e_j,ψ⟩, whose
+coefficient body is Z). Unconditional bodies with d ≥ c contain the Rademacher zonoid c·{E[g(ε)ε]} (β = c);
+ellipsoids and L^p-images contain Bessel zonoids by construction.
+**Smallest missing lemma (ZS, zonoid selection):** d(K) ≥ c ⟹ K contains a Bessel zonoid with all widths
+∫|ψ_j|dμ ≥ β(c). (ZS) ⟹ FD-Q3 with φ(c) = 5β(c)^{−2}. A counterexample to FD-Q3 must be a body with (D_c) containing
+no Bessel zonoid of uniformly large widths.
+
+**6.2 Why (D) does not give (ZS) directly.** [proved] Lemma 4.2 gives, for a target a, a probability ν on K with
+∫|v_j|dν ≥ c a_j, and Z_ν = {∫ g(v) v dν(v) : |g| ≤ 1} ⊂ K is a Bessel zonoid (v ∈ B_2). But its widths satisfy
+Σ_j (∫|v_j|dν)² ≤ ∫|v|²dν ≤ 1, so they cannot be uniformly large, and the *target-adapted* condition
+"widths ≥ c a_j" is not sufficient even for L^∞: on [0,1] take ψ_0 = 1, ψ_j = (c/√(2n)) r_j (Rademacher, j = 1..n;
+Bessel since c ≤ 1) and a_0 = 1/√2, a_j = 1/√(2n). Then ‖ψ_j‖_1 = c a_j, but |∫ g ψ_j| ≥ a_j forces |∫ g r_j| ≥ 1/c
+for j = 1..n, hence ‖g‖_∞ ≥ ‖g‖_2 ≥ √n/c → ∞. So any proof of FD-Q3 must combine the measures for different b.
+
+**6.3 Disjoint supports defeat sign tricks.** [proved, trivial] If every a ∈ S_+ satisfies a ≤ Σ_i t_i|w^{(i)}| with
+w^{(i)} ∈ K pairwise disjointly supported and Σ t_i ≤ T, then L(K) ≤ T (v = Σ t_i w^{(i)} has |v| = Σ t_i|w^{(i)}|).
+E.g. if K ⊃ {s_A ∘ 1_A/√|A| : A ⊂ [m]} for *arbitrary* fixed sign patterns s_A, then splitting a into dyadic level sets
+(after replacing a_j by max(a_j, 1/m), cost ≤ √2) gives L(K) ≤ C√(log m), while this family alone only has
+d ≍ 1/√(log m) (harmonic b_j ∝ j^{−1/2}). So adversarial signs only help a counterexample if the (D)-witnesses of
+every decomposition of the hard target are forced to overlap; random sign patterns on exponentially many witnesses
+tend to produce large Euclidean-ball-like hulls (heuristic, not proved here).
+
+**6.4 Ratio L·d.** In the known classes L ≤ C d^{−2} (Prop 2.2). Nazarov's Remark 1 says ‖F‖_p ≤ 5β^{−2} is sharp in
+β = min_j‖ψ_j‖_q (example with T = {1,2}, not reconstructed here); since d ≤ β this gives L·d unbounded only if d ≍ β in
+that example — not checked (the two-function examples on T = {1,2} that I tried give L·d = O(1)). No family with
+L·d² → ∞ was found. [open]
+
+---------------------------------------------------------------------------------------------------------------------
+
+## §7. Summary for the coordinator
+
+Statements attacked: Q3 for Banach X (the normed reading is trivially false, Prop 4.1) and Q4 as in N142.
+
+[proved, unaudited] (1) Large ⟺ uniformly large (Lemma 1.1). (2) Coefficient-body reduction and realization (Lemma 1.4).
+(3) Q3 ⟺ FD-Q3 ∧ Q4 (Props 2.1, 4.3); every Q4 counterexample is a Q3 counterexample; an FD-Q3 counterexample family
+glues (ℓ²-sum) into a Banach Q3 counterexample with an orthonormal system. (4) FD-Q3 holds for unconditional bodies
+(L = 1/d), ellipsoids and L^p-images (Prop 2.2). (5) Q4 holds for lattices, L²-closed balls, ℓ²-sums of finite pieces
+(§3) and — new — whenever the interval sections of the closed coefficient body are uniformly large (Thm 5.1), in
+particular when coordinate projections are uniformly bounded on it (Cor 5.2).
+
+[failed] No counterexample to FD-Q3 or Q4 was found; no proof either.
+
+Smallest missing lemmas: for Q3 in the positive direction, (ZS) of §6.1 (implies FD-Q3); for a disproof, a family of
+bodies K_n ⊂ B_2^{m_n} with d(K_n) ≥ c, L(K_n) → ∞, which must contain no Bessel zonoid of uniformly large widths and
+must force overlapping supports (§6.3). For Q4, a counterexample must have non-uniformly-large interval sections of
+cl K in *every* enumeration (Thm 5.1); natural test case: X = disc algebra or U(𝕋) with a Bessel system for which H^∞
+(resp. the L^∞-type closure) is large.

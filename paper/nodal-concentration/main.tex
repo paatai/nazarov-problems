@@ -1,0 +1,266 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exponential concentration of the number of nodal domains of random spherical harmonics},
+  pdfauthor={Curated by Paata Ivanisvili},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{problem*}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\Hn}{\mathcal H_n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cFK}{c_{\mathrm{FK}}}
+\newcommand{\Esing}{E_{\mathrm{sing}}}
+\newcommand{\End}{E_{\mathrm{nd}}}
+\newcommand{\EA}{E_{\mathrm{A}}}
+\newcommand{\Esmall}{E_{\mathrm{small}}}
+\newcommand{\Ebig}{E_{\mathrm{big}}}
+\newcommand{\EML}{E_{\mathrm{ML}}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Ann}{\mathcal A}
+\newcommand{\Mstrip}{\mathcal M}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+
+\begin{document}
+
+\title[Concentration of the number of nodal domains]{Exponential concentration of the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 60G60; Secondary 60G15, 58J50, 33C55}
+\keywords{Random spherical harmonics, nodal domains, concentration of measure, Gaussian isoperimetry, local multiplicity of nodal lines}
+
+\begin{abstract}
+Nazarov and Sodin proved that the number $N(f_n)$ of nodal lines of the Gaussian random spherical harmonic $f_n$ of degree $n$ satisfies $\mathbb P\{|N(f_n)/n^2-a|>\varepsilon\}\le C(\varepsilon)e^{-c(\varepsilon)n}$. Their proof gives $c(\varepsilon)\gtrsim\varepsilon^{15}$, and they asked whether the power $15$ can be reduced. We show that for every $\gamma>0$ one can take $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$ for $0<\varepsilon<1$. More precisely, for every integer $m\ge3$ the probability that $N(f_n)/n^2$ deviates from its median by more than $\varepsilon$ is at most $C'_m\exp(-c_m\varepsilon^{3+6/m}n/\log^5(e/\varepsilon))$, where $C'_m$ does not depend on $\varepsilon$ or $n$. A shorter argument with absolute constants gives the rate $\varepsilon^9/\log^2(e/\varepsilon)$. As a consequence, $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$, which improves the bound $Cn^{7/2}$ of a companion paper. The proof keeps the scheme of Nazarov and Sodin: stability of $N$ under small perturbations outside a rare exceptional set, combined with Gaussian isoperimetry. It removes three separate losses. Stability is proved near each nodal line at scale $1/n$, rather than on disks of radius about $1/(\varepsilon n)$. The Hessian on near-critical cells is controlled by Gaussian concentration of a local $L^2$ amplitude. The number of nodal lines near a small set of cells is controlled by counting the zeros of the analytic continuation of $f_n$ along small circles, together with a small-ball estimate that survives small perturbations. We explain heuristically why the exponent $3$ is a natural limit of this one-sided scheme; the optimal exponent remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\Hn$ be the real vector space of spherical harmonics of degree $n\ge1$ on the unit sphere $\Sph\subset\R^3$; its dimension is $2n+1$. We give $\Hn$ the norm $\|\cdot\|$ of $L^2(\sigma)$, where $\sigma$ is the area measure normalized by $\sigma(\Sph)=1$. For $u\in\Hn$ let $Z(u)=\{x\in\Sph:u(x)=0\}$, and let $N(u)$ be the number of connected components of $Z(u)$ (the nodal lines of $u$). Following \cite{NS09}, the random spherical harmonic of degree $n$ is
+\[
+f=f_n=\sum_{k=1}^{2n+1}\xi_kY_k ,
+\]
+where $Y_1,\dots,Y_{2n+1}$ is an orthonormal basis of $\Hn$ and the $\xi_k$ are independent centred Gaussian variables with $\E\xi_k^2=1/(2n+1)$. The law of $f$ does not depend on the basis, $\E f(x)f(y)=P_n(\cos d(x,y))$, where $P_n$ is the Legendre polynomial and $d$ is the geodesic distance, and $\E f(x)^2=1$. Almost surely $Z(f)$ is a finite union of disjoint smooth closed curves and $f$ has $N(f)+1$ nodal domains (Lemma~\ref{lem:regular}).
+
+Nazarov and Sodin proved the following \cite[\S1, p.~2 of the arXiv version]{NS09}. (Claims and sections of \cite{NS09} are cited with the numbering of its arXiv version.)
+\begin{quote}
+\textbf{Theorem 1.1.} \emph{There exists a constant $a>0$ such that, for every $\varepsilon>0$, we have}
+\[
+\mathbb P\left\{\left|\frac{N(f)}{n^2}-a\right|>\varepsilon\right\}\le C(\varepsilon)e^{-c(\varepsilon)n}
+\]
+\emph{where $c(\varepsilon)$ and $C(\varepsilon)$ are some positive constants depending on $\varepsilon$ only.}
+
+\textbf{Remark 1.2} (Sharpness of Theorem 1.1). The exponential decay in $n$ in Theorem 1.1 cannot be improved: in Section 6 we show that, \emph{given a positive and arbitrarily small $\kappa$, $\mathbb P\{N(f)<\kappa n^2\}\ge e^{-C(\kappa)n}$.} On the other hand, our proof of Theorem 1.1 gives a very small value $c(\varepsilon)\gtrsim\varepsilon^{15}$ and it would be nice to reduce the power $15$ of $\varepsilon$ to something more reasonable.
+\end{quote}
+To avoid confusion with the numbering of this paper, we always write \cite[Theorem~1.1]{NS09} for this result. In their ICM 2010 survey, Nazarov and Sodin restate it as \cite[Theorem~5.7]{NS10} and continue \cite[\S5.4, p.~25 of the arXiv version]{NS10}:
+\begin{quote}
+On the other hand, our proof of Theorem 5.7 gives a very small value $c(\varepsilon)\simeq\varepsilon^{15}$ and it would be nice to reduce the power $15$ of $\varepsilon$ to something more reasonable. The question about the variance of $N(f_n)$ remains open.
+\end{quote}
+
+\begin{problem*}
+Prove \cite[Theorem~1.1]{NS09} with $c(\eps)\ge c_0\eps^p$ for $0<\eps<1$ and some $p<15$. Ideally, determine
+\[
+p_*=\inf\bigl\{p:\ \text{\cite[Theorem~1.1]{NS09} holds with } c(\eps)\ge c_0(p)\,\eps^p \text{ for } 0<\eps<1\bigr\}.
+\]
+\end{problem*}
+
+\subsection{Results}
+Let $a_n$ be a median of $N(f_n)/n^2$, that is, $\Prob\{N(f_n)>a_nn^2\}\le\frac12$ and $\Prob\{N(f_n)<a_nn^2\}\le\frac12$.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge3$ there are constants $c_m>0$ and $C'_m<\infty$ such that for all $n\ge1$, all $\eps\in(0,1)$ and every median $a_n$,
+\begin{equation}\label{eq:main}
+\Prob\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le C'_m\exp\Bigl(-c_m\,\frac{\eps^{3+6/m}}{\log^5(e/\eps)}\,n\Bigr).
+\end{equation}
+Consequently, for every $\gamma>0$ there is $c_\gamma>0$ such that \cite[Theorem~1.1]{NS09} holds with $c(\eps)=c_\gamma\eps^{3+\gamma}$ for $0<\eps<1$. In particular, $p_*\le3$.
+\end{theorem}
+
+\begin{theorem}\label{thm:nine}
+There is an absolute constant $c_0>0$ such that for all $n\ge1$, all $\eps\in(0,1)$ and every median $a_n$,
+\begin{equation}\label{eq:nine}
+\Prob\Bigl\{\Bigl|\frac{N(f_n)}{n^2}-a_n\Bigr|>\eps\Bigr\}\le 16\exp\Bigl(-c_0\,\frac{\eps^{9}}{\log^2(e/\eps)}\,n\Bigr).
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:nine} uses only Sections~\ref{sec:prelim}--\ref{sec:stab}; it already lowers the power $15$ to any power larger than $9$. Theorem~\ref{thm:main} needs in addition the multiplicity bound of Section~\ref{sec:mult}.
+
+\begin{corollary}\label{cor:var}
+For every $\gamma>0$ there is $C_\gamma<\infty$ such that $\Var N(f_n)\le C_\gamma n^{10/3+\gamma}$ for all $n\ge1$.
+\end{corollary}
+
+Corollary~\ref{cor:var} improves the bound $\Var N(f_n)\le Cn^{7/2}$ of the companion paper \cite{Iva26}, which in turn improved the bound $n^{4-2/15}$ that follows from $c(\eps)\gtrsim\eps^{15}$ \cite{NS20}. A bound of the form \eqref{eq:main} with rate $\eps^{p}$ and a prefactor independent of $\eps$ gives $\Var N(f_n)\lesssim n^{4-2/p}$; this is why the prefactors matter, and why Theorem~\ref{thm:nine} ($p\approx9$) does not improve $n^{7/2}$ while Theorem~\ref{thm:main} does.
+
+\begin{remark}[Constants]\label{rem:constants}
+(a) The prefactors $16$ and $C'_m$ do not depend on $\eps$ or $n$. The constant $c_0$ in Theorem~\ref{thm:nine} is absolute; it could be made explicit in terms of the constants $C_0$, $C_1$, $\cFK$ of the facts quoted from \cite{NS09} in Section~\ref{sec:prelim}. The constants $c_m$ and $C'_m$ in Theorem~\ref{thm:main} are not effective, because they depend on a threshold $n_m$ coming from the Mehler--Heine asymptotics (Lemma~\ref{lem:smallball}).
+
+(b) The constant $c_m$ produced by the proof is at most an absolute constant times $C_m^{-2/m}$, where $C_m$ is the small-ball constant of Lemma~\ref{lem:smallball}, and $\log C_m\ge(\frac14-o(1))\,m^2\log m$ as $m\to\infty$ (Remark~\ref{rem:Cm}). Hence the constants $c_\gamma$ obtained from the proof decay faster than $e^{-C/\gamma}$ for every $C$ as $\gamma\to0$, and the proof does \emph{not} give a rate of the form $c(\eps)=\eps^{3+o(1)}$ as $\eps\to0$; we make no such claim.
+
+(c) Theorems~\ref{thm:main} and~\ref{thm:nine} concern the median $a_n$. Passing to the limit $a=\lim_n\E N(f_n)/n^2$ of \cite{NS09} costs only a factor $2$ in $\eps$ (Lemma~\ref{lem:median}).
+\end{remark}
+
+\subsection{Where the powers of \texorpdfstring{$\varepsilon$}{epsilon} go}\label{sec:powers}
+The proof in \cite{NS09} has two parts. (i) A one-sided stability statement: outside an exceptional set $E$ of probability at most $e^{-c\tau^2n}$, every perturbation $g\in\Hn$ with $\|g\|\le\rho$ satisfies $N(f+g)\ge N(f)-\eps n^2$. (ii) Gaussian isoperimetry \cite[Claim~2.11]{NS09}, which turns (i) into concentration around the median with $c(\eps)\simeq\min(\rho^2,\tau^2)$ \cite[\S4.1]{NS09}. In \cite[\S\S4.2--4.4]{NS09} powers of $\eps$ are lost in three places.
+\begin{itemize}
+\item[(a)] Stability is proved on disks of radius about $R/n$. The nodal lines of diameter larger than $R/n$, at most $\lesssim n^2/R$ of them, are discarded, so $R\simeq1/\eps$.
+\item[(b)] Each of the at most $\delta n^2$ unstable disks may meet $\simeq R^2$ nodal lines (by the Faber--Krahn property), so $\delta R^2\ll\eps$, that is, $\delta\simeq\eps^3$. In the same way the perturbation radius must satisfy $\rho^2\ll\eps\alpha^2R^{-2}\simeq\eps^3\alpha^2$, where $\alpha$ is the level below which a point counts as near-critical.
+\item[(c)] In the estimate of the exceptional set, the Hessian of $f$ on most unstable disks is bounded only by $\delta^{-1/2}n^2$. This forces $\alpha\ll\delta^2\simeq\eps^6$.
+\end{itemize}
+Hence $\rho^2\simeq\eps^3\alpha^2\simeq\eps^{15}$, and the exceptional set costs $\tau^2\simeq\eps^{15}$ as well. We remove the three losses as follows.
+\begin{itemize}
+\item[(a$'$)] Stability is local (Lemma~\ref{lem:local}): a nodal line survives a small perturbation unless it passes within distance $2/n$ of a ``bad'' cell of radius $1/n$. No large disks are used and no lines are discarded.
+\item[(b$'$)] For every regular $f$, at most $C\theta^{1/3}n^2$ nodal lines pass within $2/n$ of any $\theta n^2$ cells (Lemma~\ref{lem:count}). Outside an event of probability at most $3e^{-c_m\theta^{3+6/m}n}$ this improves to $C_m\theta\log(e/\theta)\,n^2$ (Proposition~\ref{prop:mult}). The improvement rests on a count of nodal lines near a point by the zeros of the analytic continuation of $f$ along small circles (Lemma~\ref{lem:localcount}), and on a small-ball estimate (Lemma~\ref{lem:smallball}) for an event that survives small perturbations, so that Gaussian isoperimetry applies to it.
+\item[(c$'$)] On all but a few near-critical cells the Hessian is at most $C\sqrt{\log(1/\delta)}\,n^2$, by Gaussian concentration of a local $L^2$ amplitude (Proposition~\ref{prop:exc}). Hence $\alpha\simeq\delta/\log(1/\delta)$.
+\end{itemize}
+Table~\ref{tab:powers} summarizes the bookkeeping.
+
+\begin{table}[ht]
+\caption{Orders of magnitude of the parameters (up to constant factors); $L=\log(e/\eps)$. In \cite{NS09} the second row counts unstable disks of radius $\simeq R/n$, in units of $n^2$.}\label{tab:powers}
+\begin{tabular}{lccc}
+\toprule
+ & \cite{NS09} & Theorem~\ref{thm:nine} & Theorem~\ref{thm:main}\\
+\midrule
+number of bad cells$/n^2$ ($\delta$ or $\theta$) & $\eps^3$ & $\eps^3$ & $\eps/L$\\
+near-critical level $\alpha$ & $\eps^6$ & $\eps^3/L$ & $\eps/L^2$\\
+perturbation radius $\rho^2$ & $\eps^{15}$ & $\eps^9/L^2$ & $\eps^3/L^5$\\
+exceptional set: exponent $\tau^2$ & $\eps^{15}$ & $\eps^9/L^2$ & $\eps^3/L^5$\\
+multiplicity event: exponent & --- & --- & $(\eps/L)^{3+6/m}$\\
+resulting $c(\eps)$ & $\eps^{15}$ & $\eps^9/L^2$ & $\eps^{3+6/m}/L^5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Related work and novelty}
+As far as we can tell, the power $15$ has not been improved before. Rozenshein \cite{Roz17} extended the method of \cite{NS09} to arithmetic random waves on the torus $\mathbb T^d$ and obtained $c(\eps)\gtrsim\eps^{(d+2)^2-1}$, which is $\eps^{15}$ for $d=2$. Priya \cite{LP26} proved concentration of the number of nodal components in balls of radius $R_n/n$ with $R_n\to\infty$ for random spherical harmonics and arithmetic random waves, and in growing balls for the planar random wave, with the power $16$ in the stated theorems; she notes that covering the sphere by such balls recovers \cite[Theorem~1.1]{NS09} with $\eps^{16}$ in place of $\eps^{15}$ \cite[\S1.4.2 of the arXiv version]{LP26}. For the variance, \cite[\S1]{NS20} records $n^{\sigma}\lesssim\Var N(f_n)\lesssim n^{4-\sigma}$ for some $\sigma>0$, where the upper bound with $\sigma=2/15$ follows from $c(\eps)\gtrsim\eps^{15}$. The companion paper \cite{Iva26} proves $\Var N(f_n)\le Cn^{7/2}$ by a different method, modelled on the bound of Beliaev, McAuley and Muirhead \cite{BMM25} for the random plane wave. The conjectured order of the variance is $n^2$ \cite{BS02}.
+
+As far as we can tell, Theorems~\ref{thm:main} and~\ref{thm:nine} and Corollary~\ref{cor:var} are new. Each ingredient is standard. Lemma~\ref{lem:local} is a localized form of \cite[Claim~4.2]{NS09}. Proposition~\ref{prop:exc} uses the Gaussian concentration inequality for Lipschitz functions \cite{TIS76}. Lemma~\ref{lem:localcount} counts zeros after complexification, by Jensen's formula and a two-constants estimate. Lemma~\ref{lem:smallball} is a Gaussian small-ball bound based on the positive definiteness of a Bessel kernel. What is new is the combination and the bookkeeping, in particular the use of a perturbation-stable small-ball event to control the local multiplicity of nodal lines (Proposition~\ref{prop:mult}).
+
+\subsection{Limitations}
+We do not determine $p_*$. Theorem~\ref{thm:main} gives $p_*\le3$, but we do not know whether the exponent $3$ itself is admissible. In Remark~\ref{rem:limit} we explain, heuristically, why $3$ is a natural barrier for the one-sided scheme of \cite{NS09} that we follow. Corollary~\ref{cor:var} remains far from the conjectured order $n^2$.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects notation and standard facts. Section~\ref{sec:local} proves the local stability lemma, Section~\ref{sec:count} counts nodal lines near a set of cells, and Section~\ref{sec:exc} estimates the exceptional set. Section~\ref{sec:stab} proves Theorem~\ref{thm:nine}. Section~\ref{sec:mult} proves the multiplicity bound, and Section~\ref{sec:proofs} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:var}. Section~\ref{sec:discussion} discusses the exponent $3$, and Section~\ref{sec:numerics} reports numerical evidence.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+Throughout, $n\ge1$. We write $d(x,y)$ for the geodesic distance on $\Sph$, $D(x,r)=\{y:d(x,y)<r\}$ and $\bar D(x,r)=\{y:d(x,y)\le r\}$. For $0\le r\le\pi$,
+\begin{equation}\label{eq:caparea}
+\sigma(D(x,r))=\sin^2(r/2),\qquad\text{hence}\qquad (r/\pi)^2\le\sigma(D(x,r))\le r^2/4,
+\end{equation}
+and the upper bound holds for all $r\ge0$. Gradients $\nabla u$ and covariant Hessians $\nabla\nabla u$ are taken on $\Sph$, and $|\nabla\nabla u(x)|$ is the operator norm. For $u\in\Hn$, $r>0$ and $x\in\Sph$ we define the local amplitude
+\[
+H^{(r)}_u(x)=\Bigl(n^2\int_{D(x,r/n)}u^2\,d\sigma\Bigr)^{1/2},\qquad H_u=H^{(1)}_u .
+\]
+For $u,v\in\Hn$ and $r,s>0$,
+\begin{gather}
+|H^{(r)}_u(x)-H^{(r)}_v(x)|\le H^{(r)}_{u-v}(x),\label{eq:Hmink}\\
+H^{(r)}_u(y)\le H^{(r+s)}_u(x)\quad\text{if } d(x,y)\le s/n,\label{eq:Hshift}\\
+\|H^{(r)}_u\|\le (r/2)\|u\| .\label{eq:Hnorm}
+\end{gather}
+Indeed, \eqref{eq:Hmink} is Minkowski's inequality in $L^2(D(x,r/n))$, \eqref{eq:Hshift} holds because $D(y,r/n)\subset D(x,(r+s)/n)$, and \eqref{eq:Hnorm} follows from Fubini's theorem and \eqref{eq:caparea}: $\|H^{(r)}_u\|^2=n^2\sigma(D(\cdot,r/n))\|u\|^2\le(r^2/4)\|u\|^2$.
+
+\emph{Cells.} We fix a maximal $(1/n)$-separated set $\{z_i\}_{i\in I}\subset\Sph$ and call $D_i=\bar D(z_i,1/n)$ the cells; by maximality they cover $\Sph$. The disks $D(z_i,1/(2n))$ are pairwise disjoint and, by \eqref{eq:caparea}, have measure at least $(2\pi n)^{-2}$. Hence
+\begin{equation}\label{eq:netsize}
+\# I\le4\pi^2n^2 ,
+\end{equation}
+and for every $x\in\Sph$ and $r\ge0$,
+\begin{equation}\label{eq:multiplicity}
+\#\{i: d(x,z_i)<r/n\}\le M(r):=\lfloor\pi^2(r+\tfrac12)^2\rfloor ,
+\end{equation}
+because the disks $D(z_i,1/(2n))$ with $d(x,z_i)<r/n$ lie in $D(x,(r+\frac12)/n)$. We shall use $M(1)=22$, $M_0:=M(2)=61$, $M_4:=M(4)=199$ and $M_1:=M(9)=890$. Integrating \eqref{eq:multiplicity} gives
+\begin{equation}\label{eq:sumH}
+\sum_{i\in I}H^{(r)}_u(z_i)^2\le M(r)\,n^2\|u\|^2 .
+\end{equation}
+If $x_1,\dots,x_k$ are pairwise at distance at least $2r/n$, the disks $D(x_j,r/n)$ are disjoint and
+\begin{equation}\label{eq:sumHdisjoint}
+\sum_{j=1}^kH^{(r)}_u(x_j)^2\le n^2\|u\|^2 .
+\end{equation}
+
+\subsection{Spherical harmonics}
+We use the following facts from \cite[\S2]{NS09}; $C_0,C_1\ge1$ and $\cFK\in(0,1]$ are absolute constants.
+\begin{itemize}
+\item[(MV)] For $u\in\Hn$ and $x\in\Sph$: $|u(x)|+n^{-1}|\nabla u(x)|+n^{-2}|\nabla\nabla u(x)|\le C_0H_u(x)$ \cite[Claim~2.2]{NS09}.
+\item[(Len)] For $u\in\Hn\setminus\{0\}$, the length of $Z(u)$ is at most $C_1n$ \cite[Claim~2.4]{NS09}.
+\item[(FK)] Every nodal domain of $u\in\Hn\setminus\{0\}$ has $\sigma$-measure at least $\cFK n^{-2}$ \cite[Claim~2.5]{NS09}. For $n=1$ the nodal domains are hemispheres, so $\cFK\le\frac12$.
+\item[(Hom)] Every $u\in\Hn$ is the restriction to $\Sph$ of a homogeneous harmonic polynomial of degree $n$ on $\R^3$, which we denote by the same letter.
+\item[(Cov)] $\E f(x)f(y)=P_n(\cos d(x,y))$ \cite[Claim~2.7]{NS09}. Equivalently, $\sum_kY_k(x)Y_k(y)=(2n+1)P_n(\cos d(x,y))$. In particular $\sum_kY_k^2\equiv2n+1$, and by the Cauchy--Schwarz inequality $\sup_{\Sph}|u|\le(2n+1)^{1/2}\|u\|$ for $u\in\Hn$.
+\item[(Ind)] For each $x$, $f(x)$ and $\nabla f(x)$ are independent, and $\nabla f(x)$ is a centred Gaussian vector in $T_x\Sph$ with rotation-invariant distribution \cite[Claim~2.12]{NS09}. Moreover $\E|\nabla f(x)|^2=n(n+1)$, since applying $\frac12\Delta$ to $\sum_kY_k^2\equiv2n+1$ gives $\sum_k|\nabla Y_k|^2=n(n+1)(2n+1)$. Consequently, for $A,B>0$,
+\begin{equation}\label{eq:smallvalues}
+\Prob\{|f(x)|\le A\}\le A,\qquad \Prob\{|\nabla f(x)|\le Bn\}=1-e^{-B^2n/(n+1)}\le B^2 .
+\end{equation}
+\item[(MH)] $P_n(\cos(t/n))\to J_0(t)$ as $n\to\infty$, uniformly for $t$ in compact subsets of $[0,\infty)$ (the Mehler--Heine formula \cite[Theorem~8.1.1]{Sz75}; it also follows from Hilb's asymptotics \cite[Claim~2.9]{NS09}).
+\end{itemize}
+
+\subsection{Gaussian tools}
+The map $\Lambda:\R^{2n+1}\to\Hn$, $\Lambda\zeta=(2n+1)^{-1/2}\sum_k\zeta_kY_k$, satisfies $\|\Lambda\zeta\|=(2n+1)^{-1/2}|\zeta|$, and $f=\Lambda\zeta$ with $\zeta$ a standard Gaussian vector. For $F\subset\Hn$ and $\rho>0$ let $F_{+\rho}=\{v\in\Hn:\dist(v,F)\le\rho\}$.
+\begin{itemize}
+\item[(Iso)] \emph{If $F\subset\Hn$ is a Borel set, $\rho>0$ and $\Prob\{f\in F_{+\rho}\}<\frac34$, then $\Prob\{f\in F\}\le2e^{-c_L\rho^2n}$ with $c_L=\frac12$.}
+\end{itemize}
+This is \cite[Claim~2.11]{NS09} with an explicit constant. For completeness: the set $A=\Hn\setminus F_{+\rho}$ is open and $\Prob\{f\in A\}>\frac14$. If $v\in F$ and $w\in A$, then $\|v-w\|\ge\dist(w,F)>\rho$, so $F$ does not meet the open $\rho$-neighbourhood of $A$. Under $\Lambda^{-1}$ this neighbourhood becomes the open $\rho\sqrt{2n+1}$-neighbourhood of $\Lambda^{-1}(A)$, whose Gaussian measure is at least $\Phi(\Phi^{-1}(\frac14)+\rho\sqrt{2n+1})$ by the Gaussian isoperimetric inequality \cite{ST74,Bor75}; here $\Phi$ is the standard normal distribution function. Hence $\Prob\{f\in F\}\le1-\Phi(\rho\sqrt{2n+1}-q_0)$ with $q_0=\Phi^{-1}(\frac34)<0.675$. Finally, $1-\Phi(t-q_0)\le2e^{-t^2/4}$ for all $t\ge0$. (For $t\ge2.31$ use $1-\Phi(s)\le\frac12e^{-s^2/2}$ and $t-q_0\ge t/\sqrt2$. For $t\le1.98$ the right side is at least $\frac34$. For $1.98\le t\le2.31$ the left side is at most $1-\Phi(1.3)<0.1$ and the right side exceeds $0.5$.) With $t=\rho\sqrt{2n+1}$ we get $\Prob\{f\in F\}\le2e^{-\rho^2(2n+1)/4}\le2e^{-\rho^2n/2}$.
+
+We shall use (Iso) in the following form. \emph{If $v\in F_{+\tau}$ with $\tau>0$, then there is $u\in F$ with $\|v-u\|\le2\tau$.}
+
+\begin{itemize}
+\item[(GC)] \emph{If $\Psi:\Hn\to\R$ is $L$-Lipschitz, then $\Prob\{\Psi(f)\ge\E\Psi(f)+t\}\le\exp(-(2n+1)t^2/(2L^2))$ for $t\ge0$.}
+\end{itemize}
+This is the Gaussian concentration inequality \cite{TIS76} applied to $\Psi\circ\Lambda$, which is $L(2n+1)^{-1/2}$-Lipschitz on $\R^{2n+1}$.
+
+\subsection{Regular harmonics}
+Let
+\[
+\Esing=\{u\in\Hn:\ u(x)=0\text{ and }\nabla u(x)=0\text{ for some }x\in\Sph\}.
+\]
+
+\begin{lemma}\label{lem:regular}
+\textup{(a)} $\Esing$ is closed and $\Prob\{f\in\Esing\}=0$.
+\textup{(b)} If $u\in\Hn\setminus\Esing$, then $Z(u)$ is the union of $N(u)$ pairwise disjoint smooth Jordan curves, $\Sph\setminus Z(u)$ has exactly $N(u)+1$ connected components (the nodal domains of $u$), and $N(u)+1\le n^2/\cFK$.
+\end{lemma}
+
+\begin{proof}
+(a) Closedness follows from the compactness of $\Sph$ and the continuity of $(u,x)\mapsto(u(x),\nabla u(x))$. For each $x$ the linear map $u\mapsto(u(x),\nabla u(x))\in\R\times T_x\Sph$ is onto, because by (Ind) the Gaussian vector $(f(x),\nabla f(x))$ has a nondegenerate covariance. Hence, in local coordinates on $\Sph$, the map $(u,x)\mapsto(u(x),\partial_1u(x),\partial_2u(x))$ is a submersion of the $(2n+3)$-dimensional manifold $\Hn\times\Sph$ onto $\R^3$, and its zero set $\Sigma$ is a smooth manifold of dimension $2n$. The set $\Esing$ is the image of $\Sigma$ under the smooth projection to $\Hn\cong\R^{2n+1}$, so it has Lebesgue measure zero, and $\Prob\{f\in\Esing\}=0$ because the law of $f$ has a density.
+
+(b) Since $0$ is a regular value of $u$, the set $Z(u)$ is a compact smooth $1$-manifold, that is, a finite disjoint union of smooth Jordan curves. By the Jordan curve theorem and induction on the number of curves, the complement of $k$ disjoint Jordan curves in $\Sph$ has $k+1$ components. By (FK), $(N(u)+1)\cFK n^{-2}\le\sigma(\Sph)=1$.
+\end{proof}
+
+\section{Local stability}\label{sec:local}
+
+\begin{lemma}\label{lem:local}
+Let $F,G\in C^\infty(\Sph)$ with $F\notin\Esing$ (that is, $F$ and $\nabla F$ have no common zero), let $\mu,\nu>0$, and let $\Gamma$ be a component of $Z(F)$. Let $W\supset\Gamma$ be an open set such that
+\begin{itemize}
+\item[(a)] at every $x\in W$, $|F(x)|>\mu$ or $|\nabla F(x)|>\nu$;
+\item[(b)] $\sup_W|G|<\mu$.
+\end{itemize}
+Then $Z(F+G)$ has a component contained in the component $A_\Gamma$ of $\{|F|<\mu\}$ that contains $\Gamma$. Moreover, every component of $Z(F+G)$ that meets $A_\Gamma$ is contained in $A_\Gamma$. Consequently, if $\Gamma_1,\dots,\Gamma_k$ are distinct components of $Z(F)$ that admit such sets $W_1,\dots,W_k$, then $Z(F+G)$ has at least $k$ components.
+\end{lemma}
+
+\begin{proof}
+Let $V=\{x\in W:|F(x)|<\mu\}$. By (a), $\nabla F\ne0$ on $V$. Let $\phi_t$ be the local flow of the vector field $X=\nabla F/|\nabla F|^2$ on $V$; along it $\frac{d}{dt}F(\phi_t(x))=1$. Since $\Gamma$ is compact and $\nabla F\ne0$ on $\Gamma$, there is a tubular neighbourhood of $\Gamma$ in $V$ on which $F$ changes sign across $\Gamma$. Fix $p\in\Gamma$ and follow the trajectory $t\mapsto\phi_t(p)$ for $t>0$. As long as it stays in $V$ we have $F(\phi_t(p))=t$. It cannot leave $V$ through $\partial W$ while $t<\mu$: if $x_k=\phi_{t_k}(p)\to x\in\partial W$ with $t_k\uparrow t^*<\mu$, then $|F(x)|=t^*<\mu$, and the trajectory has finite length because $|X|=1/|\nabla F|$ is bounded on the compact set $\{y\in\bar W:\mu'\le|\nabla F(y)|\}$ \ldots\ To avoid this boundary issue we argue directly with the closure. The set $A_\Gamma$ is a connected open set, $F=\pm\mu$ on $\partial A_\Gamma$. We claim that $A_\Gamma\subset W$. Indeed, the set $A_\Gamma\cap W$ is open and nonempty; if $x\in A_\Gamma\cap\partial W$, then $|F(x)|<\mu$, so by continuity points of $W$ near $x$ satisfy $|F|<\mu$, and (a) gives $|\nabla F|\ge\nu$ on $\bar W\cap\{|F|\le\mu\}$, hence along gradient curves\ldots
+\end{proof}
+
+\end{document}
