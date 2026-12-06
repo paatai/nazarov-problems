@@ -15,6 +15,17 @@ $\rho(r)=2r-1+2\sqrt{r^2-r}$ (so $T_m(2r-1)\le\rho(r)^m\le 2T_m(2r-1)$ and $\rho
   ($\Lambda\to0$): $4\cdot2^{-1/(n-1)}\le A_n(\kappa)\le A(\kappa)$, so $\lim_{\kappa\to0}A_\infty(\kappa)=4$ (answers S2).
 - **Theorem A′** [proved, §3]: for each fixed $r>1$, $\lim_{\kappa\to0}\limsup_{n}M_n(r;\kappa)^{1/(n-1)}=\rho(r)$
   (sharp Remez growth rate for every ratio, in the polynomial-like regime).
+- **Theorem B** [proved, §4]: the polynomial extremal is locally exact. For fixed $n$ and $x$ outside $J=[-1,1]$, the
+  best extrapolation constant satisfies $V(\lambda;x)\le T_{n-1}(|x|)-\gamma_n(|x|)\sigma^2+O(\sigma^3)$, with
+  $\gamma_n(x)=\frac{x(x^2-1)U_{n-2}(x)}{2n(n+1)}>0$ and $\sigma^2=\sum_k(\lambda_k-\bar\lambda)^2$; hence EC holds whenever
+  $\sigma(\lambda)|J|\le\varepsilon_0(n,r)$.
+- **TC4** [numerical, §5]: EC holds in all exact-extremal computations for $n\le6$; at fixed spread the best ratio
+  decreases as the spread grows.
+- **Gap** (§6): the regime $\Lambda|I|\ge\kappa(n-1)$. The precise missing statement is Lemma Z (§6.2). The proof of
+  Theorem A establishes Lemma Z only when $\Lambda|I|\le\kappa m$.
+- The proof of Theorem A uses only order $\le1$, Langer's strip count and the vertical-argument bound. So it applies
+  verbatim to the class $\mathcal Z_m(\Lambda)$ of §6.2, which includes exponential sums with polynomial coefficients
+  of total order $m+1$.
 
 ## 1. The case n = 2 (TC1) [proved]
 Let $p=c_1e^{i\lambda_1t}+c_2e^{i\lambda_2t}$, $\omega=\lambda_2-\lambda_1>0$ (if $c_1c_2=0$, $|p|$ is constant). Replacing $p$
@@ -127,9 +138,57 @@ $\frac{\log 4r}{r}$, is bounded). (ii) The theorem is useful only when $\Lambda|
 already beats Turán's $2e$ (take $\theta=0.02$: $4e^{0.128+0.03\cdot(2.3+0.637\log 13.5)}\approx 4e^{0.247}<5.13<2e$).
 
 ## 3. Theorem A′ (sharp growth rate for each fixed ratio) [proved]
-Fix $r>1$ and put $s=\frac12+\frac{r}{\rho(r)-1}\ (\ge1)$. Repeat §2.6 with $\mathcal N_1=\{d_j<s\ell\}$, $N_1\le n-1+\Lambda s\ell/\pi$.
-For $j\in\mathcal N_2$: $|y-z_j|\ge d_j-\ell/2\ge(s-\frac12)\ell$ and also $\ge d_j/2$, so the factor is
-$\le\min\{1+\frac{r}{s-1/2},\,1+\frac{2L}{d_j}\}=\min\{\rho(r),1+\frac{2L}{d_j}\}$. By (C) with $\rho(r)$ instead of $4r$:
+Fix $r>1$ and put $s=\max\{1,\frac12+\frac{r}{\rho(r)-1}\}$. Repeat §2.6 with $\mathcal N_1=\{d_j<s\ell\}$, $N_1\le n-1+\Lambda s\ell/\pi$.
+For $j\in\mathcal N_2$: $|y-z_j|\ge d_j-\ell/2\ge(s-\frac12)\ell$ and also $\ge d_j/2$ (as $d_j\ge s\ell\ge\ell$), so the factor is
+$\le\min\{1+\frac{r}{s-1/2},\,1+\frac{2L}{d_j}\}\le\min\{\rho(r),1+\frac{2L}{d_j}\}$. By (C) with $\rho(r)$ instead of $4r$:
 $\log\frac{\sup_I|Q|}{\sup_J|Q|}\le(n-1)\log\rho(r)+\frac{\Lambda s\ell}{\pi}\log\rho(r)+\frac{2\Lambda L}{\pi}(1+\log(1+\frac1{4\theta}))$.
 With (2.3), (2.4): $\log M_n(r;\kappa)\le(n-1)[\log\rho(r)+6.4\theta+\kappa c(r,\theta)]$, $c(r,\theta)$ finite. Take
 $\theta=\sqrt\kappa$, $\kappa\to0$; together with $M_n(r;\kappa)\ge T_{n-1}(2r-1)\ge\frac12\rho(r)^{n-1}$ this gives Theorem A′. $\square$
+
+## 4. Theorem B (local exactness of the polynomial extremal) [proved]
+Normalise $J=[-1,1]$. For $\lambda\in\mathbb R^n$ put $\bar\lambda=\frac1n\sum\lambda_k$, $\sigma^2(\lambda)=\sum_k(\lambda_k-\bar\lambda)^2$ and
+$V(\lambda;x)=\sup\{|p(x)|:\ p\in E_\lambda,\ \sup_J|p|\le1\}$, $E_\lambda=\mathrm{span}\{e^{i\lambda_kt}\}$. Let
+$y_j=-\cos\frac{j\pi}{n-1}$ ($j=0,\dots,n-1$) be the extremal points of $T_{n-1}$ on $J$, $\ell_j$ the Lagrange basis
+polynomials of these nodes, $\omega(x)=\prod_j(x-y_j)=2^{2-n}(x^2-1)U_{n-2}(x)$.
+
+**Theorem B.** Fix $n\ge2$. (a) For every $x>1$, as $\sigma(\lambda)\to0$ (distinct $\lambda$),
+$$V(\lambda;x)\le T_{n-1}(x)-\gamma_n(x)\,\sigma^2(\lambda)+O(\sigma^3(\lambda)),\qquad\gamma_n(x)=\frac{x(x^2-1)U_{n-2}(x)}{2n(n+1)}>0,$$
+uniformly for $x$ in compact subsets of $(1,\infty)$. (b) Consequently, for every $r>1$ there is $\epsilon_0(n,r)>0$ such that
+the exact conjecture holds near the polynomial limit: $\sup_I|p|\le T_{n-1}(2r-1)\sup_J|p|$ for all $p\in\mathcal E_n$ and
+$J\subset I$, $|I|=r|J|$, with $\sigma(\lambda)|J|\le\epsilon_0$; for $0<\sigma$ the inequality at the far end of $I$ is strict.
+To second order the deficit depends on the frequencies only through $\sigma^2$.
+
+*Proof.* (1) Basis and weights. Let $\phi_i^\lambda(t)=e^{it\cdot}[\lambda_1,\dots,\lambda_i]$ (divided differences, $i=1..n$),
+entire in $(\lambda,t)$; for distinct $\lambda$ they span $E_\lambda$ (triangular relation with the $e^{i\lambda_kt}$), and
+$\phi^0_i(t)=(it)^{i-1}/(i-1)!$. The matrix $G(\lambda)=[\phi^\lambda_i(y_j)]$ is invertible at $\lambda=0$ (scaled Vandermonde,
+distinct $y_j$), hence for $|\lambda|\le\epsilon_1$, and the weights $w(\lambda;x)=G(\lambda)^{-1}\phi^\lambda(x)$ (column vectors)
+satisfy $\sum_jw_j(\lambda;x)f(y_j)=f(x)$ for all $f\in E_\lambda$; they are continuous in $(\lambda,x)$, $w(0;x)=(\ell_j(x))_j$. Thus
+$$V(\lambda;x)\le\textstyle\sum_j|w_j(\lambda;x)|.\qquad(4.1)$$
+Since $E_{\lambda+c\mathbf1}=e^{ict}E_\lambda$, uniqueness gives $w_j(\lambda+c\mathbf1;x)=e^{ic(x-y_j)}w_j(\lambda;x)$, so $\sum_j|w_j|$ is
+translation invariant and we may assume $\bar\lambda=0$, $\sigma=|\lambda|$.
+(2) Second-order model of $E_\lambda$. $E_\lambda=\ker L_\lambda$, $L_\lambda=\prod_k(D-i\lambda_k)=D^n+\frac{\sigma^2}2D^{n-2}+\sum_{k\ge3}a_kD^{n-k}$
+($a_1=-i\sum\lambda_k=0$, $a_2=-e_2(\lambda)=\sigma^2/2$, $|a_k|\le C|\lambda|^k$). For $P=\sum_{k<n}p_kt^k$ put
+$R_P=-\frac{p_{n-2}}{n(n-1)}t^n-\frac{p_{n-1}}{n(n+1)}t^{n+1}$, so $D^nR_P=-D^{n-2}P$ and $L_\lambda(P+\frac{\sigma^2}2R_P)=O(|\lambda|^3)$
+uniformly on $[-X,X]$. Let $f_P\in\ker L_\lambda$ have the same Cauchy data at $0$ as $P+\frac{\sigma^2}2R_P$; Grönwall for the
+first-order system gives $f_P=P+\frac{\sigma^2}2R_P+O(|\lambda|^3)$ on $[-X,X]$.
+(3) Expansion of the weights. Write $w_j=\ell_j(x)+\delta'_j$, $\delta'=o(1)$. Inserting $f_P$ in the reproducing identity and
+using $\sum_j\ell_j(x)P(y_j)=P(x)$: $\sum_j\delta'_jP(y_j)=\frac{\sigma^2}2\bigl(R_P(x)-L[R_P](x)\bigr)-\frac{\sigma^2}2\sum_j\delta'_jR_P(y_j)+O(|\lambda|^3)$,
+$L[\cdot]$ = interpolation at the $y_j$. Taking $P=\ell_k$ first gives $\delta'=O(|\lambda|^2)$, then
+$\delta'_k=\frac{\sigma^2}2\delta_k(x)+O(|\lambda|^3)$ with real $\delta_k(x)$ defined by $\sum_j\delta_j(x)P(y_j)=R_P(x)-L[R_P](x)$ ($P\in\mathcal P_{n-1}$).
+(4) Signs. For $x>1$: $\mathrm{sgn}\,\ell_j(x)=(-1)^{n-1-j}=T_{n-1}(y_j)$ and $\sum_j|\ell_j(x)|=\sum_jT_{n-1}(y_j)\ell_j(x)=T_{n-1}(x)$. For $x$ in a
+compact $K\subset(1,\infty)$, $\min_j|\ell_j(x)|>0$, so $|w_j|=|\ell_j(x)|+\mathrm{sgn}(\ell_j(x))\frac{\sigma^2}2\delta_j(x)+O(\sigma^3)$ and
+$$\textstyle\sum_j|w_j|=T_{n-1}(x)+\frac{\sigma^2}2\sum_jT_{n-1}(y_j)\delta_j(x)+O(\sigma^3)=T_{n-1}(x)+\frac{\sigma^2}2\bigl(R_T(x)-L[R_T](x)\bigr)+O(\sigma^3).$$
+For $T=T_{n-1}$: $p_{n-1}=2^{n-2}$, $p_{n-2}=0$, $R_T=-\frac{2^{n-2}}{n(n+1)}t^{n+1}$; and $t^{n+1}-L[t^{n+1}]=\omega(t)(t+c)$ with $c=\sum_jy_j=0$
+(compare $t^n$-coefficients), so $R_T(x)-L[R_T](x)=-\frac{2^{n-2}}{n(n+1)}x\,\omega(x)=-\frac{x(x^2-1)U_{n-2}(x)}{n(n+1)}$. With (4.1) this is (a).
+(b) Put $x_0=2r-1$ (far end of $I=[-1,x_0]$; the mirror case is symmetric under $t\mapsto-t$, which preserves $\sigma$). Choose
+$\eta>0$ with $T_{n-1}(1+\eta)<T_{n-1}(x_0)$. On $[1+\eta,x_0]$, (a) holds uniformly with $\gamma_n\ge\gamma_{\min}>0$, so
+$V(\lambda;x)\le T_{n-1}(x)\le T_{n-1}(x_0)$ for $\sigma\le\epsilon_2$. On $(1,1+\eta]$, uniform continuity of $\sum_j|w_j(\lambda;x)|$ on
+$\{|\lambda|\le\epsilon_1\}\times[1,1+\eta]$ gives $\sum_j|w_j|\le T_{n-1}(1+\eta)+\delta<T_{n-1}(x_0)$ for small $\sigma$. On $J$ the bound is
+trivial. Scaling $J$ to length $\ell$ replaces $\sigma$ by $\sigma\ell/2$. $\square$
+
+Checks. $n=2$: exact extremal $\sin(\omega x/2)/\sin(\omega/2)=x(1-\frac{\omega^2}{24}(x^2-1))+O(\omega^4)$; formula: $\sigma^2=\omega^2/2$,
+$\gamma_2=x(x^2-1)/12$, deficit $\omega^2x(x^2-1)/24$ — agrees. Numerically [numerical] (code_A/second_order.py,
+out_second_order.txt), $(T-V)/\varepsilon^2$ vs predicted $\gamma_n\sigma^2$: $n=3$, $x=3$: 3.616/3.626/3.634 (ε=.2/.1/.05) vs 3.6265;
+$n=4$, $x=3$: 3.987/3.994/4.018 vs 3.9875; $n=5$, $x=3$: 47.23/47.52/48.5 vs 47.21 (drift at small ε = grid/conditioning noise;
+the SOCP grid upper bounds bracket the prediction). So the fixed-node bound (4.1) is second-order sharp, as minimax
+perturbation theory predicts.

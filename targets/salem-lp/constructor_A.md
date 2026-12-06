@@ -5,7 +5,17 @@ Statement attacked: `NOTE.md` §2, question **Q** (and the variants Q⁻, Q_m).
 
 ## 0. Summary of results
 
-- **Theorem 1 [proved, audit pending] (negative answer to Q).** Let p ∈ (0,2) ∪ (2,∞). For every δ ∈ (0,2π), every η ∈ (0,1) and
+**Prior art (found after the proof was written, by a prior-art search):** Theorems 1–2 and Proposition 3 below are **known**.
+A. Bonami and Sz. Gy. Révész, "Integral concentration of idempotent trigonometric polynomials with gaps", arXiv:0707.3023 (2007),
+Amer. J. Math. 131(4) (2009) 1065–1108: Proposition 9 (proved via Proposition 16, Lemma 17 and Proposition 19) gives full
+p-concentration with arbitrarily large gaps for every p ≠ 2, by the *same* Riesz product Π_j f(x, R^j x) with the *same* factor
+f(x,y) = 1 + e(y) + e(x+2y) (their Prop. 19: marginal p-integral has a strict maximum at 1/2 for p < 2, at 0 for p > 2); their
+Remark 15 states that this rules out Ingham-type inequalities for p ≠ 2 and settles Zygmund's question (Trig. Series, Notes to Ch. V §9,
+p. 380). So W001-Q4 was answered negatively in 2007. §2–§4 below are an independent, self-contained re-proof (with the concavity
+argument of Lemma 3.2 in place of their derivative computation). Theorem 4 (§6) and Proposition 6 / Theorem 5 (§7) are not in that
+paper as far as constructor A can tell (novelty to be checked by the literature role).
+
+- **Theorem 1 [proved, audit pending; KNOWN — Bonami–Révész 2009, Prop. 9] (negative answer to Q).** Let p ∈ (0,2) ∪ (2,∞). For every δ ∈ (0,2π), every η ∈ (0,1) and
   every N_0 ≥ 1 there is an *analytic* trigonometric polynomial f (spec f ⊂ Z_{≥0}), whose spectrum is N_0-separated
   (|λ−λ'| > N_0 for λ ≠ λ'), and an arc J of length δ such that
 
@@ -16,9 +26,9 @@ Statement attacked: `NOTE.md` §2, question **Q** (and the variants Q⁻, Q_m).
   f_{r,N}(x) = Π_{i=1}^{r} (1 + e^{iN^i x} + e^{i(2N^i+1)x}),   J_δ = [π−δ/2, π+δ/2] (p < 2),   J_δ = [−δ/2, δ/2] (p > 2),
 
   with r = r(p,δ,η) large and then N = N(p,δ,η,N_0) large.
-- **Theorem 2 [proved, audit pending] (the lower-bound direction Q⁻ also fails).** For p ≠ 2, every δ, η, N_0 there is f as above
+- **Theorem 2 [proved, audit pending; immediate from the known Theorem 1] (the lower-bound direction Q⁻ also fails).** For p ≠ 2, every δ, η, N_0 there is f as above
   and an arc J' of length 2π − δ with ∫_{J'} |f|^p ≤ η ∫_T |f|^p. (J' is the closure of T ∖ J_δ.)
-- **Proposition 3 [proved, audit pending] (multi-scale reduction).** If P(x, y_1, …, y_r) is a trigonometric polynomial whose
+- **Proposition 3 [proved, audit pending; KNOWN — standard, cf. Bonami–Révész Lemma 17] (multi-scale reduction).** If P(x, y_1, …, y_r) is a trigonometric polynomial whose
   spectrum is a graph over the y-variables, then f_N(x) = P(x, Nx, N²x, …, N^r x) has (N/2)-separated spectrum for N large and
   ∫_J |f_N|^p → (2π)^{-r} ∫_J ∫_{T^r} |P(x,y)|^p dy dx for every arc J and every p > 0.
 - **Theorem 4 [proved, audit pending] (robustness).** The same holds with spec f = {jN + ξ_j : 0 ≤ j ≤ Y}, ξ_j ∈ {0,…,r}: a bounded
@@ -67,8 +77,8 @@ The first term has absolute value ≥ N^{i*}. The second has absolute value ≤ 
 
 *Proof.* (a) Characters. Let G(x,y) = e^{i(k_0 x + k·y)} with k = (k_0, k_1, …, k_r) ∈ Z^{1+r}. If k_1 = … = k_r = 0, both sides equal
 ∫_J e^{ik_0x} dx for every N. Otherwise the right side is 0 (since ∫_T e^{ik_iy_i}dy_i = 0 for some k_i ≠ 0), and the left side is
-∫_J e^{iK_N x} dx with K_N = k_0 + Σ_{i=1}^r k_i N^i. Let i* = max{i ≥ 1 : k_i ≠ 0} and κ = max_i |k_i|. For N ≥ 2,
-|K_N| ≥ N^{i*} − κ Σ_{i=1}^{i*−1} N^i − κ ≥ N^{i*}(1 − κ/(N−1)) − κ, which tends to +∞ as N → ∞ (i* ≥ 1). For an arc J = [a, a+ℓ],
+∫_J e^{iK_N x} dx with K_N = k_0 + Σ_{i=1}^r k_i N^i. Let i* = max{i ≥ 1 : k_i ≠ 0} and k̄ = max_{0≤i≤r} |k_i|. For N ≥ 2,
+|K_N| ≥ N^{i*} − k̄ Σ_{i=1}^{i*−1} N^i − k̄ ≥ N^{i*}(1 − k̄/(N−1)) − k̄, which tends to +∞ as N → ∞ (i* ≥ 1). For an arc J = [a, a+ℓ],
 |∫_a^{a+ℓ} e^{iKx} dx| ≤ 2/|K| for K ≠ 0. So the left side tends to 0.
 (b) By linearity the claim holds for every trigonometric polynomial on T^{1+r}.
 (c) General G ∈ C(T^{1+r}): given ε > 0, by Fejér's theorem on T^{1+r} (or Stone–Weierstrass) there is a trigonometric polynomial
@@ -118,14 +128,15 @@ is continuous. Evenness: A(w+π) = A(w), B(w+π) = −B(w), so h_p(−c) = (1/2�
 with cos w ≠ 0, c ↦ u_c(w) is affine and non-constant, so c ↦ u_c(w)^{p/2} is strictly concave on (−1,1). Take c_0 ≠ c_1 in (−1,1),
 t ∈ (0,1), c_t = (1−t)c_0 + t c_1. Then u_{c_t}(w)^{p/2} > (1−t)u_{c_0}(w)^{p/2} + t u_{c_1}(w)^{p/2} for all w with cos w ≠ 0 (all but
 two points of T), and integrating gives h_p(c_t) > (1−t)h_p(c_0) + t h_p(c_1). So h_p is strictly concave on (−1,1), hence (by
-continuity) concave on [−1,1]. Strictness up to the endpoints: if c_0 = −1 or c_1 = 1, apply the strict inequality on (−1,1) to
-nearby interior points and pass to the limit using concavity — concretely, for c ∈ (0,1): evenness and strict concavity on (−1,1) give
-h_p(c) < h_p(0); and concavity on [−1,1] gives h_p(1/2) ≥ (h_p(0) + h_p(1))/2, so h_p(1) ≤ 2h_p(1/2) − h_p(0) < h_p(0). Strict
-monotonicity on [0,1]: for 0 ≤ c < c' < 1 write c = s c' + (1−s)(−c') with s = (1 + c/c')/2 ∈ [1/2, 1); strict concavity and evenness
-give h_p(c) > s h_p(c') + (1−s) h_p(−c') = h_p(c'). For c' = 1 and 0 ≤ c < 1 pick c'' ∈ (c,1): h_p(c) > h_p(c'') ≥ h_p(1), the last
-step by concavity on [−1,1] (h_p(c'') ≥ ((1+c'')/2) h_p(1) + ((1−c'')/2) h_p(−1) = h_p(1)).
-(c) Same argument with t ↦ t^{p/2} strictly convex on (0,∞) for p > 2 (all inequalities reversed; for the endpoints use convexity
-on [−1,1], which follows from continuity).
+continuity) concave on [−1,1]. Strict concavity on the closed interval: if for some c_0 < c_1 in [−1,1] and t ∈ (0,1) we had
+h_p(c_t) = (1−t)h_p(c_0) + t h_p(c_1), then, with ℓ the chord through (c_0, h_p(c_0)), (c_1, h_p(c_1)), the concave function h_p − ℓ is
+≥ 0 on [c_0, c_1] and vanishes at c_0, c_t, c_1; for x ∈ (c_0, c_t) the point c_t is a proper convex combination of x and c_1, so
+0 = (h_p − ℓ)(c_t) ≥ (positive weight)·(h_p − ℓ)(x) ≥ 0 forces (h_p − ℓ)(x) = 0, and similarly on (c_t, c_1). Thus h_p would be affine on
+[c_0, c_1] ∩ (−1,1), a nondegenerate interval, contradicting strict concavity on (−1,1).
+Consequences: for c ∈ [−1,1] ∖ {0}, evenness gives h_p(0) = h_p((c + (−c))/2) > (h_p(c) + h_p(−c))/2 = h_p(c). For 0 ≤ c < c' ≤ 1 write
+c = s c' + (1−s)(−c') with s = (1 + c/c')/2 ∈ [1/2, 1); strict concavity and evenness give h_p(c) > s h_p(c') + (1−s) h_p(−c') = h_p(c').
+(c) Same argument with t ↦ t^{p/2} strictly convex on (0,∞) for p > 2 (all inequalities reversed): h_p is strictly convex on [−1,1],
+h_p(c) > h_p(0) for c ≠ 0, and h_p is strictly increasing on [0,1]; so on [−1,1] its maximum h_p(1) = h_p(−1) is attained only at ±1.
 (d) (1/2π)∫(1 + 4cos²w + 4c cos w) dw = 1 + 2 + 0 = 3. ∎
 
 **Corollary 3.3 [proved].** φ_g(x) = h_p(cos(x/2)) is a well-defined continuous positive function on T (h_p even). If 0 < p < 2, its
@@ -226,6 +237,11 @@ Step 5. Let ε' = sup_T|Φ − φ_g^r| ≤ 2ε + sup|φ_{Q_{B,τ}} − φ_{Q_B}|
 2πε' ≤ (η/8)∫_Tφ_g^r. Then ∫_{J'_δ}Φ ≤ (η/4 + η/8)∫_Tφ_g^r and ∫_TΦ ≥ (1 − η/8)∫_Tφ_g^r, so ∫_{J'_δ}Φ/∫_TΦ ≤ (3η/8)/(1 − η/8) < η/2.
 By Step 4 choose N ≥ N_0 + r + 1 with ∫_{J'_δ}|f_N|^p ≤ η∫_T|f_N|^p. Then all gaps are ≥ N − r > N_0. ∎
 
+*Numerical evidence [numerical]* (`code_A/check_near_ap.py` → `check_near_ap_out.txt`; r = 3, B = 5, τ = 0.01, 63 frequencies, 36
+filled rows): for N = 400 (gaps in [398, 402]) and N = 2000, the finite-N mass ratio on the arc of length 2 (resp. 1) centred at π
+agrees with the limit ∫_Jφ_{Q_{B,τ}}/∫_Tφ_{Q_{B,τ}} and with ∫_Jφ_g^3/∫_Tφ_g^3 to 3–4 digits, e.g. p = 1: 0.3737 / 0.3735 / 0.3733
+(uniform share 0.3183); p = 0.5: 0.3643 / 0.3642 / 0.3643.
+
 *Remark 6.1.* So even spectra {jN + ξ_j} with 0 ≤ ξ_j ≤ r (a bounded perturbation of NZ_{≥0}, "relatively dense", gaps in
 [N − r, N + r]) do not rescue Q. Any positive statement must use more arithmetic structure (e.g. Hadamard lacunarity, where Q holds).
 
@@ -307,8 +323,24 @@ better than the ρ' = 1 − κ/4 ≈ 0.9985 used in the proof); max of G on ‖t
 *Remarks 7.4.* (1) The exponent α_p is far from optimal (κ is tiny: for p = 1, κ ≈ 6·10^{-3}, α_1 ≈ 7·10^{-4}); the proof only
 shows polynomial decay. The deterministic product of Theorem 1 gives only δ_p(3^r) = O(r^{−1/2}), i.e. O((log m)^{−1/2}) (Gaussian
 concentration of φ_g^r at x_*); random lacunary-free frequencies L_s ∈ (L, 2L] remove the near-coincidences of maxima that a
-geometric choice L_s = q^s produces (a geometric choice suffers from secondary peaks near q-adic rationals, whose total mass is not
-small unless the number of factors per scale grows like log S).
+geometric choice L_s = q^s produces (heuristic, not proved: a geometric choice suffers from secondary peaks near q-adic rationals,
+whose total mass is not small unless the number of factors per scale grows like log S).
 (2) **Open (smallest concrete question left):** the true order of δ_p(m). Is δ_p(m) = m^{−(2−p)/2 + o(1)} (the Hölder bound), or is
 it ≥ m^{−β} for some β < (2−p)/2? Equivalently: how peaky (small ‖f‖_p/‖f‖_2) can an m-term polynomial with huge gaps be off an
 arc while staying flat on it?
+
+## 8. Status at the end of the first pass
+
+- **W001-Q4 as posed: answered NEGATIVELY, and the answer is already in the literature** (Bonami–Révész, arXiv:0707.3023, Amer. J. Math.
+  131 (2009), Prop. 9 + Remark 15; same construction as Theorem 1). The openness block should be changed from STILL OPEN to SOLVED.
+- Re-proved here, self-contained: Theorems 1–2, Proposition 3 [proved, audit pending; known].
+- Possibly new refinements [proved, audit pending; novelty unchecked]:
+  - Theorem 4: the negative answer persists for spectra {jN + ξ_j}, 0 ≤ ξ_j ≤ r (consecutive gaps in [N − r, N + r]).
+  - Proposition 6 + Theorem 5: for m-term polynomials with huge gaps, the shortest arc that can carry half of the L^p mass (p < 2)
+    has length between π(2/π)^p m^{−(2−p)/2} and C_p m^{−α_p}, α_p > 0.
+- Main remaining gap: the exponent in Q_m (Remark 7.4(2)). Since ∫_J|f|^p ≤ (π/2)^p|J|σ^p (σ² = Σ|c_k|², N → ∞) always, an improved
+  *lower* bound for δ_p(m) is equivalent to the missing lemma: **if an m-term f with gaps → ∞ puts half of its L^p mass on one arc, then
+  ‖f‖_p^p ≥ c m^{−β} σ^p for some β < (2−p)/2** (i.e. concentrating polynomials cannot be as peaky as Dirichlet kernels, which attain
+  m^{−(2−p)/2} up to logarithms but do not concentrate). For a better *upper* bound, the proof of Theorem 5 only needs a bivariate factor
+  with K terms and graph spectrum whose marginal profile has mean/max ≤ K^{−γ}; heuristically this gives α ≈ γ/2 (the three-term factor
+  has γ = log(1/0.94)/log 3 ≈ 0.06 in mean, but the proof uses the weaker ρ'). No such factor with γ bounded below is known to constructor A.

@@ -15,7 +15,6 @@ def A_exact(fm, z, s):
     k, c = fm.k, fm.c
     # U(P,s) = -c s^(k+1) H_{k+1}(P/s);  derivatives at P = z s
     UPP = -c * (k + 1) * k * s ** (k - 1) * H(k - 1, z)
-    UPs = -c * (k + 1) * k * (k - 1) * s ** (k - 2) * (-z * H(k - 2, z)) * 0  # placeholder, replaced below
     # U_s = c (k+1) k s^k H_{k-1}(P/s) ;  d/dP U_s = c (k+1) k (k-1) s^(k-1) H_{k-2}(z)
     UPs = c * (k + 1) * k * (k - 1) * s ** (k - 1) * H(k - 2, z)
     # U_ss = c (k+1) k s^(k-1) [H_{k-1} - (k-1)(k-2) H_{k-3}]
@@ -45,8 +44,8 @@ def gradnorm_cube(f, n):
 if __name__ == '__main__':
     for p in [1.1, 1.2, 1.3, 1.4, 1.45, 1.6, 1.8, 1.95]:
         fm = FastM(p)
-        worst_eig, worst_det, mono_ok = -np.inf, 0.0, True
-        zs = fm.R + np.concatenate([np.logspace(-6, 0, 40), np.linspace(1, 30, 60)])
+        worst_eig, worst_det, mono_ok = -np.inf, np.inf, True
+        zs = fm.R + np.concatenate([np.logspace(-6, 0, 40)[:-1], np.linspace(1, 30, 60)])
         for z in zs:
             A, detJ, UPP = A_exact(fm, z, 1.0)
             w = np.linalg.eigvalsh(A)

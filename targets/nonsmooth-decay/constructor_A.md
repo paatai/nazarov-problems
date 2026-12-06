@@ -354,6 +354,90 @@ $\varphi'=-2\langle(Ax)',x\rangle=2\|x\|^2-2\langle\mathcal G(x),x\rangle\ge2(1-
 $\varphi(t)\ge\varphi(s)e^{2(1-\gamma)(t-s)/\|B\|}$ for $t\ge s$; as $\varphi\le\|B\|\,\|x\|_{L^\infty}^2$ is bounded, $\varphi\equiv0$, so $\varphi'=0$
 and $\|x\|^2\le\varphi'/(2(1-\gamma))=0$ a.e. $\square$
 
+## 6. Positive side: $W^{1,p}_{loc}$ regularity for small Lipschitz constant
+
+**Theorem 7** [proved, modulo the classical vector-valued Calderón–Zygmund theorem quoted below]. For every $p\in(2,\infty)$ there is
+$\gamma_p\in(0,\frac14]$, depending only on $p$, with the following property. Let $A$ be any bounded self-adjoint operator on $\mathbb H$,
+$\mathcal G(0)=0$, $\mathrm{Lip}(\mathcal G)\le\gamma_p$, and let $x\in L^\infty((0,\infty);\mathbb H)$ be a weak $L^2_{loc}$ solution. Then
+$x'\in L^p((\delta,\infty);\mathbb H)$ for every $\delta>0$; in particular $x\in C^{0,1-1/p}([\delta,\infty);\mathbb H)$. One can take
+$\gamma_p=\min\{\frac14,\frac1{2C_p}\}$ with $C_p\ge1$ the constant of Lemma 6.1. (For $p\le2$ this holds with $\gamma=\frac14$ by NZ step 2.)
+
+Combined with Theorem 1 (where $\|x'(t)\|\asymp\sqrt{\log(1/|t-1|)}$ is unbounded but in every $L^p_{loc}$): for small Lipschitz constant
+the solutions are "almost Lipschitz" in the $L^p$ scale, and Lipschitz regularity (S3) fails exactly at the endpoint $p=\infty$.
+
+**Lemma 6.1** (uniform $L^p$ bound for the resolvent multiplier) [proved modulo the cited theorem]. For $1<p<\infty$ there is $C_p$
+depending only on $p$ such that for every bounded self-adjoint $A$ the operator $T_A:=\mathcal F^{-1}(i\omega A+I)^{-1}\mathcal F$, which
+satisfies $\|T_Au\|_{L^2(\mathbb R;\mathbb H)}\le\|u\|_{L^2}$, obeys $\|T_Au\|_{L^p(\mathbb R;\mathbb H)}\le C_p\|u\|_{L^p}$ for
+$u\in L^2\cap L^p(\mathbb R;\mathbb H)$.
+
+*Proof.* (We complexify $\mathbb H$ for the Fourier transform; $T_A$ maps real functions to real functions since
+$\overline{m(\omega)}=m(-\omega)$.) $L^2$: $\|(i\omega A+I)u\|^2=\|u\|^2+\omega^2\|Au\|^2$, and $i\omega A+I$ is normal, so
+$\|m(\omega)\|\le1$ for $m(\omega):=(i\omega A+I)^{-1}$; use Plancherel. Kernel: let $\Pi_0:=E(\{0\})$. Then $m(\omega)\Pi_0=\Pi_0$, so
+$T_A\Pi_0=\Pi_0$, bounded on every $L^p$ with norm $1$. On $\mathrm{Ran}(I-\Pi_0)$, $T_A$ is convolution with
+$$K(t):=k_\cdot(t)(A)(I-\Pi_0),\qquad k_\alpha(t):=|\alpha|^{-1}e^{-t/\alpha}\mathbf 1_{\{t/\alpha>0\}}\quad(\alpha\ne0),$$
+because $\widehat{k_\alpha}(\omega)=\int k_\alpha(t)e^{-i\omega t}dt=(1+i\omega\alpha)^{-1}$ for both signs of $\alpha$; for $u\in L^2(\mathbb R;\mathbb H)$
+with compact support, $T_Au(t)=\int K(t-s)u(s)\,ds$ for $t\notin\mathrm{supp}\,u$ (check on $u=\varphi(t)e$ by the spectral theorem,
+then extend by linearity and density; $K$ is norm-continuous on $\mathbb R\setminus\{0\}$). Size: $\|K(t)\|\le\sup_{\beta>0}\beta^{-1}e^{-|t|/\beta}=(e|t|)^{-1}$.
+Hörmander condition: if $|t|>2|s|$, then $t-s$ and $t$ have the same sign and $|r|\ge|t|/2$ between them, so for $\alpha$ of that
+sign $|k_\alpha(t-s)-k_\alpha(t)|\le|s|\,|\alpha|^{-2}e^{-|t|/(2|\alpha|)}\le16e^{-2}|s|t^{-2}$, and $k_\alpha(t-s)=k_\alpha(t)=0$ for the other
+sign. Hence $\|K(t-s)-K(t)\|\le16e^{-2}|s|t^{-2}$ and
+$$\int_{|t|>2|s|}\|K(t-s)-K(t)\|\,dt\le16e^{-2}\qquad(s\in\mathbb R),$$
+uniformly in $A$. The same holds for the adjoint kernel $K(-t)^*=K(-t)$ of $T_A^*$ (multiplier $m(\omega)^*=m(-\omega)$). By the
+vector-valued Calderón–Zygmund theorem of Benedek–Calderón–Panzone [A. Benedek, A. P. Calderón, R. Panzone, *Convolution operators on
+Banach space valued functions*, Proc. Nat. Acad. Sci. U.S.A. 48 (1962) 356–365; see also J. L. Rubio de Francia, F. J. Ruiz,
+J. L. Torrea, *Calderón–Zygmund theory for operator-valued kernels*, Adv. Math. 62 (1986) 7–48, and L. Grafakos, *Classical Fourier
+Analysis*, 3rd ed., §5.6] — an operator bounded on $L^2(\mathbb R;\mathbb H)$ whose kernel satisfies the Hörmander condition is
+bounded on $L^p$, $1<p\le2$, with norm $\le C(p)(\|T\|_{2\to2}+B)$, $B$ the Hörmander constant — $T_A$ and $T_A^*$ are bounded on $L^p$
+for $1<p\le2$ with constants depending only on $p$; duality gives $2\le p<\infty$. (Alternatively: Weis' operator-valued Mikhlin
+theorem [L. Weis, Math. Ann. 319 (2001) 735–758, Thm. 3.4], where in Hilbert space $R$-boundedness reduces to uniform boundedness, and
+$\|m(\omega)\|\le1$, $\|\omega m'(\omega)\|=\|i\omega A(i\omega A+I)^{-2}\|\le\frac12$.) $\square$
+
+*Proof of Theorem 7.* Let $\gamma:=\mathrm{Lip}(\mathcal G)\le\gamma_p\le\frac14$. By NZ steps 1–2 (which use only $\mathrm{Lip}(\mathcal G)\le\frac14$,
+$\mathcal G(0)=0$, see §N0 of NOTE.md), $x\in H^1_{loc}((0,\infty);\mathbb H)$ and $x'\in L^2((\delta/2,\infty);\mathbb H)$; we use the continuous
+representative of $x$.
+
+*Step 1 (the differentiated equation).* $\mathcal G\circ x$ is absolutely continuous on compact subintervals with
+$\|\mathcal G(x(t))-\mathcal G(x(s))\|\le\gamma\int_s^t\|x'\|$; since $\mathbb H$ has the Radon–Nikodým property, $w:=(\mathcal G\circ x)'$ exists a.e.,
+$w\in L^2_{loc}$, $\|w\|\le\gamma\|x'\|$ a.e., and $\mathcal G\circ x\in H^1_{loc}$. Hence $(Ax)'=-x+\mathcal G(x)\in H^1_{loc}$, and since
+$(Ax)'=Ax'$, $y:=x'$ satisfies $Ay\in H^1_{loc}$ and
+$$(Ay)'=-y+w,\qquad\|w\|\le\gamma\|y\|\quad\text{a.e.}$$
+
+*Step 2 (cut-off).* Let $\chi\in C^\infty(\mathbb R)$, $0\le\chi\le1$, $\chi=0$ on $(-\infty,\delta/2]$, $\chi=1$ on $[\delta,\infty)$. Put $v:=\chi y$
+(extended by $0$ to $\mathbb R$). Then $v\in L^2(\mathbb R;\mathbb H)$, $Av\in H^1(\mathbb R;\mathbb H)$ and
+$$(Av)'+v=\chi w+f,\qquad f:=\chi'Ay=\chi'\bigl(-x+\mathcal G(x)\bigr)\in L^2\cap L^\infty(\mathbb R;\mathbb H).$$
+Define $M(t)u:=\langle u,v(t)\rangle\,\chi(t)w(t)/\|v(t)\|^2$ if $v(t)\ne0$ and $M(t):=0$ otherwise. Then $M(t)v(t)=\chi(t)w(t)$ a.e. (if
+$v(t)=0$ then $\chi w(t)=0$), $\|M(t)\|\le\gamma$, $t\mapsto M(t)u$ is measurable, and $(\mathcal Mu)(t):=M(t)u(t)$ has norm $\le\gamma$ on
+every $L^q(\mathbb R;\mathbb H)$.
+
+*Step 3 (fixed point).* Taking Fourier transforms, $(i\omega A+I)\hat v=\widehat{\mathcal Mv+f}$, i.e. $v=T_A(\mathcal Mv+f)$. On
+$X:=L^2\cap L^p(\mathbb R;\mathbb H)$ with norm $\max\{\|\cdot\|_2,\|\cdot\|_p\}$, the affine map $\Phi(u):=T_A(\mathcal Mu+f)$ is well defined
+($f\in X$) and Lipschitz with constant $\le\gamma\max\{1,C_p\}\le\frac12$; let $\tilde v\in X$ be its fixed point. On $L^2$, $\Phi$ is a
+$\gamma$-contraction, and both $v$ and $\tilde v$ are fixed points in $L^2$; so $v=\tilde v\in L^p$. As $v=x'$ on $(\delta,\infty)$, the
+theorem follows; the Hölder bound is $\|x(t)-x(s)\|\le\|x'\|_{L^p}|t-s|^{1-1/p}$. $\square$
+
+**Remarks 6.2.** (i) The dependence $\gamma_p\sim1/p$ ($C_p\sim p$ as $p\to\infty$) is what the method gives; whether a *fixed* small $\gamma$
+gives $x'\in L^p_{loc}$ for *all* $p<\infty$ (as in all our examples) is open (§8). (ii) The same proof with $\mathcal G\in C^1$,
+$\sup\|D\mathcal G\|\le\gamma_p$ gives nothing more: $M(t)$ is then $D\mathcal G(x(t))$, still only bounded, and the obstruction (the
+multiplier is unbounded on $L^\infty$, NZ §5) is the same. Under NZ's hypothesis (1.2) one can differentiate again, which is how NZ
+obtain $C^\infty$.
+
+## 7. The backward-uniqueness spirals are $C^{1,1}$ but not $C^2$
+
+**Remark 8** [proved; the $C^{1,1}$ part is a sketch]. The finite-extinction solution of `paper/backward-uniqueness`, Theorem 1.1, is a
+bounded decaying solution (it vanishes for $t\ge t'$), is $C^1$ (loc. cit., lemma `lem:regularity`(b)), and is of class (S1) only: it is
+$C^{1,1}$ but not $C^2$. Notation of loc. cit.: $x(t)=\varepsilon e^{-\Theta}E(\Theta)$, $\Theta=\Theta(t)$, $\Theta'(t)=1/\langle AE,E\rangle$,
+$E=\cos\phi\,e_n+\sin\phi\,e_{n+1}$ on $J_n=[nL,(n+1)L]$, $\dot E=\eta E_n^\perp$, $\eta=k\sin(\pi\ell/L)$, $\langle AE,E\rangle=q^na(\ell)$,
+$\frac{d}{d\Theta}\langle AE,E\rangle=q^na'=-2kq^n\sigma\eta$, and
+$x'=\varepsilon e^{-\Theta}(\dot E-E)/\langle AE,E\rangle$. On each $J_n$ everything is $C^\infty$ in $\Theta$, and at a node $\Theta_n=(n+1)L$ both
+$\dot E$ and $\frac{d}{d\Theta}\langle AE,E\rangle$ vanish from both sides, while $\ddot E=\eta'E_n^\perp-\eta^2E$ has one-sided values
+$$\ddot E(\Theta_n^-)=\eta'(L)E_n^\perp(L)=\bigl(-\tfrac{k\pi}L\bigr)(-e_n)=\tfrac{k\pi}Le_n,\qquad \ddot E(\Theta_n^+)=\eta'(0)E_{n+1}^\perp(0)=\tfrac{k\pi}Le_{n+2}.$$
+Hence the one-sided derivatives of $x'$ at $t_n=\tau(\Theta_n)$ exist and differ by
+$$\Theta'(t_n)\,\frac{\varepsilon e^{-\Theta_n}}{q^{n+1}}\bigl(\ddot E(\Theta_n^+)-\ddot E(\Theta_n^-)\bigr)=\frac{\varepsilon e^{-(n+1)L}}{q^{2(n+1)}}\cdot\frac{k\pi}L\,(e_{n+2}-e_n)\ne0 ,$$
+so $x\notin C^2$ near any $t_n$ (and the $t_n$ accumulate at $t'$). On the pieces, $\|x''\|\le C\varepsilon e^{-nL}q^{-3n}$ with
+$e^{-L}q^{-3}<1$ ($L=\pi^2/(4k)$, $q=1-k$, $k\le\frac18$), so $x'$ is Lipschitz on $[0,t')$, tends to $0$ at $t'$, and $x\in C^{1,1}([0,\infty))$.
+The transport-type solutions of loc. cit., Theorem 1.2, are $C^1$ as well. So the earlier project constructions do not answer
+P134-Q1 in the sense (S2)–(S4); Theorems 1–3 above do.
+
 *Proof.* (i)⇒(ii): Prop. 5. (ii)⇒(iii): trivial. (iii)⇒(i): if the range is not closed, Theorem 2 with $\gamma$ gives a bounded
 solution that is not Lipschitz near $t_0$; it is continuous, and any function equal to it a.e. and Lipschitz near $t_0$ would coincide
 with it near $t_0$ (two continuous functions equal a.e. are equal). For injective $A$: bounded invertibility gives $C^{1,1}$ by Prop. 5;

@@ -1,0 +1,13 @@
+r=3 B=5 tau=0.01: Y=62, filled rows=36, xi range=[0,3]
+p=0.5 N=400 gaps in [398,402] delta=2.0: finite=0.3643 limit(phi_Q)=0.3642 phi_g^r=0.3643 uniform=0.3183
+p=0.5 N=400 gaps in [398,402] delta=1.0: finite=0.1845 limit(phi_Q)=0.1846 phi_g^r=0.1846 uniform=0.1592
+p=0.5 N=2000 gaps in [1998,2002] delta=2.0: finite=0.3643 limit(phi_Q)=0.3642 phi_g^r=0.3643 uniform=0.3183
+p=0.5 N=2000 gaps in [1998,2002] delta=1.0: finite=0.1845 limit(phi_Q)=0.1846 phi_g^r=0.1846 uniform=0.1592
+p=1.0 N=400 gaps in [398,402] delta=2.0: finite=0.3737 limit(phi_Q)=0.3735 phi_g^r=0.3733 uniform=0.3183
+p=1.0 N=400 gaps in [398,402] delta=1.0: finite=0.1901 limit(phi_Q)=0.1901 phi_g^r=0.1900 uniform=0.1592
+p=1.0 N=2000 gaps in [1998,2002] delta=2.0: finite=0.3737 limit(phi_Q)=0.3735 phi_g^r=0.3733 uniform=0.3183
+p=1.0 N=2000 gaps in [1998,2002] delta=1.0: finite=0.1900 limit(phi_Q)=0.1901 phi_g^r=0.1900 uniform=0.1592
+p=1.5 N=400 gaps in [398,402] delta=2.0: finite=0.3556 limit(phi_Q)=0.3554 phi_g^r=0.3551 uniform=0.3183
+p=1.5 N=400 gaps in [398,402] delta=1.0: finite=0.1801 limit(phi_Q)=0.1801 phi_g^r=0.1799 uniform=0.1592
+p=1.5 N=2000 gaps in [1998,2002] delta=2.0: finite=0.3556 limit(phi_Q)=0.3554 phi_g^r=0.3551 uniform=0.3183
+p=1.5 N=2000 gaps in [1998,2002] delta=1.0: finite=0.1800 limit(phi_Q)=0.1801 phi_g^r=0.1799 uniform=0.1592

@@ -41,31 +41,50 @@ the Hamming cube: duality*, Discrete Analysis 2018:1, arXiv:1706.01930 (= P120, 
 - Gauss, all $p\in(1,2)$: [6]. Gauss, stochastic improvement for $4/3\le p<2$: Y. Hariya, arXiv:2604.12462 (no discrete statement).
 - Duality machine: P117 Thm 2.3 / P120 Lemma 2.3 and Sect. 3.1: $U$ continuous on $I\times\mathbb R_+$ ($I$ convex), concave in $P$,
   $q\mapsto U(P,|q|)$ convex, coercive (P117 (10)), satisfying (11) $\Rightarrow$ $M(x,y)=\min_{q\le0}\sup_{P\in I}(Px+qy+U(P,|q|))$
-  satisfies (8). Barthe–Maurey criterion (P120 Lemma A.4, from Barthe–Maurey, Ann. IHP 36 (2000)): $U_{PP}+U_q/q\le0$ and
-  $t\mapsto U(P,\sqrt t)$ convex $\Rightarrow$ (11).
+  satisfies (8). Barthe–Maurey criterion (P120 appendix "Heat inequality", TeX label `barko`, from Barthe–Maurey, Ann. IHP
+  36 (2000)): $U_{PP}+U_q/q\le0$ and $t\mapsto U(P,\sqrt t)$ convex $\Rightarrow$ (11).
 - The Bryant–Griffiths dual of $M_p$ (P120 Sect. 3.2: $x=-U_P$, $y=U_s$, $M=Px-sy+U$) is the Hermite Bellman function
   $U_k(P,s)=-c_k\,s^{k+1}H_{k+1}(P/s)=-c_k\,\mathbb E\,\mathrm{Re}(P+isY)^{k+1}$, $c_k=k^k/(k+1)^{k+1}$, on the cone $P/s>R_k$
   (for $k=2$ this is P117 (16)). It solves $U_{PP}+U_s/s=0$.
 
 ## 4. Case split
-- (A) $p\in(3/2,2)$ ($k\in(1,2)$): $U_k$ is concave in $P$ and convex in $s$ on all of $[0,\infty)^2$ and $\partial_t^2U_k(P,\sqrt t)>0$
-  (sign of $-(k-1)(k-2)H_{k-3}$), so Barthe–Maurey + duality should give Q1-2pt and Q1-cube. Expected tractable.
-- (B) $p\in(1,3/2)$ ($k>2$): $\partial_t^2U_k(P,\sqrt t)<0$ on the relevant cone, so $U_k$ satisfies (11) in the reverse direction to
-  4th order; Q1-2pt for $M_p$ is expected to fail; Q1-cube itself undecided (needs a different majorant or a cube counterexample).
-- (C) Weak reading / plain Beckner on the cube with this gradient: likely classical via $\Phi$-entropy tensorization (not a target).
+(Revised 2026-12-06 after constructor A; the original split predicted that (8) fails for $p<3/2$, which turned out false.)
+- (A) $p\in[3/2,2)$ ($k\in(1,2]$): the P117 route works with $U_k$ (concave in $P$, Barthe–Maurey applies since
+  $\partial_t^2U_k(P,\sqrt t)$ has the sign of $-(k-1)(k-2)H_{k-3}\ge0$). Superseded by the uniform argument below; sketch only.
+- (B) $p\in(1,3/2)$ ($k>2$): $U_k$ violates (11) to fourth order at every point of its cone, so the P117 route with the exact dual
+  fails; nevertheless (8) holds for $M_p$ itself.
+- Uniform route for all $p\in(1,2)$: a Barthe–Maurey-type stopping argument applied directly to $M_p$ with the process
+  $(x+B_t,\sqrt{(y+\beta B_t)^2+t})$; it needs (i) the Gaussian matrix condition, (ii) $M_y\le0$, (iii) convexity of
+  $\tau\mapsto M_p(x,\sqrt\tau)$, which for $M_p$ is monotonicity of $H_k^{1-1/k}/H_{k-1}$, i.e. a Turán inequality.
+- (C) Weak reading / plain Beckner on the cube with this gradient: follows as a corollary (not claimed new).
+- $p>2$ (outside the target): (iii) fails, and the cube analogue of [6] Thm 1 is false for $p\in(2,9/4)$ already for $n=1$.
 
 ## 5. Forbidden / false routes
-- For $p<3/2$: Barthe–Maurey with $U_k$ (convexity in $t$ fails); concavity of $U_k$ in $P$ on $[0,\infty)$ fails ($H_{k-1}<0$ on
-  $[0,R_{k-1})$). Pointwise majorization by $\mathrm{Re}(x+iy)^p$ is not the Gaussian function (no reason to expect it to work).
-- (8) is only sufficient for Q1-cube; a violation of (8) for $M_p$ is not a counterexample to Q1-cube.
+- For $p<3/2$: P117 Thm 2.3 with the exact dual $U_k$ ($U_k$ violates (11): $2U_k-\sum_\pm U_k=\frac{a^4}6\partial_P^4U_k+O(a^6)<0$);
+  Barthe–Maurey with $U_k$ (convexity in $t$ fails); concavity of $U_k$ in $P$ on $[0,\infty)$ fails ($H_{k-1}<0$ on $[0,R_{k-1})$).
+- $\mathrm{Re}(x+iy)^p$ satisfies the matrix condition only for $p\in[3/2,2]$; it is not the Gaussian function for $p\ne3/2$.
+- Claiming that (8) fails for $M_p$ when $p<3/2$ (planned claim BC2): false, see the ledger.
+- Extending to $p>2$ by the same lemma: hypothesis (iii) fails there, and the cube inequality itself fails for $p\in(2,9/4)$.
+- (8) is only sufficient for Q1-cube in general. scipy `pbdv` is unreliable for orders within ~$10^{-6}$ of an integer.
 - Numerics are evidence only.
 
 ## 6. Claims ledger
-- BC1 [to prove] Case (A): for $p\in[3/2,2]$, $M_p$ satisfies (8) (all $N$, $x\pm a\ge0$) and Q1-cube holds for all $f\ge0$.
-- BC2 [to prove] For $p\in(1,3/2)$: $M_p$ violates (8) (local 4th-order computation along the null direction), i.e. the P117 route
-  with the Gaussian function itself cannot work.
-- BC3 [to test] Q1-cube for $p\in(1,3/2)$: numerical search for counterexamples in small dimension; if none, isolate the missing lemma
-  (a majorant $\tilde M\ge M_p$, $\tilde M(x,0)=x^p$, satisfying (8), or a dual $U$ satisfying (11)).
+- BC1 [proved, audit pending] For **every** $p\in(1,2)$, $M_p$ satisfies (8) (all $N$, $x\pm a\ge0$), hence Q1-cube holds for all
+  $n$ and all $f\ge0$: $\mathbb E\,M_p(f,|\nabla f|)\le(\mathbb Ef)^p$. Proof: `constructor_A.md` Theorem 1 (§5), via Lemma 2 (§2),
+  Lemma 3 (§3), §4.
+- BC2 [failed] "For $p\in(1,3/2)$, $M_p$ violates (8)": refuted, since BC1 covers $p<3/2$ (also numerically: `code_A/scan_2pt.py`,
+  minimum of the deficit $\ge0$, positive fourth-order term along the null direction).
+- BC3 [resolved by BC1] no cube counterexample exists for $p\in(1,2)$ (random search $n\le4$ found none, as BC1 predicts).
+- BC4 [proved, audit pending] Lemma 2 (stochastic two-point lemma): (i) Gaussian matrix condition, (ii) $M_y\le0$, (iii) convexity
+  of $\tau\mapsto M(x,\sqrt\tau)$ $\Rightarrow$ (8). `constructor_A.md` §2. Novelty to be checked by the literature role.
+- BC5 [proved] For $p\in(1,3/2)$ the exact dual $U_k$ violates (11) near every point of its cone (`constructor_A.md` §7.1–7.2); so
+  the P117 duality route with $U_k$ cannot give BC1 there. That no other admissible $U$ works is heuristic only.
+- BC6 [proved] Pointwise improvement $F_k(t)\ge1-\frac{p(p-1)}2t^2$ for all $k>1$ ([6] Prop. 1, reproved via (H8)), hence a cube
+  Beckner inequality as a corollary of BC1 (`constructor_A.md` §6; weakest form not claimed new).
+- BC7 [numerical + Taylor sketch] For $p\in(2,9/4)$ the cube analogue fails for $n=1$, $f=(1+a,1-a)$, small $a$
+  (`constructor_A.md` §8, `code_A/check_p_gt_2.py`). Outside the target range.
 
 ## 7. Ledger updates
 (constructor A writes its claims in `constructor_A.md`; the coordinator copies verified status here.)
+- 2026-12-06 (constructor A, self-reported, not yet audited): BC1, BC4 proved for all $p\in(1,2)$; BC2 failed; BC5, BC6 proved;
+  BC7 numerical. Remaining: hostile audit of Lemma 2 and §4, blind reconstruction, and the novelty check of Lemma 2/Theorem 1.
