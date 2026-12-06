@@ -117,43 +117,78 @@ def pm_ref_fast(vals, p):
     return brentq(g, lo, hi, xtol=1e-15, rtol=4e-16, maxiter=500)
 
 
-def exact_Etau(n, edges, f0, p, eps, tmax=400, prune=1e-17):
+def rows_pmean(A, p):
+    """vectorised p-mean of each row of A by 200-step bisection on psi' (independent of lpdyn)."""
+    lo = A.min(1)
+    hi = A.max(1)
+    if A.shape[1] == 1:
+        return A[:, 0].copy()
+    if p == 2.0:
+        return A.mean(1)
+    a = lo.copy()
+    b = hi.copy()
+    for _ in range(200):
+        m = 0.5 * (a + b)
+        d = m[:, None] - A
+        g = np.sum(np.sign(d) * np.abs(d) ** (p - 1.0), 1)
+        pos = g > 0
+        b = np.where(pos, m, b)
+        a = np.where(pos, a, m)
+    return np.where(hi > lo, 0.5 * (a + b), lo)
+
+
+def exact_truncated(n, edges, f0, p, eps, T):
+    """exact P(tau > t), t = 0..T, by evolving the law of f_t over all update sequences
+    (identical states merged); returns (survival list, E[min(tau, T+1)])."""
     nbrs = [[] for _ in range(n)]
     for a, b in edges:
         nbrs[a].append(b); nbrs[b].append(a)
-    dist = {tuple(np.round(f0, 13)): 1.0}
-    Etau = 0.0
+    S = f0[None, :].astype(float)
+    P = np.array([1.0])
     surv = []
-    lost = 0.0
-    for t in range(tmax):
-        s = sum(dist.values())
-        surv.append(s)
-        Etau += s  # P(tau > t)
-        if s < 1e-15:
+    for t in range(T + 1):
+        osc = S.max(1) - S.min(1)
+        alive = osc > eps
+        S, P = S[alive], P[alive]
+        surv.append(float(P.sum()))
+        if t == T or S.shape[0] == 0:
             break
-        nd = {}
-        for st, pr in dist.items():
-            f = np.array(st)
-            for v in range(n):
-                g = f.copy()
-                g[v] = pm_ref_fast(f[nbrs[v]], p)
-                if g.max() - g.min() <= eps:
-                    continue
-                key = tuple(np.round(g, 13))
-                nd[key] = nd.get(key, 0.0) + pr / n
-        # prune tiny states (mass accounted for in 'lost')
-        keep = {}
-        for k_, v_ in nd.items():
-            if v_ > prune:
-                keep[k_] = v_
-            else:
-                lost += v_
-        dist = keep
-    # geometric tail extrapolation
-    if len(surv) > 5 and surv[-1] > 0:
-        rho = surv[-1] / surv[-2]
-        Etau += surv[-1] * rho / (1 - rho)
-    return Etau, lost, len(surv)
+        newS = []
+        for v in range(n):
+            G = S.copy()
+            G[:, v] = rows_pmean(S[:, nbrs[v]], p)
+            newS.append(G)
+        S = np.concatenate(newS)
+        P = np.tile(P / n, n)
+        key = np.round(S, 12)
+        _, inv = np.unique(key, axis=0, return_inverse=True)
+        inv = inv.ravel()
+        Pm = np.bincount(inv, weights=P)
+        first = np.zeros(Pm.size, np.int64)
+        first[inv[::-1]] = np.arange(inv.size)[::-1]
+        S, P = S[first], Pm
+    surv += [0.0] * (T + 1 - len(surv))
+    return surv, float(np.sum(surv))
+
+
+def test_tau_logic():
+    """tau from run_once (O(1) max/min tracking) == first t with brute-force osc <= eps."""
+    rng = np.random.default_rng(5)
+    ok = True
+    count = 0
+    for trial in range(60):
+        n0, e = L.erdos_renyi_giant(40, 3.0, rng)
+        ip, ix = L.graph(n0, e)
+        f0 = rng.random(n0) ** 3
+        p = [1.5, 2.0, 3.0, 10.0][trial % 4]
+        eps = [0.25, 0.1, 0.02][trial % 3]
+        tau = L.run_once(ip, ix, f0, p, eps, np.int64(10 ** 7), 1000 + trial)
+        _, osc = L.run_trajectory(ip, ix, f0, p, int(tau) + 5, 1000 + trial)
+        first = int(np.argmax(osc <= eps))
+        ok &= (first == tau)
+        count += 1
+    out["tau_logic_exact_match"] = dict(ok=bool(ok), trials=count)
+    print("tau logic matches brute-force oscillation on", count, "random runs:", ok)
 
 
 def test_exact():
@@ -178,17 +213,18 @@ def test_exact():
     res = []
     for name, n, e, f0 in cases:
         ip, ix = L.graph(n, e)
-        for p in [2.0, 3.0, 1.5]:
+        T = 9 if n == 4 else 8
+        for p in [2.0, 3.0, 1.5, 10.0]:
             for eps in [0.25, 0.1]:
                 t0 = time.time()
-                ex, lost, T = exact_Etau(n, e, f0, p, eps)
-                t = L.mc(ip, ix, f0, p, eps, 400000, 12345)
+                surv, ex = exact_truncated(n, e, f0, p, eps, T)
+                t = np.minimum(L.mc(ip, ix, f0, p, eps, 1_000_000, 12345), T + 1)
                 m, s = L.summary(t)
                 z = (m - ex) / s
-                res.append(dict(case=name, p=p, eps=eps, exact=ex, pruned_mass=lost, steps=T,
+                res.append(dict(case=name, p=p, eps=eps, T=T, exact_E_min_tau_T1=ex, P_tau_gt_T=surv[-1],
                                 mc_mean=m, mc_se=s, z=z))
-                print(f"{name:20s} p={p:3.1f} eps={eps:4.2f} exact={ex:.5f} (pruned {lost:.1e}, T={T}) "
-                      f"MC={m:.5f}+-{s:.5f} z={z:+.2f}  [{time.time()-t0:.1f}s]")
+                print(f"{name:20s} p={p:4.1f} eps={eps:4.2f} T={T} exact E[min(tau,T+1)]={ex:.5f} "
+                      f"P(tau>T)={surv[-1]:.4f} MC={m:.5f}+-{s:.5f} z={z:+.2f}  [{time.time()-t0:.1f}s]")
     out["exact_vs_mc"] = res
 
 
@@ -213,8 +249,9 @@ def test_star_grouped():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["pmean", "deg2", "star", "exact"]
-    L.run_many.get_call_template  # noqa
+    which = sys.argv[1:] or ["pmean", "deg2", "tau", "star", "exact"]
+    if "tau" in which:
+        test_tau_logic()
     if "pmean" in which:
         test_pmean()
     if "deg2" in which:

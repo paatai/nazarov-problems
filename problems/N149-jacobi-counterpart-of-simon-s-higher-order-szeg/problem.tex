@@ -1,0 +1,100 @@
+% Nazarov problem collection -- N149
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N149. Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture via $\langle A(J_0)\,dj,dj\rangle$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Approximation theory and Fourier analysis.\\
+\textbf{Source:} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2005}, no.~3, 155--186; arXiv:math/0311469, DOI 10.1155/IMRN.2005.155 \cite{NPVY}. Location: Appendix ``Laptev--Naboko--Safronov Example'', final subsection ``Simon's conjecture'' (the Lemma with the expansion of $H_A$ and the paragraph after it), p.~17 of arXiv v3.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Lemma.} Let $J=J_0+dJ$ then the decomposition of $H_A$ about $J_0$ begins with
+\[
+H_A(J)=\frac12\langle dj|\,A(J_0)\,|dj\rangle+\dots
+\]
+where $\langle dj|=\{\dots, 2dp_0, dq_0, 2dp_1, dq_1,\dots\}$.
+
+[\dots]
+
+We believe that related to this quadratic form condition
+\begin{equation}\tag{r2}
+\langle A(J_0)\, dj,dj\rangle<\infty,
+\end{equation}
+should play an important role in a counterpart of Simon's conjecture formulated for the unit circle in several talks, for example [S]. Specifically, in Laptev--Naboko--Safronov case, where
+\[
+A(J_0)=(I+S^2+\dots+S^{2l-2})^*(I+S^2+\dots+S^{2l-2}),
+\]
+condition (r2) means
+\[
+\{dq_{i+1}+dq_{i+2}+\dots+dq_{i+l}\}\in l^2(\Z),\qquad
+\{2dp_{i+1}+2dp_{i+2}+\dots+2dp_{i+l}\}\in l^2(\Z).
+\]
+\end{quote}
+\hfill --- \cite[Appendix, subsection ``Simon's conjecture'', p.~17]{NPVY}; [S] is B.~Simon's talk \emph{Sum rules and the spectral theory of orthogonal polynomials}, OPSFA, Copenhagen, August 2003.
+
+\subsection*{Precise restatement}
+\emph{Setting.} A Jacobi matrix $J$ acts by $Je_n=p_ne_{n-1}+q_ne_n+p_{n+1}e_{n+1}$, $p_n>0$, $q_n\in\R$. In the Appendix of \cite{NPVY} two-sided matrices on $l^2(\Z)$ are used; $J_0=S+S^*$ ($p_n\equiv1$, $q_n\equiv0$) is the free matrix with spectrum $[-2,2]$, $dJ=J-J_0$, $dp_n=p_n-1$, $dq_n=q_n$, and $dj=(\dots,2dp_0,dq_0,2dp_1,dq_1,\dots)$. For a nonnegative polynomial $A$, $\Lambda_A(J)$ is the Killip--Simon-type functional built from the spectral data (the discrete spectrum outside $[-2,2]$ and $\log\sigma'_{\rm ac}$ weighted by $A(x)\sqrt{4-x^2}$), and $H_A(J)$ is the corresponding series in the coefficients $p_n,q_n$. Theorem~1.1 of \cite{NPVY}: for $J$ with spectrum $[-2,2]\cup X$, $X$ accumulating only at $\pm2$, $\Lambda_A(J)<\infty$ iff the series $H_A(J)$ converges, and then $H_A(J)=\Lambda_A(J)$. The Lemma above says that the Taylor expansion of $H_A$ at $J_0$ starts with $\frac12\langle A(J_0)dj,dj\rangle$.
+
+\emph{Model statement (OPUC).} Simon's conjecture \cite[\S2.8]{Simon}: for Verblunsky coefficients $\alpha=(\alpha_n)$ of a measure with weight $w$ on the circle, distinct $\theta_1,\dots,\theta_l$ and $m_k\in\N$,
+\[
+\int\prod_{k=1}^l\bigl(1-\cos(\theta-\theta_k)\bigr)^{m_k}\log w(\theta)\,\frac{d\theta}{2\pi}>-\infty
+\iff
+\prod_{k=1}^l(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2\ \text{ and }\ \alpha\in\ell^{2\max_k m_k+2}.
+\]
+
+\begin{problem*}
+For a nonnegative polynomial $A$ (zeros on $[-2,2]$, playing the role of the critical points), characterize the Jacobi matrices with $\Lambda_A(J)<\infty$ by the quadratic condition $\langle A(J_0)dj,dj\rangle<\infty$ together with suitable $\ell^p$ conditions on $dj$, as a Jacobi analogue of the conjecture above. Since the OPUC conjecture is false in general (Lukic, below), finding the correct formulation is part of the problem.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{In the paper.} Theorem~1.1 (the general sum rule $H_A=\Lambda_A$), the Lemma above, and, for the Laptev--Naboko--Safronov case $A=U_l^2$ ($U_l$ the Chebyshev polynomial of the second kind), the Appendix proposition: $\Lambda_A(J)<\infty$ iff $T_l(J)-T_l(J_0)$ is Hilbert--Schmidt ($T_l$ the Chebyshev polynomial of the first kind) \cite{NPVY}. For $A\equiv1$ this is the Killip--Simon case \cite{KS}.
+\item \emph{The OPUC model is false.} M.~Lukic \cite{Lu13} disproved Simon's conjecture: for $\alpha_n=\frac{1+(-1)^n}{3(n+1)^{1/4}}$ one has $(S-1)^2(S+1)\alpha\in\ell^2$ and $\alpha\in\ell^6$, but $\int(1-\cos\theta)^2(1+\cos\theta)\log w\,\frac{d\theta}{2\pi}=-\infty$ (critical points $0,\pi$ with multiplicities $2,1$). He proposed a modified conjecture: the integral condition holds iff $\alpha=\sum_k\beta^{(k)}$ with $(S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2$ and $\beta^{(k)}\in\ell^{2m_k+2}$. The cases $\sum m_k=1,2$ of Simon's conjecture were known before (see the history in \cite{Lu13}). Lukic also writes: ``Necessary and sufficient conditions \dots\ have been proved by Denisov--Kupin, following work of Nazarov--Peherstorfer--Volberg--Yuditskii for Jacobi matrices. However, these conditions are in a more complicated form which hasn't been successfully related to conditions such as those discussed here.''
+\item \emph{Progress on Lukic's conjecture (OPUC only).} One critical point: if $(S-1)\alpha\in\ell^2$, then $\int(1-\cos\theta)^m\log w>-\infty$ iff $\alpha\in\ell^{2m+2}$ (Lukic \cite{Lu16}); one direction for a single critical point of any order (Yan \cite{Yan}); half of the $(2,1)$ case under a priori assumptions, via large-deviation sum rules (Breuer--Simon--Zeitouni \cite{BSZ}, who believe their sum rules coincide with the Denisov--Kupin ones \cite{DK} obtained by the NPVY method); further work by Du \cite{Du}; the necessity direction for one critical point and all $m$ is claimed in the unrefereed preprints of Piao \cite{Pi1,Pi2} (2026).
+\item \emph{Jacobi side.} Besides Killip--Simon \cite{KS}, sufficient conditions for higher-order analogues (e.g.\ $a-1,b\in\ell^{m+1}$ with first differences in $\ell^2$, for weights of type $(4-x^2)^{m-1/2}$) are due to Laptev--Naboko--Safronov \cite{LNS} and Kupin \cite{Ku03,Ku05}; Gamboa--Nagel--Rouault \cite{GNR} re-derive sum rules by large deviations. None of these gives a characterization in terms of $\langle A(J_0)dj,dj\rangle$; only analogues of $\sum m_k=1,2$ and the implicit NPVY/Denisov--Kupin criteria are known.
+\item \emph{Why UNCLEAR.} The question is vague (no exact ``counterpart'' is formulated), and the OPUC statement it imitates is false in general; a correct Jacobi version would need a Lukic-type decomposition at the band edges $\pm2$. No Jacobi characterization of the quadratic-form type has been found.
+\item \emph{Most recent confirmation of openness.} Piao, arXiv:2605.06722 (2026) \cite{Pi2}, works only in the OPUC setting and refers to the Jacobi works (NPVY, Kupin, Laptev--Naboko--Safronov) as ``an important parallel perspective''; no paper relates the NPVY/Denisov--Kupin conditions to a quadratic form (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPVY} F.~Nazarov, F.~Peherstorfer, A.~Volberg, P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int.\ Math.\ Res.\ Not.\ IMRN 2005, no.~3, 155--186; arXiv:math/0311469.
+\bibitem{Simon} B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part 1: Classical Theory}, AMS Colloquium Publications 54, Providence, RI, 2005.
+\bibitem{KS} R.~Killip, B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann.\ of Math.\ \textbf{158} (2003), 253--321.
+\bibitem{Lu13} M.~Lukic, \emph{On a conjecture for higher-order Szeg\H{o} theorems}, Constr.\ Approx.\ \textbf{38} (2013); arXiv:1210.6953.
+\bibitem{Lu16} M.~Lukic, \emph{On higher-order Szeg\H{o} theorems with a single critical point of arbitrary order}, Constr.\ Approx.\ \textbf{44} (2016); arXiv:1310.6712.
+\bibitem{Yan} J.~Yan, \emph{An algebra model for the higher order sum rules}, Constr.\ Approx.\ (2018); arXiv:1706.07925.
+\bibitem{BSZ} J.~Breuer, B.~Simon, O.~Zeitouni, \emph{Large deviations and the Lukic conjecture}, Duke Math.\ J.\ \textbf{167} (2018), 2857--2902; arXiv:1703.00653.
+\bibitem{DK} S.~A.~Denisov, S.~Kupin, \emph{Asymptotics of the orthogonal polynomials for the Szeg\H{o} class with a polynomial weight}, J.\ Approx.\ Theory \textbf{139} (2006), 8--28.
+\bibitem{Du} Z.~Du, \emph{Sum rules and Simon spectral gem problem on higher order Szeg\H{o} theorems}, arXiv:2312.01323 (2023).
+\bibitem{Pi1} D.~Piao, \emph{Single-point higher-order Szeg\H{o} sum rules in OPUC: necessity for $m=1,2,3$}, arXiv:2604.23032 (2026).
+\bibitem{Pi2} D.~Piao, \emph{Necessary conditions for single-critical-point higher-order Szeg\H{o} sum rules in OPUC}, arXiv:2605.06722 (2026).
+\bibitem{LNS} A.~Laptev, S.~Naboko, O.~Safronov, \emph{On new relations between spectral properties of Jacobi matrices and their coefficients}, Comm.\ Math.\ Phys.\ \textbf{241} (2003), 91--110.
+\bibitem{Ku03} S.~Kupin, \emph{On sum rules of special form for Jacobi matrices}, C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{336} (2003), 611--614.
+\bibitem{Ku05} S.~Kupin, \emph{Spectral properties of Jacobi matrices and sum rules of special form}, J.\ Funct.\ Anal.\ \textbf{227} (2005), 1--29.
+\bibitem{GNR} F.~Gamboa, J.~Nagel, A.~Rouault, \emph{Sum rules via large deviations: extension to polynomial potentials and the multi-cut regime}, J.\ Funct.\ Anal.\ (2021); arXiv:2004.13566.
+\end{thebibliography}
+\end{document}

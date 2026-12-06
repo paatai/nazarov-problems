@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N190. Lebesgue measure of $C_a+\lambda C_b$ (Peres--Shmerkin question) and the Pisot case}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; arithmetic sums of Cantor sets).\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``The measure of $C_a+\lambda C_b$'' (p.~19 of arXiv v1). Part (a) was first asked by Y.~Peres and P.~Shmerkin \cite{PS}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{The measure of $C_a+\lambda C_b$}. In [PS] it was asked whether $C_a+ C_b$ has positive Lebesgue measure whenever $d_a+d_b>1$ and $\log b/\log a\notin\mathbb{Q}$. Theorem~4.1 suggests that $C_a + \lambda C_b$ may have zero Lebesgue measure for some nonzero values of $\lambda$ if $1/a$ and $1/b$ are Pisot numbers, but we do not have a proof. Even in this case, it could still be that $C_a+C_b$ has positive measure, but one would need a different method of proof.
+\end{quote}
+\noindent --- \cite[Section~5, p.~19]{NPS}; [PS] $=$ \cite{PS}.
+
+\subsection*{Precise restatement}
+For $0<a<1/2$ let $C_a=\{(1-a)\sum_{j\ge0}\omega_ja^j:\omega_j\in\{0,1\}\}$ (the central Cantor set of ratio $a$ in $[0,1]$), $d_a=\dim_HC_a=\log2/\log(1/a)$, and let $\mathrm{Leb}$ denote Lebesgue measure on $\R$. Recall that a Pisot number is an algebraic integer $\theta>1$ all of whose algebraic conjugates have modulus $<1$.
+
+\begin{question*}
+Let $0<a,b<1/2$ with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$.
+\begin{itemize}
+\item[(a)] (Peres--Shmerkin) Is $\mathrm{Leb}(C_a+C_b)>0$?
+\item[(b)] (Nazarov--Peres--Shmerkin) If moreover $1/a$ and $1/b$ are Pisot numbers (e.g.\ $a=1/4$, $b=1/3$), is there $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$?
+\end{itemize}
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Dimension.} Peres--Shmerkin \cite{PS}: $\dim_H(C_a+\lambda C_b)=\min(1,d_a+d_b)$ for all $\lambda\neq0$ when $\log b/\log a\notin\mathbb Q$; \cite[Theorem~1.1]{NPS} gives the same for the correlation dimension of the natural measure $\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1})$ on $C_a+\lambda C_b$.
+\item \textbf{Singular natural measures (in the source).} \cite[Theorem~4.1]{NPS}: if $0<a<b<1/2$, $\log b/\log a\notin\mathbb Q$ and $1/a,1/b$ are Pisot, then $\nu^\lambda_{a,b}$ is singular for $\lambda$ in a dense $G_\delta$ set $B\subset(0,\infty)$. This motivates (b), but singularity of $\nu^\lambda_{a,b}$ does not imply $\mathrm{Leb}(C_a+\lambda C_b)=0$.
+\item \textbf{Thickness.} By Newhouse's gap lemma ($C_a$ has thickness $a/(1-2a)$), $C_a+C_b$ contains an interval when $ab/((1-2a)(1-2b))\ge1$.
+\item \textbf{Perturbations and almost every parameter.} Y.~Takahashi \cite{Tak}: arbitrarily small perturbations within the class of homogeneous Cantor sets create an interval in the sum; the ``mysterious region'' between $d_a+d_b>1$ and the thickness condition remains. For Lebesgue-almost every $\lambda$ the sum $C_a+\lambda C_b$ has positive measure (projection theorems), and Shmerkin--Solomyak \cite{ShSo} obtain absolute continuity of $\nu^\lambda_{a,b}$ outside an exceptional set of parameters.
+\item \textbf{Nonlinear factors (2026 preprint).} Algom--Rodriguez Hertz--Wang \cite{ARW} prove $\mathrm{Leb}(\operatorname{supp}\mu+t\operatorname{supp}\nu)>0$ for every $t\neq0$ when the dimensions sum to more than $1$, but only when one factor comes from a $C^2$ IFS that is not $C^2$-conjugate to a linear one; affine pairs $C_a,C_b$ are not covered.
+\item \textbf{Most recent confirmation of openness.} Takahashi \cite{Tak} (2019): ``The problem is still open for affine Cantor sets. Even for the case of middle-$\alpha$ Cantor sets this question has not yet completely settled.'' No later work on affine pairs was found (December 2026); the 2026 results need nonlinearity.
+\item \textbf{What remains open.} Part (a) for every pair in the region between $d_a+d_b>1$ and the thickness condition (no method handles a fixed linear pair there), and part (b) entirely: no $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$ is known for any non-resonant supercritical pair.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
+\bibitem{PS} Y.~Peres, P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
+\bibitem{Tak} Y.~Takahashi, \emph{Sums of two homogeneous Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ (2019); arXiv:1710.10066.
+\bibitem{ShSo} P.~Shmerkin, B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016).
+\bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
+\end{thebibliography}
+\end{document}

@@ -19,6 +19,9 @@ The only external facts used are standard: Banach's fixed point theorem, Brouwer
 Poincaré–Miranda theorem, proved below from Brouwer), and the fact that components and quasi-components coincide in compact
 Hausdorff spaces.
 
+**Phase 2 verdict (this line was added only after Phase 1 was complete): `constructor_B.md` is VALID (level 1).** See
+"Phase 2" at the end of the file.
+
 ---
 
 ## 0. Statement

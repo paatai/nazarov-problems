@@ -190,4 +190,104 @@ $X(\tau)=b_0e^{-\tau}T_{-1-\mu\tau}\Psi$ in $u=\log s$. Smallness of $\mathcal G
 mismatch of natural decay rates across the bump ($|1-e^v|\le2\delta$) and the transport term ($\mu|\Psi'|/|\Psi|\sim\mu/\delta$). The choice $\mu=\delta^2$
 balances them at $O(\delta)$. The price is the extinction time $t'=\lambda_0/\delta^2\sim\gamma^{-2}$.
 
-<!-- CONTINUE-4 -->
+## 4. Other operators $A$
+
+### 4.1 Transfer to any $A$ with a Lebesgue-type spectral piece at $0^+$ (kinetic case included)
+
+**Corollary 4.1.** [proved] Let $A'$ be bounded self-adjoint on a real separable Hilbert space $\mathbb H'$. Suppose there are $\eta>0$ and a linear isometry
+$V:L^2(0,\eta)\to\mathbb H'$ with $A'V=VM_s$, where $M_s$ is multiplication by $s$. Then for all $\gamma\in(0,1]$ and $\varepsilon>0$ the conclusions of
+Theorem 1 hold for $A'$: there are a $\gamma$-Lipschitz $\mathcal G'$ with $\mathcal G'(0)=0$ and a solution $\hat x\in C^1$ with $\hat x\ne0$ on $[0,\hat t')$,
+$\hat x=0$ on $[\hat t',\infty)$ and $\sup\|\hat x\|\le\varepsilon$.
+
+*Proof.* Run §2–3 on $L^2(0,\eta)$ with $\lambda_0:=\eta e^{-1}$, so that $U$ maps onto $L^2(-\infty,\log\eta)$, $\ell(\tau)=\log\eta-1-\mu\tau$, and all supports
+lie in $u\le\log\eta-1+\delta<\log\eta$. Every step is unchanged; only the extinction time becomes $\hat t'=\lambda_0/\mu$. Put $\hat x:=Vx$ and $\hat g:=Vg$.
+Then $(A'\hat x)'=A'Vx'=VM_sx'=V(g-x)=\hat g-\hat x$. Distances are preserved by $V$, so (c) and injectivity transfer. Apply Kirszbraun in $\mathbb H'$. $\square$
+
+*Sufficient condition.* The hypothesis holds if some $\varphi_0\in\mathbb H'$ has $A'$-spectral measure $\mu_{\varphi_0}$ supported in $[0,\eta]$ and mutually
+absolutely continuous with Lebesgue measure on $(0,\eta)$. The cyclic subspace of $\varphi_0$ is then unitarily equivalent, with $A'\leftrightarrow M_s$, to
+$L^2((0,\eta),\mu_{\varphi_0})$, which is isometric to $L^2(0,\eta)$ via $f\mapsto f\,(d\mu_{\varphi_0}/ds)^{1/2}$.
+
+*Kinetic example (NZ §4: $A=\xi_1/\langle\xi\rangle$, a multiplication operator on a weighted $L^2$ space $L^2(\mathbb R^3,m(\xi)d\xi)$, $m>0$).* Let
+$a(\xi)=\xi_1/\langle\xi\rangle$, $E=\{\xi_1>0,\ (\xi_2,\xi_3)\in[0,1]^2\}$, and
+$(V\varphi)(\xi):=m(\xi)^{-1/2}\mathbf 1_E(\xi)\,\varphi(a(\xi))\,(\partial_{\xi_1}a(\xi))^{1/2}$. Here $\partial_{\xi_1}a=(1+\xi_2^2+\xi_3^2)/\langle\xi\rangle^3>0$, and for fixed
+$(\xi_2,\xi_3)$ the map $\xi_1\mapsto a$ is a bijection of $(0,\infty)$ onto $(0,1)$. So $\|V\varphi\|^2=\int_{[0,1]^2}\int_0^1|\varphi(s)|^2ds=\|\varphi\|^2_{L^2(0,1)}$
+and $aV\varphi=V(s\varphi)$. Hence backward uniqueness fails, for Lipschitz $\mathcal G$ of arbitrarily small constant, with the kinetic operator
+itself (indefinite and injective). This does *not* concern the bilinear $\mathcal G=B(x,x)$ of the Boltzmann application.
+
+### 4.2 Sign obstruction: if $A\le0$, backward uniqueness holds
+
+**Proposition 4.2.** [proved] Let $A\le0$ be bounded self-adjoint, $\mathrm{Lip}(\mathcal G)\le\gamma<1$, and let $x_1,x_2$ be weak $L^2_{loc}$ solutions of (1.1)
+on $(0,\infty)$ with $x_1=x_2$ a.e. on $[t',\infty)$. Then $x_1=x_2$ a.e. on $(0,\infty)$. No smallness or boundedness of $x_i$ is needed.
+
+*Proof.* $e:=x_1-x_2$ satisfies $e\in L^2_{loc}$, $Ae\in H^1_{loc}$ and $(Ae)'=-e+f$ with $\|f(t)\|=\|\mathcal G(x_1)-\mathcal G(x_2)\|\le\gamma\|e(t)\|$. By NZ Lemma 2.1
+(`2.1lem`; it only needs $e\in L^2_{loc}$, $Ae\in H^1_{loc}$ and $A$ bounded self-adjoint), $Q(t):=\langle Ae,e\rangle$ is absolutely continuous with
+$Q'=2\langle(Ae)',e\rangle=-2\|e\|^2+2\langle f,e\rangle\le-2(1-\gamma)\|e\|^2\le0$ a.e. Hence $Q$ is nonincreasing and $Q(t')=0$, so $Q\ge0$ on $(0,t']$. But
+$Q\le0$ because $A\le0$. So $Q\equiv0$ on $(0,t']$, and $0=Q(t')-Q(t)\le-2(1-\gamma)\int_t^{t'}\|e\|^2$, giving $e=0$ a.e. $\square$
+
+Together with Corollary 4.1, failure of backward uniqueness lives in the positive spectral part. Theorem 1 uses $A\ge0$.
+
+### 4.3 Compact $A$: a sampled wave packet (NOTE B1 with "$A$ compact")
+
+Let $\psi_4(w):=\cos^4(\pi w/2)$ for $|w|\le1$ and $0$ otherwise. Then $\psi_4\in C^3$, and $\psi_4''''$ is bounded and piecewise continuous, so
+$\psi_4\in H^3(\mathbb R)$. $\psi_4$ is even and nonincreasing on $[0,\infty)$, and $|\psi_4'(w)|=\pi\cos^2(\pi w/2)\sin(\pi w)\ge\pi/4$ on $[\frac16,\frac12]$.
+
+**Lemma 4.4 (translation lower bound, general).** [proved] Let $\phi\ge0$ be continuous, even, nonincreasing on $[0,\infty)$, supported in $[-1,1]$, absolutely
+continuous with $|\phi'|\ge m>0$ a.e. on $[a,b]\subset[0,1]$, $a<b$. Then $\|\phi-T_c\phi\|^2\ge K\min(c^2,1)$ for all $c$, with $K:=(b-a)^3m^2/4$.
+For $\phi=\psi_4$: $K_4:=\pi^2/1728$.
+
+*Proof.* (1) *Monotonicity.* $\rho_\phi(c):=\|\phi-T_c\phi\|^2=2(R_\phi(0)-R_\phi(c))$, where $R_\phi(c)=\int\phi(w)\phi(w-c)dw$. By the layer-cake formula
+$\phi=\int_0^\infty\mathbf 1_{\{\phi>y\}}dy$, where each $\{\phi>y\}$ is an open interval $(-r(y),r(y))$ or empty. Tonelli gives
+$R_\phi(c)=\iint|(-r(y),r(y))\cap(c-r(y'),c+r(y'))|\,dy\,dy'$. The overlap length of two intervals centred at $0$ and $c$ is nonincreasing in $c\ge0$, by
+direct case check: it equals $2\min(r,r')$ for $c\le|r-r'|$ and $(r+r'-c)_+$ afterwards. So $\rho_\phi$ is nondecreasing on $[0,\infty)$ and even.
+(2) For $0<c\le(b-a)/2$ and $w\in[a+c,b]$ we have $\phi(w-c)-\phi(w)=\int_{w-c}^w(-\phi')\ge mc$; symmetrically $|\phi(w)-\phi(w-c)|\ge mc$ on $[-b+c,-a]$. So
+$\rho_\phi(c)\ge2(b-a-c)m^2c^2\ge(b-a)m^2c^2$. (3) For $c\ge(b-a)/2$, $\rho_\phi(c)\ge\rho_\phi((b-a)/2)\ge(b-a)^3m^2/4$. Since $b-a\le1$, (2) and (3) give the
+claim. For $\psi_4$ take $[a,b]=[\frac16,\frac12]$ and $m=\pi/4$. $\square$
+
+*Constants* (all are explicit finite numbers computed from $\psi=\psi_4$; numerical values are [numerical], but the proof only uses their definitions):
+$K':=\min(\|\psi\|^2,K_4)=K_4$ (since $\|\psi_4\|^2=35/64$), and, with $e_*:=e^{1/16}$,
+$$B_0:=e_*(\|w\psi\|+\|\psi'\|),\quad B_1:=e_*(\|\psi\|+\|w\psi'\|+\tfrac1{16}\|\psi'\|+\|\psi''\|),\quad
+B_2:=e_*(\tfrac1{16}\|\psi\|+2\|\psi'\|+\|w\psi''\|+\tfrac18\|\psi''\|+\|\psi'''\|),$$
+$$M_0:=\max(B_1,2B_0)\approx9.05,\qquad M_1:=\max(\|\psi''\|,2\|\psi'\|)\approx6.98,\qquad M_2:=\max(B_2,2B_1)\approx44.4 .$$
+For $0<\delta\le\frac1{16}$, with $\tilde\Gamma$ as in (3.1) but built from $\psi_4$, Leibniz' rule gives $\|\tilde\Gamma\|\le B_0$, $\|\tilde\Gamma'\|\le B_1$ and
+$\|\tilde\Gamma''\|\le B_2$. Here $\tilde\Gamma''=-\delta e^{\delta w}\psi+(\delta^2-2)e^{\delta w}\psi'+p\psi''+2\delta e^{\delta w}\psi''+e^{\delta w}\psi'''$, and the bounds
+use $|p|\le e_*|w|$, $e^{\delta w}\le e_*$ and $|\delta^2-2|\le2$.
+
+**Theorem 4.3.** [proved] Given $\gamma\in(0,1]$ and $\varepsilon>0$ put
+$$\delta:=\min\Big\{\tfrac1{16},\ \tfrac{\gamma\sqrt{K'}}{2M_0}\Big\},\quad\mu:=\delta^2,\quad h_0:=\min\Big\{\tfrac{\delta\sqrt{K'}}{4M_1},\ \tfrac{\gamma\sqrt{K'}}{4M_2},\ \tfrac12\Big\},\quad
+b_0:=\frac{\varepsilon}{\sqrt{5/4}\,\delta^{1/2}\|\psi_4\|}.$$
+Let $\mathbb H=\ell^2(\mathbb N)$ and $Ae_n=e^{-nh_0}e_n$ ($n\ge1$): compact, positive, injective, not boundedly invertible. Let $\Psi,\Gamma,\ell,\tau,t'=\lambda_0/\mu$
+be as in §3 (with $\psi_4$, $\lambda_0=e^{-1}$). Put $X(\tau,u):=b_0e^{-\tau}\Psi(u-\ell(\tau))$, $Y(\tau,u):=b_0e^{-\tau}\Gamma(u-\ell(\tau))$, $u_n:=-nh_0$, and
+$$x_n(t):=\sqrt{h_0}\,X(\tau(t),u_n),\qquad g_n(t):=\sqrt{h_0}\,Y(\tau(t),u_n)\quad(0\le t<t'),\qquad x(t)=g(t)=0\ (t\ge t').$$
+Then statements (a)–(d) of Theorem 1 hold, with $\sup_t\|x(t)\|\le\varepsilon$ in (b).
+
+*Proof.* *Equation.* $X(\cdot,u)$ is $C^1$ pointwise with $\partial_\tau X=b_0e^{-\tau}(-\Psi+\mu\Psi')(u-\ell)$, since $\Psi\in C^1$. As $e^{-nh_0}\lambda(t)^{-1}=e^{u_n-\ell}$,
+$$e^{-nh_0}x_n'+x_n=\sqrt{h_0}\,b_0e^{-\tau}\big[e^{v}(-\Psi+\mu\Psi')(v)+\Psi(v)\big]_{v=u_n-\ell}=g_n .$$
+*Regularity.* For $t\in[0,t_1]$ with $t_1<t'$ only finitely many $n$ (those with $u_n\in[\ell(\tau(t_1))-\delta,-1+\delta]$) have $x_n\not\equiv0$, so $x\in C^1([0,t_1];\ell^2)$.
+At most $2\delta/h_0+1$ coordinates are nonzero at a time, so $\|x(t)\|\le(2\delta+h_0)^{1/2}b_0e^{-\tau}\|\psi_4\|_\infty$ and
+$\|x'(t)\|\le(2\delta+h_0)^{1/2}\lambda^{-1}b_0e^{-\tau}(\|\psi_4\|_\infty+\delta\|\psi_4'\|_\infty)=O(e^{-(1-\mu)\tau})$. As in §3.2, $x\in C^1([0,\infty);\ell^2)$,
+$g=Ax'+x$ is continuous, and the equation holds for every $t$.
+
+*Sampling lemma.* Let $(SF)_n:=\sqrt{h_0}F(u_n)$. If $F\in H^1(\mathbb R)$ vanishes on $(-h_0,\infty)$, then
+$\big|\|SF\|^2-\|F\|^2\big|\le2h_0\|F\|\|F'\|$. Proof: the cells $C_n=[u_n,u_n+h_0)$, $n\in\mathbb Z$, tile $\mathbb R$, and for $\varphi:=F^2$ (absolutely continuous)
+$|h_0\varphi(u_n)-\int_{C_n}\varphi|\le h_0\int_{C_n}|\varphi'|$. Sum, and use $\|\varphi'\|_{L^1}\le2\|F\|\|F'\|$; the terms with $n\le0$ vanish.
+All differences below are supported in $u\le-1+\delta<-h_0$.
+
+*Profile bounds.* Fix $\tau_1<\tau_2\le\infty$, $h=\tau_2-\tau_1$, $a=e^{-h}$ ($a=0$ if $h=\infty$), $b=\mu h/\delta=\delta h$, and $[\,\cdot\,]:=(1-a)^2+a\min(b^2,1)$.
+Let $F_X:=X(\tau_1)-X(\tau_2)=b_0e^{-\tau_1}T_{\ell(\tau_1)}D\Psi$ and $F_Y:=b_0e^{-\tau_1}T_{\ell(\tau_1)}D\Gamma$, where $Df:=f-aT_{-\mu h}f$. Then
+$F_X'=b_0e^{-\tau_1}T_{\ell(\tau_1)}D\Psi'$ and likewise for $F_Y'$. Apply Lemma 3.2 to $f\in\{\Psi,\Psi',\Gamma,\Gamma'\}$, together with the dilation identities
+$\Psi^{(j)}=\delta^{1/2-j}S_\delta\psi^{(j)}$, $\Gamma^{(j)}=\delta^{3/2-j}S_\delta\tilde\Gamma^{(j)}$, the bounds $\|f-T_cf\|\le\min(|c|\|f'\|,2\|f\|)$ and Lemma 4.4:
+$$\|D\Psi\|^2\ge\delta K'[\,\cdot\,],\ \ \|D\Psi'\|^2\le\delta^{-1}M_1^2[\,\cdot\,],\ \ \|D\Gamma\|^2\le\delta^3M_0^2[\,\cdot\,],\ \ \|D\Gamma'\|^2\le\delta M_2^2[\,\cdot\,].$$
+For instance $\|\Gamma'-T_c\Gamma'\|\le\delta^{1/2}\min(|b|\|\tilde\Gamma''\|,2\|\tilde\Gamma'\|)\le\delta^{1/2}M_2\min(|b|,1)$ and $\|\Gamma'\|=\delta^{1/2}\|\tilde\Gamma'\|\le\delta^{1/2}M_2/2$.
+This step uses $\tilde\Gamma\in H^2$, i.e. $\psi_4\in H^3$. Hence
+$$\|F_X'\|\le\tfrac{M_1}{\delta\sqrt{K'}}\|F_X\|,\qquad\|F_Y\|\le\tfrac{\delta M_0}{\sqrt{K'}}\|F_X\|\le\tfrac\gamma2\|F_X\|,\qquad\|F_Y'\|\le\tfrac{M_2}{\sqrt{K'}}\|F_X\|.$$
+*Conclusion.* By the sampling lemma and the choice of $h_0$:
+$\|SF_X\|^2\ge\|F_X\|^2\big(1-\tfrac{2h_0M_1}{\delta\sqrt{K'}}\big)\ge\tfrac12\|F_X\|^2$ and
+$\|SF_Y\|^2\le\|F_Y\|^2+2h_0\|F_Y\|\|F_Y'\|\le\big(\tfrac{\gamma^2}4+\tfrac{h_0\gamma M_2}{\sqrt{K'}}\big)\|F_X\|^2\le\tfrac{\gamma^2}2\|F_X\|^2$.
+So $\|g(t_1)-g(t_2)\|=\|SF_Y\|\le\gamma\|SF_X\|=\gamma\|x(t_1)-x(t_2)\|$, and $\|SF_X\|>0$ gives injectivity. Similarly
+$\|x(t)\|^2=\|SX(\tau)\|^2\le(1+\tfrac{h_0M_1}{\delta\sqrt{K'}})\|X(\tau)\|^2\le\tfrac54b_0^2\delta\|\psi_4\|^2=\varepsilon^2$. Kirszbraun as in §3.6. $\square$
+
+With the rigorous (crude) constants, $h_0/\delta\approx2.7\cdot10^{-3}$, so the packet covers $\sim740$ modes. Numerically $h_0\le\delta/4$ already reproduces the
+continuous Lipschitz ratio, $h_0=\delta$ inflates it by a factor $\approx2.6$, and $h_0=2\delta$ destroys injectivity: the bump fits between two sample points
+[numerical]. The mechanism needs spectral log-gaps $\lesssim\delta\lesssim\gamma$; see the heuristic in §5.4.
+
+<!-- CONTINUE-5 -->

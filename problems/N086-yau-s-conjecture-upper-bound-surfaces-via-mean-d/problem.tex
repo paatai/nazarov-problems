@@ -1,0 +1,180 @@
+% Nazarov problem collection, problem N086
+% (catalog ids P034-Q6, P067-Q13, P132-Q3, ATT-nps-doubling-index-conjecture).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N086. Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Nodal sets, eigenfunctions and unique continuation.\\
+\textbf{Sources:} (1) F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace
+eigenfunctions}, Amer.\ J.\ Math.\ \textbf{127} (2005), 879--910; arXiv:math/0402412; Section~7.3 ``The doubling
+exponent: from uniform measurements to statistics'' (pp.~31--32 of arXiv v2) [P034-Q6].
+(2) F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the ICM 2010
+(Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237; \S5.1 ``Length of the nodal set'', after
+Theorem~5.3 (p.~22) [P067-Q13].
+(3) A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the nodal sets of
+Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), no.~5, 1219--1244; arXiv:2104.09012;
+\S1, p.~1 [P132-Q3].
+(4) Attributed entry ATT-nps-doubling-index-conjecture: A.~Logunov, E.~Malinnikova, \emph{Review of Yau's conjecture on
+zero sets of Laplace eigenfunctions}, Current Developments in Mathematics 2018; arXiv:1908.01639; \S3.5.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statements}
+\begin{quote}
+Fix $r>0$ small enough, and consider the function $b(x,\lambda) := \beta(D(x, \tfrac{r}{\sqrt{\lambda}}),f_{\lambda})$
+where $D(x, \frac{r}{\sqrt{\lambda}})$ stands for the metric disc of radius $\frac{r}{\sqrt{\lambda}}$ with the center at
+the point $x \in S$. [\ldots] Interestingly enough, replacing the $L_{\infty}$-norm of $b$ by the $L_1$-norm
+$B_1 (\lambda) := \frac{1}{\operatorname{Area}(S)}\int_S b(x,\lambda)\, d\operatorname{Area}(x)$, we get a quantity that
+is closely related to the length of the nodal line $L_{\lambda}:= \{f_{\lambda} = 0\}$:
+\[
+C^{-1} \cdot \text{Length}(L_{\lambda})\lambda^{-1/2} - C \leq B_1(\lambda) \leq C \cdot
+\text{Length}(L_{\lambda})\lambda^{-1/2} + C, \qquad (7.1)
+\]
+where the constant $C>1$ depends only on metric $g$ on the surface $S$. [\ldots] Inequality (7.1) clarifies the
+function-theoretic meaning of the Yau conjecture for surfaces, which states that $\text{Length}(L_{\lambda}) \simeq
+\sqrt{\lambda}$: \emph{the expectation of the doubling exponent of $f_\lambda$ on a random metric disc of radius $\sim
+1/\sqrt{\lambda}$ is bounded by a constant depending only on the Riemannian metric.} The Yau conjecture was proved in
+\cite{DF88} in any dimension for real analytic metrics $g$.
+\end{quote}
+\hfill --- \cite[\S7.3]{NPS}; here $\beta(D,f)=\log(\max_D|f|/\max_{\frac12D}|f|)$.
+\begin{quote}
+\textbf{Theorem 5.3} There exists a positive numerical constant $C$ such that for each $g\in\mathcal H_n$,
+$C^{-1} n \le L(g) \le Cn$. This is a special case of a more general result valid for Laplace eigenfunctions
+corresponding to large eigenvalues (with $n$ replaced by $\sqrt{\lambda}$). The lower bound is valid for any smooth
+Riemannian surface (this is a result of Br\"uning \cite{Bru78}), while the upper bound was proven by Donnelly and
+Fefferman \cite{DF88} for real-analytic surfaces. In the smooth category, it was conjectured by S.~T.~Yau, and still
+remains open in spite of many efforts.
+\end{quote}
+\hfill --- \cite[\S5.1, p.~22]{NS10}; $\mathcal H_n$ is the space of spherical harmonics of degree $n$ and $L(g)$ the
+length of the nodal set of $g$.
+\begin{quote}
+S.~T.~Yau \cite{Yau82} conjectured that the surface area of the zero set of $u_\lambda$ satisfies the following
+inequalities $c\sqrt{\lambda}\le \mathcal H^{n-1}(Z(u_\lambda))\le C\sqrt{\lambda}$, where the constants $c,C$ depend on
+$M$. This conjecture was proved by Donnelly and Fefferman in \cite{DF88} under the assumption that the metric is real
+analytic. The lower bound and a polynomial in $\lambda$ upper bound were obtained recently by the first author in
+\cite{Log18b} and \cite{Log18a} respectively.
+\end{quote}
+\hfill --- \cite[\S1, p.~1]{LMNN21}; $u_\lambda$ is an eigenfunction, $\Delta_Mu_\lambda+\lambda u_\lambda=0$, on a
+compact $n$-dimensional Riemannian manifold $M$.
+\begin{quote}
+Let $M$ be covered by $\sim\lambda$ geodesic discs $B_i$ of radius $C/\sqrt\lambda$ so that each point of $M$ is covered
+at most $C_1$ times and $\varphi_\lambda$ is zero at the center of each disc $B_i$. \textbf{Conjecture (Nazarov,
+Polterovich and Sodin).} There is a numerical constant $C$ (independent of $\lambda$ and of the covering) such that
+$\frac{\sum N(B_i)}{\#B_i}\le C$. In view of (4) the latter conjecture is equivalent to the Yau conjecture in dimension
+2. \textbf{Weak form of the conjecture.} At least half of $B_i$ have a bounded doubling index.
+\end{quote}
+\hfill --- \cite[\S3.5]{LM19} (attributing text of the ATT entry)
+
+\subsection*{Precise restatement}
+Let $(M,g)$ be a closed $C^\infty$ Riemannian manifold of dimension $n$ and $\Delta_gu+\lambda u=0$, $u\not\equiv0$,
+$Z(u)=\{u=0\}$.
+\begin{conjecture*}[Yau, upper bound]
+$\mathcal H^{n-1}(Z(u))\le C(M,g)\sqrt\lambda$ for every eigenfunction $u$ with eigenvalue $\lambda\ge1$.
+\end{conjecture*}
+For $n=2$ this reads $\operatorname{Length}(Z(u))\le C\sqrt\lambda$. By (7.1) it is equivalent to $B_1(\lambda)=O_g(1)$,
+and (Logunov--Malinnikova) to the strong NPS conjecture: for every cover as above, with
+$N(B)=\log_2(\sup_{2B}|\varphi_\lambda|/\sup_B|\varphi_\lambda|)$, the average $\frac1{\#B_i}\sum_iN(B_i)$ is $O(1)$.
+The weak form (a fixed proportion of the $B_i$ have $N(B_i)=O(1)$) implies quasi-symmetry
+$c<\operatorname{Area}\{\varphi_\lambda>0\}/\operatorname{Area}\{\varphi_\lambda<0\}<C$ \cite[\S3.5]{LM19}.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Lower bound}: $\mathcal H^{n-1}(Z(u))\ge c\sqrt\lambda$ for smooth metrics in all dimensions (Logunov
+\cite{Log18b}); on surfaces earlier by Br\"uning \cite{Bru78}.
+\item \emph{Upper bounds}: $C\lambda^{\alpha(n)}$ with an unspecified $\alpha(n)>1/2$ in every dimension (Logunov
+\cite{Log18a}); on surfaces $C\lambda^{3/4-\beta}$ with a small $\beta>0$ (Logunov--Malinnikova \cite{LM18}), improving
+the classical $C\lambda^{3/4}$ (Donnelly--Fefferman \cite{DF90}, Dong \cite{Dong92}); the sharp $C\sqrt\lambda$ for
+real-analytic metrics (Donnelly--Fefferman \cite{DF88}). For Gevrey-class $G^s$ and Denjoy--Carleman metrics only
+$C\lambda^{p_s/2}$ with some $p_s\in(1,s)$ is known (Hezari \cite{Hez23}; Linfeng Li \cite{Li26}, Nov.~2026).
+\item \emph{Sharp bounds in flat domains} (Dirichlet eigenfunctions of the Euclidean Laplacian): $C^1$ domains and
+Lipschitz domains with small local Lipschitz constant (LMNN \cite{LMNN21}), quasiconvex Lipschitz domains (Zhu--Zhuge
+\cite{ZZ26}), polytopes (Cai--Zhuge \cite{CZ24}).
+\item \emph{Reformulation on surfaces}: Roy-Fortin \cite{RF15} proved the two-sided comparison between nodal length and
+the mean growth exponent on surfaces, which justifies the reformulation (7.1) of \cite{NPS}. The Steklov analogue on
+surfaces was recently claimed (Xie--Zhang \cite{XZ26}); it is a different problem.
+\item \emph{Weak NPS form}: known for real-analytic metrics (Donnelly--Fefferman). For smooth metrics only its consequence,
+quasi-symmetry on closed surfaces, is announced, by Logunov--Nazarov \cite{LN} (cited as ``to appear'' in
+\cite{MW26}); quasi-symmetry alone does not give the weak doubling-index statement.
+\item \emph{Most recent confirmation of openness}: Z.~Wang, arXiv:2609.11444 v2 (Sep.~2026) \cite{Wang26}: ``The upper
+bound direction of Yau's conjecture remains open''; Kenig--Zhao, La Matematica (Apr.~2026) \cite{KZ26}: ``Lower bound:
+$c_1\sqrt\lambda$, upper bound: $\lambda^c$ (Logunov)''. Searches of Dec.~6, 2026 (zbMATH, arXiv, citing works of the
+three source papers) found no proof of the upper bound for smooth metrics.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
+Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412.
+\bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
+1450--1484, Hindustan Book Agency, New Delhi, 2010; arXiv:1003.4237.
+\bibitem{LMNN21} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The sharp upper bound for the area of the
+nodal sets of Dirichlet Laplace eigenfunctions}, Geom.\ Funct.\ Anal.\ \textbf{31} (2021), 1219--1244; arXiv:2104.09012.
+\bibitem{LM19} A.~Logunov, E.~Malinnikova, \emph{Review of Yau's conjecture on zero sets of Laplace eigenfunctions},
+Current Developments in Mathematics 2018, International Press; arXiv:1908.01639.
+\bibitem{Yau82} S.-T.~Yau, \emph{Problem section}, Seminar on Differential Geometry, Ann.\ of Math.\ Stud.\ \textbf{102},
+Princeton, 1982, 669--706.
+\bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\
+\textbf{93} (1988), 161--183.
+\bibitem{DF90} H.~Donnelly, C.~Fefferman, \emph{Nodal sets for eigenfunctions of the Laplacian on surfaces}, J.\ Amer.\
+Math.\ Soc.\ \textbf{3} (1990), 333--353.
+\bibitem{Dong92} R.-T.~Dong, \emph{Nodal sets of eigenfunctions on Riemann surfaces}, J.\ Differential Geom.\ \textbf{36}
+(1992), 493--506.
+\bibitem{Bru78} J.~Br\"uning, \emph{\"Uber Knoten von Eigenfunktionen des Laplace-Beltrami-Operators}, Math.\ Z.\
+\textbf{158} (1978), 15--21.
+\bibitem{Log18a} A.~Logunov, \emph{Nodal sets of Laplace eigenfunctions: polynomial upper estimates of the Hausdorff
+measure}, Ann.\ of Math.\ \textbf{187} (2018), 221--239.
+\bibitem{Log18b} A.~Logunov, \emph{Nodal sets of Laplace eigenfunctions: proof of Nadirashvili's conjecture and of the
+lower bound in Yau's conjecture}, Ann.\ of Math.\ \textbf{187} (2018), 241--262.
+\bibitem{LM18} A.~Logunov, E.~Malinnikova, \emph{Nodal sets of Laplace eigenfunctions: estimates of the Hausdorff measure
+in dimensions two and three}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261} (2018), 333--344;
+arXiv:1605.02595.
+\bibitem{Hez23} H.~Hezari, \emph{Upper bounds on the size of nodal sets for Gevrey and quasianalytic Riemannian
+manifolds}, Comm.\ Math.\ Phys.\ (2023), DOI 10.1007/s00220-023-04853-z; arXiv:2205.00398.
+\bibitem{Li26} L.~Li, \emph{Upper bounds for nodal sets of Laplace eigenfunctions on Denjoy--Carleman manifolds},
+arXiv:2611.37097 (2026).
+\bibitem{ZZ26} J.~Zhu, J.~Zhuge, \emph{Nodal sets of Dirichlet eigenfunctions in quasiconvex Lipschitz domains}, Adv.\
+Math.\ (2026), DOI 10.1016/j.aim.2026.111150; arXiv:2303.02046.
+\bibitem{CZ24} Y.~Cai, J.~Zhuge, \emph{The sharp estimate of nodal sets for Dirichlet Laplace eigenfunctions in
+polytopes}, arXiv:2403.00279 (2024).
+\bibitem{RF15} G.~Roy-Fortin, \emph{Nodal sets and growth exponents of Laplace eigenfunctions on surfaces}, Anal.\ PDE
+\textbf{8} (2015), 223--255; arXiv:1408.7101.
+\bibitem{XZ26} G.~Xie, C.~Zhang, \emph{Sharp bounds for nodal sets of Steklov eigenfunctions on smooth surfaces},
+arXiv:2610.28391 (2026).
+\bibitem{LN} A.~Logunov, F.~Nazarov, forthcoming work on quasi-symmetry on smooth closed surfaces, cited as ``to
+appear'' in \cite{MW26}.
+\bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\bibitem{Wang26} Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions},
+arXiv:2609.11444 (2026).
+\bibitem{KZ26} C.~Kenig, Z.~Zhao, \emph{Interior and boundary unique continuation}, La Matematica (2026), DOI
+10.1007/s44007-026-00218-9.
+\end{thebibliography}
+}
+\end{document}

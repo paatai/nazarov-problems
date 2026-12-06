@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N189. Is $\mu_a*\mu_b$ absolutely continuous when $d_a+d_b>1$ and $\log b/\log a\notin\mathbb{Q}$?}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; convolutions of Cantor measures; absolute continuity).\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~4 ``The case $d_a+d_b>1$'', discussion after Theorem~4.1 (p.~15 of arXiv v1); see also the Introduction (p.~2).\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Note also that Theorem~4.1 does not contradict the result of Senge and Strauss [SS] mentioned in the introduction, since Senge and Strauss only deal with the case $\lambda=1$. It is still possible that $\mu_a * \mu_b$ is absolutely continuous whenever $d_a+d_b>1$ and $\log b/\log a\notin\mathbb{Q}$, but Theorem~4.1 precludes using the ideas in the proof of Theorem~1.1 to prove such a result.
+\end{quote}
+\noindent --- \cite[Section~4, p.~15]{NPS}; [SS] $=$ \cite{SS}. From the Introduction (p.~2):
+\begin{quote}
+In the case $d_a+d_b>1$, one would expect $\nu_{a,b}^\lambda$ to be absolutely continuous as long as $\log b/\log a\notin \mathbb{Q}$. However, we will show that this is not always the case.
+\end{quote}
+
+\subsection*{Precise restatement}
+For $0<a<1/2$ let $C_a=\{(1-a)\sum_{j\ge0}\omega_ja^j:\omega_j\in\{0,1\}\}$ be the central Cantor set, $\mu_a$ its natural measure (the law of $(1-a)\sum_{j\ge0}\omega_ja^j$ with i.i.d.\ fair bits $\omega_j$), $d_a=\log2/\log(1/a)$, and $\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1})$ with $S_\lambda(x)=\lambda x$.
+
+\begin{question*}
+Let $0<a,b<1/2$ satisfy
+\[
+\frac{\log 2}{\log(1/a)}+\frac{\log2}{\log(1/b)}>1\qquad\text{and}\qquad\frac{\log b}{\log a}\notin\mathbb Q .
+\]
+Is the convolution $\mu_a*\mu_b$ ($=\nu^1_{a,b}$) absolutely continuous with respect to Lebesgue measure?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Dimension (in the source).} \cite[Theorem~1.1]{NPS}: if $\log b/\log a\notin\mathbb Q$ then the correlation dimension satisfies $D(\nu^\lambda_{a,b})=\min(d_a+d_b,1)$ for all $\lambda\ne0$; in the present regime this equals $1$, so $\mu_a*\mu_b$ has full dimension.
+\item \textbf{No version for all $\lambda$ (in the source).} \cite[Theorem~4.1]{NPS}: if $0<a<b<1/2$, $\log b/\log a\notin\mathbb Q$ and $1/a$, $1/b$ are Pisot numbers, then there is a dense $G_\delta$ (hence uncountable) set $B\subset(0,\infty)$ such that $\nu^\lambda_{a,b}$ is singular for $\lambda\in B$. Example: $a=1/4$, $b=1/3$, where $d_a+d_b=\tfrac12+\log2/\log3\approx1.13>1$. Thus absolute continuity cannot hold for every $\lambda\neq0$, the method of Theorem~1.1 cannot give it, and the case $\lambda=1$ is left open.
+\item \textbf{Fourier decay at $\lambda=1$.} Senge and Straus \cite{SS} (answering a question of Salem) showed that the Fourier transform of $\mu_a*\mu_b$ fails to tend to $0$ only if $1/a$ and $1/b$ are Pisot and $\log b/\log a\in\mathbb Q$. So under the present hypotheses $\mu_a*\mu_b$ is a Rajchman measure, which is consistent with, but does not imply, absolute continuity.
+\item \textbf{Almost every parameter.} Shmerkin--Solomyak \cite{ShSo}: absolute continuity of $\nu^\lambda_{a,b}$ outside an exceptional set of parameters $\lambda$; such methods cannot certify a prescribed $\lambda$ such as $\lambda=1$.
+\item \textbf{Nonlinear factors (2026 preprint).} A.~Algom, F.~Rodriguez Hertz, Z.~Wang \cite{ARW}: absolute continuity of convolutions (for every $\lambda\neq0$) holds when the dimensions sum to more than $1$, provided one measure is self-conformal and not $C^2$-conjugate to a linear one. This excludes the linear Cantor measures $\mu_a$.
+\item \textbf{Most recent confirmation of openness.} Algom--Rodriguez Hertz--Wang \cite{ARW} (Sep 2026), on the example of Theorem~4.1: ``This shows that arithmetic non-resonance alone cannot force absolute continuity, and highlights the essential role of the nonlinearity hypothesis in Theorem~1.1'' (their Theorem~1.1). No paper proves absolute continuity of $\mu_a*\mu_b$ for a fixed linear pair with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$ (searches of the 31 scanned citing works of \cite{NPS}, arXiv and the web, December 2026).
+\item \textbf{What remains open.} The question at $\lambda=1$ for every (or even one explicit) admissible pair, e.g.\ $a=1/4$, $b=1/3$: is $\lambda=1$ outside the singular set $B$ of Theorem~4.1?
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
+\bibitem{SS} H.~G.~Senge, E.~G.~Straus, \emph{PV-numbers and sets of multiplicity}, in: Proceedings of the Washington State University Conference on Number Theory (Pullman, 1971), Dept.\ Math., Washington State Univ., 1971, 55--67.
+\bibitem{ShSo} P.~Shmerkin, B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016).
+\bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
+\end{thebibliography}
+\end{document}

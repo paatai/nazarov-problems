@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N188. Dimension of convolutions of arbitrary self-similar measures (correlation dimension)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; convolutions and projections of self-similar measures; $L^q$ dimensions).\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``General self-similar sets'' (p.~19 of arXiv v1).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{General self-similar sets}. The sets $C_a$ are among the simplest examples of self-similar sets. Recall that a set $C\subset\mathbb{R}$ is said to be self-similar if there are affine maps $f_i(x) = \lambda_i x + t_i$, $i=1,\ldots,m$, with $|\lambda_i|<1$, such that
+\[
+C = \bigcup_{i=1}^m f_i(C).
+\]
+If all the $\lambda_i$ coincide, we say that $C$ is an homogeneous self-similar set. It is not hard to see that the proof of Theorem~1.1 extends, with minor modifications, to the restrictions of Hausdorff measure to pairs $C, C'$ of homogeneous self-similar sets satisfying the strong separation condition. In the case of sets, it is possible to reduce the general self-similar case to the homogeneous one, by observing that any self-similar set contains an homogeneous one of arbitrarily close dimension; see [PS, Proposition~6]. However, for measures such reduction does not work, and we do not know if Theorem~1.1 is valid for measures on arbitrary self-similar measures.
+\end{quote}
+\noindent --- \cite[Section~5, p.~19]{NPS}; [PS] $=$ \cite{PS}. (``for measures on arbitrary self-similar measures'' is in the original.)
+
+\noindent\emph{Notation and Theorem~1.1 of \cite{NPS}.} For $0<a<1/2$ let $C_a=\{(1-a)\sum_{j\ge0}\omega_ja^j:\omega_j\in\{0,1\}\}$, let $\mu_a$ be the law of $(1-a)\sum_j\omega_ja^j$ with i.i.d.\ fair bits $\omega_j$, $d_a=\dim_H C_a=\log2/\log(1/a)$, $S_\lambda(x)=\lambda x$ and $\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1})$. For a Borel measure $\nu$ put $\mathcal C_\nu(r)=\int\nu(B(x,r))\,d\nu(x)$; the correlation dimension is $D(\nu)=\lim_{r\downarrow0}\log\mathcal C_\nu(r)/\log r$ when the limit exists (lower/upper versions with $\liminf$/$\limsup$). \textbf{Theorem~1.1:} if $\log b/\log a\notin\mathbb Q$, then $D(\nu^\lambda_{a,b})=\min(d_a+d_b,1)$ for all $\lambda\neq0$; hence also the Hausdorff and packing dimensions of $\nu^\lambda_{a,b}$ equal $\min(d_a+d_b,1)$.
+
+\subsection*{Precise restatement}
+Let $\mu$ and $\mu'$ be self-similar measures on $\R$: $\mu=\sum_ip_i\,\mu\circ f_i^{-1}$ with $f_i(x)=\lambda_ix+t_i$, $0<|\lambda_i|<1$, probability weights $p_i>0$, and similarly $\mu'$ with $(\lambda'_j,t'_j,p'_j)$. Different contraction ratios (non-homogeneous systems), overlaps and arbitrary weights are allowed.
+
+\begin{question*}
+Assume a non-resonance condition (the paper leaves it implicit; the natural analogue of $\log b/\log a\notin\mathbb Q$ is that the contraction ratios are not commensurable, e.g.\ $\log|\lambda_i|/\log|\lambda'_j|\notin\mathbb Q$ for some $i,j$). Is
+\[
+D\bigl(\mu*(\mu'\circ S_\lambda^{-1})\bigr)=\min\bigl(D(\mu)+D(\mu'),1\bigr)\qquad\text{for every }\lambda\neq0,
+\]
+and is the analogous identity true for the Hausdorff (and packing) dimension of the measures?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} True for $\mu_a,\mu_b$ (Theorem~1.1) and, by the same proof, for normalized Hausdorff measures on homogeneous self-similar sets with strong separation. For \emph{sets}, $\dim_H(C+\lambda C')=\min(\dim_HC+\dim_HC',1)$ reduces to the homogeneous case \cite[Proposition~6]{PS}.
+\item \textbf{Hausdorff dimension: solved in full generality.}
+\begin{itemize}
+\item M.~Hochman and P.~Shmerkin \cite[Theorem~1.4]{HS}: Gibbs measures on regular (C$^{1+\varepsilon}$, strongly separated) IFSs under a minimality (irrationality) assumption, for every projection with nonzero coefficients.
+\item B.~B\'ar\'any, A.~K\"aenm\"aki, A.~Py\"or\"al\"a, M.~Wu \cite[Theorem~1.5]{BKPW}: for independent conformal IFSs on $\R$ (e.g.\ $\log\lambda(f_i)/\log\lambda(g_j)\notin\mathbb Q$) and quasi-Bernoulli measures, $\dim(\mu*\nu)=\min\{1,\dim\mu+\dim\nu\}$, with no separation condition. This covers all $\lambda\neq0$ with overlaps allowed.
+\end{itemize}
+\item \textbf{Correlation and $L^q$ dimensions: only homogeneous measures.}
+\begin{itemize}
+\item P.~Shmerkin \cite[Theorem~7.2]{Sh}: $D(\eta_1*\eta_2,q)=\min(D(\eta_1,q)+D(\eta_2,q),1)$ for all $q\in(1,\infty)$, for homogeneous self-similar measures $\eta_1,\eta_2$ with $\log\lambda_2/\log\lambda_1\notin\mathbb Q$, under an exponential-separation hypothesis. Here $D(\cdot,q)$ is the $L^q$ dimension; $q=2$ is the correlation dimension.
+\item D.~Galicer, S.~Saglietti, P.~Shmerkin, A.~Yavicoli \cite{GSSY}: extensions of \cite{NPS} to some random (1-variable) convolutions.
+\end{itemize}
+\item \textbf{Most recent confirmation of openness.} Galicer--Saglietti--Shmerkin--Yavicoli \cite{GSSY}: ``Recently many related results have been obtained for Hausdorff dimension, but much less is known for $L^q$ dimensions.'' Among the 31 works citing \cite{NPS} that were scanned (December 2026), none gives the non-homogeneous correlation-dimension statement; Algom--Rodriguez Hertz--Wang \cite{ARW} (Sep 2026) still quote \cite{NPS} as the $L^2$ result for $\mu_a*\mu_b$.
+\item \textbf{What remains open.} The correlation ($L^2$) and, more generally, $L^q$ dimension of $\mu*(\mu'\circ S_\lambda^{-1})$ for non-homogeneous self-similar measures (different contraction ratios within one IFS), for every $\lambda\neq0$. Shmerkin's $L^q$ inverse theorem iterates convolutions of a single-ratio structure, which is why the homogeneous case is the one that is known.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
+\bibitem{PS} Y.~Peres, P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam.\ Systems \textbf{29} (2009), no.~1, 201--221.
+\bibitem{HS} M.~Hochman, P.~Shmerkin, \emph{Local entropy averages and projections of fractal measures}, Ann.\ of Math.\ (2) \textbf{175} (2012), no.~3, 1001--1059; arXiv:0910.1956.
+\bibitem{BKPW} B.~B\'ar\'any, A.~K\"aenm\"aki, A.~Py\"or\"al\"a, M.~Wu, \emph{Scaling limits of self-conformal measures}, arXiv:2308.11399.
+\bibitem{Sh} P.~Shmerkin, \emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, Ann.\ of Math.\ (2) \textbf{189} (2019), no.~2, 319--391; arXiv:1609.07802.
+\bibitem{GSSY} D.~Galicer, S.~Saglietti, P.~Shmerkin, A.~Yavicoli, \emph{$L^q$ dimensions and projections of random measures}, Nonlinearity \textbf{29} (2016); arXiv:1504.04893.
+\bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
+\end{thebibliography}
+\end{document}

@@ -42,3 +42,12 @@ factor $\ge10$ are non-equivalent via the frequency-ratio invariant.
   possibly a reflection) — check the paper's claim and the role of isotropic position.
 - F3 [to prove] the invariant (ratio of $l$-th to $0$-th Fourier mass of $\rho$) is continuous and similarity-invariant.
 - F4 [to prove] conclusion: continuum many pairwise non-equivalent solutions (R2) / continuous family (R1).
+
+## 6. Ledger updates
+- 2026-12-05 22:50 PT — constructor B (route R2) [claimed]: continuum many affine classes (Poincaré–Miranda + Whyburn), branch from the
+  disk with r taking all values in (0, s_*/2]; fixes paper gaps (α-dependence of contraction ball, reflections, unproved s/2–2s bound).
+  Hostile audit + blind reconstruction of B's claim running.
+- 2026-12-05 23:25 PT — constructor A (route R1, Lipschitz form) [claimed]: uniqueness + local Lipschitz continuity of α(s), Lipschitz
+  family K_s (Hausdorff), pairwise affine non-equivalence via strictly increasing invariant N_l(K_s)=s/(1+m_s) (Lemma 9); closes paper
+  gaps G1 (uniqueness/continuity of α(s) never shown in §4) and G2 (reflections, isotropy). Not shown: C¹ regularity of E.
+  Hostile audit + blind reconstruction of A's (stronger) claim launched.
