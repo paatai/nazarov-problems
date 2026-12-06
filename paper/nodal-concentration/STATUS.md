@@ -104,3 +104,4 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
   citations only. Rebuilt: 19 pp., clean log. Awaiting confirmation by both auditors.
 - 2026-12-06 15:28 PT: revisions applied (REVISIONS.md; 19 pp.). Confirmations requested from audit 1 (bc-e54fab52…) and audit 2 (bc-66c4f592…),
   including the writer's optional additions (p_* ≥ 0; log^{3+6/m} remark).
+- 2026-12-06 15:30 PT: audit 2 re-review: **PASS** (both items fixed; optional additions correct). Awaiting audit 1's confirmation.

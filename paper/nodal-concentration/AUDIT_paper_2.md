@@ -139,3 +139,60 @@ c_γ ≤ exp(−(3−o(1))γ^{−1}log(1/γ)). The paper explicitly makes no ε^
    1926–1968) and BMM25 (vol. 61, no. 1, 713–745). I could not do this within the time box.
 5. Table 2: note that frequencies over overlapping disks of the same sample are strongly correlated. For example, the n = 40 entry
    for s_A ≤ 0.4 comes largely from one sample.
+
+## Re-review
+
+Date: 2026-12-06, 23:27 UTC and later. Version: revised `main.tex` / `main.pdf` (19 pp.), described in `REVISIONS.md`. I diffed the
+new `main.tex` against my copy of the audited version (106 diff lines). Every changed passage was re-checked. No other paper audit was
+read.
+
+### Required items
+- **R1 (C^{ML}_m, c^{ML}_m): DONE.** §1.3(b′) and the opening of §7 now use C^{ML}_m θ log(e/θ) n² and 3e^{−c^{ML}_m θ^{3+6/m} n}, and
+  §7 now points to Prop. 7.10. A grep finds no remaining C_m θ or c_m θ.
+- **R2 (Remark 1.4(a)): DONE.** The remark now uses my wording. It is correct: in the proof, c_m depends on A(m), C^{ML}_m, c^{ML}_m,
+  c_4, c_5, M_0 and C_0, but not on n_m; only C'_m = max(28, e^{c_m n_*}) does.
+
+### Other changed passages (all checked, no new errors)
+- **Remark 1.4(c)** (prefactor depends on ε, non-effectively, after passing from a_n to a) is consistent with Lemma 6.3, where
+  C(ε) = e^{κ(ε/2) n_0(ε)}, and is allowed by NS09 Theorem 1.1. Correct.
+- **Log^{3+6/m} (Remark 1.4(d) and the new sentence in §8)** is correct.
+  - For m ≥ 3, ε^{6/m} L^{2−6/m} is bounded on (0,1), so ε³/L⁵ ≥ c_m ε^{3+6/m}/L^{3+6/m}. This handles the ρ² term and the E_nd term.
+  - The E_ML term already has θ^{3+6/m} ≥ A^{−5} ε^{3+6/m}/L^{3+6/m}.
+  - The n < n_* case still works, because ε^{3+6/m}/L^{3+6/m} ≤ 1.
+  - The statement of Theorem 1.1, Table 1 and Corollary 1.3 keep log⁵, which is consistent since log⁵ is the weaker form.
+- **Rigorous p_* ≥ 0 (§9)** is correct. For ε < a − κ, the event {N < κn²} is contained in {|N/n² − a| > ε}. So
+  e^{−C(κ)n} ≤ C(ε)e^{−c(ε)n} for all large n, hence c(ε) ≤ C(κ). If p < 0, then c_0 ε^p → ∞, which contradicts this bound, so
+  p_* ≥ 0. The heuristic p_* ≥ ½ is now explicitly conditional.
+- **Lemma 7.1 (cosh(πX/(2β)), "corners included")** is correct.
+  - On the vertical sides, Re ζ = ±X gives w ≥ cosh(πX/(2β))/√2.
+  - At the four corners, the limits at the horizontal sides apply. Approached from Q_X ⊂ S_+, h → log μ at the lower corners (since
+    ±X ∉ J for large X) and h → log M_s at the upper corners, so the upper limits of v − h − tw there are ≤ 0.
+  - Renaming the centre to b and the distance to d_0 is consistent in the statement, the proof (|x − Re ζ| ≤ d_0 + ℓ + s) and Lemma 7.2
+    (b = φ_0 + 2jℓ, d_0 = 2|j|ℓ, which gives exactly K_j).
+  - The bound cosh(πx/β) − cos(πy/β) ≤ 2e^{π|x|/β} is correct, and "strip" replaces "half-strip".
+  - A grep finds no leftover D+ℓ, c±ℓ, cosh a or X−1.
+- **Table 2 caption** is correct. In `code/multiplicity_n40.txt`, only sample 19 has min s_A ≤ 0.4 (0.2500); the next smallest
+  minima are 0.4307 and 0.4404. So all 26 disks with s_A ≤ 0.4 come from that single sample. This is more precise than the "9 of 26"
+  in §2 of my first report: those 9 are the disks with s_A ≤ 0.3, and all 26 come from the same sample.
+- **§1.2 (n^{4−2/15})** is accurate on both points.
+  - NS20 (`data/src/P127`, lines 170–176) records n^σ ≲ Var ≲ n^{4−σ} and says σ = 2/15 follows from NS09's concentration.
+  - "With a prefactor independent of ε … around the median" is accurate *of the proof*. NS09 §4.2 bounds the exceptional set by
+    2e^{−cτ²n}, an absolute prefactor. The C(ε) in NS09 §4.1 enters only through "for large n" (needing P(E) < ¾), which is removed
+    by the same trivial case split as in Lemma 6.1 here.
+- **§1.3 citations ([NS09, §§4.1 and 4.4]; "outcome of the optimisation in [NS09, §4.4]")** are correct: the parameter tuning and
+  c(ε) ≃ min(ρ², τ²) ≃ ε¹⁵ are in NS09 §4.4 "Tuning the parameters", source lines 747–790.
+- **Corollary 1.3 (q → p_γ)** is a consistent rename (6 occurrences, none left over), and the algebra is unchanged.
+- **Lemma 4.2 (P → Q)** is renamed consistently in the lemma and in the proof of Theorem 1.2.
+- **Lemma 7.6 ("no explicit value of n_m")** is correct.
+
+### Build, metadata, scripts, writing rule
+- A fresh pdflatex ×3 build in `/tmp` has a clean log (no errors, warnings, overfull or underfull boxes, or undefined references)
+  and 19 pages.
+- pdfinfo shows Author "Curated by Paata Ivanisvili", Creator and Producer empty, and the correct Title. The text of the repository
+  `main.pdf` is identical to the fresh build.
+- `code/` is unchanged: the scripts are byte-identical to my audited copies, and the stored outputs are byte-identical to my
+  earlier reruns. So nothing needed rerunning.
+- Writing rule: company or product names occur only in the final acknowledgment line (main.tex:735). `REVISIONS.md` and `STATUS.md`
+  are clean.
+
+### Final verdict (re-review): **PASS**

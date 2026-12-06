@@ -154,3 +154,60 @@ disclaims it).
 No mathematical error found; Theorems 1.1, 1.2, Corollary 1.3 and all lemmas verified line by line, constants recomputed. Quotations
 verbatim and correctly located; heuristics labelled; writing rule and metadata respected; clean 18-page compile.
 **PASS WITH MINOR REVISIONS** (R1–R6, wording/notation/citation only).
+
+## Re-review
+
+Version re-reviewed: `main.tex` of 2026-12-06 23:24 (79 016 bytes), `main.pdf` (19 pp.), with `REVISIONS.md`. Method: word-level diff
+against the exact copy audited above (77 419 bytes, kept in /tmp); every changed passage re-checked; fresh build in /tmp. (Numbering
+correction to the report above: the remark on constants is **Remark 1.4** in the paper, not 1.3; R1 was applied to the right remark.)
+
+### Required items R1–R6
+- **R1** Remark 1.4(c): now says that the prefactor depends on eps (non-effectively, through the rate of convergence of a_n to a), as
+  allowed in NS09 Theorem 1.1. Consistent with Lemma 6.3. **Done.**
+- **R2** §1.3 (b′) and the opening of §7: now C^{ML}_m theta log(e/theta) n^2 and 3e^{-c^{ML}_m theta^{3+6/m} n}, with a pointer to
+  Proposition 7.10. No leftover C_m/c_m in this role. **Done.**
+- **R3** Proof of Corollary 1.3: q renamed p_gamma throughout (definition, both tail bounds, the substitution, the final display); the algebra
+  4 - 2/p_gamma = 10/3 + 2(p_gamma - 3)/(3 p_gamma) <= 10/3 + gamma is unchanged and correct. **Done.**
+- **R4** Lemma 7.1: 'strip'. **Done.**  **R5** '[NS09, §§4.1 and 4.4]'. **Done.**
+- **R6** §9: 'If this heuristic is correct, then c(eps) ≲ eps^{1/2}, which would give p_* >= 1/2; we have not verified it.' **Done.**
+
+### Other changed passages (all checked; no new error)
+- **Rigorous p_* >= 0 (§9).** For ε < a − κ, {N < κn^2} ⊂ {|N/n^2 − a| > ε}, so e^{−C(κ)n} <= C(ε)e^{−c(ε)n} for all large n, hence
+  c(ε) <= C(κ). A bound c(ε) >= c_0 ε^p with p < 0 would make c unbounded as ε → 0. So p_* >= 0. **Correct** (κ < a is implicit in
+  'fixed small κ'). 'Rigorously we only know' is accurate as far as I know: with an arbitrary prefactor C(ε), the variance bounds of NS20
+  give no lower bound on p_*.
+- **Power log^{3+6/m} (end of the first paragraph of the proof of Theorem 1.1, and new Remark 1.4(d)).** The multiplicity exponent is
+  already theta^{3+6/m} = eps^{3+6/m}/(AL)^{3+6/m}. For the other two exponents, eps^3/L^5 >= c'_m eps^{3+6/m}/L^{3+6/m} holds because
+  eps^{6/m} L^{2-6/m} is bounded on (0,1) (2 − 6/m >= 0 for m >= 3). Small n are absorbed in the same way, since
+  eps^{3+6/m}/L^{3+6/m} <= 1. **Correct.** Theorem 1.1, the abstract and Table 1 still state log^5, which is consistent with (d).
+- **cosh(πX/(2β)) in Lemma 7.1.** The points of the open vertical sides are interior points of S_+. There v <= log M (v is upper
+  semicontinuous), h >= log mu_J and w >= cosh(πX/(2β))/sqrt2, so limsup(v − h − tw) < 0 for large X. The corners (±X, 0) and (±X, β) lie
+  on the boundary lines, where the stated boundary behaviour gives upper limits <= 0, so '(corners included)' is right. (For large X,
+  (±X, 0) is not in J.) **Correct**, and cleaner than before.
+- **Table 2 caption.** 'All 26 disks with s_A <= 0.4 at n = 40 come from a single sample.' Checked against `code/multiplicity_n40.txt`:
+  P(s_A <= 0.4) = 6.466e-05 corresponds to 26 disks. The per-sample minima of s_A are >= 0.4307 except for one sample, whose minimum is
+  0.2500. **Correct.**
+- **Remark 1.4(a).** c_m is explicit and only C'_m depends on n_m. I re-traced the proof: c^{ML}_m, A(m), C''_m, C_N, c_4, c_5 involve only
+  C_m, C_0, C_1, c_FK, C_B, C_J and absolute numbers, while n_* enters only C'_m = max(28, e^{c_m n_*}). **Correct.**
+- **§1.2 on n^{4−2/15}.** Now 'recorded in [NS20, §1]; that bound follows from the proof of [NS09], which gives c(ε) ≳ ε^{15} with a
+  prefactor independent of ε for the concentration around the median.' This agrees with NS20 lines 170–175. In NS09 the exceptional set has
+  probability <= 2e^{−cτ^2 n} + e^{−cn}, and the only ε-dependent prefactor comes from the 'for large n' step in §4.1, which can be removed
+  trivially (as in Lemma 6.1: if P(E) >= 1/4, the bound is trivial). **Accurate.** (Optional: add 'after the trivial modification for
+  small n, cf. Lemma 6.1'.)
+- **§1.3:** 'this is the outcome of the optimisation in [NS09, §4.4]'. Matches NS09 §4.4 (tau^2 = m ≃ eps^{15}, alpha ≃ eps^6). **Correct.**
+- **Notation (O1).** The point set of Lemma 4.2 is now Q (also in the proof of Theorem 1.2; no stale P left). In Lemma 7.1 the interval is
+  J = [b − l, b + l] and the distance is d_0. Lemma 7.2 now uses b = φ_0 + 2jl and d_0 = 2|j|l, which gives K = K_j exactly. The
+  dummy inequality is now cosh(πx/β) − cos(πy/β) <= 2e^{π|x|/β}. All consistent, with no stale D/c. (Optional, cosmetic: in that
+  inequality the letter x is then applied at x − Re ζ; 'for real t' would avoid reusing x.)
+- **Lemma 7.6:** the sentence that n_m is not explicit is correct.
+
+### Build, metadata, writing rule
+- Fresh pdflatex build in /tmp (3 passes): **clean log** (no errors, warnings, overfull/underfull boxes or undefined references),
+  **19 pages**. Page 19 holds the last two references. The shipped `main.pdf` is text-identical to the fresh build (pdftotext diff empty).
+- PDF metadata: Author 'Curated by Paata Ivanisvili'; Creator and Producer empty; title set. `\author` unchanged and correct.
+- Company/product names: only in the single final acknowledgment line (main.tex line 735); none elsewhere in `main.tex`, `code/`,
+  `REVISIONS.md` or `STATUS.md`.
+
+### Final verdict (re-review): **PASS**
+All six required changes were made as specified. The optional additions are mathematically correct, and the revision introduces no new
+error. The two remaining remarks (the §1.2 parenthetical and the dummy variable in Lemma 7.1) are optional and cosmetic.
