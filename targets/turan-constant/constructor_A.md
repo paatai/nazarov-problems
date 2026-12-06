@@ -192,3 +192,101 @@ out_second_order.txt), $(T-V)/\varepsilon^2$ vs predicted $\gamma_n\sigma^2$: $n
 $n=4$, $x=3$: 3.987/3.994/4.018 vs 3.9875; $n=5$, $x=3$: 47.23/47.52/48.5 vs 47.21 (drift at small ε = grid/conditioning noise;
 the SOCP grid upper bounds bracket the prediction). So the fixed-node bound (4.1) is second-order sharp, as minimax
 perturbation theory predicts.
+
+## 5. Numerics on the exact extremal problem (TC4) [numerical]
+Method (code_A/extremal.py). With $J=[-1,1]$, $I=[-1,x_0]$, $x_0=2r-1$, we compute
+$V(\lambda;x_0)=\sup\{|p(x_0)|:p\in E_\lambda,\sup_J|p|\le1\}$. It is solved as a second-order cone program (CLARABEL) in
+the divided-difference basis, which stays stable as frequencies coalesce, with the constraint $|p|\le1$ imposed on a
+Chebyshev-clustered grid of 300–1000 points of $J$.
+- Reported: the ratio $V/T_{n-1}(x_0)$, where EC $\iff$ ratio $\le1$. "Grid" is the relaxed value, which is $\ge V$ up to
+  solver tolerance. The main number is $|p^*(x_0)|/\max_{\text{fine grid}}|p^*|$ for the grid optimiser $p^*$, using
+  3000–20000 points, so it is $\approx\le V$.
+- The two values agree to about $10^{-5}$ relative in every run.
+- Floating point only. This is not a certificate.
+
+| $n$ | $x_0$ ($r$) | experiment (script, output file) | max ratio found | maximiser |
+|---|---|---|---|---|
+| 3 | 3 (2) | random gaps + Nelder–Mead (search.py, out_s3_x3.txt) | 0.999998 (grid 1.000002) | $\lambda\to0$ (spread $5\cdot10^{-5}$) |
+| 4 | 3 (2) | same (out_s4_x3.txt) | 0.999999 (grid 1.000002) | $\lambda\to0$ (spread $9\cdot10^{-4}$) |
+| 3 | 1.2 / 3 / 9 | grid $(0,a,b)$, $b\in[0.05,30]$ geometric (22 values), $a/b\in[0.02,0.98]$ (13) (grid_n3.py) | 0.99994 / 0.99954 / 0.99580 | smallest spread, $a=b/2$ |
+| 5 | 3 (2) | best shape at fixed spread $\Lambda=0.5,1,2,4,8$ (fixed_spread.py, out_fs_n5_x3.txt) | 0.982, 0.932, 0.753, 0.328, 0.190 | interior cluster at the centre; at $\Lambda=8$: 4-cluster + outlier |
+| 6 | 9 (5) | same (out_fs_n6_x9.txt) | 0.888, 0.632, 0.273, 0.126, 0.057 | central cluster; at $\Lambda\ge2$: cluster + outlier |
+| 4 | 1.2 (1.1) | same (out_fs_n4_x1.2.txt) | 0.9976, 0.9905, 0.9620, 0.8476, 0.7893 | central cluster; at $\Lambda=8$: cluster + outlier |
+
+Observations.
+- (i) EC holds in every run. The supremum is approached only in the polynomial limit; the grid overshoot of
+  $2\cdot10^{-6}$ is discretisation.
+- (ii) At fixed spread the best ratio decreases strictly as the spread grows. The optimal shapes put the interior
+  frequencies in one cluster (minimal $\sigma^2$, consistent with Theorem B).
+- (iii) At large spread the optimum is "$(n-1)$-cluster + one outlier". Its ratio is near
+  $T_{n-2}(x_0)/T_{n-1}(x_0)$: $n=5$, $\Lambda=8$ gives $0.190$ vs $99/577=0.172$; $n=6$, $\Lambda=8$ gives $0.057$ vs
+  $0.056$. So an outlier is close to useless for the extremal problem.
+- (iv) With equal gaps $g$ and $2\pi/g\le|J|$, $|p|$ is periodic and $J$ contains a period, so the ratio is exactly
+  $1/T_{n-1}(x_0)$ (seen in out_s3/out_s4).
+
+## 6. What is missing for S1 / EC
+### 6.1 The open regime
+Theorem A settles every configuration with $\Lambda|I|=o(n)$, and Theorem B settles $\sigma|J|\le\epsilon_0(n,r)$ for
+fixed $n$. Outside these, the best known bound is still Turán's $2e$. So $A_\infty\in[4,2e]$ stays open, and the open
+regime is exactly $\Lambda|I|\ge\kappa(n-1)$ for small fixed $\kappa>0$.
+
+The first configurations outside Theorem A are "$(n-1)$-cluster + one outlier",
+$$p=P+ce^{i\Omega t},\qquad P\in\mathcal E_{n-1}\text{ with spectrum in }[\lambda_c-\delta,\lambda_c+\delta],\qquad\omega:=|\Omega-\lambda_c|.$$
+Numerically these are the extremal shapes at large spread (§5 (iii)). Theorem A covers $\omega L\le\kappa(n-1)/2$
+(then $\Lambda L\le\kappa(n-1)$ if $\delta L\le\kappa(n-1)/2$). The opposite end is covered by:
+
+**Proposition 6.1 (far outlier) [proved].** If $\omega\ell\ge(2n-1)\pi+\delta\ell$, then $|c|\le\sup_J|p|$ and
+$\sup_J|P|\le2\sup_J|p|$. Hence $\sup_I|p|\le(2M+1)\sup_J|p|$, where $M$ is any ratio bound valid for $P$. In particular,
+if $2\delta L\le\kappa(n-2)$, then $\sup_I|p|\le3(A(\kappa)r)^{n-2}\sup_J|p|$ by Corollary A1.
+
+*Proof.* Multiplying by $e^{-i\lambda_ct}$ we may take $\lambda_c=0$. Suppose $\sup_J|p|<|c|$ and put $\xi=\bar c/|c|$,
+$u=\mathrm{Re}(\xi P)$. Then $|u(t)+|c|\cos\Omega t|<|c|$ on $J$.
+- At the points $t_k=k\pi/\Omega\in J$, of which there are at least $\lfloor\omega\ell/\pi\rfloor$, we get
+  $(-1)^ku(t_k)<0$. So $u$ has at least $\lfloor\omega\ell/\pi\rfloor-1$ zeros in $J$.
+- $u\not\equiv0$, since otherwise $|c\cos\Omega t_k|=|c|$ contradicts the strict bound.
+- $u=\frac12(\xi P+\bar\xi\bar P)$ extends to an exponential sum with at most $2n-2$ terms and spread $\le2\delta$. By
+  Langer's lemma it has at most $2n-3+\delta\ell/\pi$ zeros in $J$.
+- These two counts are incompatible when $\omega\ell/\pi\ge2n-1+\delta\ell/\pi$. Hence $|c|\le\sup_J|p|$.
+
+Then $\sup_J|P|\le\sup_J|p|+|c|\le2\sup_J|p|$ and $\sup_I|p|\le\sup_I|P|+|c|$. $\square$
+
+### 6.2 The smallest open case
+**Lemma O (intermediate outlier) [open].** For every $\epsilon>0$ there are $\kappa>0$ and $n_0$ such that, for
+$n\ge n_0$, all $r\ge1$, $2\delta L\le\kappa(n-2)$ and
+$$\tfrac\kappa2(n-1)\le\omega L\le r\bigl((2n-1)\pi+\delta\ell\bigr),$$
+we have $\sup_I|p|\le((4+\epsilon)r)^{n-1}\sup_J|p|$.
+
+Lemma O is necessary for $A_\infty=4$. It is the smallest case covered by none of Theorem A, Proposition 6.1 or
+Turán's lemma: in this window Theorem A only gives $4e^{O(\omega L/n)}$. Evidence:
+- the $n=5$ ($\Lambda=8$, $r=2$) and $n=6$ ($\Lambda=8$, $r=5$) optima of §5 lie inside this window, and their ratios are
+  $0.19$ and $0.057$, far below 1;
+- both ends of the window are proved.
+
+Why the method of Theorem A fails here.
+- $P+ce^{i\Omega z}$ has about $\omega L/2\pi$ zeros near $I$. They lie on the curve $|P(z)|=|c|e^{-\Omega\,\mathrm{Im}z}$,
+  which is near the real axis when $|c|\approx|P|$ on $J$, with spacing $2\pi/\omega$.
+- Zero-by-zero charging costs $\gtrsim\omega L$.
+- Their true joint effect is $\log|1+(c/P)e^{i\Omega t}|=O(1)$ on the set where $|c|\le|P|$. So a proof must treat this
+  regular zero sequence collectively, together with $e^{\beta z}$ and the far zeros, as a sine-type factor.
+
+### 6.3 The general missing statement
+Let $\mathcal Z_m(\Lambda)$ be the class of entire functions $F\not\equiv0$ of order $\le1$ such that:
+- (Z1) every open vertical strip of width $\Delta$ contains at most $m+\Lambda\Delta/2\pi$ zeros;
+- (Z2) $|\Delta\arg F|\le\pi m$ along every zero-free vertical segment.
+
+Facts [proved]:
+- $\overline{\mathcal E_n}\subset\mathcal Z_{n-1}(\Lambda)$, where $\overline{\mathcal E_n}$ is the closure under locally
+  uniform limits $\not\equiv0$ with spreads $\le\Lambda$; it contains the exponential sums with polynomial coefficients
+  of total order $n$. Reasons: for $p\in\mathcal E_n$, (Z1) is Langer's lemma and (Z2) is (L′). Both pass to locally
+  uniform limits, by Hurwitz's theorem for (Z1) and continuity of the argument increment along a zero-free segment
+  for (Z2).
+- The proofs of Theorem A and Theorem A′ use only (Z1), (Z2) and the Hadamard factorisation. They hold verbatim for
+  $F\in\mathcal Z_m(\Lambda)$ with $n-1$ replaced by $m$.
+
+**Lemma Z (discrepancy Remez inequality) [open].** For every $\epsilon>0$ there is $m_0$ such that for all $m\ge m_0$,
+$\Lambda>0$, $F\in\mathcal Z_m(\Lambda)$ and $J\subset I$: $\sup_I|F|\le((4+\epsilon)r)^m\sup_J|F|$.
+
+Lemma Z together with the polynomial lower bound gives $A_\infty=4$, which answers S1. Theorem A is Lemma Z restricted
+to $\Lambda|I|\le\kappa m$ with $\epsilon=\epsilon(\kappa)\to0$. Lemma O is the special case of Lemma Z at the first
+configuration outside that restriction. No counterexample to Lemma Z is known. It is a strengthening of the problem
+rather than a reduction, and a proof would have to exploit the cancellation described in §6.2.

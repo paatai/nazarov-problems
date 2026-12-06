@@ -454,8 +454,9 @@ $\gamma\in(0,1]$, a solution with $x'\notin L^p_{loc}$ whenever $p\ge1/(c_*\gamm
 
 *Proof of Theorem 9.* Same curve as Theorem 1 with geometrically growing amplitudes. Let $\gamma_0=\gamma$, $a=\varepsilon/2$,
 $$C_*:=2^{11/4}e^2\,m_1/J,\qquad \kappa:=\min\Bigl\{2^{1/4},\ \bigl(1-\gamma_0^2/C_*^2\bigr)^{-1/2}\Bigr\}>1,\qquad \Lambda:=\frac{\gamma_0a}{2^{11/4}e\,m_1},\qquad \Lambda_n:=\Lambda\kappa^n,$$
-so that $\sqrt{1-\kappa^{-2}}\le\gamma_0/C_*$ and $\beta:=\log_2\kappa$. Note $\beta\ge c_*\gamma_0^2$ with $c_*=\min\{\frac14,(2C_*^2\ln 2)^{-1}\}$... more
-precisely $\log_2\kappa\ge\min\{\frac14,\ -\frac12\log_2(1-\gamma_0^2/C_*^2)\}\ge\min\{\frac14,\ \gamma_0^2/(2C_*^2\ln2)\}$. Put
+so that $\sqrt{1-\kappa^{-2}}\le\gamma_0/C_*$, and put $\beta:=\log_2\kappa$. Since $-\log(1-u)\ge u$ and $\gamma_0\le1$,
+$\beta=\min\{\frac14,-\frac12\log_2(1-\gamma_0^2/C_*^2)\}\ge\min\{\frac14,\gamma_0^2/(2C_*^2\ln2)\}\ge c_*\gamma_0^2$ with
+$c_*:=\min\{\frac14,(2C_*^2\ln2)^{-1}\}$. Put
 $$x(t):=ae^{-t}e_0+\sum_{n\ge1}\Lambda_n\alpha_nZ(\tau_n(t))e_n,\qquad g(t):=\sum_{n\ge1}\Lambda_n\alpha_n\psi(\tau_n(t))e_n,\qquad \tau_n(t)=2^n(t-1)+2 .$$
 Since $\kappa^2\le\sqrt2<4$, $\sum_n\Lambda_n^2\alpha_n^2<\infty$, so Steps 1, 2, 5, 6 of Theorem 1 go through verbatim (coefficient bounds
 $\Lambda_n\alpha_nM_0$ for $x$, and $\Lambda_n\alpha_nM_0$ for the derivatives of the coefficients of $Ax$; for $t\ge1+\delta$ the derivatives of
@@ -464,7 +465,7 @@ and $\|x(t)-ae^{-t}e_0\|\le\Lambda M_0(\sum_n(\sqrt2/4)^n)^{1/2}\le\Lambda M_0\l
 Step 5 for $t\ge1$; so $\|x(t)\|\le\varepsilon e^{-t}$. It remains to prove the chord condition $\|g(s)-g(t)\|\le\gamma_0\|x(s)-x(t)\|$ and the
 lower bounds.
 
-*Reduction to $s<t\le1$.* Let $s<t$; if $s\ge1$ both sides vanish/are nonnegative. Otherwise put $\tilde t:=\min\{t,1\}$ and
+*Reduction to $s<t\le1$.* Let $s<t$; if $s\ge1$, then $g(s)=g(t)=0$ and there is nothing to prove. Otherwise put $\tilde t:=\min\{t,1\}$ and
 $\tilde\rho:=1-s>0$; then $g(t)=g(\tilde t)$. Write $\zeta_m(r):=\Lambda_m\alpha_mZ(\tau_m(r))$. For $m$ with $\alpha_m\ge4\tilde\rho$ and
 $r\ge s\ge1-\alpha_m/4$ we have $\tau_m(r)\ge\frac74\ge1$, so $\zeta_m(r)=\Lambda_m\alpha_mJe^{-\tau_m(r)}$ is decreasing on $[s,\infty)$ with
 $|\zeta_m'(r)|=\Lambda_mJe^{-\tau_m(r)}\ge\Lambda_mJe^{-2}$ for $r\in[s,1]$ (there $\tau_m(r)\le2$). Hence
@@ -489,9 +490,11 @@ $$\frac{\|g(s)-g(t)\|}{\|x(s)-x(t)\|}\le\frac{2m_1\Lambda\kappa^{\tilde N+2}}{Je
 If $\kappa^{2M}<2$ or $M\le0$: $\kappa^{\tilde N+2}<\kappa^5\max\{1,\kappa^M\}<2^{5/4}\sqrt2$, so by (8.1) (clock part) and (8.2) the ratio is
 $\le2^{11/4}e\,m_1\Lambda/a=\gamma_0$. This proves the chord condition for all $s,t\ge0$; Lemma R gives $\mathcal G$.
 
-*Lower bounds.* For $0<h=|t-1|\le\frac12$ and every $m$ with $\alpha_m>h$, $\tau_m(t)\in(1,3)$ and $|\zeta_m'(t)|=\Lambda_mJe^{-\tau_m(t)}\ge\Lambda_mJe^{-3}$,
-so $\|x'(t)\|^2\ge\Lambda^2J^2e^{-6}\sum_{m<\log_2(1/h)}\kappa^{2m}\ge\Lambda^2J^2e^{-6}\kappa^{2(\log_2(1/h)-1)}=\Lambda^2J^2e^{-6}\kappa^{-2}h^{-2\beta}$. Similarly, Step 7 of
-Theorem 1 gives $\|x(1\pm h)-x(1)\|^2\ge(1-e^{-1})^2e^{-4}J^2h^2\sum_{m\le\log_2(1/h)}\Lambda_m^2\ge c^2h^{2-2\beta}$. $\square$
+*Lower bounds.* For $0<h=|t-1|\le\frac12$ and every $m\ge1$ with $\alpha_m\ge h$ (there are $\lfloor\log_2(1/h)\rfloor\ge1$ of them),
+$\tau_m(t)\in[1,3]$ and $|\zeta_m'(t)|=\Lambda_mJe^{-\tau_m(t)}\ge\Lambda_mJe^{-3}$ (one-sided derivatives at the shell endpoints), so
+$\|x'(t)\|^2\ge\Lambda^2J^2e^{-6}\kappa^{2\lfloor\log_2(1/h)\rfloor}\ge\Lambda^2J^2e^{-6}\kappa^{-2}h^{-2\beta}$. Similarly, Step 7 of Theorem 1 (with
+$\Lambda_m$ in place of $\Lambda$) gives $\|x(1\pm h)-x(1)\|^2\ge(1-e^{-1})^2e^{-4}J^2h^2\Lambda^2\kappa^{2\lfloor\log_2(1/h)\rfloor}\ge c^2h^{2-2\beta}$, with
+$c:=(1-e^{-1})e^{-2}J\Lambda\kappa^{-1}$. $\square$
 
 **Remark 9.1.** The construction exploits that the chord condition is relative: near $t=1$ the earlier shells make $x$ move at speed
 $\asymp(\sum_{m\le n}\Lambda_m^2)^{1/2}$, which permits a forcing of size $\asymp\gamma\times$ that speed in the next shell. Each shell
