@@ -177,7 +177,7 @@ Section~\ref{s:prelim} collects the tools: the reduction lemma, two lemmas on or
 \section{Preliminaries}\label{s:prelim}
 
 \subsection{Conventions}
-All Hilbert spaces are real and separable unless stated otherwise, and $\ip{\cdot}{\cdot}$ denotes the inner product. For functions of one real variable with values in a Hilbert space we use the following standard facts, which follow from the scalar case by applying continuous linear functionals. If $f\colon[a,b]\to\HH$ is continuous, and $C^1$ on each interval of a finite partition of $[a,b]$, then $f(b)-f(a)=\int_a^bf'$. A function $f\in L^2_{\loc}(I;\HH)$ on an open interval $I$ belongs to $H^1_{\loc}(I;\HH)$ if and only if it coincides almost everywhere with a function $\tilde f$ such that $\tilde f(t)-\tilde f(s)=\int_s^tv$ for all $s,t\in I$, for some $v\in L^2_{\loc}(I;\HH)$; then $v$ is the weak derivative of $f$. If $A$ is bounded and $f\in H^1_{\loc}$, then $(Af)'=Af'$. For $u\in\R$ and $T\ge0$ we write $\pi_{[S,T]}(u):=\min\{\max\{u,S\},T\}$ for the projection of $u$ onto $[S,T]$.
+All Hilbert spaces are real and separable unless stated otherwise, and $\ip{\cdot}{\cdot}$ denotes the inner product. For functions of one real variable with values in a Hilbert space we use the following standard facts, which follow from the scalar case by applying continuous linear functionals. If $f\colon[a,b]\to\HH$ is continuous, and $C^1$ on each interval of a finite partition of $[a,b]$, then $f(b)-f(a)=\int_a^bf'$. A function $f\in L^2_{\loc}(I;\HH)$ on an open interval $I$ belongs to $H^1_{\loc}(I;\HH)$ if and only if it coincides almost everywhere with a function $\tilde f$ such that $\tilde f(t)-\tilde f(s)=\int_s^tv$ for all $s,t\in I$, for some $v\in L^2_{\loc}(I;\HH)$; then $v$ is the weak derivative of $f$. If $A$ is bounded and $f\in H^1_{\loc}$, then $(Af)'=Af'$. For real numbers $S\le T$ and $u$ we write $\pi_{[S,T]}(u):=\min\{\max\{u,S\},T\}$ for the projection of $u$ onto $[S,T]$.
 
 \subsection{Lipschitz extension and the reduction lemma}
 
@@ -233,7 +233,7 @@ Throughout the paper, $\psi(v):=\exp(-1/(v(1-v)))$ for $0<v<1$ and $\psi(v):=0$ 
 \[
 M_0:=\max\psi=\psi(\tfrac12)=e^{-4},\qquad m_1:=\max|\psi'|,\qquad J:=\int_0^1e^v\psi(v)\,dv,\qquad q_*:=4e^{-4}\int_0^1\psi(v)\,dv .
 \]
-Numerically, $m_1=0.07757846\ldots$, $J=0.01170153\ldots$, $\int_0^1\psi=0.00702986\ldots$ and $q_*=5.1503\ldots\cdot10^{-4}$ (see Section~\ref{s:numerics}). For $\rho\ge1$ let
+Numerically, $m_1=0.07757846\ldots$, $J=0.01170153\ldots$, $\int_0^1\psi=0.00702985\ldots$ and $q_*=5.1502\ldots\cdot10^{-4}$ (see Section~\ref{s:numerics}). For $\rho\ge1$ let
 \[
 Z_\rho(\tau):=\rho\int_{-\infty}^{\tau}e^{-\rho(\tau-v)}\psi(v)\,dv,\qquad J_\rho:=\rho\int_0^1e^{\rho v}\psi(v)\,dv,\qquad Z:=Z_1,\quad J=J_1 .
 \]
@@ -265,7 +265,7 @@ Let $E$ be the spectral measure of the bounded self-adjoint operator $A$. For a 
 \end{lemma}
 
 \begin{proof}
-(a) and (c) are standard: $\|f(A_W)u\|^2=\int_W|f|^2\,d\mu_u$, where $\mu_u(\cdot)=\ip{E(\cdot)u}{u}$ has total mass $\|u\|^2$ on $W$. (b) If $0$ is not an accumulation point of $\sigma(A)$, there is $\delta>0$ with $\sigma(A)\cap(-\delta,\delta)\subseteq\{0\}$. Then $\ker A=\Ran E(\{0\})$, and $\|Au\|\ge\delta\|u\|$ for $u\in(\ker A)^\perp=\Ran E(\R\setminus\{0\})$; so $\Ran A=A((\ker A)^\perp)$ is closed. Conversely, if $\lambda_k\in\sigma(A)\setminus\{0\}$ are distinct and $\lambda_k\to0$, choose disjoint open intervals $U_k\ni\lambda_k$ with $0\notin\overline{U_k}$ and $\sup_{U_k}|\lambda|\to0$, and unit vectors $u_k\in\Ran E(U_k)$, by (a). Then $u_k\in(\ker A)^\perp$ and $\|Au_k\|\to0$, so $A$ is not bounded below on $(\ker A)^\perp$, and $\Ran A$ is not closed. (d) For $t,t+h\in I$, by (c) and the mean value theorem,
+(a) and (c) are standard: $\|f(A_W)u\|^2=\int_W|f|^2\,d\mu_u$, where $\mu_u(\cdot)=\ip{E(\cdot)u}{u}$ has total mass $\|u\|^2$ on $W$. (b) If $0$ is not an accumulation point of $\sigma(A)$, there is $\delta>0$ with $\sigma(A)\cap(-\delta,\delta)\subseteq\{0\}$. Then $\ker A=\Ran E(\{0\})$, and $\|Au\|\ge\delta\|u\|$ for $u\in(\ker A)^\perp=\Ran E(\R\setminus\{0\})$; so $\Ran A=A((\ker A)^\perp)$ is closed. Conversely, if $\lambda_k\in\sigma(A)\setminus\{0\}$ are distinct and $\lambda_k\to0$, choose disjoint open intervals $U_k\ni\lambda_k$ with $0\notin\overline{U_k}$ and $\sup_{U_k}|\lambda|\to0$, and unit vectors $u_k\in\Ran E(U_k)$, by (a). Then $u_k\in(\ker A)^\perp$ and $\|Au_k\|\to0$, so $A$ is not bounded below on $(\ker A)^\perp$, and $\Ran A$ is not closed by the open mapping theorem. (d) For $t,t+h\in I$, by (c) and the mean value theorem,
 \[
 \Bigl\|\frac{f(t+h,A_W)u-f(t,A_W)u}{h}-\partial_tf(t,A_W)u\Bigr\|\le\sup_{\alpha\in W}\,\sup_{|\theta|\le|h|}|\partial_tf(t+\theta,\alpha)-\partial_tf(t,\alpha)|\,\|u\|,
 \]
@@ -366,7 +366,7 @@ x_n(s)-x_n(t)\ge\Lambda J\alpha_n\bigl(e^{-\tau_n(s)}-e^{-\tau_n(\tilde t)}\bigr
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:A}}
-By Lemmas~\ref{lem:A-reg} and~\ref{lem:A-chord}, \eqref{eq:A-size}, and since $g=0$ on $[1,\infty)$, Lemma~\ref{lem:reduction} applies with $\Lambda=\gamma_0\le\gamma$ and gives $\cG$ satisfying \eqref{eq:Hg} and (i). Property (ii) is \eqref{eq:A-size} together with Lemma~\ref{lem:A-reg}: $\|x\|_{H^1}^2\le\frac12(1+\frac1{2\sqrt3})^2a^2+a^2<4a^2=\eps^2$. Property (iii) is in Lemma~\ref{lem:A-reg}.
+By Lemmas~\ref{lem:A-reg} and~\ref{lem:A-chord}, \eqref{eq:A-size}, and since $g=0$ on $[1,\infty)$, Lemma~\ref{lem:reduction} applies with the constant $\gamma_0\le\gamma$ in \eqref{eq:chord} and gives $\cG$ satisfying \eqref{eq:Hg} and (i). Property (ii) is \eqref{eq:A-size} together with Lemma~\ref{lem:A-reg}: $\|x\|_{H^1}^2\le\frac12(1+\frac1{2\sqrt3})^2a^2+a^2<4a^2=\eps^2$. Property (iii) is in Lemma~\ref{lem:A-reg}.
 
 (iv) Let $0<h\le\frac12$ and $N:=\lfloor\log_2(1/h)\rfloor\ge1$. For $s=1-h$ we have $N(s)=N$, and Lemma~\ref{lem:A-free} with $t=1$ gives $\|x(1-h)-x(1)\|\ge(\sum_{n\le N}|x_n(1-h)-x_n(1)|^2)^{1/2}\ge\Lambda Je^{-2}hN^{1/2}$. For the right increment, if $n\le N$ then $h/\alpha_n\le1$ and $\tau_n(1)=2$, so
 \[
@@ -457,7 +457,7 @@ For the size, $\|ae^{-t/A_0}e_0\|\le ae^{-t/d_0}$. In case (P), for $t\ge t_0$ t
 \subsection{Proof of Theorem~\ref{thm:B}}
 Lemmas~\ref{lem:B-reg} and~\ref{lem:B-chord} and $g=0$ on $[T,\infty)$ allow us to apply Lemma~\ref{lem:reduction}, which gives $\cG$ and (i). Property (ii) follows from Lemma~\ref{lem:B-chord}, since $\frac87a=\frac47\eps$ and $1/d_0=3/(4\lambda_0)$. Property (iii) is in Lemma~\ref{lem:B-reg}.
 
-(iv) Let $h_0:=b_1/2$, $K(h):=\#\{k\ge1:b_k\ge2h\}$ and $c:=(1-e^{-1})\Lambda q_*$. Consider case (P) and let $0<h\le h_0$ and $k$ with $b_k\ge2h$. For the left increment, $(t_0-h-s_k)/b_k=2-h/b_k\ge1$, so both $t_0-h$ and $t_0$ lie in the free regime of $F_k$, and for $\alpha\in W_k$, by Lemma~\ref{lem:profile}(c),(d),
+(iv) Let $h_0:=\frac12\min\{b_1,t_0\}$, $K(h):=\#\{k\ge1:b_k\ge2h\}$ and $c:=(1-e^{-1})\Lambda q_*$. Consider case (P) and let $0<h\le h_0$ and $k$ with $b_k\ge2h$. For the left increment, $(t_0-h-s_k)/b_k=2-h/b_k\ge1$, so both $t_0-h$ and $t_0$ lie in the free regime of $F_k$, and for $\alpha\in W_k$, by Lemma~\ref{lem:profile}(c),(d),
 \[
 F_k(t_0-h,\alpha)-F_k(t_0,\alpha)=\Lambda b_kJ_\rho e^{-2\rho}\bigl(e^{\rho h/b_k}-1\bigr)\ge\Lambda\rho J_\rho e^{-2\rho}h\ge\Lambda q_*h .
 \]
@@ -538,9 +538,9 @@ is a solution. It is Lipschitz, as Proposition~\ref{prop:D}(a) predicts, but not
 
 The proofs above are complete and do not depend on computation. As a check on the constructions, the directory \nolinkurl{code/} that accompanies the source of this paper contains short scripts, with their outputs, that evaluate truncations of the curves of Theorems~\ref{thm:A}--\ref{thm:C} and test the inequalities proved above on many pairs of times. The responses $Z_\rho$ are tabulated by the trapezoidal rule. The script \nolinkurl{constants.py} computes the constants of Section~\ref{ss:profile} and confirms the arithmetic of the elementary numerical inequalities used in the proofs.
 
-\emph{Theorem~\ref{thm:A}} (\nolinkurl{check_thmA.py}; modes $n\le40$, $a=\frac12$). Over about $1.2\cdot10^5$ pairs, concentrated near $t=1$ and near the ends of the bumps, and $5000$ pairs $(s,\infty)$, the largest chord ratio $\|g(s)-g(t)\|/\|x(s)-x(t)\|$ found is $0.24992$ for $\gamma_0=\frac14$ and $0.99546$ for $\gamma_0=1$, below the bound $\gamma_0$ of Lemma~\ref{lem:A-chord}. The residual of $(Ax)'+x-g$, computed by central differences, is at most $5.3\cdot10^{-9}$ relative to $a+\Lambda$, and $\max_t\|x(t)\|e^t=0.50009$, below the bound $(1+\frac1{2\sqrt3})a=0.64434$. The inequalities of Theorem~\ref{thm:A}(iv),(v) hold at all tested scales $|t-1|=2^{-k}$, $k\le36$, with large margins. At these scales the clock dominates the increments, while the component of $x(1-h)-x(1)$ orthogonal to $e_0$, divided by $h$, grows from $6.8\cdot10^{-3}$ at $h=\frac12$ to $2.36\cdot10^{-2}$ at $h=2^{-36}$ (for $\gamma_0=1$), roughly like $(\log(1/h))^{1/2}$.
+\emph{Theorem~\ref{thm:A}} (\nolinkurl{check_thmA.py}; modes $n\le40$, $a=\frac12$). Over about $1.2\cdot10^5$ pairs, concentrated near $t=1$ and near the ends of the bumps, and $5000$ pairs $(s,\infty)$, the largest chord ratio $\|g(s)-g(t)\|/\|x(s)-x(t)\|$ found is $0.24992$ for $\gamma_0=\frac14$ and $0.99546$ for $\gamma_0=1$, below the bound $\gamma_0$ of Lemma~\ref{lem:A-chord}. The residual of $(Ax)'+x-g$, computed by central differences, is at most $5.3\cdot10^{-9}$ relative to $a+\Lambda$, and $\max_t\|x(t)\|e^t=0.50009$, below the bound $(1+\frac1{2\sqrt3})a=0.64434$. The inequalities of Theorem~\ref{thm:A}(iv),(v) hold at all tested scales $|t-1|=2^{-k}$, $k\le36$, with large margins. At these scales the clock dominates the increments, while the component of $x(1-h)-x(1)$ orthogonal to $e_0$, divided by $h$, grows from $6.8\cdot10^{-3}$ at $h=\frac12$ to $2.36\cdot10^{-2}$ at $h=2^{-36}$ (for $\gamma_0=1$); at $h=2^{-36}$ it is $1.05$ times the lower bound $\Lambda Je^{-2}(\log_2(1/h))^{1/2}$ given by Lemma~\ref{lem:A-free}.
 
-\emph{Theorem~\ref{thm:B}} (\nolinkurl{check_thmB.py}). In a diagonal model with $\lambda_0=1$ and $\lambda_k=4^{-k}$, $k\le18$, each window is spanned by three eigenvectors, with eigenvalues at its two endpoints and at $\frac34$ of it, and $e_k$ is the normalized sum, so that the spectral measure of $e_k$ is spread over $W_k$. The largest chord ratios found are $0.1326$ and $0.5287$ in case (P), and $0.0748$ and $0.3083$ in case (N), for $\gamma_0=\frac14$ and $\gamma_0=1$; the residual of the equation is at most $2.5\cdot10^{-9}$, and $\|x(t)\|e^{3t/4}\le\frac12$.
+\emph{Theorem~\ref{thm:B}} (\nolinkurl{check_thmB.py}). In a diagonal model with $\lambda_0=1$ and $\lambda_k=4^{-k}$, $k\le18$, each window is spanned by three eigenvectors, with eigenvalues at its two endpoints and at $\frac34$ of it, and $e_k$ is the normalized sum, so that the spectral measure of $e_k$ is spread over $W_k$. The largest chord ratios found are $0.1326$ and $0.5287$ in case (P), and $0.0748$ and $0.3083$ in case (N), for $\gamma_0=\frac14$ and $\gamma_0=1$; the residual of the equation is at most $2.5\cdot10^{-9}$, and $\max_t\|x(t)\|e^{3t/4}=0.500000$ to six digits, below the bound $\frac87a=0.5714$ of Lemma~\ref{lem:B-chord}.
 
 \emph{Theorem~\ref{thm:C}} (\nolinkurl{check_thmC.py}; modes $n\le48$, attached to $t_1,\dots,t_6=\frac32,\frac54,\frac74,\frac98,\frac{11}8,\frac{13}8$). The largest chord ratios found are $0.0709$ and $0.2646$, below the bounds $\gamma_0/\sqrt3=0.1443$ and $0.5774$, and the left increments at $t_1,t_2,t_3$ exceed the lower bound $\Lambda_jJe^{-2}hK_j(h)^{1/2}$ for all tested $h\ge2^{-42}$.
 
@@ -601,7 +601,7 @@ Let $B(t)u:=\ip{u}{z(t)}\chi(t)w(t)/\|z(t)\|^2$ if $z(t)\ne0$, and $B(t):=0$ oth
 \emph{Step 3: a fixed point.} Taking Fourier transforms, $(i\omega A+I)\hat z=\widehat{\mathcal Bz+f}$, so $z=T_A(\mathcal Bz+f)$. Let $X:=L^2\cap L^p(\R;\HH)$ with the norm $\max\{\|\cdot\|_{L^2},\|\cdot\|_{L^p}\}$, a Banach space containing $f$. By Lemma~\ref{lem:multiplier}, the affine map $\Phi(u):=T_A(\mathcal Bu+f)$ maps $X$ into $X$ and is Lipschitz with constant at most $\gamma\max\{1,C_p\}\le\frac12$. Let $\tilde z\in X$ be its fixed point. On $L^2$, $\Phi$ is a contraction with constant $\gamma<1$, and both $z$ and $\tilde z$ are fixed points in $L^2$; so $z=\tilde z\in L^p$, with $\|z\|_X\le2\max\{\|f\|_{L^2},C_p\|f\|_{L^p}\}$. Since $z=x'$ on $(\delta,\infty)$, the theorem follows, and $\|x(t)-x(s)\|\le\|x'\|_{L^p((\delta,\infty))}|t-s|^{1-1/p}$ for $s,t\ge\delta$.
 \end{proof}
 
-For $p\le2$ the conclusion holds with $\gamma=\frac14$ by Lemma~\ref{lem:NZH1}. For $p=\infty$ it fails for every $\gamma>0$, by Theorem~\ref{thm:A}. The same proof with $\cG\in C^1$ and $\sup\|D\cG\|\le\gamma_p$ gives nothing more, since $B(t)$ is then $D\cG(x(t))$, still only a bounded measurable family; this is consistent with Corollary~\ref{cor:C1}.
+For $p=2$ the conclusion holds with $\gamma=\frac14$ by Lemma~\ref{lem:NZH1}. For $p=\infty$ it fails for every $\gamma>0$, by Theorem~\ref{thm:A}. The same proof with $\cG\in C^1$ and $\sup\|D\cG\|\le\gamma_p$ gives nothing more, since $B(t)$ is then $D\cG(x(t))$, still only a bounded measurable family; this is consistent with Corollary~\ref{cor:C1}.
 
 \section{Power-law blow-up and the threshold \texorpdfstring{$\gamma_p$}{gamma p}}\label{s:power}
 
@@ -701,7 +701,7 @@ The map $t\mapsto x(t)$, extended by $x(\infty):=0$, is continuous on $[0,\infty
 
 \emph{Continuity of $D$.} On $x([0,1))$, which is relatively open in $S$, $D$ is continuous because $x'$ and $g'$ are continuous on $[0,1)$ and $\|x'\|\ge ae^{-1}$ there. On the relatively open set $x((1,\infty])$, $D=0$. At $x(1)$ we have $D(x(1))=0$, and $\|D(x(t))\|\le\|g'(t)\|/\|x'(t)\|\le(e^2m_1/J)N(t)^{-1/2}\to0$ as $t\uparrow1$, by Lemma~\ref{lem:local}.
 
-\emph{Strict derivatives.} Let $z=x(t_*)$ with $t_*<1$, and let $\eps'>0$. Choose $\eta>0$ such that $\|x'(r)-x'(t_*)\|\le\eps'$ and $\|g'(r)-g'(t_*)\|\le\eps'$ for $r\in[0,1)$ with $|r-t_*|\le\eta$. For such $r,s$, using $D(z)x'(t_*)=g'(t_*)$,
+\emph{Strict derivatives.} Let $z=x(t_*)$ with $t_*<1$, and let $\eps'>0$. Choose $\eta\in(0,1-t_*)$ such that $\|x'(r)-x'(t_*)\|\le\eps'$ and $\|g'(r)-g'(t_*)\|\le\eps'$ for $r\in[0,1)$ with $|r-t_*|\le\eta$. For such $r,s$, using $D(z)x'(t_*)=g'(t_*)$,
 \[
 f(x(r))-f(x(s))-D(z)\bigl(x(r)-x(s)\bigr)=\int_s^r\bigl(g'(u)-g'(t_*)\bigr)\,du-D(z)\int_s^r\bigl(x'(u)-x'(t_*)\bigr)\,du ,
 \]

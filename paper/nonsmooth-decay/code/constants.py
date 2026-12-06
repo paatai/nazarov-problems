@@ -96,7 +96,7 @@ report("sup_a a^-2 e^(-1/a) = 4/e^2 (grid)", mp.nstr(f2, 12), abs(f2 - 4 * exp(-
 report("Hoermander constant 16/e^2", mp.nstr(16 * exp(-2), 12), True)
 
 print()
-print("== Section 9 (Theorem 9.1 and Corollary 9.4; pending section) ==")
+print("== Section 9 (Theorem 9.1 and Corollary 9.2; pending section) ==")
 Cstar = 4 * E**2 * m1 / J
 cstar = log(1 + Cstar**-2) / (2 * log(2))
 report("C_* = 4 e^2 m1 / J", mp.nstr(Cstar, 12), Cstar >= 1)

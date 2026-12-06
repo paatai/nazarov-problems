@@ -1,0 +1,48 @@
+== Section 2.4: the profile psi ==
+M0 = max psi = psi(1/2) = e^-4: 0.0183156388887342   [OK]
+m1 = max|psi'| (critical point of psi' at v = 0.303340053405): 0.0775784604343482   [OK]
+M0 <= m1/2: 0.01831563889 <= 0.03878923022   [OK]
+J = int_0^1 e^v psi(v) dv: 0.0117015339198399   [OK]
+int_0^1 psi(v) dv: 0.00702985840660966   [OK]
+J <= (e-1) M0: 0.01170153392 <= 0.03147142948   [OK]
+m1/J: 6.62976845308   [OK]
+q_* = 4 e^-4 int psi: 0.000515025392058   [OK]
+min over rho in [1,2] (grid step 0.01) of rho J_rho e^(-2 rho), attained at rho = 2.0: 0.00145436647417   [OK]
+J_rho <= (e^rho - 1) M0 at rho = 2: 0.03970285948 <= 0.1170196443   [OK]
+
+== Section 3 (Theorem A) ==
+1 + 1/(2 sqrt 3) < 2  (size bound with a = eps/2): 1.28867513459   [OK]
+sum_{j>=0} exp(-2^(j+1)) <= 1  (upper bound for ||x'||): 0.153986497288   [OK]
+1 - e^-1 >= e^-1: 0.6321205588   [OK]
+
+== Section 4 (Theorem B) ==
+(1/8) sqrt(16/15) < 1/7  (shells part of the size bound): 0.129099444874   [OK]
+(8/7)(1/2) < 1: 0.5714285714   [OK]
+
+== Section 5 (Theorem C) ==
+1 + 1/6 < 2: 1.166666667   [OK]
+sum_j 4^-j = 1/3 and sum_{n>=1} 4^-n = 1/3: exact   [OK]
+
+== Lemma 8.1 (kernel bounds; pending section) ==
+sup_a a^-1 e^(-1/a) = 1/e (grid): 0.367879441171   [OK]
+sup_a a^-2 e^(-1/a) = 4/e^2 (grid): 0.541341132946   [OK]
+Hoermander constant 16/e^2: 2.16536453179   [OK]
+
+== Section 9 (Theorem 9.1 and Corollary 9.2; pending section) ==
+C_* = 4 e^2 m1 / J: 195.950924091   [OK]
+c_* = ln(1 + C_*^-2) / (2 ln 2): 1.87864298934e-5   [OK]
+c_*^(-1/2): 230.716084109   [OK]
+2 sqrt(2) kappa <= 4 for kappa <= sqrt(2): exact   [OK]
+1/C_*^2 <= 1/2 (so kappa^2 = 1 + gamma^2/C_*^2 <= 2): 2.60439e-5   [OK]
+sum_{n>=1} (kappa^2/4)^n <= 1 for kappa^2 <= 2: exact (geometric series with ratio <= 1/2)   [OK]
+1 + 1/(8 sqrt 2) < 2: 1.088388348   [OK]
+  gamma = 1.0: beta = (1/2) log2(1 + gamma^2/C_*^2) >= c_* gamma^2: 1.878643e-5 >= 1.878643e-5   [OK]
+  gamma = 0.1: beta = (1/2) log2(1 + gamma^2/C_*^2) >= c_* gamma^2: 1.8786672e-7 >= 1.878643e-7   [OK]
+  gamma = 0.01: beta = (1/2) log2(1 + gamma^2/C_*^2) >= c_* gamma^2: 1.8786675e-9 >= 1.878643e-9   [OK]
+
+== Proposition 11.1 (the spirals of the companion paper; pending section) ==
+4k^2/pi + k^2 + k + sqrt(1+k^2)(1 + k^2/q) at k = 1/8, q = 7/8: 1.18629769747   [OK]
+2 q^-2 <= 3 at q = 7/8: 2.61224489796   [OK]
+e^(-2 pi^2) q^-2 < 1 at q = 7/8 (L >= 2 pi^2): 3.49425e-9   [OK]
+
+All checks passed.
