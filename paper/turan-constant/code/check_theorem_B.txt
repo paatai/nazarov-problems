@@ -1,0 +1,27 @@
+n = 3, mu proportional to ['-3.0', '1.0', '2.0']
+   x = 1.5: gamma_n(x) = 0.234375
+      sigma = 0.2:  (T - S)/sigma^2 = 0.234257487,  (T - L)/sigma^2 = 0.234257895,  (T - S - gamma sigma^2)/sigma^4 = -0.00293783
+      sigma = 0.1:  (T - S)/sigma^2 = 0.2343456829,  (T - L)/sigma^2 = 0.2343457083,  (T - S - gamma sigma^2)/sigma^4 = -0.00293171
+      sigma = 0.05:  (T - S)/sigma^2 = 0.2343676745,  (T - L)/sigma^2 = 0.2343676761,  (T - S - gamma sigma^2)/sigma^4 = -0.00293019
+   x = 3.0: gamma_n(x) = 6.0
+      sigma = 0.2:  (T - S)/sigma^2 = 5.970051925,  (T - L)/sigma^2 = 5.970064386,  (T - S - gamma sigma^2)/sigma^4 = -0.748702
+      sigma = 0.1:  (T - S)/sigma^2 = 5.992503253,  (T - L)/sigma^2 = 5.99250403,  (T - S - gamma sigma^2)/sigma^4 = -0.749675
+      sigma = 0.05:  (T - S)/sigma^2 = 5.998125203,  (T - L)/sigma^2 = 5.998125252,  (T - S - gamma sigma^2)/sigma^4 = -0.749919
+n = 4, mu proportional to ['-3.0', '-1.0', '0.0', '4.0']
+   x = 1.5: gamma_n(x) = 0.375
+      sigma = 0.2:  (T - S)/sigma^2 = 0.3748437568,  (T - L)/sigma^2 = 0.3748648695,  (T - S - gamma sigma^2)/sigma^4 = -0.00390608
+      sigma = 0.1:  (T - S)/sigma^2 = 0.3749609379,  (T - L)/sigma^2 = 0.3749662125,  (T - S - gamma sigma^2)/sigma^4 = -0.00390621
+      sigma = 0.05:  (T - S)/sigma^2 = 0.3749902344,  (T - L)/sigma^2 = 0.3749915528,  (T - S - gamma sigma^2)/sigma^4 = -0.00390624
+   x = 3.0: gamma_n(x) = 21.0
+      sigma = 0.2:  (T - S)/sigma^2 = 20.92388838,  (T - L)/sigma^2 = 20.9241217,  (T - S - gamma sigma^2)/sigma^4 = -1.90279
+      sigma = 0.1:  (T - S)/sigma^2 = 20.98094616,  (T - L)/sigma^2 = 20.98100424,  (T - S - gamma sigma^2)/sigma^4 = -1.90538
+      sigma = 0.05:  (T - S)/sigma^2 = 20.99523492,  (T - L)/sigma^2 = 20.99524942,  (T - S - gamma sigma^2)/sigma^4 = -1.90603
+n = 5, mu proportional to ['-4.0', '-1.0', '0.0', '2.0', '3.0']
+   x = 1.5: gamma_n(x) = 0.65625
+      sigma = 0.2:  (T - S)/sigma^2 = 0.6560044686,  (T - L)/sigma^2 = 0.6560370911,  (T - S - gamma sigma^2)/sigma^4 = -0.00613829
+      sigma = 0.1:  (T - S)/sigma^2 = 0.6561886094,  (T - L)/sigma^2 = 0.6561967681,  (T - S - gamma sigma^2)/sigma^4 = -0.00613906
+      sigma = 0.05:  (T - S)/sigma^2 = 0.6562346519,  (T - L)/sigma^2 = 0.6562366917,  (T - S - gamma sigma^2)/sigma^4 = -0.00613926
+   x = 3.0: gamma_n(x) = 81.6
+      sigma = 0.2:  (T - S)/sigma^2 = 81.39402711,  (T - L)/sigma^2 = 81.3948257,  (T - S - gamma sigma^2)/sigma^4 = -5.14932
+      sigma = 0.1:  (T - S)/sigma^2 = 81.54845171,  (T - L)/sigma^2 = 81.54865188,  (T - S - gamma sigma^2)/sigma^4 = -5.15483
+      sigma = 0.05:  (T - S)/sigma^2 = 81.58710948,  (T - L)/sigma^2 = 81.58715956,  (T - S - gamma sigma^2)/sigma^4 = -5.15621

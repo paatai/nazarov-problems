@@ -1,2 +1,3 @@
 [model] s=11 n=66 mode=bary units=726 piece size=11 |G'|=3246 (2.3s)
 [solve] vars=1492162 clauses=5858602 solver=cadical195
+[stopped by the 2400 s timeout: unresolved]

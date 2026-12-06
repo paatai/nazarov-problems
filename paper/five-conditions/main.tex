@@ -44,7 +44,7 @@
 \keywords{Two-weight inequalities, Haar multipliers, Bellman function, testing conditions, positive dyadic operators}
 
 \begin{abstract}
-Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, $7$ are excluded by our theorem, $13$ are realised by explicit examples, and $12$ remain undecided. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition.
+Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which the Haar multipliers are uniformly bounded from $L^2(w^{-1})$ to $L^2(v)$ by five conditions: a joint $A_2$ condition, two Carleson-type conditions, and two Sawyer-type testing conditions for a positive dyadic operator $T_0$. They asked whether these five conditions are independent. We show that they are not. The joint $A_2$ condition with constant $Q$ and the first testing condition with constant $T$ imply the first Carleson-type condition with constant $\frac{16}{3}Q+3T$, and symmetrically for the second. The proof uses an explicit Bellman function of three variables, whose one-step inequality is an exact identity with a nonnegative remainder. The remaining three conditions are independent: each of the eight combinations of their truth values occurs. In particular, explicit weights show that the joint $A_2$ condition does not follow from the other four conditions. Of the $32$ possible sets of violated conditions, $7$ are excluded by our theorem, $13$ are realized by explicit examples, and $12$ remain undecided. The basic undecided question is whether the joint $A_2$ condition, the two Carleson-type conditions and the second testing condition together imply the first testing condition.
 \end{abstract}
 
 \maketitle
@@ -52,11 +52,11 @@ Nazarov, Treil and Volberg characterized the pairs of weights $(v,w)$ for which 
 \section{Introduction}\label{sec:intro}
 
 \subsection{The question}
-Let $\D=\{[k2^j,(k+1)2^j):j,k\in\Z\}$ be the dyadic intervals of $\R$. For $I\in\D$ let $I_-$ and $I_+$ be its left and right halves, $\av{f}{I}=|I|^{-1}\int_If$, $\Delta_If=\av{f}{I_-}-\av{f}{I_+}$, and $h_I=|I|^{-1/2}(\chi_{I_-}-\chi_{I_+})$. For a choice of signs $\sigma=(\sigma_I)_{I\in\D}\in\{-1,1\}^{\D}$ the Haar multiplier is $T_\sigma f=\sum_{I\in\D}\sigma_I(f,h_I)h_I$. A pair of weights $(v,w)$ is \emph{admissible} if $v,w\ge0$ are locally integrable and $0<\av{v}{I},\av{w}{I}<\infty$ for every $I\in\D$. Nazarov, Treil and Volberg~\cite{NTV99} characterized the admissible pairs for which
+Let $\D=\{[k2^j,(k+1)2^j):j,k\in\Z\}$ be the dyadic intervals of $\R$. For $I\in\D$ let $I_-$ and $I_+$ be its left and right halves, $\av{f}{I}=|I|^{-1}\int_If$, $\Delta_If=\av{f}{I_-}-\av{f}{I_+}$, and $h_I=|I|^{-1/2}(\chi_{I_-}-\chi_{I_+})$. For a choice of signs $\sigma=(\sigma_I)_{I\in\D}\in\{-1,1\}^{\D}$ the Haar multiplier is $T_\sigma f=\sum_{I\in\D}\sigma_I(f,h_I)h_I$. A pair of weights $(v,w)$ is \emph{admissible} if $v,w\ge0$ are locally integrable and $0<\av{v}{I},\av{w}{I}<\infty$ for every $I\in\D$. Nazarov, Treil and Volberg~\cite{NTV97,NTV99} characterized the admissible pairs for which
 \[
 \sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty,
 \]
-that is, for which the operators $M_v^{1/2}T_\sigma M_w^{1/2}$ ($M_u$ is multiplication by $u$) are uniformly bounded on $L^2$. Following~\cite{NTV99}, put
+that is, for which the operators $M_v^{1/2}T_\sigma M_w^{1/2}$ ($M_u$ is multiplication by $u$) are uniformly bounded on $L^2$. Following~\cite{NTV97}, put
 \[
 \alpha_I=\left|\frac{\Delta_Iv}{\av{v}{I}}\right|\left|\frac{\Delta_Iw}{\av{w}{I}}\right||I|,\qquad
 T_0f=\sum_{I\in\D}\frac{1}{|I|}\av{f}{I}\alpha_I\chi_I ,
@@ -69,21 +69,25 @@ and write $\D(J)=\{I\in\D:I\subseteq J\}$. The five conditions are the following
 &\frac{1}{|J|}\int_J\Bigl(\sum_{I\in\D(J)}\frac{1}{|I|}\av{w}{I}\alpha_I\chi_I\Bigr)^2v\le C\av{w}{J}, \tag{$\mathrm{T}_1$}\label{t1}\\
 &\frac{1}{|J|}\int_J\Bigl(\sum_{I\in\D(J)}\frac{1}{|I|}\av{v}{I}\alpha_I\chi_I\Bigr)^2w\le C\av{v}{J}. \tag{$\mathrm{T}_2$}\label{t2}
 \end{align}
-The labels \eqref{c11}--\eqref{c13} are those of~\cite[Section~1]{NTV99}. The conditions \eqref{t1} and \eqref{t2} are the conditions of~\cite[Theorem~0.3]{NTV99}. The main results of~\cite{NTV99} on this problem are the following two theorems.
+Theorem, section, equation and page numbers of the work of Nazarov, Treil and Volberg refer to the arXiv preprint~\cite{NTV97}, which is longer than the journal version~\cite{NTV99} and numbered differently. The labels \eqref{c11}--\eqref{c13} are those of~\cite[Section~1]{NTV97}, and \eqref{t1}, \eqref{t2} are the conditions of~\cite[Theorem~0.3]{NTV97}. The main results of~\cite{NTV97} on this problem are the following two theorems.
 
-\begin{ntvthm}[{\cite[Theorem~0.2]{NTV99}}]
+\begin{ntvthm}[{\cite[Theorem~0.2]{NTV97}}]
 For an admissible pair, $\sup_\sigma\|T_\sigma\|_{L^2(w^{-1})\to L^2(v)}<\infty$ if and only if \eqref{c11}, \eqref{c12} and \eqref{c13} hold and $T_0$ is bounded from $L^2(w^{-1})$ to $L^2(v)$.
 \end{ntvthm}
 
-\begin{ntvthm}[{\cite[Theorem~0.3]{NTV99}}]
+\begin{ntvthm}[{\cite[Theorem~0.3]{NTV97}}]
 $T_0$ is bounded from $L^2(w^{-1})$ to $L^2(v)$ if and only if \eqref{t1} and \eqref{t2} hold.
 \end{ntvthm}
 
-Condition \eqref{c11} is a joint $A_2$ condition. In the one-weight case $v=w^{-1}$ it is the Muckenhoupt condition $A_2$, and then \eqref{c12} and \eqref{c13} follow from it~\cite{FKP,B}, as noted in~\cite[Section~1]{NTV99}. In general neither \eqref{c12} nor \eqref{c13} follows from \eqref{c11}~\cite{N}. Conditions \eqref{c12} and \eqref{c13} come from testing the multipliers on $w\chi_J$ and $v\chi_J$ and averaging over the signs. Conditions \eqref{t1} and \eqref{t2} are testing conditions in the sense of Sawyer~\cite{S1,S2} for the positive operator~$T_0$. In the concluding remarks of~\cite{NTV99} (Section~10, item~2; page~35 of the arXiv version) the authors write:
+Condition \eqref{c11} is a joint $A_2$ condition. In the one-weight case $v=w^{-1}$ it is the Muckenhoupt condition $A_2$, and then \eqref{c12} and \eqref{c13} follow from it~\cite{FKP,B}, as noted in~\cite[Section~1]{NTV97}. In general neither \eqref{c12} nor \eqref{c13} follows from \eqref{c11}~\cite{N}. Conditions \eqref{c12} and \eqref{c13} come from testing the multipliers on $w\chi_J$ and $v\chi_J$ and averaging over the signs. Conditions \eqref{t1} and \eqref{t2} are testing conditions in the sense of Sawyer~\cite{S1,S2} for the positive operator~$T_0$. In the concluding remarks of~\cite{NTV97} (Section~10, item~2, p.~35) the authors write:
 \begin{quote}
 2) One wonders whether the 5 conditions in our list in Section 1 are independent. This is most probably so, but the proof should be quite involved. At least it follows from [N] that (1.1) does not imply neither (1.2) nor (1.3).
 \end{quote}
-Section~1 of~\cite{NTV99} displays \eqref{c11}--\eqref{c13}. We read ``the 5 conditions'' as \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2}: the conditions of the two theorems above, where the last two characterize the boundedness of~$T_0$. We read ``independent'' as: none of the five conditions follows from the other four. The answer is negative.
+Section~1 of~\cite{NTV97} displays \eqref{c11}--\eqref{c13}. The journal version asks the same question in its concluding remarks~\cite[Section~5, p.~926]{NTV99}:
+\begin{quote}
+Thus we have a list of five conditions in terms of $v$, $w$ necessary and sufficient for the two-weight boundedness of Haar multipliers. We do not know whether these five conditions are independent. We strongly believe they are.
+\end{quote}
+There the five conditions are the conditions (1), (2$_w$), (2$_v$) of~\cite[Section~4]{NTV99}, which for coefficients $a_J=1$ are \eqref{c11}, \eqref{c12}, \eqref{c13} up to constant factors, and the two Sawyer-type testing conditions for a positive operator listed in~\cite[Section~2]{NTV99}. So we read ``the 5 conditions'' as \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2}: the conditions of the two theorems above, where the last two characterize the boundedness of~$T_0$. In~\cite[Section~2]{NTV99} the testing conditions are stated with full test functions, which for $T_0$ gives $\int_J|T_0(w\chi_J)|^2v\le C\,w(J)$ and its dual; \eqref{t1} and \eqref{t2} are the relaxed forms of~\cite[Section~2.1]{NTV99} and~\cite[Theorem~0.3]{NTV97}. Theorem~\ref{thm:A} below applies to both forms (Remark~\ref{rem:readings}(ii)), and Theorem~\ref{thm:C} is proved for \eqref{t1} and \eqref{t2}. We read ``independent'' as: none of the five conditions follows from the other four. The answer is negative.
 
 \subsection{Results}
 
@@ -114,25 +118,25 @@ is the fail-set of an admissible pair, under either reading ($\subseteq$ or $\su
 
 The pair with fail-set $\{1.1\}$ is explicit: $v=w=W$, where $W=k+1$ on $[2^{-k-1},2^{-k})$ for $k\ge0$ and $W=2$ off $[0,1)$. It satisfies \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} with best constants $12$, $12$, $96\ln2-48$, $96\ln2-48$, while $\av{v}{J}\av{w}{J}$ is unbounded (Example~\ref{ex:log}). So \eqref{c11} does not follow from the other four conditions. The other pairs are built from ``spine'' blocks (Example~\ref{ex:spine}) glued along the line (Lemma~\ref{lem:glue}).
 
-Of the $32$ subsets of the five conditions, Theorem~\ref{thm:A} shows that $7$ are not fail-sets, and Theorem~\ref{thm:C} shows that $8$ are. Section~\ref{sec:pending} realises five more with an elementary block (Proposition~\ref{prop:13}), which leaves $12$ undecided (Section~\ref{sec:table}). The basic undecided question is Problem~\ref{prob:N3}: do \eqref{c11}, \eqref{c12}, \eqref{c13} and \eqref{t2} imply \eqref{t1}? By Theorem~\ref{thm:A} this is the same as asking whether \eqref{c11}, \eqref{c12} and \eqref{t2} imply \eqref{t1}.
+Of the $32$ subsets of the five conditions, Theorem~\ref{thm:A} shows that $7$ are not fail-sets, and Theorem~\ref{thm:C} shows that $8$ are. Section~\ref{sec:pending} realizes five more with an elementary block (Proposition~\ref{prop:13}), which leaves $12$ undecided (Section~\ref{sec:table}). The basic undecided question is Problem~\ref{prob:N3}: do \eqref{c11}, \eqref{c12}, \eqref{c13} and \eqref{t2} imply \eqref{t1}? By Theorem~\ref{thm:A} this is the same as asking whether \eqref{c11}, \eqref{c12} and \eqref{t2} imply \eqref{t1}.
 
 Section~\ref{sec:pending} also gives exact reductions of Problem~\ref{prob:N3} and necessary conditions for a pair as in that problem.
 
 \subsection{Method and related work}
-The proof of Theorem~\ref{thm:A} uses the Bellman function method of~\cite{NTV99}. The variables are those of~\cite[Section~7]{NTV99}: the averages $\av{v}{J}$, $\av{w}{J}$ and the potential
+The proof of Theorem~\ref{thm:A} uses the Bellman function method of~\cite{NTV97,NTV99}. The variables are those of~\cite[Section~7]{NTV97}: the averages $\av{v}{J}$, $\av{w}{J}$ and the potential
 \[
 K_J=\frac{1}{|J|}\sum_{I\in\D(J)}\av{v}{I}\av{w}{I}\alpha_I .
 \]
-Lemma~\ref{lem:basic} collects the facts about these quantities that we need. Its recursions are exact forms of the computations of discrete Laplacians in~\cite[(7.1)--(7.3)]{NTV99}. Its a priori bound $K_J^2\le\av{v}{J}M_J$, where $M_J$ is the left side of \eqref{t1}, is a sharp form of the Remark after Theorem~5.1 of~\cite{NTV99}. The new ingredient is the function
+Lemma~\ref{lem:basic} collects the facts about these quantities that we need. Its recursions are exact forms of the computations of discrete Laplacians in~\cite[(7.1)--(7.3)]{NTV97}. Its a priori bound $K_J^2\le\av{v}{J}M_J$, where $M_J$ is the left side of \eqref{t1}, is a sharp form of the Remark after Theorem~5.1 of~\cite{NTV97}. The new ingredient is the function
 \[
 B(a,b,K)=ab^2-\tfrac12bK+\frac{K^2}{4a}=b\Bigl(\tfrac34ab+\frac{(K-ab)^2}{4ab}\Bigr)
 \]
 and its one-step inequality (Lemma~\ref{lem:step}), which holds as an exact identity with a nonnegative remainder. Summing it along the dyadic tree gives Theorem~\ref{thm:A}.
 
-Later work characterized the two-weight boundedness of an individual Haar multiplier, and more generally of well localized operators, by Sawyer-type testing conditions~\cite{NTV08}; an $L^p\to L^q$ version is in~\cite{Vu}. The boundedness of $T_0$ is a two-weight problem for a positive dyadic operator. Such problems were characterized for general positive dyadic operators in~\cite{LSU}, and a short proof of the characterization was given in~\cite{Tr}. The bound for $K_J$ implied by \eqref{c11} alone is~\cite[Lemma~3.3]{NTV99} with $\alpha=1$. Vasyunin and Volberg~\cite{VV} found the exact Bellman function of this estimate. As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:C} and Corollary~\ref{cor:B} are new.
+Later work characterized the two-weight boundedness of an individual Haar multiplier, and more generally of well localized operators, by Sawyer-type testing conditions~\cite{NTV08}; an $L^p\to L^q$ version is in~\cite{Vu}. The boundedness of $T_0$ is a two-weight problem for a positive dyadic operator. Such problems were characterized for general positive dyadic operators in~\cite{LSU}, and a short proof of the characterization was given in~\cite{Tr}. The bound for $K_J$ implied by \eqref{c11} alone is~\cite[Lemma~3.3]{NTV97} with $\alpha=1$. Vasyunin and Volberg~\cite{VV} found the exact Bellman function of this estimate. They also recall~\cite[Section~0]{VV} that \eqref{c11} alone does not suffice for the uniform boundedness of the multipliers~\cite{N}, and they note that \eqref{c11} and \eqref{c12} together do not suffice either, with reference to a Bellman function argument in~\cite{NV}. The latter also follows from Theorem~\ref{thm:C}: a pair with fail-set $\{1.3,\Ttwo\}$ satisfies \eqref{c11} and \eqref{c12} but not \eqref{c13}. For the $t$-Haar multipliers, a two-weight characterization of the same form was proved in~\cite{CHMPW}; there, when the two weights of the problem coincide and $t\notin(0,1)$, the condition on the positive operator follows from the other three. As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:C} and Corollary~\ref{cor:B} are new.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} realises five more fail-sets and gives reductions of Problem~\ref{prob:N3}.
+Section~\ref{sec:prelim} fixes notation and proves the basic identities. Section~\ref{sec:proof} proves Theorem~\ref{thm:A} and Corollary~\ref{cor:B}. Section~\ref{sec:examples} constructs the examples and proves Theorem~\ref{thm:C}. Section~\ref{sec:table} discusses the table of fail-sets and the open problem. Section~\ref{sec:numerics} reports exact-arithmetic checks, which serve only as evidence. Section~\ref{sec:pending} realizes five more fail-sets and gives reductions of Problem~\ref{prob:N3}.
 
 \section{Notation and basic identities}\label{sec:prelim}
 
@@ -153,7 +157,7 @@ M_J&=\frac{1}{|J|}\int_JF_J^2v,\qquad N_J=\frac{1}{|J|}\int_JG_J^2w,\\
 P_J&=\frac{1}{|J|}\sum_{I\in\D(J)}(\Delta_Iw)^2a_I|I|,\qquad P^*_J=\frac{1}{|J|}\sum_{I\in\D(J)}(\Delta_Iv)^2b_I|I|,\\
 \ell_I&=16x_I^2y_I^2s_I+4|x_Iy_I|(K_{I_-}+K_{I_+}),\qquad m_I=\tfrac12(K_{I_-}+K_{I_+}).
 \end{align*}
-$K_J$ is the potential $K_J$ of~\cite[Section~7]{NTV99}, and $M_J$, $N_J$ are the quantities $M$, $N$ there. In this notation the five conditions read, for all $J\in\D$,
+$K_J$ is the potential $K_J$ of~\cite[Section~7]{NTV97}, and $M_J$, $N_J$ are the quantities $M$, $N$ there. In this notation the five conditions read, for all $J\in\D$,
 \[
 \text{\eqref{c11}: } s_J\le Q,\quad \text{\eqref{c12}: } P_J\le Cb_J,\quad \text{\eqref{c13}: } P^*_J\le Ca_J,\quad \text{\eqref{t1}: } M_J\le Tb_J,\quad \text{\eqref{t2}: } N_J\le T'a_J .
 \]
@@ -192,22 +196,22 @@ because $b_I|I|=w(I)$. Dividing by $|J|$ gives the formula for $M_J$. Splitting 
 Similarly $\int_J(F_{J_-}+F_{J_+})v=|J_-|K_{J_-}+|J_+|K_{J_+}=|J|m_J$ and $\int_J(F_{J_-}+F_{J_+})^2v=|J|M^{\sm}_J$, which gives $m_J^2\le a_JM^{\sm}_J$. The bounds involving $N$ follow in the same way from $\int_JG_Jw=|J|K_J$. (If the right-hand side is infinite there is nothing to prove.)
 \end{proof}
 
-\begin{remark}[Comparison with~\cite{NTV99}]\label{rem:ntv}
-Part~(a) for $K_J$ is~\cite[(7.2)]{NTV99}. By~(b), the discrete Laplacian of $M$ is
+\begin{remark}[Comparison with~\cite{NTV97}]\label{rem:ntv}
+Part~(a) for $K_J$ is~\cite[(7.2)]{NTV97}. By~(b), the discrete Laplacian of $M$ is
 \[
 M_J-\tfrac12(M_{J_-}+M_{J_+})=b_J\ell_J=\frac{1}{|J|}\av{w}{J}\alpha_J\bigl(K_J+m_J\bigr),
 \]
-and similarly for $N$. These are exact forms of~\cite[(7.1), (7.3)]{NTV99}, in the form needed below. Part~(c) gives $K_J\le\sqrt{T}\,\sqrt{\av{v}{J}\av{w}{J}}$ under \eqref{t1}. This is the inequality of the Remark after Theorem~5.1 of~\cite{NTV99}, with the explicit constant~$\sqrt T$.
+and similarly for $N$. These are exact forms of the heuristic computations~\cite[(7.1), (7.3)]{NTV97}, where the factor $K_J+m_J$ appears as $K_J$. Part~(c) gives $K_J\le\sqrt{T}\,\sqrt{\av{v}{J}\av{w}{J}}$ under \eqref{t1}. This is the inequality of the Remark after Theorem~5.1 of~\cite{NTV97}, with the explicit constant~$\sqrt T$.
 \end{remark}
 
 \begin{remark}[Readings, symmetry, scaling]\label{rem:readings}
-(i) In~\cite[Section~1]{NTV99} and~\cite[Theorem~0.3]{NTV99} the sums in \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} are written over $I\subset J$, and in~\cite[Theorem~0.2]{NTV99} over $I\subseteq J$. We use $I\subseteq J$ throughout. The strict reading replaces $P_J$, $P^*_J$, $M_J$, $N_J$ by $P^{\sm}_J$, $P^{*\sm}_J$, $M^{\sm}_J$, $N^{\sm}_J$. The strict left sides are smaller, so each condition implies its strict version. Conversely, under \eqref{c11} with constant $Q$ we have $P_J\le P^{\sm}_J+4Qb_J$ by Lemma~\ref{lem:basic}(a), and the strict version of \eqref{t1} implies \eqref{t1} by Corollary~\ref{cor:strict}. Theorems~\ref{thm:A} and~\ref{thm:C}, Corollary~\ref{cor:B} and Propositions~\ref{prop:table} and~\ref{prop:13} hold in both readings. The rest of Section~\ref{sec:pending} uses the $\subseteq$ reading, and Remark~\ref{rem:V}(i) shows that this matters there. In the examples, conditions that hold are verified in the $\subseteq$ reading and conditions that fail are shown to fail in the $\subsetneq$ reading.
+(i) In~\cite[Section~1]{NTV97} and~\cite[Theorem~0.3]{NTV97} the sums in \eqref{c12}, \eqref{c13}, \eqref{t1}, \eqref{t2} are written over $I\subset J$, and in~\cite[Theorem~0.2]{NTV97} over $I\subseteq J$. We use $I\subseteq J$ throughout. The strict reading replaces $P_J$, $P^*_J$, $M_J$, $N_J$ by $P^{\sm}_J$, $P^{*\sm}_J$, $M^{\sm}_J$, $N^{\sm}_J$. The strict left sides are smaller, so each condition implies its strict version. Conversely, under \eqref{c11} with constant $Q$ we have $P_J\le P^{\sm}_J+4Qb_J$ by Lemma~\ref{lem:basic}(a), and the strict version of \eqref{t1} implies \eqref{t1} by Corollary~\ref{cor:strict}. Theorems~\ref{thm:A} and~\ref{thm:C}, Corollary~\ref{cor:B} and Propositions~\ref{prop:table} and~\ref{prop:13} hold in both readings. The rest of Section~\ref{sec:pending} uses the $\subseteq$ reading, and Remark~\ref{rem:V}(i) shows that this matters there. In the examples, conditions that hold are verified in the $\subseteq$ reading and conditions that fail are shown to fail in the $\subsetneq$ reading.
 
-(ii) Theorem~\ref{thm:A} also holds if \eqref{t1} is replaced by the full testing condition $|J|^{-1}\int_J|T_0(w\chi_J)|^2v\le C\av{w}{J}$, or by the global condition $\int_\R|T_0(w\chi_J)|^2v\le Cw(J)$. Indeed $T_0(w\chi_J)\ge F_J$ on $J$, because $\av{w\chi_J}{I}=b_I$ for $I\in\D(J)$ and all terms of $T_0(w\chi_J)$ are nonnegative. So each of these conditions implies \eqref{t1} with the same constant.
+(ii) Theorem~\ref{thm:A} also holds if \eqref{t1} is replaced by the full testing condition $|J|^{-1}\int_J|T_0(w\chi_J)|^2v\le C\av{w}{J}$, or by the global condition $\int_\R|T_0(w\chi_J)|^2v\le Cw(J)$. These are the two forms of Sawyer's condition discussed in~\cite[Section~2]{NTV99}. Indeed $T_0(w\chi_J)\ge F_J$ on $J$, because $\av{w\chi_J}{I}=b_I$ for $I\in\D(J)$ and all terms of $T_0(w\chi_J)$ are nonnegative. So each of these conditions implies \eqref{t1} with the same constant.
 
 (iii) The swap $(v,w)\mapsto(w,v)$ fixes \eqref{c11} and $\alpha_I$, and it exchanges \eqref{c12} with \eqref{c13} and \eqref{t1} with \eqref{t2}.
 
-(iv) Under $(v,w)\mapsto(\lambda v,\mu w)$ with $\lambda,\mu>0$, each of the five best constants is multiplied by $\lambda\mu$. Under the maps $t\mapsto2^jt+k$ ($j,k\in\Z$), which preserve $\D$, the normalized quantities $s_J$, $P_J/b_J$, $P^*_J/a_J$, $M_J/b_J$, $N_J/a_J$ (and their strict versions) are transported unchanged.
+(iv) Under $(v,w)\mapsto(\lambda v,\mu w)$ with $\lambda,\mu>0$, each of the five best constants is multiplied by $\lambda\mu$. Let $J,J'\in\D$ and let $\varphi$ be the increasing affine map of $J$ onto $J'$. Then $\varphi$ maps $\D(J)$ onto $\D(J')$, it maps the left and right halves of each $I\in\D(J)$ onto those of $\varphi(I)$, and $\av{u\circ\varphi^{-1}}{\varphi(I)}=\av{u}{I}$ and $|\varphi(I)|/|\varphi(I')|=|I|/|I'|$ for $I,I'\in\D(J)$. Hence the normalized quantities $s_I$, $P_I/b_I$, $P^*_I/a_I$, $M_I/b_I$, $N_I/a_I$ (and their strict versions) of $(v,w)$ at $I\in\D(J)$ equal those at $\varphi(I)$ of any pair that coincides with $(v\circ\varphi^{-1},w\circ\varphi^{-1})$ on $J'$. The dilations $t\mapsto2^jt$ preserve $\D$, but integer translations preserve only the dyadic intervals of length at most~$1$: translation by $1$ maps $[0,2)$ onto $[1,3)\notin\D$.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:A}}\label{sec:proof}
@@ -297,7 +301,7 @@ Let $J\in\D$, let $Q_J$ be as in Theorem~\ref{thm:local}, and put $T^{\sm}_J=\su
 \qquad\text{hence}\qquad
 \frac{P^{\sm}_J}{b_J}\le\frac{P_J}{b_J}\le\tfrac{160}{3}Q_J+24\sqrt{Q_JT^{\sm}_J}+3T^{\sm}_J .
 \]
-In particular, \eqref{c11} with constant $Q$ and the strict reading of \eqref{t1} with constant $T'$ imply \eqref{c12}, in either reading, with constant $\frac{160}3Q+24\sqrt{QT'}+3T'$. The same holds with $(v,w)$ swapped.
+In particular, \eqref{c11} with constant $Q$ and the strict reading of \eqref{t1} with constant $T^{\sm}$ imply \eqref{c12}, in either reading, with constant $\frac{160}3Q+24\sqrt{QT^{\sm}}+3T^{\sm}$. The same holds with $(v,w)$ swapped. We did not try to optimize this constant.
 \end{corollary}
 
 \begin{proof}
@@ -309,23 +313,23 @@ By Lemma~\ref{lem:basic}(b), $M_I/b_I=\ell_I+M^{\sm}_I/b_I\le16Q_J+8\sqrt{Q_JT^{
 \end{proof}
 
 \begin{remark}[On the constant]\label{rem:constant}
-The constant $\frac{16}3Q+3T$ cannot be replaced by $\kappa(\frac{16}3Q+3T)$ with $\kappa<\frac{27}{34}$, and in any bound of the form $\alpha Q+\beta T$ the coefficient $\alpha$ is at least~$4$. Let $n\ge2$, $0\le c\le\frac14$, $0<\eps\le1$, and $J_k=[0,2^{-k})$. Put $w=\eps+2^n\chi_{J_n}$, and let $v=1-c$ on $J_n$, $v=1+c$ on $J_{n-1}\setminus J_n$, and $v=1$ elsewhere. Then $\av{v}{I}=1$ for all $I\in\D$ except those contained in $J_n$ (where it is $1-c$) or in $J_{n-1}\setminus J_n$ (where it is $1+c$). So $\Delta_Iv\ne0$ only for $I=J_{n-1}$, where $x_{J_{n-1}}=-c$. Further, $b_{J_k}=\eps+2^k$ for $0\le k\le n$ and $\Delta_{J_k}w=2^{k+1}$ for $k<n$, so
+The constant $\frac{16}3Q+3T$ cannot be replaced by $\kappa(\frac{16}3Q+3T)$ with $\kappa<\frac{27}{34}$, and in any bound of the form $\alpha Q+\beta T$ the coefficient $\alpha$ is at least~$4$. Let $n\ge2$, $0\le c\le\frac14$, $0<\eps\le1$, and $J_k=[0,2^{-k})$ for $k\in\Z$. Put $w=\eps+2^n\chi_{J_n}$, and let $v=1-c$ on $J_n$, $v=1+c$ on $J_{n-1}\setminus J_n$, and $v=1$ elsewhere. Then $\av{v}{I}=1$ for all $I\in\D$ except those contained in $J_n$ (where it is $1-c$) or in $J_{n-1}\setminus J_n$ (where it is $1+c$). So $\Delta_Iv\ne0$ only for $I=J_{n-1}$, where $x_{J_{n-1}}=-c$. Further, $b_{J_k}=\eps+2^k$ for $k\le n$, and $\Delta_Iw\ne0$ only for $I=J_k$ with $k<n$, where $\Delta_{J_k}w=2^{k+1}$. Hence for $j\ge0$, since $a_{J_k}=1$ for $k<n$,
 \[
-\frac{P_{J_0}}{b_{J_0}}=\frac{1}{1+\eps}\sum_{k<n}4^{k+1}2^{-k}=\frac{4(2^n-1)}{1+\eps}.
+\frac{P_{J_{-j}}}{b_{J_{-j}}}=\frac{2^{-j}}{\eps+2^{-j}}\sum_{k=-j}^{n-1}4^{k+1}2^{-k}=\frac{4(2^n-2^{-j})}{1+2^j\eps}.
 \]
-The products $s_I$ take the values $(1-c)(2^n+\eps)$ for $I\subseteq J_n$, $\eps+2^k\le\eps+2^{n-1}$ for $I=J_k$ with $k<n$, $(1+c)\eps$ for $I\subseteq J_{n-1}\setminus J_n$, $\eps+2^{-j}$ for $I=[0,2^j)$ with $j\ge1$, and $\eps$ otherwise. Since $n\ge2$, $c\le\frac14$ and $\eps\le1$, the first value is the largest, so $Q=(1-c)(2^n+\eps)$. The only active interval for $T_0$ is $J_{n-1}$, with $f_{J_{n-1}}=|\Delta v||\Delta w|/\av{v}{J_{n-1}}=c2^{n+1}$. So $F_I=f_{J_{n-1}}\chi_{J_{n-1}}$ if $I\supseteq J_{n-1}$ and $F_I=0$ otherwise, and for $I\supseteq J_{n-1}$
+The products $s_I$ take the values $(1-c)(2^n+\eps)$ for $I\subseteq J_n$, $\eps+2^k\le\eps+2^{n-1}$ for $I=J_k$ with $k<n$, $(1+c)\eps$ for $I\subseteq J_{n-1}\setminus J_n$, and $\eps$ otherwise. Since $n\ge2$, $c\le\frac14$ and $\eps\le1$, the first value is the largest, so $Q=(1-c)(2^n+\eps)$. The only active interval for $T_0$ is $J_{n-1}$, with $f_{J_{n-1}}=|\Delta v||\Delta w|/\av{v}{J_{n-1}}=c2^{n+1}$. So $F_I=f_{J_{n-1}}\chi_{J_{n-1}}$ if $I\supseteq J_{n-1}$ and $F_I=0$ otherwise, and for $I\supseteq J_{n-1}$
 \[
 \frac{M_I}{b_I}=\frac{c^24^{n+1}\,2^{-(n-1)}}{|I|\,b_I}=\frac{8c^22^n}{|I|\,b_I}\le8c^22^n ,
 \]
-because $|I|b_I=|I|\eps+1\ge1$ for $I=J_k$ ($k\le n-1$) and for $I=[0,2^j)$. Thus $T\le8c^22^n$, and
+because the intervals $I\supseteq J_{n-1}$ are the $J_k$ with $k\le n-1$, and $|J_k|b_{J_k}=2^{-k}\eps+1\ge1$. Thus $T\le8c^22^n$, and for every $j\ge0$
 \[
-\frac{\sup_JP_J/b_J}{\frac{16}3Q+3T}\ge\frac{4(2^n-1)}{(1+\eps)\bigl[\frac{16}3(1-c)(2^n+\eps)+24c^22^n\bigr]}\ \xrightarrow[\eps\to0]{}\ \frac{4(1-2^{-n})}{\frac{16}3(1-c)+24c^2}.
+\frac{\sup_JP_J/b_J}{\frac{16}3Q+3T}\ge\frac{4(2^n-2^{-j})}{(1+2^j\eps)\bigl[\frac{16}3(1-c)(2^n+\eps)+24c^22^n\bigr]}.
 \]
-For $c=0$ we have $T=0$, and the best constant of \eqref{c12} is at least $\frac{4(2^n-1)}{(1+\eps)(2^n+\eps)}Q$. So in any bound of the form $\alpha Q+\beta T$ we must have $\alpha\ge4$. For $c=\frac19$ the denominator is $\frac{136}{27}$, and the ratio tends to $\frac{27}{34}(1-2^{-n})$. Hence \eqref{c12} does not hold with constant $\kappa(\frac{16}3Q+3T)$ for any $\kappa<\frac{27}{34}$. In our numerical experiments (Section~\ref{sec:numerics}) the ratio never exceeded $0.794$.
+As $\eps\to0$ the right side tends to $4(1-2^{-n-j})/(\frac{16}3(1-c)+24c^2)$, and this tends to $4/(\frac{16}3(1-c)+24c^2)$ as $j\to\infty$. For $c=0$ we have $T=0$, and the ratio of the best constant of \eqref{c12} to $Q$ is at least $\frac{4(2^n-2^{-j})}{(1+2^j\eps)(2^n+\eps)}$, which tends to $4$ in the same way. So in any bound of the form $\alpha Q+\beta T$ we must have $\alpha\ge4$. For $c=\frac19$ the denominator is $\frac{136}{27}$, and the ratio tends to $\frac{27}{34}$. Hence \eqref{c12} does not hold with constant $\kappa(\frac{16}3Q+3T)$ for any $\kappa<\frac{27}{34}$, already for pairs of this form with any fixed $n\ge2$. In our numerical experiments (Section~\ref{sec:numerics}) the ratio never exceeded $0.794$.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:B}]
-By~\cite[Theorems~0.2 and~0.3]{NTV99}, (1) holds if and only if \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1} and \eqref{t2} all hold. By Theorem~\ref{thm:A}, \eqref{c11}, \eqref{t1} and \eqref{t2} imply \eqref{c12} and \eqref{c13}. Hence (1) and (2) are equivalent. By~\cite[Theorem~0.3]{NTV99}, (2) and (3) are equivalent. If~\cite[Theorem~0.3]{NTV99} is read with $I\subsetneq J$ in \eqref{t1} and \eqref{t2}, the same argument works. Indeed, under \eqref{c11} the two readings of \eqref{t1} are equivalent by Corollary~\ref{cor:strict}, and similarly for \eqref{t2}.
+By~\cite[Theorems~0.2 and~0.3]{NTV97} (see also~\cite[Sections~2 and~4]{NTV99}), (1) holds if and only if \eqref{c11}, \eqref{c12}, \eqref{c13}, \eqref{t1} and \eqref{t2} all hold. By Theorem~\ref{thm:A}, \eqref{c11}, \eqref{t1} and \eqref{t2} imply \eqref{c12} and \eqref{c13}. Hence (1) and (2) are equivalent. By~\cite[Theorem~0.3]{NTV97}, (2) and (3) are equivalent. If~\cite[Theorem~0.3]{NTV97} is read with $I\subsetneq J$ in \eqref{t1} and \eqref{t2}, the same argument works. Indeed, under \eqref{c11} the two readings of \eqref{t1} are equivalent by Corollary~\ref{cor:strict}, and similarly for \eqref{t2}.
 \end{proof}
 
 \section{Examples and the proof of Theorem~\ref{thm:C}}\label{sec:examples}
@@ -339,16 +343,16 @@ Let $\beta_1,\beta_2,\dots$ be a finite or infinite sequence of blocks. Define $
 \end{lemma}
 
 \begin{proof}
-Integer translations preserve $\D$. So for a dyadic $J\subseteq[j,j+1)$ every quantity at $J$ is the corresponding quantity of $\beta_j$ at $J-j$, in both readings. This gives the lower bounds. Now let $J\in\D$ be arbitrary. If $|J|\le1$, then $J$ lies in a unit interval $[i,i+1)$, $i\in\Z$. That interval is either a block, and we are in the case just treated, or background, where $v=w=1$, so $s_J=1$ and the other left sides vanish. If $|J|\ge2$, then $J$ is the union of the unit intervals $U\subseteq J$, and $\av{v}{U}=\av{w}{U}=1$ for each of them (blocks are normalized). Hence every $I\in\D(J)$ with $|I|\ge1$ has $\av{v}{I}=\av{w}{I}=1$, so $s_I=1$; if moreover $|I|\ge2$, then both halves of $I$ are unions of unit intervals, so $\Delta_Iv=\Delta_Iw=0$ and $f_I=g_I=0$. Consequently $s_J=1$, and only the intervals $I\subseteq U$, for the unit intervals $U\subseteq J$, contribute to the sums at~$J$:
+The translation $t\mapsto t-j$ maps the dyadic intervals contained in $[j,j+1)$ onto those contained in $[0,1)$, preserving inclusion and halves (Remark~\ref{rem:readings}(iv) with $J=[j,j+1)$ and $J'=[0,1)$). So for a dyadic $J\subseteq[j,j+1)$ every quantity at $J$ is the corresponding quantity of $\beta_j$ at $J-j$, in both readings. This gives the lower bounds. Now let $J\in\D$ be arbitrary. If $|J|\le1$, then $J$ lies in a unit interval $[i,i+1)$, $i\in\Z$. That interval is either a block, and we are in the case just treated, or background, where $v=w=1$, so $s_J=1$ and the other left sides vanish. If $|J|\ge2$, then $J$ is the union of the unit intervals $U\subseteq J$, and $\av{v}{U}=\av{w}{U}=1$ for each of them (blocks are normalized). Hence every $I\in\D(J)$ with $|I|\ge1$ has $\av{v}{I}=\av{w}{I}=1$, so $s_I=1$; if moreover $|I|\ge2$, then both halves of $I$ are unions of unit intervals, so $\Delta_Iv=\Delta_Iw=0$ and $f_I=g_I=0$. Consequently $s_J=1$, and only the intervals $I\subseteq U$, for the unit intervals $U\subseteq J$, contribute to the sums at~$J$:
 \[
 \frac{P_J}{b_J}=\frac{1}{|J|}\sum_{U\subseteq J}|U|\,P_U=\frac{1}{|J|}\sum_{U\subseteq J}\frac{P_U}{b_U},\qquad
 \frac{M_J}{b_J}=\frac{1}{|J|}\sum_{U\subseteq J}\int_UF_U^2v=\frac{1}{|J|}\sum_{U\subseteq J}\frac{M_U}{b_U},
 \]
-because $F_J=\sum_UF_U$ with disjoint supports and $b_J=b_U=1$. The same holds for $P^*$ and $N$. The interval $J$ itself does not contribute, so the strict left sides at $J$ coincide with these averages. Each value at a unit interval $U$ is either a value of a block in the $\subseteq$ reading or~$0$. This gives the upper bounds.
+because $F_J=\sum_UF_U$ with disjoint supports and $b_J=b_U=1$. The same holds for $P^*$ and $N$. The interval $J$ itself does not contribute, so the strict left sides at $J$ coincide with these averages. By the case $|J|\le1$, applied to $U$, each value at a unit interval $U$ is either a value of a block in the $\subseteq$ reading or~$0$. This gives the upper bounds.
 \end{proof}
 
-\begin{definition}\label{def:realise}
-A sequence of blocks $(\beta_j)$ \emph{realises} a set $F$ of conditions if $\sup_jC(\beta_j)<\infty$ for every condition not in~$F$ and $\sup_jC^{\sm}(\beta_j)=\infty$ for every condition in~$F$. By Lemma~\ref{lem:glue}, the glued pair then has fail-set exactly $F$, in either reading. Interleaving a sequence that realises $F_1$ with one that realises $F_2$ gives a sequence that realises $F_1\cup F_2$. So the sets realised by sequences of blocks are closed under unions.
+\begin{definition}\label{def:realize}
+A sequence of blocks $(\beta_j)$ \emph{realizes} a set $F$ of conditions if $\sup_jC(\beta_j)<\infty$ for every condition not in~$F$ and $\sup_jC^{\sm}(\beta_j)=\infty$ for every condition in~$F$. By Lemma~\ref{lem:glue}, the glued pair then has fail-set exactly $F$, in either reading. Interleaving a sequence that realizes $F_1$ with one that realizes $F_2$ gives a sequence that realizes $F_1\cup F_2$. So the sets realized by sequences of blocks are closed under unions.
 \end{definition}
 
 \begin{example}[The dyadic logarithm]\label{ex:log}
@@ -439,7 +443,7 @@ In Example~\ref{ex:spine} the failure of \eqref{t1} in the $\subseteq$ reading a
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:C}]
-By Definition~\ref{def:realise} it suffices to realise four sets by sequences of blocks and take unions. The single block $v=w=1$ on $[0,1)$ realises $\emptyset$. The sequence $(S_{L,1/L})_{L\ge2}$ realises $\{1.2,\Tone\}$ by Example~\ref{ex:spine}: its local constants for \eqref{c11}, \eqref{c13}, \eqref{t2} are at most $1$, $\frac83$, $16$, and its strict local constants for \eqref{c12} and \eqref{t1} are unbounded. The swapped blocks $(w,v)$ realise $\{1.3,\Ttwo\}$ (Remark~\ref{rem:readings}(iii)). The block of Example~\ref{ex:log} realises $\{1.1\}$. Unions give the remaining four sets. In terms of the truth values of $(\eqref{c11},\eqref{t1},\eqref{t2})$, the eight sets give the patterns $(+,+,+)$, $(+,-,+)$, $(+,+,-)$, $(+,-,-)$, $(-,+,+)$, $(-,-,+)$, $(-,+,-)$, $(-,-,-)$.
+By Definition~\ref{def:realize} it suffices to realize four sets by sequences of blocks and take unions. The single block $v=w=1$ on $[0,1)$ realizes $\emptyset$. The sequence $(S_{L,1/L})_{L\ge2}$ realizes $\{1.2,\Tone\}$ by Example~\ref{ex:spine}: its local constants for \eqref{c11}, \eqref{c13}, \eqref{t2} are at most $1$, $\frac83$, $16$, and its strict local constants for \eqref{c12} and \eqref{t1} are unbounded. The swapped blocks $(w,v)$ realize $\{1.3,\Ttwo\}$ (Remark~\ref{rem:readings}(iii)). The block of Example~\ref{ex:log} realizes $\{1.1\}$. Unions give the remaining four sets. In terms of the truth values of $(\eqref{c11},\eqref{t1},\eqref{t2})$, the eight sets give the patterns $(+,+,+)$, $(+,-,+)$, $(+,+,-)$, $(+,-,-)$, $(-,+,+)$, $(-,-,+)$, $(-,+,-)$, $(-,-,-)$.
 \end{proof}
 
 \section{The table of fail-sets and the open problem}\label{sec:table}
@@ -465,28 +469,28 @@ Under either reading of the conditions:
 \toprule
 $F'$ & $F=F'$ (\eqref{c11} holds) & $F=\{1.1\}\cup F'$ (\eqref{c11} fails)\\
 \midrule
-$\emptyset$ & realised & realised \\
-$\{1.2\}$ & excluded & realised$^*$ \\
-$\{1.3\}$ & excluded & realised$^*$ \\
+$\emptyset$ & realized & realized \\
+$\{1.2\}$ & excluded & realized$^*$ \\
+$\{1.3\}$ & excluded & realized$^*$ \\
 $\{\Tone\}$ & undecided & undecided \\
 $\{\Ttwo\}$ & undecided & undecided \\
-$\{1.2,1.3\}$ & excluded & realised$^*$ \\
-$\{1.2,\Tone\}$ & realised & realised \\
+$\{1.2,1.3\}$ & excluded & realized$^*$ \\
+$\{1.2,\Tone\}$ & realized & realized \\
 $\{1.2,\Ttwo\}$ & excluded & undecided \\
 $\{1.3,\Tone\}$ & excluded & undecided \\
-$\{1.3,\Ttwo\}$ & realised & realised \\
+$\{1.3,\Ttwo\}$ & realized & realized \\
 $\{\Tone,\Ttwo\}$ & undecided & undecided \\
-$\{1.2,1.3,\Tone\}$ & excluded & realised$^*$ \\
-$\{1.2,1.3,\Ttwo\}$ & excluded & realised$^*$ \\
+$\{1.2,1.3,\Tone\}$ & excluded & realized$^*$ \\
+$\{1.2,1.3,\Ttwo\}$ & excluded & realized$^*$ \\
 $\{1.2,\Tone,\Ttwo\}$ & undecided & undecided \\
 $\{1.3,\Tone,\Ttwo\}$ & undecided & undecided \\
-$\{1.2,1.3,\Tone,\Ttwo\}$ & realised & realised \\
+$\{1.2,1.3,\Tone,\Ttwo\}$ & realized & realized \\
 \midrule
-total & 4 realised, 7 excluded, 5 undecided & 9 realised, 7 undecided\\
+total & 4 realized, 7 excluded, 5 undecided & 9 realized, 7 undecided\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The $32$ candidate fail-sets. ``Excluded'' is Theorem~\ref{thm:A}, ``realised'' is Theorem~\ref{thm:C}, and ``realised$^*$'' is Proposition~\ref{prop:13}.}\label{tab:fail}
+\caption{The $32$ candidate fail-sets. ``Excluded'' is Theorem~\ref{thm:A}, ``realized'' is Theorem~\ref{thm:C}, and ``realized$^*$'' is Proposition~\ref{prop:13}.}\label{tab:fail}
 \end{table}
 
 Theorem~\ref{thm:A} says nothing about the right column, since it assumes \eqref{c11}. Proposition~\ref{prop:13} shows that five of the $17$ sets in Proposition~\ref{prop:table}(c), all in the right column, are fail-sets. This leaves $12$ undecided sets, listed after Proposition~\ref{prop:13}.
@@ -498,11 +502,11 @@ Is there an admissible pair satisfying \eqref{c11}, \eqref{c12}, \eqref{c13} and
 \end{problem}
 
 \begin{remark}\label{rem:N3}
-(i) If \eqref{c12} and \eqref{c13} hold and $v$ or $w$ is in $A_\infty$, then $T_0$ is bounded~\cite[Theorem~3.1]{NTV99}, and so \eqref{t1} and \eqref{t2} hold. Hence in a pair as in Problem~\ref{prob:N3} neither $v$ nor $w$ is in $A_\infty$. By~\cite[Theorem~3.2]{NTV99}, if $w\in A_\infty(v)$ and both weights are doubling, then $T_0$ is bounded if and only if \eqref{c11} holds. So such a pair cannot have these properties either.
+(i) If \eqref{c12} and \eqref{c13} hold and $v$ or $w$ is in $A_\infty$, then $T_0$ is bounded~\cite[Theorem~3.1]{NTV97}, and so \eqref{t1} and \eqref{t2} hold. The proof there uses $A_\infty$ only through the summation condition~\cite[(3.1)]{NTV97} of~\cite{FKP,B} for the weight in question. Hence in a pair as in Problem~\ref{prob:N3} neither $v$ nor $w$ satisfies this summation condition; in particular neither is in $A_\infty$. By~\cite[Theorem~3.2]{NTV97}, if $w\in A_\infty(v)$ and both weights are doubling, then $T_0$ is bounded if and only if \eqref{c11} holds. So such a pair cannot have these properties either.
 
-(ii) Section~1 of~\cite{NTV99} states that in general \eqref{c11}--\eqref{c13} are not sufficient for the uniform boundedness of the multipliers. By Corollary~\ref{cor:B}, an example showing this must have one of $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$ as its fail-set.
+(ii) Section~1 of~\cite{NTV97} states, without proof, that in general \eqref{c11}--\eqref{c13} are not sufficient for the uniform boundedness of the multipliers. We know of no example showing this. By Corollary~\ref{cor:B}, such an example exists if and only if one of the undecided sets $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$ of Table~\ref{tab:fail} is a fail-set.
 
-(iii) Suppose $\{\Tone\}$ is realised by a sequence of blocks in the sense of Definition~\ref{def:realise}. Then so is $\{\Ttwo\}$, by swapping. By unions with the sequences used in the proof of Theorem~\ref{thm:C}, all five undecided sets in the left column are then realised, and so are the sets $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. A pair as in Problem~\ref{prob:N3} need not yield such a sequence directly. To turn the restriction of a pair to an interval $J$ into a block, one must normalize it, and this divides all five local constants by $s_J$; if $s_J$ is small at the intervals where \eqref{t1} is large, the bounded constants become large.
+(iii) Suppose $\{\Tone\}$ is realized by a sequence of blocks in the sense of Definition~\ref{def:realize}. Then so is $\{\Ttwo\}$, by swapping. By unions with the sequences used in the proof of Theorem~\ref{thm:C}, all five undecided sets in the left column are then realized, and so are the sets $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. A pair as in Problem~\ref{prob:N3} need not yield such a sequence directly. To turn the restriction of a pair to an interval $J$ into a block, one must normalize it, and this divides all five local constants by $s_J$; if $s_J$ is small at the intervals where \eqref{t1} is large, the bounded constants become large.
 \end{remark}
 
 \section{Numerical checks}\label{sec:numerics}
@@ -519,14 +523,14 @@ We checked the identities and inequalities of Sections~\ref{sec:prelim}--\ref{se
 
 The rest of the paper does not use the results of this section. Except in Example~\ref{ex:E1} and Proposition~\ref{prop:13}, the conditions are taken in the $\subseteq$ reading; Remark~\ref{rem:V}(i) shows that this matters for Proposition~\ref{prop:relAinf}.
 
-\subsection{Five more realised fail-sets}
+\subsection{Five more realized fail-sets}
 
 \begin{example}[An elementary block]\label{ex:E1}
 Let $v_1=1$ and $w_1(t)=\frac34t^{-1/4}$ on $[0,1)$. Then $(v_1,w_1)$ is a block with
 \[
 C_{1.3}=C_{\Tone}=C_{\Ttwo}=0,\qquad C_{1.1}=\infty,\qquad C^{\sm}_{1.2}=\infty .
 \]
-So the constant sequence $(v_1,w_1)$ realises $\{1.1,1.2\}$, and the swapped block $(w_1,v_1)$ realises $\{1.1,1.3\}$.
+So the constant sequence $(v_1,w_1)$ realizes $\{1.1,1.2\}$, and the swapped block $(w_1,v_1)$ realizes $\{1.1,1.3\}$.
 \end{example}
 
 \begin{proof}
@@ -541,18 +545,18 @@ since $\int_0^hw_1^2=\frac98h^{1/2}$. Hence $P_J/b_J=|J|^{-1}\frac12h^{1/2}/h^{-
 \end{proof}
 
 \begin{proposition}\label{prop:13}
-The sets $\{1.1,1.2\}$, $\{1.1,1.3\}$, $\{1.1,1.2,1.3\}$, $\{1.1,1.2,1.3,\Tone\}$ and $\{1.1,1.2,1.3,\Ttwo\}$ are fail-sets, under either reading. Consequently, of the $32$ candidate fail-sets, $13$ are realised, $7$ are excluded and $12$ are undecided.
+The sets $\{1.1,1.2\}$, $\{1.1,1.3\}$, $\{1.1,1.2,1.3\}$, $\{1.1,1.2,1.3,\Tone\}$ and $\{1.1,1.2,1.3,\Ttwo\}$ are fail-sets, under either reading. Consequently, of the $32$ candidate fail-sets, $13$ are realized, $7$ are excluded and $12$ are undecided.
 \end{proposition}
 
 \begin{proof}
-By Example~\ref{ex:E1} and Definition~\ref{def:realise}, $\{1.1,1.2\}$ and $\{1.1,1.3\}$ are realised by sequences of blocks, hence so is their union. The proof of Theorem~\ref{thm:C} gives sequences realising $\{1.2,\Tone\}$ and $\{1.3,\Ttwo\}$, and
+By Example~\ref{ex:E1} and Definition~\ref{def:realize}, $\{1.1,1.2\}$ and $\{1.1,1.3\}$ are realized by sequences of blocks, hence so is their union. The proof of Theorem~\ref{thm:C} gives sequences realizing $\{1.2,\Tone\}$ and $\{1.3,\Ttwo\}$, and
 \[
 \{1.1,1.2,1.3,\Tone\}=\{1.1,1.3\}\cup\{1.2,\Tone\},\qquad \{1.1,1.2,1.3,\Ttwo\}=\{1.1,1.2\}\cup\{1.3,\Ttwo\}.
 \]
 These five sets are among the $17$ sets of Proposition~\ref{prop:table}(c), which leaves $17-5=12$ undecided.
 \end{proof}
 
-The $12$ undecided sets are now $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Ttwo\}$, $\{1.3,\Tone\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. Among the $25$ sets not excluded by Theorem~\ref{thm:A}, the realised ones are exactly those $F$ with $1.2\in F$ whenever $\Tone\in F$, and $1.3\in F$ whenever $\Ttwo\in F$.
+The $12$ undecided sets are now $\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$, and $\{1.1\}\cup F'$ for $F'=\{\Tone\}$, $\{\Ttwo\}$, $\{\Tone,\Ttwo\}$, $\{1.2,\Ttwo\}$, $\{1.3,\Tone\}$, $\{1.2,\Tone,\Ttwo\}$, $\{1.3,\Tone,\Ttwo\}$. Among the $25$ sets not excluded by Theorem~\ref{thm:A}, the realized ones are exactly those $F$ with $1.2\in F$ whenever $\Tone\in F$, and $1.3\in F$ whenever $\Ttwo\in F$.
 
 \subsection{Reductions of Problem~\ref{prob:N3}}
 
@@ -689,14 +693,14 @@ If $\tau_1(J)>0$ and $\tau_1(J)\ge8p(J)$, then $p(J)>0$ by Proposition~\ref{prop
 \end{proof}
 
 \begin{remark}[A weaker problem]\label{rem:N3prime}
-Say that a sequence of blocks is an \emph{$\mathrm{N}'$-sequence} if its local constants for \eqref{c12}, \eqref{c13}, \eqref{t2} are bounded and its strict local constants for \eqref{t1} are unbounded. No assumption is made on \eqref{c11}. Such a sequence realises $\{\Tone\}$ or $\{1.1,\Tone\}$. Suppose one exists. Taking its union with the block of Example~\ref{ex:log} realises $\{1.1,\Tone\}$, and swapping realises $\{1.1,\Ttwo\}$. Further unions with the blocks of Examples~\ref{ex:spine} and~\ref{ex:E1} realise all seven undecided sets with \eqref{c11} failing:
+Say that a sequence of blocks is an \emph{$\mathrm{N}'$-sequence} if its local constants for \eqref{c12}, \eqref{c13}, \eqref{t2} are bounded and its strict local constants for \eqref{t1} are unbounded. No assumption is made on \eqref{c11}. Such a sequence realizes $\{\Tone\}$ or $\{1.1,\Tone\}$. Suppose one exists. Taking its union with the block of Example~\ref{ex:log} realizes $\{1.1,\Tone\}$, and swapping realizes $\{1.1,\Ttwo\}$. Further unions with the blocks of Examples~\ref{ex:spine} and~\ref{ex:E1} realize all seven undecided sets with \eqref{c11} failing:
 \[
 \{1.1,\Tone,\Ttwo\},\quad \{1.1,1.2,\Ttwo\}=\{1.1,1.2\}\cup\{1.1,\Ttwo\},\quad \{1.1,1.3,\Tone\}=\{1.1,1.3\}\cup\{1.1,\Tone\},
 \]
 \[
 \{1.1,1.2,\Tone,\Ttwo\}=\{1.1,1.2,\Tone\}\cup\{1.1,\Ttwo\},\quad \{1.1,1.3,\Tone,\Ttwo\}=\{1.1,1.3,\Ttwo\}\cup\{1.1,\Tone\},
 \]
-together with $\{1.1,\Tone\}$ and $\{1.1,\Ttwo\}$. If $\{\Tone\}$ is realised by a sequence of blocks (Remark~\ref{rem:N3}(iii)), then all $12$ undecided sets are realised.
+together with $\{1.1,\Tone\}$ and $\{1.1,\Ttwo\}$. If $\{\Tone\}$ is realized by a sequence of blocks (Remark~\ref{rem:N3}(iii)), then all $12$ undecided sets are realized.
 \end{remark}
 
 \subsection{Numerical checks for this section}

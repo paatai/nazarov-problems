@@ -86,3 +86,5 @@ Dep(a_0) with the Palm model; the final run, whose first batches are those sampl
 - 2026-12-06 12:39 PT: paper audit 1: PASS WITH MINOR REVISIONS (R1–R4: soften the unproved lower bound P{Dep > K} ≳ e^{−2K} in the abstract,
   §1.3, Remark 5.2's title and §7, or add a proof; R5: [AW09, Thm 6.4] allows weights depending on the whole function — fix the reason given for
   proving Lemma 4.4; R6: credit the time-plus-Cauchy–Schwarz mechanism to NSV Prop. 8.2 and CPPR10b §4). To be applied with audit 2's list.
+- 2026-12-06 13:42 PT: paper audit 2: PASS WITH MINOR REVISIONS (required: abstract 'tail at most 14620 e^{−2K}'; seven optional suggestions;
+  independent 6·10⁶-curve simulation agrees). Writer resumed with both lists.

@@ -1,4 +1,4 @@
-"""Exact rational checks of Lemma 2.1, Lemma 3.1, Theorem 3.2, Corollary 3.3 and Remark 3.4 on random trees.
+"""Exact rational checks of Lemma 2.1, Lemma 3.1, Theorem 3.2 and Corollary 3.3 on random trees, and of Remark 3.4.
 
 Run: python3 check_theorem1.py > check_theorem1.txt
 Everything is exact (fractions.Fraction); square roots are handled by squaring (fc_lib.sqrt_le).
@@ -127,6 +127,25 @@ def spine_family(N, c, delta):
     return from_cascade(N, xy)
 
 
+def remark34_window(n, m, c, eps):
+    """The pair of Remark 3.4 on the window [0, 2^m), rescaled to [0, 1) (Remark 2.3(iv)); depth n + m.
+
+    Cell 0 is J_n = [0, 2^-n), cell 1 is J_{n-1} minus J_n, and node (m + k, 0) is J_k = [0, 2^-k), -m <= k <= n.
+    """
+    N = n + m
+    v = [Fr(1)] * 2 ** N
+    w = [eps] * 2 ** N
+    v[0], w[0] = 1 - c, eps + 2 ** n
+    v[1] = 1 + c
+    return v, w, N
+
+
+def interval_name(m, k, i):
+    """Original coordinates of node (k, i) of a window [0, 2^m)."""
+    lo, hi = Fr(i * 2 ** m, 2 ** k), Fr((i + 1) * 2 ** m, 2 ** k)
+    return f"[{lo},{hi})"
+
+
 def main():
     rng = random.Random(20261206)
     plan = [(3, 300, True), (4, 200, True), (5, 50, True), (6, 120, False), (7, 50, False), (8, 16, False),
@@ -154,12 +173,39 @@ def main():
     print("largest ratio C12/((16/3)Q+3T) per family:",
           ", ".join(f"{k} {float(v):.5f}" for k, v in best.items()))
 
-    print("\nRemark 3.4, extremal spine family (c = 1/9, y = 1 - 2^-40 on the left spine):")
+    print("\nRemark 3.4, extremal spine family on [0, 1) (c = 1/9, y = 1 - 2^-40 on the left spine);"
+          " sup over dyadic J in [0, 1):")
     for N in (4, 6, 8, 10):
         v, w = spine_family(N, Fr(1, 9), Fr(1, 2 ** 40))
         st, ratio, worst = check_tree(v, w, do_brute=(N <= 4), full_sum=(N <= 6))
-        print(f"  N={N:2d}: C12/((16/3)Q+3T) = {float(ratio):.6f}   (limit 27/34 = {27 / 34:.6f};"
-              f" (27/34)(1-2^-N) = {27 / 34 * (1 - 2 ** -N):.6f})")
+        nodes, _ = build(v, w)
+        arg = max(nodes, key=lambda J: nodes[J]["c12"])
+        print(f"  N={N:2d}: C12/((16/3)Q+3T) = {float(ratio):.6f}, attained at {interval_name(0, *arg)}"
+              f"   (limit 27/34 = {27 / 34:.6f}; (27/34)(1-2^-N) = {27 / 34 * (1 - 2 ** -N):.6f})")
+
+    eps = Fr(1, 2 ** 30)
+    print("\nRemark 3.4 itself, on windows [0, 2^m), eps = 2^-30.  Checked exactly: P/b at J_k = [0, 2^-k) equals"
+          " 4(2^n - 2^-k)/(1 + 2^k eps)\n  for -m <= k <= n, Q = (1-c)(2^n + eps), T = 8c^2 2^n/(1 + 2^(1-n) eps)."
+          "  Sup over dyadic J in [0, 2^m):")
+    for c, plan in ((Fr(1, 9), ((2, 0), (2, 6), (2, 12), (6, 0), (6, 3), (6, 6), (6, 8))),
+                    (Fr(0), ((2, 0), (2, 12), (6, 0), (6, 8)))):
+        for (n, m) in plan:
+            v, w, N = remark34_window(n, m, c, eps)
+            nodes, _ = build(v, w)
+            for k in range(-m, n + 1):
+                assert nodes[(m + k, 0)]["c12"] == 4 * (2 ** n - Fr(2) ** (-k)) / (1 + Fr(2) ** k * eps), (n, m, k)
+            loc = local_sups(nodes, N, ("s", "t1"))
+            Q, T = loc[(0, 0)]["s"], loc[(0, 0)]["t1"]
+            assert Q == (1 - c) * (2 ** n + eps), "Remark 3.4, Q"
+            assert T == 8 * c * c * 2 ** n / (1 + Fr(2) ** (1 - n) * eps), "Remark 3.4, T"
+            arg = max(nodes, key=lambda J: nodes[J]["c12"])
+            C12 = nodes[arg]["c12"]
+            if c:
+                print(f"  c=1/9 n={n:2d} m={m:2d}: C12/((16/3)Q+3T) = {float(C12 / (Fr(16, 3) * Q + 3 * T)):.6f},"
+                      f" attained at {interval_name(m, *arg)}   ((27/34)(1-2^-(n+m)) = {27 / 34 * (1 - 2.0 ** -(n + m)):.6f})")
+            else:
+                print(f"  c=0   n={n:2d} m={m:2d}: T = 0, C12/Q = {float(C12 / Q):.6f},"
+                      f" attained at {interval_name(m, *arg)}   (4(1-2^-(n+m)) = {4 * (1 - 2.0 ** -(n + m)):.6f})")
     print("\nRemark 3.4, c = 0 (T = 0): C12/Q")
     for N in (4, 8, 12):
         v, w = spine_family(N, Fr(0), Fr(1, 2 ** 40))

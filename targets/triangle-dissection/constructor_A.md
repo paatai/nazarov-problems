@@ -57,7 +57,7 @@ isometry) are rejected.
 | $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm unit}(11,11)$ | 121 cells | 11 | UNSAT | 389 s | DRAT proof VERIFIED (Section 7) |
-| $F_{\rm bary}(11,66)$ | 726 tiles | 11 | see below | | |
+| $F_{\rm bary}(11,66)$ | 726 tiles | 11 | unresolved (1.5M variables) | 40 min timeout | – |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
 within seconds (C4 of NOTE.md). The found 5-piece dissection has Patrakeev's structure: whole cells plus 3-tile
@@ -127,6 +127,7 @@ reflection of $\Delta_s$ in its altitude through $0$ ($p\mapsto(p_2,p_1)$). Mode
 | $F_{\rm bary}(14,7)$, `m_1` (3.2M variables) | UNSAT | about 21 min CPU |
 | $F_{\rm unit}(14,7)$, no symmetry | unresolved (stopped after 25 min CPU) | – |
 | $F_{\rm bary}(11,11)$, `m_1` (726 tiles, 1.2M variables) | UNSAT | 387 s |
+| $F_{\rm bary}(13,13)$, `c3_1` (1014 tiles, 2.3M variables; orbit type $1+3+3+3+3$) | UNSAT | 151 s |
 
 [proved, computer; standalone CaDiCaL, no DRAT for the side-11 and side-14 runs]. Note: `c3_1` covers $r$-invariant dissections
 with exactly one $r$-invariant piece; $r$-invariant dissections of other orbit types (e.g. $1+1+1+1+3$) are not covered.
@@ -276,7 +277,7 @@ exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
    $F_{\rm bary}(7,n)=\emptyset$ for $n=7,14,21,42$ (every divisor of 294 with squarefree part outside
    $\{1,2,3,5,6,10,15,30\}$). $n=7$ is also confirmed by an independent encoding and solver.
 2. Side 11 [proved, computer]: $F_{\rm unit}(11,11)=\emptyset$ (DRAT-certified), and no mirror-symmetric dissection in
-   $F_{\rm bary}(11,11)$. $F_{\rm bary}(11,66)$ (the analogue of Guzenko's 30): see Section 4.
+   $F_{\rm bary}(11,11)$. $F_{\rm bary}(11,66)$ (the analogue of Guzenko's 30) is unresolved after 40 min.
 3. Side 14, $n=7$, barycentric grid: no $120^\circ$-symmetric (orbit type $1+3+3$) and no mirror-symmetric dissection
    [proved, computer].
 4. Tilted lattice triangles of area 7, 13, 19, 21: empty for the $G$-invariant arrangement families of Section 5.
