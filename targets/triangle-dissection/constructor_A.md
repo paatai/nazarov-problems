@@ -224,8 +224,9 @@ heptiamond. (So the polyiamond route to $7k^2$ needs $k\ge7$; it does not bear o
 **11-iamonds** (`sweep_k.py`; route to $11k^2$). 1186 free 11-iamonds (matches the known count). Corner test:
 $W(P,12)$ and $W(P,22)$ are UNSAT for all but two of them, the straight 11-iamond and the zigzag 11-iamond
 $\{U_{0,0},D_{0,0},D_{-1,0},U_{1,0},U_{-1,1},D_{1,-1},D_{-2,1},U_{2,-1},U_{-2,1},D_{2,-1},D_{-3,1}\}$. By Lemma 8.2 the
-other 1184 tile no triangle of side $\ge22$ [proved, computer]. The two survivors tile no triangle of side 11, 22, 33
-(UNSAT, $<1$ s each). Side 11 for all 11-iamonds is covered by $F_{\rm unit}(11,11)$ (Section 4). As for $k=7$, only the
+other 1184 tile no triangle of side $\ge22$, and since $F_{\rm unit}(11,11)=\emptyset$ (Section 4) covers side 11, they
+tile no equilateral triangle at all [proved, computer]. The two survivors tile no triangle of side 11, 22, 33 (UNSAT,
+$<1$ s each). Hence no 11-iamond tiles a triangle of side $\le33$. As for $k=7$, only the
 straight and the zigzag shapes can fill a $60^\circ$ corner to depth 12–22.
 
 ## 9. Structural constraints in the grid families [proved]
@@ -261,3 +262,29 @@ outside $\bar D$. (Distinct $\varphi_i$ have distinct images, since two pieces w
 UNSAT here would show that the side-$m$ obstruction is algebraic (visible in a finite group); SAT would show it comes
 from the boundary of the triangle.
 Status: $m=n=7$ (202762 variables) unresolved after about 30 min CPU [no claim].
+
+## 11. Summary and remaining gap
+**Found.** No new admissible $n$. Every dissection produced is a calibration of known values (5, 10, 15, 30 on the
+side-5 barycentric grid; the straight-pentiamond tiling of the side-30 triangle, $n=180$), and each was verified by the
+exact checker. Figure: `code_A/fig_calib_s5_n5.svg` (the 5-piece dissection).
+
+**Finite impossibility results** (none of them settles $7\in S$ or any other open $n$):
+1. Side 7, all grid families [proved, computer, DRAT-certified]: $F_{\rm unit}(7,7)=\emptyset$ and
+   $F_{\rm bary}(7,n)=\emptyset$ for $n=7,14,21,42$ (every divisor of 294 with squarefree part outside
+   $\{1,2,3,5,6,10,15,30\}$). $n=7$ is also confirmed by an independent encoding and solver.
+2. Side 11: $F_{\rm unit}(11,11)=\emptyset$ [proved, computer]; $F_{\rm bary}(11,66)$ and mirror-symmetric
+   $F_{\rm bary}(11,11)$: see the final status lines below.
+3. Side 14, $n=7$, barycentric grid: no $120^\circ$-symmetric (orbit type $1+3+3$) and no mirror-symmetric dissection
+   [proved, computer].
+4. Tilted lattice triangles of area 7, 13, 19, 21: empty for the $G$-invariant arrangement families of Section 5.
+5. Polyiamonds: no heptiamond tiles a triangle of side $\le42$, and 22 of the 24 tile none at all; 1184 of the 1186
+   11-iamonds tile none at all, and no 11-iamond tiles a triangle of side $\le33$ (Section 8).
+
+**Proved lemmas.** Model correctness (2.1); no colouring obstruction for straight polyiamonds (8.1); corner test
+(8.2); character identities (9.1).
+
+**Main remaining gap.** All searches use pieces that are unions of cells of one fixed grid, moved by symmetries of
+that grid, on small triangles. For $n=7$ the first grid with $7\mid$ (number of units) beyond side 7 is side 14, and
+there only symmetric sub-families were feasible. Pieces not aligned to a grid, and congruences outside the grid group,
+are not touched. Reid's heptiamond tiling (which would give $7k^2\in S$) was not found: it needs side $\ge49$ if it
+exists, and the $120^\circ$-symmetric searches at sides 63 and 84 were inconclusive.

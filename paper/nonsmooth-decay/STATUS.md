@@ -94,3 +94,5 @@
 - 2026-12-06 13:03 PT: paper audit 1: PASS WITH MINOR REVISIONS (scope: lines 68, 78 overstate NZ Theorem 1.3 for the bilinear model; §12's open
   problem trivial as stated (𝒢 ≡ 0); §1.5 omits a hypothesis of the second companion preprint; only Proposition D(b) uses NZ Lemma 2.3; [PZ2] is
   published, J. Math. Anal. Appl. 475 (2019), 190–202). To be applied with audit 2's list.
+- 2026-12-06 13:06 PT: paper audit 2: PASS WITH MINOR REVISIONS (required: [PZ2] publication data; optional: Remark 3.4(a), Lemma 8.2 'known in
+  substance', 'small first derivative' in §12, a label in check_thmB.py). Writer resumed with both lists (bc-198bdbb6…).
