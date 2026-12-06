@@ -46,10 +46,10 @@ some $t_0$; (S4) nowhere locally Lipschitz (non-differentiable on a dense set). 
   $\|x(t)\|^2\le Ce^{-t}$. So $x\in H^1_{loc}((0,\infty);\mathbb H)$, continuous, differentiable a.e., exponentially decaying.
 - NZ Remark 1.4: $\mathcal G\in C^r$ gives $H^r_{loc}/C^{r-1}_{loc}$. Hence any example of (S2) needs $\mathcal G\notin C^2$ (bounded
   derivatives), and $\mathcal G\in C^\infty$ with (1.2) gives $C^\infty$.
-- `paper/backward-uniqueness` (FINAL): reduction (Lemma 2.2): a continuous curve $x$ with $Ax\in C^1$ is a solution for some
+- `paper/backward-uniqueness` (FINAL; labels refer to its main.tex): reduction (Lemma `lem:reduction`): a continuous curve $x$ with $Ax\in C^1$ is a solution for some
   $\Lambda$-Lipschitz $\mathcal G$ iff $g:=(Ax)'+x$ satisfies the chord condition $\|g(s)-g(t)\|\le\Lambda\|x(s)-x(t)\|$ (Kirszbraun–Valentine).
-  Its spiral (Thm 1.1) and transport (Thm 1.2) solutions are $C^1$ in time. Closed-range $A$: reduction to a Lipschitz ODE plus a
-  Lipschitz constraint (Prop. 5.1 there).
+  Its spiral (Thm `thm:main`) and transport (Thm `thm:further`) solutions are $C^1$ in time. Closed-range $A$: reduction to a
+  Lipschitz ODE plus a Lipschitz constraint (Prop. `prop:closed` there).
 - `paper/smooth-backward-uniqueness` (FINAL): analytic $\mathcal G$ gives real-analytic solutions (not used here).
 
 ## 4. Case split / sub-questions

@@ -2422,7 +2422,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES in the Lipschitz version: bounded exponentially decaying solutions that are not differentiable (not Lipschitz, not C¹) exist for every Lipschitz constant γ > 0 when A has non-closed range and some positive spectrum; C¹ 𝒢 open'
   openness_file: catalog/openness/F_operators_pde.md
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot

@@ -178,9 +178,9 @@ $\le J^2e^{-4}\bigl(\log_2\frac1{t-1}+1+\sum_{m\ge0}e^{-2^{m+1}}\bigr)$. Hence $
 $\int_{|t-1|<1/2}\log^{p/2}\frac1{|t-1|}\,dt<\infty$. $\square$
 
 **Remarks 2.2.** (i) $\mathcal G$ can be made bounded: compose with the metric projection onto the ball of radius $\sup\|x\|$
-(1-Lipschitz, fixes the trajectory), as in `paper/backward-uniqueness` Remark 7.1(e). (ii) By NZ Thm 1.3, $\mathcal G$ cannot satisfy
-NZ (1.2); by NZ Remark 1.4 (stated there without proof) it cannot be $C^2$ with bounded derivatives. Whether some $C^1$ map with
-small derivative works for this trajectory is open (§8). (iii) The example is consistent with NZ steps 1–2 ($H^1_{loc}$, exponential
+(1-Lipschitz, fixes the trajectory), as in `paper/backward-uniqueness`, Remark `rem:variants`(e). (ii) By NZ Thm 1.3, $\mathcal G$
+cannot satisfy NZ (1.2); by NZ Remark 1.4 (stated there without proof) it cannot be $C^2$ with bounded derivatives. Whether some
+$C^1$ map with small derivative works for this trajectory is open (§9, Lemma 9.1 and Missing Lemma M). (iii) The example is consistent with NZ steps 1–2 ($H^1_{loc}$, exponential
 decay, under (H$_{1/4}$)): here even $x'\in L^p_{loc}$ for all $p<\infty$. (iv) Singular time: $x(\cdot+s)$ ($0<s<1$) is a solution for the
 same $\mathcal G$ with singular time $1-s$; for a singular time $t_0>1$ replace $1$ by $t_0$ in $\tau_n$ and $\Lambda$ by
 $\gamma_0ae^{-t_0}/m_1$ (the clock speed on $[0,t_0]$ is $\ge ae^{-t_0}$); the proof is the same (only the constants in item 3 change).
@@ -203,7 +203,7 @@ $t_0$, and not $C^1$.
 This covers every injective, not boundedly invertible $A$ with $\sigma(A)\cap(0,\infty)\ne\emptyset$ (for self-adjoint $A$, closed range
 and injectivity force $\mathrm{Ran}\,A=(\ker A)^\perp=\mathbb H$, hence bounded invertibility), in particular the indefinite kinetic
 multiplier $\nu(\xi)=\xi_1/(1+|\xi|^2)^{1/2}$ on $L^2(\mathbb R^3,m(\xi)d\xi)$ (injective, not boundedly invertible, positive somewhere;
-see `paper/backward-uniqueness`, Example 4.9), and non-injective $A$ whose range is not closed.
+see `paper/backward-uniqueness`, Example `ex:kinetic`), and non-injective $A$ whose range is not closed.
 
 *Proof.* We use the spectral theorem (valid in real Hilbert spaces): $A=\int\alpha\,dE(\alpha)$, $\mu_u(B):=\langle E(B)u,u\rangle$, and for
 bounded Borel $f:\mathbb R\to\mathbb R$, $f(A)=\int f\,dE$, $\|f(A)u\|^2=\int|f|^2d\mu_u$; $\lambda\in\sigma(A)$ iff
@@ -226,7 +226,7 @@ probability measure on $J_k$. The subspaces $\mathbb H_k:=\mathrm{Ran}\,E(J_k)$ 
 Lemma 2.1: $Z_\rho\in C^\infty$, $Z_\rho=0$ on $(-\infty,0]$, $0\le Z_\rho\le M_0$, $Z_\rho'=\rho(\psi-Z_\rho)$, so $|Z_\rho'|\le2M_0$; every
 derivative $Z_\rho^{(m)}=\rho(\psi^{(m-1)}-Z_\rho^{(m-1)})$ is bounded uniformly in $\rho\in[1,2]$; and $Z_\rho(\tau)=J_\rho e^{-\rho\tau}$ for
 $\tau\ge1$, where $J_\rho:=\rho\int_0^1e^{\rho v}\psi(v)dv\le2e^2M_0$. Moreover
-$$\rho J_\rho e^{-2\rho}=\rho^2\int_0^1e^{-\rho(2-v)}\psi(v)\,dv\ \ge\ \kappa:=e^{-4}\int_0^1\psi>0\qquad(1\le\rho\le2).\tag{3.1}$$
+$$\rho J_\rho e^{-2\rho}=\rho^2\int_0^1e^{-\rho(2-v)}\psi(v)\,dv\ \ge\ q_*:=e^{-4}\int_0^1\psi>0\qquad(1\le\rho\le2).\tag{3.1}$$
 
 *Step 3 (case (P): the curve).* Let $t_0:=2b_1$ and, for $k\ge1$, $s_k:=t_0-2b_k\ge0$ and $g_k(t):=\Lambda b_k\psi((t-s_k)/b_k)$, a
 scalar bump supported in $[t_0-2b_k,t_0-b_k]$; these supports have disjoint interiors and accumulate at $t_0$ from the left
@@ -264,10 +264,10 @@ which is square-summable in $k$ for every $m$; iterate Lemma S.
 
 *Step 7 (lower bound).* Let $0<h\le b_k/2$ (so $h\le\alpha$ for $\alpha\in J_k$, and $t_0-h\ge t_0-b_k$). By the formula of Step 5, valid
 for $t\ge t_0-b_k$, and (3.1),
-$$F_k(t_0-h,\alpha)-F_k(t_0,\alpha)=\Lambda b_kJ_\rho e^{-2\rho}\bigl(e^{h/\alpha}-1\bigr)\ge\Lambda\rho J_\rho e^{-2\rho}h\ge\Lambda\kappa h,\qquad
-F_k(t_0,\alpha)-F_k(t_0+h,\alpha)\ge(1-e^{-1})\Lambda\kappa h .$$
-Integrating against $\mu_k$ and summing over orthogonal pieces: $\|x(t_0\pm h)-x(t_0)\|^2\ge K(h)(1-e^{-1})^2\Lambda^2\kappa^2h^2$ with
-$K(h):=\#\{k\ge1:\ b_k\ge2h\}\to\infty$. This proves the theorem in case (P), with $c_1=(1-e^{-1})\Lambda\kappa$, $h_0=b_1/2$.
+$$F_k(t_0-h,\alpha)-F_k(t_0,\alpha)=\Lambda b_kJ_\rho e^{-2\rho}\bigl(e^{h/\alpha}-1\bigr)\ge\Lambda\rho J_\rho e^{-2\rho}h\ge\Lambda q_*h,\qquad
+F_k(t_0,\alpha)-F_k(t_0+h,\alpha)\ge(1-e^{-1})\Lambda q_*h .$$
+Integrating against $\mu_k$ and summing over orthogonal pieces: $\|x(t_0\pm h)-x(t_0)\|^2\ge K(h)(1-e^{-1})^2\Lambda^2q_*^2h^2$ with
+$K(h):=\#\{k\ge1:\ b_k\ge2h\}\to\infty$. This proves the theorem in case (P), with $c_1=(1-e^{-1})\Lambda q_*$, $h_0=b_1/2$.
 
 *Step 8 (case (N): time-reversed shells).* Let $t_0:=1$, $s_k:=t_0+b_k$, $g_k(t):=\Lambda b_k\psi((t_0+2b_k-t)/b_k)$ (supported in
 $[t_0+b_k,t_0+2b_k]$), and for $\alpha\in J_k\subseteq[-b_k,-\frac{b_k}2]$ let $F_k(t,\alpha):=\int_t^\infty|\alpha|^{-1}e^{-(r-t)/|\alpha|}g_k(r)\,dr$, the
@@ -323,7 +323,7 @@ let $x\in L^\infty((0,\infty);\mathbb H)$ be a weak $L^2_{loc}$ solution. Then $
 Lipschitz on $(0,\infty)$, with $\|\tilde x(t)-\tilde x(s)\|\le L\|x\|_{L^\infty}|t-s|$ for a constant $L=L(A,\gamma)$. If $A$ is boundedly
 invertible, $\tilde x\in C^1((0,\infty);\mathbb H)$ and $\tilde x'$ is Lipschitz.
 
-*Proof.* (The decomposition is that of `paper/backward-uniqueness`, Prop. 5.1.) Let $K:=\ker A$, $R:=K^\perp=\mathrm{Ran}\,A$ (closed),
+*Proof.* (The decomposition is that of `paper/backward-uniqueness`, Prop. `prop:closed`.) Let $K:=\ker A$, $R:=K^\perp=\mathrm{Ran}\,A$ (closed),
 $\Pi_K,\Pi_R$ the orthogonal projections, and $A_R:=A|_R:R\to R$, a bounded bijection with bounded inverse. Write $u:=\Pi_Rx$,
 $v:=\Pi_Kx$. As $Ax=A_Ru$ takes values in $R$, $u=A_R^{-1}Ax\in H^1_{loc}((0,\infty);R)$, $(Ax)'=A_Ru'$, and $\Pi_K(Ax)'=0$. Applying
 $\Pi_K$ to the equation: $v=\Pi_K\mathcal G(u+v)$ a.e. For $u\in R$ the map $v\mapsto\Pi_K\mathcal G(u+v)$ is a $\gamma$-contraction of $K$;
@@ -358,7 +358,7 @@ $x\in L^\infty((0,\infty);\mathbb H)$ vanishes a.e.
 
 *Proof.* If $A=0$, then $x=\mathcal G(x)$ a.e., and $0$ is the only fixed point of the contraction $\mathcal G$. Otherwise put $B:=-A\ge0$
 and $\varphi:=\langle Bx,x\rangle=-\langle Ax,x\rangle\ge0$. By NZ, Lemma 2.3 (used in the same way in `paper/backward-uniqueness`,
-proof of Prop. 5.2), $\varphi$ has an absolutely continuous representative with
+proof of Prop. `prop:neg`), $\varphi$ has an absolutely continuous representative with
 $\varphi'=-2\langle(Ax)',x\rangle=2\|x\|^2-2\langle\mathcal G(x),x\rangle\ge2(1-\gamma)\|x\|^2\ge\frac{2(1-\gamma)}{\|B\|}\varphi$ a.e. Hence
 $\varphi(t)\ge\varphi(s)e^{2(1-\gamma)(t-s)/\|B\|}$ for $t\ge s$; as $\varphi\le\|B\|\,\|x\|_{L^\infty}^2$ is bounded, $\varphi\equiv0$, so $\varphi'=0$
 and $\|x\|^2\le\varphi'/(2(1-\gamma))=0$ a.e. $\square$
@@ -432,7 +432,7 @@ obtain $C^\infty$.
 
 ## 7. The backward-uniqueness spirals are $C^{1,1}$ but not $C^2$
 
-**Remark 8** [proved; the $C^{1,1}$ part is a sketch]. The finite-extinction solution of `paper/backward-uniqueness`, Theorem 1.1, is a
+**Remark 8** [proved; the $C^{1,1}$ part is a sketch]. The finite-extinction solution of `paper/backward-uniqueness`, Theorem `thm:main`, is a
 bounded decaying solution (it vanishes for $t\ge t'$), is $C^1$ (loc. cit., lemma `lem:regularity`(b)), and is of class (S1) only: it is
 $C^{1,1}$ but not $C^2$. Notation of loc. cit.: $x(t)=\varepsilon e^{-\Theta}E(\Theta)$, $\Theta=\Theta(t)$, $\Theta'(t)=1/\langle AE,E\rangle$,
 $E=\cos\phi\,e_n+\sin\phi\,e_{n+1}$ on $J_n=[nL,(n+1)L]$, $\dot E=\eta E_n^\perp$, $\eta=k\sin(\pi\ell/L)$, $\langle AE,E\rangle=q^na(\ell)$,
@@ -444,7 +444,7 @@ Hence the one-sided derivatives of $x'$ at $t_n=\tau(\Theta_n)$ exist and differ
 $$\Theta'(t_n)\,\frac{\varepsilon e^{-\Theta_n}}{q^{n+1}}\bigl(\ddot E(\Theta_n^+)-\ddot E(\Theta_n^-)\bigr)=\frac{\varepsilon e^{-(n+1)L}}{q^{2(n+1)}}\cdot\frac{k\pi}L\,(e_{n+2}-e_n)\ne0 ,$$
 so $x\notin C^2$ near any $t_n$ (and the $t_n$ accumulate at $t'$). On the pieces, $\|x''\|\le C\varepsilon e^{-nL}q^{-3n}$ with
 $e^{-L}q^{-3}<1$ ($L=\pi^2/(4k)$, $q=1-k$, $k\le\frac18$), so $x'$ is Lipschitz on $[0,t')$, tends to $0$ at $t'$, and $x\in C^{1,1}([0,\infty))$.
-The transport-type solutions of loc. cit., Theorem 1.2, are $C^1$ as well. So the earlier project constructions do not answer
+The transport-type solutions of loc. cit., Theorem `thm:further`, are $C^1$ as well. So the earlier project constructions do not answer
 P134-Q1 in the sense (S2)–(S4); Theorems 1–3 above do.
 
 ## 8. Theorem 9: power-law blow-up of $x'$; the threshold $\gamma_p$ must tend to $0$
