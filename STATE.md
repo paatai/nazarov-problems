@@ -70,7 +70,7 @@ green / half red-half green only if our_status starts with "verified" (hostile a
 `progress` in the same edit and rebuild (the build warns if it is missing). Literature links: `solution_refs` / `status_refs`,
 each verified with scripts/check_links.py and scripts/check_link_authors.py before merging.
 Disks are 56x56 everywhere (img width="56" height="56"; all four SVGs width/height 56, viewBox 0 0 56 56), each in its own last
-column whose header is padded with non-breaking spaces so a public code repository cannot compress them (checked: 273/273 disks 56x56 at 980 and 640 px).
+column whose header is padded with non-breaking spaces so the hosting site cannot compress them (checked: 273/273 disks 56x56 at 980 and 640 px).
 Every reference in the Solution / literature-status columns is a link (DOI or journal page, else arXiv abs, else another stable URL
 such as a zbMATH record); arXiv numbers and DOIs inside locators are linked automatically by build_index.py. README section "Results of this project": every entry with a
 green/half disk, newest first by `recorded` (column "Found (verified)"); each such entry needs `result` (solved/disproved/partial), `short_title`, `keywords`

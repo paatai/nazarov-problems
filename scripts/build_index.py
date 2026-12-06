@@ -5,7 +5,7 @@ Links: `solution_refs` (SOLVED entries) and `status_refs` (PARTIALLY SOLVED / UN
 {label, url, locator?}; every url must have been checked to resolve to the right paper (DOI preferred, else arXiv).
 Our own papers are linked automatically from `target` when `paper/<target>/main.pdf` exists.
 
-Status disks (last column, 56x56 px; the header is padded so that GitHub's table layout cannot compress them): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
+Status disks (last column, 56x56 px; the header is padded so that the hosting site's table layout cannot compress them): yellow if the literature status is SOLVED; otherwise green or half red/half green only when
 `our_status` starts with "verified" (passed hostile audit and blind reconstruction) and `progress` is `full` resp. `partial`;
 red in every other case (no progress, `progress: none`, or claims still under audit)."""
 import os
@@ -19,7 +19,7 @@ DISK_TEXT = {"solved": "solved by this project", "partial": "partial progress by
              "known": "already solved in the literature"}
 
 
-# The header is padded with non-breaking spaces so the disk column is never narrower than the disk; GitHub lets table
+# The header is padded with non-breaking spaces so the disk column is never narrower than the disk; the hosting site lets table
 # cells compress images (max-width: 100%), which would otherwise give disks of different sizes.
 STATUS_TH = "&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;"
 
