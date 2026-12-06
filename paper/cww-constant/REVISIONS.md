@@ -161,3 +161,8 @@ dbf0f8f4aa9a10dacaddbb70e9f674a5  upper_verify.py
 d6f7827b034731367122892a8431c7b4  rf2f.npz
 8609eb817a17ef5c129800404cb0016a  replay.sh
 ```
+
+## Second round (after the re-reviews)
+- Audit 1 re-review, remaining item (l. 789–790): "Together with Theorem C, p = 21 is the largest exponent …" now says that the failure for
+  λ ∈ [1−2^{−22}, 1] does not use (N7), and that, conditionally on (N7) (needed for Theorem C), p = 21 is the largest exponent for which
+  W((1−2^{−p})·) is a supersolution. Recompiled.
