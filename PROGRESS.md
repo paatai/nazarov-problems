@@ -171,3 +171,4 @@
 - 2026-12-06 08:39 PT — lpp-weights (P121-Q2) VERIFIED (hostile + blind): DKNPS theorems extend to countable atomic weights with exponential moments; an exponential upper tail is necessary for the e^{−δn} rate. N211 updated; paper writer launched.
 - 2026-12-06 08:40 PT — mps paper: revisions from both audits applied (10 pp.; Remark 2.1 replaced by a proved continuity bound; upper bounds rounded up); both auditors re-reviewing.
 - 2026-12-06 08:45 PT — Problem PDFs N181, N138, N066 synced with verified results (N181 paper final; N138, N066 papers in preparation).
+- 2026-12-06 08:49 PT — basin-tails paper written (13 pp.); two independent paper audits launched.

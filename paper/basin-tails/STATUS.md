@@ -1,0 +1,71 @@
+# basin-tails (P037-Q4): paper status
+
+**Title.** Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential
+**Author.** Paata Ivanisvili
+**Files.** `main.tex`, `main.pdf` (13 pages, amsart; pdflatex run three times, no warnings, no undefined references,
+no overfull boxes), `code/` (scripts with outputs, every file < 25 KB).
+**Status.** Complete draft. **Awaiting two independent paper audits.**
+
+## Problem addressed
+Nazarov, Sodin, Volberg, *Transportation to random zeroes by the gradient flow*, GAFA 17 (2007), Section 12.3
+("Statistics of the basins"), Question 12.4 (page 50 of arXiv:math/0510654v3), quoted verbatim in Section 1.1:
+"Find the order of decay of P{N_z > N} as N → ∞." The order of decay **remains open**; the paper proves two-sided bounds.
+
+## Results
+| | statement | where |
+|---|---|---|
+| Theorem 1(a) | P(N_0 ≥ N) ≥ exp(−½N² log N − 4N²) for N ≥ 100 | §4 |
+| Theorem 1(b) | P(N_0 ≥ N) ≥ e^{−63009} exp(−½N² log N − 4N²) ≥ exp(−22735 N² log N) for N ≥ 2 | §4 |
+| Theorem 2 | P(N_0 ≥ N) ≤ C exp(−c √N (log N)^{3/2}) for N ≥ 2 (c = c_0/256, c_0 from NSV Thm 1.4) | §5 |
+
+Novelty is stated as "new as far as we can tell". Theorem 2 is presented as a short consequence of NSV Theorems 1.2 and 1.4.
+
+## Contents
+1. Introduction: verbatim quotation of the question with its location, Theorems 1 and 2, the gap (1.2),
+   ideas, novelty, Figure 1 (basins of the model flower for N = 12; regions of Section 3 for N = 100).
+2. Preliminaries: notation and P_0 from the companion preprint [Iva]; "0 lies in a basin" kept as a separate
+   a.s. event (not added to P_0); Lemma NS = [Iva, Lemma 7.3]; deterministic toolkit = [Iva, Lemmas 2.1, 2.2, 8.2, 8.3];
+   NSV Theorem 1.2 (partition) and Theorem 1.4 (long gradient curve) quoted verbatim, with NSV's definition of Q(w,s).
+3. The robust flower: g(z) = z(z^N − 2^{−N}), ε_N = 2^{−N−1}/(100N); coordinate z = ½e^{v/N}; Lemmas 3.1–3.6
+   (coordinate change, perturbation estimates, sign conditions, saddle box, funnel, centre); Proposition 3.7.
+4. Lemma 4.1 (probability of the Gaussian ball around λ_N g), proof of Theorem 1, Remark 4.2,
+   Remark 4.3 (labelled "conditional on [Kri06]; not part of Theorems 1 and 2").
+5. Lemma 5.1 (area: N_0 ≤ 4ρ² − 1 if all basin closures meeting D̄(0,ρ) have diameter ≤ ρ), Lemma 5.2
+   (diameter via NSV Thm 1.4 and a union bound over unit-grid squares), proof of Theorem 2, Remark 5.3.
+6. Numerical evidence (explicitly not used in proofs): separatrix tracing, constant checks, bound (4.1),
+   figure, Monte Carlo data from [Iva, §11].
+7. The remaining gap: limits of the area argument; what a basin with N neighbours contains; estimates (M1)
+   saddle overcrowding and (M2) length version of the long gradient curve theorem, with a heuristic
+   N^{κα/(κ+α)}; what would close the gap; no conjecture.
+
+## Code (`code/`, run as `python3 name.py > name.txt`)
+| script | output | runtime | result |
+|---|---|---|---|
+| `sim_flower.py` | `sim_flower.txt` | ≈ 3.5 min | 6 runs (N = 30, 60, 100; perturbation scales 1–3000): all saddles join o to b_k |
+| `check_constants.py` | `check_constants.txt` | ≈ 3 s | Part A: all inequalities of Lemmas 3.2, 3.3, 4.1 and Thm 1(b) hold; Part B: all grid margins positive |
+| `margins.py` | `margins.txt` | ≈ 3 s | model (h = 0) margins; model saddle at x = ℓ + 0.0228 for N = 100 |
+| `lemmaG_check.py` | `lemmaG_check.txt` | < 1 s | exact (4.1) exceeds ½N² log N by ≤ 1.91N² (100 ≤ N ≤ 2000), 1.232N² at N = 3·10⁴ |
+| `figure_flower.py` | `fig_flower.pdf`, `fig_flower.txt` | ≈ 15 s | Figure 1; grid basin areas 3.153 (central), 3.140–3.142 (petals) |
+
+Script labels use the paper's notation (ℓ, Δ, m, Λ).
+
+## Fixes and checks relative to the target notes and audits
+- NSV numbering checked against `data/src/P037/intro_a.tex` and `data/pdf/P037.txt`: Thm 1.2 partition,
+  Thm 1.3 diameter, Thm 1.4 long gradient curve, Thm 1.5 distance to the sink, §6 proof of Thm 1.4, §8.1 length
+  and area estimate, §9 lower bounds of Thms 1.3 and 1.5, Lemmas 2.4–2.6 on T_w.
+- "0 lies in a basin" is not added to P_0; it is a separate hypothesis where needed (Lemma 5.1 and the proof of
+  Theorem 2) and a conclusion in Proposition 3.7 (there D̄(0,¼) ⊂ B(o)).
+- "Basin closure" used where needed (Lemmas 5.1, 5.2; (M2)).
+- Krishnapur remark: conditional, stated as an upper bound for discs of fixed radius; the two-sided form only
+  for radius ≥ 0.51; radii growing with N not covered. The quoted statement of [Kri06, Theorem 1] was compared with
+  the arXiv abstract page of math/0510588 (identical); the localised generalisation in Remark 4.3 is not proved.
+- Correction to `targets/basin-tails/NOTE.md`: in the heuristic of §7, (M1) and (M2) are needed **together**;
+  neither alone improves Theorem 2, and together they improve it only if κ(2α − 1) > α (e.g. κ = 2, α = 1 gives N^{2/3}).
+- All constants of Sections 3–4 re-derived by hand and by `check_constants.py`.
+- Cross-references to the companion preprint checked against `paper/gef-basins/main.tex`.
+- Hygiene: the required acknowledgment sentence is the last line before the bibliography and appears nowhere else; PDF metadata
+  contains only title and author (creator and producer empty); figure PDF has no metadata; no third-party sources saved.
+
+## Unresolved
+- The order of decay in Question 12.4 (gap √N (log N)^{3/2} versus ½N² log N in the exponent).
+- Remark 4.3 (generalised Krishnapur bound) and the estimates (M1), (M2) are unproved and labelled as such.
