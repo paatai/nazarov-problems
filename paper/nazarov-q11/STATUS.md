@@ -14,3 +14,4 @@
   (ℤ-exact; weights W with W, W^{−1} integrable; [MiP, Lemma 3.6] for half-lines; R1, R2, R4 in the new Remark 6.7), optional O1, O2, O3, O5,
   updated novelty statements (Section 1.1 and abstract); new references [CMP], [FK], [MiP], [Ur]. main.tex md5 bb66b732…, main.pdf md5
   6d630cc4…, 14 pp. Details: REVISIONS.md, section I.
+- Paper audit 1 round 3 (after the prediction-theory credits and Remark 6.7): **PASS** (2026-12-06 10:22 PT). Paper audit 2 round 3: running.

@@ -284,4 +284,70 @@ gives $Z_r\le C_J\log(2e^{17}\sup_{D(z,36/n)}|u|/m_r)$. Adding (i) and (ii): $C_
 *Remark.* Deterministically $K_0$ can be $\simeq n$ (perturbed sectoral harmonics have $\simeq n$ nodal arcs through a disk of radius $2/n$); Lemma 7
 says this forces $|u|$ to be exponentially small on the annulus relative to $D(z,36/n)$, which is rare and robust (Lemmas 8–9).
 
+**Lemma 8 (small ball on the annulus) [proved — audit pending].** For every $m\ge1$ there are $n_m$, $C_m$ such that for $n\ge n_m$, $z\in\mathbb S^2$,
+$\eta>0$: $\mathbb P\{s_A(f;z)\le\eta\}\le C_m\eta^m$.
+
+*Proof.* Let $x_j\in\partial D(z,\frac5{2n})$ be the points at angles $2\pi j/m$ ($j=1,\dots,m$) and $\tilde x_j=\frac52e^{2\pi ij/m}\in\mathbb R^2$. With our
+normalisation $\mathbb Ef(x)f(y)=P_n(\cos d(x,y))$, and $nd(x_j,x_k)\to|\tilde x_j-\tilde x_k|$ (spherical law of cosines). By Mehler–Heine
+($P_n(\cos(t/n))\to J_0(t)$ uniformly on compacts), $\Sigma_n=(\mathbb Ef(x_j)f(x_k))\to\Sigma_\infty=(J_0(|\tilde x_j-\tilde x_k|))$. $\Sigma_\infty$ is positive
+definite: $\sum c_j\bar c_kJ_0(|\tilde x_j-\tilde x_k|)=\frac1{2\pi}\int_0^{2\pi}|F(\psi)|^2d\psi$ with $F(\psi)=\sum_jc_je^{i\langle\tilde x_j,\omega(\psi)\rangle}$,
+$\omega(\psi)=(\cos\psi,\sin\psi)$; if $F\equiv0$ on $\mathbb R$ then $F\equiv0$ on $\mathbb C$, and along $\psi=\psi_0+it$, $t\to+\infty$,
+$|e^{i\langle\tilde x_j,\omega(\psi)\rangle}|=e^{\sinh t\,\langle\tilde x_j,(\sin\psi_0,-\cos\psi_0)\rangle}$; for $\psi_0$ making these projections distinct, the top term dominates,
+so its coefficient vanishes, and induction gives $c=0$. Hence $\det\Sigma_n\ge d_m:=\frac12\det\Sigma_\infty$ for $n\ge n_m$, and
+$\mathbb P\{s_A\le\eta\}\le\mathbb P\{\max_j|f(x_j)|\le\eta\}\le(2\eta)^m(2\pi)^{-m/2}d_m^{-1/2}$. $\square$
+
+**Lemma 9 (few cells with a small annular maximum) [proved — audit pending].** Let $m\ge1$, $n\ge n_m$, $\theta'\in(0,1]$,
+$\eta=\frac12(\theta'/(16\pi^2C_m))^{1/m}$, $\tau^2=\theta'\eta^2/(2M_4C_0^2)$, and
+$E_{\rm small}(\theta')=\{u:\#\{i:s_A(u;z_i)\le\eta\}\ge\theta'n^2\}$. Then $\mathbb P(E_{\rm small}(\theta'))\le2e^{-c_L\tau^2n}$.
+
+*Proof.* Let $U=\{v:\#\{i:s_A(v;z_i)\le2\eta\}\ge\theta'n^2/2\}$. By Lemma 8 and Markov, $\mathbb P(U)\le\frac{4\pi^2n^2C_m(2\eta)^m}{\theta'n^2/2}=\frac12$. Let
+$u\in E_{\rm small}$, $\|h\|\le\tau$. For $y\in\bar D(z_i,3/n)$, (2.2) gives $|h(y)|\le C_0H_h(y)\le C_0H^{(4)}_h(z_i)$, and
+$\sum_iH^{(4)}_h(z_i)^2\le M_4n^2\|h\|^2$; so $\#\{i:\max_{\bar D(z_i,3/n)}|h|\ge\eta\}\le M_4C_0^2n^2\tau^2/\eta^2=\theta'n^2/2$. On the remaining
+$\ge\theta'n^2/2$ indices with $s_A(u;z_i)\le\eta$ we get $s_A(u+h;z_i)\le2\eta$. So $(E_{\rm small})_{+\tau}\subset U$, and (Lévy) applies. $\square$
+
+**Lemma 10 (few cells with a large local maximum) [proved — audit pending].** Let $R=38$, $\theta'\in(0,1]$, $K_3(\theta')=R(1+2\sqrt{\log(45/\theta')})$,
+$B_{\rm big}(u)=\{i:\sup_{D(z_i,36/n)}|u|\ge C_0K_3(\theta')\}$, $E_{\rm big}(\theta')=\{u:\#B_{\rm big}(u)\ge\theta'n^2\}$. Then
+$\mathbb P(E_{\rm big}(\theta'))\le e^{-\theta'n/(100\pi^2)}$.
+
+*Proof* (as Step 1 of Proposition 5). Write $K=K_3(\theta')$. By (2.2), $i\in B_{\rm big}$ implies $H^{(37)}_u(z_i)\ge K$, hence $H^{(R)}_u\ge K$ on $D(z_i,1/n)$.
+Let $\Psi(u)=\|(H^{(R)}_u-K/2)_+\|$; it is $\frac R2$-Lipschitz (Fubini: $\|H^{(R)}_v\|\le\frac R2\|v\|$). On $E_{\rm big}$, since each point lies in at most
+22 disks $D(z_i,1/n)$, $\Psi^2\ge\frac{K^2}4\cdot\frac{\theta'n^2}{22}\cdot\frac1{\pi^2n^2}$, so $\Psi\ge K\sqrt{\theta'}/(10\pi)$. As in Step 1, $H=H^{(R)}_f(x_0)$ is an
+$\frac R2$-Lipschitz function of a standard Gaussian vector with $\mathbb EH\le\frac R2$, so $\mathbb E(H-K/2)_+^2\le\frac{R^2}2e^{-(K-R)^2/(2R^2)}$ and
+$\mathbb E\Psi\le\frac R{\sqrt2}e^{-(K-R)^2/(4R^2)}\le\frac R{\sqrt2}\cdot\frac{\sqrt{\theta'}}{45}\le\frac{K\sqrt{\theta'}}{20\pi}$. (GC) for $2\Psi/R$ gives
+$\mathbb P(E_{\rm big})\le\exp(-(2n+1)\theta'K^2/(200\pi^2R^2))\le e^{-\theta'n/(100\pi^2)}$. $\square$
+
+**Proposition 11 (multiplicity lemma ML with $\kappa=1$) [proved — audit pending].** Let $m\ge1$, $n\ge\max(n_0,n_m)$, $\theta\in(0,\frac12]$, and
+$E_{\rm ML}(\theta)=E_{\rm small}(\theta^3)\cup E_{\rm big}(\theta^3)\cup E_{\rm sing}$. Then $\mathbb P(E_{\rm ML}(\theta))\le3\exp(-c_m\theta^{3+6/m}n)$, and for every
+$u\notin E_{\rm ML}(\theta)$ and every $S\subset I$ with $|S|\le\theta n^2$,
+$$\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z_i)<2/n\text{ for some }i\in S\}\le C_m'\,\theta\log(e/\theta)\,n^2 .$$
+
+*Proof.* Let $\theta'=\theta^3$ and $\mathrm{Bad}=\{i:s_A(u;z_i)\le\eta\}\cup B_{\rm big}(u)$, so $|\mathrm{Bad}|<2\theta^3n^2$. For $i\in S\setminus\mathrm{Bad}$, Lemma 7 gives
+$K_0(u;z_i)\le C_{10}+C_{11}\log(C_0K_3(\theta^3)/\eta)=:k_0$, and $k_0\le C''_m\log(e/\theta)$ since $\eta=\frac12(\theta^3/(16\pi^2C_m))^{1/m}$ and
+$K_3(\theta^3)\le C\sqrt{\log(e/\theta)}$. The components within $2/n$ of $\{z_i:i\in S\cap\mathrm{Bad}\}$ number at most
+$C_7(2\theta^3n^2)^{1/3}n^{4/3}\le1.26\,C_7\theta n^2$ (Lemma 3). Total $\le(k_0+1.26C_7)\theta n^2$. Probabilities: Lemma 9 with
+$\tau^2=\theta^3\eta^2/(2M_4C_0^2)=c'_m\theta^{3+6/m}$, and Lemma 10. $\square$
+
+**Theorem C [proved — audit pending].** For every $m\ge3$ there are $c_m>0$, $C'_m$ such that for all $n\ge1$ and $\varepsilon\in(0,1)$,
+$$\mathbb P\Big\{\Big|\frac{N(f)}{n^2}-a_n\Big|>\varepsilon\Big\}\le C'_m\exp\Big(-c_m\frac{\varepsilon^{3+6/m}}{\log^5(e/\varepsilon)}\,n\Big).$$
+Consequently, for every $\gamma>0$, NS Theorem 1.1 holds with $c(\varepsilon)=c_\gamma\varepsilon^{3+\gamma}$.
+
+*Proof.* Take $\theta=\varepsilon/(A\log(e/\varepsilon))$ with $A=A(m)\ge2$ so large that $C'_m\theta\log(e/\theta)\le\varepsilon$ (possible since
+$\log(e/\theta)\le(2+\log A)\log(e/\varepsilon)$). Put $\delta=\theta/2$, $\alpha=\alpha_\ast(\delta)$, $\rho=\alpha(\theta/(2M_0C_0^2))^{1/2}$,
+$E=E_{\rm nd}(\alpha,\delta)\cup E_{\rm ML}(\theta)$.
+*Stability:* if $f\notin E$ and $\|g\|\le\rho$ then $N(f+g)\ge N(f)-\varepsilon n^2$. Indeed, as in Lemma 6, $|B|<\theta n^2$, every component at distance
+$\ge2/n$ from $\{z_i\}_{i\in B}$ yields a distinct component of $Z(f+g)$ (Lemma 2), and by Proposition 11 (with $S=B$) at most
+$C'_m\theta\log(e/\theta)n^2\le\varepsilon n^2$ components are within $2/n$ of $\{z_i\}_{i\in B}$.
+*Concentration:* exactly as in the proof of Theorem A, $\mathbb P\{|N/n^2-a_n|>\varepsilon\}\le4e^{-c_L\rho^2n/4}+4\mathbb P(E)$. Here
+$\rho^2\ge c\theta^3/\log^2(e/\theta)\ge c_m\varepsilon^3/\log^5(e/\varepsilon)$; $\mathbb P(E_{\rm nd})\le3\exp(-c\delta^3n/\log^2(e/\delta))$ (Proposition 5); and
+$\mathbb P(E_{\rm ML})\le3\exp(-c_m\theta^{3+6/m}n)$ with $\theta^{3+6/m}\ge c_m\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$ for $m\ge3$. This gives the bound for
+$n\ge\max(n_0,n_m)$; for smaller $n$ take $C'_m\ge e^{c_m\max(n_0,n_m)}$. Given $\gamma>0$ choose $m>6/\gamma$; pass from $a_n$ to $a$ as in Theorem A. $\square$
+
+**Corollary 13 (variance) [proved — audit pending, given Theorem C].** For every $\gamma>0$, $\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$.
+
+*Proof.* $N\le n^2/c_{FK}$ by (FK). With $p=3+\gamma/2$, Theorem C gives $\mathbb P\{|N-a_nn^2|>\varepsilon n^2\}\le C'\exp(-c\varepsilon^pn)$. Hence
+$\operatorname{Var}N\le\mathbb E(N-a_nn^2)^2=n^4\!\int_0^{1/c_{FK}}\!2\varepsilon\,\mathbb P\{|N/n^2-a_n|>\varepsilon\}d\varepsilon\le n^4\varepsilon_0^2+C'n^4e^{-c\varepsilon_0^pn}/c_{FK}^2$. Take
+$\varepsilon_0=(5\log n/(cn))^{1/p}$: $\operatorname{Var}N\lesssim n^{4-2/p}(\log n)^{2/p}\le C_\gamma n^{10/3+\gamma}$. $\square$
+
+This improves the project's $n^{7/2}$ (`paper/nodal-variance/`) to $n^{10/3+\gamma}$, which is still far from the conjectured $\asymp n^2$.
+
 <!-- CONTINUE -->
