@@ -19,3 +19,6 @@ result, or the smallest concrete missing lemma with evidence. Write `targets/<sl
 cited theorems with hypotheses, every claim tagged). Numerics only as evidence. Spend several hours if useful.
 
 Final reply (max 200 words): the precise statement chosen, what is proved (tagged), and the main remaining gap.
+
+## Repository hygiene
+Do not save third-party paper sources (arXiv TeX/PDF downloads) inside the repository except under data/src/ or data/pdf/ (git-ignored); put them in /tmp. Keep data files small (< 1 MB each); do not save large .npy/.npz arrays.

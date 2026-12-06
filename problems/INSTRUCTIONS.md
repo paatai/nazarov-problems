@@ -30,3 +30,6 @@ openness_file):
    you verify.
 
 Final reply: list of ids done, any that failed to compile (with reason), any factual doubts noticed.
+
+## Repository hygiene
+Do not save third-party paper sources (arXiv TeX/PDF downloads) inside the repository except under data/src/ or data/pdf/ (git-ignored); put them in /tmp. Keep data files small (< 1 MB each); do not save large .npy/.npz arrays.

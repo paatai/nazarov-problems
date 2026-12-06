@@ -9,3 +9,9 @@ data/pdf/
 *.synctex.gz
 __pycache__/
 data/raw/
+targets/**/*.npy
+targets/**/*.npz
+targets/**/*.bin
+targets/**/src/
+targets/**/*_src/
+targets/**/*.pkl

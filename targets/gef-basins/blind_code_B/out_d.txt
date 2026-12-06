@@ -1,0 +1,5 @@
+14 nsad 37 nmax 7 conf []
+15 nsad 40 nmax 7 conf []
+16 nsad 38 nmax 7 conf []
+17 nsad 38 nmax 9 conf []
+mean S 0.0 mean N 0.0 count 34
