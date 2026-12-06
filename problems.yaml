@@ -882,7 +882,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, E N_z < 8/3; the correct identity E S = 8/3 holds with multiplicity'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, E N_z < 8/3; the correct identity E S = 8/3 holds with multiplicity; paper final'
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
 - id: N066
