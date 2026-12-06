@@ -104,10 +104,11 @@ verified (passed hostile audit and blind reconstruction)
 \textbf{Answer: yes.} Let $0<\alpha\le1$ and let $h$ be real, bounded, measurable and compactly supported with
 $[h]_\alpha:=\sup_{x\ne y}|h(x)-h(y)|/|x-y|^\alpha<\infty$. For $R\ge1$ and every $k\ge3$,
 \[
-|\kappa_k(n(R,h))|\le C_k\,[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2,\qquad\text{equivalently}\qquad
-\Bigl|\kappa_k\Bigl(\frac{n(R,h)-\E n(R,h)}{\sigma(R,h)}\Bigr)\Bigr|\le C_k\Bigl(\frac{[h]_\alpha}{R^\alpha\sigma(R,h)}\Bigr)^{k-2},
+|\kappa_k(n(R,h))|\le C_k\,[h]_\alpha^{k-2}R^{-\alpha(k-2)}\sigma(R,h)^2,
 \]
-with $C_k$ depending only on $k$. Consequently:
+with $C_k$ depending only on $k$; equivalently, the $k$-th cumulant of the normalized statistic
+$(n(R,h)-\E n(R,h))/\sigma(R,h)$ is at most $C_k\bigl([h]_\alpha/(R^\alpha\sigma(R,h))\bigr)^{k-2}$ in absolute value.
+Consequently:
 \begin{itemize}
 \item every real $h\in C^\alpha_0$ with $R^\alpha\sigma(R,h)\to\infty$ has asymptotically normal fluctuations;
 \item the same argument with $\alpha=0$ shows that every real bounded compactly supported measurable $h$ with
@@ -126,7 +127,8 @@ $\sigma(R,h)^2$ times powers of $[h]_\alpha R^{-\alpha}$; no block decomposition
 lost. The blind reconstruction proved the cumulant bound by a different route (sum rules for the cumulants of the zero
 process).
 
-Audit record: \texttt{targets/gef-normality/AUDIT.md}. Paper in preparation: \texttt{paper/gef-normality/}.
+Audit record: \texttt{targets/gef-normality/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/gef-normality/}.
 
 \begin{thebibliography}{99}
 \bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and

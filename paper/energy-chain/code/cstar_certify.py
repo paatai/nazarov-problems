@@ -56,6 +56,7 @@ Zb = iv.mpf(sp.Rational(b).p) / iv.mpf(sp.Rational(b).q)
 Z = iv.mpf([Za.a, Zb.b])
 S = 3 + 2 * Z - 4 * Z * Z
 G = Z / 4 * (1 + iv.sqrt(S)) - Z * Z
+mp.mp.dps = 60
 lo, hi = mp.mpf(G.a), mp.mpf(G.b)
 print("    z_* in [", mp.nstr(mp.mpf(Z.a), 45), ",", mp.nstr(mp.mpf(Z.b), 45), "]")
 print("    C_R = g(z_*) in [", mp.nstr(lo, 40), ",", mp.nstr(hi, 40), "]")

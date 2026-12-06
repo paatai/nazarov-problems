@@ -143,3 +143,59 @@ Numerics (`check_claim3.py`):
 - (2) proved under reading A (total degree ≤ 2; corollary of (1) with `Tr G ≤ n²`); FALSE under reading B (the K_4 example,
   p ∈ (1,2)).
 - (3) proved for `f_0 = 1_I` with constant 0.1469 > 1/13 (second-moment control of the principal Fourier coefficient).
+
+---
+
+# Phase 2 — comparison with `constructor_A.md` (read only after Phase 1 was written)
+
+Level 1 throughout. Constructor labels: T1 = claim (1), C1 = claim (2), L = claim (3), and T2, T3, T4 = claims (4)–(6).
+
+**Claim (1) / T1 — VALID.** Same mechanism as my reconstruction:
+- domination by the process from `1_I`;
+- preserved superharmonicity;
+- potential `M_t = Σ_v 𝒢(v,v)G_t(v)` with drift `≥ max G_t / n`, via `𝒢(x,v) ≤ 𝒢(v,v)`;
+- optional stopping, then halving by homogeneity and the strong Markov property.
+
+Every step checks. The trace bound `𝒢(v,v) ≤ n(n−1)` when `k_v = 0` is correct (mine is slightly sharper, `(n+1)²/4`).
+`t_B ≤ Tr 𝒢 ≤ n t_B` is correct. No issues.
+
+**Claim (2) / C1 — VALID, as the constructor states it.** C1 assumes `deg v ≤ 2` for all v ∈ I, i.e. total degree (my reading A).
+The proof (p-independence by (P4); path components; traces m², m(m+2)/3, 1) is identical to mine.
+*Required wording fix in NOTE/ledger:* the hypothesis must be "every interior vertex has degree ≤ 2 in G". The paraphrase
+"interior degree ≤ 2" (number of interior neighbours) makes the statement false for p ∈ (1,2): K_4 with two boundary
+vertices, §2 above.
+
+**Claim (3) / Prop. L — VALID.** The constructor's proof differs from mine and is simpler; I checked each line.
+- Concavity of the superharmonic profile on the path gives deterministic bounds: `ψ(v)LG_t(v) ≤ πM_t/(n+1)` (via
+  `LG(v) ≤ G(v)/m_v` from monotone slopes) and `Y_t ≥ nM_t/24` (via `Σ m_x² ≥ n³/12`, checked for n even and odd).
+- Hence the conditional variance satisfies `≤ 24πμY_t²/(n²(n+1))`, so `E Z_t² ≤ S²(1+η)^t` with `η = 48πμ/(n²(n+1))`, using
+  `(1−μ/n)^{−2} ≤ 2` for n ≥ 2.
+- `ηt_ε ≤ 48πL/(n(n+1)) < 48π/1510 = 0.0999`; this is where 1510 comes from.
+- Chebyshev gives `P(τ ≤ t_ε) ≤ 4(e^{0.1}−1) = 0.421`.
+- `t_ε ≥ (3n(n+1)²/(2π²))L − 1 ≥ (n³/7)L − 1`, so `0.57((n³/7)L − 1) ≥ (n³/13)L − 1`.
+
+Their relative-variance control is O(L/n²), which explains the `L ≤ n²/1510` restriction. Mine is O(L/n³) and gives
+constant 0.147. The two independent proofs agree on the statement. Minor: their statement requires ε ≤ 1/4, but neither proof
+uses more than ε ≤ 1/2.
+
+**Claims (4)–(6), brief (not reconstructed blind; I spot-checked the written proofs).**
+- **(4) T2** (p ≥ 2, interior-only bound `2nH_n + C_pF_*^{-1}log(2n/ε)`) — **INCONCLUSIVE.** I checked:
+  - Lemma 3.1: boundary-edge Bregman terms bounded through the first-order conditions by `2p d_I(v)` after the warm-up; correct.
+  - Lemma 3.2; correct.
+  - Lemma 3.3: the cut inequality (R), the Hölder/rank-gap count for α < 1/2, the Chebyshev-sum step for α ≥ 1/2, and
+    `m(S) ≤ 5n w(S,V∖S)`; all correct.
+  - The Prop. 3.4 chain (i)–(iii), the two cases, the rate comparisons with `F_*`, and the Markov step; all correct.
+
+  It rests on cited GPZ Prop. 3.9 (`λ ≥ Φ_B/|I|`) and inequalities (U), (Br), which I did not re-derive. No error found.
+- **(5) T3** (per-scale reduction) — **VALID.** Elementary. `h+δ1_I` is superharmonic by (P2)+(P3), and monotone coupling plus
+  the strong Markov property give the dominations. `τ ≤ max(τ⁺,τ⁻)` because the two envelope errors are monotone in t.
+- **(6) T4** (constant data, p ≥ 2) — **INCONCLUSIVE.** I checked:
+  - the reduction to `G_t` (no doubling needed);
+  - Lemma 5.1: both Q-bounds, including `(3p)^{2/p}+2^{1−2/p} ≤ 3p+2`, and `P ≤ min(2n^pD𝓔, A+𝓔)`;
+  - Lemma 5.2: the concave-Ψ supermartingale;
+  - the crossover integrals, where n cancels in the Case-1 ratio `≤ C_pDε^{−p}` and Case 2 gives a ratio `≤ ((1+3p)/2)ε^{−p}`.
+
+  No error found, but it depends on Lemma 3.3 / GPZ Prop. 3.9 and (U), (Br) as above.
+
+**Summary of verdicts (level 1):** (1) VALID · (2) VALID with the hypothesis read as total degree ≤ 2 (INVALID if read as
+"≤ 2 interior neighbours"; K_4, p ∈ (1,2)) · (3) VALID · (4) INCONCLUSIVE · (5) VALID · (6) INCONCLUSIVE.

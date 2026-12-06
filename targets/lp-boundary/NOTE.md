@@ -78,7 +78,7 @@ page numbers of our compilation of the v2 source, kept in /tmp)
 
 ## 4. Case split
 (a) $p=2$ (linear): tractable — a Green-function ($\ell^1$-drift) argument avoids both $\log n$ and $|B|$.
-(b) $p>2$, all interior degrees $\le2$: the $p$-mean of $\le2$ numbers is their average, so (a) applies (covers ANP's extremal
+(b) $p>2$, every interior vertex of degree $\le2$ in $G$: the $p$-mean of $\le2$ numbers is their average, so (a) applies (covers ANP's extremal
     family for $p\ge3$, cycles/segments).
 (c) $p>2$, constant boundary data: $h$ constant, dynamics of $f-h$ scale-invariant; one scale suffices; energy/Nash argument.
 (d) $p>2$ general: the per-scale problem (from $h+\delta\mathbb 1_I$ down to $h+\frac\delta2\mathbb 1_I$) is not scale-invariant; this is
@@ -99,7 +99,8 @@ page numbers of our compilation of the v2 source, kept in /tmp)
 ## 6. Claims ledger (proofs in constructor_A.md; nothing here is audited yet)
 - C1 [proved, unaudited] (T1) $p=2$, $\epsilon\in(0,1)$: $\mathbb E\tau_2(\epsilon)\le 2n\,\mathrm{Tr}(\mathcal G)\lceil\log_2\frac1\epsilon\rceil\le2n^4\lceil\log_2\frac1\epsilon\rceil$,
   $\mathcal G$ the Green function of SRW killed on $B$, $n=|I|$; no $|B|$-dependence; order $n^4$ attained (lollipop).
-- C2 [proved, unaudited] (C1) any $p>1$, all interior degrees $\le2$: $\mathbb E\tau_p(\epsilon)\le 2n^3\lceil\log_2\frac1\epsilon\rceil$.
+- C2 [proved, unaudited] (C1) any $p>1$, every interior vertex has degree $\le2$ **in $G$** (boundary neighbours counted; with "$\le2$ interior
+  neighbours" the claim is false for $p\in(1,2)$: $K_4$ with two boundary vertices, blind reconstruction §2): $\mathbb E\tau_p(\epsilon)\le 2n^3\lceil\log_2\frac1\epsilon\rceil$.
 - C3 [proved, unaudited] (T2) (S2) for $p\ge2$: $\mathbb E\tau_p(\epsilon)\le2nH_n+C_pF_*(n,p,D)^{-1}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon$,
   $n=|I|$, $D$ = interior average degree, uniform in $B$.
 - C4 [proved, unaudited] (T3) reduction: $\mathbb E\tau_p(\epsilon)\le\sum_{k<\lceil\log_2(1/\epsilon)\rceil}(S^+(2^{-k})+S^-(2^{-k}))$, where $S^\pm(\delta)$ =
@@ -114,3 +115,9 @@ page numbers of our compilation of the v2 source, kept in /tmp)
   $\frac12e^{-n^2/1510}\le\epsilon\le\frac14$: $\mathbb E\tau_p(\epsilon)\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1$ (second moment of the sine-mode martingale).
   With C2: on ANP's $p\ge3$ extremal family $\mathbb E\tau_p(\epsilon)\asymp n^3\log\frac1\epsilon$, so for $p\ge3$ the conjectured form is
   sharp in both $n$ and $\epsilon$. [numerical] the slope of $\mathbb E\tau$ in $\log\frac1\epsilon$ equals $n/\mu$ to $\le0.2\%$ ($n=16,32,64$).
+
+## 7. Ledger updates
+- 2026-12-06 04:25 PT — blind reconstruction (level 1, `blind_reconstruction.md`): T1 (C1) VALID; C1 (C2) VALID with the hypothesis
+  "degree ≤ 2 in G" (wording fixed above); Prop. L (C8) VALID (independent proof with constant ≈ 0.147 instead of 1/13; ε ≤ 1/2 suffices);
+  T3 (C4) VALID; T2 (C3) and T4 (C5) INCONCLUSIVE — no error found, but both rest on GPZ Prop. 3.9 (λ ≥ Φ_B/|I|) and the inequalities
+  (U), (Br) of the unrefereed GPZ preprint, which were not re-derived. Hostile audit + literature pending.

@@ -33,7 +33,9 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~11
 (anchor \texttt{\#pr11}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q11.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: no; explicit counterexample on the
+circle with $f,g\in L^p$ for all $p<2$, $|f||g|\le2$ and $\int f\bar g\,dm=1$, and one on the line; paper in preparation. See the
+section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -84,7 +86,47 @@ spectra is available, and the question is open.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no.} We identify $\mathbb T$ with $[-\pi,\pi)$ via $\zeta=e^{it}$.
+\begin{itemize}
+\item[(i)] \emph{Counterexample.} Let $\Phi(t)=(1+e^{2it})^{-1/2}$ (principal branch), so that
+$\Phi\sim\sum_{k\ge0}\binom{-1/2}{k}e^{2ikt}$, and put
+\[
+f=\Phi+e^{-it}\,\overline{\Phi},\qquad g=e^{it}\,\Phi+e^{-2it}\,\overline{\Phi}.
+\]
+Then $f,g\in L^p(\mathbb T)$ for every $p<2$, $\operatorname{spec}f=\{0,2,4,\dots\}\cup\{-1,-3,-5,\dots\}$,
+$\operatorname{spec}g=\Z\setminus\operatorname{spec}f$, and $f\bar g=1+\operatorname{sgn}(\cos t)$ almost everywhere; hence
+$|f||g|\le2$ and $\int_{\mathbb T}f\bar g\,dm=1$. The functions $e^{it}f(2t)$ and $e^{it}g(2t)$ are real-valued, even
+counterexamples, with spectra $\{n:|n|\equiv1\pmod4\}$ and $\{n:|n|\equiv3\pmod4\}$.
+\item[(ii)] \emph{Lebesgue scale.} If $f\in L^p$ and $g\in L^q$ have disjoint spectra and $\frac1p+\frac1q\le1$, then
+$\int f\bar g\,dm=0$; if $\frac1p+\frac1q>1$, there are $f\in L^p$ and $g\in L^q$ with disjoint spectra and $f\bar g\equiv1$.
+\item[(iii)] \emph{The line.} With $f,g$ from (i) viewed as $2\pi$-periodic functions and $\varphi(x)=(\sin(x/8)/(x/8))^2$, the
+functions $F=f\varphi$ and $G=g\varphi$ lie in $L^p(\R)$ for $1\le p<2$, $F\bar G\in L^1(\R)$, the supports of their Fourier
+transforms are at distance at least $\frac12$, and $\int_\R F\bar G\,dx>0$.
+\item[(iv)] \emph{Equivalent form.} Nazarov's question has a positive answer if and only if $\{e^{int}\}_{n\in\Z}$ is
+hereditarily complete in $L^2(w)$ for every weight $w$ with $w,1/w\in L^1(\mathbb T)$, i.e.\ every mixed system
+$\{e^{int}\}_{n\in A}\cup\{e^{int}/w\}_{n\notin A}$ is complete. For $w=|\cos t|^{\frac12\operatorname{sgn}(\cos t)}$ and
+$A=\operatorname{spec}f$ from (i) the mixed system is not complete.
+\item[(v)] \emph{Spectra for which the identity holds.} If $A\subset\Z$ is eventually periodic with nested end patterns (up to a
+finite set, $A$ consists of the $n\ge0$ in a set $R_+$ of residue classes modulo some $N$ and the $n<0$ in a set $R_-$, with
+$R_+\subseteq R_-$ or $R_-\subseteq R_+$), then $\int f\bar g\,dm=0$ whenever $\operatorname{spec}f\subset A$ and
+$\operatorname{spec}g\subset\Z\setminus A$; this covers finite unions of intervals of $\Z$ and periodic sets. Nestedness cannot
+be dropped: in (i), $R_+=\{0\}$ and $R_-=\{1\}$ modulo $2$.
+\end{itemize}
+Open: which spectral sets $A$ force the identity; the first undecided eventually periodic case is
+$A=\{n\ge0:3\mid n\}\cup\{n<0:3\nmid n\}$.
+\end{quote}
+Mechanism: the identity $e^{it}\Phi(t)^2=1/(2\cos t)$ gives $e^{-it}\overline\Phi=\operatorname{sgn}(\cos t)\,\Phi$, so $f=2\Phi$
+on $\{\cos t>0\}$ and $f=0$ on $\{\cos t<0\}$. The Abel means satisfy $\int f_r\bar g_r\,dm=0$ for every $r<1$ and
+$f_r\bar g_r\to f\bar g$ almost everywhere, but mass escapes to the points $t=\pm\pi/2$, where $f$ and $g$ are singular. One
+direction of (iv) (a weight for which hereditary completeness fails yields a counterexample) can also be derived from a
+characterization of woven completeness by Pai, Rocha and Yu \cite[Theorem~3.7]{PRY}. Whether such a weight was known earlier,
+which would make a negative answer implicit in the literature, is still being checked.
+
+Audit record: \texttt{targets/nazarov-q11/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/nazarov-q11/}.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -92,5 +134,6 @@ Wisconsin--Madison (undated; archived 2006--2010),
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
 \bibitem{Dur} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, New York, 1970.
 \bibitem{Kat} Y.~Katznelson, \emph{An Introduction to Harmonic Analysis}, 3rd ed., Cambridge University Press, 2004.
+\bibitem{PRY} R.~Pai, I.~Rocha and P.-T.~Yu, \emph{Woven weighted exponentials}, preprint, arXiv:2608.14393 (2026).
 \end{thebibliography}
 \end{document}

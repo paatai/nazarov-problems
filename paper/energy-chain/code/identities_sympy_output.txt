@@ -1,0 +1,78 @@
+== window identities (W1), (W2); windows [i,j] inside 0..6, i = 0 uses u_{-1}^2 = f ==
+(W1) [0,0]                                                                     residual = 0
+(W2) [0,0]                                                                     residual = 0
+(W1) [0,1]                                                                     residual = 0
+(W2) [0,1]                                                                     residual = 0
+(W1) [0,2]                                                                     residual = 0
+(W2) [0,2]                                                                     residual = 0
+(W1) [0,3]                                                                     residual = 0
+(W2) [0,3]                                                                     residual = 0
+(W1) [1,1]                                                                     residual = 0
+(W2) [1,1]                                                                     residual = 0
+(W1) [1,2]                                                                     residual = 0
+(W2) [1,2]                                                                     residual = 0
+(W1) [1,3]                                                                     residual = 0
+(W2) [1,3]                                                                     residual = 0
+(W1) [1,4]                                                                     residual = 0
+(W2) [1,4]                                                                     residual = 0
+(W1) [2,2]                                                                     residual = 0
+(W2) [2,2]                                                                     residual = 0
+(W1) [2,3]                                                                     residual = 0
+(W2) [2,3]                                                                     residual = 0
+(W1) [2,4]                                                                     residual = 0
+(W2) [2,4]                                                                     residual = 0
+(W1) [2,5]                                                                     residual = 0
+(W2) [2,5]                                                                     residual = 0
+(W1) [3,3]                                                                     residual = 0
+(W2) [3,3]                                                                     residual = 0
+(W1) [3,4]                                                                     residual = 0
+(W2) [3,4]                                                                     residual = 0
+(W1) [3,5]                                                                     residual = 0
+(W2) [3,5]                                                                     residual = 0
+(W1) [3,6]                                                                     residual = 0
+(W2) [3,6]                                                                     residual = 0
+== production identity for Psi_{i,j} = sum phi(u_k) - u_{j+1}/2, phi(p) = p^2 - p ==
+production identity [0,0]                                                      residual = 0
+production identity [0,1]                                                      residual = 0
+production identity [0,2]                                                      residual = 0
+production identity [0,3]                                                      residual = 0
+production identity [1,1]                                                      residual = 0
+production identity [1,2]                                                      residual = 0
+production identity [1,3]                                                      residual = 0
+production identity [1,4]                                                      residual = 0
+production identity [2,2]                                                      residual = 0
+production identity [2,3]                                                      residual = 0
+production identity [2,4]                                                      residual = 0
+production identity [2,5]                                                      residual = 0
+Psi_{i-1,j} - Psi_{i,j} = phi(x)                                               residual = 0
+Psi_{i,j-1} - Psi_{i,j} = -B^2 + B/2 + z/2                                     residual = 0
+Psi_{i,j+1} - Psi_{i,j} = z^2 - z/2 - w/2                                      residual = 0
+Psi_{i,j+2} - Psi_{i,j} = z^2 - z/2 + w^2 - w - u_{j+3}/2                      residual = 0
+== weighted relative entropy (C1) ==
+(1.3) d/dt (u_0 - c)^2 = Phi_{k-1} - Phi_k - c (u_{k-1}-u_k)^2                 residual = 0
+(1.3) d/dt (u_1 - c)^2 = Phi_{k-1} - Phi_k - c (u_{k-1}-u_k)^2                 residual = 0
+(1.3) d/dt (u_2 - c)^2 = Phi_{k-1} - Phi_k - c (u_{k-1}-u_k)^2                 residual = 0
+(1.4) Phi_k + c^3 = a_k (c a_k + 2 c a_{k+1} + 2 a_k a_{k+1})                  residual = 0
+(1.5) Phi_{-1} + c^3 - c(u_{-1}-u_0)^2 = 2 a_0 (u_{-1}^2 - c^2) - c a_0^2      residual = 0
+q_theta = (1-theta) Phit + c theta (x-y)^2  (x = u_k, y = u_{k+1})             residual = 0
+exact partial-sum identity, N = 6, arbitrary weights, free u_{N+1}             residual = 0
+weight 2^{-k}: partial-sum form of (2.1), remainder -2^{-N}(c a_N^2 + Phit_N)  residual = 0
+  equivalently, summing (c+u_{k+1})a_k^2 up to k = N: remainder -2^{-N} a_N a_{N+1} (u_N + c) residual = 0
+copy closure u_{N+1} := u_N:  -chi_N Phit_N = -chi_N (c + 2u_N)(u_N - c)^2     residual = 0
+zero closure u_{N+1} := 0:   -chi_N Phit_N = +c chi_N (u_N^2 - c^2)            residual = 0
+== two-solution identities (C4) ==
+e_0' = 2 s_{k-1} e_{k-1} - s_k e_{k+1} - s_{k+1} e_k  (2 s_{-1} e_{-1} := f - g) residual = 0
+e_1' = 2 s_{k-1} e_{k-1} - s_k e_{k+1} - s_{k+1} e_k  (2 s_{-1} e_{-1} := f - g) residual = 0
+e_2' = 2 s_{k-1} e_{k-1} - s_k e_{k+1} - s_{k+1} e_k  (2 s_{-1} e_{-1} := f - g) residual = 0
+C4(a) partial sums, N = 6: remainder -chi_N (s_{N+1} e_N^2 + s_N e_N e_{N+1})  residual = 0
+C4(b) partial sums, weight 2^{-k}, remainder -2^{1-N} s_N e_N e_{N+1}          residual = 0
+copy closure: last-site terms = -chi_N (u_N + v_N) e_N^2                       residual = 0
+C4(d) w = u' (constant f): partial sums, remainder -2^{1-N} u_N w_N w_{N+1}    residual = 0
+== constants in C2(b) and C2(d) ==
+theta = k/(k+1), c = 2^{-1/2}, F = 1/2:  W* = k^2 / (2(k-1))                   residual = 0
+(k+5)(k-1) - (k+1)^2 = 2k - 6                                                  residual = 0
+W*(theta) = theta^2 F^2 / (c^2 (1-theta)(2 theta - 1))                         residual = 0
+== C6: one-coordinate perturbation of constant data 1/2 ==
+   j = 1:  e_{j+1}'(0) = delta*epsilon*(delta*epsilon + 1) ,  e_{j-1}'(0) = -delta*epsilon/2 ,  e_{j+2}'(0) = 0
+   j = 2:  e_{j+1}'(0) = delta*epsilon*(delta*epsilon + 1) ,  e_{j-1}'(0) = -delta*epsilon/2 ,  e_{j+2}'(0) = 0
+all residuals are 0

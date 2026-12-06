@@ -1,0 +1,78 @@
+t-slope of V on the bridge side of x=1 (last bridge chord): 0.593319 ; first PL segment: 1.227034 ; kink at 1: 0.633715
+largest kinks of V_W (node x, kink size):
+   x = 1.1788179   kink = 4.995e-04
+   x = 1.1788076   kink = 4.963e-04
+   x = 1.1787974   kink = 4.930e-04
+   x = 1.4076270   kink = 4.224e-04
+   x = 1.4076133   kink = 4.208e-04
+   x = 1.4075996   kink = 4.191e-04
+   x = 1.4075859   kink = 4.175e-04
+   x = 1.4075723   kink = 4.159e-04
+   x = 1.4075586   kink = 4.143e-04
+   x = 1.4053437   kink = 4.141e-04
+   x = 1.4075449   kink = 4.127e-04
+   x = 1.4075312   kink = 4.111e-04
+   x = 1.4075176   kink = 4.095e-04
+   x = 1.4075039   kink = 4.079e-04
+   x = 1.4074902   kink = 4.064e-04
+   x = 1.4074766   kink = 4.048e-04
+   x = 1.4074629   kink = 4.033e-04
+   x = 1.4074492   kink = 4.017e-04
+   x = 1.4074355   kink = 4.002e-04
+   x = 1.4074219   kink = 3.987e-04
+   x = 1.4074082   kink = 3.971e-04
+   x = 1.4073945   kink = 3.956e-04
+   x = 1.4073809   kink = 3.941e-04
+   x = 1.4073672   kink = 3.926e-04
+   x = 1.4073535   kink = 3.911e-04
+   x = 1.4073398   kink = 3.897e-04
+   x = 1.4073262   kink = 3.882e-04
+   x = 1.4073125   kink = 3.867e-04
+   x = 1.4072988   kink = 3.853e-04
+   x = 1.4072852   kink = 3.838e-04
+best moves at the 12 largest kinks (non-rigorous): x, tau, x_-, x_+, W(x) - RHS
+   x=1.178797 tau=0.00001  x-=1.178787  x+=1.178807  gap=1.23e-09
+   x=1.178808 tau=0.00001  x-=1.178798  x+=1.178818  gap=1.24e-09
+   x=1.178818 tau=0.00001  x-=1.178808  x+=1.178828  gap=1.25e-09
+   x=1.405344 tau=0.00001  x-=1.405334  x+=1.405354  gap=7.71e-10
+   x=1.407531 tau=0.00001  x-=1.407521  x+=1.407541  gap=7.63e-10
+   x=1.407545 tau=0.00001  x-=1.407535  x+=1.407555  gap=7.66e-10
+   x=1.407559 tau=0.00001  x-=1.407549  x+=1.407569  gap=7.69e-10
+   x=1.407572 tau=0.00001  x-=1.407562  x+=1.407582  gap=7.72e-10
+   x=1.407586 tau=0.00001  x-=1.407576  x+=1.407596  gap=7.75e-10
+   x=1.407600 tau=0.00001  x-=1.407590  x+=1.407610  gap=7.78e-10
+   x=1.407613 tau=0.00001  x-=1.407603  x+=1.407623  gap=7.81e-10
+   x=1.407627 tau=0.00001  x-=1.407617  x+=1.407637  gap=7.84e-10
+p1 (largest kink in (1.3,1.5)) = 1.4076270
+   bridge level 1: M-point 1.1795633   nearest node 1.1793750  kink there 5.199e-11
+   bridge level 2: M-point 1.0854158   nearest node 1.0853125  kink there -9.734e-13
+   bridge level 2: M-point 1.2852658   nearest node 1.2852500  kink there 2.776e-11
+   bridge level 3: M-point 1.0417583   nearest node 1.0416035  kink there 2.685e-05
+   bridge level 3: M-point 1.1312368   nearest node 1.1314688  kink there 1.083e-10
+   bridge level 3: M-point 1.2306969   nearest node 1.2305625  kink there 9.415e-11
+   bridge level 3: M-point 1.3439335   nearest node 1.3439844  kink there 2.355e-10
+   bridge level 4: M-point 1.0206567   nearest node 1.0205625  kink there 3.144e-06
+   bridge level 4: M-point 1.0633337   nearest node 1.0630820  kink there 3.575e-06
+   bridge level 4: M-point 1.1080356   nearest node 1.1080625  kink there 2.935e-11
+   bridge level 4: M-point 1.1550629   nearest node 1.1550938  kink there 9.556e-11
+   bridge level 4: M-point 1.2047364   nearest node 1.2047500  kink there 9.532e-11
+   bridge level 4: M-point 1.2575133   nearest node 1.2572500  kink there 8.932e-11
+   bridge level 4: M-point 1.3140344   nearest node 1.3143437  kink there 1.842e-09
+   bridge level 4: M-point 1.3750831   nearest node 1.3750469  kink there 2.116e-09
+rigorous enclosures  W(x) <= B(x) <= W(lam x),  lam = 1 - 2^-21 :
+   x=1.00   0.5000000000 <= B(x) <= 0.5000001716    ratio B/Phi in [1.25726149, 1.25726192]
+   x=1.05   0.4637180125 <= B(x) <= 0.4637183665    ratio B/Phi in [1.25968889, 1.25968985]
+   x=1.10   0.4292885150 <= B(x) <= 0.4292888665    ratio B/Phi in [1.26237423, 1.26237526]
+   x=1.15   0.3966960065 <= B(x) <= 0.3966963539    ratio B/Phi in [1.26534229, 1.26534340]
+   x=1.20   0.3658957029 <= B(x) <= 0.3658960455    ratio B/Phi in [1.26854684, 1.26854802]
+   x=1.25   0.3368512583 <= B(x) <= 0.3368515940    ratio B/Phi in [1.27197820, 1.27197947]
+   x=1.30   0.3095623245 <= B(x) <= 0.3095626522    ratio B/Phi in [1.27579423, 1.27579558]
+   x=1.35   0.2839838094 <= B(x) <= 0.2839841279    ratio B/Phi in [1.28003299, 1.28003442]
+   x=1.40   0.2600733223 <= B(x) <= 0.2600736306    ratio B/Phi in [1.28477633, 1.28477785]
+   x=1.45   0.2369426200 <= B(x) <= 0.2369429303    ratio B/Phi in [1.28556210, 1.28556378]
+   x=1.50   0.2153063105 <= B(x) <= 0.2153066086    ratio B/Phi in [1.28571155, 1.28571333]
+   x=1.55   0.1952296515 <= B(x) <= 0.1952299371    ratio B/Phi in [1.28585748, 1.28585936]
+   x=1.60   0.1766489705 <= B(x) <= 0.1766492429    ratio B/Phi in [1.28601558, 1.28601757]
+   x=1.65   0.1594862265 <= B(x) <= 0.1594864859    ratio B/Phi in [1.28611099, 1.28611308]
+   x=1.70   0.1436703849 <= B(x) <= 0.1436706307    ratio B/Phi in [1.28611233, 1.28611453]
+   x=1.73   0.1348038873 <= B(x) <= 0.1348041249    ratio B/Phi in [1.28611248, 1.28611474]

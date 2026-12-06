@@ -1,0 +1,31 @@
+(1) exact critical-point analysis
+    identity 4 sqrt(s) g' = sqrt(s)(1-8z) + 3 + 3z - 8z^2 : residual = 0
+    P(z) = -320*z**4 + 240*z**3 + 195*z**2 - 64*z - 6    factored: -320*z**4 + 240*z**3 + 195*z**2 - 64*z - 6
+    all real roots of P (exact CRootOf, 20 digits): [-0.63430799622185046450, -0.077410872510851434759, 0.34060317423621239690, 1.1211156944964895024]
+    number of real roots in [0,1]: 1   (count_roots on [0,1]: 1 )
+    g(0) = 0 , g(1) = -1/2 , g(1/3) = 1/12 + sqrt(29)/36 - 1/9 = 0.12181013353151400087 > 0
+    isolating intervals (rounded): [(-0.6343079962218504, -0.6343079962218504), (-0.07741087251085144, -0.07741087251085144), (0.3406031742362124, 0.3406031742362124), (1.1211156944964895, 1.1211156944964895)]
+    z_* in [ 0.340603174236212396897144942219359369980345701 , 0.34060317423621239689714494221935936998043746 ]
+    C_R = g(z_*) in [ 0.1218706108374151035821704339075081625196 , 0.1218706108374151035821704339075081625198 ]
+    c_* = 1 + C_R in [ 1.12187061083741510358217043390750816252 , 1.12187061083741510358217043390750816252 ]
+    unsquared residual at z_*: -5.3455e-51
+    extremal data: w(z_*) = (1+sqrt(s(z_*)))/2 = 1.3968227611 , B with 2B^2 - B = z_*: 0.732495167974
+(2) interval branch and bound for max_{[0,1]} g (leftover boxes counted)
+    certified: max g <= 0.121870611837409   (boxes processed: 192809)
+    hence c_* <= 1.12187061183741 < 1.122
+(3) exact Sturm certificate for C_R < 61/500 = 0.122
+    p(z) = 5*z**4/4 - 5*z**3/8 + 119*z**2/1000 - 61*z/1000 + 3721/250000
+    discriminant of z^2 - z/4 + c is 1/16 - 4c = -851/2000 < 0, so z^2 - z/4 + c > 0
+    number of real roots of p in [0,1] (exact): 0 ;  p(0) = 3721/250000
+    => p > 0 on [0,1] => g(z) < 0.122 on [0,1] => c_* < 1.122
+    (min of p on [0,1] is about 3.95318e-5 )
+(4) constants of the single-site case and of the corollaries
+    w_max = (1 + sqrt(13)/2)/2 = 1.40138781887 ;  w_max/2 = 0.700693909433 <= 0.7007
+    positive root of 2A^2 - A - 0.7007: 0.892534045791 < 0.893
+    max_A (3A - 2.5A^2 - 0.2993), attained at A=0.6: 0.6007
+    max_A (A - 2.5A^2 + 0.7007), attained at A=0.2: 0.8007
+    crossover of 1+t and 3/4+sqrt(9/16+c_* t): t = 1.0833864
+    3/4+sqrt(9/16+1.122 t) at t=5: 3.23445
+    3/4+sqrt(9/16+1.122 t) at t=10: 4.18256
+    3/4+sqrt(9/16+1.122 t) at t=100: 11.369
+    grid check: max over A in [0,4], z in [0,1] of the single-site bound = 1.0 (<= 1)

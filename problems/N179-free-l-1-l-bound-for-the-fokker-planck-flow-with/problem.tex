@@ -24,7 +24,9 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, L.~Ryzhik, Y.~Yao, \emph{Chemotaxis and reactions in biology}, J.\ Eur.\ Math.\ Soc.\ \textbf{25} (2023), no.~7, 2641--2696; arXiv:2004.06441, DOI 10.4171/JEMS/1247 \cite{KNRY}. Location: Remark~6.3, \S6 (after the proof of Theorem~6.2), pp.~32--33 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a) answered negatively, there is no
+$\gamma$-free bound (loss $\gtrsim\gamma^{1/2}$, and $\gtrsim\gamma^{1/4}$ for radial data), so $\frac12\le\beta\le1$; (b) open;
+paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -61,7 +63,38 @@ so $\Delta H=-\gamma$ on the annulus $\frac1{\sqrt2}<r<1$ and $\Delta H=0$ elsew
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{(a) The $\gamma$-free bound of Remark~6.3 is false.} Let $\gamma\ge10^8$, $1\le T\le10^{-4}\gamma^{1/2}$ and
+$\ell=(1+T(\gamma-8)/2)^{1/2}$. There is a time $t_*\in[T,T(1+12\gamma^{-1/2})]$ such that every probability density $\rho_0$
+supported in the cell $\{re^{i\phi}:\ell<r<\ell+\gamma^{-1},\ |\phi|<(\gamma\ell)^{-1}\}$ gives a solution of (5.1) with
+\[
+\|\rho(\cdot,t_*)\|_\infty\ge2.4\cdot10^{-4}\,\gamma^{1/2}\,T^{-1},
+\]
+and every probability density supported in the annulus $\{\ell<|x|<\ell+\gamma^{-1}\}$ (in particular every radial one there)
+gives $\|\rho(\cdot,t_*)\|_\infty\ge4.4\cdot10^{-3}\,\gamma^{1/4}\,T^{-1/2}$. Hence
+a bound $\|\rho(\cdot,t)\|_\infty\le C\|\rho_0\|_1$ for all $t\ge1$ fails as soon as $\gamma>\max\{10^8,1.8\cdot10^7C^2\}$ (for
+radial data, as soon as $\gamma>\max\{10^8,2.7\cdot10^9C^4\}$). With Theorem~3.1 of \cite{KNRY} this gives $\frac12\le\beta\le1$,
+and an exponent at least $\frac14$ for radial data. Moreover, $\gamma$-free bounds can start only at times of order
+$\gamma^{1/2}$: if $\gamma\ge10^8$, $\|\rho(\cdot,t)\|_\infty\le K\|\rho_0\|_1$ for all $t\ge t_0$ and all $\rho_0$, and
+$t_0\ge1$ or $\gamma>(K/(2.4\cdot10^{-4}))^2$, then $t_0\ge\min\{10^{-4},2.4\cdot10^{-4}/K\}\,\gamma^{1/2}$. At a fixed depth
+inside the plateau a $\gamma$-free bound does hold (a standard interior estimate): $\rho(x,t)\le40\,\delta^{-2}\|\rho_0\|_1$ for
+$|x|\le2^{-1/2}-\delta$ and $t\ge\delta^2$, for every $\gamma$.
+
+\textbf{Open:} the exact exponents for general and for radial data, and part~(b) in full. Part~(a) shows only that the
+$\gamma$-free bound proposed in Remark~6.3 as the route to removing $\log\gamma$ from $t_1$ does not hold; whether $\log\gamma$
+can be removed by another argument is not settled.
+\end{quote}
+Mechanism: outside $B_1$ the drift is $-(\gamma/4)x/|x|^2$, so $|X|^2$ decreases at the deterministic rate $\gamma/2-4$ up to
+Brownian fluctuations; mass started at distance $\ell$ therefore reaches the rim $|x|=2^{-1/2}$ of the plateau almost
+synchronously, within a time window of relative length $O(\gamma^{-1/2})$, is captured there, and is transiently concentrated
+before it spreads over the plateau. Numerical simulations (evidence only, not proof) suggest that the true loss is $\gamma^{1/2}$
+up to a slowly varying factor (conjecturally $\gamma^{1/2}\log\gamma$) for general data, and about $0.077\,\gamma^{1/4}$ for radial
+data.
+
+Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/chemotaxis-bound/}.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

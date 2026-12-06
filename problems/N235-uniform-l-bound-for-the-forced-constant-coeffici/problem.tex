@@ -33,7 +33,9 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~7
 (anchor \texttt{\#pr7}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q7.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: global existence;
+$\sup_ju_j(t)\le\frac34+\sqrt{\frac9{16}+1.122\,t}$; $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ (so $\le100$ for $k\le6800$); the
+uniform bound remains open; paper in preparation. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -91,9 +93,42 @@ leaves a slowly decaying pulse (maximum $1.11$ at $t=1400$). Square-wave and fee
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
 
-This problem is attached to the project target \texttt{energy-chain}; the coordinator will complete this section.
+\begin{quote}
+\textbf{Partial results}, for every measurable $f:[0,\infty)\to[0,1]$ and all data $u_j(0)\in[0,1]$.
+\begin{itemize}
+\item[(i)] \emph{Existence.} There is a unique global solution that is bounded in $\ell^\infty$ on every finite time interval,
+and it is nonnegative.
+\item[(ii)] \emph{Growth at most like $\sqrt t$.} For all $t\ge0$,
+\[
+\sup_{j\ge0}u_j(t)\le\min\Bigl\{1+t,\ \tfrac34+\sqrt{\tfrac9{16}+1.122\,t}\Bigr\}.
+\]
+\item[(iii)] \emph{Every site is bounded for all time.} For all $k\ge0$ and $t\ge0$, $u_k(t)\le1+1.2\sqrt{k+5}$ and
+$u_k(t)\le2^{-1/2}+2^{(k+1)/2}$ (so $u_0(t)\le3/\sqrt2$). In particular $u_k(t)\le100$ for all $t\ge0$ at every site
+$k\le6800$.
+\item[(iv)] \emph{Constant forcing $f\equiv c^2$, $0<c\le1$.} With $m=\sup_k|u_k(0)-c|$,
+\[
+\sum_{k\ge0}2^{-k}(u_k(t)-c)^2\le e^{-ct}\sum_{k\ge0}2^{-k}(u_k(0)-c)^2,
+\]
+hence $|u_j(t)-c|\le\sqrt2\,m\,2^{j/2}e^{-ct/2}$. So $u_j(t)\le c+\sqrt2\,m$ for $j\le ct/\ln2$, and $\sup_{j\le vt}|u_j(t)-c|\le\sqrt2\,m\,e^{-(c-v\ln2)t/2}$ for every
+$v<c/\ln2$: the solution relaxes exponentially to the equilibrium $u\equiv c$ on every cone $j\le vt$. If $u(0)-c\in\ell^2$, then
+$\sup_{j,t}|u_j(t)-c|\le\|u(0)-c\|_{\ell^2}$.
+\item[(v)] \emph{Contraction.} For two solutions $u,v$ with the same forcing, $\sum_k2^{-k}(u_k(t)-v_k(t))^2$ is non-increasing
+in $t$.
+\end{itemize}
+\textbf{Open:} Nazarov's question itself, a bound uniform in $j$ and $t$ for general forcing and data. The bounds above grow
+like $\sqrt t$ in time and like $\sqrt k$ along the chain; for constant forcing, sites beyond the cone $j\le ct/\ln2$ are not
+controlled.
+\end{quote}
+Mechanism: (iii)--(v) come from an exact identity for weighted energies $\sum_k\chi_k(u_k-c)^2$ anchored at the forced end, in
+which every dissipation term is nonnegative as long as consecutive weights have ratios in $[\frac12,1]$; (ii) comes from
+windowed excess functionals such as $\Psi=\sup_{i\le j}\bigl[\sum_{k=i}^ju_k(u_k-1)-\frac12u_{j+1}\bigr]$, whose growth rate is
+at most $1.12187\ldots$. Numerical simulations (evidence only, not proof) of truncated chains with many forcings and data,
+including adversarially optimized ones, never produced $\sup_{j,t}u_j(t)$ above about $1.45$ (largest value found $1.4461$).
+
+Audit record: \texttt{targets/energy-chain/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/energy-chain/}.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

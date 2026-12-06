@@ -99,9 +99,9 @@ real and compactly supported. The answer depends on how $C^\alpha$ is read.
 $h\in L^2\cap B^\alpha_{\infty,\infty}(\R^2)$ such that $\sigma(R,h)>R^{-\alpha+\epsilon}$ for some $\epsilon>0$ and all large
 $R$, but $(n(R,h)-\E n(R,h))/\sigma(R,h)$ does not converge to the standard Gaussian law (normality fails along a sequence
 $R_k\to\infty$).
-\item[(L)] \textbf{$L^p$ reading: true, even with $\epsilon=0$.} If $h\in L^p(\R^2)$ and
-$\liminf_{R\to\infty}R^{-2/p}\sigma(R,h)>0$, then $n(R,h)$ has asymptotically normal fluctuations. At the endpoint $p=\infty$,
-every bounded $h$ with $\sigma(R,h)\to\infty$ is asymptotically normal.
+\item[(L)] \textbf{$L^p$ reading: true, even with $\epsilon=0$.} If $h\in L^p(\R^2)$ and $\sigma(R,h)\ge cR^{2/p}$ for some
+$c>0$ and all large $R$, then $n(R,h)$ has asymptotically normal fluctuations. At the endpoint $p=\infty$, every bounded $h$
+with $\sigma(R,h)\to\infty$ is asymptotically normal.
 \item[(wL)] \textbf{Weak-$L^p$ reading: true under a sharp hypothesis.} If $h\in L^{p,\infty}(\R^2)$ and
 $R^{-2/p}\sigma(R,h)\to\infty$ (in particular if $\sigma(R,h)>R^{-\alpha+\epsilon}$ for all large $R$), then $n(R,h)$ is
 asymptotically normal. This is sharp: for $0<s<1$ and $h_s=|x|^{-s}\psi$, with $\psi$ a smooth radial cut-off equal to $1$ near
@@ -111,14 +111,17 @@ statistic converges in $L^2$ to a non-Gaussian limit (a random variable with inf
 Since $L^p$ and $L^{p,\infty}$ embed into $B^\alpha_{\infty,\infty}$, the counterexample in (Z) lies outside $L^{p,\infty}$.
 \end{quote}
 Mechanism: (L) and (wL) truncate $h$ at height $R^{2/p}$ and combine cumulant bounds for bounded linear statistics with Janson's
-criterion, which needs only cumulants of high order. In (Z), a line singularity $|x_2|^\beta$ keeps $\sigma(R,h)$ above
+criterion \cite[Theorem~1]{Jan88}, which needs only cumulants of high order. In (Z), a line singularity $|x_2|^\beta$ keeps $\sigma(R,h)$ above
 $R^{-\alpha+\epsilon}$ at every scale, and lacunary bumps of width $1/R_k$ oscillating at frequency $\nu_k\gg R_k$ stay bounded in
 $B^\alpha_{\infty,\infty}$ although their height $\nu_k^{|\alpha|}$ far exceeds $R_k^{|\alpha|}$; at scale $R_k$ such a bump
 sees a bounded number of zeros and dominates the statistic, which is therefore not Gaussian.
 
-Audit record: \texttt{targets/gef-normality/AUDIT.md}. Paper in preparation: \texttt{paper/gef-normality/}.
+Audit record: \texttt{targets/gef-normality/AUDIT.md}.\\
+Paper in preparation: \texttt{paper/gef-normality/}.
 
 \begin{thebibliography}{99}
+\bibitem{Jan88} S.~Janson, \emph{Normal convergence by higher semiinvariants with applications to sums of dependent random
+variables and random graphs}, Ann.\ Probab.\ \textbf{16} (1988), no.~1, 305--312; DOI 10.1214/aop/1176991903.
 \bibitem{KY26} M.~Krishnapur and D.~Yogeshwaran, \emph{Stationary random measures: covariance asymptotics, variance bounds and
 central limit theorems}, Indian J.\ Pure Appl.\ Math.\ (2026); DOI 10.1007/s13226-026-01080-9; arXiv:2411.08848.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International

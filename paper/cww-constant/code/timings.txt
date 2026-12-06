@@ -1,0 +1,12 @@
+out_check_lower.txt            12.7 s   python3 check_lower.py rf2f.npz
+out_upper_verify_p21.txt        8.7 s   python3 upper_verify.py rf2f.npz 21 14 192
+out_structure_p21.txt           3.4 s   python3 structure.py rf2f.npz 21
+out_constants.txt               0.0 s   python3 constants.py
+out_negclaim.txt                1.2 s   bash -c for p in 21 30 34; do python3 negclaim.py rf2f.npz $p; done
+out_negtest_p34.txt           198.0 s   python3 negtest_full.py rf2f.npz 34 192 30000
+out_selftest1.txt               4.1 s   python3 upper_selftest.py rf2f.npz 21 14
+out_selftest2.txt               1.6 s   python3 upper_selftest2.py
+out_selftest3.txt               1.0 s   python3 upper_selftest3.py
+out_selftest4.txt               1.9 s   python3 upper_selftest4.py rf2f.npz 21 14
+out_survey.txt                  7.2 s   python3 structure_survey.py rf2f.npz 0.01
+out_chain.txt                   0.1 s   python3 chain_value.py

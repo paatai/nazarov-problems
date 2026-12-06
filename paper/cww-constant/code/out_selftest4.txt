@@ -1,0 +1,2 @@
+min-of-lines tests 2243 (skipped, > cap: 157 ) failures 0
+taylor-with-each-line tests 2832 failures 0

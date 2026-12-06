@@ -1,0 +1,18 @@
+== Theorem D (site-wise bounds, any forcing) ==
+sqrt(e/2) = 1.165821991 < 1.2
+k=0: 2^{-1/2} + 2^{(k+1)/2} = 2.12132   vs   1 + 1.2 sqrt(k+5) = 3.68328
+k=1: 2^{-1/2} + 2^{(k+1)/2} = 2.70711   vs   1 + 1.2 sqrt(k+5) = 3.93939
+k=2: 2^{-1/2} + 2^{(k+1)/2} = 3.53553   vs   1 + 1.2 sqrt(k+5) = 4.1749
+k >= 3 (k up to 20000 and k = 10^5..10^12): min margin of part (b) below 1+1.2 sqrt(k+5): 0.389563 at k = 3
+largest k with 1 + 1.2 sqrt(k+5) <= 100: 6801
+== Theorem E (constant forcing) ==
+largest j with 1 + sqrt(j+2) <= 100: 9799
+cone speed (1-theta)/(theta ln(1/theta)) over theta in [1/2,1): max at theta = 0.5 , value = 1.442695041 = 1/ln 2 = 1.442695041
+== heuristic remarks ==
+q_theta(x,0) >= 0 at x = 1.4461429 c requires theta >= (x^2-1)/(2x^2-1) = 0.342899 ; cone speed there = 1.79041 c
+min over theta in [1/2,1) of 4 theta / sqrt(1-theta) = 2.8284271 = 2 sqrt 2 = 2.8284271
+ML-Psi with K_Psi = 0.616 would give sup u <= 3/4 + sqrt(9/16 + K_Psi) = 1.83559
+value U =   2 needs t >= (U^2 - 3U/2)/c_* = 0.891368 and a site j >= (U-1)^2/1.44 - 5 = -4.30556
+value U =   5 needs t >= (U^2 - 3U/2)/c_* = 15.5989 and a site j >= (U-1)^2/1.44 - 5 = 6.11111
+value U =  10 needs t >= (U^2 - 3U/2)/c_* = 75.7663 and a site j >= (U-1)^2/1.44 - 5 = 51.25
+value U = 100 needs t >= (U^2 - 3U/2)/c_* = 8779.98 and a site j >= (U-1)^2/1.44 - 5 = 6801.25
