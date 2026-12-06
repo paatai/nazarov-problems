@@ -195,3 +195,151 @@ All eight are correct and all are cited:
 - I ran `cp -r paper/chemotaxis-bound /tmp/paper_audit1` and then `latexmk -pdf -interaction=nonstopmode main.tex`.
 - Result: exit 0, 13 pages, letter size. The log has no warnings, errors, overfull or underfull boxes, or undefined or multiply defined references.
 - The text extracted from the rebuilt PDF is identical to the shipped `main.pdf`, and the two files are the same size (506173 bytes).
+
+---
+
+## Re-review of the revision
+
+- **Reviewer:** Paper Auditor #1, re-review, 2026-12-06.
+- **Version reviewed:** `main.tex` md5 `cd217b8db8b79aa53f00f86ea55e2697` (644 lines, identical to HEAD) and `main.pdf` md5 `7505656d996292069a568f12efd28ece` (13 pp.). The audited version is md5 `745c492f21c73de21702bb0ce6d098b6`, commit `ef14cfe`.
+- **Read:**
+  - `REVISIONS.md`;
+  - the whole revised `main.tex`, against a word-level diff with the audited version;
+  - everything in `code/`: `README.txt`, every script and every output file;
+  - `targets/chemotaxis-bound/AUDIT.md`;
+  - the KNRY TeX source, for (5.4).
+- **Not read:** `AUDIT_paper_2.md`.
+- **Conduct.** No git write command was run. Scratch work lives only in `/tmp/rereview1`: a copy of `code/`, the sample drivers `slotA.py`, `slotB.py` and `rr_1e6_dt.py`, and a build directory. At most two compute processes ran at a time.
+
+### VERDICT: PASS
+
+- **Required revisions.** All eight are made correctly; the new text is quoted in R1 below.
+- **New errors.** None, mathematical or factual. Every changed passage listed in `REVISIONS.md` was checked against the code and the outputs.
+- **Re-runs.** A sample of the numerics behind the changed numbers was re-run (R3). Every re-run value matched the shipped output to all printed digits. The γ = 10⁶ mesh-study runs were checked against their output files only (note in R3).
+- **Statements.** No theorem, lemma, proposition, corollary, remark or proof was changed. The changed passages only qualify claims, as the audits asked; nothing verified was weakened or strengthened.
+- **Compilation.** A copy compiles cleanly.
+- **Optional remarks.** Three remain (R6); none is required.
+
+### R1. The eight required revisions
+
+1. **Table 2 caption and item (f): done.**
+   - New caption (l. 545): "Ring data, solver (II): \(\sup\{\rho(x,t):\ |x|<r_1-\delta,\ T/2\le t\le T+10s_T\}\), with its ratio to the global peak (the same supremum over all \(x\)) in brackets."
+   - New item (f) (l. 565): "the supremum at depth \(\delta=0.3\) does not exceed the equilibrium level \(\max e^H/\|e^H\|_1\), which is 0.6145 for \(\gamma=10^4\) and 0.6295 for \(\gamma=10^5\); this is consistent with the \(\gamma\)-free bound of Proposition C. At \((\gamma,T)=(10^5,1)\) it is still below that level at the end of the window of Table 2: over \(T/2\le t\le T+30s_T\) and \(T/2\le t\le T+100s_T\) it is 0.6294 and 0.6295."
+   - Check:
+     - The stated window is the one `inside_rim.main` computes (mask \(t\ge T/2\), end \(T+10s_T\)). "Global" is the supremum over all cells in the same window.
+     - The three δ = 0.3 entries (0.614408, 0.614378, 0.629520) lie below the exact equilibrium values 0.614507 and 0.629529.
+     - At (10⁵, 1), the long-window values 0.629447 and 0.629530 agree with my audit-1 values 0.6294 and 0.6295.
+     - "as Proposition C predicts" has been removed.
+     - The paper does not claim "does not exceed" for the long windows. There, 0.629530 is the scheme's discrete equilibrium (0.6295303), which sits 1.2·10⁻⁶ above the exact value.
+2. **Item (d): done.**
+   - New text (l. 563): "In all runs with \(\gamma\ge10^3\) the peak is at the rim, at radius \(r\in[0.707,0.712]\), at a time \(t=T+\tau s_T\) with \(\tau\in[0.2,0.4]\) for point data and \(\tau\in[0.8,2]\) for ring data; the largest values, \(\tau\approx1.6\) and \(\tau\approx2.0\), occur for ring data at \(\gamma=10^3\) and at \((\gamma,T)=(10^5,16)\)."
+   - Check: I went through every run with γ ≥ 10³ in `code/`. For solver (I) these are `out_table1_I`, `out_full_solver_I` and `out_refinement_I`; for solver (II), the ring, point, Table 2 and mesh-study outputs.
+     - Ring τ ∈ [0.82, 1.97]: 1.61 at γ = 10³, 1.97 at (10⁵, 16).
+     - Point τ ∈ [0.215, 0.36].
+     - Ring radii lie in [0.70703, 0.7079] and point radii in [0.7072, 0.71116].
+   - The run I flagged (ring, γ = 10³, \(T+1.6s_T\)) is now covered.
+   - The restriction γ ≥ 10³ is needed and correct. At γ = 400 the ring peak is at r = 0.7059 and the point peak at r = 0.7135; the γ = 400 sentence that follows is unchanged.
+3. **Heuristic model: done.**
+   - l. 572 now reads "A heuristic model captures the trends in Table 1".
+   - New, l. 577: "The model does not reproduce the values in Table 1: at \(T=1\) the computed ring peaks exceed \(c_\rad\gamma^{1/4}\) by the factors 1.36, 1.15, 1.07 and 1.04 for \(\gamma=10^3,10^4,10^5\) and \(10^6\), and the maximum of the second expression, evaluated at the values of \(\gamma\) in the table, exceeds the computed point peaks by 11–13%."
+   - New, l. 587, after Conjecture 9.1: "The constants \(1/(16\pi^{3/2})\) and \(c_\rad\) in Conjecture 9.1 come from the model alone. The computed point peaks divided by \(\gamma^{1/2}\log\gamma/(16\pi^{3/2})\) decrease from 1.13 at \(\gamma=10^3\) to 0.905 at \(\gamma=10^6\) and are still decreasing, and the computed ring peaks divided by \(\gamma^{1/4}\) decrease towards \(c_\rad\) (item (b) of Section 8)."
+   - Check, recomputed independently:
+     - mpmath gives \(\max F=1.0211366\) at τ = 0.764951 and \(c_\rad=0.077103045\).
+     - For the point model I used my audit-1 code, which integrates in u; the shipped code integrates in \(w=\sqrt u\).
+     - Ring factors: 1.3589, 1.1468, 1.0748, 1.0403. With the (II) values: 1.3591, 1.1469, 1.0749, 1.0400.
+     - Point model/computed: 1.1141, 1.1241, 1.1280, 1.1271, 1.1233, 1.1184, 1.1120.
+     - Point/asymptotic: 1.1298, 1.0467, 0.9891, 0.9550, 0.9304, 0.9155, 0.9048, strictly decreasing.
+   - **Correction to audit 1:** I wrote 1.08 for γ = 10⁵. The correct factor is 1.0748, so the paper's 1.07 is right.
+   - The output of the shipped `model_check.py` is reproduced byte for byte.
+4. **Introduction (l. 193): done.** New text: "Section 8 gives numerical evidence that the true orders are \(\gamma^{1/4}\) for radial data and \(\gamma^{1/2}\), up to a slowly varying factor (conjecturally \(\log\gamma\)), for general data (Conjecture 9.1)." This now agrees with the abstract and with item (c).
+5. **l. 587: done.** New text: "Theorem A gives the lower bounds up to constants and, for general data, up to the factor \(\log\gamma\); (3) gives the upper bound \(C\gamma\) in both cases."
+6. **Abstract (l. 43): done.**
+   - New text: "For radial data we also prove the lower bound \(\tau_C\gtrsim L^2/\gamma\) for the chemotactic half-time when \(\epsilon M_0L^2<20\pi\gamma e^{\gamma/8}\) (in their notation), which matches their upper bound …".
+   - Check: \(\omega=\|\eta\|_1/\pi\ge1\) gives \(20\pi\gamma\le4\pi(\omega+4)\gamma\), so the condition implies the hypothesis of Theorem D(i). That theorem then gives \(\tau_C>L^2/(16(\omega+4)\gamma)\ge L^2/(128\gamma)\), using ω ≤ 4.
+   - The condition is the one in Corollary E, (eq:regime). It allows a wider range than my suggestion \(\epsilon M_0L^2\le e^{\gamma/8}\), since \(20\pi\gamma>1\), and that range is still covered by Theorem D(i).
+7. **"Verbatim" (l. 59): done.** New text: "Quotations from [KNRY] below are verbatim from its arXiv version (arXiv:2004.06441v1), up to punctuation at the end of displayed formulas; …". The displays (4.11), (5.1) and (5.2) are unchanged, and the statement is now accurate.
+8. **l. 602: done.**
+   - New text: "the quantity \(I_1\) itself appears not to be bounded by a \(\gamma\)-free multiple of \(e^{-H(0)}\|f_0e^H\|_1^2\) (in the tested range its maximum grows at least like \(\gamma^{1/2}\))".
+   - Check: for unit mass the ratio is \(e^{H(0)}\max_tI_1\) from item (g).
+     - Ring: 0.047 → 7.36; divided by \(\gamma^{1/2}\), 0.0015 → 0.0074, increasing. The fitted exponent over 10³–10⁶ is 0.73.
+     - Point: 0.379 → 7.67; divided by \(\gamma^{1/2}\), 0.012 → 0.024. The fitted exponent over 10³–10⁵ is 0.65.
+   - So "at least like \(\gamma^{1/2}\)" is correct for the tested range, and the claim is now qualified.
+
+### R2. The other changed passages
+
+- **REVISIONS.md is complete.** The word diff has exactly 12 hunks: the abstract (l. 43), l. 59, l. 121, l. 193, l. 522–524, l. 545, l. 563, l. 565, l. 572, l. 577, l. 587 and l. 602. `REVISIONS.md` lists all of them, and there are no other changes.
+- **l. 121 (citation moved).** Z(t) is defined in KNRY (5.4). That is the display `dzdt`, the fourth numbered equation of KNRY §5, after (5.1) `eq:fp_const`, (5.2) `eH` and (5.3) `eq:f`. \(\bar f\) is defined in the unnumbered display just before it. The citation is now correct.
+- **l. 522, solver (I) notation.** "its hitting time of 0, started from \(\ell^2/2\), has the law of \(\ell^2/(4\Gamma)\)", with Γ ~ Gamma(γ/8).
+  - This is correct. For |x| ≥ 1, \(Y=|X|^2/2\) is BESQ of dimension \(2-\gamma/4\), and for δ < 2 the hitting time of 0 from y is \(y/(2\Gamma_{1-\delta/2})\) [GJY].
+  - The mean is \(2\ell^2/(\gamma-8)=T+2/(\gamma-8)\), consistent with \(\E\tau_1=T\).
+  - The content is the same as before, with \(y_0=\ell^2/2\).
+- **l. 522, solver (II) description.** Every statement matches `radial_fp.py` and the drivers:
+  - Domain: \(R_{\max}=\ell+10+4\sqrt T\), with no flux at either end.
+  - Mesh: `build_faces` (hmin \(0.05\gamma^{-1/2}\), ratio 1.03, caps 0.004 / 0.002 / 0.005 / \(h_{\rm far}\)).
+  - Fluxes: `operator`, hybrid. Central where the left cell centre is above 1.5 and \(|\Delta\psi|\le1.8\), with \(\psi=\log r+H\); Scharfetter–Gummel elsewhere.
+  - Time stepping: Alexander's 2-stage SDIRK, \(\gamma_s=1-1/\sqrt2\), stiffly accurate and L-stable.
+  - Angular modes: `point_peak` uses \(K=\lceil K_{\rm fac}V^{-1/2}\rceil\). The recomputed K = 45, 71, 120 match the files, and \(\lceil6V^{-1/2}\rceil=168\) at 3·10⁴.
+  - Per-run settings: as stated in `run_table1_ring_II`, `run_table1_point_II` and `run_table2_II`.
+  - Windows: mask \(t\ge T/2\), with `t_end_sig` 30 for ring and 10 for point data.
+  - Mass conservation: \(|{\rm mass}-1|\le6.7\cdot10^{-12}<10^{-11}\).
+  - Accuracy figures, from `out_mesh_study_II` and `out_mesh_study_1e6_II`:
+    - refinements at γ ≤ 10⁵ change values by at most 0.0136%; the largest changes are +0.011% and −0.014%, both at 10⁵;
+    - \(h_{\rm far}=2\gamma^{-1/2}\) gives −0.147% (10⁴) and −0.210% (10⁵);
+    - Scharfetter–Gummel fluxes everywhere give −0.353% and −1.342% against the converged 0.88425;
+    - at 10⁶: +0.239% and −0.162%.
+  - The numerical-diffusion explanation fits the mesh study: with Scharfetter–Gummel fluxes everywhere the values converge to the hybrid value as \(h_{\rm far}\to0\) (0.88343, 0.88404).
+- **l. 524, Code paragraph, and `code/`.**
+  - `README.txt` maps each number in Tables 1–2, items (a)–(g), §9.1 and §9.3 to an output file; I checked the map.
+  - Provenance is confirmed by md5. Solver (I) is identical to `targets/chemotaxis-bound/code_A/`. Solver (II) is identical to the hostile auditor's originals in `/tmp/audit_chemo/`.
+  - The folder is 156 KB with no file over 1 MB and no caches.
+- **Writing rules.** I searched case-insensitively for company and product names in `main.tex`, the PDF text and `code/`. The only hits are the unchanged acknowledgment line and "Mathematical Surveys" (BKRS).
+- **The §3 accuracy fixes of `REVISIONS.md`** (γ ≥ 10³, radius 0.712, 10⁻¹¹, ⌈·⌉ mode counts, peak windows) are all correct, as checked above.
+
+### R3. Numerics re-run (sample, copies of `code/` in `/tmp/rereview1/code`)
+
+All runs were single-process; the point-data workers ran in-process.
+
+| Paper number (passage) | Shipped output | Re-run |
+|---|---|---|
+| Table 2 / item (f): δ = 0.3 suprema at (10⁴, 1) over \(T+10,30,100\,s_T\) | 0.614408, 0.614510, 0.614510 | identical |
+| same at (10⁵, 1): 0.6145 (table), 0.6294, 0.6295 | 0.614378, 0.629447, 0.629530; global 1.474567 | identical |
+| Ring (II), T = 1: 10³, 10⁴, 10⁵ | 0.58930 (τ 1.61, r 0.7079), 0.88428, 1.47378 | identical (τ = 1.612, r = 0.70790) |
+| Mesh: 10⁴ with \(h_{\rm far}=2\gamma^{-1/2}\) (−0.15%) | 0.88298 | identical |
+| Mesh: 10⁴ with SG fluxes, \(h_{\rm far}=\gamma^{-1/2}\) and \(2\gamma^{-1/2}\) (0.35%, 1.3%) | 0.88113, 0.87238 | identical |
+| Mesh: 10⁵ with \(h_{\rm far}=2\gamma^{-1/2}\) (−0.21%) | 1.47068 | identical |
+| Mesh: 10⁵, \(h_{\rm far}\) halved and step halved (≤ 0.02%) | 1.47394, 1.47358 | identical (+0.011%, −0.014%) |
+| Mesh: 10³ and 10⁴ refinements (≤ 0.02%), and SG fluxes with \(h_{\rm far}=0.5,\,0.25\,\gamma^{-1/2}\) at 10⁴ | 0.58926, 0.58925, 0.58930; 0.88425, 0.88425, 0.88424; 0.88343, 0.88404 | identical |
+| Mesh: 10⁶, \(h_{\rm far}\) halved and step halved (+0.24%, −0.16%) | 2.54175, 2.53157 against 2.53568 | **not re-run** (see note) |
+| Item (d): point (II) at 10³ | 2.7678, τ 0.35, r 0.7112 | identical (τ 0.352, r 0.71116) |
+| Item (d): solver (I) ring at 10³; 3·10³; (10⁵, 4); (10⁵, 16); (10⁶, 4); (10⁶, 16) | τ 1.61, 1.17, 1.01, 1.97, 0.87, 1.06 | identical (τ 1.615, 1.170, 1.005, 1.965, 0.870, 1.060; r ≥ 0.70703) |
+| Item (d): solver (I) point at (10⁵, 16) | τ 0.22 | identical (τ 0.215, r 0.70719) |
+| §9.1 / after Conjecture 9.1 | `out_model_check.txt` | identical, plus the independent recomputation in R1.3 |
+
+**Note on γ = 10⁶.** Each of the three solver (II) ring runs at γ = 10⁶ (the Table 1 value 2.53568 and the two mesh-study runs) needs about an hour of CPU. The shared machine was at load 30–50 on 8 cores. My halved-step run was getting about a quarter of a core, so I stopped it after about 300 CPU-seconds. The γ = 10⁶ figures (+0.239% and −0.162%) were therefore checked only against `out_mesh_study_1e6_II.txt` and the γ = 10⁶ line of `out_table1_ring_II.txt`. They are consistent with the text and with the 0.03% agreement with solver (I) (2.5364 against 2.5357).
+
+### R4. Verified statements
+
+- **Unchanged statements.** The diff against `ef14cfe` changes no theorem, lemma, proposition, corollary, remark or proof, and it leaves l. 203 (the fixed-depth caveat) unchanged. The following therefore stand exactly as verified in `targets/chemotaxis-bound/AUDIT.md` and checked in §1 of this audit:
+  - Theorem A: \(4.5\cdot10^{-4}\gamma^{1/2}/T\) and \(4.9\cdot10^{-3}\gamma^{1/4}T^{-1/2}\) at time T, for γ ≥ 10⁸ and \(1\le T\le10^{-4}\gamma^{1/2}\);
+  - Corollary B(b), with the corrected alternative hypothesis;
+  - Proposition C, at fixed depth with \(40\delta^{-2}\);
+  - Theorem D and Corollary E, \(L^2/(82\gamma)\).
+- **Changed passages.** These only qualify claims, as asked:
+  - the abstract's τ_C claim now carries a hypothesis under which Theorem D(i) applies;
+  - l. 193, l. 572, l. 577, l. 587 and l. 602 weaken numerical or heuristic claims;
+  - item (f) replaces "as Proposition C predicts" by "consistent with".
+- **Nothing strengthened.** No claim was strengthened. The optional (o1) and (o2) were declined so that the statements stay identical to the verified record, which is acceptable.
+
+### R5. Compilation
+
+- **Build.** I copied `main.tex` to `/tmp/rereview1/build` and ran `latexmk -pdf -interaction=nonstopmode main.tex`. Exit status 0; 13 pages, letter size.
+- **Log.** No warnings, errors, overfull or underfull boxes, or undefined or multiply defined references. The only match for "warning" is the `infwarerr` package banner.
+- **PDF metadata.** Author "Paata Ivanisvili"; Creator and Producer empty.
+- **Comparison.** The `pdftotext` output is identical to the shipped `main.pdf`, and the files have the same size (524236 bytes). The binaries differ in only 64 bytes, all in the CreationDate, the ModDate and the document /ID.
+- **Rendering.** Every changed passage renders correctly in the extracted text.
+
+### R6. Optional remarks (not required)
+
+- (r1) **l. 522, "the two errors nearly cancel".** At γ = 10⁶ the changes are +0.24% and −0.16%. Additive extrapolation leaves about −0.08% for the reported value, or about −0.10% if both errors are second order. "partly cancel (net about 0.1%)" would be more exact. The value stays within item (a)'s 0.1% of solver (I) either way.
+- (r2) **Abstract.** The τ_C claim leaves implicit the other hypotheses of Theorem D: radial data, L ≥ 8, \(\rho_1(\cdot,0)=0\) on \(B_{L/2}\), \(\supp\eta\subset B_2\) and γ ≥ 1. This is acceptable in an abstract, since the theorem states them.
+- (r3) **Solver (II) point values.** These are maxima over the ray θ = 0 with 0.3 ≤ r ≤ 1.2, as stated in `README.txt` and `run_table1_point_II.py`; solver (I) also uses θ = 0. The solver paragraph could say so. No number is affected.

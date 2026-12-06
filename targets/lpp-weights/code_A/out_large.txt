@@ -1,0 +1,9 @@
+bern           n=  80 B=2000  E[log2 C]/n=0.2457  P(C=1)=0.00000  P(log2 C<=0.05n)=0.00050
+bern           n= 160 B=2000  E[log2 C]/n=0.2388  P(C=1)=0.00000  P(log2 C<=0.05n)=0.00000
+bern           n= 320 B=2000  E[log2 C]/n=0.2342  P(C=1)=0.00000  P(log2 C<=0.05n)=0.00000
+geom           n=  80 B=2000  E[log2 C]/n=0.1006  P(C=1)=0.00000  P(log2 C<=0.05n)=0.09300
+geom           n= 160 B=2000  E[log2 C]/n=0.0960  P(C=1)=0.00000  P(log2 C<=0.05n)=0.03950
+geom           n= 320 B=2000  E[log2 C]/n=0.0946  P(C=1)=0.00000  P(log2 C<=0.05n)=0.00400
+nonatomic_sup  n=  80 B=2000  E[log2 C]/n=0.0752  P(C=1)=0.00350  P(log2 C<=0.05n)=0.25550
+nonatomic_sup  n= 160 B=2000  E[log2 C]/n=0.0715  P(C=1)=0.00050  P(log2 C<=0.05n)=0.15800
+nonatomic_sup  n= 320 B=2000  E[log2 C]/n=0.0685  P(C=1)=0.00000  P(log2 C<=0.05n)=0.10050

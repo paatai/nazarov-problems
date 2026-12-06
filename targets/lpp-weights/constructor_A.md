@@ -305,3 +305,31 @@ Hence the probability in the lemma is ≤ e^{−⌊n/r⌋} + e^{−κn} + e^{−
 D_0 = 1 + K, this R, this δ_3); δ := min(δ_3, δ_4). Then P(|Π^{(x)}_max| ≤ 2^{δn}) ≤ P(|Π| ≤ 2^{δn}, some maximal path has
 ≥ δ_3n good turns) + P(|Π| ≤ 2^{δ_3n}, some maximal path has < δ_3n good turns) ≤ e^{−δ_4n} + e^{−δ_3n} ≤ 2e^{−δn}, so (T2)
 holds with δ/2 for n large. ∎
+
+## 7. (T1) from (T2) (DKNPS §2.2) [proved]
+Take μ, c from Prop 3' with β = 1/3, κ := κ(μ) from Prop 4', β := κ/4, and δ' := δ(β) from (T2). If x ∉ C_β then some
+x_i > (1−β)‖x‖, a path from 0 to x has < β‖x‖ steps ≠ e_i, and each turn is adjacent to such a step, so every path from 0 to
+x has < 2β‖x‖ < κ‖x‖ turns. Let n be large and x_n ∈ C_{1/3} with ‖x_n‖ = n−1 (e.g. (⌈(n−1)/2⌉, ⌊(n−1)/2⌋, 0, …)).
+If |Π^{(n)}_max| ≤ 2^{δn} with δ ≤ δ'/2, then one of the following holds:
+(a) W^{(n)}_max < μ(n−1); (b) some x ∉ C_β with ‖x‖ = n−1 has W^{(x)}_max ≥ μ‖x‖; (c) some x ∈ C_β with ‖x‖ = n−1 has
+|Π^{(x)}_max| ≤ 2^{δ'‖x‖}. Indeed, if (a) fails, the endpoint x of any π ∈ Π^{(n)}_max has W^{(x)}_max = W^{(n)}_max ≥ μ‖x‖ and
+Π^{(x)}_max ⊂ Π^{(n)}_max. Now P(a) ≤ P(W^{(x_n)}_max < μ‖x_n‖) ≤ e^{−c(n−1)}; P(b) ≤ n^{d−1}e^{−κ(n−1)} by Prop 4' (all paths to
+such x have < κ‖x‖ turns); P(c) ≤ n^{d−1}e^{−δ'(n−1)} by (T2). So (T1) holds with δ := min(c, κ, δ')/4. ∎
+
+**Theorem A (assembled).** If ν is purely atomic, non-degenerate and E e^{t|ω_0|} < ∞ for some t > 0, then (T1) and (T2)
+hold. *Proof.* Case T1: Theorem A-T1; Case T2: Theorem A-T2; (T1) from (T2): §7. ∎
+
+## 8. Claims ledger (constructor A, first pass)
+| Claim | Where | Tag |
+|---|---|---|
+| L1 chain bound (a) tail, (b) expectation; L1' greedy functional | §1 | [proved] |
+| Prop B: E|ω_0| < ∞ and no exponential upper moment ⇒ (T1), (T2) fail | §2 | [proved] |
+| Prop 3', Prop 4', Cor 5' under two-sided exponential moments | §3 | [proved] (standard Chernoff) |
+| L3 general final surgery (monotone maps; locality; e^{−δn} bound) | §4 | [proved] (uses DKNPS Lemmas 6, 8, re-checked to be Θ-free) |
+| L4 + Theorem A-T1 (top of support not an atom) | §5 | [proved] |
+| Lemmas 9', 10', 12' + Theorem A-T2 (top of support an atom; no gap needed) | §6 | [proved] |
+| (T1) from (T2) | §7 | [proved] |
+| Theorem A (countable Θ, two-sided exponential moments) | §7 | [proved, pending audit] |
+| Lower exponential moment necessary? | — | open (NOTE sub-question C) |
+| Polynomial moments, conclusion without rate | — | open (NOTE sub-question D) |
+

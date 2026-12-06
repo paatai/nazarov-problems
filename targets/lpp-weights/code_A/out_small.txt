@@ -1,0 +1,12 @@
+bern           n=  10 B=4000  E[log2 C]/n=0.2648  P(C=1)=0.09950  P(log2 C<=0.05n)=0.09950
+bern           n=  20 B=4000  E[log2 C]/n=0.2563  P(C=1)=0.01450  P(log2 C<=0.05n)=0.04050
+bern           n=  40 B=4000  E[log2 C]/n=0.2507  P(C=1)=0.00025  P(log2 C<=0.05n)=0.00450
+geom           n=  10 B=4000  E[log2 C]/n=0.1276  P(C=1)=0.31925  P(log2 C<=0.05n)=0.31925
+geom           n=  20 B=4000  E[log2 C]/n=0.1157  P(C=1)=0.11975  P(log2 C<=0.05n)=0.30650
+geom           n=  40 B=4000  E[log2 C]/n=0.1057  P(C=1)=0.02675  P(log2 C<=0.05n)=0.18550
+nonatomic_sup  n=  10 B=4000  E[log2 C]/n=0.1057  P(C=1)=0.38075  P(log2 C<=0.05n)=0.38075
+nonatomic_sup  n=  20 B=4000  E[log2 C]/n=0.0933  P(C=1)=0.17600  P(log2 C<=0.05n)=0.41425
+nonatomic_sup  n=  40 B=4000  E[log2 C]/n=0.0812  P(C=1)=0.04850  P(log2 C<=0.05n)=0.33450
+poly3          n=  10 B=4000  E[log2 C]/n=0.3618  P(C=1)=0.09525  P(log2 C<=0.05n)=0.09525
+poly3          n=  20 B=4000  E[log2 C]/n=0.3137  P(C=1)=0.02500  P(log2 C<=0.05n)=0.04575
+poly3          n=  40 B=4000  E[log2 C]/n=0.2864  P(C=1)=0.00150  P(log2 C<=0.05n)=0.00650

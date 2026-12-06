@@ -21,3 +21,5 @@ The verdicts of `targets/energy-chain/literature.md` are incorporated. A new Sec
 Section 8.3 now says, as a heuristic only, that the numerics support stability of the travelling front, with relaxation behind it. Round-4 material (`constructor_D.md`, unaudited) is not included, and the unaudited $U^2/8$ improvement is not used.
 
 Build: three pdflatex runs with no warnings, no undefined references and no overfull boxes; `latexmk -c` has been run. Scripts and outputs are in `code/` (see `code/commands.txt`) and are unchanged. Awaiting two independent paper audits.
+- Paper audit 1: PASS WITH MINOR REVISIONS (2026-12-06 06:28 PT; R1 l. 178/180: [CFP2] fixes λ = 2^{5/2}, not 'λ > 1'; R2 l. 36: ML-Ψ is a
+  uniform-in-time bound for a window functional, not 'time-averaged'; 9 optional). Paper audit 2: running. Revisions after audit 2.
