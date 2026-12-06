@@ -1,0 +1,1 @@
+2026-12-06T19:28:55Z unit(s=7,n=7): cadical exit=20 (2s), proof 7056176 bytes, drat-trim: s VERIFIED  (3s), cnf md5 19d39bf24adc5452d58a97a1d668492a

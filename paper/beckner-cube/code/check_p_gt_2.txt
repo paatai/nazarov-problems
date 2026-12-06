@@ -1,4 +1,8 @@
-(1) F_k(t) = 1 + C2 t^2 + C4 t^4 + O(t^6) with
+(1) with u = 1/z: t = k u (1 + e1 u^2 + O(u^4)),  F_k = 1 + f1 u^2 + f2 u^4 + O(u^6)
+    e1 = k - 1   [claim: k-1]  ok: True
+    f1 = -(k + 1)/2   [claim: -(k+1)/2]  ok: True
+    f2 = -7*(k - 1)*(k + 1)/8   [claim: -7(k^2-1)/8]  ok: True
+    F_k(t) = 1 + C2 t^2 + C4 t^4 + O(t^6) with
     C2 = -p*(p - 1)/2   [claim: -p(p-1)/2]  ok: True
     C4 = -p*(p - 2)*(p - 1)**2/8   [claim: p(p-1)^2(2-p)/8]  ok: True
     (C0 = 1 and no odd powers: True True )

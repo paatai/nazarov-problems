@@ -27,3 +27,14 @@ Lemma 3.3; spine weights). N2, N3 open (constructor B launched).
 N1 ({1.2, 1.3, T0-1, T0-2} ⇏ 1.1) and the partial table ({1.1, 1.3, T0-2} ⇏ 1.2 and ⇏ T0-1; 8 of 32 fail-patterns): hostile + blind VALID ⇒
 **verified (passed hostile audit and blind reconstruction)**. Lemma 5.2 / Cor 5.3 (necessary features) and the repair of NTV Lemma 3.3: hostile
 only. N2, N3 open; constructor B running.
+
+## Round 2 (constructor B) — blind reconstruction (level 2), finished 2026-12-06 11:35 PT (`blind_reconstruction_B.md`)
+- (B1) (1.1) with constant Q and (T0-1) with constant T imply (1.2) with constant (16/3)Q + 3T: **VALID** (independent proof; at each J
+  even (16/3)Q + 3T − 4⟨v⟩_J⟨w⟩_J). Under the strict-inclusion reading (I ⊊ J) of (T0-1) the constant becomes (16/3)Q + 3(√T_s + 4√Q)², still
+  finite. By symmetry (1.1) + (T0-2) ⇒ (1.3).
+- (B2) the five NTV conditions are equivalent to (1.1), (T0-1), (T0-2), so they are NOT independent: **VALID**.
+- Exact rational checks on ~4,800 trees: no violation (largest ratio 0.7933 of the (1.2) constant to (16/3)Q + 3T).
+- Disclosure by the reconstructor: it read NOTE.md §§4–6 by mistake. Those sections contain only round-1 material (last edited 09:52 PT,
+  before constructor B's result; they still list (N2) as open), so constructor B's proof was not seen; the level-2 hint (the function Ψ)
+  was given by design. Blindness judged intact.
+- Hostile audit of round 2: running (bc-f760e0d8…). If it passes, N005 is fully answered (the conditions are not independent).

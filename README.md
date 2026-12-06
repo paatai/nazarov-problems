@@ -20,7 +20,7 @@ Problems on which this project recorded a verified argument (passed the hostile 
 
 | Found (verified) | ID | Problem | Keywords | Result | Paper | &nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|---|---|---|---|:-:|
-| 2026-12-06 11:07 PT | N064 | Tail of the gradient-curve length to the sink | Gaussian entire function; random zeros; gradient flow; gravitational allocation; tail estimates; curve length | partial | — | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
+| 2026-12-06 11:07 PT | N064 | Tail of the gradient-curve length to the sink | Gaussian entire function; random zeros; gradient flow; gravitational allocation; tail estimates; curve length | partial | in preparation | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
 | 2026-12-06 11:07 PT | N204 | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) | Hamming cube; Beckner inequality; Poincaré inequality; Bellman function; Hermite functions; two-point inequality | solved | in preparation | <img src="assets/status/solved.svg" width="56" height="56" alt="solved"> |
 | 2026-12-06 10:43 PT | N180 | Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth | degenerate evolution equations; Boltzmann shock profiles; Lipschitz nonlinearity; regularity; Kirszbraun extension; stable manifold | partial | — | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |
 | 2026-12-06 10:32 PT | N005 | Independence of the five NTV two-weight conditions for Haar multipliers | two-weight inequalities; Haar multipliers; dyadic martingale transforms; Bellman function; testing conditions; weights | partial | — | <img src="assets/status/partial.svg" width="56" height="56" alt="partial"> |

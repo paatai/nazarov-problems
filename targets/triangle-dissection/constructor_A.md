@@ -51,8 +51,11 @@ isometry) are rejected.
 | $F_{\rm bary}(5,10)$ | 150 | 15 | SAT | 6.7 s | VALID |
 | $F_{\rm bary}(5,15)$ | 150 | 10 | SAT | 2.0 s | VALID |
 | $F_{\rm bary}(5,30)$ | 150 | 5 | SAT | 0.4 s | VALID |
-| $F_{\rm unit}(7,7)$ | 49 cells | 7 | UNSAT | 1.2 s | – |
-| $F_{\rm bary}(7,42)$ | 294 tiles | 7 | UNSAT | 164 s | – |
+| $F_{\rm unit}(7,7)$ | 49 cells | 7 | UNSAT | 1.2 s | DRAT proof VERIFIED (drat-trim) |
+| $F_{\rm bary}(7,42)$ | 294 tiles | 7 | UNSAT | 164 s | DRAT: see Section 6 |
+| $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | DRAT: see Section 6 |
+| $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | DRAT: see Section 6 |
+| $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT: see Section 6 |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
 within seconds (C4 of NOTE.md). The found 5-piece dissection has Patrakeev's structure: whole cells plus 3-tile
@@ -65,3 +68,33 @@ New finite results (solver output; certificates: see Section 6):
 - $F_{\rm bary}(7,42)=\emptyset$: the naive analogue of Guzenko's 30 (= 6·5, 5-tile pieces on side 5) fails for
   42 = 6·7 (7-tile pieces on side 7).
 These are NOT results about $7\in S$ or $42\in S$.
+
+**Proposition 4.1 (side 7)** [proved, computer; DRAT certificates in progress]. For every $n\mid 6\cdot7^2=294$
+whose squarefree part is not in $\{1,2,3,5,6,10,15,30\}$ — i.e. $n\in\{7,14,21,42\}$ — the family $F_{\rm bary}(7,n)$ is
+empty: the side-7 triangle cannot be cut into $n$ congruent unions of barycentric tiles moved by symmetries of the
+triangular grid. (The other divisors $1,2,3,6,49,98,147,294$ are trivially realised.)
+
+## 5. Tilted triangles with Eisenstein-norm area (`code_A/arrangement.py`, `code_A/run_tilted.py`)
+Motivation: every grid family above needs $7\mid s$. A lattice triangle avoids this: for $v=(a,b)$ (lattice
+coordinates) the triangle $T_v$ with vertices $0,v,Rv$ is equilateral with side $|v|$ and area
+$N(v)=a^2+ab+b^2$ unit cells (the norm of the Eisenstein integer $a+b\zeta$): $N=7$ for $v=(2,1)$, $13$ for $(3,1)$,
+$19$ for $(3,2)$, $21$ for $(4,1)$. Pieces of area one cell, sides along tilted lines.
+Family $F_{\rm tilt}(v,n,d)$: pieces are unions of faces of the arrangement of all kisrhombille lines plus all lines
+$f=c$, $c\in\frac1d\mathbb Z$, for the primitive functionals $f$ vanishing on the 12 vectors $Mv$, $M\in D_6$ (the sides
+of $T_v$ and their mirror images); this arrangement is $G$-invariant; isometries in $G$. Exact rational arithmetic in
+lattice coordinates. Validation: the code reproduces the SAT cases $\Delta_5$, $n=5$ (with and without tilted lines) and
+the tilted side-$\sqrt3$ triangle, $n=3$.
+Orbit count (necessary condition, [proved]): each piece contains the same number of faces from each $G$-orbit, so all
+orbit counts in $T_v$ must be divisible by $n$. For $T_{(2,1)}$: 378 faces in 9 orbits of 42 (189 faces in 9 orbits of
+21 without the mirror lines) — counting gives no obstruction (as expected: the coarse group p6$(\pi\Lambda)$ has index
+14 in $G$).
+
+| instance | faces | $\lvert G'\rvert$ | result |
+|---|---|---|---|
+| $T_{(2,1)}$, $n=7,14,21,42$, $d=1$ | 378 | 195 | UNSAT ($\le0.1$ s each) |
+| $T_{(2,1)}$, $n=7$, $d=2$ / $d=3$ | 1218 / 2520 | 195 | UNSAT (0.2 s / 0.5 s) |
+| $T_{(3,1)}$, $n=13,26$ | 1248 | 384 | UNSAT (0.7 s) |
+| $T_{(3,2)}$, $n=19$ | 2508 | 564 | UNSAT (2.7 s) |
+| $T_{(4,1)}$, $n=21$ | 2772 | 633 | UNSAT (4.6 s) |
+[proved, computer; not yet DRAT-certified]. The speed suggests a short geometric obstruction near the corners of
+$T_v$ (not yet extracted).

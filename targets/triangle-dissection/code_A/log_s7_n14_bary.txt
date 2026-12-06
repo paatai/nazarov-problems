@@ -1,2 +1,3 @@
 [model] s=7 n=14 mode=bary units=294 piece size=21 |G'|=1230 (0.5s)
 [solve] vars=219322 clauses=883066 solver=cadical195
+[solve] result=False time=537.1s

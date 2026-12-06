@@ -1,0 +1,3 @@
+[model] s=14 n=7 mode=bary units=1176 piece size=168 |G'|=5388 (5.8s)
+[cnf] /tmp/tri/sym_s14_n7_bary_c3_1.cnf vars=3184186 (10.7s)
+[cadical] exit=20 status=UNSATISFIABLE time=182.6s

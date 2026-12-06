@@ -189,3 +189,157 @@ here), the uniform boundedness of all T_σ is equivalent to (1.1) plus boundedne
 Whether (1.1), (T0-1), (T0-2) are themselves mutually independent is not part of the claim. It is not decided here.
 
 *(End of Phase 1.)*
+
+---
+
+## Phase 2 — checks of the Phase 1 argument (written after Phase 1)
+
+No error was found in Phase 1, and nothing in it was changed. Scratch code is in `/tmp/fc_B/` (not in the repository).
+It used at most 2 cores; tree computations use Python `fractions.Fraction`.
+
+### 2.1 Symbolic check of identity (B)
+
+`sym_check.py` (sympy) substitutes |xy| = ±xy and checks both signs separately.
+
+- Identity (B): residual 0 in both cases.
+- Slack in Corollary B′, apart from the square term:
+  - xy ≥ 0: s·xy(16 + 5xy)/4 ≥ 0;
+  - xy < 0: xy(5s·xy − 4m)/4 = (5/4)s x²y² + m|xy| ≥ 0.
+
+  Both are ≥ 0, so B′ holds.
+- E_I[s_child] = s(1 + y² + 2xy): residual 0.
+
+### 2.2 Normalised forms against NTV's literal formulas (exact)
+
+Test pairs are finite dyadic trees: v, w piecewise constant on the 2^N leaves of [0,1), extended 1-periodically to ℝ.
+For J ⊋ [0,1), Δ_J = 0 and the subtree of J is a union of translated copies of the tree of [0,1). So the sup over all
+J ∈ 𝒟 equals the sup over J ⊆ [0,1) for all three conditions.
+
+`exact.py: check_direct` evaluates the following at every J of trees of depth ≤ 5, from the raw definitions:
+
+- NTV's literal (1.2) sum |J|^{-1}Σ_{I⊆J}|Δ_Iw|²⟨v⟩_I|I|;
+- the literal (T0-1) integral |J|^{-1}∫_J(Σ_{I⊆J}|I|^{-1}χ_I⟨w⟩_Iα_I)²v, with α_I computed exactly as at TeX l. 312;
+- |J|^{-1}∫_J F_J v.
+
+These equal R_{12}(J)⟨w⟩_J, R_T(J)⟨w⟩_J and X̄(J) **exactly** on every tested tree. This confirms §1.2: the
+normalisations are exact equivalences, with no constant lost.
+
+### 2.3 Exact tests of Lemma A, identity (B), Corollary B′ and the Theorem
+
+`run_random_exact.py` tests 1920 trees. There are 8 families × depths 1–6 × 40 samples:
+
+- small and large random integers;
+- random powers of 2;
+- sparse spikes;
+- one-weight pairs v = 1/w;
+- three multiplicative cascades with prescribed (x_I, y_I): uniform, extreme values ±63/64, and anti-correlated xy < 0.
+
+At every node of every tree, the following hold in exact arithmetic:
+
+- X̄(I)² ≤ R_T(I)·s_I (Lemma A, local form);
+- identity (B), as an equality;
+- Corollary B′;
+- R_{12}(J) ≤ (16/3)Q_J + 3T_J − 4s_J (the local Theorem, with Q_J, T_J the sups over I ⊆ J).
+
+Maximum of ρ := C_{12}/((16/3)Q + 3T) over these random trees: 0.718 (spikes family).
+
+Two more exact checks:
+
+- **Strict reading** (`strict_check.py`, 1440 trees): T_s ≤ T ≤ (√T_s + 4√Q)², C_s ≤ C_{12} ≤ C_s + 4Q, and
+  C_s ≤ (16/3)Q + 3(√T_s + 4√Q)² hold on every tree (Remark 1.6).
+- **Finite-depth refinement** (`finite_refined.py`): at depth N the leaves have X̄ = 0, so Ψ(I_N) = s ≤ Q. Hence on
+  finite trees R_{12}(J) ≤ (16/3)Q_J + (5/3)T_J − (16/3)Ψ(J). This holds on all 1440 trees and on the extremal family
+  below; the worst ratio is 0.815.
+
+  This only shows that the T/4 in Lemma C is not needed when the weights are constant at a fixed small scale. For
+  general weights the proof keeps the constant 3T.
+
+### 2.4 Adversarial search, with exact re-verification
+
+`adv.py` parametrises a tree by x_I = tanh p_I, y_I = tanh q_I (a multiplicative cascade covers every positive leaf
+configuration). It maximises the objectives below by random-restart local search in floating point, at depths up to 9.
+The best configurations are then rationalised (denominators ≤ 2^16) and re-checked exactly with all assertions of §2.3
+(`verify_json.py`, `exact_family.py`). Initialisations were random, Cantor-type (|y| ≈ 1 at random nodes), and
+spine-type.
+
+**Extremal structure found.** Every search for ρ and for C_{12}/max(Q,T) converged to one family, also from purely
+random and Cantor starts:
+
+- y_I → 1 along the left spine, so w is (in the limit) the point mass 2^N χ_{[0,2^{-N})} with ⟨w⟩_{[0,1)} = 1;
+- v ≡ 1, except at the last spine node, where x = −c.
+
+Exactly, in the limit y → 1: C_{12} = 4(2^N − 1), Q = (1 − c)2^N, T = 8c²2^N.
+
+- c = 1/9 maximises ρ, and ρ → (27/34)(1 − 2^{-N}).
+- c* = (√33 − 1)/16 ≈ 0.2965 maximises C_{12}/max(Q,T) → 4/(1 − c*) ≈ 5.686.
+- c = 1/16 gives C_{12}/(Q+T) → 128/31 ≈ 4.129.
+- c = 0 gives T = 0 and C_{12}/Q → 4.
+
+Spine variants with twists at several of the last levels (`chain.py`, depth 40) do not beat a single twist.
+
+| quantity (largest observed) | value | where |
+|---|---|---|
+| ρ = C_{12}/((16/3)Q + 3T) | **0.79334** (exact) | spine family, c = 1/9, N = 10 (y = 1 − 2^{-40}); limit 27/34 ≈ 0.79412 |
+| ρ, best optimiser output (float) | 0.78952 | N = 9 |
+| local ratio R_{12}(J)/((16/3)Q_J + 3T_J − 4s_J) | 0.79396 (exact) | same family, N = 10 |
+| C_{12}/max(Q,T) | **5.6806** (exact) | c ≈ 0.29654, N = 10; limit 5.6861 |
+| C_{12}/(Q+T) | 4.087 (exact) | optimiser, N = 7; spine limit 128/31 ≈ 4.129 |
+| C_{12}/Q with T ≫ Q | 26.90, with T/Q = 64.2, so C_{12}/T = 0.419 (exact) | optimiser for C_{12}/(Q + 0.01T), N = 7 |
+| C_{12}/T in the frontier runs | 1.94 at T/Q ≈ 4 (objective C_{12}/(Q+0.1T)); ≤ 0.55 at T/Q ≥ 20 (objective C_{12}/(Q+0.01T)); 5.68 at T = Q (max(Q,T) runs) | optimiser, exact re-check |
+
+How to read the table:
+
+- C_{12} ≤ (16/3)Q + 3T was never violated. The best universal factor κ in C_{12} ≤ κ·((16/3)Q + 3T) satisfies
+  27/34 ≤ κ ≤ 1, so the constant is not sharp but is within a factor 34/27 in this direction.
+- No bound of the form αQ + βT can have α < 4: take c = 0, where T = 0 and C_{12}/Q → 4.
+- The spine family forces α − α²/(32β) ≥ 4. For α = 16/3 this means β ≥ 2/3.
+- In the large-T regime the observed C_{12}/T is far below 3. The coefficient of T is generous there.
+- C_{12}/Q is unbounded when T/Q is (≈ 12, 20, 26.9 at depths 3, 5, 7). This is consistent with [N]: (1.1) ⇏ (1.2).
+
+These numbers are evidence only. They cannot test the T/4 term of Lemma C, which only matters for weights that are not
+constant at any scale.
+
+---
+
+## Phase 3 — verdicts
+
+**(B1): VALID.** I reconstructed an independent complete proof (Phase 1, §§1.2–1.6) from the level-2 hint. The proof
+has four ingredients:
+
+- the exact normalisations of (1.2) and (T0-1) as expectations along the w-walk (no constants lost; checked exactly
+  against NTV's literal formulas);
+- the a priori bound X̄² ≤ T s (Lemma A, by Cauchy–Schwarz from (T0-1));
+- the exact one-step identity (B) for Ψ = s − X̄/2 + X̄²/(4s), which gives the drift bound
+  E[ΔΨ] ≥ (3/4)s y² − (5/16)τ;
+- the range bound (3/4)s ≤ Ψ ≤ Q + T/4.
+
+**Constant obtained:** C_{(1.2)} ≤ (16/3)Q + 3T. More precisely, at each J the normalised (1.2) sum is
+≤ (16/3)Q + 3T − 4⟨v⟩_J⟨w⟩_J. For weights constant at some fixed small scale, the bound improves to (16/3)Q + (5/3)T.
+
+The mirror statement (1.1)_Q + (T0-2)_{T′} ⇒ (1.3) with (16/3)Q + 3T′ is VALID by the v ↔ w swap.
+
+Numerically, the largest observed ratio of the (1.2) constant to (16/3)Q + 3T is 0.7933 (exact), with limit 27/34 in
+an explicit family. The largest observed ratio to max(Q,T) is 5.681 (exact), with limit 5.686.
+
+**(B2): VALID.** By (B1) and its mirror, (1.1) ∧ (T0-1) ∧ (T0-2) ⇔ all five conditions. Hence (1.2) and (1.3) are
+redundant, and the five NTV conditions are not independent: (N2) of NOTE §2 is false, and so is its v ↔ w mirror.
+
+The conclusion is robust under several readings:
+
+- I ⊆ J versus I ⊊ J (Remark 1.6; only the constants change);
+- replacing (T0-1), (T0-2) by boundedness of T_0.
+
+Side corollary, conditional on NTV Thm 3.2 as stated (not re-verified here): when w ∈ A_∞(v) and v, w are doubling,
+(1.1) alone is equivalent to sup_σ‖T_σ‖ < ∞. The clause "iff (1.1)–(1.3)" of that theorem collapses to "iff (1.1)".
+
+**Discrepancies and caveats:**
+
+1. None with the stated constant: I get exactly (16/3)Q + 3T, with the small improvement −4⟨v⟩_J⟨w⟩_J.
+2. The statement silently uses ⊆. With NTV's ⊂ read as strict inclusion, the explicit constant becomes
+   (16/3)Q + 3(√T_s + 4√Q)². This is qualitatively the same.
+3. Standing assumption needed: 0 < ⟨v⟩_I, ⟨w⟩_I < ∞ for all I, so that |x|, |y| < 1 and s > 0; (B) divides by
+   1 − x² and s. This is the assumption of NOTE §2, and it is implicit in NTV, since α_I divides by ⟨v⟩_I.
+4. "The list reduces to (1.1), (T0-1), (T0-2)" is correct as an equivalence. It does not claim, and I did not check,
+   that these three are mutually independent.
+5. Bookkeeping: NOTE.md (status line, §2, ledger C6) still lists (N2) as OPEN; (B1) resolves it negatively. Also,
+   §§4–6 of NOTE.md were seen by me (see the disclosure at the top). They did not supply any step of the proof.

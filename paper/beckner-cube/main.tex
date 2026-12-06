@@ -1,0 +1,592 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+
+\title[Improved Beckner inequalities on the Hamming cube]{Improved Beckner inequalities on the Hamming cube\\ for all exponents between $1$ and $2$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\subjclass[2020]{Primary 42C10; Secondary 26D15, 33C15, 60G46, 60J65}
+\keywords{Beckner inequality, Hamming cube, two-point inequality, Hermite functions, Turán inequality, Brownian motion, Bellman function}
+
+\begin{abstract}
+For $1<p<2$ let $M_p(x,y)=x^pF_{1/(p-1)}(y/x)$ be the function, built from Hermite functions, with which Ivanisvili and Volberg improved Beckner's inequality in Gauss space: $\int M_p(f,|\nabla f|)\,d\gamma\le(\int f\,d\gamma)^p$ for $f\ge0$. Ivanisvili, Nazarov and Volberg asked how to extend this to the Hamming cube; only the case $p=3/2$ was known. We prove that the extension holds for every $p\in(1,2)$: $\E M_p(f,|\nabla f|)\le(\E f)^p$ for every $n$ and every $f\colon\{-1,1\}^n\to[0,\infty)$. We establish the two-point inequality that tensorizes to the cube, using a stochastic criterion of independent interest: a function $M$ that satisfies the infinitesimal (Gaussian) form of the two-point inequality, is nonincreasing in $y$, and for which $\tau\mapsto M(x,\sqrt\tau)$ is convex, satisfies the two-point inequality itself. For $M_p$ the last condition reduces to a Turán-type inequality for Hermite functions. As consequences we obtain the cube versions of the improved Beckner inequality and of the Poincaré-type inequality $H_k'(R_k)^{p-1}(\E f^p-(\E f)^p)\le\E|\nabla f|^p$, $k=1/(p-1)$, and a direct proof without computer assistance of the case $p=3/2$ for real-valued $f$. We also show that for $p<3/2$ the natural dual function of $M_p$ violates the main inequality of the duality method of Ivanisvili, Nazarov and Volberg, and we sketch a computation showing that the cube inequality fails for $2<p<9/4$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\gamma_n$ be the standard Gaussian measure on $\R^n$. Beckner's inequality~\cite{Bec89}, in the form of \cite[(2)]{IV17}, states that for $1<p\le 2$ and every smooth bounded $f\colon\R^n\to(0,\infty)$,
+\begin{equation}\label{eq:beckner}
+\int f^p\,d\gamma_n-\Big(\int f\,d\gamma_n\Big)^p\le\frac{p(p-1)}{2}\int f^{p-2}|\nabla f|^2\,d\gamma_n .
+\end{equation}
+Ivanisvili and Volberg~\cite{IV17} found an improvement of \eqref{eq:beckner} of the form $\int M(f,|\nabla f|)\,d\gamma_n\le M(\int f\,d\gamma_n,0)$: for every $p\in\R\setminus[0,1]$ and every smooth bounded $f\ge0$ with $\int f^p\,d\gamma_n<\infty$,
+\begin{equation}\label{eq:IVgauss}
+\int f^p\,F_{1/(p-1)}\Big(\frac{|\nabla f|}{f}\Big)\,d\gamma_n\le\Big(\int f\,d\gamma_n\Big)^p ,
+\end{equation}
+where $F_k$ is defined through Hermite functions (Section~\ref{sec:notation}). Since $F_{1/(p-1)}(t)\ge 1-\frac{p(p-1)}{2}t^2$ for $1<p\le2$ \cite[Proposition~2]{IV17}, \eqref{eq:IVgauss} improves \eqref{eq:beckner}; the gain is large where $|\nabla f|/f$ is large, because $F_{1/(p-1)}(t)$ behaves like $-\mathrm{const}\cdot t^p$ as $t\to\infty$.
+
+On the Hamming cube $\{-1,1\}^n$, with the uniform probability measure and expectation $\E$, we use the normalization of \cite{INV17}: for $f\colon\{-1,1\}^n\to\R$,
+\[
+\partial_jf(x)=\frac{f(x)-f(S_jx)}{2},\qquad |\nabla f|(x)=\Big(\sum_{j=1}^n(\partial_jf(x))^2\Big)^{1/2},
+\]
+where $S_j$ changes the sign of the $j$-th coordinate. For $p=3/2$ one has $F_2(t)=\re(1+it)^{3/2}$, and Ivanisvili and Volberg~\cite{IV20} proved the cube analogue of \eqref{eq:IVgauss}, namely $\E\re(f+i|\nabla f|)^{3/2}\le\re(\E f)^{3/2}$ for all $f\colon\{-1,1\}^n\to\R$; their proof is computer assisted. A second proof, by a duality method, was given by Ivanisvili, Nazarov and Volberg~\cite{INV17,INV18}. In the first paragraph of Section~4 (``Questions'') of \cite{INV17}, p.~1075, they write (their reference~[6] is \cite{IV17}):
+\begin{quote}
+In [6], we improved the Beckner inequality, not only for $p = 3/2$, but for all exponents $p\in(1, 2)$. However, we managed to do this not on the Hamming cube, but only in the situation when all $\E_n$ averages are understood as integrals with respect to the Gaussian measure $\gamma_n$ on $\R^n$. In other words, in [6] we treated the continuous case of the improved Beckner inequalities. We still do not know how to extend this to the discrete case of functions on the Hamming cube (except for the special case of $p = 3/2$, where formula (16) saves the day).
+\end{quote}
+Formula (16) of \cite{INV17} is the explicit dual representation of $\re(x+iy)^{3/2}$ used in their duality method (see Section~\ref{sec:duality}). We answer this question: the improved Beckner inequality \eqref{eq:IVgauss} holds on the Hamming cube, with the same function, for every $p\in(1,2)$ (Theorem~\ref{thm:main}). For $p=2$ one has $F_1(t)=1-t^2$ and the cube statement is the classical Poincaré inequality.
+
+\subsection{Hermite functions and the function \texorpdfstring{$M_p$}{Mp}}\label{sec:notation}
+For $\nu\in\R$ and $x>0$ let
+\begin{equation}\label{eq:Hdef}
+H_\nu(x):=\E\re(x+iY)^\nu=\frac{1}{\sqrt{2\pi}}\int_\R\re(x+iy)^\nu e^{-y^2/2}\,dy,
+\end{equation}
+where $Y$ is a standard Gaussian random variable and the power is the principal branch (note $\re(x+iy)=x>0$). For integers $\nu\ge0$ this is the probabilists' Hermite polynomial; for instance $H_2(x)=x^2-1$ and $H_3(x)=x^3-3x$. By Lemma~\ref{lem:H}, $H_\nu$ solves the Hermite equation $H''-xH'+\nu H=0$ and $H_\nu(x)=x^\nu(1+o(1))$ as $x\to\infty$; hence on $(0,\infty)$ it coincides with the Hermite function $H_\nu$ of \cite{IV17}.
+
+Fix $p\in(1,2)$ and put
+\[
+k:=\frac1{p-1}\in(1,\infty),\qquad\text{so that}\qquad p=1+\frac1k .
+\]
+By Lemma~\ref{lem:zeros}, $H_k$ has a largest zero $R_k>0$, and $H_k>0$ on $(R_k,\infty)$. By Lemma~\ref{lem:t}, $t(z):=H_k'(z)/H_k(z)=kH_{k-1}(z)/H_k(z)$ is a decreasing bijection of $(R_k,\infty)$ onto $(0,\infty)$; let $t\mapsto z(t)$ denote its inverse. Following \cite[(6)]{IV17}, define
+\begin{equation}\label{eq:Fdef}
+F_k(t):=\frac{H_{k+1}(z(t))}{H_k(z(t))^{1+1/k}}\quad(t>0),\qquad F_k(0):=1,
+\end{equation}
+and
+\begin{equation}\label{eq:Mdef}
+M_p(x,y):=x^pF_k(y/x)\quad(x>0,\ y\ge0),\qquad M_p(0,y):=-\kappa_p\,y^p,\qquad \kappa_p:=H_k'(R_k)^{1-p}.
+\end{equation}
+By Lemma~\ref{lem:boundary}, $M_p$ is continuous on $[0,\infty)^2$, $M_p(x,0)=x^p$, and $F_k(t)/t^p\to-\kappa_p$ as $t\to\infty$; thus the value $M_p(0,y)$ is the continuous extension, and $f^pF_k(|\nabla f|/f)$ is read as $M_p(f,|\nabla f|)$ where $f=0$. For $p=3/2$ we have $k=2$, $R_2=1$, $\kappa_{3/2}=2^{-1/2}$ and $M_{3/2}(x,y)=\re(x+iy)^{3/2}$ (Remark~\ref{rem:32}).
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Let $1<p<2$.
+\begin{enumerate}
+\item[(a)] For every $N\ge1$, all $x,a\in\R$ with $x\pm a\ge0$, and all $y,b\in\R^N$,
+\begin{equation}\label{eq:twopoint}
+2M_p(x,\|y\|)\ge M_p\big(x+a,\sqrt{a^2+\|y+b\|^2}\big)+M_p\big(x-a,\sqrt{a^2+\|y-b\|^2}\big).
+\end{equation}
+\item[(b)] For every $n\ge1$ and every $f\colon\{-1,1\}^n\to[0,\infty)$,
+\begin{equation}\label{eq:cube}
+\E M_p(f,|\nabla f|)\le(\E f)^p .
+\end{equation}
+In particular, if $f>0$, then $\E f^pF_{1/(p-1)}(|\nabla f|/f)\le(\E f)^p$.
+\end{enumerate}
+\end{theorem}
+
+Inequality \eqref{eq:twopoint} is the two-point inequality \cite[(8)]{INV17} for $M_p$, and (b) follows from (a) by the tensorization theorem \cite[Theorem~1.4]{INV17} (Lemma~\ref{lem:tensor}). Theorem~\ref{thm:main}(b) is the cube analogue of \eqref{eq:IVgauss} for $1<p<2$. It has the following consequences.
+
+\begin{corollary}\label{cor:beckner}
+Let $1<p<2$, $k=1/(p-1)$ and $n\ge1$.
+\begin{enumerate}
+\item[(a)] For every $f\colon\{-1,1\}^n\to(0,\infty)$,
+\begin{equation}\label{eq:cubebeckner}
+\E f^p-(\E f)^p\le\E\Big[f^p\Big(1-F_k\Big(\frac{|\nabla f|}{f}\Big)\Big)\Big]\le\frac{p(p-1)}{2}\,\E f^{p-2}|\nabla f|^2 .
+\end{equation}
+\item[(b)] For every $f\colon\{-1,1\}^n\to[0,\infty)$,
+\begin{equation}\label{eq:cubepoincare}
+H_k'(R_k)^{p-1}\big(\E f^p-(\E f)^p\big)\le\E|\nabla f|^p .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+The inequality between the outer terms of \eqref{eq:cubebeckner} is the cube form of Beckner's inequality \eqref{eq:beckner}; for $p=3/2$, \cite{INV17} attribute it to Beckner, and we make no novelty claim for it. The middle term is the improvement. Inequality \eqref{eq:cubepoincare} is the cube analogue of \cite[Corollary~3]{IV17}; for $p=3/2$ it reads $\E f^{3/2}-(\E f)^{3/2}\le2^{-1/2}\E|\nabla f|^{3/2}$, which is the result of \cite{IV20} quoted in \cite[(14)]{IV17}, where it is also noted that the cube version of \cite[Corollary~3]{IV17} was available only for $p=3/2$. For $f\ge0$ the constant $H_k'(R_k)^{p-1}$ is larger than the constant $s_{p'}^p$ of the Poincaré inequality \cite[Theorem~1.1]{INV17} for real-valued $f$, at least numerically (Table~\ref{tab:constants}). See Remark~\ref{rem:isoperimetry} for an edge-isoperimetric consequence.
+
+The proof of Theorem~\ref{thm:main}(a) rests on the following criterion. For a function $M$ of class $C^2$ put
+\begin{equation}\label{eq:Adef}
+A_M(x,y):=\begin{pmatrix} M_{xx}+M_y/y & M_{xy}\\ M_{xy} & M_{yy}\end{pmatrix},
+\end{equation}
+and write $A\preceq0$ if a symmetric matrix $A$ is negative semidefinite.
+
+\begin{theorem}\label{thm:criterion}
+Let $J\subseteq\R$ be a closed interval with nonempty interior $J^\circ$, and let $M\colon J\times[0,\infty)\to\R$ be continuous, of class $C^2$ on $J^\circ\times(0,\infty)$, and such that $|M(x,y)|\le C_0(1+|x|^\gamma+y^\gamma)$ for some constants $C_0,\gamma>0$. Assume:
+\begin{enumerate}
+\item[(i)] $A_M(x,y)\preceq0$ for all $(x,y)\in J^\circ\times(0,\infty)$;
+\item[(ii)] $M_y(x,y)\le0$ for all $(x,y)\in J^\circ\times(0,\infty)$;
+\item[(iii)] for every $x\in J^\circ$, the function $\tau\mapsto M(x,\sqrt\tau)$ is convex on $[0,\infty)$.
+\end{enumerate}
+Then for every $N\ge1$, all $x,a\in\R$ with $x\pm a\in J$, and all $y,b\in\R^N$,
+\begin{equation}\label{eq:twopointM}
+2M(x,\|y\|)\ge M\big(x+a,\sqrt{a^2+\|y+b\|^2}\big)+M\big(x-a,\sqrt{a^2+\|y-b\|^2}\big).
+\end{equation}
+\end{theorem}
+
+Condition (i) is the infinitesimal form of \eqref{eq:twopointM} (Remark~\ref{rem:criterion}), and it is the condition from which the Gaussian inequality $\int M(f,|\nabla f|)\,d\gamma_n\le M(\int f\,d\gamma_n,0)$ is derived in \cite{IV17} (see \cite[(17)]{IV17} and \cite[(33)]{INV18}). Condition (ii) is necessary for \eqref{eq:twopointM} when $N\ge2$. Thus Theorem~\ref{thm:criterion} says that, under the convexity condition (iii), the Gaussian condition implies the cube condition. For $b=0$, Theorem~\ref{thm:criterion} is the lemma of Barthe and Maurey~\cite{BM00} in the form of \cite[Lemma~A.4]{INV18}; the new point is the case $b\ne0$ (Remark~\ref{rem:criterion}). With $J=\R$ we obtain a direct proof of the case $p=3/2$:
+
+\begin{corollary}[\cite{IV20,INV17}]\label{cor:32}
+For every $n\ge1$ and every $f\colon\{-1,1\}^n\to\R$,
+\[
+\E\re\big(f+i|\nabla f|\big)^{3/2}\le\re(\E f)^{3/2},
+\]
+with the principal branch of $z^{3/2}$ on the closed upper half-plane.
+\end{corollary}
+
+Corollary~\ref{cor:32} is not new: it was proved in \cite{IV20} with computer assistance, and in \cite{INV17,INV18} by the duality method. Theorem~\ref{thm:criterion} gives a direct proof, without duality and without computer assistance: the hypotheses (i)--(iii) for $\re(x+iy)^{3/2}$ are verified in a few lines (Section~\ref{sec:proofs}).
+
+\subsection{Idea of the proof and related work}
+In Gauss space the passage from the pointwise condition (i) to the integral inequality \eqref{eq:IVgauss} is a semigroup (or It\^o calculus) argument. On the cube one needs the ``global'' two-point inequality \eqref{eq:twopoint}, and this was the obstacle for $p\ne3/2$. We realize the two-point step by a Brownian motion $B$ run until it leaves $(-a,a)$: the first coordinate moves as $x+B_t$ and the second as $\sqrt{(y+(b/a)B_t)^2+t}$, so that at the exit time the process sits at one of the two points on the right of \eqref{eq:twopoint}, except that the time $t$ is random. It\^o's formula and (i), (ii) show that $M$ evaluated along this process is a supermartingale, and the convexity (iii) allows one to replace the random exit time by its mean $a^2$ (Jensen's inequality). For $b=0$ this is the argument of Davis~\cite{Dav76} and Barthe--Maurey~\cite{BM00} (see \cite[Lemma~A.4]{INV18}); the authors of \cite{IV20} remark that this approach ``can be used to obtain [the two-point inequality] but only for a particular case $b=0$. The general case $b\ne0$ is essential for our purposes and it creates difficulty'' (quoted from the arXiv version of \cite{IV20}). The correlated drift $(b/a)B_t$ in the second coordinate removes this difficulty; its It\^o correction is controlled by (ii).
+
+For $M_p$, conditions (i) and (ii) are best seen in the dual variables of \cite{INV18}: $M_p$ is the Legendre-type transform of the explicit function $U_k(P,s)=-c_k s^{k+1}H_{k+1}(P/s)$, which solves a backward heat equation, and in these variables $A_{M_p}$ is an explicit rank-one matrix (Proposition~\ref{prop:conditions}). Condition (iii) reduces to the monotonicity of $H_k^{1-1/k}/H_{k-1}$ on $(R_k,\infty)$, which follows from Turán's inequality $H_{k-1}^2-H_{k-2}H_k>0$ (Lemmas~\ref{lem:turan} and~\ref{lem:t}); Turán's inequality for Hermite functions of real order is \cite[Lemma~8]{IV17}, after \cite{MRT49}. In Section~\ref{sec:duality} we explain why the duality method of \cite{INV17} does not apply with the exact dual $U_k$ when $p<3/2$: $U_k$ violates the main inequality of that method at every point (Proposition~\ref{prop:dualfails}). A different improvement of Beckner's inequality in Gauss space, for $4/3\le p<2$, was recently obtained by a stochastic method in \cite{Har26}.
+
+\emph{Novelty.} As far as we can tell, Theorem~\ref{thm:main} and Corollary~\ref{cor:beckner}(b) are new for $p\ne3/2$, and Theorem~\ref{thm:criterion} is new for $b\ne0$; we found no statement of these results in the literature, in particular in the works citing \cite{INV17,INV18,IV17,IV20} that we examined. The facts about Hermite functions in Section~\ref{sec:hermite} are known in substance (see \cite{IV17} and the references there); we include short proofs on the half-line, which is all we need.
+
+\emph{Organization.} Theorem~\ref{thm:criterion} is proved in Section~\ref{sec:criterion}. Section~\ref{sec:hermite} collects the properties of Hermite functions, and Section~\ref{sec:Mp} verifies the hypotheses of Theorem~\ref{thm:criterion} for $M_p$. Theorem~\ref{thm:main} and Corollaries~\ref{cor:beckner} and~\ref{cor:32} are proved in Section~\ref{sec:proofs}. Section~\ref{sec:duality} contains remarks on the duality method and on exponents $p>2$, and Section~\ref{sec:numerics} describes numerical checks, which are evidence only and are not used in the proofs.
+
+\section{Proof of Theorem~\ref{thm:criterion}}\label{sec:criterion}
+
+\emph{Step 1: reduction to $N=1$.} For every $x\in J$ the function $M(x,\cdot)$ is nonincreasing on $[0,\infty)$: for $x\in J^\circ$ this follows from (ii) and the continuity of $M(x,\cdot)$ at $0$, and for $x\in J\setminus J^\circ$ by letting $x'\to x$, $x'\in J^\circ$. Let $N\ge1$, $x\pm a\in J$ (so $x\in J$) and $y,b\in\R^N$. Put $y':=\frac12(\|y+b\|+\|y-b\|)$ and $b':=\frac12(\|y+b\|-\|y-b\|)$. Then $y'\pm b'=\|y\pm b\|$, and $y'\ge\|y\|$ by the triangle inequality. If \eqref{eq:twopointM} holds for $N=1$, then
+\[
+M\big(x+a,\sqrt{a^2+\|y+b\|^2}\big)+M\big(x-a,\sqrt{a^2+\|y-b\|^2}\big)\le 2M(x,y')\le2M(x,\|y\|).
+\]
+(This is the reduction of \cite[Corollary~2.3]{INV18}.) Since replacing $(y,b)$ by $(-y,-b)$ does not change \eqref{eq:twopointM} for $N=1$, it suffices to prove
+\begin{equation}\label{eq:N1}
+2M(x,y)\ge M\big(x+a,\sqrt{a^2+(y+b)^2}\big)+M\big(x-a,\sqrt{a^2+(y-b)^2}\big)\qquad(x\pm a\in J,\ y\ge0,\ b\in\R).
+\end{equation}
+
+\emph{Step 2: further reductions.} Both sides of \eqref{eq:N1} are continuous functions of $(x,a,y,b)$ on the closed set $\{x\pm a\in J,\ y\ge0\}$, in which the points with $x\pm a\in J^\circ$ and $a\ne0$ are dense, and \eqref{eq:N1} is invariant under $(a,b)\mapsto(-a,-b)$. Hence we may assume $x\pm a\in J^\circ$ and $a>0$. Fix also $s_0>0$; we shall prove
+\begin{equation}\label{eq:N1s}
+M\big(x,\sqrt{y^2+s_0}\big)\ge\frac12\Big[M\big(x+a,\sqrt{(y+b)^2+s_0+a^2}\big)+M\big(x-a,\sqrt{(y-b)^2+s_0+a^2}\big)\Big],
+\end{equation}
+which gives \eqref{eq:N1} as $s_0\downarrow0$, by continuity of $M$.
+
+\emph{Step 3: a supermartingale.} Let $B$ be a standard one-dimensional Brownian motion with $B_0=0$, let $\tau:=\inf\{t\ge0:|B_t|=a\}$, and put $\beta:=b/a$. For $r\in[-a,a]$ and $t\ge0$ let
+\[
+g(r,t):=M\big(x+r,\,Y(r,t)\big),\qquad Y(r,t):=\sqrt{(y+\beta r)^2+s_0+t}.
+\]
+Since $J^\circ$ is an open interval containing $x\pm a$, there is $\delta>0$ with $[x-a-\delta,x+a+\delta]\subset J^\circ$; as $Y\ge\sqrt{s_0/2}>0$ for $t>-s_0/2$, the function $g$ is of class $C^2$ on $(-a-\delta,a+\delta)\times(-s_0/2,\infty)$. Write $X=x+r$ and $u=y+\beta r$. From $\partial_rY=\beta u/Y$, $\partial_r^2Y=\beta^2(s_0+t)/Y^3$ and $\partial_tY=1/(2Y)$ we get
+\[
+\partial_rg=M_x+\frac{\beta u}{Y}M_y,\qquad
+\partial_r^2g=M_{xx}+\frac{2\beta u}{Y}M_{xy}+\frac{\beta^2u^2}{Y^2}M_{yy}+\frac{\beta^2(s_0+t)}{Y^3}M_y,\qquad
+\partial_tg=\frac{M_y}{2Y},
+\]
+with the derivatives of $M$ evaluated at $(X,Y)$. Hence
+\begin{equation}\label{eq:drift}
+\partial_tg+\tfrac12\partial_r^2g=\tfrac12\big\langle A_M(X,Y)\xi,\xi\big\rangle+\frac{\beta^2(s_0+t)}{2Y^3}\,M_y(X,Y),\qquad \xi:=\Big(1,\frac{\beta u}{Y}\Big),
+\end{equation}
+and by (i) and (ii) the right-hand side is $\le0$ on $[-a,a]\times[0,\infty)$. For $m\in\N$ let $\tau_m:=\tau\wedge m$. Up to time $\tau_m$ the process $(B_t,t)$ stays in the compact set $[-a,a]\times[0,m]$, so It\^o's formula applies (after modifying $g$ outside a neighbourhood of this set to obtain a $C^2$ function on $\R^2$):
+\[
+g(B_{\tau_m},\tau_m)=g(0,0)+\int_0^{\tau_m}\partial_rg(B_t,t)\,dB_t+\int_0^{\tau_m}\big(\partial_tg+\tfrac12\partial_r^2g\big)(B_t,t)\,dt .
+\]
+The integrand of the stochastic integral is bounded on $[-a,a]\times[0,m]$, so this integral has mean zero, and the last integral is nonpositive. Therefore
+\begin{equation}\label{eq:supermart}
+\E\,g(B_{\tau_m},\tau_m)\le g(0,0)=M\big(x,\sqrt{y^2+s_0}\big).
+\end{equation}
+
+\emph{Step 4: the limit $m\to\infty$.} We recall standard facts. Let $\rho:=\mathbb P(|B_1|<a)<1$. By the Markov property, $\mathbb P(\tau>j+1)\le\mathbb P(\tau>j)\sup_{|r|<a}\mathbb P(|r+B_1|<a)=\rho\,\mathbb P(\tau>j)$, since an interval of length $2a$ has the largest Gaussian measure when it is centred at $0$. Hence $\mathbb P(\tau>j)\le\rho^j$, so $\tau<\infty$ almost surely and $\tau$ has finite moments of all orders. Optional stopping for the martingale $B_t^2-t$ gives $\E B_{\tau_m}^2=\E\tau_m$, and letting $m\to\infty$ (bounded convergence on the left, monotone convergence on the right) gives $\E\tau=\E B_\tau^2=a^2$. Now $g(B_{\tau_m},\tau_m)\to g(B_\tau,\tau)$ almost surely by continuity of $g$, and
+\[
+|g(B_{\tau_m},\tau_m)|\le C_0\Big(1+(|x|+a)^\gamma+\big((y+|b|)^2+s_0+\tau\big)^{\gamma/2}\Big),
+\]
+which is integrable. By dominated convergence, \eqref{eq:supermart} yields $\E\,g(B_\tau,\tau)\le M(x,\sqrt{y^2+s_0})$.
+
+\emph{Step 5: the exit distribution and Jensen's inequality.} We have $B_\tau\in\{-a,a\}$. Since $-B$ is a Brownian motion with the same exit time $\tau$, the pairs $(\tau,B_\tau)$ and $(\tau,-B_\tau)$ have the same distribution; hence $\E[h(\tau);B_\tau=a]=\E[h(\tau);B_\tau=-a]=\frac12\E h(\tau)$ for every Borel function $h$ with $h(\tau)$ integrable. On the event $\{B_\tau=\pm a\}$ we have $y+\beta B_\tau=y\pm b$, so $g(B_\tau,\tau)=\varphi_\pm(\tau)$ with
+\[
+\varphi_\pm(\sigma):=M\big(x\pm a,\sqrt{(y\pm b)^2+s_0+\sigma}\big),\qquad\sigma\ge0 .
+\]
+Therefore $\E\,g(B_\tau,\tau)=\frac12\E\varphi_+(\tau)+\frac12\E\varphi_-(\tau)$. By (iii) at the points $x\pm a\in J^\circ$, the functions $\varphi_\pm$ are convex on $[0,\infty)$ (they are translates of $\tau'\mapsto M(x\pm a,\sqrt{\tau'})$), so Jensen's inequality and $\E\tau=a^2$ give $\E\varphi_\pm(\tau)\ge\varphi_\pm(a^2)$. Combining this with Step~4 we obtain \eqref{eq:N1s}, and the proof is complete. \qed
+
+\begin{remark}\label{rem:criterion}
+(a) Let $(x,y)\in J^\circ\times(0,\infty)$ and $N=1$. A Taylor expansion shows that the left side minus the right side of \eqref{eq:twopointM} equals $-\langle A_M(x,y)v,v\rangle+o(|v|^2)$ as $v=(a,b)\to0$. Hence (i) is necessary for \eqref{eq:twopointM}. Taking $a=0$ and $b\perp y$ in \eqref{eq:twopointM} with $N\ge2$ gives $M(x,\|y\|)\ge M(x,\sqrt{\|y\|^2+\|b\|^2})$, so (ii) is necessary when $N\ge2$.
+
+(b) For $b=0$ the proof uses only (iii) and the inequality $M_{xx}+M_y/y\le0$ (the upper left entry of (i)); with $N=1$ this is the lemma of Barthe and Maurey~\cite{BM00} in the form of \cite[Lemma~A.4]{INV18}, whose proof we have followed, and the argument goes back to Davis~\cite{Dav76} (see \cite[Section~2]{INV18} for the history). The new ingredients are the correlated term $\beta B_t$ in the second coordinate, which produces the shift by $b$, and the observation that its It\^o correction $\beta^2(s_0+t)M_y/(2Y^3)$ in \eqref{eq:drift} is nonpositive by (ii). The shift $s_0>0$ keeps the process away from the line $y=0$, where $M$ need not be differentiable.
+
+(c) Hypothesis (iii) cannot simply be dropped: by the computation sketched in Remark~\ref{rem:pgt2}, for $2<p<9/4$ the function $M_p$ of \cite{IV17}, which satisfies (i) and (ii), violates \eqref{eq:twopointM} already for $N=1$ and $y=b=0$.
+\end{remark}
+
+\section{Hermite functions}\label{sec:hermite}
+
+Throughout, $H_\nu$ is defined on $(0,\infty)$ by \eqref{eq:Hdef}.
+
+\begin{lemma}\label{lem:H}
+Let $\nu\in\R$.
+\begin{enumerate}
+\item[(a)] $H_\nu\in C^\infty(0,\infty)$, and on $(0,\infty)$
+\begin{equation}\label{eq:recur}
+H_\nu'=\nu H_{\nu-1},\qquad H_{\nu+1}(x)=xH_\nu(x)-\nu H_{\nu-1}(x),\qquad H_\nu''-xH_\nu'+\nu H_\nu=0 .
+\end{equation}
+\item[(b)] As $x\to\infty$,
+\begin{equation}\label{eq:asympt}
+H_\nu(x)=x^\nu\Big(1-\frac{\nu(\nu-1)}{2x^2}+\frac{\nu(\nu-1)(\nu-2)(\nu-3)}{8x^4}+O(x^{-6})\Big).
+\end{equation}
+\item[(c)] If $\nu<0$, then $H_\nu(x)=\Gamma(-\nu)^{-1}\int_0^\infty r^{-\nu-1}e^{-rx-r^2/2}\,dr>0$ for $x>0$.
+\item[(d)] If $G$ solves $G''-xG'+\nu G=0$ on $(0,\infty)$ and $G(x)=x^\nu(1+o(1))$ as $x\to\infty$, then $G=H_\nu$. In particular, $H_\nu$ coincides on $(0,\infty)$ with the Hermite function of \cite{IV17}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $x$ in a compact subset of $(0,\infty)$, the $x$-derivatives $\nu(\nu-1)\cdots(\nu-j+1)(x+iY)^{\nu-j}$ of $(x+iY)^\nu$ are bounded by a polynomial in $|Y|$, so we may differentiate under the expectation: $H_\nu\in C^\infty$ and $H_\nu'=\nu H_{\nu-1}$. Gaussian integration by parts, $\E[Yh(Y)]=\E[h'(Y)]$, applied to $h(y)=(x+iy)^\nu$ gives $\E[iY(x+iY)^\nu]=-\nu\E(x+iY)^{\nu-1}$. Taking expectations and real parts in $(x+iY)^{\nu+1}=x(x+iY)^\nu+iY(x+iY)^\nu$ gives the recurrence. Differentiating the recurrence and using $H_\nu'=\nu H_{\nu-1}$ twice gives $(\nu+1)H_\nu=H_\nu+xH_\nu'-H_\nu''$, which is the Hermite equation.
+
+(b) Let $x\ge2$. On the event $|Y|\le x/2$ write $w=Y/x\in[-\frac12,\frac12]$, so that $(x+iY)^\nu=x^\nu(1+iw)^\nu$. Taylor's formula for $\zeta\mapsto(1+\zeta)^\nu$ on $|\zeta|\le\frac12$ gives $(1+\zeta)^\nu=\sum_{j=0}^5\binom\nu j\zeta^j+O(|\zeta|^6)$, hence
+$\re(1+iw)^\nu=1-\binom\nu2w^2+\binom\nu4w^4+O(w^6)$. On the event $|Y|>x/2$ we use $|\re(x+iY)^\nu|\le(1+3|Y|)^{|\nu|}$, and the contribution of this event is $O(e^{-x^2/16})$ by the Cauchy--Schwarz inequality. Replacing the truncated moments of $Y$ by $\E1=1$, $\E Y^2=1$, $\E Y^4=3$ also costs $O(e^{-x^2/16})$. Hence $H_\nu(x)=x^\nu(1-\binom\nu2x^{-2}+3\binom\nu4x^{-4}+O(x^{-6}))$, which is \eqref{eq:asympt}.
+
+(c) For $\nu<0$ and $\re\zeta>0$ we have $\zeta^\nu=\Gamma(-\nu)^{-1}\int_0^\infty r^{-\nu-1}e^{-r\zeta}\,dr$ (both sides are analytic in $\zeta$ and agree for $\zeta>0$). Put $\zeta=x+iY$, take expectations and use Fubini's theorem (the integrand is bounded by $r^{-\nu-1}e^{-rx}$) and $\E e^{-irY}=e^{-r^2/2}$.
+
+(d) By (b), $H_\nu>0$ on some $[X_0,\infty)$. Put $W:=G-H_\nu$; then $W$ solves the Hermite equation and $W(x)=o(x^\nu)$. The Wronskian $\omega:=H_\nu W'-H_\nu'W$ satisfies $\omega'=x\omega$, so $\omega=Ce^{x^2/2}$ and $(W/H_\nu)'=Ce^{x^2/2}/H_\nu^2$ on $[X_0,\infty)$. If $C\ne0$, then $W/H_\nu$ is monotone and, by \eqref{eq:asympt}, $|W/H_\nu(x)-W/H_\nu(X_0)|\ge|C|\int_{x-1}^x e^{s^2/2}H_\nu(s)^{-2}\,ds\to\infty$, contradicting $W/H_\nu\to0$. Hence $C=0$, $W/H_\nu$ is constant on $[X_0,\infty)$, and this constant is $\lim W/H_\nu=0$. Thus $W=0$ on $[X_0,\infty)$, hence on $(0,\infty)$ by uniqueness for linear ODEs. The Hermite function of \cite{IV17} is the solution of the Hermite equation on $\R$ with $H_\nu(x)=x^\nu+o(x^\nu)$ as $x\to+\infty$ \cite[Section~1.2]{IV17}.
+\end{proof}
+
+\begin{lemma}\label{lem:zeros}
+Let $k>1$.
+\begin{enumerate}
+\item[(a)] $H_k$ has a zero in $(0,\infty)$. Its largest zero $R_k$ exists, $H_k>0$ on $(R_k,\infty)$, and $H_k'(R_k)>0$.
+\item[(b)] If $\nu>0$, $c>0$, and $H_\nu>0$ on $(c,\infty)$, then $H_{\nu-1}>0$ on $[c,\infty)$.
+\item[(c)] $H_{k-1}>0$ and $H_{k-2}>0$ on $[R_k,\infty)$; if $k>2$, also $H_{k-3}>0$ on $[R_k,\infty)$. Moreover $H_{k+1}(R_k)=-H_k'(R_k)<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $k>0$ and $k-1>0$, dominated convergence in \eqref{eq:Hdef} shows that $H_k$ and $H_k'=kH_{k-1}$ have finite limits at $0^+$. Let $w(x):=e^{-x^2/2}(xH_k'(x)-H_k(x))$. By the Hermite equation, $w'(x)=-(k-1)xe^{-x^2/2}H_k(x)$, and $w(0^+)=-H_k(0^+)$. Suppose that $H_k>0$ on $(0,\infty)$. Then $w$ is strictly decreasing, so $w(x)\le w(1)<w(0^+)=-H_k(0^+)\le0$ for $x\ge1$; but $w(x)\to0$ as $x\to\infty$ by \eqref{eq:asympt}. This contradiction shows that $H_k$ has a zero in $(0,\infty)$. By \eqref{eq:asympt} the zero set is bounded, and it is closed in $(0,\infty)$; so its supremum $R_k$ is a zero, and $H_k>0$ on $(R_k,\infty)$. Thus $H_k'(R_k)\ge0$, and $H_k'(R_k)\ne0$ because otherwise $H_k\equiv0$ by uniqueness for the Hermite equation.
+
+(b) Let $\phi(x):=e^{-x^2/2}H_\nu'(x)=\nu e^{-x^2/2}H_{\nu-1}(x)$. By the Hermite equation, $\phi'=e^{-x^2/2}(H_\nu''-xH_\nu')=-\nu e^{-x^2/2}H_\nu<0$ on $(c,\infty)$, so $\phi$ is strictly decreasing on $[c,\infty)$; and $\phi(x)\to0$ as $x\to\infty$ by \eqref{eq:asympt}. Hence $\phi>0$ on $[c,\infty)$, and so $H_{\nu-1}>0$ there.
+
+(c) Apply (b) with $(\nu,c)=(k,R_k)$, then with $(k-1,R_k)$, and, if $k>2$, with $(k-2,R_k)$. Finally, $H_{k+1}(R_k)=R_kH_k(R_k)-kH_{k-1}(R_k)=-H_k'(R_k)$ by \eqref{eq:recur}.
+\end{proof}
+
+Part (c) is consistent with the interlacing of zeros described in \cite[Lemma~7]{IV17}, which is based on \cite{EM99}; on the half-line $[R_k,\infty)$ the short argument above suffices.
+
+\begin{lemma}[Turán-type inequality]\label{lem:turan}
+For $\nu\in\R$ let $T_\nu:=H_\nu^2-H_{\nu-1}H_{\nu+1}$ on $(0,\infty)$. Then
+\begin{equation}\label{eq:turanid}
+\big(e^{-x^2/2}T_\nu(x)\big)'=-e^{-x^2/2}H_\nu(x)H_{\nu-1}(x),\qquad (H_\nu')^2-H_\nu H_\nu''=\nu T_\nu .
+\end{equation}
+If $k>1$, then $T_k>0$ and $T_{k-1}>0$ on $[R_k,\infty)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:recur}, $T_\nu'=2\nu H_\nu H_{\nu-1}-(\nu-1)H_{\nu-2}H_{\nu+1}-(\nu+1)H_{\nu-1}H_\nu$, and $(\nu-1)H_{\nu-2}=xH_{\nu-1}-H_\nu$. Hence
+$T_\nu'-xT_\nu=(\nu-1)H_\nu H_{\nu-1}+H_\nu H_{\nu+1}-xH_\nu^2=H_\nu\big((\nu-1)H_{\nu-1}-\nu H_{\nu-1}\big)=-H_\nu H_{\nu-1}$,
+which is the first identity. For the second, $H_\nu''=\nu xH_{\nu-1}-\nu H_\nu$ gives $(H_\nu')^2-H_\nu H_\nu''=\nu\big(\nu H_{\nu-1}^2-xH_\nu H_{\nu-1}+H_\nu^2\big)=\nu\big(H_\nu^2-H_{\nu-1}H_{\nu+1}\big)$. Now let $k>1$. By Lemma~\ref{lem:zeros}, $H_kH_{k-1}>0$ and $H_{k-1}H_{k-2}>0$ on $(R_k,\infty)$, so by \eqref{eq:turanid} the functions $e^{-x^2/2}T_k$ and $e^{-x^2/2}T_{k-1}$ are strictly decreasing on $[R_k,\infty)$; they tend to $0$ at infinity by \eqref{eq:asympt}. Hence they are positive on $[R_k,\infty)$.
+\end{proof}
+
+Lemma~\ref{lem:turan} is contained in \cite[Lemma~8]{IV17} (Lemma~2 of the arXiv version, arXiv:1606.08500), which proves $T_\nu>0$ to the right of the leftmost zero of $H_\nu$ for every real $\nu$, by an argument borrowed from \cite{MRT49} and based on the same identity; the second identity in \eqref{eq:turanid} is \cite[(29)]{IV17}.
+
+\begin{lemma}\label{lem:t}
+Let $k>1$.
+\begin{enumerate}
+\item[(a)] The function $t(z):=H_k'(z)/H_k(z)=kH_{k-1}(z)/H_k(z)$ is $C^\infty$ on $(R_k,\infty)$ with $t'(z)=-kT_k(z)/H_k(z)^2<0$; moreover $t(z)\to+\infty$ as $z\downarrow R_k$ and $t(z)=\frac kz(1+O(z^{-2}))\to0$ as $z\to\infty$. Hence $t$ is a decreasing bijection of $(R_k,\infty)$ onto $(0,\infty)$, with $C^\infty$ inverse $t\mapsto z(t)$.
+\item[(b)] The function $\psi(z):=H_k(z)^{1-1/k}/H_{k-1}(z)$ is strictly increasing on $(R_k,\infty)$, and $\psi(z)\to1$ as $z\to\infty$. In particular $0<\psi<1$ on $(R_k,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $t'=(H_kH_k''-(H_k')^2)/H_k^2=-kT_k/H_k^2<0$ by Lemma~\ref{lem:turan}. As $z\downarrow R_k$, $H_k(z)\downarrow0$ while $H_{k-1}(R_k)>0$; the behaviour at infinity follows from \eqref{eq:asympt}.
+(b) By \eqref{eq:recur}, $(\log\psi)'=(1-\frac1k)\frac{H_k'}{H_k}-\frac{H_{k-1}'}{H_{k-1}}=(k-1)\Big(\frac{H_{k-1}}{H_k}-\frac{H_{k-2}}{H_{k-1}}\Big)=\frac{(k-1)T_{k-1}}{H_kH_{k-1}}>0$ on $(R_k,\infty)$, by Lemmas~\ref{lem:zeros} and~\ref{lem:turan}. By \eqref{eq:asympt}, $\psi(z)=z^{k-1}(1+O(z^{-2}))/(z^{k-1}(1+O(z^{-2})))\to1$.
+\end{proof}
+
+\section{The function \texorpdfstring{$M_p$}{Mp}}\label{sec:Mp}
+
+Fix $p\in(1,2)$, $k=1/(p-1)$, and let $F_k$, $M_p$, $\kappa_p$ be as in \eqref{eq:Fdef}--\eqref{eq:Mdef}. Put
+\[
+C:=\Big(\frac{k}{k+1}\Big)^k,\qquad c:=\frac{C}{k+1}=\frac{k^k}{(k+1)^{k+1}};\qquad\text{then}\quad C^{1/k}=\frac1p,\qquad C-c=ck=C^p .
+\]
+
+\begin{lemma}\label{lem:boundary}
+\begin{enumerate}
+\item[(a)] $F_k\in C^\infty(0,\infty)$ and $F_k'(t)=-p\,H_k(z(t))^{-1/k}<0$ for $t>0$.
+\item[(b)] $F_k(t)\to1$ and $F_k'(t)\to0$ as $t\downarrow0$; $F_k(t)/t^p\to-\kappa_p$ as $t\to\infty$.
+\item[(c)] $M_p$ is continuous on $[0,\infty)^2$, of class $C^\infty$ on $(0,\infty)^2$, $M_p(x,0)=x^p$, and $|M_p(x,y)|\le C_1(x^p+y^p)$ for a constant $C_1=C_1(p)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:recur} and $kp=k+1$, $\frac{d}{dz}\big(H_{k+1}H_k^{-p}\big)=(k+1)H_k^{1-p}-pkH_{k+1}H_{k-1}H_k^{-p-1}=(k+1)H_k^{-p-1}T_k$. Dividing by $t'(z)=-kT_k/H_k^2$ (Lemma~\ref{lem:t}) gives $F_k'(t)=-\frac{k+1}{k}H_k^{1-p}=-pH_k^{-1/k}$ at $z=z(t)$.
+(b) As $t\downarrow0$ we have $z(t)\to\infty$, so $F_k\to1$ by \eqref{eq:asympt} and $F_k'\to0$ by (a). As $t\to\infty$ we have $z=z(t)\downarrow R_k$; then $H_k(z)=H_k'(R_k)(z-R_k)(1+o(1))$ and $t=H_k'(z)/H_k(z)=(1+o(1))/(z-R_k)$, so $H_k(z)=H_k'(R_k)t^{-1}(1+o(1))$ and, by Lemma~\ref{lem:zeros}(c), $F_k(t)=H_{k+1}(R_k)(1+o(1))\,H_k'(R_k)^{-p}t^p(1+o(1))=-\kappa_pt^p(1+o(1))$.
+(c) By (a) and (b), $F_k$ is continuous on $[0,\infty)$ and $|F_k(t)|\le C_1(1+t^p)$, which gives the bound and the continuity of $M_p$ on $(0,\infty)\times[0,\infty)$, and smoothness on $(0,\infty)^2$. If $(x,y)\to(0,y_0)$ with $x>0$ and $y_0>0$, then $M_p(x,y)=y^p\,F_k(y/x)(y/x)^{-p}\to-\kappa_py_0^p$ by (b); if $y_0=0$, then $M_p(x,y)\to0$ by the bound. Hence $M_p$ is continuous on $[0,\infty)^2$.
+\end{proof}
+
+Let $\Omega:=\{(P,s)\in\R\times(0,\infty):P>R_ks\}$ and define the \emph{dual function}
+\begin{equation}\label{eq:Udef}
+U_k(P,s):=-c\,s^{k+1}H_{k+1}(P/s),\qquad (P,s)\in\Omega .
+\end{equation}
+For $p=3/2$, $U_2(P,s)=-\frac4{27}(P^3-3Ps^2)$ is the cubic used in \cite[Section~3]{INV17}.
+
+\begin{proposition}\label{prop:dual}
+Write $U=U_k$ and $z=P/s$.
+\begin{enumerate}
+\item[(a)] $U\in C^\infty(\Omega)$, and
+\begin{gather*}
+U_P=-Cs^kH_k(z),\qquad U_s=Cks^kH_{k-1}(z),\qquad U_{PP}=-Cks^{k-1}H_{k-1}(z)<0,\\
+U_{Ps}=Ck(k-1)s^{k-1}H_{k-2}(z),\qquad U_{ss}=Cks^{k-1}\big(kH_{k-1}(z)-(k-1)zH_{k-2}(z)\big),
+\end{gather*}
+in particular $U_{PP}+U_s/s=0$ on $\Omega$.
+\item[(b)] The map $\Psi:=(-U_P,U_s)\colon\Omega\to(0,\infty)^2$ is a $C^\infty$ diffeomorphism, and
+\[
+\det D\Psi=U_{Ps}^2-U_{PP}U_{ss}=C^2k^2s^{2k-2}\big(H_{k-1}(z)^2+(k-1)T_{k-1}(z)\big)>0 .
+\]
+\item[(c)] For $(P,s)\in\Omega$ and $(x,y)=\Psi(P,s)$,
+\[
+M_p(x,y)=Px-sy+U(P,s),\qquad \partial_xM_p(x,y)=P,\qquad\partial_yM_p(x,y)=-s .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) This is a direct computation with \eqref{eq:recur}; for instance $U_s=-c(k+1)s^k\big(H_{k+1}(z)-zH_k(z)\big)=Cks^kH_{k-1}(z)$. The sign of $U_{PP}$ comes from Lemma~\ref{lem:zeros}(c).
+
+(b) By Lemma~\ref{lem:zeros}, both components $Cs^kH_k(z)$ and $Cks^kH_{k-1}(z)$ of $\Psi$ are positive. Given $(x,y)\in(0,\infty)^2$, the equation $\Psi(P,s)=(x,y)$ means $t(z)=y/x$ and $Cs^kH_k(z)=x$; by Lemma~\ref{lem:t}(a) it has the unique solution $z=z(y/x)$, $s=(x/(CH_k(z)))^{1/k}$, $P=zs$. Thus $\Psi$ is a smooth bijection. Using (a) and $zH_{k-1}-(k-1)H_{k-2}=H_k$,
+\[
+U_{Ps}^2-U_{PP}U_{ss}=C^2k^2s^{2k-2}\big(kH_{k-1}^2-(k-1)H_{k-2}H_k\big)=C^2k^2s^{2k-2}\big(H_{k-1}^2+(k-1)T_{k-1}\big),
+\]
+which is positive by Lemma~\ref{lem:turan}. By the inverse function theorem, $\Psi$ is a diffeomorphism.
+
+(c) Since $y/x=t(z)$, we have $z(y/x)=z$ and $F_k(y/x)=H_{k+1}(z)H_k(z)^{-p}$; with $x^p=C^ps^{k+1}H_k(z)^p$ this gives $M_p(x,y)=C^ps^{k+1}H_{k+1}(z)$. On the other hand, by \eqref{eq:recur},
+$Px-sy+U=s^{k+1}\big(CzH_k(z)-CkH_{k-1}(z)-cH_{k+1}(z)\big)=(C-c)s^{k+1}H_{k+1}(z)$, and $C-c=C^p$. Next, by Lemma~\ref{lem:boundary}(a), $\partial_yM_p(x,y)=x^{p-1}F_k'(y/x)=-px^{1/k}H_k(z)^{-1/k}=-s$, because $s=C^{-1/k}x^{1/k}H_k(z)^{-1/k}$ and $C^{-1/k}=p$. Finally, $M_p$ is homogeneous of degree $p$ and $U$ is homogeneous of degree $k+1$, so $xM_x+yM_y=pM_p$ and $PU_P+sU_s=(k+1)U$, that is, $(k+1)U=sy-Px$. Hence $pM_p=p(Px-sy)\big(1-\frac1{k+1}\big)=Px-sy$, and $xM_x=pM_p-yM_y=Px$.
+\end{proof}
+
+\begin{proposition}\label{prop:conditions}
+$M_p$ satisfies the hypotheses (i)--(iii) of Theorem~\ref{thm:criterion} with $J=[0,\infty)$. More precisely, for $(x,y)\in(0,\infty)^2$ and $(P,s)=\Psi^{-1}(x,y)$,
+\begin{equation}\label{eq:Aexplicit}
+A_{M_p}(x,y)=\frac{1}{U_{PP}\,\det D\Psi}\,vv^{\mathsf T},\qquad v:=(U_{Ps},U_{PP}),
+\end{equation}
+so that $A_{M_p}\preceq0$ and $\det A_{M_p}=0$; $\partial_yM_p=-s<0$; and $\tau\mapsto M_p(x,\sqrt\tau)$ is convex on $[0,\infty)$ for every $x\ge0$.
+\end{proposition}
+
+\begin{proof}
+(i) By Proposition~\ref{prop:dual}(c), $\nabla M_p=(P,-s)\circ\Psi^{-1}$, so the Hessian of $M_p$ at $(x,y)$ is $\mathrm{diag}(1,-1)\,(D\Psi)^{-1}$, where $D\Psi=\begin{pmatrix}-U_{PP}&-U_{Ps}\\U_{Ps}&U_{ss}\end{pmatrix}$. Hence
+\[
+\nabla^2M_p=\frac{1}{\det D\Psi}\begin{pmatrix}U_{ss}&U_{Ps}\\U_{Ps}&U_{PP}\end{pmatrix}.
+\]
+Moreover $M_y/y=-s/U_s=1/U_{PP}$ by the heat equation $U_s=-sU_{PP}$. Therefore the upper left entry of $A_{M_p}$ is $\frac{U_{ss}}{\det D\Psi}+\frac1{U_{PP}}=\frac{U_{PP}U_{ss}+\det D\Psi}{U_{PP}\det D\Psi}=\frac{U_{Ps}^2}{U_{PP}\det D\Psi}$, and \eqref{eq:Aexplicit} follows. Since $U_{PP}<0<\det D\Psi$, $A_{M_p}\preceq0$.
+
+(ii) $\partial_yM_p=-s<0$ by Proposition~\ref{prop:dual}(c).
+
+(iii) For $x=0$, $\tau\mapsto M_p(0,\sqrt\tau)=-\kappa_p\tau^{p/2}$ is convex because $0<p/2<1$. Let $x>0$ and $G(\tau):=M_p(x,\sqrt\tau)$. Then $G$ is continuous on $[0,\infty)$, and for $\tau=y^2>0$, $G'(\tau)=\partial_yM_p(x,y)/(2y)=-s/(2y)$. From $x=Cs^kH_k(z)$ and $y=Cks^kH_{k-1}(z)$,
+\[
+\frac sy=\frac{s^{1-k}}{CkH_{k-1}(z)}=\frac{1}{Ck}\Big(\frac xC\Big)^{\frac{1-k}{k}}\psi(z),\qquad z=z(y/x),
+\]
+with $\psi$ as in Lemma~\ref{lem:t}(b). For fixed $x$, $y\mapsto z(y/x)$ is decreasing and $\psi$ is increasing, so $s/y$ is nonincreasing in $y$; hence $G'$ is nondecreasing on $(0,\infty)$, $G$ is convex on $(0,\infty)$, and by continuity on $[0,\infty)$.
+\end{proof}
+
+\begin{remark}\label{rem:32}
+(a) Inequality (i) for $M_p$ is proved in \cite[Section~2.2]{IV17} (see \cite[(17)]{IV17}), where it yields \eqref{eq:IVgauss}; the computation above gives (i) together with (ii) and (iii). The relation $\det A_{M_p}=0$ reflects the optimality of $M_p$ in Gauss space discussed in \cite{IV17}.
+
+(b) For $p=3/2$ we have $H_2(z)=z^2-1$, $H_3(z)=z^3-3z$ and $t(z)=2z/(z^2-1)$; then $\sqrt{1+t^2}=(z^2+1)/(z^2-1)$ and
+\[
+F_2(t)=\frac{z^3-3z}{(z^2-1)^{3/2}}=\frac{1}{\sqrt2}\big(2-\sqrt{1+t^2}\big)\sqrt{1+\sqrt{1+t^2}}=\re(1+it)^{3/2},
+\]
+so $M_{3/2}(x,y)=\re(x+iy)^{3/2}$; also $R_2=1$ and $\kappa_{3/2}=H_2'(1)^{-1/2}=2^{-1/2}$.
+\end{remark}
+
+\section{Proofs of Theorem~\ref{thm:main} and Corollaries~\ref{cor:beckner} and~\ref{cor:32}}\label{sec:proofs}
+
+We recall the tensorization theorem of \cite{INV17} with its short proof.
+
+\begin{lemma}[{\cite[Theorem~1.4]{INV17}}]\label{lem:tensor}
+Let $J\subseteq\R$ be an interval and let $M\colon J\times[0,\infty)\to\R$ satisfy \eqref{eq:twopointM} for all $N\ge1$, all $x,a$ with $x\pm a\in J$, and all $y,b\in\R^N$. Then $\E M(f,|\nabla f|)\le M(\E f,0)$ for every $n\ge1$ and every $f\colon\{-1,1\}^n\to J$.
+\end{lemma}
+
+\begin{proof}
+For $n=1$ write $f(\pm1)=x\pm a$; then $|\nabla f|\equiv|a|$, and the claim is \eqref{eq:twopointM} with $N=1$ and $y=b=0$. Let $n\ge2$ and write the points of $\{-1,1\}^n$ as $(x',\eps)$ with $x'\in\{-1,1\}^{n-1}$ and $\eps\in\{-1,1\}$. Put $g(x'):=\frac12(f(x',1)+f(x',-1))$ and $h(x'):=\frac12(f(x',1)-f(x',-1))$, so that $f(x',\eps)=g(x')+\eps h(x')$ and $g$ takes values in $J$. Then $\partial_jf(x',\eps)=\partial_jg(x')+\eps\,\partial_jh(x')$ for $j<n$ and $\partial_nf(x',\eps)=\eps h(x')$, so
+\[
+|\nabla f(x',\eps)|^2=h(x')^2+\|\nabla g(x')+\eps\nabla h(x')\|^2,
+\]
+where $\nabla g,\nabla h\in\R^{n-1}$ are the vectors of partial derivatives. By \eqref{eq:twopointM} with $N=n-1$, $x=g(x')$, $a=h(x')$, $y=\nabla g(x')$ and $b=\nabla h(x')$,
+\[
+\tfrac12\big(M(f(x',1),|\nabla f(x',1)|)+M(f(x',-1),|\nabla f(x',-1)|)\big)\le M(g(x'),|\nabla g(x')|).
+\]
+Averaging over $x'$ and using the induction hypothesis for $g$, we obtain $\E M(f,|\nabla f|)\le\E M(g,|\nabla g|)\le M(\E g,0)=M(\E f,0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(a) We apply Theorem~\ref{thm:criterion} with $J=[0,\infty)$ and $M=M_p$. By Lemma~\ref{lem:boundary}(c), $M_p$ is continuous on $[0,\infty)^2$, smooth on $(0,\infty)^2$, and $|M_p(x,y)|\le C_1(x^p+y^p)\le C_1(2+x^2+y^2)$. Hypotheses (i)--(iii) hold by Proposition~\ref{prop:conditions}.
+(b) By (a) and Lemma~\ref{lem:tensor} with $J=[0,\infty)$, $\E M_p(f,|\nabla f|)\le M_p(\E f,0)=(\E f)^p$.
+\end{proof}
+
+\begin{lemma}\label{lem:pointwise}
+Let $1<p<2$ and $k=1/(p-1)$. For $t\ge0$,
+\begin{enumerate}
+\item[(a)] $F_k(t)\ge1-\frac{p(p-1)}2t^2$ \cite[Proposition~2]{IV17}, with strict inequality for $t>0$;
+\item[(b)] $F_k(t)\ge1-\kappa_pt^p$; equivalently, $M_p(x,y)\ge x^p-\kappa_py^p$ for all $x,y\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both functions $\phi_a(t):=F_k(t)-1+\frac{p(p-1)}2t^2$ and $\phi_b(t):=F_k(t)-1+\kappa_pt^p$ vanish at $t=0$ and are continuous on $[0,\infty)$, so it suffices to show that their derivatives are positive on $(0,\infty)$. Let $t>0$ and $z=z(t)$, so $t=kH_{k-1}(z)/H_k(z)$, and recall $F_k'(t)=-pH_k(z)^{-1/k}$.
+(a) Since $(p-1)k=1$, $p(p-1)t=pH_{k-1}/H_k$, so $\phi_a'(t)=pH_k^{-1/k}\big(H_{k-1}H_k^{-(1-1/k)}-1\big)=pH_k^{-1/k}\big(\psi(z)^{-1}-1\big)>0$ by Lemma~\ref{lem:t}(b).
+(b) Since $t^{p-1}=t^{1/k}=(H_k'(z)/H_k(z))^{1/k}$ and $\kappa_p=H_k'(R_k)^{-1/k}$, we get $\phi_b'(t)=pH_k(z)^{-1/k}\big((H_k'(z)/H_k'(R_k))^{1/k}-1\big)$. Now $(H_k')'=k(k-1)H_{k-2}>0$ on $[R_k,\infty)$ by Lemma~\ref{lem:zeros}(c), so $H_k'(z)>H_k'(R_k)>0$ for $z>R_k$, and $\phi_b'(t)>0$. The equivalent form follows from \eqref{eq:Mdef}, with equality for $x=0$.
+\end{proof}
+
+Part (b) also follows from the monotonicity of $x\mapsto x^p-M_p(x,y)$ established in \cite{IV17} for the proof of \cite[Corollary~3]{IV17}; the argument above is a direct one.
+
+\begin{proof}[Proof of Corollary~\ref{cor:beckner}]
+(a) For $f>0$, Theorem~\ref{thm:main}(b) gives $\E f^pF_k(|\nabla f|/f)\le(\E f)^p$, which is the first inequality in \eqref{eq:cubebeckner}; the second follows pointwise from Lemma~\ref{lem:pointwise}(a).
+(b) By Lemma~\ref{lem:pointwise}(b) and Theorem~\ref{thm:main}(b), $\E f^p-\kappa_p\E|\nabla f|^p\le\E M_p(f,|\nabla f|)\le(\E f)^p$; multiply by $\kappa_p^{-1}=H_k'(R_k)^{p-1}$.
+\end{proof}
+
+\begin{remark}\label{rem:isoperimetry}
+For $A\subseteq\{-1,1\}^n$ with $|A|=\mu2^n$ let $w_A(x)$ be the number of neighbours $x'$ of $x$ with $\mathbf 1_A(x')\ne\mathbf 1_A(x)$, so that $|\nabla\mathbf 1_A|^2=w_A/4$. Taking $f=\mathbf 1_A$ in \eqref{eq:cubepoincare} gives, for $1<p<2$,
+\[
+\sum_{x\in\{-1,1\}^n}w_A(x)^{p/2}\ge2^p\,H_k'(R_k)^{p-1}\,(\mu-\mu^p)\,2^n .
+\]
+For $p=3/2$ and $\mu=\frac12$ this is the edge-isoperimetric inequality $\sum_xw_A(x)^{3/4}\ge(2-\sqrt2)2^n$ noted in \cite[Section~1.2]{IV17}.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:32}]
+Let $M(x,y):=\re(x+iy)^{3/2}$ for $x\in\R$, $y\ge0$ (principal branch). Then $M$ is continuous on $\R\times[0,\infty)$, real-analytic and harmonic on $\R\times(0,\infty)$, and $|M(x,y)|\le(x^2+y^2)^{3/4}\le1+x^2+y^2$. For $y>0$ write $w=x+iy$, $r=|w|$ and $w^{1/2}=u+iv$ with $u=\sqrt{(r+x)/2}>0$ and $v=\sqrt{(r-x)/2}>0$, so that $y=2uv$ and $r=u^2+v^2$. Then $M_x=\frac32u$, $M_y=-\frac32v$, and, since $w^{-1/2}=(u-iv)/r$,
+\[
+M_{xx}=-M_{yy}=\frac{3u}{4r},\qquad M_{xy}=\frac{3v}{4r},\qquad \frac{M_y}{y}=-\frac{3}{4u}.
+\]
+Hence $M_{xx}+M_y/y=\frac{3(u^2-r)}{4ur}=-\frac{3v^2}{4ur}$ and
+\[
+A_M(x,y)=-\frac{3}{4ur}\begin{pmatrix}v^2&-uv\\-uv&u^2\end{pmatrix}\preceq0,
+\]
+which is (i) with $J=\R$; (ii) holds since $M_y=-\frac32v<0$. For (iii), fix $x\in\R$; for $\tau>0$, $\frac{d}{d\tau}M(x,\sqrt\tau)=\frac{M_y}{2y}=-\frac{3}{8u}=-\frac{3}{8}\Big(\frac{2}{\sqrt{x^2+\tau}+x}\Big)^{1/2}$, which is increasing in $\tau$; so $\tau\mapsto M(x,\sqrt\tau)$ is convex on $(0,\infty)$, hence on $[0,\infty)$ by continuity. Theorem~\ref{thm:criterion} with $J=\R$ shows that $M$ satisfies \eqref{eq:twopointM} for all $x,a\in\R$, and Lemma~\ref{lem:tensor} with $J=\R$ gives $\E M(f,|\nabla f|)\le M(\E f,0)=\re(\E f)^{3/2}$.
+\end{proof}
+
+\section{Remarks on the duality method and on exponents \texorpdfstring{$p>2$}{p>2}}\label{sec:duality}
+
+In \cite{INV17,INV18} functions satisfying \eqref{eq:twopointM} are produced as $M(x,y)=\min_{q\le0}\sup_P\big(Px+qy+U(P,|q|)\big)$ from functions $U$ satisfying the \emph{main inequality}
+\begin{equation}\label{eq:maininequality}
+2U(P,s)\ge U\big(P+a,\sqrt{s^2+a^2}\big)+U\big(P-a,\sqrt{s^2+a^2}\big),
+\end{equation}
+together with concavity, convexity and coercivity assumptions \cite[(11) and Theorem~2.3]{INV17}. For $p=3/2$ the function $M_{3/2}=\re(x+iy)^{3/2}$ arises in this way from the cubic $U_2$, which satisfies \eqref{eq:maininequality} with equality; this is formula (16) of \cite{INV17} mentioned in the quotation above. By Proposition~\ref{prop:dual}(c), for every $p\in(1,2)$ the function $M_p$ is obtained from $U_k$ by the same Legendre-type transformation, in the parametric form of \cite[(34)--(35)]{INV18} (with $q=-s$): $M_p(x,y)=Px-sy+U_k(P,s)$, $(x,y)=(-\partial_PU_k,\partial_sU_k)$. The next proposition shows that for $p<3/2$ the exact dual $U_k$ cannot be used in \cite[Theorem~2.3]{INV17}.
+
+\begin{lemma}\label{lem:fourth}
+Let $V$ be of class $C^6$ in a neighbourhood of $(P,s)$, $s>0$, and assume $V_{PP}+V_s/s=0$ there. Then, as $a\to0$,
+\[
+2V(P,s)-V\big(P+a,\sqrt{s^2+a^2}\big)-V\big(P-a,\sqrt{s^2+a^2}\big)=\frac{a^4}{6}\,\partial_P^4V(P,s)+O(a^6).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\delta:=\sqrt{s^2+a^2}-s=\frac{a^2}{2s}-\frac{a^4}{8s^3}+O(a^6)$. Expand $V(P\pm a,s+\delta)$ by Taylor's formula of order $5$ at $(P,s)$; since $\delta=O(a^2)$, the remainder is $O(a^6)$. In the sum over $\pm$ the terms odd in $a$ cancel, and writing $V_{ij}:=\partial_P^i\partial_s^jV(P,s)$ we get
+\[
+\tfrac12\textstyle\sum_\pm V(P\pm a,s+\delta)-V=a^2\Big(\frac{V_{01}}{2s}+\frac{V_{20}}2\Big)+a^4\Big(-\frac{V_{01}}{8s^3}+\frac{V_{02}}{8s^2}+\frac{V_{21}}{4s}+\frac{V_{40}}{24}\Big)+O(a^6).
+\]
+Differentiating $V_s=-sV_{PP}$ gives $V_{21}=-sV_{40}$ and $V_{02}=-V_{20}-sV_{21}=-V_{20}+s^2V_{40}$. Substituting, the coefficient of $a^2$ vanishes and the coefficient of $a^4$ equals $\big(\frac18-\frac14+\frac1{24}\big)V_{40}=-\frac1{12}V_{40}$.
+\end{proof}
+
+\begin{proposition}\label{prop:dualfails}
+Let $1<p<3/2$, so $k>2$. For every $(P,s)\in\Omega$ there is $a_0>0$ such that
+\[
+2U_k(P,s)<U_k\big(P+a,\sqrt{s^2+a^2}\big)+U_k\big(P-a,\sqrt{s^2+a^2}\big)\qquad\text{for }0<|a|<a_0 .
+\]
+Consequently, no function that coincides with $U_k$ on a nonempty open subset of $\Omega$ satisfies \eqref{eq:maininequality}.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:dual}(a), $U_k$ is smooth on $\Omega$ and satisfies $\partial_P^2U_k+\partial_sU_k/s=0$, and differentiating $U_{PP}$ twice with \eqref{eq:recur} gives
+\[
+\partial_P^4U_k(P,s)=-Ck(k-1)(k-2)\,s^{k-3}H_{k-3}(P/s),
+\]
+which is negative on $\Omega$ when $k>2$, by Lemma~\ref{lem:zeros}(c). The first claim follows from Lemma~\ref{lem:fourth}. If $U=U_k$ on an open set $O\subseteq\Omega$ and $(P,s)\in O$, then $(P\pm a,\sqrt{s^2+a^2})\in O$ for small $a$, so \eqref{eq:maininequality} fails for $U$.
+\end{proof}
+
+\begin{remark}\label{rem:dualgood}
+For $3/2<p<2$ we have $1<k<2$, so $-(k-2)>0$ and $H_{k-3}>0$ on $(0,\infty)$ by Lemma~\ref{lem:H}(c); hence $\partial_P^4U_k>0$ on $\Omega$ and the local obstruction of Proposition~\ref{prop:dualfails} disappears. For $p=3/2$ the left side minus the right side of \eqref{eq:maininequality} vanishes identically for the cubic $U_2$. One may ask whether \cite[Theorem~2.3]{INV17}, applied to a suitable extension of $U_k$, gives a second proof of Theorem~\ref{thm:main}(a) for $3/2<p<2$. We have not verified the hypotheses of that theorem in this case and make no claim.
+\end{remark}
+
+\begin{remark}[$p>2$; sketch]\label{rem:pgt2}
+For $p>2$ put $k=1/(p-1)\in(0,1)$. Theorem~1 of \cite{IV17} covers these exponents as well, with $M_p(x,y)=x^pF_k(y/x)$ and $F_k$ defined by \eqref{eq:Fdef}, where now $R_k<0$ is the rightmost real zero of the Hermite function $H_k$ on $\R$ (see \cite[Section~1.2, Lemma~7, Corollary~10]{IV17}). We sketch why the cube analogue fails for $2<p<9/4$ already for $n=1$; we only outline the computation. Let $f(\pm1)=1\pm a$ with $a>0$ small, so that $\E f=1$ and $|\nabla f|\equiv a$. Only small values of $t$ enter, and as $t\to0$ we have $z(t)\to+\infty$. Inserting \eqref{eq:asympt} for $\nu=k-1,k,k+1$ into $t=kH_{k-1}(z)/H_k(z)$ and into \eqref{eq:Fdef} gives, as $z\to\infty$,
+\[
+t=\frac kz\Big(1+\frac{k-1}{z^2}+O(z^{-4})\Big),\qquad F_k=1-\frac{k+1}{2z^2}-\frac{7(k^2-1)}{8z^4}+O(z^{-6}),
+\]
+and eliminating $z$ (with $p=1+1/k$) yields
+\[
+F_k(t)=1-\frac{p(p-1)}{2}t^2+\frac{p(p-1)^2(2-p)}{8}t^4+O(t^6)\qquad(t\to0),
+\]
+and then, from $M_p(1\pm a,a)=(1\pm a)^pF_k(a/(1\pm a))$,
+\[
+\E M_p(f,|\nabla f|)-(\E f)^p=\frac{M_p(1+a,a)+M_p(1-a,a)}{2}-1=\frac{p(p-1)(p-2)(9-4p)}{12}\,a^4+O(a^6).
+\]
+Both expansions are valid for every $p>1$, and we checked them with a computer algebra system and numerically (Section~\ref{sec:numerics}). The coefficient of $a^4$ is negative for $1<p<2$, in accordance with Theorem~\ref{thm:main}, but positive for $2<p<9/4$; for these $p$ the inequality $\E M_p(f,|\nabla f|)\le(\E f)^p$ fails on $\{-1,1\}$. On the other hand, for $p>2$ the function $M_p$ satisfies (i) by \cite[(17)]{IV17} and (ii) because $F_k$ is decreasing \cite[Section~1.2]{IV17}; correspondingly, (iii) fails: for $0<k<1$ the computation in the proof of Proposition~\ref{prop:conditions}(iii) shows that $\tau\mapsto M_p(x,\sqrt\tau)$ is concave, since then $(\log\psi)'=(k-1)T_{k-1}/(H_kH_{k-1})<0$.
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+The results of this section are numerical evidence, not proofs; nothing in Sections~\ref{sec:criterion}--\ref{sec:duality} depends on them. The scripts are in the directory \texttt{code/} accompanying this paper; each script \texttt{name.py} is run as \texttt{python3 -B name.py > name.txt}, and the outputs \texttt{name.txt} are included. All computations use Python~3 with the multiple-precision library mpmath (30--50 significant digits) and, for the symbolic checks, SymPy. The Hermite functions are evaluated by Kummer's formula
+\[
+H_\nu(x)=2^{\nu/2}\sqrt\pi\Big(\frac{{}_1F_1(-\frac\nu2;\frac12;\frac{x^2}2)}{\Gamma(\frac{1-\nu}2)}-\frac{\sqrt2\,x\;{}_1F_1(\frac{1-\nu}2;\frac32;\frac{x^2}2)}{\Gamma(-\frac\nu2)}\Big)
+\]
+with extra working precision for $|x|\le6$, and as $e^{x^2/4}D_\nu(x)$ (parabolic cylinder function) for $|x|>6$; $F_k$ is evaluated by inverting $t(z)$ with a safeguarded Newton method (\texttt{bc\_lib.py}).
+
+\begin{enumerate}
+\item \texttt{check\_hermite}: the evaluation above agrees with the defining integral \eqref{eq:Hdef} (by quadrature) and with two other formulas to about $10^{-40}$; the identities \eqref{eq:recur} and the expansion \eqref{eq:asympt} are confirmed; the sign statements of Lemmas~\ref{lem:zeros}--\ref{lem:t} hold on fine grids for nine values of $p$; $F_2(t)=\re(1+it)^{3/2}$ to $10^{-34}$.
+\item \texttt{check\_conditions}: for eleven values of $p$ in $[1.02,1.98]$, the gradient and Hessian of $M_p$ computed by finite differences from \eqref{eq:Mdef} agree with Proposition~\ref{prop:dual}(c) and with \eqref{eq:Aexplicit}; one eigenvalue of $A_{M_p}$ is negative and the other vanishes to within $10^{-17}$ relative accuracy; $\partial_yM_p<0$; and the second differences of $\tau\mapsto M_p(1,\sqrt\tau)$ are positive on $[10^{-6},10^4]$.
+\item \texttt{check\_two\_point}: $11\,275$ evaluations of \eqref{eq:twopoint} for the same eleven values of $p$ and $N=1,2,3$, with random data and with the special configurations $x=a$, $y=0$, $b=0$, $a=0$, $b\parallel y$ and $b\perp y$: no violation. Along the null direction $v$ of $A_{M_p}$, the deficit $D(\eps v)$ of \eqref{eq:twopoint} is of order $\eps^4$ and $D(\eps v)/\eps^4$ is positive and stable as $\eps\to0$.
+\item \texttt{check\_cube}: $2\,200$ random nonconstant $f\ge0$ on $\{-1,1\}^n$, $n\le5$ (including functions with zeros and Boolean functions): the largest value of $(\E M_p(f,|\nabla f|)-(\E f)^p)/(\E f)^p$ is $-2.3\cdot10^{-20}$; the ratios of the left to the right sides in \eqref{eq:cubebeckner} and \eqref{eq:cubepoincare} are below $1$.
+\item \texttt{check\_three\_halves}: for $\re(x+iy)^{3/2}$ on $\R\times[0,\infty)$, hypotheses (i)--(iii) on a grid with $x\in[-3,3]$, $6\,000$ two-point tests with $x,a\in\R$, and $1\,500$ real-valued functions on cubes of dimension at most $5$: no violation.
+\item \texttt{check\_duality}: the deficit in \eqref{eq:maininequality} for $U_k$ divided by $a^4$ agrees with $\frac16\partial_P^4U_k$ to seven digits; it is negative for $p<3/2$, positive for $p>3/2$, and zero (to $10^{-36}$) for $p=3/2$.
+\item \texttt{check\_p\_gt\_2}: a symbolic computation confirms all expansions in Remark~\ref{rem:pgt2}; numerically, $(\E M_p(f,|\nabla f|)-1)/a^4$ for $f=(1+a,1-a)$ approaches $p(p-1)(p-2)(9-4p)/12$, for instance $0.01155$ at $p=2.1$; and $\tau\mapsto M_p(1,\sqrt\tau)$ is concave for $p\in\{2.05,2.1,2.2,2.24\}$.
+\item \texttt{ito\_drift}: a symbolic verification of the identity \eqref{eq:drift}.
+\item \texttt{compare\_constants}: Table~\ref{tab:constants}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$p$ & $k$ & $R_k$ & $\kappa_p$ & $H_k'(R_k)^{p-1}$ & $s_{p'}^{\,p}$ \\
+\midrule
+$1.05$ & $20$ & $7.619048542$ & $0.1651342583$ & $6.055678636$ & $0.3209485758$\\
+$1.1$ & $10$ & $4.859462828$ & $0.2533605538$ & $3.946944324$ & $0.4290360403$\\
+$1.2$ & $5$ & $2.856970014$ & $0.3955721692$ & $2.527983710$ & $0.5598791663$\\
+$1.25$ & $4$ & $2.334414218$ & $0.4572688484$ & $2.186897278$ & $0.6069446903$\\
+$4/3$ & $3$ & $1.732050808$ & $0.5503212081$ & $1.817120593$ & $0.6717024672$\\
+$1.4$ & $2.5$ & $1.387272960$ & $0.6173358345$ & $1.619863847$ & $0.7155960556$\\
+$1.5$ & $2$ & $1$ & $0.7071067812$ & $1.414213562$ & $0.7731990662$\\
+$1.6$ & $5/3$ & $0.7092374168$ & $0.7852687929$ & $1.273449307$ & $0.8243912599$\\
+$1.75$ & $4/3$ & $0.3816040085$ & $0.8829608742$ & $1.132553015$ & $0.8939585032$\\
+$1.9$ & $10/9$ & $0.1347856799$ & $0.9595424139$ & $1.042163416$ & $0.9585186178$\\
+\bottomrule
+\end{tabular}
+\caption{The largest zero $R_k$ of $H_k$, the constant $\kappa_p=H_k'(R_k)^{1-p}$ in \eqref{eq:Mdef}, the constant of \eqref{eq:cubepoincare}, and the constant $s_{p'}^{\,p}$ of the Poincaré inequality \cite[Theorem~1.1]{INV17} ($s_q$ is the smallest positive zero of ${}_1F_1(-\frac q2;\frac12;\frac{x^2}2)$, $p'=p/(p-1)$). For $k=2,3,4,5$ one has $R_k=1,\sqrt3,\sqrt{3+\sqrt6},\sqrt{5+\sqrt{10}}$, and $\kappa_{3/2}=2^{-1/2}$, $\kappa_{4/3}=6^{-1/3}$; these closed forms are matched to $10^{-38}$. The ratio $H_k'(R_k)^{p-1}/s_{p'}^{\,p}$ decreases from about $18.9$ at $p=1.05$ to $1.024$ at $p=1.97$.}
+\label{tab:constants}
+\end{table}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{INV18}
+
+\bibitem[BM00]{BM00}
+F.~Barthe and B.~Maurey, \emph{Some remarks on isoperimetry of Gaussian type}, Ann. Inst. H. Poincaré Probab. Statist. \textbf{36} (2000), no.~4, 419--434.
+
+\bibitem[Bec89]{Bec89}
+W.~Beckner, \emph{A generalized Poincaré inequality for Gaussian measures}, Proc. Amer. Math. Soc. \textbf{105} (1989), no.~2, 397--400.
+
+\bibitem[Dav76]{Dav76}
+B.~Davis, \emph{On the $L^p$ norms of stochastic integrals and other martingales}, Duke Math. J. \textbf{43} (1976), no.~4, 697--704.
+
+\bibitem[EM99]{EM99}
+Á.~Elbert and M.~E.~Muldoon, \emph{Inequalities and monotonicity properties for zeros of Hermite functions}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{129} (1999), no.~1, 57--75.
+
+\bibitem[Har26]{Har26}
+Y.~Hariya, \emph{Stochastic analysis of Beckner's and related functional inequalities}, preprint, 2026, arXiv:2604.12462.
+
+\bibitem[INV17]{INV17}
+P.~Ivanisvili, F.~Nazarov, and A.~Volberg, \emph{Hamming cube and martingales}, C. R. Math. Acad. Sci. Paris \textbf{355} (2017), no.~10, 1072--1076, doi:10.1016/j.crma.2017.09.013.
+
+\bibitem[INV18]{INV18}
+P.~Ivanisvili, F.~Nazarov, and A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Anal. \textbf{2018}, Paper No.~1, 18~pp., doi:10.19086/da.3113.
+
+\bibitem[IV17]{IV17}
+P.~Ivanisvili and A.~Volberg, \emph{Improving Beckner's bound via Hermite functions}, Anal. PDE \textbf{10} (2017), no.~4, 929--942, doi:10.2140/apde.2017.10.929; arXiv:1606.08500.
+
+\bibitem[IV20]{IV20}
+P.~Ivanisvili and A.~Volberg, \emph{Poincaré inequality $3/2$ on the Hamming cube}, Rev. Mat. Iberoam. \textbf{36} (2020), no.~1, 79--97, doi:10.4171/rmi/1122; arXiv:1608.04021.
+
+\bibitem[MRT49]{MRT49}
+B.~S.~Madhava Rao and V.~R.~Thiruvenkatachar, \emph{On an inequality concerning orthogonal polynomials}, Proc. Indian Acad. Sci. Sect. A \textbf{29} (1949), 391--393.
+
+\end{thebibliography}
+
+\end{document}

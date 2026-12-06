@@ -1,0 +1,8 @@
+s=5 n=10 bary c3_1 tl=None: UNSATISFIABLE
+s=5 n=15 bary c3_0 tl=None: SATISFIABLE
+s=5 n=5 bary m_1 tl=None: UNSATISFIABLE
+s=7 n=7 bary c3_1 tl=None: UNSATISFIABLE
+s=7 n=7 bary m_1 tl=None: UNSATISFIABLE
+s=14 n=7 unit c3_1 tl=1200.0: UNSATISFIABLE
+s=14 n=7 unit m_1 tl=1200.0: UNSATISFIABLE
+s=14 n=7 bary c3_1 tl=5400.0: UNSATISFIABLE

@@ -35,9 +35,9 @@
 Geom.\ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654; DOI 10.1007/s00039-007-0613-z~\cite{NSV07},
 Section~12.2 ``Length of the gradient curve and the travel time'', Question~12.2 (p.~51 of the arXiv v3 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\P\{\ell_z>R\}\le CRe^{-2R}$, so
-$2R-\log R-C\le\Lambda(R)\le CR^{8/5}$ for $\Lambda(R)=-\log\P\{\ell_z>R\}$; the exact order is open. See the section \emph{Our progress}
-below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\P\{\ell_z>R\}\le CR^4e^{-4R}$, so
+$4R-4\log R-C\le\Lambda(R)\le CR^{8/5}$ for $\Lambda(R)=-\log\P\{\ell_z>R\}$; the travel time $\tau_z\sim\mathrm{Exp}(2)$ is independent of
+the environment seen from the sink; the exact order is open. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,25 +105,30 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 \begin{quote}
 \textbf{Partial result.} Let $\Lambda(R)=-\log\P\{\ell_z>R\}$ (it does not depend on $z$).
 \begin{itemize}
-\item[(i)] \emph{Travel time.} $\P\{\tau_z>t\}=e^{-2t}$ for all $t\ge0$. This is known: it is stated in \cite[Section~12.2]{NSV07}
-(quoted above); we wrote out a complete proof (Liouville's theorem in each basin and a mass-transport argument).
-\item[(ii)] \emph{Upper bound for the tail} (Theorem~1). There is an absolute constant $C$ such that
+\item[(i)] \emph{Travel time.} $\P\{\tau_z>t\}=e^{-2t}$ for all $t\ge0$; this is known (stated in \cite[Section~12.2]{NSV07}, quoted
+above). Moreover (Lemma~I) $\tau_z$ is independent of the environment seen from the sink, i.e.\ of the random function $U(a_z+\cdot\,)$.
+\item[(ii)] \emph{Upper bound for the tail} (Theorem~1$'$). There is an absolute constant $C$ such that
 \[
-\P\{\ell_z>R\}\le C\,R\,e^{-2R}\qquad(R\ge1).
+\P\{\ell_z>R\}\le C\,R^4e^{-4R}\qquad(R\ge1).
 \]
-This makes the heuristic upper bound of Section~\ref{sec:prev} rigorous, with rate $2$.
+This makes the heuristic upper bound of Section~\ref{sec:prev} rigorous, with rate $4$ (the first bound, Theorem~1, was
+$CRe^{-2R}$).
 \item[(iii)] \emph{Window.} With the lower bound $\P\{\ell_z>R\}\ge ce^{-CR^{8/5}}$ of Section~\ref{sec:prev}, for $R\ge1$
 \[
-2R-\log R-C\;\le\;\Lambda(R)\;\le\;CR^{8/5}.
+4R-4\log R-C\;\le\;\Lambda(R)\;\le\;CR^{8/5}.
 \]
+\item[(iv)] \emph{Mean length.} $\E\ell_z=\pi/4$, the analogue for the GEF of an identity of \cite{HPZ21} for the sphere.
 \end{itemize}
-\textbf{Open:} the exact order of decay of $\P\{\ell_z>R\}$, i.e.\ the growth of $\Lambda(R)$ between $2R$ and $R^{8/5}$. An improvement
-to rate $4$ is under audit; it is not claimed here.
+\textbf{Open:} the exact order of decay of $\P\{\ell_z>R\}$, i.e.\ the growth of $\Lambda(R)$ between $4R$ and $R^{8/5}$.
 \end{quote}
-Mechanism: along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz the length of a gradient arc is at most
-$\sqrt{\text{travel time}\times\text{drop of }U}$; this gives $\ell_z\le\sqrt{\tau_z\max\{0,U(z)+\mathrm{Dep}(a_z)\}}+1$, where $\mathrm{Dep}(a)$
-is minus the minimum of $U$ on the boundary of a small terminal disc around the sink $a$. The bound (ii) then follows from the exact law
-of $\tau_z$ and a Palm (Kac--Rice) estimate $\P\{\mathrm{Dep}(a_z)>K\}\le14620\,e^{-2K}$.
+Mechanism: along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz
+\[
+\ell_z\le\sqrt{\tau_z\max\{0,U(z)+\mathrm{Dep}(a_z)\}}+1.
+\]
+Here, for a zero $a$, $\rho(a)$ is the largest $2^{-j}$ ($j\ge1$) such that $f(w)\ne0$ and
+$\operatorname{Re}\bigl(\nabla U(w)\,\overline{(w-a)}\bigr)\ge\frac12|\nabla U(w)|\,|w-a|>0$ for all $w$ with $0<|w-a|\le2^{-j}$, and
+$\mathrm{Dep}(a)=-\min_{|w-a|=\rho(a)}U(w)$. A Palm (Kac--Rice) computation gives $\P\{\mathrm{Dep}(a_z)>K\}\le14620\,e^{-2K}$, and by (i) the
+costs of a long travel time and of a deep sink multiply, $e^{-2R^2/K}\cdot e^{-2K}\le e^{-4R}$, which gives (ii).
 
 \noindent Audit record: \texttt{targets/gradient-curve-tail/AUDIT.md}.
 
