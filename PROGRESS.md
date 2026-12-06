@@ -144,3 +144,4 @@
 - 2026-12-06 06:34 PT — lpp-weights (P121-Q2) relaunch: constructor A claims the DKNPS theorems for countable atomic weights with exponential moments (Theorem A) and the necessity of an exponential upper tail for the e^{−δn} rate (Prop B). Hostile audit + literature and blind reconstruction launched.
 - 2026-12-06 06:45 PT — energy-chain paper: audit 2 PASS WITH MINOR REVISIONS (independent numerics reproduce the paper; [CFP2] λ = 2^{5/2}; a false heuristic sentence about θ < 1/2 cones). Both lists sent to the writer for revision.
 - 2026-12-06 06:47 PT — nazarov-q9 paper additions: blind reconstruction VALID for all five (ϑ^{±k} criterion, ℝ^d, ≥ 3/4, exact submultiplicativity, explicit constants); hostile audit pending.
+- 2026-12-06 06:48 PT — lp-boundary paper: audit 2 PASS WITH MINOR REVISIONS (independent simulations confirm all bounds; attribution/credit fixes; scaffolding comments). Both lists sent to the writer for revision.

@@ -39,7 +39,8 @@ def rho(lam, a):
 
 if __name__ == "__main__":
     print("Table 1: rho(Lambda, a) for the best configurations found (Delta = 1)")
-    print("   N   rho_best   (+-)      rho_int   (+-)      ratio   min_gap  max_gap  unimodal  argmax/N")
+    print("   N   rho_best   (+-)      rho_int   (+-)      ratio   min_gap  max_gap  gaps_unimodal  argmax_gap/N"
+          "  phase_spread  argmax_j|a_j|/N")
     for N in MPS_N:
         lam, a = load(f"mps_N{N}.txt")
         g = np.diff(lam)
@@ -49,8 +50,11 @@ if __name__ == "__main__":
         assert np.allclose(li, np.arange(N))
         ri, ei = rho(li, ai)
         u, k = unimodal(g)
+        c = a[np.argmax(np.abs(a))] / np.abs(a).max()
+        spread = np.max(np.abs(np.angle(a / c)))
+        ka = int(np.argmax(np.arange(1, N + 1) * np.abs(a)))
         print(f"{N:4d}   {rb:.5f}  {eb:.0e}   {ri:.5f}  {ei:.0e}   {rb/ri:.4f}  {g.min():.3f}    {g.max():.3f}    "
-              f"{u!s:5}     {(k + 1) / N:.2f}", flush=True)
+              f"{u!s:5}          {(k + 1) / N:.2f}          {spread:.1e}       {(ka + 1) / N:.2f}", flush=True)
 
     print()
     print("Table 2: Littlewood case a = 1 (Delta = 1)")

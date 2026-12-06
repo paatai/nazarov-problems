@@ -208,14 +208,14 @@ Other graphs:
 | $K_m$+edge, $m=32$ | 22820±8 | 22823.8±7.7 | +0.3 |
 | $K_m$+edge, $m=64$ | 181958±22 | 181986.5±21.4 | +0.9 |
 
-The $\Tr\cG$ and $t_B$ columns agree to the printed digits, and so do the ratio columns, up to ±0.002. The stated ranges at line 706 (0.23–0.38 and 0.69–0.76) are confirmed.
+The $\Tr\cG$ and $t_B$ columns agree to the printed digits. The ratio columns agree within sampling error, with differences of at most 0.003. The stated ranges at line 706 (0.23–0.38 and 0.69–0.76) are confirmed.
 
 **Table 2:**
 - $n=64$: 89231±11 (pooled) vs 89255±24; 165219±19 vs 165196±29; 545047±24 vs 545086±51.
 - $n=128$: 702647±53 vs 702657±62; 2497832±139 vs 2498010±115; 4293078±120 vs 4293195±153.
 - $n=256$: 5577898±360 vs 5577737±192; 19827949±704 vs 19828259±344; 34078404±867 vs 34077800±422.
 
-All $|z|\le1$. The LB and UB columns were recomputed and are identical, including the "--" for $n=64$, $\epsilon=2^{-14}$. Across 21 comparisons with Tables 1–2, $\chi^2/\mathrm{dof}\approx0.75$.
+All $|z|\le1$. The LB and UB columns were recomputed and are identical, including the "--" for $n=64$, $\epsilon=2^{-14}$. Across the 21 comparisons with Tables 1–2 listed here, $\chi^2/\mathrm{dof}\approx0.6$.
 
 **Table 3** (1000 runs per scale):
 - Two-terminal graph, $n=16$: 1.072±0.003, 1.091±0.004, 1.104±0.004 for $p=2.5,3,4$, against 1.066, 1.094, 1.108.
