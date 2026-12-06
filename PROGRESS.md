@@ -164,3 +164,4 @@
 - 2026-12-06 07:51 PT — nazarov-q9 paper: audit 2 PASS WITH MINOR REVISIONS (state Thm 8.1/Cor 8.2 among the main results); both lists sent to the writer. mps paper: audit 2 PASS WITH MINOR REVISIONS (a false remark on jumps of C_N; wording); audit 1 pending.
 - 2026-12-06 08:02 PT — basin-tails (P037-Q4) VERIFIED (hostile VALID/VALID WITH FIXES + blind VALID): exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}); exact order open. N066 updated; paper writer launched.
 - 2026-12-06 08:04 PT — nazarov-q9 paper: revisions from both audits applied (Theorem C now states C(K) ≍ log K and log log Λ; 19 pp.); both auditors re-reviewing.
+- 2026-12-06 08:11 PT — mps paper: audit 1 PASS WITH MINOR REVISIONS (false Remark 2.1, rounding direction in tables, references); both lists sent to the writer.
