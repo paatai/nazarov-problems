@@ -1,6 +1,10 @@
 # Target gef-basins — neighbouring basins of the gradient flow of the GEF potential
 
-Status: OPEN-CHECK PENDING (catalog/openness/C1_random_zeros.md) — attack starts only after the verdict.
+Status: literature verdict PARTIALLY SOLVED (catalog/openness/C1_random_zeros.md, 2026-12-06): the critical-point densities are
+proved by L. D. Abreu, "Local maxima of white noise spectrograms and Gaussian entire functions", J. Fourier Anal. Appl. 28 (2022),
+DOI 10.1007/s00041-022-09979-7, arXiv:2210.06721, who writes "To provide an answer for the questions in [NSV] it is necessary to show
+the identities (1) and (2)"; none of Abreu's 11 citers addresses $N_z$. The identities $\mathbb E N_z=8/3$, $\mathbb E M=8$ are open.
+Attack launched 2026-12-05 21:40 PT.
 Locked note maintained by the coordinator. Claim tags: [proved] (pointer to written proof), [conditional on X], [numerical], [failed].
 
 ## 1. Source (verbatim)
@@ -48,7 +52,7 @@ sink $a$ (then $s$ contributes 2 to $S(a)$, nothing to $N(a)$; around the outer 
 happens; nothing in NSV excludes them.
 
 ## 4. Claims to establish (ledger)
-- C1 [to prove] Kac–Rice intensities above (rigorous, with hypotheses of the Kac–Rice theorem checked).
+- C1 [known: Abreu 2022 — check exact statement/hypotheses; a self-contained Kac–Rice proof is also fine] Intensities above.
 - C2 [to prove — key missing lemma] Almost surely $U$ has no saddle–saddle connection.
 - C3 [to prove] Mass transport: $\mathbb E\,S(a_0)=2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$ where $a_0$ is the sink of $B_0$
   (Palm of zeros = law seen from the sink of the basin of the origin, because all basins have area $\pi$). Similarly

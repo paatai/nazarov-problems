@@ -5,13 +5,13 @@ Scope: questions, conjectures and problems that *other* authors attribute to Fed
 Search window: one session (about 2.5 h, 2026-12-06). The search is not exhaustive; see the search log at the end.
 
 ## Summary
-- **25 entries**:
-  - 22 are explicit attributions by other authors.
+- **26 entries**:
+  - 23 are explicit attributions by other authors.
   - 3 are borderline: a coauthor restating a joint question, or a gap "left partially unresolved".
 - **12 solved.** The fixed-point part of the Fish–Nazarov–Ryabogin–Zvavitch question is counted as solved.
 - **1 claimed solved** in an unrefereed 2026 preprint: the Nazarov–Polterovich–Sodin higher-dimensional positivity volume.
 - **4 partially solved.**
-- **8 open**, of which 2 are borderline.
+- **9 open**, of which 2 are borderline.
   - Craciun–Nazarov–Pantea: there are unverified 2026 claims, from machine-generated preprints and Zenodo deposits.
   - Nazarov–Polterovich–Sodin doubling index: one consequence (quasi-symmetry on smooth surfaces) is announced by Logunov–Nazarov but not yet published.
 
@@ -44,6 +44,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 | `nps-higher-dim-positivity-volume` | \(n\ge3\): optimal lower bound for \(\mathrm{Vol}\{u>0\}\) for harmonic \(u\) with \(u(0)=0\), in terms of the doubling index (NPS 2005 §7.4) | Zhehui Wang arXiv:2609.11444 (2026) | CLAIMED SOLVED: \(c_n(\log(1+\mathcal N))^{1-n}\), sharp (unrefereed) | precise / hard |
 | `anp-lp-relaxation-monotonicity` | Is \(\mathbb E\tau_{p_2}(\epsilon)\le C\,\mathbb E\tau_{p_1}(\epsilon)\) for \(p_1<p_2\), for every graph, profile and \(\epsilon\)? (Amir–Nazarov–Peres Question 6.1). Also the boundary-value rate question | Gan arXiv:2609.03856 (2026) | OPEN (partial: worst-profile comparison with \(p_1=2\) and a log loss) | precise / medium–hard; **possibly tractable** |
 | `hns-endpoint-local-smoothing` | Wave-equation local smoothing with \(\varepsilon=0\) for \(p>\frac{2d}{d-1}\) | Guth–Wang–Zhang, Ann. of Math. 2020 (arXiv:1909.10693); Roos–Seeger arXiv:2511.11283 | OPEN (known for \(p>\frac{2(d-1)}{d-3}\), \(d\ge4\)) | precise / famous-hard |
+| `nazarov-lebesgue-constants-ball-lower-bound` | \(\int_{\mathbb T^n}\lvert\sum_{k\in\mathbb Z^n\cap NW}e^{ik\cdot x}\rvert\,dx\gtrsim_W\ln^nN\) for every bounded \(W\) containing a ball (Yudin: convex \(W\)); "a natural extension of the Littlewood conjecture" | Liflyand, Online J. Anal. Comb. 1 (2006), §4.2 | OPEN ("still open" in 2006; nothing later found) | precise / hard; **possibly tractable** (\(n=2\), special classes) |
 
 ## Most precise open items that may be tractable
 1. **Basin-neighbour counts** (`nsv-allocation-basin-neighbours`). Prove Abreu's identities (1) and (2), which would give \(\mathbb E N=8/3\) neighbours and 8 basins per local maximum, rigorously.
@@ -54,6 +55,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 6. **Growth of reflectionless measures at infinity** (`jaye-nazarov-reflectionless-rigidity`, second question). Is \(\mu(B(0,R))\ge R^{s/2+\varepsilon}\) for nonzero \(\Lambda\)-nice reflectionless measures, \(1<s<d-1\)? Precise, and more approachable than the rigidity question itself.
 7. **Schwartz-convergent interpolation for supercritical pairs** (`kns-schwartz-convergent-interpolation`). Extend Cassese–Ramos beyond \(\alpha,\beta<2/9\). Per their remark, better decay estimates for \(a_n,\widehat a_n\) automatically enlarge the range.
 8. **Monotonicity in \(p\) of \(\ell^p\)-relaxation consensus times** (`anp-lp-relaxation-monotonicity`). Precise, and testable numerically on small graphs.
+9. **Lebesgue constants of sets containing a ball** (`nazarov-lebesgue-constants-ball-lower-bound`). Is \(\ln^nN\) a universal floor without convexity? Hanson's fibre inequality seems to handle convex sets. Sets with thin protrusions at both ends of every lattice direction are the test case, and are cheap to explore numerically in \(n=2\).
 
 ## Questions Nazarov posed on MathOverflow (user "fedja"; not counted above)
 I found no later paper attributing any of these to Nazarov, except the Sudler-sum question, which a paper answered.
@@ -93,8 +95,9 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
 **Sub-questions of fedja's that other users restate on MathOverflow.** Found with the StackExchange excerpt search (search log, "Other sources").
 - **MO 23690** (E. Delanoy, 2010), *representability of consecutive integers by a binary quadratic form*. The asker's update reads: "It seems the only interesting subquestion left is the one asked by fedja : (2') is there a universal \(C\) such that for any \(f\) with positive definite quadratic part, in any block of \(C\) consecutive integers, at least one of them is not represented by \(f\)?" Here \(f(x,y)=ax^2+bxy+cy^2+dx+ey+g\) with integer coefficients.
   - fedja's own answer shows that a \(C\) depending on \(f\) exists, and calls the universal version "the interesting question".
-  - W. Jagy found \(x^2+xy+18y^2\) representing 7 consecutive integers (1,953,139 to 1,953,145) and guessed a small universal \(C\) exists.
-  - No resolution in the thread; later literature was not checked. Precise; possibly tractable (elementary number theory plus computation).
+  - W. Jagy first found \(x^2+xy+18y^2\) representing 7 consecutive integers (1,953,139 to 1,953,145). He continued in the linked **MO 23943** (2010), *Can a positive binary quadratic form represent 14 consecutive numbers?*, where he and W. Zudilin found 11 consecutive values of \(3x^2+xy+26y^2\) (discriminant \(-311\)). Jagy then conjectured "There is no general upper bound".
+  - The accepted answer there shows, **assuming Schinzel's Hypothesis H**, the following: if every prime \(\ell\le N\) splits in \(F=\mathbb Q(\sqrt{-p})\), then there are \(N\) consecutive integers that are norms from \(\mathcal O_F\), hence represented by a positive definite form. So the universal-\(C\) question has a conditional **negative** answer; the unconditional answer is open in the threads. Later literature was not checked.
+  - Assessment: precise; the unconditional negative answer looks hard (it needs prime-pattern input), and a weaker unconditional result (runs of length tending to infinity) may be approachable via sieve methods.
 - MO 352484: an answer replies to a question fedja raised in a comment (multidimensional random walks). Minor; not catalogued.
 
 ## Related but not attributed (no files)
@@ -267,6 +270,32 @@ Endpoint: `https://api.openalex.org/works?filter=fulltext.search:<query>`. Phras
     - `"disjoint spectra" AND "integrable" AND "orthogonal" AND "Nazarov"` → 2 (unrelated)
     - `("u_{j-1}^2" OR "dyadic model" OR "Obukhov") AND "Nazarov"` → 188, mostly dyadic harmonic analysis. The fluid-model hits were checked: Tao 2016 (discarded); Constantin 2007 (PDF blocked).
 43. Oberwolfach Reports (source `S159844132`): `"Nazarov question"~8 OR "Nazarov asked"~8 OR "Nazarov conjecture"~8 OR "Nazarov problem"~8 OR "Fedja"~1` → 4 (2006/56, 2009/53, 2025/32, 2025/53, all read); `"problem session" AND Nazarov` → 0.
+44. Further proximity variants, excluding the 2,026 work IDs returned by earlier queries:
+    - `"Nazarov believes"~4 OR "Nazarov believed"~4 OR "Nazarov expects"~4 OR "Nazarov expected"~4 OR "Nazarov speculated"~4 OR "Nazarov challenge"~4 OR "Nazarov conjectures"~4 OR "Nazarov poses"~4 OR "Nazarov wonders"~4 OR "Nazarov inquired"~4 OR "Nazarov hypothesized"~4` → 429 (65 new). Almost all are the Nazarov cyclization in chemistry, or non-mathematics. The mathematics hits are Lerner–Ombrosi arXiv:2610.34099 (acknowledgement) and Katsnelson arXiv:1406.4946 (Nazarov's inequality).
+    - `"motivated question Nazarov"~6 OR "Nazarov mentioned problem"~6 OR "Nazarov told problem"~6 OR "Nazarov brought attention"~8 OR "Nazarov communicated problem"~6 OR "Nazarov proposed problem"~6 OR "Nazarov drew attention"~8 OR "Nazarov pointed problem"~6` → 7 (6 new). This yielded Liflyand 2006 → `nazarov-lebesgue-constants-ball-lower-bound`. Kelly's 2014 UT Austin thesis could not be fetched (HTML returned).
+    - Russian: `"Назаров вопрос"~5 OR "Назарова вопрос"~5 OR "Назаровым поставлен"~5 OR "Назаровым поставлена"~5 OR "Назаров спросил"~4 OR "гипотеза Назарова"~2 OR "задача Назарова"~2 OR "предложена Назаровым"~3 OR "предложил Назаров"~3 OR "Ф. Л. Назаров"~1` → 60 (29 new). All are non-mathematics or other Nazarovs, except Katsnelson (above).
+45. Status of the Lebesgue-constant conjecture (`publication_year:>2005`):
+    - `"Lebesgue constants" AND "Nazarov" AND ("Littlewood" OR "ball")` → 14
+    - `"Lebesgue constants" AND ("contains a ball" OR "containing a ball" OR "contain a ball") AND ("lower bound" OR "lower estimate" OR "from below")` → 2
+    - `"Lebesgue constant" AND "Yudin" AND ("convex" OR "ball") AND ("lower" OR "below") AND "Littlewood"` → 4
+
+    Read: Kolomoitsev–Lomako arXiv:1801.00608; Dencker–Erb–Kolomoitsev–Lomako arXiv:1608.03451; Burgin–Mao arXiv:2609.26619; Hanson arXiv:2003.01561; Konyagin, Sb. Math. 2025 (Math-Net PDF). None mentions the conjecture. Ash–De Carli (TAMS 2009) is blocked by the publisher and has no arXiv version.
+46. More proximity variants, excluding the 2,141 work IDs returned by earlier queries:
+    - `"Nazarov interesting question"~6 OR "Nazarov interesting problem"~6 OR "Nazarov natural question"~6 OR "Nazarov natural conjecture"~6 OR "Nazarov remarked interesting"~8 OR "Nazarov would be interesting"~8 OR "Nazarov remains open"~6 OR "Nazarov still open"~6 OR "Nazarov is open"~5 OR "Nazarov unsolved"~5` → 148 (140 new)
+    - `"Nazarov unknown whether"~8 OR "Nazarov not known whether"~8 OR "Nazarov does not know"~6 OR "according to Nazarov"~2 OR "Nazarov believe true"~8 OR "Nazarov expected true"~8 OR "Nazarov thinks"~4 OR "Nazarov guess"~5 OR "Nazarov guessed"~4 OR "Nazarov predicted"~4` → 139 (131 new)
+
+    The mathematics hits were grepped: De Ponti–Farinelli arXiv:2104.12097, Carbonaro–Dragičević arXiv:1908.00143, Yakir arXiv:2007.11271, Hytönen–Vähäkangas arXiv:1201.0648. All cite Nazarov's results. The remaining hits are S. A. or A. I. Nazarov, or not mathematics.
+47. Coauthors missing from items 32 and 38, excluding the 2,412 work IDs returned by earlier queries. Each query OR-ed `"<name> Nazarov <word>"~6` (name first) and then `"<word> <name> Nazarov"~6` (word first), with word ∈ {question, asked, conjecture, problem, conjectured}:
+    - g9: Bobkov, Ball, Holtz, Olevskii, Ulanovskii, Lyubarskii, Feldheim, Podkorytov → 0 / 0
+    - g10: Eremenko, Ransford, Kalai, Kozma, Rudelson, Klartag, Latała, Oleszkiewicz → 0 / 1 (chemistry)
+    - g11: Ghosh, Krishnapur, Virág, Konyagin, Belinsky, Kayumov, Osękowski, Bañuelos, Lacey, Thiele, Gordon, Zawalski → 10 / 1, all seen before (Gordon–Moroz–Nazarov combustion papers; Cabré's surveys arXiv:2112.08277 and 2603.03161 cite it only for the model)
+
+    Sanity check: `"Nazarov asked"~5` still returns 11. A three-word window of 6 is order-sensitive, hence both orders.
+48. `raw_author_name.search:Michael Kelly` with full text Nazarov, 2011–2018 → 5. Bianchi–Kelly arXiv:1312.0244 cites only Nazarov's Fourier-analytic proof of Bourgain–Milman; the 2014 thesis is blocked by a CloudFront 403.
+49. Forward-order variants, which catch "question posed by F. L. Nazarov" and the like, since two-word proximity is order-sensitive: `"question Nazarov"~4 OR "conjecture Nazarov"~4 OR "asked Nazarov"~4 OR "suggested Nazarov"~4 OR "proposed Nazarov"~4 OR "posed Nazarov"~4 OR "raised Nazarov"~4 OR "conjectured Nazarov"~4` → 576 (all retrieved; 98 not seen before).
+    - New mathematics hits were checked. Solyanik arXiv:2609.27687 (central maximal function): "this one-dimensional idea was proposed independently by Fedor Nazarov", an idea, not a question. Slavin–Zatitskiy arXiv:2301.01846: an argument suggested by Nazarov.
+    - The rest are applications of Nazarov's uncertainty principle or theorems, M. Nazarov (Nazarov–Sklyanin), or not mathematics. Bourdon–Shapiro (2000) is closed access and was not read.
+50. Indirect phrasings modelled on Liflyand's sentence: `"Nazarov his conjecture"~8 OR "Nazarov his question"~8 OR "Nazarov he asked"~8 OR "Nazarov he conjectured"~8 OR "Nazarov he suggested"~8 OR "Nazarov who conjectured"~4 OR "Nazarov who asked"~4 OR "open problem Nazarov"~5 OR "Nazarov has asked"~4 OR "Nazarov has suggested"~4 OR "Nazarov has proposed"~4` → 16 (3 new, none mathematics). Stopping point of the search.
 
 ### zbMATH Open API (review and abstract text)
 Endpoint: `https://api.zbmath.org/v1/document/_search?search_string=<query>`.
@@ -409,9 +438,17 @@ Snippets within ±200 characters of "Nazarov" were filtered for question, conjec
   - "equilateral triangle congruent pieces" 12; "equilateral triangle into congruent" 15 (→ Math.SE 1838617 via MO 471038)
   - "set of convergence power series boundary" 8; "F sigma delta set of convergence" 15 (nothing relevant)
   - "disjoint spectra integrable product" 0; "Turan lemma exponential sums" 0; "infinite chain u_j dyadic model bound" 0
+  - for the MO 23690 sub-question: "consecutive integers represented binary quadratic form" → MathOverflow 4, Math.SE 0. `/2.3/questions/23690/linked` → MO 23943. OpenAlex full text `"consecutive integers" AND "binary quadratic form" AND ("positive definite" OR "represented") AND ("uniform" OR "universal")`, year > 2009 → 29, nothing relevant.
 - **AIM Problem Lists (aimpl.org):** all 164 list front pages and all 809 section pages were crawled (`http://aimpl.org/<list>/<n>/`); problem posers appear there as "[Name]". `grep -i "nazarov|fedja"` → 0. The bibliography pages are client-side rendered and were not searched.
 - **Blogs via the WordPress.com API** (`public-api.wordpress.com/rest/v1.1/sites/<site>/posts/?search=Nazarov`): gilkalai.wordpress.com → 2 posts; terrytao.wordpress.com → 6 posts. Contexts near "Nazarov" were filtered for question words; there are only results and answers (see the discards).
-- **Semantic Scholar snippet search:** five attempts across the session, spaced 40 s or more apart, all HTTP 429 (rate limited). Not used.
+- **Semantic Scholar snippet search:** six attempts across the session, spaced 40 s or more apart, all HTTP 429 (rate limited). Not used.
+- **Other problem collections:**
+  - Open Problem Garden search for "Nazarov": the site returns a generic listing with no Nazarov item.
+  - Wikipedia search API (`Nazarov conjecture OR "question of Nazarov"`): only Nazarov's results (Mahler local minimality, Fryntov–Nazarov lemniscates). *List of unsolved problems in mathematics* (raw wikitext): no "Nazarov".
+  - Krishnapur's thesis (arXiv:math/0607504): a Nazarov–Sodin–Volberg result (personal communication).
+  - The Hough–Krishnapur–Peres–Virág book PDF (CiteSeerX) is blocked.
+- **CORE API v3** (`api.core.ac.uk/v3/search/works/?q=…`) without a key: a plain phrase query returned 0 hits. Six `fullText:"…"` attribution phrases returned HTTP 500 or 429. Unusable.
+- **HAL full text** (`api.archives-ouvertes.fr/search/?q=fulltext_t:"…"`), 12 attribution phrases: all 0 except `"Nazarov (personal communication)"` → 4. These are Le Balc'h arXiv:2406.16036, Le Balc'h–Souza arXiv:2401.00441, Ervedoza–Le Balc'h (HAL 03616317) and a glaciology paper; all report Nazarov's results (ongoing Logunov–Malinnikova–Nadirashvili–Nazarov work), not questions.
 - **the main scholarly search engine:** blocked. Not used.
 
 ### Known gaps
@@ -425,3 +462,4 @@ Snippets within ±200 characters of "Nazarov" were filtered for question, conjec
 - Questions that Nazarov's own papers list as open (for example the 2005 NPS §7 questions, or the KNS and ANP questions) were found only when a later paper cites them. A systematic pass over the "open questions" sections of all of Nazarov's papers was not part of this task.
 - Nazarov's archived unsolved-problems page (11 problems) was found late. Except for problems 1 and 10, its problems were not checked for later solutions or attributions.
 - Status of the 2026 claims (Z. Wang's positivity bound, the Craciun–Nazarov–Pantea Zenodo deposits, and Teng Zhang's lemniscate claim) is as stated by their authors; none was verified.
+- Surveys and theses are under-covered. Liflyand's 2006 survey, an open-access journal outside arXiv, was found only through a late proximity variant. Other surveys of this kind, for example in Russian journals, closed-access books, or theses, may contain further attributions.

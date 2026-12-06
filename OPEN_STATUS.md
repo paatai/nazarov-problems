@@ -5,17 +5,23 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
+Counts: STILL OPEN: 42, PARTIALLY SOLVED: 14, UNCLEAR: 14, SOLVED: 11 (total 81).
 
 ## Summary
 
 | Problem | Short title | Status |
 |---|---|---|
 | P030-Q2 | Mutual (non-)implications between four weak-boundedness conditions | STILL OPEN |
+| P031-Q1 | $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument | STILL OPEN |
+| P031-Q2 | Marshall–Smith angular-mass inequality without univalence | STILL OPEN |
 | P034-Q1 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | STILL OPEN |
 | P034-Q2 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | STILL OPEN |
 | P034-Q3 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | STILL OPEN |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | STILL OPEN |
+| P037-Q2 | Tail of the length of the gradient curve to the sink | STILL OPEN |
+| P037-Q4 | Tails of the number $N_z$ of neighbouring basins | STILL OPEN |
+| P037-Q6 | / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton | STILL OPEN |
+| P037-Q7 | Skeletons realized for $N$ uniform points on the sphere | STILL OPEN |
 | P038-Q2 | Real-variable proof of the Beurling–Malliavin "energy" theorem | STILL OPEN |
 | P040-Q1 | / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | STILL OPEN |
 | P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN |
@@ -24,12 +30,19 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 | P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN |
 | P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN |
 | P057-Q2 | Closed form of the Bernstein constant μ(p) | STILL OPEN |
+| P064-Q1 | / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$ | STILL OPEN |
+| P064-Q2 | / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$? | STILL OPEN |
+| P064-Q3 | / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$ | STILL OPEN |
 | P065-Q2 | Range of validity of Hypothesis Sph(p, d) | STILL OPEN |
+| P067-Q10 | Zeros as weakly correlated perturbations of the lattice | STILL OPEN |
 | P067-Q14 | Sharp asymptotic upper bound for the number of nodal components of spherical harmonics | STILL OPEN |
 | P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN |
+| P067-Q7 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | STILL OPEN |
+| P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN |
 | P075-Q1 | / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\) | STILL OPEN |
 | P082-Q2 | / P083-Q3 / P118-Q1: Maximum principle for Riesz transforms below codimension 1 | STILL OPEN |
 | P086-Q1 | Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version | STILL OPEN |
+| P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN |
 | P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN |
 | P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN |
 | P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN |
@@ -40,9 +53,12 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 | P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN |
 | P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN |
 | P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN |
+| P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED |
+| P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED |
 | P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED |
+| P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED |
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED |
@@ -53,6 +69,7 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED |
 | P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR |
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR |
+| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | UNCLEAR |
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR |
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR |
@@ -60,6 +77,7 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR |
 | P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | UNCLEAR |
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR |
+| P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR |
@@ -68,6 +86,8 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED |
 | P052-Q2 | Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)? | SOLVED |
 | P067-Q17 | (Question 6.1): Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components | SOLVED |
+| P067-Q4 | Number of zeros conditioned on the hole event | SOLVED |
+| P067-Q5 | Hole probability for general domains and the dependence of $\kappa(G)$ on $G$ | SOLVED |
 | P069-Q1 | Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform? | SOLVED |
 | P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED |
@@ -127,6 +147,72 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 - Best known results now: none specific.
 - Searches done: OpenAlex citing P030 (368, titles keyword-filtered for "weak boundedness"); OpenAlex full text "weak boundedness property" (189, first 100 titles scanned, nothing relevant); WebSearch "weak boundedness property cubes balls non-doubling measure counterexample Calderón–Zygmund" (nothing relevant); 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=little interest, and possibly folklore; suggested angle=build non-doubling measures concentrated near cube faces versus spheres to separate the cube and ball conditions.
+
+### P031-Q1: $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument
+- Statement: For every $\varepsilon>0$ there is $\rho_0>0$ such that every entire $f$ of order $\rho\in(0,\rho_0)$ has arbitrarily large $r$ with $\operatorname{Area}(f^{-1}S\cap r\mathbb D)/(\pi r^2)\ge(1-\varepsilon)\alpha/2\pi$ simultaneously for all sectors $S$ (vertex $0$) of opening $\alpha$. Equivalently, the optimal constant in NS Theorem 1 tends to $1$ as $\rho\to0^+$.
+- Status: STILL OPEN
+- Evidence:
+  - No paper treats it. P031 has 0 OpenAlex citers and 1 unrelated Semantic Scholar citer.
+  - The zbMATH review (Zbl 1076.30031) only restates the results.
+  - Web searches return only the paper itself; the "Nazarov–Sodin constant" literature on nodal domains is a different topic.
+- Most recent confirmation of openness: only the source itself, NS 2004 (Mat. Fiz. Anal. Geom. 11, 492–506): "Plausibly, the statement of Theorem 1.1 can be complemented by $\kappa(\rho)\to1$ as $\rho\to0$." No later mention exists.
+- Best known results now:
+  - Some $\kappa(\rho)>0$ exists for each $\rho>0$, with $\kappa(\rho)\asymp\rho^{-1}$ as $\rho\to\infty$ (NS Thm 1.1).
+  - Order $0$ (NS Thm 1.2): for every $\varepsilon$ there are arbitrarily large $r$ with $(\alpha-\varepsilon)/2\pi\le A(r,S,f)\le(\alpha+\varepsilon)/2\pi$.
+  - The $\liminf_r$ version is false for every $\rho>0$ (examples in NS, including Fryntov's for $\rho\le\frac12$).
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W1769431056 → 0; fulltext "coarse equidistribution" → 4 (P031 plus 3 unrelated); fulltext "equidistribution of the argument" entire → 7, none relevant.
+  - arXiv: abs:entire AND abs:argument AND abs:sector AND abs:order → 5, none relevant; abs:argument AND abs:entire AND abs:sector → API error, not counted.
+  - zbMATH: "distribution of values of argument entire functions order zero" → 5; "argument entire functions small order …" → 0.
+  - Semantic Scholar: citers → 1.
+  - Web: "entire functions small positive order preimage of sector relative area equidistribution constant kappa(rho) tends to 1 answer Nazarov Sodin conjecture" → 5 results; a second phrasing → 5. Only P031 itself.
+- Attack assessment: precision=semi (the optimal constant has to be defined, as in the catalog restatement); tractability in a 2-day intense effort=medium; key difficulty=making the "monomial on wide annuli" picture quantitative when $n(t)$ grows like $t^\rho$, uniformly over all sectors, including the effect of zeros near the circles;
+  suggested angle=own observation:
+  - For $\rho<1$, $f=cz^m\prod(1-z/a_k)$ has genus 0, so there is no exponential factor.
+  - Choose $r$ with $n(e^{L}r)/n(e^{-L}r)\le e^{3\rho L}$ and $L=\rho^{-1/2}$.
+  - Use $\partial_\theta\arg f=\operatorname{Re}(zf'/f)=n(t)+\sum_k[\operatorname{Re}\frac{z}{z-a_k}-\mathbf 1_{|a_k|<t}]$.
+  - Show the bracket is $o(n(t))$ on most of each circle, for most $t\in[e^{-L}r,r]$.
+
+### P031-Q2: Marshall–Smith angular-mass inequality without univalence
+- Statement: For each $\alpha\in(0,2\pi)$, is there $\kappa(\alpha)>0$ with $\int_{f^{-1}S}|f|\,dA\ge\kappa(\alpha)\int_{\mathbb D}|f|\,dA$ for every analytic $f\in L^1_a(\mathbb D)$ with $f(0)=0$ and every sector $S$ of opening $\alpha$?
+- Status: STILL OPEN
+- Evidence:
+  - Marshall–Smith, "The angular distribution of mass by Bergman functions", Rev. Mat. Iberoam. 15 (1999) 93–116, DOI 10.4171/rmi/251, Zbl 0936.30014. They prove the inequality for univalent $f$ (Thm 1.1) and show the general case is **equivalent** to the Ortel–Smith conjecture: the arguments of an extremal dilatation not of the form $kf/|f|$ are dense in the circle.
+  - Ortel–Smith, Proc. AMS 104 (1988) 498–502, DOI 10.1090/S0002-9939-1988-0962819-2. The equivalence goes through the Hamilton–Reich–Strebel characterization.
+  - All later citers treat univalent functions or weighted/Orlicz variants under univalence:
+    - Pérez-González–Ramos Fernández 2004 and 2009 (J. Aust. Math. Soc., DOI 10.1017/s1446788708000517);
+    - Castillo–Ramos 2007;
+    - Ramos-Fernández 2024 (DOI 10.1063/5.0187734);
+    - Karafyllia–Karamanlis.
+  - The 9 citers of Ortel–Smith (Huang; Huang–Taniguchi; Shen Yuliang and others on extremal dilatations) do not settle the density conjecture.
+- Most recent confirmation of openness:
+  - MS 1999: "it is an open problem to prove (1.1) without the restriction that f be univalent. This is equivalent to a conjecture regarding quasiconformal mappings made by M. Ortel and the second author".
+  - zbMATH review Zbl 0936.30014: "The open problem remains…".
+  - No later paper claims progress for non-univalent $f$.
+- Best known results now:
+  - True for all $\alpha$ when $f$ is univalent (MS).
+  - For all $f\in L^1_a$ with $f(0)=0$, true when $\alpha>\pi-2\arcsin\frac1{2C_0-1}$. Here $C_0$ is the best constant in $\|f\|_1\le C\|\operatorname{Re}f\|_1$ for $\operatorname{Im}f(0)=0$.
+  - This range comes from Ortel–Smith's theorem as improved by X. Huang, "The image domain of an extremal dilatation", Adv. in Math. (China) 22 (1993), combined with the MS duality. This is my reading of the MS §1 argument; MS (1.2) itself states only the existence of some $\eta>0$.
+  - **Own observation:** the half-plane case $\alpha=\pi$ is elementary. Since $\int\operatorname{Re}f\,dA=\pi\operatorname{Re}f(0)=0$, we get $\int_{f^{-1}\{\operatorname{Re}>0\}}|f|\ge\frac12\|\operatorname{Re}f\|_1\ge\|f\|_1/(2C_0)$. So the catalog's suggested target "the half-plane case" is already known.
+  - The $|f|^p$ analogue fails for $p>1$ (MS Example 4.3).
+- Searches done (2026-12-06):
+  - OpenAlex:
+    - cites:W1989156776 → 12; cites:W2155908001 → 9
+    - search "argument of an extremal dilatation" → 15
+    - fulltext "extremal dilatation" Ortel Bergman → 3 (OS, MS, Pérez-González–Ramos Fernández 2009)
+  - arXiv:
+    - abs:"extremal dilatation" → 3 (Yao 2019 on non-uniqueness, plus 2 unrelated)
+    - abs:Bergman AND abs:sector AND abs:univalent → 0
+    - au:Karafyllia → 14 (sector-preimage problems for univalent maps)
+  - zbMATH:
+    - "extremal dilatation Ortel Smith conjecture" → 0
+    - "angular distribution of mass Bergman" → 4
+    - "Shen Yuliang extremal problems quasiconformal mappings" → 34, screened
+    - reviews an:0936.30014, an:0961.30011, an:1102.30011 read
+  - Web: "Ortel Smith conjecture argument extremal dilatation dense … solved" → 5, none.
+  - math.SE: "Bergman space sector preimage" → 0.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no compactness for non-univalent $f$; the unweighted analogue (NS Thm 4) degrades with the doubling exponent, so a uniform weighted bound may well be false; the problem is equivalent to a 35-year-old quasiconformal conjecture;
+  suggested angle=look for a counterexample sequence $f_n\to0$ locally uniformly with $\|f_n\|_1=1$, $f_n(0)=0$ and $\int_{f_n^{-1}\Sigma_\varepsilon}|f_n|\to0$. Candidates are high-degree lacunary polynomials whose mass concentrates near $\partial\mathbb D$ with arguments avoiding $\Sigma_\varepsilon$, as in the MS reduction.
 
 ### P034-Q1: Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces
 - Statement: On a closed smooth surface $(S,g)$, is there $a=a(g)>0$ such that for all $\lambda\ge3$, every eigenfunction $f_\lambda$ and every metric disc $D$ with $\{f_\lambda>0\}\cap\frac12D\ne\varnothing$, $\operatorname{Area}(\{f_\lambda>0\}\cap D)\ge a\operatorname{Area}(D)/\log\lambda$? (Equivalently, $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$ for $\Delta F+qF=0$ in $\mathbb D$ with $\|q\|_\infty<\varepsilon_0$ and $F(0)=0$.)
@@ -192,6 +278,156 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 - Searches done: zbMATH "Yau conjecture nodal set" 12; arXiv `all:"Yau" AND all:"nodal" AND all:"upper bound"` 5 (newest is Xie–Zhang, Steklov); citing works of P034 (55), P067 (38), P132 (36); OpenAlex search "nodal sets Laplace eigenfunctions Gevrey class metrics upper bound" (top 4 read). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a famous problem that needs uniform control of the doubling index at wavelength scale for smooth metrics;
   suggested angle=none for a 2-day effort. The most concrete formulation is $B_1(\lambda)=O(1)$ on surfaces.
+
+### P037-Q1 / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$
+- Statement:
+  - P037-Q1: is there a transportation $T$ of $\frac1\pi m_2$ to $\mathcal Z$ with $\sup_z\mathbb P(|T(z)-z|>R)\le Ce^{-cR^4}$?
+  - P067-Q9 asks the same for lattice→$\mathcal Z$ matchings, and also for $\mathcal S$ (i.i.d. Gaussian perturbations of $\sqrt\pi\mathbb Z^2$) and for the infinite Ginibre process $\mathcal G$.
+- Status:
+  - P037-Q1: STILL OPEN.
+  - P067-Q9: PARTIALLY SOLVED. The $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open.
+- Evidence:
+  - Elboim–Spinka–Yakir, "Optimal matchings of randomly perturbed lattices", IMRN 2026, DOI 10.1093/imrn/rnag034, arXiv:2506.16873, Zbl 1585.60074.
+  - Their Thm 1.1 covers perturbed lattices $\{v+\xi_v\}$ under mild regularity of the perturbation tails, including Gaussian perturbations. It gives a perfect **invariant** matching with $\mathbb P(\|M(0)\|\ge r)\le h(r)^c$, where $h$ is the hole probability. For Gaussian perturbations in $d=2$ this is $e^{-cr^4}$, which answers the $\mathcal S$-question.
+  - The matching is not a factor: "the proof relies at several points on compactness arguments".
+- Most recent confirmation of openness: ESY 2026, §"Other hyperuniform point processes":
+  - "We do not know whether the logarithmic correction can be removed for the GEF zeros, and it would be interesting to find out."
+  - On Ginibre: "Can one construct a translation invariant perfect matching which achieves this hole probability as a tail upper bound? We are not aware of any results in this direction in the literature."
+- Best known results now:
+  - $\mathcal Z$: $e^{-cR^4/\log R}$ (Sodin–Tsirelson, Random complex zeroes II, modified; also ICM Thm 2.1). The lower limit is $e^{-CR^4}$ from the hole probability.
+  - NSV gradient basins: diameter tail $e^{-R(\log R)^{3/2}}$; sink-distance tail $e^{-R^{8/5}}$; modified basins $e^{-cR^4(\log R)^{-3/2}}$.
+  - $\mathcal S$: $e^{-cr^4}$ (ESY, non-factor).
+  - $\mathcal G$: nothing optimal.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W2080797741 → 71; cites:W2158396684 → 38; fulltext "perturbed lattice" "Gaussian entire function" → 26 (finds ESY 2026; the rest are hyperuniformity papers).
+  - arXiv:
+    - abs:matching AND abs:zeros AND abs:gaussian → 330 (first 40 screened)
+    - same with cat:math.PR → 141
+    - abs:Ginibre AND abs:matching → 13
+    - abs:matching AND abs:hyperuniform → 9
+    - abs:transport AND abs:hyperuniform → 61
+    - abs:allocation AND abs:hyperuniform → 1
+    - abs:"perturbed lattice" AND abs:zeros → 16
+  - zbMATH: "matching perturbed lattice optimal tail" → 2 (ESY).
+  - Web: "optimal matching perturbed lattice GEF zeros e^{-cR^4} solved" → 5 (ESY, ST II, ICM).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=ESY's compactness/Hall-type scheme needs near-independence of the perturbations (supplied for free in $\mathcal S$); for $\mathcal Z$ one needs large-deviation bounds for zero counts in all domains simultaneously, sharp to constants;
+  suggested angle=feed GEF zero-count deviation bounds into ESY's multiscale scheme: Ghosh–Nishry's $Z_p$ asymptotics, and Nishry–Wennman for general domains. Find where the $\log R$ is lost; Sodin–Tsirelson's loss comes from a union bound over $\sim R^2$ squares.
+
+### P037-Q2: Tail of the length of the gradient curve to the sink
+- Statement: determine the order of decay of $\mathbb P(\ell_z>R)$, where $\ell_z$ is the arclength of the gradient curve of $U$ from $z$ to its sink $a_z$.
+- Status: STILL OPEN
+- Evidence: No later paper studies $\ell_z$ for the GEF. The 71 NSV citers were screened. CPPR (Poisson gravitational allocation) and HPZ (the sphere) study distances, not curve lengths.
+- Most recent confirmation of openness: only the source, NSV 2007 Question 12.2. The ICM survey (2010) does not restate it, and no later mention exists.
+- Best known results now:
+  - Lower bound: $\mathbb P(\ell_z>R)\ge\mathbb P(|z-a_z|>R)\ge ce^{-CR^{8/5}}$ (NSV Thm 1.4).
+  - Exact law of the travel time: $\mathbb P(\tau_z>t)=e^{-2t}$.
+  - **Own observation (sketch, unverified):** along the flow $dU/dt=-|\nabla U|^2$. By Cauchy–Schwarz, the length until the curve enters a small disc $D(a_z,\delta)$ satisfies $\ell^2\le\tau_z\,(U(z)-\min_{\partial D(a_z,\delta)}U)$.
+  - The exact law of $\tau_z$, together with Palm tails of $\log(|F'(a)|e^{-|a|^2/2})$ at zeros and a union bound over zeros within distance $R$ of $z$, then suggests $\mathbb P(\ell_z>R)\le Ce^{-cR}$.
+  - So the exponent would lie in $[1,8/5]$.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W2080797741 → 71 screened; fulltext "gradient flow" "Gaussian entire function" basins → 7 (NSV, ICM, Abreu, HPZ, CPPR ×2, Feng–Zelditch-type pairing paper).
+  - arXiv:
+    - abs:gradient AND abs:flow AND abs:zeros AND abs:gaussian → 46
+    - abs:gradient AND abs:zeros AND abs:gaussian AND cat:math.PR → 27
+    - abs:"gradient flow" AND abs:"Gaussian entire" → 1 (NSV)
+  - Web: "gradient flow Gaussian entire function basins skeleton topology length of gradient curve tail number of neighbouring basins answer" → 5 (NSV, Abreu, ETH lecture notes, MaRDI).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=upper bounds must control winding and long thin tentacles, and the Cauchy–Schwarz route seems to lose the $8/5$;
+  suggested angle=first make the $e^{-cR}$ upper bound rigorous via the travel-time law plus Palm small-derivative tails. Then test whether long curves need long basins: compare with the diameter tail $e^{-R(\log R)^{3/2}}$ and the NSV length–area machinery.
+
+### P037-Q3 / P067-Q11 (first part): $\mathbb EN_z=8/3$
+- Statement: Prove that the expected number of basins neighbouring $B_z$ (sharing a boundary gradient curve) equals $8/3$.
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - Abreu, "Local maxima of white noise spectrograms and Gaussian entire functions", J. Fourier Anal. Appl. 28 (2022), DOI 10.1007/s00041-022-09979-7, arXiv:2210.06721.
+  - He proves that the critical points of $|F(z)|e^{-|z|^2/2}$, equivalently of $U$, have densities: saddles $\frac4{3\pi}$, local maxima $\frac1{3\pi}$. This is the missing DSZ-type input of NSV's heuristic.
+  - He explicitly leaves the identities open: "To provide an answer for the questions in [NSV] it is necessary to show the identities (1) and (2)".
+  - None of Abreu's 11 citers addresses $N_z$: Abreu–Shirai arXiv:2605.17296, Haimi–Odelius–Romero arXiv:2510.06821, Pascal–Bardenet 2025, and others.
+- Most recent confirmation of openness: Abreu 2022, the remark quoted above. No later paper proves (1).
+- Best known results now:
+  - Saddle density $4/(3\pi)$ and maximum density $1/(3\pi)$ are proved (Abreu). Basins are bounded with area $\pi$ (NSV).
+  - **Own observation:** by mass transport (all basins have area $\pi$, so $a_z$ is a Palm-typical zero), the mean number of saddle–zero incidences at $a_z$ is exactly $2\cdot\frac{4/(3\pi)}{1/\pi}=\frac83$. This needs only that a.s. no saddle–saddle connection occurs.
+  - Hence $\mathbb EN_z\le8/3$, with equality iff the dual graph $D$ a.s. has no loops (a saddle with both descending separatrices into one zero) and no multiple edges (two saddles joining the same pair of zeros).
+  - Consequence: at least $1/6$ of basins have at most 2 boundary saddles.
+  - So the open part is purely structural: does $D$ have loops or multi-edges with positive probability?
+  - A degree-2 maximum of $S$ would give a double edge, and so $\mathbb EN_z<8/3$.
+  - A numerical test (square lattice of cell area $\pi$ with two adjacent zeros pushed apart) produced no double edge. It did produce skeleton loops and single-saddle basins, which do not affect $N_z$.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W4309583150 (Abreu) → 11; fulltext "gradient flow" "Gaussian entire function" basins → 7.
+  - arXiv:
+    - abs:basins AND abs:gaussian AND abs:zeros → 11
+    - abs:basin AND abs:zeros AND cat:math.PR → 12
+    - abs:saddle AND abs:gaussian AND abs:entire → 8
+    - abs:critical AND abs:points AND abs:gaussian AND abs:entire → 33
+    - abs:saddle AND abs:points AND abs:gaussian AND cat:math.PR → 27
+    - abs:spectrogram AND abs:maxima → 9
+  - zbMATH: "basins gradient flow Gaussian entire function" → 1 (NSV); "transportation random zeroes gradient flow" → 1.
+  - Web: two gradient-flow phrasings → 5 each.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high; key difficulty=deciding whether two zeros can be joined by two distinct saddles (a degree-2 maximum) on an open set of configurations;
+  suggested angle=
+  - Use positive-probability local approximation of any entire $g$ by the GEF, plus structural stability of saddle-to-sink connections. Then a single explicit entire $g$ whose $\log|g|-|z|^2/2$ has a lens "zero–saddle–zero–saddle" around a maximum disproves $8/3$.
+  - Otherwise prove that $D$ is a.s. simple, perhaps via the flux identity $\operatorname{Area}(M(p))=\frac12\sum(\text{angles at zero corners})$.
+
+### P037-Q4: Tails of the number $N_z$ of neighbouring basins
+- Statement: find the order of decay of $\mathbb P(N_z>N)$ as $N\to\infty$.
+- Status: STILL OPEN
+- Evidence: No paper studies it (NSV citers and Abreu citers screened).
+- Most recent confirmation of openness: only the source, NSV 2007 Question 12.4. No later mention found.
+- Best known results now:
+  - Nothing proved.
+  - **Own heuristics (unverified):**
+    - A zero surrounded by $N$ zeros at distance $\approx1$, a $z(z^N-1)$-type overcrowding, costs about $e^{-\frac12N^2\log N}$ (Krishnapur overcrowding), so $\mathbb P(N_z\ge N)\ge e^{-CN^2\log N}$.
+    - Long basins (diameter tail $e^{-R(\log R)^{3/2}}$, NSV Thm 1.2) with $\asymp R$ neighbours along the tentacle would give the much larger lower bound $e^{-CN(\log N)^{3/2}}$.
+    - No upper bound is known.
+- Searches done (2026-12-06): as in P037-Q3, plus the web search "gradient flow … tail number of neighbouring basins answer" → 5, none relevant.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=upper bound: one must show that many boundary saddles force a long or large-perimeter basin;
+  suggested angle=check whether NSV's long-basin construction (§9) has $\gtrsim$ diameter-many neighbours. If so, the lower bound $e^{-CN(\log N)^{3/2}}$ is rigorous, and the conjectural answer becomes "same as the diameter tail".
+
+### P037-Q5 / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails
+- Statement: for a Palm-typical local maximum $p$ of $U$, show $\mathbb EM=8$, where $M$ is the number of basins whose closures contain $p$, and find the decay of $\mathbb P(M>m)$.
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - Abreu 2022 (as above): maximum density $1/(3\pi)$ and saddle density $4/(3\pi)$. Identity (2), $\mathbb EM=8$, is explicitly left open there.
+  - No citer treats the tails.
+- Most recent confirmation of openness: Abreu 2022 (quote in P037-Q3).
+- Best known results now:
+  - **Own observation:** mass transport gives mean $S$-degree $2\cdot\frac{4/(3\pi)}{1/(3\pi)}=8$ exactly, assuming a.s. no saddle connections. $M\le\deg_S(p)$, with equality unless the same basin touches $p$ in two different corners. That happens only if $p$ is a cut vertex of $S$, or $S$ has a bridge (a loop of $D$) at $p$.
+  - So $\mathbb EM=8$ iff these configurations a.s. do not occur.
+  - Tails: nothing proved. Heuristic lower bound $e^{-Cm^2}$: a hole of radius $r$ with $\approx er^2$ zeros on its edge, as in the Ghosh–Nishry conditional picture, and one maximum inside. This matches NSV's $z^n-1$ suggestion.
+- Searches done (2026-12-06): as in P037-Q3.
+- Attack assessment: precision=semi (the mean is precise; "tails" is open-ended); tractability in a 2-day intense effort=medium (mean) / low (tails); key difficulty=excluding cut vertices or bridges of $S$ a.s., or exhibiting one stably;
+  suggested angle=same explicit-configuration and structural-stability approach as P037-Q3 (the two are dual).
+
+### P037-Q6 / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton
+- Statement: Are there non-trivial embedded finite configurations of the skeleton $S$ (a planar multigraph with loops) that a.s. never occur? Equivalently, is every finite configuration realized with positive probability?
+- Status: STILL OPEN
+- Evidence: No paper addresses realizability. HPZ (2021) and Abreu (2022) give only averages.
+- Most recent confirmation of openness: ICM 2010 (P067 §2.2.3): "We do not know whether there are any non-trivial topological restrictions on finite parts of the skeleton that hold almost surely." No later statement found.
+- Best known results now:
+  - Only averaged constraints: mean $S$-degree 8 and mean face degree $8/3$ (from Abreu's densities and Euler's formula).
+  - **Own observation (numerics):** loops of $S$ occur, as a saddle whose two ascending separatrices end at the same maximum around a single-saddle basin. Example: square lattice of cell area $\pi$ with two adjacent zeros moved to $\pm1.3$.
+  - The configuration is structurally stable, so by local approximation of entire functions by the GEF it has positive probability.
+  - This is consistent with NSV's remark that "the graph may have multiple edges and loops".
+- Searches done (2026-12-06):
+  - arXiv: abs:skeleton AND abs:gradient AND abs:flow AND abs:random → 0.
+  - zbMATH: "gravitational allocation zeros" → 0.
+  - Web: "gradient flow … skeleton topology … answer" → 5; "gravitational allocation … skeleton possible graphs characterization … resolved" → 5 (ICM, HPZ, PNAS, ETH notes).
+- Attack assessment: precision=semi ("non-trivial restriction" needs formalising); tractability in a 2-day intense effort=medium; key difficulty=realizability for all patterns needs a constructive local "gluing" of gradient-flow pieces under the constraint $\Delta U=-2$ (flux identity: mountain area $=\frac12\sum$ zero-corner angles);
+  suggested angle=reduce to deterministic realizability for $\log|p|-\frac12|z|^2$ with $p$ polynomial, via local approximation and structural stability. Then test the candidate obstructions numerically: degree-1 or degree-2 maxima, bridges, cut vertices.
+
+### P037-Q7: Skeletons realized for $N$ uniform points on the sphere
+- Statement: describe all skeletons of the gradient flow of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$ on $\widehat{\mathbb C}$ that occur with positive probability for i.i.d. uniform $a_1,\dots,a_N$.
+- Status: STILL OPEN
+- Evidence: Holden–Peres–Zhai, "Gravitational allocation for uniform points on the sphere", Ann. Probab. 49 (2021), DOI 10.1214/20-aop1452, arXiv:1704.08238. They prove $\mathbb E[\#\text{maxima}]=\Theta(N/\log N)$ and expected allocation distance $O(\sqrt{\log N})$. Quote: "The theorem addresses a question of Nazarov, Sodin, and Volberg [Question 12.6]". This is a quantitative answer only; there is no characterization.
+- Most recent confirmation of openness: HPZ 2021 answer only the counting aspect; the web search finds no characterization (2026-12-06).
+- Best known results now:
+  - $N/(C\log N)\le\mathbb E[\#\max]\le CN/\log N$ (HPZ).
+  - **Own observation:** Euler on the sphere gives $\#\text{saddles}=N+\#\max-2$, so the mean number of boundary saddles per basin is $2+\Theta(1/\log N)$.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W2080797741 → 71 (HPZ found).
+  - arXiv: abs:allocation AND abs:zeros AND abs:gaussian → 69; abs:allocation AND abs:zeros AND cat:math.PR → 22.
+  - Web: "gravitational allocation uniform points sphere skeleton possible graphs characterization Question 12.6 Nazarov Sodin Volberg resolved" → 5 (HPZ, PNAS, ICM, ETH notes).
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (small $N$) / low (full characterization); key difficulty=finite-dimensional, but the configuration space is large and the answer may be "all connected sphere multigraphs with $N$ faces";
+  suggested angle=exhaustive numerics for $N\le6$ (sample configurations, compute critical points and separatrices). Conjecture a characterization, then prove sufficiency by explicit perturbative constructions.
 
 ### P038-Q1: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
 - Statement: Find a single method, ideally the real-variable Hilbert-transform method of Havin–Mashreghi–Nazarov, that proves both:
@@ -513,6 +749,57 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
   - WebSearch "[lab name] Kakeya conjecture local smoothing Bochner-Riesz proof October 2026 verification experts reaction Lean formalization" (5).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for an independent proof, medium for partial verification; key difficulty=the claimed proof uses a new tool (a quaternionic Monge–Ampère PDE) that experts have not yet checked; suggested angle=check the n = 2 case of the Oct 2026 preprint's critical annular estimate against Guth–Wang–Zhang, and check that the Lean statements match the conjecture.
 
+### P064-Q1 / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
+- Statement: For every real compactly supported $h\in C^1(\mathbb R^2)$, $h\not\equiv0$, is $(n(R,h)-\mathbb En(R,h))/\sigma(R,h)\to N(0,1)$?
+- Status: STILL OPEN
+- Evidence:
+  - Krishnapur–Yogeshwaran, "Stationary random measures: covariance asymptotics, variance bounds and central limit theorems", Indian J. Pure Appl. Math. 2026, DOI 10.1007/s13226-026-01080-9, arXiv:2411.08848v2 (Aug 2026).
+  - Their Hölder-class CLT for GEF zeros still requires $\operatorname{Var}\ge CL^{-2\alpha+\varepsilon}$, i.e. the NS power gain.
+  - No other citer of P064 (63) or P067 (38) goes below the power-gain threshold.
+  - Zhu–Guo arXiv:2610.23697 (2026) prove sum rules for truncated correlations; this is not a CLT.
+- Most recent confirmation of openness: Krishnapur–Yogeshwaran 2026: "we cannot yet claim that Theorem … is a generalization of [NS11, Theorem 1.2] … The variance lower bound assumption need not hold always."
+- Best known results now:
+  - Normal if $h\in C^{1+\delta}_0$.
+  - Normal if $h\in C^1_0$ and $\sigma>R^{-1+\varepsilon}$ (NS Thm 1.2).
+  - Normal if $h\in W^2_2$ (Sodin–Tsirelson CLT plus NS footnote 1).
+  - **Own observation (reduction):** by the variance formula, $R^2\sigma^2\gtrsim\int_{|\lambda|<R}|\lambda|^4|\hat h|^2\to\|\Delta h\|_2^2$. So for $h\notin W^2_2$ one has $R\sigma(R,h)\to\infty$ automatically. Q1 is therefore exactly the $\alpha=1$ case of Q2, restricted to $C^1$.
+  - Test case: $h=|x|\psi$ (Lipschitz) has $\sigma^2\asymp R^{-2}\log R$; for $C^1$ examples like $|x|(\log\frac1{|x|})^{-1/2}\psi$, $\sigma^2\asymp R^{-2}\log\log R$.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W1792499074 → 63; cites:W2158396684 → 38; fulltext "asymptotic normality holds for all functions" → 2 (P064, P067 only).
+  - arXiv:
+    - abs:"linear statistics" AND abs:"Gaussian entire" → 3 (Zhu–Guo 2026, Błaszczyszyn–Yogeshwaran–Yukich, NS CMP 2012)
+    - abs:"asymptotic normality" AND abs:zeros AND abs:gaussian AND cat:math.PR → 10, none relevant
+  - zbMATH: "asymptotic normality linear statistics zeros Gaussian entire" → 0.
+  - Web: "asymptotic normality linear statistics zeros Gaussian entire function C^1 test function threshold solved counterexample Nazarov Sodin question" → 5 (P064, P067, ST I only); a second phrasing on the C¹ CLT → 5, none.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=at $\sigma=R^{-1+o(1)}$ the Bernstein-block errors in NS are of the same order as $\sigma$; one needs cumulant bounds controlled by the variance itself;
+  suggested angle=prove $|\kappa_m(n(R,h))|\le C_m R^{-(m-2)}\operatorname{Var}n(R,h)$ for Lipschitz $h$. The variance comes from $\asymp\log R$ dyadic frequency shells with weakly dependent contributions, so a martingale or shell-decomposition CLT is natural. Try $h=|x|\psi$ first.
+
+### P064-Q2 / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$?
+- Statement: For $0<\alpha\le1$ and real $h\in C^\alpha_0(\mathbb R^2)$, does $R^{\alpha}\sigma(R,h)\to\infty$ imply asymptotic normality of $n(R,h)$?
+- Status: STILL OPEN
+- Evidence: As for P064-Q1. Krishnapur–Yogeshwaran 2026 keep the power-gain hypothesis. No counterexample with $R^\alpha\sigma\to\infty$ exists in the literature.
+- Most recent confirmation of openness: Krishnapur–Yogeshwaran 2026 (quote in P064-Q1). ICM 2010: "or whether the condition $r^{2\alpha}\operatorname{Var}n(r,h)\to\infty$ is already sufficient".
+- Best known results now:
+  - Sufficient: $R^\alpha\sigma\ge R^\varepsilon$ (NS Thm 1.2).
+  - Sharpness: $|x|^\alpha\psi$ ($0<\alpha<1$) has $R^\alpha\sigma\asymp1$ and is abnormal (NS §5).
+  - Nothing is known between bounded and power growth of $R^\alpha\sigma$.
+- Searches done (2026-12-06): as in P064-Q1.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=deciding between a proof and a counterexample built from sparse superpositions $\sum_j c_j|x-x_j|^\alpha\psi_j$ with slowly growing $R^\alpha\sigma$ (variance dominated by $O(1)$ zeros near a few points along subsequences);
+  suggested angle=first try the counterexample. Choose singularities at scales $R_k\to\infty$ so that, along $R=R_k$, a single point singularity carries a fixed fraction of the variance. A non-Gaussian limit along that subsequence would answer the question negatively.
+
+### P064-Q3 / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$
+- Statement: For $-1<\alpha<0$ and compactly supported $h\in L^2$ of negative Hölder–Zygmund order $\alpha$ with $\sigma(R,h)>R^{-\alpha+\varepsilon}$, is $n(R,h)$ asymptotically normal?
+- Status: STILL OPEN
+- Evidence:
+  - Nazarov–Sodin, CMP 310 (2012), arXiv:1005.4113 (P063), prove normality for bounded $h$ with $\sigma\ge R^\delta$, but not for unbounded $h$.
+  - Krishnapur–Yogeshwaran 2026 treat only $\alpha\in[0,1]$.
+  - No paper treats negative smoothness for GEF zeros.
+- Most recent confirmation of openness: ICM 2010: "we believe that the assertion … can be extended to functions $h\in C^\alpha\cap L^2_0$ with $-1<\alpha<0$ but our current techniques seem insufficient". No later statement found; KY 2026 implicitly confirms it by covering only $\alpha\ge0$.
+- Best known results now: $\alpha=0$ (bounded $h$) is covered by NS Thm 1.2 / P063. Nothing for $\alpha<0$.
+- Searches done (2026-12-06): as in P064-Q1.
+- Attack assessment: precision=semi (the class $C^\alpha$, $\alpha<0$, is not defined in the source); tractability in a 2-day intense effort=medium; key difficulty=the clustering/cumulant method needs $\|h\|_\infty$;
+  suggested angle=truncate $h=h\mathbf 1_{|h|\le R^\gamma}+h\mathbf 1_{|h|>R^\gamma}$. Apply the bounded-$h$ CLT with $\|h\|_\infty$-explicit constants to the first part, and kill the second with the exact variance formula (NS Thm 1.1).
+
 ### P065-Q1: Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)
 - Statement: For ρ_λ(ξ, τ) = (1 − |ξ|²/τ²)₊^λ on ℝ^{d+1}:
   - (a) ρ_λ ∈ M_p for λ > d(1/p − 1/2) − 1/2 and 1 < p < 2d/(d+1);
@@ -554,6 +841,24 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
   - The WebSearch listed under P065-Q1 surfaced arXiv:1701.06637, §8.1.
 - Attack assessment: precision=precise (Seeger's formulation); tractability in a 2-day intense effort=low; key difficulty=bounding tangencies of spheres for general, non-product families; suggested angle=try to remove the product assumption from Cladek's multiple-intersection lemma in d = 4, 5.
 
+### P067-Q10: Zeros as weakly correlated perturbations of the lattice
+- Statement: find a translation-invariant perturbation $\xi:\sqrt\pi\mathbb Z^2\to\mathbb C$ with $\{\gamma+\xi(\gamma)\}\overset d=\mathcal Z$, good tails of $|\xi(0)|$, and correlations of $\xi(\gamma),\xi(\gamma')$ decaying in $|\gamma-\gamma'|$.
+- Status: STILL OPEN
+- Evidence:
+  - No construction with decorrelation is known. Sodin–Tsirelson II (and ICM Thm 2.1) give only existence via Hall–Rado, which is non-local.
+  - ESY 2026 show that even factor matchings attaining the optimal tail are open for i.i.d. perturbed lattices: "We do not know whether it is possible to construct a perfect factor matching … which attains the hole probability".
+- Most recent confirmation of openness:
+  - Sodin–Tsirelson II: "Probably, $\xi_{k,l}$ can be chosen as to be nearly independent on large distances."
+  - ICM 2010: "It would be interesting to find a version of Theorem 2.1 with weakly correlated perturbations".
+  - The ESY 2026 open-problems section implicitly confirms it (no factor constructions).
+- Best known results now: existence with tails $e^{-cR^4/\log R}$, without correlation control. The NSV gradient allocation is a factor (local in $F$), with tails $e^{-cR^{8/5}}$ for the sink distance; its decorrelation is not quantified.
+- Searches done (2026-12-06):
+  - OpenAlex: fulltext "perturbed lattice" "Gaussian entire function" → 26.
+  - arXiv: abs:"perturbed lattice" AND abs:zeros → 16; abs:"perturbed lattices" AND abs:hyperuniform → 6.
+  - Web: "zeros of Gaussian entire function as weakly correlated perturbations of the lattice factor matching decorrelated perturbation Sodin Tsirelson" → 5 (ST II, Sodin survey math/0410343, ICM text); an earlier phrasing → 5.
+- Attack assessment: precision=semi ("weakly correlated" is unquantified); tractability in a 2-day intense effort=low; key difficulty=locality of the matching is exactly what Hall-type arguments lose;
+  suggested angle=start from a factor allocation (NSV basins, or Sodin–Tsirelson's local construction) and quantify the covariance decay of the displacement field. Even polynomial decay with $e^{-cR^{8/5}}$ tails would be new.
+
 ### P067-Q14: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics
 - Statement: Determine $\limsup_{n\to\infty}n^{-2}\max_{g\in\mathcal H_n}N(g)$, where $N(g)$ is the number of connected components of the nodal set of a degree-$n$ spherical harmonic. The paper also quotes bounds for nodal domains.
 - Status: STILL OPEN
@@ -593,6 +898,105 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 - Searches done: arXiv `au:Canzani AND au:Hanin` 5; P067 citing works (38); OpenAlex full-text "random plane wave" 97 (titles scanned). Dec 6, 2026.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low (deterministic version), medium (writing up the random-window version); key difficulty=no tools exist for individual deterministic eigenfunctions;
   suggested angle=state and prove the random-window version for generic metrics near the round one by checking the Canzani–Hanin hypotheses and applying NS16.
+
+### P067-Q4: Number of zeros conditioned on the hole event
+- Statement: find the asymptotics of $\mathbb E[n(R)\mid n(r)=0]$ for $R\ge r$ as $r\to\infty$, e.g. $R=\lambda r$.
+- Status: SOLVED (to leading order)
+- Evidence:
+  - Ghosh–Nishry, "Gaussian complex zeroes on the hole event: the emergence of a forbidden region", Comm. Pure Appl. Math. 72 (2019), DOI 10.1002/cpa.21800, arXiv:1609.00084, Zbl 1417.30002.
+  - Thm 1: $\mathbb E[n(\varphi;r)\mid n(r)=0]=r^2\int\varphi\,d\mu_0+O(r\log^2r)$ for smooth $\varphi$, with $\mu_0=e\,m_{\{|w|=1\}}+\mathbf 1_{\{|w|\ge\sqrt e\}}\frac{dm}{\pi}$.
+  - Thm 2: the annulus $r<|z|<\sqrt e\,r$ is asymptotically zero-free.
+  - Hence $\mathbb E[n(\lambda r)\mid n(r)=0]=(\max(e,\lambda^2)+o(1))r^2$ for fixed $\lambda>1$.
+  - The abstract says "this answers a question posed by Nazarov and Sodin".
+  - Generalized to power-exponential weights by Du, Int. J. Math. 2026, DOI 10.1142/s0129167x26500588, arXiv:2602.24193 ("generalizes the remarkable discovery of Ghosh and Nishry for the Gaussian entire function").
+- Most recent confirmation of openness: n/a (solved). The finer behaviour at the edge $|z|=r$ (profile and fluctuations of the singular part) is listed as remaining in Ghosh–Nishry's survey, Constr. Approx. 2018, arXiv:1810.03268.
+- Best known results now: as above, with error $O(r\log^2r)$ for smooth statistics. The conditional measure given $n(r)=\lfloor pr^2\rfloor$ is $\mu_p$ (same paper and survey).
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W2516520039 → 24; fulltext "hole probability" "quadrature domain" → 22 (includes Du 2026).
+  - arXiv: abs:"hole event" AND abs:zeros → 36 (relevant: NW 2020, Nishry thesis); abs:"forbidden region" AND abs:zeros → 31 (relevant: GN 2016, NW 2020, Du 2026).
+  - zbMATH: "hole probability Gaussian entire function" → 5.
+  - Web: "hole probability Gaussian entire function zeros general domain … conditional expected number of zeros" → 5.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (solved); key difficulty=—;
+  suggested angle=not a target.
+
+### P067-Q5: Hole probability for general domains and the dependence of $\kappa(G)$ on $G$
+- Statement: For a large class of bounded domains $G$, show $\log\mathbb P\{n(rG)=0\}=-(\kappa(G)+o(1))r^4$ with $\kappa(G)>0$, and determine $\kappa(G)$.
+- Status: SOLVED (for Jordan domains with piecewise $C^2$ boundary without cusps)
+- Evidence:
+  - Nishry–Wennman, "The forbidden region for random zeros: appearance of quadrature domains", Comm. Pure Appl. Math. (2023/24), DOI 10.1002/cpa.22142, arXiv:2009.08774.
+  - Main theorem: the asymptotics hold with $\kappa(G)$ given by an explicit potential-theoretic minimization (balayage / obstacle problem). The conditional zero-free "forbidden region" is a quadrature domain.
+  - For "disk-like" domains $\kappa(G)=\frac{e^2}{4}r_G^4$, with $r_G$ the conformal radius.
+  - Related: Charlier–Lenells, "Balayage of measures: behavior near a corner", Rev. Mat. Iberoam. 2026, DOI 10.4171/rmi/1617, and "… near a cusp", Potential Anal. 2025, DOI 10.1007/s11118-025-10212-5. This is potential theory relevant to irregular domains, not a hole theorem.
+- Most recent confirmation of openness: n/a. NW: "It is plausible that this result should hold even under less restrictive regularity conditions" (cusps or non-Jordan domains remain).
+- Best known results now: as above. Note the $3e^2/4$ typo (header): $\kappa(\mathbb D)=e^2/4$.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W3087519682 → 17; fulltext "hole probability" "quadrature domain" → 22.
+  - arXiv: abs:"hole probability" AND abs:zeros → 13 (Wu–Xie 2024 on Riemann surfaces, Buckley–Massaneda–Ortega-Cerdà, Nishry ×3, …); abs:"forbidden region" AND abs:zeros → 31.
+  - zbMATH: "hole probability Gaussian entire function" → 5.
+  - Web: "hole probability … general domain shape kappa(G) resolved quadrature domain" → 5 (ICM, Nishry 2010, NW, GN, GN survey).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (solved); key difficulty=—;
+  suggested angle=not a target (domains with cusps would be a residual question).
+
+### P067-Q6: Exact constants in the Jancovici–Lebowitz–Manificat law
+- Statement: For $\alpha\in(\frac12,2]$ and $\delta>0$, show that $\lim_{r\to\infty}r^{-\varphi(\alpha)}\log\mathbb P\{|n(r)-r^2|>\delta r^\alpha\}$ exists and compute it, where $\varphi(\alpha)=2\alpha-1$ on $(\frac12,1]$ and $3\alpha-2$ on $[1,2]$.
+- Status: PARTIALLY SOLVED
+- Evidence:
+  - $\alpha=2$: Ghosh–Nishry CPAM 2019, Thm 6 (arXiv v2 numbering): $\mathbb P\{n(r)=\lfloor pr^2\rfloor\}=\exp(-Z_pr^4+O(r^2\log^2r))$ for each fixed $p\ne1$, where $Z_p=|\int_p^{q(p)}x\log x\,dx|$ and $p(\log p-1)=q(\log q-1)$.
+    - The limit is then $-\min(Z_{1-\delta},Z_{1+\delta})$ (only $-Z_{1+\delta}$ if $\delta\ge1$).
+    - This deduction is my own and needs the error term to be locally uniform in $p$; it is not stated in this form.
+  - $\alpha\in(\frac43,2)$: Ghosh–Nishry survey (arXiv:1810.03268), Thm JLM-ext: $\mathbb P[n(R)=\lfloor R^2+bR^a\rfloor]=\exp(-\frac{2|b|^3}{3}R^{3a-2}(1+o(1)))$. This suggests the limit $-2\delta^3/3$; the tail version again needs uniformity in $b$.
+  - $\alpha\in(1,\frac43]$: only the lower bound.
+  - $\alpha\in(\frac12,1]$: only NSV's exponent bounds, $e^{-r^{\varphi\pm\varepsilon}}$ (NSV, CMP 2008, arXiv:0707.3863).
+- Most recent confirmation of openness: GN survey (2018), on $\alpha\in(1,2)$: "The lower bound in the above asymptotics can, in fact, be shown to hold for $a\in(1,2)$, and it is plausible that the results hold in this range." On $\alpha=1$: "It seems that no such expression is known for $a=1$". Later JLM-type work is for other models: Nishry–Yakir, hierarchical Coulomb gas, PMP 2025, DOI 10.2140/pmp.2025.6.1245.
+- Best known results now:
+  - $\alpha=2$: constants $Z_{1\pm\delta}$.
+  - $(\frac43,2)$: $2\delta^3/3$ (point probabilities).
+  - $(1,\frac43]$: lower bound $-2\delta^3/3$.
+  - $\alpha\le1$: exponents only.
+  - Conjectural for $\alpha\in(\frac12,1)$: $-\delta^2/(2c_1)$, where $\operatorname{Var}n(r)\sim c_1r$ and $c_1=\zeta(3/2)/(4\sqrt\pi)$ (Forrester–Honner).
+- Searches done (2026-12-06):
+  - OpenAlex: fulltext "Jancovici-Lebowitz-Manificat" → 30 (GEF-relevant: NW, GN; others are Coulomb gas or Ginibre); cites:W2516520039 → 24.
+  - arXiv:
+    - abs:Jancovici AND abs:Lebowitz → 5 (NSV JLM, GN survey, Nishry–Yakir 2024, Thoma 2022, Ganguly–Sarkar 2019)
+    - abs:"moderate deviations" AND abs:zeros AND abs:gaussian → 8
+    - abs:"large deviations" AND abs:"entire function" → 2
+  - Web: two phrasings → 5 each, none new.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high for $\alpha\in(\frac12,1)$, low for $\alpha\in(1,\frac43]$; key difficulty=moderate range: cumulant bounds for $n(r)$ with explicit $m$-dependence; intermediate range: an upper bound matching GN's lower bound;
+  suggested angle=Statulevičius' lemma. If $|\kappa_m(n(r))|\le(m!)^{1+\gamma}C^mr$, the Gaussian MDP holds for $\alpha<\frac12+\frac1{2+4\gamma}$; $\gamma=0$ covers the whole range $(\frac12,1)$. Extract such bounds from Nazarov–Sodin strong clustering (CMP 2012), tracking the $k$-dependence of the clustering constants.
+
+### P067-Q7: Tsirelson's moderate deviations under the natural condition $t/r\to0$
+- Statement: For $h\in C^2_0$, does $\log\mathbb P\{r\,\bar n(r,h)>t\sigma\|\Delta h\|_2\}=(1+o(1))\log\bar\Phi(t)$ hold whenever $t\to\infty$ and $t/r\to0$, rather than under $t\log^2r/r\to0$?
+- Status: STILL OPEN
+- Evidence: Tsirelson, "Linear response and moderate deviations: hierarchical approach. V", arXiv:1909.03238 (2019). His (1.6) restates the GEF result under the same $\log^2r$ condition. No later paper removes it.
+- Most recent confirmation of openness: Tsirelson V (2019), the latest in the series, still assumes $(c\log^2r)/r\to0$. OpenAlex full-text search finds no later GEF moderate-deviation result.
+- Best known results now: Gaussian MDP for $t\ll r/\log^2r$ (Tsirelson). For $t/r\to0$ but $t\gtrsim r/\log^2r$, only Sodin's Offord-type exponential bound is available (see P067-Q8).
+- Searches done (2026-12-06):
+  - OpenAlex: fulltext "moderate deviations" Tsirelson "Gaussian entire function" → 10 (latest GEF-specific: Tsirelson V 2019; others are determinantal or hyperuniformity papers).
+  - arXiv: abs:"moderate deviations" AND abs:zeros AND abs:gaussian → 8.
+  - Web: "Tsirelson moderate deviations Gaussian entire function zeros t/r → 0 resolved" → 5, none.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Tsirelson's hierarchical scheme loses $\log^2r$ in the decoupling scale; one needs cumulants $\kappa_m$ of $r\,n(r,h)$ bounded like $m!\,C^m r^{-(m-2)}$ with no logs;
+  suggested angle=try direct cumulant bounds via the Wiener-chaos representation of $\log|F|$. Smooth linear statistics are $\frac1{2\pi}\int\Delta h\log|F|$, which is an explicit chaos expansion.
+
+### P067-Q8: Large and huge deviations for smooth linear statistics ($t\gtrsim r$)
+- Statement: For $h\in C^2_0$, determine the order (ideally the rate function) of $\log\mathbb P\{r|\bar n(r,h)|>t\}$ when $t\asymp r$ and when $t\gg r$.
+- Status: STILL OPEN
+- Evidence:
+  - No unconditional large-deviation result for smooth linear statistics of GEF zeros was found.
+  - Ghosh–Nishry CPAM 2019 (Thms 3 and 8, arXiv v2 numbering) prove only **conditional** deviation inequalities, given the hole event $H_r$ or $\{n(r)=\lfloor pr^2\rfloor\}$ with $p\ne1$: $\mathbb P(|n(\varphi;r)-r^2\!\int\!\varphi\,d\mu_p|\ge\lambda\mid\cdot)\le\exp(-C_p\lambda^2/\|\nabla\varphi\|_2^2+C_\varphi r^2\log^2r)$ for $\lambda<C'r^2$.
+  - Their truncated-polynomial / Zeitouni–Zelditch-functional technique strongly suggests rate $r^4$ for macroscopic deviations ($\lambda\asymp r^2$, i.e. $t\asymp r^3$), but this is not stated unconditionally.
+  - Sodin's Offord-type estimate (Math. Res. Lett. 7 (2000)) gives $\mathbb P(|n(r,h)-\mathbb En(r,h)|>\lambda)\le C\exp(-c\lambda/\|\Delta h\|_{L^1})$ with absolute constants. It predates the ICM survey, so the survey's authors did not count it as such a result.
+- Most recent confirmation of openness: ICM 2010: "until now, there have been no results about large or huge deviations for smooth linear statistics of random complex zeroes when $t$ is comparable or much larger than $r$." No later unconditional result was found (GN 2019, the GN survey 2018, OpenAlex and arXiv searches).
+- Best known results now:
+  - Only the Offord-type upper bound $\exp(-ct/r)$ (in the $t$-normalization, $\lambda\asymp t/r$).
+  - Conditional analogues (GN 2019).
+  - Heuristically $\log\mathbb P\asymp-\lambda^2$ for $r\log r\ll\lambda\lesssim r^2$; the regime $1\lesssim\lambda\lesssim r\log r$ ($r\lesssim t\lesssim r^2\log r$) is completely open.
+- Searches done (2026-12-06):
+  - arXiv: abs:"large deviations" AND abs:"linear statistics" AND abs:zeros → 1; abs:"large deviations" AND abs:"entire function" → 2.
+  - OpenAlex: fulltext "moderate deviations" Tsirelson "Gaussian entire function" → 10; cites:W2516520039 → 24.
+  - zbMATH: "hole probability Gaussian entire function" → 5.
+  - Web: "large deviations smooth linear statistics zeros Gaussian entire function" → 5, none new.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (order of the exponent for $t\asymp r$); key difficulty=at $t\asymp r$ the deviation $\lambda\asymp1$ is microscopic in total charge but must be produced coherently over the support of $h$;
+  suggested angle=a lower bound via an explicit Gaussian shift of the coefficients ($\log|F|\to\log|F|+$ a harmonic correction, with cost from Cameron–Martin). For the upper bound, run GN's truncated-polynomial argument unconditionally (the case $p=1$), with the $O(r^2\log^2r)$ error made local.
 
 ### P069-Q1: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
 - Statement: if \(H_\mu:L^2(\mu)\to L^2(\nu)\) is bounded, must the pivotal condition \(\sum_\alpha P_{I_\alpha}(\chi_{I\setminus I_\alpha}\mu)^2\nu(I_\alpha)\le P\mu(I)\) (and its dual) hold?
@@ -720,6 +1124,55 @@ Counts: STILL OPEN: 29, PARTIALLY SOLVED: 11, UNCLEAR: 12, SOLVED: 9 (total 61).
 - Best known results now: \(n=1\) and \(n=d-1\) only, plus the claimed AD-regular case.
 - Searches done: OpenAlex citing P086 (61); OpenAlex full text "David-Semmes problem" (24); grep of the unrefereed 2026 preprint for lower-density and non-AD-regular statements (none); 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=(b) needs a maximum principle for \(R^*\) in codimension > 1, or a new bypass; suggested angle=check whether an unrefereed 2026 preprint's bypass adapts to the ENV/Pajot reduction.
+
+### P090-Q1: Range of Gaussian Taylor series in the critical regime (Question 1.4)
+- Statement: If $a_k$ "decays regularly" with $\sum|a_k|^2<\infty$ and $\sum|a_k|/\sqrt k=\infty$, is $F(\mathbb D)=\mathbb C$ a.s. for $F=\sum\xi_ka_kz^k$ with i.i.d. standard complex Gaussian $\xi_k$?
+- Status: UNCLEAR. The claimed solution is in an unrefereed preprint, and "decaying regularly" is vague.
+- Evidence:
+  - Nishry–Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380 (v2). Still a preprint: no journal version found; OpenAlex lists it as arXiv only, with 0 citers.
+  - Thm 1.4: every unbounded critical-regular GAF ($a_n=n^{-1/2}(\log(n+1))^{-\beta}\omega(\log(n+1))$, $\beta\in[\frac12,1]$, $\omega$ slowly varying) satisfies $F(\mathbb D)=\mathbb C$ a.s.
+  - They also show that the image of any unbounded rotation-invariant random Taylor series is dense.
+- Most recent confirmation of openness:
+  - What remains open, per Nishry–Paquette 2024: the Rademacher analogue (their Question 1.9) and Kahane's general dichotomy for irregular $a_k$.
+  - No other later paper addresses Question 1.4: P090 has 20 citers, and NNS 2015 (AFST) handles the angular distribution of zeros instead.
+- Best known results now: the regular-variation case is answered positively (NP, unrefereed). For $\sum|a_k|^2=\infty$, every value is taken with $\sum(1-|w|)=\infty$ (P090 Thm 1.3). The Hadamard-gap case is covered via Murai.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W1975783709 → 20; cites:W4393335979 → 0; fulltext "random Taylor series" Kahane "onto" → 4; fulltext "Rademacher Fourier series" → 22.
+  - arXiv:
+    - abs:"random Taylor series" AND abs:range → 3 (NP 2024, Nguyen–Vu, Nishry thesis)
+    - abs:"random analytic functions" AND abs:image AND abs:plane → 1 (NP)
+    - abs:Kahane AND abs:random AND abs:Taylor → 3
+  - MathOverflow: "random Taylor series range Kahane" → 0.
+  - Web: Nishry–Paquette journal-status search → 5, arXiv only.
+- Attack assessment: precision=semi ("decaying regularly"); tractability in a 2-day intense effort=n/a (essentially answered by NP); key difficulty=—;
+  suggested angle=not a target. A refereed version of NP, or checking their branching-process argument, would settle the status.
+
+### P090-Q2: Sharp exponent in the distributional inequality for Rademacher Fourier series
+- Statement: determine the optimal $\kappa^*$ such that $\int_Q|f|^2\,d\mu\le\exp(C\log^{\kappa}\frac2{\mu(E)})\int_E|f|^2\,d\mu$ holds for all $f\in L^2_{RF}$ and $E\subset Q$ with $\mu(E)>0$, for every $\kappa>\kappa^*$. Known: $2\le\kappa^*\le6$.
+- Status: STILL OPEN
+- Evidence:
+  - No improvement of the exponent 6 found. Later users still quote it:
+    - NNS 2015, AFST 25 (2016), arXiv:1507.02340: "$(Cp)^{6p}$", "$\exp(-c\lambda^{1/6})$";
+    - "Inequalities concerning maximum modulus and zeros of random entire functions", Proc. Edinb. Math. Soc. 2023, DOI 10.1017/s0013091523000639, arXiv:2012.07453 (uses $\log^6$);
+    - Kawada, arXiv:2610.11324 (2026), Erdős Problem #522 (uses $(Cp)^{6p}$).
+  - Klurman–Lamzouri–Munsch (arXiv:2306.07156) use the result for Fekete polynomials without improving it.
+- Most recent confirmation of openness:
+  - Only implicit. Kawada 2026 still uses $(Cp)^{6p}$.
+  - The source states: "The power 6 on the RHS is not the best possible, but we will show that it cannot be replaced by any number less than 2."
+- Best known results now: $\kappa^*\in[2,6]$, equivalently $\int|\log|f||^pd\mu\le(Cp)^{6p}$, versus the example's $(cp)^{2p}$.
+- Searches done (2026-12-06):
+  - OpenAlex: cites:W1975783709 → 20; fulltext "Rademacher Fourier series" → 22 (screened).
+  - arXiv:
+    - abs:"Rademacher Fourier" → 1 (NNS 2015)
+    - abs:Rademacher AND abs:Fourier AND abs:logarithm → 1
+    - abs:Rademacher AND abs:"small ball" AND abs:trigonometric → 0
+    - abs:"small ball" AND abs:Rademacher → 3, irrelevant
+    - abs:"log-integrability" → 21, none improving
+  - zbMATH: "Rademacher Fourier series log-integrability" → 1 (P090 itself).
+  - MathOverflow: "Rademacher Fourier series logarithm" → 0.
+  - Web: "Rademacher Fourier series distributional inequality exp(C log^6) exponent improved sharp log-integrability Nazarov Nishry Sodin solved 2026" → 5 (P090, NNS 2015, arXiv:2012.07453; none improve).
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium (some improvement of 6) / low ($\kappa^*=2$); key difficulty=the Turán-type lemma for exponential sums (Nazarov's) with its $\log^{?}$ loss, plus the small-shift step, each cost powers of the logarithm;
+  suggested angle=audit the exponent budget in NNS §3–§4 (Turán lemma, small shifts, union over scales). Replacing Nazarov's Turán lemma by a sharp one for random-sign sums, i.e. a Halász/Littlewood–Offord small-ball bound conditioned on $\theta$, may cut the exponent to 4 or less.
 
 ### P091-Q1: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
 - Statement: is every nonzero "good" \(n\)-AD-regular measure in \(\mathbb R^d\) that is reflectionless for the \(n\)-Riesz transform of the form \(c\mathcal H^n|_L\), for an \(n\)-plane \(L\)?
