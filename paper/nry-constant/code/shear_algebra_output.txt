@@ -1,0 +1,13 @@
+A(h_s) = -(s - 1)*(s + 1)/2   M(h_s) = -(s + 1)*(s**2 - s + 1)/6
+G_{h_s}(p), s<=p: (s + 1)*(2*p - s + 1)/2
+G_{h_s}(p), s>=p: (2*p + s**2 + 1)/2
+G_{h_s}(-1/2), s>=-1/2: s**2/2
+G_{h_s}(-1/2), s<=-1/2: -s*(s + 1)/2
+r1(s) = eta*p - eta*s/2 + eta/2 + q*s/2 - q/2 - s**2/6 + s/6 - 1/6   (coefficient of s^2: -1/6 )
+c0(x) = -kappa/2 + kappa/(2*x) + x/4 - 1/6    w(x) = q+eta = -kappa - kappa/x + x/2
+R2(p) = x*(-6*kappa*x + 6*kappa + x**2)/12
+12 x^3 Psi(x) == P(x): OK
+2w - (x-1) = -2*kappa - 2*kappa/x + 1
+number of real roots in (0, oo): 1   in (0, 1/2): 1
+real roots: [-0.130414964595790816699936011149, 0.0902865829580702808890140910480]
+S(1/12) = -7031/41472  S(1/11) = 25418/1771561

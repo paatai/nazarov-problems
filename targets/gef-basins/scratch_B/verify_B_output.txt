@@ -1,0 +1,9 @@
+loaded wall certificates
+s0=-0.618030000000 m0=1.618030000000  W1: 755 vertices end (1.5736680115317527+0.39713044660705465j) ; W2: 614 vertices end (1.3717211568038539+0.3139624691795135j)
+(Q) Re w<-1: True top U_y>0: True bottom U_y<0: True left U_x>0: True right U_x<0: True
+(W) ascending inflow on W1, W2: True
+(M) inward grad on circle: True   |w|<1 on disk: True
+(T) grad U != 0 on cover of T_a minus disk: True (1676 top cells)
+total boxes 9157 ; failures []
+ALL CHECKS PASSED
+time 38.7 s

@@ -39,3 +39,9 @@ Is $\sup_{j,t}u_j(t)\le C$ for an absolute $C$ (e.g. $100$)? (Global existence i
   CMA-ES, periodic/closed-loop forcing (never beats f ≡ 1), front collisions (≤ 1.4012), random data (≤ 1.4023, decays; pulses decay like
   t^{−1/3}). WARNING: truncation with u_{N+1} = 0 fakes growth. Elementary facts (unaudited): a monotone Σu_j identity; bounded steady
   states are constants; bound 1/(1−t) for t < 1; heuristic: two-site invariant regions fail.
+- 2026-12-06 01:35 PT — constructor A (`constructor_A.md`) [claimed, unaudited]: global well-posedness in ℓ^∞ and positivity with
+  sup_j u_j(t) ≤ 6.62(1+t) (≈ 6.13t for large t) and ≤ 1/(1−t) for t < 1 (backward-weighted energies + Riccati comparison). [failed]:
+  triple-window invariant regions (a plateau-at-1.8 configuration escapes; upwind computation of the smallest region diverges); box sets
+  and excess sublevel sets provably not invariant. Missing lemma ML1: sup_{t, i≤j} Σ_{k=i}^{j}(u_k² − 1) ≤ K (⇒ C = √(1+K); numerics
+  K ≈ 1.4823, C ≈ 1.58; observed max u ≈ 1.445). Round-2 constructor B launched on ML1 (windowed energy flux identity
+  dE_{i,j}/dt = 2u_{i−1}²u_i − 2u_j²u_{j+1}).

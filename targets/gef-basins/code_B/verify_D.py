@@ -1,17 +1,18 @@
 """Computer-assisted proof of the double-edge configuration (D) for every entire f with
     sup_{|z|<=3} |f(z) - g(z)| <= EPS,    g(z) = (z^2 - 41/20) exp(z^4/5),    EPS = 1e-7.
 All inequalities are certified with ball arithmetic (python-flint arb/acb, 96-bit) for ALL points of the boxes and
-ALL admissible f, using f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2 (Cauchy, radius 1).
-Every set on which something is checked lies in |z| <= 2 (asserted).
+ALL admissible f, using f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2 (Cauchy, radius 1);
+the balls use the radius EPSR >= 10^-7.  Every evaluated box lies in |z| < 2 (Model raises otherwise).
+Decimal data (Z0, YS, ...) denote the IEEE doubles used here; the walls are the doubles in WALLFILE.
 
-Checks (numbering as in constructor_B.md, Section 4):
+Checks (numbering as in constructor_B.md, Section 4: Q = D1, L = D2, W = D3, Z = D4, T = D5, asserts = D6):
  (Q)  Q+ = [-dx,dx] x [ys-dy, ys+dy] and Q- = conj(Q+):  Re w < -1 on Q;  U_y > 0 on the top side,
       U_y < 0 on the bottom side, U_x < 0 on the right side, U_x > 0 on the left side.
  (L)  U_x < 0 on the wall {dx} x [-(ys+dy), ys+dy].
  (W)  W+ (polyline P0 -> ... , P0 = dx + i(ys+dy)) : <-grad U, n> > 0, n = right normal;
       W- = conj(W+) : <-grad U, n> > 0, n = left normal.
  (Z)  D = closed disk |z - z0| <= rz, z0 = sqrt(41/20) (float):  radial component of -grad U < 0 on the circle;
-      |f'| > |z| |f| on D;  |g| > EPS on the circle.
+      |f'| > |z| |f| on D;  |g| > EPSR on the circle.
  (T)  grad U != 0 on every cell of a cover of T \\ int D, T = region bounded by L, W+, circle, W-.
 Usage: python3 verify_D.py   (writes the polyline to scratch_B/verify_D_wall.txt and a log to stdout)"""
 import os
@@ -22,7 +23,8 @@ from flint import arb, acb
 from ivlib import Model, cbox, rbox, check_box_adaptive, check_segment, check_arc, selftest
 import design_D as D
 
-EPS = 1e-7
+EPS = 1e-7           # nominal class parameter epsilon = 10^-7
+EPSR = 1.0000001e-7  # double >= 10^-7, used for all perturbation balls (the double 1e-7 is slightly below 10^-7)
 C_ARB = arb(41) / 20
 B_ARB = arb(1) / 5
 DX, DY, THETA, RZ = 0.01, 0.02, 0.02, 0.15
@@ -34,7 +36,7 @@ WALLFILE = "../scratch_B/verify_D_wall.txt"
 def build_model():
     qc = [-C_ARB, arb(0), arb(1)]
     pc = [arb(0), arb(0), arb(0), arb(0), B_ARB]
-    return Model(qc, pc, EPS, EPS, 2 * EPS, rmax=2.0)
+    return Model(qc, pc, EPSR, EPSR, 2 * EPSR, rmax=2.0)
 
 
 def build_wall(ys):
@@ -180,7 +182,7 @@ def main():
 
     def rouche_pred(z, e):
         g, g1, g2 = M.g012(z)
-        return bool(abs(g) > EPS)
+        return bool(abs(g) > EPSR)
     okZ3 = check_arc(rouche_pred, z0, RZ, 0.0, 2 * np.pi + 0.01, stats=st)
     print("(Z) inflow on circle: %s  no critical point in disk: %s  Rouche |g|>EPS on circle: %s" % (okZ1, okZ2, okZ3))
     allok &= okZ1 and okZ2 and okZ3

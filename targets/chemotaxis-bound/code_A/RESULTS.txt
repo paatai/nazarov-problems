@@ -1,0 +1,48 @@
+Numerics for targets/chemotaxis-bound (evidence only; not used in any proof).
+Equation: rho_t = Lap rho - div(rho grad H), H = flat-top potential (4.11), unit initial mass.
+"ring"  = uniform ring at radius l, "point" = point mass at (l,0); l^2 = 1 + T(gamma-8)/2 (so E T_1 = T).
+peak = sup over t in [T - 8 sigma, T + 30 sigma] and over x of rho(x,t), sigma = sd(T_1) ~ 2.83 T gamma^{-1/2}.
+
+Scripts
+  mc_moments.py   Monte Carlo check of Lemma 2 (E T_1, Var T_1, E int R^-2).
+  inner_solver.py hybrid scheme: exact far-field arrival law (BESQ / inverse gamma) at r = 1.5,
+                  inner finite volumes (Scharfetter-Gummel, exact discrete equilibrium), angular Fourier modes, BDF2.
+  full_solver.py  direct full-domain solve (validation of the hybrid scheme).
+  extras.py       T-dependence; I_1 diagnostic (quantity bounded by Q_1 in the proof of Thm 6.2).
+
+1. Lemma 2 check (mc_moments.py, 20000 paths, Euler dt = 2e-5)
+  gamma=100 : E T MC 0.9953 / exact 1 ; Var T MC 9.66e-2 / bound 9.94e-2 ; E int R^-2 MC 7.7007e-2 / exact 7.7003e-2
+  gamma=400 : E T MC 0.9983 / exact 1 ; Var T MC 2.09e-2 / bound 2.11e-2 ; E int R^-2 MC 2.6422e-2 / exact 2.6416e-2
+  gamma=1600: E T MC 0.9989 / exact 1 ; Var T MC 5.00e-3 / bound 5.06e-3 ; E int R^-2 MC 8.3456e-3 / exact 8.3511e-3
+
+2. Validation hybrid vs full domain (T = 1)
+  ring  gamma=400 : full 0.5347 hybrid 0.5347 ; gamma=1000: full 0.5892 hybrid 0.5892 ; gamma=3000: full 0.6982 hybrid 0.6987
+  point gamma=400 : full 1.6596 hybrid 1.6630 ; gamma=1000: full 2.7661 hybrid 2.7703
+  grid/time refinement (ring): gamma=1e4: 0.88421 / 0.88416 / 0.88418 ; gamma=1e6: 2.53641 / 2.53668 / 2.53665
+
+3. Peaks at T = 1
+  gamma   equilibrium max   ring peak  ring/g^(1/4)   point peak  point/g^(1/2)  point/(g^(1/2) log g)
+  1e3     0.570             0.589      0.1048         2.770       0.0876         0.01268
+  3e3                                                 5.152       0.0941         0.01175
+  1e4     0.615             0.884      0.0884         10.23       0.1023         0.01110
+  3e4                                                 19.14       0.1105         0.01072
+  1e5     0.630             1.474      0.0829         38.02       0.1202         0.01044
+  3e5                                                 70.98       0.1296         0.01028
+  1e6     0.634             2.536      0.0802         140.3       0.1403         0.01015
+  Peak location r = 0.7071-0.711 (the rim r_1), time T + (0.25..0.8) sigma.
+
+  Boundary-source model (constructor_A.md, Sec. 7):
+   ring : peak ~ c_rad g^(1/4), c_rad = max_tau F(tau) / (2^(5/4) pi^(3/2)) = 1.02114/13.243 = 0.0771
+          (F(tau) = int_0^inf phi(tau-v) v^(-1/2) dv, argmax tau = 0.765); numerics 0.0802 at 1e6, decreasing to it.
+   point: peak ~ g^(1/2) (log(sigma/a^2) + 1.64)/44.5, sigma/a^2 = sqrt2 g^(1/2)/log(g/4.5); fits all rows within 3%;
+          asymptotically peak ~ g^(1/2) log g /(16 pi^(3/2)) = 0.0112 g^(1/2) log g (approached very slowly).
+
+4. T-dependence
+  ring  gamma=1e5: T=1 1.4736 | T=4 0.8442 | T=16 0.6352 (= equilibrium level)
+  ring  gamma=1e6: T=1 2.5364 | T=4 1.3540 | T=16 0.7900     (peak sqrt(T)/g^(1/4): 0.080, 0.086, 0.100)
+  point gamma=1e5: T=1 38.02  | T=4 12.05  | T=16 3.762     (peak T/g^(1/2): 0.120, 0.152, 0.190; model 0.120, 0.150, 0.179)
+
+5. sup_t int_{B_r1} |rho - rho~(r1)|^2 dx  (= e^{H(0)} sup_t I_1(t) for unit mass)
+  ring : 1e3 0.047 | 1e4 0.372 | 1e5 1.87 | 1e6 7.36    (/g^(1/2): 0.0015, 0.0037, 0.0059, 0.0074)
+  point: 1e3 0.379 | 1e4 1.95  | 1e5 7.67              (/g^(1/2): 0.012, 0.020, 0.024)
+  => a gamma-free Q_1 in (eq:def_Z1) is numerically false too; Q_1 >~ g^(1/2) e^{-H(0)} ||rho_0||_1^2.

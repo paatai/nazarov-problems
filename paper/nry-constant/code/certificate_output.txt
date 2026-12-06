@@ -1,0 +1,4 @@
+kappa in [KL, KH], KL = 0.09028658295807028088901409104795734879912  KH - KL < 1e-48: True
+step 2: D'' > 0 on [0.212, 0.234] (64 pieces); elsewhere {'b>0': 2, 'D>0': 13}
+step 3: {'beta>0': 65, '12alpha-beta^2>0': 127, 'empty fibre': 11, 'max depth': 22}
+Lemma 5.2 certified.

@@ -1,7 +1,8 @@
 """Computer-assisted proof of the bridge ("skeleton loop") configuration for every entire f with
     sup_{|z|<=3.5} |f(z) - g(z)| <= EPS,    g(z) = z e^z,    EPS = 1e-7.
-f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2.5 (Cauchy, radius 1); all checked sets lie in
-|z| <= 2.5 (asserted).  Checks (constructor_B.md, Section 5):
+f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2.5 (Cauchy, radius 1); the balls use the radius
+EPSR >= 10^-7, and every evaluated box lies in |z| < 2.5 (Model raises otherwise).
+Checks (constructor_B.md, Section 5: Q = B1, W = B2, M = B3, T = B4, asserts = B5):
  (Q)  Q_s = [s-dx, s+dx] x [-dy, dy], s = (1-sqrt5)/2:  Re w < -1 on Q_s;  U_y > 0 on top, U_y < 0 on bottom,
       U_x > 0 on left, U_x < 0 on right.
  (W)  W1 (from top-left corner): <grad U, n_right> > 0;  W2 (from top-right corner): <grad U, n_left> > 0.
@@ -17,7 +18,8 @@ from ivlib import Model, cbox, check_box_adaptive, check_segment, check_arc, sel
 from verify_D import cell_meets_poly, segments_simple, meets_disk_only_last
 import design_B as DB
 
-EPS = 1e-7
+EPS = 1e-7           # nominal class parameter epsilon = 10^-7
+EPSR = 1.0000001e-7  # double >= 10^-7, used for all perturbation balls
 DX, DY, TH, RM = 0.05, 0.05, 0.3, 0.4
 S0, M0 = -0.61803, 1.61803     # Q_s = [S0-DX, S0+DX] x [-DY, DY],  D_m = closed disk |z - M0| <= RM
 F1, F2 = "../scratch_B/verify_B_W1.txt", "../scratch_B/verify_B_W2.txt"
@@ -33,7 +35,7 @@ def decimate(W, k=4):
 def main():
     t0 = time.time()
     assert selftest()
-    M = Model([arb(0), arb(1)], [arb(0), arb(1)], EPS, EPS, 2 * EPS, rmax=2.5)
+    M = Model([arb(0), arb(1)], [arb(0), arb(1)], EPSR, EPSR, 2 * EPSR, rmax=2.5)
     s0, m0 = S0, M0
     if "--load" in sys.argv and os.path.exists(F1) and os.path.exists(F2):
         A1, A2 = np.loadtxt(F1), np.loadtxt(F2)

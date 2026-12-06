@@ -344,11 +344,11 @@ class Wfun:
                 fails.append((a0, a1, b0, b1))
                 continue
             if b1 >= 1.0:
-                tm = 0.5 * (b0 + b1)
                 if (a1 - a0) > 4 * (1.0 - b0):
                     ym = 0.5 * (a0 + a1)
-                    stack += [(a0, ym, b0, tm, dep + 1), (ym, a1, b0, tm, dep + 1), (a0, a1, tm, b1, dep + 1)]
+                    stack += [(a0, ym, b0, b1, dep + 1), (ym, a1, b0, b1, dep + 1)]
                 else:
+                    tm = 0.5 * (b0 + b1)
                     stack += [(a0, a1, b0, tm, dep + 1), (a0, a1, tm, b1, dep + 1)]
                 continue
             if sy is None or not np.isfinite(sy) or not np.isfinite(st):

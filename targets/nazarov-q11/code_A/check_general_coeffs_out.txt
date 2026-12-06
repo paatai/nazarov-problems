@@ -1,0 +1,57 @@
+=== N=3, s=1, alpha=0.333333, k=4, |n|<=8
+  arc formula vs definition (rel.):        7.33e-31
+  quadrature error estimate (step halving): 3.29e-22
+  max |ghat(n)|, n in spec-set of f:        3.88e-22
+  max |ghat(n)|, n off spec-set (scale):    1.46
+  max |fhat(n)|, n off spec-set:            1.4e-30
+  max |fhat(n) - binomial formula|:         1.4e-30
+=== N=4, s=1, alpha=0.5, k=3, |n|<=10
+  arc formula vs definition (rel.):        6.91e-30
+  quadrature error estimate (step halving): 1.94e-24
+  max |ghat(n)|, n in spec-set of f:        1.56e-25
+  max |ghat(n)|, n off spec-set (scale):    1.0
+  max |fhat(n)|, n off spec-set:            5.02e-31
+  max |fhat(n) - binomial formula|:         1.12e-30
+=== N=5, s=1, alpha=0.6, k=4, |n|<=12
+  arc formula vs definition (rel.):        1.88e-30
+  quadrature error estimate (step halving): 2.36e-24
+  max |ghat(n)|, n in spec-set of f:        2.36e-26
+  max |ghat(n)|, n off spec-set (scale):    1.1
+  max |fhat(n)|, n off spec-set:            9.53e-31
+  max |fhat(n) - binomial formula|:         1.23e-30
+=== N=5, s=2, alpha=0.4, k=4, |n|<=12
+  arc formula vs definition (rel.):        1.44e-30
+  quadrature error estimate (step halving): 4.44e-23
+  max |ghat(n)|, n in spec-set of f:        1.91e-23
+  max |ghat(n)|, n off spec-set (scale):    1.28
+  max |fhat(n)|, n off spec-set:            8.97e-31
+  max |fhat(n) - binomial formula|:         8.97e-31
+=== N=5, s=3, alpha=0.2, k=6, |n|<=12
+  arc formula vs definition (rel.):        1.01e-30
+  quadrature error estimate (step halving): 1.33e-20
+  max |ghat(n)|, n in spec-set of f:        2.51e-20
+  max |ghat(n)|, n off spec-set (scale):    2.07
+  max |fhat(n)|, n off spec-set:            9.29e-31
+  max |fhat(n) - binomial formula|:         1.47e-30
+=== N=6, s=1, alpha=0.666667, k=4, |n|<=14
+  arc formula vs definition (rel.):        3.55e-30
+  quadrature error estimate (step halving): 3.99e-24
+  max |ghat(n)|, n in spec-set of f:        1.58e-27
+  max |ghat(n)|, n off spec-set (scale):    1.0
+  max |fhat(n)|, n off spec-set:            9.64e-31
+  max |fhat(n) - binomial formula|:         3.08e-30
+=== N=7, s=3, alpha=0.428571, k=4, |n|<=16
+  arc formula vs definition (rel.):        2.63e-30
+  quadrature error estimate (step halving): 3.58e-23
+  max |ghat(n)|, n in spec-set of f:        4.79e-24
+  max |ghat(n)|, n off spec-set (scale):    1.27
+  max |fhat(n)|, n off spec-set:            1.45e-30
+  max |fhat(n) - binomial formula|:         1.74e-30
+=== N=7, s=5, alpha=0.142857, k=8, |n|<=16
+  arc formula vs definition (rel.):        1.32e-30
+  quadrature error estimate (step halving): 5.07e-19
+  max |ghat(n)|, n in spec-set of f:        1.35e-20
+  max |ghat(n)|, n off spec-set (scale):    2.7
+  max |fhat(n)|, n off spec-set:            5.32e-31
+  max |fhat(n) - binomial formula|:         7.98e-31
+DONE

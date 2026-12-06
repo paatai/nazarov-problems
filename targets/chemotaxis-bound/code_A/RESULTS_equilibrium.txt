@@ -1,0 +1,4 @@
+gamma=1e+03  equilibrium max density e^{H(0)}/int e^H = 0.5697
+gamma=1e+04  equilibrium max density e^{H(0)}/int e^H = 0.6145
+gamma=1e+05  equilibrium max density e^{H(0)}/int e^H = 0.6295
+gamma=1e+06  equilibrium max density e^{H(0)}/int e^H = 0.6344

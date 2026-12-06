@@ -32,6 +32,7 @@
 \DeclareMathOperator{\length}{length}
 
 \lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,frame=single,showstringspaces=false,upquote=true,breaklines=true}
+\raggedbottom
 
 \begin{document}
 
@@ -42,7 +43,7 @@
 \keywords{Center of mass, boundary centroid, planar convex body, sharp constant, Markov--Krein moment problem, computer-assisted proof}
 
 \begin{abstract}
-Nazarov, Ryabogin and Yaskin proved that the projection of the vector joining the centers of mass of a planar convex body and of its boundary to any direction is at most one sixth of the width of the body in that direction. A key step of their proof is the auxiliary inequality $c_p(0)-c_a(0)\le\frac16$, which compares the abscissae of the centers of mass of the part of the body to the left of a longest vertical chord and of the boundary of this part. The authors remarked that the constant $\frac16$ can be improved and suspected that the best value is $\frac1{12}$. We prove that the best constant is $\kappa=0.0902865829580702\ldots$, the unique positive root of $360k^6+1992k^5+3876k^4-1890k^3+129k^2+34k-3$. This polynomial has Galois group $S_6$, so $\kappa$ is not expressible in radicals. The constant is not attained; it is approached by tall, sheared pentagons and hexagons. In particular $\frac1{12}$ is not the best constant, and we give an explicit admissible hexagon with $c_p(0)-c_a(0)>0.0887$. The proof lifts the problem to a limiting variational problem in which the chord becomes infinitely long, reduces this problem by a Markov--Krein moment argument to the maximization of an explicit rational function of three variables, and settles the resulting inequality by a short computation in exact rational arithmetic. The computer-assisted step is confirmed by two independent certificates based on different methods.
+Nazarov, Ryabogin and Yaskin proved that the projection of the vector joining the centers of mass of a planar convex body and of its boundary to any direction is at most one sixth of the width of the body in that direction. A key step of their proof is the auxiliary inequality $c_p(0)-c_a(0)\le\frac16$, which compares the abscissae of the centers of mass of the part of the body to the left of a longest vertical chord and of the boundary of this part. The authors remarked that the constant $\frac16$ can be improved and suspected that the best value is $\frac1{12}$. We prove that the best constant is $\kappa=0.0902865829580702\ldots$, the unique positive root of $360k^6+1992k^5+3876k^4-1890k^3+129k^2+34k-3$. This polynomial has Galois group $S_6$, so $\kappa$ is not expressible in radicals. The constant is not attained; it is approached by tall, sheared pentagons and hexagons. In particular $\frac1{12}$ is not the best constant; we give an explicit admissible heptagon, whose part to the left of the chord is a hexagon, with $c_p(0)-c_a(0)>0.0887$. The proof lifts the problem to a limiting variational problem in which the chord becomes infinitely long, reduces this problem by a Markov--Krein moment argument to the maximization of an explicit rational function of three variables, and settles the resulting inequality by a short computation in exact rational arithmetic. The computer-assisted step is confirmed by two independent certificates based on different methods.
 \end{abstract}
 
 \maketitle
@@ -63,9 +64,9 @@ We shall assume without loss of generality that $\theta = e_1$ is the first coor
 Put $\Omega_t=\Omega\cap \{(x,y):x\le t\},$ for $t\in[-1,\omega]$, so $\Omega_{-1}$ is a single point and $\Omega_\omega=\Omega$. Let $A(t)$ and $P(t)$ be the area and the perimeter of $\Omega_t$ respectively (note that the right vertical side $E_t$ of $\Omega_t$ is included into $P(t)$). Let $c_a(t)$ and $c_p(t)$ be the $x$-coordinates of $c(\Omega_t)$ and $c(\partial \Omega_t)$ respectively.
 \end{quote}
 In this setting, Part~1 of the proof in \cite{NRY} establishes the inequality
-\begin{equation}\tag{$**$}\label{eq:ss}
+\begin{equation*}\tag{$**$}\label{eq:ss}
 c_p(0)-c_a(0)\le\frac16 ,
-\end{equation}
+\end{equation*}
 and Part~2 derives from \eqref{eq:ss} the inequality $c_p(\omega)-c_a(\omega)\le\frac{1+\omega}6$, from which \eqref{eq:NRY} follows (note that $w_\Omega(e_1)=1+\omega$). Right after these two inequalities, the authors write that \eqref{eq:ss}
 \begin{quote}
 by itself is not sharp in the sense that the constant $\frac16$ on the right hand side can certainly be improved a bit and we suspect that the best value is actually $\frac{1}{12}$. However, this does not affect the sharpness of the final inequality because it is asymptotically attained as $\omega\to +\infty$.
@@ -94,9 +95,10 @@ The heptagon $\Omega_1$ with vertices
 (-1,10),\ \ (-\tfrac{99}{100},0),\ \ (-\tfrac15,0),\ \ (0,20),\ \ (1,170),\ \ (0,120),\ \ (-\tfrac{99}{100},21)
 \]
 is admissible. Its part $\Omega_1\cap\{x\le0\}$ is the hexagon $Q_1$ with vertices $(-1,10)$, $(-\frac{99}{100},0)$, $(-\frac15,0)$, $(0,20)$, $(0,120)$, $(-\frac{99}{100},21)$, and
-\[
-c_a(0)=-\tfrac{79301}{203700},\qquad c_p(0)=-0.30055574796725979723\ldots,\qquad c_p(0)-c_a(0)=0.08874714844903868091\ldots>\tfrac1{12}+0.0054 .
-\]
+\begin{gather*}
+c_a(0)=-\tfrac{79301}{203700},\qquad c_p(0)=-0.30055574796725979723\ldots,\\
+c_p(0)-c_a(0)=0.08874714844903868091\ldots>\tfrac1{12}+0.0054 .
+\end{gather*}
 \end{corollary}
 
 \subsection{The extremal configuration and the method}
@@ -104,7 +106,7 @@ The near-extremal bodies are tall. After the vertical rescaling $y\mapsto y/\ell
 \[
 (-1,0),\quad(-t_*,0),\quad(0,s_*t_*),\quad(0,s_*t_*+1),\quad(-1,\rho_*),
 \]
-where $t_*=0.22282\ldots$, $s_*=1.05001\ldots$ and $\rho_*=1-s_*(1-t_*)=0.18395\ldots$ (Figure~\ref{fig:shapes}). Before rescaling, its upper side and its lower right side lie on the two parallel support lines at the endpoints of $E_0$, which have slope $s_*\ell$. Bodies of finite height never reach $\kappa$, and the gap is of order $1/\ell$.
+where $t_*=0.22282\ldots$, $s_*=1.05001\ldots$ and $\rho_*=1-s_*(1-t_*)=0.18395\ldots$ (Figure~\ref{fig:shapes}). Before rescaling, its upper side and its lower right side lie on the two parallel support lines at the endpoints of $E_0$, which have slope $s_*\ell$. Bodies of finite height never reach $\kappa$; along our near-extremal family the gap is of order $1/\ell$.
 
 \begin{figure}[t]
 \centering
@@ -191,7 +193,7 @@ In particular, $\kappa_{\mathrm{NRY}}\le\sup_{Q\in\cQ}\,(c_p(Q)-c_a(Q))$.
 \begin{proof}
 (a) $\Omega_0$ is a compact convex subset of $\{-1\le x\le0\}$ meeting $\{x=-1\}$, and $\Omega_0\cap\{x=0\}=E_0$ has length $\ell(0)>0$. Every vertical chord of $\Omega_0$ is a vertical chord of $\Omega$, so $E_0$ is a longest vertical chord of $\Omega_0$, and Lemma~\ref{lem:strip} gives $\Omega_0\in\cQ$.
 
-(b) Let $U,L$ be the boundary functions of $Q$, $k$ the slope of the lines, and $E=\{0\}\times[L(0),U(0)]$. By assumption $L(0)+k\omega<y_p<U(0)+k\omega$. Extend $U$ and $L$ to $[0,\omega]$ linearly, so that they meet at $y_p$ for $x=\omega$. The extended $U$ is concave, because its slope on $(0,\omega)$ is $(y_p-U(0))/\omega<k\le U'_-(0)$. Similarly the extended $L$ is convex. Hence $\Omega=\{-1\le x\le\omega,\ L\le y\le U\}$ is a convex polygon. Its projection is $[-1,\omega]$, and $\Omega_0=Q$. Its only vertical cross-sections of positive length that could be sides are those at $x=-1$, which is a point, and $E$, which is not a side: points of the relative interior of $E$ are interior points of $\Omega$, since $Q$ contains a triangle with base $E$ to the left of $E$ and $\conv(E\cup\{p\})$ is a triangle with base $E$ to the right of $E$. Finally, $\ell(x)\le\ell(0)$ for $x\le0$ by Lemma~\ref{lem:strip}, and $\ell(x)=(1-x/\omega)\ell(0)$ for $0\le x\le\omega$.
+(b) Let $U,L$ be the boundary functions of $Q$, $k$ the slope of the lines, and $E=\{0\}\times[L(0),U(0)]$. By assumption $L(0)+k\omega<y_p<U(0)+k\omega$. Extend $U$ and $L$ to $[0,\omega]$ linearly, so that they meet at $y_p$ for $x=\omega$. The extended $U$ is concave, because its slope on $(0,\omega)$ is $(y_p-U(0))/\omega<k\le U'_-(0)$. Similarly the extended $L$ is convex. Hence $\Omega=\{-1\le x\le\omega,\ L\le y\le U\}$ is a convex polygon. Its projection is $[-1,\omega]$, and $\Omega_0=Q$. A vertical side of a convex polygon lies on a vertical support line, here $\{x=-1\}$ or $\{x=\omega\}$, and $\Omega$ meets each of these lines in a single point. Finally, $\ell(x)\le\ell(0)$ for $x\le0$ by Lemma~\ref{lem:strip}, and $\ell(x)=(1-x/\omega)\ell(0)$ for $0\le x\le\omega$.
 \end{proof}
 
 \section{Lifting to the wide-limit problem}\label{sec:lift}
@@ -210,7 +212,7 @@ J_0(w,h):=\frac{-A+2X}{2+2H}-\frac MA .
 \end{gather*}
 \end{definition}
 
-Functions in $\cC$ are bounded on compact subintervals of $(-1,0)$ and $h$ is bounded on $(-1,0)$ (as $h\le w+h$). We show in the proof of Lemma~\ref{lem:kinks} that $A\ge\frac12$, so $J_0$ is well defined.
+Functions in $\cC$ are bounded on compact subintervals of $(-1,0)$, and $h$ is bounded on $(-1,0)$, since it is nondecreasing and $h\le w+h$, which is nonincreasing. We show in the proof of Lemma~\ref{lem:kinks} that $A\ge\frac12$, so $J_0$ is well defined.
 
 \begin{lemma}[Lifting]\label{lem:lift}
 For $Q\in\cQ$ the pair $(w,h)$ of \eqref{eq:ulam} belongs to $\cC$, $h>0$ on $(-1,0)$, the profile satisfies $W(x)=1-\int_x^0w$, and, with the notation of Definition~\ref{def:C},
@@ -260,7 +262,10 @@ Let $(w,h)\in\cC$. Then $A\ge\frac12$. Moreover, there are a finite Borel measur
 \begin{proof}
 Changing $w$ and $h$ at countably many points, we may assume that they are right-continuous; this preserves the monotonicity properties and all integrals. Let $\nu_w$ and $\nu_h$ be the Radon measures on $(-1,0)$ with $\nu_w((a,b])=w(a)-w(b)$ and $\nu_h((a,b])=h(b)-h(a)$ for $-1<a<b<0$. Since $w+h$ is nonincreasing, $\nu_w-\nu_h$ is nonnegative on all intervals $(a,b]$, hence $\nu_w\ge\nu_h$. Transport to the variable $r=1+x$: let $\mu_w$ be the image of $\nu_w$ plus $w(0^-)\delta_1$, a Radon measure on $(0,1]$, and let $\mu_h$ be $h(-1^+)\delta_0$ plus the image of $\nu_h$, a finite measure on $[0,1)$. Then $w(x)=\mu_w((1+x,1])$ and $h(x)=\mu_h([0,1+x])$, and Tonelli's theorem gives
 \begin{equation}\label{eq:moments}
-\int w=\int r\dd\mu_w,\quad 1-A=\frac12\int r^2\dd\mu_w,\quad M+\frac12=\frac16\int r^2(3-r)\dd\mu_w,\quad H=\int(1-r)\dd\mu_h,\quad X=-\frac12\int(1-r)^2\dd\mu_h .
+\begin{gathered}
+\int w=\int r\dd\mu_w,\qquad 1-A=\frac12\int r^2\dd\mu_w,\qquad M+\frac12=\frac16\int r^2(3-r)\dd\mu_w,\\
+H=\int(1-r)\dd\mu_h,\qquad X=-\frac12\int(1-r)^2\dd\mu_h .
+\end{gathered}
 \end{equation}
 (For the second and third identities write $1-A=\int(1+x)w(x)\dd x$ and $M+\frac12=\frac12\int(1-x^2)w(x)\dd x$, which follow from $W=1-\int_x^0w$ by Fubini's theorem.) In particular $1-A\le\frac12\int r\dd\mu_w=\frac12\int w\le\frac12$.
 
@@ -334,17 +339,21 @@ The resultant is $\Res_s(e_1,e_2)=576\,t^2(t-1)^2(t+1)(2t+1)(t^2+1)^4\,p_6(t)$, 
 \[
 p_6(t):=t^6+2t^5+8t^4+6t^3+7t^2+16t-4 .
 \]
-So a critical point of $J(\cdot,\cdot,0)$ with $s>0$ and $0<t<1$ has $p_6(t)=0$. The polynomial $p_6$ is irreducible over $\Q$, increasing on $[0,1]$, and $p_6(0)=-4<0<36=p_6(1)$. Let $t_*$ be its unique root in $(0,1)$, and define
+So a critical point of $J(\cdot,\cdot,0)$ with $s>0$ and $0<t<1$ has $p_6(t)=0$. The polynomial $p_6$ is irreducible over $\Q$, increasing on $[0,1]$, and $p_6(0)=-4<0<36=p_6(1)$. Let $t_*$ be its unique root in $(0,1)$, let
 \begin{equation}\label{eq:sigmaq}
-\sigma(T):=\frac{T^5-3T^4+5T^3-19T^2+48T+28}{36},\qquad q(T):=\frac{2T^5+3T^4+2T^3+T^2+6T+4}{60},\qquad s_*:=\sigma(t_*).
+\sigma(T):=\frac{T^5-3T^4+5T^3-19T^2+48T+28}{36},\qquad q(T):=\frac{2T^5+3T^4+2T^3+T^2+6T+4}{60},
 \end{equation}
+and put $s_*:=\sigma(t_*)$.
 
 \begin{lemma}[The extremal point]\label{lem:extremal}
 (a) $(s_*,t_*,0)\in F$, $s_*(1-t_*)<1$, $(s_*,t_*)$ is a critical point of $J(\cdot,\cdot,0)$, and $J(s_*,t_*,0)=q(t_*)$.
 
 (b) $\kappa:=q(t_*)$ is a root of the polynomial $S$ of \eqref{eq:S}. The polynomial $S$ has exactly two real roots, $-0.13041\ldots$ and $\kappa$, and $S(\frac1{12})=-\frac{7031}{41472}<0<\frac{25418}{1771561}=S(\frac1{11})$. Thus $\kappa$ is the unique positive root of $S$, and $\frac1{12}<\kappa<\frac1{11}$.
 
-(c) Numerically, $t_*=0.22282105163041863839\ldots$, $s_*=1.05001510736252727978\ldots$, $\kappa=0.09028658295807028088\ldots$.
+(c) Numerically,
+\[
+t_*=0.22282105163041863839\ldots,\quad s_*=1.05001510736252727978\ldots,\quad \kappa=0.09028658295807028088\ldots .
+\]
 \end{lemma}
 
 \begin{proof}
@@ -398,7 +407,7 @@ By Step~1 it suffices to consider $s<9$. There $\Phi>0$ for $c>0$ by Step~3, and
 The extremal point lies on the boundary of $F$, and there $\partial_cJ(s_*,t_*,0)=-\beta(s_*,t_*)/\mathrm{Den}(s_*,t_*,0)=-0.00135\ldots$, while $\Phi(\cdot,\cdot,0)$ vanishes to second order at $(s_*,t_*)$. The decomposition \eqref{eq:Phi} isolates this degeneracy in the single tangency $D(t_*)=D'(t_*)=0$, which is handled by exact algebra. All the inequalities checked numerically are strict, with explicit margins (Section~\ref{subsec:computation}).
 
 \subsection{The computation}\label{subsec:computation}
-Steps~2 and~3 and the algebraic identities of Lemma~\ref{lem:extremal}(a) are verified by the program \texttt{certificate.py}, listed in Appendix~\ref{app:code}. It uses exact arithmetic only: the computer algebra system SymPy for the algebra, and the rational numbers of the Python standard library for all range bounds, so no rounding occurs. It does the following.
+Steps~2 and~3, together with the identities $J(s_*,t_*,0)=\kappa$, $D(t_*)=D'(t_*)=0$ and $S(\kappa)=0$, are verified by the program \texttt{certificate.py}, listed in Appendix~\ref{app:code}; the remaining algebra (the critical point equations, the resultants and the Galois group) is verified by \texttt{algebra.py}. The certificate uses exact arithmetic only: the computer algebra system SymPy for the algebra, and the rational numbers of the Python standard library for all range bounds, so no rounding occurs. It does the following.
 \begin{enumerate}
 \item \emph{Algebra.} It recomputes $J$ from the moment formulas \eqref{eq:Psi} and checks \eqref{eq:J}. It derives $\Phi,\alpha,\beta,a,b,D$ by polynomial expansion and checks the formulas in the proof of Lemma~\ref{lem:final}. In $\Q[T]/(p_6)$ it checks that $\Phi(\sigma(T),T,0)$, $D(T)$ and $D'(T)$, with $\kappa$ replaced by $q(T)$, and $S(q(T))$ are all divisible by $p_6$. It also checks that $S$ has exactly one positive root.
 \item \emph{Enclosure of $\kappa$.} Starting from $[0,1]$, $160$ bisection steps with exact signs of $p_6$ give rationals $t_L<t_*<t_H$ with $t_H-t_L=2^{-160}$. Since $q$ has positive coefficients, $K_L:=q(t_L)<\kappa<q(t_H)=:K_H$, and $K_H-K_L<10^{-48}$.
@@ -409,7 +418,7 @@ Steps~2 and~3 and the algebraic identities of Lemma~\ref{lem:extremal}(a) are ve
 which is a lower bound for $P(s,t;\kappa)$ on $R$.
 \item \emph{Subdivision.} Step~2: $D''>0$ is certified on each of $64$ equal subintervals of $I_*$. The intervals $[0,0.212]$ and $[0.234,1]$ are bisected recursively until $b>0$ or $D>0$ is certified; this produces $15$ intervals, $2$ certified by $b>0$ and $13$ by $D>0$. Step~3: starting from $[0,16]\times[0,1]$, rectangles are bisected (in $s$ if the $s$-width is at least twice the $t$-width, in $t$ otherwise) until (C0), (C1) or (C2) holds. This produces $203$ rectangles, $11$ of type (C0), $65$ of type (C1) and $127$ of type (C2), with maximal bisection depth $22$. The smallest certified lower bounds are about $15.7$ for $D''$ on $I_*$, $3.0\cdot10^{-4}$ for $D$, $5.9\cdot10^{-4}$ for $\beta$ and $7.7\cdot10^{-6}$ for $12\alpha-\beta^2$.
 \end{enumerate}
-The program runs in about one second. As tests, we checked that it fails, as it must, when $\kappa$ is decreased by $10^{-4}$ (Step~2 then fails near $t=0.177$), when $D$ is decreased by $10^{-3}$, or when $\beta$ is decreased by $\frac1{20}$. We also compared the range bounds with exact values of the polynomials at $121{,}500$ random points of the rectangles and found no violation.
+The program runs in about one second. As a test, we checked that it fails when $\kappa$ is decreased by $10^{-4}$, when $D$ is decreased by $10^{-3}$, or when $\beta$ is decreased by $\frac1{20}$; each of these changes makes one of the certified statements false. We also compared the range bounds with exact values of the polynomials at $121{,}500$ random points of the rectangles and found no violation.
 
 Two independent confirmations are included with the paper.
 \begin{enumerate}
@@ -417,7 +426,7 @@ Two independent confirmations are included with the paper.
 \item[(b)] The alternative proof of Remark~\ref{rem:shears} gives $c_p(Q)-c_a(Q)<\kappa$ on $\cQ$, and hence, by Proposition~\ref{prop:reduction}(b), $J\le\kappa$ on $F$, by a different argument. Its only computer-assisted step is the positivity of a polynomial in one variable on an interval.
 \end{enumerate}
 
-\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1.1}}\label{sec:proof}
 
 \subsection{The upper bound}
 Let $Q\in\cQ$. By Proposition~\ref{prop:reduction}(a) and Lemma~\ref{lem:final}, $c_p(Q)-c_a(Q)\le J(s,t,c)\le\kappa$. By Lemma~\ref{lem:transfer}(a) this applies to $Q=\Omega_0$ for every admissible $\Omega$.
@@ -441,7 +450,7 @@ The polynomial $S$ is primitive and its leading coefficient $360=2^3\cdot3^2\cdo
 
 \section{An explicit hexagon}\label{sec:example}
 
-We prove Corollary~\ref{cor:hexagon}. The heptagon $\Omega_1$ is the heptagon $\Omega_{\ell,\delta}$ of Section~\ref{subsec:near} for $\ell=100$, $\delta=\frac1{100}$, $s=1$ and $t=\frac15$ (so $\rho=\frac15$ and $p=(1,170)$), and $Q_1=H_{100,1/100}$. It is admissible by Section~\ref{subsec:near}; its support lines at the endpoints of $E_0=\{0\}\times[20,120]$ are $y=20+100x$ and $y=120+100x$. The shoelace formula gives the exact area $\frac{679}{10}$ of $Q_1$ and $c_a(Q_1)=-\frac{79301}{203700}=-0.38930289641629847815\ldots$. The sides of $Q_1$ are listed below.
+We prove Corollary~\ref{cor:hexagon}. The heptagon $\Omega_1$ is the heptagon $\Omega_{\ell,\delta}$ of Section~\ref{subsec:near} for $\ell=100$, $\delta=\frac1{100}$, $s=1$ and $t=\frac15$ (so $\rho=\frac15$ and $p=(1,170)$), and $Q_1=H_{100,1/100}$. It is admissible by Section~\ref{subsec:near}; its support lines at the endpoints of $E_0=\{0\}\times[20,120]$ are $y=20+100x$ and $y=120+100x$. The standard formulas for the area and the centroid of a polygon give the area $\frac{679}{10}$ of $Q_1$ and $c_a(Q_1)=-\frac{79301}{203700}=-0.38930289641629847815\ldots$. The sides of $Q_1$ are listed below.
 \[
 \begin{array}{lll}
 \text{side} & \text{length} & \text{abscissa of midpoint}\\\hline
@@ -453,7 +462,10 @@ We prove Corollary~\ref{cor:hexagon}. The heptagon $\Omega_1$ is the heptagon $\
 (-\frac{99}{100},21)\to(-1,10) & \frac1{100}\sqrt{1210001} & -\frac{199}{200}
 \end{array}
 \]
-Then $c_p(Q_1)=\sum_iL_i\bar x_i/\sum_iL_i$, where $L_i$ are the lengths and $\bar x_i$ the abscissae of the midpoints. Using rational enclosures of the three square roots of width $2^{-200}$, \texttt{example.py} computes $c_p(Q_1)=-0.300555747967259797239180982457\ldots$ and $c_p-c_a=0.08874714844903868091\ldots$.
+Then $c_p(Q_1)=\sum_iL_i\bar x_i/\sum_iL_i$, where $L_i$ are the lengths and $\bar x_i$ the abscissae of the midpoints. Using rational enclosures of the three square roots of width $2^{-200}$, \texttt{example.py} computes
+\[
+c_p(Q_1)=-0.300555747967259797239180982457\ldots,\qquad c_p(Q_1)-c_a(Q_1)=0.08874714844903868091\ldots .
+\]
 
 The inequality $c_p-c_a>\frac1{12}$ can also be checked by hand. Squaring shows $100.004999<\sqrt{10001}<100.005$, $1000.0004999<\sqrt{1000001}<1000.0005$ and $1100.000454<\sqrt{1210001}<1100.000455$. Since all $\bar x_i\le0$, replacing $L_i$ by its upper bound in the numerator and by its lower bound in the denominator gives a lower bound:
 \[
@@ -466,7 +478,7 @@ As $\ell\to\infty$ with $\delta=1/\ell$, the hexagons $H_{\ell,1/\ell}$ with $(s
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[The extremal configuration]\label{rem:extremal}
-In the limit configuration of Figure~\ref{fig:shapes}(a) the profile $W$ equals $1$ on $[-t_*,0]$ and decreases linearly to $\rho_*$ on $[-1,-t_*]$. The upper boundary is a single segment and the lower boundary rises on $[-t_*,0]$ with the same slope $s_*\ell$. On $(-t_*,0)$ both boundary curves are steep while the chord length is constant, so they add boundary length $2s_*t_*\ell$ close to $E$ without changing the area. This moves $c_p$ to the right, and the optimal amount of shear balances this gain against the growth of the perimeter. In the limit, $A/\ell\to0.68289\ldots$, $\length(\partial Q)/\ell\to2+2s_*t_*=2.46793\ldots$, $c_a\to-0.38811\ldots$ and $c_p\to-0.29783\ldots$. The numbers $s_*$ and $\rho_*$ have degree $6$ as well, with minimal polynomials $6z^6-10z^5-36z^4+136z^3-103z^2+12z-8$ and $z^6-6z^5-19z^4-34z^3+27z^2-20z+3$.
+In the limit configuration of Figure~\ref{fig:shapes}(a) the profile $W$ equals $1$ on $[-t_*,0]$ and decreases linearly to $\rho_*$ on $[-1,-t_*]$. The upper boundary is a single segment and the lower boundary rises on $[-t_*,0]$ with the same slope $s_*\ell$. On $(-t_*,0)$ both boundary curves are steep while the chord length is constant, so they contribute boundary length about $2s_*t_*\ell$ close to $E$ without changing the profile; this moves $c_p$ to the right. In the wide-limit problem this corresponds to $w=s_*\one_{(-1,-t_*)}$ and $h=s_*\one_{(-t_*,0)}$, the largest $h$ allowed by the condition that $w+h$ be nonincreasing. In the limit, $A/\ell\to0.68289\ldots$, $\length(\partial Q)/\ell\to2+2s_*t_*=2.46793\ldots$, $c_a\to-0.38811\ldots$ and $c_p\to-0.29783\ldots$. The numbers $s_*$ and $\rho_*$ have degree $6$ as well, with minimal polynomials $6z^6-10z^5-36z^4+136z^3-103z^2+12z-8$ and $z^6-6z^5-19z^4-34z^3+27z^2-20z+3$.
 \end{remark}
 
 \begin{remark}[Unsheared bodies and the value $\frac1{12}$]\label{rem:unsheared}
@@ -478,7 +490,7 @@ and shearing accounts for the last gain.
 \end{remark}
 
 \begin{remark}[An alternative proof by averaging over shears]\label{rem:shears}
-The bound $c_p(Q)-c_a(Q)<\kappa$ on $\cQ$ also follows from an independent argument, found while checking the proof above, which replaces Sections~\ref{sec:lift}--\ref{sec:final} by an average over vertical shears. We sketch it. For $Q\in\cQ$ with boundary functions $U,L$, let $\varphi:=U-L$; it is concave and nondecreasing on $[-1,0]$ by Lemma~\ref{lem:strip}. Let $\mu_Q:=\varphi(-1)\delta_{-1}+\varphi(0)\delta_0+(\sqrt{1+U'^2}+\sqrt{1+L'^2})\dd x$ be the push-forward of arc length on $\partial Q$ to the $x$-axis, and $\nu_Q:=\varphi(-1)\delta_{-1}+\varphi(0)\delta_0+(|U'|+|L'|)\dd x$ the push-forward of $|\mathrm dy|$. The shears $\cS_\theta(x,y):=(x,y-x\tan\theta)$, $|\theta|<\frac\pi2$, map $\cQ$ to itself and preserve $\varphi$. The identity $\frac12\int_{-\pi/2}^{\pi/2}|\tan\psi-\tan\theta|\cos\theta\dd\theta=\frac1{\cos\psi}$, a Cauchy--Crofton formula \cite{Sa}, gives
+The bound $c_p(Q)-c_a(Q)<\kappa$ on $\cQ$ also follows from a different argument, found independently, which replaces Sections~\ref{sec:lift}--\ref{sec:final} by an average over vertical shears. We sketch it. For $Q\in\cQ$ with boundary functions $U,L$, let $\varphi:=U-L$; it is concave and nondecreasing on $[-1,0]$ by Lemma~\ref{lem:strip}. Let $\mu_Q:=\varphi(-1)\delta_{-1}+\varphi(0)\delta_0+(\sqrt{1+U'^2}+\sqrt{1+L'^2})\dd x$ be the push-forward of arc length on $\partial Q$ to the $x$-axis, and $\nu_Q:=\varphi(-1)\delta_{-1}+\varphi(0)\delta_0+(|U'|+|L'|)\dd x$ the push-forward of $|\mathrm dy|$. The shears $\cS_\theta(x,y):=(x,y-x\tan\theta)$, $|\theta|<\frac\pi2$, map $\cQ$ to itself and preserve $\varphi$. The identity $\frac12\int_{-\pi/2}^{\pi/2}|\tan\psi-\tan\theta|\cos\theta\dd\theta=\frac1{\cos\psi}$, a Cauchy--Crofton formula \cite{Sa}, gives
 \begin{equation}\label{eq:crofton}
 \mu_Q=\frac12\int_{-\pi/2}^{\pi/2}\nu_{\cS_\theta Q}\,\cos\theta\dd\theta .
 \end{equation}
@@ -494,7 +506,7 @@ for every nonzero concave nondecreasing $\varphi\ge0$ on $[-1,0]$. Since $G_\var
 \[
 P(z):=(z^2-2\kappa z-2\kappa)^3+3z^4-(2+6\kappa)z^3+6\kappa z^2\ge0\qquad\text{for } \tfrac{2\kappa}{1-2\kappa}\le z\le\tfrac12 .
 \]
-The discriminant of $P$ with respect to $z$ is $2^{15}\cdot3^6\cdot\kappa^8\,S(\kappa)$, so $P$ has a double root, $z_0=0.40433978870875158969\ldots$, precisely because $S(\kappa)=0$. The programs \texttt{shear\_algebra.py} and \texttt{shear\_certificate.py} verify the identities of the reduction. They compute $z_0\in\Q(\kappa)$ exactly from the first subresultant of $P$ and $\partial_zP$, and certify in ball arithmetic that the quartic $P(z)/(z-z_0)^2$ is positive on the interval (its minimum there is about $0.033$). Strict inequality follows because \eqref{eq:tallbound} is strict for all sufficiently steep shears. The double root reflects the extremal configuration: $z_0-1=2\lim c_p$, where $\lim c_p=-0.29783\ldots$ is the limit along the near-extremal family, and the kink of the extremal profile is at $x=-t_*$. This argument does not give the uniqueness statement of Lemma~\ref{lem:final}, which our proof of non-attainment uses; non-attainment follows here from the strictness for steep shears.
+The discriminant of $P$ with respect to $z$ is $2^{15}\cdot3^6\cdot\kappa^8\,S(\kappa)$, so $P$ has a double root precisely because $S(\kappa)=0$; this root is $z_0=0.40433978870875\ldots$. The programs \texttt{shear\_algebra.py} and \texttt{shear\_certificate.py} verify the identities of the reduction. They compute $z_0\in\Q(\kappa)$ exactly from the first subresultant of $P$ and $\partial_zP$, and certify in ball arithmetic that the quartic $P(z)/(z-z_0)^2$ is positive on the interval (its minimum there is about $0.033$). Strict inequality follows because \eqref{eq:tallbound} is strict for all sufficiently steep shears. The double root reflects the extremal configuration: $z_0-1=2\lim c_p$, where $\lim c_p=-0.29783\ldots$ is the limit along the near-extremal family, and the kink of the extremal profile is at $x=-t_*$. This argument does not give the uniqueness statement of Lemma~\ref{lem:final}, which our proof of non-attainment uses; non-attainment follows here from the strictness for steep shears.
 \end{remark}
 
 \subsection*{Acknowledgments}
@@ -506,15 +518,17 @@ This work was done with Grok Bot and Cursor agents.
 
 \section{The certificate}\label{app:code}
 
-The programs and their outputs are in the directory \texttt{code/} that accompanies this paper. They need Python~3 with SymPy; the ball-arithmetic programs also need the Python bindings \texttt{python-flint} of the Arb library \cite{Jo}. Each program is run as \texttt{python3 name.py}, and its output is stored in \texttt{name.out}.
+The programs and their outputs are in the directory \texttt{code/} that accompanies this paper. They need Python~3 with SymPy; the ball-arithmetic programs also need the Python bindings \texttt{python-flint} of the Arb library \cite{Jo}. Each program is run as \texttt{python3 name.py}, and its output is stored in \texttt{name\_output.txt}.
 \begin{center}
 \begin{tabular}{lll}
 program & content & time\\\hline
-\texttt{certificate.py} & Steps 2 and 3 of Lemma~\ref{lem:final}, Lemma~\ref{lem:extremal}(a) & $1$ s\\
+\texttt{certificate.py} & Steps 2 and 3 of Lemma~\ref{lem:final}; $J(s_*,t_*,0)=\kappa$, $S(\kappa)=0$ & $1$ s\\
 \texttt{algebra.py} & Section~\ref{subsec:face}, Step 1, Section~\ref{sec:proof}, Remarks~\ref{rem:extremal}--\ref{rem:shears} & $2$ s\\
-\texttt{example.py} & Section~\ref{sec:example} and the numbers in Section~\ref{subsec:near} & $1$ s\\
-\texttt{branch\_bound\_1.py}, \texttt{branch\_bound\_2.py} & independent certificates of Lemma~\ref{lem:final} & $40$ s, $30$ s\\
-\texttt{shear\_algebra.py}, \texttt{shear\_certificate.py} & Remark~\ref{rem:shears} & $1$ s, $3$ s
+\texttt{example.py} & Sections~\ref{subsec:near} and \ref{sec:example} & $1$ s\\
+\texttt{branch\_bound\_1.py} & independent certificate of Lemma~\ref{lem:final} & $40$ s\\
+\texttt{branch\_bound\_2.py} & independent certificate of Lemma~\ref{lem:final} & $30$ s\\
+\texttt{shear\_algebra.py} & identities of Remark~\ref{rem:shears} & $1$ s\\
+\texttt{shear\_certificate.py} & positivity of $P$ in Remark~\ref{rem:shears} & $3$ s
 \end{tabular}
 \end{center}
 The main certificate is listed below.

@@ -1,0 +1,10 @@
+Q1: A = 679/10  c_a = -79301/203700  c_p in [-0.300555747967259797239180982457, -0.300555747967259797239180982457]
+    c_p - c_a in [0.08874714844903868091496727478313446, 0.08874714844903868091496727478313446]
+    certified: c_p - c_a > 1/12 + 0.0054
+    hand check: c_p >= -289490439009/963183833396 = -0.300555749558 ; c_p - c_a - 1/12 >= 0.0054138135
+Q1 variant (unique longest chord): c_p - c_a in [0.088650747887716343682586363385, 0.088650747887716343682586363385]
+l = 1e2: hexagon kappa - (c_p - c_a) = 1.408452e-03 (times l: 0.14085);  pentagon: 9.874660e-04 (times l: 0.09875)
+l = 1e3: hexagon kappa - (c_p - c_a) = 1.435867e-04 (times l: 0.14359);  pentagon: 9.874984e-05 (times l: 0.09875)
+l = 1e4: hexagon kappa - (c_p - c_a) = 1.438626e-05 (times l: 0.14386);  pentagon: 9.874996e-06 (times l: 0.09875)
+l = 1e6: hexagon kappa - (c_p - c_a) = 1.438930e-07 (times l: 0.14389);  pentagon: 9.874997e-08 (times l: 0.09875)
+l = 1e8: hexagon kappa - (c_p - c_a) = 1.438933e-09 (times l: 0.14389);  pentagon: 9.874997e-10 (times l: 0.09875)

@@ -8,7 +8,7 @@ Nothing here is "proved" in the protocol sense until audited; **[proved]** below
 | # | Claim | Tag |
 |---|-------|-----|
 | T1 | Global well-posedness in $\ell^\infty$, positivity, and $\sup_j u_j(t)\le\Lambda(t)\le 6.62(1+t)$; also $\le 1/(1-t)$ for $t<1$; $\Lambda(t)=6.1277\,t+o(t)$ | [proved] (§1) |
-| T2 | The uniform bound would follow from the **bounded-excess lemma ML1** with $C=\sqrt{1+K}$, or from its finite-horizon form ML2 with $C=\sqrt{1+K}\,\Lambda(\sqrt{1+K}\,T_0)$ | [proved] reductions (§4) |
+| T2 | The uniform bound would follow from the **bounded-excess lemma ML1** with $C=\sqrt{1+K}$, or from its finite-horizon form ML2 with $C=\sqrt{1+K}\,\Lambda(\sqrt{1+K}\,T_0)$ | [proved] reductions (§4); ML2 itself is **false** numerically (§4) |
 | N1 | Front from level 1 into 0 peaks at $1.40068$ (and scales: a long plateau at level $L$ peaks at $1.40068L$) | [numerical] |
 | N2 | Adversarial search (binary data, bang-bang $f$): $\sup u\ge 1.44477$; no growth | [numerical] |
 | N3 | The windowed excess energy $\mathcal S_1(t)=\sup_{i\le j}\sum_{k=i}^j(u_k^2-1)$ never exceeded $1.4823$ (adversarial) | [numerical] |
@@ -52,7 +52,7 @@ $(m u_j)'=m\,u_{j-1}^2\ge0$ a.e. (for $j=0$: $u_{-1}^2=f\ge0$). So $m(t)u_j(t)\g
 $E_j(t):=\sum_{k=0}^j\theta^{j-k}u_k(t)^2$. Summing (1.1) with weights and re-indexing:
 $$\tfrac12E_j'=\theta^j f u_0-\Pi_j+(1-\theta)\sum_{m=0}^{j-1}\theta^{j-1-m}\Pi_m\qquad\text{a.e.} \tag{1.2}$$
 Let $Y(t)=\sup_jE_j(t)\le\|u(t)\|^2/(1-\theta)$. Then $u_k^2\le E_k\le Y$, so $\|u(t)\|\le\sqrt{Y(t)}$. On compact subintervals of
-$[0,T^*)$ the $E_j$ are Lipschitz uniformly in $j$ (by (1.2), $|E_j'|\le 2\|u\|+2\|u\|^3+2\|u\|^3/\theta$), so $Y$ is continuous.
+$[0,T^*)$ the $E_j$ are Lipschitz uniformly in $j$ (by (1.2) and $\sum_{m<j}\theta^{j-1-m}\le(1-\theta)^{-1}$: $|E_j'|\le 2\|u\|+4\|u\|^3$), so $Y$ is continuous.
 By Step 2, $\Pi_j\ge0$. Also $\Pi_m\le\sqrt Y\,u_m^2$, $fu_0\le\sqrt Y$, and $\sum_{m<j}\theta^{j-m}u_m^2=E_j-u_j^2\le E_j$. So
 $$E_j'\le 2\sqrt Y+2\kappa\sqrt Y\,E_j\qquad\text{a.e., for every }j. \tag{1.3}$$
 
@@ -79,21 +79,22 @@ $\|u(0)\|\le R$ with $R\ge1$ (and $0\le f\le1$), then $\|u(s)\|\le R\,\Lambda(Rs
 **Corollary 1.2 [proved].** For $0\le i\le j$: $\frac{d}{dt}\sum_{k=i}^ju_k^2=2\Pi_{i-1}-2\Pi_j\le2\Lambda^3$. So
 $\mathcal S_1(t):=\sup_{0\le i\le j}\sum_{k=i}^j(u_k(t)^2-1)\le2\int_0^t\Lambda(s)^3ds<\infty$ (finite but polynomially growing).
 
-Remarks. (i) Without positivity the bound fails: $\Pi_j\ge0$ is used to drop $-\Pi_j$ in (1.2). (ii) The gap between T1 and a uniform
-bound is exactly the inflow term $(1-\theta)\sum\theta^{j-1-m}\Pi_m$. It is cubic in the amplitude, while $E_j$ is quadratic, and no weighting
-removes it (any backward weight that decays gives the same Riccati structure).
+Remarks. (i) The proof uses positivity: $\Pi_j\ge0$ is what allows dropping $-\Pi_j$ in (1.2). (ii) The gap between T1 and a uniform
+bound is exactly the inflow term $(1-\theta)\sum\theta^{j-1-m}\Pi_m$. It is cubic in the amplitude, while $E_j$ is quadratic.
+(Heuristic, not proved: other decaying backward weights lead to the same Riccati structure.)
 
 ## 2. Failed routes for the invariant-region mechanism
 
 ### 2.1 Simple sets [proved]
 - **Boxes.** $\{u_j\le M\ \forall j\}$ is not invariant: at $u=(\ldots,M,M,0,\ldots)$ with $u_j=u_{j-1}=M$, $u_{j+1}=0$, we get $u_j'=M^2>0$. (Already in NOTE §5.)
 - **Excess sublevel sets.** For $\beta>0$, $K\ge0$ let $\mathcal S_\beta(u)=\sup_{0\le i\le j}\sum_{k=i}^j(u_k^2-\beta^2)$. Then $\{\mathcal S_\beta\le K\}$ is
-  not forward invariant. Take $u=(x,A,0,0,\ldots)$ with $0<x\le\beta$ and $A^2=\beta^2+K$. Then $\mathcal S_\beta(u)=K$, attained only at windows
-  containing site 1. The window $[1,1]$ has derivative $2\Pi_0-2\Pi_1=2x^2A>0$, and any longer window containing site 1 is smaller by a fixed
-  amount. So $\mathcal S_\beta$ increases immediately. Consequence: the excess functional (§4) must be supplemented, e.g. by end corrections.
-- **Mixed-monotone / order comparison.** The vector field is not cooperative in any orthant order ($\partial_{u_{j+1}}u_j'=-u_j\le0$,
-  $\partial_{u_{j-1}}u_j'=2u_{j-1}\ge0$, and the cycle $j\to j+1\to j$ has sign $-$). Kamke comparison does not apply, and the mixed-monotone
-  doubling system started from $[0,1]^{\mathbb N}$ has lower solution $\equiv0$, which is useless.
+  not forward invariant. Take $u=(x,A,0,0,\ldots)$ with $0<x\le\beta$ and $A^2=\beta^2+K$. Every window has value $\le K$
+  (sites $\ne1$ contribute $\le0$), and $[1,1]$ has value $K$. Along the solution, $\frac{d}{dt}(u_1^2-\beta^2)=2u_1(u_0^2-u_1u_2)=2x^2A>0$ at $t=0$.
+  So $\mathcal S_\beta(u(t))\ge u_1(t)^2-\beta^2>K$ for small $t>0$. Consequence: the excess functional (§4) must be supplemented, e.g. by end corrections.
+- **Mixed-monotone / order comparison.** The vector field is not cooperative in any orthant order: $\partial_{u_{j+1}}u_j'=-u_j\le0$ and
+  $\partial_{u_j}u_{j+1}'=2u_j\ge0$, so the cycle $j\to j+1\to j$ has negative sign. Kamke comparison does not apply. In the mixed-monotone
+  doubling system started from $[0,1]^{\mathbb N}$ (with $f$ ranging over $[0,1]$), the lower solution is $\ell\equiv0$ and the upper solution solves
+  $U_j'=U_{j-1}^2$, which blows up in finite time. So this route is useless.
 
 ### 2.2 Triple-window class: setting [framework; invariance criterion only sketched]
 $R_G=\{u:\ u_0\le G_0(u_1),\ u_j\le G(u_{j-1},u_{j+1})\ (j\ge1)\}$ with $G\ge1$ on $[0,1]^2$, $G_0\ge1$ on $[0,1]$ (so the data cube is inside).
@@ -101,10 +102,11 @@ At a boundary window $(a,b,c,d,e)=(u_{j-2},\dots,u_{j+2})$ with $c=G(b,d)$, tang
 $$D:=(b^2-cd)-G_b(b,d)(a^2-bc)-G_d(b,d)(c^2-de)\le0$$
 for all *admissible* $a,e$, i.e. those with $b\le G(a,c)$ and $d\le G(c,e)$. At $j=1$, $a=\sqrt f\in[0,1]$ is free; at $j=0$ the condition is
 $(1-u_0u_1)-G_0'(u_1)(u_0^2-u_1u_2)\le0$. Sufficiency for the infinite chain needs a strict margin plus a uniform "first exit time" argument
-(or a Bouligand-tangency theorem). I only sketched this; it is moot given 2.3. Key structural facts:
-- [proved] Intersections of invariant regions are invariant. The unforced chain is invariant under $u\mapsto\lambda u(\lambda\cdot)$. So the minimal
-  closure is obtained by monotone iteration from $G\equiv1$, and every invariant region of the class contains every iterate.
-- [proved] If an unforced invariant region of this class is bounded and contains the cube $[0,\epsilon]^{\mathbb Z}$, scaling gives $C=\max G/\epsilon$.
+(or a Bouligand-tangency theorem). I only sketched this; it is moot given 2.3. Structural facts:
+- [proved, trivial] Intersections of invariant regions are invariant. The unforced chain is invariant under $u\mapsto\lambda u(\lambda\cdot)$.
+  If an unforced invariant region of this class is bounded and contains the cube $[0,\epsilon]^{\mathbb Z}$, scaling gives $C=\max G/\epsilon$.
+- [sketch] The minimal region of the class is the limit of the monotone iteration "raise $G$ wherever $D>0$", started from $G\equiv1$.
+  Every invariant region of the class lies above every iterate. The numerical schemes below discretize this iteration.
 
 ### 2.3 Triple-window class: numerics [numerical] → route [failed]
 1. **Semi-Lagrangian closure** (`hj_triple.py`, `hj2.py`, `hj_forced.py`). Unforced: grid 51 diverges, 101 gives $\approx2.0$–$2.08$, 201 gives $\approx2.10$.
@@ -121,8 +123,9 @@ $(1-u_0u_1)-G_0'(u_1)(u_0^2-u_1u_2)\le0$. Sufficiency for the infinite chain nee
    at its own maximum, and by item 2 those must overshoot by the factor $1.4007$. That is a runaway.
 
 **Proposition H1 (plateau obstruction) [conditional on N1 for long plateaus].** If $R_G$ is invariant and contains, for some $L$, arbitrarily
-long plateaus $(L,\dots,L)$ joined to the zero state by admissible descents, then $\sup G\ge1.4007L$. *Reason:* by exact scaling, the long-plateau
-front is the $L$-dilate of the level-1 front, whose peak is N1. So a bounded triple region must have $G(L,L)<L$ (or no admissible descent) for
+long plateaus $(L,\dots,L)$ joined on both sides by admissible ramps (down to the zero state on the right), then $\sup G\ge1.4007L$.
+*Reason:* by exact scaling, the long-plateau front is the $L$-dilate of the level-1 front, whose peak is N1. Numerically the peak does not depend
+on the ramp (item 2). So a bounded triple region must have $G(L,L)<L$ (or no admissible descent) for
 every $L>\sup G/1.4007$. The computed closures violate this. Window regions of any fixed width $r$ face the same issue: a plateau longer than $r$
 is locally indistinguishable from the equilibrium $u\equiv L$. Only non-local quantities (sums over unbounded windows) can exclude it.
 This motivates §4.
@@ -132,7 +135,7 @@ $u_j\le g(u_{j-1})$; linear functionals; fixed-weight energies (they only give T
 order comparison, see 2.1).
 
 ## 3. Numerical facts on the true dynamics [numerical]
-Code: numba RK4 (`chain.py`), $dt\le0.02$ (checked with $0.005$), chain long enough that the far end is never reached. NOTE warns that the
+Code: numba RK4 (`chain.py`), $dt=0.02$ in searches and $0.005$–$0.01$ for front/plateau runs, chain long enough that the far end is never reached. NOTE warns that the
 closure $u_{N+1}=0$ fakes growth at the end; reported maxima are in the interior.
 - **Traveling front** ($f\equiv1$, data $0$): peak $1.40068$. The window at the peak is $(0.889,1.099,1.4007,0.861,0.122)$. Over a period:
   $\max u_ju_{j+1}=1.6468$, max flux $2.1125$, and excess $\max\mathcal S_1=1.3036$ (`tw_profile.py`).
@@ -141,7 +144,7 @@ closure $u_{N+1}=0$ fakes growth at the end; reported maxima are in the interior
 - **Adversarial search.** Greedy flips over 30 binary data sites × 20 forcing blocks ($T=40$): $1.44477$ at $t=5.12$, site 10
   (profile $\dots,0.9156,1.118,1.4448,0.8741,0.2809,\dots$). CMA-ES: $1.423$. Adjoint ascent: $1.364$. Consistent with the Killer's
   $1.4461429$ in the NOTE ledger. Maxima occur once, near the boundary, then decay.
-- **Excess energy** (`excess.py`, greedy, 3 independent runs, $T=40$ and $80$): $\max_t\mathcal S_1(t)=1.48225$ (all runs). It is attained by the same
+- **Excess energy** (`excess.py`, greedy, 30 restarts each, two independent runs with $T=40$ and $T=80$): $\max_t\mathcal S_1(t)=1.48225$ in both. It is attained by the same
   data family as the max of $u$, and the forcing pattern is irrelevant. For baseline $\beta=1.2$: $\max_t\mathcal S_{1.2}=0.6474$.
 
 ## 4. The missing lemma
@@ -155,8 +158,17 @@ $\sum_{k=i}^j(u_k(t)^2-1)\le K$.
 has $\mathcal S_1(u(\tau))\le K$ for some $\tau\in[\tau_0,T_0]$.
 
 *Reduction [proved].* Time translates solve the same system with forcing in $[0,1]$, and data in $[0,1]$ have $\mathcal S_1=0$. So there are
-times $0=t_0<t_1<\dots$ with $t_{n+1}-t_n\in[\tau_0,T_0]$ and $\mathcal S_1(u(t_n))\le K$. Hence $\|u(t_n)\|\le R:=\sqrt{1+K}$, and by Corollary 1.1
-$\sup_{t}\|u(t)\|\le R\,\Lambda(RT_0)$.
+times $0=t_0<t_1<\dots$ with $t_{n+1}-t_n\in[\tau_0,T_0]$ (so $t_n\to\infty$) and $\mathcal S_1(u(t_n))\le K$. Hence $0\le u(t_n)\le R:=\sqrt{1+K}$.
+Corollary 1.1, applied to the solution restarted at $t_n$, gives $\sup_{t}\|u(t)\|\le R\,\Lambda(RT_0)$ ($\Lambda$ is nondecreasing).
+
+*ML2 is false as stated [numerical] (`ml2_search.py`, `ml2_test.py`).*
+- An adversarial search over data with $\mathcal S_1(u(0))\le K$ (alphabet $\{0,.5,.8,1,1.1,1.2,1.3,1.4,\sqrt{1+K}\}$ on 20 sites, bang-bang $f$) gives
+  $\min_{t\in[5,20]}\mathcal S_1(t)=1.97>K=1.5$, and $2.11>K=2$.
+- Decisively, take $n$ copies of the found 20-site block, each followed by two zeros, so that $\mathcal S_1(0)=1.5$ for every $n$, and use $f\equiv1$.
+  Then $\sup_t\mathcal S_1\le3.33$ and $\sup u=1.603$ stay bounded. But the last time with $\mathcal S_1>1.5$ is $27.5,\,47.5,\,85.5,\,169,\,336$ for
+  $n=1,2,4,8,16$, i.e. it grows linearly in $n$.
+- A global supremum over a long chain never "returns" in bounded time, because different parts are at different stages. Any finite-horizon
+  induction must use a localized functional. The same experiments support a two-level statement: $\mathcal S_1(0)\le1.5\Rightarrow\sup_t\mathcal S_1\le3.33$, $\sup u\le1.61$.
 
 **Why ML1 is the right strengthening.** It is non-local, so it rules out long plateaus above level 1 (a plateau at $L>1$ has length at most
 $K/(L^2-1)$). That is exactly what defeats local window regions (§2.3, H1). Physically, excess energy reaching a front is converted into front
@@ -175,15 +187,17 @@ verification. I did not find admissible $\phi,\psi$; the obstruction is the left
 
 ## 5. Code (`code_A/`)
 `chain.py` (RK4 simulator), `explore1.py`, `search1.py` (greedy), `search_cma.py`, `adjoint_opt.py`, `inspect1.py`, `tw_b.py`, `tw_profile.py`,
-`reach_sample.py`/`reach_analyze.py`, `excess.py` (excess functional + greedy search), `hj_triple.py`/`hj2.py`/`hj_forced.py` (semi-Lagrangian
+`reach_sample.py`/`reach_analyze.py`, `excess.py` (excess functional + greedy search), `ml2_test.py`/`ml2_search.py` (tests of ML2),
+`hj_triple.py`/`hj2.py`/`hj_forced.py` (semi-Lagrangian
 closures), `hj_up.py`/`hj_up_dbg.py` (upwind closure), `check_forced.py` (tangency checker), `plateau_test.py` (non-invariance of the computed
 region), `growth_const.py` (constants of T1).
 
 ## 6. Ledger entries proposed for NOTE
 - A-T1 [proved, awaiting audit]: global well-posedness and positivity; $\sup_ju_j(t)\le\Lambda(t)\le6.62(1+t)$, $\le1/(1-t)$ for $t<1$ (§1).
-- A-R1/R2 [proved, trivial]: ML1 ⇒ $C=\sqrt{1+K}$; ML2 ⇒ $C=\sqrt{1+K}\,\Lambda(\sqrt{1+K}T_0)$ (§4).
+- A-R1/R2 [proved, trivial]: ML1 ⇒ $C=\sqrt{1+K}$; ML2 ⇒ $C=\sqrt{1+K}\,\Lambda(\sqrt{1+K}T_0)$ (§4). ML2 itself [numerical: false for $K=1.5$
+  and any fixed $T_0$; the return time grows linearly with the length of the rough data].
 - A-F1 [proved]: box sets and excess sublevel sets are not invariant (§2.1).
 - A-F2 [numerical/failed]: triple-window class (computed closure not invariant, explicit configuration reaching 2.5212 > 2.1171; upwind
   closure runs away) (§2.3).
 - A-N [numerical]: TW 1.40068; front-into-$b$ table; adversarial 1.44477; $\max\mathcal S_1=1.4823$ (§3).
-- Missing lemma: ML1 (or ML2), attack via end-corrected excess functionals (§4).
+- Missing lemma: ML1, to be attacked via end-corrected excess functionals (§4).
