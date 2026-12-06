@@ -2394,7 +2394,7 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: radial lower bound τ_C ≳ L²/γ in a nonempty regime; paper final'
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
 - id: N179
@@ -2408,7 +2408,7 @@ problems:
   year: 2020
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: NO, the γ-free bound fails (≳ γ^{1/2}/T general data, γ^{1/4}T^{−1/2} radial); paper final'
   openness_file: catalog/openness/F_operators_pde.md
   target: chemotaxis-bound
 - id: N180

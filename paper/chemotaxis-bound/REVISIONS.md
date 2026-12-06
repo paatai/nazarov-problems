@@ -173,3 +173,8 @@ Every file is under 1 MB, and there are no `*.log`, `*.out` or `__pycache__` fil
 - **Output.** 13 pages, letter size. Author "Paata Ivanisvili"; Creator and Producer empty.
 - **Rendering.** `pdftotext` shows every changed passage correctly: the abstract, l. 59, l. 121, l. 193, the solver (II) and Code paragraphs, the Table 2 caption, items (d) and (f), §9.1, the paragraph after Conjecture 9.1, and §9.3.
 - **Writing rules.** No company, product or software names were added to the paper; the acknowledgment line is unchanged.
+
+## After both re-reviews (both PASS)
+- Optional nit of audit 1's re-review applied (§8, Solvers): "the two errors nearly cancel" → "the two errors partly cancel". No other change.
+  Other optional nits (audit 2: the (10⁵,1), δ = 0.3 entry 0.6145 vs 0.6144 over the exact window, below the table's accuracy; "(solver (I))"
+  in the peak-window sentence; README links to targets/ files) left as they are. Recompiled.

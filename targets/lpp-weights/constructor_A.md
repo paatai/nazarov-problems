@@ -188,7 +188,7 @@ z* ∈ B(y); z* ∉ π, and z* ≠ y'* for all y' ∈ S (z* is on level ‖z‖ 
 *Cost.* Fix ω' and F = (π,S). Any ω with T(ω,F) = ω' agrees with ω' off ∪B(y), and at z ∈ ∪B(y) the value ω_z lies in a set
 A_z with ν(A_z) ≤ ν({ω'_z})/p_min: for z ∈ {y,y*}, ω'_z = b and ν(A_z) ≤ 1; for π-sites, ω'_z = b allows ω_z ≤ b (ν ≤ 1)
 and ω'_z > b forces ω_z = ω'_z; for off-π sites, ω'_z = a allows ω_z ≥ a and ω'_z < a forces ω_z = ω'_z. Since
-|∪B(y)| ≤ k_n(2R+5)^d, condition (6) of Lemma 6 holds with ε := p_min^{(2R+5)^d k_n}.
+|∪B(y)| ≤ k_n(2R+5)^d, condition (2.6) of Lemma 6 holds with ε := p_min^{(2R+5)^d k_n}.
 *Counting.* For ω ∈ ℰ, take π with ≥ δ_3 n good turns and keep every L-th of them (in path order); this gives
 ≥ δ_3n/L good turns at pairwise distance ≥ L (distance along a directed path = index difference), so
 |𝒮(ω)| ≥ C(⌈δ_3n/L⌉, k_n) ≥ (δ_3/(Lδ))^{k_n}. By Claim L3.1 and DKNPS Lemma 8, |𝒯(ω')| ≤ 2^{5δn} ≤ 32·2^{5k_n}.
@@ -219,8 +219,8 @@ contributing (b − ω)^+ ≥ b − a, so each window sum is ≥ m(b−a) > D_0 
 turns for n large. ∎
 
 **Theorem A-T1.** In Case T1 (and under the standing assumption of §3), (T2) holds. *Proof.* Given β, take a, b, D_0, R
-from L4, δ_3 := κ/2, δ_4 from L3, δ := min(δ_4, ε/4). Then P(|Π^{(x)}_max| ≤ 2^{δn}) ≤ [L3] e^{−δ_4n} + [L4]
-(e^{−κn} + e^{−εn} + e^{−εn/2}) ≤ e^{−δn} for n large. ∎
+from L4, δ_3 := κ/2, δ_4 from L3, δ := ½ min(δ_4, ε/4). Then P(|Π^{(x)}_max| ≤ 2^{δn}) ≤ [L3] e^{−δ_4n} + [L4]
+(e^{−κn} + e^{−εn} + e^{−εn/2}) ≤ 4e^{−2δn} ≤ e^{−δn} for n large. ∎
 *Remark.* Case T1 contains every law unbounded above (e.g. geometric, Poisson) and bounded laws whose supremum is not an
 atom. In this case the "saturated" regime of DKNPS (Lemmas 9, 10, 12) disappears: one can always pick the level a so high
 that sites above a are a sparse, greedy-path-controlled set, while an atom b > a still exists.

@@ -138,3 +138,4 @@
 - 2026-12-06 06:22 PT — nazarov-q9 F1 VERIFIED (hostile VALID WITH FIXES, cosmetic decimals; blind VALID): the best constant C(K) ≍ log K (span version ≍ log log Λ) — the order of growth is settled. N237 PDF/status updated. lp-boundary paper: audit 1 PASS WITH MINOR REVISIONS (attribution of the 4n³D bound to Thm A + trace bound).
 - 2026-12-06 06:24 PT — cww paper: audit 2 PASS WITH MINOR REVISIONS (p = 22 decided: certified failure; reference issue; 'lower solution'; internal file reference in code). Reviser launched for both lists (adds a certified p = 22 failure script).
 - 2026-12-06 06:28 PT — energy-chain paper: audit 1 PASS WITH MINOR REVISIONS (no mathematical error; scripts replay; 2 wording items). Revisions wait for audit 2.
+- 2026-12-06 06:28 PT — TWELFTH FINAL PAPER: paper/chemotaxis-bound (13 pp.) passed two independent paper audits (both re-reviews PASS). N178, N179 updated (paper final).
