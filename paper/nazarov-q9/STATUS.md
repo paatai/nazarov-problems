@@ -136,3 +136,5 @@ The audits it mentions have returned, and every listed item was verified (`targe
   'W_k ≈ 8^k' → 'W_k = (3k+1)2^{3k+1}'; the tight 0.972816 step confirmed, and the conclusion P(ℰ_k) ≥ 0.07158 also holds with 0.97281).
   Paper audit 2: PASS WITH MINOR REVISIONS (R1: state the order-log K and order-log log Λ bounds among the main theorems; optional O1–O5).
   Both audits' items are applied (`REVISIONS.md`); awaiting confirmation by both auditors.
+- Paper audit 1 re-review: **PASS** (2026-12-06 08:15 PT; all 18 changed passages correct; P(Ω_k) ≥ 0.0534 chain and downstream constants
+  checked; checkers reproduce). Paper audit 2 re-review: running.

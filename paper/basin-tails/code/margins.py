@@ -3,10 +3,14 @@
 Model g(z) = z (z^N - r^N), r = 1/2, coordinate z = r exp(v/N), v = x + i y.
 W_g(v) = x + N log|1 - e^v| - (N r^2 / 2) exp(2x/N)  (= N U_g(z) + const).
 grad W_g = 1 - conj(P) - r^2 exp(2x/N),  P = N e^v / (1 - e^v);  W_xx = -Re P2 - (2r^2/N) e^{2x/N},  W_yy = Re P2,
-P2 = N e^v / (1 - e^v)^2.  The perturbation bounds |E| <= 0.053/N (box), 0.023 (channel), 0.074 (arc), 0.048/N (annulus),
-|E'| <= 0.21/N (box) are proved analytically; here we only print the model margins on fine grids.
+P2 = N e^v / (1 - e^v)^2.  The perturbation bounds |E| <= 0.053/N (box), 0.022 (channel), 0.071 (arc), 0.048/N (annulus),
+|E'| <= 0.212/N (box) are proved analytically (Lemma 3.2); here we only print the model margins on fine grids
+(check_constants.py subtracts the pointwise perturbation bounds).
 """
+import warnings
 import numpy as np
+
+warnings.filterwarnings('ignore', category=RuntimeWarning)   # |g'|/(|z||g|) is infinite at the ring zero v = 0
 
 r = 0.5
 c = 1 - r * r
@@ -52,8 +56,8 @@ def run(N, n=801):
     v = R * np.exp(1j * TH)
     ev = np.exp(v)
     z = r * np.exp(v / N)
-    gp = r ** N * np.abs((N + 1) * ev - 1)
-    zg = np.abs(z) * np.abs(z) * r ** N * np.abs(ev - 1)
+    gp = np.abs((N + 1) * ev - 1)                    # |g'| / r^N
+    zg = np.abs(z) * np.abs(z) * np.abs(ev - 1)      # |z||g| / r^N
     out['D_a: min |g\'|/(|z||g|)'] = (gp / zg).min()
     out['|v|=1: min |e^v-1|'] = np.abs(np.exp(np.exp(1j * th)) - 1).min()
     # annulus x in [-N log 2, xc-1], all y: Re B - r^2 e^{2x/N} > 0

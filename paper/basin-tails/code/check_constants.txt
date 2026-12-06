@@ -1,0 +1,156 @@
+Part A: arithmetic of the proofs, worst case over N in {100..2000} and log-spaced N up to 1e7
+  Bernoulli tail sum_{k>=2} 2 zeta(2k)/(2pi)^{2k}                                <= 0.00143   worst 0.001425  ok
+  Re beta >= 1 - 1/2 - 1/12 - tail                                               >= 0.415     worst 0.415242  ok
+  |beta| <= 1 + 1/2 + 1/12 + tail                                                <= 1.585     worst 1.584758  ok
+  Cauchy factor 1/0.49                                                           <= 2.05      worst 2.040816  ok
+  0.51 * 2.05                                                                    <= 1.05      worst 1.045500  ok
+  r e^{1/N}                                                                      <= 0.51      worst 0.505025  ok
+  x_c = log(c/N)                                                                 <= -4.89     worst -4.892852  ok
+  rho_1 = r e^{(x_c-1)/N} (> 1/4)                                                >= 0.47      worst 0.471387  ok
+  (i) e^x on Q'                                                                  <= 0.0262    worst 0.026178  ok
+  (i) |P| <= N e^x/(1-e^x) on Q'                                                 <= 2.7       worst 2.688126  ok
+  (i) |z|/r on Q'                                                                >= 0.94      worst 0.940420  ok
+  (i) |g|/r^(N+1) >= (|z|/r)(1-e^x) on Q'                                        >= 0.91      worst 0.915802  ok
+  (i) N|E| <= (1.05 + 1 + 2.7)/(100 (0.91 - 1/(100N)))                           <= 0.053     worst 0.052204  ok
+  (ii) e^{-0.7}                                                                  <= 0.4966    worst 0.496585  ok
+  (ii) e^{-0.7}/(1-e^{-0.7})                                                     <= 0.99      worst 0.986434  ok
+  (ii) |z|/r on T                                                                >= 0.96      worst 0.961819  ok
+  (ii) |g|/r^(N+1) >= 0.96 (1 - e^{-0.7})                                        >= 0.48      worst 0.483278  ok
+  (ii) |E| <= (2.05 + 0.99N)/(100N (0.48 - 1/(100N)))                            <= 0.022     worst 0.021056  ok
+  (iii) |e^v - 1| >= e^{-1}/1.585                                                >= 0.232     worst 0.232101  ok
+  (iii) |z|/r >= e^{-1/N}                                                        >= 0.99      worst 0.990050  ok
+  (iii) |E| <= (2.05 + 1.585N)/(100N (0.99*0.232 - 1/(100N)))                    <= 0.071     worst 0.069932  ok
+  (iv) p = N e^x <= c/e                                                          <= 0.276     worst 0.275910  ok
+  (iv) e^x <= c/(eN)                                                             <= 0.00276   worst 0.002759  ok
+  (iv) |P| <= 0.2760/(1 - 0.00276)                                               <= 0.2768    worst 0.276764  ok
+  (iv) N|E| <= (1.05 + 1.2768)/(100 (0.5*0.997 - 1/(100N)))                      <= 0.048     worst 0.046685  ok
+  (3.3) tau on Q                                                                 <= 0.0209    worst 0.020811  ok
+  (3.3) tau_2 on Q                                                               <= 0.043     worst 0.042922  ok
+  (C) W_yy >= (c/e)(cos 1/2 - tau_2) - 0.212/N                                   >= 0         worst 0.228171  ok
+  (C) left side: c - 0.2768 - 0.053/N                                            >= 0         worst 0.472670  ok
+  (C) right side: Re P >= ce(cos 1/2 - tau)                                      >= 1.746     worst 1.746709  ok
+  (C) 1 - r^2 e^{2x/N} <= c + |x_c+1|/(2N) at x = x_c + 1                        <= 0.774     worst 0.769464  ok
+  (C) right side: 0.774 - 1.746 + 0.053/N                                        <= 0         worst -0.971470  ok
+  (C) top side: (c/e) sin(1/2)/(1 + ce/N)^2 - 0.053/N                            >= 0.12      worst 0.126515  ok
+  (D) N psi(ce/N)                                                                >= 1.678     worst 1.678439  ok
+  (D) N psi(e^{-0.7})                                                            >= 8.4       worst 8.447200  ok
+  (D) W_x <= 0.774 - 1.678 + 0.022                                               <= 0         worst -0.882000  ok
+  (D) top side: ce sin(1/2)/(1 + ce/N)^2                                         >= 0.938     worst 0.938744  ok
+  (E) ((N+1)/e - 1)/N                                                            >= 0.36      worst 0.361558  ok
+  (E) |f'|/r^N >= 0.36N - 2.05 r/(100N)                                          >= 35        worst 35.999898  ok
+  (E) |z||f|/r^N <= 0.51(0.51(e-1) + r/(100N))                                   <= 0.46      worst 0.446951  ok
+  (E) arc: -1 + 0.415N - 0.071                                                   >= 0         worst 40.429000  ok
+  (A) 1 - 0.2768 - 0.048/N - r^2                                                 >= 0.47      worst 0.472720  ok
+  (B) |g'|/r^N >= 1 - (N+1) 2^{-N}                                               >= 0.99      worst 1.000000  ok
+  (B) |f'|/r^N >= 0.99 - 2.05 r/(100N)                                           >= 0.98      worst 0.989897  ok
+  (B) |z||f|/r^N <= (1/4)((1/4)(2^{-N} + 1) + r/(100N))                          <= 0.07      worst 0.062512  ok
+  (B) on |z| = 1/4: |g|/eps = (1/4) r^N (1 - 2^{-N}) / eps                       >= 1         worst 5000.000000  ok
+  (4.1) Delta/N                                                                  <= 1.7       worst 1.623537  ok
+  (4.1) (N + 2 + 1.7N/log N)/N (bound for (K+1)/N)                               <= 1.4       worst 1.389150  ok
+  (4.1) (Lambda - N log N/2)/N                                                   <= 0.44      worst 0.387427  ok
+  (4.1) [2(N+2+1.7N/logN)(N logN/2 + 0.44N) - N^2 log N]/N^2                     <= 3.03      worst 3.014556  ok
+  (4.1) [sum_{k<=N} log k! - N^2 log N/2]/N^2                                    >= -0.76     worst -0.749659  ok
+  (4.1) (log 2 + 4(K+1))/N^2                                                     <= 0.06      worst 0.054469  ok
+  (4.1) total excess 3.03 + 0.76 + 0.06                                          <= 4         worst 3.850000  ok
+  Thm 1(b): 63009 + (2 log 2 + 16) - [-log of the bound at N = 100]              >= 0         worst 0.535364  ok
+  Thm 1(b): 22735 * 4 log 2 - (63009 + 2 log 2 + 16)                             >= 0         worst 8.418306  ok
+Part A: all inequalities hold
+
+Part B: model margin minus pointwise perturbation bound (must be > 0)
+  N = 100
+     Q: W_yy - |E'|                            0.24222
+     Q: -W_xx - |E'|                           0.24667
+     Q left: W_x - |E|                         0.50095
+     Q right: -W_x - |E|                       1.04269
+     Q top: W_y - |E|                          0.13274
+     T: -W_x - |E|                             1.04269
+     T top: W_y - |E|                          1.01301
+     arc: (<grad W_g, v> - |E|)/N              0.57433
+     A_0: Re(1 - P) - |z|^2 - |E|              0.50095
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36001
+     D_0: (|f'| - |z||f|)/r^N                  0.93742
+  N = 101
+     Q: W_yy - |E'|                            0.24222
+     Q: -W_xx - |E'|                           0.24663
+     Q left: W_x - |E|                         0.50074
+     Q right: -W_x - |E|                       1.04260
+     Q top: W_y - |E|                          0.13274
+     T: -W_x - |E|                             1.04260
+     T top: W_y - |E|                          1.01265
+     arc: (<grad W_g, v> - |E|)/N              0.57441
+     A_0: Re(1 - P) - |z|^2 - |E|              0.50074
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36009
+     D_0: (|f'| - |z||f|)/r^N                  0.93742
+  N = 150
+     Q: W_yy - |E'|                            0.24219
+     Q: -W_xx - |E'|                           0.24526
+     Q left: W_x - |E|                         0.49360
+     Q right: -W_x - |E|                       1.04005
+     Q top: W_y - |E|                          0.13259
+     T: -W_x - |E|                             1.04005
+     T top: W_y - |E|                          1.00095
+     arc: (<grad W_g, v> - |E|)/N              0.57689
+     A_0: Re(1 - P) - |z|^2 - |E|              0.49360
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36263
+     D_0: (|f'| - |z||f|)/r^N                  0.93745
+  N = 300
+     Q: W_yy - |E'|                            0.24216
+     Q: -W_xx - |E'|                           0.24375
+     Q left: W_x - |E|                         0.48516
+     Q right: -W_x - |E|                       1.03837
+     Q top: W_y - |E|                          0.13243
+     T: -W_x - |E|                             1.03837
+     T top: W_y - |E|                          0.98909
+     arc: (<grad W_g, v> - |E|)/N              0.57944
+     A_0: Re(1 - P) - |z|^2 - |E|              0.48516
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36525
+     D_0: (|f'| - |z||f|)/r^N                  0.93747
+  N = 1000
+     Q: W_yy - |E'|                            0.24214
+     Q: -W_xx - |E'|                           0.24263
+     Q left: W_x - |E|                         0.47806
+     Q right: -W_x - |E|                       1.03828
+     Q top: W_y - |E|                          0.13232
+     T: -W_x - |E|                             1.03828
+     T top: W_y - |E|                          0.98089
+     arc: (<grad W_g, v> - |E|)/N              0.58122
+     A_0: Re(1 - P) - |z|^2 - |E|              0.47806
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36709
+     D_0: (|f'| - |z||f|)/r^N                  0.93749
+  N = 10000
+     Q: W_yy - |E'|                            0.24213
+     Q: -W_xx - |E'|                           0.24218
+     Q left: W_x - |E|                         0.47461
+     Q right: -W_x - |E|                       1.03894
+     Q top: W_y - |E|                          0.13228
+     T: -W_x - |E|                             1.03894
+     T top: W_y - |E|                          0.97776
+     arc: (<grad W_g, v> - |E|)/N              0.58190
+     A_0: Re(1 - P) - |z|^2 - |E|              0.47461
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36780
+     D_0: (|f'| - |z||f|)/r^N                  0.93750
+  N = 100000
+     Q: W_yy - |E'|                            0.24213
+     Q: -W_xx - |E'|                           0.24214
+     Q left: W_x - |E|                         0.47415
+     Q right: -W_x - |E|                       1.03911
+     Q top: W_y - |E|                          0.13228
+     T: -W_x - |E|                             1.03911
+     T top: W_y - |E|                          0.97745
+     arc: (<grad W_g, v> - |E|)/N              0.58197
+     A_0: Re(1 - P) - |z|^2 - |E|              0.47415
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36787
+     D_0: (|f'| - |z||f|)/r^N                  0.93750
+  N = 1000000
+     Q: W_yy - |E'|                            0.24213
+     Q: -W_xx - |E'|                           0.24213
+     Q left: W_x - |E|                         0.47410
+     Q right: -W_x - |E|                       1.03913
+     Q top: W_y - |E|                          0.13228
+     T: -W_x - |E|                             1.03913
+     T top: W_y - |E|                          0.97741
+     arc: (<grad W_g, v> - |E|)/N              0.58198
+     A_0: Re(1 - P) - |z|^2 - |E|              0.47410
+     D_a: (|f'| - |z||f|)/(N r^N)              0.36788
+     D_0: (|f'| - |z||f|)/r^N                  0.93750
+Part B: all margins positive

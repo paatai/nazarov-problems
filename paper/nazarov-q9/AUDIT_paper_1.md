@@ -266,3 +266,96 @@ All entries were checked against Crossref (DOIs given):
 
 - **Constraints.** I ran no git write command and wrote only this file. Scratch work was in `/tmp/nq9_paperaudit1_x7`, on at most 2 cores. I did not read `AUDIT_paper_2.md`.
 - **Scratch-directory incident.** At the start I briefly used `/tmp/audit1`, which turned out to hold another agent's audit files. I overwrote its `main.tex` and created a nested `code/code` directory there. I then removed my files and restored `main.tex`, which now equals the current workspace file `paper/smooth-backward-uniqueness/main.tex`. All later work was in the unique directory above.
+
+## Re-review of the revision
+
+The revised version is `main.tex` with md5 `5340fcebc5a77008be3348b6044c13bc` (749 lines) and `main.pdf` with md5 `93e2e278314b8f10c37bba979933fc46` (19 pages), as listed in `REVISIONS.md`. The version audited above had md5 `21ca60d21fc49f892add1dbe3eeb5427` (740 lines). Line numbers in this section refer to the revised `main.tex`. Re-review date: 2026-12-06.
+
+### Final verdict: PASS
+
+Both required revisions are made correctly. I diffed the revision against the audited version and read each of the 18 changed hunks in context. Every change is correct, and no proof or stated result became weaker. Theorem C(i) and (ii) restate Theorem 8.1 and Corollary 8.2 exactly. The rounder Step 2 decimals have more slack than the old ones, and every downstream constant still follows. The new numbers in Section 9 are exact. All checkers and toy scripts re-run with output byte-identical to the shipped files, and a copy compiles cleanly. No further revision is required.
+
+### 1. The two required items
+
+1. **Toy totals (l. 652).** The text now reads "$1.01$, $1.33$, $1.66$ and $1.99$". These are the correct roundings of the re-run means $1.014507$, $1.331977$, $1.655045$ and $1.988501$, which `code/terminal_toy_out.txt` now prints to six decimals.
+2. **Stage scales (l. 128).** The text now reads "$W_k=(3k+1)2^{3k+1}$". This equals $r_k2^{r_k}$ with $r_k=3k+1$, as defined in Section 6 (l. 462).
+
+### 2. The other changed passages
+
+**Theorem C (ll. 93–104).**
+- Part (i) states $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$ for $K\ge2$. This is word for word the last assertion of Theorem 8.1 (l. 590), which Step 4 (l. 625) proves. Together with Theorem B(i) it gives the order $\log K$.
+- Part (ii) states the lower bound $1.56\cdot10^{-8}\log_2\log_2\Lambda-5.5\cdot10^{-7}$. This is the lower bound of Corollary 8.2 (l. 634), whose proof (l. 640) gives the slightly stronger $1.5625\cdot10^{-8}\log_2\log_2\Lambda-5.46875\cdot10^{-7}$. Together with Theorem B(ii) it gives the order $\log\log\Lambda$.
+- Part (iii) is the old Theorem C, word for word.
+- The closing sentence says that the bounds in (i) and (iii) are realized by configurations with $\lambda_t=2^{-t}$, $0\le t\le K-1$. This is correct:
+  - For (i), the proof at ll. 647–649 uses the configuration with $m$ phases, which has $T+1\le2^{6m+29}\le K$ labels. When $\log_2K<245$ the bound is negative and holds trivially.
+  - For (iii), it follows from Corollaries 5.1 and 6.4.
+- All cross-references resolve: Theorem C, Theorem 8.1, Corollary 8.2 and Section 8.
+
+**The note on the $6.1\cdot10^{-6}$ bound (l. 106).** It says that the first bound of (iii) is weaker than the second wherever it is positive. This is correct:
+- The first bound is positive only for $\ln\ln K>10^{-4}/(6.1\cdot10^{-6})=16.393\ldots$.
+- At that point the second bound equals $0.11297>0$.
+- The second bound minus the first has positive slope $\frac3{344}-6.1\cdot10^{-6}$ in $\ln\ln K$.
+
+The same paragraph takes over the summary deleted at old ll. 111–112, and no content is lost.
+
+**Step 2 (ll. 611–621).** I re-checked the new chain in 40-digit interval arithmetic and with exact rationals:
+
+| Quantity | Value | Bound used |
+|---|---|---|
+| window length $1/\sqrt{0.99+1/15}$ | $0.9728166\ldots$ | $>0.97$ |
+| modulus bound $(0.99+\frac13+0.5)/\sqrt{0.99}$ | $1.8325189\ldots$ | $\le1.8326$ |
+| Gaussian mass $0.97\,\varphi(1.8326)$ | $0.0721787\ldots$ | $\ge0.0721$ |
+| Berry–Esseen error $2\cdot0.7975/1989.9$ | $0.00080154\ldots$ | $<0.000802$ |
+| $0.0721-0.000802$ | $0.071298$ | $\ge0.0712$ |
+| $0.75\cdot0.0712$ | $0.0534$ | $=0.0534$ |
+
+**Downstream constants.** Step 3 (l. 623) needs only $\E\nu\ge\rho m$ with $\rho=0.05$, and $0.0534\ge0.05$. Everything after that depends only on $\rho$ and on $\gamma=3\cdot10^{-4}$, so it is unchanged:
+- Step 3 gives $\Prob(\nu\ge\rho m/2)\ge\rho/2=\frac1{40}$, then $\cS\ge\gamma\rho m/2=7.5\cdot10^{-6}m$ and $M\ge3.75\cdot10^{-6}m$ on that event.
+- Step 4 gives $C(T+1)\ge9.375\cdot10^{-8}m$.
+  - If $\log_2K<245$, the bound in (i) is negative, because $1.9\cdot10^{-8}\cdot245\ln2=3.2266\cdot10^{-6}<10^{-5}$.
+  - Otherwise $m>(\log_2K-35)/6\ge\log_2K/7$. Since $9.375\cdot10^{-8}/7\ge1.339\cdot10^{-8}$ and $1.339\cdot10^{-8}/\ln2=1.93177\cdot10^{-8}\ge1.93\cdot10^{-8}$, this gives $C(K)\ge1.9\cdot10^{-8}\ln K-10^{-5}$.
+- Corollary 8.2 still follows:
+  - $9.375\cdot10^{-8}/6=1.5625\cdot10^{-8}$ and $1.5625\cdot10^{-8}\cdot35=5.46875\cdot10^{-7}$.
+  - The threshold claim $1.56\cdot10^{-8}\cdot35<5.5\cdot10^{-7}$ holds.
+  - Rounding to the stated constants goes in the safe direction.
+  - The span bound is unchanged.
+
+**Other text changes.** All of the following are correct and use the new numbering (i)–(iii) consistently:
+- l. 132, "By Theorem C(i) it does not even improve the order of growth", compared with the $\log K$ growth of $\sum_k\MHL f_k$;
+- the organization paragraph (l. 135);
+- the Section 5 title (l. 392);
+- the proof headings at ll. 434 and 534;
+- l. 660, "against the bound $0.0712$ used in the proof". The exact values printed by the F1 checker, $0.24431$, $0.19045$ and $0.24418$, lie between $0.19$ and $0.25$, as stated;
+- l. 685, "By Theorems B and C".
+
+**Section 9, toy phases (l. 664).**
+- The recorded counts are $2$, $7$ and $9$ out of $120$. They give the frequencies $0.017$, $0.058$ and $0.075$, whose binomial standard errors $\sqrt{f(1-f)/120}$ are $0.0117$, $0.0214$ and $0.0240$. The paper prints these as $0.012$, $0.021$ and $0.024$.
+- The new script `block_exact.py` evaluates exactly, by binomial sums, the same events as `block_mc.py`. In each event, the diagonal that is central at the start of phase $k$ (offset $0$) ends within $\varepsilon n_{k+1}$ of the centre, or within $\varepsilon\sqrt L$ after the last phase.
+- Its probabilities $0.01513$, $0.03027$ and $0.06065$ are printed as $0.015$, $0.030$ and $0.061$. The recorded frequencies lie within $0.1$, $1.3$ and $0.6$ standard errors of them.
+
+### 3. Code
+
+- **Docstrings.**
+  - The usage line of `cascade_mc.py` now gives $w_i=c\sqrt{(N-i+1)/2}$, as in its code (line 13) and in the paper (l. 666).
+  - `block_mc.py` and `cascade_mc.py` no longer refer to internal working files.
+  - `verify_constants.py` is deliberately kept byte-identical to the verified copy, so the first line of its docstring still names an internal working file. `README.txt` and Section 9 translate its labels. My suggestion was optional, and I accept this.
+- **Changed checks.** In `verify_constants_F1.py`, the checks of the old decimals are replaced by checks of the new Step 2 chain. `verify_constants_extra.py` adds a check of the comparison at l. 106, and `README.txt` is updated.
+- **Re-runs.** I re-ran the scripts on a fresh copy in /tmp, on at most 2 cores:
+  - `verify_constants.py`: 371 checks OK;
+  - `verify_constants_extra.py`: 37 checks OK;
+  - `verify_constants_F1.py`: 23 checks OK;
+  - `block_exact.py`;
+  - `terminal_toy.py 4 m 256 400 1` for $m=3,4,5,6$;
+  - `block_mc.py 32 2 3 256 120`.
+
+  The three checkers end with "ALL OK" and report no failed check. All six outputs are byte-identical to the shipped files.
+
+### 4. Compilation and writing rules
+
+- **Compilation.** I compiled a copy in /tmp with `pdflatex`, three runs. There were no errors, no warnings, no undefined references and no overfull or underfull boxes. The PDF has 19 pages and no "??". Its extracted text is identical to that of the shipped `main.pdf`. The md5s of `main.tex` and `main.pdf` match `REVISIONS.md`. The only link in the PDF is the archive URL of the bibliography item, which is unchanged.
+- **Author.** The sole author is still Paata Ivanisvili, at l. 40 and in the PDF metadata.
+- **Disclosure.** The required one-line disclosure sentence is at l. 698 and is still the last text before the references. A case-insensitive search finds no other mention of companies, labs, products or software agents in `main.tex`, in `code/`, in `REVISIONS.md` or in `STATUS.md`.
+
+### 5. Process notes
+
+I ran no git write command and wrote only this file. Scratch work was in `/tmp/nq9_paperaudit1_x7/rev`, on at most 2 cores. I read `REVISIONS.md`, which summarizes the second audit's items, but not `AUDIT_paper_2.md` itself.
