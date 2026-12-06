@@ -7,7 +7,7 @@ of e_k is spread over the window: e_k = (1,1,1)/sqrt 3 in that eigenbasis).
 Case P: t0 = 2 b_1, shells [t0 - 2b_k, t0 - b_k], x = a e^{-t/A0} e_0 + sum_k Lam b_k Z_{b_k/alpha}((t - s_k)/b_k).
 Case N: t0 = 1, shells [t0 + b_k, t0 + 2b_k], anti-causal responses Lam b_k Z_{b_k/|alpha|}((t0 + 2b_k - t)/b_k).
 Lam = gamma0 a e^{-T/c0} / (m1 d0) with T = t0 (P) or T = t0 + 2 b_1 (N).  The paper proves chord ratio <= gamma0,
-||x(t)|| <= eps e^{-3t/4} (a = eps/2) and ||x(t0 +- h) - x(t0)|| >= c1 h sqrt(K(h)), c1 = (1 - e^-1) Lam q_*,
+||x(t)|| <= (8/7) a e^{-3t/4} <= eps e^{-3t/4} (a = eps/2) and ||x(t0 +- h) - x(t0)|| >= c1 h sqrt(K(h)), c1 = (1 - e^-1) Lam q_*,
 K(h) = #{k : b_k >= 2h}, q_* = 4 e^-4 int psi.  Evidence only.
 Run:  python3 check_thmB.py > check_thmB_output.txt
 """
@@ -95,7 +95,7 @@ for case in ["P", "N"]:
         tt = np.concatenate([np.linspace(0, 12, 12001), t0 - 2.0 ** (-np.arange(1, 37)), t0 + 2.0 ** (-np.arange(1, 37))])
         tt = tt[tt >= 0]
         size = np.linalg.norm(x(tt), axis=1) * np.exp(3 * tt / (4 * lam0))
-        print(f"max ||x(t)|| e^(3t/4) = {size.max():.6f}   (proved bound eps = 2a = {2 * a})")
+        print(f"max ||x(t)|| e^(3t/4) = {size.max():.6f}   (proved bound (8/7) a = {8 * a / 7:.4f})")
 
         c1 = (1 - np.exp(-1)) * Lam * qstar
         print("  h        ||x(t0-h)-x(t0)||/h  ||x(t0+h)-x(t0)||/h  c1 sqrt(K(h))   shell part (left)")

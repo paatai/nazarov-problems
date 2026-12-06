@@ -1,7 +1,7 @@
 === case P, gamma0 = 0.25: t0 = 0.666667, Lam = 4.445654e-01, K = 18 windows ===
 max relative residual of (Ax)' + x - g at 400 times: 1.43e-09
 max chord ratio over 119996 pairs: 0.132612   (proved bound gamma0 = 0.25)
-max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
+max ||x(t)|| e^(3t/4) = 0.500000   (proved bound (8/7) a = 0.5714)
   h        ||x(t0-h)-x(t0)||/h  ||x(t0+h)-x(t0)||/h  c1 sqrt(K(h))   shell part (left)
   2^-3    2.730878e-01        2.371123e-01        1.4473e-04     1.377864e-03
   2^-6    2.564017e-01        2.519121e-01        2.0468e-04     1.708852e-03
@@ -17,7 +17,7 @@ max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
 === case P, gamma0 = 1.0: t0 = 0.666667, Lam = 1.778262e+00, K = 18 windows ===
 max relative residual of (Ax)' + x - g at 400 times: 2.45e-09
 max chord ratio over 119999 pairs: 0.528668   (proved bound gamma0 = 1.0)
-max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
+max ||x(t)|| e^(3t/4) = 0.500000   (proved bound (8/7) a = 0.5714)
   h        ||x(t0-h)-x(t0)||/h  ||x(t0+h)-x(t0)||/h  c1 sqrt(K(h))   shell part (left)
   2^-3    2.731399e-01        2.371252e-01        5.7893e-04     5.511455e-03
   2^-6    2.564872e-01        2.519445e-01        8.1873e-04     6.835406e-03
@@ -33,7 +33,7 @@ max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
 === case N, gamma0 = 0.25: t0 = 1.000000, Lam = 9.919594e-02, K = 18 windows ===
 max relative residual of (Ax)' + x - g at 398 times: 2.16e-09
 max chord ratio over 119999 pairs: 0.074829   (proved bound gamma0 = 0.25)
-max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
+max ||x(t)|| e^(3t/4) = 0.500000   (proved bound (8/7) a = 0.5714)
   h        ||x(t0-h)-x(t0)||/h  ||x(t0+h)-x(t0)||/h  c1 sqrt(K(h))   shell part (left)
   2^-3    1.886403e-01        1.650993e-01        3.2294e-05     1.426088e-04
   2^-6    1.777508e-01        1.748148e-01        4.5671e-05     2.325577e-04
@@ -49,7 +49,7 @@ max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
 === case N, gamma0 = 1.0: t0 = 1.000000, Lam = 3.967838e-01, K = 18 windows ===
 max relative residual of (Ax)' + x - g at 400 times: 1.89e-09
 max chord ratio over 119997 pairs: 0.308259   (proved bound gamma0 = 1.0)
-max ||x(t)|| e^(3t/4) = 0.500000   (proved bound eps = 2a = 1.0)
+max ||x(t)|| e^(3t/4) = 0.500000   (proved bound (8/7) a = 0.5714)
   h        ||x(t0-h)-x(t0)||/h  ||x(t0+h)-x(t0)||/h  c1 sqrt(K(h))   shell part (left)
   2^-3    1.886411e-01        1.651036e-01        1.2918e-04     5.704351e-04
   2^-6    1.777531e-01        1.748210e-01        1.8268e-04     9.302306e-04

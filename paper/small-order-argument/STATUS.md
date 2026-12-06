@@ -47,3 +47,6 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
 
 ## Status
 **awaiting two independent paper audits.**
+
+## Audits
+- 2026-12-06 13:18 PT: paper audit 1 (bc-233517cb…) and paper audit 2 (bc-c4e079c9…) launched.
