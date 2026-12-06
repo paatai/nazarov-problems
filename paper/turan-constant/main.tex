@@ -315,7 +315,7 @@ Since $\sup_J|Q|\ge\sup_J|Q_1|\inf_J|Q_2|$, we get $\sup_I|Q|/\sup_J|Q|\le(4r)^{
 \[
 \log\frac{\sup_I|Q|}{\sup_J|Q|}\le(n-1)\log(4r)+(N_1-n+1)^+\log(4r)+\sum_{k=1}^{N-n+1}\log\Bigl(1+\frac bk\Bigr).
 \]
-First, $(N_1-n+1)^+\log(4r)\le\frac{\Lambda\ell}\pi\log(4r)=\frac{\Lambda L}\pi\cdot\frac{\log(4r)}r\le\frac{\log4}\pi\Lambda L$, because $\log(4r)/r$ is decreasing on $[1,\infty)$. Next, $N-n+1\le M:=\Lambda W/\pi$ by~\eqref{eq:N}, and $M/b=W/(2L)=1/(4\theta)$. Since $\log(1+b/x)$ is decreasing in $x$,
+First, $(N_1-n+1)^+\log(4r)\le\frac{\Lambda\ell}\pi\log(4r)=\frac{\Lambda L}\pi\cdot\frac{\log(4r)}r\le\frac{\log4}\pi\Lambda L$, because $\log(4r)/r$ is decreasing on $[1,\infty)$. Next, $N-n+1\le M:=\Lambda W/\pi$ by~\eqref{eq:N}, and $M/b=W/(2L)=1/(4\theta)$. As $\log(1+b/x)$ decreases in $x$,
 \[
 \sum_{k=1}^{N-n+1}\log\Bigl(1+\frac bk\Bigr)\le\int_0^M\log\Bigl(1+\frac bx\Bigr)\dd x=M\log\Bigl(1+\frac bM\Bigr)+b\log\Bigl(1+\frac Mb\Bigr)\le b\Bigl(1+\log\Bigl(1+\frac1{4\theta}\Bigr)\Bigr).
 \]
@@ -344,7 +344,7 @@ The inequality of Theorem~A also holds for $\theta\in(\frac12,1]$. Indeed, then 
 \end{remark}
 
 \subsection{Proof of Theorem~\texorpdfstring{A$'$}{A'}}
-Fix $r>1$, let $0<\kappa\le\frac14$, and let $p$ satisfy $\Lambda(p)|I|\le\kappa(n-1)$; after the reductions above, $\Lambda L\le\kappa(n-1)$. Put $s=\max\{1,\frac12+\frac r{\rho(r)-1}\}$ and repeat the argument of the previous subsection with $\cN_1=\{j\in\cN:d_j<s\ell\}$, so that $N_1\le n-1+\Lambda s\ell/\pi$. By Lemma~\ref{lem:cheb} and~\eqref{eq:rhobounds}, $\sup_I|Q_1|\le\rho(r)^{N_1}\sup_J|Q_1|$. For $j\in\cN_2$ we have $d_j\ge s\ell\ge\ell$, hence $|y-z_j|\ge d_j-\ell/2\ge(s-\frac12)\ell$ and $|y-z_j|\ge d_j/2$ for $y\in J$, so
+Fix $r>1$, let $0<\kappa\le\frac14$, and let $p$ satisfy $\Lambda(p)|I|\le\kappa(n-1)$; after the reductions above, $\Lambda L\le\kappa(n-1)$. Put $s=\max\{1,\frac12+\frac r{\rho(r)-1}\}$ and repeat the argument of the previous subsection with $\cN_1=\{j\in\cN:d_j<s\ell\}$, so that $N_1\le n-1+\Lambda s\ell/\pi$. By Lemma~\ref{lem:cheb} and~\eqref{eq:rhobounds}, $\sup_I|Q_1|\le\rho(r)^{N_1}\sup_J|Q_1|$. For $j\in\cN_2$ we have $d_j\ge s\ell\ge\ell$, hence $|y-z_j|\ge d_j-\ell/2\ge(s-1/2)\ell$ and $|y-z_j|\ge d_j/2$ for $y\in J$, so
 \[
 \frac{|x-z_j|}{|y-z_j|}\le\min\Bigl\{1+\frac{r}{s-1/2},\ 1+\frac{2L}{d_j}\Bigr\}\le\min\Bigl\{\rho(r),\ 1+\frac{2L}{d_j}\Bigr\}\qquad(x\in I,\ y\in J).
 \]
@@ -541,7 +541,7 @@ The first example has $n=3$, $\eps=10^{-3}$, $a_0=-0.13i$, $a_1=1$, $b=0.29$, $\
 \[
 q(t)=999.87\,i-1000\,i\,e^{it/1000}+0.29\,e^{1.58i}e^{22it},\qquad J=[-1,1],\quad I=[-1,1.05].
 \]
-For this example the certified bounds are $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$. Hence $M_3(1.025)\ge1.0175\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
+For this example the certified bounds are $\sup_J|q|\le1.089247$ and $|q(1.05)|\ge1.335605$, while $T_2(1.05)=1.205$. Hence $M_3(1.025)\ge1.0175\,T_2(1.05)$; an optimized example in Table~\ref{tab:cert} gives $M_3(1.025)\ge1.0359\,T_2(1.05)$. For the other examples $\eps=10^{-5}$ and $\phi=0$. Table~\ref{tab:cert} lists the certified bounds and Table~\ref{tab:coef} the coefficients.
 
 \begin{table}[ht]
 \centering
@@ -551,9 +551,11 @@ $n$ & $r$ & $x_0$ & $\Lambda$ & $\sup_J|q|\le$ & $|q(x_0)|\ge$ & $T_{n-1}(x_0)$ 
 \hline
 3 & 1.015 & 1.03 & 22.26 & 1.000101 & 1.167844 & 1.1218 & 1.0409\\
 3 & 1.025 & 1.05 & 22 & 1.089247 & 1.335605 & 1.205 & 1.0175\\
+3 & 1.025 & 1.05 & 15.77 & 1.000100 & 1.248456 & 1.205 & 1.0359\\
 3 & 1.05 & 1.10 & 9.12 & 1.000101 & 1.439901 & 1.42 & 1.0139\\
 3 & 1.06 & 1.12 & 5.69 & 1.000101 & 1.520721 & 1.5088 & 1.0078\\
 4 & 1.015 & 1.03 & 35.91 & 1.000102 & 1.409662 & 1.280908 & 1.1004\\
+4 & 1.025 & 1.05 & 23.1 & 1.000103 & 1.599291 & 1.4805 & 1.0801\\
 4 & 1.05 & 1.10 & 16.48 & 1.000102 & 2.035776 & 2.024 & 1.0057\\
 5 & 1.005 & 1.01 & 100.46 & 1.000104 & 1.321139 & 1.16403208 & 1.1348\\
 5 & 1.025 & 1.05 & 30.63 & 1.000108 & 2.036805 & 1.90405 & 1.0696
@@ -569,9 +571,11 @@ $n$ & $r$ & $x_0$ & $\Lambda$ & $\sup_J|q|\le$ & $|q(x_0)|\ge$ & $T_{n-1}(x_0)$ 
 $n$ & $r$ & coefficients $a_0,\dots,a_{n-2}$; $b$\\
 \hline
 3 & 1.015 & $0.000926-0.005288i$,\ \ $0.845162+0.147994i$;\ \ $-0.057078+0.325957i$\\
+3 & 1.025 & $0.002156-0.010559i$,\ \ $0.887305+0.181166i$;\ \ $-0.072481+0.354992i$\\
 3 & 1.05 & $0.010819-0.036250i$,\ \ $0.975615+0.291165i$;\ \ $-0.130220+0.436332i$\\
 3 & 1.06 & $0.036390-0.069282i$,\ \ $1.019526+0.535505i$;\ \ $0.293616-0.559004i$\\
 4 & 1.015 & $-0.632328-0.118511i$,\ \ $0.003315-0.017689i$,\ \ $1.620717+0.303754i$;\ \ $0.362846+0.068004i$\\
+4 & 1.025 & $-0.575658-0.136328i$,\ \ $0.006752-0.028513i$,\ \ $1.648117+0.390307i$;\ \ $0.427263+0.101184i$\\
 4 & 1.05 & $-0.577957-0.115649i$,\ \ $0.015284-0.076382i$,\ \ $1.806353+0.361452i$;\ \ $0.465752+0.093197i$\\
 5 & 1.005 & $0.000220-0.001365i$,\ \ $-2.058075-0.332549i$,\ \ $0.001292-0.007982i$,\ \ $3.008282+0.485380i$;\\
  & & $0.053427-0.332230i$\\

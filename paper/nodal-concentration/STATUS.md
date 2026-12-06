@@ -89,3 +89,6 @@ Constructor numbering refers to `targets/nodal-concentration/constructor_A.md`; 
 
 ## Audits
 - 2026-12-06 15:10 PT: paper audit 1 (bc-e54fab52…) and paper audit 2 (bc-66c4f592…) launched.
+- 2026-12-06 15:17 PT: paper audit 2: PASS WITH MINOR REVISIONS (no mathematical error; bookkeeping and Var N ≤ n^{10/3+γ} hold; scripts reproduce).
+  Required: rename C_m, c_m to C^{ML}_m, c^{ML}_m in §1.3(b′) and §7 (notation clash); Remark 1.4(a): only C′_m depends on n_m, c_m is explicit.
+  To be applied with audit 1's list.

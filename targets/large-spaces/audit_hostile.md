@@ -344,6 +344,15 @@ Findings.
    KKdL theorem by Nazarov's method. Its "very general version of the coefficient problem" could not be read: the
    publisher returns 403, there is no archived or repository copy, and neither Crossref nor zbMATH has an abstract.
    It is the one item a literature pass with library access should check against Q3/FD-Q3.
+7. **A known general sufficient condition for largeness, not cited in NOTE: Kislyakov's "Theorem on Massiveness"**
+   (S. V. Kislyakov, Trudy MIAN 155 (1981) 77–94, §2; restated in Ann. Inst. Fourier 1988, Part II §1.3). Setting:
+   X a Banach space continuously embedded in L^∞(𝕋) and Φ = {φ_n} orthonormal. Condition 𝒲_ω: for every t ≥ 0 and
+   every c with Σ|c_n|² = 1 there are signs such that F = Σε_nc_nφ_n = G + H with ‖G‖_X ≤ t and ‖H‖_2 ≤ ω(t). If
+   ω(t) = O(t^{-β}), then X is large for Φ with a uniform bound. Elementary remark (mine): 𝒲 at a *single* scale t
+   with ω(t) < 1 already gives (D_c) with c = (1 − ω(t))/t. Indeed, for c ∈ S_+,
+   Σc_n|(G,φ_n)| ≥ (G, F) = ‖F‖² − (H, F) ≥ 1 − ω(t). So Q3 asks whether this single-scale correlation can replace
+   approximation at all scales with a polynomial rate. That is a useful way to place the conjecture. Not relevant to
+   the novelty of any audited claim.
 
 Novelty verdicts (summary).
 | Claim | Novelty |
