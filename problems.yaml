@@ -2738,7 +2738,7 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,|∇f|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2)'
   openness_file: catalog/openness/G_prob_comb.md
 - id: N205
   slug: sharp-constant-in-the-l-p-poincar-inequality-on

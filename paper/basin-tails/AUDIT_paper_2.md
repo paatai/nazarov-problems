@@ -6,8 +6,10 @@ last changed in commit `a1c7f12`; compiled `main.pdf`, 13 pages).
 
 Both theorems are correctly proved. I found no mathematical error. I re-derived every inequality and numerical constant in
 Sections 3–5 by hand. The cited results (Theorems 1.2 and 1.4 of NSV07, the companion paper's Lemma NS and toolkit lemmas,
-and Krishnapur's Theorem 1) are used within their exact hypotheses. I reproduced every numerical claim in Section 6 with my
-own code. My own separatrix tracer confirms the flower configuration for N = 20–60 (and N = 100) under perturbations of the
+and Krishnapur's Theorem 1) are used within their exact hypotheses. I recomputed the numerical claims of Section 6 with my own
+code: the separatrix tracing of Table 1, the margins, and the constants of (4.1). I checked the Monte Carlo values against the
+companion paper's raw output; the only numbers I did not recompute are the grid areas of Figure 1. My own separatrix tracer
+confirms the flower configuration for N = 20–60 (and N = 100) under perturbations of the
 stated size: all 1680 perturbed configurations behaved as Proposition 3.7 predicts. The three required revisions are wording
 corrections; none of them affects a theorem or a proof.
 
@@ -53,7 +55,7 @@ told this. Requested change, for example: "the omitted passage describes N_z thr
 - **O1 (bibliography, lines 536 and 545).** Add the publishers: for HKPV09, "Amer. Math. Soc., Providence, RI, 2009"; for
   NS10, "Hindustan Book Agency, New Delhi, 2010".
 - **O2 (line 507).** The value −10.96 is the logarithm of the unrounded estimate 1.736·10⁻⁵ (20 of 1,152,023 zeros, with
-  standard error 0.39·10⁻⁵, from the companion paper's `code/montecarlo/analyze_output.txt`). A reader who recomputes it from
+  standard error 0.39·10⁻⁵, from `paper/gef-basins/code/montecarlo/analyze_output.txt`). A reader who recomputes it from
   the printed 1.7·10⁻⁵ gets −10.98. It would help to say this and to give the standard error of that logarithm (about
   ±0.22). That error makes the second difference "−1.7" uncertain by about ±0.2.
 - **O3 (line 501).** The margins of Part B are computed in `check_constants.py` with the pointwise bound |h|·|1−P|. This is
@@ -110,8 +112,6 @@ sink b when |b| ≤ 3ρ, and to a square around a point of B near the origin whe
 - Lemma 2.1 is the companion's Lemma 7.3, with the same hypotheses (f ∈ P_0, a ∈ Z_f) and the same conclusion; the
   "in particular" clause is immediate.
 - Lemma 2.2(a)–(d) are the companion's Lemmas 2.1, 2.2, 8.2 and 8.3, as stated there.
-- The "four corners" remark in the proof of Lemma 3.5 is correct. At the two corners where the segments of T meet the arc, the
-  interior angle is reflex (240°), and a field that points into both half-planes points into K there.
 
 **Lemma 3.1 (coordinate).**
 - (a) and (b): the chain rule gives ∇W_f = N·conj(φ')·(∇U_f)∘φ = conj(z f'/f) − |z|², and
@@ -144,6 +144,8 @@ sink b when |b| ≤ 3ρ, and to a square around a point of B near the origin whe
   correct: x > x_s along δ, the ω-limit is impossible, and the top and bottom sides are entry-only.
 - Lemma 3.5 (funnel) and Lemma 3.6 (centre): correct. The first-exit-time argument uses Lemma 3.1(b) on φ(S) and the trap
   lemma. The monotonicity of |Z|² on A_0 is correct. Lemma 2.2(b) applies because the zeros are simple.
+- The "four corners" remark in the proof of Lemma 3.5 is correct. At the two corners where the segments of T meet the arc,
+  the interior angle is reflex (240°), and a field that points into both half-planes points into K there.
 
 **Proposition 3.7.**
 - The case k = 0 and the rotation f_k(z) = ω^{−k} f(ω^k z) are correct; f_k ∈ F_N because g(ωz) = ωg(z).
@@ -296,19 +298,20 @@ explained by the paper's sharper factor |1−P| (O3). All margins are positive f
 
 ### 5.4 Other numerical statements
 
-- **Monte Carlo (line 507).** The values match the companion paper's raw output `code/montecarlo/analyze_output.txt`:
+- **Monte Carlo (line 507).** The values match the companion paper's raw output
+  `paper/gef-basins/code/montecarlo/analyze_output.txt`:
   - The probabilities are 0.025364, 0.384381, 0.491338, 0.095943, 0.002957 and 1.736·10⁻⁵. The saddle-incidence count and
     the neighbour count differ at only one of 1,152,023 zeros.
   - No zero had more than 6 neighbours.
   - The logarithms are −0.711, −2.344, −5.82 and −10.961; the second differences are −1.85 and −1.66.
 - **Figure 1.** Panel (a) is consistent with 13 basins of area π (a disc of radius √13 ≈ 3.6). In panel (b) the box Q spans
   [ℓ − 1, ℓ + 1] ≈ [−5.89, −3.89], the cross is at ℓ + 0.023 ≈ −4.87, and the line x = ℓ − 1 is where the text puts it.
-  Both panels are labelled as illustrations.
+  Both panels are labelled as illustrations. I did not recompute the grid areas 3.153 and 3.140–3.142 quoted on line 505.
 
 ## 6. Labelling of unproved material
 
-- Remark 4.3 is headed "conditional on [Kri06]; not part of Theorems 1 and 2", and its more general statement is explicitly
-  "a statement whose proof we have not written out".
+- Remark 4.3 is headed "conditional on [Kri06]; not part of Theorems 1 and 2", and its more general statement is introduced
+  as one "whose proof we have not written out".
 - Section 7 opens with "Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved".
   (M1) and (M2) are introduced as estimates "neither of which we can prove", the combination argument is labelled
   "Heuristic", and the candidates in §7.4 are examined "(heuristically)".
@@ -317,8 +320,9 @@ explained by the paper's sharper factor |1−P| (O3). All margins are positive f
 
 ## 7. Quotation, bibliography, novelty
 
-- **Quotation (lines 71–76).** It is verbatim: compare `data/src/P037/section12.tex`, lines 49–52 and 70–73. The numbering
-  "Question 12.4" and the location "page 50 of arXiv:math/0510654v3" are correct (printed page 50, PDF page 52 of
+- **Quotation (lines 71–75) and page reference (line 77).** The quotation is verbatim: compare
+  `data/src/P037/section12.tex`, lines 49–52 and 70–73. The numbering "Question 12.4" and the location "page 50 of
+  arXiv:math/0510654v3" are correct (printed page 50, PDF page 52 of
   `data/pdf/P037.pdf`). The description of the omission is the subject of R3.
 - **Bibliography.** All six entries are cited, and the volume, issue, pages and years are correct (GAFA 17(3) 887–935;
   J. Stat. Phys. 124(6) 1399–1423; Israel J. Math. 144, 125–149; ICM 2010 Vol. III 1450–1484; Univ. Lecture Ser. 51).

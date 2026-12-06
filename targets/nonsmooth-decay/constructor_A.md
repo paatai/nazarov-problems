@@ -438,6 +438,66 @@ $e^{-L}q^{-3}<1$ ($L=\pi^2/(4k)$, $q=1-k$, $k\le\frac18$), so $x'$ is Lipschitz 
 The transport-type solutions of loc. cit., Theorem 1.2, are $C^1$ as well. So the earlier project constructions do not answer
 P134-Q1 in the sense (S2)–(S4); Theorems 1–3 above do.
 
+## 8. Theorem 9: power-law blow-up of $x'$; the threshold $\gamma_p$ must tend to $0$
+
+**Theorem 9** [proved]. Let $A=\mathrm{diag}(2^{-n})_{n\ge0}$, $\gamma\in(0,1]$, $\varepsilon>0$. There are $\beta=\beta(\gamma)\ge c_*\gamma^2$ ($c_*>0$
+absolute), $\mathcal G$ with (H$_\gamma$), and a solution $x$ (continuous, $Ax\in C^1$, equation at every $t$, $\|x(t)\|\le\varepsilon e^{-t}$,
+$C^\infty$ off $t=1$) with
+$$\|x'(t)\|\ge c\,|t-1|^{-\beta}\quad(0<|t-1|\le\tfrac12),\qquad \|x(1\pm h)-x(1)\|\ge c\,h^{1-\beta}\quad(0<h\le\tfrac12).$$
+Hence $x'\notin L^p(1-\delta,1+\delta)$ for $p\ge1/\beta$, and $x\notin C^{0,\theta}$ near $1$ for $\theta>1-\beta$.
+
+**Corollary 10** [proved, from Theorems 7 and 9]. Let $\gamma_p^{\rm opt}$ be the supremum of the $\gamma$ such that, for every bounded
+self-adjoint $A$ and every $\mathcal G$ with (H$_\gamma$), every bounded weak solution has $x'\in L^p_{loc}((0,\infty))$. Then for $p>2$
+$$\frac{c}{p}\le\gamma_p^{\rm opt}\le\frac{C}{\sqrt p} .$$
+(Lower bound: Theorem 7 with $C_p\lesssim p$, the standard growth of Calderón–Zygmund constants. Upper bound: Theorem 9 gives, for
+$\gamma\in(0,1]$, a solution with $x'\notin L^p_{loc}$ whenever $p\ge1/(c_*\gamma^2)$.)
+
+*Proof of Theorem 9.* Same curve as Theorem 1 with geometrically growing amplitudes. Let $\gamma_0=\gamma$, $a=\varepsilon/2$,
+$$C_*:=2^{11/4}e^2\,m_1/J,\qquad \kappa:=\min\Bigl\{2^{1/4},\ \bigl(1-\gamma_0^2/C_*^2\bigr)^{-1/2}\Bigr\}>1,\qquad \Lambda:=\frac{\gamma_0a}{2^{11/4}e\,m_1},\qquad \Lambda_n:=\Lambda\kappa^n,$$
+so that $\sqrt{1-\kappa^{-2}}\le\gamma_0/C_*$ and $\beta:=\log_2\kappa$. Note $\beta\ge c_*\gamma_0^2$ with $c_*=\min\{\frac14,(2C_*^2\ln 2)^{-1}\}$... more
+precisely $\log_2\kappa\ge\min\{\frac14,\ -\frac12\log_2(1-\gamma_0^2/C_*^2)\}\ge\min\{\frac14,\ \gamma_0^2/(2C_*^2\ln2)\}$. Put
+$$x(t):=ae^{-t}e_0+\sum_{n\ge1}\Lambda_n\alpha_nZ(\tau_n(t))e_n,\qquad g(t):=\sum_{n\ge1}\Lambda_n\alpha_n\psi(\tau_n(t))e_n,\qquad \tau_n(t)=2^n(t-1)+2 .$$
+Since $\kappa^2\le\sqrt2<4$, $\sum_n\Lambda_n^2\alpha_n^2<\infty$, so Steps 1, 2, 5, 6 of Theorem 1 go through verbatim (coefficient bounds
+$\Lambda_n\alpha_nM_0$ for $x$, and $\Lambda_n\alpha_nM_0$ for the derivatives of the coefficients of $Ax$; for $t\ge1+\delta$ the derivatives of
+order $m$ of the coefficients are $\le\Lambda_n2^{n(m-1)}Je^{-2-2^n\delta}$, square-summable). In particular $(Ax)'+x=g$, $g=0$ on $[1,\infty)$,
+and $\|x(t)-ae^{-t}e_0\|\le\Lambda M_0(\sum_n(\sqrt2/4)^n)^{1/2}\le\Lambda M_0\le\frac{a}{2^{15/4}e}$ for all $t$, with the $e^{-2t}$ bound of
+Step 5 for $t\ge1$; so $\|x(t)\|\le\varepsilon e^{-t}$. It remains to prove the chord condition $\|g(s)-g(t)\|\le\gamma_0\|x(s)-x(t)\|$ and the
+lower bounds.
+
+*Reduction to $s<t\le1$.* Let $s<t$; if $s\ge1$ both sides vanish/are nonnegative. Otherwise put $\tilde t:=\min\{t,1\}$ and
+$\tilde\rho:=1-s>0$; then $g(t)=g(\tilde t)$. Write $\zeta_m(r):=\Lambda_m\alpha_mZ(\tau_m(r))$. For $m$ with $\alpha_m\ge4\tilde\rho$ and
+$r\ge s\ge1-\alpha_m/4$ we have $\tau_m(r)\ge\frac74\ge1$, so $\zeta_m(r)=\Lambda_m\alpha_mJe^{-\tau_m(r)}$ is decreasing on $[s,\infty)$ with
+$|\zeta_m'(r)|=\Lambda_mJe^{-\tau_m(r)}\ge\Lambda_mJe^{-2}$ for $r\in[s,1]$ (there $\tau_m(r)\le2$). Hence
+$|\zeta_m(s)-\zeta_m(t)|\ge|\zeta_m(s)-\zeta_m(\tilde t)|\ge\Lambda_mJe^{-2}(\tilde t-s)$, and with the clock,
+$$\|x(s)-x(t)\|\ge(\tilde t-s)\max\Bigl\{ae^{-1},\ Je^{-2}\Bigl(\sum_{m=1}^{M}\Lambda_m^2\Bigr)^{1/2}\Bigr\},\qquad M:=\lfloor\tilde N\rfloor-2,\quad \tilde N:=\log_2(1/\tilde\rho),\tag{8.1}$$
+(the sum is empty if $M\le0$), because $\alpha_m\ge4\tilde\rho\iff m\le\tilde N-2$.
+
+*Upper bound for $g$.* We claim
+$$\|g(s)-g(\tilde t)\|\le2m_1\Lambda\kappa^{\tilde N+2}(\tilde t-s).\tag{8.2}$$
+The shells $I_n=(1-2\alpha_n,1-\alpha_n)$ tile $(0,1)$ up to their endpoints, where $g=0$; on $I_n$, $\|g'\|\le\Lambda_nm_1$ and
+$\|g\|\le\Lambda_n\alpha_n\min\{M_0,\ m_1\,2^n\mathrm{dist}(\cdot,\partial I_n)\}$ (as $\psi(\tau)\le m_1\min\{\tau,1-\tau\}$). If $s\in I_n$ then
+$\tilde\rho=1-s<2\alpha_n$, so $n<\tilde N+1$. (a) If $s,\tilde t\in\bar I_n$: $\|g(s)-g(\tilde t)\|\le\Lambda_nm_1(\tilde t-s)\le m_1\Lambda\kappa^{\tilde N+1}(\tilde t-s)$.
+(b) Otherwise $\|g(s)-g(\tilde t)\|\le\|g(s)\|+\|g(\tilde t)\|$. If $s\in I_n$, then $\mathrm{dist}(s,\partial I_n)\le\tilde t-s$, so
+$\|g(s)\|\le\Lambda_nm_1(\tilde t-s)\le m_1\Lambda\kappa^{\tilde N+1}(\tilde t-s)$. If $\tilde t\in I_{n'}$ with $n'\le\tilde N+2$, likewise
+$\|g(\tilde t)\|\le m_1\Lambda\kappa^{\tilde N+2}(\tilde t-s)$. If $\tilde t\in I_{n'}$ with $n'>\tilde N+2$, then $1-\tilde t<2\alpha_{n'}<\tilde\rho/2$, so
+$\tilde t-s>\tilde\rho/2$, and since $(\kappa/2)^n$ decreases, $\|g(\tilde t)\|\le\Lambda M_0(\kappa/2)^{n'}\le\Lambda M_0(\kappa/2)^{\tilde N+2}=\Lambda M_0\kappa^{\tilde N+2}\tilde\rho/4
+\le m_1\Lambda\kappa^{\tilde N+2}(\tilde t-s)$. Adding up gives (8.2).
+
+*Chord condition.* If $\kappa^{2M}\ge2$ (so $M\ge1$): $\sum_{m=1}^M\kappa^{2m}=\kappa^{2M}\frac{1-\kappa^{-2M}}{1-\kappa^{-2}}\ge\frac{\kappa^{2M}}{2(1-\kappa^{-2})}$,
+and $\tilde N+2-M<5$, so by (8.1), (8.2),
+$$\frac{\|g(s)-g(t)\|}{\|x(s)-x(t)\|}\le\frac{2m_1\Lambda\kappa^{\tilde N+2}}{Je^{-2}\Lambda\kappa^M}\sqrt{2(1-\kappa^{-2})}\le2\sqrt2e^2\kappa^5\frac{m_1}J\sqrt{1-\kappa^{-2}}\le C_*\sqrt{1-\kappa^{-2}}\le\gamma_0 .$$
+If $\kappa^{2M}<2$ or $M\le0$: $\kappa^{\tilde N+2}<\kappa^5\max\{1,\kappa^M\}<2^{5/4}\sqrt2$, so by (8.1) (clock part) and (8.2) the ratio is
+$\le2^{11/4}e\,m_1\Lambda/a=\gamma_0$. This proves the chord condition for all $s,t\ge0$; Lemma R gives $\mathcal G$.
+
+*Lower bounds.* For $0<h=|t-1|\le\frac12$ and every $m$ with $\alpha_m>h$, $\tau_m(t)\in(1,3)$ and $|\zeta_m'(t)|=\Lambda_mJe^{-\tau_m(t)}\ge\Lambda_mJe^{-3}$,
+so $\|x'(t)\|^2\ge\Lambda^2J^2e^{-6}\sum_{m<\log_2(1/h)}\kappa^{2m}\ge\Lambda^2J^2e^{-6}\kappa^{2(\log_2(1/h)-1)}=\Lambda^2J^2e^{-6}\kappa^{-2}h^{-2\beta}$. Similarly, Step 7 of
+Theorem 1 gives $\|x(1\pm h)-x(1)\|^2\ge(1-e^{-1})^2e^{-4}J^2h^2\sum_{m\le\log_2(1/h)}\Lambda_m^2\ge c^2h^{2-2\beta}$. $\square$
+
+**Remark 9.1.** The construction exploits that the chord condition is relative: near $t=1$ the earlier shells make $x$ move at speed
+$\asymp(\sum_{m\le n}\Lambda_m^2)^{1/2}$, which permits a forcing of size $\asymp\gamma\times$ that speed in the next shell. Each shell
+amplifies the speed by the factor $\sqrt{1+O(\gamma^2)}$, hence the exponent $\beta\asymp\gamma^2$ (with our constants $c_*$ is tiny,
+$\approx10^{-5}$). Whether $\beta$ can be taken $\asymp\gamma$, which would make Corollary 10 sharp, is open.
+
 *Proof.* (i)⇒(ii): Prop. 5. (ii)⇒(iii): trivial. (iii)⇒(i): if the range is not closed, Theorem 2 with $\gamma$ gives a bounded
 solution that is not Lipschitz near $t_0$; it is continuous, and any function equal to it a.e. and Lipschitz near $t_0$ would coincide
 with it near $t_0$ (two continuous functions equal a.e. are equal). For injective $A$: bounded invertibility gives $C^{1,1}$ by Prop. 5;
