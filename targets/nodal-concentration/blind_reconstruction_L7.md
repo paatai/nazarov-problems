@@ -180,8 +180,9 @@ $u\equiv0$ by analyticity, which is excluded. $\square$
 - Any radius $R>3$: take $\tau\downarrow0$ and $\kappa\downarrow9e\sinh\tau/2\approx12.2\tau$, so $R_*\to3$, with constants depending on $R-3$.
   Hence $36/n$ is far from critical.
 - $C_J$ grows like $e^{\pi^2/\tau}$ in this argument. The harmonic measure of a far arc in a strip decays exponentially in (distance)/(width),
-  so a two-constants proof with $s=1/100$ cannot give a moderate $C_{11}$. This is harmless for "absolute constants", but relevant if a later
-  step uses the size of $C_{11}$ (e.g. a tail bound for $K_0$ through $e^{-K_0/C_{11}}$).
+  so the harmonic-measure route with $s=1/100$ inevitably gives an astronomically large $C_{11}$; heuristically, so does any proof of the
+  abstract lemma at that width. This is harmless for "absolute constants", but relevant if a later step uses the size of $C_{11}$ (e.g. a
+  tail bound for $K_0$ through $e^{-K_0/C_{11}}$).
 
 ## 5. Numerical sanity checks [numerical] (`/tmp/l7/check_sh.py`, evidence only)
 Random $u\in\mathcal H_{80}$, built as Gaussian combinations of $4n+20$ zonal harmonics at random centres and evaluated at complex points by
@@ -196,8 +197,9 @@ the homogenised Legendre recurrence; 12 random $(z,r)$:
    into a geodesic one, that step is off by a factor $1+O(n^{-2})$, which is immaterial here.
 2. **Cauchy constant:** $C=3/2$ works for directional derivatives (Lemma C). The textbook bound $(2^{d+1}dk/\rho)^k$, i.e. $C=48$ in $d=3$, with
    $|Y|\le0.06/n$, needs $\rho\approx16/n$ for ratio $1/2$. That is presumably where "$16/n$" comes from, and it is consistent.
-3. **Two-constants step:** it must be uniform over arcs at distance up to $\pi$ from the maximum point. With $s=1/100$ the constant is of
-   order $e^{\pi^2/(2s)}$. A claim of a moderate $C_J$ at $s=1/100$ would be an error.
+3. **Two-constants step:** it must be uniform over arcs at distance up to $\pi$ from the maximum point. With $s=1/100$ the harmonic-measure
+   constant is of order $e^{\pi^2/(2s)}$. Any value below $2/\log\cosh(2s)\approx10^4$ is impossible for the abstract lemma ($\cos\varphi$). If a
+   moderate value is claimed, check where the exponential decay of harmonic measure went.
 4. **Area count:** check the normalisation of $c_{FK}$ ($4\pi$ vs $1$) and the injectivity of "curve $\mapsto$ inner nodal domain" for nested curves (§3.1).
 5. **Wording:** "every other component crosses $\partial D(z,r)$" should read "meets" (tangential contacts are double zeros of $g$ and are counted anyway).
 6. **Hypotheses:** $m_r>0$ is used only to get $g\not\equiv0$; $n_0$ is needed for $\rho<1\le|X|$ and $r<\pi/2$; $n_0=10$ for (A) and $n_0=100$ for (B).
