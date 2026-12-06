@@ -53,3 +53,5 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
 - 2026-12-06 13:44 PT: paper audit 1: PASS WITH MINOR REVISIONS (C_A recomputes to 85.18568; quotation verbatim). Required: 'non-constant' in the
   abstract; §1.3: only the middle-zero part has O(M) monotone pieces; §1.3: only the logarithm of n(Ks)/n(s/K) averages to O(ρ log K); Remark 3.3(iii)
   'cannot be improved' rests on numerics — reword or prove. Optional C_A ≈ 67.4 via (H3) NOT adopted (unverified). To be applied with audit 2's list.
+- 2026-12-06 14:10 PT: paper audit 2: PASS WITH MINOR REVISIONS (R1: Table 1 regular/cluster deficiencies are histogram noise — recompute with exact
+  bin masses; R2: prove or label as numerical the sharpness claim of Remark 3.3(iii)). Writer resumed with both lists.
