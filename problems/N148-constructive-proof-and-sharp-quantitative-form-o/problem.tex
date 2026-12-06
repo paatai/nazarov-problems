@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N148. Constructive proof and sharp quantitative form of Beurling's theorem}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Bernstein quasianalytic functions).\\
+\textbf{Source:} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217 \cite{BNS}. \S6 (``Remarks and questions''), 6.1 ``Beurling's theorem'', p.~15 of arXiv v2.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{Theorem} (Beurling). \emph{The class $\mathcal F_{\{e_n\}}$ contains no function vanishing on a subset of positive measure if and only if
+\[
+\sum_{n\ge1}\frac{\log^-e_n}{n^2}=+\infty
+\]
+where $\log^-a=\max(\log\frac1a,0)$.}
+
+Beurling's proof uses the Laplace transform combined with the harmonic estimation in the ``if part'' and the Paley--Wiener theorem in the ``only if part''. One can extract a quantitative estimate from his proof which however is essentially weaker than Theorem~A above and Theorem~B from the part I [NSV] of this work.
+
+It seems to be interesting to obtain another proof of Beurling's theorem by means of the constructive function theory and to get its quantitative version in a sharp form.
+\end{quote}
+\noindent --- \cite[\S6.1]{BNS}; [NSV] $=$ \cite{NSV}.
+
+\subsection*{Precise restatement}
+For $f\in C[-1,1]$ let $E_n(f)=\min_{P\in\mathcal P_n}\|f-P\|_{[-1,1]}$, where $\mathcal P_n$ is the space of algebraic polynomials of degree $\le n$. For $1\ge e_n\downarrow0$ the Bernstein class is $\mathcal F_{\{e_n\}}=\{f\in C[-1,1]:E_n(f)\le e_n\}\setminus\{0\}$ \cite[\S6.1]{BNS}.
+\begin{problem*}
+(a) Prove the ``if'' part of Beurling's theorem by polynomial (constructive) methods: if $\sum_n\log^-(e_n)/n^2=\infty$, then no $f\in\mathcal F_{\{e_n\}}$ vanishes on a set of positive measure. (b) Prove a sharp quantitative version, e.g.\ a sharp lower bound for $|\{x:|f(x)|>t\}|$, or a Remez-type inequality for $\mathcal F_{\{e_n\}}$ whose exponent is governed by the partial sums $\sum_{n\le N}\log^-(e_n)/n^2$.
+\end{problem*}
+\noindent ``Sharp form'' is not specified in the source; (b) is one natural reading.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Beurling's theorem} \cite[pp.~396--403]{Beu}, proved by the Laplace transform and harmonic estimation (``if'' part) and the Paley--Wiener theorem (``only if'' part). Beurling's general quasianalyticity condition contains those of Bernstein and Denjoy--Carleman; the theorem quoted above is a special case \cite[\S6.1]{BNS}. According to \cite{BNS}, the quantitative estimate extractable from his proof is essentially weaker than the results below.
+\item \textbf{Theorem~A of the source} \cite{BNS}: if $E_n(f)\le e^{-\beta n}$ for some $\beta>0$ along a sequence $n_j$ with $n_{j+1}/n_j\to\infty$, then the level sets $m_f(t)=|\{x\in[-1,1]:|f(x)|\le t\}|$ satisfy $|\log m_f(E^*_{n_{j+1}}(f))|/|\log m_f(E^*_{n_j}(f))|\to\infty$, where $E^*_n(f)=\max(E_n(f),e^{-n})$. Its proof is constructive (polynomial spreading and comparison lemmas). Theorem~B of \cite{BNS} shows that Bernstein quasianalytic functions may have deep zeros of prescribed flatness.
+\item \textbf{Denjoy--Carleman classes.} \cite[Theorem~B]{NSV} gives a Remez-type inequality with exponent $2\mathfrak n_f$ (the Bang degree). Rainer's 2026 papers \cite{Rai1,Rai2} give effective Remez inequalities and B\'ezout bounds for quasianalytic Denjoy--Carleman classes, not for the Bernstein classes $\mathcal F_{\{e_n\}}$.
+\item \textbf{Why the status is UNCLEAR.} The request is programmatic: ``a sharp form'' is not specified, so there is no precise statement to call open or solved. No constructive proof of Beurling's theorem was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
+\bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
+\bibitem{Beu} A.~Beurling, \emph{Quasianalyticity}, Mittag-Leffler Lectures on Complex Analysis (1977--1978), in: Collected Works, Vol.~I, Birkh\"auser, Boston, 1989.
+\bibitem{Rai1} A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, arXiv:2606.08183 (2026).
+\bibitem{Rai2} A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, arXiv:2610.21725 (2026).
+\end{thebibliography}
+\end{document}

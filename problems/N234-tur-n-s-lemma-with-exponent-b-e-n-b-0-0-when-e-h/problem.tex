@@ -1,0 +1,116 @@
+% Nazarov problem collection, problem N234 (catalog id W001-Q6).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N234. Tur\'an's lemma with exponent $B(|E|)\,n$, $B(0+)=0$, when $E$ has small measure}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~6
+(anchor \texttt{\#pr6}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q6.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{6) Variant of Turan's lemma}
+
+\smallskip
+Let $I=[0,1]$. Let $E$ be a measurable subset of $I$ of very small measure. Does there exist a function $B(x)$ tending
+to $0$ as $x$ tends to $0$ such that for any exponential polynomial $P(t)=\sum_{1\le k\le n}\exp(i\rho_{k}t)$, which is a
+linear combination of $n$ arbitrary purely imaginary exponents ($\rho_{k}$ belong to $\R$), the maximum of $|P|$ over the
+complement of $E$ in $I$ is at least $e^{-B(|E|)n+o(n)}$ times the maximum over the entire $I$?
+\end{quote}
+\hfill --- \cite[problem~6]{Naz} (spelling as in the original)
+
+\subsection*{Precise restatement}
+Let $I=[0,1]$. The formula on the page omits the coefficients, but the text says ``linear combination''.
+\begin{problem*}
+Are there $x_0>0$, a function $B:(0,x_0)\to(0,\infty)$ with $B(x)\to0$ as $x\to0+$, and a sequence $\epsilon_n=o(n)$
+(independent of $P$ and $E$) such that for all $n$, all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ with $c_k\in\C$ and
+$\rho_k\in\R$, and all measurable $E\subset I$ with $0<|E|<x_0$,
+\[
+\sup_{I\setminus E}|P|\ \ge\ e^{-B(|E|)\,n-\epsilon_n}\,\sup_I|P|\ ?
+\]
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Nazarov's Tur\'an lemma} \cite[Theorem~I]{Naz93}: for $p(t)=\sum_{k=1}^nc_ke^{\lambda_kt}$, $\lambda_k\in\C$,
+an interval $I$ and a measurable $E'\subset I$ of positive measure,
+\[
+\sup_I|p|\ \le\ e^{|I|\max_k|\mathrm{Re}\,\lambda_k|}\Bigl(\frac{A\,|I|}{|E'|}\Bigr)^{n-1}\sup_{E'}|p| ,
+\]
+with an absolute constant $A$; for real frequencies (purely imaginary $\lambda_k$) one can take $A=316$
+\cite[Theorem~1.5]{Naz93}. With $E'=I\setminus E$ this gives only $B(x)=\log A+O(x)$, which does not tend to $0$. The
+optimal $A$ is itself unknown (it is at least $4$, the Remez--Chebyshev value for algebraic polynomials); this is problem
+N129 of this collection (catalog id P004-Q5). Friedland \cite{Fri} (2026) gives a modular proof of the measurable
+Tur\'an--Nazarov inequality with the sharp exponent $n-1$ and states: ``No sharpness is claimed for the absolute constant
+in the algebraic base''; it does not give $B(0+)=0$.
+\item \emph{Lower bound} (remark of this project's openness check): $B(x)\ge2\sqrt x\,(1+o(1))$. Exponential sums with
+frequencies $k\varepsilon$, $\varepsilon\to0$, approximate every algebraic polynomial of degree $n-1$ uniformly on $I$. For
+$Q(t)=T_{n-1}\bigl(\frac{2t}{1-x}-1\bigr)$ ($T_{n-1}$ the Chebyshev polynomial) and $E=[1-x,1]$ one has
+$\sup_{I\setminus E}|Q|=1$ and $\sup_I|Q|=T_{n-1}\bigl(\frac{1+x}{1-x}\bigr)\approx\frac12e^{2(n-1)\sqrt x}$. This
+suggests that the right order is $B(x)\asymp\sqrt x$ (catalog assessment).
+\item \emph{Periodic analogue} (openness check): for integer frequencies on the unit circle $\mathbb T$, Nazarov's complete
+Tur\'an lemma \cite{Naz00} gives, for $0\le q\le2$ and $\mu(E)\ge1/3$ ($\mu$ normalized Lebesgue measure),
+$\|p\|_{L^q(\mathbb T)}\le e^{A(n-1)\mu(\mathbb T\setminus E)}\|p\|_{L^q(E)}$. With $q=2$ and the Cauchy--Schwarz bound
+$\sup_{\mathbb T}|p|\le\sum_k|c_k|\le\sqrt n\,\|p\|_{L^2(\mathbb T)}$ this gives $\sup_{\mathbb T}|p|\le\sqrt n\,
+e^{A(n-1)\mu(\mathbb T\setminus E)}\sup_E|p|$, i.e.\ the analogue of the problem with $B(x)=Ax$.
+\item \emph{Origin.} Nazarov's 1995 preprint version of \cite{Naz00} ends with remark (i), on the analogue of the theorem
+on $\mathbb T$ for exponential polynomials with real frequencies on an interval $I$, where the norm over $I$ is to be
+controlled by the norm over a subset that is close to the whole of $I$: ``I have no idea how to get the good estimate for
+arbitrary exponential polynomials and sets E close to the whole interval I'' \cite{Naz95} (there $E$ denotes the large
+subset). Problem~6 is the sup-norm form of that remark.
+\item \emph{Literature.} No result with $B(0+)=0$ was found (searches of 6~Dec 2026 in arXiv and MathOverflow).
+\item \emph{Most recent confirmation of openness:} the 1995 remark above; the December 2026 check found no proof of the
+expected bound $e^{A(n-1)\sqrt\varepsilon}$ for complex coefficients ($\varepsilon=|E|/|I|$), and the 2026 paper
+\cite{Fri} does not address it.
+\item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le\log A+O(x)$ with $A=316$;
+$B(x)=Ax$ in the periodic setting.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{Naz93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities
+of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.: St.\
+Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Naz00} F.~L.~Nazarov, \emph{Complete version of Tur\'an's lemma for trigonometric polynomials on the unit
+circumference}, in: Complex Analysis, Operators, and Related Topics (V.~P.~Havin, N.~K.~Nikolski, eds.), Oper.\ Theory
+Adv.\ Appl.\ \textbf{113}, Birkh\"auser, Basel, 2000, 239--246; DOI~10.1007/978-3-0348-8378-8\_20.
+\bibitem{Naz95} F.~L.~Nazarov, preprint version of \cite{Naz00}, dated 1995, from the author's archived preprint page;
+closing remark (i).
+\bibitem{Fri} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov
+inequality}, arXiv:2606.24823 (2026).
+\end{thebibliography}
+\end{document}

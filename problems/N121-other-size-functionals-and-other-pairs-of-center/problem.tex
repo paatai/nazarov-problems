@@ -1,0 +1,122 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N121. Other size functionals and other pairs of centres\\(Croft--Falconer--Guy A25 in general)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{On the maximal distance between the centers of mass of a planar
+convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4, 1016--1036, DOI
+10.1007/s00454-024-00650-0, arXiv:2305.15646; \S1 (Introduction), p.~1, and ``Concluding remarks'', p.~18 of the arXiv
+version \cite{NRY25}. The question is Problem A25 of Croft--Falconer--Guy \cite[p.~36]{CFG91}.\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S1, p.~1]{NRY25}:
+\begin{quote}
+Let $\Omega$ be a compact convex set with non-empty interior in ${\mathbb R^d}$, $d\ge 2$. How far apart can the centers of
+mass $c(\Omega)$ and $c(\partial\Omega)$ of the body $\Omega$ and its boundary $\partial\Omega$ be relative to some
+natural linear size of $\Omega$?
+
+This question was posed in [CFG, A25, page 36] and still remains mostly unresolved. In this article we consider the case
+when $d=2$ and the ``size'' is the width $w_{\Omega}(\theta)$ of $\Omega$ in some fixed direction $\theta$.
+\end{quote}
+\cite[Concluding remarks, p.~18]{NRY25}:
+\begin{quote}
+One can also consider other pairs of distinguished points and other notions of ``linear size'' of a convex body. In [E]
+and [S], for instance, a sharp upper bound for the distance between the center of mass and the circumcenter of a planar
+convex body was found in terms of the diameter and the circumradius respectively. However, as far as we know, many natural
+questions in this area still remain open even in dimension $2$.
+\end{quote}
+Here [CFG] $=$ \cite{CFG91}, [E] $=$ \cite{Egg69}, [S] $=$ \cite{Sco89}.
+
+\subsection*{Precise restatement}
+For a convex body $\Omega\subset\R^d$ let $c(\Omega)$ be its centroid and $c(\partial\Omega)$ the centroid of $\partial\Omega$
+with respect to surface measure. For a size functional $s$ (diameter, circumradius, mean width, \ldots) put
+$C_d(s)=\sup_\Omega|c(\partial\Omega)-c(\Omega)|/s(\Omega)$; for the directional width put
+$C_d(w)=\sup_{\Omega,\theta}|\langle c(\partial\Omega)-c(\Omega),\theta\rangle|/w_\Omega(\theta)$.
+\begin{question*}
+Determine $C_d(s)$ for the natural size functionals $s$ (in particular the mean width for $d\ge3$), and the analogous sharp
+bounds for other pairs of distinguished points (centroid, boundary centroid, circumcentre, incentre, \ldots).
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Plane} \cite{NRY25}: $|\langle c(\partial\Omega)-c(\Omega),\theta\rangle|\le\frac16w_\Omega(\theta)$, hence
+$|c(\partial\Omega)-c(\Omega)|\le\frac16\,\mathrm{diam}\,\Omega\le\frac1{12}\,\mathrm{length}(\partial\Omega)$; all three
+constants are sharp (thin isosceles triangles). Since the mean width of a planar convex body is its perimeter divided by
+$\pi$, the sharp constant for the mean width in the plane is $\pi/12$.
+\item \textbf{All dimensions, width and diameter.} Myroshnychenko--Ryabogin--Tatarko--Yaskin
+\cite[Theorem~1.1]{MRTY26}: for every convex body $K\subset\R^n$, $n\ge2$, and $u\in S^{n-1}$,
+$\langle c(\partial K)-c(K),u\rangle\le D_nw_K(u)$ and $|c(\partial K)-c(K)|\le D_n\,\mathrm{diam}\,K$, with $D_n$ optimal in
+both, where
+\[
+D_n=\max_{\ell}\Bigl(\frac{I_2(\ell)}{I_1(\ell)}-\frac{I_1(\ell)}{I_0(\ell)}\Bigr),\qquad
+I_j(\ell)=\int_0^1t^j\ell(t)^{n-2}\,dt,
+\]
+the maximum being over nonnegative affine $\ell\not\equiv0$ on $[0,1]$. The sequence $D_n$ increases, $D_2=\frac16$,
+$D_3=1-\sqrt{2/3}$, $\lim D_n=0.2016\ldots$; $D_n$ is also the sharp constant in
+$|P_Hc(K)-c(P_HK)|\le D_nw_K(u)$ \cite{MTY24}.
+\item \textbf{Circumradius} (remark of the project's openness check, immediate from \cite{MRTY26}): $\mathrm{diam}\le2R$
+gives $|c(\partial K)-c(K)|\le2D_d\,R(K)$, and the extremal bodies of \cite[\S4]{MRTY26} lie within distance $O(\varepsilon)$
+of a unit segment, so $R\to\frac12$; hence the sharp constant is $2D_d$.
+\item \textbf{No bound by surface area or volume for $d\ge3$} (same remark): in $\R^3$ a cone of height $h$ whose base
+radius tends to $0$ has $|c(\partial K)-c(K)|\to h/12$, while its surface area and volume tend to $0$.
+\item \textbf{Other pairs of centres, plane.} Centroid and circumcentre: Eggleston \cite{Egg69} proved that the maximal
+distance for planar convex sets of diameter $d$ is $\frac13d\sin2q$, where
+$\sin2q\,(2q+\sin2q-\frac12\pi)-1+2\cos^4q=0$, $2q\approx140^\circ3.3'$, i.e.\ about $0.2140\,d$; this is best possible.
+Scott \cite{Sco89} found the sharp bound in terms of the circumradius.
+\item \textbf{What remains.} The sharp constant for the mean width when $d\ge3$ (it is finite for each $d$, since the mean
+width is at least a dimensional constant times the diameter), and sharp bounds for other pairs of distinguished points
+in dimension $d\ge3$ and, beyond \cite{Egg69,Sco89}, in the plane. The openness check found no results on these.
+\item \textbf{Most recent confirmation of openness:} the concluding remark of \cite{NRY25} quoted above; the November 2026
+paper \cite{MRTY26} treats only the width and the diameter.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{MRTY26}
+\bibitem[CFG91]{CFG91} H.~T.~Croft, K.~J.~Falconer, R.~K.~Guy, \emph{Unsolved Problems in Geometry}, Problem Books in
+Mathematics, Springer-Verlag, New York, 1991.
+\bibitem[Egg69]{Egg69} H.~G.~Eggleston, \emph{The centroid and circumcentre of a plane convex set}, Compositio Math.
+\textbf{21} (1969), 125--136.
+\bibitem[MRTY26]{MRTY26} S.~Myroshnychenko, D.~Ryabogin, K.~Tatarko, V.~Yaskin, \emph{The sharp bound on the distance
+between the centers of mass of a convex body and its boundary}, arXiv:2611.11635 (2026).
+\bibitem[MTY24]{MTY24} S.~Myroshnychenko, K.~Tatarko, V.~Yaskin, \emph{How far apart can the projection of the centroid
+of a convex body and the centroid of its projection be?}, Math. Ann. \textbf{390} (2024), 1155--1169, DOI
+10.1007/s00208-023-02783-8; arXiv:2212.14456.
+\bibitem[NRY25]{NRY25} F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{On the maximal distance between the centers of mass of a
+planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), 1016--1036, DOI
+10.1007/s00454-024-00650-0; arXiv:2305.15646.
+\bibitem[Sco89]{Sco89} P.~R.~Scott, \emph{Centre of gravity and circumcentre of a convex body in the plane}, Quart. J.
+Math. Oxford Ser.~(2) \textbf{40} (1989), 111--117, DOI 10.1093/qmath/40.1.111.
+\end{thebibliography}
+\end{document}

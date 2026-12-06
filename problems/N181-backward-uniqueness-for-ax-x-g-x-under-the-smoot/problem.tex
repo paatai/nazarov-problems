@@ -1,0 +1,62 @@
+% Nazarov problem collection -- N181
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bH}{\mathbb{H}}
+
+\title{N181. Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+A related very interesting open problem, moving toward construction of full heteroclinic orbits, is the question of backward uniqueness of solutions of (1.1), i.e., whether $L^\infty(0,+\infty)$ solutions agreeing on $t\ge t'>0$ must agree on $t>0$.
+\end{quote}
+\hfill --- \cite[\S5, p.~18]{NZ}
+
+\subsection*{Precise restatement}
+Let $\bH$ be a separable Hilbert space and $A$ a constant bounded self-adjoint operator on $\bH$ (possibly one-to-one but not boundedly invertible). Equation (1.1) is $\frac{d}{dt}(Ax)=-x+\cG(x)$, $t>0$, and condition (1.2) is: $\cG\in C^\infty$, $\cG(0)=0$, $\sup_x\|D_x\cG\|\le\frac14$, $\sup_x\|D^k_x\cG\|<\infty$ for all $k$. A weak $L^2_{loc}$ solution is $x\in L^2_{loc}((0,\infty);\bH)$ with $Ax\in H^1_{loc}((0,\infty);\bH)$ and (1.1) holding in $L^2_{loc}$.
+\begin{question*}
+Assume (1.2). Let $x_1,x_2\in L^\infty((0,\infty);\bH)$ be weak $L^2_{loc}$ solutions of (1.1) with $x_1=x_2$ on $[t',\infty)$ for some $t'>0$. Must $x_1=x_2$ on $(0,\infty)$?
+\end{question*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Regularity} \cite[Theorem~1.3]{NZ}: under (1.2), both solutions are $C^\infty$ on $(0,\infty)$, with $|(d/dt)^kx(t)|\le Ct^{-k}$ for $0<t<1$ and exponential decay with all derivatives as $t\to\infty$.
+\item \emph{Forward uniqueness} of small $L^\infty(0,\infty)$ solutions holds for $\cG$ Lipschitz with small Lipschitz norm \cite[\S5]{NZ} (by step~1 of the proof of Theorem~1.3 applied to $e=x_1-x_2$), extending forward uniqueness of $H^1(0,\infty)$ solutions from the stable-manifold results of Pogan--Zumbrun \cite{PZ1}.
+\item \emph{Linear case} $\cG=0$: for Cauchy data in the stable (resp.\ unstable) spectral subspace $\Sigma_s$ (resp.\ $\Sigma_u$) of $A$, solutions are unique in both the forward and backward directions \cite[Remark~3.6]{NZ}.
+\item \emph{Difficulty} (catalog analysis). The difference $e=x_1-x_2$ solves $Ae'=-e+M(t)e$ with $M(t)=\int_0^1D_x\cG(x_2+se)\,ds$, $\|M(t)\|\le\frac14$, $M$ smooth in $t>0$. Since the perturbation is of the same order as the principal part ($e'=-A^{-1}e+A^{-1}Me$), standard log-convexity arguments of Agmon--Nirenberg type do not apply directly.
+\item \emph{Related.} The Lipschitz version (can backward uniqueness fail for Lipschitz $\cG$ with small Lipschitz constant?) is problem N182.
+\item \emph{Most recent confirmation of openness.} Only \cite{NZ} itself; the paper has no citing works in OpenAlex and nothing later was found (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
+\bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
+\end{thebibliography}
+\end{document}

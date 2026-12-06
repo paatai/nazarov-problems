@@ -1,0 +1,75 @@
+% Nazarov problem collection -- N183
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N183. Existence of large-amplitude Boltzmann shock profiles (the ``structure problem'')}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: end of \S4, p.~17, and \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+The global problem of existence and structure of large-amplitude Boltzmann shocks, as discussed by Truesdell, Ruggeri, Boillat, and others [BR], is one of the fundamental open problems in Boltzmann theory. For this larger problem, it is important to know that the $H^1$ stable manifolds of [PZ1] in fact contain all candidates for heteroclinic connections, i.e., that the $H^1(0,+\infty)$ regularity imposed on solutions in [PZ1] is not too strong, eliminating potential connections. (p.~17)
+
+[\dots] Existence of large Boltzmann shocks- the ``structure problem of Ruggeri et al [BR]- is a major open problem, involving in addition separate, and presumably more problem-dependent, issues of global analysis. (p.~18)
+\end{quote}
+\hfill --- \cite[\S4, p.~17; \S5, p.~18]{NZ}; [BR] $=$ \cite{BR}, [PZ1] $=$ \cite{PZ1}. (The unmatched opening quotation mark is in the original.)
+
+\subsection*{Precise restatement}
+Consider the steady one-dimensional Boltzmann equation (hard spheres, or more generally hard cutoff potentials) in the shock frame,
+\[
+\xi_1\,\partial_xf=Q(f,f),\qquad x\in\R,\ \xi\in\R^3,
+\]
+where $Q$ is the Boltzmann collision operator. A \emph{shock profile} is a solution $f\ge0$ with $f(x,\cdot)\to\mathcal M_\pm$ as $x\to\pm\infty$, where $\mathcal M_\pm$ are Maxwellians whose fluid states are connected by a Lax shock of the compressible Euler equations (Rankine--Hugoniot relations plus the entropy condition).
+\begin{problem*}
+Prove that shock profiles exist for shocks of arbitrary (large) amplitude, i.e.\ at every Mach number $M>1$, and describe their structure.
+\end{problem*}
+In the framework of \cite{NZ,PZ1}, the profile equation is a degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\mathcal G(x)$ with $\mathcal G$ bilinear, and a profile is a heteroclinic orbit between the two end states.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Small amplitude.} Existence of shock profiles for weak shocks: Caflisch--Nicolaenko \cite{CN} (hard cutoff potentials); positivity of profiles, Liu--Yu \cite{LY}; existence and sharp localization in velocity, M\'etivier--Zumbrun \cite{MZ}; existence via center manifolds for degenerate evolution equations, Pogan--Zumbrun \cite{PZ2}.
+\item \emph{Extensions, still small amplitude:} non-cutoff hard potentials (Wynter \cite{W}); binary gas mixtures (Duan--Li--Zhang \cite{DLZ}); the Landau equation (Albritton--Bedrossian--Novack \cite{ABN}). Hydrodynamic-limit results toward Riemann solutions with shocks (Choe--Kang--Kim \cite{CKK}) also require small wave strength.
+\item \emph{Tails of profiles} \cite[\S4]{NZ}: combined with \cite{PZ1}, the tail of any (small- or large-amplitude) Boltzmann shock or boundary layer is $C^\infty$ and lies in the $H^1$ stable manifold of \cite{PZ1}. This settles the regularity part highlighted in the first quote, but says nothing about existence at large amplitude; related open problems from \S5 of \cite{NZ} are N180 and N181.
+\item \emph{Difficulty.} Large amplitude requires global analysis far from the fluid regime, with no small parameter.
+\item \emph{Most recent confirmation of openness.} An online open-problem database lists ``Hard-sphere Boltzmann shock profiles at arbitrary Mach number'' as open (2026); the 2026 works \cite{DLZ,CKK} treat only small amplitude (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
+\bibitem{BR} G.~Boillat, T.~Ruggeri, \emph{On the shock structure problem for hyperbolic system of balance laws and convex entropy}, Contin.\ Mech.\ Thermodyn.\ \textbf{10} (1998), 285--292.
+\bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
+\bibitem{PZ2} A.~Pogan, K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J.\ Differential Equations \textbf{264} (2018), 6752--6808; arXiv:1612.05676.
+\bibitem{CN} R.~E.~Caflisch, B.~Nicolaenko, \emph{Shock profile solutions of the Boltzmann equation}, Comm.\ Math.\ Phys.\ \textbf{86} (1982), 161--194.
+\bibitem{LY} T.-P.~Liu, S.-H.~Yu, \emph{Boltzmann equation: micro-macro decompositions and positivity of shock profiles}, Comm.\ Math.\ Phys.\ \textbf{246} (2004), 133--179.
+\bibitem{MZ} G.~M\'etivier, K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet.\ Relat.\ Models \textbf{2} (2009), 667--705.
+\bibitem{W} D.~Wynter, \emph{Shock profiles for the non-cutoff Boltzmann equation with hard potentials}, arXiv:2411.00971 (2024).
+\bibitem{DLZ} R.~Duan, Z.~Li, Z.~Zhang, \emph{Shock profiles for the cutoff Boltzmann equation of a binary gas mixture}, arXiv:2608.23056 (2026).
+\bibitem{ABN} D.~Albritton, J.~Bedrossian, M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, arXiv:2402.01581 (2024).
+\bibitem{CKK} M.~Choe, M.-J.~Kang, C.~Kim, \emph{Hydrodynamic limit of the Boltzmann equation toward generic Riemann solutions with shocks}, arXiv:2605.24392 (2026).
+\end{thebibliography}
+\end{document}

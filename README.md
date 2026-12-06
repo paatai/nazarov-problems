@@ -133,7 +133,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N115 | Gardner's Problem 7.6 (uniqueness) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N115-gardner-s-problem-7-6-uniqueness/problem.pdf) |
 | N116 | the planar Barker–Larman problem | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N116-the-planar-barker-larman-problem/problem.pdf) |
 | N118 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | Alfonseca–Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.pdf) |
-| N120 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | (pending) |
+| N120 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | Nazarov–Ryabogin–Yaskin (2023) | STILL OPEN | No progress yet. | [PDF](problems/N120-the-sharp-constant-in-nry-s-auxiliary-inequality/problem.pdf) |
 | N121 | other size functionals and other pairs of centers (A25 in general) | Nazarov–Ryabogin–Yaskin (2023) | PARTIALLY SOLVED | No progress yet. | (pending) |
 | N122 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | Arman et al. (2024) | STILL OPEN | No progress yet. | (pending) |
 | N123 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | Alfonseca et al. (2026) | STILL OPEN | No progress yet. | (pending) |
@@ -162,10 +162,10 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N142 | Is largeness determined by finite subsystems? | Nazarov (1997) | STILL OPEN | No progress yet. | [PDF](problems/N142-is-largeness-determined-by-finite-subsystems/problem.pdf) |
 | N143 | Bounding the Bang degree by the degree or by the Bernstein degree | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | [PDF](problems/N143-bounding-the-bang-degree-by-the-degree-or-by-the/problem.pdf) |
 | N144 | Calculus of the Bang degree | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | [PDF](problems/N144-calculus-of-the-bang-degree/problem.pdf) |
-| N145 | Invariance of the Bang degree under real-analytic diffeomorphisms | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | (pending) |
-| N146 | Level sets of logarithmic potentials and the "ideal" bound \|E\|^c | Borichev–Nazarov–Sodin (2003) | STILL OPEN | No progress yet. | (pending) |
-| N147 | Disc version with capacity | Borichev–Nazarov–Sodin (2003) | UNCLEAR | No progress yet. | (pending) |
-| N148 | Constructive proof and sharp quantitative form of Beurling's theorem | Borichev–Nazarov–Sodin (2003) | UNCLEAR | No progress yet. | (pending) |
+| N145 | Invariance of the Bang degree under real-analytic diffeomorphisms | Nazarov–Sodin–Volberg (2002) | UNCLEAR | No progress yet. | [PDF](problems/N145-invariance-of-the-bang-degree-under-real-analyti/problem.pdf) |
+| N146 | Level sets of logarithmic potentials and the "ideal" bound \|E\|^c | Borichev–Nazarov–Sodin (2003) | STILL OPEN | No progress yet. | [PDF](problems/N146-level-sets-of-logarithmic-potentials-and-the-ide/problem.pdf) |
+| N147 | Disc version with capacity | Borichev–Nazarov–Sodin (2003) | UNCLEAR | No progress yet. | [PDF](problems/N147-disc-version-with-capacity/problem.pdf) |
+| N148 | Constructive proof and sharp quantitative form of Beurling's theorem | Borichev–Nazarov–Sodin (2003) | UNCLEAR | No progress yet. | [PDF](problems/N148-constructive-proof-and-sharp-quantitative-form-o/problem.pdf) |
 
 ### Approximation theory and Fourier analysis
 
@@ -201,10 +201,10 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N177 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | Gordon–Moroz–Nazarov (2019) | UNCLEAR | No progress yet. | [PDF](problems/N177-a-uniform-upper-bound-for-the-extremal-solution/problem.pdf) |
 | N178 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | [PDF](problems/N178-sharpness-of-the-chemotactic-half-time-bound-c-l/problem.pdf) |
 | N179 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | Kiselev–Nazarov–Ryzhik–Yao (2020) | STILL OPEN | No progress yet. | [PDF](problems/N179-free-l-1-l-bound-for-the-fokker-planck-flow-with/problem.pdf) |
-| N180 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
-| N181 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
-| N182 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | Nazarov–Zumbrun (2022) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | (pending) |
-| N183 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | (pending) |
+| N180 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | [PDF](problems/N180-bounded-decaying-solutions-of-ax-x-g-x-that-are/problem.pdf) |
+| N181 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | [PDF](problems/N181-backward-uniqueness-for-ax-x-g-x-under-the-smoot/problem.pdf) |
+| N182 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | Nazarov–Zumbrun (2022) | STILL OPEN | verified (passed hostile audit and blind reconstruction) | [PDF](problems/N182-can-backward-uniqueness-fail-for-lipschitz-g-wit/problem.pdf) |
+| N183 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | Nazarov–Zumbrun (2022) | STILL OPEN | No progress yet. | [PDF](problems/N183-existence-of-large-amplitude-boltzmann-shock-pro/problem.pdf) |
 
 ### Probability, combinatorics and the Hamming cube
 
@@ -260,7 +260,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 
 | ID | Problem | Source (year) | Literature status | Our progress | PDF |
 |---|---|---|---|---|---|
-| N219 | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | attributed () | STILL OPEN | No progress yet. | (pending) |
+| N219 | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | attributed () | STILL OPEN | No progress yet. | [PDF](problems/N219-endpoint-0-local-smoothing-for-the-wave-equation/problem.pdf) |
 | N223 | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | attributed () | STILL OPEN | No progress yet. | (pending) |
 | N225 | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | attributed () | PARTIALLY SOLVED | No progress yet. | (pending) |
 

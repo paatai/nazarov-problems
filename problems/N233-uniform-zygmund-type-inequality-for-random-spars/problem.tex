@@ -1,0 +1,115 @@
+% Nazarov problem collection, problem N233 (catalog id W001-Q5).
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\emergencystretch=2em
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N233. Uniform Zygmund-type inequality for random sparse spectra, $|A|=n^p$, $\frac12<p<1$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Problems from Nazarov's own problem page.\\
+\textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~5
+(anchor \texttt{\#pr5}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q5.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+\textbf{5) Polynomials with random sparce spectrum}
+
+\smallskip
+Let $1/2<p<1$. Let $I=[0,2\pi]$. Let $A$ be a random subset of the set $1,2,\ldots,n$ with $n^{p}$ elements. Is it true
+that there exists a positive function $F$ independent of $n$ such that, with probability $0.99$, for any trigonometric
+polynomial $P$ with spectrum $A$ and for any measurable subset $E$ of $I$ of positive measure, the integral of $|P|^{2}$
+over $E$ is at least $F(|E|)$ times the integral of $|P|^{2}$ over $I$?
+\end{quote}
+\hfill --- \cite[problem~5]{Naz} (spelling as in the original)
+
+\subsection*{Precise restatement}
+For $\frac12<p<1$ let $A_n$ be a uniformly random subset of $\{1,\dots,n\}$ with $\lfloor n^p\rfloor$ elements.
+\begin{problem*}
+Is there a function $F:(0,2\pi]\to(0,\infty)$, independent of $n$, such that for all large $n$, with probability at least
+$0.99$, the following holds: for every $P(t)=\sum_{a\in A_n}c_ae^{iat}$ and every measurable $E\subset[0,2\pi]$ with
+$|E|>0$,
+\[
+\int_E|P(t)|^2\,dt\ \ge\ F(|E|)\int_0^{2\pi}|P(t)|^2\,dt\ ?
+\]
+\end{problem*}
+\noindent\emph{Notation.} For $\Lambda\subset\Z$ let $R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:
+\lambda-\lambda'=r\}$ ($\Lambda$ is \emph{Zygmund-lacunary} if $R(\Lambda)<\infty$), and for $E\subset\mathbb T$ of positive
+measure let $C(E,\Lambda)$ be the least constant with $\int_{\mathbb T}|f|^2\le C(E,\Lambda)\int_E|f|^2$ for all $f$ with
+spectrum in $\Lambda$; $\mu$ is normalized Lebesgue measure on $\mathbb T$. The question asks whether $C(E,A_n)$ is bounded
+by a function of $|E|$ alone, with high probability, uniformly in $n$.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Zygmund-lacunary spectra} (Nazarov \cite[Theorem~3.6 = Theorem~III]{Naz93}): if $R(\Lambda)<\infty$ then, for
+every $\varepsilon>0$,
+\[
+C(E,\Lambda)\ \le\ \exp\Bigl\{\frac{B(\varepsilon,R(\Lambda))}{\mu(E)^{2+\varepsilon}}\Bigr\}.
+\]
+Kovrizhkin \cite{Kov} summarizes: ``Moreover, Nazarov showed [9] that actually $C(E,\Lambda)$ can be replaced with
+$C(|E|,R)$''.
+\item \emph{The range $p<\frac12$} (remark of this project's openness check). With high probability every non-zero
+difference of $A_n$ has at most $R(p)$ representations, so the theorem above gives a positive answer with
+$F(x)=\exp(-B/x^{2+\varepsilon})$. This explains the restriction $\frac12<p<1$.
+\item \emph{The case $p=1$} (openness check): the statement is false (Fej\'er kernels).
+\item \emph{The range $\frac12<p<1$.} The difference multiplicities are unbounded (about $n^{2p-1}$ on average), so
+\cite{Naz93} does not apply. By Bourgain's theorem \cite{Bou}, $A_n$ is a $\Lambda(q)$ set for every $q<2/p$, with
+constants independent of $n$ (with high probability). This handles $|E|$ close to $2\pi$: by H\"older's inequality,
+$\int_{[0,2\pi]\setminus E}|P|^2\le C\,|[0,2\pi]\setminus E|^{1-2/q}\int_0^{2\pi}|P|^2$. No estimate uniform in small $|E|$ is
+known for $\Lambda(q)$ sets.
+\item \emph{Related open problems.} Whether the $\Lambda(p)$ property implies uniform estimates of this kind is the
+Kislyakov-type conjecture in Nazarov's note \cite[p.~122 of the Russian original]{Naz92} (problem N127 of this collection, catalog id P004-Q3);
+the quantitative Zygmund theorem for a union of two Zygmund-lacunary spectra is posed in \cite[\S3.4]{Naz93} (problem N132,
+catalog id P005-Q3). Both are still open (checked December 2026). Problem W001-Q5 is a random special case of these
+uniformity questions.
+\item \emph{Literature.} No work on this random model was found (searches of 6~Dec 2026 in arXiv and OpenAlex full text).
+\item \emph{Most recent confirmation of openness:} indirect only --- the neighbouring deterministic questions P004-Q3 and
+P005-Q3 are still open (December 2026); nothing specific to the random model was found.
+\item \emph{Best known results now:} for $p<\frac12$ a positive answer with $F(x)=\exp(-B/x^{2+\varepsilon})$; for
+$\frac12<p<1$ only the case of $|E|$ close to $2\pi$, from the uniform $\Lambda(q)$ property.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
+Wisconsin--Madison (undated; archived 2006--2010),
+\url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}.
+\bibitem{Naz93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities
+of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.: St.\
+Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
+\bibitem{Naz92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\
+POMI \textbf{201} (1992), 117--123 (Russian); English transl.: J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2,
+195--198; DOI~10.1007/BF02366034.
+\bibitem{Kov} O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra},
+arXiv:math/0212129 (2002).
+\bibitem{Bou} J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math.\ \textbf{162}
+(1989), 227--245; DOI~10.1007/BF02392838.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,68 @@
+% Nazarov problem collection -- N180
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bH}{\mathbb{H}}
+\DeclareMathOperator{\Range}{Range}
+
+\title{N180. Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Area:} Operator theory and partial differential equations.\\
+\textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+An interesting remaining open problem is to construct $L^\infty$ decaying solutions of (1.1) that are not small in $H^1$, i.e., backward extensions of the manifold of $H^1$ solutions constructed in [PZ1]. (Here, we showed that solutions that are eventually small in $L^\infty$ in fact decay to this manifold, but did not produce any such.)
+\end{quote}
+\hfill --- \cite[\S5, p.~18]{NZ}; [PZ1] $=$ \cite{PZ1}.
+
+\subsection*{Precise restatement}
+Let $\bH$ be a separable Hilbert space, $A$ a constant bounded self-adjoint operator on $\bH$ (the case of interest: one-to-one but not boundedly invertible), and consider
+\[
+\tfrac{d}{dt}(Ax)=-x+\cG(x),\qquad t>0.\tag{1.1}
+\]
+A \emph{weak $L^2_{loc}$ solution} is $x\in L^2_{loc}((0,\infty);\bH)$ with $Ax\in H^1_{loc}((0,\infty);\bH)$ and (1.1) holding in $L^2_{loc}$. Condition (1.2): $\cG\in C^\infty$, $\cG(0)=0$, $\sup_x\|D_x\cG\|\le\frac14$, $\sup_x\|D^k_x\cG\|<\infty$ for all $k$. The motivating case is $\cG(x)=B(x,x)$ with $B$ bounded bilinear (steady Boltzmann equation), which satisfies (1.2) only for $\sup|x|$ small. Pogan--Zumbrun \cite{PZ1} constructed an $H^1$ stable manifold of the equilibrium $0$ containing all orbits sufficiently close to it in $H^1(0,\infty)$.
+\begin{problem*}
+Construct weak solutions $x\in L^\infty((0,\infty);\bH)$ of (1.1), decaying as $t\to\infty$, that are not small in $H^1(0,\infty)$ (i.e.\ do not belong to the $H^1$-small class of \cite{PZ1}); equivalently, extend trajectories of the $H^1$ stable manifold backward in time while keeping them bounded.
+\end{problem*}
+The class of nonlinearities and the meaning of ``not small in $H^1$'' are not fixed in \cite{NZ}; the bilinear (Boltzmann) case is the motivating one.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Smoothing and decay} \cite[Theorem~1.3]{NZ}: under (1.2), every weak $L^2_{loc}$ solution $x\in L^\infty(0,\infty)$ is $C^\infty$ on $(0,\infty)$ and satisfies $|(d/dt)^kx(t)|\le Ct^{-k}$ for $0<t<1$ and $\le Ce^{-ct}$ for $t\ge1$, with $c=c(\|A\|)$. Consequently (\S4--\S5 there) solutions that are eventually small in $L^\infty$ decay to the manifold of \cite{PZ1}; this answered the two main open questions of \cite{PZ1}, and shows that the tail of any Boltzmann shock or boundary layer is $C^\infty$ and lies on that manifold.
+\item \emph{Pogan--Zumbrun} \cite{PZ1,PZ2}: the $H^1$ stable manifold, with uniform exponential decay \cite{PZ1}; center manifolds and existence of small-amplitude kinetic shocks \cite{PZ2}.
+\item \emph{Linear case} ($\cG=0$; elementary, noted in the openness check). With $\Sigma_s$ the spectral subspace of $A$ where $A>0$, $x(t)=e^{-tA^{-1}}h$, $h\in\Sigma_s$, is a bounded decaying solution, and it lies in $H^1(0,\infty)$ if and only if $h\in\Range|A|^{1/2}$; so for degenerate $A$ bounded decaying solutions outside $H^1$ exist when $\cG=0$.
+\item \emph{Obstacle.} The Fourier multiplier $(i\omega A+I)^{-1}$ is bounded on $L^p$ for $1<p<\infty$ but not for $p=1,\infty$ \cite[\S5]{NZ}, so $L^\infty$ control of a constructed solution is the difficulty, especially in the bilinear case where smallness is only local.
+\item \emph{Most recent confirmation of openness.} Only \cite{NZ} itself; the paper has no citing works in OpenAlex, and no later paper by its authors or by Pogan addresses the question (openness check of 2026-12-06).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
+\bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
+\bibitem{PZ2} A.~Pogan, K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J.\ Differential Equations \textbf{264} (2018), 6752--6808; arXiv:1612.05676.
+\end{thebibliography}
+\end{document}

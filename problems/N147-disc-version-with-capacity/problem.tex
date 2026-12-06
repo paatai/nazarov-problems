@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\D}{\mathbb{D}}
+\DeclareMathOperator{\cp}{cap}
+
+\title{N147. Disc version with capacity}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Remez-type inequalities for logarithmic potentials).\\
+\textbf{Source:} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217 \cite{BNS}. \S6.2 ``Potential theory approach'', last paragraph, p.~15 of arXiv v2.\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+One can also ask a similar question replacing the unit interval by the unit disk. In this case, probably, one should deal with capacity instead of linear measure.
+\end{quote}
+\noindent --- \cite[\S6.2]{BNS}. The ``question'' is the Problem of N146: for $u$ subharmonic in $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$, $u\le0$ on $[0,1]$ and $u\le-\delta$ on $E\subset[0,1]$, estimate $|\{x\in[0,1]:u(x)\le-c\delta\}|$ from below; the ``ideal'' bound is $|E|^c$.
+
+\subsection*{Precise restatement}
+Let $u$ be subharmonic in $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$, $u\le0$ on the unit disc $\D$, and $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity.
+\begin{question*}
+For $0<c<1$, is $\cp\{z\in\D:u(z)\le-c\delta\}\ge(\cp E)^c$, or at least a similar power bound such as $\kappa(c)(\cp E)^{c+\varepsilon}$?
+\end{question*}
+\noindent The source leaves the form of the bound open (``a similar question'', ``probably'').
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{In the source.} Nothing beyond the suggestion \cite{BNS}. For the interval version (N146) the source has the polynomial comparison lemma, and the literal bound $|E|^c$ fails by a constant factor (project observation, see N146).
+\item \textbf{Untruncated atomic case} (remark from the project's openness check, re-derived here). Let $\mu$ be finitely atomic with mass $m\le1$ and $u=U_\mu-M$, $U_\mu(z)=\int\log|z-\zeta|\,d\mu(\zeta)$. Then $(U_\mu-M+t)/m$ is the Green function with pole at $\infty$ of the complement of $L_t=\{z\in\C:u(z)\le-t\}$, so $\cp L_t=e^{(M-t)/m}$. Since $u\le0$ on $\D$, Jensen's formula gives $M\ge\int\log^+|\zeta|\,d\mu\ge0$. Hence $\cp L_{c\delta}=e^{(M-c\delta)/m}\ge e^{c(M-\delta)/m}=(\cp L_\delta)^c\ge(\cp E)^c$. So the ideal bound holds for the sublevel sets in all of $\C$.
+\item \textbf{Why the status is UNCLEAR.} The source gives only a vague suggestion, with no precise target. Its most natural form has the elementary positive answer above for untruncated sublevel sets. What is not covered is the truncation to $\D$ (sublevel sets near atoms on or close to $\partial\D$) and the passage to non-atomic $\mu$. No literature on the question was found (openness check of 6 December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}
+\bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
+\end{thebibliography}
+\end{document}

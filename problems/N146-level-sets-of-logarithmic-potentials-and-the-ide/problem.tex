@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N146. Level sets of logarithmic potentials and the ``ideal'' bound $|E|^c$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Remez-type inequalities for logarithmic potentials).\\
+\textbf{Source:} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217 \cite{BNS}. \S6 (``Remarks and questions''), 6.2 ``Potential theory approach'', p.~15 of arXiv v2.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Let $u$ be a subharmonic function in the complex plane $\C$ with compactly supported Riesz measure $\mu$, $\mu(\C)\le1$, and let $u\big|_{[0,1]}\le0$. Let $E\subset[0,1]$ be a subset of positive measure such that $u\big|_E\le-\delta$.
+
+\textbf{Problem.} \emph{Given $c$, $0<c<1$, estimate from below the length of the set $\{x\in[0,1]:\,u(x)\le-c\delta\}$.}
+
+An ``ideal'' lower bound would be $|E|^c$, which is true in the trivial limiting cases $c=0$ and $c=1$. Probably, our polynomial comparison lemma (combined with a suitable atomization of the Riesz measure $\mu$) yields an ``asymptotic'' lower bound $|E|^{c+\epsilon}$. However, it seems more natural to treat this problem by means of potential theory.
+\end{quote}
+\noindent --- \cite[\S6.2]{BNS}.
+
+\subsection*{Precise restatement}
+Let $u$, $\mu$, $\delta>0$ and $E$ be as in the quotation. The main case is the logarithmic potential $u(z)=\int\log|z-\zeta|\,d\mu(\zeta)+\mathrm{const}$; for instance $u=\frac1n\log(|P|/\|P\|)$ for a polynomial $P$ of degree $n$.
+\begin{problem*}
+For $0<c<1$, find the optimal lower bound for $|\{x\in[0,1]:u(x)\le-c\delta\}|$ in terms of $|E|$, $c$ (and possibly $\delta$). Is it at least $|E|^c$, or at least $\kappa(c)|E|^c$ with $\kappa(c)>0$, or at least $|E|^{c+\varepsilon}$ when $|E|$ is small?
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Polynomial case} \cite[\S3, Comparison Lemma]{BNS}. For $P\in\mathcal P_n$ put $\mathcal E_P(\delta)=\{x\in[-1,1]:|P(x)|\le e^{-\delta n}\|P\|_{[-1,1]}\}$. If $\delta\ge\delta_0>0$, $0<t_0\le t<1$, $0<\gamma<1-t$, and $|\mathcal E_P(\delta)|$ is $(\delta_0,\gamma,t_0)$-sufficiently small, then $|\mathcal E_P(t\delta)|\ge|\mathcal E_P(\delta)|^{t+\gamma}$. This is the problem for $u=\frac1n\log(|P|/\|P\|)$ (on $[-1,1]$), with the bound $|E|^{c+\gamma}$; the authors expect the same for general $\mu$ via atomization. The cases $c=0$ and $c=1$ are trivial \cite{BNS}.
+\item \textbf{Constant factors} (observation recorded in the project's openness check, audit pending; see Section~3). For $u(x)=\frac12\log(4x(1-x))$ (masses $\frac12$ at $0$ and $1$, $\max_{[0,1]}u=0$), $|\{u\le-\delta\}|=\frac12e^{-2\delta}(1+o(1))$. Hence $|\{u\le-c\delta\}|/|\{u\le-\delta\}|^c\to2^{c-1}<1$ as $\delta\to\infty$, so the literal ``ideal'' bound $|E|^c$ fails by a constant factor. Numerically, unequal masses give $\kappa(\frac12)\le0.49$. The form $\kappa(c)|E|^c$, and the authors' $|E|^{c+\varepsilon}$ for general potentials, remain open.
+\item \textbf{Most recent confirmation of openness.} None found. The four citing works of \cite{BNS} listed by OpenAlex do not concern level sets of potentials, and no other work on the problem was found (openness check of 6 December 2026). Best known: the polynomial comparison lemma above.
+\end{itemize}
+
+\section{Our progress}
+No progress yet. A related observation (item O2) is under audit in the project target \texttt{targets/mini-observations}; this section will be completed by the coordinator.
+
+\begin{thebibliography}{99}
+\bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
+\end{thebibliography}
+\end{document}

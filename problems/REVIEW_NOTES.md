@@ -16,3 +16,10 @@
 - N065/N067/N066 (gef-basins problems): "Our progress" sections must be rewritten by the coordinator from AUDIT.md — currently
   Theorem A is under audit and Theorem B is NOT yet claimed; do not state E N_z < 8/3 as a result until verified.
 - N080: source misprints the example's θ-set. Nishry's 2025 survey chapter not accessed.
+
+## b1 (weights)
+- N024: upper bound written as ((p+1)/(p−1))^n — openness file says (p/(p−1))^n for rectangles (product examples) — CHECK against
+  P107 and fix; n=1 sharpness is a project claim (maximal-lower-bound target), not yet verified.
+- P087 reference [Le] points to Lerner's A₂ paper (possibly a wrong reference in the source; quoted as printed).
+- Openness-file citation fixes: Rahm–Spencer is 2018 (not 2017); P109's "Stein–Weiss" should be N. J. Weiss, TAMS 140 (1969) 35–54.
+- N020, N021, N031, N032 rely on unrefereed preprints (UNCLEAR). N005: "five conditions" is an interpretation.

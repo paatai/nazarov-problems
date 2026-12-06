@@ -1,0 +1,114 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N120. The sharp constant in NRY's auxiliary inequality (**)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{On the maximal distance between the centers of mass of a planar
+convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), no.~4, 1016--1036, DOI
+10.1007/s00454-024-00650-0, arXiv:2305.15646; section ``Outline of the proof of the upper bound'', remark after
+inequalities (**) and (***), p.~4 of the arXiv version \cite{NRY25}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[p.~4]{NRY25} (the main theorem being $|\langle c(\partial\Omega)-c(\Omega),\theta\rangle|\le\frac16 w_\Omega(\theta)$
+for planar convex bodies $\Omega$):
+\begin{quote}
+We shall assume without loss of generality that $\theta = e_1$ is the first coordinate vector. Let $\Omega$ be any
+polygon without vertical sides [\ldots]. We shall choose the coordinates on the $x$-axis so that the length $\ell(t)$ of
+the cross-section $E_t=\{(x,y)\in \Omega: x=t\}$ is maximal at $x=0$ and the projection of $\Omega$ to the real axis is
+$[-1,\omega]$ for some $\omega>0$.
+
+Put $\Omega_t=\Omega\cap \{(x,y):x\le t\}$, for $t\in[-1,\omega]$ [\ldots]. Let $A(t)$ and $P(t)$ be the area and the
+perimeter of $\Omega_t$ respectively (note that the right vertical side $E_t$ of $\Omega_t$ is included into $P(t)$). Let
+$c_a(t)$ and $c_p(t)$ be the $x$-coordinates of $c(\Omega_t)$ and $c(\partial \Omega_t)$ respectively.
+
+Since $\ell:=\ell(0)=\max_t\ell(t)$, there are support lines $L_-$ and $L_+$ to $\partial \Omega$ at the endpoints of the
+cross-section $E_0$ that are parallel [\ldots]
+
+In Part 1, we shall establish the inequality
+\[ c_p(0)-c_a(0)\le \tfrac16. \qquad (**) \]
+In Part 2, we will derive the final inequality
+\[ c_p(\omega)-c_a(\omega)\le \tfrac{1+\omega}6 \qquad (***) \]
+from (**).
+
+Note that (**) by itself is not sharp in the sense that the constant $\frac16$ on the right hand side can certainly be
+improved a bit and we suspect that the best value is actually $\frac{1}{12}$. However, this does not affect the sharpness
+of the final inequality because it is asymptotically attained as $\omega\to +\infty$.
+\end{quote}
+
+\subsection*{Precise restatement}
+Call a compact convex set $Q\subset\{-1\le x\le0\}$ \emph{admissible} if it meets the line $\{x=-1\}$, its intersection
+with $\{x=0\}$ is a vertical segment $E$ of length $\ell>0$, and $Q$ lies between two parallel non-vertical lines through
+the endpoints of $E$. (These are exactly the sets $\Omega_0$ above, up to the approximation by polygons used in
+\cite{NRY25}.) Let $c_a(Q)$ and $c_p(Q)$ be the $x$-coordinates of the centroid of $Q$ (area measure) and of $\partial Q$
+(length measure, the side $E$ included).
+\begin{problem*}
+Determine $\kappa:=\sup\{c_p(Q)-c_a(Q): Q \text{ admissible}\}$. NRY prove $\kappa\le\frac16$ and suspect
+$\kappa=\frac1{12}$.
+\end{problem*}
+The value $\frac1{12}$ is approached by the triangles with vertices $(-1,0)$, $(0,\pm\ell/2)$ as $\ell\to\infty$
+($c_a=-\frac13$, $c_p\to-\frac14$).
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Upper bound.} $\kappa\le\frac16$ \cite[Part~1]{NRY25}. Inequality (***) and the sharp main theorem of
+\cite{NRY25} (constant $\frac16$ for the width, $\frac16$ for the diameter, $\frac1{12}$ for the perimeter) follow from
+(**); the value of $\kappa$ does not affect their sharpness.
+\item \textbf{The guess $\frac1{12}$ is false} (computations of the project's openness check, not published; the explicit
+instance below was re-verified by us):
+\begin{itemize}
+\item Trapezoid with vertical sides of lengths $a$ (at $x=-1$) and $b$ (at $x=0$), centred on the $x$-axis, with
+$a/b=2/\sqrt3-1$ and $b\to\infty$: $c_p-c_a\to(2-\sqrt3)/3\approx0.0893164>\frac1{12}$.
+\item The pentagon with vertices $(-1,0)$, $(-\frac29,0)$, $(0,\frac{700}3)$, $(0,\frac{3700}3)$, $(-1,\frac{550}3)$ is
+admissible ($\ell=1000$; the bottom-right and top edges both have slope $1050$) and has $c_a=-0.3879592\ldots$,
+$c_p=-0.2977715\ldots$, so $c_p-c_a=0.0901877\ldots>\frac1{12}$.
+\item A sheared family of such pentagons in the limit $\ell\to\infty$ gives $0.0902866$; numerical searches over polygons
+with up to $8$ interior nodes and free shear found nothing larger.
+\end{itemize}
+Hence $0.0902865\le\kappa\le\frac16$.
+\item \textbf{Higher dimensions.} Myroshnychenko--Ryabogin--Tatarko--Yaskin \cite{MRTY26} extend the main theorem of
+\cite{NRY25} to all dimensions; they do not revisit (**).
+\item \textbf{Most recent confirmation of openness:} the only statement in the literature is the authors' remark quoted
+above; the project's openness check (December 2026) found no discussion of (**) in the four works citing \cite{NRY25}.
+\end{itemize}
+
+\section{Our progress}
+No progress yet. This section will be completed by the project coordinator (target \texttt{nry-constant}).
+
+\begin{thebibliography}{MRTY26}
+\bibitem[MRTY26]{MRTY26} S.~Myroshnychenko, D.~Ryabogin, K.~Tatarko, V.~Yaskin, \emph{The sharp bound on the distance
+between the centers of mass of a convex body and its boundary}, arXiv:2611.11635 (2026).
+\bibitem[NRY25]{NRY25} F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{On the maximal distance between the centers of mass of a
+planar convex body and its boundary}, Discrete Comput. Geom. \textbf{73} (2025), 1016--1036, DOI
+10.1007/s00454-024-00650-0; arXiv:2305.15646.
+\end{thebibliography}
+\end{document}

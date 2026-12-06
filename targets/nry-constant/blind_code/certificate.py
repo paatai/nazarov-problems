@@ -60,6 +60,16 @@ s11v, s10v = ev(s11), ev(s10)
 print("s11(kappa) =", s11v.str(10), " nonzero:", not s11v.contains(0))
 x0 = -s10v / s11v
 print("x0 =", x0.str(30))
+# exact check in Q(kappa) = Q[k]/(S): P(x0) = P'(x0) = 0 with x0 = -s10/s11
+Pe = sp.Poly(P, x)
+num6 = sp.expand(sum(c * (-s10)**i * s11**(6 - i)
+                     for i, c in enumerate(reversed(Pe.all_coeffs()))))
+dPe = sp.Poly(Px, x)
+num5 = sp.expand(sum(c * (-s10)**i * s11**(5 - i)
+                     for i, c in enumerate(reversed(dPe.all_coeffs()))))
+print("s11^6 P(x0) mod S == 0:", sp.rem(sp.Poly(num6, k), Sp).is_zero,
+      "  s11^5 P'(x0) mod S == 0:", sp.rem(sp.Poly(num5, k), Sp).is_zero,
+      "  s11 mod S != 0:", not sp.rem(sp.Poly(s11, k), Sp).is_zero)
 print("p0 = x0-1 =", (x0 - 1).str(30))
 
 # P coefficients as balls, synthetic division by (x-x0) twice
