@@ -1,0 +1,5 @@
+max |u-1|,|w-1| over x<=xb+1, xb=-6, t in [10,39.5]: 1.13e-01
+max |u-1|,|w-1| over x<=xb+1, xb=-8, t in [10,39.5]: 3.53e-02
+max |u-1|,|w-1| over x<=xb+1, xb=-9, t in [10,39.5]: 3.53e-02
+max |u-1|,|w-1| over x<=xb+1, xb=-10, t in [10,39.5]: 1.07e-02
+max |u-1|,|w-1| over x<=xb+1, xb=-12, t in [10,39.5]: 4.92e-03

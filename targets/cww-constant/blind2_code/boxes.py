@@ -22,6 +22,19 @@ from smalltau import SmallTau
 
 ctx.prec = 128
 
+
+def f_lo(x):
+    """a float <= every point of the arb ball x (outward rounding)."""
+    return math.nextafter(float(x.lower()), -math.inf)
+
+
+def f_hi(x):
+    """a float >= every point of the arb ball x (outward rounding)."""
+    return math.nextafter(float(x.upper()), math.inf)
+
+
+SQ3_HI = f_hi(SQRT3)        # float strictly above sqrt3
+
 # ---------------------------------------------------------------- bivariate Taylor arithmetic (deg 3)
 # index: 0:(0,0) 1:(1,0) 2:(0,1) 3:(2,0) 4:(1,1) 5:(0,2) 6:(3,0) 7:(2,1) 8:(1,2) 9:(0,3)
 ZERO = arb(0)
@@ -139,7 +152,8 @@ class Verifier:
         self.eps = self.inv_lam2 - 1
         self.st = SmallTau(self.eps)
         self.KMAX = 8
-        self.stats = {'cheap': 0, 'taylor': 0, 'skip': 0, 'split': 0, 'trivial_m': 0}
+        self.stats = {'cheap': 0, 'taylor': 0, 'skip': 0, 'split': 0}
+        self.record = None
 
     # --- interval helpers
     def iv_bounds(self, I):
@@ -150,8 +164,10 @@ class Verifier:
         return arb(I[1]), arb(I[2])
 
     def iv_float(self, I):
+        if I[0] != 'B':
+            return I[1], I[2]
         lo, hi = self.iv_bounds(I)
-        return float(lo.lower()), float(hi.upper())
+        return f_lo(lo), f_hi(hi)
 
     def iv_width(self, I):
         lo, hi = self.iv_float(I)
@@ -228,35 +244,63 @@ class Verifier:
                     lo, hi = f(a_lo, b_lo), f(a_hi, b_hi)
                 else:
                     lo, hi = f(a_lo, b_hi), f(a_hi, b_lo)
-                out[name] = (float(lo.lower()), float(hi.upper()))
+                out[name] = (f_lo(lo), f_hi(hi))
             else:
                 v = f(aB, bB)
-                out[name] = (float(v.lower()), float(v.upper()))
+                out[name] = (f_lo(v), f_hi(v))
+        tau = lambda d: d / (4 + d * d).sqrt()
         dlo = b_lo - a_hi
         dhi = b_hi - a_lo
-        dl = max(0.0, float(dlo.lower()))
-        dh = float(dhi.upper())
-        out['tau'] = (dl / math.sqrt(4 + dl * dl) * (1 - 1e-15), dh / math.sqrt(4 + dh * dh) * (1 + 1e-15))
-        out['a'] = (float(a_lo.lower()), float(a_hi.upper()))
-        out['b'] = (float(b_lo.lower()), float(b_hi.upper()))
+        tl = f_lo(tau(dlo)) if dlo > 0 else 0.0
+        out['tau'] = (max(tl, 0.0), f_hi(tau(dhi)))
+        out['a'] = (f_lo(a_lo), f_hi(a_hi))
+        out['b'] = (f_lo(b_lo), f_hi(b_hi))
         return out
 
     def classify(self, Ia, Ib):
         """'skip' if every point of the box is covered by an already-proved case; else ranges."""
         R = self.ranges(Ia, Ib)
         if R['b'][1] <= R['a'][0]:
+            R['why'] = 'b<=a'
             return 'skip', R                      # b <= a everywhere (symmetric)
         ylo, yhi = R['y']
-        if yhi <= 1.0 or ylo >= 1.7320508075688772 * (1 + 1e-15):
+        if yhi <= 1.0 or ylo >= SQ3_HI:
+            R['why'] = 'y<=1' if yhi <= 1.0 else 'y>=sqrt3'
             return 'skip', R                      # H4: y <= 1 or y >= sqrt3
         if R['m'][1] <= 1.0:
+            R['why'] = 'm<=1'
             return 'skip', R                      # m <= 1: D >= 0 (P1,P2)
         if R['a'][0] >= R['m'][1]:
+            R['why'] = 'a>=m'
             return 'skip', R                      # a >= m (and b >= a): D >= 0 by monotonicity
         t0 = self.st.tau0(ylo, yhi)
         if R['tau'][1] <= t0:
+            R['why'] = 'tau<=tau0'
+            R['tau0'] = t0
             return 'skip', R                      # small-tau lemma + concavity
         return 'check', R
+
+    # --- certified upper bound of D at a single point (for detecting genuine failures)
+    def W_lower_point(self, x):
+        """lower bound (arb) of W at float x >= 1 (exact value: PL line of the cell, or tail)."""
+        if x < 1.0:
+            return None
+        return self.W.W_PL(x)
+
+    def D_upper_point(self, a, b):
+        """certified upper bound (arb) of D(a,b) at floats 1 <= a < b, or None."""
+        if not (1.0 <= a < b):
+            return None
+        A, B = arb(a), arb(b)
+        m = (A + B) / (4 + (B - A) ** 2 * self.inv_lam2).sqrt()
+        t = Phi(m)
+        W = self.W
+        k = W.cell_of(min(max(float(m.mid()), 1.0), W.xv))
+        al, be = W.h_line(k)
+        Wm_up = al + be * t                        # every line majorizes h (global concavity)
+        if m > W.xv:
+            Wm_up = W.cW * t
+        return Wm_up - (self.W_lower_point(a) + self.W_lower_point(b)) / 2
 
     # --- bounds
     def cheap_bound(self, Ia, Ib, R):
@@ -345,17 +389,24 @@ class Verifier:
                 return [(P, Ib) for P in parts] if which == 0 else [(Ia, P) for P in parts]
         return None
 
-    def verify_box(self, Ia, Ib, min_width=1e-11, max_boxes=10 ** 9):
-        """DFS; returns (n_leaves, failures list)."""
+    def verify_box(self, Ia, Ib, min_width=1e-11, max_nodes=200000):
+        """DFS over sub-boxes.  Returns (n_leaves, failures, minlb, argmin box).
+        Fail-fast: the initial box is abandoned at the first sub-box that is not certified and
+        either has a certified negative value of D at its centre, is narrower than min_width,
+        or exceeds the node budget; one failure record is returned in that case."""
         stack = [(Ia, Ib)]
-        fails = []
         leaves = 0
+        nodes = 0
         minlb = math.inf
+        argmin = None
         while stack:
             Ia, Ib = stack.pop()
+            nodes += 1
             kind, R = self.classify(Ia, Ib)
             if kind == 'skip':
                 self.stats['skip'] += 1
+                if self.record is not None:
+                    self.record.append(('skip', Ia, Ib, R))
                 continue
             lb = self.cheap_bound(Ia, Ib, R)
             if lb > 0:
@@ -370,14 +421,21 @@ class Verifier:
                     leaves += 1
                     if lb < minlb:
                         minlb = lb
+                        argmin = (Ia, Ib, R)
                     continue
+            ca, _ = self.iv_center(Ia)
+            cb, _ = self.iv_center(Ib)
+            du = self.D_upper_point(ca, cb)
+            if du is not None and du < 0:
+                return leaves, [(Ia, Ib, lb, R, 'certified D<0 at centre (a,b)=(%r,%r), D <= %s' % (
+                    ca, cb, du.upper().str(5)))], minlb, argmin
             if max(wa, wb) < min_width:
-                fails.append((Ia, Ib, lb, R))
-                continue
+                return leaves, [(Ia, Ib, lb, R, 'min width reached')], minlb, argmin
+            if nodes > max_nodes:
+                return leaves, [(Ia, Ib, lb, R, 'node budget exceeded')], minlb, argmin
             parts = self.split_box(Ia, Ib)
             if parts is None:
-                fails.append((Ia, Ib, lb, R))
-                continue
+                return leaves, [(Ia, Ib, lb, R, 'cannot split')], minlb, argmin
             self.stats['split'] += 1
             stack.extend(parts)
-        return leaves, fails, minlb
+        return leaves, [], minlb, argmin

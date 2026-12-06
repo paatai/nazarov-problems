@@ -1,0 +1,2 @@
+xb=-10, xs=2: min gamma_B (Gershgorin) 0.1395; min gamma_W 0.1017; min gamma_T 31.40; max |coupling| B-W 0.2787, W-T 1.12e-07; max 3x3 bound 0.1558; max full lambda -0.10165
+xb=-6, xs=2: min gamma_B (Gershgorin) 0.1095; min gamma_W 0.1025; min gamma_T 31.40; max |coupling| B-W 0.2217, W-T 1.12e-07; max 3x3 bound 0.1133; max full lambda -0.10165

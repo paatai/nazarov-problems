@@ -1,0 +1,8 @@
+t, E'(fd), E'(formula), rel.err (truncated sums up to J; tail beyond J negligible)
+  t=  6.1: fd=-7.161590e-05 formula=-7.161658e-05 rel=9.49e-06  J=15
+  t= 10.4: fd=-4.343715e-06 formula=-4.344032e-06 rel=7.31e-05  J=23
+  t= 15.2: fd=-8.178644e-08 formula=-8.179067e-08 rel=5.17e-05  J=33
+  t= 20.1: fd=-9.858504e-10 formula=-9.858230e-10 rel=2.78e-05  J=43
+  t= 25.3: fd=-8.577457e-12 formula=-8.578729e-12 rel=1.48e-04  J=53
+  t=  7.8: fd=-2.448786e-05 formula=-2.448980e-05 rel=7.93e-05  J=18
+bulk symbol rate  gamma_bulk(k1) = 1 - k1 - 2 exp(-k1/2) + exp(k1/2):

@@ -71,7 +71,7 @@ a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1},\qquad\lambda>1 .
 \end{equation}
 Equations of this type go back to Desnyansky and Novikov~\cite{DN}. A tree version was introduced by Katz and Pavlovi\'c~\cite{KP} as a model of the Euler equations, a related vector model by Friedlander and Pavlovi\'c~\cite{FP}, and the chain~\eqref{eq:dyadic} was studied by Waleffe~\cite{W}; Obukhov's model~\cite{Ob} has the opposite, backward structure. For these models and their forced or viscous variants there is a substantial literature on finite-time blow-up \cite{KP,FP,W,KZ,Ch,JL}, on energy dissipation, fixed points, attractors and regularizing effects for the inviscid model \cite{CFP1,CFP2,BFM,CZ}, and on regularity \cite{KZ,BMR}; see~\cite{CDF}. In all of these works the coefficients grow geometrically in $j$, and this growth drives the cascade to small scales.
 
-Nazarov's chain is the borderline case $\lambda=1$, with a bounded forcing at the first site and bounded data of (typically) infinite energy. It is the case $A=1$, $\delta=0$ of the dissipative model $u_j'=A^ju_{j-1}^2-A^{j+1}u_ju_{j+1}-\delta a^ju_j$ considered in an unpublished note of Nazarov to N.~Katz~\cite{NazK}; in~\cite{Tao}, global regularity of the Katz--Pavlovi\'c tree model is attributed to ``an unpublished argument of Nazarov''. The note proves bounds only for large $A$, and remarks: ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' As far as we can tell, the constant-coefficient case with bounded data of infinite energy has not been treated in the literature, and the results below are new.
+Nazarov's chain is the borderline case $\lambda=1$, with a bounded forcing at the first site and bounded data of (typically) infinite energy. It is the case $A=1$, $\delta=0$ of the dissipative model $u_j'=A^ju_{j-1}^2-A^{j+1}u_ju_{j+1}-\delta a^ju_j$ considered in an unpublished note of Nazarov to N.~Katz~\cite{NazK}; in~\cite{Tao}, global regularity of the dissipative Katz--Pavlovi\'c tree model of~\cite{KP} is attributed to ``an unpublished argument of Nazarov''. The note proves bounds only for large $A$, and remarks: ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' As far as we can tell, the constant-coefficient case with bounded data of infinite energy has not been treated in the literature, and the results below are new.
 
 \subsection{Results}
 
@@ -173,7 +173,7 @@ Hence, if $f=g$ a.e., the distance $\|u(t)-v(t)\|_*$ is nonincreasing in $t$, wh
 
 Theorems~\ref{thm:B} and~\ref{thm:D} bound the solution in complementary ways: Theorem~\ref{thm:B} is uniform in the site and grows like $\sqrt t$, while Theorem~\ref{thm:D} is uniform in time and grows like $\sqrt k$. Together with Theorem~\ref{thm:E}(b) they say where a counterexample to the uniform bound would have to live. For data in $[0,1]$, a value $U$ can occur only at a site $j\ge(U-1)^2/1.44-5$ (Theorem~\ref{thm:D}(c)) and only at a time $t\ge(U^2-\frac32U)/c_*$ (Theorem~\ref{thm:B}); with constant forcing $f\equiv c^2$, a value $U>1+\sqrt2$ can occur only at a site $j>ct/\ln2$ (Theorem~\ref{thm:E}(b)). Section~\ref{sec:missing} explains why the methods of this paper stop short of a uniform bound and isolates the smallest missing statement: a uniform bound $\Psi(t)\le K_\Psi$ would give $\sup_{j,t}u_j(t)\le\frac34+\sqrt{\frac9{16}+K_\Psi}$. Numerically (Section~\ref{sec:numerics}) the supremum over all data and forcings appears to be about $1.4461$, attained near the forced end at an early time, so the constant $100$ in Nazarov's question is very generous.
 
-Section~\ref{sec:prelim} contains the local theory and two elementary identities. Section~\ref{sec:growth} proves Theorems~\ref{thm:A} and~\ref{thm:B}, Section~\ref{sec:entropy} proves Theorem~\ref{thm:C}, and Section~\ref{sec:consequences} proves Theorems~\ref{thm:D}, \ref{thm:E} and~\ref{thm:F}. \iffurther Section~\ref{sec:further} collects further structural facts (a localized form of Theorem~\ref{thm:D}, a dam-regress lemma, the absence of an orthant comparison principle, and a reformulation of the problem); they are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. \fi Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:missing} discusses what is missing.
+Section~\ref{sec:prelim} contains the local theory and two elementary identities. Section~\ref{sec:growth} proves Theorems~\ref{thm:A} and~\ref{thm:B}, Section~\ref{sec:entropy} proves Theorem~\ref{thm:C}, and Section~\ref{sec:consequences} proves Theorems~\ref{thm:D}, \ref{thm:E} and~\ref{thm:F}. \iffurther Section~\ref{sec:further} collects further structural facts (a localized form of Theorem~\ref{thm:D}, two further contraction properties, a dam-regress lemma and a lemma on records, the absence of an orthant comparison principle, and a reformulation of the problem); they are not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:F}. \fi Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:missing} discusses what is missing.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -364,23 +364,23 @@ Part~(ii) uses the whole infinite right tail and the boundedness of the state; i
 \subsection{End bounds and the constant}
 
 \begin{lemma}[end bounds]\label{lem:ends}
-Let $x,A,B,z,w\ge0$ and put $g(z)=\frac z4\bigl(1+\sqrt{3+2z-4z^2}\bigr)-z^2$ and $C_R=\max_{0\le z\le1}g(z)$.
+Let $x,A,B,z,w\ge0$ and put $\hat L(A)=(2A-1)_+-\frac12A^2$, $g(z)=\frac z4\bigl(1+\sqrt{3+2z-4z^2}\bigr)-z^2$ and $C_R=\max_{0\le z\le1}g(z)$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item If $x\le1$, then $L\le(2A-1)_+-\frac12A^2\le1$.
+\item $\hat L(A)\le1$, and if $x\le1$, then $L\le\hat L(A)$.
 \item If $2z^2-z\le1$, $2w^2-2w\le1+z-2z^2$ and $z\le2B^2-B$, then $R\le g(z)\le C_R$.
-\item If $x\le1$, $2z^2-z\le1$ and $2w^2-2w\le1+z-2z^2$, then $L+R\le1$ in the single-site case $B=A$.
+\item If $2z^2-z\le1$ and $2w^2-2w\le1+z-2z^2$, then, in the single-site case $B=A$, $\hat L(A)+R\le1$; hence also $L+R\le1$ if $x\le1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) Since $x^2\le1$, $x^2(2A-1)\le(2A-1)_+$. If $A\ge\frac12$, then $(2A-1)-\frac12A^2=1-\frac12(A-2)^2\le1$; if $A<\frac12$, the bound is $-\frac12A^2\le0$.
+(a) If $A\ge\frac12$, then $\hat L(A)=(2A-1)-\frac12A^2=1-\frac12(A-2)^2\le1$; if $A<\frac12$, then $\hat L(A)=-\frac12A^2\le0$. If $x\le1$, then $x^2(2A-1)\le(2A-1)_+$, so $L\le\hat L(A)$.
 
 (b) From $(2z+1)(z-1)=2z^2-z-1\le0$ we get $z\le1$. On $[0,1]$, $s(z):=3+2z-4z^2\ge1$, and the quadratic inequality for $w$ gives $w\le w(z):=\frac12\bigl(1+\sqrt{s(z)}\bigr)$. Since $z\ge0$ and $B-2B^2\le-z$, we get $R=z(B-2B^2)+\frac12zw\le-z^2+\frac12z\,w(z)=g(z)$.
 
-(c) As in~(b), $z\le1$ and $w\le w(z)$. Since $s(z)\le\frac{13}4$ (its maximum, at $z=\frac14$), $\frac12w\le\frac12w_{\max}$ with $w_{\max}=\frac12\bigl(1+\frac{\sqrt{13}}2\bigr)=1.40138\ldots$, so $\frac12w\le0.7007$. Thus $R=z(A-2A^2+\frac12w)\le z\,(A-2A^2+0.7007)$, and by~(a), $L\le(2A-1)_+-\frac12A^2$.
-If $A\ge0.893$, then $2A^2-A\ge2(0.893)^2-0.893=0.70190\ldots>0.7007$ (the function $2A^2-A$ is increasing for $A\ge\frac14$), so $R\le0$ and $L+R\le L\le1$.
-If $\frac12\le A<0.893$, then, using $0\le z\le1$, $L+R\le\max\{2A-1-\frac12A^2,\ 3A-\frac52A^2-0.2993\}\le\max\{1,0.6007\}$, because $\max_A(3A-\frac52A^2)=0.9$ at $A=0.6$.
-If $A<\frac12$, then $L\le-\frac12A^2$ and $L+R\le\max\{0,\ A-\frac52A^2+0.7007\}\le0.8007$, because $\max_A(A-\frac52A^2)=0.1$ at $A=0.2$.
+(c) As in~(b), $z\le1$ and $w\le w(z)$. Since $s(z)\le\frac{13}4$ (its maximum, at $z=\frac14$), $\frac12w\le\frac12w_{\max}$ with $w_{\max}=\frac12\bigl(1+\frac{\sqrt{13}}2\bigr)=1.40138\ldots$, so $\frac12w\le0.7007$. Thus $R=z(A-2A^2+\frac12w)\le z\,(A-2A^2+0.7007)$.
+If $A\ge0.893$, then $2A^2-A\ge2(0.893)^2-0.893=0.70190\ldots>0.7007$ (the function $2A^2-A$ is increasing for $A\ge\frac14$), so $R\le0$ and $\hat L(A)+R\le\hat L(A)\le1$.
+If $\frac12\le A<0.893$, then, using $0\le z\le1$, $\hat L(A)+R\le\max\{2A-1-\frac12A^2,\ 3A-\frac52A^2-0.2993\}\le\max\{1,0.6007\}$, because $\max_A(3A-\frac52A^2)=0.9$ at $A=0.6$.
+If $A<\frac12$, then $\hat L(A)=-\frac12A^2$ and $\hat L(A)+R\le\max\{0,\ A-\frac52A^2+0.7007\}\le0.8007$, because $\max_A(A-\frac52A^2)=0.1$ at $A=0.2$.
 \end{proof}
 
 \begin{lemma}[the constant $c_*$]\label{lem:cstar}
@@ -419,9 +419,9 @@ Fix $T>0$ and $M\ge1$ with $0\le u_k(t)\le M$ for all $k$ and $t\in[0,T]$; every
 
 \emph{Step 2: $D^+\Psi(t)\le c_*$ for $t\in[0,T)$.} There are four types of windows: (I) $i\ge1$, $j>i$; (II) $i\ge1$, $j=i$; (III) $i=0$, $j>0$; (IV) $i=j=0$. For each type $\tau$ let $\xi$ denote the vector of end values that occur ($(x,A,B,z,w)$, $(x,A,z,w)$, $(A,B,z,w)$ or $(A,z,w)$), let $\cK_{\tau,\eta}\subset[0,M]^5$ (or the corresponding lower-dimensional cube) be the set defined by the inequalities of Lemma~\ref{lem:maximality} that apply to the type, with parameter $\eta$, and define the continuous function
 \[
-\Pi_\tau=\begin{cases}L(x,A)+R(B,z,w)&(\mathrm{I}),\\ L(x,A)+R(A,z,w)&(\mathrm{II}),\\ \hat L(A)+R(B,z,w)&(\mathrm{III}),\\ \hat L(A)+R(A,z,w)&(\mathrm{IV}),\end{cases}\qquad \hat L(A)=(2A-1)_+-\tfrac12A^2 .
+\Pi_\tau=\begin{cases}L(x,A)+R(B,z,w)&(\mathrm{I}),\\ L(x,A)+R(A,z,w)&(\mathrm{II}),\\ \hat L(A)+R(B,z,w)&(\mathrm{III}),\\ \hat L(A)+R(A,z,w)&(\mathrm{IV}),\end{cases}\qquad \text{with $\hat L$ as in Lemma~\ref{lem:ends}}.
 \]
-For $i=0$ we have $f(s)(2A-1)\le(2A-1)_+$ for every $s$, because $f(s)\in[0,1]$; this is the only way the merely measurable forcing enters. By Lemma~\ref{lem:ends}, $\max_{\cK_{\tau,0}}\Pi_\tau\le\max\{1+C_R,1\}=c_*$ for every type; for types (III) and (IV) the bound $\hat L(A)\le1$ is Lemma~\ref{lem:ends}(a), and for types (II) and (IV) we use Lemma~\ref{lem:ends}(c).
+For $i=0$ we have $f(s)(2A-1)\le(2A-1)_+$ for every $s$, because $f(s)\in[0,1]$; this is the only way the merely measurable forcing enters. By Lemma~\ref{lem:ends}, $\max_{\cK_{\tau,0}}\Pi_\tau\le\max\{1+C_R,1\}=c_*$ for every type: for types (I) and (III) combine (a) (with $x\le1$ from Lemma~\ref{lem:maximality}(i) for type (I)) and (b), and for types (II) and (IV) use (c).
 
 For $h>0$ let $\cK_{\tau,h}^\sharp$ be the set of points of the cube within sup-distance $M^2h$ of $\cK_{\tau,h^2}$. These sets are compact and decrease as $h\downarrow0$, and their intersection is $\cK_{\tau,0}$: a point in all of them is a limit of points satisfying the inequalities with $\eta=h^2\to0$, and the inequalities are continuous in the point and in $\eta$. Therefore $\sigma_\tau(h):=\max_{\cK^\sharp_{\tau,h}}\Pi_\tau$ (with $\max\emptyset=-\infty$) satisfies $\limsup_{h\downarrow0}\sigma_\tau(h)\le\max_{\cK_{\tau,0}}\Pi_\tau\le c_*$: if $\sigma_\tau(h_n)\ge c_*+\eps$ along $h_n\downarrow0$, a subsequence of maximizers converges to a point of $\cK_{\tau,0}$ where $\Pi_\tau\ge c_*+\eps$. Put $\sigma(h)=\max_\tau\sigma_\tau(h)$.
 
@@ -588,11 +588,11 @@ Let $p\ge1$, $Q\ge1$, $T>0$, and suppose $u_{p-1}(s)\le Q$ for all $s\in[0,T]$. 
 \[
 u_{p+k}(t)\le Q\bigl(1+1.2\sqrt{k+5}\bigr),
 \]
-that is, the bound of Theorem~\ref{thm:D}\textup{(c)} holds, multiplied by $Q$, at distance $k+1$ to the right of a site that stayed below $Q$. Consequently, if $u_j(t)>1+1.2\sqrt{k+5}$ for some $j,k\ge0$ and $t>0$, then $j\ge k+1$, and every site $i$ with $j-k-1\le i\le j-1$ satisfies $\max_{s\le t}u_i(s)>1$.
+that is, the bound of Theorem~\ref{thm:D}\textup{(c)} holds, multiplied by $Q$, at distance $k+1$ to the right of a site that stayed below $Q$. Consequently, if $u_j(t)>1+1.2\sqrt{k+5}$ for some integers $j,k\ge0$ and some $t>0$, then $j\ge k+1$, and every site $i$ with $j-k-1\le i\le j-1$ satisfies $\max_{s\le t}u_i(s)>1$.
 \end{proposition}
 
 \begin{proof}
-The family $(u_{p+i})_{i\ge0}$ solves the chain on $[0,T]$ with forcing $u_{p-1}^2\in[0,Q^2]$ and data in $[0,1]$. Put $v_i(\tau)=Q^{-1}u_{p+i}(\tau/Q)$ for $\tau\in[0,QT]$. By Lemma~\ref{lem:scaling}, $v$ solves the chain with forcing $Q^{-2}u_{p-1}(\tau/Q)^2$, which takes values in $[0,1]$, and with data in $[0,1/Q]\subset[0,1]$. Extend this forcing by $0$ for $\tau>QT$ and let $\tilde v$ be the global solution with the extended forcing and the same data (Theorem~\ref{thm:A}). By Proposition~\ref{prop:unique}, $\tilde v=v$ on $[0,QT]$. Theorem~\ref{thm:D}(c) for $\tilde v$ gives $v_k(\tau)\le1+1.2\sqrt{k+5}$ for $\tau\le QT$, that is, $u_{p+k}(t)=Qv_k(Qt)\le Q(1+1.2\sqrt{k+5})$ for $t\le T$.
+The family $(u_{p+i})_{i\ge0}$ solves the chain on $[0,T]$ with forcing $u_{p-1}^2\in[0,Q^2]$ and data in $[0,1]$. Put $v_i(\tau)=Q^{-1}u_{p+i}(\tau/Q)$ for $\tau\in[0,QT]$. By Lemma~\ref{lem:scaling}, $v$ solves the chain with forcing $Q^{-2}u_{p-1}(\tau/Q)^2$, which takes values in $[0,1]$, and with data in $[0,1/Q]\subset[0,1]$. Extend this forcing by $0$ for $\tau>QT$ and let $\tilde v$ be the global solution with the extended forcing and the same data (Theorem~\ref{thm:A}). By Proposition~\ref{prop:unique}, $\tilde v=v$ on $[0,QT)$, hence on $[0,QT]$ by continuity. Theorem~\ref{thm:D}(c) for $\tilde v$ gives $v_k(\tau)\le1+1.2\sqrt{k+5}$ for $\tau\le QT$, that is, $u_{p+k}(t)=Qv_k(Qt)\le Q(1+1.2\sqrt{k+5})$ for $t\le T$.
 
 For the consequence, Theorem~\ref{thm:D}(c) gives $1+1.2\sqrt{k+5}<u_j(t)\le1+1.2\sqrt{j+5}$, so $j\ge k+1$. If some $i\in[j-k-1,j-1]$ had $u_i\le1$ on $[0,t]$, the first part with $p=i+1$, $Q=1$, $T=t$ would give $u_j(t)\le1+1.2\sqrt{j-i-1+5}\le1+1.2\sqrt{k+5}$, a contradiction.
 \end{proof}
@@ -623,10 +623,11 @@ Let $f\equiv c^2$ with $c\in[0,1]$, and let $u$ be a nonnegative solution with b
 For constant $f$ every $u_k$ is $C^1$ on $[0,\infty)$. For $h>0$, $v(t)=u(t+h)$ is a nonnegative solution with the same forcing, so by Theorem~\ref{thm:F}(b), $E_h(t)=\sum_k2^{-k}\bigl((u_k(t+h)-u_k(t))/h\bigr)^2$ is nonincreasing in $t$. Fix $s<t$. For $h\le1$ the difference quotients at times $s$ and $t$ are bounded by $\max\{1,M^2\}$, where $M$ bounds $u$ on $[0,t+1]$, by~\eqref{eq:lip}; and they converge to $u_k'(s)$, $u_k'(t)$ as $h\downarrow0$. By dominated convergence, $E_h(s)\to\sum_k2^{-k}u_k'(s)^2$ and similarly at $t$, so $\sum_k2^{-k}u_k'(t)^2\le\sum_k2^{-k}u_k'(s)^2$. Finally $2^{-k}u_k'(t)^2\le\sum_j2^{-j}u_j'(0)^2\le2\sup_ju_j'(0)^2$.
 \end{proof}
 
-One can also differentiate directly: the partial sums satisfy
+One can also differentiate directly. For constant $f$ each $u_k'=u_{k-1}^2-u_ku_{k+1}$ is a polynomial in $C^1$ functions, hence $C^1$, and if $0\le u\le M$ on $[0,T]$ with $M\ge1$, then $|u_k''|=|2u_{k-1}u_{k-1}'-u_k'u_{k+1}-u_ku_{k+1}'|\le4M^3$ there (for $k=0$ the first term is absent). The partial sums satisfy
 \[
-\frac{d}{dt}\sum_{k\le N}2^{-k}(u_k')^2=-2\sum_{k\le N}2^{-k}u_{k+1}(u_k')^2-2^{1-N}u_Nu_N'u_{N+1}' .
+\frac{d}{dt}\sum_{k\le N}2^{-k}(u_k')^2=-2\sum_{k\le N}2^{-k}u_{k+1}(u_k')^2-2^{1-N}u_Nu_N'u_{N+1}' ,
 \]
+the series $\sum_k2^{-k}(u_k')^2$ and $\sum_k2^{-k}\,2u_k'u_k''$ converge uniformly on $[0,T]$ (their terms are at most $2^{-k}M^4$ and $2^{-k}\,8M^5$), and termwise differentiation gives $\frac{d}{dt}\sum_k2^{-k}(u_k')^2=-2\sum_k2^{-k}u_{k+1}(u_k')^2\le0$.
 
 \subsection{Dam regress and records}
 

@@ -1,0 +1,11 @@
+W: PL nodes total 4072, kept 3035 (N=3034 cells), x_v=1.7310625
+W: c_W = [1.2861124772433293568 +/- 3.96e-20]
+W: concavity certified: True  min slope gap (lower bound) = 1.821e-13
+W: slope gap at x_v: c_W - beta_N = [3.4670e-11 +/- 1.51e-16]
+W: beta_1 = [1.227034215 +/- 1.80e-10]  beta_N = [1.28611247720866 +/- 7.95e-16]
+p=21 lambda=1-2^-21 eps=[9.536749985e-7 +/- 2.78e-17], small-tau strips=367 min tau0=0.00168047
+initial boxes: 252596  a-range restriction [0,10]
+RESULT p=21: verified leaf boxes=112042, failed initial boxes=0, min certified Taylor lower bound=3.627e-15, wall=8s
+stats: {'cheap': 48334, 'taylor': 63708, 'skip': 148701, 'split': 8147}
+min lower bound attained on box a in [1.169640625,1.170734375], b in [1.172621094,1.173468750], y in [1.1711296,1.1721005], tau in [0.0009434,0.0019141]
+failure reasons: certified D<0 at a point: 0, min width: 0, node budget: 0, other: 0

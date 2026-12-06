@@ -1,0 +1,17 @@
+command: python3 experiments.py bdry 3
+Single-boundary lollipop m=L=8 (n=16) plus k extra boundary vertices with uniform data,
+each attached to a uniformly random interior vertex; p = 3.  E tau^+(1/4) and E tau^-(1/4):
+tau^+ (tau^-) is the time for the process from 1 (from 0) on I to get within 1/4 of h.
+k=     0 |V|=    17  E tau^+ =    4568.8 +-    5.6   E tau^- =       0.0 +-    0.0   (n H_n = 54.1)
+  JSON {"k": 0, "V": 17, "Etp": 4568.8325, "setp": 5.553661539977617, "Etm": 0.0, "setm": 0.0}
+k=     1 |V|=    18  E tau^+ =     579.8 +-    2.2   E tau^- =     212.7 +-    1.7   (n H_n = 54.1)
+  JSON {"k": 1, "V": 18, "Etp": 579.78, "setp": 2.202903984496891, "Etm": 212.74, "setm": 1.6935728423752778}
+k=    10 |V|=    27  E tau^+ =     142.0 +-    1.6   E tau^- =     121.0 +-    1.3   (n H_n = 54.1)
+  JSON {"k": 10, "V": 27, "Etp": 142.0325, "setp": 1.578014236850942, "Etm": 120.9725, "setm": 1.342627454127332}
+k=   100 |V|=   117  E tau^+ =      53.3 +-    0.9   E tau^- =      53.4 +-    0.9   (n H_n = 54.1)
+  JSON {"k": 100, "V": 117, "Etp": 53.3475, "setp": 0.8797310248395034, "Etm": 53.365, "setm": 0.9194525108995565}
+k=  1000 |V|=  1017  E tau^+ =      55.9 +-    1.0   E tau^- =      54.8 +-    1.0   (n H_n = 54.1)
+  JSON {"k": 1000, "V": 1017, "Etp": 55.905, "setp": 1.0069383046510016, "Etm": 54.805, "setm": 1.027671010959693}
+k= 10000 |V|= 10017  E tau^+ =      53.7 +-    1.0   E tau^- =      52.0 +-    0.8   (n H_n = 54.1)
+  JSON {"k": 10000, "V": 10017, "Etp": 53.7225, "setp": 0.9764527044794402, "Etm": 52.0025, "setm": 0.8461211715631624}
+total time 0.7s

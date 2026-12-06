@@ -1,8 +1,10 @@
 """Solver (I) (inner_solver.py, unchanged): Table 1 (ring and point data, T = 1), the ring peak at gamma = 400
-(item (d)), and the T-dependence at gamma = 1e5 (item (e)), with peak times and radii.
+(item (d)), and the T-dependence at gamma = 1e5 (item (e)), with peak times and radii. Mode "extra": the other
+ring runs of solver (I) with gamma >= 1e3 (gamma = 3e3; gamma = 1e6 with T = 4, 16, as in extras.py), whose peak
+times and radii enter item (d) only.
 Reported quantity: max of sup_x rho(x,t) over T - 8 s_T <= t <= T + 30 s_T (s_T = sd of tau_1).
 Point data: angular modes k = 0..K, K = ceil(8 / V^(1/2)), V = (4/gamma) log(ell^2 / 1.5^2), as in extras.py.
-Usage: python3 run_table1_I.py [ring|point|Tdep|all]   (default: all). Evidence only."""
+Usage: python3 run_table1_I.py [ring|point|Tdep|extra|all]   (default: all). Evidence only."""
 import sys
 import time
 
@@ -38,3 +40,7 @@ if __name__ == "__main__":
             report("RING", 1e5, T, 0)
         for T in [1.0, 4.0, 16.0]:
             report("POINT", 1e5, T, kpoint(1e5, T))
+    if what in ("extra", "all"):
+        report("RING", 3e3, 1.0, 0)
+        for T in [4.0, 16.0]:
+            report("RING", 1e6, T, 0)

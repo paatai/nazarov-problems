@@ -49,6 +49,22 @@ def l1norm(lam, a, M=None, panels=None):
     return float(w @ np.abs(evalp(lam, a, t)))
 
 
+def l1norm_acc(lam, a, per_unit=8, nodes=32, chunk=8192):
+    """Composite GL with ~per_unit panels per unit of frequency span, evaluated in chunks.
+
+    Use when |f| has many kinks (e.g. real-symmetric polynomials), where plain GL converges only like M^-2.
+    """
+    lam = np.asarray(lam, float)
+    a = np.asarray(a, complex)
+    lam = lam - 0.5 * (lam.max() + lam.min())
+    panels = int(np.ceil(per_unit * (lam.max() - lam.min()))) + 16
+    t, w = composite_nodes(nodes, panels)
+    total = 0.0
+    for s in range(0, len(t), chunk):
+        total += float(w[s:s + chunk] @ np.abs(evalp(lam, a, t[s:s + chunk])))
+    return total
+
+
 def mps_sum(a):
     a = np.asarray(a)
     j = np.arange(1, len(a) + 1)

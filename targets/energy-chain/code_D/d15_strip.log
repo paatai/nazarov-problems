@@ -1,0 +1,7 @@
+xs=-1.0: early: lambda_*=1.837, max u=8.54e-01 | late: lambda_*=5.772, u in [1.2e-02, 3.5e-01]
+xs=-0.5: early: lambda_*=2.793, max u=5.68e-01 | late: lambda_*=9.136, u in [6.0e-04, 9.6e-02]
+xs=+0.0: early: lambda_*=3.926, max u=3.15e-01 | late: lambda_*=13.795, u in [7.2e-06, 1.3e-02]
+xs=+0.5: early: lambda_*=5.521, max u=1.38e-01 | late: lambda_*=20.422, u in [1.2e-08, 6.3e-04]
+xs=+1.0: early: lambda_*=8.445, max u=4.15e-02 | late: lambda_*=29.674, u in [1.2e-12, 7.9e-06]
+IMS with tail cut xs=+0: worst bound  0.2014 (window -0.1018, bulk -0.1397, tail -8.921, error 0.3032)
+IMS with tail cut xs=+1: worst bound -0.0945 (window -0.1016, bulk -0.1396, tail -15.927, error 0.0071)

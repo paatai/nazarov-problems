@@ -112,11 +112,11 @@ Sub-questions:
 ## 5. Forbidden and false routes
 - **Nazarov's window step at Δ = 1** [proved impossible].
   - No fixed window φ ∈ L¹, supp φ ⊂ I, φ̂(0) = 1 satisfies the weighted diagonal dominance uniformly over 1-separated Λ (C4).
-    Windows vanishing at ±1/2, which includes every smoothing of cos πt, already fail for Λ = Z ∩ [1, N] by Poisson
-    summation: Σ_k (−1)^k φ̂(k) = 0.
+    Continuous windows vanishing at ±1/2 already fail for Λ = Z ∩ [1, N], by Poisson summation: Σ_k (−1)^k φ̂(k) = 0. These
+    include cos πt·1_I and every smoothing of it rescaled to fit inside I.
   - Λ-adapted windows with ‖φ‖_∞ ≤ A fail too, already for two long integer blocks with a relative shift θ ∉ Z (C5). The cause:
     in-block dominance forces φ(±1/2) ≠ 0, the resulting jump makes Σ_{k≥1}|φ̂(k+θ)| = ∞, and that contradicts cross-block
-    dominance (Lindelöf's theorem).
+    dominance. The last step is a Lindelöf-type argument: a bounded analytic function cannot have a jump in its boundary values.
   - Consequence: any proof must use a dual function that is not of the form (MPS multiplier) × (window with diagonal dominance).
 - **L² routes are false at Δ = 1.** Diagonal dominance in unweighted form (row sums < φ̂(0)), via the Schur test, would give an
   Ingham lower bound ∫_I|f|² ≥ c Σ|a_j|², which is false (K4). So no window argument passing through an L² lower bound can work.
@@ -171,12 +171,14 @@ reconstruction are pending** (ROLES.md).
   - Levels relative to the integer optimum: 0.605, 0.829, 0.892. The dilated-Dirichlet heuristic predicts 1/2, 3/4, 5/6
     asymptotically.
 - **C9** [numerical — §6] Littlewood case.
-  - L_N(1) ≈ 1.333, 1.465, 1.600, 1.751, 1.891 for N = 8, …, 128. The increment per doubling is ≈ 0.14 ≈ (2/π²) log 2, half the
-    integer increment 0.28 ≈ (4/π²) log 2.
-  - Minimisers are 1.56-separated.
+  - L_N(1) ≈ 1.3335, 1.4649, 1.5993, 1.7508, 1.8920, 2.0314 for N = 8, …, 256. The increment per doubling is
+    ≈ 0.14 ≈ (2/π²) log 2, half the integer increment 0.2809 = (4/π²) log 2. L_N(1) − (2/π²) log N ≈ 0.91 (0.908, 0.909 and
+    0.908 at N = 64, 128 and 256).
+  - Minimisers are 1.56-separated: the smallest gap is 1.568 at N = 8 and 1.596 at N = 256.
 - **C10** [numerical — §6] Uniform minimality.
   - min{∫_I|f| : a_1 = 1} ≈ 0.934, 0.924, 0.917, 0.913, 0.910 for N = 4, 8, 16, 32, 64.
-  - min{∫_I|f| : a_16 = 1}, N = 32: ≈ 0.540, attained by a dilation with step ≈ 1.87, close to 1/g.
+  - min{∫_I|f| : a_16 = 1}, N = 32: ≈ 0.540, attained by a near-dilation with steps ≈ 1.76–1.88. For comparison, a pure
+    dilation of step g ∈ [1, 2] gives at least 1/g ≥ 1/2.
 - **C11** [to prove] **Two-block lemma (smallest missing lemma).** There is an absolute c > 0 such that for all integers
   M ≥ 1, finite A ⊂ [1, M] ∩ Z, B ⊂ [M+1, ∞) ∩ Z, θ ∈ (0,1), P = Σ_{n∈A} p_n e_n and Q = Σ_{n∈B} q_n e_n:
   ∫_I |P + e_θ Q| ≥ c·W(coefficients of P then Q, ranked in A ∪ B).

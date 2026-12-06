@@ -1,0 +1,50 @@
+(a) F(t) = sqrt(sum_{j>=1} rho_j Z_j^2), sites with u,w > 1e-150; contributions by region
+   t=  5.0: F=2.163e-02 (x<-10: 0.00e+00, [-10,2]: 2.16e-02, x>2: 1.20e-32)  max|w^2-u^2|=4.01e-02
+   t=  8.0: F=7.611e-03 (x<-10: 1.79e-03, [-10,2]: 7.40e-03, x>2: 1.33e-35)  max|w^2-u^2|=1.27e-02
+   t= 10.0: F=3.646e-03 (x<-10: 8.97e-04, [-10,2]: 3.53e-03, x>2: 1.46e-36)  max|w^2-u^2|=5.71e-03
+   t= 12.0: F=1.665e-03 (x<-10: 5.11e-04, [-10,2]: 1.58e-03, x>2: 3.28e-37)  max|w^2-u^2|=2.39e-03
+   t= 15.0: F=4.692e-04 (x<-10: 2.17e-04, [-10,2]: 4.16e-04, x>2: 5.51e-38)  max|w^2-u^2|=5.52e-04
+   t= 20.0: F=4.885e-05 (x<-10: 3.82e-05, [-10,2]: 3.04e-05, x>2: 3.52e-39)  max|w^2-u^2|=3.69e-05
+   t= 25.0: F=5.052e-06 (x<-10: 4.55e-06, [-10,2]: 2.20e-06, x>2: 3.38e-40)  max|w^2-u^2|=3.57e-06
+   t= 30.0: F=3.504e-06 (x<-10: 3.49e-06, [-10,2]: 2.59e-07, x>2: 1.62e-41)  max|w^2-u^2|=2.12e-07
+   t= 35.0: F=3.319e-05 (x<-10: 3.32e-05, [-10,2]: 2.46e-08, x>2: 7.86e-44)  max|w^2-u^2|=8.72e-09
+   t= 39.5: F=2.522e-04 (x<-10: 2.52e-04, [-10,2]: 5.24e-09, x>2: 4.92e-43)  max|w^2-u^2|=4.83e-09
+(b) localization of the top eigenvector under iid relative perturbations (eps=0.05)
+   x-locations of bad eigenvectors (counts): {-6: 1, -5: 13}
+(c) relative perturbations only for x <= xs, log-scale u -> u^(1+eta) for x > xs
+   xs=-2 eps=0.03 eta=0.00: worst -0.0590
+   xs=-2 eps=0.03 eta=0.01: worst -0.0557
+   xs=-2 eps=0.03 eta=0.03: worst  4.0596
+   xs=-2 eps=0.05 eta=0.00: worst  0.0359
+   xs=-2 eps=0.05 eta=0.01: worst  0.0223
+   xs=-2 eps=0.05 eta=0.03: worst  3.8827
+   xs=-2 eps=0.10 eta=0.00: worst  0.4157
+   xs=-2 eps=0.10 eta=0.01: worst  0.2912
+   xs=-2 eps=0.10 eta=0.03: worst  3.5806
+   xs=+0 eps=0.03 eta=0.00: worst -0.0725
+   xs=+0 eps=0.03 eta=0.01: worst -0.0493
+   xs=+0 eps=0.03 eta=0.03: worst  3.7029
+   xs=+0 eps=0.05 eta=0.00: worst  0.0433
+   xs=+0 eps=0.05 eta=0.01: worst  0.0062
+   xs=+0 eps=0.05 eta=0.03: worst  4.0935
+   xs=+0 eps=0.10 eta=0.00: worst  0.3433
+   xs=+0 eps=0.10 eta=0.01: worst  0.3068
+   xs=+0 eps=0.10 eta=0.03: worst  3.5253
+   xs=+1 eps=0.03 eta=0.00: worst -0.0721
+   xs=+1 eps=0.03 eta=0.01: worst -0.0893
+   xs=+1 eps=0.03 eta=0.03: worst  3.9238
+   xs=+1 eps=0.05 eta=0.00: worst -0.0086
+   xs=+1 eps=0.05 eta=0.01: worst -0.0141
+   xs=+1 eps=0.05 eta=0.03: worst  3.2462
+   xs=+1 eps=0.10 eta=0.00: worst  0.1902
+   xs=+1 eps=0.10 eta=0.01: worst  0.2107
+   xs=+1 eps=0.10 eta=0.03: worst  3.9282
+   xs=+2 eps=0.03 eta=0.00: worst -0.0691
+   xs=+2 eps=0.03 eta=0.01: worst -0.0672
+   xs=+2 eps=0.03 eta=0.03: worst  1.3731
+   xs=+2 eps=0.05 eta=0.00: worst  0.0022
+   xs=+2 eps=0.05 eta=0.01: worst  0.0202
+   xs=+2 eps=0.05 eta=0.03: worst  2.0933
+   xs=+2 eps=0.10 eta=0.00: worst  0.2567
+   xs=+2 eps=0.10 eta=0.01: worst  0.3925
+   xs=+2 eps=0.10 eta=0.03: worst  0.3916

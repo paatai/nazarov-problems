@@ -37,20 +37,20 @@ Run each command from the directory named in the "cd" line before it. The times 
 8-core machine.
 
 cd solver_I
-python3 run_table1_I.py all                    > out_table1_I.txt                 # @@T1@@
-python3 extras.py                              > out_extras_I.txt                 # about 5 min
+python3 run_table1_I.py all                    > out_table1_I.txt                 # about 5 min
+python3 extras.py                              > out_extras_I.txt                 # about 3 min
 python3 full_solver.py                         > out_full_solver_I.txt            # about 1 min
 python3 run_refinement_I.py                    > out_refinement_I.txt             # about 1 min
 
 cd ../solver_II
 python3 run_equilibrium_II.py                  > out_equilibrium_II.txt           # seconds
-python3 run_table1_ring_II.py 1e3 1e4 1e5 1e6  > out_table1_ring_II.txt           # @@T2@@
+python3 run_table1_ring_II.py 1e3 1e4 1e5 1e6  > out_table1_ring_II.txt           # about 42 min (38 min for gamma = 1e6)
 python3 run_table1_point_II.py 3               > out_table1_point_II.txt          # about 13 min
-python3 run_table2_II.py all                   > out_table2_II.txt                # @@T3@@
+python3 run_table2_II.py all                   > out_table2_II.txt                # about 11 min
 python3 run_table2_windows_II.py               > out_table2_windows_II.txt        # about 9 min
 python3 run_discrete_equilibrium_II.py         > out_discrete_equilibrium_II.txt  # seconds
-python3 run_mesh_study_II.py small 2           > out_mesh_study_II.txt            # @@T4@@
-python3 run_mesh_study_II.py 1e6 2             > out_mesh_study_1e6_II.txt        # @@T5@@
+python3 run_mesh_study_II.py small 2           > out_mesh_study_II.txt            # about 11 min with 2 processes
+python3 run_mesh_study_II.py 1e6 2             > out_mesh_study_1e6_II.txt        # about 65 min with 2 processes
 
 cd ../model
 python3 model_check.py                         > out_model_check.txt              # seconds
@@ -80,7 +80,7 @@ Section 8, paragraph "Solvers"
                                      and run_table2_II.py
   mass conserved to 1e-11            column |mass-1| of solver_II/out_table1_ring_II.txt
   0.35% and 1.3% too low with exponentially fitted fluxes everywhere (flux=sg), gamma = 1e4;
-  changes of at most 0.01% when h_far is refined or the time step halved, gamma <= 1e5;
+  changes of at most 0.02% when h_far is refined or the time step halved, gamma <= 1e5;
   0.15% and 0.21% lower with h_far = 2 gamma^(-1/2), gamma = 1e4 and 1e5:
                                      solver_II/out_mesh_study_II.txt
   gamma = 1e6, halving h_far or the time step:
@@ -104,8 +104,9 @@ Section 8, items
                                      solver_II/out_table2_II.txt and solver_II/out_table2_windows_II.txt (six digits,
                                      with the time at which the supremum is attained); equilibrium level:
                                      solver_II/out_equilibrium_II.txt. Over the longer windows the delta = 0.3
-                                     supremum levels off at the discrete equilibrium of the scheme, which differs
-                                     from the exact equilibrium by about 1e-6: solver_II/out_discrete_equilibrium_II.txt
+                                     supremum levels off at the discrete equilibrium of the scheme, which exceeds
+                                     the exact equilibrium by 3.6e-6 (gamma = 1e4) and 1.2e-6 (gamma = 1e5):
+                                     solver_II/out_discrete_equilibrium_II.txt
   (g) I_1 values                     block (2) of solver_I/out_extras_I.txt
 
 Section 9.1 (and 9.3)

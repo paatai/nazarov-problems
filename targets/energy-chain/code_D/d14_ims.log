@@ -1,0 +1,6 @@
+xb=-10 ell= 6.0: worst IMS bound -0.0819  (lambda_W -0.1016, Gershgorin bulk -0.1396, tail -32.35, localization error 0.0197)
+xb=-10 ell=10.0: worst IMS bound -0.0945  (lambda_W -0.1016, Gershgorin bulk -0.1396, tail -32.35, localization error 0.0071)
+xb=-10 ell=14.0: worst IMS bound -0.0980  (lambda_W -0.1016, Gershgorin bulk -0.1396, tail -32.35, localization error 0.0036)
+xb=-8 ell= 6.0: worst IMS bound -0.0819  (lambda_W -0.1016, Gershgorin bulk -0.1115, tail -32.35, localization error 0.0197)
+xb=-8 ell=10.0: worst IMS bound -0.0945  (lambda_W -0.1016, Gershgorin bulk -0.1115, tail -32.35, localization error 0.0071)
+xb=-8 ell=14.0: worst IMS bound -0.0980  (lambda_W -0.1016, Gershgorin bulk -0.1115, tail -32.35, localization error 0.0036)

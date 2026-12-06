@@ -911,7 +911,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails)
+  our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails); tail question open; paper final
   openness_file: catalog/openness/C1_random_zeros.md
   target: gef-basins
 - id: N068

@@ -1,0 +1,40 @@
+weight: q=2.7110 k1=0.4500 k2=6.2009
+(1) fine phases (every snapshot, one half-period) at base times:
+   t0= 10.0: max -0.10181  min -0.16062
+   t0= 15.0: max -0.10184  min -0.15825
+   t0= 20.0: max -0.10166  min -0.15797
+   t0= 25.0: max -0.10166  min -0.15795
+   t0= 30.0: max -0.10165  min -0.15795
+   t0= 35.0: max -0.10165  min -0.15795
+   t0= 39.4: max -0.10165  min -0.15795
+(2) truncation level umin (t0=30 phases, stride 5):
+   umin=1e-60: max -0.12980
+   umin=1e-100: max -0.12980
+   umin=1e-150: max -0.12980
+   umin=1e-200: max -0.12980
+   umin=1e-250: max -0.12980
+   umin=1e-290: max -0.12980
+(3) random relative perturbations u*(1+e*xi), xi uniform[-1,1] iid, 40 draws x 10 phases:
+   eps=0.01: worst max eig -0.11785
+   eps=0.03: worst max eig -0.00200
+   eps=0.05: worst max eig  0.08357
+   eps=0.10: worst max eig  0.32585
+   eps=0.20: worst max eig  0.88896
+(4) phase perturbation w_j = u_{j+1}(t+1/2+d):
+   d=-0.20: worst max eig -0.09079
+   d=-0.10: worst max eig -0.10135
+   d=-0.05: worst max eig -0.10707
+   d=-0.02: worst max eig -0.10982
+   d=+0.02: worst max eig -0.10919
+   d=+0.05: worst max eig -0.09858
+   d=+0.10: worst max eig -0.06293
+   d=+0.20: worst max eig  0.01627
+(5) F(t) = sqrt(sum_{j>=1} rho_j Z_j^2) along the orbit, Z from tail sums:
+   t=  5.0: F=nan  |Z0|=2.03e-03  sqrt(rho_1)=1.72e+00  min rho=8.17e-02
+   t= 10.0: F=nan  |Z0|=8.76e-06  sqrt(rho_1)=1.60e+01  min rho=9.03e-02
+   t= 15.0: F=nan  |Z0|=7.05e-08  sqrt(rho_1)=1.52e+02  min rho=9.16e-02
+   t= 20.0: F=nan  |Z0|=9.54e-11  sqrt(rho_1)=1.44e+03  min rho=9.17e-02
+   t= 25.0: F=nan  |Z0|=1.39e-11  sqrt(rho_1)=1.37e+04  min rho=9.17e-02
+   t= 30.0: F=nan  |Z0|=1.60e-11  sqrt(rho_1)=1.30e+05  min rho=9.17e-02
+   t= 35.0: F=nan  |Z0|=1.63e-11  sqrt(rho_1)=1.23e+06  min rho=9.17e-02
+   t= 39.5: F=nan  |Z0|=1.63e-11  sqrt(rho_1)=9.34e+06  min rho=9.17e-02

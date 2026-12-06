@@ -1,0 +1,12 @@
+(a) flat tail beyond xf:
+   xf=1: max eig over 4 half-periods -0.10165
+   xf=2: max eig over 4 half-periods -0.10165
+   xf=3: max eig over 4 half-periods -0.10165
+(b) strip hypothesis along the orbit, fine early times:
+   xs=1: min over s of rate/2^(beta(x-xs)) = 8.445 (at s=0.500);  max u in strip = 4.152e-02
+   xs=2: min over s of rate/2^(beta(x-xs)) = 19.748 (at s=0.500);  max u in strip = 1.234e-04
+   xs=3: min over s of rate/2^(beta(x-xs)) = 42.345 (at s=0.500);  max u in strip = 5.089e-10
+(c) C1 = max a_{j+1}/a_j^2 over sites with x_j >= xs, t in [10, 39.5]:
+   xs=0: C1 = 0.0115
+   xs=1: C1 = 0.0057
+   xs=2: C1 = 0.0028

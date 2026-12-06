@@ -248,3 +248,209 @@ Other checks:
 ## 7. Compilation
 - `cp -r` to `/tmp/audit1`, then `latexmk -pdf` (pdfTeX, TeX Live 2023).
 - Result: clean build, 22 pages, 0 warnings, no undefined or multiply defined references.
+
+---
+
+## Re-review of the revision
+
+### VERDICT: PASS WITH MINOR REVISIONS (one required correction)
+
+All seven required revisions of this audit, and nits (a) and (b), are made correctly. Nit (c) was declined for a valid
+reason. The new $\nabla U\ne0$ cover in `cert_N.py` is rigorous, so check (d) now proves its claim for every $f$ in the
+ball. I confirmed this by reading the code and by an independent check that uses different algorithms and a different
+interval library. Every changed program was rerun from a clean copy and reproduces the stored outputs, and the paper
+compiles cleanly to 23 pages. Comparing the text with the audited version found one new inaccuracy, in a sentence added
+to §11 for the second audit:
+
+1. **Rates per saddle in Table `tab:mc`** (l. 847). The new sentence says "the rates per saddle in Table~\ref{tab:mc}
+   refer to these saddles", that is, to the $2{,}506{,}802$ saddles searched for loops and double edges. This is wrong for
+   the row "bridges per saddle". `analyze.py` computes that rate as $\sum n_{\rm dloop}/\sum n_{s,\rm ok}$ over the
+   $1{,}535{,}863$ resolved saddles in the windows $\{|s|<12\}$ of both runs (`analyze_output.txt`: "saddles 1535863",
+   "dual loops (bridges) per saddle 0.01946"). The text on l. 871, $(\lambda_S/\lambda_M)\cdot0.01946$, correctly uses the
+   window rate. *Fix:* "the rates of loop saddles and double edges in Table~\ref{tab:mc} refer to these saddles, and the
+   rate of bridges to the $1{,}535{,}863$ saddles in the windows".
+
+Optional nits:
+- (d) l. 776: "A separately written program certifies …; all its sets lie in …" describes two programs, `cert_N.py` and
+  `cert_M.py`, which share `cert_core.py`. The plural would be more accurate.
+- (e) l. 157: "Theorem B shows that loops and $2$-edge cuts of the skeleton occur with positive probability." Loops of
+  $K$ are bridges, so that half is immediate. The $2$-edge-cut half relies on the face correspondence that the revised text
+  now calls informal and unproved. One sentence would close this:
+  - the four descending separatrices of the two saddles $s,s'$ of a double edge form a Jordan curve $\Gamma$;
+  - by (A1), no edge of $K$ other than those of $s$ and $s'$ meets $\Gamma$;
+  - each of $s$ and $s'$ sends one ascending separatrix to each side of $\Gamma$, so there are maxima on both sides, and
+    removing the two edges disconnects $K$.
+
+### R1. Status of the required revisions of this audit
+
+| item | status | where |
+|---|---|---|
+| 1. check (d): $\nabla U\ne0$ in the tube; radii | done (details below the table) | l. 776; R3 |
+| 2. Prop. B, inward normal on $A$ | done; the added sentence is correct (details below the table) | l. 728 |
+| 3. Thm B(ii) "almost surely" | done | l. 129 |
+| 4. [CPP18] sentence | done, with the suggested wording | l. 164 |
+| 5. radius claim in §9; 17133 vs 16585 | done (details below the table) | ll. 745, 766 |
+| 6. Reproducibility, negative controls | done (details below the table) | l. 781 |
+| 7. Kupka–Smale | done, citing [PdM82, Ch. 3] | l. 160 |
+| nit (a) binary64 sums | done | l. 618 |
+| nit (b) faces of $G$ and $K$ | done: now stated as informal, not proved and not used | l. 157 |
+| nit (c) Perko, Lemma 2 | declined: Lemma 2 of [Per01, §4.10] is stated for homoclinic loops. I accept this; the citation of the section is correct | — |
+
+Details:
+- **Item 1.** The tube is covered by 2,511 certified squares (`cert_core.polygon_cells` and `cover_cells`, called in
+  `cert_N.py` ll. 116–127). The text and both docstrings now state $\sup_{|z|\le7/2}$ and $\sup_{|z|\le4}$, with certified
+  regions $\{|z|<\frac52\}$ and $\{|z|<3\}$. The docstring claim "for every entire f" is now proved.
+- **Item 2.** The sentence is correct because:
+  - $M_0$ is real and $\alpha\subset\{\Im z\ge d_y\}$;
+  - the downward ray from $M_0-i(r_m-10^{-3})$ meets $J$ once, transversally, at the bottom of $\partial D_m$.
+- **Item 5.** Four changes:
+  - `cert_D.py` now calls `guard`, a ball comparison $|z|<2$ on the acb box, in (D4b) and (D4c);
+  - l. 745 names these checks;
+  - the caption of `tab:checks` explains $16585+484+64$;
+  - the program prints "pieces evaluated 17133 (the 16585 Pert evaluations and the 548 pieces of D4b and D4c)".
+- **Item 6.** `negctl.py` now compares each control with its expected value and ends with "ALL NEGATIVE CONTROLS BEHAVE AS
+  EXPECTED". The text describes both programs and `test_core.py` correctly.
+
+### R2. Reruns from a clean copy
+
+I copied `code` to `/tmp/rereview/code`, deleted all `*output.txt` files, and ran the commands of Table `tab:repro`. All
+exit with status 0.
+
+| command | observed | compared with the stored output |
+|---|---|---|
+| `cert_D.py` | ALL CHECKS PASSED; 16585 Pert evaluations; "pieces evaluated 17133" | identical apart from timings |
+| `cert_B.py` | ALL CHECKS PASSED; 16527 | identical |
+| `ivcheck.py D` / `B` | ALL IV CHECKS PASSED; 17073 / 20539 | identical |
+| `negctl.py`; `negctl_iv.py` | each control behaves as expected; both end with ALL NEGATIVE CONTROLS BEHAVE AS EXPECTED | identical |
+| robustness, 3 runs per program | all pass; D: 17133, 17133, 7457 pieces; B: 16527, 16527, 9746 | identical |
+| `verify_D.py --load` / `verify_B.py --load` | ALL CHECKS PASSED | identical |
+| `test_core.py` | every control gives the value stated in its source (new controls described below) | identical |
+| `cert_N.py` | ALL N-CHECKS PASSED (cover counts described below) | identical |
+| `cert_N.py 0.03 0.03 0.5 0.04 0.1 0.002 0.015625` ($h=2^{-6}$) | passes; 687 squares | — |
+| `CERT_EPS_EXP=20 python3 cert_N.py` | passes; 2617 squares | — |
+| `cert_M.py 0.02 0.1` | ALL M-CHECKS PASSED; 45392 calls | identical |
+
+Details:
+- **`test_core.py`, new controls.** The unit square gives 32 edge squares and 4 interior squares, which I counted by hand.
+  The cover refuses the squares around $\sigma$ and $b$ and accepts squares to the right of $T_0$.
+- **`cert_N.py`, cover counts.** 448 edge squares and 2081 interior squares are selected, and 18 are omitted. The other
+  2511 are certified with 2511 pieces, so no subdivision is needed. The run makes 13248 enclosure calls.
+
+Other checks:
+- The md5 sums of the 15 stored output files listed in `revision_runs.txt` match the files.
+- **Guard probe.** I enlarged the (D4c) circle to radius $0.65$, so that it leaves $\{|z|<2\}$. `cert_D.py` then stops with
+  "box leaves the Cauchy disk".
+- **Monte Carlo smoke test.** These ran without error, with Numba 0.68.1 installed:
+  - `run_mc.py` with 2 samples, in both modes;
+  - `validate.py`, whose results are identical to `validation_output.txt` apart from the timing field;
+  - `analyze.py`.
+
+  I did not repeat the 82-minute production runs; the numerics are evidence only.
+- The running times here were longer than in Table `tab:repro`, because this machine was heavily loaded by other jobs
+  (load average about 28 on 8 cores).
+
+### R3. Is the new $\nabla U\ne0$ cover rigorous?
+
+Yes. Reading the code:
+- **Selection** (`polygon_cells`).
+  - The float vertices are converted exactly to `Fraction`, and $h$ is asserted to be a power of 2, so the square corners
+    are exact.
+  - A square meets an edge iff their bounding boxes overlap and the four corners are not strictly on one side of the
+    edge's line. This separating-axis test is complete for a segment and a square.
+  - The candidate index ranges contain every square that can meet the edge.
+  - A square that meets no edge lies in one component of the complement of the polygon. The exact crossing parity of its
+    centre, with the half-open rule, decides whether it is inside.
+- **Omitted squares.** A square is omitted only if all four corners lie strictly inside the open disk $D(b,r_T)$ (an exact
+  test). Then the closed square lies in the open disk, where `clean_disk` certifies that there is no critical point and
+  Rouché that there is exactly one zero. Hence every point of $T$ outside the open disk lies in a certified square.
+- **Analytic test** (`cover_cells`, `Fam.cell`).
+  - Each square is enclosed in the disk $D(c,\rho)$, where $c$ is the exact centre and $\rho=(s/\sqrt2)(1+10^{-9})$. The
+    factor $1+10^{-9}$ is far larger than any binary64 rounding error, so the rounding is outward.
+  - `Fam.enc` encloses $f^{(j)}$ on $D(c,\rho)$ by the finite Taylor expansion of $g$ at $c$ plus $j!\,\eps$. This is
+    uniform over all $f$ with $\sup_{|z|\le R_0+1}|f-g|\le\eps$. It raises an error unless $|c|+\rho<R_0$.
+  - A square is certified only if the enclosure of $f$ excludes $0$ and $|G(c)|>(1+\sup|\psi|)\rho$. Since
+    $|G(z)-G(c)|\le(\sup|\varphi'|+1)|z-c|$ on the disk, this gives $G\ne0$, that is $\nabla U\ne0$, there.
+  - A square that still fails after 4 levels of subdivision stops the program (`assert okV`).
+- **Logic.**
+  - $K=T\cup\overline{D}(b,r_T)$ is compact and has no critical point, and $b_f$ is its only zero.
+  - The separatrix enters $T$ through $T_0$. The flow points into $T$ on $T_0$ and on the walls, and $D(b,r_T)$ is
+    trapping, so the separatrix stays in $K$.
+  - Away from $b_f$, $|\nabla U|$ is bounded below on $K$ and $U$ is bounded below, so the separatrix ends at $b_f$.
+  - This holds for every $f$ in the ball, as claimed.
+
+Independent check (my own script, kept in `/tmp/rereview/xcheck` and not in the repository):
+- **Exact selection by different algorithms.** I used Liang–Barsky clipping for the edges, and the parity of the lower-left
+  corner along an upward vertical ray.
+  - It gives the same 448 edge squares and 2081 interior squares as the program.
+  - The other 7011 squares of the bounding box are proved disjoint from $T$.
+  - The 18 omitted squares lie in the open disk.
+- **`mpmath.iv` box arithmetic** (80 bits), with no mean-value bound. It uses $f=g+[-\eps,\eps]^2$,
+  $f'=g'+[-\eps,\eps]^2$ and $F=f'-\bar zf$.
+  - It proves $f\ne0$ and $F\ne0$ on all 2511 squares without subdivision.
+  - As negative controls, the squares containing $\sigma$ and $b$ are refused.
+- **Random points.** All 54,376 sampled points of $T$ outside the disk lie in certified squares.
+- The same results hold for the $h=2^{-6}$ run (687 squares) and the $\eps=2^{-20}$ run (2617 squares).
+
+### R4. New errors in the text?
+
+`main.tex` has the md5 stated in `REVISIONS.md`. The diff against the audited version has 18 hunks: ll. 129, 155, 157,
+160, 164, 166, 603, 618, 728, 745, 766, 776, 781, 789, 793–797, 801, 847 and 863. All are listed in `REVISIONS.md`, and
+nothing else changed.
+
+Checked and correct:
+- **"fourth sentence"** (l. 155). "Clearly, $N_z$ equals …" is the fourth sentence of the quotation, which is unchanged.
+- **Proofs.** The connectedness argument for $\C\setminus Y$ (l. 603), the binary64 convention (l. 618) and the new
+  sentence in Proposition B (l. 728).
+- **Section 9.** ll. 745, 766 and 776, checked against the code.
+- **Reproducibility paragraph** (l. 781).
+  - SciPy and Numba are used where stated.
+  - The `output.txt` files in `montecarlo` contain what the paragraph says.
+  - `analyze.py` reads the results of `run_mc.py` and the file `validation.json` written by `validate.py`, as the caption
+    of `tab:repro` says.
+- **Table `tab:repro`.** The running times match the stored outputs.
+- **Saddle counts.** $767{,}726+1{,}739{,}076=2{,}506{,}802$ matches `analyze_output.txt`: all 767,726 window saddles of run
+  1 were resolved, and `n_res_all` is 1,739,076 in run 2.
+- **Poisson statements.**
+  - 2 double edges in 2,506,802 saddles gives $8.0\cdot10^{-7}$, with exact two-sided 95% interval $0.97$–$29\cdot10^{-7}$.
+  - 0 loop saddles in 2,506,802 gives the one-sided bound $1.2\cdot10^{-6}$.
+  - The derived deficit $2.1\cdot10^{-6}$ ($0.26$–$7.7\cdot10^{-6}$) is consistent with these.
+- **l. 166.** "2.5 million saddles … checked for loops" is correct.
+
+Not correct: the clause on l. 847 about bridges per saddle, discussed in the verdict.
+
+### R5. Compilation
+
+- I copied `main.tex` and `code/figure/fig_tikz.tex` to `/tmp/rereview/tex`; `latexmk -pdf` exits with status 0.
+- The PDF has 23 pages. There are no LaTeX warnings, no overfull or underfull boxes and no undefined references.
+- The `pdftotext` output is identical to that of the shipped `main.pdf`.
+- The author is "Paata Ivanisvili" only, and company names appear only in the acknowledgment line.
+
+Scope: I did not read `AUDIT_paper_2.md` and ran no git write command. This section is the only change to the repository;
+all reruns and scripts are in `/tmp/rereview`.
+
+---
+
+## Re-review, round 2
+
+### VERDICT: PASS
+
+I compared `main.tex` with the copy I re-reviewed (md5 `bfbaa470…`). The new md5 is `ca4b1864…`, and only two lines
+changed, both as stated in the "Second round" section of `REVISIONS.md`:
+- **l. 847 (the required correction).** The sentence now reads "the rates of loop saddles and double edges in
+  Table~\ref{tab:mc} refer to these saddles, and the rate of bridges to the $1{,}535{,}863$ saddles in the windows
+  $\{|s|<12\}$ of both runs". This is correct: `analyze_output.txt` gives $767{,}726+768{,}137=1{,}535{,}863$ resolved
+  window saddles.
+- **l. 776 (nit (d)).** The text now reads "Two separately written programs, sharing one core module, certify … all their
+  sets … They use …". This is correct: `cert_N.py` and `cert_M.py` both import `cert_core.py`.
+
+Nothing else changed since the re-review:
+- `diff -rq` against my clean copy of `code` shows no changed program, wall file or script.
+- The 15 stored outputs still match the md5 sums in `revision_runs.txt`.
+
+Compilation:
+- A copy in `/tmp/rereview/tex2` builds with `latexmk -pdf` (exit status 0) to 23 pages.
+- There are no warnings, no overfull or underfull boxes and no undefined references.
+- The `pdftotext` output is identical to that of the shipped `main.pdf`.
+
+All required revisions of this audit are now resolved. Optional nit (e), the Jordan-curve sentence for the $2$-edge cuts
+(l. 157), remains optional.

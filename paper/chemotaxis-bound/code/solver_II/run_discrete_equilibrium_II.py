@@ -1,6 +1,6 @@
 """Discrete equilibrium of solver (II) on the Table 2 meshes (kernel of the k = 0 operator of radial_fp.operator),
 compared with the exact max e^H/||e^H||_1. The suprema at depth delta = 0.3 in out_table2_windows_II.txt level off
-at the discrete value, which differs from the exact one by quadrature error of order 1e-6. Evidence only."""
+at the discrete value, which differs from the exact one by quadrature error of a few 1e-6. Evidence only."""
 import numpy as np
 
 from radial_fp import build_faces, equilibrium_max, operator

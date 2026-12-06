@@ -1,0 +1,835 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Asynchronous lp-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound},pdfauthor={Paata Ivanisvili}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\lc}{\left\lceil}
+\newcommand{\rc}{\right\rceil}
+\newcommand{\LK}{\lc\log_2\tfrac1\epsilon\rc}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Diam}{Diam}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{Asynchronous $\ell^p$-relaxation with boundary values:\\ logarithm-free bounds in the linear regime\\ and a joint lower bound}
+\author{Paata Ivanisvili}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the asynchronous $\ell^p$-relaxation dynamics with boundary values, a uniformly random interior vertex of a finite graph repeatedly replaces its value by the $p$-mean of the values of its neighbours, while the values on the boundary stay fixed. The profile converges to the $p$-harmonic extension of the boundary data. Amir, Nazarov and Peres asked for the asymptotics of the $\epsilon$-approximation time $\tau_p(\epsilon)$, and conjectured that for $p>2$ one has $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac1\epsilon$, where $n$ is the number of interior vertices and $\beta_p=\max\{\frac{2p}{p-1},3\}$. For $p=2$ we prove $\E\tau_2(\epsilon)\le2n\Tr(\cG)\LK\le2n^4\LK$, where $\cG$ is the Green function of simple random walk killed on the boundary. This bound has no logarithmic factor in $n$ and does not depend on the size of the boundary, and the exponent $4=\beta_2$ is attained. If every interior vertex has degree at most $2$, then $\E\tau_p(\epsilon)\le2n^3\LK$ for every $1<p\le\infty$. Conversely, on the cycle with one boundary vertex, $\E\tau_p(\epsilon)\ge\frac{n^3}{13}\log\frac1{2\epsilon}-1$ for every $1<p\le\infty$, every $n\ge33$ and every $\epsilon\in[\frac12e^{-n^2/1510},\frac14]$. Hence, for $p\ge3$, the conjectured rate cannot be improved, either in $n$ or in $\epsilon$. We also reduce the conjecture to a bound, uniform in $\delta$, on the expected time needed to halve the error when the dynamics start from the profile $h\pm\delta$ on the interior.
+% --- begin of the abstract sentence belonging to Section 7 ---
+In a separate section we use the energy method, with all graph parameters taken over the interior, to show that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac{2n}\epsilon$ for $p\ge2$, uniformly in the boundary, and that $\E\tau_2(\epsilon)\le4n^3D\LK$, where $D\ge1$ is the larger of $1$ and the average degree of the graph induced on the interior.
+% --- end of the abstract sentence belonging to Section 7 ---
+The conjecture remains open for every $p>2$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The dynamics and the question}\label{ss:question}
+
+Let $G=(V,E)$ be a finite simple graph whose vertex set is split as $V=I\sqcup B$ into nonempty sets of \emph{interior} and \emph{boundary} vertices, and put $n:=|I|$. Throughout we assume that every connected component of the induced graph $G[I]$ contains a vertex with a neighbour in $B$; this holds in particular if $G$ is connected, as in~\cite{ANP,GPZ}. Edges with both endpoints in $B$ play no role below, and we assume that there are none (as in~\cite[Section~1.2]{ANP}). For $v\in I$ we write $N(v)$ for the set of neighbours of $v$ and $\deg(v)=|N(v)|$.
+
+Fix $1<p<\infty$ and an initial profile $f_0\colon V\to[0,1]$. The \emph{asynchronous $\ell^p$-relaxation} (or $\ell^p$-energy minimization) dynamics with boundary values $f_0|_B$ choose at each step $t\ge1$ a vertex $v_t\in I$ uniformly at random, independently of the past, and set
+\begin{equation}\label{eq:dyn}
+f_t(v)=\begin{cases}\displaystyle\argmin_{y\in\R}\sum_{w\in N(v)}|f_{t-1}(w)-y|^p, & v=v_t,\\[1.5ex] f_{t-1}(v), & v\ne v_t.\end{cases}
+\end{equation}
+The minimizer is unique since $y\mapsto|y|^p$ is strictly convex, and the boundary values never change. For $p=2$ the chosen vertex moves to the average of its neighbours' values (the asynchronous DeGroot dynamics~\cite{DeG,EPP} with fixed boundary values). For $p=\infty$, Amir, Nazarov and Peres~\cite{ANP} use the midrange rule $f_t(v_t)=\frac12(\max_{N(v_t)}f_{t-1}+\min_{N(v_t)}f_{t-1})$ (Lipschitz learning); we call this the \emph{$p=\infty$ dynamics}.
+
+Let $\phi:=f_0|_B$. There is a unique function $h\colon V\to\R$ with $h|_B=\phi$ that is $p$-harmonic in $I$, i.e.\ satisfies $h(v)=\argmin_y\sum_{w\in N(v)}|h(w)-y|^p$ for every $v\in I$ (Lemma~\ref{lem:harm}); for the $p=\infty$ dynamics, $h$ is the infinity-harmonic extension~\cite[Fact~1.6]{ANP}. The profile $f_t$ converges to $h$ almost surely~\cite[Fact~1.1]{GPZ}. The \emph{$\epsilon$-approximation time} is
+\[
+\tau_p(\epsilon):=\min\{t\ge0:\ \|f_t-h\|_\infty\le\epsilon\},
+\]
+with time counted in single-vertex updates. Throughout, $\log$ is the natural logarithm.
+
+In~\cite{ANP}, the interior vertices are denoted by $V$, so that the graph is $G=(V\cup B,E)$ and their $n=|V|$ is our $n=|I|$; in~\cite{GPZ}, $n$ denotes the number of \emph{all} vertices, which we call $N:=|V|$. After stating sharp bounds for the consensus time without boundary, where the exponent $\beta_p:=\max\{\frac{2p}{p-1},3\}$ appears~\cite[Theorem~1.2]{ANP}, Amir, Nazarov and Peres write~\cite[Section~6, p.~41]{ANP}:
+
+\begin{quote}
+``Similar to the Lipschitz learning dynamics, the dynamics (1) for $1<p<\infty$ can also be considered with prescribed boundary values. It is not hard to show that given boundary values $f_0|_B$, the dynamics converge to a limiting profile which is the unique $p$-harmonic extension $h_p$ of the values on the boundary to the whole graph (using the same energy considerations discussed in subsection 1.6).
+
+It is natural to ask how quickly the dynamics converge towards the unique $p$-harmonic extension $h_p$. To this end, we define the $\epsilon$-approximation time by:
+\[\tau_p^*(\epsilon):=\min\{t\ge0:\ \|f_t-h_p\|_\infty\le\epsilon\}\,.\qquad(133)\]
+
+\textbf{Question 6.2.} \emph{Given $1<p<\infty$, what can be said about the asymptotics of $\tau_p^*(\epsilon)$?}
+
+For $p>2$, we expect that there are absolute constants $C_p,\beta^*_p$ such that for every connected graph $G=(V\cup B,E)$ with $|V|=n$ inner vertices, every initial profile $f_0:V\cup B\to[0,1]$ and every $\epsilon>0$,
+\[\E[\tau_p^*(\epsilon)]<C_pn^{\beta^*_p}\log\frac1\epsilon\,;\]
+we conjecture that this holds with $\beta^*_p=\beta_p$.''
+\end{quote}
+
+The paragraph that follows in~\cite{ANP} explains that for $1<p<2$ the dependence on $\epsilon$ is not logarithmic, by an example on the complete graph $K_4$ with two boundary vertices (see Remark~\ref{rem:K4}).
+
+\begin{remark}[reading of the conjecture]\label{rem:reading}
+Literally, the displayed inequality cannot hold for every $\epsilon>0$: for $\epsilon\ge1$ its right-hand side is not positive. It also fails for $\epsilon$ close to $1$. Let $G$ be a path whose two endpoints form $B$, let $\phi=0$ and $f_0=1$ on $I$; then $h=0$, no interior vertex drops below $\epsilon<1$ before its first update, and so $\E\tau_p(\epsilon)\ge nH_n$ (the coupon collector bound, $H_n=\sum_{j\le n}1/j$), while $C_pn^{\beta_p}\log\frac1\epsilon\to0$ as $\epsilon\uparrow1$. We therefore read the conjecture as follows: \emph{for every $p>2$ there is $C_p<\infty$, depending only on $p$, such that $\E\tau_p(\epsilon)\le C_pn^{\beta_p}\log\frac1\epsilon$ for all graphs with $n$ interior vertices, all $f_0\colon V\to[0,1]$ and all $\epsilon\in(0,\frac12]$.} The range $\epsilon\in(0,\frac12]$ is the one used in~\cite{ANP,GPZ}; the bound may also be stated for all $\epsilon\in(0,\epsilon_0]$ with any fixed $\epsilon_0<1$, at the cost of the constant. The essential points are that $n$ counts only interior vertices, so the bound must hold uniformly in the number of boundary vertices, and that the dependence on $\epsilon$ is $\log\frac1\epsilon$ rather than $\log\frac n\epsilon$.
+\end{remark}
+
+\subsection{Known results}\label{ss:known}
+
+Gan, Peres and Zuo~\cite{GPZ} (an unrefereed preprint, version~2 of November 2026) studied this boundary-value problem in detail. In their notation $n=|V|$ counts all vertices; we write $N=|V|$ when quoting them. Their main theorem~\cite[Theorem~1.2]{GPZ} gives, for every $p\in[2,\infty)$, every connected graph with $|V|=N\ge2$, every splitting $V=I\sqcup B$ with $I,B\ne\varnothing$, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,\frac12]$,
+\[
+\E\tau_p(\epsilon)\le C_pN^{\beta_p}\log(N/\epsilon),
+\]
+together with a lower bound $\tau_p(\frac12)\ge c_pN^{\beta_p}$ on suitable graphs with $|V|\le N$; for $1<p<2$ they prove the bound $C_pN^{\beta_p}\epsilon^{-(2-p)/(p-1)}$ and a matching lower bound. They write: ``For $p\ge2$ and fixed $\epsilon$, they match up to the logarithmic factor in the upper bound.'' About the question above they write~\cite[p.~2]{GPZ}: ``Our notation $n=|V|$ counts all vertices. Thus, in the regime $|B|=O(|I|)$, we have $n=\Theta(|I|)$, and Theorem~1.2 verifies their conjectured polynomial exponent, with the logarithmic factor displayed above. We do not claim an $|I|$-only bound when the boundary can be arbitrarily larger than the interior.''
+
+They also prove refined bounds in terms of the average degree $D_G=2|E|/|V|$~\cite[Theorem~1.3]{GPZ}: for $p\ge2$, $\E\tau_p(\epsilon)\le C_p\log(N/\epsilon)/F_*(N,p,D_G)$, where $F_*(N,p,D)=N^{-3}D^{-\theta_p}$ with $\theta_p:=\max\{\frac{3-p}{p-1},0\}$ for $p\ge2$, and this is sharp at fixed $\epsilon$ in $N$ and $D$; for constant boundary data and $1<p<2$ the factor $\epsilon^{-(2-p)/(p-1)}$ improves to $\log\frac1\epsilon$~\cite[Corollary~1.4]{GPZ}. For $p=2$ they prove~\cite[Proposition~1.6]{GPZ}
+\begin{equation}\label{eq:GPZtB}
+\E\tau_2(\epsilon)\le4t_B\,|I|\log(N/\epsilon)\qquad(|I|\ge2,\ \epsilon\in(0,1)),\qquad t_B:=\max_{v\in I}\E_v[\tau_B],
+\end{equation}
+where $\tau_B$ is the hitting time of $B$ by simple random walk. Conversely, for $f_0=\1_I$ they prove $\E\tau_2(\epsilon)\ge\max\{\frac12(1-\epsilon)t_B|I|,\ |I|H_{|I|}\}$. After showing on a star that a logarithmic factor is necessary in any bound with prefactor $|I|t_B$, they write~\cite[Remark~5.6]{GPZ}: ``This example does not settle whether the logarithmic factor in the coarser worst-case bound of Theorem~1.3(b) can be removed. The optimal graph-dependent approximation time on general graphs remains open.'' In~\cite[Question~6.2]{GPZ} they derive $\E\tau_2(\epsilon)\le8|I|\,|E|\Diam(G)\log(N/\epsilon)$ from~\eqref{eq:GPZtB} and ask: ``Does a bound of the same form hold when $\tau_2$ is replaced by $\tau_p$ for $p>2$?'' All lower bounds of~\cite{GPZ,ANP} for $p\ge2$ are at a fixed error threshold.
+
+For $p=\infty$ with boundary, Amir, Nazarov and Peres proved $\E\tau_\infty(\epsilon)\le1+2n^3\log\frac{ne}\epsilon$, with $n$ the number of interior vertices, and $\tau_\infty(\frac12)\ge cn^3$ on a segment~\cite[Theorem~1.7]{ANP}. Without boundary, the case $p=2$ was analysed by Elboim, Peres and Peretz~\cite{EPP}; in the discrete-time normalization their Theorem~2.1(b) gives the logarithm-free bound $8N|E|\Diam(G)\LK$ for the $\epsilon$-consensus time (as converted in~\cite[Section~1.4]{GPZ}). Gan~\cite{Gan} obtained graph-dependent consensus-time estimates without boundary, for instance on boxes, trees and expanders. Question~6.1 of~\cite{ANP}, on monotonicity in $p$, is answered negatively in the companion paper~\cite{Iva}.
+
+\subsection{Results}\label{ss:results}
+
+Let $P$ be the transition matrix of simple random walk on $G$ restricted to $I\times I$ (so $P(x,y)=1/\deg(x)$ if $y\in N(x)\cap I$) and let $\cG:=\sum_{s\ge0}P^s=(\mathrm{Id}-P)^{-1}$ be the Green function of the walk killed on hitting $B$ (Section~\ref{sec:p2}).
+
+\begin{mainthm}[$p=2$]\label{thm:A}
+For every graph as in Section~\ref{ss:question}, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,1)$,
+\[
+\E\tau_2(\epsilon)\le2n\Tr(\cG)\LK\le2n^4\LK .
+\]
+Conversely, for every $n\ge3$ there are a connected graph with $n$ interior vertices and a single boundary vertex, and $f_0\in\{0,1\}^V$, such that $\E\tau_2(\epsilon)\ge\frac{1-\epsilon}{16}\,n^4$ for every $\epsilon\in(0,1)$.
+\end{mainthm}
+
+The upper bound contains no factor $\log n$ and no dependence on $|B|$; at $p=2$ it is the analogue of the conjectured bound, with $\beta_2=4$. Since $t_B\le\Tr(\cG)\le nt_B$ (Lemma~\ref{lem:green}), it is not comparable with~\eqref{eq:GPZtB}; see Remark~\ref{rem:compare}.
+
+\begin{mainthm}[interior degrees at most two]\label{thm:B}
+Suppose that every interior vertex has degree at most $2$ in $G$ (boundary neighbours included). Then for every $p\in(1,\infty)$, and also for the $p=\infty$ dynamics, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,1)$,
+\[
+\E\tau_p(\epsilon)\le2n\Tr(\cG)\LK\le2n^3\LK .
+\]
+\end{mainthm}
+
+In particular the conjecture holds, without a factor $\log n$, on all such graphs. The hypothesis concerns the degree in $G$: it cannot be replaced by ``at most two interior neighbours'' when $1<p<2$ (Remark~\ref{rem:K4}). For $p=\infty$, Theorem~\ref{thm:B} removes the factor $\log n$ from~\cite[Theorem~1.7(b)]{ANP} on these graphs.
+
+\begin{mainthm}[a joint lower bound]\label{thm:C}
+Let $n\ge33$, let $G$ be the cycle $C_{n+1}$ with one boundary vertex $b$, and let $\phi(b)=0$ and $f_0=1$ on $I$. Then, for every $p\in(1,\infty)$ and for the $p=\infty$ dynamics, and for every $\epsilon\in(0,\frac14]$ with $\log\frac1{2\epsilon}\le\frac{n^2}{1510}$,
+\[
+\frac{n^3}{13}\log\frac1{2\epsilon}-1\ \le\ \E\tau_p(\epsilon)\ \le\ \frac23\,n^2(n+2)\LK.
+\]
+\end{mainthm}
+
+The range of $\epsilon$ is nonempty exactly when $n\ge33$, and for fixed $\epsilon$ it contains all large $n$. Since $\beta_p=3$ for $p\ge3$, Theorem~\ref{thm:C} shows that, for $p\ge3$, the conjectured bound $C_pn^{\beta_p}\log\frac1\epsilon$ is optimal in both factors: it cannot be improved in its dependence on $n$, nor in its dependence on $\epsilon$ (Corollary~\ref{cor:sharp}). The previously known lower bounds for $p\ge2$ hold at a fixed threshold.
+
+For the last result we introduce single-scale times. For $\delta>0$ let
+\begin{equation}\label{eq:Splus}
+S^+(\delta)=S^+(\delta;G,B,\phi,p):=\E\Big[\min\{t\ge0:\ \max_{v\in I}(f_t-h)(v)\le\delta/2\}\Big]
+\end{equation}
+for the dynamics started from $f_0=h+\delta\1_I$ (with boundary values $\phi$), and $S^-(\delta;\phi):=S^+(\delta;1-\phi)$; equivalently, $S^-(\delta)$ is the expected time for the dynamics started from $h-\delta\1_I$ to reach $\min_I(f_t-h)\ge-\delta/2$.
+
+\begin{mainthm}[reduction to a single scale]\label{thm:D}
+For every $p\in(1,\infty)$, every graph as above, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,1)$,
+\[
+\E\tau_p(\epsilon)\le\sum_{k=0}^{\lceil\log_2(1/\epsilon)\rceil-1}\big(S^+(2^{-k})+S^-(2^{-k})\big).
+\]
+Consequently, if for some $p>2$ there is $C_p$ with $S^\pm(\delta)\le C_pn^{\beta_p}$ for all graphs, all boundary data $\phi\colon B\to[0,1]$ and all $\delta\in(0,1]$, then the conjecture holds for this $p$ with constant $\frac{4}{\log2}C_p$.
+\end{mainthm}
+
+The single-scale bound holds for $p=2$ and on graphs with interior degrees at most $2$, and for constant boundary data it reduces to $\delta=1$ (Remark~\ref{rem:known}). We do not know whether it holds for any $p>2$ in general (Problem~\ref{prob:ML}).
+
+We do not prove the conjecture of~\cite{ANP} for any $p>2$ on general graphs; it remains open.
+
+\subsection{What is new, and relation to other work}\label{ss:new}
+
+The dyadic structure of the proof of Theorem~\ref{thm:A} goes back to the logarithm-free bound of Elboim, Peres and Peretz~\cite[Theorem~2.1(b)]{EPP} for consensus without boundary. Gan, Peres and Zuo use dyadic stopping times $\tau_p(2^{-k})$ in the proof of~\cite[Theorem~1.3(a)]{GPZ}, and a restart from a rescaled profile, via the strong Markov property and affine invariance, in the proof of~\cite[Corollary~1.4]{GPZ}; our restart steps (Step~3 in Section~\ref{sec:p2} and the proof of Theorem~\ref{thm:D}) are of the same kind. What is new in Theorem~\ref{thm:A} is the potential $\sum_{v\in I}\cG(v,v)(f_t-h)(v)$: its weights $\cG(v,v)\le n^2$ do not depend on the boundary, whereas the degree weights $\deg(v)$ that appear in the potential of~\cite{GPZ} grow with the number of boundary edges (Remark~\ref{rem:GPZscheme}). The lower bound in Theorem~\ref{thm:A} combines the converse in~\cite[Proposition~1.6]{GPZ}, which we reprove, with an exact hitting-time computation on a lollipop. Theorem~\ref{thm:B} is a direct consequence of Theorem~\ref{thm:A}, because the dynamics coincide for all $p$ when interior degrees are at most $2$ (as noted in~\cite[p.~1]{GPZ}). The proof of Theorem~\ref{thm:C} is a second-moment argument for the projection on the principal Dirichlet eigenfunction, in the spirit of Wilson's method~\cite{Wil}. Theorem~\ref{thm:D} is a restart argument for general $p$ that isolates the single-scale problem.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} collects basic facts. Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C} and~\ref{thm:D} are proved in Sections~\ref{sec:p2}, \ref{sec:deg2}, \ref{sec:cycle} and~\ref{sec:reduction}.
+% --- begin of the sentence belonging to Section 7 ---
+Section~\ref{sec:energy} proves further bounds for $p\ge2$ by the energy method, with all graph parameters taken over the interior; no other section depends on it.
+% --- end of the sentence belonging to Section 7 ---
+Section~\ref{sec:numerics} reports numerical evidence (not used in any proof), and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $G=(V,E)$, $V=I\sqcup B$ and $n=|I|$ are as in Section~\ref{ss:question}: $I,B\ne\varnothing$, there are no edges inside $B$, and every component of $G[I]$ has a vertex with a neighbour in $B$. We write $E_I$ for the set of edges with both endpoints in $I$ and $\partial E$ for the set of edges between $I$ and $B$, so $E=E_I\sqcup\partial E$. For $v\in I$ let $d_I(v):=|N(v)\cap I|$ and $k_v:=|N(v)\cap B|$, so $\deg(v)=d_I(v)+k_v$, and let $\dist(v,B)$ be the graph distance from $v$ to $B$. A shortest path from $v$ to $B$ has distinct interior vertices except for its endpoint, so $\dist(v,B)\le n$. All profiles are functions $V\to\R$; inequalities between profiles hold pointwise on $V$. The time-$t$ $\sigma$-field is $\cF_t:=\sigma(v_1,\dots,v_t)$.
+
+Let $U(x):=\sgn(x)|x|^{p-1}$, an odd, continuous, strictly increasing bijection of $\R$. For $v\in I$ and a profile $f$, the \emph{$p$-mean} $m_v(f):=\argmin_y\sum_{w\in N(v)}|y-f(w)|^p$ is the unique zero of the continuous, strictly increasing function $y\mapsto\sum_{w\in N(v)}U(y-f(w))$, which tends to $\pm\infty$ as $y\to\pm\infty$. The update~\eqref{eq:dyn} at $v$ replaces $f(v)$ by $m_v(f)$; note that $m_v(f)$ does not depend on $f(v)$. A profile $f$ is \emph{$p$-harmonic} (resp.\ \emph{$p$-superharmonic}, \emph{$p$-subharmonic}) in $I$ if $f(v)=m_v(f)$ (resp.\ $f(v)\ge m_v(f)$, $f(v)\le m_v(f)$) for every $v\in I$. For $p=2$, $m_v(f)=\frac1{\deg(v)}\sum_{w\in N(v)}f(w)$.
+
+\begin{lemma}[$p$-means]\label{lem:pmean}
+Let $v\in I$ and let $f,g$ be profiles.
+\begin{enumerate}[label=(\alph*)]
+\item $\min_{N(v)}f\le m_v(f)\le\max_{N(v)}f$.
+\item If $f\le g$ on $N(v)$, then $m_v(f)\le m_v(g)$; if moreover $f(w)<g(w)$ for some $w\in N(v)$, then $m_v(f)<m_v(g)$.
+\item $m_v(af+b)=a\,m_v(f)+b$ for all $a,b\in\R$.
+\item If $\deg(v)\le2$, then $m_v(f)$ is the average of the values of $f$ on $N(v)$, for every $p$; the same holds for the midrange rule of the $p=\infty$ dynamics.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $y\mapsto\sum_{w\in N(v)}U(y-f(w))$ is negative for $y<\min_{N(v)}f$ and positive for $y>\max_{N(v)}f$. (b) Since $U$ is increasing, $\sum_wU(y-f(w))\ge\sum_wU(y-g(w))$ for every $y$, with strict inequality under the extra assumption. At $y=m_v(g)$ the right-hand side vanishes, so the left-hand side is $\ge0$ (resp.\ $>0$), which means $m_v(f)\le m_v(g)$ (resp.\ $<$). (c) For $a=0$ this is clear. For $a\ne0$, $U(ax)=U(a)U(x)$ gives $\sum_wU(a\,m_v(f)+b-af(w)-b)=U(a)\sum_wU(m_v(f)-f(w))=0$. (d) If $N(v)=\{w\}$ then $m_v(f)=f(w)$. If $N(v)=\{w,w'\}$, then $U(y-f(w))+U(y-f(w'))=0$ means $U(y-f(w))=U(f(w')-y)$, i.e.\ $y=\frac12(f(w)+f(w'))$. The midrange of one or two numbers is their average.
+\end{proof}
+
+\begin{lemma}[$p$-harmonic extension]\label{lem:harm}
+For every $\phi\colon B\to\R$ there is a unique profile $h$ with $h|_B=\phi$ that is $p$-harmonic in $I$. It is the unique minimizer of the energy $\cE_p(f):=\sum_{\{x,y\}\in E}|f(x)-f(y)|^p$ over $\{f:\ f|_B=\phi\}$, and $\min\phi\le h\le\max\phi$.
+\end{lemma}
+
+\begin{proof}
+Existence and uniqueness are also proved by Perron's method in~\cite[Section~2.2]{GPZ}; we include a short variational argument. For $f$ with $f|_B=\phi$ and $v\in I$, a path of length $\ell\le n$ from $v$ to $B$ and H\"older's inequality give $|f(v)|\le\max|\phi|+n^{(p-1)/p}\cE_p(f)^{1/p}$, so the sublevel sets of the continuous function $\cE_p$ on the affine space $\{f|_B=\phi\}$ are bounded, and a minimizer exists. If $f\ne g$ were two minimizers, strict convexity of $|\cdot|^p$ would give $\cE_p(\frac{f+g}2)<\frac12(\cE_p(f)+\cE_p(g))$ unless $f-g$ is constant along every edge; but $f-g=0$ on $B$ and every component of $G[I]$ has a neighbour in $B$, so $f=g$. Thus the minimizer $h$ is unique. Its first-order conditions $\sum_{w\in N(v)}U(h(v)-h(w))=0$ ($v\in I$) say that $h$ is $p$-harmonic. Conversely, a $p$-harmonic $g$ with $g|_B=\phi$ is a critical point of the convex function $\cE_p$ on $\{f|_B=\phi\}$, hence a minimizer, hence $g=h$. Finally, truncating $h$ to $[\min\phi,\max\phi]$ does not increase any $|h(x)-h(y)|$, so the truncation is also a minimizer and equals $h$.
+\end{proof}
+
+\begin{lemma}[basic properties of the dynamics]\label{lem:basic}
+Let $1<p<\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item If $f_0\colon V\to[0,1]$, then $f_t\colon V\to[0,1]$ for all $t$, and $h\colon V\to[0,1]$.
+\item (Monotone coupling.) If $f_0\le g_0$ and both processes use the same update sequence, then $f_t\le g_t$ for all $t$. In particular, $h$ is a fixed point, so $f_0\ge h$ implies $f_t\ge h$ for all $t$.
+\item (Superharmonic profiles.) If $f$ is $p$-superharmonic in $I$, then so is the profile $f'$ obtained by updating any $v\in I$, and $f'\le f$. Hence, if $f_0$ is $p$-superharmonic, then $(f_t)$ is nonincreasing in $t$ and every $f_t$ is $p$-superharmonic.
+\item (Envelopes.) Let $f_0^+:=\phi$ on $B$, $f_0^+:=1$ on $I$, and $f_0^-:=\phi$ on $B$, $f_0^-:=0$ on $I$, and run the three processes $f^-,f,f^+$ with the same updates. Then $f^-_t\le f_t\le f^+_t$, $f^+_t\ge h$ is nonincreasing, and $f^-_t\le h$ is nondecreasing. With $\tau^+(\epsilon):=\min\{t:\max_I(f^+_t-h)\le\epsilon\}$ and $\tau^-(\epsilon):=\min\{t:\max_I(h-f^-_t)\le\epsilon\}$, we have $\tau_p(\epsilon)\le\max\{\tau^+(\epsilon),\tau^-(\epsilon)\}$. Moreover $1-f^-_t$ is the process $f^+$ for the boundary data $1-\phi$, whose extension is $1-h$; hence $\tau^-(\epsilon;\phi)=\tau^+(\epsilon;1-\phi)$.
+\item (Strong Markov property.) If $\sigma$ is an $(\cF_t)$-stopping time with $\sigma<\infty$ a.s., then $(v_{\sigma+s})_{s\ge1}$ is i.i.d.\ uniform on $I$ and independent of $\cF_\sigma$.
+\item (Coupon collector.) $T_1:=\min\{t:\{v_1,\dots,v_t\}=I\}$ satisfies $\E T_1=nH_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) follows by induction from Lemma~\ref{lem:pmean}(a); the claim about $h$ is part of Lemma~\ref{lem:harm}. Part~(b) follows by induction from Lemma~\ref{lem:pmean}(b), and updating $h$ at any vertex leaves it unchanged. (c) $f'(v)=m_v(f)\le f(v)$ and $f'=f$ elsewhere, so $f'\le f$. At $v$, $f'(v)=m_v(f)=m_v(f')$ since $m_v$ does not depend on the value at $v$. At $u\in I\setminus\{v\}$, $f'(u)=f(u)\ge m_u(f)\ge m_u(f')$ by Lemma~\ref{lem:pmean}(b). (d) $f_0^-\le f_0\le f_0^+$ and (b) give the first claim. $f_0^+$ is superharmonic because $m_v(f_0^+)\le1$ by Lemma~\ref{lem:pmean}(a), and $f_0^+\ge h$; so (b) and (c) apply, and symmetrically for $f^-$. Since $f^+_t-h$ and $h-f^-_t$ are nonnegative and nonincreasing in $t$, for $t\ge\max\{\tau^+(\epsilon),\tau^-(\epsilon)\}$ we have $-\epsilon\le f^-_t-h\le f_t-h\le f^+_t-h\le\epsilon$. The last claim is Lemma~\ref{lem:pmean}(c) with $a=-1$, $b=1$. (e) For $A\in\cF_\sigma$ and $u_1,\dots,u_k\in I$, $\Prob(A,\,v_{\sigma+1}=u_1,\dots,v_{\sigma+k}=u_k)=\sum_t\Prob(A\cap\{\sigma=t\})\,n^{-k}$, since $A\cap\{\sigma=t\}\in\cF_t$. (f) is classical.
+\end{proof}
+
+By (e), if $\sigma<\infty$ a.s.\ and $g_0$ is a fixed profile, the process started from $g_0$ and driven by $(v_{\sigma+s})_{s\ge1}$ is independent of $\cF_\sigma$ and has the law of the process started from $g_0$. Parts (a)--(c) and (e) also hold for the $p=\infty$ dynamics, but we use the $p=\infty$ dynamics only through Lemma~\ref{lem:pmean}(d).
+
+\section{The case \texorpdfstring{$p=2$}{p=2}: proof of Theorem~\ref{thm:A}}\label{sec:p2}
+
+Let $(X_s)_{s\ge0}$ be simple random walk on $G$, let $\tau_B:=\min\{s\ge0:X_s\in B\}$ and $\tau_v:=\min\{s\ge0:X_s=v\}$, and write $\Prob_x,\E_x$ for the walk started at $x$. For $x,y\in I$, $P^s(x,y)=\Prob_x(X_s=y,\ s<\tau_B)$. By the standing assumption, from every $x\in I$ there is a path to $B$ of length at most $n$, so $\Prob_x(\tau_B\le n)\ge\Delta^{-n}$ with $\Delta$ the maximal degree, hence $\Prob_x(\tau_B>kn)\le(1-\Delta^{-n})^k$. Thus $\cG(x,y)=\sum_{s\ge0}P^s(x,y)=\E_x\#\{s<\tau_B:\ X_s=y\}$ is finite, $\cG=(\mathrm{Id}-P)^{-1}$, and $\sum_{y\in I}\cG(x,y)=\E_x\tau_B$.
+
+\begin{lemma}[the Green function]\label{lem:green}
+Let $\cE_2(g)=\sum_{\{x,y\}\in E}(g(x)-g(y))^2$.
+\begin{enumerate}[label=(\alph*)]
+\item $\cG(x,v)=\Prob_x(\tau_v<\tau_B)\,\cG(v,v)\le\cG(v,v)$ for all $x,v\in I$.
+\item $\cG(v,v)=\deg(v)\,\rho(v)$ for $v\in I$, where $\rho(v):=\max\{g(v)^2/\cE_2(g):\ g|_B=0,\ g\ne0\}$.
+\item $\rho(v)\le\dist(v,B)\le n$, and $\rho(v)\le1/k_v$ if $k_v\ge1$. Consequently $\cG(v,v)\le1+d_I(v)$ if $k_v\ge1$, and $\cG(v,v)\le d_I(v)\dist(v,B)$ if $k_v=0$.
+\item $\Tr(\cG)\le n^3$, and $t_B\le\Tr(\cG)\le nt_B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Visits to $v$ before $\tau_B$ can only occur after $\tau_v$; apply the strong Markov property of the walk at $\tau_v$.
+
+(b) Let $D_I=\mathrm{diag}(\deg(v))_{v\in I}$, let $A_I$ be the adjacency matrix of $G[I]$ and $L_I:=D_I-A_I$, so that $\mathrm{Id}-P=D_I^{-1}L_I$. For $x\in\R^I$ with extension $\tilde x$ by $0$ on $B$,
+\[
+x^{\mathsf T}L_Ix=\sum_{v\in I}\deg(v)x_v^2-\sum_{v,w\in I}(A_I)_{vw}x_vx_w=\sum_{\{v,w\}\in E_I}(x_v-x_w)^2+\sum_{v\in I}k_vx_v^2=\cE_2(\tilde x).
+\]
+If $\cE_2(\tilde x)=0$ then $\tilde x$ is constant on every component of $G[I]$ together with its boundary neighbours, hence $x=0$; so $L_I$ is positive definite, and $\cG=(D_I^{-1}L_I)^{-1}=L_I^{-1}D_I$ gives $\cG(v,v)=(L_I^{-1})_{vv}\deg(v)$. For a positive definite matrix $L$, the Cauchy--Schwarz inequality for $\langle x,y\rangle_L:=x^{\mathsf T}Ly$ gives $x_v=\langle L^{-1}e_v,x\rangle_L\le(L^{-1})_{vv}^{1/2}(x^{\mathsf T}Lx)^{1/2}$, with equality for $x=L^{-1}e_v$. Hence $(L_I^{-1})_{vv}=\max_{x\ne0}x_v^2/x^{\mathsf T}L_Ix=\rho(v)$.
+
+(c) Let $g|_B=0$. If $k_v\ge1$, then $\cE_2(g)\ge\sum_{b\in N(v)\cap B}(g(v)-g(b))^2=k_vg(v)^2$. In general, let $v=y_0,y_1,\dots,y_\ell$ be a shortest path from $v$ to $B$, $\ell=\dist(v,B)$; its edges are distinct and $g(v)=\sum_{j<\ell}(g(y_j)-g(y_{j+1}))$, so $g(v)^2\le\ell\,\cE_2(g)$ by Cauchy--Schwarz. The consequences follow from (b), since $\deg(v)/k_v=1+d_I(v)/k_v$ and $\deg(v)=d_I(v)$ if $k_v=0$.
+
+(d) By (c), $\cG(v,v)\le\max\{n,(n-1)n\}\le n^2$ for every $v$, so $\Tr(\cG)\le n^3$. By (a), $\E_x\tau_B=\sum_v\cG(x,v)\le\Tr(\cG)$, and $\cG(v,v)\le\sum_w\cG(v,w)=\E_v\tau_B\le t_B$.
+\end{proof}
+
+By Dirichlet's principle, $\rho(v)$ is the effective resistance between $v$ and $B$; we do not use this.
+
+For $p=2$ and a profile $g$ with $g|_B=0$, put $Lg(v):=g(v)-m_v(g)$ for $v\in I$. Since $m_v(g)=\sum_{w\in I}P(v,w)g(w)$, we have $Lg=(\mathrm{Id}-P)(g|_I)$, i.e.\ $g|_I=\cG\,Lg$.
+
+\begin{lemma}\label{lem:maxbound}
+Let $p=2$, and let $g$ be superharmonic in $I$ with $g|_B=0$. Then
+\[
+\max_Ig\le\sum_{v\in I}\cG(v,v)\,Lg(v).
+\]
+\end{lemma}
+
+\begin{proof}
+For $x\in I$, $g(x)=\sum_v\cG(x,v)Lg(v)\le\sum_v\cG(v,v)Lg(v)$ by Lemma~\ref{lem:green}(a), since $Lg\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:A}]
+\emph{Step 1 (zero boundary data).} Let $(G_t)$ be the process with zero boundary data started from $G_0:=\1_I$ and driven by the same updates as $(f_t)$, and let $e_t:=f_t-h$. Since $m_v$ is linear for $p=2$ and $h(v)=m_v(h)$, we get $e_t(v_t)=m_{v_t}(f_{t-1})-m_{v_t}(h)=m_{v_t}(e_{t-1})$, and $e_t|_B=0$; so $(e_t)$ is the zero-data process started from $e_0$, and so is $(-e_t)$, started from $-e_0$. As $f_0,h\in[0,1]^V$, we have $\pm e_0\le G_0$, and Lemma~\ref{lem:basic}(b) gives $|e_t|\le G_t$. Hence
+\[
+\tau_2(\epsilon)\le T(\epsilon):=\min\{t:\ \max_IG_t\le\epsilon\}.
+\]
+By Lemma~\ref{lem:basic}(c), $(G_t)$ is superharmonic and nonincreasing, and $G_t\ge0$.
+
+\emph{Step 2 (one halving).} We show $\E T(\frac12)\le2n\Tr(\cG)$. Let $M_t:=\sum_{v\in I}\cG(v,v)G_t(v)\ge0$, so $M_0=\Tr(\cG)$. If $v_{t+1}=v$, then $G_{t+1}(v)=G_t(v)-LG_t(v)$ and the other values do not change, so $M_t-M_{t+1}=\cG(v,v)LG_t(v)$. By Lemma~\ref{lem:maxbound},
+\[
+\E[M_t-M_{t+1}\mid\cF_t]=\frac1n\sum_{v\in I}\cG(v,v)LG_t(v)\ge\frac1n\max_IG_t .
+\]
+Let $T:=T(\frac12)$ and $N_t:=M_{t\wedge T}+\frac{t\wedge T}{2n}$. Since $\{T>t\}\in\cF_t$ and $\max_IG_t>\frac12$ on $\{T>t\}$,
+\[
+\E[N_{t+1}-N_t\mid\cF_t]=\1_{\{T>t\}}\Big(\E[M_{t+1}-M_t\mid\cF_t]+\frac1{2n}\Big)\le0 .
+\]
+Hence $\frac{1}{2n}\E[t\wedge T]\le\E N_t\le N_0=\Tr(\cG)$, and monotone convergence gives $\E T\le2n\Tr(\cG)$.
+
+\emph{Step 3 (restart).} We show $\E T(2^{-k-1})\le\E T(2^{-k})+\E T(\frac12)$ for $k\ge1$. We may assume $\E T(2^{-k})<\infty$, so $\sigma:=T(2^{-k})<\infty$ a.s. Let $(G'_s)$ be the zero-data process started from $\1_I$ and driven by $(v_{\sigma+s})_{s\ge1}$. By linearity, $2^{-k}G'_s$ is the zero-data process started from $2^{-k}\1_I\ge G_\sigma$ with the same updates as $(G_{\sigma+s})$, so Lemma~\ref{lem:basic}(b) gives $G_{\sigma+s}\le2^{-k}G'_s$. Hence $T(2^{-k-1})\le\sigma+T'$ with $T':=\min\{s:\max_IG'_s\le\frac12\}$, and by Lemma~\ref{lem:basic}(e), $T'$ has the law of $T(\frac12)$.
+
+By induction $\E T(2^{-k})\le k\,\E T(\frac12)$. With $K:=\LK$ we have $2^{-K}\le\epsilon$, so $\E\tau_2(\epsilon)\le\E T(2^{-K})\le2n\Tr(\cG)K$, and $\Tr(\cG)\le n^3$ by Lemma~\ref{lem:green}(d).
+\end{proof}
+
+For the lower bound we reprove the converse in~\cite[Proposition~1.6]{GPZ} and compute $t_B$ on a lollipop.
+
+\begin{proposition}[{\cite[Proposition~1.6]{GPZ}}]\label{prop:hitlower}
+Let $p=2$, $\phi=0$ and $f_0=\1_I$. Then $\E\tau_2(\epsilon)\ge\frac{1-\epsilon}2\,n\,t_B$ for every $\epsilon\in(0,1)$.
+\end{proposition}
+
+\begin{proof}
+Here $h=0$ and $f_t=G_t$. By linearity, $\E[G_{t+1}\mid\cF_t]=\widehat QG_t$ on $I$ with $\widehat Q:=(1-\frac1n)\mathrm{Id}+\frac1nP$, so $\E G_t(x)=(\widehat Q^t\1_I)(x)=\Prob_x(\sigma>t)$, where $\sigma$ is the absorption time of the substochastic chain $\widehat Q$ (the lazy walk killed on $B$). Since $\mathrm{Id}-\widehat Q=\frac1n(\mathrm{Id}-P)$, we get $a(x):=\E_x\sigma=\sum_t(\widehat Q^t\1_I)(x)=n\,\E_x\tau_B\le nt_B=:T$. Choose $x^*$ with $a(x^*)=T$. By the Markov property at time $t$, $T=\E_{x^*}[\sigma\wedge t]+\E_{x^*}[\1_{\{\sigma>t\}}a(Y_t)]\le t+T\,\Prob_{x^*}(\sigma>t)$, where $Y$ is the chain. Hence $\E G_t(x^*)\ge1-t/T$. Since $0\le G_t\le1$, $\E G_t(x^*)\le\epsilon+(1-\epsilon)\Prob(G_t(x^*)>\epsilon)$, and on $\{G_t(x^*)>\epsilon\}$ we have $\tau_2(\epsilon)>t$. Therefore
+\[
+\E\tau_2(\epsilon)=\sum_{t\ge0}\Prob(\tau_2(\epsilon)>t)\ge\sum_{t\ge0}\Big(1-\frac t{(1-\epsilon)T}\Big)_+\ge\int_0^{(1-\epsilon)T}\Big(1-\frac s{(1-\epsilon)T}\Big)ds=\frac{(1-\epsilon)T}2.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[crossing a cut edge]\label{lem:cutedge}
+Let $H$ be a finite connected graph and $\{x,y\}$ an edge of $H$ whose removal disconnects $H$. Let $K$ be the vertex set of the component of $x$ after the removal, and $e(K)$ the number of edges of $H$ with both endpoints in $K$. For simple random walk on $H$, $\E_x\tau_y=2e(K)+1$.
+\end{lemma}
+
+\begin{proof}
+Let $u(z):=\E_z\tau_y<\infty$ for $z\in K$ and $u(y):=0$. Every neighbour of $z\in K$ lies in $K\cup\{y\}$, and $u(z)=1+\frac1{\deg(z)}\sum_{w\sim z}u(w)$. Multiply by $\deg(z)$ and sum over $z\in K$. In $\sum_{z\in K}\sum_{w\sim z}u(w)$, each $w\in K\setminus\{x\}$ occurs $\deg(w)$ times, $x$ occurs $\deg(x)-1$ times, and the terms with $w=y$ vanish. Hence $\sum_{z\in K}\deg(z)u(z)=\sum_{z\in K}\deg(z)+\sum_{w\in K}\deg(w)u(w)-u(x)$, i.e.\ $u(x)=\sum_{z\in K}\deg(z)=2e(K)+1$.
+\end{proof}
+
+For $m\ge2$ and $L\ge1$ let the \emph{lollipop} $\Lambda_{m,L}$ consist of a clique on $c_1,\dots,c_m$, a path $c_m=x_0,x_1,\dots,x_L$, and one boundary vertex $b=x_{L+1}$ adjacent to $x_L$; so $I=\{c_1,\dots,c_m,x_1,\dots,x_L\}$, $n=m+L$, and $B=\{b\}$.
+
+\begin{lemma}\label{lem:lollipop}
+On $\Lambda_{m,L}$, $t_B=(m-1)+(L+1)\big(m(m-1)+L+1\big)$.
+\end{lemma}
+
+\begin{proof}
+For $0\le i\le L$ the edge $\{x_i,x_{i+1}\}$ is a cut edge; the component of $x_i$ after its removal contains $\binom m2+i$ edges, so $\E_{x_i}\tau_{x_{i+1}}=m(m-1)+2i+1$ by Lemma~\ref{lem:cutedge}. A walk from $x_0$ visits $x_1,\dots,x_{L+1}$ in this order, so $\E_{x_0}\tau_b=\sum_{i=0}^L(m(m-1)+2i+1)=(L+1)(m(m-1)+L+1)$. From $c_j$, $j<m$, each step before $\tau_{x_0}$ goes to $x_0$ with probability $\frac1{m-1}$, so $\E_{c_j}\tau_b=m-1+\E_{x_0}\tau_b$. Finally $\E_{x_i}\tau_b\le\E_{x_0}\tau_b$ for $i\ge1$, since a walk from $x_0$ passes $x_i$ before $b$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:A}]
+Let $n\ge3$, $m:=\lceil n/2\rceil\ge2$ and $L:=\lfloor n/2\rfloor\ge1$. Then $m\ge\frac n2$ and $L+1\ge\frac n2$, so by Lemma~\ref{lem:lollipop}, $t_B\ge\frac n2\big(\frac n2(\frac n2-1)+\frac n2\big)=\frac{n^3}8$. Proposition~\ref{prop:hitlower} with $\phi=0$, $f_0=\1_I$ gives $\E\tau_2(\epsilon)\ge\frac{1-\epsilon}2\cdot n\cdot\frac{n^3}8$.
+\end{proof}
+
+At $\epsilon=\frac12$ the two bounds of Theorem~\ref{thm:A} differ by the factor $64$ at most.
+
+\begin{remark}[comparison with~\eqref{eq:GPZtB}]\label{rem:compare}
+On $\Lambda_{m,m}$ both $\Tr(\cG)$ and $t_B$ are of order $n^3$, and Theorem~\ref{thm:A} improves~\eqref{eq:GPZtB} by a factor of order $\log(N/\epsilon)/\LK$. On a star whose centre is the only boundary vertex, $\Tr(\cG)=n$ and $t_B=1$, and~\eqref{eq:GPZtB} is better; there $\E\tau_2(\epsilon)=nH_n$~\cite[Remark~5.6]{GPZ}. More generally, consider the spider whose centre is the only boundary vertex and which has $j$ legs, each a path of $k$ interior vertices ($n=jk$). Then $t_B=k^2$ by Lemma~\ref{lem:cutedge}. On a leg $u_1,\dots,u_k$, with $u_1$ adjacent to the centre, the gambler's ruin formula gives $\Prob_{u_i}(\tau_B<\tau_{u_i}^+)=\frac1{2i}$ for $i<k$ and $\frac1k$ for $i=k$, where $\tau_u^+$ is the return time to $u$; since the number of visits to $u_i$ before $\tau_B$ is geometric, $\cG(u_i,u_i)=2i$ for $i<k$ and $\cG(u_k,u_k)=k$. Hence $\Tr(\cG)=jk^2=nk$. The ratio of $2n\Tr(\cG)$ to $4t_Bn$ is $j/2$, so neither bound implies the other.
+\end{remark}
+
+\begin{remark}[degree weights]\label{rem:GPZscheme}
+For $1<p<2$ the potential of~\cite{GPZ} is $\|f-h\|_{p-1}$, which for $p=2$ becomes $\sum_{v\in I}\deg(v)(f-h)(v)$. Running Step~2 with $M'_t:=\sum_{v\in I}\deg(v)G_t(v)$ instead of $M_t$ also works: updating $v$ lowers $M'_t$ by $\deg(v)LG_t(v)$, and Lemmas~\ref{lem:maxbound} and~\ref{lem:green}(c) give $\max_IG_t\le\sum_v\cG(v,v)LG_t(v)\le n\sum_v\deg(v)LG_t(v)$, so the expected decrease is at least $\max_IG_t/n^2$. This yields the logarithm-free bound $\E\tau_2(\epsilon)\le2n^2\big(\sum_{v\in I}\deg(v)\big)\LK=2n^2(2|E_I|+|\partial E|)\LK$, which however grows with the number $|\partial E|$ of boundary edges, and hence with $|B|$. The weights $\cG(v,v)\le1+d_I(v)$ at vertices with a boundary neighbour are what removes this dependence.
+\end{remark}
+
+\section{Interior degrees at most two: proof of Theorem~\ref{thm:B}}\label{sec:deg2}
+
+\begin{lemma}\label{lem:deg2trace}
+If every interior vertex has degree at most $2$ in $G$, then $\Tr(\cG)\le n^2$. More precisely, every component of $G[I]$ is a path $u_1,\dots,u_m$, and its contribution to $\Tr(\cG)$ is at most $m^2$.
+\end{lemma}
+
+\begin{proof}
+A component of $G[I]$ is a path or a cycle. A cycle component would consist of vertices of degree $2$ in $G[I]$, which then have no boundary neighbours; this is excluded. So each component is a path $u_1,\dots,u_m$. Its inner vertices have no boundary neighbours; if $m\ge2$, each of $u_1,u_m$ has at most one boundary neighbour, and at least one of them has one. The killed walk started in a component stays there until it is absorbed, so $\cG$ is block diagonal, and $\Tr(\cG)$ is the sum of the traces of the blocks. If $m=1$, then $\cG(u_1,u_1)=1$. Let $m\ge2$, and use $\cG(u_i,u_i)\le\deg(u_i)\dist(u_i,B)$ (Lemma~\ref{lem:green}(b),(c)). If only one end, say $u_1$, has a boundary neighbour, then $\dist(u_i,B)=i$, $\deg(u_i)=2$ for $i<m$ and $\deg(u_m)=1$, so the block trace is at most $\sum_{i<m}2i+m=m^2$. If both ends have a boundary neighbour, then $\dist(u_i,B)=\min\{i,m+1-i\}$ and all degrees are $2$, so the block trace is at most $2\sum_{i=1}^m\min\{i,m+1-i\}$, which equals $\frac{m(m+2)}2$ for even $m$ and $\frac{(m+1)^2}2$ for odd $m$; both are at most $m^2$ for $m\ge2$. Summing over components, $\Tr(\cG)\le\sum m_j^2\le(\sum m_j)^2=n^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+By Lemma~\ref{lem:pmean}(d), at every interior vertex the update rule of the $\ell^p$-relaxation for every $p\in(1,\infty)$, and of the $p=\infty$ dynamics, is the average of the neighbours' values, i.e.\ the rule for $p=2$. Hence, with the same updates, all these processes coincide pathwise. The $2$-harmonic extension $h$ of $\phi$ satisfies $h(v)=m_v(h)$ for every rule, so it is the $p$-harmonic extension for every $p$ (Lemma~\ref{lem:harm}) and the infinity-harmonic extension (which is unique by~\cite[Fact~1.6]{ANP}). So $\tau_p(\epsilon)=\tau_2(\epsilon)$ pathwise, and Theorem~\ref{thm:A} and Lemma~\ref{lem:deg2trace} give the claim.
+\end{proof}
+
+\begin{remark}[the degree hypothesis]\label{rem:K4}
+The hypothesis cannot be weakened to ``every interior vertex has at most two interior neighbours'' when $1<p<2$. Let $G=K_4$ with $B=\{a,b\}$ and $I=\{w_1,w_2\}$, and $f_0=\1_{V\setminus\{a\}}$. Each interior vertex has one interior neighbour but degree $3$, and $h(w_1)=h(w_2)=\frac12$. Up to the symmetry $f\mapsto1-f$, this is the example in the paragraph after~\cite[Question~6.2]{ANP}, and Gan, Peres and Zuo proved~\cite[Proposition~4.4]{GPZ} that for $p\in(1,2)$ there is $c_p>0$ with $\tau_p(\epsilon)\ge c_p\epsilon^{-(2-p)/(p-1)}$ for every update sequence and every $\epsilon\in(0,\frac14)$. For small $\epsilon$ this exceeds $2n^3\LK=16\LK$.
+\end{remark}
+
+The cycle with one boundary vertex of Theorem~\ref{thm:C} has the same dynamics as the segment with $n$ interior vertices whose two endpoints carry the same boundary value; up to $f\mapsto1-f$, this is the instance of the fixed-threshold lower bound $\tau_\infty(\frac12)\ge cn^3$ in~\cite[Theorem~1.7]{ANP} (boundary value $1$ at both endpoints, initial profile $0$ inside; a segment of length $n+1$ in their notation). On it, Theorems~\ref{thm:B} and~\ref{thm:C} give $\E\tau_p(\epsilon)\asymp n^3\log\frac1\epsilon$ for every $p\in(1,\infty]$, in the range of $\epsilon$ of Theorem~\ref{thm:C}.
+
+\section{A joint lower bound: proof of Theorem~\ref{thm:C}}\label{sec:cycle}
+
+Label the vertices of $C_{n+1}$ by $0,1,\dots,n$ with $b=0$, and identify a profile $g$ with $g(b)=0$ with the function on $\{0,1,\dots,n+1\}$ having $g(0)=g(n+1)=0$; the neighbours of $v\in I=\{1,\dots,n\}$ are $v\pm1$. Every interior vertex has degree $2$, so by Lemma~\ref{lem:pmean}(d), for every $p\in(1,\infty]$ an update at $v$ sets $f(v)=\frac12(f(v-1)+f(v+1))$. Here $h\equiv0$, hence $f_t=G_t$ for every $p$ (with $G_t$ as in Step~1 of Section~\ref{sec:p2}) and $\tau_p(\epsilon)=\tau:=\min\{t:M_t\le\epsilon\}$, where $M_t:=\max_IG_t$ is nonincreasing. Let $m_x:=\min\{x,n+1-x\}$ and $Lg(v):=g(v)-\frac12(g(v-1)+g(v+1))$.
+
+\begin{lemma}\label{lem:concave}
+Let $g\colon\{0,\dots,n+1\}\to[0,\infty)$ with $g(0)=g(n+1)=0$ and $Lg\ge0$ on $\{1,\dots,n\}$, and let $M:=\max g$. Then $g(x)\ge Mm_x/(n+1)$ for all $x$, and $0\le Lg(v)\le g(v)/m_v\le M/m_v$ for $1\le v\le n$.
+\end{lemma}
+
+\begin{proof}
+The increments $\Delta(x):=g(x)-g(x-1)$, $1\le x\le n+1$, are nonincreasing, since $Lg(v)=\frac12(\Delta(v)-\Delta(v+1))\ge0$; so $g$ is concave. If $x^*$ is a maximizer, concavity gives $g(x)\ge Mx/x^*\ge Mx/(n+1)$ for $x\le x^*$, and $g(x)\ge M(n+1-x)/(n+1-x^*)\ge M(n+1-x)/(n+1)$ for $x\ge x^*$; in both cases $g(x)\ge Mm_x/(n+1)$. Next, $\Delta(v)$ is the smallest of $\Delta(1),\dots,\Delta(v)$, so $\Delta(v)\le g(v)/v$; likewise $-\Delta(v+1)$ is the smallest of $-\Delta(v+1),\dots,-\Delta(n+1)$, whose sum is $g(v)$, so $-\Delta(v+1)\le g(v)/(n+1-v)$. Hence $Lg(v)\le\frac12\big(\frac{g(v)}v+\frac{g(v)}{n+1-v}\big)\le g(v)/m_v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $\psi(x):=\sin\frac{\pi x}{n+1}$ and $\mu:=1-\cos\frac\pi{n+1}$. Then $\psi(0)=\psi(n+1)=0$ and $\frac12(\psi(v-1)+\psi(v+1))=\cos\frac\pi{n+1}\,\psi(v)$, i.e.\ $L\psi=\mu\psi$ on $\{1,\dots,n\}$. From $\frac2\pi\theta\le\sin\theta\le\theta$ on $[0,\frac\pi2]$ and $\psi(x)=\psi(n+1-x)$ we get $\frac{2m_x}{n+1}\le\psi(x)\le\frac{\pi m_x}{n+1}$. Also $0<\mu\le\frac{\pi^2}{2(n+1)^2}$ and, as $n\ge2$, $\mu\le1-\cos\frac\pi3=\frac12$, so $\mu/n\le\frac14$.
+
+\emph{A martingale.} Let $Y_t:=\sum_{x=1}^n\psi(x)G_t(x)$ and $S:=\sum_{x=1}^n\psi(x)=Y_0$. An update at $v$ changes $Y$ by $-\psi(v)LG_t(v)$. The operator $L$ on functions on $\{1,\dots,n\}$ (extended by $0$) is symmetric, so $\sum_v\psi(v)LG_t(v)=\sum_vG_t(v)L\psi(v)=\mu Y_t$, and $\E[Y_{t+1}\mid\cF_t]=(1-\frac\mu n)Y_t$. Thus $Z_t:=(1-\frac\mu n)^{-t}Y_t$ is a martingale with $Z_0=S$.
+
+\emph{Comparison of $Y_t$ and $M_t$.} By Lemma~\ref{lem:concave} and the lower bound for $\psi$,
+\[
+Y_t\ge\frac{2M_t}{(n+1)^2}\sum_{x=1}^nm_x^2 .
+\]
+The sum $\sum_{x=1}^nm_x^2$ equals $\frac13k(k+1)(2k+1)$ for $n=2k$, and $\frac13k(k+1)(2k+1)+(k+1)^2$ for $n=2k+1$; in both cases it is at least $\frac{n^3}{12}$. With $4n^2\ge(n+1)^2$ this gives $Y_t\ge\frac{nM_t}{24}$. Also $Y_t\le SM_t$.
+
+\emph{Second moment.} By Lemma~\ref{lem:concave}, $\psi(v)LG_t(v)\le\frac{\pi m_v}{n+1}\cdot\frac{M_t}{m_v}=\frac{\pi M_t}{n+1}$, and all terms $\psi(v)LG_t(v)$ are nonnegative. Hence
+\[
+\E[(Y_{t+1}-Y_t)^2\mid\cF_t]=\frac1n\sum_v\psi(v)^2(LG_t(v))^2\le\frac1n\cdot\frac{\pi M_t}{n+1}\cdot\mu Y_t\le\frac{24\pi\mu}{n^2(n+1)}Y_t^2 .
+\]
+The martingale increment is $Z_{t+1}-Z_t=(1-\frac\mu n)^{-t-1}(Y_{t+1}-\E[Y_{t+1}\mid\cF_t])$, and a conditional variance is at most the conditional second moment about $Y_t$. Using $(1-\frac\mu n)^{-2}\le\frac{16}9<2$ and $Y_t=(1-\frac\mu n)^tZ_t$, we obtain $\E[(Z_{t+1}-Z_t)^2\mid\cF_t]\le\eta Z_t^2$ with $\eta:=\frac{48\pi\mu}{n^2(n+1)}$. By orthogonality of martingale increments, $\E Z_{t+1}^2\le(1+\eta)\E Z_t^2$, so $\mathrm{Var}(Z_t)\le S^2((1+\eta)^t-1)\le S^2(e^{\eta t}-1)$.
+
+\emph{Conclusion.} Let $\epsilon$ be as in the theorem and $\Lambda:=\log\frac1{2\epsilon}\in[\log2,\frac{n^2}{1510}]$. Put $t_\epsilon:=\big\lfloor\Lambda/(-\log(1-\frac\mu n))\big\rfloor$. Then $(1-\frac\mu n)^{t_\epsilon}\ge e^{-\Lambda}=2\epsilon$, and, using $-\log(1-x)\ge x$,
+\[
+\eta t_\epsilon\le\frac{\eta\Lambda n}{\mu}=\frac{48\pi\Lambda}{n(n+1)}<\frac{48\pi}{1510}<\frac1{10}.
+\]
+By Chebyshev's inequality, $\Prob(Z_{t_\epsilon}\le\frac S2)\le4(e^{1/10}-1)<0.43$. On $\{Z_{t_\epsilon}>\frac S2\}$ we have $M_{t_\epsilon}\ge Y_{t_\epsilon}/S=(1-\frac\mu n)^{t_\epsilon}Z_{t_\epsilon}/S>\epsilon$, hence $\tau>t_\epsilon$. Therefore $\E\tau\ge0.57\,t_\epsilon$. Since $-\log(1-x)\le\frac43x$ for $0\le x\le\frac14$ (the function $-\log(1-x)/x$ is increasing, and equals $4\log\frac43<\frac43$ at $x=\frac14$),
+\[
+t_\epsilon\ge\frac{\Lambda}{-\log(1-\mu/n)}-1\ge\frac{3n}{4\mu}\Lambda-1\ge\frac{3n(n+1)^2}{2\pi^2}\Lambda-1\ge\frac{n^3}7\Lambda-1 .
+\]
+Thus $\E\tau\ge0.57(\frac{n^3}7\Lambda-1)\ge\frac{n^3}{13}\Lambda-1$.
+
+\emph{Upper bound.} For $1\le i\le n$, the number of visits to $i$ before $\tau_B$ of the walk started at $i$ is geometric, so $\cG(i,i)=1/\Prob_i(\tau_B<\tau_i^+)$, where $\tau_i^+$ is the return time. By the gambler's ruin formula, $\Prob_i(\tau_B<\tau_i^+)=\frac12\cdot\frac1i+\frac12\cdot\frac1{n+1-i}$, so $\cG(i,i)=\frac{2i(n+1-i)}{n+1}$ and $\Tr(\cG)=\frac2{n+1}\sum_{i=1}^ni(n+1-i)=\frac{n(n+2)}3$. Theorem~\ref{thm:B} gives $\E\tau\le\frac23n^2(n+2)\LK$.
+\end{proof}
+
+\begin{corollary}[optimality of the conjectured form for $p\ge3$]\label{cor:sharp}
+Let $p\in[3,\infty)$, so that $\beta_p=3$.
+\begin{enumerate}[label=(\alph*)]
+\item If $C>0$ and $g\colon(0,\frac12]\to(0,\infty)$ are such that $\E\tau_p(\epsilon)\le Cn^3g(\epsilon)$ for all graphs with $n$ interior vertices, all $f_0\colon V\to[0,1]$ and all $\epsilon\in(0,\frac12]$, then $g(\epsilon)\ge\frac1{13C}\log\frac1{2\epsilon}$ for every $\epsilon\in(0,\frac14]$.
+\item If $\Psi\colon\mathbb N\to(0,\infty)$ is such that $\E\tau_p(\epsilon)\le\Psi(n)\log\frac1\epsilon$ for all graphs with $n$ interior vertices, all $f_0\colon V\to[0,1]$ and all $\epsilon\in(0,\frac12]$, then $\liminf_{n\to\infty}\Psi(n)/n^3\ge\frac1{26}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Fix $\epsilon\in(0,\frac14]$. For every $n\ge\max\{33,(1510\log\frac1{2\epsilon})^{1/2}\}$, Theorem~\ref{thm:C} gives $\frac{n^3}{13}\log\frac1{2\epsilon}-1\le Cn^3g(\epsilon)$; divide by $n^3$ and let $n\to\infty$. (b) Theorem~\ref{thm:C} with $\epsilon=\frac14$ gives $\frac{n^3}{13}\log2-1\le\Psi(n)\log4$ for $n\ge33$.
+\end{proof}
+
+The same holds for the $p=\infty$ dynamics, with $\beta_\infty:=3$. For $2<p<3$ we have $\beta_p>3$, and a joint lower bound of order $n^{\beta_p}\log\frac1\epsilon$ is open (Problem~\ref{prob:joint}).
+
+\section{Reduction to a single scale: proof of Theorem~\ref{thm:D}}\label{sec:reduction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $f^\pm$ and $\tau^\pm$ be as in Lemma~\ref{lem:basic}(d), so that $\E\tau_p(\epsilon)\le\E\tau^+(\epsilon)+\E\tau^-(\epsilon)$. Let $K:=\LK$. We show $\E\tau^+(\epsilon)\le\sum_{k<K}S^+(2^{-k})$; applied to the data $1-\phi$ this gives $\E\tau^-(\epsilon)\le\sum_{k<K}S^-(2^{-k})$. We may assume that $S^+(2^{-k})<\infty$ for $k<K$. Let $\sigma_k:=\min\{t:\max_I(f^+_t-h)\le2^{-k}\}$, so $\sigma_0=0$. Suppose $\sigma_k<\infty$ a.s. Then $f^+_{\sigma_k}\le h+2^{-k}\1_I$. Let $(g_s)$ be the process started from $g_0:=h+2^{-k}\1_I$ and driven by $(v_{\sigma_k+s})_{s\ge1}$. By Lemma~\ref{lem:basic}(b), $f^+_{\sigma_k+s}\le g_s$, so $\max_I(f^+_{\sigma_k+s}-h)\le\max_I(g_s-h)$ and $\sigma_{k+1}\le\sigma_k+T'_k$, where $T'_k:=\min\{s:\max_I(g_s-h)\le2^{-k-1}\}$. By Lemma~\ref{lem:basic}(e), $\E T'_k=S^+(2^{-k})$. Hence $\sigma_{k+1}<\infty$ a.s.\ and $\E\sigma_{k+1}\le\E\sigma_k+S^+(2^{-k})$. Since $2^{-K}\le\epsilon$, $\tau^+(\epsilon)\le\sigma_K$, and the first claim follows.
+
+If $S^\pm(\delta)\le C_pn^{\beta_p}$ for all $\delta\in(0,1]$, then for $\epsilon\in(0,\frac12]$ we get $\E\tau_p(\epsilon)\le2KC_pn^{\beta_p}$, and $K\le\log_2\frac1\epsilon+1\le2\log_2\frac1\epsilon=\frac2{\log2}\log\frac1\epsilon$.
+\end{proof}
+
+\begin{problem}[single-scale bound]\label{prob:ML}
+Let $p>2$. Is there $C_p<\infty$ such that $S^\pm(\delta;G,B,\phi,p)\le C_pn^{\beta_p}$ for every graph as in Section~\ref{ss:question} with $n$ interior vertices, every $\phi\colon B\to[0,1]$ and every $\delta\in(0,1]$?
+\end{problem}
+
+\begin{remark}[cases in which the single-scale bound is known]\label{rem:known}
+(a) For $p=2$, the process started from $h+\delta\1_I$ is $h+\delta G_t$, by linearity, so $S^\pm(\delta)=\E T(\frac12)\le2n\Tr(\cG)\le2n^4$ by Step~2 of the proof of Theorem~\ref{thm:A}; with Theorem~\ref{thm:D} this gives Theorem~\ref{thm:A} up to a factor $2$. (b) The same holds for every $p$ if all interior degrees are at most $2$, with $\Tr(\cG)\le n^2$. (c) If $\phi\equiv c$ is constant, then $h\equiv c$ and, by Lemma~\ref{lem:pmean}(c), the process started from $c+\delta\1_I$ is $c+\delta G^{(p)}_t$, where $G^{(p)}_t$ is the zero-data process started from $\1_I$; hence $S^\pm(\delta)=S^\pm(1)$ for every $\delta$, and Problem~\ref{prob:ML} reduces to the fixed threshold $\delta=1$. This scaling is the mechanism behind~\cite[Corollary~1.4]{GPZ}.
+\end{remark}
+
+For $p\ne2$ and nonconstant boundary data there is no such scaling. Heuristically, for small $\delta$ and $p>2$ the dynamics started from $h+\delta\1_I$ is, to first order, a linear averaging dynamics in which $v$ gives weight proportional to $|h(v)-h(w)|^{p-2}$ to its neighbour $w$ (where these weights do not all vanish); these weights depend on the boundary data. In the simulations of Section~\ref{sec:numerics}, $S^+(2^{-k})$ exceeded $S^+(1)$ by at most about $11\%$ on the graphs we tried.
+
+% --- begin of Section 7: energy bounds for p >= 2 (self-contained; no other section depends on it) ---
+\section{Energy bounds for \texorpdfstring{$p\ge2$}{p>=2}}\label{sec:energy}
+
+In this section $p\ge2$. We prove the interior versions of the energy estimates of~\cite[Section~3]{GPZ}, in which the number of all vertices, the average degree of $G$ and the initial energy are replaced by $n=|I|$, by the average degree of $G[I]$,
+\[
+A:=2|E_I|=\sum_{v\in I}d_I(v),\qquad D:=\max\{1,A/n\}\in[1,n],
+\]
+and by a bound depending only on $|E_I|$. We prove all ingredients, including the elementary inequalities~\cite[Claims~3.4 and~3.5]{GPZ} and the Dirichlet bottleneck bound~\cite[Proposition~3.9]{GPZ}. Let
+\[
+\theta_p:=\max\Big\{\frac{3-p}{p-1},0\Big\},\qquad F_*:=F_*(n,p,D)=n^{-3}D^{-\theta_p},
+\]
+so that $F_*^{-1}=n^3D^{\theta_p}\le n^{3+\theta_p}=n^{\beta_p}$. We use the convention $0^0:=1$, and constants $c_p,C_p,\dots$ depend only on $p$.
+
+The results are as follows. For every $f_0\colon V\to[0,1]$ and $\epsilon\in(0,\frac12]$,
+\[
+\E\tau_p(\epsilon)\le2nH_n+C_pn^3D^{\theta_p}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon,
+\]
+uniformly in $B$ and in the boundary data (Theorem~\ref{thm:T2}). This is the conjecture of~\cite{ANP} up to a factor of order $\log n$, and it removes the restriction $|B|=O(|I|)$ in the discussion of~\cite{GPZ} quoted in Section~\ref{ss:known}. For constant boundary data, $\E\tau_p(\epsilon)\le nH_n+C_pn^3D^{\theta_p}(1+\log D+\log\frac1\epsilon)$ (Theorem~\ref{thm:T4}). At $p=2$, Theorem~\ref{thm:A} gives $\E\tau_2(\epsilon)\le4n^3D\LK$, and, for connected $G$, $\E\tau_2(\epsilon)\le4|V|^3D_G\LK$ and $\E\tau_2(\epsilon)\le4n|E|\Diam(G)\LK$ (Corollary~\ref{cor:F3}). Thus, at $p=2$, the logarithmic factor in~\cite[Theorem~1.3(b)]{GPZ}, discussed in~\cite[Remark~5.6]{GPZ}, can be removed, and the bound $8|I|\,|E|\Diam(G)\log(|V|/\epsilon)$ displayed in~\cite[Question~6.2]{GPZ} holds with $\log(|V|/\epsilon)$ replaced by $\LK$.
+
+\subsection{Elementary inequalities and energy identities}
+
+\begin{lemma}[{\cite[Claims~3.4 and~3.5]{GPZ}}]\label{lem:UBr}
+There are constants $0<c_1\le C_1$ and $0<c_2\le\min\{C_2,1\}$, depending only on $p$, such that for all $x,y\in\R$, with $Q(x,y):=|y|^{p-2}+|y-x|^{p-2}$,
+\begin{align}
+c_1|y-x|\,Q(x,y)&\le|U(y)-U(x)|\le C_1|y-x|\,Q(x,y),\label{eq:U}\\
+c_2(y-x)^2Q(x,y)&\le|y|^p-|x|^p-pU(x)(y-x)\le C_2(y-x)^2Q(x,y).\label{eq:Br}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $p=2$, $Q\equiv2$ and both middle terms equal $|y-x|$ and $(y-x)^2$, so $c_1=C_1=c_2=C_2=\frac12$. Let $p>2$. All terms in~\eqref{eq:U} are positively homogeneous of degree $p-1$ in $(x,y)$, and all terms in~\eqref{eq:Br} of degree $p$; so it suffices to consider $(x,y)$ on the unit circle. There the outer expressions are continuous and vanish only at the two points with $y=x$, where $x=y=\pm2^{-1/2}\ne0$; the middle expressions are continuous and positive for $y\ne x$ ($U$ is strictly increasing and $|\cdot|^p$ strictly convex). The ratio of the middle expression to $|y-x|Q$, resp.\ $(y-x)^2Q$, tends to $U'(x)/|x|^{p-2}=p-1$, resp.\ to $\frac{p(p-1)}2$, as $y\to x$. So the ratios extend to positive continuous functions on the circle and are bounded above and below by positive constants.
+\end{proof}
+
+For a profile $f$ and $v\in I$ let $R_f(v):=f(v)-m_v(f)$ and $\Delta_pf(v):=\sum_{w\in N(v)}U(f(v)-f(w))$; so $f$ is $p$-superharmonic iff $R_f\ge0$ on $I$ iff $\Delta_pf\ge0$ on $I$. For an edge $e=\{x,y\}$ with a chosen orientation let $\nabla_ef:=f(x)-f(y)$; all expressions below are independent of the orientations. Let $\mathcal D(a,b):=|a|^p-|b|^p-pU(b)(a-b)\ge0$ and $\Phi(f):=\cE_p(f)-\cE_p(h)$ for $f|_B=\phi$.
+
+\begin{lemma}[energy identities]\label{lem:identities}
+\begin{enumerate}[label=(\alph*)]
+\item If $g|_B=0$, then $\sum_{e\in E}\nabla_eg\,U(\nabla_ef)=\sum_{v\in I}g(v)\Delta_pf(v)$ for every profile $f$.
+\item If $f|_B=\phi$, then $\Phi(f)=\sum_{e\in E}\mathcal D(\nabla_ef,\nabla_eh)$.
+\item If $f^{(v)}$ is $f$ updated at $v\in I$, then $\cE_p(f)-\cE_p(f^{(v)})=\sum_{w\in N(v)}\mathcal D\big(f(v)-f(w),m_v(f)-f(w)\big)\ge0$. In particular $\cE_p(f_t)$ is nonincreasing in $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each edge $\{x,y\}$ contributes $g(x)U(f(x)-f(y))+g(y)U(f(y)-f(x))=\nabla_eg\,U(\nabla_ef)$ to $\sum_{x\in V}g(x)\sum_{y\sim x}U(f(x)-f(y))$, and the terms with $x\in B$ vanish. (b) By (a) with $g=f-h$ and $\Delta_ph=0$ on $I$, $\sum_eU(\nabla_eh)(\nabla_ef-\nabla_eh)=0$. (c) Only the edges at $v$ change, and $\sum_{w\in N(v)}U(m_v(f)-f(w))\,(f(v)-m_v(f))=0$.
+\end{proof}
+
+\begin{lemma}[energy after a warm-up]\label{lem:warmup}
+Let $f_0\colon V\to[0,1]$ and let $T_1$ be the cover time of Lemma~\ref{lem:basic}(f). Then $\Phi(f_t)\le6p|E_I|=3pA$ for every $t\ge T_1$.
+\end{lemma}
+
+\begin{proof}
+All values of $f_t$ and $h$ lie in $[0,1]$. For $e\in E_I$, with $a=\nabla_ef_t$ and $b=\nabla_eh$ in $[-1,1]$, $\mathcal D(a,b)=|a|^p+(p-1)|b|^p-pU(b)a\le2p$. For $v\in I$, the boundary edges at $v$ contribute $\Psi_v(x)-\Psi_v(y)-\Psi_v'(y)(x-y)$, where $x:=f_t(v)$, $y:=h(v)$ and $\Psi_v(z):=\sum_{b\in N(v)\cap B}|z-\phi(b)|^p$ is convex with $\Psi_v'(z)=p\sum_bU(z-\phi(b))$. Adding the nonnegative quantity $\Psi_v(y)-\Psi_v(x)-\Psi_v'(x)(y-x)$ shows that this contribution is at most $(\Psi_v'(x)-\Psi_v'(y))(x-y)$. Let $s\le t$ be the last time $v$ was updated; it exists since $t\ge T_1$, and $x=m_v(f_{s-1})$. The equations defining $m_v(f_{s-1})$ and $h(v)=m_v(h)$ give
+\[
+\Psi_v'(x)=-p\sum_{w\in N(v)\cap I}U(x-f_{s-1}(w)),\qquad\Psi_v'(y)=-p\sum_{w\in N(v)\cap I}U(y-h(w)),
+\]
+and all arguments of $U$ lie in $[-1,1]$. Hence $|\Psi_v'(x)-\Psi_v'(y)|\le2p\,d_I(v)$, and with $|x-y|\le1$ the contribution of $v$ is at most $2p\,d_I(v)$. By Lemma~\ref{lem:identities}(b), $\Phi(f_t)\le2p|E_I|+2p\sum_vd_I(v)=6p|E_I|$.
+\end{proof}
+
+\subsection{Interior Poincar\'e inequality and interior spectral gap}
+
+\begin{lemma}[interior Poincar\'e inequality]\label{lem:poincare}
+Let $q\ge1$ and $g|_B=0$. Then $|g(v)|^q\le n^{q-1}\cE_q(g)$ for $v\in I$, and
+\[
+\|g\|_q^q:=\sum_{v\in I}\deg(v)|g(v)|^q\le(1+An^{q-1})\,\cE_q(g)\le2n^qD\,\cE_q(g).
+\]
+\end{lemma}
+
+\begin{proof}
+The first claim follows from a path of length $\ell\le n$ from $v$ to $B$ and H\"older's inequality $|\sum_{j<\ell}a_j|^q\le\ell^{q-1}\sum_j|a_j|^q$. Next, the contribution of the boundary edges to $\cE_q(g)$ is $\sum_vk_v|g(v)|^q$, and by the first claim $\sum_vd_I(v)|g(v)|^q\le An^{q-1}\cE_q(g)$. Finally $A\le nD$ and $1\le n^qD$.
+\end{proof}
+
+\begin{lemma}[Dirichlet bottleneck bound~{\cite[Proposition~3.9]{GPZ}}]\label{lem:bottleneck}
+Let $w_e\ge0$ be weights on the edges and $m\colon V\to[0,\infty)$. For $S\subseteq I$ let $w(S):=\sum w_e$ over the edges with exactly one endpoint in $S$, $m(S):=\sum_{x\in S}m(x)$, and
+\[
+\Phi_B:=\min\Big\{\frac{w(S)}{m(S)}:\ \varnothing\ne S\subseteq I,\ m(S)>0\Big\}.
+\]
+Then $\sum_ew_e(\nabla_eg)^2\ge\frac{\Phi_B}n\sum_{x\in I}m(x)g(x)^2$ for every $g$ with $g|_B=0$ (if $m(I)=0$ the claim is trivial).
+\end{lemma}
+
+\begin{proof}
+Replacing $g$ by $|g|$ does not increase the left-hand side, so let $g\ge0$. Order $I$ as $u_1,\dots,u_n$ with $g(u_1)\le\dots\le g(u_n)$, let $\Delta_k:=g(u_k)-g(u_{k-1})\ge0$ with $g(u_0):=0$, and $S_k:=\{u_k,\dots,u_n\}$. Consider an edge with endpoints $u_j$ and either $u_i$ with $i<j$ or a boundary vertex (put $i=0$ then). Its contribution is $(\sum_{i<k\le j}\Delta_k)^2\ge\sum_{i<k\le j}\Delta_k^2$, and it has exactly one endpoint in $S_k$ for each $k\in(i,j]$. Hence
+\[
+\sum_ew_e(\nabla_eg)^2\ge\sum_{k=1}^n\Delta_k^2\,w(S_k)\ge\Phi_B\sum_{k=1}^n\Delta_k^2\,m(S_k)=\Phi_B\sum_{i=1}^nm(u_i)\sum_{k\le i}\Delta_k^2\ge\Phi_B\sum_{i=1}^nm(u_i)\frac{g(u_i)^2}{i},
+\]
+by Cauchy--Schwarz, $g(u_i)^2=(\sum_{k\le i}\Delta_k)^2\le i\sum_{k\le i}\Delta_k^2$. (If $m(S_k)=0$, then $w(S_k)\ge\Phi_Bm(S_k)$ holds trivially.) Finally $1/i\ge1/n$.
+\end{proof}
+
+\begin{lemma}[interior spectral gap; cf.~{\cite[Lemma~3.8]{GPZ}}]\label{lem:gap}
+Let $\prec$ be a total order on $V$, and let $a_{ij}\ge0$ be given for all adjacent $i\prec j$. Let $\alpha\in[0,1)$ and assume
+\begin{enumerate}[label=(\alph*)]
+\setcounter{enumi}{2}
+\item $\sum_{j\prec i,\,j\sim i}a_{ji}\ge\sum_{j\succ i,\,j\sim i}a_{ij}$ for every $i\in I$;
+\item if $\alpha\ge\frac12$: $a_{ij}\le a_{ik}$ whenever $i\prec j\prec k$ and $j,k\sim i$.
+\end{enumerate}
+Then for every $x\colon V\to\R$ with $x|_B=0$,
+\[
+\sum_{i\prec j,\,i\sim j}a_{ij}^\alpha(x_j-x_i)^2\ge\lambda_I\sum_{i\prec j,\,i\sim j}a_{ij}^\alpha(x_i^2+x_j^2),
+\qquad
+\lambda_I:=\begin{cases}c_\alpha n^{-2}D^{2\alpha-1},&\alpha\in[0,\frac12),\\ \frac1{5n^2},&\alpha\in[\frac12,1),\end{cases}
+\]
+with $c_0=\frac12$ and $c_\alpha=(3C_\alpha)^{-1}$, $C_\alpha:=(\frac1{1-s}+\frac12)^{1-\alpha}$, $s:=\frac\alpha{1-\alpha}$, for $\alpha\in(0,\frac12)$.
+\end{lemma}
+
+\begin{proof}
+For $\alpha=0$ all weights equal $1$ and the right-hand sum is $\sum_{v\in I}\deg(v)x_v^2$, so the claim is Lemma~\ref{lem:poincare} with $q=2$. Let $\alpha\in(0,1)$, put $w_{ij}:=a_{ij}^\alpha$ and $m(v):=\sum_{u\sim v}w_{uv}$. The right-hand sum is $\sum_{v\in I}m(v)x_v^2$, so by Lemma~\ref{lem:bottleneck} it suffices to show $m(S)\le(n\lambda_I)^{-1}w(S)$ for every nonempty $S\subseteq I$ with $m(S)>0$. Fix $S$; let $E_S$ be the set of edges with both endpoints in $S$ and $\partial_S$ the set of edges with exactly one endpoint in $S$, so that $m(S)=w(S)+2\sum_{E_S}w$. Let $\rho\colon I\to\{1,\dots,n\}$ be the rank in the restriction of $\prec$ to $I$, and $\varphi(i):=(n+1-\rho(i))/n\in(0,1]$.
+
+\emph{Claim (R):}
+\[
+\sum_{e\in\partial_S}a_e\ge\frac1n\sum_{\{i\prec j\}\in E_S}(\rho(j)-\rho(i))\,a_{ij}.
+\]
+Indeed, by (c) the sum
+\[
+\Sigma:=\sum_{i\in S}\varphi(i)\Big(\sum_{j\prec i,\,j\sim i}a_{ji}-\sum_{j\succ i,\,j\sim i}a_{ij}\Big)
+\]
+is nonnegative, and expanding it over edges gives $\sum_{\partial_S}a-\Sigma=\sum_{i\prec j,\,i\sim j}a_{ij}\gamma_{ij}$ with $\gamma_{ij}:=\1_{\partial_S}(\{i,j\})+\varphi(i)\1_S(i)-\varphi(j)\1_S(j)$. If $i,j\in S$, then $\gamma_{ij}=(\rho(j)-\rho(i))/n>0$. If exactly one endpoint is in $S$, then $\gamma_{ij}$ is $1+\varphi(i)$ or $1-\varphi(j)$, which are $\ge0$. Otherwise $\gamma_{ij}=0$. This proves (R). We also have $w(S)=\sum_{\partial_S}a^\alpha\ge(\sum_{\partial_S}a)^\alpha$.
+
+\emph{Case $\alpha<\frac12$.} By H\"older's inequality with exponents $\frac1{1-\alpha}$ and $\frac1\alpha$, and by (R),
+\[
+\sum_{E_S}a_{ij}^\alpha\le\Big(\sum_{E_S}(\rho(j)-\rho(i))^{-s}\Big)^{1-\alpha}\Big(\sum_{E_S}(\rho(j)-\rho(i))a_{ij}\Big)^\alpha\le F^{1-\alpha}\,n^\alpha\,w(S),
+\]
+where $F:=\sum_{E_S}(\rho(j)-\rho(i))^{-s}$. At most $n$ edges of $E_I$ have a given rank gap $k\ge1$, and $|E_I|=A/2\le nD/2$. So $F\le n\sum_{k=1}^{\lfloor D\rfloor}k^{-s}+\frac{nD}2D^{-s}\le(\frac1{1-s}+\frac12)nD^{1-s}$, using $\sum_{k\le D}k^{-s}\le1+\int_1^Dx^{-s}dx\le\frac{D^{1-s}}{1-s}$. Since $(1-s)(1-\alpha)=1-2\alpha$, we get $\sum_{E_S}w\le C_\alpha nD^{1-2\alpha}w(S)$, and as $C_\alpha nD^{1-2\alpha}\ge1$, $m(S)\le(1+2C_\alpha nD^{1-2\alpha})w(S)\le3C_\alpha nD^{1-2\alpha}w(S)$.
+
+\emph{Case $\alpha\ge\frac12$.} For $i\in S$ let $d_i^+$ be the number of edges $\{i,j\}\in E_S$ with $i\prec j$, and list these $j$ as $j_1\prec\dots\prec j_{d}$, $d=d_i^+$. The rank gaps $g_r:=\rho(j_r)-\rho(i)$ are distinct positive integers increasing in $r$, so $\sum_rg_r\ge\frac{d(d+1)}2$, and $a_{ij_r}$ is nondecreasing in $r$ by (d). By Chebyshev's sum inequality, $\sum_rg_ra_{ij_r}\ge\frac1d(\sum_rg_r)(\sum_ra_{ij_r})\ge\frac{d+1}2\sum_ra_{ij_r}$. Summing over $i$, $\sum_{E_S}d_i^+a_{ij}\le2\sum_{E_S}(\rho(j)-\rho(i))a_{ij}\le2n\sum_{\partial_S}a$, where each edge $\{i\prec j\}$ of $E_S$ is labelled by its lower endpoint $i$. By H\"older's inequality, using $\frac\alpha{1-\alpha}\ge1$ and $\sum_{E_S}(d_i^+)^{-1}\le|S|\le n$,
+\[
+\sum_{E_S}a_{ij}^\alpha\le\Big(\sum_{E_S}(d_i^+)^{-\frac\alpha{1-\alpha}}\Big)^{1-\alpha}\Big(\sum_{E_S}d_i^+a_{ij}\Big)^\alpha\le n^{1-\alpha}(2n)^\alpha\Big(\sum_{\partial_S}a\Big)^\alpha\le2n\,w(S).
+\]
+Hence $m(S)\le(1+4n)w(S)\le5n\,w(S)$.
+\end{proof}
+
+\subsection{Energy decay and the interior bound}
+
+\begin{proposition}[interior energy decay; cf.~{\cite[Proposition~3.2]{GPZ}}]\label{prop:decay}
+There is $\kappa_p>0$ such that the following holds for every graph as in Section~\ref{ss:question} and every $\phi\colon B\to\R$. Let $f$ be $p$-superharmonic in $I$ with $f|_B=\phi$ and $f\ge h$, and let $f^\sharp$ be $f$ updated at a uniformly random vertex of $I$. Then
+\[
+\E\big[\Phi(f)-\Phi(f^\sharp)\big]\ge\kappa_pF_*\,\Phi(f).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $g:=f-h\ge0$, $R:=R_f\ge0$ on $I$ and $R|_B:=0$. Put
+\[
+X_1:=\sum_{v\in I}g(v)R(v)\!\!\sum_{w\in N(v)}\!\!|\nabla_{vw}f|^{p-2},\qquad X_2:=\sum_{v\in I}\deg(v)g(v)R(v)^{p-1},
+\]
+\[
+Y_1:=\sum_{e\in E}(\nabla_eg)^2|\nabla_ef|^{p-2},\qquad Y_2:=\cE_p(g),
+\]
+\[
+Z_1:=\sum_{v\in I}R(v)^2\!\!\sum_{w\in N(v)}\!\!|\nabla_{vw}f|^{p-2},\qquad Z_2:=\sum_{v\in I}\deg(v)R(v)^p .
+\]
+(i) For $v\in I$, $\Delta_pf(v)=\sum_{w\in N(v)}[U(f(v)-f(w))-U(m_v(f)-f(w))]$, and~\eqref{eq:U} with $y=f(v)-f(w)$, $x=m_v(f)-f(w)$, $y-x=R(v)$ gives $\Delta_pf(v)\le C_1(R(v)\sum_w|\nabla_{vw}f|^{p-2}+\deg(v)R(v)^{p-1})$. Multiplying by $g(v)\ge0$ and summing, $\sum_vg(v)\Delta_pf(v)\le C_1(X_1+X_2)$. On the other hand, by Lemma~\ref{lem:identities}(a) and $\Delta_ph=0$ on $I$, $\sum_vg(v)\Delta_pf(v)=\sum_e\nabla_eg\,(U(\nabla_ef)-U(\nabla_eh))$, and~\eqref{eq:U} with $y=\nabla_ef$, $x=\nabla_eh$ bounds each term below by $c_1(\nabla_eg)^2(|\nabla_ef|^{p-2}+|\nabla_eg|^{p-2})$. Hence $c_1(Y_1+Y_2)\le C_1(X_1+X_2)$.
+
+(ii) By Lemma~\ref{lem:identities}(c) and~\eqref{eq:Br}, updating $v$ decreases $\Phi$ by at least $c_2(R(v)^2\sum_w|\nabla_{vw}f|^{p-2}+\deg(v)R(v)^p)$, so $\E[\Phi(f)-\Phi(f^\sharp)]\ge\frac{c_2}n(Z_1+Z_2)$.
+
+(iii) By Lemma~\ref{lem:identities}(b) and~\eqref{eq:Br}, $c_2(Y_1+Y_2)\le\Phi(f)\le C_2(Y_1+Y_2)$.
+
+Thus $X_1+X_2\ge\frac{c_1}{C_1C_2}\Phi(f)$, and $X_i\ge c'\Phi(f)$ for some $i\in\{1,2\}$, where $c':=\frac{c_1}{2C_1C_2}$. We may assume $\Phi(f)>0$.
+
+\emph{Case $X_1\ge c'\Phi(f)$.} Order $V$ by $f$ (ties broken arbitrarily) and put $a_{ij}:=(f(j)-f(i))^{p-1}$ for adjacent $i\prec j$, and $\alpha:=\frac{p-2}{p-1}$, so that $a_{ij}^\alpha=|\nabla f|^{p-2}$ on the edge $\{i,j\}$. Condition (c) of Lemma~\ref{lem:gap} reads $\Delta_pf(i)\ge0$, and (d) holds since $f(j)\le f(k)$ for $j\prec k$. By Lemma~\ref{lem:gap} with $x=g$, $Y_1\ge\lambda_IQ$, where $Q:=\sum_{v\in I}g(v)^2\sum_w|\nabla_{vw}f|^{p-2}$. For $p\in[2,3)$ we have $\alpha<\frac12$ and $D^{1-2\alpha}=D^{\theta_p}$; for $p\ge3$, $\alpha\ge\frac12$ and $\theta_p=0$. So $\lambda_I=c_\lambda n^{-2}D^{-\theta_p}$ with $c_\lambda>0$ depending only on $p$. By Cauchy--Schwarz, $X_1\le(QZ_1)^{1/2}$, hence
+\[
+c'\Phi(f)\le X_1\le\Big(\frac{Y_1Z_1}{\lambda_I}\Big)^{1/2}\le\Big(\frac{\Phi(f)Z_1}{c_2\lambda_I}\Big)^{1/2},
+\]
+so $Z_1\ge c'^2c_2\lambda_I\Phi(f)$ and $\E[\Phi(f)-\Phi(f^\sharp)]\ge c'^2c_2^2c_\lambda F_*\Phi(f)$.
+
+\emph{Case $X_2\ge c'\Phi(f)$.} By H\"older's inequality for the measure $\deg$ on $I$, Lemma~\ref{lem:poincare} with $q=p$, and (iii),
+\[
+X_2\le\|g\|_pZ_2^{1-1/p}\le(2n^pD\,Y_2)^{1/p}Z_2^{1-1/p}\le\big(2n^pD\Phi(f)/c_2\big)^{1/p}Z_2^{1-1/p}.
+\]
+Hence $Z_2\ge c'^{p/(p-1)}(c_2/(2n^pD))^{1/(p-1)}\Phi(f)$, and by (ii)
+\[
+\E[\Phi(f)-\Phi(f^\sharp)]\ge c''\,n^{-\frac{2p-1}{p-1}}D^{-\frac1{p-1}}\Phi(f).
+\]
+Since $D\le n$, we have $n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\le n^3D^{\theta_p}$: for $p\in[2,3)$ the ratio of the right side to the left side is $(n/D)^{(p-2)/(p-1)}\ge1$, and for $p\ge3$ it is $n^{(p-2)/(p-1)}D^{-1/(p-1)}\ge n^{(p-3)/(p-1)}\ge1$. So the decrease is at least $c''F_*\Phi(f)$, and $\kappa_p:=\min\{c'^2c_2^2c_\lambda,c''\}$ works.
+\end{proof}
+
+\begin{theorem}[interior-only bound]\label{thm:T2}
+For every $p\ge2$ there are $C_p,C_p'$ such that for every graph as in Section~\ref{ss:question}, every $f_0\colon V\to[0,1]$ and every $\epsilon\in(0,\frac12]$,
+\[
+\E\tau_p(\epsilon)\le2nH_n+C_pF_*(n,p,D)^{-1}\log\frac{2n}\epsilon\le C_p'n^{\beta_p}\log\frac{2n}\epsilon .
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:basic}(d) it suffices to show $\E\tau^+(\epsilon)\le nH_n+C_pF_*^{-1}\log\frac{2n}\epsilon$ for all boundary data $\phi\colon B\to[0,1]$, since $\tau^-(\epsilon;\phi)=\tau^+(\epsilon;1-\phi)$. Let $(f_t)$ be the process $f^+$; it is $p$-superharmonic, nonincreasing and $\ge h$. By Lemma~\ref{lem:warmup}, $\Phi(f_{T_1})\le3pA\le3pnD$. By Proposition~\ref{prop:decay}, $\E[\Phi(f_{t+1})\mid\cF_t]\le(1-\kappa_pF_*)\Phi(f_t)$ for every $t$; decomposing over the events $\{T_1+s=t\}\in\cF_t$ gives $\E\Phi(f_{T_1+s+1})\le(1-\kappa_pF_*)\E\Phi(f_{T_1+s})$, hence $\E\Phi(f_{T_1+s})\le(1-\kappa_pF_*)^s\,3pnD$. If $\max_I(f_t-h)>\epsilon$, then by (iii) in the proof of Proposition~\ref{prop:decay} and Lemma~\ref{lem:poincare}, $\Phi(f_t)\ge c_2\cE_p(f_t-h)>c_2\epsilon^pn^{1-p}$. By Markov's inequality,
+\[
+\Prob(\tau^+(\epsilon)>T_1+s)\le\frac{3pnD\,n^{p-1}}{c_2\epsilon^p}(1-\kappa_pF_*)^s\le A_0e^{-\kappa_pF_*s},\qquad A_0:=\frac{3pn^{p+1}}{c_2\epsilon^p}\ge1 .
+\]
+Hence, with $a:=\kappa_pF_*\le1$ (we may take $\kappa_p\le1$),
+\[
+\E(\tau^+(\epsilon)-T_1)_+=\sum_{s\ge0}\Prob(\tau^+(\epsilon)>T_1+s)\le1+\int_0^\infty\min\{1,A_0e^{-ax}\}dx=1+\frac{\log A_0+1}a\le\frac{\log A_0+2}a .
+\]
+Finally $\log A_0+2\le C\log\frac{2n}\epsilon$ with $C$ depending only on $p$, because $\log\frac{2n}\epsilon\ge\log4>1$; and $\E T_1=nH_n$. The second inequality of the theorem follows from $F_*^{-1}\le n^{\beta_p}$ and $nH_n\le n(1+\log n)$.
+\end{proof}
+
+\subsection{Constant boundary data}
+
+\begin{lemma}[Nash-type drift]\label{lem:nash}
+Let $\phi\equiv0$, and let $G\colon V\to[0,1]$ be $p$-superharmonic in $I$ with $G|_B=0$ and $\cE:=\cE_p(G)\le3pA$, where $A\ge2$. Let $G^\sharp$ be $G$ updated at a uniformly random vertex of $I$. Then $\E[\cE_p(G)-\cE_p(G^\sharp)]\ge r(\cE)$, where
+\[
+r(x):=\frac cn\min\Big\{\max\big(\lambda_Ix,\ x^{1+2/p}A_1^{-2/p}\big),\ \max\big(\kappa x,\ x^{p/(p-1)}A_2^{-1/(p-1)}\big)\Big\},
+\]
+$\kappa:=(2n^pD)^{-1/(p-1)}$, $A_1:=(3p+2)^{p/2}A$, $A_2:=(3p+1)A$, $\lambda_I=c_\lambda n^{-2}D^{-\theta_p}$ is as in the proof of Proposition~\ref{prop:decay}, and $c:=c_2\min\{(4C_1^2)^{-1},(2C_1)^{-p/(p-1)}\}$.
+\end{lemma}
+
+\begin{proof}
+Here $h=0$, so we use the notation of the proof of Proposition~\ref{prop:decay} with $f=g=G$. By Lemma~\ref{lem:identities}(a), $\cE=\sum_e\nabla_eG\,U(\nabla_eG)=\sum_{v\in I}G(v)\Delta_pG(v)\le C_1(X_1+X_2)$ by step (i). By step (ii), the expected decrease is at least $\frac{c_2}n(Z_1+Z_2)$.
+
+If $X_1\ge\cE/(2C_1)$: by Cauchy--Schwarz $Z_1\ge X_1^2/Q\ge\cE^2/(4C_1^2Q)$, with $Q=\sum_e|\nabla_eG|^{p-2}(G(x)^2+G(y)^2)$ (sum over edges $e=\{x,y\}$). First, Lemma~\ref{lem:gap}, applied as in the proof of Proposition~\ref{prop:decay}, gives $\cE=Y_1\ge\lambda_IQ$. Second, the boundary edges contribute $\sum_{\{v,b\}\in\partial E}G(v)^p\le\cE$ to $Q$, and since $G\le1$ and by H\"older's inequality on $E_I$, the interior edges contribute at most $2\sum_{E_I}|\nabla_eG|^{p-2}\le2|E_I|^{2/p}\cE^{1-2/p}$. Using $\cE=\cE^{2/p}\cE^{1-2/p}\le(3pA)^{2/p}\cE^{1-2/p}$ and $2|E_I|^{2/p}=2^{1-2/p}A^{2/p}$, we get $Q\le(3p+2)A^{2/p}\cE^{1-2/p}=A_1^{2/p}\cE^{1-2/p}$. Hence $Z_1\ge(4C_1^2)^{-1}\max\{\lambda_I\cE,\cE^{1+2/p}A_1^{-2/p}\}$.
+
+If $X_2\ge\cE/(2C_1)$: by H\"older, $X_2\le P^{1/p}Z_2^{1-1/p}$ with $P:=\sum_{v\in I}\deg(v)G(v)^p$. By Lemma~\ref{lem:poincare}, $P\le2n^pD\cE$; also $P\le\cE+A\le A_2$, since the boundary edges contribute $\sum_vk_vG(v)^p\le\cE$ and $\sum_vd_I(v)G(v)^p\le A$. Hence
+\[
+Z_2\ge\Big(\frac{\cE}{2C_1}\Big)^{\frac p{p-1}}P^{-\frac1{p-1}}\ge(2C_1)^{-\frac p{p-1}}\max\Big\{\kappa\cE,\ \cE^{\frac p{p-1}}A_2^{-\frac1{p-1}}\Big\}.
+\]
+
+In either case the expected decrease is at least $r(\cE)$.
+\end{proof}
+
+\begin{lemma}[hitting time under a monotone drift]\label{lem:drift}
+Let $(X_t)_{t\ge0}$ be nonnegative, nonincreasing and adapted to $(\cF_t)$, let $\sigma$ be a stopping time with $\sigma<\infty$ a.s., and let $0<a\le x_0$ with $X_\sigma\le x_0$. Let $r\colon[a,x_0]\to(0,\infty)$ be nondecreasing with $\E[X_t-X_{t+1}\mid\cF_t]\ge r(X_t)$ a.s.\ on $\{\sigma\le t,\ X_t\ge a\}$ for every $t$. Then $T_a:=\min\{t\ge\sigma:X_t<a\}$ satisfies
+\[
+\E[T_a-\sigma]\le\int_a^{x_0}\frac{dx}{r(x)}+\frac a{r(a)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q(z):=1/r(a)$ for $z<a$ and $q(z):=1/r(z)$ for $a\le z\le x_0$; $q$ is nonincreasing and bounded. Let $\Psi(x):=\int_a^xq(z)\,dz$ for $0\le x\le x_0$, so $\Psi\ge-a/r(a)$. For $a\le x\le x_0$ and $0\le y\le x$, $\Psi(x)-\Psi(y)=\int_y^xq\ge(x-y)/r(x)$. Hence on $\{\sigma\le t<T_a\}$ we have $X_t\ge a$, $X_{t+1}\le X_t\le x_0$, and $\E[\Psi(X_t)-\Psi(X_{t+1})\mid\cF_t]\ge\E[X_t-X_{t+1}\mid\cF_t]/r(X_t)\ge1$. For $s\ge0$ let $\varrho_s:=(\sigma+s)\wedge T_a$ and $W_s:=\Psi(X_{\varrho_s})+\varrho_s-\sigma$. On $\{\varrho_s=T_a\}$, $W_{s+1}=W_s$; on $\{\varrho_s=\sigma+s<T_a\}$, decomposing over $\{\sigma+s=t\}$ gives $\E[W_{s+1}-W_s\mid\cF_{\varrho_s}]\le0$. So $\E W_s\le\E\Psi(X_\sigma)\le\Psi(x_0)$, whence $\E[\varrho_s-\sigma]\le\Psi(x_0)+a/r(a)$. Letting $s\to\infty$ shows $T_a<\infty$ a.s.\ and, by monotone convergence, the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:integral}
+For $\lambda,\gamma,A',a>0$: $\displaystyle\int_a^\infty\frac{dx}{\max\{\lambda x,\,x^{1+\gamma}A'^{-\gamma}\}}\le\frac1\lambda\Big(\frac1\gamma+\log_+\frac{\lambda^{1/\gamma}A'}{a}\Big)$.
+\end{lemma}
+
+\begin{proof}
+The two expressions cross at $x_c:=\lambda^{1/\gamma}A'$; the maximum is $\lambda x$ for $x\le x_c$ and $x^{1+\gamma}A'^{-\gamma}$ for $x\ge x_c$. If $a<x_c$, the integral equals $\frac1\lambda\log\frac{x_c}a+A'^\gamma\frac{x_c^{-\gamma}}\gamma=\frac1\lambda(\log\frac{x_c}a+\frac1\gamma)$; if $a\ge x_c$, it is at most $\frac1{\gamma\lambda}$.
+\end{proof}
+
+\begin{theorem}[constant boundary data]\label{thm:T4}
+For every $p\ge2$ there is $C_p$ such that for every graph as in Section~\ref{ss:question}, every constant boundary data $\phi\equiv c\in[0,1]$, every $f_0\colon V\to[0,1]$ with $f_0|_B=c$ and every $\epsilon\in(0,\frac12]$,
+\[
+\E\tau_p(\epsilon)\le nH_n+C_pF_*(n,p,D)^{-1}\Big(1+\log D+\log\frac1\epsilon\Big).
+\]
+\end{theorem}
+
+\begin{proof}
+Here $h\equiv c$, and by Lemma~\ref{lem:pmean}(c), $u_t:=f_t-c$ is the zero-data process started from $u_0\in[-1,1]^V$. Let $(G_t)$ be the zero-data process started from $\1_I$ with the same updates. By Lemma~\ref{lem:basic}(b), applied to $u$ and to $-u$, $|u_t|\le G_t$, so $\tau_p(\epsilon)\le T:=\min\{t:\max_IG_t\le\epsilon\}$. If $A=0$, every interior vertex has only boundary neighbours, so $G_t=0$ for $t\ge T_1$ and $\E T\le nH_n$. Let $A\ge2$, and put $X_t:=\cE_p(G_t)$, which is nonincreasing (Lemma~\ref{lem:identities}(c)). By Lemma~\ref{lem:warmup}, $X_t\le x_0:=3pA$ for $t\ge T_1$, so by Lemma~\ref{lem:nash}, $\E[X_t-X_{t+1}\mid\cF_t]\ge r(X_t)$ for $t\ge T_1$. Let $a:=\epsilon^pn^{1-p}\le1<x_0$. If $X_t<a$, then $\max_IG_t<\epsilon$ by Lemma~\ref{lem:poincare}; hence $T\le T_a$, and Lemma~\ref{lem:drift} with $\sigma=T_1$ gives
+\[
+\E T\le nH_n+\int_a^{x_0}\frac{dx}{r(x)}+\frac a{r(a)} .
+\]
+Using $1/\min\{u,v\}\le1/u+1/v$ and Lemma~\ref{lem:integral}, $\int_a^{x_0}\frac{dx}{r(x)}\le\frac nc(J_1+J_2)$ with the following bounds.
+
+For $J_1$ take $\lambda=\lambda_I$, $\gamma=\frac2p$, $A'=A_1$. Then, using $A\le nD$ and $D^{-p\theta_p/2}\le1$, $\lambda_I^{p/2}A_1/a=c_\lambda^{p/2}(3p+2)^{p/2}n^{-p}D^{-p\theta_p/2}An^{p-1}\epsilon^{-p}\le C_pD\epsilon^{-p}$, so
+\[
+\frac ncJ_1\le\frac{n\cdot n^2D^{\theta_p}}{c\,c_\lambda}\Big(\frac p2+\log_+(C_pD\epsilon^{-p})\Big)\le C_p'F_*^{-1}\Big(1+\log D+\log\frac1\epsilon\Big).
+\]
+For $J_2$ take $\lambda=\kappa$, $\gamma=\frac1{p-1}$, $A'=A_2$. Then $\kappa^{p-1}A_2/a=\frac{(3p+1)An^{p-1}}{2n^pD\epsilon^p}\le\frac{3p+1}2\epsilon^{-p}$, and $n/\kappa=2^{1/(p-1)}n^{\frac{2p-1}{p-1}}D^{\frac1{p-1}}\le2^{1/(p-1)}F_*^{-1}$ (as in the proof of Proposition~\ref{prop:decay}), so $\frac ncJ_2\le C_p''F_*^{-1}(1+\log\frac1\epsilon)$. Finally $r(a)\ge\frac cn\min\{\lambda_Ia,\kappa a\}$, so $\frac a{r(a)}\le\frac nc(\lambda_I^{-1}+\kappa^{-1})\le C_p'''F_*^{-1}$.
+\end{proof}
+
+For bounded $D$ and $p\ge3$, Theorem~\ref{thm:T4} gives $\E\tau_p(\epsilon)\le C_pn^3\log\frac2\epsilon$, the conjectured form; in general it gives the conjecture for constant data up to the factor $1+\log D\le1+\log n$.
+
+\subsection{Consequences at \texorpdfstring{$p=2$}{p=2}}
+
+\begin{corollary}\label{cor:F3}
+Let $p=2$ and $\epsilon\in(0,1)$. For every graph as in Section~\ref{ss:question} and every $f_0\colon V\to[0,1]$,
+\[
+\E\tau_2(\epsilon)\le2n^2(1+2|E_I|)\LK\le4n^3D\LK
+\quad\text{and}\quad
+\E\tau_2(\epsilon)\le4n|E|\max_{v\in I}\dist(v,B)\LK .
+\]
+If $G$ is connected, then $\max_{v\in I}\dist(v,B)\le\Diam(G)$, and $n^3D\le N^3D_G$, where $N=|V|$ and $D_G=2|E|/N$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:green}(c), $\cG(v,v)\le1+n\,d_I(v)$ for every $v\in I$, so $\Tr(\cG)\le n+nA=n(1+2|E_I|)\le2n^2D$, since $n\le n^2D$ and $A\le nD$; apply Theorem~\ref{thm:A}. Also $\cG(v,v)=\deg(v)\rho(v)\le\deg(v)\dist(v,B)$, so $\Tr(\cG)\le\max_v\dist(v,B)\sum_{v\in I}\deg(v)\le2|E|\max_v\dist(v,B)$. Finally, let $G$ be connected. If $D=A/n$, then $n^3D=2n^2|E_I|\le2N^2|E|=N^3D_G$. If $D=1$, then $n^3\le N^3\le N^3D_G$, since $|E|\ge N-1\ge N/2$ (note $N\ge2$).
+\end{proof}
+
+In terms of $N$ and $D_G$, the bound $4N^3D_G\LK$ is sharp at fixed $\epsilon$ up to a constant factor: at $p=2$ the lower bound of~\cite[Theorem~1.3]{GPZ} provides, for $N\ge C$ and $2\le D\le N$, graphs with $|V|\le N$ and $D_G\le D$ on which $\tau_2(\frac12)\ge cN^3D$ for every update sequence; these instances have a single boundary vertex~\cite[Theorem~4.2]{GPZ}.
+
+\subsection{Numerical evidence for this section}
+
+The following was observed in simulations (evidence only; the setup is described in Section~\ref{sec:numerics}). For $p=3$, take $\Lambda_{8,8}$ ($n=16$), with boundary value $0$ at $b$, and attach $k$ additional boundary vertices with independent uniform values in $[0,1]$, each to a uniformly random interior vertex. The estimates of $\E\tau^+(\frac14)$ (400 runs each) were $4569$, $580$, $142$, $53.3$, $55.9$, $53.7$ for $k=0,1,10,100,10^3,10^4$, and those of $\E\tau^-(\frac14)$ were $0$, $213$, $121$, $53.4$, $54.8$, $52.0$; for comparison $nH_n=54.1$. So the times do not grow with $|B|$, as Theorem~\ref{thm:T2} predicts, whereas $|V|$ grows to $10^4$. For constant data on the clique $K_m$ with one boundary edge ($n=m$, $D=m-1$) at $p=3$, with $f_0=\1_I$, the estimates of $\E\tau_3(\frac12)/m^2$ (200 runs each) were $1.90$, $1.70$, $1.49$, $1.33$ for $m=8,16,32,64$, far below the bound of Theorem~\ref{thm:T4} on this graph. We do not know whether the factor $1+\log D$ in Theorem~\ref{thm:T4} is needed.
+% --- end of Section 7 ---
+
+\section{Numerical evidence}\label{sec:numerics}
+
+This section is numerical evidence only; no proof uses it. We simulated the exact dynamics~\eqref{eq:dyn}. The $p$-means were computed by a safeguarded Newton--bisection method to accuracy $10^{-14}$ relative to the range of the neighbouring values (the average was used when $p=2$ or the degree is at most $2$), $p$-harmonic extensions by Gauss--Seidel sweeps until the largest change was below $10^{-13}$, and $\Tr(\cG)$ and $t_B$ by dense linear algebra. All $\pm$ values are one standard error. The scripts, the commands and the complete outputs accompany the source of this paper.
+
+\emph{Theorem~\ref{thm:A}.} Table~\ref{tab:p2} concerns $p=2$, $\phi=0$ and $f_0=\1_I$, for which $\tau_2(\epsilon)=T(\epsilon)$. On $\Lambda_{m,m}$ the computed $t_B$ agrees with Lemma~\ref{lem:lollipop}, and $\E\tau_2(\frac12)/n^4$ was $0.103$, $0.094$, $0.090$ for $n=16,32,64$, in line with the order $n^4$. The ``two-terminal clique--path graph'' has the same interior as $\Lambda_{m,m}$, but a second boundary vertex adjacent to the clique vertex $c_1$. This lets the walk leave the clique quickly, so there $\Tr(\cG)$ and $t_B$ are of order $n^2$, and this graph does not exhibit growth of order $n^4$. In all cases the ratio $\E\tau_2(\epsilon)/(2n\Tr(\cG)\LK)$ was between $0.23$ and $0.38$, and $\E\tau_2(\frac12)/(nt_B)$ was between $0.69$ and $0.76$; Proposition~\ref{prop:hitlower} gives $\ge\frac14$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrcccc}
+\toprule
+graph & $n$ & $\Tr(\cG)$ & $t_B$ & $\E\tau_2(\frac12)$ & ratio & ratio at $\epsilon=2^{-8}$ & $\frac{\E\tau_2(1/2)}{nt_B}$\\
+\midrule
+$\Lambda_{8,8}$ & 16 & 597.2 & 592 & $6719.6\pm6.5$ & 0.352 & 0.331 & 0.709\\
+$\Lambda_{16,16}$ & 32 & 4397.1 & 4384 & $98244\pm25$ & 0.349 & 0.339 & 0.700\\
+$\Lambda_{32,32}$ & 64 & 33885.1 & 33856 & $1509172\pm99$ & 0.348 & 0.343 & 0.697\\
+two-terminal, $m=8$ & 16 & 95.5 & 66.7 & $775.8\pm2.2$ & 0.254 & 0.233 & 0.727\\
+two-terminal, $m=16$ & 32 & 362.1 & 258.9 & $5858.5\pm6.6$ & 0.253 & 0.244 & 0.707\\
+two-terminal, $m=32$ & 64 & 1407.4 & 1026.9 & $45952\pm18$ & 0.255 & 0.251 & 0.699\\
+path, one end in $B$ & 16 & 256 & 256 & $3092.9\pm4.8$ & 0.378 & 0.293 & 0.755\\
+path, one end in $B$ & 32 & 1024 & 1024 & $24807\pm13$ & 0.379 & 0.293 & 0.757\\
+path, one end in $B$ & 64 & 4096 & 4096 & $198566\pm38$ & 0.379 & 0.293 & 0.757\\
+$K_m$ + one boundary edge & 16 & 269.1 & 256 & $2879.4\pm2.9$ & 0.334 & 0.329 & 0.703\\
+$K_m$ + one boundary edge & 32 & 1053.1 & 1024 & $22820\pm8$ & 0.339 & 0.337 & 0.696\\
+$K_m$ + one boundary edge & 64 & 4157.0 & 4096 & $181958\pm22$ & 0.342 & 0.341 & 0.694\\
+\bottomrule
+\end{tabular}
+\caption{$p=2$, $\phi=0$, $f_0=\1_I$, $400$ runs per graph (numerical evidence only). ``Ratio'' is $\E\tau_2(\epsilon)/(2n\Tr(\cG)\LK)$, at most $1$ by Theorem~\ref{thm:A}; ``two-terminal'' is the clique--path graph with $m=L$ and two boundary vertices described in the text.}
+\label{tab:p2}
+\end{table}
+
+\emph{Theorem~\ref{thm:C}.} Table~\ref{tab:cycle} concerns the cycle with one boundary vertex. In all cases, the differences $\E\tau(2^{-k-1})-\E\tau(2^{-k})$ for $k\ge2$ were nearly constant, and the slope $(\E\tau(2^{-14})-\E\tau(2^{-10}))/(4\log2)$ agreed with $n/\mu\approx2n(n+1)^2/\pi^2$ to within $0.1\%$ for $n=33,64,128,256$. This suggests $\E\tau(\epsilon)=\frac n\mu\log\frac1\epsilon+O(n^3)$. The constant $\frac1{13}$ in Theorem~\ref{thm:C} is smaller than the observed constant $2/\pi^2\approx0.203$ by a factor of about $2.6$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rlrrr}
+\toprule
+$n$ & $\epsilon$ & $\E\tau(\epsilon)$ & lower bound of Thm.~\ref{thm:C} & upper bound of Thm.~\ref{thm:C}\\
+\midrule
+64 & $2^{-2}$ & $89255\pm24$ & 13976 & 360448\\
+64 & $2^{-4}$ & $165196\pm29$ & 41931 & 720896\\
+64 & $2^{-14}$ & $545086\pm51$ & -- & 2523136\\
+128 & $2^{-2}$ & $702657\pm62$ & 111817 & 2839893\\
+128 & $2^{-8}$ & $2498010\pm115$ & 782726 & 11359573\\
+128 & $2^{-14}$ & $4293195\pm153$ & 1453634 & 19879253\\
+256 & $2^{-2}$ & $5577737\pm192$ & 894544 & 22544384\\
+256 & $2^{-8}$ & $19828259\pm344$ & 6261811 & 90177536\\
+256 & $2^{-14}$ & $34077800\pm422$ & 11629079 & 157810688\\
+\bottomrule
+\end{tabular}
+\caption{Cycle $C_{n+1}$ with one boundary vertex, $f_0=\1_I$, $400$ runs (numerical evidence only). The times are the same for every $p\in(1,\infty]$. ``--'': $\epsilon$ outside the range of Theorem~\ref{thm:C}.}
+\label{tab:cycle}
+\end{table}
+
+\emph{Single scales.} For $p\in\{2.5,3,4\}$ we estimated $S^+(2^{-k})$ for $k=0,\dots,10$ (200 runs per scale) on four families with nonconstant boundary data and $n\in\{15,16,31,32,63,64\}$: the two-terminal clique--path graphs with boundary values $0$ at the path end and $1$ at the clique; brooms (a path of $L$ interior vertices whose first vertex is adjacent to a boundary vertex with value $0$ and whose last vertex, the hub, is adjacent to $L$ further interior vertices, each of which is also adjacent to a common second boundary vertex with value $1$); complete binary trees of depth $3,4,5$, each leaf having its own boundary neighbour with a uniform random value; and dumbbells (two cliques joined by a path, boundary values $0$ and $1$ at the two cliques). The largest ratio $\max_kS^+(2^{-k})/S^+(1)$ was $1.108$ (two-terminal graph, $p=4$, $n=16$); see Table~\ref{tab:scale}. For constant data, $S^+(2^{-k})=S^+(1)$ by Remark~\ref{rem:known}(c), and the simulations on $\Lambda_{m,m}$ ($m=8,16,32$) reproduced this within $0.5\%$, i.e.\ within sampling error.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+family ($n=16$ or $15$, $32$ or $31$, $64$ or $63$) & $p=2.5$ & $p=3$ & $p=4$\\
+\midrule
+two-terminal clique--path, data $(0,1)$ & 1.066, 1.083, 1.074 & 1.094, 1.096, 1.060 & 1.108, 1.090, 1.041\\
+broom, data $(0,1)$ & 1.024, 1.009, 1.004 & 1.029, 1.014, 1.005 & 1.040, 1.021, 1.007\\
+binary tree, random leaf data & 1.000, 1.000, 1.000 & 1.000, 1.000, 1.000 & 1.000, 1.000, 1.000\\
+dumbbell, data $(0,1)$ & 1.051, 1.048, 1.048 & 1.078, 1.072, 1.067 & 1.087, 1.091, 1.074\\
+\bottomrule
+\end{tabular}
+\caption{$\max_{0\le k\le10}S^+(2^{-k})/S^+(1)$ (numerical evidence only). For the trees the maximum is attained at $k=0$.}
+\label{tab:scale}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[the conjecture]
+Prove or disprove the conjecture of Amir, Nazarov and Peres (Remark~\ref{rem:reading}) for some $p>2$. By Theorem~\ref{thm:D} it would follow from a positive answer to Problem~\ref{prob:ML}.
+\end{problem}
+
+\begin{problem}[joint lower bounds]\label{prob:joint}
+For $2\le p<3$, is there a family of graphs with $n$ interior vertices on which $\E\tau_p(\epsilon)\ge c_pn^{\beta_p}\log\frac1\epsilon$ for all $\epsilon$ in a range $[e^{-c_pn^{a}},\frac14]$ with $a>0$? At $p=2$, Theorem~\ref{thm:A} gives order $n^4$ at fixed $\epsilon$ and Theorem~\ref{thm:C} gives $n^3\log\frac1\epsilon$; a natural candidate for $n^4\log\frac1\epsilon$ is the lollipop $\Lambda_{m,m}$, where the simulations suggest $\E\tau_2(\epsilon)\approx\E\tau_2(\frac12)\log_2\frac1\epsilon$ (Table~\ref{tab:p2}).
+\end{problem}
+
+\begin{problem}[graph-dependent bounds at $p=2$]
+Gan, Peres and Zuo ask for sharp graph-dependent bounds~\cite[Question~6.2 and Remark~5.6]{GPZ}. The bounds $2n\Tr(\cG)\LK$ and $4t_Bn\log(N/\epsilon)$ are not comparable (Remark~\ref{rem:compare}). Is there a graph parameter $\Theta(G,B)$ with $c\,\Theta\le\sup_{f_0}\E\tau_2(\frac12)\le C\,\Theta$ and $\sup_{f_0}\E\tau_2(\epsilon)\le C\,\Theta\log\frac2\epsilon$ for all $\epsilon\in(0,\frac12]$?
+\end{problem}
+
+\begin{problem}[$1<p<2$]
+Does the bound $\E\tau_p(\epsilon)\le C_pN^{\beta_p}\epsilon^{-(2-p)/(p-1)}$ of~\cite[Theorem~1.2(a)]{GPZ} hold with $N=|V|$ replaced by the number $n$ of interior vertices?
+\end{problem}
+
+\section*{Acknowledgments}
+
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{ANP}
+G.~Amir, F.~Nazarov, and Y.~Peres,
+\emph{Convergence rate of $\ell^p$-energy minimization on graphs: sharp polynomial bounds and a phase transition at $p=3$},
+arXiv:2508.19411 (2025).
+
+\bibitem{DeG}
+M.~H. DeGroot,
+\emph{Reaching a consensus},
+J. Amer. Statist. Assoc. \textbf{69} (1974), no.~345, 118--121.
+
+\bibitem{EPP}
+D.~Elboim, Y.~Peres, and R.~Peretz,
+\emph{The asynchronous DeGroot dynamics},
+Random Structures Algorithms \textbf{65} (2024), no.~4, 857--895.
+
+\bibitem{Gan}
+C.~Gan,
+\emph{Consensus time for asynchronous $\ell^p$ relaxation: graph dependence},
+arXiv:2609.03856 (2026).
+
+\bibitem{GPZ}
+C.~Gan, Y.~Peres, and J.~Zuo,
+\emph{Convergence rate of $\ell^p$-relaxation on a graph to a $p$-harmonic function with given boundary values},
+arXiv:2512.05424 (2025); version~2 (2026).
+
+\bibitem{Iva}
+P.~Ivanisvili,
+\emph{Consensus times of asynchronous $\ell^p$-energy minimization are not monotone in $p$},
+preprint in preparation (2026).
+
+\bibitem{Wil}
+D.~B. Wilson,
+\emph{Mixing times of lozenge tiling and card shuffling Markov chains},
+Ann. Appl. Probab. \textbf{14} (2004), no.~1, 274--325.
+
+\end{thebibliography}
+
+\end{document}

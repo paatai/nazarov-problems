@@ -254,3 +254,133 @@ These numbers are consistent with each other and with the theory:
 - `4 × 0.01946 = 0.0778`.
 
 The exceptions are the 2,506,802 count (revision 6) and the one-sided bound (nit). My own Monte Carlo (§2.3) independently reproduces `E S(a_0)` and the law of `S(a_0)`.
+
+---
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+All six required revisions are made correctly, and so are the five optional nits. The new grid cover of the tube in `cert_N.py` makes cross-check (d) a complete proof. Every changed or new program reruns from a clean copy and reproduces its stored output, apart from timings. I found no new error in the revised text, and a copy compiles without warnings. One optional, cosmetic reproducibility point remains; it is listed at the end of this section.
+
+**What I compared.**
+- **Files.** The revised `main.tex` (md5 `bfbaa470…`, 1006 lines) and `main.pdf` (md5 `4661eebc…`) are the versions named in `REVISIONS.md`.
+- **Text changes.** A diff against the audited `main.tex` (1003 lines) shows exactly the hunks listed in `REVISIONS.md`: lines 129, 155, 157, 160, 164, 166, 603, 618, 728, 745, 766, 776, 781, 789, 793–797, 801, 847 and 863. I read every one of them.
+- **Code changes.** I diffed `code/` against the audited copy. The changed files are `cert_core.py` (new lines 474–541), `cert_N.py`, `cert_M.py` (docstring only), `test_core.py`, `cert_D.py` and `negctl.py`. The directory `montecarlo` is new. `alib.py`, `cert_B.py`, `ivcheck.py` and `negctl_iv.py` are unchanged.
+- **Constraints.** I did not open `AUDIT_paper_1.md` or anything under `/workspace/targets/`, and I ran no git write command.
+
+### R1. The six required revisions
+
+1. **Check (d) radii (line 776): done.**
+   - The text now reads `sup_{|z|≤7/2}|f−g_N| ≤ 2^{-30}` and `sup_{|z|≤4}|f−g_M| ≤ 2^{-30}`, and adds "all its sets lie in {|z|<5/2} and {|z|<3}".
+   - This matches the code: `Fam(R0=2.5)` and `Fam(R0=3)` define `F_eps(g,R0)` with the supremum over `|z| ≤ R0+1`, and `Fam.enc` asserts `|c|+r < R0`.
+   - The docstrings of `cert_N.py` and `cert_M.py` now say the same.
+2. **Line 155: done.** It now reads "The fourth sentence of the quotation …", which is the "Clearly, N_z equals …" sentence.
+3. **Proposition B, line 728: done, and the argument is correct and complete.**
+   - Since `α ⊂ {Im z ≥ d_y}` and `A ⊂ {Im z ≥ −r_m}`, the downward ray from `M_0−i(r_m+10^{-3})` misses J.
+   - The downward ray from `M_0−i(r_m−10^{-3})` meets J only at `M_0−ir_m`. That point lies on A and is not an endpoint of A, because `c_1, c_2 ∈ α ⊂ {Im z ≥ d_y}`. The crossing is transversal.
+   - The open disk `D_m` does not meet J, so `D_m ⊂ T`.
+   - T lies to the left of J, so A, from `c_2` through the bottom point to `c_1`, is traversed counterclockwise. Hence the inward normal on A is `M_0−z`.
+   - The other normals (i, `i(u_{k+1}−u_k)`, `−i(v_{k+1}−v_k)`) are the left normals of the stated traversal.
+4. **Guard claim, line 745 (and the Table 1 caption, line 766): done.**
+   - The sentence now names the (D4) checks `|f'|>|z||f|` on `D_+` and `|g_D|>ε` on `∂D_+`.
+   - `cert_D.py` now calls `guard(z)` first in both of these checks. `guard(z)` is the same test `abs(z) < M.rmax` that `Pert.q` applies.
+   - My probe confirms the guard works. In a modified copy I enlarged `D_+` to radius 0.6 and skipped (D4a). The run then stops with "box leaves the Cauchy disk" in (D4b), and also in (D4c) when (D4b) is skipped. With the guard radius set to 1.5 it stops as well.
+   - `cert_B.py` makes no evaluation outside `Pert`.
+   - The new output line of `cert_D.py`, "pieces evaluated 17133 (the 16585 Pert evaluations and the 548 pieces of D4b and D4c)", matches the caption's "484+64 pieces … other 16585 evaluations".
+5. **Negative controls (line 781): done.**
+   - `negctl.py` now compares each control with its expected value. Only "Re w<-1 on Q+ with eps=1e-2" is expected True.
+   - The misleading comment is replaced by a correct one.
+   - The program now ends with "ALL NEGATIVE CONTROLS BEHAVE AS EXPECTED", as `negctl_iv.py` does.
+   - The paper's description of the two `cert_main` programs and of `test_core.py` (one truth value per control, expected values in the source) is now accurate.
+6. **Saddle window (line 847, with lines 166 and 862–863): done.**
+   - The text now explains where the count comes from: the first run searched `{|s|<12}`, and the second searched all saddles in `{|s|<18.5}` whose four separatrices were resolved.
+   - The arithmetic `767,726 + 1,739,076 = 2,506,802` matches `analyze_output.txt`: 767,726 window saddles in the first run, and `n_res_all` = 1,739,076 in the second.
+   - Line 166 now says "2.5 million saddles that were checked for loops".
+   - Both double edges come from the second run: sample 201963 at `|s| ≈ 15.5` and sample 203040 at `|s| ≈ 11.9`.
+
+### R2. The optional nits
+
+- **Line 603.** The added "removing a closed discrete set from a connected open subset of the plane leaves it connected" closes the step.
+- **Line 157.** The face correspondences are now marked informal and unused.
+- **Line 618.** I computed in exact rational arithmetic the rounding error of every binary64 sum the programs use to define sets:
+  - the corners `d_x+kh` and `d_y+jh`, for `h = 2^{-7}` and `2^{-6}`, over a superset of the index ranges;
+  - the box endpoints `y*±d_y` and `S_0±d_x`.
+
+  The maximum is 2.13·10^{-16}, below the stated 3·10^{-16}. Adjacent cells are built from the same floating-point expressions, so they share corners exactly, and the cell selection is decided on these floats.
+- **Line 847 and Table 3.**
+  - For 2 events, the exact two-sided Poisson 95% interval is (0.97–29)·10^{-7}.
+  - For 0 events, the one-sided bound is `3.0/2,506,802 = 1.2·10^{-6}`.
+  - Both are recomputed and correct. The derived deficit `2.1·10^{-6}` (95% range 0.26–7.7·10^{-6}) also checks out.
+- **Monte Carlo code.** `code/montecarlo` is shipped and described in the text, the reproducibility paragraph and Table 2. The Table 2 caption is accurate: `analyze.py` reads the two run results and also `results/validation.json`, which `validate.py` writes.
+
+### R3. The new tube cover in `cert_N.py`, cross-check (d)
+
+**The argument now closes.** The docstring of `cert_N.py`, lines 1–17, gives it:
+- The separatrix leaves the cone block through T0, where `|u| ≤ w_J < w_T`.
+- T0 and both walls are strict inflow for T. I re-checked that the normals agree with the certified counterclockwise orientation:
+  - On T0, the left normal is +x, which is `o`.
+  - On the walls, `certify_wall` uses `n = −i·side·(q−p)`. These are the left normals of the polygon edges, with `Rw` traversed forward and `Lw` traversed backward.
+- So the orbit can leave T only through the chord `T_K`. That chord lies in the open disk `D(b,r_T)`, by the exact endpoint test and convexity, and the disk is forward invariant.
+- The orbit therefore stays in the compact set `K = T ∪ D̄(b,r_T)`, and K has no critical point:
+  - A point of T outside the open disk lies in a grid square that meets T and is not omitted, because an omitted square has all four corners in the open disk and so lies inside it. Every such square is certified.
+  - `clean_disk` covers the closed disk.
+- The only zero in K is `b_f`. Rouché gives exactly one zero in the disk, and f ≠ 0 on the certified squares and on the circle.
+- Hence the orbit tends to `b_f`. The winding-number check is now redundant, but harmless.
+
+**The square selection is exact.**
+- `_seg_meets_square` is a separating-axis test in Fractions. Its axes (x, y and the normal of pq) are complete for a segment against a box.
+- `polygon_cells` takes as edge squares every square that meets an edge, searching each edge's bounding box widened by one square. It classifies every other square by the parity of exact crossings of the horizontal ray from the square's centre, with the half-open rule.
+- A square that meets no edge lies in one component of the complement, so this gives exactly the squares that meet the closed region.
+- **Independent check.** My own program uses Liang–Barsky clipping in Fractions for the edges and a vertical ray for the parity. It finds the same 448 edge squares and 2081 interior squares, the same 18 omitted squares, and hence the same 2511 squares to certify. All of 20,000 random points of T lie in selected squares.
+
+**The certification of each square is rigorous.**
+- Square centres and sub-square centres are exact dyadic binary64 numbers.
+- The radius `s/√2·(1+10^{-9})` is at least the circumradius.
+- `Fam.cell` requires the f-enclosure to be bounded away from 0 and `|G(c)| > (1+sup|ψ|)ρ`. This is valid by the mean-value bound, since `DG(v) = ψv − v̄`.
+- The enclosures come from `Fam.enc`: they are uniform over `F_eps` (Cauchy bound `j!ε`), use outward-rounded arb balls, and assert `|c|+ρ < 5/2`.
+
+**Runs.**
+
+| run | squares certified | result |
+|---|---|---|
+| default, `h = 2^{-7}` | 2511 (448 edge + 2081 interior − 18 omitted), no subdivision needed | ALL N-CHECKS PASSED |
+| `h = 2^{-6}` | 687 | pass |
+| `h = 2^{-8}` | 9571 | pass |
+| `CERT_EPS_EXP=20` | 2617 | pass |
+| `h = 0.01` | — | refused by the power-of-2 assertion |
+
+The new controls 7 and 8 of `test_core.py` print True, then False, False, True, as their comments state. I also checked the count of 32 edge and 4 interior squares by hand.
+
+### R4. Re-runs from a clean copy
+
+**Setup.** `code/` was copied to `/tmp/rr2/code`, and all `*output.txt`, `*.npy` and log files were deleted. The environment is the one the paper names: Python 3.12.3, python-flint 0.9.0, mpmath 1.3.0, NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1.
+
+**Certification programs.** I ran all 17 commands of Table 2 in `cert_main`, `cert_design` and `cert_other`, including the six robustness runs. Every one exits with code 0. After removing timing lines, every output is identical to the stored file:
+- `cert_D` and `cert_B`;
+- `ivcheck` D and B (17,073 and 20,539 evaluations);
+- both negative-control programs, each ending "ALL NEGATIVE CONTROLS BEHAVE AS EXPECTED";
+- `robustness`;
+- `verify_D` and `verify_B --load`;
+- `test_core`, `cert_N` and `cert_M`.
+
+The machine was shared, with load average 15–20. My times were up to about twice those in Table 2 (for example `cert_N` 1.2 s and `verify_B` 56 s), consistent with what `revision_runs.txt` reports for an unprioritized run.
+
+**Monte Carlo programs (evidence only).**
+- `validate.py` writes `results/validation.json`, which is identical to `validation_output.txt` apart from `time_s`.
+- `verify_double.py` for sample 201963 is identical in every field.
+- `verify_bridges.py 400000 600 6` is identical to `bridges_check_output.txt`: 12,938 maxima, 950 bridges, 926 pendant.
+- `run_mc.py` in v2 mode on the single samples 201963 and 203040 finds one double-edge pair in each. So both double edges of Table 3 are reproduced.
+- The smoke run works.
+- The full first run, `run_mc.py 4000 100000 6 main 19 18.5 12` followed by `analyze.py main`: it took 22 min 48 s with 6 processes (Table 2 says 22 min). The output of `analyze.py main` is identical to the first-run section of the stored `analyze_output.txt`, apart from the timing field `mean_time_per_sample_s`. That section reports 575,910 zeros, 767,726 saddles and 191,895 maxima, with no loop and no double edge in the window. I did not rerun the 60-minute second run; the single-sample runs above reproduce its two double edges.
+
+### R5. Compilation and writing rules
+
+- **Compilation.** I copied `main.tex` and `code/figure` to `/tmp/rr2/paper` and ran `latexmk -pdf`. It exits with code 0 and produces 23 pages, with no warnings, no undefined references or citations, and no overfull boxes.
+- **Metadata.** The PDF author is Paata Ivanisvili.
+- **Stored PDF.** The text of my compiled PDF is identical to that of the stored `main.pdf` (empty `pdftotext` diff).
+- **Author and company names.** The author line is unchanged. The only company names appear in the acknowledgment, now line 913: "This work was done with Grok Bot and Cursor agents." `code/montecarlo` and the rest of `code/` contain none.
+
+### Remaining issue (optional, cosmetic)
+
+- In `double_edges_output.txt`, the command for sample 203040 is written with placeholders (`s1x s1y …`) rather than the 14 coordinates that were actually passed. I ran it with the refined coordinates printed in the same file. Every position, Hessian determinant, separatrix target and arc length agrees; only the ~10^{-29} residuals and the `shift_from_patch_value` fields differ. Recording the 14 numbers would make this run exactly reproducible. Nothing in the paper depends on it.

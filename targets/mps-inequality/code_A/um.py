@@ -8,7 +8,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np, sys, time
 from multiprocessing import Pool
 from scipy.optimize import minimize
-from core import gl_nodes, lam_from_gaps, l1norm
+from core import gl_nodes, lam_from_gaps, l1norm, l1norm_acc
 
 
 def obj(params, N, j0, t, w, eps):
@@ -46,7 +46,7 @@ def one(args):
     g = res.x[: N - 1]
     lam = lam_from_gaps(g)
     a = np.insert(res.x[N - 1: 2 * N - 2], j0 - 1, 1.0) + 1j * np.insert(res.x[2 * N - 2:], j0 - 1, 0.0)
-    return l1norm(lam, a, M=int(16 * lam[-1] + 600)), np.round(g, 3)
+    return l1norm_acc(lam, a), np.round(g, 3), l1norm(lam, a, M=int(16 * lam[-1] + 600))
 
 
 if __name__ == "__main__":
@@ -55,5 +55,5 @@ if __name__ == "__main__":
     with Pool(8) as P:
         res = P.map(one, [(N, j0, s, gmax) for s in range(starts)], chunksize=1)
     res.sort(key=lambda r: r[0])
-    print(f"N={N} j0={j0} min ||f||_1 = {res[0][0]:.5f}   (time {time.time()-t0:.0f}s)")
+    print(f"N={N} j0={j0} min ||f||_1 = {res[0][0]:.5f}  (plain GL {res[0][2]:.5f})   (time {time.time()-t0:.0f}s)")
     print("   gaps-1:", res[0][1].tolist())

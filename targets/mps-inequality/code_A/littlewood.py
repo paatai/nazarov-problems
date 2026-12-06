@@ -1,15 +1,23 @@
 """Littlewood case a_j = 1:  L(N) = inf over 1-separated lam of int_{-1/2}^{1/2} |sum_{j<=N} e^{2 pi i lam_j t}| dt.
 Compared with the integer Dirichlet value ||D_N||_{L1(T)} and with the dilated Dirichlet kernels
-lam_j = g j (Lemma R2).
+lam_j = g j (constructor_A.md, Lemma 2.1).
 
-usage: OMP_NUM_THREADS=1 python3 littlewood.py N1 N2 ...
+The optimiser uses plain GL. Reported values use l1norm_acc, with an error estimate from doubling the panels. The integer
+and dilation values use the closed form of |D_N| (check_constants.py). The best gaps are saved in littlewood_N{N}.json.
+
+usage: OMP_NUM_THREADS=1 python3 -u littlewood.py N1 N2 ...
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-import numpy as np, sys
+import json
+import sys
 from multiprocessing import Pool
+
+import numpy as np
 from scipy.optimize import minimize, minimize_scalar
-from core import gl_nodes, lam_from_gaps, l1norm
+
+from check_constants import L, dilated
+from core import gl_nodes, lam_from_gaps, l1norm_acc
 
 
 def obj(g, N, t, w, eps):
@@ -39,12 +47,15 @@ def one(args):
                        bounds=[(0, 3.0)] * (N - 1), options={"maxiter": 4000})
         g0 = res.x
     lam = lam_from_gaps(res.x)
-    return l1norm(lam, np.ones(N), M=int(16 * lam[-1] + 600)), res.x
+    return l1norm_acc(lam, np.ones(N)), res.x
 
 
 def dil(N):
-    f = lambda g: l1norm(g * np.arange(N), np.ones(N), M=int(16 * g * N + 600))
-    r = minimize_scalar(f, bounds=(1.0, 2.0), method="bounded", options={"xatol": 1e-6})
+    gs = np.arange(1.0, 2.0, 0.005)
+    vals = [dilated(N, g) for g in gs]
+    k = int(np.argmin(vals))
+    r = minimize_scalar(lambda g: dilated(N, g), bounds=(gs[max(k - 1, 0)], gs[min(k + 1, len(gs) - 1)]),
+                        method="bounded", options={"xatol": 1e-7})
     return r.fun, r.x
 
 
@@ -53,9 +64,14 @@ if __name__ == "__main__":
         with Pool(8) as P:
             res = P.map(one, [(N, s) for s in range(16)], chunksize=1)
         best = min(res, key=lambda r: r[0])
-        DN = l1norm(np.arange(N, dtype=float), np.ones(N), M=4 * N + 400)
+        lam = lam_from_gaps(best[1])
+        err = abs(l1norm_acc(lam, np.ones(N), per_unit=16) - best[0])
+        DN = L(N)
         dv, dg = dil(N)
         g = best[1] + 1
-        print(f"N={N}: min_real {best[0]:.4f} | best dilation g={dg:.4f}: {dv:.4f} | integer D_N {DN:.4f} | "
-              f"real/int {best[0]/DN:.4f} | (2/pi^2)logN {2/np.pi**2*np.log(N):.4f} | gaps [{g.min():.3f},{g.max():.3f}]",
-              flush=True)
+        with open(f"littlewood_N{N}.json", "w") as fh:
+            json.dump({"N": N, "value": best[0], "err_est": err, "gaps": list(map(float, g)),
+                       "all_values": sorted(float(r[0]) for r in res)}, fh)
+        print(f"N={N}: min_real {best[0]:.5f} (+-{err:.1e}) | best dilation g={dg:.4f}: {dv:.5f} | integer D_N {DN:.5f} | "
+              f"real/int {best[0]/DN:.4f} | min_real-(2/pi^2)logN {best[0]-2/np.pi**2*np.log(N):.4f} | "
+              f"gaps [{g.min():.3f},{g.max():.3f}]", flush=True)

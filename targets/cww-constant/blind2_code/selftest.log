@@ -1,0 +1,3 @@
+1. Taylor coefficient max rel err vs mpmath diff: 9.24e-37
+2. quadmin: no violations; max gap (bruteforce - lb) = 3.191e-05
+3. box bounds: 290 boxes tested, 0 violations; median gap 1.58e-14, max gap 3.32e-11

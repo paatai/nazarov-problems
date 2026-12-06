@@ -1,0 +1,14 @@
+final weight: q=2.7110 k1=0.30 k2=6.2009
+knots X: [-10.0, -9.0, -8.0, -7.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+phi(X) - min: [7.0729, 6.656, 6.2053, 5.6997, 5.2297, 5.003, 4.7254, 3.6718, 2.7147, 2.1592, 1.9505, 3.2617, 4.7884, 0.2962, 0.0, 15.407]
+t0=  5.0: max eig over phases -0.01669
+t0=  7.5: max eig over phases -0.08952
+t0= 10.0: max eig over phases -0.10181
+t0= 12.5: max eig over phases -0.10216
+t0= 15.0: max eig over phases -0.10183
+t0= 20.0: max eig over phases -0.10166
+t0= 25.0: max eig over phases -0.10165
+t0= 30.0: max eig over phases -0.10165
+t0= 35.0: max eig over phases -0.10165
+t0= 39.4: max eig over phases -0.10165
+max over t0>=10 sample: -0.10164617872388035

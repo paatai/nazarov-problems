@@ -1,0 +1,10 @@
+sup over t in [ 4.0, 39.99] of lambda_max:  0.04598
+sup over t in [ 5.0, 39.99] of lambda_max: -0.01669
+sup over t in [ 6.0, 39.99] of lambda_max: -0.05748
+sup over t in [ 7.0, 39.99] of lambda_max: -0.08197
+sup over t in [ 8.0, 39.99] of lambda_max: -0.09467
+sup over t in [10.0, 39.99] of lambda_max: -0.10165
+sup over t in [15.0, 39.99] of lambda_max: -0.10165
+sup over t in [20.0, 39.99] of lambda_max: -0.10165
+sup over t in [30.0, 39.99] of lambda_max: -0.10165
+argmax for T0=10 at t = 34.49

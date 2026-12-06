@@ -57,15 +57,17 @@ def worker(args):
     leaves = 0
     fails = []
     minlb = math.inf
+    argmin = None
     for i, (Ia, Ib) in enumerate(boxes):
-        n, f, mlb = V.verify_box(Ia, Ib)
+        n, f, mlb, am = V.verify_box(Ia, Ib)
         leaves += n
         fails += f
-        minlb = min(minlb, mlb)
-        if i % 5000 == 0:
+        if mlb < minlb:
+            minlb, argmin = mlb, am
+        if i % 20000 == 0:
             print('[w%d] %d/%d init boxes, leaves=%d fails=%d minlb=%.3e t=%.0fs' % (
                 wid, i, len(boxes), leaves, len(fails), minlb, time.time() - t0), flush=True)
-    return wid, leaves, fails, minlb, dict(V.stats), time.time() - t0
+    return wid, leaves, fails, minlb, dict(V.stats), time.time() - t0, argmin
 
 
 def main():
@@ -88,17 +90,31 @@ def main():
             res = pool.map(worker, chunks)
     leaves = sum(r[1] for r in res)
     fails = sum((r[2] for r in res), [])
-    minlb = min(r[3] for r in res)
+    best = min(res, key=lambda r: r[3])
+    minlb = best[3]
     stats = {}
     for r in res:
         for k, v in r[4].items():
             stats[k] = stats.get(k, 0) + v
-    print('RESULT p=%d: verified leaf boxes=%d, failures=%d, min certified Taylor lower bound=%.3e, wall=%.0fs' % (
+    print('RESULT p=%d: verified leaf boxes=%d, failed initial boxes=%d, min certified Taylor lower bound=%.3e, wall=%.0fs' % (
         p, leaves, len(fails), minlb, time.time() - t0))
     print('stats:', stats)
-    for f in fails[:40]:
-        Ia, Ib, lb, R = f
-        print('  FAIL', Ia, Ib, 'lb=%.3e' % lb, 'y=[%.6f,%.6f] tau=[%.6f,%.6f]' % (R['y'] + R['tau']))
+    if best[6] is not None:
+        Ia, Ib, R = best[6]
+        print('min lower bound attained on box a in [%.9f,%.9f], b in [%.9f,%.9f], y in [%.7f,%.7f], tau in [%.7f,%.7f]' % (
+            R['a'] + R['b'] + R['y'] + R['tau']))
+    neg = [f for f in fails if f[4].startswith('certified')]
+    print('failure reasons: certified D<0 at a point: %d, min width: %d, node budget: %d, other: %d' % (
+        len(neg), sum(f[4] == 'min width reached' for f in fails),
+        sum(f[4] == 'node budget exceeded' for f in fails),
+        sum(not f[4].startswith('certified') and f[4] not in ('min width reached', 'node budget exceeded')
+            for f in fails)))
+    show = sorted(neg, key=lambda f: float(f[4].split('D <= [')[1].split()[0]))[:15] + \
+        [f for f in fails if not f[4].startswith('certified')][:10]
+    for f in show:
+        Ia, Ib, lb, R, why = f
+        print('  FAIL a=[%.9f,%.9f] b=[%.9f,%.9f] y=[%.7f,%.7f] tau=[%.7f,%.7f] lb=%.3e : %s' % (
+            R['a'] + R['b'] + R['y'] + R['tau'] + (lb, why)))
     return len(fails)
 
 
