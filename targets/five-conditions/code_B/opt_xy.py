@@ -116,7 +116,7 @@ if __name__ == "__main__":
     for N in Ns:
         t0 = time.time()
         init = None
-        if prev is not None:  # warm start: embed previous optimum, children of old leaves neutral
+        if prev is not None and prev.size == 2 * (2 ** (N - 1) - 1):  # warm start from depth N-1
             init = onp.zeros(2 * (2 ** N - 1))
             nold = 2 ** (N - 1) - 1
             init[:nold] = prev[:nold]

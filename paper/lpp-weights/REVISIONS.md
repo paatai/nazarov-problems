@@ -159,3 +159,8 @@ Not applied:
 | `code/propB_output.txt` | `810d22270c114f5aefb7da5be26ea19e` | unchanged |
 
 Page count of the revised `main.pdf`: 21.
+
+## Second round (audit 1 re-review R3)
+- l. 102: replaced, with the auditor's exact wording, by "That total weight is of order n when ∫₀^∞ P(ω₀⁺ > s)^{1/d} ds < ∞, and otherwise
+  its mean is at most of order n^d; such weights are not exponentially unlikely along a sequence of scales, in the first case because there is
+  no exponential upper moment, and in the second because the integral is infinite." Recompiled (21 pages).

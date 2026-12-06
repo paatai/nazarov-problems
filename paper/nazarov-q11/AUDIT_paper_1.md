@@ -458,3 +458,113 @@ This updates R5 of my previous re-review.
   - the question in equivalent forms (Miamee 1993; Frank–Klotz 2002);
   - the finite-union-of-intervals case of Theorem D (Urbanik 2000 together with Theorem 6.3).
 - **An additional new consequence (Q2).** Theorem 6.4(a) disproves the case p = 2 of [CMP, Theorem 1], which is equivalent to a positive answer to Nazarov's question.
+
+## Re-review, round 3
+
+### FINAL VERDICT: PASS
+
+- **All requested changes are correctly applied.**
+  - Q1–Q3, O1, O2, O3 and O5 are applied, and O4 is covered by the new credit to Miamee–Pourahmadi [MiP].
+  - The independent checker's insertions in Remark 6.7 are correct: R1, R2 and the optional R4.
+  - So are the Frank–Klotz precisions ("ℤ-exact"; W and W^{−1} integrable) and the credit to [MiP] for half-lines.
+- **The new mathematics is correct.** Remark 6.7 is correct line by line (W2), and the rewritten novelty paragraph and abstract are accurate (W4).
+- **The four new references are correct.** [CMP], [FK], [MiP] and [Ur] match OpenAlex and the reference lists of later papers (W3).
+- **Nothing else changed and no new error was introduced.** A copy compiles cleanly to 14 pages (W5).
+- **Nothing remains required.** W6 has two optional notes and two corrections to my own round-2 text.
+
+**Reviewed version.**
+- `main.tex` md5 bb66b7325418024205364e8899885764, 681 lines, committed in 366f456. Later commits, up to 7aa5acb, do not touch `paper/nazarov-q11/`.
+- I diffed it against my kept copy of the round-2 version (`/tmp/audit1_nq11/rev3/main.tex`, md5 7f56c11f…, the version in ed07875). The diff has 9 hunks, +23/−3 lines, and they are exactly the items of section I of REVISIONS.md.
+- The intermediate version in e92e4fa (md5 2f7f8893…) differs from the reviewed one only in three `M\nobreakdash-basis` spellings.
+- `main.pdf` md5 6d630cc4c910174f01239d356ce8482e. A copy of the reviewed `main.tex` is kept in `/tmp/audit1_nq11/rev4/`.
+- AUDIT_paper_2.md was not read, and no git write command was run.
+
+### W1. The nine hunks
+
+| Hunk | Lines | Content | Result |
+|---|---|---|---|
+| 1 | 57 | Abstract: new sentence on [CMP]; "(this case also follows from work of Urbanik)" | Correct (W4). |
+| 2 | 122 | Novelty paragraph rewritten; O5 ("in this form") | Correct (W4). |
+| 3 | 124–126 | Paragraph break before the Miamee sentence; O1 (definition of M-basis); O2 ("for p = 2: hereditarily complete"); `M\nobreakdash-basis`; Q1 with the checker's precisions and the [MiP] credit | Correct (see below). |
+| 4 | 455–458 | Remark 6.7 (`rem:CMP`), the last item of Section 6 | Correct (W2). |
+| 5 | 476–477 | O3: a paragraph after the proof of Lemma 7.1 | Correct (see below). |
+| 6–9 | 632–634, 638–640, 661–663, 675–677 | Bibitems [CMP], [FK], [MiP], [Ur] | Correct (W3). |
+
+- **O1 and O2.** "M-basis (a complete and minimal system whose biorthogonal system is complete)" is the standard notion, and it avoids "exact", which is defined only in Section 6. "(for p = 2: hereditarily complete; see Section 6)" removes the imprecision for p ≠ 2.
+- **Q1, checked against the sources.**
+  - The relative clause "which says that every h ∈ L²(w) with spec h ⊂ A lies in the closed linear span of {e_n}_{n∈A}" is right, because E_A(w) ⊆ L²_A(w) always holds (Lemma 6.2).
+  - "Λ(X)" is Urbanik's notation. For admissible w (his class K₀), A ∈ Λ(X) is exactly E_A(w) = L²_A(w).
+  - Frank–Klotz, Section 2, define W̃_q(G*) as the integrable functions with values in the positive Hermitian matrices whose inverse is integrable. Their Section 3 defines "G-exact" (for G = ℤ, "ℤ-exact") by requiring the identity for all q and all W ∈ W̃_q(G*). So "call a set ℤ-exact if the corresponding identity holds for all (also matrix-valued) weights W with W and W^{−1} integrable" is accurate. For q = 1 their identity M̃(ℤ∖S) = M(S)^d is equivalent to E_S(w) = L²_S(w) through g ↦ g/w (see my round-2 V3).
+  - The [MiP] credit is accurate. Immediately before their Theorem 3.11 ("The set ℕ is ℤ-exact"), Frank–Klotz write: "A univariate version of the assertion stated thereafter was given in [MiP, Lemma 3.6], compare with [Mi, Thm. 3.1] for a univariate extension of this assertion to L^p-spaces."
+  - "w = w₁, the weight of Theorem C" is accurate, because Theorem C names w(t) = |cos t|^{½ sgn cos t}.
+  - The other sentences are my Q1 wording, with editorial changes that do not alter the content.
+- **O3.** Lemma 7.1(i) (complements) and (iv) (finite modifications) correspond to [FK, Lemma 3.8] and [FK, Theorem 3.9]. Every set in Corollary 7.4(a), including its "more generally" clause, is finite, cofinite or a finite modification of a half-line, so [Ur, Propositions 2.4–2.7] cover it. "Corollary 7.4(a)" renders correctly.
+
+### W2. Remark 6.7, line by line
+
+1. **Setting.** "Let w be an admissible weight… σ(w,S) = dist_{L²(w)}(1, E_S(w)), the quantity σ₂(w,S) of [CMP]". Correct: [CMP] define σ_p(w,S)^p = inf{∫|1−φ|^p w dλ : φ ∈ H(S)} with dλ normalized, and H(S) is dense in E_S(w). The notation P_X is helpful, and so is the name 𝒩, since N denotes a period elsewhere in the paper.
+2. **The statement of [CMP, Theorem 1] for p = 2.** Faithful to the verbatim text quoted in my round-2 V3. For p = 2 we have q = 2 and s = −1, so the hypotheses say exactly that w is admissible; S^c = ℤ₀∖S.
+3. **First projection formula and lower bound.** Correct.
+   - E_S(w) + ℂ is closed and equals E_A(w). If h = c + u with u ∈ E_S(w), then c = ĥ(0); this is the inserted R2.
+   - Let v = P_{E_A(w)}(1/w). Every h ∈ E_A(w) satisfies ⟨h, v⟩_w = ĥ(0), and v ≠ 0 because ⟨1, v⟩_w = 1. So dist(1, E_S(w)) = inf{‖h‖ : h ∈ E_A(w), ⟨h, v⟩_w = 1} = 1/‖v‖.
+   - Finally ‖v‖ ≤ ‖1/w‖_{L²(w)} = ‖1/w‖_{L¹}^{1/2}, which gives the lower bound.
+4. **Second projection formula and lower bound.** Correct; the lower bound is the checker's R4.
+   - The map g ↦ g/w is unitary from L²(1/w) onto L²(w).
+   - Since ⟨h, e_n/w⟩_w = ĥ(n), the orthogonal complement of {e_n/w}_{n∉A} is L²_A(w); and n ∉ A exactly when n ∈ S^c. Hence σ(1/w, S^c) = ‖P_{L²_A(w)}(1/w)‖.
+   - Since 0 ∈ A, the constant 1 lies in L²_A(w). Hence ‖P_{L²_A(w)}(1/w)‖ ≥ |⟨1/w, 1⟩_w|/‖1‖_{L²(w)} = ‖w‖_{L¹}^{−1/2}.
+5. **"Thus both factors are positive, and the proviso is automatic for p = 2."** Correct.
+6. **Inequality and equality case.** Correct. E_A(w) is closed and contained in L²_A(w), so L²_A(w) = E_A(w) ⊕ 𝒩 and ‖P_{L²_A}(1/w)‖² = ‖P_{E_A}(1/w)‖² + ‖P_𝒩(1/w)‖². Hence the product is ≥ 1, with equality iff P_𝒩(1/w) = 0, that is, iff ĥ(0) = ⟨h, 1/w⟩_w = 0 for every h ∈ 𝒩.
+7. **Choice of h and k.** Correct; this is the inserted R1. By Theorem 6.4(a), h = f − P_{E_{A★}(w₁)}f is nonzero, and it lies in L²_{A★}(w₁) ⊖ E_{A★}(w₁). It is in L¹ by Lemma 6.2, so by the uniqueness theorem some ĥ(k) ≠ 0. Then k ∈ spec h ⊂ A★, so 0 ∈ A★ − k.
+8. **Shift.** Correct. Multiplication by e_{−k} is unitary, sends e_n to e_{n−k} and shifts spectra by −k. So it maps E_{A★}(w₁) and L²_{A★}(w₁) onto E_{A★−k}(w₁) and L²_{A★−k}(w₁), and it preserves orthogonal complements. The coefficient of e_{−k}h at 0 is ĥ(k). With A = A★ − k, step 6 gives strict inequality for S = (A★ − k)∖{0}.
+9. **Equivalence with Nazarov's question.** Correct. If {e_n} is hereditarily complete in L²(w), then 𝒩 = 0 for every A (Lemma 6.2), so the identity holds. Otherwise steps 7–8 apply to any A with 𝒩 ≠ 0. Theorem 6.3 then gives the stated equivalence, reading "the case p = 2 of [CMP, Theorem 1]" as "for all admissible w and all S".
+10. **The last sentence.** Correct and fair.
+    - For p = 2, the proof in [CMP] claims that an annihilator in L²(1/w), which is a full spectral subspace, is spanned by H(S^c). This is the equality L²_{S^c}(1/w) = E_{S^c}(1/w), up to a reflection of spectra caused by the bilinear pairing, which does not matter.
+    - For q = 1 this is literally Frank–Klotz's M̃(S^c) = M(S⁰)^d, which they say is used in [CMP] "without any explanation how to prove it".
+
+The independent check (`targets/nazarov-q11/check_CMP.md`) reached the same conclusion by its own route. It also notes that k = 0 already works, with an explicit numerical certificate. Leaving that out (its optional R3) is fine, because the existential proof is complete.
+
+### W3. The new references
+
+| Key | Entry in the paper | Verification |
+|---|---|---|
+| [CMP] | R. Cheng, A. G. Miamee, and M. Pourahmadi, *Some extremal problems in L^p(w)*, Proc. Amer. Math. Soc. 126 (1998), no. 8, 2333–2340. | OpenAlex (DOI 10.1090/S0002-9939-98-04275-0) gives the same authors, volume, issue, pages and year. The same data appear in four later reference lists. |
+| [FK] | M. Frank and L. Klotz, *A duality method in prediction theory of multivariate stationary sequences*, Math. Nachr. 244 (2002), 64–77. | OpenAlex (DOI 10.1002/1522-2616(200210)244:1<64::AID-MANA64>3.0.CO;2-P) gives the same title and authors, vol. 244, no. 1, pp. 64–77, 2002. |
+| [MiP] | A. G. Miamee and M. Pourahmadi, *Best approximations in L^p(dμ) and prediction problems of Szegő, Kolmogorov, Yaglom, and Nakazi*, J. London Math. Soc. (2) 38 (1988), no. 1, 133–145. | OpenAlex (DOI 10.1112/jlms/s2-38.1.133) gives the same title (spelled "Szegö") and authors, series 2, vol. 38, no. 1, pp. 133–145, 1988. The same data appear in the reference lists of Frank–Klotz, Klotz–Mädler and Kasahara–Pourahmadi–Inoue. Writing "Szegő" is a legitimate normalization. |
+| [Ur] | K. Urbanik, *A duality principle for stationary random sequences*, Colloq. Math. 86 (2000), no. 2, 153–162. | OpenAlex (DOI 10.4064/cm-86-2-153-162) gives the same title and author, vol. 86, no. 2, pp. 153–162, 2000. |
+
+- **Pinpoint citations.** [Ur, Propositions 2.4–2.7], [FK, Section 3], [FK, Lemma 3.8, Theorem 3.9, Corollary 3.10 and Theorem 3.11], [FK, Lemma 3.8 and Theorem 3.9] and [MiP, Lemma 3.6] point to the right places (round-2 V3). The Frank–Klotz numbering was checked in arXiv:math/0106056v1.
+- **Order.** The bibliography is alphabetical: [BBB], [BBB2], [CMP], [Du], [FK], [HMW], …, [Mi], [MiP], [Naz], [Ni], [PRY], [Se], [Ur].
+
+### W4. Novelty paragraph and abstract
+
+- **Novelty paragraph (line 122).** It agrees with my round-2 V5 and R5.
+  - It lists the new results explicitly: the negative answer and the counterexamples of Sections 3–5; the case 1/p + 1/q > 1 of Theorem B; the 'if' direction of Theorem C; the weights of Theorem 6.4; and Theorem D apart from finite unions of intervals.
+  - It names the disproof of [CMP, Theorem 1] for p = 2 as a new consequence.
+  - It states the two parts that are not new: the 'only if' direction of Theorem C ([PRY]), and finite unions of intervals ([Ur] with Theorem 6.3).
+  - "Sections 3–5" are exactly the counterexample sections: the circle, constant products and the Lebesgue scale, and the real line.
+  - The hedge "we cannot rule out that some of them are known in some form" is kept.
+- **"Equivalent forms of the question in prediction theory are discussed below."** This is accurate for Frank–Klotz's question restricted to scalar weights and for [CMP, Theorem 1] at p = 2; through Theorem 6.3 both are equivalent to the question. Miamee's problem is a characterization problem that contains the question as a special case (optional note N1).
+- **Abstract (line 57).**
+  - "These weights also disprove the case p = 2 of a duality theorem of Cheng, Miamee and Pourahmadi in prediction theory" is correct. By Remark 6.7, every admissible weight for which {e_n} is not hereditarily complete disproves it, and this includes w₁ and the weights of Theorem 6.4(b).
+  - "(this case also follows from work of Urbanik)" is correct.
+  - The abstract source has 1614 characters, below arXiv's limit of 1920.
+
+### W5. Compilation of a temporary copy
+
+I ran `latexmk -pdf` on a copy in `/tmp/audit1_nq11/rev4/`.
+- It exited with code 0. main.log has no warnings, no undefined or multiply defined references or citations, and no overfull or underfull boxes. The rendered text contains no "??".
+- The PDF has 14 pages. Its Title is "Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov" and its Author is "Paata Ivanisvili"; Creator, Producer, Subject and Keywords are empty.
+- The pdftotext output is identical to that of the committed `main.pdf`, so the committed PDF is current. The files have the same size and differ in 68 bytes, consistent with timestamps and IDs.
+- All changed passages render correctly. "Remark 6.7", "Theorem 6.3", "Theorem 6.4(a)", "Lemma 6.2", "Corollary 7.4(a)" and "Section 1.1" resolve, and the three `M\nobreakdash-basis` occurrences print as "M-basis".
+- The only company names are in the acknowledgment "This work was done with Grok Bot and Cursor agents."
+
+### W6. Remaining notes (none required)
+
+- **N1 (optional).** In line 122, "equivalent forms of the question" could read "equivalent or closely related forms of the question". Miamee asks for a characterization, and only its special case "does admissibility suffice for p = 2?" is equivalent to the question.
+- **N2 (residual; cannot be checked here).** [CMP] calls its Theorem 1 "a special case of Theorem 3.1 in [6]".
+  - Their [6] is apparently [MiP], which neither I nor the independent checker could see.
+  - Frank–Klotz describe [MiP] as a careful investigation that gave particular answers. This suggests that [MiP, Theorem 3.1] has an extra hypothesis and is not refuted by Theorem 6.4(a).
+  - If the author can access [MiP], a one-line check is advisable. The paper makes no claim about [MiP, Theorem 3.1], so nothing in it is affected.
+- **Corrections to my round-2 text.** They have no effect on the paper or on any verdict, and both were pointed out in the independent check (P2.2, items 9 and 10).
+  - In V3 item 2, "M̃(S^c) ⊆ M(S′)^d" should read "M̃(S^c) ⊆ M(S⁰)^d", with S⁰ = S ∪ {0}, as in Frank–Klotz's (3.9).
+  - In the last bullet of V3(c), Pourahmadi–Inoue–Kasahara's (2.4) is stated for every p ∈ (1,∞), not only for p = 2. My remark that it "is true by [Ur] and the computation above" covers only p = 2. The paper does not cite (2.4).

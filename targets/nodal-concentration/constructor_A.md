@@ -235,7 +235,53 @@ $\mathbb P\{|N/n^2-a|>\varepsilon\}\le\mathbb P\{|N/n^2-a_n|>\varepsilon/2\}$; f
 | exceptional exponent $\tau^2$ | $\simeq\varepsilon^{15}$ | $\simeq\delta^3/\log^2\simeq\varepsilon^9/\log^2$ |
 | $c(\varepsilon)$ | $\varepsilon^{15}$ | $\varepsilon^9/\log^2(e/\varepsilon)$ |
 
-*Side remark (variance).* Theorem A gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/9}(\log n)^{2/9}$; this does **not** improve the project's verified
-$n^{7/2}$ (`paper/nodal-variance/`). A concentration exponent $p<4$ would be needed for that.
+*Side remark (variance).* Theorem A alone gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/9}(\log n)^{2/3}$, which does **not** improve the project's
+$n^{7/2}$; Theorem C below does (Corollary 13).
+
+## 7. Removing the multiplicity loss: logarithmic local multiplicity
+In Theorem A the bad fraction must be $\theta\simeq\varepsilon^3$ only because Lemma 3 allows $\simeq\theta^{1/3}n^2$ components near $\theta n^2$ cells.
+Here we prove that, outside an event of probability $e^{-c\theta^{3+o(1)}n}$, *every* set of $\theta n^2$ cells meets only $O(\theta\log(e/\theta)n^2)$
+components. Notation: $H^{(r)}_u(x)=(n^2\int_{D(x,r/n)}u^2d\sigma)^{1/2}$; for $z\in\mathbb S^2$,
+$$K_0(u;z)=\#\{\Gamma\text{ component of }Z(u):d(\Gamma,z)<2/n\},\qquad s_A(u;z)=\max\{|u(x)|:2/n\le d(x,z)\le3/n\}.$$
+The net has $\#I\le4\pi^2n^2$ points (disjoint disks $D(z_i,\frac1{2n})$ of area $\ge(2\pi n)^{-2}$), and, as in §2, every $x$ lies in at most
+$M_4:=\lfloor(4.5\pi)^2\rfloor=199$ disks $D(z_i,4/n)$ and in at most $22$ disks $D(z_i,1/n)$.
+
+**Lemma J (zeros on a circle) [proved — standard].** Let $s=\frac1{100}$, $\mathcal A=\{e^{-2s}<|w|<e^{2s}\}$. There is an absolute $C_J$ such that if $G$
+is holomorphic on $\mathcal A$, $|G|\le M$ on $\mathcal A$ and $m:=\max_{|w|=1}|G|>0$, then $G$ has at most $C_J\log(M/m)$ zeros on $\{|w|=1\}$.
+
+*Proof.* Let $R=1-e^{-2s}$; for $|w_j|=1$, $D(w_j,R)\subset\mathcal A$ (moduli in $(e^{-2s},2-e^{-2s})$ and $2-e^{-2s}<e^{2s}$). Let $\mu_j=\max_{\bar D(w_j,R/4)}|G|$,
+attained at $w^\ast$. Since $D(w^\ast,3R/4)\subset D(w_j,R)$, Jensen's formula gives $\#\{\text{zeros in }D(w^\ast,3R/8)\}\le\log(M/\mu_j)/\log2$, and
+$D(w_j,R/8)\subset D(w^\ast,3R/8)$. Lower bound for $\mu_j$: let $|w_0|=1$, $|G(w_0)|=m$. If $w_0\in\bar D(w_j,R/4)$ then $\mu_j\ge m$. Otherwise apply the
+two-constants theorem to the subharmonic $\log|G|$ on $\Omega_j=\mathcal A\setminus\bar D(w_j,R/4)$ ($\le\log M$ near $\partial\mathcal A$, $\le\log\mu_j$ on
+$\partial D(w_j,R/4)$): $\log m\le\omega\log\mu_j+(1-\omega)\log M$, where $\omega=\omega(w_0,\partial D(w_j,R/4),\Omega_j)$. By rotation invariance and
+compactness of $\{|w|=1\}\setminus D(w_j,R/4)$ (on which the harmonic measure is continuous and positive), $\omega\ge\omega_0(s)>0$. Hence
+$\log(M/\mu_j)\le\omega_0^{-1}\log(M/m)$. Cover the unit circle by $k=\lceil16\pi/R\rceil+1$ disks $D(w_j,R/8)$, $w_j=e^{2\pi ij/k}$: the number of zeros
+is $\le k\log(M/m)/(\omega_0\log2)$. $\square$
+
+**Lemma 7 (local Bezout bound) [proved — audit pending].** There are absolute $n_0,C_{10},C_{11}$ such that for $n\ge n_0$, $u\in\mathcal H_n\setminus E_{\rm sing}$,
+$z\in\mathbb S^2$ and $r\in[2/n,3/n]$ with $m_r:=\max_{\partial D(z,r)}|u|>0$:
+$$K_0(u;z)\le C_{10}+C_{11}\log\Big(\sup_{D(z,36/n)}|u|\,\big/\,m_r\Big).$$
+In particular, choosing $r$ with $m_r=s_A(u;z)$: $K_0(u;z)\le C_{10}+C_{11}\log(\sup_{D(z,36/n)}|u|/s_A(u;z))$.
+
+*Proof.* (i) *Components inside the disk.* If a component $\Gamma$ lies in $D(z,r)$, the component of $\mathbb S^2\setminus\Gamma$ not containing the connected set
+$\mathbb S^2\setminus D(z,r)$ ("inner side") lies in $D(z,r)$ and contains a nodal domain $\Omega_\Gamma$ adjacent to $\Gamma$. The map $\Gamma\mapsto\Omega_\Gamma$ is
+injective: if $\Omega_\Gamma=\Omega_{\Gamma'}=\Omega$ with $\Gamma\neq\Gamma'$, then $\Gamma'\subset\bar\Omega$ lies in the inner side of $\Gamma$, so the inner side of $\Gamma'$
+is contained in that of $\Gamma$ and misses $\Gamma$; as $\Omega$ is connected, disjoint from $\Gamma'$, and adjacent to $\Gamma'$ from inside, $\Omega$ lies in the inner
+side of $\Gamma'$, whose closure misses $\Gamma$, contradicting $\Gamma\subset\partial\Omega$. By (FK) and (2.1) there are at most $\frac94c_{FK}^{-1}$ such $\Gamma$.
+(ii) *Components crossing the circle.* Every other component meeting $D(z,2/n)\subset D(z,r)$ is connected and not contained in $D(z,r)$, so it
+meets $\partial D(z,r)$; distinct components are disjoint, so their number is at most $Z_r:=\#(Z(u)\cap\partial D(z,r))$.
+(iii) *Analytic continuation along the circle.* Let $P$ be the homogeneous harmonic polynomial of degree $n$ on $\mathbb R^3$ with $P|_{\mathbb S^2}=u$. With an
+orthonormal frame $(z,e_1,e_2)$ put $\gamma(\varphi)=\cos r\,z+\sin r(\cos\varphi\,e_1+\sin\varphi\,e_2)$, entire and $2\pi$-periodic in $\varphi\in\mathbb C$, and
+$G(e^{i\varphi})=P(\gamma(\varphi))$; $G$ is holomorphic on $\mathbb C\setminus\{0\}$, its zeros on $|w|=1$ correspond bijectively to $Z(u)\cap\partial D(z,r)$,
+and $\max_{|w|=1}|G|=m_r$. For $\varphi=\varphi_1+i\varphi_2$, $|\varphi_2|<2s$: $\gamma(\varphi)=x+iy$ with
+$|y|=\sin r\,|\sinh\varphi_2|<0.061/n$ and $|x-\gamma(\varphi_1)|=\sin r(\cosh\varphi_2-1)<0.001/n$. The Cauchy estimates for harmonic functions
+in $\mathbb R^3$ [Evans, *PDE*, §2.2, Thm 7] give $|\partial_e^kP(x)|\le(48k/\rho)^k\sup_{B(x,\rho)}|P|$ for unit $e$ and $k\ge1$. By the exact Taylor expansion
+$P(x+iy)=\sum_{k\le n}\frac{i^k}{k!}\partial_y^kP(x)$ and $k^k/k!\le e^k$, $|P(x+iy)|\le\sum_k(48e|y|/\rho)^k\sup_{B(x,\rho)}|P|\le2\sup_{B(x,\rho)}|P|$ for
+$\rho=16/n$ (as $48e\cdot0.061<8$). A point of $B(x,16/n)$ is $t\omega$ with $\omega\in\mathbb S^2$, $|t-1|\le17/n$, $d(\omega,\gamma(\varphi_1))\le33/n$
+($n\ge n_0$), so $|P(t\omega)|=t^n|u(\omega)|\le e^{17}|u(\omega)|$ and $d(\omega,z)\le36/n$. Thus $\sup_{\mathcal A}|G|\le2e^{17}\sup_{D(z,36/n)}|u|$, and Lemma J
+gives $Z_r\le C_J\log(2e^{17}\sup_{D(z,36/n)}|u|/m_r)$. Adding (i) and (ii): $C_{10}=\frac94c_{FK}^{-1}+C_J(17+\log2)$, $C_{11}=C_J$. $\square$
+
+*Remark.* Deterministically $K_0$ can be $\simeq n$ (perturbed sectoral harmonics have $\simeq n$ nodal arcs through a disk of radius $2/n$); Lemma 7
+says this forces $|u|$ to be exponentially small on the annulus relative to $D(z,36/n)$, which is rare and robust (Lemmas 8–9).
 
 <!-- CONTINUE -->

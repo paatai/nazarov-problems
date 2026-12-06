@@ -48,3 +48,5 @@ hypothesis of the map principle stated explicitly), F-4 (§6, V defined with R :
   O1 not applied (publisher's text not checkable). Request, exact change and new line numbers for each item: REVISIONS.md.
   Audited main.tex md5 8e9b6cd179862f61f95ba8fb16872d4b (20 pp.); revised main.tex md5 c480fb802a4800d0100c69cc351f6b09,
   main.pdf md5 5e9dd9872235a6c22e9b7775f91e1f6d (21 pp.). No theorem, proof, constant or rate changed.
+- Paper audit 1 re-review: PASS WITH MINOR REVISIONS (R3: one sentence at l. 102), applied verbatim 10:21 PT; per the auditor this makes the
+  verdict PASS with no further review. Paper audit 2 re-review: running (to be shown the R3 sentence).

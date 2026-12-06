@@ -255,3 +255,83 @@ The tables against the stored outputs:
 - Table 3: it equals `propB_output.txt` rounded to 3 decimals, and to 2 decimals for the medians.
 
 The laws and parameters in the code match the descriptions in Section 9. The truncation statement at line 611 is a correct upper bound: about 9·10^{−4} expected occurrences over the three affected laws.
+
+## Re-review of the revision
+
+### Final verdict: PASS WITH MINOR REVISIONS
+
+R1 and R2 are resolved, and every other change is correct. The revision introduces one new inaccurate sentence, at line 102, fixed by a one-phrase change (R3 below). Once line 102 is changed as specified, this auditor's verdict is **PASS**, with no further review needed. No theorem, proof, constant or rate changed.
+
+### Version reviewed
+- **Files.**
+  - `main.tex`: md5 c480fb80…, 791 lines, 89481 bytes.
+  - `main.pdf`: md5 5e9dd987…, 21 pages, 459658 bytes.
+  - The scripts and outputs in `code/` are unchanged: their md5s match REVISIONS.md, and they are byte-identical to the copies I re-ran in §8.
+  - `code/RUNS.txt` is new.
+- **Diff.** I diffed the revision against the audited `main.tex` (md5 8e9b6cd1…). There are ten hunks, at new lines 53, 67, 102, 108–112, 121, 130, 507, 660, 710 and 783–787. These are exactly the changes listed in REVISIONS.md; nothing else changed.
+- **Process.** I read REVISIONS.md as instructed. I did not read AUDIT_paper_2.md, which now exists. I ran no git write command.
+
+### R1: resolved
+- **Line 112.**
+  - The sentence is the requested text, with "for (T1)," inserted.
+  - The insertion is accurate: Proposition 3.1 enters Section 7 only through case (a) of Proposition 7.1, that is, for (T1).
+  - It is consistent with (U1) at line 118, Remark 3.4 at line 319, and Question 10.1.
+- **Line 710.** The italic statement is restricted to laws with E e^{t₀ω₀⁺} < ∞. The unchanged "Indeed …" justification still proves it; it proves the general form. It is now consistent with the verified record.
+
+### R2: resolved
+- **Line 121, (U4).**
+  - It now states that the gap is used in both parts of DKNPS Lemma 10, with the correct role in each: the probability bound outside a cone, and the number of modified sites inside it. This matches DKNPS TeX lines 574–602.
+  - It gives both replacements, matching Lemma 6.2(i) and (ii): the level 1−η₀ with P(ω₀ > 1−η₀) < 1, and the chain bound.
+- **Line 507.** The new text is accurate, and the change from W_max to W̃ is now introduced with "In addition".
+
+### Other changed passages
+- **Abstract, line 53.** Correct: one large weight in (i), for paths of length n, and d−1 large weights in (ii), for paths to a point.
+- **Line 102.** The paragraph is correct apart from R3.
+  - "A bounded number of large weights" is right.
+  - The competing weight is of order n when the integral I is finite: E A ≤ C₁(n+1), by Corollary 2.2.
+  - Its mean is at most C₂(n+1)^d in general, as at line 592.
+  - The law e^{−√k} has I < ∞, so weights of order n suffice for it.
+- **Proof of Corollary 1.1, lines 108–110.** Correct.
+  - e^{s|ω|} ≤ e^{sω⁺} + e^{sω⁻}, and both terms increase with s. So s = min of the two exponents gives E e^{s|ω₀|} < ∞, and Theorem A applies.
+  - The "only if" part follows from Proposition B, whose hypothesis E|ω₀| < ∞ is a hypothesis of the corollary.
+- **Line 67.** Correct. The pairing is: open paths in [GGM, Lac], and paths with a prescribed density of open sites in [CPV, KS].
+- **Line 130.**
+  - [Lac] was checked against its abstract (arXiv:1201.4552). For d ≥ 5 and spread-out f there is p_c^{(2)} > p_c such that Z_N/p^N decays exponentially for p ∈ (p_c, p_c^{(2)}). Since Σf = 1, E Z_N = p^N, so "an intermediate phase … in which this number is exponentially smaller than its mean" is accurate.
+  - [Zha] was checked against the paper (arXiv:1905.12819v1, Theorem in §1, p. 3). If F(0) = p_c = 1/2 on ℤ², then exp(n^{c₁}) ≤ N_n ≤ exp(n^{c₂}) with probability ≥ 1 − n^{−δ}, where 1 < c₁ ≤ c₂ < 2. So "the critical case, where a passage time vanishes with probability p_c = 1/2" is accurate.
+  - The repel/attract sentence keeps its content.
+- **Line 660.** Correct. The six laws bern, geom, twosided, nonatomsup, acc0.2 and acc0.5 satisfy the hypotheses of Theorem A; sqrtexp and poly3 have no exponential upper moment.
+- **Bibliography [Zha], lines 784–787.** The title, arXiv number and year match arXiv, which has a single version (v1, 2019). The entry is in alphabetical order and is cited at line 130.
+- **`code/RUNS.txt` and STATUS.md.** The recorded invocations match the scripts' seeding:
+  - validate: seed 7, the default;
+  - `count_paths.py`: one generator per (law, n), from seed 2026;
+  - `propB_mechanism.py`: seed 20261206, hard-coded;
+  - `surgery_check.py`: one generator per (mutant, law), from seed 2026.
+
+  They also match the order of the blocks in `surgery_output.txt`. My single-process re-runs (§8) confirm the statement that results do not depend on how the jobs are split into processes. O4 is resolved.
+- **Optional items.** O2 and O3 are applied correctly. O1 was not applied, which is acceptable: the footnote is accurate as written.
+
+### Required revision
+
+**R3 (line 102).** The new sentence reads:
+
+> That total weight is of order $n$ when $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$, and its mean is at most of order $n^d$ in general; in each case, without an exponential upper moment, such weights are not exponentially unlikely along a sequence of scales.
+
+- For the "in general" case, this asserts that without an exponential upper moment, weights of order n^d are not exponentially unlikely.
+- That is false when the integral is finite. For P(ω₀ ≥ k) = e^{−√k} and d = 2, P(ω₀ > Cn²) = e^{−√C·n}.
+- The bound of order n^d is needed only when the integral is infinite, and only then is the claim true. The reason is then the divergence of the integral, not merely the missing exponential moment: P(ω₀ > s) ≥ e^{−cs^{1/d}} for arbitrarily large s (line 570).
+
+Replace the sentence by:
+
+> That total weight is of order $n$ when $\int_0^\infty\Prob(\omega_0^+>s)^{1/d}\,ds<\infty$, and otherwise its mean is at most of order $n^d$; such weights are not exponentially unlikely along a sequence of scales, in the first case because there is no exponential upper moment, and in the second because the integral is infinite.
+
+The statements and proofs of Proposition B (Section 8) are unaffected.
+
+### Compilation and writing rules (revised version)
+- **Compilation.** I compiled a copy in `/tmp/audit1/rev` with pdflatex, three passes.
+  - Each pass exited with code 0. There are no warnings, overfull or underfull boxes, or undefined references.
+  - The output is 21 pages, letter size, 459658 bytes.
+  - The text extracted from it is identical to that of the repository PDF, and contains no "??" or "[?]".
+- **Writing rules.**
+  - The sole author is Paata Ivanisvili (line 46 and the PDF metadata).
+  - The prescribed acknowledgment sentence occurs exactly once, at line 729, the last line before the references.
+  - There are no company or product names elsewhere in `main.tex`, `code/RUNS.txt`, STATUS.md or REVISIONS.md.
