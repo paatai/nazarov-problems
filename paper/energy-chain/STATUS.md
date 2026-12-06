@@ -33,4 +33,5 @@ Build: three pdflatex runs with no warnings, no undefined references and no over
   - Not applied: the sharper D(b), which the proof already records, and the [Ob] issue number, kept because it agrees with Waleffe's reference list.
   - Code: `constants_check.py` (the Remark 8.3 rate check) and `identities_sympy.py` (C6 now checks the paper's {0,1} data); outputs regenerated.
   - Files: `main.tex` md5 `b7029bb41170705fb21bcfc3c0e6a904`; `main.pdf` md5 `230c75d14a48fc22acbbae279a6a9f9b`, 23 pages.
-- Paper audit 1 re-review: **PASS** (2026-12-06 07:05 PT). Paper audit 2 re-review: running.
+- Paper audit 1 re-review: **PASS** (2026-12-06 07:05 PT). Paper audit 2 re-review: **PASS** (2026-12-06 07:06 PT).
+- Status: **FINAL** (passed two independent paper audits).

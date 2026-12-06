@@ -208,7 +208,7 @@ I checked every place where this attribution matters. [GPZ, Theorem 1.3(b)] is m
 
 **Final verdict: PASS.**
 
-Both required revisions are resolved. Every other changed passage is correct, and the revision introduces no new error. No statement, proof, constant or number changed.
+Both required revisions are resolved. Every other changed passage is correct, and the revision introduces no new error; there is one optional wording remark, on line 163. No statement, proof, constant or number changed.
 
 **Files.**
 - The revised `main.tex` (829 lines, md5 `470bfbdf84dfccf34cecf124b65e0665`) and `main.pdf` (md5 `1de3b325889a3697807cfada61e2babf`) match `REVISIONS.md`.

@@ -383,3 +383,78 @@ All of these agree with the paper (see O4 about naming the site).
 | M1 | 36 | "a time-averaged bound" → "a uniform-in-time bound" (ML-Ψ) | recommended |
 | M2 | 145 | "for $j\le ct/\ln2$ only" → "on the whole region $j\le ct/\ln2$ only" | recommended |
 | O1–O5 | 36/130, 129, 70, 734, 916 | harmonize 6800/6801; sharper D(b); "formally"; name $u_{59}$; issue number | optional |
+
+## Re-review of the revision
+
+### Final verdict: PASS
+
+Both required revisions (R1, R2) and both recommended revisions (M1, M2) are applied correctly. I found no new error in any changed passage, and the revised paper compiles cleanly. No further change is needed.
+
+### What was re-reviewed
+
+- The revised `main.tex` has md5 `b7029bb41170705fb21bcfc3c0e6a904` and 939 lines. The shipped `main.pdf` has md5 `230c75d14a48fc22acbbae279a6a9f9b` and 23 pages. Both agree with `REVISIONS.md`.
+- I diffed the revised file against my own copy of the audited version (md5 `463501c49621f1c2ac7c7f7783b8c582`, the version in commit `993f8a1`). No line was added or removed, so the line numbers in the report above still apply. Exactly 15 lines changed: 36, 70, 130, 147, 176, 178, 180, 186, 188, 409, 418, 533, 593, 734 and 806. This is the list in `REVISIONS.md`. The author line (29) and the prescribed acknowledgment sentence (line 815) are unchanged.
+- I read each changed line in full, both in the source and in the text of the compiled PDF. I checked the new literature claims against the sources.
+
+### Required revisions
+
+**R1 (lines 178 and 180): done.** Both lines now read "for $\lambda=2^{5/2}$ (the three-dimensional scaling)", which matches [CFP2] ("We fix $\lambda=2^{5/2}$"). No other attribution of $\lambda>1$ to [CFP2] remains. The two remaining occurrences of "$\lambda>1$" are the definition of model (2) (line 66) and the travelling-wave sentence (line 738), and neither concerns [CFP2].
+
+**R2 (line 806, Remark 8.3): done, and correct.** The false claim is gone from the paper, and also from `code/constants_check.py` and its output. That claim consisted of "would give faster cones", the speed $c(1-\theta)/(\theta\ln(1/\theta))<1.791c$ and the threshold $0.34289$. The new text agrees with my computation:
+- At the data $(c,0,0,\dots)$ with $f\equiv c^2$ we have $a_0=0$, so the boundary term of identity (7) vanishes. Moreover $q_\theta(c,0)=\theta c^3$, $\sum_{k\ge1}\theta^kq_\theta(0,0)=\theta c^3$ and $W_\theta=\theta c^2/(1-\theta)$. Hence $W_\theta'=-2\theta c^3=-2c(1-\theta)W_\theta$.
+- The chain gives the same value directly, since $u_0'=u_1'=c^2$ and $u_k'=0$ for $k\ge2$. So evaluating at $t=0$ is harmless, even though (7) is stated only for almost every $t$.
+- "No decay rate larger than $2c(1-\theta)$ holds for all data" is correct: for this datum, a bound $W_\theta(t)\le e^{-rt}W_\theta(0)$ forces $r\le2c(1-\theta)$. Also, $\kappa=c(1-\theta)/\theta$ exceeds $2c(1-\theta)$ exactly when $\theta<\frac12$, which is consistent with "$\kappa$ is no longer available".
+- "The resulting cone speed is at most $2c(1-\theta)/\ln(1/\theta)<c/\ln2$" is correct. The function $(1-\theta)/\ln(1/\theta)$ is increasing on $(0,1)$, since its derivative has the sign of $\ln\theta+1/\theta-1>0$, and it equals $1/(2\ln2)$ at $\theta=\frac12$.
+- I confirmed both facts numerically with mpmath at 50 digits. $W_\theta'/W_\theta=-2c(1-\theta)$ exactly for $c\in\{1,0.7\}$ and $\theta\in\{0.1,0.3,0.45,0.49\}$. The bound $2(1-\theta)/\ln(1/\theta)$ equals $0.782$, $1.163$, $1.310$, $1.378$ and $1.430$ at $\theta=0.1$, $0.3$, $0.4$, $0.45$ and $0.49$, and $1.44206$ at $\theta=0.4995$, against $1/\ln2=1.44270$.
+- The three additions to the text I suggested are accurate. $\kappa$ is indeed used in the proof of Theorem E(b) (line 569), "at $t=0$" is precise, and the monotonicity clause gives the reason for the inequality.
+- **Labelling.** The remark is titled "heuristic: cones cannot overtake the front" (line 805). It sits in Section 8.2, "Why the present methods stop (heuristic)" (line 793), whose bold sentence "They are heuristic route analyses, not theorems" (line 795) is unchanged. Line 795 also says that the computations in these remarks are correct, and that is now true.
+
+### Recommended revisions
+
+**M1 (line 36): done.** The abstract now says "a uniform-in-time bound for a window functional". The only remaining "time-averaged" (line 798, Remark 8.1) refers to the proof method, which is accurate.
+
+**M2: done.** Line 147 now reads "while on the whole region $j\le ct/\ln2$ only the bound $|u_j(t)-c|\le\sqrt2\,m$ is proved". My report cited line 145, where Theorem E(b) begins.
+
+### Optional items of my report
+
+- **O1 (lines 36 and 130): applied.** Both now say $k\le6801$, matching the proof at line 561 ("$k+5\le82.5^2=6806.25$, that is, $k\le6801$"). As a check, $1+1.2\sqrt{6806}=99.998$ and $1+1.2\sqrt{6807}=100.005$.
+- **O2 (line 129): not applied.** This is fine: the statement is correct, and the sharper form is recorded in the proof (line 559).
+- **O3 (line 70): applied.** "It is formally the case $A=1$, $\delta=0$ … the note itself assumes $A>1$ and $\delta>0$" matches the note ("Fix $A>1$ …, $\delta>0$").
+- **O4 (line 734): applied.** "$u_{59}(60)=7.71$" matches my zero-closure run on 60 sites (7.7071).
+- **O5 ([Ob]): unchanged.** `REVISIONS.md` cites the reference list of [W] for "no. 7". I could not open that page from this environment, so the issue number is still not independently confirmed. Volume, year and pages agree with [CDF]. This is a bibliographic detail with no bearing on the verdict.
+
+### Other changed passages: no new errors
+
+- **Line 70, [BM] and [BMR].** The new parenthesis "$\lambda=2^\beta$ with $\beta\ge1$ in [BM] and $\beta\in(2,\frac52]$ in [BMR]" is accurate.
+  - [BM] (arXiv 1201.2693) has $k_n=2^{\beta n}$. It proves that "for all $\beta\geq1$ the region $A$ is an invariant region", and derives a weighted sup bound from this in a corollary.
+  - [BMR] (arXiv 1007.3401) has coefficients $\lambda_n^\beta$ with $\lambda_n=2^n$. Its invariant-region lemma holds "for every $\beta\in(2,\frac52]$ and $\nu\geq0$".
+  - In both papers the coefficients are those of (2) with $\lambda=2^\beta$, up to an index shift.
+- **Line 176, [BFM10].** "At most finitely many negative entries" is exactly the class $H_+$ of [BFM10] ("$x_n<0$ for at most a finite number of $n$'s"). Corollary 2.4 there gives a unique global solution for every $x\in H_+$.
+- **Lines 178, 533 and 593, the qualifier "$c\le1$".** This is correct and necessary. Theorem F works with forcings with values in $[0,1]$, so $g\equiv c^2$ is admissible only for $c\le1$. Theorem C is proved directly in Section 4 and is unaffected.
+- **Line 186.** "Appears to be very generous" is a suitable hedge. As a matter of style only, the sentence now uses "appears" twice.
+- **Line 188.** The new sentence about the scripts is consistent with lines 415, 726 and 754, which call them accompanying scripts.
+- **Line 409.** The new description of the root isolation matches `code/cstar_certify.py`. The script isolates the roots with `real_roots` and `intervals(eps=10^-40)`, which give rational isolating intervals. It counts the roots in $[0,1]$ with `count_roots`, which uses Sturm sequences.
+- **Line 418.** $B=0.732495\ldots$ is correct. At 50 digits, $z_*=0.34060317423621239689714\ldots$ and $B=(1+\sqrt{1+8z_*})/4=0.73249516797384219861\ldots$. So "0.732495…" is a correct truncation; the old "0.73250…" was a rounding. Also $w(z_*)=1.3968227611\ldots$, consistent with "1.39682…".
+- **Code.**
+  - I read the changed blocks of `code/constants_check.py` (the new heuristic block for Remark 8.3) and `code/identities_sympy.py` (block C6). The C6 data and sign patterns are exactly those of the proof of Proposition 6.6 (lines 697 and 703).
+  - I ran both scripts from copies in `/tmp`. Their outputs are byte-identical to the shipped output files, and all 73 residuals are 0.
+
+### Writing rules and build
+
+- **Author and acknowledgment.** The author is Paata Ivanisvili, both at line 29 and in the PDF metadata. The prescribed acknowledgment sentence (line 815) is unchanged and is still the only place where the agents are mentioned. No changed line contains a company, product or AI-lab name.
+- **Build.** I copied the revised `main.tex` to `/tmp` and ran `pdflatex` three times; every pass exited with status 0.
+  - The log has no warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - The result has 23 pages, and its text is identical to that of the shipped `main.pdf`.
+  - The cross-references in the changed passages resolve correctly: identity (7), Remark 4.3, Theorem E(b), identity (19) and Theorem F(b).
+
+| # | Line(s) | Status |
+|---|---|---|
+| R1 | 178, 180 | done, correct |
+| R2 | 806 | done, correct; still labelled heuristic |
+| M1 | 36 | done |
+| M2 | 147 | done |
+| O1, O3, O4 | 36/130, 70, 734 | applied, correct |
+| O2, O5 | 129, [Ob] | not applied; acceptable |
+| changes from the other audit | 70, 176, 178, 186, 188, 409, 418, 533, 593 | checked, correct |
+
+**Final verdict: PASS.**

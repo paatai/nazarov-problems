@@ -3147,7 +3147,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² contraction; uniform bound open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: global existence; sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); every site bounded for all time, u_k ≤ 1 + 1.2√(k+5) for any forcing (≤ 100 at all sites k ≤ 6800); constant forcing: exponential relaxation on cones j ≤ vt, v < c/ln 2, and a weighted ℓ² contraction; uniform bound open; paper final'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: energy-chain
 - id: N236

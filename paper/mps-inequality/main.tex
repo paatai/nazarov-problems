@@ -94,7 +94,7 @@ For a $1$-separated $\Lambda$ the substitution $t=\Delta s$ gives
 and $\Lambda\mapsto\Delta\Lambda$ is a bijection from $1$-separated onto $\Delta$-separated sets that preserves ranks. Hence the best constant in Nazarov's inequality on $[-\frac\Delta2,\frac\Delta2]$ is $c(\Delta)=\Delta C(\Delta)$. Nazarov's theorem says that $C(\Delta)>0$ for $\Delta>1$, and his question asks whether $C(1)>0$.
 
 \subsection{Known results}
-Jaming, Kellay and Saba made Nazarov's argument quantitative: $C(\Delta)\ge\frac1{122}$ for $\Delta\ge72$ \cite{JKS}, and $C(1+\delta)\ge c\,\delta^{15/2}$ for $0<\delta\le\delta_*$, with absolute constants $c,\delta_*>0$ \cite{JS}. For arbitrary distinct real frequencies, Hudson and Leckband \cite{HL} proved the MPS inequality with the constant $\CZ$ for the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|f_{\Lambda,a}|$. Two results of Ingham concern $\Delta=1$ directly. Ingham \cite{In2} proved that
+Jaming, Kellay and Saba made Nazarov's argument quantitative for large $\Delta$: for $\Delta\ge72$ the left side of~\eqref{eq:scaling} is at least $\frac1{122}\sum_j|a_j|/(j+1)$ \cite{JKS}, so $C(\Delta)\ge\frac1{244}$. Jaming and Saba \cite{JS} showed that $C(1+\delta)\ge c\,\delta^{15/2}$ for $0<\delta\le\delta_*$, with absolute constants $c,\delta_*>0$. For arbitrary distinct real frequencies, Hudson and Leckband \cite{HL} proved the MPS inequality with the constant $\CZ$ for the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|f_{\Lambda,a}|$. Two results of Ingham concern $\Delta=1$ directly. Ingham \cite{In2} proved that
 \begin{equation}\label{eq:ingham}
 \int_I|f_{\Lambda,a}|\ \ge\ \tfrac12\max_j|a_j|\qquad\text{for every $1$-separated $\Lambda$}
 \end{equation}
@@ -338,7 +338,7 @@ Nothing in this section is used in the proofs. The scripts and their outputs are
 For fixed $\Lambda$ and unimodular $b$ we minimize $\int_I|f_{\Lambda,a}|$ under the constraint $\re\sum_j\bar b_ja_j/j=1$, a second-order cone program once the integral is discretized by Gauss--Legendre quadrature, and then replace $b_j$ by $a_j/|a_j|$. This alternation does not increase $\rho(\Lambda,\cdot)$. Jointly in $(\Lambda,a)$ we use L-BFGS-B over the gaps (constrained to $[1,4]$ for $\Delta=1$) and the coefficients, with $|f|$ smoothed to $(|f|^2+\eps^2)^{1/2}$ for $\eps=10^{-3}$ and then $10^{-5}$, followed by the cone program. We used $200$ starts for $N\le32$, $96$ for $N=48$ and $64$ for $N=64$, cycling through random gaps, near-integer gaps, perturbed dilations, linear chirps and block shifts. We also used continuation in $N$: the gap profile and the sequence $ja_j$ of the best configuration for a smaller $N$ are interpolated and re-optimized. For $N=16$ and $24$ continuation reproduced the multi-start values. For $N=32,48,64$ it improved them, from $0.31653$, $0.30523$ and $0.29576$ to the values in Table~\ref{tab:mps}, and for $N=96,128$ only continuation was used.
 
 \subsection{\texorpdfstring{The MPS ratio at $\Delta=1$}{The MPS ratio at Delta = 1}}\label{sec:search}
-Table~\ref{tab:mps} lists the smallest values of $\rho$ found. For comparison it lists the smallest value found for the consecutive integers $\{0,\dots,N-1\}$, optimized over $a$ only. For these $\Lambda$ the MPS inequality is Hardy's inequality, so the fourth column is at least $\frac1\pi$ \cite{Du}\ifHardy, and it tends to $\frac1\pi$ by Proposition~\ref{prop:hardy}(a)\fi.
+Table~\ref{tab:mps} lists the smallest values of $\rho$ found. For comparison it lists the smallest value found for the consecutive integers $\{0,\dots,N-1\}$, optimized over $a$ only. For these $\Lambda$ the MPS inequality is Hardy's inequality, so every value in the fourth column is at least $\frac1\pi$ \cite{Du}\ifHardy; the true minima for these $\Lambda$ tend to $\frac1\pi$ by Proposition~\ref{prop:hardy}(a)\fi.
 
 \begin{table}[ht]
 \centering
@@ -360,13 +360,13 @@ $N$ & best $\rho$ found & gaps of the best set & $\rho$ for $\{0,\dots,N-1\}$ & 
 \caption{Smallest values of $\rho(\Lambda,a)$ found for $1$-separated $N$-point sets.}\label{tab:mps}
 \end{table}
 
-All best configurations have the same shape, which we call a tapered dilation of the integers. The gaps increase from about $1.6$ at the two ends to a maximum in the middle, which grows with $N$ from $1.75$ to $1.98$. The coefficients have a common phase, to within $5\cdot10^{-3}$ radians, and $j|a_j|$ is largest near $j\approx0.63N$ and small at both ends. The values decrease slowly, and the ratio to the consecutive integers decreases from $0.68$ to $0.57$. We found no configuration with a markedly smaller ratio, and the data do not allow an extrapolation to $N=\infty$.
+All best configurations have the same shape, which we call a tapered dilation of the integers. The gaps increase from about $1.6$ at the two ends to a maximum in the middle, which grows with $N$ from $1.75$ to $1.98$. The coefficients have a common phase, to within $5\cdot10^{-3}$ radians, and $j|a_j|$ is largest near $j\approx0.63N$ and small at both ends. The values decrease slowly, and the ratio to the consecutive integers decreases from $0.68$ to $0.57$. These values are compatible both with $C(1)>0$ and with $C(1)=0$; the range of $N$ is too small for an extrapolation.
 
 \subsection{\texorpdfstring{Dependence on $\Delta$}{Dependence on Delta}}\label{sec:profile}
-For $N=32$ we repeated the search over $\Delta$-separated sets, with gaps constrained to $[\Delta,1+\max\{3,2\Delta\}]$ and starting from the configuration of Table~\ref{tab:mps} and from dilated lattices. That configuration is $1.641$-separated, so $C_{32}(\Delta)\le0.31474$ for $\Delta\le1.641$, and the searches at $\Delta=1.25$ and $1.5$ found nothing better. The best values found are $0.31476$, $0.31694$, $0.32546$ and $0.37895$ for $\Delta=1.65,1.75,1.85,1.95$; then $0.43095$ for $2\le\Delta\le3$, with gaps between $3.73$ and $3.93$; then $0.43894$ for $\Delta=3.9$ and $0.46424$ for $\Delta=4$. Thus the separation constraint is inactive at the optimum found for $\Delta\le1.64$. The jumps near $\Delta=2$ and $\Delta=4$ match the mechanism of Lemma~\ref{lem:dilation}: steps slightly below $2m$ stop being admissible when $\Delta$ reaches $2m$.
+For $N=32$ we repeated the search over $\Delta$-separated sets, with gaps constrained to $[\Delta,1+\max\{3,2\Delta\}]$ and starting from the configuration of Table~\ref{tab:mps} and from dilated lattices. That configuration is $1.641$-separated, so $C_{32}(\Delta)\le0.31474$ for $\Delta\le1.641$, and the searches at $\Delta=1.25$ and $1.5$ found nothing better. The best values found are $0.31476$, $0.31694$, $0.32546$ and $0.37895$ for $\Delta=1.65,1.75,1.85,1.95$; then $0.43095$ for $2\le\Delta\le3$, with gaps between $3.73$ and $3.93$; then $0.43894$ for $\Delta=3.9$ and $0.46424$ for $\Delta=4$. Thus the separation constraint is inactive at the optimum found for $\Delta\le1.64$. The apparent jumps near $\Delta=2$ and $\Delta=4$ match the mechanism of Lemma~\ref{lem:dilation}: steps slightly below $2m$ stop being admissible when $\Delta$ reaches $2m$.
 
 \subsection{The Littlewood case}
-For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t$ over $1$-separated $N$-point sets, with $16$ starts per $N$. Table~\ref{tab:lw} compares the best values found with the best uniform dilation $\{0,g,\dots,(N-1)g\}$, $1\le g<2$, and with $\|D_N\|_1$. The best sets found are symmetric, with gaps about $1.6$ at both ends and between $1.8$ and $1.98$ inside. Over this range the best value grows like $\frac2{\pi^2}\log N$ plus an almost constant term.
+For $a=(1,\dots,1)$ we minimized $\int_I|\sum_{\lambda\in\Lambda}e(\lambda t)|\dd t$ over $1$-separated $N$-point sets, with $16$ starts per $N$. Table~\ref{tab:lw} compares the best values found with the best uniform dilation $\{0,g,\dots,(N-1)g\}$, $1\le g<2$, and with $\|D_N\|_1$. The best sets found are nearly symmetric, with gaps about $1.6$ at both ends and between $1.8$ and $1.98$ inside. Over this range the best value grows like $\frac2{\pi^2}\log N$ plus an almost constant term.
 
 \begin{table}[ht]
 \centering
@@ -421,7 +421,7 @@ A positive answer would show that these sets, on which Nazarov's step fails, sat
 Is $C(1)=C(\Delta_0)$ for some $\Delta_0>1$?
 \end{question}
 
-By Nazarov's theorem a positive answer would answer his question positively. In our searches the separation constraint was inactive: all best configurations found are $1.58$-separated.
+By Nazarov's theorem a positive answer would answer his question positively. In our searches the separation constraint was inactive: all configurations in Table~\ref{tab:mps} are $1.58$-separated.
 
 \begin{question}
 Does $L_N(1)\to\infty$? Is $L_N(1)\ge c\log N$?
