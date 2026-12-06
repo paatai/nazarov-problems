@@ -68,3 +68,6 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
   (liminf (1 − X(1)) ≥ μ/(2+μ)); Table 1, §6 and §7 recomputed with exact bin masses (regular deficiencies < 1e−4, "more than 9000 times smaller than
   μ"). Optional items adopted except audit 1 O1 (C_A ≈ 67.4; C_A ≈ 85.19 and κ* ≥ 1 − 86ρ kept, as instructed) and O9; audit 2 O6 only in part
   (flat-disc radii recomputed, area fractions not used). New references [MR], [ZK]. 13 pp.; clean log. Awaiting confirmation by both auditors.
+- 2026-12-06 14:42 PT: revisions applied (REVISIONS.md; 13 pp.). NEW: Proposition 3.4 (proof of the one-circle sharpness claim). Blind check of
+  Proposition 3.4 launched (bc-28f7da01…); confirmations requested from audit 1 (bc-233517cb…) and audit 2 (bc-c4e079c9…), both checking Prop. 3.4.
+  If Proposition 3.4 fails, revert to labelling the claim as numerical.
