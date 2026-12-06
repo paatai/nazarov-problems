@@ -11,11 +11,11 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   `problems/REVIEW_NOTES.md` still TO DO.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 26
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 27
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), burgers-continuity (14), chemotaxis-bound (13), cww-constant (17), energy-chain (23),
 five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), jlm-constants (16), lp-boundary (21), lp-consensus (14), lpp-weights (21),
 maximal-lower-bound (12), mini-observations (9), mps-inequality (10), nazarov-q9 (19), nazarov-q11 (14), nodal-variance (12), nonsmooth-decay (19),
-nry-constant (14), smooth-backward-uniqueness (16).
+nry-constant (14), small-order-argument (13), smooth-backward-uniqueness (16).
 
 ## Papers in progress
 - beckner-cube: paper FINAL (14:46 PT).
@@ -32,8 +32,7 @@ nry-constant (14), smooth-backward-uniqueness (16).
 - saw-maximal-paths (P121-Q1): unaudited partial results (reduction to (Sat) in d = 2, dominant top); PAUSED.
 
 ## Fifth wave (launched 10:52 PT)
-- small-order-argument (P031-Q1 / N061): SOLVED (12:43 PT): κ*(ρ) ≥ 1 − 86ρ (NS04 conjecture true) and κ*(ρ) < 1 VERIFIED; paper written (12 pp.);
-  paper audits 1, 2 running (bc-233517cb…, bc-c4e079c9…).
+- small-order-argument (P031-Q1 / N061): SOLVED; paper FINAL (14:58 PT).
 - triangle-dissection (W001-Q2 / N230): no new admissible n; certified finite impossibility results (side 7, 11; heptiamonds); PAUSED.
 - large-spaces (P014-Q3, P014-Q4 / N141, N142): reduction Q3 ⟺ FD-Q3 + Q4 and partial positive results (unaudited); hostile (bc-ef1228bb…) and
   blind (bc-26ed1971…) running.

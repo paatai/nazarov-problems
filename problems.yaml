@@ -1130,7 +1130,7 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: κ*(ρ) ≥ 1 − 86ρ, so κ*(ρ) → 1 as ρ → 0; moreover κ*(ρ) < 1 for every ρ ∈ (0,1) (1 − κ*(ρ) ≥ exp(−3.85/ρ − 3.5) for ρ ≤ 1/2); the true rate is open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: κ*(ρ) ≥ 1 − 86ρ, so κ*(ρ) → 1 as ρ → 0; moreover κ*(ρ) < 1 for every ρ ∈ (0,1) (1 − κ*(ρ) ≥ exp(−3.85/ρ − 3.5) for ρ ≤ 1/2); the true rate is open; paper final'
   progress: full
   result: solved
   short_title: Coarse equidistribution of the argument for entire functions of small order

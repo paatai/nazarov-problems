@@ -74,3 +74,5 @@ All files are < 1 MB; every output is `.txt`. Nothing in `code/` is used in the 
 - 2026-12-06 14:55 PT: blind check of Proposition 3.4: **VALID** (X_d(1) → 2/(2+μ) from above; keep the liminf wording). Awaiting the auditors' re-reviews.
 - 2026-12-06 14:57 PT: audit 2 re-review: **PASS** (Proposition 3.4 correct and complete; nine (m, M, L) checked by two methods). Proposition 3.4 verified
   (audit 2 + blind). Awaiting audit 1's re-review.
+- 2026-12-06 14:58 PT: audit 1 re-review: **PASS** (R1–R4 resolved; Proposition 3.4 correct and complete). **FINAL**: both paper audits PASS on the
+  current version (13 pp.).
