@@ -122,3 +122,5 @@ text. No third-party paper sources are stored here; the arXiv PDF and its text e
   Required: R1 split the NTV entry (arXiv preprint vs journal; pinpoints to the preprint); R2 fix 'integer translations preserve the dyadic
   grid' (they preserve dyadic intervals of length ≤ 1 only); R3 cite the Vasyunin–Volberg / Nazarov–Volberg partial result and mark NTV's
   insufficiency claim unproved; R4 rename T′ in Corollary 3.3. To be applied with audit 2's list.
+- 2026-12-06 13:25 PT: paper audit 2: PASS WITH MINOR REVISIONS (R1: NTV locators/quote exist only in the arXiv preprint — split the entry, quote
+  the journal wording; R2: stale 'under verification' labels in code/check_identities.py, code/check_pending.py). Writer resumed with both lists.

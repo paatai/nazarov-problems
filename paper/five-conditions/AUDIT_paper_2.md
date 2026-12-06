@@ -154,7 +154,7 @@ I checked exactly, for \(n=2,3,4,6\), \(c\in\{0,\frac19,\frac14\}\) and \(\varep
 - Best constants: (1.2) = (1.3) = 12 and (T1) = (T2) = \(96\ln2-48\approx18.5421\).
 - Strict constants: 8, 8 and \(48\ln2-24\approx9.2711\), the last attained at \([0,2)\).
 - (1.1) is unbounded: \((L+2)^2\) at truncation \(L\).
-- On the window \([0,4)\), the block value of (1.2) is 3.
+- On the window \([0,4)\), the block value of (1.2) at \([0,4)\) tends to 3 as \(L\to\infty\) (2.998962 at \(L=14\)).
 - The untruncated value of (T1) at \(J_n\) is at most \(96/(n+2)^2\).
 
 **Example 4.5** (spine blocks): all closed forms hold exactly. For example, at \(L=8\), \(\eta=\frac18\): (1.1) = 1, (1.2) = 19.7607 (strict 16.6982), (1.3) = 1.1878 < 8/3, (T1) = 44.4117 (strict 36.4501), (T2) = 10.8246 ≤ 16. The bounds for \(\eta=1/L\) hold, and so does Remark 4.6.
@@ -187,7 +187,7 @@ I re-did the combinatorics by hand: 13 realised, 7 excluded and 12 undecided, fo
 **Remark 7.6(i)**: exact values
 
 - strict (T1) at \(J\) = \(\varepsilon/2\);
-- strict (T2) best constant = \(\varepsilon^2/2\), attained at \([0,2^k)\) with value \(2^{-k}\varepsilon^2/2\);
+- the strict left side of (T2) is \(2^{-k}\varepsilon^2/2\) at \([0,2^k)\), \(k\ge0\), and \(0\) elsewhere, so its best constant is \(\varepsilon^2/2\);
 - \(V=(1-\varepsilon)^2\);
 - inclusive (T1) = (T2) = \(\varepsilon\).
 
