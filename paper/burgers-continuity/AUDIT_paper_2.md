@@ -500,3 +500,169 @@ convergence is slow when \(r\) is near \(\frac12\), since scaling suggests
 \(\|u(t)-u_0\|_{H^r}\approx ct^{1/2-r}\). So continuity at \(t=0\) cannot hold with a modulus that is
 uniform on bounded subsets of \(H^r\). This is consistent with the paper's "data-to-solution map"
 paragraph.
+
+## Re-review
+
+This section re-reviews the revised `main.tex` (md5 `788ff474…`, 662 lines) and `main.pdf` (md5 `aa975bd7…`, 14 pages),
+together with `REVISIONS.md` and `code/`. I did not read the other paper audit. The audited version is the one at commit
+`7a6ea48` (md5 `3a6eda54…`). The diff against it has 20 changed lines, plus the new line 1 and the new bibliography entry
+(lines 626–628). This is exactly the list in `REVISIONS.md`. No proof was changed.
+
+### FINAL VERDICT (re-review): PASS
+
+All three required changes are made correctly. I found no new errors in the changed passages. That includes the example
+for every \(c\ne0\) in Remark 3.3, which I checked analytically and numerically, and the revised Section 10. The fresh
+build is clean and the metadata are right. The changed scripts reproduce their outputs byte for byte. One rounding nit in
+Section 10 is listed in R.6; it is optional.
+
+### R.1 The three required changes
+
+- **R1 (abstract), l. 40:** "The proof uses no energy estimate in \(H^r\)." Done.
+- **R2 (numbering of [KNS]):**
+  - l. 47 states that equation and page numbers refer to arXiv:0804.3549v1, and that (79), (85) and (95)–(97) are
+    (80), (86) and (96)–(98) in the journal version.
+  - l. 65 gives "p. 31 of arXiv:0804.3549v1; p. 237 of the journal version".
+  - Checks:
+    - The arXiv listing has a single version (v1).
+    - In the journal text, the equation of Section 5 is (80) and \(F\) is defined in (86).
+    - The three displays of Theorem 5.3 are (96)–(98), in the same order as (95)–(97) of the arXiv source:
+      \(L^p\)-convergence, the \(L^\infty\) bound, the \(W^1_\infty\) bound.
+    - Remark 1 is on p. 237, with the quoted wording.
+    - Theorems 1.1, 2.5, 3.1, 3.2, 5.3, 6.1 and 6.2 and Lemmas 5.1 and 5.2 have the same numbers and content in both
+      versions.
+  - Done.
+- **R3 (§9.2(3)), l. 576:** "continuity in \(H^s\) for \(s\ge\frac32-2\alpha\) follows from [KNS, Theorems 1.1 and 6.1], so
+  the question is of interest for \(\frac12<\alpha<\frac34\) and \(0<r<\frac32-2\alpha\)." Done.
+  - In the KNS source, theorems, lemmas and remarks share one counter, numbered within sections.
+  - The first numbered environment of Section 6 is the theorem for \(\alpha>\frac12\), \(s\ge\frac32-2\alpha\), \(s\ge0\)
+    (a global solution in \(C([0,\infty),H^s))\), so it is Theorem 6.1; the journal text confirms this.
+  - Theorem 1.1 covers \(s>\frac32-2\alpha\).
+  - The same check identifies Theorem 6.2 as the case \(\alpha=\frac12\), \(s\ge\frac12\). It is now cited at l. 47, 86 and
+    569 instead of "Section 6".
+
+### R.2 Remark 3.3: comparison with a constant \(c\ne0\)
+
+The new text (l. 264–268) takes \(v_0=\operatorname{sgn}(c)\cos2\pi x\), \(u_0=c+v_0+\frac{|c|}{10}\sin2\pi x\),
+\(w=u-v\) and \(I(t)=\int(w(t)-c)_+\).
+
+*Analytic check.*
+- \(w(\cdot,0)-c=\frac{|c|}{10}\sin2\pi x\) is positive exactly on \((0,\frac12)\).
+- \(a(\cdot,0)=\frac c2+v_0+\frac{|c|}{20}\sin2\pi x\), so \(a(0,0)=\frac c2+\operatorname{sgn}c\) and
+  \(a(\frac12,0)=\frac c2-\operatorname{sgn}c\). Also \(w(0,0)=w(\frac12,0)=c\).
+- Since \(w_t=-(aw)_x-\Lambda w\), the flux term is
+  \(-[aw]_0^{1/2}=-c(\frac c2-\operatorname{sgn}c)+c(\frac c2+\operatorname{sgn}c)=2|c|\).
+- \(\int_0^{1/2}\Lambda w(x,0)\,dx=\frac{|c|}{10}\cdot2\pi\cdot\frac1\pi=\frac{|c|}5\). Hence \(I'(0^+)=\frac95|c|>0\).
+- The regularity argument of the case \(c=1\) (trigonometric data, Galilean reduction to mean zero) applies unchanged.
+- Consistency check: for \(c<0\) the example is the image of the example for \(|c|\) under \(u\mapsto-u(-x)\), which
+  preserves (B). Under this map \(I\) becomes \(\int(w-c)_-\), and this equals \(\int(w-c)_+\) because \(\int(w-c)=0\)
+  (means are preserved). So both signs give the same \(I(t)\).
+- The sentence at l. 99 ("for every \(c\ne0\) it fails for some smooth solutions") is therefore proved.
+
+*Numerical check.* I used my own IF-RK4 code with \(\nu=0\), \(n=1024\) and \(dt\le10^{-5}\).
+- "Exact" is \(\int_0^{1/2}w_t(x,0)\,dx\), computed from the equation at \(t=0\) by Fourier integration.
+- \(D(t)=(I(t)-I(0))/t\), and "extrap." is the Richardson value \(2D(10^{-4})-D(2\cdot10^{-4})\).
+- \(J(t)=\int(u(x,t)-v(x-ct,t)-c)_+\,dx\) was sampled at 51 times in \([0,0.5]\).
+
+| \(c\) | \(\frac95\lvert c\rvert\) | exact | \(D(10^{-4})\) | extrap. | largest increment of \(J\) | \(\max_tI(t)/I(0)\) |
+|---|---|---|---|---|---|---|
+| \(\pm3\) | 5.4 | 5.400000 | 5.396432 | 5.400031 | \(-2.5\cdot10^{-4}\) | 3.22 |
+| \(\pm1\) | 1.8 | 1.800000 | 1.798809 | 1.800003 | \(-8.5\cdot10^{-5}\) | 3.86 |
+| \(\pm0.25\) | 0.45 | 0.450000 | 0.449702 | 0.450001 | \(-2.1\cdot10^{-5}\) | 3.99 |
+| \(\pm0.02\) | 0.036 | 0.036000 | 0.035976 | 0.036000 | \(-1.7\cdot10^{-6}\) | 4.00 |
+
+- The values for \(c\) and \(-c\) agree to all printed digits, as the symmetry predicts.
+- \(I\) increases for a while: its maximum, near \(t\approx0.1\), is 3 to 4 times \(I(0)\).
+- The boosted quantity \(J\) decreases between every pair of consecutive sample times, as Lemmas 2.5 and 3.2 require.
+- Spectral tails are below \(3\cdot10^{-16}\).
+
+### R.3 Section 10 and Table 1
+
+- l. 584 now says that nothing in Section 10 is used in the proofs and that the experiments are evidence only.
+- l. 590 and the caption say that the values for \(r\ge0.4\) are not converged in \(\nu\) and should not be read as values
+  for (B).
+- The sampling times "\(t=0\) and \(t=kt_s/8\), \(1\le k\le48\)" are those of `amplification.py`
+  (`ts*linspace(0.125, 6, 48)`).
+- The quoted effect of halving \(\nu\) and doubling \(n\) agrees with Table 1:
+  - at most 0.0195 for \(r\le0.3\);
+  - at most 0.0635, 0.1178 and 0.1679 for \(r=0.4\), 0.45 and 0.48 (all for \(A=40\)). The text rounds 0.0635 down to
+    "up to 0.06" (R.6).
+- The added caveat for \(r\le0.3\) ("a further increase of a few hundredths as \(\nu\to0\)") is the one I asked for in O5.
+
+*\(\nu=0\), \(A=10\) (l. 590).*
+- The shipped `inviscid_A10.txt` (grids 8192 and 16384) gives, at \(t=1.15t_s\), the ratios 1.13028 (\(r=0.45\)) and
+  1.18295 (\(r=0.48\)), with a grid difference of \(3.7\cdot10^{-12}\). From \(1.20t_s\) on, \(t\max u_x\) ranges from 1.41
+  to 460, above the Oleinik bound 1.
+- My own code on finer grids (16384 and 32768) gives the same ratios at \(1.15t_s\) to all printed digits. There the grid
+  difference is \(7\cdot10^{-13}\) and the spectral tail on 32768 points is \(2\cdot10^{-15}\). So "still resolved at
+  \(t=1.15t_s\)" and the two quoted values are right.
+- At \(1.20t_s\) my 32768-point run satisfies the Oleinik bound (\(t\max u_x=0.68\), tail \(8\cdot10^{-6}\)), and the
+  16384-point run does not (1.41). This confirms that the violation on the paper's grids comes from resolution, which is
+  how l. 590 describes it.
+
+*\(\nu=0\), \(A=7\).*
+- `inviscid_A7.txt` and my independent run on the same grids agree to all printed digits at \(t=1.3t_s\):
+  - tails \(1.97\cdot10^{-8}\) and \(1.2\cdot10^{-11}\), below the stated \(2\cdot10^{-8}\);
+  - grid difference \(1.5\cdot10^{-12}\) in the shipped file and \(5.8\cdot10^{-13}\) in mine;
+  - \(t\max u_x=0.516\);
+  - ratios 1.04142 (\(r=0.48\)) and 1.06060 (\(r=0.49\)).
+- This is consistent with my earlier value 1.067 at \(r=0.49\), \(t=1.31t_s\) (§2.5).
+- Comment (2) of §1 ("including resolved computations without viscosity") is supported.
+- The conclusion of §10 (a constant larger than 1 is needed, also for \(\nu=0\), "but not how the optimal constant depends
+  on \(r\)") does not overclaim.
+
+### R.4 Other changed passages
+
+- **l. 1:** `\pdfsuppressptexinfo=-1`. The PDF has no `PTEX` keys (`pdfinfo` reports Custom Metadata "no").
+- **l. 74** (Theorem A for data of non-zero mean, my O2): correct. The convention after Proposition 4.2 exists (l. 349).
+- **l. 84 and l. 559** (sharper bound for (1.1), my O1): correct. \(\RR(-f)=\CC(f)\) and \(\CC(-f)=\RR(f)\) follow at once
+  from the definitions (5.2), so the solution of (1.1) satisfies \([u(t)]_r^2\le\CC(u_0)+K_r\RR(u_0)\).
+- **l. 86:**
+  - [KNS, Theorem 6.2] for \(s=\frac12\) is correct.
+  - The new reference [ChCz] matches Crossref: Ann. Inst. H. Poincaré Anal. Non Linéaire 27 (2010), no. 2, 471–501,
+    doi:10.1016/j.anihpc.2009.11.008.
+- **l. 99:** the softened sentence is now proved by Remark 3.3 (R.2).
+- **l. 121 and l. 300** ([AA, Proposition 3.1]):
+  - I checked arXiv:0907.3695v3, which is the cited paper.
+  - Proposition 3.1 ("Oleĭnik's inequality") states \(\partial_xu(t)\le1/t\) in \(\mathcal D'(\mathbb R)\) for the entropy
+    solution with \(u_0\in L^\infty(\mathbb R)\), for the dissipation with symbol \(|\xi|^\lambda\), \(\lambda\in(0,1)\).
+  - The proof regularizes with \(-\varepsilon\partial_{xx}\) and applies a maximum argument with a barrier.
+  - The paper's description ("bounded data", "\((-\partial_{xx})^{\lambda/2}\), \(0<\lambda<1\)", "viscous regularization")
+    is accurate, and it does not claim the critical case.
+  - The added pointer to [AAO] is appropriate.
+- **l. 260** (my O3): the Galilean reduction is now mentioned. Correct.
+- **l. 342** (Proposition 4.2(d), times \(t>1\)): correct. The quotation "it is sufficient to work with \(t\le1\)" is in
+  Step II of the proof of KNS Theorem 5.3, in both versions. The continuation is unique by Lemma 3.2.
+- **l. 569** (constant):
+  - I minimized \((1+\frac1M)^{1+2r}+\frac{A_1+A_2}2\) over \(0<\theta<1\), \(M\ge\theta\), which is the range Theorem 7.1
+    allows. I used a grid search followed by Nelder–Mead.
+  - This reproduces `constants.txt` to all printed digits, minimizers included.
+  - The ratio to \(K_r\) is 0.940, 0.936, 0.938, 0.945 and 0.942 at \(r=0.1\), 0.2, 0.3, 0.4 and 0.45 ("about
+    \(0.94K_r\)"). At \(r=0.49999\) it is 0.8889, with \(\theta\to\frac13\).
+  - The limit \(\frac89\) is right. The derivative of \((1+\theta)^2/(\theta(1-\theta))\) has the sign of \(3\theta-1\),
+    the value is 8 at \(\theta=\frac13\) and 9 at \(\theta=\frac12\), and the other terms stay bounded while the region I
+    term grows like \((1-2r)^{-1}\).
+  - The sentence on KNS Theorem 6.2 is accurate.
+- **l. 576 and l. 580** (my O7, applied in part): correct. Leaving out the heuristic rate \(t^{1/2-r}\) is reasonable,
+  since it is not proved.
+- **My O4 was not applied.** This is acceptable. [AA, Proposition 3.1] is the better reference, and my O4 itself noted
+  that Karch–Miao–Xu treat non-decreasing data.
+
+### R.5 Compilation, metadata, writing rule, reruns
+
+- **Fresh build** in `/tmp`, three pdflatex passes:
+  - no warnings, no overfull or underfull boxes, no undefined references;
+  - 14 pages;
+  - Title correct, Author "Curated by Paata Ivanisvili", empty Creator and Producer;
+  - `pdftotext` output identical to that of the shipped `main.pdf`, with no "??". The two binaries differ only in 64
+    bytes (dates and document ID).
+- **Writing rule:** the only company names are in the acknowledgment line (l. 608), which is still the last line before
+  the bibliography. `main.tex`, the PDF text, `REVISIONS.md`, `STATUS.md`, `code/` and this report are otherwise clean.
+- **Reruns** of the changed scripts, in `/tmp`, one core each:
+  - `inviscid.py` (default \(A=7\), and with arguments `10 8192 16384`) and `constants.py`;
+  - all three outputs are byte-identical to the shipped `inviscid_A7.txt`, `inviscid_A10.txt` and `constants.txt`;
+  - the other scripts are unchanged since the first audit (`git diff`), and their reruns are reported in §2.1.
+
+### R.6 Optional nit (not required)
+
+- **l. 590, "by up to 0.06, 0.12 and 0.17":** the largest change at \(r=0.4\) is 0.0635 (\(A=40\)). "About 0.06, 0.12 and
+  0.17", or "up to 0.064, 0.118 and 0.168", would be exact.

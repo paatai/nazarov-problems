@@ -405,3 +405,217 @@ The paper correctly leaves out three claims in the record that are not establish
 - the conditional bound Λ(R) ≤ CR^{3/2}(log R)^{1/4}, which depends on "Lemma RS";
 - the conjecture Λ(R) = R^{3/2+o(1)};
 - the reconstructor's unverified CR^{3/2}e^{−4R}.
+
+## Re-review
+
+**Date.** 2026-12-06.
+
+**Version re-reviewed.**
+- `main.tex` (654 lines, md5 972f7dc2…) and `main.pdf` (13 pages), with the theorems renamed A, B and C;
+- `code/`, including the new `check_grid.py` and `check_grid.txt`;
+- `REVISIONS.md`.
+
+The audited version of `main.tex` (md5 6c4c2523…) is the one in commit 4698b76. A line diff between the two versions has 34 hunks, and I checked every one. The substantive hunks are discussed below; the rest only rename the theorems to A, B and C. I again did not open any other paper audit.
+
+Scratch work for the re-review is in `/tmp/gct_paper_audit2/rr/`. I used at most two cores and ran no git write command. Appending this section is my only change to the repository.
+
+### Re-review verdict: PASS
+
+R1 is adopted verbatim, and all seven optional suggestions are addressed. The two new mathematical items are correct.
+- **Lemma 4.7** (P{Dep(a_0) > K} ≥ e^{−2K}/600 for K ≥ 9). I checked every step by hand and tested each step numerically. An unbiased importance-sampling estimate of the Palm tail gives e^{2K}P{Dep(a_0) > K} between 4.9 and 5.7 for 3 ≤ K ≤ 20. The lemma is therefore true with a large margin. Its constant is about 3000 times too small, which is harmless because only the order e^{−2K} is used.
+- **Remark 3.4** (the generalised identity, and the uniform position of −a_0 in its basin). The derivation is correct.
+
+The other changed passages, the reruns, the build, the metadata and the writing rule are all in order. Nothing is required. Four optional notes are listed at the end of this section.
+
+### R1 and O1–O7
+
+- **R1 (abstract).** Adopted verbatim: "has a tail at most $14620\,e^{-2K}$ under the Palm law of the zeros". The window in the abstract now has the constant −log(1.5·10⁶) in place of −15, which matches Theorem A.
+- **O1.** Adopted as Remark 3.3, and correct. Comparing the mass-transport identity with its case t = 0 gives E[φ(T_{a_0}f)1{τ_0>t}] = e^{−2t} E Σ_{a∈Q} φ(T_af) m_2(B(a)) = e^{−2t} Eφ(T_{a_0}f) without the areas. The remark says correctly that the equal areas enter through Proposition 2.3.
+- **O2.** Adopted in the proof of Theorem A, which now says D = D̂(T_{a_0}f) "with D̂ Borel, phase invariant and real valued". So D is measurable with respect to the σ-algebra of Theorem B(b).
+- **O3.** Adopted in the proof of Lemma 4.3: "with 0·(−∞) = 0", and the maximum is now taken over j ≥ 1, as in (4.2).
+- **O4.** Resolved by the new Lemma 4.7 rather than by changing the symbol. The "≈" in §1.3 is now qualified "up to polynomial factors and for large R", and both directions are justified.
+  - Lower side: for R ≥ 9, P{τ_0 Dep(a_0) > R²} ≥ P{τ_0 > R}·P{Dep(a_0) > R} ≥ e^{−4R}/600, by Theorem B(b) and Lemma 4.7.
+  - Upper side: Lemma 4.6 and the computation in the proof of Theorem A give a polynomial factor times e^{−4R}.
+- **O5.** Adopted. §1.4 now lists the arXiv versions used for the numbering.
+  - NSV07 is math/0510654v3. This is the version of `data/pdf/P037.txt`, and it is the latest version.
+  - HP05 is math/0306402v4, which is the published reprint.
+- **O6.** Adopted. §6 now reads "|ξ_k| ≤ 6 for k ≤ 400 and |ξ_k| ≤ k for k > 400 … below 10^{−13}". This matches Part E of `check_constants.py`, which gives 8.05·10⁻¹⁷, 1.0·10⁻⁸² and a failure probability of 9.30·10⁻¹⁴.
+- **O7.** Adopted. §6 now calls the computed ρ and Dep grid approximations, reports the finer test in `check_grid.py`, and gives the 68.8% figure. All the numbers quoted match `check_grid.txt`, and my reduced rerun agrees with them (see "Reruns" below).
+
+### Lemma 4.7, checked step by step
+
+The proof works in the size-biased model of Corollary 4.5, with g = f^{(0)}, s = |ξ_1| and T = Σ_{k≥3}|ξ_k|/√k!. It assumes the event E = {0 < s ≤ 1/250, |ξ_2| ≥ 1, T ≤ 10}. I checked each step.
+
+- r = 2√2 s/|ξ_2| ≤ 2√2 s < 1.
+- On |z| = r, |ξ_2|r²/√2 = 4√2 s²/|ξ_2| = 2sr, so |p| ≥ sr.
+- On the same circle, |g − p| ≤ Tr³ ≤ 10r³ < sr, because 10r² ≤ 80s² < s.
+- **Rouché.** The zeros of p are 0 and −√2ξ_1/ξ_2, both of modulus at most r/2, so g has exactly two zeros in D(0, r). Since g′(0) = ξ_1 ≠ 0, the zero at 0 is simple, so the other zero a_1 is not 0.
+- The cone condition Cone(0, ρ) excludes zeros in D̄(0, ρ)∖{0}, so ρ_g(0) < |a_1| < r.
+- On |z| ≤ r, three bounds hold:
+  - |ξ_1 z| ≤ sr ≤ 2√2 s²;
+  - |ξ_2||z|²/√2 ≤ 4√2 s²;
+  - Tr³ ≤ 160√2 s³ ≤ s², because 160√2/250 = 0.905.
+
+  Hence |g| ≤ (6√2 + 1)s² < 10s², and Dep_g(0) > log(1/(10s²)).
+- Take K ≥ 9 and x = e^{−K}/10. Then s² < x gives s² < e^{−9}/10 = 1.234·10⁻⁵ < 250⁻², so s < 1/250, and log(1/(10s²)) > K.
+- By independence, P{Dep(a_0) > K} ≥ E[|ξ_1|²1{|ξ_1|² < x}] · P{|ξ_2| ≥ 1} · P{T ≤ 10}.
+  - E[|ξ_1|²1{|ξ_1|² < x}] ≥ e^{−x}x²/2.
+  - P{|ξ_2| ≥ 1} = e^{−1}.
+  - P{T ≤ 10} ≥ 1 − ET/10, with ET = (√π/2)Σ_{k≥3}1/√k! = 0.675659.
+
+  The product is at least e^{−2K}/583.06 ≥ e^{−2K}/600.
+- The sentence after the lemma is also correct.
+  - On the event, |a_1| < r ≤ 2√2 s < 2√2 (e^{−K}/10)^{1/2} = 0.894 e^{−K/2}.
+  - Lemmas 4.6 and 4.7 together give |log P{Dep(a_0) > K} + 2K| ≤ log 14620 for K ≥ 9.
+
+The proof is complete. Like Lemma 4.6, it uses only Corollary 4.5 and Lemma 4.3 about the sink.
+
+### Lemma 4.7, tested numerically
+
+All runs use my own routine `rho_dep` from the first round, in `/tmp/gct_paper_audit2/mysim.py`. It has its own truncation and its own cone test: a 16×128 staggered grid with an adaptive winding count. The coefficients are sampled from the size-biased law of the sink environment in Corollary 4.5. The scripts and outputs are `lemma47.py` and `lemma47_event.py` in `/tmp/gct_paper_audit2/rr/`, with their `.txt` outputs.
+
+**(i) The steps of the proof on the event E.** I used two sets of 20000 samples.
+- *Random samples.* s is uniform on (0, 1/250]. |ξ_2|² = 1 + Exp(1), which is the law of |ξ_2|² given |ξ_2| ≥ 1. The ξ_k with k ≥ 3 are standard, conditioned on T ≤ 10 by rejection; no sample was rejected.
+- *Adversarial samples.* s = 1/250, |ξ_2| = 1 and ξ_3 = 10√6 e^{iθ}, so that T = 10. All other coefficients are 0, and the phases are random.
+
+| quantity | random | adversarial | bound in the proof |
+|---|---|---|---|
+| min over \|z\| = r of (\|p\| − \|g − p\|)/(sr) | 0.968 | 0.680 | ≥ 1 − 80s ≥ 0.68 |
+| winding number of g on \|z\| = r | always 2 | always 2 | 2 |
+| max over \|z\| = r of \|g\|/(10s²) | 0.852 | 0.939 | ≤ (6√2 + 1)/10 = 0.949 |
+| ρ_g(0) < r | 20000/20000 | 20000/20000 | always |
+| min of Dep_g(0) − log(1/(10s²)) | 3.345 | 3.429 | > 0 |
+
+The adversarial samples reach the worst Rouché margin allowed by the proof, 0.68. The depth exceeds the proof's bound by about log 28 = 3.33. The reason is that the proof bounds |g| by 10s² on the whole disc, while on the cone circle min |g| ≈ √2 s² t(1−t)/|ξ_2| ≤ s²/(2√2), with t as in (iv) below.
+
+**(ii) The event of the proof at the threshold scale.**
+- *Sampling.* For K = 9, 12 and 20, I drew u = |ξ_1|² from the density 2u/x² on [0, x], with x = e^{−K}/10. This is the law of u under the weight u1{u < x}. The other coefficients were standard.
+- *Size of the event.* The event {|ξ_2| ≥ 1, T ≤ 10} contained 7301, 7497 and 7399 of the 20000 samples. The expected share is e^{−1}P{T ≤ 10} ≈ 0.368.
+- *Result.* Every sample in the event had Dep_g(0) > K. The smallest margins Dep − K were 3.39, 3.36 and 3.41.
+
+**(iii) The tail itself.** By Corollary 4.5, P{Dep(a_0) > K} = E[|ξ_1|²1{Dep_g(0) > K}]. The implication in the proof of Lemma 4.6 confines this event to {|ξ_1|² < X(B)}, so I sampled only that region.
+- *Proposal.* u = |ξ_1|² is drawn from the mixture 0.8 q_Y + 0.2 q_X, where q_a(u) = 2u/a² on [0, a] and Y = min(X, 6(|ξ_2| + 0.3)e^{−K}). Each sample has weight ue^{−u}/q(u).
+- *Bias.* Given Lemma 4.6, the estimator is unbiased. If that lemma failed, the estimator would err on the low side, which is the conservative direction for testing a lower bound.
+- *Validation.* At K = 5, plain sampling from q_X gives 4.90 ± 0.37, against 5.04 ± 0.04 with the mixture. At K = 3 and 5 the mixture agrees with brute force on my 12·10⁶ pooled first-round depths (6·10⁶ from curves and 6·10⁶ from the Palm model).
+
+| K | e^{2K}P{Dep(a_0) > K}, importance sampling, 2·10⁵ samples | brute force |
+|---|---|---|
+| 3 | 5.624 ± 0.036 | 5.619 ± 0.014 |
+| 5 | 5.040 ± 0.037 | 5.000 ± 0.096 |
+| 7 | 5.429 ± 0.041 | 5.36 ± 0.52 (first-round combined estimate) |
+| 9 | 5.310 ± 0.038 | |
+| 10 | 5.652 ± 0.041 | |
+| 12 | 4.954 ± 0.037 | |
+| 15 | 4.922 ± 0.039 | |
+| 20 | 5.421 ± 0.039 | |
+
+The bound 1/600 = 0.00167 holds at every level, with a factor of about 3000 to spare.
+- *Share of the proof's event.* The event used in the proof carries mass about e^{−1}e^{−2K}/200 ≈ 0.0018 e^{−2K}, which is about 1/3000 of the tail.
+- *The rest of the tail.* It comes from the same mechanism, a second zero at distance of order e^{−K/2}, in configurations the lemma leaves out. Either |ξ_2| < 1, or |ξ_1|² lies between e^{−K}/10, the lemma's threshold, and the true threshold of about 3–4 |ξ_2|e^{−K}.
+
+**(iv) Log-periodic oscillation.** The values in the table are not monotone in K. I scanned one period, K = 12.0, 12.1, …, 13.4, with 10⁵ samples per level and standard errors of about 0.055. The values are:
+
+4.955, 5.017, 4.936, 5.025, 5.077, 5.326, 5.457, 5.624, 5.575, 5.653, 5.508, 5.454, 5.194, 5.096, 4.936.
+
+So the normalised tail oscillates between about 4.94 and 5.65, with period 2 log 2 = 1.386 and mean 5.28 over one period.
+- *Brute force shows the same oscillation.* My pooled depths have maxima at K ≈ 1.8, 3.2, 4.5 and 6.0, with values 5.32, 5.66, 5.61 and 5.71 ± 0.28. They have minima at K ≈ 2.4, 3.8 and 5.2, with values 4.76, 4.91 and 4.81. These maxima are in phase with the maximum near K = 12.9 in the scan.
+- *The cause is the dyadic cone radius.* Consider the two-zero model g ≈ ξ_1z + ξ_2z²/√2.
+  - For the polynomial z(z − a_1), the cone condition at 0 holds exactly up to the radius c_*|a_1|, with c_* = 0.4751. This ignores the term |z|² in (4.3), which is of order e^{−K} there.
+  - So ρ_g(0) = t|a_1|, where t ∈ (c_*/2, c_*] depends only on the dyadic position of |a_1|.
+  - The depth is then Dep ≈ log(|ξ_2|/(√2 s² t(1−t))).
+- *The predicted mean matches.* Averaging over one period makes t log-uniform, and the predicted period mean is E[1/(4t²(1−t)²)] = 5.28, as in the scan.
+
+So e^{2K}P{Dep(a_0) > K} very probably has no limit as K → ∞. Remark 5.3 says "≈ 5 for 2 ≤ K ≤ 6" and suggests P{D > K} ≤ 6e^{−2K}. Both are consistent with all my data; the largest value I observed for K ≥ 1 is 5.71 ± 0.28.
+
+**My view of Lemma 4.7.** The lemma is correct and its proof is complete. It identifies the right mechanism, a second zero within distance of order e^{−K/2} of the sink, and the right order, e^{−2K}. Its constant is crude, about 3000 times below the truth, but nothing in the paper depends on the constant. The lemma supports everything the paper uses it for:
+- the two-sided estimate stated after it;
+- the "≈" in §1.3;
+- Remark 5.2, which is now unconditional;
+- the statement in §7 that this route cannot give a better exponent.
+
+### Remark 3.4, Remark 3.3 and Corollary 4.5
+
+**Remark 3.4.** I redid the derivation with μ_f(E) = ∫_{𝓑_f} 1_E(a_z, z) F(T_{a_z}f, z − a_z) dz.
+- *Covariance.* It holds as for Theorem B, because F is phase invariant in its first argument and a_{z+k}(f) − k = a_z(T_kf).
+- *Sending side.* μ_f(Q×ℂ) = Σ_{a∈Q} ∫_{B(a)−a} F(T_af, x) dx, and B(a) − a = B_{T_af}(0).
+- *Receiving side.* By stationarity, E μ_f(ℂ×Q) = ∫_Q E F(T_{a_z}f, z − a_z) dz = E F(T_{a_0}f, −a_0).
+
+This gives the first identity. The second identity is Proposition 2.3 applied to the phase-invariant function φ(g) = ∫_{B_g(0)} F(g, x) dx. The two consequences stated in the remark also hold.
+- *Uniform position.* Since m_2(B_{T_{a_0}f}(0)) = π, the point −a_0 is uniform on B(a_0) − a_0, conditionally on the σ-algebra of Theorem B(b).
+- *Theorem B(b) again.* Take F(g, x) = φ(g)1{x ∈ 𝓑_g, τ_x(g) > t}. Then τ_0(f) = τ_{−a_0}(T_{a_0}f) and Lemma 3.1 give Theorem B(b).
+
+**The HP05 references.** I checked the references to [HP05, Lemma 14 and Theorem 13] against the v4 PDF.
+- Lemma 14 is the identity E f(Π_0) = E ∫_{Q_z} J_Π(s) f(T^{−s}Π) Π(ds), proved by the same kind of mass transport.
+- Theorem 13 is deduced from Lemma 14: an allocation rule gives an extra head scheme if and only if it is balanced.
+
+See N3 below for a wording detail.
+
+**Remark 3.3.** It is correct, as described under O1 above.
+
+**Corollary 4.5.** The new phase-averaging argument is correct.
+- *Measurability.* φ_A is Borel by Tonelli's theorem, since (θ, g) ↦ e^{iθ}g is continuous.
+- *Averaging.* μ(A) = ∫φ_A dμ follows from the phase invariance of μ.
+- *Invariance of the model.* The size-biased law is phase invariant because its coefficients are independent and have rotation-invariant laws.
+
+### Other changed passages
+
+- **§1.1.** The new sentence "In the quotation, Section 8 refers to [NSV07, §8]" is correct.
+- **§1.3.** The new sentences on Lemma 4.7 are correct. So is the statement that "the event that the proof cannot exclude has probability e^{−4R+O(log R)}": the upper side is (5.4), and the lower side is Remark 5.2.
+- **§1.4 and the new comparison paragraph after Lemma 4.2.** Both cite [NSV07, Proposition 8.2] for the length and area estimate, [NSV07, §8.1] for the area identity, and [CPPR10b, Lemmas 4.1, 4.2 and §4]. I checked these against `data/pdf/P037.txt` and the CPPR10b source.
+  - CPPR10b, §4, is "Proof of the main theorem – upper bound".
+  - Its Lemma 4.1 is the bound L(t_*)² ≤ t_*(U(Γ(0)) − U(Γ(t_*))) along a flow curve, and its Lemma 4.2 says that the volume V_t is exponential in t.
+  - The description of NSV07 §8.2 is accurate. It cuts the curve at U = −R^δ, excludes the event Ω₃ = {max_{2R²𝔻} U > R^δ}, and uses Theorem 4.3 for the part below the level.
+- **Comment after Lemma 4.4.** The comment says that [AW09, Theorem 6.4] allows weights depending on an auxiliary Gaussian field Y^t. This matches how other authors cite that theorem, as the marked Rice formula with marks Y^t. I could not check the book itself. Nothing depends on this, because the paper's proof is self-contained.
+- **Remark 5.2.** It is now unconditional, and its algebra is correct.
+  - For R ≥ 13, K = r − M ≥ 12 − log 13 = 9.43 ≥ 9.
+  - h is nondecreasing and h(r − M) = e^{−2r}.
+  - So E h(D) ≥ h(K)P{D > K} ≥ e^{−2r}e^{−2(r−M)}/600 = (e⁴/600)R²e^{−4R}.
+- **Remark 5.3 and the tail sentence of §6.** Both are consistent with my data, as described in (iv). The range 3.2–5.6 for 1 ≤ K ≤ 7 matches Table 1.
+- **The grid sentences of §6.** They match `check_grid.txt`.
+  - In 1878 samples (0.188%) the finer test gives half the radius.
+  - The mean difference in depth there is −0.352.
+  - ρ = 1/2 holds for 68.98% of the samples on the coarse grid and 68.81% on the fine grid.
+  - The largest relative change in P{Dep > K} is 0.29%, at K = 3.
+- **§7.** The new paragraph is correct.
+  - The statement of [NSV07, Theorem 4.3] matches P037.txt, line 681: log²ρ ≤ M ≤ ρ², γ ⊂ ρ⁴𝔻, diam γ ≥ βρ, max_γ U < −M, and the bound e^{−cρM^{3/2}}.
+  - The costs e^{−cR^{2−δ}} and e^{−cR^{1+3δ/2}} and the choice δ = 2/5 match lines 1570–1638 of P037.txt.
+  - Balancing 2 − δ = 1 + αδ gives κ = 2 − 1/(1+α) = (1+2α)/(1+α). This is greater than 1, and equals 8/5 at α = 3/2.
+  - The reference to [Iva2, §7] is accurate. §7 of `paper/basin-tails/main.tex` is "The remaining gap", and its estimate (M2) is titled "A length version of the long gradient curve theorem".
+- **Bibliography.** The new HP05 entry agrees with the reprint: A. E. Holroyd and Y. Peres, *Extra heads and invariant allocations*, Ann. Probab. 33 (2005), no. 1, 31–52, arXiv:math/0306402.
+- **MSC.** The added class 60G60 is appropriate.
+- **Renaming.** No stale "Theorem 1", "Theorem 2" or "Proposition 3" remains. The remaining matches are citations such as [NSV07, Theorem 1.2].
+
+### Reruns
+
+- **`code/check_constants.py`.** A rerun of a copy in /tmp gives output byte-identical to the shipped `check_constants.txt`.
+  - Part E gives 8.048·10⁻¹⁷, 1.004·10⁻⁸² and 9.301·10⁻¹⁴.
+  - Part F checks every numerical inequality of Lemma 4.7 and gives the constant 1/583.058.
+- **`code/check_grid.py`.** I ran a reduced copy on the first 10⁵ Palm samples (2 threads, 104 s). It uses the same seeds as the Palm part of `sim_flow.py`: `default_rng(90_000 + batch)`, with batches of 20000. The comparison with the shipped run is in the table after this list. The two runs agree within sampling error, and both agree with my first-round estimate of 0.17%.
+- **`code/sim_flow.py`.** Since the audited version, only the docstring and the output labels have changed. Every number in `sim_flow.txt` is unchanged; only the labels and the run times differ. My first-round reduced rerun therefore still applies.
+- **Repository hygiene.** No `__pycache__` was created. `check_grid.py` sets `sys.dont_write_bytecode`, and I ran the copies with `PYTHONDONTWRITEBYTECODE=1`. The largest code file is 17 KB.
+
+| `check_grid.py` | my reduced run (10⁵ samples) | shipped run (10⁶ samples) |
+|---|---|---|
+| coarse radius larger than fine radius | 178 (0.178%), always by a factor 2 | 1878 (0.188%) |
+| mean depth difference there | −0.353 | −0.352 |
+| ρ = 1/2, coarse grid / fine grid | 69.18% / 69.01% | 68.98% / 68.81% |
+| coarse radius smaller than fine radius | 0 | 11 |
+
+### Build, metadata and writing rule
+
+- **Build.** I ran pdflatex three times in `/tmp/gct_paper_audit2/rr/build/`. The result has 13 pages, and the log has no warnings, no overfull or underfull boxes and no undefined references. The `pdftotext` output is identical to that of the shipped `main.pdf`.
+- **Metadata.** The rebuilt PDF and the shipped PDF have the same Info dictionary.
+  - Author is "Curated by Paata Ivanisvili", and the Title is correct.
+  - Creator, Producer, Subject and Keywords are empty.
+  - There are no PTEX keys.
+- **Author line.** Page 1 and the running heads show exactly the prescribed author line, with no affiliation or e-mail.
+- **Writing rule.** I grepped `main.tex`, `code/`, `REVISIONS.md`, `STATUS.md` and the PDF text for company and AI-lab names. The only hit is the prescribed acknowledgment line, which is still the last line before the bibliography.
+
+### Optional notes (no change required)
+
+- **N1 (Remark 5.2, first sentence).** "a deep sink D > K costs between e^{−2K}/600 and C_1e^{−2K}" could add "(the lower bound for K ≥ 9)". The precise part of the remark already assumes R ≥ 13.
+- **N2 (Remark 3.4).** The second identity applies Proposition 2.3 to φ(g) = ∫_{B_g(0)}F(g, x) dx, so φ must be Borel. This follows from the measurability used in the proof of Theorem B (Lemma 2.1(b)) and Tonelli's theorem. A half-sentence would make it explicit.
+- **N3 (Remark 3.4, last sentence).** [HP05, Lemma 14] is the analogue of the first identity only for F that does not depend on x, that is, of the identity in Remark 3.3 at t = 0. Its proof gives the general case verbatim. The wording "the analogue of the first identity, for F independent of x, is …" would be exact.
+- **N4 (Remark 5.3 or §6).** The paper could mention the log-periodic oscillation of e^{2K}P{D > K} found in (iv): between about 4.8 and 5.7, with period close to 2 log 2. It comes from the dyadic choice of ρ(a). It explains the non-monotone values in Table 1 and supports the suggested bound 6e^{−2K}.
+
+### Final verdict of the re-review: PASS

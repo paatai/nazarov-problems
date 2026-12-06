@@ -27,3 +27,6 @@ Claims (constructor_A.md, all [proved — audit pending]):
 ## Verdict (2026-12-06 12:43 PT)
 - **VERIFIED (hostile + blind): Theorem A — κ*(ρ) ≥ 1 − 86ρ, hence κ*(ρ) → 1 as ρ → 0 (the NS04 conjecture is true); Theorem B (κ*(ρ) < 1 for
   every ρ ∈ (0,1), explicit bound); the multiplicative order-zero corollary.** Fixes from the hostile audit to be applied in the paper.
+## Proposition 3.4 of the paper (one-circle sharpness) — blind check (level 1), finished 2026-12-06 14:54 PT (`blind_reconstruction_2.md`)
+- liminf_{d→0}(1 − X_d(1)) ≥ μ/(2+μ) for the family f_d: **VALID** (in fact X_d(1) → 2/(2+μ) from above, X_d(1) = 2/(2+μ) + κd + …, so the liminf
+  wording is essential; numerics agree to ~10⁻⁴). The reconstructor's weaker hypothesis (L−1)(M−1) ≤ m is its own claim, not used.

@@ -4,7 +4,7 @@ Role: blind reconstructor, **level 1** (given only the hypotheses and the claime
 `NOTE.md` §§1–3 only; did not open the paper folder, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`,
 `AUDIT.md` or any code in this folder). Scratch work in `/tmp/br2/`.
 
-Status: **in progress** (skeleton written first; sections below are filled in as the work proceeds).
+Status: **complete — verdict VALID** (see §3). The limit is in fact exact: lim_{d→0} X_d(1) = 2/(2+μ), approached from above.
 
 ## 0. Claim audited (as given to me)
 
@@ -53,7 +53,7 @@ and Φ_d(θ) → Φ_0(θ) in 𝕋 for every θ ∉ {θ_j} (w ↦ w/|w| is contin
   **Φ_0(θ) ≡ C + vθ + πk,  C := Mπ/2 − ½ Σ_j θ_j**   (using −πk ≡ πk).
 
 So Φ_0 has slope v and jumps by +π at each θ_k (the "π-jump" of the continuous F_d, which rises by ≈ π inside a window of
-width O(d) — indeed of width O(√d) as far as values near the jump ends are concerned, see §2.3).
+width O(d) — indeed of width O(√d) as far as values near the jump ends are concerned, see §2.1, "Explicit arc").
 
 **Alignment.** vθ_k = π((2L−1)k + 1), so for 1 ≤ k ≤ M
   Φ_0(θ_k−) ≡ C + vθ_k + π(k−1) = C + 2πLk ≡ C,  Φ_0(θ_k+) ≡ C + vθ_k + πk ≡ C + π.
@@ -111,6 +111,98 @@ attained as a limit and cannot be improved within this family.
   Example outside the stated hypothesis but inside the weak one: (m, M, L) = (1, 2, 2), θ = (2π, 7π/2): limit X = 1/2.
 - If (L−1)(M−1) > m the jumps wrap around more than once and the alignment generally fails (§2.4).
 
-## 2. Numerics (to be filled)
+## 2. Numerics [numerical — evidence, not proof]
 
-## 3. Verdict (to be filled)
+Code in `/tmp/br2/` (scratch, not in the repository). Two independent methods:
+- **A (exact density):** continuous lift F_d of §1.1, preimages of ψ + 2πk by interpolation in an adapted θ-table
+  (uniform 40001 points plus θ_j + d·tan(u) clusters) followed by safeguarded Newton to 1e-15; ρ_d(ψ) = Σ 1/F_d′;
+  X_d(1) = min ρ_d (12000-point ψ grid + 4 rounds of local refinement). Sanity checks: F_d(2π) − F_d(0) = 2π(m+M) to 1e-8,
+  mean of ρ_d = 1 to 1e-8. Preimage measure of an arc is computed exactly from the inverse.
+- **B (brute force, definition only):** uniform grid of N = 2^25 values of θ, arg f_d(e^{iθ}) from the complex product,
+  histogram mod 2π into 720 bins, ratio = count·B/N (discretisation noise ≈ (m+M)·B/N ≈ 1e-4).
+
+### 2.1 X_d(1) → 2/(2+μ) = m/v, from above, linearly in d (method A; all cases satisfy the hypothesis)
+
+| (m,M,L) | m/v = 2/(2+μ) | X_d, d=1e-2 | d=1e-3 | d=1e-4 | d=1e-5 | (X_d−m/v)/d at 1e-5 | κ = M − D (first order) |
+|---|---|---|---|---|---|---|---|
+| (1,1,1) | 0.666667 | 0.675453 | 0.667555 | 0.666756 | 0.666676 | 0.88888 | 0.88889 |
+| (3,2,1) | 0.750000 | 0.767534 | 0.751814 | 0.750182 | 0.750018 | 1.82100 | 1.82107 |
+| (1,4,1) | 0.333333 | 0.370646 | 0.337153 | 0.333716 | 0.333372 | 3.82924 | 3.82934 |
+| (2,5,1) | 0.444444 | 0.490302 | 0.449203 | 0.444922 | 0.444492 | 4.77834 | 4.77854 |
+| (4,3,2) | 0.727273 | 0.752380 | 0.729911 | 0.727538 | 0.727299 | 2.65324 | 2.65339 |
+| (5,1,3) | 0.909091 | 0.917341 | 0.909959 | 0.909178 | 0.909100 | 0.87255 | 0.87260 |
+| (7,2,4) | 0.875000 | 0.891090 | 0.876733 | 0.875175 | 0.875017 | 1.74762 | 1.74777 |
+| (10,3,3) | 0.869565 | 0.892875 | 0.872159 | 0.869827 | 0.869591 | 2.62552 | 2.62585 |
+| (20,6,3) | 0.869565 | 0.911241 | 0.874691 | 0.870090 | 0.869618 | 5.25512 | 5.25646 |
+
+((7,2,4) is the tightest admissible case: (L−1)M = 6 < 6.5, θ_M = 2π·0.9375.) Observations:
+- **1 − X_d(1) → μ/(2+μ)**, e.g. (1,4,1): 1 − X_d = 0.62935, 0.66285, 0.66628, 0.66663 → 2/3; (2,5,1): → 5/9 = 0.55556.
+- The minimiser of ρ_d is the centre of the skipped half-circle, ψ\* = C + π/2 (|ψ\* − (C+π/2)| ≤ 2e-6 in every run).
+- **X_d(1) > m/v at every tested d** (also d = 0.005, 0.02, 0.05, 0.2, 0.3, 0.4, 0.49: X_d − m/v > 0 in all nine cases), i.e.
+  1 − X_d(1) < μ/(2+μ) for each fixed d > 0: the claimed bound is the exact limit, approached from below, not attained.
+  First-order heuristic (matches the fits to 4–5 digits): ρ_d(C+π/2) = m/v + d(M − D) + O(d²), where each of the M spike
+  preimages contributes 1/F_d′ ≈ d (spike height ≈ 1/d), and D = v^{−2} Σ_k Σ_j 1/(4 sin²((θ_k − θ_j)/2)) over the m regular
+  preimages θ_k of C + π/2 is the loss from the spike tails ½P_r(t) ≈ d/(4 sin²(t/2)). Since regular preimages of points of
+  Ω\* are ≥ π/v from every θ_j and 2π/v apart, D ≤ Mπ²/16 < M, so κ > 0 (observed D/M ∈ [0.04, 0.13]).
+- Explicit arc: |Φ_d^{-1}(Ω\*)|/π at d = 1e-5 is 0.668309, 0.752011, 0.337981, 0.449187, 0.729844, 0.909948, 0.876421,
+  0.871342, 0.872076 (same order of cases) → m/v, but only at rate ≈ 2M√(d/v)/π (inside each spike the values in Ω\* are taken
+  on a θ-window of length ≈ 2√(d/v)); e.g. (1,1,1), d = 1e-4: excess 0.005185 vs predicted 0.005198. A fixed shrunk arc
+  (C + π/10, C + 9π/10) gives 0.666690, 0.750047, 0.333429, 0.444565, 0.727342, 0.909114, 0.875046, 0.869635, 0.869704
+  (rate O(d)).
+
+### 2.2 Limit map counts (exact, d = 0)
+For the admissible cases (1,1,1), (3,2,1), (4,3,2), (7,2,4), (20,6,3) the multiplicity of Φ_0 is exactly m on Ω\* and m+M
+off Ω\* (on a 4·10^5-point ψ grid), as in Lemma 4.
+
+### 2.3 Brute-force cross-check (method B vs A)
+| (m,M,L), d | X_d (A) | bin of width 2π/720 at ψ\*: A / B | B, min over 720 fixed bins |
+|---|---|---|---|
+| (1,4,1), 1e-3 | 0.337153 | 0.337153 / 0.337164 | 0.337121 |
+| (2,5,1), 1e-3 | 0.449203 | 0.449203 / 0.449152 | 0.449152 |
+| (10,3,3), 1e-3 | 0.872159 | 0.872159 / 0.872169 | 0.872104 |
+| (3,2,1), 1e-4 | 0.750182 | 0.750182 / 0.750139 | 0.750139 |
+| (1,1,1), 1e-4 | 0.666756 | 0.666756 / 0.666776 | 0.666733 |
+
+Agreement within the brute-force noise (≈ 1e-4); earlier runs at d = 0.05, 0.01, 0.002 agree to ≤ 8e-5.
+
+### 2.4 The role of the hypothesis (limit d → 0 by exact counting, confirmed by method A at d = 1e-4)
+| (m,M,L) | stated hyp | weak (L−1)(M−1) ≤ m | lim X_d | m/v |
+|---|---|---|---|---|
+| (1,1,2) | no | yes | 0.666667 | 0.666667 |
+| (1,2,2) | no | yes | 0.500000 | 0.500000 |
+| (2,3,2) | no | yes | 0.571429 | 0.571429 |
+| (2,2,3) | no | yes | 0.666667 | 0.666667 |
+| (3,4,2) | no | yes | 0.600000 | 0.600000 |
+| (1,3,2) | no | no | **0.800000** | 0.400000 |
+| (2,3,3) | no | no | **0.857143** | 0.571429 |
+| (3,5,2) | no | no | **0.909091** | 0.545455 |
+| (2,4,2) | no | no | **1.000000** | 0.500000 |
+| (1,2,3), (1,2,4), (2,5,3) | no | no | = m/v (accidental parity alignment) | |
+
+So: the stated hypothesis is sufficient (it is equivalent to 0 < θ_1 < … < θ_M < 2π); the cyclic condition
+(L−1)(M−1) ≤ m already suffices (§1.7); without it the alignment can fail, even completely ((2,4,2): the limit is exact
+equidistribution). In all these examples the angles stay distinct mod 2π, so what the condition really secures is the
+cyclic order of the jumps (and hence the alignment), not just distinctness.
+
+## 3. Verdict
+
+**VALID.** Independent reconstruction (§1.1–1.5) proves the claim: F_d′ = v + ½Σ_j P_{1−d}(θ − θ_j), the limit map is
+Φ_0 ≡ C + vθ + πk on (θ_k, θ_{k+1}), every jump skips the same half-circle Ω\* = (C, C+π) with C = Mπ/2 − ½Σθ_j, the limit
+preimage measure is |Φ_0^{-1}(Ω\*)| = πm/v (the hypothesis being exactly θ_M < 2π, used for the ordering and for the
+nonnegative count m − 1 − (L−1)M), and dominated convergence gives limsup X_d(1) ≤ 2/(2+μ).
+
+Additional facts (not needed for the claim):
+1. [proved, §1.6] lim_{d→0} X_d(1) = 2/(2+μ) exactly, so μ/(2+μ) is the exact limit of 1 − X_d(1) for this family.
+2. [numerical + first-order heuristic, §2.1] X_d(1) = 2/(2+μ) + κd + O(d²) with κ = M − D > 0; hence **1 − X_d(1) <
+   μ/(2+μ) for every tested d > 0**. The "liminf" formulation is therefore essential: a version asserting
+   1 − X_d(1) ≥ μ/(2+μ) for all small d fails in every tested case (not proved in general; the first-order expansion
+   with D ≤ Mπ²/16 < M indicates it always fails).
+3. [proved, §1.7; numerical, §2.4] The hypothesis can be weakened to (L−1)(M−1) ≤ m; without such a condition the
+   alignment can fail.
+4. The explicit Ω\* attains the bound only in the limit, with error ≍ √d; the infimum X_d(1) itself is attained on
+   arcs shrinking to the gap centre C + π/2.
+
+No comparison with the written proof was made: per the task I was not allowed to open the written proof (paper folder,
+`constructor_A.md`) or the earlier audits. A coordinator should check that the written proof's arc and limit interchange
+match §1.4–1.5, and that the proposition is stated with liminf (fact 2).
+
