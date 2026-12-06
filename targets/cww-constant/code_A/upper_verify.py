@@ -262,6 +262,16 @@ class Wfun:
         g_y = -aL * Gm * m_y + (aA * Ga * a_y + aB * Gb * b_y) / 2
         g_t = -aL * Gm * m_t + (aA * Ga * a_t + aB * Gb * b_t) / 2
         Y = arb(y0).union(arb(y1)); T = arb(t0).union(arb(t1))
+        Hyy, Hyt, Htt = self.hessian(lines, Y, T)
+        cy = g_y.abs_upper() * Ry + Hyy.abs_upper() * Ry * Ry / 2 + Hyt.abs_upper() * Ry * Rt / 2
+        ct = g_t.abs_upper() * Rt + Htt.abs_upper() * Rt * Rt / 2 + Hyt.abs_upper() * Ry * Rt / 2
+        lb = g - cy - ct
+        return float(lb.lower()), float(cy.upper()), float(ct.upper())
+
+    def hessian(self, lines, Y, T):
+        """enclosures of g_yy, g_yt, g_tt over the arb box Y x T"""
+        (aL, bL), (aA, bA), (aB, bB) = lines
+        eps = self.eps
         u = 1 + eps * T * T; us = u.rsqrt(); us3 = us ** 3; us5 = us3 * us * us
         m = Y * us; m_y = us; m_t = -Y * eps * T * us3
         m_yt = -eps * T * us3; m_tt = -Y * eps * (us3 - 3 * eps * T * T * us5)
@@ -279,10 +289,7 @@ class Wfun:
         Hyy = Hm[0] - (Ha[0] + Hb[0]) / 2
         Hyt = Hm[1] - (Ha[1] + Hb[1]) / 2
         Htt = Hm[2] - (Ha[2] + Hb[2]) / 2
-        cy = g_y.abs_upper() * Ry + Hyy.abs_upper() * Ry * Ry / 2 + Hyt.abs_upper() * Ry * Rt / 2
-        ct = g_t.abs_upper() * Rt + Htt.abs_upper() * Rt * Rt / 2 + Hyt.abs_upper() * Ry * Rt / 2
-        lb = g - cy - ct
-        return float(lb.lower()), float(cy.upper()), float(ct.upper())
+        return Hyy, Hyt, Htt
 
     def lemma_tau0(self, ylo, yhi, grid=2 ** -30):
         """largest tau_hi (multiple of grid) such that P(y,tau) > 0 on [ylo,yhi] x (0,tau_hi] is certified by

@@ -75,7 +75,13 @@ and $N_{\rm rad}$ the same with radial $\rho_0$.
 - C3 [to prove] S3: $N(\gamma,T)\ge c\gamma^{1/2}/T$, $N_{\rm rad}(\gamma,T)\ge c\gamma^{1/4}T^{-1/2}$ for $1\le T\le c'\gamma^{1/2}$.
 - C4 [to prove] γ-free interior bound: $\rho(x,t)\le C\delta^{-2}\|\rho_0\|_1$ if $|x|\le r_1-\delta$, $t\ge\delta^2$.
 - C5 [to prove] Q1: $\tau_C\ge cL^2/\gamma$ when $\gamma\ge C\log(\epsilon M_0L^2/\gamma)$; in general $\tau_C\ge cL^2/(\gamma+\log(2+\epsilon M_0L^2/\gamma))$.
-- C6 [open] S4 sharp upper bounds.
+- C6 [to prove] S4 sharp upper bounds (open).
 
 ## 7. Ledger updates
 - (constructor A, see `constructor_A.md`) — to be filled by the coordinator after audit.
+
+## Ledger updates (coordinator)
+- 2026-12-06 01:45 PT — constructor A [claimed, audit pending]: γ-free bound of Remark 6.3 FALSE: for γ ≥ 10^8, 1 ≤ T ≤ 10^{−4}γ^{1/2},
+  ||ρ||_∞ ≥ 2.4·10^{−4}γ^{1/2}/T near T (general data), ≥ 4.4·10^{−3}γ^{1/4}T^{−1/2} (radial); γ-free bound only possible for t ≳ γ^{1/2};
+  Q1 radial: τ_C > L²/(100γ) when εM_0L²/γ < 25πe^{2.11γ}. [numerical] sharp rates γ^{1/2}log γ (general), 0.077γ^{1/4} (radial).
+  Missing lemma: γ-uniform rim kernel bound q_u(r_1,r_1) ≤ Cu^{−1/2}. Hostile audit (+literature) and blind reconstruction launched.

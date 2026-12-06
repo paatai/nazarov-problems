@@ -133,3 +133,467 @@ pairs badly with L¹ multiplication even when f ḡ is bounded: here |f ḡ| ≤
 endpoint 1/p + 1/q = 1 approached from the wrong side; see Cor 2.8.
 
 ---------------------------------------------------------------------------------------------------------------------------------
+
+## §2. Counterexamples with f ḡ ≡ 1 (period N ≥ 3) and the Lebesgue scale
+
+### 2.1 Polyphase decomposition
+
+**Lemma P [proved].** Fix N ≥ 1, put ω = e^{2πi/N}, and write t_k = t + 2πk/N. For a measurable, a.e.-finite h and
+ρ ∈ Z/N define
+
+  h_ρ(t) = (1/N) Σ_{k=0}^{N−1} ω^{−ρk} h(t_k).
+
+Then:
+- (i) Pointwise, Σ_ρ h_ρ = h and h_ρ(t_k) = ω^{ρk} h_ρ(t). Hence h(t_k) = Σ_ρ ω^{ρk} h_ρ(t).
+- (ii) If h ∈ L^p (p ≥ 1), then ‖h_ρ‖_p ≤ ‖h‖_p and ĥ_ρ(n) = ĥ(n)·1[n ≡ ρ (mod N)]. So spec h_ρ = spec h ∩ (ρ+NZ).
+  Moreover, for the representative ρ ∈ {0,…,N−1}, h_ρ(t) = e^{iρt} H_ρ(Nt) with H_ρ ∈ L^p(T) and Ĥ_ρ(j) = ĥ(ρ + Nj).
+- (iii) (twisted diagonals) For measurable, a.e.-finite f, g and every j ∈ Z/N, a.e.:
+
+  T_j(t) := (1/N) Σ_k ω^{−jk} (f ḡ)(t_k) = Σ_{ρ∈Z/N} f_{ρ+j}(t) conj(g_ρ(t)).
+
+  If f ḡ ∈ L¹, then every T_j ∈ L¹ with ‖T_j‖_1 ≤ ‖f ḡ‖_1, ∫ T_0 dm = ∫ f ḡ dm, and T_0 is 2π/N-periodic.
+  Conversely, if every T_j ∈ L¹, then f ḡ = Σ_j T_j ∈ L¹.
+
+*Proof.*
+- (i) Σ_ρ ω^{−ρk} = N·1[k = 0]. Reindexing k gives the translation rule.
+- (ii) Translation commutes with Fourier coefficients up to the factor ω^{nk}:
+  ĥ_ρ(n) = (1/N) Σ_k ω^{(n−ρ)k} ĥ(n). The claim about H_ρ follows from (i) and Lemma L0'.
+- (iii) Insert (i) for f and g: (1/N) Σ_k ω^{−jk} Σ_{ρ,σ} ω^{(ρ−σ)k} f_ρ conj(g_σ) = Σ_{ρ−σ≡j} f_ρ conj(g_σ).
+  - The left side is an average of N translates of f ḡ times unimodular constants. This gives the norm bound and
+    ∫ T_0 = ∫ f ḡ.
+  - T_0 is invariant under k ↦ k+1.
+  - Conversely, (f ḡ)(t) = Σ_j T_j(t) by DFT inversion. ∎
+
+Write ζ = e^{iNt}. A function of the form H(Nt) is written H(ζ). "H(ζ) ∈ H¹" means spec H ⊂ Z_{≥0}, and so on.
+
+### 2.2 The construction
+
+Data:
+- N ≥ 3 and s ∈ {1,…,N−2} with gcd(s,N) = 1;
+- k = N−s−1 ∈ {1,…,N−2} and α = k/N ∈ [1/N, (N−2)/N] ⊂ (0,1);
+- λ ∈ C with λ^N = (−1)^{N+1} (so |λ| = 1);
+- a(t) = h_α(Nt) = (1+ζ)^{−α} (Lemma L0 with β = α; defined for ζ ≠ −1).
+
+Define
+
+  **f(t) = a(t) + λ̄ e^{i(s−N)t} conj(a(t)),  g = 1/conj(f),**
+
+and A_{N,s} = NZ_{≥0} ∪ (s + NZ_{<0}).
+
+The choice of λ is immaterial. For l ∈ Z, f_λ(t + 2πl/N) = f_{λω^{−sl}}(t), and λω^{−sl} runs over all admissible λ because s is a
+unit mod N. So the admissible λ give translates of one function.
+
+**Theorem G [proved].**
+- (a) spec f = A_{N,s}, with f̂(Nj) = binom(−α, j) and f̂(s − N(j+1)) = λ̄ binom(−α, j) for j ≥ 0.
+  f ∈ L^p(T) ⟺ p < 1/α.
+- (b) f(t) ≠ 0 whenever e^{iNt} ≠ −1. So g is continuous off the N points where e^{iNt} = −1.
+  g ∈ L^q(T) ⟺ q < 1/(1−α).
+- (c) The polyphase components of g (Lemma P) are:
+  - conj(g_0) = ζ(1+ζ)^{α−1};
+  - g_s = (−1)^{N−1} λ^{N−1} e^{ist} (1+ζ)^{α−1};
+  - |g_ρ| = |1+ζ|^{α−1} for every ρ ∈ Z/N.
+
+  Consequently spec g ∩ A_{N,s} = ∅.
+- (d) **f ḡ ≡ 1.** So f, g ∈ L¹(T), |f||g| = 1, spec f ∩ spec g = ∅, and ∫ f ḡ dm = 1 ≠ 0.
+
+*Proof.*
+
+*Step 1 (spectrum of f).*
+- By L0 (β = α) and L0': a has coefficient binom(−α, j) at Nj for j ≥ 0, and 0 elsewhere.
+- conj(a) has coefficient binom(−α, j) at −Nj, since the binomials are real. So e^{i(s−N)t} conj(a) has coefficient
+  binom(−α, j) at s − N(j+1).
+- The two index sets lie in different residue classes, since s ≢ 0. This gives the formula for f̂, and spec f = A_{N,s} because
+  binom(−α, j) ≠ 0.
+- |f| ≤ 2|a| = 2|1+ζ|^{−α}, so f ∈ L^p for p < 1/α (L0(iv)). The converse is in Step 6.
+
+*Step 2 (algebra at a fixed point).*
+- Fix t with ζ ≠ −1. Since e^{iNt_k} = ζ, we have a(t_k) = a(t) =: a, and e^{i(s−N)t_k} = ω^{sk} e^{i(s−N)t}.
+- Put x = conj(a) and y = λ e^{−i(s−N)t} a = λ e^{−ist} ζ a. Then
+
+  conj(f(t_k)) = x + ω^{−sk} y,  k = 0,…,N−1.   (2.1)
+
+- k = Nα is an integer, so a^N = exp(−k Log(1+ζ)) = (1+ζ)^{−k}.
+- On T, conj(1+ζ) = ζ̄(1+ζ), so x^N = conj(a^N) = ζ^k (1+ζ)^{−k}.
+- Since (−1)^N λ^N = −1, (−y)^N = (−1)^N λ^N ζ^{−s} ζ^N a^N = −ζ^{N−s} (1+ζ)^{−k}.
+- Hence, using N−s−k = 1,
+
+  D := x^N − (−y)^N = ζ^k (1+ζ)^{−k} (1 + ζ^{N−s−k}) = ζ^k (1+ζ)^{1−k} ≠ 0.   (2.2)
+
+- Since gcd(s,N) = 1, the numbers ω^{−sk} (k = 0,…,N−1) are all the N-th roots of unity η. Then
+  Π_k conj(f(t_k)) = Π_η (x + ηy) = x^N − (−y)^N = D ≠ 0. So f(t_k) ≠ 0 for every k. f is continuous off {ζ = −1}, hence so
+  is g. This is the first part of (b).
+
+*Step 3 (polyphase components of g).*
+- For u ∈ C with x^N ≠ (−u)^N, multiplying out (the sum telescopes) gives
+  1/(x+u) = Σ_{m=0}^{N−1} x^{N−1−m} (−u)^m / (x^N − (−u)^N).
+- Take u = ω^{−sk} y. Then (−u)^N = (−y)^N, and by (2.1):
+  g(t_k) = Σ_{m=0}^{N−1} ω^{−skm} x^{N−1−m} (−y)^m / D.
+- Averaging against ω^{−ρk} gives
+
+  g_ρ(t) = Σ_m [x^{N−1−m}(−y)^m / D] · (1/N) Σ_k ω^{−k(ρ+sm)} = x^{N−1−m(ρ)} (−y)^{m(ρ)} / D,   (2.3)
+
+  where m(ρ) ∈ {0,…,N−1} is the unique solution of s·m ≡ −ρ (mod N).
+- All of this holds pointwise for every t with ζ ≠ −1.
+
+*Step 4 (closed forms).*
+- |x| = |y| = |1+ζ|^{−α} and |D| = |1+ζ|^{1−k}. So |g_ρ| = |1+ζ|^{−(N−1)α − 1 + k} = |1+ζ|^{α−1}.
+- ρ = 0 gives m = 0:
+  - g_0 = x^N/(xD) = 1/(conj(a)(1+ζ)), by (2.2);
+  - conjugating, with 1/a = (1+ζ)^α and 1/conj(1+ζ) = ζ/(1+ζ) on T: conj(g_0) = ζ(1+ζ)^{α−1}.
+- ρ = s gives m = N−1, since s(N−1) ≡ −s:
+  - g_s = (−y)^{N−1}/D = (−1)^{N−1} λ^{N−1} e^{−is(N−1)t} ζ^{N−1} a^{N−1} / D;
+  - with e^{−is(N−1)t} = e^{ist} ζ^{−s} and a^{N−1} = exp(−(N−1)α Log(1+ζ)) = (1+ζ)^{α−k}, this is
+    g_s = (−1)^{N−1} λ^{N−1} e^{ist} ζ^{N−1−s−k} (1+ζ)^{α−1} = (−1)^{N−1} λ^{N−1} e^{ist} (1+ζ)^{α−1}, since N−1−s−k = 0.
+
+*Step 5 (integrability and spectrum of g).*
+- Pointwise g = Σ_ρ g_ρ (Lemma P(i)), so |g| ≤ N|1+ζ|^{α−1}.
+- By L0(iv) with β = 1−α ∈ (0,1), g ∈ L^q for every q < 1/(1−α). In particular g ∈ L¹, so Lemma P(ii) applies.
+- By L0 and L0', (1+ζ)^{α−1} = h_{1−α}(Nt) has spectrum in NZ_{≥0}. Hence:
+  - spec conj(g_0) ⊂ NZ_{≥1}, i.e. spec g_0 ⊂ NZ_{≤−1};
+  - spec g_s ⊂ s + NZ_{≥0}.
+- By Lemma P(ii), ĝ(n) = ĝ_0(n) = 0 for n ∈ NZ_{≥0}, and ĝ(n) = ĝ_s(n) = 0 for n ∈ s + NZ_{<0}. This proves (c).
+
+*Step 6.* f ḡ = f/f = 1 off the finite set {ζ = −1}, which is (d). The two "⟹" directions in (a) and (b) are Lemma G5(iii).
+∎
+
+**Lemma G5 (arc formula) [proved].** For m ∈ Z and t in the arc I_m = ((2m−1)π/N, (2m+1)π/N), put θ = Nt − 2πm ∈ (−π, π).
+Then
+
+  f(t) = (2cos(θ/2))^{−α} e^{−iαθ/2} (1 + μ_m e^{−it}),  μ_m = λ̄ e^{−2πiαm}.
+
+Take λ = λ_0 = e^{iπ(N+1)/N}; by the remark before Thm G this is no loss.
+- (i) The factor 1 + μ_m e^{−it} has no zero inside I_m. On the closed arc it vanishes:
+  - at the left endpoint iff m ≡ 0 (mod N);
+  - at the right endpoint iff sm ≡ 1 (mod N).
+
+  Each such zero is simple.
+- (ii) Let τ_j = (2j+1)π/N. The factor vanishes at τ_j from the left (inside I_j) iff sj ≡ 1, and from the right (inside
+  I_{j+1}) iff j ≡ −1. These two residues differ, because s ≢ −1 (mod N).
+- (iii) Consequences:
+  - At each of the N−2 ≥ 1 points τ_j where neither happens, |f| ≍ |t−τ_j|^{−α} on both sides. Hence f ∉ L^{1/α}.
+  - At τ_j with sj ≡ 1, from the left, |f| ≍ |t−τ_j|^{1−α}, so |g| = 1/|f| ≍ |t−τ_j|^{α−1}. Hence g ∉ L^{1/(1−α)}.
+
+*Proof.*
+1. On I_m, 1+ζ = 2cos(θ/2) e^{iθ/2} with cos(θ/2) > 0. So a = (2cos(θ/2))^{−α} e^{−iαθ/2} and
+   conj(a) = a·e^{iαθ}.
+2. Since αN = N−s−1, λ̄ e^{i(s−N)t} e^{iαθ} = λ̄ e^{−2πiαm} e^{i(s−N+αN)t} = μ_m e^{−it}. This gives the formula.
+3. Zeros: 1 + μ_m e^{−it} = 0 ⟺ e^{it} = −μ_m. For λ = λ_0,
+   −μ_m = exp(iπ(2(s+1)m − 1)/N + 2πi·(integer)), so the zero sits at t* ≡ (2(s+1)m − 1)π/N (mod 2π).
+   - t* is an odd multiple of π/N, so it is never interior to I_m.
+   - t* equals the left endpoint (2m−1)π/N ⟺ 2sm ≡ 0 (mod 2N) ⟺ m ≡ 0 (mod N).
+   - t* equals the right endpoint (2m+1)π/N ⟺ 2sm ≡ 2 (mod 2N) ⟺ sm ≡ 1 (mod N).
+   - The derivative −iμ_m e^{−it} is never 0, so the zeros are simple.
+4. (ii) follows, since τ_j is the right endpoint of I_j and the left endpoint of I_{j+1}. If sj ≡ 1 and j ≡ −1, then s ≡ −1,
+   which is excluded by s ≤ N−2.
+5. (iii): near τ_j, 2cos(θ/2) = 2 sin(N|t−τ_j|/2) ≍ |t−τ_j|. Then ∫ |t−τ_j|^{−1} dt = ∞. ∎
+
+Lemma G5 also re-proves f ≠ 0 off {ζ = −1}, and it gives a cancellation-free formula used in the numerics (§10).
+
+### 2.3 The smallest case: N = 3, s = 1 (sanity anchor)
+
+Here α = 1/3, k = 1, and λ = 1 is admissible. With a = (1+e^{3it})^{−1/3}:
+
+  f = a + e^{−2it} ā,  g = e^{it} a² + e^{−3it} ā² − e^{−it} |a|².
+
+This agrees with (2.3): x = ā, y = e^{2it} a, D = ζ, m(ρ) ≡ −ρ.
+
+Direct check:
+- Expanding conj(f)·g = (ā + e^{2it} a)(e^{it} a² + e^{−3it} ā² − e^{−it} |a|²), four of the six terms cancel in pairs.
+- What remains is e^{3it} a³ + e^{−3it} ā³ = 2Re(ζ/(1+ζ)) = 1, because Re(1/(1+ζ)) = 1/2 on T.
+
+Spectra:
+- spec f = 3Z_{≥0} ∪ (1 + 3Z_{<0});
+- spec g ⊂ 3Z_{<0} ∪ (1 + 3Z_{≥0}) ∪ (2 + 3Z).
+
+f ∈ L^{3−} and g ∈ L^{3/2−}.
+
+### 2.4 Lebesgue scale
+
+**Corollary 2.8 [proved].** Let p, q ∈ [1, ∞].
+- (i) If 1/p + 1/q ≤ 1, then for all f ∈ L^p and g ∈ L^q with spec f ∩ spec g = ∅: f ḡ ∈ L¹ and ∫ f ḡ dm = 0.
+- (ii) If 1/p + 1/q > 1, there are f ∈ L^p and g ∈ L^q with spec f ∩ spec g = ∅ and f ḡ ≡ 1.
+
+*Proof.*
+- (i) Let p' be the conjugate exponent. Then 1/q ≤ 1/p', so g ∈ L^{p'}, and f ḡ ∈ L¹ by Hölder. Let σ_n be the Fejér means.
+  Since σ_n g is a trigonometric polynomial, ∫ f conj(σ_n g) dm = Σ_{|j|≤n} (1 − |j|/(n+1)) f̂(j) conj(ĝ(j)) = 0.
+  - If p > 1, then σ_n g → g in L^{p'}, since p' < ∞. Hölder gives ∫ f ḡ = lim ∫ f conj(σ_n g) = 0.
+  - If p = 1, then q = ∞. Here σ_n g → g a.e. (Fejér–Lebesgue) with |σ_n g| ≤ ‖g‖_∞, and dominated convergence applies.
+- (ii) Here p, q < ∞, and J = (1 − 1/q, 1/p) ⊂ [0,1] is a nonempty open interval.
+  - Pick a prime N ≥ 3 with 4/N < |J|. Then J contains three consecutive points j/N, (j+1)/N, (j+2)/N with j ≥ 1 and
+    j + 2 < N.
+  - Put s = N−1−j ∈ [1, N−2]. Then gcd(s,N) = 1, because N is prime, and α = j/N ∈ J.
+  - By Theorem G, f ∈ L^p (since α < 1/p) and g ∈ L^q (since 1−α < 1/q). ∎
+
+So in the Lebesgue scale the identity holds exactly on the Hölder region 1/p + 1/q ≤ 1. The examples of Theorem G lie
+arbitrarily close to the line 1/p + 1/q = 1, on the wrong side: by Lemma G5, f ∈ L^p ⟺ p < 1/α and g ∈ L^q ⟺ q < 1/(1−α).
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §3. The line
+
+Conventions on R: ĥ(ξ) = ∫_R h(x) e^{−ixξ} dx for h ∈ L¹(R). This is continuous, and spec h = supp ĥ is a closed set.
+
+**Theorem L [proved].** Let (f, g) be the pair of Theorem 1 (or of Theorem G), extended 2π-periodically to R. Let δ = 1/4 and
+φ(x) = (sin(δx/2)/(δx/2))², so that φ̂(ξ) = (2π/δ)(1 − |ξ|/δ)_+. Put F = fφ and G = gφ. Then:
+- F, G ∈ L¹(R) and F Ḡ ∈ L¹(R);
+- supp F̂ ⊂ spec f + [−δ, δ] and supp Ĝ ⊂ spec g + [−δ, δ], two closed sets at distance ≥ 1 − 2δ = 1/2;
+- ∫_R F Ḡ dx = ∫_R (1 + sgn cos x) φ(x)² dx > 0 for the Theorem 1 pair, and ∫_R φ² dx > 0 for the Theorem G pair.
+
+*Proof.*
+1. *Periodisation bound.* Let h be 2π-periodic and locally integrable, and ψ ≥ 0 with S(ψ) := Σ_{j∈Z} sup_{|x−2πj|≤π} ψ(x) < ∞.
+   Then ∫_R |h| ψ dx ≤ 2π S(ψ) ‖h‖_{L¹(T,dm)}. Since 0 ≤ φ ≤ min(1, 4/(δx)²), S(φ) < ∞.
+2. *Integrability.* Step 1 gives F, G ∈ L¹(R). Also |F Ḡ| = |f ḡ| φ², which is ≤ 2φ² (Theorem 1) or = φ² (Theorem G); either
+   way it is in L¹.
+3. *Spectra.*
+   - The Fejér means σ_M f → f in L¹(T). By Step 1, (σ_M f)φ → F in L¹(R), so the Fourier transforms converge uniformly on R.
+   - The transform of (σ_M f)φ is Σ_{|n|≤M} (1 − |n|/(M+1)) f̂(n) φ̂(ξ − n). This vanishes whenever dist(ξ, spec f) ≥ δ.
+   - Hence F̂(ξ) = 0 whenever dist(ξ, spec f) ≥ δ, and the same holds for G.
+   - spec f and spec g are disjoint subsets of Z, so their δ-neighbourhoods are at distance ≥ 1 − 2δ.
+4. *Integral.* The integrand (1 + sgn cos x)φ² is ≥ 0, and it equals 2φ² > 0 on {cos x > 0} off a discrete set. ∎
+
+Any δ < 1/2 works. So on the line the identity fails even for spectra separated by a positive distance. The answer does not
+depend on the circle/line choice or on how "disjoint" is read.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §4. Equivalent form: hereditary completeness of the trigonometric system in weighted L²
+
+Let w ≥ 0 be measurable with w, 1/w ∈ L¹(T), and let L²(w) = L²(T, w dm).
+- (a) Cauchy–Schwarz gives ∫|h| dm ≤ ‖h‖_{L²(w)} ‖1/w‖_1^{1/2}. So L²(w) ⊂ L¹(T) continuously, the coefficient maps h ↦ ĥ(n)
+  are bounded on L²(w), and L²_A(w) := {h ∈ L²(w) : spec h ⊂ A} is closed.
+- (b) e^{int} ∈ L²(w), because w ∈ L¹. Put E_A(w) = closed span in L²(w) of {e^{int}}_{n∈A}. Then E_A(w) ⊂ L²_A(w).
+
+**Proposition E [proved].** For A ⊂ Z: P(A) ⟺ E_A(w) = L²_A(w) for every w ≥ 0 with w, 1/w ∈ L¹(T).
+
+*Proof.*
+
+(⟹) Suppose E_A(w) ≠ L²_A(w) for some admissible w.
+- Take 0 ≠ h ∈ L²_A(w) orthogonal (in L²(w)) to E_A(w), and put f = h and g = hw.
+- g ∈ L¹, since ∫|h| w ≤ ‖h‖_{L²(w)} ‖w‖_1^{1/2}.
+- For n ∈ A: ĝ(n) = ∫ h w e^{−int} dm = conj(⟨e^{int}, h⟩_{L²(w)}) = 0. So spec g ⊂ Z ∖ A, while spec f ⊂ A.
+- f ḡ = |h|² w ∈ L¹, and ∫ f ḡ = ‖h‖²_{L²(w)} > 0. So P(A) fails.
+
+(⟸) Suppose P(A) fails: f ∈ L¹_A, g ∈ L¹_{Z∖A}, f ḡ ∈ L¹, ∫ f ḡ ≠ 0. Put w = (1+|g|)/(1+|f|).
+- w ≤ 1 + |g| and 1/w ≤ 1 + |f|, so w and 1/w are integrable.
+- ∫ |f|² w ≤ ∫ |f|(1+|g|) < ∞, so f ∈ L²_A(w).
+- Let Λ(h) = ∫ h ḡ dm. Then |Λ(h)| ≤ ‖h‖_{L²(w)} (∫|g|²/w)^{1/2}, and ∫|g|²/w ≤ ∫|g|(1+|f|) < ∞. So Λ is bounded on L²(w).
+- Λ(e^{int}) = conj(ĝ(n)) = 0 for n ∈ A, so Λ vanishes on E_A(w). But Λ(f) = ∫ f ḡ ≠ 0, so f ∉ E_A(w). ∎
+
+**Corollary E1 [proved].** For admissible w, the system {e^{int}}_{n∈Z} is complete and minimal in L²(w), with biorthogonal system
+{e^{int}/w}. The biorthogonal functions lie in L²(w) because 1/w ∈ L¹; completeness holds because trigonometric polynomials are
+dense in L²(w dm). For a partition Z = A ⊔ B, the orthogonal complement of {e^{int}}_{n∈A} ∪ {e^{int}/w}_{n∈B} is
+L²_A(w) ⊖ E_A(w), since ⟨h, e^{int}/w⟩_{L²(w)} = ĥ(n). Hence:
+
+  Q holds ⟺ {e^{int}} is hereditarily complete (a strong Markushevich basis) in L²(w) for every w with w, 1/w ∈ L¹.
+
+By Theorem 1 the right-hand side fails. Theorem 1 also gives an explicit weight:
+
+**Corollary E2 [proved].** Let w(t) = |cos t|^{(1/2) sgn(cos t)}: w = (cos t)^{1/2} where cos t > 0, and w = |cos t|^{−1/2}
+where cos t < 0. Then w, 1/w ∈ L¹(T), and E_{A_★}(w) ≠ L²_{A_★}(w). More precisely, with f, g from Theorem 1:
+- f ∈ L²_{A_★}(w);
+- Λ(h) = ∫ h ḡ dm is bounded on L²(w) and vanishes on E_{A_★}(w);
+- Λ(f) = 1. Hence dist_{L²(w)}(f, E_{A_★}(w)) ≥ (∫ |g|²/w dm)^{−1/2} > 0.
+
+*Proof.* By Theorem 1(d):
+- on {cos t > 0}: |f|² w = 2(cos t)^{−1/2} and |g|²/w = 2(cos t)^{1/2};
+- on {cos t < 0}: f = 0 and |g|²/w = 2 sin² t |cos t|^{−1/2}.
+
+All of these are integrable, and so are w and 1/w. The rest is as in the proof of (⟸). ∎
+
+*Remarks.*
+- (i) This w is not a Muckenhoupt A_2 weight: on arcs centred at π/2 of length 2ε, the averages of w and 1/w are both ≍ ε^{−1/2}.
+  It cannot be: for w ∈ A_2 the Fourier partial sums are uniformly bounded on L²(w) (Hunt–Muckenhoupt–Wheeden, Trans. AMS 176
+  (1973) 227–251), so S_n h → h for every h ∈ L²_A(w), and hence E_A(w) = L²_A(w) for every A.
+- (ii) Novelty of C5/E2 has **not** been checked. Known results on hereditary completeness of exponentials concern non-harmonic
+  systems: Baranov–Belov–Borichev, Adv. Math. 235 (2013); Semenov, arXiv:2503.18131; Dovbysh–Nikol'skii (1981). If a weight
+  making the integer system {e^{int}} non-hereditarily-complete in L²(w), w, 1/w ∈ L¹, is already in the literature, then a
+  negative answer to Q follows from it via Prop E. This is for the literature role.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §5. Invariances
+
+**Lemma I [proved].** For A ⊂ Z:
+- (i) P(A) ⟺ P(Z∖A);
+- (ii) P(A) ⟺ P(A+m) for m ∈ Z;
+- (iii) P(A) ⟺ P(−A);
+- (iv) P(A) ⟺ P(A Δ E) for every finite E ⊂ Z;
+- (v) if ¬P(A), k ≥ 1 and A' ∩ kZ = kA, then ¬P(A').
+
+*Proof.*
+- (i) Swap f and g: ∫ g f̄ = conj(∫ f ḡ).
+- (ii) Replace f, g by e^{imt}f and e^{imt}g. The product f ḡ is unchanged.
+- (iii) Replace f, g by f(−t) and g(−t).
+- (iv) Assume P(A), let A' = A Δ E, and take f ∈ L¹_{A'}, g ∈ L¹_{Z∖A'} with f ḡ ∈ L¹.
+  - The sets spec f ∖ A and spec g ∩ A lie in E, so they are finite.
+  - Let p = Σ_{n ∈ spec f∖A} f̂(n) e^{int} and q = Σ_{n ∈ spec g∩A} ĝ(n) e^{int}, and put f̃ = f − p, g̃ = g − q.
+  - Then f̃ ∈ L¹_A and g̃ ∈ L¹_{Z∖A}. Also f̃ conj(g̃) = f ḡ − f q̄ − p ḡ + p q̄ ∈ L¹, because p and q are bounded.
+  - P(A) gives ∫ f̃ conj(g̃) = 0.
+  - Since f̂(n)ĝ(n) = 0 for all n, each of ∫ f q̄, ∫ p ḡ, ∫ p q̄ is a finite sum of terms f̂(n) conj(ĝ(n)), hence 0.
+    So ∫ f ḡ = 0.
+  - The converse direction is the same statement with A and A' exchanged, since A = A' Δ E.
+- (v) Let (f, g) witness ¬P(A), and put f_k(t) = f(kt), g_k(t) = g(kt).
+  - By L0', spec f_k = k spec f ⊂ kA ⊂ A'.
+  - spec g_k ⊂ k(Z∖A) = kZ ∖ kA = kZ ∖ A' ⊂ Z ∖ A'.
+  - f_k conj(g_k) = (f ḡ)(k·) ∈ L¹, with the same integral. ∎
+
+**Corollary I1 [proved].** Suppose:
+- f, g ∈ L¹ with f ḡ ∈ L¹, ∫ f ḡ ≠ 0 and spec f ∩ spec g = ∅;
+- spec f ⊂ A ∪ E_1 and spec g ⊂ (Z∖A) ∪ E_2, with E_1, E_2 finite.
+
+Then ¬P(A).
+
+*Proof.* Put A' = (A ∪ spec f) ∖ spec g. Then spec f ⊂ A' and spec g ⊂ Z∖A', so ¬P(A'). Also A Δ A' ⊂ E_1 ∪ E_2. Apply (iv). ∎
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §6. Positive theorem: nested end patterns
+
+**Setting.** Let N ≥ 1. A is *eventually N-periodic* if, for some K:
+- n ∈ A ⟺ n+N ∈ A for all n ≥ K;
+- n ∈ A ⟺ n−N ∈ A for all n ≤ −K.
+
+Each residue class ρ ∈ Z/N then satisfies: either all large positive n ≡ ρ lie in A, or none do; likewise at −∞. Put
+- R_+ = {ρ : all large positive n ≡ ρ lie in A};
+- R_− = {ρ : all large negative n ≡ ρ lie in A}.
+
+A class is plus-only (R_+ ∖ R_−), minus-only (R_− ∖ R_+), both, or neither. With representatives ρ ∈ {0,…,N−1}, the *normal form*
+is
+
+  A^nf = ∪_{ρ∈R_+} (ρ + NZ_{≥0}) ∪ ∪_{ρ∈R_−} (ρ + NZ_{<0}).
+
+A Δ A^nf is finite, so P(A) ⟺ P(A^nf) by Lemma I(iv).
+
+**Theorem N [proved].** If A is eventually N-periodic and R_+ ⊆ R_− or R_− ⊆ R_+, then P(A).
+
+*Proof.*
+1. *Reduction.* Assume A = A^nf. Take f ∈ L¹_A and g ∈ L¹_{Z∖A} with f ḡ ∈ L¹. By Lemma P(ii), write f_ρ = e^{iρt} F_ρ(ζ) and
+   g_ρ = e^{iρt} G_ρ(ζ), where ζ = e^{iNt}, F_ρ, G_ρ ∈ L¹(T), F̂_ρ(j) = f̂(ρ + Nj) and Ĝ_ρ(j) = ĝ(ρ + Nj).
+2. *Class by class.*
+   - ρ both: ρ + NZ ⊂ A, so g_ρ = 0.
+   - ρ neither: ρ + NZ ⊂ Z∖A, so f_ρ = 0.
+   - ρ plus-only: A ∩ (ρ+NZ) = ρ + NZ_{≥0}, so F_ρ ∈ H¹ and conj(G_ρ) ∈ H¹_0.
+   - ρ minus-only: conj(F_ρ) ∈ H¹_0 and G_ρ ∈ H¹.
+3. *Decomposition.* By Lemma P(iii), T_0 = Σ_ρ f_ρ conj(g_ρ) = Σ_ρ F_ρ(ζ) conj(G_ρ(ζ)) lies in L¹ and is 2π/N-periodic. So
+   T_0 = 𝒯(ζ) with 𝒯 ∈ L¹(T) and ∫ 𝒯 dm = ∫ f ḡ dm (L0'). Thus 𝒯 = U* + conj(V*), where
+   - U = Σ_{ρ plus-only} F_ρ · conj(G_ρ),
+   - V = Σ_{ρ minus-only} conj(F_ρ) · G_ρ,
+
+   and each factor stands for its Poisson extension (F1).
+   - By (F2), U, V ∈ H^{1/2}, with boundary values given by the products above.
+   - U(0) = V(0) = 0, since each term has a factor in H¹_0.
+4. *Conclusion.*
+   - If R_+ ⊆ R_−, there is no plus-only class, so U = 0. Then V* = conj(𝒯) ∈ L¹, (F5) gives V ∈ H¹, and
+     ∫ f ḡ = conj(∫ V* dm) = conj(V(0)) = 0.
+   - If R_− ⊆ R_+, then V = 0, U* = 𝒯 ∈ L¹, and ∫ f ḡ = U(0) = 0. ∎
+
+**Corollary N1 [proved].**
+- (a) (N = 1) P(A) holds whenever A is eventually constant at +∞ and at −∞. This covers:
+  - every finite union of (possibly unbounded) intervals of Z ("finitely many cuts");
+  - finite and cofinite sets;
+  - half-lines (one cut, K2).
+- (b) P(A) holds for periodic A, since then R_+ = R_− (K3).
+- (c) P(A) holds for A = 2Z_{≥0} ∪ Z_{<0} (N = 2, R_+ = {0} ⊆ R_− = {0,1}). Here A and Z∖A interlace on Z_{≥0}, and none of
+  K1–K3 applies.
+
+*Comment.* The proof uses only the period-N twisted diagonal T_0. When the patterns are nested, one of the two Hardy-type parts
+vanishes identically, and Smirnov's theorem does the rest.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §7. An obstruction for constructions: the two-class lemma
+
+**Lemma 2C [proved].** Let r ≢ s (mod N) be representatives in {0,…,N−1}, with M := N/gcd(N, s−r) ≥ 3. M is the order of s−r
+in Z/N, so M ≥ 3 ⟺ 2(s−r) ≢ 0 (mod N). Let f, g ∈ L¹(T) satisfy:
+- spec f ⊂ (r + NZ_{≥0}) ∪ (s + NZ_{<0});
+- spec g ⊂ (r + NZ_{<0}) ∪ (s + NZ_{≥0});
+- f ḡ ∈ L¹.
+
+Then ∫ f ḡ dm = 0.
+
+*Proof.*
+1. f = f_r + f_s and g = g_r + g_s, and in the notation of §6: F_r ∈ H¹, conj(F_s) ∈ H¹_0, conj(G_r) ∈ H¹_0, G_s ∈ H¹.
+2. In T_j = Σ_σ f_{σ+j} conj(g_σ) the only possibly nonzero products are:
+   - f_r conj(g_r) and f_s conj(g_s), for j = 0;
+   - f_s conj(g_r), for j ≡ s−r;
+   - f_r conj(g_s), for j ≡ r−s.
+3. Since 2(s−r) ≢ 0, the residues 0, s−r and r−s are pairwise distinct. By Lemma P(iii):
+   - f_s conj(g_r) = T_{s−r} ∈ L¹ and f_r conj(g_s) = T_{r−s} ∈ L¹;
+   - T_0 = f_r conj(g_r) + f_s conj(g_s) ∈ L¹.
+4. *Hardy parts.* In ζ-terms, |F_s G_r| ∈ L¹ and |F_r G_s| ∈ L¹. Put U = F_r conj(G_r) and V = conj(F_s) G_s. Then:
+   - U, V ∈ H^{1/2} with U(0) = V(0) = 0;
+   - T_0 corresponds to U* + conj(V*);
+   - |U* V*|^{1/2} = (|F_r G_s| · |F_s G_r|)^{1/2} ≤ (|F_r G_s| + |F_s G_r|)/2 ∈ L¹.
+5. *Elementary inequality.* For complex u, v: |u| ≤ 2|u + v̄| + √2 |uv|^{1/2}.
+   - If |v| ≤ |u|/2, then |u + v̄| ≥ |u|/2.
+   - Otherwise |u|² < 2|u||v|.
+
+   The same holds with u and v exchanged, since |u + v̄| = |v + ū|.
+6. *Conclusion.* Hence |U*|, |V*| ≤ 2|𝒯| + √2 |U*V*|^{1/2} ∈ L¹. By (F5), U, V ∈ H¹, so ∫ U* = U(0) = 0 and ∫ V* = 0.
+   Therefore ∫ f ḡ = ∫ 𝒯 = 0. ∎
+
+**Remark 7.1.**
+- For M = 2 the lemma is false: Theorem 1 is such a pair, with N = 2, r = 0, s = 1. There both cross terms fall into the same
+  diagonal T_1, and only their sum is integrable.
+- For M ≥ 3, a counterexample in which f lives on a plus-only class r and a minus-only class s must give g nonzero components
+  in further classes, whose diagonals then absorb the cross terms. Theorem G does exactly this: there |g_ρ| = |1+ζ|^{α−1} ≠ 0
+  for all N classes.
+- Lemma 2C is a statement about pairs, not about sets. It rules out a family of ansätze; it does not by itself prove P(A) for
+  any A.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## §8. Negative theorem: a plus-only and a minus-only class in a "clean" coset
+
+For N' ≥ 2 and a unit u mod N' with 1 ≤ u ≤ N'−1, put B(N', u) = N'Z_{≥0} ∪ (u + N'Z_{<0}). Since 0 < u < N',
+u + N'Z_{<0} = {n < 0 : n ≡ u (mod N')}.
+
+**Lemma F0 [proved].** ¬P(B(N', u)) for every N' ≥ 2 and every unit u.
+
+*Proof.*
+- (N', u) = (2, 1): B(2,1) = A_★, and Theorem 1 applies.
+- N' ≥ 3, u = 1: Theorem G with (N, s) = (N', 1) gives spec f = B(N',1) and spec g ⊂ Z ∖ B(N',1), with f ḡ ≡ 1.
+- General u: take k = u, which is ≥ 1 and a unit mod N'. Write n = km.
+  - n ∈ N'Z_{≥0} ⟺ m ∈ N'Z_{≥0}.
+  - n ∈ u + N'Z_{<0} ⟺ (km ≡ u and m < 0) ⟺ (m ≡ 1 and m < 0).
+  - So B(N',u) ∩ kZ = k·B(N',1), and Lemma I(v) gives ¬P(B(N',u)). ∎
+
+**Theorem F [proved].** Let A be eventually N-periodic. Let r be plus-only and s minus-only. Put d = gcd(s−r, N), N' = N/d, and
+let C = {ρ ∈ Z/N : ρ ≡ r (mod d)}; C contains r and s, and |C| = N'. If every class in C ∖ {r, s} is *neither*, or every class
+in C ∖ {r, s} is *both*, then ¬P(A).
+
+*Proof.*
+
+*Neither case.* By Lemma I(iv) we may take A = A^nf.
+1. Every n ≡ r (mod d) lies in a class of C. So, with representatives r, s ∈ {0,…,N−1},
+   A ∩ (r + dZ) = (r + NZ_{≥0}) ∪ (s + NZ_{<0}).
+2. Translating, (A − r) ∩ dZ = NZ_{≥0} ∪ ((s−r) + NZ_{<0}).
+3. Let u ∈ {1,…,N'−1} with u ≡ (s−r)/d (mod N'); u is a unit mod N'. Then
+   d·B(N',u) = NZ_{≥0} ∪ (du + NZ_{<0}), and du ≡ s−r (mod N).
+4. So (A−r) ∩ dZ and d·B(N',u) differ by a finite set. Put A'' = ((A−r) ∖ dZ) ∪ d·B(N',u). Then A'' ∩ dZ = d·B(N',u), and
+   A'' Δ (A−r) is finite.
+5. By Lemma F0 and Lemma I(v), ¬P(A''). By I(iv), ¬P(A−r). By I(ii), ¬P(A).
+
+*Both case.* Pass to Z∖A, whose patterns are the complements of R_±. There s is plus-only, r is minus-only, and the classes of
+C ∖ {r,s} are neither. d and C are unchanged. Apply the neither case, then Lemma I(i). ∎
+
+**Corollary F1 [proved].**
+- (a) If some plus-only r and minus-only s satisfy 2(s−r) ≡ 0 (mod N), then ¬P(A). Here N' = 2, C = {r,s}, and the condition
+  on the other classes is vacuous.
+- (b) N = 2: for eventually 2-periodic A, P(A) ⟺ R_+ and R_− are nested.
+  - "⟸" is Theorem N.
+  - If they are not nested, then R_+ = {r} and R_− = {s} with {r,s} = {0,1}, and (a) applies.
+- (c) N = 3: if R_+, R_− are not nested, then ¬P(A), unless R_+ ⊔ R_− = Z/3 with both parts nonempty.
+  - Indeed, if r is plus-only and s minus-only, then d = 1 and C = Z/3. The third class is plus-only, minus-only, neither or both.
+  - Theorem F covers neither and both.
+  - In the remaining cases (R_+, R_−) = ({r, t}, {s}) or ({r}, {s, t}), i.e. a partition of Z/3.
+  - Up to translation and complement (Lemma I) the exceptional case is the single set
+
+    **A_III = {n ≥ 0 : 3 | n} ∪ {n < 0 : 3 ∤ n}** (R_+ = {0}, R_− = {1, 2}).
+
+**Remark 8.1 (Theorem F never applies to A_III, at any period).**
+- Regard A_III as eventually 3k-periodic. Every class mod 3k is plus-only (ρ ≡ 0 mod 3) or minus-only (ρ ≢ 0 mod 3).
+- Theorem F then needs C ∖ {r,s} = ∅, i.e. N' = 2 and s − r ≡ 3k/2 (mod 3k). That forces k even.
+- But then 3 | s − r, contradicting r ≡ 0 ≢ s (mod 3).
+
+---------------------------------------------------------------------------------------------------------------------------------
