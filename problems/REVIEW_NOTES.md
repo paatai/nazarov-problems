@@ -31,3 +31,10 @@
 - P121 "non-degenerate" hypothesis unnecessary. Rahman–Virág is arXiv:1402.0485 (not 1402.0258). arXiv:1811.05584 called refereed —
   no journal version found.
 - N194 UNCLEAR though Ferudun's argument looks correct; N200/N201 PARTIALLY SOLVED despite unverified AI-assisted Zenodo claims.
+
+## b6 (uncertainty)
+- PDFs use published translation data for P004–P007, P014 (yaml has Russian-original/draft titles) — fine.
+- N125 (P005-Q1): STILL OPEN in corrected form; the summary table at the top of catalog/openness/E1_uncertainty.md still says
+  "SOLVED 2" (stale) — fix the table in cleanup. The π/2 refutation is project target abn-constant (audit running).
+- N146 (P026-Q1): literal |E|^c fails by factor 2^{c−1} (mini-observation O2, unaudited).
+- Sartori theorem numbering differs between versions; Tijdeman "Indag. Math. 74" is volume 33; P026 misprints P022's arXiv number.

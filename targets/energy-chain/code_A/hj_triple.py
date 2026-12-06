@@ -67,7 +67,10 @@ def step(G, h, n, dt, nsamp):
                 for se in range(3):
                     e = elo + (ehi - elo) * se / 2.0
                     ddot = c * c - d * e
-                    val = interp(G, b - dt * bdot, d - dt * ddot, h, n) + dt * cdot
+                    sb = b - dt * bdot; sd = d - dt * ddot
+                    if sb < 0 or sd < 0 or sb > (n - 1) * h or sd > (n - 1) * h:
+                        continue
+                    val = interp(G, sb, sd, h, n) + dt * cdot
                     if val > best: best = val
             if best > Gn[i, k]:
                 if best - G[i, k] > maxviol: maxviol = best - G[i, k]

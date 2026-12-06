@@ -22,6 +22,8 @@ SETS = {
     "1.5_4_0.25": (1.5, 4.0, 0.25, 8, 0),
     "2_10_0.25": (2.0, 10.0, 0.25, 50, 0),
     "2_3_0.1": (2.0, 3.0, 0.1, 30, 5),
+    # control: no anchors, so under p1 a hub can creep above eps before the root's first update
+    "2_3_0.25_A0": (2.0, 3.0, 0.25, 6, 0),
 }
 
 
