@@ -27,12 +27,14 @@ Audit status (AUDIT.md, 2026-12-06):
   extremal is locally optimal. For fixed $n$ and $x$ outside $J=[-1,1]$, the best extrapolation constant satisfies
   $V(\lambda;x)=T_{n-1}(|x|)-\gamma_n(|x|)\sigma^2+O(\sigma^4)$, a two-sided estimate. Here
   $\gamma_n(x)=\frac{x(x^2-1)U_{n-2}(x)}{2n(n+1)}>0$ and $\sigma^2=\sum_k(\lambda_k-\bar\lambda)^2$. Hence
-  $\sup_I|p|\le T_{n-1}(2r-1)\sup_J|p|$ whenever $\sigma(\lambda)|J|\le\varepsilon_0(n,r)$, a local statement only.
+  $\sup_I|p|\le T_{n-1}(2r-1)\sup_J|p|$ whenever $\sigma(\lambda')|J|\le\varepsilon_0(n,r)$, where $\lambda'$ are the active
+  frequencies of $p$. This is a local statement only.
 - **TC4** [numerical, §5, corrected after audit]: EC held in every one of our runs, for $n=3,\dots,6$ and
   $r\in\{1.1,2,5\}$. EC fails for $r$ close to 1: violations are certified up to $r=1.06$ for $n=3$.
 - **Proposition 6.1** [proved, §6.1; hostile audit VALID; blind check pending]: an $(n-1)$-cluster plus one outlier at
-  distance $\omega$ with $\omega|J|\ge(2n-1)\pi+\delta|J|$ costs nothing beyond the cluster. The threshold is
-  conservative by about a factor 2.
+  distance $\omega$ with $\omega|J|\ge(2n-1)\pi+\delta|J|$ costs at most the factor $2M+1\le3M$, where $M$ is the
+  cluster's own bound. So it costs nothing asymptotically. The threshold is conservative by about a factor 2, and the
+  loss cannot be reduced to $M$ (§6.2).
 - **Gap** (§6): the regime $\Lambda|I|\ge\kappa(n-1)$.
   - Smallest open case: Lemma O (§6.2), one outlier at intermediate distance, $\kappa n\lesssim\omega|I|\lesssim rn$.
   - General missing statement: Lemma Z (§6.3), a Remez inequality for entire functions whose zeros have
@@ -41,7 +43,7 @@ Audit status (AUDIT.md, 2026-12-06):
   apply verbatim to the class $\mathcal Z_m(\Lambda)$ of §6.3, which contains the exponential sums with polynomial
   coefficients of total order $m+1$.
 
-## 1. The case n = 2 (TC1) [proved]
+## 1. The case n = 2 (TC1) [proved; VERIFIED]
 Let $p=c_1e^{i\lambda_1t}+c_2e^{i\lambda_2t}$, $\omega=\lambda_2-\lambda_1>0$ (if $c_1c_2=0$, $|p|$ is constant). Replacing $p$
 by $e^{-i(\lambda_1+\lambda_2)t/2}p$ (same modulus on $\mathbb R$) we may assume $p=\alpha e^{-i\omega t/2}+\beta e^{i\omega t/2}$.
 Fix $x_0\in I$ with $p(x_0)\neq0$ and $|\xi|=1$ with $\xi p(x_0)=|p(x_0)|$. Then $q=\mathrm{Re}(\xi p)$ is real,
@@ -62,7 +64,7 @@ $\sin(sw)/(sw)\le\sin(w)/w$, i.e. $\sin d(v)\le\sin(sw)\le s\sin w$. If $sw>\pi/
 Lower bound: on $J=[0,\ell]$, $I=[0,L]$, $p_\varepsilon(t)=\frac2\ell\cdot\frac{e^{i\varepsilon t}-1}{i\varepsilon}-1\to\frac{2t}\ell-1$
 uniformly on $I$, and $\sup_I|2t/\ell-1|=2r-1$, $\sup_J=1$. Hence $M_2(r)=2r-1$ and $A_2=\sup_r(2r-1)/r=2$ (not attained). $\square$
 
-## 2. Theorem A (polynomial-like regime) [proved]
+## 2. Theorem A (polynomial-like regime) [proved; VERIFIED]
 
 ### 2.1 Tools (with hypotheses)
 - (H) Hadamard factorisation. An entire function $f\not\equiv0$ of order $\le1$ can be written
@@ -165,7 +167,7 @@ Remarks.
     $4e^{0.3056}=5.430<2e=5.437$.
   - The cruder choice $\theta=0.02$ gives the threshold $0.03(n-1)$: $4e^{0.247}<5.13$.
 
-## 3. Theorem A′ (sharp growth rate for each fixed ratio) [proved]
+## 3. Theorem A′ (sharp growth rate for each fixed ratio) [proved; VERIFIED]
 Fix $r>1$ and put $s=\max\{1,\frac12+\frac{r}{\rho(r)-1}\}$. Repeat §2.6 with $\mathcal N_1=\{d_j<s\ell\}$, $N_1\le n-1+\Lambda s\ell/\pi$.
 For $j\in\mathcal N_2$: $|y-z_j|\ge d_j-\ell/2\ge(s-\frac12)\ell$ and also $\ge d_j/2$ (as $d_j\ge s\ell\ge\ell$), so the factor is
 $\le\min\{1+\frac{r}{s-1/2},\,1+\frac{2L}{d_j}\}\le\min\{\rho(r),1+\frac{2L}{d_j}\}$. By (C) with $\rho(r)$ instead of $4r$:
@@ -173,7 +175,7 @@ $\log\frac{\sup_I|Q|}{\sup_J|Q|}\le(n-1)\log\rho(r)+\frac{\Lambda s\ell}{\pi}\lo
 With (2.3), (2.4): $\log M_n(r;\kappa)\le(n-1)[\log\rho(r)+6.4\theta+\kappa c(r,\theta)]$, $c(r,\theta)$ finite. Take
 $\theta=\sqrt\kappa$, $\kappa\to0$; together with $M_n(r;\kappa)\ge T_{n-1}(2r-1)\ge\frac12\rho(r)^{n-1}$ this gives Theorem A′. $\square$
 
-## 4. Theorem B (local exactness of the polynomial extremal) [proved]
+## 4. Theorem B (local exactness of the polynomial extremal) [proved; hostile audit VALID WITH FIXES, fixes applied; blind check pending]
 Normalise $J=[-1,1]$. For $\lambda\in\mathbb R^n$ put $\bar\lambda=\frac1n\sum\lambda_k$, $\sigma^2(\lambda)=\sum_k(\lambda_k-\bar\lambda)^2$ and
 $V(\lambda;x)=\sup\{|p(x)|:\ p\in E_\lambda,\ \sup_J|p|\le1\}$, $E_\lambda=\mathrm{span}\{e^{i\lambda_kt}\}$. Let
 $y_j=-\cos\frac{j\pi}{n-1}$ ($j=0,\dots,n-1$) be the extremal points of $T_{n-1}$ on $J$, $\ell_j$ the Lagrange basis
@@ -328,7 +330,7 @@ Observations (corrected after audit).
 - (iv) With equal gaps $g$ and $2\pi/g\le|J|$, $|p|$ is periodic and $J$ contains a period, so the ratio is exactly
   $1/T_{n-1}(x_0)$ (seen in out_s3/out_s4).
 
-## 6. What is missing for S1 / EC
+## 6. What is missing for S1
 ### 6.1 The open regime
 Theorem A settles every configuration with $\Lambda|I|=o(n)$, and Theorem B settles $\sigma|J|\le\epsilon_0(n,r)$ for
 fixed $n$. Outside these, the best known bounds come from Turán's inequality (NOTE §3):
@@ -343,7 +345,7 @@ $$p=P+ce^{i\Omega t},\qquad P\in\mathcal E_{n-1}\text{ with spectrum in }[\lambd
 In our runs these are the extremal shapes at large spread (§5 (iii); tested $r$ only). Theorem A covers $\omega L\le\kappa(n-1)/2$
 (then $\Lambda L\le\kappa(n-1)$ if $\delta L\le\kappa(n-1)/2$). The opposite end is covered by:
 
-**Proposition 6.1 (far outlier) [proved].** If $\omega\ell\ge(2n-1)\pi+\delta\ell$, then $|c|\le\sup_J|p|$ and
+**Proposition 6.1 (far outlier) [proved; hostile audit VALID; blind check pending].** If $\omega\ell\ge(2n-1)\pi+\delta\ell$, then $|c|\le\sup_J|p|$ and
 $\sup_J|P|\le2\sup_J|p|$. Hence $\sup_I|p|\le(2M+1)\sup_J|p|$, where $M$ is any ratio bound valid for $P$. In particular,
 if $2\delta L\le\kappa(n-2)$, then $\sup_I|p|\le3(A(\kappa)r)^{n-2}\sup_J|p|$ by Corollary A1.
 

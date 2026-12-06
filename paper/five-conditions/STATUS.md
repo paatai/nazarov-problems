@@ -113,3 +113,8 @@ text. No third-party paper sources are stored here; the arXiv PDF and its text e
 - Remark 7.6(i) and the wording of Remark 7.9: not yet independently checked (see above).
 - Blind check D also reports a sharper constant T′(1 + V + √(V² + V)) for Prop. 7.5. It is not used; the paper keeps the verified
   constant.
+
+## Audits
+- 2026-12-06 12:53 PT: paper audit 1 (bc-340dfa7f…) and paper audit 2 (bc-9f9e8f36…) launched. They are asked to verify exactly the remarks with
+  fewer independent checks: 'On the constant' (κ ≥ 27/34, α ≥ 4), rem:V (i) (strict-reading counterexample), rem:N3prime, rem:N3.
+  The strict-reading constant (160/3)Q + 24√(QT) + 3T of Theorem A was derived independently by the round-2 hostile audit and blind reconstruction.
