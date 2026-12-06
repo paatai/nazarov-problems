@@ -9,7 +9,7 @@ Over a box we use the lower bound of |g| and upper bounds of |g'|, |g''|, |L_g|;
 So every predicate below, when True, holds at every point of the box and for every admissible h.
 grad U = conj(L) - z,  U_x = Re L - x,  U_y = -Im L - y,  Hess U = [[Re w - 1, -Im w], [-Im w, -Re w - 1]].
 
-Geometry helpers use exact rational arithmetic (fractions.Fraction of the IEEE doubles)."""
+Geometry helpers use exact rational arithmetic (fractions.Fraction of the binary64 doubles)."""
 from fractions import Fraction as Fr
 import numpy as np
 from flint import arb, acb, ctx

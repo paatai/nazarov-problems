@@ -253,7 +253,7 @@ Progress labels: **verified** (passed hostile audit and blind reconstruction), *
 | N232 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N232-the-salem-ingham-inequality-in-l-p-0-p-2-for-spe/problem.pdf) |
 | N233 | Uniform Zygmund-type inequality for random sparse spectra, \|A\| = n^p, 1/2<p<1 | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N233-uniform-zygmund-type-inequality-for-random-spars/problem.pdf) |
 | N234 | Turán's lemma with exponent B(\|E\|)n, B(0+)=0, when E has small measure | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N234-tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h/problem.pdf) |
-| N235 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N235-uniform-l-bound-for-the-forced-constant-coeffici/problem.pdf) |
+| N235 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | Nazarov (web page) (2008) | STILL OPEN | verified (passed hostile audit and blind reconstruction) — partial: global existence and sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); uniform bound open | [PDF](problems/N235-uniform-l-bound-for-the-forced-constant-coeffici/problem.pdf) |
 | N237 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | Nazarov (web page) (2008) | STILL OPEN | No progress yet. | [PDF](problems/N237-weak-1-1-bound-for-the-fancy-maximal-function-su/problem.pdf) |
 
 ### Problems attributed to Nazarov in later papers

@@ -1,0 +1,13 @@
+m ~ -0.861165090740: krawczyk ok=True kind=max
+   |psi| < 1 on D(m~, 0.150): True (sup|psi| <= 0.9838)  => unique critical point there
+sigma ~ 1.160745686972: krawczyk ok=True kind=saddle |psi| in [1.35957, 1.35958]
+   Re(psi rot^2) > 1 on block |u|<=0.12, |v|<=0.08: True (min Re psi~ - 1 = 0.0766)
+   U(sigma~) = -0.82372183 ; flood level c = U - 0.100 = -0.923722 ; U(sigma_f) > c certified: True
+flood at level c from sigma (h=0.0200) ...
+   status=ok flooded=21242 met={0, 1} cells examined=22110 (2s)
+   flooded region: x in [-1.830, 1.470], y in [-1.730, 1.730], max |z| = 1.861
+ALL M-CHECKS PASSED (enclosure calls 45392, 2s)
+
+real	0m2.006s
+user	0m2.672s
+sys	0m0.008s

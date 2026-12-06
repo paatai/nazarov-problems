@@ -1,0 +1,12 @@
+bow tie simple? False
+square simple? True
+winding zero around b? False [6.2831853 +/- 2.66e-8]
+winding zero around 0 (no zero)? True
+left wall as left: True  as right: False
+krawczyk at 0.5+0.5j: False
+rouche at 0.8: False  trap outward at b: False
+cone block 0.3x0.3: False
+
+real	0m0.195s
+user	0m0.851s
+sys	0m0.020s

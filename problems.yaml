@@ -3142,7 +3142,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: global existence and sup u ≤ 3/4 + √(9/16 + 1.122t) (√t growth); uniform bound open'
   openness_file: catalog/openness/W001_unsolved_page.md
   target: energy-chain
 - id: N236

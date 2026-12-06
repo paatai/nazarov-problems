@@ -13,4 +13,12 @@ Claims: (A0, constructor_A.md) global existence and uniqueness in ℓ^∞, posit
   truncated-chain simulations show no violation.
 
 ## Blind reconstruction (level 1)
-- Pending (`blind_reconstruction.md`).
+- Agent: fresh subagent, 2026-12-06 03:08 PT. File: `blind_reconstruction.md`.
+- A0 VALID (same local theory; wording fix: the uniqueness step must use the larger of the two solutions' bounds as Lipschitz constant).
+  B1 VALID (the invariant √(1+𝒮) ≤ 1+t found independently). B2 VALID (c* = 1.1218706 ≤ 1.122 re-checked to 30 digits; an alternative end
+  correction −½u_j gives 1.0918; neither functional can go below growth rate 1).
+
+## Conclusion
+A0 (existence and uniqueness; wording fixes), B1, B2: hostile + blind VALID ⇒ **verified (passed hostile audit and blind
+reconstruction)**, 2026-12-06 03:50 PT. Partial results only: sup_j u_j(t) ≤ min{1 + t, 3/4 + √(9/16 + 1.122 t)}; the uniform bound asked by
+Nazarov remains open (missing lemma ML-Ψ; round-3 constructor running).

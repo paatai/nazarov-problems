@@ -241,9 +241,12 @@ The post-audit fixes (`constructor_A.md`, "Post-audit fixes") are all incorporat
 | $C$ non-effective | Abstract; line 80; proof of Proposition 6.9 ("This choice is not effective") | ✓ |
 | Neutral framing as a spherical adaptation | Abstract ("The proof adapts to the sphere the method…"); line 91 ("an expert will regard Theorem 1.1 as the expected outcome … Our contribution is a complete proof in this setting"). No "not a transcription", "novel" or "first". | ✓ |
 
-The hostile audit's items R1–R3 are also in:
+The hostile audit's optional recommendations R1–R3 are also in:
 - R1: $J\in\{-2,0,2\}$ is Remark 3.7.
+- R2: Remark 4.2 states the classical identity in interpolation form, $\operatorname{Var}F=\int_0^1\mathbb E\langle\nabla F(X),\nabla F(X^t)\rangle dt$. This is equivalent to the semigroup form via $t=e^{-s}$.
 - R3: the conditional status of $V(n)$ for $n<n_0$ is in Theorem 1.1(iii) and line 80.
+
+The hostile audit's Fixes 1–4 coincide with the five rows of the table above.
 
 Writing rules:
 - The only author is `\author{Paata Ivanisvili}`; the PDF metadata author is the same, and creator and producer are blank. There is no address, email or `\thanks`.

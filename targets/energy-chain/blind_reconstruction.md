@@ -192,4 +192,59 @@ Hypotheses used:
 * $u_j(0)\le1$ gives the initial window bounds;
 * measurability of $f$ is used only in the integral equation.
 
-<!-- PHASE2 -->
+## 6. Phase 2: comparison with `constructor_A.md` (A0) and `constructor_B.md` (B1, B2)
+
+These two files were opened only after sections 0–5 had been written. The verdicts below are at level 1. ROLES.md asks for
+them to be appended to `AUDIT.md`; this task allowed writing only this file, so the coordinator should copy them over.
+
+**A0: constructor A, Theorem 1, Steps 1–5. Verdict: VALID.**
+* Step 1 is Picard iteration on $C([0,\tau];\ell^\infty)$ with $\tau=1/(9R)$, $|F_j|\le9R^2$, contraction constant $8/9$,
+  and restarting. All bounds were re-checked. It matches my 1.1: in both, componentwise integrals with Lipschitz constants
+  uniform in $j$ give norm continuity.
+* One wording point. The uniqueness step says "Gronwall with the same Lipschitz constant". It should use the bound of the
+  larger of the two solutions, or note that any solution is norm-continuous and so lies in the ball on a short interval.
+  This does not affect the argument.
+* Step 2 (positivity) is the same as my 1.3.
+* Steps 3–5 give the a priori bound by a different route from mine.
+  * The weighted-energy identity (1.2) was re-derived.
+  * $E_j'\le2\sqrt Y+2\kappa\sqrt YE_j$ uses $\Pi\ge0$ and $fu_0\le\sqrt Y$.
+  * The Riccati comparison with $z'=1+\kappa z^2$ is correct. The strict gap $z_0>\sqrt{Y(0)}$ is preserved uniformly in
+    $j$, because $e^{2\kappa\int z}\ge1$ multiplies a negative quantity.
+  * $T_z\to\infty$ as $\kappa\to0$, so $T^*=\infty$.
+  * The constant $3(1+t)\tan(1.14506)=6.6156(1+t)$ was re-checked.
+* My a priori bound is the $1+t$ of B1 instead; either suffices for A0.
+
+**B1: constructor B, Theorem B1. Verdict: VALID.**
+* B's $1+\mathcal S$, with $\mathcal S=\sup\sum_i^j(u_k^2-1)$, equals my $\sup_W[\sum_i^ju_k^2-(j-i)]$. So the invariant
+  $\sqrt{1+\mathcal S}\le1+t$ is the same as mine.
+* B's bootstrap uses the Dini derivative with Lemma D instead of my $T^*$ argument. I checked:
+  * Lemma D: the $\tau$-sup argument, and that (a) gives upper semicontinuity from the right;
+  * the choice of a near-maximal window at $t+h$ with $\eta=h^2$, and the Lipschitz transfer back to $[t,t+h]$;
+  * the step with $g_\varepsilon=\sqrt{\varepsilon+1+\mathcal S}$.
+* Agreement with my section 3 is complete.
+
+**B2: constructor B, Theorem B2. Verdict: VALID, with $c_*=1.1218706\le1.122$.**
+* **Functional.** B uses $\Psi_{i,j}=\sum_i^j\psi(u_k)-\frac12u_{j+1}$, which corrects at the first site outside the window.
+  I used $\sum_i^j\psi(u_k)-\frac12u_j$, which corrects at the last site inside. Both lead to $M^2-\frac32M\le ct$.
+* **3.2 (production identity).** Re-derived, and checked symbolically for window lengths 1, 2 and 4. $L$ is the same as
+  mine. B's $R=z(B-2B^2+\frac w2)$ has the $\pm\frac12B^2$ terms cancelling, so no interior terms are needed. This is simpler
+  than my right-end analysis.
+* **3.3 (approximate maximality).**
+  * (i) and (iii) come from comparing with one neighbouring window.
+  * (ii) compares with all windows $[i,j+m]$. The recursion $Q_{m+1}\ge2Q_m^2-Q_m$ shows that $Q_m>1$ would make $Q_m$ grow
+    geometrically, which contradicts $\|u\|\le R$. So $Q_1,Q_2\le1$. Checked.
+* **3.4 (end bounds).**
+  * $L\le1$.
+  * $R\le-z^2+\frac12zw(z)$, whose maximum is $C_R=0.1218706108$ at $z=0.3406032$ (my 30-digit computation).
+  * Single-site windows: the pieces are $0.6007$ and $0.8007$, and otherwise $L\le1$. Checked.
+* **3.5.** The compactness and relaxation step is the same as Step 1 of my lemma, and Lemma D applies. The bounds on $M$ and
+  $\mathcal S$ follow.
+* **Comparison.** My independent reconstruction proves the same statement with a different end correction and a better
+  constant, $1.0918$. The two are consistent. Both have left-end bound exactly 1, attained at $x=1$, $A=2$, so neither
+  functional can give $c<1$.
+
+| claim | written proof | verdict (level 1) | remarks |
+|---|---|---|---|
+| A0 | constructor_A §1 | **VALID** | one wording fix in the uniqueness step; my reconstruction agrees |
+| B1 | constructor_B §2 | **VALID** | same invariant as mine |
+| B2 | constructor_B §3 | **VALID** | $c_*=1.12187\le1.122$ re-verified; my reconstruction gives $1.0918$ by a different end correction |

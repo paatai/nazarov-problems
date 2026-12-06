@@ -3,7 +3,7 @@
 All inequalities are certified with ball arithmetic (python-flint arb/acb, 96-bit) for ALL points of the boxes and
 ALL admissible f, using f = g + h with |h| <= EPS, |h'| <= EPS, |h''| <= 2 EPS on |z| <= 2 (Cauchy, radius 1);
 the balls use the radius EPSR >= 10^-7.  Every evaluated box lies in |z| < 2 (Model raises otherwise).
-Decimal data (Z0, YS, ...) denote the IEEE doubles used here; the walls are the doubles in WALLFILE.
+Decimal data (Z0, YS, ...) denote the binary64 doubles used here; the walls are the doubles in WALLFILE.
 
 Checks (numbering as in Proposition D of the paper: Q = D1, L = D2, W = D3, Z = D4, T = D5; the asserts are
 floating-point versions of the exact geometric checks G0-G7 made in ../cert_main/cert_D.py):

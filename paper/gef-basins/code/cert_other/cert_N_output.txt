@@ -1,0 +1,21 @@
+sigma ~ 0.292507636180 i  krawczyk ok=True kind=saddle  |psi| in [1.060219, 1.060227]
+m0 = 0: krawczyk ok=True kind=max |psi|<=0.971239
+cone block alpha=0.0300 beta=0.0300 kappa=0.500: ok=True  min(Re psi~ - 1)=0.03722  worst cond=7.554e-02
+exit half-width wJ = 0.015002  (< alpha: True)
+entrance T0 = [(0.03+0.3095097575003115j), (0.03+0.2755055148596244j)]: V.o > 0: True (worst 6.094e-02)
+Rouche D(1.435, 0.100): ok=True  (4.825e-01 < 2.670e+00)
+trapping (V inward on circle): ok=True worst 9.211e-01
+no critical point in D(b, rT): True
+walls built: left 676 pts reached=True, right 562 pts reached=True  (0.1s)
+left wall inward: ok=True checks=675 worst V.n/|seg| = 2.187e-03  fail_at=None  (0.1s)
+right wall inward: ok=True checks=561 worst = 2.164e-03 fail_at=None  (0.1s)
+T_K endpoints in D(b, rT): True  (|L_K-b|=0.0795, |R_K-b|=0.0795)
+polygon: 1238 vertices, signed area 0.14001 (positive = counterclockwise)
+polygon simple (exact): True  (107103 candidate pairs)  (0.2s)
+winding number of f along the polygon = 0: True  (arg change in [-4.550e-07, 4.550e-07], 1239 pieces)  (0.3s)
+min distance of wall vertices to sigma: 0.0345
+ALL N-CHECKS PASSED  (enclosure calls 8226, 0.3s)
+
+real	0m0.407s
+user	0m1.057s
+sys	0m0.024s

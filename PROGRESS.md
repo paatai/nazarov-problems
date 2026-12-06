@@ -67,3 +67,4 @@
 - 2026-12-06 03:40 PT — chemotaxis-bound VERIFIED (KNRY Remark 6.3's γ-free L^∞ bound is false; radial Q1 lower bound; hostile + blind VALID, fixes applied; novelty NEW). N178, N179 updated. Paper writer launched.
 - 2026-12-06 03:42 PT — SIXTH FINAL PAPER: paper/jlm-constants (16 pp.) passed two independent paper audits. N076 progress filled. energy-chain partial results: hostile audit VALID (blind pending). mini-observations note: audit 1 PASS WITH MINOR REVISIONS.
 - 2026-12-06 03:46 PT — maximal-lower-bound round 2 claims c_n(p) = p/(p−1) for all n (two proofs); audits launched. nazarov-q11 paper (12 pp.) written; two paper audits launched.
+- 2026-12-06 03:50 PT — energy-chain partial results VERIFIED (global existence/uniqueness; sup u ≤ 1+t; sup u ≤ 3/4 + √(9/16 + 1.122t)); uniform bound open (round 3 running). N235 updated. Paper revisions in progress: mini-observations, nodal-variance (both audits PASS WITH MINOR REVISIONS).
