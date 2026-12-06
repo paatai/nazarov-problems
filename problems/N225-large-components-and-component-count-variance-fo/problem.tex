@@ -1,0 +1,90 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N225. Large components and component-count variance for random nodal sets (Sodin's lecture notes)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Problems attributed to Nazarov in later papers (random nodal sets, planar Gaussian percolation).\\
+\textbf{Source:} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422 (lecture notes of the St.~Petersburg Summer School, June 2012); \S1.5, Question~2, and \S4.1, Questions~4--6 \cite{Sod16}. The abstract states: ``The results presented in these lectures were obtained in joint works with Fedor Nazarov.'' The attribution to Nazarov is therefore indirect (questions in the coauthor's notes on joint work).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\begin{quote}
+Question 2. Find the asymptotics of the variance of $N(R;F)$ as $R\to\infty$.
+
+It is likely that under some assumptions, similar to those of Theorem 1, the variance of the random variable $N(R;F)$ also grows as $\operatorname{vol}B(R)$.
+\end{quote}
+\noindent\hfill --- \cite[\S1.5]{Sod16}
+\begin{quote}
+Question 4. Reveal ``a hidden universality law'' that provides a rigorous foundation for the Bogomolnny-Schmit [sic] work.
+
+It seems that, at present, we are very far from understanding this universality. We do not have answers to the following, much more basic questions:
+
+Question 5. Show that with probability one the zero set $Z(F)$ has no infinite component.
+
+Question 6. Show that for each $\varepsilon>0$, the probability that the set $\{x: F(x)>\varepsilon, |x|<R\}$ has a component of diameter bigger than $\varepsilon R$ tends to zero as $R\to\infty$.
+\end{quote}
+\noindent\hfill --- \cite[\S4.1]{Sod16}
+
+\subsection*{Precise restatement}
+Let $F:\R^m\to\R$ be a smooth centred stationary Gaussian field with $\E F(0)^2=1$ and covariance $\E F(u)F(v)=k(u-v)$, $k(u)=\int e^{2\pi iu\cdot\lambda}\,d\rho(\lambda)$, where $\rho$ is the spectral measure. Let $N(R;F)$ be the number of connected components of $Z(F)=F^{-1}(0)$ contained in the open ball $B(R)=\{|x|<R\}$. Theorem~1 of \cite{Sod16} (Nazarov--Sodin): if $\rho$ has no atoms, $\int|\lambda|^p\,d\rho<\infty$ for some $p>4$, and $\operatorname{spt}\rho$ is not contained in a linear hyperplane, then $N(R;F)/\operatorname{vol}B(R)\to\nu(\rho)$ a.s.\ and in mean.
+\begin{itemize}
+\item \textbf{Q2.} Find the asymptotics of $\operatorname{Var}N(R;F)$; is it of order $\operatorname{vol}B(R)$ under assumptions similar to those of Theorem~1?
+\end{itemize}
+For Q5 and Q6, $F$ is the \emph{random plane wave} (Gaussian Helmholtz wave): $m=2$ and $\rho$ is the normalized arc-length measure on the unit circle, so $k(u)=J_0(2\pi|u|)$.
+\begin{itemize}
+\item \textbf{Q5.} Almost surely, $Z(F)$ has no unbounded connected component.
+\item \textbf{Q6.} For every $\varepsilon>0$, $\P\bigl(\{x:F(x)>\varepsilon,\ |x|<R\}$ has a component of diameter $>\varepsilon R\bigr)\to0$ as $R\to\infty$.
+\end{itemize}
+Question~4 is not a precise mathematical question and is not part of this problem.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \emph{Q6 is solved.} Muirhead--Rivera--Vanneuville (appendix by K\"ohler-Schindler) \cite[Corollary~1.10]{MRV23}: let $f$ be isotropic, a.s.\ $C^3$, with $(f(0),f(x),\nabla f(0),\nabla f(x))$ non-degenerate for $x\ne0$, and with covariance $\kappa$ satisfying $|\kappa(x)|\log^{(k)}|x|\to0$ for some $k\ge1$ ($k$-fold iterated logarithm). Then for each $\ell<0$ and $\varepsilon>0$, ``$\P[\{f\ge-\ell\}\cap B_0(R)$ has a component with diameter greater than $\varepsilon R]\to0$''. They state: ``For the RPW, this answers a question of Sodin [Question 6]''; the random plane wave qualifies since $J_0(r)=O(r^{-1/2})$.
+\item \emph{Q5 is open.} \cite[Theorem~1.3]{MRV23}: for $D_4$-symmetric fields as above (including the random plane wave), the level lines at every level $\ell\ne0$ are a.s.\ bounded, and (under isotropy and $|\kappa(x)|(\log\log|x|)^{2+\delta}\to0$) $\{f\ge-\ell\}$ has a unique unbounded component for $\ell>0$. At the nodal level, boundedness is known when $\kappa\ge0$ (Alexander \cite{Ale96}), which excludes the random plane wave. \cite[Conjecture~1.11]{MRV23}: ``Let $f$ be a Gaussian field satisfying Assumption [above] that is $D_4$-symmetric (e.g.\ $f$ is the RPW). Then $\{f=0\}$ has no unbounded connected components.''
+\item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one.
+\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. At the nodal level only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$ is known, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. So the order of $\operatorname{Var}N(R;F)$ for the random plane wave lies between $R^\eta$ and $R^{7/2}$.
+\item \emph{What remains:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave.
+\item \emph{Most recent confirmation of openness:} for Q5, \cite[\S1.5]{MRV23}: ``The most fundamental question still to be answered for planar Gaussian percolation is whether the nodal lines (i.e.\ the $\ell=0$ level lines) are bounded \ldots\ This is known in the case that $\kappa\ge0$, but not for several important examples such as the RPW.'' For Q2, \cite[\S1]{BMM25}: ``Outside of the short-range correlated fields covered by the result in [BMM24], the existing second-order results are limited to variance bounds which are mostly sub-optimal and apply only to planar fields.'' No later resolution was found (searches through December 2026).
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422.
+\bibitem{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville (with an appendix by L.~K\"ohler-Schindler), \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), no.~5, 1785--1829. DOI~10.1214/23-AOP1633; arXiv:2010.11770.
+\bibitem{Ale96} K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann.\ Probab.\ \textbf{24} (1996), no.~4, 1653--1674.
+\bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 882--922. DOI~10.1214/23-AOP1672; arXiv:2205.09085.
+\bibitem{BMM22} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), no.~1, 105--144.
+\bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1, 713--745. DOI~10.1214/23-AIHP1430; arXiv:2303.07823.
+\bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61} (2020), no.~12, 123302.
+\end{thebibliography}
+\end{document}

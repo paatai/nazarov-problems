@@ -1,0 +1,115 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N124. A continuum of affinely inequivalent non-elliptic solutions\\of the planar homothety equation $K^D=\lambda K$}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the homothety
+conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
+10.33044/revuma.5089; no arXiv version; \S4 (construction of asymmetric solutions), last paragraphs, pp.~107--108
+\cite{ANRSY26}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction)
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S4, pp.~107--108]{ANRSY26}:
+\begin{quote}
+Then $\rho_s = 1+s\cos(l\theta)+\varphi_s$ is a continuous radial function of a star-shaped body $K_s$ that is homothetic
+(with the coefficient $\frac{1}{\cos\alpha}$) to its convex body of flotation and, therefore, convex as well.
+
+At this point, it is already clear that it cannot happen that the $K_s$ corresponding to very different values of $s$
+(differing 10 times or more) are affine equivalent. Indeed, since $K_s$ has the symmetries of the regular $l$-gon, it is
+centered at the origin and in the isotropic position, so the only chance to map it affinely to another $K_{s'}$ [\ldots]
+is to use a combination of rotation and dilation [\ldots]. However, both rotations and dilations preserve the ratio of
+the total size of the component of $\rho$ at the $l$-th frequency to the size of the component at the 0-th frequency, and
+this ratio for $K_s$ lies between $\frac s2$ and $2s$.
+
+It is reasonable to expect that we have actually obtained a continuous in $s$, continuum-sized family of pairwise
+affinely non-equivalent bodies here, but showing this rigorously goes well beyond the scope of this short paper, so we
+leave it to the interested reader.
+\end{quote}
+
+\subsection*{Precise restatement}
+Notation of \cite{ANRSY26}: for a planar star body $K$ with radial function $\rho$ close to $1$ and $\delta\in(0,\pi/2)$,
+$\rho_\delta$ is the radial function of the convex body of flotation $K_\delta$ (the intersection of the half-planes that
+remain after cutting off area $\delta$ by lines in all directions). For $\alpha\in(0,\pi/2)$, $\delta=\delta(\alpha)$ is the
+area of the segment of the unit disc cut off by a chord spanned by an arc of length $2\alpha$, so that $B_\delta=\cos\alpha
+\,B$, and $F_\alpha(\rho)=\cos\alpha\,\rho-\rho_\delta$. Fix an odd $l=4k+1\ge5$. The construction of \cite[\S4]{ANRSY26}
+produces, for every sufficiently small $s>0$, an angle $\alpha=\alpha(s)$ near $\alpha_l$ and a correction $\varphi_s$
+with $F_{\alpha(s)}(1+s\cos(l\theta)+\varphi_s)=0$, i.e.\ a convex, non-elliptic body $K_s$ with $(K_s)_\delta=\cos\alpha
+\,K_s$.
+\begin{problem*}
+Show that the solutions $K_s$ can be chosen to depend continuously on $s$ (or at least to form a connected set of
+solutions), so that they give a continuum of pairwise affinely non-equivalent convex non-elliptic planar bodies homothetic
+to their convex bodies of flotation.
+\end{problem*}
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{The construction} \cite[\S4]{ANRSY26}, based on the bifurcation technique of Crandall--Rabinowitz
+\cite[Theorem~3.2, p.~171]{CR73}. The quasi-differential of $F_\alpha$ acts on the $k$-th frequency as multiplication by
+$\mu_k(\alpha)=\cos\alpha-\frac{\sin(k\alpha)}{k\sin\alpha}$; $\mu_2\equiv0$ (the ellipses). For odd $l=4k+1\ge5$, $\mu_l$
+vanishes, with a transversal crossing, at $\alpha_l=\frac\pi2-\frac{\beta_l}{l}$, where $\beta_l\in(0,\frac\pi2)$ solves
+$\cos\beta_l=\frac l2\sin\frac{2\beta_l}l$ (as $l\to\infty$, $\beta_l$ tends to the solution of $\cos\beta=\beta$). In the
+space $C_l$ of continuous even $\frac{2\pi}l$-periodic functions, the inverse $S$ of the quasi-differential on the
+functions orthogonal to $\cos(l\theta)$ is uniformly bounded for $\alpha$ near $\alpha_l$ (Claim~4.1), and
+$H_s(\varphi)=\varphi-SPF_\alpha(1+s\cos(l\theta)+\varphi)$ ($P$ removes the $l$-th Fourier coefficient) is a contraction
+of a ball of radius comparable to $s^{3/2}$ (Claim~4.2). Its fixed point $\varphi_s$ depends continuously on $\alpha$, and
+$F_\alpha(1+s\cos(l\theta)+\varphi_s)=E(s,\alpha)\cos(l\theta)$ with $E(s,\alpha)=\mu_l(\alpha)s+O(s^{3/2})$. Since $E$
+changes sign near $\alpha_l$, the intermediate value theorem gives $\alpha(s)$ with $E(s,\alpha(s))=0$.
+\item \textbf{Known affine classes.} The bodies $K_s$ and $K_{s'}$ with $s'\ge10s$ are not affinely equivalent (the
+frequency-ratio argument quoted above), so each $l$ gives infinitely many affine classes; together these form a countable
+set of one-parameter families \cite[\S4]{ANRSY26}, and prove \cite[Theorem~1.2]{ANRSY26} (densities accumulating at
+$\frac12$, coefficients $\lambda=\cos\alpha$ accumulating at $0$).
+\item \textbf{What is missing.} $\alpha(s)$ is chosen by the intermediate value theorem, so neither its uniqueness nor its
+continuity in $s$ is established, and the paper does not show that the solution set contains a continuum of affine
+classes.
+\item \textbf{Most recent confirmation of openness:} the passage quoted above \cite[p.~108]{ANRSY26}. The four works
+citing \cite{ANRSY26} found by the openness check (December 2026), among them \cite{FRSY26} and \cite{Zaw25}, do not
+address the continuum.
+\end{itemize}
+
+\section{Our progress}
+verified (passed hostile audit and blind reconstruction). The project's claim that this construction yields continuum
+many pairwise affinely non-equivalent convex non-elliptic planar bodies homothetic to their convex bodies of flotation
+(target \texttt{flotation-continuum}) passed both checks; details will be added by the coordinator.
+
+\begin{thebibliography}{ANRSY26}
+\bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the
+homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1,
+93--108, DOI 10.33044/revuma.5089.
+\bibitem[CR73]{CR73} M.~G.~Crandall, P.~H.~Rabinowitz, \emph{Bifurcation, perturbation of simple eigenvalues, and
+linearized stability}, Arch. Rational Mech. Anal. \textbf{52} (1973), 161--180.
+\bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
+section functions}, arXiv:2610.10229 (2026).
+\bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
+on a plane}, arXiv:2507.11850 (2025).
+\end{thebibliography}
+\end{document}

@@ -727,3 +727,11 @@ Not claimed:
 All [proved] tags are constructor-level. Per `ROLES.md`, none of A1–A13 counts as proved until a hostile audit and a blind
 reconstruction both rate it VALID. The minimal statements a blind reconstructor should be given are Lemma 4, Lemma 5 and Prop. 7.
 
+
+## Post-audit fixes (applied by the coordinator, 2026-12-06 00:30 PT, from audit_hostile_A.md, verdict VALID WITH FIXES)
+- F1: in Claim 5.2 shrink the θ-neighbourhood to c′/2 (the domination statement then holds on the whole neighbourhood; conclusion unchanged).
+- F2: in Claim 5.1 ("Middle") replace the displayed step by
+  (1−Γ)cos(α−w) ≥ (1−Γ)(cos α + 2(1+2κ)Γ) ≥ cos α + (1+4κ)Γ − 2(1+2κ)Γ² > cos α + 2κΓ, valid for every Γ < 1/2, hence under Γ₀ ≤ 1/4.
+- F3: rename the endpoint offsets a± of §5.3(c) to b± (they clashed with the endpoints of I = [a−, a+]).
+- F4: §5.7 numerics (evidence only): use full-grid sups (256-point grid: 1.061·10⁻³ = 42.4ε² at ε = 0.005, 4.088·10⁻³ = 40.9ε² at
+  ε = 0.01); the ε² scaling stands.

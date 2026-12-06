@@ -450,4 +450,84 @@ continuity in α) has a gap at exactly the point described in §1.5.
 
 ## Phase 2 — comparison with `constructor_A.md`
 
-*(Written only after Phase 1 above was saved.)*
+*(Written only after Phase 1 above was saved; `constructor_A.md` was then read in full. No other file of the target
+folder was opened.)*
+
+**Version audited:** `constructor_A.md` as present on Dec 6, 2026: Theorem A, Theorem B, Lemmas 1–5 and 8–9,
+Propositions 6–7, ledger A0–A15.
+
+### P2.1 Agreement at the level of architecture
+
+The constructor's proof and mine have the same skeleton and agree on every conclusion.
+
+| Step | constructor_A | this reconstruction |
+|---|---|---|
+| Gap in the paper | (G1): the intermediate value theorem gives existence only; the α-variation of the O(s^{3/2}) remainder is uncontrolled | §1.5: identical diagnosis |
+| Contraction, uniform constants | Lemma 1 (ball B_1 of fixed radius 2L_2 s_1^{3/2}) | §1.4 (ball B'_{γ_0}) |
+| Key new estimate | Lemma 5: mixed α-variation, error C Γ(Γ+Λ)\|Δα\| for Lipschitz ρ | Lemma M: mixed δ-variation, error C_M(s² + ε)\|Δδ\| for ρ = 1 + s cos lθ + φ, ‖φ‖ ≤ ε |
+| Regularity input for it | Lemma 4: every fixed point has Lip ≤ C√s (via convexity of the floating body, Lemma 3) | none: C⁰-closeness to the smooth reference body suffices |
+| φ- and E-differences | Lemma 2 (quantitative contraction principle) + Prop. 6(a)–(e) | difference identity (D), (D1), (D2) |
+| Monotonicity, unique zero | Prop. 7: E(s,·) decreasing at rate (c_0/2)s | §3.2: same, rate (c_µ/2)s |
+| Lipschitz bounds | \|α(s') − α(s'')\| ≤ C\|s' − s''\|/√max(s',s''); ‖ρ_{s'} − ρ_{s''}‖ ≤ (1 + C√s_0)\|s' − s''\| | ratio-restricted version of the same α bound; constant 2 for ρ |
+| Affine classes | Lemma 8 (centroid + inertia ⇒ similarity), Lemma 9 (N_l = 2\|ĉ_l\|/ĉ_0 invariant, strictly increasing) | §3.6 (same reduction, then ρ_{s'} = (s'/s)ρ_s contradicts 2-Lipschitz) |
+
+The two "key estimates" are equivalent statements. (T_{α'} − T_{α''})(ρ − 1) = s(m(α') − m(α''))cos lθ +
+(T_{α'} − T_{α''})φ, and the last term is O(ε|Δα|). For the fixed points both errors are O(s^{3/2})|Δα|. In each
+case this is exactly what beats the O(s)|Δα| signal.
+
+### P2.2 Line-by-line check of the constructor's new arguments
+
+* **Lemma 3** (radial function of convex Q with rB ⊂ Q ⊂ RB is R√(R²/r² − 1)-Lipschitz). Verified: support
+  inequality, cos ψ ≥ r/R, q(Δ)/Δ → τ_0, and the subdivision argument. VALID.
+* **Lemma 4** (Lip ρ_{s,α} ≤ C_Λ√s for every α ∈ J_0, not just at α(s)). Verified:
+  * identity (4.1), cos α ρ = ρ_{[α]} + E cos lθ, holds at every fixed point;
+  * t_−B ⊂ K_{[α]} ⊂ t_+B with |t_± − cos α| ≤ κΓ;
+  * R/r ≤ 1 + 8κΓ/(3c) and R²/r² − 1 ≤ 7κΓ/cos a_+;
+  * |E| ≤ C_E s.
+
+  VALID. This is a neat observation absent from my route.
+* **Lemma 5.** VALID; every displayed identity was re-derived.
+  * Claim 5.1 (single chord): window, middle and outside estimates, with constants C_w, c_g, Λ_0 checked.
+  * Claim 5.2: Cavalieri; ∂_θA = ½(ρ_+² − ρ_−²) by dominated convergence; C¹ implicit function theorem;
+    ∂_δ t = −1/ℓ; |∂_θ t| ≤ C_1Γ.
+  * (5.3b)–(5.3c): I re-derived the exact cancellation of the r_± terms and the coefficient
+    −τ(1 + sin²α − cos²α)/sin α = −2τ sin α.
+  * (5.3d): −1/ℓ against d/dδ[cos α + T_α(ρ − 1)(θ)], including d/dα T_α f = −cot α·T_α f + (f(θ+α) + f(θ−α))/(2 sin α).
+  * Claim 5.4: integration over δ ∈ [δ'', δ'], with (Q1) at each intermediate α.
+  * Variation bound for M.
+  * Claim 5.5: O(Γ) localisation, sharper than my O(s + √ε).
+  * Final two-sided estimate.
+* **Lemma 2 / (3.1), Prop. 6(a)–(e), transversality, Prop. 7.** Verified. The decomposition (6.1) is correct, and
+  P(dF_{α'} − dF_{α''})(s cos lθ + φ'') = (dF_{α'} − dF_{α''})φ''. The closed form
+  µ_l'(α_l) = −(cos(2β_l/l) + sin β_l)/cos(β_l/l) agrees with mine (and with my numerics: −1.652643 for l = 5). VALID.
+* **Theorem A, Lemmas 8–9, Theorem B.** Verified:
+  * the global form |α(s') − α(s'')| ≤ C|s' − s''|/√max(s', s''), via 6(d) and |µ_l(α'')| ≤ C√s'';
+  * the Hausdorff bound;
+  * the algebra of ν(s') − ν(s'') in Lemma 9(c);
+  * reflections handled in Lemma 9(a);
+  * "not centrally symmetric" (l odd).
+
+  VALID.
+
+### P2.3 Minor issues (cosmetic; none affects validity)
+
+1. **§1.3 (G1).** The constructor says the paper's tools give
+   E(s,α') − E(s,α'') = (µ_l(α') − µ_l(α''))s + O(|Δα|). Using the dilation identity
+   ρ_{t²δ} = t (t⁻¹ρ)_δ together with Lemma 2.3, one can get O((√s + √|Δα|)|Δα|). The conclusion (no monotonicity)
+   is unchanged.
+2. **Claim 5.2(a).** As written, "bounded on I_0" is not literally true: for φ ∈ I_0 and |θ − θ_0| ≤ c',
+   |φ − θ| can reach π/2. Only φ in the union of the supports of h_{θ,t} and h_{θ+η,t} matters. There
+   |φ − θ| ≤ α + w + |η| ≤ π/2 − 2c' + |η| < π/2, since α + w ≤ a_+ + (π/2 − a_+)/2 = π/2 − 2c'. So the domination
+   holds once this is said.
+3. **Lemma 5 hypotheses.** Lemma 5 needs the Lipschitz hypothesis, and the constructor correctly flags this (§5.6). My
+   Lemma M shows it can be traded for C⁰-closeness to a smooth reference body. Either input suffices for the
+   theorem.
+
+### P2.4 Verdict
+
+**VALID** (level 1). My independent reconstruction (Phase 1, written blind) proves the same theorem with the same
+architecture. The essential new ingredient — a mixed area-parameter variation estimate whose first-order term is
+explicit and whose error is O(s^{3/2})|Δα| — appears in both, with genuinely different proofs: Lipschitz regularity
+plus single-chord structure in the constructor, smooth reference body plus chord-measure comparison here. The
+remaining steps (unique zero of E(s,·), local Lipschitz α(s), Lipschitz s ↦ K_s in the Hausdorff metric, convexity,
+homothety, not an ellipse, pairwise affine non-equivalence) check out line by line. The issues in §P2.3 are cosmetic.

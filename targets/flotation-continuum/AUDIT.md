@@ -31,4 +31,9 @@ homothetic to their convex bodies of flotation.
 ## Claim F-A (constructor_A.md, route R1, stronger)
 Statement: unique, locally Lipschitz α(s); Lipschitz family s ↦ K_s; pairwise affine non-equivalence for distinct s (invariant
 N_l(K_s) = s/(1+m_s) strictly increasing).
-- Hostile audit: pending (`audit_hostile_A.md`). Blind reconstruction (level 1): pending (`blind_reconstruction_A.md`).
+- Hostile audit: fresh subagent, 2026-12-05 23:25 PT, file `audit_hostile_A.md`. Lemma 4 holds at every α in the window; Lemma 5
+  re-derived exactly; Prop. 6(c) supplies the |Δα| factor missing in the paper's p. 107 estimate; μ_l′(α_l) = (cos 2α_l − cos lα_l)/sin α_l < 0;
+  α-window fixed before s₀ with uniform constants; homothety with δ = δ(α(s)), ratio cos α(s); Lemma 9 strictness from the Lipschitz
+  bound on m_s; paper's lemmas used within their hypotheses. Numerics (l = 5, s ≤ 0.02): E(s,·) strictly decreasing with one zero, N₅
+  strictly increasing. Verdict: **VALID WITH FIXES** (F1–F4, all minor and fully specified; applied in constructor_A.md).
+- Blind reconstruction (level 1): pending (`blind_reconstruction_A.md`).

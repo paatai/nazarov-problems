@@ -1,0 +1,125 @@
+% Template for one problem of the Nazarov problem collection.
+% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
+% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
+%   verified (passed hostile audit and blind reconstruction)
+%   claimed, audit pending
+%   conditional on X
+%   gap found
+%   No progress yet.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem*{problem*}{Problem}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{question*}{Question}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+
+\title{N123. Restricted versions of the homothety conjecture\\for bodies of flotation (symmetric planar global case)}
+\author{Nazarov problem collection}
+\date{Status as of \today}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{Area:} Convex and geometric analysis.\\
+\textbf{Source:} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the homothety
+conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1, 93--108, DOI
+10.33044/revuma.5089; no arXiv version; \S1 (Introduction), p.~94 \cite{ANRSY26}.\\
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} No progress yet.
+
+\section{Statement}
+\subsection*{Verbatim statement}
+\cite[\S1, p.~94]{ANRSY26}:
+\begin{quote}
+The homothety conjecture in $\mathbb R^2$ says that if a convex body is homothetic to one of its convex bodies of
+flotation, then it is an ellipse. To the best of our knowledge, the question was first raised in 1994 (see [5]). The
+homothety condition means that $K^D=\lambda K$ for some $D\in(0,1)$, $\lambda>0$. While the full homothety conjecture
+looks too strong to be true (we will show that it is actually false in $\mathbb R^2$), one can also consider various
+restricted versions of it, imposing additional assumptions on $K$, $D$, and/or $\lambda$.
+
+In this paper, we will prove two theorems. The first one, roughly speaking, says that on the plane the homothety
+conjecture holds for origin-symmetric convex bodies in a small neighborhood of the unit disk.
+\end{quote}
+Here [5] $=$ \cite{SW94}.
+
+\subsection*{Precise restatement}
+For a convex body $K\subset\R^2$ and $0<D<1$, let $t(\theta)$ be defined by
+$\mathrm{vol}_2(K\cap W^+(\theta,t(\theta)))=D\,\mathrm{vol}_2(K)$, where
+$W^\pm(\theta,t)=\{x:\pm\langle x,e(\theta)\rangle\ge\pm t\}$ and $e(\theta)=(\cos\theta,\sin\theta)$, and let
+$K^D=\bigcap_\theta W^-(\theta,t(\theta))$ be the convex body of flotation; $K^D=K_\delta$ (the convex floating body) with
+$\delta=D\,\mathrm{vol}_2(K)$, and $K^D=\emptyset$ for $D\in(\frac12,1)$ \cite{ANRSY26}.
+\begin{question*}[symmetric planar global case]
+Let $K\subset\R^2$ be an origin-symmetric convex body with $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda>0$, with
+no closeness to the disc assumed. Must $K$ be an ellipse?
+\end{question*}
+Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies; the
+analogous questions in $\R^n$, $n\ge3$) are also open.
+
+\section{Previous results}\label{sec:prev}
+\begin{itemize}
+\item \textbf{Local symmetric case} \cite[Theorem~1.1]{ANRSY26}: for every compact interval $I\subset(0,\frac12)$ there is
+$\gamma>0$ such that if $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$, $K\subset\R^2$ is origin-symmetric, and
+$(1-\gamma)B\subset K\subset(1+\gamma)B$, then $K$ is an ellipse. The density may be replaced by $\lambda$ in a compact
+$J\subset(0,1)$, and the closeness by Banach--Mazur distance less than $\gamma$.
+\item \textbf{Failure without symmetry} \cite[Theorem~1.2]{ANRSY26}: the equation $K^D=\lambda K$ has infinitely many
+affinely non-equivalent asymmetric convex solutions in $\R^2$; they can be chosen as small perturbations of the unit disc,
+with densities $D$ accumulating at $\frac12$ and coefficients $\lambda$ accumulating at $0$.
+\item \textbf{Small $\delta$, all dimensions.} Sch\"utt--Werner \cite{SW94}: if $K_{\delta_k}$ is homothetic to $K$ (with the
+same centre) for a sequence $\delta_k\to0$, then $K$ is an ellipsoid. Stancu \cite{Sta06,Sta09}: for $\partial K$ of class
+$C^2_+$ there is $\delta(K)>0$ such that homothety for some $\delta<\delta(K)$ forces an ellipsoid. Werner--Ye
+\cite[Theorem~2]{WY11}: every convex body $K\subset\R^n$ has a $\delta(K)>0$ such that $K_\delta$ is homothetic to $K$ for
+some $\delta\le\delta(K)$ if and only if $K$ is an ellipsoid, with no smoothness assumption; also $(B_p^n)_\delta=cB_p^n$
+only for $p=2$.
+\item \textbf{Intervals of $\delta$.} Fish--Ryabogin--Sun--Yaskin \cite[Theorems~5.1, 5.2]{FRSY26}: a planar convex body
+with $0\in\mathrm{int}\,K$ and $K_\delta=\lambda(\delta)K$ for every $\delta$ in a non-empty open interval is an ellipse (no
+symmetry assumed); for $n\ge3$, an origin-symmetric infinitely smooth $K$ with $K_\delta$ homothetic to $K$ for every
+$\delta\in(\delta_0,\mathrm{vol}_n(K)/2)$ is an ellipsoid.
+\item \textbf{The limit $D\to\frac12$.} Zawalski \cite[\S3.3]{Zaw25}: for origin-symmetric $K$ and
+$\delta=\frac12\mathrm{vol}_n(K)-\varepsilon$, $\varepsilon^{-1}K_\delta\to(IK)^\circ$ in the Hausdorff metric as
+$\varepsilon\to0^+$, where $IK$ is the intersection body. So the limiting equation is $(IK)^\circ=cK$, i.e.\
+$h_K(\theta)\,\mathrm{vol}_{n-1}(K\cap\theta^\perp)=\mathrm{const}$, the condition of the fifth Busemann--Petty problem;
+in the plane it has non-elliptic solutions, bounded by Radon curves \cite{Day47} (see \cite[\S1]{ANRY21}). The openness
+check suggests that these might continue to symmetric counterexamples for $D$ near $\frac12$, which Theorem~1.1 does not
+exclude.
+\item \textbf{Most recent confirmation of openness:} Fish--Ryabogin--Sun--Yaskin \cite[\S1]{FRSY26} (October 2026): ``The
+homothety conjecture, proposed by Sch\"utt and Werner [21], says that if a convex body in $\mathbb R^n$ is homothetic to one
+of its convex bodies of flotation, then it is an ellipsoid. For partial results, the reader is referred to [4], [23],
+[24].'' (There [21], [4], [23], [24] are \cite{SW94}, \cite{ANRSY26}, \cite{Sta06}, \cite{WY11}.) They treat only
+intervals of $\delta$; the openness check (December 2026) found no global result for a single $D$ and symmetric $K$.
+\end{itemize}
+
+\section{Our progress}
+No progress yet.
+
+\begin{thebibliography}{ANRSY26}
+\bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the
+homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), no.~1,
+93--108, DOI 10.33044/revuma.5089.
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
+Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
+10.1016/j.aim.2021.107920; arXiv:2101.08384.
+\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
+\textbf{62} (1947), 320--337.
+\bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun, V.~Yaskin, \emph{On determination of convex bodies by their
+section functions}, arXiv:2610.10229 (2026).
+\bibitem[Sta06]{Sta06} A.~Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), 839--846,
+DOI 10.1112/S0024609306018728.
+\bibitem[Sta09]{Sta09} A.~Stancu, \emph{Two volume product inequalities and their applications}, Canad. Math. Bull.
+\textbf{52} (2009), 464--472, DOI 10.4153/CMB-2009-049-0.
+\bibitem[SW94]{SW94} C.~Sch\"utt, E.~Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), 335--348,
+DOI 10.1007/BF01264033.
+\bibitem[WY11]{WY11} E.~M.~Werner, D.~Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011),
+1--20, DOI 10.1512/iumj.2011.60.4299; arXiv:0911.0642.
+\bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
+on a plane}, arXiv:2507.11850 (2025).
+\end{thebibliography}
+\end{document}

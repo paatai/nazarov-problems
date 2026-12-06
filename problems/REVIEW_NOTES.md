@@ -46,3 +46,11 @@
 - P038, P062 openness restatements differ from the papers (check).
 - N153, N158, N177 rest on unrefereed 2026 preprints (UNCLEAR). N170 partial status: supported by published entropy/kinetic theory
   (Alibaud 2007; Alibaud–Andreianov–Ouédraogo 2020) — OK.
+
+## b2 (Riesz / nonhomogeneous)
+- P030-Q2 dates NTV to IMRN 1997; it is Acta Math. 190 (2003). P049 swaps titles of arXiv:2106.00303 and 2106.00680.
+- P091 calls codimension 1 "settled" — openness file and Tolsa say still open (check wording).
+- Summary table at top of catalog/openness/B_riesz.md still marks P052-Q3, P082-Q1, P110-Q1 SOLVED (stale; blocks + yaml say UNCLEAR).
+- Hunt–Muckenhoupt–Wheeden is 1973 (P069). N053's Math. Z. paper is vol. 294 (2020). N058's Tolsa citation: Publ. Mat. 48 (2004).
+- Several theorem/section numbers in catalog P104, P083 wrong (PDFs follow sources). N054: positive-measure sub-question answered
+  negatively by the arcsine measure (2008).
