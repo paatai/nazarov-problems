@@ -21,6 +21,6 @@ components of Gaussian spherical harmonics (improving ε^{15}); Theorem A (power
   (C) Theorem C (exponent 3 + 6/m) **VALID WITH FIXES**, (V) Corollary 13 **VALID given (C)** — but the reconstructor took Lemma 7 (local Bezout
   bound) on trust (proof sketch only), so (C), (V) rest on Lemma 7, which so far only the hostile audit checked. Discrepancies: Lemma 8 needs
   n ≥ n_0(m) (as stated in constructor_A); the radius 36 in Lemma 7 unchecked; log powers not sharp.
-## Verdict (2026-12-06 13:47 PT)
+## Verdict (2026-12-06 13:46 PT)
 - **VERIFIED (hostile + blind): Theorem A — NS Theorem 1.1 holds with c(ε) ≳ ε⁹/log²(e/ε) (the power 15 reduced to 9 + o(1)).**
-- Theorem C (ε^{3+γ}) and Corollary 13 (Var N ≤ n^{10/3+γ}): pending an independent blind check of Lemma 7 (launched 13:47 PT, bc-56ec2297…).
+- Theorem C (ε^{3+γ}) and Corollary 13 (Var N ≤ n^{10/3+γ}): pending an independent blind check of Lemma 7 (launched 13:46 PT, bc-56ec2297…).

@@ -1654,6 +1654,8 @@ problems:
   - large deviations
   openness_file: catalog/openness/C2_nodal.md
   target: nodal-concentration
+  recorded: 2026-12-06 13:46 PT
+  recorded_commit: 50e6901
 - id: N088
   slug: variance-bn-2-and-gaussian-fluctuations-of-n-f-n
   title: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)
