@@ -1,0 +1,386 @@
+# Openness check A2: Lerner's inequality, weak \(A_1\) (Muckenhoupt–Wheeden), sparse and convex-body domination, matrix \(A_2\), Chang–Wilson–Wolff Bellman function
+
+Scope: 15 candidate IDs from P089, P099, P103, P107, P109, P114, P135.
+The IDs are P089-Q1, P089-Q2, P099-Q1, P099-Q2, P099-Q3, P103-Q1, P107-Q1, P107-Q2, P109-Q1, P109-Q2, P114-Q1, P114-Q2, P114-Q3, P135-Q1 and P135-Q2.
+All searches and checks were run on 2026-12-06. Twins are grouped in one block, with a note on how each formulation differs.
+
+## Summary
+
+| Status | Count | IDs |
+|---|---|---|
+| SOLVED | 3 | P099-Q1 and P109-Q1 (twins; Hilbert transform by Lerner–Nazarov–Ombrosi 2020, dyadic martingale transforms by Osękowski 2021), P114-Q1 (negative; Domelevo–Petermichl–Treil–Volberg 2024 preprint) |
+| PARTIALLY SOLVED | 5 | P089-Q1, P089-Q2 and P107-Q2 (twins; \(n=1\) only, by an argument found in this check), P099-Q2, P114-Q3 (sparse-form version, unrefereed 2026 preprint) |
+| STILL OPEN | 6 | P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
+| UNCLEAR | 1 | P103-Q1 (methodological question) |
+
+Labelling note.
+- P089-Q2/P107-Q2 counts as PARTIALLY SOLVED only because of a short proof of the case \(n=1\) found during this check (given in the block). It is not in the literature and has had no second reader. If only published results count, both IDs are STILL OPEN.
+- P114-Q1 rests on arXiv:2402.06961, which has no journal reference on arXiv or OpenAlex as of 2026-12-06. It is treated as established because the 2026 survey literature (Petermichl, 9ECM) presents it that way and many follow-ups extend it.
+- P114-Q3 rests on an unrefereed 2026 preprint, and only for the sparse-form formulation.
+
+New findings that change catalogue assessments:
+- **P109-Q1 is SOLVED (sharp power \(\alpha=1\)); the catalogue said "may still be open".**
+  - Osękowski (Math. Z. 2021) proves the lower bound \(cQ\log Q\) for dyadic martingale transforms with signs \(\pm1\) and dyadic \(A_1\) weights on \([0,1)\).
+  - An unrefereed 2017 preprint by Paata Ivanisvili and A. Volberg (arXiv:1711.10578) also states \(c[w]\log[w]\) for martingale transforms.
+  - Together with the dyadic Lerner–Ombrosi–Pérez upper bound, this gives \(C(Q)\asymp Q\log Q\).
+- **P089-Q2/P107-Q2 for \(n=1\):** \((p/(p-1))^{1/p}\) is the sharp constant for the uncentered maximal operator on \(\mathbb R\).
+  - The proof uses hierarchical Cantor-type sets, the rising-sun lemma and inclusion–exclusion. It is half a page and is given in the block.
+  - For parallelepipeds in \(n\ge2\), only \(p/(p-1)\le A^p\le(p/(p-1))^n\) is known.
+- **P089-Q1:** for the centered ball maximal operator, Lerner's inequality also fails at the endpoint \(p=n/(n-2)\), \(n\ge3\). The proof uses truncated Newtonian potentials and is given in the block. What remains open is only the middle range \(p_1(n)\le p<n/(n-2)\).
+- **P114-Q3:** an unrefereed 2026 preprint (Laukkarinen–Lorist, arXiv:2608.24802) proves the following. Every \((r,s)\)-sparse form bound with \(1/r+1/s>1\) implies the \((r,s)\)-convex-body sparse form bound for \(\mathbb C^n\)-valued functions, with constant \(\lesssim n^{1+1/r+1/s}\). Two things remain: the pointwise formulation and the optimal dependence on \(n\).
+- **Matrix weights, 2026 preprints:**
+  - The exponent \(3/2\) is attained by every non-degenerate convolution Calderón–Zygmund operator (Bu–Yang–Yuan, arXiv:2609.33560).
+  - The Hilbert-transform lower bound \(t^{1+1/(p(p-1))}\) holds for all \(p\) (Jiao–Quan–Wu–Xie, arXiv:2609.14584, as reported by Bu–Yang–Yuan).
+  - For \(2\times2\) dyadic martingale multipliers the sharp growth is \(Q\sqrt{1+\log Q}\), not \(Q^{3/2}\) (Domelevo–Petermichl, arXiv:2611.29784). This is a concrete case for P103-Q1: convex-body sparse domination loses a factor of about \(Q^{1/2}/\sqrt{\log Q}\) there.
+- **P135-Q1:** a non-rigorous value iteration in this check gives \(c\approx1.286\). That is only about 2% above the elementary lower bound \(1/(2\Phi(1))\approx1.2573\), and far below the catalogue's upper bound \(2.3956\).
+
+## Shared search log (2026-12-06)
+
+Tools:
+- OpenAlex API (citing works, full-text and title search, DOI lookup).
+- arXiv listing search: the HTML search pages were scraped, because the export API was unreliable here.
+- zbMATH Open API.
+- WebSearch (5 results per query, including MathOverflow-targeted phrasings) and WebFetch.
+- Local TeX sources in `/workspace/data/src`: P107, P109, P114, P119, P135.
+
+arXiv sources downloaded and grepped:
+- 1807.04399, 1908.08425, 1908.08487, 2102.11568, 2211.15147, 2506.12315, 2508.13352.
+- 2601.19272, 2609.14430, 2609.33560, 2610.10247, 2610.40820, 2611.29784.
+
+arXiv abstract pages read:
+- 1609.03889, 1711.10578, 1811.10478, 2210.00526, 2211.03121, 2301.00617, 2401.16153, 2402.06961.
+- 2603.08446, 2605.19637, 2607.10753, 2608.24802, 2609.19597, 2611.22671, 2611.39239, 2611.39524, 2611.39778.
+
+Search results:
+- OpenAlex citing works (`cited_by_count`; titles scanned, relevant abstracts or full texts opened):
+  - Lerner block: P107 (W2277224243) 5; P089 poster (W2552723761) 0; Zbarsky JGA 2021 (W2969372308) 2; Paata Ivanisvili–Zbarsky CRAS 2019 (W2847561777) 3; Pérez Lázaro JMAA 2020 (W2969219614) 1.
+  - Weak \(A_1\) block: P099 (W2203539649) 25; P109 (W2806822249) 19; P119 = Lerner–Nazarov–Ombrosi (W2766087151) 33.
+  - Sparse and matrix blocks: P103 (W2199906106) 288, keyword-filtered as described in the P103-Q1 block; P114 (W2577805260) 95, of which 14 are 2024–2026 works with titles matching sparse|convex|lower|sharp|3/2; DPTV (W4391831401) 49.
+  - P135 (W4283585057): 0.
+- OpenAlex full-text phrase search (hits):
+  - "weak Muckenhoupt-Wheeden conjecture" 32; "weighted weak type" + "martingale transform" + "Bellman" (2019–2026) 8.
+  - "Lerner's inequality" 27 (mostly unrelated uses of the phrase); "lower bounds" + "uncentered maximal" (2017–2026) 21.
+  - "sparse operator" + "matrix weight" + "lower bound" (2024–2026) 10.
+  - Works citing P103 with full text "sparse operators" + "information" (2020–2026) 26; works citing P103 with titles sharp|sparse (2023–2026) 49.
+  - "Chang-Wilson-Wolff" + "Bellman" (2022–2026) 2; "dyadic suspension bridge" 1 (P135 itself).
+- arXiv listing search, `all:` field (hits):
+  - Lerner block: `Lerner maximal lower bound` 2; `centered maximal operator lower bounds` 22; `uncentered maximal function lower bounds` 3; `maximal operator fixed points` 295 (noise; first 35 titles scanned).
+  - Weak \(A_1\) block: `weak Muckenhoupt Wheeden` 8; `"weak Muckenhoupt-Wheeden"` 1; `Muckenhoupt-Wheeden Bellman` 2; `Bellman function weak type A_1 weight martingale` 0; `Monge-Ampere Bellman weighted martingale transform` 0.
+  - Sparse and matrix blocks: `convex body domination` 37; `matrix A_2 conjecture` 26; `"maximal function with exponent"` 0; `Treil Volberg matrix weights maximal function exponent 3/2` 0.
+  - CWW block: `"Chang-Wilson-Wolff"` 10.
+- zbMATH Open (hits):
+  - Lerner block: `ab:"Lerner" & ab:"lower bound" & ab:"maximal"` 2; `ti:centered & ti:maximal & py:2017-2026` 16; `ti:maximal & ti:"lower bounds" & py:2017-2026` 21.
+  - Weak \(A_1\) block: `ti:"Muckenhoupt-Wheeden" & py:2018-2026` 7; `ti:"weak weighted" & ti:martingale` 1.
+  - Matrix and convex-body blocks: `ti:"matrix" & ti:"A_2" & py:2024-2026` 2; `ti:"matrix weights" & py:2024-2026` 32; `ti:"convex body" & py:2023-2026` 41 (2 relevant); `ti:sparse & ti:"convex body"` 2.
+  - CWW block: `ti:Chang-Wilson-Wolff` 4.
+  - These queries returned HTTP 404 (no hits or unsupported syntax): `ti:"Lerner" & ti:"maximal"`, `ti:"centered maximal" & ti:"lower bound"`, `ti:"Bellman function" & ti:"square function" & py:2021-2026`.
+- WebSearch, 5 results per query:
+  - "Osękowski "Explicit counterexamples to the weak Muckenhoupt-Wheeden conjecture" Haar multipliers A_1 log sharp martingale transform"
+  - "Reznikov Volberg "weak type estimates of two different martingale transforms coincide""
+  - "Osękowski "A weighted weak-type bound for Haar multipliers""
+  - "Osękowski "Weighted weak-type inequality for martingales" Bulletin Polish Academy 2017 A_1 weight martingale transform" (an \(L^\infty\to L^{p,\infty}\) result, not the \(A_1\) problem)
+  - "Bellman function proof weighted weak type (1,1) martingale transform A_1 weight upper bound Monge-Ampere Vasyunin Volberg"
+  - "Domelevo Petermichl Treil Volberg "matrix A_2 conjecture fails" published journal"
+  - "Treil Volberg "Matrix weights and a maximal function with exponent 3/2" sparse operator lower bound"
+  - "positive sparse operator matrix weight L^2(W) lower bound [W]_{A_2}^{3/2} Lerner sparse operator vector-valued sharp exponent 2025 2026"
+  - "Laukkarinen Lorist "Sparse domination implies convex body domination""
+  - ""The matrix A2 conjecture" 9ECM Petermichl sparse operator open problem"
+  - "Reguera Scurry "On joint estimates for maximal functions and singular integrals in weighted spaces""
+  - ""uncentered maximal" lower bound sharp constant "p/(p-1)" solved OR counterexample OR "best possible" real line 2020..2026". This returned only P107 and 2026 results on the exact upper \(L^p\) norm of the centered operator (Madrid, arXiv:2609.12440; Ciccone–Hormozi–Madrid–Niksiński–Wróbel, arXiv:2610.10247). Those concern operator norms, not Lerner-type lower bounds.
+  - Earlier phrasings on Lerner's inequality, centered lower bounds and Korry fixed points were also run; their hit lists were not retained.
+- MathOverflow: two MathOverflow-targeted WebSearch queries were run, one on Lerner-type lower bounds and one on matrix \(A_2\), sparse operators and weak Muckenhoupt–Wheeden. Neither returned a thread.
+- Surveys:
+  - Cruz-Uribe, "Recent results on matrix weighted norm inequalities", arXiv:2508.13352 (2025).
+  - Petermichl, "The matrix \(\mathbf A_2\) conjecture", Proc. 9th European Congress of Mathematics (2026), doi 10.4171/9ecm/29.
+  - Duarte, "An introduction to pointwise sparse domination", Expo. Math. 42 (2024) 125605, doi 10.1016/j.exmath.2024.125605.
+- Numerics for P135 (non-rigorous):
+  - Method: value iteration from below for the least supersolution on \([0,\sqrt3]\), with the exact tail \(B(X)=B(\sqrt3)\Phi(X)/\Phi(\sqrt3)\) for \(X>\sqrt3\). Uniform grids of step \(\sqrt3/N\); 600–1200 values of \(\tau\in[\tau_{\min},1)\).
+  - Runs:
+    - \(N=600\), \(\tau_{\min}=0.05\): \(c=1.28373\).
+    - \(N=1200\), \(\tau_{\min}=0.01\): \(c=1.28393\).
+    - \(N=4800\), \(\tau_{\min}=0.01\): \(c=1.28591\).
+    - \(N=4800\), \(\tau_{\min}=0.005\): \(c=1.28592\).
+  - Coarse grids with \(\tau_{\min}\) under about 4 grid steps drift upward. That drift is an interpolation artifact and was discarded.
+
+---
+
+### P089-Q1: Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\))
+- Statement: for which \((n,p)\) is there \(\varepsilon>0\) with \(\|M_0f\|_p\ge(1+\varepsilon)\|f\|_p\) for all \(0\le f\in L^p(\mathbb R^n)\)? Here \(M_0\) is the centered maximal operator over balls, or over dilates of a symmetric convex body \(K\).
+- Status: PARTIALLY SOLVED (\(n=1,2\) fully; \(n\ge3\) only near \(p=1\); failure for balls at \(p\ge n/(n-2)\)).
+- Evidence:
+  - Zbarsky, "Lower bounds and fixed points for the centered Hardy–Littlewood maximal operator", J. Geom. Anal. 31 (2021) 817–824, doi 10.1007/s12220-019-00301-4, arXiv:1908.08487.
+    - Proves the inequality for \(d=1,2\), all \(p\in(1,\infty)\) and every centrally symmetric convex \(K\).
+    - For \(d\ge3\) it proves only that \(q_0(K)>d/(d-2)\) for generic \(K\), where \(q_0(K)\) is the infimum of the \(p\) for which fixed points exist in \(L^p\).
+  - Paata Ivanisvili–Zbarsky, "Centered Hardy–Littlewood maximal operator on the real line: lower bounds", C. R. Math. 357 (2019) 339–344, doi 10.1016/j.crma.2019.03.003, arXiv:1807.04399. Theorem 1: \(\|Mf\|_p\ge(p/(2(p-1)))^{1/p}\|f\|_p\) on \(\mathbb R\), which is nontrivial for \(p<2\).
+  - Pérez Lázaro, "Lower bounds for the centered Hardy–Littlewood maximal operator on the real line", J. Math. Anal. Appl. 486 (2020) 123928, doi 10.1016/j.jmaa.2020.123928, arXiv:1908.08425: \(n=1\), all \(p\), with an explicit \(\varepsilon_p\).
+  - Case \(n\ge3\), \(p\) near 1: comparison \(M_0f\ge2^{-n}M_uf\) together with P107, as noted by Paata Ivanisvili–Zbarsky and by Zbarsky.
+  - Case \(n\ge3\), \(p>n/(n-2)\) (balls): fixed points \(\min(|x|^{2-n},1)\) give failure (Korry, Collect. Math. 2001; P089 Remark 1).
+  - Endpoint \(p=n/(n-2)\) (balls), argument found in this check:
+    - Let \(u=\min(|x|^{2-n},1)\), which is superharmonic, so \(M_0u=u\). Set \(f_R=(u-R^{2-n})_+\).
+    - Then \(M_0f_R\le f_R+R^{2-n}\) on \(B_R\), \(M_0f_R\le R^{2-n}\) on \(B_{2R}\setminus B_R\), and \(M_0f_R\lesssim R^2|x|^{-n}\) off \(B_{2R}\).
+    - At \(p=n/(n-2)\) this gives \(\|M_0f_R-f_R\|_p=O(1)\), while \(\|f_R\|_p^p\gtrsim\log R\). Hence \(\|M_0f_R\|_p/\|f_R\|_p\to1\), and the inequality fails at the endpoint too.
+    - Korry's theorem says there are no fixed points at \(p=n/(n-2)\); this shows the inequality fails there anyway.
+- Most recent confirmation of openness:
+  - Zbarsky (arXiv 2019 / JGA 2021): "It is natural to ask what is the maximal \(p_{0}(K)\) for which if \(1<p<p_{0}(K)\) then (\ref{ineq:Lerner}) holds." His results cover only \(d\le2\) and fixed points in \(d\ge3\).
+  - No paper citing Zbarsky or Paata Ivanisvili–Zbarsky treats \(d\ge3\).
+- Best known results now:
+  - \(n=1,2\): yes for all \(p\) and all \(K\).
+  - \(n\ge3\), balls: yes for \(1<p<p_1(n)\), where \(p_1(n)\) solves \(1+B(n)/(p-1)=2^{np}\) (so \(p_1(n)-1\) is exponentially small); no for \(p\ge n/(n-2)\); unknown for \(p_1(n)\le p<n/(n-2)\).
+  - \(n\ge3\), generic \(K\): unknown between \(p_1\) and \(q_0(K)\).
+- Searches done:
+  - OpenAlex: citing P107 (5), Zbarsky (2), Paata Ivanisvili–Zbarsky (3), Pérez Lázaro (1); full text "Lerner's inequality" (27, mostly unrelated).
+  - arXiv: `centered maximal operator lower bounds` (22), `maximal operator fixed points` (295, noise).
+  - zbMATH: `ti:centered & ti:maximal & py:2017-2026` (16), `ab:"Lerner" & ab:"lower bound" & ab:"maximal"` (2).
+  - WebSearch (centered lower bounds, Korry fixed points).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=near the endpoint the extremal candidates are truncated Newtonian potentials, so one needs a quantitative "almost superharmonic implies \(|x|^{2-n}\) tails" statement with a power-type (not logarithmic) gain;
+  suggested angle=for balls and \(n=3\), show \(\|M_0f-f\|_p\gtrsim\|f\|_p\) by comparing \(f\) with its least superharmonic majorant (Riesz decomposition). The tail \(|x|^{2-n}\notin L^p\) gives a power gap for \(p<n/(n-2)\).
+
+### P089-Q2 / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
+- Statement: is \(\inf_{0\le f\ne0}\|M_{\mathcal Q}f\|_p^p/\|f\|_p^p=p/(p-1)\)? Here \(\mathcal Q\) is the family of all intervals on \(\mathbb R\), or, in \(\mathbb R^n\), of all parallelepipeds with sides parallel to \(n\) fixed independent vectors (the strong maximal function after a linear change of variables).
+- How each formulation differs: P089-Q2 (2013 poster) asks it first for the real line and then "the same question in the case of parallelepipeds". P107-Q2 (IMRN 2017) asks it for parallelepipeds in \(\mathbb R^n\), with \(n=1\) as the special case. The mathematical content is identical.
+- Status: PARTIALLY SOLVED (\(n=1\): yes, by an argument found in this check, unpublished; \(n\ge2\): open).
+- Evidence:
+  - Lower bound \(p/(p-1)\): Lerner (J. Anal. Math. 112 (2010)) for \(n=1\); P107 Corollary 1 (Paata Ivanisvili–Jaye–Nazarov, IMRN 2017 no. 8, 2464–2479, arXiv:1602.05895, doi 10.1093/imrn/rnw106) for parallelepipeds.
+  - No paper after 2016 addresses sharpness; the citing works and searches below found nothing.
+  - Proof of sharpness for \(n=1\) (this check):
+    - Construction:
+      - Fix \(N\ge2\), \(m\ge1\), \(K\ge1\). Let \(E\) be the hierarchical set in which every level-\(k\) cluster (\(k<K\)) of length \(\ell_k\) consists of \(N\) level-\((k+1)\) clusters separated by gaps of length \(\ell_{k+1}/m\). Level-\(K\) clusters are intervals, so \(\ell_k=(N+(N-1)/m)\ell_{k+1}\).
+      - Let \(D_k=|E\cap C|/|C|\) for a level-\(k\) cluster \(C\). Then \(D_K=1\), \(D_0=(1+\frac{N-1}{Nm})^{-K}\), and \(D_k\) increases in \(k\). Put \(\rho=m/(m+1)\).
+    - Covering step: on \(\mathbb R\), \(M=\max(M_L,M_R)\). If \(s<\rho D_{k+1}\), every level-\(k\) cluster lies, up to a null set, in both \(\{M_R1_E>s\}\) and \(\{M_L1_E>s\}\). Indeed, a point in a level-\(j\) gap (\(j\ge k+1\)) sees an adjacent level-\(j\) cluster on each side with average at least \(\rho D_j\ge\rho D_{k+1}\).
+    - Level-set bound: the rising-sun lemma gives \(|\{M_{R}1_E>s\}|\le|E|/s\), and likewise for \(M_L\). Inclusion–exclusion then gives \(|\{M1_E>s\}|\le2|E|/s-|E|/D_k\). So \(s|\{M1_E>s\}|/|E|\le2-s/D_k\le2-\rho\) for \(s\in[\rho D_k,\rho D_{k+1})\) (with \(\rho D_{K+1}:=1\)), and \(\le2\) for \(s<\rho D_0\).
+    - Integration: \(\|M1_E\|_p^p/|E|\le\frac p{p-1}\big[2(\rho D_0)^{p-1}+(2-\rho)(1-(\rho D_0)^{p-1})\big]\). This tends to \(p/(p-1)\) as \(m\to\infty\) and \(K/m\to\infty\).
+    - Numerical cross-check with exact level-set computations: the level-set bound had no violations (e.g. \(N=2,m=9,K=12\)). Full ratios for moderate parameters are consistent with the bound: 1.140 for \(p=10\) (target 1.111), 1.322 for \(p=5\) (1.25), 1.690 for \(p=3\) (1.5).
+  - Case \(n\ge2\):
+    - The fiberwise lower bound \(p/(p-1)\) holds.
+    - For products, \(M_S(f_1\otimes f_2)=Mf_1\otimes Mf_2\), so products of the one-dimensional near-extremizers give \((p/(p-1))^n\).
+    - Products always multiply the ratios, because the level sets carry a factor \(\log(1/s)^{n-1}\). Nothing better than \((p/(p-1))^n\) is known.
+- Most recent confirmation of openness: P107 (2017): "We wonder if the constant \(\bigl(\frac{p}{p-1}\bigl)^{1/p}\) is the best possible in Corollary 1 … We think that the argument presented in [ler] … does not extend to high dimensions \(n>1\)." No later statement was found. The 5 works citing P107 (Pérez Lázaro, Zbarsky, Paata Ivanisvili–Zbarsky, Lerner 2026, arXiv:1706.07539) do not address it.
+- Best known results now:
+  - \(n=1\): the infimum equals \(p/(p-1)\) (this check).
+  - \(n\ge2\) (rectangles): \(p/(p-1)\le\inf\|M_Sf\|_p^p/\|f\|_p^p\le(p/(p-1))^n\).
+- Searches done:
+  - OpenAlex: citing P107 (5) and P089 (0); full text "lower bounds" + "uncentered maximal" (2017–2026, 21).
+  - arXiv: `uncentered maximal function lower bounds` (3), `Lerner maximal lower bound` (2).
+  - zbMATH: `ti:maximal & ti:"lower bounds" & py:2017-2026` (21).
+  - WebSearch: the "(p/(p-1))" sharp-constant query (5; nothing relevant).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for writing up and checking \(n=1\), medium for \(n=2\); key difficulty=for rectangles the level sets of \(M_S\) carry \(\log(1/s)\) factors for product-like sets, so one needs non-product sets whose strong maximal function behaves like a one-parameter operator, or a genuinely two-dimensional improvement of the lower bound;
+  suggested angle=compute \(\|M_S1_E\|_p^p/|E|\) exactly for unions of axis-parallel rectangles arranged hierarchically in both directions ("staircase" Cantor sets). In parallel, try a two-parameter rising-sun or Bellman argument for a bound \(A^p\ge(p/(p-1))^{1+\delta}\).
+
+### P107-Q1: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
+- Statement: for the almost-centered operators \(M_\lambda\) over dilates of a symmetric convex body \(K\subset\mathbb R^n\), find the order of the best \(\varepsilon(n,p,\lambda)\) in \(\|M_\lambda f\|_p\ge(1+\varepsilon)\|f\|_p\). There are two parts: (a) as \(n\to\infty\), e.g. \(\lambda=1\) with balls or cubes; (b) as \(\lambda\to0\).
+- Status: STILL OPEN.
+- Evidence:
+  - P107: \(A(n,p,1)=(1+\frac1{(p-1)B(n)})^{1/p}\), with \(B(n)\) the Besicovitch overlap constant (exponential in \(n\)). The dependence on \(\lambda\) is only qualitative (compactness).
+  - Later works only re-use Besicovitch-type constants:
+    - Pan–Dong, "Lower bounds for uncentered maximal functions on metric measure space", arXiv:2210.00526. These are uniform lower bounds on spaces with the Besicovitch covering property.
+    - Lerner, "On an improved restricted reverse weak-type bound for the maximal operator", Bull. LMS 58 (2026), doi 10.1112/blms.70419, arXiv:2601.19272. This bounds a related quantity, \(C_n(\lambda)\ge1+(1-\lambda)/(B_n\lambda)\), "follow[ing] a method from the paper by Ivanishvili–Jaye–Nazarov".
+  - Case \(n=1,2\): \(\varepsilon(n,p,\lambda)\) is bounded below uniformly in \(\lambda\), since \(M_\lambda\ge M_0\) and Zbarsky's centered result applies. So for (b) the decay as \(\lambda\to0\) is forced only for \(n\ge3\), \(p>n/(n-2)\) (balls). The case \(n\ge3\), \(p_1(n)\le p<n/(n-2)\) is tied to P089-Q1.
+  - Parallelepipeds have the dimension-free bound \((p/(p-1))^{1/p}\); this does not transfer to cubes or balls.
+- Most recent confirmation of openness: no explicit later statement. Lerner (BLMS 2026) still obtains constants through the Besicovitch constant: "Observe that the constant \(B_n\) in Lemma … comes from the Besicovitch covering theorem." No dimension-free lower bound for the ball or cube maximal operator was found.
+- Best known results now: \(\varepsilon(n,p,1)\gtrsim1/((p-1)B(n))\) for \(p\) near 1, which is exponentially small in \(n\). No test functions are known with ratio tending to 1 as \(n\to\infty\). There is no rate as \(\lambda\to0\).
+- Searches done:
+  - OpenAlex: citing P107 (5); full text "lower bounds" + "uncentered maximal" (21).
+  - arXiv: `uncentered maximal function lower bounds` (3).
+  - zbMATH: `ti:maximal & ti:"lower bounds" & py:2017-2026` (21).
+  - All on 2026-12-06.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=every known lower-bound proof goes through a covering lemma with exponential overlap, while known dimension-free maximal estimates are upper bounds;
+  suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
+
+### P099-Q1 / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)?
+- Statement: with \(\varphi_T(Q)=\sup_{[w]_{A_1}\le Q}\|T\|_{L^1(w)\to L^{1,\infty}(w)}\) and the upper bound \(\varphi_T(Q)\lesssim Q\log(e+Q)\) (Lerner–Ombrosi–Pérez, Math. Res. Lett. 16 (2009)), is \(\varphi_T(Q)\gtrsim Q\log(e+Q)\)? Here \(T\) is the Hilbert transform or a dyadic martingale transform with dyadic \(A_1\). Equivalently, what is the sharp power \(\alpha\) in \(C(Q)\asymp Q\log^\alpha Q\)?
+- How each formulation differs:
+  - P099-Q1 (2015) asks about both the Hilbert transform and the martingale transform with \(\varepsilon_J=\pm1\).
+  - P109-Q1 (2018) asks for the sharp power of \(\log Q\) for the dyadic constant \(C(Q)\), with the supremum over \(|\varepsilon_J|\le1\). That supremum contains the \(\pm1\) case, so lower bounds transfer.
+  - The upper bound \(cQ\log Q\) holds in both settings (P109 Theorem 1.2).
+- Status: SOLVED (\(\alpha=1\) in both settings).
+- Evidence:
+  - Hilbert transform: Lerner–Nazarov–Ombrosi (= P119), "On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture", Anal. PDE 13 (2020) 1939–1954, arXiv:1710.07700, doi 10.2140/apde.2020.13.1939. Theorem: "There exists \(c'>0\) such that for all \(t\ge1\), \(\varphi_H(t)\ge c't\log(e+t)\)".
+  - Martingale transforms: Osękowski, "Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture", Math. Z. 298 (2021) 1727–1734, doi 10.1007/s00209-020-02656-9.
+    - Theorem 1.1 assumes that \(w\{x\in[0,1):T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w\) holds for a nondecreasing \(\varphi\), for every sign sequence \(\varepsilon\in\{-1,1\}\), and for all \(f\) and dyadic \(A_1\) weights \(w\), with \([w]_{A_1}=\|M_dw/w\|_\infty\).
+    - Under that assumption, \(\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432\).
+    - The normalization is the same as P109's (1.1) with \(I=[0,1)\), \(\lambda=1\).
+  - Also: Paata Ivanisvili–Volberg, "Martingale transform and square function: some weak and restricted weak sharp weighted estimates", arXiv:1711.10578 (2017; unrefereed, no journal reference). Theorem 3.2 gives \(c[w]_{A_1^d}\log[w]_{A_1^d}\) for martingale transforms, following P119.
+- Most recent confirmation of openness: not applicable (closed). Osękowski, arXiv:2609.14430 (2026), on the Lerner–Ombrosi–Pérez bound: "Furthermore, it turns out that the \(L\log L\) dependence on the \(A_1\) characteristic in (sss) is optimal (cf. [LNO])."
+- Best known results now: \(\varphi_H(Q)\asymp Q\log(e+Q)\) and \(C(Q)\asymp Q\log(e+Q)\). The best explicit constant in the dyadic lower bound is \(1/432\) (Osękowski).
+- Searches done:
+  - OpenAlex: citing P099 (25), P109 (19), P119 (33); full text "weak Muckenhoupt-Wheeden conjecture" (32).
+  - arXiv: `weak Muckenhoupt Wheeden` (8), `"weak Muckenhoupt-Wheeden"` (1).
+  - zbMATH: `ti:"Muckenhoupt-Wheeden" & py:2018-2026` (7).
+  - WebSearch (Osękowski explicit counterexamples).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (closed); key difficulty=none left; suggested angle=none (at most, optimize the constant \(1/432\)).
+
+### P099-Q2: does allowing multipliers \(|\varepsilon_J|\le1\) instead of \(\pm1\) change the weighted weak-type norm?
+- Statement: for each \(Q\), is \(\sup_{|\varepsilon_J|\le1}\) of the weighted weak-type constant over \([w]_{A_1}\le Q\) equal to the supremum over \(\varepsilon_J\in\{-1,1\}\)?
+- Status: PARTIALLY SOLVED (equal up to an absolute factor, both \(\asymp Q\log Q\); exact equality known only without weights).
+- Evidence:
+  - P109 §2.6 (Stein–Weiss lemma, valid for any measure): the \([-1,1]\) supremum is at most an absolute constant, \(2(2+\log2\cdot\sum_kk2^{-k})\), times the \(\pm1\) supremum. Both are \(\asymp Q\log Q\) (previous block).
+  - Exact equality in the unweighted case:
+    - P109 Corollary 2.7 ("the fact of this coincidence is absolutely not evident").
+    - Reznikov–Volberg, "The weak type estimates of two different martingale transforms coincide", Trends in Mathematics (2019) 259–274, doi 10.1007/978-3-030-14640-5_11.
+  - The motivation in P099 (turning the \(2/7\) exponent into an unconditional \(\pm1\) statement) is moot now that \(\alpha=1\) is known for \(\pm1\).
+- Most recent confirmation of openness: none. No paper after 2019 addresses exact equality with weights.
+- Best known results now: comparability with an absolute constant; exact equality for Lebesgue measure.
+- Searches done:
+  - OpenAlex: citing P099 (25) and P109 (19).
+  - WebSearch "Reznikov Volberg weak type estimates of two different martingale transforms coincide".
+  - zbMATH: `ti:"weak weighted" & ti:martingale` (1).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise (exact equality); tractability in a 2-day intense effort=low; key difficulty=the weak-type quantity is not convex in \(\varepsilon\), and the unweighted proof uses the exact Bellman function, which is unknown with weights (P109-Q2);
+  suggested angle=low priority, since the growth question is settled.
+
+### P099-Q3 / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
+- Statement:
+  - P099-Q3: find a function \(B(F,f,\lambda,w,m)\) on the natural domain with the bi-concavity and obstacle properties of P099 §4, of size \(\lesssim Q\log Q\cdot F/\lambda\). This would be a Bellman-function proof of the sharp upper bound.
+  - P109-Q2: determine the exact five-variable Bellman function \(\mathbf B_Q(x_1,\dots,x_5)=\sup\frac1{|I|}w\{\psi\ge0\}\) by solving the associated Monge–Ampère boundary-value problem.
+- How each formulation differs: P099-Q3 asks for any supersolution of the sharp size, i.e. a Bellman proof of the Lerner–Ombrosi–Pérez bound. P109-Q2 asks for the exact function, which would also give exact constants, and hence P099-Q2 with weights.
+- Status: STILL OPEN.
+- Evidence:
+  - No construction of either object was found. The upper bound \(Q\log Q\) is known only via Lerner–Ombrosi–Pérez-type and sparse arguments.
+  - Related Bellman-function works with different targets:
+    - Osękowski, "A weighted weak-type bound for Haar multipliers", Proc. Roy. Soc. Edinburgh A 148 (2018) 643–658, doi 10.1017/s0308210517000415. This treats the dual Fefferman–Stein-type problem \(w(|T_\varepsilon f|\ge\lambda)\lesssim\lambda^{-1}\int|f|M_rw\), via a Bellman function plus extrapolation.
+    - Holmes Fay–Rey–Škreb, "Sharp restricted weak-type estimates for sparse operators", J. Funct. Anal. (2025), doi 10.1016/j.jfa.2025.110854, arXiv:2403.06751.
+    - Holmes Fay–Pence–Small–Zhou, "The Bellman function for level sets of sparse operators", IMRN (2026), doi 10.1093/imrn/rnag044, arXiv:2506.12315. This is unweighted.
+    - Vasyunin–Volberg, "The Bellman function technique in harmonic analysis" (book, 2020), doi 10.1017/9781108764469.
+- Most recent confirmation of openness: no 2023–2026 statement found. The latest is the source, P109 (Anal. PDE 2018): "for now this task is too difficult for us".
+- Best known results now: \(C(Q)\asymp Q\log Q\) by non-Bellman methods; the seven structural properties of \(\mathbf B_Q\) listed in P109 §3.1.
+- Searches done:
+  - OpenAlex: citing P099 (25), P109 (19); full text "weighted weak type" + "martingale transform" + "Bellman" (2019–2026, 8).
+  - arXiv: `Bellman function weak type A_1 weight martingale` (0), `Monge-Ampere Bellman weighted martingale transform` (0), `Muckenhoupt-Wheeden Bellman` (2).
+  - WebSearch "Bellman function proof weighted weak type (1,1) martingale transform A_1 …" and the Osękowski 2017/2018 queries.
+  - All on 2026-12-06.
+- Attack assessment: precision=semi (P109-Q2 is well defined but "solve" is open-ended); P099-Q3=vague; tractability in a 2-day intense effort=low; key difficulty=five variables, a non-standard splitting concavity and an obstacle condition, with no known exact solution even for simpler weighted weak-type problems;
+  suggested angle=build an explicit supersolution of size \(Q\log Q\) by turning the sparse proof into a Bellman function. Start from the sparse level-set Bellman functions of Holmes Fay et al. and add the weight variables \((w,m)\).
+
+### P103-Q1: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
+- Statement: methodological question from the Lerner–Nazarov lecture notes: which properties of a Calderón–Zygmund operator \(T\) (cancellation, sharp weighted constants, two-weight boundedness, endpoint behaviour) are not captured by pointwise or form domination \(|Tf|\lesssim\sum\mathcal A_{\mathcal S}|f|\)?
+- Status: UNCLEAR (programmatic; there are many partial answers but no precise target).
+- Evidence (partial answers):
+  - Two-weight boundedness is lost:
+    - Reguera–Scurry, "On joint estimates for maximal functions and singular integrals in weighted spaces", Proc. AMS 141 (2013) 1705–1717, arXiv:1109.2027. Theorem 1.9 gives measures for which \(H\) is bounded but \(M\) is not, so the dominating positive sparse operators are unbounded too.
+    - Hoang–Moen, "Muckenhoupt–Wheeden conjectures for sparse operators", arXiv:1609.03889. There, \(M\) is bounded in both directions but a sparse operator is unbounded, and the sparse weak endpoint fails.
+  - Cancellation (Hardy spaces) is lost by positive forms. Conde-Alonso–Lorist–Rey, "Cancellative sparse domination", arXiv:2603.08446 (2026 preprint), introduce cancellative sparse forms to recover \(H^p\)/\(H^1\) information.
+  - Matrix weights, where a loss is now quantified:
+    - Domelevo–Petermichl, "A surprising bound for the \(2\times2\) matrix weighted martingale multiplier", arXiv:2611.29784 (2026 preprint). For \(2\times2\) weights the martingale multiplier norm is \(\le CQ\sqrt{1+\log Q}\), and this is attained.
+    - The convex-body sparse bound is \(Q^{3/2}\), and sparse-type operators attain it (Treil–Volberg 2025; DPTV). So the domination loses about \(Q^{1/2}/\sqrt{\log Q}\) for \(d=2\), while for \(d\ge3\) the growth \(Q^{3/2}\) is reported as attained.
+  - No loss in the one-weight scalar sharp-constant problems (the \(A_2\) theorem, and weak \(A_1\) with \(Q\log Q\) for both \(H\) and sparse operators), or for the matrix Hilbert transform (\(3/2\) for both).
+  - Lerner–Lorist–Ombrosi, "Operator-free sparse domination" (Forum Math. Sigma 2022), characterize when pointwise sparse domination holds.
+- Most recent confirmation of openness: not applicable (no precise statement). Duarte's survey (Expo. Math. 2024) and Conde-Alonso–Lorist–Rey (2026) treat cancellation as the main thing positive sparse domination misses.
+- Best known results now: as listed.
+- Searches done:
+  - OpenAlex: citing P103 (288 total); keyword-filtered subsets: full text "sparse operators" + "information" (2020–2026, 26), titles sharp|sparse (2023–2026, 49).
+  - WebSearch "Reguera Scurry joint estimates …".
+  - arXiv abstract pages: 1609.03889, 2603.08446, 2611.29784.
+  - All on 2026-12-06.
+- Attack assessment: precision=vague; tractability in a 2-day intense effort=n/a; key difficulty=no precise question; suggested angle=if a concrete sub-question is wanted: find the sharp \(L^2(W)\) growth for \(2\times2\) weights for a cancellative Haar shift of complexity 1. That is between \(Q\sqrt{\log Q}\) (Domelevo–Petermichl) and \(Q^{3/2}\) (DPTV for a sparse paraproduct).
+
+### P114-Q1: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
+- Statement: is \(\|T\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}\) for the Hilbert transform (and other CZOs) and \(d\times d\) matrix weights \(W\), \(d\ge2\)?
+- Status: SOLVED (negative; the sharp exponent is \(3/2\)).
+- Evidence:
+  - Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found).
+    - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\).
+    - Lower bounds are also proved for a sparse paraproduct, the Haar shift and the dyadic Hilbert transform.
+    - This matches the upper bound \(Q^{3/2}\) of P114 for all CZOs.
+  - Follow-ups:
+    - Petermichl, "The matrix \(\mathbf A_2\) conjecture", 9ECM (2026), doi 10.4171/9ecm/29 (survey).
+    - Domelevo–Kakaroumpas–Petermichl–Treil–Volberg, arXiv:2605.19637: Poisson \(\mathbf A_2\) characteristic, where \(3/2\) persists.
+    - Jiao–Quan–Wu–Xie, "On the matrix \(A_p\) conjecture", arXiv:2609.14584: Hilbert transform lower bound \(t^{1+1/(p(p-1))}\) for all \(p\), sharp with Cruz-Uribe–Isralowitz–Moen. Seen only as cited in arXiv:2609.33560.
+    - Bu–Yang–Yuan, arXiv:2609.33560: all non-degenerate convolution CZOs; and arXiv:2611.22671: weak type.
+    - Cen–Lu, arXiv:2611.39524: Christ–Goldberg maximal operator.
+- Most recent confirmation of openness: not applicable (closed).
+- Best known results now: \(\|T\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{3/2}\) for all CZOs (P114), sharp for \(H\) and for non-degenerate convolution CZOs.
+- Searches done:
+  - OpenAlex: citing P114 (95; 14 filtered 2024–2026 titles read), citing DPTV (49).
+  - arXiv: `matrix A_2 conjecture` (26).
+  - zbMATH: `ti:"matrix" & ti:"A_2" & py:2024-2026` (2), `ti:"matrix weights" & py:2024-2026` (32).
+  - WebSearch "Domelevo Petermichl Treil Volberg matrix A_2 conjecture fails published journal".
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (closed); key difficulty=none; suggested angle=none.
+
+### P114-Q2: better matrix-weighted estimates for (positive) sparse operators
+- Statement: for the Lerner sparse operator \(L_{\mathcal S}f=\sum_{Q\in\mathcal S}\langle f\rangle_Q1_Q\) acting coordinatewise on \(\mathbb C^d\)-valued functions, is \(\|L_{\mathcal S}\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{\alpha}\) for some \(\alpha<3/2\), ideally \(\alpha=1\)? The bound must be uniform over sparse families, possibly with scalar \(A_\infty\)-type refinements as in P114.
+- Status: STILL OPEN.
+- Evidence:
+  - Upper bound \(3/2\):
+    - Bickel–Wick, "A study of the matrix Carleson embedding theorem with applications to sparse operators", arXiv:1503.06493, Theorem 1.4.
+    - Isralowitz–Kwon–Pott.
+    - P114.
+  - Linear bound for "simple" (chain-like) sparse families: P114 Lemma 5.7. Petermichl's 9ECM survey: "simple sparse operators … enjoy linear matrix weighted bounds", and DPTV "use a sparse collection that just fails to be simple and construct on top of it a dyadic sparse paraproduct". That paraproduct is cancellative, not positive.
+  - Treil–Volberg, "Matrix weights and a maximal function with exponent 3/2", Adv. Nonlinear Stud. 25 (2025) 285–297, doi 10.1515/ans-2023-0170.
+    - Theorem 2.4 is a \(cQ^{3/2}\) lower bound for the weighted sparse-type operator \(\widetilde L_{E,W}f=\sum_I\langle W^{-1}\rangle_I\langle Wf\rangle_I1_{E_I}\), not for \(L_{\mathcal S}\otimes I_d\).
+    - Cruz-Uribe's survey (arXiv:2508.13352) summarizes this as "also the best possible for sparse operators: see Treil and Volberg". That refers to \(\widetilde L_{E,W}\).
+- Most recent confirmation of openness: Treil–Volberg (2025). On \(\widetilde M_W\): "The upper bound is an open question, but we suspect that it is \(\lesssim[W]^{3/2}\)". Also: "To get the upper bound for \(\widetilde M_W\) it is sufficient to estimate the linear operators \(\widetilde L_{E,W}\), which, unfortunately, we are not able to do at the moment." No 2024–2026 paper gives a lower bound \(>Q\) or an upper bound \(<Q^{3/2}\) for \(L_{\mathcal S}\otimes I_d\).
+- Best known results now: \(Q\lesssim\sup_{\mathcal S}\|L_{\mathcal S}\|_{L^2(W)}\lesssim Q^{3/2}\). The upper bound is linear for simple sparse families.
+- Searches done:
+  - OpenAlex: full text "sparse operator" + "matrix weight" + "lower bound" (2024–2026, 10); citing P114 (95, filtered).
+  - arXiv: `"maximal function with exponent"` (0), `Treil Volberg matrix weights maximal function exponent 3/2` (0).
+  - WebSearch on Treil–Volberg and on positive sparse operators with matrix weights.
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=positivity of \(L_{\mathcal S}\) does not reduce the matrix problem to a scalar one, and both known \(Q^{3/2}\) examples use either cancellation (DPTV) or weighted averaging (Treil–Volberg);
+  suggested angle=numerically evaluate \(\|L_{\mathcal S}\otimes I_2\|_{L^2(W)}\) on the DPTV and Treil–Volberg \(2\times2\) weights, with their sparse families, as \(Q\) grows. If the growth is \(Q^{3/2}\), extract a proof; if it is about \(Q\), look for a stopping-time argument beyond simple families.
+
+### P114-Q3: does scalar sparse domination imply convex body domination?
+- Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
+- Status: PARTIALLY SOLVED (form version proved in an unrefereed 2026 preprint; pointwise version and optimal constants open).
+- Evidence:
+  - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
+    - Theorem A: for \(1\le r,s<\infty\) with \(1/r+1/s>1\), an \((r,s)\)-sparse form bound for \(T\) with constant \(C_{\mathrm{Sp}}\) implies an \((r,s)\)-convex-body sparse form bound for the \(\mathbb C^n\)-valued extension, with constant \(\lesssim n^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}\) and a \(1/(2\cdot3^d)\)-sparse family. Dyadic versions are Theorems 2.6 and 2.8.
+    - Quote: "It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] … In this paper we provide a proof of the full general statement." Here [35] is P114.
+  - Hytönen, "Some remarks on convex body domination", J. Math. Anal. Appl. 529 (2024) 127565, doi 10.1016/j.jmaa.2023.127565, arXiv:2301.00617: localized sparse estimates imply convex body domination (Corollary 5.4), with an \(n^{3/2}\)-type loss.
+- Most recent confirmation of openness: Laukkarinen–Lorist treat the form version as the conjecture; a pointwise-to-pointwise statement is not claimed.
+- Best known results now:
+  - Form version: constant \(n^{1+1/r+1/s}\), which is \(n^3\) for \((1,1)\) forms.
+  - Pointwise version: only under Hytönen's localized hypotheses.
+- Searches done:
+  - arXiv: `convex body domination` (37).
+  - zbMATH: `ti:"convex body" & py:2023-2026` (41), `ti:sparse & ti:"convex body"` (2).
+  - OpenAlex: citing P114 (95, filtered).
+  - WebSearch "Laukkarinen Lorist Sparse domination implies convex body domination".
+  - All on 2026-12-06.
+- Attack assessment: precision=semi (pointwise versus form, and constants); tractability in a 2-day intense effort=medium; key difficulty=pointwise convex-body domination needs one sparse family serving all directions of \(\mathbb C^n\) at once;
+  suggested angle=test whether operator-free sparse domination (Lerner–Lorist–Ombrosi: pointwise sparse domination via the grand maximal truncation operator) passes to \(\mathbb C^n\)-valued functions with John-ellipsoid averaging. Also check whether the power of \(n\) in Theorem A can be lowered to \(n^{1/2}\).
+
+### P135-Q1: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
+- Statement: \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\int f=0,\ \|Sf\|_\infty\le1\}\) for dyadic Haar sums on \([0,1]\) is the least supersolution of \(B(x)\ge\frac12[B(\frac{x+\tau}{\sqrt{1-\tau^2}})+B(\frac{x-\tau}{\sqrt{1-\tau^2}})]\) with \(B=1\) on \((-\infty,0]\). Find \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\), where \(\Phi(x)=\int_x^\infty e^{-y^2/2}dy\).
+- Status: STILL OPEN.
+- Evidence:
+  - No work cites P135 (OpenAlex 0).
+  - Nearby results solve different problems:
+    - Stolyarov–Vasyunin–Zatitskiy–Zlotnikov, "Sharp moment estimates for martingales with uniformly bounded square functions", Math. Z. 302 (2022) 181–217, arXiv:2102.11568. This covers general (continuous-type) filtrations and sharp exponential and moment constants, not the dyadic tail.
+    - Karagulyan, "On the best constants in Khintchine type inequalities for martingales", Proc. AMS 154 (2026) 267–281, arXiv:2401.16153: moments.
+    - Wu, "From Hoeffding's inequality to Chang–Wilson–Wolff theorem—a unified approach", J. Geom. Anal. 35 (2025) 261, doi 10.1007/s12220-025-02097-y.
+    - Li–Pipher–Wu, arXiv:2611.39239, and Han–Li–Wick–Wu, arXiv:2611.39778: multi-parameter and flag square functions, with non-sharp constants.
+  - Numerics in this check (non-rigorous, method in the shared log):
+    - \(c\approx1.286\); the values were 1.2839, then 1.2859, as the grid step went from \(\sqrt3/1200\) to \(\sqrt3/4800\).
+    - The result is insensitive to the \(\tau\)-cutoff at the finer grid.
+    - Also \(\mathbb B(\sqrt3)\approx0.1342\) and \(\mathbb B(1)=0.5000\). \(\mathbb B/\Phi\) rises from 1.2571 at \(x=1\) to 1.2717 at \(1.25\) and 1.2855 at \(1.5\).
+- Most recent confirmation of openness: P135 (SPMJ 33 (2022), arXiv:2204.01336): "There exists a positive constant \(c\) (whose exact value remains unknown to us) such that \(\B(x)=c\Phi(x)\) for all \(x\ge\sqrt 3\)". There is no later mention, since P135 has no citing works.
+- Best known results now: rigorous bounds \(1/(2\Phi(1))\approx1.2573\le c\le\frac14/\Phi(\sqrt3)\approx2.3956\). These follow from \(\mathbb B(1)=1/2\), the monotonicity of \(\mathbb B/\Phi\), and \(\mathbb B\le1/(1+x^2)\).
+- Searches done:
+  - OpenAlex: citing P135 (0); full text "Chang-Wilson-Wolff" + "Bellman" (2022–2026, 2), "dyadic suspension bridge" (1).
+  - arXiv: `"Chang-Wilson-Wolff"` (10).
+  - zbMATH: `ti:Chang-Wilson-Wolff` (4).
+  - All on 2026-12-06.
+- Attack assessment: precision=precise; tractability in a 2-day intense effort=high for rigorous digits, low for a closed form; key difficulty=a rigorous upper bound needs an explicit global supersolution verified for all \(\tau\in(-1,1)\), including the small-\(\tau\) regime near \(\sqrt3\);
+  suggested angle=computer-assisted two-sided bounds.
+  - Lower bound: monotone step-function iteration rounded downward, which corresponds to explicit Haar sums.
+  - Upper bound: a numerical supersolution glued to \(c'\Phi\) beyond \(\sqrt3\), checked with interval arithmetic. The target is something like \(1.28\le c\le1.29\).
+
+### P135-Q2: what is \(\mathbb B\) on \((1,\sqrt3)\)?
+- Statement: with \(\mathbb B\) as in P135-Q1, describe \(\mathbb B\) on \((1,\sqrt3)\): give a formula, or say which splittings \(\tau\) are extremal. It is known exactly on \((-\infty,1]\) (\(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\)) and up to the factor \(c\) on \([\sqrt3,\infty)\).
+- Status: STILL OPEN.
+- Evidence:
+  - No work cites P135.
+  - Coarse numerics in this check (grid step \(\sqrt3/1200\), tentative):
+    - At most points of \((1,\sqrt3)\) the maximum in the Bellman inequality is attained at the smallest \(\tau\) on the grid. That is the local regime, where the inequality reduces to \(B''+xB'\le0\), the equation solved by \(\Phi\).
+    - At some points a long jump is also nearly active, e.g. \(x\approx1.4\) with \(\tau\approx0.60\), linking \(x\) to \(\approx1.0\) and \(\approx2.5\).
+    - At \(x=1\) the extremal move is \(\tau\to1\), giving \(\mathbb B(1)=\frac12[\mathbb B(0)+\mathbb B(\infty)]\).
+    - Since \(\mathbb B(1)=1/2<c\,\Phi(1)\), \(\mathbb B\) cannot equal \(c\Phi\) near 1. So the transition must mix local (\(\Phi\)-harmonic) pieces with long jumps.
+- Most recent confirmation of openness: P135 (2022): "do not have any clear idea about what \(\B\) may be between \(1\) and \(\sqrt 3\)."
+- Best known results now: \(\mathbb B\circ\Phi^{-1}\) is concave, \(\mathbb B/\Phi\) is nondecreasing, \(\mathbb B\le1/(1+x^2)\), and the endpoint values \(\mathbb B(1)=1/2\), \(\mathbb B(\sqrt3)=c\Phi(\sqrt3)\).
+- Searches done: as for P135-Q1; 2026-12-06.
+- Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);
+  suggested angle=solve the fixed-point problem on a fine non-uniform grid. Record the active set of \(\tau\) at each \(x\), then fit piecewise \(\alpha_i\Phi+\beta_i\) on the local-regime intervals, with matching conditions at the long-jump points.

@@ -147,14 +147,20 @@ def hm_checks():
     out = []
     for r, x in [(1, 0), (1, 0.3), (2, -1.7), (5, 4.9)]:
         r, x = mp.mpf(r), mp.mpf(x)
-        # t = r cosh(eta) substitution to remove the endpoint singularity
-        dens = lambda eta, sgn: hm_density(r, x, sgn * r * mp.cosh(eta)) * r * mp.sinh(eta)
-        mass = mp.quad(lambda e: dens(e, 1), [0, 1, 5, mp.inf]) + mp.quad(lambda e: dens(e, -1), [0, 1, 5, mp.inf])
-        # bounded harmonic test function u(z) = Re 1/(arcsin(z/r) - 2): boundary values at t=+-r cosh(eta)
-        bR = lambda eta: mp.re(1 / (mp.pi / 2 + 1j * eta - 2))
-        bL = lambda eta: mp.re(1 / (-mp.pi / 2 + 1j * eta - 2))
-        poisson = mp.quad(lambda e: dens(e, 1) * bR(e), [0, 1, 5, mp.inf]) + mp.quad(
-            lambda e: dens(e, -1) * bL(e), [0, 1, 5, mp.inf])
+        # t = sgn*(r + s^2): rho(x,t) dt = (2/pi) sqrt(r^2-x^2) / (|t-x| sqrt(2r+s^2)) ds  (no singularity)
+        def dens(s, sgn):
+            t = sgn * (r + s * s)
+            return 2 * mp.sqrt(r * r - x * x) / (mp.pi * abs(t - x) * mp.sqrt(2 * r + s * s))
+        # consistency of the closed-form density with this substitution at one point
+        s0 = mp.mpf('0.37')
+        t0 = r + s0 * s0
+        assert abs(hm_density(r, x, t0) * 2 * s0 - dens(s0, 1)) < mp.mpf(10) ** (-60)
+        mass = mp.quad(lambda s: dens(s, 1), [0, 1, 5, mp.inf]) + mp.quad(lambda s: dens(s, -1), [0, 1, 5, mp.inf])
+        # bounded harmonic test function u(z) = Re 1/(arcsin(z/r) - 2); on the slits arcsin(t/r) = +-pi/2 +- i arccosh(|t|/r)
+        bR = lambda s: mp.re(1 / (mp.pi / 2 + 1j * mp.acosh(1 + s * s / r) - 2))
+        bL = lambda s: mp.re(1 / (-mp.pi / 2 + 1j * mp.acosh(1 + s * s / r) - 2))
+        poisson = mp.quad(lambda s: dens(s, 1) * bR(s), [0, 1, 5, mp.inf]) + mp.quad(
+            lambda s: dens(s, -1) * bL(s), [0, 1, 5, mp.inf])
         exact = mp.re(1 / (mp.asin(x / r) - 2))
         out.append((float(r), float(x), mp.nstr(mass, 20), mp.nstr(poisson, 20), mp.nstr(exact, 20)))
     return out

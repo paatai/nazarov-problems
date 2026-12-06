@@ -320,7 +320,7 @@ WebSearch (5 results per query):
 
 ### P077-Q2: can one bump only one weight?
 - Statement: Is there a Young function Φ (for example with ∫^∞ dt/Φ < ∞) such that sup_I ⟨w⟩_I ‖v‖_{L^Φ(I)} < ∞ implies that M_{v^{1/2}} T M_{w^{1/2}} is bounded on L² for every CZO T?
-- Status: SOLVED (negative; elementary example below, not found in print).
+- Status: STILL OPEN in the literature (no paper answers it). Our observation (elementary tail example below, not found in print) gives a negative answer to the literal question; recorded as project progress, audit pending (targets/mini-observations).
 - Evidence (my own example; check it):
   - Take w = 1_[0,1] and v = 1 + |x| on ℝ.
     - If I meets [0,1] and |I| ≤ 1, then I ⊂ [−1,2], so ⟨w⟩_I ‖v‖_{L^∞(I)} ≤ 3.
