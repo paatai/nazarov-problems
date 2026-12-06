@@ -1,0 +1,2 @@
+[model] s=11 n=11 mode=bary units=726 piece size=66 |G'|=3246 (2.2s)
+[cnf] /tmp/tri/sym_s11_n11_bary_m_1.cnf vars=1214962 (4.2s)

@@ -11,3 +11,4 @@ corner test r=22: 2 survivors: [1106, 1185]
 [poly11#1185 tri L=33] result=False time=0.1s
 [model] s=11 n=11 mode=unit units=121 piece size=11 |G'|=3246 (0.3s)
 [solve] vars=252407 clauses=978452 solver=cadical195
+[solve] result=False time=389.4s

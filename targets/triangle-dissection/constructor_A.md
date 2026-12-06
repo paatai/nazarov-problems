@@ -56,6 +56,8 @@ isometry) are rejected.
 | $F_{\rm bary}(7,7)$ | 294 tiles | 42 | UNSAT | 176 s | DRAT proof VERIFIED; independent encoding UNSAT (Section 7) |
 | $F_{\rm bary}(7,14)$ | 294 tiles | 21 | UNSAT | 537 s | DRAT proof VERIFIED (Section 7) |
 | $F_{\rm bary}(7,21)$ | 294 tiles | 14 | UNSAT | 567 s | DRAT proof VERIFIED (Section 7) |
+| $F_{\rm unit}(11,11)$ | 121 cells | 11 | UNSAT | 389 s | solver only |
+| $F_{\rm bary}(11,66)$ | 726 tiles | 11 | see below | | |
 
 Calibration [proved, computer]: the model re-discovers the known values 5, 10, 15, 30 on the side-5 barycentric grid
 within seconds (C4 of NOTE.md). The found 5-piece dissection has Patrakeev's structure: whole cells plus 3-tile
@@ -212,11 +214,19 @@ heptiamonds lies in $F_{\rm unit}(7,7)$) these 22 heptiamonds tile no equilatera
 ($W(P,r)$ SAT for $r\le35$) are the straight heptiamond and the zigzag heptiamond
 $\{U_{0,0},D_{0,0},D_{-1,0},U_{1,0},U_{-1,1},D_{1,-1},D_{-2,1}\}$. The zigzag one tiles no triangle of side
 $L\in\{7,14,\dots,84\}$ (each instance UNSAT in $<0.5$ s, which suggests an obstruction from two corners on one side;
-not proved for all $L$). The straight one tiles no triangle of side $\le42$; $120^\circ$-symmetric tilings of sides
-63, 84, 105: see the log below.
+not proved for all $L$). The straight one tiles no triangle of side $\le42$. Its $120^\circ$-symmetric tilings of the triangles of side 63
+and 84 are unresolved: CaDiCaL hit its 1200 s limit (75k and 137k variables). Side 105 is in the log
+`code_A/log_hepta_c3b.txt`.
 
 **Corollary 8.3** [proved, computer]. No equilateral triangle of side $\le 42$ is tiled by congruent copies of one
 heptiamond. (So the polyiamond route to $7k^2$ needs $k\ge7$; it does not bear on $7\in S$.)
+
+**11-iamonds** (`sweep_k.py`; route to $11k^2$). 1186 free 11-iamonds (matches the known count). Corner test:
+$W(P,12)$ and $W(P,22)$ are UNSAT for all but two of them, the straight 11-iamond and the zigzag 11-iamond
+$\{U_{0,0},D_{0,0},D_{-1,0},U_{1,0},U_{-1,1},D_{1,-1},D_{-2,1},U_{2,-1},U_{-2,1},D_{2,-1},D_{-3,1}\}$. By Lemma 8.2 the
+other 1184 tile no triangle of side $\ge22$ [proved, computer]. The two survivors tile no triangle of side 11, 22, 33
+(UNSAT, $<1$ s each). Side 11 for all 11-iamonds is covered by $F_{\rm unit}(11,11)$ (Section 4). As for $k=7$, only the
+straight and the zigzag shapes can fill a $60^\circ$ corner to depth 12–22.
 
 ## 9. Structural constraints in the grid families [proved]
 Fix a base tile $t_0$ (in an up-cell). Since $G$ acts simply transitively on tiles, every tile is $t=g_tt_0$ for a
@@ -240,3 +250,14 @@ Similarly, for both 2-dimensional irreducible representations $\rho$ of $D_6$ on
 the group ring (each cell contributes a sum of $\rho$ over a coset of the cell stabiliser $D_3$, which vanishes), so
 $\rho(F)\rho(A)=0$ for the factorisation $\mathbf 1_{\Delta_s}=F\cdot A$ ($F=\sum\varphi_i$, $A=\sum_{t\in S}g_t$): again
 no contradiction by itself.
+
+## 10. Torus relaxation (`code_A/torus_model.py`)
+$m\Lambda$ is normal in $G$, and $H=G/m\Lambda$ (order $12m^2$) acts simply transitively on the $12m^2$ tiles of the torus
+$\mathbb R^2/m\Lambda$. The triangle $\Delta_m$ is half of a fundamental rhombus, so its 294 tiles ($m=7$) project
+injectively (asserted in the code). A dissection in $F_{\rm bary}(m,n)$ therefore projects to an exact factorisation
+$\bar D=\bar F\cdot\bar A$ in $H$: $\bar F$ a set of $n$ elements containing the identity, $\bar A$ a set of $6m^2/n$
+tiles containing the corner tile, every tile of $\bar D$ (the image of $\Delta_m$) obtained exactly once and nothing
+outside $\bar D$. (Distinct $\varphi_i$ have distinct images, since two pieces with the same image would coincide.)
+UNSAT here would show that the side-$m$ obstruction is algebraic (visible in a finite group); SAT would show it comes
+from the boundary of the triangle.
+Status: $m=n=7$ (202762 variables) unresolved after about 30 min CPU [no claim].
