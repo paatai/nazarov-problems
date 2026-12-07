@@ -1,0 +1,9 @@
+(a) min ||A - E|| subject to s1(A) = s2(A)
+  2x2: optimizer min = 0.5000000000, random-sample min = 0.545139, value at A*=diag(E11/2, 1/2) = 0.5000000000
+  2x3: optimizer min = 0.5000000171, random-sample min = 0.605104, value at A*=diag(E11/2, 1/2) = 0.5000000000
+  3x2: optimizer min = 0.5000002398, random-sample min = 0.556460, value at A*=diag(E11/2, 1/2) = 0.5000000000
+  3x3: optimizer min = 0.5000652606, random-sample min = 0.649726, value at A*=diag(E11/2, 1/2) = 0.5000000000
+  4x3: optimizer min = 0.5000481186, random-sample min = 0.588859, value at A*=diag(E11/2, 1/2) = 0.5000000000
+  4x4: optimizer min = 0.5005697878, random-sample min = 0.579258, value at A*=diag(E11/2, 1/2) = 0.5000000000
+(b) matrix lemma, explicit gap
+  max over 2e5 random pairs of [ratio - bound] = -3.518e-03 (should be <= 0)

@@ -1,0 +1,776 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T2A,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian,english]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Zeros of exponential sums in discs: partial results on a problem of Nazarov},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\Pmeas}{\mathbb{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Log}{Log}
+\raggedbottom
+
+\begin{document}
+
+\title[Zeros of exponential sums in discs]{Zeros of exponential sums in discs:\\ partial results on a problem of Nazarov}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 30C15; Secondary 30D15, 42A05, 15B52, 60B20}
+\keywords{exponential sums, zeros, disconjugacy, Tur\'an's lemma, Harish-Chandra--Itzykson--Zuber integral, concentration of measure}
+
+\begin{abstract}
+In 1992 Nazarov asked whether there is an absolute constant $\delta>0$ such that no exponential sum $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}$ with complex frequencies $|\lambda_k|\le1$ has $l+n-1$ zeros in a disc of radius $\delta l$, for any $l\in\N$. Equivalently, every disc of radius $r$ should contain at most $(n-1)+r/\delta$ zeros. The problem remains open, and we prove several partial results. (1) Any $n$ zeros of $p$, counted with multiplicity, have root-mean-square distance greater than $0.26$ to their centroid; in particular every open disc of radius $0.26$ contains at most $n-1$ zeros. This improves the constant $0.025$ in a theorem of Hayman (1973). (2) If $p$ has a zero of order $n-1$ at $a$, then the disc $D(a,R)$ contains at most $(n-1)+eR$ zeros for every $R>0$; moreover $p$ has no other zero in $D(a,0.29\sqrt n)$ when $n\ge64$, and none in $D(a,n/40)$ when $n\ge117$; the linear order in $n$ is sharp. (3) If $n-1$ zeros of $p$ have root-mean-square distance at most $0.1$ to their centroid $\bar a$, then $D(\bar a,R)$ contains at most $(n-1)+eR+0.28$ zeros for every $R>0$. (4) Every disc of radius $r$ contains at most $(1+\eps)(n-1)+C(\eps)r$ zeros, so the answer is positive for $l\ge\eps n$, with $\delta$ depending on $\eps$. The proofs of (1)--(3) rest on a reformulation of the zero condition through the Harish-Chandra--Itzykson--Zuber integral: some nonzero exponential sum with given distinct frequencies $\lambda_1,\dots,\lambda_n$ vanishes on a multiset $\{x_1,\dots,x_n\}$ if and only if $\Ex\exp(i\sum_jx_j(U\Lambda U^*)_{jj})=0$, where $U$ is a Haar unitary matrix and $\Lambda=\diag(\lambda_k)$. Results (1) and (3) then follow from concentration of measure on the unitary group. The proof of (4) re-optimises an argument of Nazarov. We also discuss what is missing; already a bound, uniform in $n$, for the excess of zeros over $n-1$ in discs of radius $1$ is open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+For $n\ge1$ let $\cE_n$ be the set of exponential sums
+\[
+p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz},\qquad c_k\in\CC,\quad\lambda_k\in\CC,\quad|\lambda_k|\le1,\qquad p\not\equiv0 .
+\]
+For an open disc $D$ we write $N_p(D)$ for the number of zeros of $p$ in $D$, counted with multiplicity, and $D(z_0,r)=\{z:|z-z_0|<r\}$.
+
+In the note \cite{Na1}, Nazarov discusses Tur\'an-type inequalities for exponential polynomials. For complex frequencies he considers, on p.~119 of the Russian original, the inequality
+\begin{equation}\label{eq:star}\tag{$*$}
+\sup_I|p|\le\Bigl(\frac{A|I|}{|E|}\Bigr)^{n-1}e^{|I|\max_j|\im\lambda_j|}\sup_E|p|
+\end{equation}
+for an interval $I$ and a measurable set $E\subset I$, and writes:
+
+\begin{quote}
+\foreignlanguage{russian}{Основным препятствием к доказательству неулучшаемого (если не интересоваться точным значением постоянной, а она неизвестна даже для двух отрезков) неравенства $(*)$ является отсутствие такой же полной информации о комплексных нулях $p(z)$, какую в случае $\lambda_j\in\mathbb R$ доставляет лемма Лангера. Для доказательства $(*)$ вполне достаточно положительного решения следующего вопроса:}
+\end{quote}
+
+\noindent The question follows on p.~120:
+
+\begin{quote}
+\foreignlanguage{russian}{ПРОБЛЕМА 1. Существует ли абсолютная постоянная $\delta>0$, такая что никакой экспоненциальный полином $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}$ с показателями $\lambda_j\in\mathbb C$, $|\lambda_j|\le1$ не может иметь $l+n-1$ нулей в круге радиуса $\delta l$ ни при каком $l\in\mathbb N$?}
+
+\foreignlanguage{russian}{Насколько я понимаю, это неясно даже при $l=1$. Лемма Турана в сочетании с неравенством Иенсена позволяет увидеть лишь, что в любом круге радиуса $l$ не более $A(l+n-1)$ нулей, а это приводит к лишнему постоянному множителю в показателе степени.}
+\end{quote}
+
+\noindent In translation: ``The main obstacle to proving the unimprovable (if one is not interested in the exact value of the constant, which is unknown even for two intervals) inequality $(*)$ is the lack of the same complete information about the complex zeros of $p(z)$ that Langer's lemma provides in the case $\lambda_j\in\R$. For the proof of $(*)$ a positive answer to the following question is quite sufficient:
+
+\smallskip
+PROBLEM 1. Does there exist an absolute constant $\delta>0$ such that no exponential polynomial $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}$ with exponents $\lambda_j\in\CC$, $|\lambda_j|\le1$, can have $l+n-1$ zeros in a disc of radius $\delta l$, for any $l\in\N$?
+
+As far as I understand, this is unclear even for $l=1$. Tur\'an's lemma combined with Jensen's inequality only shows that every disc of radius $l$ contains at most $A(l+n-1)$ zeros, and this leads to a superfluous constant factor in the exponent.''
+
+\smallskip
+The note \cite{Na1} appeared in Zap. Nauchn. Sem. POMI \textbf{201} (1992), pp.~117--123; Problem~1 is on p.~120. The same question arises in Nazarov's paper \cite{Na2}, in the sketch of the proof of Proposition~4.1 in \S4.1 (lines 4773--4792 of the file cited in the bibliography). There, for $\tilde p(z)=\sum_kc_ke^{\tilde\lambda_kz}$ with $|\tilde\lambda_k|\le n-1$ and the zeros $z_j$ of $\tilde p$ enumerated so that $|z-z_j|$ is nondecreasing, he writes: ``I do not know whether in our case one can prove the inequality $|z-z_j|\ge\gamma\frac{j-(n-1)}{(n-1)}$ with some universal constant $\gamma>0$; we shall pass over this difficulty in another way.'' After the substitution $z\mapsto z/(n-1)$ this is exactly Problem~1 with $\delta=\gamma$.
+
+Throughout, zeros are counted with multiplicity and discs are open. In this language Problem~1 asks for an absolute $\delta>0$ with
+\begin{itemize}
+\item[(P)] $N_p(D)\le l+n-2$ for all $n,l\in\N$, all $p\in\cE_n$ and all discs $D$ of radius $\delta l$,
+\end{itemize}
+or, equivalently (Lemma~\ref{lem:PP}, with the same $\delta$),
+\begin{itemize}
+\item[(P$'$)] $N_p(D(z_0,r))\le(n-1)+r/\delta$ for all $n\in\N$, $p\in\cE_n$, $z_0\in\CC$ and $r>0$.
+\end{itemize}
+Translations $z\mapsto z+z_0$, rotations $z\mapsto e^{i\theta}z$ and multiplication by $e^{i\mu z}$ preserve the problem, so the hypothesis $|\lambda_k|\le1$ may be replaced by ``the frequencies lie in a closed disc of radius $1$''. If $|\lambda_k|\le\Delta$, all statements below hold with $r$ replaced by $\Delta r$.
+
+\subsection{Known results}\label{sec:known}
+We list the bounds for $N_p(D(z_0,r))$, $p\in\cE_n$, that we found in the literature. In this list $\Lambda=\{\lambda_1,\dots,\lambda_n\}$ and $\Delta=\max_k|\lambda_k|\le1$.
+\begin{itemize}
+\item Tur\'an's lemma and Jensen's inequality: $N_p\le A(l+n-1)$ in discs of radius $l$ \cite[p.~120]{Na1}.
+\item Tijdeman \cite{Ti}, as quoted by Hayman \cite[p.~118]{Ha}: $N_p\le3(n-1)+4r\Delta$.
+\item Voorhoeve \cite{Vo}, as quoted by Khovanskii and Yakovenko \cite[\S3.3, (3.4)]{KY}: for a disc $U$, at most $2(n-1)+\frac1\pi\operatorname{diam}\Lambda\cdot\operatorname{diam}U$ zeros; for $|\lambda_k|\le1$ this is $2(n-1)+\frac4\pi r$.
+\item Nazarov \cite[Lemma~4.2]{Na2}: $N_p\le4(n-1)+7\Delta r$.
+\item Khovanskii and Yakovenko \cite[Theorem~2]{KY}: for a bounded convex domain $U$, at most $(n-1)+\frac1\pi\mathcal L(\Lambda)\operatorname{diam}U$ zeros, where $\mathcal L(\Lambda)$ is the length of a shortest polygonal path through the points of $\Lambda$, and this is at most $(n-1)+\frac2\pi(\sqrt n+1)\operatorname{diam}\Lambda\operatorname{diam}U$. For discs and $|\lambda_k|\le1$: $N_p\le(n-1)+\frac{2r}\pi\mathcal L(\Lambda)\le(n-1)+\frac8\pi(\sqrt n+1)r$. Thus (P$'$) holds with $\delta=\pi/(2\mathcal L(\Lambda))$; this is an absolute constant when the frequencies lie on a curve of bounded length, and $\delta\asymp n^{-1/2}$ in general.
+\item Langer's lemma \cite{La}, \cite[Lemma~1.3]{Na2} (real frequencies): for collinear spectra, (P$'$) holds with $\delta=\pi/2$, and this is sharp (Corollary~\ref{cor:collinear}, Example~\ref{ex:collinear}).
+\item The case $l=1$. Hayman \cite[Theorem~7]{Ha}: a quasi-polynomial $\sum_\nu P_\nu(z)e^{\omega_\nu z}$ with $\sum_\nu(\deg P_\nu+1)=n$ has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$, where $\Delta=\max_\nu|\omega_\nu|$. Hence the case $l=1$ of Problem~1 holds with $\delta=0.025$, despite the remark in \cite{Na1}. Tijdeman's earlier result \cite[Theorem~2]{Ti}, as quoted in \cite[Theorem~A]{Ha}, gives $\delta\asymp n^{-2}$ for $l=1$. Rahman and Stankiewicz \cite{RS} improved several constants of \cite{Ha} by a factor of about $\sqrt2$; we did not find an improvement of Theorem~7 of \cite{Ha}.
+\end{itemize}
+For each fixed $n$, (P) holds with some $\delta_n>0$; for instance, Theorem~2 of \cite{KY} gives $\delta_n\asymp n^{-1/2}$. So Problem~1 is a question about uniformity in $n$. Khovanskii and Yakovenko \cite[\S3.4]{KY} remark that it is not clear whether the Chebyshev excess (the maximal number of zeros in a fixed domain minus $n-1$, for frequencies in a fixed compact set) increases to infinity as $n\to\infty$. A bound uniform in $n$ for this excess is necessary for (P). A recent unrefereed preprint \cite{Fr} counts zeros in discs with unspecified absolute factors in front of $n$; such bounds do not bear on Problem~1. We found no solution of Problem~1 in the literature, and it remains open.
+
+\subsection{Results}
+Our results concern three regimes: discs of radius $O(1)$ that contain $n$ zeros, configurations in which $n-1$ zeros are concentrated, and discs of radius $r\ge\eps n$. For a multiset $x=(x_1,\dots,x_n)$ of points of $\CC$ let
+\[
+\bar x=\frac1n\sum_{j=1}^nx_j,\qquad s(x)=\Bigl(\frac1n\sum_{j=1}^n|x_j-\bar x|^2\Bigr)^{1/2}
+\]
+be its centroid and its root-mean-square (RMS) spread. We say that $p$ vanishes on $x$ if every value $y$ is a zero of $p$ of order at least $\#\{j:x_j=y\}$.
+
+\begin{theoremA}[Theorem~\ref{thm:rms}, Corollary~\ref{cor:disc}]
+Let $n\ge2$ and $p\in\cE_n$. If $p$ vanishes on a multiset $x$ of $n$ points, then $s(x)>0.26$. In particular, every open disc of radius $0.26$ contains at most $n-1$ zeros of $p$.
+\end{theoremA}
+
+The disc statement is the case $l=1$ of Problem~1 with $\delta=0.26$; Hayman's Theorem~7 gives $0.025$. By a limiting argument it extends to Hayman's quasi-polynomials (Proposition~\ref{prop:quasi}). A refinement of the concentration argument gives $0.3358$ in place of $0.26$ (Theorem~\ref{thm:sun}).
+
+\begin{theoremB}[Theorems~\ref{thm:fold} and~\ref{thm:saddle}]
+Let $n\ge2$ and let $p\in\cE_n$ have a zero of order at least $n-1$ at $a$. Then the order is exactly $n-1$ and:
+\begin{enumerate}
+\item[(a)] $N_p(D(a,R))\le(n-1)+eR$ for every $R>0$; in particular $p$ has no zero in $D(a,1/e)$ other than $a$;
+\item[(b)] if $n\ge64$, then $p$ has no zero in $D(a,0.29\sqrt n)$ other than $a$;
+\item[(c)] if $n\ge117$, then $p$ has no zero in $D(a,n/40)$ other than $a$.
+\end{enumerate}
+\end{theoremB}
+
+For even $n$, the radius in (c) cannot be larger than the first positive zero $j_{(n-1)/2,1}=n/2+O(n^{1/3})$ of the Bessel function $J_{(n-1)/2}$ (Remark~\ref{rem:bessel}), so the order $n$ in (c) is sharp.
+
+\begin{theoremC}[Theorem~\ref{thm:cluster}, Corollary~\ref{cor:clusterP}]
+Let $n\ge2$ and let $p\in\cE_n$ vanish on a multiset $a=(a_1,\dots,a_{n-1})$ with centroid $\bar a$ and RMS spread $s_a=(\frac1{n-1}\sum_j|a_j-\bar a|^2)^{1/2}\le0.1$. Then
+\[
+N_p(D(\bar a,R))\le(n-1)+eR+0.28\qquad\text{for every }R>0 .
+\]
+Consequently $N_p(D(z_0,r))\le(n-1)+r/\delta$ with $\delta=0.1535$ for all discs with $|z_0-\bar a|\le r$.
+\end{theoremC}
+
+The refinement mentioned after Theorem~A replaces $0.28$ by $0.0904$ (Theorem~\ref{thm:cluster}(b)).
+
+\begin{theoremD}[Theorem~\ref{thm:turan}, Corollary~\ref{cor:eps}]
+For every $\eps>0$ there is $C(\eps)$ such that $N_p(D(z_0,r))\le(1+\eps)(n-1)+C(\eps)r$ for all $n$, $p\in\cE_n$, $z_0\in\CC$ and $r>0$. Consequently (P) holds for all $l\ge\eps n$, with a constant $\delta(\eps)>0$ in place of $\delta$.
+\end{theoremD}
+
+Theorems~A and~D leave open the range $2\le l<\eps n$ of Problem~1. The tool behind Theorems~A--C is the following reformulation of the zero condition.
+
+\begin{theoremE}[Theorem~\ref{thm:criterion}]
+Let $\lambda_1,\dots,\lambda_n\in\CC$ be distinct, $\Lambda=\diag(\lambda_1,\dots,\lambda_n)$, let $U$ be a Haar-distributed random unitary $n\times n$ matrix and $d_j=(U\Lambda U^*)_{jj}$. Some nonzero exponential sum $\sum_kc_ke^{i\lambda_kz}$ vanishes on a multiset $x=(x_1,\dots,x_n)$ if and only if
+\[
+\Phi_\Lambda(x):=\Ex\exp\Bigl(i\sum_{j=1}^nx_jd_j\Bigr)=0 .
+\]
+\end{theoremE}
+
+Theorem~E is a direct consequence of the Harish-Chandra--Itzykson--Zuber (HCIZ) formula \cite{HC,IZ}. Its value is that $\sum_jx_jd_j$ is a smooth function on the unitary group which, after centring, is small when $x$ is concentrated, so that concentration of measure applies.
+
+\smallskip
+\noindent\emph{Novelty.} The case $n=2$ (Proposition~\ref{prop:two}), the bounds for collinear spectra and for spectra of bounded path length (Section~\ref{sec:prelim}), and part~(i) of Theorem~\ref{thm:fold} are known. Theorem~\ref{thm:turan} is the intermediate inequality in Nazarov's proof of \cite[Lemma~4.2]{Na2}; Theorem~D is a routine consequence that we did not find stated, and for $\eps=1$ it is weaker than Voorhoeve's bound. The HCIZ identity is classical; its use as a zero criterion (Theorem~E) is, as far as we can tell, new as a stated tool, although it is immediate. Theorem~A, parts (a)--(c) of Theorem~B and Theorem~C are new as far as we can tell.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} contains reductions and the known elementary cases. Section~\ref{sec:turan} proves Theorem~D. Section~\ref{sec:hciz} proves Theorem~E and collects the moment and Lipschitz bounds used later. Theorem~A is proved in Section~\ref{sec:rms}, Theorem~B in Section~\ref{sec:fold} and Theorem~C in Section~\ref{sec:cluster}. Section~\ref{sec:open} discusses what is missing for Problem~1 and some numerical observations. The computer-assisted steps are evaluations of explicit elementary expressions in interval arithmetic; the scripts are described in Section~\ref{sec:code}.
+
+\section{Preliminaries and known elementary cases}\label{sec:prelim}
+
+\begin{lemma}\label{lem:distinct}
+\textup{(a)} Let $\mu_1,\dots,\mu_m\in\CC$ be distinct and $q(z)=\sum_{k=1}^mb_ke^{i\mu_kz}$ with $(b_1,\dots,b_m)\ne0$. Then every zero of $q$ has order at most $m-1$; in particular $q\not\equiv0$.
+
+\textup{(b)} Every $p\in\cE_n$ can be written as $p=\sum_{k=1}^nc_ke^{i\lambda_kz}$ with pairwise distinct $\lambda_k$ in the closed unit disc and $(c_1,\dots,c_n)\ne0$.
+\end{lemma}
+
+\begin{proof}
+(a) If $q$ vanished at $z_0$ to order at least $m$, then $0=q^{(r)}(z_0)=\sum_kb_ke^{i\mu_kz_0}(i\mu_k)^r$ for $0\le r<m$. The Vandermonde matrix $((i\mu_k)^r)$ is invertible, so all $b_ke^{i\mu_kz_0}$ would vanish. (b) Merge equal frequencies and discard vanishing coefficients; since $p\not\equiv0$, at least one term remains. Then add further distinct frequencies of the closed unit disc with coefficient $0$.
+\end{proof}
+
+\begin{lemma}\label{lem:PP}
+For every $\delta>0$, \textup{(P)} and \textup{(P$'$)} are equivalent.
+\end{lemma}
+
+\begin{proof}
+Assume (P$'$) and let $D=D(z_0,\delta l)$. The zeros of $p$ in $D$ are finitely many, so they lie in $D(z_0,r')$ for some $r'<\delta l$, and (P$'$) gives $N_p(D)\le(n-1)+r'/\delta<(n-1)+l$; since $N_p(D)$ is an integer, $N_p(D)\le l+n-2$. Conversely, assume (P) and let $r>0$, $l=\lceil r/\delta\rceil$. Then $D(z_0,r)\subset D(z_0,\delta l)$ and $N_p(D(z_0,r))\le l+n-2<(n-1)+r/\delta$.
+\end{proof}
+
+\subsection{Two terms} The case $n=2$ is elementary and known; we include it because it shows that $\delta\le\pi/2$ is necessary in Problem~1.
+
+\begin{proposition}\label{prop:two}
+For every $p\in\cE_2$ and every disc $D$ of radius $r$, $N_p(D)\le\lceil2r/\pi\rceil$. For $p(z)=\sin z$ and every $r>0$ there is a disc of radius $r$ with $N_p(D)=\lceil2r/\pi\rceil$. Consequently \textup{(P)} holds for $n=2$ if and only if $\delta\le\pi/2$.
+\end{proposition}
+
+\begin{proof}
+If $p$ has only one frequency after merging, it has no zeros. Otherwise $p(z)=c_2e^{i\lambda_2z}(1+(c_1/c_2)e^{i\mu z})$ with $c_1c_2\ne0$ and $\mu=\lambda_1-\lambda_2\ne0$, $|\mu|\le2$. The zeros are the points $z_*+2\pi k/\mu$, $k\in\mathbb Z$, for one solution $z_*$ of $e^{i\mu z}=-c_2/c_1$, and they are simple, because $p'=-i\mu c_2e^{i\lambda_2z}\ne0$ at each of them. So they form an arithmetic progression on a line with step $h=2\pi/|\mu|\ge\pi$. The line meets $D$ in an open segment of length at most $2r$; if it contains $m\ge1$ zeros, then $(m-1)h<2r$, so $m<2r/\pi+1$ and hence $m\le\lceil2r/\pi\rceil$. For $\sin z$ and $m=\lceil2r/\pi\rceil$, the zeros $0,\pi,\dots,(m-1)\pi$ have diameter $(m-1)\pi<2r$ and lie in $D((m-1)\pi/2,r)$. For (P) with $n=2$ we need $N_p(D)\le l$ for discs of radius $\delta l$: if $\delta\le\pi/2$ then $\lceil2\delta l/\pi\rceil\le l$, while for $\delta>\pi/2$ the disc $D(\pi/2,\delta)$ contains the zeros $0$ and $\pi$ of $\sin z$.
+\end{proof}
+
+With closed discs the threshold would be $\delta<\pi/2$. For $n=2$, Theorem~E reads as follows: with $x=(-h,h)$ one finds $\Phi_\Lambda(x)=\sin w/w$, $w=h(\lambda_2-\lambda_1)$, since $(U\Lambda U^*)_{22}-(U\Lambda U^*)_{11}=(\lambda_2-\lambda_1)(1-2|U_{12}|^2)$ and $|U_{12}|^2$ is uniform on $[0,1]$.
+
+\subsection{Collinear spectra} The following is Langer's lemma \cite{La} in the form of \cite[Lemma~1.3]{Na2}: if $0=\lambda_1<\lambda_2<\dots<\lambda_n=\lambda$ are real and $p(z)=\sum_kc_ke^{i\lambda_kz}\not\equiv0$, then every open vertical strip $\{x_0<\re z<x_0+\Delta\}$ contains at most $(n-1)+\lambda\Delta/(2\pi)$ zeros of $p$.
+
+\begin{corollary}\label{cor:collinear}
+If the frequencies of $p\in\cE_n$ lie on a segment of length at most $2$, then $N_p(D(z_0,r))\le(n-1)+2r/\pi$ for all $z_0\in\CC$ and $r>0$.
+\end{corollary}
+
+\begin{proof}
+Write $\lambda_k=\mu_0+e^{i\alpha}t_k$ with $t_k\in[0,\mu]$, $\mu\le2$. Then $p(z)=e^{i\mu_0z}q(e^{i\alpha}z)$ with $q(w)=\sum_kc_ke^{it_kw}$. After merging equal frequencies and multiplying by $e^{-iw\min_kt_k}$, Langer's lemma applies to $q$ with at most $n$ terms and spread at most $\mu$. The image of $D(z_0,r)$ under $z\mapsto e^{i\alpha}z$ is a disc of radius $r$, which lies in an open vertical strip of width $2r$. Hence $N_p(D(z_0,r))\le(n-1)+2r\mu/(2\pi)\le(n-1)+2r/\pi$.
+\end{proof}
+
+\begin{example}\label{ex:collinear}
+Let $n\ge2$, $h=2/(n-1)$ and $p_n(z)=e^{-iz}(e^{ihz}-1)^{n-1}$. Expanding the power shows $p_n\in\cE_n$ with the frequencies $-1+jh$, $0\le j\le n-1$. The zeros of $p_n$ are the points of $\pi(n-1)\mathbb Z$, each of order $n-1$. For every $\eps>0$ the disc $D(\pi(n-1)/2,\pi(n-1)/2+\eps)$ contains the zeros $0$ and $\pi(n-1)$, that is, $2(n-1)$ zeros, while Corollary~\ref{cor:collinear} allows $2(n-1)+2\eps/\pi$. So Corollary~\ref{cor:collinear} is sharp for every $n$. Taking $l=n-1$, we see that (P) fails for every $\delta>\pi/2$ and every $n\ge2$ (for $n=2$, $p_2=2i\sin z$).
+\end{example}
+
+For spectra that are not collinear, Theorem~2 of \cite{KY} (see Section~\ref{sec:known}) replaces the spread of the spectrum by the length $\mathcal L(\Lambda)$ of a shortest polygonal path through it. Its proof eliminates one exponential at a time by differentiation and pays the frequency shift at each step; the total shift is the length of a path through $\Lambda$, which is of order $\sqrt n$ for spectra spread over the unit disc.
+
+\section{The bound \texorpdfstring{$(1+\eps)(n-1)+C(\eps)r$}{(1+eps)(n-1)+C(eps)r}}\label{sec:turan}
+
+We use Tur\'an's lemma \cite{Tu1} in the form stated by Nazarov \cite[\S1.1, (1.2)]{Na2}.
+
+\begin{lemma}[Tur\'an]\label{lem:powersum}
+Let $z_1,\dots,z_n\in\CC$ with $|z_j|\ge1$, $b_1,\dots,b_n\in\CC$ and $S_k=\sum_{j=1}^nb_jz_j^k$. Then for every integer $m\ge0$
+\[
+|S_0|\le\Bigl(\frac{4e(m+n-1)}n\Bigr)^{n-1}\max_{m<k\le m+n}|S_k| .
+\]
+\end{lemma}
+
+The following interval version with complex exponents is stated in \cite[\S4.1]{Na2} with the remark that it follows by the same reasoning; we include the derivation.
+
+\begin{lemma}\label{lem:interval}
+Let $q(t)=\sum_{k=1}^nc_ke^{\alpha_kt}$ with $c_k,\alpha_k\in\CC$, let $J\subset I\subset\R$ be compact intervals with $|J|>0$, and let $\sigma=\max_k|\re\alpha_k|$. Then
+\[
+\sup_I|q|\le e^{\sigma|I|}\Bigl(\frac{4e|I|}{|J|}\Bigr)^{n-1}\sup_J|q| .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t_0\in I\setminus J$; replacing $q(t)$ by $q(-t)$ if necessary, we may assume that $J=[\alpha,\beta]$ with $t_0<\alpha$. Put $d=\alpha-t_0$, $h=\beta-\alpha$, $m=\max\{0,\lceil d(n-1)/h\rceil-1\}$, $\eta=(d+h)/(m+n)$ and $t_k=t_0+k\eta$. Then $t_{m+n}=\beta$, and $t_{m+1}\ge\alpha$ because $(m+1)h\ge d(n-1)$; so $t_{m+1},\dots,t_{m+n}\in J$. Moreover $m\le d(n-1)/h$, hence $m+n-1\le(n-1)(d+h)/h\le(n-1)|I|/|J|$. Apply Lemma~\ref{lem:powersum} to $\tilde q(t)=e^{\sigma t}q(t)$ with $z_k=e^{(\alpha_k+\sigma)\eta}$, $|z_k|\ge1$, and $b_k=c_ke^{(\alpha_k+\sigma)t_0}$, so that $S_j=\tilde q(t_j)$. This gives
+\[
+e^{\sigma t_0}|q(t_0)|\le\Bigl(\frac{4e|I|}{|J|}\Bigr)^{n-1}\max_{m<j\le m+n}e^{\sigma t_j}|q(t_j)|\le\Bigl(\frac{4e|I|}{|J|}\Bigr)^{n-1}e^{\sigma\beta}\sup_J|q|,
+\]
+and $\beta-t_0\le|I|$.
+\end{proof}
+
+\begin{theorem}\label{thm:turan}
+Let $p\in\cE_n$, $z_0\in\CC$, $r>0$ and $K>1$. Then
+\[
+N_p(D(z_0,r))\le\frac{(n-1)\log\bigl(2e(K+1)\bigr)+(K+1)r}{\log\bigl((K^2+1)/(2K)\bigr)} .
+\]
+\end{theorem}
+
+\begin{proof}
+This is the argument of Nazarov's proof of \cite[Lemma~4.2]{Na2} with $R=Kr$. Let $m=\max\{|p(z)|:|z-z_0|\le r\}>0$ and $M=\max\{|p(z)|:|z-z_0|\le R\}$.
+
+\emph{Tur\'an step.} For $|\zeta|=1$ the function $q(t)=p(z_0+t\zeta)=\sum_k(c_ke^{i\lambda_kz_0})e^{i\lambda_k\zeta t}$ has exponents with $|\re(i\lambda_k\zeta)|\le1$. Lemma~\ref{lem:interval} with $I=[-r,R]$ and $J=[-r,r]$ gives $|p(z_0+R\zeta)|\le e^{R+r}(2e(R+r)/r)^{n-1}m$, and by the maximum principle $M\le e^{(K+1)r}(2e(K+1))^{n-1}m$.
+
+\emph{Blaschke step.} Let $\xi_1,\dots,\xi_N$ be the zeros of $p$ in $D(z_0,r)$ and $b_j(z)=R(z-\xi_j)/(R^2-\overline{(\xi_j-z_0)}(z-z_0))$. Each $b_j$ is holomorphic near the closed disc $\overline{D}(z_0,R)$, has modulus $1$ on its boundary and a simple zero at $\xi_j$. So $p/\prod_jb_j$ is holomorphic there and bounded by $M$ on the boundary, whence $|p|\le M\prod_j|b_j|$ on $\overline D(z_0,R)$. For $|z-z_0|\le r$ put $Z=(z-z_0)/R$ and $\xi_j'=(\xi_j-z_0)/R$; then $|Z|,|\xi_j'|\le1/K$ and
+\[
+|b_j(z)|=\frac{|Z-\xi_j'|}{|1-\overline{\xi_j'}Z|}\le\frac{|Z|+|\xi_j'|}{1+|Z||\xi_j'|}\le\frac{2K}{K^2+1},
+\]
+where the first inequality follows from the identity $1-\frac{|a-b|^2}{|1-\bar ab|^2}=\frac{(1-|a|^2)(1-|b|^2)}{|1-\bar ab|^2}$ together with $|1-\bar ab|\le1+|a||b|$, and the second from the monotonicity of $(x+y)/(1+xy)$ in $x,y\in[0,1)$. Hence $m\le(2K/(K^2+1))^NM$.
+
+Combining the two steps and dividing by $m>0$ gives the claim.
+\end{proof}
+
+In the proof of \cite[Lemma~4.2]{Na2} the maximum of $|b_j|$ on the smaller disc is said to be equal to $2rR/(R^2+r^2)$, which should read ``at most''. The displayed final inequality there has the factor $\{\log(2rR/(R^2+r^2))\}^{-1}$, which is negative; the correct factor is $\{\log((R^2+r^2)/(2rR))\}^{-1}$, as above. Neither slip affects Nazarov's conclusion.
+
+\begin{corollary}\label{cor:eps}
+\textup{(a)} For $\eps>0$ let $K_\eps=2e^{2.8/\eps}$ and $C(\eps)=(K_\eps+1)/\log((K_\eps^2+1)/(2K_\eps))$. Then $N_p(D(z_0,r))\le(1+\eps)(n-1)+C(\eps)r$ for all $n$, $p\in\cE_n$, $z_0\in\CC$ and $r>0$.
+
+\textup{(b)} Let $\delta(\eps)=1/(2C(\eps/2))$. If $l\ge\eps n$, then $N_p(D)\le l+n-2$ for every $p\in\cE_n$ and every disc $D$ of radius $\delta(\eps)l$.
+\end{corollary}
+
+\begin{proof}
+(a) Let $g(K)=\log(2e(K+1))/\log((K^2+1)/(2K))$. For $K>2$,
+\[
+g(K)-1=\frac{\log(4e)+\log\frac{K(K+1)}{K^2+1}}{\log\frac{K^2+1}{2K}}<\frac{2.8}{\log(K/2)},
+\]
+because $\frac{K(K+1)}{K^2+1}=1+\frac{K-1}{K^2+1}\le1.21$, $\log(4e)+\log1.21<2.8$, and $\frac{K^2+1}{2K}>\frac K2$. With $K=K_\eps$ this gives $g(K_\eps)<1+\eps$, and Theorem~\ref{thm:turan} applies. (b) By (a), $N_p(D)\le(1+\eps/2)(n-1)+C(\eps/2)\delta(\eps)l=(n-1)+\frac\eps2(n-1)+\frac l2<(n-1)+l$, since $\frac\eps2(n-1)<\frac{\eps n}2\le\frac l2$. As $N_p(D)$ is an integer, $N_p(D)\le l+n-2$.
+\end{proof}
+
+\begin{remark}\label{rem:turan}
+(1) With $K=6$, Theorem~\ref{thm:turan} gives $N_p\le3.2319(n-1)+6.2167r$, which Nazarov rounds to $4(n-1)+7r$ \cite[Lemma~4.2]{Na2}. With $K=25$ it gives $N_p\le1.9591(n-1)+10.288r\le2(n-1)+10.3r$; here Voorhoeve's bound $2(n-1)+\frac4\pi r$ is better, so Corollary~\ref{cor:eps} is of interest only for $\eps<1$.
+
+(2) Since $2e(K+1)>(K^2+1)/(2K)$, the coefficient $g(K)$ of $n-1$ exceeds $1$ for every $K$. The coefficient of $r$ must therefore grow as $g(K)\to1$, and $C(\eps)$ grows exponentially in $1/\eps$. This loss is inherent in comparing a maximum on a small disc with a maximum on a large one, and it is the reason why this method alone does not reach (P).
+\end{remark}
+
+\section{The HCIZ criterion}\label{sec:hciz}
+
+\subsection{Divided differences}
+For an entire function $f$, an integer $m\ge1$ and $z_1,\dots,z_m\in\CC$ let
+\[
+f[z_1,\dots,z_m]=\int_{\Sigma_m}f^{(m-1)}(t_1z_1+\dots+t_mz_m)\dd t,\qquad\Sigma_m=\Bigl\{t\in[0,1]^m:\sum_kt_k=1\Bigr\},
+\]
+where $\dd t=\dd t_1\cdots\dd t_{m-1}$, so that $\int_{\Sigma_m}\dd t=1/(m-1)!$; for $m=1$, $f[z_1]=f(z_1)$. We use the following standard facts \cite{dB}.
+\begin{itemize}
+\item[(D1)] $f[z_1,\dots,z_m]$ is linear in $f$, symmetric in the $z_k$, and an entire function of $(z_1,\dots,z_m)\in\CC^m$; moreover $f[z,\dots,z]=f^{(m-1)}(z)/(m-1)!$.
+\item[(D2)] If $z_1,\dots,z_m$ are distinct, then $f[z_1,\dots,z_m]=\sum_kf(z_k)\prod_{j\ne k}(z_k-z_j)^{-1}$ (Hermite--Genocchi formula).
+\item[(D3)] $f[z_1,\dots,z_m]=\frac1{2\pi i}\oint_\Gamma f(\zeta)\prod_k(\zeta-z_k)^{-1}\dd\zeta$ for every positively oriented circle $\Gamma$ enclosing $z_1,\dots,z_m$.
+\item[(D4)] $f[z_1,\dots,z_m,z]=f[z_1,\dots,z_{m+1}]+(z-z_{m+1})f[z_1,\dots,z_{m+1},z]$ for all $m\ge0$ and all $z,z_1,\dots,z_{m+1}\in\CC$.
+\end{itemize}
+(D1) follows from the definition. For distinct nodes, (D3) follows from (D2) and the residue theorem; both sides of (D3) are continuous in the nodes inside $\Gamma$, which gives the general case. (D4) follows from (D3) and $\frac1{\zeta-z}-\frac1{\zeta-z_{m+1}}=\frac{z-z_{m+1}}{(\zeta-z)(\zeta-z_{m+1})}$.
+
+\begin{lemma}[Newton--Hermite]\label{lem:newton}
+Let $f$ be entire, $x=(x_1,\dots,x_n)\in\CC^n$ and $\pi_j(z)=\prod_{i\le j}(z-x_i)$. Then
+\begin{equation}\label{eq:newton}
+f(z)=\sum_{j=1}^nf[x_1,\dots,x_j]\,\pi_{j-1}(z)+\pi_n(z)\,f[x_1,\dots,x_n,z]\qquad(z\in\CC),
+\end{equation}
+and $f$ vanishes on the multiset $x$ if and only if $f[x_1,\dots,x_j]=0$ for $j=1,\dots,n$.
+\end{lemma}
+
+\begin{proof}
+For $n=1$, \eqref{eq:newton} is (D4) with $m=0$; the induction step from $n$ to $n+1$ is (D4) with $m=n$, applied to the last term. If all $f[x_1,\dots,x_j]$ vanish, then $f=\pi_n\cdot g$ with $g$ entire. Conversely, let $j_0$ be the smallest $j$ with $f[x_1,\dots,x_j]\ne0$. By \eqref{eq:newton}, $f=\pi_{j_0-1}h$ with $h$ entire and $h(x_{j_0})=f[x_1,\dots,x_{j_0}]\ne0$. So the order of the zero of $f$ at $y=x_{j_0}$ equals $\#\{i<j_0:x_i=y\}<\#\{i\le n:x_i=y\}$, and $f$ does not vanish on $x$.
+\end{proof}
+
+\subsection{The HCIZ formula with complex arguments}
+For $a\in\CC^n$ let $\Delta(a)=\prod_{j<k}(a_k-a_j)$, let $U$ be a Haar-distributed random matrix in the unitary group $U(n)$, and put
+\[
+H(a,b)=\Ex\exp\Bigl(\sum_{j,k=1}^na_jb_k|U_{jk}|^2\Bigr)\qquad(a,b\in\CC^n).
+\]
+For diagonal matrices $A=\diag(a)$ and $B=\diag(b)$ one has $\tr(AUBU^*)=\sum_{j,k}a_jb_k|U_{jk}|^2$.
+
+\begin{lemma}\label{lem:hciz}
+For all $a,b\in\CC^n$,
+\[
+\Delta(a)\Delta(b)H(a,b)=c_n\det\bigl[e^{a_jb_k}\bigr]_{j,k=1}^n,\qquad c_n=\prod_{p=1}^{n-1}p! .
+\]
+\end{lemma}
+
+\begin{proof}
+For real $a,b$ with distinct entries this is the HCIZ formula \cite{HC,IZ}, in the form \cite[(1.3)]{McS}; the ordering of the entries is irrelevant, since permuting the entries of $a$ (or of $b$) multiplies both sides by the sign of the permutation. By continuity the identity holds on $\R^{2n}$. The integrand defining $H$ is entire in $(a,b)$ and locally uniformly bounded, so $H$ is entire on $\CC^{2n}$, and so is the difference of the two sides. An entire function on $\CC^{2n}$ that vanishes on $\R^{2n}$ vanishes identically, because all its partial derivatives at a real point are derivatives along real directions. (Harish-Chandra's formula is in fact valid on the complexified Cartan subalgebra; see \cite[(1.2)]{McS}.)
+\end{proof}
+
+\subsection{The criterion}
+Let $\lambda=(\lambda_1,\dots,\lambda_n)$ have distinct entries, $\Lambda=\diag(\lambda)$, $f_k(z)=e^{i\lambda_kz}$ and $d_j=(U\Lambda U^*)_{jj}=\sum_k|U_{jk}|^2\lambda_k$. As in Theorem~E, put
+\[
+\Phi_\Lambda(x)=\Ex\exp\Bigl(i\sum_{j=1}^nx_jd_j\Bigr)=H(ix,\lambda)\qquad(x\in\CC^n).
+\]
+For $x\in\CC^n$ let $N(x)$ be the $n\times n$ matrix with entries $N(x)_{jk}=f_k[x_1,\dots,x_j]$, and $G(x)=\det N(x)$. By (D1), $G$ is entire on $\CC^n$.
+
+\begin{theorem}\label{thm:criterion}
+\textup{(a)} $\Phi_\Lambda=\kappa_\Lambda G$ on $\CC^n$, where $\kappa_\Lambda=c_n\,i^{-n(n-1)/2}/\Delta(\lambda)\ne0$.
+
+\textup{(b)} For $c\in\CC^n$, the function $p_c=\sum_kc_kf_k$ vanishes on the multiset $x$ if and only if $N(x)c=0$.
+
+\textup{(c)} Some $p_c$ with $c\ne0$ vanishes on $x$ if and only if $\Phi_\Lambda(x)=0$.
+\end{theorem}
+
+\begin{proof}
+(a) Let $x$ have distinct entries and $F(x)=[f_k(x_j)]_{j,k}$. By (D2), $N(x)=L(x)F(x)$, where $L(x)$ is lower triangular with diagonal entries $\prod_{i<j}(x_j-x_i)^{-1}$; hence $G(x)=\det F(x)/\Delta(x)$. Lemma~\ref{lem:hciz} with $a=ix$ and $b=\lambda$ gives $\Delta(ix)\Delta(\lambda)\Phi_\Lambda(x)=c_n\det F(x)$, and $\Delta(ix)=i^{n(n-1)/2}\Delta(x)$. So $\Phi_\Lambda(x)=\kappa_\Lambda G(x)$. Both sides are entire, and $x$ with distinct entries are dense. (b) By linearity, $(N(x)c)_j=p_c[x_1,\dots,x_j]$; apply Lemma~\ref{lem:newton}. (c) By (b), such a $c$ exists if and only if $N(x)$ is singular, that is, $G(x)=0$; and $p_c\not\equiv0$ for $c\ne0$ by Lemma~\ref{lem:distinct}(a).
+\end{proof}
+
+\begin{remark}\label{rem:criterion}
+(1) By Lemma~\ref{lem:distinct}(b), every $p\in\cE_n$ is of the form $p_c$, $c\ne0$, for some $\lambda$ with distinct entries in the closed unit disc. So if $p\in\cE_n$ vanishes on $x$, then $\Phi_\Lambda(x)=0$ for such a $\lambda$.
+
+(2) Since $\sum_jd_j=\tr\Lambda=n\bar\lambda$, where $\bar\lambda=\frac1n\sum_k\lambda_k$, we have $\sum_jx_jd_j=n\bar x\bar\lambda+\sum_j(x_j-\bar x)d_j$, and therefore
+\begin{equation}\label{eq:centred}
+\Phi_\Lambda(x)=e^{in\bar x\bar\lambda}\,\Ex e^{iY},\qquad Y=\sum_j(x_j-\bar x)d_j .
+\end{equation}
+\end{remark}
+
+\begin{lemma}\label{lem:factor}
+Let $\lambda$ have distinct entries, $a=(a_1,\dots,a_{n-1})\in\CC^{n-1}$, and $g(w)=\Phi_\Lambda(a_1,\dots,a_{n-1},w)$. If $g\not\equiv0$, then the functions $p_c$, $c\ne0$, that vanish on $a$ are the nonzero multiples of a single function, and each of them satisfies
+\[
+p_c(w)=C\prod_{j=1}^{n-1}(w-a_j)\;g(w)\qquad(w\in\CC)
+\]
+with a constant $C\ne0$.
+\end{lemma}
+
+\begin{proof}
+Let $N_a$ be the $(n-1)\times n$ matrix formed by the first $n-1$ rows of $N(a,w)$; it does not depend on $w$. Expanding $G(a,w)$ along the last row gives $G(a,w)=\sum_kC_kf_k[a_1,\dots,a_{n-1},w]$, where the cofactors $C_k$ do not depend on $w$. Since $G(a,\cdot)=g/\kappa_\Lambda\not\equiv0$, the vector $C=(C_k)$ is nonzero, so $N_a$ has rank $n-1$ and its kernel is one-dimensional. Moreover $N_aC=0$, since $\sum_kC_kf_k[a_1,\dots,a_j]$ is the determinant of a matrix with two equal rows. By Lemma~\ref{lem:newton} (with $n-1$ nodes), $p_c$ vanishes on $a$ if and only if $N_ac=0$, that is, $c\in\CC C$. For $q=p_C$, \eqref{eq:newton} with the nodes $a_1,\dots,a_{n-1}$ gives
+\[
+q(w)=\prod_{j<n}(w-a_j)\,q[a_1,\dots,a_{n-1},w]=\prod_{j<n}(w-a_j)\,G(a,w)=\kappa_\Lambda^{-1}\prod_{j<n}(w-a_j)\,g(w).\qedhere
+\]
+\end{proof}
+
+\subsection{Moments and a Lipschitz bound}
+For $w\in\CC^n$ we write $\|w\|=(\sum_j|w_j|^2)^{1/2}$ and $\|A\|_\HS=(\tr AA^*)^{1/2}$.
+
+\begin{lemma}\label{lem:moments}
+Let $n\ge2$, $\lambda\in\CC^n$ with $|\lambda_k|\le1$, $\Lambda=\diag(\lambda)$, and $w\in\CC^n$ with $\sum_jw_j=0$ and $\|w\|^2\le ns^2$. For $V\in U(n)$ put $Y(V)=\sum_jw_j(V\Lambda V^*)_{jj}=\tr(WV\Lambda V^*)$, $W=\diag(w)$. Then:
+\begin{enumerate}
+\item[(a)] if $U$ is Haar-distributed, $\Ex Y(U)=0$ and $\Ex|Y(U)|^2=\|w\|^2\sum_k|\lambda_k-\bar\lambda|^2/(n^2-1)\le\frac43s^2$;
+\item[(b)] $|Y(V)-Y(V')|\le2\sqrt n\,s\,\|V-V'\|_\HS$ for $V,V'\in U(n)$;
+\item[(c)] $Y(\omega V)=Y(V)$ for $|\omega|=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $W_{jk}=|U_{jk}|^2$ and $\mu_k=\lambda_k-\bar\lambda$. Since $\sum_kW_{jk}=1$ and $\sum_jw_j=0$, we have $Y=\sum_{j,k}w_jW_{jk}\mu_k$. Each row of $U$ is uniformly distributed on the unit sphere of $\CC^n$, so $(W_{j1},\dots,W_{jn})$ is uniformly distributed on the simplex, and the same holds for columns. Hence $\Ex W_{jk}=\frac1n$, $\Ex W_{jk}^2=\frac2{n(n+1)}$, and $\Ex W_{jk}W_{j'k'}=\frac1{n(n+1)}$ if exactly one of $j=j'$, $k=k'$ holds. For fixed $j\ne j'$ and $k$, the $n-1$ values $\Ex W_{jk}W_{j'k'}$, $k'\ne k$, are equal by invariance of the Haar measure under permutation matrices, and $\sum_{k'}\Ex W_{jk}W_{j'k'}=\Ex W_{jk}=\frac1n$; this yields $\Ex W_{jk}W_{j'k'}=\frac1{n^2-1}$ for $j\ne j'$, $k\ne k'$. Now $\Ex Y=\frac1n\sum_jw_j\sum_k\mu_k=0$. Using $\sum_{j\ne j'}w_j\bar w_{j'}=-\|w\|^2$ and $\sum_{k\ne k'}\mu_k\bar\mu_{k'}=-\|\mu\|^2$,
+\[
+\Ex|Y|^2=\|w\|^2\|\mu\|^2\Bigl(\frac2{n(n+1)}-\frac2{n(n+1)}+\frac1{n^2-1}\Bigr)=\frac{\|w\|^2\|\mu\|^2}{n^2-1}.
+\]
+Finally $\|\mu\|^2\le\sum_k|\lambda_k|^2\le n$ and $n^2/(n^2-1)\le\frac43$.
+(b) $V\Lambda V^*-V'\Lambda V'^*=(V-V')\Lambda V^*+V'\Lambda(V-V')^*$; use $|\tr(WA)|\le\|W\|_\HS\|A\|_\HS$, $\|W\|_\HS=\|w\|\le\sqrt n\,s$, and $\|BC\|_\HS\le\min\{\|B\|_\HS\|C\|_{\mathrm{op}},\|B\|_{\mathrm{op}}\|C\|_\HS\}$. (c) is clear.
+\end{proof}
+
+\section{Theorem A: the radius \texorpdfstring{$0.26$}{0.26}}\label{sec:rms}
+
+For $s>0$ let $v=\frac43s^2$, $m_1=\sqrt v$ and, for $t>0$,
+\begin{equation}\label{eq:tau}
+\tau_s(t)=\min\Bigl\{1,\ \frac v{t^2},\ \exp\Bigl(-\frac{(t-m_1)_+^2}{48s^2}\Bigr)\Bigr\},
+\end{equation}
+\begin{equation}\label{eq:betaB}
+\beta(s)=1-\frac v2-\int_0^\infty(e^t-1-t)\,\tau_s(t)\dd t,\qquad B_2(s)=1+\int_0^\infty e^t\,\tau_s(t)\dd t .
+\end{equation}
+
+\begin{lemma}\label{lem:values}
+$\beta(0.26)>0.1273$; $\beta(0.1)>0.9755$ and $B_2(0.1)<1.2856$; $\beta(0.05)>0.9965$ and $B_2(0.05)<1.1247$.
+\end{lemma}
+
+\begin{proof}
+The integrals are evaluated in interval arithmetic: the parts where $\tau_s=1$ or $\tau_s\le v/t^2$ in closed form or by series with explicit tail bounds, the part where the Gaussian factor is used by upper Riemann sums of monotone integrands, and the tail beyond $t=40$ by $\int_{40}^\infty e^{-t}\dd t$ (Section~\ref{sec:code}).
+\end{proof}
+
+\begin{lemma}\label{lem:conc}
+Let $n$, $\lambda$, $w$ and $s$ be as in Lemma~\ref{lem:moments}, let $U$ be Haar-distributed and $Y=Y(U)$. Then $\Pmeas(|Y|>t)\le\tau_s(t)$ for all $t>0$. Consequently
+\[
+|\Ex e^{iY}|\ge\beta(s)\qquad\text{and}\qquad\Ex e^{|Y|}\le B_2(s).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:moments}(a) and Chebyshev's inequality, $\Pmeas(|Y|>t)\le v/t^2$. By Lemma~\ref{lem:moments}(b), $|Y|$ is $L$-Lipschitz on $U(n)$ with respect to the Hilbert--Schmidt metric, with $L=2\sqrt n\,s$. The concentration inequality of Meckes and Meckes \cite[Corollary~17]{MM} gives $\Pmeas(|Y|\ge\Ex|Y|+t)\le\exp(-nt^2/(12L^2))=\exp(-t^2/(48s^2))$ for $t>0$. Since $\Ex|Y|\le(\Ex|Y|^2)^{1/2}\le m_1$, this gives the third bound in \eqref{eq:tau}.
+
+For $y\in\CC$ we have $|e^{iy}-1-iy+y^2/2|\le\psi(|y|)$ with $\psi(t)=e^t-1-t-t^2/2$. Since $\Ex Y=0$ and $|\Ex Y^2|\le\Ex|Y|^2\le v$,
+\[
+|\Ex e^{iY}|\ge1-\frac v2-\Ex\psi(|Y|)=1-\frac v2-\int_0^\infty\psi'(t)\Pmeas(|Y|>t)\dd t\ge\beta(s),
+\]
+because $\psi'(t)=e^t-1-t\ge0$. Similarly $\Ex e^{|Y|}=1+\int_0^\infty e^t\Pmeas(|Y|>t)\dd t\le B_2(s)$.
+\end{proof}
+
+\begin{theorem}\label{thm:rms}
+Let $n\ge2$, let $\lambda\in\CC^n$ have distinct entries with $|\lambda_k|\le1$, and let $x\in\CC^n$ with $s(x)\le0.26$. Then $|\Phi_\Lambda(x)|>0.127\,|e^{in\bar x\bar\lambda}|>0$. Consequently, no $p\in\cE_n$ vanishes on a multiset $x$ of $n$ points with $s(x)\le0.26$.
+\end{theorem}
+
+\begin{proof}
+Let $w_j=x_j-\bar x$. Then $\sum_jw_j=0$ and $\|w\|^2=ns(x)^2\le n(0.26)^2$. By \eqref{eq:centred}, $\Phi_\Lambda(x)=e^{in\bar x\bar\lambda}\Ex e^{iY}$ with $Y$ as in Lemma~\ref{lem:moments}, and Lemmas~\ref{lem:conc} and~\ref{lem:values} with $s=0.26$ give $|\Ex e^{iY}|\ge\beta(0.26)>0.127$. The second statement follows from Remark~\ref{rem:criterion}(1).
+\end{proof}
+
+\begin{corollary}\label{cor:disc}
+Let $n\ge1$ and $p\in\cE_n$. Every open disc of radius $0.26$ contains at most $n-1$ zeros of $p$.
+\end{corollary}
+
+\begin{proof}
+For $n=1$ there are no zeros. If $x_1,\dots,x_n$ are zeros of $p$ in $D(z_0,0.26)$, listed with multiplicity, then $p$ vanishes on $x$ and $s(x)^2\le\frac1n\sum_j|x_j-z_0|^2<0.26^2$, contradicting Theorem~\ref{thm:rms}.
+\end{proof}
+
+\begin{corollary}\label{cor:further}
+Let $n\ge2$ and let $p\in\cE_n$ vanish on $a=(a_1,\dots,a_{n-1})$, with centroid $\bar a$ and $s_a=(\frac1{n-1}\sum_j|a_j-\bar a|^2)^{1/2}$. If $p$ vanishes on $(a_1,\dots,a_{n-1},w)$, then
+\[
+\frac{n-1}n\,s_a^2+\frac{n-1}{n^2}\,|w-\bar a|^2>0.26^2 .
+\]
+In particular, if $a_1=\dots=a_{n-1}$, then $p$ has no zero other than $a_1$ in $D(a_1,0.26\,n/\sqrt{n-1})$; and if $s_a\le0.1$, then $N_p(D(\bar a,0.24\sqrt n))=n-1$.
+\end{corollary}
+
+\begin{proof}
+For $x=(a_1,\dots,a_{n-1},w)$ we have $\bar x=\bar a+(w-\bar a)/n$, and a direct computation gives $s(x)^2=\frac{n-1}ns_a^2+\frac{n-1}{n^2}|w-\bar a|^2$; apply Theorem~\ref{thm:rms}. If $s_a\le0.1$, then $|a_j-\bar a|\le0.1\sqrt{n-1}$ for all $j$, so all $a_j$ lie in $D=D(\bar a,0.24\sqrt n)$. If $N_p(D)\ge n$, then $p$ vanishes on $(a_1,\dots,a_{n-1},w)$ for some $w\in D$, and the inequality gives $|w-\bar a|^2>0.0576\,n^2/(n-1)>0.0576\,n$, a contradiction.
+\end{proof}
+
+Hayman's Theorem~7 \cite{Ha} is stated for quasi-polynomials. Corollary~\ref{cor:disc} extends to them by a limiting argument.
+
+\begin{proposition}\label{prop:quasi}
+Let $y(z)=\sum_\nu P_\nu(z)e^{i\omega_\nu z}\not\equiv0$, where the $\omega_\nu$ are distinct points of the closed unit disc, the $P_\nu$ are polynomials and $\sum_\nu(\deg P_\nu+1)\le n$. Then every open disc of radius $0.26$ contains at most $n-1$ zeros of $y$.
+\end{proposition}
+
+\begin{proof}
+For $\omega$ in the closed unit disc, $j\ge0$ and small $h>0$, let $\omega_k=(1-kh)\omega$ if $\omega\ne0$ and $\omega_k=kh$ if $\omega=0$ ($0\le k\le j$); these are distinct points of the closed unit disc. Let $E_z(\zeta)=e^{i\zeta z}$. By (D1), $E_z[\omega_0,\dots,\omega_j]=\int_{\Sigma_{j+1}}(iz)^je^{iz\sum_kt_k\omega_k}\dd t\to(iz)^je^{i\omega z}/j!$ as $h\to0$, locally uniformly in $z$, and by (D2) the left side is a linear combination of $e^{i\omega_kz}$, $0\le k\le j$. Applying this to each monomial of each $P_\nu$, we obtain $y_h\in\cE_n$ (for small $h$ the nodes belonging to different $\nu$ are distinct, and $y_h\not\equiv0$) with $y_h\to y$ locally uniformly. Suppose that $y$ has $n$ zeros in $D(z_0,0.26)$. They lie in $D(z_0,r')$ for some $r'<0.26$; choose $r''\in(r',0.26)$ such that $y$ has no zeros on $|z-z_0|=r''$. By Hurwitz's theorem, $y_h$ has at least $n$ zeros in $D(z_0,r'')$ for small $h$, contradicting Corollary~\ref{cor:disc}.
+\end{proof}
+
+\subsection{A refinement through the special unitary group}
+The concentration inequality used above rests on the logarithmic Sobolev inequality on $U(n)$ with constant $6/n$ \cite[Theorem~15]{MM}. Since $Y(\omega V)=Y(V)$, we may instead average over $SU(n)$, where the constant is $2/n$. We follow the conventions of \cite[Appendix]{MM}: a probability space $(X,d,\mu)$ satisfies a logarithmic Sobolev inequality with constant $C$ if $\mathrm{Ent}_\mu(f^2)\le2C\int|\nabla f|^2\dd\mu$ for all locally Lipschitz $f$, where $|\nabla f|(x)=\limsup_{y\to x}|f(y)-f(x)|/d(x,y)$. Such an inequality implies the Poincar\'e inequality $\operatorname{Var}_\mu(f)\le C\int|\nabla f|^2\dd\mu$, and, by the Herbst argument \cite[Theorem~5.3]{Le}, $\int e^{\theta(f-\int f\dd\mu)}\dd\mu\le e^{C\theta^2L^2/2}$ for $\theta\in\R$ if $|\nabla f|\le L$.
+
+\begin{proposition}\label{prop:sun}
+Let $n$, $\lambda$, $w$, $s$ and $Y$ be as in Lemma~\ref{lem:moments}, and let $U$ be Haar-distributed in $U(n)$. Then:
+\begin{enumerate}
+\item[(a)] $\Ex\exp(\theta\re(\omega Y(U)))\le e^{4\theta^2s^2}$ for all $\theta\in\R$ and $|\omega|=1$; in particular, $\Ex e^{-\im Y(U)}\le e^{4s^2}$ and $\Ex e^{-2\im Y(U)}\le e^{16s^2}$;
+\item[(b)] $\Ex|Y(U)|^4\le(\kappa^2+32\kappa)s^4$, where $\kappa=\Ex|Y(U)|^2/s^2\le\frac43$;
+\item[(c)] $|\Ex e^{iY(U)}-1|\le B(s):=\frac{10}3s^2\bigl(1+e^{16s^2}\bigr)^{1/2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $V$ be Haar-distributed in $SU(n)$ and $\vartheta$ uniformly distributed in $[0,2\pi/n]$, independent of $V$. By \cite[Lemma~16]{MM}, $e^{i\vartheta}V$ is Haar-distributed in $U(n)$, so by Lemma~\ref{lem:moments}(c), $Y(U)$ has the same distribution as $Y(V)$. By \cite[proof of Theorem~15]{MM} (which uses the Bakry--\'Emery criterion), $SU(n)$ with the Hilbert--Schmidt metric satisfies a logarithmic Sobolev inequality with constant $2/n$.
+
+By Lemma~\ref{lem:moments}(b), the restrictions to $SU(n)$ of the real functions $\re(\omega Y)$ and $|Y|^2$ satisfy $|\nabla\re(\omega Y)|\le2\sqrt n\,s$ and $|\nabla|Y|^2|\le4\sqrt n\,s|Y|$ with respect to the Hilbert--Schmidt metric; for the second, use $\bigl||Y(V')|^2-|Y(V)|^2\bigr|\le(|Y(V')|+|Y(V)|)\,|Y(V')-Y(V)|$.
+
+(a) By the Herbst argument with $C=2/n$ and $L=2\sqrt n\,s$, using $\Ex\re(\omega Y)=0$, we get $\Ex e^{\theta\re(\omega Y)}\le e^{4\theta^2s^2}$. Take $\omega=i$ and $\theta=1,2$.
+
+(b) By the Poincar\'e inequality, $\operatorname{Var}|Y|^2\le\frac2n\Ex(16ns^2|Y|^2)=32s^2\Ex|Y|^2$, so $\Ex|Y|^4\le(\Ex|Y|^2)^2+32s^2\Ex|Y|^2$. Moreover $\kappa\le\frac43$ by Lemma~\ref{lem:moments}(a).
+
+(c) For $y\in\CC$, $e^{iy}-1-iy=-y^2\int_0^1(1-t)e^{ity}\dd t$, so $|e^{iy}-1-iy|\le\frac12|y|^2e^{(-\im y)_+}$. Since $\Ex Y=0$, the Cauchy--Schwarz inequality and $e^{2(-\im y)_+}\le1+e^{-2\im y}$ give
+\[
+|\Ex e^{iY}-1|\le\tfrac12\bigl(\Ex|Y|^4\bigr)^{1/2}\bigl(1+\Ex e^{-2\im Y}\bigr)^{1/2}\le\tfrac12\sqrt{\tfrac{16}9+\tfrac{128}3}\;s^2\bigl(1+e^{16s^2}\bigr)^{1/2},
+\]
+and $\frac12\sqrt{16/9+128/3}=\frac{10}3$.
+\end{proof}
+
+\begin{theorem}\label{thm:sun}
+Theorem~\ref{thm:rms}, Corollary~\ref{cor:disc} and the displayed inequality of Corollary~\ref{cor:further} hold with $0.3358$ in place of $0.26$; more precisely, if $s(x)\le0.3358$, then $|e^{-in\bar x\bar\lambda}\Phi_\Lambda(x)-1|<0.99978$.
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:sun}(c) with $s=0.3358$ to the $Y$ of \eqref{eq:centred}; $B(0.3358)<0.99978$ (Section~\ref{sec:code}). The corollaries follow as before.
+\end{proof}
+
+With the constant $6/n$ in place of $2/n$, the argument of Proposition~\ref{prop:sun} gives a radius smaller than $0.26$; this is why we kept Lemma~\ref{lem:conc}, whose tail bound also gives the estimate $\Ex e^{|Y|}\le B_2(s)$ used in Section~\ref{sec:cluster}.
+
+\section{Theorem B: an \texorpdfstring{$(n-1)$}{(n-1)}-fold zero}\label{sec:fold}
+
+\begin{theorem}\label{thm:fold}
+Let $n\ge2$ and let $p\in\cE_n$ have a zero of order at least $n-1$ at $a$. Then:
+\begin{enumerate}
+\item[(i)] $p$ has $n$ distinct frequencies $\lambda_1,\dots,\lambda_n$, all with nonzero coefficients, the zero at $a$ has order exactly $n-1$, and
+\[
+p(a+u)=C\,u^{n-1}\varphi(u),\qquad\varphi(u)=\Ex e^{iu\langle t,\lambda\rangle},
+\]
+where $C\ne0$ and $t$ is uniformly distributed on the simplex $\Sigma_n$;
+\item[(ii)] $N_p(D(a,R))\le(n-1)+eR$ for every $R>0$; in particular, $p$ has no zero other than $a$ in $D(a,1/e)$;
+\item[(iii)] if $n\ge64$, then $|e^{-iu\bar\lambda}\varphi(u)-1|<0.0755$ for $|u|<0.29\sqrt n$; in particular, $p$ has no zero other than $a$ in $D(a,0.29\sqrt n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:distinct}(a), after merging equal frequencies $p$ must have $n$ distinct frequencies with nonzero coefficients, and the order of the zero is at most $n-1$. Let $b_k=c_ke^{i\lambda_ka}$ and $q(u)=p(a+u)=\sum_kb_ke^{i\lambda_ku}$. The conditions $q^{(r)}(0)=\sum_kb_k(i\lambda_k)^r=0$, $0\le r\le n-2$, form a Vandermonde system of rank $n-1$, whose solutions are the multiples of $b_k^*=\prod_{j\ne k}(\lambda_k-\lambda_j)^{-1}$: indeed $\sum_k\lambda_k^rb_k^*$ is the divided difference of $\zeta^r$ at $\lambda_1,\dots,\lambda_n$, which vanishes for $r\le n-2$ by (D1) and (D2). With $E_u(\zeta)=e^{iu\zeta}$, (D2) and (D1) give
+\[
+q(u)=C'E_u[\lambda_1,\dots,\lambda_n]=C'\int_{\Sigma_n}(iu)^{n-1}e^{iu\langle t,\lambda\rangle}\dd t=\frac{C'i^{n-1}}{(n-1)!}\,u^{n-1}\varphi(u),
+\]
+since the uniform distribution on $\Sigma_n$ has density $(n-1)!$ with respect to $\dd t$.
+
+(ii) We have $\varphi(0)=1$ and $|\varphi(u)|\le e^{|u|}$. By Jensen's formula on the circle $|u|=eR$, $\varphi$ has at most $\log e^{eR}=eR$ zeros in $D(0,R)$. If $R<1/e$, this number is $0$.
+
+(iii) Let $\mu_k=\lambda_k-\bar\lambda$, so that $\sum_k\mu_k=0$, $|\mu_k|\le2$ and $\sum_k|\mu_k|^2\le\sum_k|\lambda_k|^2\le n$, and let $\varphi_0(u)=e^{-iu\bar\lambda}\varphi(u)=\Ex e^{iu\langle t,\mu\rangle}$. Fix $u$ with $0<r=|u|<c\sqrt n$, where $c=0.29$, and put $\rho=(n-1)/r$; then $\rho>2$ because $2c\sqrt n<n-1$ for $n\ge3$. By (D1) and (D3),
+\[
+\varphi_0(u)=(n-1)!\,(iu)^{1-n}E_u[\mu_1,\dots,\mu_n]=(n-1)!\,(iu)^{1-n}\,\frac1{2\pi i}\oint_{|\zeta|=\rho}\frac{e^{iu\zeta}\dd\zeta}{\prod_k(\zeta-\mu_k)} .
+\]
+For $|\zeta|=\rho$ we have $\prod_k(\zeta-\mu_k)=\zeta^ne^{-h(\zeta)}$ with $h(\zeta)=\sum_k\sum_{j\ge2}(\mu_k/\zeta)^j/j$, because $\sum_k\mu_k=0$; hence
+\[
+|h(\zeta)|\le\sum_k\frac{|\mu_k|^2}{2\rho^2(1-2/\rho)}\le\frac n{2\rho^2(1-2/\rho)}=\frac{nr^2}{2(n-1)^2\bigl(1-2r/(n-1)\bigr)}=:H .
+\]
+Since $\frac1{2\pi i}\oint_{|\zeta|=\rho}e^{iu\zeta}\zeta^{-n}\dd\zeta=(iu)^{n-1}/(n-1)!$, we get
+\[
+\varphi_0(u)-1=(n-1)!\,(iu)^{1-n}\,\frac1{2\pi i}\oint_{|\zeta|=\rho}e^{iu\zeta}\zeta^{-n}\bigl(e^{h(\zeta)}-1\bigr)\dd\zeta,
+\]
+and, using $\frac1{2\pi}\int_0^{2\pi}|e^{iu\rho e^{i\theta}}|\dd\theta=I_0(r\rho)$ and $r\rho=n-1$,
+\[
+|\varphi_0(u)-1|\le(n-1)!\,(n-1)^{1-n}I_0(n-1)\,(e^H-1).
+\]
+By Robbins' bound $m!\le\sqrt{2\pi m}\,(m/e)^me^{1/(12m)}$ \cite{Ro} and $I_0(x)\le e^x\sqrt{\pi/(8x)}$ (which follows from $I_0(x)=\frac1\pi\int_0^\pi e^{x\cos\theta}\dd\theta$ and $1-\cos\theta\ge2\theta^2/\pi^2$), the factor in front of $e^H-1$ is at most $\frac\pi2e^{1/(12(n-1))}$. Moreover $H<\bar H_n:=c^2n^2/\bigl(2(n-1)^2(1-2c\sqrt n/(n-1))\bigr)$. Hence $|\varphi_0(u)-1|<F(n):=\frac\pi2e^{1/(12(n-1))}(e^{\bar H_n}-1)$. Since $n/(n-1)$ and $\sqrt n/(n-1)$ decrease in $n$, so does $F$, and $F(64)<0.0755$ (Section~\ref{sec:code}).
+\end{proof}
+
+Part~(i) is the Hermite--Genocchi formula: $\varphi$ is the Fourier--Laplace transform of the B-spline with knots $\lambda_1,\dots,\lambda_n$, that is, a Dirichlet average of exponentials in the sense of Carlson \cite{Ca}. For spectra consisting of two points with multiplicities, quasi-polynomials with a root of maximal multiplicity are expressed through Kummer's confluent hypergeometric function in the work of Mazanti, Boussaada and Niculescu on delay-differential equations \cite{MBN}. Part~(i) is also the case $a_1=\dots=a_{n-1}=a$ of Lemma~\ref{lem:factor}: then $g(w)=e^{ia\tr\Lambda}\,\Ex e^{i(w-a)d_n}$, and $d_n=\langle t,\lambda\rangle$ with $t=(|U_{n1}|^2,\dots,|U_{nn}|^2)$ uniformly distributed on $\Sigma_n$.
+
+\begin{remark}\label{rem:smalln}
+(1) The proof of (iii) works for every $n\ge3$, with the bound $F(n)$ in place of $0.0755$: $2c\sqrt n<n-1$ for $n\ge3$, and $F(3)<0.343$. For $n=2$, the zeros of $p$ are at least $\pi$ apart (Proposition~\ref{prop:two}). So $p$ has no zero other than $a$ in $D(a,0.29\sqrt n)$ for every $n\ge2$.
+
+(2) By Corollary~\ref{cor:further}, $p$ has no zero other than $a$ in $D(a,0.26\,n/\sqrt{n-1})$ for every $n\ge2$; this radius is larger than $0.29\sqrt n$ when $n\le5$. Theorem~\ref{thm:sun} gives $0.3358\,n/\sqrt{n-1}$, which is larger than $0.29\sqrt n$ for all $n$.
+
+(3) By (ii), $N_p(D(z_0,r))\le(n-1)+e(|z_0-a|+r)\le(n-1)+2er$ whenever $|z_0-a|\le r$; so (P$'$) holds with $\delta=1/(2e)$ for discs that contain $a$ or have $a$ on their boundary.
+\end{remark}
+
+\subsection{Linear repulsion}
+
+\begin{theorem}\label{thm:saddle}
+Let $n\ge117$ and let $p\in\cE_n$ have a zero of order at least $n-1$ at $a$. Then $p$ has no zero other than $a$ in $D(a,n/40)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:fold}(i) it suffices to show that $\varphi(u)\ne0$ for $0<|u|\le cn$, where $c=1/40$. Fix such a $u$ and put $\zeta_k=iu\lambda_k$ and $\eta_k=\zeta_k/n$, so that $|\eta_k|\le c$. By (D1), $\varphi(u)=(n-1)!\,I$ with $I=\exp[\zeta_1,\dots,\zeta_n]$.
+
+\emph{Step 1: the saddle point.} Let $F(\tau)=\frac1n\sum_k(1+\tau-\eta_k)^{-1}-1$. From $\frac1{1+x}=1-x+\frac{x^2}{1+x}$,
+\[
+F(\tau)=-\tau+\frac1n\sum_k\eta_k+\frac1n\sum_k\frac{(\tau-\eta_k)^2}{1+\tau-\eta_k},
+\]
+so $|F(\tau)+\tau|\le c+9c^2/(1-3c)<2c$ on $|\tau|=2c$, because $c<1/12$. By Rouch\'e's theorem, $F$ has exactly one zero $\tau_*$ in $|\tau|<2c$. Put $s_*=n(1+\tau_*)$ and $r_k=s_*-\zeta_k=n(1+\eps_k)$ with $\eps_k=\tau_*-\eta_k$, so $|\eps_k|<3c$. Then
+\[
+\sum_k\frac1{r_k}=1,\qquad n(1-3c)\le|r_k|\le n(1+3c),\qquad|\im r_k|\le3cn .
+\]
+
+\emph{Step 2: the Bromwich integral.} Since $\re s_*\ge n(1-2c)>cn\ge\max_k\re\zeta_k$, (D3) and a deformation of the circle into the vertical line $\re s=\re s_*$ give $I=\frac1{2\pi i}\int_{\re s=\re s_*}e^s\prod_k(s-\zeta_k)^{-1}\dd s$; the contributions of large arcs to the left of the line vanish, since there $|e^s|\le e^{\re s_*}$ and $\prod_k|s-\zeta_k|^{-1}=O(|s|^{-2})$. Substituting $s=s_*+iy$,
+\[
+I=e^{s_*}\prod_kr_k^{-1}\cdot J,\qquad J=\frac1{2\pi}\int_\R e^{L(y)}\dd y,\qquad e^{L(y)}=e^{iy}\prod_k\Bigl(1+\frac{iy}{r_k}\Bigr)^{-1}.
+\]
+So it suffices to show $J\ne0$.
+
+\emph{Step 3: the central part.} Let $V=\sum_kr_k^{-2}$. Since $\re(1+\eps)^{-2}\ge1-|2\eps+\eps^2|/|1+\eps|^2$ and $|1+\eps|^{-2}\le(1-3c)^{-2}$ for $|\eps|\le3c$,
+\[
+n\re V\ge v_{\rm lo}:=1-\frac{6c+9c^2}{(1-3c)^2},\qquad n|V|\le v_{\rm hi}:=(1-3c)^{-2}.
+\]
+Let $Y_2=12cn$ and $x_0=12c/(1-3c)<1$. For $|y|\le Y_2$ we have $|y/r_k|\le x_0$. Writing $\log(1+z)=z-z^2/2+R(z)$ with $|R(z)|\le|z|^3/(3(1-|z|))$ for $|z|<1$, and using $\sum_k1/r_k=1$, we get for $|y|\le Y_2$
+\[
+L(y)=-\frac{y^2}2V-\sum_kR(iy/r_k),\qquad\Bigl|\sum_kR(iy/r_k)\Bigr|\le\gamma|y|^3,\qquad\gamma=\frac1{3n^2(1-x_0)(1-3c)^3}.
+\]
+For $c=1/40$ one checks $12c\le v_{\rm lo}/(4n^2\gamma)$, so $\gamma|y|^3\le\frac14y^2\re V$ for $|y|\le Y_2$. With $|e^z-1|\le|z|e^{|z|}$ this gives $|e^{L(y)}-e^{-y^2V/2}|\le\gamma|y|^3e^{-y^2\re V/4}$ for $|y|\le Y_2$, and therefore
+\[
+\frac1{2\pi}\int_{|y|\le Y_2}\bigl|e^{L(y)}-e^{-y^2V/2}\bigr|\dd y\le\frac1{2\pi}\cdot\frac{16\gamma}{(\re V)^2}\le E_1:=\frac{8n^2\gamma}{\pi v_{\rm lo}^2}.
+\]
+
+\emph{Step 4: the tails.} For $|y|\ge Y_2$ we have $|y|\ge4|\im r_k|$, hence $|r_k+iy|^2\ge|r_k|^2-2|y||\im r_k|+y^2\ge|r_k|^2+y^2/2$ and
+\[
+|e^{L(y)}|\le\Bigl(1+\frac{y^2}{2n^2(1+3c)^2}\Bigr)^{-n/2}.
+\]
+Since $\log(1+x)\ge x/2$ for $0\le x\le1$, the right side is at most $e^{-y^2/(8n(1+3c)^2)}$ for $|y|\le\sqrt2(1+3c)n$, and at most $2^{-(n-2)/2}(1+y^2/(2n^2(1+3c)^2))^{-1}$ beyond. Using $\int_Y^\infty e^{-y^2/A}\dd y\le\frac A{2Y}e^{-Y^2/A}$ and $\int_\R(1+y^2/B^2)^{-1}\dd y=\pi B$,
+\[
+\frac1{2\pi}\int_{|y|>Y_2}|e^{L(y)}|\dd y\le E_3+E_4,\qquad E_3=\frac{8(1+3c)^2}{24\pi c}e^{-(12c)^2n/(8(1+3c)^2)},\quad E_4=2^{-(n-2)/2}\frac{(1+3c)n}{\sqrt2}.
+\]
+
+\emph{Step 5: the Gaussian term.} Let $J_0=\frac1{2\pi}\int_\R e^{-y^2V/2}\dd y=(2\pi V)^{-1/2}$ (principal branch). Then $|J_0|\ge(n/(2\pi v_{\rm hi}))^{1/2}$, and
+\[
+\frac1{2\pi}\int_{|y|>Y_2}|e^{-y^2V/2}|\dd y\le\frac{e^{-Y_2^2\re V/2}}{\pi Y_2\re V}\le E_2:=\frac{e^{-(12c)^2nv_{\rm lo}/2}}{12\pi cv_{\rm lo}} .
+\]
+
+\emph{Conclusion.} By Steps 3--5, $|J|\ge|J_0|-|J-J_0|\ge m(n):=(n/(2\pi v_{\rm hi}))^{1/2}-E_1-E_2-E_3-E_4$. The first term increases with $n$; $E_1$ does not depend on $n$, because $n^2\gamma$ does not; $E_2$ and $E_3$ decrease; and $E_4(n+1)/E_4(n)=(n+1)/(\sqrt2\,n)<1$ for $n\ge3$. Hence $m$ is increasing for $n\ge3$. Finally $m(117)>0.032$ (Section~\ref{sec:code}), so $J\ne0$ for all $n\ge117$.
+\end{proof}
+
+At $n=116$ the bound $m(n)$ is negative, so $117$ is the limit of this particular estimate, not of the statement.
+
+\begin{remark}\label{rem:bessel}
+The order $n$ in Theorem~\ref{thm:saddle} is sharp. Let $n$ be even and let $\lambda$ consist of the points $1$ and $-1$, each with multiplicity $n/2$. Then $\langle t,\lambda\rangle=2T-1$, where $T$ has the Beta$(\frac n2,\frac n2)$ distribution, and the Poisson integral \cite[10.9.4]{DLMF} gives
+\[
+\varphi(u)=\Gamma\Bigl(\frac{n+1}2\Bigr)\Bigl(\frac u2\Bigr)^{(1-n)/2}J_{(n-1)/2}(u).
+\]
+Its zero closest to $0$ is the simple zero $j_{(n-1)/2,1}=\frac n2+O(n^{1/3})$ of the Bessel function \cite[10.21.40]{DLMF}. For distinct frequencies $\lambda^{(m)}\to\lambda$ in the closed unit disc, the proof of Theorem~\ref{thm:fold}(i) shows that $p_m(z)=(z-a)^{n-1}\varphi_m(z-a)$, with $\varphi_m$ defined by $\lambda^{(m)}$, is a multiple of an element of $\cE_n$. Since $\varphi_m\to\varphi$ locally uniformly, Hurwitz's theorem shows that $p_m$ has zeros converging to $a+j_{(n-1)/2,1}$. Hence the radius in Theorem~\ref{thm:saddle} cannot exceed $j_{(n-1)/2,1}$.
+\end{remark}
+
+\section{Theorem C: repulsion from a cluster}\label{sec:cluster}
+
+\begin{theorem}\label{thm:cluster}
+Let $n\ge2$ and let $p\in\cE_n$ vanish on $a=(a_1,\dots,a_{n-1})$, with centroid $\bar a$ and $s_a=(\frac1{n-1}\sum_j|a_j-\bar a|^2)^{1/2}\le0.1$.
+\begin{enumerate}
+\item[(a)] $N_p(D(\bar a,R))\le(n-1)+eR+0.28$ for every $R>0$. If $s_a\le0.05$, then $0.28$ may be replaced by $0.13$.
+\item[(b)] The constant $0.28$ in \textup{(a)} may be replaced by $0.0904$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By translation we may assume $\bar a=0$, and by Lemma~\ref{lem:distinct}(b), $p=p_c$ for some $\lambda$ with distinct entries in the closed unit disc and some $c\ne0$. Let
+\[
+g(w)=\Phi_\Lambda(a_1,\dots,a_{n-1},w)=\Ex\exp(iY_a+iwd_n),\qquad Y_a=\sum_{j<n}a_jd_j .
+\]
+$Y_a$ is the random variable $Y$ of Lemma~\ref{lem:moments} for the vector $(a_1,\dots,a_{n-1},0)$, whose entries sum to $0$ and whose squared norm is $(n-1)s_a^2\le n(0.1)^2$. So Lemma~\ref{lem:conc} applies with $s=0.1$, and Lemma~\ref{lem:values} gives
+\[
+|g(0)|=|\Ex e^{iY_a}|\ge\beta(0.1)>0.9755,\qquad|g(w)|\le e^{|w|}\Ex e^{|Y_a|}\le B_2(0.1)e^{|w|}<1.2856\,e^{|w|},
+\]
+since $|d_n|\le1$. In particular $g\not\equiv0$, and by Lemma~\ref{lem:factor}, $p(w)=C\prod_{j<n}(w-a_j)g(w)$ with $C\ne0$. By Jensen's formula on the circle $|w|=eR$, the number of zeros of $g$ in $D(0,R)$ is at most $\log(\max_{|w|=eR}|g(w)|/|g(0)|)\le eR+\log(1.2856/0.9755)<eR+0.28$. The zeros of $\prod_j(w-a_j)$ contribute at most $n-1$. For $s_a\le0.05$ the same argument with $s=0.05$ gives $\log(1.1247/0.9965)<0.13$.
+
+(b) Apply Proposition~\ref{prop:sun} with $s=0.1$ instead: $|g(0)-1|\le B(0.1)<0.04915$ and $|g(w)|\le e^{|w|}\Ex e^{-\im Y_a}\le e^{|w|+0.04}$. Jensen's formula now gives at most $eR+0.04-\log(1-B(0.1))<eR+0.0904$ zeros of $g$ in $D(0,R)$.
+\end{proof}
+
+The proof of (a) uses only $\beta(s)>0$. Since $\beta(0.26)>0.1273$ and $B_2(0.26)<2.7062$ (Section~\ref{sec:code}), it gives $N_p(D(\bar a,R))\le(n-1)+eR+3.06$ whenever $s_a\le0.26$.
+
+\begin{corollary}\label{cor:clusterP}
+In the situation of Theorem~\ref{thm:cluster}, $N_p(D(z_0,r))\le(n-1)+r/\delta$ with $\delta=(2e+0.28/0.26)^{-1}>0.1535$, for every disc $D(z_0,r)$ with $|z_0-\bar a|\le r$.
+\end{corollary}
+
+\begin{proof}
+If $r<0.26$, Corollary~\ref{cor:disc} gives $N_p(D(z_0,r))\le n-1$. If $r\ge0.26$, then $D(z_0,r)\subset D(\bar a,2r)$, and Theorem~\ref{thm:cluster}(a) gives $N_p(D(z_0,r))\le(n-1)+2er+0.28\le(n-1)+(2e+0.28/0.26)r$.
+\end{proof}
+
+\section{What is missing}\label{sec:open}
+
+Problem~1 remains open. Theorems~A and~D settle (P) for $l=1$ and for $l\ge\eps n$, so the open range is $2\le l<\eps n$. In the form (P$'$), only discs of radius between a constant and $\eps n$ matter.
+
+\begin{proposition}\label{prop:reduction}
+Let $\eps>0$. Then \textup{(P$'$)} holds for some $\delta>0$ if and only if there is a constant $K$ such that
+\begin{equation}\label{eq:Leps}
+N_p(D(z_0,r))\le(n-1)+Kr\qquad\text{for all }n,\ p\in\cE_n,\ z_0\in\CC\text{ and }1\le r\le\eps n .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+One direction is trivial. Conversely, assume \eqref{eq:Leps}. For $r<0.26$ use Corollary~\ref{cor:disc}, and let $r\ge0.26$. If $1\le\eps n$ and $r\le\eps n$, then \eqref{eq:Leps} applies for $r\ge1$, and for $r<1$ it gives $N_p(D(z_0,r))\le N_p(D(z_0,1))\le(n-1)+K\le(n-1)+(K/0.26)r$. Otherwise $\eps n<\max\{r,1\}\le r/0.26$, and Corollary~\ref{cor:eps}(a) gives $N_p(D(z_0,r))<(n-1)+\eps n+C(\eps)r\le(n-1)+(1/0.26+C(\eps))r$. So (P$'$) holds with $1/\delta=\max\{K,1\}/0.26+C(\eps)$.
+\end{proof}
+
+The weakest case of \eqref{eq:Leps}, and a necessary condition for (P), is a bound for the excess of zeros over $n-1$ in unit discs:
+\begin{equation}\label{eq:L1}
+\sup\bigl\{N_p(D(z_0,1))-(n-1):\ n\in\N,\ p\in\cE_n,\ z_0\in\CC\bigr\}<\infty .
+\end{equation}
+We do not know whether \eqref{eq:L1} holds. This is the special case of discs in the question of Khovanskii and Yakovenko \cite[\S3.4]{KY} on the boundedness of the Chebyshev excess. The known bounds for this excess are $\frac8\pi(\sqrt n+1)$ \cite[Theorem~2]{KY} and $\eps(n-1)+C(\eps)$ (Corollary~\ref{cor:eps}). Theorems~B and~C give $O(1)$ when $n-1$ of the zeros are concentrated. The smallest missing step that we can isolate is an extension of Theorem~C to clusters of RMS spread at most $1$:
+
+\begin{question}\label{q:cluster}
+Is there an absolute constant $K$ such that $N_p(D(\bar a,R))\le(n-1)+K(1+R)$ for all $R>0$, whenever $p\in\cE_n$ vanishes on a multiset $a$ of $n-1$ points with $s_a\le1$?
+\end{question}
+
+A positive answer implies \eqref{eq:L1}. Indeed, if $N_p(D(z_0,1))\ge n$, choose $n-1$ of these zeros as $a$; then $s_a<1$ and $D(z_0,1)\subset D(\bar a,2)$, so $N_p(D(z_0,1))\le(n-1)+3K$. The same argument shows that a positive answer with $s_a\le r$ and $K(1+R)$ replaced by $K(r+R)$ for all $r\ge1$ would give \eqref{eq:Leps}, and hence (P). By the remark after Theorem~\ref{thm:cluster}, the answer is positive for $s_a\le0.26$.
+
+The proofs of Theorems~A--C use the criterion of Theorem~E for one multiset of $n$ points at a time, and they need the zeros of $p$ to be concentrated, so that the centred variable $Y$ in \eqref{eq:centred} is small. If $p$ has $n-1+m$ zeros in a unit disc, every $n$-point sub-multiset $x$ of them satisfies $\Phi_\Lambda(x)=0$ with the same $\Lambda$; a proof of \eqref{eq:L1} along these lines would have to use many of these conditions at once. Alternatively, normalise $\bar a=0$ as in the proof of Theorem~\ref{thm:cluster}. There the upper bound $|g(w)|\le e^{|w|}\Ex e^{|Y_a|}\le B_2(1)e^{|w|}$ remains valid for $s_a\le1$; what fails for $s_a>0.267$ is our lower bound for $|g(0)|$. If $|g(w_0)|\ge\eta>0$ for some $w_0\in D(0,1)$, then Jensen's formula centred at $w_0$ and Lemma~\ref{lem:factor} give $N_p(D(0,R))\le(n-1)+e(R+1)+1+\log(B_2(1)/\eta)$. So an absolute lower bound for $\max_{|w|\le1}|g(w)|$, over all $a$ with $s_a\le1$ for which $g\not\equiv0$, would answer Question~\ref{q:cluster} in the case $g\not\equiv0$.
+
+\subsection{Numerical observations}
+The following observations are not used in any proof. Let $\rho_n$ be the supremum of the radii $\rho$ such that every open disc of radius $\rho$ contains at most $n-1$ zeros of every $p\in\cE_n$. Then $\rho_2=\pi/2$ (Proposition~\ref{prop:two}) and $\rho_n\ge0.26$ for all $n$ (Corollary~\ref{cor:disc}; $0.3358$ by Theorem~\ref{thm:sun}). For $n=3$, the sum $P_3(z)=\sum_{k=0}^2\exp(i\omega^kz)$, $\omega=e^{2\pi i/3}$, equals $3\sum_m(iz)^{3m}/(3m)!$ and vanishes at the three points $R_3e^{i(-\pi/6+2\pi k/3)}$, where $R_3=1.84981\ldots$ (computed numerically) is the smallest positive zero of $2\cos(\sqrt3\,t/2)+e^{-3t/2}$; so $\rho_3\le R_3$. For $n=4$, the sum $P_4(z)=2\cos z+2\cosh z$, with frequencies $\pm1,\pm i$, vanishes at the four points $\frac\pi2(\pm1\pm i)$, so $\rho_4\le\pi/\sqrt2<2.2215$. We do not know whether $\inf_n\rho_n$ is attained at $n=2$.
+
+For Theorem~B, Remark~\ref{rem:bessel} shows that the radius in part~(c) is at most $j_{(n-1)/2,1}\approx n/2$ for even $n$. For equispaced real frequencies the next zero after an $(n-1)$-fold zero is at distance exactly $\pi(n-1)$ (Example~\ref{ex:collinear}). We expect that the two-point spectrum of Remark~\ref{rem:bessel} is extremal, that is, that the optimal radius in Theorem~B(c) is $j_{(n-1)/2,1}$ for even $n$; we have no proof.
+
+\section{Computations}\label{sec:code}
+The numerical constants in Corollary~\ref{cor:eps}, Lemma~\ref{lem:values} and Theorems~\ref{thm:sun}, \ref{thm:fold}, \ref{thm:saddle} and~\ref{thm:cluster} are certified by short Python scripts using the interval arithmetic of the \texttt{mpmath} library (outward rounding). Each script evaluates explicit elementary expressions and writes its output to a text file; all of them run in a few seconds and are distributed with the source of this paper.
+\begin{itemize}
+\item \texttt{concentration\_constants.py}: upper bounds for the integrals in \eqref{eq:betaB} for $s=0.05$, $0.1$, $0.25$, $0.26$, $0.265$ and $0.267$. The integral over $[0,q]$, where $\tau_s\le1$, is computed in closed form; over $[q,t_*]$, where $\tau_s\le v/t^2$, by a power series with an explicit tail bound; over $[t_*,40]$, where the Gaussian factor is used, by upper Riemann sums of monotone functions on a dyadic grid; and over $[40,\infty)$ by $\int_{40}^\infty e^{-t}\dd t$. It also checks $\log(B_2/\beta)<0.28$ at $s=0.1$, $<0.13$ at $s=0.05$, and $\delta>0.1535$ in Corollary~\ref{cor:clusterP}.
+\item \texttt{contour\_constants.py}: the bound $F(n)$ in the proof of Theorem~\ref{thm:fold}(iii) for $n=64$ and $n=3$.
+\item \texttt{saddle\_margin.py}: the quantities $v_{\rm lo}$, $v_{\rm hi}$, $n^2\gamma$, $E_1,\dots,E_4$ and the margin $m(n)$ in the proof of Theorem~\ref{thm:saddle}; $m(116)<0<m(117)$.
+\item \texttt{sun\_constants.py}: $B(0.3358)<0.99978$ and $4(0.1)^2-\log(1-B(0.1))<0.0904$.
+\item \texttt{turan\_constants.py}: the constants of Remark~\ref{rem:turan} and of Corollary~\ref{cor:eps} for $\eps\in\{1,\frac12,\frac14\}$.
+\item \texttt{evidence\_checks.py} (evidence only, ordinary floating point with a fixed seed): a Monte Carlo check of Theorem~\ref{thm:criterion}(a) and of Lemma~\ref{lem:moments}(a) for $n\le5$, and the zeros of $P_3$ and $P_4$ above.
+\end{itemize}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{MBN}
+
+\bibitem[Ca]{Ca}
+B.~C.~Carlson, \emph{B-splines, hypergeometric functions, and Dirichlet averages}, J. Approx. Theory \textbf{67} (1991), no.~3, 311--325.
+
+\bibitem[dB]{dB}
+C.~de~Boor, \emph{Divided differences}, Surv. Approx. Theory \textbf{1} (2005), 46--69.
+
+\bibitem[DLMF]{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, F.~W.~J.~Olver et al.\ (eds.), \url{https://dlmf.nist.gov/}, equations 10.9.4 and 10.21.40.
+
+\bibitem[Fr]{Fr}
+O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov inequality}, unrefereed preprint, arXiv:2606.24823 (2026).
+
+\bibitem[Ha]{Ha}
+W.~K.~Hayman, \emph{Differential inequalities and local valency}, Pacific J. Math. \textbf{44} (1973), 117--137.
+
+\bibitem[HC]{HC}
+Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120.
+
+\bibitem[IZ]{IZ}
+C.~Itzykson and J.-B.~Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
+
+\bibitem[KY]{KY}
+A.~Khovanskii and S.~Yakovenko, \emph{Generalized Rolle theorem in $\mathbb R^n$ and $\mathbb C$}, J. Dynam. Control Systems \textbf{2} (1996), no.~1, 103--123.
+
+\bibitem[La]{La}
+R.~E.~Langer, \emph{On the zeros of exponential sums and integrals}, Bull. Amer. Math. Soc. \textbf{37} (1931), no.~4, 213--239.
+
+\bibitem[Le]{Le}
+M.~Ledoux, \emph{The Concentration of Measure Phenomenon}, Math. Surveys Monogr. \textbf{89}, Providence, RI, 2001.
+
+\bibitem[MBN]{MBN}
+G.~Mazanti, I.~Boussaada and S.-I.~Niculescu, \emph{Multiplicity-induced-dominancy for delay-differential equations of retarded type}, J. Differential Equations \textbf{286} (2021), 84--118.
+
+\bibitem[McS]{McS}
+C.~McSwiggen, \emph{The Harish-Chandra integral: an introduction with examples}, Enseign. Math. \textbf{67} (2021), no.~3--4, 229--299.
+
+\bibitem[MM]{MM}
+E.~S.~Meckes and M.~W.~Meckes, \emph{Spectral measures of powers of random matrices}, Electron. Commun. Probab. \textbf{18} (2013), no.~78, 1--13.
+
+\bibitem[Na1]{Na1}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl. in J. Math. Sci. \textbf{78} (1996), no.~2, 195--198, \href{https://doi.org/10.1007/BF02366034}{doi:10.1007/BF02366034}.
+
+\bibitem[Na2]{Na2}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the English AMS-\TeX{} file \texttt{paper.tex} (dated 28 December 1992) posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}. Numbering and line numbers refer to this file.
+
+\bibitem[RS]{RS}
+Q.~I.~Rahman and J.~Stankiewicz, \emph{Differential inequalities and local valency}, Pacific J. Math. \textbf{54} (1974), no.~2, 165--181.
+
+\bibitem[Ro]{Ro}
+H.~Robbins, \emph{A remark on Stirling's formula}, Amer. Math. Monthly \textbf{62} (1955), 26--29.
+
+\bibitem[Ti]{Ti}
+R.~Tijdeman, \emph{On the number of zeros of general exponential polynomials}, Nederl. Akad. Wetensch. Proc. Ser. A \textbf{74} = Indag. Math. \textbf{33} (1971), 1--7.
+
+\bibitem[Tu]{Tu1}
+P.~Tur\'an, \emph{Eine neue Methode in der Analysis und deren Anwendungen}, Budapest, 1953.
+
+\bibitem[Vo]{Vo}
+M.~Voorhoeve, \emph{On the oscillation of exponential polynomials}, Math. Z. \textbf{151} (1976), 277--294.
+
+\end{thebibliography}
+
+\end{document}

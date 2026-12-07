@@ -1,0 +1,29 @@
+   Gram eigenvalues: [ 0.57197883  0.42802117 -0.         -0.         -0.         -0.        ]
+   Gram eigenvalues: [ 0.38197883  0.23802117  0.          0.          0.          0.
+ -0.         -0.         -0.         -0.        ]
+   |Psi^*Psi - B|_max = 3.33e-16;  min |root det Psi| = 2.0863 (>1 => outer)
+   |QQ^* - A^2|_max = 5.55e-16;  min |root det Q| = 2.0863 (>1 => outer)
+   |U^*U - I|_max = 2.33e-15;  |A U^* - zQ|_max = 8.78e-16;  tr A in [1.000000000000, 1.000000000000]
+   Fourier tail of U: max|coef| for |k| in [M/4, M/2]: 1.19e-16
+   <U, G_U> = 1.000000000000+0.000000000000j;  ||G_U(zeta)||_S1 in [1.0000000000, 1.0000000000];  rank G_U = 2 (s_2 min = 0.2172)
+   G_U in H^inf_0: max |coef k<=0| = 7.70e-17
+p=4.0, q=4.0000:  ||H_U|| (best of 24 local maxima) = 0.99123728;  dist(U,H^p) = ||U||_p = 1 (certified by G_U)
+   distinct local maxima found: [0.991237]
+
+ eps = 1.0:  predicted lim dist = 1.189207;  predicted limsup ||H|| <= 1.184031
+    r    |  LB(dist)   UB(dist)  |  HL(||H||)  | LB - HL  | verdict
+   0.00  |  1.300253   1.614867  |  1.558439   | -0.258185 | undecided
+   0.50  |  1.328375   1.577560  |  1.528377   | -0.200001 | undecided
+   0.70  |  1.311327   1.544519  |  1.482297   | -0.170969 | undecided
+   0.80  |  1.294216   1.517943  |  1.443902   | -0.149686 | undecided
+   0.90  |  1.266880   1.473803  |  1.383198   | -0.116318 | undecided
+   0.95  |  1.244963   1.432654  |  1.332825   | -0.087862 | undecided
+
+ eps = 0.5:  predicted lim dist = 1.015272;  predicted limsup ||H|| <= 1.014755
+    r    |  LB(dist)   UB(dist)  |  HL(||H||)  | LB - HL  | verdict
+   0.00  |  1.014666   1.206614  |  1.177063   | -0.162397 | undecided
+   0.50  |  1.027571   1.189872  |  1.162467   | -0.134896 | undecided
+   0.70  |  1.037263   1.173550  |  1.141420   | -0.104157 | undecided
+   0.80  |  1.040762   1.160193  |  1.124231   | -0.083469 | undecided
+   0.90  |  1.038876   1.137970  |  1.097583   | -0.058707 | undecided
+   0.95  |  1.033973   1.117490  |  1.075955   | -0.041982 | undecided

@@ -1,0 +1,27 @@
+/home/ubuntu/.local/lib/python3.12/site-packages/scipy/integrate/_quadpack_py.py:1286: IntegrationWarning: The occurrence of roundoff error is detected, which prevents 
+  the requested tolerance from being achieved.  The error may be 
+  underestimated.
+  quad_r = quad(f, low, high, args=args, full_output=self.full_output,
+/home/ubuntu/.local/lib/python3.12/site-packages/scipy/integrate/_quadpack_py.py:1286: IntegrationWarning: The maximum number of subdivisions (50) has been achieved.
+  If increasing the limit yields no improvement it is advised to analyze 
+  the integrand in order to determine the difficulties.  If the position of a 
+  local difficulty can be determined (singularity, discontinuity) one will 
+  probably gain from splitting up the interval and calling the integrator 
+  on the subranges.  Perhaps a special-purpose integrator should be used.
+  quad_r = quad(f, low, high, args=args, full_output=self.full_output,
+(a) transfer check: disc Poisson ext of w at Phi(zeta) vs half-plane W(zeta)
+   zeta=0.1370+0.1422j  disc=1.162140206449  half-plane=1.162140206449  rel.err=5.73e-16
+   zeta=-0.4590+0.0181j  disc=0.027311718625  half-plane=0.027311718625  rel.err=3.12e-14
+   zeta=0.3133+0.4573j  disc=0.473776248263  half-plane=0.473776248263  rel.err=1.29e-15
+(b) R2(d) = G(|V'|^2 W)(id)/V(id);  predicted slope 1/(24 pi) = 0.01326
+   d=1e-2   R2=0.096356
+   d=1e-4   R2=0.157432  slope per log(1/d): 0.01326
+   d=1e-6   R2=0.218510  slope per log(1/d): 0.01326
+   d=1e-8   R2=0.279588  slope per log(1/d): 0.01326
+   d=1e-10  R2=0.340666  slope per log(1/d): 0.01326
+(c) R3(d) = G(|W'|^2 V)(iy)/W(iy), y=0.05; predicted slope 1/(24 pi)
+   d=1e-3   R3=0.055954
+   d=1e-5   R3=0.117030  slope per log(1/d): 0.01326
+   d=1e-7   R3=0.178108  slope per log(1/d): 0.01326
+   d=1e-9   R3=0.239186  slope per log(1/d): 0.01326
+   d=1e-11  R3=0.300264  slope per log(1/d): 0.01326

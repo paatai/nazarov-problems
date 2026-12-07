@@ -1,0 +1,10 @@
+W_golden lam=   25 log= 3.219 L_lam=   5.3293 iint|Dt|=   4.3170 sum||f||=  1.8867 iint|R|= 2.7155 L-Dt-sum||f||= -0.8745
+W_golden lam=   50 log= 3.912 L_lam=   6.9839 iint|Dt|=   5.7184 sum||f||=  2.2854 iint|R|= 3.1626 L-Dt-sum||f||= -1.0199
+W_golden lam=  100 log= 4.605 L_lam=   8.8851 iint|Dt|=   7.3081 sum||f||=  2.8010 iint|R|= 3.6287 L-Dt-sum||f||= -1.2240
+W_golden lam=  200 log= 5.298 L_lam=  11.0148 iint|Dt|=   9.0852 sum||f||=  3.3556 iint|R|= 4.0931 L-Dt-sum||f||= -1.4261
+W_golden lam=  400 log= 5.991 L_lam=  13.4450 iint|Dt|=  11.0497 sum||f||=  3.9274 iint|R|= 4.5694 L-Dt-sum||f||= -1.5322
+T_3irr  lam=   25 log= 3.219 L_lam=   5.4675 iint|Dt|=   4.2303 sum||f||=  4.7640 iint|R|= 2.5834 L-Dt-sum||f||= -3.5268
+T_3irr  lam=   50 log= 3.912 L_lam=   7.3066 iint|Dt|=   5.6293 sum||f||=  6.0469 iint|R|= 3.0865 L-Dt-sum||f||= -4.3696
+T_3irr  lam=  100 log= 4.605 L_lam=   9.5700 iint|Dt|=   7.2144 sum||f||=  7.4419 iint|R|= 3.5856 L-Dt-sum||f||= -5.0864
+T_3irr  lam=  200 log= 5.298 L_lam=  12.1768 iint|Dt|=   8.9855 sum||f||=  8.9192 iint|R|= 4.1097 L-Dt-sum||f||= -5.7279
+T_3irr  lam=  400 log= 5.991 L_lam=  15.0628 iint|Dt|=  10.9425 sum||f||= 10.5338 iint|R|= 4.6609 L-Dt-sum||f||= -6.4135

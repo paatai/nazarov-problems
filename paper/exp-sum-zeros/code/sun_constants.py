@@ -1,6 +1,6 @@
-"""Constants of Theorem 5.6 (radius 0.3358) and of the second part of Theorem 7.1 (constant 0.0904).
+"""Constants of Theorem 5.8 (radius 0.3358) and of Theorem 7.1(b) (constant 0.0904).
 
-B(s) = (10/3) s^2 sqrt(1 + e^{16 s^2}) bounds |E e^{iT} - 1| (Proposition 5.7); the factor 10/3 comes from
+B(s) = (10/3) s^2 sqrt(1 + e^{16 s^2}) bounds |E e^{iY} - 1| (Proposition 5.7(c)); the factor 10/3 comes from
 (1/2) sqrt(kappa^2 + 32 kappa) <= (1/2) sqrt(16/9 + 128/3) = 10/3 for kappa <= 4/3.
 Interval arithmetic (mpmath.iv).
 """

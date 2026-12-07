@@ -1,0 +1,21 @@
+# Lemma 4: worst ratio  min_d d||dp/q|| * (A_n+2)  (must be >= 1)
+golden     1.0000
+const10    1.1765
+liouville  1.0000
+twobig     1.0000
+random     1.0000
+# Lemma 6(iii): Sigma_2 vs bound (64/c) L^2 (L+log(1/c)), c = 1/(A_n+2)
+golden   q=   21  Sigma_2=    182.16  bound=     30014.5  ratio=0.0061  Sigma_2/(L^3/c)=0.473
+golden   q=   34  Sigma_2=    280.15  bound=     38847.6  ratio=0.0072  Sigma_2/(L^3/c)=0.553
+golden   q=   55  Sigma_2=    406.98  bound=     49236.4  ratio=0.0083  Sigma_2/(L^3/c)=0.626
+golden   q=   89  Sigma_2=    566.10  bound=     61332.7  ratio=0.0092  Sigma_2/(L^3/c)=0.691
+golden   q=  144  Sigma_2=    761.06  bound=     75254.5  ratio=0.0101  Sigma_2/(L^3/c)=0.749
+golden   q=  233  Sigma_2=    995.51  bound=     91134.6  ratio=0.0109  Sigma_2/(L^3/c)=0.802
+golden   q=  377  Sigma_2=   1272.96  bound=    109099.4  ratio=0.0117  Sigma_2/(L^3/c)=0.850
+golden   q=  610  Sigma_2=   1596.99  bound=    129278.3  ratio=0.0124  Sigma_2/(L^3/c)=0.894
+golden   q=  987  Sigma_2=   1971.16  bound=    151799.1  ratio=0.0130  Sigma_2/(L^3/c)=0.934
+golden   q= 1597  Sigma_2=   2399.05  bound=    176790.4  ratio=0.0136  Sigma_2/(L^3/c)=0.970
+const10  q=  101  Sigma_2=    712.49  bound=    305829.5  ratio=0.0023  Sigma_2/(L^3/c)=0.205
+const10  q= 1020  Sigma_2=   2294.16  bound=    698563.7  ratio=0.0033  Sigma_2/(L^3/c)=0.269
+random   q=   45  Sigma_2=    359.79  bound=     98380.2  ratio=0.0037  Sigma_2/(L^3/c)=0.306
+random   q=   59  Sigma_2=    444.86  bound=    111615.0  ratio=0.0040  Sigma_2/(L^3/c)=0.330

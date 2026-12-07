@@ -4,8 +4,9 @@
        Phi(x) = E exp(i sum_j x_j d_j),  d = diag(U Lambda U*),  U Haar on U(n),
    against  c_n i^{-n(n-1)/2} det[e^{i x_j lambda_k}] / (Delta(x) Delta(lambda)),  c_n = prod_{p<n} p!.
 2. Second moment of Y = sum_j w_j d_j for centred w (Lemma 4.6):  E|Y|^2 = |w|^2 |lambda - mean|^2 / (n^2 - 1).
-3. The examples of Section 8: the zeros of P_3(z) = sum_{k<3} exp(i w^k z) (w = e^{2 pi i/3}) nearest to 0 lie on the
-   circle |z| = R_3 (computed below), and P_4(z) = 2 cos z + 2 cosh z vanishes at (pi/2)(+-1 +- i).
+3. The examples of Section 8: P_3(z) = sum_{k<3} exp(i w^k z) (w = e^{2 pi i/3}) vanishes at the three points
+   R_3 e^{i(-pi/6 + 2 pi k/3)}, where R_3 is the smallest positive zero of e^{-t} + 2 e^{t/2} cos(sqrt(3) t/2)
+   (computed below), and P_4(z) = 2 cos z + 2 cosh z vanishes at (pi/2)(+-1 +- i).
 Fixed seed; runs in a few seconds.
 """
 import math

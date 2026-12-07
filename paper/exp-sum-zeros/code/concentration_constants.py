@@ -1,4 +1,5 @@
-"""Rigorous bounds for the constants of Theorem 5.1 (radius 0.26) and Theorem 7.1 (tight cluster).
+"""Rigorous bounds for the constants of Lemma 5.1, used in Theorem 5.3 (radius 0.26), Theorem 7.1 and Corollary 7.2
+(repulsion from a cluster) and in the remark after Theorem 7.1.
 
 For s > 0 put v = 4 s^2 / 3, m1 = sqrt(v) and
     tau_s(t) = min{ 1, v / t^2, exp(-(t - m1)_+^2 / (48 s^2)) }        (t > 0),
@@ -108,8 +109,10 @@ if __name__ == "__main__":
         print("    beta(s) >= %s" % mp.nstr(mpf(r['beta_lower']), 10))
         print("    B2(s)   <= %s" % mp.nstr(mpf(r['B2_upper']), 10))
     b26 = res["0.26"]["beta_lower"]
-    print("\nTheorem 5.1: beta(0.26) >= %s > 0.127 : %s" % (mp.nstr(b26, 8), b26 > mpf("0.127")))
+    print("\nLemma 5.1 / Theorem 5.3: beta(0.26) >= %s > 0.1273 : %s" % (mp.nstr(b26, 8), b26 > mpf("0.1273")))
     print("            beta(0.267) > 0 : %s" % (res["0.267"]["beta_lower"] > 0))
+    C26 = iv.log(iv.mpf(res["0.26"]["B2_upper"]) / iv.mpf(b26))
+    print("Remark after Theorem 7.1 (s_a <= 0.26): log(B2/beta) <= %s < 3.06 : %s" % (mp.nstr(mpf(C26.b), 8), mpf(C26.b) < mpf("3.06")))
     b, B2 = res["0.1"]["beta_lower"], res["0.1"]["B2_upper"]
     C1 = iv.log(iv.mpf(B2) / iv.mpf(b))
     print("Theorem 7.1 (s_a <= 0.1): log(B2/beta) <= %s <= 0.28 : %s" % (mp.nstr(mpf(C1.b), 8), mpf(C1.b) <= mpf("0.28")))
@@ -117,4 +120,4 @@ if __name__ == "__main__":
     C1 = iv.log(iv.mpf(B2) / iv.mpf(b))
     print("            (s_a <= 0.05): log(B2/beta) <= %s <= 0.13 : %s" % (mp.nstr(mpf(C1.b), 8), mpf(C1.b) <= mpf("0.13")))
     delta = 1 / (2 * iv.e + iv.mpf("0.28") / iv.mpf("0.26"))
-    print("delta = 1/(2e + 0.28/0.26) in [%s, %s]; > 0.15 : %s" % (mp.nstr(mpf(delta.a), 8), mp.nstr(mpf(delta.b), 8), mpf(delta.a) > mpf("0.15")))
+    print("Corollary 7.2: delta = 1/(2e + 0.28/0.26) in [%s, %s]; > 0.1535 : %s" % (mp.nstr(mpf(delta.a), 8), mp.nstr(mpf(delta.b), 8), mpf(delta.a) > mpf("0.1535")))
