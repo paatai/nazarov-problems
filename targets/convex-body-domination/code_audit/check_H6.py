@@ -9,7 +9,8 @@ import mpmath as mp
 mp.mp.dps = 30
 for k in range(1, 9):
     d = mp.mpf(10) ** (-k)
-    HF = lambda x: (mp.log(abs(x - (mp.mpf(1) / 2 - d))) - mp.log(abs(x - mp.mpf(1) / 2))) / mp.pi
-    lhs = mp.quad(lambda x: abs(HF(x)), [mp.mpf(1) / 2, mp.mpf(1) / 2 + d])
+    # x = 1/2 + d s, s in (0,1):  HF(x) = (1/pi) log((s+1)/s)
+    HF = lambda s: (mp.log(s + 1) - mp.log(s)) / mp.pi
+    lhs = d * mp.quad(lambda s: abs(HF(s)), [0, 1])
     print("d=1e-%d: int|HF|v = %s, (2log2/pi)d = %s, ratio to d^2 = %s"
           % (k, mp.nstr(lhs, 12), mp.nstr(2 * mp.log(2) / mp.pi * d, 12), mp.nstr(lhs / d ** 2, 6)))

@@ -2,7 +2,7 @@ d=1e-1: int|HF|v = 0.0441271200305, (2log2/pi)d = 0.0441271200305, ratio to d^2 
 d=1e-2: int|HF|v = 0.00441271200305, (2log2/pi)d = 0.00441271200305, ratio to d^2 = 44.1271
 d=1e-3: int|HF|v = 0.000441271200305, (2log2/pi)d = 0.000441271200305, ratio to d^2 = 441.271
 d=1e-4: int|HF|v = 4.41271200305e-5, (2log2/pi)d = 4.41271200305e-5, ratio to d^2 = 4412.71
-d=1e-5: int|HF|v = +inf, (2log2/pi)d = 4.41271200305e-6, ratio to d^2 = +inf
-d=1e-6: int|HF|v = +inf, (2log2/pi)d = 4.41271200305e-7, ratio to d^2 = +inf
-d=1e-7: int|HF|v = +inf, (2log2/pi)d = 4.41271200305e-8, ratio to d^2 = +inf
-d=1e-8: int|HF|v = +inf, (2log2/pi)d = 4.41271200305e-9, ratio to d^2 = +inf
+d=1e-5: int|HF|v = 4.41271200305e-6, (2log2/pi)d = 4.41271200305e-6, ratio to d^2 = 44127.1
+d=1e-6: int|HF|v = 4.41271200305e-7, (2log2/pi)d = 4.41271200305e-7, ratio to d^2 = 441271.0
+d=1e-7: int|HF|v = 4.41271200305e-8, (2log2/pi)d = 4.41271200305e-8, ratio to d^2 = 4.41271e+6
+d=1e-8: int|HF|v = 4.41271200305e-9, (2log2/pi)d = 4.41271200305e-9, ratio to d^2 = 4.41271e+7

@@ -111,8 +111,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination? pointwise version, n-dependence): constructor A
   (07:16 PT; unaudited): lower bounds γ^{1,1}_n ≥ cn (sibling Haar shift, Hilbert transform; also (r,s) forms) and γ^{pw}_n ≥ c√n — so the
   factor n is necessary for forms; Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n (ℓ-position); general T conditional; open: Q-pw
-  (missing lemma ML). Blind B (07:37 PT): R1, R4, R5 VALID. Hostile (bc-f837cb2e…), blind A (lower bounds,
-  bc-dcf6a1e5…): running.
+  (missing lemma ML). Blind A (07:43 PT) and blind B: all claims R1–R5 VALID (blind A with
+  stronger constants n/5, √n/5). Hostile (bc-f837cb2e…): running.
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): constructor A
   (07:40 PT; unaudited): "deduce" formalized (Cyl, Lin, Push, 1D+); cylinder lifts exact (all-dimension (1.3) ⟺ (K_{1/N}) for marginals);
   Jensen barrier: no linear-mixture derivation gives (K_κ), κ > 0, in particular not (1.3); κ < 0: gamma mixture lossless at the model, naive
