@@ -90,7 +90,7 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 `concentration_constants.py` takes about half a minute of CPU time, the others a few seconds. Total size 60 KB.
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors.**
+**FINAL** (passed two independent paper audits; both round-3 confirmations PASS on main.tex md5 a7c76bdf…, main.pdf md5 b6c307ec…; `REVISIONS.md` rounds 1–3).
 
 ## Audits
 - 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:
@@ -116,3 +116,4 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 - 2026-12-06 21:43 PT: paper audit 2 re-review (round 2, md5 2b9e69e5…): **PASS** — R4′ is the only change (l. 53, 114, 129) and is worded correctly; no 0.0359 remains; no overstated factor; clean build, PDF current, metadata unchanged. Optional: l. 114 uses b_k and ρ₀ without defining them. Paper audit 1 round-2 confirmation pending.
 - 2026-12-06 21:50 PT: paper audit 1 round-2 confirmation **PASS** (R4′ the only change; 0.0508 verified against the page images of [Ha] and [RS]: Lemma A′ (1.5) bounds the b_k of P(D) = ∏(D − ω′_ν), radius (√5−1)/(4e√5Δ) = 0.0508397…, exactly 2× Hayman's 0.0254). Round 3: audit 2's optional note applied (l. 114 restated without the undefined symbols b_k, ρ₀; `REVISIONS.md`), main.tex md5 a7c76bdf…, main.pdf md5 b6c307ec…; round-3 confirmations requested from both auditors.
 - 2026-12-06 21:52 PT: paper audit 2 round-3 confirmation (md5 a7c76bdf…): **PASS** — the l. 114 clause is the only change and accurately describes Lemma A′ (with ρ₀ = Δ′ its bound (n/2)^{k/2}Δ′^k is Hayman's Δ′^k n^{k/2} times 2^{−k/2}, k ≥ 2); clean build, PDF current, metadata unchanged. Paper audit 1 round-3 confirmation pending.
+- 2026-12-06 21:54 PT: paper audit 1 round-3 confirmation (md5 a7c76bdf…): **PASS** — the l. 114 clause is the only change and accurately describes Lemma A′ (factor 2^{−k/2} in the k-th coefficient, k ≥ 2; verified on both page images); clean build, PDF current, metadata unchanged. Status: **FINAL** (passed two independent paper audits).

@@ -13,9 +13,9 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 32
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 33
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
-cww-constant (17), energy-chain (23), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
+cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
@@ -26,7 +26,6 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 - bellman-bump (N022): writer running (bc-7e40d906…).
 - polygon-lebesgue (N135, N136): writer running (bc-4d6c1e6f…).
 - skeleton-topology (N068): writer running (bc-54c1ba1f…).
-- exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (20:37, 20:58 PT); revisions applied (21:18 PT); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -43,7 +42,7 @@ PAUSED).
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125): VERIFIED partial (18:53 PT; hostile + blind B): every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025);
   an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15); and (19:05 PT, blind A) n = 2 sharp, (1+ε)(n−1) + C(ε)r,
-  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper (15 pp.): both audits PASS WITH MINOR REVISIONS; revised; re-reviews running.
+  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper FINAL (21:54 PT; 15 pp.).
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B timed out (no file); relaunched at level 2: B2 VALID ⇒ P9 VERIFIED (21:11 PT); B1 VALID ⇒ Theorem M VERIFIED (21:17 PT). Paper writer running (bc-62c87a13…).
 - skeleton-topology (P037-Q6 / N068): VERIFIED partial (20:09 PT; hostile + blind): K connected, locally finite, faces = basins; isthmus = loop saddle;

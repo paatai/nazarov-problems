@@ -118,6 +118,184 @@ The proofs use only the following consequences of (27)$_K$: the bounds $0\le B\l
 \subsection{Further results}\label{sec:further}
 In Section~\ref{sec:threshold} we prove that the threshold in the argument of \cite{NRV} can be changed (Proposition~\ref{prop:threshold}). In Section~\ref{sec:constructions} we show that if (27)$_K$ has a solution in the weak sense, then it has one of the form $uF(uv,L,A)$, and we give the concavity criterion for functions of this form (Proposition~\ref{prop:scaling}); we also show that no function of the form $Cu-h(L,A)/v$, which is the form of the function $B_2$ in \cite[\S7]{NRV}, satisfies the conditions (27)$_K$ other than the one for $(B)'_L$, for any $K>0$ (Proposition~\ref{prop:ansatz}). We are not aware of any work after \cite{NRV} that discusses the function \eqref{eq:27}, and the results are new as far as we can tell.
 
+\section{Setting}\label{sec:setting}
+
+\subsection{The dyadic variables}\label{sec:dyadic}
+Let $I_0$ be a dyadic interval, let $u,v$ be weights on $I_0$, and let $a_J\ge0$ be numbers indexed by the dyadic intervals $J\subseteq I_0$ such that
+\begin{equation}\label{eq:carleson}
+A_J:=\frac1{|J|}\sum_{J'\subseteq J}a_{J'}|J'|\le1\qquad\text{for all }J;
+\end{equation}
+here and below such sums run over dyadic intervals. Let $u_J=\ave{u}_J$, $v_J=\ave{v}_J$,
+\[
+L_J:=\frac1{|J|}\sum_{J'\subseteq J}a_{J'}u_{J'}v_{J'}|J'|,\qquad N_J(t):=\frac1{|J|}\bigl|\{x\in J\colon u(x)\ge t\}\bigr|,
+\]
+and call $x_J:=(u_J,v_J,L_J,A_J)$ the Bellman point of $J$. If $J_+$ and $J_-$ are the two halves of $J$, then $N_J=\frac12(N_{J_+}+N_{J_-})$ and
+\begin{equation}\label{eq:dyn}
+x_J=\tfrac12\bigl(x_{J_+}+x_{J_-}\bigr)+a_J\,e(x_J),\qquad e(u,v,L,A):=(0,0,uv,1).
+\end{equation}
+By \cite[Theorems~5.1 and~5.2]{NRV} and the computation that follows them in \cite[\S5]{NRV}, the conjecture reduces to the inequality
+\begin{equation}\label{eq:glav}
+\sum_{J\subseteq I}a_J\,u_JL_J\,|J|\le C\,u(I)\quad\text{for all dyadic }I\subseteq I_0,\qquad u(I):=\int_Iu,
+\end{equation}
+with $C$ independent of the sequence $(a_J)$; this is (8) of \cite{NRV}, in the normalization of the proof of \cite[Theorem~6.2]{NRV}. The authors deduce \eqref{eq:glav} from the existence of a function $\cB$ on dyadic intervals such that, for all $J$,
+\begin{equation}\label{eq:induction}
+0\le\cB(J)\le C_1u_J\qquad\text{and}\qquad\cB(J)-\tfrac12\bigl(\cB(J_+)+\cB(J_-)\bigr)\ge c_1\,a_Ju_JL_J.
+\end{equation}
+Indeed, multiplying the second inequality by $|J|$ and summing over the intervals $J\subseteq I$ with $|J|>2^{-n}|I|$, the left-hand sides telescope to $|I|\cB(I)-\sum_{|J|=2^{-n}|I|}|J|\cB(J)\le C_1u(I)$, and letting $n\to\infty$ gives \eqref{eq:glav} with $C=C_1/c_1$ \cite[Theorem~6.2]{NRV}.
+
+In \cite{NRV}, $\cB(J)=B_2(x_J)+\int_0^\infty B_1(N_J(t),A_J)\,dt$. The integral term satisfies the second inequality in \eqref{eq:induction} with a gain of order $a_Ju_J\cdot u_Jv_J/\beta$, where $\beta$ is the bump constant (see the proof of Proposition~\ref{prop:threshold}), and this compensates a loss of order $\delta_1a_Ju_JL_J$ in the first term at points where $L_J$ is at most a fixed multiple of $u_Jv_J/\beta$. At the other points the gain must come from $B_2$. If $B_2=B$ satisfies \eqref{eq:27} on $\Oh$ in the weak sense of Definition~\ref{def:classes} below, and $u_{J'}v_{J'}\le\delta/2$ for $J'\in\{J,J_+,J_-\}$, then by Lemma~\ref{lem:mainB}
+\begin{equation}\label{eq:mainB}
+B(x_J)-\tfrac12\bigl(B(x_{J_+})+B(x_{J_-})\bigr)\ge
+\begin{cases}(c-\delta_1)\,a_Ju_JL_J&\text{if }L_J\ge u_Jv_J,\\ -\delta_1\,a_Ju_JL_J&\text{in all cases}.\end{cases}
+\end{equation}
+For smooth $B$ this corresponds to the first-order inequality $(B'_A+uv\,B'_L)(x)\ge(c-\delta_1)\,uL$ used in \cite{NRV}, and it gives a gain only when $\delta_1<c$. The function $B_2$ in \cite[Theorem~6.1]{NRV} is required to satisfy the conditions \eqref{eq:27} with the threshold $L\ge uv$ replaced by $L\ge uv/\eps(1/(uv))$, where $\eps$ is the function in the integrability condition (9) of \cite{NRV}.
+
+\subsection{Readings of \eqref{eq:27}}\label{sec:readings}
+Throughout, $x=(u,v,L,A)$ denotes a point of $\R^4$, $\Oh=\Oh(\delta,P)$ is the domain in the quotation above, and
+\[
+\Oi:=\bigl\{x\colon 0<A<1;\ u,v,L>0;\ uv<\delta;\ L<P\sqrt{uv}\bigr\}
+\]
+is its interior. For $K>0$ we call the set of points of $\Oh$ with $L\ge K\,uv$ the gain region.
+
+\begin{definition}\label{def:classes}
+Let $K>0$, $\delta,P,c>0$ and $\delta_1\ge0$. We denote by $\cW_K=\cW_K(\delta,P,c,\delta_1)$ the set of functions $B\colon\Oi\to\R$ such that the following holds whenever all points involved lie in $\Oi$:
+\begin{itemize}
+\item[(a)] $0\le B(u,v,L,A)\le u$;
+\item[\cK] $B(u,v,L,A)-B(u,v,L,A')\ge c\,uL\,(A-A')$ if $A'\le A$ and $L\ge K\,uv$;
+\item[(d)] $B(u,v,L,A)-B(u,v,L',A)\ge-\delta_1(L^2-L'^2)/(2v)$ if $L'\le L$;
+\item[(e)] $B$ is concave on every closed segment contained in $\Oi$.
+\end{itemize}
+We denote by $\cWb_K$ the set of $B\in\cW_K$ that also satisfy
+\begin{itemize}
+\item[(b)] $B(u,v,L,A)\ge B(u,v,L,A')$ if $A'\le A$.
+\end{itemize}
+Finally, $\ocW_K$ and $\ocWb_K$ denote the sets of functions $B\colon\Oh\to\R$ that satisfy the same conditions for points and segments of $\Oh$, with (d) required for $v>0$. We say that $B$ satisfies (27)$_K$ in the weak sense if $B\in\cWb_K$, and that it satisfies the conditions (27)$_K$ other than $(B)'_A\ge0$ in the weak sense if $B\in\cW_K$.
+\end{definition}
+
+The conditions (a), (b), \cK\ and (d) are the integrated forms of the first four conditions in (27)$_K$, and (e) is the local form of the last one. In this notation, Theorem~\ref{thm:A} states that $\cW_1(\delta,P,c,\delta_1)=\emptyset$ for $\delta_1<2c$, Theorem~\ref{thm:S} that $\cW_K(\delta,P,c,\delta_1)=\emptyset$ for $\delta_1<4c/K$, and Theorem~\ref{thm:B} that $\cWb_K(\delta,P,c,\delta_1)=\emptyset$ for $K\ge1$ and $\delta_1<3Kc/(K+\frac12)^2$.
+
+\begin{lemma}\label{lem:readings}
+Let $K>0$, $\delta,P,c>0$ and $\delta_1\ge0$.
+\begin{itemize}
+\item[(i)] Let $B\in C^2(\Oi)$ satisfy, at every point of $\Oi$, $0\le B\le u$, $B'_A\ge c\,uL$ if $L\ge K\,uv$, $uv\,B'_L\ge-\delta_1uL$, and $d^2B\le0$. Then $B\in\cW_K$. If in addition $B'_A\ge0$ in $\Oi$, then $B\in\cWb_K$.
+\item[(ii)] The restriction to $\Oi$ of a function in $\ocW_K$, resp.\ $\ocWb_K$, belongs to $\cW_K$, resp.\ $\cWb_K$.
+\item[(iii)] Let $B\in\cW_K$, $y\in\Oi$ and $z\in\R^4$, and suppose that $z+t(y-z)\in\Oi$ for all $t\in(0,1]$. Then $B(z+t(y-z))\ge t\,B(y)$ for all $t\in(0,1]$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) Condition (a) is assumed. Let $(u,v,L,A)$ and $(u,v,L,A')$ be points of $\Oi$ with $A'\le A$ and $L\ge K\,uv$. The segment between them lies in $\Oi$ and in the gain region, so
+\[
+B(u,v,L,A)-B(u,v,L,A')=\int_{A'}^AB'_A(u,v,L,a)\,da\ge c\,uL(A-A');
+\]
+this is \cK, and (b) follows in the same way from $B'_A\ge0$. If $(u,v,L',A)$ and $(u,v,L,A)$ are points of $\Oi$ with $L'\le L$, then $B'_L(u,v,\ell,A)\ge-\delta_1\ell/v$ for $L'\le\ell\le L$, and integration gives (d). If a closed segment $[y,z]$ lies in $\Oi$, then $\varphi(t)=B(y+t(z-y))$ is of class $C^2$ on $[0,1]$ and $\varphi''(t)=d^2B(y+t(z-y))[z-y,z-y]\le0$, so $\varphi$ is concave; this is (e).
+
+(ii) Points and segments of $\Oi$ are points and segments of $\Oh$, and $v>0$ in $\Oi$.
+
+(iii) Let $\varphi(t)=B(z+t(y-z))$ for $0<t\le1$. For $0<t_0<1$ the segment $\{z+t(y-z)\colon t_0\le t\le1\}$ lies in $\Oi$, so $\varphi$ is concave on $[t_0,1]$; hence $\varphi$ is concave on $(0,1]$, and $\varphi\ge0$ by (a). For $0<t_0<t\le1$ write $t=\mu\cdot1+(1-\mu)t_0$ with $\mu=(t-t_0)/(1-t_0)$. Then $\varphi(t)\ge\mu\varphi(1)+(1-\mu)\varphi(t_0)\ge\mu\varphi(1)$, and letting $t_0\to0$ gives $\varphi(t)\ge t\varphi(1)$.
+\end{proof}
+
+\begin{remark}[The domain]\label{rem:domain}
+The points $(2\sqrt\delta,\sqrt\delta/2,0,0)$ and $(\sqrt\delta/2,2\sqrt\delta,0,0)$ belong to $\Oh$, but their midpoint has $uv=25\delta/16>\delta$. Thus $\Oh$ is not convex, and $-d^2B\ge0$ in \eqref{eq:27} can only be understood as local concavity, as in (e). The set of $(u,v,L)$ with $u,v\ge0$ and $L\le P\sqrt{uv}$ is convex, since $\sqrt{uv}$ is a concave function; the lack of convexity comes from the constraint $uv\le\delta$. The proofs of Theorems~\ref{thm:A}--\ref{thm:B} use only points and segments of $\Oi$. The Bellman points $x_J$, on the other hand, may lie on the boundary of $\Oh$ (for instance, $A_J=L_J=0$ if $a_{J'}=0$ for all $J'\subseteq J$), so the argument of \cite{NRV} needs $B$ on all of $\Oh$, as in Proposition~\ref{prop:threshold}.
+\end{remark}
+
+\begin{lemma}\label{lem:products}
+Let $p,q\in[0,\infty)^2$ and $m=\frac12(p+q)$. Then $r_1r_2\le\max\{p_1p_2,\,q_1q_2,\,2m_1m_2\}$ for every point $r$ of the segment $[p,q]$.
+\end{lemma}
+
+\begin{proof}
+Write $r=m+\tau h$ with $h=\frac12(q-p)$ and $\tau\in[-1,1]$. If $h_1h_2\ge0$, the function $\tau\mapsto(m_1+\tau h_1)(m_2+\tau h_2)$ is convex, so its maximum on $[-1,1]$ is attained at $\tau=\pm1$. If $h_1h_2<0$, then $(\tau h_1)(\tau h_2)\le0$; say $\tau h_1\le0$, the other case being symmetric. Then $r_1\le m_1$ and $r_2\le m_2+|h_2|\le2m_2$, because $m_2-|h_2|=\min\{p_2,q_2\}\ge0$. Hence $r_1r_2\le2m_1m_2$.
+\end{proof}
+
+\subsection{Rescaling and the normalized value}\label{sec:rescaling}
+For $\mu>0$ let $R_\mu(u,v,L,A):=(\mu u,v/\mu,L,A)$. The map $R_\mu$ is linear, maps $\Oi$ and $\Oh$ onto themselves, and preserves the gain region, since it preserves $uv$, $L$ and $A$. A direct check of the conditions in Definition~\ref{def:classes} shows that $x\mapsto\mu^{-1}B(R_\mu x)$ belongs to $\cW_K$ if $B\in\cW_K$, and similarly for the other classes.
+
+For $B\in\cW_K$ we use the normalized value $g(x):=B(x)/u\in[0,1]$, $x\in\Oi$, and we write $u(x)$ for the first coordinate of a point $x$. If $x=(u,v,L,A)$ and $x'$ are points of $\Oi$ that differ only in the last coordinate, resp.\ only in the third coordinate, then \cK\ and (d) read
+\begin{equation}\label{eq:gmoves}
+g(x)-g(x')\ge c\,L\,(A-A')\ \ \text{if }A'\le A\text{ and }L\ge K\,uv;\qquad g(x)-g(x')\ge-\frac{\delta_1(L^2-L'^2)}{2uv}\ \ \text{if }L'\le L.
+\end{equation}
+If the point $z$ in Lemma~\ref{lem:readings}(iii) satisfies $u(z)=0$, then $u(z+t(y-z))=t\,u(y)$, and the lemma gives
+\begin{equation}\label{eq:gsplit}
+g\bigl(z+t(y-z)\bigr)\ge g(y),\qquad0<t\le1.
+\end{equation}
+If $x=\frac12(y+y')$ and the closed segment $[y,y']$ lies in $\Oi$, then (e) gives
+\begin{equation}\label{eq:gmid}
+g(x)\ge\frac{u(y)}{2u(x)}\,g(y)+\frac{u(y')}{2u(x)}\,g(y').
+\end{equation}
+The map $R_\mu$ preserves $\Oi$, segments, the gain region and the quantities $L$, $A$, $uv$ and $u(y)/u(x)$. Hence each of the inequalities \eqref{eq:gmoves}, \eqref{eq:gsplit}, \eqref{eq:gmid} holds, with the same constants, for the images under $R_\mu$ of points for which it holds.
+
+\subsection{The inequality \eqref{eq:mainB}}\label{sec:mainB}
+The following lemma makes \eqref{eq:mainB} precise. It is used in Remark~\ref{rem:dyadic} and in Section~\ref{sec:threshold}.
+
+\begin{lemma}\label{lem:mainB}
+Let $K>0$ and $B\in\ocW_K(\delta,P,c,\delta_1)$. Let $x_J,x_{J_+},x_{J_-}$ be Bellman points as in Section~\ref{sec:dyadic}, and suppose that $u_{J'}v_{J'}\le\delta/2$, $L_{J'}\le P\sqrt{u_{J'}v_{J'}}$ and $v_{J'}>0$ for $J'\in\{J,J_+,J_-\}$. Then $B(x_J)-\frac12(B(x_{J_+})+B(x_{J_-}))\ge0$ if $a_J=0$, and
+\[
+B(x_J)-\tfrac12\bigl(B(x_{J_+})+B(x_{J_-})\bigr)\ge(c-\delta_1)\,a_Ju_JL_J\qquad\text{if }L_J\ge K\,u_Jv_J.
+\]
+If $B\in\ocWb_K(\delta,P,c,\delta_1)$, then the left-hand side is at least $-\delta_1a_Ju_JL_J$ in all cases.
+\end{lemma}
+
+\begin{proof}
+Let $a=a_J$, and let $m=\frac12(x_{J_+}+x_{J_-})=(u_J,v_J,L_J-au_Jv_J,A_J-a)$ and $p=(u_J,v_J,L_J,A_J-a)$; see \eqref{eq:dyn}. The points $x_J,x_{J_\pm}$ lie in $\Oh$ by \eqref{eq:carleson} and the assumptions, and so do $m$ and $p$, since $0\le L_J-au_Jv_J\le L_J$ by the definition of $L_J$, and $A_J-a\ge0$. By Lemma~\ref{lem:products}, $uv\le\max\{\delta/2,\delta/2,2u_Jv_J\}\le\delta$ on the segment $[x_{J_-},x_{J_+}]$, and the other constraints defining $\Oh$ are convex; so this segment lies in $\Oh$, and (e) gives $B(m)\ge\frac12(B(x_{J_+})+B(x_{J_-}))$. This proves the case $a=0$, in which $m=x_J$. By (d),
+\[
+B(p)-B(m)\ge-\frac{\delta_1\bigl(L_J^2-(L_J-au_Jv_J)^2\bigr)}{2v_J}=-\delta_1au_J\Bigl(L_J-\frac{au_Jv_J}2\Bigr)\ge-\delta_1au_JL_J.
+\]
+Finally, $B(x_J)-B(p)\ge c\,au_JL_J$ by \cK\ if $L_J\ge Ku_Jv_J$, and $B(x_J)-B(p)\ge0$ by (b) if $B\in\ocWb_K$.
+\end{proof}
+
+\section{The threshold \texorpdfstring{$L\ge uv$}{L >= uv}: proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+\subsection{A dyadic example}\label{sec:example}
+\begin{proposition}\label{prop:dyadic}
+Let $s>0$ and let $N\ge1$ be an integer. On $I_0=[0,1]$ let $I_k=[0,2^{-k}]$ for $0\le k\le N$ and $J_k=[2^{-k-1},2^{-k}]$ for $0\le k<N$. Let $u=2^N$ and $v=s2^{-N}$ on $I_N$, let $u=0$ and $v=\frac32s2^{-k}$ on $J_k$ for $0\le k<N$, and let $a_{I_k}=\frac12$ for $0\le k<N$, $a_{I_N}=1$, and $a_J=0$ for all other dyadic $J\subseteq I_0$. Then $A_J\le1$ and $u_Jv_J\le s$ for all dyadic $J\subseteq I_0$, the Bellman points of the intervals $I_k$ are $x_{I_k}=(2^k,s2^{-k},s,1)$, $0\le k\le N$, and
+\[
+\sum_{J\subseteq I_0}a_J\,u_JL_J\,|J|=\Bigl(\frac N2+1\Bigr)s,\qquad\text{while }u(I_0)=1.
+\]
+\end{proposition}
+
+\begin{proof}
+A dyadic interval $J\subseteq I_0$ which is not one of the $I_k$ is contained in $I_N$ or in one of the $J_k$: if $k$ is the largest index with $J\subseteq I_k$ and $k<N$, then $J$ is contained in one of the halves of $I_k$, but not in $I_{k+1}$. If $J\subseteq J_k$ then $u_J=0$, and if $J\subseteq I_N$ then $u_Jv_J=2^N\cdot s2^{-N}=s$. Further $u_{I_k}=2^k$ and
+\[
+\int_{I_k}v=\sum_{j=k}^{N-1}\tfrac32s2^{-j}\cdot2^{-j-1}+s2^{-N}\cdot2^{-N}=s\bigl(4^{-k}-4^{-N}\bigr)+s4^{-N}=s4^{-k},
+\]
+so $v_{I_k}=s2^{-k}$ and $u_{I_k}v_{I_k}=s$. Only the intervals $I_k$ carry nonzero $a_J$, so $A_J=L_J=0$ unless $J=I_k$ for some $k$, and
+\[
+A_{I_k}=2^k\Bigl(\sum_{j=k}^{N-1}\tfrac12\,2^{-j}+2^{-N}\Bigr)=1,\qquad L_{I_k}=2^k\Bigl(\sum_{j=k}^{N-1}\tfrac12\,s\,2^{-j}+s2^{-N}\Bigr)=s.
+\]
+Finally $\sum_Ja_Ju_JL_J|J|=\sum_{k<N}\frac12\,2^ks\,2^{-k}+2^Ns\,2^{-N}=(\frac N2+1)s$.
+\end{proof}
+
+\begin{remark}\label{rem:dyadic}
+(1) In this example all intervals with $a_J\ne0$ have their Bellman points on the surface $L=uv$, that is, in the gain region of \eqref{eq:27}, and the weights satisfy the joint $A_2$ condition $u_Jv_J\le s$, but the sum in \eqref{eq:glav} is unbounded as $N\to\infty$. The bump constant is unbounded as well: if $\Phi(t)/t\to\infty$ as $t\to\infty$, then $\|u\|_{L^\Phi_{I_0}}\ave{v}_{I_0}=s\|u\|_{L^\Phi_{I_0}}\to\infty$, since $\int_{I_0}\Phi(u/\lambda)=2^{-N}\Phi(2^N/\lambda)$. So the example is consistent with the conjecture. (The weight $u$ vanishes on $I_0\setminus I_N$; replacing $u$ by $u+\eta$ with a small $\eta>0$ changes the finitely many relevant quantities continuously.)
+
+(2) The example already shows that $\ocW_1(\delta,P,c,\delta_1)=\emptyset$ if $0\le\delta_1<c$. Indeed, let $B\in\ocW_1$ and $s=\min\{\delta/2,P^2\}$. All Bellman points of the example lie in $\Oh$ and satisfy the assumptions of Lemma~\ref{lem:mainB}, which gives $B(x_J)-\frac12(B(x_{J_+})+B(x_{J_-}))\ge(c-\delta_1)a_Ju_JL_J$ for $J=I_k$ and $\ge0$ for the other $J$. The telescoping argument after \eqref{eq:induction} gives $(c-\delta_1)(\frac N2+1)s\le B(x_{I_0})\le1$ for every $N$, which is absurd. Theorem~\ref{thm:A} improves this in three respects: $B$ is only required on $\Oi$, so that boundary points such as $x_{I_k}$, which have $A=1$, are avoided; the condition (b) is not used; and $\delta_1<c$ is replaced by $\delta_1<2c$.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+Let $\delta,P,c>0$ and $0\le\delta_1<2c$, and suppose that $B\in\cW_1(\delta,P,c,\delta_1)$. Since $\delta_1(\lambda+1)/(2\lambda)\to\delta_1/2<c$ as $\lambda\to\infty$, we can choose $\lambda>1$, then $\theta\in(0,1)$ and then $\ell>0$ such that
+\[
+\eta':=c\theta-\frac{\delta_1(\lambda+1)}{2\lambda}>0,\qquad\lambda\ell<P^2,\qquad(\lambda+1)^2\ell<4\delta.
+\]
+For $w>0$ consider the points
+\[
+X_w=\Bigl(w,\frac{\lambda\ell}w,\ell,\frac\theta\lambda\Bigr),\quad Y_w=\Bigl(\lambda w,\frac\ell w,\lambda\ell,\theta\Bigr),\quad Y'_w=\Bigl(\lambda w,\frac\ell w,\lambda\ell,\frac\theta\lambda\Bigr),\quad Z_w=\Bigl(0,\frac{(\lambda+1)\ell}w,0,0\Bigr).
+\]
+The point $X_{\lambda w}=(\lambda w,\ell/w,\ell,\theta/\lambda)$ differs from $Y'_w$ only in the third coordinate, and $Y'_w$ differs from $Y_w$ only in the last one. For $X_w$, $Y_w$ and $Y'_w$ the product of the first two coordinates is $\lambda\ell<(\lambda+1)^2\ell/4<\delta$, and the third coordinate is at most $\lambda\ell<P\sqrt{\lambda\ell}$. Hence $X_w,Y_w,Y'_w\in\Oi$ for all $w>0$. For $0<t\le1$,
+\[
+Z_w+t(Y_w-Z_w)=\Bigl(t\lambda w,\ \bigl(\lambda+1-t\lambda\bigr)\frac\ell w,\ t\lambda\ell,\ t\theta\Bigr).
+\]
+All coordinates of this point are positive and $t\theta<1$. With $\tau=t\lambda$, the product of the first two coordinates is $\tau(\lambda+1-\tau)\ell\le(\lambda+1)^2\ell/4<\delta$, and the inequality $t\lambda\ell<P\sqrt{\tau(\lambda+1-\tau)\ell}$ is equivalent to $t\lambda\ell<P^2(\lambda+1-t\lambda)$, which holds because $\lambda+1-t\lambda\ge1$ and $\lambda\ell<P^2$. So $Z_w+t(Y_w-Z_w)\in\Oi$ for $0<t\le1$, and for $t=1/\lambda$ this point is $X_w$.
+
+Now \eqref{eq:gsplit} with $z=Z_w$, $y=Y_w$ and $t=1/\lambda$ gives $g(X_w)\ge g(Y_w)$. The point $Y_w$ lies in the gain region, since its third coordinate equals the product $\lambda\ell$ of its first two, so the first inequality in \eqref{eq:gmoves} gives $g(Y_w)\ge g(Y'_w)+c\lambda\ell(\theta-\theta/\lambda)$. The second inequality in \eqref{eq:gmoves} gives $g(Y'_w)\ge g(X_{\lambda w})-\delta_1(\lambda^2-1)\ell^2/(2\lambda\ell)$. Together,
+\[
+g(X_w)\ge g(X_{\lambda w})+c\theta(\lambda-1)\ell-\frac{\delta_1(\lambda^2-1)\ell}{2\lambda}=g(X_{\lambda w})+(\lambda-1)\ell\,\eta'.
+\]
+Applying this with $w=\lambda^j$, $j=0,\dots,n-1$, we obtain $g(X_1)\ge g(X_{\lambda^n})+n(\lambda-1)\ell\eta'\ge n(\lambda-1)\ell\eta'$, which contradicts $g(X_1)\le1$ for large $n$. \qed
+
+\begin{remark}\label{rem:towerdyadic}
+For $\lambda=2$, $\theta=1$ and $\ell=s/2$, the points above are related to the example of Proposition~\ref{prop:dyadic}: $x_{I_k}=Y_{2^{k-1}}$, $x_{J_k}=Z_{2^k}$, and the midpoint of $x_{I_{k+1}}$ and $x_{J_k}$, which is $x_{I_k}-\frac12e(x_{I_k})$ by \eqref{eq:dyn}, equals $X_{2^k}$. Thus the example realizes the cycle of the proof with $\lambda=2$ by the dyadic dynamics, the two moves from $X_{2^k}$ to $Y_{2^{k-1}}$ being combined into one step in the direction $e$. With $\theta=1$ the points $Y_w$ lie on the boundary of $\Oh$, and with $\lambda=2$ the condition $\eta'>0$ means $\delta_1<4c/3$.
+\end{remark}
+
 %%END-OF-BODY%%
 
 \subsection*{Acknowledgments}

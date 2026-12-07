@@ -300,3 +300,24 @@ This matches the "Round 2" section of `REVISIONS.md` exactly. No other line, the
 ### Verdict: PASS
 
 R4′ is the only change between the round-1 version I passed and this one; it is applied correctly at l.53/114/129 and matches `REVISIONS.md`. The corrected constant `$(\sqrt5-1)/(4e\sqrt5)>0.0508$` is verified against the Hayman and Rahman–Stankiewicz page images (Lemma A′ (1.5) does bound the `$b_k$` of `$P(D)=\prod(D-\omega'_\nu)$`, and with Theorem 6′ the radius is `$(\sqrt5-1)/(4e\sqrt5\,\Delta)$`) and by interval arithmetic (exactly 2× Hayman's 0.0254). The build is clean, the committed PDF is current, and metadata and the writing rule are unchanged. No remaining required changes.
+
+## Re-review (round 3)
+
+**Version checked.** `main.tex` md5 `a7c76bdf591eba4a3a9462ac78e475ba` (778 lines), `main.pdf` md5 `b6c307ecd5df2ee9f61fec7c58a9cfa8` (15 pp.), `code/` unchanged (the edit is prose-only). Round-2 blob (`2b9e69e…`) is at commit `a3be133`, round-3 blob (`a7c76bdf…`) at `b0f9b5b`; extracted and diffed via `git show` (all git reads, no writes). This applies my own round-2 optional note (l.114 used `$b_k$`/`$\rho_0$` without defining them).
+
+**(1) Only one change — confirmed.** The round-2→round-3 diff is **exactly one single-line hunk**, at l.114, and nothing else. The clause
+"their Lemma~A$'$ `\cite[(1.5)]{RS}` **improves** the coefficient bound of `\cite[Lemma~1]{Ha}` that Hayman uses on p.~129 of `\cite{Ha}` **to `$|b_k|\le(\sqrt{n/2})^k\rho_0^k$` for `$k>1$`.**"
+becomes
+"their Lemma~A$'$ `\cite[(1.5)]{RS}` **sharpens** the coefficient bound of `\cite[Lemma~1]{Ha}` that Hayman uses on p.~129 of `\cite{Ha}` **by the factor `$2^{-k/2}$` in the `$k$`-th coefficient (`$k\ge2$`).**"
+No other word changes; the surrounding sentence ("Theorem~6$'$ … `$e\sqrt{10}$` in place of `$e\sqrt{20}$`", "With both refinements, … gives `$(\sqrt5-1)/(4e\sqrt5)>0.0508$` in place of `$(\sqrt5-1)/(8e\sqrt5)\approx0.0254$`", "`$\delta=0.0508$`") is untouched. Matches the "Round 3" entry of `REVISIONS.md`. The previously-undefined symbols `$b_k$`,`$\rho_0$` are gone, as my round-2 note suggested.
+
+**(2) "by the factor `$2^{-k/2}$` in the `$k$`-th coefficient" is accurate.** Re-read on the page images (`/tmp/audit1/hap-14.png`, `/tmp/audit1/rsp-03.png`):
+- **[Ha] p.129, Lemma 1 (as used):** `$|b_k|\le\Delta'^k n^{k/2}=(\sqrt n\,\Delta')^k$`, `$k\ge2$` (`$b_1=0$`), for the `$b_k$` of `$P(D)=\prod(D-\omega'_\nu)$`, `$\Delta'=\max|\omega'_\nu|$`.
+- **[RS] p.166, Lemma A′ (1.5):** `$|b_k|\le\{\sqrt{(n/2)}\}^k\rho_0^k=((n/2)^{1/2}\rho_0)^k$`, `$k>1$`, with `$\rho_0=\max|z_\nu|$`; and RS's own (1.4) `$|b_k|<(\sqrt n)^k\rho_0^k$` is Hayman's Lemma 1 bound in their notation.
+- With `$z_\nu=\omega'_\nu$` (so `$\rho_0=\Delta'$`), the ratio of the Lemma A′ bound to the Lemma 1 bound on the `$k$`-th coefficient is `$(n/2)^{k/2}/n^{k/2}=(1/2)^{k/2}=2^{-k/2}$` — independent of `$n$` and of `$\rho_0=\Delta'$`, for every `$k\ge2$` (Hayman states `$k\ge2$`, RS states `$k>1$`, the same range; `$b_0,b_1$` are unaffected). Since `$2^{-k/2}<1$`, "sharpens … by the factor `$2^{-k/2}$`" correctly means the new bound is `$2^{-k/2}$` times Hayman's. The description is exact, and it entails the same `$t_0=\alpha/(\Delta\sqrt{2n})$` and hence the same radius `$(\sqrt5-1)/(4e\sqrt5\,\Delta)>0.0508$` verified in round 2. No downstream number changed.
+
+**(3) Build, metadata, writing rule.** Copied `main.tex` to `/tmp/rr3_build`, ran `pdflatex` 3×: all exit 0, **15 pages**, clean log (no `LaTeX Warning`, no Overfull/Underfull, no undefined/multiply-defined, no "rerun"). Committed `main.pdf` text is byte-identical to the fresh build (both md5 `64087325…`) — PDF current; the new clause renders ("their Lemma A′ [RS, (1.5)] sharpens the coefficient bound of [Ha, Lemma 1] that Hayman uses on p. 129 of [Ha] by the factor `$2^{-k/2}$` in the `$k$`-th coefficient (`$k\ge2$`)"). Metadata **unchanged**: `Author` = UTF-16 "Curated by Paata Ivanisvili", raw `/Creator()`,`/Producer()`,`/Subject()`,`/Keywords()` all empty, Title the paper title, no XMP. Writing rule: the only company/product mention in `main.tex` is the mandated acknowledgment (l.712), still the last line before `\begin{thebibliography}` (l.714); no other mention.
+
+### Verdict: PASS
+
+The single l.114 edit is the only change, matches `REVISIONS.md`, and replaces the undefined `$b_k$`/`$\rho_0$` with an accurate statement of the improvement: Lemma A′ (1.5) sharpens Hayman's Lemma 1 coefficient bound (p.129) by exactly `$2^{-k/2}$` in the `$k$`-th coefficient for `$k\ge2$` (verified on both page images). No number or claim downstream is affected; the build is clean, the committed PDF is current, and metadata and the writing rule are unchanged. No remaining required changes.
