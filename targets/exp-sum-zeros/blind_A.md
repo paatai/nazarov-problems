@@ -240,9 +240,13 @@ H < 0.0841·1.03201/(2·0.92634) < 0.04685,  e^H − 1 < 0.04797,  B_n ≤ (π/2
 So φ(u) ≠ 0 for 0 < |u| < 0.29√n, and φ(0) = 1: φ has no zero in D(0, 0.29√n), i.e. p has no zero other than a in
 D(a, 0.29√n). ∎
 
-*Remarks on (iii).* (1) The argument has a lot of room: for n → ∞ it gives zero-freeness of D(0, c√n) for every
-c < √(2 log(1+2/π)) ≈ 0.992 (and the factor π/2 in B_n is an artefact of the crude I_0 bound; B_n → 1). For n ≥ 64 it already
-gives c = 0.8 (numbers in §5). (2) The √n scale is a limitation of the method, not of the truth: numerically the nearest other
+*Remarks on (iii).* (0) **The hypothesis n ≥ 64 can be dropped.** For fixed c with 2c√n/(n−1) < 1, both H and the bound
+(π/2)e^{1/(12(n−1))} for B_n decrease in n (n²/(n−1)² and √n/(n−1) decrease), so F(n,c) := (π/2)e^{1/(12(n−1))}(e^H − 1)
+decreases in n. At n = 3, c = 0.29: r < 0.29√3 < 0.50230, 2r/(n−1) < 0.50230, H < 3·0.2523/(8·0.49770) < 0.1901,
+e^H − 1 < 0.2094, B_3 ≤ (π/2)e^{1/24} < 1.6377, product < 0.343 < 1. Hence (iii) holds for every n ≥ 3; n = 2 is trivial
+(remark (3)); n = 1 has no zeros. (1) The argument has more room: for n → ∞ it gives zero-freeness of D(0, c√n) for every
+c < √(2 log(1+2/π)) ≈ 0.992 (the factor π/2 in B_n is an artefact of the crude I_0 bound; numerically B_n → 1, B_64 ≈ 1.0033).
+For n ≥ 64 it gives c = 0.86 (numbers in §5). (2) The √n scale is a limitation of the method, not of the truth: numerically the nearest other
 zero is at distance ≍ n (e.g. the two-cluster spectrum λ ∈ {±1} gives φ(u) = Γ(n/2+1/2)(u/2)^{(1−n)/2}J_{(n−1)/2}(u), first zero
 j_{(n−1)/2,1} > (n−1)/2); see §5. (3) For n = 2, (iii)-type statements are trivial: φ(u) = (e^{iuλ_1} − e^{iuλ_2})/(iu(λ_1−λ_2))
 has zeros only at 2πk/(λ_1−λ_2), |·| ≥ π.
