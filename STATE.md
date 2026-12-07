@@ -158,8 +158,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity; UNCLEAR, vague): constructor A (13:14 PT; unaudited): formulation Q-δ₀
   (open); Green capacity: ideal bound exact and sharp (Thm A); log capacity: interior and boundary-distance bounds (Thm B); Möbius family refutes
   uniform and fixed-δ constant versions (Prop. C); one-atom bound (Lemma S). Hostile (bc-741af934…), blind (bc-9891a955…): running.
-- sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): hyperbolic-saddle
-  construction (bc-c28e259b…).
+- sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): constructor A
+  (13:24 PT; unaudited): G_𝕋(M) → ∞ (vanishing viscosity + Drivas–Elgindi–Jeong; no rate); G ≡ 1 for M ≤ 0.0608; explicit G > 1 for
+  M > 32/3; Type-I inviscid blow-up ⇒ polynomial G. Saddle mechanism failed. Hostile (bc-7c50c2b1…), blind (bc-00bd80a8…): running.
 - intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): **N107 SOLVED** (hostile + blind; 12:30 PT):
   for n ≥ 3 every star body with I^m K = TK (any m, any T ∈ GL(n)) is a centred ellipsoid — via the monotone Busemann ratio (known in substance:
   Wei–Wang–Lu 2015, Lin 2026) and MSY 2025; scalar case = Lin + MSY; full answer not stated anywhere AFAWCT. New AFAWCT: GL twist, global
