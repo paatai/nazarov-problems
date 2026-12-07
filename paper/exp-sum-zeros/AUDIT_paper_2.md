@@ -715,3 +715,36 @@ line diff and a word-level diff. Scratch work is in `/tmp/aud2/rr2`.
 
 At l. 114, b_k and ρ₀ are the notation of [Ha, Lemma 1] and are not defined in the paper. Writing "with $(n/2)^{k/2}$
 in place of $n^{k/2}$" instead of the displayed bound would avoid the undefined symbols.
+
+## Re-review (round 3)
+
+Version checked: `main.tex` md5 a7c76bdf591eba4a3a9462ac78e475ba (778 lines, commit b0f9b5b) and `main.pdf` md5
+b6c307ecd5df2ee9f61fec7c58a9cfa8 (15 pp.). I compared it with the round-2 version (md5 2b9e69e5…, commit a3be133) by a
+line diff and a word-level diff. Scratch work is in `/tmp/aud2/rr3`.
+
+### Verdict: **PASS**
+
+- **Only change.** The only changed line is l. 114, and no line was added or removed. Within that line, only one
+  clause changed: "improves the coefficient bound of \cite[Lemma~1]{Ha} that Hayman uses on p.~129 of \cite{Ha} to
+  $|b_k|\le(\sqrt{n/2})^k\rho_0^k$ for $k>1$" became "sharpens the coefficient bound of \cite[Lemma~1]{Ha} that
+  Hayman uses on p.~129 of \cite{Ha} by the factor $2^{-k/2}$ in the $k$-th coefficient ($k\ge2$)". `code/` did not
+  change in round 3.
+- **The wording is accurate.**
+  - Hayman's Lemma 1, as used on p. 129 with ρ₀ = Δ′ = max|ω′_ν|, gives |b_k| ≤ Δ′^k n^{k/2} for k ≥ 2.
+  - Lemma A′ [RS, (1.5)] has the same hypotheses and gives |b_k| ≤ (√(n/2))^k ρ₀^k = 2^{−k/2}·Δ′^k n^{k/2} for k > 1,
+    that is, for k ≥ 2.
+  - So the bound for the k-th coefficient is multiplied by exactly 2^{−k/2}. That is what the new clause says, and it
+    uses no undefined symbol.
+  - The difference between "<" in Lemma 1 and "≤" in Lemma A′ does not affect the statement.
+  - The rest of the sentence is unchanged and still follows: the factor 2^{−k/2} allows t₀ = α/(Δ√(2n)), and Theorem 6′
+    then gives (√5−1)/(4e√5) > 0.0508.
+- **Typesetting.** The rendered page 2 shows the clause correctly typeset.
+- **Build.** Three pdflatex passes on a copy in `/tmp/aud2/rr3/build` each exit with 0 and give 15 pages. There are
+  no warnings, no undefined references or citations, and no overfull or underfull boxes. The only "warning" string in
+  the log is the `infwarerr` banner, and the PDF text contains no "??".
+- **PDF currency.** The pdftotext outputs of the rebuilt PDF and of the committed PDF are identical. The two files are
+  byte-identical once /CreationDate, /ModDate and /ID are removed. So the committed PDF is current.
+- **Metadata unchanged.** The Title is as before. The Author is exactly "Curated by Paata Ivanisvili", Creator and
+  Producer are empty, and there is no XMP stream.
+- **Writing rule.** The change adds no names. The acknowledgment line is still l. 712, the last line before the
+  bibliography.

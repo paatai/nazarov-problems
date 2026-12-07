@@ -753,6 +753,56 @@ Finally, if $D$ is star-shaped with respect to $p$ and $y\in\partial D\setminus\
 Let $s$ be a loop saddle at $a_0$ with a zero-free bulb $\Omega$. By Lemma~\ref{lem:zfbulb}(a), (b), Proposition~\ref{prop:H} applies to $D=\Omega$ and $V=U$, so $\Omega$ is not star-shaped with respect to any critical point of $U$ in $\Omega$. By Lemma~\ref{lem:zfbulb}(d) there is such a critical point, so $\Omega$ is not convex. The last statement is Corollary~\ref{cor:vf}(a) with $c=a_0$.
 \end{proof}
 
+\section{Loops at a vertex and the theta configuration}\label{sec:loops}
+
+Throughout this section $f\in\cP_1$, $m$ is a vertex of $K$, and $\ell(m)$ is the number of loops at $m$. The darts at $m$ are cyclically ordered by their endpoints on the Jordan curve $\partial V_\eta$ of (F3), and two cyclically consecutive darts bound a sector. For a basin $b$ let $r_b$ be the number of sectors at $m$ contained in $b$. By (F3), $\sum_br_b=\deg(m)$ and $M(m)$ is the number of basins with $r_b\ge1$, so
+\begin{equation}\label{eq:defect}
+\deg(m)-M(m)=\sum_{b:\,r_b\ge1}(r_b-1).
+\end{equation}
+If $r_b\ge1$, the $r_b$ sectors of $b$ divide the cyclic sequence of darts into $r_b$ maximal blocks of consecutive darts that are not separated by a sector of $b$; we call them the \emph{gaps} of $b$ at $m$. Every dart lies in exactly one gap of $b$. For a loop $e$ at $m$ let $C(e)=\bar e$, which is a Jordan curve, let $a_{\rm out}(e)$ be the zero $a_{\rm out}$ of (F4), and let $G(e)$ be the set consisting of the two darts of $e$ and of the darts at $m$ that lie, apart from $m$, in the interior of $C(e)$.
+
+\begin{lemma}\label{lem:gapsprep}
+\begin{itemize}
+\item[(a)] Let $E\subset\C$ be a compact set with $m\in E$ such that every point of $(K\cap E)\setminus\{m\}$ has a neighbourhood $W$ with $W\cap K\subset E$. Then some dart at $m$ is not contained in $E$.
+\item[(b)] For every loop $e$ at $m$, $G(e)$ is a gap of $B(a_{\rm out}(e))$.
+\item[(c)] If $e\ne e'$ are loops at $m$, then $G(e)\ne G(e')$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:structure}(a), $K$ is unbounded, connected and locally finite, hence path-connected. Let $\gamma:[0,1]\to K$ be a path with $\gamma(0)\notin E$ and $\gamma(1)=m$, and let $t_*=\sup\{t:\gamma(t)\notin E\}$. Since $E$ is closed and $\gamma(1)\in E$, we have $\gamma(t_*)\in E$, and there are $t_n\uparrow t_*$ with $\gamma(t_n)\notin E$. If $\gamma(t_*)\ne m$, a neighbourhood $W$ as in the hypothesis would contain $\gamma(t)$ for all $t$ close to $t_*$, and then $\gamma(t)\in W\cap K\subset E$ for these $t$, a contradiction. So $\gamma(t_*)=m$, and for large $n$ the point $\gamma(t_n)$ lies in $K\cap V_\eta$, which is the union of $m$ and the darts at $m$. So $\gamma(t_n)$ lies on a dart that is not contained in $E$.
+
+(b) Let $d,d'$ be the darts of $e$ and $b=B(a_{\rm out}(e))$. By (F3), $V_\eta\cap C(e)=d\cup d'\cup\{m\}$, so $d$ and $d'$ cut $V_\eta$ into two parts, and by (P2) one of them lies inside and the other outside $C(e)$. Accordingly, the cyclic sequence of darts consists of $d$, the darts inside $C(e)$, $d'$, and the darts outside $C(e)$. Let $S$ and $S'$ be the sectors outside $C(e)$ adjacent to $d$ and $d'$; by (F4) they lie in $b$. Apply (a) to $E=C(e)\cup\intr C(e)$: a point of $(K\cap E)\setminus\{m\}$ lies in the open set $\intr C(e)$ or on $e$, near which $K$ coincides with $e$. So some dart lies outside $C(e)$, and $S\ne S'$. The sectors between $S$ and $S'$ on the side of $d$ and $d'$ lie inside $C(e)$, while $b$ is connected, disjoint from $C(e)$ and contains $a_{\rm out}(e)$, so $b$ lies outside $C(e)$. Hence the block of darts from $d$ to $d'$ through the darts inside $C(e)$ is bounded by the sectors $S,S'$ of $b$ and contains no sector of $b$, that is, $G(e)$ is a gap of $b$.
+
+(c) Suppose that $G(e)=G(e')$. The darts of $e'$ belong to $G(e)$ and are not darts of $e$, so they lie inside $C(e)$. Since $e'$ is connected and disjoint from $C(e)$, it lies inside $C(e)$. The connected unbounded set $(\C\setminus\overline{\intr C(e)})\cup e$ is disjoint from $C(e')$, so $\intr C(e')\subset\intr C(e)$. Hence all darts in $G(e')$ other than those of $e'$ lie inside $C(e)$, and the darts of $e$, which belong to $G(e)=G(e')$, would lie inside $C(e)$, which is absurd.
+\end{proof}
+
+\begin{lemma}\label{lem:gaps}
+For every basin $b$ with $r_b\ge1$, the number of loops $e$ at $m$ with $B(a_{\rm out}(e))=b$ is at most $r_b-1$. Consequently $\deg(m)-M(m)\ge\ell(m)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal L_b$ be the set of these loops, and let $E$ be the union of $\{m\}$ and the sets $C(e)\cup\intr C(e)$, $e\in\mathcal L_b$. As in the proof of Lemma~\ref{lem:gapsprep}(b), $E$ satisfies the hypothesis of Lemma~\ref{lem:gapsprep}(a), so some dart at $m$ is not contained in $E$. Its gap of $b$ differs from the gaps $G(e)$, $e\in\mathcal L_b$, whose darts lie in $E$. By Lemma~\ref{lem:gapsprep}(b) and (c), $b$ has at least $|\mathcal L_b|+1$ gaps, so $|\mathcal L_b|\le r_b-1$. Every loop $e$ at $m$ belongs to exactly one set $\mathcal L_b$, and then $r_b\ge1$ by (F4). Summing over $b$ and using \eqref{eq:defect} gives the last statement.
+\end{proof}
+
+Lemma~\ref{lem:gaps} extends \cite[Lemma~7.5(iii)]{Iva1}, which is the case $\ell(m)\ge1$. Equality in Lemma~\ref{lem:gaps} means that every basin $b$ has exactly $|\mathcal L_b|+1$ gaps at $m$; so \cite[Question~12.4]{Iva1} asks whether almost surely every gap at every vertex that does not come from a loop is the unique remaining gap of its basin.
+
+\begin{proof}[Proof of Proposition~\textup{\ref{prop:theta-intro}}]
+Let $v$ be a vertex of degree $3$ that lies on the boundary of two faces $\Phi,\Phi'$ of $K$, each bounded by exactly two edges. We first show that no loop is attached at $v$, then that the three edges at $v$ join $v$ to a vertex $m$, and finally that there is an extra gap at $m$.
+
+\emph{No loop at $v$.} Suppose that $e$ is a loop at $v$, and let $C=\bar e$. By the proof of Theorem~\ref{thm:structure}(d), the third dart at $v$ belongs to an isthmus $e'$ outside $C$, and the two sectors at $v$ adjacent to it lie in $B(a_{\rm out})$, where $a_{\rm out}$ is as in (F4) for $e$. So the faces at $v$ are $B(a_{\rm in})$ and $B(a_{\rm out})$, and both are bounded by exactly two edges. By Theorem~\ref{thm:structure}(a), $\partial B(a_{\rm out})$ is the union of the closed edges that contain a point of it, so $\partial B(a_{\rm out})=C\cup\bar e'$. The plane multigraph $C\cup\bar e'$ has two vertices and two edges, so by Euler's formula (P4) it has two faces, namely $\intr C$ and $\C\setminus(C\cup\intr C\cup\bar e')$. The basin $B(a_{\rm out})$ is connected, disjoint from $C\cup\bar e'$ and has its boundary in it, so it is one of these faces, and it lies outside $C$. Hence it is unbounded, contradicting Theorem~\ref{thm:structure}(a).
+
+\emph{The edges at $v$.} Let $d_1,d_2,d_3$ be the darts at $v$ in cyclic order and $e_1,e_2,e_3$ their edges, which are distinct. A face that contains the sector between $d_i$ and $d_j$ has $\bar e_i\cup\bar e_j$ on its boundary. So a face bounded by exactly two edges contains exactly one sector at $v$, and after relabelling $\Phi$ contains the sector between $d_1$ and $d_2$, $\Phi'$ the sector between $d_2$ and $d_3$, $\partial\Phi=\bar e_1\cup\bar e_2$ and $\partial\Phi'=\bar e_2\cup\bar e_3$. The bounded face $\Phi$ of the plane multigraph $\bar e_1\cup\bar e_2$ shows by (P4) that this graph has a cycle; since $e_1,e_2$ are not loops, $e_1$ and $e_2$ join $v$ to the same vertex $m\ne v$. In the same way $e_3$ joins $v$ to $m$.
+
+\emph{An extra gap at $m$.} The plane multigraph $\Theta_0=\bar e_1\cup\bar e_2\cup\bar e_3$ has two vertices and three edges, hence three faces by (P4). Two of them are $\Phi$ and $\Phi'$, which are bounded; let $\Psi$ be the third, which is unbounded. By (P4), $e_1$ lies on the boundary of $\Phi$ and of one other face of $\Theta_0$, which is $\Psi$ since $e_1\not\subset\partial\Phi'$; likewise $e_3\subset\partial\Psi$, and $e_2\not\subset\partial\Psi$. Let $\Phi_3$ be the face of $K$ on the side of $e_1$ facing $\Psi$; it contains the sector at $v$ between $d_3$ and $d_1$, and hence it is also the face of $K$ on the side of $e_3$ facing $\Psi$. It lies in $\Psi$, so $\Phi_3\notin\{\Phi,\Phi'\}$. Let $d_1',d_2',d_3'$ be the darts of $e_1,e_2,e_3$ at $m$. The same local analysis at $m$ shows that the sector between $d_1'$ and $d_2'$ lies in $\Phi$, the sector between $d_2'$ and $d_3'$ lies in $\Phi'$, and the remaining darts at $m$ lie in $\Psi$, between the sectors $S_1$ and $S_3$ adjacent to $d_1'$ and $d_3'$ on the side of $\Psi$, which lie in $\Phi_3$.
+
+The compact set $D_0=\C\setminus\Psi=\Theta_0\cup\Phi\cup\Phi'$ satisfies the hypothesis of Lemma~\ref{lem:gapsprep}(a): a point of $(K\cap D_0)\setminus\{m\}=\Theta_0\setminus\{m\}$ is either a point of an edge $e_i$, near which $K$ coincides with $e_i$, or the vertex $v$, near which $K$ consists of the three darts at $v$. So some dart at $m$ lies in $\Psi$, and $S_1\ne S_3$. Hence $G_0=\{d_1',d_2',d_3'\}$ is a gap of $\Phi_3$ at $m$. It contains no dart of a loop, so it differs from all gaps $G(e)$. Let $\mathcal L$ be the set of loops $e$ at $m$ with $B(a_{\rm out}(e))=\Phi_3$, and let $E$ be the union of $D_0$ and the sets $C(e)\cup\intr C(e)$, $e\in\mathcal L$. By Lemma~\ref{lem:gapsprep}(a), applied to $E$, some dart at $m$ is not contained in $E$; its gap of $\Phi_3$ is neither $G_0$ nor one of the gaps $G(e)$, $e\in\mathcal L$. Therefore $|\mathcal L|\le r_{\Phi_3}-2$, and together with Lemma~\ref{lem:gaps} for the other basins and \eqref{eq:defect} we obtain $\ell(m)\le\deg(m)-M(m)-1$.
+
+\emph{The configuration $\Theta$.} The configuration $\Theta$ of Figure~\ref{fig:configs}(d) consists of a triangle with vertices $m,u,w$ and three further edges from $m$ to a vertex $v$ inside it, with all three bounded faces marked. It is admissible, and it has no cut edge since each of its edges lies on a cycle. In an occurrence of $\Theta$ in $f\in\cP_1$, the vertex corresponding to $v$ is interior, so by Lemma~\ref{lem:degree} it has degree $3$ in $K$, and it lies on the boundaries of the two basins corresponding to the two faces of $\Theta$ bounded by two edges, which are bounded by the same two edges in $K$. By the first part, the vertex corresponding to $m$ violates the equality asked for in \cite[Question~12.4]{Iva1}.
+\end{proof}
+
+The proof shows more generally that almost surely no vertex $v$ of degree $3$ has two bigon faces, unless the common far end $m$ of its edges satisfies $\deg(m)-M(m)>\ell(m)$. The configuration $\Theta$ is admissible and has no cut edge, so by Lemma~\ref{lem:cut} it is not excluded by the absence of isthmuses. We do not know whether it occurs with positive probability. By Theorem~\ref{thm:soft}, it would suffice to find an entire function $g$ satisfying (S1)--(S4) whose patch at three zeros is equivalent to $\Theta$; this would answer \cite[Question~12.4]{Iva1} negatively. Conversely, a proof that $\Theta$ is excluded almost surely would give an affirmative answer to Question~\ref{q:main}, even if isthmuses occur. Section~\ref{sec:numerics} reports the numerical evidence.
+
 %%CONTINUE%%
 
 \subsection*{Acknowledgments}
