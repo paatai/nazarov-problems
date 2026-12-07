@@ -441,6 +441,14 @@ Take $k=2$ and an integer $m>16\Lambda^2/9$. Then $V=(m-1)\frac34+1-\Lambda\sqrt
 
 If $M\ge\Ot$ satisfies \eqref{eq:29} in full, then $M\equiv+\infty$ by Lemma~\ref{lem:structure}(a). For $\Lambda=\pi/2$ the tree $T_1(4,2)$, of depth $10$, has value $\frac{13}4-\pi\approx0.108>0$, and all its states satisfy $|x|\le1+4+16+64=85$.
 
+\begin{remark}[a self-similar tree]\label{rem:selfsimilar}
+A family of trees that renews itself gives a second proof of Theorem~\ref{thm:D}(a) for the full condition \eqref{eq:29}. Fix $\tau>0$ and an integer $k\ge0$, and let $c=\sqrt{1+\tau^2}$. A \emph{cycle} started at $(0,Y)$, $Y>0$, consists of a dyadic move with $a=\tau Y$, leading to $(\pm\tau Y,cY)$; then $k$ splits; then, on the alive branches, which are at $(x,2^kcY)$ with $x=\pm\tau Y$, the move $(a,b)=(x,-2^kcY)$, whose children are the leaf $(2x,|x|)$ and the point $(0,RY)$, $R=\sqrt{\tau^2+4^{k+1}(1+\tau^2)}$. The leaves $(\pm\tau Y,0)$ have total probability $1-2^{-k}$, the leaves $(\pm2\tau Y,\tau Y)$ have total probability $2^{-k-1}$, and $(0,RY)$ is reached with probability $2^{-k-1}$. Let $\mathcal T_N$ be the tree that runs $N$ cycles from $(0,1)$, each started at the point $(0,RY)$ produced by the previous one, and then stops. All moves scale with $Y$ and $\Ot(x,y)=|x|-\Lambda y$ is positively homogeneous, so the value $T_N$ of $\mathcal T_N$ satisfies $T_0=-\Lambda$ and
+\[
+T_N=\alpha+\rho\,T_{N-1},\qquad \alpha=\tau\bigl(1-2^{-k-1}\Lambda\bigr),\qquad \rho=2^{-k-1}R=\sqrt{1+\tau^2+4^{-k-1}\tau^2},
+\]
+that is, $T_N=\rho^N\bigl(\frac{\alpha}{\rho-1}-\Lambda\bigr)-\frac{\alpha}{\rho-1}$. For $\tau=1/(2\Lambda)$ and $2^{k+1}\ge4\Lambda$ we have $\alpha\ge\frac34\tau$ and $\rho-1\le\frac58\tau^2$, so $\frac{\alpha}{\rho-1}\ge\frac{12}5\Lambda>\Lambda$ and $T_N\to+\infty$. By Lemma~\ref{lem:tree}, $M(0,1)=+\infty$ for every two-point supersolution $M\ge\Ot$. Besides dyadic moves and splits, these trees use the move $(a,b)=(x,-y)$, which brings a branch back to $x=0$ so that the cycle can be repeated.
+\end{remark}
+
 \subsection{The cube inequality}
 \begin{proof}[Proof of Theorem~\ref{thm:D}(b)]
 We show $\E|f-\E f|\le\frac\pi2\E|\nabla f|$ \cite{BELP}, following \cite[Sections~2--3]{ILvHV}. Then $|f|\le|\E f|+|f-\E f|$ gives $\E[|f|-\Lambda|\nabla f|]\le|\E f|$ for $\Lambda\ge\pi/2$, with equality for constants.

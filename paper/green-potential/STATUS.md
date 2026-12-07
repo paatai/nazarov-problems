@@ -113,4 +113,9 @@ checks:
   guaranteed c₀ = 3⁻⁶.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-06 23:55 PT: paper audit 1 (bc-897d2c78…) and paper audit 2 (bc-db48d1c8…) launched (time box ~3 h, incremental saving). Blind checks of the statements
+  beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 2, 3, 4, 6, 10, 11 (and that item 12 is only an idea); audit 2
+  items 5, 7, 8 (the whole (8.4) route), 9.

@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - two-point-bellman (N209): writer running (bc-0409d1a0…).
 - random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
-- green-potential (N006): writer running (bc-99db6c37…).
+- green-potential (N006): paper written (18 pp.; 23:55 PT); paper audits 1, 2 running (bc-897d2c78…, bc-db48d1c8…); 12 beyond-the-list items split between them for blind checks.
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:09, 22:59 PT); revisions applied (23:35 PT; main.tex md5 bc7af58d…); re-reviews running.
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (23:18, 23:46 PT; the same two fixes in the proof of Theorem C and Remark 7.3(a), results unaffected); reviser running (bc-9fd3f2b5…).
 

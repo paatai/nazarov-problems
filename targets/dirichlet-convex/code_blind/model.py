@@ -88,7 +88,8 @@ def A2(t, n=12):
     I = 4 * np.einsum("i,j,ij->", W1, W2, br)
     return J_exact(t) + I
 
-def N0(t, n=10, K2=40, nmc=4000, seed=1):
+def N0(t, n=10, K2=40, nmc=4000, seed=1, fresh=False):
+    """fresh=True draws independent phase samples for each xi1-row (errors then average out over rows)."""
     rng = np.random.default_rng(seed)
     X1, W1, X2, W2 = grids(t, n)
     J = J_exact(t)
@@ -96,6 +97,8 @@ def N0(t, n=10, K2=40, nmc=4000, seed=1):
     th = rng.uniform(0, 2 * np.pi, size=(nmc, 3 * (2 * K2 + 1)))
     cth = np.cos(th)
     for i, x1 in enumerate(X1):
+        if fresh:
+            cth = np.cos(rng.uniform(0, 2 * np.pi, size=(nmc, 3 * (2 * K2 + 1))))
         x2 = X2
         G = Gsum(t, np.full_like(x2, x1), x2)
         cs = []
