@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Role: hostile auditor. Audited version: `constructor_A.md` and `NOTE.md` as of 2026-12-07 09:51 UTC (files dated Dec 7 09:51).
 Scratch code: `code_audit/`. Third-party sources were read in `/tmp` only (arXiv 1504.05759, 1507.05570, 1201.1455, 1412.2127).
 
-Status of this file: IN PROGRESS (saved incrementally).
+Status of this file: see end of file.
 
 ---
 
@@ -186,4 +186,73 @@ Note $\rho_{MQ}\ge B1/K$ always, and $\rho_{MQ}=1$ is attained trivially by one 
 
 **Verdict on the killer duty.** I found no counterexample to M1, M2 or M2′. Every mechanism I tested that makes $C_{MQ}$ or $C_{LT}$ large makes (B3) large at a comparable or faster rate. The evidence favors M1 and M2′, hence M2, i.e. a *positive* answer to Q_p. This is evidence only. Both lemmas remain open.
 
-(continued below)
+## 5. Literature and novelty
+
+**Searches performed (Dec 7, 2026).**
+- OpenAlex: all 272 works citing NTV 1999 (W1842691486, `filter=cites:`), titles scanned. Details or abstracts fetched for about 20 relevant ones:
+  - Scurry 2010; Beznosova 2016; Beznosova–Chung–Moraes–Pereyra 2016/17; Cascante–Ortega 2016;
+  - Hytönen–Vuorinen 2018; Vuorinen 2015–17 and thesis; Thiele–Treil–Volberg 2015;
+  - Chung–Huang–Moraes–Pereyra–Wick 2025; Chung–Moraes–Pereyra–Wick 2025;
+  - Osękowski 2017; Bañuelos–Osękowski 2017; Chung 2026.
+- arXiv API, abstract field:
+  - "Haar multipliers" ∧ "two weight"/"two-weight"; "martingale transforms" ∧ "two weight"; "square function" ∧ "two weight" ∧ dyadic;
+  - "quadratic testing"; "quadratic A_p"/"quadratic Muckenhoupt"; "t-Haar multipliers"; "martingale multipliers" ∧ weighted;
+  - "Haar shift" ∧ "two weight" ∧ "L^p"; "vector paraproduct" ∧ "two weight"; "testing conditions" ∧ "p≠2".
+- arXiv author queries: Thiele–Treil–Volberg, Kangas, Hänninen, Lacey (square function), Kakaroumpas, Kakaroumpas–Treil.
+- Full texts read: [Vu16] arXiv:1412.2127, [Vu17] arXiv:1504.05759, [LT] arXiv:1507.05570, [Tr12] arXiv:1201.1455, and NTV (`data/src/P011`).
+- Under "Kangas" I found no work on two-weight dyadic $L^p$ theory (only unrelated hits).
+
+**What exists.**
+1. $L^2$ theory for the family, for single multipliers and for square functions:
+   - NTV 1999; NTV 2008 (individual Haar multipliers, well-localized operators);
+   - Chung–Huang–Moraes–Pereyra–Wick (J. Geom. Anal. 2025, arXiv:2303.14556): $t$-Haar multipliers, three weights, $L^2$ only;
+   - Chung–Moraes–Pereyra–Wick (J. Geom. Anal. 2025, arXiv:2501.16272): weighted square function $S_w$ and $t$-Haar multipliers, $L^2$ only;
+   - Beznosova–Chung–Moraes–Pereyra (sufficient $L^2$ conditions); Kakaroumpas 2017 (sharpness of a sufficient two-weight $L^2$ square-function bound);
+   - Thiele–Treil–Volberg 2015 (one weight, $L^2$, non-homogeneous).
+2. Two-weight $L^p$ theory with quadratic ($\ell^2$-valued) conditions:
+   - [Vu16] (well-localized operators; reports Nazarov's unpublished $p\ne2$ example for "a certain operator related to Haar multipliers");
+   - [Vu17] Theorems `two weight square` and `two weight shift`; Hytönen–Vuorinen 2018;
+   - Sawyer–Wick 2023 and Alexis–Luna-Garcia–Sawyer–Uriarte-Tuero 2023 (Hilbert and Riesz transforms; the scalar T1 theorem fails for $p\neq2$).
+3. Scalar $L^p$ testing for paraproduct-type objects: [LT] (one testing condition for $p\le2$; for $p>2$, plus adjoint testing of $\widetilde\Pi$, with a separating example); Cascante–Ortega–Verbitsky; Scurry 2010.
+4. Positive dyadic operators: [LSUT], [Tr12], Hänninen, Hänninen–Hytönen–Li. Used as tools only.
+
+**Closest known characterization of (E_p).** [Vu17] Theorem `two weight shift` (TeX l. 739), applied with κ = 0 to $\mathscr T=\{T_\sigma\}$, characterizes the **$\mathcal R$-boundedness** of the family by quadratic testing, assuming the quadratic $A_p$ condition. Two points:
+- [Vu17]'s Corollary (TeX l. 1048) for "all shifts with parameters (0,0)" is **not** about $\{T_\sigma\}$. His shifts may use non-cancellative Haar functions $h^0_I$ (TeX l. 670–683), so that family also contains positive averaging operators and paraproduct-type operators.
+- For $\{T_\sigma\}$, $\mathcal R$-boundedness and uniform boundedness coincide. [Vu17] states this only for $p\le2\le q$ (TeX l. 722, 748). It follows by running the proof of Theorem A(iii) with $\ell^2$-valued $f,g$ (sketch):
+  - Burkholder's inequality for Hilbert-space-valued martingales;
+  - the Stein inequality via $(\sum_u(\langle f_{Q,u}\rangle^\sigma_Q)^2)^{1/2}\le\langle(\sum_uf_{Q,u}^2)^{1/2}\rangle^\sigma_Q$;
+  - Marcinkiewicz–Zygmund for $S(\cdot w)$, and positivity for $T_0$.
+
+So the literature already yields "(E_p) ⟺ $[w,v]_{p,p}<\infty$ + quadratic testing of $\{T_\sigma\}$". Theorem C replaces the quadratic testing by the scalar conditions (B2)–(B5) plus (LT_p), and §4.1 makes the $A_p$ part scalar too. I recommend that NOTE's "Known results" add [Vu17] `two weight shift` (κ = 0, $\mathcal R$-bounded form) with these two remarks.
+
+**Classification.**
+
+| Item | Status | Basis |
+|---|---|---|
+| Theorem B ((a_p) ⟺ (b_p)) | NEW AS FAR AS WE CAN TELL | The p = 2 case is implicit in NTV (both lists are equivalent to (E_2)). No $p\ne2$ statement found. The proof is elementary |
+| Theorem A ($\mathfrak N\approx\mathfrak S+\mathfrak S_*+\mathfrak T_0$) | PARTLY KNOWN | p = 2 is NTV's reduction (NTV §2: disbalanced Haar functions, square-function parts plus $T_0$). The splitting (2.1) is also [Vu17]'s (TeX l. 607–620). The $L^p$ statement for the uniform family was not found |
+| Lemmas 4.1 + 4.3 (scalar two-weight characterization of $S(\cdot\sigma)$) | PARTLY KNOWN | The combination of [Vu17]'s splitting with [LT]. Lemma 4.3, first bullet, is literally [LT] Thm `t:SqPara-p>2` with $b_I=\frac12\Delta_Iw\chi_I$. Not found stated as a corollary ([LT] l. 185 contrasts with [Vu17] but does not state it) |
+| Theorem C | NEW AS FAR AS WE CAN TELL | All ingredients known. A scalar characterization of (E_p) for $p\ne2$ was not found; only the quadratic, $\mathcal R$-bounded analogue above follows from [Vu17] |
+| Cor. C.1 (reduction to M1 ∧ M2) | NEW AS FAR AS WE CAN TELL | — |
+| C8 | KNOWN example ([Vu17] §6); the check that it fails (B3) is new but trivial | — |
+| C10 | NEW AS FAR AS WE CAN TELL (model computation) | — |
+| §4.1 (maximal form of quadratic $A_p$) | routine; not found stated; not claimed | — |
+| P011-Q1 itself | STILL OPEN | No paper proves or refutes sufficiency of the copied list for $\{T_\sigma\}$ at $p\neq2$. Nazarov's example ([Vu16] §4) concerns one operator; Sawyer–Wick and Alexis et al. concern Hilbert/Riesz transforms |
+
+## 6. Verdicts
+
+| Item | Verdict | Fixes (all minor, fully specified) | Novelty |
+|---|---|---|---|
+| C1 Lemma 1.1 | VALID | — | routine |
+| C2 Lemmas 1.2–1.3, Remark 1.4 | VALID WITH FIXES | (i) $\varepsilon_k=+1$ in Lemma 1.3(i). (ii) Remark 1.4 and NOTE ambiguity 2, dual conditions: (B3) $C^{\subseteq}\le2^{p'/2}(C^{\subsetneq}+2^{p'}C_{B1}^{p'-1})$; extra term $\le4^pC_{B1}w(J)$ for (B4) and $\le4^{p'}C_{B1}^{p'-1}v(J)$ for (B5) | routine |
+| C3 Theorem B | VALID | — | NEW AS FAR AS WE CAN TELL |
+| C4 Theorem A | VALID | optional: drop the unused (T3) and the unneeded Lemma 1.2 | PARTLY KNOWN |
+| C5 Theorem C | VALID | optional wording for $p<2$ ("swapped problem") | NEW AS FAR AS WE CAN TELL |
+| C6 Cor. C.1 | VALID | NOTE: make the M2 ledger row read "(b_p) ⇒ (LT_p)" | NEW AS FAR AS WE CAN TELL |
+| C7 | VALID WITH FIX | cite Burkholder's martingale-transform inequality, constant $p^*-1$ (not (T1)), or use $\beta_p^2$ | trivial |
+| C8 | VALID | — | known example |
+| C10 | VALID | none; strengthened here: (B4) also bounded, so (B1)+(B2)+(B4) ⇏ (LT_p) | new model computation |
+| M1 | OPEN | evidence for (no counterexample; §4) | — |
+| M2, M2′ | OPEN | evidence for M2′, hence M2 (§4) | — |
+
+Status of this file: COMPLETE (numerics in §4.3 may receive the remaining p = 4 rows).

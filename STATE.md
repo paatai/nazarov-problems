@@ -89,7 +89,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
-  form (κ = 0; Knothe/product); open: a single global plan. Hostile + literature (bc-beb37e4e…), blind level 1 for T1 and P7 (bc-8aec76c8…): running.
+  form (κ = 0; Knothe/product); open: a single global plan. Blind level 1: T1 VALID, P7 VALID; hostile + literature (bc-beb37e4e…): running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)

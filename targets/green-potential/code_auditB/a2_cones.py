@@ -62,6 +62,14 @@ def interval_terms(c, h, dens, w):
     return val, hp
 
 
+def complement_terms(h, dens, w):
+    """Poisson value and h' for dens * 1_{R \\ [c-h, c+h]} at zeta with zeta - c = w; computed without
+    cancellation (angle subtended by the complement = atan2(2 h eta, h^2 - |w|^2))."""
+    val = dens / math.pi * math.atan2(2 * h * w.imag, h * h - abs(w) ** 2)
+    hp = -dens * 2 * h / (math.pi * (w * w - h * h))
+    return val, hp
+
+
 def evaluate(zs, ks, r, th):
     """All quantities at zeta = T_N(zs + r_loc e^{i th}) where r = global radius |zeta - zs_hat|."""
     rl = r / lam                                   # local radius
@@ -119,9 +127,11 @@ def evaluate(zs, ks, r, th):
             Vv += 8.0 ** -M * w.imag / (math.pi * abs(w) ** 2)
             Vh += 8.0 ** -M / (math.pi * w * w)
     # ---------------- U ----------------
-    Uv, Uh = kap, 0j
-    # own dip (local, relative coordinates): density -(aN - uN)
-    v_, h_ = interval_terms(0.0, ell_loc, -(aN - uN), dzl); Uv += v_; Uh += h_ / lam
+    # U - u_N = (a_N-u_N) 1_{R\own dip} - (a_N-u_N) 1_{other dips of copy N} + (b_N-a_N) 1_{R\A_N}
+    #           + (kappa-b_N) 1_{R\B_N} + sum_{M != N} [-(kappa-b_M) 1_{B_M} - (b_M-a_M) 1_{A_M} - (a_M-u_M) 1_{dips_M}]
+    # (every term is of the size of the result: no cancellation).  Uv below is U~ - u_N.
+    Uv, Uh = 0.0, 0j
+    v_, h_ = complement_terms(ell_loc, (aN - uN), dzl); Uv += v_; Uh += h_ / lam
     for (k, z, l, rr) in atoms:                    # other dips of copy N
         if z == zs:
             continue
@@ -129,8 +139,8 @@ def evaluate(zs, ks, r, th):
     # A_N, B_N of copy N (local coordinates): A' = [-1/16-1, 17/16+1], B' = [-1/16-4^N/4, 17/16+4^N/4]
     cA, hA = 0.5, 9.0 / 16 + 1.0
     cB, hB = 0.5, 9.0 / 16 + 4.0 ** N / 4
-    v_, h_ = interval_terms(cA, hA, -(bN - aN), (zs - cA) + dzl); Uv += v_; Uh += h_ / lam
-    v_, h_ = interval_terms(cB, hB, -(kap - bN), (zs - cB) + dzl); Uv += v_; Uh += h_ / lam
+    v_, h_ = complement_terms(hA, (bN - aN), (zs - cA) + dzl); Uv += v_; Uh += h_ / lam
+    v_, h_ = complement_terms(hB, (kap - bN), (zs - cB) + dzl); Uv += v_; Uh += h_ / lam
     for M in range(1, 81):                         # other copies (global)
         if M == N:
             continue
@@ -169,8 +179,9 @@ def main():
             chosen.append(min(cand, key=lambda t: abs(t[2] - 1.0 / 3)))
             chosen.append(min(cand, key=lambda t: min(t[1] - t[2], t[3] - t[1]) / (t[3] - t[2])))
     worst = {}
-    hdr = ("k", "r/rmax", "theta", "|gradU|/Xi", "(U-uN)/(Xi eta)", "gradW/(lam s/2pi r^2)", "W/(3 lam s eta/pi r^2)",
-           "dV/(192/625pi..)", "PVN/(16/25..)", "V/(2PVN)", "a~:12eta|W~'|/W~", "b~:|V~'|/(96/625pi..)", "d~:V~/PVN", "6.2c:PVN/Cup..")
+    hdr = ("k", "r/rmax", "theta", "U1=|gradU|/Xi", "U2=(U-uN)/(Xi eta)", "Ca1=|gradW|/(lam s/2pi r^2)",
+           "Ca2=W/(3 lam s eta/pi r^2)", "Cb=dV/(192/625pi (9/2)^k/lam)", "Cd1=PVN/(16/25 (9/2)^k eta/pi lam)",
+           "Cd2=V/(2PVN)", "at=12eta|W~'|/W~", "bt=|V~'|/(96/625pi (9/2)^k/lam)", "dt=V~/PVN", "c62=PVN/(Cup..)")
     print("# " + " | ".join(hdr))
     for (ks, zs, gl, gr) in chosen:
         Gz = 3.0 ** (-ks - 1)
@@ -188,11 +199,12 @@ def main():
                 Vb = 192 / (625 * pi) * 4.5 ** ks / lam
                 PVN = q["VN_v"]
                 PVb = 16 / 25 * 4.5 ** ks * eta / (pi * lam)
-                Wt = q["Wv"] + q["Uv"]; Vt = q["Vv"] + q["Uv"]
+                Ut = q["Uv"] + uN
+                Wt = q["Wv"] + Ut; Vt = q["Vv"] + Ut
                 gWt = abs(q["Wh"] + q["Uh"]); gVt = abs(q["Vh"] + q["Uh"])
                 row = dict(
-                    U1=gradU / Xi, U2=(q["Uv"] - uN) / (Xi * eta),
-                    Ca1=gradW / (2 * main_grad), Ca2=q["Wv"] / (3 * main_val),
+                    U1=gradU / Xi, U2=q["Uv"] / (Xi * eta),
+                    Ca1=gradW / main_grad, Ca2=q["Wv"] / (3 * main_val),
                     Cb=dVeta / Vb, Cd1=PVN / PVb, Cd2=q["Vv"] / (2 * PVN),
                     at=12 * eta * (0.5 * gWt) / Wt, bt=(0.5 * gVt) / (96 / (625 * pi) * 4.5 ** ks / lam),
                     dt=Vt / PVN, c62=PVN / (Cup * 4.5 ** ks * eta / (pi * lam)))
@@ -202,6 +214,7 @@ def main():
                       f"{row['Cb']:.4f} | {row['Cd1']:.4f} | {row['Cd2']:.4f} | {row['at']:.6f} | {row['bt']:.4f} | {row['dt']:.4f} | {row['c62']:.2e}",
                       flush=True)
     print("\n# extreme values over all sample points (required: U1<=1, U2<=1, Ca1>=1, Ca2<=1, Cb>=1, Cd1>=1, Cd2<=1,"
+          " -- note |W'| = |grad W|/2 in the paper's convention W' = d/dz, so 12 eta |W~'| uses half the gradient --"
           f" at>=theta_a={th_a:.9f}, bt>=theta_b={th_b:.4f}, dt<=2/theta_d={2/th_d:.4f}, c62<=1)")
     for kk, vv in worst.items():
         print(f"#   {kk}: min {min(vv):.6g}  max {max(vv):.6g}")
