@@ -178,4 +178,6 @@ of the paper is taken from them.
   - Table 2 and the statements in §8.2 match the output.
 
 ## Status
-**Awaiting two independent paper audits** (running: auditor 1 bc-3b40a9a7…, auditor 2 bc-3c7f87fa…).
+**Paper audit 1: PASS WITH MINOR REVISIONS** (R1 [FNRZ10] title; R2 cross-reference in Remark 3.3; R3 scope of Lin's result (every period
+after doubling); R4 §8.2 wording vs Table 2; R5 abstract phrasing; all 9 beyond-the-list items hold). Paper audit 2 (bc-3c7f87fa…) running;
+revisions will be applied together after it.

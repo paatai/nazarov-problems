@@ -1,0 +1,6 @@
+M =   8.0000: d+/dt log||grad theta||(0) ~ -0.333333  (one-sided quotients -0.333915, -0.333624); formula M/8 - 4/3 = -0.333333
+M =  10.0000: d+/dt log||grad theta||(0) ~ -0.083334  (one-sided quotients -0.084175, -0.083754); formula M/8 - 4/3 = -0.083333
+M =  10.6667: d+/dt log||grad theta||(0) ~ -0.000000  (one-sided quotients -0.000938, -0.000469); formula M/8 - 4/3 = +0.000000
+M =  12.0000: d+/dt log||grad theta||(0) ~ +0.166666  (one-sided quotients +0.165522, +0.166094); formula M/8 - 4/3 = +0.166667
+M =  16.0000: d+/dt log||grad theta||(0) ~ +0.666666  (one-sided quotients +0.664786, +0.665726); formula M/8 - 4/3 = +0.666667
+M =  32.0000: d+/dt log||grad theta||(0) ~ +2.666663  (one-sided quotients +2.660108, +2.663386); formula M/8 - 4/3 = +2.666667

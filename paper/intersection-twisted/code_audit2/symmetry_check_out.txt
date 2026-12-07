@@ -1,0 +1,14 @@
+ball               asymmetry 0.000e+00   min rho 1.000  max rho 1.000
+ellipsoid          asymmetry 0.000e+00   min rho 0.600  max rho 1.700
+exp-poly #0        asymmetry 2.017e-01   min rho 0.866  max rho 1.228
+exp-poly #1        asymmetry 4.301e-01   min rho 0.713  max rho 1.509
+exp-poly #2        asymmetry 6.462e-01   min rho 0.507  max rho 1.615
+exp-poly #3        asymmetry 3.706e-01   min rho 0.794  max rho 2.225
+exp-poly #4        asymmetry 5.329e-01   min rho 0.539  max rho 1.983
+exp-poly #5        asymmetry 5.548e-01   min rho 0.718  max rho 2.289
+union of 3 balls   asymmetry 3.221e-01   min rho 0.802  max rho 2.017
+union of 4 balls   asymmetry 5.703e-01   min rho 0.918  max rho 3.663
+union of 5 balls   asymmetry 6.298e-01   min rho 0.855  max rho 3.306
+union of 6 balls   asymmetry 4.490e-01   min rho 1.354  max rho 2.788
+Hoelder            asymmetry 3.433e-01   min rho 0.789  max rho 1.748
+bumpy              asymmetry 6.522e-01   min rho 0.350  max rho 1.349
