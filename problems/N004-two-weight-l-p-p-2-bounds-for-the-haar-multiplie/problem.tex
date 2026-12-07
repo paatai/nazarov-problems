@@ -34,7 +34,8 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: the two natural copies of the
 $p=2$ list are equivalent and necessary for every $p$, and for $p>2$ the uniform estimate is characterized by the copied list plus a
-quadratic $A_p$ condition and a Lai--Treil adjoint testing condition; whether the copied list implies these two remains open
+quadratic $A_p$ condition and a Lai--Treil adjoint testing condition; the copied list implies the first, and whether it implies the second
+remains open
 --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -88,13 +89,15 @@ equivalent constants; for $1<p<2$ the dual statement holds. The proof splits $T_
 Burkholder's inequalities, the two-weight square-function theory of \cite{Vu17}, the testing theorem for positive dyadic operators and a
 Rubio de Francia-type argument.
 \item[(iii)] \emph{Reduction.} Consequently the copied list characterizes the $L^p$ estimate at exponent $p>2$ if and only if it implies
-(M1) and (M2). Model computations and numerical searches (spines, optimized dyadic trees for $p=3,4$, the separating example of
+(M1) and (M2). \emph{(M1) holds:} the copied list implies the quadratic $A_p$ condition, with an explicit bound in terms of the joint $A_p$
+constant and the two dual testing constants (proved by duality, a Sawyer-type testing argument for a maximal operator, and a martingale
+decomposition of $v$). So the question is whether the copied list implies (M2). Model computations and numerical searches (spines, optimized dyadic trees for $p=3,4$, the separating example of
 \cite{Vu17}) found no weights satisfying the copied list but violating (M1) or (M2).
 \end{itemize}
 The structural identity behind (ii), comparing the uniform norm with two weighted square-function norms and the norm of $T_0$, was
 checked by the hostile audit; for $p=2$ it is the reduction of \cite{NTV}.
 
-\noindent\emph{Open:} whether the copied list implies (M1) and (M2). By (iii), a counterexample to the question must violate one of them.
+\noindent\emph{Open:} whether the copied list implies (M2). By (iii), a counterexample to the question must violate it.
 \end{quote}
 
 Audit record: \texttt{targets/haar-lp-two-weight/AUDIT.md}.

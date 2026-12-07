@@ -98,3 +98,11 @@ Killer duty on (P$_a$), M2, M2′: no counterexample.
 - A self-similar plateau family keeps $K_a/C_{B3}$ bounded.
 - An independent constrained search gives normalized $K_a\le2.8$.
 - The evidence favors (P$_a$) for $a\in[\frac1{p-1},\frac2{p-2})$ and M2. Both remain OPEN.
+
+## Coordinator's conclusion on constructor B (2026-12-07 04:29 PT)
+- **M1 VERIFIED (passed hostile audit and blind reconstruction):** for p > 2 the copied list implies the quadratic A_p condition, with
+  [w,v]_{p,p} bounded explicitly by C_{B1}, C_{B3}, C_{B5} (Theorems 1–3; blind: [w,v]_{p,p} ≤ √p·Λ). With Theorem C: (b_p) ⇒ (E_p) iff M2.
+- Hostile-checked only: Theorem 2, Lemma 2.1, Cor. 2.2 (VALID), Cor. 4.5 (M2 for entropy-A∞ w), Cor. 4.10, Props. 7.1 (with fix), 7.2, the
+  refutation of the penalized-corona route (with fix).
+- Constructor C (`constructor_C.md`, unaudited) claims the packing condition (P_a) and hence M2 — a positive answer to N004; under audit.
+

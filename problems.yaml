@@ -80,7 +80,7 @@ problems:
   year: 1997
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the two natural copies of the p = 2 list (Sawyer-type testing; joint A_p, square-function testing and T₀ testing) are equivalent for every p and necessary; for p > 2 the uniform estimate is equivalent to the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition (dual statement for p < 2), so the copied list suffices iff it implies these two conditions; no counterexample found; whether it does remains open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the two natural copies of the p = 2 list (Sawyer-type testing; joint A_p, square-function testing and T₀ testing) are equivalent for every p and necessary; for p > 2 the uniform estimate is equivalent to the copied list plus a quadratic A_p condition and a Lai–Treil adjoint testing condition (dual statement for p < 2); the copied list implies the quadratic A_p condition, so it suffices iff it implies the Lai–Treil condition; no counterexample found; whether it does remains open'
   progress: partial
   result: partial
   short_title: Two-weight L^p bounds for the Haar multiplier family

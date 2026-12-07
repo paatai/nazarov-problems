@@ -512,3 +512,14 @@ Dual remark for $p<2$: everything above applies to the swapped pair $(v,w)$ at e
 - The hostile audit (`audit_hostile.md` §4.1) independently states and proves Theorem 1, as a routine duality-plus-Sawyer argument. I claim no novelty for Theorem 1.
 - Stein's $L\log L$ lemma for the dyadic maximal function: $\int_J w\log^+(w/\langle w\rangle_J)\lesssim\int_JM_J w$; used only in the remark after Corollary 4.5.
 - [Du] L. E. Dubins, Rises and upcrossings of nonnegative martingales, Illinois J. Math. 6 (1962). For a nonnegative supermartingale $(M_k)$ and $0<a<b$, the number $U$ of upcrossings of $[a,b]$ satisfies $P(U\ge k)\le(a/b)^k\min(1,M_0/a)$. Used in Prop. 7.1, with $M_0$ constant.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 04:29 PT; from `audit_hostile_B.md`)
+- **Prop. 7.1.** The downcrossing bound must read D_a ≤ U_a + 1[M₀ > a] (the stated version fails on random weights); the only effect is
+  A_t → A_t + 1 in the final constant.
+- **Cor. 3.1.** State the normalization used in its last bullet.
+- **Remark 4.6 (refutation).** Perturb the spine weights to be positive a.e. (e.g. add a small constant) so that they are admissible weights.
+- **Cor. 4.10.** Valid but weaker than the one-line bound C_LT ≤ (4n)^{r′} C_MT.
+- **Numerics.** `code_B` leaves the finest intervals out of C_MT, so its C_MT values are too low; no proof depends on them.
+- **Literature.** Theorem 1's method is routine; Hänninen (2017) characterizes the quadratic A_p by a different testing condition; the Carleson
+  step of Cor. 4.5 is Buckley's inequality.
+

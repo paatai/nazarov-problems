@@ -125,13 +125,27 @@ sup_x P(W' in [x, x+2]) <= C/sqrt(N), the reflection total-variation bound, and 
 E[theta(W_{k-1})(F_k - 1/2) g_k] >= c sqrt(k)/n for k <= n/2 (local limit theorem for sums of sigma(d/M)). With these,
 (W3) fails at the concentric disc and (W4)_a holds for every disc.
 
-### R (cubes): not reconstructed; evidence against the natural routes
-- The circle trick is unavailable: a square side follows a straight line, so the only long "between-levels" structures
-  are straight, and then sub-squares sitting at the same height select A cap I for *every* interval I with the tight
-  normalization mu(A'Q) ~ |I|. That is exactly the model of F6, where (W2)_a forces (W1) (martingale square-function
-  bound). The same holds for levels along the whole boundary of a square (corners included).
-- By F1, F3, F5 any counterexample needs many-scale coherent interaction across dQ, which smoothness of K turns into the
-  F6 situation. I found no configuration escaping this, and no proof that (W2)_a implies (W1) in general either.
+### R (cubes): not reconstructed; a plausible route in the Haar model (12:45)
+- The circle trick is unavailable: a square side follows a straight line, so long "between-levels" structures are
+  straight, and sub-squares at the same height select A cap I for every interval I with the tight normalization
+  mu(A'Q) ~ |I|. This is the F6 model: (W2)_a <=> |S(K)| <= C|K| for all dyadic K (non-dyadic I by Whitney
+  decomposition; squares containing both levels only need the WBP, automatic for Bloch beta), while
+  <T chi_A, chi_A> = 2 X_{I_0} S(I_0) + 2 sum_K delta_K Delta_K |K|, Delta_K := (sigma_{K+} - sigma_{K-})/2.
+- Any bounded tree process sigma with sigma := 0 below the bottom level gives e_K := sigma_K - avg(sigma_children) and
+  S(K) = sigma_K |K| exactly; the CZ constraint is |e_K| <= |delta_K| (i.e. |beta_K| <= 1).
+- Mean-reverting choice: delta_K ~ kappa n^{-1/2} (A's density martingale kept inside [1/4,3/4] by shrinking delta near
+  the edges), sigma_{K+-} = (1 - gamma_K) sigma_K +- Delta_K with gamma_K = |delta_K|/C_sigma,
+  Delta_K = sgn(delta_K) d_0 sqrt(gamma_K) while |sigma_K| <= C_sigma/2, and a final decay phase (Delta = 0) so that
+  |sigma_leaf| <= |delta_leaf|. Then |sigma| <= C_sigma, (W2)_a holds, and
+  <T chi_A, chi_A> ~ n * kappa n^{-1/2} * (kappa/C_sigma)^{1/2} n^{-1/4} ~ n^{1/4} (up to a log n loss from taking
+  C_sigma ~ 1/log n so the decay always finishes before the density reaches the edges): (W1) fails.
+- Smooth realization: b_k(s) = sum_{|J| = r_k} c_J sigma(frac(s/r_k)) 1_J(s) with sigma(0) = sigma(1) = 0 is Lipschitz at
+  scale r_k for any coefficients |c_J| <= 1, so Haar-type coefficients are available in a smooth kernel (dyadic scales,
+  grid-adapted smooth averages).
+Exact missing step for R: (a) a complete construction of the tree data (A, sigma) satisfying |e_K| <= |delta_K| at every
+node, including branches where the density approaches 0 or 1 and the bottom level; (b) transfer of the Haar identities
+to the smooth grid-adapted kernel with error control; (c) the check of (W2)_a for all remaining squares (ends of the
+levels, squares of side ~ delta) in the 2-D configuration. None of (a)-(c) is written.
 
 ## Still missing (level 1 snapshot, 11:39; superseded by the verdicts at the end)
 - S': measure + kernel; verification of (W1), (W2)_a for all squares; failure of (W3), (W4)_a.
@@ -162,6 +176,11 @@ sum_J (...) = <chi_A>_{I_0} S(I_0) + sum_K delta_K (S(K_+) - S(K_-)); with sigma
 (almost) martingale on the tree, so by Cauchy-Schwarz and the square-function bound the sum is
 <= (sum_K delta_K^2 |K|)^{1/2} (sum_K (sigma_{K+}-sigma_{K-})^2 |K|)^{1/2} + O(1) = O(1). So in this model (W2) implies
 (W1): R cannot be realized this way (heuristic, Haar model; smooth version not written out).
+**CORRECTION (12:45): the last step of F6 is wrong.** sigma is not a martingale: sigma_K = e_K + avg(sigma_children)
+with e_K = beta_K delta_K, and the quadratic variation satisfies
+sum_K ((sigma_{K+}-sigma_{K-})/2)^2 |K| = |I_0| (E sigma_leaf^2 - sigma_root^2) + sum_K (2 sigma_K e_K - e_K^2)|K|,
+where the drift term can be of size C sum_K |delta_K| |K| ~ C sqrt(n). So F6 only gives the bound O(n^{1/4}), not O(1),
+and F6 is NOT evidence against R (see the R section).
 
 ## Work log
 - 11:39 file created (level 1 snapshot).
