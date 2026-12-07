@@ -178,3 +178,96 @@ section numbers, and the remark is at the end of its third (last) section "Sharp
 in "Upper estimates". Required fix (see R-list). The citations [LPS, Corollary 2] and [LPS, Proposition 1] are correct as labels and in content.
 **Verdict: VALID WITH FIXES (location only).**
 
+## 2. Comparison with the paper's proofs (read after §1 was written)
+
+### 2.1 Item 4 (§7)
+- (7.1) and its justification (lines 538–541): identical to my formula; the argument (maximiser x(ω_η), derivative of x(ω_η) tangent hence
+  orthogonal to η, dx/dψ = ρτ, D(ω_η) = |η|^{−1}τ_η⊗τ_η) is correct. **VALID.**
+- (F6) (lines 543–552): the displayed formula is exactly mine, ρ(ω)^{1/2}e(3/8 − rh(ω)) − ρ(−ω)^{1/2}e(1/8 + rh(−ω)), with the factor r^{−3/2}/(2π).
+  The sketch (divergence theorem with div = −2πir e(−rx·ω), the parametrisation by the normal angle, f′ = −ρτ·ω, f = ∓h(±ω), f″ = ±ρ(±ω),
+  amplitude ±ρ(±ω), stationary phase with uniform remainders after a partition of unity) is correct, and I checked the disc reduction. The
+  derived bound |1̂_W(ζ)| ≤ C_W(1+|ζ|)^{−3/2} is correct. **VALID** (as a sketch of a cited classical fact).
+- (7.2) (lines 554–561): same c₊, c₋ as mine, remainder C_Wλ^{−1/2}|ξ|^{−5/2} for λ|ξ| ≥ 1, and the global bound C_W min(λ², λ^{1/2}|ξ|^{−3/2}). **VALID.**
+- (a) (lines 568–577): the paper uses Lemma 3.2(b) with the single phase w = h(ξ) + h(−ξ) (no critical points by Euler's identity (7.3)) and
+  ∫₀¹|pe(θ) + q|dθ ≥ max(|p|,|q|) (sub-mean-value property); I used a unimodular test function instead. Both give (2ρ_min)^{1/2} through
+  ∫_{|ξ|≤½}|ξ|^{−3/2} = 2√2π. **VALID.** (The paper's argument in fact shows that λ^{−1/2}L̃_λ converges, to ∫_Q∫₀¹|c₊e(θ) + c₋|dθdξ; optional
+  remark.)
+- (b) (lines 579–611): the paper's test function is the truncated sign of D̃_λ itself, σ_λ = S_δ(λ^{−1/2}D̃_λ) with S_δ(z) = \bar z/max(|z|, δ)
+  (conjugate built in), which makes the main term exactly D̃_λσ_λ ≥ |D̃_λ| − δλ^{1/2}; the 1/δ-Lipschitz property (S_δ is the conjugate of the
+  projection onto the δ-disc, divided by δ) then replaces σ_λ by S_δ(M(ξ; λh(ξ), λh(−ξ))) at cost δ^{−1}C_Wλ^{−1}η^{−5/2}. The frequency count
+  (only c = (1,0,k₁,k₂) and (0,−1,k₁,k₂) occur, so F̂(·,0) = 0), the gradient formula and the ray argument (r₁ω + n = s(r₂ω + n) forces s = 1) are
+  exactly my argument. All inequalities in (7.4) and the main-term estimate checked (φ̂(εξ) ≥ 1 − π²ε² on Q since |ξ|² ≤ ½; D̃σ ≥ 0 so the factor
+  can be applied; ∫_{|ξ|<η}|ξ|^{−3/2} = 4πη^{1/2}). Order of choices correct. **VALID.**
+- (c) (lines 614–631): same decomposition as mine. For n ≠ m the paper shows the critical set of each phase is null by the **Hessian
+  argument**: off the line ℓ through −n and −m the two rank-one terms of D²Ψ have independent directions and nonzero coefficients, so D²Ψ is
+  nonsingular and critical points off ℓ are isolated, hence countable. Correct. (My shorter route: ∇Ψ = ±x(±ω_{ξ+n}) ∓ x(±ω_{ξ+m}) vanishes only
+  if ω_{ξ+n} = ±ω_{ξ+m}, i.e. on ℓ, by the injectivity of x; optional simplification.) Diagonal bound 2ρ_max/π correct. **VALID.**
+- Ratio: correct. **Item 4 verdict: VALID.**
+
+### 2.2 Item 5 (§8)
+Same proof as mine (the paper multiplies D^{(τ)} by e(τ·ξ) instead of summing over k + τ; identical). The added remark ("there is τ with
+L(λW − τ) ≥ L̃_λ(W), that is, L_λ(W − τ/λ) ≥ L̃_λ(W − τ/λ); but τ depends on λ") is correct: a function with average ≥ L̃ is ≥ L̃ on a set of
+positive measure, λ(W − τ/λ) = λW − τ, and L̃ is translation invariant. **Item 5 verdict: VALID.** (Wording, optional: line 160 says "for every
+bounded set"; Proposition 1.8 and line 696 should both say "bounded measurable".)
+
+### 2.3 Item 7 (Lemma 3.1(c), Remark 4.3, Corollary 1.5, Remark 1.9(4))
+Line 289 ("Every lattice point on ∂(λW) is counted in N_ε(λ) for every ε; letting ε → 0 gives the second bound") is my argument; it is legitimate
+because the proof shows C_W independent of ε. Remark 4.3 (line 416) is my argument verbatim (constant renamed C_E). Corollary 1.5's boundary
+parts are delegated to Remark 4.3 at line 477 ✓. **Item 7 verdict: VALID.**
+
+### 2.4 Items 8, 9, 10
+No proofs beyond the statements; see §1.4–§1.6. Remark 1.9(1)–(3): **VALID.** Problem 10.1 polygon claim (line 697): **VALID** — the paper says
+exactly "L_λ(W) ≥ L̃_λ(W) − O_W(log λ log log λ)" and "L̃_λ(W) = (2s/π³)log²λ + O_W(log λ)", which is what I derived, with the correct theorem
+numbers [CP, Corollary 7.8] and [CP, Lemma 6.5] and the correct hypotheses ("every polygon", "every real λ ≥ 3"; "s sides, no two of them
+parallel"). The inequality claimed is the lim inf form of Problem 10.1 ✓. [LPS] paraphrase: **VALID WITH FIXES** (location; R1 below).
+
+## 3. The rest of the paper, line by line
+
+### 3.1 Preliminaries (§2)
+- (2.1): |ξ+n|_∞ ≥ |n|_∞ − ½ ≥ ½|n|_∞ (|n|_∞ ≥ 1) ✓; |ξ+n| ≥ |n| − 1/√2 ≥ ½|n| for |n| ≥ √2 ✓.
+- (F1): with f = g·e(·ξ), f̂ = ĝ(· − ξ) ✓; the elementary proof via the periodisation is correct.
+- (F2): Hankel's expansion with |r(z)| ≤ C_J/z for z ≥ 1, |J₁(z)| ≤ z/2 (DLMF 10.14.4) and ≤ C z^{−1/2} ✓; 1̂_B(η) = J₁(2π|η|)/|η| ✓.
+- (F3): E = M^{−1/2}B, h_E(η) = |M^{−1/2}η|, 1̂_E(η) = det(M^{−1/2})1̂_B(M^{−1/2}η) = (|E|/π)J₁(2πh_E)/h_E ✓.
+- (F4): agrees with Titchmarsh, Theorem 5.9 (as I recall its statement: 0 < λ₂ ≤ f″ ≤ hλ₂ or λ₂ ≤ −f″ ≤ hλ₂ on [a,b], b ≥ a + 1 ⇒
+  Σ_{a<n≤b} e(f(n)) = O(h(b−a)λ₂^{1/2}) + O(λ₂^{−1/2})) ✓.
+- (F5): Kuipers–Niederreiter Ch. 2, Theorem 2.5 has D_N ≤ 6/(m+1) + (4/π)Σ_{h≤m}(1/h − 1/(m+1))|N^{−1}Σe(hx_n)|; the paper's weakened form is
+  correct ✓.
+- Lemma 2.1 (auditor 1's blind item; checked anyway): correct (the set where F vanishes locally is open and closed; the k-th directional
+  derivative is a nonzero form; Rolle on segments parallel to e; Fubini; Lindelöf). The case k = 0 is harmless.
+- Lemma 2.2 and (2.2): every step checked (for j ≥ 1 and y₀ ∈ [−½,½], [y₀+j−1, y₀+j] ⊂ {|s| ≤ y₀+j}; lower bound Σ ≥ ∫f − ∫_{y₀−1}^{y₀}f) ✓;
+  ∫(α² + b²y²)^{−3/2}dy = 2/(bα²) ✓.
+
+### 3.2 Lemmas S and U (§3)
+- (3.1): φ̂(η) = ∫φ cos(2πx·η) ≥ 1 − 2π²|η|² (|x| ≤ 1 on supp φ) ✓.
+- Lemma 3.1(a) ✓ (ĝ(η) = D̃_λ(−η)φ̂(εη); Poisson; n → −n; φ̂ even).
+- Lemma 3.1(c): the four arcs; |F″| = κ(1+F′²)^{3/2} ∈ [κ₋, 2^{3/2}κ₊]; the reduction to #{m: ‖f(m)‖ < 2ε} + 2 (the two possible integers
+  outside [λx₋, λx₊] each have one admissible n since 2ε ≤ ¼); Erdős–Turán with the two intervals [0,2ε), [1−2ε,1); van der Corput for hf with
+  r = hκ₋/λ, κ = 2^{3/2}κ₊/κ₋ and β − α ≥ 1 when M ≥ 2; Σ_{h≤H}(h^{−1} + h^{−1/2} + h^{−3/2}) ≤ CH^{1/2}; H = ⌈λ^{1/3}⌉ ✓. C_W is independent
+  of ε ✓.
+- Lemma 3.1(b): Parseval; g(k) = 1_{λW}(k) when the open ε-disc misses ∂(λW) ✓ (the closed support of φ_ε and the null circle) ✓.
+- Lemma 3.2(a) (integration by parts with X = g∇Φ/(2πi|∇Φ|²) ∈ C¹_c(V)) and (b) (product Fejér kernel, uniform continuity, frequencies in 𝒞) ✓.
+
+### 3.3 Theorem 1.2 (§4) — verified core
+Checked every line: (4.1) (|{h<s}| = πs²/(ab), ∫_{h<s}h^{−3/2} = 4πs^{1/2}/(ab)); h(ξ+n) ≥ (b/2)|n|_∞; (4.2) with Σ|n|_∞^{−3} = 8ζ(2), whose
+termwise form also gives uniform tails (used in §4.1); (4.3); Lemma 4.1 with C₁ = C_J/(π√(2π)) and C₂ = C_J/(2π³) (both recomputed);
+Lemma 4.2 (|∇Φ_c|² analytic on the connected Ω; Φ_c constant would make h differentiable at 0); the neighbourhood U_η; Steps 1–8 including the
+bookkeeping 6δ + 2δ + δ = 9δ; (iii) (Jensen; P(Y > t) > 0 via Σ_{n≠0}a_n = ∞ and symmetry; E|c+Y| = E max(|c|,|Y|) > |c|; the fourth moment
+(3/4)(Σa²)² − (3/8)Σa⁴ ≤ 3σ⁴, Fatou, Hölder E X² ≤ (E|X|)^{2/3}(E X⁴)^{1/3}). Nothing in §4 uses axis-parallelism. **VALID.**
+Remark 4.4: h_{E+x₀}(ξ) − h_{E+x₀}(−ξ) = 2x₀·ξ, so differences of these differences at ξ+n and ξ are constant: correct.
+
+### 3.4 Theorem 1.3, Corollaries 1.4, 1.5 (§5) — verified core
+Every constant recomputed (my own mpmath run, §4 below, and the paper's `constants.py`): scaling A_{a,b} = b^{1/2}A_{t,1}; (5.1) 4√2B₀/π² =
+3.005713 ≤ 3.0058; (5.2) 4√2/π = 1.800633 ≥ 1.8006; S ≥ (2b^{1/2}/π)log(a/(2b)) (column n₁ = 0, lower bound of (2.2), 1/α³ ≤ 1/(bα²));
+slope π/(4√3B₀) = 0.0864683 ≥ 0.0864; upper bound: 16b/3 (from 32ζ(2)/(ba²)), 16ζ(3)/π² = 1.948701 ≤ 1.9488, 3b/(π²ξ₁²), the measure
+2b/a (also correct when a < 2b, where the set is all of Q and 2b/a > 1), 2.309401 + 2.791989 = 5.101390 ≤ 5.1014, 2√3/π = 1.102658 ≤ 1.1027,
+π/(2√2) = 1.110721 ≤ 1.1108, 5.1014/(√2·1.8006) = 2.003351 ≤ 2.0034, 1.1027/(√2·1.8006) = 0.433037 ≤ 0.4331, 1.1108 + 2.0034 = 3.1142 ≤ 3.12.
+Corollary 1.4: a > 2e^{C/0.0864} ⇒ 0.0864 log(a/2) > C ✓ (for C ≥ 0; for C < 0 the claim is trivial, but then a may be < 1 = b — optional:
+say "for every C ≥ 1"). Corollary 1.5 ✓. **VALID.**
+
+### 3.5 Theorem 1.6 (§6) — auditor 1's blind item, checked anyway
+(6.1), (6.2) (T(Q) ⊃ {|ζ| ≤ b/2}; T(Q) ⊂ ℝ × [−b/√2, b/√2]; 8B₀/(2^{1/4}π²) = 3.574415 ≤ 3.5745); (a): ∫_{ℝ²∖Q}h^{−3} ≤ 16√2/(ab²),
+(16√2/π²)^{1/2} = 1.514146 ≤ 1.5142, 0.594636 ≤ 0.5947; Lemma 6.1 (pigeonhole, reduction to coprime p/q, q > γJ, 1/J + 1/(2q) < 1/(γJ) using
+γ ≤ ½); (b): J ≥ R|v₁|/2, |t| ≤ (J − ½)/|v₁| < R, h(ξ+n) ≤ (1+C_v)√(ab), S ≥ (ab)^{1/4}/(π(1+C_v)^{3/2}), 3.5745√6π = 27.5068 < 27.51 ≤ 28;
+β = √2: |2q² − p²| ≥ 1 and q√2 + p ≤ (2√2 + ½)q, γ = 0.300442 (min_{q≤20000} q‖q√2‖ = 0.343146 ≥ γ); a/b ≥ 48 ⟺ (a/b)^{1/2} ≥ 4√3 ✓.
+I found no error.
+

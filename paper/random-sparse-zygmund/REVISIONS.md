@@ -166,3 +166,12 @@ lower-bound paragraph uses.
 - New l.668: the subsection "Where the methods stop" has a label, so that l.217 can refer to it.
 - Old l.566 → new l.564: "Then φ is real, 0 ≤ φ ≤ 1 and spec φ ⊂ [−L, L]" (0 ≤ φ ≤ 1 holds because φ is a Fejér mean of
   χ_F). Old l.568 → new l.566: the citation of the Λ_q bound is now "(ii)".
+
+## Round 2 (2026-12-07 01:43 PT; applied by the coordinator)
+- **RR1 (both referees; l. 662).** Replaced "Theorem~\ref{thm:windows} and Proposition~\ref{prop:structured}(b) give \eqref{eq:rank} with $N=0$, at the
+  confidence level $1-\eta$, for the periodizations" by "Theorems~\ref{thm:bourgain}(a) and~\ref{thm:windows} and Proposition~\ref{prop:structured}(b)
+  give \eqref{eq:rank} with $N=0$, at the confidence level $1-\eta$, for the sets of measure close to one, for the periodizations" (referee 1's
+  exact text). No other change.
+- Build: three pdflatex passes, no warnings, no over/underfull boxes, no undefined references; 18 pp.; metadata unchanged.
+- md5: `main.tex` ca123d00ec9eb39bd03f6211a66780c8, `main.pdf` 4865efed26176f843a915de9e04f1bc7.
+

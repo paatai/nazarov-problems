@@ -371,3 +371,165 @@ Citations correct (with the limitation on [Ta] stated in Part IV). Build and met
 * **O4 (l.652).** Remark 9.6 uses η(m) for the small-ball function, while η is the confidence parameter in Theorems 1.9, 1.10,
   Lemma 7.3 and Corollary 9.5; rename it (for instance ϑ(m)).
 * **O5 (l.49).** "we reduce the question to a bound …" could add "at a slightly higher confidence level (Remark 9.3)".
+
+## Re-review (round 1)
+
+Version checked: `main.tex` md5 39af02b7940eac6b990fad7bfd08da46 (766 lines), `main.pdf` md5 bab0a8db58ef93043cc1c196604a436b
+(18 pp.), with `REVISIONS.md` and the updated `STATUS.md`; `code/checks.py` md5 0a535501…, `code/checks.txt` md5 9dc6dffe….
+Line numbers below refer to the new `main.tex`. I compared the old and new sources sentence by sentence (scratch copies in
+`/tmp`) and read every changed passage, including all of §8. For each strengthening I derived the key steps before
+reading the new proof. For (1) this is the argument of Part II.1 and O1 above, redone for the new constants; for (3) it
+is the sketch in R3. New evidence: `code_audit1/rereview1_check.py` → `rereview1_check.txt` (2 threads, about 2 s).
+
+### 1. The four strengthenings
+
+**(1) Theorem 1.10 with κ′_η(m,n) ≥ a_η(m)n^{2(1−p)−ε} (statement l.205–215, (8.1) l.550–556, proof l.558–599): VALID.**
+* *Lemma 8.3 (l.539–547)* now concerns only Ω^Z_n, with W = ⌊n^{2(1−p)−ε}⌋. The count n²·W·(W^t/t!)·δ^{2t}, together with
+  Wδ² ≤ n^{−ε}, tε ≥ 4 and 2p + ε ≥ 1, gives P((Ω^Z_n)^c) ≤ n^{4−2p−ε−tε} ≤ n^{−1}. ✔
+* *Error term (l.564–569).* ‖ψ‖² ≤ 3k/(π(L+1)) < 3/(πΓ), because L + 1 > kΓ. The step ‖ψ‖_r ≤ ‖ψ‖^{2/r} needs r ≥ 2, which
+  holds because q < 2/p < 4. The second entry of Γ gives C²(3/(πΓ))^{1/r} ≤ c_*/8. ✔
+* *Window identity (8.2).* A pair at distance d ≤ L < W lies in exactly W − d windows. ✔
+* *Window bound.* R(spec g_b) ≤ R₀ by (i), since R(ρ + DS) = R(S). Then (1.2) with ε = 1 gives ∫_F|g_b|² ≥ c_*‖g_b‖².
+  This step uses B ≥ 0. The assumption is harmless: replacing B(1,ρ) by max{B(1,ρ), 0} does not change c_*, since
+  exp(0) = 1 ≥ m. The ψ-term is at most (1+R₀)^{1/2}‖ψ‖‖g_b‖² ≤ (c_*/2)‖g_b‖² by the first entry of Γ, and Σ_b‖g_b‖² = W‖g‖². ✔
+* *Shift-averaging identity (l.582–586).* For each u the windows I_{u+iW} (i ∈ ℤ) partition ℤ. Since b ↔ (u, i) is a
+  bijection, averaging the identities for the W partitions gives ⟨Yc,c⟩ = W^{−1}Σ_u X_u. ✔
+* *Adjacency (l.586–589).* φ̂ vanishes beyond L, and L ≤ W/2. So windows two apart do not interact, and in adjacent
+  windows only the last L elements of I_{u+iW} meet the first L elements of I_{u+(i+1)W}; these parts h′_i and h_i are
+  disjoint because 2L ≤ W. Since 0 ≤ φ ≤ 1, |X_u| ≤ Σ_i 2‖h′_i‖‖h_{i+1}‖ ≤ Σ_{ν∈Z_u}|c_ν|². ✔
+* *The count 2L/W (l.590–594).* ν ∈ Z_u exactly when ν − u lies in one of the 2L residues −L, …, L−1 modulo W. These
+  residues are distinct because 2L ≤ W, so every ν lies in exactly 2L of the sets Z_u. Hence |⟨Yc,c⟩| ≤ (2L/W)‖g‖²,
+  which is at most (c_*/8)‖g‖² because 16L ≤ c_*W. ✔
+* *The new condition* 16⌈kΓ⌉ ≤ c_*W (l.552) replaces the second condition of the old (8.1).
+  - It is monotone in k (l.556).
+  - It gives 16L ≤ c_*W ≤ W, hence 2L ≤ W and L < W, which is all the proof uses.
+  - Γ ≥ 24/π > 1 (l.556), because c_* ≤ 1 and R₀ ≥ 1. ✔
+* *Constants.* ½ − ⅛ − ⅛ = ¼, and Lemma 2.1 passes from the classes Λ′ to F^{(D)}. ✔
+* *Probability.* n₀ is chosen so that P[Λ_q > C_q(η/2)] ≤ η/2 (Lemma 7.3) and n^{−1} ≤ η/2. Then P(Ω′_n) ≥ 1 − η, and Ω′_n does
+  not depend on m, D or F, as the statement requires. ✔
+* *Lower bound for κ′_η (l.598).* From c_*n^{2(1−p)−ε} ≥ 64Γ we get W ≥ n^{2(1−p)−ε}/2 and c_*W ≥ 32Γ ≥ 32. Every
+  k ≤ c_*W/(32Γ) satisfies 16⌈kΓ⌉ ≤ 16kΓ + 16 ≤ c_*W. Hence κ′_η ≥ ⌊x⌋ ≥ x/2 = a_η n^{2(1−p)−ε}, where x ≥ 1. ✔
+* *Downstream statements.* All of the following are consistent with the new range: the abstract ("c_η(m)n^{2(1−p)−ε}
+  arcs at the confidence level 1 − η"), the remark after Theorem 1.10 (l.217), §9.3(4) (l.674), check 9 in §10.2
+  (l.723), l.662, §11 (l.731, l.733) and `STATUS.md`. There is no trace left of Ω^b, of the old exponent or of the
+  Hoeffding citation, and the bibliography has 8 items.
+* *Numerics.* Check 9 reproduces 0.0945. In my check (item 1), the identity ⟨Yc,c⟩ = W^{−1}Σ_u X_u holds to a relative
+  error of 2.6·10^{−14}, the ratio |X_u|/Σ_{Z_u}|c_ν|² is at most 0.041, and ‖Y‖/(2L/W) is at most 0.098. These
+  figures cover 60 random cases, 20 of them with 2L = W.
+
+**(2) Proposition 1.5 with log(1/F(m)) ≥ (c_p − o(1))m^{−p/(1−p)} (statement l.141–151, proof l.389–405, remark l.407): VALID.**
+* *My derivation.* With J − 1 ≈ y = n^p and (J−1)! ≥ ((J−1)/e)^{J−1}, the bound is at least
+  2y·log(y^{1−1/p}/(eπm)). This is maximal at y = e^{−1}(eπm)^{−p/(1−p)}, where it equals
+  2y(1−p)/p = c_p m^{−p/(1−p)} with c_p = (2(1−p)/(ep))(eπ)^{−p/(1−p)}. The paper's choice of y is this maximiser.
+* *The proof's steps (l.400–404).* y ≤ n^p < (1+o(1))y; J − 1 ≥ n^p − 2; nm < (1+o(1))y^{1/p}m; and
+  y^{1−1/p} = e^{(1−p)/p}eπm. The o(1) terms depend only on p and m. ✔
+* *The converse.* Lemma 2.3 gives log C ≤ log(2/m) + (2N−2)log(28/m) ≤ 2N log(28/m) ≤ 2n^p log(28/m), with no condition on K. ✔
+* *The remark (l.407).* An improvement over 1/m needs (J−1)! > (πnm)^{J−1}, hence J − 1 > πnm and n < (πm)^{−1/(1−p)}. The
+  converse with K = π^{−1/(1−p)} then gives the cap 2(πm)^{−p/(1−p)}log(28/m). ✔
+* *The abstract* ("F(m) ≤ exp(−c m^{−p/(1−p)}) for all sufficiently small m, where c > 0 depends only on p") follows, for
+  instance with c = c_p/2. ✔
+* *Numerics (item 2 of my check).* Using exact factorials, the logarithm of the bound at the paper's n, divided by
+  c_p m^{−p/(1−p)}, is 1.169, 1.018, 1.001 and 1.000 for p = 0.6 and m = 10^{−2}, …, 10^{−5}, and 1.021, 1.000, 1.000 and
+  1.000 for p = 0.75. The maximum over all n has the same limit, so c_p is the best constant this inequality can give.
+  It is at most 0.009 times the cap of the remark.
+
+**(3) Proposition 9.4(b) (statement l.642, proof l.649): VALID.**
+* On Ω′_n we have μ(F^{(D)}) ≥ m − θ′_C(m) ≥ m/2.
+* Theorem 1.10 at m/2 holds on the same event for all m, and gives ∫_{F^{(D)}}|f|² ≥ ¼c_*(m/2)‖f‖².
+* Hölder's inequality with Λ_q(A_n) ≤ C = C_q(η/2) bounds ∫_{F^{(D)}∖E}|f|² by C²θ′_C(m)^{1/r}‖f‖² ≤ ⅛c_*(m/2)‖f‖².
+* Hence C(E,A_n) ≤ 8/c_*(m/2). ✔
+
+The proof uses the event Ω′_n of Theorem 1.10 itself, which already contains {Λ_q(A_n) ≤ C_q(η/2)}. So κ′_η(m/2,n) with
+probability ≥ 1 − η suffices; this is more economical than the κ′_{η/2} of my R3 text, and correct.
+
+**(4) The expectation bound in §9.3(1) (l.671): VALID.**
+* E N_{A_n}(r) = (n − |r|)π₂, since there are n − |r| pairs (a, a + r) in [n]².
+* For |r| ≤ n/2, we have n − |r| ≥ n/2 and π₂ = N(N−1)/(n(n−1)) ≥ N²/(4n²) (Lemma 2.5(iii), N ≥ 4), so E N_{A_n}(r) ≥ N²/(8n).
+* By Parseval, Σ_{r≠0}|χ̂_E(r)|² = μ(E)(1−μ(E)), and N²/(8n) ≍ n^{2p−1} → ∞.
+* The claim is made only for a fixed E and in expectation, which is what is proved.
+* Numerics (item 4 of my check):
+  - The ratio E N(r)/(N²/(8n)) is at least 3.0 on a grid with N ≥ 4.
+  - For an arc with n = 400 and N = 36, Monte Carlo gives E‖Q_E‖²_HS = 0.650 ± 0.011, against the exact value 0.657 and
+    the paper's lower bound 0.085.
+
+### 2. Items (a)–(e)
+
+**(a) Required changes of both reports: all applied, and all correct except one incomplete sentence (A2-R2, l.662).**
+* *A1-R1 = A2-R3.* The integrality conditions are in the abstract (l.49) and at l.175. ✔
+* *A1-R2 = A2-R4.* Applied in §11 (l.731), with two deviations from my text, both improvements.
+  - The condition j/(1−p) ∉ ℤ now also governs "worst sets up to factors depending only on p". This is correct: if
+    j/(1−p) ∈ ℤ, then s_j = ℓ_j + 1 (l.121), and the upper bound 2/c_{s_j}(m) and the lower bound of Theorem 1.8 differ by a
+    factor of order m^{−2}. My proposed text overstated this case.
+  - "Single arcs as the worst sets" replaces "arcs aligned with long runs". This is correct by rotation invariance and
+    Theorem 1.8(a) with j = 1. ✔
+* *A1-R3.* Applied in the preferred form, as Proposition 9.4(b). §11 (l.733) now describes the coverage on the single
+  event Ω′_n:
+  - It includes the sets of measure close to one (Theorem 1.9(a) with η/2, since Λ_q ≤ C_q(η/2) on Ω′_n), as I requested.
+  - "The remaining sets are unions of k arcs with κ′_η(m,n) < k ≤ n − 1" is a correct inclusion. By Theorem 1.3 only
+    𝒜_{n−1} matters, and a union of at most κ′_η(m,n) arcs of measure m is covered with D = 1. ✔
+* *A2-R1.* The remark after Proposition 1.5 (l.407) is added, and checked under (2). ✔
+* *A2-R2: applied, but the new last sentence of l.662 is incomplete.*
+  - The first part is correct: l.662 now says that Theorem 1.10 and Proposition 9.4(b) cover sets that are unstructured
+    in the sense of Corollary 9.5, which uses κ(m/2,n) ≪ κ′_η.
+  - The last sentence reads "Beyond these sets, we have not been able to prove it for any family of unstructured sets of
+    fixed measure with an unbounded number of arcs". It leaves out Theorem 1.9(a). At the same confidence level, that
+    theorem gives (9.1) with N = 0 and K = 2 for every set E′ with μ(𝕋∖E′) ≤ (2C_q(η)²)^{−r}, whatever its structure.
+  - So the list in that paragraph is incomplete. Theorem 1.9(a) covers in particular every unstructured set of measure
+    close to one, with any number of arcs. The measure window is nonempty: θ_C(m) ≤ (c_s(m/2)/(4C²))^r < (2C²)^{−r}, so a
+    set E′ with θ_C(μ(E′)) < μ(𝕋∖E′) ≤ (2C²)^{−r} is covered by Theorem 1.9(a) but is not within θ_C of 𝕋.
+  - §11 (l.733) lists these sets, and Proposition 9.2(a) uses them. I passed this sentence on first reading. It is the
+    one remaining required change, RR1 below, and it coincides with referee 2's RR1.
+
+**(b) The other applied optional changes are correct and add no other claim.**
+* Applied and correct: A1-O3 (c_η in the abstract and in §11), A1-O4 = A2-O4 (ϑ in Remark 9.6, l.665), A1-O5 and A2-O7
+  (abstract), A2-O3 (μ_* ∈ (0,1), l.622), A2-O5 (r ≥ 1/(1−p), l.673) and A2-O6 (l.556).
+* A1-O2 is subsumed: x ≥ 1 is explicit at l.598.
+* The sentence-level comparison shows no other change of a claim.
+* The question is presented as open in the abstract ("The question remains open, and we do not settle it"), in §1.4
+  (l.220) and in §11 (l.731).
+
+**(c) The declined item has a sound reason.** The deterministic half of A2-O2 claimed ‖Q_E‖²_HS ≳ m n^{2p−1} for every A
+and every arc of length m ≤ ½ (`AUDIT_paper_2.md` l.110–112 and l.305–306). This is false.
+* *Counterexample.* For the arc E = [0, 1/2), χ̂_E(r) = (1 − (−1)^r)/(2πir) vanishes at all even r ≠ 0. So for every
+  A ⊂ 2ℤ ∩ [n] (possible for any N ≤ n/2), T_E = ½I and Q_E = 0. Numerically, max|T_E − I/2| = 7·10^{−17} (item 3 of my
+  check).
+* *Where the derivation fails.* The reviser's diagnosis is right: the pair count N(NL/n − 1) with L ≈ 1/(2m) is negative
+  unless m ≲ n^{−(1−p)}.
+* The random half is applied, as (4). No other item was declined.
+
+**(d) Build, PDF and writing rule: all fine.**
+* *Build.* Three pdflatex passes on a copy in `/tmp`, 18 pages. The third pass has no LaTeX, package or class warning,
+  no undefined reference or citation, and no over- or underfull box. The only log line containing "warning" is the
+  banner of `infwarerr.sty`. The preamble is unchanged, and the auxiliary files were removed.
+* *Committed PDF.* The `pdftotext` output of the rebuild is identical to that of the committed `main.pdf`, so the PDF is
+  current. Both md5s are as stated.
+* *Metadata.* Author is "Curated by Paata Ivanisvili". Creator, Producer, Subject and Keywords are empty, and there is
+  no XMP packet.
+* *Writing rule.* Company and product names appear only in the prescribed acknowledgment sentence (l.736). They do not
+  appear in `STATUS.md`, `REVISIONS.md`, the two audit files or `code/`. The paper directory contains no auxiliary files.
+
+**(e) `code/checks.py`: reproduces.** Rerun with at most 2 threads, about 9 s.
+* The output is byte-identical to the committed `checks.txt`, and both md5s are as in `REVISIONS.md`.
+* Check 9 gives a largest ratio ‖Y‖/(2L/W) of 0.0945, at (density, n, W, L, k) = (1.0, 685, 212, 39, 15), as stated at l.723.
+* The script builds Y as in (8.2), with φ̂(d) = (1 − |d|/(L+1))χ̂_F(d) for |d| ≤ L and W ≥ 2L.
+* The other numbers in §10.2 match.
+
+### Verdict (round 1)
+**REQUIRED CHANGES (one, minor).** All four strengthenings are VALID: Theorem 1.10 to a_η(m)n^{2(1−p)−ε} arcs,
+Proposition 1.5 with the rate m^{−p/(1−p)}, Proposition 9.4(b), and the §9.3(1) expectation bound. The other required
+changes of both reports are applied correctly, the declined item is correctly declined, the build is clean and the code
+reproduces.
+
+**Required change**
+* **RR1 (l.662; = referee 2's RR1).** Replace "Theorem~\ref{thm:windows} and Proposition~\ref{prop:structured}(b) give
+  \eqref{eq:rank} with $N=0$, at the confidence level $1-\eta$, for the periodizations" by "Theorems~\ref{thm:bourgain}(a)
+  and~\ref{thm:windows} and Proposition~\ref{prop:structured}(b) give \eqref{eq:rank} with $N=0$, at the confidence level
+  $1-\eta$, for the sets of measure close to one, for the periodizations". Leave the rest of the paragraph unchanged.
+  - Why: at the confidence level 1 − η, Theorem 1.9(a) covers every E′ with μ(𝕋∖E′) ≤ (2C_q(η)²)^{−r}. On the single
+    event Ω′_n of §11 it does so with η/2 in place of η. With this addition, the following sentence ("Beyond these sets …")
+    is correct.
+  - Scope: no other statement changes. If the reviser prefers referee 2's wording for the same addition, that satisfies
+    this item too.
+
+**Optional (outside the paper).** In the audit log of `STATUS.md` (l.138, l.146, l.147 and l.163), some exponents carry
+doubled braces, for instance "m^{{−1/(1−p)}}".

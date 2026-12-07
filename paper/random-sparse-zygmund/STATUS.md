@@ -135,7 +135,7 @@ The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.
   item 2 (Prop. 1.5) VALID WITH FIXES (R1); items 5 (Prop. 9.2, Rem. 9.3), 6 (Prop. 9.4, Cor. 9.5), 7 (Rem. 9.6), 8 (§9.3 (1)–(3), Rem. 9.7) VALID.
   Other proofs and constants hold; five `code/` scripts reproduce byte for byte (`random_min.py` not rerun); quotation verbatim; build and metadata
   fine; Talagrand's (2.7) not checked against the original (inaccessible). Required: R1 (l. 403) the obstruction is not confined to n ≈ 1/m — the
-  inequality works up to n ≈ m^{{−1/(1−p)}}, giving log(1/F) ≳ m^{{−p/(1−p)}}; R2 (l. 649) contradicts Theorem 1.10 (unstructured unions of up to κ′_η
+  inequality works up to n ≈ m^{−1/(1−p)}, giving log(1/F) ≳ m^{−p/(1−p)}; R2 (l. 649) contradicts Theorem 1.10 (unstructured unions of up to κ′_η
   arcs) — qualify; R3 (abstract l. 49; l. 175) "we determine the exponent of m" needs j/(1−p) ∉ ℤ; R4 (l. 718) "the worst sets" only up to a factor
   independent of m, and the exponent claim needs 2/(1−p) ∉ ℤ. Optional O1–O7. Paper audit 1 pending.
 - 2026-12-07 00:55 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**, no mathematical error. Blind checks, derived before
@@ -143,8 +143,8 @@ The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.
   (Theorem 1.8(b) for k ≥ 2) and item 4 (Theorem 1.9(b) uniformly in D) VALID; all other proofs, constants, §10 numbers, citations, build and
   metadata pass (Talagrand's paper not opened; Theorem 7.1's expectation form rests on the hostile audit's reading). Required: R1 (abstract l. 49)
   add the integrality condition (= audit 2's R3); R2 (§11 l. 718) "worst sets up to factors depending only on p" (= audit 2's R4); R3 (l. 720)
-  sets near periodizations of ≈ n^{{3(1−p)/2−ε}} arcs are covered only up to κ(m/2,n) by Prop. 9.4 — add the two-line extension (text in the report)
-  or narrow. Optional O1–O5; O1: the count-free bound ‖Y‖ ≤ 2L/W would extend Theorem 1.10 to ≈ n^{{2(1−p)−ε}} arcs. Reviser launched.
+  sets near periodizations of ≈ n^{3(1−p)/2−ε} arcs are covered only up to κ(m/2,n) by Prop. 9.4 — add the two-line extension (text in the report)
+  or narrow. Optional O1–O5; O1: the count-free bound ‖Y‖ ≤ 2L/W would extend Theorem 1.10 to ≈ n^{2(1−p)−ε} arcs. Reviser launched.
 - 2026-12-07 01:23 PT: revisions applied (`REVISIONS.md`). Required changes:
   - audit 1 R1 = audit 2 R3: integrality conditions in the abstract and at l.175;
   - audit 1 R2 = audit 2 R4: §11, with "worst sets up to factors depending only on p" conditional on j/(1−p) ∉ ℤ;
@@ -160,8 +160,12 @@ The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.
   both referees.
 - 2026-12-07 01:35 PT: paper audit 2 re-review (round 1, main.tex md5 39af02b7…): **REQUIRED CHANGES (one, minor)** — all four strengthenings VALID
   (Theorem 1.10 via ‖Y‖ ≤ 2L/W incl. the shift-averaging identity, adjacency, the 2L count, the new (8.1), constants, probability bound and all
-  downstream statements, with an independent numerical check; Prop. 1.5 rate m^{{−p/(1−p)}} and the new remark; Prop. 9.4(b); the expectation bound in
+  downstream statements, with an independent numerical check; Prop. 1.5 rate m^{−p/(1−p)} and the new remark; Prop. 9.4(b); the expectation bound in
   §9.3(1)); all required changes of both reports applied correctly; the declined half of its O2 correctly declined (counterexample valid); clean build,
   PDF current, metadata fine, `checks.py` byte-identical. Remaining: RR1 (l. 662) "Beyond these sets…" omits the sets of measure close to one covered
   by Theorem 1.9(a) — add it to that list. To be applied together with any remaining change of paper audit 1's re-review (pending).
+- 2026-12-07 01:43 PT: paper audit 1 re-review (round 1): **REQUIRED CHANGES (one, minor)** — all four strengthenings VALID (Theorem 1.10 re-derived in
+  full, P(Ω′_n) ≥ 1 − η; Prop. 1.5 with c_p the best constant this inequality gives; Prop. 9.4(b); §9.3(1)); remaining RR1 = referee 2's RR1.
+  RR1 applied by the coordinator with referee 1's exact text (`REVISIONS.md`, round 2); clean three-pass build; main.tex md5 ca123d00…, main.pdf md5
+  4865efed… (18 pp.). Round-2 confirmations requested from both referees.
 
