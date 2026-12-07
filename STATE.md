@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
+- weak-boundedness (N036): writer running (bc-71bb275c…).
 - haar-lp-two-weight (N004): writer running (bc-76cdf50b…).
 - sparse-matrix-weights (N031): paper revised (23 pp., d ≥ 3 theorem added; 05:06 PT); paper audits 1, 2 running (bc-3729efd2…, bc-d18b4f47…); 23 beyond-the-list items split.
 
@@ -123,7 +124,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   so all 12 non-implications are hostile-VALID;
   blind 1 (P2, P3, E1, S) timed out, then stopped with a service error (03:14 PT) — replaced by blind 1a (P2, P3): VALID, and blind 1b
   (E1, S): VALID; blind 2: S′ VALID, R and R′ INCONCLUSIVE at level 1; level-2 blind for R, R′: VALID ⇒ **N036 SOLVED** (05:24 PT):
-  none of the 12 non-trivial implications holds (ℝ², d = 1, every a > 1); P2, P3 equivalences. Paper writer: launching.
+  none of the 12 non-trivial implications holds (ℝ², d = 1, every a > 1); P2, P3 equivalences. Paper writer running (bc-71bb275c…).
 - two-point-bellman (P120-Q4 / N209, is the two-point Bellman condition necessary for gradient inequalities on the cube?): constructor A claims answer NO
   (22:41 PT): explicit obstacles with the cube bound valid but no real two-point supersolution (Theorem A), including the source's own L¹-Poincaré obstacle
   |x| − Λy (Theorem D; cube bound by Ben-Efraim–Lust-Piquard), sharp-bound gap 1/16 (Theorem B); the least supersolution is a relaxed cube value function
