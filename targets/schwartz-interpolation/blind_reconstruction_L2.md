@@ -491,7 +491,8 @@ similarly for $B$.
 **Step 3 (sample weights on $\Gamma$).** $\Phi_\tau(U(\lambda)^2)/U(\lambda)\le\frac{\theta_1}{\theta_0}\min(U^{2\theta_0-1},\tau^2U^{2\theta_1-1})$,
 and $U(\lambda)^{2\theta-1}=\max(K,|\lambda|)^{(2k-1)p+1}$. The exponent is $\ge p-1>0$ for $k\ge1/q$. With
 $\max(K,|\lambda|)\le K(1+|\lambda|)$ this is $\le\frac{\theta_1}{\theta_0}K^{(2m-1)p+1}\tilde w_\tau(\lambda)$. For $\mu$ the exponent
-is $(2k-1)q+1\ge2$, and the same bound holds.
+is $(2k-1)q+1\ge3-q\ge1$, and the same bound holds. Only the non-negativity of these exponents is used, in
+$\max(K,|\gamma|)^e\le K^e(1+|\gamma|)^e$.
 
 **Step 4 (removing the added points, uniformly in $\tau$).** Let $\gamma\in(F_\Lambda\setminus\Lambda)\cup(F_M\setminus M)$; then
 $|\gamma|\le2K+1$, and its weight is $\le\frac{\theta_1}{\theta_0}\min(1,\tau^2)(2K+1)^{(2m-1)p+1}$. By (F2) and the lower frame

@@ -104,6 +104,8 @@ problems:
     url: https://doi.org/10.1007/s11854-025-0373-4
     locator: Remark 2
   target: haar-lp-two-weight
+  recorded: 2026-12-07 03:07 PT
+  recorded_commit: 539bb7b
 - id: N005
   slug: are-the-five-conditions-independent
   title: are the five conditions independent?
