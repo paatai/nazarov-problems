@@ -123,7 +123,7 @@ rerunning `code_A`. I also reran `code_A/constants.py` and `code_A/saddle_consta
   a totally real submanifold of full dimension) is also correct; it should be spelled out in one sentence (F5).
 - **n = 2 by hand.** d_1 = λ_1 + t(λ_2 − λ_1) with t = |U_12|² uniform on [0,1]. Computing E e^{i(x_1d_1+x_2d_2)} gives
   exactly det/(Δ(ix)Δ(λ)), with sign conventions Δ(x) = ∏_{i<j}(x_j − x_i).
-- **Numerical check.** `stress_tests.py` part 1 compares Monte Carlo (2·10^5 Haar samples) with the exact determinant
+- **Numerical check.** `stress_tests.py hciz` compares Monte Carlo (2·10^5 Haar samples) with the exact determinant
   formula (mpmath) for complex x, λ: |difference| = 5.9·10^{−4} at n = 3 and 1.5·10^{−3} at n = 4. Both are within the
   sampling error.
 - **Criterion.** With distinct λ, Δ(λ) ≠ 0, so the matrix is singular iff Φ_Λ = 0. Confluent case: x ↦ det[e^{iλ_kx_j}]/Δ(x)
@@ -167,7 +167,7 @@ rerunning `code_A`. I also reran `code_A/constants.py` and `code_A/saddle_consta
   coefficients). A6 is proved for 𝓔_n. The extension is a two-line Hurwitz argument, which should be added (F4); without
   it the sentence "this is Hayman's Theorem 7 with 0.025 replaced by 0.26" covers only the distinct-frequency case.
   Hayman's other branch is irrelevant: 0.26 > 0.15n^{−1/2} for all n ≥ 1.
-- **Adversarial numerics** (`stress_tests.py` part 2: Nelder–Mead over spectra in the unit disc and zero shapes, at
+- **Adversarial numerics** (`stress_tests.py a6`: Nelder–Mead over spectra in the unit disc and zero shapes, at
   s(x) = 0.26 exactly). Minimal |E e^{iY}| found:
 
 | n | min \|E e^{iY}\| | note |
@@ -194,17 +194,18 @@ rerunning `code_A`. I also reran `code_A/constants.py` and `code_A/saddle_consta
   - Recomputed B(0.29) = 2√2c²(3 + 24/n)^{1/2}e^{8c²}: n = 64: 0.856389; n = 65: 0.855657; n = 100: 0.839087;
     n = 10^6: 0.807415. B is decreasing in n and increasing in c, so "≤ 0.857 for n ≥ 64" is correct.
 - **Bessel formula and first-zero stress test.** For the two-point confluent spectrum, Kummer's second formula gives
-  ₁F₁(a; 2a; 2iu) = Γ(a + ½)e^{iu}(u/2)^{½−a}J_{a−½}(u). `stress_tests.py` part 3 computes the first zero of φ (Taylor
+  ₁F₁(a; 2a; 2iu) = Γ(a + ½)e^{iu}(u/2)^{½−a}J_{a−½}(u). `stress_tests.py first` computes the first zero of φ (Taylor
   series, argument principle, bisection):
 
 | n | n/40 | 0.29√n | two-point {±1} confluent | unit circle | random in disc | real equispaced |
 |---|---|---|---|---|---|---|
 | 64 | 1.60 | 2.32 | 37.688 = j_{31.5,1} | 93.67 | 67.56 | none ≤ 1.6n (exact first zero π(n−1)) |
 | 120 | 3.00 | 3.18 | 67.009 = j_{59.5,1} | 176.07 | 114.48 | none ≤ 1.6n |
-| 200 | 5.00 | 4.10 | 108.322 = j_{99.5,1} | 293.79 | 194.03 | 307.54 in the 80-digit run: a precision artifact of my test code (exact first zero π·199 = 625.17); rerun with adaptive precision below |
+| 200 | 5.00 | 4.10 | 108.322 = j_{99.5,1} | 293.79 | 194.03 | none ≤ 1.6n at adaptive precision (exact first zero π·199 = 625.17); the 80-digit run gave 307.54, a precision artifact of my test code |
 
-  The first two n = 200 values are reliable: the two-point value matches the Bessel zero, and for the unit circle the
-  Taylor terms are O(1). The equispaced value is not. Its Taylor terms reach ~e^{R} ≈ 10^{139} at R = 1.6n, while |φ| is
+  The first three n = 200 values are reliable. The two-point value matches the Bessel zero. For the unit circle the Taylor
+  terms are O(1). The random-disc values were reproduced exactly at adaptive precision (`disc` mode: 67.557, 114.483,
+  194.031). The equispaced value at n = 200 is not reliable. Its Taylor terms reach ~e^{R} ≈ 10^{139} at R = 1.6n, while |φ| is
   ~10^{−41} near the real axis, which needs more than 80 digits. For equispaced nodes the closed form
   φ(u) = e^{iuλ_1}((e^{iuh} − 1)/(iuh))^{n−1} gives the first zero at π(n−1). `stress_tests.py` now sets the precision to
   0.4343(R_max + n) + 60 digits, and its `equisp` mode cross-checks the closed form.
@@ -472,4 +473,5 @@ No fix is required for A1, A2, A6u or A7.
   - `equisp`: the equispaced real spectrum at n = 120, 200 at adaptive precision, against the closed-form first zero
     π(n−1);
   - `disc`: the random-disc spectra of a fresh `first` run (same draws, same order) at adaptive precision.
-  Logs are in /tmp (not persisted). Each part runs in minutes, except the n = 200 first-zero run (about 25 minutes).
+  Logs are in /tmp (not persisted). Each mode runs in minutes, except `first` (about 20 minutes, mostly n = 200) and
+  `disc` (about 10 minutes).
