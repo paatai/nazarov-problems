@@ -178,7 +178,7 @@ of the paper is taken from them.
   - Table 2 and the statements in §8.2 match the output.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R6; all 9 beyond-the-list items valid); revised in round 1
-(see `REVISIONS.md`): `main.tex` md5 05e1ad4a885cb1689849e60426471ca5, `main.pdf` md5 7029196e8948cb6dff99e65a435322b5 (17 pp.; was 16).
-Re-review round 1: audit 2 — one remaining change (§1.3: "applied to $I^{2m}K=c'K$" → "applied to $I^{2r}K=c'K$"), then PASS;
-audit 1 running; the remaining change(s) will be applied together after audit 1.
+**FINAL** (passed two independent paper audits; both round-1 re-reviews asked for the same single change and stated PASS once it is
+applied; applied verbatim in round 2 — the only change; main.tex md5 9ff3bba6…, main.pdf md5 923ff9a4…, 17 pp.). All required
+changes of both audits are applied (see `REVISIONS.md`). Credit as recorded: Lemma 3.1 known in substance (Wei–Wang–Lu 2015; Lin 2026), the
+scalar case a consequence of Lin + MSY; Theorems B–D and the twisted case new as far as we can tell. Marked final 2026-12-07 14:06 PT.

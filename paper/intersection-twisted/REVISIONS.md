@@ -18,3 +18,11 @@ Source before the round saved as /tmp/it_before_rev.tex (md5 da5cab24dce18c56687
 
 Not applied (optional): audit 1 O1 / audit 2 O6 (pdfsuppressptexinfo), audit 1 O4 ("is open." matched twice), audit 2 O7 (grid-size parameter in
 the script). Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 17 pp.; metadata unchanged.
+
+## Round 2 (2026-12-07 14:06 PT), after the round-1 re-reviews (both auditors: the same single remaining change, then PASS)
+`main.tex` md5 9ff3bba6f201b48f6cffbd5fca9c375e, `main.pdf` md5 923ff9a453333b5b4c845c3a9c8cdacd (17 pp.).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1 and audit 2 re-reviews (identical, required) | §1.3 | "applied to $I^{2m}K=c'K$" → "applied to $I^{2r}K=c'K$" (m is also Lin's index n − 1; r is the period of the previous paragraph) |
+

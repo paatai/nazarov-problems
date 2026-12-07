@@ -255,3 +255,98 @@ numerics apart from the proofs, and is candid about credit. I found these points
   shows. We only use the bound~(a).)"
 
 VERDICT: PASS WITH MINOR REVISIONS (required R1–R5; optional O1–O6).
+
+## Re-review (round 1)
+
+Status: completed 2026-12-07, 22:05 UTC. I checked `main.tex` (md5 05e1ad4a885cb1689849e60426471ca5) against the pre-round
+source `/tmp/it_before_rev.tex` (md5 da5cab24dce18c56687516e10a87f974), and `main.pdf` (md5 7029196e8948cb6dff99e65a435322b5,
+17 pages). Only the inserted text was checked. `AUDIT_paper_2.md` was not read.
+
+### Inserted text
+The diff touches lines 49, 112, 115, 117, 119, 291, 336, 356, 383, 625, 654 and 716 and nothing else. Every change is listed
+in `REVISIONS.md`, Round 1.
+
+- **Line 49 (abstract).** Correct.
+  - "We observe that it does" now answers "whether ... forces $K$ to be an ellipsoid".
+  - "the class of the ball is the only fixed and the only periodic point" is Theorem A.
+  - "$\GL(n)$-invariant quantity" is right, since $\beta(TK)=\beta(K)$ (Lemma 2.3).
+  - "$I^2K=cRK$ with $c>0$ and $R$ orthogonal forces $RK=K$" is Proposition 4.1(c).
+- **Line 112.** Correct. On both grids, the first orbit stays between $7$ and $34$ for $j=0,\dots,8$: $7.05$–$33.29$ at 6000
+  colatitudes and $7.02$–$33.29$ at 24000.
+- **Line 115.** Correct.
+  - LZ97, Proposition 2.7, states that $V(\Gamma^*_p\Gamma^*_pK)\ge V(K)$ for star bodies, with equality only for dilates.
+  - It is derived from the symmetric identity of Lemma 2.5, through (2.6), and the dual mixed volume inequality (1.6). This is
+    the same mechanism.
+  - LZ97 was inaccessible in the first round. This time I read its text through its DOI landing page, 10.4310/jdg/1214460036.
+- **Line 117.** Correct.
+  - Spe26 has a single version (v1, 10 Jul 2026), and Lin26 v1 is dated 18 Nov 2026, so "Before \cite{Lin26} appeared" is
+    accurate.
+  - The quotations are unchanged, and "In view of \cite{Lin26} and \cite{MSY25}, ... nevertheless" reads correctly after them.
+- **Line 119.** The mathematics is correct; the notation is not.
+  - Mathematics: if $I^mK=cK$, then $I^{2m}K=c'K$. So $K$ is periodic up to dilation for $I_{n-1}$, which is a multiple of
+    $I^2$, and Lin's Theorem 1.2 gives $I^2K=c''K$.
+  - For general $T$, the proof of Proposition 4.1(a) is the chain in the proof of Theorem A, which uses only Lemma 3.1 and
+    $\beta(TK)=\beta(K)$.
+  - Notation: within one clause, $m$ is both Lin's index ("the case $m=n-1$") and the period of Proposition 4.1(a)
+    ("$I^{2m}K=c'K$"). Read literally, the clause says $I^{2(n-1)}K=c'K$.
+  - The previous paragraph, which the clause refers to, calls the period $r$ ("if $I^rK=cK$ for some $r\ge1$, then
+    $I^{2r}K=c'K$"). See the verdict.
+- **Line 291.** Correct.
+  - In FNRZ (Adv. Math. 226, p. 2636), the proof of Lemma 3(3) uses only the decay of the multipliers $v_{d,k}$. With the true
+    order $k^{-(d-2)/2}$, the same proof gives $Rf\in U_{\alpha+(d-2)/2}$.
+  - Step 3 of the proof of Lemma 6 takes $\delta=1/2$ in Lemma 3(2) and gets $\beta=\alpha-1/2+d-2>\alpha$. With the true
+    gain, $\beta=\alpha-\delta+(d-2)/2$. For $d=3$ this needs $\delta<1/2$, which Lemma 3(2) allows, since it holds for every
+    $\delta>0$.
+  - The other use of Lemma 3(3), the smoothing step in Section 6, needs only a positive gain.
+  - So Theorem 1 of FNRZ is unaffected, as the new text says.
+- **Line 336.** Correct. "The paragraph on null sets" points to the paragraph headed "Null sets."; the old "previous paragraph"
+  pointed to "Positivity.".
+- **Line 356.** Correct.
+- **Line 383 (my O5).** Inserted verbatim. Correct.
+- **Line 625.** Correct. The script's bumpy body is $0.35$ plus three exponential bumps $e^{-a(1-\langle\theta,v\rangle)}$ with
+  $a=12,25,8$, so "three smooth bumps" fits.
+- **Line 654.** Correct on both grids; see the rerun below.
+- **Line 716.** Correct. This is the title of arXiv:1003.4056.
+
+### Rerun on a grid of 24000 colatitudes
+To check line 654, I ran a copy of `code/orbit_dbm.py` in `/tmp` with one change: `N, M = 24000, 24000`. Both runs were
+single-threaded: 251 s for `0.03 0.925 0.95` and 278 s for `0.1 0.6 0.925`. The built-in checks still give $1.000000$ and
+$1.414214$.
+
+- **$r=0.03$, first orbit.** Every entry of Table 2 changes by less than $1.2\%$. The largest change is in $\dBM$ at $j=10$:
+  $2.230\to2.205$, which is $1.1\%$.
+- **$r=0.03$, second orbit.**
+  - For $j\le6$, every entry changes by less than $0.7\%$.
+  - For $j\ge7$, $\beta$ changes by up to $1.61\%$ ($j=8$: $5.8044\to5.8978$).
+  - $\dBM$ changes by up to $7.6\%$ of the table value ($j=12$: $2.046\to1.890$). The paper's $8.3\%$ is the same change measured
+    from the new value, $1.890$, so as an upper bound it is correct.
+- **Every statement of the paragraph holds on the 24000 grid.**
+  - For $j\le8$, the distances stay above $7$ in the first orbit and above $12$ in the second. The minima are $7.021$ and
+    $12.321$, both at $j=7$.
+  - The distance is below $2.3$ from $j=9$ on in the first orbit (maximum $2.205$) and from $j=11$ on in the second (maximum
+    $1.890$). In the second orbit it is $5.675$ at $j=9$ and $15.818$ at $j=10$.
+  - For $j\le6$, $\max\rho/\min\rho$ is at least $413.2$ for even $j$ and between $22.17$ and $28.56$ for odd $j$.
+  - For $r=0.1$, the distances start at $9.707$ and $9.874$. They are below $1.4$ from $j=7$ on and from $j=12$ on, with $1.410$
+    at $j=11$. No printed $r=0.1$ value moves by more than $0.001$.
+  - At $j=13$ the four distances are $1.033$, $1.087$, $1.037$ and $1.197$, and $\beta$ increases at every step in all four runs.
+- The narrowest margins are $7.021$ against "above $7$" and $1.197$ against "below $1.2$". Both hold on both grids.
+
+### Build, PDF, metadata
+- **Build.** I ran three pdflatex passes on a copy of the source in `/tmp`.
+  - The first two passes give only the usual undefined-reference and rerun messages.
+  - The third pass gives no warnings, no undefined references, and no overfull or underfull boxes: 17 pages, 441107 bytes.
+- **Committed PDF.** The committed `main.pdf` has the same size as this build. The two files differ in 70 bytes, all in
+  `/CreationDate`, `/ModDate` and the trailer `/ID`, and their extracted text is identical. So the committed PDF matches the
+  source.
+- **Metadata.** The PDF Author is "Curated by Paata Ivanisvili", Creator and Producer are empty, and the title is unchanged (line 5
+  is unchanged).
+- **Author line and acknowledgment.** The author line (line 43) and the prescribed acknowledgment sentence (line 702) are
+  unchanged.
+- **Other.** `PTEX.Fullbanner` is still present; that was optional O1, which was not applied. The inserted text contains no
+  company names.
+
+### Optional
+- **Line 654.** "$\dBM$ by up to $8.3\%$" is correct as a bound. Measured from the table value, which is the usual convention,
+  the largest change is $7.6\%$; "by up to $7.6\%$" would state it exactly.
+
+VERDICT (round 1): one remaining change. In line 119, replace `applied to $I^{2m}K=c'K$ as in the previous paragraph` with `applied to $I^{2r}K=c'K$ as in the previous paragraph`, so that $m$ no longer denotes both Lin's index $n-1$ and the period.
