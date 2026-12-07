@@ -349,7 +349,7 @@ The next sentence ("In particular every regularly approximable function is respe
 **R3 (§9, l. 671 and the programs; reproducibility).** The sentence "each runs on one core" is false for the committed
 `weird_U.py`, `block_family.py`, `family_2x2.py` and `focus_r090.py`. They `import numpy` (l. 12, 11, 13, 11
 respectively) before `from bnp_weird import …`, so the `os.environ.setdefault(…, "1")` calls in `bnp_weird.py` (l. 18–19)
-run after the BLAS library has started its threads. Run as documented on a multicore machine, `weird_U.py` uses several
+run only after NumPy has loaded its BLAS library, which reads these variables when it is loaded. Run as documented on a multicore machine, `weird_U.py` uses several
 threads and prints max|U*U − I| = 5.1e-13 and max|AU* − zQ| = 5.3e-14 instead of the values 2.2e-13 and 3.8e-14 quoted on
 l. 680. Fix: in each of these four programs, put
 ```python
@@ -366,7 +366,8 @@ verified that single-threaded runs reproduce `weird_U.txt`, `block_family.txt` a
 
 - **S1 (Proposition 8.2, constant 1).** Replace l. 662 by: "On the other hand $Yx\in H^2(\C^2)$ and $Gx\in H^2_-(\C^2)$
   are orthogonal in $L^2(\C^2)$, so $\delta^2\|x\|_2^2\ge\|(Y-G)x\|_2^2=\|Yx\|_2^2+\|Gx\|_2^2\ge\|\rho\,|x|\|_2^2\ge
-  c^2\|x\|_2^2$. Since $x\ne0$, we get $\delta\ge c$." Then delete "\tfrac12" on l. 642 and "\frac12" on l. 644, and on
+  c^2\|x\|_2^2$. Since $x\ne0$, we get $\delta\ge c$." The display on l. 659–661 is then no longer needed; it suffices
+  to say that $Yx\in H^2(\C^2)$. Then delete "\tfrac12" on l. 642 and "\frac12" on l. 644, and on
   l. 667 replace "$\essinf\rho\le2\delta$" by "$\essinf\rho<\delta$", "$4\delta^2$" by "$\delta^2$", and "at least
   $\frac12$" by "at least $1$". One could add that the constant 1 is best possible numerically: for G = 2U the
   L^∞-distance from 2U − Φ_0 to H^∞(M_2), computed as a Hankel norm by Page's theorem, is 2.00000000 = ess inf ρ (§3.8).
