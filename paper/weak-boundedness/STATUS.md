@@ -158,8 +158,14 @@ and all checks pass. It checks:
 The checks are evidence for the arithmetic, not part of the proofs.
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Paper audit 1: PASS WITH MINOR REVISIONS (R1; O1–O9). Paper audit 2 running. Revisions after audit 2.**
 
 ## Audits
 - 2026-12-07 06:25 PT: paper audit 1 (bc-7d86a31d…) and paper audit 2 (bc-3163bd7d…) launched (time box ~3 h). Blind checks of the statements beyond
   the verified list, derived before reading the paper's proofs: audit 1 items 1, 3, 4, 5, 6; audit 2 items 2, 7, 8, 9, 10.
+- 2026-12-07 06:54 PT: paper audit 1 (bc-7d86a31d…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** Items 1, 3, 4, 5, 6 all VALID by independent
+  derivation (Prop. 11.1: the nine non-implications transfer; the (W4)_a ones cannot, since ball traces give concentric discs with radius ratio
+  above a; Prop. 8.2: same 1 + ½n^{1/4}, an exact LP check over λ (n ≤ 12) peaks at 0.29 of the bound; (5.5): 129·2^{−Mn} ≤ 2^{−28} needs
+  Mn ≥ 36, true in every example); §§2–10 match the verified arguments; constants script reruns identically; quote, citations and build pass.
+  Required R1 (l. 176: C_K = 4C → 8C; no result depends on it); optional O1–O9 (O9: STATUS.md wrongly says "non-concentric").
+
