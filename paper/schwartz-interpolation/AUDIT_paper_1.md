@@ -3,7 +3,7 @@
 Referee: paper auditor 1 (of two, independent). Audited files: `main.tex` md5 9390415e68e3c63ea84512611eef34ff,
 `main.pdf` md5 9ccda7cb32ce3cac9aecbebf48350344 (20 pp.). Started 2026-12-07 11:54 UTC.
 
-Status of this file: IN PROGRESS (saved incrementally).
+Status of this file: FINAL. Verdict: **PASS WITH MINOR REVISIONS** (R1–R4; optional O1–O2). See the end of the file.
 
 ## Part 1. Independent derivations (items 1, 2, 6, 7, 9, 10, 12, 14 of STATUS.md)
 
@@ -176,10 +176,232 @@ item 10 VALID; item 12 VALID; item 14 VALID.
 
 ## Part 2. Verified core and other proofs, line by line
 
+Every displayed inequality of §§1–10 was re-derived. Findings (beyond R1 above): none that affects a statement or a proof step.
+
+- §1.5 (1.4), (1.5): 1 + x² ≤ 1 + 2(x−y)² + 2y² ≤ 2(1+(x−y)²)(1+y²); 1 + |x|^{2r} ≤ 2⟨x⟩^{2r} ≤ 2^{r+1}(1+|x|^{2r}). Correct.
+- §2.1 dual norms, (2.1); Definition 2.1 agrees with Meise–Vogt's (DN) (dominating continuous norm, which can be taken in the
+  fundamental system) and (Ω) (∀p ∃q ∀k ∃ϑ ∈ (0,1), C). The remark that (DN) forces ‖·‖_{k₀} to be a norm is correct.
+- §2.3 (splitting): the projection P = id − ρπ is correct; the "form used" (closed F ⊂ G with F ∈ (Ω), G/F Fréchet–Hilbert with
+  (DN)) is the theorem applied to 0 → F → G → G/F → 0. The CR counterexample is described with the correct direction
+  (F ≅ G ≅ 𝔰, quotient ℂ^ℕ without a continuous norm). Source wording: see Part 4.
+- §2.4 the K-functional transfer under J (J(A_j) = B_j, isometric on A_j): correct (J is injective on A₀).
+- Lemma 3.10: counting (at most 1 + 2rc^{−1}(1+r)^{p−1} points), the exact layer-cake identity
+  Σ(1+|λ|)^{−α} = ∫₀^∞α(1+r)^{−α−1}n(r)dr, the Hilbert–Schmidt computation Σ_γ w_s/w_{s+1} = σ_Γ, and both comparisons with
+  𝔯(Γ) (2k ≥ (2s−1)max(p,q) + 1 + 2max(p,q)) are correct.
+- Lemma 3.12 (symmetry): ν_j = −λ_{−j}; the limsup identity uses |λ_{i+1}|/|λ_i| → 1 (gaps → 0); the isometry
+  ‖f̂‖_{𝓗_{s,q,p}} = ‖f‖_{𝓗_{s,p,q}} and T^♯f̂ = J(Tf) with matching weights are correct.
+- Lemma 4.1: (a)–(c) correct; (c) is exactly where Corollary 3.8 (regularity clause) enters.
+- Proposition 4.2: absolute convergence via Σ|x_γ|w_s^{1/2} ≤ ‖x‖_{ℓ_{s+1}}σ_Γ^{1/2}; (ii) gives exponents ((2s′−1)p+1)/2 and
+  ((2s′−1)q+1)/2, both ≤ N (since 2s′ − 1 ≥ 0); (iv) unconditional convergence from the finite-sum bound and identification of the
+  limit by density of 𝒮 in H_{s′}. Correct.
+- Lemma 4.3: q_s(Qx) = ‖Π_s x‖ is attained; Hilbertian; a norm by X_s ∩ E = X; quotient nuclear. Correct.
+- Definition 4.4 and the reverse inequality with max(C_{k₀}, C_m)^{1/2}: correct.
+- **Proposition 4.5**: α, β > 0; minimizers f₀ ∈ H_{k₀}, f₁ ∈ H_m exist (orthogonal projections onto X_{k₀}, X_m);
+  K(τ, Tu) ≤ 2α with τ = α/β; a decomposition with ‖g₀‖ + τ‖g₁‖ ≤ 4Cα exists because 2Cα > 0; h = f₀ − g₀ = f₁ + g₁ ∈ H_m; the two
+  bounds (1 + 4CC_{k₀}^{1/2})α and (1 + 4CC_m^{1/2})β; q_k(Qx) ≤ ‖x − Th‖_{ℓ_k} because Th ∈ X_m ⊂ X_k; Cauchy–Schwarz with
+  w_k = (w_{k₀}w_m)^{1/2}; m = 2k − k₀ ∈ s₀ + ℕ₀. Quantifiers exactly as (DN) needs (constants may depend on k). Correct.
+- Corollary 4.6 and Remark 4.7 (ker P ≅ E/X by the open mapping theorem; E ∈ (DN) by Cauchy–Schwarz): correct.
+- Lemma 5.2 (P1)–(P5): correct; in (P4) the C¹ property at 0 for a > 1 is handled. The KNS weights Φ_T lie in 𝔠_θ:
+  d/dt[t^{−θ}Φ_T] = θT^{θ−1}(1−θ)(t−T)t^{−θ−1} ≤ 0 on [T,∞).
+- **Theorem 5.4** (Lemma A): Step 0 (both kinds of x, X₀ = max(1, λ_{j₁}, |λ_{−j₀}|)), (5.3) 2ασ³ = (1+2α)/2 = 1 − ε,
+  (K1)–(K3) and their b-versions, Step 1(i) (|x| − 1 ≥ (K−1)|x|/K for |x| > K), Step 1(ii) (both cases; h_a < 1, the two grid
+  points lie in (−K−2, K+2) ⊂ [−2K−1, 2K+1] for K ≥ 1), Step 2 (LHS via (P2) with c = σ², sample term via (P3) and (P1) with
+  c = σ⁶, giving C_εθσ^{6θ−1}; Fourier term via Plancherel in υ and the homogeneous bound (5.6)), Step 3 (swap via (P4), ab = 1,
+  U even), Step 4 (C₁ ≤ C₂; C_A = C₂/(σ(σ−1))). g_υ = fF_υ ∈ 𝓗 because (fF_υ)′ ∈ L². Correct; constants independent of Φ.
+- Remark 5.5: accurate as a description of KNS §6.1 (Claim 6.2 = TeX `claim:auxPhi`; the absorption "(1+δ)Φ_T(ξ²) + C′_δ ≤
+  (1+2δ)Ψ_T(V(ξ)²) if K is big enough", TeX lines 1633–1639; the bounds Φ_T ≤ t^θ, Φ_T′ ≤ θt^{θ−1}, TeX line 1534).
+- Lemma 6.1 and **Theorem 6.2** (Lemma B): all of (B1)–(B4), (6.3) (Lemma 6.1 with r₀ = pk₀, r₁ = pm, c = τ²), steps (i)–(iv),
+  the tail bound |ψ_R(z)| ≤ c_nR^{1−n}|z|^{−n}, |ξ − η| ≥ |ξ|/2, ∫_{|ξ|>4ρ}⟨ξ⟩^{2qk₀}|ξ|^{−2n} ≤ 2^{qk₀+1}(4ρ)^{2qk₀−2n+1}
+  (2n − 2qk₀ − 1 ≥ 1), τ^{−2} ≤ (2R²)^{pδ}, the value of C₃ (recomputed: c_n²4^n·4·2^{qk₀+1}4^{2qk₀−2n+1}·2^{pδ}), the signs of
+  both exponents, C₄ (a valid upper bound), C₅ and C_B. χ even is what makes \widehat{φ_ρ} = χ(·/ρ). Correct.
+- Lemma 7.1 and **Theorem 7.2**: ψ is C¹ at 1, convex, s^{−θ₁}ψ non-increasing (sψ′ − θ₁ψ = θ₁(1 − θ₁/θ₀)(s^{θ₀} − 1));
+  φ ≤ ψ ≤ (θ₁/θ₀)φ; t_*^{θ₀−θ₁} = τ². In Theorem 7.2: the symmetry reduction; θ₀ = qk₀ ≥ 1 since k₀ ≥ 1/q; Step 2
+  (⟨y⟩² ≤ 2max(K,|y|)²); Step 4 (a(2θ_j − 1) = e_p(k_j), 2θ_j − b = e_q(k_j), e_p(k) ≥ p − 1, e_q(k) ≥ 3 − q,
+  max(K,|λ|) ≤ K(1+|λ|)); auxiliary points (min(U^{2θ₀}, τ²U^{2θ₁}) ≤ min(1,τ²)U^{2θ₁} as U ≥ 1; pointwise bound 2π‖u‖²_{H_{k₀}});
+  Step 5 (min(1,τ²)w_{k₀} ≤ w̃_τ; Theorem 3.7 at the single level k₀); Step 6 (Lemma 2.6 lower bound gives the factor √2).
+  Correct; the constant does not depend on τ or u.
+- §8: Theorem 1.2 from Theorem 7.2 with k₀ = s₀ and Corollary 4.6; Theorem 1.1 as in item 7. Correct.
+- §9 (a)–(c), Propositions 9.1 and 9.2, the paragraph "K-closedness implies the regularity clause" (weak compactness in H_m;
+  weak and strong limits in H_{k₀} agree), and the last paragraph: all correct. Prop. 9.1: sin^{2N}(x/2) = ((1−cos x)/2)^N has
+  degree N; vanishing order exactly 2N at 0 and 2π; u_N ∈ H^{2N}(ℝ) (u_N^{(2N−1)} is Lipschitz); the cutoff estimate
+  O(k^{j−2N−1/2}). Prop. 9.2: û(±1) = ±1/(2i), ‖Gu‖² = 2·⟨1⟩⁴/4 = 2; cos 1 > 1/2; |u₁′(x)| ≤ x^{1/2}A ≤ 1/4 on [0, x_A];
+  1/(16A) + τA ≥ 2(τ/16)^{1/2} = τ^{1/2}/2 by AM–GM. These are items 3–5 of the other referee; I checked them anyway.
+- §10: Question 10.1 is posed as a question; "we have not examined whether their hypotheses can be verified here" (tame splitting)
+  is appropriately cautious. §10.1's description of where c_{k₀} (Duffin–Schaeffer) enters agrees with KNS §6.2 (TeX lines
+  1736–1758).
+
+Code rerun: see Part 5.
+
 ## Part 3. Wording versus status
+
+Compared with `targets/schwartz-interpolation/AUDIT.md` (coordinator's conclusion, 03:09 PT), `NOTE.md` §2 (form (Q+)) and
+`STATUS.md`.
+
+- **Main theorem.** Theorem 1.1(i) and (iii) state exactly the verified form (Q+): a_λ, b_μ ∈ 𝒮 independent of s, for every
+  supercritical pair; the formula holds for every f ∈ 𝒮 with absolute convergence in 𝒮; the synthesis map
+  R: 𝔯(Λ ⊔ M) → 𝒮 is continuous. Theorem 1.2 is the complementedness statement for separated pairs. The equivalence with
+  complementedness is stated for separated pairs only and is credited to [CR, Cor. 4.2], with the direction used proved in
+  Proposition 4.2 (line 105). The CR conjecture is quoted (lines 107–109). Clauses (ii) and (iv) go beyond the verified
+  list; they were checked here (item 7, Proposition 4.2 in Part 2).
+- **Abstract versus body (R4).** The abstract states (i) only: "there are a_λ, b_μ ∈ 𝒮, independent of s, such that the formula
+  holds for every f ∈ 𝒮 with absolute convergence in 𝒮". It then says "For separated pairs this is equivalent to the statement
+  that the range … is complemented".
+  - The body (line 105) and the verified form (Q+) give the equivalence for (i) **together with (iii)**, the continuous synthesis
+    map on 𝔯(Λ ⊔ M). The paper never shows that (i) alone implies complementedness.
+  - The abstract's statement is true. By (i) and the closed graph theorem (𝒮 → ℓ¹(Γ)), for every continuous seminorm ρ on 𝒮
+    there are k and C with Σ_λ|f(λ)|ρ(a_λ) + Σ_μ|f̂(μ)|ρ(b_μ) ≤ C‖f‖_{H_k} for all f ∈ 𝒮.
+  - Testing with f(x) = e^{−π(x−λ)²}, where ‖f‖_{H_k} ≤ C_k(1+|λ|)^{pk}, gives ρ(a_λ) ≤ C′(1+|λ|)^{pk}. Testing with
+    f(x) = e^{2πiμx}e^{−πx²}, where f̂(ξ) = e^{−π(ξ−μ)²}, gives ρ(b_μ) ≤ C′(1+|μ|)^{qk}.
+  - For a separated pair, Lemma 3.10(a) (σ_Γ < ∞) then gives Σ|x_λ|ρ(a_λ) + Σ|y_μ|ρ(b_μ) ≤ C′σ_Γ sup_γ(1+|γ|)^{max(p,q)(k+2)}|x_γ|,
+    which is (iii). This argument is not in the paper, so either the abstract or the body must change (R4).
+- **Non-constructive** is said in the abstract ("The proof is not constructive") and at line 112 ("we obtain neither a formula for
+  the functions a_λ, b_μ nor an explicit value of the number s′").
+- **Verification level.** `main.tex` does not mention the verification record; the only hit for "verif" is line 902, which is
+  about the hypotheses of tame splitting theorems. `STATUS.md` (lines 52–53) records that the blind reconstruction was at
+  level 2 and that the level-1 attempt was inconclusive. This is correct.
+- **Credits.** KNS: theorems, Claim 1.7, the frame-bound argument ("a variant of an argument of Kulikov, Nazarov and Sodin"),
+  Lemma 3.9 = [KNS, Lemma 3.1], Lemma 5.3 as a localized [KNS, Lemma 3.4(i)], and Remark 5.5. CR: s-frames, Corollary 4.2,
+  Theorems 1.2 and 1.3, the conjecture, the 𝒟([0,2π]) example, and the observation about [PST]. Also credited: Radchenko–Viazovska,
+  Ramos–Sousa (both papers), BBRSS, Lysen, Radchenko's survey, Vogt [V77], Vogt–Wagner [VW], Meise–Vogt, Pilipović–Stoeva–Teofanov,
+  Poppenberg–Vogt, Bergh–Löfström and Reed–Simon. "Giving a first partial answer to the question of [KNS]" (line 117) is
+  CR's own description (CR TeX line 112). Optional O2 below suggests a credit for the term "K-closed".
+- **Novelty.** The only novelty claim is line 121: "As far as we can tell, Theorems 1.1 and 1.2 are new: we have not found an
+  answer to the question of [KNS], or a proof of Conjecture 4.5 of [CR], in the literature." This matches hostile audit 1's
+  literature tag. There are no "first", "sharp" or "optimal" claims about the paper's own results.
+- **Open problems.** The three open problems are posed as questions: Question 10.1 (tame version, with "we have not examined
+  whether their hypotheses can be verified here"), Question 10.2 (explicit dual functions) and Question 10.3 (critical pairs).
+  None is presented as solved.
+- **STATUS.md versus the paper.** STATUS.md writes N = ⌈((2s′−1)max(p,q)+1)/2⌉ (line 60 and item 7, line 107), but the paper
+  has N = ½((2s′−1)max(p,q)+1) (line 85), which is what Proposition 4.2(ii) gives. The paper is right; see O1.
 
 ## Part 4. Citations and quotations
 
+- **KNS question.** The quotation at lines 66–67 is verbatim: it matches arXiv TeX lines 539–540, the arXiv PDF p. 8, and the
+  journal PDF p. 90. Its location ("Right after this corollary", §2.2, Corollary 2.2) is correct. The journal data (Zh. Mat. Fiz.
+  Anal. Geom. 21 (2025), no. 1, 84–130) and the DOI are confirmed through Crossref.
+- **KNS numbering** (published version, as the bibliography says), checked against the journal PDF:
+  - Theorem 1.3(i) is the uniqueness part, proved in the larger space 𝓗.
+  - Definition 1.5 contains the misprint described in Remark 3.1. Definition 1.6 is p-separation, Claim 1.7 the separated
+    sub-pair, and Theorem 1.8 has the regularity remark right after it.
+  - Corollaries 2.1 and 2.2: Corollary 2.2 is stated for every supercritical pair, so the abstract's description is accurate.
+  - Lemmas 3.1 and 3.4(i): the statements match Lemmas 3.9 and 5.3 of the paper, with C_ε = (1+ε^{−1})(1−ε).
+  - Claim 6.2, Lemma 6.3 (Duffin–Schaeffer) and §6.1–§6.3 match.
+  - §1.1 contains the RV formula with f′(0) and f̂′(0), and §1.2 the example with parameter a, where a = 1, p = q = 2 is the RV pair.
+  - The arXiv numbering (Definition 4, Claim 1, Theorem 2, Corollaries 1 and 2) is as stated at line 94.
+- **CR** (arXiv:2503.15733v1 TeX). The cited items are Theorems 1.2 and 1.3 (hypotheses as quoted: |ε_n| < c(1+n)^{−5/4−δ}; D > 7/2),
+  Definition 2.3, Proposition 4.1, Corollary 4.2, Conjecture 4.5 and §6.2. Definitions, remarks and conjectures share the theorem
+  counter, so the conjecture is 4.5; it is quoted verbatim. Also from §6.2: the PST counterexample, the quotient ℂ^ℕ, and "seems to
+  be out of reach with our current methods". The [PST] bibliographic data match CR's entry.
+- **Line 116 drops a hypothesis of [CR, Cor. 4.2] (R3).** CR's Corollary 4.2 (TeX lines 1032–1046) has two conditions on the
+  expansion functions h_n, g_n: the formula f = Σ f(x_n)h_n + Σ f̂(y_n)g_n holds in 𝒮, **and** the series Σ(x_k h_k + y_k g_k)
+  converges absolutely in 𝒮 for each (x_k, y_k) ∈ 𝔰 ⊕ 𝔰. Under these conditions it is equivalent to complementedness.
+  - Their footnote (TeX lines 981–984) says explicitly that the two conditions "are equivalent only if the frame expansion
+    functions are supposed to be particularly well behaved, i.e. if they are supposed to form, say, a Bessel sequence".
+  - Line 116 states the corollary as "the existence of an 𝒮-convergent interpolation formula is equivalent to the complementedness
+    of the range". That drops the second condition and attributes to CR a statement their footnote cautions against.
+  - Line 105 states it correctly, with (i) and (iii).
+- **Splitting theorem** (Theorem 2.5 and the paragraph at line 232):
+  - The wording of Theorem 2.5 (E, F, G Fréchet–Hilbert; E with (DN), F with (Ω); the sequence splits) agrees with the
+    German-edition text of Meise–Vogt 30.1 quoted in `audit_hostile_1.md` (A4). The number 30.1 for the (DN)–(Ω) splitting
+    theorem in the 1997 Oxford edition is confirmed by later citations: Vogt's restriction-spaces paper cites "[Meise–Vogt 1997, 30.1]"
+    (Wuppertal preprint P-Ex and the EMS version), and Bonet–Domański (2008) cite "[27, 30.1]". I could not see the English page itself.
+  - **Vogt–Wagner, original checked** (Studia Math. 67 (1980) 225–240, IMPAN scan, all 16 pages read). The authors are Dietmar Vogt
+    and Max Josef Wagner, so "M. J. Wagner" is right, and the volume, pages and DOI are right.
+    - Their result of splitting type is the lifting theorem, **Satz 1.4**: "Sei 0 → E → G → F → 0 eine exakte Sequenz nuklearer
+      (F)-Räume, E habe die Eigenschaft (Ω). Sei H abgeschlossener Unterraum von s und φ ∈ L(H,F). Dann existiert ein
+      ψ ∈ L(H,G), so daß φ = q∘ψ."
+    - Together with the theorem of [V77] quoted in their 1.9 (a nuclear (F)-space has (DN) iff it is isomorphic to a subspace of s;
+      their reference [10] is V77), it gives the splitting theorem for exact sequences of nuclear Fréchet spaces. Vogt and Wagner
+      do not state that theorem explicitly in the (DN)/(Ω) form.
+    - The hypothesis is that **all** spaces of the sequence are nuclear (equivalently G). The paper says instead that Vogt and Wagner
+      "proved it under the assumption that one of the spaces is nuclear". That is the more general form, as in Vogt's survey
+      Theorem 6.1 ("one of which is nuclear"), and it was proved later.
+    - The application is unaffected, because all three spaces are nuclear (Lemma 3.10(b), Lemma 4.3). This is required change **R2**.
+    - Vogt's own attribution (J. Math. Anal. Appl. 2004: "It goes back to [16] and [21]", with [16] = V77 and [21] = VW) supports
+      "goes back to Vogt and Wagner (see also [V77])".
+  - (Ω) as defined in Definition 2.1 agrees with VW Kor. 2.2, taking ϑ = 1/(n+1). (DN) agrees with VW 1.9, which takes it from [V77].
+    So "introduced by Vogt [V77] and by Vogt and Wagner [VW]" (line 165) is accurate.
+- **Other references.**
+  - RS1 (JEMS 24 (2022) 4327–4351), RS2 (Anal. PDE 16 (2023) 2327–2384), RV (Publ. IHÉS 129 (2019) 51–81), the 9ECM survey
+    (EMS Press 2026, 975–990) and V77 (Math. Z. 155 (1977) 109–117): DOIs resolved, and title, volume and first page match.
+  - BBRSS: the five authors and the title match the arXiv source. Its abstract says the basis functions "fail to yield a Riesz basis
+    in the Hilbert space used by Kulikov, Nazarov, and Sodin", which is what line 119 says. Lysen: the title matches, and the abstract
+    has critical uniqueness pairs, including strongly asymmetric ones, some of which "yield frames and hence Fourier interpolation".
+  - Reed–Simon Theorem V.13: consistent with the book's structure (§V.3 with the appendix "The N-representation of 𝒮 and 𝒮′"),
+    but I did not see the page. Bergh–Löfström Ch. 3 (K-functional) and Poppenberg–Vogt (Math. Z. 219 (1995)) are standard.
+
 ## Part 5. Build, metadata, hygiene
 
+- Build: `main.tex` copied to `/tmp/audit1_schwartz/build/`, three `pdflatex -interaction=nonstopmode` passes, all exit 0.
+  - Pass 1 has the usual undefined references, and pass 2 only "Label(s) may have changed".
+  - Pass 3 has no LaTeX warning, no undefined reference or citation, and no overfull or underfull box. The log of pass 3 has 0 lines
+    matching "warning" apart from the package name `infwarerr`.
+  - The auxiliary files exist only in `/tmp`, and the paper directory has none.
+- Committed PDF is current. The built PDF has 20 pages, and its `pdftotext -layout` output is identical to the committed PDF's.
+  The binaries differ in 68 bytes, all in CreationDate/ModDate and /ID.
+- Metadata (`pdfinfo main.pdf`): Title "Schwartz-convergent Fourier interpolation for all supercritical pairs", Author exactly
+  "Curated by Paata Ivanisvili", Creator empty, Producer empty, 20 pages.
+- Author line: line 39 is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and line 5 sets `pdfauthor={Curated by Paata
+  Ivanisvili}`, `pdfcreator={}`, `pdfproducer={}`, as ROLES.md prescribes. The acknowledgment (lines 918–919, an unnumbered
+  "Acknowledgments" subsection with one sentence) is character for character the project's standard closing line. The same line, in
+  the same format, is used in all 45 papers in `paper/*/main.tex`, and it is the disclosure line allowed by BRIEF.md (line 26). No
+  other company or product names occur in `main.tex`. Because of the writing rule, I do not reproduce the closing line here.
+- Code: `code/check_elementary.py` was rerun single-threaded (OMP/OPENBLAS/MKL_NUM_THREADS=1, `taskset -c 0`) with its output sent to
+  `/tmp`. The output is byte-identical to `code/check_elementary.txt`, with 22 of 22 checks passing in about 5 s, and nothing was
+  written into the repository. Each check tests what its label says; they are evidence only, as the script header states.
+- Hygiene: I wrote only this file. My scratch is in `/tmp/audit1_schwartz/`, and I used no `code_audit1/` directory. I ran no git
+  write command and did not edit `main.tex` or `main.pdf`.
+
 ## Verdict
+
+**PASS WITH MINOR REVISIONS.**
+- Every proof in the paper is correct, including the verified core (§§2–4, Prop. 4.5, Thm 5.4, Thm 6.2, Thm 7.2, §8) and
+  the statements beyond the verified list assigned to me.
+- The main theorem is stated as verified: non-constructive, every supercritical pair, and complementedness for separated pairs as
+  the CR conjecture. The novelty is claimed only "as far as we can tell", and the open problems are stated as open.
+- The build is clean, the committed PDF is current, and the metadata, author line and closing line comply.
+- The four required changes are text fixes: one typo, two inaccurate paraphrases of cited results, and one abstract sentence that
+  claims more than the body proves, although the claim is true. None changes a statement or a proof step of the main argument.
+
+Per-item verdicts: item 1 VALID; item 2 VALID; item 6 VALID WITH FIXES (R1); item 7 VALID; item 9 VALID; item 10 VALID;
+item 12 VALID; item 14 VALID.
+
+### Required changes
+- **R1** (line 196, proof of Lemma 2.2). For y ∈ F′ the transported functional is y∘A, not y∘A^{−1}. Replace
+  `$\|y\circ A^{-1}\|^*$ computed with respect to $\|A\cdot\|_k$ equals $\|y\|_k^*$` by
+  `for $y\in F'$, $\|y\circ A\|^*$ computed with respect to $\|A\cdot\|_k$ equals $\|y\|_k^*$`.
+- **R2** (line 232, after Theorem 2.5): attribution of hypotheses to Vogt–Wagner.
+  - Vogt–Wagner's result (their Satz 1.4) is stated for an exact sequence of **nuclear** (F)-spaces, all three spaces nuclear.
+    It is a lifting theorem; the splitting theorem follows from it with [V77].
+  - Replace `The theorem goes back to Vogt and Wagner \cite{VW} (see also \cite{V77}), who proved it under the assumption that one
+    of the spaces is nuclear; in our application all three spaces are nuclear.` by `For exact sequences of nuclear Fréchet spaces
+    the theorem goes back to Vogt and Wagner: it follows from their lifting theorem \cite[Satz~1.4]{VW} together with the
+    characterization of the nuclear Fréchet spaces with \DN{} as the spaces isomorphic to subspaces of $\fs$ \cite{V77}. In our
+    application all three spaces are nuclear.`
+- **R3** (line 116, paraphrase of [CR, Corollary 4.2]). Replace `They showed that the existence of an $\cS$-convergent
+  interpolation formula is equivalent to the complementedness of the range of the sampling map \cite[Corollary~4.2]{CR}.` by
+  `They showed that the existence of functions $a_\lambda,b_\mu\in\cS$ with properties (i) and (iii) of
+  Theorem~\ref{thm:main} is equivalent to the complementedness of the range of the sampling map \cite[Corollary~4.2]{CR}.`
+  This drops no hypothesis, and it matches line 105.
+- **R4** (abstract, line 44: equivalence claimed for (i) alone). Make either one of the following changes.
+  - (a) In the abstract, replace `such that the formula holds for every $f\in\cS$ with absolute convergence in $\cS$. For separated
+    pairs this is equivalent to` by `such that the formula holds for every $f\in\cS$ with absolute convergence in $\cS$ and the
+    series $\sum_\lambda x_\lambda a_\lambda+\sum_\mu y_\mu b_\mu$ converges absolutely in $\cS$ for all rapidly decreasing
+    $(x_\lambda)$, $(y_\mu)$. For separated pairs the existence of such functions is equivalent to`.
+  - (b) Alternatively, keep the abstract and add at the end of the paragraph at line 105 the argument given in Part 3:
+    `For separated pairs, (i) already implies (iii). By (i) and the closed graph theorem, for every continuous seminorm $\rho$ on
+    $\cS$ there are $k$ and $C$ with $\sum_\lambda|f(\lambda)|\rho(a_\lambda)+\sum_\mu|\hat f(\mu)|\rho(b_\mu)\le C\|f\|_{H_k}$ for
+    $f\in\cS$. Testing with $f(x)=e^{-\pi(x-\lambda)^2}$ and $f(x)=e^{2\pi i\mu x}e^{-\pi x^2}$ gives
+    $\rho(a_\lambda)\le C'(1+|\lambda|)^{pk}$ and $\rho(b_\mu)\le C'(1+|\mu|)^{qk}$, and (iii) follows from
+    Lemma~\ref{lem:E}(a).`
+
+### Optional changes
+- **O1** (STATUS.md, line 60 and item 7 at line 107): replace N = ⌈((2s′−1)max(p,q)+1)/2⌉ by N = ½((2s′−1)max(p,q)+1), as in the
+  paper (line 85) and Proposition 4.2(ii). No ceiling is needed.
+- **O2** (after Definition 4.4, line 469): credit for the term.
+  - Since T: H_k → X_k is an isomorphism (Theorem 3.7, Lemma 4.1), (k₀,m)-K-closedness means, up to constants, that the couple
+    (X_{k₀}, X_m) is K-closed in (ℓ_{k₀}, ℓ_m) in the sense of G. Pisier, *Interpolation between H^p spaces and non-commutative
+    generalizations. I*, Pacific J. Math. 155 (1992), 341–368.
+  - A sentence saying so would credit the term "K-closed", which the paper uses without a source.
+
+Finished 2026-12-07 (UTC); total time within the time box.

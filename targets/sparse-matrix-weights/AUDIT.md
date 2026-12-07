@@ -54,3 +54,42 @@ for every I (no cancellation); ⟨L_S f, g⟩ ≥ N²/12 against ‖f‖‖g‖ 
 ‖L_S‖/[W]^{3/2} ≈ 0.14 for N = 2..13. Coordinator's comparison: the same weight family and the same variance-positivity mechanism as
 constructor B (§ on d ≥ 3); constants differ (constructor: 0.0215 for Q ≥ 1564). Hostile audit B pending.
 
+
+## Hostile audit B, with literature-novelty duty (bc-95e3725f…, `audit_hostile_B.md`; scratch code in `code_auditB/`), finished 2026-12-07 04:24 PT
+Version audited: `constructor_B.md` of 2026-12-07 11:45 UTC (44061 bytes), with `code_B/`.
+- **(1) Theorem D (d ≥ 3, dyadic): N_d(Q) ≥ 0.0215·Q^{3/2} for Q ≥ 1564: VALID WITH FIXES (wording only).** I re-derived every step:
+  - the variance identity ⟨Ve₁⟩_I·⟨We₃⟩_I = p_I²·Var_{p,I}(b) ≥ 0 (every cross term ≥ 0, for any family);
+  - ½-sparseness and the closed forms of Lemma 2.1;
+  - [W]^dy ≤ τ_N ≤ 3.9N (N ≥ 400) over all dyadic intervals;
+  - Λ_N ≥ N^{3/2}/6, the Q ≥ 1564 conversion, W ⊕ I_{d−3}, and the dyadic upper bound.
+
+  No mathematical error.
+  - F1: the sentence after Theorem D must not cite NOTE §2. NOTE locks d = 2, which Theorem D does not settle.
+  - F2: add credit (DP26 §4's weight, test pair and trace formula; the same unipotent mechanism as in arXiv:2609.33560) and the novelty caveat
+    below.
+- **(1) Corollary 3.1 side claims ((X) fails in d = 3; the (H_C) constant is ≳ Q; the sum form fails; T_loc ≥ N^{3/2}/6): VALID.**
+- **(2) Theorem E (d = 2): N₂(Q) ≥ c·Q√(log Q): VALID, conditional** on DP26 Lemma 10 (`lem:binary`) and Lemma 11 (`lem:exampleQ`).
+  The transfer is complete, and Lemma 12 is re-proved in B. I re-checked Lemma 11's short proof, so in effect only the Bellman Lemma 10 is assumed.
+- **Numerics: VALID.** B's tables reproduce. Independent code agrees to 10 digits: brute force for N ≤ 7 over all dyadic levels, exact moments
+  for N ≤ 4096, and the 2×2 identities under four bias policies. The best constant bias is reproduced exactly. A simple feedback rule
+  a = min(1/4, 16/z) beats it by 8 standard errors at N = 4096, which confirms that adaptive biases help.
+- **Formulation:** dyadic, as in P114 §5 (l. 1660).
+  - Theorem D answers the source's general-d question negatively for every d ≥ 3.
+  - NOTE's locked d = 2 question stays open: α*₂ ∈ [1, 3/2], and Theorem E rules out α = 1 conditionally.
+  - The classical characteristic is open: this weight has classical [W] ≥ 2^{N−2}. A route via the classical unipotent weights of
+    arXiv:2609.33560 is plausible but unchecked.
+- **Novelty: NEW AS FAR AS WE CAN TELL**, as a short corollary of DP26 §4 (searches listed in `audit_hostile_B.md` §6).
+  - Caveat: Cruz-Uribe's survey (arXiv:2508.13352) says the 3/2 exponent "is also the best possible for sparse operators", citing Treil–Volberg 2025.
+    Their Theorem 2.4 is for the weight-dependent L̃_{E,W}, not for L_S. B must cite and correct this.
+  - For convex-body sparse operators (|φ_Q| ≤ 1), sharpness is folklore (DPTV plus P114's domination).
+
+## Coordinator's conclusion on constructor B (2026-12-07 04:25 PT)
+- **VERIFIED (passed hostile audit and blind reconstruction): for every d ≥ 3 the exponent 3/2 is sharp** for the positive sparse operator in the
+  dyadic formulation of P114 §5–§6: there are 3×3 weights W (embedded as W ⊕ I_{d−3}) with [W]^{dy}_{A₂} ≤ Q and ½-sparse families S with
+  ‖L_S ⊗ I_d‖_{L²(W)} ≥ cQ^{3/2} (constructor: c = 0.0215 for Q ≥ 1564; blind: c = 1/11288 for Q ≥ 96). So no estimate ≲ [W]^α with α < 3/2 holds
+  for d ≥ 3: N031 is answered NEGATIVELY in dimensions d ≥ 3. Mechanism: the weight and test pair of Domelevo–Petermichl (DP26, §4); for the
+  positive operator the pairing is a variance, so nothing cancels. Novelty: new as far as we can tell (fixes F1–F2 applied: credit DP26 §4, BYY;
+  correct the survey sentence).
+- Conditional (hostile VALID as a conditional result): for d = 2, N₂(Q) ≥ cQ√log Q, conditional on DP26 Lemma 10 — the linear bound fails.
+- Open: the case d = 2 (is α < 3/2 possible? DP26 suggests Q√log Q); the classical (non-dyadic) characteristic.
+

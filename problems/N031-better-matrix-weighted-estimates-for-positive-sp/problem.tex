@@ -32,10 +32,10 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S6 ``Some remarks'', item (i), p.~22 (arXiv PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: for $2\times2$ weights the linear
-bound $\|L_{\mathcal S}\otimes I_2\|\lesssim(1+C)^{1/2}[W]_{\mathbf A_2}$ holds under a condition on nested averages that covers the weights of the
-known $Q^{3/2}$ lower bounds, and on those weights a positive operator dominated by $2L_{\mathcal S}$ has norm $\gtrsim Q^{3/2}$; the question remains
-open; paper in preparation --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no for every matrix size $d\ge3$ --- in the
+dyadic formulation of the source the exponent $3/2$ is sharp for the positive sparse operator; for $d=2$ partial results (a linear bound
+for a class of weights; no transference from pointwise domination); the exponent for $d=2$ remains open; paper in preparation --- see
+the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -68,32 +68,32 @@ which gives $\alpha=3/2$; one may ask for the ``sum'' form $[W,V]^{1/2}_{\mathbf
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction)
 
 \begin{quote}
-\textbf{Partial result; the question remains open.} Dyadic setting on $[0,1)$, $d=2$, $V=W^{-1}$, $Q=[W]^{dy}_{\mathbf A_2}$.
-\begin{itemize}
-\item[(i)] \emph{Linear bound for a class of weights.} Suppose that for all nested intervals $I'\subset I$ of a sparse family $\mathcal S$
-\[
-\operatorname{Re}\bigl(\langle V\rangle_I\langle W\rangle_{I'}\langle V\rangle_{I'}\bigr)\le C\,Q\,\langle V\rangle_I
-\]
-(as self-adjoint matrices), and the same with $W$ and $V$ interchanged. Then $\|L_{\mathcal S}\otimes I_2\|_{L^2(W)\to L^2(W)}\le C'(1+C)^{1/2}Q$
-with an absolute $C'$ (the blind reconstruction gives $C'=155$). This applies with $C=1$ when all averages commute, and when
-$\langle W\rangle_I\langle V\rangle_I$ is a scalar matrix for every $I$; the latter covers the weight families of \cite{DPTV}. The proof combines a
-testing theorem for well-localized operators with matrix weights (Bickel--Culiuc--Treil--Wick) with the scalar $\mathbf A_2$ property of
-$\langle Ve,e\rangle$.
-\item[(ii)] \emph{Pointwise domination does not transfer.} On the weight of \cite{DPTV}, with $\mathcal S$ their stopping family and
-$Rf=\sum_{I\in\mathcal S}\langle f\rangle_{I_-}\mathbf 1_{I_+}$, one has $0\le Rf\le2L_{\mathcal S}f$ pointwise for $f\ge0$, and
-$\|L_{\mathcal S}\otimes I_2\|_{L^2(W)}\lesssim Q$ by (i), but $\|R\otimes I_2\|_{L^2(W)}\gtrsim Q^{3/2}$ (this part uses Lemma~5.1 of \cite{DPTV}).
-So matrix-weighted bounds for positive operators cannot be obtained from pointwise sparse domination alone, and the known $Q^{3/2}$
-examples are not counterexamples for $L_{\mathcal S}$.
-\end{itemize}
-Checked by the hostile audit only: the exact formula $\|L_{\mathcal S}\|^2=\rho(G_WG_V)$ with block Gram matrices of indicators of $\mathcal S$-intervals
-(elementary), and the reduction of the question to a single cross-term inequality inside the testing condition.
+\textbf{Answer: no, for every $d\ge3$.} In the dyadic setting of the source (\cite{NPTV}, \S5, where all $A_2$ and $A_\infty$ conditions are the
+dyadic ones), there are an absolute $c>0$ and, for every large $Q$, a $3\times3$ matrix weight $W$ on $[0,1)$ with $[W]^{dy}_{\mathbf A_2}\le Q$ and a
+$\frac12$-sparse family $\mathcal S$ such that $\|L_{\mathcal S}\otimes I_3\|_{L^2(W)\to L^2(W)}\ge c\,Q^{3/2}$; for $d\ge3$ use $W\oplus I_{d-3}$. So the
+exponent $3/2$ cannot be improved for the positive sparse operator once $d\ge3$. The weight and the test functions come from a $3\times3$
+construction of Domelevo and Petermichl (arXiv:2611.29784, \S4); for the positive operator $\langle L_{\mathcal S}f,g\rangle$ with $f=W^{-1}e_1$,
+$g=We_3$ is a sum of variances, so no term cancels. As far as we can tell this is new: a 2025 survey states that $3/2$ is best possible "for
+sparse operators", but the cited theorem \cite{TV} concerns a different, weight-dependent operator.
 
-\noindent\emph{Open:} the question itself. Numerically no growth beyond $Q$ was found for $2\times2$ weights. A 2026 preprint of
-Domelevo and Petermichl (arXiv:2611.29784) shows that $2\times2$ martingale multipliers have sharp growth $Q\sqrt{1+\log Q}$ while
-$3\times3$ ones reach $Q^{3/2}$, so the answer may depend on the dimension $d$.
+\textbf{Dimension $d=2$ (partial results).}
+\begin{itemize}
+\item[(i)] \emph{Linear bound for a class of weights.} If for all nested intervals $I'\subset I$ of $\mathcal S$
+$\operatorname{Re}(\langle V\rangle_I\langle W\rangle_{I'}\langle V\rangle_{I'})\le C\,Q\,\langle V\rangle_I$ and the same with $W$, $V$ interchanged, then
+$\|L_{\mathcal S}\otimes I_2\|\le C'(1+C)^{1/2}Q$ (blind reconstruction: $C'=155$); this covers commuting averages, scalar $\langle W\rangle_I\langle V\rangle_I$,
+and the weights of \cite{DPTV}.
+\item[(ii)] \emph{Pointwise domination does not transfer.} On the weight of \cite{DPTV}, with $\mathcal S$ their stopping family,
+$0\le Rf\le2L_{\mathcal S}f$ for $Rf=\sum_{I\in\mathcal S}\langle f\rangle_{I_-}\mathbf 1_{I_+}$, while $\|L_{\mathcal S}\otimes I_2\|\lesssim Q$ and
+$\|R\otimes I_2\|\gtrsim Q^{3/2}$ (using Lemma~5.1 of \cite{DPTV}).
+\item[(iii)] \emph{Conditional.} Assuming Lemma~10 of the Domelevo--Petermichl preprint, $\sup_{\mathcal S}\|L_{\mathcal S}\otimes I_2\|\gtrsim Q\sqrt{\log Q}$
+for suitable $2\times2$ weights, so the linear bound fails for $d=2$.
+\end{itemize}
+
+\noindent\emph{Open:} the sharp exponent for $d=2$ (between $1$ and $3/2$; the conditional result suggests $Q\sqrt{\log Q}$), and the same questions
+for the classical (non-dyadic) $\mathbf A_2$ characteristic.
 \end{quote}
 
 Audit record: \texttt{targets/sparse-matrix-weights/AUDIT.md}.\\

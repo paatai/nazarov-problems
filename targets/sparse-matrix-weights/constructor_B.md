@@ -415,3 +415,15 @@ is delicate here because the averaging sets of $L_{\mathcal S}$ must stay interv
   cancellation; the commutator, however, does, since $\int_I(b-b^p_I)p=0$.
 - Also open: the classical characteristic (§6), and the upper bound for complex Hermitian $2\times2$ weights (M2 and DP26 §2 are for real weights).
   The lower bounds of Theorems D and E hold for $N_d(Q)$ as defined, since real weights are admissible.
+
+## Post-audit fixes (applied by the coordinator, 2026-12-07 04:25 PT; verbatim from `audit_hostile_B.md`; wording only)
+- **F1 (scope).** Read the sentence after Theorem D as: "So, in the dyadic form posed in P114 §5–§6, **the answer is negative for every matrix
+  size d ≥ 3**. NOTE §2 locks d = 2; that case is not settled by Theorem D (see Theorem E and §7)."
+- **F2 (credit and novelty).** (a) The weight, test pair and trace formula are DP26 §4's. The unipotent mechanism also drives BYY's classical CZO
+  lower bound (arXiv:2609.33560, Prop. `prop:matrix-weight`); there, the even-kernel pieces likewise need 3×3 unipotent weights, while the odd ones
+  work with 2×2. (b) Cruz-Uribe's survey (arXiv:2508.13352) states that the 3/2 exponent "is also the best possible for sparse operators", citing
+  Treil–Volberg; but Treil–Volberg's Theorem 2.4 concerns the weight-dependent L̃_{E,W}. As far as we can tell, Theorem D is the first proof for
+  L_S ⊗ I_d, and only for d ≥ 3. (c) For the class of convex-body sparse operators (kernels |φ_Q| ≤ 1), sharpness already follows from DPTV plus
+  P114's domination; the novelty is specific to the positive operator.
+- **F3 (optional).** Theorem E (d = 2): DP26 Lemma 11 was re-checked by the hostile audit, so the essential external input is DP26 Lemma 10.
+

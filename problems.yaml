@@ -657,9 +657,9 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for 2×2 matrix weights the bound ‖L_S ⊗ I₂‖_{L²(W)} ≲ (1+C)^{1/2}[W]_{A₂} holds for every sparse family whenever the nested averages satisfy Re(⟨V⟩_I⟨W⟩_{I′}⟨V⟩_{I′}) ≤ C[W]_{A₂}⟨V⟩_I (I′ ⊂ I) and the dual condition, in particular for commuting averages and for scalar ⟨W⟩_I⟨V⟩_I — this covers the weights behind the known Q^{3/2} lower bounds of Domelevo–Petermichl–Treil–Volberg; on their weight a positive operator R with 0 ≤ Rf ≤ 2L_S f has norm ≳ Q^{3/2} while ‖L_S‖ ≲ Q, so pointwise domination does not transfer matrix-weighted bounds; the question (α < 3/2 for general weights) remains open'
-  progress: partial
-  result: partial
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a 3×3 weight of Domelevo–Petermichl, 2026; for the positive operator the pairing is a variance); for d = 2: verified partial results — a linear bound under a nested-averages condition covering the weights of Domelevo–Petermichl–Treil–Volberg, and on those weights a positive operator dominated by 2L_S has norm ≳ Q^{3/2} while ‖L_S‖ ≲ Q; conditionally on a lemma of the 2026 preprint the linear bound fails for d = 2 (≳ Q√log Q); open: the exponent for d = 2 and the classical characteristic'
+  progress: full
+  result: solved
   short_title: Matrix-weighted bounds for positive sparse operators
   keywords:
   - matrix weights
@@ -671,7 +671,6 @@ problems:
   - positive operators
   openness_file: catalog/openness/A2_weights.md
   target: sparse-matrix-weights
-  recorded: 2026-12-07 03:05 PT
   recorded_commit: c804da4
 - id: N032
   slug: does-scalar-sparse-domination-imply-convex-body

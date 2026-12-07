@@ -93,7 +93,7 @@ Application: u_N ∈ H₀^{2N}, Gu_N is finitely supported, and u_N ∉ H^{2N+1}
   Cτ‖Tu‖) are correct; "a sequence g₁^{τ_n} converges weakly" should be read as "along a suitable sequence τ_n → 0" — the
   sentence says exactly that. Application to the example: u = sin x·1_{[0,2π]} ∈ H¹_0, Gu finitely supported, u ∉ H²_0, so the
   argument shows G is not (1,2)-K-closed; correct. **Verdict: VALID.**
-- Commentary lines 868, 884–889: correct. One wording point (optional): line 885 says Theorem 6.2 "shows that their K-functional
+- Commentary lines 868, 884–888: correct. One wording point (optional): line 884 says Theorem 6.2 "shows that their K-functional
   is computed by a cutoff in phase space"; Theorem 6.2 is only the upper bound K ≤ C_B N_τ. The reverse bound
   N_τ(u) ≤ 2^{(1+max(p,q)m)/2}K(τ,u) (from min(W₀,τ²W₁)|u₀+u₁|² ≤ 2W₀|u₀|² + 2τ²W₁|u₁|² and (1.5)) is elementary but is not
   stated in the paper. See O-list.
@@ -213,3 +213,290 @@ K(τ,u) ≤ √2(|u₀|₀ + τ|u₁|₁) ≤ √2(C₄^{1/2} + C₅^{1/2})N_τ(
 
 The structure (threshold τ₀ = 2^{−max(p,q)δ/2}, D_χ with exponent max(p,q)m, the integer n ≥ pδ + qk₀ + 1 for the Schwartz tail,
 and the final form of C_B) is what STATUS item 11 lists; the bookkeeping of C₃ is compared below.
+
+### Comparison with the paper (item 11), after reading lines 695–758
+
+Same decomposition u₁ = χ(·/R)P_ρu. Differences in bookkeeping only: the paper takes χ = 1 on [−1,1], supp χ ⊂ [−2,2], defines
+R, ρ by ⟨R⟩^{2pδ} = τ^{−2} = ⟨ρ⟩^{2qδ} (so (B1) is an exact "iff" and (B2) W₀(R) = V₀(ρ) = τ^{−2k₀/δ}), and on the space side of
+u₀ uses u₀ = (1−χ_R)u + χ_R(u − P_ρu), which avoids my moderate-weight step. Checked line by line:
+- τ ≥ τ₀: W̃ ≥ τ₀²W₀, Ṽ ≥ τ₀²V₀, K_| ≤ |u|₀ ≤ τ₀^{−1}N_τ(u). Correct.
+- τ < τ₀ ≤ 2^{−pδ/2}: ⟨R⟩² > 2, so R > 1; likewise ρ > 1. (B1)–(B4) correct (⟨2R⟩² ≤ 4⟨R⟩², ⟨4ρ⟩² ≤ 16⟨ρ⟩², W̃ ≥ τ²).
+- φ_ρ = ρχ̂(ρ·) has Fourier transform χ(·/ρ) because χ is even; ψ_R = Rχ̂(R·) = 𝓕(χ(·/R)); ‖⟨·⟩^rφ_ρ‖₁, ‖⟨·⟩^rψ_R‖₁ ≤ D_χ
+  for r ≤ max(p,q)m since R, ρ ≥ 1. u₁ ∈ C_c^∞ because χ(·/ρ)û ∈ L¹ has compact support. (6.3) is Lemma 6.1 with A = 2^{pm}.
+- (i) 4^{pδ}2^{pm}D_χ²; (ii) Lemma 6.1(b) for V₁ with A = 2^{qm}, then (B3): 2^{qm}4^{qδ}D_χ². Correct.
+- (iii) (1−χ_R) = 0 on [−R,R] and W₀ = W̃ outside; χ_R(u−P_ρu): W₀ ≤ W₀(2R) ≤ 4^{pk₀}W₀(R) = 4^{pk₀}V₀(ρ) ≤ 4^{pk₀}Ṽ on |ξ| ≥ ρ.
+  Correct.
+- (iv) bulk |ξ| ≤ 4ρ: V₀(4ρ) ≤ 16^{qk₀}V₀(ρ) = 16^{qk₀}W₀(R) ≤ 16^{qk₀}W̃ on |x| ≥ R. Tail |ξ| > 4ρ: |ξ−η| ≥ |ξ|/2 for |η| ≤ 2ρ,
+  |ψ_R(z)| ≤ c_nR^{1−n}|z|^{−n}, Cauchy–Schwarz over |η| ≤ 2ρ gives (4ρ)^{1/2}‖u‖₂, ∫_{|ξ|>4ρ}⟨ξ⟩^{2qk₀}|ξ|^{−2n} ≤
+  2^{qk₀+1}(4ρ)^{2qk₀−2n+1} (uses 2n − 2qk₀ − 1 ≥ 1), ‖u‖₂² ≤ τ^{−2}∫W̃|u|² ≤ (2R²)^{pδ}∫W̃|u|². Multiplying out:
+  c_n²4^n·4ρ·2^{qk₀+1}·4^{2qk₀−2n+1}ρ^{2qk₀−2n+1}·2^{pδ}R^{2−2n+2pδ} = C₃R^{2−2n+2pδ}ρ^{2qk₀−2n+2} with
+  **C₃ = c_n²4^{n+1}2^{qk₀+1+pδ}4^{2qk₀−2n+1} — confirmed**. Exponents: 2−2n+2pδ ≤ 0 and 2qk₀−2n+2 ≤ 0 since n ≥ pδ + qk₀ + 1
+  (the paper's n is more than needed: n ≥ max(pδ, qk₀) + 1 would do; harmless).
+- C₄ = 4 + 2·4^{pk₀} + 2(16^{qk₀}2^{pm}D_χ² + C₃) is the sum of all coefficients in (iii)+(iv), hence dominates each;
+  C₅ = (4^{pδ}2^{pm} + 4^{qδ}2^{qm})D_χ². C_B = √2max(τ₀^{−1}, C₄^{1/2} + C₅^{1/2}) by (6.1). All confirmed.
+
+**Verdict (item 11): VALID.** All explicit constants τ₀, D_χ, n, C₃, C₄, C₅, C_B are correct as printed.
+
+### Item 13 — Theorem 7.2, constant C₆ and the pointwise inequality (my derivation, before reading lines 781–826)
+
+Statement read: line 777–779 (and Lemma 7.1, lines 762–775, checked: ψ is C¹ at 1, convex, s^{−θ₁}ψ non-increasing since
+sψ′ − θ₁ψ = θ₁(1−θ₁/θ₀)(s^{θ₀}−1) ≤ 0, φ ≤ ψ ≤ (θ₁/θ₀)φ, t_*^{θ₀−θ₁} = τ²; correct).
+
+Assume p ≥ 2 ≥ q (else Lemma 3.12: f ↦ f̂ and J are isometries of the couples, so both K-functionals are preserved). Then
+s₀ = 1/q, θ₀ = qk₀ ≥ 1, θ₁ = qm > θ₀. Take K, F_Λ, F_M, C_A from Theorem 5.4 with θ = θ₁, and Φ_τ ∈ 𝔠_{θ₁} from Lemma 7.1.
+1. K(τ,u;H_{k₀},H_m) ≤ C_B N_τ(u) (Theorem 6.2).
+2. ⟨x⟩² ≤ 2max(K,|x|)² and (U²)^{θ_j} = max(K,|x|)^{2pk_j} (aq = p), so W̃ ≤ 2^{pm}min((U²)^{θ₀},τ²(U²)^{θ₁}) ≤ 2^{pm}Φ_τ(U²);
+   likewise Ṽ ≤ 2^{qm}Φ_τ(⟨ξ⟩_K²). Hence N_τ(u)² ≤ 2^{pm}(A_{Φ_τ}(u) + B_{Φ_τ}(u)); both are finite since Φ_τ ≤ (θ₁/θ₀)t^{θ₀} and
+   max(K,|x|) ≤ K⟨x⟩.
+3. Theorem 5.4: A + B ≤ C_A(S_{Φ_τ,Λ}(u) + S_{Φ_τ,M}(u)).
+4. Φ_τ(U²)/U ≤ (θ₁/θ₀)min(U^{2θ₀−1}, τ²U^{2θ₁−1}), U^{2θ_j−1} = max(K,|λ|)^{(2k_j−1)p+1} ≤ K^{(2m−1)p+1}w_{k_j}(λ)
+   (max(K,|λ|) ≤ K(1+|λ|)); on M, Φ_τ(⟨μ⟩_K²)/V(μ) ≤ (θ₁/θ₀)K^{(2m−1)q+1}min(w_{k₀},τ²w_m)(μ) since 2qk − b = (2k−1)q + 1.
+   With w extended to F_Λ, F_M by (3.3): S_Λ + S_M ≤ (θ₁/θ₀)K^{(2m−1)p+1}Σ_{γ∈Λ′⊔M′}min(w_{k₀},τ²w_m)(γ)|(Tu)_γ|².
+5. Points of Γ: ≤ 2K(τ,Tu;ℓ_{k₀},ℓ_m)² by Lemma 2.6. Auxiliary points F = (F_Λ∖Λ) ⊔ (F_M∖M), |γ| ≤ 2K+1:
+   min(w_{k₀},τ²w_m)(γ) ≤ min(1,τ²)w_m(γ) ≤ min(1,τ²)(2K+2)^{(2m−1)p+1} and |u(γ)|², |û(γ)|² ≤ 2π‖u‖²_{H_{k₀}} (Lemma 3.2(c)),
+   ‖u‖²_{H_{k₀}} ≤ c_{k₀}^{−1}‖Tu‖²_{ℓ_{k₀}} (Theorem 3.7), and the **pointwise inequality min(1,τ²)w_{k₀} ≤ min(w_{k₀},τ²w_m)**
+   (true because min(1,τ²)w_{k₀} ≤ w_{k₀} and min(1,τ²)w_{k₀} ≤ τ²w_{k₀} ≤ τ²w_m) gives
+   min(1,τ²)‖Tu‖²_{ℓ_{k₀}} ≤ Σ_Γmin(w_{k₀},τ²w_m)|(Tu)_γ|² ≤ 2K(τ,Tu)². So the F-part is ≤ 4π#F(2K+2)^{(2m−1)p+1}c_{k₀}^{−1}K(τ,Tu)².
+Altogether K(τ,u)² ≤ C₆²K(τ,Tu)² with
+C₆² = 2^{pm+1}C_B²C_A(θ₁/θ₀)K^{(2m−1)p+1}(1 + 2π#F(2K+2)^{(2m−1)p+1}c_{k₀}^{−1}). ∎
+
+### Comparison with the paper (item 13), after reading lines 781–826
+
+Identical architecture. Checked line by line:
+- Reduction to p ≥ 2 ≥ q (lines 782–786): the chain of equalities/inequalities is correct (f ↦ f̂ is an isometry of both
+  spaces of the couple onto the corresponding spaces, J likewise, T^♯û = J(Tu)); s₀ is symmetric.
+- θ₀ = qk₀ ≥ 1, aθ_j = pk_j. Step 1 (finiteness, via (7.1)) and Step 2 (⟨y⟩² ≤ 2max(K,|y|)², W̃ ≤ 2^{pm}Φ(U²),
+  Ṽ ≤ 2^{qm}Φ(⟨ξ⟩_K²), N_τ² ≤ 2^{max(p,q)m}(A+B)): correct.
+- Step 4: e_p(1/q) = p − 1, e_q(1/q) = 3 − q > 0 (q ≤ 2); a(2θ_j − 1) = e_p(k_j); 2θ_j − b = e_q(k_j); K_* bound: correct.
+  Added points: U, ⟨·⟩_K ≥ 1 so min(U^{2θ₀},τ²U^{2θ₁}) ≤ min(1,τ²)U^{2θ₁} ≤ min(1,τ²)(2K+1)^{2max(p,q)m}, dividing by U ≥ 1
+  only helps, and |u(γ)|², |û(γ)|² ≤ 2π‖u‖²_{H_{k₀}} (Lemma 3.2(c)); n_F = #F_Λ + #F_M bounds the number of added points.
+- Step 5: the pointwise inequality min(1,τ²)w_{k₀} ≤ w̃_τ (case τ ≥ 1: both equal w_{k₀}; τ < 1: τ²w_{k₀} ≤ w_{k₀}, τ²w_m):
+  **confirmed**. **C₆² = 2^{max(p,q)m}C_A(θ₁/θ₀)(K_* + 2πn_F(2K+1)^{2max(p,q)m}c_{k₀}^{−1}) — confirmed** (my bookkeeping of
+  the added points differs, (2K+2)^{(2m−1)p+1} vs (2K+1)^{2max(p,q)m}; both are valid upper bounds).
+- Step 6: Lemma 2.6 (lower inequality, ω₀ = w_{k₀} ≤ ω₁ = w_m, Tu ∈ ℓ_{k₀}) gives the factor √2; the K-closedness constant
+  is √2C_BC₆. Correct.
+
+**Verdict (item 13): VALID.**
+
+---
+
+## Part 2. Line-by-line check of the verified core and of every other proof (duty 2)
+
+Everything outside Part 1 was read line by line. All proofs are correct; the only points worth recording are listed.
+
+**§1 (l. 43–148).**
+- The abstract and §1.1–§1.2 state exactly what is proved: Theorem 1.1 (i)–(iv) for every supercritical pair, and Theorem 1.2
+  for separated pairs.
+- Also stated, and correct:
+  - The equivalence with complementedness for separated pairs, credited to [CR, Corollary 4.2].
+  - The proof is not constructive (abstract; l. 112).
+- Example l. 58: both limits equal a/2. This is the example of [KNS, §1.2]; the code also checks it.
+- l. 106: if (i) and (iii) hold, then TR is a continuous projection of 𝔯(Γ) onto X. Indeed RT = id on 𝒮 by (i), so
+  (TR)² = TR, TR(𝔯(Γ)) ⊂ X, and TR = id on X.
+- The outline (l. 124–138) agrees with §§4–7 (truncated weights Φ(max(K,|x|)^{2(p−1)}) and Φ(max(K,|ξ|)²); the KNS
+  lower bound is used at the single level k₀). Peetre (1.4) and (1.5) are correct.
+
+**§2.**
+- Nuclearity facts and the Hilbert–Schmidt criterion (l. 153): correct (choose two successive Hilbert–Schmidt inclusions;
+  their composition is trace class).
+- Dual norms, (2.1), and ‖y‖*_k = 0 ⟹ y = 0: correct. The (Ω) of Def. 2.1 is equivalent to the Meise–Vogt form
+  (‖y‖*_l)^{1+d} ≤ C(‖y‖*_k)^d‖y‖*_m via ϑ = 1/(1+d).
+- Lemma 2.2: both chains of inequalities are correct (C₁^{1−ϑ}C₃^ϑ ≤ C₁C₃ once C₁, C₃ ≥ 1, which may be assumed).
+- Lemma 2.3: correct.
+  - (DN) with k₀ = 1 by Cauchy–Schwarz.
+  - Dual norms by testing with truncations.
+  - The exponent identity −2k(1−ϑ) − 2mϑ = −2l for ϑ = (l−k)/(m−k), and the case m ≤ l.
+- Lemma 2.4: the index shift matches the weights n^{2k} of 𝔰.
+- §2.3: P = id − ρπ is a projection onto j(F); the "direction of the hypotheses" remark matches [CR, §6.2].
+- §2.4: K(τ,a) ≤ ‖a‖_{A₀}; invariance under J, which is injective because it is isometric on the normed space A₀.
+- Lemma 2.6: both inequalities are correct. Two details are not stated, and neither is needed in the text:
+  - y¹ ∈ ℓ²(ω₁), because ω₁ < τ^{−2}ω₀ where y¹ ≠ 0.
+  - ω₀ ≤ ω₁ is not used.
+
+**§3.**
+- Lemma 3.2: correct ((b) uses ps, qs ≥ 1 for s ≥ s₀; (c) uses ∫(1+ξ²)^{−1} = π).
+- Lemma 3.3: correct.
+  - ĝ_n = φ_n ∗ f̂ with φ_n = nχ̂(n·).
+  - The uniform bound 2^{qs/2}∫⟨ζ⟩^{qs}|χ̂| (Peetre and Young).
+  - For h continuous with support in [−r,r] and |ξ| ≥ 2r, the support forces |ζ| ≥ n|ξ|/2 ≥ |ξ|/2. This gives decay
+    ⟨ξ⟩^{−qs−1}, hence a dominating function C⟨ξ⟩^{−2} in L²_w.
+  - The density/ε/3 argument, and mollification with |ρ̂| ≤ 1.
+- Lemma 3.4: correct.
+  - The integration-by-parts/Leibniz identity, using conj(D^b f) = D^b f̄.
+  - The exponents c = 2a−i ≤ 2a ≤ ps and d = 2b−i ≤ 2b ≤ qs when s ≥ 2max(a,b)/min(p,q).
+  - Extension by density, and sup|g| ≤ ‖g‖₂ + ‖g′‖₂.
+- §3.2: correct.
+  - The correspondence between published and arXiv numbering (l. 312).
+  - Def. 3.5, Lemma 3.6, Theorem 3.7 and the regularity clause; Cor. 3.8 is immediate.
+  - Lemma 3.9 is [KNS, Lemma 3.1] (journal text checked).
+  - On l. 333 see O2.
+- (3.3) and Lemma 3.10: correct.
+  - (a) The count ≤ 1 + 2rc^{−1}(1+r)^{p−1}, and Stieltjes summation by parts (boundary term 0 because α > p).
+  - (b) Completeness; the orthonormal basis w_{s+1}^{−1/2}e_γ; Σ w_s/w_{s+1} = σ_Γ; Hilbert–Schmidt inclusions, hence
+    ℓ_{s+2} → ℓ_s nuclear.
+  - The two comparisons with 𝔯(Γ) (2k ≥ (2s−1)max(p,q)+1+2max(p,q)).
+- Remark 3.11: correct (λ_{j+1}/λ_j ≤ 3/2, λ_{j+1}^p − λ_j^p ≤ (p/2)(3/2)^{p−1}, (1+λ_{j+1})^p − (1+λ_j)^p ≥ pc).
+- Lemma 3.12: correct.
+  - ν_j = −λ_{−j}; equality of the lim sups, using |λ_{i+1}|/|λ_i| → 1.
+  - The Fourier transform is an isometry; T^♯f̂ = J(Tf); the weights match.
+
+**§4.**
+- Lemma 4.1: correct. Part (c) is the only use of the regularity clause (through Cor. 3.8), as §10.1 says.
+- Prop. 4.2: correct.
+  - (iii): Σ|x_γ|‖e_γ‖_{ℓ_s} ≤ σ_Γ^{1/2}‖x‖_{ℓ_{s+1}}.
+  - (ii): the exponent ((2s′−1)p+1)/2 ≤ N, with N exactly as printed in Theorem 1.1(ii); see R2.
+  - (iv): unconditional convergence by the Cauchy criterion; R̄ is defined on all of ℓ_{s′}; it equals the identity on 𝒮
+    and extends by density of 𝒮 in H_{s′}.
+- Lemma 4.3: correct.
+  - (a) by density of X in X_s.
+  - (b) q_s are norms because X_s ∩ E = X; they form a fundamental system; the quotient is nuclear.
+  - (c) X ≅ 𝒮 ≅ 𝔰.
+- Def. 4.4 and the reverse inequality (constant max(C_{k₀},C_m)^{1/2}): correct.
+- Prop. 4.5: correct.
+  - Tu = −(x−Tf₀) + (x−Tf₁) gives K ≤ 2α. The slack factor 4C is legitimate since α > 0.
+  - h = f₀−g₀ = f₁+g₁ ∈ H_m; both bounds; Th ∈ X_m ⊂ X_k; Cauchy–Schwarz with w_k = (w_{k₀}w_m)^{1/2}.
+  - m = 2k−k₀ ∈ k₀+ℕ₀, and (q_s)_{s∈k₀+ℕ₀} is a fundamental system.
+  - The constant (1+4CC_{k₀}^{1/2})(1+4CC_m^{1/2}) is right.
+- Cor. 4.6 (all hypotheses of Theorem 2.5 hold) and Remark 4.7: correct.
+
+**§5 (besides item 8).**
+- The KNS weights Φ_T lie in 𝔠_θ, since tΦ′ − θΦ = θ(1−θ)T^{θ−1}(t−T) ≤ 0 on [T,∞).
+- Lemma 5.2: (P1)–(P5) correct. In (P4), Ψ′(0) = 0 for a > 1 because Φ(x) = O(x); convex ∘ convex non-decreasing;
+  aθ ≥ 1.
+- Lemma 5.3: correct.
+  - Components not in 𝒥 miss the closed interval [υ−1,υ+1].
+  - Γ is countable, so the components have full measure; their endpoints lie in Γ because Γ is closed.
+  - (1+ε)(1−ε)² ≤ 1; each γ is an endpoint of at most two intervals.
+  - The tangent-line inequality for convex C¹ Φ, with Φ′(t²) ≥ 0; all integrals are finite since g ∈ 𝓗.
+  - "No finite accumulation point" is exactly what the proof uses (Γ closed and countable).
+
+**§6 and §7 (besides items 11 and 13).**
+- Lemma 6.1: (a) Peetre with 2^{r₀} ≤ 2^{r₁} and ⟨·⟩ ≥ 1, then the minimum of two inequalities; (b) Young. (6.1) follows
+  from (1.5). Correct.
+- Lemma 7.1: correct.
+  - C¹ at s = 1, and the derivative is non-decreasing.
+  - sψ′ − θ₁ψ = θ₁(1−θ₁/θ₀)(s^{θ₀}−1) ≤ 0.
+  - (P5) with A = t_*^{θ₀}, B = t_*; φ ≤ ψ ≤ (θ₁/θ₀)φ; t_*^{θ₀−θ₁} = τ².
+
+**§8: correct.**
+- Theorem 1.2: Theorem 7.2 with k₀ = s₀ and every m > s₀, Cor. 4.6, Lemma 3.10(b).
+- Theorem 1.1: Claim 1.7, zero extension ((ii) is trivial for the zero functions), (iii) through the continuous restriction
+  map.
+- Remark 8.1: g = f(·/t), ĝ(μ/t) = t f̂(μ), a_λ = a′_{tλ}(t·), b_μ = t b′_{μ/t}(t·); dilations map each H_s boundedly
+  into itself.
+
+**§9 (besides items 3–5).**
+- (a): Σ_{j≤s} n^{2j} ≤ ⟨n⟩^{2s} ≤ 2^s Σ_{j≤s} n^{2j} (binomial coefficients ≤ 2^s). Correct.
+- (b) and (c): correct.
+- l. 888: "no criterion that involves only the isomorphism class of the range can decide complementedness" follows from
+  X ≅ 𝔰 in both settings.
+- l. 888, last sentence: correct. On l. 884 see O1.
+
+**§10.**
+- Questions 10.1–10.3 are posed as questions.
+- l. 893: c_{k₀} does come from the Duffin–Schaeffer lemma [KNS, Lemma 6.3] and the uniqueness theorem ([KNS, §6.2],
+  journal text checked).
+- l. 902 is candid about [PV].
+- l. 909: the [CR] formulas come from perturbing the Radchenko–Viazovska basis via [RS2].
+- l. 912: the f′(0), f̂′(0) terms are confirmed by [KNS, §1.1].
+
+## Part 3. Wording versus status (duty 3)
+
+- **Main theorem as verified.** Theorems 1.1 and 1.2 match `STATUS.md` l. 14–20 and the verified list, with one discrepancy:
+  - The paper (l. 85) has N = ½((2s′−1)max(p,q)+1). This is exactly what Prop. 4.2(ii) proves (l. 437).
+  - `STATUS.md` l. 60 and l. 107 have N = ⌈((2s′−1)max(p,q)+1)/2⌉.
+  - The paper's statement is the stronger one, and it is proved; `STATUS.md` should be aligned (R2).
+- **Non-constructive.** Stated in the abstract and at l. 112 (no formula for a_λ, b_μ, no explicit s′). `STATUS.md` l. 21 agrees.
+- **Level-2 blind recorded.** `STATUS.md` records:
+  - l. 52–53: the blind reconstruction was at level 2, and the level-1 attempt was inconclusive.
+  - l. 36–41: Theorem 5.4 follows the level-2 blind route.
+  - l. 48: the unused level-1 route.
+
+  The paper correctly says nothing about internal process.
+- **Credits.**
+  - KNS: uniqueness, the quantitative theorem and regularity clause, the s-dependent formulas, Claim 1.7, the §6.1
+    argument, Lemma 3.1, and the Duffin–Schaeffer step.
+  - Cassese–Ramos: the frame language, the equivalence (Cor. 4.2), the conjecture, the 𝒟([0,2π]) example with its
+    non-complementedness and the Borel map, and the remark about [PST].
+  - Vogt, Vogt–Wagner, Meise–Vogt: (DN), (Ω) and the splitting theorem.
+  - BBRSS, Lysen and the survey [Ra] are cited for related work.
+  - Remark 5.5 records the differences from KNS §6.1, subject to R1.
+- **Novelty.** l. 121 reads "As far as we can tell, Theorems 1.1 and 1.2 are new: we have not found an answer to the question of
+  [KNS], or a proof of Conjecture 4.5 of [CR], in the literature." This matches `STATUS.md` l. 45. Nothing I saw contradicts
+  it: [CR] has a single arXiv version, and the later preprints [BBRSS], [Ly] do not address the question.
+- **Open problems.** Questions 10.1–10.3 are open; l. 902 says the tame splitting route has not been examined. `STATUS.md`
+  l. 22–23 agrees.
+
+---
+
+## Part 4. Citations (duty 4)
+
+Sources consulted (third-party files only in `/tmp/audit2/` or the existing `data/src/P138/`, `data/pdf/`):
+journal version of [KNS] (`/tmp/audit2/kns_journal.pdf`, from the journal site via the DOI), arXiv TeX of [KNS]
+(`data/src/P138/main.tex`) and its text dump `data/pdf/ax_2306.14013.txt`; arXiv TeX of [CR] (`/tmp/audit2/cr/`, arXiv:2503.15733,
+the only version, v1); arXiv API records of [BBRSS] and [Ly]; the DOI handle registry for every DOI in the bibliography.
+
+**[KNS] — all correct.**
+- The quotation at l. 65–67 is verbatim (arXiv TeX l. 539–540; journal p. 90, §2.2; arXiv PDF p. 8, as the paper says).
+  Optional O3 below on "Right after this corollary".
+- Def. 1.5 misprint (Remark 3.1): present in both versions, exactly as described; the §6.1 final display, the §6.3 weights
+  (1+|x|)^{2sp} and |ξ|^{2qs}, and the §6.2 description used in §5 are as stated.
+- Remark 1.4 (a^{1/p}b^{1/q} < ½), Def. 1.6, Claim 1.7 (journal p. 88), Theorem 1.8 with its regularity clause (journal
+  p. 89, l. 333 of the paper quotes it verbatim), Corollaries 2.1 and 2.2 (journal p. 89; the bound C(1+|λ|)^{(s−½)p+½} in
+  Cor. 2.2) are cited with the right numbers and hypotheses. The bibliography says that numbering follows the published
+  version; the paper consistently uses the published numbering (separate counters for Theorem/Lemma/Claim/Definition/
+  Corollary, checked in the TeX source).
+
+**[CR] — all correct.** Statement numbering in CR uses one shared counter per section (checked in the TeX source):
+- Theorem 1.2 (perturbed nodes √(n+ε_n), |ε_n| < c(1+n)^{−5/4−δ}, even Schwartz functions, absolute convergence in 𝒮) and
+  Theorem 1.3 (two even sequences, max of the two limsups ≤ c, D > 7/2, c small, all f ∈ 𝒮, convergence in 𝒮): l. 117 of
+  the paper states both hypotheses exactly. "Such pairs form a subset of the supercritical range" is right (with p = q = 2
+  both limits in (1.1) are 0 because D > 1).
+- Definition 2.3 (Λ-frame; strong Λ-frame means T(X) complemented in Λ), Proposition 4.1 (the sampling functionals form an
+  𝔰-frame for 𝒮; CR state it for (p,q)-supercritical pairs but prove it with [KNS, Theorem 2], which needs separation — the
+  paper invokes it only for separated pairs, l. 106, which is the safe reading), Corollary 4.2 (𝒮-convergent formula with
+  absolutely convergent synthesis ⟺ complementedness): correct numbers and content.
+- Conjecture 4.5 (inside Remark 4.4, after Proposition 4.1, Corollary 4.2, Proposition 4.3): the quotation at l. 108–109 is
+  verbatim.
+- §6.2: "seems to be out of reach with our current methods" is verbatim; the 𝒟([0,2π]) example (range ≅ 𝒟 ≅ 𝔰 with (DN)
+  and (Ω), not complemented), the exact sequence 0 → 𝒟 → 𝔰 → ℂ^ℕ → 0 built from the Borel map f ↦ (f^{(n)}(0))_n, and the
+  remark that it is a counterexample to Corollary 5.4 of Pilipović–Stoeva–Teofanov "(which, if true, would have solved our
+  conjecture)" are all as described at l. 117 and l. 232 (CR's bibliography key for [PST] is FFS; same authors).
+
+**Other references.**
+- [BBRSS] arXiv:2512.18677 and [Ly] arXiv:2509.17600: titles and authors match the arXiv records; the one-line descriptions
+  at l. 119 match the abstracts (BBRSS: precise estimates, no Riesz basis of the KNS Hilbert space; Lysen: critical, strongly
+  asymmetric uniqueness pairs, some yielding frames and hence interpolation).
+- All seven DOIs in the bibliography ([KNS], [Ra], [RV], [RS1], [RS2], [V77], [VW]) exist in the DOI registry.
+- [MV]: independent literature cites Meise–Vogt Chapter 29 for (DN)/(Ω) and Chapter 30 for splitting of short exact
+  sequences (e.g. Pacific J. Math. 261 (2013) 237), consistent with l. 165 and l. 232. I could not access the book text, so
+  the theorem number 30.1 and the phrase "proved for Fréchet–Hilbert spaces" were checked only against this secondary
+  evidence and the project's earlier verbatim note on the German edition (`targets/schwartz-interpolation/audit_hostile_1.md`, A4), not
+  independently. The application needs only the nuclear case (all three spaces are nuclear Fréchet–Hilbert spaces), which
+  is covered by every version of the theorem.
+- [VW]: the attribution "who proved it under the assumption that one of the spaces is nuclear" (l. 232) is a historical
+  detail I could not verify from the 1980 paper (not accessible); see optional O4. It does not affect any proof.
+- [ReSi, Theorem V.13] (Hermite representation 𝒮 ≅ 𝔰): matches my recollection of the theorem (the "N-representation for
+  𝒮"), not checked against the book text. The index shift (⟨f, h_{n−1}⟩)_{n∈ℕ} matches the weights n^{2k} of 𝔰.
+- [BL, Chapter 3] for K-functionals: standard and correct.
+
+## Part 5. Build, metadata, code (duty 5 and duty 2, rerun)
+
+- **Build.** `main.tex` copied to `/tmp/audit2/build/`; three `pdflatex -interaction=nonstopmode` passes, all exit 0. The
+  final log has no warnings (the only matches of "warning" are the package name `infwarerr`), no undefined references or
+  citations, no overfull or underfull boxes, no rerun request; output 20 pages. No auxiliary file was created in the paper
+  directory (it contains only `main.tex`, `main.pdf`, `STATUS.md`, `code/`, and the two audit files).
+- **Committed PDF is current.** `pdftotext -layout` of the rebuilt PDF and of the committed `main.pdf` are identical
+  (diff empty); both have 20 pages.
+- **Metadata** (`pdfinfo`, both PDFs): Title "Schwartz-convergent Fourier interpolation for all supercritical pairs",
+  Author exactly "Curated by Paata Ivanisvili", Creator empty, Producer empty.
+- **Author line** l. 39: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`: correct.
+- **Acknowledgment** l. 918–919: unnumbered subsection "Acknowledgments" containing a single line, the project's standard
+  closing line (character-for-character identical to the closing line of the other papers in `paper/`, and the line allowed
+  by `BRIEF.md` l. 26; not reproduced here because of the writing rule). A case-insensitive search of `main.tex` for company,
+  lab and product names finds no other occurrence.
+- **Code.** `code/check_elementary.py` copied to `/tmp/audit2/` and run with one thread (`OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`,
+  pinned to one core): 22 of 22 checks pass in 4.5 s, and the output is byte-identical to the committed
+  `code/check_elementary.txt`. The checks are randomized and not vacuous; those relevant to my items ((5.3), Step 1(i)–(ii)
+  of Theorem 5.4 under (K2), (B1)–(B4) and the C₃ exponent bookkeeping of Theorem 6.2, the Theorem 7.2 exponent identities
+  and min(1,τ²)w_{k₀} ≤ min(w_{k₀},τ²w_m), and the elementary facts of Propositions 9.1–9.2) agree with my derivations.

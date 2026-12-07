@@ -46,7 +46,7 @@
 \keywords{Two-weight inequalities, Hilbert transform, Green potentials, Bellman functions, Poisson $A_2$ condition, testing conditions}
 
 \begin{abstract}
-For weights $w$ and $v$ on the unit circle, Nazarov, Treil and Volberg gave sufficient conditions for the boundedness of the Hilbert transform $H$ from $L^2(w^{-1})$ to $L^2(v)$ in terms of the Poisson extensions of the weights to the disc: the joint condition $\sup wv<\infty$, two bounds for Green potentials, $G(|v'|^2w)\le Cv$ and $G(|w'|^2v)\le Cw$, and the boundedness of an operator $H_0$ with positive kernel. In a variant, the condition on $H_0$ is replaced by two further bounds for Green potentials. They wrote that they did not know whether their conditions are necessary, and that most probably they are not. We show that the joint condition is necessary, by a known argument, and that none of the other conditions is, the condition on $H_0$ for weights that may vanish on sets of positive measure. An explicit pair, with $w$ bounded below and $v(e^{i\theta})=\sin^2(\theta/2)$, has $H$ bounded, while both Green-potential bounds and both conditions of the variant fail. An absolutely continuous version of a Cantor-type pair of Lacey, Sawyer and Uriarte-Tuero has $H$ bounded and $H_0$ unbounded. Here the weights vanish on sets of positive measure, and the boundedness of $H$ follows from the two-weight theorem of Lacey, Sawyer, Shen and Uriarte-Tuero, completed by Lacey. On the positive side, one-weight $A_2$ pairs satisfy all the conditions, and pairs of bounded weights satisfy the conditions of the main sufficiency theorem, with constants that are not controlled by the norm of $H$. Whether the boundedness of $H_0$ is necessary for weights that are positive almost everywhere remains open.
+For weights $w$ and $v$ on the unit circle, Nazarov, Treil and Volberg gave sufficient conditions for the boundedness of the Hilbert transform $H$ from $L^2(w^{-1})$ to $L^2(v)$ in terms of the Poisson extensions of the weights to the disc: the joint condition $\sup wv<\infty$, two bounds for Green potentials, $G(|v'|^2w)\le Cv$ and $G(|w'|^2v)\le Cw$, and the boundedness of an operator $H_0$ with positive kernel. In a variant, the condition on $H_0$ is replaced by two further bounds for Green potentials. They wrote that they did not know whether their conditions are necessary, and that most probably they are not. We show that the joint condition is necessary, by a known argument, and that none of the other conditions is, even for weights with $w^{\pm1},v^{\pm1}\in L^1$. An explicit pair, with $w$ bounded below and $v(e^{i\theta})=\sin^2(\theta/2)$, has $H$ bounded, while both Green-potential bounds and both conditions of the variant fail. An absolutely continuous version of a Cantor-type pair of Lacey, Sawyer and Uriarte-Tuero has $H$ bounded and $H_0$ unbounded. Here the weights vanish on sets of positive measure, and the boundedness of $H$ follows from the two-weight theorem of Lacey, Sawyer, Shen and Uriarte-Tuero, completed by Lacey. Adding one explicit step function to both weights of this pair gives weights with $w^{\pm1},v^{\pm1}\in L^1$ for which $H$ is still bounded, while $H_0$ is unbounded and all four Green-potential bounds fail. On the positive side, one-weight $A_2$ pairs satisfy all the conditions, and pairs of bounded weights satisfy the conditions of the main sufficiency theorem, with constants that are not controlled by the norm of $H$. Whether any of the conditions other than the joint one is necessary for doubling weights remains open.
 \end{abstract}
 
 \maketitle
@@ -94,7 +94,7 @@ Put $K=G(|w'v'|)$, $M=G\bigl(Kw\frac{|w'v'|}{wv}\bigr)$ and $N=G\bigl(Kv\frac{|w
 
 In \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} the inequality is required for all $z\in\D$, with $C$ independent of $z$. Note that $Kw\frac{|w'v'|}{wv}=K\frac{|w'||v'|}{v}$ and $Kv\frac{|w'v'|}{wv}=K\frac{|w'||v'|}{w}$. In~\cite{NTV97}, Theorem~8.3 is obtained by imitating Theorem~0.3 there, which characterizes the boundedness of the positive operator $T_0$ arising in the dyadic setting of their Sections~1--7, and its proof is left to the reader. We read it as saying that \eqref{c85} and \eqref{c86} may replace \eqref{c84} in Theorem~8.2. For the question of necessity this reading does not matter, because we show that each of \eqref{c85} and \eqref{c86} can fail when $H$ is bounded.
 
-Section, theorem, equation and page numbers of the work of Nazarov, Treil and Volberg refer to the arXiv preprint~\cite{NTV97}; the journal version~\cite{NTV99} is shorter and numbered differently. The tags \eqref{c81}--\eqref{c86} always denote the conditions above; they are unrelated to Lemma~\ref{lem:O1}, Corollary~\ref{cor:O1} and Problems~\ref{prob:84} and~\ref{prob:R4} in Section~\ref{sec:open} of the present paper. We have corrected two misprints of~\cite[Section~8]{NTV97}: the Poisson kernel is printed there without the square, and Green potentials are said to satisfy $\Delta G(\mu)=\mu$, whereas with the Green function above $\Delta G(\mu)=-2\pi\mu$. Neither affects the conditions.
+Section, theorem, equation and page numbers of the work of Nazarov, Treil and Volberg refer to the arXiv preprint~\cite{NTV97}; the journal version~\cite{NTV99} is shorter and numbered differently. The tags \eqref{c81}--\eqref{c86} always denote the conditions above, and Theorems~8.2 and~8.3 are always those of~\cite{NTV97}; all of these are unrelated to the statements numbered 8.1, 8.2, \dots\ in Section~\ref{sec:F} of the present paper. We have corrected two misprints of~\cite[Section~8]{NTV97}: the Poisson kernel is printed there without the square, and Green potentials are said to satisfy $\Delta G(\mu)=\mu$, whereas with the Green function above $\Delta G(\mu)=-2\pi\mu$. Neither affects the conditions.
 
 Just before the two theorems, in~\cite[Section~8, p.~29]{NTV97}, the authors write:
 \begin{quote}
@@ -138,7 +138,13 @@ There are weights $w$ and $v$, supported in a closed arc and vanishing on sets o
 There is an absolute constant $B$ with the following property. For every $C<\infty$ there are bounded weights $w$, $v$ with $\|H\|_{L^2(w^{-1})\to L^2(v)}\le B$ for which the best constant in \eqref{c82} exceeds $C$. The same holds for \eqref{c83}, and for $\|H_0\|$ in place of the best constant.
 \end{mainthm}
 
-So for bounded weights, for which \eqref{c81}--\eqref{c84} hold by Theorem~\ref{thm:B}(ii), the constants in \eqref{c82}--\eqref{c84} are not controlled by the norm of $H$; by Remark~\ref{rem:Ebelow}, this remains true for weights that are, in addition, bounded below by positive constants. The pairs in Theorems~\ref{thm:C} and~\ref{thm:D} belong to the following classes of Section~\ref{sec:readings}.
+So for bounded weights, for which \eqref{c81}--\eqref{c84} hold by Theorem~\ref{thm:B}(ii), the constants in \eqref{c82}--\eqref{c84} are not controlled by the norm of $H$; by Remark~\ref{rem:Ebelow}, this remains true for weights that are, in addition, bounded below by positive constants. For a single pair in the class (R4), the conditions can fail outright.
+
+\begin{mainthm}\label{thm:F}
+There are weights $w$ and $v$ with $w^{\pm1},v^{\pm1}\in L^1(\T)$ such that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$, while $\|H_0\|_{L^2(w^{-1})\to L^2(v)}=\infty$ and \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} all fail.
+\end{mainthm}
+
+The pair in Theorem~\ref{thm:F} is obtained from the pair of Theorem~\ref{thm:D} by adding the same explicit bounded step function $u$, with $u^{-1}\in L^1$, to both weights. The function $u$ is small near the support of the pair of Theorem~\ref{thm:D}, and very small on short intervals around its smeared atoms (Section~\ref{sec:F}); Lemma~\ref{lem:dipsneeded} shows that it must be small there. The boundedness of $H$ rests on Theorem~\ref{thm:D}, and thus on~\cite{LSSU,L}. The pairs in Theorems~\ref{thm:C}, \ref{thm:D} and~\ref{thm:F} belong to the following classes of Section~\ref{sec:readings}.
 
 \begin{center}
 \begin{tabular}{lccccc}
@@ -147,19 +153,20 @@ So for bounded weights, for which \eqref{c81}--\eqref{c84} hold by Theorem~\ref{
 \midrule
 Theorem~\ref{thm:C} & yes & yes & yes & no & yes\\
 Theorem~\ref{thm:D} & yes & no & no & no & no\\
+Theorem~\ref{thm:F} & yes & yes & yes & yes & yes\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent For Theorem~\ref{thm:C}, the pair fails (R4) only because $v^{-1}\notin L^1$, and Corollary~\ref{cor:O1} shows that no weight $v$ with $v^{-1}\in L^1$ can be paired with that $w$. In summary: \eqref{c81} is necessary for every class; \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} are not necessary in the classes (R1)--(R3) and (R5); and \eqref{c84} is not necessary in the class (R1). We do not know whether \eqref{c84} is necessary in the classes (R2)--(R5) or for doubling weights, nor whether \eqref{c82}, \eqref{c83}, \eqref{c85}, \eqref{c86} are necessary in the class (R4) (Section~\ref{sec:open}). By Theorem~\ref{thm:B}(ii) and Proposition~\ref{prop:infwv}, at least one of the weights of a counterexample to the necessity of \eqref{c84} must be unbounded, and the pair must violate \eqref{c82} or \eqref{c83} or have $\inf_\D wv=0$.
+\noindent For Theorem~\ref{thm:C}, the pair fails (R4) only because $v^{-1}\notin L^1$, and Corollary~\ref{cor:O1} shows that no weight $v$ with $v^{-1}\in L^1$ can be paired with that $w$; Theorem~\ref{thm:F} reaches (R4) by a different mechanism. In summary: \eqref{c81} is necessary for every class, and none of \eqref{c82}--\eqref{c86} is necessary in any of the classes (R1)--(R5), because (R4) is contained in each of the others. We do not know whether any of \eqref{c82}--\eqref{c86} is necessary for doubling weights (Section~\ref{sec:open}). By Theorem~\ref{thm:B}(ii) and Proposition~\ref{prop:infwv}, at least one of the weights of a counterexample to the necessity of \eqref{c84} must be unbounded, and the pair must violate \eqref{c82} or \eqref{c83} or have $\inf_\D wv=0$; the pair of Theorem~\ref{thm:F} violates both \eqref{c82} and \eqref{c83}.
 
 \subsection{Relation to the literature}
 Theorem~\ref{thm:A} is known: the argument is Treil's, recorded by Sarason~\cite{Sa}, and it appears for measures in~\cite[Section~3]{NTV05}. We include the proof in the normalization of $H$ used here; the rank-one part of $H$ matters (Remark~\ref{rem:rankone}). Theorem~\ref{thm:B}(i) is known in substance: Petermichl and Wittwer~\cite{PW} prove estimates of this kind for $A_2$ weights with Bellman functions and Green's formula on the disc. Our proof is a short Bellman-function argument of the type used in~\cite[Section~8]{NTV97}. Theorem~\ref{thm:B}(ii) is elementary.
 
-Theorems~\ref{thm:C}, \ref{thm:D} and~\ref{thm:E} are new as far as we can tell. The pair of measures behind Theorem~\ref{thm:D} is due to Lacey, Sawyer and Uriarte-Tuero~\cite[Theorem~10.1]{LSUT}, who used it to show that the pivotal conditions of~\cite{NTV05} are not necessary for the two-weight inequality. They deduced the boundedness of the Hilbert transform for this pair from their main theorem. We deduce it instead from the characterization of Lacey, Sawyer, Shen and Uriarte-Tuero~\cite{LSSU}, completed by Lacey~\cite{L}, and we verify the Poisson $A_2$ condition and both testing conditions for all intervals (Section~\ref{sec:cantor}). Heuristically, \eqref{c84} fails for this pair for the same reason as the dual pivotal condition. The two-weight problem for the Hilbert transform itself is solved: \cite{LSSU,L} characterize the boundedness by the Poisson $A_2$ condition and testing conditions for measures without common point masses, and Hyt\"onen~\cite{Hy} removed that restriction. These conditions are of a different nature from those of~\cite{NTV97}, and as far as we can tell the necessity of the latter has not been studied.
+Theorems~\ref{thm:C}, \ref{thm:D}, \ref{thm:E} and~\ref{thm:F} are new as far as we can tell. The pair of measures behind Theorem~\ref{thm:D} is due to Lacey, Sawyer and Uriarte-Tuero~\cite[Theorem~10.1]{LSUT}, who used it to show that the pivotal conditions of~\cite{NTV05} are not necessary for the two-weight inequality. They deduced the boundedness of the Hilbert transform for this pair from their main theorem. We deduce it instead from the characterization of Lacey, Sawyer, Shen and Uriarte-Tuero~\cite{LSSU}, completed by Lacey~\cite{L}, and we verify the Poisson $A_2$ condition and both testing conditions for all intervals (Section~\ref{sec:cantor}). The pair of Theorem~\ref{thm:F} is obtained from this pair by adding one explicit function to both weights, and the boundedness of $H$ for it rests on the same characterization. Heuristically, \eqref{c84} fails for this pair for the same reason as the dual pivotal condition. The two-weight problem for the Hilbert transform itself is solved: \cite{LSSU,L} characterize the boundedness by the Poisson $A_2$ condition and testing conditions for measures without common point masses, and Hyt\"onen~\cite{Hy} removed that restriction. These conditions are of a different nature from those of~\cite{NTV97}, and as far as we can tell the necessity of the latter has not been studied.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects tools: a Riesz-type inequality for Green potentials, an embedding lemma, the definitions of boundedness, and the transfer between the circle and the line. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} proves Theorem~\ref{thm:B} and two further positive results, and Section~\ref{sec:C} proves Theorem~\ref{thm:C} and the part of Theorem~\ref{thm:E} concerning \eqref{c82} and \eqref{c83}. Section~\ref{sec:cantor} presents the Cantor pair and verifies the hypotheses of the two-weight theorem, and Section~\ref{sec:D} proves Theorem~\ref{thm:D} and the rest of Theorem~\ref{thm:E}. Section~\ref{sec:open} discusses the open questions.
+Section~\ref{sec:prelim} collects tools: a Riesz-type inequality for Green potentials, an embedding lemma, the definitions of boundedness, and the transfer between the circle and the line. Section~\ref{sec:A} proves Theorem~\ref{thm:A}, Section~\ref{sec:B} proves Theorem~\ref{thm:B} and two further positive results, and Section~\ref{sec:C} proves Theorem~\ref{thm:C} and the part of Theorem~\ref{thm:E} concerning \eqref{c82} and \eqref{c83}. Section~\ref{sec:cantor} presents the Cantor pair and verifies the hypotheses of the two-weight theorem, and Section~\ref{sec:D} proves Theorem~\ref{thm:D} and the rest of Theorem~\ref{thm:E}. Section~\ref{sec:F} proves Theorem~\ref{thm:F}, and Section~\ref{sec:open} discusses the open questions.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -847,14 +854,401 @@ For \eqref{c82} and \eqref{c83} this is Corollary~\ref{cor:Etwo}, with norm boun
 \end{proof}
 
 \begin{remark}\label{rem:Ebelow}
-In Theorem~\ref{thm:E} the weights can, in addition, be taken bounded below by positive constants, with $B+1$ in place of $B$. In particular, also in the class (R4) the constants in \eqref{c82}--\eqref{c84} are not controlled by the norm of $H$ (compare Problem~\ref{prob:R4}). Indeed, let $w$, $v$ be bounded weights, let $\|H\|=\|H\|_{L^2(w^{-1})\to L^2(v)}$, and let $\eps>0$. For $f\in L^2((w+\eps)^{-1})$ put $f_1=fw/(w+\eps)$ and $f_2=f\eps/(w+\eps)$. Then $\|f_1\|_{L^2(w^{-1})}$ and $\|f_2\|_{L^2(\eps^{-1})}$ are at most $\|f\|_{L^2((w+\eps)^{-1})}$, and $\|Hf_j\|^2_{L^2(v+\eps)}=\|Hf_j\|^2_{L^2(v)}+\eps\|f_j\|^2_{L^2}$ because $H$ is unitary on $L^2$. Since $\|f_1\|^2_{L^2}\le\|w\|_\infty\|f_1\|^2_{L^2(w^{-1})}$ and $\|Hf_2\|^2_{L^2(v)}\le\|v\|_\infty\|f_2\|^2_{L^2}=\eps\|v\|_\infty\|f_2\|^2_{L^2(\eps^{-1})}$, we get
+In Theorem~\ref{thm:E} the weights can, in addition, be taken bounded below by positive constants, with $B+1$ in place of $B$. In particular, also in the class (R4) the constants in \eqref{c82}--\eqref{c84} are not controlled by the norm of $H$; by Theorem~\ref{thm:F}, they can even be infinite. Indeed, let $w$, $v$ be bounded weights, let $\|H\|=\|H\|_{L^2(w^{-1})\to L^2(v)}$, and let $\eps>0$. For $f\in L^2((w+\eps)^{-1})$ put $f_1=fw/(w+\eps)$ and $f_2=f\eps/(w+\eps)$. Then $\|f_1\|_{L^2(w^{-1})}$ and $\|f_2\|_{L^2(\eps^{-1})}$ are at most $\|f\|_{L^2((w+\eps)^{-1})}$, and $\|Hf_j\|^2_{L^2(v+\eps)}=\|Hf_j\|^2_{L^2(v)}+\eps\|f_j\|^2_{L^2}$ because $H$ is unitary on $L^2$. Since $\|f_1\|^2_{L^2}\le\|w\|_\infty\|f_1\|^2_{L^2(w^{-1})}$ and $\|Hf_2\|^2_{L^2(v)}\le\|v\|_\infty\|f_2\|^2_{L^2}=\eps\|v\|_\infty\|f_2\|^2_{L^2(\eps^{-1})}$, we get
 \[
 \|H\|_{L^2((w+\eps)^{-1})\to L^2(v+\eps)}\le\bigl(\|H\|^2+\eps\|w\|_\infty\bigr)^{1/2}+\bigl(\eps(\|v\|_\infty+\eps)\bigr)^{1/2}.
 \]
 The Poisson extensions of $w+\eps$ and $v+\eps$ are $w(z)+\eps$ and $v(z)+\eps$, with derivatives $w'$ and $v'$. Hence, for every $z\in\D$, $G(|v'|^2(w+\eps))(z)/(v(z)+\eps)\ge G(|v'|^2w)(z)/(v(z)+\eps)$, which tends to $G(|v'|^2w)(z)/v(z)$ as $\eps\to0$, and similarly for \eqref{c83}. Moreover, if $f$ and $g$ are admissible in the definition of $\|H_0\|$ for the pair $(w,v)$, then they are admissible for the pair $(w+\eps,v+\eps)$, and the value of $(H_0f,g)$ for $(w+\eps,v+\eps)$ increases to its value for $(w,v)$ as $\eps\downarrow0$, by monotone convergence. So, as $\eps\to0$, the norm of $H$ for $(w+\eps,v+\eps)$ is at most $\|H\|+o(1)$, while the lower limits of the best constants in \eqref{c82} and \eqref{c83} and of $\|H_0\|$ are at least their values for $(w,v)$. It remains to apply this to the pairs in the proof of Theorem~\ref{thm:E}, with $\eps$ small enough.
 \end{remark}
 
+\section{Weights in the class (R4): proof of Theorem~\ref{thm:F}}\label{sec:F}
+
+Let $(w,v)$ be the glued pair of Section~\ref{sec:D}, which is the pair of Theorem~\ref{thm:D}. We add to both weights one bounded step function $u$ with $u^{-1}\in L^1$. It is small near each copy of the Cantor pair, and much smaller still on short intervals around the smeared atoms, which we call \emph{dips}. Lemma~\ref{lem:dipsneeded} shows that $u$ must indeed be very small next to the smeared atoms.
+
+We keep the notation of Section~\ref{sec:D}: $c_0=3^{-6}$; the atoms $z\in Z_k$ with $s_z$, $G_z$, $Q_z$ and $\delta_z$; and, for $N\ge1$, $Z_{<N}$, $d_N$, $\eps_N=c_0^2\,9^{-N}/16$, $J_z$, $W_N$, $V_N$, $T_N$, $L_N$, $\widehat W_N$, $\widehat V_N$, $W=\sum_N\widehat W_N$, $V=\sum_N\widehat V_N$, $w\circ\Phi=W$ and $v\circ\Phi=V$. We put $\lambda_N=8^{-N}$ and $\rho=c_0/8$, we extend $T_N$ to $\mathbb C$ by $T_N(\zeta)=2^{-N}+\lambda_N\zeta$, and for $z\in Z_{<N}$ we write $\hat z=T_N(z)$, the copy index $N$ being clear from the context. For $N\ge3$ and $z\in Z_{<N}$, $\widehat S_z$ is the set defined before Lemma~\ref{lem:cones}, with $\lambda=\lambda_N$ and $\eps=\eps_N$. For weights $w_1$, $v_1$ we write $\|H\|_{w_1,v_1}=\|H\|_{L^2(w_1^{-1})\to L^2(v_1)}\in[0,\infty]$. For a Borel function $F$ on $\R$ with $\int_\R|F(t)|(1+t^2)^{-1}\,dt<\infty$ we define $\PH[F]$ by the formula of Section~\ref{sec:transfer}. To avoid a clash with the copy index $N$, we write $\mathbf K$, $\mathbf M$, $\mathbf N$ for the functions $K$, $M$, $N$ of~\cite[Theorem~8.3]{NTV97} (Section~\ref{sec:intro}).
+
+\subsection{The perturbation and the result}\label{sec:Fpert}
+Let $\kappa=\frac1{100}$. For $N\ge1$ put
+\[
+A_N=\{t\in\R:\dist(t,L_N)<\lambda_N\},\qquad B_N=\{t\in\R:\dist(t,L_N)<2^{-N-2}\},\qquad\ell_N=\frac{c_0}4\,\lambda_N3^{-N},
+\]
+let $D_{\hat z}=[\hat z-\ell_N,\hat z+\ell_N]$ for $z\in Z_{<N}$, let $\mathcal D_N$ be the union of these $2^N-1$ intervals, and put
+\[
+u_N=\frac{\eps_N}{16}=\frac{c_0^2\,9^{-N}}{256},\qquad a_N=\kappa N^2\lambda_N,\qquad b_N=\kappa2^{-N/2}.
+\]
+Define $U$ on $\R$ by
+\[
+U=u_N\ \text{on }\mathcal D_N,\qquad U=a_N\ \text{on }A_N\setminus\mathcal D_N,\qquad U=b_N\ \text{on }B_N\setminus A_N\qquad(N\ge1),
+\]
+and $U=\kappa$ on $\R\setminus\bigcup_NB_N$. By Lemma~\ref{lem:Ugeom} below, this is a well defined Borel function with $0<U\le\kappa$. Let $u$ be the weight on $\T$ with $u\circ\Phi=U$ and $u(1)=\kappa$, and put
+\[
+\tilde w=w+u,\qquad\tilde v=v+u .
+\]
+
+\begin{theorem}\label{thm:Ffull}
+The weights $\tilde w$ and $\tilde v$ have the following properties.
+\begin{enumerate}
+\item[(i)] $0<u\le\kappa$ on $\T$, $\int_\T u^{-1}\,dm\le9\cdot10^4$, and $\tilde w,\tilde v\ge u$. Hence $\tilde w^{\pm1},\tilde v^{\pm1}\in L^1(\T)$, and $(\tilde w,\tilde v)$ belongs to each of the classes (R1)--(R5).
+\item[(ii)] $H$ is bounded from $L^2(\tilde w^{-1})$ to $L^2(\tilde v)$, and $\|H\|^2\le\frac4{\pi^2}\bigl(2(\mathfrak N+1)^2+3\bigr)+49.6$, where $\mathfrak N$ is the constant of Corollary~\ref{cor:LSUT}.
+\item[(iii)] $\|H_0\|_{L^2(\tilde w^{-1})\to L^2(\tilde v)}\ge\frac12c_\star\sqrt N$ for every $N\ge13$, with $c_\star$ as in Proposition~\ref{prop:H0lower}. Hence $\|H_0\|=\infty$.
+\item[(iv)] Let $\mathbf K=G(|\tilde w'\tilde v'|)$, $\mathbf M=G(\mathbf K|\tilde w'||\tilde v'|/\tilde v)$ and $\mathbf N=G(\mathbf K|\tilde w'||\tilde v'|/\tilde w)$ be the functions of~\cite[Theorem~8.3]{NTV97} for the pair $(\tilde w,\tilde v)$. For every $N\ge13$, the following inequalities hold at the point $z_N=\Phi(T_N(\frac12+i))\in\D$:
+\[
+\frac{G(|\tilde v'|^2\tilde w)}{\tilde v}\ge1.2\cdot10^{-12}N,\qquad\frac{G(|\tilde w'|^2\tilde v)}{\tilde w}\ge9.3\cdot10^{-3}N,\qquad\frac{\mathbf M}{\tilde w}\ge3.4\cdot10^{-12}N,\qquad\frac{\mathbf N}{\tilde v}\ge2.0\cdot10^{-16}N .
+\]
+Hence \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} fail.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:F} follows from Theorem~\ref{thm:Ffull}. Part (i) is Lemma~\ref{lem:R4}, (ii) is Proposition~\ref{prop:Fbounded}, (iii) is Proposition~\ref{prop:FH0}, and (iv) is Proposition~\ref{prop:Fgreen}. The boundedness in (ii) rests on Proposition~\ref{prop:gluedbounded}, and hence on Theorem~\ref{thm:LSSU}, exactly as in Theorem~\ref{thm:D}. Parts (iii) and (iv) use only Lemma~\ref{lem:cones}, inequalities from its proof, and elementary estimates. The constants are not optimized; only their positivity and their independence of $N$ matter.
+
+\subsection{Tools}
+
+\begin{lemma}\label{lem:transfergen}
+Let $w_1$, $v_1$ be weights on $\T$, and let $\cW_1=\PH[w_1\circ\Phi]$ and $\cV_1=\PH[v_1\circ\Phi]$.
+\begin{enumerate}
+\item[(i)] $w_1\circ\Phi=\cW_1$ on $\HH$, and $|w_1'(\Phi(\zeta))|\,|\Phi'(\zeta)|=|\cW_1'(\zeta)|$ for $\zeta\in\HH$; similarly for $v_1$.
+\item[(ii)] For $\zeta=\xi+i\eta$ and $\zeta'=\xi'+i\eta'$ in $\HH$,
+\[
+G(\Phi(\zeta),\Phi(\zeta'))=G_\HH(\zeta,\zeta'):=\frac12\log(1+X)\ge\frac X{2(1+X)},\qquad X=\frac{4\eta\eta'}{|\zeta-\zeta'|^2}.
+\]
+\item[(iii)] For $\zeta\in\HH$,
+\[
+G(|v_1'|^2w_1)(\Phi(\zeta))=\int_\HH G_\HH(\zeta,\zeta')\,|\cV_1'|^2\cW_1\,dA(\zeta'),\qquad G(|w_1'|^2v_1)(\Phi(\zeta))=\int_\HH G_\HH(\zeta,\zeta')\,|\cW_1'|^2\cV_1\,dA(\zeta'),
+\]
+where the integrands are evaluated at $\zeta'$. The functions $\mathbf K$, $\mathbf M$, $\mathbf N$ for the pair $(w_1,v_1)$ satisfy, in the same sense,
+\begin{gather*}
+\mathbf K\circ\Phi=\int_\HH G_\HH(\cdot,\zeta')\,|\cW_1'||\cV_1'|\,dA,\\
+\mathbf M\circ\Phi=\int_\HH G_\HH(\cdot,\zeta')\,(\mathbf K\circ\Phi)\frac{|\cW_1'||\cV_1'|}{\cV_1}\,dA,\qquad\mathbf N\circ\Phi=\int_\HH G_\HH(\cdot,\zeta')\,(\mathbf K\circ\Phi)\frac{|\cW_1'||\cV_1'|}{\cW_1}\,dA.
+\end{gather*}
+\item[(iv)] If $F,G\ge0$ are integrable on $\R$ and vanish outside $[0,1]$, and $f\circ\Phi=F$, $g\circ\Phi=G$, then
+\[
+(H_0f,g)_{(w_1,v_1)}\ge\frac29\int_{\HH\cap\{|\zeta|\le2\}}\PH[F]\,\PH[G]\,\frac{|\cW_1'|}{\cW_1}\,\frac{|\cV_1'|}{\cV_1}\,\eta\,dA(\zeta),
+\]
+where $(H_0f,g)_{(w_1,v_1)}$ denotes the form $(H_0f,g)$ of Section~\ref{sec:prelim} for the pair $(w_1,v_1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i), (iv) By the proof of Lemma~\ref{lem:transfer}(ii), $P_{\Phi(\zeta)}(\Phi(t))=\frac{\eta(1+t^2)}{|t-\zeta|^2}$. Together with $dm(\Phi(t))=\frac{dt}{\pi(1+t^2)}$, this gives $u_1(\Phi(\zeta))=\PH[u_1\circ\Phi](\zeta)$ for every $u_1\in L^1(\T)$, with no condition on the support of $u_1$. The rest of the proof of Lemma~\ref{lem:transfer}(ii) uses only this identity, the chain rule and the inequality $1-|\Phi(\zeta)|\ge\frac{2\eta}9$ for $|\zeta|\le2$, so it applies to $w_1$ and $v_1$.
+
+(ii) We have $\Phi(\zeta)-\Phi(\zeta')=\frac{2i(\zeta-\zeta')}{(\zeta+i)(\zeta'+i)}$ and $1-\overline{\Phi(\zeta)}\Phi(\zeta')=\frac{-2i(\zeta'-\bar\zeta)}{(\bar\zeta-i)(\zeta'+i)}$. Since $|\bar\zeta-i|=|\zeta+i|$, the ratio of the moduli is $\frac{|\zeta'-\bar\zeta|}{|\zeta-\zeta'|}$, and $|\zeta'-\bar\zeta|^2=|\zeta-\zeta'|^2+4\eta\eta'$. Finally $\log(1+X)\ge\frac X{1+X}$.
+
+(iii) Substitute $z'=\Phi(\zeta')$, $dA(z')=|\Phi'(\zeta')|^2\,dA(\zeta')$, in the integrals defining the Green potentials, and use (ii). By (i), each of the densities $|v_1'|^2w_1$, $|w_1'|^2v_1$, $|w_1'||v_1'|$, $\mathbf K|w_1'||v_1'|/v_1$ and $\mathbf K|w_1'||v_1'|/w_1$, evaluated at $\Phi(\zeta')$, equals $|\Phi'(\zeta')|^{-2}$ times the corresponding expression in $\cW_1$, $\cV_1$ and $\mathbf K\circ\Phi$ at $\zeta'$.
+\end{proof}
+
+\begin{lemma}\label{lem:Pbounded}
+Let $g$ be a bounded Borel function on $\R$ and $\zeta=\xi+i\eta\in\HH$. Then $\PH[g]$ is harmonic on $\HH$, $|\PH[g]|\le\sup|g|$, $\PH[1]=1$, and $|\nabla\PH[g](\zeta)|\le\frac1\pi\int_\R|g(t)||t-\zeta|^{-2}\,dt$. If $S\subset\R$ is a Borel set with $\dist(\zeta,S)\ge d>0$, then $\int_S|t-\zeta|^{-2}\,dt\le\frac4d$.
+\end{lemma}
+
+\begin{proof}
+We have $\frac\eta{|t-\zeta|^2}=\operatorname{Im}\frac1{t-\zeta}$, and $|\nabla\operatorname{Im}h|=|h'|$ for holomorphic $h$; here $|h'(\zeta)|=|t-\zeta|^{-2}$. Differentiation under the integral sign is legitimate, because $|t-\zeta|^{-2}\le C(1+t^2)^{-1}$ with $C$ uniform for $\zeta$ in compact subsets of $\HH$. For $t\in S$ we have $|t-\zeta|^2\ge\max(d^2,(t-\xi)^2)$, and $\int_\R\min(d^{-2},(t-\xi)^{-2})\,dt=\frac4d$.
+\end{proof}
+
+\begin{lemma}\label{lem:localfar}
+Let $w_1$, $v_1$ be weights, let $\Gamma\subset\T$ be a Borel set, and let $f\in L^2(w_1^{-1})$ vanish outside $\Gamma$.
+\begin{enumerate}
+\item[(i)] For every Borel set $\Lambda\subset\T$, $\int_\Lambda|Hf|^2v_1\,dm\le(\operatorname{ess\,sup}_\Lambda v_1)(\operatorname{ess\,sup}_\Gamma w_1)\,\|f\|_{L^2(w_1^{-1})}^2$.
+\item[(ii)] If $\Gamma$ is closed, then for every Borel set $\Lambda\subset\T\setminus\Gamma$,
+\[
+\int_\Lambda|Hf|^2v_1\,dm\le4\,\|f\|_{L^2(w_1^{-1})}^2\int_\Lambda\int_\Gamma\frac{w_1(t)\,v_1(s)}{|s-t|^2}\,dm(t)\,dm(s).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We may assume that both essential suprema are finite. Since $|f|^2\le(\operatorname{ess\,sup}_\Gamma w_1)|f|^2w_1^{-1}$, we have $f\in L^2$, and since $H$ is unitary on $L^2$, $\int_\Lambda|Hf|^2v_1\,dm\le(\operatorname{ess\,sup}_\Lambda v_1)\|f\|_{L^2}^2$.
+
+(ii) Recall that $Hf=\tilde f-i\hat f(0)$, where $\tilde f(s)$ is the limit of truncated integrals, which exists for almost every $s\in\T$. For $s\notin\Gamma$ the truncated integrals do not depend on the truncation once it is small, because $\Gamma$ is closed. Hence, as in the proof of Proposition~\ref{prop:separated}, for almost every $s=e^{i\theta}\in\T\setminus\Gamma$ we have $Hf(s)=\int_\T f(t)\bigl(\cot\frac{\theta-\tau}2-i\bigr)\,dm(t)$, with $t=e^{i\tau}$, an absolutely convergent integral. Since $|\cot\frac{\theta-\tau}2-i|=|\sin\frac{\theta-\tau}2|^{-1}=\frac2{|s-t|}$, and since $f$ vanishes almost everywhere outside $\Gamma$ and on $\{w_1=0\}$, the Cauchy--Schwarz inequality gives $|Hf(s)|^2\le4\|f\|^2_{L^2(w_1^{-1})}\int_\Gamma w_1(t)|s-t|^{-2}\,dm(t)$. Multiply by $v_1(s)$ and integrate over $\Lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:Cayleykernel}
+Let $w_1,v_1\ge0$ be Borel functions on $\T$, let $W_1=w_1\circ\Phi$ and $V_1=v_1\circ\Phi$, and let $S,S'\subset\R$ be Borel sets. Then
+\[
+\int_{\Phi(S')}\int_{\Phi(S)}\frac{w_1(t)\,v_1(s)}{|s-t|^2}\,dm(t)\,dm(s)=\frac1{4\pi^2}\int_{S'}\int_S\frac{W_1(x)\,V_1(y)}{(x-y)^2}\,dx\,dy .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $|\Phi(x)-\Phi(y)|^2=\frac{4(x-y)^2}{(1+x^2)(1+y^2)}$ and $dm(\Phi(x))\,dm(\Phi(y))=\frac{dx\,dy}{\pi^2(1+x^2)(1+y^2)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Let $w_1$, $w_2$, $v_1$, $v_2$ be weights. Then $\|H\|^2_{w_1+w_2,\,v_1+v_2}\le\sum_{i,j\in\{1,2\}}\|H\|^2_{w_i,v_j}$.
+\end{lemma}
+
+\begin{proof}
+We may assume that the right side is finite. Let $f\in L^2((w_1+w_2)^{-1})$, and put $f_i=fw_i/(w_1+w_2)$, with $f_i=0$ where $w_1+w_2=0$. Then $f_i$ vanishes on $\{w_i=0\}$, $f=f_1+f_2$ almost everywhere, and $|f_1|^2w_1^{-1}+|f_2|^2w_2^{-1}=|f|^2(w_1+w_2)^{-1}$, so $\|f_1\|^2_{L^2(w_1^{-1})}+\|f_2\|^2_{L^2(w_2^{-1})}=\|f\|^2_{L^2((w_1+w_2)^{-1})}$. Since $H$ is linear on $L^1$, $Hf=Hf_1+Hf_2$ almost everywhere, and for $j=1,2$ the Cauchy--Schwarz inequality gives
+\[
+\|Hf\|_{L^2(v_j)}\le\sum_i\|H\|_{w_i,v_j}\|f_i\|_{L^2(w_i^{-1})}\le\Bigl(\sum_i\|H\|^2_{w_i,v_j}\Bigr)^{1/2}\|f\|_{L^2((w_1+w_2)^{-1})}.
+\]
+Square, add over $j$, and use $\|Hf\|^2_{L^2(v_1+v_2)}=\sum_j\|Hf\|^2_{L^2(v_j)}$.
+\end{proof}
+
+\subsection{Geometry and integrability}
+
+\begin{lemma}\label{lem:Ugeom}
+For every $N\ge1$:
+\begin{enumerate}
+\item[(i)] the sets $B_M$, $M\ge1$, are pairwise disjoint open intervals contained in $(0,1)$, and $L_N\subset A_N\subset B_N$;
+\item[(ii)] the intervals $D_{\hat z}$, $z\in Z_{<N}$, are pairwise disjoint and contained in $L_N$; moreover $T_N(J_z)\subset D_{\hat z}$ and $\dist(T_N(J_z),\R\setminus D_{\hat z})\ge\ell_N/2$;
+\item[(iii)] $0<u_N\le a_N\le b_N\le\kappa$; consequently $U$ is a well defined Borel function, $0<U\le\kappa$, $U\le a_N$ on $A_N$, and $U\le\kappa$ on $\R\setminus B_N$;
+\item[(iv)] if $x\in T_N([0,1])$, or $x\in T_N(E+[-\eps_N,\eps_N])$, or $x\in\widehat S_z$ for some $z\in Z_{<N}$ (when $N\ge3$), then $\dist(x,\R\setminus A_N)\ge\lambda_N$ and $\dist(x,\R\setminus B_N)\ge2^{-N-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The interval $L_{N+1}$ lies to the left of $L_N$, and both end points of $B_N$ decrease with $N$. The left end of $B_N$ exceeds the right end of $B_{N+1}$ by
+\[
+2^{-N}\Bigl(1-\frac14-\frac12-\frac18\Bigr)-8^{-N}\Bigl(\frac1{16}+\frac{17}{128}\Bigr)=\frac{2^{-N}}8-\frac{25}{128}\,8^{-N}\ge\frac{39}{512}\,2^{-N}>0,
+\]
+because $8^{-N}\le\frac142^{-N}$. The left end of $B_N$ is $\frac342^{-N}-\frac{8^{-N}}{16}>0$, and the right end of $B_1$ is $\frac12+\frac{17}{128}+\frac18<1$. Finally $\lambda_N\le2^{-N-2}$.
+
+(ii) We have $\hat z\in T_N((0,1))$ and $\ell_N\le\lambda_N/16$, so $D_{\hat z}\subset L_N$. If $z\ne z'$ are in $Z_{<N}$, then $|\hat z-\hat z'|=\lambda_N|z-z'|\ge\lambda_N(\delta_z+\delta_{z'})\ge2c_0\lambda_N3^{-N}>2\ell_N$ by~\eqref{eq:deltaz}. The interval $T_N(J_z)$ has center $\hat z$ and half-width $\lambda_N\eps_N=\frac{c_0^2}{16}\lambda_N9^{-N}\le\frac12\ell_N$.
+
+(iii) The inequality $u_N\le a_N$ is clear, $a_N\le b_N$ amounts to $N^2\le(4\sqrt2)^N$, and $b_N\le\kappa$. By (i) and (ii), the sets $\mathcal D_N$, $A_N\setminus\mathcal D_N$ and $B_N\setminus A_N$ ($N\ge1$), together with $\R\setminus\bigcup_NB_N$, form a partition of $\R$ into Borel sets. On $A_N$ the values of $U$ are $u_N$ and $a_N$, and off $B_N$ they are $\kappa$, $u_M$, $a_M$ or $b_M$ with $M\ne N$.
+
+(iv) The sets $T_N([0,1])$ and $T_N(E+[-\eps_N,\eps_N])\subset T_N([-\eps_N,1+\eps_N])$ lie in $L_N$, because $\eps_N<\frac1{16}$, and $A_N$, $B_N$ are the open $\lambda_N$- and $2^{-N-2}$-neighbourhoods of $L_N$. If $\zeta\in\widehat S_z$, then $|\zeta-\hat z|\le\rho\lambda_N|G_z|\le\rho\lambda_N/3$ and $\dist(\hat z,\R\setminus L_N)\ge\lambda_N/16$, so $\dist(\zeta,\R\setminus A_N)\ge\frac{\lambda_N}{16}+\lambda_N-\frac{\rho\lambda_N}3\ge\lambda_N$, and likewise $\dist(\zeta,\R\setminus B_N)\ge2^{-N-2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:R4}
+$0<u\le\kappa$ on $\T$, $\int_\T u^{-1}\,dm\le9\cdot10^4$, and $\tilde w,\tilde v\ge u$. Hence $\tilde w^{\pm1},\tilde v^{\pm1}\in L^1(\T)$, and $(\tilde w,\tilde v)$ belongs to each of the classes (R1)--(R5).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Ugeom}(iii), $0<u\le\kappa$. Since $dm(\Phi(t))=\frac{dt}{\pi(1+t^2)}$, we have $\int_\T u^{-1}\,dm=\frac1\pi\int_\R U^{-1}\frac{dt}{1+t^2}$, and we use the partition of Lemma~\ref{lem:Ugeom}(iii). The set $\mathcal D_N$ consists of $2^N-1$ intervals of length $2\ell_N$, and $\frac{2\ell_N}{u_N}=\frac{128}{c_0}(\frac38)^N$, so $\int_{\mathcal D_N}U^{-1}\le\frac{128}{c_0}(\frac34)^N$, and the sum over $N$ is at most $\frac{384}{c_0}$. Next, $|A_N|=\frac{25}8\lambda_N$, so $\int_{A_N\setminus\mathcal D_N}U^{-1}\le\frac{25}{8\kappa N^2}$, with sum at most $\frac{25\pi^2}{48\kappa}\le514.1$. Further, $|B_N|=\frac98\lambda_N+2^{-N-1}$, so $\int_{B_N\setminus A_N}U^{-1}\le\kappa^{-1}2^{N/2}(\frac98\,8^{-N}+2^{-N-1})$, with sum at most $145$. On the rest of $\R$ we have $U=\kappa$, and $\int_\R\frac{dt}{1+t^2}=\pi$. Using $\frac1{1+t^2}\le1$ in the first three cases, $\int_\R U^{-1}\frac{dt}{1+t^2}\le\frac{384}{c_0}+514.1+145+100\pi\le2.81\cdot10^5$, which gives the bound for $\int_\T u^{-1}\,dm$. Then $\tilde w^{-1},\tilde v^{-1}\le u^{-1}$, and $\tilde w$, $\tilde v$ are integrable because $w$, $v$ are and $u\le\kappa$. Finally $|\log\tilde w|\le\tilde w+\tilde w^{-1}$ and $|\log\tilde v|\le\tilde v+\tilde v^{-1}$.
+\end{proof}
+
+\subsection{Boundedness of \texorpdfstring{$H$}{H}}
+
+\begin{proposition}\label{prop:uv}
+Let $C_V=2(16/c_0^2)^{1-\alpha}$. Then $C_V\le722$ and
+\[
+\|H\|_{u,v}^2\le2\max_{M\ge1}C_V\Bigl(\frac94\Bigr)^Ma_M+\frac2{\pi^2}\sum_{M\ge1}\bigl(2b_M+8\kappa4^{-M}\bigr)\le4.585 .
+\]
+\end{proposition}
+
+\begin{proof}
+For $M\ge1$ let $v_M$ be the function on $\T$ with $v_M\circ\Phi=\widehat V_M$ and $v_M(1)=0$. By (G1), $V_M(x)\le\frac{4\eps_M^\alpha}{2\eps_M}=2\eps_M^{\alpha-1}=C_V\,9^{M(1-\alpha)}=C_V(\frac94)^M$, since $9^\alpha=4$; hence $v_M\le C_V(\frac94)^M$. The functions $\widehat V_M$ vanish outside the pairwise disjoint intervals $L_M$, so $v=\sum_Mv_M$ and $\|Hf\|^2_{L^2(v)}=\sum_M\int_\T|Hf|^2v_M\,dm$.
+
+Let $f\in L^2(u^{-1})$, fix $M$, and write $f=f^{\rm loc}+f^{\rm far}$ with $f^{\rm loc}=f\one_{\Phi(A_M)}$. Since $U\le a_M$ on $A_M$, Lemma~\ref{lem:localfar}(i) gives $\int_\T|Hf^{\rm loc}|^2v_M\,dm\le C_V(\frac94)^Ma_M\|f\one_{\Phi(A_M)}\|^2_{L^2(u^{-1})}$. The function $f^{\rm far}$ vanishes outside the closed set $\Gamma=\Phi(\R\setminus A_M)\cup\{1\}$, and $v_M$ vanishes outside the set $\Lambda=\Phi(T_M(E+[-\eps_M,\eps_M]))$, which is disjoint from $\Gamma$ by Lemma~\ref{lem:Ugeom}(iv). By Lemmas~\ref{lem:localfar}(ii) and~\ref{lem:Cayleykernel},
+\[
+\int_\T|Hf^{\rm far}|^2v_M\,dm\le\frac{\|f\|^2_{L^2(u^{-1})}}{\pi^2}\int_\R\widehat V_M(y)\int_{\R\setminus A_M}\frac{U(x)\,dx}{(x-y)^2}\,dy .
+\]
+For $y\in T_M(E+[-\eps_M,\eps_M])$, Lemma~\ref{lem:Ugeom}(iv) gives $\dist(y,\R\setminus A_M)\ge\lambda_M$ and $\dist(y,\R\setminus B_M)\ge2^{-M-2}$. Since $U=b_M$ on $B_M\setminus A_M$, $U\le\kappa$ off $B_M$, and $\int_{|x-y|\ge d}(x-y)^{-2}\,dx=\frac2d$, the inner integral is at most $2b_M8^M+2\kappa2^{M+2}$. As $\|\widehat V_M\|_1=8^{-M}$, the far part is at most $\pi^{-2}(2b_M+8\kappa4^{-M})\|f\|^2_{L^2(u^{-1})}$. Now $\int|Hf|^2v_M\le2\int|Hf^{\rm loc}|^2v_M+2\int|Hf^{\rm far}|^2v_M$; summing over $M$ and using that the sets $A_M$ are pairwise disjoint gives the first bound. Numerically, $C_V(\frac94)^Ma_M=C_V\kappa M^2(\frac9{32})^M$ is largest for $M=2$, where it is at most $2.2845$, and the sum is at most $0.0750$.
+\end{proof}
+
+\begin{proposition}\label{prop:wu}
+We have
+\[
+\|H\|_{w,u}^2\le\frac1{16}+\frac{2304}{35\pi^2}\sum_{N\ge1}u_N|\mathcal D_N|+\frac9{5\pi^2}\sum_{N\ge1}\Bigl(4\lambda_N\frac{a_N}{\ell_N}+2b_N+8\kappa4^{-N}\Bigr)\le45.01 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $f\in L^2(w^{-1})$, and write $\|\cdot\|$ for the norm of $L^2(w^{-1})$. Then $f$ vanishes almost everywhere outside the set $\{w>0\}\subset\Phi(\bigcup_N\bigcup_{z\in Z_{<N}}T_N(J_z))$. Let $f_N=f\one_{\Phi(T_N([0,1]))}$, so that $f=\sum_Nf_N$ and $\sum_N\|f_N\|^2=\|f\|^2$. Let $\mathcal D=\bigcup_N\mathcal D_N$, and split $\T$ into the sets $\Phi(\mathcal D_N)$, $N\ge1$, the set $\Lambda_0=\T\setminus(\{-1\}\cup\Phi(\mathcal D))$, and the point $-1=\Phi(0)$.
+
+(a) On $\Phi(T_N([0,1]))$ we have $w\le\max_zs_z/(2\eps_N)\le1/(2\eps_N)$, and $u=u_N=\eps_N/16$ on $\Phi(\mathcal D_N)$. By Lemma~\ref{lem:localfar}(i), $\int_{\Phi(\mathcal D_N)}|Hf_N|^2u\,dm\le\frac1{32}\|f_N\|^2$.
+
+(b) The function $f-f_N$ vanishes outside the closed set $\Gamma_N=\Phi(\{0\}\cup\bigcup_{M\ne N}\bigcup_zT_M(J_z))$, which is disjoint from $\Phi(\mathcal D_N)$. For $y\in\mathcal D_N\subset L_N$ and $x\in L_M$ we have $|x-y|\ge2^{-\min(N,M)-2}$ by~\eqref{eq:dnm}. By Lemmas~\ref{lem:localfar}(ii) and~\ref{lem:Cayleykernel}, and since $\|\widehat W_M\|_1\le\frac95\,8^{-M}$,
+\[
+\int_{\Phi(\mathcal D_N)}|H(f-f_N)|^2u\,dm\le\frac{\|f\|^2}{\pi^2}\,u_N|\mathcal D_N|\sum_{M\ne N}\frac95\,8^{-M}4^{\min(N,M)+2}\le\frac{1152}{35\pi^2}\,u_N|\mathcal D_N|\,\|f\|^2,
+\]
+because $\sum_{M<N}2^{-M}+4^N\sum_{M>N}8^{-M}\le\frac87$.
+
+(c) The function $f$ vanishes outside the set $\Gamma=\Phi(\{0\}\cup\bigcup_N\bigcup_zT_N(J_z))$, which is closed because the intervals $T_N(J_z)$ accumulate only at $0$. Since $\Phi(0)=-1$ and $T_N(J_z)\subset D_{\hat z}$, $\Gamma$ is disjoint from $\Lambda_0$. By Lemmas~\ref{lem:localfar}(ii) and~\ref{lem:Cayleykernel},
+\[
+\int_{\Lambda_0}|Hf|^2u\,dm\le\frac{\|f\|^2}{\pi^2}\sum_N\int_\R\widehat W_N(x)\int_{\R\setminus\mathcal D}\frac{U(y)\,dy}{(x-y)^2}\,dx .
+\]
+Let $x\in T_N(J_z)$. On $A_N\setminus\mathcal D_N\subset\R\setminus D_{\hat z}$ we have $U=a_N$ and $|x-y|\ge\ell_N/2$ by Lemma~\ref{lem:Ugeom}(ii); on $B_N\setminus A_N$, $U=b_N$ and $|x-y|\ge\lambda_N$; off $B_N$, $U\le\kappa$ and $|x-y|\ge2^{-N-2}$, by Lemma~\ref{lem:Ugeom}(iv). Hence the inner integral is at most $\frac{4a_N}{\ell_N}+2b_N8^N+8\kappa2^N$, and $\|\widehat W_N\|_1\le\frac95\lambda_N$.
+
+(d) On each set $\Phi(\mathcal D_N)$ we use $|Hf|^2\le2|Hf_N|^2+2|H(f-f_N)|^2$. Adding (a)--(c) and using $\sum_N\|f_N\|^2=\|f\|^2$ gives the first bound. Numerically, $\lambda_N\frac{a_N}{\ell_N}=\frac{4\kappa}{c_0}N^2(\frac38)^N$ and $\sum_NN^2(\frac38)^N=\frac{264}{125}$, so $\sum_N\lambda_N\frac{a_N}{\ell_N}\le61.59$; moreover $\sum_N2b_N\le0.0483$ and $\sum_N8\kappa4^{-N}=\frac{8\kappa}3$; and $u_N|\mathcal D_N|\le\frac{c_0^3}{512}108^{-N}$, so $\sum_Nu_N|\mathcal D_N|<10^{-13}$.
+\end{proof}
+
+\begin{proposition}\label{prop:Fbounded}
+$H$ is bounded from $L^2(\tilde w^{-1})$ to $L^2(\tilde v)$, and $\|H\|^2\le\frac4{\pi^2}\bigl(2(\mathfrak N+1)^2+3\bigr)+49.6$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:split} with $w_1=w$, $w_2=u$, $v_1=v$ and $v_2=u$,
+\[
+\|H\|^2_{\tilde w,\tilde v}\le\|H\|^2_{w,v}+\|H\|^2_{u,v}+\|H\|^2_{w,u}+\|H\|^2_{u,u}.
+\]
+By Proposition~\ref{prop:gluedbounded}, $\|H\|^2_{w,v}\le\frac4{\pi^2}(2(\mathfrak N+1)^2+3)$, and by Proposition~\ref{prop:bounded}(i), $\|H\|_{u,u}\le\|u\|_\infty\le\kappa$. Propositions~\ref{prop:uv} and~\ref{prop:wu} bound the remaining terms, and $4.585+45.01+\kappa^2\le49.6$.
+\end{proof}
+
+\subsection{The lower bound for \texorpdfstring{$H_0$}{H0}}
+Let $\cW=\PH[W]$ and $\cV=\PH[V]$ be the Poisson extensions of the glued pair, let $\cU=\PH[U]$, and let $\tcW=\cW+\cU$ and $\tcV=\cV+\cU$. By Lemma~\ref{lem:transfergen}(i), $\tilde w\circ\Phi=\tcW$ and $\tilde v\circ\Phi=\tcV$ on $\HH$. In this subsection and the next, $N\ge13$, $\lambda=\lambda_N$, $z\in Z_{<N}$, $k=k(z)$, $\zeta=\xi+i\eta\in\widehat S_z$ and $r=|\zeta-\hat z|$; recall that $4\lambda\eps_N\le r\le\rho\lambda|G_z|$ and $\eta\le r\le\sqrt2\,\eta$. Besides Lemma~\ref{lem:cones}, we use the following inequalities, which are proved in the proof of Lemma~\ref{lem:cones} for the glued pair:
+\begin{itemize}
+\item[(L1)] $|\nabla\cW(\zeta)|\ge\frac12\frac{\lambda s_z}{\pi r^2}$ and $\cW(\zeta)\le3\frac{\lambda s_z\eta}{\pi r^2}$;
+\item[(L2)] $\partial_\eta\cV(\zeta)\ge\frac{192}{625\pi}(\frac92)^k\lambda^{-1}$;
+\item[(L3)] $\PH[\widehat V_N](\zeta)\ge\frac{16}{25}(\frac92)^k\frac\eta{\pi\lambda}$ and $\cV(\zeta)\le2\PH[\widehat V_N](\zeta)$.
+\end{itemize}
+Let
+\[
+\Xi_N=\frac4\pi\Bigl(\frac{a_N}{\ell_N}+b_N8^N+4\kappa2^N\Bigr),\qquad\text{so that}\qquad\frac{\Xi_N}{8^N}=\frac4\pi\Bigl(\frac{4\kappa}{c_0}N^2\Bigl(\frac38\Bigr)^N+\kappa2^{-N/2}+4\kappa4^{-N}\Bigr).
+\]
+
+\begin{lemma}\label{lem:Ucones}
+$0<\cU(\zeta)\le u_N+\Xi_N\eta$ and $|\nabla\cU(\zeta)|\le\Xi_N$. Moreover $\Xi_N\le8^N/25$.
+\end{lemma}
+
+\begin{proof}
+Since $\PH[1]=1$, we have $\cU=u_N+\PH[g]$ with $g=U-u_N$. By Lemma~\ref{lem:Ugeom}(iii), $g$ vanishes on $\mathcal D_N\supset D_{\hat z}$, $|g|\le a_N$ on $A_N\setminus\mathcal D_N$, $|g|\le b_N$ on $B_N\setminus A_N$, and $|g|\le\kappa$ off $B_N$. For $t\in\R$ we have $|t-\hat z|\le|t-\xi|+|\xi-\hat z|\le|t-\xi|+\eta\le\sqrt2|t-\zeta|$, because $\zeta\in\widehat S_z$; hence $\int_{\R\setminus D_{\hat z}}|t-\zeta|^{-2}\,dt\le2\int_{|t-\hat z|\ge\ell_N}|t-\hat z|^{-2}\,dt=\frac4{\ell_N}$. By Lemmas~\ref{lem:Ugeom}(iv) and~\ref{lem:Pbounded}, $\int_{\R\setminus A_N}|t-\zeta|^{-2}\,dt\le4\cdot8^N$ and $\int_{\R\setminus B_N}|t-\zeta|^{-2}\,dt\le4\cdot2^{N+2}$. Hence $\frac1\pi\int_\R|g(t)||t-\zeta|^{-2}\,dt\le\Xi_N$, and Lemma~\ref{lem:Pbounded} gives $|\nabla\cU(\zeta)|\le\Xi_N$ and $\PH[g](\zeta)\le\eta\,\Xi_N$. Also $\cU>0$ because $U>0$. Each of the three terms of $\Xi_N/8^N$ decreases for $N\ge2$, and for $N=13$ their sum, multiplied by $\frac4\pi$, is less than $0.0184\le\frac1{25}$.
+\end{proof}
+
+Let
+\[
+\gamma_1=\frac{2\pi\rho^2}{225},\qquad\gamma_2=\frac{\pi c_0^2\rho}{384}\,6^{-N},\qquad\gamma_3=\frac{\gamma_1}6+\frac{\gamma_2}3,
+\]
+so that $\gamma_1\le8.3\cdot10^{-10}$ and $\gamma_2\le10^{-21}$, and
+\[
+\theta_a=\frac{1-\gamma_1}{1+\gamma_3}\ge1-10^{-9},\qquad\theta_b=1-\frac{25\pi}{192}\ge0.5909,\qquad\theta_d=\frac2{2+\frac{25\pi}{512\sqrt2}+\frac\pi{16}}\ge0.8677 .
+\]
+
+\begin{lemma}\label{lem:Fcones}
+\begin{enumerate}
+\item[(a)] $|\nabla\tcW(\zeta)|\ge\frac12(1-\gamma_1)\frac{\lambda s_z}{\pi r^2}$ and $\frac{16}{25}\frac{\lambda s_z\eta}{\pi r^2}\le\tcW(\zeta)\le3(1+\gamma_3)\frac{\lambda s_z\eta}{\pi r^2}$; hence $|\tcW'(\zeta)|\ge\theta_a\tcW(\zeta)/(12\eta)$.
+\item[(b)] $|\tcV'(\zeta)|\ge\theta_b\frac{96}{625\pi}(\frac92)^k\lambda^{-1}$.
+\item[(c)] $\PH[\widehat V_N](\zeta)\le\tcV(\zeta)\le\frac2{\theta_d}\PH[\widehat V_N](\zeta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use three lower bounds. (I) Since $r\le\rho\lambda3^{-k-1}$, we have $\frac{\lambda s_z}{\pi r^2}\ge\frac{9\cdot2^k}{\pi\rho^2\lambda}\ge\frac{9\cdot8^N}{\pi\rho^2}$. (II) Since $\eta\ge r/\sqrt2$, we have $\frac{\lambda s_z\eta}{\pi r^2}\ge\frac{\lambda s_z}{2\pi r}\ge\frac{3(2/3)^k}{2\pi\rho}\ge\frac3{2\pi\rho}(\frac23)^N$. (III) By (L3), $\PH[\widehat V_N](\zeta)\ge\frac{16}{25\pi}8^N\eta$, and since $\eta\ge r/\sqrt2\ge2\sqrt2\lambda\eps_N$, also $\PH[\widehat V_N](\zeta)\ge\frac{32\sqrt2}{25\pi}\eps_N$.
+
+(a) By (L1) and Lemma~\ref{lem:Ucones}, $|\nabla\tcW|\ge|\nabla\cW|-|\nabla\cU|\ge\frac12\frac{\lambda s_z}{\pi r^2}-\Xi_N$, and by (I), $\Xi_N\le\frac{8^N}{25}\le\frac{\pi\rho^2}{225}\frac{\lambda s_z}{\pi r^2}=\frac{\gamma_1}2\frac{\lambda s_z}{\pi r^2}$. The lower bound for $\tcW\ge\cW\ge\PH[\widehat W_N]$ is Lemma~\ref{lem:cones}(c) with $\varphi\equiv1$. For the upper bound, $\tcW\le3\frac{\lambda s_z\eta}{\pi r^2}+u_N+\Xi_N\eta$ by (L1) and Lemma~\ref{lem:Ucones}; here $\Xi_N\eta\le\frac{\gamma_1}2\frac{\lambda s_z\eta}{\pi r^2}$ as before, and $u_N\le\gamma_2\frac{\lambda s_z\eta}{\pi r^2}$ by (II), because $u_N\cdot\frac{2\pi\rho}3(\frac32)^N=\gamma_2$. Finally $|\tcW'|=\frac12|\nabla\tcW|$.
+
+(b) By (L2) and Lemma~\ref{lem:Ucones}, $|\nabla\tcV|\ge\partial_\eta\cV-|\nabla\cU|\ge\frac{192}{625\pi}(\frac92)^k\lambda^{-1}-\frac{8^N}{25}\ge\theta_b\frac{192}{625\pi}(\frac92)^k\lambda^{-1}$, because $(\frac92)^k\lambda^{-1}\ge8^N$; and $|\tcV'|=\frac12|\nabla\tcV|$.
+
+(c) We have $\tcV\ge\cV\ge\PH[\widehat V_N]$, because $U\ge0$ and $V\ge\widehat V_N$. By (L3) and Lemma~\ref{lem:Ucones}, $\tcV\le2\PH[\widehat V_N]+u_N+\Xi_N\eta$, and by (III), $u_N=\frac{\eps_N}{16}\le\frac{25\pi}{512\sqrt2}\PH[\widehat V_N]$ and $\Xi_N\eta\le\frac{8^N\eta}{25}\le\frac\pi{16}\PH[\widehat V_N]$.
+\end{proof}
+
+\begin{proposition}\label{prop:FH0}
+For every $N\ge13$, $\|H_0\|_{L^2(\tilde w^{-1})\to L^2(\tilde v)}\ge\theta_a\theta_b\theta_d\,c_\star\sqrt N\ge\frac12c_\star\sqrt N$. Hence $\|H_0\|=\infty$ for the pair $(\tilde w,\tilde v)$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$, $F$, $G$, $f$, $g$ be as in the proof of Proposition~\ref{prop:H0lower}: $\varphi=\sum_{z\in Z_{<N}}(\frac32)^{k(z)}\one_{T_N(J_z)}$, $F=\varphi\widehat W_N$, $G=\widehat V_N$, $f\circ\Phi=F$ and $g\circ\Phi=G$. Since $\tilde w\ge w$ and $\tilde v\ge v$, and since $f$ vanishes where $w=0$ and $g$ vanishes where $v=0$, the computation in that proof gives $\|f\|^2_{L^2(\tilde w^{-1})}\le\|f\|^2_{L^2(w^{-1})}\le\frac{\lambda N}\pi$ and $\|g\|^2_{L^2(\tilde v^{-1})}\le\|g\|^2_{L^2(v^{-1})}\le\frac\lambda\pi$. By Lemma~\ref{lem:transfergen}(iv) for the pair $(\tilde w,\tilde v)$, and since the sets $\widehat S_z$ are pairwise disjoint subsets of $\{|\zeta|\le2\}$ (Lemma~\ref{lem:cones}),
+\[
+(H_0f,g)_{(\tilde w,\tilde v)}\ge\frac29\sum_{z\in Z_{<N}}\int_{\widehat S_z}\PH[F]\,\frac{\PH[G]}{\tcV}\,\frac{|\tcW'|}{\tcW}\,|\tcV'|\,\eta\,dA .
+\]
+On $\widehat S_z$ we have $\PH[F]\ge\frac{16}{25}\varphi_z\frac{\lambda s_z\eta}{\pi r^2}$ with $\varphi_z=(\frac32)^{k(z)}$ (Lemma~\ref{lem:cones}(c)), and $\PH[G]/\tcV\ge\theta_d/2$, $|\tcW'|/\tcW\ge\theta_a/(12\eta)$ and $|\tcV'|\ge\theta_b\frac{96}{625\pi}(\frac92)^k\lambda^{-1}$ (Lemma~\ref{lem:Fcones}). These are the four lower bounds used in the proof of Proposition~\ref{prop:H0lower}, multiplied by $1$, $\theta_d$, $\theta_a$ and $\theta_b$. The rest of that proof applies verbatim and gives $(H_0f,g)_{(\tilde w,\tilde v)}\ge\theta_a\theta_b\theta_d\frac{c_4\rho}{27\sqrt2}\lambda N\ge\theta_a\theta_b\theta_d\,c_\star\sqrt N\,\|f\|_{L^2(\tilde w^{-1})}\|g\|_{L^2(\tilde v^{-1})}$. Finally $\theta_a\theta_b\theta_d\ge0.5127$.
+\end{proof}
+
+\subsection{Failure of the Green-potential conditions}
+Let $\zeta_0=T_N(\frac12+i)=\xi_0+i\lambda$, so that $z_N=\Phi(\zeta_0)$, and let $z^0_1$ be the atom of generation $0$, for which $s_{z^0_1}=1$. For $z\in Z_{<N}$ let
+\[
+\widehat S'_z=\bigl\{\hat z+re^{i\vartheta}:\ 8\lambda\eps_N\le r\le\tfrac12\rho\lambda|G_z|,\ \tfrac\pi3\le\vartheta\le\tfrac{2\pi}3\bigr\}\subset\widehat S_z .
+\]
+
+\begin{lemma}\label{lem:Fpoint}
+\begin{enumerate}
+\item[(i)] $\tcW(\zeta_0)\le\frac9{5\pi}+\kappa+\frac{1152}{35\pi}8^{-N}\le0.583$ and $\tcV(\zeta_0)\le\frac1\pi+\kappa+\frac{128}{7\pi}8^{-N}\le0.3284$.
+\item[(ii)] $G_\HH(\zeta_0,\zeta)\ge\frac32\frac\eta\lambda$ for $\zeta\in\widehat S_z$ and $z\in Z_{<N}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For integrable $g\ge0$ we have $\PH[g](\zeta_0)\le\frac{\|g\|_1}{\pi\lambda}$; this gives $\PH[\widehat W_N](\zeta_0)\le\frac9{5\pi}$ and $\PH[\widehat V_N](\zeta_0)\le\frac1\pi$. For $M\ne N$ we have $\dist(\zeta_0,L_M)\ge2^{-\min(N,M)-2}$ by~\eqref{eq:dnm}, since $\operatorname{Re}\zeta_0\in L_N$; so by~\eqref{eq:gradP}, $\PH[\widehat W_M](\zeta_0)\le\frac{9\lambda}{5\pi}8^{-M}4^{\min(N,M)+2}$ and $\PH[\widehat V_M](\zeta_0)\le\frac\lambda\pi8^{-M}4^{\min(N,M)+2}$, and $\sum_{M\ne N}8^{-M}4^{\min(N,M)}\le\frac87$. Finally $\cU\le\kappa$.
+
+(ii) We have $|\xi_0-\xi|\le|\xi_0-\hat z|+r\le\lambda(\frac12+\frac\rho3)$, because $\hat z\in T_N([0,1])$, and $0<\lambda-\eta<\lambda$. Hence $X=\frac{4\lambda\eta}{|\zeta_0-\zeta|^2}\ge\frac4{(\frac12+\frac\rho3)^2+1}\frac\eta\lambda\ge3.1998\frac\eta\lambda$. Also $|\zeta_0-\zeta|\ge\lambda-\eta\ge\lambda(1-\frac\rho3)$, so $X\le2.3\cdot10^{-4}$. By Lemma~\ref{lem:transfergen}(ii), $G_\HH(\zeta_0,\zeta)\ge\frac X{2(1+X)}\ge1.5995\frac\eta\lambda$.
+\end{proof}
+
+\begin{lemma}\label{lem:Fprod}
+Let $c_5=(1-\gamma_1)\theta_b\frac{24}{625\pi^2}$, $c_6=c_5/40$ and $C_{\rm up}=(\frac{14}{13})^2\frac8{2-\alpha}(\frac{7c_0}{24})^{\alpha-2}$; then $c_5\ge2.29\cdot10^{-3}$ and $C_{\rm up}\le3.05\cdot10^5$. For $z\in Z_{<N}$:
+\begin{enumerate}
+\item[(a)] $|\tcW'(\zeta)||\tcV'(\zeta)|\ge c_5|\zeta-\hat z|^{-2}$ for $\zeta\in\widehat S_z$;
+\item[(b)] $\mathbf K(\Phi(\zeta))\ge c_6$ for $\zeta\in\widehat S'_z$;
+\item[(c)] $\PH[\widehat V_N](\zeta)\le C_{\rm up}(\frac92)^k\frac\eta{\pi\lambda}$ for $\zeta\in\widehat S_z$; hence $\tcV(\zeta)\le\frac2{\theta_d}C_{\rm up}(\frac92)^k\frac\eta{\pi\lambda}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:Fcones}(a), (b), $|\tcW'||\tcV'|\ge\frac14(1-\gamma_1)\frac{\lambda s_z}{\pi r^2}\cdot\theta_b\frac{96}{625\pi}(\frac92)^k\lambda^{-1}=c_5s_z(\frac92)^kr^{-2}$, and $s_z(\frac92)^k=1$.
+
+(b) Let $\zeta\in\widehat S'_z$, $r=|\zeta-\hat z|$, and $\Delta=\{\zeta':|\zeta'-\zeta|<r/20\}$. Every $\zeta'\in\Delta$ lies in $\widehat S_z$: $|\zeta'-\hat z|\in[0.95r,1.05r]\subset[4\lambda\eps_N,\rho\lambda|G_z|]$, and the arguments of $\zeta'-\hat z$ and $\zeta-\hat z$ differ by at most $\arcsin\frac1{20}<\frac\pi{12}$. For $\zeta'=\xi'+i\eta'\in\Delta$ we have $\eta\ge\frac{\sqrt3}2r$ and $\eta'\ge(\frac{\sqrt3}2-\frac1{20})r$, so $X=\frac{4\eta\eta'}{|\zeta-\zeta'|^2}\ge1600\cdot\frac{\sqrt3}2(\frac{\sqrt3}2-\frac1{20})\ge1130$ and $G_\HH(\zeta,\zeta')=\frac12\log(1+X)\ge3.515$. By Lemma~\ref{lem:transfergen}(iii) and (a),
+\[
+\mathbf K(\Phi(\zeta))\ge\int_\Delta G_\HH(\zeta,\zeta')\,\frac{c_5\,dA(\zeta')}{|\zeta'-\hat z|^2}\ge3.515\cdot\frac{c_5}{1.1025\,r^2}\cdot\frac{\pi r^2}{400}\ge\frac{c_5}{40}.
+\]
+
+(c) Let $\zeta'=T_N^{-1}(\zeta)=\xi'+i\eta/\lambda$. Then $\PH[\widehat V_N](\zeta)=\frac\eta{\pi\lambda}\int V_N(x)|x-\zeta'|^{-2}\,dx$. Since $|\xi'-z|\le\rho|G_z|$ and $\delta_z\ge c_0|G_z|$ by~\eqref{eq:deltaz}, we have $d=\dist(\xi',E)\ge\frac78c_0|G_z|=\frac{7c_0}{24}3^{-k}\ge\frac{7c_0}8\,3^{-N}$. Hence $\eps_N\le d/14$, and for $y\in E$ and $|x-y|\le\eps_N$ we get $|x-\zeta'|\ge|y-\zeta'|-\eps_N\ge\frac{13}{14}|y-\zeta'|$. Writing $V_N(x)=\frac1{2\eps_N}\int\one_{\{|x-y|\le\eps_N\}}\,d\omega(y)$ and using (G1) with $R\ge d$,
+\[
+\int V_N(x)|x-\zeta'|^{-2}\,dx\le\Bigl(\frac{14}{13}\Bigr)^2\int\frac{d\omega(y)}{|y-\zeta'|^2}\le\Bigl(\frac{14}{13}\Bigr)^2\frac8{2-\alpha}\,d^{\alpha-2},
+\]
+and $d^{\alpha-2}\le(\frac{7c_0}{24})^{\alpha-2}3^{(2-\alpha)k}=(\frac{7c_0}{24})^{\alpha-2}(\frac92)^k$. The bound for $\tcV$ follows from Lemma~\ref{lem:Fcones}(c).
+\end{proof}
+
+\begin{proposition}\label{prop:Fgreen}
+Let $N\ge13$. Then:
+\begin{enumerate}
+\item[(i)] $G(|\tilde v'|^2\tilde w)(z_N)\ge c_{82}N$, with $c_{82}=\frac1{25}\theta_b^2(\frac{96}{625})^2(\frac\pi4+\frac12)\frac{\rho^2}{\pi^3}\ge4.0\cdot10^{-13}$;
+\item[(ii)] $G(|\tilde w'|^2\tilde v)(z_N)\ge c_{83}N$, with $c_{83}=\frac3{25}(1-\gamma_1)^2(\frac\pi4+\frac12)\frac{\log3}{\pi^3}\ge5.46\cdot10^{-3}$;
+\item[(iii)] $\mathbf M(z_N)\ge c_{85}N$, with $c_{85}=\frac{\pi^2\theta_d\log3}{2C_{\rm up}}\,c_5c_6\ge2.0\cdot10^{-12}$;
+\item[(iv)] $\mathbf N(z_N)\ge c_{86}N$, with $c_{86}=\frac{\pi^2}{576(1+\gamma_3)}\,c_5c_6\rho^2\ge6.6\cdot10^{-17}$.
+\end{enumerate}
+Since $\tilde w(z_N)=\tcW(\zeta_0)\le0.583$ and $\tilde v(z_N)=\tcV(\zeta_0)\le0.3284$ by Lemma~\ref{lem:Fpoint}(i), this proves Theorem~\ref{thm:Ffull}(iv).
+\end{proposition}
+
+\begin{proof}
+All integrands are nonnegative, so we may restrict the integrals of Lemma~\ref{lem:transfergen}(iii) to the pairwise disjoint sets $\widehat S_z$, $z\in Z_{<N}$, on which $G_\HH(\zeta_0,\cdot)\ge\frac32\frac\eta\lambda$ by Lemma~\ref{lem:Fpoint}(ii). In polar coordinates $\zeta=\hat z+re^{i\vartheta}$ we have $\eta=r\sin\vartheta$ and $\int_{\pi/4}^{3\pi/4}\sin^2\vartheta\,d\vartheta=\frac\pi4+\frac12$. Let $R=\rho\lambda|G_z|$ and $R_0=4\lambda\eps_N$. Since $32\eps_N=2c_0^2\,9^{-N}\le\rho3^{-N}\le\rho|G_z|$, we have $8\lambda\eps_N\le R/4$, and therefore
+\[
+\int_{\widehat S_z}\frac{\eta^2}{r^2}\,dA\ge\Bigl(\frac\pi4+\frac12\Bigr)\frac38R^2,\quad\int_{\widehat S_z}\frac{\eta^2}{r^4}\,dA=\Bigl(\frac\pi4+\frac12\Bigr)\log\frac R{R_0},\quad|\widehat S'_z|\ge\frac\pi{32}R^2,\quad\int_{\widehat S'_z}\frac{dA}{r^2}=\frac\pi3\log\frac R{16\lambda\eps_N}.
+\]
+Moreover $\frac R{R_0}=\frac{9^N3^{-k}}{6c_0}$ and $\frac R{16\lambda\eps_N}=\frac{9^N3^{-k}}{24c_0}$ are both at least $9^N$ when $k=0$. Recall that $Z_{<N}$ has $2^k$ atoms of generation $k$ for each $k<N$, that $s_z=(\frac29)^k$, and that $|G_z|=3^{-k-1}$.
+
+(i) By Lemma~\ref{lem:Fcones}(a), (b), $|\tcV'|^2\tcW\ge\theta_b^2(\frac{96}{625\pi})^2(\frac92)^{2k}\lambda^{-2}\cdot\frac{16}{25}\frac{\lambda s_z\eta}{\pi r^2}$ on $\widehat S_z$. Multiplying by $\frac32\frac\eta\lambda$ and integrating over $\widehat S_z$, we find that the contribution of $z$ is at least
+\[
+\frac32\cdot\frac{16}{25}\cdot\frac38\cdot\frac19\,\theta_b^2\Bigl(\frac{96}{625}\Bigr)^2\Bigl(\frac\pi4+\frac12\Bigr)\frac{\rho^2}{\pi^3}\Bigl(\frac92\Bigr)^{2k}s_z9^{-k}=c_{82}2^{-k},
+\]
+and $\sum_{z\in Z_{<N}}2^{-k(z)}=N$.
+
+(ii) By Lemma~\ref{lem:Fcones}(a), (c) and (L3), $|\tcW'|^2\tcV\ge\frac1{16}(1-\gamma_1)^2\frac{(\lambda s_z)^2}{\pi^2r^4}\cdot\frac{16}{25}(\frac92)^k\frac\eta{\pi\lambda}$ on $\widehat S_z$. For $z=z^0_1$, multiplying by $\frac32\frac\eta\lambda$ and integrating over $\widehat S_z$ gives at least $\frac32\cdot\frac1{25}(1-\gamma_1)^2\pi^{-3}(\frac\pi4+\frac12)\log9^N=c_{83}N$.
+
+(iii) For $z=z^0_1$ and $\zeta\in\widehat S'_z$, Lemma~\ref{lem:Fprod} gives $\mathbf K(\Phi(\zeta))\frac{|\tcW'||\tcV'|}{\tcV}\ge c_6\cdot\frac{c_5}{r^2}\cdot\frac{\theta_d\pi\lambda}{2C_{\rm up}\eta}$. Multiplying by $\frac32\frac\eta\lambda$ and integrating over $\widehat S'_z$, we get $\mathbf M(z_N)\ge\frac{3\pi\theta_d}{4C_{\rm up}}c_5c_6\cdot\frac\pi3\log9^N=c_{85}N$.
+
+(iv) For $\zeta\in\widehat S'_z$, Lemmas~\ref{lem:Fprod} and~\ref{lem:Fcones}(a) give $\mathbf K(\Phi(\zeta))\frac{|\tcW'||\tcV'|}{\tcW}\ge c_6\cdot\frac{c_5}{r^2}\cdot\frac{\pi r^2}{3(1+\gamma_3)\lambda s_z\eta}$. Multiplying by $\frac32\frac\eta\lambda$ and integrating over $\widehat S'_z$, we find that the contribution of $z$ is at least
+\[
+\frac{\pi c_5c_6}{2(1+\gamma_3)\lambda^2s_z}\cdot\frac\pi{32}\rho^2\lambda^29^{-k-1}=\frac{\pi^2c_5c_6\rho^2}{576(1+\gamma_3)}\,2^{-k},
+\]
+and we sum over $z\in Z_{<N}$.
+\end{proof}
+
+In the proof, \eqref{c82} and \eqref{c86} fail because the $N$-th copy has atoms of $N$ generations, while \eqref{c83} and \eqref{c85} fail already at the single atom $z^0_1$, through the logarithmic integral $\int r^{-2}\,dA$ over scales from $\lambda_N\eps_N$ to $\lambda_N$.
+
+\subsection{The size of the perturbation next to the atoms, and doubling weights}
+
+\begin{lemma}\label{lem:dipsneeded}
+Let $u_1$, $u_2\ge0$ be integrable functions on $\T$ such that $H$ is bounded from $L^2((w+u_1)^{-1})$ to $L^2(v+u_2)$, with norm $B$. Let $N\ge1$ and $z\in Z_{<N}$, write $\Phi(T_N(J_z))=\{e^{i\tau}:\tau_1\le\tau\le\tau_2\}$, put $h=\tau_2-\tau_1$, and let $I'=\{e^{i\theta}:\tau_2<\theta\le\tau_2+h\}$. Then
+\[
+\frac1{m(I')}\int_{I'}u_2\,dm\le\Bigl(\frac{2\pi}{\log2}\Bigr)^2\frac{2\eps_N}{s_z}\,B^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+On $[0,1]$ the argument $\theta(t)$ of $\Phi(t)$ increases, with $\theta'(t)=\frac2{1+t^2}\in[1,2]$; hence $h\le4\lambda_N\eps_N\le1$. Let $I=\Phi(T_N(J_z))$ and $f=\one_I$. Since $w=s_z/(2\eps_N)$ on $I$, we have $\|f\|^2_{L^2((w+u_1)^{-1})}\le\int_Iw^{-1}\,dm=\frac{2\eps_N}{s_z}m(I)$. The set $I$ is closed and disjoint from $I'$, so, by the proof of Lemma~\ref{lem:localfar}(ii), $\operatorname{Re}Hf(s)=\frac1{2\pi}\int_{\tau_1}^{\tau_2}\cot\frac{\theta-\tau}2\,d\tau$ for almost every $s=e^{i\theta}\in I'$. Here $0<\frac{\theta-\tau}2\le h\le1$, and $x\cot x\ge\cot1>\frac12$ for $0<x\le1$, so $\cot\frac{\theta-\tau}2\ge\frac1{\theta-\tau}$ and
+\[
+\operatorname{Re}Hf(s)\ge\frac1{2\pi}\log\frac{\theta-\tau_1}{\theta-\tau_2}\ge\frac{\log2}{2\pi}.
+\]
+Hence $(\frac{\log2}{2\pi})^2\int_{I'}u_2\,dm\le\|Hf\|^2_{L^2(v+u_2)}\le B^2\frac{2\eps_N}{s_z}m(I)$, and $m(I)=m(I')$.
+\end{proof}
+
+For the function $U$ of Section~\ref{sec:Fpert}, $\Phi^{-1}(I')$ lies in $(\hat z+\lambda_N\eps_N,\hat z+5\lambda_N\eps_N]\subset D_{\hat z}$, where $U=u_N=\eps_N/16$, in accordance with the lemma. A perturbation that is not small next to the atoms fails: if $u'\ge N^2\lambda_N$ on $\Phi(A_N)$ for infinitely many $N$, then $H$ is unbounded from $L^2((w+u')^{-1})$ to $L^2(v+u')$, because the lemma with $u_1=u_2=u'$ and $z=z^0_1$, for which $\Phi^{-1}(I')\subset L_N\subset A_N$, gives $B^2\ge(\frac{\log2}{2\pi})^2\frac{N^2\lambda_N}{2\eps_N}=(\frac{\log2}{2\pi})^2\frac8{c_0^2}N^2(\frac98)^N$ for these $N$. On the other hand, $u'^{-1}\in L^1$ does not allow $u'\le C9^{-N}$ on all of $\Phi(A_N)$ for all large $N$, since the arcs $\Phi(A_N)$ are pairwise disjoint and $m(\Phi(A_N))\ge\frac{|A_N|}{2\pi}=\frac{25}{16\pi}\lambda_N$. This is why $U$ has dips: they have total length $(2^N-1)\cdot2\ell_N<\frac{c_0}2\,12^{-N}$, which is much smaller than $9^{-N}$.
+
+A weight $\mu$ on $\T$ is \emph{doubling} if there is a constant $C_d$ such that $\int_{2J}\mu\,dm\le C_d\int_J\mu\,dm$ for every arc $J\subset\T$ with $m(J)\le\frac12$, where $2J$ is the arc with the same center as $J$ and twice its length.
+
+\begin{corollary}\label{cor:nodoubling}
+Let $u'\ge0$ be an integrable function on $\T$ such that $w+u'$ is doubling. Then $H$ is not bounded from $L^2((w+u')^{-1})$ to $L^2(v+u')$.
+\end{corollary}
+
+\begin{proof}
+Suppose that it is bounded, with norm $B$, and let $C_d$ be the doubling constant of $\mu=w+u'$. Let $N\ge1$ and $z=z^0_1$, so that $s_z=1$, and let $I=\Phi(T_N(J_z))$ and $I'$ be as in Lemma~\ref{lem:dipsneeded}. If $\bar I'$ is the closure of $I'$, then $I\subset3\bar I'\subset2(2\bar I')$, so $\int_I\mu\,dm\le C_d^2\int_{I'}\mu\,dm$. Since $\theta'\ge1$ on $[0,1]$, the set $\Phi^{-1}(I')$ lies in $(\hat z+\lambda_N\eps_N,\hat z+5\lambda_N\eps_N]$, where $W$ vanishes: the other smeared atoms of the $N$-th copy are at distance at least $2c_0\lambda_N3^{-N}-\lambda_N\eps_N>5\lambda_N\eps_N$ from $\hat z$, and the other copies lie outside $L_N$. Hence $\int_{I'}\mu\,dm=\int_{I'}u'\,dm$, while $\int_I\mu\,dm\ge\int_Iw\,dm=\frac{m(I)}{2\eps_N}$. So the mean of $u'$ over $I'$ is at least $C_d^{-2}(2\eps_N)^{-1}$, and Lemma~\ref{lem:dipsneeded} with $u_1=u_2=u'$ gives $B^2\ge(\frac{\log2}{2\pi})^2(4C_d^2\eps_N^2)^{-1}$. This is impossible for large $N$.
+\end{proof}
+
+So no pair $(w+u',v+u')$ obtained by adding one function to both weights of Theorem~\ref{thm:D} has $w+u'$ doubling and $H$ bounded. In particular, the construction of this section cannot produce doubling weights.
+
 \section{Open questions}\label{sec:open}
+
+By Theorems~\ref{thm:A} and~\ref{thm:F}, \eqref{c81} is necessary in each of the classes (R1)--(R5), and none of \eqref{c82}--\eqref{c86} is necessary in any of them. In particular, Theorem~\ref{thm:F} shows that \eqref{c84} is not necessary for weights that are positive almost everywhere, nor in the classes (R3), (R4) and (R5), and that \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} are not necessary in the class (R4). The question remains open for doubling weights (Problem~\ref{prob:doubling} below).
 
 The pair of Theorem~\ref{thm:C} fails (R4) only because $v^{-1}\notin L^1$. The following lemma shows that this is forced: a concentration of $w$ of size $a$ at scale $\delta$ near a point forces $\int v^{-1}\,dm\gtrsim a\log^2(1/\delta)$.
 
@@ -896,17 +1290,13 @@ More generally, Lemma~\ref{lem:O1} shows that if $H$ is bounded from $L^2(w^{-1}
 \[
 A\delta\log^2\frac1{2\delta}\le\frac{9\pi^3B^2}4\int_\T v^{-1}\,dm
 \]
-whenever $w\ge A$ on an arc of length $2\delta\le\frac12$, wherever this arc is located. So in the class (R4) the weight $w$ cannot have concentrations of the kind that produce the failures in Theorem~\ref{thm:C}, and a counterexample to the necessity of \eqref{c82}, \eqref{c83}, \eqref{c85} or \eqref{c86} in this class would need a different mechanism; multi-scale constructions, like the Cantor pair, seem to be needed.
+whenever $w\ge A$ on an arc of length $2\delta\le\frac12$, wherever this arc is located. So in the class (R4) the weight $w$ cannot have concentrations of the kind that produce the failures in Theorem~\ref{thm:C}. In Theorem~\ref{thm:F} the mechanism is different and uses many scales: \eqref{c82} and \eqref{c86} fail because the $N$-th copy of the Cantor pair has atoms of $N$ generations, and \eqref{c83} and \eqref{c85} fail because of a logarithmic integral over the scales between $\lambda_N\eps_N$ and $\lambda_N$ at a single atom (Section~\ref{sec:F}).
 
-\begin{problem}\label{prob:84}
-Let $w$, $v$ be weights with $w>0$ and $v>0$ almost everywhere, such that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$. Must $\|H_0\|_{L^2(w^{-1})\to L^2(v)}$ be finite? The same question in the classes (R3), (R4) and (R5), and for doubling weights.
+\begin{problem}\label{prob:doubling}
+Let $w$, $v$ be doubling weights, in the sense defined before Corollary~\ref{cor:nodoubling}, such that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$. Must $\|H_0\|_{L^2(w^{-1})\to L^2(v)}$ be finite? Must \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} hold?
 \end{problem}
 
-\begin{problem}\label{prob:R4}
-Let $w$, $v$ be weights with $w^{\pm1},v^{\pm1}\in L^1$, such that $H$ is bounded from $L^2(w^{-1})$ to $L^2(v)$. Must \eqref{c82}, \eqref{c83}, \eqref{c85} and \eqref{c86} hold? The same question for doubling weights.
-\end{problem}
-
-We record what the results above say about Problem~\ref{prob:84}. By Theorem~\ref{thm:B}(ii), at least one of the weights of a counterexample must be unbounded. By Proposition~\ref{prop:infwv}, it must violate \eqref{c82} or \eqref{c83}, or have $\inf_\D wv=0$. By Proposition~\ref{prop:separated}, the supports of $w$ and $v$ cannot lie in disjoint closed arcs, and in Theorem~\ref{thm:D} they interlace at all scales. The weights of Theorem~\ref{thm:D} vanish on intervals, so they are not doubling. A natural approach is to add a small positive function $U$ to both weights of Theorem~\ref{thm:D}. Writing $f=f\frac w{w+U}+f\frac U{w+U}$, one sees that $H$ is bounded from $L^2((w+U)^{-1})$ to $L^2(v+U)$ as soon as it is bounded for the four pairs $(w,v)$, $(w,U)$, $(U,v)$ and $(U,U)$. So one needs bounds for the cross pairs $(w,U)$ and $(U,v)$, with $U$ small enough near the atoms for the lower bound of Proposition~\ref{prop:H0lower} to survive. We have not carried this out.
+We record what the results above say about Problem~\ref{prob:doubling}. By Theorem~\ref{thm:B}(ii), at least one of the weights of a counterexample to the necessity of \eqref{c84} must be unbounded, and by Proposition~\ref{prop:infwv} such a pair must violate \eqref{c82} or \eqref{c83}, or have $\inf_\D wv=0$. The weights of Theorem~\ref{thm:D} vanish on intervals, so they are not doubling. The first weight of Theorem~\ref{thm:F} is not doubling either: by Corollary~\ref{cor:nodoubling}, no pair obtained by adding one function to both weights of Theorem~\ref{thm:D} has a doubling first weight and $H$ bounded. The obstruction is Lemma~\ref{lem:dipsneeded}: the boundedness of $H$ forces the added function to be small on the arcs next to the smeared atoms, where the first weight of Theorem~\ref{thm:D} vanishes, while a doubling weight has comparable mass on adjacent arcs. So a counterexample for doubling weights, if there is one, cannot be obtained from the pair of Theorem~\ref{thm:D} in this way.
 
 \subsection*{Acknowledgments}
 This work was done with Grok Bot and Cursor agents.
