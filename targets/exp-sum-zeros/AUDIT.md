@@ -13,7 +13,7 @@ n−1 zeros; (P′) with δ ≈ 0.15 for discs near the cluster). Numerics: smal
 
 ## Blind reconstructions (level 1)
 - Blind A, launched 18:05 PT (bc-f8d21dea…, `blind_A.md`): A1, A4, A5, A6′. Pending.
-- Blind B, launched 18:05 PT (bc-b5f6f7ca…, `blind_B.md`): B1 = A6 (radius 0.26, RMS form), B2 = A6s (n/40), B3 = A7 (optional).  Finished 18:47 PT: **all VALID (level 1)**; constants checked by interval arithmetic in `code_blindB/`.
+- Blind B, launched 18:05 PT (bc-b5f6f7ca…, `blind_B.md`): B1 = A6 (radius 0.26, RMS form), B2 = A6s (n/40), B3 = A7 (optional).  Finished by 18:48 PT: **all VALID (level 1)**; constants checked by interval arithmetic in `code_blindB/`.
   B1 VALID with a better radius: by HCIZ, n points are common zeros only if G = E_U exp(i·tr(XUΛU*)) = 0; averaging over SU(n) instead of U(n)
   (same law of UΛU*), with log-Sobolev/Poincaré constant 2/n for the HS metric, gives |G − 1| ≤ (10/3)s²√(1 + e^{16s²}) < 1 for s ≤ 0.3358, so every
   disc of radius 0.3358 (hence 0.26) contains ≤ n − 1 zeros. (With the Meckes–Meckes U(n) constant this crude bound reaches only 0.224; the
