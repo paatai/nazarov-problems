@@ -158,7 +158,9 @@ Sixteen items.
 ## Status
 Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statements beyond the verified list: items 1–16 above.
 
-**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 87c6befd…, main.pdf md5 a5513437…, 18 pp.).
+- Every required change of both audits is applied (audit 1 R1, R2; audit 2 R1, R2), and the optional ones except audit 1 O1.
+- The θ = 1 case of the oscillation theorem is not claimed.
 - Current files: `main.tex` md5 87c6befd1bd1d5ab6cb8d255850fbe0d, `main.pdf` md5 a551343778518a9202aa30bf12eb61cb (18 pp.).
 
 ## Audits
@@ -177,4 +179,7 @@ Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statemen
   heuristic wording; "in L²"), R2 (l. 56: (85) → (86) in the journal-numbering sentence); optional O1–O5.
 - 2026-12-07 08:11 PT: revision round 1 applied by the coordinator (all required changes; optional changes except audit 1 O1); see `REVISIONS.md`.
   Re-reviews by both auditors launched.
+- 2026-12-07 08:17 PT: re-reviews (round 1): paper audit 2 **PASS** (its R1, R2, O1, O3–O9 applied; audit 1's changes correct; journal numbering
+  (85) → (86) and Remark 2 on p. 237 confirmed against the journal text; clean build; PDF matches the logged md5); paper audit 1 **PASS** (its R1, R2,
+  O2–O5 applied; Remark 8.2's new statements correct; clean build). Paper marked FINAL.
 

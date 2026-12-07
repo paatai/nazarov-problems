@@ -13,17 +13,16 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 47
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 48
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (27, version 2), haar-lp-two-weight (16),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), schwartz-interpolation (20),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), rough-burgers (18), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
 - convex-body-domination (N032): writer running (bc-d629d018…).
-- lattice-lebesgue (N223): paper written (15 pp., 07:48 PT; 17 beyond-the-list items); paper audits 1, 2 running (bc-97987381…, bc-37e3fb48…).
-- rough-burgers (N170): paper (18 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: wording at l. 221 and l. 505; journal numbering; optional notes); re-reviews running.
+- lattice-lebesgue (N223): paper written (15 pp.); paper audit 1 PASS WITH MINOR REVISIONS (08:17 PT; R1–R4; ledger corrections p. 38 and (6.1) confirmed); audit 2 running (bc-37e3fb48…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -128,7 +127,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   solutions = inner functions through the parabola map (bounded ⇒ constant), uniqueness for small oscillation and in the Oleinik class (every
   L^p datum), reduction of the class bounded for t > 0 to Lemma M (open). Literature: V known formally as the steady inviscid
   Michelson–Sivashinsky flame slope (Thual–Frisch–Hénon 1985; Joulin–Denet 2008); non-uniqueness and the classification new AFAWCT.
-  Paper written (18 pp.); paper audits running.
+  Paper FINAL (18 pp.).
 
 ## Eleventh wave (launched 08:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - sphere-skeletons (P037-Q7 / N069, skeletons of the gradient flow for N uniform points on the sphere): running (bc-9c8a7c9d…).

@@ -148,9 +148,15 @@ It computes:
 - the single-point additions to Q_N inside [−N/2, 3N/2)², N = 8, 12, grid factor 16.
 
 ## Status
-**Paper audits 1 and 2 running.**
+**Paper audit 1: PASS WITH MINOR REVISIONS (R1–R4; O1–O8). Paper audit 2 running. Revisions after audit 2.**
 
 ## Audits
 - 2026-12-07 07:48 PT: paper audit 1 (bc-97987381…) and paper audit 2 (bc-37e3fb48…) launched (time box ~3 h). Blind checks of the statements beyond
   the verified list, derived before reading the paper's proofs: audit 1 items 1–9; audit 2 items 10–17. Both also check the two ledger
   corrections reported by the writer (Liflyand item 4.2 on p. 38; Liflyand (6.1) two-sided lnⁿN for polyhedra).
+- 2026-12-07 08:17 PT: paper audit 1 (bc-97987381…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** No mathematical error. Items 1–9: eight VALID,
+  item 3 (Corollary 2.6) VALID WITH FIXES; item 9 (Lemma 6.1) holds also for composite q. Proofs follow the verified arguments with all fixes;
+  `example_o.py` byte-identical; both ledger corrections hold (quote on p. 38; Liflyand (6.1) two-sided lnⁿN); clean build. Required R1
+  (Corollary 2.6: "if W is bounded"), R2 (after Corollary 1.6: (H) asserted only in ξ, may fail in other directions), R3 (Table 1: 6.29 → 6.28,
+  16.01 → 16.00), R4 (Travaglini's theorem assumes the origin in the interior and credits Podkorytov 1981); optional O1–O8.
+

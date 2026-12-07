@@ -1,7 +1,7 @@
 # AUDIT_paper_2 — paper/lattice-lebesgue (paper auditor 2, independent)
 
-**Status: IN PROGRESS (started 2026-12-07 15:48 UTC; save 2 at ~16:45 UTC). Duty 1 done (items 10–17); core proofs, wording,
-citations and build pending.**
+**Status: IN PROGRESS (started 2026-12-07 15:48 UTC; save 1 15:5x, save 2 16:00, save 3 16:20 UTC). Duties 1, 2 and 4 done;
+wording (Duty 3), build (Duty 5) and verdict pending.**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
 
@@ -117,13 +117,88 @@ single-threaded, 9 s): **output identical to `code/example_o.txt`**.
   paragraph's convention suggests. → R-fix.
 
 ## Duty 2 — The verified core as written
-(pending)
+
+Read line by line against `targets/lattice-lebesgue/constructor_A.md` §§2–8, with the fix list of `AUDIT.md` (F1–F7, L1–L4 from the
+hostile audit; ε ≤ 1 and bounded line subsets from blind A; C4.1 from blind B). **No error found; every listed fix is applied.**
+
+- **§2 (tools).** MPS (Theorem 2.2) is stated exactly as in [Ha, Thm 1.1] and [JS, Thm B] (integers a₁ < … < a_m, complex u_j); C₀ ≤ 1 from
+  m = 1; (2.1) via Σ_{j≤m} 1/j ≥ ln(1 + m). Hanson (Theorem 2.3) = [Ha, Thm 1.2] (ranks j over the nonempty fibres in increasing order);
+  the one-line proof (MPS for fixed y with u_j = F_{A_{m_j}}(y), then Fubini) is Hanson's. Lemma 2.4: the rank of level m₀ + i is ≤ i + 1.
+  Corollary 2.6 (Kronecker substitution): φ injective for |d_j| < M; ∫₀¹P(γ_M) = ∫P for frequencies with 2max|h_j| < M; Fejér
+  approximation; cube count M′ⁿ and ln(1 + M′ⁿ) ≥ n ln M′ — all correct ("standard", L3). Lemma 2.7: (a) closed and open intervals;
+  (b) {ξ·k = m} = k_m + ℤτ with |τ| = |ξ|, so open segments are allowed (F2); (c) i + 1 ≤ t + 2 ≤ 3t on [i − 1, i], t ≥ 1. Lemma 2.8: annihilator
+  Γ*/ℤⁿ of order q, orthogonality of characters, the dilation identity via Lemma 2.1(e); finite index only (L1). Lemma 2.1(c) (x ↦ Uᵀx,
+  completion of a primitive row by column operations) and (f) (1 + ln N) correct.
+- **§3 (Theorem 1.2, Corollary 1.3, Remark 3.1).** (i): b + Q_M ⊂ Λ with M = ⌊2λr/√n⌋; Λ − b ⊂ [−2λD − 1, 2λD + 1]ⁿ; CM ≥ 3λD ≥ 2λD + 1
+  (λD ≥ √n ≥ 1); M ≥ λr/√n ≥ max{1, N₀(C)}; λr/√n ≥ λ^{1/2} from λ ≥ n/r². (ii): Bertrand prime N/2 < p_i ≤ N with N ≥ max{4, 2p_{i−1} + 1};
+  ln N ≤ 2 ln p_i; coprimality gives ℤⁿ ∩ p_iZ = R_i \ p_iℤⁿ; |E_i| ≤ (4C + 1)ⁿ; W Borel, W \ [0,1)ⁿ null, ball of radius ⅓. (iii) and the
+  descent (product with {0, …, N − 1}, ln N ≥ ln 3 > 1) correct. Remark 3.1(a)–(c) correct.
+- **§4 (Proposition 4.1, Lemma 4.2, Corollary 4.3, Theorem 1.7).** D′ > ρ − ½ ≥ ρ/2, D′ ≥ 32; sections K_{w₁+s} contain (n−1)-balls of radius
+  ρs/D′; levels s ∈ (i − ½, i + 1); thresholds i₀ + 1 ≤ D′/32 + 2 ≤ D′ − 2 ≤ I, 1 ≤ ρi₀/(2D′b_{n−1}) < 2, ρI/(2D′b_{n−1}) ≥ 16ρ/b_n ≥ 16,
+  ln^n 2 ≤ ½ ln^n x for x ≥ 16; constant C₀a_{n−1}/(6n) = a_n. Theorem 1.7: K = λUW₋ + Ub ⊃ B̄(x₀, λρ₁), ρ₁ = r₁/‖U⁻¹‖; A_m = ℤ^{n−1} ∩ K_m for
+  m < x_{0,1} because points of W at those levels lie in W₋; second threshold via λρ₁/b_n ≥ λ^{2^{−1/n}}. The constant a_n/2 agrees with the
+  hostile audit; uniformity in b is credited to DEKL (1.10) (L2).
+- **§5 (Theorem 1.5, Lemma 5.2, Corollary 1.6, Remark 5.4).** Theorem 1.5: only fibre cardinalities are used (Lemma 2.7(b)); i_* ≥ 1;
+  I ≥ s₀λ/2; I/i_* ≥ (λ/X)^{1/γ} ≥ λ^{1/(2γ)} ≥ 3; ln²2 ≤ ln²λ/(8γ²) from λ ≥ 9^γ and ln²3 ≥ 2 ln²2; final constant C₀²/(48γ); λ₀ as in F1.
+  Sector lemma: |ψ₀| ≤ π/2 − α, cos ψ > sin(α/2), tan′ ≥ 1 — correct. Corollary 1.6: (a) θ ∈ [s/(2d), 2/3], κ = min{1, r/d}, s₀ = min{1, d/2};
+  (b) cone with vertex at the boundary point from the chart (F3(ii)), minimum of ξ·x on Ω̄ attained on ∂Ω, constants κ = min{1, α/|ξ|},
+  s₀ = min{1, ½|ξ|ρ sin(α/2)} with the strict inequality respected (F3(i)); (c) the polygon class of F4 and the sector argument (sets Y,
+  connectedness, W = cl int W); (d) (H) only in the direction ξ, with min{κ, 1} and min{s₀, 1} (F5, C4.1; the header says "in every primitive
+  direction in cases (a)–(c), and in the given direction ξ … in case (d)"). Remark 5.4(c) example checked (u₋ = −2 in direction (−1, 0);
+  sections are single points). Definition 5.3 is implied by Grisvard's Definition 1.2.1.1, and the proof of (b) uses only the chart at p.
+- **§6 (Lemma 6.1, Theorem 1.8, Corollary 1.9, Remark 6.2).** Hyperplanes without lattice points meet no residue class (F6); rank of
+  {v·k = 0} ≤ n − 1, so ≤ q^{n−1} classes per hyperplane and pq^{n−1} < qⁿ; Λ_N(W) ∩ (a + qℤⁿ) = ℤⁿ ∩ NW₀ ∩ (a + qℤⁿ), then Lemma 2.8 twice;
+  Corollary 1.9(iii) with 0 < ε ≤ 1 (used in q ≤ 2N^{1−ε}); bounded subsets in Remark 6.2(a) and in the example after Corollary 1.9 (blind A).
+- **§7 fixes.** F7(i) (line 539: "The closure of W_O meets the boundary of D only at the four tips, which are not in W_O"), F7(ii) (line 570:
+  "these norms are at least of the same order, and we have no upper bound for them"), F7(iii) (line 573: "equivalent to the following
+  restatement of (Q*₂)", with both directions) — applied. L4 is Remark 5.4(b).
+- **Rerun of `code/example_o.py`** (copy in /tmp, `OMP_NUM_THREADS=1`, about 9 s): output identical to `code/example_o.txt` (diff empty).
 
 ## Duty 3 — Wording versus status
 (pending)
 
 ## Duty 4 — Citations and quotations
-(pending)
+
+Sources were downloaded to `/tmp/llp_audit2/src` only (journal PDF of Liflyand; arXiv sources of Hanson, DEKL, Jaming–Saba; Crossref API).
+NP95 was read in the local, git-ignored copy `data/pdf/arch_kkr.tex`. Travaglini was read through the publisher's page text (the full
+PDF returned HTTP 403). Not obtained: MPS81 (JSTOR), Be77, Gr85, Ko81, Pe13, Yu79 (each is checked through Crossref and secondary sources).
+
+- **Liflyand quote and page.** The block quote in §1.1 is verbatim (word by word, including "[Y2]", "“all reasonable”", "This problem is
+  still open."). It is item 4.2 of §4, on **p. 38** of the 112-page article (the article's own page numbers). The paper's "p. 38" is
+  correct; p. 37 is wrong. [Y2] = Yudin, Mat. Zametki 25 (1979) 119–122 = [Yu79]. The normalisation of (1.1) matches the paper's.
+- **Liflyand (6.1)** (§6.1, p. 57) reads: "there exist two positive constants C₁ and C₂, C₁ < C₂, such that for each polyhedron E we have
+  C₁ lnⁿN ≤ ∫_{𝕋ⁿ}|Σ_{k∈NE} e^{ikx}| dx ≤ C₂ lnⁿN", then "Actually this was proved by Belinsky [Be2]; nothing new was added in later
+  publications [P3, Bb1]". So it is a two-sided lnⁿN bound for polyhedra, attributed to Belinsky, as the paper says. Li Theorems 1.1 (ball),
+  1.3 (smoothness [(n + 2)/2], nonvanishing principal curvatures at one point) and 6.1 (Podkorytov, convex sets with lnᵖN, p > 2) and the
+  Skopina asymptotics of §6 are described correctly. [Be2] bibliographic data = [Be77].
+- **Hanson** (arXiv:2003.01561 TeX; counter numbered within sections). Theorem 1.1 is MPS with complex coefficients. Theorem 1.2 is the
+  fibre inequality ∫|Σ_{a∈A}e(a·t)| ≥ C_MPS Σ_j (1/j)∫|Σ_{a*∈A₁*(a_{1,j})}e(a*·t)| over A₁ = {a_{1,1} < … < a_{1,n}}. That is the paper's
+  Theorem 2.3 with C₀ = C_MPS, and the paper's proof is Hanson's. Lemma 3.4 is the periodic-multiplier lemma; with K = 1_{s+Rℤ} it gives
+  one-dimensional coset restriction, so "for a one-dimensional form see [Ha, Lemma 3.4]" is accurate.
+- **Jaming–Saba** (arXiv:2311.17714v1). Theorem B (MPS) is stated for integers n₁ < … < n_N and complex a_k, with "C_MPS = 1/30 would do".
+  So the paper's "by [JS, Theorem B] one may take C₀ = 1/30" is accurate. Crossref shows a published version: Adv. Pure Appl. Math. 15 (2024),
+  no. 3, 12–76, doi:10.21494/ISTE.OP.2024.1173 (optional O-item).
+- **DEKL** (arXiv:1608.03451). (1.10) is "for all convex sets E ⊂ ℝ^d containing a ball with radius r ≥ 1, L(E ∩ ℤ^d) ≳ (ln(r + 1))^d",
+  credited to [31] = Yudin, Math. Notes 25 (1979) 63–65; it is uniform, with the constant depending only on d. That matches §1.2 and L2.
+  (2.62) is the Hardy–Littlewood inequality ½∫_{[−π,π)}|Σ_{γ=0}^N c_γe^{iγt}| dt ≥ Σ|c_γ|/(γ + 1) (via Zygmund). With normalised measure this is
+  Σ|c_j|/(j + 1) ≤ π‖f‖₁, exactly as in Remark 7.4. Proposition 2.16 and (2.62)–(2.67) are Yudin's fibre decomposition with the induction from
+  Rudin's book, so Remark 2.5 is accurate.
+- **NP95** §0. The setting is "a closed polygon (of very general nature: we assume it neither convex, nor connected; just bounded)". Item 1)
+  reads "for every polygon W, c(W) log²λ ≤ L_λ ≤ C(W) log²λ for large λ", introduced by "Let's recall what has been already known". The
+  paper's "recall the bounds" and "a larger class than ours" are accurate. Note that NP's general set-up assumes W contains the origin.
+- **Travaglini 1993.** A "summability polyhedral set" is a finite union of non-overlapping convex polyhedra with integer vertices
+  **containing the origin strictly in its interior**. Theorem 1 is the two-sided bound c₁ logⁿN ≤ ‖D_N‖₁ ≤ c₂ logⁿN, and it is introduced by
+  "The following theorem has been proved in [14]. Here we propose a different (perhaps more elementary) proof", where [14] = A. N. Podkorytov,
+  *Summation of multiple Fourier series over polyhedra*, Vestnik Leningrad. Univ. Math. 13 (1981), 69–77 (= [P2] of Liflyand). The lower bound
+  is derived from Yudin's argument localised at a vertex. The paper (lines 85 and 142) omits the origin hypothesis and credits the result to
+  Travaglini alone ("Travaglini … obtained"). The bound itself is right, and line 178 ("localisation at a vertex … appears in [Tr]") is
+  accurate. → R3.
+- **Crossref** (all eight DOIs in the bibliography resolve). Titles, journals, volumes, issues, pages and years agree with the bibliography
+  for DEKL17, Ha21, Ko81 (Math. USSR-Izv. 18 (1982) no. 2 205–225), Li06 (issue 1, pp. 1–112, 2006), MPS81 (113 no. 3, first page 613), Pe13,
+  Tr93 and Yu79. NP95 has no DOI; its English translation year 1996 (St. Petersburg Math. J. 7 no. 4 663–680) matches the citation in Ash,
+  J. Fourier Anal. Appl. 2009. Liflyand's own list gives "(1995)", which is the Russian year. Grisvard (Pitman 1985, MSM 24) is standard
+  bibliographic data, but Definition 1.2.1.1 was not re-read (book not accessible). The paper's description (graph y₂ < φ(y₁) in local
+  orthonormal coordinates) agrees with the standard statement.
 
 ## Duty 5 — Build and writing rules
 (pending)
