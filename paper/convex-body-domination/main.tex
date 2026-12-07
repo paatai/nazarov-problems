@@ -89,7 +89,7 @@ Let $T\colon L^\infty_c(\R^d)\to L^1_\loc(\R^d)$ be linear, acting on $\R^n$-val
 Tf(x)\in C\sum_{Q\in\cS}\cb{f}_Q\one_Q(x)\qquad\text{for a.e. }x\in\R^d.
 \end{equation}
 Here a series $\sum_QK_Q$ of compact sets with $\sum_Q\sup_{k\in K_Q}|k|<\infty$ denotes the set of all sums $\sum_Qk_Q$ with $k_Q\in K_Q$. Since $\cb{f}_Q$ lies in the ball of radius $\av{|f|}_Q$, the right side of~\eqref{e:pw} is defined at every $x$ with $\sum_{Q\in\cS}\av{|f|}_Q\one_Q(x)<\infty$, hence almost everywhere by Lemma~\ref{l:sparseL2}.
-\item Let $\Lambda\colon L^\infty_c(\R^d)\times L^\infty_c(\R^d)\to\R$ be bilinear, extended to $\R^n$-valued functions by $\Lambda(f,g)=\sum_{j=1}^n\Lambda(f_j,g_j)$, and let $1\le r,s<\infty$. Then $\Lambda$ satisfies $(\F^{r,s}_n)(C,\eta)$ if for all $f,g\in L^\infty_c(\R^d;\R^n)$ there is an $\eta$-sparse family $\cS$ with
+\item Let $1\le r,s<\infty$, and let $\Lambda$ be a bilinear form on $L^\infty_c(\R^d)\times L^\infty_c(\R^d)$, extended to $\R^n$-valued functions by $\Lambda(f,g)=\sum_{j=1}^n\Lambda(f_j,g_j)$. Then $\Lambda$ satisfies $(\F^{r,s}_n)(C,\eta)$ if for all $f,g\in L^\infty_c(\R^d;\R^n)$ there is an $\eta$-sparse family $\cS$ with
 \begin{equation}\label{e:form}
 |\Lambda(f,g)|\le C\sum_{Q\in\cS}|Q|\,\cb{f}_{L^r(Q)}\cdot\cb{g}_{L^s(Q)}.
 \end{equation}
@@ -263,7 +263,7 @@ M_V(AK)\,M^*_V(AK)\le C_0\log(m+1).
 \]
 \end{theorem}
 
-Theorem~\ref{t:MM} is the combination of the $\ell$-position of Figiel and Tomczak-Jaegermann~\cite{FTJ} and Lewis~\cite{Lew}, which bounds $M_V(AK)M^*_V(AK)$ by a constant multiple of the $K$-convexity constant of the normed space with unit ball $K$, with Pisier's estimate~\cite{Pis82} of the $K$-convexity constant of an $m$-dimensional normed space by a constant multiple of $\log(m+1)$; see~\cite[Chapters~2 and~3]{Pis89} for both steps. For $m=1$ the product equals $1$.
+Theorem~\ref{t:MM} combines two results. The first is the $\ell$-position, due to Figiel and Tomczak-Jaegermann~\cite{FTJ} and to Lewis~\cite{Lew}: for a suitable $A$, the product $M_V(AK)M^*_V(AK)$ is at most a constant multiple of the $K$-convexity constant of the $m$-dimensional normed space whose unit ball is $K$. The second is Pisier's theorem~\cite{Pis82} that this $K$-convexity constant is at most a constant multiple of $\log(m+1)$. See~\cite[Chapters~2 and~3]{Pis89} for both steps. For $m=1$ the product equals $1$ for every $A$.
 
 \begin{lemma}\label{l:frame}
 Let $Q$ be a cube, $F\in L^1(Q;\R^n)$, $K=\cb{F}_Q$, $V=\spn K$ and $m=\dim V\ge1$. Then $F(x)\in V$ for a.e.\ $x\in Q$, and for every invertible linear $A\colon V\to V$,
@@ -525,7 +525,11 @@ For $j\ge1$ there are at most $j$ pairs $(a,b)$ with $0\le a<N$, $b\notin[0,N)$ 
 \[
 \sum_{j\ge1}j\bigl(|\kappa(j)|+|\kappa(-j)|\bigr)\le1+\frac1{16\pi}\sum_{i\ge1}\frac{i+1}{i^3}=1+\frac{\zeta(2)+\zeta(3)}{16\pi}<1.06 .
 \]
-Multiplying by $s_k$ and using $s_kN=1$ gives the first claim. Summing over $k$, $\Lambda_H(f,g)\ge c_Hn-1.06\sum_{k\ge1}2^{-Lk}=c_Hn-\frac{1.06}{2^L-1}$, and $2^L-1\ge7$, $c_H\ge0.3712$ give the last inequality.
+Multiplying by $s_k$ and using $s_kN=1$ gives the first claim. Summing over $k$,
+\[
+\Lambda_H(f,g)\ge c_Hn-1.06\sum_{k\ge1}2^{-Lk}=c_Hn-\frac{1.06}{2^L-1},
+\]
+and $2^L-1\ge7$, $c_H\ge0.3712$ give the last inequality.
 \end{proof}
 
 \begin{remark}[Scalar sparse bounds for $\Sib$ and $H$]\label{r:scalar}
@@ -580,7 +584,7 @@ and $MF=M(|F|)$. By dominated convergence, $\varepsilon\mapsto T_\varepsilon F(x
 \sum_{k\ge0}\omega(2^{-k-1})\le D_\omega .
 \end{equation}
 
-\subsection{Vector-valued Calder\'on--Zygmund theory with constants independent of $n$}
+\subsection{\texorpdfstring{Vector-valued Calder\'on--Zygmund theory with constants independent of $n$}{Vector-valued Calderon-Zygmund theory with constants independent of n}}
 
 \begin{lemma}\label{l:annuli}
 For $x\in\R^d$, $r>0$ and $F\in L^1_\loc(\R^d;\R^n)$,

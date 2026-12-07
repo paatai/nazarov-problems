@@ -350,25 +350,46 @@ def skeleton(A, rng, eps=1e-6, tol=1e-10):
     mp = build_map(nd, orders, desc, N)
     res['ambiguous'] = 0
     if not mp['ok']:
-        # resolve near-ties (separatrices merging along a ridge) by the zero labels of the faces
-        cands = []
-        for v in range(M):
-            ds = orders[v]
-            k = len(ds)
-            for i in range(k):
-                d, e = ds[i], ds[(i + 1) % k]
-                gap = (ang[e] - ang[d]) % (2 * np.pi)
-                if k > 1 and gap < 2e-2:
-                    cands.append((v, i))
+        # resolve near-ties (separatrices merging along a ridge) by the zero labels of the faces:
+        # clusters = maximal runs of cyclically consecutive darts with angular gaps < tie
+        from itertools import permutations, product
         found = []
-        from itertools import combinations
-        for r in (1, 2):
-            for sub in combinations(cands, r):
-                oo = [list(o) for o in orders]
-                for v, i in sub:
-                    k = len(oo[v])
-                    oo[v][i], oo[v][(i + 1) % k] = oo[v][(i + 1) % k], oo[v][i]
-                m2 = build_map(nd, oo, desc, N)
+        for tie in (2e-2, 1e-1):
+            choices = []
+            for v in range(M):
+                ds = orders[v]
+                k = len(ds)
+                if k < 2:
+                    choices.append([ds]); continue
+                gaps = [(ang[ds[(i + 1) % k]] - ang[ds[i]]) % (2 * np.pi) for i in range(k)]
+                big = [i for i in range(k) if gaps[i] >= tie]
+                if not big:
+                    runs = [ds]
+                else:
+                    s0 = (big[0] + 1) % k
+                    rot = ds[s0:] + ds[:s0]
+                    g2 = gaps[s0:] + gaps[:s0]
+                    runs, cur = [], [rot[0]]
+                    for i in range(1, k):
+                        if g2[i - 1] < tie:
+                            cur.append(rot[i])
+                        else:
+                            runs.append(cur); cur = [rot[i]]
+                    runs.append(cur)
+                opts = [list(permutations(r)) for r in runs]
+                vs = []
+                for combo in product(*opts):
+                    vs.append([d for r in combo for d in r])
+                    if len(vs) > 2000:
+                        break
+                choices.append(vs)
+            total = 1
+            for c in choices:
+                total *= len(c)
+            if total > 20000:
+                continue
+            for combo in product(*choices):
+                m2 = build_map(nd, list(combo), desc, N)
                 if m2['ok']:
                     found.append(m2)
             if found:

@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - convex-body-domination (N032): writer running (bc-d629d018…).
-- lattice-lebesgue (N223): paper written (15 pp.); paper audit 1 PASS WITH MINOR REVISIONS (08:17 PT; R1–R4; ledger corrections p. 38 and (6.1) confirmed); audit 2 running (bc-37e3fb48…).
+- lattice-lebesgue (N223): paper (16 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: numerics rerun at grid factor 8, single-point minima 0.245/0.248; Travaglini/Podkorytov; wording); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
