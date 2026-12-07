@@ -549,3 +549,155 @@ the only version, v1); arXiv API records of [BBRSS] and [Ly]; the DOI handle reg
 - **O4** (l. 232). I could not check against [VW] the attribution "who proved it under the assumption that one of the spaces
   is nuclear". If it cannot be checked, write instead "The theorem goes back to Vogt and Wagner \cite{VW} (see also \cite{V77});
   in our application all three spaces are nuclear."
+
+---
+
+## Re-review (round 1)
+
+Re-reviewed on 2026-12-07 (finished 12:55 UTC).
+
+**Files.**
+- Current `main.tex` (md5 3fd4b061f80db89b2baa4704ecdea1f5, 985 lines) and `main.pdf` (md5 0b39d05307f189723c2973d69e16b929,
+  20 pp.), as stated in the request.
+- `STATUS.md` (md5 ced46c0b8915a70b24e74c6f52fe4b87, as recorded in `REVISIONS.md`) and `REVISIONS.md`, both read in full.
+- Referee 1's report: I read its verdict and its required and optional changes.
+
+**Method.**
+- I diffed the current `main.tex` against the version I refereed (md5 9390415e68e3c63ea84512611eef34ff).
+- The diff has exactly 11 hunks: l. 64, 106, 117, 196, 232, 333, 470, 650, the new Remark 8.2 (l. 846–857), l. 896, and the
+  bibliography entry [Pi] (l. 955–957).
+- These are exactly the changes listed in `REVISIONS.md`; no other line of the paper changed.
+- Line numbers below refer to the current `main.tex`.
+
+### Remark 8.2 (new): VALID
+
+Remark 8.2 (l. 846–857, label `rem:i-implies-iii`) claims that for a separated supercritical pair, clause (i) of Theorem 1.1
+implies clause (iii). I checked every step.
+
+1. **The map is well defined.** Clause (i) (l. 84) requires Σ_λ|f(λ)|ρ(a_λ) + Σ_μ|f̂(μ)|ρ(b_μ) < ∞ for every f ∈ 𝒮 and every
+   continuous seminorm ρ. For fixed ρ this says exactly that L_ρ f = ((f(λ)ρ(a_λ))_λ, (f̂(μ)ρ(b_μ))_μ) lies in ℓ¹(Γ). L_ρ is
+   linear.
+2. **The graph is closed.** Let f_n → f in 𝒮 and L_ρ f_n → z in ℓ¹(Γ).
+   - Convergence in ℓ¹ implies convergence of each coordinate.
+   - f ↦ f(λ) is continuous on 𝒮, and so is f ↦ f̂(μ), because the Fourier transform is continuous on 𝒮. Hence every coordinate
+     of L_ρ f_n tends to the corresponding coordinate of L_ρ f, so z = L_ρ f.
+   - 𝒮 is a Fréchet space and ℓ¹(Γ) is a Banach space, so the closed graph theorem makes L_ρ continuous.
+3. **Reduction to a single H_k norm.**
+   - By Lemma 3.4, the norms ‖·‖_{H_s} (s ≥ s₀) define the topology of 𝒮. So the continuous seminorm f ↦ ‖L_ρ f‖_{ℓ¹} is at most
+     a constant times the maximum of finitely many ‖·‖_{H_{s_i}}.
+   - By Lemma 3.2(b) (‖·‖_{H_s} ≤ √2‖·‖_{H_{s′}} for s₀ ≤ s ≤ s′), that maximum is at most √2‖·‖_{H_k} with k = max s_i ≥ s₀.
+   - This is the first display. The numbers k and C depend on ρ, which is harmless because ρ is fixed throughout.
+4. **Test functions.** With ‖f‖²_{H_k} = ∫(1+|x|^{2pk})|f(x)|²dx + ∫(1+|ξ|^{2qk})|f̂(ξ)|²dξ (the norm of 𝓗_{k,p,q}, cf. l. 394):
+   - g_λ(x) = e^{−π(x−λ)²} is in 𝒮, g_λ(λ) = 1 and |ĝ_λ(ξ)| = e^{−πξ²}. Using |y+λ|^r ≤ 2^r(|y|^r + |λ|^r),
+     ‖g_λ‖²_{H_k} = ∫(1+|y+λ|^{2pk})e^{−2πy²}dy + ∫(1+|ξ|^{2qk})e^{−2πξ²}dξ ≤ C′²(1+|λ|)^{2pk}.
+   - h_μ(x) = e^{2πiμx}e^{−πx²} satisfies ĥ_μ(ξ) = e^{−π(ξ−μ)²}, with the normalization f̂(ξ) = ∫f(x)e^{−2πixξ}dx. So ĥ_μ(μ) = 1,
+     |h_μ(x)| = e^{−πx²}, and the same computation with the two integrals exchanged gives ‖h_μ‖_{H_k} ≤ C′(1+|μ|)^{qk}.
+   - C′ depends only on p, q and k.
+   - The λ-coordinate of L_ρ g_λ is ρ(a_λ), so ρ(a_λ) ≤ ‖L_ρ g_λ‖_{ℓ¹} ≤ CC′(1+|λ|)^{pk}. In the same way,
+     ρ(b_μ) ≤ CC′(1+|μ|)^{qk}.
+5. **Summation.** For z = (x,y) ∈ 𝔯(Γ), write (1+|λ|)^{pk} = (1+|λ|)^{−2p}(1+|λ|)^{p(k+2)}. Then
+   Σ_λ|x_λ|ρ(a_λ) ≤ CC′ Σ_λ(1+|λ|)^{−2p} · sup_λ(1+|λ|)^{p(k+2)}|x_λ|, and similarly for M with q.
+   - Adding the two gives the second display, with the factor σ_Γ.
+   - σ_Γ < ∞ is Lemma 3.10(a), which needs separation. This is the only place where separation is used, and it is why the
+     remark is restricted to separated pairs.
+   - The right-hand side is finite on 𝔯(Γ) and is dominated by one of the defining seminorms of 𝔯(Γ), namely the one with
+     integer exponent ⌈max(p,q)(k+2)⌉.
+6. **Conclusion.**
+   - Step 5 holds for every ρ, so the family (x_λa_λ, y_μb_μ) is absolutely summable in 𝒮. Since 𝒮 is complete, the series
+     R(x,y) converges absolutely in 𝒮.
+   - R is linear, and ρ(R(x,y)) is bounded by the right-hand side of the second display, which is a continuous seminorm of z.
+     So R is continuous.
+   - This is clause (iii) exactly as stated at l. 89. Only the summability part of (i) is used, not the reproducing formula.
+
+**Consequences.**
+- The new sentence at l. 106 is correct: complementedness gives (i) by Proposition 4.2, (i) gives (iii) by Remark 8.2, and (i)
+  together with (iii) makes TR a continuous projection onto X, as stated at the beginning of l. 106.
+- Hence the sentence of the abstract (l. 44) that claims, for separated pairs, the equivalence with (i) alone is now proved in
+  the body. Referee 1's R4 is resolved by its option (b).
+- The remark does not conflict with the footnote of [CR] (TeX l. 981–983). That footnote concerns expansions that converge in 𝒮
+  without being absolutely convergent. Clause (i) asks for absolute convergence under every continuous seminorm, and that is
+  what makes the closed-graph map ℓ¹-valued.
+- In the PDF the remark is numbered Remark 8.2, and the reference at l. 106 resolves to "Remark 8.2".
+- `STATUS.md` records the remark as new and awaiting both referees (table row l. 86, item 15 at l. 133–134). For my part it is
+  confirmed.
+
+### (a) Required changes of both reports
+
+| Change | Where | Status |
+|---|---|---|
+| My R1 | l. 650, Remark 5.5 | Applied verbatim. The PDF shows the changes labelled (1), (2), (3) directly after the sentence. |
+| My R2 | `STATUS.md` | Applied. N = ((2s′−1)max(p,q)+1)/2 at l. 63 (table) and l. 111 (item 7). No ceiling remains in the file. |
+| Referee 1's R1 | l. 196, proof of Lemma 2.2 | Applied, with one added clause. Correct, see below. |
+| Referee 1's R2 | l. 232, after Theorem 2.5 | Applied verbatim. Checked in the original source, see below. |
+| Referee 1's R3 | l. 117 | Applied verbatim. Consistent with l. 106. |
+| Referee 1's R4 | l. 106 and Remark 8.2 | Applied by option (b). VALID, see above. |
+
+- **Referee 1's R1, the added clause.** The added clause "since every element of G′ has the form y∘A, both properties pass from
+  F to G" is correct.
+  - For z ∈ G′ we have z = (z∘A^{−1})∘A.
+  - Since A is onto, the dual norm of y∘A with respect to ‖A·‖_k is sup{|y(Ag)| : ‖Ag‖_k ≤ 1} = ‖y‖*_k.
+  - The clause completes the argument and adds no claim.
+- **Referee 1's R2, checked in the original.** I read Vogt–Wagner, Studia Math. 67 (1980), p. 226, in the publisher's CC-BY
+  scan (downloaded to `/tmp` and deleted after reading).
+  - Satz 1.4 reads: "Sei 0 → E → G →^q F → 0 eine exakte Sequenz nuklearer (F)-Räume, E habe die Eigenschaft (Ω). Sei H
+    abgeschlossener Unterraum von s und φ ∈ L(H,F). Dann existiert ein ψ ∈ L(H,G), so daß φ = q∘ψ."
+  - Combined with [V77], this gives the splitting. If F is nuclear with (DN), then F is isomorphic to a closed subspace H of 𝔰.
+    Take φ to be that isomorphism; then ψ∘φ^{−1} is a right inverse of q.
+  - So the new text at l. 232 is accurate, and it resolves my O4.
+
+### (b) The other changes
+
+- **My O1, first half only (l. 896).** "Bounded, up to a constant, by the cutoff quantity N_τ(u)" is exactly the inequality of
+  Theorem 6.2. It adds no claim.
+- **My O2 (l. 333) and O3 (l. 64).** Applied verbatim.
+- **Referee 1's O1 (the N in `STATUS.md`).** This is the same as my R2, and it is done.
+- **Referee 1's O2 (l. 470 and [Pi]).** The sentence is correct.
+  - X_s = T(H_s) by definition (l. 407). Theorem 3.7 gives c_s‖u‖²_{H_s} ≤ ‖Tu‖²_{ℓ_s} ≤ C_s‖u‖²_{H_s}, and Lemma 4.1(b) says
+    that X_s is closed. So T maps H_s isomorphically onto X_s.
+  - Because T is injective, decompositions of Tu in (X_{k₀}, X_m) correspond to decompositions of u in (H_{k₀}, H_m). So the two
+    K-functionals agree up to constants.
+  - By Lemma 4.1(c), X_{k₀} ∩ ℓ_m = X_m. So with S = X_{k₀} one has (S ∩ ℓ_{k₀}, S ∩ ℓ_m) = (X_{k₀}, X_m), and Definition 4.4
+    becomes Pisier's K-closedness, up to constants.
+  - The [Pi] data agree with Crossref: G. Pisier, Pacific J. Math. 155 (1992), no. 2, 341–368, the same title, and
+    doi:10.2140/pjm.1992.155.341.
+  - The entry is in correct alphabetical order, after [PST].
+- **No other new claims.** The only new mathematical statements are Remark 8.2 with its pointer at l. 106, and the Pisier sentence.
+  Both are verified above.
+
+### (c) Declined items
+
+- **Second half of my O1.** This was the reverse bound N_τ(u) ≤ 2^{(1+max(p,q)m)/2}K. The reviser declined it in order not to add a
+  statement. This is sound: the change was optional, and the wording kept is accurate without it.
+- **My O4.** Superseded by referee 1's R2, which settles the attribution against the original (confirmed above). This is sound.
+- **Referee 1's R4, option (a).** It was not taken; option (b) was taken instead. Referee 1 allowed either option.
+
+### (d) Build, PDF, metadata, writing rule
+
+- **Build.** I copied `main.tex` to `/tmp/audit2/rr1/build/` and ran three `pdflatex -interaction=nonstopmode` passes, all exit 0.
+  - The log of pass 3 has no LaTeX or package warning, no undefined reference or citation, no overfull or underfull box, and no
+    rerun request. The only matches are the package names `infwarerr` and `rerunfilecheck`.
+  - The output has 20 pages.
+- **Committed PDF.** The `pdftotext -layout` output of the committed `main.pdf` is identical to that of the rebuilt PDF (0 diff
+  lines), so the committed PDF is current.
+- **Metadata.** `pdfinfo` gives, for both PDFs: Title "Schwartz-convergent Fourier interpolation for all supercritical pairs",
+  Author "Curated by Paata Ivanisvili", empty Creator and Producer, 20 pages. Line 5 (`\hypersetup`) and line 39 (the author line)
+  are unchanged.
+- **Writing rule.** The only company or product names in `main.tex` are in the standard closing line (l. 931, under the unnumbered
+  Acknowledgments heading at l. 930). It is unchanged and is not reproduced here.
+- **Hygiene.** There are no auxiliary files in the paper directory. I removed my `/tmp` build auxiliaries afterwards.
+- **This round.** I wrote only this section, did not edit `main.tex` or `main.pdf`, and ran no git write command.
+
+### Optional note (not required)
+
+- At l. 117, "is equivalent to" could read "is, for separated pairs, equivalent to".
+  - [CR, Corollary 4.2] is formulated with 𝔰 ⊕ 𝔰, which coincides with 𝔯(Λ⊔M) for separated pairs (Remark 3.11).
+  - The paragraph at l. 106 already states the equivalence this way, so the sentence is not misleading in context.
+
+### Verdict (round 1)
+
+**PASS.**
+- Remark 8.2 is VALID: the closed-graph argument is complete and rigorous, and it needs no change.
+- Every required change of both reports is applied correctly and completely. The other changes are correct and add no claim
+  beyond Remark 8.2 and the Pisier sentence, both verified. The declined items are soundly reasoned.
+- The build is clean, the committed PDF is current, and the metadata and writing rule comply.
+- No required change remains.

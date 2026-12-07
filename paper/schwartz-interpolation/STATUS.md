@@ -216,4 +216,8 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   R1 (l. 650) and R2 (STATUS.md ceiling removed). Optional: audit 1 O1, O2 (Pisier credit at l. 470, new [Pi]) and audit 2 O2 (l. 333), O3 (l. 64)
   applied; audit 2 O1 applied in part (l. 896, wording only); audit 2 O4 superseded by audit 1 R2. main.tex md5 3fd4b061f80db89b2baa4704ecdea1f5,
   main.pdf md5 0b39d05307f189723c2973d69e16b929 (20 pp.). Awaiting confirmation by both referees.
+- 2026-12-07 04:52 PT: paper audit 2 re-review (round 1, main.tex md5 3fd4b061…): **PASS** — Remark 8.2 VALID (separation is used only where the sum
+  σ_Γ must be finite; clause (i) alone gives complementedness, as the abstract claims); all required changes of both reports applied correctly;
+  Vogt–Wagner Satz 1.4 checked in the original; clean three-pass build (20 pp.), PDF current, metadata and writing rule fine. Optional: l. 117
+  could say "for separated pairs". Paper audit 1 re-review pending.
 
