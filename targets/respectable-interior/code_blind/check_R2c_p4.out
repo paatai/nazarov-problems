@@ -1,0 +1,2 @@
+p=4.0 (a,b)=(0.2,0.2) eps=1.0 r=0.98: M=32768, K=N=799;  ||H_U||=0.991237;  limits: dist->1.189207, ||H||<=1.184031
+    LB2term=1.224390  LB(rank-1 seed)=1.282733  LBopt=1.282733  UB=1.384163  HL=1.282733 (best-2nd 0.0e+00)  LBopt-HL=-2.11e-10  mean s2/s1 of dual G=0.000  mass of |f|^q near -1=0.493  [724s]

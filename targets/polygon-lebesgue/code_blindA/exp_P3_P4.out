@@ -5,3 +5,46 @@
   lam=   100000 I=  10.4503 target=   8.5497 diff= 1.9006 I/log^2=0.07884  (2/pi^3=0.06450)
   lam=  1000000 I=  14.2062 target=  12.3116 diff= 1.8946 I/log^2=0.07443  (2/pi^3=0.06450)
   lam= 10000000 I=  18.6448 target=  16.7574 diff= 1.8874 I/log^2=0.07177  (2/pi^3=0.06450)
+  lam= 30000000 I=  20.9553 target=  19.1197 diff= 1.8357 I/log^2=0.07070  (2/pi^3=0.06450)
+
+=== P3: alpha = [0; 1 x9, a, 1, 1, ...] with huge partial quotient a ===
+  a=1000: q_n=55, q_(n+1)=55034
+    lam=       55 I=  2.4488 P3-target=  1.0358 diff= 1.4130 | naive (2/pi^3)log^2=  1.0358
+    lam=      165 I=  3.1871 P3-target=  1.6038 diff= 1.5834 | naive (2/pi^3)log^2=  1.6816
+    lam=     1650 I=  4.8653 P3-target=  2.7942 diff= 2.0711 | naive (2/pi^3)log^2=  3.5403
+    lam=    16500 I=  6.5574 P3-target=  3.9845 diff= 2.5729 | naive (2/pi^3)log^2=  6.0830
+    lam=    55033 I=  7.4686 P3-target=  4.6073 diff= 2.8614 | naive (2/pi^3)log^2=  7.6857
+  a=100000: q_n=55, q_(n+1)=5500034
+    lam=       55 I=  2.4488 P3-target=  1.0358 diff= 1.4130 | naive (2/pi^3)log^2=  1.0358
+    lam=      165 I=  3.1872 P3-target=  1.6038 diff= 1.5834 | naive (2/pi^3)log^2=  1.6816
+    lam=     1650 I=  4.8662 P3-target=  2.7942 diff= 2.0720 | naive (2/pi^3)log^2=  3.5403
+    lam=    16500 I=  6.5689 P3-target=  3.9845 diff= 2.5844 | naive (2/pi^3)log^2=  6.0830
+    lam=   165000 I=  8.2703 P3-target=  5.1749 diff= 3.0954 | naive (2/pi^3)log^2=  9.3097
+    lam=  1650000 I=  9.9580 P3-target=  6.3653 diff= 3.5927 | naive (2/pi^3)log^2= 13.2203
+    lam=  5500033 I= 10.8578 P3-target=  6.9877 diff= 3.8701 | naive (2/pi^3)log^2= 15.5374
+
+=== P2 with smaller c: p/q = [0; 1 x6, A, 1 x k] ===
+  A=  10 q=   34026 c=0.0890 lam=     2126 I=  5.4426 target=  3.7867 diff= 1.6559
+  A=  10 q=   34026 c=0.0890 lam=    34025 I=  8.6711 target=  7.0235 diff= 1.6476
+  A=  10 q=   34026 c=0.0890 lam=   544416 I= 12.7626 target= 10.7559 diff= 2.0067
+  A=  10 q=  610570 c=0.0890 lam=    38160 I=  9.0133 target=  7.1787 diff= 1.8345
+  A=  10 q=  610570 c=0.0890 lam=   610569 I= 13.0757 target= 11.4480 diff= 1.6277
+  A=  50 q=  155186 c=0.0195 lam=     9699 I=  6.8943 target=  5.4356 diff= 1.4587
+  A=  50 q=  155186 c=0.0195 lam=   155185 I= 10.5445 target=  9.2149 diff= 1.3296
+  A=  50 q=  155186 c=0.0195 lam=  2482976 I= 15.1734 target= 13.4900 diff= 1.6834
+  A=  50 q= 2784690 c=0.0195 lam=   174043 I= 11.0152 target=  9.3925 diff= 1.6227
+  A=  50 q= 2784690 c=0.0195 lam=  2784689 I= 15.5109 target= 14.2046 diff= 1.3063
+  A= 300 q=  912436 c=0.0033 lam=    57027 I=  8.5616 target=  7.7359 diff= 0.8257
+  A= 300 q=  912436 c=0.0033 lam=   912435 I= 12.7156 target= 12.1488 diff= 0.5668
+  A= 300 q=16372940 c=0.0033 lam=  1023308 I= 13.3579 target= 12.3527 diff= 1.0052
+
+=== P2 for random p, q prime ===
+  q=    9973 p=    9423 c=0.05515 lam=q-1 I=  7.0136 target=  5.4685 diff= 1.5451
+  q=    9973 p=    6234 c=0.00562 lam=q-1 I=  6.1211 target=  5.4685 diff= 0.6526
+  q=    9973 p=    6823 c=0.02286 lam=q-1 I=  6.7107 target=  5.4685 diff= 1.2423
+  q=   99991 p=   89713 c=0.01936 lam=q-1 I=  9.8773 target=  8.5496 diff= 1.3277
+  q=   99991 p=   57824 c=0.07307 lam=q-1 I= 10.1225 target=  8.5496 diff= 1.5729
+  q=   99991 p=   77561 c=0.09269 lam=q-1 I= 10.1740 target=  8.5496 diff= 1.6244
+  q=  999983 p=  833637 c=0.01144 lam=q-1 I= 13.2369 target= 12.3116 diff= 0.9253
+  q=  999983 p=  225204 c=0.21388 lam=q-1 I= 13.9496 target= 12.3116 diff= 1.6381
+  q=  999983 p=   55531 c=0.00765 lam=q-1 I= 13.0371 target= 12.3116 diff= 0.7256

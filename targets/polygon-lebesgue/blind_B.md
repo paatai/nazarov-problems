@@ -314,8 +314,73 @@ changes $\theta$, by the reduction in §4). (T) gives $\|\beta_\Gamma\|_1=\frac2
 $$L_\lambda(W)=\frac{2}{\pi^3}(s+s')\log^2\lambda+o(\log^2\lambda).\qquad\square$$
 Vertical and horizontal sides are rational and enter only through $s$ (Lemma A).
 
-## 7. Numerical sanity checks (evidence only)
-(being filled in)
+## 7. Numerical sanity checks (evidence only — never used in the proofs)
 
-## 8. Comparison with [NP] and remarks
-(being filled in)
+Code: `code_blindB/polykernel.py` (chunked FFT; midpoint rule on $Q$ with oversampling 4; oversampling 8 changes the values by
+$\lesssim0.1\%$), `unit_tests.py` (edge formula vs quadrature to ~$10^{-14}$, also $10^{-7}$ from a line; lattice sets vs brute force),
+`run_triangle.py`, `run_polygon.py`, `fit_dtilde.py`. Columns: $L=L_\lambda$, $\widetilde{}=\iint_Q|\widetilde{\mathcal D}_\lambda|$, $R=\iint_Q|R_\lambda|$ from (3.1),
+"sep" $=\iint|\widetilde{\mathcal D}_\lambda-\Phi|-\iint|\widetilde{\mathcal D}_\lambda|-\iint|\Phi|$, "int" $=\iint|\Phi|-\sum_\Gamma\|\beta_\Gamma\|_1$ (all non-vertical sides),
+"tot" $=L-\iint|\widetilde{\mathcal D}_\lambda|-\sum_{\rm irr}\|\beta_\Gamma\|_1$.
+
+**Triangle $W_\alpha$, $\alpha=\frac{1+\sqrt5}2$** (Q1):
+
+| λ | L | ∬\|D̃\| | R | R/log λ | I_λ(α) | L−∬\|D̃\|−I_λ | (L−∬\|D̃\|−I_λ)/(log λ·loglog λ) | ∬\|D̃\|−(6/π³)log²λ |
+|---|---|---|---|---|---|---|---|---|
+| 8 | 4.0135 | 3.1602 | 2.4320 | 1.170 | 1.3685 | −0.515 | −0.338 | 2.323 |
+| 32 | 7.0761 | 5.7920 | 3.4228 | 0.988 | 2.0162 | −0.732 | −0.170 | 3.468 |
+| 128 | 11.2130 | 9.1834 | 4.5555 | 0.939 | 2.9683 | −0.939 | −0.123 | 4.628 |
+| 512 | 16.2544 | 13.3338 | 5.5115 | 0.884 | 4.1095 | −1.189 | −0.104 | 5.803 |
+| 1024 | 19.1652 | 15.6805 | 5.9970 | 0.865 | 4.7719 | −1.287 | −0.096 | 6.383 |
+
+The remainder of Proposition C is $\approx0.9\log\lambda$; the defect in (*) is $\approx-0.19\log\lambda$; $\iint|\widetilde{\mathcal D}_\lambda|-\frac6{\pi^3}\log^2\lambda$ grows like
+$0.84\log\lambda$ (consistent with the $O(\log\lambda)$ of Lemma A).
+
+**Triangle with two irrational sides** (vertices $(0,0),(1,0),(x_2,\phi x_2)$, $x_2=\sqrt2/(\phi+\sqrt2)$; slopes $0,-\sqrt2,\phi$):
+
+| λ | L | ∬\|D̃\| | R/log λ | sep | int | tot | tot/log λ |
+|---|---|---|---|---|---|---|---|
+| 16 | 4.7405 | 3.8589 | 0.832 | −0.983 | −0.767 | −0.351 | −0.127 |
+| 64 | 8.3887 | 6.7309 | 0.742 | −1.342 | −1.134 | −0.752 | −0.181 |
+| 256 | 13.1332 | 10.3461 | 0.706 | −1.684 | −1.446 | −1.075 | −0.194 |
+| 1024 | 19.1157 | 14.7233 | 0.691 | −2.027 | −1.707 | −1.303 | −0.188 |
+
+**Quadrilateral with four irrational sides, no two parallel** (vertices $(0,0)$, $(1,-1/\phi)$, $(1.5,-1/\phi+\frac{1+\sqrt2}2)$, $(0.6,0.6\phi)$;
+slopes $-1/\phi,\ 1+\sqrt2,\ -0.42416\ldots,\ \phi$; two lower and two upper sides):
+
+| λ | L | ∬\|D̃\| | R/log λ | sep | int | tot | tot/log λ |
+|---|---|---|---|---|---|---|---|
+| 16 | 6.1604 | 4.9161 | 0.466 | −0.803 | −1.542 | −1.940 | −0.700 |
+| 64 | 11.1392 | 8.4420 | 0.416 | −1.169 | −2.411 | −2.887 | −0.694 |
+| 256 | 17.8418 | 12.9611 | 0.417 | −1.469 | −3.304 | −3.836 | −0.692 |
+| 1024 | 26.3336 | 18.4726 | 0.398 | −1.711 | −4.131 | −4.652 | −0.671 |
+
+In both polygons the interaction defect between different slopes is $\approx-0.25\log\lambda$ resp. $\approx-0.6\log\lambda$ (a vanishing fraction of
+$\log^2\lambda$; the proof gives $O(\log^{3/2}\lambda)$), and the total defect of Theorem 6.1(b) is $O(\log\lambda)$ in this range. The 2-D
+integrals $\iint_Q|B_\Gamma|$ agree with the 1-D norms $\|\beta_\Gamma\|_1$ to 3–4 digits (grid check). These runs do not test (T).
+
+## 8. Comparison with [NP]; remarks; weak points
+
+1. *[NP] §1 (derivation of (*)).* Same mechanism as Proposition C specialised to $W_\alpha$ (semi-discrete kernel $S_1$, integration by
+   parts in $n$, sawtooth series), and the same separation at $|s|=1/\log\lambda$. Differences: I use the closed-interval Euler–Maclaurin
+   formula with $\psi$ (symmetric in the two endpoints), which handles every polygon, exceptional columns and lattice points on lower
+   sides; [NP]'s draft has two harmless sign slips. The input "$I_\lambda=O(\log^2\lambda)$" that [NP] call well known is proved in their §3;
+   it is (D2) here (uniform in $\alpha$ and in the shift).
+2. *[NP] §2 (5) and §3.* My (D4)–(D5) are their weak-type/concentration argument, extended to shifted sums; the only new point is
+   the bookkeeping of the carries $\kappa_j$ (the "several Dirichlet kernels in the error term" mentioned in [NP] §6).
+3. *[NP] §6 outline.* [NP] use trapezoids under each side relative to a horizontal line; their identity
+   $\chi_W=\sum\varepsilon(\Gamma)\chi_{T(\Gamma)}+\sum_{\varepsilon(\Gamma)=-1}\chi_\Gamma$ ignores the vertical segments over vertices where closed trapezoids
+   overlap — harmless (1-D Dirichlet kernels), and handled here by the exceptional columns $X$. Their separation of different slopes
+   via (5) and the shear inequality is exactly Lemma F + (F5) (same constant $\frac{1+|\alpha'-\alpha''|}{|\alpha'-\alpha''|}$). Their treatment of
+   *parallel* sides (invariant means $\mathcal M_\alpha$, Proposition 2) is not needed for Q3 and was not reconstructed.
+4. *[NP] §0 item 2 (continuous kernel, attributed to earlier work).* Lemma A proves it, with error $O(\log\lambda)$, for polygons without
+   parallel sides.
+5. *By-product.* Theorem 6.1(b) holds for **all** slopes (Liouville ones included): for a polygon without parallel sides the
+   existence of $\lim L_\lambda/\log^2\lambda$ is equivalent to the existence of $\lim\sum_{\rm irr}\|\beta_\Gamma\|_1/\log^2\lambda$, and it reduces the
+   polygon question entirely to 1-D shifted sums. With [NP] Prop. (4) (when its proof is redone for shifted sums) this is
+   consistent with non-existence for slopes of exponent $>2$; not claimed here.
+6. *Weak points for an auditor.* (i) (F6) rests on Kolmogorov's theorem (classical; the passage to measures is written out).
+   (ii) The polygon class of §1.1 (regular closed, no vertex inside a side). Lower-dimensional appendages would add 1-D sums along
+   segments, $O(\log\lambda)$ in $L^1$ — not needed for Q1–Q3. (iii) Q3 uses (T) with its uniformity in $\theta$ (the shift
+   $\lambda\nu_\Gamma+\alpha_\Gamma m_0$ moves with $\lambda$); Q2 uses only the homogeneous case $\theta=0$, window $[0,\lambda]$. (iv) The constant
+   $2s/\pi^3$ of Lemma A uses that every side has its own sector; with parallel sides the sector of a direction is shared and the
+   constant changes ([NP] Prop. 2 I) — irrelevant for Q1–Q3 (a triangle never has parallel sides).
