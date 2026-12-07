@@ -14,3 +14,12 @@
 - Blind reconstruction A, level 1 (`blind_statements_A.md`: A1 = Thm 1, A2 = Cor. 1.1, A3 = Lemma 2, A4 = Thm 5 + Cor. 5.1): bc-71e7a647… →
   `blind_reconstruction_A.md`.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: B1 = Thm 4, B2 = Cor. 4.1, B3 = Thm 4′): bc-16ec5805… → `blind_reconstruction_B.md`.
+
+## Blind reconstruction A, level 1 (bc-71e7a647…, `blind_reconstruction_A.md`), finished 2026-12-07 06:28 PT — recorded by the coordinator
+From `blind_statements_A.md` only. **A1 (Theorem 1) VALID** ((b)⇒(a′): the ball contains a translate of Q_N with N ≍ λ; converse by
+Bertrand primes p_j and W = [0,1)ⁿ ∪ ⋃ p_j⁻¹(R_j \ Q_{p_j}), coprimality giving only O_C(1) extra points at scale p_j). **A2 (Corollary 1.1)
+VALID** (product with {0,…,N−1}). **A3 (Lemma 2) VALID** (characters of the annihilator; dilation x ↦ qx measure preserving). **A4 (Theorem 5 +
+Corollary 5.1) VALID** (a hyperplane meets ≤ q^{n−1} residue classes; q > p leaves a free coset; Bertrand q ≤ 2p_N; a translation-uniform
+convex-body bound proved by induction from Hanson's inequality, Yudin not needed). Minor caveats: read ε ≤ 1 in Corollary 5.1; in the
+example, the subsets of lines must be bounded (W bounded).
+

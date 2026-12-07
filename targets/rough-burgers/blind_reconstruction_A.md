@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (2026-12-07 ~14:55 UTC). Sections 0–3 (Lemma Q, A1, A2) written; A3 being written. Blind reconstructor A, level 1.
+STATUS: IN PROGRESS (2026-12-07 14:30 UTC). §§0–4 (Lemma Q, A1, A2, A3) written; numerics §6 and verdicts §7 being written; then self-audit. Blind reconstructor A, level 1.
 
 # Blind reconstruction A — target rough-burgers (claims A1–A3)
 
@@ -159,9 +159,11 @@ u^{t₀}(t) = w(t − t₀) with t − t₀ > 0 is bounded (Lemma W(iii)). So u^
 ### A2(c) — VALID (given the known facts)
 By the convention of `NOTE.md` §2, the KNS solution of (B) with datum V is S(·)V = u⁰. Concretely, by (S4) applied to the mean-zero
 datum −V, −S(·)V is the solution of KNS Theorem 5.3 for (79) with datum −V; KNS Theorem 5.3 asserts that it is real analytic for
-t > 0. (Independent route for t ≥ τ > 0: S(τ)V ∈ H¹ has mean zero, KNS Theorem 1.3 (α = ½, s > ½) gives a solution of (79) from
-−S(τ)V, real analytic in x for t > 0, smooth for t > 0 and in C([0,∞),H¹) by KNS Thm 3.1; by the uniqueness part of companion
-Lemma 4.1 and Prop. 4.2(a),(b) it equals −S(τ + ·)V.) Boundedness for t > 0 is Lemma W(iii) (quantitatively, KNS (96)).
+t > 0. (Independent route for t > τ > 0: S(τ)V ∈ H¹ (S3) has mean zero; KNS Theorem 3.1 (α = ½, s = 1, TeX l. 798–805) gives a
+solution v of (79) with datum −S(τ)V in C([0,∞),H¹) ∩ C((0,∞),C^∞), real analytic for every t > 0 by KNS Theorem 3.2 (TeX l. 808–810);
+−v is then a smooth solution of (B) for t > 0 (as in the proof of companion Lemma 2.6), so −v = U_{S(τ)V} by the uniqueness part
+of companion Lemma 4.1, and S(τ + t)V = S(t)S(τ)V = U_{S(τ)V}(t) by Prop. 4.2(a),(b).) Boundedness for t > 0 is Lemma W(iii)
+(quantitatively, KNS (96)).
 u^∞ ≡ V is unbounded at every time by A1(a). ∎
 
 ### Consequences stated in A2 — VALID
@@ -189,3 +191,40 @@ C([0,T];L^p) for every p < ∞. ∎ (This does not contradict KNS Theorem 1.2: i
 
 What A1–A2 do not touch: for t₀ > 0, u^{t₀} ∉ 𝒲^b_p(T) (unbounded on (0, min(t₀,T)]) and u^{t₀} ∉ ℰ(T) (V ∉ H^{1/2}, A1(b)); so
 Q-b, Q-E, Q-∞ are not addressed.
+
+## 4. Claim A3 — VALID
+
+Let u ∈ L²(𝕋) be real.
+
+**(ii) ⟹ (i).** From ½u² + H̃u = C, u² = 2C − 2H̃u ∈ L², so u ∈ L⁴. Λu and ∂_x(H̃u) have the same Fourier coefficients 2π|k|û(k), so
+in 𝒟′(𝕋): (½u²)_x + Λu = ∂_x(½u² + H̃u) = ∂_x C = 0. Integrating (ii) over 𝕋 and using ∫H̃u = 0: C = ½∫u².
+
+**(i) ⟹ (ii).** D := ½u² + H̃u ∈ L¹(𝕋) and D′ = 0 in 𝒟′(𝕋), so 2πik D̂(k) = 0, i.e. D̂(k) = 0 for k ≠ 0; by uniqueness of Fourier
+coefficients in L¹, D = D̂(0) a.e.
+
+**(iii) ⟹ (ii).** Constants satisfy (ii). Let I be a non-constant inner function and u = Im q(I*) (defined a.e. since I* ≠ 1 a.e.,
+(H5)). By Lemma Q(iv), Φ := q∘I ∈ H^p for every p < ∞ and Φ* = q(I*) ∈ ∂Ω a.e., i.e. Φ* = ½(1 + u²) + iu; in particular
+u ∈ ∩_{p<∞} L^p. Let G := i(1 − Φ) ∈ H². Then G* = u + i(1 − u²)/2, and (H2) gives (1 − u²)/2 = H̃u + Im G(0) = H̃u + 1 − Re q(I(0)), i.e.
+
+  ½u² + H̃u = C := Re q(I(0)) − ½,  and ∫u = Re G(0) = Im q(I(0)).
+
+**(ii) ⟹ (iii).** Let F(z) := û(0) + 2Σ_{k≥1} û(k) z^k ∈ H². Its boundary function has coefficients û(0), 2û(k) (k ≥ 1), 0 (k < 0),
+which are those of u + iH̃u; so F* = u + iH̃u a.e. Put P := iF + C + ½ ∈ H². By (ii), P* = iu − H̃u + C + ½ = ½(1 + u²) + iu ∈ ∂Ω a.e.
+By (H3), P is the Poisson integral of P*. If H = {w : Re(e^{iα}w) ≥ β} is a closed half plane containing Ω̄, then
+Re(e^{iα}P(z)) = ∫ Re(e^{iα}P*) P_z dm ≥ β. Ω̄ is closed and convex, hence the intersection of such half planes, so P(𝔻) ⊂ Ω̄.
+If P is constant, u = Im P* is constant. Otherwise P(𝔻) is open, so P(𝔻) ⊂ int Ω̄ = Ω, and I := q^{−1}∘P is an analytic non-constant
+map 𝔻 → 𝔻 (Lemma Q(i)). At a.e. ζ ∈ ∂𝔻, P(rζ) → P*(ζ) ∈ ∂Ω, and q^{−1}: Ω̄ → 𝔻̄ \ {1} is continuous (Lemma Q(iii)), so
+I(rζ) → q^{−1}(P*(ζ)) ∈ ∂𝔻. Thus |I*| = 1 a.e., I is inner, q(I*) = P* a.e., and u = Im P* = Im q(I*). (If u is non-constant, P and
+hence I are non-constant.)
+
+**Bounded solutions are constant.** Let u ∈ L^∞ satisfy (i) and suppose u is not constant. Then u = Im q(I*) with I non-constant
+inner, a := I(0). Given M > 0, pick δ ∈ (0,1) with V > M on (0,δ) (A1(a)), and let J = {e^{2πix} : 0 < x < δ}. On J, Im q = V > M
+(Lemma Q(ii)). By (H5), m({u > M}) ≥ m(I* ∈ J) ≥ δ(1−|a|)/(1+|a|) > 0 for every M, contradicting u ∈ L^∞. ∎
+
+**Examples.** I(z) = z: I*(x) = e^{2πix} and Im q(I*) = V by Lemma Q(ii). I(z) = z^n: I*(x) = e^{2πinx}, so Im q(I*) = V(nx) (V is
+1-periodic). Translates x ↦ V(x − a) come from I(z) = e^{−2πia}z.
+
+**By-products (proved above, not claimed in A3).** (1) By (H5), every non-constant stationary u ∈ L² has the distribution of Im q
+under P_{I(0)} dm; since P_a is bounded above and below, ∫ e^{c|u|} < ∞ iff c < π/2 for all of them (as for V). If I(0) = 0, u is
+equimeasurable with V. (2) C = ½∫u² = Re q(I(0)) − ½ and ∫u = Im q(I(0)); so stationary solutions with any mean exist
+(e.g. I(z) = (z − a)/(1 − āz) with a ∉ ℝ), consistent with the numerics of §6.

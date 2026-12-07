@@ -1,5 +1,23 @@
-STATUS: IN PROGRESS (started 2026-12-07 14:15 UTC). Done so far: §1 cited facts, Lemma 2.1, Theorem 1, numerics.
-Pending: Lemma 3.1/Theorem 2 write-up, §4, interpretation, literature, verdicts.
+STATUS: IN PROGRESS (started 2026-12-07 14:15 UTC). Done so far: §1 cited facts, Lemma 2.1, Theorem 1, numerics, main
+literature finding (§L below, preliminary). Pending: Lemma 3.1/Theorem 2 write-up, §4, interpretation, rest of literature, verdicts.
+
+## L (preliminary, saved early). Literature: the profile V and the parabola identity are PARTLY KNOWN (flame-front theory)
+The stationary equation of (B), $(\frac12u^2)_x+\Lambda u=0$, coincides after $u\mapsto-u$ with the steady inviscid Michelson–Sivashinsky (MS)
+equation for the flame slope ($u_t+uu_x=\Lambda u$ at $\nu=0$, anti-dissipative). In that literature:
+- Thual, Frisch, Hénon, J. Physique 46 (1985) 1485–1494, eqs. (4.9), (4.22): for small $\nu$ the steady periodic MS slope is approximated by
+  $u(x)=-\frac1{\pi^2}\int_{\mathbb R}\cot\frac{x-iy}2\ln\coth\frac{|y|}4\,dy$ (pole density $\frac1{\pi^2\nu}\ln\coth\frac{|y|}4$). I checked (`code_auditA/tfh_compare.py`,
+  and analytically: $\int_0^\infty\ln\coth\frac y4\,e^{-ny}dy=\frac{2O_n}n$) that this integral equals $-\frac2\pi\log\cot\frac x4=-V(\frac x{2\pi})$ exactly. TFH give
+  no closed form, and their asymptotic constant (4.23) "$\frac1{2\pi}$" is a slip (correct: $\frac2\pi$).
+- Joulin, Denet, Phys. Rev. E 78 (2008) 016315, arXiv:0806.4338, §IV eq. (35) and the sentence after it: "the TFH solution, eq. (32), has
+  $\pi\phi_x=-2\,\mathrm{sign}(x)\log|\cot x/4|$" — **the closed form of $-V$** (2π-periodic). §V argues (formally, with principal values)
+  that these continuum slopes satisfy the steady inviscid Sivashinsky equation for $x\ne0$, with flame speed $V=2N\nu(1-N\nu)=\frac12$ at
+  $2N\nu=1$, i.e. exactly $\frac12V^2+\tilde HV=\frac12$. Their one-parameter family (35) is exactly the Möbius family $\mathrm{Im}\,q(I^*)$,
+  $I(z)=\frac{z-a}{1-az}$, $a=\frac{1-A}{1+A}$, of Proposition 3, with the same constant (checked to $10^{-24}$, `code_auditA/jd_family.py`).
+- McConnaughey, Ludford, Sivashinsky, Combust. Sci. Technol. 33 (1983) 113–121 (abstract): the long-period steady inviscid
+  equation "represent[s] a wrinkled flame front whose slope has a logarithmic singularity at each wrinkle"; Sivashinsky, Ann. Rev.
+  Fluid Mech. 15 (1983) 179, §3.2, reports this.
+Not found there: the dissipative critical Burgers equation, the weak/distributional formulation, any rigorous proof, and any
+non-uniqueness statement for a Cauchy problem.
 
 # Hostile audit A (with literature check) — target rough-burgers (P046-Q3, problem N170)
 

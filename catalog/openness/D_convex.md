@@ -257,13 +257,13 @@ New findings that change catalogue assessments:
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n has curvature function f_K(θ) = C·vol_{n−1}(K ∩ θ^⊥)^{n+1} on S^{n−1}, must K be an ellipsoid?
 - Status: STILL OPEN
 - Evidence:
-  - Yes near the ball (ANRY 2021, Banach–Mazur neighborhood). For n = 2 the answer is yes (Petty).
+  - Yes near the ball (ANRY 2021, Banach–Mazur neighborhood). For n = 2 the answer is yes: ANRY (P130) write "the only convex bodies satisfying (as11) in dimension 2 are the ellipses [P, Theorem 5.6]", with [P] = C. M. Petty, "On the geometry of the Minkowski plane", Riv. Mat. Univ. Parma 6 (1955), 269–292. Zawalski (arXiv:2507.11850, §1) writes that the planar affirmative answer claimed by Busemann–Petty "has never been published" to his knowledge and points to Balestro–Martini–Shonoda, Expo. Math. 37 (2019), 347–381, Theorem 6.2, for an independent proof.
   - Zawalski (arXiv:2507.11850) observes that for symmetric planar K at density 1/2, the question "is K an ellipse if its body of buoyancy B_δ(K) is homothetic to K?" is equivalent to Problem 8. The buoyancy question near the disc was studied by V. Shaw (BIRS 26w5574 talk and UBC thesis, 2026). All of this is planar only.
   - Nothing global for n ≥ 3.
 - Most recent confirmation of openness:
   - C. Reuter, "Local fixed point results for centroid body operators", Trans. Amer. Math. Soc. (2024), DOI 10.1090/tran/9291, arXiv:2312.10574: "In the class of convex bodies, proving properties for operators globally is challenging. The local study of such operators on convex bodies appears to be a more approachable initial step. … In [ANRY], a local affirmative answer was obtained for the Busemann-Petty problems 5 and 8".
   - None of the 6 OpenAlex full-text hits for 2023–2026 claims global progress: Yaskin (JFA 2024), Reuter (TAMS 2024), MSY (Invent. Math. 2025), arXiv:2605.25666, arXiv:2601.20117, and one paper on minimax inequalities in Aequationes Math. (2024).
-- Best known results now: ellipsoids are the only solutions near the ball (ANRY); n = 2 is solved (Petty).
+- Best known results now: ellipsoids are the only solutions near the ball (ANRY); n = 2 is solved (Petty 1955, Theorem 5.6, as cited by ANRY; independent proof by Balestro–Martini–Shonoda 2019, Theorem 6.2).
 - Searches done (2026-12-06):
   - arXiv API: abs:"Busemann-Petty" AND abs:eighth (1: ANRY); abs:"Busemann and Petty" AND abs:ellipsoid (0); abs:"curvature function" AND abs:ellipsoid AND abs:sections (2, irrelevant).
   - OpenAlex: full-text "eighth Busemann-Petty", 2023+ (6, listed above); cites of ANRY (9).
@@ -307,7 +307,7 @@ New findings that change catalogue assessments:
 - Statement: If convex bodies K₁, K₂ ⊂ R² contain the closed unit disc in their interiors, and every line tangent to the unit circle cuts chords of equal length from K₁ and K₂, must K₁ = K₂?
 - Status: STILL OPEN
 - Evidence:
-  - Barker–Larman, Discrete Math. 241 (2001), and Santaló 1951 prove it in these cases:
+  - Barker–Larman, Discrete Math. 241 (2001), and Santaló 1951 prove it in these cases (the first two cases and the necessary condition below are as stated in the zbMATH review of Barker–Larman, Zbl 0999.52002; the third as in Haddad–Ryabogin, arXiv:2605.00299, §1):
     - K₂ is a disc (constant chord length forces a disc);
     - both boundaries touch the unit circle at single points;
     - equality holds for all lines at distances in [1 − ε, 1].
