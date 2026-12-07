@@ -38,7 +38,7 @@
 that are unions of at most $n-1$ arcs; with probability tending to $1$, arithmetic progressions in $A_n$ force every admissible $F$ to
 satisfy $F(x)\le\gamma x^{2\ell-1}$ with $\ell=\lceil2/(1-p)\rceil-1\ge4$; with probability tending to $1$ a bound depending only on $|E|$
 holds for every dilate of a union of up to about $n^{1-p-\varepsilon}$ arcs, with sharp exponents for arcs and periodized arcs; at a fixed
-confidence level, large sets and every fixed set are covered; general sets remain open; paper in preparation --- see the section
+confidence level, large sets, every fixed set and dilates of unions of up to about $n^{2(1-p)-\varepsilon}$ arcs are covered; general sets remain open; paper final (passed two independent paper audits) --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -122,10 +122,15 @@ $\gamma\,m^{-(2\ell_j-1)}$ and $4\cdot28^{2\ell_j-2}m^{-(2\ell_j-1)}$.
 \item[(v)] \emph{Large sets and fixed sets.} At any fixed confidence level, for instance $0.99$, and with constants independent of $n$:
 $C(E,A_n)\le2$ when $\mu(E)$ is close to $1$ (as recalled above), and, using \cite{Bou}, $C(E,A_n)$ is bounded in terms of $\mu(E)$ for every
 fixed set $E$, and uniformly over every family of sets that is compact in $L^1$.
+\item[(vi)] \emph{Many arcs at a fixed confidence level} (Theorem~1.10 of the paper; beyond the target's verified list, checked by both
+paper audits). For every $\eta\in(0,1)$ and $n\ge n_0$, with probability at least $1-\eta$: $C(E,A_n)\le4/c_*(m)$ for every $m\in(0,1]$
+and every set $E=\{x:Dx\in F\}$ with $D\in\N$ and $F$ a union of at most $\kappa'_\eta(m,n)$ arcs with $\mu(F)\ge m$, where
+$\kappa'_\eta(m,n)\ge a_\eta(m)\,n^{2(1-p)-\varepsilon}$ for large $n$ and $c_*(m)>0$ is explicit (exponentially small in $m^{-3}$).
 \end{itemize}
 
 \noindent\emph{Open:} the question itself, for general sets $E$, which may be chosen after $A_n$. By (i) and (iii) it remains to treat
-unions of more than about $n^{1-p-\varepsilon}$ and at most $n-1$ arcs that are not dilates of unions of fewer arcs.
+unions of more than about $n^{1-p-\varepsilon}$ and at most $n-1$ arcs that are not dilates of unions of fewer arcs (at a fixed confidence
+level, by (vi), unions of more than about $n^{2(1-p)-\varepsilon}$ arcs).
 \end{quote}
 Mechanism: for a fixed spectrum in $\{1,\dots,n\}$ the worst set of given measure is a sublevel set of $|P|^2$, a trigonometric polynomial
 of degree at most $n-1$, which gives (i). A progression $a+d\{0,\dots,\ell-1\}$ in $A_n$ carries the polynomial $e^{iat}(e^{idt}-1)^{\ell-1}$,
@@ -135,7 +140,8 @@ contains at most $s$ points of $A_n$; this splits $A_n$ into bounded clusters, e
 lemma \cite[Theorem~1.4]{Naz93}, and the interaction between clusters is bounded by a Schur test.
 
 Audit record: \texttt{targets/random-sparse-zygmund/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili (\texttt{paper/random-sparse-zygmund/}; paper in preparation).
+Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about polynomials with random sparse spectrum}
+(\texttt{paper/random-sparse-zygmund/main.pdf}; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of

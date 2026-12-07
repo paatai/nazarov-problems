@@ -116,17 +116,8 @@ checked on Crossref unless stated otherwise; third-party sources kept in `/tmp` 
 - `arcs.py` → `arcs_n1e5.txt`, `arcs_n1e4.txt` (Theorems 1.6 and 1.8: arcs, periodized arcs, clusters).
 
 ## Status
-**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.** Both paper audits returned PASS WITH MINOR
-REVISIONS. All required changes are applied: audit 1 R1–R3 and audit 2 R1–R4, with audit 1 R1 = audit 2 R3 and
-audit 1 R2 = audit 2 R4 merged. Audit 1 R3 is applied in its preferred form, as Proposition 9.4(b). The optional
-suggestions are applied, except the deterministic half of audit 2's O2, which is false. Audit 1's O2 is subsumed by the
-rewritten lower-bound paragraph. Three statements are strengthened and flagged for re-check:
-- Theorem 1.10 now covers κ′_η ≥ a_η(m)n^{2(1−p)−ε} arcs, via ‖Y‖ ≤ 2L/W;
-- Proposition 1.5 now gives log(1/F(m)) ≥ (c_p − o(1))m^{−p/(1−p)};
-- Proposition 9.4(b) is new.
-
-The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.tex` 39af02b7…, `main.pdf` bab0a8db…,
-18 pp.; the build is clean.
+**FINAL** (passed two independent paper audits; round-1 re-reviews: the four flagged strengthenings VALID in both, one minor
+change RR1 applied; round-2 confirmations PASS on main.tex md5 ca123d00…, main.pdf md5 4865efed…, 18 pp.).
 
 ## Audits
 - 2026-12-07 00:24 PT: paper audit 1 (bc-8fa68ab2…) and paper audit 2 (bc-f528a4a5…) launched (time box ~3 h, incremental saving). Blind checks of the
@@ -170,4 +161,6 @@ The expectation bound in §9.3(1) is also new. Question 1.1 remains open. `main.
   4865efed… (18 pp.). Round-2 confirmations requested from both referees.
 - 2026-12-07 01:45 PT: paper audit 2 re-review (round 2, main.tex md5 ca123d00…): **PASS** — RR1 at l. 662 is the only change from round 1 and is the fix
   asked for; clean three-pass build, committed PDF matches a fresh build, metadata unchanged. Paper audit 1 round-2 confirmation pending.
+- 2026-12-07 01:46 PT: paper audit 1 re-review (round 2, main.tex md5 ca123d00…): **PASS** — the only change from round 1 is l. 662, matching its
+  RR1 text exactly; clean three-pass build (18 pp.), committed PDF current, metadata unchanged. Status: **FINAL** (passed two independent paper audits).
 

@@ -533,3 +533,33 @@ reproduces.
 
 **Optional (outside the paper).** In the audit log of `STATUS.md` (l.138, l.146, l.147 and l.163), some exponents carry
 doubled braces, for instance "m^{{−1/(1−p)}}".
+
+## Re-review (round 2)
+
+Version checked: `main.tex` md5 ca123d00ec9eb39bd03f6211a66780c8 (766 lines), `main.pdf` md5 4865efed26176f843a915de9e04f1bc7
+(18 pp.), with the "Round 2" entry of `REVISIONS.md`.
+
+**1. RR1 is the only change, and it is correct.**
+* *Diff.* I compared the current `main.tex` with the round-1 version (`HEAD~1`, md5 39af02b7…). Only l.662 differs. In
+  that line, "Theorem~\ref{thm:windows}" became "Theorems~\ref{thm:bourgain}(a) and~\ref{thm:windows}", and "sets of
+  measure close to one, for the" was inserted before "periodizations". This is exactly the replacement text of RR1.
+* *Correctness.* At the confidence level 1 − η, Theorem 1.9(a) gives (9.1) with N = 0 and K = 2 for every E′ with
+  μ(𝕋∖E′) ≤ (2C_q(η)²)^{−r}, so the sentence now lists every family it should. The next sentence ("Beyond these sets …")
+  is consistent with Theorem 1.9(b) as well. A family that is totally bounded in measure, with inf μ = m₀ > 0, is within
+  θ_C(m₀) of periodizations of boundedly many arcs, since μ(E^{(D)} △ F^{(D)}) = μ(E △ F). So for large n it contains no
+  unstructured set.
+* *PDF.* The text of the committed PDF differs from that of the round-1 PDF only in this paragraph, which is rewrapped
+  in the same number of lines. No page break or reference elsewhere moved. `code/` is unchanged.
+
+**2. Build, PDF and metadata: all fine.**
+* *Build.* Three pdflatex passes on a copy in `/tmp`, 18 pages. The third pass has no LaTeX, package or class warning,
+  no undefined reference or citation, and no over- or underfull box. The auxiliary files were removed afterwards.
+* *Committed PDF.* The `pdftotext` output of the rebuild is identical to that of the committed `main.pdf`, so the PDF is
+  current.
+* *Metadata.* These are identical to those of the round-1 PDF: Title, Author "Curated by Paata Ivanisvili", empty
+  Creator, Producer, Subject and Keywords, page size and PDF version. There is no XMP packet.
+* *Writing rule.* The round-2 additions to `main.tex`, `REVISIONS.md` and `STATUS.md` contain no company or product
+  names. The paper directory contains no auxiliary files.
+
+### Verdict (round 2)
+**PASS.** RR1 is applied exactly and correctly, it is the only change, and no required change remains.

@@ -32,7 +32,7 @@ H(ψ) = h(n(ψ)) = x(ψ)·n(ψ). Then H′ = x′·n + x·τ = x·τ and H″ = 
 ∇h(η) = H n + H′ τ = (x·n)n + (x·τ)τ = x(ψ): **∇h(η) = x(ω_η)** (the maximiser is unique by strict convexity). ∇h is homogeneous of degree 0,
 so D²h(η)η = 0, and differentiating ∇h(t n(ψ)) = x(ψ) in ψ gives D²h(η)(tτ) = ρτ. Hence
 **D²h(η) = (ρ(ω_η)/|η|) ω_η^⊥ ⊗ ω_η^⊥**, smooth on ℝ²∖{0}; in particular h ∈ C^∞(ℝ²∖{0}) (inverse function theorem applied to the Gauss map,
-whose derivative 1/ρ... is nonzero because the curvature is positive).
+whose derivative, the curvature 1/ρ, is positive).
 
 **(F6) and its signs.** Divergence theorem with div_x(ω e(−r x·ω)) = −2πir e(−r x·ω):
 1̂_W(rω) = (i/(2πr)) ∫_{∂W} (ω·n) e(−r x·ω) ds = (i/(2πr)) ∫_0^{2π} g(ψ) e(r f(ψ)) dψ, with g = (ω·n(ψ))ρ(ψ), f = −x(ψ)·ω.
@@ -63,11 +63,11 @@ Consequences used below: |c±(ξ)| = ρ(±ω_ξ)^{1/2}/(2π|ξ|^{3/2}); and, wit
 L̃_λ ≥ Re ∫ D̃_λ σ = λ^{1/2}∫|c₊| + λ^{1/2} Re ∫ c₋ (\bar c₊/|c₊|) e(−λ(h(ξ) + h(−ξ))) dξ − O(λ^{−1/2}η₀^{−1/2}).
 The phase h(ξ) + h(−ξ) = |ξ| w(ω_ξ) (w = width) has radial derivative w ≥ w_min > 0, so the middle integral is o(1) (non-stationary phase,
 or the Riemann–Lebesgue lemma along rays). Hence lim inf λ^{−1/2}L̃_λ ≥ ∫_{|ξ|≤½}|c₊| ≥ (ρ_min^{1/2}/2π)∫_{|ξ|≤½}|ξ|^{−3/2}dξ
-= (ρ_min^{1/2}/2π)·2π·2·(½)^{1/2} = **(2ρ_min)^{1/2}** ✓. (Not optimal: the random-relative-phase value is
-(4/π)·(2π)^{−1}∫_Q min-ρ-bound, e.g. 1.9049 for the disc, against √2 = 1.414; the stated bound is correct.)
+= (ρ_min^{1/2}/2π)·2π·2·(½)^{1/2} = **(2ρ_min)^{1/2}** ✓. (Not optimal: for the disc the limit is 1.9049, against (2ρ_min)^{1/2} = √2 =
+1.414; the stated bound is correct.)
 
-**(b), with the truncated sign.** S_δ(z) = z/max{|z|, δ} is δ^{−1}·(nearest-point projection of z/δ... ) more precisely S_δ(z) = π_D(z/δ)
-with π_D the nearest-point projection onto the closed unit disc; π_D is 1-Lipschitz (projection onto a closed convex set), so S_δ is
+**(b), with the truncated sign.** S_δ(z) = z/max{|z|, δ} = π_D(z/δ), with π_D the nearest-point projection onto the closed unit disc;
+π_D is 1-Lipschitz (projection onto a closed convex set), so S_δ is
 **1/δ-Lipschitz**, |S_δ| ≤ 1, and Re(z \overline{S_δ(z)}) = min{|z|²/δ, |z|} ≥ |z| − δ. Put M_λ(ξ) = c₊(ξ)e(λh(ξ)) + c₋(ξ)e(−λh(−ξ)) and
 σ = \overline{S_δ(M_λ)} on Q_{η₀} = {ξ ∈ Q: |ξ| ≥ η₀}, σ = 0 elsewhere. Then
 L_λ ≥ Re∫_Q 𝒟_λσ ≥ Re∫_Q P_λσ − ‖𝒟_λ − P_λ‖_{L¹(Q)}, and by Lemma 3.1(a),(b)
