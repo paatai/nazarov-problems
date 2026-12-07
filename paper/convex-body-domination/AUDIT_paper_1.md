@@ -47,7 +47,8 @@ definition of a generalized big Haar shift).
 
 ### Item 4 — Remark 4.11 (general lower-bound principle; S pattern gives pairing 0 for H). **VALID WITH FIXES**
 Own check of the principle: I listed every property of f_k, g_k used in Lemmas 4.2–4.7 and Prop. 4.7. Besides (S1)–(S4) the
-proofs use that **f_k and g_k vanish outside [0,1)** (Lemma 4.6 and the case x ∉ [0,1) of Prop. 4.7). This is part of the
+proofs use that **f_k and g_k vanish outside [0,1)** (Lemma 4.5, and through it the cases I ⊄ [0,1) and x ∉ [0,1)
+of Prop. 4.7). This is part of the
 definition of the test functions ("vanishing outside [0,1)") but is not among (S1)–(S4), which only constrain the functions on
 [0,1) (S1, S3, S4) or on cells (S2). Without it the principle is false as stated (one can add arbitrary mass outside [0,1)).
 Fix: see R1 in the verdict. Values in {−1,0,1} on [0,1) follow from (S1), so nothing else is missing.
@@ -104,9 +105,10 @@ and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. E
   is equivalent to the scalar bounds for all θ·f with the same family. (2): Lemma 3.1 gives ⟨h_K(g)⟩_Q ≤ c_m^{-1}√m·K·⟨⟨g⟩⟩_Q
   ≤ √(π/2)·m·K·⟨⟨g⟩⟩_Q (John position of K, Lemma 2.4(2)); then (PW_n)(C,η) ⇒ (F^{1,1}_n)(√(π/2)nC, η). F1 is respected:
   no sharpness claim, Remark 3.2 gives only √m for Lemma 3.1, and §6.2(4) says that the best factor is unknown.
-- **§4 (Theorems 1.6 and 1.7).** (S1)–(S4) hold for both patterns. The splitting into coarse, straddled, fine and
-  remaining indices is correct, and so are Lemma 4.3 (β_{1,1} = 1/4, β_{r,s} ≤ 1/2 for r,s ≤ 2) and the fine block (the
-  Gram matrices, Schur's test, ρ_L ≤ ρ_3 = 0.88393). The bound ∫N* ≤ 1 + (n/L)(1 + 1/ln 2) and the majorants m_{r,s}, m^pw
+- **§4 (Theorems 1.6 and 1.7).** (S1)–(S4) hold for both patterns. The splitting into fine, transition and coarse
+  indices (Lemma 4.1) is correct, and so are Lemma 4.2 (β_{1,1} = 1/4, β_{r,s} ≤ 1/2 for r,s ≤ 2) and Lemma 4.3 with
+  Corollary 4.4 (the fine block: Gram matrices, Schur's test, ρ_L ≤ ρ_3 = 0.88393). Lemma 4.5 (intervals leaving [0,1))
+  and Lemma 4.6 (N*) are also correct. The bound ∫N* ≤ 1 + (n/L)(1 + 1/ln 2) and the majorants m_{r,s}, m^pw
   are correct, and the numbers ∫m_{1,1} ≤ 4.27, ∫m_{r,s} ≤ 3.11 + 2.77/(σ−1) and ∫m^pw ≤ 4.07√n are reproduced by
   `code/` (see below).
   - Lemma 4.8 gives Λ_S(f,g) = n/2, and Lemma 4.9 gives Λ_H(f,g) ≥ 0.37n − 0.16 (item 2).
@@ -176,7 +178,7 @@ and, for constants, `blind_reconstruction_A.md` / `blind_reconstruction_B.md`. E
   - Lerner ((3.4)), Lorist–Nieraeth, Lerner–Nazarov (Lemma 6.3), and John, Figiel–Tomczak-Jaegermann, Lewis and Pisier for
     the John and ℓ-positions.
 - **Overclaims found.** All concern the range of (r,s) for the lower bound. Theorem 1.6 is proved only for r, s ∈ [1,2]
-  (where Lemma 4.3 gives β_{r,s} ≤ 1/2). No lower bound for r > 2 or s > 2 is proved, and γ^{r,s}_n ≤ γ^{2,s}_n for r ≥ 2
+  (where Lemma 4.2 gives β_{r,s} ≤ 1/2 and Corollary 4.4 applies). No lower bound for r > 2 or s > 2 is proved, and γ^{r,s}_n ≤ γ^{2,s}_n for r ≥ 2
   goes the wrong way for transferring one.
   - §6.2(3) (line 788) says that for 1/r + 1/s > 1 "the necessary loss is n". That is proved only for r, s ∈ [1,2] and
     only as a lower bound of order n. Required change **R2**.
@@ -282,8 +284,8 @@ exactly. The quotation and citations are accurate, and the build and writing rul
 
 Required changes:
 - **R1** (Remark 4.11, line 556). Replace "some functions $f_k,g_k$ with (S1)--(S4)" by "some functions $f_k,g_k$ vanishing
-  outside $[0,1)$ with (S1)--(S4)". Without the support condition, which Lemma 4.6 and the case x ∉ [0,1) of
-  Proposition 4.7 use, the principle is false.
+  outside $[0,1)$ with (S1)--(S4)". Without the support condition, which Lemma 4.5 and through it the cases
+  I ⊄ [0,1) and x ∉ [0,1) of Proposition 4.7 use, the principle is false.
 - **R2** (§6.2(3), line 788). Replace "the known loss is $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL} and the necessary loss is $n$
   (Theorem~\ref{t:intro-forms} with Remark~\ref{r:complex})." by "the known loss is at most of order
   $n^{1+1/r+1/s}$~\cite[Theorem~A]{LL}, and for $r,s\in[1,2]$ a loss of order at least $n$ is necessary

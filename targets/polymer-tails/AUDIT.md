@@ -11,3 +11,14 @@
 - Hostile audit (all claims + literature, esp. Junk's work on lower tails of W): bc-2b772682… → `audit_hostile.md`.
 - Blind reconstruction A, level 1 (`blind_statements_A.md`: A1 = Thm A, A2 = Prop. C): bc-b2c8ab1d… → `blind_reconstruction_A.md`.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: B1 = Thm B, B2 = Thm D): bc-481a60ee… → `blind_reconstruction_B.md`.
+
+## Blind reconstruction A, level 1 (bc-b2c8ab1d…, `blind_reconstruction_A.md`), finished 2026-12-07 09:19 PT — recorded by the coordinator
+From `blind_statements_A.md` only, own proofs:
+- **A1 (Theorem A) VALID**: paths from the origin stay in the cone {(x,j) : 0 ≤ j < L, |x|₁ ≤ j} (≤ 2^d L^{d+1} sites); making every weight there ≤ e^{−δ}
+  costs p₋^{|K_L|}, after which every path pays e^{−δL}; the partition function restarted at time L has mean 1 and is independent of the cone, so
+  Markov bounds it by 2 with probability ≥ ½; L ≈ u/δ. No weak-disorder or compact-support assumption, any dimension.
+- **A2 (Proposition C) VALID**: a favourable tube of fixed radius and length ≈ u (cost e^{−O(u)}); an exact eigenfunction ∏cos(πx_i/(2r+2)) shows
+  the walk stays in the tube with probability ≥ e^{−κn/2}; weak disorder keeps the downstream partition functions bounded below with probability
+  ≥ ½. Literature: A2 follows from Junk–Lacoin 2025 (Theorem 2.1, sharper) provided p* < ∞, which they state without a proof the reconstructor
+  could find; the tube argument supplies one.
+

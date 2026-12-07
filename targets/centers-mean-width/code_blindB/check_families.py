@@ -22,12 +22,20 @@ def gamma_d_quad(d):
 
 
 def I(j, lam, n):
-    # int_0^1 t^j ((1-lam)(1-t)+lam t)^n dt, exact via polynomial algebra
-    P = np.polynomial.Polynomial
-    l = P([1 - lam, 2 * lam - 1])
-    q = (P([0, 1]) ** j) * (l ** n)
-    Q = q.integ()
-    return Q(1.0) - Q(0.0)
+    # int_0^1 t^j ((1-lam)(1-t)+lam t)^n dt as a sum of positive Beta integrals (stable for large n)
+    from math import comb, lgamma, exp, log
+    s = 0.0
+    for k in range(n + 1):
+        if (k > 0 and lam == 0.0) or (k < n and lam == 1.0):
+            continue
+        lw = log(comb(n, k))
+        if n - k > 0:
+            lw += (n - k) * log(1 - lam)
+        if k > 0:
+            lw += k * log(lam)
+        lw += lgamma(j + k + 1) + lgamma(n - k + 1) - lgamma(j + n + 2)
+        s += exp(lw)
+    return s
 
 
 def f(lam, d):
