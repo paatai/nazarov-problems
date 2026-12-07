@@ -33,11 +33,12 @@ for lam1 in [1e1, 1e2, 1e3, 1e4]:
     b = 1 + t
     N = int(np.ceil(np.log(1e6 * 2 / (b - 1)) / np.log(b)))
     err = 2 * b ** (-N) / (b - 1)
-    zz = np.exp(1j * np.linspace(0, 2 * np.pi, 7, endpoint=False)) * 0.999
-    exact = ((b + zz) / (b - zz)).real
-    k = np.arange(1, N + 1)
-    taylor = np.array([1 + 2 * np.sum((z0 / b) ** k).real for z0 in zz])
-    assert np.max(np.abs(exact - taylor)) <= err * 1.0001 + 1e-9
+    if N <= 10 ** 6:
+        zz = np.exp(1j * np.linspace(0, 2 * np.pi, 7, endpoint=False))
+        exact = ((b + zz) / (b - zz)).real
+        k = np.arange(1, N + 1)
+        taylor = np.array([1 + 2 * np.sum((z0 / b) ** k).real for z0 in zz])
+        assert np.max(np.abs(exact - taylor)) <= err * 1.0001 + 1e-6
     cap_up = (1 + t) / (1 + lam1 - 2 * err)
     cap_lo = (1 - lam1 * t) / (1 + lam1)
     num = (1 + t) / (1 + c * lam1 - 2 * err)

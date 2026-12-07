@@ -18,7 +18,7 @@ proofs (that file is forbidden to me), so the comparison step of the blind-recon
 | P2(a) | VALID | Kernel comparison log(1/\|z−w\|) + log(1−ρ²) ≤ G ≤ log(1/\|z−w\|) + log σ_E. The superlevel set {p ≥ cV} lies in D̄(0, r^c) (compare p with V·log(1/\|z\|)/log(1/r) on the annulus). No mass bound is needed. |
 | P2(b) | VALID | Use (a) with r = 1 − η/2, σ_E ≤ (3/2)η(2−η) ≤ 3η, and 1 − r^{2c} ≥ cη/2. Sharpness of η^{1−c}: the P3 family (m = η/(2−η), mq = 1) gives ratio ≤ (2η)^{1−c}/(1 − e^{−2cδ/m}). |
 | P3(a) | VALID | ∫ P(a,ζ) log\|z−ζ\| dσ(ζ) = log\|1−āz\| on 𝔻̄ and ∫ log\|z−ζ\| dσ = 0 on 𝔻̄. |
-| P3(b) and its consequences | VALID WITH FIXES | Closed-form capacities of pseudo-hyperbolic discs, with 1 − \|a\|² = 4m/(1+m)². Both inequalities and the two "no bound" consequences are correct. The sentence "in this family the loss is of order (δ/log(1/cap E))^{1−c}" holds two-sidedly only when L = δ/m ≥ max{1, log((1+m)²/4m)} (e.g. δ ≥ δ₀ fixed, m → 0). For 1 ≤ L ≪ log(1/m) the ratio is ≍_c m^{1−c}, which is larger by a factor ≍ (log(1/m)/L)^{1−c}. |
+| P3(b) and its consequences | VALID WITH FIXES | Closed-form capacities of pseudo-hyperbolic discs, with 1 − \|a\|² = 4m/(1+m)². Both inequalities and the two "no bound" consequences are correct. The sentence "in this family the loss is of order (δ/log(1/cap E))^{1−c}" holds two-sidedly, with constants depending only on c, when L = δ/m ≥ max{1, log((1+m)²/4m)} (e.g. δ ≥ δ₀ fixed, m → 0). It is not uniform over the family: for 1 ≤ L ≪ log(1/m) the ratio is ≍_c m^{1−c}, larger by a factor ≍ (log(1/m)/L)^{1−c}. The one-sided bound ratio ≥ 0.85(δ/log(1/cap E))^{1−c} holds for all L ≥ 1. |
 | P4 (one atom) | VALID | First bound: maximum principle for m log\|1−āz\| + U_{μ′} − M (no mass condition at all). Second bound: weak duality, integrating the constraint on 𝕋 against the harmonic measure P(t,·)σ of a point t ∈ [0,\|a\|], which gives U_{μ′}(a) − M ≤ μ′(ℂ) log((1+\|a\|)/(1+t)) + m log(1/(1−t\|a\|)), then optimizing t. |
 | Q-δ₀ faithful? settled? | faithful; not settled | See §5. Note that the reading u = U_μ − M (constant harmonic part) is forced: with a nonconstant entire harmonic part the source problem has no bound with exponent < 1. |
 
@@ -152,7 +152,8 @@ K ⊂ D̄(0,r) ⊂ D̄(0,r^c), because r^c ≥ r. □
 
   cap A_{cδ} ≥ (1 − r^{2c})·σ_E^{−c}·(cap E)^c ≥ 2^{−c}(1 − r^{2c})(cap E)^c.
 
-*Proof.* Let K ⊂ E be compact with cap K > 0. Then cap_𝔻 K > 0 by Lemma 2.1, so V < ∞. With λ, p as in §1, the compact set
+*Proof.* If r = 0 then cap E = 0 and there is nothing to prove, so let 0 < r < 1. Let K ⊂ E be compact with cap K > 0.
+Then cap_𝔻 K > 0 by Lemma 2.1, so V < ∞. With λ, p as in §1, the compact set
 F := F_{cV} satisfies:
 - F ⊂ A_{cδ} (proof of P1);
 - F ⊂ D̄(0, r^c) (Lemma 2.2);
@@ -236,8 +237,8 @@ Lower bound for γ = c: 1 − e^{−2L}(1−β) ≥ 1 − e^{−2L} and 1 − e^
 ### 3.3 The consequences
 
 (i) *No uniform bound with exponent γ < 1.* Let γ ∈ [c,1) and κ > 0. Fix L (say L = 1) and let m → 0, so δ = m → 0. The ratio
-is ≤ e^{(γ−c)}(4m)^{1−γ}/(1 − e^{−2c}) → 0. For γ < c the claim follows from the case γ = c, since cap E ≤ β < 1 gives
-(cap E)^γ ≥ (cap E)^c. ✓ (The counterexamples necessarily have δ → 0, in line with the scaling remark of `NOTE.md` §2.)
+is ≤ e^{(γ−c)}(4m)^{1−γ}/(1 − e^{−2c}) → 0. For γ < c the claim follows from the case γ = c, since cap E < 1 (E is a closed disc of radius
+e^{−L}β/(1 − e^{−2L}(1−β)) < 1 inside 𝔻) gives (cap E)^γ ≥ (cap E)^c. ✓ (The counterexamples necessarily have δ → 0, in line with the scaling remark of `NOTE.md` §2.)
 
 (ii) *For fixed δ, no κ(c)(cap E)^c.* Fix δ > 0 and let m → 0, so L = δ/m → ∞. The γ = c bound gives
 ratio ≤ (4m)^{1−c}/(1 − e^{−2cδ/m}) → 0. ✓ Here cap E → 0 as well.
@@ -249,8 +250,9 @@ Then L + log(1/β) − log(1/(1−e^{−2L})) ≤ Λ ≤ L + log(1/β).
 - If moreover L ≥ log(1/β): Λ ≤ 2L, so m ≤ 2δ/Λ and ratio ≤ 8^{1−c}(1−e^{−2c})^{−1}(δ/Λ)^{1−c}. So
   **ratio ≍_c (δ/Λ)^{1−c}**, two-sided, as claimed. This covers the regime of (ii): δ fixed, m → 0, where in fact
   ratio/(δ/Λ)^{1−c} → 4^{1−c}.
-- If 1 ≤ L ≤ log(1/β) (e.g. L fixed, m → 0): Λ ≍ log(1/m), so (δ/Λ)^{1−c} ≍ (mL/log(1/m))^{1−c}, whereas the ratio is
-  ≍_c m^{1−c}. **The two differ by the unbounded factor ≍ (log(1/m)/L)^{1−c}.**
+- If 1 ≤ L ≤ log(1/β) (e.g. L fixed, m → 0): log(1/β) ≤ Λ ≤ 2 log(1/β), with log(1/β) = log(1/m) + O(1). So
+  (δ/Λ)^{1−c} ≍ (mL/log(1/β))^{1−c}, whereas the ratio is ≍_c m^{1−c}. **The two differ by the factor
+  ≍ (log(1/β)/L)^{1−c}, which is unbounded as m → 0 at fixed L.**
 
 **Flag and correction.** As a statement about the whole family, (iii) is false in the two-sided sense. Corrected version: in the
 family, ratio ≥ 0.85(δ/log(1/cap E))^{1−c} whenever δ/m ≥ 1; and ratio ≍_c (δ/log(1/cap E))^{1−c} (two-sided) when
@@ -321,7 +323,9 @@ In both cases v(a) ≤ min{m log(1/(1−a²)), m log(e/m)}, because bound 1 hold
    - If a < 1 − 2m, use bound 1: m log(1/(1−a²)) ≤ m log(1/(4m(1−m))), and
      m log(1/(4m(1−m))) − (H(m) − m log 2) = (2m−1)log(1/(1−m)) − m log 2 ≤ 0.
 
-   This is exactly the value of U_{μ′}(0) − M in the interval example u_m of `NOTE.md` §3.
+   The constant coincides with the value of U_{μ′}(0) − M in the interval example u_m of `NOTE.md` §3. I do **not** claim it is
+   sharp for the disc: the LP of §6 finds much smaller values (≈ 0.129 versus H(½) − ½log 2 ≈ 0.347 at m = ½, a → 1). Likewise
+   the bound m log(e/m) of P4 is valid but far from attained (LP ≈ 0.257 at m = 1, a → 1).
 
 ## 5. Is Q-δ₀ a faithful reading of the source, and do P1–P4 settle it?
 
@@ -363,10 +367,47 @@ The open case is E lying within distance ≪ (cap E)^{ε/(1−c)} of 𝕋 (or sp
 be used, and P1/P2 (which never use it) cannot be the whole argument.
 
 One natural local sufficient condition is false. "E ⊂ D̄(a, η/2) forces log(1/cap E) ≳ δ/η" fails: take u = log|z−1| − log 2
-(a unit atom on 𝕋), E = D̄(1−η, η/2), δ = log(4/(3η)), cap E = η/2. In that example the true ratio cap A_{cδ}/(cap E)^c is ≍ 1, so
-P2(b)'s factor η^{1−c} is sharp only for configurations like the Möbius family, where the mass near a is ≍ η. Any proof of
-Q-δ₀ must therefore interpolate between the "small mass near E" regime (P2(b)-type loss) and the "large mass near E" regime (no
+(a unit atom on 𝕋), E = D̄(1−η, η/2), δ = log(4/(3η)), cap E = η/2. In that example the true ratio cap A_{cδ}/(cap E)^c is ≍_c 1, because
+A_{cδ} = D̄(1, 2(3η/4)^c) ∩ 𝔻. So the loss η^{1−c} of P2(b) is attained in the Möbius family, where the mass near a is ≍ η, but not
+in this example, where a unit mass sits at distance η. Heuristically, a proof of Q-δ₀ must interpolate between the "small mass near E" regime (P2(b)-type loss) and the "large mass near E" regime (no
 loss). The smallest concrete missing statement I can isolate is Q-log restricted to E ⊂ D̄(a, η/2):
 cap A_{cδ} ≥ κ(c)(cap E)^c·min{1, δ/log(1/cap E)}^{1−c}. Even this would not handle sets spread along 𝕋.
 
-<!-- CONTINUE -->
+## 6. Numerics [numerical — evidence only]
+
+Code: `code_blind/checks.py` (≈ 55 s) and `code_blind/green_check.py` (≈ 8 s). Both are single-threaded, numpy/scipy only.
+
+- **P3(b) on a grid.** c ∈ {0.05, 0.2, 0.5, 0.8, 0.95}, m ∈ [10⁻⁶, 1], L ∈ [10⁻³, 10³] (log grids, 120×120), 7 values of
+  γ ∈ [c,1].
+  - Both closed-form inequalities hold, with worst violation of log-ratio ≈ 2·10⁻¹³ (rounding).
+  - The §3.3 bounds hold with margin: ratio ≥ 0.85(δ/Λ)^{1−c} for L ≥ 1 (worst log-margin 0.16), and the two-sided upper bound
+    holds for L ≥ max{1, log(1/β)} (worst log-margin 0.16).
+  - At L = 1, c = ½, ratio/(δ/Λ)^{1−c} = 5.8, 8.7, 12.4, 17.7 for m = 10⁻², 10⁻⁴, 10⁻⁸, 10⁻¹⁶. This grows like
+    (log(1/m))^{1/2} (values 2.1, 3.0, 4.3, 6.1), confirming that the sentence (iii) of P3 needs the regime qualifier.
+- **P4 by linear programming.** Discretized μ′ has ≈ 1900 candidate atoms on circles r ∈ [0, 6], including 𝕋 and a cluster
+  near a/|a|. The constraint is imposed at 720 points of 𝕋; then M is reset to the true maximum on a 40 000-point grid, so every
+  reported value is attained by a feasible configuration. Runs: m ∈ {0.05, 0.2, 0.5, 1}, a ∈ {0, 0.5, 0.9, 0.97, 0.99, 0.999},
+  μ′(ℂ) ≤ 1 and ≤ 1 − m. All 42 values satisfy LP ≤ min{bound 1, m log(e/m)} and LP ≤ min_t F(t). Where bound 1 is attained by
+  the balayage measure of P3(a) (mass ≤ 1, e.g. a = 0.5), the LP is within discretization error (≈ 10⁻³) of it.
+- **P1 and P2(a) on a non-Möbius example.** u = ½log|φ_{0.3}| + ½(log|z − 1.5| − log 2.5), which is ≤ 0 on 𝔻 and not a Green
+  potential. The level curves are found along rays from a (each ray crosses exactly once, checked). Both capacities are computed
+  by Nyström discretization of the constant-potential equation, with N = 800 and N = 1600 (drift ≤ 3·10⁻⁵). The sanity case
+  Δ(0.5, 0.4) gives cap_𝔻 = 0.40004 (exact 0.4) and cap = 0.31253 (exact 0.3125).
+  For (δ, c) ∈ {(2, ½), (3, ½), (4, 0.3), (6, 0.2), (3, 0.8), (8, 0.15)}:
+  - cap_𝔻(A_{cδ})/(cap_𝔻 E)^c ∈ [1.16, 1.91] (P1 predicts ≥ 1; equality only for Green potentials with E = A_δ);
+  - the P2(a) ratio cap A_{cδ}/((1−r_E^{2c})σ_E^{−c}(cap E)^c) ∈ [1.24, 5.65] (≥ 1).
+
+## 7. Summary of what is proved here (all [proved] unless marked)
+
+1. P1 for every subharmonic u ≤ 0 on 𝔻, arbitrary E (inner Green capacity), every c ∈ (0,1). More generally
+   cap_𝔻(A_t) ≥ (cap_𝔻 E)^{t/δ} for 0 < t ≤ δ. Equality for u = m log|φ_a| with E = A_δ (the corrected equality clause).
+2. P2(a), P2(b) for every subharmonic u ≤ 0 on 𝔻 (no mass bound), with the stated constants; η^{1−c} is sharp within 𝒜 at
+   fixed δ (§2.3).
+3. P3(a), the two inequalities of P3(b), and consequences (i), (ii). Consequence (iii) holds two-sidedly for
+   δ/m ≥ max{1, log((1+m)²/4m)} and one-sidedly (ratio ≥ 0.85(δ/log(1/cap E))^{1−c}) for δ/m ≥ 1. It is false two-sidedly for
+   1 ≤ δ/m ≪ log(1/m).
+4. P4 as stated, with μ′(ℂ) ≤ 1 (bound 2) and no mass condition at all (bound 1). Side result: if μ′(ℂ) ≤ 1 − m and m ≤ ½, then
+   U_{μ′}(a) − M ≤ H(m) − m log 2.
+5. [sketch] Under the literal reading (entire harmonic part allowed) the disc problem has no bound with exponent < 1, even with
+   μ = 0. So 𝒜 (u = U_μ − M) is the forced reading. Q-δ₀ is faithful and remains open. The local sufficient condition
+   "log(1/cap E) ≳ δ/η" is false (§5).

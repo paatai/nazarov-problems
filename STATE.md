@@ -157,7 +157,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity; UNCLEAR, vague): constructor A (13:14 PT; unaudited): formulation Q-δ₀
   (open); Green capacity: ideal bound exact and sharp (Thm A); log capacity: interior and boundary-distance bounds (Thm B); Möbius family refutes
-  uniform and fixed-δ constant versions (Prop. C); one-atom bound (Lemma S). Hostile (bc-741af934…), blind (bc-9891a955…): running.
+  uniform and fixed-δ constant versions (Prop. C); one-atom bound (Lemma S). Blind (14:01 PT): P2, P4 VALID, P1, P3 VALID WITH
+  FIXES; Q-δ₀ faithful, still open. Hostile (bc-741af934…): running.
 - sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): constructor A
   (13:24 PT; unaudited): G_𝕋(M) → ∞ (vanishing viscosity + Drivas–Elgindi–Jeong; no rate); G ≡ 1 for M ≤ 0.0608; explicit G > 1 for
   M > 32/3; Type-I inviscid blow-up ⇒ polynomial G. Saddle mechanism failed. Blind (13:54 PT): S1–S3 VALID, S4 VALID WITH
