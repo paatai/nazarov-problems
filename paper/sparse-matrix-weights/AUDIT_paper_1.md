@@ -513,3 +513,27 @@ Optional (stylistic only):
   "because".
 
 Once R3 is applied I have no further objections, and the paper may then be marked final.
+
+---
+
+## Round-2 check
+
+Date 2026-12-07. Files: `main.tex` md5 8f263385c5f2b1875d5c1440cdff60f3, `main.pdf` md5 2adcfa13416916c9d22d4ef5c0bfd26b
+(23 pp., 548464 bytes). The round-1 source `/tmp/smw_main_round1.tex` has md5 aba2aa4b…, i.e. it is the version re-reviewed in
+round 1 above. Scratch: `/tmp/audit1/rr2_build/`.
+
+- **Diff.** `diff` of the round-1 source against `main.tex` (1065 lines each): only l. 161 differs. Word diff of l. 161:
+  "(the same section of \cite{CU}" → "(\cite[\S4]{CU}"; the rest of the parenthesis ("also discusses vector-valued sparse
+  operators);") is unchanged. This is exactly R3 (= audit 2 RR-R1; `REVISIONS.md`, Round 2), and the pointer is correct: the
+  vector-valued sparse operators are in CU §4 (source lines 1442–1493, checked in round 1). The PDF now reads "where sparse
+  operators are the operators L_S [CU, §2] ([CU, §4] also discusses vector-valued sparse operators); …". **R3 resolved.**
+- **Build.** Fresh copy, three `pdflatex` passes, exit 0 each; no warnings, no overfull or underfull boxes, no undefined
+  references; 23 pages, 548464 bytes.
+- **PDF currency.** The committed `main.pdf` differs from the rebuild in 68 bytes, all in the two timestamps and the trailer
+  /ID; after normalizing these the files are identical, and the `pdftotext` outputs are identical.
+- **Metadata.** pdfinfo: title unchanged, Author "Curated by Paata Ivanisvili", Creator, Producer, Subject and Keywords
+  empty. Since only l. 161 changed, the preamble and author line (l. 1–53) and the acknowledgment section (l. 1028–1030, the
+  project's standard closing line) are unchanged, and the changed line contains no names.
+
+**Final verdict: PASS.** All required changes (R1, R2, R3) are applied correctly; the paper may be marked final. The
+stylistic suggestions O5 and O6 of RR5 remain optional.

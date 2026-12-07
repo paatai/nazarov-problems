@@ -33,6 +33,7 @@
     Acknowledgments subsection).
   - Files: `main.tex` md5 d47e5293b6ecb0d39dbbbb6a4c031cc4, `main.pdf` md5 6114672a713f11c49aadda7486ed0610 (as audited in round 0);
     after revision round 1: `main.tex` md5 aba2aa4bd3b6ea1a66c7fa940ac659ae, `main.pdf` md5 e95bae7ceb16eabff4740b2a3ef47de8.
+    after revision round 2 (current): `main.tex` md5 8f263385c5f2b1875d5c1440cdff60f3, `main.pdf` md5 2adcfa13416916c9d22d4ef5c0bfd26b.
 - Revision of the previous version (14 pp., "Positive sparse operators and matrix weights: linear bounds for balanced weights and the
   failure of transference", `main.tex` md5 903250b830d913728daba8e6ace1ced0, `main.pdf` md5 64c47b5e2afd4f26a1e14f69d05052b9), made
   after constructor B was verified:

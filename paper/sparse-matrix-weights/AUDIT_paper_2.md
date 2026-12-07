@@ -414,3 +414,29 @@ k > j lies in I′, and a final interval is itself in 𝓘_N with N > j. Then (a
 
 Everything else is applied correctly and verified. After this one-line change the paper may be marked final; a round-2 check
 then needs only the diff of l.161, a clean rebuild and the PDF match.
+
+## Round-2 check
+
+Completed 2026-12-07 13:53 UTC. Inputs: `REVISIONS.md` (Round 2), `main.tex` md5 8f263385c5f2b1875d5c1440cdff60f3 and `main.pdf`
+md5 2adcfa13416916c9d22d4ef5c0bfd26b; both match the stated values.
+
+- **Diff.** The round-1 source `/tmp/smw_main_round1.tex` has md5 aba2aa4bd3b6ea1a66c7fa940ac659ae, which is the version re-reviewed
+  above. Against it, only l.161 differs, and the line count is unchanged (1065). Within l.161 the only change is "(the same section
+  of \cite{CU}" → "(\cite[\S4]{CU}". The sentence now reads "…the operators $L_\cS$ \cite[\S2]{CU} (\cite[\S4]{CU} also discusses
+  vector-valued sparse operators); …". This is exactly RR-R1, and the locator is correct: CU §4 contains the vector-valued sparse
+  operators, and CU §2 the scalar definition ✓.
+- **Build.** Three pdflatex passes on a /tmp copy all exit with status 0. There are no warnings, no undefined references and no
+  over- or underfull boxes, and the PDF has 23 pages ✓.
+- **PDF.** The rebuilt PDF has the same size as the committed one (548464 bytes) and the same `pdftotext -layout` text; the bytes
+  differ only in /CreationDate, /ModDate and /ID. The committed PDF therefore matches the source, and it shows "[CU, §2] ([CU, §4]
+  also discusses vector-valued sparse operators)" ✓.
+- **Metadata.** Title is the paper title, Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty ✓. The author
+  line and the Acknowledgments subsection are unchanged, since only l.161 changed ✓.
+- **STATUS.md** (bookkeeping only, not a paper issue). Two of the three notes are fixed: the §1.2 row now says "TV checked by paper
+  audit 2", and the BCTW References entry now cites §§4.2–4.3 ✓. The "Files" bullet (l.34–35) lists the md5s of rounds 0 and 1.
+  The current round-2 md5s (8f263385…, 2adcfa13…) appear only in the log (l.303), abbreviated; the coordinator may want to add
+  them to the "Files" bullet when marking the paper final.
+
+### Final verdict
+**PASS.** The paper may be marked final. Every required and optional change from both audits is applied correctly; the
+mathematics, constants, citations, code reproducibility, build, PDF and metadata are all verified.

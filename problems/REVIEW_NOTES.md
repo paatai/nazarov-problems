@@ -9,13 +9,13 @@
 - N092: reading (i) unverified. N093: source uses \bar\nu for ν. N097: Landis survey author order differs. N100: attribution to Lin unconfirmed. — DONE: N092 KEPT (sheet already says reading (i) is plausible, not written up, hypotheses unchecked); N093 KEPT (\bar\nu is verbatim from the TeX and the sheet explains it); Landis survey order is Fernández-Bertolin–Stan–Roncal (arXiv) — N097 was right, C2_nodal.md fixed; Lin attribution confirmed by Tolsa (CPAM 2023, §1) — quote added to N100, P132 hints and C2_nodal.md.
 
 ## b3 (random zeros)
-- ICM hole constant misprint 3e²/4 → e²/4 used with footnote (N063, N076).
-- Catalog theorem numbers for NSV are one lower than arXiv v3 (cited); P031 "Theorem 4" is Theorem 1.5.
-- N063: yaml STILL OPEN vs openness block UNCLEAR (the 𝒮 part is solved) — CHECK status.
-- ICM Theorem 1.4 omits the centring (noted by Tsirelson). N076: uniformity of constants for α=2, α∈(4/3,2) not stated anywhere.
+- ICM hole constant misprint 3e²/4 → e²/4 used with footnote (N063, N076). — DONE: confirmed against Nishry, arXiv:0903.4970 abstract (−e²/4·r⁴); N063/N076 footnotes already correct; catalog/papers/P067.md Q4–Q6 now flag the printed 3e²/4 as a misprint, typo flag in catalog/openness/C1_random_zeros.md updated.
+- Catalog theorem numbers for NSV are one lower than arXiv v3 (cited); P031 "Theorem 4" is Theorem 1.5. — DONE: renumbered to arXiv v3 in catalog/papers/P037.md (Theorem 1.k → 1.(k+1)) and in C1_random_zeros.md; P031 renumbered to arXiv v1 (Theorems 1.1, 1.2, 1.5) in catalog/papers/P031.md.
+- N063: yaml STILL OPEN vs openness block UNCLEAR (the 𝒮 part is solved) — CHECK status. — DONE: settled — 𝒮 part solved (Elboim–Spinka–Yakir, IMRN 2026, no. 5, arXiv:2506.16873, Theorem 1.1), 𝒵 and 𝒢 parts open (same paper, §4.2); proposed literature_status PARTIALLY SOLVED in CLEANUP_YAML_CHANGES.md #1; C1 block status line made parseable; N063 quote location corrected to §4.2.
+- ICM Theorem 1.4 omits the centring (noted by Tsirelson). N076: uniformity of constants for α=2, α∈(4/3,2) not stated anywhere. — DONE: centring slip confirmed in Tsirelson, arXiv:1909.03238, §1, footnote 4; N077 sheet already correct, source quote added to catalog/papers/P067.md (Q7). N076 already says the tail versions need uniformity (in b, resp. p); no change.
 - N065/N067/N066 (gef-basins problems): "Our progress" sections must be rewritten by the coordinator from AUDIT.md — currently
-  Theorem A is under audit and Theorem B is NOT yet claimed; do not state E N_z < 8/3 as a result until verified.
-- N080: source misprints the example's θ-set. Nishry's 2025 survey chapter not accessed.
+  Theorem A is under audit and Theorem B is NOT yet claimed; do not state E N_z < 8/3 as a result until verified. — KEPT: report only (not rewritten). N065/N067 agree with paper/gef-basins/STATUS.md (FINAL; Theorems A and B verified), so the note is outdated; N066 still says 'paper in preparation' although paper/basin-tails/STATUS.md is FINAL — recorded in CLEANUP_REPORT.md.
+- N080: source misprints the example's θ-set. Nishry's 2025 survey chapter not accessed. — KEPT: misprint confirmed in data/src/P090/section_Two-examples_v1_1.tex (T_N=[-e^{CN},e^{CN}] vs (eq:g_N) |θ|≤e^{-CN}) and already footnoted in N080. Nishry's chapter (Complex Gaussian zeros and eigenvalues, LNM 2365, 2025, pp. 133–180) is paywalled; its abstract does not cover Rademacher series; not accessed.
 
 ## b1 (weights)
 - N024: upper bound written as ((p+1)/(p−1))^n — openness file says (p/(p−1))^n for rectangles (product examples) — CHECK against
