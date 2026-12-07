@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- gef-deviations (N078): writer running (bc-e2ab5811…).
 - centers-mean-width (N121): writer running (bc-7fbca10b…).
 - polymer-tails (N216): writer running (bc-9d6107cd…).
 - lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
@@ -137,10 +138,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - sphere-skeletons (P037-Q7 / N069, skeletons for N uniform points on the sphere): constructor A (09:21 PT; unaudited): structure
   theorem on the sphere; critical points = fixed points of an anti-holomorphic map, M ≤ 2N − 4 (Fatou/Khavinson–Neumann), sharp for N = 3,4,6,12;
   𝒯₁, 𝒯₂ exact, figure-eight and theta in 𝒯₃; open: Lemma P, Conjecture C. Hostile (bc-797d7d24…), blind (bc-d11255dd…): running.
-- gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): constructor A (09:21 PT; unaudited):
-  t ≍ r: −log P ≍ r²; r ≪ t ≪ r³: −log P ~ 4rt/‖Δh‖_∞ (sharp constant conditional on Seip–Wallstén, else within 0.991); exponential-moment
-  threshold θ = 4/A₊; Gaussian asymptotics fail at t = Kr. Blind (09:43 PT): G1–G3 VALID (sharp slope via the published
-  Seip–Wallstén theorem; G3 for θ > 0 as stated). Hostile (bc-ad9780c3…): running.
+- gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): **N078 PARTIAL** (hostile + blind;
+  09:55 PT): t ≍ r: −log P ≍ r² (bounds on the rate function, sharp as κ → ∞); r ≪ t ≪ r³: −log P ~ 4rt/A_± (Seip–Wallstén: cited theorem,
+  hypotheses verified ⇒ unconditional); order r⁴ at t = cr³ (c small); exponential-moment threshold 4/A₊; Tsirelson's asymptotics fail at
+  t = Kr. Open: rate function at t ≍ r; t ≫ r³. New AFAWCT. Paper writer running (bc-e2ab5811…).
 - centers-mean-width (P139-Q3 / N121, sharp center constants): **N121 PARTIAL** (hostile + blind A + blind B; 09:50 PT):
   Steiner point vs centroid S_d = (d−1)/d for all d (new AFAWCT; wedges; not attained); Steiner vs boundary centroid B_2 = 1/2,
   (2d−3)/(2d−2) ≤ B_d ≤ 1 (B_3 ≤ 0.8501701 conditional on MRTY); revolution bodies 1/2; mean width M_d = D_d/γ_d (upper bound conditional on

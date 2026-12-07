@@ -1620,6 +1620,8 @@ problems:
   - Fock space
   - Seip–Wallstén interpolation
   - change of measure
+  recorded: 2026-12-07 09:54 PT
+  recorded_commit: 39edc9d
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
