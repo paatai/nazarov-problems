@@ -228,3 +228,170 @@ Every numerical statement is tagged [numerical], and none is used in a proof. Wo
 4. §0 says Theorem 3.3 holds "also with a per-piece δ′ and relative cores". It should say "relative cores as far as they
    are guaranteed by the closed core". With relative cores of the specific set the class is trivially complete (§3 (2c))
    (F7).
+
+## 3. Fairness: what Theorem 3.3 answers, and what it does not
+
+(1) **(Mix⁺) is an honest formalization of "the analytic input at a gap is (LC)", in its linear, B′-uniform form.**
+Decompositions may depend on (μ, b, δ). Pieces may live on subintervals, use their own δ′ (3.4(b)), and be n-dimensional for
+cylinder sets (3.4(c)). The monotone step is included, and limits of certificates are excluded (attainment, for (Mix⁺)
+itself). This is much broader than NOTE C3 (fixed (Lin) mixtures). Within the class, Theorem 3.3 is an exact and meaningful
+obstruction with an explicit mechanism: tightness forces exponential pieces on half-lines, and the κ > 0 model has bounded
+support. The obstruction sits at the cone-minus-slab configuration, so it answers the "losslessness check" of the task for
+this class. By my independent bound (§4, N3) the loss there is at least 2.7e−2, about 4.8% of the target, for n = 2.
+
+(2) **B′-uniformity is essential, and the obvious enlargements are degenerate.** No negative result is possible beyond the
+uniform linear class:
+- (a) *Coverings* (3.4(d)): the exact value is reached by the bathtub, without (LC).
+- (b) *The premises applied to B′ as a set* (corrected 3.4(e), §2.3): this is equivalent to B′ ∈ 𝓑_b, i.e. to proving
+  (BG_κ) itself.
+- (c) *Decompositions adapted to the specific set, with relative cores of that set* (listed by the constructor in §7.1 as
+  "not excluded"): these are trivially complete for κ > 0. Let A = K ∖ B′ be a finite union of intervals and decompose ν_κ
+  into its normalized restrictions to the components of A and of B′. Each restriction is log-concave, since
+  (1 − κx)^{1/κ−1} is log-concave. A piece on a component I of A has relative core I, so (LC) gives ρ(A) ≥ 1; a piece on a
+  component of B′ gets the trivial bound 0. The certificate's bound is ν_κ(A) exactly, i.e. a tautology that reaches the
+  target at B′₀. So this exclusion is not a weakness of Theorem 3.3: the class is not a derivation at all.
+
+(3) **What Theorem 3.3 does not exclude.** The constructor's §7.1 list is accurate. I would add the following, all outside
+(1D+) as formalized or degenerate:
+- (LC) applied to sets other than K ∖ B′ cut to subintervals: other levels δ″ of the same gap, iterated cores, or several
+  gaps at once.
+- Tensorization: (LC) for μ^{⊗N} and product sets. This is a known way to improve non-sharp dilation inequalities (Bobkov
+  2007, remark after Thm 4.1), and it is a non-cylinder use of (LC). NOTE §5 records that it loses in δ for non-convex sets.
+- Nonlinear operations on the measure, such as the homogeneity/rescaling trick behind the log-concave Brunn–Minkowski
+  variant that BN's question alludes to.
+- For n ≥ 2: (LC) applied to non-cylinder subsets of the cone, e.g. homothetic copies of Ã about the apex. Remark 3.4(c)
+  only excludes n-dimensional pieces applied to the cylinder set Ã itself.
+
+So Theorem 3.3 is about as strong a negative statement as the (1D+) formalization allows. It does not settle P051-Q1 as BN
+pose it, which is informal; the constructor says this correctly.
+
+(4) **κ < 0.** The positive results are honest derivations from (LC), plus the convexity of χ_κ and the elementary monotone
+step. Lemma 5.6 / Cor. 5.7 leave (Mix⁺) for μ (they use pieces of an extension), as stated. The open lemma (Conjecture H on
+half-lines) is clearly labelled, and its numerical support is reproduced below.
+
+## 4. Independent numerics (evidence only; nothing here is used as proof)
+
+**N1. Cor. 5.4 at Counterexample 2, exact** (`code_auditB/cor54_exact.py`). Here m = 1, V = max(1 − x, 1 + x/100),
+b = δ = 1/100, and all x-integrals are rational (Python fractions).
+
+| K | G(b) | μ(J) | cap ∫_J (p − p(b))_+ | φ_κ(G) | 1 − δμ(J) − (1−δ)cap | margin |
+|---|---|---|---|---|---|---|
+| (−∞, 10) | 0.89991000899910009 | 0.10008999100089991 | 1.0007008e−7 | 0.99888901344171649 | 0.99899900102061668 | **+1.0998757890e−4** |
+| (−1000, 10) | 0.89999910899999109 | 0.10000089100000891 | 1.0007998e−7 | 0.99889011111096339 | 0.99899989201081674 | +1.0978089985e−4 |
+
+For comparison, the gamma mixture (c = 0) on the same data: 0.99883250946715175 on (−∞,10), which matches
+`audit_hostile.md` to all digits shown there; and 0.99883801071931491 on (−1000,10), which matches the constructor's
+0.9988380. The (−1000,10) value is cross-checked by a nested 2-D quadrature. Both are below the target (−5.650e−5 and
+−5.210e−5).
+
+**N2. Conjecture H scan** (`code_auditB/scanH_check.py`, written independently of `code_B/`). Family m = 1,
+V = max(1 − εx, 1 + ax) on (−1000, hi), with the same 360-configuration grid as the constructor. Endpoints use closed forms
+in x; interior levels use nested mpmath quadrature in v = V(x).
+- c = 0 fails in 96 configurations, c = p(b) in 89, both in exactly 1: (ε, a, b, δ, hi) = (3, 0.03, 0.1, 0.01, 10), with
+  margins −5.43904e−6 and −6.72072e−6. This reproduces the constructor's counts and values.
+- Interior levels at that configuration, val(c) − target:
+
+  | c/p(b) | 1e−6 | 0.1 | 0.25 | 0.5 | 0.75 | 0.9 | 0.97 | 0.99 |
+  |---|---|---|---|---|---|---|---|---|
+  | val(c) − target | −3.81e−6 | +2.461e−5 | +2.742e−5 | +2.894e−5 | +2.934e−5 | +2.949e−5 | +2.951e−5 | +2.941e−5 |
+
+  The best is +2.95e−5; the claim is +3.0e−5. The nested quadrature at c = p(b) reproduces the closed form, −6.72072e−6.
+- Smallest relative margin. I computed interior levels for all nine configurations whose endpoint relative margin is below
+  0.108% (the others cannot go lower). The best-c relative margins are 0.1074%, 0.126%, 0.142%, 0.149%, 0.149%, 0.155%,
+  0.156%, 0.445% and 5.2%. The minimum, 0.1074%, is at (3, 0.003, 0.003, 0.2, 1000), as claimed ("0.11%").
+
+**N3. Upper bound for Φ⁺ at the κ-models** (`code_auditB/kappa_half_dual.py`, `verify_f.py`; my own cutting-plane dual).
+- *Method.* f is piecewise constant on a graded mesh (40 cells in J, 30 in [b, c)). (D2) is imposed at all cell edges and
+  (D3) by bounds. (D1) cuts come from log-affine pieces (s, t, a), by Prop. 2.4.
+- *Pricing.* Each round prices over a (s, t, a) grid plus a search over every pair (s-cell, t-cell): a grid in (s, t, z)
+  with a = sinh z, |a| ≤ 1e5, then Nelder–Mead in the box.
+- *Final check.* A 5 × 5 × 241 grid in every one of the 1200 cell pairs, with Nelder–Mead in every pair.
+- U = ∫ f dμ + (largest violation found).
+
+| model | b, δ | target | G^δ | ∫ f dμ | largest (D1) violation found | U | U − target | constructor's U |
+|---|---|---|---|---|---|---|---|---|
+| κ = ½ (n = 2) on (0, 2) | 1, ½ | 0.5625 | 0.5 | 0.5337335 | 1.746e−3 at (s, t, a) = (0.669375, 2, −14.37) | **0.5354798** | −2.70e−2 | 0.53526 |
+| κ = ⅓ (n = 3) on (0, 3) | 1.5, ½ | 0.421875 | 0.35355 | (pending) | (pending) | (pending) | (pending) | 0.37745 |
+
+This agrees with the constructor's κ = ½ value to 2.2e−4; my mesh is coarser. Two cautions:
+- The violation that determines U was missed by coarser slope grids. That is why I call these bounds numerical, not
+  certified (F5).
+- My dual has the same shape as the constructor describes: a spike of about 647 in the last J-cell, a slowly varying
+  profile of about 0.17–0.20 on (0, b), and values of about 1.49 near c.
+
+**N4. Hand checks.**
+- Prop. 3.2 bullet: 0.60355.
+- Prop. 5.5 example: θ^{1/2}/1.5 = 0.663358 and (1/θ + ½)^{−1} = 0.662252.
+- A5 for b < 0: √2(π+2)/8 = 0.908914 < 10/11.
+- BN §6 identity at the κ = ½ model: S(½) = 0.5625 = M_{1/2}(¼, 1; ½) = ((½)(½) + ½)² = 0.5625.
+
+## 5. Literature
+
+Sources read: BN (`data/pdf/P051_bobkov.txt`: (1.4), Thm 1.1, Lemmas 3.1, 3.3, 4.2, (4.6)–(4.7), §6, Lemma 6.1); Fradelizi
+2009 (EJP 14, 2068–2090; full text); Fradelizi–Guédon 2004 (DCG 31, 327–335; Thm 2 and its proof); Bobkov 2007 (EJP 12,
+1072–1100; Thm 4.1 and the tensorization remark); Bobkov–Melbourne (*Hyperbolic measures on infinite dimensional spaces*,
+Probab. Surveys 13 (2016), arXiv:1405.2961; Thm 1.3 and its proof outline). I also checked abstracts or introductions of
+Tsuji (AGMS 9 (2021), doi 10.1515/agms-2020-0128; and EJP 2024, doi 10.1214/24-ejp1122), Klartag (Mem. AMS 2017, needle
+decompositions), Eskenazis–Nayar–Tkocz (Ann. Probab. 46 (2018), Gaussian mixtures), and the full OpenAlex list of the 20
+works citing BN.
+
+Findings:
+- **No derivation of a κ ≠ 0 dilation (Remez-type) inequality from the κ = 0 case is in the literature I found.**
+  - Every sharp proof proves the κ case directly by localization plus a one-dimensional analysis of κ-concave needles. This
+    covers BN (Lovász–Simonovits bisection), Fradelizi 2009 (FG localization), Bobkov–Melbourne (infinite dimensions; they
+    write "All proofs are essentially based on Theorem 1.1 or its modifications to reduce (1.8) to dimension one (although
+    the one dimensional case appears to be rather delicate)") and Tsuji 2021 (CD(0,N) needles via Klartag).
+  - Bobkov 2007 Thm 4.1 is non-sharp, proved by the Knothe map.
+  - P051-Q1 appears open.
+- **No LP-duality or certificate formulation of the boundary-gap step was found.** FG's Krein–Milman localization is the
+  nearest relative: it is an extreme-point argument, used here (Prop. 2.4) to reduce the dual constraint. Mixture transfer
+  of inequalities is known in other contexts (e.g. Gaussian mixtures, ENT 2018). There, as in Prop. 3.2, linearity in the
+  measure is what makes it work.
+- **Equality and support facts behind Theorem 3.3 are partly known.**
+  - Fradelizi 2009 (p. 2070) gives the extremal measures as s-affine on a segment, with support [−1, a/s] for s > 0 and
+    [−1, ∞) for s ≤ 0. He stresses that for s > 0 "the situation changes drastically" because s-concave probabilities have
+    bounded support.
+  - NSV's sharpness examples are exponential.
+  - The extremal κ-models and the identity ν_κ(K ∖ B′₀) = φ_κ(ν_κ([b,c))) are BN §6.
+
+| Claim | Status |
+|---|---|
+| Facts 1.1, 1.2; reduction to (BG_κ) | known (NSV/BN (1.2); BN (4.6)–(4.7), Lemma 4.2; the [DT] steps are project-internal) |
+| Prop. 2.2, Cor. 2.3 | standard weak duality; the formulation is new as far as I found |
+| Prop. 2.4 | direct application of FG 2004 Thm 2 (correctly attributed) |
+| Prop. 3.1 | partly known: the exponential mixture of the κ < 0 model is a classical gamma/Laplace identity (NOTE C6). Optimality in the class and uniqueness of the dual: new as far as I found |
+| Prop. 3.2 | elementary (Hölder); new as a statement as far as I found (extends NOTE C3) |
+| Theorem 3.3 | new as far as I found; ingredients partly known (Fradelizi's extremals and bounded support; BN §6 models) |
+| Lemma 4.1 | new as far as I found (elementary) |
+| Lemma T (5.1), Prop. 5.3, Cor. 5.4, Prop. 5.5 | new as far as I found (elementary; the identity v^{−(m+1)} = Γ(m+1)^{−1}∫ s^m e^{−sv} ds is classical) |
+| Lemma 5.6, Cor. 5.7 | new as far as I found (elementary; uses only the convexity of χ_κ, as in BN Lemma 4.2) |
+
+Attributions in `constructor_B.md` are correct: FG Thm 2; BN (1.4), Lemma 3.1, (4.6)–(4.7), Lemma 4.2, §6; NSV for (LC).
+One addition is needed: Borell 1974, Thm 2.2, for the compactness used in Theorem 3.3 (F4).
+
+## 6. Required fixes
+
+- **F1 (substantive).** Withdraw Remark 3.4(e) and replace it by the statement proved in §2.3: (Mix⁺) is dual to the
+  *signed* relaxation (h ≤ 1, no lower bound). Using the premises with B′ a set (or 0 ≤ h ≤ 1) is equivalent to
+  B′ ∈ 𝓑_b and gives the exact value, which is degenerate as in (d). Then:
+  - delete "(e)" from the §0 Theorem 3.3 bullet and from §7.1 ("with the extensions in Remarks 3.4(b), (c), (e)");
+  - in §7.1, describe the class as "nonnegative linear combinations of (LC) instances and monotone instances".
+- **F2.** Prop. 5.5: change the title to "(BG_κ) through (Mix⁺) for two-piece V on the line; the gamma mixture for b ≥ 0".
+  In the §0 bullet, replace "the gamma mixture is valid for every b and δ" by "for every b ≥ 0 (b ≤ 0: Fact 1.2)". The
+  gamma mixture fails at b = −2 for V = 1 + |x| (A5).
+- **F3.** Remark 3.4(b) and §7.1: attainment ("no limit of certificates works") is proved for (Mix⁺), not for the per-piece
+  δ′ extension. Say so, or add the compactness and continuity argument.
+- **F4.** Theorem 3.3: cite Borell, *Convex measures on locally convex spaces*, Ark. Mat. 12 (1974), Thm 2.2, for weak
+  compactness of the log-concave probabilities on [0, c] (as FG do), or write out the portmanteau argument in full.
+- **F5.** §0 ("verifiable by a finite-dimensional computation") and §6 ("Certified upper bounds"): replace with "numerical
+  upper bounds, (D1) checked by search over (s, t, a), not certified". Add that cellwise f must be replaced by its lsc
+  version for Prop. 2.4.
+- **F6.** Remark 5.8: replace "its density is ≤ Zp near c−" by the Fatou argument of §2.5, and say "right extensions".
+- **F7.** §0 Theorem 3.3 bullet: "relative cores" → "the part of the relative core guaranteed by the closed core (uniformly
+  in B′)". In §7.1, add that set-adapted decompositions with relative cores of the specific set are tautological (§3 (2c)),
+  so their exclusion is not a gap in Theorem 3.3.
+- **F8.** §5.3 evidence (i): 0.9988380 is the (−1000, 10) value; the hostile's value on (−∞, 10) is 0.9988325. §7.2: the
+  right truncations "through Lemma 5.6" are cases of (BG_κ)-from-(LC), not of Lemma Mix⁺(κ) as stated.
+- Minor:
+  - Cor. 2.3: name the topology of the closed convex hull.
+  - Remark 3.4(d): tag "always reached" as unproved beyond the model, or add the approximation of fractional h by sets.

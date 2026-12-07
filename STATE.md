@@ -25,7 +25,8 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 - centers-mean-width (N121): writer running (bc-7fbca10b…).
 - polymer-tails (N216): paper written (16 pp.; 15 beyond-the-list items); paper audits running (bc-f081147b…, bc-11450e5b…).
 - lattice-lebesgue (N223): version 2 written (29 pp.; Example O via Travaglini; localization, multiscale, open-case structure; 24 new
-  beyond-the-list items); version-2 paper audits running (auditor 1 bc-97987381…, auditor 2 bc-37e3fb48…).
+  beyond-the-list items); version-2 audits: both PASS WITH MINOR REVISIONS; revisions applied;
+  confirmations running (bc-97987381…, bc-37e3fb48…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
