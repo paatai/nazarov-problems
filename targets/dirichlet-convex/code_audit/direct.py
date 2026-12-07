@@ -10,7 +10,7 @@ L~ = int_Q |D~|, D~(xi) = A B J_1(2 pi H)/H, H = sqrt(A^2 xi_1^2 + B^2 xi_2^2); 
 """
 import sys
 import numpy as np
-from scipy.special import j1
+from scipy.special import j0, j1
 
 
 def L_direct(A, B, over=8, chunk=64):
@@ -37,14 +37,22 @@ def L_direct(A, B, over=8, chunk=64):
     return total / n2, int(Nm.sum() * 1)  # (L, rough count)
 
 
-def Ltilde(A, B, pts_per_unit=400):
+def j1_zeros_r(Rmax):
+    """Zeros of J_1(2 pi r) in (0, Rmax): McMahon start, Newton refinement."""
+    K = int(2 * Rmax) + 3
+    beta = (np.arange(1, K + 1) + 0.25) * np.pi
+    x = beta - 0.375 / beta
+    for _ in range(4):
+        x = x - j1(x) / (j0(x) - j1(x) / x)
+    r = x / (2 * np.pi)
+    return r[r < Rmax]
+
+
+def Ltilde(A, B):
     Rmax = 0.5 * np.hypot(A, B)
-    n = int(np.ceil(Rmax * pts_per_unit))
-    # Gauss-Legendre on unit panels [k/2, (k+1)/2] (J_1(2 pi r) zeros are ~ 1/2 apart)
+    # panels end at the kinks of |J_1(2 pi r)| (its zeros) and of the angular measure (r = B/2, A/2)
     xg, wg = np.polynomial.legendre.leggauss(24)
-    edges = np.arange(0.0, Rmax + 0.5, 0.5)
-    edges[-1] = Rmax
-    edges = np.unique(np.concatenate([edges, [0.5 * B, 0.5 * A]]))
+    edges = np.unique(np.concatenate([[0.0, Rmax, 0.5 * B, 0.5 * A], j1_zeros_r(Rmax)]))
     edges = edges[edges <= Rmax]
     lo, hi = edges[:-1], edges[1:]
     r = (0.5 * (hi - lo))[:, None] * xg[None, :] + (0.5 * (hi + lo))[:, None]

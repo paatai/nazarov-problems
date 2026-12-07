@@ -3,12 +3,13 @@
 L : for x_1 = m the lattice points form one interval n_lo(m)..n_hi(m) (solve the quadratic); on a midpoint grid of xi_2 in [0,1/2]
     (|D(-xi)| = |D(xi)|), S_m(xi_2) = sum_n e(n xi_2) in closed form, then an oversampled FFT in xi_1; mean of |D|, times 2 halves.
 L~: L~ = int_{T(Q)} |J_1(2 pi |z|)|/|z| dz = int_0^{2pi} G(rho(w)) dw, T xi = (X xi.u, Y xi.v), rho = radial function of the
-    parallelogram T(Q), G(R) = int_0^R |J_1(2 pi r)| dr (tabulated by Gauss-Legendre on half-unit panels).
+    parallelogram T(Q), G(R) = int_0^R |J_1(2 pi r)| dr (tabulated by Gauss-Legendre between consecutive zeros of J_1(2 pi r)).
 Usage: python3 rot_direct.py over Y A_list phi
 """
 import sys
 import numpy as np
 from scipy.special import j1
+from direct import j1_zeros_r
 
 
 def columns(X, Y, phi):
@@ -48,7 +49,7 @@ def L_direct(X, Y, phi, over=8, chunk=32):
 
 def G_table(Rmax):
     xg, wg = np.polynomial.legendre.leggauss(24)
-    edges = np.arange(0.0, Rmax + 0.5, 0.5)
+    edges = np.unique(np.concatenate([[0.0, Rmax], j1_zeros_r(Rmax)]))
     lo, hi = edges[:-1], edges[1:]
     r = (0.5 * (hi - lo))[:, None] * xg[None, :] + (0.5 * (hi + lo))[:, None]
     w = (0.5 * (hi - lo))[:, None] * wg[None, :]
@@ -58,7 +59,7 @@ def G_table(Rmax):
 
 
 def G_eval(R, edges, cum):
-    k = np.minimum((R / 0.5).astype(int), len(edges) - 2)
+    k = np.clip(np.searchsorted(edges, R, side="right") - 1, 0, len(edges) - 2)
     xg, wg = np.polynomial.legendre.leggauss(24)
     out = cum[k].copy()
     a = edges[k]
