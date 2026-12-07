@@ -113,4 +113,11 @@ Nine items. Bibliographic data checked on Crossref unless stated otherwise; thir
   inequality works up to n ≈ m^{{−1/(1−p)}}, giving log(1/F) ≳ m^{{−p/(1−p)}}; R2 (l. 649) contradicts Theorem 1.10 (unstructured unions of up to κ′_η
   arcs) — qualify; R3 (abstract l. 49; l. 175) "we determine the exponent of m" needs j/(1−p) ∉ ℤ; R4 (l. 718) "the worst sets" only up to a factor
   independent of m, and the exponent claim needs 2/(1−p) ∉ ℤ. Optional O1–O7. Paper audit 1 pending.
+- 2026-12-07 00:55 PT: paper audit 1 finished (`AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS**, no mathematical error. Blind checks, derived before
+  reading §§6–8: item 1 (Theorem 1.10 with Lemmas 8.1–8.3, constants (8.1), [Na1, Thm 3.6] with ε = 1, Bourgain/Talagrand, [Ho, Thm 4]), item 3
+  (Theorem 1.8(b) for k ≥ 2) and item 4 (Theorem 1.9(b) uniformly in D) VALID; all other proofs, constants, §10 numbers, citations, build and
+  metadata pass (Talagrand's paper not opened; Theorem 7.1's expectation form rests on the hostile audit's reading). Required: R1 (abstract l. 49)
+  add the integrality condition (= audit 2's R3); R2 (§11 l. 718) "worst sets up to factors depending only on p" (= audit 2's R4); R3 (l. 720)
+  sets near periodizations of ≈ n^{{3(1−p)/2−ε}} arcs are covered only up to κ(m/2,n) by Prop. 9.4 — add the two-line extension (text in the report)
+  or narrow. Optional O1–O5; O1: the count-free bound ‖Y‖ ≤ 2L/W would extend Theorem 1.10 to ≈ n^{{2(1−p)−ε}} arcs. Reviser launched.
 

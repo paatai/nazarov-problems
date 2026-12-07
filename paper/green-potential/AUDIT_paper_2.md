@@ -478,3 +478,42 @@ auxiliary files.
     an artefact of vanishing weights.
 
 Finished 2026-12-07 08:26 UTC (VM clock).
+
+---
+
+## Re-review (round 1)
+
+Re-reviewed version: `main.tex` md5 a4c64725207ee0f67f8387c6a9cbc71e, `main.pdf` md5 69db8f08bf549512e0018b2c69854ac8 (19 pp.).
+Started 2026-12-07 08:50 UTC (VM clock). Status: **in progress**.
+
+### A. The two strengthenings: my derivations, written before reading the new text in `main.tex`
+
+(I had read `REVISIONS.md`, which summarizes both arguments. I derived S1 before opening it, and S2 is my own O7 from round 1. The
+derivations below are complete in themselves.)
+
+**S1. Proposition 4.2 with constant \(2/d\).** Setting: \(w=0\) outside a closed arc \(I\), \(v=0\) outside a closed arc \(J\), and
+\(|e^{i\theta}-e^{i\tau}|\ge d>0\) for \(e^{i\theta}\in J\), \(e^{i\tau}\in I\).
+- Let \(f\in L^2(w^{-1})\subset L^1\). Then \(f=0\) a.e. outside \(I\).
+- On \(J\), the conjugate function is the limit of the conjugate Poisson integrals. Their kernels converge to
+  \(\frac1{2\pi}\cot\frac{\theta-\tau}2\) uniformly for \(\tau\in I\), \(\theta\in J\). So, for every \(e^{i\theta}\in J\),
+  \(Hf(e^{i\theta})=\tilde f(e^{i\theta})-i\hat f(0)=\frac1{2\pi}\int_If(e^{i\tau})\bigl(\cot\alpha-i\bigr)\,d\tau\), with \(\alpha=\frac{\theta-\tau}2\notin\pi\mathbb Z\).
+- \(\cot\alpha-i=\frac{\cos\alpha-i\sin\alpha}{\sin\alpha}=\frac{e^{-i\alpha}}{\sin\alpha}\), so \(|\cot\alpha-i|=\frac1{|\sin\alpha|}=\frac2{|e^{i\theta}-e^{i\tau}|}\le\frac2d\).
+- Hence \(|Hf|\le\frac2d\|f\|_{L^1(m)}\le\frac2d\|w\|_1^{1/2}\|f\|_{L^2(w^{-1})}\) on \(J\) (Cauchy–Schwarz, (2.2)), and
+  \(\|Hf\|_{L^2(v)}\le\frac2d\|w\|_1^{1/2}\|v\|_1^{1/2}\|f\|_{L^2(w^{-1})}\). **S1 is correct.**
+
+**S2. Theorem E for weights bounded below, with \(B+1\).** Let \((w,v)\) be one of the pairs used in the proof of Theorem E: the
+\((w_n,v)\) of Cor. 5.6, or a single copy. They are bounded weights with \(\|H\|\le B\), and the relevant constant is \(>C\). Let \(\epsilon>0\).
+- *Norm.* For \(f\in L^2((w+\epsilon)^{-1})\) put \(f_1=\frac{fw}{w+\epsilon}\) and \(f_2=\frac{f\epsilon}{w+\epsilon}\).
+  - Then \(f_1=0\) on \(\{w=0\}\), \(\int|f_1|^2/w\le\int|f|^2/(w+\epsilon)\) and \(\int|f_2|^2/\epsilon\le\int|f|^2/(w+\epsilon)\).
+  - Both are in \(L^2\), since \(w\) is bounded.
+  - \(\|Hf_1\|^2_{L^2(v+\epsilon)}=\|Hf_1\|^2_{L^2(v)}+\epsilon\|f_1\|^2_2\le(B^2+\epsilon\|w\|_\infty)\|f\|^2\), using that \(H\) is unitary on \(L^2\).
+  - \(\|Hf_2\|^2_{L^2(v+\epsilon)}\le(\|v\|_\infty+\epsilon)\|f_2\|^2_2\le\epsilon(\|v\|_\infty+\epsilon)\|f\|^2\).
+  - So \(\|H\|_{(w+\epsilon,v+\epsilon)}\le(B^2+\epsilon\|w\|_\infty)^{1/2}+(\epsilon(\|v\|_\infty+\epsilon))^{1/2}\le B+1\) for small \(\epsilon\).
+- *Constants.* The Poisson extension of \(u+\epsilon\) is \(u(z)+\epsilon\), with the same derivative.
+  - (8.2): \(\sup_z\frac{G(|v'|^2(w+\epsilon))}{v+\epsilon}\ge\frac{G(|v'|^2w)(z_0)}{v(z_0)+\epsilon}\to\frac{G(|v'|^2w)(z_0)}{v(z_0)}\) for each \(z_0\).
+  - (8.3): \(\frac{G(|w'|^2(v+\epsilon))(z_0)}{w(z_0)+\epsilon}\ge\frac{G(|w'|^2v)(z_0)}{w(z_0)+\epsilon}\to\frac{G(|w'|^2v)(z_0)}{w(z_0)}\).
+  - \(\|H_0\|\): an admissible pair \((f,g)\) for \((w,v)\) is admissible for \((w+\epsilon,v+\epsilon)\), since the norms decrease. The
+    integrand \(fg\frac{|w'|}{w+\epsilon}\frac{|v'|}{v+\epsilon}(1-|z|)\) increases to \(fg\frac{|w'|}{w}\frac{|v'|}{v}(1-|z|)\), because \(w(z),v(z)>0\) on \(\D\) for
+    nonzero weights. By monotone convergence, \((H_0^\epsilon f,g)\to(H_0f,g)\).
+  - Hence each constant exceeds \(C\) for small \(\epsilon\).
+- The weights \(w+\epsilon\), \(v+\epsilon\) are bounded and \(\ge\epsilon\), so they are in (R4). **S2 is correct.**

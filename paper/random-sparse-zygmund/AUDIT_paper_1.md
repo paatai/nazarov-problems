@@ -1,7 +1,8 @@
 # Paper audit 1 — paper/random-sparse-zygmund
 
 Referee 1 of 2. Audited version: `main.tex` md5 dd0aff8aa49100e1576c927e55e6ede6, `main.pdf` md5 833c457e98e5a2fceef65ac7f7ee3800
-(17 pp.). Started 2026-12-07 08:24 UTC. Scratch work in `/tmp/audit1/` and `code_audit1/`.
+(17 pp.). Started 2026-12-07 08:24 UTC, finished 08:54 UTC (VM clock). Scratch work in `/tmp/audit1/` and `code_audit1/`.
+**Verdict: PASS WITH MINOR REVISIONS** (required changes R1–R3 in Part VI; items 1, 3, 4: VALID).
 
 Order of work, as required: I read `targets/ROLES.md`, `STATUS.md`, `NOTE.md`, `AUDIT.md`, the statements of §1 and the verified
 preliminaries §§2–5 (Lemmas 2.1–2.6, the proofs of Theorems 1.3, 1.4, Proposition 1.5, Lemma 5.1, Theorem 1.6, Corollary 1.7). I then
@@ -177,7 +178,7 @@ strengthening only; the paper's statement is correct as written.
 are included as line-by-line checks.
 
 ### III.1 Section 1 (lines 49–226)
-* Normalization (l.64–70): ∫_E|P|²dt = 2π∫_{E'}|f|²dμ and ∫_I|P|² = 2π‖f‖², so F is replaced by m ↦ F(2πm) ✓.
+* Normalization (l.64): ∫_E|P|²dt = 2π∫_{E'}|f|²dμ and ∫_I|P|² = 2π‖f‖², so F is replaced by m ↦ F(2πm) ✓.
 * Remark 1.2 (l.81–89): (b) the quotient is continuous on L²_A∖{0} because nonzero trigonometric polynomials have finitely many
   zeros, and polynomials with spectrum exactly A are dense ✓; (c) for n < n₀, N_n ≤ N_{n₀} and c_J(m) is nonincreasing in J, so
   Lemma 2.3 gives C(E,A_n) ≤ 1/c_{N_{n₀}}(μ(E)) surely ✓; (d) ✓ (Lemma 2.6).
@@ -263,4 +264,110 @@ matches the code: G = 2^15 cells, χ̂ of cells exact for |r| < G/2 and n ≤ 16
 NPER = 6 periodized starts chosen by the exact values of Lemma 2.1. `checks.txt`,
 `small_m.txt`, `progressions.txt`, `arcs_n1e4.txt`, `arcs_n1e5.txt` agree with §10.2.
 
+### III.7 Wording against status (duty 3)
+* The question is presented as open in the abstract ("The question remains open, and we do not settle it"), in §1.4 (l.220),
+  §9.2 (l.649) and §11 (l.718); the missing step is stated precisely (Definition 9.1, Proposition 9.2, Corollary 9.5,
+  Remark 9.3 on the loss of confidence level) ✓.
+* Heuristics and numerics are labelled: §9.3 "items (4) and (5) are heuristic" (l.656); §10 "evidence only" (l.671); §1.6 and
+  §11 ("they prove nothing") ✓.
+* Credits: Bourgain [Bo], Talagrand [Ta], [IM, IJM] for the Λ(q)/Hölder combination (l.104, l.223), [JLOV] for the
+  real-to-complex passage, Nazarov for Theorem 3.6, Turán's lemma, Lemma 3.3 and the scheme of [ZU, Prop. 3.4], Hoeffding for
+  Lemma 8.3 ✓.
+* Three overstatements, all minor and all about the scope of the results, not their proofs: R1 (abstract, l.49) and R2 (§11,
+  l.718) omit the integrality condition j/(1−p) ∉ ℤ under which Theorem 1.8 determines the exponent (the paper itself says
+  "we make no claim" otherwise, l.189; note that p = 0.75, used in §10, has 1/(1−p) = 4 and 2/(1−p) = 8, so for that value
+  neither exponent is determined), and R2 also says "the worst sets" where Theorem 1.8 gives "the worst sets up to factors
+  depending only on p" (the upper and lower bounds are 4·28^{2ℓ−2}m^{−(2ℓ−1)} and γ_ℓ^{−1}m^{−(2ℓ−1)}). R3 (§11, l.720)
+  counts as covered the sets close in measure to periodizations of up to about n^{3(1−p)/2−ε} arcs, but the perturbation
+  statement is proved only for the sets of Theorem 1.6 (Proposition 9.4, k ≤ κ(m/2,n) ≈ n^{1−p−ε}/log n arcs); the
+  extension to Theorem 1.10 is a two-line consequence of the same proof but is not stated anywhere.
+
 ---------------------------------------------------------------------------------------------------------------------------------
+
+## Part IV. Citations (duty 4)
+
+* **[Na0] quote (l.58–62).** Compared with my copy of the archived page of 28 August 2008 (in `/tmp`): verbatim, boldface
+  rendered as mathematics, title spelled as in the original ("sparce"). The URL renders correctly in the PDF (the tilde in the
+  text, `%7E` in the bibliography); the time stamps agree with `NOTE.md` ✓.
+* **[Na1]** (the author's posted file, archived copy as cited). (3.1) defines R(Λ) with **ordered** pairs, as in the paper's
+  N_Λ(r); Theorem 3.6: "for an arbitrarily small ε > 0 … C(E,Λ) = exp{B(ε,R(Λ))/μ(E)^{2+ε}}", B depending only on ε and R(Λ),
+  μ normalized by μ(T) = 1 — exactly (1.2) ✓. The question about unions of two spectra satisfying (3.1) follows Theorem 3.6
+  and Corollary 3.7 ✓ (l.106). Theorem 1.4: Σ|c_k| ≤ (16e/(πμ(E)))^{n−1}sup_E|p| ≤ (14/μ(E))^{n−1}sup_E|p| with normalized μ,
+  as used in Lemma 2.3 ✓. Lemma 3.3 is the L² Turán bound obtained through Chebyshev's inequality, as stated in l.278 ✓. In
+  Theorem 1.10, Theorem 3.6 is applied with ε = 1 (allowed, "arbitrarily small" ε; μ ≤ 1 so μ^{−3} ≥ μ^{−2−ε} for ε ≤ 1) to finite
+  sets with 1 ≤ R ≤ 2t−1, each value ρ separately ✓.
+* **[ZU]** (`paper/zygmund-union/main.pdf`): Lemma 2.2(a) (the L⁴ bound), Lemma 2.4 (Turán), Proposition 3.4 (formula
+  compared, see III.5), Remark 3.5, Theorem 1.7 (condition (b), condition (d), last statement on extremal sets in 𝒜_N) ✓.
+* **[Bo, Theorem 1]** ✓. **[Ta, Theorem 1.1, Proposition 2.3, (2.7)]**: the publisher's site refused automated access, so I
+  could not read [Ta] myself. The hypotheses of Theorem 7.1 (real, mutually orthogonal, ‖φ_i‖_∞ ≤ 1, no normalization)
+  coincide with those of [JLOV, Theorem 1.3] (which I read; JLOV state the existence form in L^p and note that the complex
+  exponentials are covered by taking real and imaginary parts). The expectation form in the Lorentz norm rests on the reading of
+  [Ta] recorded in `targets/random-sparse-zygmund/audit_hostile.md` (fix F1). The paper only uses E sup‖·‖_q ≤ K₀(q)
+  (through ‖·‖_q ≤ ‖·‖_{q,1}), and says so (l.201). I flag this as a limitation of my check, not as an error.
+* **[IJM, Theorem 3.7]** (arXiv version, as the bibliography says): "Uncertainty Principle in the presence of Randomness",
+  Bourgain's theorem combined with a Hölder-type size condition ✓. [IM] is cited without a theorem number ✓.
+* **[Ho, Theorem 4]**: E f(sum without replacement) ≤ E f(sum with replacement) for continuous convex f; hypotheses (finite
+  population, sample size N ≤ n) hold ✓.
+* Bibliographic data: [Bo], [Ho], [IJM], [IM], [JLOV], [Ta] agree with Crossref (volume, issue, pages or article number, year);
+  [Na1] agrees with the standard citation (not indexed in Crossref). [ZU] is the project's companion preprint ✓.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## Part V. Build, metadata, acknowledgment (duty 5)
+
+* Fresh build in `/tmp/audit1/build/` (copy of `main.tex`, no auxiliary files), three `pdflatex` passes. Pass 1: only the
+  expected undefined references (no `.aux` yet). Passes 2 and 3: 0 warnings, 0 undefined references, 0 overfull and 0 underfull
+  boxes; 17 pages. (The only "rerun" match in the log is the loading of the `rerunfilecheck` package.)
+* The committed PDF is current: the text extracted from the committed `main.pdf` is identical to that of the rebuilt PDF;
+  md5 sums as in the header.
+* PDF metadata (`pdfinfo`): Title "On Nazarov's question about polynomials with random sparse spectrum", Author exactly
+  "Curated by Paata Ivanisvili", Creator and Producer empty, Subject and Keywords empty ✓ (set in l.5).
+* Author line (l.43): `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, rendered exactly "Curated by Paata Ivanisvili" ✓.
+* Acknowledgment (l.722–723): exactly the prescribed acknowledgment sentence of the project (compared character by character
+  with the other papers of the project); no other company or product names in `main.tex`, `STATUS.md` or `code/` ✓.
+* Hygiene: all files in the paper directory are < 1 MB (`code/` 132 KB, `code_audit1/` 12 KB); third-party sources only in
+  `/tmp` ✓.
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+## Part VI. Verdict
+
+**PASS WITH MINOR REVISIONS.**
+
+Independent derivations: item 1 (Theorem 1.10 with Lemmas 8.1–8.3, (8.1), use of [Na1, Thm 3.6], Bourgain/Talagrand,
+[Ho, Thm 4]) **VALID**; item 3 (Theorem 1.8(b) for k ≥ 2 arcs and periodizations) **VALID**; item 4 (Theorem 1.9(b) uniformly in
+D, constant 4/c_{s₂}(m₀/2)) **VALID**. Line-by-line check of all other proofs and constants (including items 2, 5–8): no error.
+Citations correct (with the limitation on [Ta] stated in Part IV). Build and metadata pass.
+
+### Required changes
+* **R1 (abstract, l.49).** Replace "For arcs and for sets $\{x:Dx\in E\}$ with $E$ an arc we determine the exponent of $m$ in
+  the optimal constant." by "For arcs, when $1/(1-p)\notin\Z$, and for sets $\{x:Dx\in E\}$ with $E$ an arc, when
+  $2/(1-p)\notin\Z$, we determine the exponent of $m$ in the optimal constant." (Theorem 1.8 and l.189 make no claim otherwise.)
+* **R2 (§11, l.718).** Replace "the periodized arcs aligned with long progressions are the worst sets, and they determine the
+  exponent of $m$ (Theorem~\ref{thm:sharp})." by "the periodized arcs aligned with long progressions are the worst sets up to
+  factors depending only on $p$, and, when $2/(1-p)\notin\Z$, they determine the exponent of $m$; the same holds for unions of
+  arcs, with arcs aligned with long runs, when $1/(1-p)\notin\Z$ (Theorem~\ref{thm:sharp})."
+* **R3 (§9.2 after l.637, or §11 l.720).** l.720 treats as covered the sets that are close in measure to periodizations of
+  unions of up to about $n^{3(1-p)/2-\eps}$ arcs, but Proposition 9.4 proves this only for $k\le\kappa(m/2,n)$. Either
+  (preferred) insert after the proof of Proposition 9.4 the sentence: "The same proof, with Theorem~\ref{thm:windows} (applied
+  with $\eta/2$) in place of Theorem~\ref{thm:many}, shows: on the intersection of the event of Theorem~\ref{thm:windows} with
+  $\{\Lambda_q(A_n)\le C\}$, $C(E,A_n)\le8/c_*(m/2)$ whenever $\mu(E)=m$ and $\mu(E\triangle F^{(D)})\le\min\{m/2,
+  (c_*(m/2)/(8C^2))^r\}$ for some $D\in\N$ and $F\in\cA_k$ with $k\le\kappa'_{\eta/2}(m/2,n)$." (I checked this: μ(F) ≥ m/2,
+  ∫_{F^{(D)}}|f|² ≥ (c_*(m/2)/4)‖f‖², and the Hölder error is ≤ (c_*(m/2)/8)‖f‖².) Or restrict l.720 to sets that are
+  neither periodizations of unions of at most $\kappa'_\eta(m,n)$ arcs nor close in measure to periodizations of unions of at
+  most $\kappa(m/2,n)$ arcs, with the lower end of the range of $k$ changed to $c(m)n^{1-p-\eps}/\log n$. In either case also
+  add "and of measure below the threshold $\mu_*$ of Theorem~\ref{thm:bourgain}(a)" to the description in l.720, since sets of
+  measure close to one are covered.
+
+### Optional suggestions
+* **O1 (strengthening of Theorem 1.10).** The Schur bound for Y in the proof (l.584–586) can be replaced by the count-free bound
+  ‖Y‖ ≤ 2L/W for 2L ≤ W (shift-averaging argument in II.1; numerical check in `code_audit1/ynorm_check.py`). This removes Ω^b
+  and [Ho] and gives κ'_η ≳ (c_*/(32Γ))n^{2(1−p)−ε}, which is the n^{2(1−p)} limit of §9.3(4). Adopting it would require
+  consistent updates of the abstract, Theorem 1.10, (8.1), l.217, §9.3(4) (l.661), §11 (l.718, l.720) and `STATUS.md`, and a new
+  independent check; the paper is correct without it.
+* **O2 (l.591).** Add "an^{(3(1−p)−ε)/2} ≥ 1" to the conditions defining n₁(m,η); it is used in ⌊an^{…}⌋ ≥ (a/2)n^{…}.
+* **O3 (l.49, l.718).** The constant in "c(m)n^{3(1−p)/2−ε}" also depends on the confidence level (it is a_η(m)); write
+  $c_\eta(m)$ or say so.
+* **O4 (l.652).** Remark 9.6 uses η(m) for the small-ball function, while η is the confidence parameter in Theorems 1.9, 1.10,
+  Lemma 7.3 and Corollary 9.5; rename it (for instance ϑ(m)).
+* **O5 (l.49).** "we reduce the question to a bound …" could add "at a slightly higher confidence level (Remark 9.3)".
