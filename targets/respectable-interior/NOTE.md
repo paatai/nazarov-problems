@@ -70,7 +70,7 @@ affect the interior question.
 
 ## 5. Forbidden / false routes
 - Perturbations small in $L^\infty$ cannot be the mechanism for (a) in naive form: heuristically (Nehari for the (2,2) entry) they
-  keep a rank-one dual extremal function; the $L^p$-small perturbations that work are large on small arcs.
+  keep a rank-one dual extremal function; the $L^p$-small perturbations that work are large on small arcs. (Partly rigorous: C7.)
 - Do not try to find **p.b.a.** weird functions near $\Phi_0$: there are none within $L^p$-distance $1/2$ (see ledger, C4). The best
   approximant of a weird perturbation of $\Phi_0$ must jump far from $0$.
 - "Generic matrices have simple top singular value, hence respectable functions are dense" is false (BNP §4 Remark, §5).
@@ -82,7 +82,10 @@ affect the interior question.
 |---|---|---|
 | C1 | Möbius covariance: for a disc automorphism $\phi$, $V_\phi^{s}F=(F\circ\phi)(\phi')^{s}$; $V^{1/p}_\phi$ preserves $\operatorname{dist}_{L^p}(\cdot,H^p)$, $\|H_\cdot\|$, respectability and weirdness | [proved, unaudited] constructor_A §2 |
 | C2 | (Main) $2\le p<\infty$, $m,n\ge2$, any $\Phi\in L^p(\mathbb M_{m,n})$, any weird $W$, any $\epsilon>0$: $\Phi+\epsilon V^{1/p}_{\phi_r}W$ is weird for all $r\in(r_0,1)$, $\phi_r(z)=\frac{z-r}{1-rz}$. Hence weird functions are dense, $\mathcal R_p$ is nowhere dense, **(Q) and (Q0) have answer NO** | [proved, unaudited] constructor_A §3–§4 (uses BNP Thm 5.4 for existence of $W$) |
-| C3 | Asymptotics: $\liminf_{r\to1}\operatorname{dist}(\Phi+\epsilon V_{\phi_r}W)^p\ge d_\Phi^p+\epsilon^pd_W^p$ and $\limsup\|H_{\Phi+\epsilon V_{\phi_r}W}\|^p\le\|H_\Phi\|^p+\epsilon^p\|H_W\|^p$ ($p>2$; max-form for $p=2$ gives the same with exponent 2) | [proved, unaudited] constructor_A §3 |
+| C3 | Asymptotics: $\liminf_{r\to1}\operatorname{dist}(\Phi+\epsilon V_{\phi_r}W)^p\ge d_\Phi^p+\epsilon^pd_W^p$ ($2\le p<\infty$) and $\limsup\|H_{\Phi+\epsilon V_{\phi_r}W}\|^p\le\|H_\Phi\|^p+\epsilon^p\|H_W\|^p$ ($p>2$; for $p=2$ the same with exponent 2, Prop. 3.6′); both are limits (equalities) for $2<p<\infty$ (Prop. 3.7) | [proved, unaudited] constructor_A §3 |
 | C4 | (S1) 2×2 and general: every p.b.a. weird $\Phi$ has $\|\Phi-\Phi_0\|_{L^p}\ge\frac12$; so BNP's relative-interior claim holds with radius $\frac12$ | [proved, unaudited] constructor_A §5 |
 | C5 | (S3) for each $k$, $\{\Phi:\|H^{\{k\}}_\Phi\|<\operatorname{dist}(\Phi,H^p)\}$ is open and, if nonempty, dense | [proved, unaudited] constructor_A §6 (same proof as C2) |
-| C6 | (S2) $\Phi_0$ is interior in the $L^\infty$ topology | [open] constructor_A §7 (heuristics only) |
+| C6 | (S2) $\Phi_0$ is interior in the $L^\infty$ topology (2×2, distance in $L^p$) | [open] constructor_A §7; equivalent reformulation (S2-L) [proved, unaudited]; sufficient missing lemma (S2-M) stated there |
+| C7 | (S2, partial) if $G$ is p.b.a. weird 2×2, $\rho=\|G(\cdot)\|$, then $\|G-(\Phi_0-Q)\|_{L^\infty}\ge\frac12\operatorname{ess\,inf}\rho$ for all $Q\in H^p$; so a weird $\Phi$ with $\|\Phi-\Phi_0\|_\infty<\delta$ has residual modulus with $\operatorname{ess\,inf}\le2\delta$ | [proved, unaudited] constructor_A §7, Prop. 7.1 (uses BNP Thms 6.2, 6.4) |
+| C8 | (S3) functions of order $>k$ exist in $L^p(\mathbb M_n)$ for some $2\le k<n$ | [open] (BNP give order 2 only; $U\oplus\mathbf 0$, $U\oplus U$ have order $\le2$) |
+| C9 | transport identities of constructor_A §2 and the $(1-r)^{1/3}$ rates in Lemmas 3.2–3.3 | [numerical] `code_A/check_transport.py` |

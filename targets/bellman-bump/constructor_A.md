@@ -10,6 +10,11 @@ Notation and the weak form (W) of (27) are those of `NOTE.md` §2. Version 1 (ma
 | A1 | (Theorem A) For all δ>0, P>0, c>0 and 0 ⩽ δ_1 < 2c, no function on Ω̂ satisfies (W); hence no smooth (or locally concave, continuous) function satisfies (27). In particular the answer to P087-Q3 is **no** in the whole range of constants in which (27) is usable in the proof of Theorem 6.1 (δ_1 < c). | [proved] (§2), audit pending |
 | A2 | Only (a) at finitely many points, (c), (d) and (e) on finitely many segments are used; (b) is not used. | [proved] (§2) |
 | A3 | Equivalent dyadic statement: an explicit (u,v,{a_J}) with u_Jv_J ⩽ s, A_J ⩽ 1, L_J = u_Jv_J on every charged J, and Σ a_J|J|u_JL_J ⩾ (n/2) s·u(I_0). | [proved] (§3), exact check `code_A/chain_check.py` [numerical] |
+| A4 | (Prop. C) The scheme of Theorem 6.1 works verbatim with the threshold L ⩾ uv of (27) replaced by L ⩾ K·uv for any fixed K ⩾ 1 (only constants change). So (27) is one normalisation of a family (27)_K. | [proved] (§4, a reading of the proof of Thm 6.1), audit pending |
+| A5 | (Theorem B) For K ⩾ 1 and 0 ⩽ δ_1 < ρ_K·c, ρ_K := 3K/(K+½)², no B satisfies (27)_K (weak form, with (b)). ρ_K ⩾ 1 iff K ⩽ 1+√3/2 ≈ 1.866, so for these K every usable δ_1 (< c) is excluded. | [proved] (§5), audit pending; constants checked in `code_A/cycle_check.py` [numerical] |
+| A6 | Main remaining gap: (27)_K for K > 1+√3/2 with ρ_K ⩽ δ_1/c < 1. Within one-level satellite cycles the obstruction cannot beat δ_1/c ≈ C/K (Cauchy–Schwarz heuristic). | [open]; heuristic §6 |
+| A7 | Scaling reduction: if some B satisfies (W) then B* := inf_λ λB(u/λ, λv, L, A) satisfies (W) and B* = u·F(uv, L, A). | [proved] (§7) |
+| A8 | No B of the form B = Cu − h(L,A)/v satisfies (W)_K, for any K ⩾ 1 and any δ_1 (even without (d)). | [proved] (§7) |
 
 ## 1. The weak form used
 Fix δ>0, P>0, c>0, δ_1 ⩾ 0 and Ω̂ = {(u,v,L,A): 0⩽A⩽1, u,v,L ⩾ 0, uv ⩽ δ, L ⩽ P√(uv)}. (W) means B: Ω̂ → ℝ with

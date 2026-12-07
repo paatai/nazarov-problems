@@ -54,7 +54,7 @@ k(q0) := ⌈log(θ/(θ−1))/log q0⌉ = ⌈log(√q0/(√q0 − 1))/log q0⌉ s
 (iii) ν ∈ Λ2, ν' ∈ Λ1: the same bound k(q0).
 Hence N'(r) ≤ 2R_0 + 2k(q0) for every r ≠ 0.
 
-**(L4) Conclusion.** Lemma 3.6 (clusters lemma) with R' = 2R_0 + 2k(q0) and c = β(m') gives (N2) with
+**(L4) Conclusion.** Lemma 5.1 (clusters lemma) with R' = 2R_0 + 2k(q0) and c = β(m') gives (N2) with
 N(m') = ⌊4R'm'(1 − m')/β(m')²⌋ and K(m') = 2/β(m'); Λ1 ∪ Λ2 ∈ 𝒰_{R_0}, so Lemma 2.2 gives (N1) with μ_* = μ_{R_0},
 K_* = 2; Proposition 3.4 gives C(E, Λ1 ∪ Λ2) ≤ H_{q0}(μ(E)). The reduction to disjoint sets (Λ2 ↦ Λ2 \ Λ1, still q0-lacunary)
 is Lemma 2.1(d). The only input from N93 is Corollary 3.5′ inside Proposition 3.4; N93 Theorem 3.6 and Theorem 1.4 are not used

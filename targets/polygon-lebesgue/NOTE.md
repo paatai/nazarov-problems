@@ -79,8 +79,8 @@ Since $S_\lambda$ depends only on $\lfloor\lambda\rfloor$ and $\log^2\lambda\sim
 
 | id | claim | status |
 |---|---|---|
-| C1 | Exact formula: for $(p,q)=1$, $S_\lambda(p/q;t)=\frac{q-1}{2q}D_\lambda(t)+\sum_{k=1}^{q-1}\frac{D_\lambda(t-pk/q)}{q(e(k/q)-1)}$ | [to prove] (constructor_A) |
-| C2 | Bounded type: $I_\lambda(\alpha)=\frac{2}{\pi^3}\log^2\lambda+O_A(\log\lambda\log\log\lambda)$ ⇒ positive answer to Q | [to prove] (constructor_A) |
-| C3 | $\mu(\alpha)=2$ ⇒ $\lim I_\lambda(\alpha)/\log^2\lambda=\frac{2}{\pi^3}$; with NP (4): for irrational $\alpha$ the limit exists iff $\mu(\alpha)=2$; ω = Ω = $\frac{2}{\pi^3}$ (N136) | [to prove] (constructor_A) |
-| C4 | Polygon: $\lim L_\lambda(W_\alpha)/\log^2\lambda=\frac{8}{\pi^3}$ for $\mu(\alpha)=2$ | [conditional on NP (*) and $\iint|\widetilde{\mathcal D}_\lambda|\sim\frac6{\pi^3}\log^2\lambda$] (to write) |
-| C5 | Numerics for the golden ratio / random $\alpha$ consistent with $\frac{2}{\pi^3}$ | [numerical] (to run) |
+| C1 | Exact formula: for $(p,q)=1$, $S_\lambda(p/q;t)=\frac{q-1}{2q}D_\lambda(t)+\sum_{k=1}^{q-1}\frac{D_\lambda(t-pk/q)}{q(e(k/q)-1)}$ | [to prove] (constructor_A: proof written, Lemma 1 §1; checked numerically) |
+| C2 | Bounded type: $I_\lambda(\alpha)=\frac{2}{\pi^3}\log^2\lambda+O_A(\log\lambda\log\log\lambda)$ ⇒ positive answer to Q | [to prove] (constructor_A: proof written, Thms 1–2 and Cor. 3(a), §§2–8; awaiting audit) |
+| C3 | $\mu(\alpha)=2$ ⇒ $\lim I_\lambda(\alpha)/\log^2\lambda=\frac{2}{\pi^3}$; with NP (4): for irrational $\alpha$ the limit exists iff $\mu(\alpha)=2$; ω = Ω = $\frac{2}{\pi^3}$ (N136) | [to prove] (constructor_A: proof written, Cor. 3(b)–(d), §8; "only if" is NP (4), cited; awaiting audit) |
+| C4 | Polygon: $\lim L_\lambda(W_\alpha)/\log^2\lambda=\frac{8}{\pi^3}$ for $\mu(\alpha)=2$ | [conditional on NP (*) and $\iint|\widetilde{\mathcal D}_\lambda|\sim\frac6{\pi^3}\log^2\lambda$] (constructor_A: Cor. 4, §9) |
+| C5 | Numerics for the golden ratio / random $\alpha$ consistent with $\frac{2}{\pi^3}$ | [numerical] (constructor_A §10; code and outputs in `code_A/`) |

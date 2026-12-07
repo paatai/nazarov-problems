@@ -2817,7 +2817,7 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — full answer NO: weird matrix functions are dense in L^p (a Möbius-concentrated copy of a weird function added to any Φ stays weird), so the respectable set has empty interior and diag(z̄, 0) is not an interior point; the L^∞-topology version stays open'
   openness_file: catalog/openness/E2_approx_fourier.md
   target: respectable-interior
 - id: N153

@@ -1,0 +1,9 @@
+square: CERTIFIED: in T the only critical points of U are E (saddle) and C (maximum). | box() calls 730, balls missing a corner: 0, min slack 6.98e-12
+hex:    CERTIFIED: in T the only critical points of U are E (saddle) and C (maximum). | box() calls 725, balls missing a corner: 0, min slack 4.82e-12
+tri:    CERTIFIED: in T the only critical points of U are M (saddle) and X (maximum). | box() calls 809, balls missing a corner: 0, min slack 5.82e-12
+root rectangles vs exact vertices (positive = root contains the vertex coordinate):
+  square  s - sqrt(pi)/2           = [3.833e-17 +/- 2.94e-21]
+  hex     e - w1/2                 = [1.596e-17 +/- 2.31e-21]
+  hex     cy - w1/(2 sqrt 3)       = [2.266e-17 +/- 4.30e-21]
+  tri     lz - |Z|                 = [-5.164e-17 +/- 3.70e-21]
+  tri     lx - sqrt3 |Z|           = [9.841e-17 +/- 1.72e-21]
