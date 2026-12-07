@@ -431,6 +431,27 @@ a.s. no loop saddles (so in particular no vertex of degree 1, and every edge of 
 every admissible isthmus-free configuration is realised stably by some entire function.
 **Alternative.** If the hot-spot lemma fails, degree-1 vertices occur, and then (by §4.1 + §1.3) $\mathcal R$ contains
 configurations with isthmuses. The answer to NSV's question would then be "no non-trivial restriction" provided C5 holds.
+**Caveat: a second candidate restriction (cut vertices).** gef-basins (section "Open problems") asks whether
+$\deg(m)-M(m)$ equals the number of bridges at $m$ a.s.; their data has no exception among 12,938 maxima.
+- Suppose a basin occupies two non-adjacent sectors at $m$. A closed curve through $m$ inside the basin makes $m$ a cut
+  vertex of $K$, with a finite subgraph $H$ hanging at $m$ [proved, as in §1.3(i)].
+- If $H$ is a tree it has a leaf, i.e. an isthmus. If $H$ is one loop, it is a bridge.
+- A positive answer to gef-basins' question therefore excludes every admissible, isthmus-free configuration with a
+  non-loop blob at a cut vertex. Every blob vertex $v\ne m$ has all its other edges inside the blob, since an edge into
+  the surrounding basin would be an isthmus. Two simple blobs:
+  - the *digon*: two edges $m$–$v$ around one bigon basin, with $\deg v=2$;
+  - the *theta*: three edges $m$–$v$ around two bigon basins, with $\deg v=3$.
+
+  In both, the surrounding basin is pinched at $m$, and $m$ has $\ge2$ further edges (as in the bridge corollary).
+  These configurations are admissible and isthmus-free, so **Conjecture A would then be false**, and the answer would
+  be "no isthmus, and cut vertices only at loops".
+- Evidence [numerical, from gef-basins]: no exception among 12,938 maxima. The digon needs a degree-2 maximum (rate
+  about $3\cdot10^{-6}$ per maximum), so its absence says little. The theta needs no rare vertex: about 4% of maxima
+  have degree 3. Moats around $\ge2$ basins also do occur, in 24 of 950 bridges (these enclose $\ge2$ zeros, since a
+  single enclosed zero with $S\ge2$ forces a loop saddle). So the absence of thetas is mild evidence that non-loop
+  blobs are suppressed, and possibly excluded. No mechanism is known.
+- So the robust part of the conjecture is the inclusion $\mathcal R\subseteq\{$admissible, isthmus-free$\}$. Which of
+  the two answers holds for the blobs is open.
 **Answer to Question 12.5 as far as established:** the only candidate non-trivial a.s. restriction found is "no isthmus /
 no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins". Its smallest visible consequences are no
 vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The second is the minimal case of (Q-b): a
@@ -454,7 +475,7 @@ vertex of degree 1 and no bridge at a vertex of degree 3 (§1.3 Corollary). The 
 | C4b | no zero-free loop with radially monotone bulb (§3.4) | [proved] |
 | C4c | loop saddles a.s. absent | [conjecture; numerical support §2, gef-basins numerics, and bridge-vertex degrees $\ge9$ in 441 bridges (§1.3)] |
 | C4d | max–saddle births: double edge if $W^{uu}_\pm$ of the fold end at different zeros, degree-1 vertex otherwise (§3.5') | [proved, generic folds] |
-| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2] |
+| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; realised families §4.2; in tension with gef-basins' open question on $\deg-M$ (cut vertices), §5 Caveat] |
 | C5b | vertices of degree $\ge N$ (any $N$) and monogon faces occur with positive probability (§4.2) | [proved modulo routine continuity] |
 | C5a | every finite patch of each regular tiling (square, honeycomb, triangular) occurs with positive probability | [proved, computer-assisted (`cert_square.py`, `cert_hex.py`, `cert_tri.py`), modulo the routine points of §4.1; unaudited] |
 

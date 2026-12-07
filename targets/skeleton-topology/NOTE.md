@@ -1,6 +1,6 @@
 # NOTE — skeleton-topology (P037-Q6 = N068; twin P067-Q12)
 
-Status line: locked note, first version (note-writer = constructor A); references and ledger updated 01:50 UTC.
+Status line: locked note, first version (note-writer = constructor A); references and ledger updated 02:08 UTC (final for this session).
 Nothing below is audited.
 
 ## 1. Source (verbatim)
@@ -101,4 +101,4 @@ subgraph of an occurring patch occurs) and loses the information "each face is o
 | C2 | patches satisfy (T1),(T2); `lem:bridge`(ii) is a consequence of (T1)–(T2) | [proved] / definitional |
 | C3 | soft realisation principle (S2) | [proved modulo routine continuous dependence] (cA §4.1) |
 | C4 | loop saddles: reduced to a Neumann "hot-spot" lemma (zero-free case: exact equivalence up to a corner gap); excluded for radially monotone bulbs; never seen numerically | [reduction proved modulo routine points: extension near $a_0$, trapping disc, a Melnikov sign (cA §3.3, §3.5)] / [proved partial] / [numerical]; UNDECIDED |
-| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture]; realised: loop of $K$, double edge, monogons, $\ge N$-gons, vertices of degree $\ge N$ (cA §4.2), all finite patches of the three regular tilings: square, honeycomb, triangular (computer-assisted: ball-arithmetic certificates `code_A/cert_square.py`, `cert_hex.py`, `cert_tri.py`; unaudited) |
+| C5 | every admissible isthmus-free configuration occurs with positive probability | [conjecture; in tension with the gef-basins open question "is $\deg(m)-M(m)$ a.s. the number of bridges at $m$?". A yes would add the restriction "cut vertices of $K$ only at loops", which excludes e.g. a digon blob hanging at a vertex (cA §5 Caveat)]; realised: loop of $K$, double edge, monogons, $\ge N$-gons, vertices of degree $\ge N$ (cA §4.2), all finite patches of the three regular tilings: square, honeycomb, triangular (computer-assisted: ball-arithmetic certificates `code_A/cert_square.py`, `cert_hex.py`, `cert_tri.py`; unaudited) |
