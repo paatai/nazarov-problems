@@ -206,3 +206,17 @@ line, so the line count is unchanged and each changed line keeps its number (old
   `code/check_factory_r2.txt`. The `check_factory` outputs do not depend on `check_lemmas.py`.
 - Kept in /tmp only: the fetched arXiv:0808.1936v3 source and PDF, the arXiv API, Crossref and zbMATH records, the independent
   sympy computation of Λ_q and the prototype of the defect scan.
+
+## Round 2 (after the re-reviews; 18:58 PT)
+Paper audit 2 re-review: PASS (md5 7bb4bb3d…). Paper audit 1 re-review: PASS WITH MINOR REVISIONS, one required change RR1.
+
+| | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|
+| round 1 | `7bb4bb3da4d710c255bd8bdad71b770b`, 672 | `3e910bc8dec192580d5c42997437454d`, 14 pp. |
+| round 2 | `9a815943d5f890c36c7b65781b80a061`, 672 | `62d6b9b74ab1bb8db557623ee5beb618`, 14 pp. |
+
+**RR1 (l. 620).** Applied verbatim as specified in `AUDIT_paper_1.md`: "… for $j\le8$ and $n\le256$, and the bound … in $20804$ cases with
+$2\le j\le8$ and $n\le256$." → "… for $n\in\{1,\dots,64,100,127,128,255,256\}$, all $k$ and $j\le\min\{8,n\}$, and the bound … in the $20804$
+of these cases with $2\le j\le8$ and $n\ge2(j-1)$." Nothing else changed. Three pdflatex passes: no warnings, no over/underfull boxes, no '??';
+auxiliary files removed; metadata unchanged (Author 'Curated by Paata Ivanisvili', Creator/Producer empty); 14 pages, 672 lines.
+

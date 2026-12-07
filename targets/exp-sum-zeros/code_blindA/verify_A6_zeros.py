@@ -6,7 +6,7 @@ Second evaluator: Taylor series about 0 of psi(u) = E exp(iu<t,mu>), mu = lam - 
 For each zero z reported in check_A6_part3.out: Newton-refine with the series evaluator, then winding numbers of psi on
 |u| = 0.98|z| (expected 0: no zero closer to the origin) and |u| = 1.02|z| (expected >= 1).
 Spectra are regenerated with the same seed (call order identical to the part-3 run).
-Run: python3 verify_A6_zeros.py
+Run: python3 verify_A6_zeros.py [n ...]   (optional list of n to verify; default all)
 """
 import re
 import numpy as np
@@ -54,7 +54,7 @@ def winding(f, R, M):
     return (ang[-1] - ang[0]) / (2 * pi), float(np.max(np.abs(np.diff(ang))))
 
 
-def main():
+def main(only=None):
     txt = open("check_A6_part3.out").read()
     pat = re.compile(r"n=\s*(\d+) (.+?)\s*: first zero in \(([\d.]+),([\d.]+)\], \|z\|=\s*([\d.]+) \(zero ([^)]+)\)")
     found = {}
@@ -62,7 +62,9 @@ def main():
         n = int(mobj.group(1))
         found[(n, mobj.group(2).strip())] = complex(mobj.group(6).replace(" ", ""))
     for n in (8, 16, 32, 64):
-        sp = C.spectra(n)
+        sp = C.spectra(n)  # always generated, so that the random spectra match the part-3 run
+        if only is not None and n not in only:
+            continue
         for name, lam in sp.items():
             if (n, name) not in found:
                 continue
@@ -84,4 +86,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main([int(a) for a in sys.argv[1:]] or None)
