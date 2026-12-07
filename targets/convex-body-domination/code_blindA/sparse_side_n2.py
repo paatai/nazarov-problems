@@ -8,7 +8,11 @@ M(x) = sup_{Q containing x} (.) on [0,1); outside [0,1) the sup over Q' = Q cap 
 is integrated in t (Q' restricted to grid intervals, so the outside value is a lower estimate of the sup).
 Proof bounds being tested (K large): sup_Q a_Q <= 3/4, int M_form <= 5/4; int M_pw <= 1/2 + 3 sqrt(n)/4.
 """
+import os
 import sys
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 import numpy as np
 
 DESIGNS = {

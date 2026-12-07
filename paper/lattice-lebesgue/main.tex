@@ -5,6 +5,7 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation and the planar case of a fat extreme point},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -573,7 +574,7 @@ By Theorem~\ref{thm:lattice}, Conjecture~\ref{conj:C} for $n=2$ is equivalent to
 \end{remark}
 
 \begin{remark}[one-sided supersets]\label{rem:onesided}
-The difficulty is two-sided. If $Q^{(n)}_N\subset R\subset\Z_{\ge0}^n$ with $R$ finite, then $\|R\|\ge C_0^nH_N^n\ge C_0^n\ln^n(N+1)$, where $H_N=\sum_{j=1}^N1/j$. Indeed, for $n=1$ this is \eqref{eq:mps-sets}, since $|R|\ge N$. For $n\ge2$, the fibres $R_m$ vanish for $m<0$, and for $0\le m\le N-1$ the fibre $R_m$ satisfies $Q^{(n-1)}_N\subset R_m\subset\Z^{n-1}_{\ge0}$; Lemma~\ref{lem:levels} with $\mu=0$ and induction give $\|R\|\ge C_0\sum_{m=0}^{N-1}C_0^{n-1}H_N^{n-1}/(m+1)=C_0^nH_N^n$.
+The difficulty is two-sided. If $Q^{(n)}_N\subset R\subset\Z_{\ge0}^n$ with $R$ finite, then $\|R\|\ge C_0^nH_N^n\ge C_0^n\ln^n(N+1)$, where $H_N=\sum_{j=1}^N1/j$. Indeed, for $n=1$ this is \eqref{eq:mps-sets}, since $|R|\ge N$. For $n\ge2$, the fibres $R_m$ vanish for $m<0$, and for $0\le m\le N-1$ the fibre $R_m$ satisfies $Q^{(n-1)}_N\subset R_m\subset\Z^{n-1}_{\ge0}$; Lemma~\ref{lem:levels} with $\mu=0$ and induction give $\|R\|\ge C_0\sum_{m=0}^{N-1}C_0^{n-1}H_N^{n-1}/(m+1)=C_0^nH_N^n$. This one-sided bound is standard in substance: the Hardy--Littlewood inequality $\sum_{j\ge0}|c_j|/(j+1)\le\pi\|\sum_{j\ge0}c_je(jt)\|_1$ (see \cite[(2.62)]{DEKL}), applied in each variable in turn, gives $\|R\|\ge\pi^{-n}\sum_{k\in R}\prod_{j=1}^n(k_j+1)^{-1}\ge\pi^{-n}H_N^n$.
 \end{remark}
 
 \section{Numerical experiments}\label{sec:numerics}

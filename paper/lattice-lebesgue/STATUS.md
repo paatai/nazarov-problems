@@ -76,8 +76,8 @@ the verified list: these items need a blind check by the paper audits.
 | Heuristic 7.2 | Fibre and coset methods give order ln N · ln ln N on W_O | heuristic, labelled; not claimed |
 | §7.2, triangle inequality | Each cusp T_ν satisfies (H) in the direction of its base with κ = 2e⁻², γ = 1, s₀ = ½; ‖ℤ² ∩ NT_ν‖ ≥ (C₀²/48) ln² N for N ≥ 4e⁴ | F7(ii) in substance; explicit constants BEYOND |
 | Remark 7.3 | (Q*_2) restated with a block I × J (F7(iii)); where the fibre inequality loses | restatement verified (F7(iii)); weight computation BEYOND (commentary) |
-| Remark 7.4 | One-sided supersets: Q_N ⊂ R ⊂ ℤⁿ_{≥0} ⇒ ‖R‖ ≥ C₀ⁿ H_Nⁿ | BEYOND |
-| §8, Table 1 | L_N and fibre sums for the square, W_O and linear cusps, 16 ≤ N ≤ 384; single-point additions to Q_N, N = 8, 12 | evidence only; the Table 1 numbers agree with the constructor's §8 numbers checked by the hostile audit; recomputed by `code/example_o.py` |
+| Remark 7.4 | One-sided supersets: Q_N ⊂ R ⊂ ℤⁿ_{≥0} ⇒ ‖R‖ ≥ C₀ⁿ H_Nⁿ (induction with Lemma 2.4), and ≥ π⁻ⁿ H_Nⁿ by the Hardy–Littlewood inequality in each variable | standard in substance (`audit_hostile.md` §4.3, row "§7 Example O": immediate from the polydisc Hardy inequality); this proof BEYOND |
+| §8, Table 1 | L_N and fibre sums for the square, W_O and linear cusps, 16 ≤ N ≤ 384; single-point additions to Q_N, N = 8, 12 | evidence only; recomputed by `code/example_o.py`. Table 1 agrees to within 0.01 with the constructor's §8 table, whose ratios the hostile audit checked |
 | Problems 9.1–9.5 | W_O; (Q*_2); closed sets; a weighted MPS inequality; analogue of Theorem 1.5 for n ≥ 3 | open; 9.4 and 9.5 are BEYOND (new questions, not checked) |
 
 ## Statements beyond the verified list (each needs a blind check by the paper audits)
@@ -102,7 +102,8 @@ the verified list: these items need a blind check by the paper audits.
 13. §7.2: each cusp satisfies (H) with κ = 2e⁻², γ = 1, s₀ = ½, so ‖ℤ² ∩ NT_ν‖ ≥ (C₀²/48) ln² N for N ≥ 4e⁴ (also for T_ν ∖ [0,1]²).
 14. Remark 7.3: the weight computation (if at least cN nonempty columns lie on each side of I, the N columns of I contribute at most 1/c times
     the largest of their norms).
-15. Remark 7.4: Q_N ⊂ R ⊂ ℤⁿ_{≥0} implies ‖R‖ ≥ C₀ⁿ H_Nⁿ ≥ C₀ⁿ lnⁿ(N + 1).
+15. Remark 7.4: Q_N ⊂ R ⊂ ℤⁿ_{≥0} implies ‖R‖ ≥ C₀ⁿ H_Nⁿ ≥ C₀ⁿ lnⁿ(N + 1), and ‖R‖ ≥ π⁻ⁿ Σ_{k∈R} Π_j (k_j + 1)⁻¹ ≥ π⁻ⁿ H_Nⁿ by the
+    Hardy–Littlewood inequality (DEKL (2.62)) applied in each variable.
 16. Problems 9.4 and 9.5 (new questions; the sentence that a rough count suggests Problem 9.4 would not suffice for W_O is labelled as such).
 17. §8: the method (grid sizes, the Gauss–Legendre check ‖Q₈‖ = 3.3576 against the grid value 3.3550, exact integer arithmetic for the
     linear cusps), the reading of Table 1, and the single-point additions (smallest increase 0.248 for N = 8 and 0.251 for N = 12).
@@ -113,19 +114,26 @@ Twelve items.
   - [Li06]: journal PDF; the quotation of §4, item 4.2, p. 37; (1.1); Theorems 1.1, 1.3, 6.1; §6.1 and (6.1) (Belinsky's bounds, "nothing new").
   - [DEKL17]: arXiv:1608.03451 text; (1.10) (uniform Yudin bound, attributed there to Yudin) and Proposition 2.16 with (2.62)–(2.67)
     (Hardy–Littlewood inequality and the induction over fibres).
-  - [Ha21]: arXiv:2003.01561 text; Theorem 1.2 (fibre inequality with the constant of MPS) and Lemma 3.4.
+  - [Ha21]: arXiv:2003.01561 text; Theorem 1.1 (the MPS inequality), Theorem 1.2 (fibre inequality with the same constant) and
+    Lemma 3.4 (period-R multipliers, the one-dimensional coset restriction).
   - [JS23]: arXiv:2311.17714 text; Theorem B (MPS) and "C_MPS = 1/30 would do".
-  - [NP95]: the statement of §0, item 1) (bounds c ln² λ ≤ L_λ ≤ C ln² λ for closed bounded polygons), as quoted in the source TeX
-    `data/pdf/arch_kkr.tex` and in `audit_hostile.md`; the paper itself was not re-read.
-- Bibliographic data checked on Crossref: [Li06], [MPS81] (Ann. of Math. (2) 113 (1981), no. 3, 613–618), [DEKL17], [Ha21].
-- Taken from `audit_hostile.md` and the constructor's bibliography, not re-read: [Tr93] (Theorem 1, unions of non-overlapping convex
-  polyhedra with integer vertices), [Be77] (cited after [Li06, §6.1]), [Ko81], [Pe13], [Yu79] (not seen; cited for the theorem as
+- [NP95]: checked against its TeX source in `data/pdf/arch_kkr.tex`: §0, item 1) ("for every polygon W, c(W) log² λ ≤ L_λ ≤ C(W) log² λ
+  for large λ", recalled as known) and the class of polygons ("neither convex, nor connected; just bounded").
+- Bibliographic data checked on Crossref (all DOIs resolve, and title, journal, volume, issue, pages and year match): [Li06], [MPS81],
+  [Ko81] (English translation), [Yu79] (English translation), [Tr93], [Pe13], [DEKL17], [Ha21]. [NP95] was not found on Crossref; its data
+  are those of the constructor's bibliography.
+- Taken from `audit_hostile.md` and the constructor's bibliography, not re-read: the content of [Tr93] (Theorem 1, unions of non-overlapping
+  convex polyhedra with integer vertices), [Be77] (cited after [Li06, §6.1]), [Ko81], [Pe13], [Yu79] (not seen; cited for the theorem as
   described in [Li06] and [DEKL17]), [Gr85] (Definition 1.2.1.1, the usual definition of a Lipschitz domain).
+- Not cited: the recent works listed in `audit_hostile.md` §4 (Konyagin 2025, Liflyand–Podkorytov 2026, Liflyand 2026,
+  Nursultanov–Tikhonov–Weisz 2026, Burgin–Mao 2026, Bloom–Green 2026). According to that audit they concern convex sets, polyhedra,
+  hyperbolic crosses, L^p with p > 1 or inverse problems, and none settles the conjecture; they were not re-read.
 
 ## Reproducibility (`code/`)
 `code/example_o.py` (numpy only) runs single-threaded in about 10 s and prints `code/example_o.txt`; a rerun reproduces the file exactly.
 It computes:
-- the Dirichlet-kernel norms ‖{0,…,N−1}‖ by Gauss–Legendre quadrature between consecutive zeros, and the grid check of ‖Q_N‖;
+- the norms ‖{0,…,N−1}‖ and ‖Q_N‖ = ‖{0,…,N−1}‖², N = 8, 16, 32, 64, by Gauss–Legendre quadrature between consecutive zeros of the
+  Dirichlet kernel (the same routine gives the column norms in the fibre sums);
 - L_N for the closed square, W_O and the square with linear cusps (exact integer membership test for the linear cusps), N = 16, …, 384,
   by FFT on grids of size f·(3N + 1), with the f = 4 versus f = 8 comparison at N = 64, 128;
 - the fibre sums H(A) in the direction e₁ (minimum over the two orders);

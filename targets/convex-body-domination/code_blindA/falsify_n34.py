@@ -4,7 +4,11 @@ Computes (from below, by dense sampling of directions theta for the vertices of 
   a_Q = <<f>>_Q . <<g>>_Q   and the exact pointwise average A_Q = avg_{QxQ}|g(x).f(y)|.
 Proof bounds (K >= 6): a_Q <= 2*(1/4) + (1 + 2^{-K/2})/4 ~ 0.766,   A_Q <= 1/2 + (sqrt(n)/4)(1+2^{-K/2})^{3/2}.
 """
+import os
 import sys
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 import numpy as np
 
 DESIGNS = {
