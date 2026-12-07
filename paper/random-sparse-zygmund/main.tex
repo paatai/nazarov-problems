@@ -213,7 +213,7 @@ Moreover, $\kappa'_\eta(m,n)\ge a_\eta(m)\,n^{(3(1-p)-\eps)/2}$ for $n\ge n_1(m,
 Since $\eps\le(1-p)/2$, the exponent $(3(1-p)-\eps)/2$ is at least $\frac54(1-p)$, larger than the exponent $1-p-\eps$ of Theorem~\ref{thm:many}; the price is a fixed confidence level and a bound that is exponential in $m^{-3}$. The functions $\kappa'_\eta$ and $a_\eta$ are given in \eqref{eq:kappaprime}.
 
 \subsection{What remains open}\label{sec:open}
-Question~\ref{q:main} remains open. By Theorems~\ref{thm:reduction} and~\ref{thm:many}, a negative answer would have to come from sets $E\in\cA_{n-1}$, depending on $A_n$, that are not periodizations of unions of at most $\kappa(m,n)$ arcs, and by Proposition~\ref{prop:structured} they must even be at a distance bounded below, in measure, from all such periodizations. In Section~\ref{sec:scheme} we formulate the missing step as a statement about bad subspaces: for some $\beta>0.99$ there should be functions $N(m)$ and $K(m)$ such that, with probability at least $\beta$, for every $E$ with $m_n\le\mu(E)<1$ the compression of the multiplication by $\chi_E$ to $L^2_{A_n}$ has at most $N(\mu(E))$ eigenvalues below $1/K(\mu(E))$. By Nazarov's scheme this implies $Q(\alpha)$ for every $\alpha<\beta$, and conversely $Q(\beta)$ implies it with $N=0$ (Proposition~\ref{prop:BS}). Section~\ref{sec:scheme} also explains why the methods of this paper stop short of it.
+Question~\ref{q:main} remains open. By Theorems~\ref{thm:reduction} and~\ref{thm:many}, a negative answer would have to come from sets $E\in\cA_{n-1}$ with $\mu(E)=m$, depending on $A_n$, that are not periodizations of unions of at most $\kappa(m,n)$ arcs, and by Proposition~\ref{prop:structured} they must even be at a distance bounded below, in measure, from all periodizations of unions of at most $\kappa(m/2,n)$ arcs. In Section~\ref{sec:scheme} we formulate the missing step as a statement about bad subspaces: for some $\beta>0.99$ there should be functions $N(m)$ and $K(m)$ such that, with probability at least $\beta$, for every $E$ with $m_n\le\mu(E)<1$ the compression of the multiplication by $\chi_E$ to $L^2_{A_n}$ has at most $N(\mu(E))$ eigenvalues below $1/K(\mu(E))$. By Nazarov's scheme this implies $Q(\alpha)$ for every $\alpha<\beta$, and conversely $Q(\beta)$ implies it with $N=0$ (Proposition~\ref{prop:BS}). Section~\ref{sec:scheme} also explains why the methods of this paper stop short of it.
 
 \subsection{Relation to earlier work}\label{sec:earlier}
 The first statement of Theorem~\ref{thm:reduction} is \cite[Theorem~1.7]{ZU}. Theorem~\ref{thm:progressions}(a),(b) are standard first and second moment estimates, and part~(c) uses the polynomial $e_a(1-e_d)^{\ell-1}$. Theorem~\ref{thm:bourgain}(a) is the combination of Bourgain's theorem with H\"older's inequality, known in substance from \cite{IM,IJM}; we give the details for the circle, including the passage from Talagrand's formulation for real functions to complex exponentials (compare \cite{JLOV}). The other results, namely Proposition~\ref{prop:small}, Theorems~\ref{thm:many}, \ref{thm:sharp}, \ref{thm:bourgain}(b) and~\ref{thm:windows}, Corollary~\ref{cor:fixedk} and the statements of Section~\ref{sec:scheme}, are new as far as we can tell; we have not found earlier work on the constants $C(E,A_n)$ for random sets $A_n$ of size $n^p$, $\frac12<p<1$, and sets $E$ of fixed measure.
@@ -659,6 +659,91 @@ We list the obstacles that we have identified. Items~(1)--(3) and Remark~\ref{re
 Let $0<\eps<\frac12$, $M=\lceil n^{p-1/2+\eps}\rceil$ and $t=\lfloor1/\eps\rfloor+1$, and split $A_n$ into $M$ sets $\Lambda_1,\dots,\Lambda_M$ of sizes $\lfloor N/M\rfloor$ or $\lceil N/M\rceil$ by a uniformly random partition. By symmetry, each $\Lambda_i$ is a uniformly random subset of $[n]$ of its size $N_i\le\lceil N/M\rceil\le2n^{1/2-\eps}$. By the argument of Section~\ref{sec:background}, with Lemma~\ref{lem:model}(i) for subsets of size $N_i$, $\PP(R(\Lambda_i)\ge2t)\le n\binom nt(N_i/n)^{2t}\le4^tn^{1-2t\eps}/t!$, and the sum over $i\le M\le n$ tends to zero. So w.h.p.\ $A_n$ is the union of at most $n^{p-1/2+\eps}+1$ sets with $R\le2t-1$, each of which satisfies \eqref{eq:zygmund}. Even for unions of two such sets no bound depending only on $\mu(E)$ is known \cite{ZU}; a positive answer to Question~\ref{q:main} would have to use the randomness of $A_n$ across scales, and not only the structure of the pieces.
 \end{remark}
 
-%%SECTIONS%%
+\section{Numerical experiments}\label{sec:numerics}
+
+The experiments in this section are evidence only. The code and its output are in the directory \texttt{code} accompanying this paper; the scripts use fixed random seeds.
+
+\subsection{Search for small eigenvalues}
+Let $G=2^{15}$ and let $F$ be a union of cells $[j/G,(j+1)/G)$. For $|r|<G/2$ the coefficient $\hc_F(r)$ is computed exactly from the discrete Fourier transform of the indicator of the cells, and $\hc_{F^{(d)}}(r)=\hc_F(r/d)$ if $d\mid r$, while $\hc_{F^{(d)}}(r)=0$ otherwise. Since $n\le16000<G/2$, the matrix $T^A_E$ for $E=F^{(d)}$ is computed exactly up to rounding, so its smallest eigenvalue is $1/C(E,A)$ for an explicit set $E$ with $\mu(E)=m$, and the smallest value found is an upper bound for $\inf\{1/C(E,A):\mu(E)=m\}$. To find small values we alternate between the bottom eigenvector $f$ and the union of the $mG$ cells at whose midpoints $|f|$ is smallest. For $d>1$ we restrict $f$ to the residue class modulo $d$ that carries its largest coefficient, write the restriction as $e_\rho(x)g(dx)$ as in Lemma~\ref{lem:classes}, and use $|g|$ instead of $|f|$. The starting sets are an arc, a random union of cells and four sublevel sets of random polynomials with spectrum in $A$, all with $d=1$, and the periodized arcs $[0,m)^{(d)}$ for the six values $d\le n-1$ with the smallest exact values, which are computed for all $d$ from Lemma~\ref{lem:classes}; each of these six sets is used as it stands and as the start of an alternation with this $d$. Each alternation has at most $30$ steps. We also record the length $\ell_{\max}$ of the longest arithmetic progression in $A$ and the smallest value $v_\ell$ found in the same way for $\{0,\dots,\ell-1\}$. By Lemma~\ref{lem:classes} and the monotonicity of $C$ in $\Lambda$, the corresponding periodized set gives a value at most $v_{\ell_{\max}}$ for $A$. At $m=\frac14$ the values $v_2,\dots,v_9$ are $2.5\cdot10^{-2}$, $1.5\cdot10^{-3}$, $7.3\cdot10^{-5}$, $3.3\cdot10^{-6}$, $1.5\cdot10^{-7}$, $6.5\cdot10^{-9}$, $2.8\cdot10^{-10}$ and $1.2\cdot10^{-11}$; at $m=\frac12$ they are $1.8\cdot10^{-1}$, $5.0\cdot10^{-2}$, $1.1\cdot10^{-2}$, $2.3\cdot10^{-3}$, $4.6\cdot10^{-4}$, $8.7\cdot10^{-5}$, $1.6\cdot10^{-5}$ and $3.0\cdot10^{-6}$.
+
+We used $p\in\{0.55,0.6\}$ with $n\in\{512,1024,2048,4096,8192,16000\}$ and $p=0.75$ with $n\in\{256,512,\dots,8192\}$, three samples of $A_n$ for each $n$, and $m\in\{\frac14,\frac12\}$. Table~\ref{tab:num} summarizes the runs with $p\in\{0.55,0.6\}$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrcllll}
+& & & & \multicolumn{2}{c}{$m=1/4$} & \multicolumn{2}{c}{$m=1/2$}\\
+$p$ & $n$ & $N$ & $\ell_{\max}$ & best & ratio & best & ratio\\
+\hline
+$0.55$ & $512$ & $30$ & $3$ & $2.6\cdot10^{-5}$ & $0.02$--$0.30$ & $3.8\cdot10^{-2}$ & $0.75$--$1.00$ \\
+$0.55$ & $1024$ & $45$ & $3$--$4$ & $7.3\cdot10^{-5}$ & $0.15$--$1.00$ & $1.1\cdot10^{-2}$ & $0.37$--$1.00$ \\
+$0.55$ & $2048$ & $66$ & $3$--$5$ & $3.3\cdot10^{-6}$ & $0.15$--$1.00$ & $2.3\cdot10^{-3}$ & $0.75$--$1.00$ \\
+$0.55$ & $4096$ & $97$ & $3$--$4$ & $2.5\cdot10^{-5}$ & $0.02$--$0.35$ & $1.1\cdot10^{-2}$ & $0.35$--$1.00$ \\
+$0.55$ & $8192$ & $142$ & $3$--$4$ & $7.1\cdot10^{-5}$ & $0.15$--$1.00$ & $1.1\cdot10^{-2}$ & $0.75$--$1.00$ \\
+$0.55$ & $16000$ & $205$ & $3$--$4$ & $7.3\cdot10^{-5}$ & $0.15$--$1.00$ & $1.1\cdot10^{-2}$ & $0.75$--$1.00$ \\
+$0.6$ & $512$ & $42$ & $3$--$4$ & $8.5\cdot10^{-6}$ & $0.03$--$0.12$ & $6.9\cdot10^{-3}$ & $0.36$--$0.61$ \\
+$0.6$ & $1024$ & $63$ & $3$--$4$ & $7.3\cdot10^{-5}$ & $0.13$--$1.00$ & $1.1\cdot10^{-2}$ & $0.39$--$1.00$ \\
+$0.6$ & $2048$ & $97$ & $4$--$5$ & $1.0\cdot10^{-6}$ & $0.01$--$1.00$ & $2.3\cdot10^{-3}$ & $0.59$--$1.00$ \\
+$0.6$ & $4096$ & $147$ & $4$ & $1.0\cdot10^{-5}$ & $0.14$--$0.52$ & $1.0\cdot10^{-2}$ & $0.93$--$1.00$ \\
+$0.6$ & $8192$ & $222$ & $4$--$5$ & $3.3\cdot10^{-6}$ & $0.97$--$1.00$ & $2.3\cdot10^{-3}$ & $1.00$--$1.00$ \\
+$0.6$ & $16000$ & $333$ & $4$ & $8.5\cdot10^{-6}$ & $0.12$--$1.00$ & $6.9\cdot10^{-3}$ & $0.61$--$1.00$ \\
+\end{tabular}
+\caption{Smallest values of $1/C(E,A_n)$ found, three samples of $A_n$ per line. The column $\ell_{\max}$ gives the range over the samples of the length of the longest arithmetic progression in $A_n$; ``best'' is the smallest value found over the samples, and ``ratio'' is the range over the samples of the smallest value found divided by $v_{\ell_{\max}}$.}\label{tab:num}
+\end{table}
+
+We make the following observations.
+\begin{itemize}
+\item In $67$ of the $72$ runs with $p\in\{0.55,0.6\}$, the smallest value found comes from a periodized set with $d\ge2$, that is, from a periodized arc or from an alternation started at one. The ratio to $v_{\ell_{\max}}$ lies between $0.014$ and $1$; it is at least $0.99$ in $30$ runs, where the best set found is essentially the periodized arc aligned with a longest progression, and it is below $\frac12$ in $25$ runs.
+\item In these runs, the smallest values found from the starts with $d=1$ are larger than the smallest values found by factors between $1.0$ and $3.95\cdot10^3$, with median $11$.
+\item For fixed $p$ and $m$ the smallest values fluctuate with $\ell_{\max}$ and show no monotone trend in $n$ over the range tested.
+\item For $p=0.75$ the best set is periodized in $35$ of the $36$ runs. For $m=\frac14$ all values are below $10^{-9}$, two of them negative because of rounding errors, and we do not use them; for $m=\frac12$ they lie between $5.4\cdot10^{-7}$ and $2.2\cdot10^{-3}$. For $m=\frac14$ the number of eigenvalues below $m/10$ of $T_E$, for the best set $E$ found with $d=1$, is close to the expected number $N^2/n$ of pairs of consecutive integers in $A_n$: we observed $15$--$16$, $22$--$24$, $23$--$32$, $43$--$45$, $53$--$62$ and $79$--$91$ for $n=256,\dots,8192$, against $16$, $22$, $32$, $45$, $64$ and $90$; each such pair contributes an eigenvalue close to $m-\sin(\pi m)/\pi\approx0.0249$. Below $m/1000$ the counts are between $1$ and $10$. This illustrates item~(1) of Section~\ref{sec:scheme}: at moderate thresholds the number of small eigenvalues grows with $n$.
+\end{itemize}
+
+\subsection{Further checks}
+A second script tests on random examples the elementary statements used in the proofs: the inequality $1-\sinc x\ge\frac1{12}\min\{x^2,1\}$ (the smallest ratio on a grid is $1.90$); Lemma~\ref{lem:fejer} (the largest ratio of the two sides is $0.24$); Theorem~\ref{thm:progressions}(c) for the arc and $\ell\le7$; Lemma~\ref{lem:classes} ($30$ cases); the identity \eqref{eq:windowid} (relative error $2\cdot10^{-15}$); Lemmas~\ref{lem:turan} and~\ref{lem:clusters}(b) ($360$ cases); and, for one sample with $p=0.6$, $n=8192$ and $N=222$, the local sparsity of Lemma~\ref{lem:sparse} with $\eps=(1-p)/2$: every segment $P(D,y,6)$ contains at most $5$ points of $A_n$, while $s=9$. All tests passed.
+
+A third script computes, with $160$ decimal digits, $1/C(E,A_n)$ for the arc $E$ of length $m=1/n$, for one sample of $A_n$ with $p=0.6$ and $n=16,32,\dots,512$. The values lie between $c_N(m)$ and the bound of Proposition~\ref{prop:small}, and $\log(1/C(E,A_n))/\log m$ increases from $7.4$ to $53.8$, in accordance with the superpolynomial decay in Proposition~\ref{prop:small}.
+
+For $p=0.7$ we have $\ell_1=3$ and $\ell_2=6$. In four samples each for $n=10^4$, $3\cdot10^4$ and $10^5$, the longest run of consecutive integers in $A_n$ has length $3$, the longest progression has length $5$ or $6$, and there is no progression of length $7$; at $n=10^5$ the expected numbers of progressions of lengths $6$ and $7$ are $1.0$ and $0.026$. The convergence in Theorem~\ref{thm:progressions}(a) is slow: the expected number of $\ell_2$-term progressions is of order $n^{2-\ell_2(1-p)}=n^{0.2}$. In one sample with $n=10^5$, the constants of the arc of length $m$ are $20.15$ and $703.5$ for $m=\frac12$ and $\frac14$, close to the constants $20.06$ and $679.7$ of the same arc on $\{0,1,2\}$, in accordance with Theorem~\ref{thm:sharp}; for $m=\frac18$ the constant is $1.8\cdot10^5$, eight times that on $\{0,1,2\}$, and within ten percent of the largest constant of a single $32$-cluster of $A_n$.
+
+\section{Concluding remarks}\label{sec:concluding}
+
+Question~\ref{q:main} remains open; this paper settles it neither way. For $\frac12<p<1$ the results give the following picture. Every admissible $F$ satisfies $F(m)\le\gamma_{\ell_2}m^{2\ell_2-1}$ and decays faster than every power of $m$ (Theorem~\ref{thm:progressions} and Proposition~\ref{prop:small}). On the other hand, on one event of probability tending to one, the inequality holds with $F(m)=c_s(m)/2$, a power of $m$, for all periodizations of unions of at most $c(m)n^{1-p-\eps}/\log n$ arcs (Theorem~\ref{thm:many}). At a fixed confidence level it holds, with other functions $F$, for all periodizations of unions of at most $c(m)n^{3(1-p)/2-\eps}$ arcs (Theorem~\ref{thm:windows}), for all sets of measure close to one, and for all sets that are close in measure to the sets of Theorem~\ref{thm:many} (Theorem~\ref{thm:bourgain} and Proposition~\ref{prop:structured}). For fixed $m$ and a fixed number of arcs, the periodized arcs aligned with long progressions are the worst sets, and they determine the exponent of $m$ (Theorem~\ref{thm:sharp}). The numerical experiments are consistent with the possibility that periodized arcs and their perturbations are the worst sets in general, but they cover only $n\le16000$, they cannot distinguish a small positive constant from zero, and they prove nothing.
+
+By Theorem~\ref{thm:reduction} only unions of at most $n-1$ arcs matter. At a fixed confidence level, the sets that our results do not cover are the unions of $k$ arcs with $n^{3(1-p)/2-\eps}\lesssim k\le n-1$ that are not close in measure to periodizations of unions of fewer arcs; this is the first family for which we cannot decide whether the constants are bounded. A concrete test family is that of the sets $\{x\in\T:(D_1x,D_2x)\in B\}$ with a box $B\subset\T^2$ and $D_1,D_2\le n$, whose Fourier coefficients are concentrated on the set of small combinations of $D_1$ and $D_2$; we have no results about them. Finally, by Corollary~\ref{cor:ML}, a positive answer would follow from the bad-subspace bound \eqref{eq:rank} for unstructured sets at a confidence level above $0.99$, and by Proposition~\ref{prop:BS}(b) a bound of this kind at level $0.99$ is necessary.
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{JLOV}
+
+\bibitem[Bo]{Bo}
+J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math. \textbf{162} (1989), 227--245.
+
+\bibitem[Ho]{Ho}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
+
+\bibitem[IJM]{IJM}
+A.~Iosevich, P.~Jaming and A.~Mayeli, \emph{Uncertainty principle, annihilating pairs and Fourier restriction}, Acta Math. Hungar. \textbf{178} (2026), no.~1, 220--238; arXiv:2502.13786. Theorem numbers refer to the arXiv version.
+
+\bibitem[IM]{IM}
+A.~Iosevich and A.~Mayeli, \emph{Uncertainty principles, restriction, Bourgain's $\Lambda_q$ theorem, and signal recovery}, Appl. Comput. Harmon. Anal. \textbf{76} (2025), Paper No.~101734.
+
+\bibitem[JLOV]{JLOV}
+H.~Jung, B.~Langowski, A.~Ortiz and T.~Vu, \emph{Expository article: ``Bounded orthogonal systems and the $\Lambda(p)$-set problem'' by Jean Bourgain}, Expo. Math. \textbf{43} (2025), no.~5, Paper No.~125691; arXiv:2504.18533.
+
+\bibitem[Na0]{Na0}
+F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of Wisconsin--Madison (undated), Problem~5 (``Polynomials with random sparce spectrum''); archived copies of 2 September 2006, 28 August 2008 and 16 June 2010: \url{https://web.archive.org/web/20060902115904/http://www.math.wisc.edu/~nazarov/unsolvedbody.html}, \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, \url{https://web.archive.org/web/20100616231409/http://www.math.wisc.edu/~nazarov/unsolvedbody.html}.
+
+\bibitem[Na1]{Na1}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. We used the English AMS-\TeX{} file \texttt{paper.tex} posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}.
+
+\bibitem[Ta]{Ta}
+M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math. \textbf{175} (1995), no.~2, 273--300.
+
+\bibitem[ZU]{ZU}
+Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra}, preprint, 2026.
+
+\end{thebibliography}
 
 \end{document}

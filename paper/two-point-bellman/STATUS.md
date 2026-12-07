@@ -100,3 +100,4 @@ bounds quoted in §7.3(2).
 - 2026-12-07 00:06 PT: paper audit 1 (bc-b835e27d…) and paper audit 2 (bc-84b5f2ff…) launched (time box ~3 h, incremental saving). Blind checks of the
   statements beyond the verified list, derived before reading the paper's proofs: audit 1 Theorem B, Remarks 3.3, 4.2, Proposition 7.1, §7.1(2);
   audit 2 Remark 5.1, the paragraph after Theorem C, Remarks 6.3–6.5, §7.1(1), (3), and the bounds of §7.3(2).
+- 2026-12-07 00:09 PT: paper audit 2 (bc-84b5f2ff…) stopped with a service error before writing any report; relaunched as bc-d6062eb2… with the same duties and blind-check items.

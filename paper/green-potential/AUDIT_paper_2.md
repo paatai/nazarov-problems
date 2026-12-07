@@ -1,0 +1,185 @@
+# Paper audit 2 — paper/green-potential
+
+Auditor: paper auditor 2 (of two, independent). Started 2026-12-07 07:55 UTC.
+Audited version: `main.tex` md5 383f2998ae9acf7055572f369b8f9257, `main.pdf` md5 d8672b881952f4331906b05aed772bfd (18 pp.).
+Scratch code: `code_audit2/` (single-threaded).
+
+Status of this file: **in progress** (saved incrementally).
+
+---
+
+## Part I. Blind derivations (written before reading the paper's proofs)
+
+Procedure: for items 5, 7, 8, 9 of `STATUS.md` I read only the statements in `main.tex` (and the definitions they
+use), derived each claim myself, and wrote the derivation below before opening the corresponding proof. The only proofs I had
+seen at this point were those of Lemmas 2.1–2.3 and 2.5 (standard) and, by accident while paging, Prop. 4.2 (auditor 1's item 2,
+irrelevant to my items).
+
+Notation as in the paper: \(m(r)=(\log(e/r))^{-1/2}\), \(\nu([1-r,1))=m(r)\), \(w=w_0+|1+t|^2/4\), \(v=|1-t|^2/4\);
+\(\alpha=\log2/\log3\), \(c_0=3^{-6}\), \(s_k=(2/9)^k\), \(C_F=4/(1-\alpha)\).
+
+### B5. Lemmas 5.2–5.3
+
+**5.2(a).** \(\int P_\rho\,dm=1\), so \(\|w_0\|_1=\nu([0,1))=1\) and \(\int|1+t|^2/4\,dm=\frac12\): \(\|w\|_1=\frac32\).
+For \(\rho\le\frac12\), \(P_\rho(t)\ge(1-\rho)/(1+\rho)\ge\frac13\); hence \(w\ge w_0\ge\frac13\nu([0,\frac12))=\frac13(1-m(\frac12))=c_1\approx0.0772\).
+For the bound on \(|1-t|^2w\): with \(c=\cos\theta\), \(|1-t|^2P_\rho(t)=(2-2c)(1-\rho^2)/(1+\rho^2-2\rho c)\), whose \(c\)-derivative has the sign of
+\(-2(1-\rho)^2<0\); the maximum is at \(c=-1\) and equals \(4(1-\rho)/(1+\rho)\le4\). Also \(|1-t|^2|1+t|^2/4=|1-t^2|^2/4\le1\).
+So \(\Lambda\le5\) (in fact \(\Lambda\le4+1\), and numerically \(\sup\approx4\)). Lemma 5.1 gives
+\(\|H\|\le\frac12(\sqrt5+2\sqrt{3/2})=\frac12(\sqrt5+\sqrt6)=2.3428<\frac52\). **Agrees with the statement.**
+
+**5.2(b).** \(P_\rho(t)=\operatorname{Re}\frac{1+\rho t}{1-\rho t}\), so its Poisson extension is
+\(\operatorname{Re}\frac{1+\rho z}{1-\rho z}=\frac{1-\rho^2|z|^2}{|1-\rho z|^2}=u_\rho(z)\); \(\frac{|1\pm t|^2}4=\frac{1\pm\operatorname{Re}t}2\).
+For \(u=\operatorname{Re}F\), \(u'=F'/2\): \(u_\rho'=\rho/(1-\rho z)^2\), and the linear terms give \(\pm\frac14\). Differentiation under
+\(d\nu\) is justified by \(|\rho/(1-\rho z)^2|\le(1-|z|)^{-2}\). **Agrees.**
+
+**5.3.** \(\zeta=1-re^{i\alpha}\), \(0<r\le\frac12\), \(|\alpha|\le\pi/6\).
+(a) \(1-|\zeta|^2=2r\cos\alpha-r^2\ge r(\sqrt3-\frac12)\ge r\); \(1-|\zeta|\ge(1-|\zeta|^2)/2\ge r/2\); \(P(\zeta,1)=(1-|\zeta|^2)/r^2\ge1/r\).
+(b) \(v(\zeta)=\frac12r\cos\alpha\in[\frac{\sqrt3}4r,\frac r2]\).
+(c) \(1-\rho\zeta=(1-\rho)+\rho re^{i\alpha}\) lies in the cone spanned by \(1\) and \(e^{i\alpha}\), so
+\(|\arg(1-\rho\zeta)^{-2}|\le\pi/3\) and \(\operatorname{Re}(1-\rho\zeta)^{-2}\ge\frac12|1-\rho\zeta|^{-2}>0\) for every \(\rho\). For
+\(\rho\in[1-r,1)\): \(\rho\ge\frac12\), \(|1-\rho\zeta|\le(1-\rho)+\rho r\le2r\), so the integrand is \(\ge\frac12\cdot\frac12\cdot\frac1{4r^2}=\frac1{16r^2}\), and
+\(\operatorname{Re}w'\ge\nu([1-r,1))/(16r^2)=m(r)/(16r^2)\) (the other terms, including \(\frac14\), are \(\ge0\)).
+(d) \(u_\rho(\zeta)\le|1+\rho\zeta|/|1-\rho\zeta|\le2/\operatorname{Re}(1-\rho\zeta)\) and
+\(\operatorname{Re}(1-\rho\zeta)=(1-\rho)+\rho r\cos\alpha\ge\min(1,\frac{\sqrt3}2r)=\frac{\sqrt3}2r\) (linear in \(\rho\)); so
+\(w(\zeta)\le\frac4{\sqrt3\,r}+1\le\frac{4/\sqrt3+1/2}{r}<\frac{2.81}r\le\frac5r\).
+(e) \(K=\frac14G(|w'|)\). Integrate over \(\{\eta=1-r'e^{i\beta}: r\le r'\le2r,\ |\beta|\le\pi/6\}\subset S\) (this needs \(2r\le\frac12\), i.e.
+\(r\le\frac14\)). There \(|w'(\eta)|\ge m(r')/(16r'^2)\ge m(r)/(64r^2)\); by (2.1),
+\(G(\zeta,\eta)\ge\frac{(1-|\zeta|^2)(1-|\eta|^2)}{2|1-\bar\zeta\eta|^2}\ge\frac{r\cdot r}{2(3r)^2}=\frac1{18}\), since
+\(|1-\bar\zeta\eta|\le|1-\bar\zeta|+|1-\eta|\le3r\); the area is \(\frac\pi3\cdot\frac{(2r)^2-r^2}2=\frac{\pi r^2}2\). Hence
+\(K(\zeta)\ge\frac14\cdot\frac1{18}\cdot\frac{m(r)}{64r^2}\cdot\frac{\pi r^2}2=\frac{\pi}{9216}m(r)\). **Exactly \(c_K=\pi/9216\).**
+
+Consequences used in Theorem 5.4 (checked for consistency): on \(S\), \(w(\eta)\ge\int_{[1-r',1)}u_\rho\,d\nu\ge m(r')/(4r')\)
+(as \(1-\rho^2|\eta|^2\ge1-|\eta|^2\ge r'\) and \(|1-\rho\eta|\le2r'\)); with \(G(z,\eta)\ge(1-|z|^2)r'/16\) on \(S\) and \(\int_0m^2dr/r=\infty\),
+(i)–(iv) all follow (for (i), (iv) by Fatou as \(x\to1\) with the kernel \(\frac{1-|\eta|^2}{|1-x\eta|^2}\to P(\eta,1)\ge1/r'\)).
+
+**Blind verdict B5: VALID.**
+
+### B7. Corollary 5.6
+
+\(w_n\le w\) on \(\T\) (restricting \(\nu\)), so \(|1-t|^2w_n\le5\) and \(\|w_n\|_1\le\frac32\); Lemma 5.1 gives \(\|H\|<\frac52\).
+\(P_\rho\le(1+\rho)/(1-\rho)\le2n\) for \(\rho\le1-\frac1n\), so \(w_n\le2n+1\) and \(v\le1\): bounded.
+(8.2): \(w_n(\zeta)\uparrow w(\zeta)\) pointwise on \(\D\) (monotone in the measure), so \(G(|v'|^2w_n)(x)\uparrow G(|v'|^2w)(x)\) by monotone
+convergence; Theorem 5.4(i) gives \(x\) with \(G(|v'|^2w)(x)/v(x)>2C\), and then the ratio for \(w_n\) exceeds \(C\) for large \(n\).
+(8.3): \(w_n'\to w'\) pointwise on \(\D\) (dominated convergence in \(\rho\)); Fatou gives
+\(\liminf_nG(|w_n'|^2v)(z)\ge G(|w'|^2v)(z)=\infty\) while \(w_n(z)\le w(z)<\infty\). The best constants are finite for each \(n\) by
+Proposition 4.1 (bounded weights), and tend to \(\infty\).
+
+**Blind verdict B7: VALID** (relies on Theorem 5.4(i), (ii), checked above).
+
+### B8. The (8.4) route
+
+**Lemma 6.1 (zero lemma).** \((\Hl\omega)'=-\int d\omega/(x-y)^2<0\) on a gap \(G=(a,b)\). At \(a^+\) the positive part
+\(\int_{y\le a}d\omega/(x-y)\to\int d\omega/(a-y)=\infty\) (since \(\omega([a-3^{-j},a])=2^{-j}\) for large \(j\)), while the rest stays bounded;
+symmetrically \(-\infty\) at \(b^-\). Hence exactly one zero. Quantitative part: let \(g=|G|=3^{-k-1}\), \(Q=[a-g,b+g]\), \(x=a+\theta g\),
+\(0<\theta\le3^{-6}\). Split \(\omega=\omega|_Q+\omega|_{E\setminus Q}\).
+Far part: by (K1), \(\operatorname{dist}(x,E\setminus Q)\ge g+3g=4g\), so by the tail bound of (G1) it is at most
+\(C_F(4g)^{\alpha-1}=C_F4^{\alpha-1}\frac32(\frac32)^k\le9.75(\frac32)^k\).
+Local part: by self-similarity \(\Hl(\omega|_Q)(x)=(\frac32)^k\Hl\omega(u)\), \(u=\frac13+\theta/3\), and \(\Hl\omega\) decreases on
+\((\frac13,\frac23)\), so for \(\theta\le3^{-6}\) it is \(\ge\Hl\omega(\frac13+3^{-7})\ge\sum_{j\ge0}\frac{2^{-j-2}}{3^{-7}+3^{-j-1}}-\frac{1/2}{1/3-3^{-7}}
+\ge25.15-1.51\) (the rings \([\frac13-3^{-j-1},\frac13-3^{-j-2})\) carry mass \(2^{-j-2}\) at distance \(\le3^{-j-1}\)).
+So \(\Hl\omega(x)\ge(\frac32)^k(23.6-9.75)>0\) for \(0<x-a\le3^{-6}g\), and symmetrically \(<0\) near \(b\). Hence
+\(\operatorname{dist}(z,\R\setminus G)>3^{-6}|G|\). (Numbers: `code_audit2/blind_numbers.py`.) **c₀ = 3⁻⁶ confirmed, with margin.**
+
+**(G1).** An interval of length \(<3^{-k}\) meets at most one Cantor interval of generation \(k\) (distinct ones are separated by a
+gap of length \(\ge3^{-k}\)); with \(3^{-k-1}\le2t<3^{-k}\) this gives \(\omega(B(y,t))\le2^{-k}\le2^{1+\alpha}t^\alpha<4t^\alpha\) (and \(\le1\le4t^\alpha\) for
+\(t\ge\frac12\)). Layer cake: \(\int_{|x-y|\ge t}\frac{d\omega}{|x-y|}\le\int_0^{1/t}4\lambda^{-\alpha}d\lambda=\frac4{1-\alpha}t^{\alpha-1}\).
+For \(\zeta=\xi+i\eta\): \(|x-\zeta|^2\ge\max(R^2,(x-\xi)^2)\) on \(E\), so the integral is \(\le R^{-2}\) and, by layer cake,
+\(\le\int_0^{R^{-2}}4\lambda^{-\alpha/2}d\lambda=\frac8{2-\alpha}R^{\alpha-2}\). **Agrees.**
+
+**(G2).** Since \(\sigma(Q)=\frac95(2/9)^\ell=\frac95|Q|^{2-\alpha}\) for a Cantor interval of generation \(\ell\). If \(t\ge\operatorname{dist}(y,E)\), \(B=B(y,t)\)
+contains a point of \(E\), so every atom \(z\in B\) has \(c_03^{-k(z)-1}\le\delta_z\le2t\), i.e. \(3^{-k(z)}\le6t/c_0\). Let \(\ell_0\) be the least
+\(k\ge0\) with \(3^{-k}\le6t/c_0\). If \(\ell_0\ge1\), \(3^{-\ell_0}>2t/c_0>2t=|B|\), so \(B\) meets at most one Cantor interval of generation \(\ell_0\),
+which contains all atoms of \(B\). So \(\sigma(B)\le\frac95(6t/c_0)^{2-\alpha}\) — half the stated \(C_\sigma\). **Agrees (with a factor 2 to spare).**
+
+**(G3).** For \(x\in E\) in the generation-\(k\) interval \(I_x\): its own atom is at distance \(\ge c_03^{-k-1}\), contributing \(\le3c_0^{-1}(\frac23)^k\);
+the \(2^{k-j-1}\) atoms whose interval branches off at generation \(j<k\) are at distance \(\ge3^{-j-1}\), contributing
+\(\le(\frac49)^k\sum_{j<k}(\frac32)^{j+1}\le3(\frac23)^k\). Total \(\le3(1+c_0^{-1})(\frac23)^k\). **Agrees.**
+
+**(G4).** For \(z\in Z_k\): atoms inside \(Q_z\) other than \(z\) (mass \(\frac45(2/9)^k\), distance \(\ge c_03^{-k-1}\)) give \(\frac{36}{5c_0^2}2^k\); for each
+ancestor generation \(j<k\), the ancestor's atom (distance \(\ge\delta\ge c_03^{-j-1}\)) and the sibling subtree (mass \(\frac95(2/9)^{j+1}\), distance
+\(\ge3^{-j-1}\)) give \(2^j(\frac9{c_0^2}+\frac{18}5)\). Sum \(\le2^k(\frac{81}{5c_0^2}+\frac{18}5)\le\frac{99}{5c_0^2}2^k\). **Exactly \(C_3\).**
+
+**Prop. 6.4, \(A_2\).** For \(I\) with centre \(c\), length \(\ell\), and \(\zeta=c+i\ell\): \(|x-\zeta|^2\le2(\ell^2+\operatorname{dist}(x,I)^2)\), so
+\(P(\mu,I)\le2\ell\int d\mu/|x-\zeta|^2\). With \(R=\max(\ell,\operatorname{dist}(c,E))\): \(\int d\omega/|x-\zeta|^2\le\frac8{2-\alpha}R^{\alpha-2}\) (G1);
+\(\int_{|x-c|\ge R}d\sigma/|x-c|^2\le\frac2\alpha C_\sigma R^{-\alpha}\) (G2 and layer cake, all radii \(\ge R\ge\operatorname{dist}(c,E)\)) and
+\(\int_{|x-c|<R}d\sigma/|x-\zeta|^2\le C_\sigma R^{2-\alpha}\ell^{-2}\). Hence
+\(P(\sigma,I)P(\omega,I)\le4\cdot\frac8{2-\alpha}C_\sigma(\frac2\alpha\frac{\ell^2}{R^2}+1)\le\frac{32}{2-\alpha}(\frac2\alpha+1)C_\sigma\le\frac{32C'}{2-\alpha}\).
+**Agrees (my constant is smaller).**
+
+**Prop. 6.4, testing (my proof).**
+(T1) Let \(k_0\) be the least generation of an atom in \(I\). By (K2) \(I\cap E\) lies in one Cantor interval of generation \(k_0\), so
+\(\omega(I)\le2^{-k_0}\), and \(\sigma(I)\ge s_{k_0}\). For \(x\in I\cap E\), \(|H_{\epsilon,\delta}(\one_I\sigma)(x)|\le\sum_{k\ge k_0}\sum_{Z_k}s_z/|x-z|\le9(1+c_0^{-1})(\frac23)^{k_0}\) by (G3).
+So the left side is \(\le81(1+c_0^{-1})^2(\frac49)^{k_0}2^{-k_0}\le81(1+c_0^{-1})^2\sigma(I)\), for every truncation. **Agrees with the first entry of \(\mathscr T^2\).**
+(T2) Key cancellation: for an atom \(z\) and \(r>0\), \(\Phi_z(r)=\int_{|y-z|<r}\frac{d\omega(y)}{y-z}=-\int_{|y-z|\ge r}\frac{d\omega(y)}{y-z}\), so
+\(|\Phi_z(r)|\le C_Fr^{\alpha-1}\), and \(\Phi_z(\delta_z)=0\). For a full Cantor interval \(P\) of generation \(g\) and an atom \(z\in P\):
+\(H_{\epsilon,\delta}(\one_P\omega)(z)=H_{\epsilon,\delta}\omega(z)-H_{\epsilon,\delta}(\one_{E\setminus P}\omega)(z)\), the second term is \(\le C_F|P|^{\alpha-1}\) by (K1), and
+\(|H_{\epsilon,\delta}\omega(z)|\le C_F\delta^{\alpha-1}\one_{\delta_z<\delta}+C_F\epsilon^{\alpha-1}\one_{\delta_z<\epsilon}\). Atoms of \(P\) with \(\delta_z<\delta\) have
+\(c_03^{-k-1}<\delta\); with \(K\) the least such generation, their \(\sigma\)-mass is \(\le\frac952^{-g}(\frac49)^K\) and \(\delta^{2\alpha-2}<c_0^{2\alpha-2}(\frac94)^{K+1}\), so
+\(\sum_{z\in P,\delta_z<\delta}s_z\delta^{2\alpha-2}\le\frac{81}{20}c_0^{-2(1-\alpha)}2^{-g}\) (same for \(\epsilon\)). Hence
+\(\sum_{z\in P}s_z|H_{\epsilon,\delta}(\one_P\omega)(z)|^2\le3C_F^2(\frac95+\frac{81}{10}c_0^{-2(1-\alpha)})\,\omega(P)\) — the term
+\(\frac{81}{20}C_F^2c_0^{-2(1-\alpha)}\) of \(C_\Sigma\) appears here.
+General \(I\): with \(z_0\) the atom of least generation \(k_0\) in \(I\) and \(Q=Q_{z_0}=Q_L\cup G\cup Q_R\), all atoms of \(I\) and \(I\cap E\) lie in \(Q\)
+(otherwise \(I\) would contain an atom of smaller generation). So \(\one_I\omega=\one_{J_L}\omega+\one_{J_R}\omega\) with \(J_L=I\cap Q_L\) anchored at the
+right end of \(Q_L\) and \(J_R\) anchored at the left end of \(Q_R\). The atom \(z_0\) contributes \(\le s_{z_0}(\omega(I)/\delta_{z_0})^2\le\frac9{c_0^2}\omega(I)\);
+the cross terms between \(J_L\) and \(J_R\) (separated by \(|G|\)) contribute \(\le\frac95\omega(J_{R})\), resp. \(\frac95\omega(J_L)\). An anchored \(J\) is,
+up to an \(\omega\)-null set, a disjoint union of full Cantor intervals \(P_i\) of distinct generations \(g_i\) (the right children of the Cantor
+intervals containing the free endpoint); its atoms are either inside some \(P_i\) (self term as above; cross terms \(\le3(\frac32)^{g_i}\) by (K1),
+total \(\le\frac{81}5\omega(P_i)\)) or are the atoms of the chain of Cantor intervals containing the free endpoint (at most one per generation
+\(k\), each with \(|H|\le3(1+c_0^{-1})(\frac32)^k\) by the trivial bound, and \(\omega(J)\ge2^{-k-1}\)), contributing \(\le36(1+c_0^{-1})^2\omega(J)\).
+Altogether \(\int_I|H_{\epsilon,\delta}(\one_I\omega)|^2d\sigma\le C\,\omega(I)\) with an absolute \(C\), uniformly in \(\epsilon<\delta\).
+**Qualitative conclusion agrees; my constant differs from the paper's \(4C_\Sigma\) (to be compared with the written proof).**
+
+**Corollary 6.5.** For finitely supported \(g\), take \(\epsilon<\min\delta_z\) and \(\delta>1\): on \(E\),
+\(H_{\epsilon,\delta}(g\sigma)=-\sum g(z)s_z/(x-z)\). **Agrees.**
+
+**Lemma 7.1.** (a) \(\int W_N=\sum_{k<N}2^ks_k\le\frac95\); \(\int V_N=1\) (Fubini); distinct atoms of \(Z_{<N}\) are \(\ge2d_N\) apart and
+\(\epsilon_N<d_N\), so the \(J_z\) are disjoint, lie in gaps (as \(\delta_z\ge d_N>\epsilon_N\)), and the supports are \(\ge d_N-2\epsilon_N\ge d_N/2\) apart.
+(b) \(\|F\|^2_{L^2(V_N)}=\int_E\frac1{2\epsilon}\int_{-\epsilon}^{\epsilon}|F(y+u)|^2du\,d\omega(y)\). For \(y\in E\), \(|u|,|\tau|\le\epsilon\):
+\(|\frac1{y+u-z-\tau}-\frac1{y-z}|\le\frac{16}7\frac\epsilon{|y-z|^2}\) (as \(2\epsilon\le|y-z|/8\)). With \(g(z)=\) mean of \(\varphi\) on \(J_z\), the main
+term is \(\sum g(z)s_z/(y-z)\), bounded by Corollary 6.5 by \(\mathfrak N(\sum s_z|g(z)|^2)^{1/2}\le\mathfrak N\|\varphi\|_{L^2(W_N)}\); the error,
+by Cauchy–Schwarz and \(|y-z|\ge d_N\), is \(\le\frac{16}7\epsilon(\frac95)^{1/2}d_N^{-2}\|\varphi\|=\frac17(\frac95)^{1/2}\|\varphi\|<0.2\|\varphi\|\). **Agrees.**
+
+**Lemma 7.2.** \(\|\Hl(\varphi W)\|^2_{L^2(V)}\le2\sum_m\int|\Hl(\varphi W_m)|^2V_m+2\sum_m\int|\sum_{n\ne m}\Hl(\varphi W_n)|^2V_m\); on \(L_m\),
+\(|\Hl(\varphi W_n)|\le d_{nm}^{-1}\|W_n\|_1^{1/2}\|\varphi\|_{L^2(W_n)}\), and Cauchy–Schwarz in \(n\) gives the second sum \(\le\Sigma\|\varphi\|^2\). **Agrees.**
+(Interchange of \(\Hl\) with the infinite sum: \(\varphi W\in L^1\) and weak type (1,1).)
+
+**Prop. 7.3.** Left end of \(L_n\) minus right end of \(L_m\) (\(n<m\)) is \(\ge2^{-n-1}-\frac{25}{128}8^{-n}\ge2^{-n-2}\). Then
+\(\Sigma\le\frac95\cdot16\sum_{n\ne m}8^{-n-m}4^{\min(n,m)}=\frac95\cdot16\cdot\frac2{105}=0.549\), so \(\|\Hl(\varphi W)\|^2\le2(\mathfrak N+1)^2+1.1\);
+\(\|W\|_1\|V\|_1\le\frac9{35}\cdot\frac17<1\), and Lemma 2.6(i) gives \(\|H\|\le\frac2\pi(2(\mathfrak N+1)^2+3)^{1/2}\). **Agrees.**
+
+**Lemma 7.4.** Near \(\hat z\), \(\widehat W_N\) is a smeared atom of mass \(\lambda s_z\) and half-width \(\lambda\epsilon\); (2.?) "smeared" checked:
+\(|t-\zeta|\in[\frac34r,\frac54r]\), \(h_\mu'=s/(\pi((\zeta-x_0)^2-\delta^2))\), \(|h_\mu'|\ge\frac{16}{17}\frac s{\pi r^2}\ge\frac45\frac s{\pi r^2}\); (normal) checked.
+(a) \(|\cW'|=\frac12|h_W'|\ge\frac12(\frac45\frac{\lambda s_z}{\pi r^2}-X)\) and \(\cW\le\eta(\frac{16}9\frac{\lambda s_z}{\pi r^2}+X)\), where \(X=\frac1\pi\sum\text{mass}/\text{dist}^2\)
+over the other smeared atoms (distance \(\ge\frac{13}{16}\lambda|z-z'|\), so by (G4) \(X\le\frac{1.52\,C_32^k}{\pi\lambda}\)) and the other copies
+(\(X\le42/\pi\)). Since \(\frac{\lambda s_z}{\pi r^2}\ge\frac{9\cdot2^k}{\pi\rho^2\lambda}=\frac{576\cdot2^k}{\pi c_0^2\lambda}\) and \(1.52C_3=30.1/c_0^2\),
+\(X\le0.06\frac{\lambda s_z}{\pi r^2}\) and \(|\cW'|/\cW\ge\frac12\cdot\frac{0.74}{1.84}\eta^{-1}>\frac1{12\eta}\). (This is where \(\rho=c_0/8\) is used.)
+(b) For every \(t\) in the support of \(V\) (all copies), \(|\xi-t|\ge\frac{13}{16}\lambda\delta_z\ge2\eta\); by (normal), \(\partial_\eta\cV>0\) termwise and
+\(|\cV'|\ge\frac12\partial_\eta\cV\ge\frac{6}{25\pi}\int\frac{\widehat V_N(t)dt}{(\xi-t)^2}\ge\frac6{25\pi}\cdot\frac{256}{361}\lambda^{-1}\int\frac{d\omega(y)}{|z-y|^2}\), and
+\(\int d\omega/|z-y|^2\ge2\cdot2^{-k-1}/(\frac23 3^{-k})^2=\frac94(\frac92)^k\). This gives \(0.38(\frac92)^k/(\pi\lambda)\ge\frac{96}{625\pi}(\frac92)^k\lambda^{-1}\). **Agrees.**
+(c) Positivity and (smeared). (d) Other copies give \(\cV\)-contributions \(\le74\eta/\pi\), while \(\PH[\widehat V_N]\ge0.69\eta/(\pi\lambda)\); this
+needs \(8^N\) large (\(N\ge3\) suffices). Disjointness: radii \(\rho\lambda|G_z|<\frac18\lambda\delta_z\). Area: polar coordinates give
+\(\sqrt2(\rho\lambda|G_z|-4\lambda\epsilon)\ge\rho\lambda|G_z|/\sqrt2\) iff \(\rho|G_z|\ge8\epsilon\), true as \(d_N\le\frac14\). **Agrees.**
+
+**Prop. 7.5.** Test functions \(F=\varphi\widehat W_N\) (\(\varphi=\varphi_z\) on \(T_N(J_z)\)) and \(G=\widehat V_N\); Lemma 2.6(ii) and (a)–(d) give
+\((H_0f,g)\ge\frac29\cdot\frac{64}{15625\pi^2}\cdot\frac{\rho\lambda}{\sqrt2}\sum_z\varphi_z3^{-k(z)-1}\), \(\|f\|\le(\lambda\sum\varphi_z^2s_z/\pi)^{1/2}\),
+\(\|g\|\le(\lambda/\pi)^{1/2}\); optimizing, \(\max\sum\varphi_za_z/(\sum\varphi_z^2s_z)^{1/2}=(\sum a_z^2/s_z)^{1/2}=\sqrt N/3\). Result:
+\(\|H_0\|\ge\frac{128}{15625\pi^2}\cdot\frac{\pi\rho\sqrt N}{27\sqrt2}=c_\star\sqrt N\). **Exactly the stated \(c_\star\).**
+
+**Theorem D.** Glued pair: bounded \(H\) (Prop. 7.3), \(\|H_0\|\ge c_\star\sqrt N\) for every \(N\ge3\) (Prop. 7.5), so \(\|H_0\|=\infty\);
+supports in the arc \(\Phi([0,1])\); the weights vanish on the gaps between the \(L_n\) and inside each \(L_n\). **Agrees.**
+
+**Blind verdict B8: VALID** (modulo the comparison of the (T2) constant with the written proof).
+
+### B9. Theorem E for \(\|H_0\|\) (single copy)
+
+\(\widehat W_N,\widehat V_N\) are bounded and vanish outside \(L_N\subset(0,1)\); (7.3) gives the line bound \(\mathfrak N+1\); Lemma 2.6(i) with
+\(\|\widehat W_N\|_1\|\widehat V_N\|_1\le\frac95 64^{-N}<1\) gives \(\|H\|\le\frac2\pi((\mathfrak N+1)^2+1)^{1/2}\); Prop. 7.5 gives \(\|H_0\|\ge c_\star\sqrt N\to\infty\)
+(finite for each \(N\) by Prop. 4.1(iii)). With Corollary 5.6, \(B=\max(\frac52,\frac2\pi((\mathfrak N+1)^2+1)^{1/2})\) works for all three statements.
+
+**Blind verdict B9: VALID.**
+
+---
+
+## Part II. Comparison with the paper's proofs
+
+(in progress)

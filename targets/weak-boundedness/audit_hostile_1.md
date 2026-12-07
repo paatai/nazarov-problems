@@ -8,7 +8,7 @@ both variables; all truncations T_ε, ε > 0, uniformly; closed axis-parallel cu
 Source check: the quoted passage of NTV 2003, §0.3.3, pp. 166–167, and the CZ-kernel definition of §0 (p. 153) were compared
 with `data/pdf/P030.txt`; NOTE §1–§2 reproduce them faithfully.
 
-Status of this file: work in progress (first save). Sections are filled in as the audit proceeds.
+Status of this file: work in progress (second save: §1–§4 done; §0 coverage, §7–§8, literature pending).
 
 ## 1. F1, F2 (§1)
 **F1(a).** 1_{ε<|x−y|≤r} = 1_{|x−y|>ε} − 1_{|x−y|>r}, so P^{(r,ε)} = P_ε − P_r and every bound C·μ(·) for the one-sided family
@@ -108,3 +108,82 @@ left sides of (W1)–(W4) by C_μ^{−2} and the right sides by C_μ^{−1}: rat
   P − γ(0)∫F_k^+ is ≤ 5·10^{−3} and does not grow (0.005, 0.0012, 0.0011, −0.0002, 0.0005, 0.0001, 0.0002, 0.0001, 0.0002),
   while γ(0)∫F_k^+ grows like √k.
 Verdict E1: **VALID** (optional presentation fixes: "at most 2 values of j"; make the block-separation condition for AB_k explicit).
+
+## 4. Example S (§4)
+**g, Θ, θ_j (§4.1).** supp g ⊂ [3/4−δ, 7/4+δ] ⊂ (5/8,15/8) (δ < 1/8 since supp ω is a compact subset of (−1/8,1/8)), 0 ≤ g ≤ 1,
+∫g = 1, Σ_n g(s+n) = ω*1 = 1 (the indicator sum is 1 off a null set). ∫θ_j = 2. **Correct.**
+**Lemma 4.1.** Folding the integral over periods and Σ_nθ_j(s+n2^{−j}) = 2^jΣ_n[g(2^js+n)+g(−2^js−n)] = 2^{j+1}
+(g(|x|) = g(x)+g(−x) because g vanishes on (−∞,0]). **Correct**; numerically exact (`code_audit1/audit_S.py`, j = 9, random
+periodic step function: 1.176490 vs 1.176490).
+**Digits.** frac(2^{Mi}t) ∈ [0,1/4) ∪ [3/4,1) iff (b_{Mi+1},b_{Mi+2}) ∈ {00,11}, so s_i = sign cos(2π2^{Mi}t) a.e.; frac maps
+[−1/2,1/2) measure-preservingly onto [0,1), so digits are i.i.d. fair; S is odd. The 1D form B^ε equals
+∫∫f'(t)f(u)K₁(t,u)1_{|t−u|>ε} (θ_i even). **Correct.**
+
+**Lemma 4.2.** Checked step by step.
+(1) x_i depends on digits up to b_{M(i−1)+2}: constant on dyadic intervals of length 2^{−(M(i−1)+2)}; |I∖Good_i| ≤
+(2^{M(i−1)+2}+1)·2^{2−Mi} ≤ 2^{5−M}. (2) On Good_i the window [t−2^{1−Mi}, t+2^{1−Mi}] ⊃ supp θ_i(t−·) stays in I and in one
+dyadic interval, so χ_G(t−s) = P_t(t−s) with P_t 2^{−Mi}-periodic (digits b_{Mi+1},… only); Lemma 4.1 gives 2m_i(t), and
+over one period the digits b_{Mi+1},… are i.i.d. fair, so the period mean is P(x_i+ς_i+…+ς_k > 0). |R_i| ≤ 4·2^{5−M} (even
+2·2^{5−M}). (3) The W-digits b_{Mi+3},…,b_{Mi+M} are ≡ 3,…,M−1,0 (mod M), never block digits (≡ 1,2) since M ≥ 6 > 2; W is
+uniform on 2^{M−2} cell points and independent of (𝔅,F'); the Riemann-sum error is ≤ 2π2^{−M}; 4∫_{q/4}^{(q+1)/4}cos 2πv dv
+= (2/π)(+1,−1,−1,+1) for q = 0,1,2,3 = (2/π)s_i. (4) E[s1{y+s>0}] = ½1{y ∈ {0,1}} for integer y; S'_i even ⇒
+E[s_iχ_Gm_i] = ½E[m_i1{S'_i=0}]. (5) x_i ≥ 0 ⇒ m_i ≥ P(ς_i+…+ς_k > 0) ≥ 1/4 (= 1/2 for an odd number of signs, ≥ (1−1/2)/2
+for an even number ≥ 2); the global flip of (s_{i'})_{i'≠i} is measure preserving, fixes {S'_i = 0} and maps x_i ↦ −x_i;
+C(2n,n)4^{−n} ≥ (4n)^{−1/2} with 2n = k−1 gives P(S'_i=0) ≥ (2k)^{−1/2}. (6) Arithmetic: 2k·(2/π)(8√(2k))^{−1} = √k/(2√2π),
+error k(8π+256)2^{−M}. (7) θ_i*1_I = 2 off a set of measure ≤ 2^{2−Mi} inside I; ∫c_iχ_G = (1/π)P(S'_i=0)+O(2π2^{−M});
+∫_I c_i(θ_i*χ_G) = O(4π2^{−M}+2^{7−M}) since m_i is independent of s_i; per-scale error ≤ (8π+144)2^{−M}. **Correct.**
+Numerics (M = 6, k = 3, grid 2^{−23}): per-scale values of 2T_i: 0.31285, 0.31823, 0.31899; of the B(1_I,χ_G) terms:
+0.31285, 0.31822, 0.31882; predicted main terms 0.31831 each (the first scale feels the ends of I). Independent of, and
+consistent with, the constructor's M = 5 run (note M = 5 violates the lemma's hypothesis M ≥ 6; evidence only anyway).
+
+**Lemma 4.3.** Only scales with 2^{−Mi} < 2·(diameter) act (g vanishes on [0,5/8]); Σ_{2^{−Mi}<2ℓ}2^{−Mi} ≤ 2ℓ/(1−2^{−6})
+≤ 2.04ℓ. (a) interior part: κ∫_{J'}c_i with κ = ∫θ_i^ε ∈ [0,2] and |∫_{J'}c_i| ≤ 2^{−Mi}/π; boundary part ≤ 2·2^{2−Mi}; per
+term ≤ (2/π+8)2^{−Mi} ≤ 9·2^{−Mi}; total ≤ 18·2.04|J| ≤ 37|J|. (b) ∫|f'|(θ_i*|f|) ≤ 2min(‖f‖₁,‖f'‖₁) using 0 ≤ f,f' ≤ 1.
+(c) for t ∈ F, θ_i^ε*1_E(t) ≠ 0 forces dist(t,∂F) < 2^{1−Mi} (the segment from t to a point of E leaves the interval F):
+measure ≤ 2^{2−Mi}; for u ∈ E, dist(u,F) < 2^{1−Mi} confines u to a 2^{1−Mi}-neighbourhood of the near endpoint of each of the
+≤ 2 components: measure ≤ 2^{2−Mi}; so each term ≤ 2^{3−Mi} (text: 2^{4−Mi}, valid), total ≤ 32·2.04ℓ ≤ 66ℓ. **Correct.**
+Numerics: 12 random intervals/truncations, max |B^ε(1_J,1_J)|/|J| = 0.32, max |B^ε(1_E,1_F)|/ℓ = 0.07.
+
+**Kernel (§4.1 end).** The (k,i) term needs (5/8)2^{−M_ki} < |x−y| < (15/8)2^{−M_ki} and min(|x₂−Y_k|,|y₂−Y_k|) < 1/4.
+Annuli for distinct i are separated (15/8 < (5/8)2^{M_k}), strips for distinct odd k are ≥ 160 apart, so the supports of
+distinct terms are disjoint closed sets and at each point at most one term (with all its derivatives) is non-zero. Symmetric
+(Θ radial), |K| ≤ 4/|x−y|, |∇_xK|+|∇_yK| ≤ 2·2^{2M_ki}(‖ζ'‖_∞+2π+2‖g'‖_∞) ≤ C₁|x−y|^{−2} with C₁ independent of k, i;
+Lipschitz CZ condition by the segment argument; second variable by symmetry. **Correct.**
+
+**Measure (§4.2).** Block k occupies heights [Y_k−k−1, Y_k+η_k]; gap to block k+2 is 40k+40−k−3−η ≥ 39k. r ≤ 1: one block,
+mass ≤ 6r. r > 1: all spines lie on {x₁ = 0} (≤ 2r), layers of ≤ 1+r blocks (mass 1 each): ≤ 4r. **Correct.**
+"Where K lives": spines are at vertical distance ≥ 1 > 1/4+1/32 from Y_k; ζ(±η_k) = 1, so on one layer K = K₁. **Correct.**
+
+**Lemma 4.4.** |g(2^{M_ki}((t−u)²+4η_k²)^{1/2}) − g(2^{M_ki}|t−u|)| ≤ 2‖g'‖_∞2^{M_ki}η_k, supported in |t−u| < 2^{1−M_ki};
+Σ_i2^{M_ki} ≤ 2·2^{M_kk}; total ≤ 64‖g'‖_∞η_k2^{M_kk}·min ≤ ‖g'‖_∞·min since η_k2^{M_kk} = 2^{−M_kk}. Truncation mismatch set
+{|t−u| ≤ ε < |x−y|}: relevant only if ε ≳ (5/8)2^{−M_kk} (else K = K₁ = 0 there), u-measure ≤ 8η_k²/ε, |K| ≤ 4/ε: ≤
+32η_k²ε^{−2}·min ≤ min. **Correct.** (4.1) follows by splitting into the four layer pairs (same layer exact, two cross terms
+each with error ≤ (‖g'‖+1)·min). **Correct.**
+
+**Verification (§4.3).**
+* ¬(W1): Q_k ∩ supp μ₀ = closure of L_k^− plus one spine point; for ε < 2^{−M_kk}/2 (below every active distance (5/8)2^{−M_kk})
+  Φ_ε(Q_k) = B_k(χ_{G_k},χ_{G_k}) ≥ √k/(2√2π) − 1/4 (k(8π+256)2^{−M_k} ≤ 281.2/1200 < 1/4). μ₀(AQ_k) ≤ 1+A for large k.
+  ¬(W2)_a: aQ_k contains both layers entirely (horizontal [−a/2,a/2] ⊃ I, vertical up to Y_k+(a−1)/2 ≥ Y_k+η_k) and only
+  block k for k ≥ k₀(a), so f_{aQ_k} = 1_I and P_ε(aQ_k,Q_k) = B_k(1_I,χ_{G_k}) + O(1) ≥ (√2/π)√k − O(1); μ₀(A·aQ_k) ≤ 1+Aa.
+  Both halves coincide by symmetry. Quantifiers fine. **Correct.**
+* (W3) with A = 3: reduction to one block is legitimate (spines invisible, blocks do not interact, U_k disjoint so
+  Σ_kμ₀(3B∩U_k) ≤ μ₀(3B)). R < 2^{−M_kk}/4: K = 0 on B×B. Otherwise f_B = 1_D + f_O (complementary densities on D),
+  |B^ε(f_B,f_B)| ≤ 37|D| + 2·4k|O| + 4k|O| by Lemma 4.3(a),(b) (n ≤ k). Chord estimate |w_−−w_+|² ≤ |w_−²−w_+²| =
+  4|z₂−Y_k|η_k ≤ 4(R+η_k)η_k, also when one chord is empty; |O| ≤ 2|w_−−w_+|. Case R ≥ 4: B̄(x₀,2R) ⊂ 3B contains the spine
+  piece {0}×[Y_k−min(2R−1,k+1), Y_k−1] (distance from x₀ ≤ (1/4+(s+η_k)²)^{1/2} ≤ 2R for s ≤ 2R−1, R ≥ 1), so
+  μ₀(3B∩U_k) ≥ min(2R−2,k) ≥ min(R,k); R ≤ k: 12k|O|/R ≤ 48√2k(η_k/R)^{1/2} ≪ 1; R > k: 12k|O| ≤ 12k ≤ 12μ₀(3B∩U_k).
+  Case 2^{−M_kk}/4 ≤ R < 4: R ≥ 2η_k, every t ∈ I with |t−t₀| ≤ R carries exactly one layer point within √2R of x₀, so
+  μ₀(3B∩U_k) ≥ min(R,1/2); with |O| ≤ 4(2Rη_k)^{1/2}: 12k|O| ≤ 96√2k2^{−M_kk/2}·R ≤ R for R ≤ 1/2, and
+  12k|O| ≤ 96√2kη_k^{1/2} ≤ 1/2 for 1/2 < R < 4 (M_k ≥ 12); both ≤ min(R,1/2).
+  Total constant ≤ 37+12+2+2‖g'‖_∞ ≤ 52+2‖g'‖_∞. **Correct.** The decisive case is the huge ball of E1 type (contains L_k^−
+  only, |O| = 1, Φ ≍ √k): its 3-fold dilate contains the whole spine (mass k). This is the purpose of the spine and it works.
+* (W4)_a with A = 3a: D ⊂ D_a (C_σ ⊂ C_σ^a), f_{aB∖B} = 1_{D_a∖D} + f_{O_a} − f_O ≥ 0, decomposition by bilinearity correct;
+  Lemma 4.3(c) applies to (D_a∖D, D) inside D_a; the O-terms are ≤ 4k|O| + 4k|O_a| + 4k|O| and the (W3) case analysis
+  applies verbatim to the disc aB (radius aR ≥ 2^{−M_kk}/4, meets the layers), giving 12k|O_a| ≤ 12μ₀(3aB∩U_k); |D_a| ≤
+  μ₀(aB∩U_k). Small R: Φ_ε(B∩U_k) = 0, pair distances < (1+a)2^{−M_kk}/4 < (5/8)2^{−M_k(k−1)} once 2^{M_k} > 2(1+a)/5, so
+  only scale k acts and Lemma 4.3(b) with n = 1 gives ≤ 4μ₀(B∩U_k); finitely many k < k₀(a) handled with constant 4k₀(a).
+  Both halves equal by symmetry; the half P_ε(B,aB) is normalised by μ₀(3a·aB) ≥ μ₀(3aB). **Correct.**
+* Robustness: positive conditions are about balls; with open balls C_± are open intervals and the analysis is unchanged.
+  Negative conditions: open/half-open Q_k, aQ_k differ from the closed ones by μ₀-null sets (for large k the inclusions are
+  strict). Rotated cubes: the negative conditions use axis-parallel cubes, which are among the rotated ones. Insensitive.
+Verdict S: **VALID** (all constants check; no fix needed).
