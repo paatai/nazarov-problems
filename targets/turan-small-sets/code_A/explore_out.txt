@@ -28,3 +28,4 @@ clus+2 out     n=6 x=0.04  best R=3.78045 T=3.86272 R/T=0.9787 (1/(n-1))log R=0.
 AP spacing     n=6 x=0.04  best R=3.84349 T=3.86272 R/T=0.9950 (1/(n-1))log R=0.2693 L(x)=0.4055 cfg=[np.float64(0.0), np.float64(0.5), np.float64(1.0), np.float64(1.5), np.float64(2.0), np.float64(2.5)] mult=[1, 1, 1, 1, 1, 1] E-components=1
 random         n=6 x=0.04  best R=3.80099 T=3.86272 R/T=0.9840 (1/(n-1))log R=0.2671 L(x)=0.4055 cfg=[np.float64(0.2586461599188761), np.float64(0.6148618744359502), np.float64(1.6498172769272919), np.float64(3.371619652522468), np.float64(3.3995883058201115), np.float64(4.250956734043935)] mult=[1, 1, 1, 1, 1, 1] E-components=1
 clus+outlier   n=8 x=0.04  best R=8.55319 T=8.57223 R/T=0.9978 (1/(n-1))log R=0.3066 L(x)=0.4055 cfg=[0.0, np.float64(2.0)] mult=[7, 1] E-components=1
+two clusters   n=8 x=0.04  best R=8.38027 T=8.57223 R/T=0.9776 (1/(n-1))log R=0.3037 L(x)=0.4055 cfg=[0.0, np.float64(4.0)] mult=[4, 4] E-components=1

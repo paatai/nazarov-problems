@@ -3410,6 +3410,8 @@ problems:
     url: https://arxiv.org/abs/2610.38964
     locator: Thm 1.1
   target: bernoulli-factory
+  recorded: 2026-12-06 16:49 PT
+  recorded_commit: 6f119e9
 - id: N186
   slug: bernoulli-factories-with-a-finite-th-moment-of-t
   title: Bernoulli factories with a finite α-th moment of the number of tosses

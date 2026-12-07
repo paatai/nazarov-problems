@@ -23,7 +23,7 @@ Interpretation: (ii) read as (ii′) — the literal integrality condition (ii) 
   constructor_A's proof is dyadic (Proposition 10, Lemma 11). The barrier's lower bound is not needed. Constants: K1 with M/r!, K2 with 2^{j−1} j!.
   The literal (ii) is impossible at p = 0, so (ii′) is the right reading.
 
-## Verdict (2026-12-06 16:50 PT)
+## Verdict (2026-12-06 16:49 PT)
 - **VERIFIED (hostile + blind): Theorem A — Holtz–Nazarov–Peres Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition (ii′),
   the only reading under which the conjecture is not trivially false): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1};
   Corollary B — the corresponding characterisation for integer α.**
