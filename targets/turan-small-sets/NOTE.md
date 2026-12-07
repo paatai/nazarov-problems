@@ -93,6 +93,7 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
 - Q6-5 [numerical] convex-optimisation search for frequency sets beating $\log\rho_x$ at small $x$.
 
 ## 7. Ledger update (constructor A, v3; details and proofs in `constructor_A.md`; nothing here has been audited)
+(This ledger refines §4(d): inside the hard core, any bounded number of polynomial-like clusters is now settled by Theorem M.)
 - Q6-1 → **T1/C1 [proved]**: local-window bound; on $\{\Lambda\le K(n-1)\}$, $B_K(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$, $\epsilon_n=0$. Every
   counterexample needs $\Lambda(P)|E|\ge(c/7.2)^3(n-1)$, and $E$ of relative density $\ge\min\{\frac18,(c/7.2)^3\}$ in every window $K\ni t_*$ with $\Lambda|K|\le n-1$.
 - Q6-2 → **T2 [proved]**: $\lim_{\kappa\to0}\limsup_n\frac1{n-1}\log\mathcal M_n(x;\kappa)=\log\rho_x$ (measurable $E$, polynomial-like regime).
@@ -101,10 +102,16 @@ Regime-restricted versions: $\mathcal M_n(x;\kappa)$, $\beta(x;\kappa)$ = same w
   set of positive measure; Q6 for (polynomial-like cluster + one outlier at any distance), $B=7.2\max\{\sqrt x,((25.8+4.44\kappa)x)^{1/3}\}$, and for
   two polynomial-like clusters at any distance, $B=O(x^{1/6})$, $\epsilon_n=o(n)$. Splitting lemma S [proved]: Q6 for two arbitrary groups of
   frequencies passes to their sum across any gap $>(16.3n+4.4\sigma_A+4.6\sigma_B)/\sqrt x$ (at the cost $\mathrm{poly}(n/x)$ and $x\mapsto x+\sqrt x$ on one side).
+- **RF, Theorem M [proved]** (`constructor_A.md` §5ter): *relative freezing* — for $k$ groups across gaps $\gamma\ge C_k(n+\max\sigma_g)$, off a set of
+  measure $2|E|+O_k((n+\sum\sigma_g)/\gamma)$ every group is $\le\Gamma_k\sup_{I\setminus E}|P|$ (weak type (1,1) for $Q'/Q$ + Nazarov's Turán lemma + Ingham).
+  By induction on $m$: **Q6 holds for every fixed number $m$ of polynomial-like clusters at arbitrary positions**, measurable $E$, with some
+  $B_m(0+)=0$ and $\epsilon_n=O_m(1)$ (constants $e^{O(m^2)}$; not uniform in $m$).
 - **P4/P5 [conditional on Zhang's preprint]**: $E$ an interval: $B=8\sqrt{2x/(1-x)}$ ($4L(x)$ at an end); $E$ a union of $\le m$ intervals: $B_m=8\sqrt3(4x)^{1/(2m)}$.
 - **E [proved, given Erdélyi's Nikolskii inequality]**: Q6 $\Leftrightarrow$ the $L^2$ concentration bound on an interval (Nazarov's remark (i)).
 - **L0 [proved, elementary]**: geometric-mean version with $B=6.76\,x/(1-x)$; does not imply Q6.
 - Q6-5 → **[numerical]**: SOCP + superlevel-set alternation, $n\le8$, $x\in\{0.01,0.04\}$, five frequency families: all optima found are single
-  (end) intervals; ratios exceed $T_{n-1}(\frac{1+x}{1-x})$ only through far outliers, by $\le15\%$ at $n=6$, $x=0.01$.
-- **Open (smallest missing case):** Lemma M for $m\ge3$ polynomial-like clusters with comparable gaps $D\gg n/\sqrt x$ (e.g. centres $0,D,2D$),
-  measurable $E$; in general, the $L^2$ concentration bound for $\Lambda|E|\gtrsim n$, non-periodic $P$.
+  (end) intervals; ratios exceed $T_{n-1}(\frac{1+x}{1-x})$ only through far outliers, by $\le15.1\%$ (at $n=6$, $x=0.01$). Three lattice clusters
+  ($n=6,8$, $x=0.01$): ratios $\le0.962\,T$; at large gaps the optimiser uses fast-scale combs, still $25$–$35\%$ below $T$.
+- **Open (remaining gap):** unboundedly many clusters at mutually comparable separations (no gap dominating the spreads it separates), measurable $E$
+  with $\Lambda|E|\gtrsim n$, non-periodic $P$; e.g. $P(t)=A(e^{iDt})+tB(e^{iDt})$, $\deg A,B<m$, $x^{-1/2}\ll D\ll e^{Cm\sqrt x}$. Equivalently (Prop. E) the
+  $L^2$ concentration bound in that regime. Missing ingredient: a complete Turán lemma at the fast (Ingham) scale compatible with relative freezing.

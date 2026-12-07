@@ -11,3 +11,36 @@ dyadic levels (ratios printed as floats; Delta = Delta_n):
   256 |     0.0761 |     0.5877 |     4.1110 |  1.0230 |    3.8955 |    0.4262
   512 |     0.0537 |     0.8422 |     4.2133 |  1.0116 |    4.0112 |    0.5620
  1024 |     0.0457 |     1.2273 |     4.4026 |  1.0058 |    4.3429 |    0.6143
+(the barrier lemma guarantees min_k incr/phi >= gamma = 0.5000 when theta >= theta_0)
+candidate n0 = 16: largest needed D = 4.3429, D = 543/100 = 5.43, condition (i) at levels >= n0: True
+chosen: n0 = 16, D = 543/100; dyadic levels used: [16, 32, 64, 128, 256, 512, 1024]
+unrounded dyadic family: (i), dyadic consistency, (iii) at 13 test points: 6265 exact inequalities passed
+rounded family, all degrees n <= 1024: (i) and (ii') 525825 coefficient checks; consecutive consistency 1051648 exact inequalities; (iii) at 13 test points 26650 exact inequalities: all passed
+max over test points of (h_n - g_n)/Delta_n^alpha, rounded family (first column n):
+    16    15.7247
+    17    16.7073
+    24    28.1747
+    31    47.0067
+    32    14.2949
+    33    15.2023
+    48    32.1636
+    63    55.4069
+    64    17.8407
+    65    18.4026
+    96    40.1415
+   127    54.2160
+   128    19.0907
+   129    19.2399
+   192    28.6361
+   255    48.4416
+   256    14.9754
+   257    15.0339
+   384    30.5139
+   511    54.0353
+   512    16.2741
+   513    16.3377
+   768    36.6167
+  1023    64.9693
+  1024    21.6988
+max over n0 <= n <= N: 64.9693;  over N/2 <= n <= N: 64.9693
+total time 85.1 s

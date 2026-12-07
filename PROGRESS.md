@@ -240,3 +240,4 @@
 - 2026-12-06 16:59 PT — large-spaces paper audit 2: PASS WITH MINOR REVISIONS (no mathematical error; one quotation-locator fix, same as audit 1's R2). Reviser (bc-a00bf235…) launched for both audits' required items.
 - 2026-12-06 17:03 PT — zygmund-union (N132): constructor A did not settle the question; partial claims: weak ⇔ strong form; bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r and for J translates of one Zygmund set; anchored unions including any two lacunary sequences; sets E made of ≤ k arcs uniformly in the spectra; (S) ⇔ a uniform count of large singular values of the cross compression (equivalently k-uniformity). Hostile audit and blind reconstruction (level 1) launched.
 - 2026-12-06 17:14 PT — large-spaces paper revised (both audits' required items, safe optional items, 13 pp.); re-reviews by both paper auditors running.
+- 2026-12-06 17:17 PT — large-spaces paper audit 2 re-review: PASS. Audit 1 re-review pending.

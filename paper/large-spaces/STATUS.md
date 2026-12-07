@@ -68,3 +68,4 @@ revisions applied, awaiting confirmation by both auditors.
   the archived `coe.tex`); optional O1 (DOI, checked on Crossref), O3, O4, O5 and audit 2 optional 1–4 (including the exact flat-vector value, with proof)
   applied, O2 declined; `main.tex` 528 lines (md5 67e6abac…), `main.pdf` 13 pp. (md5 25ac8d82…), clean three-pass build.
 - 2026-12-06 17:14 PT: re-reviews requested from both paper auditors (audit 1 also re-derives the new flat-vector value blind before reading its proof).
+- 2026-12-06 17:16 PT: paper audit 2 re-review **PASS** (main.tex md5 67e6abac…, main.pdf md5 25ac8d82…): locator matches a fresh coe.tex; audit 1's R1 proof correct, R3 applied; the flat-vector value and the limit 2√2/π checked line by line and numerically; [Ve] matches Crossref; clean rebuild, PDF current. Its optional §7 wording nit ('adding to v' → 'combining v with') is not applied, so the audited version stays final. Paper audit 1 re-review pending.

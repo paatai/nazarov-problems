@@ -279,9 +279,12 @@ having frequencies in $[0,\kappa(n_c-1)]$, $\sum_cn_c=n$, $\omega_c\in\mathbb R$
 $$\sup_I|P|\le C_m\,e^{B_m(x)\,n}\,\sup_{I\setminus E}|P| .$$
 So Q6 holds on this class with $B=B_m$ and $\epsilon_n=\log C_m$ (bounded). This is Lemma M of §6.4 for every fixed $m$; P6/P7 are the case $m=2$ with explicit constants.
 
-*Proof.* Induction on $m$. For $m=1$ this is C1 ($\Lambda\le\kappa(n-1)$): $B_1(x)=7.2\max\{\sqrt x,(\kappa x)^{1/3}\}$, $C_1=1$, $x_1=\frac18$.
-Let $m\ge2$ and order the clusters so that the bands $\beta_c=[\omega_c,\omega_c+\kappa(n_c-1)]$ have nondecreasing left ends; let $d_c\ge0$ be the gap between $\beta_c$ and $\beta_{c+1}$ ($0$ if
-they overlap). Put $\delta=\sqrt x$, $M=x^{-1/(4m)}$, $D_0=n/\delta$, $J_j=[D_0M^j,D_0M^{j+1})$ ($0\le j\le m-1$). Some $J_j$ contains no $d_c$; let $j_0$ be the least such.
+*Proof.* Induction on $m$; replacing $B_m,C_m$ by running maxima and $x_m$ by running minima over $m'\le m$, the statement for $m-1$ covers every
+sum of at most $m-1$ clusters. For $m=1$ this is C1 ($\Lambda\le\kappa(n-1)$): $B_1(x)=7.2\max\{\sqrt x,(\kappa x)^{1/3}\}$, $C_1=1$, $x_1=\frac18$.
+Let $m\ge2$ and order the clusters so that the bands $\beta_c=[\omega_c,\omega_c+\kappa(n_c-1)]$ have nondecreasing left ends; let
+$d_c=\max\{0,\ \omega_{c+1}-\max_{c'\le c}(\omega_{c'}+\kappa(n_{c'}-1))\}$ be the gap between $\beta_1\cup\dots\cup\beta_c$ and $\beta_{c+1}$. If $d_c\ge\gamma$, every frequency of the
+clusters $c'>c$ exceeds every frequency of the clusters $c'\le c$ by at least $\gamma$; and the union of any run of consecutive bands has length $\le$
+(sum of their lengths) + (sum of the $d$'s inside the run). Put $\delta=\sqrt x$, $M=x^{-1/(4m)}$, $D_0=n/\delta$, $J_j=[D_0M^j,D_0M^{j+1})$ ($0\le j\le m-1$). Some $J_j$ contains no $d_c$; let $j_0$ be the least such.
 Join consecutive clusters with $d_c<D_0M^{j_0}$ into groups; the other gaps are $\ge\gamma:=D_0M^{j_0+1}$.
 *Case 1: one group.* Then $\Lambda(P)\le(m-1)D_0M^{m-1}+\kappa n$, and C1 applies with $u=\max\{\sqrt x,(2(m-1)M^{m-1}x/\delta+2\kappa x)^{1/3}\}$, where
 $M^{m-1}x/\delta=x^{1/2-(m-1)/(4m)}\le x^{1/4}$.
@@ -370,23 +373,29 @@ window $K\ni t_*$, $K\subset I$ (spread $\Lambda|K|$, relative measure $x_K=|E\c
 relative density $x_K\ge\min\{\frac18,(c/7.2)^3\}$ in **every** window $K\ni t_*$ with $\Lambda|K|\le n-1$, where $t_*$ is a maximum point.
 (T1's proof bounds $\sup_K|P|/\sup_{K\setminus E}|P|$ for any window $K$; it uses $t_*$ only through $\sup_I|P|=\sup_K|P|$.)
 
-**Smallest missing lemma (two scales).** The natural class beyond T1/C1 and P3 is *separated polynomial-like clusters* (P6/P7 settle $m=2$):
-$$P(t)=\sum_{c=1}^m e^{i\omega_ct}q_c(t),\qquad q_c\in\mathcal E_{n_c}\text{ with frequencies in }[0,\kappa(n_c-1)],\ \textstyle\sum n_c=n,\qquad|\omega_c-\omega_{c'}|\ge D\ (c\ne c').$$
-*Lemma M [to prove for $m\ge3$; proved for $m=2$ by P7, and for $m=2$, $n_2=1$ by P6].* For every $\eta>0$ there are $\kappa_\eta,x_\eta>0$ such that for all
-such $P$ with $\kappa\le\kappa_\eta$, all $D\ge2\pi$ and all $E$ with $|E|\le x_\eta$: $\sup_I|P|\le e^{\eta n+o(n)}\sup_{I\setminus E}|P|$.
-The smallest open instance is $m=3$ with comparable gaps (e.g. centres $0,D,2D$ with $D\gg n/\sqrt x$; for $D\le n/\sqrt x$ C1 gives $B=O(x^{1/6})$):
-Lemma CC needs the gap to dominate the spread of both sides, which fails for both splits $\{0\}\,|\,\{D,2D\}$ and $\{0,D\}\,|\,\{2D\}$.
+**Separated polynomial-like clusters (Lemma M).**
+$$P(t)=\sum_{c=1}^m e^{i\omega_ct}q_c(t),\qquad q_c\in\mathcal E_{n_c}\text{ with frequencies in }[0,\kappa(n_c-1)],\ \textstyle\sum n_c=n .$$
+*Lemma M:* for every $\eta>0$ there are $\kappa_\eta,x_\eta>0$ with $\sup_I|P|\le e^{\eta n+o(n)}\sup_{I\setminus E}|P|$ for all such $P$ ($\kappa\le\kappa_\eta$) and $|E|\le x_\eta$.
+*Status:* [proved for every fixed $m$ (Theorem M, §5ter), with $x_\eta$ depending on $m$]. With $m$ unrestricted it contains Q6 itself (take
+$n_c=1$), so the open part is exactly: **unboundedly many clusters at mutually comparable separations** (no gap dominating the spreads of the groups
+it separates, so Lemma RF cannot split off a bounded number of groups).
+*A concrete open instance* (two-term clusters on a lattice, in the coalesced limit): $P(t)=A(e^{iDt})+t\,B(e^{iDt})$ with polynomials $A,B$ of degree
+$<m$, $n=2m$ ($\Lambda\approx mD$). Here C1 covers $D\le x^{-1/2}$ (then $u\le x^{1/6}$); Lemma RF with Nazarov's theorem on $\mathbb T$ at the fast scale
+should cover $D\ge e^{Cm\sqrt x}$ ([sketch only, conditional on Nazarov 𝕋]; §5ter remark (b)); in between, nothing is known to me. For $B\equiv0$ this
+is the periodic case P3.
 - For $D\to\infty$ with $E$ *fixed*, Lemma M holds with the polynomial-like rate: the phases $(\omega_ct)_c$ wind fast, so on every
   neighbourhood of a density point of $I\setminus E$ the sup of $|P|$ tends to $\sup_\phi|\sum_ce^{i\phi_c}q_c(t)|$ over the closure of the phase
   orbit, and for each fixed phase vector $t\mapsto\sum_ce^{i\phi_c}q_c(t)$ is polynomial-like (frequencies in $[0,\kappa(n-1)]$), so T2 applies.
   [heuristic; the limit interchange is routine but not written]
 - The difficulty is $E=E_D$ adapted to the fast scale $1/D$: it may remove, near $t_*$, exactly the phases where the clusters add up.
-  For lattice centres $\omega_c\in\omega\mathbb Z$ this is a phase-polynomial Remez problem on $\mathbb T$ (where the Remez loss is linear in the
-  measure) coupled with T1 along fibres $t_0+\frac{2\pi}\omega\mathbb Z$; F6 shows the coupling must use continuity across fibres.
-- Lemma M with lattice centres + a multiscale induction is the route I would try next; Lemma M is also where a counterexample, if
-  any, should be sought (numerics §7 found none).
+  For boundedly many groups this is handled by Lemma RF: continuity is used inside windows of length $\asymp1/D$, relative to the local size of
+  each slow factor (F6 shows that some use of continuity across fibres $t_0+\frac{2\pi}D\mathbb Z$ is unavoidable).
+- For unboundedly many groups the missing ingredient is a *complete* Turán lemma ($e^{o(k)}$ loss) at the fast scale, for $k$-term sums with
+  $\gamma$-separated frequencies on windows of Ingham length $\asymp1/\gamma$, combined with relative freezing at a cost polynomial (not
+  exponential) in $1/\epsilon_0$. Configurations with many comparable clusters are also where a counterexample, if any, should be sought
+  (numerics §7, including three lattice clusters, found none).
 
-## 7. Numerics [numerical] (evidence only; `code_A/search.py`, `code_A/explore.py`, output `code_A/explore_out.txt`)
+## 7. Numerics [numerical] (evidence only; `code_A/search.py`, `code_A/explore.py`, `code_A/explore3.py`; outputs `code_A/explore_out.txt`, `code_A/explore3_out.txt`)
 Method. Grid $t_i=(i+\frac12)/N$ on $I$ ($N=3000$–$4000$); fixed frequency configuration (coalesced clusters are represented exactly by the
 closure basis $T_j(2t-1)e^{iw_ct}$, $j<$ multiplicity); alternating maximisation: for fixed $E$ (a set of $\lceil xN\rceil$ grid cells), maximise
 $\mathrm{Re}P(t_{i_*})$ subject to $|P(t_i)|\le1$ off $E$ (SOCP, CLARABEL); then replace $E$ by the top-$\lceil xN\rceil$ superlevel cells of $|P|$; starts: end
@@ -407,9 +416,14 @@ Results ($N=4000$; gap $w$ over 32 values in $[2,200]$, outliers at $w,2.3w$ ove
 In every row the best $E$ found has **one component**. ($T=1.187,1.547,2.160$ at $x=0.01$; $1.836,3.863,8.572$ at $x=0.04$.)
 `code_A/explore_out.txt` has the complete log.
 
-Reading. (i) Every optimum found is a **single interval** (at the end of $I$): the measurable freedom gave nothing beyond intervals.
+Three lattice clusters (the case settled by Theorem M; `code_A/explore3.py`, output `code_A/explore3_out.txt`; centres $0,w,2w$, multiplicities
+$(2,2,2)$ and $(3,3,2)$, $x=0.01$, $w\in\{5,20,50,100,200,400\}$; extra starts: combs adapted to the period $2\pi/w$): $R/T\le0.954$ ($n=6$) and
+$\le0.962$ ($n=8$), decreasing to $0.65$–$0.74$ for $w\ge200$. For $w\ge100$ the best $E$ found has 2–8 components (a comb at the fast scale).
+
+Reading. (i) In the five families of the table every optimum found is a **single interval** (at the end of $I$). For three lattice clusters
+with large $w$ the optimiser does use fast-scale combs, but they stay $25$–$35\%$ below $T$.
 (ii) Ratios above $T$ (at most $15.1\%$) come only from far outliers (the best random $n=4$ configuration is also three close frequencies
 plus one far one) and match the interval phenomenon of the turan-constant paper, Proposition `prop:outlier` there
 ($|c|\le\sup_J|p|$ and $\sup_I|p|\le B\sup_J|p|+(B+1)|c|$, $B=\sup_I|q|/\sup_J|q|$): an outlier raises the constant by a bounded factor, not the
-rate; P6 is the measurable-set version. (iii) Small $n$ only; this cannot see multi-scale sets with $\Lambda|E|\gg n$, nor the
-three-cluster configurations of §6.4 with $D\gg n/\sqrt x$ (they need $N\gg D$ grid points).
+rate; P6 is the measurable-set version. (iii) Small $n$ only ($n\le8$, so at most 4 clusters of size $\ge2$); this cannot probe the open regime
+of many comparable clusters with $\Lambda|E|\gg n$ (it would need $n$ and the grid size $N\gg\Lambda$ far beyond SOCP reach).

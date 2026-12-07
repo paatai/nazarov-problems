@@ -147,3 +147,74 @@ No mathematical change is required.
    the bound r ≥ m^{−1/2}/((2/m)^{1/2} sin(π/2m)) is attained by choosing α half-way between two grid points), so L·d² ≥ √2/(m sin(π/2m)) ↓ 2√2/π;
    this shows the constant 2√2/π is the exact limit for the flat vector. (My numerics give L = this value for m = 3, 4.)
 4. Lemma 2.1 remark: one could say explicitly that the source sums from k = 0 although a^{(k)} is chosen for k ≥ 1, which is why the paper starts at k = 1.
+
+## Re-review (round 1)
+Date: 2026-12-07 ~01:25 UTC. Rules as before: no git write command; only this file written; scratch in /tmp/aud2r.
+
+**Version checked.** `main.tex` md5 `67e6abac90b8fd202e293fe22c77e603` (528 lines); `main.pdf` md5 `25ac8d82ae54a2fde278283d85cef768` (13 pp.).
+My saved copy of the originally audited source has md5 `60c02603593dda7b045a162d1db03c42`, the "audited" md5 given in `REVISIONS.md`. A full `diff` of the
+two versions shows exactly the changes listed in `REVISIONS.md`, and nothing else: the abstract (l. 40), l. 63, 75, 116, 169, 197, 232, the new
+paragraph at l. 373, Prop. 5.1(b) (l. 396), §7 (l. 497) and [Ve] (l. 523). No statement of a theorem, proposition, lemma, corollary or question changed.
+
+**1. My required change 1 (quotation locator, §1.2): APPLIED CORRECTLY.** I fetched a fresh copy of `coe.tex` from the archived URL in [Na]
+(snapshot 20230322023104): 989 lines, md5 `c3402904982be7cf9e50b36405998875`, byte-identical to `data/pdf/arch_coe.tex` and to my round-0 copy.
+Line 86 reads "this dual problem exists. An interesting exception is the space". The quotation keeps "this dual problem exists." and the omitted
+text begins with "An interesting exception". Line 96 ("then to solve the coefficient problem itself.") ends the omission, line 97 is blank, and the
+quotation resumes at line 98 and ends with line 100. The new locator, "(Part~1, lines 70--100; the omission marked [\dots] runs from the middle of
+line 86 to the end of line 96)", is exact. "The omitted passage says that …" (l. 75) is correct, and its quoted fragment lies in lines 95–96, inside the omission.
+
+**2. Paper audit 1's required changes.**
+- **R1 (Prop. 5.1(b), second statement): APPLIED; MATHEMATICS VERIFIED.** If J = I, the hypothesis gives u directly. Otherwise e ∈ Sp(I∖J) exists
+  (I∖J is nonempty and countable). Since a and e have disjoint supports, (1−δ²)^{1/2}a + δe has norm 1 and positive entries, so it lies in Sp(I),
+  and C-largeness of cl K gives u^δ ∈ C·cl K with |u^δ_j| ≥ (1−δ²)^{1/2}a_j on J. The set C·cl K is closed, convex and bounded in the Hilbert space
+  ℓ²(I), so it is weakly sequentially compact: a subsequence of (u^{δ_n}) converges weakly, and the limit u stays in C·cl K because closed convex
+  sets are weakly closed. Coordinate functionals are weakly continuous, so |u_j| = lim|u^{δ_n}_j| ≥ lim(1−δ_n²)^{1/2}a_j = a_j on J. The rest of the
+  proof was unchanged and I re-checked it: u/C ∈ cl K gives v ∈ K with ‖C′v − tu‖₂ ≤ (t−1)min_J a_i, hence |C′v_j| ≥ ta_j − (t−1)a_j = a_j. The gap
+  is closed. The paragraph after Prop. 5.1 ("finitely C-large for some C ⟺ cl K large") is now fully supported.
+- **R3 (L(K)d(K) ≥ 1 when d(K) > 0): APPLIED CORRECTLY** (l. 116 and (3.1)). The restriction avoids the undefined product 0·∞: the proof shows
+  d(K) ≥ 1/L(K), so d(K) = 0 forces L(K) = ∞. When d(K) > 0 the inequality holds, also if L(K) = ∞. The inequality is used only in the proof of
+  Thm 1.6(a), where d > 0 is a standing assumption; Lemma 3.2 uses only the scaling relations of (3.1). The reduced spacing in (3.1) causes no overfull box.
+
+**3. My optional suggestions 1–4.**
+- **1 (abstract):** applied. "compact convex symmetric sets K in the Euclidean unit ball of ℝ^m" is exactly the class of Question 1.4. ✓
+- **2 ([Ve] DOI):** applied. The Crossref record (api.crossref.org/works/10.1112/blms.70230) gives W. Verreault, "Plank theorems and their
+  applications: A survey", Bull. London Math. Soc., **vol. 58, issue 1, article number e70230**, online 9 Nov 2025, print Jan 2026. So "58 (2026), no. 1,
+  Paper No. e70230, doi:10.1112/blms.70230" is correct, and the link points to https://doi.org/10.1112/blms.70230. ✓
+- **3 (exact flat-vector value; new paragraph l. 373): PROOF CORRECT, line by line.**
+  - Lower bound. In the last display of the proof of Thm 1.6(b), the step before sin x ≤ x gives m^{−1/2} ≤ r(2/m)^{1/2}sin(π/2m), that is,
+    r ≥ (√2 sin(π/2m))^{−1}. The underlying covering claim is valid: {θ_j mod π} = {0, π/m, …, (m−1)π/m}, so every real number lies within π/(2m)
+    of a grid point.
+  - Attainment. Take α = π/(2m) − π/2. Then θ_j − α = (2j−1)π/(2m) + π/2, so |cos(θ_j − α)| = |sin((2j−1)π/(2m))| = sin((2j−1)π/(2m)), because
+    (2j−1)π/(2m) ∈ (0, π). This is ≥ sin(π/2m), since the points (2j−1)π/(2m) lie in [π/(2m), π − π/(2m)], where sin is at least its endpoint value
+    (concavity and symmetry). Hence, with r = (√2 sin(π/2m))^{−1}, |(Ax)_j| = r(2/m)^{1/2}|cos(θ_j − α)| ≥ (2/m)^{1/2}/√2 = m^{−1/2} = a_j, with equality
+    at j = 1 and j = m.
+  - Value. Since v ∈ λK means v = Ax with ‖x‖₂ ≤ λ, we get λ_a(K) = (√2 sin(π/2m))^{−1}. With d(K)² = 2/m, λ_a d² = √2/(m sin(π/2m)) ✓.
+  - Monotonicity and limit. m sin(π/2m) = (π/2)(sin t)/t with t = π/(2m) ∈ (0, π/4], and sin t/t is strictly decreasing on (0, π/2], because
+    tan t > t there. So λ_a d² strictly decreases to (π/2)^{−1}√2 = 2√2/π, it stays strictly above 2√2/π, and its infimum over m ≥ 2 is 2√2/π.
+    Hence "2√2/π is the largest constant κ with λ_a(K) ≥ κ d(K)^{−2} for all m ≥ 2" is correct (κ = 2√2/π itself works, with strict inequality).
+    "We have not determined L(K)" is honest, and Thm 1.6(b) and (4.3) are unchanged.
+  - Numerics (evidence; /tmp/aud2r/flat.py). For m = 2–8, 16, 50 and 1000, maximising min_j|cos(θ_j − α)| over α (a grid of 2·10⁵ points plus bounded
+    refinement) reproduces the formula for λ_a to a relative error of at most 2·10⁻¹³. At the paper's α, the 30-digit (mpmath) slack
+    min_j(|(Ax)_j| − a_j) is 0 up to 10⁻²⁹. In 50-digit arithmetic, λ_a d² is strictly decreasing for m = 2..2999 and at sampled large m (up to 10⁶,
+    where it exceeds 2√2/π by 3.7·10⁻¹³); in double precision two consecutive values first coincide at m ≈ 1.3·10⁵. Values: 1, 0.942809, 0.923880,
+    0.915298, 0.910684, 0.907917, 0.906127 for m = 2,…,8, matching my round-0 table.
+- **4 (Lemma 2.1 remark, l. 197):** applied. Source l. 61 has "for every $k=1,2,\dots$" and l. 65 has $\sum_{k=0}^\infty2^{-k}a_j^{(k)}$, in the
+  fresh copy. ✓
+
+**4. Other changes in REVISIONS.md; compilation; metadata; writing rule.**
+- **O3 (notation ⟨u,v⟩, l. 169):** correct. Every later ⟨·,·⟩ is an inner product on ℓ²(I), on ℝ^m or on ℝ^k (Lemma 3.1, the remark after
+  Thm 1.6(a), the proof of 1.6(b)). ✓
+- **O5 (§7 sentence, l. 497):** correct as a heuristic remark. s_K(a) ≥ 1−δ is attained by compactness, and
+  ‖|v| − a‖₂² = ‖v‖₂² + 1 − 2Σa_j|v_j| ≤ 2δ. This gives only |v_j| ≥ a_j − (2δ)^{1/2}, which says nothing when a_j ≤ (2δ)^{1/2}. The sentence makes
+  no further claim. (Nit, optional: "adding to v elements of K" could read "combining v with elements of K", since v + w need not lie in K. Not required.)
+- **O2 (not applied):** the reasons given are acceptable; I see no ambiguity in context.
+- **Compilation:** in /tmp/aud2r/build, 3 × pdflatex give no warnings, no undefined references or citations and no overfull or underfull boxes;
+  13 pages. The text of my build is **identical** to that of the committed `main.pdf` (pdftotext diff empty), so the PDF is current; there is no "??"
+  in the PDF text.
+- **Metadata:** Title unchanged; Author "Curated by Paata Ivanisvili"; Creator and Producer empty; no XMP stream. `\author{\NoCaseChange{Curated by
+  Paata Ivanisvili}}`, with no `\address` or `\email`. ✓
+- **Writing rule:** company or product names occur only in the acknowledgment line (main.tex l. 500, the last line before the bibliography at
+  l. 502), both in the source and in the PDF text. ✓
+
+**Re-review verdict: PASS.** All required changes of both audits are applied correctly, the new proof (exact flat-vector value and the limit
+2√2/π) is correct, and no change introduces an error. No remaining required change. (The O5 wording nit above is optional.)

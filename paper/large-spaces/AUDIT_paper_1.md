@@ -295,3 +295,45 @@ The single required mathematical change is R1 below; R2 and R3 are one-phrase pr
   "Σ a_j² ≤ 1" needs either the start at k = 1 or a normalization. The current wording is tactful and acceptable.
 - O5. §7: a sentence explaining why φ*(c) < ∞ for c close to 1 is not obvious would help the reader. d(K) ≥ 1−δ gives |v| close
   to a in ℓ², but not coordinatewise, and an iterative correction loses control of signs.
+
+## Re-review (round 1)
+
+Date: 2026-12-07, 01:14–01:35 UTC.
+Version checked: `main.tex` md5 67e6abac90b8fd202e293fe22c77e603 (528 lines) and `main.pdf` md5 25ac8d82ae54a2fde278283d85cef768
+(13 pp.). I verified both md5s myself before starting.
+
+### Item 3: blind derivation of λ_a for Nazarov's example
+I wrote this section before reading the new proof in `main.tex`, and before reading `REVISIONS.md`.
+
+Setting (Theorem 1.6(b) and its proof): m ≥ 2, θ_j = πj/m (j = 1, …, m), φ_j = (2/m)^{1/2}(cos θ_j, sin θ_j), (Ax)_j = ⟨x, φ_j⟩,
+K = A(B₂²), and a = m^{−1/2}(1, …, 1) ∈ S₊(m).
+
+**Claim.** λ_a(K) = 1/(√2 sin(π/2m)).
+
+**Derivation.**
+1. A is an isometry (shown in the paper), hence injective, so v ∈ λK ⇔ v = Ax with ‖x‖₂ ≤ λ. Therefore
+   λ_a(K) = min{‖x‖₂ : |⟨x, φ_j⟩| ≥ m^{−1/2} for all j}. The minimum exists by compactness.
+2. Write x = r(cos α, sin α), with r ≥ 0. Then |⟨x, φ_j⟩| = r(2/m)^{1/2}|cos(θ_j − α)|. The constraints become
+   r ≥ 1/(√2 |cos(θ_j − α)|) for every j. Hence, for a fixed direction α, the smallest admissible r is 1/(√2 g(α)), where
+   g(α) = min_j |cos(θ_j − α)| (r = ∞ if g(α) = 0). So λ_a(K) = 1/(√2 max_α g(α)).
+3. Put β = α + π/2. Then |cos(θ_j − α)| = |sin(θ_j − β)| = sin(dist(θ_j − β, πℤ)), since |sin t| = sin(dist(t, πℤ)) and
+   dist ∈ [0, π/2]. Because sin is increasing on [0, π/2], we get g(α) = sin(δ(β)), where δ(β) = min_j dist(β, θ_j + πℤ).
+4. Modulo π, the points θ_j = πj/m (j = 1, …, m; θ_m = π ≡ 0) are exactly the m points kπ/m, k = 0, …, m−1. These are equally
+   spaced on the circle ℝ/πℤ with gap π/m. So δ(β) is the distance from β to the nearest of these points, and its maximum is half
+   the gap, π/(2m). It is attained exactly at the midpoints β = (2k+1)π/(2m); for odd m one of them is α = 0.
+5. Hence max_α g(α) = sin(π/2m), and λ_a(K) = 1/(√2 sin(π/2m)). The minimizers are x = r(cos α, sin α) with
+   α = (2k+1)π/(2m) − π/2 and r = 1/(√2 sin(π/2m)).
+
+**Consequences.**
+- Since d(K)² = 2/m, we get L(K)·d(K)² ≥ λ_a(K)·2/m = √2/(m sin(π/2m)).
+- With x = π/(2m), m sin(π/2m) = (π/2)(sin x)/x. Since (sin x)/x is strictly decreasing on (0, π/2] and x decreases as m grows,
+  m sin(π/2m) increases strictly to π/2. So √2/(m sin(π/2m)) decreases strictly to 2√2/π ≈ 0.90032.
+- At m = 2 the value is 1. This is consistent with the upper bound L ≤ d^{−2}: for m = 2, K = B₂², d = 1 and L = 1.
+- The paper's earlier bound r ≥ √2·m/π follows from this exact value and sin(π/2m) ≤ π/(2m).
+
+**Numerics** (`/tmp/aud1r/lam.py`).
+- Method: minimize r(α) = max_j m^{−1/2}/((2/m)^{1/2}|cos(θ_j − α)|) over a grid of 2·10⁶ directions α ∈ [0, π]. Each grid
+  point gives a feasible x, so the result is an upper bound for λ_a.
+- Results: for m = 2, …, 12, 50 and 200 the grid minimum equals 1/(√2 sin(π/2m)) to relative error ≤ 5·10⁻¹⁴. Examples:
+  m = 3 gives √2; m = 6 gives 2.7320508 = 1 + √3; m = 200 gives 90.03256.
+- L·d² ≥ 1, 0.9428, 0.9239, 0.9153, … decreases to 0.90032; strict monotonicity checked for 2 ≤ m < 2000.
