@@ -3990,6 +3990,8 @@ problems:
   - supersolutions
   openness_file: catalog/openness/G_prob_comb.md
   target: two-point-bellman
+  recorded: 2026-12-06 23:13 PT
+  recorded_commit: 822c861
 - id: N210
   slug: exponentially-many-maximal-self-avoiding-paths-n
   title: Exponentially many maximal self-avoiding paths (non-directed case)
