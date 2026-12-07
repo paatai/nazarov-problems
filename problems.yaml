@@ -3333,6 +3333,8 @@ problems:
   - small-scale creation
   - nonlinear maximum principle
   - lower bounds
+  recorded: 2026-12-07 14:41 PT
+  recorded_commit: 7bfec4e
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture

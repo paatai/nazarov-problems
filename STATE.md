@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- sqg-gradient-growth (N165): writer running (bc-c97fc14d…).
 - disc-capacity (N147): writer running (bc-a66def27…; short paper).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -168,10 +169,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - disc-capacity (P026-Q2 / N147, BNS disc version with capacity): **N147 PARTIAL (modest)** (hostile + blind; 14:15 PT): precise form Q-δ₀
   (faithful; open near 𝕋); Green capacity exact and sharp (known in substance, Kołodziej 2005); log capacity away from 𝕋 (routine); Möbius
   obstruction to uniform and fixed-δ versions and the one-atom bound (new AFAWCT); ledger C3(ii) corrected. Paper writer running (bc-a66def27…).
-- sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): constructor A
-  (13:24 PT; unaudited): G_𝕋(M) → ∞ (vanishing viscosity + Drivas–Elgindi–Jeong; no rate); G ≡ 1 for M ≤ 0.0608; explicit G > 1 for
-  M > 32/3; Type-I inviscid blow-up ⇒ polynomial G. Saddle mechanism failed. Blind (13:54 PT): S1–S3 VALID, S4 VALID WITH
-  FIXES (caveat: Theorem 1 rests on DEJ arXiv v3's re-proof of Thm 3.10). Hostile (bc-7c50c2b1…): running.
+- sqg-gradient-growth (P039-Q2 / N165, gradient growth in critical SQG): **N165 PARTIAL** (hostile + blind; 14:42 PT): Theorem 3 —
+  G(M) > 1 for M > 32/3, exact initial rate M/8 − 4/3 (unconditional; first lower bound AFAWCT); G ≡ 1 for M ≤ 0.060839 (known in substance);
+  G_𝕋 → ∞ conditional on Drivas–Elgindi–Jeong arXiv v3 (unrefereed correction; topological step sketched); Type-I ⇒ polynomial. Open: true
+  growth. Paper writer running (bc-c97fc14d…).
 - intersection-twisted (P068-Q1 / N107, fixed and periodic points of the intersection body operator): **N107 SOLVED** (hostile + blind; 12:30 PT):
   for n ≥ 3 every star body with I^m K = TK (any m, any T ∈ GL(n)) is a centred ellipsoid — via the monotone Busemann ratio (known in substance:
   Wei–Wang–Lu 2015, Lin 2026) and MSY 2025; scalar case = Lin + MSY; full answer not stated anywhere AFAWCT. New AFAWCT: GL twist, global
