@@ -202,7 +202,8 @@ def crit_algebraic(a, rng):
                 break
         Az, Bz = peval(A, z), peval(B, z)
         R = Az / Bz
-        if abs(R - np.conj(z)) < 1e-8 * (1 + abs(z)) ** 2:
+        chord = 2 * abs(R - np.conj(z)) / np.sqrt((1 + abs(R) ** 2) * (1 + abs(z) ** 2))
+        if chord < 1e-9:
             Rp = (peval(dA, z) * Bz - Az * peval(dB, z)) / Bz ** 2
             x = istereo(z) @ Q    # undo rotation (b = a Q^T, so a = b Q)
             out.append((x, abs(Rp)))

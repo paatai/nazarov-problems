@@ -47,16 +47,17 @@ rng = np.random.default_rng(1)
 
 def gram_min_eig(L2, n, y):
     L = math.sqrt(L2)
-    j1, j2 = np.meshgrid(np.arange(n), np.arange(n))
+    j1, j2 = np.meshgrid(np.arange(n) - (n - 1) / 2, np.arange(n) - (n - 1) / 2)
     z = (L * (j1 + 1j * j2)).ravel() + y
     K = np.exp(np.outer(z, z.conj()) - 0.5 * np.abs(z)[:, None] ** 2 - 0.5 * np.abs(z)[None, :] ** 2)
     return np.linalg.eigvalsh(K)[0]
 
 
-print("  L^2      1-eps_L   " + "  ".join(f"n={n:>3d}" for n in (6, 12, 18, 24, 30)))
+SIZES = (6, 12, 18, 24, 30, 40)
+print("  L^2      1-eps_L   " + "  ".join(f"n={n:>3d}  " for n in SIZES))
 for L2 in [2.9, 3.0, math.pi, 3.17, 3.3, 3.6, 4.0, 9.0]:
     y = complex(*rng.random(2))
-    vals = [gram_min_eig(L2, n, y) for n in (6, 12, 18, 24, 30)]
+    vals = [gram_min_eig(L2, n, y) for n in SIZES]
     g = 1 - float(eps(L2))
     print(f"  {L2:6.4f}  {g:+.5f}   " + "  ".join(f"{v:.2e}" for v in vals))
 # translation invariance of the spectrum (Lemma 2.3, 'uniformity in y')
@@ -101,6 +102,11 @@ for G in [0.1, 1, 10, 100, 1e4]:
         n += 1
     print(f"  G={G:g}: n_*={n}")
 
-print("\n== 5. Slopes ==")
+print("\n== 5. Slopes and consistency ==")
 print(f"  4pi/3.17 / 4 = {math.pi / 3.17:.5f};  Cor 4.4 threshold 8 sigma ||Lap h||_2 / A_+ with sigma^2=zeta(3)/(16 pi):"
       f" sigma={math.sqrt(float(mzeta(3)) / (16 * math.pi)):.5f}")
+# Gaussian rate 8 pi lam^2/(zeta(3)||Lap h||_2^2) must not exceed the tilt bound 8.21 lam^2/(A_eta^2 eta^2);
+# since ||Lap h||_2^2 >= pi eta^2 A_eta^2 it suffices that 8 pi/zeta(3) <= 8.21 pi.
+print(f"  Gaussian vs tilt (Cor 3.9): 8pi/zeta(3)={8 * math.pi / float(mzeta(3)):.3f} <= 8.21pi={8.21 * math.pi:.3f}")
+# Gaussian rate must dominate the Cor 2.6(2) lower bound: ||Lap h||_2^2 <= pi R0^2 G^2, so need pi/(3.36*9) <= 8/zeta(3)
+print(f"  Gaussian vs Cor 2.6(2): pi/(3.36*9)={math.pi / (3.36 * 9):.4f} <= 8/zeta(3)={8 / float(mzeta(3)):.3f}")
