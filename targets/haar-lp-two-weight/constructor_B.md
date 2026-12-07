@@ -272,8 +272,61 @@ $$\int_Jw\log\frac w{Y_J}=\sum_{I\subseteq J}w(I)\,\phi(q_I/2)\ \ge\ \tfrac18\su
 
 *Reading.*
 - Inside one Y-corona, (LT_p) costs no more than the maximal condition (MT), which is now known to follow from (b_p).
-- Down-transitions of $\langle w\rangle$ are free, because they lose half the $w$-mass.
-- The only missing step for M2 is the summation over chains of *up*-coronas, i.e. replacing $C_{MT}$ by $C^\uparrow_{MT,\theta}$.
+- The missing step for M2 is the summation over chains of Y-coronas. §4.3 shows that the penalized form of Prop. 4.4 is the wrong way to do it, and gives the corrected form.
+
+### 4.3 The penalized route fails; a corrected reduction and two drift lemmas
+
+**Remark 4.6 (Proposition 4.4 cannot prove M2) [proved].**
+- *The pair.* Fix $a,b>0$ and $m\ge2$, let $S=[0,2^{-m})$, $R=[0,1)$, and set $v=a\chi_S$, $w=b\chi_S$. Put $\eta_S=ab^{p-1}$.
+- *Bounded constants.* For every dyadic $J$, each of (B1)–(B5), (LT_p) and (MT) is $\lesssim_p$ a power of $\eta_S$, independently of $m$.
+  - If $J\cap S=\emptyset$, both weights vanish on $J$. If $J\subseteq S$, both are constant on $J$.
+  - If $J=[0,2^{-k})\supsetneq S$, the only intervals $I\subseteq J$ with $\Delta_Iv\ne0$ or $\Delta_Iw\ne0$ are $I_i=[0,2^{-i})$, $k\le i<m$. There $X_{I_i}=a2^{i-m}$, $Y_{I_i}=b2^{i-m}$ and $p_{I_i}=q_{I_i}=2$.
+  - Every sum in (B2)–(B5) and (LT_p) is then geometric and dominated by its term at $I_{m-1}$. For example, the (LT_p) ratio at $J$ is $\le(16/3)^{r'}\eta_S^{2/(p-2)}$.
+  - Hence, by constructor A's Theorem C (rated VALID in `AUDIT.md`), $\mathfrak N$ is bounded independently of $m$.
+- *The penalized constant blows up.* Along the spine, the corona tops are $I_0,I_2,I_4,\dots$, all of them up-coronas. So $\kappa^\uparrow_R(S)=\lfloor m/2\rfloor$ and
+$$C^\uparrow_{MT,\theta}\ \ge\ \frac{(\Lambda_S\theta^{-\lfloor m/2\rfloor})^{r'}w(S)}{v(R)}=\eta_S^{2/(p-2)}\,\theta^{-r'\lfloor m/2\rfloor}\ \xrightarrow[m\to\infty]{}\ \infty\qquad\text{for every }\theta<1.$$
+- *Conclusion.* (MT$^\uparrow_\theta$) is not even necessary for (E_p). The single-supremum domination (Lemma 4.2) is too lossy across coronas when $\Lambda$ *grows* along the chain, as it does here by a factor 4 per level.
+- *Numerical confirmation* [numerical], `code_B/verify_sec4b.py`, $p=3$, $a=b=1$, $m=4,\dots,14$: (B1)–(B5), $C_{LT}$, $C_{MT}$ are constant in $m$, while $C^\uparrow_{MT,0.7}$ grows by the factor $0.7^{-3}\approx2.9$ per up-corona.
+
+**Proposition 4.7 [proved].** Let $p>2$. For $G\in\mathcal G(R)$ and $x\in G$ put $\lambda_G(x):=\sup\{X_IY_I:\ x\in I\in\mathrm{cor}(G)\}$, and $\lambda_G(x)=0$ for $x\notin G$. Define
+$$C_{MT\Sigma}:=\sup_R\frac1{v(R)}\int_R\Big(\sum_{G\in\mathcal G(R)}\lambda_G\Big)^{r'}w.$$
+Then $C_{MT}\le C_{MT\Sigma}$ and $C_{LT}\le(32r')^{r'}C_{MT\Sigma}$.
+
+*Proof.*
+1. **Duality.** Fix $R$, let $\Sigma=\sum_G\lambda_G$, and let $h\ge0$ with $\|h\|_{L^r(w)}=1$. For $I\in\mathrm{cor}(G)$ and $y\in I$ we have $\lambda_G(y)\ge\Lambda_I$ and $M^wh(y)\ge\langle h\rangle^w_I$. Hence
+$$\int\sum_{I\subseteq R}q_I^2\Lambda_I\chi_I\,h\,w=\sum_G\sum_{I\in\mathrm{cor}(G)}q_I^2w(I)\Lambda_I\langle h\rangle^w_I\le\sum_G\sum_{I\in\mathrm{cor}(G)}q_I^2w(I)\inf_I(\lambda_G\,M^wh).$$
+2. **Corona Carleson lemma.** For $F\ge0$ on $G$: $\sum_{I\in\mathrm{cor}(G)}q_I^2w(I)\inf_IF\le32\int_GFw$.
+   - Use the layer-cake formula. The maximal elements of $\{I\in\mathrm{cor}(G):\inf_IF>s\}$ lie in $\mathrm{cor}(G)$, are disjoint, and are contained in $\{F>s\}$.
+   - Apply Lemma 4.3 at each of them.
+3. **Conclusion.** So the pairing is $\le32\int\Sigma\,M^wh\,w\le32\,r'\|\Sigma\|_{L^{r'}(w)}$ by Doob's inequality. Duality gives the claim. ∎
+
+*Remarks.*
+- The pointwise form of $\lambda_G$ is essential. Suppose the supremum is taken over all of $\mathrm{cor}(G)$, and let $w\equiv b$ on $G$ while $v=H\chi_E$ with $|E|=\epsilon|G|$ and $Hb^{p-1}=1$. Then the resulting constant is $\ge\epsilon^{-1}\to\infty$, while (b_p) is bounded and $C_{LT}=0$.
+- On the pair of Remark 4.6, $C_{MT\Sigma}$ stays bounded: it is $2.03$ at $p=3$ for all $m$ [numerical].
+- Random cascades satisfy Prop. 4.7 with ratio $\le8\cdot10^{-3}$ [numerical].
+
+**Lemma 4.8 (drift of $\langle w\rangle$ along Y-coronas) [proved].**
+- *Setup.* Let $G\in\mathcal G(R)$ with $w(G)>0$. On $G$ let $\xi=\log_2(Y_{G'}/Y_G)$ on each child $G'\in\mathrm{ch}(G)$, and $\xi=\log_2(w/Y_G)$ on the remainder $G\setminus\bigcup\mathrm{ch}(G)$. Let $P_G:=w(\bigcup\mathrm{ch}(G))/w(G)$.
+- *Conclusion.*
+$$\frac1{w(G)}\int_G\xi\,w\ \ge\ \Big(1-\frac1{2\ln2}\Big)P_G\ \approx\ 0.279\,P_G.$$
+- *Interpretation.* Under $w\,dx$, $\log_2\langle w\rangle$ has drift at least $0.279$ per corona transition, uniformly over all weights. This settles the drift question left open in the previous version of §7.
+
+*Proof.*
+1. **The constraint.** $\frac1{w(G)}\int_G2^{-\xi}w=\frac{Y_G}{w(G)}\big(\sum_{G':w(G')>0}|G'|+|G\setminus\textstyle\bigcup\mathrm{ch}(G)|\big)\le1$. On the remainder $Y_G/2\le w\le2Y_G$ a.e., by Lebesgue differentiation, so $2^{-\xi}w=Y_G$ there.
+2. **The convex gap.** Let $g(\xi)=\xi-(1-2^{-\xi})/\ln2$. It is convex with $g(0)=g'(0)=0$, so $g\ge0$, and $g\ge\min(g(1),g(-1))=1-\frac1{2\ln2}$ for $|\xi|>1$, which holds on the children.
+3. **Conclusion.** Integrate $\xi=g(\xi)+(1-2^{-\xi})/\ln2$ against $w$ and use step 1. ∎
+
+**Lemma 4.9 (counting transitions below a level) [proved].** Let $0<s<1$ and $k_s:=\min(1-\frac s2-2^{-s},\,1+s-2^s)>0$. For every $K\in\mathcal G(R)$ with $Y_K>0$,
+$$\sum_{G\in\mathcal G(R),\ G\subseteq K}\Big(\frac{Y_K}{Y_G}\Big)^s\,w\Big(\bigcup\mathrm{ch}(G)\Big)\ \le\ k_s^{-1}\,w(K).$$
+- In particular, for $T\ge Y_K$, the $w$-integral over $K$ of the number of corona transitions out of coronas $G\subseteq K$ with $Y_G\le T$ is $\le k_s^{-1}(T/Y_K)^sw(K)$.
+- With $s=(2+\log_2(T/Y_K))^{-1}$ and $k_s\ge0.0858\,s$ for $s\le\frac12$, this is $\le24\,(2+\log_2\frac{T}{Y_K})\,w(K)$.
+
+*Proof.*
+1. **One corona.** With $u=2^{-\xi}$ as in Lemma 4.8, $\frac1{w(G)}\int_Guw\le1$. The gap $d(u)=1+s(u-1)-u^s$ is convex with $d(1)=d'(1)=0$, so $d\ge0$, and $d\ge k_s$ off $[\frac12,2]$, in particular on the children. Hence
+$$\sum_{G'\in\mathrm{ch}(G)}(Y_G/Y_{G'})^sw(G')\le\int_Gu^sw\le w(G)-k_s\,w(\textstyle\bigcup\mathrm{ch}(G)).$$
+2. **Iteration.** Let $\Phi_j=\sum(Y_K/Y_G)^sw(G)$ over the coronas $j$ corona-generations below $K$. Step 1 gives $\Phi_{j+1}\le\Phi_j-k_s\sum(Y_K/Y_G)^sw(\bigcup\mathrm{ch}(G))$. Sum over $j\ge0$, using $\Phi_0=w(K)$ and $\Phi_j\ge0$. ∎
+
+*Numerical check* [numerical], `code_B/verify_sec4b.py`, random cascades at depth 10: the ratio in Lemma 4.8 is $\ge1.32$ (bound 1), and the left side of Lemma 4.9 at $s=\frac12$ is $\le0.14\,k_s^{-1}w(K)$.
 
 ## 5. Why M2 should hold, and where a proof breaks (heuristics, not claimed)
 
