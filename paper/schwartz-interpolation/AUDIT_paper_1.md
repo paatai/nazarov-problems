@@ -230,6 +230,13 @@ Every displayed inequality of §§1–10 was re-derived. Findings (beyond R1 abo
   is appropriately cautious. §10.1's description of where c_{k₀} (Duffin–Schaeffer) enters agrees with KNS §6.2 (TeX lines
   1736–1758).
 
+Second pass. After writing Parts 3–5 I re-read Theorems 5.4, 6.2 and 7.2 and Lemma 7.1 against the source lines 560–826 and
+re-derived every step again. The findings are unchanged.
+- Theorem 5.4: Step 0 on both sides of the line, Step 1(ii) with h_a < 1, the (P3)/(P1) sample constant, and the Plancherel-in-υ
+  identity. Also the transfer to the frequency side, with Ψ(t) = Φ(t^a) ∈ 𝔠_{aθ}, U even and ab = 1, and C_A.
+- Theorem 6.2: the multiplier identities (χ even), the four estimates, the tail bound, and C₃, C₄, C₅.
+- Theorem 7.2: the symmetry reduction, the inclusion H_{k₀} ⊂ 𝓗 (2pk₀ ≥ 2(p−1) ≥ 2 and 2qk₀ ≥ 2), Steps 1–6, and C₆.
+
 Code rerun: see Part 5.
 
 ## Part 3. Wording versus status
@@ -404,4 +411,4 @@ item 12 VALID; item 14 VALID.
     generalizations. I*, Pacific J. Math. 155 (1992), 341–368.
   - A sentence saying so would credit the term "K-closed", which the paper uses without a source.
 
-Finished 2026-12-07 (UTC); total time within the time box.
+Finished 2026-12-07 12:27 UTC (started 11:54 UTC), within the time box. I did not read `AUDIT_paper_2.md`.

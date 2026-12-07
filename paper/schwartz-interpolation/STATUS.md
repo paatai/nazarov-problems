@@ -179,3 +179,11 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
 - 2026-12-07 03:54 PT: paper audit 1 (bc-7d69ed9a…) and paper audit 2 (bc-9fdd38ff…) launched (time box ~3 h, incremental saving). Blind checks of the
   statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 2, 6, 7, 9, 10, 12, 14; audit 2 items 3, 4, 5, 8,
   11, 13.
+- 2026-12-07 04:27 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**. Blind checks, derived before reading the proofs:
+  items 3 (Prop. 9.1), 4 (Prop. 9.2), 5 (K-closedness ⟹ regularity clause), 11 (Theorem 6.2, every printed constant correct), 13 (Theorem 7.2)
+  VALID; item 8 (Theorem 5.4 via the level-2 route) VALID WITH FIXES (wording). Other proofs correct; citations and the KNS quotation verbatim
+  (Meise–Vogt 30.1, the Vogt–Wagner attribution and Reed–Simon V.13 checked against secondary sources only); clean build, PDF matches a fresh
+  build; metadata fine; code 22/22. Required: R1 (l. 650, Remark 5.5) "Three changes make the constants uniform" overstates — only changes (1)
+  and (2) are needed (KNS Claim 6.1 already holds uniformly over 𝔠_θ); R2 (STATUS.md ll. 60, 107) N without the ceiling, as the paper states
+  (l. 85) and proves (Prop. 4.2(ii)). Optional O1–O4. Paper audit 1 pending.
+

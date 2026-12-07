@@ -2,7 +2,7 @@
 
 Curated by Paata Ivanisvili
 
-Status: third save (full proofs written; numerical checks of Lemma 1 and of the chain run). Notation as in `NOTE.md` §2 and `constructor_B.md` §0.
+Status: final (full proofs; numerical checks of Lemma 1, of the threshold family and of the chain). Notation as in `NOTE.md` §2 and `constructor_B.md` §0.
 
 ## Summary
 
@@ -32,7 +32,7 @@ This is the exact $L^p$ analogue of NTV's $p=2$ theorem. It runs **against** the
 | C-7 | $C_{MT\Sigma}$ bounded by $C_{MT}$, $C_{B1}$ and $K_a$ (= B's Prop. 7.2) | [proved] §3.3 (re-derived) |
 | C-8 | **Theorem 3 (M2).** For $p>2$: $C_{LT}\le c_1(p)\,C_{B1}^{2/(p-2)}(1+\kappa)^{9/8}$ with $\kappa=C_{MS}/C_{B1}^{1/(p-1)}$. So **(B1)+(B3)+(B5) ⇒ (LT_p)**, which is constructor A's Conjecture M2′ with (B5) added | [proved] §3.4 |
 | C-9 | **Theorem 4.** For every $1<p<\infty$, (b_p) ⟺ (E_p), with $\mathfrak N\approx_p C_{B1}^{1/p}+C_{B2}^{1/p}+C_{B3}^{1/p'}+C_{B4}^{1/p}+C_{B5}^{1/p'}$. **Positive answer to N004 / P011-Q1** | [proved, conditional on constructor A's Theorem C (VERIFIED in `AUDIT.md`) and B's Theorem 3 (VALID in `audit_hostile_B.md` and in `blind_reconstruction_B.md`)]; C-1…C-8 await audit. §4 |
-| C-10 | Numerical checks of Lemma 1 (per interval, random cascades and 81 saved extremizers), of the sharpness family, and of the combinatorial steps of the chain (Lemma 3.1, Prop. 3.3 pathwise, Prop. 3.4 Step 1): no violation | [numerical] §6 |
+| C-10 | Numerical checks of Lemma 1 (per interval, random cascades and 81 saved extremizers), of the threshold family, and of the combinatorial steps of the chain (Lemma 3.1, Prop. 3.3 pathwise, Prop. 3.4 Step 1): no violation | [numerical] §6 |
 
 ## 0. Conventions
 
@@ -107,7 +107,7 @@ a nondecreasing function of $C_{B1},C_{B3},C_{B5}$. This is constructor B's Miss
 - Constructor B's endpoint bound at $a=\frac2{p-2}$ came from (MT). By (0.1), $\Lambda^{r'}=X^{p'}\eta^{r'/(p-1)}$, so (MT) is (MS) weighted by $\eta^{r'/(p-1)}$. This weight is exactly what makes $\frac2{p-2}$ appear: (MS) is (MT) without the (B1) slack.
 - The proof uses only (B1) and $C_{MS}<\infty$.
 
-### 1.1 Sharpness of the threshold $\frac1{p-1}$ (C-3)
+### 1.1 The threshold $\frac1{p-1}$ (C-3)
 
 **Remark 3 [proved computation in the model; numerically confirmed].** For $a<\frac1{p-1}$, $K_a$ is not bounded by any locally bounded (for instance nondecreasing) function of $C_{B1},\dots,C_{B5}$.
 
@@ -374,7 +374,7 @@ Code is in `code_C/`; outputs were kept in `/tmp` and are summarized here.
      - For the final bound it is $\le0.36$, at $a\in\{\frac1{p-1}+0.05,\ \frac12(\frac1{p-1}+\frac2{p-2}),\ \frac2{p-2}\}$.
    - The 81 extremizers saved by constructor B's searches (`/tmp/cb_n004`, $p\in\{2.5,3,4,6\}$, depths 6–12): ratios $\le0.56$ (class) and $\le0.46$ (final).
    - No violation.
-2. **Sharpness family** (`code_C/spine_pack.py`): see Remark 3.
+2. **Threshold family** (`code_C/spine_pack.py`): see Remark 3.
 3. **The combinatorial steps of the M2 chain** (`code_C/check_chain.py`). Inputs:
    - 12 random cascades per $p\in\{2.5,3,4,6\}$ (depths 8–9), each tested at three intervals $R$;
    - the saved extremizers of depth $\le10$, tested at the root.

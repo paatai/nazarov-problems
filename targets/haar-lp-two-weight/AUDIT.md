@@ -74,7 +74,7 @@ Audited: `constructor_B.md` as of 2026-12-07 11:51 UTC, with `code_B/`. Full rep
 
 | Item | Verdict | Novelty |
 |---|---|---|
-| Theorem 1 (quadratic $A_p$ = maximal testing, $p>2$) with Lemma 1.2 | VALID | PARTLY KNOWN (routine; [w,v]_{p,p} already has a vector-valued $L^\infty$-testing characterization via Hänninen, arXiv 1404.6933, Thm 1.3) |
+| Theorem 1 (quadratic $A_p$ = maximal testing, $p>2$) with Lemma 1.2 | VALID | PARTLY KNOWN (routine; $[w,v]_{p,p}$ already has a vector-valued $L^\infty$-testing characterization via Hänninen, arXiv 1404.6933, Thm 1.3) |
 | Theorem 2, Lemma 2.1, Cor. 2.2 (uniform estimate ⇒ two-weight dyadic maximal bound, all $p$) | VALID | NEW AS FAR AS WE CAN TELL (Lemma 2.1 routine) |
 | Theorem 3 = M1 | VALID | NEW AS FAR AS WE CAN TELL |
 | Cor. 3.1 (for $p>2$: (b_p) suffices iff M2) | VALID WITH FIX (wording) | new reduction |
