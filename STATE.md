@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - weak-boundedness (N036): writer running (bc-71bb275c…).
-- haar-lp-two-weight (N004): paper written (16 pp.); paper audit 1 PASS WITH MINOR REVISIONS (06:14 PT; R1, R2 citation typos; O1–O7); audit 2 running (bc-bccce590…).
+- haar-lp-two-weight (N004): paper (16 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: label swaps in Lemmas 7.1, 8.2; abstract wording; citations); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
