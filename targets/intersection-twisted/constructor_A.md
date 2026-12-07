@@ -91,8 +91,10 @@ uniformly in $u$ ($\omega_g$ = modulus of continuity; $|tu+\sqrt{1-t^2}w-w|\le2|
 $(2\varepsilon)^{-1}\mathbf 1\{|\langle\theta,u\rangle|<\varepsilon\}$ is symmetric in $(u,\theta)$, so by Fubini
 $\int fG_\varepsilon=\int gF_\varepsilon$ with $F_\varepsilon$ defined symmetrically; let $\varepsilon\to0$. $\square$
 
-By monotone convergence the identity extends to non-negative bounded Borel $f,g$ (both sides are integrals of $f(u)g(\theta)$
-against the same measure on $\{u\perp\theta\}$, now known to be swap-invariant on continuous functions, hence as measures).
+Both sides of Lemma 2.2 are $\int f(u)g(\theta)\,d\mu_i(u,\theta)$ for the finite Borel measures $\mu_1$ (inner integral over
+$\theta\perp u$) and $\mu_2$ (its image under the swap) on $S^{n-1}\times S^{n-1}$; they agree on products of continuous functions,
+hence on $C(S^{n-1}\times S^{n-1})$ (Stone–Weierstrass) and as measures (Riesz). So the identity holds for all non-negative Borel
+$f,g$, the iterated integrals being computed by Tonelli.
 
 **Corollary 2.3** (Lutwak 1988, Lemma 8.9). $\tilde V_1(K,IL)=\tilde V_1(L,IK)$ for star bodies $K,L$.
 *Proof.* By §2.2, $\tilde V_1(K,IL)=\frac1{n(n-1)}\int f(u)\int_{S^{n-1}\cap u^\perp}g\,d\theta\,du$ with $f=\rho_K^{n-1}$,
@@ -120,8 +122,8 @@ $d_{BM}(IK,IL)\le d_{BM}(K,L)^{n-1}$.
 
 *Proof.* (a) $|I(AK)|=|\det A|^n|\det A^{-t}|\,|IK|=|\det A|^{n-1}|IK|$ and $|AK|^{n-1}=|\det A|^{n-1}|K|^{n-1}$.
 (b) By monotonicity and homogeneity, $|I(TL)|\le|I(bK)|=b^{n(n-1)}|IK|$ and $|TL|\ge a^n|K|$; with (a),
-$\beta(L)=\beta(TL)\le b^{n(n-1)}|IK|/(a^{n(n-1)}|K|^{n-1})$. Exchange the roles ($b^{-1}L'\subseteq\dots$) for the other
-direction. (c) $aK\subseteq TL\subseteq bK$ gives $a^{n-1}IK\subseteq I(TL)=|\det T|T^{-t}IL\subseteq b^{n-1}IK$. $\square$
+$\beta(L)=\beta(TL)\le b^{n(n-1)}|IK|/(a^{n(n-1)}|K|^{n-1})$. The hypothesis also reads $b^{-1}TL\subseteq K\subseteq a^{-1}TL$,
+so the same argument gives $\beta(K)\le(b/a)^{n(n-1)}\beta(TL)=(b/a)^{n(n-1)}\beta(L)$; take the infimum over $(a,b,T)$. (c) $aK\subseteq TL\subseteq bK$ gives $a^{n-1}IK\subseteq I(TL)=|\det T|T^{-t}IL\subseteq b^{n-1}IK$. $\square$
 
 ### 2.5 Reductions of the twisted equations (for orientation; R1–R4 of `NOTE.md`)
 (R1) $IK=TK\Rightarrow I^2K=I(TK)=|\det T|T^{-t}IK=|\det T|\,T^{-t}TK$. For $T=\lambda U$, $U\in O(n)$, $\lambda>0$:
@@ -171,12 +173,18 @@ Thus in (T2) the twist $R$ is automatically a symmetry of $K$; together with MSY
 $RAB_n=AB_n$, i.e. $A^{-1}RA\in O(n)$.
 
 ### 4.2 Which twists occur
-**Proposition 4.2.** Let $n\ge3$, $m\ge1$, $T\in GL(n)$. There is a star body $K$ with $I^mK=TK$ iff $T=\lambda A^{(-t)^m}VA^{-1}$
-for some $\lambda>0$, $A\in GL(n)$, $V\in O(n)$, i.e. $T=\lambda AVA^{-1}$ ($m$ even) or $T=\lambda A^{-t}VA^{-1}$ ($m$ odd); and then
-the solutions are exactly the ellipsoids $A'B_n$ for which $T$ has this form with $A=A'$. [proved modulo MSY]
+**Proposition 4.2.** Let $n\ge3$, $m\ge1$, $T\in GL(n)$. For $A\in GL(n)$ let $c_m(A)>0$ be defined by
+$I^m(AB_n)=c_m(A)\,A^{(-t)^m}B_n$. Then the star bodies $K$ with $I^mK=TK$ are exactly the ellipsoids $K=AB_n$ with
+$T=c_m(A)\,A^{(-t)^m}VA^{-1}$ for some $V\in O(n)$. Consequently a solution exists iff $T=\lambda A^{(-t)^m}VA^{-1}$ for some
+$\lambda>0$, $A\in GL(n)$, $V\in O(n)$, i.e. $T=\lambda AVA^{-1}$ ($m$ even) or $T=\lambda A^{-t}VA^{-1}$ ($m$ odd). [proved modulo MSY]
 
-*Proof.* By Theorem A, $K=AB_n$. By §2.1, $I^m(AB_n)=c_mA^{(-t)^m}B_n$ with $c_m>0$ (as $I^mB_n$ is a centred ball). So
-$I^mK=TK\iff c_mA^{(-t)^m}B_n=TAB_n\iff V:=c_m^{-1}(A^{(-t)^m})^{-1}TA$ maps $B_n$ onto $B_n$ $\iff V\in O(n)$. $\square$
+*Proof.* $c_m(A)$ exists by §2.1 ($I^m(AB_n)=c\,A^{(-t)^m}I^mB_n$ and $I^mB_n$ is a centred ball). By Theorem A every solution is
+$K=AB_n$, and $I^mK=TK\iff c_m(A)A^{(-t)^m}B_n=TAB_n\iff V:=c_m(A)^{-1}(A^{(-t)^m})^{-1}TA$ maps $B_n$ onto itself
+$\iff V\in O(n)$. For the existence statement, given $T=\lambda A^{(-t)^m}VA^{-1}$ replace $A$ by $sA$, $s>0$: by
+$I^m(sL)=s^{(n-1)^m}I^mL$ one gets $c_m(sA)=s^{(n-1)^m\mp1}c_m(A)$ ($-$ for $m$ even, $+$ for $m$ odd), while
+$(sA)^{(-t)^m}V(sA)^{-1}=s^{0}AVA^{-1}$ resp. $s^{-2}A^{-t}VA^{-1}$. In both cases
+$c_m(sA)(sA)^{(-t)^m}V(sA)^{-1}=s^{(n-1)^m-1}c_m(A)A^{(-t)^m}VA^{-1}$, and $(n-1)^m-1\ge1$, so $s$ can be chosen to make this
+equal to $T$. $\square$
 
 *Consequences.* (i) $m$ even: $T$ must be diagonalizable over $\mathbb C$ with all eigenvalues of modulus $|\det T|^{1/n}$
 (e.g. no solution for a Jordan block or a hyperbolic $T$). (ii) $m$ odd: the cosquare $T^{-t}T=AV^2A^{-1}$ must be similar to an
@@ -207,10 +215,11 @@ $\mathcal H_2$, contraction $\le9/(n+1)^2$ on $\mathcal H_{\ge4}$) up to unimodu
 
 **Theorem B.** Let $n\ge3$ and let $K\subset\mathbb R^n$ be an origin-symmetric convex body. Then
 $d_{BM}(I^jK,B_n)\to1$ as $j\to\infty$, and $\beta(I^jK)\uparrow\beta(B_n)$. More generally the conclusion holds for every star
-body $K$ some iterate $I^{j_0}K$ of which is a convex body. [proved modulo MSY, Busemann, John, Blaschke]
+body $K$ such that $I^{j_0}K$ is an origin-symmetric convex body for some $j_0\ge0$ (symmetry is automatic if $j_0\ge1$).
+[proved modulo MSY, Busemann, John, Blaschke]
 
-*Proof.* By [Busemann], $K_j=I^jK$ are origin-symmetric convex bodies for all $j\ge0$ (for the general statement, for
-$j\ge j_0$; $I^{j_0}K$ is origin-symmetric for $j_0\ge1$). By [John] choose $T_j$ with $B_n\subseteq L_j:=T_jK_j\subseteq\sqrt nB_n$.
+*Proof.* By [Busemann] and induction, $K_j=I^jK$ are origin-symmetric convex bodies for all $j\ge0$ (in the general statement,
+for $j\ge j_0$; discard the first $j_0$ terms). By [John] choose $T_j$ with $B_n\subseteq L_j:=T_jK_j\subseteq\sqrt nB_n$.
 
 *Step 1 (convergence of $\beta$).* By Lemma 1 and Lemma 2(a), $\beta_j:=\beta(K_j)=\beta(L_j)$ is non-decreasing; by Lemma 2(b)
 with $B_n\subseteq L_j\subseteq\sqrt nB_n$, $\beta_j\le n^{n(n-1)/2}\beta(B_n)$. So $\beta_j\to\beta_\infty<\infty$.
@@ -247,7 +256,7 @@ $d_{BM}(I^{j_k}K,B_n)\to1$. Take $k$ with $j_k\ge1$ and $d_{BM}(I^{j_k}K,B_n)<1+
 **Missing Lemma M.** For every star body $K\subset\mathbb R^n$, $n\ge3$, the orbit $([I^jK])_j$ has an accumulation point in
 $(\mathcal S_n,d_{BM})$.
 By Theorem C, Lemma M is equivalent to "$B_n$ attracts every star body in $\mathcal S_n$". Sufficient conditions:
-(a) some iterate $I^{j_0}K$ is linearly equivalent to a convex body (then Theorem B applies);
+(a) some iterate $I^{j_0}K$, $j_0\ge1$, is convex (then Theorem B applies);
 (b) $\sup_jd_{BM}(I^jK,B_n)<\infty$ together with equicontinuity of the normalized radial functions $\rho_{T_jI^jK}$ (Arzelà–Ascoli +
 Lemma 2). Under $\sup_jd_{BM}(I^jK,B_n)=:M<\infty$, equicontinuity should follow from the smoothing of $\mathcal R$ (gain of $\frac{n-2}2$
 Sobolev derivatives per step, $L^\infty$ bounds from $M$, Moser/Kato–Ponce for the power $\rho^{n-1}$, bounded linear

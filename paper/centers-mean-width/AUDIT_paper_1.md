@@ -274,3 +274,38 @@ over- or underfull box, 18 pages, and unchanged metadata (Author "Curated by Paa
 **PASS WITH MINOR REVISIONS** — required R1 (abstract: bodies of revolution are sharp only along the axis), R2 (Lemma 4.1:
 "may well be known"), R3 (characterization of the Steiner point: cite Shephard 1968 and Schneider 1971, not Shephard 1966;
 fix the pinpoint in Schneider's book; add the [Sh68] entry); optional O1–O8.
+
+## Re-review (round 1)
+Audited: `main.tex` md5 9533aa7797033bf5b4ed049f94cb81bc and `main.pdf` md5 d36da2c1c73c5c8b0f3c8ac5d0af05c8, compared with the
+pre-round source `/tmp/cmw_before_rev.tex` (md5 303a5e5b47353d2ece54295897500d4a). The diff consists of 11 changed lines (48,
+81, 157, 213, 216, 356, 377, 706, 772, 774, 785) and 3 added lines (the [Sh68] entry). All of them are listed in Round 1 of
+`REVISIONS.md`; nothing else changed. Scratch: `/tmp/cmw_audit1/build_r1/`.
+
+Inserted text:
+- Abstract: my R1 verbatim, and my O1 ("the question whether"). Correct.
+- §1.2: my R3 verbatim, with the [Sh68] entry as proposed. I re-checked [Sh66, formula (5)] against the source: Lemma (4),
+  formula (5) is the vertex formula s(P) = Σ_j v_j ψ(F_j^0, P), with ψ the external angle, i.e. σ(N(P, v)). Correct.
+- §1.6: my R2 verbatim, with "parts (i) and (iv) and the lower bound in (ii) of Theorem 1.2". Correct: the upper bound
+  B_d ≤ 1 is the trivial one, and the sentence agrees with §4 of `audit_hostile.md`.
+- Line 157 and the title of Proposition 3.4 ("supremum of the peak times"; "the peak times"). Remark 3.5 ("involves the
+  supremum of the peak times over all directions, not their average"). Correct: Proposition 4.3 gives c_1 ≥ T/d, and no
+  averaged centroid bound is available.
+- Line 213 ("the perimeter bound of Theorem A in strict form"). Correct: Theorem 1.4(ii) with M_2 = π/12 gives
+  |c(∂K) − c(K)| < perimeter/12, while Theorem A gives ≤.
+- Proof of Proposition 7.3 ("the latter tends to |f_d(ℓ)|, and |f_d(ℓ)| = f_d(ℓ) because I_1² ≤ I_0I_2 by the
+  Cauchy–Schwarz inequality"). Correct: ⟨c(K_ε), e_1⟩ = I_2/I_1 and ⟨c(∂K_ε), e_1⟩ → I_1/I_0, so the limit is |f_d(ℓ)|;
+  f_d(ℓ) = (I_0I_2 − I_1²)/(I_0I_1) ≥ 0 by Cauchy–Schwarz applied to ℓ^{(d−2)/2} and tℓ^{(d−2)/2}.
+- Proposition 7.5(d): t_Σ is used both in the definition and in the display, and no t̄ is left. Line 785 ("the bodies that
+  approach the supremum in Theorem 1.4") is correct, since the supremum is not attained.
+
+Build and PDF:
+- Three `pdflatex` passes on a scratch copy all exit with code 0. The log has no warning, no undefined reference or
+  citation, no over- or underfull box and no rerun request. The output has 18 pages.
+- The committed PDF has the same size as the rebuild (477 367 bytes) and identical `pdftotext -layout` output. All 62
+  differing bytes lie inside the CreationDate, ModDate and ID entries, so the committed PDF matches the source.
+- Metadata: Author "Curated by Paata Ivanisvili", empty Creator and Producer, no XMP stream, no TeX-engine banner. The title
+  is unchanged.
+- Unchanged: the author line (line 38), the `\hypersetup` line (line 5), and the acknowledgment sentence (lines 817–818),
+  which is still the last text before the bibliography.
+
+**Verdict (round 1): PASS.**

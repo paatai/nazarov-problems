@@ -354,3 +354,52 @@ three passes, refresh `main.pdf` and the md5s in `STATUS.md`, and apply R1's wor
 **PASS WITH MINOR REVISIONS** — required: R1 (abstract, bodies of revolution), R2 (f_d(ℓ) ≥ 0 in Proposition 7.3), R3
 (folklore caveat for Lemma 4.1), R4 (citation sentence for the characterization of the Steiner point). Optional: O1–O9. No
 mathematical error found. All 11 "beyond" items are valid. Conditional labels, F1–F3, numerics and the build all pass.
+
+## Re-review (round 1)
+
+Checked 2026-12-07 19:15 UTC against `REVISIONS.md`, Round 1.
+- Pre-round source: /tmp/cmw_before_rev.tex, md5 303a5e5b47353d2ece54295897500d4a.
+- New files (md5s confirmed): `main.tex` 9533aa7797033bf5b4ed049f94cb81bc and `main.pdf` d36da2c1c73c5c8b0f3c8ac5d0af05c8.
+- `AUDIT_paper_1.md` was not read.
+
+**Diff against the pre-round source.** Only lines 48, 81, 157, 213, 216, 356, 377, 706, 772, 774 and 785 change, plus the new
+entry `\bibitem{Sh68}`. Nothing else changes.
+
+**Merges.**
+1. Abstract, line 48 (auditor 1's R1). Correct: Theorem 1.3 gives the inequality for every u and sharpness along the axis
+   (frusta F_n). This resolves my R1. "We reduce the question whether …" is also fine.
+2. §1.6, line 216 (auditor 1's R2 with my O4). Lemma 4.1 is moved out of the list of new results with "we have not found it in
+   the literature, but it may well be known". This is consistent with audit_hostile §4 ("likely folklore") and resolves my R3.
+   O4 is applied verbatim.
+3. §1.2, line 81 (auditor 1's R3 instead of my R4). **Confirmed, no objection.** It is more accurate than my R4, which it
+   supersedes.
+   - [Sh66, formula (5)]: checked in the text of Shephard's paper. Lemma (4), formula (5), is s(P) = Σ_j v_j ψ(F_j°, P),
+     where ψ is the external angle at the vertex (the normalized measure of the unit normals of the supporting hyperplanes
+     that meet P exactly at that vertex). This is the paper's s(P) = Σ_v σ(N(P,v)) v.
+   - [Sh68]: J. London Math. Soc. 43 (1968), no. 1, 439–444 (Crossref, DOI 10.1112/jlms/s1-43.1.439; zbMATH 0162.25801);
+     the entry matches. On content, Schneider's introduction to *Equivariant endomorphisms of the space of convex bodies*
+     (Trans. Amer. Math. Soc. 194 (1974)) says: "If f … is an additive, continuous, and motion-equivariant map, then f = s.
+     This has been proved, for d = 2, by Shephard [this paper], and for general d by Schneider [Sch71]." So [Sh68, Sch71] is
+     the right attribution.
+   - [Sch, Section 1.7] and [Sch, Section 5.4] cite only what those sections contain (checked in round 0).
+4. Proof of Proposition 7.3, line 706: my R2 verbatim.
+
+**Optional changes.** All are accurate, and no "largest peak time" or "\bar t" is left:
+- my O1 (line 377), O2 (lines 772 and 774) and O3 (line 785) verbatim;
+- my O5 merged with auditor 1's O3 (line 213, "in strict form");
+- auditor 1's O1 (abstract);
+- auditor 1's O2 (line 157 and the title of Proposition 3.4), consistent with T = sup τ(ω).
+
+**Build.**
+- Three pdflatex passes in a fresh scratch copy: exit 0. The final log has no warnings, no undefined references or citations
+  and no overfull or underfull boxes. 18 pages.
+- The fresh PDF has the same size as the committed one (477367 bytes). After the CreationDate, ModDate and /ID entries are
+  removed, the two files are byte-identical. The extracted text is identical, so the committed `main.pdf` matches the source.
+
+**Metadata, author line, acknowledgment.**
+- Unchanged: Title, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+- `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor` are unchanged.
+- The prescribed acknowledgment line is unchanged and still directly before the bibliography. The PDF text names no other
+  company, product or agent.
+
+**Verdict (round 1): PASS.**

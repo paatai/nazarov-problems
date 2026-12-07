@@ -147,8 +147,6 @@ Both scripts run single-threaded (thread counts of the linear-algebra backend se
   - Proposition 4.4 (E1–E3) and n_*(G), Corollary 4.5, Proposition 4.8, Corollary 4.9.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R3); revised in round 1 (see `REVISIONS.md`): current
-`main.tex` md5 f81b998390fdf66ea031b1971e4ecbe0, `main.pdf` md5 48053ab65985d50d79e9817c9150e933 (17 pp.). Literature correction: the
-unconditional bound stated without proof in [GN19, §8.5] is now cited (§1.3, §5.5, Problem 7.3); the novelty statements (item 6 above) are
-amended accordingly. Re-review round 1: audit 2 PASS; audit 1 asked for one digit in §6 (3.1662866 → 3.1662865), applied in round 2
-(`main.tex` md5 fb3c4b63b1cc60b17208c67b5341ffef, `main.pdf` md5 79c8dc8e4750c812f54e2cbb04007abe); audit 1's confirmation running.
+**FINAL** (passed two independent paper audits; audit 2 PASS on round 1, audit 1 PASS on round 2 — the only round-2 change is the digit
+it asked for; main.tex md5 fb3c4b63…, main.pdf md5 79c8dc8e…, 17 pp.). All required changes of both audits are applied (see `REVISIONS.md`),
+including the literature correction [GN19, §8.5]. Marked final 2026-12-07 11:13 PT.

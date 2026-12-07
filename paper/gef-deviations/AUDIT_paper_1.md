@@ -430,3 +430,19 @@ acknowledgment sentence is unchanged and still directly precedes the bibliograph
 longer called the only unconditional estimate, and at t = cr³ only the matching lower bound and the constants are claimed as new.
 
 RE-REVIEW VERDICT (round 1): one remaining change. In §6, replace `$L^2>3.1662866\ldots$` by `$L^2>3.1662865\ldots$` (the threshold is 3.16628655…). Everything else passes.
+
+## Re-review (round 2)
+Checked 2026-12-07, 19:12–19:13 UTC. New `main.tex` md5 fb3c4b63b1cc60b17208c67b5341ffef and `main.pdf` md5
+79c8dc8e4750c812f54e2cbb04007abe (both confirmed). The pre-round source `/tmp/gd_before_rr1.tex` has md5 f81b9983…, the round-1 version.
+
+- **Diff.** The only change is the digit on line 730: `$L^2>3.1662866\ldots$` became `$L^2>3.1662865\ldots$`. Applying exactly
+  that replacement to the pre-round source reproduces the new `main.tex` byte for byte. The new value is a correct truncation of
+  3.16628655129571…
+- **Build.** I built a scratch copy with three `pdflatex` passes. Each exited 0, and the log has no warnings, no undefined references
+  and no overfull or underfull boxes; 17 pages.
+- **PDF.** The committed PDF matches the source: `pdftotext` output is identical, the size is the same (506432 bytes), and 66 bytes
+  differ (dates and the document ID). Its text differs from the round-1 PDF only in this digit.
+- **Metadata.** Unchanged: Title, Author "Curated by Paata Ivanisvili", empty Creator and Producer, and the same `\author` and
+  `pdfauthor` lines.
+
+RE-REVIEW VERDICT (round 2): PASS.
