@@ -79,7 +79,7 @@ audits.
 | Cor 7.6 | q = 3, golden α: I_1 = P_2(α) = 2.5183… > 2, so the AN constant fails for four complex points | BEYOND (blind's elementary remark; not hostile-checked) |
 | Lemma 7.7 | Zeckendorf count is subadditive (rewriting rules; termination by lexicographic order) | blind (Lemma Z); written termination argument BEYOND |
 | Prop 7.8 | Under (H): I_1(y) ≥ ρ^{z(q−1)}; q = F_m: ≥ ρ^{−1/2}q^{log ρ/(2 log φ)} | blind (Prop. 5.1), conditional on (H); explicit power BEYOND |
-| Remark 7.9 | (H) with ρ ≈ 1.13 from Hauke (N ≥ 22: decomposition (28)–(32), minorant (49), proof of (54), Thm 2(ii)); N ≤ 21 finite check | blind's reading; re-checked against the arXiv v1 text; computer-assisted part not re-verified |
+| Remark 7.9 | (H) with ρ = ρ_H = min{P(−0.19), P(0.3)} ≈ 1.13 from Hauke (N ≥ 22: decomposition (28)–(32), minorant (49), proof of (54), Thm 2(ii)); N ≤ 21 finite check | blind's reading; re-checked against the arXiv v1 text; computer-assisted part not re-verified |
 | Remark 7.10 | Numerics: log I_1 = 4.021, 6.247, 8.004, 8.882 at q−1 = 88, 986, 6764, 17710; ratio 0.89–0.91; Zeckendorf-optimal compositions; min P_N^{1/z(N)} = P_1 for N ≤ 10⁵ | numerical evidence (reproduced by `code/checks.py`) |
 | §8, Table 1 | Lebesgue constants of discrete Leja/τ-Leja sequences; \|Q(a)\| ∈ [0.70, 7.55]; random checks of (3.1) and of the antipodal transfer | numerical evidence (`code/`) |
 | §9 | Problems 9.1–9.5 | open |
@@ -102,9 +102,9 @@ audits.
 9. Corollary 7.6: I_1(y_0,…,y_3) = min(P_2, P_1²) = P_2(α) = 2.5183… > 2.
 10. Lemma 7.7 (rewriting rules, termination by lexicographic order of multiplicities) and Proposition 7.8's explicit lower bound
     ρ^{−1/2}q^{log ρ/(2 log φ)} along q = F_m. This uses z(F_m − 1) = ⌊m/2⌋ and F_m ≤ φ^m.
-11. Remark 7.9: the reading of Hauke. N ≥ 22 is the standing assumption of [Ha, §3], with N < 21 checked there by explicit computation. The
-    shifted factors are ≥ min{P(−0.19), P(0.3)} ≈ 1.13, and min_N P_N = P_1. Hence P_N(α) ≥ 1.13^{z(N)} for N ≥ 22, plus the finite
-    check for N ≤ 21.
+11. Remark 7.9: the reading of Hauke. N ≥ 22 is the standing assumption of [Ha, §3], with N < 21 checked there by explicit computation.
+    The shifted factors are ≥ ρ_H = min{P(−0.19), P(0.3)} ≈ 1.13 (definition (27), shifts (31)–(32), minorant (49)), and
+    min_N P_N = P_1 (Theorem 2(ii)). Hence P_N(α) ≥ P_1(α)ρ_H^{z(N)−1} ≥ ρ_H^{z(N)} for N ≥ 22; the finite check covers N ≤ 21.
 12. Remark 5.4 (Cantor subset of an arc; bi-Lipschitz invariance with constant γℓ/L) and Remark 5.5 (conditional exponent (1+s)κ).
 13. Remark 2.5: the arithmetic 1 + 2γ* ≈ 2.261 and 1 + 4γ* ≈ 3.522 (conditional on [Po]).
 

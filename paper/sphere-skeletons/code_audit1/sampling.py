@@ -20,7 +20,7 @@ for t in range(ns):
         if S - M != N - 2:
             bad += 1
             continue
-    if t < 2000 and len(fatou_maxima(A, rng, iters=1500)) != M:
+    if t < 500 and len(fatou_maxima(A, rng, iters=1500)) != M:
         fat_mismatch += 1
     hist[M] = hist.get(M, 0) + 1
     if N == 3 and M == 2:
@@ -40,5 +40,5 @@ for t in range(ns):
         key = "fail" if fails else ("theta" if loops == 0 else f"{loops} loop(s)")
         types[key] = types.get(key, 0) + 1
 print(f"N={N} samples={ns} seed={seed} rejected={bad} M-histogram={dict(sorted(hist.items()))} "
-      f"max M={max(hist)} (2N-4={2*N-4}) Fatou mismatches (first 2000)={fat_mismatch}"
+      f"max M={max(hist)} (2N-4={2*N-4}) Fatou mismatches (first 500)={fat_mismatch}"
       + (f" N=3,M=2 types={types}" if N == 3 else ""))

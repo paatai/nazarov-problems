@@ -96,7 +96,7 @@ with $A_\tau,C_\tau$ depending only on $\tau$? In particular, is $\Lambda_n=O(n^
 \end{question}
 
 \subsection{Results}\label{sec:intro-results}
-We answer Question~\ref{q:main} affirmatively for all regular compact subsets of circles, and we answer its second part affirmatively for Leja sequences ($\tau=1$) of the closed disc with an arbitrary starting point. Let $S=\{|z-c|=r\}$ be a circle. For $x\in S$ we call $x^*=2c-x$ the \emph{antipode} of $x$, and for a compact set $K\subset S$ we put
+We answer Question~\ref{q:main} affirmatively for all regular compact subsets of circles. For Leja sequences ($\tau=1$) of the closed disc with an arbitrary starting point we obtain $\Lambda_n=O(n^A)$, with an exponent $A$ that depends on the starting point. Let $S=\{|z-c|=r\}$ be a circle. For $x\in S$ we call $x^*=2c-x$ the \emph{antipode} of $x$, and for a compact set $K\subset S$ we put
 \begin{equation}\label{eq:dstar}
 d^*(K)=\min_{x\in K}\dist(x^*,K).
 \end{equation}
@@ -498,7 +498,7 @@ If moreover $G(\delta)\le M\delta^\beta$ for $\delta\le\delta_0$ (for instance i
 \end{proposition}
 
 \begin{proof}
-Let $\Delta=\tau\delta e^{-nG(\delta)}$ and $x\in K$ not a node. For $k\le n-2$ the configuration $(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl} with $D=\diam(K)\ge\Delta$, by Lemma~\ref{lem:R2}, so $|L_{k,n}(x)|\le C(\diam(K)/\Delta)^A$ by Lemma~\ref{lem:R1}. For $k=n-1$, $|L_{n-1,n}(x)|\le\tau^{-1}$. Since $\diam(K)/\Delta\ge1$, every term is at most $\max(C,\tau^{-1})(\diam(K)/\Delta)^A$; summing over $k$ gives the first claim, and $\delta=n^{-1/\beta}$ gives the second.
+Let $\Delta=\tau\delta e^{-nG(\delta)}$. At a node $\sum_k|L_{k,n}|=1$, which is at most the claimed bound; let $x\in K$ not be a node. For $k\le n-2$ the configuration $(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl} with $D=\diam(K)\ge\Delta$, by Lemma~\ref{lem:R2}, so $|L_{k,n}(x)|\le C(\diam(K)/\Delta)^A$ by Lemma~\ref{lem:R1}. For $k=n-1$, $|L_{n-1,n}(x)|\le\tau^{-1}$. Since $\diam(K)/\Delta\ge1$, every term is at most $\max(C,\tau^{-1})(\diam(K)/\Delta)^A$; summing over $k$ gives the first claim, and $\delta=n^{-1/\beta}$ gives the second.
 \end{proof}
 
 In particular, if $\mathrm{CKL}_{\rm sep}(\tau;A_\tau,C_\tau)$ holds for every $\tau\in(0,1]$, then Question~\ref{q:main} has a positive answer for every regular compact $K\subset\C$, and $\Lambda_n=O(n^{1+A_\tau/\beta})$ for every uniformly perfect compact $K\subset\C$. Since $q$ mutually separated points cannot be packed too densely, the dependence on $q$ that one might expect in a planar Key Lemma is harmless:
@@ -577,7 +577,7 @@ For a composition $(\ell_1,\dots,\ell_s)$ of $q-1$, concatenating the Zeckendorf
 \end{proof}
 
 \begin{remark}[On the hypothesis (H)]\label{rem:H}
-As far as we can tell, (H) follows from the work of Hauke \cite[\S\S2.2, 2.3 and 3]{Ha} as follows. In \cite{Ha} the number $\alpha=[0;1,1,\dots]$ is denoted $\phi$, and Fibonacci numbers are indexed by $F'_1=F'_2=1$. Let $N\ge22$, and let $N=F'_n+F'_{n_k}+\dots+F'_{n_1}$ be its Zeckendorf representation, so that $k=z(N)-1$. Then $P_N(\alpha)=P_{F'_n}(\alpha)\prod_{i=1}^kP_{F'_{n_i}}(\alpha,\eps_i)$, with shifted products $P_F(\alpha,\eps)=\prod_{r=1}^F2|\sin(\pi(r\alpha\pm\eps/F))|$ and shifts $\eps_i\in(-0.19,0.3)$ \cite[(28)--(32)]{Ha}. Each shifted factor is at least $\min\{P(-0.19),P(0.3)\}$, where $P$ is an explicitly computable minorant \cite[(49)]{Ha}, and a numerical evaluation gives $\min\{P(-0.19),P(0.3)\}\approx1.13$ \cite[\S3, proof of (54)]{Ha}. Moreover $\min_{N\ge1}P_N(\alpha)=P_1(\alpha)\approx1.864$ \cite[Theorem~2(ii)]{Ha}, which bounds the factor $P_{F'_n}(\alpha)$. Hence $P_N(\alpha)\ge1.864\cdot1.13^{z(N)-1}\ge1.13^{z(N)}$ for $N\ge22$. (Hauke treats $N<21$ by explicit computation \cite[\S3]{Ha}.) For $N\le21$, (H) with $\rho=1.13$ is a finite computation; in $50$-digit arithmetic we find $\min_{1\le N\le21}P_N(\alpha)^{1/z(N)}=P_1(\alpha)=1.864\ldots$ (\texttt{code/checks.py}). We have not re-verified the computer-assisted part of \cite{Ha}, and Proposition~\ref{prop:unbounded} is therefore conditional on it. With $\rho\approx1.13$ the lower bound of Proposition~\ref{prop:unbounded} is of order $q^{0.127}$.
+As far as we can tell, (H) follows from the work of Hauke \cite[\S\S2.2, 2.3 and 3]{Ha} as follows. In \cite{Ha} the number $\alpha=[0;1,1,\dots]$ is denoted $\phi$, and Fibonacci numbers are indexed by $F'_1=F'_2=1$. Let $N\ge22$, and let $N=F'_n+F'_{n_k}+\dots+F'_{n_1}$ be its Zeckendorf representation, so that $k=z(N)-1$. Then $P_N(\alpha)=P_{F'_n}(\alpha)\prod_{i=1}^kP_{F'_{n_i}}(\alpha,\eps_i)$, with shifted products $P_F(\alpha,\eps)=\prod_{r=1}^F2|\sin(\pi(r\alpha\pm\eps/F))|$ and shifts $\eps_i\in(-0.19,0.3)$ \cite[(28)--(32)]{Ha}. Each shifted factor is at least $\rho_H=\min\{P(-0.19),P(0.3)\}$, where $P$ is an explicitly computable minorant \cite[(49)]{Ha}, and a numerical evaluation gives $\rho_H\approx1.13$ \cite[\S3, proof of (54)]{Ha}. Moreover $\min_{N\ge1}P_N(\alpha)=P_1(\alpha)=1.864\ldots$ \cite[Theorem~2(ii)]{Ha}, which bounds the factor $P_{F'_n}(\alpha)$. Hence $P_N(\alpha)\ge P_1(\alpha)\rho_H^{z(N)-1}\ge\rho_H^{z(N)}$ for $N\ge22$, since $P_1(\alpha)>\rho_H$. (Hauke treats $N<21$ by explicit computation \cite[\S3]{Ha}.) For $N\le21$, (H) with $\rho=\rho_H$ is a finite computation; in $50$-digit arithmetic we find $\min_{1\le N\le21}P_N(\alpha)^{1/z(N)}=P_1(\alpha)=1.864\ldots>\rho_H$ (\texttt{code/checks.py}). Thus (H) holds with $\rho=\rho_H$. We have not re-verified the computer-assisted part of \cite{Ha}, and Proposition~\ref{prop:unbounded} is therefore conditional on it. With $\rho=\rho_H\approx1.13$ the lower bound of Proposition~\ref{prop:unbounded} is of order $q^{0.127}$.
 \end{remark}
 
 \begin{remark}[Numerical evidence]\label{rem:golden-num}
@@ -615,7 +615,7 @@ two unit discs centred at $\pm1.5$, Leja & $8.77$ & $20.92$ & $32.82$ & $48.29$\
 
 \emph{Theorem~\ref{thm:C}.} For discrete Leja sequences of $\Dbar$ started at $a\in\{0.3,0.7,0.9\}$ and $n\in\{16,33,64\}$, the quantity $|Q(a)|=\prod_{j=1}^{n-1}|a-x_j|$ lies in $[0.70,7.55]$, and the inequality of Theorem~\ref{thm:C}(ii) holds with a large margin (\texttt{code/checks.txt}).
 
-\emph{The M\"obius transfer.} For $300$ random configurations on random circles with $1\le q\le9$, and with $\varphi=\varphi_{y_0^*}$, a brute-force evaluation over all switching sequences reproduces \eqref{eq:mobius} up to $5\cdot10^{-13}$ in logarithmic scale and confirms $I_\tau(y)\le I_\tau(\varphi_{y_0^*}(y))$ for $\tau\in\{1,0.7,0.4\}$, up to rounding.
+\emph{The M\"obius transfer.} For $300$ random configurations on random circles with $1\le q\le9$, and with $\varphi=\varphi_{y_0^*}$, a brute-force evaluation over all switching sequences reproduces \eqref{eq:mobius} with an error below $6\cdot10^{-13}$ in logarithmic scale and confirms $I_\tau(y)\le I_\tau(\varphi_{y_0^*}(y))$ for $\tau\in\{1,0.7,0.4\}$, up to rounding.
 
 \section{Open problems}\label{sec:open}
 
@@ -669,7 +669,7 @@ M.~A.~Chkifa, \emph{On the Lebesgue constant of Leja sequences for the complex u
 \bibitem[Ch15]{Ch15}
 M.~A.~Chkifa, \emph{New bounds on the Lebesgue constants of Leja sequences on the unit disc and on $\Re$-Leja sequences}, preprint, arXiv:1503.01731, 2015.
 
-\bibitem[Ha22]{Ha}
+\bibitem[Ha21]{Ha}
 M.~Hauke, \emph{On extreme values for the Sudler product of quadratic irrationals}, preprint, arXiv:2111.12974v1, 2021. Section and equation numbers refer to this version.
 
 \bibitem[Ir14]{Ir}
