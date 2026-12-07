@@ -1,0 +1,4 @@
+ex S n=2 L=3 R=2: int_[0,1) M >= 0.3994, outside >= 0.6259, int_R M >= 1.0253;  max M = 0.5000
+   Prop. 2.7 bound (L=3, (1,1)): 4.0589
+ex H n=2 L=3 R=2: int_[0,1) M >= 0.4442, outside >= 0.6260, int_R M >= 1.0701;  max M = 0.5000
+   Prop. 2.7 bound (L=3, (1,1)): 4.0589

@@ -13,9 +13,10 @@ Every claim is tagged. "New" means: not in [BN], [NSV], [DT] as far as we know (
 | A3 | Jensen barrier: every (Lin) derivation outputs at most μ(A_δ)^δ. Hence no (Lin) derivation gives (K_κ) for any κ ∈ (0,1], in particular not (1.3); the loss is strict at every configuration with 0 < μ(A_δ) < 1 | [proved] | new (simple) |
 | A4 | κ < 0: the gamma (Laplace) mixture V^{−(m+1)} = Γ(m+1)^{−1}∫ s^m e^{−sV} ds, m = −1/κ, is lossless at the model ν_κ (each (LC) input and the mixing step are equalities) | [proved] | new |
 | A5 | The naive mixture lemma (Lemma M of NOTE) is false: V = 1+|x|, κ = −1, δ = ½, b = −2 gives √2(π+2)/8 < 10/11 | [proved] (closed form) | new |
-| A6 | Lemma M′ (Lemma M under the extra hypothesis "V nondecreasing on (b,β)") | [numerical] (675 cases, equality only at the model) | — |
+| A6 | Lemma M′ (Lemma M under the extra hypothesis "V nondecreasing on (b,β)") | [numerical] (675 structured + 36 255 random cases, no failure, equality only at the model) | — |
 | A7 | Theorem: for κ < 0 and n = 1, (K_κ) follows in class (1D+) from (LC) for the log-concave measures e^{−sV}, by the gamma mixture | [conditional on Lemma M′] | new |
 | A8 | Push in dimension one: core transfer for all A forces T affine (then Push ⊂ Cyl) | [proved] by citation of [DT, Prop. 8.3] (hostile-checked only) | — |
+| A9 | Lemma M′ does not follow from Hölder in s with any coupling (the sufficient condition (Q) of §7 fails) | [proved] reduction, [numerical] failure of (Q) | new |
 
 Main conclusion for the question as asked (κ = 1/n): within (Cyl), (Lin), (Push) the answer is **no** (A2, A3, A8). The
 obstruction is Jensen's inequality for the concave map u ↦ u^δ, combined with the direction of the mixture relations between
@@ -203,6 +204,17 @@ increasing) — a bathtub against the κ-model, i.e. a circular step in the sens
    λ(v) = |{x > b : V(x) ≤ v}| are concave in v (sublevel sets of a convex function), λ vanishing below V(b); the model is
    Λ, λ affine. Lemma M′ says that, for fixed G(b), the model minimizes E_π[G_S(b)^δ]; a sufficient condition is the convex
    order G_S(b) ≤_cx G^{model}_S(b) (S ~ π, resp. Gamma(m,1)). Not yet tested.
+   *Symmetric form [proved, algebra].* Since E_π[G_S(b)^δ] = ∫ s^m T^δ Z^{1−δ} ds / (Γ(m+1)Z_μ), Lemma M′ is the reverse
+   Hölder inequality ∫_0^∞ (s^mT)^δ (s^mZ)^{1−δ} ds ≥ M_{−1/m}(∫ s^mT, ∫ s^mZ; δ), with equality for the model.
+   *The Hölder route is insufficient [proved reduction + numerical].* For bounded K, Hölder's inequality in v for each s gives
+   T(s)^δ Z(s)^{1−δ} ≥ R^δ|K|^{1−δ} E_γ[e^{−s(δV_1+(1−δ)V_0)}] for every coupling γ of the normalized laws of V on (b,β) and
+   on K (R = β − b); integrating in s, Lemma M′ follows from
+   (Q) R^δ|K|^{1−δ} ∫_0^1 (δ a(u) + (1−δ) c(u))^{−(m+1)} du ≥ M_{−1/m}(∫_b^β V^{−(m+1)}, ∫_K V^{−(m+1)}; δ),
+   a(u) = V(b+uR), c = increasing rearrangement of V on K (rescaled to (0,1)); the comonotone coupling is the best one
+   because (v_1,v_0) ↦ (δv_1+(1−δ)v_0)^{−(m+1)} is supermodular. (Q) is asymptotically an equality for truncated models, but
+   it fails in 3 872 of 36 000 random piecewise-linear cases on (0,1) (`code_A/lemmaQ.py`, worst relative defect −0.83). So
+   Lemma M′ is not a consequence of Hölder in s plus a one-dimensional inequality for quantile functions; a proof must keep
+   the joint structure of T and Z.
 2. For κ > 0 (the question as asked): derivations outside (Lin) — nonlinear use of (LC) (measure chosen depending on A),
    applications to products, extensions K ⊂ K′, or other sets built from A. No construction known; the natural candidates
    (tensor powers, extensions) lose in δ or create spill-over of B^δ outside K (NOTE §5).

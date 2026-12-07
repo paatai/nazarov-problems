@@ -255,7 +255,7 @@ We also use two elementary consequences.
 
 \begin{itemize}
 \item[(H4)] If $F\in H^2$ and $F^*=A+iB$ with $A,B$ real, then $A=-\Ht B+\operatorname{Re}F(0)$. Indeed, $\widehat{F^*}(k)=0$ for $k<0$ and $A,B$ are real, so $\hat A(k)=\frac12\widehat{F^*}(k)=i\hat B(k)$ for $k>0$ and $\hat A(k)=\frac12\overline{\widehat{F^*}(-k)}=-i\hat B(k)$ for $k<0$; thus $\hat A(k)=i\sgn(k)\hat B(k)=-\widehat{\Ht B}(k)$ for $k\ne0$, and $\hat A(0)=\operatorname{Re}\widehat{F^*}(0)=\operatorname{Re}F(0)$.
-\item[(H5)] If $F\in H^2$ and $\omega:\D\to\D$ is analytic, then $F\circ\omega\in H^2$. Indeed, by (H1), Cauchy--Schwarz and $\int P_z=1$, $|F(z)|^2\le P[|F^*|^2](z)=:h(z)$ for $z\in\D$. The function $h$ is positive and harmonic, hence the real part of an analytic function in $\D$, so $h\circ\omega$ is harmonic, and the mean value property gives $\int|F(\omega(re^{2\pi ix}))|^2dx\le\int h(\omega(re^{2\pi ix}))\,dx=h(\omega(0))\le\frac{1+|\omega(0)|}{1-|\omega(0)|}\|F^*\|_2^2$ for $0<r<1$. By (H1), $F\circ\omega\in H^2$.
+\item[(H5)] If $F\in H^2$ and $\omega:\D\to\D$ is analytic, then $F\circ\omega\in H^2$. Indeed, by (H1), Cauchy--Schwarz and $\int P_z=1$, $|F(z)|^2\le P[|F^*|^2](z)=:h(z)$ for $z\in\D$. The function $h$ is positive and harmonic, hence the real part of an analytic function in $\D$, so $h\circ\omega$ is harmonic, and the mean value property gives $\int|F(\omega(re^{2\pi ix}))|^2dx\le\int h(\omega(re^{2\pi ix}))\,dx=h(\omega(0))\le\frac{1+|\omega(0)|}{1-|\omega(0)|}\|F^*\|_2^2$ for $0<r<1$. If $F\circ\omega=\sum_nd_nz^n$, the left side equals $\sum_n|d_n|^2r^{2n}$ by Parseval's identity, so $\sum_n|d_n|^2<\infty$ and $F\circ\omega\in H^2$.
 \end{itemize}
 
 \subsection{Two lemmas on distributional solutions}\label{sec:traces}

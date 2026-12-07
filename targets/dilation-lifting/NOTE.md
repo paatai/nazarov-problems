@@ -109,6 +109,7 @@ arguments. We fix the following classes; claims must say which.
 | C3 | Jensen barrier: every Lin derivation outputs at most μ(A_δ)^δ; hence no Lin derivation of (K_κ), κ ∈ (0,1] (in particular of (1.3)); strict loss whenever 0 < μ(A_δ) < 1 | [proved] (constructor_A Prop. 3.1, Cor. 3.2) |
 | C4 | Push, n = N = 1, C² increasing diffeomorphisms: core transfer for all A forces T affine (hence Push ⊂ Cyl, neutral) | [proved] by citation of [DT Prop. 8.3]; n ≥ 2 not claimed |
 | C5 | Lemma M as stated in §2 | [failed] (exact counterexample, constructor_A §4) |
-| C5′ | Lemma M′ (V nondecreasing on (b,β)) | [numerical] (675 cases, constructor_A §5) |
+| C5′ | Lemma M′ (V nondecreasing on (b,β)) | [numerical] (675 structured + 36 255 random cases, constructor_A §5) |
 | C5″ | (K_κ), κ < 0, n = 1, derived in class (1D+) from (LC) via the gamma mixture | [conditional on Lemma M′] (constructor_A Thm 5.1) |
 | C6 | Gamma mixture is lossless at the model ν_κ, κ < 0 | [proved] (constructor_A Prop. 4.1) |
+| C7 | Hölder in s + comonotone coupling (condition (Q)) does not prove Lemma M′ | [numerical] (constructor_A §7) |
