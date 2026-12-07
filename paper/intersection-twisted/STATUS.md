@@ -178,4 +178,4 @@ of the paper is taken from them.
   - Table 2 and the statements in §8.2 match the output.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Awaiting two independent paper audits** (running: auditor 1 bc-3b40a9a7…, auditor 2 bc-3c7f87fa…).

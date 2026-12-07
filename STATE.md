@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), sphere-skeletons (21), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- intersection-twisted (N107): writer running (bc-b5741f67…).
+- intersection-twisted (N107): paper written (16 pp.; 9 beyond-the-list items); paper audits running (bc-3b40a9a7…, bc-3c7f87fa…).
 - leja-complex (N162): both paper audits PASS WITH MINOR REVISIONS (literature: Irigoyen, Calvi–Phung); round 1 applied; confirmations running.
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -165,7 +165,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for n ≥ 3 every star body with I^m K = TK (any m, any T ∈ GL(n)) is a centred ellipsoid — via the monotone Busemann ratio (known in substance:
   Wei–Wang–Lu 2015, Lin 2026) and MSY 2025; scalar case = Lin + MSY; full answer not stated anywhere AFAWCT. New AFAWCT: GL twist, global
   attraction for convex bodies (Thm B), dichotomy for star bodies (Thms C, D). §6.5(c)–(d) retagged heuristic. Open: Lemma M (no escape).
-  Paper writer running (bc-b5741f67…).
+  Paper written (16 pp.); paper audits running.
 - leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ): **N162 PARTIAL** (hostile + blind; 11:54 PT):
   Möbius transfer of the AN Key Lemma; polynomial Λ_n for τ-Leja on every regular compact subset of a circle (τ-Leja on 𝕋, arcs, Cantor
   subsets; O(n^{13/4}) for arcs < π) and for the disc with any interior x_0; AN-form Key Lemma fails in ℂ (Sudler identity; unbounded modulo
