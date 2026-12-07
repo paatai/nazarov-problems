@@ -158,7 +158,8 @@ Sixteen items.
 ## Status
 Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statements beyond the verified list: items 1–16 above.
 
-**Paper audit 2: PASS WITH MINOR REVISIONS (R1, R2; O1–O9). Paper audit 1 running. Revisions after audit 1.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+- Current files: `main.tex` md5 87c6befd1bd1d5ab6cb8d255850fbe0d, `main.pdf` md5 a551343778518a9202aa30bf12eb61cb (18 pp.).
 
 ## Audits
 - 2026-12-07 07:43 PT: paper audit 1 (bc-1a4cf04d…) and paper audit 2 (bc-82290903…) launched (time box ~3 h). Blind checks of the statements beyond
@@ -170,4 +171,10 @@ Version 1 written 2026-12-07 (main.tex and main.pdf in this directory). Statemen
   Required R1 (Remark 4.2(i), l. 505: "The whole family {u^{t₀}} is excluded" is false for u⁰ — "All members u^{t₀} with t₀ > 0 are excluded"),
   R2 (§1.4, l. 221: the claim on infinite one-sided limits rests on a heuristic remark — "a heuristic computation (Remark 3.4) indicates that");
   optional O1–O9.
+- 2026-12-07 08:11 PT: paper audit 1 (bc-1a4cf04d…, `AUDIT_paper_1.md`): **PASS WITH MINOR REVISIONS.** Items 1–8 all VALID by independent
+  derivation (extra numerical check of ∫u = Im q(I(0)) with complex Möbius parameters); Theorems 1.3–1.6, Prop. 1.7 and §§3–8 correct, every
+  AUDIT.md fix applied, no θ = 1 claim; scripts byte-identical (42/42); KNS quotes verbatim with correct pages; clean build. Required R1 (l. 221:
+  heuristic wording; "in L²"), R2 (l. 56: (85) → (86) in the journal-numbering sentence); optional O1–O5.
+- 2026-12-07 08:11 PT: revision round 1 applied by the coordinator (all required changes; optional changes except audit 1 O1); see `REVISIONS.md`.
+  Re-reviews by both auditors launched.
 

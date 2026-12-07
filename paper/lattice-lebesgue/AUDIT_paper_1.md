@@ -117,7 +117,47 @@ rounding from three decimals): N = 16, H(W_O) = 6.28469 is printed as 6.29; N = 
 See R3. Nothing else in §8 depends on these two digits.
 
 ## Duty 3 — Wording versus status
-(pending)
+
+Read against STATUS.md ("VERIFIED partial; the conjecture remains open in every dimension n ≥ 2") and the literature tags of
+`AUDIT.md`.
+
+- **The conjecture is open everywhere it is mentioned.** §1.1: "For n ≥ 2 it is open." Cor. 1.3: "the planar case is the first open
+  case". §1.4: "Conjecture 1.1 for this set is open … this is evidence only". §1.5: "none of them settles Conjecture 1.1 in any
+  dimension n ≥ 2". Abstract: "The conjecture remains open for this set; numerically, its L_N is close to ln²N". §8: "consistent
+  with", "evidence only; nothing in the proofs depends on them", "far too small to distinguish ln N from ln N ln ln N". §9: Problems
+  9.1–9.3 pose the open questions; 9.4 says "We have not checked whether it holds". Heuristic 7.2 is labelled "not a proof".
+- **Novelty.** The only novelty claim is §1.5: "As far as we can tell, Theorem 1.2, Corollary 1.3, Theorem 1.5, Corollary 1.6(a),
+  (b), (d), Theorem 1.8 and Corollary 1.9 are new", followed by "All of them are elementary consequences of the tools above". The
+  list is exactly the "new as far as we can tell" list of STATUS.md. Known or partly known items are tagged as such: Prop. 4.1 and
+  Cor. 4.3 (Yudin, uniform form DEKL (1.10)), Cor. 1.6(c) ("is known [Be, NP, Tr]"), Thm 1.7 ("close to known arguments … we did
+  not find the statement for general W"; the vertex localisation in Travaglini's proof is real, p. 107), Lemma 2.8 ("standard"),
+  Cor. 2.6 ("This is standard"), Rem. 7.4 ("standard in substance").
+- **Credits.** Yudin 1979 (§1.2, §1.5, Prop. 4.1), Belinsky (§1.2, §1.5), Nazarov–Podkorytov 1995 (§1.2, after Cor. 1.6, §1.5),
+  Travaglini 1993 (§1.2, after Cor. 1.6, §1.5), DEKL 2017 ((1.10), Prop. 2.16, (2.62)–(2.67)), McGehee–Pigno–Smith 1981 and Konyagin
+  (§1.2, Thm 2.2), Hanson 2021 (§1.2, §1.5, Thm 2.3, Lemma 3.4): all present. The Travaglini credit needs a correction (R4, from
+  Duty 4).
+- **Overstatements found.** One: after Cor. 1.6, "In case (d), (H) holds only in the direction ξ" says that (H) fails in every other
+  direction, which is false for many sets of class (d) (a closed disc is in class (d) for every ξ). What the paper proves, and what
+  Rem. 5.4(c) shows, is that (H) is asserted only in the direction ξ and may fail in others. See R2. The abstract lists polygons
+  among the applications without saying that this case is known; §1.5 does say it (O7).
+
+## Duty 5 — Build and writing rules
+
+- **Build.** `main.tex` copied alone to `/tmp/llp_audit1/build/` (no other input files are needed); three `pdflatex` passes
+  (pdfTeX 1.40.25, TeX Live 2023), all with exit code 0. The final log has no warnings (the only match for "warning" is the
+  package name `infwarerr`), no undefined references or citations, no overfull or underfull boxes; the "Label(s) may have changed"
+  warning of pass 2 is gone in pass 3.
+- **Committed PDF matches the source.** Both are 15 pages and 475 801 bytes; `pdftotext -layout` outputs are identical; the two
+  files differ in 72 bytes, all inside the CreationDate/ModDate strings and the document /ID derived from them.
+- **Metadata and author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; `pdfinfo`: Author "Curated by Paata
+  Ivanisvili", Creator and Producer empty, no pdfTeX banner in the file (`\pdfsuppressptexinfo=-1`). No affiliation or e-mail.
+- **Last line before the bibliography** (source and PDF): "This work was done with Grok Bot and Cursor agents." (unnumbered
+  Acknowledgments), exactly as required.
+- **Names.** Searched `main.tex` and the PDF text for company, lab, product, model and agent names (and for software names such as
+  Python or NumPy): the only occurrence is the required acknowledgment line.
+- **Hygiene.** The paper directory has no auxiliary files. My own files: `AUDIT_paper_1.md`, `code_audit1/` (two files, 12 KB,
+  single-threaded). The `__pycache__` that my first import of `code/example_o.py` created in `code/` was removed at once, and the
+  check script now disables bytecode writing; `code/` is as committed. Sources are in `/tmp/llp_audit1/src/` only.
 
 ## Duty 4 — Citations and quotations
 

@@ -1,8 +1,8 @@
 # Paper audit 1 — paper/rough-burgers (N170 = P046-Q3)
 
-**Status line:** IN PROGRESS (VM clock; previous save 15:50 UTC, this save 16:10 UTC). Duty 1 DONE (items 1–8 all VALID);
-Duty 2 reading DONE (all fixes present, proofs correct), script rerun pending; Duty 3 DONE (R1); Duty 4 DONE (R2);
-Duty 5 pending.
+**Status line:** COMPLETE (VM clock; saves at 15:50, about 16:03, and 16:10 UTC). **Verdict: PASS WITH MINOR REVISIONS.**
+Required: R1 (a heuristic is stated as a fact in §1.4) and R2 (journal numbering of KNS (85) omitted in §1.1).
+Optional: O1–O5.
 
 Auditor: paper auditor 1 (independent of paper auditor 2). Paper audited: `paper/rough-burgers/main.tex` / `main.pdf`
 as found on 2026-12-07 15:40 (main.tex 92 531 bytes, 783 lines; main.pdf 475 421 bytes).
@@ -121,11 +121,14 @@ Proofs (line by line; no gap found).
   by (P5).
   - Remark 4.3 (other circles): the scaling u(Bx,Bt) is correct.
 - §5. Theorem 1.4.
-  - (i)⇔(ii): test with φ(x)η(t).
-  - (ii)⇒(iii): G = ½ + ½u² + iu + i·const, i.e. an H² function with values on ∂Ω, composed with q⁻¹ gives an inner
-    function.
-  - Bounded ⇒ constant: the harmonic-measure argument with h = P[𝟙_J] and the arc J around 1.
-  - The constant C = ½‖u‖₂² comes from integrating (ii).
+  - (i)⇔(i′)⇔(ii): test with φ(x)ψ(t) with ∫ψ = 1, and ∫uΛφ = −∫(H̃u)φ′. The constant C = ½‖u‖₂² comes from
+    integrating (ii).
+  - (ii)⇒(iii): G* = ½ + C − H̃u + iu has no negative modes, so G = P[G*] ∈ H², and G* ∈ ∂Ω a.e. by (ii).
+    - G(𝔻) ⊂ Ω̄ by Cauchy–Schwarz for P_z, and G(𝔻) ⊂ Ω by openness and convexity.
+    - I = q⁻¹∘G is then inner, with limits in ∂𝔻∖{1}.
+  - (iii)⇒(ii): (H5), (H1) and (H4).
+  - Bounded ⇒ constant: the harmonic-measure argument with h = P[𝟙_J] on the arc J around 1, using h∘I = P[(h∘I)*] and
+    I* ≠ 1 a.e.
   - Remark 5.1(a): the Möbius family equals [JD, eq. (35)] with A = (1−a)/(1+a), via half-angle tangents (re-derived).
   - Remark 5.1(b): see item 2 of Duty 1.
 - §6. Lemma 6.1 is the weak ODE with β ∈ L², h ∈ L¹, using the H¹ test functions e^Bχ.
@@ -145,7 +148,13 @@ Proofs (line by line; no gap found).
   - Evidence item (1): Cor. 6.2(a), with osc S(t)v(t₁) ≤ osc v(t₁) by (P4).
   - Items (3) and (4) are labelled heuristic; item (4) matches [AA] (see Duty 4).
 
-Scripts in `code/`: rerun pending (this save).
+Scripts in `code/`. `check_rough_burgers.py` was rerun single-threaded (OMP/OPENBLAS/MKL_NUM_THREADS=1) from a copy in
+`/tmp/rbp_audit1/rerun/`, with output to /tmp. It takes 2.0 s, and its output is **byte-identical** to the stored
+`code/check_rough_burgers.txt` ("all checks passed (42 checks)"), so the STATUS claim holds.
+- The checks match the paper's numbering and statements: Lemma 3.1(a),(b), Lemma 3.2, Theorem 3.3(a)–(d), Remark 4.2(ii),
+  Remark 5.1(a) with [JD, (35)], Theorem 1.4 for a Möbius member, and Remark 6.3.
+- Coverage remark: the Möbius test of ∫u = Im q(I(0)) uses only real a = 0.4, where ∫u = 0 by symmetry. My
+  `code_audit1/check_audit1.py` (3) adds complex a, where Im q(−a) ≠ 0; see Duty 1, item 8.
 
 ---
 
@@ -179,7 +188,8 @@ Scripts in `code/`: rerun pending (this save).
 - **Credits for V.** TFH [eq. (4.22)] and JD [Section IV, eq. (35)] are correct; details in Duty 4.
   - I verified TFH (4.22) in the HAL scan of J. Physique 46 (1985), p. 1492:
     u(x) ~ −(1/π²)∫cot((x−iy)/2) ln[coth(|y|/4)] dy.
-  - Numerically this integral equals the JD closed form −(2/π) log cot(x/4) (difference ≤ 3·10⁻²⁶ at x = 0.3, 1, 2.5).
+  - Numerically this integral equals the JD closed form −(2/π) log cot(x/4) (difference ≤ 2·10⁻³¹ at x = 0.3, 1, 2.5;
+    `code_audit1/check_audit1.py` (4)).
   - So "TFH obtained the slope ... as an integral against an explicit pole density" and "JD gave its closed form" are
     both accurate. JD (32) [= their (4.7)] says the ln coth density was "obtained by TFH via Fourier transformations"; it
     corresponds to the maximal pole number 2Nν = 1, hence "maximal amplitude".
@@ -257,3 +267,73 @@ Other sources (downloaded to `/tmp/rbp_audit1/src/`):
   right numbers and contents (Duty 1).
 - Bibliographic data of AA, Al, ChCz, CdR, DDL, DGV, KNS, Ki, MW and TFH are correct as far as checked (arXiv
   journal-refs, AA's bibliography, HAL). Du, MM, Ol and Rø are the standard data; I did not re-check them at source.
+
+---
+
+## Duty 5. Build and writing rules
+
+- **Build.** I copied `main.tex` to `/tmp/rbp_audit1/build/` and ran three `pdflatex -interaction=nonstopmode` passes, all
+  with exit 0.
+  - Pass 1: undefined citations (no aux yet). Pass 2: the rerun note for `main.out`.
+  - The final pass and `main.log` have **0** LaTeX, package or class warnings, **0** undefined references or citations,
+    and **0** overfull or underfull boxes.
+  - Output: 18 pages, 475 421 bytes.
+- **Committed PDF vs source.** `main.tex` and `main.pdf` equal HEAD (read-only `git diff`). The committed `main.pdf` and my
+  build have the same size, and they are **identical after removing /CreationDate, /ModDate and /ID**. The `pdftotext`
+  output is identical. The page count is 18.
+- **Metadata.** `pdfinfo`: Author "Curated by Paata Ivanisvili", Creator empty, Producer empty, Title correct.
+  - The info dictionary still carries the standard pdfTeX banner (`PTEX.Fullbanner`, naming the TeX engine and
+    distribution). These are not company, lab or AI-product names, so this does not violate ROLES.md. The companion paper
+    suppresses it with `\pdfsuppressptexinfo=-1` (O5).
+- **Author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 42). It renders exactly as "Curated by Paata
+  Ivanisvili" on p. 1 and in the running heads. There is no `\address`, `\email` or `\thanks`. The self-citation [Iva26]
+  uses the same author line.
+- **Acknowledgment.** l. 728–729: `\subsection*{Acknowledgments}` followed by the prescribed sentence, character for
+  character. The next non-blank line is `\begin{thebibliography}`. In the PDF it is the last line of p. 17, and
+  "References" follows on p. 18.
+- **Names.** I grepped `main.tex` and the PDF text for company, lab, product, agent and e-mail/URL patterns (case
+  insensitive, about 60 patterns). The only hit is the prescribed acknowledgment sentence; "notion" in the §1.2 heading is
+  the ordinary word. There are no URLs and no e-mail addresses.
+
+---
+
+## Verdict: **PASS WITH MINOR REVISIONS**
+
+There is no mathematical error.
+- The eight BEYOND items checked blind are all VALID.
+- The verified core (Theorems 1.3–1.6, Proposition 1.7, §§3–8) is correct as written, with every fix of
+  `targets/rough-burgers/AUDIT.md` applied.
+- θ = 1 is not claimed.
+- The scripts reproduce byte-for-byte.
+- The build is clean, and the writing rules are met.
+
+Two wording and citation fixes are required.
+
+**Required changes**
+
+- **R1** (§1.4 "Relation to previous work", main.tex l. 221, p. 5; overstatement of a heuristic).
+  - Replace: `At the critical order $\lambda=1$ a stationary discontinuity must have infinite one-sided limits
+    (Remark~\ref{rem:heuristic}), and by Theorem~\ref{thm:stationary} non-constant stationary solutions are unbounded;`
+  - By: `At the critical order $\lambda=1$ a heuristic computation (Remark~\ref{rem:heuristic}) indicates that a
+    stationary discontinuity must have infinite one-sided limits, and by Theorem~\ref{thm:stationary} non-constant
+    stationary solutions in $L^2$ are unbounded;`
+  - Reason: Remark 3.4 is labelled heuristic and "We do not use this remark", and Theorem 1.4 assumes u ∈ L².
+- **R2** (§1.1, main.tex l. 56, p. 1; journal numbering incomplete).
+  - Replace: `in the journal version the equations (79) and (95)--(97) cited below are numbered (80) and (96)--(98)`
+  - By: `in the journal version the equations (79), (85) and (95)--(97) cited below are numbered (80), (86) and (96)--(98)`
+  - Reason: the Theorem 5.3 quote cites "(85)", which is (86) in the journal ("Here F is defined in (86)",
+    `/tmp/kns_journal.txt`). The companion paper and this paper's STATUS.md both list it.
+
+**Optional changes**
+
+- **O1** (abstract, l. 48). KNS work with real data of mean zero. Possible wording: "constructed, for every real
+  $u_0\in L^p$ of the circle with $1<p<\infty$ (of mean zero; general means follow by a Galilean transformation), ...".
+  Very minor: the introduction already says this.
+- **O2** (§1.4, l. 219). "they checked the equation formally for $x\ne0$" → "they checked the equation formally for
+  $x\ne0$ \cite[Section~V]{JD}". The check is in JD §V, not §IV.
+- **O3** (Remark 4.2(i), l. 505). "The whole family $\{u^{t_0}\}$ is excluded by the condition" → "All $u^{t_0}$ with
+  $t_0>0$ are excluded by the condition". u⁰ = S(·)U itself belongs to 𝒲^b_p(T).
+- **O4** (§8 "Literature", l. 706). "the conditional uniqueness theorem quoted in Section~\ref{sec:question}" → "... stated
+  in Section~\ref{sec:question}". It is paraphrased there, not quoted.
+- **O5** (preamble). Add `\pdfsuppressptexinfo=-1` as the first line, as in `paper/burgers-continuity/main.tex`, to drop
+  the pdfTeX banner from the PDF info dictionary.
