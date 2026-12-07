@@ -56,7 +56,7 @@ Numbering is as in the compiled paper.
 
 | Item | Statement | Status |
 |---|---|---|
-| §1.1, Remark 3.1 | Verbatim KNS quote and location; norm misprint in KNS Def. 1.5 (both versions) | from the source; misprint noted in NOTE.md. BEYOND: the extra evidence from KNS §6.1 and §6.3, and the remark that both versions have it (checked by me in both PDFs) |
+| §1.1, Remark 3.1 | Verbatim KNS quote and location; norm misprint in KNS Def. 1.5 (both versions) | from the source; misprint and the §6.1 evidence noted in NOTE.md. BEYOND: the extra evidence from KNS §6.3, and the remark that both versions have it (checked by me in both PDFs) |
 | Thm 1.1 (i), (ii), (iv) | S-independent a_λ, b_μ ∈ 𝒮; absolute 𝒮-convergence; polynomial bounds; formula on H_{s′} converging in H_s | verified (Main Theorem; C1 = Prop. 2.2). BEYOND: the explicit exponent N = ⌈((2s′−1)max(p,q)+1)/2⌉ |
 | Thm 1.1 (iii) | Continuous synthesis map 𝔯(Λ ⊔ M) → 𝒮, also for non-separated pairs | verified for separated pairs; the restriction argument for non-separated pairs (R1 plus zero functions) is BEYOND, but routine |
 | Thm 1.2 | For separated pairs, T(𝒮) is complemented in 𝔯(Γ); this is [CR, Conj. 4.5] | verified (Main Theorem, equivalent form; C8) |
@@ -124,8 +124,8 @@ Numbering is as in the compiled paper.
     (level-2 facts S1, S2 and F2); the proofs are written out here.
 13. Theorem 7.2's explicit constant C₆, and the pointwise inequality min(1, τ²)w_{k₀} ≤ min(w_{k₀}, τ²w_m) used to absorb the
     auxiliary points at the single level k₀.
-14. Remark 3.1's additional evidence for the misprint: the final display of KNS §6.1 and the weights in §6.3. Both versions of KNS
-    print the same norm.
+14. Remark 3.1's additional evidence for the misprint: the weights in KNS §6.3 (the final display of §6.1 is already cited in
+    NOTE.md). Both versions of KNS print the same norm.
 
 ## References
 Fifteen items.
@@ -170,6 +170,12 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   (‖u₀‖_{H¹} + τ‖u₁‖_{H²})/τ^{1/2} → 5.02, so the rate τ^{1/2} in Proposition 9.2 is sharp.
 
 ## Status
-**Awaiting two independent paper audits.**
-- Current files: `main.tex` and `main.pdf` (20 pp.), `STATUS.md`, `code/check_elementary.py`, `code/check_elementary.txt`.
-- No git command was run by the writer.
+**Paper audits 1 and 2 running.**
+- Current files: `main.tex` md5 9390415e68e3c63ea84512611eef34ff and `main.pdf` md5 9ccda7cb32ce3cac9aecbebf48350344 (20 pp.),
+  plus `STATUS.md`, `code/check_elementary.py` and `code/check_elementary.txt`.
+- The writer ran no git write command.
+
+## Audits
+- 2026-12-07 03:54 PT: paper audit 1 (bc-7d69ed9a…) and paper audit 2 (bc-9fdd38ff…) launched (time box ~3 h, incremental saving). Blind checks of the
+  statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 2, 6, 7, 9, 10, 12, 14; audit 2 items 3, 4, 5, 8,
+  11, 13.
