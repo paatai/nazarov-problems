@@ -3150,7 +3150,7 @@ problems:
   year: 2023
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 for every f ∈ 𝒮, with continuous synthesis from the weighted sequence space; equivalently the sampling image of 𝒮 is complemented, which proves the conjecture of Cassese and Ramos; the proof is non-constructive (Vogt–Wagner splitting theorem, property (DN) of the quotient from a uniform weighted frame bound and a phase-space K-functional estimate); a tame version and explicit dual functions remain open'
+  our_status: 'verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 for every f ∈ 𝒮, with continuous synthesis from the weighted sequence space; equivalently the sampling image of 𝒮 is complemented, which proves the conjecture of Cassese and Ramos; the proof is non-constructive (Vogt–Wagner splitting theorem, property (DN) of the quotient from a uniform weighted frame bound and a phase-space K-functional estimate); a tame version and explicit dual functions remain open; paper final'
   progress: full
   result: solved
   short_title: Schwartz-convergent Fourier interpolation for supercritical pairs

@@ -412,3 +412,193 @@ item 12 VALID; item 14 VALID.
   - A sentence saying so would credit the term "K-closed", which the paper uses without a source.
 
 Finished 2026-12-07 12:27 UTC (started 11:54 UTC), within the time box. I did not read `AUDIT_paper_2.md`.
+
+## Re-review (round 1)
+
+Files re-reviewed: `main.tex` md5 3fd4b061f80db89b2baa4704ecdea1f5 and `main.pdf` md5 0b39d05307f189723c2973d69e16b929
+(20 pp.), with `REVISIONS.md` and the updated `STATUS.md`. Both md5s match the request.
+
+**Verdict: PASS.** The new Remark 8.2 is correct and fully proved (VALID). Every required change of both reports is applied
+correctly and completely. No required changes remain.
+
+### 1. What changed
+I took the refereed version (md5 9390415e68e3c63ea84512611eef34ff) read-only from git history and compared it with the current
+file.
+- There are exactly eleven changes:
+  - one-line edits at lines 64, 106, 117, 196, 232, 333, 470, 650 and 896 (old 884);
+  - the new Remark 8.2 (new lines 846–856);
+  - the new bibliography entry [Pi] (new lines 956–957).
+- These are exactly the edits listed in `REVISIONS.md`. Nothing else in the file changed.
+- My first report's "line 105" and "line 116" are lines 106 and 117 of that file, as `REVISIONS.md` notes.
+
+### 2. Remark 8.2 (new): for separated pairs, clause (i) implies clause (iii)
+**Verdict: VALID.** I checked every step against the definitions in the paper.
+
+The remark assumes a separated supercritical pair (Λ, M) and functions a_λ, b_μ ∈ 𝒮 with clause (i) of Theorem 1.1 (line 84).
+Clause (i) includes the condition Σ_λ|f(λ)|ρ(a_λ) + Σ_μ|f̂(μ)|ρ(b_μ) < ∞ for every f ∈ 𝒮 and every continuous seminorm ρ on 𝒮.
+The proof uses only this condition, not the identity f = Σ f(λ)a_λ + Σ f̂(μ)b_μ. The identity is used afterwards, at line 106,
+to get R∘T = id.
+
+1. **Closed graph.** Fix ρ. The numbers ρ(a_λ), ρ(b_μ) are finite because a_λ, b_μ ∈ 𝒮.
+   - The map Φ_ρ: f ↦ ((f(λ)ρ(a_λ))_λ, (f̂(μ)ρ(b_μ))_μ) is linear, and by (i) it maps 𝒮 into the Banach space ℓ¹(Γ).
+   - Suppose f_n → f in 𝒮 and Φ_ρ(f_n) → z in ℓ¹(Γ). Each coordinate of Φ_ρ(f_n) converges to the coordinate of z, because ℓ¹
+     convergence implies coordinatewise convergence. It also converges to the coordinate of Φ_ρ(f), because f ↦ f(λ) and
+     f ↦ f̂(μ) are continuous on 𝒮. So z = Φ_ρ(f), and the graph is closed.
+   - By the closed graph theorem (from a Fréchet space to a Banach space), Φ_ρ is continuous.
+2. **One norm suffices.** Continuity gives a continuous seminorm on 𝒮 that dominates ‖Φ_ρ f‖_{ℓ¹}.
+   - By Lemma 3.4 this seminorm is at most a constant times the maximum of finitely many norms ‖·‖_{H_{s_i}}.
+   - By Lemma 3.2(b) that maximum is at most √2‖·‖_{H_k}, with k = max s_i ≥ s₀.
+   - This gives the first display, Σ|f(λ)|ρ(a_λ) + Σ|f̂(μ)|ρ(b_μ) ≤ C‖f‖_{H_k}.
+   - Both lemma references are correct. Lemma 3.2(b) states ‖f‖_{H_s} ≤ √2‖f‖_{H_{s′}} for s₀ ≤ s ≤ s′, and Lemma 3.4 states
+     that the norms ‖·‖_{H_s} define the topology of 𝒮.
+3. **First test function.** f(x) = e^{−π(x−λ)²} has f(λ) = 1 and |f̂(ξ)| = e^{−πξ²}.
+   - With the norm (1.3) and the substitution x = y + λ,
+     ‖f‖²_{H_k} = ∫(1+|y+λ|^{2pk})e^{−2πy²}dy + ∫(1+|ξ|^{2qk})e^{−2πξ²}dξ.
+   - Since |y+λ|^{2pk} ≤ 2^{2pk}(|y|^{2pk} + |λ|^{2pk}), this is at most C′²(1+|λ|)^{2pk}, with C′ depending only on p, q, k.
+   - Keeping only the term of λ on the left of the first display gives ρ(a_λ) ≤ CC′(1+|λ|)^{pk}.
+4. **Second test function.** The paper normalizes f̂(ξ) = ∫f(x)e^{−2πixξ}dx (line 52).
+   - So f(x) = e^{2πiμx}e^{−πx²} has f̂(ξ) = e^{−π(ξ−μ)²}, and f̂(μ) = 1.
+   - The same computation, with the space and frequency sides exchanged, gives ‖f‖_{H_k} ≤ C′(1+|μ|)^{qk}. Hence
+     ρ(b_μ) ≤ CC′(1+|μ|)^{qk}.
+5. **Summation.** Let z = (x, y) ∈ 𝔯(Γ).
+   - Write (1+|λ|)^{pk}|x_λ| = (1+|λ|)^{−2p}·(1+|λ|)^{p(k+2)}|x_λ|, and bound (1+|λ|)^{p(k+2)} by
+     (1+|λ|)^{max(p,q)(k+2)}. Do the same for μ, with q in place of p.
+   - Summing gives the second display, with σ_Γ = Σ_λ(1+|λ|)^{−2p} + Σ_μ(1+|μ|)^{−2q}. This is exactly the quantity that
+     Lemma 3.10(a) defines and proves finite for separated pairs.
+   - Separation is used only here.
+   - The right-hand side is a continuous seminorm on 𝔯(Γ). It is at most CC′σ_Γ times the defining seminorm
+     sup_γ(1+|γ|)^j|z_γ| with j = ⌈max(p,q)(k+2)⌉ (line 79).
+6. **Conclusion.** Since ρ is arbitrary, the series R(x, y) = Σ x_λa_λ + Σ y_μb_μ converges absolutely in 𝒮.
+   - So it converges in the complete space 𝒮, to a sum that does not depend on the order.
+   - R is linear, and ρ(R(x, y)) ≤ Σ|x_λ|ρ(a_λ) + Σ|y_μ|ρ(b_μ) is bounded by a continuous seminorm of z. So R is continuous.
+   - This is clause (iii) (line 89) word for word.
+
+**Consequences.**
+- With the identity in (i), R∘T = id on 𝒮, so TR is a continuous projection of 𝔯(Γ) onto X (line 106).
+- Conversely, complementedness gives (i) by Proposition 4.2.
+- So the abstract's sentence (for separated pairs, (i) is equivalent to complementedness of the range) is now proved in the body.
+  The new pointer sentence at line 106 is correct.
+- Neither the remark nor the pointer claims anything for pairs that are not separated.
+
+**Numerical sanity check** (evidence only; script in `/tmp`).
+- For (p, k) = (1.5, 1), (3, 2) and (1.2, 0.9), I computed the ratios ‖e^{−π(·−λ)²}‖_{H_k}/(1+|λ|)^{pk} and
+  ‖e^{2πiμ·}e^{−π·²}‖_{H_k}/(1+|μ|)^{qk} for |λ|, |μ| up to 1000.
+  - All ratios stay below 1.22, and they tend to 2^{−1/4}.
+- With the paper's convention, the modulated Gaussian has f̂(μ) = 1 and f̂(μ+1) = e^{−π}.
+
+**Consistency with Cassese and Ramos.** Their footnote next to their Proposition 4.1 says that expansion functions give
+complementedness only if they are well behaved. The remark does not contradict this.
+- Their Corollary 4.2 asks only for convergence of the formula in 𝒮.
+- Clause (i) asks for absolute convergence.
+- The remark shows that absolute convergence already forces (iii).
+
+**Placement.** The remark sits in §8, with a pointer at line 106, instead of inline as I had suggested. This is fine.
+
+### 3. Required changes of both reports
+
+| Change | Where | Applied |
+|---|---|---|
+| Audit 1, R1 (dual norm in the proof of Lemma 2.2) | line 196 | yes: my text, plus one correct clause |
+| Audit 1, R2 (Vogt–Wagner attribution) | line 232 | yes, verbatim |
+| Audit 1, R3 (paraphrase of [CR, Corollary 4.2]) | line 117 | yes, verbatim |
+| Audit 1, R4 (abstract claim for (i) alone) | lines 846–856 and 106 | yes, by option (b); Section 2 above |
+| Audit 2, R1 (lead sentence of Remark 5.5) | line 650 | yes, verbatim |
+| Audit 2, R2 (N without ceiling) | `STATUS.md` lines 63 and 111 | yes |
+
+- **Line 196.** The added clause, "since every element of G′ has the form y∘A", is correct: z = (z∘A^{−1})∘A for z ∈ G′.
+  Property (Ω) on G quantifies over all of G′, so the clause is what the transfer needs.
+- **Line 232: the exact hypothesis of Vogt–Wagner Satz 1.4.** The sentence now says that, for exact sequences of nuclear Fréchet
+  spaces, the theorem follows from [VW, Satz 1.4] together with [V77]. This matches the hypothesis of Satz 1.4:
+  - the setting is an exact sequence of nuclear (F)-spaces whose kernel has (Ω);
+  - every continuous map from a closed subspace H of 𝔰 into the quotient then lifts to the middle space.
+
+  The derivation works as follows.
+  - By [V77], a nuclear Fréchet space has (DN) if and only if it is isomorphic to a subspace of 𝔰.
+  - So the quotient is isomorphic to a closed subspace H ⊂ 𝔰, by some isomorphism φ.
+  - Satz 1.4 lifts φ to a map ψ into the middle space, and ψ∘φ^{−1} is a continuous right inverse of the quotient map.
+
+  The old, unsupported phrase "under the assumption that one of the spaces is nuclear" is gone. The remaining claim, "in our
+  application all three spaces are nuclear", is correct: E is nuclear (Lemma 3.10(b)), and so are its closed subspace X and
+  the quotient E/X.
+- **Line 117: the restored condition of [CR, Corollary 4.2].** Their corollary has two conditions:
+  - the formula converges in 𝒮;
+  - Σ(x_k h_k + y_k g_k) converges absolutely in 𝒮 for every (x, y) ∈ 𝔰⊕𝔰.
+
+  The new text names clauses (i) and (iii) of Theorem 1.1, which restores the second condition. The two pairs of conditions
+  are equivalent, using 𝔰⊕𝔰 = 𝔯(Γ) for separated pairs (Remark 3.11).
+  - CR's second condition, applied to Tf, gives the absolute convergence in (i).
+  - The continuity of R in (iii) follows from the Banach–Steinhaus theorem, since R is the pointwise limit of finite partial
+    sums on a Fréchet space.
+  - The converse is immediate.
+
+  CR state the corollary for supercritical sequences, but their proof of Proposition 4.1 uses the separated form of
+  [KNS, Theorem 2]. Line 106 states the equivalence for separated pairs, so no change is needed.
+- **Line 650.** The new sentence says that changes (1) and (2) give the uniformity, and that change (3) is not needed because
+  [KNS, Claim 6.1] holds uniformly over 𝔠_θ, its proof using only convexity and (P3). I checked this in the KNS source
+  (`data/src/P138/main.tex`, lines 1549–1573; this is Claim 6.1 of the journal version).
+  - The proof uses only that Φ′ is non-decreasing and that tΦ′(t) ≤ θΦ(t).
+  - These give Φ(t) − Φ(t′) ≤ (t−t′)Φ′(t) ≤ θ(1−t′/t)Φ(t) for t′ < t.
+  - Hence ε₁ = θ(1−(1−K^{−1})^{2(p−1)}) works for every Φ ∈ 𝔠_θ.
+  - The displayed inequality in that proof has two typos: Φ_T(t) is written where Φ_T′(t) is meant, and Φ_T′(t′) where
+    Φ_T(t′) is meant. They do not affect this.
+  - The labels (1)–(3) in the new sentence match the list.
+
+### 4. The other changes are correct and add no other claim
+- **Line 64** (audit 2's O3). "In the discussion following this corollary" is accurate: the quoted sentence is the second
+  paragraph after KNS Corollary 2.2.
+- **Line 333** (audit 2's O2). The new text adds Lemma 3.6 for pairs that are not separated, in the description of how
+  [KNS, Corollary 2.1] follows.
+  - This is correct: the regularity clause is applied to a separated sub-pair, whose weighted sums are finite at every level by
+    Lemma 3.10(a).
+  - It describes a result proved in [KNS] and adds no claim of the paper.
+- **Line 470** (my O2). The Pisier sentence is a correct restatement.
+  - By Theorem 3.7, T maps H_s isomorphically onto X_s = T(H_s), with constants c_s, C_s, and X_s is closed (Lemma 4.1(b)).
+  - So K(τ, u; H_{k₀}, H_m) and K(τ, Tu; X_{k₀}, X_m) agree up to the factors max(C_{k₀}, C_m)^{1/2} and
+    max(c_{k₀}^{−1}, c_m^{−1})^{1/2}.
+  - Pisier's setting S_j = S ∩ A_j holds with S = X_{k₀}, because X_{k₀} ∩ ℓ_m = X_m (Lemma 4.1(c)).
+  - Hence (k₀, m)-K-closedness is, up to constants, the inequality K_t(x; X_{k₀}, X_m) ≤ C K_t(x; ℓ_{k₀}, ℓ_m) for
+    x ∈ X_{k₀}. This is Pisier's definition.
+  - The entry [Pi] (Pacific J. Math. 155 (1992), no. 2, 341–368, doi:10.2140/pjm.1992.155.341) is correct, and it is in
+    alphabetical position.
+- **Line 896** (audit 2's O1, first half). The new wording, "bounded, up to a constant, by the cutoff quantity N_τ(u)", is
+  exactly Theorem 6.2: N_τ is defined at line 671 and the bound is at line 691. It is weaker than the old wording.
+- Only Remark 8.2 and its pointer add a mathematical claim. The other changes are wording or restatements.
+
+### 5. Declined items
+- **Audit 2's O1, second half.** This would add the reverse inequality N_τ(u) ≤ 2^{(1+max(p,q)m)/2}K(τ, u; H_{k₀}, H_m). It
+  was declined because it would be a new statement. The reasoning is sound: the item was optional, and the revision keeps new
+  claims to the one flagged remark.
+- **Audit 2's O4.** Superseded by my R2, which replaces the same sentence with text checked against [VW]. Sound.
+- Nothing from my report was declined. R4 was done by option (b), one of the two options I offered.
+
+### 6. Build, PDF, metadata, writing rule and code
+- **Build.** I ran three `pdflatex` passes on a copy in `/tmp`, each with exit code 0.
+  - The final log has no LaTeX or package warnings, no undefined references or citations, and no overfull or underfull boxes.
+    The only match for "Rerun" is the package-load line of rerunfilecheck.
+  - The output has 20 pages.
+  - I deleted the build directory afterwards. The paper directory contains no auxiliary files.
+- **Committed PDF is current.** The `pdftotext -layout` outputs of the built and committed PDFs are identical. The two files have
+  the same size and differ only in the creation date, the modification date and the trailer ID.
+- **Metadata** of the committed PDF:
+  - the title is unchanged;
+  - the author is "Curated by Paata Ivanisvili";
+  - Creator and Producer are empty.
+  - Line 39 (`\author{\NoCaseChange{...}}`) and the `\hypersetup` line (line 5) are unchanged.
+- **Writing rule.** `main.tex`, `REVISIONS.md` and `STATUS.md` contain no company or product names, apart from the project's
+  standard closing line (line 931, unchanged).
+- **Rendering.** The PDF numbering matches every new cross-reference: Remark 8.2, Lemmas 3.2(b), 3.4 and 3.10(a), Theorem 3.7,
+  Lemma 4.1(b), and [Pi].
+- **Code.** `code/` was not changed by the revision. A single-threaded rerun of `check_elementary.py` reproduces
+  `check_elementary.txt` byte for byte: 22 of 22 checks pass.
+- **`STATUS.md`** is consistent with the paper:
+  - it records Remark 8.2 as new and flagged (table row, and item 15);
+  - it uses the corrected N;
+  - it counts sixteen references.
+
+### Verdict (round 1)
+**PASS.**
+- Remark 8.2: VALID, fully proved; separation is used only through σ_Γ < ∞.
+- Every required change of both reports is applied correctly and completely.
+- No required changes remain, and I have no new optional suggestions.
+
+Re-review done 2026-12-07, 12:43–12:55 UTC. For this re-review I read the required and optional changes in `AUDIT_paper_2.md`.

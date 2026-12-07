@@ -178,7 +178,8 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   (‖u₀‖_{H¹} + τ‖u₁‖_{H²})/τ^{1/2} → 5.02, so the rate τ^{1/2} in Proposition 9.2 is sharp.
 
 ## Status
-**Revisions applied (`REVISIONS.md`); awaiting confirmation by both referees.**
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 3fd4b061…, main.pdf md5 0b39d053…, 20 pp.,
+including the new Remark 8.2, verified by both referees).
 - Current files: `main.tex` md5 3fd4b061f80db89b2baa4704ecdea1f5 and `main.pdf` md5 0b39d05307f189723c2973d69e16b929 (20 pp.),
   plus `STATUS.md`, `REVISIONS.md`, `code/check_elementary.py` and `code/check_elementary.txt` (code unchanged).
 - Every required change of both audits is applied: audit 1 R1–R4 and audit 2 R1–R2.
@@ -220,4 +221,8 @@ checks pass. Evidence only; every checked statement is proved in the paper. It c
   σ_Γ must be finite; clause (i) alone gives complementedness, as the abstract claims); all required changes of both reports applied correctly;
   Vogt–Wagner Satz 1.4 checked in the original; clean three-pass build (20 pp.), PDF current, metadata and writing rule fine. Optional: l. 117
   could say "for separated pairs". Paper audit 1 re-review pending.
+- 2026-12-07 04:53 PT: paper audit 1 re-review (round 1, main.tex md5 3fd4b061…): **PASS** — Remark 8.2 valid and fully proved (closed graph theorem,
+  the two Gaussian test functions, σ_Γ < ∞ from Lemma 3.10(a); separation enters only through σ_Γ; nothing claimed for non-separated pairs);
+  all required changes applied in full (l. 232: Satz 1.4's hypothesis — exact sequences of nuclear Fréchet spaces; l. 117: the absolute-convergence
+  condition of [CR, Cor. 4.2] restored); clean build, PDF current, metadata fine. Status: **FINAL** (passed two independent paper audits).
 

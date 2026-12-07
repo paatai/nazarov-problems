@@ -13,15 +13,14 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 43
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 44
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), dilation-transport (15), dirichlet-convex (19), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13), green-potential (19),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
-nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16),
+nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), random-sparse-zygmund (18), respectable-interior (16), schwartz-interpolation (20),
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
-- schwartz-interpolation (N163): paper (20 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (04:43 PT; main.tex md5 3fd4b061…; flagged strengthening: new Remark 8.2, closed-graph argument — clause (i) alone implies (iii) for separated pairs); re-reviews running.
 - sparse-matrix-weights (N031): paper being revised to add the d ≥ 3 theorem (bc-f502e09d…); then two paper audits.
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -89,7 +88,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   conjecture. Hostile 2 (Lemmas A, B, 5.1, Thm 5.2): all VALID; hostile 1 (architecture + literature): main theorem VALID WITH FIXES
   (five minor citation/wording fixes, applied as post-audit fixes), CR counterexample correctly avoided, novelty: new as far as we can tell.
   Blind level 1: INCONCLUSIVE; blind level 2: VALID (all statements reconstructed) ⇒ **N163 SOLVED (answer YES)** (03:10 PT; proves the
-  Cassese–Ramos KNS-frame conjecture; non-constructive). Paper written (20 pp.); paper audits running.
+  Cassese–Ramos KNS-frame conjecture; non-constructive). Paper FINAL (20 pp.).
 - haar-lp-two-weight (P011-Q1 / N004, two-weight L^p (p ≠ 2) bounds for the Haar multiplier family vs the copied list): constructor A (01:53 PT;
   unaudited): not settled; Theorem B (the two copied lists coincide, necessary), Theorem A (uniform norm ≈ square functions + T₀), Theorem C
   (p > 2: characterization with quadratic A_p and the Lai–Treil adjoint testing (LT_p)); reduction to missing lemmas M1 ((b_p) ⇒ quadratic A_p)

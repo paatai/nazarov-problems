@@ -27,7 +27,7 @@ $h=\tau_2-\tau_1$, $I'=\{e^{i\theta}:\tau_2<\theta\le\tau_2+h\}$, so $m(I)=m(I')
 ### 1.1 Lemma 8.18 — my derivation
 
 *Facts used.* (a) On $T_N(J_z)$ the glued weight is $W=\widehat W_N=s_z/(2\eps_N)$: the copies $\widehat W_M$ live
-in the pairwise disjoint $L_M$, and the $J_{z'}$, $z'\in Z_{<N}$, are pairwise disjoint (Lemma 5.? = `lem:stageN`(a)).
+in the pairwise disjoint $L_M$, and the $J_{z'}$, $z'\in Z_{<N}$, are pairwise disjoint (Lemma 7.1(a), `lem:stageN`).
 So $w=s_z/(2\eps_N)$ on $I$ (a.e.). (b) $\Phi$ preserves orientation and $d\tau=2\,dt/(1+t^2)$, so
 $h\le 2|T_N(J_z)|=4\lambda_N\eps_N<10^{-13}$.
 
@@ -125,5 +125,122 @@ weights. Correct (only the first weight is addressed, which suffices).
   dip but is much shorter than it ($\le4\lambda_N\eps_N$ versus $2\ell_N$). Acceptable as a pointer; the §8 opening
   (l. 866, "must indeed be very small next to the smeared atoms") has the precise wording. Optional O1 below.
   **VALID.**
-- **§9 claims (l. 1251, 1293, 1299).** **VALID** (see 1.3).
+- **§9 claims (l. 1251, 1293, 1299).** **VALID** as written (see 1.3); but see R1 (Duty 3) for a missing sentence.
+- Source comparison (after the above): these items are constructor_B §7 (Lemma 7.1, Cor. 7.2, Cor. 7.3), which the
+  hostile audit did not re-derive. The paper's versions are faithful and slightly sharper:
+  $\Phi^{-1}(I')\subset(\hat z+\lambda_N\eps_N,\hat z+5\lambda_N\eps_N]$ instead of $(\hat z,\hat z+5\lambda\eps_N]$;
+  $u_1,u_2\ge0$ integrable instead of "weights" (allows $u_i=0$); the vanishing of $W$ on $\Phi^{-1}(I')$ is justified
+  explicitly (other smeared atoms at distance $>5\lambda_N\eps_N$; other copies outside $L_N$); doubling is defined
+  for arcs with $m(J)\le\frac12$ (the constructor's "all arcs" is not meaningful for $2J$ when $m(J)>\frac12$).
+
+**Duty 1 summary.** Lemma 8.18: VALID. Remark after it: VALID. Doubling definition: VALID. Corollary 8.19: VALID.
+Sentence after it: VALID. §1.3 pointer (l. 147): VALID (optional O1). §9 remarks (l. 1251, 1293, 1299): VALID, with
+the required addition R1 below.
+
+---
+
+## Duty 2. Theorem F, Theorem 8.1 and Lemmas 8.2–8.17 against constructor_B.md (with fix F1)
+
+I compared every statement and every proof step of l. 864–1216 with constructor_B §§0–6 and the post-audit fix
+(F1), and recomputed every displayed constant independently (`code_audit1/check_v2_constants.py`, mpmath at
+60 digits plus exact rational arithmetic; output `check_v2_constants_output.txt`: 81 checks, 0 failures). The script
+was written from the statements in `v2/main.tex`, not adapted from `code_B` or `code_auditB`.
+
+| v2 item (lines) | constructor_B | result |
+|---|---|---|
+| Theorem F (l. 143–145) | §0 Theorem B | same content; follows from Thm 8.1 (l. 902 maps (i)–(iv) to Lemma 8.8, Props 8.11, 8.14, 8.17) |
+| §8 notation, $U$, $u$, $\tilde w,\tilde v$ (l. 866–886) | §1.1, §2.1 | identical definitions ($\kappa$, $A_N$, $B_N$, $\ell_N$, $D_{\hat z}$, $\mathcal D_N$, $u_N$, $a_N$, $b_N$, $u(1)=\kappa$) |
+| Theorem 8.1 (l. 888–900) | §0 Theorem B | (i) $9\cdot10^4$; (ii) $49.6$; (iii) $\frac12c_\star\sqrt N$, $N\ge13$; (iv) $1.2\cdot10^{-12}$, $9.3\cdot10^{-3}$, **$3.4\cdot10^{-12}$** (constructor $3.5$), $2.0\cdot10^{-16}$ at $z_N=\Phi(T_N(\frac12+i))$. Correct |
+| Lemma 8.2 (l. 906–937) | Lemma 1.1 | correct; (iv) is the transfer of the $H_0$ form with the factor $\frac29$ |
+| Lemma 8.3 (l. 939–945) | Lemma 1.2 | correct ($\int\min(d^{-2},(t-\xi)^{-2})=4/d$) |
+| Lemma 8.4 (l. 947–962) | Lemma 1.3 + **F1** | F1 applied at l. 961 ("for almost every $s=e^{i\theta}\in\T\setminus\Gamma$"); (i) "We may assume … finite" is harmless. Correct |
+| Lemma 8.5 (l. 964–973) | Lemma 1.4 | correct |
+| Lemma 8.6 (l. 975–985) | Lemma 4.1 | correct (exact splitting, constant 1 per term) |
+| Lemma 8.7 (l. 989–1011) | Lemma 2.1 | correct; (iv) uses the closed set $T_N(E+[-\eps_N,\eps_N])\supset\operatorname{supp}\widehat V_N$, which is what Prop. 8.9 needs; $N^2\le(4\sqrt2)^N$ = constructor's $(8/\sqrt2)^N$. Exact rational check for $N\le300$ |
+| Lemma 8.8 (l. 1013–1019) | Lemma 3.1 | $\frac{384}{c_0}$, $514.1$ (514.042), $145$ (144.869), $100\pi$, $2.81\cdot10^5$ (280909), $9\cdot10^4$ (89416). Correct |
+| Prop. 8.9 (l. 1023–1038) | Prop. 4.2 | $C_V\le722$ (721.99), max at $M=2$: $2.2845$ (2.28442), sum $0.0750$ (0.074951), $4.585$ (4.58402). Correct |
+| Prop. 8.10 (l. 1040–1065) | Prop. 4.3 | $\frac1{16}$, $\frac{2304}{35\pi^2}$, $\frac{1152}{35\pi^2}$, $\frac87$, $61.59$ (61.586), $\frac{264}{125}$, $0.0483$, $\frac{8\kappa}3$, $u_N|\mathcal D_N|\le\frac{c_0^3}{512}108^{-N}$ (exact, $N\le400$), $<10^{-13}$, $45.01$ (45.0039). Correct |
+| Prop. 8.11 (l. 1067–1077) | Thm 4.4 | $4.585+45.01+\kappa^2\le49.6$ (actual 49.588). Correct |
+| (L1)–(L3) (l. 1081–1086) | (C4.a), (C4.b), (C4.d) | quoted exactly from the proof of Lemma 7.4 |
+| $\Xi_N$, Lemma 8.12 (l. 1087–1098) | Lemma 5.1 | $\Xi_{13}/8^{13}=0.018337<0.0184\le\frac1{25}$; monotone for $N\ge2$; ($N=12$ gives 0.0415, so 13 is the right threshold). Correct |
+| $\gamma_i$, $\theta_a,\theta_b,\theta_d$ (l. 1100–1106) | $\delta_i$, $\theta$'s of §5 | renaming only; $\gamma_1=8.21\cdot10^{-10}$, $\gamma_2(13)=2.0\cdot10^{-22}$, $\theta_b=0.59094$, $\theta_d=0.86775$, $\theta_a\theta_b\theta_d=0.51279$. Correct |
+| Lemma 8.13 (l. 1108–1124) | Lemma 5.2 | (I)–(III) and the three uses rechecked, incl. the equalities $u_N\frac{2\pi\rho}3(\frac32)^N=\gamma_2$, $\frac1{16}=\frac{25\pi}{512\sqrt2}\cdot\frac{32\sqrt2}{25\pi}$. Correct |
+| Prop. 8.14 (l. 1126–1136) | Prop. 5.3 | norms only decrease when weights increase; factors $1,\theta_d,\theta_a,\theta_b$; $0.5127$. Correct |
+| Lemma 8.15 (l. 1144–1155) | Lemma 6.1 | $0.583$ (0.582958), $0.3284$ (0.328310), $3.1998$, $2.3\cdot10^{-4}$, $1.5995\ge\frac32$. Correct |
+| Lemma 8.16 (l. 1157–1179) | Lemma 6.2 | $c_5=c_d\ge2.29\cdot10^{-3}$ (2.29918e-3), $c_6=c_5/40$ (constructor $c_K=0.025c_d$), $1130$ (1130.72), $3.515$ (3.51543), $\frac{3.515\pi}{400\cdot1.1025}=0.02504\ge\frac1{40}$, $C_{\rm up}\le3.05\cdot10^5$ (304030). Correct |
+| Prop. 8.17 (l. 1181–1214) | Prop. 6.3 | $c_{82}\ge4.0\cdot10^{-13}$ (4.0168e-13), **$c_{83}\ge5.46\cdot10^{-3}$** (5.4653e-3; constructor displayed $5.4$), $c_{85}\ge2.0\cdot10^{-12}$ (2.0449e-12), $c_{86}\ge6.6\cdot10^{-17}$ (6.6578e-17). All four prefactor identities ($\frac1{25}$, $2^{-k}$, $\frac3{25}\log3$, $\frac{\pi^2}{576}$) and the four area/log integrals rechecked. Correct |
+| mechanism sentence (l. 1216) | §0 "structural points" | accurate |
+
+**The two conservative roundings.** From the *displayed* bounds, $c_{85}/\tilde w(z_N)\ge2.0\cdot10^{-12}/0.583=3.43\cdot10^{-12}$,
+which gives $3.4\cdot10^{-12}$ but not the constructor's $3.5\cdot10^{-12}$ (that needs the unrounded values: $3.508\cdot10^{-12}$).
+Likewise $5.4\cdot10^{-3}/0.583=9.26\cdot10^{-3}<9.3\cdot10^{-3}$, whereas $5.46\cdot10^{-3}/0.583=9.365\cdot10^{-3}\ge9.3\cdot10^{-3}$.
+So both of the writer's changes are needed for Theorem 8.1(iv) to follow from the numbers printed in Prop. 8.17 and
+Lemma 8.15(i), and both are correct. The other two ratios: $4.0\cdot10^{-13}/0.3284=1.218\cdot10^{-12}$ and
+$6.6\cdot10^{-17}/0.3284=2.010\cdot10^{-16}$. Correct.
+
+The renamings in STATUS_v2.md ($\delta_i\to\gamma_i$, $c_d,c_K\to c_5,c_6$, bold $\mathbf K,\mathbf M,\mathbf N$) are applied
+consistently; no stale symbol remains (checked: no $\delta_1$, $c_d$ or $c_K$ in §8).
+
+**Duty 2 verdict: Theorem F, Theorem 8.1 and Lemmas 8.2–8.17 agree with constructor_B + F1; no error found.**
+
+---
+
+## Duty 3. Changes against v1; cross-references; the answer, Problem 9.3, novelty
+
+`diff ../main.tex main.tex` has 14 hunks. Outside the new §8 (v2 l. 864–1248) and the new §9 opening paragraph
+(l. 1251–1252):
+
+| v1 → v2 | change | assessment |
+|---|---|---|
+| — → l. 31–33 | macros `\cU`, `\tcW`, `\tcV` | harmless |
+| 46 → 49 (abstract) | (R4) result added; open question restricted to doubling weights | correct, matches Thms A, F and Problem 9.3 |
+| 94 → 97 | tag disclaimer now refers to "the statements numbered 8.1, 8.2, …" of §8 and to NTV's Theorems 8.2, 8.3 | correct and needed (§8 now has Lemmas 8.2, 8.3; there is no Theorem 8.2/8.3 in the paper) |
+| 138 → 141–147 | Theorem F added; new paragraph (construction, pointer to Lemma 8.18, dependence on [LSSU, L]) | correct; O1 (wording), O3 ("step function") |
+| — → 156 | table row for Theorem F: yes in (R1)–(R5) | correct (Lemma 8.8) |
+| 151 → 161 | summary: (8.1) necessary everywhere, none of (8.2)–(8.6) necessary in any class "because (R4) is contained in each of the others"; open only for doubling | correct ((R4)⊂(R3), (R4)⊂(R5)⊂(R2)⊂(R1)); last sentence adds that the F pair violates (8.2) and (8.3), consistent with Prop. 4.4 |
+| 156 → 166 | novelty: "Theorems C, D, E and F are new as far as we can tell"; sentence on the F pair | wording as required. See O2 (referent of "this pair") |
+| 159 → 169 | organization: §8 proves Thm F, §9 open questions | correct |
+| 847 → 857 | Remark 7.6: "compare Problem 8.4" → "by Theorem F, they can even be infinite" | correct (F pair is in (R4); (8.2), (8.3) fail and $\|H_0\|=\infty$) |
+| 896–900 → 1293 | "would need a different mechanism; multi-scale constructions … seem to be needed" → description of the F mechanism | correct (it has now been carried out) |
+| 902–903 → 1295–1296 | Problems 8.3, 8.4 → Problem 9.3 (doubling) | correct: every non-doubling part of 8.3, 8.4 is answered by Theorem F |
+| 906 → 1299 | dropped: Prop. 4.2 sentence (supports in disjoint arcs) and the "four pairs … we have not carried this out" idea; added: F weight not doubling, obstruction | justified: doubling weights cannot vanish on arcs, so the Prop. 4.2 remark is vacuous for Problem 9.3; the four-pair idea is now §8 (Lemma 8.6) |
+
+Nothing verified in v1 is lost: §§1–7 (v1 l. 1–853 ↔ v2 l. 1–863) are unchanged except the lines above, and
+Lemma 9.1 / Corollary 9.2 (v1 Lemma 8.1 / Cor. 8.2) are verbatim.
+
+**Cross-references.** No undefined reference or citation in the build (Duty 4). The labels `prob:84`, `prob:R4`
+were removed and are no longer referenced; all 23 new labels are referenced at least once. I checked by hand that every new or changed
+`\ref` points to the intended statement: `thm:F`, `thm:Ffull`, `sec:F`, `sec:Fpert`, `lem:dipsneeded` (l. 147,
+866), `cor:nodoubling` (l. 1296, 1299), `prob:doubling` (l. 1251, 1299), `rem:Ebelow`, `cor:O1`, `prop:infwv`,
+`prop:gluedbounded`, `prop:bounded`, `prop:H0lower`, `lem:cones`, `lem:localfar` (l. 1229, "the proof of
+Lemma 8.4(ii)"), `cor:LSUT`, `thm:LSSU`, `eq:dnm`, `eq:gradP`, `eq:deltaz`. Compiled numbering (pdftotext):
+Theorem 8.1, Lemmas 8.2–8.8, Propositions 8.9–8.11, Lemmas 8.12–8.13, Proposition 8.14, Lemmas 8.15–8.16,
+Proposition 8.17, Lemma 8.18, Corollary 8.19, Lemma 9.1, Corollary 9.2, Problem 9.3 — as used in this report.
+
+**The answer.** Stated correctly and consistently in the abstract (l. 49), §1.3 (l. 161) and §9 (l. 1251):
+(8.1) is necessary in every class (Theorem A); none of (8.2)–(8.6) is necessary in any of (R1)–(R5), by the single
+(R4) pair of Theorem F; open for doubling weights.
+
+**Problem 9.3 (l. 1295–1297).** Stated exactly: doubling in the sense of l. 1237; first question $\|H_0\|<\infty$;
+second question (8.2), (8.3), (8.5), (8.6). For the problem to be open, no pair of the paper may consist of two
+doubling weights. The paper says this for Theorems D and F (l. 1299) but not for **Theorem C**, which is the natural
+candidate for the second question: its second weight $v=\sin^2(\theta/2)$ is doubling, its first weight is bounded
+below, and (8.2), (8.3), (8.5), (8.6) all fail for it. I checked that its first weight is *not* doubling:
+with $J_\delta=\{e^{i\theta}:\delta\le\theta\le3\delta\}$, $2J_\delta=\{0\le\theta\le4\delta\}$,
+
+- $\int_{2J_\delta}w\,dm\ge\frac1{4\pi}\log^{-1/2}(e/\delta)$: for $\rho\ge1-\delta$ and $0\le\theta\le1-\rho$,
+  $|1-\rho e^{i\theta}|^2\le2(1-\rho)^2$, so $P_\rho\ge\frac1{2(1-\rho)}$ and $\int_{2J_\delta}P_\rho\,dm\ge\frac1{4\pi}$;
+  integrate over $\nu([1-\delta,1))=m(\delta)$;
+- $\int_{J_\delta}w\,dm=O(\log^{-3/2}(e/\delta))$: on $J_\delta$, $P_\rho\le\min(\frac{2}{1-\rho},\frac{\pi^2(1-\rho)}{\delta^2})$ for
+  $\rho\ge\frac12$, and $P_\rho\le3$ for $\rho<\frac12$; with $d\nu=\frac{dr}{2r\log^{3/2}(e/r)}$ ($r=1-\rho$) this gives
+  $\int_{J_\delta}w_0\,dm\le C(\log^{-3/2}(e/\delta)+\sqrt\delta)$, and $\int_{J_\delta}\frac{|1+t|^2}4dm\le\frac\delta\pi$.
+
+So $w(2J_\delta)/w(J_\delta)\gtrsim\log(e/\delta)\to\infty$. Numerically (`code_audit1/check_thmC_not_doubling.py`,
+exact arc masses of $P_\rho$): the ratio is 8.5, 17.5, 34.8, 68.5, 135.6, 269.8 for $\delta=10^{-2},10^{-4},\dots,10^{-64}$,
+i.e. about $1.8\log(e/\delta)$. Hence Problem 9.3 is correctly open, but the paper does not say why Theorem C does not
+answer its second question. Since the abstract and l. 1251 assert that the doubling case is open, this should be
+stated: **R1** below.
+
+**Novelty.** l. 166: "Theorems C, D, E and F are new as far as we can tell", and l. 166 end "as far as we can tell the
+necessity of the latter has not been studied". Correct wording.
 
