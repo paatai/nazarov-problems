@@ -3277,7 +3277,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO in the class of distributional solutions in C([0,T];L^p), for every p in (1,∞): the explicit unbounded stationary solution U(x) = (2/π) log tan(πx/2), which lies in every L^p and satisfies ½U² − H̃U = ½, and the solution of KNS Theorem 5.3 with datum U (bounded for t > 0) are two different solutions, and switching between them gives infinitely many; also: L² stationary solutions correspond to inner functions (bounded ones are constant), uniqueness for solutions of small oscillation, and uniqueness in the one-sided Lipschitz (Oleinik) class for every L^p datum; open: solutions bounded for t > 0 (reduced to one lemma) and the energy class; U itself appears formally in flame-front theory (Thual–Frisch–Hénon 1985, Joulin–Denet 2008)'
   openness_file: catalog/openness/F_operators_pde.md
   status_refs:
   - label: N. Alibaud, B. Andreianov, A. Ouédraogo, Comm. Partial Differential Equations 45 (2020); uniqueness of kinetic (entropy) solutions with L¹ data
@@ -3288,6 +3288,19 @@ problems:
   - label: C. Miao, G. Wu, J. Differential Equations 247 (2009); global well-posedness in critical Besov spaces
     url: https://doi.org/10.1016/j.jde.2009.03.028
     locator: Thm 1.1
+  progress: full
+  result: solved
+  short_title: Non-uniqueness of rough-data solutions of the critical fractal Burgers equation
+  keywords:
+  - fractal Burgers equation
+  - critical dissipation
+  - non-uniqueness
+  - distributional solutions
+  - stationary solutions
+  - conformal mapping
+  - inner functions
+  - Oleinik condition
+
 - id: N171
   slug: continuity-at-t-0-in-h-r-0-r-12-for-the-critical
   title: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation

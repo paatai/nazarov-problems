@@ -26,7 +26,10 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location (arXiv v1): \S1, p.~4; Theorem~5.3 and Remark~2 after it, end of \S5, p.~31.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no in the class of distributional solutions in
+$C([0,T];L^p)$, for every $p\in(1,\infty)$ --- an explicit unbounded stationary solution lying in every $L^p$ gives infinitely many solutions
+with the same datum; uniqueness holds in the one-sided Lipschitz (Oleinik) class for every $L^p$ datum and for solutions of small oscillation;
+open: solutions bounded for $t>0$, and the energy class; paper in preparation --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,7 +70,36 @@ The class is not specified in \cite{KNS}. For data $u_0\in H^s$, $s>3/2-2\alpha$
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer: no, in the class of distributional solutions in $C([0,T];L^p)$, for every $p\in(1,\infty)$.} Work on $\mathbb T=\R/\mathbb Z$ (the
+period is irrelevant by scaling), with $\Lambda=(-\partial_{xx})^{1/2}$ and $\tilde H$ the conjugate function, so that $\Lambda=\partial_x\tilde H$. The function
+\[
+U(x)=\tfrac2\pi\log\tan\tfrac{\pi x}2\qquad(0<x<1),
+\]
+extended periodically, lies in $L^p$ for every $p<\infty$ and in $H^s$ for every $s<\frac12$, is unbounded, and satisfies $\frac12U^2-\tilde HU=\frac12$
+almost everywhere; hence it is a stationary distributional solution of (79), and also a weak solution in the sense of \cite{KNS}. The solution of
+Theorem~5.3 with datum $U$ is bounded for $t>0$, so it differs from $U$; switching from $U$ to it at any time $t_0\in[0,\infty]$ gives infinitely many
+distributional solutions in $C([0,\infty);L^p)$, for every $p<\infty$, with the same datum. The identity expresses that $\frac12+\frac12U^2-iU$ is the
+boundary function of $q(z)=1+\frac8{\pi^2}(\operatorname{artanh}\sqrt z)^2$, which maps the disc conformally onto the interior of a parabola.
+
+Further verified results: (i) the real $L^2$ stationary distributional solutions are the constants and the functions obtained from inner
+functions through $q$; every bounded one is constant; (ii) two distributional solutions in $L^2(\mathbb T\times(0,T))$ with the same datum coincide
+if $|u+v-2c(t)|\le2\theta<2$ for some function $c$ (in particular, bounded solutions whose oscillations add up to less than $4$); (iii) for every
+$u_0\in L^p$, $1<p<\infty$, the solution of Theorem~5.3 is the only distributional solution in $C([0,T];L^1)$ that satisfies, for every $\varepsilon>0$,
+a one-sided Lipschitz bound $v(x+h,t)-v(x,t)\ge-\kappa_\varepsilon h$ ($h>0$) for $t>\varepsilon$.
+
+\noindent\emph{Still open:} uniqueness among solutions that are bounded for $t>0$ (it would follow from the statement that bounded distributional
+solutions at the critical order satisfy the one-sided Lipschitz bound), uniqueness in the energy class, and bounded solutions of large oscillation.
+
+\noindent\emph{Credits.} The function $U$ and the relation $\frac12U^2-\tilde HU=\frac12$ appear formally, without proof and without a
+Cauchy-problem statement, as the steady slope of a flame front in the inviscid Michelson--Sivashinsky model \cite{TFH,JD}; the map $q$ is classical
+in geometric function theory \cite{MM,Ro}. The non-uniqueness theorem and the classification by inner functions are new as far as we can tell.
+\end{quote}
+
+Audit record: \texttt{targets/rough-burgers/AUDIT.md}.\\
+Paper: in preparation (\texttt{paper/rough-burgers/}).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -77,5 +109,9 @@ No progress yet.
 \bibitem{DDL} H.~Dong, D.~Du, D.~Li, \emph{Finite time singularities and global well-posedness for fractal Burgers equations}, Indiana Univ.\ Math.\ J.\ \textbf{58} (2009), 807--822.
 \bibitem{MW} C.~Miao, G.~Wu, \emph{Global well-posedness of the critical Burgers equation in critical Besov spaces}, J.\ Differential Equations \textbf{247} (2009), 1673--1693; arXiv:0805.3465.
 \bibitem{AA} N.~Alibaud, B.~Andreianov, \emph{Non-uniqueness of weak solutions for the fractal Burgers equation}, Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire \textbf{27} (2010), 997--1016; arXiv:0907.3695.
+\bibitem{TFH} O.~Thual, U.~Frisch, M.~H\'enon, \emph{Application of pole decomposition to an equation governing the dynamics of wrinkled flame fronts}, J.\ Physique \textbf{46} (1985), 1485--1494.
+\bibitem{JD} G.~Joulin, B.~Denet, \emph{The Sivashinsky equation for corrugated flames in the large-wrinkle limit}, Phys.\ Rev.\ E \textbf{78} (2008), 016315; arXiv:0806.4338.
+\bibitem{MM} W.~Ma, D.~Minda, \emph{Uniformly convex functions}, Ann.\ Polon.\ Math.\ \textbf{57} (1992), 165--175.
+\bibitem{Ro} F.~R{\o}nning, \emph{Uniformly convex functions and a corresponding class of starlike functions}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{118} (1993), 189--196.
 \end{thebibliography}
 \end{document}

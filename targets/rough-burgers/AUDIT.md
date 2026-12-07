@@ -63,3 +63,27 @@ From `blind_statements_B.md` only, own proofs:
 - The extension of Theorem 4 to θ = 1 is a claim of blind B only (not hostile-audited); it may enter a paper only with its own check.
 - Theorems 1, 2 and Proposition 3 (the negative answer): blind A VALID; hostile A pending.
 
+## Hostile audit A (§§1–4 + literature; bc-133b80b3…, `audit_hostile_A.md`), finished 2026-12-07 06:48 PT — recorded by the coordinator
+No fatal error. Lemma 2.1 VALID; Theorem 1 (a)–(d) VALID, (e) VALID WITH FIXES (F-2: the Oleinik inequality is known for S(t)u₀ (companion
+Lemma 4.4(ii)) and for entropy solutions at λ < 1 — not claimed for all entropy solutions at λ = 1); Lemma 3.1 VALID; Theorem 2 VALID (the crux,
+S(t)V bounded for t > 0 while V is not, holds for three independent reasons, including the Oleinik bound ‖S(t)V‖_∞ ≤ 1/(2t)); Lemma 4.1 VALID;
+Proposition 3 VALID. Minor fixes F-1 (justify "constants are fixed points"), C-1 (continuity at t₀), C-2, C-3 (Remark 3.2 wording), L-1
+(novelty). The answer to Q as fixed in NOTE.md is NO, also for KNS's weak solutions; uniqueness among solutions smooth for t > 0 is known (K3).
+Literature (§J): **partly known** — V and ½V² + H̃V = ½ appear formally (no proof, no distributional or Cauchy-problem statement) as the steady
+inviscid Michelson–Sivashinsky flame slope: Thual–Frisch–Hénon, J. Physique 46 (1985) 1485–1494 (as an integral, eq. (4.22)); Joulin–Denet,
+Phys. Rev. E 78 (2008) 016315, arXiv:0806.4338 (closed form, formal check, Möbius family); the map q is classical (Ma–Minda, Ann. Polon. Math. 57
+(1992); Rønning, Proc. AMS 118 (1993)). Non-uniqueness at λ = 1 (Theorem 2) and the inner-function classification with bounded rigidity
+(Proposition 3) were not found anywhere: new as far as we can tell.
+
+## Coordinator's conclusion (2026-12-07 06:48 PT)
+- **N170 SOLVED (answer NO in the distributional class; all claims VERIFIED — hostile A, B and blind A, B):** for every p ∈ (1, ∞), distributional
+  solutions in C([0,T]; L^p) of the critical fractal Burgers equation are not unique (Theorems 1–2: the unbounded stationary solution V versus
+  the KNS solution S(·)V, and the switched family). Verified positive results: Proposition 3 (L² stationary solutions ↔ inner functions; bounded ⇒
+  constant), Theorem 4 + Corollary 5.2 (small oscillation), Theorem 5 (Oleinik class, every L^p datum), Proposition 7.1 (Lemma M ⇒ uniqueness in
+  𝒲^b_p). Fixes to apply in the paper: F-1, F-2, C-1–C-3, L-1 (hostile A); δ₀ ≤ δ < 4 − δ₀, v(0) = u₀ line, no 𝒲^∞ clause, Remark 5.3(a)
+  wording (hostile B, blind B).
+- Novelty: Theorem 2 and Proposition 3 new as far as we can tell; V itself known formally in flame-front theory (credit TFH 1985, JD 2008);
+  Theorem 5's method classical (Oleinik duality), its statement at the critical order new as far as we can tell; Theorem 4 new as far as we can tell.
+- Open: uniqueness among solutions bounded for t > 0 (reduced to Lemma M), in the energy class, and among bounded solutions of large oscillation;
+  the θ = 1 case of Theorem 4 (claimed by blind B; not hostile-checked).
+
