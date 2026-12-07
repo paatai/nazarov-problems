@@ -1,0 +1,53 @@
+# Paper audit 1 — `paper/zygmund-union/` (independent)
+
+Auditor: paper auditor 1. Audited files: `main.tex` (md5 d7cbbd2c0620040a1cebfb286aaf6c9e, 630 lines), `main.pdf`
+(md5 e5bccf15bc70e7ee86bf7c10f446f8c7, 15 pp.), `STATUS.md`, `code/`. Nazarov's draft fetched into `/tmp/audit1/paper_naz.tex`
+from https://web.archive.org/web/2022/https://users.math.msu.edu/users/fedja/Published/paper.tex (redirects to the snapshot
+20230322034253; 5506 lines, md5 347f6f8b717c4c5e0c658726c2e49bb3). Scratch work in `/tmp/audit1/`.
+
+(Work in progress — sections are filled in as the audit proceeds.)
+
+## Item 2 — my own derivation of Remarks 6.2–6.3 (written BEFORE reading Section 6 of the paper)
+
+At this point I had read only the statement of Theorem 1.6 (line 124–126: σ_ess(T_E) ⊂ [μ(E) − s(E), μ(E) + s(E)],
+s(E) = sup_{r≠0} |χ̂_E(r)|, and ‖X_E‖_ess ≤ s(E)) and line 128 ("In general the interval cannot be shortened").
+
+**Claim D1.** Let Λ1 = {4^j : j ≥ 0}, Λ2 = Λ1 + 1, Λ = Λ1 ∪ Λ2, and E ⊂ T measurable with 0 < μ(E) = μ < 1. Put c = χ̂_E(1).
+Then σ_ess(T_E) = {μ − |c|, μ + |c|} and ‖X_E‖_ess = |c|. If E is an arc of length m ∈ (0, 1), then |c| = s(E) = sin(πm)/π, so
+σ_ess(T_E) = {m − sin(πm)/π, m + sin(πm)/π}: both endpoints of the interval of Theorem 1.6 belong to σ_ess(T_E) (so the interval
+is the convex hull of σ_ess and cannot be shortened at either end), and μ − s(E) = m − sin(πm)/π equals the lower bound of
+Theorem 1.6 (equality in the bathtub bound of Lemma 2.3).
+
+*Proof.* (i) Λ1 ∩ Λ2 = ∅ (4^j + 1 is 2 or odd > 1, 4^k is 1 or even). R(Λ1) = R(Λ2) = 1 (base-4 digits: 4^j − 4^k, j ≠ k,
+determines (j, k)). (ii) Orthonormal basis e_{4^j}, e_{4^j+1}; the matrix of T_E is G_{λ,λ'} = ⟨T_E e_{λ'}, e_λ⟩ = χ̂_E(λ − λ').
+Group the basis into the 2-dimensional blocks H_j = span{e_{4^j}, e_{4^j+1}}. Within H_j the matrix is [[μ, c̄], [c, μ]]
+(eigenvalues μ ± |c|). Let B be the block-diagonal part and K = T_E − B. The entries of K are χ̂_E(4^j − 4^k + ε) with j ≠ k,
+ε = a − b ∈ {−1, 0, 1} (a, b ∈ {0, 1}; ε = 0 occurs twice). Since 4^j − 4^k = 4^{min}(4^{|j−k|} − 1)·(±1) is a nonzero multiple
+of 3 and these numbers are distinct for distinct ordered pairs (j, k), the integers 4^j − 4^k + ε (j ≠ k, ε ∈ {−1,0,1}) are
+pairwise distinct and nonzero. Hence ‖K‖²_HS ≤ 2 Σ_{r≠0} |χ̂_E(r)|² = 2(μ − μ²) < ∞: K is Hilbert–Schmidt, self-adjoint.
+(iii) B has the two eigenvalues μ ± |c|, each of infinite multiplicity (if c ≠ 0; B = μ·I if c = 0), so σ_ess(B) = {μ ± |c|},
+and by Weyl's theorem σ_ess(T_E) = σ_ess(B + K) = σ_ess(B). (iv) X_E: its matrix entries ⟨X_E e_{4^k}, e_{4^j+1}⟩ =
+χ̂_E(4^j − 4^k + 1); the part j = k equals c·U with U e_{4^j} = e_{4^j+1} unitary L²_{Λ1} → L²_{Λ2}; the rest is Hilbert–Schmidt
+(same count). So ‖X_E‖_ess = |c|·‖U‖_ess = |c|. (v) Arc E = [a, a + m]: |χ̂_E(r)| = |sin(πrm)|/(π|r|) ≤ sin(πm)/π because
+|sin(rθ)| ≤ |r|·|sin θ| for r ∈ Z (induction: |sin((n+1)θ)| ≤ |sin nθ| + |sin θ|). So s(E) = |c| = sin(πm)/π. ∎
+
+**Claim D2 (every E, not only arcs).** If 0 < μ(E) < 1, then s(E) > 0 is attained at some r0 ≠ 0 (Riemann–Lebesgue), and the same
+argument with Λ2 = (Λ1 + r0) ∖ Λ1 (at most one point removed, since 4^j + r0 = 4^k has at most one solution) gives
+σ_ess(T_E) = {μ − s(E), μ + s(E)}: entries of K are χ̂_E(4^j − 4^k + ε r0), each integer r has at most 3 representations
+(one per ε, by the Sidon property) and each occurs at most twice in the matrix, so ‖K‖²_HS ≤ 6 Σ |χ̂_E(r)|² < ∞. So for every E the
+interval [μ − s, μ + s] is the convex hull of σ_ess(T_E) for some union of two Sidon sets (R = 1); the bound of Theorem 1.6 is
+sharp for every E, not only for arcs.
+
+**Remarks.** μ + s(E) ≤ μ + sin(πμ)/π ≤ 1 (the function μ + sin(πμ)/π is increasing on [0, 1] with value 1 at μ = 1), so the
+form [μ − s, min(1, μ + s)] of the blind reconstruction (B5) is the same interval. Since σ_ess ⊂ σ, for an arc
+min σ(T_E) ≤ m − sin(πm)/π, i.e. C(E, Λ1 ∪ Λ2) ≥ 1/(m − sin(πm)/π) ≥ 6/(π²m³)·(1 + O(m²)) for this union of two Sidon sets
+(compare Φ_R(m) ≥ 1/m from f = e_λ). The essential spectrum is a two-point set here; Theorem 1.6 claims only containment in the
+interval, and "cannot be shortened" is correct in the sense that both endpoints are attained.
+
+**Numerics** (`/tmp/audit1/sharp.py`; exact Fourier coefficients of arcs, Λ1 = {4^j : 0 ≤ j < 18}, Λ2 = Λ1 + 1, 36 frequencies,
+m ∈ {0.05, 0.1, 0.25, 0.5, 0.75, 0.9}): s(E) = |χ̂_E(1)| = sin(πm)/π to 6 digits (s computed over 1 ≤ r < 4000); the compression
+to the 6 highest blocks has eigenvalues m ± sin(πm)/π to 6 digits (e.g. m = 1/4: 0.024921 and 0.475079, six times each);
+the full 36 × 36 matrix has 13–18 eigenvalues within 10⁻³ of each endpoint and a few outliers (finite rank), e.g. min eigenvalue
+0.073276 < 0.181690 = 1/2 − 1/π at m = 1/2. Two antipodal arcs [0, 0.1] ∪ [0.5, 0.6]: χ̂_E(1) = 0 < s(E) = |χ̂_E(2)| = 0.1871, so
+for unions of arcs Λ2 = Λ1 + 1 gives σ_ess = {μ} — the arc (one arc) is needed for Λ2 = Λ1 + 1, while D2 covers every E with
+a shift r0 adapted to E.

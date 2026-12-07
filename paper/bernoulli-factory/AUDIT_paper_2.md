@@ -441,3 +441,116 @@ All five are minor and do not affect any theorem, lemma or proof of the main res
   looking for where 16 and 4q are used.
 - **O8 (line 625, Remark 8.1 bullet).** "stays between 0.04 and 0.18": the smallest value in `check_lemmas.txt` is 0.0387 (n = 128).
   Consider "between 0.038 and 0.178".
+
+## Re-review (round 1)
+
+**Verdict: PASS.** All required changes of both audits are applied correctly, and the optional changes are correct. No new error or
+new mathematical claim was introduced, the build is clean, and the committed PDF is current.
+
+**Version checked (2026-12-07).**
+
+| File | md5 |
+|---|---|
+| `main.tex` (672 lines) | 7bb4bb3da4d710c255bd8bdad71b770b |
+| `main.pdf` (14 pp.) | 3e910bc8dec192580d5c42997437454d |
+| `code/check_lemmas.py` | 5bb9c2138786dc4240905f2075fbc6b3 |
+| `code/check_lemmas.txt` | 70a67e2d38950d6c2e3e7fa64b3e7b43 |
+
+I read `REVISIONS.md` and `AUDIT_paper_1.md` (now permitted). Scratch work is in `/tmp/paper_audit2_bf/rr1/`.
+
+**Method.** I made a word-level diff of the revised `main.tex` against my copy of the audited version (md5 74f1…, which is also the
+version in commit 0113a02). Exactly 24 lines changed: 37, 44, 84, 89, 108, 116, 243, 310, 333, 348, 506, 567, 583, 620, 621, 624,
+625, 650, 652, 654, 656, 658, 660 and 664. Every change is inside an existing line and is listed in `REVISIONS.md`. Nothing else in
+the file changed. I checked each changed line in the source and in the compiled PDF.
+
+### 1. My required changes R1–R5
+
+- **R1 (l. 84): applied correctly**, with my wording "the last sentence of Conjecture~34 (the one beginning ``Precisely'')". Checked
+  against the v3 source: the conjecture has four sentences, and only the last ("Precisely, there exist polynomials g_n and f_n …")
+  fails with (ii). HNP's Definition 1 counts each input as a toss of the p-coin together with a toss of a fair coin.
+- **R2 (l. 108): applied correctly**, with audit 1's wording: "proved in Sections~4 and~5 there; Section~4 opens with the sentence
+  ``In the following three sections, we restrict attention to $\alpha\notin\N$'' \cite[p.~10]{HNP}". Checked against the v3 source:
+  - Section 4 ("Lorentz operators and simultaneous approximation", p. 10) opens with exactly that sentence.
+  - Section 5 ("The iterative construction", p. 18) opens with "The goal of this section is to prove the suffiency part of
+    Theorem 8", and the proof ends with "This proves (49)" on p. 24.
+  - Section 6 ("Revisiting the claim of Lorentz", pp. 24–27) is the counterexample.
+- **R3 (l. 333 and l. 348): applied correctly**, with my wording. (4.4) now reads "if $j\ge1$ and $n\ge2(j-1)$". The proof now says
+  "for $j\ge1$, from $n/(n-i)\le2$ for $1\le i\le j-1\le n/2$, the factor with $i=0$ being $1$", which is correct. Only j ≥ 2 is
+  used: besides its own proof, (4.4) is cited at l. 381 (Lemma 5.2, "For $2\le j\le q$"), l. 428 (Proposition 5.3(C), sum over
+  2 ≤ j ≤ q) and l. 620 (computations, 2 ≤ j ≤ 8). The consequential edit at l. 620 ("in $20804$ cases with $2\le j\le8$") is right:
+  my own recount over the script's values of n (1, …, 64, 100, 127, 128, 255, 256) gives 20804 triples (n, k, j) with
+  2 ≤ j ≤ min(8, n) and n ≥ 2(j−1).
+- **R4 (l. 621): applied correctly.** It now reads "$26779651/3\approx8.93\cdot10^6$" (audit 1's wording), which is exact. The
+  script now prints "Lambda_q = 26779651/3 = 8926550.33".
+- **R5 (l. 624): applied correctly.** The new text is: the dyadic defect "equals $0.190$, $0.197$, $0.199$, $0.199$ for
+  $m=8,32,128,512$, and lies between $1/6$ (at $m=2$) and $1/4$ (at $m=1$) for all $m\le512$". Checks:
+  - I reran the revised `code/check_lemmas.py` from a copy in /tmp. It exits with code 0, stderr is empty, and it takes 16.6 s. Its
+    output is identical to the regenerated `check_lemmas.txt` except for the timing line.
+  - Compared with the audited output, only lines 9 (j-range), 23 (Λ_4), the new lines 58–63 (exact scan) and the timing line
+    differ.
+  - The new code is correct. The closed form d_{2m,k} = c(|k−m| C(2m,k) − S_k)/(2m C(2m,k)) with
+    S_k = Σ_j C(m,j) C(m,k−j) |2j−m| follows from H_{2m,m}(k,j) = C(m,j)C(m,k−j)/C(2m,k). Scanning k ≤ m suffices by the symmetry
+    k ↦ 2m − k. The squared ratio is rational, so every comparison is exact. The script asserts agreement with the four direct values
+    and the extremes 1/36 and 1/16.
+  - My own independent scan, in different code (floating-point hypergeometric weights, all m ≤ 512), gives the same results: the
+    minimum is 1/6 at m = 2 and the maximum is 1/4 at m = 1; the ratio is ≥ 0.2 for exactly the 118 odd m ≤ 235; the maximum over k
+    is at k = m for every m; and the values at m = 2^i are the ones printed. The nearest values to 0.2 (0.2000024 at m = 235,
+    0.1999979 at m = 237) were confirmed in exact arithmetic in round 0.
+  - Leaving out the limit c√(2/π) is fine. It was my parenthetical remark, not part of the required change.
+
+### 2. Audit 1's items as applied
+
+- **R1–R3** are the same points as my R1, R2 and R4, all checked above.
+- **O1 (l. 89, l. 567): correct.** "Then $f\in C^r[0,1]$ (in particular $f$ is continuous)". This only states what the regularity
+  paragraph of Section 7 (l. 498) already proves from Lemma 3.1 (f^{(r)} bounded and continuous). For r = 0, C^0 means continuous.
+  The proof's first sentence was adjusted to match.
+- **O2 (l. 44): correct.** HNP's Definition 1 (p. 2) writes IP_p(N > n) = O(ψ_n(p)), and the "Precisely" clauses of Theorems 8
+  (p. 6) and 13 (p. 9) both say "uniformly in [0, 1]".
+- **O3 (l. 116, l. 656): correct.** The arXiv API gives v1 on 2025-10-02 and v2 on 2026-09-01. The quoted phrase is in v2.
+- **O4 (DOIs at l. 652, 654, 658, 660, 664): correct.** All five DOIs match Crossref (checked in round 0). In the PDF they are
+  hyperlinks on p. 14 with targets `https://doi.org/` followed by the DOI.
+- **O5 (abstract, l. 37): correct.** "for consecutive degrees this matching fails with any fixed multiple of the barrier" is what
+  Remark 7.4 shows for the family f_n − D B_n φ_n.
+- **O6 (l. 310): correct.** The inequality max_{[a,b]}|P′| ≤ 2m²/(b−a) · max_{[a,b]}|P| for deg P ≤ m is Markov's inequality
+  rescaled from [−1,1]. Applying it i times on [0,1] with m = r+1 (the derivatives have degree ≤ r+1) gives (2(r+1)²)^i. The local
+  use of the letter m causes no clash.
+- **O7 (l. 243): correct.** After each step the bound becomes 3B_1 + M_0. The step length min{b−a, h_0/2} never decreases, so
+  finitely many steps cover [0,1].
+- **O8 (l. 583): correct.** "as $n\to\infty$, for fixed $\theta$" holds, since D ≥ 2c√n/(1 + o(1) + 4θ√n/(n+1)).
+
+### 3. Optional changes taken from my list, and declined items
+
+- My O2 and O3 coincide with audit 1's O8 and O5, checked above.
+- My O4 coincides with audit 1's O3 and was applied in part. Keeping "preprint" for [KKLS] is fine; both labels are neutral.
+- My O5: "Grundlehren Math. Wiss. 303" for [DL] is the correct series and volume, and "no.~3" for [Lo] matches Crossref.
+- My O7 (l. 506): "the condition $n_0\ge\max\{16,4q\}$ is used only in this way" is true. Outside the definition of n_0, the bound is
+  used only through n_0 ≥ ν_q, i.e. Proposition 5.3 at the dyadic levels. Lemma 6.1 holds for all m ≥ 1. Lemma 7.2 uses n_0 only as
+  the first level and in C′. Lemma 7.3 and the proof of Theorem 1.1 do not use the bound.
+- My O8 (l. 625): "between $0.038$ and $0.178$" is correct (0.0387 ≥ 0.038 and 0.1777 ≤ 0.178).
+- Declined: my O1 (the upper bound in Remark 8.1), the estimate n ≈ 16θ² from my O2, the label "unrefereed" for [KKLS], and my O6
+  (`\pdfsuppressptexinfo`). All were optional, and the stated reasons are sound.
+- **No new mathematical claim was added.** The only changed statements are Theorem 1.1, which now states what Section 7 already
+  proves, and (4.4), which is restricted. The new sentences at l. 44, 243, 310, 506 and 583 are clarifications that I verified. The
+  new numbers at l. 620–625 are computational statements, each verified exactly.
+
+### 4. Build, PDF, metadata and writing rule
+
+- **Build.** Three pdflatex passes in `/tmp/paper_audit2_bf/rr1/build` all exit with code 0. The log contains no warning, undefined
+  reference or citation, overfull or underfull box, or rerun request; the only matches are the package names infwarerr and
+  rerunfilecheck. The output has 14 pages and 430133 bytes, and the text contains no "??".
+- **Committed PDF is current.** The pdftotext output is identical to the committed `main.pdf`, and all 14 pages render identically
+  at 50 dpi.
+- **Metadata.** Author is "Curated by Paata Ivanisvili". Creator and Producer are empty, both in pdfinfo and in the raw Info
+  dictionary. The Title is unchanged.
+- **Writing rule.**
+  - The acknowledgment line (l. 646) is unchanged and is still the last line before the bibliography.
+  - A search of `main.tex`, `code/`, `STATUS.md`, `REVISIONS.md` and the PDF text for company, AI-lab, product and agent names
+    finds only that line and its rendering. `REVISIONS.md` uses "agents" only generically.
+- **Code.** `bfexact.py`, `check_factory.py` and the three `check_factory_r*.txt` are byte-identical to the audited versions in
+  commit 0113a02. Only `check_lemmas.py` and `check_lemmas.txt` changed, with the md5s stated in `REVISIONS.md`.
+
+**Optional, not blocking (pre-existing wording at l. 620).** "for $j\le8$ and $n\le256$" describes a check over the 69 values
+n ∈ {1, …, 64, 100, 127, 128, 255, 256}, not over every n ≤ 256. Writing "for $j\le8$ and $69$ values of $n\le256$" would be more
+precise. The bound's count ("$20804$ cases") already signals a finite sample.
+
+**Remaining required changes: none.**

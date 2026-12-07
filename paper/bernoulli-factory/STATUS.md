@@ -84,4 +84,4 @@
   exact recomputation (Λ₄ = 26779651/3; dyadic defect 0.190, 0.197, 0.199, 0.199 at m = 8, 32, 128, 512, and in [1/6, 1/4] for all m ≤ 512, via a new exact
   scan in `check_lemmas.py`, output regenerated); most optional suggestions applied, audit 2 O1 (new claim) and O6 (metadata) declined; main.tex md5
   7bb4bb3d… (672 lines), main.pdf md5 3e910bc8… (14 pp.). Awaiting confirmation by both auditors.
-
+- 2026-12-06 18:57 PT: paper audit 1 re-review (round 1, md5 7bb4bb3d…): **PASS WITH MINOR REVISIONS** — all required changes of both audits applied correctly (Λ₄ = 26779651/3; dyadic-defect values confirmed by rerunning `check_lemmas.py` and an independent exact scan); optional edits correct, no new claims; clean build. One remaining change RR1 (l. 620): the Lemma 4.1 formula was checked for n ∈ {1–64, 100, 127, 128, 255, 256}, not 'for n ≤ 256' (replacement text in `AUDIT_paper_1.md`). To be applied after paper audit 2's re-review returns.
