@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
 
 ## Papers in progress
+- green-potential (N006): writer running (bc-99db6c37…).
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2 running (bc-c7298059…, bc-b9e02b9d…).
 - turan-small-sets (N234): writer running (bc-62c87a13…).
 - bellman-bump (N022): paper written (13 pp.); paper audits 1, 2 running (bc-b85dd173…, bc-6ecec683…).
@@ -67,7 +68,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (20:22 PT): only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also with w, v > 0 a.e.); (8.4) fails for an a.c. version
   of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported weights; via the 2014 characterisation); open: (8.4) for a.e.-positive or doubling
   weights. Hostile: no fatal error (21:17 PT); blind VALID ⇒ **N006 SOLVED (answer no)** (22:36 PT); (8.4) alone for a.e.-positive weights open.
-  Paper writer launched.
+  Paper writer running (bc-99db6c37…).
 - polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): constructor A claims a FULL answer YES (19:59 PT):
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,

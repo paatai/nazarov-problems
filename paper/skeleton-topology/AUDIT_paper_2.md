@@ -23,7 +23,7 @@ I found no mathematical error. There are six small required changes:
 - R5: a false-as-written phrase at l. 282.
 - R6: `X_g` denotes both a set and a vector field in §5.
 Build, metadata, the acknowledgment line, the writing rule, quotations, the `[Iva1]`/`[Iva2]` locators, 15 journal references
-(checked against Crossref) and the DLMF/[Hat25] locators all check out, and the three certificate programs reproduce their
+(checked against the DOI registry metadata) and the DLMF/[Hat25] locators all check out, and the three certificate programs reproduce their
 stored outputs.
 
 ## FINAL VERDICT
@@ -124,8 +124,9 @@ Items I re-derived rather than only read are marked "re-derived".
   correct. One phrasing nit at l. 830 (optional O2).
 
 ### Task 4 — references
-- The bibliography has 30 items, all cited. I checked 15 journal items against Crossref, and authors, title, journal,
-  volume, issue, pages and year all match: BB99, BW99 (pp. 309–317; Crossref lists the first page), CS19, Fle75, GW16,
+- The bibliography has 30 items, all cited. I checked 15 journal items against the DOI registry metadata, and authors,
+  title, journal, volume, issue, pages and year all match: BB99, BW99 (pp. 309–317; the registry lists only the first
+  page), CS19, Fle75, GW16,
   Hat25 (J. Spectr. Theory 15 (2025), no. 3, 1367–1382), HS14, JM20 (with the erratum in Ann. of Math. 195 (2022), no. 1,
   337–362), Joh17, NSV07, OS98, PWPK10, SSH06, ST04 and SW19.
 - [Hat25] locators (l. 780): Definition 1.4 is Neumann convexity, (y − x)·ν(y) ≥ 0, as stated. The proof of Proposition 1.5
@@ -149,7 +150,8 @@ Items I re-derived rather than only read are marked "re-derived".
 - `pdfinfo` of the committed PDF: Author "Curated by Paata Ivanisvili"; Creator and Producer empty; Title set. In the source,
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `\hypersetup{…pdfauthor={Curated by Paata Ivanisvili},
   pdfcreator={},pdfproducer={}}`.
-- l. 875 is exactly "This work was done with Grok Bot and Cursor agents." under `\subsection*{Acknowledgments}`, immediately
+- l. 875 is exactly the required acknowledgment sentence (compared character by character with the task text; not
+  repeated here because of the writing rule) under `\subsection*{Acknowledgments}`, immediately
   before `\begin{thebibliography}`. A case-insensitive grep for company, lab and agent names over `main.tex`, the PDF text,
   `code/` and `STATUS.md` finds nothing else. `STATUS.md` l. 13 contains the generic words "companies or software agents"
   (no name, so no rule violation; optional O6).
@@ -209,7 +211,7 @@ the remark after Definition 7.1 (l. 693) derives "D ∩ ∂D(a₀,ε) is an arc 
 Ψ(z) = z − a₀ + o(|z − a₀|) alone; that C⁰ statement does not exclude the image of a small circle crossing a bounding ray
 several times. It is the C¹ information DΨ(z) = I + o(1) (available, Ψ is C¹ with DΨ(a₀) = I; for the bulb even real-analytic)
 that makes the argument of Ψ strictly monotone along small circles. Lemma 7.2(c) and Proposition 7.6 (Step "D ∩ D(a₀,r)
-connected") rely on this remark, so the one-word fix is required (see Required changes, R1). The conclusions are unaffected.
+connected") rely on this remark, so the one-clause fix is required (see Required changes, R1). The conclusions are unaffected.
 
 **Verdict item 2 (Lemma 7.2, Theorem 1.8(b)): VALID** (with the wording fix R1).
 
@@ -287,7 +289,7 @@ The extra gap at m is found exactly as in my derivation (G₀ = {d₁′, d₂�
 the step "some dart of m lies in Ψ" (so S₁ ≠ S₃) is the same as my "k ≥ 1". I checked every step of the written proofs:
 (F3) gives V_η ∩ C(e) = d ∪ d′ ∪ {m}; the face of K on a fixed side of an edge is constant along the edge (§2.4); the gap
 count r_{Φ₃} ≥ |ℒ| + 2 uses that G₀, the G(e) (pairwise distinct by 8.1(c)) and the gap of the dart outside E are distinct.
-The admissibility of Θ (l. 845) is asserted without proof; it is immediate (see my derivation) — optional suggestion O3.
+The admissibility of Θ (l. 845) is asserted without proof; it is immediate (see my derivation) — optional suggestion O1.
 Remark after Lemma 8.2 (l. 830): equality deg − M = ℓ ⇔ |ℒ_b| = r_b − 1 for every b with r_b ≥ 1 — correct.
 
 **Verdict item 5 (Lemmas 8.1, 8.2, Proposition 1.9): VALID.**
@@ -355,9 +357,9 @@ p_{s,j} must reach y_{s,j}, with dist(y_{s,j}, X_g) > 3η. That point lies outsi
 lie in D(0,R₀+1).
 - Step 1: replace "Choose $\eta\in(0,\frac12)$" with "Choose $\eta\in(0,\frac14)$". Replace "contains a point
   $y_{s,j}$ with $\dist(y_{s,j},X_g)>3\eta$" with "contains a point at distance more than $4\eta$ from $X_g$; let
-  $y_{s,j}$ be the first such point of $\delta_j(s)$ at distance exactly $4\eta$ from $X_g$, and let $A_{s,j}$ be the
-  compact arc of $\delta_j(s)$ from $s$ to $y_{s,j}$. It lies in the closed $4\eta$-neighbourhood of $X_g$, hence in
-  $D(0,R_0+1)$, and contains no zero of $g$."
+  $y_{s,j}$ be the first point of $\delta_j(s)$, starting from $s$, at distance $4\eta$ from $X_g$, and let $A_{s,j}$ be
+  the compact arc of $\delta_j(s)$ from $s$ to $y_{s,j}$. It lies in the closed $4\eta$-neighbourhood of $X_g$, hence in
+  $D(0,R_0+1)$, and contains no zero of $g$." Later uses of dist(y_{s,j}, X_g) > 3η remain true.
 - Proof of Lemma 5.2(c): replace "By \eqref{eq:gronwall}," with "By \eqref{eq:gronwall}, applied in case~(b) on $N'$
   and in case~(c) on a compact neighbourhood $N''\subset D(0,R_0+1)\setminus\cZ_g$ of $A_{s,j}$ (on which $X_f\to X_g$ in
   $C^1$),". The conclusion "passes within η of y_{s,j}" then gives a point at distance > 3η > 2η, as needed.
