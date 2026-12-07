@@ -39,7 +39,7 @@ def price_kinked(lp, rng, n_samples=20000, slope_scale=30.0):
             continue
         rc = lp.reduced_cost(ms)
         if rc > 1e-10:
-            out.append((rc, ms))
+            out.append((rc, ms, ('kink', int(i), int(k), int(j), float(a1), float(a2))))
     out.sort(key=lambda t: -t[0])
     return out
 
@@ -50,8 +50,8 @@ def run(lp, n_iter=30, n_add=300, seed=0, verbose=True, n_samples=20000):
     hist = [val]
     for it in range(n_iter):
         cands = price_kinked(lp, rng, n_samples=n_samples)
-        for rc, ms in cands[:n_add]:
-            lp.add(ms)
+        for rc, ms, par in cands[:n_add]:
+            lp.add(ms, par)
         val = lp.solve()
         hist.append(val)
         if verbose:

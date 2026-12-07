@@ -158,83 +158,83 @@ def polyval_c(c, z):
     return np.polyval(c, z)
 
 
-def critical_points(A, rng, tries=6):
-    """All critical points of V on S^2. Returns (X3 (k,3), kind (k,) +1 max / -1 saddle, |R'|, ok)."""
+def chart_candidates(A, c):
+    """Critical points found in the stereographic chart sending c to infinity (unit vectors)."""
     N = A.shape[0]
-    for attempt in range(tries):
-        # chart: send a point far from all a_i to infinity
-        best, bestd = None, -1
-        for _ in range(20):
-            c = rng.standard_normal(3); c /= np.linalg.norm(c)
-            d = np.min(np.linalg.norm(A - c, axis=1))
-            if d > bestd:
-                best, bestd = c, d
-        Qr = rot_to_north(best)
-        B = A @ Qr.T
-        a = to_plane(B)
-        p = np.poly(a)                      # monic, highest degree first
-        dp = np.polyder(p)
-        zp = np.concatenate([dp, [0.0]])    # z p'
-        Npoly = N * p
-        Qp = np.polysub(Npoly, zp)          # N p - z p', degree <= N-1
-        Qp = np.trim_zeros(Qp, 'f')
-        P = dp
-        n = N - 1
-        # numerator of R*(R(z)) - z:  sum_k conj(P_k) P^k Q^(n-k) - z sum_k conj(Q_k) P^k Q^(n-k)
-        Pc = np.conj(P)[::-1]   # ascending coefficients of conj P
-        Qc = np.conj(Qp)[::-1]
-        powP = [np.array([1.0 + 0j])]
-        powQ = [np.array([1.0 + 0j])]
-        for k in range(n + 1):
-            powP.append(np.polymul(powP[-1], P))
-            powQ.append(np.polymul(powQ[-1], Qp))
-        S1 = np.array([0j]); S2 = np.array([0j])
-        for k in range(n + 1):
-            term = np.polymul(powP[k], powQ[n - k])
-            if k < len(Pc):
-                S1 = np.polyadd(S1, Pc[k] * term)
-            if k < len(Qc):
-                S2 = np.polyadd(S2, Qc[k] * term)
-        F = np.polysub(S1, np.polymul([1.0, 0.0], S2))
-        roots = np.roots(F)
-        crit = []
-        for z in roots:
-            if not np.isfinite(z):
-                continue
-            for it in range(60):
-                Pz = np.polyval(P, z); Qz = np.polyval(Qp, z)
-                R = Pz / Qz
-                dP = np.polyval(np.polyder(P), z); dQ = np.polyval(np.polyder(Qp), z)
-                Rp = (dP * Qz - Pz * dQ) / Qz**2
-                h = R - np.conj(z)
-                den = abs(Rp) ** 2 - 1
-                if abs(den) < 1e-14:
-                    break
-                delta = -(np.conj(h) + np.conj(Rp) * h) / den
-                z = z + delta
-                if abs(delta) < 1e-15 * (1 + abs(z)):
-                    break
+    Qr = rot_to_north(c)
+    B = A @ Qr.T
+    a = to_plane(B)
+    p = np.poly(a)
+    dp = np.polyder(p)
+    zp = np.concatenate([dp, [0.0]])
+    Qp = np.trim_zeros(np.polysub(N * p, zp), 'f')
+    P = dp
+    n = N - 1
+    Pc = np.conj(P)[::-1]
+    Qc = np.conj(Qp)[::-1]
+    powP = [np.array([1.0 + 0j])]
+    powQ = [np.array([1.0 + 0j])]
+    for k in range(n + 1):
+        powP.append(np.polymul(powP[-1], P))
+        powQ.append(np.polymul(powQ[-1], Qp))
+    S1 = np.array([0j]); S2 = np.array([0j])
+    for k in range(n + 1):
+        term = np.polymul(powP[k], powQ[n - k])
+        if k < len(Pc):
+            S1 = np.polyadd(S1, Pc[k] * term)
+        if k < len(Qc):
+            S2 = np.polyadd(S2, Qc[k] * term)
+    F = np.polysub(S1, np.polymul([1.0, 0.0], S2))
+    roots = np.roots(F)
+    dP_ = np.polyder(P); dQ_ = np.polyder(Qp)
+    out = []
+    for z in roots:
+        if not np.isfinite(z) or abs(z) > 1e3:
+            continue
+        for it in range(60):
             Pz = np.polyval(P, z); Qz = np.polyval(Qp, z)
             R = Pz / Qz
-            if abs(R - np.conj(z)) < 1e-9 * (1 + abs(z)) ** 2:
-                dP = np.polyval(np.polyder(P), z); dQ = np.polyval(np.polyder(Qp), z)
-                Rp = (dP * Qz - Pz * dQ) / Qz**2
-                crit.append((z, abs(Rp)))
-        # dedupe
-        uniq = []
-        for z, r in crit:
-            if all(abs(z - w) > 1e-7 * (1 + abs(z)) for w, _ in uniq):
-                uniq.append((z, r))
-        kinds = np.array([1 if r < 1 else -1 for _, r in uniq])
-        rps = np.array([r for _, r in uniq])
-        nmax = int((kinds == 1).sum()); nsad = int((kinds == -1).sum())
-        if nsad - nmax == N - 2 and len(uniq) > 0:
-            zs = np.array([z for z, _ in uniq])
-            X3 = to_sphere(zs) @ Qr      # back to original frame (Qr orthogonal)
-            # sanity: field vanishes
-            res = max(np.linalg.norm(field(x, A, 1.0)) for x in X3)
-            if res < 1e-6:
-                return X3, kinds, rps, True
+            Rp = (np.polyval(dP_, z) * Qz - Pz * np.polyval(dQ_, z)) / Qz**2
+            h = R - np.conj(z)
+            den = abs(Rp) ** 2 - 1
+            if abs(den) < 1e-14:
+                break
+            delta = -(np.conj(h) + np.conj(Rp) * h) / den
+            z = z + delta
+            if abs(delta) < 1e-15 * (1 + abs(z)):
+                break
+        Pz = np.polyval(P, z); Qz = np.polyval(Qp, z)
+        R = Pz / Qz
+        if abs(R - np.conj(z)) < 1e-8 * (1 + abs(z)) ** 2:
+            Rp = (np.polyval(dP_, z) * Qz - Pz * np.polyval(dQ_, z)) / Qz**2
+            out.append((to_sphere(np.array([z]))[0] @ Qr, abs(Rp)))
+    return out
+
+
+def critical_points(A, rng, tries=8):
+    """All critical points of V on S^2 (union over random charts). Returns (X3, kind (+1 max, -1 saddle),
+    |R'|, ok); ok iff Poincare-Hopf holds and the last chart found nothing new."""
+    N = A.shape[0]
+    found = []
+    stable = 0
+    for attempt in range(tries):
+        while True:
+            c = rng.standard_normal(3); c /= np.linalg.norm(c)
+            if np.min(np.linalg.norm(A - c, axis=1)) > 0.3:
+                break
+        new = 0
+        for x, r in chart_candidates(A, c):
+            if np.linalg.norm(field(x, A, 1.0)) > 1e-7:
+                continue
+            if all(np.linalg.norm(x - y) > 1e-6 for y, _ in found):
+                found.append((x, r)); new += 1
+        kinds = np.array([1 if r < 1 else -1 for _, r in found])
+        nmax = int((kinds == 1).sum()); nsad = len(found) - nmax
+        if attempt >= 1 and new == 0 and nsad - nmax == N - 2 and nmax >= 1:
+            stable += 1
+            if stable >= 1:
+                X3 = np.array([x for x, _ in found])
+                return X3, kinds, np.array([r for _, r in found]), True
     return None, None, None, False
 
 

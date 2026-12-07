@@ -74,7 +74,7 @@ class GapLP:
         self.cols = []
         self.vals = []
 
-    def add(self, masses):
+    def add(self, masses, params=None):
         M = masses.sum()
         if M <= 0 or not np.all(np.isfinite(masses)):
             return
@@ -85,6 +85,9 @@ class GapLP:
             return
         self.cols.append(r)
         self.vals.append(val)
+        if not hasattr(self, 'params'):
+            self.params = []
+        self.params.append(params)
 
     def solve(self):
         A = np.array(self.cols).T  # cells x pieces

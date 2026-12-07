@@ -54,3 +54,21 @@ Theorem 1, Corollary 1.1, Theorem 4, Corollary 4.1(a), (b), (d), Theorem 5, Coro
   the direction π (blind B).
 - Open: (Q*_2); smallest open case a square with four exponentially thin polygonal cusps (fibre/coset methods give ln N · ln ln N).
 
+## Constructor B (bc-ce67d81c…, `constructor_B.md` v3), finished 2026-12-07 08:38 PT — claims under audit (unaudited)
+- Lemma 1 (localization by μ̂(· − v), Travaglini's vertex localization); Theorem C (clean corners of admissible cones); Theorem C′ (convex caps);
+  Corollary C1; **Corollary C2: Example O satisfies the conjecture** (‖ℤ² ∩ (NW_O + b)‖ ≥ (C₀²/16)[ln²(0.0041N) − 2.41], N ≥ 343) — this would
+  refute constructor A §7 (and the paper's §7) that Example O is open; in substance a remark of Travaglini (1993) on partially polygonal sets;
+  Corollary C3: the conjecture for planar W with a curved locally convex boundary arc, a cone at an extreme point, or a boundary that is a finite
+  union of C² arcs (cusps allowed); Corollary C4 (one clean corner of Q_N suffices).
+- Theorems A₀/A (multiscale localization), Lemma Q, Theorem B (perturbation), Lemma W, Corollaries B1–B4 (clean right angles with constants free
+  of C₀; protrusions on lines; wedges/cusps; sparse protrusions); Proposition D (structure of a counterexample to (Q*_2)); Fact F (fractional
+  relaxation false); Proposition E (quasi-periodic dithering; (BA) for α = (θ, θ²), θ cubic; general α conditional on Schmidt).
+- Open: (Q*_2) for protrusions of positive density near every corner at almost all scales, not quasi-periodic (missing lemma ML-B).
+
+## Launched (2026-12-07 08:38 PT)
+- Hostile audit B (all of constructor B + literature): bc-e4291412… → `audit_hostile_B.md`.
+- Blind reconstruction C, level 1 (`blind_statements_C.md`: localization part C1–C6): bc-dcb40884… → `blind_reconstruction_C.md`.
+- Blind reconstruction D, level 1 (`blind_statements_D.md`: multiscale part D1–D7): bc-861cef63… → `blind_reconstruction_D.md`.
+- Consequence for the paper (`paper/lattice-lebesgue/`, round-1 re-reviews running): finalization deferred until constructor B's results are
+  verified and incorporated (its §7 presents Example O as open).
+

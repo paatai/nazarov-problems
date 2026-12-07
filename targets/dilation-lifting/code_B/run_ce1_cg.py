@@ -31,7 +31,8 @@ slopes = np.concatenate([-np.geomspace(1e-2, 30, 10)[::-1], [0.0], np.geomspace(
 for i in range(0, kb, 3):
     for j in range(kb + 1, len(edges), 3):
         for a in slopes:
-            lp.add(exp_piece_masses(edges, i, j, a))
+            lp.add(exp_piece_masses(edges, i, j, a), ('exp', i, j, float(a)))
 val, hist = run(lp, n_iter=iters, n_add=400, n_samples=30000)
 print(f"final LP = {val:.10f}, target = {target:.10f}, margin = {val - target:.3e}")
-np.savez("/tmp/ce1_cg.npz", y=lp.y, edges=edges, mu=lp.mu, w=lp.w)
+import pickle
+pickle.dump(dict(y=lp.y, edges=edges, mu=lp.mu, w=lp.w, params=lp.params, vals=lp.vals, G=lp.G), open(f"/tmp/ce1_cg_{L}_{R}_{delta}.pkl", "wb"))
