@@ -2882,6 +2882,8 @@ problems:
   - badly approximable functions
   openness_file: catalog/openness/E2_approx_fourier.md
   target: respectable-interior
+  recorded: 2026-12-06 21:41 PT
+  recorded_commit: d707cb1
 - id: N153
   slug: erd-s-herzog-piranian-lemniscate-conjecture
   title: Erdős–Herzog–Piranian lemniscate conjecture
