@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (2026-12-07 14:55 UTC) — line-by-line audit, numerics and literature search done; final read-through pending. Verdicts in §0 are final unless this line says otherwise.
+STATUS: DONE (2026-12-07 14:48 UTC). No fatal error. 9 items VALID, 6 VALID WITH FIXES (all minor, §0.1). Prop 3/Cor 3.1 and Cor 4.1(c) are known results; nothing found settles (C).
 
 # N223 lattice-lebesgue — hostile audit (with literature check) of `constructor_A.md`
 
@@ -23,7 +23,7 @@ only. Audit code: `code_audit/audit_checks.py` (single-threaded, numpy; output q
 | Theorem 4′ | VALID | constant is $a_n/2$, depends on $n$ only | partly known: method of Yudin 1979; localisation at a vertex in Travaglini 1993; the statement itself not found |
 | Theorem 5 | VALID WITH FIXES | F6 | new as far as we can tell |
 | Corollary 5.1 | VALID | — | new as far as we can tell |
-| §7 (Example O, ML) | VALID as labelled heuristics | F7 | (C) for Example O and ML $=$ (Q$^*_2$) open; nothing found |
+| §7 (Example O, ML) | VALID WITH FIXES (heuristics correctly labelled) | F7 (wording) | (C) for Example O and ML $=$ (Q$^*_2$) open; nothing found |
 | §8 (numerics) | VALID as numerics | — | — |
 
 **Fatal errors: none.** Every proof was read line by line, all constants and thresholds were recomputed, and the set-theoretic
@@ -273,7 +273,7 @@ The claim in Comments (i)–(iii) is accurate. On (ii): (c) re-proves the known 
 - "Protrusions may have norm $\sim N^{1/2}$" is a remark. It is attainable at least along a subsequence of $N$ by a Theorem 1-type construction
   on a line. It is not used.
 
-### 2.10 §7 — VALID as labelled heuristics (F7)
+### 2.10 §7 — VALID WITH FIXES (F7, wording); heuristics correctly labelled
 
 *Shape of $W_O$.*
 - $0<g(s)<s$ on $(0,1]$: on $[1/(j+1),1/j]$, $g\le e^{-j}<1/(j+1)\le s$.

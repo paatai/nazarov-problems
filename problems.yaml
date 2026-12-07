@@ -1242,10 +1242,9 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
-  - label: 'D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process remain open'
+  - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process remain open
     url: https://doi.org/10.1093/imrn/rnag034
     locator: §1 (displayed statement after (1.1)) and Theorem 1.1; open parts in §4.2
-
 - id: N064
   slug: tail-of-the-length-of-the-gradient-curve-to-the
   title: Tail of the length of the gradient curve to the sink
@@ -3300,7 +3299,8 @@ problems:
   - conformal mapping
   - inner functions
   - Oleinik condition
-
+  recorded: 2026-12-07 06:48 PT
+  recorded_commit: 367c7ac
 - id: N171
   slug: continuity-at-t-0-in-h-r-0-r-12-for-the-critical
   title: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
