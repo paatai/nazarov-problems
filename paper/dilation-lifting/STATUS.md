@@ -158,6 +158,8 @@ The numerics of §9.2–9.3 (cutting-plane duals, LP tests, scans) are reported 
 Coordinator's build fix before the audits: `hypertexnames=false` added to the hyperref options (the tagged equations (LC), (K_κ), (BG_κ)
 produced a duplicate-destination warning `equation.1.1`); no text change. Current `main.tex` md5 726572534a34a98a71691c7f4a83aa7e, `main.pdf` md5 44e8d4f36099df12fe7dd9bef982430d (21 pp.).
 
-**Paper audit 2: PASS WITH MINOR REVISIONS** (R1: attainment not claimed for n-dimensional pieces in Cor. 7.7 and after Theorem C; R2:
-hypothesis of Fradelizi–Guédon Thm 2 stated correctly; R3: §8.5 right-truncation sentence; all 13 beyond-the-list items VALID). Paper
-audit 1 (bc-4440c5f2…) running; revisions will be applied together after it.
+**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R6; audit 2: R1–R3; all 13 beyond-the-list items VALID in both); revised in
+round 1 (see `REVISIONS.md`): `main.tex` md5 d363057a89469acc5eb4055bff4d6b26, `main.pdf` md5 ffb9216c236d117a2eec3fe37a07f0cd (21 pp.).
+References (audit 2 O5): [FGu] Theorem 2 checked against its restatement in Fradelizi 2009, §4; the [Fra] attributions checked in full text;
+not inspected by the audits (hosting sites block automated access): [BM] "Lemma A.3" (published numbering; arXiv:1405.2961v1 Lemma 5.3),
+[Bor74] Theorem 2.2, [Bob07] Theorem 4.1. Confirmation of the inserted text by both auditors running.

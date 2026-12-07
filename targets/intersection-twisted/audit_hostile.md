@@ -1,17 +1,27 @@
-STATUS (2026-12-07 20:12 UTC): hostile audit (with literature check) of `constructor_A.md` v2 (status line 19:36 UTC) and of the
-matching rows of `NOTE.md` v2 — COMPLETE (v1). No fatal error. Every [proved] claim survives: Lemma 1, Theorem A, Props 4.1–4.2,
-Theorems B–D are VALID (modulo the cited theorems); Lemma 2.2 and Remark 3.1 are VALID WITH FIXES (minor). §6.5(c)–(d), tagged
-[conditional], is INVALID AS TAGGED: its hypothesis is false and its constants are wrong at leading order, so it must be downgraded
-to [heuristic]. Literature: Lemma 1 is known in substance (an index-misprinted general version in Wei–Wang–Lu 2015; verbatim as a
-step of Lin 2026); the scalar periodic case is an immediate corollary of Lin 2026 + MSY; the GL-twisted case and Theorems B–D were
-not found in the literature.
+STATUS (2026-12-07 20:26 UTC): hostile audit (with literature check) of `constructor_A.md` v2 (status line 19:36 UTC) and of the
+matching rows of `NOTE.md` v2 — COMPLETE (v2).
+
+**Proofs.** No fatal error. Every [proved] claim survives:
+* Lemma 1, Theorem A, Props 4.1–4.2 and Theorems B–D are VALID (modulo the cited theorems);
+* Remark 3.1 is VALID WITH A FIX (one missing line).
+
+**Model.** §6.5(c)–(d), tagged [conditional], is INVALID AS TAGGED: its hypothesis is false and its constants are wrong at leading
+order. It must be downgraded to [heuristic]. Its weak form is provable in a few lines. The lingering itself is confirmed with exact
+Banach–Mazur distances.
+
+**Literature.**
+* Lemma 1 is known in substance: an index-misprinted general version is in Wei–Wang–Lu 2015, and it appears verbatim as a step of
+  Lin 2026. The mechanism is the standard dual class reduction (Lutwak–Zhang 1997; Schneider for projection bodies).
+* The scalar periodic case is an immediate corollary of Lin 2026 + MSY.
+* The GL-twisted case and Theorems B–D were not found in the literature.
 
 # Hostile audit — constructor A (N107: twisted fixed and periodic points of the intersection body operator)
 
 **Audited.** `constructor_A.md` v2 (19:36 UTC): every claim tagged [proved] or [conditional], plus the [numerical] statements of
 §7 insofar as they are quoted as support. Also the rows C0–C10 and the novelty remarks of `NOTE.md` v2, and the scripts in
-`code_A/` (read; the first-step output of `orbit_axi.py` was reproduced independently, §3.2). Own code: `code_audit/` (two
-single-threaded scripts with their outputs, 32 KB). Third-party sources were read in /tmp only.
+`code_A/` (read; the first-step values quoted in §7.2(c) were reproduced independently, §2.13, and the exact Banach–Mazur
+distances along the §7.2(c) orbits were computed, §3.3). Own code: `code_audit/` (three single-threaded scripts and four output
+files, under 50 KB). Third-party sources were read in /tmp only.
 
 **Conventions.** $n\ge3$ unless stated. A star body is a compact set, star-shaped with respect to $0$, with positive continuous
 radial function; this is MSY's definition (arXiv source of 2408.08171, §1: "The set $K$ is called a star body if $\rho_K$ is
@@ -23,27 +33,27 @@ $\beta(K)=|IK|/|K|^{n-1}$.
 | claim in `constructor_A.md` | verdict | fixes (all minor unless stated) |
 |---|---|---|
 | Lemma 2.1 and consequences (§2.1) | VALID | — |
-| Lemma 2.2 (§2.3) | VALID WITH FIXES | F1 (constant for $n=2$), F2 (Borel extension) |
+| Lemma 2.2 (§2.3) and its Borel extension | VALID | optional F6 (one clarifying line) |
 | Corollary 2.3, Lemma 2.4 | VALID | — |
-| **Lemma 1** (one-step inequality, equality case) | VALID | novelty wording (F5) |
+| **Lemma 1** (one-step inequality, equality case) | VALID | novelty wording (F2) |
 | Lemma 2 (a),(b),(c) | VALID | — |
 | (R1)–(R3) (§2.5) | VALID | — |
-| **Theorem A** (all periods, all $T\in GL(n)$) | VALID modulo MSY Thm 1.1 | novelty wording (F5, F6) |
-| Remark 3.1 (Borel sets) | VALID WITH FIXES, modulo MSY Rem. 1.4 | F2, F3 |
+| **Theorem A** (all periods, all $T\in GL(n)$) | VALID modulo MSY Thm 1.1 | novelty wording (F2, F3) |
+| Remark 3.1 (Borel sets) | VALID WITH FIX, modulo MSY Rem. 1.4 | F1 (missing null-set line) |
 | Proposition 4.1 (rotation twists, $n\ge2$, MSY-free) | VALID | — |
 | Proposition 4.2 and consequences (i)–(iii) | VALID modulo MSY | — |
 | §4.4 (linearization with twist) | VALID | — |
-| **Theorem B** (convex bodies: global attraction) | VALID modulo MSY (convex case), Busemann, John, Blaschke | optional F9 |
+| **Theorem B** (convex bodies: global attraction) | VALID modulo MSY (convex case), Busemann, John, Blaschke | optional F7 |
 | **Theorem C** (dichotomy) | VALID modulo MSY + FNRZ Thm 1 | — |
 | Lemma 6.1 (three-step smoothing) | VALID modulo (S1)–(S4) | — |
 | **Theorem D** (converge or $d_{BM}\to\infty$) | VALID modulo MSY + FNRZ Thm 1 + (S1)–(S4) | — |
 | §6.4 (spike example) | VALID | — |
 | §6.5(a),(b) (sections, $d_{BM}$ lower bounds) | VALID | — |
-| §6.5(c) (leading-order model) | INVALID AS TAGGED (not fatal: nothing else depends on it) | F7: hypothesis false, constants wrong at leading order; retag [heuristic] |
-| §6.5(d) (no stability of Lemma 1; lingering) | NOT ESTABLISHED (heuristic) | F7 |
-| §7 numerics | evidence only; the first step of §7.2(c) is reproduced (§3.2) | F8 (two wording errors) |
-| `NOTE.md` ledger C0–C9 | consistent with the above | F5, F6 (novelty text in C1, §1, §3.4, §5) |
-| `NOTE.md` C10 and §5 bullet on approximate 2-cycles | INVALID AS TAGGED | F7 |
+| §6.5(c) (leading-order model) | INVALID AS TAGGED (not fatal: nothing else depends on it) | F4: hypothesis false, constants wrong at leading order; retag [heuristic] |
+| §6.5(d) (no stability of Lemma 1; lingering) | NOT ESTABLISHED as stated (heuristic). Its weak form (without "$\beta$ well below $\beta(B_n)$") is provable in a few lines (§2.13, item 4) | F4 |
+| §7 numerics | evidence only. The first step of §7.2(c) is reproduced (§2.13). The exact $d_{BM}$ confirms the lingering ($\ge7.05$ for $j\le8$, §3.3) | F5 (two wording points) |
+| `NOTE.md` ledger C0–C9 | consistent with the above | F2, F3 (novelty text in C1, §1, §3.4, §5) |
+| `NOTE.md` C10 and §5 bullet on approximate 2-cycles | INVALID AS TAGGED | F4 |
 
 ## 2. Detailed checks
 
@@ -59,17 +69,16 @@ continuity of an orthonormal frame of $u^\perp$. Numerically confirmed (§3.1): 
 body, $8\cdot10^{-7}$ for a Lipschitz one.
 
 *Lemma 2.2.* The coarea formula $d\theta=(1-t^2)^{(n-3)/2}dt\,dw$ for $\theta=tu+\sqrt{1-t^2}w$ is correct, and
-$|tu+\sqrt{1-t^2}w-w|\le\sqrt2|t|$. Write the integrand of $G_\varepsilon(u)-\int_{u^\perp}g$ as
-$(1-t^2)^{\frac{n-3}2}\int[g(tu+\sqrt{1-t^2}w)-g(w)]\,dw+((1-t^2)^{\frac{n-3}2}-1)\int g$. The first term is at most
-$\sup_{|t|<\varepsilon}(1-t^2)^{\frac{n-3}2}\cdot|S^{n-2}|\,\omega_g(2\varepsilon)$. The prefactor is $\le1$ for $n\ge3$. For
-$n=2$ it equals $(1-\varepsilon^2)^{-1/2}>1$, so the displayed bound is off by this factor there. This is harmless (the factor
-tends to $1$) but should be corrected (F1). The symmetric-kernel/Fubini step and the limit are fine: both sides converge
-uniformly.
+$|tu+\sqrt{1-t^2}w-w|\le\sqrt2|t|\le2|t|$. With $x_t=tu+\sqrt{1-t^2}w$, split
+$(1-t^2)^{\frac{n-3}2}g(x_t)-g(w)=[(1-t^2)^{\frac{n-3}2}-1]\,g(x_t)+[g(x_t)-g(w)]$ and integrate over $w$. This gives exactly the
+displayed bound $|S^{n-2}|\big(\omega_g(2\varepsilon)+\|g\|_\infty\sup_{|t|<\varepsilon}|(1-t^2)^{(n-3)/2}-1|\big)$, for every
+$n\ge2$. The symmetric-kernel/Fubini step and the limit are fine: both sides converge uniformly.
 The extension to Borel functions: $\mu_1=\mu_2$ as Borel measures on $S^{n-1}\times S^{n-1}$ follows correctly from Riesz and
-Stone–Weierstrass. "The iterated integrals being computed by Tonelli" is not the right justification, since $\mu_1$ is not a product
-measure. What is needed is that the iterated-integral functional $F\mapsto\int\int_{S^{n-1}\cap u^\perp}F(u,\theta)\,d\theta\,du$
-(measurability of the inner integral included) agrees with $\int F\,d\mu_1$ for bounded Borel $F$. This follows from the monotone
-class theorem, because both agree on $C(S^{n-1}\times S^{n-1})$ (F2). It is used only in Remark 3.1.
+Stone–Weierstrass. The phrase "iterated integrals computed by Tonelli" is correct but compressed. With a Borel frame field
+$u\mapsto E(u)\in O(n)$, $E(u)e_1=u$ (e.g. Householder reflections), $\mu_1$ is the image of the product measure
+$\sigma_{n-1}\otimes\sigma_{n-2}$ under $(u,w')\mapsto(u,E(u)(0,w'))$, because the two measures agree on continuous functions.
+Tonelli then applies to every Borel $F\ge0$, and gives the iterated formula and the measurability of the inner integral (optional
+clarification F6). It is used only in Remark 3.1.
 
 *Corollary 2.3.* $\tilde V_1(K,IL)=\frac1{n(n-1)}\int\rho_K^{n-1}\mathcal R_0(\rho_L^{n-1})$. The normalization is right and the
 symmetry follows from Lemma 2.2. *Lemma 2.4.* Hölder's inequality with $p=\frac n{n-1}$, $q=n$; equality iff $\rho_L^n\propto\rho_K^n$
@@ -113,12 +122,12 @@ Note: this is exactly the FNRZ question (periodic points of $I$ in $S_d$, i.e. $
 * Hölder's equality case gives $\rho_{I^2K}=c\rho_K$ a.e.
 * Lemma 2(a) carries over.
 
-One line is missing (F3): for the hypothesis "$I^mK=TK$ up to a null set" to propagate along the chain, one needs $\rho_{IK}$ to
-depend only on the a.e.-class of $\rho_K$. This is true. If $\rho_K$ changes on a null set $N$, then by Lemma 2.2 with $f\equiv1$,
-$g=\mathbf 1_N$, we have $\mathcal H^{n-2}(N\cap u^\perp)=0$ for a.e. $u$; so $\rho_{IK}$ changes only on a null set, and by induction
-so do all later iterates.
-MSY Remark 1.4 is stated for star-shaped bounded Borel sets, equation and conclusion up to null sets (MSY source §1). With F2 and
-F3 the remark is VALID.
+One line is missing (F1). The chain needs $\beta(K_m)=\beta(TK_0)$ when $K_m=I^mK$ equals $TK_0$ only up to a null set, i.e. it
+needs $|IK_m|=|I(TK_0)|$. Here $IK$ is defined pointwise from the set $K$, so one needs $\rho_{IK}$ to depend only on the a.e.-class
+of $\rho_K$. This is true. If $\rho_K$ changes on a null set $N$, then by Lemma 2.2 with $f\equiv1$, $g=\mathbf 1_N$, we have
+$\mathcal H^{n-2}(N\cap u^\perp)=0$ for a.e. $u$, so $\rho_{IK}$ changes only on a null set.
+MSY Remark 1.4 is stated for star-shaped bounded Borel sets, equation and conclusion up to null sets (MSY source §1). With F1 the
+remark is VALID.
 
 ### 2.5 Proposition 4.1
 First, $|IK|=\tilde V_1(K,I^2K)=c\,\tilde V_1(K,RK)\le c|K|$. Second, $c|K|=\tilde V_1(RK,I^2K)=\tilde V_1(IK,I(RK))=
@@ -253,20 +262,36 @@ suggest it either, since (a) only covers the two endpoint regimes.
    A shooting argument in $V$ should then give orbits that linger in the thin regime for many steps. That requires an analysis of
    the needle$\leftrightarrow$pancake profile dynamics, which is not done. (d)(i) would follow from (d)(ii) by pigeonhole: $\beta$ is
    monotone and bounded by $\beta(B_n)$, so $N$ lingering steps contain one with increment $\le\beta(B_n)/N$. But (d)(ii) is not
-   proved. The numerics of §7.2(c) show lingering (about 8 steps). They do not confirm the model's constants.
+   proved. The numerics of §7.2(c) show lingering (about 8 steps; the exact $d_{BM}$ stays $\ge7.05$ for $j\le8$, §3.3). They do not
+   confirm the model's constants.
+4. **Constructive note: the core of (d)(i) is provable without the model.** Take $K_\varepsilon=B_n\cup Z(r,\ell)$ with $r=\varepsilon$
+   and $\ell=\varepsilon^{-1}$, so $V=r^{n-1}\ell=\varepsilon^{n-2}\to0$ for $n\ge3$.
+   * $|Z\cap u^\perp|\le\min(\omega_{n-1}r^{n-1}/|u_n|,\,C_nr^{n-2}\ell)$. Integrating gives
+     $\int|Z\cap u^\perp|^k\,du\le C(V^{k-1}r^{n-k}+r^{n-1}\log(\ell/r))\to0$ for $1\le k\le n$, hence $|IK_\varepsilon|\to|IB_n|$.
+   * Also $|K_\varepsilon|\to|B_n|$, so $\beta(K_\varepsilon)\to\beta(B_n)$.
+   * By Busemann's inequality, $0\le\beta(IK_\varepsilon)-\beta(K_\varepsilon)\le\beta(B_n)-\beta(K_\varepsilon)\to0$.
+   * But $d_{BM}(K_\varepsilon,B_n)\ge\min(\ell/2,1/(3r))\to\infty$ by §6.5(b1).
+
+   So there is no stability of the form "small Lemma 1 increment $\Rightarrow$ close to an ellipsoid" in $(\mathcal S_n,d_{BM})$.
+   This is [proved] in a few lines. Only the stronger form with $\beta(K)$ bounded away from $\beta(B_n)$ needs the heuristic of (c).
 
 Verdict: §6.5(c)–(d) and `NOTE.md` C10 / §5 ("approximate 2-cycles … numerically confirmed") are INVALID AS TAGGED. They should
-be [heuristic] (F7). Nothing in Theorems A–D or Lemma 6.1 depends on §6.5(c)–(d).
+be [heuristic] (F4). Nothing in Theorems A–D or Lemma 6.1 depends on §6.5(c)–(d).
 
 ### 2.14 §7 numerics
-These are evidence only and not used in any proof. Two wording errors (F8):
-1. §0 and §7.2(c) say orbits linger "at Banach–Mazur distance about 8–33". But $D_j$ is defined as an *upper* bound for
-   $d_{BM}(I^jK,B_3)$, so it cannot show that an orbit stays far from $B_3$. A lower bound is needed, e.g. §6.5(b1)/(b2). For the
-   initial body of the $r=0.03$ run ($\ell=685$), (b1) gives $d_{BM}\ge\min(\ell/2,1/(3r))=11.1$, against $D_0=33$. Lower bounds
-   along the orbit were not computed.
+These are evidence only and not used in any proof. Two wording points (F5):
+1. §0 and §7.2(c) say orbits linger "at Banach–Mazur distance about 8–33", but they support this with $D_j$, which is defined as
+   an *upper* bound for $d_{BM}(I^jK,B_3)$ and so cannot show that an orbit stays far from $B_3$. I therefore computed the exact
+   $d_{BM}$ along the same orbits (§3.3). For these bodies the optimal ellipsoid can be taken axisymmetric, which reduces the
+   problem to a one-parameter quasiconvex minimisation. The claim survives with slightly smaller numbers:
+   * $r=0.03$, $E_0=0.925$: $d_{BM}=33.3,24.9,24.8,19.8,22.7,14.6,24.0,7.05,22.1$ for $j=0,\dots,8$, then $1.57$ at $j=9$;
+   * $r=0.03$, $E_0=0.95$: $d_{BM}\ge12.4$ for $j\le8$ and $\ge5.9$ for $j\le10$, then $1.53$ at $j=11$.
+
+   So the wording should say "exact $d_{BM}$ between 7 and 33" (or cite the audit computation) instead of "$D_j\ge7.7$".
 2. The sentence "the model is qualitatively right and improves as $r\to0$" is false as stated (§2.13, item 1).
 
-The §7.1 table was not rerun. My own test set (§3.1) supersedes it.
+The §7.1 table was not rerun. The independent test set of §3.1 covers the same checks with more bodies, including non-symmetric
+and non-smooth ones.
 
 ## 3. Independent numerics (evidence only; `code_audit/`)
 
@@ -279,7 +304,8 @@ The §7.1 table was not rerun. My own test set (§3.1) supersedes it.
   balls (non-convex, non-symmetric, Lipschitz); a Hölder-$\frac12$ non-symmetric body; a spiky non-symmetric body.
 
 **Results.**
-* **Lemma 1:** $|IK|^3/(|K|^2|I^2K|)\in[0.809,0.991]$ for all 12 non-ellipsoids, and $1-10^{-15}$ for the ball and the ellipsoid.
+* **Lemma 1:** $|IK|^3/(|K|^2|I^2K|)\in[0.809,0.991]$ for all 12 non-ellipsoids, and $1$ (to $10^{-14}$) for the ball and the
+  ellipsoid.
 * **Lutwak's identity** $|IK|=\tilde V_1(K,I^2K)$: relative residual $\le3\cdot10^{-13}$ for the smooth bodies, $\le6\cdot10^{-5}$
   for the unions of balls, $2\cdot10^{-4}$ for the Hölder body.
 * **Grid independence.** A rerun on the coarse grid ($24\times48$, $M=96$; output `lemma1_check_output_coarse.txt`, 22 s)
@@ -313,6 +339,30 @@ The §7.1 table was not rerun. My own test set (§3.1) supersedes it.
 * **Profile of $IZ$:** at heights $r^2\cdot(0,0.25,0.50,0.72,0.88,0.96,1)$ the radius is
   $r\ell\cdot(1.273,1.265,1.238,1.192,1.127,1.070,1.000)$, while the model keeps $1.273\,r\ell$ throughout.
 
+### 3.3 `dbm_orbit.py` (output `dbm_orbit_output.txt`, 18 s)
+**Method.**
+* The script reruns the axisymmetric orbits of §7.2(c), importing the transform of `code_A/orbit_axi.py` unchanged (its step 1
+  was validated independently in §2.13).
+* At each step it computes the exact $d_{BM}(K_j,B_3)$ up to grid resolution, as
+  $\min_{t>0}\max_\gamma[\rho\sqrt{q_t}]/\min_\gamma[\rho\sqrt{q_t}]$ with $q_t=\sin^2\gamma+t\cos^2\gamma$.
+* *Why this is exact.* For bodies invariant under rotations about $e_3$ and under $x\mapsto-x$, the set of feasible quadratic forms
+  $\{M:E_M\subseteq K\subseteq sE_M\}$ is convex and invariant under the symmetry group. Averaging therefore gives an optimal
+  $M=\mathrm{diag}(1,1,t)$. The ratio is quasiconvex in $t$; it is minimised by a coarse scan in $\log t$ followed by golden-section
+  refinement.
+* Checks: a spheroid with axis ratio 3 gives $d_{BM}=1$ and axis ratio $3.000$; the cylinder $B_2\times[-1,1]$ gives $\sqrt2$.
+
+**Results.**
+
+| run | exact $d_{BM}(K_j,B_3)$, $j=0,1,\dots$ | comparison with $D_j$ |
+|---|---|---|
+| $r=0.03$, $E_0=0.925$ | 33.29, 24.91, 24.82, 19.85, 22.72, 14.58, 24.03, 7.05, 22.13, 1.57, 2.23, 1.07, 1.08, 1.03 | $D_j$: 33.31, 26.10, 24.89, 19.96, 27.71, 15.15, 45.73, 7.79, 49.66, … |
+| $r=0.03$, $E_0=0.95$ | 33.30, 25.51, 24.48, 21.02, 21.27, 17.31, 19.61, 12.48, 20.07, 5.92, 16.29, 1.53, 2.05, 1.09 | — |
+| $r=0.1$, $E_0=0.6$ | 9.71, 5.38, 6.08, 3.26, 4.40, 1.86, 2.36, 1.29, 1.36, 1.13, …, 1.04 | — |
+| $r=0.1$, $E_0=0.925$ | 9.87, 7.43, 5.94, 5.48, 4.15, 4.07, 2.79, 2.83, 1.91, 1.90, 1.46, 1.41, 1.24, 1.20 | — |
+
+In the last run the optimal ellipsoid alternates between prolate (axis ratio about 80) and oblate (about 1/60), as
+$I(AB_3)=|\det A|A^{-t}IB_3$ predicts. This is consistent with the constructor's "the body tends to a long spheroid".
+
 ## 4. Literature check
 
 ### 4.1 Sources read
@@ -334,7 +384,8 @@ Full text unless noted.
 * **Wei–Wang–Lu**, *Inequalities for radial Blaschke–Minkowski homomorphisms*, Ann. Polon. Math. 113 (2015) 243–252,
   doi:10.4064/ap113-3-2, §4 "Monotonicity inequalities", **Theorem 4.2** (details in §4.2 below).
 * Other follow-ups searched (Filomat 2018, Open Math. 2020, J. Inequal. Appl. 2014, Bull. Belg. Math. Soc. 2014, Appl. Comput. Math.
-  2020, Proc. AMS 2013, Czech. Math. J. 2021): no other $\Psi^2$ statement.
+  2020, Proc. AMS 2013, Czech. Math. J. 2021; Zhao–Leng, Proc. Indian Acad. Sci. 115 (2005); Wang, Port. Math. 2025): no other
+  $\Psi^2$ or $I^2$ statement.
 
 **Recent work on fixed and periodic points**
 * **Lin**, arXiv:2611.23812 (Nov 2026, unrefereed): Thm 1.2, (1.6), Lemma 7.1 and Remark 7.2 (details in §4.2).
@@ -353,13 +404,21 @@ Full text unless noted.
   cite FNRZ but state no $I$-analogue.
 * **Schneider's class reduction**: Schneider 1987; Schneider's book, 2nd ed., pp. 570–571 (as quoted by Saroglou–Zvavitch and by
   MSY); Lutwak's $\Pi_i$ versions.
+* **Lutwak–Zhang**, *Blaschke–Santaló inequalities*, J. Differential Geom. 47 (1997) 1–16, Prop. 2.7 (found in a late search).
+  * It proves $V(\Gamma^*_p\Gamma^*_pK)\ge V(K)$, with equality iff the bodies are dilates, for the polar $L_p$-centroid operator,
+    $1\le p<\infty$.
+  * The proof is exactly Lemma 1's mechanism: the self-duality identity $V(K)=\tilde V_{-p}(K,\Gamma^*_p\Gamma^*_pK)$ (their (2.6);
+    for $p=1$ from Lutwak, Proc. LMS 60 (1990)), followed by the dual mixed volume inequality.
+  * They call it a "class reduction" method.
+  * It is not an intersection-body statement.
 * **Projection-side iteration papers**: Ortega-Moreno–Schuster arXiv:2104.11552, Prop. 1 (Minkowski valuations); Ortega-Moreno
   arXiv:2112.03729; Berg–Schuster arXiv:1908.01634; Ivaki arXiv:1911.04534; Brauner–Ortega-Moreno arXiv:2302.11973.
 * **Alfonseca–Kim**, Canad. J. Math. 2015 (arXiv:1304.3359), Thm 2 (= Kim's thesis Thm 9.3): origin-symmetric convex bodies of
   revolution in $\mathbb R^n$, $n\ge N(\varepsilon)$, have $d_{BM}(I^2K,B_n)\le1+\varepsilon$.
 * **Koldobsky–Yaskin–Zymonopoulou** (arXiv:1006.1546) and the Oberwolfach report 2024/58: nothing relevant.
 
-**Citing works.** The citation lists of MSY and FNRZ (OpenAlex) contain no global-convergence or periodic-reduction result.
+**Citing works.** The citation lists of MSY and FNRZ (from an open bibliographic index) contain no global-convergence or
+periodic-reduction result.
 
 **Not accessible.** Gardner, *Geometric Tomography* (2nd ed., Ch. 8 notes and Ch. 9); Koldobsky, *Fourier Analysis in Convex
 Geometry*; Lutwak's Handbook chapter (1993). These were checked only through the quotations of Problems 8.6/8.7 and Open Problem
@@ -376,13 +435,17 @@ explicitly.
   * *Why this is a misprint:* the printed form is not scale-invariant for $i=0$ (it would say
     $\int\rho_{\Psi K}\le\int\rho_{\Psi^2K}$, false for small dilates). Also, their proof uses (3.1) as
     $\tilde W_{n-i-1}(Q,\Psi_iK)=\tilde W_{n-i-1}(K,\Psi_iQ)$, which (3.1) gives only when $i=(n-1)/2$.
-  * *Corrected form:* index $\tilde W_i$, exponents $n-i$ and $n-i-1$. The same two-line proof (adjointness with $Q=\Psi_iK$, then
-    dual Minkowski (2.9)) is then correct.
+  * *Corrected form:* $\tilde W_i(\Psi_iK)^{n-i}\le\tilde W_i(K)^{n-i-1}\,\tilde W_i(\Psi_i^2K)$, with equality iff $K$ and
+    $\Psi_i^2K$ are dilates. The same two-line proof is then correct: $\tilde W_i(Q,\Psi_iK)=\tilde W_i(K,\Psi_iQ)$ is (3.1) with
+    $j=i$; then take $Q=\Psi_iK$ and apply dual Minkowski (2.9) for $\tilde W_i$.
   * *Case $i=0$, $\Psi=I$:* exactly $|IK|^n\le|K|^{n-1}|I^2K|$, with equality iff $K$ and $I^2K$ are dilates.
 * **Lin 2026, Lemma 7.1, step 2, inequality (7.3), at $m=n-1$.** Here $A$ is the probability hyperplane-Radon average,
   $f=\rho_K^{n-1}$, $p=\frac n{n-1}$, $q=n$, and $g\propto\rho_{I^2K}$ by (2.4)/(1.6). The inequality is literally
   $|IK|\propto\int fg\le\|f\|_p\|g\|_{p'}$, i.e. Lemma 1; step 3 gives its equality case.
 * It is the exact dual of Schneider's projection-body class reduction.
+* The mechanism is the standard dual class reduction. An adjointness identity plus the dual mixed volume inequality gives
+  monotonicity of a volume ratio under $T\circ T$, with equality iff the bodies are dilates. Lutwak–Zhang 1997, Prop. 2.7, does
+  this for the polar $L_p$-centroid operator.
 * Its ingredients are the pair used by Lutwak in his 1988 Thm 10.1.
 
 Lemma 1 should not be presented as new.
@@ -422,7 +485,7 @@ Lin §3 for the regularity of solutions.
 
 | item | literature status |
 |---|---|
-| Lemma 1 (one-step inequality + equality) | KNOWN IN SUBSTANCE / partly known: WWL 2015 Thm 4.2 ($i=0$, index misprint); Lin 2026 (7.3) at $m=n-1$; dual of Schneider's class reduction |
+| Lemma 1 (one-step inequality + equality) | KNOWN IN SUBSTANCE / partly known: WWL 2015 Thm 4.2 ($i=0$, index misprint); Lin 2026 (7.3) at $m=n-1$; standard dual class reduction (cf. Lutwak–Zhang 1997 Prop. 2.7 for $\Gamma^*_p$; Schneider for $\Pi$) |
 | Theorem A, scalar periodic case | KNOWN IN SUBSTANCE: immediate from Lin 2026 Thm 1.2 ($m=n-1$) + MSY, not stated there |
 | Theorem A, GL-twisted case (FNRZ's question) | NEW AS FAR AS WE CAN TELL; a short corollary of Lin 2026 + Lemma 2.1 + MSY |
 | Props 4.1, 4.2 | NEW AS FAR AS WE CAN TELL (elementary) |
@@ -430,40 +493,53 @@ Lin §3 for the regularity of solutions.
 | Theorems C, D, Lemma 6.1 | NEW AS FAR AS WE CAN TELL |
 
 ## 5. Required fixes
-* **F1** (Lemma 2.2). Multiply the first error term by $\sup_{|t|<\varepsilon}(1-t^2)^{(n-3)/2}$ (equal to $1$ for $n\ge3$, and to
-  $(1-\varepsilon^2)^{-1/2}$ for $n=2$).
-* **F2** (Lemma 2.2 extension; Remark 3.1). Replace "computed by Tonelli" by: "both sides are finite measures agreeing on
-  $C(S^{n-1}\times S^{n-1})$; by the monotone class theorem the iterated-integral formula for $\mu_1$ (and its image under the
-  swap) holds for all bounded Borel $F\ge0$, hence for $F=f\otimes g$".
-* **F3** (Remark 3.1). Add: "$\rho_{IK}$ depends only on the a.e.-class of $\rho_K$, since for a null set $N$,
-  $\mathcal H^{n-2}(N\cap u^\perp)=0$ for a.e. $u$ (Lemma 2.2 with $f\equiv1$, $g=\mathbf 1_N$); hence the chain of Theorem A
-  applies to equalities up to null sets".
-* **F4** (none needed for Theorem A, Props 4.1–4.2, Theorems B–D, Lemma 6.1, §6.4, §6.5(a)(b)).
-* **F5** (novelty of Lemma 1 and of the monotonicity). In `constructor_A.md` §0 and `NOTE.md` C1, §1, §5, replace "explicit
-  statement likely known — literature check pending" and similar by citations:
+No fix is needed in the proofs of Lemma 1, Theorem A, Props 4.1–4.2, Theorems B–D, Lemma 6.1, §6.4 or §6.5(a)(b).
+
+**Required**
+* **F1** (Remark 3.1). Add: "$\rho_{IK}$ depends only on the a.e.-class of $\rho_K$: for a null set $N$,
+  $\mathcal H^{n-2}(N\cap u^\perp)=0$ for a.e. $u$ (Lemma 2.2 with $f\equiv1$, $g=\mathbf 1_N$). Hence $|I^{m+1}K|=|I(TK)|$ when
+  $I^mK=TK$ up to a null set, and the chain of Theorem A goes through".
+* **F2** (novelty of Lemma 1 and of the monotonicity). `constructor_A.md` §0 and `NOTE.md` C1, §1, §5 say "explicit statement
+  likely known — literature check pending" or similar. Replace this with citations:
   * Wei–Wang–Lu, Ann. Polon. Math. 113 (2015), Thm 4.2 at $i=0$, noting the index misprint;
   * Lin, arXiv:2611.23812, Lemma 7.1, (7.3) at $m=n-1$;
-  * the dual of Schneider's class reduction $P(K)\ge P(\Pi K)$ (Schneider's book, pp. 570–571; cf. Saroglou–Zvavitch 2016).
+  * the dual of Schneider's class reduction $P(K)\ge P(\Pi K)$ (Schneider's book, pp. 570–571; cf. Saroglou–Zvavitch 2016);
+  * the same mechanism for polar $L_p$-centroid bodies, Lutwak–Zhang, J. Differential Geom. 47 (1997), Prop. 2.7.
 
-  State that the openness blocks' "no monotone functional is known" was already false in the literature.
-* **F6** (novelty of Theorem A). In `constructor_A.md` §0 (last paragraph) and `NOTE.md` §3.4, add that the GL-twisted case also
-  follows in three lines from Lin's Thm 1.2 at $m=n-1$ plus Lemma 2.1 (GL-invariance of $\beta=\mathcal E_{n-1}^n\cdot$const) plus
-  MSY; so Theorem A is new as an explicit statement and answers FNRZ's question modulo MSY, by a short argument. Remove "Not
-  covered there: the GL-twisted case (needs GL-invariance)", or qualify it as "not stated there".
-* **F7** (§6.5(c)–(d), `NOTE.md` §5 bullet and C10). Retag as [heuristic]; keep the lingering itself as [numerical]. State that
-  the hypothesis of (c) is false: the truncation regime $0<\tau<1$, where the exact profile $G(\tau)=F(\tau)/\tau$ differs from
-  $\min(\kappa,1/\tau)$ by up to 11.5% ($n=3$), carries 77.5% of $|IZ|$ ($n=3$) for every $r$. Replace the model constants by the
-  exact first step $E_1\simeq\frac49(\int_0^\infty G^3)E_0^2\approx0.986E_0^2$ ($n=3$). State that the cylinder/disc family is not
-  invariant ($I(B\cup Z)$ is a disc with a bulging rim), and delete or mark as model-only $V^*$, $E^*\approx0.925$,
-  $\beta\to3.85$ and "volumes modelled to relative error $o(1)$". Remove "numerically confirmed in §7.2(c)" from `NOTE.md` §5.
-* **F8** (§0, §7.2(c)). Replace "at Banach–Mazur distance about 8–33" by "with $D_j$ (an upper bound for $d_{BM}$) between 7.7 and
-  33; a lower bound, e.g. $d_{BM}(K_0,B_3)\ge11.1$ from §6.5(b1), was computed only for the initial body". Replace "the model is
-  qualitatively right and improves as $r\to0$" by "as $r\to0$, $E_1/E_0^2\to0.986$ (exact leading order), not $32/(3\pi^2)=1.081$;
-  the agreement near $r=0.01$–$0.03$ is coincidental".
-* **F9** (optional, Theorem B). Remark that the proof is a LaSalle invariance argument, and cite Saroglou–Zvavitch (projection-body
+  State that the openness blocks' "no functional is known to be monotone" was already false given the literature. The
+  $I^2$-monotonicity is explicit in Lin (Nov 2026), and the one-step version is in WWL 2015 up to an index misprint.
+* **F3** (novelty of Theorem A). In `constructor_A.md` §0 (last paragraph), `NOTE.md` §3.4 and the closing novelty paragraph, add
+  that the GL-twisted case also follows in three lines from Lin's Thm 1.2 at $m=n-1$, plus Lemma 2.1 (GL-invariance of $\beta$,
+  which is a constant times $\mathcal E_{n-1}^n$), plus MSY. So Theorem A is new as an explicit statement, and answers FNRZ's
+  question modulo MSY by a short argument. Replace "Not covered there: the $GL$-twisted case (needs $GL$-invariance), odd $m$
+  directly" by "not stated there".
+* **F4** (§6.5(c)–(d), `NOTE.md` §5 bullet and C10). Retag as [heuristic]; keep the lingering itself as [numerical].
+  * State that the hypothesis of (c) is false. In the truncation regime $0<\tau<1$, the exact profile $G(\tau)=F(\tau)/\tau$
+    differs from $\min(\kappa,1/\tau)$ by up to 11.5% ($n=3$), and this regime carries 77.5% of $|IZ|$ ($n=3$) for every $r$.
+  * Replace the model constants by the exact first step $E_1\simeq\frac49(\int_0^\infty G^3)E_0^2\approx0.986\,E_0^2$ ($n=3$).
+  * State that the cylinder/disc family is not invariant ($I(B\cup Z)$ is a disc whose radius bulges by the factor $\kappa$).
+  * Delete, or mark as model-only, $V^*$, $E^*\approx0.925$, $\beta\to3.85$ and "volumes are modelled to relative error $o(1)$".
+  * Remove "numerically confirmed in §7.2(c)" from `NOTE.md` §5, and "conditional on leading-order error bounds" from C10.
+  * Optionally, state the weak form of (d)(i) as [proved], using the vanishing-volume needle of §2.13, item 4. This keeps the
+    point of `NOTE.md` §5 ("no-escape cannot come from $\beta$ plus local information") on a rigorous footing.
+* **F5** (§0, §7.2(c), and the end of §7.2). Minor.
+  * $D_j\ge7.7$ does not by itself show distance from $B_3$, because $D_j$ is an upper bound. Replace it by the exact values:
+    "exact $d_{BM}\ge7.05$ for $j\le8$ ($E_0=0.925$) and $\ge12.4$ for $j\le8$ ($E_0=0.95$), see `audit_hostile.md` §3.3".
+  * Replace "the model is qualitatively right and improves as $r\to0$" by: "the model's first-step error is $+7\%$ at $r=0.03$,
+    $-4\%$ at $r=0.01$, and $-8.7\%$ as $r\to0$, where $E_1/E_0^2\to0.986$, not $32/(3\pi^2)=1.081$".
+  * Replace "the lingering far from $B_3$ predicted in §6.5" by "lingering far from $B_3$, as suggested heuristically in §6.5".
+
+**Optional**
+* **F6** (Lemma 2.2, Borel extension). One line: a Borel frame field $u\mapsto E(u)$ makes $\mu_1$ the image of a product measure,
+  so Tonelli applies literally.
+* **F7** (Theorem B). Remark that the proof is a LaSalle invariance argument, and cite Saroglou–Zvavitch (projection-body
   analogue) and Alfonseca–Kim (bodies of revolution) as related work.
 
 ## 6. What was not checked
 * MSY Thm 1.1 / Remark 1.4 and FNRZ Thm 1 were taken as stated in the published versions; they were not re-audited.
 * Gardner's *Geometric Tomography*, Koldobsky's book and Lutwak's 1993 Handbook chapter were not accessible (§4.1).
-* The §7.2 orbit runs of `code_A/` were not rerun beyond the first step of the cylinder runs.
+* The spherical-harmonic orbit runs of §7.2(a)(b) were not rerun.
+* The axisymmetric runs of §7.2(c) were rerun with `code_A`'s own transform (§3.3). Only their first step was checked against an
+  independent computation (§2.13).
+* The side remark at the end of `NOTE.md` (the Radon-transform reading of Busemann's inequality, and the comparison with Christ's
+  extremizers) is outside the audited claims and was not checked.

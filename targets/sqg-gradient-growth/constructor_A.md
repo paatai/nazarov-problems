@@ -1,6 +1,6 @@
-STATUS (2026-12-07 20:05 UTC, v0.4): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
-R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q; numerics; claim list). Four numerics entries of §7 pending
-(runs in progress). Nothing audited.
+STATUS (2026-12-07 20:17 UTC, v0.5): sections 0–8 written (G→∞ on T^2; small-data rigidity; explicit threshold 32/3 on T^2 and R^2;
+R^2 conditional; explicit conditional rate via L^2 vanishing viscosity, Type-I bridge, Lemma Q; numerics; claim list). §7: one viscous run (CMT, M=96) and one
+resolution check of the inviscid proxy still running. Nothing audited.
 
 # Constructor A — target sqg-gradient-growth (P039-Q2, problem N165)
 
@@ -32,7 +32,8 @@ Notation as in `NOTE.md` §2. Tags: **[claimed]** = complete proof written here,
   $\exp(-\int\partial_su_2/u_2)$ (exactly transported for a passive scalar on a frozen saddle), so separatrix compression amplifies the Lipschitz norm only
   by a bounded factor; large ratios need an extra small scale, which leaves the quasilinear regime.
 - **Numerics** (§7) [numerical]: the $t=0^+$ formula of Theorem 3 is confirmed to 5 digits; the inequalities of Theorem 2 hold with margin on random data;
-  growth ratios $\mathcal R(M)$ for the Theorem 3 datum and for the Constantin–Majda–Tabak saddle datum increase with $M$ (table in §7).
+  growth ratios $\mathcal R(M)$ for the Theorem 3 datum and for the Constantin–Majda–Tabak saddle datum increase with $M$ ($\mathcal R_{\max}=1.43$, resp. $2.74$,
+  at $M=64$), towards inviscid ratios $\ge3.6$, resp. $\approx20$ by $s=10.4$ with super-exponential growth (table in §7).
 
 ## 1. Standard facts used (with hypotheses)
 - **(F1) Global smooth solutions.** For $\theta_0\in C^\infty(\mathbb T^2)$ (KNV Theorem) or $\theta_0\in\mathcal S(\mathbb R^2)$ (Choi, Main Thm 2) the critical
@@ -386,20 +387,24 @@ $\max|e\cdot\partial_eu|/(\text{strain bound})=0.44\le1$: both pointwise inequal
 | | 24 | 512 | 20 | 1.0896 | 3.20 |
 | | 32 | 512 | 20 | 1.1719 | 4.96 |
 | | 48 | 768 | 20 | 1.3211 | 6.43 |
-| | 64 | 1024 / 768 | 16 | 1.4345 / SEP64_768 | 7.10 |
+| | 64 | 1024 / 768 | 16 | 1.4345 / 1.4345 (tail $10^{-11}$) | 7.10 |
 | | $10^6$ | 1024 | 16 | 3.626 (still increasing; tail $1.6\cdot10^{-5}$) | 16 |
 | CMT ($\frac M{\sqrt2}(\sin x_1\sin x_2+\cos x_2)$) | 16 | 256 | 20 | 1.0000 (monotone decay) | 0 |
 | | 32 | 512 | 30 | 1.3483 | 8.81 |
 | | 48 | 768 | 26 | 1.9328 | 9.93 |
 | | 64 | 1024 / 768 | 24 | 2.7387 / 2.7386 (tail $1.2\cdot10^{-6}$; first local max 2.60 at $s\approx10.8$) | 18.5 |
 | | 96 | 1536 | 14 | CMT96 | |
-| | $10^6$ | 1024 | 12 | CMTINV | |
+| | $10^6$ | 1024 | 12 | 42.3 (still increasing; tail $1.9\cdot10^{-4}$, under-resolved for $s\gtrsim10.5$) | 12 |
 
 *Reading.* (a) Consistent with Theorem 3: no growth at $M=8<\frac{32}3$, tiny growth just above the threshold. (b) Consistent with Proposition 2.1: for each
 datum $\mathcal R_{\max}(M)$ increases with $M$ towards the inviscid ratio of that datum (for the Theorem 3 datum the inviscid ratio is $\ge3.6$ by $s=16$; its
 initial inviscid rate $\log(1.053)/0.44\approx0.12$ matches the limit $\frac18$ of $\frac1M(\frac M8-\frac43)$). (c) The saddle (CMT) datum needs $M\gtrsim20$ before anything
 grows (dissipation of the large scales wins for smaller $M$), then grows quickly with $M$: $\mathcal R_{\max}-1\approx0.35,0.93,1.74$ at $M=32,48,64$.
-(d) No rate for $G$ can be read off: $G$ is a supremum over all data, while for a fixed datum $\mathcal R_{\max}(M)$ saturates at that datum's inviscid supremum.
+(d) Inviscid CMT proxy: $\mathcal R=1.34,\,2.84,\,7.26,\,19.8$ at $s=4.1,\,7.1,\,9.0,\,10.4$; $d\log\mathcal R/ds$ rises from $0.17$ to $0.78$ on $[4,10.4]$ and $\log\log\mathcal R$
+grows at slope $\approx0.3$ on $[7,10.4]$, i.e. faster than exponential and compatible with the double-exponential frontogenesis reported in the literature;
+after $s\approx10.5$ the growth slows while the spectral tail rises, which we read as loss of resolution (front width a few grid cells at $\mathcal R\approx40$).
+For Proposition 6.1 this is the unfavourable case $L_K\approx K/\log K$.
+(e) No rate for $G$ can be read off: $G$ is a supremum over all data, while for a fixed datum $\mathcal R_{\max}(M)$ saturates at that datum's inviscid supremum.
 The numbers only show that moderate amplitudes already give order-one growth factors, far below anything like $\exp\exp(CM)$.
 
 ## 8. Claim list and audit targets
