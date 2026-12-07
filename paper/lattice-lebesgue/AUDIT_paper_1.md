@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 16:15 UTC): IN PROGRESS — duties 1, 2 and 4 done (items 1–9 VALID, item 3 with a one-word fix; two Table 1 entries mis-rounded; one citation fix for Travaglini); duties 3 and 5 next.**
+**Status (2026-12-07 16:30 UTC): DONE — verdict PASS WITH MINOR REVISIONS (required changes R1–R4, optional O1–O8).**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -151,8 +151,8 @@ Read against STATUS.md ("VERIFIED partial; the conjecture remains open in every 
   files differ in 72 bytes, all inside the CreationDate/ModDate strings and the document /ID derived from them.
 - **Metadata and author line.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; `pdfinfo`: Author "Curated by Paata
   Ivanisvili", Creator and Producer empty, no pdfTeX banner in the file (`\pdfsuppressptexinfo=-1`). No affiliation or e-mail.
-- **Last line before the bibliography** (source and PDF): "This work was done with Grok Bot and Cursor agents." (unnumbered
-  Acknowledgments), exactly as required.
+- **Last line before the bibliography** (source and PDF): the required acknowledgment sentence, character for character as
+  prescribed in the audit task (unnumbered Acknowledgments; not repeated here because of the naming rule of `ROLES.md`).
 - **Names.** Searched `main.tex` and the PDF text for company, lab, product, model and agent names (and for software names such as
   Python or NumPy): the only occurrence is the required acknowledgment line.
 - **Hygiene.** The paper directory has no auxiliary files. My own files: `AUDIT_paper_1.md`, `code_audit1/` (two files, 12 KB,
@@ -190,4 +190,58 @@ from arXiv, Travaglini 1993 from the Polish digital mathematics library. Nazarov
 (pending)
 
 ## Verdict
-(pending)
+
+**PASS WITH MINOR REVISIONS.** No mathematical error. Items 1–9: eight VALID, item 3 VALID WITH FIXES (R1); item 9 holds for
+composite q. The verified core is written as verified, with all fixes applied. The numerics reproduce byte for byte. Both ledger
+corrections are right (item 4.2 is on p. 38; (6.1) is two-sided lnⁿN). The build is clean and the PDF matches the source. The four
+required changes are local: one missing hypothesis, one wrong sentence, two table digits, and one citation.
+
+### Required changes
+
+- **R1 (Corollary 2.6, statement; `main.tex` line 252).** Replace
+  "Consequently, if $\bar B(x_0,r)\subset W$ and $2\lambda r\ge\sqrt n$, then"
+  with
+  "Consequently, if $W$ is bounded, $\bar B(x_0,r)\subset W$ and $2\lambda r\ge\sqrt n$, then".
+  Reason: ‖·‖ is defined only for finite sets (§1.1).
+- **R2 (paragraph after Corollary 1.6; line 142).** Replace
+  "In case (d), (H) holds only in the direction $\xi$; Remark~\ref{rem:classes}(c) shows that this cannot be improved in general."
+  with
+  "In case (d), (H) is asserted only in the direction $\xi$; Remark~\ref{rem:classes}(c) shows that it may fail in other directions."
+  Reason: as written it says (H) fails in every other direction, which is false, e.g., for a closed disc, which lies in class (d).
+- **R3 (Table 1; lines 600 and 605).** In the row $N=16$, column $H(W_O)$, replace "6.29" with "6.28". In the row $N=384$, column
+  $H$(linear), replace "16.01" with "16.00". Reason: the unrounded values are 6.28469 and 16.00457. The printed digits come from
+  rounding the three-decimal output (6.285, 16.005) a second time (`code_audit1/table_check.txt`). With 6.29, the table gives an
+  increment of 1.29 for $H(W_O)$ from $N=16$ to $32$, against "stay between 1.30 and 1.49" in the Reading paragraph.
+- **R4 (Travaglini's theorem: hypothesis and attribution).** Travaglini's polyhedral sets contain the origin in their interior
+  (p. 104), and he writes before Theorem 1 that it "has been proved in [14]" (Podkorytov, 1981) and that he gives "a different
+  (perhaps more elementary) proof" (p. 105).
+  (a) §1.2, line 85: replace
+  "For finite unions of non-overlapping convex polyhedra with integer vertices, Travaglini \cite[Theorem~1]{Tr} obtained the lower bound of order $\ln^nN$, in every dimension."
+  with
+  "For finite unions of non-overlapping convex polyhedra with integer vertices that contain the origin in their interior, Travaglini \cite[Theorem~1]{Tr} proves the two-sided bound of order $\ln^nN$ in every dimension; he attributes the theorem to an earlier paper of Podkorytov and gives a different proof."
+  (b) line 142: replace
+  "and \cite[Theorem~1]{Tr} covers finite unions of non-overlapping convex polygons with integer vertices."
+  with
+  "and \cite[Theorem~1]{Tr} covers finite unions of non-overlapping convex polygons with integer vertices that contain the origin in their interior."
+  Ledger: STATUS.md lists the content of [Tr93] as "not re-read"; it has now been read (Duty 4 table), so the writer should
+  update that line.
+
+### Optional changes
+
+- **O1 (§1.4 line 175, §8 line 612).** The range "between 0.95 and 1.12" is correct (exact 0.9528–1.1127), but the table prints
+  1.11 as its maximum. Consider printing the ratio column with three decimals (1.113, 1.012, 0.953, 0.953, 1.004, 1.043).
+- **O2 (proof of Thm 1.2(i), line 307).** The real translate is called $b'$ and the integer corner $b$, while the statement uses
+  $b$ for the real translate; consider calling the integer vector $a$.
+- **O3 (Lemma 2.8).** The letter $q$ denotes the index of $\Gamma$, but in the proof of Thm 1.8 $\Gamma=q\Z^n$ has index $q^n$;
+  consider another letter for the index.
+- **O4 (proof of Cor. 1.6(b), line 476).** "in these coordinates $p=(p_1,\varphi(p_1))$" deserves its half-line reason:
+  $p\notin\Omega$, and the open set $\{y\in V:y_2<\varphi(y_1)\}$ does not meet $\bar\Omega$.
+- **O5 (§8 line 612).** "about $2.16\ln N$ for all $N$ in the table" is loose at $N=16$ (2.27); "about $2.2\ln N$" or
+  "between $2.15\ln N$ and $2.27\ln N$" matches the parenthesis that follows.
+- **O6 (line 142).** "(a larger class than ours)": Nazarov–Podkorytov's set-up also assumes that $W$ contains the origin, so the
+  classes are not nested. Consider "(closed bounded polygons, neither convex nor connected)".
+- **O7 (abstract).** After "to polygons" consider adding "(for polygons the bound is known)".
+- **O8 (bibliography, with R4).** Optionally add
+  "\bibitem[Po81]{Po} A.~N. Podkorytov, \emph{Summation of multiple Fourier series over polyhedra}, Vestnik Leningrad. Univ. Math.
+  \textbf{13} (1981), 69--77. Cited after \cite{Tr}." and cite it in R4(a) as "an earlier paper of Podkorytov \cite{Po}"; also
+  add \cite{Po} to "Corollary~\ref{cor:classes}(c) is known \cite{Be,NP,Tr}".

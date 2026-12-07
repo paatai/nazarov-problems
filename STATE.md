@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - convex-body-domination (N032): writer running (bc-d629d018…).
 - lattice-lebesgue (N223): paper written (15 pp., 07:48 PT; 17 beyond-the-list items); paper audits 1, 2 running (bc-97987381…, bc-37e3fb48…).
-- rough-burgers (N170): paper written (18 pp., 07:43 PT; 16 beyond-the-list items); paper audit 2 PASS WITH MINOR REVISIONS (08:08 PT; R1, R2 wording); audit 1 running (bc-1a4cf04d…).
+- rough-burgers (N170): paper (18 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: wording at l. 221 and l. 505; journal numbering; optional notes); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
