@@ -23,3 +23,13 @@ Corollary 5.1) VALID** (a hyperplane meets ≤ q^{n−1} residue classes; q > p 
 convex-body bound proved by induction from Hanson's inequality, Yudin not needed). Minor caveats: read ε ≤ 1 in Corollary 5.1; in the
 example, the subsets of lines must be bounded (W bounded).
 
+## Blind reconstruction B, level 1 (bc-16ec5805…, `blind_reconstruction_B.md`), finished 2026-12-07 06:33 PT — recorded by the coordinator
+From `blind_statements_B.md` only. **B1 (Theorem 4) VALID**: GL₂(ℤ) change of coordinates making π the first coordinate, Hanson level by
+level, (H) gives the point counts, MPS needs only those; constant C₀²/(48γ) for λ ≥ max((|π|(2/s₀)^γ/κ)², e^{6γ}). **B2(a)–(c) (Corollary 4.1)
+VALID** with γ = 1 in every direction ((a) cone from any point to the disc; (b), (c) an open sector at a minimising boundary point).
+**B2(d): the ln² conclusion VALID, but the wording "in every lattice direction" is false for (d)** — counterexample: a cusp plus a zero-width
+spike fails (H) in direction (−1, 0); (d) satisfies (H) in its own direction π, which is all Theorem 4 needs. **Required fix (C4.1):** state
+(H) "in every lattice direction" only for (a)–(c), and "in the direction π" for (d). **B3 (Theorem 4′) VALID** with c = C₀ⁿ/(2ⁿ·6ⁿ⁻¹·n!):
+Hanson in direction π, slices near the extreme contain balls of radius ∝ λs, a translation-uniform convex-body bound proved by induction
+from MPS and Hanson (Yudin not needed).
+

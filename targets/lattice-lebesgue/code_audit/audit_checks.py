@@ -105,9 +105,9 @@ def lemma2(trials=60, seed=2):
     # identity ||A cap (a+qZ^2)|| = ||{k : a+qk in A}||
     A = [(i, j) for i in range(11) for j in range(11) if (i * i + 3 * j) % 5 != 1]
     q, a = 3, (1, 2)
-    lhs = wiener([k for k in A if (k[0] - a[0]) % q == 0 and (k[1] - a[1]) % q == 0], 48)
-    rhs = wiener([((k[0] - a[0]) // q, (k[1] - a[1]) // q) for k in A if (k[0] - a[0]) % q == 0 and (k[1] - a[1]) % q == 0], 144)
-    print(f"lemma2: coset/rescaling identity {lhs:.10f} vs {rhs:.10f}")
+    lhs = wiener([k for k in A if (k[0] - a[0]) % q == 0 and (k[1] - a[1]) % q == 0], M=500)
+    rhs = wiener([((k[0] - a[0]) // q, (k[1] - a[1]) // q) for k in A if (k[0] - a[0]) % q == 0 and (k[1] - a[1]) % q == 0], M=500)
+    print(f"lemma2: coset/rescaling identity on a 500x500 grid (gcd(3,500)=1, so x -> 3x permutes the grid): {lhs:.10f} vs {rhs:.10f}")
 
 
 def thm5(trials=300, seed=3):
