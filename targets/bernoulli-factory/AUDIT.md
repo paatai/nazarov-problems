@@ -8,7 +8,12 @@ Interpretation: (ii) read as (ii′) — the literal integrality condition (ii) 
 (via HNP Theorem 13).
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 16:18 PT (bc-81d7fe7e…, `audit_hostile.md`). Pending.
+- Launched 2026-12-06 16:18 PT; finished 16:48 PT (`audit_hostile.md`). Theorem A **VALID WITH FIXES**; Corollary B **VALID**; Lemmas 1–12 and
+  Propositions 7, 10 VALID. Exact integer check of (i), (ii′), (iv) for every degree up to 512 on nine Zygmund test cases (r = 0, 1, 2).
+- Novelty: NEW AS FAR AS WE CAN TELL (none of HNP's 12 citing works proves it; two 2026 sources still call it open; an October 2026 preprint proves
+  only a weaker uniform-tail bound).
+- Required fixes (minor): add Lemma 0 (bounded Zygmund ⇒ continuous) so Theorem A covers HNP's literal 'r times differentiable'; state what C depends
+  on; cite or add the fair-coin converse of Result 3 (sketch in the report); reword Remark 3 ('positivity is impossible' only for B_n).
 
 ## Blind reconstruction (level 2)
 - Launched 2026-12-06 16:18 PT; finished 16:39 PT (`blind_reconstruction.md`). Theorem A **VALID WITH FIXES**: independent complete proof for all
@@ -17,3 +22,8 @@ Interpretation: (ii) read as (ii′) — the literal integrality condition (ii) 
   f = 1/2 + c|y − 1/2|: middle coefficient of f_{n+1} − E f_n is −c/(2n), ratio c√(n+1)); the dyadic bound O(Δ_{2n}^α) holds and suffices —
   constructor_A's proof is dyadic (Proposition 10, Lemma 11). The barrier's lower bound is not needed. Constants: K1 with M/r!, K2 with 2^{j−1} j!.
   The literal (ii) is impossible at p = 0, so (ii′) is the right reading.
+
+## Verdict (2026-12-06 16:50 PT)
+- **VERIFIED (hostile + blind): Theorem A — Holtz–Nazarov–Peres Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition (ii′),
+  the only reading under which the conjecture is not trivially false): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1};
+  Corollary B — the corresponding characterisation for integer α.**

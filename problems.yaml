@@ -3393,7 +3393,17 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'claimed, audit pending — answer YES (with the fair-coin condition): Zygmund-class f^{(r)} can be simulated at the rate Δ_n^{r+1} for every integer r ≥ 0'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}'
+  progress: full
+  result: solved
+  short_title: Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case)
+  keywords:
+  - Bernoulli factory
+  - simulation of coins
+  - Bernstein polynomials
+  - Zygmund class
+  - approximation theory
+  - Holtz–Nazarov–Peres conjecture
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-in-p tails O(n^{−α/2}) in the integer case, not the endpoint envelope Δ_n^α
