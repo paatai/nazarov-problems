@@ -1,8 +1,9 @@
-STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:33 UTC); not audited, self-checked once (§§1–4). §§1–5
-written, and the §3 numerics are final for this pass. No counterexample found. New results:
+STATUS: constructor A, first pass, COMPLETE draft (2026-12-07 23:54 UTC); not audited, self-checked once (§§1–4 and
+Thm 4.7). §§1–5 written; §3 numerics final for this pass, plus the s = 1 cap scans. No counterexample found. New results:
 * Theorem 2.6: the sharp planar constant is exactly ρ_m(s) for m−1 ≤ s < m.
 * Theorem 4.1: s = 1 on spheres.
 * Theorem 4.5: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m for each integer m ≤ d−1, in particular as s ↑ d−1.
+* Theorem 4.7: C*(d,s) ≥ (1+ρ_m(s)²)^{1/2}, so flat sheets are not extremal; C*(3,1) ≥ (1+π²/4)^{1/2} = 1.862.
 * Prop. 5.1: untruncated Menger identity, s = 1.
 Missing lemmas (ML_s), (ML_1) in §5.3.
 
@@ -17,9 +18,10 @@ Balls B(x,r) are open; closed balls are covered by μ(B̄(x,r)) ≤ θ_μr^s (Re
 **Results at a glance.**
 * Not refuted. Numerical counterexample search in ℝ³ [numerical, §3]. It used axisymmetric surface densities with LP and
   post-check: 19 regions at s = 1 and 1.5, and disc scans at s = 1.25 and 1.75. There was also an exact homogeneous
-  double-cone family at s = 1.5 and 1.9. All ratios are bounded and none grow. The largest LP ratios are 1.77 (s = 1), 1.85
-  (s = 1.25), 2.31 (s = 1.5) and 2.98 (s = 1.75). Every one stays below the explicit lower bound of Theorem 4.5 except at
-  s = 1, where the hemisphere gives 1.77 > π/2. Among double cones the flat plane is the sharp maximiser.
+  double-cone family at s = 1.5 and 1.9, and spherical caps at s = 1. All ratios are bounded and saturate under
+  refinement. The largest LP ratios are 1.844 (s = 1, 60° cap), 1.85 (s = 1.25), 2.31 (s = 1.5) and 2.98 (s = 1.75).
+  Every one stays below the explicit lower bound of Theorem 4.7. Among double cones the flat plane is the sharp
+  maximiser.
 * [proved] Density reformulation with explicit constants (Prop. 1.2, Lemma 1.3, Cor. 1.4). Heredity C*(m,s) ≤ C*(d,s)
   (Prop. 2.1). Planar class for m−1 ≤ s < m (Thm 2.3); in ℝ³ this covers every s ∈ [1,2). Spheres for s = 1 (Thm 4.1).
   Isolated clusters excluded (Prop. 4.3). Menger identity for s = 1 (Prop. 5.1).
@@ -31,6 +33,11 @@ Balls B(x,r) are open; closed balls are covered by μ(B̄(x,r)) ≤ θ_μr^s (Re
   C*(3,s) ≥ (√π/2)Γ(1−s/2)/Γ((3−s)/2) ~ 1/(2−s), and C*(3,1) ≥ π/2. So the constant must blow up as s ↑ d−1, while
   C*(d,s) = 1 on [d−1,d). More generally it blows up as s ↑ m for every integer m ≤ d−1, which includes the constant of
   the solved case 0 < s < 1 [EN18].
+* [proved] **Curvature boost** (Thm 4.7). C*(d,s) ≥ (1+ρ_m(s)²)^{1/2} in the same ranges. The construction lays the
+  planar profile at the pole of a round sphere carrying a uniform background, whose field is normal on the sphere. On the
+  support the two fields add in quadrature; just off the pole they add linearly. So no planar measure is extremal. In ℝ³:
+  C*(3,1) ≥ (1+π²/4)^{1/2} = 1.8621, and 2.172, 2.806, 4.761 at s = 1.25, 1.5, 1.75. The s = 1 cap LP rediscovers the
+  mechanism numerically (1.844).
 * Missing lemma (§5.3): for non-integer s, nonexistence of s-reflectionless measures with bounded density in ℝ³ (N052(a))
   plus the compactness step. For s = 1, instability of the line (ML_1), which is equivalent to MP(3,1) modulo the
   reflectionless theory.
@@ -335,8 +342,23 @@ For s = 1 the optimal weights follow w ∝ r^{−1} = r^{s−2} exactly (fitted 
 1.75 the profile is steeper (exponents −0.67 and −0.55 instead of −0.5 and −0.25) because of the edge of the disc. This led
 to Theorem 4.5. The profile is the planar s-homogeneous model, with ratio ρ(s) = π/2 = 1.5708 (s = 1), 1.928 (s = 1.25) and
 2.622 (s = 1.5). The LP approaches these from below; the disc scan for s = 1.25 gives 1.845. Its graded mesh resolves only
-about three decades of scales. The hemisphere value 1.766 > π/2 for s = 1 shows that large-scale curvature helps a little;
-it is the largest ratio found for s = 1.
+about three decades of scales.
+
+**Spherical caps, s = 1** (`scan_pole.py s capNN N [h [K]]`, cap of half-angle NN° around the south pole of the unit
+sphere). The hemisphere value 1.766 > π/2 led to a scan over opening angles at 48 panels:
+
+| half-angle | 30° | 45° | 60° | 75° | 90° | 120° | 150° |
+|---|---|---|---|---|---|---|---|
+| ratio (48 panels) | 1.741 | 1.793 | 1.814 | 1.803 | 1.766 | 1.757 | 1.749 |
+
+For every cap the LP returns the same density for all h; it puts most of its mass near the pole, and the maximum sits on
+the axis just below the pole. At fixed N the comparison between caps is confounded by resolution near the pole, because the
+panels are graded over the whole arc. Refining the 60° cap gives 1.8137, 1.8358, 1.8417 and 1.8438 at N = 48, 96, 144
+and 192: increasing, with differences 0.022, 0.006, 0.002. This is the mechanism of Theorem 4.7: a concentrated planar
+profile at the pole on top of a curved background, with limit (1+π²/4)^{1/2} = 1.8621 on the full sphere. The LP uses the
+square |R_r|, |R_z| ≤ 1 as its constraint, which penalises the full sphere: there the optimiser uses the corners
+(sup_supp = √2), and the post-check ratio is only 1.795 (N = 192) and 1.798 (N = 288). With a regular 16-gon constraint
+(K = 8) and test points down to distance 10^{−5}: K8_RESULTS.
 
 **Line-like structures** (LP with test points hugging the tube; ratio = LP value at x_0 / refined sup on the support):
 
@@ -358,8 +380,9 @@ scale-invariant, with the log-scale integrals converging absolutely. φ = 90° i
 | s = 1.5 | 2.622 | 2.324 | 2.069 | 1.665 | 1.325 | 1.299 | 1.413 | 1.366 |
 | s = 1.9 | 10.68 | 2.370 | — | 2.059 (80°) | 1.747 | — | — | — |
 
-At s = 1 and 1.25 the plane again reproduces ρ_2(s) (π/2 and 1.928) and is the maximiser. So the s = 1 hemisphere value
-1.77 comes from curvature at one fixed scale, not from a scale-invariant shape. The plane is a sharp maximum. Bending the sheet by 2° switches on a normal component on the support of size ≍ c′(s), which
+At s = 1 and 1.25 the plane again reproduces ρ_2(s) (π/2 and 1.928) and is the maximiser. So the s = 1 cap values above
+π/2 do not come from a scale-invariant shape. They come from a concentrated planar profile at the pole sitting on a
+background that is curved at the cap scale (Theorem 4.7). Among homogeneous cones the plane is a sharp maximum. Bending the sheet by 2° switches on a normal component on the support of size ≍ c′(s), which
 drops the s = 1.9 ratio from 10.7 to 2.4. So the large ratios of Theorem 4.5 need exact flatness, and no cone is
 reflectionless: the radial component on the cone never vanishes.
 
@@ -467,7 +490,8 @@ must lose a factor ≳ (d−1−s)^{−1}; in particular the ENV mechanism, whic
 continued below d−1 with bounded constants. For d ≥ 4 the same blow-up happens as s ↑ m at the interior integers
 m = 2, …, d−2 of the range [1, d−1). By (c), the non-explicit constant of [EN18, Thm 2.3] (0 < s < 1) also blows up as
 s ↑ 1, in every dimension. By Theorem 2.6 the lower bound (a)/(b) is attained: for m−1 ≤ s < m the best constant
-for measures on an m-plane equals ρ_m(s) exactly (at s = m−1, ρ_m(m−1) = c_N(m−1)).
+for measures on an m-plane equals ρ_m(s) exactly (at s = m−1, ρ_m(m−1) = c_N(m−1)). Theorem 4.7 improves (a), (b) and
+(c) to (1+ρ_m(s)²)^{1/2} by laying the same profiles on a round m-sphere carrying a uniform background.
 
 *Proof.* Work on ℝ^m × {0} ⊂ ℝ^d. For g ∈ C_c(ℝ) with 0 ≤ g ≤ 1 and Lipschitz constant L_g put
 f_g(x′) := |x′|^{s−m}g(log|x′|). This is continuous, ≥ 0, supported in an annulus; let μ_g := f_g dx′ ⊗ δ_0.
@@ -528,6 +552,74 @@ value on their support: tubes have ratio ≤ 4 for s = m = 1 (Prop. 4.4), and C*
 compatible with C*(d,m) < ∞. They say nothing about the open case s = 1 itself (the line blow-up ends at s = 1⁻), but they
 show that C*(d,·) cannot be bounded on any interval (m−δ, m) with m ≤ d−1 an integer.
 
+**Theorem 4.7 (curvature boost; flat sheets are not extremal) [proved].** Let d ≥ 2, 1 ≤ m ≤ d−1, and let (m,s) be as in
+Theorem 4.5(a), (b) or (c). Then
+  C*(d,s) ≥ (1 + ρ_m(s)²)^{1/2}.
+In ℝ³ this gives C*(3,s) ≥ 1.8621, 2.1718, 2.8063, 4.7606, 10.724 at s = 1, 1.25, 1.5, 1.75, 1.9. At s = 1 the bound is
+(1+π²/4)^{1/2} > π/2. For m = 1 it gives C*(d,s) ≥ 1.9459, 3.1273, 6.8702 at s = 0.5, 0.75, 0.9. For m−1 ≤ s < m,
+Theorem 2.6 shows that no measure on an m-plane exceeds ρ_m(s) < (1+ρ_m(s)²)^{1/2}. So near-extremal measures cannot be
+flat.
+Mechanism: on a round sphere the uniform measure has a field that is normal to the sphere at every point of the sphere. A
+concentrated planar profile laid on the sphere has a field that is tangential on the sheet but normal just off it. On the
+support the two fields add in quadrature, while just off the sheet they add linearly.
+
+*Proof.* Notation of the proof of Theorem 4.5: f_n := f_{g_n} (continuous, radial, supported in the annulus
+e^{−2n} ≤ |x′| ≤ e^{2n} of ℝ^m), E_n := R_m f_n, c := c_m(s) > 0, c′ := c′_m(s). That proof gives
+|F_g(r) − c g(log r)| ≤ L_g m_1 for every r > 0, not only on the support. With 0 ≤ g_n ≤ 1 this yields
+|E_n| ≤ a_n := c + m_1/n on all of ℝ^m. It also gives N_n := ∫(|y′|²+1)^{−(s+1)/2}f_n(y′)dy′ = ∫λg_n → c′.
+Write ℝ^{m+1} = ℝ^m × ℝ ⊂ ℝ^d, e := e_{m+1}, S := the unit sphere of ℝ^{m+1}, σ its surface measure, p := −e. So e is
+the inward unit normal of S at p. For |z| < 1 put Φ(z) := (z, −(1−|z|²)^{1/2}) = p + (z, ψ(z)) with
+ψ(z) := 1 − (1−|z|²)^{1/2} = |z|²/(1+(1−|z|²)^{1/2}). Then 0 ≤ ψ(z) ≤ |z|², |∇ψ(z)| = |z|(1−|z|²)^{−1/2} ≤ 2|z| for
+|z| ≤ 1/2, and |Φ(z) − p| ≥ |z|.
+*Step 0 (bulk).* For q, y ∈ S, (y−q)·q = −|y−q|²/2. Hence R^sσ(q)·q = −B_s with B_s := ½∫_S|y−q|^{1−s}dσ(y) > 0. This
+is independent of q, and the integral converges because s < m. Invariance under the orthogonal maps of ℝ^{m+1} fixing q
+(for instance reflections in hyperplanes through q), and under the reflection of ℝ^d in ℝ^{m+1}, makes R^sσ(q) parallel
+to q. So R^sσ(q) = −B_s q on S. It is normal, of constant length B_s, and R^sσ(p) = B_s e.
+*Step 1 (the measures).* Fix n and b ≥ 0. For small ε > 0 let ν_ε := Φ_#(ε^{s−m}f_n(z/ε)dz), a measure on S carried by
+S ∩ B(p, 2εe^{2n}) with mass ε^s‖f_n‖_1, and μ_ε := bσ + ν_ε. With y′ = z/ε and K(λv) = λ^{−s}K(v),
+  R^sν_ε(x) = ∫K(Φ(εy′) − x)ε^s f_n(y′)dy′.   (4.7.1)
+*Step 2 (just off the pole).* Let x_ε := p − εe, a point outside the sphere. Then
+Φ(εy′) − x_ε = ε(y′,1) + (0, ψ(εy′)) with |ψ(εy′)| ≤ ε²e^{4n} ≤ ε|(y′,1)|/2 once εe^{4n} ≤ 1/2. Lemma 1.1(a) gives
+|K(Φ(εy′) − x_ε) − ε^{−s}K((y′,1))| ≤ C_Kε^{1−s}e^{4n}. In (4.7.1) the ℝ^m-component of ∫K((y′,1))f_n dy′ vanishes
+because f_n is radial, so R^sν_ε(x_ε) = N_n e + O(C_Kεe^{4n}‖f_n‖_1). R^sσ is continuous (Step 4), so
+R^sμ_ε(x_ε) = (bB_s + N_n)e + o(1) as ε → 0.
+*Step 3 (on the support).* Put η := ε^{1/2} and take ε so small that η ≤ 1/4 and 2εe^{2n} ≤ η/2. Let q ∈ S. Every point
+of supp μ_ε lies on S.
+(i) Suppose |q − p| ≥ η. Then dist(q, supp ν_ε) ≥ η/2, so |R^sν_ε(q)| ≤ ε^s‖f_n‖_1(η/2)^{−s} = 2^sε^{s/2}‖f_n‖_1. Hence
+|R^sμ_ε(q)| ≤ bB_s + 2^sε^{s/2}‖f_n‖_1.
+(ii) Suppose |q − p| < η. Then q lies in the open lower hemisphere, so q = Φ(εx′) with |εx′| ≤ |q − p| < η. For
+y′ ∈ supp f_n, |εy′| ≤ εe^{2n} < η. So the segment [εx′, εy′] lies in B(0,η), and
+|ψ(εy′) − ψ(εx′)| ≤ 2η·ε|y′−x′|. Thus Φ(εy′) − Φ(εx′) = ε(y′−x′, 0) + εv with |v| ≤ 2η|y′−x′| ≤ |y′−x′|/2.
+Lemma 1.1(a) gives |K(Φ(εy′) − Φ(εx′)) − ε^{−s}K((y′−x′,0))| ≤ 2C_Kηε^{−s}|y′−x′|^{−s}. By (4.7.1),
+|R^sν_ε(q) − (E_n(x′),0)| ≤ 2C_KηΛ_n, where Λ_n := sup_w∫|y′−w|^{−s}f_n(y′)dy′ < ∞. Also
+bR^sσ(q) = −bB_s q = bB_s e − bB_s(q−p). Since (E_n(x′),0) ⊥ e,
+  |R^sμ_ε(q)| ≤ ((bB_s)² + a_n²)^{1/2} + (2C_KΛ_n + bB_s)η.
+So sup_{supp μ_ε}|R^sμ_ε| ≤ ((bB_s)² + a_n²)^{1/2} + o(1) as ε → 0.
+*Step 4 (regularity, thickening).* A cap S ∩ B(q,r) with q ∈ S is a geodesic ball of radius ≤ πr/2, so
+σ(B(w,t)) ≤ ω_m(πt)^m for all w ∈ ℝ^d and t > 0. ν_ε has density ≤ ε^{s−m}‖f_n‖_∞ with respect to σ, because the
+Jacobian of Φ is ≥ 1. Hence μ_ε(B(w,t)) ≤ Ct^m and sup_w∫_{B(w,t)}|y−w|^{−s}dμ_ε → 0 as t → 0 (s < m). So R^sμ_ε is
+continuous on ℝ^d (split near and far parts, using Lemma 1.1(a),(b) for the far part), and |R^sμ_ε(x)| ≤
+μ_ε(ℝ^d)dist(x,S)^{−s} → 0 at ∞. The thickening argument of Prop. 2.1 applies to μ_ε∗η_δ, with η_δ ≥ 0 a continuous
+probability density on B̄(0,δ). It uses only the uniform continuity of the field, the identity R^s(μ∗η_δ) = η_δ∗R^sμ
+(Fubini, absolute convergence) and supp(μ∗η_δ) ⊂ (supp μ)_δ. It gives
+C*(d,s) ≥ sup_{ℝ^d}|R^sμ_ε| / sup_{supp μ_ε}|R^sμ_ε|.
+*Step 5 (limits).* Let ε → 0 in Steps 2–4: C*(d,s) ≥ (bB_s + N_n)/((bB_s)² + a_n²)^{1/2} for every n and b ≥ 0. Let
+n → ∞ and put β := bB_s ≥ 0: C*(d,s) ≥ (β + c′)/(β² + c²)^{1/2}. By Cauchy–Schwarz, β + c′ = (β,c)·(1,c′/c) ≤
+(β²+c²)^{1/2}(1 + c′²/c²)^{1/2}, with equality at β = c²/c′. With c′/c = ρ_m(s) (Theorem 4.5) this gives
+C*(d,s) ≥ (1 + ρ_m(s)²)^{1/2}. ∎
+
+*Remarks.* (a) Take s = 1, m = 2. Then B_1 = 2π (Theorem 4.1(a): M/2 with M = 4π), c = 2π and c′ = π², so b = 2/π: the
+uniform density 2/π on S² plus a concentrated planar profile at the south pole. The value (1+π²/4)^{1/2} equals the
+non-sharp planar constant of Theorem 2.3 at s = 1. On a plane the tangential and normal bounds used there cannot be
+attained together (Theorem 2.6); on a sphere they can.
+(b) Only two features of S were used: (i) the field of the bulk measure at p is normal to S and has maximal length over
+the support; (ii) S is C² near p. Any C² sheet with such a bulk measure gives the same bound. To go beyond
+(1+ρ_m(s)²)^{1/2} one needs a different local mechanism, for example a non-flat local profile at singular points of the
+support. That is untested, except for the homogeneous double cones of §3, which are bulk-free.
+*Check [numerical].* The s = 1 cap LP of §3 finds this mechanism by itself. It puts 74–79% of the mass in the innermost
+tenth of the arc, and the maximum sits just below the pole. On a 60° cap its ratio is 1.814, 1.836, 1.842, 1.844 at
+N = 48, 96, 144, 192 panels, increasing towards (but below) 1.8621.
+
 ---------------------------------------------------------------------------------------------------------------------------
 ## 5. Where the argument stops; the smallest missing lemma
 
@@ -540,9 +632,9 @@ have the following properties:
 * for s = 1: not spherical, and not a thin spherical shell (Thm 4.1);
 * for s = 1: not a straight tube or parallel bundle in the infinite model (Prop. 4.4);
 * not radial [EN18, Prop. 3.1].
-Any valid constant satisfies C*(3,s) ≥ ρ_2(s) ≍ (2−s)^{−1} (Thm 4.5). The numerical search (§3) found these largest
-ratios:
-* 1.77 for s = 1 (hemisphere), above ρ_2(1) = π/2;
+Any valid constant satisfies C*(3,s) ≥ (1+ρ_2(s)²)^{1/2} > ρ_2(s) ≍ (2−s)^{−1} (Thms 4.5, 4.7). The numerical search
+(§3) found these largest ratios:
+* 1.844 for s = 1 (60° cap, 192 panels), above ρ_2(1) = π/2 and below the curved bound 1.862 of Thm 4.7;
 * 1.85 for s = 1.25 (disc), below ρ_2 = 1.93;
 * 2.31 for s = 1.5 (disc), below ρ_2 = 2.62;
 * 2.98 for s = 1.75 (disc), below ρ_2 = 4.65.
@@ -604,14 +696,17 @@ This is the untruncated Melnikov–Verdera identity. No error term appears becau
 spherical for s = 1, radial, axisymmetric surfaces numerically). The answer to "is there C(d,s)" remains open for
 d = 3, s ∈ [1,2). New negative information (Thm 4.5): C(d,s) must be ≥ ρ_{d−1}(s) → ∞ as s ↑ d−1, so the ENV-type
 constant-1 principle has no bounded-constant continuation below codimension 1. More generally C(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
-for every integer m ≤ d−1. The extremal structures are flat m-planes with the s-homogeneous density, and bending them
-destroys the effect (§3, cones). On the planar class the bound is attained exactly (Thm 2.6). For use in ENV/NToV schemes,
+for every integer m ≤ d−1. On the planar class ρ_m(s) is attained exactly (Thm 2.6). Laying the same s-homogeneous planar
+profile on a round sphere with a uniform background beats every planar measure, and gives C(d,s) ≥ (1+ρ_m(s)²)^{1/2}
+(Thm 4.7). Homogeneous bending at the concentration point (cones) destroys the effect (§3). For use in ENV/NToV schemes,
 the usable substitutes proved here are:
 * (V3) with explicit constants (Prop. 1.2);
 * the class results (Thms 2.3, 2.6, 4.1). The sharp planar constant ρ_m(s) is the benchmark that any general constant must
   meet.
 
-*Heuristic conjecture (not proved).* C*(3,s)·(2−s) → 1 as s ↑ 2: near codimension 1 the flat s-homogeneous sheet is
-extremal. The evidence is Theorems 2.6 and 4.5 (the planar class gives exactly ρ_2(s) ~ 1/(2−s)), the cone family (bending
-lowers the ratio sharply) and the LP search (no ratio above ρ_2(s) for s > 1). At s = 1 the flat sheet is not extremal: the
-hemisphere gives 1.77 > π/2 [numerical].
+*Heuristic conjecture (not proved).* C*(3,s)·(2−s) → 1 as s ↑ 2: near codimension 1 the s-homogeneous planar profile,
+flat or laid on a curved background, is extremal. The evidence is Theorems 2.6, 4.5 and 4.7: the lower bounds ρ_2(s) and
+(1+ρ_2(s)²)^{1/2} are both ~ 1/(2−s), and the planar class gives exactly ρ_2(s). Further evidence is the cone family, where
+bending lowers the ratio sharply, and the LP search, with no ratio above ρ_2(s) for s > 1. The flat sheet itself is not
+extremal for any s: Theorem 4.7 gives (1+ρ_2(s)²)^{1/2} > ρ_2(s) [proved], and at s = 1 the cap LP finds 1.844 > π/2
+[numerical].

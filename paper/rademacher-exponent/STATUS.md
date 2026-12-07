@@ -15,7 +15,7 @@
   - **Open:** the value of κ*. A doubling lemma (Problem 7.4) would give κ* ≤ 3 (Proposition 7.5(a)). The lower bound stays 2.
   - The abstract, §1.2, §1.4 and §8 all say this.
 - Paper: `main.tex` / `main.pdf`, **16 pp.**, titled "An improved exponent in the distributional inequality for Rademacher Fourier
-  series" (`main.tex` md5 cdff0d2b8ed111d3c9f0c072300481d0).
+  series" (`main.tex` md5 75375672d5fe631c98704b7c693df767; `main.pdf` md5 cd1cfc0d919a9a687c49dddf1a798265).
   - Structure: §1 Introduction (question and verbatim quote, results, where the exponents come from, further results, known results,
     organization); §2 Preliminaries; §3 The dimension lemma; §4 The class Exp_loc and the spreading lemma (NNS results used verbatim);
     §5 Proof of Theorem 1.1 (parameters, small shifts, spreading step, long sections, recursion, corollaries, Table 1 comparing with
@@ -58,12 +58,12 @@ means beyond the verified list: these items need a blind check by the paper audi
 | Cor 1.2, §5.6 | (a) (DI₄), 2 ≤ κ* ≤ 4; (b) μ{\|f − b\| < e^{−λ}‖f‖} ≤ 2exp(−cλ^{1/4}); (c) ∫\|log\|f − b\|\|^p ≤ (C′p)^{4p} | verified (constructor §3.8); written proof with c = (2/C)^{1/4}, C′ = 16/c + 1 BEYOND |
 | §1.3 | Heuristic exponent budget ∫ n² log(n/x) dx/x | informal ("up to constants"); made precise in Prop 5.5 |
 | §1.5 | NNS §4 lower-bound example, with the misprint [−e^{CN}, e^{CN}] noted; tools; applications (NNS Thm 1.3, Kahane's question) | from the sources (lines given under References) |
-| Lemmas 2.1, 2.2, Def 2.3, (2.2), (2.3) | f(ω,·) ∈ L²(𝕋) with norm ‖f‖ a.s.; shifts; properties of Δ_s; D(ν); ‖A_E‖²_HS ≤ μ − μ²; ∫_E\|f − b\|² identity | standard (NNS §2.8 and notation) |
+| Lemmas 2.1, 2.2, Def 2.3, (2.2), (2.3) | ∫_𝕋\|f(ω,·)\|² = ‖f‖² a.s.; f_t ∈ L²_RF and b_t = b; sections in θ; Δ_t continuous, even, Δ_t(E) = μ(E ∖ (E − t)); admissible triples and D(ν); ‖A_E‖²_HS ≤ μ − μ²; the identity for ∫_E\|f − b\|² | standard (NNS §2.8 and notation) |
 | Lemma 2.4 | D(ν) ≤ 2 for ν ≥ 9/10 | NNS §2.9 verbatim, with proof |
 | Thms 2.5, 2.6 | Nazarov's Turán lemma and its L² form | cited; statements checked against `data/pdf/arch_paper.tex` |
 | Thm 2.7, (2.4) | Hanson–Wright (form of RV Thm 1.1); Hoeffding | cited; RV checked against its TeX |
 | Lemma 2.8 | Sub-Gaussian bounds for f ∈ L²_RF: μ{\|f\| > λ‖f‖} ≤ 4e^{−λ²/4}; ∫_F\|f\|² ≤ 4η(1 + log(4/η))‖f‖² for μ(F) ≤ η ≤ 4 | BEYOND (replaces constructor Lemma 3.3; Hoeffding extended to infinite sums) |
-| Lemma 3.1 | Lower tail: μ{K_W < ¾d} ≤ e^{−c d}-type bound for d-dimensional W ⊂ L²_RF (via HW on ξᵀ(Re M)ξ) | verified (constructor Lemma 2.1; blind R1); KNOWN in substance |
+| Lemma 3.1 | Lower tail: μ{K_W < ¾d} ≤ 2e^{−c₀d} for every d-dimensional W ⊂ L²_RF, c₀ = min{1, c_HW/(16K₁)} (via HW on ξᵀ(Re M)ξ) | verified (constructor Lemma 2.1; blind R1); KNOWN in substance |
 | Thm 1.3 (§3.2) | dim W_E < c₀⁻¹ log(6/ν); ∫_E\|g\|² ≥ (ν/2)‖g‖² for g ⊥ W_E | verified (constructor Lemma 2.2; blind R1) |
 | Cor 3.2 | Bad subspace V_{E,b} = W_E + span P_RF(1_E b), dim ≤ d(ν), lower bound for ∫_E\|g − cb\|² off V_{E,b} | verified (constructor Cor 2.3; hostile: exactly what NNS §2.11 uses) |
 | Prop 3.3, Thm 1.3 converse | E = A_d × [−¼, ¼]: ∫_E\|g\|² = (1 − 2/π)ν‖g‖² on H, so dim W_E ≥ d = log₂(1/ν) − 1; c₀⁻¹ ≥ 1/log 2 | verified (blind R2) |
@@ -74,7 +74,7 @@ means beyond the verified list: these items need a blind check by the paper audi
 | Remark 4.5 | (a) the constants are absolute, every n; (b) hypotheses τ < 1, Δ > 0 are needed; (c) NNS slips: M^{2n+1} vs M^{2n} in Lemma C.1, "≤ ϰ" vs strict | BEYOND (reading of NNS) |
 | Lemma 5.1 | n(x) = ⌈B log(12/x)⌉, B = max{2000, c₀⁻¹ + 1}: (N1) n ≥ d(x/2), (N2) n ≥ 5, (N3) n ≥ 160(1 + log(2n/x)), (N4) BL ≤ n ≤ 2BL | BEYOND (explicit constants) |
 | Lemma 5.2 | Small shifts: μ(⋂(E − kt)) ≥ ϱ, n ≥ d(ϱ) ⟹ f ∈ Exp_loc(n, τ, ε) for ε² > (2(n+1)/ϱ)∫_E\|f − b\|² | verified (constructor Lemma 3.1); general ϱ used in §7 |
-| Lemma 5.3 | Spreading step under (C_E): Ẽ with μ(Ẽ) ≥ x(1 + 1/(4n)), factor L₁(x); log L₁ ≤ C_L L², C_L = 6Bβ | verified in substance (constructor Lemma 3.2); ε-limit device, L₁, β, C_L BEYOND |
+| Lemma 5.3 | Spreading step under (C_E): ‖f‖² ≤ L₁(x) D(min{ψ(x), 9/10}) ∫_E\|f − b\|², ψ(x) = x(1 + 1/(4n(x))); log L₁ ≤ C_L L², C_L = 6Bβ | verified in substance (constructor Lemma 3.2); ε-limit device, L₁, β, C_L BEYOND |
 | Lemma 5.4 | No (C_E) ⟹ ‖f‖² ≤ (3/x)∫_E\|f − b\|² | verified in substance (constructor Lemma 3.4); the hybrid proof (NNS §2.14 + Lemma 2.8 + (N3)) BEYOND |
 | Prop 5.5 | (a) one-step inequality for D, including sets of measure y ≥ x; (b) log D(ν) ≤ log 2 + 20BC_L log⁴(12/ν) | verified in substance (constructor §3.7); explicit constants and the y ≥ x handling BEYOND |
 | Table 1 (§5.7) | NNS §2.3 (Turán used, Khinchin not used), §§2.4–2.9 and App. A–C verbatim, §2.10 not used, §2.11 replaced, §§2.12, 2.13, 2.15 re-proved, §2.14 verbatim, §2.16 re-done | hostile ("never tie n to μ"); Khinchin use checked in the source (only §§2.10, 2.15) |

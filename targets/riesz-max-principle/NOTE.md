@@ -1,6 +1,7 @@
 STATUS: locked note v1.0 (2026-12-07), first version by note-writer A. The §6 ledger was updated at the end of constructor
-A's first pass (2026-12-07 23:33 UTC). Nothing audited. Not refuted. New rigorous lower bound: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
-for every integer m ≤ d−1, in particular as s ↑ d−1 (L14, L17). The bound is attained on the planar class (L19).
+A's first pass (2026-12-07 23:55 UTC). Nothing audited. Not refuted. New rigorous lower bounds: C*(d,s) ≥ ρ_m(s) → ∞ as s ↑ m
+for every integer m ≤ d−1, in particular as s ↑ d−1 (L14, L17). ρ_m(s) is exactly the planar constant (L19), and curved
+sheets beat it: C*(d,s) ≥ (1+ρ_m(s)²)^{1/2}, e.g. C*(3,1) ≥ 1.862 (L20).
 
 # NOTE — target `riesz-max-principle` (problem N047; catalogue P118-Q1 / P083-Q3 / P082-Q2; ATT-eiderman-nazarov-riesz-maximum-principle)
 
@@ -147,7 +148,10 @@ form ℛ^nη for n<d−1." Citation database search: 0 works citing [EN18] (open
   C*(d,s) ≥ ρ_{d−1}(s) → ∞ (constructor_A Thm 4.5). The same holds as s ↑ m for every integer m ≤ d−1, including m = 1, so
   the constant of [EN18, Thm 2.3] also blows up as s ↑ 1.
 * Looking for counterexamples among bent or conical sheets: the flat s-homogeneous plane is the sharp maximiser among
-  homogeneous double cones (constructor_A §3).
+  homogeneous double cones (constructor_A §3). Curvature at a fixed larger scale does help, but only by a bounded factor.
+  A planar profile at the pole of a sphere with a uniform background gives (1+ρ_m(s)²)^{1/2} > ρ_m(s) (constructor_A
+  Thm 4.7).
+* Assuming the flat sheet is extremal: false for every s in the ranges of Thm 4.5 (constructor_A Thm 4.7).
 * A singular-class positive result does not imply the absolutely continuous case at fixed thickness (thickening transfers
   counterexamples upward, not positive results downward).
 
@@ -165,7 +169,7 @@ form ℛ^nη for n<d−1." Citation database search: 0 works citing [EN18] (open
 | L19 | **sharp planar constant**: for 2 ≤ m < d, m−1 ≤ s < m, μ = f dH^m on an m-plane: sup_{ℝ^d}|R^sμ| ≤ ρ_m(s) sup_{supp μ}|R^sμ|, and ρ_m(s) is attained (L14); in ℝ³ the planar constant is exactly ρ_2(s) for all s ∈ [1,2) (π/2 at s = 1). Proof: off-plane field = explicit integrals of the in-plane field (extension identity P_h∗|·|^{α−m} = (|·|²+h²)^{(α−m)/2}, α = m−s+1) + weighted Cauchy–Schwarz (needs s ≥ 1) + in-plane principle (Lemma 2.2(a)) | [proved] (identity and constants checked numerically to 12–15 digits) | constructor_A §2, Thm 2.6 |
 | L8 | line × cross-section model (s = 1, infinite): ratio ≤ 4; straight tubes and parallel bundles have |R| ≥ πλ/4 on the support | [proved] (model statement, infinite product) | constructor_A §4, Prop. 4.4 |
 | L9 | non-integer s: a counterexample sequence yields a nonzero reflectionless measure | [conditional on the compactness step (C_s) of EN18 Thm 2.3, not re-verified for s > 1] | NOTE §3 item 3; constructor_A §5.2 |
-| L10 | LP search, axisymmetric piecewise-constant surface densities in ℝ³ (19 regions: spheres, caps, bands, discs, cylinders, cones, two spheres, nested spheres and hemispheres, disc stacks and towers, annulus + disc, thin tori and tubes) at s ∈ {1, 1.5}, plus disc scans at s ∈ {1.25, 1.75}, with post-check: largest ratios 1.77 (s = 1, hemisphere), 1.85 (s = 1.25), 2.31 (s = 1.5), 2.98 (s = 1.75); all below ρ_2(s) except at s = 1 (1.77 > π/2); stable under refinement, saturating as the test point approaches the support; no growth | [numerical] | constructor_A §3 |
+| L10 | LP search, axisymmetric piecewise-constant surface densities in ℝ³ (19 regions: spheres, caps, bands, discs, cylinders, cones, two spheres, nested spheres and hemispheres, disc stacks and towers, annulus + disc, thin tori and tubes) at s ∈ {1, 1.5}, plus disc scans at s ∈ {1.25, 1.75}, with post-check: largest ratios 1.85 (s = 1.25), 2.31 (s = 1.5), 2.98 (s = 1.75), all below ρ_2(s); at s = 1, spherical caps: 1.844 (60° cap, 192 panels; increasing under refinement 1.814, 1.836, 1.842, 1.844) and 1.834 (full sphere, 16-gon constraint), above π/2 and below the curved bound 1.862 of L20; stable under refinement, saturating as the test point approaches the support; no growth | [numerical] | constructor_A §3 |
 | L11 | missing lemma: (ML_s) = N052(a) in ℝ³ for non-integer s ∈ (1,2) (plus (C_s)); (ML_1) = instability of the line (no μ ∈ 𝒜_3 with θ ≤ 1, |R^1μ| ≤ ε_0 on supp μ, and μ ε_0-close to λH^1 on a line, λ ∈ [1/8,1/2]). MP(3,1) ⟹ (ML_1) [proved]; (ML_1) ⟹ MP(3,1) [conditional on compactness + flatness of 1-reflectionless measures] | open | constructor_A §5.3 |
 | L12 | s = 1, measures f dσ on a round sphere in ℝ³: normal component ≡ −M/2 on the sphere; sup over the sphere = sup over the support (Bochner); θ_μ ≤ 4A; sup_{ℝ³}|R^1μ| ≤ (1 + 4C_1(3,1))A = 2121·A; thin shells are not counterexamples | [proved] | constructor_A §4, Thm 4.1 |
 | L13 | two-point diametral bound robust to constant fields: sup_{supp ν}|R^sν + V| ≥ ν(ℝ^d)/(4 diam^s); isolated dense clusters cannot occur in counterexamples | [proved] | constructor_A §4, Lemma 4.2, Prop. 4.3 |
@@ -174,3 +178,4 @@ form ℛ^nη for n<d−1." Citation database search: 0 works citing [EN18] (open
 | L16 | uniform sphere, s = 1: sup_{ℝ³}|R^1σ| / sup_{S²}|R^1σ| = max_{ρ>1} g(ρ) = 1.1997, so C*(3,1) ≥ 1.1997 (superseded by L14) | [proved] (one-variable maximisation) | constructor_A §3 |
 | L17 | lines, any d ≥ 2, 0 < s < 1: C*(d,s) ≥ ρ_1(s) = Γ((1−s)/2)/(√πΓ(1−s/2)) ~ 2/(π(1−s)) → ∞ as s ↑ 1; so the constant of [EN18, Thm 2.3] is unbounded near s = 1 | [proved] (in-line constant c_1(s) = π cot(πs/2) by Beta integrals; checked numerically to 12 digits) | constructor_A §4, Thm 4.5(c) |
 | L18 | homogeneous double cones in ℝ³, density |x|^{s−2}: ratio maximal at the flat plane (half-angle 90°): 2.62 vs ≤ 2.32 for half-angle ≤ 88° at s = 1.5; 10.68 vs ≤ 2.37 at s = 1.9 | [numerical] | constructor_A §3 |
+| L20 | **curvature boost**: in the ranges of L14/L17 (1 < s < m, 2 ≤ m ≤ d−1; s = 1, m = 2; 0 < s < m = 1): C*(d,s) ≥ (1+ρ_m(s)²)^{1/2}. In ℝ³: 1.8621 (s = 1), 2.172 (1.25), 2.806 (1.5), 4.761 (1.75). Construction: the uniform measure bσ on a round m-sphere (field −bB_s q, normal) plus the homogeneous planar profile of L14 rescaled to size ε at the south pole. On the support |R| ≤ ((bB_s)² + c²)^{1/2} + o(1) (orthogonal fields); at distance ε below the pole |R| ≥ bB_s + c′ − o(1); optimal bB_s = c²/c′. So no planar measure is extremal (cf. L19) | [proved] (s = 1 cap LP approaches it from below: 1.844) | constructor_A §4, Thm 4.7 |

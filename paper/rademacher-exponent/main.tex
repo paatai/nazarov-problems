@@ -244,7 +244,7 @@ We also use Hoeffding's inequality \cite[Theorem~2]{Ho}: if $v_k$ are real numbe
 \begin{equation}\label{eq:hoeffding}
 \cP\Bigl\{\Bigl|\sum_kv_k\xi_k\Bigr|\ge s\Bigr\}\le2\exp\Bigl(-\frac{s^2}{2\sum_kv_k^2}\Bigr)\qquad(s\ge0).
 \end{equation}
-Hoeffding states this for finite sums; for infinite sums it follows by applying the finite case to the partial sums $S_N$ and letting $N\to\infty$, since $\cP\{|S|>s\}\le\cP\{|S_N|>s'\}+\cP\{|S-S_N|>s-s'\}$ for $s'<s$ and $S_N\to S$ in $L^2(\Omega)$.
+Hoeffding states this for finite sums. For infinite sums let $S=\sum_kv_k\xi_k$ and let $S_N$ be its partial sums, so that $S_N\to S$ in $L^2(\Omega)$. For $0\le s'<s$ we have $\cP\{|S|\ge s\}\le\cP\{|S_N|\ge s'\}+\cP\{|S-S_N|>s-s'\}$; we apply the finite case to $S_N$, let $N\to\infty$ and then let $s'$ increase to $s$.
 
 \begin{lemma}\label{lem:subgauss}
 Let $f\in\RF$, $f\ne0$.

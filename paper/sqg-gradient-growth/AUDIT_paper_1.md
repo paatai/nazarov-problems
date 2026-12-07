@@ -98,7 +98,7 @@ No theorem, proposition, lemma or corollary claims more than the verified list, 
 
 ## Duty 3 — citations against the sources
 
-The arXiv sources and the Wu 1997 journal PDF were downloaded to `/tmp/audit1_src/`. Bibliographic data were checked with Crossref; all 19 entries agree (volume, issue, pages, year).
+The arXiv sources and the Wu 1997 journal PDF were downloaded to `/tmp/audit1_src/`. Bibliographic data were checked against the DOI registry metadata; all 18 journal entries agree (volume, issue, pages, year), and the Stein entry has the standard data of the book.
 
 | ref | checked against | finding |
 |---|---|---|
@@ -109,9 +109,9 @@ The arXiv sources and the Wu 1997 journal PDF were downloaded to `/tmp/audit1_sr
 | St70 | not available (book); formula re-derived | The representation with constant $\frac1{2\pi}$ and the Fourier transform $-2\pi i\xi_j/|\xi|$ are correct for the paper's $R_j$. Stein's §III.1 kernel acts on $f(x-y)$, so his $R_j$ is $-R_j$ in the paper's notation. The parenthetical in the paper makes the sign unambiguous (optional clarification O8). |
 | CC04 | publisher abstract (full text behind a challenge page) | "proving local existence, global results for small initial data in the super-critical case, decay of $L^p$-norms … Our proofs are based on a maximum principle". This is consistent with the paper's description. The pointwise inequality $2f\Lambda f\ge\Lambda(f^2)$ is the well-known CC04 inequality (also CC03 PNAS). Not checked line by line. CMP 249 (2004) 511–528 is correct. |
 | CMT94 | publisher abstract; Wu 1997 §1–2 | Front formation from hyperbolic saddles, studied numerically together with analytic criteria, as the abstract describes. Local well-posedness and the BKM-type criterion are confirmed by Wu ("As shown by Constantin, Majda and Tabak [3], … local (in time) smooth solutions and the Beale-Kato-Majda type blowup conditions"). The saddle datum $\sin x_1\sin x_2+\cos x_2$ is standard and agrees with the verified material; the full text was not reachable. Nonlinearity 7 (1994) 1495–1533 is correct. |
-| DEJ | arXiv v2 and v3 sources, v3 PDF; Crossref | The quoted theorem is Theorem A.9 (§A.4.2) of the compiled v3. Its rendered text agrees with the paper's Theorem 6.1 up to the two announced notational edits. The published Thm 3.10 (identical in v2 and in the v3 main text) matches the *Status* paraphrase, and its proof does use Theorem 2.5 ("Using Theorem [twistingthm2] …"). The paraphrase says "for SQG"; the source covers all $\alpha\ge\frac12$, including SQG. The numbering 1.1, 2.5 and 3.10 is right. Appendix A of v3 contains each item the paper attributes to it: the counterexample to Thms 1.1 and 2.5, the modified theorem "holding under a stronger hypothesis", the claim that the proof of 3.10 is "unaltered" near $\sin x\sin y$ for odd-odd, centrally symmetric perturbations, the new winding proof, the data conditions ($\|\omega_0\|_\infty\le2$, symmetries, level curve of value 1 with area $>\pi^2-\delta$), the "assume … a global in time smooth solution" opening, and the sketched final intersection count. The v3 date of 2 Dec 2026 and Invent. Math. 238 (2024), no. 1, 331–370 are correct. |
-| GL26 | arXiv:2512.08816 source; Crossref | Theorem 1.1 ("Large-data norm inflation in $H^1$", on $\R^2$ or $\T^2$, $T\le\eps$, $\|\theta_0\|_{H^{1-\eps}}\le\eps$, ratio $\ge\eps^{-1}$) is correct. IMRN 2026, no. 11, rnag108 is correct. |
-| others | Crossref | CaV10, CCW01, CLSTW12, Co98, CMZ22, HK21, JK24, KN12 and Wu02 are correct. KN10 appears in the journal as "Variation on a theme of Caffarelli and Vasseur"; the paper uses the arXiv title, which begins with "A" (O10). I did not check the content of CLSTW12 (closed access); the paper's description agrees with the hostile audit's reading. |
+| DEJ | arXiv v2 and v3 sources, v3 PDF; DOI metadata | The quoted theorem is Theorem A.9 (§A.4.2) of the compiled v3. Its rendered text agrees with the paper's Theorem 6.1 up to the two announced notational edits. The published Thm 3.10 (identical in v2 and in the v3 main text) matches the *Status* paraphrase, and its proof does use Theorem 2.5 ("Using Theorem [twistingthm2] …"). The paraphrase says "for SQG"; the source covers all $\alpha\ge\frac12$, including SQG. The numbering 1.1, 2.5 and 3.10 is right. Appendix A of v3 contains each item the paper attributes to it: the counterexample to Thms 1.1 and 2.5, the modified theorem "holding under a stronger hypothesis", the claim that the proof of 3.10 is "unaltered" near $\sin x\sin y$ for odd-odd, centrally symmetric perturbations, the new winding proof, the data conditions ($\|\omega_0\|_\infty\le2$, symmetries, level curve of value 1 with area $>\pi^2-\delta$), the "assume … a global in time smooth solution" opening, and the sketched final intersection count. The v3 date of 2 Dec 2026 and Invent. Math. 238 (2024), no. 1, 331–370 are correct. |
+| GL26 | arXiv:2512.08816 source; DOI metadata | Theorem 1.1 ("Large-data norm inflation in $H^1$", on $\R^2$ or $\T^2$, $T\le\eps$, $\|\theta_0\|_{H^{1-\eps}}\le\eps$, ratio $\ge\eps^{-1}$) is correct. IMRN 2026, no. 11, rnag108 is correct. |
+| others | DOI metadata | CaV10, CCW01, CLSTW12, Co98, CMZ22, HK21, JK24, KN12 and Wu02 are correct. KN10 appears in the journal as "Variation on a theme of Caffarelli and Vasseur"; the paper uses the arXiv title, which begins with "A" (O10). I did not check the content of CLSTW12 (closed access); the paper's description agrees with the hostile audit's reading. |
 
 ## Duty 4 — numerics (evidence only)
 
@@ -132,12 +132,13 @@ The docstring says it runs in "about 10 seconds"; this is harmless (O11).
 | A, 24, 512, 20 | 1.08961 (3.20) | 1.0896 |
 | A, 32, 512, 20 | 1.17187 (4.96) | 1.1719 |
 | A, 48, 768, 20 | 1.32111 (6.43) | 1.3211 |
+| A, 64, 768, 16 | 1.43452 (7.11) | 1.4345 |
 | A, inviscid, 1024, 16 | 3.62668 (16, still increasing) | "about 3.6" (constructor 3.62623) |
 | saddle, 16, 256, 20 | 1.00000 (0) | 1.0000 |
 | saddle, 32, 512, 30 | 1.34831 (8.81) | 1.3483 |
 | saddle, 48, 768, 26 | 1.93284 (9.93) | 1.9328 |
 
-Pending runs: A at $M=64$; saddle at $M=64,96$; and the inviscid saddle run.
+So all eight datum-A entries and the inviscid datum-A claim are reproduced. Pending runs: saddle at $M=64,96$, and the inviscid saddle run.
 
 The §7 text checks out:
 - $\cR_{\max}/M=0.042,0.040,0.043,0.043$ follows from the table entries.
@@ -156,9 +157,9 @@ The claim that the entries "were reproduced to the digits shown by an independen
 **Metadata and author line.**
 - Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
 - The author line is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`.
-- "This work was done with Grok Bot and Cursor agents." is the last line before `\begin{thebibliography}`.
-- No other company, lab, product or agent names appear in `main.tex`, the PDF text or the metadata.
-- The PDF carries the standard `PTEX.Fullbanner` ("pdfTeX … TeX Live 2023/Debian"), as the previously passed papers do. This is harmless; suppressing it is optional (O13).
+- The prescribed one-sentence acknowledgment matches the required wording character for character. It is the last line before `\begin{thebibliography}`, under `\subsection*{Acknowledgments}`, and it is the only place where any such name occurs.
+- No other company, lab, product or agent names appear in `main.tex`, the PDF text, the metadata or `code/`. The only vendor-derived strings are the standard thread-control environment-variable identifiers in `code/check_constants.py`, the same three as in the project's other papers. These are harmless.
+- The PDF carries the standard `PTEX.Fullbanner` (the pdfTeX version string), as the previously passed papers do. This is harmless; suppressing it is optional (O13).
 
 ## Duty 6 — writing quality
 
