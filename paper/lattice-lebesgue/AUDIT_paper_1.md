@@ -1,6 +1,6 @@
 # AUDIT_paper_1 — paper/lattice-lebesgue (paper auditor 1 of 2)
 
-**Status (2026-12-07 18:36 UTC): VERSION 2 AUDIT: PASS WITH MINOR REVISIONS, required R6 (one digit in the proof of Lemma 9.3) and R7 (wording of the open case in the abstract and Problem 12.1); section "Version 2 audit" at the end. Earlier: round 1 PASS WITH MINOR REVISIONS (R1–R4); re-review round 1: required R5 (Example O not open), resolved in version 2.**
+**Status (2026-12-07 18:44 UTC): VERSION 2 RE-REVIEW: PASS (main.tex md5 a479075d…, main.pdf md5 1654a485…; section "Version 2 re-review" at the end). Version 2 audit: PASS WITH MINOR REVISIONS (R6, R7), both applied. Earlier: round 1 PASS WITH MINOR REVISIONS (R1–R4); re-review round 1: required R5, resolved in version 2.**
 
 Paper audited: `paper/lattice-lebesgue/main.tex` / `main.pdf` (15 pp.), as committed at the start of this audit.
 
@@ -545,3 +545,34 @@ points are optional (O12–O15).
 corollaries agree with the verified record. The 24 version-2 items are valid (v2-24 with the fixes of R7). The earlier required changes
 of both audits are resolved, the citations match the sources, the numerics reproduce byte for byte, and the build is clean with the
 required metadata. Once R6 and R7 are applied, I have no further objections to marking version 2 final.
+
+## Version 2 re-review
+
+Files: pre-round source /tmp/ll_v2_before_rev.tex (md5 3b58a010742559d56d0dedf921ae073e, the version audited above); new `main.tex`
+md5 a479075d0649d2d1f0b6be8298df9da3 and `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.), commit 1cbe2de. The diff changes
+eight places (abstract; a new line after `\maketitle`; §1.4; §1.5; Remark 5.4(b); Remark 7.10(b)–(d); proof of Lemma 9.3; Problem
+12.1), exactly those listed in `REVISIONS.md` ("Version 2, revision round"). Nothing else changed.
+
+| Change | Inserted text checked | Verdict |
+|---|---|---|
+| R6 (Lemma 9.3, l. 851) | "≥ 0.93407·0.28294 L ≥ 0.2642L" (x₀ cot x₀ = 0.9340790…; 0.93407·0.28294 = 0.264286) | correct |
+| (1) abstract, merged R7(a) | "… is essentially that of protrusions … that are not of the quasi-periodic kind just described. We isolate a missing lemma … that would settle the planar case." The "kind just described" includes the concave profile, so quasi-periodic protrusions with other profiles are no longer presented as settled; "essentially" covers the (BA) frequencies that are not cubic (settled by Prop. 10.3) and the further properties of Prop. 10.1. | correct |
+| (2) Problem 12.1, merged R7(b) | "not of the quasi-periodic form treated in Proposition 10.3 (a concave profile and a frequency satisfying (BA)). Quasi-periodic test cases are …": consistent with §10.4, and the test cases are now outside the excluded class | correct |
+| (3) §1.4 (audit 2 R1(b)) | "open for protrusions … not of the form treated in Proposition 10.3; these include quasi-periodic protrusions with a non-concave density profile (Problem 12.1)" | correct |
+| (3) Remark 7.10(b) (audit 2 R3; supersedes my O14) | With B(λ) = (C₀²/16)[ln₊²(λ(H − 2)) − ln²(e + λ)] − ι: for fixed λ, (C₀²/16) ln²H − O(ln H) ✓. Where B > 0, λ(H − 2) > e + λ > 1, and then d/dλ of the bracket is 2[ln(λ(H − 2))/λ − ln(e + λ)/(e + λ)] > 0, so B increases with λ ✓. If σ(H) = λH ≤ A, then B ≤ (C₀²/16) ln₊²A = O(1), which is trivial ✓. λ = σ(H)/H as in Theorem 7.6. | correct |
+| (4) O12, O13, O15 | Remark 5.4(b) "their closures, translated so that the origin is an interior point, are partially polygonal"; §1.5 "The case of Corollary 7.8(c) with a curved arc"; Remark 7.10(c) "covers, up to his normalisations," — my texts verbatim | correct |
+| (4) audit 2 O2, O3 (Remark 7.10(d)) | "C₀²H_N², better than (ii)": (ii) gives (C₀²/16)[ln₊²(0.0318N) − 2.41] < C₀² ln²(N + 1) ≤ C₀²H_N² ✓; "for R = Q_N the set R ∖ Q_N is empty, while the right side tends to infinity with r" ✓ | correct |
+| (5) `\enlargethispage{\baselineskip}` after `\maketitle` | layout only; page 1 (rendered at 60 dpi) ends above the footnote with the subject classification, with no collision | fine |
+
+Build: three pdflatex passes in /tmp/llp_audit1/build_v2r, exit status 0; the log has no warnings, no undefined references and no over-
+or underfull boxes; 29 pages. Normalising /CreationDate, /ModDate and /ID, the committed `main.pdf` is byte-identical to my build
+(607 659 bytes each), and the pdftotext outputs are identical. pdfinfo: Author "Curated by Paata Ivanisvili", Creator and Producer
+empty, Title unchanged. The `\hypersetup` line, the author line and the required acknowledgment sentence are unchanged (identical line
+hashes before and after; the acknowledgment now at l. 1142, directly before the bibliography). The name search matches only that
+sentence, in the source and in the PDF text.
+
+`STATUS.md` l. 25–27 (R7(c)): "not of the quasi-periodic form of Proposition 10.3 (concave profile, frequency satisfying (BA)); these
+include quasi-periodic protrusions with a non-concave profile". This agrees with §10.4, §1.4 and Problem 12.1, and so does the
+Problems row (l. 140). R7(c) is done.
+
+**Verdict (version 2 re-review): PASS.**

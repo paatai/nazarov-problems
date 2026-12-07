@@ -6,6 +6,7 @@ duties done. Verdict: PASS WITH MINOR REVISIONS (R1–R3, O1–O9).**
 sentence of §8).**
 **Version 2 audit, appended at the end (18:10–18:40 UTC): PASS WITH MINOR REVISIONS (R1 open-case wording in the abstract, §1.4 and
 Problem 12.1; R2 one digit in the proof of Lemma 9.3; R3 Remark 7.10(b)).**
+**Version 2 re-review, appended at the end (18:42–18:45 UTC): PASS (all required changes applied correctly; build clean; PDF matches).**
 
 Audited version: `paper/lattice-lebesgue/main.tex` / `main.pdf` as committed at the start of this audit (main.tex 685 lines, 76271 bytes).
 
@@ -753,3 +754,47 @@ Lemma 9.3) and R3 (Remark 7.10(b)), with the exact texts above.** Every theorem,
 verified results of `AUDIT.md`, and the proofs of §§7–10 are correct. Of the 24 version-2 items, 21 are VALID and 3 are VALID WITH FIXES;
 none is INVALID. All version-1 required changes are resolved or moot. The numerics reproduce byte for byte, and the build, PDF, metadata
 and acknowledgment pass.
+
+## Version 2 re-review
+
+Checked 18:42–18:45 UTC.
+
+**Files.**
+- Pre-round source `/tmp/ll_v2_before_rev.tex`: md5 3b58a010…, the version I audited.
+- New `main.tex` md5 a479075d0649d2d1f0b6be8298df9da3 and `main.pdf` md5 1654a485d485c0b7067ddc0744d18597 (29 pp.): both match the request.
+- Scratch is in `/tmp/llp_audit2/v2rr/`.
+
+**Inserted text.** The line diff has eight hunks: the abstract, `\enlargethispage`, §1.4, §1.5, Remark 5.4(b), Remark 7.10(b)–(d), the
+proof of Lemma 9.3 and Problem 12.1. The word diff shows nothing outside the announced changes.
+- (1) **Abstract.** My R1(a) sentence is verbatim. Auditor 1's "…that would settle the planar case." is correct, since a positive answer
+  to Problem 10.6 implies (Q*₂).
+- (2) **Problem 12.1.** The class now excludes "the quasi-periodic form treated in Proposition 10.3 (a concave profile and a frequency
+  satisfying (BA))". The listed test cases (a non-concave φ, or α without (BA)) lie inside that class, so the problem is consistent.
+- (3) **R1(b) (§1.4), R3 (Remark 7.10(b)) and R2 (0.93407).** All verbatim.
+- (4) **Optional changes.**
+  - O2 and O3 are verbatim; "(ii)" clearly means Corollary 7.9(ii).
+  - Auditor 1's "their closures, translated so that the origin is an interior point" (Remark 5.4(b)) matches Travaglini's definition.
+  - "The case of Corollary 7.8(c) with a curved arc" (§1.5) is the right scope for LRZ: a C² arc that is not a segment has a piece of
+    nonvanishing curvature.
+  - "covers, up to his normalisations," (Remark 7.10(c)) is accurate.
+- (5) **`\enlargethispage{\baselineskip}`** directly after `\maketitle` changes layout only.
+
+**Build.**
+- Three pdflatex passes on a copy all exit with code 0.
+- The final log has no warnings, no undefined references or citations, and no overfull or underfull boxes; the only matches are package
+  info lines.
+- 29 pages, 607659 bytes.
+
+**Committed PDF.**
+- The fresh PDF equals the committed `main.pdf` byte for byte once CreationDate, ModDate and /ID are removed, and the `pdftotext -layout`
+  outputs are identical.
+- Metadata are unchanged: Author "Curated by Paata Ivanisvili", empty Creator and Producer, no XMP stream, no PTEX keys.
+- The author line on page 1 and the required acknowledgment sentence (directly before the bibliography) are unchanged. No inserted text
+  contains a name.
+
+**`STATUS.md`.**
+- The Open line (lines 25–27) now reads "not of the quasi-periodic form of Proposition 10.3 (concave profile, frequency satisfying (BA));
+  these include quasi-periodic protrusions with a non-concave profile". This agrees with §10.4.
+- The Problems row (line 140) reads "positive-density protrusions not of the form of Proposition 10.3". Both are aligned.
+
+**Verdict: PASS.**

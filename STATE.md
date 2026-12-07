@@ -158,6 +158,16 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Junk–Lacoin 2025). New AFAWCT: Theorem D (upper bound), infinite-horizon Theorem A. Open: densities, rest of weak disorder. Paper written
   (16 pp.); paper audits running.
 
+## Twelfth wave (launched 10:46 PT 2026-12-07; note-writer + constructor A in one agent each, ~3 h, incremental saving, ≤ 2 cores)
+- disc-capacity (P026-Q2 / N147, BNS disc version with capacity; UNCLEAR, vague): fix a precise formulation; exact potential theory for atomic
+  μ, truncation to 𝔻, non-atomic μ, or a counterexample (bc-a572b84a…).
+- sqg-gradient-growth (P039-Q2 / N165, lower bound for the gradient growth G(M) in critical SQG; only G(M) ≥ 1 known): hyperbolic-saddle
+  construction (bc-c28e259b…).
+- intersection-twisted (P068-Q1 / N107, twisted fixed points I²K = cRK, IK = TK of the intersection body operator): MSY symmetrization /
+  FNRZ perturbative route (bc-98f1a8f6…).
+- leja-complex (P129-Q1 / N162, polynomial growth of Lebesgue constants of Leja points in ℂ beyond the disk): complex Key Lemma for a new
+  class of K (bc-59e1498c…).
+
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
   in (R4) with H bounded, ‖H₀‖ = ∞, and (8.2), (8.3), (8.5), (8.6) failing — would answer the paper's Problems 8.3 ((R2)–(R5)) and 8.4
@@ -199,7 +209,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
-2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; remaining e.g. N140, N147, N162).
+2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; remaining e.g. N140, N084).
 3. Cleanup pass of `problems/REVIEW_NOTES.md`: DONE (41 items; report `problems/CLEANUP_REPORT.md`; the 3 proposed yaml changes applied after
    checking the evidence; reported inconsistencies fixed). Remaining: rebuild all PDFs before the final report.
 4. Final (from ~Dec 8 morning): REPORT.md (problems checked, confirmed open, proved, failed), combined paper.pdf of all final papers
