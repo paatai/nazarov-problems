@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - leja-complex (N162): writer running (bc-e3767350…).
-- sphere-skeletons (N069): writer running (bc-4e482457…).
+- sphere-skeletons (N069): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-d66ba332…, bc-e34bde9c…).
 - dilation-lifting (N104): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-4440c5f2…, bc-48504563…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -142,7 +142,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   structure theorem (connected, N disc faces of area 4π/N, S = N + M − 2, isthmus ⇔ loop saddle); critical points = fixed points of
   conj∘R, M ≤ 2N − 4, #crit ≤ 5N − 10 (partly known for N = 3, 4: Kidambi–Newton; new AFAWCT for N ≥ 5), sharp for N = 3,4,6,12; 𝒯₁, 𝒯₂
   exact; figure-eight and theta in 𝒯₃ (within six maps). Fixes F1–F6 + blind's nondegeneracy correction. Open: Conjecture C, N ≥ 4, Lemma P.
-  Paper writer running (bc-4e482457…).
+  Paper written (21 pp.); paper audits running.
 - gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): **N078 PARTIAL** (hostile + blind;
   09:55 PT): t ≍ r: −log P ≍ r² (bounds on the rate function, sharp as κ → ∞); r ≪ t ≪ r³: −log P ~ 4rt/A_± (Seip–Wallstén: cited theorem,
   hypotheses verified ⇒ unconditional); order r⁴ at t = cr³ (c small); exponential-moment threshold 4/A₊; Tsirelson's asymptotics fail at

@@ -202,4 +202,4 @@ Both scripts are single-threaded; all checks pass.
   prints their vertex degrees and face lengths.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Awaiting two independent paper audits** (running: auditor 1 bc-d66ba332…, auditor 2 bc-e34bde9c…).

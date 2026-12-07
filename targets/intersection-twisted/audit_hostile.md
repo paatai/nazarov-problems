@@ -223,22 +223,21 @@ suggest it either, since (a) only covers the two endpoint regimes.
    $E_1\to2\frac{|S^{n-2}|}{|S^{n-1}|}\big(\frac{\omega_n}{2\omega_{n-1}}\big)^{n-1}\big(\int_0^\infty G^n\big)E_0^{n-1}$.
    For $n=3$ this is $E_1/E_0^2\to\frac49\int_0^\infty G^3=0.98626$, not $\frac{32}{3\pi^2}=1.08076$ (ratio $0.913$).
    A direct computation with the exact section areas of the union, without any thin-limit approximation (§3.2), confirms this.
-   At $E_0=0.925$:
+   Here $\ell=E_0/(1.5r^2)$ with target $E_0=0.925$; the actual $E_0$ is slightly smaller at the two largest $r$:
 
-   | $r$ | $E_1$ |
-   |---|---|
-   | 0.1 | 1.3240 |
-   | 0.03 | 0.98967 |
-   | 0.01 | 0.89079 |
-   | 0.003 | 0.85760 |
-   | 0.001 | 0.84840 |
-   | 0.0003 | 0.84522 |
-   | $\to0$ (exact leading order) | 0.84387 |
-   | model | 0.92472 |
+   | $r$ | actual $E_0$ | $E_1$ | model $\frac{32}{3\pi^2}E_0^2$ | exact leading order $0.98626\,E_0^2$ |
+   |---|---|---|---|---|
+   | 0.1 | 0.9100 | 1.32403 | 0.89505 | 0.81679 |
+   | 0.03 | 0.9237 | 0.98967 | 0.92203 | 0.84141 |
+   | 0.01 | 0.9249 | 0.89079 | 0.92442 | 0.84359 |
+   | 0.003 | 0.9250 | 0.85760 | 0.92470 | 0.84384 |
+   | 0.001 | 0.9250 | 0.84840 | 0.92472 | 0.84386 |
+   | 0.0003 | 0.9250 | 0.84522 | 0.92472 | 0.84387 |
 
-   The $r=0.1$ and $r=0.03$ values reproduce the 1.32 and 0.991 of `code_A/orbit_axi.py`, an independent confirmation of that code
-   at step 1. But the model's error does not "improve as $r\to0$" (§7.2(c)): it changes sign between $r=0.03$ and $r=0.01$ and tends
-   to $-8.7\%$.
+   The $r=0.1$ and $r=0.03$ rows reproduce, to within 0.2%, the values in §7.2(c) obtained with `code_A/` ($E_1=1.32$ against a
+   predicted 0.90, and $E_1=0.991$ against a predicted 0.923). This independently confirms that code at step 1. But the model's
+   error does not "improve as $r\to0$" (§7.2(c)). It changes sign between $r=0.03$ and $r=0.01$, and tends to $-8.7\%$
+   ($0.84387/0.92472-1$).
 2. **The cylinder/disc family is not invariant even at leading order.** The pancake $\omega_{n-1}^{-1}IZ$ has radius $r\ell G(\tau)$
    at height $r^2F(\tau)$ ($n=3$). This radius falls from $\kappa r\ell$ at the equator to $r\ell$ at the rim of its flat top (a
    factor $\kappa=4/\pi$), over heights that carry most of its volume. A uniform disc has constant radius. After one step the shape
@@ -281,12 +280,14 @@ The §7.1 table was not rerun. My own test set (§3.1) supersedes it.
 
 **Results.**
 * **Lemma 1:** $|IK|^3/(|K|^2|I^2K|)\in[0.809,0.991]$ for all 12 non-ellipsoids, and $1-10^{-15}$ for the ball and the ellipsoid.
-* **Lutwak's identity** $|IK|=\tilde V_1(K,I^2K)$: relative residual $\le10^{-15}$ for the smooth bodies, $\le6\cdot10^{-5}$ for
-  the unions of balls, $2\cdot10^{-4}$ for the Hölder body. The coarse grid ($24\times48$, $M=96$) gives the same values to 3–6
-  digits.
+* **Lutwak's identity** $|IK|=\tilde V_1(K,I^2K)$: relative residual $\le3\cdot10^{-13}$ for the smooth bodies, $\le6\cdot10^{-5}$
+  for the unions of balls, $2\cdot10^{-4}$ for the Hölder body.
+* **Grid independence.** A rerun on the coarse grid ($24\times48$, $M=96$; output `lemma1_check_output_coarse.txt`, 22 s)
+  reproduces every ratio to within $1\cdot10^{-3}$, and to within $5\cdot10^{-8}$ for the smooth bodies.
 * **Lemma 2.1 and GL-invariance** ($\mathrm{cond}(A)<3$): pointwise error $4\cdot10^{-16}$, $8\cdot10^{-7}$ and $1\cdot10^{-4}$, and
   $|\beta(AK)-\beta(K)|/\beta(K)=1.5\cdot10^{-14}$, $6\cdot10^{-7}$ and $7.5\cdot10^{-4}$, for the smooth, Lipschitz and Hölder
-  bodies respectively. The last value is quadrature-limited: $\beta(K)$ itself moves by $7\cdot10^{-3}$ between the two grids.
+  bodies respectively. The last value is quadrature-limited: $\beta(K)$ of the Hölder body itself changes by $1\cdot10^{-3}$
+  (relative) between the two grids.
 * **Chain** ($16\times32$, $M=64$):
 
   | body | $\beta(K)$ | $\beta(IK)$ | $\beta(I^2K)$ |

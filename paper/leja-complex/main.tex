@@ -1,0 +1,697 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Polynomial Lebesgue constants for Leja points on circles and discs via a Moebius transfer},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Cbar}{\overline{\mathbb{C}}}
+\newcommand{\Dbar}{\overline{\mathbb{D}}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\cap}{cap}
+\raggedbottom
+
+\begin{document}
+
+\title[Lebesgue constants for Leja points on circles and discs]{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 41A05; Secondary 30C85, 31A15, 41A10, 11J70}
+\keywords{Leja points, Lebesgue constants, Lagrange interpolation, M\"obius transformations, Green function, uniformly perfect sets, Sudler products}
+
+\begin{abstract}
+Andrievskii and Nazarov proved that the Lebesgue constants $\Lambda_n$ of Leja and $\tau$-Leja sequences on a regular compact set $K\subset\R$ satisfy $\Lambda_n\le 2\tau^{-2}n\,[\diam(K)\,e^{nG(\delta)}/(\tau\delta)]^{\kappa}$ for every $\delta>0$, where $\kappa=\frac98+\frac2\lambda\log\frac1\tau$, $\lambda\approx0.2457$, and $G(\delta)$ is the maximum of the Green function of $K$ over the $2\delta$-neighbourhood of $K$. They remarked that their Key Lemma fails for complex points and that they do not know a substitute for it. We observe that the quantity estimated by the Key Lemma is covariant under M\"obius transformations, with a distortion factor in which every point other than the base point appears with an exponent of the same sign. For points on a circle we put the pole at a point of the circle that is at least as far from the base point as from all other points; the circle becomes a line, the distortion factor is at most one, and the real Key Lemma applies. We obtain: (A) on a regular compact subset of a circle without antipodal pairs, the bound of Andrievskii and Nazarov holds with the same exponent $\kappa$, so that $\Lambda_n=O(n^{13/4})$ for Leja sequences on a circular arc of angle less than $\pi$; (B) on every regular compact subset of a circle the same type of bound holds with exponent $2\kappa$, which gives polynomial growth for $\tau$-Leja sequences on the unit circle for every $\tau\in(0,1]$, on finite unions of arcs, and on uniformly perfect subsets of a circle; (C) a Leja sequence of the closed unit disc started at a point $a$ of the open disc satisfies $\Lambda_n=O(n^{(1+2\kappa_a)(1+|a|)/(1-|a|)})$ with $\kappa_a=\frac98+\frac2\lambda\log\frac{1+|a|}{1-|a|}$. We formulate a separated complex Key Lemma, which would give polynomial growth on every uniformly perfect compact subset of the plane and which holds on lines and circles. Finally, an explicit configuration built from Sudler products shows that the Key Lemma in the form of Andrievskii and Nazarov fails in the plane: its constant fails already for four points, and the quantity is unbounded under a lower bound for Sudler products of the golden ratio that is implicit in a computer-assisted proof of Hauke.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Leja points and Lebesgue constants}\label{sec:intro-leja}
+Let $K\subset\C$ be an infinite compact set. A sequence $x_0,x_1,\dots$ of points of $K$ is a \emph{Leja sequence} if $x_0\in K$ is arbitrary and, for every $k\ge1$, the point $x_k$ is a point of global maximum on $K$ of the function $x\mapsto\prod_{j<k}|x-x_j|$ \cite{Le}. Following Andrievskii and Nazarov \cite{AN}, for $0<\tau\le1$ a finite sequence $x_0,\dots,x_{n-1}\in K$ is called \emph{$\tau$-Leja} (``$\tau$-quasi Leja'' in \cite{AN}) if
+\begin{equation}\label{eq:tauleja}
+\prod_{j<k}|x_k-x_j|\ge\tau\max_{x\in K}\prod_{j<k}|x-x_j|\qquad(k=1,\dots,n-1),
+\end{equation}
+and an infinite sequence is $\tau$-Leja if all its initial segments are. Leja sequences are the $1$-Leja sequences. The maximum in \eqref{eq:tauleja} is positive because $K$ is infinite, so the points of a $\tau$-Leja sequence are pairwise distinct. In the terminology of Bia{\l}as-Cie{\.z} and Calvi \cite{BCC}, $\tau$-Leja sequences are pseudo Leja sequences of constant Edrei growth $1/\tau$.
+
+The Lagrange interpolation operator at $x_0,\dots,x_{n-1}$ is $T_nf=\sum_{k<n}f(x_k)L_{k,n}$, where
+\[
+L_{k,n}(x)=\prod_{j<n,\ j\ne k}\frac{x-x_j}{x_k-x_j},
+\]
+and the $n$-th \emph{Lebesgue constant} is its norm on $C(K)$,
+\[
+\Lambda_n=\|T_n\|_{C(K)\to C(K)}=\max_{x\in K}\sum_{k<n}|L_{k,n}(x)|\le n\max_{k<n}\|L_{k,n}\|_K.
+\]
+It controls the interpolation error, $\|f-T_nf\|_K\le(1+\Lambda_n)\inf_{\deg p<n}\|f-p\|_K$, and the propagation of errors in the data; see \cite[\S1]{AN}. We have $\Lambda_n\ge1$, since $\sum_k|L_{k,n}(x_j)|=1$ at every node.
+
+\subsection{Green functions}\label{sec:intro-green}
+Let $K\subset\C$ be a compact set of positive logarithmic capacity and let $\Omega$ be the unbounded component of $\Cbar\setminus K$. We write $g=g_K$ for the Green function of $\Omega$ with pole at $\infty$, extended by $0$ to $\C\setminus\Omega$ (the polynomial hull of $K$). The set $K$ is \emph{regular} if $g$ is continuous on $\C$. For $\delta>0$ put
+\begin{equation}\label{eq:G}
+G(\delta)=G_K(\delta)=\max\{g(z):\ z\in\C,\ \dist(z,K)\le2\delta\}.
+\end{equation}
+For $K\subset\R$ these are the definitions of \cite[\S2]{AN}. A compact set $K$ with $\diam(K)>0$ is \emph{uniformly perfect} (Beardon and Pommerenke \cite{BP}) if there is $\gamma_K\in(0,1)$ such that $K\cap\{\zeta:\gamma_Kr\le|x-\zeta|\le r\}\ne\varnothing$ for every $x\in K$ and every $r\in(0,\diam K)$. Finite unions of non-degenerate continua and the classical Cantor set are uniformly perfect.
+
+\subsection{The question}\label{sec:intro-question}
+Throughout, $\lambda=0.2456597818\ldots$ is the positive root of $e^{e^\lambda}(e^\lambda-1)=1$ and
+\begin{equation}\label{eq:kappa}
+\kappa(\tau)=\frac98+\frac2\lambda\log\frac1\tau\qquad(0<\tau\le1).
+\end{equation}
+Andrievskii and Nazarov proved \cite[Theorem~2]{AN}: if $K\subset\R$ is a regular compact set and $x_0,\dots,x_{n-1}\in K$ is $\tau$-Leja, then for every $\delta>0$
+\begin{equation}\label{eq:AN}
+\Lambda_n\le\frac2{\tau^2}\,n\Bigl[\frac{\diam(K)}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{\kappa(\tau)}.
+\end{equation}
+If $K\subset\R$ is uniformly perfect, then $G(\delta)=O(\delta^\beta)$ for some $\beta>0$ \cite[pp.~562--563]{CT}, and the choice $\delta=n^{-1/\beta}$ gives $\Lambda_n=O(n^{1+\kappa(\tau)/\beta})$; for a finite union of intervals $\beta=\frac12$, and $\Lambda_n=O(n^{13/4})$ for Leja sequences. In Section~2 (``Main results'') of \cite{AN}, right after this discussion (p.~5 of the arXiv version~1, arXiv:2111.04607v1), the authors write:
+\begin{quote}
+The disadvantage of our technique is that it is unclear how to generalize it to the complex setting. The main obstacle is that the \emph{Key Lemma} (Lemma~2) fails for complex points and we do not know a good substitute for it.
+\end{quote}
+The Key Lemma is recalled in Theorem~\ref{thm:KL} below. We consider the following question.
+
+\begin{question}\label{q:main}
+Let $K\subset\C$ be a regular compact set and $\tau\in(0,1]$. Do the Lebesgue constants of all $\tau$-Leja sequences in $K$ satisfy a bound of the form
+\[
+\Lambda_n\le C_\tau\,n\Bigl[\frac{\diam(K)}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{A_\tau}\qquad(n\ge2,\ \delta>0)
+\]
+with $A_\tau,C_\tau$ depending only on $\tau$? In particular, is $\Lambda_n=O(n^{A})$ for some $A$ whenever $K$ is uniformly perfect?
+\end{question}
+
+\subsection{Results}\label{sec:intro-results}
+We answer Question~\ref{q:main} affirmatively for regular compact subsets of circles, and for Leja sequences of the closed disc with an arbitrary starting point. Let $S=\{|z-c|=r\}$ be a circle. For $x\in S$ we call $x^*=2c-x$ the \emph{antipode} of $x$, and for a compact set $K\subset S$ we put
+\begin{equation}\label{eq:dstar}
+d^*(K)=\min_{x\in K}\dist(x^*,K).
+\end{equation}
+Thus $d^*(K)>0$ if and only if $K$ contains no pair of antipodal points, and $d^*(K)\le2r$. In Theorems~\ref{thm:A}--\ref{thm:C}, $\kappa=\kappa(\tau)$ is the exponent \eqref{eq:kappa}.
+
+\begin{mainthm}\label{thm:A}
+Let $K$ be a regular compact subset of a circle $S$ of radius $r$ with $d^*(K)>0$, let $\tau\in(0,1]$, and let $x_0,\dots,x_{n-1}$ be a $\tau$-Leja sequence in $K$, $n\ge2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $\delta>0$,
+\[
+\Lambda_n\le\frac{2n}{\tau^2}\Bigl[\frac{2r\diam(K)}{d^*(K)}\cdot\frac{e^{nG(\delta)}}{\tau\delta}\Bigr]^{\kappa}.
+\]
+\item Let $K$ be the union of finitely many non-degenerate closed arcs of $S$, all contained in one closed arc of angular length $\Theta<\pi$, and let $\theta_{\min}>0$ be the smallest angular length of these arcs. Then
+\[
+\Lambda_n\le\frac2{\tau^2}\Bigl[\frac{2\tan(\Theta/2)\,e^{C}}{\tau}\Bigr]^{\kappa}n^{1+2\kappa},\qquad C=\frac{\sqrt6}{\sin(\theta_{\min}/4)}.
+\]
+In particular $\Lambda_n=O(n^{13/4})$ for Leja sequences on a circular arc of angle less than $\pi$.
+\end{enumerate}
+\end{mainthm}
+
+The exponent $13/4$ is the exponent of \cite{AN} for finite unions of intervals. If the improved exponent of the real Key Lemma announced by Pouchol \cite{Po} is used, the exponent becomes $1+2\gamma^\star\approx2.261$ (Remark~\ref{rem:pouchol}).
+
+\begin{mainthm}\label{thm:B}
+Let $K$ be a regular compact subset of a circle $S$ of radius $r$, let $\tau\in(0,1]$, and let $x_0,\dots,x_{n-1}$ be a $\tau$-Leja sequence in $K$, $n\ge2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $\delta>0$,
+\[
+\Lambda_n\le\frac{2n}{\tau^2}\Bigl[65^{1/4}\diam(K)\,\frac{e^{nG(\delta)}}{\tau\delta}\Bigr]^{2\kappa}.
+\]
+\item If $K=S$, then $\Lambda_n\le\frac2{\tau^2}\bigl(2\cdot65^{1/4}e^2/\tau\bigr)^{2\kappa}n^{1+2\kappa}$.
+\item If $K$ is the union of finitely many non-degenerate closed arcs of $S$ of angular lengths at least $\theta_{\min}>0$, then $\Lambda_n\le\frac2{\tau^2}\bigl(2\cdot65^{1/4}e^{C}/\tau\bigr)^{2\kappa}n^{1+4\kappa}$ with $C=\sqrt6/\sin(\theta_{\min}/4)$.
+\item If $K$ is uniformly perfect, then there are $\beta>0$ and $C'$, depending only on $K$, such that $\Lambda_n\le C'(1/\tau)^{2+2\kappa}\,(65^{1/4}\diam(K))^{2\kappa}\,n^{1+2\kappa/\beta}$ for all $n\ge2$.
+\end{enumerate}
+\end{mainthm}
+
+For $\tau=1$ and $K=S$, part (ii) is much weaker than what is known: Leja sequences on the unit circle $\T$ are Leja sequences of the closed unit disc started on $\T$, and for them $\Lambda_n\le n$ \cite{Ou}. These results use the explicit binary structure of such sequences, which is lost for $\tau<1$.
+
+\begin{mainthm}\label{thm:C}
+Let $K$ be a compact set with $\T\subset K\subset\Dbar$, let $a\in K$ with $|a|<1$, and let $x_0,x_1,\dots$ be a Leja sequence in $K$ with $x_0=a$. Put $\tau_a=(1-|a|)/(1+|a|)$, $\kappa_a=\kappa(\tau_a)=\frac98+\frac2\lambda\log\frac{1+|a|}{1-|a|}$, and let $\Lambda'_{n-1}$ be the Lebesgue constant of the nodes $x_1,\dots,x_{n-1}$ on $\T$. Then for every $n\ge2$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $x_k\in\T$ for $k\ge1$, and $x_1,x_2,\dots$ is a $\tau_a$-Leja sequence on $\T$;
+\item $\Lambda_n\le(1+\Lambda'_{n-1})^{1/\tau_a}+\Lambda'_{n-1}/\tau_a$;
+\item $\Lambda_n\le(1+\tau_a^{-1})\,(2c_a)^{1/\tau_a}\,n^{(1+2\kappa_a)/\tau_a}$, where $c_a=\frac2{\tau_a^2}\bigl(2\cdot65^{1/4}e^2/\tau_a\bigr)^{2\kappa_a}$.
+\end{enumerate}
+\end{mainthm}
+
+Examples are the closed disc $\Dbar$, closed annuli $\{\rho\le|z|\le1\}$ containing $a$, and $\T\cup\{a\}$. Since Leja sequences and Lebesgue constants are invariant under similarities $z\mapsto\alpha z+\beta$, Theorem~\ref{thm:C} applies to every closed disc and every starting point in its interior. For $a=0$ the sequence $x_1,x_2,\dots$ is a Leja sequence on $\T$ and Theorem~\ref{thm:C}(ii) together with \cite{Ou} gives $\Lambda_n\le2n-1$; for $a\ne0$ the sequence $x_1,x_2,\dots$ is a weighted Leja sequence on $\T$ with weight $|z-a|$, which is not covered by the binary structure used in \cite{BCC,CP,Ch13,Ou}.
+
+\smallskip
+\emph{The mechanism.} The Key Lemma bounds a quantity $I_\tau(y_0,\dots,y_q)$, defined in \eqref{eq:Itau} below as a minimum of quotients of two products of $q$ distances. Under a M\"obius map $\varphi$ we have $|\varphi(z)-\varphi(w)|^2=|\varphi'(z)||\varphi'(w)||z-w|^2$, so each quotient changes by a product of powers of $|\varphi'(y_i)|$. Lemma~\ref{lem:mobius} computes the exponents: every point $y_i$ with $i\ge1$ occurs in the numerator at least as often as in the denominator. If $\varphi$ has its pole at $p$, then $|\varphi'(z)|=|A|/|z-p|^2$, and the distortion factor is at most one as soon as $y_0$ is a farthest point from $p$ among $y_0,\dots,y_q$ (Lemma~\ref{lem:pole}). For points on a circle the antipode of $y_0$ is such a point, and a Cayley map with pole there sends the circle onto the real line. Hence $I_\tau(y)\le I_\tau(\varphi(y))$ with $\varphi(y)$ real, and the real Key Lemma applies to $\varphi(y)$; what remains is to control how $\varphi$ distorts the two distance scales $D$ and $\Delta$ of the Key Lemma. This is easy if $K$ has no antipodal pairs (Theorem~\ref{thm:A}). In general the nodes can accumulate near the antipode of $y_0$; we then choose the pole near the antipode, at distance at least $\Delta/8$ from all points (Lemma~\ref{lem:voronoi}), at the price of the exponent $2\kappa$ (Theorem~\ref{thm:B}). Theorem~\ref{thm:C} reduces to Theorem~\ref{thm:B} on $\T$ by the Poisson representation of $\log\prod_{j\ge1}|z-x_j|$.
+
+\smallskip
+\emph{A missing lemma, and the failure of the Key Lemma in the plane.} The proofs use the Leja property only through two reductions of \cite{AN}, which hold verbatim in $\C$ (Lemmas~\ref{lem:R1} and~\ref{lem:R2}): $|L_{k,n}(x)|\le I_\tau(x_k,\dots,x_{n-1},x)$, and the nodes are mutually separated at scale $\tau\delta e^{-nG(\delta)}$. In Section~\ref{sec:sep} we isolate a \emph{separated complex Key Lemma}, which bounds $I_\tau(y)$ by $C_\tau(D/\Delta)^{A_\tau}$ under mutual separation of $y_0,\dots,y_{q-1}$ (Definition~\ref{def:ckl}). It would answer Question~\ref{q:main} affirmatively for every regular compact $K\subset\C$ (Proposition~\ref{prop:ckl-P}); it holds on lines \cite{AN} and on circles (Proposition~\ref{prop:circle}). The hypothesis of mutual separation cannot be weakened to the separation from $y_0$ assumed in \cite{AN}: for $y_0=0$ and $y_j=e^{2\pi i(j-1)\alpha}$ with $\alpha=(\sqrt5-1)/2$ all distances $|y_j-y_0|$ equal $1$, and $I_1(y)$ is a minimum of products of Sudler products (Proposition~\ref{prop:sudler}). For four points this already exceeds the constant $2$ of the Key Lemma (Corollary~\ref{cor:q3}), and $I_1(y)$ is unbounded in $q$ under a lower bound for Sudler products that is implicit in a computer-assisted proof of Hauke \cite{Ha} (Proposition~\ref{prop:unbounded}); numerically $I_1(y)\approx q^{0.91}$.
+
+\smallskip
+\emph{Novelty.} As far as we can tell, polynomial bounds for Lebesgue constants of Leja-type sequences were known only on subsets of the real line \cite{AN,Po} and for Leja sequences ($\tau=1$) of the closed unit disc started on the unit circle \cite{CP,Ch13,Ch15,Ou}; for general compact sets in the plane only subexponential growth was known \cite{TT,To}. In particular, as far as we can tell, the polynomial bounds of Theorems~\ref{thm:A}--\ref{thm:C} for $\tau$-Leja sequences on $\T$ with $\tau<1$, for Leja and $\tau$-Leja sequences on circular arcs, finite unions of arcs and uniformly perfect subsets of circles, and for Leja sequences of the disc started at $a\in\D\setminus\{0\}$, are new. The identity $|\varphi(z)-\varphi(w)|^2=|\varphi'(z)||\varphi'(w)||z-w|^2$ is classical; we have not found its use for the quotient $I_\tau$ in the literature.
+
+\subsection{Related work}\label{sec:intro-known}
+\begin{itemize}[leftmargin=*]
+\item \emph{The real line.} Besides \eqref{eq:AN}, Andrievskii and Nazarov prove the universal bound $I_\tau(x_0,\dots,x_q)\le\tau^{-1}(2/\tau)^{q-1}$ and show that no bound independent of $q$ holds without a separation assumption \cite[\S3]{AN}. Pouchol \cite{Po} (an unrefereed 2026 preprint) states the Key Lemma with the exponent $\gamma_\tau=\gamma^\star+\frac2\lambda\log\frac1\tau$, $\gamma^\star\approx0.6304$ \cite[Lemma~1.1]{Po}, observes that for $\tau=1$ no exponent below $\log_2\frac32\approx0.585$ is possible \cite[Remark~1.1]{Po}, and obtains $\Lambda_n=O(n^{1+\gamma_\tau})$ on finite unions of intervals when $\gamma_\tau<1$ \cite[Theorem~1.2]{Po}. He also proves the lower bound $\limsup_n\Lambda_n\sqrt{W_n(K)/n}\ge1/\sqrt2$ for every $\tau$-Leja sequence on every non-polar compact $K\subset\C$, where $W_n(K)$ is the Widom factor \cite[Theorem~1.1]{Po}, and writes that an extension of the upper bounds to more general regular compact sets $K\subset\C$ ``requires significantly new ideas''.
+\item \emph{General compact sets.} Taylor and Totik \cite{TT} showed that for many compact sets in the plane the Lebesgue constants of Leja points do not grow exponentially, and Totik \cite{To} proved that on every compact set of positive logarithmic capacity the Lebesgue constants of Leja and of $\tau$-Leja sequences are subexponential, $\Lambda_n^{1/n}\to1$.
+\item \emph{The disc.} Bia{\l}as-Cie{\.z} and Calvi \cite{BCC} described the Leja sequences of $\Dbar$ started at $e_0\in\T$: the $2^m$-th section consists of the $2^m$-th roots of unity times $e_0$, and the next $2^m$ points form a rotated Leja section of the same length. Calvi and Phung \cite{CP} proved $\Lambda_k=O(k\log k)$ and $\Lambda_{2^m-1}=2^m-1$; Chkifa proved $\Lambda_k\le2k$ \cite{Ch13} and $\Lambda_k\le\sqrt{3k(2^{s+1}-1)}$, where $s+1$ is the number of binary digits of $k$ \cite{Ch15}; Irigoyen \cite{Ir} proved $\sup_{j<k}\|L_{j,k}\|\le\pi e^{3\pi}$; and Ounaïes \cite{Ou} proved $\Lambda_k\le2^{-p_0/2}k$, where $2^{p_0}$ is the largest power of $2$ dividing $k$, which confirmed the conjecture $\Lambda_k\le k$ of Calvi and Phung. All these results concern $\tau=1$ and $e_0\in\T$.
+\end{itemize}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects the reductions of \cite{AN} in the plane, the real Key Lemma, and estimates for Green functions. Section~\ref{sec:mobius} contains the M\"obius transfer. Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{sec:A}, \ref{sec:B} and~\ref{sec:C}. Section~\ref{sec:sep} discusses the separated complex Key Lemma and the Sudler configuration, Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Green functions}\label{sec:prelim-green}
+We use the following standard facts; see \cite[Chapters~2--5]{Ra}. Let $K\subset\C$ be compact with positive capacity, $\Omega$ the unbounded component of $\Cbar\setminus K$ and $g$ as in Section~\ref{sec:intro-green}. Then $g\ge0$, $g$ is harmonic on $\Omega\setminus\{\infty\}$, $g(z)=\log|z|+O(1)$ as $z\to\infty$, and $g$ is continuous on $\C$ if and only if every point of $\partial\Omega$ is a regular boundary point of $\Omega$; every point of a non-degenerate continuum contained in $\C\setminus\Omega$ is regular \cite[\S4.2]{Ra}. If $K\subset K'$ are compact, then $g_{K'}\le g_K$. If $\psi$ is a M\"obius map with $\psi(\infty)=\infty$, i.e.\ an affine map, then $g_{\psi(K)}=g_K\circ\psi^{-1}$.
+
+\begin{lemma}[Bernstein--Walsh inequality]\label{lem:BW}
+Let $K\subset\C$ be a regular compact set and $p$ a polynomial of degree at most $n$. Then $|p(z)|\le\|p\|_Ke^{ng(z)}$ for all $z\in\C$.
+\end{lemma}
+
+\begin{proof}
+We may assume $\|p\|_K=1$ and $p$ non-constant. The function $u=\log|p|-ng$ is subharmonic on $\Omega\setminus\{\infty\}$ and bounded above near $\infty$, because $\deg p\le n$; hence it extends to a subharmonic function on $\Omega$. At every point $\zeta\in\partial\Omega\subset K$ we have $\limsup_{z\to\zeta}u(z)\le\log|p(\zeta)|-0\le0$, since $p$ and $g$ are continuous and $g(\zeta)=0$. By the maximum principle $u\le0$ on $\Omega$. On $\C\setminus\Omega$ we have $g=0$, and $|p|\le1$ there by the maximum principle applied on the bounded components of $\C\setminus K$, whose boundaries lie in $K$.
+\end{proof}
+
+\subsection{The quotient \texorpdfstring{$I_\tau$}{I\_tau} and two reductions of Andrievskii and Nazarov}\label{sec:prelim-Itau}
+Let $q\ge1$ and let $y=(y_0,\dots,y_q)$ be pairwise distinct points of $\C$. A \emph{switching sequence} is a sequence $\bn=(n_0,\dots,n_m)$ of integers with $0=n_0<n_1<\dots<n_m=q$; we write $m=m(\bn)\in\{1,\dots,q\}$. Put
+\begin{equation}\label{eq:Itau}
+R_\bn(y)=\frac{\prod_{l=0}^{m-1}\prod_{n_l\le j<n_{l+1}}|y_{n_{l+1}}-y_j|}{\prod_{j=1}^q|y_0-y_j|},\qquad I_\tau(y)=\min_\bn\tau^{-m(\bn)}R_\bn(y)\qquad(0<\tau\le1).
+\end{equation}
+This is the quantity of \cite[(1)]{AN}. It is convenient to write $X_j=y_{n_{l+1}}$ for $n_l\le j<n_{l+1}$ (the ``reference point'' at the moment $y_j$ is subtracted), so that
+\begin{equation}\label{eq:Xj}
+R_\bn(y)=\frac{\prod_{j=0}^{q-1}|X_j-y_j|}{\prod_{j=1}^q|y_0-y_j|}.
+\end{equation}
+Numerator and denominator are products of $q$ distances, so $I_\tau(\alpha y+\beta)=I_\tau(y)$ for all $\alpha\in\C\setminus\{0\}$ and $\beta\in\C$. For $q=1$ the only switching sequence is $(0,1)$, and $I_\tau(y_0,y_1)=1/\tau$.
+
+\begin{lemma}[{\cite[\S3]{AN}}]\label{lem:R1}
+Let $K\subset\C$ be an infinite compact set, let $x_0,\dots,x_{n-1}$ be a $\tau$-Leja sequence in $K$, let $0\le k\le n-1$ and $x\in K\setminus\{x_k,\dots,x_{n-1}\}$. Then $|L_{k,n}(x)|\le I_\tau(x_k,x_{k+1},\dots,x_{n-1},x)$.
+\end{lemma}
+
+\begin{proof}
+The argument of \cite[\S3]{AN} uses no property of $\R$; we repeat it. Put $x_n=x$. For $1\le n'\le n-1$ and $w\in K$, \eqref{eq:tauleja} gives $\prod_{j<n'}|w-x_j|\le\tau^{-1}\prod_{j<n'}|x_{n'}-x_j|$; for $n'=0$ both products are empty and the inequality $1\le\tau^{-1}$ holds trivially. Let $k=n_0<n_1<\dots<n_m=n$. For $l=m-1,m-2,\dots,0$ we split $\prod_{j<n_{l+1}}|x_{n_{l+1}}-x_j|$ into the factors with $j<n_l$ and those with $n_l\le j<n_{l+1}$, and apply the previous inequality with $n'=n_l$ and $w=x_{n_{l+1}}\in K$ to the first group. This gives
+\[
+\prod_{j<n}|x_n-x_j|\le\tau^{-m}\prod_{j<k}|x_k-x_j|\prod_{l=0}^{m-1}\prod_{n_l\le j<n_{l+1}}|x_{n_{l+1}}-x_j|.
+\]
+Since $x_n\ne x_k$,
+\[
+|L_{k,n}(x)|=\frac{\prod_{j<n,\,j\ne k}|x_n-x_j|}{\prod_{j<n,\,j\ne k}|x_k-x_j|}=\frac{\prod_{j<n}|x_n-x_j|}{\prod_{j\le n,\,j\ne k}|x_k-x_j|}.
+\]
+Insert the previous inequality; the non-zero factor $\prod_{j<k}|x_k-x_j|$ cancels, and what remains is $\tau^{-m}R_{\bn'}(x_k,\dots,x_n)$ with $\bn'=(n_0-k,\dots,n_m-k)$. Every switching sequence for $(x_k,\dots,x_n)$ arises in this way, so taking the minimum gives the claim.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~1]{AN}}]\label{lem:R2}
+Let $K\subset\C$ be a regular compact set, let $x_0,\dots,x_{n-1}$ be a $\tau$-Leja sequence in $K$, $n\ge2$, and let $\delta>0$. Then
+\[
+|x_i-x_j|\ge\Delta:=\tau\delta e^{-nG(\delta)}\qquad(0\le i<j\le n-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Again the proof of \cite[\S4]{AN} is planar. Fix $1\le k\le n-1$, let $p(z)=\prod_{j<k}(z-x_j)$ and $M=\|p\|_K$, so that $|p(x_k)|\ge\tau M$ by \eqref{eq:tauleja}. If $|w-x_k|\le2\delta$, then $\dist(w,K)\le2\delta$, so $|p(w)|\le Me^{ng(w)}\le Me^{nG(\delta)}$ by Lemma~\ref{lem:BW}. For $|z-x_k|\le\delta$ the closed disc of radius $\delta$ about $z$ lies in $\{|w-x_k|\le2\delta\}$, and Cauchy's estimate gives $|p'(z)|\le\delta^{-1}Me^{nG(\delta)}$. Note $\Delta\le\delta$. If $|z-x_k|<\Delta$, then the segment $[x_k,z]$ lies in $\{|w-x_k|\le\delta\}$ and
+\[
+|p(z)-p(x_k)|\le|z-x_k|\,\delta^{-1}Me^{nG(\delta)}<\tau M\le|p(x_k)|,
+\]
+so $p(z)\ne0$. Hence the zeros $x_0,\dots,x_{k-1}$ of $p$ are at distance at least $\Delta$ from $x_k$. Applying this with $k=j$ gives the claim.
+\end{proof}
+
+In Lemma~\ref{lem:R2} we have $\Delta\le|x_0-x_1|\le\diam(K)$, which we shall use repeatedly.
+
+\subsection{The real Key Lemma}\label{sec:prelim-KL}
+\begin{theorem}[{Andrievskii and Nazarov \cite[Lemma~2]{AN}}]\label{thm:KL}
+Let $t_0,\dots,t_q\in\R$ be pairwise distinct, $q\ge1$, and let $D\ge\Delta>0$. Assume $|t_0-t_j|\le D$ for $1\le j\le q$ and $|t_0-t_j|\ge\Delta$ for $1\le j\le q-1$. Then for every $\tau\in(0,1]$,
+\[
+I_\tau(t_0,\dots,t_q)\le\frac2{\tau^2}\Bigl(\frac D\Delta\Bigr)^{\kappa(\tau)}.
+\]
+\end{theorem}
+No separation is required for the last point $t_q$. We say that a number $\kappa'>0$ is an \emph{admissible exponent} for $\tau$ if the conclusion of Theorem~\ref{thm:KL} holds with $\kappa(\tau)$ replaced by $\kappa'$, for all $q\ge1$ and all configurations as in Theorem~\ref{thm:KL}. By Theorem~\ref{thm:KL}, $\kappa(\tau)$ is admissible. Every statement of this paper that involves $\kappa$, other than the numerical values $13/4$ and $11/2$, holds verbatim with $\kappa(\tau)$ replaced by any admissible exponent; the proofs use Theorem~\ref{thm:KL} only as a black box.
+
+\begin{remark}\label{rem:pouchol}
+Pouchol \cite[Lemma~1.1]{Po} states that for $q\ge2$ the conclusion of Theorem~\ref{thm:KL} holds with the exponent $\gamma_\tau=\gamma^\star+\frac2\lambda\log\frac1\tau$, $\gamma^\star\approx0.6304$. For $q=1$ we have $I_\tau=\tau^{-1}\le2\tau^{-2}(D/\Delta)^{\gamma_\tau}$, so $\gamma_\tau$ would be admissible. Since \cite{Po} is an unrefereed preprint, we use $\gamma_\tau$ only in remarks: with it the exponents $1+2\kappa$ in Theorem~\ref{thm:A}(ii) and Theorem~\ref{thm:B}(ii) become $1+2\gamma_\tau$, which is $\approx2.261$ for $\tau=1$, and the exponent $1+4\kappa$ in Theorem~\ref{thm:B}(iii) becomes $1+4\gamma_\tau\approx3.522$ for $\tau=1$.
+\end{remark}
+
+\subsection{Green functions of arcs and of uniformly perfect sets}\label{sec:prelim-arcs}
+\begin{lemma}\label{lem:arc}
+Let $A$ be a closed arc of angular length $\Theta\in(0,2\pi)$ on a circle $S$ of radius $r$. Then
+\[
+G_A(\delta)\le\frac{\sqrt{6\delta/r}}{\sin(\Theta/4)}\qquad(0<\delta\le r/4).
+\]
+If $K\subset S$ is the union of finitely many non-degenerate closed arcs of angular lengths at least $\theta_{\min}$, then $G_K(\delta)\le\sqrt{6\delta/r}/\sin(\theta_{\min}/4)$ for $0<\delta\le r/4$. For the circle itself, $G_S(\delta)=\log(1+2\delta/r)\le2\delta/r$. In particular these sets are regular.
+\end{lemma}
+
+\begin{proof}
+Since $g_{c+rA'}(z)=g_{A'}((z-c)/r)$ and distances scale by $r$, we may assume $c=0$, $r=1$ and $A=\{e^{i\theta}:|\theta|\le\theta_0\}$ with $\theta_0=\Theta/2\in(0,\pi)$. Let $T(z)=\frac12(z+z^{-1})$, $s_0=\cos\theta_0\in(-1,1)$ and $E=[s_0,1]$.
+
+\emph{Step 1.} If $T(z)=w\in[-1,1]$, then $z$ is a root of $z^2-2wz+1=0$, whose roots are $e^{\pm i\arccos w}\in\T$. Hence $T^{-1}([-1,1])=\T$, and $T(e^{i\theta})=\cos\theta\in E$ if and only if $|\theta|\le\theta_0$; so $T^{-1}(E)=A$.
+
+\emph{Step 2: $g_A\le g_E\circ T$ on $\C\setminus\{0\}$.} The function $u=g_E\circ T$ is continuous on $\C\setminus\{0\}$, vanishes on $A$, is harmonic on $\C\setminus(A\cup\{0\})$ by Step~1, satisfies $u(z)=\log|z|+O(1)$ as $z\to\infty$ and $u(z)\to+\infty$ as $z\to0$. The set $\Cbar\setminus A$ is connected, so $g_A$ is harmonic on $\C\setminus A$; it is continuous on $\C$ and vanishes on $A$, because $A$ is a non-degenerate continuum. The function $v=u-g_A$ is harmonic on $\Omega'=\Cbar\setminus(A\cup\{0\})$ (it is bounded near $\infty$, so $\infty$ is a removable singularity), $v(z)\to0$ as $z\to A$, and $v(z)\to+\infty$ as $z\to0$. Since $\Omega'$ is connected, the minimum principle gives $v\ge0$.
+
+\emph{Step 3: $g_E(w)\le2\sqrt{\dist(w,E)/L}$, where $L=1-s_0$ is the length of $E$.} Every $w\in\C\setminus[-1,1]$ can be written $w=\frac12(\zeta+\zeta^{-1})$ with $|\zeta|=e^s>1$, and $g_{[-1,1]}(w)=s$, since $\zeta\mapsto\frac12(\zeta+\zeta^{-1})$ maps $\{|\zeta|>1\}$ conformally onto $\Cbar\setminus[-1,1]$ and fixes $\infty$. The point $w$ lies on the ellipse with foci $\pm1$ and semi-axes $a=\cosh s$, $b=\sinh s$. If $w=X+iY$ with $|X|\le1$, then $\dist(w,[-1,1])=|Y|=b\sqrt{1-X^2/a^2}\ge b^2/a=(a-1)(a+1)/a\ge a-1$. If $1<|X|\le a$, then $\dist(w,[-1,1])$ is the distance from $w$ to the nearer focus, which equals $a-|X|/a\ge a-1$. Hence $\dist(w,[-1,1])\ge\cosh s-1\ge s^2/2$, that is, $g_{[-1,1]}(w)\le\sqrt{2\dist(w,[-1,1])}$; this holds trivially for $w\in[-1,1]$. The affine map $\psi$ with $\psi(E)=[-1,1]$ has $|\psi'|=2/L$, and $g_E=g_{[-1,1]}\circ\psi$, which gives Step~3.
+
+\emph{Step 4.} Let $0<\delta\le\frac14$, $\dist(z,A)\le2\delta$, and choose $x\in A$ with $|z-x|\le2\delta$. Then $|z|\ge\frac12$, and $T(z)-T(x)=\frac12(z-x)(1-\frac1{zx})$, so $|T(z)-T(x)|\le\frac12\cdot2\delta\cdot3=3\delta$ and $\dist(T(z),E)\le3\delta$. With $L=1-\cos\theta_0=2\sin^2(\theta_0/2)$, Steps~2 and~3 give
+\[
+g_A(z)\le2\sqrt{\frac{3\delta}{2\sin^2(\theta_0/2)}}=\frac{\sqrt{6\delta}}{\sin(\Theta/4)}.
+\]
+
+For a finite union $K$ of arcs $A_i$ and $\dist(z,K)\le2\delta$ we have $\dist(z,A_i)\le2\delta$ for some $i$, and $g_K\le g_{A_i}$; moreover $\sin(\Theta_i/4)\ge\sin(\theta_{\min}/4)$ because $\theta_{\min}\le\Theta_i<2\pi$. For the circle, $g_S(z)=\log^+(|z-c|/r)$. Finally, $G_K(\delta)\to0$ as $\delta\to0$ implies that $g_K(z)\to0$ as $z\to\partial\Omega$, so $g_K$ is continuous.
+\end{proof}
+
+\begin{lemma}[{Carleson and Totik \cite{CT}}]\label{lem:UP}
+Let $E\subset\C$ be a uniformly perfect compact set. Then $E$ is regular, and there are $M,\beta>0$ such that $G_E(\delta)\le M\delta^\beta$ for $0<\delta\le\frac12$.
+\end{lemma}
+
+\begin{proof}[Reference]
+By \cite[Theorem~1.7]{CT} (its last assertion holds for every compact set) and the discussion following it on pp.~562--563 of \cite{CT}, which uses Pommerenke's lower bound for the capacity of $E\cap\{|z-z_0|\le\rho\}$, the Green function of a uniformly perfect compact set $E\subset\C$ is uniformly H\"older continuous on $E$: there are $C,\beta>0$ with $g_E(z)\le C|z-z_0|^\beta$ for $z_0\in E$ and $|z-z_0|\le1$. This is the statement quoted in \cite[p.~5]{AN} for subsets of $\R$. If $\dist(z,E)\le2\delta\le1$ and $z\in\Omega$, take for $z_0$ a nearest point of $E$; this gives $G_E(\delta)\le C(2\delta)^\beta$.
+\end{proof}
+
+\section{A M\"obius transfer for the quotient \texorpdfstring{$I_\tau$}{I\_tau}}\label{sec:mobius}
+
+\begin{lemma}\label{lem:mobius}
+Let $y_0,\dots,y_q$ be pairwise distinct points of $\C$, $q\ge1$, let $\bn=(n_0,\dots,n_m)$ be a switching sequence, and let $\varphi$ be a M\"obius map that is finite at $y_0,\dots,y_q$. Define integers $e_1,\dots,e_q$ by
+\[
+e_{n_l}=n_l-n_{l-1}\quad(1\le l\le m-1),\qquad e_q=q-n_{m-1}-1,\qquad e_i=0\ \text{otherwise}.
+\]
+Then $e_i\ge0$ for all $i$, $\sum_{i=1}^qe_i=q-1$, and
+\begin{equation}\label{eq:mobius}
+R_\bn(y)=R_\bn(\varphi(y))\prod_{i=1}^q\Bigl(\frac{|\varphi'(y_0)|}{|\varphi'(y_i)|}\Bigr)^{e_i/2},\qquad\varphi(y)=(\varphi(y_0),\dots,\varphi(y_q)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\varphi(z)=(az+b)/(cz+d)$ with $ad-bc\ne0$ and finite points $z,w$ we have $\varphi(z)-\varphi(w)=(ad-bc)(z-w)/((cz+d)(cw+d))$ and $\varphi'(z)=(ad-bc)/(cz+d)^2$, hence
+\begin{equation}\label{eq:distortion}
+|z-w|=|\varphi(z)-\varphi(w)|\,|\varphi'(z)|^{-1/2}|\varphi'(w)|^{-1/2},
+\end{equation}
+with $0<|\varphi'|<\infty$ at points where $\varphi$ is finite. Since $\varphi$ is injective, the points $\varphi(y_i)$ are distinct, and the reference points of $\varphi(y)$ for $\bn$ are the points $\varphi(X_j)$. Write $\ell(z)=\log|\varphi'(z)|$ and $c_i=\#\{j\in[0,q-1]:X_j=y_i\}$ for $1\le i\le q$. Then $c_{n_l}=n_l-n_{l-1}$ for $1\le l\le m$, $c_i=0$ for the other $i$, and $\sum_ic_i=q$; moreover $e_i=c_i-[i=q]$. Applying \eqref{eq:distortion} to the $q$ factors of the numerator and the $q$ factors of the denominator in \eqref{eq:Xj} gives $R_\bn(y)=R_\bn(\varphi(y))\,W$ with
+\[
+-2\log W=\sum_{j=0}^{q-1}\bigl(\ell(X_j)+\ell(y_j)\bigr)-\sum_{j=1}^q\bigl(\ell(y_0)+\ell(y_j)\bigr)=\sum_{i=1}^qc_i\ell(y_i)+\ell(y_0)-\ell(y_q)-q\ell(y_0).
+\]
+The right-hand side equals $\sum_{i=1}^qe_i\ell(y_i)-(q-1)\ell(y_0)$. Since $\sum_ie_i=\sum_ic_i-1=q-1$, we get $\log W=\frac12\sum_{i=1}^qe_i(\ell(y_0)-\ell(y_i))$, which is \eqref{eq:mobius}. Finally $e_{n_l}\ge1$ for $1\le l\le m-1$ and $e_q=n_m-n_{m-1}-1\ge0$.
+\end{proof}
+
+The content of Lemma~\ref{lem:mobius} is the sign: every point $y_i$ with $i\ge1$ occurs in the numerator of $R_\bn$ at least as often as in the denominator, while $y_0$ occurs once in the numerator and $q$ times in the denominator.
+
+\begin{lemma}\label{lem:pole}
+Let $y_0,\dots,y_q$ be pairwise distinct points of $\C$, $q\ge1$, let $p\in\C\setminus\{y_0,\dots,y_q\}$, and let $\varphi$ be a M\"obius map with $\varphi(p)=\infty$. Then $\varphi(z)=A/(z-p)+B$ with $A\ne0$, and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $|\varphi(z)-\varphi(w)|=|A|\,|z-w|/(|z-p|\,|w-p|)$ for $z,w\ne p$;
+\item $R_\bn(y)=R_\bn(\varphi(y))\prod_{i=1}^q\bigl(|y_i-p|/|y_0-p|\bigr)^{e_i}$ for every switching sequence $\bn$;
+\item $I_\tau(y)\le\mu^{q-1}I_\tau(\varphi(y))$, where $\mu=\max_{1\le i\le q}|y_i-p|/|y_0-p|$. In particular, if $|y_i-p|\le|y_0-p|$ for $1\le i\le q$, then $I_\tau(y)\le I_\tau(\varphi(y))$;
+\item if $y_0,\dots,y_q$ and $p$ lie on a circle $S$ of radius $r$, then $I_\tau(y)\le(2r/|y_0-p|)^{q-1}I_\tau(\varphi(y))$; for $p=y_0^*$, the antipode of $y_0$, we get $I_\tau(y)\le I_\tau(\varphi(y))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A M\"obius map with a finite pole $p$ has the form $A/(z-p)+B$ with $A\ne0$; this gives (i), and $|\varphi'(z)|=|A|/|z-p|^2$. Then $(|\varphi'(y_0)|/|\varphi'(y_i)|)^{1/2}=|y_i-p|/|y_0-p|$, and (ii) follows from Lemma~\ref{lem:mobius}. Since $e_i\ge0$ and $\sum_ie_i=q-1$, the product in (ii) is at most $\mu^{q-1}$. The factor $\tau^{-m(\bn)}$ is the same for $y$ and $\varphi(y)$, so taking the minimum over $\bn$ gives (iii). For (iv), $|y_i-p|\le\diam S=2r$, and $|y_0^*-y_0|=2r$.
+\end{proof}
+
+For a circle $S=\{|z-c|=r\}$ and $p\in S$ we use the \emph{Cayley map}
+\begin{equation}\label{eq:cayley}
+\varphi_p(z)=i\,\frac{p+z-2c}{p-z}=\frac{-2i(p-c)}{z-p}-i.
+\end{equation}
+For $z=c+(p-c)e^{i\theta}$, $0<\theta<2\pi$, we have $\varphi_p(z)=i(1+e^{i\theta})/(1-e^{i\theta})=-\cot(\theta/2)$. Hence $\varphi_p$ maps $S\setminus\{p\}$ bijectively onto $\R$, and in Lemma~\ref{lem:pole}(i) we have $|A|=2r$:
+\begin{equation}\label{eq:cayley-dist}
+|\varphi_p(z)-\varphi_p(w)|=\frac{2r\,|z-w|}{|z-p|\,|w-p|}\qquad(z,w\in S\setminus\{p\}).
+\end{equation}
+
+\section{Antipode-free subsets of circles: proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:A}(i)}]
+Let $\Delta=\tau\delta e^{-nG(\delta)}$ and $d^*=d^*(K)$, and put
+\[
+B=\frac{2r\diam(K)}{d^*\Delta}.
+\]
+Since $d^*\le2r$ and $\Delta\le\diam(K)$, we have $B\ge1$. Fix $x\in K$. If $x$ is a node, then $\sum_k|L_{k,n}(x)|=1$. Otherwise we estimate $|L_{k,n}(x)|$ for each $k$.
+
+Let $k=n-1$. Since $n-1\ge1$, \eqref{eq:tauleja} at index $n-1$ gives $|L_{n-1,n}(x)|=\prod_{j<n-1}|x-x_j|/|x_{n-1}-x_j|\le\tau^{-1}\le\frac2{\tau^2}B^\kappa$.
+
+Let $0\le k\le n-2$, put $q=n-k\ge2$, $y_i=x_{k+i}$ for $0\le i\le q-1$, and $y_q=x$. These points are pairwise distinct. Let $p=y_0^*$. Since $\dist(p,K)\ge d^*>0$, $p$ is none of the $y_i$. Let $t_i=\varphi_p(y_i)\in\R$; these are pairwise distinct. By Lemma~\ref{lem:R1} and Lemma~\ref{lem:pole}(iv),
+\[
+|L_{k,n}(x)|\le I_\tau(y)\le I_\tau(t).
+\]
+By \eqref{eq:cayley-dist} with $|y_0-p|=2r$, we have $|t_i-t_0|=|y_i-y_0|/|y_i-p|$. For $1\le i\le q$, $|y_i-y_0|\le\diam(K)$ and $|y_i-p|\ge d^*$ because $y_i\in K$; hence $|t_i-t_0|\le D':=\diam(K)/d^*$. For $1\le i\le q-1$, $|y_i-y_0|=|x_{k+i}-x_k|\ge\Delta$ by Lemma~\ref{lem:R2}, and $|y_i-p|\le2r$; hence $|t_i-t_0|\ge\Delta':=\Delta/(2r)$. Since $q\ge2$, $D'\ge|t_1-t_0|\ge\Delta'$. Theorem~\ref{thm:KL} gives
+\[
+|L_{k,n}(x)|\le\frac2{\tau^2}\Bigl(\frac{D'}{\Delta'}\Bigr)^\kappa=\frac2{\tau^2}B^\kappa.
+\]
+Summing over $k$ gives $\sum_k|L_{k,n}(x)|\le\frac{2n}{\tau^2}B^\kappa$ for every $x\in K$, which is the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:A-holder}
+Under the hypotheses of Theorem~\textup{\ref{thm:A}}, assume in addition that $G(\delta)\le M\delta^\beta$ for $0<\delta\le\delta_0$. Then for $n\ge\max(2,\delta_0^{-\beta})$,
+\[
+\Lambda_n\le\frac2{\tau^2}\Bigl[\frac{2r\diam(K)\,e^{M}}{d^*(K)\,\tau}\Bigr]^{\kappa}n^{1+\kappa/\beta}.
+\]
+\end{corollary}
+
+\begin{proof}
+Take $\delta=n^{-1/\beta}\le\delta_0$ in Theorem~\ref{thm:A}(i); then $nG(\delta)\le M$ and $1/\delta=n^{1/\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:A}(ii)}]
+Let $J\subset S$ be the closed arc of angular length $\Theta<\pi$ that contains $K$. If $x,y\in J$, the angular distance from $x^*$ to $y$ is at least $\pi-\Theta$, so $|x^*-y|\ge2r\sin\frac{\pi-\Theta}2=2r\cos\frac\Theta2$; hence $d^*(K)\ge2r\cos(\Theta/2)>0$. Also $\diam(K)\le\diam(J)=2r\sin(\Theta/2)$. Therefore $2r\diam(K)/d^*(K)\le2r\tan(\Theta/2)$. Take $\delta=r/n^2\le r/4$. By Lemma~\ref{lem:arc}, $nG(\delta)\le n\sqrt{6/n^2}/\sin(\theta_{\min}/4)=C$, so Theorem~\ref{thm:A}(i) gives
+\[
+\Lambda_n\le\frac{2n}{\tau^2}\Bigl[2r\tan\frac\Theta2\cdot\frac{e^{C}n^2}{\tau r}\Bigr]^{\kappa}=\frac2{\tau^2}\Bigl[\frac{2\tan(\Theta/2)\,e^{C}}{\tau}\Bigr]^{\kappa}n^{1+2\kappa}.
+\]
+For $\tau=1$, $1+2\kappa(1)=13/4$.
+\end{proof}
+
+\begin{remark}\label{rem:A-limit}
+If $K$ lies in an arc of angle $\Theta$, the bracket in Theorem~\ref{thm:A}(i) is at most $\frac{\diam(K)}{\cos(\Theta/2)}\cdot\frac{e^{nG(\delta)}}{\tau\delta}$. As $\Theta\to0$ with the shape of $K$ fixed (so that $r\to\infty$), the constant tends to that of \eqref{eq:AN}. Theorem~\ref{thm:A} does not apply to subsets of $\R$ themselves, for which \eqref{eq:AN} is the result.
+\end{remark}
+
+\section{All regular compact subsets of a circle: proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+If $K$ contains antipodal pairs, a node may lie at or near the antipode of $y_0$, and the pole has to avoid all points. The next lemma chooses the pole.
+
+\begin{lemma}\label{lem:voronoi}
+Let $q\ge2$, let $y_0,\dots,y_q$ be pairwise distinct points of a circle $S$ with centre $c$ and radius $r$, and let $\Delta>0$ with $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$. Then there is $p\in S\setminus\{y_0,\dots,y_q\}$ such that
+\begin{enumerate}[label=\textup{(V\arabic*)},leftmargin=*]
+\item $|y_i-p|\le|y_0-p|$ for $1\le i\le q$, and
+\item $|y_i-p|\ge\Delta/8$ for $1\le i\le q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Angles are measured at $c$, and ``angular distance'' on $S$ means the smaller of the two arc angles. The chord between two points of $S$ at angular distance $\theta\in[0,\pi]$ has length $2r\sin(\theta/2)$, an increasing function of $\theta$. Since $q\ge2$, $y_1$ is distinct from $y_q$ and $\Delta\le|y_1-y_0|\le2r$; put $\theta_\Delta=2\arcsin(\Delta/(2r))\in(0,\pi]$. Then points of $S$ at mutual distance at least $\Delta$ are at mutual angular distance at least $\theta_\Delta$.
+
+For $p\in S$ and $y\in S$ we have $|y-p|^2+|y-p^*|^2=4r^2$ (Thales). Hence (V1) holds if and only if $|y_i-p^*|\ge|y_0-p^*|$ for $1\le i\le q$, that is, if $p^*$ is at least as close to $y_0$ as to every $y_i$.
+
+Among $y_1,\dots,y_q$ let $y_+$ be the first point met when $S$ is traversed counterclockwise from $y_0$, and $y_-$ the first point met clockwise. Since there are $q\ge2$ such points, $y_+\ne y_-$, so at most one of them is $y_q$. After a reflection of the plane we may assume $y_+=y_{i_*}$ with $1\le i_*\le q-1$. Let $\theta_+\in(0,2\pi)$ be the counterclockwise angle from $y_0$ to $y_+$; then $\theta_+\ge\theta_\Delta$, because $y_0$ and $y_{i_*}$ are $\Delta$-separated. Every $y_i$, $i\ge1$, is at counterclockwise angle $\beta_i\in[\theta_+,2\pi)$ from $y_0$. Let $z\in S$ be at counterclockwise angle $t\in[0,\theta_+/2]$ from $y_0$. Then the angular distance from $z$ to $y_i$ is $\min(\beta_i-t,\,2\pi-\beta_i+t)\ge t$, because $\beta_i-t\ge\theta_+/2\ge t$ and $\beta_i<2\pi$, while the angular distance from $z$ to $y_0$ is $t\le\pi$. Hence $|z-y_0|\le|z-y_i|$ for all $i\ge1$. Let
+\[
+P=\{p\in S:\ p^*\text{ is at counterclockwise angle }t\in[0,\theta_\Delta/2]\text{ from }y_0\}.
+\]
+Since $\theta_\Delta/2\le\theta_+/2$, every $p\in P$ satisfies (V1). The set $P$ is a closed arc of angular length $\theta_\Delta/2$.
+
+Let $\eps=\theta_\Delta/8$. The set of points of $S$ at angular distance less than $\eps$ from $P$ is an open arc of angular length $\theta_\Delta/2+2\eps=\frac34\theta_\Delta<\theta_\Delta$, so it contains at most one of the mutually $\theta_\Delta$-separated points $y_0,\dots,y_{q-1}$. Therefore at most two of the points $y_1,\dots,y_q$ are at angular distance less than $\eps$ from $P$: possibly one point $y_i$ with $i\le q-1$, and possibly $y_q$. The points of $S$ at angular distance less than $\eps$ from these (at most two) points form at most two open arcs $J_1,J_2$, each of angular length $2\eps$. One of them cannot cover $P$, since $2\eps<4\eps=\theta_\Delta/2$. If $P\subset J_1\cup J_2$ and both arcs meet $P$, then $J_1\cap J_2\cap P\ne\varnothing$ because $P$ is connected; then $J_1\cup J_2$ is an open arc (it cannot wrap around $S$, since $4\eps\le\pi/2$) of angular length less than $4\eps$, which cannot contain the closed arc $P$ of angular length $4\eps$. Hence there is $p\in P\setminus(J_1\cup J_2)$. This point is at angular distance at least $\eps$ from every $y_i$, $i\ge1$, so, using $\sin(x/8)\ge\sin(x)/8$ for $x\in[0,\pi]$ (concavity of $\sin$ on $[0,\pi]$) with $x=\arcsin(\Delta/(2r))$,
+\[
+|y_i-p|\ge2r\sin\frac\eps2=2r\sin\Bigl(\frac18\arcsin\frac\Delta{2r}\Bigr)\ge2r\cdot\frac{\Delta}{16r}=\frac\Delta8\qquad(1\le i\le q).
+\]
+This is (V2). By (V1) and (V2), $|y_0-p|\ge|y_1-p|>0$, so $p\notin\{y_0,\dots,y_q\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:circle}
+Let $q\ge2$, let $y_0,\dots,y_q$ be pairwise distinct points of a circle $S$ of radius $r$, and let $D,\Delta>0$ with $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$ and $|y_i-y_0|\le D$ for $1\le i\le q$. Then for $\tau\in(0,1]$ and $\kappa=\kappa(\tau)$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $I_\tau(y)\le\frac2{\tau^2}\bigl(16rD/\Delta^2\bigr)^\kappa\le\frac2{\tau^2}\bigl(32r^2/\Delta^2\bigr)^\kappa$;
+\item if $D<2r$, then $I_\tau(y)\le\frac2{\tau^2}\Bigl(\dfrac{2rD}{\Delta\sqrt{4r^2-D^2}}\Bigr)^\kappa$; in particular $I_\tau(y)\le\frac2{\tau^2}(2D/\Delta)^\kappa$ if $D\le\sqrt3\,r$;
+\item $I_\tau(y)\le\frac2{\tau^2}\bigl(\sqrt{65}\,D^2/\Delta^2\bigr)^\kappa$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $q\ge2$, $\Delta\le|y_1-y_0|\le\min(D,2r)$; also $D\le2r$ may be assumed in (a) and (c), because $|y_i-y_0|\le2r$ always.
+
+(a) Let $p$ be the point of Lemma~\ref{lem:voronoi} and $t_i=\varphi_p(y_i)\in\R$. By (V1) and Lemma~\ref{lem:pole}(iii), $I_\tau(y)\le I_\tau(t)$. By \eqref{eq:cayley-dist} and (V2), for $1\le i\le q$,
+\[
+|t_i-t_0|=\frac{2r|y_i-y_0|}{|y_i-p|\,|y_0-p|}\le\frac{2rD}{(\Delta/8)\,|y_0-p|}=:D',
+\]
+and for $1\le i\le q-1$, using $|y_i-p|\le2r$, $|t_i-t_0|\ge\Delta/|y_0-p|=:\Delta'$. Here $D'/\Delta'=16rD/\Delta^2\ge8$. Theorem~\ref{thm:KL} gives the first bound, and $D\le2r$ gives the second.
+
+(b) Let $p=y_0^*$. By Thales, $|y_i-p|^2=4r^2-|y_i-y_0|^2\ge4r^2-D^2>0$, so $p\notin\{y_i\}$, and Lemma~\ref{lem:pole}(iv) gives $I_\tau(y)\le I_\tau(t)$ with $t_i=\varphi_p(y_i)$. By \eqref{eq:cayley-dist}, $|t_i-t_0|=|y_i-y_0|/|y_i-p|$, which is at most $D/\sqrt{4r^2-D^2}$ for $1\le i\le q$ and at least $\Delta/(2r)$ for $1\le i\le q-1$. The ratio of these bounds is $2rD/(\Delta\sqrt{4r^2-D^2})\ge D/\Delta\ge1$, and Theorem~\ref{thm:KL} gives the claim. If $D\le\sqrt3\,r$, then $\sqrt{4r^2-D^2}\ge r$.
+
+(c) Put $s=D/r\in(0,2]$. The base in (a) is $(16/s)D^2/\Delta^2$. If $s<2$, then by $D/\Delta\ge1$ the base in (b) is at most $\bigl(2/\sqrt{4-s^2}\bigr)D^2/\Delta^2$. The function $16/s$ decreases, the function $2/\sqrt{4-s^2}$ increases, and they are equal at $s^2=256/65$, where both equal $\sqrt{65}$. Hence we use (a) if $s^2\ge256/65$ and (b) if $s^2<256/65$.
+\end{proof}
+
+\begin{remark}\label{rem:q1}
+The assumption $q\ge2$ cannot be dropped: for $q=1$ the separation hypothesis is empty and $I_\tau(y_0,y_1)=1/\tau$, while the right-hand sides of (a)--(c) tend to $0$ as $\Delta\to\infty$. If $q=1$ and $\Delta\le\min(D,2r)$, then all three bounds hold, because their right-hand sides are at least $2/\tau^2\ge1/\tau$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:B}}]
+(i) Let $\Delta=\tau\delta e^{-nG(\delta)}$ and $x\in K$. If $x$ is a node, $\sum_k|L_{k,n}(x)|=1$. Otherwise $|L_{n-1,n}(x)|\le\tau^{-1}$ as in the proof of Theorem~\ref{thm:A}. For $0\le k\le n-2$ let $y=(x_k,\dots,x_{n-1},x)$ and $q=n-k\ge2$. By Lemma~\ref{lem:R2} the points $y_0,\dots,y_{q-1}$ are mutually $\Delta$-separated, and $|y_i-y_0|\le\diam(K)$. By Lemma~\ref{lem:R1} and Proposition~\ref{prop:circle}(c),
+\[
+|L_{k,n}(x)|\le\frac2{\tau^2}\Bigl(\frac{\sqrt{65}\diam(K)^2}{\Delta^2}\Bigr)^\kappa=\frac2{\tau^2}\Bigl(\frac{65^{1/4}\diam(K)}{\Delta}\Bigr)^{2\kappa}.
+\]
+Since $\Delta\le\diam(K)$, this bound is at least $2/\tau^2\ge\tau^{-1}$. Summing over $k$ gives (i).
+
+(ii) Here $\diam(K)=2r$ and $G(\delta)=\log(1+2\delta/r)$ (Lemma~\ref{lem:arc}). Take $\delta=r/n$; then $nG(\delta)\le2$, and (i) gives $\Lambda_n\le\frac{2n}{\tau^2}\bigl[65^{1/4}\cdot2r\cdot e^2n/(\tau r)\bigr]^{2\kappa}$.
+
+(iii) Take $\delta=r/n^2\le r/4$. By Lemma~\ref{lem:arc}, $nG(\delta)\le C$, and $\diam(K)\le2r$, so (i) gives $\Lambda_n\le\frac{2n}{\tau^2}\bigl[65^{1/4}\cdot2r\cdot e^{C}n^2/(\tau r)\bigr]^{2\kappa}$.
+
+(iv) By Lemma~\ref{lem:UP} there are $M,\beta>0$ with $G(\delta)\le M\delta^\beta$ for $\delta\le\frac12$. For $n\ge2^\beta$ take $\delta=n^{-1/\beta}\le\frac12$; then $nG(\delta)\le M$ and (i) gives $\Lambda_n\le\frac2{\tau^2}\bigl(65^{1/4}\diam(K)e^M/\tau\bigr)^{2\kappa}n^{1+2\kappa/\beta}$. The finitely many $n$ with $2\le n<2^\beta$ are covered by (i) with $\delta=\frac12$, which gives $\Lambda_n\le\frac{2n}{\tau^2}\bigl(2\cdot65^{1/4}\diam(K)e^{nM2^{-\beta}}/\tau\bigr)^{2\kappa}$. Both bounds have the form stated in (iv) with $C'=\max\bigl(2e^{2\kappa M},\,2^{1+2\kappa}e^{2\kappa M}2^\beta\bigr)$; note $(1/\tau)^{2+2\kappa}=\tau^{-2}\tau^{-2\kappa}$.
+\end{proof}
+
+\begin{remark}\label{rem:B-examples}
+Theorem~\ref{thm:B}(iv) applies, for example, to $K=\{c+re^{i\theta}:\theta\in E\}$ with $E\subset[0,\pi]$ the image of the middle-third Cantor set under $x\mapsto\pi x$. Indeed $E$ is uniformly perfect, and $\theta\mapsto c+re^{i\theta}$ is bi-Lipschitz on $[0,\pi]$ with constants $2r/\pi$ and $r$; a bi-Lipschitz map with constants $L^{-1}$ and $L$ maps a uniformly perfect set with constant $\gamma$ onto a uniformly perfect set with constant $\gamma/L^2$. In Theorem~\ref{thm:B}(iv) the constant $C'$ depends on $\tau$ only through $\kappa$; we did not try to optimize it.
+\end{remark}
+
+\begin{remark}[Where the factor $2$ in the exponent comes from]\label{rem:2kappa}
+In Proposition~\ref{prop:circle}(a) the image scale is $D'/\Delta'\asymp rD/(\rho\Delta)$, where $\rho=\min_{i\ge1}|y_i-p|$. Near the antipode of $y_0$ the nodes can be as dense as the separation allows, so only $\rho\gtrsim\Delta$ is available, and $\Delta\asymp n^{-2}$ in the worst case of Lemma~\ref{lem:R2} on arcs. If one knew $\rho\gtrsim r/n$ (for instance from a quantitative equidistribution estimate for $\tau$-Leja points near the antipode of $y_0$), the exponent $2\kappa$ in Theorem~\ref{thm:B}(i) could be replaced by $\kappa$ in that regime.
+\end{remark}
+
+\section{The disc with an interior starting point: proof of Theorem~\ref{thm:C}}\label{sec:C}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:C}}]
+(i) For $k\ge1$ the polynomial $\omega_k(z)=\prod_{j<k}(z-x_j)$ is non-constant. Since $\T\subset K\subset\Dbar$ and by the maximum principle, $\max_K|\omega_k|=\max_{\Dbar}|\omega_k|=\max_\T|\omega_k|$, and a non-constant polynomial attains its maximum modulus over $\Dbar$ only on $\T$. Hence $x_k\in\T$. For $k\ge2$ and $z\in\T\subset K$ the Leja property at index $k$ gives $|x_k-a|\prod_{1\le j<k}|x_k-x_j|\ge|z-a|\prod_{1\le j<k}|z-x_j|$; since $|z-a|\ge1-|a|$ and $|x_k-a|\le1+|a|$,
+\[
+\prod_{1\le j<k}|x_k-x_j|\ge\tau_a\max_{z\in\T}\prod_{1\le j<k}|z-x_j|.
+\]
+With $x'_i=x_{i+1}$ this is \eqref{eq:tauleja} for the sequence $x'_0,x'_1,\dots$ in $\T$ with $\tau=\tau_a$.
+
+(ii) Let $N=n-1\ge1$, $Q(z)=\prod_{j=1}^N(z-x_j)$, and let $L'_k$ ($1\le k\le N$) be the fundamental Lagrange polynomials of the nodes $x_1,\dots,x_N$, so that $\Lambda'_N=\max_{z\in\T}\sum_{k=1}^N|L'_k(z)|$. The function $\sum_{k<n}|L_{k,n}|$ is subharmonic, and $\T\subset K\subset\Dbar$, so $\Lambda_n=\max_{z\in\T}\sum_{k<n}|L_{k,n}(z)|$. For $k\ge1$ we have $L_{k,n}(z)=\frac{z-a}{x_k-a}L'_k(z)$, hence $\sum_{k\ge1}|L_{k,n}(z)|\le\frac{1+|a|}{1-|a|}\Lambda'_N=\Lambda'_N/\tau_a$ on $\T$. Further $L_{0,n}=Q/Q(a)$.
+
+First, $\|Q\|_\T\le1+\Lambda'_N$: the polynomial $z^N-Q(z)$ has degree at most $N-1$ and equals $x_k^N$ at $x_k$, so $z^N-Q(z)=\sum_{k=1}^Nx_k^NL'_k(z)$, and $|Q(z)|\le1+\sum_k|L'_k(z)|$ on $\T$.
+
+Second, $\|Q\|_\T/|Q(a)|\le\|Q\|_\T^{1/\tau_a}$. Let $h=\log|Q|$, which is harmonic on $\D$, and let $P_a(\zeta)=(1-|a|^2)/|\zeta-a|^2$ be the Poisson kernel, so that $\tau_a\le P_a\le1/\tau_a$ on $\T$, and let $m$ be the normalized arc length on $\T$. For $\frac14\le\rho<1$ the function $h(\rho\,\cdot)$ is harmonic on a neighbourhood of $\Dbar$, so $h(\rho a)=\int_\T h(\rho\zeta)P_a(\zeta)\,dm(\zeta)$. For $\zeta,x_j\in\T$ we have $|\rho\zeta-x_j|^2=(1-\rho)^2+\rho|\zeta-x_j|^2$, hence $\frac12|\zeta-x_j|\le|\rho\zeta-x_j|\le2$ and $|\log|\rho\zeta-x_j||\le|\log|\zeta-x_j||+\log2$, which is integrable. By dominated convergence, as $\rho\to1$,
+\[
+h(a)=\int_\T hP_a\,dm,\qquad\int_\T h\,dm=h(0)=\sum_{j=1}^N\log|x_j|=0.
+\]
+Let $M_0=\log\|Q\|_\T$; since $h\le M_0$ on $\T$ and $\int h\,dm=0$, $M_0\ge0$. Then, since $M_0-h\ge0$ and $P_a\le1/\tau_a$,
+\[
+h(a)=M_0-\int_\T(M_0-h)P_a\,dm\ge M_0-\frac1{\tau_a}\int_\T(M_0-h)\,dm=M_0\Bigl(1-\frac1{\tau_a}\Bigr).
+\]
+Hence $\log(\|Q\|_\T/|Q(a)|)=M_0-h(a)\le M_0/\tau_a$. Therefore $|L_{0,n}|\le\|Q\|_\T^{1/\tau_a}\le(1+\Lambda'_N)^{1/\tau_a}$ on $\T$, and (ii) follows.
+
+(iii) If $n=2$, then $\Lambda'_1=1$ and (ii) gives $\Lambda_2\le2^{1/\tau_a}+\tau_a^{-1}$, which is at most the right-hand side of (iii) because $c_a\ge1$. Let $n\ge3$. By (i), $x_1,\dots,x_{n-1}$ is a $\tau_a$-Leja sequence on $\T$ with $n-1\ge2$ points, so Theorem~\ref{thm:B}(ii) gives $\Lambda'_{n-1}\le c_a(n-1)^{1+2\kappa_a}\le c_an^{1+2\kappa_a}$. Since $\Lambda'_{n-1}\ge1$, $c_a\ge1$ and $1/\tau_a\ge1$,
+\[
+(1+\Lambda'_{n-1})^{1/\tau_a}\le(2c_a)^{1/\tau_a}n^{(1+2\kappa_a)/\tau_a},\qquad\frac{\Lambda'_{n-1}}{\tau_a}\le\frac{(2c_a)^{1/\tau_a}}{\tau_a}n^{(1+2\kappa_a)/\tau_a},
+\]
+and (iii) follows from (ii).
+\end{proof}
+
+\begin{remark}\label{rem:C}
+(1) The proof of (ii) gives $|Q(a)|\ge\|Q\|_\T^{1-1/\tau_a}$, which is the only source of the factor $1/\tau_a$ in the exponent of (iii). In the computations of Section~\ref{sec:numerics}, $|Q(a)|$ stays between $0.7$ and $7.6$; a bound $|Q(a)|\ge n^{-C}$ would lower the exponent in (iii) to $1+2\kappa_a+C$. (2) Theorem~\ref{thm:C} uses $\tau=1$: for $\tau<1$ the points of a $\tau$-Leja sequence of $\Dbar$ need not lie on $\T$. For instance, if $x_0,\dots,x_{k-1}$ are the $k$-th roots of unity, then $\prod_{j<k}|0-x_j|=1=\frac12\max_{\Dbar}\prod_{j<k}|z-x_j|$, so for $\tau\le\frac12$ the centre $x_k=0$ is admissible.
+\end{remark}
+
+\section{A separated complex Key Lemma, and the Key Lemma without mutual separation}\label{sec:sep}
+
+\subsection{The separated complex Key Lemma}
+\begin{definition}\label{def:ckl}
+Let $\tau\in(0,1]$, $A\ge0$ and $C>0$, and let $E\subset\C$. We say that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ \emph{holds on $E$} if
+\[
+I_\tau(y_0,\dots,y_q)\le C\Bigl(\frac D\Delta\Bigr)^A
+\]
+for all $q\ge1$, all $D\ge\Delta>0$ and all pairwise distinct $y_0,\dots,y_q\in E$ with $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$ and $|y_i-y_0|\le D$ for $1\le i\le q$. We say that it holds if it holds on $E=\C$.
+\end{definition}
+
+Compared with Theorem~\ref{thm:KL}, the separation is required between all pairs among $y_0,\dots,y_{q-1}$, and not only from $y_0$; the last point $y_q$ remains unrestricted. Lemma~\ref{lem:R2} provides exactly this separation for the configurations of Lemma~\ref{lem:R1}.
+
+\begin{proposition}\label{prop:ckl-P}
+Let $E\subset\C$ and suppose that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ holds on $E$. Let $K\subset E$ be a regular compact set and $x_0,\dots,x_{n-1}$ a $\tau$-Leja sequence in $K$, $n\ge2$. Then for every $\delta>0$
+\[
+\Lambda_n\le\max(C,\tau^{-1})\,n\Bigl[\frac{\diam(K)}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{A}.
+\]
+If moreover $G(\delta)\le M\delta^\beta$ for $\delta\le\delta_0$ (for instance if $K$ is uniformly perfect, by Lemma~\textup{\ref{lem:UP}}), then $\Lambda_n\le\max(C,\tau^{-1})(\diam(K)e^M/\tau)^An^{1+A/\beta}$ for $n\ge\max(2,\delta_0^{-\beta})$.
+\end{proposition}
+
+\begin{proof}
+Let $\Delta=\tau\delta e^{-nG(\delta)}$ and $x\in K$ not a node. For $k\le n-2$ the configuration $(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl} with $D=\diam(K)\ge\Delta$, by Lemma~\ref{lem:R2}, so $|L_{k,n}(x)|\le C(\diam(K)/\Delta)^A$ by Lemma~\ref{lem:R1}. For $k=n-1$, $|L_{n-1,n}(x)|\le\tau^{-1}$. Since $\diam(K)/\Delta\ge1$, every term is at most $\max(C,\tau^{-1})(\diam(K)/\Delta)^A$; summing over $k$ gives the first claim, and $\delta=n^{-1/\beta}$ gives the second.
+\end{proof}
+
+In particular, if $\mathrm{CKL}_{\rm sep}(\tau;A_\tau,C_\tau)$ holds for every $\tau\in(0,1]$, then Question~\ref{q:main} has a positive answer for every regular compact $K\subset\C$, and $\Lambda_n=O(n^{1+A_\tau/\beta})$ for every uniformly perfect compact $K\subset\C$. Since $q$ mutually separated points cannot be packed too densely, the dependence on $q$ that one might expect in a planar Key Lemma is harmless:
+
+\begin{proposition}\label{prop:packing}
+Under the hypotheses of Definition~\textup{\ref{def:ckl}} we have $q\le(1+2D/\Delta)^2\le9(D/\Delta)^2$. Consequently, $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ implies the weaker bound $I_\tau(y)\le C(qD/\Delta)^A$ for the same configurations, and conversely this weaker bound implies $\mathrm{CKL}_{\rm sep}(\tau;3A,9^AC)$.
+\end{proposition}
+
+\begin{proof}
+The open discs of radius $\Delta/2$ centred at $y_0,\dots,y_{q-1}$ are pairwise disjoint and contained in the disc of radius $D+\Delta/2$ centred at $y_0$. Comparing areas gives $q(\Delta/2)^2\le(D+\Delta/2)^2$, and $1+2D/\Delta\le3D/\Delta$ because $D\ge\Delta$. The first implication holds because $q\ge1$; for the converse, $C(qD/\Delta)^A\le C\bigl(9(D/\Delta)^3\bigr)^A$.
+\end{proof}
+
+\begin{proposition}\label{prop:ckl-known}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\mathrm{CKL}_{\rm sep}(\tau;\kappa(\tau),2/\tau^2)$ holds on every line.
+\item $\mathrm{CKL}_{\rm sep}(\tau;2\kappa(\tau),2\cdot65^{\kappa(\tau)/2}/\tau^2)$ holds on every circle.
+\item On a circle of radius $r$, the configurations of Definition~\textup{\ref{def:ckl}} with $D\le\sqrt3\,r$ satisfy $I_\tau(y)\le2^{1+\kappa(\tau)}\tau^{-2}(D/\Delta)^{\kappa(\tau)}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A similarity maps the line onto $\R$ and does not change $I_\tau$; mutual separation implies separation from $y_0$, and Theorem~\ref{thm:KL} applies. (ii) and (iii) For $q\ge2$ these are Proposition~\ref{prop:circle}(c) and (b). For $q=1$, $I_\tau=\tau^{-1}\le2/\tau^2$, which is at most the right-hand sides since $D\ge\Delta$.
+\end{proof}
+
+\subsection{The Key Lemma without mutual separation: a Sudler configuration}
+For real $\alpha$ and integers $\ell\ge0$ let $P_\ell(\alpha)=\prod_{d=1}^\ell|2\sin(\pi d\alpha)|$ be the Sudler products, with $P_0=1$.
+
+\begin{proposition}\label{prop:sudler}
+Let $\alpha$ be irrational, $q\ge1$, $y_0=0$ and $y_j=e^{2\pi i(j-1)\alpha}$ for $1\le j\le q$. Then $|y_j-y_0|=1$ for all $j\ge1$, and
+\[
+I_1(y)=f_\alpha(q-1),\qquad f_\alpha(N)=\min\Bigl\{\prod_{i=1}^sP_{\ell_i}(\alpha):\ s\ge0,\ \ell_1,\dots,\ell_s\ge1,\ \ell_1+\dots+\ell_s=N\Bigr\},
+\]
+where the empty product ($s=0$, possible only for $N=0$) equals $1$.
+\end{proposition}
+
+\begin{proof}
+The points are distinct because $\alpha$ is irrational, and the denominator of $R_\bn$ equals $1$. Let $\bn=(n_0,\dots,n_m)$. In the block $0\le j<n_1$ the reference point is $y_{n_1}$; the factor with $j=0$ is $|y_{n_1}-0|=1$, and for $1\le j<n_1$ we have $|y_{n_1}-y_j|=|e^{2\pi i(n_1-j)\alpha}-1|=|2\sin(\pi(n_1-j)\alpha)|$ with $n_1-j$ running over $1,\dots,n_1-1$. So this block contributes $P_{n_1-1}(\alpha)$. In the same way the block $n_l\le j<n_{l+1}$, $l\ge1$, contributes $P_{n_{l+1}-n_l}(\alpha)$. Hence $R_\bn(y)=P_{\ell_1}\cdots P_{\ell_m}$ with $\ell_1=n_1-1\ge0$, $\ell_l=n_l-n_{l-1}\ge1$ for $l\ge2$, and $\ell_1+\dots+\ell_m=q-1$. Every composition of $q-1$ into positive parts arises from some $\bn$, both with $\ell_1\ge1$ and (after prepending $\ell_1=0$, using $P_0=1$) with $\ell_1=0$. Since $\tau=1$, $I_1(y)=\min_\bn R_\bn(y)=f_\alpha(q-1)$.
+\end{proof}
+
+The configuration satisfies the hypotheses of Theorem~\ref{thm:KL}, transplanted to $\C$, with $D=\Delta=1$. Note that $y_0$ is the centre of the circle carrying $y_1,\dots,y_q$, and that the mutual separation of $y_1,\dots,y_{q-1}$ is at most $2\pi/(q-1)$.
+
+\begin{corollary}\label{cor:q3}
+Let $\alpha=(\sqrt5-1)/2$ and $q=3$. Then $I_1(y_0,y_1,y_2,y_3)=P_2(\alpha)=2.5183\ldots>2$. Hence the conclusion of Theorem~\textup{\ref{thm:KL}}, with $D=\Delta=1$ and $\tau=1$, fails for these four complex points.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:sudler}, $I_1=f_\alpha(2)=\min(P_2(\alpha),P_1(\alpha)^2)$. Here $P_1(\alpha)=2\sin(\pi\alpha)=1.8640\ldots$ and $|2\sin(2\pi\alpha)|=1.3509\ldots$, so $P_2(\alpha)=2.5183\ldots<P_1(\alpha)^2=3.4747\ldots$. The right-hand side of Theorem~\ref{thm:KL} equals $2$.
+\end{proof}
+
+To see that no bound $C(D/\Delta)^A$ can hold without mutual separation, we need lower bounds for Sudler products. Let $F_1=1$, $F_2=2$ and $F_{k+1}=F_k+F_{k-1}$. By Zeckendorf's theorem \cite{Ze}, every integer $N\ge1$ is in a unique way a sum of distinct, pairwise non-consecutive $F_k$; let $z(N)$ be the number of terms, and $z(0)=0$. We consider the hypothesis
+\begin{equation}\label{eq:H}
+\text{(H)}\qquad\text{there is }\rho>1\text{ such that }P_N\bigl(\tfrac{\sqrt5-1}2\bigr)\ge\rho^{z(N)}\text{ for all }N\ge1.
+\end{equation}
+
+\begin{lemma}\label{lem:zeck}
+If $N=F_{k_1}+\dots+F_{k_s}$ with indices $k_i\ge1$, repetitions allowed, then $z(N)\le s$. In particular $z(a+b)\le z(a)+z(b)$ for integers $a,b\ge0$.
+\end{lemma}
+
+\begin{proof}
+Represent $N$ as a finite multiset of Fibonacci numbers $F_k$ and apply, as long as possible, one of the rules
+\[
+F_i+F_{i+1}\to F_{i+2},\qquad 2F_i\to F_{i+1}+F_{i-2}\ (i\ge3),\qquad 2F_2\to F_3+F_1,\qquad 2F_1\to F_2.
+\]
+Each rule preserves the sum (because $F_{i+1}+F_{i-2}=F_i+F_{i-1}+F_{i-2}=2F_i$ for $i\ge3$, $F_3+F_1=4=2F_2$ and $F_2=2F_1$) and does not increase the number of terms. Each rule increases the multiplicity of the largest index it changes, so it increases the vector of multiplicities in the lexicographic order read from the largest index downwards. There are only finitely many multisets of Fibonacci numbers with sum $N$, so the process terminates. A terminal multiset has no repeated term and no two consecutive indices, so by Zeckendorf's theorem it is the Zeckendorf representation of $N$. For the second claim, concatenate the Zeckendorf representations of $a$ and $b$.
+\end{proof}
+
+\begin{proposition}\label{prop:unbounded}
+Assume \textup{(H)}, let $\alpha=(\sqrt5-1)/2$, and let $y$ be as in Proposition~\textup{\ref{prop:sudler}}. Then $I_1(y)\ge\rho^{z(q-1)}$. In particular, if $q=F_m$, then $I_1(y)\ge\rho^{\lfloor m/2\rfloor}\ge\rho^{-1/2}q^{\log\rho/(2\log\phi)}$, where $\phi=(1+\sqrt5)/2$, so that $\sup_qI_1(y)=\infty$ although $D=\Delta=1$.
+\end{proposition}
+
+\begin{proof}
+For a composition $(\ell_1,\dots,\ell_s)$ of $q-1$, concatenating the Zeckendorf representations of the parts writes $q-1$ as a sum of $\sum_iz(\ell_i)$ Fibonacci numbers, so $z(q-1)\le\sum_iz(\ell_i)$ by Lemma~\ref{lem:zeck}. By (H), $\prod_iP_{\ell_i}(\alpha)\ge\rho^{\sum_iz(\ell_i)}\ge\rho^{z(q-1)}$, and Proposition~\ref{prop:sudler} gives the first claim. Next, $F_m-1=F_{m-1}+F_{m-3}+\dots$, ending with $F_2$ or $F_1$, is the Zeckendorf representation, so $z(F_m-1)=\lfloor m/2\rfloor\ge(m-1)/2$. Finally $F_m\le\phi^m$ (by induction, since $F_1\le\phi$, $F_2\le\phi^2$ and $\phi^{m+1}=\phi^m+\phi^{m-1}$), so $m\ge\log q/\log\phi$.
+\end{proof}
+
+\begin{remark}[On the hypothesis (H)]\label{rem:H}
+Hauke \cite[\S2.2 and the proof of (54) in \S3]{Ha} proves (H) in the following form, as far as we can tell. Let $N\ge22$ and let $N=F'_n+F'_{n_k}+\dots+F'_{n_1}$ be its Zeckendorf representation in the Fibonacci numbering $F'_1=F'_2=1$ used there. Then $P_N(\phi)=P_{F'_n}(\phi)\prod_{i=1}^kP_{F'_{n_i}}(\phi,\eps_i)$ with shifted products $P_{F}(\phi,\eps)=\prod_{r=1}^{F}2|\sin(\pi(r\phi\pm\eps/F))|$ and shifts $\eps_i\in(-0.19,0.3)$ \cite[(28)--(32)]{Ha}, and every shifted factor is at least an explicit minorant whose value, $\min\{P(-0.19),P(0.3)\}\approx1.13$, is obtained by a computer-assisted evaluation \cite[\S3, proof of (54)]{Ha}. Moreover $\min_{N\ge1}P_N(\phi)=P_1(\phi)\approx1.864$ \cite[Theorem~2(ii)]{Ha}. Since $P_N$ has period $1$, $P_N(\phi)=P_N(\alpha)$, and these statements give $P_N(\alpha)\ge1.864\cdot1.13^{z(N)-1}\ge1.13^{z(N)}$ for $N\ge22$. For $N\le21$, (H) with $\rho=1.13$ is a finite computation; in $50$-digit arithmetic we find $\min_{1\le N\le21}P_N(\alpha)^{1/z(N)}=P_1(\alpha)=1.864\ldots$ (\texttt{code/checks.py}). We have not re-verified the computer-assisted part of \cite{Ha}, and Proposition~\ref{prop:unbounded} is therefore conditional on it. With $\rho\approx1.13$ the lower bound is of order $q^{0.127}$.
+\end{remark}
+
+\begin{remark}[Numerical evidence]\label{rem:golden-num}
+The minimum $f_\alpha(N)$ can be computed exactly, up to rounding, by the recursion $\log f_\alpha(N)=\min_{1\le\ell\le N}(\log f_\alpha(N-\ell)+\log P_\ell(\alpha))$. For $q-1=F_m-1$ we find $\log I_1(y)=4.021$, $6.247$, $8.004$ and $8.882$ at $q-1=88$, $986$, $6764$ and $17710$, and $\log I_1(y)/\log q\in[0.89,0.91]$ for $54\le q-1\le17710$; in all computed cases the optimal composition of $F_m-1$ consists of its Zeckendorf terms. This suggests $I_1(y)\approx q^{0.91}$ along $q=F_m$. Moreover, in double precision $\min_{N\le10^5}P_N(\alpha)^{1/z(N)}=P_1(\alpha)$, so (H) appears to hold with $\rho=1.864$. These computations are evidence, not proofs. Since the mutual separation of $y_0,\dots,y_{q-1}$ is at most $2\pi/(q-1)$, this configuration is consistent with $\mathrm{CKL}_{\rm sep}(1;A,C)$ for every $A\ge0.92$ and suitable $C$.
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+The computations in this section are evidence only; they are not used in any proof. The scripts are in \texttt{code/} (single-threaded; \texttt{lebesgue\_table.py} runs in about $7$ seconds, \texttt{checks.py} in about $2$ seconds).
+
+\emph{Lebesgue constants.} Table~\ref{tab:lebesgue} lists Lebesgue constants of discrete Leja and $\tau$-Leja sequences. The points are chosen on a grid of $20000$ points of the outer boundary, and $\Lambda_n$ is evaluated on a grid of $40000$ points. For $\tau<1$ the condition \eqref{eq:tauleja} is imposed relative to the grid maximum, and we use two admissible choices: a random admissible grid point, and the admissible grid point nearest to the previous point. For the disc, the points $x_k$, $k\ge1$, lie on $\T$ by Theorem~\ref{thm:C}(i), and $\Lambda_n$ is evaluated on $\T$. The values of $n$ are powers of $2$; on $\T$ these are favourable values for Leja sequences, since $\Lambda_{2^m-1}=2^m-1$ \cite{CP}. The sequences are not monotone, and the range of $n$ is too short to estimate exponents; the observed growth is far below the bounds of Theorems~\ref{thm:A}--\ref{thm:C}.
+
+\begin{table}[ht]
+\caption{Lebesgue constants $\Lambda_n$ of discrete Leja and $\tau$-Leja sequences (evidence only).}\label{tab:lebesgue}
+\begin{tabular}{lrrrr}
+\toprule
+set and sequence & $\Lambda_{32}$ & $\Lambda_{64}$ & $\Lambda_{128}$ & $\Lambda_{256}$\\
+\midrule
+arc $\{e^{i\theta}:|\theta|\le0.5\}$, Leja & $10.04$ & $11.51$ & $27.17$ & $34.35$\\
+arc $\{e^{i\theta}:|\theta|\le2\}$, Leja, $x_0=e^{-2i}$ & $10.39$ & $14.42$ & $18.67$ & $51.12$\\
+arc $\{e^{i\theta}:|\theta|\le3\}$, Leja, $x_0=1$ & $5.14$ & $15.74$ & $54.54$ & $44.09$\\
+$\T$, Leja, $x_0=1$ & $3.17$ & $3.62$ & $4.08$ & $4.59$\\
+$\T$, $\tau=0.9$, nearest admissible point & $15.63$ & $16.15$ & $29.03$ & $66.82$\\
+$\T$, $\tau=0.5$, random admissible point & $12.06$ & $35.07$ & $73.05$ & $63.47$\\
+$\T$, $\tau=0.5$, nearest admissible point & $42.75$ & $34.85$ & $94.41$ & $92.51$\\
+$\Dbar$, Leja, $x_0=0.3$ & $25.77$ & $23.53$ & $45.76$ & $63.26$\\
+$\Dbar$, Leja, $x_0=0.7$ & $7.55$ & $17.34$ & $20.33$ & $37.66$\\
+$\Dbar$, Leja, $x_0=0.95$ & $4.05$ & $6.37$ & $11.62$ & $10.34$\\
+ellipse with semi-axes $1$ and $0.5$, Leja & $5.18$ & $13.72$ & $18.16$ & $45.15$\\
+two unit discs centred at $\pm1.5$, Leja & $8.77$ & $20.92$ & $32.82$ & $48.29$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Theorem~\ref{thm:C}.} For discrete Leja sequences of $\Dbar$ started at $a\in\{0.3,0.7,0.9\}$ and $n\in\{16,33,64\}$, the quantity $|Q(a)|=\prod_{j=1}^{n-1}|a-x_j|$ lies in $[0.70,7.55]$, and the inequality of Theorem~\ref{thm:C}(ii) holds with a large margin (\texttt{code/checks.txt}).
+
+\emph{The M\"obius transfer.} For $300$ random configurations on random circles with $q\le9$, a brute-force evaluation over all switching sequences reproduces \eqref{eq:mobius} up to $5\cdot10^{-13}$ in logarithmic scale and confirms $I_\tau(y)\le I_\tau(\varphi_{y_0^*}(y))$ for $\tau\in\{1,0.7,0.4\}$, up to rounding.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[The separated complex Key Lemma]\label{prob:ckl}
+Does $\mathrm{CKL}_{\rm sep}(\tau;A_\tau,C_\tau)$ hold for every $\tau\in(0,1]$, with some $A_\tau,C_\tau$?
+\end{problem}
+
+By Proposition~\ref{prop:ckl-P}, a positive answer would answer Question~\ref{q:main} affirmatively for every regular compact $K\subset\C$, and by Proposition~\ref{prop:packing} it is equivalent, up to $(A,C)\mapsto(3A,9^AC)$, to a bound $C(qD/\Delta)^A$. Proposition~\ref{prop:ckl-known} settles it on lines and circles, and Proposition~\ref{prop:unbounded} shows (under (H)) that mutual separation cannot be replaced by separation from $y_0$. The following special cases seem to be the next steps, in increasing order of difficulty.
+
+\begin{problem}[Two circles]\label{prob:2c}
+Prove $\mathrm{CKL}_{\rm sep}$ on the union of two disjoint circles $S_1\cup S_2$.
+\end{problem}
+By Proposition~\ref{prop:ckl-P} this would give polynomial growth for $\tau$-Leja sequences on $S_1\cup S_2$ and, by the maximum principle, for Leja sequences on the union of the two closed discs started on their boundary. Lemma~\ref{lem:mobius} still applies, but no M\"obius map sends both circles into one line, and the distortion factor in \eqref{eq:mobius} is then only bounded by $(\max|\varphi'|/\min|\varphi'|)^{(q-1)/2}$, which is exponential in $q$. One would need to know that near-optimal switching sequences have $\sum_{y_i\in S_2}e_i=O(\log(D/\Delta))$ when $y_0\in S_1$.
+
+\begin{problem}[Analytic curves]\label{prob:curve}
+Prove $\mathrm{CKL}_{\rm sep}$ on a fixed analytic Jordan curve or arc, for instance an ellipse.
+\end{problem}
+For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$ controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. A localization principle for $I_\tau$, with a bounded cost per dyadic scale around $y_0$, would suffice here and would also settle Problem~\ref{prob:2c}.
+
+\begin{problem}[$\tau$-Leja sequences of the disc]\label{prob:disc}
+Are the Lebesgue constants of $\tau$-Leja sequences of $\Dbar$, $\tau<1$, polynomially bounded? This requires a genuinely two-dimensional $\mathrm{CKL}_{\rm sep}$, since the points need not lie on $\T$ (Remark~\ref{rem:C}(2)).
+\end{problem}
+
+\begin{problem}[Exponents]\label{prob:exp}
+Can the exponent $2\kappa$ in Theorem~\ref{thm:B}(i) be replaced by $\kappa$ (Remark~\ref{rem:2kappa})? Is $|Q(a)|\ge n^{-C}$ in Theorem~\ref{thm:C} (Remark~\ref{rem:C}(1))? The numerical values in Table~\ref{tab:lebesgue} grow roughly linearly in the range computed, far below all known upper bounds.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{BCC12}
+
+\bibitem[AN22]{AN}
+V.~Andrievskii and F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J. Approx. Theory \textbf{275} (2022), Paper No.~105699; arXiv:2111.04607. Page and line references are to arXiv version~1.
+
+\bibitem[BP78]{BP}
+A.~F.~Beardon and Ch.~Pommerenke, \emph{The Poincar\'e metric of plane domains}, J. London Math. Soc. (2) \textbf{18} (1978), no.~3, 475--483.
+
+\bibitem[BCC12]{BCC}
+L.~Bia{\l}as-Cie{\.z} and J.-P.~Calvi, \emph{Pseudo Leja sequences}, Ann. Mat. Pura Appl. (4) \textbf{191} (2012), no.~1, 53--75.
+
+\bibitem[CP11]{CP}
+J.-P.~Calvi and Phung Van Manh, \emph{On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation}, J. Approx. Theory \textbf{163} (2011), no.~5, 608--622.
+
+\bibitem[CT04]{CT}
+L.~Carleson and V.~Totik, \emph{H\"older continuity of Green's functions}, Acta Sci. Math. (Szeged) \textbf{70} (2004), no.~3--4, 557--608.
+
+\bibitem[Ch13]{Ch13}
+M.~A.~Chkifa, \emph{On the Lebesgue constant of Leja sequences for the complex unit disk and of their real projection}, J. Approx. Theory \textbf{166} (2013), 176--200.
+
+\bibitem[Ch15]{Ch15}
+M.~A.~Chkifa, \emph{New bounds on the Lebesgue constants of Leja sequences on the unit disc and on $\Re$-Leja sequences}, preprint, arXiv:1503.01731, 2015.
+
+\bibitem[Ha22]{Ha}
+M.~Hauke, \emph{On extreme values for the Sudler product of quadratic irrationals}, Acta Arith. \textbf{204} (2022), no.~1, 41--82; arXiv:2111.12974. Section and equation numbers are those of arXiv version~1.
+
+\bibitem[Ir14]{Ir}
+A.~Irigoyen, \emph{A uniform bound for the Lagrange polynomials of Leja points for the unit disk}, preprint, arXiv:1411.5527, 2014.
+
+\bibitem[Le57]{Le}
+F.~Leja, \emph{Sur certaines suites li\'ees aux ensembles plans et leur application \`a la repr\'esentation conforme}, Ann. Polon. Math. \textbf{4} (1957), 8--13.
+
+\bibitem[Ou17]{Ou}
+M.~Ouna\"\i es, \emph{A sharp bound on the Lebesgue constant for Leja points in the unit disk}, J. Approx. Theory \textbf{213} (2017), 70--77; arXiv:1607.02006.
+
+\bibitem[Po26]{Po}
+C.~Pouchol, \emph{Lebesgue constants of Leja sequences: a universal lower bound and improved upper bounds on the real line}, preprint (unrefereed), arXiv:2607.01836v2, 2026.
+
+\bibitem[Ra95]{Ra}
+T.~Ransford, \emph{Potential theory in the complex plane}, London Math. Soc. Student Texts, vol.~28, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[TT10]{TT}
+R.~Taylor and V.~Totik, \emph{Lebesgue constants for Leja points}, IMA J. Numer. Anal. \textbf{30} (2010), no.~2, 462--486.
+
+\bibitem[To23]{To}
+V.~Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J. Approx. Theory \textbf{287} (2023), Paper No.~105863.
+
+\bibitem[Ze72]{Ze}
+E.~Zeckendorf, \emph{Repr\'esentation des nombres naturels par une somme de nombres de Fibonacci ou de nombres de Lucas}, Bull. Soc. Roy. Sci. Li\`ege \textbf{41} (1972), 179--182.
+
+\end{thebibliography}
+
+\end{document}
