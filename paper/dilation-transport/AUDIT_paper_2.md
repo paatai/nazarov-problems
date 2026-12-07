@@ -3,7 +3,8 @@
 Referee: paper auditor 2 (independent of paper auditor 1). Audited version: `main.tex` md5 6f24414e7b71a8e40f8cc98910e6951e,
 `main.pdf` md5 a9f5bea754e6f686de9204cd40b48072 (15 pp.). Line numbers refer to `main.tex`.
 
-Status of this file: in progress (saved incrementally).
+Status of this file: complete. Verdict: **PASS WITH MINOR REVISIONS** (required changes R1–R3, optional O1–O5; see the
+last section).
 
 ---
 
@@ -366,3 +367,86 @@ Bob03, Bob07, Fra, Kla, Tsu, McC: PDFs/text extractions in /tmp, outside the rep
   `code/p7_check_output.txt`.
 
 ---
+
+## Verdict: **PASS WITH MINOR REVISIONS**
+
+### Per-item verdicts (`STATUS.md`, statements beyond the verified list)
+
+| Item | Statement | Verdict |
+|---|---|---|
+| 8 | Corollary 7.2 (product extension of Theorem 1.3; Knothe and Brenier plans) | VALID (optional O1, O5) |
+| 9 | Proposition 8.1 (sets P⁻¹(E) in ℝⁿ via Theorem 1.2 for μ∘P⁻¹) | VALID |
+| 10 | Proposition 8.2 (only affine increasing C² maps preserve the δ-property) | VALID (optional O2) |
+| 11 | Corollary 8.3 (details of the reduction to [BN, Lemma 3.3]) | VALID |
+| 1–7 | Remarks 4.2(b), 5.2(b)(c), sentence after §6, Remark 6.2, Remark 7.1, §7.3(a) (checked as written) | VALID (item 6 as numbers; optional O4) |
+
+Verified core: Theorem 1.2 with Lemmas 2.1–4.3, Propositions 4.4 and 5.1 and §6, and Theorem 1.3 with Steps 1–7 and §7.3(a),
+are correct as written (Part 3). Citations and quotations check against the sources (Part 6). The committed PDF is current,
+the metadata and author line are as required, the acknowledgment is the standard closing line, and `code/p7_check.py`
+reproduces its output (Part 7).
+
+### Required changes (minor; no statement or proof changes)
+
+**R1 (build warning).** In `main.tex`, line 422, replace `\begin{equation}\label{eq:HT}\tag{H$_T$}` by
+`\begin{equation*}\label{eq:HT}\tag{H$_T$}`, and line 424, replace `\end{equation}` by `\end{equation*}`. Reason: the current
+build gives, in every pdflatex pass, `pdfTeX warning (ext4): destination with the same identifier (name{equation.7.1}) has
+been already used, duplicate ignored`, and the link of "(7.1)" points to the (H_T) display. Tested on a scratch copy: after
+three passes the log has no warning of any kind, (H_T) gets its own anchor (`AMS.1`), (7.1) keeps `equation.7.1`, and the
+`pdftotext` output is identical to the committed PDF. Then rebuild (three passes, auxiliary files removed), replace
+`main.pdf` and update the md5 sums in `STATUS.md` line 28; the claim "no warnings" in `STATUS.md` line 24 is false for the
+audited version and becomes true after R1.
+
+**R2 (what Theorem 1.3 shows).** For the sets of Theorem 1.3, (1.4) itself holds (Theorem 1.1, and §7.3(a)); what fails is
+μ(A) ≥ φ_{0,δ}(μ(C)), i.e. (1.4) with μ(A_δ) replaced by μ(C), as Theorem 1.3 and §7.1 (lines 425–427) state correctly.
+Three sentences say more than this and, read literally, contradict Theorem 1.1:
+- (a) Line 35 (abstract), last sentence: replace "does not imply the sharp inequality: for the exponential measure on a
+  half-line and every $\delta\in(0,1)$ we construct sets that satisfy this information and violate the inequality." by
+  "does not imply the sharp inequality with $\mu(A_\delta)$ replaced by the measure of the source set $C$ of the plan, which
+  is the form these arguments would need: for the exponential measure on a half-line and every $\delta\in(0,1)$ we construct
+  sets $A\supset C$ and plans that satisfy this information, while $\mu(A)<\mu(C)^\delta$."
+- (b) Line 93: replace "and show that it does not imply \eqref{eq:main}." by "and show that it does not imply the inequality
+  $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$, which is what this argument would need in order to give \eqref{eq:main}."
+- (c) Line 494 (§7.3(a)), sentence right after "Thus Theorem~\ref{thm:P7} does not contradict \eqref{eq:main}.": replace
+  "It shows that \eqref{eq:HT} and log-concavity do not imply \eqref{eq:main}, and so" by "It shows that \eqref{eq:HT} and
+  log-concavity do not imply $\mu(A)\ge\varphi_{0,\delta}(\mu(C))$, and so".
+
+The sentence on line 126 ("no way of combining the times $t$ … can give (1.4) for κ = 0 from the information it uses") and
+line 514 are correct as they stand (the argument would reach (1.4) only through a bound in terms of μ(C)).
+
+**R3 (Remark 6.2, line 403).** Replace "for pairs of half-lines with a common endpoint at infinity, that is, through the
+inequalities" by "for pairs of intervals $(x,\beta),(y,\beta)$ or $(\alpha,x),(\alpha,y)$ that share an endpoint of
+$K=(\alpha,\beta)$, that is, through the inequalities". Reason: the remark is stated for a general open interval K, and its own
+example has K = (0,1), where these sets are bounded intervals with a common finite endpoint; "half-lines with a common
+endpoint at infinity" is correct only for K = ℝ. The display (6.1) and the rest of the remark are correct.
+
+### Optional improvements
+
+- **O1 (Corollary 7.2, lines 503, 505, 511).** (H_T) at line 421 is defined for C ⊂ K, A ⊂ K and T: C → K, with K the
+  supporting convex set of the measure. If the density q of λ is not positive on all of ℝ^{n−1}, then Ĉ = C×ℝ^{n−1} and
+  Â = A×ℝ^{n−1} are not subsets of the supporting set of μ̂. Let L be the interior of {q > 0} (open, convex, of full
+  λ-measure) and use Ĉ = C×L, Â = A×L and T̂ on (log m,0)×L (also in the display at line 505). Nothing else changes, and the
+  corollary is then literally an instance of (H_T), as used at lines 429 and 514 and in Problem 9.2.
+- **O2 (Proposition 8.2, line 549).** Define ω(L) with `\sup_{0\le s\le L}` instead of `\sup_{|s|\le L}`: only 0 ≤ s ≤ L is
+  used, and for s < 0 the point x′+s need not lie in U, since line 553 only requires [x′,x′+L] ⊂ U.
+- **O3 (§7.3(b), line 496).** "which are not transport segments of the plan" → "which in general are not transport segments
+  of the plan": when the point z* to which the plan sends both endpoints of a gap lies in the gap, the segments from the
+  endpoints to z* are transport segments and are among the anchored segments used.
+- **O4 (Remark 7.1, line 490).** The last sentence says the numbers "illustrate a proved statement". This is true for the
+  parameters of Theorem 1.3. For m = 0.3, τ = 0.002, Steps 2–6 still apply (they use only 0 < m ≤ 1/2 and τ > 0), but the
+  comparison of Step 7 needs 2δ(1−δ)m ≤ ε_δ/4 and gives nothing here (m e^{−τ}(δ+ε_δ) − (1−(1−m)^δ) ≈ −0.008), so
+  μ(A) < μ(C)^δ for these parameters is a numerical observation. Suggested ending: "The numbers for the parameters of
+  Theorem~\ref{thm:P7} illustrate a proved statement; for $m=0.3$ the properties of Steps 2--6 still hold, and the
+  inequality $\mu(A)<\mu(C)^\delta$ is a numerical observation. None of these numbers is used in the proof."
+- **O5 (proof of Corollary 7.2, line 511).** Two standard points are left tacit: λ has a log-concave density q by Borell's
+  theorem [Bor75]; and the uniqueness theorem of McCann is stated for convex functions on ℝⁿ, while Φ is defined on
+  (log m,0)×ℝ^{n−1}; Φ extends to a convex function on ℝⁿ (value +∞ for x < log m, the integral formula on [log m,0], and
+  Φ(0,y) for x > 0, since T is integrable at log m and T(0−) = 0) with the same gradient on (log m,0)×ℝ^{n−1}. One clause
+  each would make the proof self-contained.
+
+### Notes for the coordinator (not changes to the paper)
+
+- `STATUS.md` line 24 ("no warnings") is not true for the audited build; see R1.
+- Items 8–11 now have an independent derivation written before reading the paper's proofs (Part 1), all VALID, as
+  assigned in `STATUS.md` line 157 (items 1–7 are assigned to the other referee; I checked them as written, Part 4).
+- No file other than this report was written in the repository; scratch work is in `/tmp` (`audit2_build`, `audit2_p7`,
+  `audit2_src`).

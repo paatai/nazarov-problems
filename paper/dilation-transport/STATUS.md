@@ -155,3 +155,11 @@ are not used in any proof.
 ## Audits
 - 2026-12-07 03:08 PT: paper audit 1 (bc-d82308bc…) and paper audit 2 (bc-6c71997b…) launched (time box ~2.5 h, incremental saving). Blind checks of the
   statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1–7; audit 2 items 8–11.
+- 2026-12-07 03:34 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS**. Blind checks, derived before reading the proofs:
+  items 8 (Cor. 7.2), 9 (Prop. 8.1), 10 (Prop. 8.2), 11 (Cor. 8.3) VALID; items 1–7 checked as written VALID; core (Theorem 1.2 with its lemmas,
+  Theorem 1.3 with the scope remark) correct line by line; citations check; `p7_check.py` reproduces; PDF current; metadata fine. Required:
+  R1 (ll. 422, 424) use equation* for the (H_T) display — the build gives a pdfTeX duplicate-destination warning, so "no warnings" was false;
+  R2 (ll. 35, 93, 494) "violate the inequality" / "(H_T) does not imply (1.4)" read literally contradicts Theorem 1.1 — what fails is
+  μ(A) ≥ φ(μ(C)) (replacement text in the report); R3 (l. 403) "half-lines with a common endpoint at infinity" is wrong for bounded K.
+  Optional O1–O5. Paper audit 1 pending.
+
