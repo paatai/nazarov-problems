@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
-- convex-body-domination (N032): paper written (17 pp., 08:53 PT; 14 beyond-the-list items); paper audit 1 PASS WITH MINOR REVISIONS (09:24 PT; R1 Remark 4.11 hypothesis, R2 r, s ∈ [1,2] scope); audit 2 running (bc-b1440265…).
+- convex-body-domination (N032): paper (17 pp.): both paper audits PASS WITH MINOR REVISIONS; revised (round 1: Remark 4.11 hypothesis; r, s ∈ [1,2] scope; restated LL bound restricted to S, H; wording); re-reviews running.
 - lattice-lebesgue (N223): version 1 audited (round-1 re-reviews: R5 Example O not open; RR1 fixed); version 2 being written (bc-9a7fa86f…), then version-2 audits.
 
 ## Fourth wave (launched 09:10 PT) — closed

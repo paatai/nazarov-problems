@@ -208,8 +208,9 @@ using (1−θ)d > 1. Finally r^θt^{1−θ} ≥ (r + t^{1−θ})/2 for t ≥ r �
 
 Here is where both constraints on θ enter: θ > 1/2 makes the cost S₂ ≍ r finite and *linear* in r; θ < 1 − 1/d makes
 Σ_{t>r}Γ(t)^{−d} converge at the scale r^{1−d} (spread Γ(t) ≍ r^θ t^{1−θ} of the mixture of drift velocities). A constant
-drift (θ = 0) would give the same r^{1−d} but infinite cost; θ ≥ 1 − 1/d gives the wrong order (θ > 1: Γ bounded, back to
-diffusion; θ ∈ [1−1/d, 1]: the tail of the sum is ≫ r^{1−d}).
+drift (θ = 0) would give the same r^{1−d} but infinite cost; for θ ≥ 1 − 1/d the drift-only bound Σ_{t>r}Γ(t)^{−d}
+diverges and this argument gives nothing better than §4 (for θ > 1 the total drift displacement Γ(∞) ≍ r/(θ−1) is
+bounded, so one is back to spreading + diffusion).
 
 **Assembly.** By Lemmas 3, 4, 8 and ρ̃ ≤ 2ρ̄,
   E_{ρ̃⊗ρ̃}(1+λ)^{N_c} ≤ C₂ := 4(1 + λC₃/(1−q)),  E_{ρ̃⊗ρ̃}N_c(1+λ)^{N_c} ≤ M₀ := 4(1+λ)C₃ r^{1−d}/(1−q)².
@@ -238,7 +239,8 @@ All constants depend only on d, β, λ, α_d, a, b, c(β), i.e. on (d, β, law o
 - Uniformity in N comes from (i) defining the good path event E_a through sup over *all* n of the likelihood martingale
   (Doob), and (ii) all moment bounds being for the full collision count N_c ≥ N_c^{(N)}.
 - u^{1+d} is the natural ceiling of this method (deterministic removal of an initial segment + Talagrand): the
-  deterministic removal of the first r' steps costs ≥ c r', so r' ≲ u; afterwards the paths of any path measure are at time
+  deterministic removal of the first r' steps costs ≥ Dr' (the weights are only bounded below by e^{−D}), so r' ≤ u/D;
+  afterwards the paths of any path measure are at time
   j ≥ r' inside the ℓ¹-ball of radius j, so ‖p_j‖₂² ≥ |B_j|^{−1} ≥ c j^{−d} and E N_c ≥ c Σ_{j≥r'} j^{−d} ≳ u^{1−d}, i.e.
   u²/M₀ ≲ u^{1+d}. The matching lower bound (R−) is outside claims B1/B2 and was not examined here (B2's sentence
   "together with a matching lower bound … gives ≍" is a conditional remark).
