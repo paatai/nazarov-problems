@@ -876,7 +876,36 @@ Propositions~\ref{prop:P4} and~\ref{prop:P5} show, conditionally on~\eqref{eq:Z}
 
 \section{Numerical experiments}\label{sec:num}
 
-%%NUM%%
+The computations in this section are evidence only: they use floating point, a grid in place of $I$, and a local search. The script is \texttt{code/worst\_case.py}, and its output is \texttt{code/worst\_case.txt}.
+
+\emph{Method.} A configuration consists of centres $w_1,\dots,w_q$ with multiplicities $n_1,\dots,n_q$, $\sum_cn_c=n$. By Lemma~\ref{lem:poly}, applied at each centre, every element of
+\[
+V=\operatorname{span}\{T_j(2t-1)e^{iw_ct}:\ 1\le c\le q,\ 0\le j<n_c\}
+\]
+is a uniform limit on $I$ of sums in $\cE_n$, so ratios computed in $V$ are limits of ratios in $\cE_n$. We sample $t_i=(i+\frac12)/N$, $0\le i<N$, with $N=4000$, and let $E$ be a set of $\operatorname{round}(xN)$ grid points. Starting from a set $E$ and a point $t_*$, we alternate two steps, neither of which decreases the ratio: (1) for fixed $E$, maximize $\re P(t_*)$ over $P\in V$ subject to $|P(t_i)|\le1$ at the grid points outside $E$ (a second-order cone program); (2) replace $E$ by the grid points where $|P|$ is largest, and $t_*$ by the maximum point of $|P|$. The starting sets are an interval at the end of $I$, an interval at the centre, and a union of eight short intervals at random positions. We report the best ratio $R$ found and compare it with the polynomial value $T=T_{n-1}(\frac{1+x}{1-x})$ of Theorem~B.
+
+\emph{Sanity check.} For a single cluster ($q=1$, so that $V$ consists of the polynomials of degree less than $n$), $x=0.02$, $n=3,4,5,6$ and $N=3000$, the search returns $R/T\in[1.0000,1.0002]$; the excess over $1$ is a discretization effect.
+
+\emph{Families.} For $x\in\{0.01,0.04\}$ and $n\in\{4,6,8\}$ we scanned five families: (i) a cluster of multiplicity $n-1$ at $0$ and a simple frequency at $w$; (ii) clusters of multiplicities $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$ at $0$ and $w$; (iii) a cluster of multiplicity $n-2$ at $0$ and simple frequencies at $w$ and $2.3w$; (iv) arithmetic progressions $w\{0,1,\dots,n-1\}$ of simple frequencies; (v) fifteen random configurations of $n$ simple frequencies, uniform in $[0,s]$ with $s\in\{5,10,20,40,80\}$. In (i) and (ii) $w$ runs over $32$ values in $[2,200]$, in (iii) over $16$ of them, and in (iv) over $24$ values in $[\frac12,12]$. Table~\ref{tab:num} gives the largest value of $R/T$ in each family.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\hline
+& \multicolumn{3}{c}{$x=0.01$} & \multicolumn{3}{c}{$x=0.04$}\\
+family & $n=4$ & $n=6$ & $n=8$ & $n=4$ & $n=6$ & $n=8$\\
+\hline
+(i) cluster and outlier & 1.0947 & 1.1510 & 1.1177 & 1.0282 & 0.9963 & 0.9978\\
+(ii) two clusters & 0.9973 & 0.9973 & 0.9902 & 0.9914 & 0.9931 & 0.9776\\
+(iii) cluster and two outliers & 1.0683 & 1.1325 & 1.0749 & 0.9688 & 0.9787 & 0.9861\\
+(iv) arithmetic progressions & 0.9992 & 0.9981 & 0.9707 & 0.9974 & 0.9950 & 0.9704\\
+(v) random & 1.0411 & 0.9937 & 0.9787 & 0.9923 & 0.9840 & 0.9566\\
+\hline
+\end{tabular}
+\caption{Largest ratio $R/T$ found in each family, where $T=T_{n-1}(\frac{1+x}{1-x})$.}\label{tab:num}
+\end{table}
+
+%%LAT%%
 
 \section{The remaining gap}\label{sec:gap}
 

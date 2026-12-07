@@ -1,0 +1,7 @@
+Lam=pi/2, m=4, k=2: depth 10, tree value 0.10840734641020676154, closed form 0.10840734641020676154
+Lam=pi/2, m=9, k=1: depth 17, tree value 0.28761101961531014231, closed form 0.28761101961531014231
+Lam=pi/2, m=3, k=3: depth 9, tree value 0.029300953648673224109, closed form 0.029300953648673224109
+Lam=pi/2, m=5, k=4: depth 21, tree value 1.2375926344796368034, closed form 1.2375926344796368034
+Lam=2.0: m=7, k=2: closed form 0.208497377871, tree value 0.208497377871
+Lam=5.0: m=44, k=2: closed form 0.083752096446
+Lam=10.0: m=178, k=2: closed form 0.333359358737

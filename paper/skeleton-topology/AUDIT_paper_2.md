@@ -4,7 +4,7 @@ Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read).
 Version audited: `main.tex` md5 11120c1960adbe76502c982479e2b253 (971 lines), `main.pdf` md5 f76aa724740349c7c589cdb956309b3a (25 pp.).
 Date: 2026-12-07.
 
-Status of this file: FINAL (audit completed 2026-12-07, about 06:45 UTC). `main.tex` and `main.pdf` were unchanged during
+Status of this file: FINAL (audit completed 2026-12-07, about 06:40 UTC). `main.tex` and `main.pdf` were unchanged during
 the audit (md5 rechecked at the end). Scratch work: `/tmp/audit2_skel`, `/tmp/audit2_iva`; at most 2 cores used.
 
 ## Summary
@@ -35,8 +35,8 @@ stored outputs.
 Items I re-derived rather than only read are marked "re-derived".
 - **§2.** Lemma 2.2 (𝒫₁, ll. 248–254): the Borel–Cantelli statement is exactly the one proved in [Iva1, Proposition 4.1]
   (I checked the proof there: (N3) = [NSV07, Thm 1.4] applied to arcs of either orientation). The deduction that a gradient
-  curve through Q(0,2ⁿ) stays in Q(0,2ⁿ⁺¹) for n ≥ n₀ is correct. (F1)–(F5) match [Iva1, Prop. 4.1, Lemmas 7.1–7.5] word for
-  word in content; (F4) uses facts from the *proof* of [Iva1, Lemma 7.5(iii)], as the paper says. The description of 𝒫₀
+  curve through Q(0,2ⁿ) stays in Q(0,2ⁿ⁺¹) for n ≥ n₀ is correct. (F1)–(F5) agree in content with [Iva1, Prop. 4.1,
+  Lemmas 7.1–7.5]; (F4) uses facts from the *proof* of [Iva1, Lemma 7.5(iii)], as the paper says. The description of 𝒫₀
   at l. 242 matches [Iva1, §§4, 6, 7] (𝒫₀ = {f ∈ 𝒫 : deg < ∞}, 𝒫 = G ∩ (N2)). Lemma 2.3 is correct apart from the wording
   in R5.
 - **Theorem 1.4(a)** (re-derived): Lemma 3.1 is correct (basins meeting Q(0,2ⁿ) lie in Q(0,2ⁿ⁺³), so at most 4ⁿ⁺⁴/π of
@@ -73,8 +73,10 @@ Items I re-derived rather than only read are marked "re-derived".
   notation clash R6.
 - **§6 (explicit configurations).** I checked the following by hand or numerically:
   - Lemma 6.1 (symmetries) and Lemma 6.2 (triangle trapping).
-  - The wheel: critical points of U for zᴺ − 1, the |w| bounds, U(s₁) < 0 < U(s₃), and the wheel inequality for N = 4, 5, 6,
-    rerun in `constants.py`.
+  - The wheel (N ≥ 4): the shape of h(t) = t^{N−2}(N − t²), the critical points t₁ω, t₂ω (ωᴺ = −1) and t₃ω (ωᴺ = 1), the
+    |w| formulas and bounds, U(s₁) < 0, and U(s₃) > (N/2) log N − (N+1)/2 > 0. The last is analytic for all N ≥ 4 (log 4 >
+    5/4 plus monotonicity) and is also checked in ball arithmetic for N = 4, 5, 6 by `constants.py`. Degree 3 is supplied
+    by the hexagonal tiling, so "every d ≥ 3" in Theorem 1.6 is covered.
   - The monogon: z e^z, s = (1 − √5)/2, m = (1 + √5)/2, |w(s)| = (3 + √5)/2.
   - Square tiling: the bracket 1/(cosh π + 1) = 0.0794158 > 0.0159670, and the monotonicity of n cₙ.
   - Hexagonal tiling: 0.1864857 > 0.0058857, Σ n dₙ ≤ 0.0043902, and κ²(1 − 8S) > 2.

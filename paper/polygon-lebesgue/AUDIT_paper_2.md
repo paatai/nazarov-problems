@@ -5,6 +5,8 @@ Audited version: `main.tex` md5 53a871c29da705fddd0ffb13862d63a1 (945 lines), `m
 Report created 2026-12-07 05:59 UTC. Scratch work in `/tmp/pa2poly` only; at most 2 cores; no git write commands.
 Source of [NP]: `kkr.tex` fetched from the archive URL of the task; the 2022 URL redirects to the snapshot 20230322041041
 cited in the paper (md5 cb6810181e5f0008c6c37b22b01bcee4, 1573 lines). All "kkr.tex line" references below are to this file.
+Parts are numbered by the tasks of the assignment. The detailed checks (Parts 1, 3, 4, 5) come first, then my own derivations
+(Part 2), then the required changes and optional suggestions. Line numbers without a prefix refer to `main.tex`.
 
 ## Summary
 The paper answers two questions of Nazarov and Podkorytov [NP]. Theorem 1.3 gives
@@ -203,6 +205,53 @@ There are two inaccuracies. Line 722 has a wrong line range, which R2 fixes. Lin
   - the accuracy bounds 6·10⁻³, 2·10⁻¹², 10⁻⁷ and 4·10⁻⁷, and the 439685 values in 300 cases.
 - "About a minute on two processor cores" matches the measured 77 s.
 
+**Own experiment: a triangle with three quadratic-irrational slopes.** This is evidence only.
+- **Setup.**
+  - The triangle W has vertices (0, 0), (1, √2 − 1) and (x₂, φx₂), where φ = (1 + √5)/2, x₂ = (√2 − 1 − σ₃)/(φ − σ₃) ≈ 0.4878 and
+    σ₃ = 1 − √3.
+  - Its sides are: the bottom side of slope √2 − 1 (lower, ε = −1), the left side of slope φ (upper), and the right side of
+    slope 1 − √3 (upper, with ν = √2 − 1 − σ₃). All three slopes have bounded partial quotients, so μ = 2 and Theorem 1.6 predicts
+    L_λ/log²λ → 12/π³ = 0.3870.
+  - Control: the triangle with nearby rational slopes 2/5, 8/5 and −3/4 (same construction, exact rational arithmetic for the
+    lattice points and for ψ).
+- **Method** (script `/tmp/pa2poly/tri.py`, 2 cores).
+  - On a grid of Q = [−½, ½]² with oversampling 4 in each direction (midpoints in s), each s-row gets FFTs in m of the column
+    geometric sums (for D_λ) and of the boundary sums (for Φ = Σ ε_Γ B_Γ).
+  - D̃_λ is computed in closed form by integrating over the columns.
+  - ‖β_Γ‖₁ is a 1D Riemann sum with oversampling 64.
+- **Validation.**
+  - At λ = 50, the lattice-point count and D_λ, D̃_λ and Φ at 20 random points agree with direct lattice summation, adaptive
+    quadrature and direct boundary sums to within 4·10⁻¹³.
+  - Oversampling 8 instead of 4 changes all norms by at most 10⁻⁴ (λ ≤ 200 and λ = 1600).
+
+| λ | L_λ (irr.) | ∬\|D̃_λ\| | Σ_Γ‖β_Γ‖₁ | L_λ − ∬\|D̃_λ\| | L_λ − ∬\|D̃_λ\| − Σ‖β_Γ‖₁ | L_λ/log²λ | control: L_λ − ∬\|D̃_λ\| | control: L_λ − ∬\|D̃_λ\| − Σ‖β_Γ‖₁ |
+|---|---|---|---|---|---|---|---|---|
+| 50 | 7.5776 | 5.8491 | 3.6833 | 1.7285 | −1.9549 | 0.4951 | 1.6264 | −1.7348 |
+| 100 | 9.8494 | 7.4588 | 4.7117 | 2.3906 | −2.3211 | 0.4644 | 2.1280 | −1.8259 |
+| 200 | 12.4582 | 9.2544 | 5.8531 | 3.2038 | −2.6493 | 0.4438 | 2.6423 | −1.8195 |
+| 400 | 15.4432 | 11.2359 | 7.1046 | 4.2073 | −2.8973 | 0.4302 | 3.1746 | −1.7760 |
+| 800 | 18.7523 | 13.4034 | 8.5956 | 5.3489 | −3.2467 | 0.4197 | 3.6587 | −1.8221 |
+| 1600 | 22.3686 | 15.7569 | 10.1757 | 6.6117 | −3.5640 | 0.4110 | 4.1884 | −1.8911 |
+| 3200 | 26.3729 | 18.2963 | 11.9469 | 8.0766 | −3.8703 | 0.4049 | 4.7064 | −1.8911 |
+| 6400 | 30.6921 | 21.0216 | 13.9019 | 9.6705 | −4.2314 | 0.3996 | — | — |
+
+The full outputs are in `/tmp/pa2poly/tri_irr.txt` and `/tmp/pa2poly/tri_rat.txt`. The control's own L_λ are 7.4813 … 23.0144.
+
+**What the table shows.**
+- For the irrational triangle, the increments of L_λ − ∬|D̃_λ| per doubling of λ themselves increase (0.66, 0.81, 1.00, 1.14,
+  1.26, 1.47, 1.59), so the excess over ∬|D̃_λ| is of order log²λ.
+- For the control the increments stay at about 0.5 (linear in log λ), as Theorem 7.9 and Lemma 7.5(ii) predict for rational
+  sides.
+- The remainder L_λ − ∬|D̃_λ| − Σ_Γ‖β_Γ‖₁ in the formula of Theorem 7.9 changes by about −0.33 per doubling (≈ −0.47 log λ) for
+  the irrational triangle. For the control it stays at −1.8 ± 0.1. Both are far inside O(log^{3/2}λ).
+- The two halves of the argument behave the same way:
+  - ∬|Φ| − Σ‖β_Γ‖₁, the loss in Lemma 7.7, goes from −1.37 to −3.31;
+  - ∬|D̃_λ − Φ| − ∬|D̃_λ| − ∬|Φ|, the loss in Lemma 6.6, goes from −1.28 to −1.68 for 400 ≤ λ ≤ 6400.
+- L_λ/log²λ decreases to 0.3996 at λ = 6400, towards 12/π³ = 0.3870. Each ‖β_Γ‖₁ is (2/π³)log²λ + O(log λ): at λ = 6400 they are
+  5.07, 4.37 and 4.46, against (2/π³)log²6400 = 4.95.
+
+Conclusion: consistent with Theorem 7.9 and Theorem 1.6 at these λ; this is not a test of the asymptotic constants.
+
 ## Part 2(a). Own derivation of Proposition 4.1 for arbitrary phases and windows (written BEFORE reading the proof in §4)
 
 Read so far: §1–§3 and the statement of Proposition 4.1 (lines 1–308). Notation as in the paper: F_N(τ) = |sin πNτ / sin πτ|,
@@ -220,7 +269,7 @@ So assume log(1/c) < L. Also q = 2 is trivial (one peak, ‖P‖₁ = (1/4)‖F_
 so L² > 8.
 
 **Step 2 (windows).** ρ_k = c/(|k|L²) ≤ 1/16, I_k = [x_k − ρ_k, x_k + ρ_k]. Dyadic blocks B_m = {k ∈ K_q : 2^m ≤ |k| < 2^{m+1}}:
-two indices of B_m differ by less than 2^{m+2} < q·(something) and by (S_c) their points are c/2^{m+2}-separated. For j ≠ k:
+two distinct indices j, k of B_m satisfy 0 < |j − k| < min(q, 2^{m+2}), so by (S_c) their points are c/2^{m+2}-separated. For j ≠ k:
 ‖x_j − x_k‖ ≥ c/|j − k| ≥ c/(|j| + |k|).
 
 *Points inside a window.* If j ≠ k and ‖x_j − x_k‖ ≤ 2ρ_k, then |j − k| ≥ |k|L²/2, so |j| ≥ |k|(L²/2 − 1). An arc of length 4ρ_k

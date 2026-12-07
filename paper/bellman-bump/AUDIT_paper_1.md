@@ -273,7 +273,8 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
   - [NRV] is labelled "preprint (2013)" in the bibliography, but line 57 says "the preprint [NRV] proves it for the class of
     Young functions described in [NRV, Theorem 3.1]". That asserts the correctness of an unrefereed work, which the present
     paper did not verify; the paper itself corrects a slip in NRV §8, see Remark 6.2(1). Lerner's refereed [Ler22] (§6.3,
-    verified online) lists only the logarithmic case as confirmed and does not cite [NRV]. See R3.
+    verified online) says "This conjecture is still open. In the particular case when A(t) = t^p/log^{1+ε}(e+t) it was
+    confirmed in [2, 5, 6]", that is [CRV], Hytönen–Pérez (JMAA 2015) and [La], and does not cite [NRV] at all. See R3.
   - [Ler22] quote verified: arXiv:2008.05866, §6.3 "On the separated bump conjecture": "This conjecture is still open."
 - **Attribution of the problem.**
   - Correct: NRV §9, pp. 14–15, (27) and Remark 5.
@@ -367,6 +368,8 @@ Theorems 1.1 and 1.3 alone (K ≤ 1 + √3/2, with (b) when K > 1; line 110) is 
   bound B ≤ u in (a). The cycles give g(y) ≥ mη + g(R^m y) ≥ mη, which contradicts the finiteness of g(y); Lemma 2.2(iii) uses only
   B ≥ 0. So the theorems hold with (a) replaced by B ≥ 0. If the coordinator wants to state this, it should be recorded as a
   separate claim and checked.
+- **O7 (line 607, [LS]).** Lerner's bibliography in [Ler22] gives the page range "47–52" for Lacey–Spencer, Concr. Oper. 2 (2015),
+  no. 1. If the publisher's page confirms it, add "47--52"; Crossref has none, as STATUS.md notes.
 - **O6.** Once both paper audits accept Theorem 1.2, the abstract and §1.3 could lead with δ₁ < 4c/K. For K = 1 that is δ₁ < 4c,
   and Theorem 1.1 becomes the simpler special cycle. This is a presentation choice for the coordinator; the current layering
   (verified 2c first) is honest.
