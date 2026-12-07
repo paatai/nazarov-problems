@@ -106,3 +106,7 @@ evidence; none is used in a proof.
 
 ## Audits
 - None yet.
+- 2026-12-06 21:59 PT: paper audit 1 (bc-4a063836…) and paper audit 2 (bc-feae83e6…) launched (time box ~3 h, incremental saving). Blind checks of the statements
+  beyond the verified list: audit 1 re-derives item 2 (§6 for general polygons: Prop. 6.4, Lemmas 6.5, 6.6, Thm. 6.7) and Remark 5.2; audit 2 re-derives item 1
+  (Prop. 4.1 for arbitrary phases and windows), item 3 (all of §7, Theorem 1.6) and Remark 7.10, before reading the paper's proofs.
+

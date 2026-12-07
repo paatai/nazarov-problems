@@ -24,7 +24,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 - respectable-interior (N152): writer running (bc-e1dcad73…).
 - turan-small-sets (N234): writer running (bc-62c87a13…).
 - bellman-bump (N022): writer running (bc-7e40d906…).
-- polygon-lebesgue (N135, N136): writer running (bc-4d6c1e6f…).
+- polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2 running (bc-4a063836…, bc-feae83e6…).
 - skeleton-topology (N068): writer running (bc-54c1ba1f…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -72,7 +72,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
-  polygons) conditional on Theorem 2′ (hostile only). Paper writer running (bc-4d6c1e6f…).
+  polygons) conditional on Theorem 2′ (hostile only). Paper written (20 pp.); paper audits running.
 
 ## Eighth wave (launched 21:56 PT; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): bc-4252a46c…

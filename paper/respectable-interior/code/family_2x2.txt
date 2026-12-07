@@ -1,0 +1,4 @@
+p = 4; U = BNP weird function with a = 0.3, b = 0.38; grid M = 1024, polynomial degree < K = 96
+U: max|U^*U - I| = 2.2e-13
+U: max|A U^* - z Q| = 3.8e-14   (Theta_U = zQ is a dual extremal function, tr A = 1)
+U: h_asc = 0.982536   d_dual = 1.000000   d_primal = 1.001273   (1s)
