@@ -1,24 +1,29 @@
 # Constructor A — centers of a convex body and natural sizes (target centers-mean-width, P139-Q3)
 
 Mechanism: (i) for the mean width, monotonicity of support functions reduces the problem to the diameter bound; (ii) for the
-Steiner point, an exact cross-section formula (a layer-cake over normal angles in the 2-planes containing the width direction),
-followed by a one-dimensional comparison with the location of the longest chord. Notation as in NOTE.md §2. Tags: [proved]
-(full proof below, audit pending), [conditional on X], [numerical] (evidence only), [open]. "New" means: not found in NRY, MRTY,
-MTY or the openness block; no separate literature search was done by this constructor.
+Steiner point, an exact cross-section formula (a layer-cake over normal angles in the 2-planes containing the width direction)
+bounds ⟨s(K),u⟩ by the largest "peak time" T of the widths of the cross-sections; (iii) a Minkowski-combination volume lemma
+shows that the cross-sectional volume decays at most like (T − t)^{d−2} before T, which places the centroid at relative
+position ≥ T/d. Steps (ii) and (iii) are tight simultaneously on one explicit family (wedges). Notation as in NOTE.md §2.
+Tags: [proved] (full proof below, audit pending), [conditional on X], [numerical] (evidence only), [open]. "New" means: not found
+in NRY, MRTY, MTY or the openness block; no separate literature search was done by this constructor.
 
 ## 0. Summary of claims
 | id | statement | tag | new? |
 |---|---|---|---|
 | A1 | w̄(K) ≥ γ_d diam K | [proved] | classical-type, elementary |
-| A2 | M_d = D_d/γ_d; M_2 = π/12, M_3 = 2 − (2/3)√6 ≈ 0.3670068 | [proved] lower bound; upper bound [conditional on MRTY Thm 1.1] (unconditional for d = 2) | new as a statement (trivial corollary) |
-| A3 | (1/6)/γ_d ≤ M_d ≤ (d/(d+1))/γ_d, so M_d ≍ √d; M_d/√d → D_∞√(π/2) ≈ 0.252692 | [proved]; limit [conditional on MRTY and on D_d → D_∞ (MTY)] | new (trivial) |
+| A2 | M_d = D_d/γ_d; M_2 = π/12, M_3 = 2 − (2/3)√6 ≈ 0.3670068 | [proved] lower bound; upper bound [conditional on MRTY Thm 1.1] (unconditional for d = 2) | new as a statement (immediate corollary) |
+| A3 | (1/6)/γ_d ≤ M_d ≤ (d/(d+1))/γ_d, so M_d ≍ √d; M_d/√d → D_∞√(π/2) ≈ 0.252692 | [proved]; limit [conditional on MRTY and on D_d → D_∞ (MTY)] | new (immediate) |
 | A4 | circumradius 2D_d; L^p-mean widths D_d/γ_{d,p} (p > −1); no bound for w_min, inradius, V_k (k≥2), area, volume, p ≤ −1 | [proved] lower bounds / no-bound; upper bounds [conditional on MRTY] | partly in openness block |
 | A5 | exact limits of |c−c_∂|/w̄ in ℝ³: thin cone 1/6, thin double cone |2β−1|/6, thin tetrahedron 1/3, MRTY bodies 2D_3 | [proved] | new (elementary) |
-| B1 | Steiner cross-section formula (C5) | [proved] | new as far as we know |
+| B1 | Steiner cross-section formula (NOTE C5) and the antipodal-pairing bound | [proved] | new as far as we know |
 | B2 | d = 2: |⟨s−c,u⟩| < w(u)/2 and |⟨s−c_∂,u⟩| < w(u)/2, both sharp: S_2 = B_2 = 1/2 | [proved] | new as far as we know |
-| B3 | d ≥ 3: (d−1)/d ≤ S_d < d/(d+1) and (2d−3)/(2d−2) ≤ B_d ≤ 1 | [proved] | new as far as we know |
-| B4 | d ≥ 3, restricted classes: bodies of revolution about an axis parallel to u: sup = 1/2; bodies whose sections ⟂ u are axis-parallel boxes: sup = (d−1)/d | [proved] | new as far as we know |
-| B5 | conjecture S_d = (d−1)/d; smallest missing lemma (ML) | [open], [numerical] | — |
+| B3 | d ≥ 3, wedges: S_d ≥ (d−1)/d and B_d ≥ (2d−3)/(2d−2) | [proved] | new as far as we know |
+| B4 | bodies of revolution about an axis parallel to u: sup |⟨s−c,u⟩|/w_K(u) = 1/2 in every dimension | [proved] | new as far as we know |
+| B5 | volume lemma: w_L(ω) ≥ w_K(ω) for one ω ⟹ vol((1−λ)K+λL) ≥ (1−λ)^{n−1} vol K | [proved] | elementary; not searched |
+| B6 | **S_d = (d−1)/d for every d ≥ 2**, not attained; refined: ⟨s,u⟩ ≤ (1+T)/2, ⟨c,u⟩ ≥ T/d (relative positions) | [proved] | new as far as we know |
+| B7 | B_d < (d−1)/d + D_d (B_3 < 0.8502); unconditionally B_d ≤ 1 | [conditional on MRTY Thm 1.1, width form] | immediate |
+| B8 | B_d = (2d−3)/(2d−2) would follow from lemma MLB (c_∂ at relative position ≥ T/(2(d−1))); reduction proved, MLB open | [proved] reduction; MLB [open], [numerical] | — |
 
 ## 1. Verification of the known results used
 1.1 [numerical, re-computed] D_n by direct maximization over ℓ(t) = (1−t) + bt (code_A/constants.py, 30 digits):
@@ -43,7 +48,7 @@ Prop. 2.1 by the identity A(m) − A(hm)/A(h) = (V(a) − V(b))/(2A(h)) (checked
 the exact hypotheses of the cited KLS Corollary 2.4 against the original (lower semicontinuity / domain issues for functions on an
 open convex set). [numerical] 4000 random anisotropic polytopes in ℝ³: max |⟨c−c_∂,u⟩|/w(u) = 0.1271 < D_3 and
 max |c−c_∂|/w̄ = 0.2286 < 2D_3 (code_A/families3.py). Everything in §2 marked "conditional on MRTY" uses only the diameter bound
-|c(∂K) − c(K)| ≤ D_n diam K of MRTY Thm 1.1.
+|c(∂K) − c(K)| ≤ D_n diam K of MRTY Thm 1.1; B7 uses its width form.
 
 ## 2. Mean width and other sizes (Q1, Q2)
 **Lemma A1 [proved].** For every convex body K ⊂ ℝ^d: w̄(K) ≥ γ_d diam K, where γ_d = ∫|u_1|dσ = Γ(d/2)/(√πΓ((d+1)/2)).
@@ -85,14 +90,15 @@ density √(1+ε²)|S^{d−2}|(εx)^{d−2} and the base has area O(ε^{d−1}),
 |c − c_∂| → 1/(d(d+1)) > 0, while w_min, inradius ≤ 2ε, V_k(C_ε) → V_k(segment) = 0 for k ≥ 2 (continuity of V_k), and for
 p ≤ −1: w_{C_ε}(u) ≤ |u_1| + 2ε and ∫(|u_1| + 2ε)^p dσ → ∫|u_1|^p dσ = ∞ (monotone convergence), so w_p(C_ε) → 0. ∎
 
-**Proposition A5 (explicit families in ℝ³; limits of |c − c_∂|/w̄, w̄ → 1/2) [proved].**
+**Proposition A5 (explicit families in ℝ³; limits of |c − c_∂|/w̄, where w̄ → 1/2 in each case) [proved].**
 - thin cone (d = 3 case of A4(c)): |c−c_∂| → 1/12, ratio → 1/6;
 - thin double cone with apexes 0, e_1 and rim at x_1 = β: volume density ∝ (x/β)² on [0,β], ((1−x)/(1−β))² on [β,1], giving
   ⟨c,e_1⟩ = (2β+1)/4; lateral density ∝ x/β, (1−x)/(1−β), giving ⟨c_∂,e_1⟩ → (β+1)/3; ratio → |2β−1|/6 ≤ 1/6;
 - bodies symmetric about a point (cylinders, boxes, ellipsoids): c = c_∂, ratio 0;
-- thin tetrahedron T_ε = conv{(0,±ε,0), (1,0,0), (1,0,ε²)} = MRTY body with ℓ(t) = 1 − t: I_2/I_1 − I_1/I_0 = 1/2 − 1/3 = 1/6,
-  ratio → 1/3 (random tetrahedra reach only 0.2823, code_A/families3.py);
-- MRTY bodies with ℓ(t) = 1 + b*t... more precisely (1−t) + b*t: ratio → 2D_3 = 0.3670068 = M_3.
+- thin tetrahedron T_ε = conv{(0,±ε,0), (1,0,0), (1,0,ε²)}: its section at x_1 = t is [−ε(1−t), ε(1−t)] × [0, ε²t], so T_ε is the
+  MRTY body with ℓ(t) = 1 − t; I_2/I_1 − I_1/I_0 = 1/2 − 1/3 = 1/6, ratio → 1/3. [numerical] 0.2716431, 0.3267167, 0.3326672,
+  0.3332667 for ε = 10^{−1}, …, 10^{−4} (code_A/tetra_check.py); random tetrahedra reach only 0.2823 (code_A/families3.py);
+- MRTY bodies with ℓ(t) = (1 − t) + b*t, b* = (√3 − √2)/(2√2 − √3): ratio → 2D_3 = 0.3670068 = M_3 (Theorem A2).
 So, contrary to the suggested angle, cones and double cones are far from extremal; the extremal sequences are doubly degenerate
 ("flat needles": thickness ε, flatness ε²) and are the same as for the diameter problem.
 
@@ -132,10 +138,11 @@ computed from external angles (solid angles of normal cones) to 9 digits; for th
 ⟨s(K),e_1⟩ = 1/2 + (1/2π)∫_0^1 (arctan G'(x) − arctan g'(x)) dx.
 *Proof.* G_{e_2} = G and G_{−e_2} = −g in Theorem B1; Φ_2(a) + Φ_2(−b) = 1 + (arctan a − arctan b)/π. ∎
 
-**Lemma B1'' [proved] (antipodal pairing).** For every K as above,
-⟨s(K),e_1⟩ ≤ 1/2 + (1/2)∫_0^1 σ_{d−2}{ω : ∂_t w_{K_t}(ω) > 0} dt, where w_{K_t}(ω) = G_ω(t) + G_{−ω}(t) is the width of K_t.
-*Proof.* Average Theorem B1 over ω and −ω. If a + b ≤ 0 then Φ_d(a) + Φ_d(b) ≤ Φ_d(a) + Φ_d(−a) = 1; always Φ_d(a) + Φ_d(b) < 2.
-Apply with a = G_ω'(t), b = G_{−ω}'(t), a + b = ∂_t w_{K_t}(ω). ∎
+**Lemma B1'' [proved] (antipodal pairing).** For every K as above, with w_t(ω) := w_{K_t}(ω) = G_ω(t) + G_{−ω}(t),
+⟨s(K),e_1⟩ = ∫∫ ½(Φ_d(G_ω'(t)) + Φ_d(G_{−ω}'(t))) dt dσ_{d−2}(ω), and the integrand is ≤ 1/2 where ∂_t w_t(ω) ≤ 0 and < 1
+everywhere. Hence ⟨s(K),e_1⟩ ≤ 1/2 + (1/2)·(σ_{d−2} ⊗ dt)({(ω,t) : ∂_t w_t(ω) > 0}).
+*Proof.* Average Theorem B1 over ω and −ω (σ_{d−2} is invariant under ω ↦ −ω). If a + b ≤ 0 then Φ_d(a) + Φ_d(b) ≤
+Φ_d(a) + Φ_d(−a) = 1; always Φ_d(a) + Φ_d(b) < 2. Apply with a = G_ω'(t), b = G_{−ω}'(t), a + b = ∂_t w_t(ω). ∎
 
 ## 4. The plane: S_2 = B_2 = 1/2 (B2)
 **Theorem B2 [proved].** For every planar convex body K and unit vector u,
@@ -159,7 +166,8 @@ segment of length f(x_0) > 0) and K⁻ := K ∩ {x ≤ x_0}. The part ∂K ∩ {
 ∫_{∂K}(x − x_0/2) dH¹ ≥ ∫_{∂K∩{x<x_0}}(x − x_0/2) dH¹ + (x_0/2) f(x_0) = ∫_{∂K⁻}(x − x_0/2) dH¹,
 because ∂K⁻ is the union of the closure of ∂K ∩ {x < x_0} and E. It remains to prove:
 (★) if Q is a planar convex body projecting onto [0,b] whose chord-length function is nondecreasing, then ∫_{∂Q}(x − b/2)dH¹ ≥ 0.
-By scaling b = 1. Let Q = {0 ≤ x ≤ 1, g ≤ y ≤ G}, f = G − g nondecreasing, ρ := √(1+G'²) + √(1+g'²) (right derivatives). The
+The similarity (x,y) ↦ (x,y)/b preserves the hypothesis and multiplies the integral by b^{−2}, so we may assume b = 1. Let
+Q = {0 ≤ x ≤ 1, g ≤ y ≤ G}, f = G − g nondecreasing, ρ := √(1+G'²) + √(1+g'²) (right derivatives). The
 boundary consists of the vertical sides of lengths f(0), f(1) and the two graphs, so
 T := ∫_{∂Q}(x − 1/2) dH¹ = (f(1) − f(0))/2 + ∫_0^1 (t − 1/2) ρ(t) dt.
 Since a ↦ √(1+a²) is 1-Lipschitz, G' is nonincreasing and g' nondecreasing: for s < t,
@@ -186,12 +194,13 @@ Remarks. (1) Consequently |s(K) − c(K)| < diam K/2 and |s(K) − c(∂K)| < di
 extremal sequences above have diam → ∞ relative to the width). (2) Together with NRY (1/6 for (c, c_∂)), all three pairs of the
 centers c(K), c(∂K), s(K) of planar bodies now have sharp width constants: 1/6, 1/2, 1/2.
 
-## 5. Dimensions d ≥ 3 (B3, B4)
+## 5. Dimensions d ≥ 3: lower bounds and a restricted class (B3, B4)
 **Wedges.** W(L,a,τ) = {x ∈ ℝ^d : 0 ≤ x_1 ≤ 1, |x_2| ≤ L + a x_1, |x_j| ≤ τ(1 − x_1) (3 ≤ j ≤ d)}, width 1 in direction e_1.
 Its sections are K_t = [−(L+at), L+at] × [−τ(1−t), τ(1−t)]^{d−2}, so G_ω(t) = (L+at)|ω_2| + τ(1−t)Σ_{j≥3}|ω_j| and
-G_ω' ≡ a|ω_2| − τΣ_{j≥3}|ω_j| =: g(ω).
+G_ω' ≡ a|ω_2| − τΣ_{j≥3}|ω_j| =: g(ω). W(L,a,τ) = conv(P_0 × {0} ∪ P_1 × {1}) with P_0 the box [−L,L] × [−τ,τ]^{d−2} and P_1
+the segment [−(L+a), L+a] × {0}.
 
-**Proposition B3 [proved].** S_d ≥ (d−1)/d and B_d ≥ (2d−3)/(2d−2) for d ≥ 3; and S_d < d/(d+1), B_d ≤ 1.
+**Proposition B3 [proved].** S_d ≥ (d−1)/d and B_d ≥ (2d−3)/(2d−2) for d ≥ 3.
 *Proof.* By Theorem B1, s_x = ∫Φ_d(g(ω))dσ_{d−2}. If a → ∞ and a/τ → ∞ then g(ω) → +∞ for every ω with ω_2 ≠ 0 (σ-a.e.),
 so s_x → 1 by dominated convergence.
 Centroid: A(t) = 2(L+at)(2τ(1−t))^{d−2}, so c_x = ∫t(L+at)(1−t)^{d−2}dt / ∫(L+at)(1−t)^{d−2}dt → ∫t(1−t)^{d−2}/∫(1−t)^{d−2}
@@ -200,37 +209,114 @@ Boundary centroid: the facets are the back facet x_1 = 0 (area 2L(2τ)^{d−2}, 
 area √(1+τ²)∫_0^1 2(L+at)(2τ(1−t))^{d−3}dt with x_1-centroid → ∫t(1−t)^{d−3}/∫(1−t)^{d−3} = 1/(d−1) as a/L → 0; the two facets
 x_2 = ±(L + ax_1), each of area √(1+a²)(2τ)^{d−2}/(d−1); the set x_1 = 1 is (d−2)-dimensional. As τ → ∞ and a/L → 0 the total
 area of the 2(d−2) slanted facets is 2L(2τ)^{d−2}(1 + o(1)) (equal to the back facet), and the facets x_2 = ±(L + ax_1) are
-o(L τ^{d−2}). So c_∂x → (1/2)·0 + (1/2)·1/(d−1). With τ = k, a = k², L = k³: s_x − c_∂x → 1 − 1/(2(d−1)).
-Upper bounds: s(K) ∈ int K for a body (Schneider §1.7), so 0 < s_x < 1; c_x ≥ 1/(d+1) (Minkowski–Radon) and c_∂x > 0. ∎
+o(L τ^{d−2}). So c_∂x → (1/2)·0 + (1/2)·1/(d−1). With τ = k, a = k², L = k³: s_x − c_∂x → 1 − 1/(2(d−1)). ∎
 [numerical] d = 3, exact closed forms (checked against the polytope code to 10 digits): s_x − c_x = 0.585, 0.6584, 0.66584,
 0.666584, 0.6666616 for k = 10,…,10^6 (τ = 1, a = k, L = k²); s_x − c_∂x = 0.6739, 0.74238, 0.749239, 0.749924, 0.7499924 for
 k = 10,…,10^5 (τ = k, a = k², L = k³) (code_A/steiner3.py). Random multi-scale prismatoids conv(P_0×{0}, P_1×{1}) (6000) reach
-only 0.519 and 0.498: the near-extremal bodies are three-scale degenerate.
+only 0.519 and 0.498: the near-extremal bodies are three-scale degenerate. Differential evolution over prismatoids with
+rotated rectangles P_0, P_1 (8 parameters) reaches max(s_x − c_x) = 0.664626 < 2/3 at a wedge-like configuration; over pairs of
+triangles 0.624511 (code_A/prism_test.py).
 
-**Proposition B4 [proved] (two classes where the method closes).** Let K ⊂ ℝ^d project onto [0,1] along e_1.
-(a) If every section K_t is a (d−1)-ball centred on the x_1-axis (body of revolution), then |s_x − c_x| < 1/2, sharp.
-(b) If every section is an axis-parallel box ∏_{j=2}^d [b_j(t), a_j(t)] (a_j concave, b_j convex), then s_x − c_x < (d−1)/d, sharp
-(the wedges belong to this class).
-*Proof.* (a) Sections B(0, r(t)), r concave; G_ω = r for all ω. With x_0 = sup{r'_+ > 0}: Φ_d(r') < 1 on (0,x_0) and ≤ 1/2 on
-(x_0,1), so s_x ≤ (1+x_0)/2 (strict if x_0 > 0); A = c r^{d−1} is nondecreasing on [0,x_0], so c_x ≥ x_0/2 as in Theorem B2, Step 2.
-Sharpness: r(t) = R(1+δt) with Rδ → ∞, δ → 0 gives s_x = Φ_d(Rδ) → 1, c_x → 1/2. The reverse inequality follows by reflection.
-(b) Let ℓ_j = a_j − b_j (concave, ≥ 0), T_j = sup{(ℓ_j)'_+ > 0}, T = max_j T_j = T_{j*}. For t > T every ℓ_j' ≤ 0, so
-∂_t w_{K_t}(ω) = Σ_j ℓ_j'(t)|ω_j| ≤ 0 for all ω, and Lemma B1'' gives s_x ≤ (1+T)/2 (strict if T > 0; the pair average is < 1
-everywhere). A(t) = ℓ_{j*}(t)·B(t) with B = ∏_{j≠j*}ℓ_j, and B^{1/(d−2)} is concave (geometric means of nonnegative concave
-functions are concave). On [0,T], ℓ_{j*} is nondecreasing, so by Chebyshev's inequality the centroid of A|_{[0,T]} is at least that of
-B|_{[0,T]}, which is ≥ T/d by the one-dimensional Minkowski–Radon bound (a function on [0,T] whose (d−2)-th root is concave has
-centroid ≥ T/d, equality for (T−t)^{d−2}); the part of A on [T,1] has centroid ≥ T. Hence c_x ≥ T/d and
-s_x − c_x < (1+T)/2 − T/d ≤ (d−1)/d (the middle expression is increasing in T because d ≥ 2). Sharpness: wedges. ∎
-(For (b) the one-dimensional bound: if φ ≥ 0 on [0,T] with φ^{1/k} concave, then ∫tφ ≥ (T/(k+2))∫φ; proof: φ^{1/k} ≥ its value
-times the linear function vanishing at T on the right of any point… we use the standard fact that the centroid of an
-(1/k)-concave density on [0,T] is ≥ T/(k+2), Grünbaum/Minkowski–Radon in dimension k+1 applied to the body of revolution with
-sections of volume φ(t).)
+**Proposition B4 [proved] (bodies of revolution).** If K ⊂ ℝ^d projects onto [0,1] along e_1 and every section K_t is a
+(d−1)-ball centred on the x_1-axis, then |s_x − c_x| < 1/2, and 1/2 is sharp in this class for every d ≥ 2.
+*Proof.* Sections B(0, r(t)), r concave; G_ω = r for all ω. With x_0 = sup{r'_+ > 0}: Φ_d(r') < 1 on (0,x_0) and ≤ 1/2 on
+(x_0,1), so s_x ≤ (1+x_0)/2 (strict if x_0 > 0); A = c r^{d−1} is nondecreasing on [0,x_0], so c_x ≥ x_0/2 as in Theorem B2, Step 2;
+if x_0 = 0, s_x ≤ 1/2 < 1/2 + c_x. Sharpness: r(t) = R(1+δt) with Rδ → ∞, δ → 0 gives s_x = Φ_d(Rδ) → 1, c_x → 1/2. The
+reverse inequality follows by the reflection t ↦ 1 − t. ∎
+(An earlier version of this section treated bodies with axis-parallel box sections; that case is contained in Theorem B6.)
 
-## 6. What remains open (B5)
-**Conjecture.** S_d = (d−1)/d for all d ≥ 2 (proved for d = 2; for d ≥ 3 true on the classes of Proposition B4).
-**Smallest missing lemma (ML).** For every convex body K ⊂ ℝ^d projecting onto [0,1] along e_1,
-c_x(K) ≥ (1/2)∫_0^1 p(t) dt − (d−2)/(2d), p(t) := σ_{d−2}{ω : ∂_t w_{K_t}(ω) > 0}.
-ML and Lemma B1'' give S_d ≤ (d−1)/d. ML holds for d = 2 (Theorem B2, Step 2), for bodies of revolution and for box sections
-(Proposition B4), and is tight on the wedges (p → 1, c_x → 1/d). The obstruction to a general proof: p(t) only sees σ-measure,
-while the volume profile A(t) is governed by the surface area measure of K_t, which may concentrate on a σ-small set of directions
-(in the wedge, the 2(d−2) directions ±e_j, j ≥ 3, carry the shrinking).
+## 6. The sharp constant S_d = (d−1)/d (B5, B6)
+**Lemma B5 [proved] (volume of a Minkowski combination).** Let K, L ⊂ ℝ^n (n ≥ 1) be compact convex sets and suppose
+w_L(ω) ≥ w_K(ω) for some unit vector ω. Then vol_n((1−λ)K + λL) ≥ (1−λ)^{n−1} vol_n(K) for every λ ∈ [0,1].
+*Proof.* If vol_n K = 0 there is nothing to prove. Otherwise w_K(ω) > 0, so w_L(ω) > 0 and there are y, x ∈ L with
+⟨x − y, ω⟩ = w_L(ω). Put v = (x − y)/|x − y|; then ⟨v, ω⟩ > 0 and |x − y| = w_L(ω)/⟨v,ω⟩. Let ℓ_K(v) be the length of a longest
+chord of K parallel to v (it exists by compactness), say q − p = ℓ_K(v)v with p, q ∈ K. Then w_K(ω) ≥ ⟨q − p, ω⟩ = ℓ_K(v)⟨v,ω⟩,
+hence |x − y| ≥ w_K(ω)/⟨v,ω⟩ ≥ ℓ_K(v). By Fubini over the projection K|v^⊥ (each fibre is a chord of length ≤ ℓ_K(v)),
+vol_n K ≤ ℓ_K(v) vol_{n−1}(K|v^⊥) ≤ |x − y| vol_{n−1}(K|v^⊥).
+Now (1−λ)K + λL ⊇ (1−λ)K + λ[y,x] = λy + ((1−λ)K + [0, λ(x−y)]). For a compact convex M and a vector z,
+vol_n(M + [0,z]) = vol_n M + |z| vol_{n−1}(M|z^⊥) (each fibre of M in direction z is an interval and is lengthened by |z|).
+With M = (1−λ)K and z = λ(x − y):
+vol_n((1−λ)K + λL) ≥ (1−λ)^n vol_n K + λ(1−λ)^{n−1}|x − y| vol_{n−1}(K|v^⊥) ≥ (1−λ)^n vol_n K + λ(1−λ)^{n−1} vol_n K
+= (1−λ)^{n−1} vol_n K. ∎
+Equality holds for all λ when K is the unit cube and L = [0, e_1]. For n = 2, expanding
+A((1−λ)K + λL) = (1−λ)²A(K) + 2λ(1−λ)V(K,L) + λ²A(L), the lemma is equivalent to the mixed-area inequality
+V(K,L) ≥ A(K)/2 whenever some width of L is at least the corresponding width of K.
+[numerical] Worst cases (L rescaled so that max_ω w_L(ω)/w_K(ω) = 1 on a dense sample of directions; random K, L including
+segments and triangles): min vol((1−λ)K + λL)/((1−λ)^{n−1}vol K) = 1.0033 for n = 2 (3000 pairs) and 1.0616 for n = 3 (600 pairs),
+λ ∈ {0.1, …, 0.99} (code_A/peak_test.py).
+
+**Peak times.** Let K be as in §3 (projection [0,1] along e_1) and w_t(ω) = w_{K_t}(ω), ω ∈ S^{d−2}. For each ω the function
+t ↦ w_t(ω) is concave and continuous on [0,1] (G_{±ω} are concave, and upper semicontinuous by closedness of K, hence continuous
+on the closed interval). Let τ(ω) ∈ [0,1] be its smallest maximizer and T := sup_ω τ(ω) ∈ [0,1] (the largest peak time). Two
+facts about a concave continuous function with smallest maximizer τ: it is strictly increasing on [0, τ], and every derivative
+that exists at a point t > τ is ≤ 0 (the left derivative at t is ≤ (w_t − w_τ)/(t − τ) ≤ 0). Consequently:
+(P1) for every ω and every t > T at which ∂_t w_t(ω) exists, ∂_t w_t(ω) ≤ 0;
+(P2) for 0 ≤ s < r < T there is ω with w_r(ω) > w_s(ω) (take ω with τ(ω) > r).
+
+**Theorem B6 [proved].** For every convex body K ⊂ ℝ^d, d ≥ 2, and every unit vector u,
+|⟨s(K) − c(K), u⟩| < ((d−1)/d) w_K(u).
+With Proposition B3 (d ≥ 3) and Theorem B2 (d = 2): **S_d = (d−1)/d for every d ≥ 2**, and the supremum is not attained.
+More precisely, if u = e_1 and K projects onto [0,1], then s_x ≤ (1+T)/2 (strictly if T > 0) and c_x ≥ T/d.
+
+*Proof.* Both points are equivariant under similarities, so we may assume u = e_1 and that K projects onto [0,1]; replacing
+u by −u gives the absolute value.
+Step 1 (Steiner point): s_x ≤ (1 + T)/2, strictly if T > 0. By (P1) the set {(ω,t) : ∂_t w_t(ω) > 0} is contained in
+S^{d−2} × [0,T], so Lemma B1'' gives s_x ≤ 1/2 + T/2. If T > 0 and that set is null, Lemma B1'' gives s_x ≤ 1/2 < (1+T)/2; if it
+has positive measure, the strict pointwise bound (integrand < 1 there) makes the inequality strict.
+Step 2 (volume profile): A(t) := vol_{d−1}(K_t) satisfies A(t) ≥ ((T − t)/(T − s))^{d−2} A(s) for 0 ≤ s < t < T; that is,
+A(t)/(T − t)^{d−2} is nondecreasing on [0,T). Indeed, for r ∈ (t,T) put λ = (t − s)/(r − s). By convexity of K,
+K_t ⊇ (1−λ)K_s + λK_r; by (P2) some width of K_r exceeds the corresponding width of K_s, so Lemma B5 in e_1^⊥ (n = d − 1) gives
+A(t) ≥ (1−λ)^{d−2}A(s) = ((r − t)/(r − s))^{d−2}A(s). Let r ↑ T.
+Step 3 (centroid): c_x ≥ T/d. This is trivial if T = 0. If T > 0, write A(t) = (T − t)^{d−2}m(t) on [0,T) with m nondecreasing
+(Step 2). Chebyshev's integral inequality (for a probability measure μ and nondecreasing f, g: ∫fg dμ ≥ ∫f dμ ∫g dμ), applied with
+μ ∝ (T − t)^{d−2}dt on [0,T], f(t) = t and g = min(m, M), and then M → ∞ by monotone convergence, gives
+∫_0^T tA dt ≥ (∫_0^T t(T−t)^{d−2}dt / ∫_0^T (T−t)^{d−2}dt) ∫_0^T A dt = (T/d)∫_0^T A dt.
+Moreover ∫_T^1 tA dt ≥ T∫_T^1 A dt ≥ (T/d)∫_T^1 A dt. Adding, c_x = ∫_0^1 tA / ∫_0^1 A ≥ T/d.
+Step 4 (conclusion). s_x − c_x ≤ (1+T)/2 − T/d = 1/2 + (d−2)T/(2d) ≤ (d−1)/d. The inequality is strict: if T > 0 by Step 1; if
+T = 0 then s_x ≤ 1/2 and c_x > 0 (c(K) is an interior point), so s_x − c_x < 1/2 ≤ (d−1)/d. ∎
+
+Remarks. (1) For d = 2, T is the point x_0 of Theorem B2 (the smallest maximizer of the chord length), and Steps 1–3 reduce to
+Theorem B2, Steps 1–2. (2) The wedges of §5 satisfy T = 1, s_x → 1 and c_x → 1/d: both steps are asymptotically tight on the same
+sequence, and Lemma B5 is asymptotically an equality there (box versus segment parallel to an edge). (3) The centroid bound
+c_x ≥ max(T/d, 1/(d+1)) is a one-sided strengthening of the Minkowski–Radon bound for bodies whose sections grow in some direction
+up to time T; the planar bound c_x ≥ x_0/2 does not extend to c_x ≥ T/2 when d ≥ 3 (wedges). (4) The bound of Step 1 uses only
+the set of growing directions, but the theorem needs the volume information of Step 2 as well; neither half alone gives (d−1)/d.
+[numerical] 150 random multi-scale polytopes in ℝ³ (5–11 vertices, coordinate scales e^{±3}; T computed exactly at the vertex
+levels, 4000 directions): min(c_x − T/3) = 0.109, min((1+T)/2 − s_x) = 0.050, A(t)/(T − t) nondecreasing on a 400-point grid,
+max(s_x − c_x − 1/2 − T/6) = −0.262 (code_A/peak_test.py). For prismatoids conv(P_0 × {0} ∪ P_1 × {1}) in ℝ³ the bound
+c_x ≥ p/2 − 1/6, p = σ_1{ω : w_{P_1}(ω) > w_{P_0}(ω)}, which is what Lemma B1'' needs, has minimal slack 0.00175 under differential
+evolution over rotated rectangles (0.0478 over triangle pairs, 0.0439 over triangle/segment pairs), approached at wedge-like
+configurations (code_A/ml_adversarial.py).
+
+## 7. What remains open: the pair (Steiner point, boundary centroid) for d ≥ 3 (B7, B8)
+**Proposition B7 [conditional on MRTY Thm 1.1, width form].** B_d < (d−1)/d + D_d; in particular B_3 < 2/3 + 0.18351 = 0.85017.
+*Proof.* |⟨s − c_∂, u⟩| ≤ |⟨s − c, u⟩| + |⟨c − c_∂, u⟩| < ((d−1)/d) w_K(u) + D_d w_K(u) by Theorem B6 and MRTY. ∎
+Unconditionally B_d ≤ 1 (s and c_∂ lie in the slab of width w_K(u)). Together with Proposition B3:
+(2d−3)/(2d−2) ≤ B_d ≤ min(1, (d−1)/d + D_d), e.g. 0.75 ≤ B_3 ≤ 0.8502.
+
+**Lemma B8 [proved] (reduction).** Let K project onto [0,1] along e_1, with largest peak time T > 0, and let 0 ≤ β ≤ T. Then
+∫_{∂K}(x_1 − β) dH^{d−1} ≥ ∫_{∂Q}(x_1 − β) dH^{d−1}, where Q := K ∩ {x_1 ≤ T}. The body Q has the same sections as K over [0,T]
+and, after the similarity x ↦ x/T, largest peak time 1.
+*Proof.* Orthogonal projection along e_1 onto {x_1 = T} is 1-Lipschitz and maps ∂K ∩ {x_1 ≥ T} onto a set containing K_T (the
+ray from a point of K_T in direction e_1 leaves K at a point of ∂K with x_1 ≥ T). So H^{d−1}(∂K ∩ {x_1 ≥ T}) ≥ vol_{d−1}(K_T), and
+x_1 − β ≥ T − β ≥ 0 there. Hence ∫_{∂K ∩ {x_1 ≥ T}}(x_1 − β) ≥ (T − β)vol_{d−1}(K_T) = ∫_{K_T}(x_1 − β). Since ∂Q is the union of
+the closure of ∂K ∩ {x_1 < T} and the facet K_T (if T = 1, Q = K), the inequality follows. The sections of Q over [0,T] are those
+of K, so the peak times of Q are those of K (all ≤ T), and (P2) holds on [0,T). ∎
+
+**Missing lemma MLB [open].** If K ⊂ ℝ^d projects onto [0,1] along e_1 and for all 0 ≤ s < r < 1 some width of K_r exceeds the
+corresponding width of K_s (equivalently, T = 1), then ⟨c(∂K), e_1⟩ ≥ 1/(2(d−1)).
+By Lemma B8 with β = T/(2(d−1)) and scaling, MLB gives c_∂x ≥ T/(2(d−1)) for every K; with Step 1 of Theorem B6,
+s_x − c_∂x < (1+T)/2 − T/(2(d−1)) ≤ (2d−3)/(2d−2), i.e. B_d = (2d−3)/(2d−2) (B_3 = 3/4) by Proposition B3.
+Evidence. (a) d = 2: MLB is (★) in Theorem B2, Step 3 (T = 1 means that the chord length is nondecreasing). (b) MLB is tight:
+the wedges have T = 1 and c_∂x → 1/(2(d−1)). (c) [numerical] d = 3: 150 random polytopes give min(c_∂x − T/4) = 0.1515; differential
+evolution over prismatoids with rotated rectangles or segments and some dominating width gives min(c_∂x − 1/4) = 0.000066, at a
+wedge-like configuration (code_A/bc_test.py). (d) The disk-to-segment prismatoids conv(D_R × {0} ∪ [−κR, κR]e_2 × {1}) have T = 1
+for κ > 1; as R → ∞ and then κ ↓ 1, c_∂x → (π + 2)/(6π) ≈ 0.27277 (lateral density ≈ R²[(2π − 4)(1 − t) + 4t], back facet πR²;
+[numerical] 0.272882 for κ = 1.001, R = 10^4, D_R replaced by a regular 400-gon). So the constant 1/4 is not approached by round
+cross-sections.
+Obstruction. The lateral area density is λ(t) = ∫√(1 + (∂_t h_{K_t}(ν))²) dS_{K_t}(ν) (S_{K_t} the surface area measure of K_t in
+e_1^⊥), while Step 2 of Theorem B6 controls only the volume profile. For d = 2 the proof of (★) used that λ − ∂_t(chord length)
+is nondecreasing; for d ≥ 3 the analogous quantity ∫(√(1+v²) − v) dS_{K_t} has a nondecreasing integrand (v = ∂_t h_{K_t} is
+nonincreasing in t), but the measure S_{K_t} moves with t, and no monotonicity is available.
+
+Not attacked: Q4 of NOTE.md (diameter and mean-width normalizations of the Steiner pairs; centroid versus circumcenter in ℝ^d).

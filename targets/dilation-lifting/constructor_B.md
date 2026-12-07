@@ -5,7 +5,7 @@ Author: Curated by Paata Ivanisvili. Second pass, 2026-12-07 (started 16:16 UTC)
 subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. 31 (2004) 327–335 (Theorem 2,
 checked in a copy in /tmp). Code: `code_B/` (Python, numpy/scipy; LP solver HiGHS through `scipy.optimize.linprog`).
 
-STATUS: DRAFT 2 (17:10 UTC). Sections 1–5 written; §6 (numerics) partly; §7 open.
+STATUS: DRAFT 3 (17:25 UTC). §§1–6 written (Theorem 3.3 added); §7 being expanded.
 
 ## 0. Summary
 
@@ -276,10 +276,27 @@ the other (finitely many columns, heuristic pricing), so it is neither an upper 
 | κ = ½ model, density 1 − x/2 on (0,2), b = 1 | 0.5 | 0.25 | 0.5625 | — | G^δ = 0.5 (Prop. 3.2) | 0.5343144 (−2.8e−2) |
 
 (Margins vs target in parentheses.) Readings: [numerical] the hostile counterexamples to Lemma M′ are not obstructions for
-(Mix⁺) — the monotone part does almost all the work there (for CE2, val ≈ 1 − δμ(J)). [numerical] Without the monotone part, at
-small δ, the best decomposition found stays below the target on both counterexamples; the margins are tiny and not certified.
-[numerical] κ = ½: the monotone part lifts val above G^δ, but not to the target. The dual vector of this LP has a large spike
-in the last cell before b (it pays for (D2) where p is smallest) and a decreasing profile on (0, 0.95).
+(Mix⁺): for CE1 the density is nondecreasing on J, so Fact 1.2 alone gives (BG_κ) [proved]; for CE2 it is nondecreasing on
+(−∞,0) and almost constant on (0, 0.01), and the LP value is ≈ 1 − δμ(J). [numerical] Without the monotone part, at small δ,
+the best decomposition found stays below the target on both counterexamples; the margins are tiny and not certified (the
+cutting-plane certification below did not converge for CE2: δ = 0.01 makes the (LC) constraints of pieces with minute right
+mass binding at many scales).
+
+Certified upper bounds at the κ-models (`code_B/certify.py`; cutting planes with the complete pricing of Prop. 2.4: after each
+LP solve, the dual f = y + 1_{[b,c)} is tested against all log-affine segment pieces on a grid in (s, t, a) — about 120 × 120 ×
+121 points, s and t also at all cell edges, |a| up to 3000 — followed by Nelder–Mead refinement; violated pieces become
+columns). U = ∫ f dμ + max(0, −min slack) is an upper bound for Φ⁺ as soon as (D1) holds for all (s,t,a); (D2), (D3) hold
+exactly (checked). L is the cellwise LP value (evidence for the true Φ⁺ from below).
+
+| model | b | δ | target φ_κ(G) | G^δ | L | U | U − target |
+|---|---|---|---|---|---|---|---|
+| κ = ½ (n = 2), (0,2) | 1 | 0.5 | 0.5625 | 0.5 | 0.53454 | 0.53526 | −2.7e−2 |
+| κ = ⅓ (n = 3), (0,3) | 1.5 | 0.5 | 0.421875 | 0.35355 | 0.37619 | 0.37745 | −4.4e−2 |
+
+[numerical] So at the cone configurations for n = 2, 3 the best gap-level linear certificate misses (1.3) by a definite amount
+(≈ 5% and ≈ 10% of the target), consistent with Theorem 3.3 (which proves strictness but gives no size). The optimal dual has
+a large spike in the last cell before b (it pays for (D2) where p is smallest), a decreasing profile on (0, b), and a bump in
+the last cell before c.
 
 ## 7. Open, failed, next
 

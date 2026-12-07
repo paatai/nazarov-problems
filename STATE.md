@@ -135,7 +135,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Eleventh wave (launched 08:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - sphere-skeletons (P037-Q7 / N069, skeletons of the gradient flow for N uniform points on the sphere): running (bc-9c8a7c9d…).
 - gef-deviations (P067-Q8 / N078, large and huge deviations of smooth linear statistics of GEF zeros): running (bc-827714b3…).
-- centers-mean-width (P139-Q3 / N121, sharp centroid–boundary-centroid constants for mean width, d ≥ 3): running (bc-363a37e5…).
+- centers-mean-width (P139-Q3 / N121, sharp center constants): constructor A (09:11 PT; unaudited): S_d = (d−1)/d for all d (Steiner point vs
+  centroid, width normalization; wedges extremal); S_2 = B_2 = 1/2; (2d−3)/(2d−2) ≤ B_d ≤ 1; mean width: M_d = D_d/γ_d (upper bound conditional
+  on the unrefereed MRTY preprint), M_d ≍ √d. Hostile (bc-b286eed6…), blind A (Steiner pairs; bc-eaf5ff6b…), blind B (mean width;
+  bc-ac17bfa1…): running.
 - polymer-tails (P131-Q3 / N216, tails of Φ = −ln Z^∞ and moment growth in weak disorder): constructor A (09:05 PT; unaudited): right tail
   −ln Q(Φ > u) ≍ u^{1+d} (the HKLN exponent) for ξ ∈ [a,b], α_dλ < 1 (Thm A lower bound, any β; Thm D upper bound via drifted
   paths, collision lemmas, Talagrand); left tail and moments: (L), (M) false (known sharper, Junk–Lacoin 2025). Hostile (bc-2b772682…), blind A

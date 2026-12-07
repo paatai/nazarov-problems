@@ -1,7 +1,17 @@
-STATUS: IN PROGRESS (2026-12-07 ~17:15 UTC) — §§0–2 written; §§3–9 being written. Provisional verdicts: C1 VALID, C2 VALID, C3 VALID,
-C4 VALID, C5 VALID (regular C² arcs), C6 INVALID as literally stated (needs r ≤ N), VALID with r ≤ N.
+STATUS: COMPLETE (2026-12-07, ~17:55 UTC). Verdicts: C1 VALID · C2 VALID · C3 VALID (stated constants reproduced) · C4 VALID (stated
+constants) · C5 VALID (reading "C² arc" as regular C² arc) · C6 INVALID as literally stated (missing hypothesis $r\le N$; counterexample
+$R=Q_N$, $r\to\infty$) — VALID once $r\le N$ is added (or $r\to\min(r,N)$); its "in particular" (one-sided lattice case) VALID.
 
 # Blind reconstruction C (level 1) — target lattice-lebesgue, claims C1–C6
+
+| claim | verdict | key idea of my proof |
+|---|---|---|
+| C1 | VALID | $F_{f\hat\mu(\cdot-v)}=\int e(v\cdot s)F_f(\cdot-s)\,d\mu(s)$; Minkowski + Fubini. |
+| C2 | VALID | localise by a product Fejér tent ($\ge\frac14$ on $\bar B(p,\frac{r-4}3)$, support in $B(p,r)$) using C1; Hanson's fibre inequality along the admissibility direction $\pi$, fibres ordered from the vertex; MPS on fibre $i$ (it has $\ge\lambda_Ci-q$ points of weight $\ge\frac14$); $\sum\ln i/i\approx\frac12\ln^2$. Complementary type: subtract the tent ($\|\text{tent}\|_W=1$). Right-angle numbers (0.0318, 2.41) reproduced for the convex type. |
+| C3 | VALID | same engine; fibres $\{x_1=m\}$ from the extreme of $K$; Brunn gives section $\ge\lambda h$ at depth $h\le H$, hence $\ge\lceil\lambda i\rceil-1$ points on fibre $i$; constant $C_0^2/16=\frac14\cdot\frac12\cdot\frac12$. |
+| C4 | VALID | the square's corner $(1,1)$ is a clean right-angle corner of radius $(\frac12-e^{-1})N$ (spikes stay at distance $\ge(\frac12-e^{-1})N$); apply C2. |
+| C5 | VALID | (a) a rational direction near an exposed point with singleton face gives small caps, then C3; (b) extremality forces admissibility, then C2; (c) a point of nonzero curvature gives (a), otherwise $W$ is a polygon and an extreme point of $\operatorname{conv}W$ gives (b). |
+| C6 | INVALID as stated; VALID with $r\le N$ | $R=Q_N$ satisfies the hypothesis for every $r$, but the bound $\to\infty$; with $r\le N$, $R\cap B(v,r)$ is a clean right-angle corner. |
 
 **Level 1.** Inputs used: `blind_statements_C.md`, `NOTE.md` §§1–5, and the tools listed in `blind_statements_C.md`. No other file
 of this target was opened (not `constructor_B.md`, not `constructor_A.md`, not `NOTE.md` §6, no audit file, not `blind_statements_D.md`,
@@ -87,7 +97,7 @@ decreases on $[e/a,\infty)$, $\sup\varphi_a=a/e$, and $\int_y^{z}\varphi_a=\frac
 If $\lambda<e$, the auxiliary bound with $s=1$ gives $\ge\frac12\ln_+^2(\lambda(J+1))-\lambda/e$, and $\lambda/e\le\frac12\ln^2(e+\lambda)$ on
 $[0,e]$ because $D(\lambda)=\frac12\ln^2(e+\lambda)-\lambda/e$ has $D'=\ln(e+\lambda)/(e+\lambda)-1/e\le0$ and $D(e)=\frac12(1+\ln2)^2-1=0.433>0$.
 (B) Let $a=\lambda/2$, $x_1=2(q-1)/\lambda$, $s=\max(1,\lceil x_1\rceil)$. For $i\ge x_1$, $\lambda i-q+1\ge\lambda i/2$, so the left side is
-$\ge\sum_{i=s}^J\varphi_a(i)$. Note $as<a\max(1,x_1+1)\le q-1+\lambda/2<q+e+\lambda$. If $s>J$ then $a(J+1)\le as$ and the right side
+$\ge\sum_{i=s}^J\varphi_a(i)$. Note $as\le a\max(1,x_1+1)=q-1+\lambda/2<q+e+\lambda$. If $s>J$ then $a(J+1)\le as$ and the right side
 is $<0$. Let $s\le J$.
 Case 1, $as\ge e$: $\varphi_a$ is nonincreasing on $[s,\infty)$, so the sum is $\ge\frac12[\ln_+^2(a(J+1))-\ln^2(as)]$, and $as<q+e+\lambda$.
 Case 2, $as<e$, $s=1$: auxiliary bound with $s=1$: the sum is $\ge\frac12\ln_+^2(a(J+1))-a/e$, and $a/e=\lambda/(2e)<1$; if $\lambda\ge0.4$ then
@@ -140,7 +150,7 @@ $\|1_S\psi\|_W\ge\frac{C_0^2}4\sum_{i=1}^I\frac{\ln_+(\lambda i)}{i+1}\ge\frac{C
 ## 4. C2 (clean corners) — VALID
 
 **Theorem 4.** Let $C=\bigcup_{j=1}^q\Sigma_j$ be admissible with $(\pi,\gamma)$ as in the definition, and $\lambda_C:=|C\cap\{\pi\cdot x=1\}|/|\pi|$
-(the number of lattice points per unit of $\pi$-depth; $\lambda_C>0$). Let $R\subset\mathbb Z^2$ be finite with a clean corner of type $C$ and
+(so the fibre $\{\pi\cdot x=\pi\cdot p+h\}$ of $p+C$ has lattice length $\lambda_Ch$; $\lambda_C>0$). Let $R\subset\mathbb Z^2$ be finite with a clean corner of type $C$ and
 radius $r>4$ at $p\in\mathbb R^2$; $\varepsilon=0$ for the convex type, $1$ for the complementary type; $Y:=\lfloor\gamma|\pi|(r-4)/3\rfloor$. Then
 $$\|R\|\ \ge\ \tfrac{C_0^2}{16}\big[\ln_+^2(\lambda_CY/2)-\ln^2(q+e+\lambda_C)\big]-\varepsilon,\tag{4.1}$$
 $$\text{and, if }q=1:\quad\|R\|\ \ge\ \tfrac{C_0^2}{16}\big[\ln_+^2(\lambda_CY)-\ln^2(e+\lambda_C)\big]-\varepsilon.\tag{4.2}$$
@@ -175,3 +185,157 @@ the right side is negative anyway). With $\varepsilon=0$ this is exactly the sta
 $r\ge45$ is not needed). By (T1) the same holds for every $GL_2(\mathbb Z)$-image of the right angle, e.g. $(-\infty,0]^2$. (Grid check of the
 second inequality for $4<r\le2\cdot10^6$: minimal slack $0.043$, `calc_lemmas.py`.) The general formula (4.1) for the right angle also
 gives the stated numbers: $\ln^2(q+e+\lambda_C)=\ln^2(2+e)=2.4070$, and $\lfloor(r-4)/3\rfloor/2\ge0.0318r$ for $r\ge8.7$.
+
+## 5. C4 (Example O) — VALID, with the stated constants
+
+**Theorem 5.** For all real $N>0$ and $b\in\mathbb R^2$, $A=\mathbb Z^2\cap(NW_O+b)$ satisfies
+$\|A\|\ge\frac{C_0^2}{16}[\ln_+^2(0.0042\,N)-2.41]\ge\frac{C_0^2}{16}[\ln_+^2(0.0041\,N)-2.41]$; hence C4 (for $N\ge343$ and in fact for all $N$).
+
+*Proof.* Only $0\le g\le e^{-1}$ is used. Let $c_*=\frac12-e^{-1}=0.13212$. Points $(2-s,y)$ of $T_1$ have $y\le\frac12+e^{-1}=1-c_*$. The
+rotations by $\pi/2,\pi,3\pi/2$ about $(\frac12,\frac12)$ are $(x,y)\mapsto(1-y,x),(1-x,1-y),(y,1-x)$, so points of $T_2$ have $x\le1-c_*$, points of
+$T_3$ have $x=s-1\le0$, points of $T_4$ have $y=s-1\le0$. Hence none of the $T_i$ meets the open disc $B((1,1),c_*)$, and since $c_*<1$,
+$W_O\cap B((1,1),c_*)=[0,1]^2\cap B((1,1),c_*)=((1,1)+(-\infty,0]^2)\cap B((1,1),c_*)$. Scaling by $N$ and translating by $b$: with
+$p=N(1,1)+b$ and $r=c_*N$, $A\cap B(p,r)=\mathbb Z^2\cap(p+(-\infty,0]^2)\cap B(p,r)$, a clean corner of convex type
+$(-\infty,0]^2=-[0,\infty)^2$ and radius $r$. Corollary 4.1 (with $k\mapsto-k$) gives $\|A\|\ge\frac{C_0^2}{16}[\ln_+^2(0.0318c_*N)-2.41]$, and
+$0.0318c_*=0.0042014$. (Also $c_*N\ge45$ iff $N\ge340.6$, so $N\ge343$ meets the stated side condition $r\ge45$, which Corollary 4.1 does
+not need.) $W_O$ is bounded and contains $B((\frac12,\frac12),\frac12)$, and for $b=0$, $L_N(W_O)=\|A\|\ge\frac{C_0^2}{32}\ln^2N$ once
+$(\ln N-5.50)^2-2.41\ge\frac12\ln^2N$, i.e. $\ln N\ge19.1$. So the conjecture holds for $W_O$. $\square$
+
+Remark. The corner used is a corner of the square, not an extreme point of $\operatorname{conv}W_O$ (whose extreme points are the four spike tips). The
+spikes' shape plays no role.
+
+## 6. C6 (one corner) — INVALID as literally stated (missing hypothesis $r\le N$); VALID with it; "in particular" part VALID
+
+**(a) Counterexample to the literal statement.** Take any $N\ge1$, $R=Q_N$, any corner $v$, and any $r>0$. Then $R\setminus Q_N=\emptyset$
+avoids $B(v,r)$, but $\|Q_N\|=(\int_{\mathbb T}|\sum_{n<N}e(ns)|\,ds)^2$ is a fixed number while $\frac{C_0^2}{16}[\ln^2(0.0318r)-2.41]\to\infty$ as
+$r\to\infty$. Concretely, for $N=1$ ($\|Q_1\|=1$) the claimed inequality fails for every
+$r>31.45\exp\big(\sqrt{2.41+16/C_0^2}\big)$, whatever the value of $C_0\in(0,1]$ (with $C_0=4/\pi^2$, the largest value the Dirichlet kernel allows,
+this is $r>6.9\cdot10^5$; FFT values $\|Q_2\|=1.62$, $\|Q_8\|=3.35$, $\|Q_{64}\|=7.13$ give thresholds $\approx10^{7},10^{9},10^{13}$).
+
+**(b) Corrected statement (VALID).** If $Q_N\subset R\subset\mathbb Z^2$ is finite and $R\setminus Q_N$ avoids $B(v,r)$ for a corner $v$ of $Q_N$, then
+$\|R\|\ge\frac{C_0^2}{16}[\ln_+^2(0.0318\min(r,N))-2.41]$; in particular the stated bound holds when $r\le N$.
+*Proof.* The maps $k\mapsto(N-1-k_1,k_2)$, $k\mapsto(k_1,N-1-k_2)$ and their composite are an element of $GL_2(\mathbb Z)$ followed by an
+integer translation, hence preserve $\|\cdot\|$ (T1); they are isometries, map $Q_N$ onto itself and permute the corners. So let $v=0$ and
+$r':=\min(r,N)$; $R\setminus Q_N$ avoids $B(0,r')$, so $R\cap B(0,r')=Q_N\cap B(0,r')$. A lattice point $k\in[0,\infty)^2$ with $|k|<r'\le N$ has
+$0\le k_i<N$, i.e. $k\in Q_N$; hence $R\cap B(0,r')=\mathbb Z^2\cap[0,\infty)^2\cap B(0,r')$, a clean corner of convex type $[0,\infty)^2$ and radius
+$r'$ at $p=0$. Apply Corollary 4.1. $\square$
+
+**(c) One-sided lattice statement (VALID).** If $Q_N\subset R\subset[0,CN]^2$, every $k\in R\setminus Q_N$ has $k\ge0$ and some $k_i\ge N$,
+so $|k|\ge N$: $R\setminus Q_N$ avoids $B(0,N)$. By (b), $\|R\|\ge\frac{C_0^2}{16}[\ln_+^2(0.0318N)-2.41]\ge\frac{C_0^2}{32}\ln^2N$ for
+$\ln N\ge12.3$, with constants independent of $C$. This is $(Q^*_2)$ in the one-sided case.
+
+## 7. C5 (tame planar sets) — VALID (reading "C² arc" as a regular C² arc)
+
+**Lemma 5 (extremality forces admissibility).** Let $W\subset\mathbb R^2$ be bounded, $x_0$ an extreme point of $\operatorname{conv}\bar W$, $U$ an open
+neighbourhood of $x_0$ and $C$ a cone with $(x_0+C^\circ)\cap U\subset W$. Then $C$ is admissible.
+*Proof.* $C=\overline{C^\circ}$ (each closed convex sector with nonempty interior is the closure of its interior), so for $g\in G:=C\cap S^1$ and
+$\delta>0$ with $B(x_0,2\delta)\subset U$, $x_0+\delta g\in\overline{(x_0+C^\circ)\cap U}\subset\bar W$. If $0\in\operatorname{conv}G$, Carathéodory gives
+$0=\sum_{j\le3}\lambda_jg_j$ with $g_j\in G$, $\lambda_j\ge0$, $\sum\lambda_j=1$, so $x_0=\sum_j\lambda_j(x_0+\delta g_j)$ is a nontrivial convex combination of
+points of $\bar W\setminus\{x_0\}$, contradicting extremality. So $0\notin\operatorname{conv}G$ (compact), and strict separation gives a unit $u$ and
+$\delta'>0$ with $u\cdot g\ge\delta'$ on $G$. Choose a primitive $\pi$ with $|\pi/|\pi|-u|<\delta'/2$; then $\pi\cdot x\ge(\delta'/2)|\pi||x|$ on $C$. $\square$
+
+**Lemma 6 (rational caps at a curved boundary piece).** Let $K\subset\mathbb R^2$ be closed convex, $B_0$ an open disc, and $A\subset\partial K\cap B_0$
+connected and not contained in a line. Then there is $x_0\in A$ such that for every $\eta>0$ there are a primitive $\pi$ and $h_0>0$ with:
+$m:=\min_K\pi\cdot x$ is attained, the cap $K_{h_0}=\{x\in K:\pi\cdot x\le m+h_0\}$ is compact and contained in $B(x_0,\eta)$, and the section
+$K\cap\{\pi\cdot x=m+h_0\}$ has positive length.
+*Proof.* (1) $\operatorname{int}K\ne\emptyset$, since otherwise $K$, hence $A$, lies in a line. (2) For $x\in\partial K$ let $N(x)\subset S^1$ be the set of
+unit inner normals ($u\cdot(y-x)\ge0$ for all $y\in K$): nonempty (supporting line), a closed arc of length $<\pi$ (it is the trace on $S^1$
+of a closed convex cone, pointed because $\operatorname{int}K\ne\emptyset$), hence connected; and $\{(x,u):u\in N(x)\}$ is closed. (3)
+$N(A):=\bigcup_{x\in A}N(x)$ is connected: if $N(A)=O_1\sqcup O_2$ with $O_i$ nonempty and relatively open, each $N(x)$ lies in one $O_i$; the sets
+$A_i=\{x\in A:N(x)\subset O_i\}$ partition $A$, are nonempty, and are closed in $A$ (if $x_n\in A_1$, $x_n\to x\in A$, pick $u_n\in N(x_n)$ and a limit
+point $u\in N(x)$; $u\in\overline{O_1}\cap N(A)=O_1$), contradicting connectedness of $A$. (4) $N(A)$ has two points: if $N(A)=\{u\}$, every
+$x\in A$ minimizes $u\cdot y$ on $K$, so $A$ lies in a line. Hence $N(A)$ contains a nondegenerate open arc $J_0$. (5) For a unit $u$ let
+$F(u)=\{x\in K:u\cdot x=\inf_Ku\cdot y\}$. The set $E$ of $u$ for which $F(u)$ has more than one point is countable: for $u\ne u'$ in $E$, $F(u)\cap F(u')$
+has at most one point (two common points would make the two supporting lines equal, forcing $u'=u$, or $u'=-u$ which is excluded by
+$\operatorname{int}K\ne\emptyset$). Let $E_n=\{u\in E:|F(u)\cap B(0,n)|\ge1/n\}$. For $u\in E_n$ the sets $F(u)\cap B(0,n)$ are segments in
+$\partial K\cap B(0,n)\subset\partial(K\cap\bar B(0,n))$ overlapping pairwise in at most one point, so their total length is at most the perimeter
+of the convex set $K\cap\bar B(0,n)$, which is $\le2\pi n$; hence $\#E_n\le2\pi n^2$, and $E=\bigcup_nE_n$ is countable. (6) Pick
+$u_0\in J_0\setminus E$. As $u_0\in N(x)$ for some $x\in A$, $F(u_0)=\{x_0\}$ with $x_0\in A$. (7) Every $d\ne0$ in the recession cone of $K$ has
+$u_0\cdot d>0$ ($\ge0$ since the infimum is finite; $=0$ would put $x_0+\mathbb R_+d$ into $F(u_0)$), so by compactness $u_0\cdot d\ge\delta|d|$ there,
+and for $|u-u_0|<\delta/2$ all sublevel sets $\{x\in K:u\cdot x\le c\}$ have trivial recession cone, i.e. are compact; then $F(u)\neq\emptyset$ is
+compact. (8) For each $\eta>0$ there is $\delta''\in(0,\delta/2)$ with $F(u)\subset B(x_0,\eta/2)$ for $|u-u_0|<\delta''$: otherwise take $u_n\to u_0$,
+$x_n\in F(u_n)$, $|x_n-x_0|\ge\eta/2$, and $y_n=x_0+\frac\eta2(x_n-x_0)/|x_n-x_0|\in K$; then $u_n\cdot y_n\le u_n\cdot x_0$, and a limit point $y$ satisfies
+$y\in K$, $|y-x_0|=\eta/2$, $u_0\cdot y\le u_0\cdot x_0$, i.e. $y\in F(u_0)=\{x_0\}$, absurd. (9) Take a primitive $\pi$ with $|\pi/|\pi|-u_0|<\delta''$.
+The caps $K_h$ are compact by (7), decrease as $h\downarrow0$, and $\bigcap_{h>0}K_h=F(\pi/|\pi|)\subset B(x_0,\eta/2)$, so $K_{h_1}\subset B(x_0,\eta)$ for some
+$h_1>0$. With $w=\sup_K\pi\cdot x-m\in(0,\infty]$ and $h_0=\min(h_1,w/2)$, the line $\{\pi\cdot x=m+h_0\}$ meets $\operatorname{int}K$ by (F1), so the
+section has positive length. $\square$
+
+**Proof of (a).** Let $x_0$ be as in Lemma 6, $d_0=\operatorname{dist}(x_0,\mathbb R^2\setminus B_0)>0$, $\rho_0=d_0/7$, and take $\pi,h_0$ from Lemma 6
+with $\eta=\rho_0$. Let $\sigma_0=|K\cap\{\pi\cdot x=m+h_0\}|/|\pi|>0$, $\lambda=\sigma_0/h_0$, $K'=K\cap\bar B(x_0,6\rho_0)$ (compact convex). Since the
+minimizers and the cap $K_{h_0}$ lie in $B(x_0,\rho_0)$, $K'$ has the same $\min\pi\cdot x$, the same cap $K'_{h_0}=K_{h_0}$ and the same section at
+depth $h_0$. For $N\ge4/(3\rho_0)$ and $b\in\mathbb R^2$ put $R=\mathbb Z^2\cap(NW+b)$, $K'_N=NK'+b$, $p=Nx_0+b$, $\rho=N\rho_0$, $H=Nh_0$. Then the
+$\pi$-cap of $K'_N$ of depth $H$ is $NK_{h_0}+b\subset B(p,\rho)$, its section at depth $H$ has lattice length $N\sigma_0$, so its $\lambda$ is the
+same $\lambda$, and $B(p,3\rho+4)\subset B(p,6N\rho_0)\subset NB_0+b$. On $B(p,6N\rho_0)$, $K'_N$ and $NK+b$ coincide together with their interiors, so
+the hypothesis $\operatorname{int}K\cap B_0\subset W\cap B_0\subset K$ (resp. $B_0\setminus K\subset W\cap B_0\subset B_0\setminus\operatorname{int}K$) gives the
+convex (resp. complementary) sandwich of Theorem 3 for $R$ and $K'_N$ on $B(p,3\rho+4)$. Theorem 3 (direction $\pi$) yields
+$\|R\|\ge\frac{C_0^2}{16}[\ln_+^2(\lambda\lfloor Nh_0\rfloor)-\ln^2(e+\lambda)]-1\ge\frac{C_0^2}{32}\ln^2N$ for $N\ge N_0(W)$, uniformly in $b$. $\square$
+
+**Proof of (b).** By Lemma 5, $C$ is admissible. Let $B(x_0,r_U)\subset U$, where $U$ is the neighbourhood in which
+$(x_0+C^\circ)\cap U\subset W\cap U\subset x_0+C$. For $N>0$, $b\in\mathbb R^2$, $R=\mathbb Z^2\cap(NW+b)$ and $p=Nx_0+b$, cones being dilation invariant,
+$\mathbb Z^2\cap(p+C^\circ)\cap B(p,Nr_U)\subset R\cap B(p,Nr_U)\subset p+C$: a clean corner of convex type $C$, radius $Nr_U$. Theorem 4 gives
+$\|R\|\ge\frac{C_0^2}{32}\ln^2(Nr_U)-c'(C)\ge\frac{C_0^2}{64}\ln^2N$ for $N\ge N_0(W)$, uniformly in $b$. $\square$
+
+**Proof of (c).** Reading: each arc is $\gamma([0,1])$ for a $C^2$ embedding with $\gamma'\ne0$, and a point common to two distinct arcs is an
+endpoint of at least one of them (this covers the strict and the "T-junction" readings). $W=\operatorname{cl}(\operatorname{int}W)$ is compact.
+*Case 1: some arc $\Gamma$ has nonzero curvature at a point of its relative interior.* By continuity of the curvature we may pick such a point
+$x_1$ that is not an endpoint of any arc; then $x_1$ lies on no other arc, and every other arc, being compact, has positive distance from $x_1$;
+the same holds for the parts of $\Gamma$ away from $x_1$ (embedding). In coordinates given by a rigid motion with $x_1=0$ and tangent $e_1$,
+$\Gamma$ near $0$ is the graph of $\phi\in C^2(-\delta,\delta)$, $\phi(0)=\phi'(0)=0$, and after a reflection $\phi''>0$ on $(-\delta,\delta)$; so
+$\phi\ge0$. Choose $\delta_1<\delta$ so small that $B_0:=B(0,\delta_1)$ satisfies $\partial W\cap B_0=\operatorname{graph}\phi\cap B_0$. Since $\phi$ is
+convex with minimum at 0 and $\sqrt{\delta_1^2-x^2}$ decreases in $|x|$, $U^\pm:=\{(x,y)\in B_0:\pm(y-\phi(x))>0\}$ are both connected (each is the
+region between two continuous graphs over an interval), and $B_0\setminus\partial W=U^+\sqcup U^-$. A connected set disjoint from $\partial W$ lies in
+$\operatorname{int}W$ or in $\mathbb R^2\setminus W$. Not both $U^\pm\subset\operatorname{int}W$ (then $B_0\subset W$ as $W$ is closed, but $0\in\partial W$), and not
+both $\subset\mathbb R^2\setminus W$ (then $\operatorname{int}W\cap B_0=\emptyset$, contradicting $0\in W=\operatorname{cl}(\operatorname{int}W)$). Let
+$K=\{(x,y):|x|\le\delta_1,\ \phi(x)\le y\le\delta_1+1\}$: closed, convex ($\phi$ convex), $K\cap B_0=U^+\cup(\operatorname{graph}\phi\cap B_0)$,
+$\operatorname{int}K\cap B_0=U^+$. If $U^+\subset\operatorname{int}W$ then $W\cap B_0=K\cap B_0$ (convex version of (a)); if $U^-\subset\operatorname{int}W$ then
+$W\cap B_0=B_0\setminus\operatorname{int}K$ and $B_0\setminus K=U^-\subset W$ (complementary version). A small arc of $\operatorname{graph}\phi$ around 0 lies in
+$\partial K\cap B_0$, is connected, and is not contained in a line ($\phi''>0$). Undo the rigid motion (it maps discs to discs and convex
+sets to convex sets; (a) involves the lattice only through $R$) and apply (a).
+*Case 2: every arc has zero curvature everywhere.* Then every arc is a segment. Let $x_0$ be an extreme point of $\operatorname{conv}W$; then
+$x_0\in W$ and $x_0\notin\operatorname{int}W$, so $x_0\in\partial W$. $x_0$ is in the relative interior of no segment of $W$ (extremality), so it is an
+endpoint of every arc containing it; these arcs leave $x_0$ in distinct directions (two arcs with the same direction would share relative-interior
+points). For small $\delta$, $\partial W\cap B(x_0,\delta)$ is a union of $s\ge1$ radii, and $B(x_0,\delta)\setminus\partial W$ is a union of $s$ open sectors,
+each contained in $\operatorname{int}W$ or in $\mathbb R^2\setminus W$. Since every point of a radius is a limit of points of $\operatorname{int}W$, at least one
+adjacent sector is in $\operatorname{int}W$; so $W\cap B(x_0,\delta)$ is the union of the closed sectors lying in $\operatorname{int}W$ (intersected with the disc).
+If $s=1$ this would be the whole disc, contradicting $x_0\in\partial W$; so $s\ge2$. Splitting each such closed sector of angle $\ge\pi$ into
+two or three closed convex sectors gives a cone $C$ with $(x_0+C^\circ)\cap B(x_0,\delta)\subset W\cap B(x_0,\delta)\subset x_0+C$. Apply (b). $\square$
+
+"Hence the conjecture when $W$ contains a ball": in each case $L_N(W)\ge c\ln^2N$ for $N\ge N_0(W)$ (take $b=0$), with $c=C_0^2/64$ absolute.
+
+## 8. Numerics (evidence only; `code_blindC/`, numpy FFT, single-threaded)
+
+- `calc_lemmas.py`: Lemma 4(A) on $\lambda\in[10^{-3},10^3]$ (403 values incl. $\lambda=e$), $J\le2\cdot10^4$: minimal slack 0.50. Lemma 4(B),
+  $q\le39$: minimal slack 0.86. Right-angle chain of Corollary 4.1 for $4<r\le2\cdot10^6$: minimal slacks 0.078 (sum vs. middle) and 0.043
+  (middle vs. stated form).
+- `wiener_checks.py` (Riemann sums of $|F|$ on oversampled FFT grids; e.g. $\|Q_2\|$ computed as 1.6185 vs. exact $(4/\pi)^2=1.6211$):
+  C1 ratio $\le0.27$ on 20 random trials; $\|\psi\|_W=1.000$ for a tent; clean right-angle corners $R=\mathbb Z^2\cap(p+[0,\infty)^2)\cap B(p,r)$,
+  $r=24,48,96$: $\|R\|=6.68,9.33,12.87$ and $\|1_R\psi\|=2.23,2.88,3.64$, far above the proved $C_0^2\cdot(0.09,0.33,0.62)$ (any $C_0\le1$);
+  $\|\mathbb Z^2\cap(NW_O+b)\|=9.19,12.94,17.98,21.88$ for $N=20,40,80,120$ (vs. $\ln^2N=8.97,13.61,19.20,22.92$) — consistent with
+  $\ln^2$ growth, but such ranges cannot separate $\ln^2N$ from slower rates (`NOTE.md` §5), and the stated C4 bound is vacuous for
+  $N<1152$ anyway.
+
+## 9. Remarks: interpretations, and what I could not check
+
+**9.1 The general explicit formula in C2.** The stated form $\frac{C_0^2}{16}[\ln^2(\ell_C\gamma'r/(12\kappa))-\ln^2(q+e+\ell_C)]-\varepsilon$ uses
+$\ell_C,\gamma',\kappa$, which are not defined in my statement file. Theorem 4 has the same prefactor $C_0^2/16$ and, reading $\ell_C$ as
+$\lambda_C$ (lattice length of $C\cap\{\pi\cdot x=1\}$), the same subtracted term $\ln^2(q+e+\ell_C)$; its main term is $\lambda_C\gamma|\pi|r/12$
+for $r\ge8+6/(\gamma|\pi|)$. So Theorem 4 implies the stated formula whenever $\gamma'/\kappa\le\gamma|\pi|$, which I cannot check without the
+definitions. For the right angle the stated numbers are implied (Corollary 4.1); note $2.41=\ln^2(2+e)$, consistent with $\ell_C=\lambda_C=1$.
+The qualitative claim $\|R\|\ge c(C)\ln^2r-c'(C)$, $c(C)>0$, is fully proved, with $c=C_0^2/32$ absolute.
+
+**9.2 C3 "in any primitive lattice direction".** Proved (Theorem 3) with depth measured by $\pi\cdot x$ and the section length in lattice units
+(Euclidean length divided by $|\pi|$), discs in the original coordinates. If $\sigma$ meant the Euclidean section length, my proof gives the
+bound with $\lambda/|\pi|$ in place of $\lambda$; I did not decide whether the Euclidean reading holds with the stated constants.
+
+**9.3 Complementary type in the right-angle line of C2.** That line carries no $\varepsilon$. For the convex type it is proved exactly as
+stated (for all $r$). For the complementary type my bound is the stated one minus 1 (the localiser's norm); the gap between (4.2) and the
+stated form grows like $\ln r$, so the $\varepsilon$-free version follows only for $r\ge r_1(C_0)$, and with $C_0$ not explicit I get no
+explicit threshold. I read the right-angle line as the $\varepsilon=0$ instance of the general formula; C4 and C6 use only the convex type.
+
+**9.4 Reading of "C² arc" in C5(c).** I assume regular $C^2$ arcs ($\gamma'\ne0$). If singular $C^2$ parametrizations were admitted,
+$\partial W$ could be a polygonal line with infinitely many accumulating vertices (e.g. $\partial W_O$ has such a $C^\infty$ parametrization);
+Case 2 of the proof then fails and I have no proof in that generality (although $W_O$ itself is covered by C4).
+
+**9.5 Side conditions.** $r\ge r_0(C)$ (C2), $H\ge3$ and $\rho\ge1$ (C3), $r\ge45$ (right angle), $N\ge343$ (C4) are not needed in my proofs;
+C6 needs the added hypothesis $r\le N$ (or $\min(r,N)$ in the conclusion). In my proofs the factor $\frac1{16}$ is
+$\frac14$ (tent minimum on $\bar B(p,\rho)$) $\times\frac12$ ($\frac1{i+1}\ge\frac1{2i}$) $\times\frac12$ ($\int\ln x/x=\frac12\ln^2$).

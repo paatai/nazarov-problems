@@ -83,6 +83,7 @@ Sub-questions fixed for this target:
 - O2 (other sizes): circumradius, L^p-means of the width (p > −1) reduce in the same way; minimal width, inradius, V_k (k ≥ 2),
   surface area^{1/(d−1)}, volume^{1/d}, L^p-means with p ≤ −1 admit no bound.
 - **Q3 split.** (a) d = 2: S_2, B_2. (b) d ≥ 3: lower bounds by explicit families; upper bounds.
+  (Outcome, see §6: S_d = (d−1)/d settled for all d (C8); B_2 = 1/2 (C6); B_d for d ≥ 3 open (C9).)
 
 ## 5. Forbidden / false routes
 - "Cones or double cones are extremal for the mean width in ℝ³": false (ratio 1/6 and ≤ 1/6, versus 2D_3 ≈ 0.367).
@@ -90,16 +91,27 @@ Sub-questions fixed for this target:
 - Bounds of |c − c_∂| by w_min, inradius, V_k (k ≥ 2), area or volume: impossible (needles).
 - Steiner point: it does not commute with orthogonal projections (s(P_E K) ≠ P_E s(K) in general: wide triangles) and is not
   affine equivariant; do not normalize by affine maps.
-- For d ≥ 3 in Q3, bounds that use only the fraction of directions in which cross-sections grow cannot be sharp: in the wedge
-  family (constructor_A.md) that fraction tends to 1 while the section volume decays like (1−t)^{d−2}.
+- For d ≥ 3 in Q3, the planar centroid step c_x ≥ x_0/2 does not extend as c_x ≥ T/2 (T = largest peak time of the widths of
+  the cross-sections): the wedges (constructor_A.md §5) have T = 1 and c_x → 1/d. Bounds on s − c from the set of growing
+  directions alone are not sharp; the sharp proof combines it with the decay rate (T − t)^{d−2} of the section volume.
+  [Corrected 2026-12-07: the earlier wording of this bullet could be read as excluding the route of constructor_A.md §6.]
 
 ## 6. Claims ledger
-- C1 [to prove] M_d = D_d/γ_d [upper bound conditional on MRTY Thm 1.1; lower bound unconditional]; M_3 = 2 − (2/3)√6.
-- C2 [to prove] (1/6)/γ_d ≤ M_d ≤ (d/(d+1))/γ_d unconditionally; M_d/√d → D_∞√(π/2) conditional on MRTY.
-- C3 [to prove] circumradius 2D_d, L^p-mean width D_d/γ_{d,p} (p > −1) [conditional on MRTY]; no bound for the sizes in O2.
-- C4 [to prove] exact values of the mean-width ratio for thin cones, double cones, cylinders, the MRTY family in ℝ³.
-- C5 [to prove] Steiner formula: if K projects onto [0,1] along e_1 then ⟨s(K),e_1⟩ = ∫_0^1 ∫ Φ_d(∂_t h_{K_t}(ω)) dσ_{d−2}(ω) dt,
-  K_t the cross-section at x_1 = t, Φ_d(a) = W(π/2 + arctan a)/W(π), W(θ) = ∫_0^θ sin^{d−2}.
-- C6 [to prove] S_2 = B_2 = 1/2: for planar K, |⟨s(K) − c(K),u⟩| < w_K(u)/2 and |⟨s(K) − c(∂K),u⟩| < w_K(u)/2; sharp.
-- C7 [to prove] d ≥ 3: S_d ≥ (d−1)/d and B_d ≥ (2d−3)/(2d−2) (explicit wedges); S_d < d/(d+1), B_d ≤ 1.
-- C8 [open] S_3 = 2/3? (smallest missing lemma to be stated in constructor_A.md).
+(Updated 2026-12-07 from constructor_A.md; every [proved] item is audit pending.)
+- C1 M_d = D_d/γ_d; M_3 = 2 − (2/3)√6 ≈ 0.3670068. Lower bound [proved] (constructor_A.md Lemma A1, Theorem A2(i)); upper bound
+  [conditional on MRTY Thm 1.1] (Theorem A2(ii)); unconditional for d = 2 (NRY): M_2 = π/12.
+- C2 (1/6)/γ_d ≤ M_d ≤ (d/(d+1))/γ_d [proved] (Proposition A3); M_d/√d → D_∞√(π/2) ≈ 0.25269 [conditional on MRTY and on
+  D_d → D_∞ (MTY)].
+- C3 circumradius 2D_d and L^p-mean widths D_d/γ_{d,p} (p > −1): lower bounds [proved], upper bounds [conditional on MRTY]
+  (Proposition A4(a),(b)); no bound for the sizes listed in O2 [proved] (Proposition A4(c), thin cones).
+- C4 mean-width ratio limits in ℝ³ [proved] (Proposition A5): thin cone 1/6, thin double cone |2β−1|/6, centrally symmetric
+  bodies 0, thin tetrahedron 1/3, MRTY family 2D_3.
+- C5 Steiner cross-section formula [proved] (Theorem B1; antipodal pairing Lemma B1''); [numerical] check to 9 digits.
+- C6 S_2 = B_2 = 1/2 [proved] (Theorem B2), not attained; sharp by the trapezoids T_{H,δ}.
+- C7 d ≥ 3: S_d ≥ (d−1)/d and B_d ≥ (2d−3)/(2d−2) [proved] (Proposition B3, wedges).
+- C8 **S_d = (d−1)/d for every d ≥ 2** [proved] (Lemma B5 + Theorem B6): |⟨s(K) − c(K),u⟩| < ((d−1)/d) w_K(u), sharp, not attained;
+  refined: s at relative position ≤ (1+T)/2 and c at relative position ≥ T/d, T = largest peak time of the section widths.
+- C9 B_d for d ≥ 3 [open]: (2d−3)/(2d−2) ≤ B_d ≤ 1 [proved]; B_d < (d−1)/d + D_d [conditional on MRTY Thm 1.1] (Proposition B7),
+  so 0.75 ≤ B_3 < 0.8502. Conjecture B_d = (2d−3)/(2d−2) reduces [proved] (Lemma B8) to the missing lemma MLB: T = 1 ⟹
+  ⟨c(∂K), e_1⟩ ≥ 1/(2(d−1)); MLB [open], true for d = 2, tight on wedges, [numerical] support in ℝ³ (constructor_A.md §7).
+- C10 Q4 (diameter / mean-width normalizations of the Steiner pairs; centroid versus circumcenter in ℝ^d) [open], not attacked.
