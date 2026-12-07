@@ -145,6 +145,7 @@ Both scripts run single-threaded (thread counts of the linear-algebra backend se
   - Proposition 4.4 (E1–E3) and n_*(G), Corollary 4.5, Proposition 4.8, Corollary 4.9.
 
 ## Status
-**Paper audit 2: PASS WITH MINOR REVISIONS** (R1: the unproved unconditional bound of [GN19, §8.5] must be mentioned in three places of
-§1.3; R2: compact square in Lemma 3.4(b); R3: Gershgorin threshold 3.1662866 in §6; optional O1–O8). Paper audit 1 (bc-5f7df1b8…)
-running; revisions will be applied together after it.
+**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1–R5; audit 2: R1–R3); revised in round 1 (see `REVISIONS.md`): current
+`main.tex` md5 f81b998390fdf66ea031b1971e4ecbe0, `main.pdf` md5 48053ab65985d50d79e9817c9150e933 (17 pp.). Literature correction: the
+unconditional bound stated without proof in [GN19, §8.5] is now cited (§1.3, §5.5, Problem 7.3); the novelty statements (item 6 above) are
+amended accordingly. Confirmation of the inserted text by both auditors running.

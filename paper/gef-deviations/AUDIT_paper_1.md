@@ -1,9 +1,9 @@
 # Paper audit 1 — paper/gef-deviations (independent; started 2026-12-07 18:28 UTC)
 
-STATUS: IN PROGRESS (Duties 1–6 written, Duty 7 and verdict being written; saved 18:58 UTC).
+STATUS: DONE (finished 2026-12-07 19:02 UTC). Verdict: PASS WITH MINOR REVISIONS (required R1–R5; optional O1–O7).
 
 Version audited: `main.tex` md5 55084d3c5b3480d07de07b2d683b2145 (75728 bytes), `main.pdf` md5 867caaaad9739cf68d9c5c3f144b6e00
-(as recorded in `STATUS.md`; to be rechecked). Sources read: `targets/ROLES.md`, `targets/gef-deviations/{AUDIT,NOTE,constructor_A,
+(as recorded in `STATUS.md`; rechecked at 18:55 and 19:01 UTC, unchanged). Sources read: `targets/ROLES.md`, `targets/gef-deviations/{AUDIT,NOTE,constructor_A,
 audit_hostile,blind_reconstruction,blind_statements}.md`, `paper/gef-deviations/STATUS.md`, `main.tex` (in full).
 
 ## Duty 1 — statements versus the verified list; proofs line by line
@@ -77,8 +77,9 @@ r ≥ r₂(h), including the range λ_* r < t ≤ r by monotonicity, in the form
 - **Quantifiers.** c_h explicit and C_h through fixed admissible η_± (depend only on h); λ₁(h,δ) for all r ≥ 1; λ₀, c₀, r₀ depend
   only on (h, δ); Theorem 1.3(a) for all r > 0; Cor 3.7 for the stated r-ranges. All as stated.
 
-**Duty 1 result: no mathematical error.** The only defect found in §§2–5 is the clash of the letter M in Lemma 3.4(b) (R1), which
-makes the last sentence of that proof read as if c_L depended on the number of points.
+**Duty 1 result: no mathematical error.** The only defects in §§2–5 are notational. The letter M clashes in Lemma 3.4(b) (R1), so
+the last sentence of that proof reads as if c_L depended on the number of points. Remark 5.1 also reuses γ, Euler's constant, for
+Krishnapur's parameter (R2).
 
 ## Duty 2 — "Statements beyond the verified list" (blind check of each item in `STATUS.md`)
 1. **Explicit c_h, C_h (§5.1) and the two-sided sentence of Theorem 1.1 — VALID.** Upper bound: C_± ≤ 8.21κ²/(A_{±,η±}²η±²) for
@@ -141,8 +142,8 @@ AMS 2009; [Kri06] J. Stat. Phys. 124 (2006), [no. 6,] 1399–1423 (arXiv:math/05
 (1992), 91–106; [SW92] ibid. 107–113 (zbMATH 0745.46033 gives 107–113; Crossref gives 107–114, evidently counting a trailing page; the
 paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4, 371–381 (arXiv:math/0007030); [ST04] Israel J. Math. 144
 (2004), 125–149; [ST05] ibid. 147 (2005), 371–379; [Ts08] arXiv:0801.1050 and [Ts19] arXiv:1909.03238 (titles match the e-prints).
-**All bibliographic data are correct.** (Optional: issue numbers could be added for [GN18] no. 1, [GN19] no. 1, [Se92b] no. 2,
-[KR60] no. 2, [Kri06] no. 6, [NSV08] no. 3; not required.)
+**All bibliographic data are correct.** (Optional O4: issue numbers could be added for [GN18] no. 1, [GN19] no. 1, [Se92b] no. 2,
+[KR60] no. 2, [Kri06] no. 6, [NSV08] no. 3.)
 
 ### 3b. Cited statements (sources downloaded to `/tmp/audit1_src`; the survey TeX is `data/src/P067/ICM2010-final.tex`)
 - **[NS10]** The quotation in §1.1 is verbatim (TeX l. 566–570). Theorem T is the survey's Theorem 1.4 (l. 546–565) word for word, with
@@ -196,7 +197,8 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
 ## Duty 4 — novelty
 - Wording: the paper says "As far as we can tell, Theorems 1.1–1.3 and Corollary 1.4 are new", "appear to be new", "we found no
   explicit statement for smooth h", "the only unconditional estimate ... that we found". No stronger claim appears in the abstract,
-  §1.3, §1.4 or §7. Consistent with `audit_hostile.md` §6.3 (Duty 2, item 6).
+  §1.3, §1.4 or §7. Consistent with `audit_hostile.md` §6.3 (Duty 2, item 6). Two of these hedged sentences are nevertheless false
+  as written, because of [GN19, §8.5] (last bullet).
 - The exceptions are stated: Tsirelson's moderate deviations, Sodin's Offord-type bound, Ghosh–Nishry's conditional bounds, the
   indicator results, the interpolation theorem and the standard tools.
 - My own searches (arXiv API, newest first, all dates): `abs:"Gaussian entire function" AND abs:deviation` (2 hits),
@@ -210,9 +212,9 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
   1169.32002 agree on 1977–1997; Crossref, DOI 10.1512/iumj.2008.57.3700, gives 1977–1998; TeX read in /tmp). Their Theorem 1.5 (TeX l. 379–389; counter shared within §1: Thm 1.1, Cors 1.2, 1.3, Thm 1.4 = hole
   probability, Thm 1.5) gives, for a smooth test form φ on a compact Kähler manifold of dimension m
   and every δ > 0, P{|N⁻¹∫_{Z_{s_N}}φ − π⁻¹∫ω_h∧φ| > δ} ≤ e^{−C_{δ,φ}N^{m+1}}. That is, it is an upper bound for *macroscopic*
-  deviations of smooth linear statistics, for random polynomials and sections. It is not about the GEF, has no lower bound and no
-  constants, so the paper's sentence "we found no explicit statement for smooth h" stays correct for the GEF. Citing it next to
-  [ST05, GN19] would give a reader the closest analogue (optional O5).
+  deviations of smooth linear statistics, for random polynomials and sections. It is not about the GEF and has no lower bound and no
+  constants, so it does not touch the paper's claims for the GEF. Citing it next to [ST05, GN19] would give a reader the closest
+  analogue (optional O5).
 - **[GN19, §8.5] (see Duty 3b and Duty 2, item 6).** An unconditional bound P{|n̄(r,φ)| ≥ λ} ≤ exp(−Cλ²/‖∇φ‖²₂ + O(r² log² r)),
   stated there as derivable from the proof of [GN19, Theorem 8], is in a paper the authors cite but is not mentioned. It does not
   affect the novelty of Theorems 1.1–1.3 and Cor 1.4, but it falsifies the claim that Sodin's bound was the only unconditional estimate
@@ -251,10 +253,11 @@ Reran both scripts on a copy in `/tmp/audit1_code` (all library thread counts = 
 - Metadata (`pdfinfo` of the committed PDF): Title = the paper title; **Author "Curated by Paata Ivanisvili"; Creator and Producer
   empty**. Author line in the source: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`;
   no affiliation, address or e-mail.
-- The line "This work was done with Grok Bot and Cursor agents." is the only sentence of the (unnumbered) Acknowledgments subsection
-  and is directly followed by the bibliography (checked in the source, l. 750–753, and in the PDF text, p. 15).
-- Name scan of `paper/gef-deviations/` (main.tex, the PDF text, STATUS.md, code/): no other company, lab, product or agent name in
-  the paper or its notes. (The scripts in `code/` set the usual thread-count environment variables of the numerical libraries, a
+- The required acknowledgment sentence, word for word as specified in the audit task (not repeated here because of the writing
+  rule), is the only sentence of the (unnumbered) Acknowledgments subsection and is directly followed by the bibliography (checked
+  in the source, l. 750–753, and in the PDF text, p. 15).
+- Name scan of `paper/gef-deviations/` (main.tex, the PDF text, STATUS.md, code/): apart from that required sentence, no company,
+  lab, product or agent name appears in the paper or its notes. (The scripts in `code/` set the usual thread-count environment variables of the numerical libraries, a
   technical identifier used the same way across the repository; not a finding.)
 
 ## Duty 7 — writing
@@ -279,4 +282,98 @@ Checks on the slips:
   Since the Jensen argument works over the cell of any lattice, the general statement is false as written.
 
 ## Verdict
-(pending)
+
+**PASS WITH MINOR REVISIONS.** Every theorem, proposition, lemma and corollary is correct, inside the verified list or a
+blind-checked BEYOND item, and proved line by line. F1–F4 and G3 are applied. Citations and bibliographic data are right, the numerics
+reproduce, and the build and metadata are clean. Required: one literature correction (R5, [GN19, §8.5]) and four local fixes
+(R1–R4). None affects a theorem or proof.
+
+Each anchor below occurs exactly once in `main.tex` (md5 55084d3c…). I applied R1–R5, and separately R1–R5 plus O1–O7, to scratch
+copies (`/tmp/audit1_rev/apply.py`). Both compile with three `pdflatex` passes, with no warnings, no undefined references and no bad
+boxes (16 pages with R only, 17 with R and O).
+
+### Required changes
+**R1 (Lemma 3.4(b), proof; two replacements; the letter M is reserved for the open-mapping constant).**
+Replace `Hence, for a finite set $\{w_1,\dots,w_M\}$ and $b\in\C^M$,`
+by `Hence, for a finite set $\{w_1,\dots,w_N\}$ and $b\in\C^N$,`
+and replace `of every finite subset $\{w_1,\dots,w_M\}$ of $L\Z^2$ are at least $c_L:=M^{-2}$.`
+by `of every finite subset $\{w_1,\dots,w_N\}$ of $L\Z^2$ are at least $c_L:=M^{-2}$.`
+
+**R2 (Krishnapur's parameter clashes with Euler's constant γ; §1.3 and Remark 5.1; three replacements).**
+Replace
+`for fixed $\alpha>2$ and $\gamma>0$, $\log\Prob\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$`
+by
+`for fixed $\alpha>2$ and $\tau>0$, $\log\Prob\{n(r)\ge r^2+\tau r^\alpha\}=-(\frac\alpha2-1+o(1))\tau^2r^{2\alpha}\log r$`;
+replace
+`for fixed $\alpha>2$ and $\gamma>0$, $\Prob\{n(\rho)\ge\rho^2+\gamma\rho^\alpha\}=\exp(-(\frac\alpha2-1)\gamma^2\rho^{2\alpha}\log\rho\,(1+o(1)))$`
+by
+`for fixed $\alpha>2$ and $\tau>0$, $\Prob\{n(\rho)\ge\rho^2+\tau\rho^\alpha\}=\exp(-(\frac\alpha2-1)\tau^2\rho^{2\alpha}\log\rho\,(1+o(1)))$`;
+replace `Krishnapur's theorem with $\gamma=1$ and $\rho=R_0r$` by `Krishnapur's theorem with $\tau=1$ and $\rho=R_0r$`.
+
+**R3 (Problem 7.2; L(κ)² ~ 4 log(1/κ), not 2 log(1/κ)).**
+Replace
+`which comes from Jensen's inequality over a cell of side $L\approx\sqrt{2\log(1/\kappa)}$ in Corollary~\ref{cor:small}(b).`
+by
+`which comes from Jensen's inequality over a cell of side $L(\kappa)$ in Corollary~\ref{cor:small}(b), where $L(\kappa)^2\sim4\log(1/\kappa)$ as $\kappa\to0$.`
+
+**R4 (§6; the table does not show the Gershgorin limit, and 3.1663 holds only for square lattices; hexagonal: 3.1553).**
+Replace
+`This is consistent with Theorem~\ref{thm:seip}, by which lattices of covolume $L^2$ are sets of interpolation exactly when $L^2>\pi$, and it shows that Gershgorin's theorem alone cannot reach covolumes below $3.1663$.`
+by
+`This is consistent with Theorem~\ref{thm:seip}, by which lattices of covolume $L^2$ are sets of interpolation exactly when $L^2>\pi$. For the square lattices $L\Z^2$, Gershgorin's theorem alone gives no uniform positive lower bound when $L^2<3.1663$, since then $\eps_L>1$.`
+
+**R5 (literature: the unconditional bound of [GN19, §8.5]; five places).**
+(a) §1.3, "Conditional deviation inequalities". Replace
+`These bounds are conditional, are non-trivial only for $\lambda\gg r\log r$, and do not cover $p=1$; no lower bounds are given.`
+by
+`These bounds are conditional, are non-trivial only for $\lambda\gg r\log r$, and do not cover $p=1$; no lower bounds are given. Ghosh and Nishry also note \cite[\S8.5]{GN19} that the unconditional bound $\Prob\{|\nbar(r,\varphi)|\ge\lambda\}\le\exp(-C\lambda^2/\|\nabla\varphi\|_{L^2}^2+O(r^2\log^2r))$, $\lambda>0$, can be derived from their proof of \cite[Theorem~8]{GN19}; it is non-trivial for $\lambda\gg r\log r$, that is, for $t=r\lambda\gg r^2\log r$, and it gives no lower bounds.`
+and replace `(Theorem numbers of \cite{GN19} refer to the arXiv version.)`
+by `(Theorem and section numbers of \cite{GN19} refer to the arXiv version.)`
+
+(b) §1.3, "An Offord-type estimate". Replace
+`It was the only unconditional estimate in the range $t\gtrsim r$ that we found.`
+by
+`Apart from the bound of \cite[\S8.5]{GN19} quoted below, which is non-trivial only for $t\gg r^2\log r$, it was the only unconditional estimate in the range $t\gtrsim r$ that we found.`
+
+(c) §1.3, "What is new" (two replacements). Replace
+`we found no unconditional large or huge deviation result for smooth linear statistics of the zeros of the Gaussian entire function other than Sodin's estimate above.`
+by
+`we found no unconditional large or huge deviation result for smooth linear statistics of the zeros of the Gaussian entire function other than Sodin's estimate and the bound of \cite[\S8.5]{GN19} above, and the latter is weaker than Corollary~\ref{cor:sharp} for $t\ll r^3$.`
+and replace
+`The order $r^4$ at $t=cr^3$ (Theorem~\ref{thm:huge}(b)) is in the spirit of the known macroscopic results for $n(r)$ \cite{ST05,GN19}, although we found no explicit statement for smooth $h$; the constants $(4/A_\pm\pm\delta)c$ appear to be new.`
+by
+`The order $r^4$ at $t=cr^3$ (Theorem~\ref{thm:huge}(b)) is in the spirit of the known macroscopic results for $n(r)$ \cite{ST05,GN19}, and a lower bound of order $c^2r^4$ for $-\log\Prob\{\pm r\,\nbar(r,h)>cr^3\}$ follows from the bound of \cite[\S8.5]{GN19}; the matching upper bound and the constants $(4/A_\pm\pm\delta)c$ appear to be new.`
+
+(d) §5.5, before Remark 5.1. Replace
+`The following remark shows that this is not sharp there. It relies on a theorem of Krishnapur, which we have not re-proved.`
+by
+`This is not sharp there: the bound of \cite[\S8.5]{GN19} quoted in \S\ref{sec:known} gives $-\log P_\pm(r,\lambda)\ge C\lambda^2/\|\nabla h\|_{L^2}^2-O(r^2\log^2r)$, and the following remark derives $-\log P_\pm(r,\lambda)\ge\lambda^{2-o(1)}$ from a published theorem of Krishnapur, which we have not re-proved.`
+
+(e) Problem 7.3 (two replacements). Replace `we only know that the order is at least $r^4$ (Corollary~\ref{cor:sharp})`
+by `we only know that the order is at least $r^4$ (Corollary~\ref{cor:sharp} and \cite[\S8.5]{GN19})`, and replace
+`for $t\gg r^3$, Remark~\ref{rem:krishnapur} gives an upper bound for the probabilities, but we have no lower bounds.`
+by
+`for $t\gg r^3$, \cite[\S8.5]{GN19} and Remark~\ref{rem:krishnapur} give upper bounds for the probabilities, but we have no lower bounds.`
+
+After R5, `STATUS.md` BEYOND item 6 should record the [GN19, §8.5] correction.
+
+### Optional changes
+- **O1 (§1.3; Remark 5.1 is such a transfer).** Replace `do not transfer to $h\in C^2_0$, whose fluctuations are of order $1/r$.` by
+  `do not transfer to $h\in C^2_0$, whose fluctuations are of order $1/r$, except for the crude consequence of \cite{Kri06} in Remark~\ref{rem:krishnapur}.`
+- **O2 (Lemma 3.4(b); I in the definition of D⁺ is compact).** Replace `a translate of the square $[0,\rho)^2$` by
+  `a translate of the square $[0,\rho]^2$`.
+- **O3 (Remark 3.8; say which c′).** Replace `\cdot\frac{t^2}{\log(er/t)}$. In the range` by
+  `\cdot\frac{t^2}{\log(er/t)}$. So the remark holds with $c'$ the smaller of the two constants, which is $c_h$ of \S\ref{sec:proof-large}. In the range`
+- **O4 (issue numbers, as already given for [FH99], [Nis10], [So00]).** Insert `no.~1, ` before the pages of [GN18] and [GN19],
+  `no.~2, ` for [Se92b] and [KR60], `no.~6, ` for [Kri06], and `no.~3, ` for [NSV08].
+- **O5 (closest analogue on compact manifolds).** Insert, at the end of the "Indicator statistics" paragraph (before the blank line
+  preceding `\emph{What is new.}`), the sentence
+  ` For random polynomials and sections of line bundles on compact K\"ahler manifolds, Shiffman, Zelditch and Zrebiec \cite[Theorem~1.5]{SZZ08} proved upper bounds $e^{-C_{\delta,\phi}N^{m+1}}$ for macroscopic deviations of smooth linear statistics.`
+  and, before `\bibitem[Ts08]{Ts08}`, the item
+  `\bibitem[SZZ08]{SZZ08} B. Shiffman, S. Zelditch and S. Zrebiec, \emph{Overcrowding and hole probabilities for random zeros on complex manifolds}, Indiana Univ. Math. J. \textbf{57} (2008), no.~5, 1977--1997; arXiv:0805.2598.`
+- **O6 (abstract; Theorem 1.3(a) needs the upper tail bound for all t, including t ≫ r³, which the preceding sentences do not
+  state).** Replace `Consequently, the cumulant generating function`
+  by `Moreover, the cumulant generating function`.
+- **O7 (Remark 1.5; π/3.17 = 0.99104).** Replace `=0.991\cdot\frac4{A_\pm}` by `\ge0.991\cdot\frac4{A_\pm}`.
+
+VERDICT: PASS WITH MINOR REVISIONS (required R1–R5; optional O1–O7).

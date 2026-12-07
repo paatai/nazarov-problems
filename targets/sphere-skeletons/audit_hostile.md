@@ -1,7 +1,7 @@
 # Hostile audit (with literature check) — sphere-skeletons (N069 = P037-Q7)
 
-**Status: IN PROGRESS (last saved 2026-12-07 18:50 UTC). Verdicts in §0–§2 are final. The random-sampling run in §3.4 is
-still pending. Nothing else will change.**
+**Status: FINAL (2026-12-07 19:06 UTC).** No fatal error. Fixes F1–F5 are minor, F6 is cosmetic. Literature: Theorem 4 is
+partly known (the same bound holds for $N=3,4$ by a quadratic bound from 2000) and new for $N\ge5$ as far as we can tell.
 
 Auditor: hostile auditor with literature check. Version audited: `constructor_A.md` as of 2026-12-07 17:17 (41046 bytes) and
 `NOTE.md` as of 17:16 (11890 bytes). All numerics use independent code in `code_audit/` (single-threaded, about 100 kB). No file
@@ -294,8 +294,17 @@ Remark (3). Whether $2N-4$ is attained for other $N\ge5$ is open.
 This is a sanity check of the constructor's §6 table and of Conjecture C. 70% of configurations are uniform and 30% clustered (a
 random subset shrunk towards one point). Only configurations with $M\ge2$ are classified, because $M=1$ forces a bouquet whose dual is a
 tree.
-- $N=3$, 3000 samples (seed 21): $M$ histogram $\{1:2920,\ 2:80\}$. 75 of the 80 configurations with $M=2$ were classified, and **all are theta**. The other 5 were flagged by my classifier (near-tie or face inconsistency) and excluded; see the re-check below. No non-simple $G$.
-- $N=4$: pending.
+- $N=3$, 3000 samples (seed 21): $M$ histogram $\{1:2920,\ 2:80\}$. 75 of the 80 configurations with $M=2$ were classified, and **all are theta**. The other 5 were flagged by my classifier for a near-tie of crossing angles at one maximum. (At an anisotropic node, separatrices arrive tangent to the slow eigendirection, so their crossing points on a small trapping circle can nearly coincide.) Re-check (`replay_fail.py`):
+  - 4 of the 5 give a consistent theta (faces $2,2,2$) at some setting.
+  - The fifth has maximum degrees $3,3$ and a rotation system with a single face. That is only possible for the theta graph with two tied darts swapped: every rotation system of a dumbbell is planar.
+
+  So **all 80 configurations with $M=2$ are theta**. No non-simple $G$.
+- $N=4$, 2000 samples (seed 22): $M$ histogram $\{1:1877,\ 2:121,\ 3:2\}$. 103 of the 123 configurations with $M\ge2$ were classified. Types seen:
+  - $D_4$ (degrees $4,4$; faces $2,2,2,2$): 79;
+  - theta-with-loop (degrees $3,5$; faces $1,2,2,3$): 22;
+  - dual of the diamond (degrees $3,3,4$; faces $2,2,3,3$): 2.
+
+  The other 20 were flagged, all for crossing-angle near-ties. On re-check every one gives a consistent predicted type at some setting (13 $D_4$, 7 theta-with-loop). Totals over all 123: $D_4$ 92, theta-with-loop 29, dual of the diamond 2. **No non-simple $G$, and no type outside the six of Conjecture C.** Together with the families of §3.3 (nested chain, petals, $K_4$), all six predicted $N=4$ maps were seen, consistent with the constructor's §6.
 
 ## 4. Literature check
 | # | query / source | result |
