@@ -1,0 +1,4 @@
+(m,k)=(4,2), n=10: E f=0.00e+00, E G_0=0.00e+00, max constraint residual=0.00e+00; E[|f| - Lam|G|] = 0.108407346410, closed form 0.108407346410; cube value E[|f| - Lam|grad f|] = -9.733439
+(m,k)=(3,3), n=9: E f=0.00e+00, E G_0=0.00e+00, max constraint residual=0.00e+00; E[|f| - Lam|G|] = 0.029300953649, closed form 0.029300953649; cube value E[|f| - Lam|grad f|] = -8.539885
+(m,k)=(2,1), n=3: E f=0.00e+00, E G_0=0.00e+00, max constraint residual=0.00e+00; E[|f| - Lam|G|] = -0.721441469079, closed form -0.721441469079; cube value E[|f| - Lam|grad f|] = -1.534545
+(m,k)=(5,1), n=9: E f=0.00e+00, E G_0=0.00e+00, max constraint residual=0.00e+00; E[|f| - Lam|G|] = -0.512407365520, closed form -0.512407365520; cube value E[|f| - Lam|grad f|] = -6.674346

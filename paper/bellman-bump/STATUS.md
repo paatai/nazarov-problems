@@ -58,7 +58,7 @@ claim). [NRV] is cited from `data/src/P087/main.tex` and `data/pdf/P087_arxiv.tx
 text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are cited only for what their titles and abstracts state.
 
 ## Status
-**Awaiting two independent paper audits.**
+**Revisions applied, awaiting confirmation by both auditors** (`REVISIONS.md`).
 
 ## Audits
 - 2026-12-06 22:13 PT: paper audit 1 (bc-b85dd173…) and paper audit 2 (bc-6ecec683…) launched (time box ~2.5 h). Theorem 1.2 / Corollary 1.4 (blind-derived, never
@@ -69,4 +69,9 @@ text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are ci
   the chain on 20 parameter sets down to τ = 1/2000 below 4/K; `check_cycles.py` reproduced). Theorems 1.1, 1.3, Lemma 2.2, Remark 2.3, Lemmas 2.4–2.5, (2.5) and
   the quotation correct; build clean, PDF current. Required (wording only): R1 (l. 113), R2 (l. 587) for K > 4, 'δ₁ ≥ 4c/K not useful' is false — use
   δ₁ ≥ max{c, 4c/K}; R3 (l. 57) '[NRV] proves it' → 'the unrefereed preprint [NRV] gives a proof'. Paper audit 2 pending.
+- 2026-12-06 23:02 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — Theorems 1.1, 1.3 valid (46,615 exact checks); beyond the list all
+  VALID (Theorem 1.2 / Cor. 1.4 no problem found; Prop. 3.1; Remark 3.2 except one clause; Prop. 6.1 / Remark 6.2; Props. 7.1, 7.3); build, metadata,
+  references fine; script reproduces byte for byte. Required: R1 (l. 271) Remark 3.2(2): delete 'the condition (b) is not used', 'three respects' → 'two respects'.
+- 2026-12-06 23:02 PT: revisions applied by the coordinator (`REVISIONS.md`): audit 1 R1–R3 and audit 2 R1, verbatim; main.tex md5 44bb4d99…, main.pdf md5 0acd347e…,
+  13 pp., clean 3-pass build; status: revisions applied, awaiting confirmation by both auditors.
 

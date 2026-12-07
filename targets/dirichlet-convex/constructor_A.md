@@ -267,9 +267,10 @@ between $\log^2\lambda$ and $\lambda^{1/2}$ and no asymptotics of $\widehat{\chi
 
 **Smallest missing lemma (for (P−) on the class "finitely many segments + finitely many $C^\infty$ arcs of positive curvature").**
 *(M)* $\mathcal D_\lambda=P^{\rm curv}_\lambda+\mathcal D^{\rm flat}_\lambda+\mathcal E_\lambda$ with $\|\mathcal E_\lambda\|_{L^1(Q)}=o(\lambda^{1/2})$, where $P^{\rm curv}_\lambda$ is the smoothed (Lemma S) contribution of the
-curved arcs and $\mathcal D^{\rm flat}_\lambda$ the trapezoid decomposition of Lemma 10 for the segments, cut off near the arcs' endpoints. Given (M), the
-argument of Theorem E(b) applies, since all flat contributions are $O(\log^2\lambda)=o(\lambda^{1/2})$. Evidence: Theorem A, Theorem E, Remark F, and every
-computed example has $L_\lambda>\widetilde L_\lambda$ (§8). **Conjecture** (not claimed): $\liminf_\lambda L_\lambda/\widetilde L_\lambda\ge1$ for every convex $W$ with $0\in\operatorname{int}W$.
+curved arcs and $\mathcal D^{\rm flat}_\lambda$ the trapezoid decomposition of Lemma 10 for the segments, cut off near the arcs' endpoints. Given (M) and the
+local stationary-phase expansion on the arcs, the argument of Theorem E(b) is expected to go through, because the flat contributions should be
+$O(\log^2\lambda)=o(\lambda^{1/2})$ (not checked). Evidence: Theorem A, Theorem E, Remark F, and every computed example has $L_\lambda>\widetilde L_\lambda$ (§8).
+**Conjecture** (not claimed): $\liminf_\lambda L_\lambda/\widetilde L_\lambda\ge1$ for every convex $W$ with $0\in\operatorname{int}W$.
 
 ## 8. Numerical evidence [numerical]
 

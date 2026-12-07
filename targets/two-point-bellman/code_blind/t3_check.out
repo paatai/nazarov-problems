@@ -1,0 +1,4 @@
+(c) 20000 random relaxed pairs (n<=6):
+    M = Re(x+iy)^(3/2): violations = 0, max relative excess = -1.053e-09
+    control M2 = x^2 - y^2/2 (not a supersolution): violations = 13144
+(b) concatenation: admissible & correct means in 2000/2000 cases; max |value - average| = 1.42e-14

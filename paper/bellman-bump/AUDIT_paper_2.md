@@ -68,7 +68,7 @@ Required change: R1 only (line 271). The optional suggestions O1–O5 are not co
     λ+1−tλ ≥ 1 and tλℓ ≤ λℓ < P². ✔
   - At t = 1/λ the point is X_w. ✔
 - The moves (line 289):
-  - (2.4) with u(Z_w) = 0 gives g(X_w) ≥ g(Y_w).
+  - (2.7) with u(Z_w) = 0 gives g(X_w) ≥ g(Y_w).
   - Y_w is in the gain region because L = λℓ = (λw)(ℓ/w). The gain is cλℓ(θ − θ/λ) = cθ(λ−1)ℓ.
   - The L-move at uv = λℓ costs δ₁(λ²ℓ² − ℓ²)/(2λℓ) = δ₁(λ²−1)ℓ/(2λ).
   - The total increment is (λ−1)ℓη'. ✔
@@ -98,15 +98,16 @@ Required change: R1 only (line 271). The optional suggestions O1–O5 are not co
     A ≤ αθ < 1.
   - (ii): Lemma 2.4 with the products σ, qσ, σ gives uv ≤ 2σ < δ on the segment. L < P√(uv) holds on it by concavity of
     P√(uv) − L.
-  - (iii): uv = t(1−t)(4s_E − σ) + t²σ ∈ [t²σ, s_E + σ]. Since 2s_E < δ, this is below δ. ✔
+  - (iii): uv = t(1−t)(4s_E − σ) + t²σ ∈ [t²σ, s_E + σ]. Since σ < s_E and 2s_E < δ, this is below δ. Also
+    (tKσ)² < P²t²σ ≤ P²·uv. ✔
 - (5.3): L_E − Kσ/2 = ((2^d − ½)(K−1) + a_E)σ = a_E(4^d q − 1)σ + a_Eσ = a_E s_E. ✔
 - The six steps:
   - (1) The gain at X is cKσ·aθ.
   - (2) The loss is δ₁σ(K² − (K−a)²)/2 = δ₁aσ(K − a/2).
-  - (3) (2.5) with u(R_λX) = λ and u(Y₀) = 2−λ.
+  - (3) (2.8) with u(R_λX) = λ and u(Y₀) = 2−λ.
   - (4) Splits towards 0.
   - (5) (b) applies because αθ ≥ θ/2. The loss is δ₁(L_E − Kσ/2)(L_E + Kσ/2)/(2s_E) = σγ₂, and L' = Kσ/2 ≤ L_E.
-  - (6) (2.4) with t = ½.
+  - (6) (2.7) with t = ½.
   - Combined, they give (5.4) with the stated Γ. ✔
 - The recursion: λ/2 + (2−λ)/2 = 1, so Γ > 0 gives β ≥ rσΓ for all r, which is impossible. Hence (5.5). ✔
 - The limit (§5.2) for fixed t > 2(K−1):
@@ -162,7 +163,7 @@ Required change: R1 only (line 271). The optional suggestions O1–O5 are not co
 - Remark 2.3: the two points have uv = δ; their midpoint is (5√δ/4, 5√δ/4) with uv = 25δ/16. √(uv) is concave on the quadrant. ✔
 - Lemma 2.4: if h₁h₂ ≥ 0, the product is a convex quadratic in τ. If h₁h₂ < 0, r₁ ≤ m₁ and r₂ ≤ m₂ + |h₂| ≤ 2m₂, because
   m₂ − |h₂| = min{p₂, q₂} ≥ 0. ✔
-- §2.3: μ^{-1}B∘R_μ satisfies (a), (b), (c_K), (d) and (e) with the same constants. ✔ (2.3), (2.4) and (2.5) ✔
+- §2.3: μ^{-1}B∘R_μ satisfies (a), (b), (c_K), (d) and (e) with the same constants. ✔ The move inequalities (2.6), (2.7) and (2.8) ✔
 - §2.1:
   - The dynamics (2.2) follow from the definitions of L_J and A_J;
   - N_J = ½(N_{J+} + N_{J−});
@@ -172,7 +173,7 @@ Required change: R1 only (line 271). The optional suggestions O1–O5 are not co
   - Lemma 2.4 gives uv ≤ δ on [x_{J−}, x_{J+}];
   - the loss is δ₁a u_J(L_J − a u_J v_J/2);
   - (c_K) is used only if L_J ≥ K u_J v_J, and (b) only for the "all cases" bound;
-  - the telescoping after (2.6) ✔.
+  - the telescoping after (2.4) ✔.
 
 ### Task 3: attribution, openness, novelty, the conjecture
 
@@ -422,13 +423,14 @@ Blind verdict 2(c): both statements are correct as stated.
 - **O1 (lines 113 and 269: positivity of u).**
   - Line 49 defines weights as positive a.e., but the u of Proposition 3.1 vanishes on I₀ \ I_N.
   - Remark 3.2(1) proposes u + η. Then L_{I_k} − u_{I_k}v_{I_k} = (ηs/3)(2^{k−2N} − 2^{−k}) < 0 for k < N, so the charged Bellman
-    points lie slightly below the surface L = uv, at distance O(η), outside the gain region for K = 1.
+    points lie slightly below the surface L = uv, at distance O(η), outside the gain region for K = 1. This formula was
+    checked in exact arithmetic for N = 1, …, 8.
   - Suggested addition to the parenthetical on line 269: "; the Bellman points x_{I_k}, k < N, then lie at distance O(η) below the
     surface L = uv". On line 113, "weights" could be "a pair (u, v), with u vanishing on part of I₀,".
   - No stated result is affected: Proposition 3.1 and Remark 3.2(2) use the exact u, which only needs Bellman points in Ω̂.
-- **O2 (line 118).** "satisfies the conditions (27)_K other than the one for (B)'_L" understates Proposition 7.3, which also drops
-  (b) and is formulated on Ω̂ ∩ {v > 0}. Suggested wording: "satisfies the conditions (a), (c_K) and (e) on Ω̂ ∩ {v > 0}, for any
-  K > 0".
+- **O2 (line 118).** "satisfies the conditions (27)$_K$ other than the one for $(B)'_L$" is implied by Proposition 7.3 but
+  understates it: the proposition also drops (b), and it is formulated on Ω̂ ∩ {v > 0}. Suggested replacement for these words:
+  "satisfies the conditions (a), \cK\ and (e) on $\Oh\cap\{v>0\}$", keeping ", for any $K>0$ (Proposition~\ref{prop:ansatz})".
 - **O3 (Proposition 7.3, steps (2) and (6)).** The bound h(L,1) ≥ jcL²/K for every j already contradicts the finiteness of h(L,1),
   so step (2) can be dropped. Alternatively, end with "which is impossible (and contradicts (2))".
 - **O4 (Remark 6.2(2)).** NRV Lemma 6.4 is only sketched in NRV. A one-line justification would make the remark self-contained:

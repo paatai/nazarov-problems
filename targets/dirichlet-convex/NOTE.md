@@ -77,10 +77,24 @@ sums over $\lambda W$), $\widetilde{\mathcal D}_\lambda(\xi)=\int_{\lambda W}e(x
 
 ## 6. Claims ledger
 
+Statuses after the first pass of constructor A (2026-12-07); "[proved]" means a complete proof is written in `constructor_A.md`,
+not yet audited or blindly reconstructed (ROLES.md standard not yet met).
+
 | id | claim | status |
 |---|---|---|
-| D1 | Convex polygons: $(1-o(1))\widetilde L_\lambda\le L_\lambda\le(5+o(1))\widetilde L_\lambda$ (absolute; uses project Lemmas 1, 2′, 7′, 10) | [to prove] |
-| D2 | $\widetilde L_\lambda$ for ellipses $E_{a,b}$: $c(\lambda b)^{1/2}\le\widetilde L_\lambda\le C(\lambda b)^{1/2}$, absolute, $\lambda b\ge1$ | [to prove] |
-| D3 | Ellipses $E_{a,b}$ (axis-parallel): $L_\lambda/\widetilde L_\lambda\gtrsim\log(a/b)$ for large $\lambda$ ⇒ (P+) fails | [to prove] (heuristic; numerics planned) |
-| D4 | Curvature-pinched $C^2$ domains: (P) with constants depending only on $\kappa_1/\kappa_0$ (or a weaker statement) | [to prove] |
-| D5 | (P−) for general convex $W$ | [to prove] |
+| D1 | Convex polygons: $(1-o(1))\widetilde L_\lambda\le L_\lambda\le\widetilde L_\lambda+\frac{4s_{\rm irr}}{\pi^3}\log^2\lambda+O_W(\log\lambda)\le(5+o(1))\widetilde L_\lambda$; $3$ instead of $5$ without parallel sides; lower constant $1$ optimal | [conditional on polygon-lebesgue Lemmas 1, 2′, 7′, 10 (fix F1), Prop. 12(a)] (constructor_A §2, Theorem A) |
+| D2 | Axis-parallel ellipses $E_{a,b}$, $a\ge b$: $1.80\sqrt b\le\lim_\lambda\lambda^{-1/2}\widetilde L_\lambda\le3.01\sqrt b$ (same lower bound for every orientation; upper $3.58\sqrt b$) | [proved] (constructor_A §4, §5) |
+| D3 | Axis-parallel ellipses: $\max\{1,0.0864\log\frac a{2b}\}\le\lim L_\lambda/\widetilde L_\lambda\le3.12+0.434\log^+\frac a{2b}$; hence **(P+) fails, the answer to (P) is no** | [proved] (constructor_A §4, Corollary C) |
+| D4 | $C^\infty$ convex $W$ with positive curvature: $\liminf L_\lambda/\widetilde L_\lambda\ge1$, $\limsup\le1+(\rho_{\max}/(\pi\rho_{\min}))^{1/2}$; with D3, constants must depend on the curvature pinching | [proved, using the classical asymptotics (F4)] (constructor_A §6, Theorem E) |
+| D5 | (P−) for general convex $W$ (conjecture: $\liminf L_\lambda/\widetilde L_\lambda\ge1$) | open; holds on average over lattice translates for every $W$ ([proved], constructor_A §7, Remark F); smallest missing lemma (M) stated there |
+| D6 | Centred ellipses, any orientation: $\lambda^{-1/2}L_\lambda\to\Lambda=\int_Q\mathbb E|\sum_nA(\xi+n)\cos2\pi\theta_n|$, $\lambda^{-1/2}\widetilde L_\lambda\to\frac2\pi\int_QA$, $A=\frac{|E|}{\pi^2}h_E^{-3/2}$; $\Lambda>\widetilde\Lambda$ | [proved] (constructor_A §3, Theorem B); formulas checked to $\approx0.5\%$ [numerical] |
+| D7 | Centred ellipses: $\lim L/\widetilde L\le1.12+0.60\sqrt{a/b}$; $\ge c_v(a/b)^{1/4}$ if the minor axis has badly approximable slope | [proved] (constructor_A §5, Proposition D) |
+| D8 | Axis-parallel slope: $\lim L/\widetilde L\approx0.169\log\frac ab$ (real-Gaussian value) | [numerical] (fit $0.511/2.95\approx0.173$) |
+
+## 7. Outcome of the first pass (constructor A)
+
+(P) has a negative answer: within axis-parallel centred ellipses $\lim_\lambda L_\lambda/\widetilde L_\lambda\to\infty$ as $a/b\to\infty$ (D3). The lower half (P−) survives
+in all proved cases (polygons D1; smooth positively curved domains D4; centred ellipses D6) with constant $1$. Open: (P−) for general convex
+$W$ (boundaries mixing segments and curved arcs; boundaries without curvature bounds). Next steps: hostile audit of Theorems B, E and
+Corollary C; blind reconstruction of Corollary C; literature check whether the ellipse phenomenon (lattice-orientation dependence of
+Lebesgue constants of elliptic partial sums) is known.
