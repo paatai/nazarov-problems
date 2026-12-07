@@ -1,0 +1,10 @@
+k=1 best:
+N=384: U_nn=-0.5153 at node 306, sink distance 1.706
+N=1024: U_nn=-0.4945 at node 818, sink distance 1.729
+N=2048: U_nn=-0.7507 at node 322, sink distance 1.750
+N=2048: local maxima of U on the 2h layer: 2; layer max 0.61785; interior grid max 0.61694
+k=2 best:
+N=384: U_nn=-0.9187 at node 77, sink distance 1.829
+N=1024: U_nn=-1.2086 at node 628, sink distance 1.674
+N=2048: U_nn=-1.2081 at node 1257, sink distance 1.672
+N=2048: local maxima of U on the 2h layer: 3; layer max 1.08025; interior grid max 1.07885

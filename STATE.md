@@ -42,9 +42,9 @@ PAUSED).
   comparable gaps; sup form ⇔ L² form). Hostile (bc-59013287…), blind A (bc-0548e987…: C1, T2, E) and blind B (bc-33e6a9d8…: M, P9, P10) running.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): bc-3baa8bf9…
 - bernoulli-factory (P047-Q1 / N185): SOLVED (16:49 PT): HNP Conjecture 34 VERIFIED (all r ≥ 0; fair-coin reading). Paper writer running (bc-f6f60ebf…).
-- zygmund-union (P005-Q3 / N132, quantitative Zygmund theorem for a union of two spectra): constructor A done (17:01 PT), question not settled;
-  partial claims (weak ⇔ strong; shifted case uniform in r and J translates; anchored unions incl. two lacunary sequences; sets of k arcs uniformly
-  in the spectra; reduction to a uniform singular-value count). Hostile (bc-3c7db059…) and blind level 1 (bc-62f7a6d1…) running.
+- zygmund-union (P005-Q3 / N132): VERIFIED partial (17:45 PT; hostile + blind): weak ⇔ strong; shifted case uniform in r and J translates;
+  anchored unions incl. two lacunary sequences; k-arc sets uniformly in the spectra; essential spectrum; (S) ⇔ Lemma S ⇔ k-uniformity. Question open.
+  Paper writer launched.
 For each completed constructor: hostile audit (+ literature) and blind reconstruction in parallel; then paper writer; then two paper audits;
 any statement a writer adds beyond the verified list gets its own blind check before the paper can be final.
 

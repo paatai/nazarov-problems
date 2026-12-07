@@ -1,3 +1,5 @@
 start 0: U_nn = -1.3506 (start -1.4697), sink distance to s 2.196
 start 1: U_nn = -0.5151 (start -1.4477), sink distance to s 1.706
 start 2: U_nn = -0.9120 (start -1.3545), sink distance to s 1.678
+start 3: U_nn = -1.2561 (start -1.5875), sink distance to s 1.456
+best U_nn = -0.5151; x = [-0.0497, -0.0266, 0.0143, -0.1005, 0.2728, -0.0031, 0.116, 0.0538, 0.0885, -0.0414, -0.0307, 0.0282, -0.0109, 0.0738, -0.0235, -0.0116, -0.5256, 0.4726]

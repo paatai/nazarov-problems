@@ -65,10 +65,17 @@ Notation: $L^2_\Lambda=\{f\in L^2(\mathbb T):\operatorname{spec} f\subset\Lambda
 |---|---|---|---|
 | C1 | (S) ⇔ finite version ⇔ anti-concentration; (S) for $R$ ⇔ (W) for all $\Lambda_1,\Lambda_2\in\mathcal Z_R$ | [proved] | constructor_A.md A1 |
 | C2 | Shifted case $\Lambda_2\subset\Lambda_1+r$: $C(E)\le F_R(\mu(E))$ uniformly in $r$ | [proved, modulo N93 Cor. 3.5′] | A3 |
-| C3 | Finitely many shifts ($J$ translates of one $\Gamma\in\mathcal Z_R$): bound $F_{R,J}(\mu(E))$, uniform in the shifts | [proved, modulo N93 Cor. 3.5′] | A3 |
+| C3 | Finitely many shifts ($J$ translates of one $\Gamma\in\mathcal Z_R$): bound $F_{R,J}(\mu(E))$, uniform in the shifts | [proved, modulo N93 Thm 1.4 and Cor. 3.5′] (for $J=2$ only Cor. 3.5′; audit F6); VERIFIED | A3 |
 | C4 | Fixed $E$: essential lower bound $\ge\mu(E)-\sup_{r\ne0}|\hat\chi_E(r)|$ (modulo finite rank) for the general union | [proved] | A5 |
 | C5 | (S)$_R$ ⇔ Lemma K$_R$ ⇔ Lemma X$_R$ ⇔ Lemma S$_R$ (uniform count of singular values of $X_E=P_{\Lambda_2}\chi_EP_{\Lambda_1}$ above $\mu(E)-\delta$) | [proved, modulo N93 Cor. 3.5′ and step (i)] | A2, A7.1 |
-| C6 | Anchored unions (bounded unanchored cross multiplicity), incl. any two lacunary sequences in $\mathbb N$ (ratio ≥ $q_0>1$, bound depending on $q_0$) and unions with ≤ T heavy cross differences | [proved, modulo N93 Thm 3.6 and Cor. 3.5′] | A4, A4′ |
+| C6 | Anchored unions (bounded unanchored cross multiplicity), incl. any two lacunary sequences in $\mathbb N$ (ratio ≥ $q_0>1$, bound depending on $q_0$) and unions with ≤ T heavy cross differences | [proved, modulo N93 Thm 3.6 (uniformly over $R'\le R+2$, audit F2) and Cor. 3.5′]; VERIFIED | A4, A4′ |
 | C7 | (S) for finite unions of $k$ arcs and their periodizations $\{Dt\in F\}$: $C(E)\le F_{R,k}(\mu(E))$, uniformly in $\Lambda_1,\Lambda_2\in\mathcal Z_R$ | [proved, modulo N93 Cor. 3.5′ (incl. the white-interval form of $\tilde E'$)] | A6 (arcs also via §§3.1–3.2 + Lemma 3.3, A6-arc) |
-| C8 | Lemma S$_R$ in general (equivalently (S), (W); equivalently $\sup_kF_{R,k}<\infty$ in C7, since extremal sets for $\Lambda\subset[a,a+N]$ are unions of $\le N$ arcs); smallest open case: dense Sidon $A$ ∪ $\{a+i(a)\}$, $1\le i(a)\le q$, $q\to\infty$ | [open] (equivalences [proved], A7.1) | A7 |
+| C8 | Lemma S$_R$ in general (equivalently (S), (W); equivalently $\sup_k\mathcal C_k(m)<\infty$ for every $m$, where $\mathcal C_k(m)=\sup\{C(E,\Lambda):\Lambda\in\mathcal U_R,\ E\text{ a union of}\le k\text{ arcs},\ \mu(E)\ge m\}$ is the optimal constant (not the proof bound $F_{R,k}$ of C7, whose supremum is infinite; audit F5), since extremal sets for $\Lambda\subset[a,a+N]$ are unions of $\le N$ arcs); smallest open case: dense Sidon $A$ ∪ $\{a+i(a)\}$, $1\le i(a)\le q$, $q\to\infty$ | [open] (equivalences [proved], A7.1) | A7 |
 | C9 | Adversarial search: no decay of $\inf_E\lambda_{\min}(T_E)$ with size for $|\Lambda|\le 122$ | [numerical] | A7.3 |
+
+## 7. Verification (2026-12-06 17:44 PT; details in `AUDIT.md`)
+C1, C2, C3, C4, C5, C6, C7 and the equivalences of C8 passed the hostile audit (VALID or VALID WITH FIXES F1–F4) and the blind reconstruction
+(level 1, all VALID): VERIFIED. Attribution: Proposition A2 is in essence Nazarov's 1995 "Main lemma" (with the bad-subspace hypothesis in place of
+the HS count); the fibred decomposition of A3/A4 is that of N93 §3.5 and of Kovrijkine's 2000 thesis (Lemma 5: consecutive shifts, constant
+depending on their number), so the shifted case is new only in its uniformity in the shift. C8 itself (Lemma S, i.e. (S)) remains open.
+

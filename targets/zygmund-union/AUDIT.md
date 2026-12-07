@@ -8,7 +8,17 @@ of ≤ k arcs or their preimages under t ↦ Dt, uniformly in the spectra); A7.1
 compression; extremal sets for Λ ⊂ [a, a+N] are unions of ≤ N arcs, so (S) ⇔ k-uniformity in A6). Numerics (|Λ| ≤ 122): no decay found.
 
 ## Hostile audit (+ literature)
-- Launched 2026-12-06 17:02 PT (bc-3c7db059…, `audit_hostile.md`). Pending.
+- Launched 2026-12-06 17:02 PT; finished 17:43 PT (`audit_hostile.md`; numerical checks in `code_audit/`, all pass). **No fatal error.**
+  VALID: A0, A1 (incl. A1.3), Proposition A2, A3, A4′, A5, A6, A6-arc, the [proved] bullets of A7.4. VALID WITH FIXES: Corollary A2 (F1: monotone
+  dyadic envelopes in Lemmas K/X/S), A4 (F2: the constant of N93 Theorem 3.6 taken uniformly over R′ ≤ R + 2; F3: respecify the 'star blocks'
+  example), A7.1 (F4: eigenvalue counts as ranks of spectral projections; δ_R(m) < m − sin(πm)/π). Ledger fixes F5 (C8: the optimal constants 𝒞_k,
+  not the proof bounds F_{R,k}) and F6 (C3, C6 'modulo' lists) applied to `NOTE.md` 17:44 PT. Optional: F7, F8 (sharper constants).
+- Every cited N93 statement matches the draft, including the 'extra input' of A6 (Ẽ′ = Ẽ ∩ ⋃{white J}, or the whole period when Mτ > 1).
+- Novelty: Proposition A2 KNOWN in essence (N93 proof of Theorem 3.6; Nazarov's 1995 preprint 'Main lemma'); A3: mechanism known (N93 §3.5 on the
+  line; Kovrijkine, PhD thesis, Caltech 2000, §1.4.3 Lemma 5: consecutive shifts on the circle, constant depending on their number, so Λ1 ∪ (Λ1 + r)
+  for fixed r is known), uniformity in the shifts NEW AS FAR AS WE CAN TELL; A4 (anchored unions, two Hadamard sequences for any q0 > 1) NEW AFAWCT
+  (only qualitative fixed-E results: Zygmund 1948, Mikheev, Havin–Jöricke, Bonami–Demange); A1.3, A5, A6, A6-arc, A7.1 NEW AFAWCT. No uniform
+  Zygmund-type estimate for Sidon sets found. The question ((S)/(W) for general unions) is still open.
 
 ## Blind reconstruction (level 1)
 - Launched 2026-12-06 17:02 PT (bc-62f7a6d1…, `blind_reconstruction.md`): statements B1 (= A1.3), B2 (= A3), B3 (two lacunary sequences, from A4),
@@ -26,3 +36,13 @@ compression; extremal sets for Λ ⊂ [a, a+N] are unions of ≤ N arcs, so (S) 
   the iterates inside the k-arc class, A6 Step 4 takes E ∪ W and counts runs of white arcs (each arc of E meets at most one run), which works for
   Nazarov's own partition; the blind proof takes W itself and chooses at most k partition arcs. Both use the form of Ẽ′ in the proof of Cor. 3.5′,
   which the hostile audit checks against the draft.
+
+## Verdict (2026-12-06 17:45 PT)
+- **VERIFIED (hostile + blind), partial — the question stays open:** (1) the weak form for every pair is equivalent to the strong form (S)
+  (A1.3 / B1); (2) C(E, Λ) ≤ F_{R,J}(μ(E)) for Λ inside J translates of one set Γ with R(Γ) ≤ R, uniformly in the shifts; in particular
+  Λ1 ∪ Λ2 with Λ2 ⊂ Λ1 + r, uniformly in r (A3 / B2); (3) anchored unions, including any two lacunary sequences with ratio ≥ q0 > 1, with a bound
+  depending only on q0 and μ(E) (A4, A4′ / B3); (4) for every union and every E that is a union of ≤ k arcs or its preimage under t ↦ Dt, a
+  bound F_{R,k}(μ(E)) uniform in the spectra and in D (A6, A6-arc / B4); (5) for fixed E the essential spectrum of T_E lies in [μ(E) − s(E), 1]
+  (the blind reconstruction gives [μ − s, min(1, μ + s)]) (A5 / B5); (6) (S) ⇔ Lemma K ⇔ Lemma X ⇔ Lemma S (a uniform count of large singular
+  values of the cross compression), and (S) ⇔ sup_k 𝒞_k(m) < ∞ for every m, since extremal sets for Λ ⊂ [a, a+N] are unions of ≤ N arcs
+  (Corollary A2, A7.1 / B6). Fixes F1–F6 to be applied in the paper; attribution as in the novelty bullet.

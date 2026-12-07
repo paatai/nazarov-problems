@@ -480,7 +480,7 @@ since $x(1-x)\le\mu$ gives $\E T^2/\mu^2\le1/((2m-1)\mu)=2m/((2m-1)\kappa)\le2/\
 If $\kappa\ge K_*$, both terms are nonnegative. If $\kappa<K_*$, then $\Upsilon(x)\le\mu^{\alpha/2}=(\kappa/(2m))^{\alpha/2}\le(K_*/(2m))^{\alpha/2}$ and $\kappa\ge1$, so the right side is at least $m^{-\alpha}\bigl(\eta\theta-2c_\alpha(K_*/2)^{\alpha/2}\bigr)\ge0$ because $\theta\ge\theta_0(\alpha)$.
 \end{proof}
 
-\begin{lemma}\label{lem:Bphi}
+\begin{lemma}[cf.~{\cite[Lemma~25]{HNP}}]\label{lem:Bphi}
 Let $\alpha\ge1$, $\theta\ge1$ and $n\ge1$. Then $B_n\varphi_n(x)\le C_\varphi\Delta_n(x)^\alpha$ for $x\in[0,1]$, where $C_\varphi:=(\theta+1)2^{\alpha-1}(1+C_\alpha)$.
 \end{lemma}
 
@@ -488,7 +488,7 @@ Let $\alpha\ge1$, $\theta\ge1$ and $n\ge1$. Then $B_n\varphi_n(x)\le C_\varphi\D
 By \eqref{eq:phibounds}, Lemma~\ref{lem:delta}(b) and the convexity of $t\mapsto t^\alpha$, $\varphi_n(k/n)\le(\theta+1)(\Delta_n(x)+|k/n-x|)^\alpha\le(\theta+1)2^{\alpha-1}(\Delta_n(x)^\alpha+|k/n-x|^\alpha)$. Sum against $p_{n,k}(x)$ and use \eqref{eq:binmom}.
 \end{proof}
 
-A lower bound $B_n\varphi_n\ge c\,\Delta_n^\alpha$ also holds, but it is not needed below: condition (iii) will follow from consistency and uniform convergence.
+No lower bound for $B_n\varphi_n$ is needed below: condition (iii) will follow from consistency and uniform convergence.
 
 \section{Proof of the main results}\label{sec:proof}
 
@@ -590,7 +590,11 @@ Let $0<c\le1$ and $f(y)=\frac12+c\,u^2\log|u|$ with $u=y-\frac12$ (and $f(\frac1
 \[
 \bigl|B_nf(\tfrac12)-f(\tfrac12)\bigr|\ge\frac c{32}\cdot\frac{\log n}n=\frac c8\,\log n\cdot\Delta_n(\tfrac12)^2 .
 \]
-Indeed, let $X$ be binomial with parameters $n$ and $\frac12$, and $U=X/n-\frac12$. Then $f(\frac12)-B_nf(\frac12)=c\,\E[U^2\log(1/|U|)]$, and every term is nonnegative because $|U|\le\frac12$. On the event $\{|U|\le n^{-1/4}\}$ we have $\log(1/|U|)\ge\frac14\log n$. Since $\E U^2=\frac1{4n}$ and $\E U^4\le\frac3{16n^2}$,
+Indeed, let $X$ be binomial with parameters $n$ and $\frac12$, and let $U=X/n-\frac12$. Then
+\[
+f(\tfrac12)-B_nf(\tfrac12)=c\,\E\bigl[U^2\log(1/|U|)\bigr],
+\]
+and every term is nonnegative because $|U|\le\frac12$. On the event $\{|U|\le n^{-1/4}\}$ we have $\log(1/|U|)\ge\frac14\log n$. Since $\E U^2=\frac1{4n}$ and $\E U^4\le\frac3{16n^2}$,
 \[
 \E\bigl[U^2;\,|U|>n^{-1/4}\bigr]\le n^{1/2}\,\E U^4\le\frac1{8n}\qquad(n\ge3).
 \]
@@ -598,11 +602,11 @@ Hence $\E[U^2\log(1/|U|)]\ge\frac14\log n\,(\frac1{4n}-\frac1{8n})$, and $\Delta
 \end{remark}
 
 \begin{remark}[constants]
-The constants of the proof are far from optimal. For instance $\theta_0(1)\approx1.5\cdot10^4$ and $\Lambda_3=58753$, whereas in the computations below $\theta=1$ and $D\le5.43$ suffice for all degrees up to $1024$.
+The constants of the proof are far from optimal. For instance $\theta_0(1)\approx1.5\cdot10^4$ and $\Lambda_3=58753$, whereas in the computations below $\theta=1$ and $D\le5.43$ suffice for the three test functions and all degrees up to $1024$.
 \end{remark}
 
 \subsection{Computations}\label{sec:computations}
-The following checks use exact rational arithmetic only (integers and fractions in Python). No floating-point number enters any comparison; floats are used only to print ratios. The scripts \texttt{bfexact.py}, \texttt{check\_lemmas.py} and \texttt{check\_factory.py} and their outputs accompany this paper in the directory \texttt{code}. They are evidence only and are not used in the proofs.
+The following checks use exact rational arithmetic only (integers and fractions in Python). No floating-point number enters any comparison; floats are used only to print ratios. The scripts \texttt{bfexact.py}, \texttt{check\_lemmas.py} and \texttt{check\_factory.py} and their outputs accompany this paper in the directory \texttt{code}. They are evidence only and are not used in the proofs. Throughout, the steps $h_{n,k}$ of Definition~\ref{def:qi} are the largest powers of $2$ not exceeding $\Delta_n(k/n)/2$.
 
 \emph{Test functions.} Let $\psi(y)=\{y\}(1-\{y\})(\frac12-\{y\})$, where $\{y\}$ is the fractional part of $y$. Then $\psi$ is $1$-periodic and continuously differentiable, $\psi'$ is Lipschitz with constant $3$, and $|\psi|\le1/(12\sqrt3)$. Let $g(y)=\sum_{j=0}^{29}2^{-j}\psi(2^jy)$. The second differences of the $j$-th term are at most $\min\{3\cdot2^jt^2,\,2^{-j}/(3\sqrt3)\}$. Using the first bound for $2^j\le1/t$ and the second otherwise shows that $g$ is $M_G$-Zygmund with $M_G=6+2/(3\sqrt3)<32/5$, for any number of terms. Let $G_0=g$ and $G_r(y)=\sum_j2^{-j(r+1)}\psi_r(2^jy)$, where $\psi_0=\psi$, $\psi_1(y)=\{y\}^2(1-\{y\})^2/4$ and $\psi_2(y)=\lfloor y\rfloor/120+(\{y\}^3/3-\{y\}^4/2+\{y\}^5/5)/4$; then $G_r^{(r)}=g$. The functions
 \[
@@ -614,14 +618,14 @@ satisfy the hypotheses of Theorem~\ref{thm:main} with $r=0,1,2$, $M\le\frac{32}5
 \begin{itemize}
 \item Lemma~\ref{lem:elev}(a),(c): exactness of elevation on random rational polynomials, and both expressions for $H_{n,m}$.
 \item Lemma~\ref{lem:mu}: formula \eqref{eq:muformula} against the formula in its proof, the values of $\mu_{n,0},\dots,\mu_{n,3}$, and the bound \eqref{eq:mubound}, in $20804$ cases with $j\le8$ and $n\le256$. The largest observed values of $|\mu_{n,j}(k)|/\Delta_n(k/n)^j$ for $j=2,\dots,8$ are $1.33$, $2.00$, $7.20$, $19.9$, $52.1$, $144$, $538$, against the bounds $4$, $24$, $192$, $1920$, $23040$, $322560$, $5160960$.
-\item Lemma~\ref{lem:qi}(R) for $q\le4$ and $n\le128$. The largest values of $\sum_i|w_{k,i}|$ are $1$, $133.4$, $5013$, $158939$, against $\Lambda_q=1$, $513$, $58753$, $8926550$ for $q=1,\dots,4$.
-\item Lemma~\ref{lem:K1} for $f=G_r$, $r=0,1,2$, with $M=32/5$: $3035$ cases for each $r$, with $\Delta=2^{-2},\dots,2^{-24}$ and $|y-x|/\Delta$ between $2^{-12}$ and $2^{12}$. The largest ratio of the two sides of \eqref{eq:K1} is $0.043$, $0.013$, $0.0064$. Without the chord term (that is, for the Taylor polynomial $T_r$ of degree $r$ at $x=0$), the ratio $|G_r(y)-T_r(y)|/(\frac M{r!}y^{r+1})$ at $y=2^{-m}$ grows linearly in $m$, from $0.03$ at $m=2$ to $1.85$, $0.95$, $0.65$ at $m=26$ for $r=0,1,2$.
+\item Lemma~\ref{lem:qi}(R) for $q\le4$, $n\in\{2q,8,16,33,64,128\}$ and all $k$. The largest values of $\sum_i|w_{k,i}|$ are $1$, $133.4$, $5013$, $158939$, against $\Lambda_q=1$, $513$, $58753$, $8926550$ for $q=1,\dots,4$.
+\item Lemma~\ref{lem:K1} for $f=G_r$, $r=0,1,2$, with $M=32/5$: $3035$ cases for each $r$, with seven points $x$ (including $0$ and $1$), $\Delta=2^{-2},2^{-4},\dots,2^{-24}$, and $y=x\pm2^i\Delta$ with $|i|\le12$ together with $y=0,1$. The largest ratio of the two sides of \eqref{eq:K1} is $0.043$, $0.013$, $0.0064$. Without the chord term (that is, for the Taylor polynomial $T_r$ of degree $r$ at $x=0$), the ratio $|G_r(y)-T_r(y)|/(\frac M{r!}y^{r+1})$ at $y=2^{-m}$ grows linearly in $m$, from $0.03$ at $m=2$ to $1.85$, $0.95$, $0.65$ at $m=26$ for $r=0,1,2$.
 \item Lemma~\ref{lem:barrier} for $\alpha=1,2,3,4$ and $\theta=\lceil\theta_0(\alpha)\rceil+1$, for all $k$ and $m\le96$ and $m\in\{128,192,256\}$, with directed rational rounding of the square roots ($10563$ inequalities for each $\alpha$). With $\theta=1$ the inequality fails only for $\alpha=1$, $m=1$; for $m\ge16$ the smallest ratios of the two sides are $1.46$, $2.01$, $2.82$, $3.92$, against $1+\gamma=1.21$, $1.5$, $1.91$, $2.5$.
 \item Remark~\ref{rem:consecutive} with $c=1/4$ and $\theta=1$. The coefficient equals $-c/(2n)$ exactly. For $n=15$, $63$, $255$, $1023$, $4095$, $16383$ the required $D$ is at least $1.04$, $2.70$, $6.43$, $14.2$, $30.1$, $62.1$, that is, $0.26\sqrt{n+1}$ rising to $0.49\sqrt{n+1}$. The dyadic defect $\max_k|d_{2m,k}|/\Delta_{2m}(k/2m)$ stays below $0.2$ for $m\le512$.
-\item Remark~\ref{rem:bn}, for $f=G_1$ at $x=\frac12$. For $n=2^4,\dots,2^{11}$, the ratio $(B_nf-f)(\frac12)/\Delta_n(\frac12)^2$ grows by about $0.11$ per doubling of $n$, from $0.03$ to $0.73$. The ratio $(f_n-f)(\frac12)/\Delta_n(\frac12)^2$ for the quasi-interpolant stays between $0.04$ and $0.18$.
+\item Remark~\ref{rem:bn}, for $f=G_1$ at $x=\frac12$. For $n=2^4,\dots,2^{11}$, the ratio $(B_nf-f)(\frac12)/\Delta_n(\frac12)^2$ increases by $0.07$ to $0.12$ per doubling of $n$, from $0.03$ to $0.73$. The ratio $(f_n-f)(\frac12)/\Delta_n(\frac12)^2$ for the quasi-interpolant stays between $0.04$ and $0.18$.
 \end{itemize}
 
-\emph{End-to-end construction} (\texttt{check\_factory\_r0.txt}, \texttt{\_r1.txt}, \texttt{\_r2.txt}). For each $f_{(r)}$ we carried out the construction of Section~\ref{sec:proof} with $\theta=1$, the steps $h_{n,k}$ equal to the largest power of $2$ not exceeding $\Delta_n(k/n)/2$, the dyadic levels $n=16,32,\dots,1024$, filling by elevation, and the rounding of Lemma~\ref{lem:round}. The constant $D$ was taken as $1.25$ times the largest value needed at the computed levels, rounded up, instead of $C_BM/\gamma$. For $\alpha$ odd, $\varphi_n(k/n)$ was replaced by a rational upper bound with error less than $2^{-200}$, and all conditions were verified for the family actually computed. For all $n\le1024$ and all $k$ we verified (i), (ii$'$) and the consecutive consistency of the rounded family, and condition (iii) at the $13$ points $0$, $1$, $\frac12$, $\frac13$, $\frac23$, $\frac17$, $\frac3{10}$, $\frac5{16}$, $\frac1{97}$, $\frac{96}{97}$, $2^{-10}$, $1-2^{-10}$, $2^{-16}$. For the unrounded family at the dyadic levels we also verified (i), the dyadic consistency and (iii) at these points. In total about $1.6$ million exact inequalities were checked for each $r$, and all of them hold. Table~\ref{tab:factory} summarizes the results. The defect ratio and the barrier increment are those of Proposition~\ref{prop:ABC}(B) and Lemma~\ref{lem:barrier} at the dyadic levels $32\le n\le1024$.
+\emph{End-to-end construction} (\texttt{check\_factory\_r0.txt}, \texttt{\_r1.txt}, \texttt{\_r2.txt}). For each $f_{(r)}$ we carried out the construction of Section~\ref{sec:proof} with $\theta=1$, the dyadic levels $n=16,32,\dots,1024$, filling by elevation, and the rounding of Lemma~\ref{lem:round}. The constant $D$ was taken as $1.25$ times the largest value needed at the computed levels, rounded up, instead of $C_BM/\gamma$. For $\alpha$ odd, $\varphi_n(k/n)$ was replaced by a rational upper bound with error less than $2^{-200}$, and all conditions were verified for the family actually computed. For all $n\le1024$ and all $k$ we verified (i), (ii$'$) and the consecutive consistency of the rounded family, and condition (iii) at the $13$ points $0$, $1$, $\frac12$, $\frac13$, $\frac23$, $\frac17$, $\frac3{10}$, $\frac5{16}$, $\frac1{97}$, $\frac{96}{97}$, $2^{-10}$, $1-2^{-10}$, $2^{-16}$. For the unrounded family at the dyadic levels we also verified (i), the dyadic consistency and (iii) at these points. In total about $1.6$ million exact inequalities were checked for each $r$, and all of them hold. Table~\ref{tab:factory} summarizes the results. The defect ratio and the barrier increment are those of Proposition~\ref{prop:ABC}(B) and Lemma~\ref{lem:barrier} at the dyadic levels $32\le n\le1024$.
 
 \begin{table}[ht]
 \centering
@@ -643,7 +647,7 @@ This work was done with Grok Bot and Cursor agents.
 
 \begin{thebibliography}{KKLS}
 
-\bibitem[DL]{DL} R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren der mathematischen Wissenschaften 303, Berlin, 1993.
+\bibitem[DL]{DL} R.~A.~DeVore and G.~G.~Lorentz, \emph{Constructive Approximation}, Berlin, 1993.
 
 \bibitem[HNP]{HNP} O.~Holtz, F.~Nazarov and Y.~Peres, \emph{New coins from old, smoothly}, Constr. Approx. \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936v3.
 
@@ -655,7 +659,7 @@ This work was done with Grok Bot and Cursor agents.
 
 \bibitem[Lo]{Lo} G.~G.~Lorentz, \emph{The degree of approximation by polynomials with positive coefficients}, Math. Ann. \textbf{151} (1963), 239--251.
 
-\bibitem[Mac]{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford Mathematical Monographs, Oxford, 1995.
+\bibitem[Mac]{Mac} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford, 1995.
 
 \bibitem[NP]{NP} {\c S}.~Nacu and Y.~Peres, \emph{Fast simulation of new coins from old}, Ann. Appl. Probab. \textbf{15} (2005), no.~1A, 93--115.
 

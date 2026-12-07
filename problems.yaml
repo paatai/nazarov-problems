@@ -2455,7 +2455,18 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'claimed, audit pending — partial: the weak and strong forms are equivalent; bound depending only on μ(E) for Λ2 ⊂ Λ1 + r (uniformly in r), for J translates of one Zygmund set, for anchored unions including any two lacunary sequences, and for sets E made of at most k arcs (uniformly in the spectra); the question reduces to a uniform count of large singular values of the cross compression; full question open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the weak and strong forms are equivalent; a bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r (fixed r was known) and for finitely many translates of one Zygmund set, for anchored unions including any two lacunary sequences, and, for every union, on sets E made of at most k arcs (uniformly in the spectra); the question is equivalent to a uniform count of large singular values of the cross compression, and to the k-arc constants staying bounded as k grows; open'
+  progress: partial
+  result: partial
+  short_title: Quantitative Zygmund theorem for a union of two spectra
+  keywords:
+  - Zygmund theorem
+  - lacunary Fourier series
+  - uncertainty principle
+  - Turán lemma
+  - spectral gaps
+  - Sidon sets
+  - Hilbert–Schmidt operators
   openness_file: catalog/openness/E1_uncertainty.md
   target: zygmund-union
 - id: N133

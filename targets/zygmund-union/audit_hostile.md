@@ -351,4 +351,18 @@ unpublished thesis (Kovrijkine 2000, Lemma 5).
 
 ## 7. Numerical checks (`code_audit/`)
 
-(pending — being run)
+Script `code_audit/audit_checks.py` (numpy only, about 10 s, fixed seed); output `code_audit/audit_checks_out.txt`. Exact
+Fourier coefficients of grid-cell sets are used ($\hat\chi_E(r)=\widehat{1_I}(r\bmod G)\,(1-e^{-2\pi ir/G})/(2\pi ir)$), so no aliasing.
+
+| # | Claim tested | Instances | Worst case found | Claimed bound |
+|---|---|---|---|---|
+| 0 | A0(c) $s(E)\le\sin(\pi m)/\pi$; $x-\sin x\ge x^3/12$ on $[0,\pi]$ | 300 random sets (cells, $\le8$ arcs, sublevel sets) + extremal superlevel sets | $s(E)-\sin(\pi m)/\pi\le5.6\cdot10^{-17}$ (equality cases, rounding); Taylor bound true | $\le0$ |
+| 1 | A1.3: $R(\Lambda_i)\le\max_jR(A_j,B_j)$ for the prime-dilated super-lacunary gluing | 200 random block families ($J\le5$, $R\le3$, repeated blocks) | excess $0$; control run without dilations: excess up to $9$ | $\le0$ |
+| 2 | A4: $R(\Lambda_i)\le R(q_0)$, nearest-point $K_\varphi\le K(q_0)$ | $q_0\in\{1.05,1.1,1.3,1.5,2,3,5\}$, ratios near $q_0$, sequences up to $10^{14}$, independent and interleaved pairs | e.g. $q_0=1.05$: $R=32\le63$, $K_\varphi=21\le78$; $q_0=3$: $R=1$, $K_\varphi=1$ | within bounds everywhere |
+| 3 | A6 Step 4: $E\cup\bigcup\{\text{white }J\}$ has $\le$ #arcs of $E$ components | 20000 random $k$-arc sets ($k\le6$), partitions into $P\le300$ arcs, $\gamma\in[10^{-4},\frac12]$ | excess $0$ | $\le0$ |
+| 4 | A7.1(d): $\{|f|<c\}$ has $\le N$ arcs for $\operatorname{spec}f\subset[0,N]$ | 400 polynomials, $N\le39$, grid $2^{16}$ | excess $0$; equality $N$ attained 64 times (two-term case) | $\le0$ |
+| 5 | A5: $|S|\le4RL(4L+3)$; matching after removing $S$; $\lambda_{\min}$ of the Fejér form on $\Lambda\setminus S\ge m-s(E)$ | 40 random unions ($R\le2$, $L\le8$), random sets | $|S|/(4RL(4L+3))\le0.085$; matching always; $\lambda_{\min}-(m-s(E))\ge6.0\cdot10^{-3}$ | $\le1$; true; $\ge0$ |
+| 6 | A3: $\|\mathcal Q_E\|_{HS}^2\le J^2R\mu(E)$; $J$-term Gram $\lambda_{\min}\ge\rho_J(m)$ | 60 random $\Gamma\in\mathcal Z_R$, shifts up to $10^6$, $J\le4$ | HS ratio $\le0.27$; $\lambda_{\min}/\rho_J\ge1.6$ | $\le1$; $\ge1$ |
+
+These checks found no counterexample to any tested step. They are sanity checks of the elementary steps, not evidence about the
+open problem (for which see C9 and A7.3).

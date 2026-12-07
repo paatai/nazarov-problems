@@ -1,7 +1,7 @@
 # constructor_A — skeleton-topology (P037-Q6 / N068)
 
 Mechanism assigned (self): explicit robust configurations + support lemma; reduction of the key test case (isthmus = loop
-saddle) to a deterministic problem. Status: IN PROGRESS (seventh save, 01:37 UTC). Nothing here is audited.
+saddle) to a deterministic problem. Status: IN PROGRESS (eighth save, 01:45 UTC). Nothing here is audited.
 
 References to `paper/gef-basins/main.tex` are by label: `prop:global`, `lem:sink`, `lem:sides`, `lem:S0`, `lem:NS`,
 `lem:sectors`, `lem:bridge`, `lem:trap`, `lem:zerodisk`, `lem:support`, `thm:B`, `lem:maxmod` (section "Open problems"),
@@ -136,6 +136,15 @@ $K_{in}$ not a tree.
     threshold $0$.
   - Lesson for audit: the optimiser finds discretisation artefacts quickly, so any positive value must be re-checked at
     higher $N$.
+- `bie_opt_sink.py` (Q-b: $k=1,2$ interior sinks at distance $\ge0.3$ from $\partial D$, $|D|=\pi/2+k\pi$, same guards).
+  - Random sampling, 300 cases for each $k$: the maximum of $U_{nn}$ at the global boundary maximum is $-0.99$ ($k=1$) and
+    $-0.93$ ($k=2$), with median $-1.43$ (`bsink_sample_k*.txt`).
+  - Nelder–Mead, 8 starts: best $-0.515$ ($k=1$). Re-checked by `check_sink.py` (`check_sink.txt`): $-0.494$ at
+    $N=1024$, at the same point. That shape has two nearly equal $b$-maxima; at $N=2048$ the global one switches to the
+    other, where $U_{nn}=-0.75$. The interior grid maximum stays below the boundary-layer maximum.
+  - So the margin is thinner than in the zero-free case ($-0.49$ against $-1.3$), but still max-type. This is a narrow
+    test for (Q-b): loops around zeros can also arise from interior saddles of potentials with sinks, which only the
+    sampling of §2 and of gef-basins covers.
 - CPU: from 01:28 every run was pinned to one BLAS thread per process (at most two processes). Earlier numpy runs did not
   pin threads and may have exceeded the two-core budget for short periods.
 
@@ -274,7 +283,9 @@ Status:
 - [numerical] for 407 random and optimised polynomial shapes, plus about 1200 boundary-integral cases with arbitrary
   smooth shapes (designed non-convex ones included), with and without interior sinks (§2). There is also a direct
   optimisation over Fourier curves (`bie_opt.py`, converged values re-checked at $N=2048$). Observed margin, in both
-  optimisations: $U_{\tau\tau}\ge-0.70$ at the global boundary maximum, against the threshold $-2$.
+  optimisations: $U_{\tau\tau}\ge-0.70$ at the global boundary maximum, against the threshold $-2$. With interior sinks
+  the margin is thinner: $U_{\tau\tau}\approx-1.5$ ($U_{nn}\approx-0.49$, `bie_opt_sink.py`). So the interior-sink
+  version is the less supported half.
 Interpretations: $U_D$ is the regular part of the Neumann Green function with a boundary pole, i.e. the "narrow escape"
 mean first-passage time. The lemma is a hot-spots statement of the same flavour as Rauch's, for a different functional.
 Attempted proofs that did not close [failed]:
@@ -364,7 +375,8 @@ no loop saddle"; for degree-1 vertices, "no max–saddle births inside basins".
   and it fails if the lemma fails for some smooth domain.
 - For general isthmuses one also needs the interior-sink version.
 - [proved] It holds for radially monotone bulbs.
-- [numerical] It holds in every experiment.
+- [numerical] It holds in every experiment. The margin is wide for zero-free bulbs ($U_{nn}\le-1.3$ at the global
+  boundary maximum) and thinner with interior sinks ($-0.49$).
 
 ## 6. Claims ledger (constructor A)
 | id | claim | tag |

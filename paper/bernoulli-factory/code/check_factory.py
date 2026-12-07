@@ -14,7 +14,7 @@ Verified exactly (integer or Fraction arithmetic, no floating point in any compa
   - (i), (ii') and the consecutive consistency g_{n-1} <=_n g_n, h_n <=_n h_{n-1} for all n <= N and all k,
     and (iii) at the test points for all n <= N, for the rounded family.
 Floats are used only for the printed ratios.
-usage: python3 check_factory.py r > check_factory_r{r}.txt
+usage: python3 check_factory.py r [N] > check_factory_r{r}.txt   (r = 0, 1, 2; N = 1024 by default)
 """
 import sys
 import time
@@ -28,7 +28,7 @@ r = int(sys.argv[1])
 q = alpha = r + 1
 A0, CC = {0: (Fr(1, 2), Fr(1)), 1: (Fr(1, 2), Fr(4)), 2: (Fr(7, 20), Fr(16))}[r]
 M = CC * M_G
-N = int(sys.argv[2]) if len(sys.argv) > 2 else 512
+N = int(sys.argv[2]) if len(sys.argv) > 2 else 1024
 THETA = 1
 NOS = [16, 32, 64, 128]
 XS = [Fr(0), Fr(1), Fr(1, 2), Fr(1, 3), Fr(2, 3), Fr(1, 7), Fr(3, 10), Fr(5, 16), Fr(1, 97), Fr(96, 97),

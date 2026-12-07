@@ -1,0 +1,14 @@
+A0(c): max over sets of s(E) - sin(pi m)/pi = 5.55e-17 (claim <= 0, up to grid error); x - sin x >= x^3/12 on [0,pi]: True
+A1.3: max over 200 instances of R(Lambda_i) - max R(A_j,B_j) = 0 (claim <= 0); control without prime dilations: max excess = 9 (shows the dilations are needed)
+A4 (nearest-point anchoring, ratio >= q0):
+    q0=1.05: max R(Lambda_i)=32 (bound R(q0)=63); max K_phi=21 (bound K(q0)=78)
+    q0=1.1: max R(Lambda_i)=10 (bound R(q0)=26); max K_phi=7 (bound K(q0)=33)
+    q0=1.3: max R(Lambda_i)=4 (bound R(q0)=6); max K_phi=3 (bound K(q0)=9)
+    q0=1.5: max R(Lambda_i)=2 (bound R(q0)=3); max K_phi=2 (bound K(q0)=5)
+    q0=2.0: max R(Lambda_i)=1 (bound R(q0)=2); max K_phi=2 (bound K(q0)=3)
+    q0=3.0: max R(Lambda_i)=1 (bound R(q0)=1); max K_phi=1 (bound K(q0)=2)
+    q0=5.0: max R(Lambda_i)=1 (bound R(q0)=1); max K_phi=1 (bound K(q0)=1)
+A6 Step 4: over 20000 random k-arc sets and partitions, max (#components of E1) - (#arcs of E) = 0 (claim <= 0)
+A7.1(d): over 400 trig polynomials with spectrum in [0,N], max (#arcs of {|f|<c}) - N = 0 (claim <= 0); equality N attained 64 times
+A5: max |S| / (4RL(4L+3)) = 0.085 (claim <= 1); matching property after removing S: True; min over instances of lambda_min(Fejer form on Lambda\S) - (m - s(E)) = 6.04e-03 (claim >= 0)
+A3: max HS^2 / (J^2 R mu(E)) = 0.273 (claim <= 1); min lambda_min(J-term Gram on E) / rho_J(m) = 1.6 (claim >= 1)
