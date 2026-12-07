@@ -2523,7 +2523,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES: for every α of irrationality exponent 2 (e.g. the golden ratio) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; for irrational α the limit exists iff the exponent is 2; polygons without parallel sides whose irrational slopes have exponent 2 have limit (2/π³)(sides + irrational sides)'
   openness_file: catalog/openness/E1_uncertainty.md
   target: polygon-lebesgue
 - id: N136
@@ -2537,8 +2537,9 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'claimed, audit pending — answer YES: ω = Ω = 2/π³ (from the claimed asymptotics for irrationality exponent 2, which holds for almost every α); see target polygon-lebesgue'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: polygon-lebesgue
 - id: N137
   slug: discrete-versus-continuous-dirichlet-kernels-for
   title: Discrete versus continuous Dirichlet kernels for convex domains

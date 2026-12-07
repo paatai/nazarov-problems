@@ -1,6 +1,6 @@
 # Constructor A — N135 / P006-Q1 (polygon-lebesgue)
 
-Version 4 (2026-12-07; v3 added §9.2–9.4: inhomogeneous sums and general polygons; v4 re-proves the cited polygon inputs of [NP]
+Author: Curated by Paata Ivanisvili. Version 4 (2026-12-07; v3 added §9.2–9.4: inhomogeneous sums and general polygons; v4 re-proves the cited polygon inputs of [NP]
 (formula (*), NP §6 Proposition 2 I, and II for exponent-2 slopes) in §9.1 and §9.3, so the polygon results no longer depend on them). Full proofs of the main results below. Tags follow `targets/ROLES.md`; "[proof written]" means a
 complete proof is in this file but it has **not** yet been audited or blindly reconstructed, so nothing here is final.
 
@@ -45,6 +45,10 @@ slopes. **[proof written, §9.3 (Lemmas 7, 10, 11 and Proposition 12 re-prove th
 **Proposition 6 (parallel sides).** If every irrational slope of $W$ has irrationality exponent $2$ and its sides lie on at most two lines
 (e.g. $W$ convex), then $L_\lambda(W)=\frac1{2\pi^2}\big(\sum_j\mathcal M_{\alpha_j}+\sum_{\alpha_j\notin\mathbb Q}\mathcal M_{\alpha_j}\big)\log^2\lambda+o(\log^2\lambda)$ (NP's notation).
 **[proof written, §9.4, using Lemma 7′ and Proposition 12(b) of §9.3]**
+
+**Lemma 7′ and Proposition 12 ([NP §6, Proposition 2], which NP prove in outline).** Part I holds for every polygon. Part II holds for every
+polygon whose irrational slopes all have exponent $2$. For every polygon,
+$L_\lambda=\iint|\widetilde{\mathcal D}_\lambda|+\iint|\sum_\Gamma\varepsilon(\Gamma)e(\lambda\nu_\Gamma s)f_{\Gamma,\lambda}(t+\alpha_\Gamma s)|+O(\log\lambda\log\log\lambda)$ (the general form of (*)). **[proof written, §9.3]**
 
 So the answer to N135 is **yes**: e.g. for the triangle $W_\alpha$ with $\alpha=(\sqrt5-1)/2$ (one side of irrational slope),
 $L_\lambda(W_\alpha)/\log^2\lambda\to8/\pi^3$, i.e. the irrational side counts as two sides in the constant $\frac{2}{\pi^3}\#\{\text{sides}\}$; and also for
@@ -504,7 +508,10 @@ oversampling 4/16/32), `code_A/sweep.py` (convergent denominators), `code_A/swee
   $2.6,3.1,3.6,4.1,4.7$: increments $0.45$–$0.55$ per doubling of $\lambda$, i.e. linear in $\log\lambda$, while $L_\lambda$ grows from $5.3$ to $13.4$ resp. $5.5$ to
   $15.1$ with increasing increments. A wrong sign or phase in one boundary term would leave a term of norm $\asymp\log^2\lambda$ in $R_\lambda$.
   $\big(L_\lambda-\iint|\widetilde{\mathcal D}_\lambda|-\sum_\Gamma\|f_{\Gamma,\lambda}\|_1\big)/\log^2\lambda$ is $-0.084,-0.067,-0.058,-0.051,-0.043$ ($W_\alpha$) and $-0.34,-0.29,-0.24,-0.20,-0.18$
-  (three slopes): decreasing, as Propositions 9 and 12 predict, but far from the asymptotic regime at these $\lambda$.
+  (three slopes): decreasing, as Propositions 9 and 12 predict, but far from the asymptotic regime at these $\lambda$. Second differences in
+  $\log\lambda$ of $\iint|\widetilde{\mathcal D}_\lambda|$ over $\lambda=100,200,400$ give the coefficient $0.195$ resp. $0.193$ of $\log^2\lambda$, versus $\frac6{\pi^3}=0.1935$ (Lemma 7; both
+  triangles have three pairwise non-parallel sides). The same second differences for $L_\lambda$ ($0.31$ resp. $0.29$, versus $\frac8{\pi^3}=0.258$ resp. $\frac{12}{\pi^3}=0.387$) are
+  dominated by lower-order terms at these $\lambda$ and are not evidence either way.
 
 ## 11. Open ends and the next smallest steps
 

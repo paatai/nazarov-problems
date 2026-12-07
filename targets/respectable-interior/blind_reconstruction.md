@@ -92,11 +92,10 @@ $h\in L^1$, and $\varphi_\rho$ preserves null sets.
 **(c) The operators.** For a (matrix or vector) function $F$ on $\mathbb T$ and $s\in[1,\infty]$ put
 $V^{(s)}_\rho F:=(F\circ\varphi_\rho)\,k^{(s)}_\rho$. Then $|V^{(s)}_\rho F|=|F\circ\varphi_\rho|\,|\varphi'_\rho|^{1/s}$ pointwise for any pointwise norm,
 so by (b) $V^{(s)}_\rho$ is an isometry of $L^s$ (any matrix size, any pointwise norm). For $s=\infty$ it is composition with a
-null-set-preserving homeomorphism, also isometric. By the chain rule $(\varphi_\rho\circ\varphi_{-\rho})'=1$ and (a),
-$V^{(s)}_\rho V^{(s)}_{-\rho}=V^{(s)}_{-\rho}V^{(s)}_\rho=I$ (the product $k^{(s)}_{\rho}(\varphi_{-\rho})\,k^{(s)}_{-\rho}$ is a continuous function on
-$\overline{\mathbb D}$ whose principal logarithm is $\frac1s\big[\operatorname{Log}\varphi_\rho'(\varphi_{-\rho})+\operatorname{Log}\varphi'_{-\rho}\big]$, a
-continuous $\frac{2\pi i}{s}\mathbb Z$-valued function vanishing at $z=-\rho$... more simply: both Logs have imaginary part in $(-\pi,\pi)$ and sum to
-an element of $2\pi i\mathbb Z$, hence to $0$). So **$V^{(s)}_\rho$ is a surjective isometry with inverse $V^{(s)}_{-\rho}$.** $V_r$ of the claim is
+null-set-preserving homeomorphism, also isometric. By the chain rule $(\varphi_\rho\circ\varphi_{-\rho})'=1$, i.e.
+$\varphi_\rho'(\varphi_{-\rho}(z))\,\varphi'_{-\rho}(z)=1$; so $V^{(s)}_{-\rho}V^{(s)}_\rho F=F\cdot\exp\big(\frac1s[\operatorname{Log}\varphi_\rho'(\varphi_{-\rho})+\operatorname{Log}\varphi'_{-\rho}]\big)$,
+and the bracket is a logarithm of $1$ (so lies in $2\pi i\mathbb Z$) with imaginary part in $(-2\pi,2\pi)$ by (a), hence is $0$. Thus
+$V^{(s)}_{-\rho}V^{(s)}_\rho=I$, and by symmetry $V^{(s)}_\rho V^{(s)}_{-\rho}=I$. So **$V^{(s)}_\rho$ is a surjective isometry with inverse $V^{(s)}_{-\rho}$.** $V_r$ of the claim is
 $V^{(p)}_r$; put $S_r:=V^{(q)}_r$, $T_r:=V^{(2)}_r$.
 
 **(d) Hardy spaces.** For $1\le s<\infty$, $H^s$ is the $L^s$-closure of analytic polynomials. If $P$ is an analytic polynomial,

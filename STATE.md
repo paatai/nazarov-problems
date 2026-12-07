@@ -62,7 +62,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile (bc-3730bb5a…) and
   blind level 1 (bc-bc0e7fbc…) running.
 - green-potential (P011-Q3 / N006, necessity of the Green-potential conditions for the two-weight Hilbert transform): bc-1a8fedcc…
-- polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): bc-2eefa5af…
+- polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): constructor A claims a FULL answer YES (19:59 PT):
+  for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
+  polygons with exponent-2 slopes. Hostile (bc-e9c887b2…), blind A (bc-e4d768e9…: triangle, N136) and blind B (bc-637c77c1…: polygons) running.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality

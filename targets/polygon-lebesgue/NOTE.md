@@ -1,6 +1,6 @@
 # N135 / P006-Q1 — Can L_λ/log²λ converge for a polygon with an irrational slope?
 
-Locked note (note-writer, first version 2026-12-07). Catalogue: `problems/N135-*/problem.tex`, `catalog/papers/P006.md`
+Author: Curated by Paata Ivanisvili. Locked note (note-writer, first version 2026-12-07). Catalogue: `problems/N135-*/problem.tex`, `catalog/papers/P006.md`
 (P006-Q1), `catalog/openness/E1_uncertainty.md` (block "P006-Q1 / P008", status STILL OPEN as of 2026-12-06).
 Companion problem: N136 = P006-Q2 (ω = Ω?).
 
@@ -88,3 +88,4 @@ Since $S_\lambda$ depends only on $\lfloor\lambda\rfloor$ and $\log^2\lambda\sim
 | C7 | Polygon, no two sides parallel, $s'$ of $s$ slopes irrational of exponent 2: $L_\lambda/\log^2\lambda\to\frac{2}{\pi^3}(s+s')$ | [to prove] (constructor_A: proof written, Cor. 5 via Lemmas 7, 10, 11 and Prop. 12 in §9.3, which re-prove the needed parts of NP §6 Prop. 2; v3 version was conditional on NP Prop. 2 I–II) |
 | C8 | Polygon whose irrational slopes have exponent 2 and lie on ≤ 2 lines each (e.g. convex): $L_\lambda\sim\frac{1}{2\pi^2}(\sum_j\mathcal M_{\alpha_j}+\sum_{\alpha_j\notin\mathbb Q}\mathcal M_{\alpha_j})\log^2\lambda$ | [to prove] (constructor_A: proof written, Prop. 6 with Lemma 5′ in §9.4, using Lemma 7′ (= NP Prop. 2 I) and Prop. 12(b) (= NP Prop. 2 II for exponent-2 slopes) of §9.3; v3 version was conditional on NP Prop. 2 I–II) |
 | C9 | General formula for every irrational $\alpha$: $I_\lambda=\frac{2}{\pi^3}[\log^2\lambda-\log^2\frac{\lambda}{q_n}-\sum_{m<n}\log^2\frac{q_{m+1}}{q_m}]+o(\log^2\lambda)$ | [to prove] (conjecture; constructor_A §11 item 1; heuristic only — numerics at accessible λ inconclusive, deficits about 20–60% of predicted, §10) |
+| C10 | NP §6 Prop. 2: I for every polygon; II for every polygon whose irrational slopes have exponent 2; general form of (*) for every polygon | [to prove] (constructor_A: proof written, Lemmas 7′, 10, 11 and Prop. 12, §9.3; NP give only an outline; decomposition checked numerically, §10) |
