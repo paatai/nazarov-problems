@@ -90,4 +90,10 @@ the outputs. Total size 60 KB.
   derivations of item 1 (radius 0.3358) and item 3 (quasi-polynomial extension) agree with the paper; all six scripts reproduce byte-identically;
   clean build (15 pp.); metadata, quotations and acknowledgment fine; Problem 1 stated as open. Required: R1 (l. 691) the claim that the |g(0)| lower
   bound fails for s_a > 0.267 contradicts Theorem 5.8 (positive up to 0.3358) — replace 0.267 by 0.3358. Optional O1–O5. Revisions wait for audit 2.
+- 2026-12-06 20:58 PT: paper audit 2 finished (`AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS** — no mathematical error; every constant checks; all six scripts
+  reproduce; build and metadata clean; its blind derivations of items 2 (cluster constant 0.0904), 4 (0.29√n for all n ≥ 2) and 6 (§8 reduction) done.
+  Required: R1 (l. 503–505) reword Theorem 5.8 — read literally it claims |Φ| > 0.127 for s(x) ≤ 0.3358, but only |Φ| > 2.2·10⁻⁴ is proved; R2 (l. 691)
+  = audit 1's R1 (0.3358, not 0.267); R3 (l. 53, 131, 135, before 140) drop 'n ≥ 64' from Theorem B(b) (Remark 6.2(1) proves it for every n ≥ 2) and
+  note that Theorem 5.8 gives a larger radius; R4 (l. 114, 129) Rahman–Stankiewicz's Theorem 6′ inserted into Hayman's proof gives 0.0359 instead of
+  0.025 (state the comparison accordingly).
 

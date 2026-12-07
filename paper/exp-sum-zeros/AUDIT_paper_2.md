@@ -1,12 +1,311 @@
 # Paper audit 2 — `paper/exp-sum-zeros/`
 
-Auditor 2 (independent; `AUDIT_paper_1.md` not read). Audited version: `main.tex` md5 b6dc0a4bf599e4f1ad8bcb1e5e4db289
-(776 lines), `main.pdf` md5 f1149ceaa6b569151be3a6b123802421 (15 pp.), `STATUS.md`, `code/`.
+Auditor 2 (independent: `AUDIT_paper_1.md` was not read, nor were the lines added to `STATUS.md` after this audit
+started). Audited version: `main.tex` md5 b6dc0a4bf599e4f1ad8bcb1e5e4db289 (776 lines), `main.pdf` md5
+f1149ceaa6b569151be3a6b123802421 (15 pp.), `STATUS.md` (as of the start of the audit), `code/`. Both md5 sums were
+rechecked at the end of the audit and had not changed. Scratch work is in `/tmp/aud2` (not part of the repository).
+Line numbers below refer to `main.tex`.
 
-*(Work in progress — saved early. Derivations for task 2(a)–(c) below were written before reading the paper's proofs of
-Theorem 7.1(b), Remark 6.2(1) and §8; only the statements had been read.)*
+## 1. Summary
 
-## Derivations written before reading the paper's arguments
+The paper proves partial results on Nazarov's 1992 Problem 1 (at most l+n−2 zeros of p(z) = Σ_{k≤n} c_k e^{iλ_k z},
+|λ_k| ≤ 1, in discs of radius δl). It proves:
+
+- Theorem A: any n zeros have RMS spread > 0.26, refined to 0.3358 through SU(n).
+- Theorem B: for an (n−1)-fold zero at a, N_p(D(a,R)) ≤ (n−1)+eR; no other zero in D(a,0.29√n) for n ≥ 64; no other
+  zero in D(a,n/40) for n ≥ 117, and the order n is sharp.
+- Theorem C: if n−1 zeros have RMS spread ≤ 0.1, then N_p(D(ā,R)) ≤ (n−1)+eR+0.28, refined to 0.0904.
+- Theorem D: N_p(D(z_0,r)) ≤ (1+ε)(n−1)+C(ε)r.
+- Theorem E: an HCIZ zero criterion.
+
+§8 discusses what is missing.
+
+I re-derived every proof and recomputed every constant. The six scripts reproduce their committed outputs byte for
+byte, and my own interval-arithmetic and quadrature checks agree with them. **I found no mathematical error.** Every
+theorem, proposition, lemma and remark is proved correctly, and every numerical constant is a valid certified bound.
+
+All six STATUS items that are beyond the verified list are correct:
+
+- Theorem 7.1(b), constant 0.0904.
+- Remark 6.2(1), radius 0.29√n for every n ≥ 2.
+- Proposition 8.1 and the §8 implications.
+
+My derivations for these, written before I read the paper's arguments, are in §4 and agree with the paper.
+
+The problem is quoted verbatim, the paper states in three places that Problem 1 remains open, and the novelty claims are
+hedged and consistent with `targets/exp-sum-zeros/AUDIT.md`. The references are bibliographically correct. The build is
+clean, the committed PDF is current, and the metadata and acknowledgment line are as prescribed.
+
+Four wording or literature corrections are required (§5):
+
+- **R1:** read literally, the statement of Theorem 5.8 asserts a bound (0.127) that is not proved at 0.3358.
+- **R2:** a sentence in §8 (line 691) misstates how far the paper's own lower bound for |g(0)| reaches. The bound
+  holds up to 0.3358, not 0.267.
+- **R3:** Theorem B(b) is stated with an unnecessary restriction n ≥ 64. The paper itself proves it for every n ≥ 2,
+  and its Theorem 5.8 even gives a larger radius. The introduction and abstract should say so.
+- **R4:** the literature remark on Rahman–Stankiewicz (line 114) is incomplete. Their Theorem 6′, inserted into
+  Hayman's own deduction, improves Hayman's 0.025 to 0.0359. The paper's 0.26 is unaffected.
+
+## 2. FINAL VERDICT: **PASS WITH MINOR REVISIONS**
+
+## 3. Detailed checks
+
+### 3.1 Task 1 — mathematics (independent re-derivation)
+
+**§2 Preliminaries.**
+- Lemma 2.1: correct (Vandermonde argument; merging of frequencies).
+- Lemma 2.2, (P) ⟺ (P′): correct.
+  - For open discs, finitely many zeros lie in D(z_0,r′) with r′ < δl, and integrality gives ≤ l+n−2.
+  - Conversely, take l = ⌈r/δ⌉; the inequality < (n−1)+r/δ is strict.
+- Proposition 2.3 (n = 2): correct.
+  - The zeros form an arithmetic progression of simple zeros with step 2π/|μ| ≥ π.
+  - If m zeros lie on an open chord of length ≤ 2r, then (m−1)π < 2r, so m ≤ ⌈2r/π⌉. This also holds when 2r/π is an
+    integer.
+  - sin z attains the bound, and (P) holds for n = 2 iff δ ≤ π/2.
+  - The n = 2 form of Theorem E, Φ = sin w/w, I recomputed: (UΛU*)₂₂ − (UΛU*)₁₁ = (λ₂−λ₁)(1−2|U₁₂|²) with
+    |U₁₂|² uniform on [0,1].
+- Corollary 2.4 (Langer's lemma after a rotation, strip of width 2r): correct.
+- Example 2.5: correct. The zeros of p_n are π(n−1)ℤ, each of order n−1. A disc of radius π(n−1)/2+ε contains
+  2(n−1) zeros, so with l = n−1, (P) fails for every δ > π/2 and every n.
+
+**§3 Theorem D.**
+- Lemma 3.1 is Nazarov's (1.2) (checked in the archived source).
+- Lemma 3.2: correct. I rechecked:
+  - t_{m+1} ≥ α ⟺ (m+1)h ≥ d(n−1);
+  - m+n−1 ≤ (n−1)|I|/|J|;
+  - |z_k| ≥ 1;
+  - S_j = e^{σt_j} q(t_j);
+  - the final factor e^{σ(β−t_0)} ≤ e^{σ|I|}.
+- Theorem 3.3: correct.
+  - Turán step with I = [−r,R], J = [−r,r]: 4e|I|/|J| = 2e(K+1) and σ ≤ 1.
+  - Blaschke step: |Z−ξ′|/|1−ξ̄′Z| ≤ (|Z|+|ξ′|)/(1+|Z||ξ′|) ≤ 2K/(K²+1).
+  - The two steps combine as stated.
+- The two slips in Nazarov's proof of Lemma 4.2 (line 270) are confirmed in the archived file. "Equal to" should be "at
+  most", and the displayed factor {log(2rR/(R²+r²))}^{−1} is negative. Neither slip affects Nazarov's conclusion.
+- Corollary 3.4: correct.
+  - K(K+1)/(K²+1) = 1+(K−1)/(K²+1) ≤ 1.2072 (maximum at K = 1+√2).
+  - log(4e)+log 1.21 = 2.577 < 2.8, and (K²+1)/(2K) > K/2.
+  - Part (b) follows.
+- Remark 3.5(1): correct.
+  - K = 6: g = 3.2318125, C = 6.2166341.
+  - K = 25: g = 1.9590829, C = 10.287547.
+  - Voorhoeve's 4/π is indeed better at ε = 1.
+
+**§4 Theorem E.**
+- (D1)–(D4): correct.
+- Lemma 4.1 (Newton–Hermite), including the multiplicity statement: correct. The smallest-j₀ argument gives the exact
+  order at x_{j₀}.
+- Lemma 4.2 (HCIZ with complex arguments): correct. The real case is McSwiggen (1.3), extended by the identity theorem
+  (an entire function vanishing on ℝ^{2n}). I checked n = 2 by hand (c₂ = 1; sign conventions consistent).
+- Theorem 4.3: correct. N(x) = L(x)F(x), det L = 1/Δ(x), Δ(ix) = i^{n(n−1)/2}Δ(x), which gives κ_Λ. Multiplicities in
+  (b) and (c) are handled through Lemma 4.1.
+- Remark 4.4: correct.
+- Lemma 4.5: correct (cofactor expansion; one-dimensional kernel; N_a C = 0 via repeated rows; Newton formula with n−1
+  nodes).
+- Lemma 4.6: correct.
+  - Dirichlet moments: 1/n, 2/(n(n+1)), 1/(n(n+1)), and 1/(n²−1) for j≠j′, k≠k′ (from the row-sum identity).
+  - E|Y|² = ‖w‖²‖μ‖²/(n²−1) ≤ (4/3)s².
+  - Lipschitz constant 2√n·s in the Hilbert–Schmidt metric.
+  - Part (c).
+
+**§5 Theorem A.**
+- Lemma 5.2: correct.
+  - Chebyshev bound.
+  - Meckes–Meckes Corollary 17 on U(N), e^{−Nt²/(12L²)}, with L = 2√n·s gives e^{−t²/(48s²)}.
+  - E|Y| ≤ m₁.
+  - |e^{iy}−1−iy+y²/2| ≤ ψ(|y|), and the layer-cake formulas.
+- Lemma 5.1: correct.
+  - Script outputs reproduced:
+    - β(0.26) ≥ 0.12739737;
+    - β(0.1) ≥ 0.97553870 and B₂(0.1) ≤ 1.28550973;
+    - β(0.05) ≥ 0.99653052 and B₂(0.05) ≤ 1.12469071.
+  - My independent adaptive quadrature of the exact τ_s (floating point):
+
+    | s | β(s) | B₂(s) |
+    |---|---|---|
+    | 0.26 | 0.127422 | 2.706106 |
+    | 0.1 | 0.975539 | 1.285509 |
+    | 0.05 | 0.996531 | 1.124690 |
+    | 0.267 | 0.00521 | — |
+    | 0.268 | −0.0135 | — |
+
+    These values are consistent with the certified bounds.
+  - I reviewed the script:
+    - the piecewise bounds are valid for any split points;
+    - the Riemann sums are upper sums of monotone integrands (decreasing Gaussian factor beyond t* ≥ m₁, increasing
+      exponential factor);
+    - the tail condition (t−m₁)² ≥ 96s²t is rechecked at the last grid point.
+- Theorem 5.3 and Corollary 5.4: correct.
+- Corollary 5.5: correct (the s(x)² identity; 0.1√(n−1) < 0.24√n; 0.0576n²/(n−1) > 0.0576n).
+- Proposition 5.6: correct. The divided-difference approximation of z^j e^{iωz} uses nodes that are distinct for small
+  h and stay in the closed disc, and Hurwitz's theorem applies on a circle free of zeros.
+- Proposition 5.7: correct.
+  - Meckes–Meckes Lemma 16: e^{iϑ}V is Haar on U(n).
+  - Log-Sobolev constant 2/n on SU(n) (Bakry–Émery, Meckes–Meckes proof of Theorem 15), with Lipschitz bounds in the
+    HS metric. The Herbst argument gives e^{4θ²s²}.
+  - Poincaré gives Var|Y|² ≤ 32s²E|Y|².
+  - In (c): the bound ½|y|²e^{(−Im y)₊}, Cauchy–Schwarz, e^{2x₊} ≤ 1+e^{2x}, and ½√(16/9+128/3) = 10/3.
+- Theorem 5.8: the mathematics is correct (B(0.3358) = 0.99977931 < 0.99978, and B(0.33583) > 1). For the wording, see
+  R1.
+
+**§6 Theorem B.**
+- Theorem 6.1(i): correct (Vandermonde kernel b*_k; Hermite–Genocchi; density (n−1)! on Σ_n).
+- Theorem 6.1(ii): correct (Jensen with |φ(u)| ≤ e^{|u|}, φ(0) = 1).
+- Theorem 6.1(iii): correct.
+  - ρ = (n−1)/r > 2.
+  - The series for h uses Σμ_k = 0, and |h| ≤ n/(2ρ²(1−2/ρ)) = H.
+  - The contour identity, and the circle mean of |e^{iuζ}| = I₀(rρ).
+  - Robbins' bound and I₀(x) ≤ e^x√(π/(8x)) (via 1−cos θ ≥ 2θ²/π²) give the factor (π/2)e^{1/(12(n−1))}.
+  - H < H̄_n, F is decreasing, and F(64) ≤ 0.0754356 < 0.0755.
+- Remark 6.2: see §3.2.
+- Theorem 6.3: every step checked.
+  - Rouché on |τ| = 2c needs c < 1/12.
+  - Σ1/r_k = 1, the bounds on |r_k|, and |Im r_k| ≤ 3cn.
+  - Re s* ≥ n(1−2c) > cn ≥ max Re ζ_k, and the deformation to the vertical line.
+  - v_lo and v_hi.
+  - x₀, the bound |R(z)| ≤ |z|³/(3(1−|z|)), and γ.
+  - 12c ≤ v_lo/(4n²γ), i.e. 0.3 ≤ 0.328125.
+  - ∫|y|³e^{−ay²}dy = 1/a², which gives E₁.
+  - |r_k+iy|² ≥ |r_k|²+y²/2; log(1+x) ≥ x/2 on [0,1]; the Gaussian tail bound; ∫(1+y²/B²)^{−1} = πB. These give E₃
+    and E₄.
+  - J₀ = (2πV)^{−1/2}, |J₀| ≥ (n/(2πv_hi))^{1/2}, and E₂.
+  - m(n) is monotone for n ≥ 3.
+  - Script reproduced: m(116) = −0.000687 < 0 < m(117) = 0.032423. My independent evaluation of the printed formulas
+    agrees, and m is increasing on 3, …, 399.
+- Remark 6.4: correct.
+  - X = 2T−1 with T ~ Beta(n/2,n/2). From the Poisson integral, φ = Γ((n+1)/2)(u/2)^{(1−n)/2}J_{(n−1)/2}(u); I
+    re-derived this.
+  - Numerically j_{(n−1)/2,1} − n/2 ≈ 1.42·n^{1/3} for n = 64, …, 1000, so the O(n^{1/3}) claim holds.
+  - The Hurwitz argument is correct.
+
+**§7 Theorem C.**
+- Theorem 7.1(a): correct. Taking s = s_a is legitimate because ‖w‖² = (n−1)s_a² ≤ n·s_a². log(1.2856/0.9755) =
+  0.27603 < 0.28 (script: 0.27592). For s_a ≤ 0.05 the constant is 0.12098 < 0.13.
+- Theorem 7.1(b): correct (§3.2 and §4).
+- Remark after Theorem 7.1 (constant 3.06): correct. log(2.7062/0.1273) = 3.0567 < 3.06 (script: ≤ 3.0559642).
+- Corollary 7.2: correct. (2e+0.28/0.26)^{−1} = 0.153528 > 0.1535, and D(z_0,r) ⊂ D(ā,2r).
+
+**§8.1 numerical observations.**
+- ρ₂ = π/2.
+- P₃ = 3Σ(iz)^{3m}/(3m)!, and the zero equation 2cos(√3t/2)+e^{−3t/2} = 0: re-derived.
+- P₄ = 2cos z+2cosh z vanishes at (π/2)(±1±i) (checked by hand), so ρ₄ ≤ π/√2.
+
+**Code.** I reran all six scripts (`concentration_constants.py`, `contour_constants.py`, `saddle_margin.py`,
+`sun_constants.py`, `turan_constants.py`, `evidence_checks.py`) from a copy in `/tmp`. All exited with status 0, and
+every output is byte-identical to the committed `.txt` file.
+
+### 3.2 Task 2 — STATUS items beyond the verified list
+
+1. **Theorem 5.8 and Proposition 5.7 (0.3358).** The mathematics is correct (§3.1). The literal wording of the theorem
+   needs fixing (R1).
+2. **Theorem 7.1(b) (0.0904).** Correct. My derivation (§4, 2(a)), written before I read the proof, is the same as the
+   paper's proof at line 651:
+   - |g(0)| ≥ 1−B(0.1);
+   - |g(w)| ≤ e^{|w|}E e^{−Im Y_a} ≤ e^{|w|+0.04};
+   - Jensen on the circle of radius eR.
+
+   0.04 − log(1−B(0.1)) = 0.09039136 < 0.0904. The margin is 8.6·10⁻⁶, certified in interval arithmetic both by
+   `sun_constants.py` and by me.
+3. **Proposition 5.6 (quasi-polynomials).** Correct (§3.1).
+4. **Remark 6.2(1) (0.29√n for every n ≥ 2).** Correct (§4, 2(b)). The paper's argument at line 559 is the same as
+   mine:
+   - n = 2: Proposition 2.3 gives spacing ≥ π > 0.29√2.
+   - n ≥ 3: the proof of 6.1(iii) needs ρ > 2, which follows from 2c√n < n−1, and F(n) ≤ F(3) ≤ 0.34286616 < 1.
+
+   The monotonicity of F that this uses is proved at line 553 (see O4).
+5. **Corollary 5.5, Remark 6.2(2)–(3), and the remark after Theorem 7.1.** All correct.
+   - Remark 6.2(2):
+     - n = 5: 0.26·5/2 = 0.65 > 0.29√5 = 0.6485.
+     - n = 6: 0.26·6/√5 = 0.6977 < 0.29√6 = 0.7103.
+     - 0.3358n/√(n−1) ≥ 0.3358√n > 0.29√n for all n.
+   - Remark 6.2(3): D(z_0,r) ⊂ D(a,2r).
+   - Remark after Theorem 7.1: constant 3.06 (above).
+6. **Proposition 8.1 and the implications Question 8.2 → (8.2) and → (P), and the Jensen remark.**
+   - The proposition and both implications are correct as stated.
+   - The Jensen remark is correct as an implication, but it contains one false sub-claim ("fails for s_a > 0.267";
+     R2).
+
+   Details and the comparison with my pre-reading derivation are in §4.
+
+### 3.3 Task 3 — problem statement, openness, novelty
+
+- **Quotation (lines 68–90).** I compared the Russian text with the archived verbatim transcription in
+  `catalog/papers/P004.md`, which was checked against page images of the original. They are identical up to LaTeX
+  spacing. The inequality (∗) and the page references (pp. 119 and 120) match, and the English translation is accurate.
+- **(P) and (P′).** (P) (lines 97–98) correctly encodes "no p can have l+n−1 zeros in a disc of radius δl" as
+  N_p(D) ≤ l+n−2 for open discs; the closed-disc variant is discussed after Proposition 2.3. (P′) and Lemma 2.2 are
+  correct.
+- **Openness.** The paper says Problem 1 is open in:
+  - the abstract ("The problem remains open", plus the closing sentence on the unit-disc excess);
+  - §1.2, line 116 ("We found no solution of Problem 1 in the literature, and it remains open");
+  - §8, line 666 ("Problem 1 remains open").
+
+  This is consistent with `targets/exp-sum-zeros/AUDIT.md`.
+- **Novelty (line 168).** The claims are hedged ("as far as we can tell"). Known material is attributed: n = 2, the
+  collinear and path-length bounds, Theorem 6.1(i) (Hermite–Genocchi), Theorem 3.3 (Nazarov), Theorem D (called routine
+  and weaker than Voorhoeve at ε = 1), and HCIZ (classical). This matches the target audit. Two corrections to the
+  comparison with prior and in-paper results are R3 and R4.
+- **"despite the remark in [Na1]" (line 114).** Accurate. Hayman (1973) settles l = 1 with δ = 0.025, while Nazarov
+  wrote that the case is unclear even for l = 1.
+
+### 3.4 Task 4 — references
+
+All 21 entries were checked against Crossref (DOI) or zbMATH.
+
+| Key | Identifier | Notes |
+|---|---|---|
+| [Ca] | 10.1016/0021-9045(91)90006-V | |
+| [dB] | Zbl 1071.65027 | Surv. Approx. Theory 1 (2005), 46–69 |
+| [DLMF] | — | 10.9.4 (Poisson integral) and 10.21.40 (asymptotics of j_{ν,1}) are the right equations |
+| [Fr] | arXiv:2606.24823 | Exists; title and author match; the characterization (unspecified absolute factors in front of n) is accurate |
+| [Ha] | 10.2140/pjm.1973.44.117 | |
+| [HC] | 10.2307/2372387 | pp. 87–120 |
+| [IZ] | 10.1063/1.524438 | |
+| [KY] | 10.1007/BF02259625 | |
+| [La] | 10.1090/S0002-9904-1931-05133-8 | |
+| [Le] | 10.1090/surv/089 | Print edition 2001 |
+| [MBN] | 10.1016/j.jde.2021.03.003 | |
+| [McS] | 10.4171/LEM/1017 | |
+| [MM] | 10.1214/ECP.v18-2551 | |
+| [Na1] | 10.1007/BF02366034 | J. Math. Sci. 78 (1996), no. 2, 195–198, as cited |
+| [Na2] | Zbl 0801.42001 (original); Zbl 0822.42001 (translation) | St. Petersburg Math. J. 5 (1994), 663–717 |
+| [RS] | 10.2140/pjm.1974.54.165 | |
+| [Ro] | 10.2307/2308012 | |
+| [Ti] | 10.1016/S1385-7258(71)80003-3 | |
+| [Tu] | Zbl 0052.04601 | Budapest, 1953 |
+| [Vo] | 10.1007/BF01214940 | |
+
+Statements attributed to sources were checked in the sources themselves:
+- Hayman: Theorem 7 and its deduction on p. 130; Theorem A (Tijdeman); Tijdeman's 3(n−1)+4rΔ on p. 118.
+- Khovanskii–Yakovenko: Theorem 2, §3.3 (3.4), §3.4.
+- Nazarov [Na2]: Lemma 1.3, (1.2), §4.1, Lemma 4.2 and its proof.
+- Meckes–Meckes: Theorem 15, Lemma 16, Corollary 17.
+- McSwiggen: (1.2) and (1.3).
+- Rahman–Stankiewicz: Theorems A′, 4′ and 6′ (see R4).
+
+There are no company names in the bibliography.
+
+### 3.5 Task 5 — build, PDF, metadata, writing rule
+
+- **Build.** Three pdflatex passes on a copy in `/tmp` produced 15 pages with no warnings, no undefined references or
+  citations, and no overfull or underfull boxes. The only "warning" string in the log is the `infwarerr` package
+  banner.
+- **PDF currency.** pdftotext output of the rebuilt PDF and of the committed PDF is identical, so the committed PDF is
+  current.
+- **Metadata.** The PDF title matches `\hypersetup`. Author is exactly "Curated by Paata Ivanisvili"; Creator and
+  Producer are empty. Line 47 is `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, and the running heads are not
+  capitalized.
+- **Acknowledgment.** Line 710 is the last line before the bibliography (under `\subsection*{Acknowledgments}`). It is
+  exactly the acknowledgment sentence prescribed in the audit instructions, character for character. Under the writing
+  rule, this report does not reproduce it.
+- **No other names.** A case-insensitive search of `main.tex` and of the PDF text for company, AI-lab, product and agent
+  names finds no other occurrence. The one extra hit, "Mathematical" in the DLMF entry, is a false positive.
+
+## 4. My derivations for 2(a)–(c), written before reading the paper's arguments, and comparison
+
+The text from "### 2(a)" through the end of "Jensen-type remark (expected form)" was written, and saved in this file,
+after I had read only the statements of Theorem 7.1(b), Remark 6.2(1) and §8, not their arguments. It is reproduced
+unchanged. The comparison with the paper follows in §4.4.
 
 ### 2(a) Theorem 7.1(b): cluster constant 0.0904
 
@@ -86,3 +385,143 @@ centred at a point w_0 ∈ D̄(ā,1), a lower bound |g(w_0)| ≥ e^{−K′}|e^{
 N_p(D(ā,R)) ≤ (n−1) + e(R+1) + 4 + K′, i.e. Question 8.2, whenever g ≢ 0 (Lemma 4.5 needs g ≢ 0). As an implication this
 is correct. Caveat to compare with the paper: such an absolute lower bound cannot hold near configurations a with
 g ≡ 0 (if any exist with s_a < 1), since g depends continuously on a; so the remark can only be a sufficient condition.
+
+### 4.4 Comparison with the paper's arguments (written after reading them)
+
+- **2(a), Theorem 7.1(b), line 651.** Same argument and same constants as mine. The paper cites the upper bound
+  E e^{−Im Y_a} ≤ e^{4s²} through "e^{|w|+0.04}", which is exactly my bound at s = 0.1. Agreement. A minor slip in my
+  own text: in the last sentence of 2(a), the two logarithms are 0.27603 and 0.12102, not 0.27605 and 0.12103. The
+  conclusions (< 0.28 and < 0.13) are unchanged.
+- **2(b), Remark 6.2(1), line 559.** Same argument as mine: n = 2 through Proposition 2.3, and n ≥ 3 through
+  ρ > 2 ⟸ 2c√n < n−1 together with F(3) < 0.343. The paper does not repeat at line 559 that F is decreasing for n ≥ 3,
+  which it proved at line 553 (O4). Agreement.
+- **2(c), Proposition 8.1, line 676.** The paper handles the case εn < 1, which I flagged, correctly. Its "otherwise"
+  branch is εn < max{r,1} ≤ r/0.26 (valid since r ≥ 0.26), and there Corollary 3.4(a) gives
+  N_p < (n−1)+εn+C(ε)r ≤ (n−1)+(1/0.26+C(ε))r. Together with the case "εn ≥ 1 and r ≤ εn", this gives
+  1/δ = max{K,1}/0.26+C(ε). I used Voorhoeve's bound instead of Corollary 3.4(a); the two routes are equivalent.
+  Agreement.
+- **(8.2), line 679.** Correct as a necessary condition. "Weakest case of (8.1)" is informal, but (8.1) ⟹ (8.2) holds
+  as shown in my derivation.
+- **Question 8.2 ⟹ (8.2), line 689.** Identical to my argument, with 3K. Agreement.
+- **Question 8.2 and (P).** The paper does **not** claim that Question 8.2 implies (P). It claims this for the
+  strengthened question (s_a ≤ r and K(r+R), for all r ≥ 1). That claim is correct:
+  - If D(z_0,r), r ≥ 1, contains n zeros, choose n−1 of them as a. Then s_a < r and D(z_0,r) ⊂ D(ā,2r), so
+    N_p(D(z_0,r)) ≤ (n−1)+3Kr.
+  - This gives (8.1), and hence (P) by Proposition 8.1.
+
+  My pre-reading doubt concerned only the unstrengthened question, so it does not apply to the paper. Note that the
+  strengthened question is equivalent to (P′), since (P′) gives it with K = 1/δ. It is therefore a reformulation rather
+  than a reduction (O1).
+- **"Positive for s_a ≤ 0.26" (line 689).** Correct, with K = 3.06 from the remark after Theorem 7.1. Proposition 5.7
+  gives more (O1).
+- **Jensen remark, line 691.** As an implication it is correct. |g(w)| ≤ B₂(1)e^{|w|} for s_a ≤ 1 (B₂ is increasing in
+  s). Jensen is applied centred at w₀ on the circle of radius e(R+1), with D(0,R) ⊂ D(w₀,R+1). Lemma 4.5 needs g ≢ 0,
+  which follows from g(w₀) ≠ 0. Three points:
+  - (i) "What fails for s_a > 0.267 is our lower bound for |g(0)|" is inaccurate. Proposition 5.7(c), which the paper
+    itself uses in Theorem 7.1(b), gives |g(0)| ≥ 1−B(s_a) > 0 for all s_a ≤ 0.3358 (B(0.3358) = 0.99977931). The
+    value 0.267 is only how far Lemma 5.2 reaches: β(0.267) > 0.0051 is certified, and numerically β(0.268) < 0. This
+    is R2.
+  - (ii) The remark takes w₀ ∈ D(0,1) but asks for a lower bound on max_{|w|≤1}|g|, which is attained on |w| = 1. The
+    Jensen bound holds verbatim for |w₀| ≤ 1 (O2).
+  - (iii) The caveat I anticipated is not mentioned in the paper. Suppose some configuration has g ≡ 0 and s_a < 1. g
+    depends continuously on (a, λ), uniformly for |w| ≤ 1. So max_{|w|≤1}|g| would be arbitrarily small for nearby
+    nondegenerate configurations, and the hoped-for absolute lower bound would be false. Restricting to "a for which
+    g ≢ 0" does not avoid this.
+    - For n = 3 no such configuration exists. g ≡ 0 forces e^{iλ_k(a₂−a₁)} to be independent of k, hence
+      |a₂−a₁| ≥ 2π and s_a ≥ π; and a₁ = a₂ is impossible.
+    - Numerical probe (evidence only; Nelder–Mead, 25 random starts each, s_a ≤ 1): the smallest values of
+      max_{|w|≤1}|g| found were 0.84 for n = 3, 0.72 for n = 4 and 0.77 for n = 5. So the route is not obviously
+      blocked for small n. (O2)
+
+## 5. Required changes
+
+**R1 — Theorem 5.8 statement (lines 503–505).**
+
+Problem: Read literally, "Theorem 5.3 … hold[s] with 0.3358 in place of 0.26" includes the quantitative claim
+|Φ_Λ(x)| > 0.127|e^{in x̄ λ̄}| for s(x) ≤ 0.3358. That claim is not proved. The proof gives only
+|e^{−in x̄ λ̄}Φ_Λ(x) − 1| < 0.99978, i.e. |Φ_Λ(x)| > 2.2·10⁻⁴|e^{in x̄ λ̄}|. The route through Lemma 5.2 fails beyond
+s ≈ 0.2675 (numerically β(0.268) < 0).
+
+Replace line 504 by:
+```latex
+Let $n\ge2$, let $\lambda\in\CC^n$ have distinct entries with $|\lambda_k|\le1$, and let $x\in\CC^n$ with $s(x)\le0.3358$. Then $|e^{-in\bar x\bar\lambda}\Phi_\Lambda(x)-1|<0.99978$; in particular $|\Phi_\Lambda(x)|>2.2\cdot10^{-4}\,|e^{in\bar x\bar\lambda}|>0$. Consequently, the second statement of Theorem~\ref{thm:rms}, Corollary~\ref{cor:disc} and the displayed inequality of Corollary~\ref{cor:further} hold with $0.3358$ in place of $0.26$.
+```
+The proof (lines 507–508) can stay as it is.
+
+**R2 — §8, line 691.**
+
+Problem: The clause "what fails for $s_a>0.267$ is our lower bound for $|g(0)|$" contradicts Proposition 5.7(c). The
+paper uses that result in Theorem 7.1(b), and it gives |g(0)| ≥ 1−B(s_a) > 0 for all s_a ≤ 0.3358.
+
+Replace that clause by:
+```latex
+what fails for larger $s_a$ is our lower bound for $|g(0)|$: Lemma~\ref{lem:conc} gives $|g(0)|\ge\beta(s_a)>0$ only for $s_a\le0.267$, and Proposition~\ref{prop:sun}(c) gives $|g(0)|\ge1-B(s_a)>0$ only for $s_a\le0.3358$
+```
+The rest of the sentence is unchanged. For a consistent extension of line 689, see O1(b).
+
+**R3 — Theorem B(b) is stated with an unnecessary restriction and is superseded by the paper's own Theorem 5.8
+(abstract line 53; Theorem B lines 131 and 135; insertion before line 140).**
+
+Problem: The abstract and Theorem B(b) state "no other zero in D(a,0.29√n)" only for n ≥ 64. Remark 6.2(1) proves it
+for every n ≥ 2. Moreover, Theorem 5.8 with Corollary 5.5 gives the larger radius 0.3358n/√(n−1) for every n ≥ 2
+(Remark 6.2(2)). The introduction presents (b) as a separate main result without saying either. Changes:
+- Line 53 (abstract): change "moreover $p$ has no other zero in $D(a,0.29\sqrt n)$ when $n\ge64$, and none in
+  $D(a,n/40)$ when $n\ge117$" to "moreover $p$ has no other zero in $D(a,0.29\sqrt n)$, and none in $D(a,n/40)$ when
+  $n\ge117$".
+- Line 135: change to `\item[(b)] $p$ has no zero in $D(a,0.29\sqrt n)$ other than $a$;`.
+- Line 131: change the theorem's attribution to
+  `[Theorems~\ref{thm:fold}, \ref{thm:saddle} and Remark~\ref{rem:smalln}]`.
+- Insert before line 140:
+```latex
+Part~(b) is Theorem~\ref{thm:fold}(iii) for $n\ge64$ and Remark~\ref{rem:smalln}(1) for $2\le n\le63$. It also follows from the refinement of Theorem~A: by Theorem~\ref{thm:sun} and Corollary~\ref{cor:further}, $p$ has no zero other than $a$ in $D(a,0.3358\,n/\sqrt{n-1})\supset D(a,0.29\sqrt n)$ (Remark~\ref{rem:smalln}(2)). What the contour argument adds is the quantitative bound $|e^{-iu\bar\lambda}\varphi(u)-1|<0.0755$ of Theorem~\ref{thm:fold}(iii).
+```
+
+**R4 — literature remark on Rahman–Stankiewicz (line 114; also line 129).**
+
+Problem: The paper says "we did not find an improvement of Theorem 7 of [Ha]". However, Hayman derives the constant
+0.025 of his Theorem 7 (the case n > 36) from his Theorem 6 [Ha, p. 130]: the radius is n^{1/2}t₀/(e√20) with
+t₀ = α/(2Δn^{1/2}), α = (√5−1)/2, which gives α/(4e√5) ≈ 0.02542 ≈ 1/39.34. Rahman and Stankiewicz
+[RS, pp. 166–167] explicitly replace Hayman's Theorem 6 by their Theorem 6′, which has the same hypotheses and the
+radius t₀√n/(e√10).
+Hayman's own deduction then gives (√5−1)/(4e√10) = 0.035949… > 0.0359 (I certified this value in interval
+arithmetic). RS do not state this improvement explicitly, but it is immediate. The paper's 0.26 still improves on it,
+by a factor of about 7.
+
+- At the end of line 114, replace "Rahman and Stankiewicz \cite{RS} improved several constants of \cite{Ha} by a factor
+  of about $\sqrt2$; we did not find an improvement of Theorem~7 of \cite{Ha}." by:
+```latex
+Rahman and Stankiewicz \cite{RS} improved several constants of \cite{Ha} by a factor of $\sqrt2$; in particular, their Theorem~6$'$ has $e\sqrt{10}$ in place of $e\sqrt{20}$ in \cite[Theorem~6]{Ha}, and Hayman's deduction of the constant $0.025$ from his Theorem~6 \cite[p.~130]{Ha} then gives $(\sqrt5-1)/(4e\sqrt{10})>0.0359$ in place of $(\sqrt5-1)/(8e\sqrt5)\approx0.0254$. We did not find a further improvement of Theorem~7 of \cite{Ha}.
+```
+- Line 129: change "Hayman's Theorem~7 gives $0.025$." to "Hayman's Theorem~7 gives $0.025$, and $0.0359$ with the
+  refinement of Rahman and Stankiewicz (Section~\ref{sec:known})."
+
+The abstract's "This improves the constant $0.025$ in a theorem of Hayman (1973)" remains true and may stay (see O7).
+
+## 6. Optional suggestions
+
+- **O1 (line 689).**
+  - (a) Note that the strengthened version of Question 8.2 (s_a ≤ r, K(r+R), for all r ≥ 1) is equivalent to (P′),
+    since the converse holds with K = 1/δ. It is a reformulation of (P), not a reduction.
+  - (b) After "the answer is positive for $s_a\le0.26$", add: "and the argument of Theorem 7.1(b) with s = s_a gives
+    $N_p(D(\bar a,R))\le(n-1)+eR+4s_a^2-\log(1-B(s_a))\le(n-1)+eR+8.87$ for $s_a\le0.3358$". The value is
+    4(0.3358)²−log(1−B(0.3358)) = 8.86978…, which I certified in interval arithmetic. It could be added to
+    `sun_constants.py`.
+- **O2 (line 691).**
+  - Write w₀ ∈ D̄(0,1), to match the maximum over |w| ≤ 1.
+  - Add the caveat from §4.4(iii): an absolute lower bound for max_{|w|≤1}|g| over nondegenerate configurations with
+    s_a ≤ 1 can hold only if no configuration with g ≡ 0 and s_a < 1 exists. For n = 3 there is none, since degeneracy
+    forces s_a ≥ π.
+- **O3 (line 654).** With Proposition 5.7 instead of Lemma 5.2, the constant 3.06 for s_a ≤ 0.26 improves to 0.865:
+  4(0.26)²−log(1−B(0.26)) = 0.86426, with B(0.26) = 0.44781 already printed by `sun_constants.py`.
+- **O4 (line 559).** Write "since $F$ is decreasing on $n\ge3$ (proof of (iii)), $F(n)\le F(3)<0.343<1$" to make the
+  monotonicity step explicit.
+- **O5 (line 417 and §9, line 701).** The script applies the Riemann sums up to the last dyadic grid point T_end ≤ 40,
+  and the tail bound e^{−T_end} from there, after rechecking the tail condition. The text says "beyond t = 40". The
+  difference is harmless, but "beyond the last grid point (at most 40)" would be exact. §9 could also say that
+  `concentration_constants.py` certifies β(0.267) > 0 and the constant 3.06 of the remark after Theorem 7.1.
+- **O6 (line 289).** "and $C(\eps)$ grows exponentially in $1/\eps$" → "and in this method $C(\eps)$ grows
+  exponentially in $1/\eps$".
+- **O7 (abstract, line 53).** Optionally mention the refinement 0.3358 in item (1), and the Rahman–Stankiewicz value
+  0.0359 in the comparison with Hayman.
+- **O8 (line 168, novelty).** After R3, the novelty sentence could add that part (b) of Theorem B is also a
+  consequence of Theorem 5.8.
