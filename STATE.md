@@ -65,7 +65,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (20:22 PT): only (8.1) is necessary; (8.2), (8.3), M ≤ Cw, N ≤ Cv fail for smeared atoms (also with w, v > 0 a.e.); (8.4) fails for an a.c. version
   of the Lacey–Sawyer–Uriarte-Tuero Cantor pair (arc-supported weights; via the 2014 characterisation); open: (8.4) for a.e.-positive or doubling
   weights. Hostile: no fatal error (21:17 PT); blind VALID ⇒ **N006 SOLVED (answer no)** (22:36 PT); (8.4) alone for a.e.-positive weights open.
-  Paper writer running (bc-99db6c37…).
+  Paper FINAL (19 pp.).
 - polygon-lebesgue (P006-Q1 / N135, can L_λ/log²λ converge for a polygon with an irrational slope?): constructor A claims a FULL answer YES (19:59 PT):
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
@@ -97,7 +97,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
   form (κ = 0; Knothe/product); open: a single global plan. Blind level 1: T1 VALID, P7 VALID; hostile: T1, P7, P8 VALID, P6 VALID WITH FIXES ⇒ **N105 VERIFIED partial** (02:33 PT;
-  1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper writer running (bc-804a4d7b…).
+  1D model-transport proof + obstruction; novelty: new as far as we can tell). Paper written (15 pp.); paper audits running.
 
 ## Follow-up attacks (after final papers)
 - green-potential, constructor B (bc-d95fa130…; finished 02:13 PT, unaudited): perturbed pair w + u, v + u (explicit graded step function u)
