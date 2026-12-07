@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), weak-boundedness (21), zygmund-union (16).
 
 ## Papers in progress
+- sphere-skeletons (N069): writer running (bc-4e482457…).
 - dilation-lifting (N104): writer running (bc-8ea82c0c…).
 - gef-deviations (N078): both paper audits PASS WITH MINOR REVISIONS (literature fix: GN19 §8.5); round 1 applied (17 pp.); confirmations running.
 - centers-mean-width (N121): paper written (18 pp.); paper audits running (bc-e85d5069…, bc-f53c4e7f…).
@@ -138,11 +139,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper FINAL (18 pp.).
 
 ## Eleventh wave (launched 08:16 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
-- sphere-skeletons (P037-Q7 / N069, skeletons for N uniform points on the sphere): constructor A (09:21 PT; unaudited): structure
-  theorem on the sphere; critical points = fixed points of an anti-holomorphic map, M ≤ 2N − 4 (Fatou/Khavinson–Neumann), sharp for N = 3,4,6,12;
-  𝒯₁, 𝒯₂ exact, figure-eight and theta in 𝒯₃; open: Lemma P, Conjecture C. Blind (10:06 PT): S1, S2, S4 VALID, S3 VALID with
-  a correction ("max iff |R′| < 1" only for nondegenerate maxima); disclosed glimpse of NOTE §6 after the proofs, independence intact.
-  Hostile (bc-797d7d24…): running.
+- sphere-skeletons (P037-Q7 / N069, skeletons for N uniform points on the sphere): **N069 PARTIAL** (hostile + blind; 11:08 PT):
+  structure theorem (connected, N disc faces of area 4π/N, S = N + M − 2, isthmus ⇔ loop saddle); critical points = fixed points of
+  conj∘R, M ≤ 2N − 4, #crit ≤ 5N − 10 (partly known for N = 3, 4: Kidambi–Newton; new AFAWCT for N ≥ 5), sharp for N = 3,4,6,12; 𝒯₁, 𝒯₂
+  exact; figure-eight and theta in 𝒯₃ (within six maps). Fixes F1–F6 + blind's nondegeneracy correction. Open: Conjecture C, N ≥ 4, Lemma P.
+  Paper writer running (bc-4e482457…).
 - gef-deviations (P067-Q8 / N078, large/huge deviations of smooth linear statistics of GEF zeros): **N078 PARTIAL** (hostile + blind;
   09:55 PT): t ≍ r: −log P ≍ r² (bounds on the rate function, sharp as κ → ∞); r ≪ t ≪ r³: −log P ~ 4rt/A_± (Seip–Wallstén: cited theorem,
   hypotheses verified ⇒ unconditional); order r⁴ at t = cr³ (c small); exponential-moment threshold 4/A₊; Tsirelson's asymptotics fail at

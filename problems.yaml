@@ -1429,6 +1429,8 @@ problems:
   - anti-holomorphic dynamics
   - Morse–Smale flows
   - embedded graphs
+  recorded: 2026-12-07 11:07 PT
+  recorded_commit: 4643c8f
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -2100,7 +2102,8 @@ problems:
   year: 2008
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, for precisely defined classes of derivations: cylinder liftings are exact (known in substance), so the sharp inequality in all dimensions is equivalent to its 1/N-concave version for marginals; a Jensen barrier shows that no derivation which averages instances of the dimension-free inequality over log-concave pieces can give the sharp dimensional inequality (or any κ > 0 version); second pass: on a boundary gap of the one-dimensional argument, even the largest class of linear certificates built from the dimension-free inequality (log-concave pieces chosen after seeing the data, a part with monotone density and a neutral part) cannot reach the sharp inequality at the extremal model for any κ in (0,1), in particular for convex bodies (new as far as we can tell); for κ < 0 such certificates succeed in many cases (a transport decomposition, a combination lemma, level-splitting certificates, two-piece profiles, and a reduction to half-lines that settles the earlier counterexamples), and one explicit conjecture would give the derivation for n = 1; open: that conjecture, and derivations outside these classes'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, for precisely defined classes of derivations: cylinder liftings are exact (known in substance), so the sharp inequality in all dimensions is equivalent to its 1/N-concave version for marginals; a Jensen barrier shows that no derivation which averages instances of the dimension-free inequality over log-concave pieces can give the sharp dimensional inequality (or any κ > 0 version); second pass: on a boundary gap of the one-dimensional argument, even the largest class of linear certificates built from the dimension-free inequality (log-concave pieces chosen after seeing the data, a part with monotone density and a neutral part) cannot reach the sharp inequality at the extremal model for any κ in (0,1), in particular for convex bodies (new as far as we can tell); for κ < 0 such certificates succeed in many cases (a transport decomposition, a combination lemma, level-splitting certificates, two-piece profiles,
+    and a reduction to half-lines that settles the earlier counterexamples), and one explicit conjecture would give the derivation for n = 1; open: that conjecture, and derivations outside these classes'
   openness_file: catalog/openness/D_convex.md
   target: dilation-lifting
   progress: partial

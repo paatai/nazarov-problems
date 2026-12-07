@@ -1,6 +1,6 @@
 # Paper audit 2 (independent) — paper/centers-mean-width
 
-**Status: DONE (2026-12-07, last saved 19:10 UTC). Verdict: PASS WITH MINOR REVISIONS — four required changes (R1–R4,
+**Status: DONE (2026-12-07, last saved 19:09 UTC). Verdict: PASS WITH MINOR REVISIONS — four required changes (R1–R4,
 exact text below), nine optional ones (O1–O9).**
 
 Audited version: `main.tex` md5 303a5e5b47353d2ece54295897500d4a, `main.pdf` md5 62f705d4b325b4028dbcdb87172316ef (both
@@ -207,7 +207,7 @@ All sources were consulted from /tmp (downloads in `/tmp/cmw_paper_audit2_x7/ref
 | [CFG] | Springer-Verlag, New York, 1991, Problem Books in Mathematics (as in NRY's bibliography) | only as quoted by NRY | OK |
 | [Eg] | Compositio Math. 21 (1969), 125–136 (zbMATH 0179.27401) | planar centroid/circumcentre | OK |
 | [Ga] | Bull. Amer. Math. Soc. (N.S.) 39 (2002), no. 3, 355–405 (zbMATH 1019.26008; Crossref lists 355–406, probably counting a blank page) | Brunn–Minkowski in the proof of Theorem C | OK |
-| [Gr] | Proc. Sympos. Pure Math. 7 (Convexity), AMS, 1963, 233–270 (zbMATH 0142.20503; DOI 10.1090/pspum/007/0156259) | "see also [Gr]" for Minkowski–Radon; published papers cite Grünbaum's §6.1 for it | OK |
+| [Gr] | Proc. Sympos. Pure Math. 7 (Convexity), AMS, 1963, 233–270 (zbMATH 0142.20503; DOI 10.1090/pspum/007/0156259) | "see also [Gr]" for Minkowski–Radon; a 2016 paper on Grünbaum's inequality cites Grünbaum's §6.1 for it | OK |
 | [KLS] | Discrete Comput. Geom. 13 (1995), 541–559 | MRTY's localization lemma | OK |
 | [MRTY] | Title and four authors as in the paper; arXiv:2611.11635, **v1 only** (submitted 8 Nov 2026), unrefereed | Theorem 1.1, §1 (MTY description, D_n increasing, D₂, D₃, lim D_n = 0.2016…) and §4 (extremal bodies) checked in the TeX | OK |
 | [MTY] | Math. Ann. 390 (2024), 1155–1169 | D_d, lim D_d | OK |
@@ -215,7 +215,7 @@ All sources were consulted from /tmp (downloads in `/tmp/cmw_paper_audit2_x7/ref
 | [Ra] | S.-B. Akad. Wiss. Wien (Math.-nat. Kl., Abt. IIa) 125 (1916), 241–258 (JFM 46.0412.01) | Minkowski–Radon. The attribution (Minkowski d = 2, 3; Radon general d) is the standard one. The JFM review mentions only the application to similarly layered bodies and Brunn's theorem; I could not inspect the original. | OK. Title spelling: see O6 |
 | [Ro] | Princeton University Press, 1970 (Princeton Mathematical Series 28; zbMATH 0193.18401) | Theorem 25.5 is correct: a proper convex f is differentiable on a dense subset of int(dom f) whose complement there has measure zero, and ∇f is continuous on it (three independent quotations). Used for h_K, which is finite on ℝ^d. | OK |
 | [Sch] | *Convex Bodies: The Brunn–Minkowski Theory*, Second Expanded Edition, Encyclopedia of Mathematics and its Applications 151, CUP, 2014 (zbMATH 1287.52001; title page verso "Second Edition 2014") | See the bullets after the table. | OK except line 81 (R4) |
-| [Sch71] | Israel J. Math. 9 (1971), 241–249, DOI 10.1007/BF02771589 | Abstract: a map from convex bodies to E^d that is Minkowski additive, equivariant under proper motions and continuous is the Steiner point. This is exactly the characterization (and "rigid motions" in the paper is harmless: a larger group gives a weaker uniqueness hypothesis). | OK |
+| [Sch71] | Israel J. Math. 9 (1971), 241–249, DOI 10.1007/BF02771589 | Abstract: a map from convex bodies to E^d that is Minkowski additive, equivariant under proper motions and continuous is the Steiner point. This is exactly the characterization. "Rigid motions" in the paper is harmless: equivariance under a larger group is a stronger hypothesis, so the paper's statement follows from Sch71's. | OK |
 | [Sc] | Quart. J. Math. Oxford Ser. (2) 40 (1989), 111–117 (as in NRY's bibliography) | planar centroid/circumcentre | OK |
 | [Sh66] | Canad. J. Math. 18 (1966), 1294–1300, DOI 10.4153/CJM-1966-128-4 | The paper is on the Steiner point of polytopes; the full text was not accessible. The characterization for all convex bodies is Sch71's theorem, and Shephard's planar characterization is a different paper (J. London Math. Soc. 43 (1968)). | data OK; content claim not verifiable (R4) |
 
@@ -238,7 +238,7 @@ All sources were consulted from /tmp (downloads in `/tmp/cmw_paper_audit2_x7/ref
   remark after it, and the remark after Theorem 1.4, recall the sharp perimeter bound of NRY for d = 2. The proof uses
   "surface area is 2V_{d−1} with 2 ≤ d−1 ≤ d".
 - **F2 applied.** Theorem 1.2(iii) claims "<" for each body and only "B_d ≤ (d−1)/d + D_d" for the supremum. B₃ is given as
-  "≤ 0.8501701…" everywhere (abstract-free, remark after Theorem 1.2, §6.2, §9). The explicit sentence "The strict inequality
+  "≤ 0.8501701…" in Theorem 1.2(iii), in the remark after it, in §6.2 and in §9 (the abstract does not mention B₃). The explicit sentence "The strict inequality
   for each body gives only '≤' for the supremum B_d in (iii)" is present.
 - **F3 applied.** §8 gives 0.6666584 and 0.6666658 (W_n, n = 10⁵, 10⁶) and 0.7492384 (V_n, n = 10³), matching the code output.
 - **Novelty.**
@@ -323,8 +323,9 @@ by
 by
 > and Schneider \cite{Sch71} proved that it is characterized by these three properties (see also \cite{Sh66}); see \cite[Section~1.7]{Sch} for its definition, additivity and equivariance, and \cite[Section~5.4]{Sch} for its interpretation as a curvature centroid.
 
-After the changes, rebuild with three passes, refresh `main.pdf` and the md5s in `STATUS.md`, and apply R1's wording to
-`STATUS.md`.
+Each old string occurs exactly once in `main.tex`. I applied R1–R4 to a scratch copy, and three pdflatex passes stay clean:
+exit 0, no warnings, undefined references or boxes, still 18 pages, and the same metadata. After the changes, rebuild with
+three passes, refresh `main.pdf` and the md5s in `STATUS.md`, and apply R1's wording to `STATUS.md`.
 
 ## Optional changes
 
