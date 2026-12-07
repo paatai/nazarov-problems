@@ -1,4 +1,4 @@
-STATUS (2026-12-07 21:20 UTC): constructor A, v1 (first pass). Proved (unaudited): Thm A (Green capacity, ideal bound exact),
+STATUS (2026-12-07 21:10 UTC): constructor A, v1 (first pass, complete for this time box). Proved (unaudited): Thm A (Green capacity, ideal bound exact),
 Thm B (log capacity, interior and boundary-distance form), Prop C (Möbius family: Q-unif and Q-κ false), Lemma S (one-atom
 background bound). Open: Q-δ₀ / Q-log; missing lemma in §8. Numerics in §7 (evidence only).
 
@@ -69,8 +69,9 @@ annulus. By (F5), for $\rho\in(r_0^c,1)$: $\tau(\mathbb D)\log\frac1\rho=\mu_K(\
 Step 5. $\nu=\tau/c$ is concentrated on $T$ and $G[\nu]=w/c\le1$. By (F3), $C_*(A_{c\delta})\ge C_*(T)\ge\nu(T)=C(K)/c$. Take the
 supremum over $K\subset E$. $\square$
 
-Remark A1. With $V=1/C$ the statement reads $V_{\mathbb D}(A_{c\delta})\le c\,V_{\mathbb D}(E)$: the Green energy of the sublevel set is
-log-convex in the level, exactly the "ideal" logarithmic convexity that BNS call too good to be true on the interval. So for the disc
+Remark A1. With $V=1/C$ the statement reads $V_{\mathbb D}(A_{c\delta})\le c\,V_{\mathbb D}(E)$: the Green energy of the sublevel set
+satisfies the exact "ideal" convexity in the level. This is the disc analogue of the logarithmic convexity that BNS (§2, after the
+spreading lemma) call too good to be true for intervals and polynomials. So for the disc
 the natural capacity (Green capacity relative to $\mathbb D$) makes the ideal bound true, with constant $1$ and sharp.
 
 ## 3. Theorem B (logarithmic capacity, interior / boundary-distance form) [proved]
@@ -162,8 +163,9 @@ then $1-s|a|=m$ and $|a|-s=|a|-\frac{1-m}{|a|}\le1-(1-m)=m$ ($x\mapsto x-\frac{1
 
 Remark S1 (meaning). Near $a$, $u=m\log|z-a|+h$, $h=U_{\mu'}-M$. If $h\approx h(a)$ on the relevant disc, then
 $A_t\approx D(a,e^{-(t+h(a))/m})$, and the ratio $\operatorname{cap}A_{c\delta}/(\operatorname{cap}A_\delta)^c\approx e^{-(1-c)h(a)/m}\ge(m/e)^{1-c}$.
-So the effective local scale at an isolated atom of mass $m$ is at least $m/e$; Prop. C (scale $\approx2m$) and the "hole" configuration of
-§7 (scale $\approx\pi m$) show that this is sharp up to constants. Turning S1 into a theorem for one isolated atom needs a Harnack
+So the effective local scale at an isolated atom of mass $m$ is at least $m/e$. Prop. C (scale $\approx2m$, with $\eta\approx2m$) and the
+LP optimum of §7 (scale $\approx1.5m$ for every $\eta\to0$) show that this is sharp up to constants. A hand-made configuration also
+reaches scale $\asymp m$: uniform density on $\mathbb T$ with a hole of mass $m$ near $a/|a|$ gives scale $\approx\pi m$ [heuristic]. Turning S1 into a theorem for one isolated atom needs a Harnack
 step: $h\le m\log\frac1R$ on $D(a,R)\subset\mathbb D$ if $\mu'(D(a,R))=0$, so $H=m\log\frac1R-h\ge0$ is harmonic there. This is routine and
 not written out here, so the corresponding NOTE claim C4′ is withdrawn.
 
@@ -177,16 +179,63 @@ whence $m\log\operatorname{cap}L_t=M-t-\int g_{L_t}d\mu$. This was checked on th
 area measure). The untruncated ideal bound for general $\mu$ would follow from concavity of $t\mapsto\log\operatorname{cap}L_t$, which I
 expect but have not proved. NOTE claim C5 is downgraded accordingly.
 
-## 7. Numerics (evidence only) — see code_A/lemma_S_lp.py
-(filled in below after running)
+## 7. Numerics (evidence only) [numerical] — `code_A/lemma_S_lp.py`
+Linear program: maximize $U_{\beta'}(a)-M'$ over $\beta'=\sum_kw_k\delta_{e^{i\varphi_k}}$, $w_k\ge0$, $\sum w_k\le1$, subject to
+$m\log|e^{it_j}-a|+U_{\beta'}(e^{it_j})-M'\le0$ on a grid ($\approx800$ points, geometric near $t=0$), $a=1-\eta$. Constraints are imposed only
+at grid points, so the output is a heuristic discretization, not a bound. Output (optimum divided by $m$):
+
+| $m$ | $\eta=10^{-1}$ | $10^{-2}$ | $10^{-3}$ | $10^{-4}$ | $\log(1/m)$ | Lemma S: $\log(e/m)$ |
+|---|---|---|---|---|---|---|
+| 0.2  | 1.187 | 1.379 | 1.397 | 1.399 | 1.609 | 2.609 |
+| 0.05 | 1.657 | 2.556 | 2.641 | 2.650 | 2.996 | 3.996 |
+| 0.01 | 1.657 | 3.718 | 4.164 | 4.207 | 4.605 | 5.605 |
+
+For large $\eta$ the Jensen bound $\log\frac1{1-|a|^2}=1.661$ is attained; as $\eta\to0$ the optimum saturates at $\approx\log\frac1m-0.4$.
+So the optimal background is $m\log\frac1m+O(m)$, uniformly in $\eta$, and the effective local scale is $\approx1.5m$. Lemma S is sharp up
+to the additive $O(m)$, and the local scale at an atom of mass $m$ is $\asymp m$. Runtime 8 s, one core.
 
 ## 8. What is open; the smallest missing lemma
-Q-δ₀ (and Q-log) remain open. Theorems A and B settle the Green-capacity version and the interior/separated cases with the sharp factor
-$\operatorname{dist}^{1-c}$. Lemma S settles the scale at a single atom. What is missing is a multi-atom, boundary-touching version of
-Lemma S. The smallest form I can state:
+Q-δ₀ (and Q-log) remain open. Summary of what is settled:
+* the Green-capacity version: true, sharp, constant $1$ (Thm A);
+* log capacity for $E$ in a fixed compact subdisc, and for $E$ small compared with its distance $\eta$ to $\mathbb T$: true with the
+  factor $\eta^{1-c}$, which is sharp (Thm B, Cor. B1, Prop. C);
+* uniformity in $\delta$ (Q-unif) and constant-factor ideal bounds (Q-κ): false (Prop. C);
+* the background at one atom of mass $m$ is at most $m\log(e/m)$, so the local scale is $\gtrsim m$ (Lemma S, sharp by §7).
 
-**Missing Lemma (ML).** There are $C,\theta>0$ such that for every admissible triple with $\delta\ge\delta_0$ and every
-$\zeta\in\mathbb T$, $s\in(0,1)$: if $K=A_\delta\cap\overline D(\zeta,s)$ satisfies
-$\operatorname{cap}K\ge s\,(\delta_0/\log\frac1{\operatorname{cap}K})^{-\theta}$... 
+Why Thm B plus Lemma S is not enough [heuristic, supported by §7]. There are one-atom configurations with $\eta\ll m$ in which $E=A_\delta$ is separated
+($\operatorname{diam}E\ll\eta$) but $A_{c\delta}$ is not. Take the atom $m$ at distance $\eta\in[me^{-L},m]$ with background near the Lemma S
+maximum ($L=\delta/m$). Then $A_\delta\approx D(a,\asymp me^{-L})$ and $A_{c\delta}\approx D(a,\asymp me^{-cL})\cap\mathbb D$ (it reaches
+$\mathbb T$). The true ratio is $\asymp m^{1-c}$ (consistent with Q-log), but the two-constants set of Theorem A is a pseudo-hyperbolic disc
+of Euclidean radius $\asymp\eta^{1-c}(me^{-L})^c$, so Thm B only gives $\eta^{1-c}$. The extra information is Bernstein–Walsh-type:
+the background is nearly constant on $D(a,\asymp m)$, which reaches outside $\mathbb D$. In general this has to be organized over all
+scales, as in the BNS dyadic stopping time (and as in N146, where the same step is open).
 
-(ML is stated precisely in §8.1 below.)
+**Missing Lemma (ML: scale lemma for many atoms).** There is an absolute $C$ with the following property. Let $(u,E,\delta)\in\mathcal A$,
+$z_0\in A_\delta$, and $r\in(0,1)$, and put $\mu_r=\mu|_{D(z_0,r)}$, $m_r=\mu_r(\mathbb C)$, $h_r=U_{\mu-\mu_r}-M$. If $m_r\ge Cr$, then
+$$\operatorname{cap}\Bigl(A_{c\delta}\cap\overline D(z_0,\tfrac{m_r}{C})\Bigr)\ \ge\ \tfrac1C\,m_r^{\,1-c}\,
+\Bigl(\operatorname{cap}\bigl(A_\delta\cap\overline D(z_0,r)\bigr)\Bigr)^c .$$
+Evidence for ML. (a) Prop. C and §7: for one atom ($r\to0$, $m_r=m$) the factor $m^{1-c}$ is attained, so the order cannot be improved.
+(b) The analogue of the first step of the proof of Lemma S works verbatim with $m\log|z-a|$ replaced by $U_{\mu_r}$ and $b$ on the ray
+of $z_0$ with $1-|b||z_0|=m_r$. For $\zeta\in D(z_0,r)$ we have $|1-\bar b\zeta|\ge m_r-r$, which gives the background bound
+$h_r(z_0)\le m_r\log\frac{2e}{m_r}$ when $m_r\ge2r$ [sketch, not checked line by line]. (c) What is missing is the passage from this
+background bound to a capacity bound when $\mu_r$ is spread out, i.e. a version of Theorem A localized to $D(z_0,\asymp m_r)$ that may
+leave $\mathbb D$. Evidence against: none found. The natural way to fail is that sublevel sets just outside $\mathbb D$ steal capacity:
+atoms on $|z|=1+\beta$ create lemniscate-like sublevel sets outside $\mathbb D$, so a localized two-constants argument in $D(0,1+\beta)$
+cannot be used blindly.
+Caveat: ML was formulated at the end of the first pass. Its constants and the exact localization ($D(z_0,m_r/C)$) were only checked on
+one-atom configurations, and they may need adjustment. ML does not cover diffuse dips ($m_r<Cr$ at all small scales, e.g. area measure);
+there, flat bottoms make $(\operatorname{cap}E)^c$ easy to beat, but no argument is written.
+How ML would close Q-log: choose, by a stopping time over dyadic scales, $z_0$ and $r$ with $m_r\ge Cr$ and
+$\operatorname{cap}(A_\delta\cap D(z_0,r))\ge(\operatorname{cap}A_\delta)^{1+o(1)}$. Since $\log\frac1{\operatorname{cap}A_\delta}\gtrsim\delta/m_r$ near an
+isolated cluster, this gives $m_r\gtrsim\delta/\log(1/\operatorname{cap}E)$. The stopping-time step is also unproved; it is the
+disc counterpart of the open step in N146.
+
+## 9. Claim summary (tags)
+* Reductions R1–R4 — [proved] (§1).
+* Thm A (Green capacity, ideal bound with constant 1, sharp, no mass condition) — [proved] (§2).
+* Thm B and Cor. B1 (log capacity; interior; separated boundary case with sharp $\eta^{1-c}$) — [proved] (§3).
+* Prop. C (Möbius family; Q-unif false for every $\gamma<1$; Q-κ false for every fixed $\delta$; loss
+  $\asymp(\delta/\log\frac1{\operatorname{cap}E})^{1-c}$) — [proved] (§4).
+* Lemma S (one-atom background $\le m\log(e/m)$) — [proved] (§5); sharpness up to $O(m)$ — [numerical] (§7).
+* Untruncated: $\operatorname{cap}L_t\le e^{(M-t)/m}$ — [proved]; exact formula for continuous $u$ — [sketch, not claimed] (§6).
+* Q-δ₀, Q-log — open; ML (§8) — [conditional/unproved], background part (b) — [sketch].

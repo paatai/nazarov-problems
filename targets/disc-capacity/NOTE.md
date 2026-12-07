@@ -1,4 +1,4 @@
-STATUS (2026-12-07 21:05 UTC): note written by the note-writer (first pass); ledger updated with constructor A (constructor_A.md v1). Nothing is audited yet.
+STATUS (2026-12-07 21:10 UTC): note final for the first pass; the §6 ledger is synced with constructor_A.md v1. Nothing is audited yet.
 
 # N147 / P026-Q2 — Disc version with capacity (Borichev–Nazarov–Sodin)
 
@@ -100,9 +100,18 @@ whose capacity is comparable to their trace on $\mathbb T$, and the constraint $
   $\operatorname{cap}A_{c\delta}\le(4\delta/\log(1/\operatorname{cap}E))^{1-c}(\operatorname{cap}E)^c/(1-e^{-2c\delta/m})$ along the family,
   so Q-κ (hence Q-ideal) is false. Q-δ₀ and Q-log are untouched.
 * C4 [proved] (§5, Lemma S) Background bound at one atom: if $u=m\log|z-a|+U_{\mu'}-M\le0$ on $\mathbb T$, $\mu'\ge0$,
-  $\mu'(\mathbb C)\le1$, then $U_{\mu'}(a)-M\le m\log(e/m)$. The effective local scale at an atom of mass $m$ is therefore $\ge m/e$.
-  Corollary C4′ [proved]: Q-log holds for one-atom dips in case (b).
-* C5 [proved] (§6) Untruncated formula for continuous potentials: $m\log\operatorname{cap}L_t=M-t-\int g_{L_t}\,d\mu$.
-* C6 [numerical] (§7, code_A) A linear-programming check of the sharpness of Lemma S: the optimal background is $m\log(1/m)+O(m)$.
-* Missing lemma (§8): the multi-atom / boundary-touching form of Lemma S (a "local scale $\gtrsim(\delta/\log(1/\operatorname{cap}E))^{C}$"
-  statement for $A_\delta$ in case (c)). Q-δ₀ is open.
+  $\mu'(\mathbb C)\le1$, then $U_{\mu'}(a)-M\le\min\{m\log\frac1{1-|a|^2},\,m\log(e/m)\}$. The effective local scale at an isolated
+  atom of mass $m$ is therefore $\ge m/e$.
+  (An earlier "Corollary C4′: Q-log for one-atom dips in case (b)" is withdrawn and not claimed. It needs a routine Harnack step
+  on the background that is not written; see constructor_A Remark S1.)
+* C5 (§6) Untruncated case: [proved] $\operatorname{cap}L_t\le e^{(M-t)/m}$ for every sublevel set $L_t=\{U_\mu-M\le-t\}$
+  ($\mu(\mathbb C)=m$). For finitely atomic $\mu$ this holds with equality and gives (V-untr) with exponent $c$. The exact formula
+  $m\log\operatorname{cap}L_t=M-t-\int g_{L_t}\,d\mu$ for continuous potentials is only a sketch and is not claimed.
+* C6 [numerical] (§7, `code_A/lemma_S_lp.py`, a discretized LP): for every $m\in\{0.2,0.05,0.01\}$, the maximal background in
+  Lemma S saturates as $\eta=1-|a|\to0$ at $\approx m\log(1/m)-0.4m$. So the local scale is $\approx1.5m$ and Lemma S is sharp up to
+  $O(m)$. This is evidence only.
+* Missing lemma ML (constructor_A §8, boundary-touching multi-atom case (c)). There is an absolute $C$ such that the following holds.
+  Let $(u,E,\delta)\in\mathcal A$, $z_0\in A_\delta$, $r\in(0,1)$, and $m_r=\mu(D(z_0,r))$. If $m_r\ge Cr$, then
+  $\operatorname{cap}\bigl(A_{c\delta}\cap\overline D(z_0,m_r/C)\bigr)\ge C^{-1}m_r^{1-c}\bigl(\operatorname{cap}(A_\delta\cap\overline D(z_0,r))\bigr)^c$.
+  ML combined with a stopping-time choice of $(z_0,r)$ would give Q-log, but that step is not written either. Q-δ₀ and Q-log remain
+  **open**. Heuristically, (c) is the circle analogue of the open "$c+\varepsilon$" question of N146.

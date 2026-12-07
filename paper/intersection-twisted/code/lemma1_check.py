@@ -2,7 +2,7 @@
 in R^3 (Section 8.1 of the paper).
 
 Test bodies: the ball, an ellipsoid, random exp-polynomials with odd terms, unions of off-centre balls,
-a Hoelder-1/2 body and a spiky body (all but the first two are not ellipsoids, most are not origin-symmetric),
+a Hoelder-1/2 body and a body with three smooth bumps (all but the first two are neither ellipsoids nor origin-symmetric),
 on a randomly rotated sphere grid; also an explicit check of the linear rule and of GL-invariance of beta.
 
 Usage: python3 lemma1_check.py [fine|coarse]   (single-threaded; about 80 s for "fine").

@@ -1,10 +1,11 @@
-STATUS: IN PROGRESS (paper auditor 1; started 2026-12-07 20:40 UTC; last save 21:20 UTC).
+STATUS: COMPLETE (paper auditor 1; started 2026-12-07 20:40 UTC; finished 21:11 UTC). VERDICT: PASS WITH MINOR REVISIONS (R1–R5).
 
 # Paper audit 1 — `paper/leja-complex/main.tex` (md5 ec66bcd9bb0309b8a33145205486b6a7)
 
 Author: Curated by Paata Ivanisvili. Role: paper auditor 1 of 2 (independent; `AUDIT_paper_2.md` not read).
 
-Scratch: /tmp/la1 (build, downloaded sources) and `paper/leja-complex/code_audit1/` (independent checks).
+Scratch: /tmp/la1 (build, downloaded sources, test build of the proposed changes) and `paper/leja-complex/code_audit1/`
+(`audit_checks.py` and its output `audit_checks.txt`: independent numerical checks, single-threaded, 16 KB in total).
 
 ## Duty 6 — build, PDF, metadata, names
 
@@ -18,8 +19,8 @@ Scratch: /tmp/la1 (build, downloaded sources) and `paper/leja-complex/code_audit
   Ivanisvili"; Creator and Producer empty.
 - Author line: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`. It prints as "Curated by Paata Ivanisvili" on p. 1 and in the running
   heads; there is no affiliation, address or e-mail.
-- The sentence "This work was done with Grok Bot and Cursor agents." is the last text before `\begin{thebibliography}` (under the
-  unnumbered heading "Acknowledgments").
+- The prescribed acknowledgment sentence appears exactly as required (`main.tex` line 647), and it is the last text before
+  `\begin{thebibliography}` (under the unnumbered heading "Acknowledgments").
 - A case-insensitive search of `main.tex`, the PDF text, `STATUS.md` and `code/` finds no other company, lab, product or agent names.
   `code/` and `STATUS.md` name the open-source libraries numpy and mpmath, which are not company products.
 
@@ -51,7 +52,7 @@ checked against the text where it could be obtained.
 
 | Ref. | Source used | What the paper attributes to it | Result |
 |---|---|---|---|
-| [AN] | `data/src/P129` TeX and arXiv v1 PDF (19 pp.) | Theorem 2 (eq. (1.1) of the paper), Lemma 1 (R2), Lemma 2 (Key Lemma, D ≥ Δ > 0, constant 2/τ², κ = 9/8 + (2/λ)log(1/τ)), §3 (R1), §4, the universal bound τ⁻¹(2/τ)^{q−1}, "[3, pp. 562–563]" for uniformly perfect sets, Λ_n = O(n^{13/4}); the quote | All correct. The quote is verbatim, in "2. Main results", on p. 5 of v1. JAT 275 (2022) 105699 confirmed (Crossref). |
+| [AN] | `data/src/P129` TeX and arXiv v1 PDF (19 pp.) | Theorem 2 (eq. (1.4) of the paper), Lemma 1 (R2), Lemma 2 (Key Lemma, D ≥ Δ > 0, constant 2/τ², κ = 9/8 + (2/λ)log(1/τ)), §3 (R1), §4, the universal bound τ⁻¹(2/τ)^{q−1}, "[3, pp. 562–563]" for uniformly perfect sets, Λ_n = O(n^{13/4}); the quote | All correct. The quote is verbatim, in "2. Main results", on p. 5 of v1. JAT 275 (2022) 105699 confirmed (Crossref). |
 | [Po] | arXiv:2607.01836v2 TeX and .bbl | Lemma 1.1 (q ≥ 2, constant 2τ⁻², γ_τ = γ* + (2/λ)log(1/τ), γ* ≈ 0.6304), Remark 1.1 (log₂(3/2)), Theorem 1.1 (lower bound with the Widom factor, every τ-Leja sequence, every non-polar K ⊂ C), Theorem 1.2 (finite unions of intervals, γ_τ < 1), quote "requires significantly new ideas" | All correct; all uses are labelled as from an unrefereed preprint (F3 applied). |
 | [Ha] | arXiv:2111.12974v1 TeX and PDF (37 pp.; v1 is the only version) | Remark 7.9: §§2.2, 2.3, 3; "(28)–(32)" for the decomposition and the shifts ε_i ∈ (−0.19, 0.3); "(49)" for the minorant P; "§3, proof of (54)" for ρ_H ≈ 1.13; Theorem 2(ii); N < 21 by computation | **Content correct, three equation numbers wrong** (see below). Theorem 2(ii) (= (7): min_N P_N(β) = P_1(β), 1 ≤ b ≤ 5), the notation φ = [0;1,1,…], F_1 = F_2 = 1, and "verify (31)–(33) for all n ≤ 7 and hence N < F_8 = 21 … assume n ≥ 8, N ≥ 22" are as stated. |
 | [CT] | Acta Sci. Math. (Szeged) 70 (2004) 557–608, journal PDF (open at acta.hu) | Theorem 1.7 ends with "b) implies a) for any compact set E"; pp. 562–563 show that uniformly perfect sets satisfy b), using Pommerenke's capacity bound; issue "no. 3–4" | All correct (F2 applied). Theorem 1.7 is on p. 562; the discussion runs to p. 563 and uses [14] = Pommerenke, "Uniformly perfect sets and the Poincaré metric", Theorem 1 (cap(E ∩ D_r) ≥ c₁r). The proof of Theorem 1.7, (5.3), gives g(w) ≤ C r^κ for |w − z| = r, z ∈ E, which is the form used in Lemma 2.7. |
@@ -63,7 +64,7 @@ checked against the text where it could be obtained.
 | [Ch13] | zbMATH review; [Ou]; abstract of [Ch15] | Λ_k ≤ 2k | Correct (indirectly: [Ou] and [Ch15] both state it). |
 | [Ch15] | arXiv:1503.01731 TeX | Λ_k ≤ 3√(k(2^{σ₁(k)} − 1)) | Correct, with E_k = (e_0, …, e_{k−1}) (k points). ([Ou] restates it as √(3k(2^{s+1} − 1)); the paper follows [Ch15].) |
 | [Ou] | arXiv:1607.02006 TeX; zbMATH review | Λ_k ≤ 2^{−p₀/2}k, 2^{p₀} the largest power of 2 dividing k; confirms Λ_k ≤ k of [CP] | Correct; [Ou] sums over k points, so the indexing agrees with Λ_n of the paper. JAT 213 (2017) 70–77 confirmed. |
-| [Ir] | arXiv:1411.5527 TeX | sup_{j<k}‖L_{j,k}‖ ≤ πe^{3π} | Correct (Theorem 1.1 of [Ir]). The bibliography truncates the title (optional fix). |
+| [Ir] | arXiv:1411.5527 TeX | sup_{j<k}‖L_{j,k}‖ ≤ πe^{3π} | Correct (Theorem 1 of [Ir]). The bibliography truncates the title (optional fix). |
 | [BP], [Le], [Ze] | Crossref; zbMATH | bibliographic data | J. London Math. Soc. (2) 18 (1978), no. 3, 475–483 confirmed; [Le] confirmed via the zbMATH review of [Ou]. |
 
 Findings.
@@ -115,7 +116,7 @@ c_{n_l} = n_l − n_{l−1} (1 ≤ l ≤ m) and e_i = c_i − [i = q]; so e_{n_l
 Σe_i = q − 1. Lemma 3.2: |φ′| = |A|/|z − p|², so the factor is ∏(|y_i − p|/|y_0 − p|)^{e_i}. It is ≤ 1 exactly when the pole is
 at least as far from y_0 as from the other points, which is the direction used throughout. The factor τ^{−m} does not depend on the
 points. Cayley map: the two forms agree (A = −2i(p − c), |A| = 2r), and φ_p(c + (p − c)e^{iθ}) = −cot(θ/2). A random test of
-(3.1)–(3.2) over 2000 configurations (q ≤ 11, random poles and switching sequences) gives agreement to 4·10⁻¹³ and min e_i = 0
+Lemma 3.1 and Lemma 3.2(ii) over 2000 configurations (q ≤ 11, random poles and switching sequences) gives agreement to 4·10⁻¹³ and min e_i = 0
 (check 1).
 
 §4. Theorem A(i): B ≥ 1; the case k = n − 1 by the τ-Leja property; for k ≤ n − 2, p = y_0^* ∉ K, |y_0 − p| = 2r, the upper bound
@@ -236,9 +237,11 @@ by
 R5. Introduction, Related work, item "The real line", line 159. Replace
 `and they give a real configuration without separation for which $I_\tau$ grows exponentially in $q$ \cite[\S3]{AN}.`
 by
-`and they give a real configuration for which $I_\tau$ grows exponentially in $q$ \cite[\S3]{AN}; in it $D/\Delta$ also grows exponentially in $q$, so no bound for $I_\tau$ in terms of $q$ alone can be subexponential.`
+`and they give a real configuration for which $I_\tau$ grows exponentially in $q$, so that no bound for $I_\tau$ in terms of $q$ alone is subexponential; in this configuration $D/\Delta$ also grows exponentially in $q$ \cite[\S3]{AN}.`
 
-After R1–R5, rebuild with three pdflatex passes and recommit `main.pdf` (the md5 of `main.tex` will change).
+Each quoted original string occurs exactly once in `main.tex`. Applying R1–R5 and O1–O4, O6 to a copy in /tmp/la1/rtest gives a
+clean build (three passes, no warnings, no overfull or underfull boxes, 15 pages). After the changes, rebuild with three pdflatex
+passes and recommit `main.pdf` (the md5 of `main.tex` will change).
 
 ## Optional changes
 
