@@ -13,8 +13,8 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 33
-abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 34
+abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14),
@@ -24,7 +24,6 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 - green-potential (N006): writer running (bc-99db6c37…).
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2 running (bc-c7298059…, bc-b9e02b9d…).
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2 running (bc-1120e03a…, bc-d62651f3…).
-- bellman-bump (N022): paper written (13 pp.); paper audits 1, 2 running (bc-b85dd173…, bc-6ecec683…).
 - polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:48, 22:39 PT; all beyond-the-list statements blind-checked VALID); reviser running (bc-71799e2d…).
 - skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:44, 22:38 PT); reviser running (bc-b126c98b…).
 
@@ -59,7 +58,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Seventh wave (launched 18:47 PT; note-writer + constructor A each, time-boxed ~3 h, incremental saving, ≤ 2 cores)
 - bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg): constructor A claims a FULL answer NO (19:26 PT):
   no B satisfies (27) (weak form) for any δ, P, c > 0 and δ₁ < 2c (the application needs δ₁ < c); also thresholds K·uv with δ₁ < 3Kc/(K+½)².
-  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind VALID ⇒ **N022 SOLVED (answer no)** (21:15 PT). Paper written (13 pp.); paper audits running.
+  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind VALID ⇒ **N022 SOLVED (answer no)** (21:15 PT). Paper FINAL (23:06 PT; 13 pp.; Theorem 1.2, δ₁ < 4c/K, also verified by the paper audits).
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile: no fatal error,

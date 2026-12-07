@@ -11,8 +11,9 @@
   polygons with irrational slopes", author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Author "Curated by Paata
   Ivanisvili", Creator and Producer empty. Three pdflatex passes in a scratch directory outside the repository, with no warnings, no
   undefined references and no over- or underfull boxes; only `main.pdf` was copied back (no auxiliary files in the repository).
-  Current version: main.tex md5 53a871c2…, main.pdf md5 5b7a6346…. The only mention of companies or software agents is the required
-  last line before the bibliography.
+  Current version (revised after the two paper audits, see `REVISIONS.md`): main.tex md5 ae06bf84…, 945 lines; main.pdf md5
+  2f104c7e…, 20 pp. Audited version: main.tex md5 53a871c2…, main.pdf md5 5b7a6346…. The only mention of companies or software
+  agents is the required last line before the bibliography.
 - Written from `targets/polygon-lebesgue/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md` v4, `audit_hostile.md`; the blind
   reconstructions as recorded in `AUDIT.md`). All proofs were rewritten for the paper, with their own explicit constants.
   Hostile-audit fixes: F1 (real λ) is not needed, since Proposition 6.4 is proved directly for every real λ ≥ 3 by a column-wise

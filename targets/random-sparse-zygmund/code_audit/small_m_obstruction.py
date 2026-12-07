@@ -3,7 +3,7 @@
 For any Lambda in [1,n] with #Lambda = N and any arc E of length m, divided differences (Hermite-Genocchi) give
     lambda_min(T_E) <= m * ((2 pi n m)^(N-1) / (N-1)!)^2 .
 With m ~ 1/n and N = floor(n^p) this is exp(-(2p-o(1)) m^(-p) log(1/m)), so log(lambda_min)/log(m) is unbounded.
-This script computes lambda_min exactly (mpmath, 120 digits) for random A_n, m = 1/n, and prints it next to the bound.
+This script computes lambda_min exactly (mpmath, 160 digits) for random A_n, m = 1/n, and prints it next to the bound.
 """
 import math
 import mpmath as mp

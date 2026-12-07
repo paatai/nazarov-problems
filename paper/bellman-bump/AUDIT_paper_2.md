@@ -438,3 +438,61 @@ Blind verdict 2(c): both statements are correct as stated.
   P₀ = 400.
 - **O5 (Proposition 6.1, cosmetic).** With B₁ := MN(1 − G(N/(A+1))) ∈ [0, MN] instead of M(2N − T), the constant becomes
   (1 + 4cKC_Φβ)/(c − δ₁). The stated 8 is correct, so this change is optional.
+
+## Re-review (round 1)
+
+**Verdict: PASS.** Exactly the four requested edits were made, each verbatim and correct. The build is clean, the committed PDF
+is current, and the metadata is unchanged. No new issues.
+
+Versions compared:
+
+| | commit | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |
+|---|---|---|---|
+| audited | `b36a24b` | `f25ab31f1c6de023a23019a10a1a9344`, 632 | `f44b7dcb2530b1770b81d07538325e35`, 13 pp. |
+| revised | `897c78a` (= working copy) | `44bb4d99dbfbfed8c1022edb41cc20a2`, 632 | `0acd347e63447ee3c46cab827e9f5d75`, 13 pp. |
+
+### The diff
+
+`git diff b36a24b 897c78a -- paper/bellman-bump/main.tex` changes exactly four lines (4 insertions, 4 deletions): 57, 113, 271
+and 587. Each edit replaces text inside an existing line, so the line numbers in both audits stay valid. I read audit 1's
+required changes R1–R3 (`AUDIT_paper_1.md`, lines 338–354) and compared each edit with the text specified there or in my R1:
+
+- **Line 57 (audit 1 R3): verbatim and correct.** "the preprint [NRV] proves it" became "the unrefereed preprint [NRV] gives a
+  proof".
+  - NRV has no journal version: a Crossref title search finds none, and the bibliography already lists it as "preprint (2013)".
+  - The neutral wording agrees with the next sentence, "open in the refereed literature".
+- **Line 113 (audit 1 R1): verbatim and correct.** "the cases δ₁ ≥ 4c/K, which are not useful" became "the range
+  δ₁ ≥ max{c, 4c/K}, which is not useful".
+  - The unresolved set is δ₁ ≥ 4c/K. Theorem 1.2 excludes δ₁ < 4c/K, and Theorem 1.3 is contained in it.
+  - The sentence's first clause covers K > 4 with 4c/K ≤ δ₁ < c, which is useful for NRV. The new clause is exactly the part
+    that is not useful: δ₁ ≥ 4c/K when K ≤ 4, and δ₁ ≥ c when K > 4. Together the two clauses cover the whole unresolved set.
+  - The old wording called the useful range 4c/K ≤ δ₁ < c "not useful" when K > 4. I agree with audit 1 that this needed fixing;
+    I missed it in round 1.
+  - "as do the range …, and Theorem 9.1 …" has a compound subject, so the plural verb is grammatical.
+- **Line 271 (my R1): verbatim and correct.** The sentence now says "improves this in two respects", the clause about (b) is
+  removed, and it ends with "Neither argument uses the condition (b)." Both Theorem 1.1 (class 𝒲₁) and the example (class \ocW₁)
+  work without (b).
+- **Line 587 (audit 1 R2): verbatim and correct.** The sentence now begins "For δ₁ ≥ c such functions would not be useful …" and
+  adds "(for K > 4 the range 4c/K ≤ δ₁ < c is Question 8.1)".
+  - When K ≤ 4, every δ₁ that Question 8.2 allows (δ₁ ≥ 4c/K ≥ c) satisfies δ₁ ≥ c.
+  - When K > 4, the parenthetical points to the useful range. The reference `q:large` prints as "Question 8.1".
+  - Question 8.1 asks about the classes with (b), and only those are usable in NRV's argument, since Proposition 6.1 uses (b).
+    So the pointer is accurate.
+
+### Build (in `/tmp/audit2/rr1/`)
+
+- Three passes of `pdflatex -interaction=nonstopmode` exit with code 0.
+- The final log has no warnings, no overfull or underfull boxes and no undefined references. Its only hits for those terms are
+  informational `rerunfilecheck` lines. The PDF text contains no "??".
+- A rebuild with SOURCE_DATE_EPOCH = 1796626923 (the committed CreationDate, 2026-12-07 07:02:03 UTC) and FORCE_SOURCE_DATE=1 is
+  **bit-identical** to the committed `main.pdf` (md5 0acd347e…). So the committed PDF is current.
+- `pdfinfo`: Title unchanged, Author exactly "Curated by Paata Ivanisvili", Creator empty, Producer empty, 13 pages. ✔
+- The pdftotext output of the old and new PDFs differs only at the four edits. One apparent extra difference, near "route … is"
+  on line 113, is only where pdftotext places the radical sign after the line reflowed.
+- The required acknowledgment line is unchanged. It is still line 596, the last line before the bibliography, and still the only
+  such mention.
+- `STATUS.md` records the new md5s.
+
+### Optional suggestions
+
+My round-1 optional suggestions O1–O5 were not applied. That is acceptable: none of them is needed for correctness.

@@ -109,8 +109,8 @@ $\Omega^Z_n$ and the A1 event do not depend on $E$, $D$, $k$ or $m$ (for A4.3: o
 - **Real versus complex.** The constructor addresses complex *coefficients* ("cost a factor 2"), not complex-valued *functions*
   $e_j$. Bourgain's theorem is stated and proved for real-valued orthogonal systems. The expository article on [B89]
   (Jung–Langowski–Ortiz–Vu, Expo. Math. 43(5) (2025), arXiv:2504.18533) notes this and applies it to $(e^{2\pi ik\theta})$ by
-  taking real and imaginary parts. [T95] is written in the same real setting. A rigorous application to $(e_j)$ needs the reduction in F1. With it, $C_q$ changes by an absolute factor. No other
-  effect.
+  taking real and imaginary parts. [T95] is written in the same real setting. A rigorous application to $(e_j)$ needs the
+  reduction in F1. With it, $C_q$ changes by an absolute factor. No other effect.
 - **Model coupling.** $S$ (selectors) conditioned on $\#S=M$ is uniform. Taking a uniform $N$-subset of $S$ when $M\ge N$ gives a
   uniform $N$-subset of $[n]$ contained in $S$. ✓ Chernoff: $\mathbb P(\#S<\frac12\mathbb E\#S)\le e^{-\mathbb E\#S/8}$ with
   $\mathbb E\#S=n^{2/q}\ge2N$ for large $n$ since $2/q>p$. ✓ Markov at level $4000K(q)$ against $\mathbb E\Lambda_q(S)\le2K(q)$ gives
@@ -264,7 +264,7 @@ $\Omega^Z_n$ and the A1 event do not depend on $E$, $D$, $k$ or $m$ (for A4.3: o
   principle for random spectra, Remez/Turán inequality for random sparse frequencies, annihilating pairs with random spectra);
 - Bourgain and Talagrand $\Lambda(q)$ papers and their expositions (Jung–Langowski–Ortiz–Vu, arXiv:2504.18533);
 - citations of Nazarov's unsolved-problems page (archived Wisconsin page, last updated 2006);
-- OpenAlex: [N93] not indexed. The arXiv API was rate-limited, so targeted web queries were used instead.
+- an open bibliographic index: [N93] not indexed there. The arXiv API was rate-limited, so targeted web queries were used instead.
 
 **Closest works found:**
 1. J. Bourgain, *Bounded orthogonal systems and the $\Lambda(p)$-set problem*, Acta Math. 162 (1989), Thm 1. M. Talagrand,
@@ -282,8 +282,8 @@ $\Omega^Z_n$ and the A1 event do not depend on $E$, $D$, $k$ or $m$ (for A4.3: o
 4. Deterministic relatives that do not imply Q:
    - Kovrijkine (Logvinenko–Sereda type);
    - the Turán–Nazarov inequality and its refinements (e.g. Friedland–Yomdin, Studia Math. 218 (2013));
-   - Remez-type inequalities for $\mathcal T(Q)$ with exceptional sets of measure $\lesssim1/|Q|$ (Dai et al., arXiv:2306.14207,
-     Thm 5.2), which is a different regime;
+   - Remez-type inequalities for $\mathcal T(Q)$ with exceptional sets of measure $\lesssim1/|Q|$ (Kosov–Temlyakov,
+     arXiv:2306.14207, Thm 5.2), which is a different regime;
    - Mockenhaupt–Schlag (majorant problem for random sets).
 
 **Per-claim novelty:** see the table in §2. In short:

@@ -455,7 +455,7 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: no function satisfies (27), even in its weakest (locally concave, integrated) reading, for any δ, P, c > 0 and δ₁ < 2c, which covers the range δ₁ < c needed in the authors'' argument; also no function for thresholds L ≥ K·uv when δ₁ < 3Kc/(K+½)²'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: no function satisfies (27), even in its weakest (locally concave, integrated) reading, for any δ, P, c > 0 and δ₁ < 2c, which covers the range δ₁ < c needed in the authors'' argument; also no function for thresholds L ≥ K·uv when δ₁ < 3Kc/(K+½)²; the stronger bound δ₁ < 4c/K for thresholds K·uv (all usable δ₁ when K ≤ 4) passed the paper audits; paper final'
   progress: full
   result: solved
   short_title: Nonexistence of the Bellman function (27) for one-sided bumps

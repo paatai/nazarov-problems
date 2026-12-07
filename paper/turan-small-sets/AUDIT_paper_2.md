@@ -3,16 +3,176 @@
 Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read).
 Version audited: `main.tex` md5 1ca155a086b8b8ccdf7ae7f6fb57aa3c (1028 lines), `main.pdf` md5 82d1ed2414f1cb2ed4d29d997976fd1b (22 pp.).
 
-**Status: IN PROGRESS** (skeleton created at start of audit; sections below are filled in as the audit proceeds).
+Scope (as assigned): (1) independent re-derivation of Theorem D with Lemmas 8.4, 8.5, of Lemma 2.5(v) and Corollary 2.6,
+and of the induction of Theorem C with the freezing lemma; (2) blind checks of Lemma 6.4, Proposition 6.5 / Remark 6.6,
+Proposition 8.1, Corollary 8.2, Example 8.3, Proposition 8.7; (3) openness, novelty, credit, conditional labelling;
+(4) references; (5) build, metadata, writing rule, numerics. Scratch work in `/tmp/tss_audit2_6801/` (and the numerics
+copy in `/tmp/audit2/code/`); at most 2 cores. No git write command was run.
 
 ## Summary
-(pending)
+The paper is in good shape. Every result in my scope is correct, and every constant I checked holds. I re-derived all the
+statements beyond the verified list *blind*, before reading the paper's proofs (Section 2), and all of them hold. Several
+hold with room to spare: Proposition 6.5 even holds with 7.2 in place of 14.4, Proposition 8.7 with sqrt(1.28 n C_2) in
+place of sqrt(2.5 n C_2), and Lemma 6.4's thresholds close at 0.87 sqrt x <= sqrt x. The paper's proofs agree with mine or
+take equally valid routes. Lemma 2.5(v), Corollary 2.6, Lemmas 8.4, 8.5, Theorem D, Lemma 7.1, Lemma 7.2 and the induction
+of Theorem C all check out line by line. Rerunning `code/constants.py` gives output byte-identical to `constants.txt`
+(33/33 certified), and each certified constant agrees with my own hand computation. The rerun of `code/worst_case.py`
+reproduces `worst_case.txt` (see Section 5 for the extent), and Table 1 and every number in Section 10 match it.
+The build is clean: three passes with no warnings. With the build date pinned (`SOURCE_DATE_EPOCH`), the rebuild is
+**bit-identical** to the committed PDF (md5 82d1ed24…). The metadata and the closing line are as required, and no other
+company, lab or agent is mentioned. Q6 is stated as open throughout, the conditional results are clearly labelled, and
+the credit given is adequate. I checked the cited statements of Montgomery–Vaughan (Theorem 2, Corollary 2),
+Erdélyi (Theorem 2.1.3 / arXiv Theorem 2.3), Denisov (π/2), Zhang (Theorem 1.1) and Friedland ("no sharpness is claimed")
+against the sources. They are cited correctly.
+
+I found two small defects, both in Section 7, and neither affects any result:
+- Two auxiliary sentences in the proof of Theorem C (lines 640–641) are false as worded when an earlier cluster overlaps
+  a later one. The proof only uses them where they are true.
+- Remark 7.3(a) misstates the product formula for C_m.
 
 ## FINAL VERDICT
-(pending)
+**PASS WITH MINOR REVISIONS.** The two required changes, R1 and R2 below, are wording corrections, fully specified.
 
-## 1. Mathematics: Theorem D, Lemma 2.5(v), Corollary 2.6, Theorem C induction
-(pending)
+## 1. Mathematics: Lemma 2.5(v), Corollary 2.6, Theorem D, Theorem C induction
+
+### 1.1 Lemma 2.5(v) (lines 258–261, proof 286–297): VALID
+* Along S = {x + i y_0 : |x| <= eta} (zero-free, all but countably many y_0), I checked each argument change:
+  - The factor e^{beta z} contributes Im(2 eta beta) = 2 eta Im beta.
+  - Each factor z - z_j of Q contributes less than pi in absolute value, because the segment does not pass through z_j.
+  - R contributes at most the integral of |R'/R|, which by (iii) with W' = eta is at most
+    Sigma_W (eta^2 + 2 eta |y_0|)/(1 - eta/W), since the integral of |x + i y_0| over |x| <= eta is at most eta^2 + 2 eta |y_0|.
+* The claim |Delta arg p| <= 2 pi m + 2 Lambda eta. I re-derived U(x) = Im(conj(xi) p(x + i y_0)) term by term. Because
+  lambda_1 = 0, the frequencies are among the 2n'-1 numbers ±lambda_k and the spread is at most 2Lambda. This is where the
+  hypothesis "smallest frequency 0" is genuinely used. Also U(-eta) = 0.
+  - If U is identically 0, the argument is constant.
+  - Otherwise U has at least two active frequencies, since a one-term sum has no zeros. Lemma 2.4(a) on |Re z| <= eta then
+    gives at most 2(n'-1) + 2Lambda eta/pi zeros in [-eta, eta], one of which is -eta. So there are at most that many
+    closed subintervals. On each, p stays in a closed half-plane minus 0, so its argument changes by at most pi.
+* Adding the contributions and letting y_0 -> 0 (beta does not depend on y_0, and admissible y_0 are dense) gives (v)
+  exactly.
+* Parts (i)–(iv), which (v) and Corollary 2.6 use, were also re-checked: the Stieltjes integration by parts in (ii), the
+  identity R'/R = sum z/(z_j(z - z_j)) and |z - z_j| >= (1 - W'/W)|Re z_j| in (iii), and the vertical-segment argument
+  with eta -> 0 and the choice y^2 = pi(m+N)/Sigma_W in (iv).
+
+### 1.2 Corollary 2.6 (lines 300–315): VALID
+* With W = 1:
+  - N <= m + Lambda/pi and Sigma_1 <= m + 2Lambda/pi.
+  - (iii) with W' = 1/2 gives |R'/R| <= 2|z| Sigma_1 <= Sigma_1.
+  - (iv) together with sqrt(ab) <= (ta + b/t)/2 at t = pi^{-1/2} gives |Re beta| <= (3 sqrt(pi)/2) m + (3/(2 sqrt(pi))) Lambda.
+  - (v) with eta = 1/2 gives |Im beta| <= Lambda + pi(2m + N) + Sigma_1/2 <= (3pi + 1/2) m + (2 + 1/pi) Lambda.
+* Coefficients, by hand:
+  - 3 sqrt(pi)/2 + 3pi + 3/2 = 13.58346 < 13.584 and 3/(2 sqrt(pi)) + 2 + 3/pi = 3.80121 < 3.802.
+  - For the real part: 3.65868 < 3.659 and 1.48290 < 1.483.
+  - These agree with the interval enclosures in `constants.txt`. Hence K(m, Lambda) = 13.6m + 3.81Lambda and
+    |Re G'/G| <= 3.66m + 1.49Lambda.
+
+### 1.3 Lemma 8.4 (lines 730–738): VALID, including the term Lambda_0 in M_0
+* First part (Nikolskii constant C_2): if F = {|f| <= lambda sup|f|} with lambda = (2A_N)^{-(s_0-1)} had |F| > 1/2,
+  Lemma 2.2 would give sup|f| < sup|f|. Hence ∫|f|^2 >= lambda^2 sup^2/2 = sup^2/C_2.
+* Second part (Markov-type constant M_0): Corollary 2.6 is applied to e^{-i lambda_1 t} f with m = s_0 - 1 at centre 1/2.
+  Then g = e^{i lambda_1 t} G(t - 1/2):
+  - |g'/g| <= lambda_1 + K <= Lambda_0 + K_0. This is the source of the term +Lambda_0, which is needed because
+    lambda_1 can be as large as Lambda_0.
+  - |Re g'/g| <= K_0, so |g(t)| <= e^{K_0}|g(t_1)| on I, which has length 1.
+  - Markov on I gives |Q'| <= 2(deg Q)^2 sup|Q| <= 2N_0^2 sup|Q|. Since N_0 need not be an integer, (deg Q)^2 <= N_0^2
+    is the right reading.
+  - Hence |f'| <= (K_0 + Lambda_0)|f| + 2N_0^2 e^{K_0}|f(t_1)| <= M_0 sup|f|.
+
+### 1.4 Lemma 8.5 (lines 740–753): VALID with c_4 = 2 C_2 M_0
+* psi(t) = (e^{i(j-l)Dt} - e^{i(j-l)Da})/(i(j-l)D) is an antiderivative vanishing at both ends of the period, so a
+  single integration by parts has no boundary term.
+* The four bilinear forms are each bounded by pi ||h'|| ||h||, using Lemma 2.9(a) with integer indices. I checked
+  Lemma 2.9(a) itself: phi(theta) = i(pi - theta) has hat-phi(l) = 1/l.
+* The total, 4pi/D = 2T, is correct. In the proof of Theorem D, ||h'|| ||h|| <= M_0 sum_j sup|h_j|^2 <= M_0 C_2 H,
+  so the error is at most 2 T M_0 C_2 H = c_4 T H.
+
+### 1.5 Theorem D (statement lines 157–163, proof 755–777): VALID
+* Case D < D_*:
+  - Lambda(P) <= (m-1)D_* + Lambda_0 <= K_A (n-1).
+  - u <= max{sqrt x, (K_A x)^{1/3}} <= 1/2, because x <= 1/(8K_A) and sqrt x <= 1/(4C_2) <= 1/8.
+  - sqrt x <= x^{1/6} <= (2pi(kappa+1) sqrt x)^{1/3}, so 7.2u <= b_9(x).
+* Case D >= D_*:
+  - T <= T_* <= 1/4, and there are fewer than sqrt x / T bad periods, so |I \ G| <= sqrt x + T.
+  - Lemma 8.5 on each good period gives ∫_G |P|^2 >= H(1 - C_2(sqrt x + T) - c_4 T) >= H/2, since C_2 sqrt x <= 1/4 and
+    (C_2 + c_4) T_* <= 1/4.
+  - On a good period, the rescaled spread is at most 2pi(m-1) + Lambda_0 T <= 2pi(kappa+1)(n-1), using Lambda_0 T_* <= 2pi.
+  - With relative exceptional measure <= sqrt x, Theorem A applies with u = (2pi(kappa+1) sqrt x)^{1/3}. This dominates
+    x^{1/4}, and u <= 1/2 is exactly x <= 1/(256 pi^2 (kappa+1)^2).
+  - Then H <= 2 e^{14.4u(n-1)} m_S^2, and Cauchy–Schwarz gives sup|P| <= sqrt(m C_2 H).
+* Constants: b_9 <= c x^{1/6} with c = 7.2 max{(2pi(kappa+1))^{1/3}, K_A^{1/3}}, and C = C_2 >= 1.
+* Remark 8.6(a) is correct: C_2, M_0, D_* and 1/x_9 are e^{O(s_0 + Lambda_0)} for fixed kappa, and
+  eps_n = (1/2) log n + O(1).
+* Remark 8.6(b) is true (a larger c_4 only shrinks T_*), but it is a leftover; see O5.
+
+### 1.6 Lemma 7.1 (lines 593–603) and Lemma 7.2, relative freezing (lines 605–630): VALID
+* Lemma 7.1:
+  - Im(Q'/Q) has L^1 norm <= pi N.
+  - Re(Q'/Q) = pi H mu, where mu is the sum of the Poisson measures and point masses, with total mass N. The sign
+    convention is correct: (s-a)/((s-a)^2 + b^2) = pi H[P_{|b|}(· - a)], and H delta_a = 1/(pi(s-a)).
+  - Kolmogorov–Loomis then gives |Z| <= 2pi(1 + C_H) N / K.
+  - The component count holds: Phi = |Q'|^2 - K^2|Q|^2 has degree 2N and a negative leading coefficient, and each
+    component of {Phi >= 0} carries at least two zeros counted with multiplicity.
+* Lemma 7.2:
+  - K' >= eps_0/(2T_w) follows from gamma >= 8 pi K_0/eps_0.
+  - ∫_0^{1-T_w} e_t dt <= |E| (Fubini), so {e_t > 1/2} has measure <= 2x.
+  - {t : C_t meets Z_g} = Z_g - [0, T_w] has measure <= |Z_g| + N_g T_w.
+  - Adding the end piece and using sum N_g <= n + (1/pi) sum sigma_g gives the stated bound.
+  - On G, |(log h_g)'| <= K_0 + K' = eps_0/T_w on C_t, because G_g is zero-free on |Re z| <= 1 and Q_g has no zeros
+    on C_t - 1/2.
+  - |e^w - 1| <= e^{eps_0} - 1 <= (4/3) eps_0, since eps_0 <= 1/4 and e^{1/4} < 4/3.
+  - Ingham on [0, T_w] (length 4pi/gamma) and Turán–Nazarov with |F_t| >= T_w/2 give
+    S_t <= (Gamma_k/2) m_S + S_t/3, hence S_t <= (3/4) Gamma_k m_S.
+
+### 1.7 Theorem C, induction and use of the freezing lemma (lines 634–675): VALID; wording issues R1, R2
+* Base case m = 1: Theorem A with x <= 1/8 and kappa <= 1.
+* Pigeonhole: there are at most m-1 numbers d_c and m scale intervals [n s_i, n s_{i+1}).
+* Grouping and spreads:
+  - Groups start at c_1 = 1 or after a gap d_{c_1 - 1} >= n s_{i_*+1} > 0. For such blocks, the running maximum M_c
+    used in d_c only involves clusters of the block.
+  - Induction on c within the block (omega_{c+1} <= M_c + d_c) then gives the spread bound
+    sigma_g <= kappa(n_g - 1) + (m-1) n s_{i_*} and sum sigma_g <= n(1 + (m-1) s_{i_*}).
+  - The general sentences at lines 640–641 are false as worded without these provisos; counterexamples are under R1.
+* Case k = 1: x s_{m-1} = x^{(m+1)/(2m)} <= sqrt x and n/(n-1) <= 2 give u <= u_a(x).
+* Case k >= 2, checked against the hypotheses of Lemma 7.2:
+  - Each h_g = e^{-i omega'_g t} q_g has smallest frequency 0, and omega'_{g+1} - omega'_g >= gamma.
+  - K_0 <= n(17.41 + 3.81(m-1) s_{i_*}).
+  - Gamma_k <= Gamma_m, so eps_0(k) >= eps_0(m).
+  - gamma = n s_{i_*} x^{-1/(2m)}. The requirement gamma >= 8 pi K_0/eps_0 reduces, after dividing by n s_{i_*} and
+    using s_{i_*} >= 1, to (7.1) with 13.6 + 3.81m = 17.41 - 3.81 + 3.81m. Also gamma >= 2 x^{-1/(2m)} >= 4pi.
+* The measure bound: n + (1/pi) sum sigma_g <= n s_{i_*}(1 + m/pi) and 4pi/gamma <= 2pi x^{1/(2m)} give
+  |I \ G| <= x-tilde(x) exactly as displayed.
+* Each group is a sum of at most m-1 kappa-clusters with n(q_g) = n_g. The induction hypothesis applies with exceptional
+  set I \ G, of measure <= x-tilde(x) <= x_{m-1}, and sup_G |q_g| <= Gamma_m m_S. Summing over k <= m groups gives
+  C_m = m Gamma_m C_{m-1}.
+* B_m(0+) = 0 holds because u_a -> 0 and x-tilde -> 0. The exponents a_m = a_{m-1}/(2m) with a_1 = 1/3 give
+  1/(3 · 2^{m-1} m!) (Remark 7.3(a)). The formula C_m = prod_{j<=m} j Gamma_j there is off by the factor Gamma_1 (R2);
+  e^{O(m^2)} is correct.
+
+### 1.8 Supporting results re-checked: VALID
+* Theorem 3.1 and Theorem A:
+  - The split (3.1), the Remez factor with N <= m + Lambda h/(2 pi theta), and the bound
+    osc log|R| <= theta m + Lambda h/pi (for theta <= 1/2) all hold.
+  - h|Re beta| <= 3 sqrt(pi) theta m + (3/(2 sqrt(pi))) Lambda h. The constants are 3 sqrt(pi) + 1 = 6.3174 < 6.32 and
+    0.84628 + 0.31831 = 1.16459 < 1.17.
+  - Theorem A: h = x/u^2 lies in [4x, 1], theta = 0.26u <= 0.13, Lambda h <= m u, and the exponent constant is
+    (8/3)(1 + 1/(0.52 pi)) + 1.6432 + 1.17 = 7.1122 < 7.12.
+* Lemma 2.9(b), (c): checked against the source.
+  - MV Theorem 2 gives both π/δ (unweighted) and (3π/2) Σ|u_r|^2/δ_r (weighted).
+  - The bilinear extension through the Hermitian matrix i(1/(ω_g - ω_l)) is correct.
+  - (c) agrees with MV Corollary 2: ∫_0^T |Σ a_r e^{iλ_r t}|^2 dt = Σ |a_r|^2 (T + 3π θ_r/δ_r), |θ_r| <= 1.
+* Lemma 2.11: checked against the source.
+  - Erdélyi's class T_n = {Σ a_j e^{iλ_j t}, a_j ∈ C, λ_1 < … < λ_n} is the paper's class E_n.
+  - His Theorem 2.1.3 (published numbering; Theorem 2.3 in arXiv:1602.02315) states ||f||_{[0,1]} <= (πn/2)||f||_{L^2[0,1]}.
+  - The proof adds y|f(y)|^2 and (1-y)|f(y)|^2, using Denisov's constant π/2, which Erdélyi credits to the same
+    Proc. AMS 144 (2016) paper as the bibliography entry [De].
+* Propositions 9.1–9.3 (conditional): the proofs are correct given (1.2) and (9.1).
+  - Prop. 9.1: J_0 tau >= 1/2, |E'| <= x/J_0, mu(F) >= 1/3.
+  - Prop. 9.3: d_i <= x(3/eta)^{i-1} and the covering argument closes at 1/2 <= 1/4 + x < 1/2.
+  - (9.1) matches Zhang's Theorem 1.1 verbatim (|g(x)| ≲ k e^{4k arcosh x} ||g||_{L^2[-1,1]}).
+
+### 1.9 `code/constants.py`
+Rerun in `/tmp` (2.2 s). Its output is byte-identical to the committed `code/constants.txt`: 33/33 PASS, no FAIL.
+The floating-point value ≈ 5.35139 is also reproduced.
 
 ## 2. Blind derivations (written before reading the paper's proofs)
 

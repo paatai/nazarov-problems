@@ -58,7 +58,7 @@ claim). [NRV] is cited from `data/src/P087/main.tex` and `data/pdf/P087_arxiv.tx
 text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are cited only for what their titles and abstracts state.
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors** (`REVISIONS.md`).
+**FINAL** (passed two independent paper audits; both re-reviews PASS on main.tex md5 44bb4d99…, main.pdf md5 0acd347e…; `REVISIONS.md`).
 
 ## Audits
 - 2026-12-06 22:13 PT: paper audit 1 (bc-b85dd173…) and paper audit 2 (bc-6ecec683…) launched (time box ~2.5 h). Theorem 1.2 / Corollary 1.4 (blind-derived, never
@@ -75,3 +75,4 @@ text of [LS], [RS], [TV], [La] nor that of Zhou's preprint was read; they are ci
 - 2026-12-06 23:02 PT: revisions applied by the coordinator (`REVISIONS.md`): audit 1 R1–R3 and audit 2 R1, verbatim; main.tex md5 44bb4d99…, main.pdf md5 0acd347e…,
   13 pp., clean 3-pass build; status: revisions applied, awaiting confirmation by both auditors.
 - 2026-12-06 23:05 PT: paper audit 1 re-review (round 1, md5 44bb4d99…): **PASS** — exactly four lines changed (57, 113, 271, 587), each verbatim and correct (audit 2's l. 271 fix confirmed); clean rebuild, PDF current, metadata and acknowledgment unchanged. Paper audit 2 re-review pending.
+- 2026-12-06 23:06 PT: paper audit 2 re-review (round 1, md5 44bb4d99…): **PASS** — exactly four lines changed (57, 113, 271, 587), each verbatim and correct; clean rebuild bit-identical to the committed PDF; metadata unchanged. Status: **FINAL** (passed two independent paper audits).
