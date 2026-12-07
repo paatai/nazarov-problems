@@ -300,4 +300,62 @@ $C=\sigma^+\cup\sigma^-\cup\{s,m\}$ is a Jordan curve around $(s,m)\ni0$; its in
 converge to $0$; $C$ misses all basins. Hence $B(0)=\operatorname{int}C$, $\partial B(0)=C$: the patch of $\{0\}$ is a **monogon** (one vertex, one
 loop, inner face marked). S3 hypotheses hold (one saddle, so no saddle connection). By S3 it occurs with positive probability. $\square$
 
-<!-- S4b -->
+---
+
+## S4(b). Tilings — square: VALID (given S3); hexagonal: VALID (given S3)
+
+### Common tools
+*Theta facts* (DLMF §20.2, §20.5): $\theta_1(u|\tau)=2\sum_{n\ge0}(-1)^nq^{(n+1/2)^2}\sin(2n+1)u$, $q=e^{i\pi\tau}$; zeros exactly $\pi\mathbb Z+\pi\tau\mathbb Z$, all
+simple; $\theta_1(u+\pi)=-\theta_1(u)$, $\theta_1(u+\pi\tau)=-q^{-1}e^{-2iu}\theta_1(u)$; and for $|\operatorname{Im}u|<\pi\operatorname{Im}\tau$
+$$\frac{\theta_1'}{\theta_1}(u)=\cot u+4\sum_{n\ge1}c_n\sin 2nu,\qquad c_n=\frac{q^{2n}}{1-q^{2n}}$$
+(log-derivative of the product $\theta_1=2q^{1/4}\sin u\prod(1-q^{2n})(1-2q^{2n}\cos2u+q^{4n})$ and
+$\frac{r\sin\phi}{1-2r\cos\phi+r^2}=\sum_{k\ge1}r^k\sin k\phi$ for $|r|e^{|\operatorname{Im}\phi|}<1$).
+
+*Model.* For $\kappa^2=\pi\operatorname{Im}\tau$ put $G(z)=\theta_1(\kappa z|\tau)e^{z^2/2}$. Its zeros are $\Lambda=\frac\pi\kappa(\mathbb Z+\tau\mathbb Z)$, simple, of
+covolume $\pi$, and $U_G=\log|\theta_1(\kappa z)|-y^2$ is $\Lambda$-periodic (the factor $|q|^{-1}e^{2\operatorname{Im}u}$ from the quasi-period cancels
+against $y^2\mapsto(y+\frac\pi\kappa\operatorname{Im}\tau)^2$ exactly because $\kappa^2=\pi\operatorname{Im}\tau$). With $u=\kappa z=a+ib$:
+$U_x=\kappa\operatorname{Re}\frac{\theta_1'}{\theta_1}(u)$, $U_y=-\kappa\operatorname{Im}\frac{\theta_1'}{\theta_1}(u)-2y$, and $w=1+\kappa^2(\theta_1'/\theta_1)'(u)$.
+
+*Symmetry lemma.* If $\tilde G$ is entire with the same (simple) zeros and $U_{\tilde G}$ is $\Lambda$-periodic, then $U_{\tilde G}-U_G=\log|\tilde G/G|$ is
+harmonic, periodic, bounded, hence constant. Applying this to $G(\rho z)$ (rotation $\rho$ with $\rho\Lambda=\Lambda$) and to $\overline{G(\bar z)}$
+(when $\bar\Lambda=\Lambda$), and using that the constant $c$ satisfies $kc=0$ for an element of finite order $k$: **$U_G$ is invariant under the full
+symmetry group of $\Lambda$** (point group and translations). In particular all mirror lines of $\Lambda$ are invariant under the flow.
+
+*Real part formula.* $\operatorname{Re}\cot(a+ib)=\frac{\sin2a}{\cosh2b-\cos2a}$, $\operatorname{Re}\sin2n(a+ib)=\sin2na\cosh2nb$,
+$\sin 2na=\sin2a\,U_{n-1}(\cos2a)$ with $|U_{n-1}|\le n$, $U_0=1$. Hence
+$$\operatorname{Re}\tfrac{\theta_1'}{\theta_1}(a+ib)=\sin2a\Big[\tfrac1{\cosh2b-\cos2a}+4\textstyle\sum_nc_nU_{n-1}(\cos2a)\cosh2nb\Big].\tag{4.1}$$
+
+### S4(b).1 Square tiling: $\tau=i$, $q=e^{-\pi}$, $\kappa=\sqrt\pi$, $\Lambda=\sqrt\pi\,\mathbb Z[i]$
+* *Key inequality.* For $0<a<\pi/2$, $|b|\le\pi/2$ ($c_n>0$): bracket in (4.1) $\ge\frac1{\cosh\pi+1}-4\sum_{n\ge2}nc_n\cosh n\pi
+  \ge0.07941-0.01597>0$ (using $c_n\cosh n\pi\le e^{-n\pi}/(1-e^{-4\pi})$; certified in `code_blind/constants.py`). So
+  **$U_x>0$ on $\{0<x<\sqrt\pi/2,\ |y|\le\sqrt\pi/2\}$**, and by the rotation $z\mapsto iz$, $U_y(x,y)=U_x(y,-x)>0$ on $\{0<y<\sqrt\pi/2,\ |x|\le\sqrt\pi/2\}$.
+* *Basins.* $Q_+=(0,\sqrt\pi/2)^2$ is bounded by mirror segments, hence invariant; in it $x$ and $y$ strictly decrease along descending curves.
+  The rest points in $\overline{Q_+}$ are $0$ (zero), $e_1=\sqrt\pi/2$, $e_2=ie_1$, $c=(1+i)\sqrt\pi/2$ (critical by symmetry; no other critical
+  points on $\partial Q_+$ by the inequalities). A descending curve from $Q_+$ has $x,y<\sqrt\pi/2$ decreasing, so it cannot converge to
+  $e_1,e_2,c$; it terminates at $0$ (`lem:flow`(b), `lem:sink`). The open axis segments also flow to $0$. By $D_4$ symmetry
+  $S_0=(-\sqrt\pi/2,\sqrt\pi/2)^2\subset B(0)$; the sides of $S_0$ flow to the midpoints (they are ascending separatrices), so $\partial S_0$ misses
+  all basins and $B(0)=S_0$, $B(\omega)=\omega+S_0$.
+* *Types.* $c$ is fixed by the rotation $z\mapsto iz+\sqrt\pi$, so $\operatorname{Hess}U(c)$ is scalar: $w(c)=0$, maximum. At $e_1$ ($u=\pi/2$):
+  $w=1-\pi-8\pi\sum(-1)^{n+1}nc_n\le1-\pi<-1$ ($nc_n$ decreasing), saddle.
+* So $K_G$ is the square grid, and for a finite set of tiles $T_\omega=\omega+S_0$, $\omega\in F$, the patch of $F$ is $(\bigcup\partial T_\omega,\{T_\omega\})$.
+  S3 hypotheses: simple zeros, bounded basins, nondegenerate critical points, no saddle connection on $\Gamma$ (descending separatrices of the
+  midpoints end at the two adjacent zeros). By S3 **every finite set of square tiles occurs with positive probability**. $\square$
+
+### S4(b).2 Hexagonal tiling (optional): $\tau=e^{i\pi/3}$, $\kappa^2=\pi\sqrt3/2$
+$q=ie^{-\pi\sqrt3/2}$, $q^2=-p$, $p=e^{-\pi\sqrt3}\approx0.00433$; $c_n=(-p)^n/(1-(-p)^n)$ real, $d_n:=(-1)^nc_n=p^n/(1-(-p)^n)>0$.
+$\Lambda=\ell(\mathbb Z+\tau\mathbb Z)$, $\ell=\pi/\kappa$. Let $e=\ell/2$ (edge midpoint), $h=\ell/2+i\ell/(2\sqrt3)$ (deep hole) and $\Delta$ the open
+triangle $(0,e,h)$; its sides lie on three mirror lines (real axis, $x=\ell/2$, the line at angle $\pi/6$), so $\Delta$ is invariant.
+* For $0<a<\pi/2$, $|b|\le b_0=\pi/(2\sqrt3)$ (i.e. $0<x<\ell/2$, $|y|\le\ell/(2\sqrt3)$), the bracket in (4.1) is
+  $\ge\frac1{\cosh2b_0+1}-4p\cosh2b_0-\frac{4}{1-p^2}\sum_{n\ge2}np^n\cosh2nb_0\ge0.1865-0.0059>0$ (`constants.py`): **$U_x>0$ there**, in
+  particular on $\Delta\cup(0,e)\cup(0,h)$.
+* On $x=\ell/2$: $U_y=\kappa\varphi(b)$, $\varphi(b)=\tanh b-4\sum d_n\sinh2nb-2b/\kappa^2$; $\varphi''=-2\operatorname{sech}^2b\tanh b-16\sum n^2d_n\sinh2nb<0$
+  for $b>0$, $\varphi(0)=0=\varphi(b_0)$ ($h$ is critical: fixed by a rotation of order 3 and on a mirror line). So $\varphi>0$ on $(0,b_0)$:
+  **$U_y>0$ on the open segment $(e,h)$**.
+* Hence the only rest points in $\overline\Delta$ are $0,e,h$; points of $\Delta,(0,e),(0,h)$ descend to $0$ (not to the maximum $h$, and not to
+  $e$, whose ascending separatrices lie on $x=\ell/2$), points of $(e,h)$ to $e$. By $D_6$ symmetry $B(0)$ is the open regular hexagon with
+  vertices the six deep holes around $0$. Types: $w(h)=0$ (order-3 rotation), maximum; $w(e)=1-\kappa^2(1-8\sum nd_n)\approx-1.626$, and
+  $\kappa^2(1-8\sum nd_n)>2$ with $\sum nd_n\le p/(1-p)^3$ (`constants.py`), saddle.
+* $K$ is the honeycomb; the S3 hypotheses hold as in the square case; **every finite set of hexagonal tiles occurs with positive
+  probability**. $\square$
+
+<!-- S4b3 -->
