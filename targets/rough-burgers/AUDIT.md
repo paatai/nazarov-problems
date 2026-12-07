@@ -16,3 +16,15 @@
 - Blind reconstruction A, level 1 (statements `blind_statements_A.md`: A1 = Thm 1, A2 = Thm 2, A3 = Prop. 3): bc-bd5043fc… → `blind_reconstruction_A.md`.
 - Blind reconstruction B, level 1 (statements `blind_statements_B.md`: B1 = Thm 4, B2 = Cor. 5.2 + Rem. 5.3(a), B3 = Thm 5, B4 = Prop. 7.1):
   bc-10ea0ca1… → `blind_reconstruction_B.md`.
+
+## Blind reconstruction A, level 1 (bc-bd5043fc…, `blind_reconstruction_A.md`), finished 2026-12-07 06:32 PT — recorded by the coordinator
+From `blind_statements_A.md` only. **All claims VALID**, with own proofs; numerics agree to ~12 digits (evidence):
+- A1(a) elementary (cot(πx/2) ≍ 1/x, oddness); A1(b),(c): q = 1 + (8/π²)Σ(h_n/n)zⁿ maps the disc conformally onto the convex side of the parabola
+  X = ½(1 + Y²) with boundary values ½(1 + V²) + iV; the conjugate relation for H² gives H̃V = ½(1 − V²) (sign checked); V̂(k) = −(4i/π²)h_k/k,
+  so V ∈ H^s iff s < ½; A1(d): ∫(½V²φ_x − VΛφ) = ∫(½V² + H̃V)φ_x = 0; A1(e): the jump from −∞ to +∞ at x = 0.
+- A2: S(·)V classical for t > 0 and L²-continuous at 0; gluing at t₀ by splitting the time integral; distinct since S(τ)V is bounded and V is
+  not; KNS's weak form holds (dv/dt ∈ L^∞(H⁻¹)).
+- A3: P = iF + C + ½ has boundary values on the parabola, maps into its convex side (Poisson), q⁻¹∘P is inner; bounded solutions constant
+  (Löwner's lemma).
+- Question Q: if A1 and A2 hold, it is answered negatively for every p ∈ (1, ∞) and every T > 0.
+

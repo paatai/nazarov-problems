@@ -1,4 +1,4 @@
-STATUS: IN PROGRESS (2026-12-07 14:30 UTC). §§0–4 (Lemma Q, A1, A2, A3) written; numerics §6 and verdicts §7 being written; then self-audit. Blind reconstructor A, level 1.
+STATUS: FINAL (2026-12-07 14:55 UTC). Two self-audit passes done. Verdicts (§7): A1(a)–(e) VALID, A2(a)–(c) and its consequences VALID, A3 VALID; Question Q is answered negatively for every p ∈ (1,∞). Blind reconstructor A, level 1.
 
 # Blind reconstruction A — target rough-burgers (claims A1–A3)
 
@@ -24,7 +24,9 @@ Complex Analysis*, Ch. 11, 17).
   b̂(0) = Im a_0. ∎
 - (H3) If F ∈ H¹ then F is the Poisson integral of F* (Duren Thm 3.1). A bounded harmonic function in 𝔻 has radial limits a.e. and
   is the Poisson integral of them (Duren Thm 1.1–1.2 / Fatou).
-- (H4) If F is analytic in 𝔻 with Re F > 0, then F ∈ H^p for every p < 1 (Duren Thm 3.2).
+- (H4) If F is analytic in 𝔻 with Re F > 0, then F ∈ H^p for every p < 1 (Kolmogorov; Duren Ch. 3). Proof: for 0 < p < 1,
+  F^p = exp(p Log F) is analytic with |arg F^p| < pπ/2, so |F|^p ≤ Re(F^p)/cos(pπ/2), and the mean value property gives
+  ∫|F(re^{2πix})|^p dx ≤ Re(F(0)^p)/cos(pπ/2) for all r < 1. ∎
 - (H5) *Löwner's lemma* (proved here). Let I be a non-constant inner function, a = I(0), P_a(ζ) = (1−|a|²)/|ζ−a|². Then the
   image of m under I* is P_a dm: m(I* ∈ B) = ∫_B P_a dm for every Borel B ⊂ ∂𝔻. In particular m(I* = 1) = 0 and
   m(I* ∈ J) ≥ ((1−|a|)/(1+|a|)) m(J) > 0 for every non-degenerate arc J.
@@ -56,9 +58,9 @@ all p < ∞, and (q∘I)* = q(I*) a.e.
 ξ ↦ (ξ−1)/(ξ+1) maps that onto 𝔻); its inverse is A. The map w ↦ tanh² w from S onto 𝔻 identifies exactly w and −w (tanh is
 odd and injective on S), and so does w ↦ w². Hence E(tanh² w) = w² defines E as a bijection of 𝔻 onto S² := {w² : w ∈ S}.
 For w = a + ib ∈ S: Re w² − (4/π²)(Im w²)² + π²/16 = (1 − 16b²/π²)(a² + π²/16) > 0, so S² ⊂ {X' > (4/π²)Y'² − π²/16}.
-Conversely, if X' > (4/π²)Y'² − π²/16, a square root w = a+ib of X'+iY' has b² = ½(√(X'²+Y'²) − X'), and b² < π²/16 ⟺
-√(X'²+Y'²) < X' + π²/8 ⟺ Y'² < (π²/4)X' + π⁴/64 (the right side of the parabola condition also gives X' + π²/8 > 0), which is
-the hypothesis. So S² = {X' > (4/π²)Y'² − π²/16}, and X = 1 + (8/π²)X', Y = (8/π²)Y' turns this into X > ½(1 + Y²).
+Conversely, let X' > (4/π²)Y'² − π²/16; then X' > −π²/16, so X' + π²/8 > 0. A square root w = a+ib of X'+iY' has
+b² = ½(√(X'²+Y'²) − X'), and b² < π²/16 ⟺ √(X'²+Y'²) < X' + π²/8 ⟺ (squaring, both sides positive) Y'² < (π²/4)X' + π⁴/64, which is
+the hypothesis; so w ∈ S. Hence S² = {X' > (4/π²)Y'² − π²/16}, and X = 1 + (8/π²)X', Y = (8/π²)Y' turns this into X > ½(1 + Y²).
 (ii) The formula ½Log((1+ζ)/(1−ζ)) is continuous on 𝔻̄ \ {±1}, because there (1+ζ)/(1−ζ) lies in the closed right half plane minus
 {0}. Near z₀ ∈ ∂𝔻 \ {1} choose a continuous branch of √z; √z₀ ≠ ±1, so E = A(√z)² is continuous at z₀. For z = e^{2πix}, 0<x<1,
 take √z = e^{iθ}, θ = πx ∈ (0,π): (1+e^{iθ})/(1−e^{iθ}) = i cot(θ/2) with cot(θ/2) > 0, so A(e^{iθ}) = ½ log cot(πx/2) + iπ/4
@@ -107,7 +109,7 @@ H̃V(½) > 0, consistent with H̃V(½) = ½. With the opposite convention (symbo
 Numerically, ½V² + H̃V (p.v. quadrature, 30 digits) equals 0.5 to all printed digits at x = 0.03, 0.1, 0.25, 0.5, 0.77, 0.95.
 
 ### A1(d) — VALID
-Let φ ∈ C_c^∞(𝕋 × [0,∞)), supp φ ⊂ 𝕋 × [0, T₁]. Since V ∈ L¹, Fubini gives ∫_0^∞∫ V φ_t = ∫ V(x)(φ(x,T₁) − φ(x,0)) dx = −∫ Vφ(·,0).
+Let φ ∈ C_c^∞(𝕋 × [0,∞)) and T₁ with φ = 0 for t ≥ T₁. Since V ∈ L¹, Fubini gives ∫_0^∞∫ V φ_t = ∫ V(x)(φ(x,T₁) − φ(x,0)) dx = −∫ Vφ(·,0).
 For each t, with Λφ = H̃(φ_x), the skew-adjointness of H̃ on L² (V ∈ L², φ_x smooth) and A1(c):
 
   ∫_𝕋 (½V² φ_x − V Λφ) dx = ∫_𝕋 (½V² + H̃V) φ_x dx = ½ ∫_𝕋 φ_x dx = 0.
@@ -172,8 +174,9 @@ each u^{t₀} to [0,T] satisfies Definition D on [0,T) with datum V ∈ L^p. It 
 For 0 ≤ t₀ < t₁ ≤ T the restrictions differ at t = t₁ (A2(b)). Hence {u^{t₀}|_{[0,T]} : t₀ ∈ [0,T]} is a continuum of pairwise distinct
 elements of 𝒲_p(T) with the same datum V; S(·)V = u⁰ is only one of them. So Question Q has a negative answer for every
 p ∈ (1,∞) and every T > 0 (the datum V is real, mean zero, in ∩_{p<∞} L^p, i.e. within KNS's own setting).
-(If T = ∞ is admitted in 𝒲_p(T), t₀ ∈ [0,∞) still works: for mean-zero smooth solutions d/dt‖u‖₂² = −2Σ2π|k||û(k)|² ≤ −4π‖u‖₂²,
-so ‖w(s)‖₂ ≤ e^{−2πs}, and u^{t₀} ∈ L²(𝕋 × (0,∞)); only u^∞ is excluded. Not needed for the claim.)
+(If T = ∞ is admitted in 𝒲_p(T), t₀ ∈ [0,∞) still works: w(s) has mean zero for s > 0 (the mean is conserved by smooth solutions
+and w(s) → V in L¹ as s → 0), and for mean-zero smooth solutions d/dt‖u‖₂² = −2Σ2π|k||û(k)|² ≤ −4π‖u‖₂²; so ‖w(s)‖₂ ≤ e^{−2πs}, and
+u^{t₀} ∈ L²(𝕋 × (0,∞)); only u^∞ is excluded. Not needed for the claim.)
 
 For (79): u ↦ −u maps distributional solutions of (B) with datum u₀ to those of (79) (Definition D with −½u²φ_x) with datum −u₀
 (the identity just changes sign). For KNS's notion on [0,T], let v := −u^{t₀}|_{[0,T]}:
@@ -226,5 +229,70 @@ inner, a := I(0). Given M > 0, pick δ ∈ (0,1) with V > M on (0,δ) (A1(a)), a
 
 **By-products (proved above, not claimed in A3).** (1) By (H5), every non-constant stationary u ∈ L² has the distribution of Im q
 under P_{I(0)} dm; since P_a is bounded above and below, ∫ e^{c|u|} < ∞ iff c < π/2 for all of them (as for V). If I(0) = 0, u is
-equimeasurable with V. (2) C = ½∫u² = Re q(I(0)) − ½ and ∫u = Im q(I(0)); so stationary solutions with any mean exist
-(e.g. I(z) = (z − a)/(1 − āz) with a ∉ ℝ), consistent with the numerics of §6.
+equimeasurable with V. (2) C = ½∫u² = Re q(I(0)) − ½ and ∫u = Im q(I(0)); since Im q(𝔻) = ℝ, stationary solutions with every
+real mean exist (e.g. I(z) = (z − a)/(1 − āz) with a ∉ ℝ), consistent with the numerics of §6.
+
+## 5. Points checked with particular care
+
+- *Sign of H̃ and orientation.* The boundary of 𝔻 is parametrized by x ↦ e^{2πix}; then boundary values of H² functions have
+  non-negative frequencies and Im F* = H̃(Re F*) + Im F(0) with the symbol −i sgn k ((H2), proved from scratch). With the
+  opposite orientation or symbol, the stationary profile would be −V (= V(−x)) instead of V. The numerical checks evaluate H̃ by
+  the p.v. cot formula, which has symbol −i sgn k (§0), and confirm ½V² + H̃V = ½ with the stated sign.
+- *Which square root.* (artanh √z)² is even in √z, so q is a single-valued power series on 𝔻 (Lemma Q); on ∂𝔻 \ {1} its continuous
+  extension is computed with √(e^{2πix}) = e^{iπx}, 0 < x < 1.
+- *Hardy class of q∘I.* Needed for the conjugate relation in A3 (iii) ⟹ (ii). A function with positive real part need not be in H¹
+  (its Herglotz measure may have a singular part); this is why Lemma Q(iv) proves q∘I ∈ ∩_{p<∞} H^p via the logarithmic growth of q
+  and (H4) for 1 − I and 1/(1 − I).
+- *No boundary term at t₀* in the glued solutions: handled by splitting the time integral at t₀ and using u^{t₀} ∈ C([0,∞);L²).
+- *Near t = 0 for S(·)V*: only L²-continuity (S4) and the L²-bound (S2) are needed; no uniform bound near t = 0 is used.
+- *KNS notion*: the requirement dv/dt ∈ L¹([0,T],H^{−1}) is verified, using (S5) with q = 4 for ‖w²‖₂.
+- *Consistency with known uniqueness theorems* (each must exclude u^∞ ≡ V, and does): KNS Thm 2.8 / Thm 3.1 (`NOTE.md` K2) need
+  data in H^s, s > ½, or solutions in L^{3/(2δ)}(H^δ), δ > ½; by A1(b), V sits exactly at the critical threshold, V ∈ H^s iff s < ½
+  (Σ_k k^{−1}h_k² diverges only logarithmically). The natural class 𝒮 (K3) needs smoothness for t > 0; V is not continuous.
+  The energy class ℰ needs L²(0,T;H^{1/2}); V ∉ H^{1/2}. The Oleinik bound holds for S(t)V (companion Lemma 4.4(ii)) and fails
+  for V (A1(e)), which gives a second proof of A2(b) for t₀ < t ≤ t₁.
+
+## 6. Numerical evidence (evidence only; code in `code_blindA/`, outputs reproduced in seconds, single thread)
+
+- `check_stationary.py` (mpmath, 30 digits): ½V² + H̃V = 0.5 to all printed digits at x = 0.03, 0.1, 0.25, 0.5, 0.77, 0.95 (H̃ by
+  p.v. quadrature); V̂(k) from quadrature agrees with −(4i/π²)h_k/k to 12 digits for k = 1, 2, 3, 5, 10; ∫V² = 1.0;
+  Σ h_k²/k² ≈ 3.04403414 vs π⁴/32 = 3.04403410 (partial sum to 2·10⁴ plus an asymptotic tail).
+- `check_blaschke.py`: u = Im q(B*) for Blaschke products B of degree 1, 2, 3 with B(0) ≠ 0 complex. In all cases
+  ½u² + H̃u is constant to 12 digits at 4 points, the constant equals Re q(B(0)) − ½ = ½∫u², and ∫u = Im q(B(0)) ≠ 0
+  (e.g. B(z) = (z − a)/(1 − āz), a = 0.3 + 0.45i: C = 0.240888349164, ∫u = −0.241982179923).
+- `evolve_V.py`: pseudo-spectral (integrating factor RK4, 2/3 dealiasing) evolution of (B) from the Fourier truncation V_K,
+  K = N/3, N = 2048, 4096, 8192 (results agree to 3 digits across N, so they approximate S(t)V; by (S1),
+  ‖S(t)V_K − S(t)V‖₁ ≤ ‖V_K − V‖₁):
+
+  | t | ‖u‖_∞ | max u_x | 1/t | ‖u − V_K‖₁ | ‖u‖₂ |
+  |---|---|---|---|---|---|
+  | 0 | 5.80 (grows like log K) | 6·10⁴ | ∞ | 0 | 0.998 |
+  | 0.002 | 2.53 | 396 | 500 | 0.034 | 0.917 |
+  | 0.01 | 1.68 | 72 | 100 | 0.103 | 0.792 |
+  | 0.1 | 0.57 | 5.0 | 10 | 0.413 | 0.374 |
+
+  So the KNS solution from V is bounded immediately, satisfies the Oleinik bound u_x ≤ 1/t, and leaves V at once (in particular
+  ‖S(t)V‖₂ < ‖V‖₂ = 1 for t > 0), while V itself is stationary: two different solutions with the same datum, as A2 asserts.
+
+## 7. Verdicts
+
+| claim | verdict | key idea of the proof |
+|---|---|---|
+| A1(a) | VALID | elementary: cot(πx/2) ≍ 1/x on (0,½], antisymmetry V(1−x) = −V(x) |
+| A1(b) | VALID | V = (8/π²) Im E*, E = (artanh √z)² = Σ (h_n/n) zⁿ; V̂(k) = −(4i/π²) sgn k · h_{|k|}/|k| ~ log k / k |
+| A1(c) | VALID | q = 1 + (8/π²)E ∈ H² has boundary values ½(1+V²) + iV on a parabola; conjugate relation for G = i(1 − q), G(0) = 0 |
+| A1(d) | VALID | ∫(½V²φ_x − VΛφ) = ∫(½V² + H̃V)φ_x = ½∫φ_x = 0; same identity gives KNS's weak form for −V |
+| A1(e) | VALID | V jumps from −∞ to +∞ at 0: V(x+h) − V(x) → ∞ as x → 1⁻, for every h ∈ (0,1) |
+| A2(a) | VALID | S(·)V is classical for t > 0, L²-continuous at 0 (S2, S4) ⇒ distributional solution; glue at t₀ by splitting the time integral; continuity from (S3), (S4), Theorem A, A1(b) |
+| A2(b) | VALID | S(τ)V ∈ H¹ ⊂ C(𝕋) is bounded for τ > 0, V is not |
+| A2(c) | VALID | definition of the KNS solution + (S4) + KNS Thm 5.3 (analyticity) + (S3) (boundedness) |
+| consequences in A2 | VALID | the restrictions of u^{t₀} to [0,T], t₀ ∈ [0,T]: a continuum of distinct elements of 𝒲_p(T) with datum V; −u^{t₀} are KNS weak solutions of (79) (dv/dt ∈ L^∞(H^{−1}) via (S2), (S5)) |
+| A3 | VALID | (i)⇔(ii): integrate once on 𝕋. (ii)⇒(iii): P = iF + C + ½ ∈ H² has boundary values on ∂Ω, maps into the convex Ω (Poisson), I = q^{−1}∘P is inner. (iii)⇒(ii): q∘I ∈ ∩H^p by log growth of q and positivity of Re(1 − I). Bounded ⇒ constant: Löwner's lemma, I* charges every arc near 1, where Im q is unbounded |
+
+**Question Q.** Yes: if A1 and A2 hold (and I find that they do, given the listed known facts), Question Q of `NOTE.md` §2 is
+answered negatively for every p ∈ (1,∞) and every T > 0: the datum V lies in ∩_{p<∞} L^p (real, mean zero), and 𝒲_p(T) contains
+the pairwise distinct solutions u^{t₀}|_{[0,T]}, t₀ ∈ [0,T], all with datum V, of which only u⁰ = S(·)V is the KNS solution. The
+counterexamples are unbounded for t ∈ (0, t₀] and are not in ℰ(T), so Q-b, Q-E and Q-∞ remain open; by A3 no bounded stationary
+solution can replace V there.
+
+Comparison with the written proof: not performed (the blindness rule forbids opening `constructor_A.md`).

@@ -1,4 +1,5 @@
-STATUS (2026-12-07, in progress): proofs of B1, B2(a)–(d), B3 written (§§1–5); numerical sanity checks (§6) pending.
+STATUS (2026-12-07, COMPLETE): B1 VALID; B2(a), (b), (c) VALID; B2(d) VALID for the ln² conclusion, but "in every lattice
+direction" is false for class (d) (counterexample §3.4); B3 VALID (via a uniform convex-body lemma proved here). Numerics in §6.
 
 # Blind reconstruction B (level 1) — target lattice-lebesgue (N223)
 
@@ -40,7 +41,8 @@ k ∈ A. Put m₀ = ⌊m*⌋ and, for j ≥ 1, F_j = {(Uk)' : k ∈ A, π·k = m
 
 *Proof.* (Uk)₁ = π·k, so F_j is the fibre of UA over the first coordinate m₀ + j, and k ↦ Uk is injective. Every occurring first
 coordinate m of UA is an integer ≥ m* ≥ m₀. If F_j ≠ ∅ and m₀ + j = m_k is the k-th occurring level, then m₁, …, m_k ∈ {m₀, …, m₀+j},
-so k ≤ j + 1. Apply (T2) to UA, use ‖UA‖ = ‖A‖ (T3), drop nothing but replace 1/k by the smaller 1/(j+1); empty F_j contribute 0. ∎
+so k ≤ j + 1. Apply (T2) to UA, use ‖UA‖ = ‖A‖ (T3), keep only the occurring levels of the form m₀ + j (j ≥ 1), and replace each
+1/k by the smaller or equal 1/(j+1); empty F_j contribute 0. ∎
 
 **Lemma 1.2 (sum vs. integral).** Let q ≥ 1 be an integer, a ≥ 0, M ≥ 1 an integer, f(u) = ((u − a)₊)^q, X = (ln(M+1) − a)₊. Then
 Σ_{i=1}^M f(ln i)/i ≥ X^{q+1}/(q+1) − (π²/6) q X^{q−1}   (X⁰ := 1).
@@ -113,8 +115,8 @@ constant of (i) is C₀²/(6γ); the stated 1/48 absorbs the factor 1/4 from (L 
 
 ## 3. B2 — proofs
 
-In each case I verify (H) for an arbitrary primitive π (in fact for every π ≠ 0); the conclusion
-L_λ(W) ≥ (C₀²/(48γ)) ln²λ uniformly in translations, for λ ≥ λ₀(W, π), then follows from B1 (one direction suffices).
+In cases (a)–(c) I verify (H) for an arbitrary primitive π (in fact for every π ≠ 0); in case (d) only for the given π. The
+conclusion L_λ(W) ≥ (C₀²/(48γ)) ln²λ uniformly in translations, for λ ≥ λ₀(W, π), then follows from B1 (one direction suffices).
 
 ### 3.1 (a) star-shaped with respect to a disc
 Let D = B̄(z, r) ⊂ W (r > 0) with W star-shaped with respect to every p ∈ D. For x ∈ W, conv({x} ∪ D) = ∪_{p∈D}[p, x] ⊂ W (D convex).
@@ -124,7 +126,7 @@ rs/H ≥ (r/(|π| diam W)) s. Hence (H) holds with **γ = 1**, κ = r/(|π| diam
 
 ### 3.2 (b) Ω ⊂ W ⊂ Ω̄, Ω a bounded Lipschitz domain
 Definition used (any standard one implies it; e.g. P. Grisvard, *Elliptic problems in nonsmooth domains*, 1985, Def. 1.2.1.1; the
-strong local Lipschitz condition of Adams–Fournier, *Sobolev spaces*, 4.9; Stein's minimally smooth domains): Ω ⊂ ℝ² is bounded and
+strong local Lipschitz condition of Adams–Fournier, *Sobolev spaces*, 2nd ed., §4.9; Stein's minimally smooth domains): Ω ⊂ ℝ² is bounded and
 open, and every p ∈ ∂Ω has an open neighbourhood V and orthonormal coordinates (y₁, y₂) in which Ω ∩ V = {y ∈ V : y₂ > φ(y₁)} for a
 Lipschitz φ (constant M ≥ 0). [Grisvard writes y₂ < φ; reflect.] (Grisvard Thm 1.2.2.2: for bounded open sets this is equivalent to
 the uniform cone property; only the following pointwise consequence is needed.)
@@ -137,6 +139,12 @@ half-angle α = arctan(1/M) ∈ (0, π/2] and radius ρ.
 minimum on an open set), so x* ∈ ∂Ω. Since Ω is dense in Ω̄ and Ω ⊂ W ⊂ Ω̄, u₋ = inf_W π·x = π·x*. The sector Σ at x* lies in
 Ω ⊂ W ⊂ {π·y ≥ u₋}. Lemma 1.4 gives, for 0 < s < |π|ρ sin(α/2), a segment of length ≥ αs/(2|π|) in W ∩ {π·x = u₋ + s}. So (H)
 holds with **γ = 1**, κ = min(1, α/(2|π|)), s₀ = min(1, |π|ρ sin(α/2)/2). VALID.
+
+*Robustness remark (not needed for the claim).* The conclusion also holds for "weakly Lipschitz" domains (near each boundary point,
+Ω is the image of the upper half-disc under a bi-Lipschitz map Φ⁻¹, Φ(x*) = 0, constant L), although these need not contain any
+sector at x* (spiral boundaries). Indeed, w(ρ) := Φ⁻¹((0, ρ)) satisfies B(w(ρ), ρ/(2L)) ⊂ Ω for small ρ. Its height
+h(ρ) = π·(w(ρ) − x*)/|π| is continuous, with ρ/(2L) ≤ h(ρ) ≤ Lρ. By the intermediate value theorem, every small height t equals
+h(ρ) for some ρ ≥ t/L, and the chord through w(ρ) has length ρ/L ≥ t/L². So (H) holds with γ = 1, κ = min(1, 1/(L²|π|)).
 
 ### 3.3 (c) polygons
 P closed, bounded, nonempty, P = cl(int P), ∂P = S₁ ∪ ⋯ ∪ S_N with closed segments S_k. Fix π. The minimum u₋ of π·x on P is
@@ -213,3 +221,35 @@ V ≥ ln λ − Λ₁ + π√(n(n−1)/3) ≥ π√(n(n−1)/3) and V ≥ ln λ 
 
 Remark. Convexity of W₋ is used only for the slices S(s), 0 < s ≤ H', near the extreme. The part of W above the level u₋ + s₀ is
 arbitrary, and W itself need not contain more than the ball in W₋.
+
+## 6. Numerical sanity checks [numerical — evidence only]
+
+Code: `code_blindB/check_chains.py` (numpy, single-threaded; run time about 20 s). C₀ is not explicit, so numerics cannot test the
+inequalities that contain C₀. They test the C₀-free combinatorial chains, which is where an arithmetic slip would show up.
+
+- **Part A (B1 chain).** W = {0 < π·x ≤ 1, |τ·x| ≤ |τ|(π·x)^γ} satisfies (H) with κ = s₀ = 1. Cases: π ∈ {(1,0), (2,1), (3,−5)},
+  γ ∈ {1, 1.5, 2, 3}, λ from 10 to 2·10⁷, three random b each. The exact count S = Σ_{j=2}^{⌊λs₀⌋} ln(1+N_j)/(j+1) (so that
+  ‖A‖ ≥ C₀²S) always satisfies bound (i) of Theorem B1 (smallest ratio 3.57), and S ≥ ln²λ/(48γ) whenever λ ≥ λ₀ (smallest ratio
+  16.6; for γ = 3, λ₀ = e^{18} lies beyond the range tested).
+- **Part B (Lemma Y, d = 2).** 398 random convex polygons: rotated rectangles and random triangles circumscribed about a disc of
+  radius ρ ∈ [63, 10⁵], with elongation up to 100. T = Σ_{j=2}^{⌊H⌋} ln(1+N_j)/(j+1) always satisfies T ≥ ((ln ρ − β₂)₊)²/12, which
+  is the C₀-free form of Lemma Y for d = 2 (smallest ratio 16.2).
+- **Part C (direct Wiener norms, Riemann sum with 8× oversampling).** For the triangle {0 < x₁ ≤ 1, |x₂| ≤ x₁},
+  ‖ℤ² ∩ λW‖/ln²λ = 0.71, 0.58, 0.50, 0.45, 0.41 at λ = 16, 32, …, 256 (slowly decreasing, as expected from lower-order terms). For
+  the cusp {|x₂| ≤ x₁²} the ratios are 0.82, 0.75, 0.73, 0.76, 0.81; its curved boundary makes the true growth a power of λ, so
+  this example is not sharp. Both are far above C₀²/(48γ) (≈ 3.5·10⁻⁴/γ if C₀ = 4/π³, the value usually attributed to Stegeman,
+  Math. Ann. 1982). This is consistent with, but not evidence for, the constants.
+
+## 7. Notes for the comparison with the written proof (to be done by the coordinator)
+
+1. B1 needs only the **cardinality** of each fibre, through (T1'). A proof that uses that the fibres are intervals would have a
+   gap: (H) does not imply this, and W ∩ ℓ_j may be a wild set containing σ_j.
+2. Index bookkeeping. The first level ⌊m*⌋ may be occupied when m* is an integer, and early levels may be empty. Both are handled
+   by bounding the index of level m₀ + j by j + 1 (Lemma 1.1). Using index j for level m₀ + j is not literally justified, but the
+   fix costs only a constant factor.
+3. **Uniformity in B3.** The fibres are a whole family of convex (n−1)-dimensional slices, of varying shape, whose inradius is only
+   bounded below by ∝ λs. Yudin's theorem as reported (c = c(W) for a fixed convex W) does not by itself give a bound uniform over
+   this family. What is needed is a constant depending only on the dimension and an inradius lower bound. Lemma Y proves exactly
+   this from MPS and Hanson. If the written proof cites Yudin, it should cite a version with this uniformity, or use Lemma Y.
+4. B2(d): the words "in every lattice direction" must be dropped for class (d) (counterexample in §3.4). The ln² conclusion stands.
+5. Constants obtained here: B1 as stated. In B3, c = C₀ⁿ/(2ⁿ 6^{n−1} n!), which is C₀²/48 for n = 2, and λ₀ is explicit in §5.

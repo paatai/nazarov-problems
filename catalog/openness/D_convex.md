@@ -349,7 +349,7 @@ New findings that change catalogue assessments:
 - Evidence:
   - k = 1 is Busemann's intersection inequality; k = n/2 is trivial.
   - Local version (K close to the ball): V. Yaskin, "On a generalization of Busemann's intersection inequality", J. Funct. Anal. (2024) 110561, DOI 10.1016/j.jfa.2024.110561, arXiv:2208.03882. It also improves the general bound for k ≥ cn/log²n.
-  - Isomorphic bound: Koldobsky–Paouris–Zymonopoulou (KPZ), "Isomorphic properties of intersection bodies", J. Funct. Anal. 261 (2011) 2697–2716, DOI 10.1016/j.jfa.2011.07.011. For vol(K) = vol(B₂ⁿ) they prove (vol(I_kK)/vol(I_kB₂ⁿ))^{1/n} ≤ c·min{log n, k log k}, assuming I_kK is convex (as quoted in Yaskin 2024).
+  - Isomorphic bound: Koldobsky–Paouris–Zymonopoulou (KPZ), "Isomorphic properties of intersection bodies", J. Funct. Anal. 261 (2011) 2697–2716, DOI 10.1016/j.jfa.2011.07.011. For vol(K) = vol(B₂ⁿ) they prove (vol(I_kK)/vol(I_kB₂ⁿ))^{1/n} ≤ c·min{log n, k log k}, assuming I_kK is convex (KPZ arXiv:1105.2629, Theorem 1.3, (1.4); quoted in the same form by Yaskin 2024). As printed, the second term vanishes at k = 1; in the proof of KPZ Theorem 1.2 (Section 4) the case k = 1 is covered by Hensley's theorem (d_BM(I_1K, B₂ⁿ) bounded by an absolute constant), and for 2 ≤ k ≤ n−1 the proof gives d_BM(I_kK, B₂ⁿ) ≤ k(ck)^k.
 - Most recent confirmation of openness:
   - Yaskin 2024 (abstract): "Koldobsky, Paouris, and Zymonopoulou asked if there is a similar result for k-intersection bodies. We solve this problem for star bodies that are close to the Euclidean ball". The global case is not addressed.
   - The ANRY 2023 survey (§4) states it as a conjecture.
