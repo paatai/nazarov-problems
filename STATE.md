@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - dirichlet-convex (N137): writer running (bc-b2ae2859…).
-- two-point-bellman (N209): paper written (11 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:34, 00:36 PT; all beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording fixes); reviser running (bc-7329ed6f…).
+- two-point-bellman (N209): paper (12 pp. after revision); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (01:02 PT; main.tex md5 04dc9894…; flagged strengthenings: §7.1(1) M ≡ +∞ for Theorem D with (29) only for |b| ≤ y; Remark 6.4 sharp bound √((Ef)²+η²)); re-reviews running.
 - random-sparse-zygmund (N233): paper written (17 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:56, 00:52 PT; all 8 beyond-the-list items blind-checked, VALID or VALID WITH FIXES; wording/qualification fixes); reviser running (bc-e5cb67ab…; may add audit 1's extension of Thm 1.10 to ≈ n^{2(1−p)−ε} arcs only with a full proof, flagged).
 
 ## Fourth wave (launched 09:10 PT) — closed
