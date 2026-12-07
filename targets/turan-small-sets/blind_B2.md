@@ -13,7 +13,7 @@ Started: 2026-12-07 04:42 UTC.
 - (P9) sup_I|P| ≤ C √m e^{B_9(x)(n−1)} sup_{I\E}|P|, B_9(0+) = 0 (claimed O(x^{1/6})), constants depending only on s0, Λ0, κ.
 - (C1) used as established (verified).
 
-## 1. Plan
+## 1. Plan (initial; items 1–2 were superseded by the arguments actually used in §§3–4)
 1. (Nik) from (NT) with F = {|f| ≤ ‖f‖₂ /√(something)} via Chebyshev.
 2. (Mar) via factorization or via a compactness/normal-family style argument; record which constant.
 3. (PP) expand |P|² = Σ_{j,k} e^{i(j−k)Dt} h_j \bar h_k over one period; integrate by parts once; bound the off-diagonal
@@ -33,6 +33,9 @@ Started: 2026-12-07 04:42 UTC.
   (P9) good periods + C1 rescaled; small-D case by C1 directly. Writing full proofs next (§3–§6), then numerics.
 - 04:53 — §3 (Nik), §4 (Mar), §5 (PP), §6 (P9) written in full. Next: numerical sanity checks (§7), code in
   `code_blindB2/` (≤ 2 cores).
+- 05:10 — numerics done (§7), Remark 6.1 on the reading of n added, verdicts in §8. Final consistency pass next.
+- 05:11 — consistency pass done; reconstruction complete (level 2). No git commands run; only this file and
+  `code_blindB2/` (3 scripts, 24 KB) written.
 
 Conventions. ‖·‖ is the Euclidean norm on C^m; ‖g‖_2 = ‖g‖_{L²(I)}; sup means pointwise sup (all functions here are
 continuous). For an exponential sum f ≢ 0, "active frequencies" are the distinct frequencies with nonzero coefficient after
@@ -184,4 +187,54 @@ constant K_A then depends on κ, s0, Λ0 through D_*; both are fine for fixed (s
 (v) The decomposition P = Σ e^{ijDt}h_j enters only through H and (PP); n enters only through C1 and m − 1 ≤ κ(n−1).
 (vi) Side remark (same proof): the threshold x^α·T, 0 < α < 1, gives B(x) = O(x^{α/3}); the claim's x^{1/6} is α = 1/2.
 
+**Remark 6.1 (reading of "n active frequencies in total").** Above, n = number of active frequencies of P itself (NOTE §2:
+distinct frequencies merged, nonzero coefficients), which is the reading under which C1 is applied with exactly n terms.
+If instead n means the nominal count n_nom = Σ_j #(active frequencies of h_j) (so the hypothesis is m − 1 ≤ κ(n_nom − 1) and
+the conclusion has e^{B(x)(n_nom−1)}), P9 still holds with B = O(x^{1/6}), but Case A needs one more step, because blocks may
+merge or cancel when D ≤ Λ0 (example: Λ0 = 1, D = 1/2, h_j = a_j + b_je^{it/2} with a_k = −b_{k−1} leaves
+P = a_0 + b_{m−1}e^{imt/2}: n_P = 2, n_nom = 2m, spread m/2). Fix: Case B is unchanged, since D > D_* ≥ Λ0 makes the
+ranges [jD, jD + Λ0] pairwise disjoint, so n_P = n_nom. In Case A, if P ≡ 0 or n_P = 1 the claim is trivial; otherwise let
+ν = (n_P − 1)/(n_nom − 1) ∈ (0, 1]. If ν ≤ x^{1/6}, NT with F = I∖E (|F| ≥ 1/2) gives the exponent
+log(2A_N)(n_P − 1) ≤ log(2A_N)x^{1/6}(n_nom − 1). If ν > x^{1/6}, then Λ(P)/(n_P − 1) ≤ K_A/ν < K_A x^{−1/6}, so
+u_P ≤ max{√x, K_A^{1/3}x^{5/18}} ≤ 1/2 for small x, and C1 gives the exponent 7.2u_P(n_P − 1) ≤ 7.2u_P(n_nom − 1). So
+B^{nom}(x) = max{B_9(x), log(2A_N)x^{1/6}, 7.2K_A^{1/3}x^{5/18}} = O(x^{1/6}), with x_9 shrunk accordingly. The two readings
+therefore give the same conclusion; under the natural (merged) reading no extra step is needed.
+
 **(P9): VALID** (given C1 and NT).
+
+## 7. Numerical sanity checks (evidence only; code in `code_blindB2/`, 2 threads)
+- `hilbert_norm.py`: ‖A_m‖ for A_{jk} = 1/(j−k): 1.0 (m=2), 2.484 (m=10), 3.0519 (m=100), 3.1306 (m=1000), 3.1358 (m=2000);
+  always < π and → π, consistent with Lemma 5.1 (constant π sharp asymptotically).
+- `pp_check.py`: 960 trials (s0 ∈ {1,…,4}, Λ0 ∈ {0.5, 3, 10}, m ∈ {2, 5, 20, 100, 300}, D ∈ [8π, 160π], random a; random,
+  sparse (zero blocks), near-confluent "aligned" and Hilbert-phase coefficient patterns), Gauss–Legendre quadrature (refinement
+  800 → 1600 nodes changes |O| by 2·10⁻¹² relative). Worst ratio |∫_W|P|² − ∫_W‖h‖²| / (2T∫_W‖h'‖‖h‖) = 0.3645 ≤ 1
+  (near-confluent aligned case, m = 300). Consistent with Lemma 5.2.
+- `mar_nik_check.py`: explicit M_0(s, Λ) of Lemma 4.1 (e.g. 2.8·10², 8.3·10⁸ for (s, Λ) = (2, 0.5), (3, 0.5)) dominates the
+  empirical Markov ratios: random sums ≤ 8.3; polynomial limits T_{s−1}(2u_ε − 1) give ≈ 2(s−1)² (2, 8, 18, 31.8), as they
+  should (one entry, s = 5, Λ = 0.5, is a double-precision cancellation artefact: coefficients ~10¹⁶). Moment growth
+  max_r |m_r|/(Mγ^r) ≤ 1 in 60-digit arithmetic (random and near-confluent frequencies). Nikolskii ratios ≤ 2.15 ≪ N.
+
+## 8. Verdicts (blind reconstruction, level 2)
+
+| Item | Verdict | Constant obtained here |
+|---|---|---|
+| (Nik) from (NT) | VALID | N = √2(2A_N)^{s0−1}, as claimed; frequency bound not needed |
+| (Mar) | VALID | M_0 = 2Kγe^γδ^{−(s0−1)} (Lemma 4.1); hinted K_0-formula reproduced if Im β is bounded too (Remark 4.2) |
+| (PP) | VALID | c_4 = 2C_2M_0 ≤ claimed 5C_2 max{M_0, M_0²}; T ≤ 1/4 not needed |
+| P9 | VALID (given C1, NT) | C = √(2C_2), B_9 = O(x^{1/6}), x_9 and D_* explicit in §6 |
+
+Key ideas. (Nik): (NT) on the sublevel set {|f| < (2A_N)^{−(s0−1)} sup|f|} shows that set has measure ≤ 1/2. (Mar): the
+moments m_r = Σ c_kρ_k^r satisfy the recurrence of Π(ζ − ρ_k), so |m_r| ≤ γ^r max_{l<s}|m_l|; Taylor at 0 plus polynomial
+Markov on a short interval [0, δ] bounds max_{l<s}|m_l| by sup_I|f|. (PP): the antiderivative of e^{iℓDt} vanishing at both
+ends of a full period gives one integration by parts with no boundary terms; Hilbert's inequality (symbol i(π − θ)) bounds the
+off-diagonal sum by 2T∫_W‖h'‖‖h‖ uniformly in m. (P9): for D > D_*, the periods meeting E in relative measure > √x have total
+length ≤ √x; (PP) and (Nik) put L²-mass ≥ H/2 on the good periods, so some good period carries sup|P| ≥ √(H/2) ≥ sup_I|P|/√(2C_2m);
+C1 on that period (rescaled: E-measure ≤ √x, spread ≤ 2π(κ+1)(n−1)) gives the x^{1/6} rate. For D ≤ D_*, the spread is
+≤ (κD_* + Λ0)(n−1) and C1 applies directly.
+
+Issues found (none fatal): (1) c_4 can be lowered to 2C_2M_0. (2) The explicit M_0-formula needs a bound on |Im β| (not only
+|Re β| as in Theorem A of the paper); with the horizontal argument-principle bound of Remark 4.2 the claimed K_0 is reproduced;
+P9 only needs existence of M_0 anyway. (3) "n" should be read as the number of active frequencies of P after merging; under the
+nominal reading Remark 6.1 supplies the extra step for D ≤ Λ0. (4) Large-D threshold must include T ≤ 2π/Λ0; all thresholds
+depend only on (s0, Λ0, κ). Comparison with the written proof was not possible by design (constructor file not read); the
+reconstruction follows the level-2 hints exactly, except that (Mar) is proved by a different (moment/Taylor) argument.

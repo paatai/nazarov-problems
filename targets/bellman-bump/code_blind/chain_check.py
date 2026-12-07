@@ -209,7 +209,8 @@ def recipe(delta, P, c, K, delta1, u0=F(1)):
 
 def report_recipe():
     print("== general recipe (any delta1 < 4c/K), exact ==")
-    cases = [(F(1), F(1), F(1), F(1), F(399, 100)), (F(1, 100), F(1, 3), F(2), F(1), F(7)),
+    # (tau not too small: n ~ 4 log(4/tau)/tau steps of exact rational arithmetic)
+    cases = [(F(1), F(1), F(1), F(1), F(3)), (F(1, 100), F(1, 3), F(2), F(1), F(7)),
              (F(1), F(5), F(1), F(7), F(1, 2)), (F(1, 10), F(1), F(1), F(20), F(19, 100)),
              (F(1), F(1), F(1), F(1), F(0))]
     for delta, P, c, K, d1 in cases:

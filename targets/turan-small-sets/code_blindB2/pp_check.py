@@ -12,6 +12,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "2")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "2")
 
 import numpy as np
+from scipy.special import roots_legendre
 
 rng = np.random.default_rng(20261207)
 
@@ -41,12 +42,23 @@ def make_h(m, s0, lam0, mode):
     return rho, c
 
 
+_GL = {}
+
+
+def gauss_legendre(n):
+    """Cached nodes; n is rounded up to a multiple of 100 to keep the cache small."""
+    n = 100 * ((n + 99) // 100)
+    if n not in _GL:
+        _GL[n] = roots_legendre(n)
+    return _GL[n]
+
+
 def check(m, s0, lam0, D, a, mode, nodes=None):
     T = 2 * np.pi / D
     rho, c = make_h(m, s0, lam0, mode)
     if nodes is None:
         nodes = int(6 * m + 4 * lam0 * T + 200)
-    x, w = np.polynomial.legendre.leggauss(nodes)
+    x, w = gauss_legendre(nodes)
     t = a + T * (x + 1) / 2
     w = w * T / 2
     E = np.exp(1j * rho[:, :, None] * t[None, None, :])  # (m, s0, N)

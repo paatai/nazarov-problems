@@ -39,7 +39,12 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   file** (no verdict).
 - Relaunched 20:42 PT at LEVEL 2 (statements of key lemmas given without proofs, as allowed after a failed level-1 attempt; incremental saving required):
   blind B1 (bc-af6d946d…, `blind_B1.md`): Lemma W, Lemma RF, Theorem M (and m = 2); blind B2 (bc-b0477403…, `blind_B2.md`): (Nik), (Mar), period Parseval
-  (with the hostile audit's corrected c₄), P9. P10 not re-attempted (hostile audit reconstructed it, §2.16). Pending.
+  (with the hostile audit's corrected c₄), P9. P10 not re-attempted (hostile audit reconstructed it, §2.16).
+- Blind B2 finished 21:09 PT: **all VALID (level 2)** — (Nik) VALID (NT applied to the set where |f| < (2A_N)^{−(s₀−1)} sup|f|, of measure ≤ 1/2; the
+  frequency bound is not needed); (Mar) VALID with its own constant M₀(s₀, Λ₀) (geometric growth of the moments, Taylor expansion and polynomial Markov on a
+  short interval; the hinted formula is reproduced once Im β is bounded as well as Re β); (PP) VALID with c₄ = 2C₂M₀, better than claimed (one
+  integration by parts over a full period, then Hilbert's inequality); P9 VALID (good periods carry at least half the L² mass; C1 on one of them gives
+  O(x^{1/6})). Blind B1 (Theorem M) pending.
 
 ## Verdict, part 1 (2026-12-06 18:33 PT; cluster results await blind B)
 - **VERIFIED (hostile + blind A), partial — Q6 stays open:** C1 — for P ∈ E_n with spread Λ and |E| = x, if u = max{√x, (Λx/(n−1))^{1/3}} ≤ 1/2
@@ -48,3 +53,8 @@ unrefereed 2026 preprint). Numerics (n ≤ 8): worst ratios found at most 1.151 
   log((1+√x)/(1−√x)), sharp (T1 is the hostile-audited local window bound behind both); E — the sup form of Q6 is equivalent to the L²
   concentration form (via Erdélyi's 2017 whole-interval Nikolskii inequality with Denisov's constant).
 - Theorem M, P9, P10 (and PV, CC, P6, P7, S, RF, P8): hostile VALID / VALID WITH FIXES; M and P9 await the level-2 blind checks B1, B2 (relaunched).
+
+## Verdict, part 2 (21:11 PT)
+- **VERIFIED (hostile, with fixes F4, F5 + blind B2 at level 2):** P9 — for fixed s₀, Λ₀, κ, any number of bounded-size clusters on a lattice,
+  P = Σ_{j<m} e^{ijDt} h_j with h_j ∈ E_{s₀}, frequencies in [0, Λ₀], m − 1 ≤ κ(n − 1): sup_I|P| ≤ C√m e^{B₉(x)(n−1)} sup_{I∖E}|P| for every D > 0,
+  with B₉(x) = O(x^{1/6}) (constants e^{O(s₀+Λ₀)}; not uniform in growing cluster size).
