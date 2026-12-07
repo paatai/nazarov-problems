@@ -63,3 +63,39 @@ p = 23, dim = 46
   Sidon: search 5.7320e-03 [periodized arc d = 129; d = 129, 1 arcs]; progression (2; 0, 95), v_l = 2.4921e-02; periodized arc 5.7320e-03 (d = 129); reported 5.7320e-03
   A u (A+1): search 8.6013e-04 [periodized arc d = 90; d = 90, 1 arcs]; progression (3; 0, 48), v_l = 1.4712e-03; periodized arc 8.6013e-04 (d = 61); reported 8.6013e-04
   A u B random: search 4.0228e-04 [periodized arc d = 51; d = 51, 2 arcs]; progression (3; 45, 51), v_l = 1.4712e-03; periodized arc 4.6431e-04 (d = 43); reported 4.0228e-04; R(AuB) = 6
+  (local search over the displacements: 5.4080e-04)
+  A u B searched: search 4.0228e-04 [periodized arc d = 51; d = 51, 2 arcs]; progression (3; 45, 51), v_l = 1.4712e-03; periodized arc 5.3263e-04 (d = 51); reported 4.0228e-04; R(B) = 2, R(AuB) = 6, #i(A) = 19, K_phi = 4; participation 3.2, t = 4, lambda_min on the t main frequencies 4.4382e-04, R of these 2
+  (local search over single sets: 5.4522e-03)
+  single S searched, R(S) <= R(AuB): search 1.4712e-03 [periodized arc d = 472; d = 472, 1 arcs]; progression (3; 291, 1613), v_l = 1.4712e-03; periodized arc 1.4712e-03 (d = 286); reported 1.4712e-03; R(S) = 4; participation 2.2, t = 3, lambda_min on the t main frequencies 1.4712e-03, R of these 2
+p = 29, dim = 58
+  Sidon: search 5.8640e-03 [periodized arc d = 426; d = 426, 1 arcs]; progression (2; 0, 119), v_l = 2.4921e-02; periodized arc 5.8640e-03 (d = 284); reported 5.8640e-03
+  A u (A+1): search 4.4381e-04 [periodized arc d = 135; d = 135, 2 arcs]; progression (3; 0, 60), v_l = 1.4712e-03; periodized arc 5.7438e-04 (d = 135); reported 4.4381e-04
+  A u B random: search 4.7949e-05 [periodized arc d = 50; d = 50, 1 arcs]; progression (4; 0, 315), v_l = 7.2627e-05; periodized arc 4.7949e-05 (d = 50); reported 4.7949e-05; R(AuB) = 6
+  (local search over the displacements: 1.4595e-03)
+  A u B searched: search 7.2627e-05 [periodized arc d = 315; d = 315, 1 arcs]; progression (4; 0, 315), v_l = 7.2627e-05; periodized arc 7.2627e-05 (d = 315); reported 7.2627e-05 (v_l smaller by the factor 1.000000000); R(B) = 2, R(AuB) = 6, #i(A) = 23, K_phi = 3; participation 2.6, t = 4, lambda_min on the t main frequencies 7.2627e-05, R of these 3
+  (local search over single sets: 5.0088e-03)
+  single S searched, R(S) <= R(AuB): search 1.4680e-03 [periodized arc d = 42; d = 42, 1 arcs]; progression (3; 744, 1126), v_l = 1.4712e-03; periodized arc 1.4680e-03 (d = 42); reported 1.4680e-03; R(S) = 5; participation 2.2, t = 3, lambda_min on the t main frequencies 1.4712e-03, R of these 2
+p = 31, dim = 62
+  Sidon: search 5.8640e-03 [periodized arc d = 1122; d = 1122, 1 arcs]; progression (2; 0, 135), v_l = 2.4921e-02; periodized arc 5.8640e-03 (d = 863); reported 5.8640e-03
+  A u (A+1): search 7.2627e-05 [periodized arc d = 252; d = 252, 1 arcs]; progression (4; 128, 250), v_l = 7.2627e-05; periodized arc 7.2627e-05 (d = 243); reported 7.2627e-05
+  A u B random: search 7.2627e-05 [periodized arc d = 114; d = 114, 1 arcs]; progression (4; 110, 114), v_l = 7.2627e-05; periodized arc 7.2627e-05 (d = 114); reported 7.2627e-05 (v_l smaller by the factor 1.000000000); R(AuB) = 7
+  (local search over the displacements: 4.0204e-03)
+  A u B searched: search 8.6013e-04 [periodized arc d = 334; d = 334, 1 arcs]; progression (3; 39, 672), v_l = 1.4712e-03; periodized arc 8.6013e-04 (d = 334); reported 8.6013e-04; R(B) = 2, R(AuB) = 6, #i(A) = 25, K_phi = 4; participation 2.3, t = 4, lambda_min on the t main frequencies 8.6013e-04, R of these 2
+  (local search over single sets: 4.6751e-03)
+  single S searched, R(S) <= R(AuB): search 1.4712e-03 [periodized arc d = 340; d = 340, 1 arcs]; progression (3; 68, 3548), v_l = 1.4712e-03; periodized arc 1.4712e-03 (d = 122); reported 1.4712e-03 (v_l smaller by the factor 1.000000000); R(S) = 4; participation 2.2, t = 3, lambda_min on the t main frequencies 1.4712e-03, R of these 2
+
+m = 0.5; for each set: search value [starting set of the best run; d and the number of arcs of F for the set found]; longest progression (l; a, d) and v_l; best periodized arc (exact); reported = min(search, v_l)
+p = 7, dim = 14
+  Sidon: search 1.2483e-01 [sublevel set; d = 1, 160 arcs]; progression (2; 0, 35), v_l = 1.8169e-01; periodized arc 1.7539e-01 (d = 42); reported 1.2483e-01
+  A u (A+1): search 2.8187e-02 [sublevel set; d = 1, 27 arcs]; progression (3; 0, 16), v_l = 4.9842e-02; periodized arc 4.9842e-02 (d = 13); reported 2.8187e-02
+  A u B random: search 3.7506e-02 [periodized arc d = 9; d = 9, 1 arcs]; progression (3; 0, 9), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 9); reported 3.7506e-02; R(AuB) = 3
+  (local search over the displacements: 1.5999e-02)
+  A u B searched: search 1.5715e-02 [grid periodized arc d = 14; d = 1, 26 arcs]; progression (3; 0, 22), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 14); reported 1.5715e-02; R(B) = 2, R(AuB) = 5, #i(A) = 7, K_phi = 3; participation 5.0, t = 7, lambda_min on the t main frequencies 1.6988e-02, R of these 4
+  (local search over single sets: 3.3125e-02)
+  single S searched, R(S) <= R(AuB): search 3.3124e-02 [periodized arc d = 21; d = 21, 1 arcs]; progression (3; 271, 84), v_l = 4.9842e-02; periodized arc 3.3124e-02 (d = 21); reported 3.3124e-02; R(S) = 4; participation 2.8, t = 4, lambda_min on the t main frequencies 3.7506e-02, R of these 2
+p = 11, dim = 22
+  Sidon: search 1.2900e-01 [sublevel set; d = 1, 341 arcs]; progression (2; 0, 47), v_l = 1.8169e-01; periodized arc 1.6447e-01 (d = 104); reported 1.2900e-01
+  A u (A+1): search 4.4977e-02 [sublevel set; d = 1, 45 arcs]; progression (3; 0, 24), v_l = 4.9842e-02; periodized arc 4.5159e-02 (d = 18); reported 4.4977e-02
+  A u B random: search 1.8664e-02 [periodized arc d = 17; d = 17, 2 arcs]; progression (3; 0, 48), v_l = 4.9842e-02; periodized arc 4.7429e-02 (d = 12); reported 1.8664e-02; R(AuB) = 6
+  (local search over the displacements: 1.6444e-02)
+  A u B searched: search 1.6443e-02 [periodized arc d = 17; d = 17, 2 arcs]; progression (3; 0, 48), v_l = 4.9842e-02; periodized arc 3.7506e-02 (d = 34); reported 1.6443e-02; R(B) = 2, R(AuB) = 5, #i(A) = 10, K_phi = 2; participation 4.1, t = 5, lambda_min on the t main frequencies 1.9231e-02, R of these 3

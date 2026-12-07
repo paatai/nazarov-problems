@@ -80,3 +80,9 @@ the outputs. Total size 60 KB.
 
 ## Status
 **DRAFT COMPLETE — awaiting two independent paper audits.**
+
+## Audits
+- 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:
+  audit 1 re-derives items 1 (radius 0.3358 via SU(n)) and 3 (quasi-polynomials) and checks item 5; audit 2 re-derives items 2 (cluster constant 0.0904),
+  4 (0.29√n for all n ≥ 2) and 6 (§8 reduction).
+

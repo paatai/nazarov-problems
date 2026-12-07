@@ -21,7 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16).
 
 ## Papers in progress
-- exp-sum-zeros (N125): writer running (bc-c70dc2e6…).
+- exp-sum-zeros (N125): paper written (15 pp.); paper audits 1, 2 running (bc-f1c6cf9a…, bc-6f60e92c…).
 - zygmund-union (N132): paper written (15 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (19:29 PT; §9 numerics to redo); reviser running (bc-f14d3d27…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -39,7 +39,7 @@ PAUSED).
 ## Sixth wave (launched 15:47 PT; constructors time-boxed ~3 h, incremental saving)
 - exp-sum-zeros (P004-Q1 / N125): VERIFIED partial (18:53 PT; hostile + blind B): every disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025);
   an (n−1)-fold zero repels other zeros to distance n/40 (n ≥ 120); cluster repulsion (δ ≈ 0.15); and (19:05 PT, blind A) n = 2 sharp, (1+ε)(n−1) + C(ε)r,
-  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper writer running (bc-c70dc2e6…).
+  HCIZ criterion, (n−1)-fold-zero bounds. Problem 1 open. Paper written (15 pp.); paper audits running.
 - turan-small-sets (W001-Q6 / N234): VERIFIED partial (18:33 PT; hostile + blind A): window bound C1 (Q6 when spread·|E| = o(n)), sharp rate T2,
   sup ⇔ L² (E). Hostile also VALID (with fixes) for Theorem M, P8–P10 and the cluster tools; blind B (bc-33e6a9d8…: M, P9, P10) running; paper after it.
 - skeleton-topology (P037-Q6 / N068, finite configurations of the GEF skeleton): constructor A done (18:41 PT), question not settled; partial claims
@@ -56,7 +56,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Seventh wave (launched 18:47 PT; note-writer + constructor A each, time-boxed ~3 h, incremental saving, ≤ 2 cores)
 - bellman-bump (P087-Q3 / N022, existence of the Bellman function (27) of Nazarov–Reznikov–Volberg): constructor A claims a FULL answer NO (19:26 PT):
   no B satisfies (27) (weak form) for any δ, P, c > 0 and δ₁ < 2c (the application needs δ₁ < c); also thresholds K·uv with δ₁ < 3Kc/(K+½)².
-  Hostile (bc-510cda0c…) and blind level 1 (bc-26967d91…) running.
+  Hostile: no fatal error, answers P087-Q3 as posed, new AFAWCT (20:01 PT); blind level 1 (bc-26967d91…) running.
 - respectable-interior (P045-Q1 / N152, interior of the respectable matrix functions in L^p; is diag(z̄, 0) interior?): constructor A claims a FULL
   answer NO (19:19 PT): weird functions are dense in L^p (Möbius concentration V_r of a weird W decouples from any fixed Φ), so the respectable set has
   empty interior and diag(z̄, 0) is not interior; BNP's relative claim holds with radius 1/2; L^∞-topology version open. Hostile (bc-3730bb5a…) and
