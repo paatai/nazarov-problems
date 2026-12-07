@@ -12,14 +12,16 @@ Algebra i Analiz 5 (1993); [B89] = Bourgain, Acta Math. 162 (1989); [T95] = Tala
 
 | # | Claim | Tag |
 |---|---|---|
-| A0 | Reductions: Turán fallback for small $m$; uniformization lemma; Q ⟸ uniform bad-subspace count (BS) with prob. ≥0.991, Q ⟹ (BS) | [proved] (⟸ modulo [ZU, Prop. 3.4] = Nazarov's scheme, N93 Cor. 3.5′, and A1) |
+| A0.1–A0.4 | Reductions: Turán fallback for small $m$; uniformization lemma; Q ⟸ uniform bad-subspace count (BS) with prob. ≥0.991, Q ⟹ (BS) | [proved] (⟸ modulo [ZU, Prop. 3.4] = Nazarov's scheme from N93, and A1) |
+| A0.5 | Bathtub: Q ⟺ Q for unions of $\le n-1$ arcs | [proved] |
 | A1 | Large sets: w.p. ≥0.999, $\Lambda_q(A_n)\le C_q$ ($2<q<2/p$), hence $C(E,A_n)\le2$ if $\mu(\mathbb T\setminus E)\le(2C_q^2)^{-q/(q-2)}$ | [proved modulo B89/T95] |
 | A2 | Arithmetic progressions in $A_n$; any admissible $F$ satisfies $F(m)\le\gamma_{\ell_2}^{-1}m^{2\ell_2-1}$, $\ell_2=\lceil\frac2{1-p}\rceil-1\ (\ge4)$ | [proved] |
 | A3 | Local sparsity of $A_n$ in all residue classes (bounded clusters below scale $n^{1-p-\varepsilon}$; interval counts) | [proved] |
-| A4 | Periodized $k$-arc sets: on the A3 event, $C(E,A_n)\le2/c_s(\mu(E))$ whenever $k\le\kappa(\mu(E),n)\asymp_m n^{1-p-\varepsilon}/\log n$; hence Q restricted to periodized $k$-arc sets holds for every $k$ (one event, prob. →1) | [proved] (uses only N93 Thm 1.4 via [ZU, Lemma 2.4]) |
+| A4.1–A4.2 | Periodized $k$-arc sets: on the A3 event, $C(E,A_n)\le2/c_s(\mu(E))$ whenever $k\le\kappa(\mu(E),n)$, $\kappa(m,n)\ge c(m)n^{1-p-\varepsilon}/\log n$; hence Q restricted to periodized $k$-arc sets holds for every $k$ (one event, prob. →1) | [proved] (uses only N93 Thm 1.4 via [ZU, Lemma 2.4]) |
 | A4.3 | Sharp exponents, fixed $m$: for arcs $\asymp_p m^{-(2\ell_1-1)}$, for periodized arcs $\asymp_p m^{-(2\ell_2-1)}$ (when $j/(1-p)\notin\mathbb Z$) | [proved] |
-| A5 | Fourier-tail form: on A1∩A3, $C(E,A_n)\le2/c_s(\mu(E))$ if $\|\chi_E-\sigma_L\chi_E\|_2\le\theta_s(\mu(E))$ for some $L\le n^{1-p-\varepsilon}/s$; hence every fixed $E$ and every $L^1$-compact family | [proved modulo B89/T95] |
-| A6 | General $E$: open. Obstacle analysis; smallest missing lemma (ML); bounded-pattern conjecture | [open] |
+| A4.4 | Periodized $k$-arc sets with $k\le c(m)n^{(3(1-p)-\varepsilon)/2}$ (Zygmund windows): $C\le4/c_*(m)$ | [proved modulo N93 Thm 3.6 and B89/T95] |
+| A5 | Fourier-tail criterion: on A1∩A3, $C(E,A_n)\le2/c_s(\mu(E))$ if $\|\chi_E-\sigma_L\chi_E\|_2\le\theta_s(\mu(E))$ for some $L\le n^{1-p-\varepsilon}/s$; hence every fixed $E$ and every $L^1$-compact family; Fejér tail of $k$ arcs $\le3k/(\pi(L+1))$ | [proved modulo B89/T95] (tail lemma A5.3 [proved]) |
+| A6 | General $E$: open. Equivalent small-ball form [proved]; obstacle analysis [heuristic]; missing lemma (ML), which is equivalent to Q; Conjecture B (bounded patterns) | [open] |
 | A7 | Numerics ($n\le16000$): minima attained by periodized arcs on short progressions; small-eigenvalue counts behave like pattern counts | [numerical] |
 
 ---
@@ -293,8 +295,8 @@ $\|g_C\|_4^2\le\|g_C\|_\infty\|g_C\|_2\le\sqrt{\#C}\,\|g_C\|^2$. Finally $\int_E
 uniformly on totally bounded sets; pick $L_0$ with $\sup_{\mathcal E}\|\chi_E-\sigma_{L_0}\chi_E\|\le\theta_s(m_0)$, $m_0=\inf_{\mathcal E}\mu$, and
 $n_0$ with $M/s\ge L_0$ for $n\ge n_0$. Since $c_s$ is nondecreasing, $\theta_s(m_0)\le\theta_s(\mu(E))$; apply A5.1. ∎
 
-So a counterexample to Q, if any, must use sets $E=E_n$ that do not converge in $L^1$ along the sequence, and whose Fourier mass at
-frequencies $\gtrsim n^{1-p}$ stays $\ge\theta_s(m)$; by A4.1/A4.4 they cannot be periodizations of $\le n^{1-p-\varepsilon}$ (or, on the $\Lambda(q)$
+So a counterexample to Q, if any, must use sets $E=E_n$ (depending on $A_n$) that leave every fixed $L^1$-compact family, and whose
+Fourier mass at frequencies $\gtrsim n^{1-p-\varepsilon}$ stays $>\theta_s(m)$ for every dilate root; by A4.1/A4.4 they cannot be periodizations of $\le n^{1-p-\varepsilon}$ (or, on the $\Lambda(q)$
 event, $\le n^{3(1-p)/2-\varepsilon}$) arcs.
 
 ## A6. The general case: status, obstacle, missing lemma
@@ -363,16 +365,19 @@ Schur bound with dyadic boxes has to be checked]
 $\mathbb P(\inf_{\mu(E)=m}\lambda(E,A_n)\ge\kappa_p(m))\to1$. Hence (A0.2) Q holds with a polynomial $F$; by A2.3, necessarily
 $\kappa_p(m)\le\gamma_{\ell_2}^{-1}m^{2\ell_2-1}$. The natural guess is that $\kappa_p(m)$ is comparable to the smallest value
 $\min_{S}\inf_{\mu(F)=m}\lambda(F,S)$ over the patterns $S$ that occur in $A_n$ w.h.p. aligned with one $E$. Such patterns have bounded size:
-$\le s_2$ in one residue class, and $\le s_{d+1}$ for rank-$d$ structures, where $s_j\approx j/(1-p)$. Patterns with many free parameters
-(dissociated sets) occur, but are harmless: for $f=\sum_{i\le s}c_ie_{a_i}$ with $a$ dissociated, $|f|$ is distributed approximately like
-$|\sum c_ie(y_i)|$ with independent $y_i$. That variable has a bounded density near $0$ for $s\ge3$, so $\inf_E\int_E|f|^2\gtrsim m^2\|f\|^2$.
+$\le s_2$ in one residue class, and $\le s_{d+1}$ for rank-$d$ structures, where $s_j\approx j/(1-p)$. Patterns without additive
+structure (dissociated sets) occur, but should be harmless. For $f=\sum_{i\le s}c_ie_{a_i}$ with $(a_i)$ dissociated, $|f|$ is distributed
+approximately like $|\sum c_ie(y_i)|$ with independent uniform $y_i$. Conditioning on all $y_i$ except the one with the largest $|c_i|$
+gives $\mu\{|f|<\eta\|f\|\}\lesssim\sqrt s\,\eta$, hence $\inf_E\int_E|f|^2\gtrsim m^3\|f\|^2/s$: pair-type behaviour, not $m^{2s-1}$.
 [heuristic]
 
-*Evidence for (ML)/Conjecture B* [numerical, A7]: in every run the smallest values found come from periodized arcs aligned with short
-progressions or near-progressions, and they do not decrease with $n$. Searches started from arcs, random sets and sublevel sets of random
-polynomials stay $10$–$10^3$ times higher, with bottom eigenvectors localized on $2$–$8$ frequencies. Counts of small eigenvalues follow
-pattern counts: for $p=0.75$, $m=\frac14$, the number of eigenvalues below $m/10$ equals the expected number $N^2/n$ of adjacent pairs, each
-giving $\lambda\approx\beta(\frac14)=0.0249$; below $m/1000$ the counts stay bounded ($1$–$10$).
+*Evidence for (ML)/Conjecture B* [numerical, A7]: for $p\in\{0.55,0.6\}$, in 67 of 72 runs the smallest value comes from a periodized
+arc, or from alternation started at one, aligned with a short progression or near-progression; and the minima show no trend in $n$. The
+searches started from an arc, a random set and sublevel sets of random polynomials ($d=1$) end $1.6$ to $1.4\cdot10^3$ times higher
+(runs with $n\ge8192$). Their bottom eigenvectors mostly have participation numbers $2$–$8$. Counts of small eigenvalues follow pattern
+counts: for $p=0.75$, $m=\frac14$, the number of eigenvalues below $m/10$ is close to the expected number $N^2/n$ of adjacent pairs
+($16,22,32,45,64,90$ for $n=256,\dots,8192$; observed $15$–$16$, $22$–$24$, $23$–$32$, $43$–$45$, $53$–$62$, $79$–$91$). Each such pair gives
+$\lambda\approx\beta(\frac14)=0.0249$. Below $m/1000$ the counts stay bounded ($1$–$10$).
 *Evidence against / caution*: for $p=0.75$ the attainable $n\le8192$ have $\delta=n^{-1/4}\ge0.1$, comparable to $m$. The values there are
 extremely small ($10^{-12}$–$10^{-9}$ at $m=\frac14$) and are not yet in the asymptotic regime. The numerics search only a few structured
 families plus local alternation from a few starts, so they cannot exclude rare global structures.

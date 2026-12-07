@@ -2,9 +2,20 @@
 
 Curated by Paata Ivanisvili. Role: blind reconstructor, level 1 (hypotheses and claimed conclusions only).
 Sources read: `targets/ROLES.md`; `NOTE.md` §§1–3 only; `problems/N006-*/problem.tex`; NTV source TeX §8
-(`data/src/P011/main.tex`). Not read: `constructor_A.md`, `code_A/`, `NOTE.md` §§4–6, any audit file.
+(`data/src/P011/main.tex`); for G4 the published LSUT paper (arXiv:1001.4043, construction and verification of the example,
+fetched from arXiv). Not read: `constructor_A.md`, `code_A/`, `NOTE.md` §§4–6, any audit file.
 
-Status: work in progress (skeleton; sections are filled in below as they are completed).
+Status: complete, level 1. Verdicts:
+
+| claim | verdict | key idea |
+|---|---|---|
+| G1 | VALID | $[H,b_z]$ is rank one; test $f=\bar k_zw$; constant 1 for NTV's $H$ |
+| G2 | VALID | HMW + G1 give $1\le vw\le K$; Bellman $x-x^{-1}y^{-2}$; Jensen-type potentials |
+| G3 | VALID (existence, lower bounds $\gtrsim\log\frac1\delta$); upper bounds not checked | $(1-t)Hf=H((1-t)f)-2i\hat f(-1)$; $\int m(r)^2\frac{dr}r=\infty$ |
+| G4 | VALID [conditional on the published certification of the LSUT pair] | smooth and glue LSUT's Cantor pair; Lemma 4.1 gives $\|H_0\|^2\gtrsim N$ |
+| G5 | VALID, $C=\pi$ | supersolution $W=w+\kappa(P[w^2]-w^2)$ in (T3) |
+
+LSUT source TeX (arXiv:1001.4043) was downloaded to `/tmp` for reading only; no code was written.
 
 ## 0. Conventions and tools
 
@@ -79,7 +90,7 @@ $|\cot\frac{\theta-s}2|\le\tan\delta$ for $\theta\in-I$, $s\in I$, so $\|\tilde 
 **Verdict G1: VALID (level 1), with constant 1 for NTV's $H$.**
 
 ## G2
-(in progress)
+See "G2 (proof)" after G5 (written last because it uses (T3) as in G5).
 
 ## G3
 
@@ -217,8 +228,48 @@ for $x\in E$, $|u|\le\varepsilon$, and Minkowski in $L^2(d\omega(x)\frac{du}{2\v
 Since $6\sqrt2\varepsilon d_N^{-2}<1$, we are done. $\square$
 (At finite $N$ the supports are disjoint compact sets, so $H(\varphi W_N)$ is an absolutely convergent integral on ${\rm supp}V_N$.)
 
-## G4 (continued)
-(in progress)
+**The pair on $\mathbb T$ (gluing).** $\theta_n=2^{-n}$, $\lambda_n=\kappa8^{-n}$ ($n\ge1$, $\kappa\le\kappa_0$ small absolute), $N_n=n$,
+$A_n=\{e^{i\theta}:\theta_n\le\theta\le\theta_n+\lambda_n\}$ (disjoint arcs inside the closed arc $\{0\le\theta\le1\}$),
+$w_n(e^{i\theta})=W_{N_n}(\frac{\theta-\theta_n}{\lambda_n})$, $v_n(e^{i\theta})=V_{N_n}(\frac{\theta-\theta_n}{\lambda_n})$ on $A_n$ (zero elsewhere), $w=\sum w_n$, $v=\sum v_n$.
+Then $\int w_n\,dm\le\lambda_n/\pi$ and $\int v_n\,dm=\lambda_n/2\pi$, so $w,v\in L^1$, $w,v\ge0$, supported in a closed arc.
+
+*$H$ is bounded.* For $|u|\le1$, $\cot\frac u2=\frac2u+\kappa_0(u)$ with $|\kappa_0|\le1$. For $\varphi$ on $A_n$, with $\tilde\varphi(y)=\varphi(e^{i(\theta_n+\lambda_ny)})$:
+$\tilde H(\varphi w_n)(e^{i(\theta_n+\lambda_nx)})=\frac1\pi H_{\mathbb R}(\tilde\varphi W_{N_n})(x)+\frac{\lambda_n}{2\pi}\int\tilde\varphi W_{N_n}\kappa_0(\lambda_n(x-y))dy$. Since
+$\|\cdot\|^2_{L^2(v_n)}=\frac{\lambda_n}{2\pi}\int|\cdot|^2V_{N_n}dx$ and $\|\varphi\|^2_{L^2(w_n)}=\frac{\lambda_n}{2\pi}\int\tilde\varphi^2W_{N_n}dx$, Lemma 4.3 gives
+$\|H\|_{L^2(w_n^{-1})\to L^2(v_n)}\le\frac{B_0+1}\pi+2=:B_1$. Here the $\kappa_0$-term and the rank-one term $R$ each contribute $\le\sqrt{w_n(\mathbb T)v_n(\mathbb T)}\le1$. For $m\ne n$ the
+arcs are $\ge2^{-\max(m,n)-2}$ apart, $|\cot\frac u2|\le\frac2{|u|}$, so $\|H\|_{L^2(w_m^{-1})\to L^2(v_n)}\le2^{\max(m,n)+4}\sqrt{w_m(\mathbb T)v_n(\mathbb T)}
+\le16\kappa\,2^{\max(m,n)}8^{-(m+n)/2}=:c_{mn}$ and $\sum_{m\ne n}c_{mn}^2\le2^8\kappa^2\sum_{m,n}2^{-m-n}<\infty$. Writing $f=\sum_mf\chi_{A_m}$ gives
+$\|Hf\|_{L^2(v)}\le(B_1+16\kappa)\|f\|_{L^2(w^{-1})}$. On ${\rm supp}\,v$ every $H(f\chi_{A_m})$ is an absolutely convergent integral.
+
+*$\|H_0\|=\infty$.* Fix $n$, $N=N_n$, and apply Lemma 4.1 with $B=A_n$ ($v(A_n)=\lambda_n/2\pi$). For an atom $a=z^k_j$, $k<N$, let
+$\tau=e^{i(\theta_n+\lambda_na)}$, $\beta_a$ its bump arc (half-width $\lambda_n\varepsilon_N\le h/144$), $h=\eta\lambda_n3^{-k}$ ($\eta\le\eta_0$ small absolute), and
+$R_a=\{re^{i\theta}:h\le1-r\le2h,\ |\theta-\arg\tau|\le h\}$, $|R_a|\ge h^2$. For $\xi\in R_a$, $t\in\beta_a$: $1-|\xi|^2\in[h,4h]$, $|\xi-\tau|\le3h$,
+$h\le|t-\xi|\le4h$. By Lemma 4.2(i), all other bumps of block $n$ and ${\rm supp}\,v_n$ are at distance $\ge\frac2\pi\lambda_n3^{-k-7}\ge8h$ from $\tau$. The
+following hold with absolute constants once $\eta$, then $\kappa$, are small:
+1. $w(\xi)\le2\cdot\frac{\lambda_ns_k}{2\pi}\frac4h$. The own bump gives $\le\frac{\lambda_ns_k}{2\pi}\frac4h$. The other bumps of block $n$ give $\le\frac{\lambda_n}{2\pi}16h\frac{\pi^2}{4\lambda_n^2}C_02^k$
+   (Lemma 4.2(ii)), which is a fraction $\pi^2C_0\eta^2$ of it. The other blocks give $\le4h\sum_m w_m(\mathbb T)D_{mn}^{-2}$, a fraction $O(\eta^2)$. With $P_\xi(t)\ge\frac1{16h}$:
+   $P_\xi(t)/w(\xi)\ge\frac\pi{64\lambda_ns_k}$.
+2. $|w'(\xi)|\ge\frac{\lambda_ns_k}{2\pi}\frac1{36h^2}$. On $\beta_a$, $|t(t-\xi)^{-2}-\tau(\tau-\xi)^{-2}|\le\frac1{18h^2}$ and $|\tau-\xi|^{-2}\ge\frac1{9h^2}$, so the own bump gives
+   $\ge\frac{\lambda_ns_k}{2\pi}\frac1{18h^2}$. The other bumps give $\le\frac{\lambda_n}{2\pi}\frac{\pi^2}{\lambda_n^2}C_02^k$, a fraction $18\pi^2C_0\eta^2$; the other blocks are negligible.
+3. $|v'(\xi)|\ge\frac{(9/2)^k}{16\pi\lambda_n}$. For $t\in\mathbb T$, $t(t-\tau)^{-2}=-\bar\tau/(4\sin^2\frac{\arg t-\arg\tau}2)$ has a *fixed phase*, so
+   $|v_n'(\tau)|=\int\frac{v_n\,dm}{4\sin^2(\cdot/2)}\ge\frac1{2\pi\lambda_n}\int\frac{V_N(x)dx}{(x-a)^2}\ge\frac{(9/2)^k}{4\pi\lambda_n}$ (Lemma 4.2(ii); smearing costs a factor 2). Next,
+   $|v_n'(\xi)-v_n'(\tau)|\le18h\int v_n|t-\tau|^{-3}dm\le C\eta\frac{(9/2)^k}{\lambda_n}$ by $\int\frac{d\omega}{|x-a|^3}\le C_0(\frac{27}2)^k$. The other blocks are negligible.
+4. $v_n(\xi)/v(\xi)\ge\frac12$: $v_n(\xi)\ge\frac h4\int\frac{v_n\,dm}{|t-\tau|^2}\ge\frac\eta{16\pi}(\frac32)^k$, while $\sum_{m\ne n}v_m(\xi)\le4h\sum_mv_m(\mathbb T)D_{mn}^{-2}=O(\eta\kappa)$.
+
+Hence for $t\in\beta_a$: $\Psi_{A_n}(t)\ge h^2\cdot\frac\pi{64\lambda_ns_k}\cdot\frac12\cdot\frac{\lambda_ns_k}{72\pi h^2}\cdot\frac{(9/2)^k}{16\pi\lambda_n}\cdot h=c_4\eta(\frac32)^k$ with $c_4=(147456\pi)^{-1}$.
+Summing over the $2^k$ atoms of generation $k<N$ (bump mass $\frac{\lambda_ns_k}{2\pi}$):
+$$\|H_0\|^2\ge\frac{2\pi}{\lambda_n}\sum_{k<N}2^k\frac{\lambda_ns_k}{2\pi}c_4^2\eta^2(\tfrac94)^k=c_4^2\eta^2N_n\xrightarrow[n\to\infty]{}\infty.$$
+This is the "one unit per generation" divergence of the dual pivotal sum $\sum\sigma(G)\mathsf P(\omega,G)^2$, seen through $H_0$. The mechanism is that near
+each atom $|w'|/w\approx1/|\xi-\tau|$ (the atom dominates $w$), while $|v'|\approx\mathsf P(\omega,G)/|G|$ has no cancellation. $H$ only sees the
+cancelling quantity $H\omega(a)=0$.
+
+**Verdict G4: VALID (level 1), [conditional on the published certification of the LSUT measure pair]**, i.e. on LSUT's verification
+of Poisson $A_2$ and both testing conditions for arbitrary intervals (detailed there for Cantor intervals only). The remaining
+ingredients are proved here: zero location, smoothing to integrable weights with uniform $\|H\|$, transfer to $\mathbb T$, gluing, and the
+divergence of $\|H_0\|$. The 2014 characterisation is applied with its exact hypotheses (no common point masses).
+**Failed easier routes** (each gives $\|H_0\|<\infty$): the $|1-t|^2$ certificate of Lemma 3.1 (it makes $H_0$ Hardy-type at a single
+point); weights $|h|^2$ with $h$ analytic; sub-pairs of one-weight $A_2$ pairs (Lemma 3.2 + G2). The last route is impossible: an $A_\infty$ weight cannot
+carry the concentration of $\omega$ on $E$.
 
 ## G5
 

@@ -4,16 +4,156 @@ Auditor: paper auditor 2 (independent; `AUDIT_paper_1.md` not read).
 Version audited: `main.tex` md5 11120c1960adbe76502c982479e2b253 (971 lines), `main.pdf` md5 f76aa724740349c7c589cdb956309b3a (25 pp.).
 Date: 2026-12-07.
 
-Status of this file: IN PROGRESS (skeleton created at the start of the audit; sections are filled in as the audit proceeds).
+Status of this file: FINAL (audit completed 2026-12-07, about 06:45 UTC). `main.tex` and `main.pdf` were unchanged during
+the audit (md5 rechecked at the end). Scratch work: `/tmp/audit2_skel`, `/tmp/audit2_iva`; at most 2 cores used.
 
 ## Summary
-(pending)
+The paper studies NSV Question 12.5 (non-trivial almost sure topological restrictions on finite parts of the skeleton) and
+says plainly and repeatedly that the question **remains open** (abstract l. 54, ll. 76–78, §10 l. 864). What it proves (the
+structure of K, isthmus ⇔ loop saddle, degree one ⇒ zero-free bulb, degree ≥ 4 at loops not incident to an isthmus, the soft
+realisation principle, wheels, monogons and tilings, the hot-spot reduction, and the loop-count/theta result) is correct.
+I re-derived the three beyond-the-list items before reading their proofs, and all three are **VALID**: item 2 (Lemma 7.2 /
+Theorem 1.8(b)), item 4 (Proposition 7.6 / Theorem 1.8(c), checked line by line) and item 5 (Lemmas 8.1, 8.2 /
+Proposition 1.9). Item 3 (Proposition 7.4 / Corollary 7.5), which I also checked, is VALID.
+I found no mathematical error. There are six small required changes:
+- R1: a justification at l. 693 needs the C¹ condition on Ψ.
+- R2: a stray constant ν₂ at l. 442.
+- R3: in Step 1 and the proof of Lemma 5.2(c), the Gronwall estimate is applied outside the set where it is stated.
+- R4: a missing one-sentence reason at l. 500 (the claim is true).
+- R5: a false-as-written phrase at l. 282.
+- R6: `X_g` denotes both a set and a vector field in §5.
+Build, metadata, the acknowledgment line, the writing rule, quotations, the `[Iva1]`/`[Iva2]` locators, 15 journal references
+(checked against Crossref) and the DLMF/[Hat25] locators all check out, and the three certificate programs reproduce their
+stored outputs.
 
 ## FINAL VERDICT
-(pending)
+**PASS WITH MINOR REVISIONS** (required changes R1–R6 below; none affects any statement of the paper).
 
 ## Detailed checks
-(pending)
+
+### Task 1 — main-line mathematics
+Items I re-derived rather than only read are marked "re-derived".
+- **§2.** Lemma 2.2 (𝒫₁, ll. 248–254): the Borel–Cantelli statement is exactly the one proved in [Iva1, Proposition 4.1]
+  (I checked the proof there: (N3) = [NSV07, Thm 1.4] applied to arcs of either orientation). The deduction that a gradient
+  curve through Q(0,2ⁿ) stays in Q(0,2ⁿ⁺¹) for n ≥ n₀ is correct. (F1)–(F5) match [Iva1, Prop. 4.1, Lemmas 7.1–7.5] word for
+  word in content; (F4) uses facts from the *proof* of [Iva1, Lemma 7.5(iii)], as the paper says. The description of 𝒫₀
+  at l. 242 matches [Iva1, §§4, 6, 7] (𝒫₀ = {f ∈ 𝒫 : deg < ∞}, 𝒫 = G ∩ (N2)). Lemma 2.3 is correct apart from the wording
+  in R5.
+- **Theorem 1.4(a)** (re-derived): Lemma 3.1 is correct (basins meeting Q(0,2ⁿ) lie in Q(0,2ⁿ⁺³), so at most 4ⁿ⁺⁴/π of
+  them, and finitely many edges). In the proof of (a) (ll. 297–306) I checked each part:
+  - K is a closed, locally finite plane multigraph with infinitely many edges and no isolated vertex.
+  - The faces are exactly the basins: every point off K is a zero or lies in a basin by (F1), and basins are open, connected
+    and disjoint from K.
+  - ∂B(a) = ⋃{ē_s : n(s,a) ≥ 1}, using (F2) at points of σᵢ and at saddles, and (F3) at maxima.
+  - K is connected: the clopen argument with W, W′ uses Lemma 3.1 to make a_k eventually constant.
+  - Patches are admissible.
+- **(b)** (re-derived; ll. 308–317): (i) ⇔ (ii) holds because the faces on the two sides of e_s are B(a₁(s)) and B(a₂(s)),
+  from (F2), and at s from the quadrants. (ii) ⇒ (iii): a cycle through e_s together with (P2) would put the two sides in
+  different components of C \ Z, but both lie in the connected set B(a), which is disjoint from Z. (iii) ⇒ (ii): Lemma 2.3
+  applied to the finite plane multigraph ∂B(a₁(s)). Correct for every saddle, almost surely.
+- **(c)** (re-derived; ll. 336–338 and Lemma 3.2): deg(m) = 1 ⇒ the single sector lies in one basin ⇒ loop saddle by (b)
+  (this part is [Iva1, Remark 12.3]). The new part goes as follows. {m} is a component of K − e_s, hence the finite
+  component of Lemma 3.2(iii), so m = m_in ∈ Ω and K ∩ Ω̄ = σ ∪ {s, m}. A zero b ∈ Ω would have B(b) ⊂ Ω with ∂B(b) inside
+  an arc, whose complement is connected by (P1), so B(b) would be unbounded. I checked Lemma 3.2(i)–(iii) (invariance, the
+  connectedness of K_in and K_out by the clopen argument, the two components of K − e_s) and Proposition 3.3 (zero in Ω ⇔
+  cycle in K ∩ Ω̄; zero-free ⇒ the finite tree H has a leaf m ≠ s of degree one in K) step by step.
+- **(d)** (re-derived; ll. 340–342): by (F4) deg(m) ≥ 3, so only deg(m) = 3 needs treatment. The third dart d lies outside C,
+  since otherwise K ⊂ closed disk bounded by C would be finite. Its two adjacent sectors are the outside sectors adjacent
+  to the darts of e_s, which lie in B(a_out) by (F4), so e_t has the same face on both sides and is an isthmus by (b).
+  Correct, and the quantifier ("unless incident to an isthmus") is exactly what is proved.
+- **§4.** Lemma 4.1 (interior vertices of a patch have their full degree), Lemma 4.2 (a patch has a cut edge iff K has an
+  isthmus in it, both directions) and Remark 4.3: correct.
+- **§5 (soft realisation).** Lemma 5.1 (the patch of g is a finite admissible configuration under (S1)–(S4)) is correct. In
+  particular, the claim n_g(s,a) ≥ 1 for saddles on ∂B_g(a) (l. 398) correctly uses the Hartman–Grobman/continuity argument
+  of [Iva1, Lemma 7.1(a)], and (S4) excludes descending separatrices that end at saddles. The order of constants (η, disks,
+  boxes, T and ρ, r₁, arcs on ∂D_a, ν₁, ε) is consistent. Rouché and [Iva1, Lemmas 8.3, 8.4] give (Z) and (M); the
+  hypotheses as paraphrased at l. 418 are those of [Iva1]. [Iva1, Thm 2.4] gives persistence of saddles and their local
+  manifolds as graphs. Lemma 5.2(a), (b), Lemma 5.3 (basin control), Corollary 5.4, the rotation-system argument, the
+  connectors, the tameness remark and the marked faces are all correct, with three local repairs (R2, R3, R4) and the
+  notation clash R6.
+- **§6 (explicit configurations).** I checked the following by hand or numerically:
+  - Lemma 6.1 (symmetries) and Lemma 6.2 (triangle trapping).
+  - The wheel: critical points of U for zᴺ − 1, the |w| bounds, U(s₁) < 0 < U(s₃), and the wheel inequality for N = 4, 5, 6,
+    rerun in `constants.py`.
+  - The monogon: z e^z, s = (1 − √5)/2, m = (1 + √5)/2, |w(s)| = (3 + √5)/2.
+  - Square tiling: the bracket 1/(cosh π + 1) = 0.0794158 > 0.0159670, and the monotonicity of n cₙ.
+  - Hexagonal tiling: 0.1864857 > 0.0058857, Σ n dₙ ≤ 0.0043902, and κ²(1 − 8S) > 2.
+  - The concavity of φ, and w(e) ≈ −1.626.
+  - Lemma 6.7: α = 0 by ρ-symmetry, and β = π/A via Legendre's relation [DLMF 23.2.14], with the sign and the factor checked.
+  - Triangle geometry: area π/6, angle π/3 at p, μ = −0.6734 + 1.1663i.
+  - Proposition 6.8: its certificate reproduces.
+
+  The proof of Theorem 1.6 from these is correct.
+- **Certificates rerun** (single core each): `code/constants.py` output is identical to `code/constants.txt`. The stored
+  file has extra shell timing lines; the numbers are identical. `code/cert_tilings.py all` and
+  `code/cert_triangular_theta.py` outputs are identical to the stored `.txt` files modulo timing. The line "(V4) worst
+  certified margin −3.256" is minus the supremum used in the check; the actual inequality 1/RC − MH = 5.0778 > 1.6751
+  holds.
+- **§9 numerics**: internally consistent and consistent with [Iva1, §11] (see Task 3). They are clearly labelled as
+  evidence, not proof.
+
+### Task 3 — openness, novelty, credit
+- **Openness.** Abstract l. 54: "This question remains open." l. 76: "We have not found later work that answers it." l. 78:
+  "*Question 12.5 remains open*: we neither find a non-trivial almost sure restriction nor show that there is none." §10
+  (l. 864) repeats this. The title ("On the topology of …") and the abstract do not overclaim: each claim in the abstract
+  corresponds to a theorem (1.4, 1.5, 1.6, 1.8, Proposition 1.9). The hot-spot result is described as a reduction plus
+  partial results, and Remark 7.3(iv) says the converse is unknown.
+- **Novelty phrasing.** l. 227: "As far as we can tell, the remaining results of this paper are new." l. 734: "We have not
+  found (H) in the literature." Both are appropriately hedged. Conjecture 1.10 and Proposition 1.9 are honestly presented:
+  "We do not know which, if either, is true" (l. 222), and the numerics are called "evidence, not proof".
+- **Credit to NSV.** I compared the quotation at ll. 72–75 verbatim with the arXiv source (`data/src/P037/section12.tex`,
+  §12.4). The question environment shares the equation counter and §12 has no numbered equations, so the six questions of
+  §12 are 12.1–12.6 and the skeleton question is indeed 12.5; the sphere question is 12.6 (l. 871), and §12.4 is the 4th
+  subsection. The NS10 quote (l. 76) is verbatim from `data/src/P067/ICM2010-final.tex`, §2.2.3 ("Comments and questions"
+  of §2.2). The §12.3 quote at l. 227 is verbatim and refers to the tail of M (basins meeting at a local maximum), as the
+  paper says. The partition into basins is credited to [NSV07, Thm 1.2], the absence of long curves to [NSV07, Thm 1.4],
+  and the method of local realisation to [SW19, CS19, GW16].
+- **Credit to the project's final papers.** [Iva1] is `paper/gef-basins` and [Iva2] is `paper/basin-tails`; titles and
+  author lines match. I compiled [Iva1] in /tmp and checked every locator cited:
+  - Proposition 4.1 (with its proof); Lemma 2.1(b), (c); Lemma 2.2; §2.3 (a basin is homeomorphic to a disk); Lemma 2.3;
+    Theorem 2.4; (2.1), (2.2); §7 (definition of 𝒫₀).
+  - Lemma 7.1(a), (b); Lemmas 7.2, 7.3, 7.4; Lemma 7.5(ii), (iii) and its proof.
+  - Lemma 8.3 (zero disk), Lemma 8.4 (maximum disk), Lemma 8.5 (|h″| ≤ 2ε); Proposition 8.9 (g_B = z e^z); Lemma 10.1.
+  - §11: 8000 samples; 2,506,802 saddles with no loop saddle (one-sided 95% bound 1.2·10⁻⁶); 383,906 maxima, none of
+    degree 1; deg − M = #bridges at all 12,938 maxima; the two double edges, each with a degree-2 maximum between nearly
+    degenerate saddles.
+  - Remark 12.3, Question 12.1, Question 12.4, and Theorem B (bridges = loops of K, double edges = two saddles joining the
+    same two zeros).
+
+  [Iva2, Theorem 1] gives P(N₀ ≥ N) > 0 for every N ≥ 2, i.e. "basins with arbitrarily many neighbours" (l. 146). All
+  correct. One phrasing nit at l. 830 (optional O2).
+
+### Task 4 — references
+- The bibliography has 30 items, all cited. I checked 15 journal items against Crossref, and authors, title, journal,
+  volume, issue, pages and year all match: BB99, BW99 (pp. 309–317; Crossref lists the first page), CS19, Fle75, GW16,
+  Hat25 (J. Spectr. Theory 15 (2025), no. 3, 1367–1382), HS14, JM20 (with the erratum in Ann. of Math. 195 (2022), no. 1,
+  337–362), Joh17, NSV07, OS98, PWPK10, SSH06, ST04 and SW19.
+- [Hat25] locators (l. 780): Definition 1.4 is Neumann convexity, (y − x)·ν(y) ≥ 0, as stated. The proof of Proposition 1.5
+  uses the comparison function u(0)J₀(√λ r) − u, nodal sectors at the critical point, the unique component whose closure
+  contains the connected Dirichlet set, and the Neumann condition. So "a variant of the proof of [Hat25, Proposition 1.5],
+  with V(p) − ½|z − p|² in place of a multiple of a Bessel function" is accurate credit.
+- DLMF: 20.2.1 (θ₁ series), 20.2.6 (quasi-periodicity), 20.5.10 (θ₁′/θ₁ − cot), 23.2.6 (σ product), 23.2.8 (ζ = σ′/σ),
+  23.2.14 (Legendre) and 23.2.17 (σ quasi-periodicity) all match the formulas used. 20.2.5 only defines the lattice points;
+  the zeros of θ₁ are stated in §20.2(iv) (optional O4).
+- Book locators (MT01 §3.2, GrTu87 §3.2, Diestel Lemma 4.2.2, Hatcher Prop. 2B.1, GT01 Lemma 3.4 = Hopf, Arn88 Ch. 5 =
+  Poincaré's theorem, Har82 Ch. IX = Hartman–Grobman, Per01 §2.7, HPS77) are standard and plausible. I could not check them
+  without the books.
+- No company names: the bibliography contains only publishers (not technology companies or AI labs) and journals. [Iva1]
+  and [Iva2] carry the author line exactly "Curated by Paata Ivanisvili". There is no `\address`, `\email` or affiliation.
+
+### Task 5 — build, metadata, rules, code
+- 3 × `pdflatex` in `/tmp/audit2_skel` gives a clean log: no LaTeX/package warnings (the only "warning" match is the
+  `infwarerr` package banner), no undefined references or citations, and no over- or underfull boxes. The output has
+  25 pages. `pdftotext` of the rebuilt PDF is identical to that of the committed PDF, and the binaries differ only in
+  timestamps and /ID (70 bytes). **The committed PDF is current.**
+- `pdfinfo` of the committed PDF: Author "Curated by Paata Ivanisvili"; Creator and Producer empty; Title set. In the source,
+  `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `\hypersetup{…pdfauthor={Curated by Paata Ivanisvili},
+  pdfcreator={},pdfproducer={}}`.
+- l. 875 is exactly "This work was done with Grok Bot and Cursor agents." under `\subsection*{Acknowledgments}`, immediately
+  before `\begin{thebibliography}`. A case-insensitive grep for company, lab and agent names over `main.tex`, the PDF text,
+  `code/` and `STATUS.md` finds nothing else. `STATUS.md` l. 13 contains the generic words "companies or software agents"
+  (no name, so no rule violation; optional O6).
+- Code: see "Certificates rerun" above. All three programs reproduce the stored outputs.
 
 ## Derivations beyond the verified list
 The derivations in 2(a) and 2(b) below were written from the statements only (Definition 7.1, the statement of Lemma 7.2,

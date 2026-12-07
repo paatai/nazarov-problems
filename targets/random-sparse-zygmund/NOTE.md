@@ -82,15 +82,16 @@ $\{x:Dx\in F\}$, $F\in\mathcal A_k$ ("periodized $k$-arc sets"); (Q$_{\rm fix}$)
   $\prod_k(1-e_{d_k})$ of unbounded length (Riesz-type concentration) are not available.
 - Operator-norm smallness of $Q_E$: impossible ($\|Q_E\|\ge s(E)$ from two-point sets); one must count eigenvalues.
 
-## 6. Claims ledger (status at launch; updated by constructor A in `constructor_A.md`)
+## 6. Claims ledger (launch plan; statuses updated after constructor A, see `constructor_A.md`)
 | # | Claim | Status | Where |
 |---|---|---|---|
-| R1 | Reductions: model change, monotonicity, Turán fallback for small $m$; Q ⟺ [(N1) and uniform (N2)] w.h.p. | [to prove] | A0 |
-| R2 | Large sets: w.p. ≥0.999, $C(E,A_n)\le2$ if $\mu(E)\ge1-c_0(p)$ | [to prove, modulo B89/T95] | A1 |
-| R3 | Necessary decay: w.h.p. $\sup_{\mu(E)=m}C(E,A_n)\ge c_\ell m^{-(2\ell-1)}$, $\ell=\lceil2/(1-p)\rceil-1$ (periodized arcs); $\ell_1=\lceil1/(1-p)\rceil-1$ for single arcs | [to prove] | A2 |
-| R4 | Local sparsity of $A_n$ (bounded clusters at scales $\le n^{1-p-\varepsilon}$ in all residue classes; interval counts) | [to prove] | A3 |
-| R5 | Arcs/periodized $k$-arcs: w.h.p. $C(E,A_n)\le 2/c_s(\mu(E))$ ($c_s(m)=\frac m2(\frac m{28})^{2s-2}$) for $E=\{Dx\in F\}$, $F\in\mathcal A_k$, $k\le c(m)n^{1-p-\varepsilon}/\log n$; hence Q$_k$ for every $k$ | [to prove] | A4 |
-| R6 | Sharp exponent for single arcs (fixed $m$, $n\to\infty$): $m^{-(2s_1-1)}$ up to $p$-constants, $s_1=\lfloor1/(1-p)\rfloor$ | [to prove] | A4 |
-| R7 | Fixed $E$ and $L^1$-compact families: w.h.p. bound $4/c_s(\mu(E))$ | [to prove, modulo B89/T95] | A5 |
-| R8 | General $E$: Q open; smallest missing lemma = uniform small-eigenvalue count at frequency scales $\ge n^{1-p}$ | [open] | A6 |
-| R9 | Numerics for $\inf_E\lambda_{\min}(T_E)$ vs. $n$ | [numerical, evidence only] | A7 |
+| R1 | Reductions: model change, monotonicity, Turán fallback for small $m$; Q ⟸ (BS) (uniform small-eigenvalue count, prob. ≥0.991) and Q ⟹ (BS); Q ⟺ Q for unions of $\le n-1$ arcs (bathtub) | [proved] (Q ⟸ (BS) modulo [ZU, Prop. 3.4] and B89/T95) | A0.1–A0.5 |
+| R2 | Large sets: w.p. ≥0.999, $C(E,A_n)\le2$ if $\mu(\mathbb T\setminus E)\le(2C_q^2)^{-q/(q-2)}$, $2<q<2/p$ | [proved modulo B89/T95] | A1 |
+| R3 | Necessary decay: w.h.p. $\sup_{\mu(E)=m}C(E,A_n)\ge\gamma_\ell m^{-(2\ell-1)}$, $\ell=\ell_2=\lceil2/(1-p)\rceil-1\ge4$ (periodized arcs on APs); $\ell_1=\lceil1/(1-p)\rceil-1$ for single arcs; so $F(m)\le\gamma_{\ell_2}^{-1}m^{2\ell_2-1}$ | [proved] | A2 |
+| R4 | Local sparsity of $A_n$ (bounded clusters at scales $\le n^{1-p-\varepsilon}$ in all residue classes; interval counts) | [proved] | A3 |
+| R5 | Periodized $k$-arcs: on one event of prob. →1, $C(E,A_n)\le 2/c_s(\mu(E))$ for $E=\{Dx\in F\}$, $F\in\mathcal A_k$, $k\le\kappa(m,n)$, $\kappa\ge c(m)n^{1-p-\varepsilon}/\log n$; hence Q restricted to periodized $k$-arc sets for every $k$ | [proved] | A4.1–A4.2 |
+| R5′ | Same for $k\le c(m)n^{(3(1-p)-\varepsilon)/2}$ via Zygmund windows, bound $4/c_*(m)$ | [proved modulo N93 Thm 3.6, B89/T95] | A4.4 |
+| R6 | Sharp exponents for fixed $m$: arcs $m^{-(2\ell_1-1)}$, periodized arcs $m^{-(2\ell_2-1)}$, up to $p$-constants, when $j/(1-p)\notin\mathbb Z$ (note: $\ell_1=\lfloor1/(1-p)\rfloor$ in that case) | [proved] | A4.3 |
+| R7 | Fixed $E$, $L^1$-compact families, and any $E$ with Fourier tail $\le\theta_s(m)$ beyond $n^{1-p-\varepsilon}/s$: bound $2/c_s(\mu(E))$ | [proved modulo B89/T95] | A5 |
+| R8 | General $E$: Q open. Missing lemma (ML) = uniform small-eigenvalue count for "fine" sets, equivalent to Q; first open family: unions of $n^{3(1-p)/2}\ll k\le n-1$ arcs that are not dilates; Conjecture B (bounded patterns) | [open] | A6 |
+| R9 | Numerics for $\inf_E\lambda_{\min}(T_E)$ vs. $n$ ($n\le16000$) | [numerical, evidence only] | A7 |

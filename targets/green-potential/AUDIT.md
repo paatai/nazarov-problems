@@ -23,4 +23,20 @@ Open: necessity of (8.4) for w, v > 0 a.e. or for doubling weights. Numerics N1�
 
 ## Blind reconstruction (level 1)
 - Launched 2026-12-06 20:24 PT (bc-49ce9a35…, `blind_reconstruction.md`): G1 (= Prop. 1), G2 (= Prop. 2), G3 (= Theorem 3 / 3+), G4 (= Theorem 6),
-  G5 (= Lemma 7). Pending.
+  G5 (= Lemma 7).
+- Finished by 22:35 PT: **all VALID (level 1)**. G1 VALID with constant 1 ([H, b_z] is rank one; test with f = k̄_z w). G2 VALID (Hunt–Muckenhoupt–Wheeden and
+  G1 give 1 ≤ vw ≤ K; then the Bellman function x − 1/(xy²) and Jensen potentials). G3 VALID via an independent explicit pair with both weights positive a.e.:
+  v = |1−t|²/4, w = ∫P_ρ dν + |1+t|²/4; H bounded via (1−t)Hf = H((1−t)f) − 2i f̂(−1); all four conditions fail since ∫m² dr/r = ∞ (for the δ-family the
+  lower bounds ≳ log(1/δ) hold; the uniform upper bound of Cor. 3′ was not re-checked). G4 VALID, conditional on the published LSUT verification of A₂ and
+  testing on all intervals (LSUT detail only the Cantor intervals): smoothing and gluing their Cantor pair, a test-function bound gives ‖H_0‖² ≳ N. G5 VALID
+  with C = π (supersolution W = w + κ(P[w²] − w²)).
+
+## Verdict (22:36 PT)
+- **VERIFIED (hostile + blind): N006 answered NO — boundedness of H: L²(w^{-1}) → L²(v) does not imply the conditions of NTV's Theorems 8.2 and 8.3.**
+  (1) (8.1) is necessary (Prop. 1 / G1; known: Treil, Sarason 1994); (2) one-weight A₂ pairs satisfy all conditions (Prop. 2 / G2; known in substance,
+  Petermichl–Wittwer 2002); (3) (8.2), (8.3), M ≤ Cw, N ≤ Cv are not necessary, even for weights positive a.e. (Theorem 3, 3+ / G3, independent pairs);
+  (4) (8.4) is not necessary in NTV's measure formulation (weights may vanish): an absolutely continuous version of the Lacey–Sawyer–Uriarte-Tuero Cantor pair
+  has H bounded and ‖H_0‖ = ∞ (Theorem 6 / G4; the testing conditions on all intervals were proved in constructor §6.6 and hostile-checked; the blind
+  relied on LSUT's published check for the boundedness, and reconstructed ‖H_0‖ = ∞ independently); (5) bounded weights satisfy (8.4) (Lemma 7 / G5).
+- Open: necessity of (8.4) alone for weights positive a.e. (or doubling). The auditor's strengthenings S1, S2 (literal/Sarason settings for (8.2), (8.3),
+  (8.5), (8.6)) are auditor-verified only; sketch S3 is unaudited.

@@ -365,3 +365,64 @@ integer interval [T, T + 2] (T large) is hit. For n in the subsequence with n la
 in [q_n, q_{n+1}). Theorem 7.3 (uniform in θ) and log A_n = o(log q_n) give ‖f‖₁/log²J → 2/π³ along λ_n and
 → (2/π³)(1 − (ε/(2 + ε))²) along λ′_n, since log(J/q_n)/log J → (ε/2)/(1 + ε/2). With log J = log λ + O(1), the two limits of
 L_λ/log²λ differ. (The exponent 1 + ε/2 rather than 1 + ε leaves room for the +2.) **VALID.**
+
+Comparison: the remark's own argument (lines 817–819) is the one above; the constants and the choice 1 + ε/2 coincide.
+
+## Required changes
+
+None of these affects any theorem, corollary or proof of a stated result.
+
+**R1 (line 737, Lemma 7.5: hypothesis).**
+- Replace "Let $\Gamma$ be a non-vertical side of a polygon $W$ and $\lambda\ge5/(b_\Gamma-a_\Gamma)$."
+  by "Let $\Gamma$ be a non-vertical side of a polygon $W$ and $\lambda\ge\max\bigl(3,5/(b_\Gamma-a_\Gamma)\bigr)$."
+- Reason: if b_Γ − a_Γ ≥ 5 the current hypothesis allows λ = 1, and allows λ < 1 when b_Γ − a_Γ > 5. Then J ≥ 3 and β_Γ ≠ 0 in
+  general. But (i) and (ii) claim ‖β_Γ‖₁ ≤ C log²1 = 0 and ≤ C log 1 = 0, and log^{3/2}λ in (iii) is undefined for λ < 1.
+- With λ ≥ 3 the proof at line 745 works unchanged: log J = log λ + O_W(1) with log λ > 1, and all quantities are bounded for λ
+  in a bounded range.
+- Every use is for large λ, so nothing else changes: Corollary 7.8 (line 788), Theorem 7.9 (line 801) and Remark 7.10.
+
+**R2 (line 722, location of the proofs in [NP]).**
+- Replace "these are proved in \cite[\S3, lines 785--834]{NP}."
+  by "these are proved in \cite[\S3]{NP}, in lines 739--781 (item 1)), 785--807 (item 2)) and 811--834 (item 5))."
+- Reason: kkr.tex §3 begins at line 735. "proving (1)" is at line 781, "proving a half of (2)" at line 807, and "proving (5)" at
+  line 834. So item 1), which corresponds to Lemma 7.4(iv), is proved outside the cited range. The paper itself cites lines
+  739–781 for this argument at lines 138 and 276.
+
+**R3 (line 791, and line 136: credit for the separated formula).**
+- The problem: NP's formula (kkr.tex 1269–1279, stated for every polygon) is
+
+      L_λ = ∬|D̃_λ| + Σ_α ∬ |Σ_{Γ: α_Γ = α} ε(Γ) e(ν_Γ λ s) Σ_m {α m + λ ν_Γ} e(m(t + α s))| + o(log²λ).
+
+  The boundary terms are already split into groups of parallel sides, by the argument of kkr.tex 1255–1265 (property (5) and the
+  shear inequality).
+- Corollary 7.8 has a single norm of the sum over all sides, so line 791 ("Corollary 7.8 is the formula of [NP, lines
+  1269–1279]") understates NP.
+- For polygons without parallel sides, NP's formula together with item 2) of their §0 is, in substance, the first formula of
+  Theorem 7.9 with o(log²λ) in place of O(log^{3/2}λ). The paper does not claim Theorem 7.9 as new (line 142), and it credits the
+  method of separation at lines 140 and 669. But the formula itself is credited nowhere.
+- Replace line 791 by:
+  "Corollary~\ref{cor:star-all} is the first step of the formula of \cite[\S6, lines 1269--1279]{NP}. That formula, whose
+  remainder is $o(\log^2\lambda)$, also separates the contributions of sides with different slopes, by the argument sketched in
+  \cite[\S6, lines 1255--1265]{NP}, which Lemmas~\ref{lem:shifted-bounds}--\ref{lem:nointeraction} carry out. For polygons
+  without parallel sides it gives, together with \cite[\S0, item 2)]{NP}, the first formula of Theorem~\ref{thm:nopar} with
+  $o(\log^2\lambda)$ in place of $O(\log^{3/2}\lambda)$."
+- In line 136 replace "and $\beta_\Gamma$ is an inhomogeneous sawtooth sum attached to the side $\Gamma$, as in \cite[\S6]{NP};"
+  by "and $\beta_\Gamma$ is an inhomogeneous sawtooth sum attached to the side $\Gamma$, as in \cite[\S6]{NP}; with
+  $o(\log^2\lambda)$ in place of $O(\log^{3/2}\lambda)$ this formula is, in substance, the formula of \cite[\S6,
+  lines 1269--1279]{NP};".
+
+## Optional suggestions
+
+- **O1 (line 646).** "(Corollary~\ref{cor:star-all})" → "(Lemma~\ref{lem:boundary-sums}(i))". The bound M_λ ≤ C_W log²λ is
+  proved in Lemma 7.5(i); Corollary 7.8 only uses it.
+- **O2 (line 698, proof of Lemma 7.2).** Note that at most one of P₊ and P₋ is nonempty, since P₊ ≠ ∅ forces γ > 0 and P₋ ≠ ∅
+  forces γ < 0. This gives the constant 3 instead of 4; it is not needed.
+- **O3 (line 367, proof of Lemma 4.3).** The last sentence ends with (27.1/c)J₁³, which bounds only the pairs with i ≤ j. Add
+  "and the doubling from the first sentence gives Σ₂ ≤ (54.2/c)J₁³ ≤ (55/c)J₁³". The constant 55 in the statement already
+  accounts for the doubling.
+- **O4 (line 935, [NP]).** Optionally add that the printed translation is titled "On the behavior of the Lebesgue constants for
+  two-dimensional Fourier sums over polygons" (Zbl 0859.42011). The present title is that of kkr.tex.
+- **O5 (lines 140 and 669).** The outline of [NP, §6] is cited with two different line ranges, 1206–1290 and 1246–1279.
+  Harmonize them, for example 1246–1279 for the separation and 1206–1245 for the decomposition.
+- **O6 (§8).** Theorem 1.6 has no numerical illustration. A short table like the one in Part 5 of this report (a triangle with
+  three quadratic-irrational slopes and a rational control) would fit §8 and need one new script in `code/`.
