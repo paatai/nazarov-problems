@@ -4361,7 +4361,8 @@ problems:
   - Wiener norm
   - McGehee–Pigno–Smith inequality
   - non-convex domains
-
+  recorded: 2026-12-07 06:52 PT
+  recorded_commit: b363a01
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

@@ -1,4 +1,4 @@
-STATUS: FINAL (2026-12-07 14:55 UTC). Verdict: PASS WITH MINOR REVISIONS — one required change (R1, a wrong constant in
+STATUS: FINAL (2026-12-07 14:53 UTC). Verdict: PASS WITH MINOR REVISIONS — one required change (R1, a wrong constant in
 §2 that affects no result) and nine optional ones. All five blind-checked items are VALID.
 
 # Paper audit 1 — paper/weak-boundedness
@@ -6,7 +6,7 @@ STATUS: FINAL (2026-12-07 14:55 UTC). Verdict: PASS WITH MINOR REVISIONS — one
 Audited version: `main.tex` md5 15089015a82c6b89efa5f02d0744bd23 (887 lines; agrees with the md5 recorded in `STATUS.md`) and
 `main.pdf` md5 9e7a60430b19309e4f2dc08c666b14aa (21 pages), working-tree versions of 2026-12-07 14:23 UTC; `STATUS.md` md5
 22af36585ff3dddac00252b54000106a. Scratch work is in `/tmp/wb_audit1/`. My own check code is `code_audit1/check_prop82.py`
-(5 KB, single-threaded). I did not open `AUDIT_paper_2.md`. Line numbers below refer to `main.tex`.
+(3.5 KB, single-threaded). I did not open `AUDIT_paper_2.md`. Line numbers below refer to `main.tex`.
 
 ## Duty 1. Blind checks of items 1, 3, 4, 5, 6 of "Statements beyond the verified list"
 
@@ -231,8 +231,8 @@ the one in R1.
 - **"This is the definition of [NTV, §0]" (line 79).** NTV (lines 119–127) bound the two differences *separately* by
   C|s − s₀|^α/|t − s₀|^{d+α}, for some α > 0. The paper sums them and takes α ∈ (0, 1]. The kernel class is the same (α > 1
   forces K = 0, and the constants change by at most a factor 2), so this is fine up to the constant. Suggested precision in O1.
-- **[To01].** Downloaded to /tmp (arXiv math/0006039). Definition 1.2 is weak boundedness |⟨T_εχ_Q, χ_Q⟩| ≤ Cμ(ρQ) for all
-  cubes, which are closed, axis-parallel and centred on supp μ. So "cubes in Tolsa's T(1) theorem" is correct.
+- **[To01].** Downloaded to /tmp (arXiv math/0006039). Definition 1.2 (weak boundedness) bounds ⟨T_εχ_Q, χ_Q⟩ by Cμ(ρQ) for all
+  cubes Q, uniformly in ε; its cubes are closed, axis-parallel and centred on supp μ. So "cubes in Tolsa's T(1) theorem" is correct.
 - **[HM].** Downloaded to /tmp (arXiv 0911.4387, published J. Geom. Anal. 22 (2012)). §2.7 is |⟨Tχ_B, χ_B⟩| ≤ Aμ(ΛB) for all
   balls. So "balls in the work of Hytönen and Martikainen" is correct.
 - **[Du] §4.4.** Checked against the 5th edition (author's PDF, in /tmp). §4.4 is "Doob's Inequality, Convergence in L^p,
@@ -297,10 +297,11 @@ Optional:
   - Optionally add: "For open cubes and open balls the conditions that hold also follow from the closed case by approximating
     from inside with concentric closed cubes or balls."
   - Replace "Examples E1 and S do not depend on the orientation of the cubes." by "If cubes of all orientations are admitted,
-    Examples E1, S and R$'$ remain valid without change: the conditions that hold concern all sets (E1) or balls (S, R$'$),
-    and the failing ones are witnessed by axis-parallel squares."
+    Examples E1, S and R$'$ remain valid without change: the conditions claimed to hold concern all sets (E1) or balls (S,
+    R$'$), and the failing cube conditions of E1 and S are witnessed by axis-parallel squares."
 - **O7** (line 867, Question 11.3). "Open cases include $0<d<1$ in $\R^2$, non-integer $d$, integers $2\le d\le N-1$" →
-  "Open cases include all $d\in(0,N-1]\setminus\{1\}$ (for instance $0<d<1$ in $\R^2$)"; the current list overlaps.
+  "Open cases include all $d\in(0,N-1]\setminus\{1\}$ (for instance $0<d<1$ in $\R^2$)", with the rest of the sentence
+  unchanged; the current list overlaps, since $0<d<1$ is non-integer.
 - **O8** (line 262). `\cite[Chapter~V]{Zy}` → `\cite[Chapter~V, \S6]{Zy}`.
 - **O9** (not the paper; `STATUS.md` line 62). "non-concentric pairs of discs" → "concentric pairs of discs with radius ratio
   larger than $a$". The paper (line 858) is correct.

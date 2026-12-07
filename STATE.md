@@ -21,6 +21,7 @@ nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12)
 skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), sparse-matrix-weights (23), turan-constant (16), turan-small-sets (22), two-point-bellman (12), zygmund-union (16).
 
 ## Papers in progress
+- lattice-lebesgue (N223): writer running (bc-9a7fa86f…).
 - rough-burgers (N170): writer running (bc-6888d2ae…).
 - weak-boundedness (N036): paper written (21 pp., 06:25 PT; 10 beyond-the-list items incl. Prop. 11.1, nine non-implications for N ≥ 3);
   paper audits 1, 2 running (bc-7d86a31d…, bc-3163bd7d…).
@@ -111,12 +112,11 @@ any statement a writer adds beyond the verified list gets its own blind check be
 ## Tenth wave (launched 05:36 PT 2026-12-07; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination? pointwise version, n-dependence): running (bc-369cfb3a…).
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): running (bc-7b5959a1…).
-- lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball; n = 2 first): constructor A
-  (06:14 PT; unaudited): conjecture open; (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if it fails), descent
-  n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polygons, polynomial cusps); n ≥ 2 locally convex extreme;
-  protrusions on ≤ N^{1−ε} hyperplanes removable; smallest open case: square + four exponentially thin cusps. Blind A (06:28 PT): Thm 1, Cor. 1.1,
-  Lemma 2, Thm 5 + Cor. 5.1 all VALID. Blind B (06:33 PT): Thm 4, Cor. 4.1(a)–(c),
-  Thm 4′ VALID; Cor. 4.1(d) VALID in its own direction only (wording fix). Hostile (bc-c711b807…): running.
+- lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
+  (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
+  it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);
+  n ≥ 2 locally convex extreme; protrusions on ≤ N^{1−ε} hyperplanes removable. Open: (Q*_2) (square + four exponentially thin cusps).
+  Paper writer running (bc-9a7fa86f…); constructor B on the open planar case running (bc-ce67d81c…).
 - rough-burgers (P046-Q3 / N170, uniqueness of L^p-data solutions of the critical fractal Burgers equation): **N170 SOLVED** (06:49 PT;
   all claims VERIFIED by hostile A, B and blind A, B): answer NO — V(x) = (2/π) log cot(πx/2), ½V² + H̃V = ½, an unbounded stationary
   distributional solution in every L^p, versus S(·)V (bounded for t > 0): non-uniqueness in C([0,T]; L^p) for every p; also L² stationary
