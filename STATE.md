@@ -111,7 +111,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - convex-body-domination (P114-Q3 / N032, scalar sparse domination ⇒ convex body domination? pointwise version, n-dependence): constructor A
   (07:16 PT; unaudited): lower bounds γ^{1,1}_n ≥ cn (sibling Haar shift, Hilbert transform; also (r,s) forms) and γ^{pw}_n ≥ c√n — so the
   factor n is necessary for forms; Dini CZOs: γ^{pw}_n ≲ n (was n²), γ^{1,1}_n ≲ n log n (ℓ-position); general T conditional; open: Q-pw
-  (missing lemma ML). Hostile (bc-f837cb2e…), blind A (lower bounds, bc-dcf6a1e5…), blind B (upper bounds, bc-3384d31c…): running.
+  (missing lemma ML). Blind B (07:37 PT): R1, R4, R5 VALID. Hostile (bc-f837cb2e…), blind A (lower bounds,
+  bc-dcf6a1e5…): running.
 - dilation-lifting (P051-Q1 / N104, deriving the sharp dimensional dilation inequality from the dimension-free one): running (bc-7b5959a1…).
 - lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if

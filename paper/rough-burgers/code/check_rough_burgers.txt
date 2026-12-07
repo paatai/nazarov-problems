@@ -1,0 +1,57 @@
+Lemma 3.1(a): Taylor coefficients of artanh(w)^2 equal O_n/n (exact rational arithmetic, n <= 40)
+  max |coef(w^{2n}) - O_n/n|                                             err = 0.00e+00  ok
+Lemma 3.1(a): (1/2) log(2n+1) <= O_n <= 1 + (1/2) log(2n-1) for n <= 10^5
+  number of violations                                                   err = 0.00e+00  ok
+Lemma 3.1(b): q(r e^{2 pi i x}) -> 1/2 + V^2/2 + iV as r -> 1 (closed form, principal branches)
+  max deviation at r = 1 - 1e-25                                         err = 4.29e-23  ok
+Lemma 3.2: q maps random points of the disc into Omega = {X > 1/2 + Y^2/2}
+  points outside Omega (of 2000)                                         err = 0.00e+00  ok
+Theorem 3.3(a): bounds (3.1) for V on (0, 1/2]
+  violations at x = j/1000                                               err = 0.00e+00  ok
+Theorem 3.3(b): sine coefficients 2 int_0^1 V(x) sin(2 pi k x) dx = (8/pi^2) O_k / k
+  k = 1                                                                  err = 9.86e-32  ok
+  k = 2                                                                  err = 0.00e+00  ok
+  k = 3                                                                  err = 4.93e-32  ok
+  k = 10                                                                 err = 2.47e-32  ok
+  k = 50                                                                 err = 0.00e+00  ok
+Theorem 3.3(c): (1/2) V(x)^2 + Ht V(x) = 1/2
+  x = 0.03                                                               err = 3.94e-31  ok
+  x = 0.1                                                                err = 1.97e-31  ok
+  x = 0.25                                                               err = 0.00e+00  ok
+  x = 0.37                                                               err = 0.00e+00  ok
+  x = 0.5                                                                err = 0.00e+00  ok
+  x = 0.81                                                               err = 4.93e-32  ok
+Theorem 3.3(c): ||V||_2^2 = 2 int_0^{1/2} V^2 = 1
+  ||V||_2^2 - 1                                                          err = 9.86e-32  ok
+Theorem 3.3(d): int (V^2/2) phi' = int V Lambda phi for phi = cos(2 pi k x), sin(2 pi k x)
+  k = 1, cos                                                             err = 1.67e-35  ok
+  k = 1, sin                                                             err = 3.94e-31  ok
+  k = 2, cos                                                             err = 3.42e-35  ok
+  k = 2, sin                                                             err = 0.00e+00  ok
+  k = 5, cos                                                             err = 9.29e-35  ok
+  k = 5, sin                                                             err = 0.00e+00  ok
+Remark 4.2(ii): (1/r) int_0^r V >= (2/pi)(log(sqrt2/(pi r)) + 1), so U is not in BMO
+  violations for r = 10^-1, ..., 10^-11                                  err = 0.00e+00  ok
+Remark 5.1(a): Moebius members u = Im q(I*), I(z) = (z-a)/(1-az), versus V(x') and [JD, eq. (35)]
+  a = 0.05: max |Im q(I*) - V(x')|                                       err = 1.70e-24  ok
+  a = 0.05: max |Im q(I*) + phi_x(JD (35), A = (1-a)/(1+a))|             err = 1.70e-24  ok
+  a = 0.4: max |Im q(I*) - V(x')|                                        err = 6.50e-25  ok
+  a = 0.4: max |Im q(I*) + phi_x(JD (35), A = (1-a)/(1+a))|              err = 6.50e-25  ok
+  a = 0.8: max |Im q(I*) - V(x')|                                        err = 1.01e-25  ok
+  a = 0.8: max |Im q(I*) + phi_x(JD (35), A = (1-a)/(1+a))|              err = 1.01e-25  ok
+Theorem 1.4 for a Moebius member: (1/2) u^2 + Ht u = Re q(-a) - 1/2, and int u = 0
+  a = 0.4, x = 0.11                                                      err = 1.48e-31  ok
+  a = 0.4, x = 0.3                                                       err = 0.00e+00  ok
+  a = 0.4, x = 0.62                                                      err = 0.00e+00  ok
+  a = 0.4, int u                                                         err = 3.60e-36  ok
+Remark 6.3: ||K f||^2/||f||^2 for f = e^{2 pi i k x} 1_(0,T)(t), versus the closed form, < 1 and >= 1 - 2/L
+  k = 1: ratio - closed form                                             err = 0.00e+00  ok
+  k = 1: 1 - 2/L <= ratio < 1 (0 = true)                                 err = 0.00e+00  ok
+  k = 2: ratio - closed form                                             err = 9.86e-32  ok
+  k = 2: 1 - 2/L <= ratio < 1 (0 = true)                                 err = 0.00e+00  ok
+  k = 3: ratio - closed form                                             err = 0.00e+00  ok
+  k = 3: 1 - 2/L <= ratio < 1 (0 = true)                                 err = 0.00e+00  ok
+  k = 10: ratio - closed form                                            err = 0.00e+00  ok
+  k = 10: 1 - 2/L <= ratio < 1 (0 = true)                                err = 0.00e+00  ok
+
+all checks passed (42 checks)

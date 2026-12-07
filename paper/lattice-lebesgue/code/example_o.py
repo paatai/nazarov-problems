@@ -1,7 +1,7 @@
 """Numerics for Section 8 of main.tex (evidence only; nothing here is used in a proof).
 
-Computes, for the set W_O of Example 7.1 (unit square with four exponentially thin polygonal cusps), for the closed unit
-square and for the square with four triangular cusps of half-width 0.3 s:
+Computes, for the set W_O of Section 7 of main.tex (unit square with four exponentially thin polygonal cusps), for the
+closed unit square and for the square with four triangular cusps of half-width 0.3 s:
   * L_N(W) = int_{T^2} |sum_{k in Z^2 cap NW} e(k.x)| dx, by an FFT Riemann sum on an M x M grid (M = factor * (3N+1));
   * H(W) = min over the two ends of sum_j ||A_{m_j}|| / j, the fibre sum of Hanson's inequality in the direction e_1
     without the constant C_0 (columns ordered from the left end, resp. from the right end);

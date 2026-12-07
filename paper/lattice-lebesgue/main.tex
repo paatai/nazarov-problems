@@ -1,0 +1,684 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation and the planar case of a fat extreme point},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\Ee}{\mathrm{e}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\QS}{(\mathrm{Q}^*_n)}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\cl}{cl}
+\raggedbottom
+
+\begin{document}
+
+\title[Lebesgue constants of dilates of non-convex sets]{Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation and the planar case of a fat extreme point}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B08; Secondary 42A05, 42B05, 11P21}
+\keywords{Lebesgue constants, multiple Fourier series, Littlewood problem, McGehee--Pigno--Smith inequality, lattice points, non-convex sets}
+
+\begin{abstract}
+For a bounded set $W\subset\R^n$ and $\lambda>0$ let $L_\lambda(W)$ be the Lebesgue constant of the Fourier partial sums over $\lambda W$, that is, the $L^1$ norm on the torus $\T^n$ of $\sum_{k\in\Z^n\cap\lambda W}e(k\cdot x)$, where $e(t)=\exp(2\pi it)$. A conjecture of Nazarov, recorded by Liflyand, asserts that $L_N(W)\ge c(W)\ln^nN$ for every bounded $W$ that contains a ball; for convex $W$ this is a theorem of Yudin. We show that, in each dimension $n$, the conjecture is equivalent to a statement about finite sets of lattice points: every $R\subset\Z^n$ with $\{0,\dots,N-1\}^n\subset R\subset[-CN,CN]^n$ satisfies $\int_{\T^n}|\sum_{k\in R}e(k\cdot x)|\dd x\ge c(C)\ln^nN$. If this statement fails, then the conjecture fails for the union of a cube and a countable set of rational points. The conjecture in dimension $n$ implies the conjecture in dimension $n-1$. In the plane we prove $L_\lambda(W)\ge\frac{C_0^2}{48\gamma}\ln^2\lambda$ for all large real $\lambda$, uniformly over translates of $\lambda W$, whenever for some primitive $\xi\in\Z^2$ the sections of $W$ by the lines $\xi\cdot x=\inf_W\xi\cdot x+s$ contain segments of length $\kappa s^\gamma$ for small $s>0$; here $C_0$ is the constant in the McGehee--Pigno--Smith inequality, and $W$ need not contain a ball. This applies to sets that are star-shaped with respect to a disc, to Lipschitz domains, to polygons and to polynomial cusps. In every dimension we show that parts of $W$ outside a convex body are harmless if, at scale $N$, their lattice points lie on at most $N^{1-\eps}$ hyperplanes. The proofs combine Hanson's fibre form of the McGehee--Pigno--Smith inequality, Yudin's decomposition into fibres, and restriction to cosets of sublattices. For a square with four exponentially thin cusps the condition above fails in every direction, and a heuristic count suggests that these methods give only $\ln N\ln\ln N$. The conjecture remains open for this set; numerically, its $L_N$ is close to $\ln^2N$ when $16\le N\le384$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Lebesgue constants and the conjecture}\label{sec:conj}
+Throughout, $e(t)=\exp(2\pi it)$ for real $t$, $\T=\R/\Z$, and $dx$ is the Haar probability measure on $\T^n$. For a trigonometric polynomial $f$ on $\T^n$ we write $\|f\|_1=\int_{\T^n}|f(x)|\dd x$. For a finite set $A\subset\Z^n$ we put
+\[
+F_A(x)=\sum_{k\in A}e(k\cdot x),\qquad \|A\|=\|F_A\|_1=\int_{\T^n}\Big|\sum_{k\in A}e(k\cdot x)\Big|\dd x,
+\]
+with $\|\emptyset\|=0$. For $W\subset\R^n$ and $\lambda>0$ let
+\[
+\Lambda_\lambda(W)=\Z^n\cap\lambda W,\qquad L_\lambda(W)=\|\Lambda_\lambda(W)\|\quad\text{(when $\Lambda_\lambda(W)$ is finite)}.
+\]
+If $W$ is bounded, then $L_\lambda(W)=(2\pi)^{-n}\int_{[-\pi,\pi]^n}|\sum_{k\in\Lambda_\lambda(W)}e^{ik\cdot t}|\dd t$ is the norm, as an operator on $C(\T^n)$, of the partial sum operator $f\mapsto\sum_{k\in\Lambda_\lambda(W)}\hat f(k)e(k\cdot x)$; this is the Lebesgue constant of these partial sums, in the normalization of Liflyand's survey \cite[(1.1)]{Li}, where $\lambda=N$ is an integer. We also allow real $\lambda$ and translates $\lambda W+b$, $b\in\R^n$. Translating a finite set $A$ by an integer vector does not change $\|A\|$, but $\|\Z^n\cap(\lambda W+b)\|$ depends on $b\in\R^n$ in general.
+
+In the section of \cite{Li} on generalizations of the Bochner--Riesz means, Liflyand writes \cite[\S4, item 4.2, p.~37]{Li}:
+\begin{quote}
+4.2. Special examination of general conditions for lower estimates was begun in [Y2], where the lower bound $\ln^nN$ for the order of growth of the Lebesgue constants of ``all reasonable'' partial sums is established, namely, for those generated by sets, assumed to be convex, closed, bounded, and containing a certain ball. Nazarov brought our attention to the fact that these assumptions seem to be unnatural and restrictive; his conjecture is that the only, in a sense, assumption should be the one that a ball is contained in a generating set. This conjecture is a natural extension of the Littlewood conjecture. This problem is still open.
+\end{quote}
+Here [Y2] is Yudin's note \cite{Yu}. We use the following reading of the conjecture.
+
+\begin{conjecture}[Nazarov; see {\cite[\S4, item 4.2]{Li}}]\label{conj:C}
+Let $n\ge1$ and let $W\subset\R^n$ be a bounded set that contains a ball of positive radius. Then there are $c(W)>0$ and $N_0(W)$ such that $L_N(W)\ge c(W)\ln^nN$ for all integers $N\ge N_0(W)$.
+\end{conjecture}
+
+We read ``the only assumption'' literally: $W$ is not assumed to be closed, open, connected, measurable or regular. Boundedness is needed for $\Lambda_N(W)$ to be finite. For $n=1$ the conjecture follows from the theorem of McGehee, Pigno and Smith \cite{MPS} and Konyagin \cite{Ko}, because $\Lambda_N(W)$ contains at least $2rN-1$ integers if $W$ contains an interval of length $2r$ (see \eqref{eq:mps-sets} below). For $n\ge2$ it is open. A negative answer would be a bounded set $W$ containing a ball and integers $N_j\to\infty$ with $L_{N_j}(W)=o(\ln^nN_j)$. The exponent $n$ cannot be increased in general: for $W=[0,1)^n$ we have $\Lambda_N(W)=\{0,\dots,N-1\}^n$ and $L_N(W)\le(1+\ln N)^n$ (Lemma~\ref{lem:elem}(f)).
+
+\subsection{Known results}\label{sec:known}
+\begin{itemize}[leftmargin=*]
+\item \emph{Dimension one.} McGehee, Pigno and Smith \cite{MPS} and, independently, Konyagin \cite{Ko} proved Littlewood's conjecture $\|A\|\ge c\ln|A|$ for finite $A\subset\Z$. We use the inequality of \cite{MPS} in the form of Theorem~\ref{thm:mps}.
+\item \emph{Convex sets.} Yudin \cite{Yu} proved $L_N(W)\ge c(W)\ln^nN$ for convex, closed, bounded $W$ containing a ball \cite[\S4, item 4.2]{Li}. The uniform version, $\|E\cap\Z^d\|\gtrsim(\ln(r+1))^d$ for every convex $E\subset\R^d$ containing a ball of radius $r\ge1$, with an implied constant depending only on $d$, is stated in \cite[(1.10)]{DEKL} with reference to \cite{Yu}; the proof of \cite[Proposition 2.16]{DEKL} adapts Yudin's decomposition into fibres. We give a proof in Section~\ref{sec:yudin} (Proposition~\ref{prop:yudin}, Corollary~\ref{cor:yudin}) because we need its structure and explicit constants.
+\item \emph{Polyhedra and polygons.} Belinsky \cite{Be} proved $C_1\ln N\le L_N(E)\le C_2\ln^nN$ for every polyhedron $E$, and Liflyand states that nothing new was added in later publications for general polyhedra \cite[\S6.1, (6.1)]{Li}. For finite unions of non-overlapping convex polyhedra with integer vertices, Travaglini \cite[Theorem~1]{Tr} obtained the lower bound of order $\ln^nN$, in every dimension. For every polygon $W\subset\R^2$, convex or not, Nazarov and Podkorytov \cite[\S0, item 1)]{NP} recall the bounds $c(W)\ln^2\lambda\le L_\lambda(W)\le C(W)\ln^2\lambda$ for large $\lambda$. Skopina's asymptotics for parallelepipeds and simplices are described in \cite[\S6]{Li}.
+\item \emph{Curved boundaries.} For the ball, $L_N\asymp N^{(n-1)/2}$ \cite[Theorem~1.1]{Li}. More generally, if the boundary of a domain $B$ contains a piece of smoothness $[(n+2)/2]$ with a point at which all principal curvatures are nonzero, then $L_N(B)\ge C_BN^{(n-1)/2}$ for large $N$ \cite[Theorem~1.3]{Li}. Podkorytov constructed planar convex sets with $L_N\asymp\ln^pN$ for prescribed $p>2$ \cite[Theorem~6.1]{Li}.
+\item \emph{Exponent one.} The bound $L_N(W)\ge c\ln N$ for every bounded $W$ containing a ball follows at once from the one-dimensional theorem; see Corollary~\ref{cor:trivial}.
+\item \emph{Multidimensional structure.} Petridis \cite{Pe} and Hanson \cite{Ha} proved lower bounds for $\|A\|$, $A\subset\Z^d$, in terms of the structure of $A$. Hanson's fibre inequality \cite[Theorem~1.2]{Ha} (Theorem~\ref{thm:hanson} below) is our main tool.
+\end{itemize}
+
+\subsection{Results}\label{sec:results}
+Let $Q_N=\{0,1,\dots,N-1\}^n$; when the dimension matters we write $Q^{(n)}_N$. Consider the following statement.
+\begin{itemize}[leftmargin=3.5em]
+\item[$\QS$] For every $C\ge1$ there are $c(C)>0$ and $N_0(C)$ such that $\|R\|\ge c(C)\ln^nN$ for every integer $N\ge N_0(C)$ and every set $R$ with $Q_N\subset R\subset\Z^n\cap[-CN,CN]^n$.
+\end{itemize}
+Every such $R$ equals $\Lambda_N(W)$ for a bounded set $W$ containing a ball, for example $W=[0,1)^n\cup N^{-1}R$. So $\QS$ asks for the bound of Conjecture~\ref{conj:C} at a single scale $N$, uniformly over all such sets. The next theorem shows that this uniformity costs nothing.
+
+\begin{theorem}[lattice reformulation]\label{thm:lattice}
+Let $n\ge1$.
+\begin{enumerate}[label=(\roman*)]
+\item Suppose that $\QS$ holds for one value $C\ge1$, with constants $c(C)$ and $N_0(C)$. Let $W\subset\R^n$ satisfy $\bar B(x_0,r)\subset W\subset[-D,D]^n$ for some $x_0\in\R^n$ and $0<r\le D$, and suppose $C\ge3D\sqrt n/r$. Then
+\[
+\|\Z^n\cap(\lambda W+b)\|\ge2^{-n}c(C)\ln^n\lambda\qquad\text{for all }b\in\R^n\text{ and all real }\lambda\ge\max\Big\{1,\frac{\sqrt n\,N_0(C)}{r},\frac n{r^2}\Big\}.
+\]
+\item Suppose that $\QS$ fails for some $C\ge1$. Then there are primes $p_1<p_2<\cdots$ and a countable set $Z\subset\Q^n\cap[-2C,2C]^n$ such that $W=[0,1)^n\cup Z$ satisfies $L_{p_i}(W)/\ln^np_i\to0$. This $W$ is a Borel subset of $[-2C,2C]^n$, it contains the closed ball of radius $\frac13$ centred at $(\frac12,\dots,\frac12)$, and $W\setminus[0,1)^n$ is a null set.
+\item Consequently the following are equivalent: (a) Conjecture~\ref{conj:C} in dimension $n$; (a$'$) for every bounded $W\subset\R^n$ containing a ball there are $c(W)>0$ and $\lambda_0(W)$ such that $\|\Z^n\cap(\lambda W+b)\|\ge c(W)\ln^n\lambda$ for all real $\lambda\ge\lambda_0(W)$ and all $b\in\R^n$; (b) $\QS$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[dimension descent]\label{cor:descent}
+Let $n\ge2$. Then $\QS$ implies $(\mathrm Q^*_{n-1})$. Hence Conjecture~\ref{conj:C} in dimension $n$ implies Conjecture~\ref{conj:C} in dimension $n-1$, and the planar case is the first open case.
+\end{corollary}
+
+The planar results below concern one lattice direction and one side of $W$. A vector $\xi\in\Z^n\setminus\{0\}$ is \emph{primitive} if the greatest common divisor of its coordinates is $1$.
+
+\begin{definition}[condition (H)]\label{def:H}
+Let $W\subset\R^2$ be bounded and nonempty, let $\xi\in\Z^2$ be primitive and put $u_-=\inf_{x\in W}\xi\cdot x$. We say that $W$ satisfies \emph{condition {\rm(H)} in the direction $\xi$}, with constants $\kappa\in(0,1]$, $\gamma\ge1$ and $s_0\in(0,1]$, if for every $s\in(0,s_0]$ the set $W\cap\{x:\xi\cdot x=u_-+s\}$ contains a segment of length at least $\kappa s^\gamma$. The segment may be open, closed or half-open.
+\end{definition}
+
+\begin{theorem}[a fat extreme in one lattice direction]\label{thm:fat}
+Let $W\subset\R^2$ be bounded and satisfy condition {\rm(H)} in the direction $\xi$ with constants $\kappa,\gamma,s_0$. Put
+\[
+\lambda_0=\max\Big\{\Big(\frac{2^\gamma|\xi|}{\kappa s_0^\gamma}\Big)^2,\;9^\gamma\Big\}.
+\]
+Then for every real $\lambda\ge\lambda_0$ and every $b\in\R^2$,
+\[
+\|\Z^2\cap(\lambda W+b)\|\ge\frac{C_0^2}{48\gamma}\ln^2\lambda .
+\]
+In particular $L_\lambda(W)\ge\frac{C_0^2}{48\gamma}\ln^2\lambda$ for $\lambda\ge\lambda_0$. The set $W$ need not contain a ball, and it need not be measurable or connected.
+\end{theorem}
+
+\begin{corollary}\label{cor:classes}
+Each of the following sets $W\subset\R^2$ satisfies condition {\rm(H)} with $\gamma=1$ in every primitive direction in cases {\rm(a)--(c)}, and in the given direction $\xi$ with the given $\gamma$ in case {\rm(d)}. Consequently there is $\lambda_0(W)$ such that $\|\Z^2\cap(\lambda W+b)\|\ge\frac{C_0^2}{48\gamma}\ln^2\lambda$ for all $\lambda\ge\lambda_0(W)$ and $b\in\R^2$, with $\gamma=1$ in cases {\rm(a)--(c)}.
+\begin{enumerate}[label=(\alph*)]
+\item $W$ is bounded and star-shaped with respect to every point of a closed disc $\bar B(x_0,r)\subset W$, $r>0$.
+\item $\Omega\subset W\subset\bar\Omega$ for a bounded Lipschitz domain $\Omega\subset\R^2$ (Definition~\ref{def:lip}).
+\item $W$ is a polygon in the following sense: $W$ is closed and bounded, $W$ is the closure of its interior, and the boundary of $W$ is a finite union of segments.
+\item $W$ is bounded, $\xi\in\Z^2$ is primitive, $u_-=\inf_W\xi\cdot x$, $\tau$ is a unit vector orthogonal to $\xi$, and there are $s_0>0$, $\kappa>0$, $\gamma\ge1$ and functions $g_1\le g_2$ on $(0,s_0]$ with $g_2(s)-g_1(s)\ge\kappa s^\gamma$ such that $W$ contains $\{x:\xi\cdot x=u_-+s,\ g_1(s)\le\tau\cdot x\le g_2(s)\}$ for every $s\in(0,s_0]$ (a cusp of polynomial order $\gamma$ at the extreme in the direction $\xi$).
+\end{enumerate}
+\end{corollary}
+
+The bound in case (c) is known: Nazarov and Podkorytov \cite[\S0, item 1)]{NP} recall it for all closed bounded polygons (a larger class than ours), and \cite[Theorem~1]{Tr} covers finite unions of non-overlapping convex polygons with integer vertices. Our proof covers real $\lambda$ and arbitrary translates. In case (d), (H) holds only in the direction $\xi$; Remark~\ref{rem:classes}(c) shows that this cannot be improved in general.
+
+In higher dimensions we use convexity near an extreme point, and restriction to cosets of sublattices. Let
+\[
+a_n=\frac{C_0^n}{6^{n-1}n!},\qquad b_n=64^{n-1}\qquad(n\ge1).
+\]
+
+\begin{theorem}[a locally convex extreme]\label{thm:slab}
+Let $n\ge2$, let $W\subset\R^n$ be bounded, let $\xi\in\Z^n$ be primitive, $u_-=\inf_W\xi\cdot x$ and $s_0>0$, and suppose that $W_-=W\cap\{x:\xi\cdot x<u_-+s_0\}$ is convex and contains a closed ball $\bar B(x_1,r_1)$, $r_1>0$. Let $U\in\GL_n(\Z)$ have first row $\xi$ and put $\rho_1=r_1/\|U^{-1}\|$. Then for every real $\lambda\ge b_n/\rho_1$ and every $b\in\R^n$,
+\[
+\|\Z^n\cap(\lambda W+b)\|\ge a_n\ln^n\frac{\lambda\rho_1}{b_n};
+\]
+in particular $\|\Z^n\cap(\lambda W+b)\|\ge\frac{a_n}2\ln^n\lambda$ for $\lambda\ge\max\{1,(b_n/\rho_1)^{1/(1-2^{-1/n})}\}$.
+\end{theorem}
+
+Here $\|U^{-1}\|$ is the operator norm. For example, Theorem~\ref{thm:slab} applies to $W=K\cup S$, where $K$ is a convex body, $\xi\in\Z^n$ is primitive, $s_0>0$, and $S$ is an arbitrary bounded subset of $\{x:\xi\cdot x\ge\min_K\xi\cdot x+s_0\}$. Theorem~\ref{thm:slab} is Yudin's method applied in a slab next to an extreme point; see the discussion of credits below.
+
+\begin{theorem}[protrusions on few hyperplanes]\label{thm:protrusions}
+Let $W_0\subset W\subset\R^n$ with $W$ bounded, let $t_0>0$, and let $\Phi\colon[t_0,\infty)\to[0,\infty)$ satisfy $\|\Z^n\cap(tW_0+b)\|\ge\Phi(t)$ for all $t\ge t_0$ and all $b\in\R^n$. Let $N\ge1$ be an integer such that $\Lambda_N(W)\setminus NW_0$ is contained in the union of $p\ge0$ affine hyperplanes. Then $L_N(W)\ge\Phi(N/q)$ for every integer $q>p$ with $N/q\ge t_0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:protrusions}
+Let $W_0\subset W\subset\R^n$ with $W$ bounded. For each integer $N\ge1$ let $p_N$ be the least number of affine hyperplanes whose union contains $\Lambda_N(W)\setminus NW_0$ ($p_N=0$ if this set is empty).
+\begin{enumerate}[label=(\roman*)]
+\item If $W_0$ is convex and contains a closed ball of radius $r>0$, then $L_N(W)\ge a_n\ln^n\frac{rN}{(p_N+1)b_n}$ whenever $rN\ge(p_N+1)b_n$.
+\item If $n=2$ and $W_0$ satisfies {\rm(H)} in some direction with constants $\kappa,\gamma,s_0$, and $\lambda_0$ is as in Theorem~\ref{thm:fat}, then $L_N(W)\ge\frac{C_0^2}{48\gamma}\ln^2\frac N{p_N+1}$ whenever $N\ge(p_N+1)\lambda_0$.
+\item Let $0<\eps\le1$ and suppose $p_N\le N^{1-\eps}$ for all large $N$. Then for all large $N$, $L_N(W)\ge\frac{a_n\eps^n}2\ln^nN$ in case {\rm(i)}, and $L_N(W)\ge\frac{C_0^2}{48\gamma}(\eps\ln N-\ln2)^2$ in case {\rm(ii)}.
+\end{enumerate}
+\end{corollary}
+
+For example, $L_N(W)\ge c(W)\ln^2N$ for large $N$ if $W$ is the union of a disc, or of any set in Corollary~\ref{cor:classes}, with an arbitrary bounded subset of finitely many lines; and $L_N(W)\ge c(W)\ln^nN$ for large $N$ if $W\subset\R^n$ is the union of a convex body with an arbitrary bounded subset of finitely many hyperplanes. No bound on the norm of the lattice points of the added parts is needed. See Remark~\ref{rem:protrusions} for further examples.
+
+\subsection{The open case}
+The two mechanisms above need, possibly after restriction to a coset, one lattice direction in which the fibres grow polynomially from an extreme point. Both fail for protrusions that are two-dimensional but sub-polynomially thin at their tips. In Section~\ref{sec:open} we describe a square with four exponentially thin cusps, for which condition (H) fails in every direction and, heuristically, every bound obtainable from our methods is of order $\ln N\ln\ln N$. Conjecture~\ref{conj:C} for this set is open. Numerically (Section~\ref{sec:numerics}) its Lebesgue constant stays between $0.95\ln^2N$ and $1.12\ln^2N$ for $16\le N\le384$; this is evidence only.
+
+\subsection{Methods, credits and novelty}
+The tools are: the inequality of McGehee, Pigno and Smith \cite{MPS} (Theorem~\ref{thm:mps}); Hanson's fibre inequality \cite[Theorem~1.2]{Ha} (Theorem~\ref{thm:hanson}), which is that inequality in one variable with coefficients that are trigonometric polynomials in the other variables; Yudin's decomposition of a convex body into fibres starting from an extreme point \cite{Yu}, in the form of \cite[(2.62)--(2.67)]{DEKL}; restriction of frequencies to a coset of a sublattice (Lemma~\ref{lem:coset}, standard; for a one-dimensional form see \cite[Lemma~3.4]{Ha}); and unimodular changes of variables. Proposition~\ref{prop:yudin} and Corollary~\ref{cor:yudin} are Yudin's theorem \cite{Yu} in the uniform form stated in \cite[(1.10)]{DEKL}; we include the fibre proof. Corollary~\ref{cor:classes}(c) is known \cite{NP,Tr}. Theorem~\ref{thm:slab} is close to known arguments: it is Yudin's method applied in a slab, and localisation at a vertex for polyhedral sets with integer vertices appears in \cite{Tr}; we did not find the statement for general $W$. As far as we can tell, Theorem~\ref{thm:lattice}, Corollary~\ref{cor:descent}, Theorem~\ref{thm:fat}, Corollary~\ref{cor:classes}(a), (b), (d), Theorem~\ref{thm:protrusions} and Corollary~\ref{cor:protrusions} are new. All of them are elementary consequences of the tools above, and none of them settles Conjecture~\ref{conj:C} in any dimension $n\ge2$.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} collects elementary facts and the cited inequalities. Section~\ref{sec:lattice} proves Theorem~\ref{thm:lattice} and Corollary~\ref{cor:descent}. Section~\ref{sec:yudin} gives the fibre proof of Yudin's theorem and proves Theorem~\ref{thm:slab}. Section~\ref{sec:fat} proves Theorem~\ref{thm:fat} and Corollary~\ref{cor:classes}. Section~\ref{sec:protrusions} proves Theorem~\ref{thm:protrusions} and Corollary~\ref{cor:protrusions}. Section~\ref{sec:open} discusses the open case, Section~\ref{sec:numerics} reports numerical experiments, and Section~\ref{sec:problems} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+$|v|$ is the Euclidean norm of $v\in\R^n$, $B(x,r)$ and $\bar B(x,r)$ are the open and closed Euclidean balls, $\|U\|$ is the operator norm of a matrix $U$, and $\ln$ is the natural logarithm; $\Ee$ is Euler's number. For $A\subset\Z^n$, $n\ge2$, and $m\in\Z$ the \emph{fibre} of $A$ over $m$ is $A_m=\{y\in\Z^{n-1}:(m,y)\in A\}$. For $X\subset\R^n$ and $m\in\R$ we write $X_m=\{y\in\R^{n-1}:(m,y)\in X\}$, so that $(\Z^n\cap X)_m=\Z^{n-1}\cap X_m$ for $m\in\Z$.
+
+\begin{lemma}[elementary facts]\label{lem:elem}
+Let $A\subset\Z^n$ be finite.
+\begin{enumerate}[label=(\alph*)]
+\item If $f=\sum_kc_ke(k\cdot x)$ is a trigonometric polynomial, then $|c_k|\le\|f\|_1$ for every $k$. In particular $\|A\|\ge1$ if $A\ne\emptyset$, and $\|A\|\le|A|$.
+\item $\|A+b\|=\|A\|$ for every $b\in\Z^n$.
+\item $\|UA\|=\|A\|$ for every $U\in\GL_n(\Z)$, and $U(\Z^n\cap(\lambda W+b))=\Z^n\cap(\lambda UW+Ub)$ for $W\subset\R^n$, $\lambda>0$, $b\in\R^n$. Every primitive $\xi\in\Z^n$ is the first row of some $U\in\GL_n(\Z)$.
+\item $\|A'\times A''\|=\|A'\|\,\|A''\|$ for finite $A'\subset\Z^{n'}$ and $A''\subset\Z^{n''}$.
+\item $\|a+qA\|=\|A\|$ for every $a\in\Z^n$ and every integer $q\ge1$.
+\item $\|\{0,1,\dots,N-1\}\|\le1+\ln N$ for every integer $N\ge1$; hence $\|Q^{(n)}_N\|\le(1+\ln N)^n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $c_k=\int_{\T^n}f(x)e(-k\cdot x)\dd x$. The second claim is the case $f=F_A$, and the third is the triangle inequality.
+(b) $F_{A+b}(x)=e(b\cdot x)F_A(x)$.
+(c) $F_{UA}(x)=\sum_{k\in A}e(Uk\cdot x)=F_A(U^{\mathsf T}x)$, and $x\mapsto U^{\mathsf T}x$ is a continuous automorphism of $\T^n$, so it preserves Haar measure. The identity of sets holds because $U$ is a bijection of $\Z^n$. If $\xi$ is primitive, integer column operations (the Euclidean algorithm applied to the entries) transform the row vector $\xi^{\mathsf T}$ into $(1,0,\dots,0)$; that is, $\xi^{\mathsf T}V=(1,0,\dots,0)$ for some $V\in\GL_n(\Z)$, and then $\xi^{\mathsf T}$ is the first row of $U=V^{-1}$.
+(d) $F_{A'\times A''}(x',x'')=F_{A'}(x')F_{A''}(x'')$; apply Fubini's theorem.
+(e) $F_{a+qA}(x)=e(a\cdot x)F_A(qx)$, and $\int_{\T^n}h(qx)\dd x=\int_{\T^n}h(x)\dd x$ for every continuous $h$ on $\T^n$ (split $[0,1)^n$ into the $q^n$ cubes $q^{-1}(j+[0,1)^n)$, $j\in\{0,\dots,q-1\}^n$, and substitute $y=qx-j$ in each).
+(f) For $t\in\R\setminus\Z$, $|F_{\{0,\dots,N-1\}}(t)|=|\sin\pi Nt|/|\sin\pi t|\le\min\{N,1/(2\dist(t,\Z))\}$, because $|\sin\pi t|\ge2\dist(t,\Z)$. Hence $\|\{0,\dots,N-1\}\|\le2\int_0^{1/(2N)}N\dd t+2\int_{1/(2N)}^{1/2}\frac{dt}{2t}=1+\ln N$. The bound for $Q_N^{(n)}$ follows from (d).
+\end{proof}
+
+\subsection{The inequalities of McGehee--Pigno--Smith and Hanson}
+
+\begin{theorem}[McGehee, Pigno and Smith \cite{MPS}]\label{thm:mps}
+There is an absolute constant $C_0>0$ such that for all integers $a_1<a_2<\dots<a_m$ and all $u_1,\dots,u_m\in\C$,
+\[
+\int_0^1\Big|\sum_{j=1}^mu_je(a_jt)\Big|\dd t\ge C_0\sum_{j=1}^m\frac{|u_j|}{j}.
+\]
+\end{theorem}
+
+We use the form stated in \cite[Theorem~1.1]{Ha} and \cite[Theorem~B]{JS}; by \cite[Theorem~B]{JS} one may take $C_0=1/30$. The case $m=1$ shows $C_0\le1$. We fix such a constant $C_0\in(0,1]$ throughout; all constants below are explicit in terms of $C_0$. With all $u_j=1$ we get, for every finite $A\subset\Z$,
+\begin{equation}\label{eq:mps-sets}
+\|A\|\ge C_0\sum_{j=1}^{|A|}\frac1j\ge C_0\ln(1+|A|),
+\end{equation}
+since $\sum_{j=1}^m1/j\ge\int_1^{m+1}dt/t$.
+
+\begin{theorem}[Hanson {\cite[Theorem~1.2]{Ha}}]\label{thm:hanson}
+Let $n\ge2$, let $A\subset\Z^n$ be finite and nonempty, and let $m_1<\dots<m_J$ be the integers $m$ with $A_m\ne\emptyset$. Then
+\[
+\|A\|\ge C_0\sum_{j=1}^J\frac{\|A_{m_j}\|}{j},
+\]
+where $\|A_{m_j}\|$ is the norm of $A_{m_j}\subset\Z^{n-1}$.
+\end{theorem}
+
+\begin{proof}[Proof {\rm(Hanson)}]
+Write $x=(t,y)\in\T\times\T^{n-1}$. Then $F_A(t,y)=\sum_{j=1}^Je(m_jt)F_{A_{m_j}}(y)$. For fixed $y$, Theorem~\ref{thm:mps} with $u_j=F_{A_{m_j}}(y)$ gives $\int_0^1|F_A(t,y)|\dd t\ge C_0\sum_j|F_{A_{m_j}}(y)|/j$. Integrate over $y\in\T^{n-1}$.
+\end{proof}
+
+\begin{lemma}[fibres above a level]\label{lem:levels}
+Let $n\ge2$, let $A\subset\Z^n$ be finite, let $\mu\in\R$, and suppose $A_m=\emptyset$ for every integer $m<\mu$. Put $m_0=\lceil\mu\rceil$. Then
+\[
+\|A\|\ge C_0\sum_{i\ge0}\frac{\|A_{m_0+i}\|}{i+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $A\ne\emptyset$. If $A_{m_0+i}\ne\emptyset$ and $m_0+i=m_j$ in the notation of Theorem~\ref{thm:hanson}, then $m_1<\dots<m_j$ are integers in $[m_0,m_0+i]$, so $j\le i+1$. Apply Theorem~\ref{thm:hanson} and use $\|\emptyset\|=0$.
+\end{proof}
+
+\begin{remark}\label{rem:hardy}
+In Lemma~\ref{lem:levels} the weight of a fibre depends only on its level, not on the number of nonempty fibres below it. Such an inequality also follows from the Hardy--Littlewood inequality for analytic polynomials applied for fixed $y$, and this is how Yudin's decomposition is carried out in \cite[(2.62)--(2.67)]{DEKL}. The inequality of Theorem~\ref{thm:mps} is needed below where fibres are arbitrary finite sets: in Theorem~\ref{thm:fat}, through \eqref{eq:mps-sets}.
+\end{remark}
+
+\begin{corollary}[the bound of exponent one]\label{cor:trivial}
+For every finite $A\subset\Z^n$, $\|A\|\ge C_0\ln(1+|A|)$. Consequently, if $\bar B(x_0,r)\subset W$ and $2\lambda r\ge\sqrt n$, then $\|\Z^n\cap(\lambda W+b)\|\ge nC_0\ln\lfloor2\lambda r/\sqrt n\rfloor$ for every $b\in\R^n$.
+\end{corollary}
+
+\begin{proof}
+This is standard. Let $M>2\max\{|k_j|:k\in A,\,1\le j\le n\}$ and $\varphi(k)=\sum_{j=1}^nk_jM^{j-1}$. If $d\in\Z^n\setminus\{0\}$ and $|d_j|<M$ for all $j$, then $\varphi(d)\ne0$: if $j_0$ is the least index with $d_{j_0}\ne0$, then $\varphi(d)$ is divisible by $M^{j_0-1}$ but not by $M^{j_0}$. Hence $\varphi$ is injective on $A$, and $F_{\varphi(A)}(t)=F_A(\gamma_M(t))$ with $\gamma_M(t)=(t,Mt,\dots,M^{n-1}t)$. By the same argument, $\int_0^1P(\gamma_M(t))\dd t=\int_{\T^n}P\dd x$ for every trigonometric polynomial $P$ whose frequencies $h$ satisfy $2\max_j|h_j|<M$. Given $\eta>0$, choose a trigonometric polynomial $P$ with $\sup_{\T^n}|P-|F_A||<\eta$ (Fej\'er's theorem on $\T^n$). For $M$ large, \eqref{eq:mps-sets} applied to $\varphi(A)$ gives
+\[
+C_0\ln(1+|A|)\le\int_0^1|F_A(\gamma_M(t))|\dd t\le\int_0^1P(\gamma_M(t))\dd t+\eta=\int_{\T^n}P\dd x+\eta\le\|A\|+2\eta .
+\]
+Let $\eta\to0$. For the second claim, put $M'=\lfloor2\lambda r/\sqrt n\rfloor\ge1$. The cube $\lambda x_0+b+[-\lambda r/\sqrt n,\lambda r/\sqrt n]^n$ lies in $\lambda\bar B(x_0,r)+b$, and each of its edges has length $2\lambda r/\sqrt n$, so it contains $M'^n$ points of $\Z^n$ by Lemma~\ref{lem:count}(a) below. Hence $\|\Z^n\cap(\lambda W+b)\|\ge C_0\ln(1+M'^n)\ge nC_0\ln M'$.
+\end{proof}
+
+\subsection{Counting and summation}
+
+\begin{lemma}\label{lem:count}
+\begin{enumerate}[label=(\alph*)]
+\item For real $\alpha$ and $\ell\ge0$ the closed interval $[\alpha,\alpha+\ell]$ contains the $\lfloor\ell\rfloor$ consecutive integers $\lceil\alpha\rceil,\dots,\lceil\alpha\rceil+\lfloor\ell\rfloor-1$. Every interval of length $\ell\ge0$, open, closed or half-open, contains at least $\ell-1$ integers.
+\item Let $\xi\in\Z^2$ be primitive and $m\in\Z$, and put $\tau=(-\xi_2,\xi_1)$. Then $\{k\in\Z^2:\xi\cdot k=m\}=k_m+\Z\tau$ for some $k_m\in\Z^2$, and $|\tau|=|\xi|$. Consequently every segment of length $\ell$, open, closed or half-open, contained in the line $\{y\in\R^2:\xi\cdot y=m\}$ contains at least $\ell/|\xi|-1$ points of $\Z^2$.
+\item Let $i_0\ge1$ and $I\ge i_0+1$ be integers and let $g\colon[i_0,I]\to[0,\infty)$ be nondecreasing. Then
+\[
+\sum_{i=i_0+1}^{I}\frac{g(i)}{i+1}\ge\frac13\int_{i_0}^{I}\frac{g(t)}{t}\dd t .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $\lceil\alpha\rceil\ge\alpha$ and $\lceil\alpha\rceil+\lfloor\ell\rfloor-1<\alpha+1+\ell-1=\alpha+\ell$. For the second claim we may assume $\ell\ge1$; an interval with endpoints $\beta<\beta+\ell$ contains the integers $\lfloor\beta\rfloor+1,\dots,\lfloor\beta\rfloor+\lceil\ell\rceil-1$, which lie in $(\beta,\beta+\ell)$, and $\lceil\ell\rceil-1\ge\ell-1$.
+(b) Since $\gcd(\xi_1,\xi_2)=1$, B\'ezout's identity gives $k_m$ with $\xi\cdot k_m=m$. If $d\in\Z^2$ and $\xi\cdot d=0$, then $\xi_1d_1=-\xi_2d_2$; if $\xi_1\ne0$, then $\xi_1$ divides $d_2$ (because $\gcd(\xi_1,\xi_2)=1$), say $d_2=\xi_1t$, and then $d_1=-\xi_2t$, so $d=t\tau$; if $\xi_1=0$, then $\xi_2=\pm1$, $d_2=0$ and $d=(d_1,0)\in\Z\tau$. A segment of length $\ell$ on the line corresponds, under $\theta\mapsto k_m+\theta\tau$, to an interval of $\theta$ of length $\ell/|\tau|=\ell/|\xi|$; apply (a).
+(c) For $i_0+1\le i\le I$ and $t\in[i-1,i]$ we have $t\ge i_0\ge1$, $g(i)\ge g(t)$ and $i+1\le t+2\le3t$. Hence $g(i)/(i+1)\ge\frac13\int_{i-1}^{i}g(t)\dd t/t$; sum over $i$.
+\end{proof}
+
+\subsection{Restriction to cosets}
+
+\begin{lemma}[coset restriction]\label{lem:coset}
+Let $\Gamma\subset\Z^n$ be a subgroup of finite index $q$, let $a\in\Z^n$, and let $f=\sum_kc_ke(k\cdot x)$ be a trigonometric polynomial. Then
+\[
+\Big\|\sum_{k\in a+\Gamma}c_ke(k\cdot x)\Big\|_1\le\|f\|_1;\qquad\text{in particular}\qquad\|A\cap(a+\Gamma)\|\le\|A\|
+\]
+for every finite $A\subset\Z^n$. Moreover, for every integer $q'\ge1$ and finite $A\subset\Z^n$,
+\[
+\|A\cap(a+q'\Z^n)\|=\|\{k\in\Z^n:a+q'k\in A\}\|,
+\]
+so that $\|\Z^n\cap X\|\ge\|\Z^n\cap q'^{-1}(X-a)\|$ for every $X\subset\R^n$ with $\Z^n\cap X$ finite.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma^*=\{\theta\in\R^n:k\cdot\theta\in\Z\text{ for all }k\in\Gamma\}$. Then $\Z^n\subset\Gamma^*$, the group $\Gamma^*/\Z^n$ has $q$ elements, and the functions $k\mapsto e(k\cdot\theta)$, $\theta\in\Gamma^*/\Z^n$, are the characters of the finite group $\Z^n/\Gamma$. By orthogonality of characters, $\one_{a+\Gamma}(k)=q^{-1}\sum_{\theta\in\Gamma^*/\Z^n}e((k-a)\cdot\theta)$, hence
+\[
+\sum_{k\in a+\Gamma}c_ke(k\cdot x)=\frac1q\sum_{\theta\in\Gamma^*/\Z^n}e(-a\cdot\theta)f(x+\theta),
+\]
+and the inequality follows from the triangle inequality and the translation invariance of $dx$. For the identity, let $B=\{k:a+q'k\in A\}$; then $A\cap(a+q'\Z^n)=a+q'B$, and Lemma~\ref{lem:elem}(e) applies. The last claim is the case $A=\Z^n\cap X$, $\Gamma=q'\Z^n$, since $a+q'k\in X$ if and only if $k\in q'^{-1}(X-a)$.
+\end{proof}
+
+\section{The lattice reformulation}\label{sec:lattice}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+(i) Let $b'\in\R^n$, let $\lambda$ be as stated, and put $\Lambda=\Z^n\cap(\lambda W+b')$, $\ell=2\lambda r/\sqrt n$, $M=\lfloor\ell\rfloor$. Let $b\in\Z^n$ be the vector with coordinates $b_j=\lceil\lambda x_{0,j}+b'_j-\lambda r/\sqrt n\rceil$. The cube $\lambda x_0+b'+[-\lambda r/\sqrt n,\lambda r/\sqrt n]^n$ lies in $\lambda\bar B(x_0,r)+b'\subset\lambda W+b'$, so Lemma~\ref{lem:count}(a) gives $b+Q_M\subset\Lambda$. This cube also lies in $\lambda[-D,D]^n+b'$, so $b\in\lambda[-D,D]^n+b'+[0,1)^n$, while $\Lambda\subset\lambda[-D,D]^n+b'$. Hence $\Lambda-b\subset[-2\lambda D-1,2\lambda D+1]^n$. Since $\max\{1,n/r^2\}\ge\sqrt n/r$, we have $\lambda\ge\sqrt n/r$, so $M\ge\ell-1\ge\lambda r/\sqrt n\ge1$, and therefore
+\[
+CM\ge\frac{3D\sqrt n}{r}\cdot\frac{\lambda r}{\sqrt n}=3\lambda D\ge2\lambda D+1,
+\]
+because $\lambda D\ge\lambda r\ge\sqrt n\ge1$. Thus $Q_M\subset\Lambda-b\subset[-CM,CM]^n$. Moreover $M\ge\lambda r/\sqrt n\ge N_0(C)$. By Lemma~\ref{lem:elem}(b) and $\QS$,
+\[
+\|\Lambda\|=\|\Lambda-b\|\ge c(C)\ln^nM\ge c(C)\ln^n\frac{\lambda r}{\sqrt n}\ge2^{-n}c(C)\ln^n\lambda,
+\]
+where the last step uses $\lambda r/\sqrt n\ge\lambda^{1/2}\ge1$, which holds because $\lambda\ge n/r^2$ and $\lambda\ge1$.
+
+(ii) Suppose $\QS$ fails for $C\ge1$: for every $\eta>0$ and every $N_0$ there are an integer $N\ge N_0$ and a set $R$ with $Q_N\subset R\subset[-CN,CN]^n$ and $\|R\|<\eta\ln^nN$. We choose primes $p_1<p_2<\cdots$ and sets $R_i$ inductively. Given $p_{i-1}$ (with $p_0=1$), take $N\ge\max\{4,2p_{i-1}+1\}$ and $R$ as above with $\eta=2^{-n}/i$, and let $p_i$ be a prime with $N/2<p_i\le N$ (Bertrand's postulate applied to $\lfloor N/2\rfloor$). Then $p_i>p_{i-1}$, $Q_{p_i}\subset Q_N\subset R$, $R\subset[-CN,CN]^n\subset[-2Cp_i,2Cp_i]^n$, and, as $\ln N\le\ln2+\ln p_i\le2\ln p_i$,
+\[
+\|R\|<\frac{2^{-n}}i\ln^nN\le\frac1i\ln^np_i .
+\]
+Put $R_i=R$. Thus $Q_{p_i}\subset R_i\subset[-2Cp_i,2Cp_i]^n$ and $\|R_i\|<i^{-1}\ln^np_i$. Let
+\[
+Z=\bigcup_{i\ge1}\{k/p_i:\ k\in R_i\setminus p_i\Z^n\},\qquad W=[0,1)^n\cup Z .
+\]
+Then $Z\subset\Q^n\cap[-2C,2C]^n$ is countable, $W$ is Borel, $W\setminus[0,1)^n$ is a null set, and $W$ contains $\bar B((\frac12,\dots,\frac12),\frac13)\subset[0,1)^n$. Fix $i$. A point $k\in\Z^n$ lies in $p_i[0,1)^n$ if and only if $k\in Q_{p_i}$. If $k=p_ik'/p_j$ with $j\ne i$ and $k'\in R_j\setminus p_j\Z^n$, then $p_jk=p_ik'$, and since $\gcd(p_i,p_j)=1$, $p_j$ divides every coordinate of $k'$, a contradiction. Hence $\Z^n\cap p_iZ=R_i\setminus p_i\Z^n$ and
+\[
+\Lambda_{p_i}(W)=Q_{p_i}\cup(R_i\setminus p_i\Z^n)=R_i\setminus E_i,\qquad E_i=(R_i\cap p_i\Z^n)\setminus Q_{p_i},
+\]
+where we used $Q_{p_i}\subset R_i$. Since $|E_i|\le|p_i\Z^n\cap[-2Cp_i,2Cp_i]^n|\le(4C+1)^n$, the triangle inequality gives
+\[
+L_{p_i}(W)\le\|R_i\|+|E_i|<i^{-1}\ln^np_i+(4C+1)^n,
+\]
+so $L_{p_i}(W)/\ln^np_i\to0$.
+
+(iii) (a$'$)$\Rightarrow$(a) is the case $b=0$, $\lambda=N$. (b)$\Rightarrow$(a$'$): if $W$ is bounded and contains a ball of radius $2r>0$, then it contains a closed ball $\bar B(x_0,r)$ and lies in $[-D,D]^n$ for some $D\ge r$; apply (i) with $C=3D\sqrt n/r$. (a)$\Rightarrow$(b) follows from (ii).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:descent}]
+Assume $\QS$ and fix $C\ge1$. Let $N\ge\max\{N_0(C),3\}$ be an integer and let $R$ satisfy $Q^{(n-1)}_N\subset R\subset[-CN,CN]^{n-1}$. Then $R'=R\times\{0,\dots,N-1\}$ satisfies $Q^{(n)}_N\subset R'\subset[-CN,CN]^n$, and by Lemma~\ref{lem:elem}(d),(f),
+\[
+c(C)\ln^nN\le\|R'\|=\|R\|\,\|\{0,\dots,N-1\}\|\le\|R\|(1+\ln N)\le2\|R\|\ln N,
+\]
+because $\ln N\ge\ln3>1$. So $(\mathrm Q^*_{n-1})$ holds with $c(C)/2$ and $\max\{N_0(C),3\}$. The second statement follows from Theorem~\ref{thm:lattice}(iii). It can also be seen directly: if $W'\subset\R^{n-1}$ is bounded and contains $\bar B(x',r)$, then $W'\times[0,1)$ contains $\bar B((x',\frac12),\min\{r,\frac13\})$, and $L_N(W'\times[0,1))=L_N(W')\,\|\{0,\dots,N-1\}\|\le L_N(W')(1+\ln N)$, so $L_{N_j}(W')=o(\ln^{n-1}N_j)$ implies $L_{N_j}(W'\times[0,1))=o(\ln^nN_j)$.
+\end{proof}
+
+\begin{remark}\label{rem:lattice}
+(a) For every finite $R\supset Q_N$ the set $W_R=[0,1)^n\cup N^{-1}R$ satisfies $\Lambda_N(W_R)=R$ and differs from $[0,1)^n$ by a null set; so does the set $W$ of Theorem~\ref{thm:lattice}(ii). Hence an argument that sees $W$ only up to null sets (for instance through the Fourier transform of $\one_{NW}$) and proves Conjecture~\ref{conj:C} would also prove $\|R\|\ge c\ln^nN$ for all large $N$ and all finite $R\supset Q_N$, with $c$ independent of $R$. This is stronger than $\QS$ for every $C$.
+(b) The construction does not produce closed sets: the closure of $Z$ may contain many more rational points. Whether Conjecture~\ref{conj:C} for closed sets, or for domains, is equivalent to the general case is not settled here (Problem~\ref{prob:closed}).
+(c) The proof ties the constant $C$ in $\QS$ to the ratio $D/r$ for $W$: $\QS$ for some $C\ge3D\sqrt n/r$ gives the conjecture for $W$, and a failure of $\QS$ for $C$ gives a counterexample in $[-2C,2C]^n$ containing a ball of radius $\frac13$. The statement $\QS$ for a fixed $C$ becomes stronger as $C$ grows.
+\end{remark}
+
+\section{Yudin's decomposition}\label{sec:yudin}
+
+For $n\ge1$ and $\rho>0$ let
+\[
+\phi_n(\rho)=\inf\{\|\Z^n\cap K\|:\ K\subset\R^n\text{ bounded and convex, }K\supset\bar B(x,\rho)\text{ for some }x\}.
+\]
+Recall $a_n=C_0^n/(6^{n-1}n!)$ and $b_n=64^{n-1}$; thus $a_1=C_0$, $b_1=1$, $a_n=C_0a_{n-1}/(6n)$ and $b_n=64b_{n-1}$.
+
+\begin{proposition}[Yudin {\cite{Yu}}; uniform form {\cite[(1.10)]{DEKL}}]\label{prop:yudin}
+For $\rho\ge1$, $\phi_1(\rho)\ge C_0\ln(1+\rho)$. For every $n\ge1$ and $\rho\ge b_n$, $\phi_n(\rho)\ge a_n\ln^n(\rho/b_n)$.
+\end{proposition}
+
+The proof is by induction on $n$, through the following lemma, which we also use for Theorem~\ref{thm:slab}.
+
+\begin{lemma}\label{lem:yudin-step}
+Let $n\ge2$ and suppose that $\phi_{n-1}(\rho')\ge a_{n-1}\ln^{n-1}(\rho'/b_{n-1})$ for all $\rho'\ge b_{n-1}$. Let $K\subset\R^n$ be bounded and convex with $\bar B(x_0,\rho)\subset K$, $\rho\ge b_n$, and put $u=\inf_{x\in K}x_1$. Let $A\subset\Z^n$ be finite, and suppose that $k_1\ge u$ for every $k\in A$ and that $A_m=\Z^{n-1}\cap K_m$ for every integer $m<x_{0,1}$. Then $\|A\|\ge a_n\ln^n(\rho/b_n)$.
+\end{lemma}
+
+\begin{proof}
+Choose $w\in K$ with $w_1<u+\frac12$ and put $D'=x_{0,1}-w_1$. As $x_0-\rho e_1\in K$, we have $u\le x_{0,1}-\rho$, so $D'>\rho-\frac12\ge\frac\rho2$; in particular $D'\ge32$, since $\rho\ge b_n\ge64$.
+
+\emph{Sections.} For $0\le s\le D'$ the section $K_{w_1+s}$ contains a closed $(n-1)$-dimensional ball of radius $\rho s/D'$. Indeed, with $\theta=s/D'\in[0,1]$, the points $(1-\theta)w+\theta z$ with $z\in\bar B(x_0,\rho)$ and $z_1=x_{0,1}$ lie in $K$ by convexity, have first coordinate $w_1+s$, and form an $(n-1)$-dimensional ball of radius $\theta\rho$.
+
+\emph{Levels.} By hypothesis $A_m=\emptyset$ for integers $m<u$. Let $m_0=\lceil u\rceil$. By Lemma~\ref{lem:levels},
+\[
+\|A\|\ge C_0\sum_{i\ge0}\frac{\|A_{m_0+i}\|}{i+1}.
+\]
+For $m=m_0+i$ put $s=m-w_1$. Since $w_1-\frac12<u\le m_0<u+1\le w_1+1$, we have $i-\frac12<s<i+1$. If $1\le i\le D'-1$, then $s<D'$, so $m<x_{0,1}$ and $A_m=\Z^{n-1}\cap K_m$, and $K_m$ contains a ball of radius $\rho s/D'\ge\rho(i-\frac12)/D'\ge\rho i/(2D')$. As $K_m$ is bounded and convex, $\|A_m\|\ge\phi_{n-1}(\rho i/(2D'))$. Hence
+\begin{equation}\label{eq:yudin-sum}
+\|A\|\ge C_0\sum_{1\le i\le D'-1}\frac{\phi_{n-1}(\rho i/(2D'))}{i+1}.
+\end{equation}
+
+\emph{Summation.} Let $i_0=\lceil2b_{n-1}D'/\rho\rceil\ge1$, $I=\lfloor D'\rfloor-1$ and $g(t)=\ln^{n-1}\frac{\rho t}{2D'b_{n-1}}$; $g$ is nonnegative and nondecreasing on $[i_0,\infty)$. For $i\ge i_0$ we have $\rho i/(2D')\ge b_{n-1}$, so the hypothesis gives $\phi_{n-1}(\rho i/(2D'))\ge a_{n-1}g(i)$. Since $D'\ge32$ and $\rho\ge64b_{n-1}$, we have $I\ge D'-2\ge D'/2$ and $i_0+1\le\frac{2b_{n-1}D'}\rho+2\le\frac{D'}{32}+2\le D'-2\le I$. By \eqref{eq:yudin-sum}, keeping only $i_0+1\le i\le I$, and Lemma~\ref{lem:count}(c),
+\[
+\|A\|\ge\frac{C_0a_{n-1}}3\int_{i_0}^I\frac{g(t)}t\dd t=\frac{C_0a_{n-1}}{3n}\Big[\ln^n\frac{\rho I}{2D'b_{n-1}}-\ln^n\frac{\rho i_0}{2D'b_{n-1}}\Big].
+\]
+Here $1\le\frac{\rho i_0}{2D'b_{n-1}}<1+\frac\rho{2D'b_{n-1}}\le2$, because $\rho<2D'$ and $b_{n-1}\ge1$. Also $\frac{\rho I}{2D'b_{n-1}}\ge\frac\rho{4b_{n-1}}=\frac{16\rho}{b_n}\ge16$. For $x\ge16$ we have $\ln x\ge4\ln2$, so $\ln^n2\le\frac12\ln^nx$. Therefore the bracket is at least $\frac12\ln^n\frac\rho{4b_{n-1}}\ge\frac12\ln^n\frac\rho{b_n}$, and $\|A\|\ge\frac{C_0a_{n-1}}{6n}\ln^n\frac\rho{b_n}=a_n\ln^n\frac\rho{b_n}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:yudin}]
+For $n=1$, a bounded convex $K\subset\R$ containing $[x-\rho,x+\rho]$, $\rho\ge1$, contains at least $\lfloor2\rho\rfloor\ge\rho$ integers (Lemma~\ref{lem:count}(a)), so $\|\Z\cap K\|\ge C_0\ln(1+\rho)\ge a_1\ln(\rho/b_1)$ by \eqref{eq:mps-sets}. For $n\ge2$, assume the claim in dimension $n-1$ and apply Lemma~\ref{lem:yudin-step} with $A=\Z^n\cap K$; its hypotheses hold because $k_1\ge u$ for $k\in K$, and $(\Z^n\cap K)_m=\Z^{n-1}\cap K_m$.
+\end{proof}
+
+\begin{corollary}[Yudin's lower bound, uniform form]\label{cor:yudin}
+Let $W\subset\R^n$ be bounded and convex and contain a closed ball of radius $r>0$. Then for every real $\lambda\ge b_n/r$ and every $b\in\R^n$,
+\[
+\|\Z^n\cap(\lambda W+b)\|\ge a_n\ln^n\frac{\lambda r}{b_n}.
+\]
+The order is sharp: for $K=[-\rho,\rho]^n$, $\rho\ge0$, Lemma~\ref{lem:elem}(b),(f) give $\|\Z^n\cap K\|\le(1+\ln(2\lfloor\rho\rfloor+1))^n$.
+\end{corollary}
+
+\begin{proof}
+$\lambda W+b$ is bounded and convex and contains a closed ball of radius $\lambda r\ge b_n$; apply Proposition~\ref{prop:yudin}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slab}]
+Let $\lambda\ge b_n/\rho_1$, $b\in\R^n$, $\Lambda=\Z^n\cap(\lambda W+b)$ and $A=U\Lambda$; then $\|A\|=\|\Lambda\|$ by Lemma~\ref{lem:elem}(c). The first coordinate of $Ux$ is $\xi\cdot x$. Let $K=\lambda UW_-+Ub$; it is bounded and convex. If $|y-Ux_1|\le r_1/\|U^{-1}\|$, then $|U^{-1}y-x_1|\le r_1$, so $U\bar B(x_1,r_1)\supset\bar B(Ux_1,\rho_1)$ and $K\supset\bar B(x_0,\lambda\rho_1)$ with $x_0=\lambda Ux_1+Ub$, where $\lambda\rho_1\ge b_n$. Since $W_-$ contains every point of $W$ at which $\xi\cdot x<u_-+s_0$, we have $\inf_{W_-}\xi\cdot x=u_-$ and $u:=\inf_{x\in K}x_1=\lambda u_-+\xi\cdot b$. Every $k\in A$ is of the form $k=U(\lambda x+b)$ with $x\in W$, so $k_1=\lambda\xi\cdot x+\xi\cdot b\ge u$. Let $m<x_{0,1}=\lambda\xi\cdot x_1+\xi\cdot b$ be an integer and $y\in\Z^{n-1}$. Then $(m,y)\in A$ if and only if $(m,y)=U(\lambda x+b)$ for some $x\in W$; for such $x$, $\xi\cdot x=(m-\xi\cdot b)/\lambda<\xi\cdot x_1<u_-+s_0$, so $x\in W_-$. Hence $(m,y)\in A$ if and only if $(m,y)\in K$, that is, $A_m=\Z^{n-1}\cap K_m$. By Proposition~\ref{prop:yudin} in dimension $n-1$, Lemma~\ref{lem:yudin-step} applies (with $\rho=\lambda\rho_1$) and gives $\|\Lambda\|=\|A\|\ge a_n\ln^n(\lambda\rho_1/b_n)$.
+
+For the last claim, let $\lambda\ge\max\{1,(b_n/\rho_1)^{1/(1-2^{-1/n})}\}$. Then $\lambda\ge b_n/\rho_1$ (if $b_n/\rho_1\ge1$ this follows from $1/(1-2^{-1/n})\ge1$), and $\lambda^{1-2^{-1/n}}\ge b_n/\rho_1$, that is, $\lambda\rho_1/b_n\ge\lambda^{2^{-1/n}}$. Hence $\ln^n(\lambda\rho_1/b_n)\ge\frac12\ln^n\lambda$.
+\end{proof}
+
+\section{A fat extreme point in the plane}\label{sec:fat}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fat}]
+Since $W$ contains segments, it is nonempty and $u_-$ is finite. Let $\lambda\ge\lambda_0$, $b\in\R^2$, $\Lambda=\Z^2\cap(\lambda W+b)$ (a finite set), and $\Lambda^{(m)}=\{k\in\Lambda:\xi\cdot k=m\}$ for $m\in\Z$.
+
+\emph{Step 1: reduction to fibres.} Let $U\in\GL_2(\Z)$ have first row $\xi$ (Lemma~\ref{lem:elem}(c)). Then $\|\Lambda\|=\|U\Lambda\|$, and the fibre $(U\Lambda)_m\subset\Z$ is the image of $\Lambda^{(m)}$ under the injective map $k\mapsto(Uk)_2$. By \eqref{eq:mps-sets}, $\|(U\Lambda)_m\|\ge C_0\ln(1+|\Lambda^{(m)}|)$. Put $\mu=\lambda u_-+\xi\cdot b$. Every $k\in\Lambda$ is $k=\lambda x+b$ with $x\in W$, so $\xi\cdot k\ge\mu$, and $(U\Lambda)_m=\emptyset$ for $m<\mu$. Lemma~\ref{lem:levels} with $m_0=\lceil\mu\rceil$ gives
+\begin{equation}\label{eq:fat-sum}
+\|\Lambda\|\ge C_0^2\sum_{i\ge0}\frac{\ln(1+|\Lambda^{(m_0+i)}|)}{i+1}.
+\end{equation}
+
+\emph{Step 2: counting one fibre.} Let $m=m_0+i$ and $s=(m-\mu)/\lambda$; since $0\le m_0-\mu<1$, we have $i/\lambda\le s<(i+1)/\lambda$. A point $k\in\Z^2$ with $\xi\cdot k=m$ lies in $\lambda W+b$ if and only if $x=(k-b)/\lambda\in W$, and then $\xi\cdot x=u_-+s$. Thus $\Lambda^{(m)}=\Z^2\cap(\lambda(W\cap\{\xi\cdot x=u_-+s\})+b)$. Suppose $i\ge1$ and $i+1\le s_0\lambda$. Then $0<s<s_0$, so by (H) the set $W\cap\{\xi\cdot x=u_-+s\}$ contains a segment $\sigma$ of length at least $\kappa s^\gamma$, and $\lambda\sigma+b$ is a segment of length at least $\lambda\kappa s^\gamma\ge\kappa\lambda^{1-\gamma}i^\gamma$ on the line $\{y:\xi\cdot y=m\}$. By Lemma~\ref{lem:count}(b),
+\begin{equation}\label{eq:fat-count}
+1+|\Lambda^{(m)}|\ge y_i:=\frac{\kappa\lambda^{1-\gamma}i^\gamma}{|\xi|}=\Big(\frac i{i_*}\Big)^\gamma,\qquad i_*:=\Big(\frac{|\xi|}\kappa\Big)^{1/\gamma}\lambda^{1-1/\gamma}.
+\end{equation}
+Since $|\xi|\ge1\ge\kappa$ and $\lambda\ge1$, we have $i_*\ge1$. Only the cardinality of $\Lambda^{(m)}$ is used; the fibre may be an arbitrary finite subset of the line.
+
+\emph{Step 3: summation.} Let $i_1=\lceil i_*\rceil$, so $1\le i_1\le i_*+1\le2i_*$, and $I=\lfloor s_0\lambda\rfloor-1$. We show below that $I\ge i_1+1$. For $i_1\le i\le I$ we have $i\ge1$ and $i+1\le s_0\lambda$, so \eqref{eq:fat-count} gives $\ln(1+|\Lambda^{(m_0+i)}|)\ge\gamma\ln(i/i_*)\ge0$. Dropping the other (nonnegative) terms of \eqref{eq:fat-sum} and applying Lemma~\ref{lem:count}(c) with $i_0=i_1$ and $g(t)=\gamma\ln(t/i_*)$,
+\[
+\|\Lambda\|\ge C_0^2\gamma\sum_{i=i_1+1}^I\frac{\ln(i/i_*)}{i+1}\ge\frac{C_0^2\gamma}3\int_{i_1}^I\ln\frac t{i_*}\frac{dt}t=\frac{C_0^2\gamma}6\Big[\ln^2\frac I{i_*}-\ln^2\frac{i_1}{i_*}\Big]\ge\frac{C_0^2\gamma}6\Big[\ln^2\frac I{i_*}-\ln^22\Big].
+\]
+
+\emph{Step 4: thresholds.} Put $X=2^\gamma|\xi|/(\kappa s_0^\gamma)$, so that $\lambda\ge X^2$. As $\kappa\le1\le|\xi|$ and $s_0\le1\le\gamma$, $X\ge(2/s_0)^\gamma\ge2/s_0$, hence $\lambda\ge4/s_0^2\ge4/s_0$, that is, $s_0\lambda\ge4$, and $I\ge s_0\lambda-2\ge s_0\lambda/2$. Then
+\[
+\frac I{i_*}\ge\frac{s_0\lambda/2}{(|\xi|/\kappa)^{1/\gamma}\lambda^{1-1/\gamma}}=\Big(\frac{\lambda\kappa s_0^\gamma}{2^\gamma|\xi|}\Big)^{1/\gamma}=\Big(\frac\lambda X\Big)^{1/\gamma}\ge\lambda^{1/(2\gamma)},
+\]
+because $X\le\lambda^{1/2}$. As $\lambda\ge9^\gamma$, $I/i_*\ge3$, so $I\ge3i_*\ge i_*+2\ge i_1+1$, as claimed. Moreover $\ln(I/i_*)\ge\frac1{2\gamma}\ln\lambda$ and $\ln\lambda\ge2\gamma\ln3$; since $\ln^23\ge2\ln^22$, we get $\ln^22\le\ln^2\lambda/(8\gamma^2)$. Therefore
+\[
+\|\Lambda\|\ge\frac{C_0^2\gamma}6\Big[\frac{\ln^2\lambda}{4\gamma^2}-\frac{\ln^2\lambda}{8\gamma^2}\Big]=\frac{C_0^2}{48\gamma}\ln^2\lambda. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The proof uses dimension two in one place: every finite subset of a lattice line has norm at least $C_0\ln(1+\text{its cardinality})$, by \eqref{eq:mps-sets}. In dimension $n\ge3$ the fibres are arbitrary finite subsets of $\Z^{n-1}$, and a lower bound of order $\ln^{n-1}$ for them is itself of the type of Conjecture~\ref{conj:C} (compare Problem~\ref{prob:higher}).
+\end{remark}
+
+For Corollary~\ref{cor:classes} we use a lemma on sectors. For $\xi\in\R^2\setminus\{0\}$ let $\hat\xi=\xi/|\xi|$ and let $\hat\xi^\perp$ be $\hat\xi$ rotated by $+\pi/2$. An \emph{open sector} with vertex $x^*$, radius $\rho>0$, axis angle $\psi_0\in(-\pi,\pi]$ and half-angle $\alpha\in(0,\pi/2]$ is the set
+\[
+\Sigma=\{x^*+t(\cos\psi\,\hat\xi+\sin\psi\,\hat\xi^\perp):\ 0<t<\rho,\ |\psi-\psi_0|<\alpha\}.
+\]
+
+\begin{lemma}[sector lemma]\label{lem:sector}
+Let $\xi\in\R^2\setminus\{0\}$ and let $\Sigma$ be an open sector as above with $\Sigma\subset\{y:\xi\cdot(y-x^*)\ge0\}$. Then for every $s\in(0,|\xi|\rho\sin(\alpha/2))$ the set $\Sigma\cap\{y:\xi\cdot(y-x^*)=s\}$ contains an open segment of length at least $\alpha s/|\xi|$.
+\end{lemma}
+
+\begin{proof}
+First, $|\psi_0|\le\pi/2-\alpha$. Otherwise, say $\psi_0>\pi/2-\alpha$ (the case $\psi_0<-(\pi/2-\alpha)$ is symmetric), pick $\psi$ with $\max\{\pi/2,\psi_0-\alpha\}<\psi<\psi_0+\alpha$. Then $\pi/2<\psi<3\pi/2$, so $\cos\psi<0$, and $y=x^*+\frac\rho2(\cos\psi\,\hat\xi+\sin\psi\,\hat\xi^\perp)\in\Sigma$ has $\xi\cdot(y-x^*)=\frac\rho2|\xi|\cos\psi<0$, a contradiction. Hence every $\psi$ with $|\psi-\psi_0|<\alpha/2$ satisfies $|\psi|<\pi/2-\alpha/2$ and $\cos\psi>\sin(\alpha/2)$. Put $t=s/|\xi|<\rho\sin(\alpha/2)$. For such $\psi$ the point $y_\psi=x^*+t\hat\xi+t\tan\psi\,\hat\xi^\perp=x^*+\frac t{\cos\psi}(\cos\psi\,\hat\xi+\sin\psi\,\hat\xi^\perp)$ lies in $\Sigma$, because $0<t/\cos\psi<\rho$, and $\xi\cdot(y_\psi-x^*)=|\xi|t=s$. As $\psi$ runs over $(\psi_0-\alpha/2,\psi_0+\alpha/2)\subset(-\pi/2,\pi/2)$, $t\tan\psi$ runs over an open interval of length $t(\tan(\psi_0+\alpha/2)-\tan(\psi_0-\alpha/2))\ge t\alpha$, by the mean value theorem and $\tan'\ge1$. The points $y_\psi$ form an open segment of this length.
+\end{proof}
+
+\begin{definition}[Lipschitz domain]\label{def:lip}
+A bounded open set $\Omega\subset\R^2$ is a \emph{Lipschitz domain} if every $p\in\partial\Omega$ has an open neighbourhood $V$ and orthonormal coordinates $(y_1,y_2)$ (obtained from the standard ones by a rigid motion) in which $\Omega\cap V=\{y\in V:y_2>\varphi(y_1)\}$ for some function $\varphi$ with Lipschitz constant at most some $M\ge0$.
+\end{definition}
+
+This is the usual definition (see \cite[Definition~1.2.1.1]{Gr}, where the inequality is written $y_2<\varphi(y_1)$; reflect the second coordinate).
+
+\begin{proof}[Proof of Corollary~\ref{cor:classes}]
+By Theorem~\ref{thm:fat} it suffices to verify (H); in (a)--(c) let $\xi\in\Z^2$ be any primitive vector and $u_-=\inf_W\xi\cdot x$.
+
+(a) Put $d=\xi\cdot x_0-u_-$. As $x_0-r\hat\xi\in W$, $d\ge r|\xi|$. Let $0<s\le\min\{1,d/2\}$ and pick $w\in W$ with $\xi\cdot w<u_-+s/2$. The segment $\sigma=\{z\in\bar B(x_0,r):\xi\cdot z=\xi\cdot x_0\}$ has length $2r$. For $z\in\sigma$, $W$ is star-shaped with respect to $z$, so the segment $[z,w]$ lies in $W$; hence $\{(1-\theta)w+\theta z:z\in\sigma\}\subset W$ for every $\theta\in[0,1]$. Let
+\[
+\theta=\frac{u_-+s-\xi\cdot w}{\xi\cdot x_0-\xi\cdot w}.
+\]
+The numerator lies in $(s/2,s]$ and the denominator in $(d-s/2,d]$, so $s/(2d)\le\theta\le s/(d-s/2)\le2/3$. For this $\theta$ the set $\{(1-\theta)w+\theta z:z\in\sigma\}$ is a segment of length $2r\theta\ge rs/d$ on the line $\xi\cdot x=u_-+s$. Hence (H) holds with $\gamma=1$, $\kappa=\min\{1,r/d\}$ and $s_0=\min\{1,d/2\}$.
+
+(b) \emph{A sector at each boundary point.} Let $p\in\partial\Omega$, and let $V$, $(y_1,y_2)$, $\varphi$, $M$ be as in Definition~\ref{def:lip}; in these coordinates $p=(p_1,\varphi(p_1))$. Take $\rho>0$ with $B(p,\rho)\subset V$. If $y=p+v$ with $0<|v|<\rho$ and $v_2>M|v_1|$, then $y\in V$ and $y_2=\varphi(p_1)+v_2>\varphi(p_1)+M|v_1|\ge\varphi(p_1+v_1)$, so $y\in\Omega$. Thus $\Omega$ contains an open sector with vertex $p$, radius $\rho$ and half-angle $\alpha=\arctan(1/M)\in(0,\pi/2]$ (with $\alpha=\pi/2$ if $M=0$).
+
+\emph{(H).} The closure $\bar\Omega$ is compact, so $\xi\cdot x$ attains its minimum over $\bar\Omega$ at some $x^*$. A nonconstant linear function has no local minimum on an open set, so $x^*\notin\Omega$ and $x^*\in\partial\Omega$. Since $\Omega\subset W\subset\bar\Omega$ and $\Omega$ is dense in $\bar\Omega$, $u_-=\xi\cdot x^*$. Let $\Sigma$ be the sector at $x^*$ found above. Then $\Sigma\subset\Omega\subset W\subset\{y:\xi\cdot y\ge u_-\}$, and Lemma~\ref{lem:sector} shows that (H) holds with $\gamma=1$, $\kappa=\min\{1,\alpha/|\xi|\}$ and $s_0=\min\{1,\frac12|\xi|\rho\sin(\alpha/2)\}$.
+
+(c) The minimum $u_-$ of $\xi\cdot x$ over the compact set $W$ is attained at some $x^*$, and $x^*\notin\interior W$, so $x^*\in\partial W$. Write $\partial W=S_1\cup\dots\cup S_K$ with segments $S_j$ (possibly degenerate), and choose $\rho>0$ smaller than $\dist(x^*,S_j)$ for every $j$ with $x^*\notin S_j$. Each $S_j$ containing $x^*$ meets $B(x^*,\rho)$ inside the union of at most two radii $\{x^*+tv:0\le t<\rho\}$, $v$ a unit vector. Hence $\partial W\cap B(x^*,\rho)\subset Y$, where $Y$ is the union of $\{x^*\}$ and finitely many such radii. The set $B(x^*,\rho)\setminus Y$ is a finite union of open sectors with vertex $x^*$ and radius $\rho$ (or the punctured disc). Each of them is connected and disjoint from $\partial W$, hence contained either in $\interior W$ or in $\R^2\setminus W$. Since $W$ is the closure of its interior, $\interior W\cap B(x^*,\rho)$ is a nonempty open set, and $Y$ has empty interior; so $\interior W$ meets, and therefore contains, one of these sectors. It contains an open sub-sector $\Sigma$ with vertex $x^*$, radius $\rho$ and some half-angle $\alpha\in(0,\pi/2]$. As $\Sigma\subset W\subset\{y:\xi\cdot y\ge u_-\}$, Lemma~\ref{lem:sector} gives (H) with $\gamma=1$, $\kappa=\min\{1,\alpha/|\xi|\}$ and $s_0=\min\{1,\frac12|\xi|\rho\sin(\alpha/2)\}$.
+
+(d) On the line $\xi\cdot x=u_-+s$, the coordinate $\tau\cdot x$ is an arclength parameter, so the set $\{x:\xi\cdot x=u_-+s,\ g_1(s)\le\tau\cdot x\le g_2(s)\}$ is a closed segment of length $g_2(s)-g_1(s)\ge\kappa s^\gamma$. Hence (H) holds in the direction $\xi$ with constants $\min\{\kappa,1\}$, $\gamma$ and $\min\{s_0,1\}$.
+\end{proof}
+
+\begin{remark}\label{rem:classes}
+(a) In each case only one extreme point and one lattice direction are used; away from this point $W$ may be arbitrary.
+(b) Every bounded domain whose boundary consists of finitely many disjoint Jordan curves, each a finite union of $C^2$ arcs meeting at interior angles in $(0,2\pi)$, is a Lipschitz domain; so (b) applies to such piecewise-$C^2$ domains without any curvature assumption, and (d) covers extreme points at polynomial cusps. Case (b) also covers Lipschitz domains bounded by polygonal lines with infinitely many corners, to which neither the polygon results nor \cite[Theorem~1.3]{Li} apply.
+(c) In case (d), (H) in other directions may fail. For example, $W=\{x:0<x_1\le1,\ |x_2|\le x_1^2\}\cup([1,2]\times\{0\})$ satisfies (H) in the direction $\xi=(1,0)$ with $\gamma=2$, but not in the direction $(-1,0)$: there $u_-=-2$, and for $0<s<1$ the section $W\cap\{x_1=2-s\}$ is a single point.
+\end{remark}
+
+\section{Protrusions on few hyperplanes}\label{sec:protrusions}
+
+\begin{lemma}[a free residue class]\label{lem:free}
+Let $H_1,\dots,H_p$ be affine hyperplanes in $\R^n$, $p\ge0$, and let $q>p$ be an integer. Then there is $a\in\Z^n$ with $(a+q\Z^n)\cap(H_1\cup\dots\cup H_p)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $\pi_q\colon\Z^n\to(\Z/q\Z)^n$ be reduction modulo $q$. Let $H=\{x:v\cdot x=\beta\}$, $v\ne0$, be one of the hyperplanes. If $H\cap\Z^n=\emptyset$, then $H$ meets no residue class. Otherwise pick $k_0\in H\cap\Z^n$; then $H\cap\Z^n=k_0+L$ with $L=\{k\in\Z^n:v\cdot k=0\}$. The group $L$ is free abelian with a basis $v_1,\dots,v_{r}$; these vectors are linearly independent over $\Q$, hence over $\R$ (the rank of a rational matrix does not depend on the field), and they lie in the $(n-1)$-dimensional space $v^\perp$, so $r\le n-1$. Thus $\pi_q(H\cap\Z^n)=\pi_q(k_0)+\{\sum_ic_i\pi_q(v_i):c_i\in\Z/q\Z\}$ has at most $q^{n-1}$ elements. The $p$ hyperplanes meet at most $pq^{n-1}<q^n$ residue classes. Take $a\in\Z^n$ whose class is not among them; if $a+qk\in H_j$ for some $k\in\Z^n$, then $\pi_q(a)=\pi_q(a+qk)\in\pi_q(H_j\cap\Z^n)$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:protrusions}]
+Let $a$ be given by Lemma~\ref{lem:free} for the $p$ hyperplanes. Points of $\Lambda_N(W)$ outside $NW_0$ lie on these hyperplanes, which $a+q\Z^n$ avoids; and $\Z^n\cap NW_0\subset\Lambda_N(W)$ because $W_0\subset W$. Hence $\Lambda_N(W)\cap(a+q\Z^n)=\Z^n\cap NW_0\cap(a+q\Z^n)$. As $W$ is bounded, $\Lambda_N(W)$ is finite. By Lemma~\ref{lem:coset} (first with $\Gamma=q\Z^n$, then the identity),
+\[
+L_N(W)\ge\|\Lambda_N(W)\cap(a+q\Z^n)\|=\|\{k\in\Z^n:a+qk\in NW_0\}\|=\Big\|\Z^n\cap\Big(\frac NqW_0-\frac aq\Big)\Big\|\ge\Phi\Big(\frac Nq\Big). \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:protrusions}]
+(i) By Corollary~\ref{cor:yudin}, the hypothesis of Theorem~\ref{thm:protrusions} holds with $\Phi(t)=a_n\ln^n(rt/b_n)$ and $t_0=b_n/r$. Apply the theorem with $p=p_N$ and $q=p_N+1$.
+(ii) By Theorem~\ref{thm:fat}, the hypothesis holds with $\Phi(t)=\frac{C_0^2}{48\gamma}\ln^2t$ and $t_0=\lambda_0$. Apply the theorem with $q=p_N+1$.
+(iii) For large $N$, $q=p_N+1\le N^{1-\eps}+1\le2N^{1-\eps}$, so $N/q\ge N^\eps/2$. In case (i), $\ln\frac{rN}{qb_n}\ge\eps\ln N-\ln\frac{2b_n}r\ge2^{-1/n}\eps\ln N$ for large $N$; in particular $rN\ge qb_n$, and (i) gives $L_N(W)\ge\frac{a_n\eps^n}2\ln^nN$. In case (ii), $N/q\ge N^\eps/2\ge\lambda_0$ for large $N$, and $\ln(N/q)\ge\eps\ln N-\ln2\ge0$, so (ii) gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:protrusions}
+(a) \emph{Examples.} Let $W_0$ be a bounded convex set containing a ball (any $n$), or a set as in Corollary~\ref{cor:classes} ($n=2$), and let $W=W_0\cup S$, where $S$ is a bounded subset of the union of $m$ affine hyperplanes. Then $p_N\le m$ for all $N$, and Corollary~\ref{cor:protrusions}(i) or (ii) applies. For $n=2$ and a bounded set $S\subset\bigcup_{j\ge1}\{x:x_2=1/j\}$, a lattice point of $NS$ lies on a line $x_2=N/j$ with $j$ dividing $N$, so $p_N$ is at most the number $d(N)$ of divisors of $N$; as $d(N)\le2\sqrt N\le N^{2/3}$ for $N\ge64$, Corollary~\ref{cor:protrusions}(iii) applies with $\eps=\frac13$.
+(b) No bound on $\|\Z^n\cap NS\|$ is needed. The triangle inequality would give a lower bound for $L_N(W)$ only if this norm were small compared with $\ln^nN$.
+(c) The uniformity of $\Phi$ in the translation $b$ is essential, because the coset restriction produces the non-integer translate $\frac NqW_0-\frac aq$. This is why we need Yudin's theorem in the uniform form of Corollary~\ref{cor:yudin}.
+\end{remark}
+
+\section{The open case}\label{sec:open}
+
+\subsection{Why the methods stop}
+After a unimodular change of variables and possibly a restriction to a coset, all our lower bounds come from Lemma~\ref{lem:levels} in one lattice direction, together with a lower bound for each fibre. Lemma~\ref{lem:levels} weighs the fibre at level $m_0+i$ by $1/(i+1)$. If every fibre has norm $O(\ln\lambda)$, as is the case for sets whose fibres are intervals of length $O(\lambda)$, the sum can be of order $\ln^2\lambda$ only if fibres of norm of order $\ln\lambda$ occur at levels $i\le\lambda^{1-\delta}$, for some fixed $\delta>0$, counted from one of the two extreme levels. Theorem~\ref{thm:fat} and Theorem~\ref{thm:slab} guarantee such fibres near one extreme point; Theorem~\ref{thm:protrusions} removes parts of $W$ that prevent this, provided they lie on few hyperplanes. A protrusion that is two-dimensional, but sub-polynomially thin at its tip, defeats all three.
+
+\subsection{Example O}
+Let $g\colon(0,1]\to(0,\infty)$ be the piecewise linear function with $g(1/j)=\Ee^{-j}$ for every integer $j\ge1$, linear on each interval $[1/(j+1),1/j]$. Let
+\[
+T_1=\{(2-s,y):\ 0<s\le1,\ |y-\tfrac12|\le g(s)\},
+\]
+a cusp with tip $(2,\frac12)$ (not included) and base on the right side of the unit square. Let $\cR(x,y)=(1-y,x)$ be the rotation by $\pi/2$ about $(\frac12,\frac12)$, put $T_{\nu+1}=\cR^\nu(T_1)$ for $\nu=1,2,3$, and
+\[
+W_O=[0,1]^2\cup T_1\cup T_2\cup T_3\cup T_4 .
+\]
+The tips are $P_1=(2,\frac12)$, $P_2=(\frac12,2)$, $P_3=(-1,\frac12)$ and $P_4=(\frac12,-1)$. The boundary of $W_O$ consists of countably many segments and four points, so no boundary arc has nonzero curvature. Let $D=\{x:|x_1-\frac12|+|x_2-\frac12|\le\frac32\}$ be the closed square with vertices $P_1,\dots,P_4$.
+
+\begin{lemma}\label{lem:exampleO}
+\begin{enumerate}[label=(\alph*)]
+\item $g$ is continuous and increasing, $0<g(s)<s$, $g(s)\le2s/\Ee$ and $g(s)\le\Ee^{1-1/s}$ for $0<s\le1$.
+\item $W_O$ lies in the interior of $D$. The closure of $W_O$ meets the boundary of $D$ only at the four tips, which are not in $W_O$.
+\item Let $\xi\in\R^2\setminus\{0\}$, $u_-=\inf_{W_O}\xi\cdot x$ and $C_1=\sqrt2/(1-2/\Ee)$. There is $\delta>0$ such that for $0<s<\delta$ every segment contained in $W_O\cap\{x:\xi\cdot x=u_-+s\}$ has length at most $2\sqrt2\,g(C_1s/|\xi|)\le2\sqrt2\,\Ee\exp(-|\xi|/(C_1s))$. In particular $W_O$ satisfies {\rm(H)} in no direction.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $g$ interpolates the increasing sequence $\Ee^{-j}$ at the decreasing nodes $1/j$, so it is continuous and increasing. On $[1/(j+1),1/j]$ we have $g\le\Ee^{-j}<1/(j+1)\le s$, and $1/s\le j+1$ gives $\Ee^{1-1/s}\ge\Ee^{-j}\ge g(s)$. For $j\ge2$, $\Ee^{-j}\le\frac2{\Ee(j+1)}\le\frac{2s}\Ee$, because $(j+1)\Ee^{1-j}\le3/\Ee<2$; on $[\frac12,1]$, $g$ is linear with $g(\frac12)=\Ee^{-2}\le\frac1\Ee$ and $g(1)=\frac1\Ee\le\frac2\Ee$, so $g(s)\le2s/\Ee$ there as well.
+
+(b) The rotation $\cR$ preserves the $\ell^1$ distance to $(\frac12,\frac12)$. For $(2-s,y)\in T_1$ this distance is $\frac32-s+|y-\frac12|\le\frac32-(1-\frac2\Ee)s<\frac32$ by (a), and on $[0,1]^2$ it is at most $1$. Extending $g$ by $g(0)=0$, the closure of $T_1$ is $\{(2-s,y):0\le s\le1,\ |y-\frac12|\le g(s)\}$, and the same computation shows that its only point on $\partial D$ is $P_1$; similarly for $T_2,T_3,T_4$, while $[0,1]^2$ does not meet $\partial D$.
+
+(c) The tips lie in the closure of $W_O$, which lies in $D=\conv\{P_1,\dots,P_4\}$; hence $u_-=\min_\nu\xi\cdot P_\nu$. Call $P_\nu$ minimizing if $\xi\cdot P_\nu=u_-$; there are one or two minimizing tips, and if two, they are adjacent vertices of $D$. The face $F=D\cap\{\xi\cdot x=u_-\}$ meets the closure of $W_O$ only in minimizing tips, by (b). So the compact set consisting of $[0,1]^2$ and the closures of the $T_\nu$ with non-minimizing tips does not meet $F$, and there is $\delta_1>0$ with $\xi\cdot x\ge u_-+\delta_1$ on it.
+
+Let $P_\nu$ be a minimizing tip. Since $\cR(W_O)=W_O$, $\cR$ permutes the tips cyclically, and $\cR$ is a rotation, we may assume $\nu=1$ after replacing $\xi$ by a rotated vector. The inequalities $\xi\cdot P_1\le\xi\cdot P_3$, $\xi\cdot P_1\le\xi\cdot P_2$ and $\xi\cdot P_1\le\xi\cdot P_4$ read $\xi_1\le0$, $\xi_1\le\xi_2$ and $\xi_1\le-\xi_2$; hence $|\xi_1|\ge|\xi_2|$ and $|\xi_1|\ge|\xi|/\sqrt2$. For $x=(2-s',y)\in T_1$,
+\[
+\xi\cdot x-u_-=|\xi_1|s'+\xi_2(y-\tfrac12)\ge|\xi_1|(s'-g(s'))\ge\Big(1-\frac2\Ee\Big)\frac{|\xi|}{\sqrt2}s'=\frac{|\xi|}{C_1}s'.
+\]
+So if $\xi\cdot x=u_-+s$, then $s'\le C_1s/|\xi|$ and, for $C_1s/|\xi|\le1$, $|y-\frac12|\le g(C_1s/|\xi|)$. In particular such points lie in $B(P_1,2C_1s/|\xi|)$, because $g(t)\le t$.
+
+Let $\delta\le\delta_1$ be so small that $C_1\delta/|\xi|\le1$ and the discs $B(P_\nu,2C_1\delta/|\xi|)$ are pairwise disjoint, and let $0<s<\delta$. Then $W_O\cap\{\xi\cdot x=u_-+s\}$ lies in the union of these discs over the minimizing tips, and a segment contained in it is connected, so it lies in one disc; after the rotation above, in the part of $T_1$ just described. The line $\xi\cdot x=u_-+s$ has unit direction $(-\xi_2,\xi_1)/|\xi|$, whose second coordinate has absolute value $|\xi_1|/|\xi|\ge1/\sqrt2$. A segment of length $\ell$ on it therefore has $y$-extent at least $\ell/\sqrt2$, while the $y$-extent is at most $2g(C_1s/|\xi|)$. Hence $\ell\le2\sqrt2\,g(C_1s/|\xi|)$, and (a) gives the second bound. Since $\exp(-|\xi|/(C_1s))=o(s^\gamma)$ as $s\to0$ for every $\gamma$, (H) fails for every $\xi$.
+\end{proof}
+
+So Theorem~\ref{thm:fat} does not apply to $W_O$ in any direction. Theorem~\ref{thm:slab} does not apply either: for every direction $\xi$ and every $s_0>0$ the set $W_O\cap\{\xi\cdot x<u_-+s_0\}$ is not convex. Indeed, after the rotation used in the proof of Lemma~\ref{lem:exampleO}(c), this set contains the points $(2-s',\frac12+g(s'))$ for all small $s'>0$. The function $g$ is convex on $(0,\frac12]$ and its slope jumps up at each node $1/j$, $j\ge3$, because it interpolates the strictly convex function $\exp(-1/s)$ there. So the midpoint of two such points on either side of a node lies above the graph of $\frac12+g$, hence outside $W_O$, which coincides with $T_1$ near $P_1$. Neither do Yudin's theorem, the polygon bounds or \cite[Theorem~1.3]{Li} apply.
+
+\begin{heuristic}[not a proof]\label{heur:count}
+Let $L=\ln N$ and consider the direction $e_1$. The column of $\Lambda_N(W_O)$ at depth $i$ from the tip $NP_1$ is an interval of about $2Ng(i/N)\approx2N\Ee^{-N/i}$ points. So the nonempty columns begin at depth about $N/L$, and the column of rank $j$ has norm about $L-\frac L{1+jL/N}$. The sum in Theorem~\ref{thm:hanson} is then of order
+\[
+\sum_{j\le N}\frac{L^2/N}{1+jL/N}\asymp L\ln L,
+\]
+and the same count applies from the other tip and in every fixed lattice direction. A restriction to a coset of $q\Z^2$ with $q\le N^{1-\delta}$ leaves $\Z^2\cap(\frac NqW_O-\frac aq)$, a translated dilate of $W_O$ by $\lambda=N/q\ge N^\delta$, for which the same count gives order $\ln\lambda\ln\ln\lambda$. Cutting the cusps where their width is $\delta$ and applying Theorem~\ref{thm:protrusions} to the remaining set does not help: covering the lattice points of the cut tips takes about $\delta N$ lines, so $q\gtrsim\delta N$ and $\lambda=N/q=O(1/\delta)$.
+\end{heuristic}
+
+The triangle inequality does not help either. Each cusp alone has a fat extreme point at its wide end: in the direction $(1,0)$ we have $\inf_{T_1}x_1=1$, and for $0<s\le\frac12$ the section $T_1\cap\{x_1=1+s\}$ is a segment of length $2g(1-s)\ge2g(\frac12)=2\Ee^{-2}$. So $T_1$ satisfies (H) with $\kappa=2\Ee^{-2}$, $\gamma=1$, $s_0=\frac12$, and Theorem~\ref{thm:fat} gives $\|\Z^2\cap NT_\nu\|\ge\frac{C_0^2}{48}\ln^2N$ for $N\ge4\Ee^4$ and each $\nu$; the same holds for $T_\nu\setminus[0,1]^2$. To deduce a lower bound for $L_N(W_O)$ from $L_N([0,1]^2)$ by the triangle inequality, one would need upper bounds for the norms of the cusp parts that are small compared with $L_N([0,1]^2)\le(1+\ln(N+1))^2$; but these norms are at least of the same order, and we have no upper bound for them.
+
+\begin{remark}[where the fibre inequality loses]
+By Theorem~\ref{thm:lattice}, Conjecture~\ref{conj:C} for $n=2$ is equivalent to the following restatement of $(\mathrm Q^*_2)$: for every $C\ge1$ there are $c(C)>0$ and $N_0(C)$ such that $\|A\|\ge c(C)\ln^2N$ whenever $N\ge N_0(C)$, $A\subset\Z^2\cap[-CN,CN]^2$, and $A\supset I\times J$ for some sets $I,J$ of $N$ consecutive integers. (This statement with $C$ follows from $(\mathrm Q^*_2)$ with $2C$ after translating $I\times J$ to $Q_N$, and it contains $(\mathrm Q^*_2)$ with $C$.) In Theorem~\ref{thm:hanson} every column $m\in I$ has norm at least $C_0\ln(N+1)$. But if at least $cN$ nonempty columns lie on each side of $I$, then in both orders every column of $I$ has weight at most $1/(cN)$, and the $N$ columns of $I$ together contribute at most $1/c$ times the largest of their norms. A proof of $(\mathrm Q^*_2)$ must show that many preceding columns cannot cancel the contribution of the block $I\times J$ unless they themselves carry norm of order $\ln^2N$.
+\end{remark}
+
+\begin{remark}[one-sided supersets]\label{rem:onesided}
+The difficulty is two-sided. If $Q^{(n)}_N\subset R\subset\Z_{\ge0}^n$ with $R$ finite, then $\|R\|\ge C_0^nH_N^n\ge C_0^n\ln^n(N+1)$, where $H_N=\sum_{j=1}^N1/j$. Indeed, for $n=1$ this is \eqref{eq:mps-sets}, since $|R|\ge N$. For $n\ge2$, the fibres $R_m$ vanish for $m<0$, and for $0\le m\le N-1$ the fibre $R_m$ satisfies $Q^{(n-1)}_N\subset R_m\subset\Z^{n-1}_{\ge0}$; Lemma~\ref{lem:levels} with $\mu=0$ and induction give $\|R\|\ge C_0\sum_{m=0}^{N-1}C_0^{n-1}H_N^{n-1}/(m+1)=C_0^nH_N^n$.
+\end{remark}
+
+\section{Numerical experiments}\label{sec:numerics}
+
+The computations in this section are evidence only; nothing in the proofs depends on them. The script \texttt{code/example\_o.py} (single-threaded, about ten seconds) reproduces all numbers below; its output is \texttt{code/example\_o.txt}.
+
+\subsection{Method}
+For a finite $A\subset\Z^2\cap[-N,2N]^2$ we approximate $\|A\|$ by the mean of $|F_A|$ over the grid $\{(j_1/M,j_2/M):0\le j_1,j_2<M\}$, computed by the fast Fourier transform, with $M=f\cdot(3N+1)$; the grid factor is $f=8$ for $N\le128$ and $f=4$ for $N=256,384$. For $W_O$ the values with $f=4$ and $f=8$ differ by $0.04\%$ at $N=64$ and $0.02\%$ at $N=128$. As a check, Gauss--Legendre quadrature gives $\|Q_8\|=\|\{0,\dots,7\}\|^2=3.3576$ (Lemma~\ref{lem:elem}(d)), while the grid used below for $Q_8$ gives $3.3550$. We compare three sets: the closed square $[0,1]^2$; $W_O$; and the square with four triangular cusps $\cR^\nu\{(2-s,y):0<s\le1,\ |y-\frac12|\le0.3s\}$, which satisfies (H) in every direction (``linear cusps''; for this set the membership test is done in exact integer arithmetic, since lattice points lie on its boundary). For a finite $A\subset\Z^2$ whose columns $A_m$ are intervals we also compute
+\[
+H(A)=\min\Big\{\sum_{j=1}^J\frac{\|A_{m_j}\|}j,\ \sum_{j=1}^J\frac{\|A_{m_{J+1-j}}\|}j\Big\},
+\]
+where $m_1<\dots<m_J$ are the nonempty columns; by Theorem~\ref{thm:hanson} (and its mirror image) $\|A\|\ge C_0H(A)$. The norms of the intervals are computed by Gauss--Legendre quadrature between consecutive zeros of the Dirichlet kernel.
+
+\subsection{Results}
+Table~\ref{tab:O} lists the results, rounded to two decimals.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$N$ & $L_N$(square) & $L_N(W_O)$ & $L_N$(linear) & $H$(square) & $H(W_O)$ & $H$(linear) & $\ln^2N$ & $L_N(W_O)/\ln^2N$\\
+\midrule
+16 & 4.57 & 8.55 & 8.58 & 7.35 & 6.29 & 6.50 & 7.69 & 1.11\\
+32 & 5.79 & 12.16 & 11.84 & 9.84 & 7.58 & 8.22 & 12.01 & 1.01\\
+64 & 7.19 & 16.49 & 15.96 & 12.76 & 9.01 & 10.14 & 17.30 & 0.95\\
+128 & 8.76 & 22.43 & 20.82 & 16.10 & 10.46 & 12.25 & 23.54 & 0.95\\
+256 & 10.47 & 30.87 & 26.23 & 19.85 & 11.95 & 14.56 & 30.75 & 1.00\\
+384 & 11.55 & 36.94 & 29.59 & 22.22 & 12.83 & 16.01 & 35.41 & 1.04\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Lebesgue constants $L_N$ and fibre sums $H$ in the direction $e_1$ for the closed square, for $W_O$ and for the square with linear cusps.}\label{tab:O}
+\end{table}
+
+\emph{Reading.} The ratio $L_N(W_O)/\ln^2N$ stays between $0.95$ and $1.12$, and $L_N(W_O)>L_N(\text{square})$ for every $N$ in the table. This is consistent with Conjecture~\ref{conj:C} for $W_O$. The fibre sum for $W_O$ is about $2.16\ln N$ for all $N$ in the table ($H(W_O)/\ln N$ lies between $2.15$ and $2.27$). The fibre sums for the square and for the linear cusps grow faster: for $N$ from $16$ to $256$ their increments per doubling of $N$ increase from $2.49$ to $3.75$ and from $1.72$ to $2.31$, respectively, while those of $H(W_O)$ stay between $1.30$ and $1.49$. This agrees with Heuristic~\ref{heur:count}: the bound of Theorem~\ref{thm:hanson} in a fixed direction loses a growing factor on $W_O$, while the norm itself does not drop. The range of $N$ is far too small to distinguish $\ln N$ from $\ln N\ln\ln N$, or to estimate the exponent of $\ln N$.
+
+\emph{Single-point additions.} For $N=8$ and $N=12$ we added to $Q_N$, one at a time, each lattice point of the box $[-N/2,3N/2)^2$ outside $Q_N$, and computed the norm with grid factor $16$. The smallest increase was $0.248$ for $N=8$ and $0.251$ for $N=12$. Thus $Q_N$ is a strict local minimum of the norm under single-point additions in these cases, in accordance with $(\mathrm Q^*_2)$; this says nothing about large $N$ or about other supersets.
+
+\section{Open problems}\label{sec:problems}
+
+\begin{problem}\label{prob:O}
+Is $L_N(W_O)\ge c\ln^2N$ for all large $N$, with $W_O$ as in Section~\ref{sec:open}?
+\end{problem}
+
+\begin{problem}\label{prob:Q2}
+Prove or disprove $(\mathrm Q^*_2)$. By Theorem~\ref{thm:lattice} and Corollary~\ref{cor:descent}, this is Conjecture~\ref{conj:C} for $n=2$, and a disproof would disprove the conjecture in every dimension $n\ge2$.
+\end{problem}
+
+\begin{problem}\label{prob:closed}
+Is Conjecture~\ref{conj:C} for closed sets $W$ (or for open sets, or for domains) equivalent to the general case? The counterexample candidates of Theorem~\ref{thm:lattice}(ii) are not closed.
+\end{problem}
+
+\begin{problem}\label{prob:weighted}
+Is there $c>0$ such that for all integers $a_1<a_2<\dots<a_m$ and all $u_j\in\C$, not all zero,
+\[
+\int_0^1\Big|\sum_{j=1}^mu_je(a_jt)\Big|\dd t\ge c\sum_{j=1}^m\frac{|u_j|^2}{|u_j|+\sum_{i<j}|u_i|}\,?
+\]
+(Terms with $u_j=0$ are omitted.) For $|u_j|=1$ this is Theorem~\ref{thm:mps} up to the constant. Applied for fixed $y$, as in the proof of Theorem~\ref{thm:hanson}, it would weigh preceding fibres by their size instead of their number. We have not checked whether it holds, nor whether it would suffice for $W_O$; a rough count suggests that it would not, because the columns of the cusps preceding the square are not small.
+\end{problem}
+
+\begin{problem}\label{prob:higher}
+Find an analogue of Theorem~\ref{thm:fat} for $n\ge3$, for example for bounded $W$ whose sections $W\cap\{\xi\cdot x=u_-+s\}$ contain $(n-1)$-dimensional balls of radius $\kappa s^\gamma$. The fibres are then arbitrary finite subsets of $\Z^{n-1}$ containing large cubes, and the required lower bound for them is of the type of $(\mathrm Q^*_{n-1})$.
+\end{problem}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{DEKL17}
+
+\bibitem[Be77]{Be}
+E.~S. Belinsky, \emph{Behavior of the Lebesgue constants of certain methods of summation of multiple Fourier series}, in: Metric Questions of the Theory of Functions and Mappings, Naukova Dumka, Kiev, 1977, 19--39 (Russian). Cited after \cite[\S6.1]{Li}.
+
+\bibitem[DEKL17]{DEKL}
+P.~Dencker, W.~Erb, Yu.~Kolomoitsev and T.~Lomako, \emph{Lebesgue constants for polyhedral sets and polynomial interpolation on Lissajous--Chebyshev nodes}, J. Complexity \textbf{43} (2017), 1--27. \href{https://doi.org/10.1016/j.jco.2017.05.001}{doi:10.1016/j.jco.2017.05.001}; arXiv:1608.03451.
+
+\bibitem[Gr85]{Gr}
+P.~Grisvard, \emph{Elliptic problems in nonsmooth domains}, Monographs and Studies in Mathematics \textbf{24}, Pitman, Boston, 1985.
+
+\bibitem[Ha21]{Ha}
+B.~Hanson, \emph{Littlewood's problem for sets with multidimensional structure}, Int. Math. Res. Not. IMRN \textbf{2021}, no.~21, 16736--16750. \href{https://doi.org/10.1093/imrn/rnaa043}{doi:10.1093/imrn/rnaa043}; arXiv:2003.01561.
+
+\bibitem[JS23]{JS}
+Ph.~Jaming and Ch.~Saba, \emph{From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities}, arXiv:2311.17714 (2023).
+
+\bibitem[Ko81]{Ko}
+S.~V. Konyagin, \emph{On a problem of Littlewood}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{45} (1981), no.~2, 243--265 (Russian); English transl. in Math. USSR-Izv. \textbf{18} (1982), no.~2, 205--225. \href{https://doi.org/10.1070/IM1982v018n02ABEH001386}{doi:10.1070/IM1982v018n02ABEH001386}.
+
+\bibitem[Li06]{Li}
+E.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J. Anal. Comb. \textbf{1} (2006), Art.~5, 112~pp. \href{https://doi.org/10.61091/ojac-105}{doi:10.61091/ojac-105}.
+
+\bibitem[MPS81]{MPS}
+O.~C. McGehee, L.~Pigno and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), no.~3, 613--618. \href{https://doi.org/10.2307/2007000}{doi:10.2307/2007000}.
+
+\bibitem[NP95]{NP}
+F.~L. Nazarov and A.~N. Podkorytov, \emph{On the behavior of Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian); English transl. in St. Petersburg Math. J. \textbf{7} (1996), no.~4, 663--680.
+
+\bibitem[Pe13]{Pe}
+G.~Petridis, \emph{The $L^1$-norm of exponential sums in $\mathbb Z^d$}, Math. Proc. Cambridge Philos. Soc. \textbf{154} (2013), no.~3, 381--392. \href{https://doi.org/10.1017/S0305004112000588}{doi:10.1017/S0305004112000588}.
+
+\bibitem[Tr93]{Tr}
+G.~Travaglini, \emph{Polyhedral summability of multiple Fourier series (and explicit formulas for Dirichlet kernels on $\mathbb T^n$ and on compact Lie groups)}, Colloq. Math. \textbf{65} (1993), no.~1, 103--116. \href{https://doi.org/10.4064/cm-65-1-103-116}{doi:10.4064/cm-65-1-103-116}.
+
+\bibitem[Yu79]{Yu}
+V.~A. Yudin, \emph{A lower bound for Lebesgue constants}, Mat. Zametki \textbf{25} (1979), no.~1, 119--122 (Russian); English transl. in Math. Notes \textbf{25} (1979), no.~1, 63--65. \href{https://doi.org/10.1007/BF01138151}{doi:10.1007/BF01138151}.
+
+\end{thebibliography}
+
+\end{document}

@@ -58,7 +58,9 @@ arguments. We fix the following classes; claims must say which.
   T^{-1}(A_δ) ⊂ (T^{-1}A)_δ assumed for all Borel A.
 - (1D+) for n = 1: the elementary steps of [DT] (closed core, gaps, the convexity of χ_κ(u) = 1−φ_κ(1−u) [BN Lemma 4.2],
   splitting an interior gap at its transport centre) are allowed; the analytic input on each gap must be (LC) for log-concave
-  measures (no transfer lemma, no bathtub against ν_κ, no rearrangement).
+  measures (no transfer lemma, no bathtub against ν_κ, no rearrangement). Amended after constructor_A §4: also allowed is the
+  elementary bound μ(B′) ≤ δμ(J) for a one-sided sparse B′ ⊂ J when the density is nondecreasing towards the core point
+  ([BN (4.6)–(4.7)]; it uses monotonicity only, no concavity and no comparison with ν_κ).
 
 **What we attack.**
 - (Q1) For (1.3) (κ = 1/n) and every κ > 0: is a derivation in (Cyl), (Lin), (Push) possible? Expected: no (prove).
@@ -67,6 +69,9 @@ arguments. We fix the following classes; claims must say which.
   **Lemma M.** m > 0, κ = −1/m, V > 0 convex on an open interval K = (α,β) with ∫_K V^{−(m+1)} < ∞; ν_s ∝ e^{−sV} on K,
   G_s(b) = ν_s((b,β)), π(ds) ∝ s^m Z(s) ds with Z(s) = ∫_K e^{−sV}, G(b) = ∫ G_s(b) π(ds) = μ((b,β)) for μ ∝ V^{−(m+1)}.
   Then ∫ G_s(b)^δ π(ds) ≥ φ_κ(G(b)) for all b ∈ K, δ ∈ (0,1).
+  Status: Lemma M is **false** in this generality (constructor_A §4, A5: V = 1+|x|, m = 1, δ = ½, b = −2). The working
+  replacement is **Lemma M′** = Lemma M under the extra hypothesis "V nondecreasing on (b,β)" (constructor_A §5); the other
+  case is covered by the amended elementary step of (1D+).
 - (Q3) Precise negative statements for (1.3): which class, and the mechanism (Jensen; exponential equality cases; the jump
   φ_κ(0+) = (1−δ)^{1/κ} > 0 for κ > 0).
 
@@ -99,9 +104,11 @@ arguments. We fix the following classes; claims must say which.
 ## 6. Claims ledger
 | # | Claim | Status |
 |---|-------|--------|
-| C1 | Cyl is exact and neutral: (K̃∩P^{-1}A)_δ = K̃∩P^{-1}(A_δ); (LC) on cylinders = (LC) for the marginal | [to prove] |
-| C2 | (1.3) in dimension n+m for bodies K̃ ⟺ (K_{1/(n+m)}) for marginals of uniform measures; so the missing step is (1.1) ⇒ (1.3) in a fixed dimension | [to prove] |
-| C3 | Jensen barrier: every Lin derivation outputs at most μ(A_δ)^δ; hence no Lin derivation of (K_κ), κ > 0 (in particular of (1.3)) | [to prove] |
-| C4 | Push: core transfer for all A forces T affine (hence Push ⊂ Cyl, neutral) | [to prove] (C² case) |
-| C5 | Lemma M (κ < 0, n = 1) and hence (K_κ), κ < 0, n = 1, in class 1D+ | [to test/prove] |
-| C6 | Gamma mixture is lossless at the model ν_κ, κ < 0 | [to prove] |
+| C1 | Cyl is exact and neutral: (K̃∩P^{-1}A)_δ = K̃∩P^{-1}(A_δ); (LC) on cylinders = (LC) for the marginal | [proved] (constructor_A Lemma 2.1, Prop. 2.2(a)) |
+| C2 | (1.3) in all dimensions N ⟺ (K_{1/N}) for all 1/N-concave μ on R^n, n ≤ N; so the missing step is (1.1) ⇒ (1.3) in a fixed dimension | [proved] (constructor_A Prop. 2.2(b)) |
+| C3 | Jensen barrier: every Lin derivation outputs at most μ(A_δ)^δ; hence no Lin derivation of (K_κ), κ ∈ (0,1] (in particular of (1.3)); strict loss whenever 0 < μ(A_δ) < 1 | [proved] (constructor_A Prop. 3.1, Cor. 3.2) |
+| C4 | Push, n = N = 1, C² increasing diffeomorphisms: core transfer for all A forces T affine (hence Push ⊂ Cyl, neutral) | [proved] by citation of [DT Prop. 8.3]; n ≥ 2 not claimed |
+| C5 | Lemma M as stated in §2 | [failed] (exact counterexample, constructor_A §4) |
+| C5′ | Lemma M′ (V nondecreasing on (b,β)) | [numerical] (675 cases, constructor_A §5) |
+| C5″ | (K_κ), κ < 0, n = 1, derived in class (1D+) from (LC) via the gamma mixture | [conditional on Lemma M′] (constructor_A Thm 5.1) |
+| C6 | Gamma mixture is lossless at the model ν_κ, κ < 0 | [proved] (constructor_A Prop. 4.1) |

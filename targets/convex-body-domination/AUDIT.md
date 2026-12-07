@@ -12,3 +12,13 @@
 - Hostile audit (all claims + literature): bc-f837cb2e… → `audit_hostile.md`.
 - Blind reconstruction A, level 1 (`blind_statements_A.md`: A1 = R2, A2 = R3): bc-dcf6a1e5… → `blind_reconstruction_A.md`.
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: B1 = R1, B2 = R4, B3 = R5): bc-3384d31c… → `blind_reconstruction_B.md`.
+
+## Blind reconstruction B, level 1 (bc-3384d31c…, `blind_reconstruction_B.md`), finished 2026-12-07 07:37 PT — recorded by the coordinator
+From `blind_statements_B.md` only. **All four claims VALID**, own proofs:
+- B1(a) (Prop. 1.1): the Minkowski sum is compact a.e. for sparse 𝒮 and f ∈ L^∞_c; support function C Σ_{Q∋x}⟨|θ·f|⟩_Q; separation theorem; a dense set
+  of directions handles the quantifier order.
+- B1(b) (Prop. 1.2): ⟨h_{⟨⟨f⟩⟩_Q}(g)⟩_Q ≤ √(π/2) n ⟨⟨f⟩⟩_Q·⟨⟨g⟩⟩_Q via John position of ⟨⟨g⟩⟩_Q and a Gaussian identity.
+- B2 (Thm 3.2, order n): Lerner's stopping step once, on the single ℓ²_n-valued function A_P f (A_P puts ⟨⟨f⟩⟩_{3P} in John position); constants
+  independent of n since ℓ²_n ⊂ ℓ²; the only loss is ⟨|A_P f|⟩ ≤ √(π/2) n.
+- B3 (Thm 3.3, order n log(n+1)): the same step with A_P putting ⟨⟨f⟩⟩_{3P} in ℓ-position and A_P^{−T} on g; the MM*-estimate bounds the product.
+

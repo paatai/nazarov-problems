@@ -1,0 +1,23 @@
+(D) exact Gram-matrix test of Lemma 2.3 and Cor. 2.4 at (r,s)=(2,2)
+  ex S n= 2 L= 3: max fine-block Gram norm 0.6540 (rho_L=0.8839); max P22 0.9992; max P22-|N|/2 0.5823; max [P22 - bound] -0.8017 (must be <= 0)
+  ex S n= 3 L= 3: max fine-block Gram norm 0.6624 (rho_L=0.8839); max P22 1.4999; max P22-|N|/2 0.5757; max [P22 - bound] -0.8083 (must be <= 0)
+  ex S n= 4 L= 4: max fine-block Gram norm 0.6629 (rho_L=0.8146); max P22 1.8138; max P22-|N|/2 0.5415; max [P22 - bound] -0.7731 (must be <= 0)
+  ex S n= 6 L= 6: max fine-block Gram norm 0.6564 (rho_L=0.7657); max P22 2.7281; max P22-|N|/2 0.5080; max [P22 - bound] -0.7578 (must be <= 0)
+  ex S n= 8 L= 8: max fine-block Gram norm 0.6547 (rho_L=0.7539); max P22 3.9884; max P22-|N|/2 0.5009; max [P22 - bound] -0.7530 (must be <= 0)
+  ex S n=10 L=10: max fine-block Gram norm 0.6282 (rho_L=0.7510); max P22 4.4971; max P22-|N|/2 0.5002; max [P22 - bound] -0.7508 (must be <= 0)
+  ex H n= 2 L= 3: max fine-block Gram norm 0.5996 (rho_L=0.8839); max P22 0.9994; max P22-|N|/2 0.5888; max [P22 - bound] -0.7951 (must be <= 0)
+  ex H n= 3 L= 3: max fine-block Gram norm 0.5932 (rho_L=0.8839); max P22 1.4991; max P22-|N|/2 0.5946; max [P22 - bound] -0.7893 (must be <= 0)
+  ex H n= 4 L= 4: max fine-block Gram norm 0.5883 (rho_L=0.8146); max P22 1.9797; max P22-|N|/2 0.5550; max [P22 - bound] -0.7596 (must be <= 0)
+  ex H n= 6 L= 6: max fine-block Gram norm 0.5888 (rho_L=0.7657); max P22 2.9844; max P22-|N|/2 0.5082; max [P22 - bound] -0.7576 (must be <= 0)
+  ex H n= 8 L= 8: max fine-block Gram norm 0.5803 (rho_L=0.7539); max P22 3.4933; max P22-|N|/2 0.5034; max [P22 - bound] -0.7505 (must be <= 0)
+  ex H n=10 L=10: max fine-block Gram norm 0.5892 (rho_L=0.7510); max P22 4.9916; max P22-|N|/2 0.5005; max [P22 - bound] -0.7504 (must be <= 0)
+(E) exact P_{1,1}(J) and P_pw(J), L=3
+  ex S n=2: 131328 intervals; max P11 = 0.5000, max [P11 - (rho+(1+|N|)/4)] = -0.7339; max Ppw = 0.5000, max [Ppw - (0.815 sqrt n + (1+|N|)/4)] = -0.9304
+  ex S n=3: 40000 intervals; max P11 = 0.7500, max [P11 - (rho+(1+|N|)/4)] = -0.7254; max Ppw = 0.7500, max [Ppw - (0.815 sqrt n + (1+|N|)/4)] = -1.0537
+  ex H n=2: 131328 intervals; max P11 = 0.5000, max [P11 - (rho+(1+|N|)/4)] = -0.7433; max Ppw = 0.5000, max [Ppw - (0.815 sqrt n + (1+|N|)/4)] = -0.9426
+  ex H n=3: 40000 intervals; max P11 = 0.7500, max [P11 - (rho+(1+|N|)/4)] = -0.7355; max Ppw = 0.7500, max [Ppw - (0.815 sqrt n + (1+|N|)/4)] = -1.0599
+(G) Lemma 2.6: N*(x), int N*
+  n=3 L=3: MC int N* = 1.4717 (bound 3.4427); violations of |N(J)|<=N*(x): 0
+  n=4 L=4: MC int N* = 1.3397 (bound 3.4427); violations of |N(J)|<=N*(x): 0
+  n=6 L=6: MC int N* = 1.1570 (bound 3.4427); violations of |N(J)|<=N*(x): 0
+  n=8 L=8: MC int N* = 1.0508 (bound 3.4427); violations of |N(J)|<=N*(x): 0
