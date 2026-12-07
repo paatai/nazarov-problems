@@ -1,0 +1,108 @@
+# Status — paper/random-sparse-zygmund
+
+- Target: random-sparse-zygmund (W001-Q5; problem N233). F. Nazarov, *Unsolved problems* web page (University of
+  Wisconsin–Madison), Problem 5 "Polynomials with random sparce spectrum" (anchor `pr5` of `unsolvedbody.html`), quoted
+  verbatim in §1.1 (Question 1.1 is our reading) from the Internet Archive capture of 28 August 2008; the raw captures of
+  2 September 2006, 28 August 2008 and 16 June 2010 are byte-identical (kept in `/tmp`, not in the repository). The original
+  spelling "sparce" is kept; the bold-face formulas of the original are set as formulas. **The question remains open**; the
+  paper says so in the abstract, in §1.4 ("What remains open") and in §11.
+- Paper: `main.tex` / `main.pdf`, **17 pp.**, "On Nazarov's question about polynomials with random sparse spectrum", author
+  line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`); PDF Title as above, Author "Curated by Paata Ivanisvili",
+  Creator and Producer empty. Three pdflatex passes, with no warnings, no undefined references and no over- or underfull
+  boxes; auxiliary files removed with `latexmk -c`. The only mention of companies or software agents is the required last
+  line before the bibliography (`\subsection*{Acknowledgments}`). md5: `main.tex` dd0aff8a…, `main.pdf` 833c457e….
+- Written from `targets/random-sparse-zygmund/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`,
+  `blind_reconstruction.md`, `code_A/`, `code_audit/`, `code_blind/`) and `paper/zygmund-union/` (cited as [ZU]: "Curated by
+  Paata Ivanisvili, *On Nazarov's question about unions of two Zygmund spectra*, preprint, 2026"). Fixes of `audit_hostile.md`:
+  - F1: Theorem 7.1 cites Talagrand's (2.7) (expectation form, real functions, selectors of [Ta, Prop. 2.3]); Lemma 7.2 is the
+    real-to-complex reduction (constant 2^{2+1/q}).
+  - F2: the equivalence of the bad-subspace bound with Q holds only up to the confidence level: Proposition 9.2 (BS(β) ⟹ Q(α)
+    for every α < β; Q(α) ⟹ BS(α)) and Remark 9.3.
+  - F3: Conjecture B dropped; Proposition 1.5 shows that no admissible F is polynomial.
+  - F4: the quantile statement is a one-way implication (Remark 1.2(d)).
+  - F5: (a) Lemma 2.1 takes the maximum over nonempty classes; (b) the arc count in the proof of Theorem 1.3 counts distinct
+    endpoints of the components of positive length (≤ 2n − 2 distinct zeros), which handles tangential zeros; (c) concerns a
+    statement of `NOTE.md` that the paper does not use.
+  - Credit: Theorem 1.9(a) (Bourgain + Hölder for sets of measure close to one) is stated as known in substance from
+    Iosevich–Mayeli and Iosevich–Jaming–Mayeli (§1.2 and §1.5).
+  - From `blind_reconstruction.md`: the Bourgain-based statements are in fixed-confidence form (Lemma 7.3, Theorem 1.9(a),
+    Theorem 1.10, Proposition 9.2(a), Corollary 9.5); probability → 1 is claimed only where the final bound does not depend on
+    the confidence parameter (Theorem 1.9(b)). The sharp exponents (Theorem 1.8) require j/(1−p) ∉ ℤ for the upper bound with
+    the same exponent; the case j/(1−p) ∈ ℤ is left open (remark after Theorem 1.8).
+- Novelty phrasing: Theorem 1.3 (first statement) is credited to [ZU, Theorem 1.7]; Theorem 1.4(a),(b) is called standard;
+  Theorem 1.9(a) known in substance [IM, IJM]; the remaining results are "new as far as we can tell" (§1.5).
+
+## Contents and status of the results
+Numbering as in the compiled paper. "VERIFIED" means verified by the hostile audit and the blind reconstruction
+(`AUDIT.md`, verdict of 23:07 PT, items (1)–(5)).
+
+| Item | Statement | Status |
+|---|---|---|
+| Question 1.1, Remark 1.2 | reading: F ↦ F(2π·), ⌊n^p⌋ elements, spec P ⊂ A, Q(α); (b) exact spectrum immaterial; (c) n₀ immaterial; (d) Q(α) ⟹ α-quantile of Φ_n(m) ≤ 1/F(m), converse not automatic, Lemma 2.6 suffices | as in `NOTE.md` §§1–3, with fix F4 |
+| §1.2 (bullets) | p < ½: R(A_n) bounded w.h.p., positive answer by [Na1, Thm 3.6]; R(A) ≥ N(N−1)/(2n−2); p = 1: negative (Dirichlet kernel) | standard, proofs included |
+| Lemmas 2.1–2.6 | residue classes; \|χ̂_F(r)\| ≤ k/(π\|r\|) and μ(F△(F+h)) ≤ 2k\|h\| for F ∈ 𝒜_k; Turán-type bound with c_J(m) = (m/2)(m/28)^{2J−2} for all J ([ZU, Lemma 2.4], argument of [Na1, Lemma 3.3] with [Na1, Thm 1.4]); clusters and Schur test; uniform model (π_t ≤ δ^t, negative correlation); uniformization | VERIFIED as parts of items (1)–(3) (A0.1, A0.2, A4.0; blind Lemma C); constant 4·28^{2s−2}m^{−(2s−1)} = 2/c_s(m) reproduced by the blind reconstruction |
+| Theorem 1.3 (§3) | for Λ in n consecutive integers, sup_{μ(E)≥m} C(E,Λ) is attained at E ∈ 𝒜_{n−1} with μ(E) = m; the event of Q equals its restriction to 𝒜_{n−1} | VERIFIED, item (1) (A0.5 / R1); first statement = last statement of [ZU, Thm 1.7] |
+| Theorem 1.4 (§4) | (a), (b) ℓ-term progressions and runs present/absent w.h.p. (first and second moments); (c) C([−m/2, m/2]^{(d)}, Λ) ≥ γ_ℓ^{−1}m^{−(2ℓ−1)} via e_a(1−e_d)^{ℓ−1}; (d) every admissible F satisfies F(m) ≤ γ_{ℓ₂}m^{2ℓ₂−1}, ℓ₂ = ⌈2/(1−p)⌉ − 1 ≥ 4 | VERIFIED, item (2) (A2 / R2) |
+| Proposition 1.5 (§4) | arc of length m: C(E,Λ) ≥ m^{−1}((J−1)!/(πnm)^{J−1})² (divided differences); hence log(1/F(m)) ≥ (2p − o(1))m^{−p}log(1/m), no admissible F is polynomial; converse: n ≤ K/m ⟹ log C(E,A) ≤ 2(K/m)^p log(28/m) | **beyond the verified list, needs a blind check by the paper audits** (the hostile auditor's observation; the quantitative form and the converse are new in the paper) |
+| Lemma 5.1, Theorem 1.6 (§5) | P(Ω_n) ≥ 1 − n^{1+p−sε}; on Ω_n every D-segment of W = ⌊n^{1−p−ε}⌋ terms has ≤ s points, and C(F^{(D)}, A_n) ≤ 4·28^{2s−2}m^{−(2s−1)} for all D, all F ∈ 𝒜_k with μ(F) ≥ m and k ≤ κ(m,n) ≥ πc_s(m)n^{1−p−ε}/(8s(s+2)log n) | VERIFIED, item (3) (A3, A4.1 / R3) |
+| Corollary 1.7 (§5) | explicit F_k independent of n; positive answer for periodized k-arc sets, every fixed k, every confidence level below one | VERIFIED, item (3) (A4.2 / R3) |
+| Lemma 6.1, Theorem 1.8 (§6) | (a) w.h.p. an arc (j = 1) and a periodized arc (j = 2) with C ≥ γ_{ℓ_j}^{−1}m^{−(2ℓ_j−1)}; (b) fixed j, k, m: w.h.p. C(E, A_n) ≤ 2/c_{s_j}(m) on 𝒮_j(k); exponent 2ℓ_j − 1 exact if j/(1−p) ∉ ℤ | VERIFIED for k = 1, item (4) (A4.3 / R4); **(b) for k ≥ 2 is beyond the verified list, needs a blind check by the paper audits** (noted only as a bonus in R4; used in Theorem 1.9(b)) |
+| Theorem 7.1, Lemmas 7.2–7.3, Theorem 1.9(a) (§7) | 𝔼Λ_q(S) ≤ K(q) for random selectors of density n^{2/q−1}, 2 < q < 2/p; P[Λ_q(A_n) > 2K(q)/η] ≤ η (coupling, Chernoff, Markov); at confidence 1 − η: ∫_E\|f\|² ≥ (1 − C_q(η)²μ(𝕋∖E)^{1/r})‖f‖², so C(E, A_n) ≤ 2 if μ(𝕋∖E) ≤ (2C_q(η)²)^{−r} | VERIFIED in fixed-confidence form, item (5) (A1 with fix F1 / R5(i)); known in substance [IM, IJM] |
+| Theorem 1.9(b) (§7) | 𝓔 totally bounded in measure, inf μ = m₀ > 0: w.h.p. C(E^{(D)}, A_n) ≤ 4/c_{s₂}(m₀/2) for all E ∈ 𝓔 and all D ∈ ℕ | VERIFIED for D = 1, item (5) (A5.1–A5.2 / R5(ii)); **the uniformity over all dilates D is beyond the verified list, needs a blind check by the paper audits** |
+| Lemmas 8.1–8.3, Theorem 1.10 (§8) | Fejér tail ‖χ_F − σ_Lχ_F‖² ≤ 3k/(π(L+1)); ‖g‖₄⁴ ≤ (1+R)‖g‖⁴ [ZU, Lemma 2.2(a)]; events Ω^Z (R ≤ 2t − 1 on D-segments of W = ⌊n^{2(1−p)−ε}⌋ terms, failure ≤ n^{−1}) and Ω^b (counts ≤ 6δJ + 5log₂n, Hoeffding's Theorem 4 + Chernoff, failure ≤ n^{−2}); at confidence 1 − η, C(F^{(D)}, A_n) ≤ 4/c_*(m) for k ≤ κ′_η(m,n) ≥ a_η(m)n^{(3(1−p)−ε)/2} | **beyond the verified list, needs a blind check by the paper audits** (A4.4: hostile audit only, VALID modulo [Na1, Thm 3.6] and Bourgain/Talagrand; Lemma 8.1 = A5.3, hostile VALID) |
+| Definition 9.1, Proposition 9.2, Remark 9.3 | BS(β); BS(β) ⟹ Q(α) for α < β ([ZU, Prop. 3.4] + Thm 1.9(a) + Lemma 2.6); Q(α) ⟹ BS(α) with N ≡ 0; equivalence only up to the level | **beyond the verified list, needs a blind check by the paper audits** (A0.3/A6: hostile audit only, VALID with fix F2) |
+| Proposition 9.4, Corollary 9.5 | sets within θ_C(m) in measure of periodizations of ≤ κ(m/2,n) arcs: C ≤ 4/c_s(m/2) on Ω_n ∩ {Λ_q ≤ C}; the missing step: BS for unstructured sets at level β ⟹ Q(α) for α < β − η | **beyond the verified list, needs a blind check by the paper audits** (new formulation; replaces the Fourier-tail criterion A5.1 and the lemma (ML) of `constructor_A.md` §A6) |
+| Remark 9.6 | small-ball form: Q(α) ⟺ small-ball statement at the same level (compare [ZU, Thm 1.7(d)]) | **beyond the verified list, needs a blind check by the paper audits** (elementary) |
+| §9.3 items (1)–(3), Remark 9.7 | (1) the Hilbert–Schmidt count of [ZU, Rem. 3.5] is unbounded since R(A) ≥ N(N−1)/(2n−2); (2) w.h.p. consecutive elements of A_n are ≤ ⌈n^{1−p+ε}⌉ apart, so Lemma 2.4(b) gives nothing for k ≥ πc_s(m)⌈n^{1−p+ε}⌉; (3) Λ_q(A) ≥ cos(π/5)5^{−1/q}N^{1/2}n^{−1/q} → ∞ for q > 2/p; Remark 9.7: w.h.p. A_n is a union of ≤ n^{p−1/2+ε} + 1 sets with R ≤ 2t − 1 | proved in the paper; **beyond the verified list, needs a blind check by the paper audits** |
+| §9.3 items (4)–(5) | windows stop at n^{2(1−p)} arcs; no union bound over E | heuristic, labelled as such |
+| §10 | numerical experiments (Table 1, further checks) | evidence only, labelled as such |
+| §11 | Q open; summary; first open family n^{3(1−p)/2−ε} ≲ k ≤ n − 1; test family {(D₁x, D₂x) ∈ B} (no results); Corollary 9.5 sufficient, Proposition 9.2(b) necessary | — |
+
+## Statements beyond the verified list
+Each of the following is **beyond the verified list, needs a blind check by the paper audits**:
+1. Theorem 1.10 with Lemma 8.3 (the optional A4.4; hostile audit only; modulo [Na1, Theorem 3.6] and Bourgain/Talagrand;
+   uses [Ho, Theorem 4]; the constants Γ, a_η, κ′_η of (8.1) were rewritten for the paper).
+2. Proposition 1.5 (the optional observation that no admissible F is polynomial; the bound log(1/F(m)) ≥ (2p − o(1))m^{−p}log(1/m)
+   and the converse for n ≤ K/m are new in the paper).
+3. Theorem 1.8(b) for unions of k ≥ 2 arcs and their periodizations.
+4. Theorem 1.9(b) uniformly over all dilates E^{(D)}, D ∈ ℕ (constant c_{s₂}(m₀/2)).
+5. Proposition 9.2 and Remark 9.3 (explicit form of A0.3 with fix F2).
+6. Proposition 9.4 and Corollary 9.5 (formulation of the missing step).
+7. Remark 9.6 (small-ball form).
+8. Items (1)–(3) of §9.3 and Remark 9.7 (proved); items (4)–(5) are heuristic and say so.
+
+## References
+Nine items. Bibliographic data checked on Crossref unless stated otherwise; third-party sources kept in `/tmp` only.
+- [Bo] Bourgain, Acta Math. 162 (1989), 227–245 (DOI 10.1007/BF02392838); used through Talagrand's form (2.7).
+- [Ho] Hoeffding, J. Amer. Statist. Assoc. 58 (1963), no. 301, 13–30; Theorem 4 (sampling without replacement is dominated in
+  the convex order), as used and checked in the audits of `paper/bernoulli-factory/`.
+- [IJM] Iosevich–Jaming–Mayeli, Acta Math. Hungar. 178 (2026), no. 1, 220–238 (DOI 10.1007/s10474-026-01589-9);
+  arXiv:2502.13786, Theorem 3.7 ("Uncertainty principle in the presence of randomness") checked in the arXiv text; theorem
+  numbers refer to the arXiv version.
+- [IM] Iosevich–Mayeli, Appl. Comput. Harmon. Anal. 76 (2025), Paper No. 101734 (DOI 10.1016/j.acha.2024.101734); content as
+  described in `audit_hostile.md`.
+- [JLOV] Jung–Langowski–Ortiz–Vu, Expo. Math. 43 (2025), no. 5, Paper No. 125691 (DOI 10.1016/j.exmath.2025.125691);
+  arXiv:2504.18533.
+- [Na0] Nazarov's web page, Problem 5; three captures compared (see above).
+- [Na1] Nazarov, Algebra i Analiz 5 (1993), no. 4, 3–66; St. Petersburg Math. J. 5 (1994), no. 4, 663–717 (data as in the
+  audited [ZU]); numbering checked in the archived English file `paper.tex` (archived copy of 22 March 2023): Theorem 1.4
+  (Turán lemma, constant 14), Lemma 3.3, Theorem 3.6 (Zygmund theorem) and the question about two spectra after it.
+- [Ta] Talagrand, Acta Math. 175 (1995), no. 2, 273–300 (DOI 10.1007/BF02393307); Theorem 1.1, Proposition 2.3 and (2.7) read
+  in the original (the L^{p,1} norm is defined there up to equivalence; Theorem 7.1 says so).
+- [ZU] the project's paper `paper/zygmund-union/`; title and numbering checked in its compiled PDF: Lemma 2.1(a),(c),
+  Lemma 2.2(a), Lemma 2.4, Proposition 3.4, Remark 3.5, Theorem 1.7 ((b), (d) and the last statement).
+
+## Code (`code/`, evidence only; numpy, scipy and mpmath, fixed seeds, ≤ 2 threads; all files < 50 KB)
+- `random_min.py` → `random_min.txt` (search for small eigenvalues, p ∈ {0.55, 0.6, 0.75}, n ≤ 16000, three samples, m ∈ {¼, ½};
+  about 20 min on 2 cores); `summarize.py` → `summary.txt` (Table 1 and the counts in §10.1).
+- `checks.py` → `checks.txt` (the elementary checks of §10.2; all passed).
+- `small_m.py` → `small_m.txt` (Proposition 1.5: arc of length 1/n, 160 digits).
+- `progressions.py` → `progressions.txt` (Theorem 1.4(a),(b), p = 0.7).
+- `arcs.py` → `arcs_n1e5.txt`, `arcs_n1e4.txt` (Theorems 1.6 and 1.8: arcs, periodized arcs, clusters).
+
+## Status
+**Paper audits 1 and 2 running.**
+
+## Audits
+- 2026-12-07 00:24 PT: paper audit 1 (bc-8fa68ab2…) and paper audit 2 (bc-f528a4a5…) launched (time box ~3 h, incremental saving). Blind checks of the
+  statements beyond the verified list, derived before reading the paper's proofs: audit 1 items 1, 3, 4; audit 2 items 2, 5, 6, 7, 8.

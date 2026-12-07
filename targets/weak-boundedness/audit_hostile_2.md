@@ -5,7 +5,9 @@ upper bound), §6.2 (Example R)**, together with every ingredient of §0–§4 t
 (version 1.1). A first hostile auditor covers §1–§4; I did not read that report (independence). Scratch code:
 `code_audit2/` (evidence only).
 
-Status of this file: complete draft (08:30 UTC); a further adversarial pass follows in §8 if time permits.
+Status of this file: final (08:30 UTC). §0–§7 were written before I read `AUDIT.md`; the coordinator's post-audit fixes
+(commit of 08:19 UTC, appended at the end of `constructor_A.md`) touch §0, §2 and §8 only, not §5–§6, so they do not affect
+this audit.
 
 ## 0. Borrowed ingredients (checked to the extent §5–§6 use them)
 
@@ -142,7 +144,7 @@ since then d_i = 0 a.s. on that atom).
 
 **(b)** E[θ_{i−1−r}λ_id_i] = 0 (tower) ✓; on {τ ≥ i}: θ_{i−1}−θ_{i−1−r} = d(W_{i−1}−W_{i−1−r}) = d√rX_i ✓. So the sum is
 ½d²√r Σ_{i>r}(E[1{τ≥i}X_iclipX_i] − E[1{τ≥i}X_ib_i]) ✓. min(X²,|X|) ≥ X² − X⁴/4 (for |X| ≤ 1 trivial; for y = |X| > 1,
-y⁴/4 − y² + y = y(y³/4 − y + 1) and y³/4 − y + 1 has minimum 1 − (4/3)(1/√3)·... ≈ 0.23 > 0 at y = 2/√3) ✓; EX_i² = 1,
+y⁴/4 − y² + y = y(y³/4 − y + 1) and y³/4 − y + 1 has minimum 1 − 4/(3√3) ≈ 0.23 > 0 at y = 2/√3) ✓; EX_i² = 1,
 EX_i⁴ = 3 − 2/r ⇒ E[X_iclipX_i] ≥ ¼ ✓. E[1{τ<i}X_iclipX_i] ≤ E[1{τ<i}|X_i|] ≤ P(τ<i)^{1/2} ≤ p^{1/2} (Cauchy–Schwarz) ✓.
 E[X_i | F_{i−1−r}] = 0 (X_i is independent of F_{i−1−r}) ⇒ E[1{τ≥i}X_i|F_{i−1−r}] = −E[1{τ<i}X_i|F_{i−1−r}] ⇒
 |E[1{τ≥i}X_ib_i]| ≤ E[1{τ<i}|X_i|] ≤ p^{1/2} ✓. Maximal inequality: P(max_{m≤n}|W_m| ≥ λ) ≤ 2e^{−λ²/(2n)} (Doob for e^{tW_m},
@@ -289,7 +291,7 @@ balls; Lemma Q's constant (recomputed 7.73·10^{−4}; exact values 3.8–5.7 ti
 
 Established (in ℝ², d = 1, μ(B(x,r)) ≤ r, smooth symmetric CZ kernels, closed axis-parallel cubes, closed balls, every
 a > 1, constructions independent of a):
-1. **Example S′**: (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a. Hence (W1)⇏(W3), (W2)⇏(W3), (W2)⇏(W4). The negative half uses Lemma 4.2
+1. **Example S′**: (W1) ∧ (W2)_a ∧ ¬(W3) ∧ ¬(W4)_a. Hence (W1)⇏(W3), (W1)⇏(W4), (W2)⇏(W3), (W2)⇏(W4). The negative half uses Lemma 4.2
    within its hypotheses; I checked its statement numerically and skimmed its proof without finding a problem, but its formal
    audit is auditor 1's.
 2. **Example R′**: (W4)_a ∧ ¬(W3). Hence (W4)⇏(W3).
@@ -299,6 +301,20 @@ a > 1, constructions independent of a):
 
 Together with E1 and S (§3, §4; auditor 1's scope), these give all 12 non-trivial non-implications claimed in §0, provided
 auditor 1 finds §3–§4 valid. No fatal error found in §5–§6. The only false statement found is the constant A = 1 in Example
-R, which is immaterial because A is existential. Robustness: the constructions are insensitive to open/closed cubes and balls;
-S′ (like E1) depends on cubes being axis-parallel: with cubes of all orientations, (W1) would fail for S′. This is not an
-error, because NOTE §2 fixes axis-parallel cubes.
+R, which is immaterial because A is existential. Robustness: the constructions are insensitive to open/closed cubes and balls.
+S′ depends on cubes being axis-parallel: with cubes of all orientations, (W1) would fail for S′ (a 45°-rotated square with one
+face between the layers). This is not an error, because NOTE §2 fixes axis-parallel cubes. R′'s positive part concerns balls
+only, so it is orientation-free; R's (W2)_a was checked for axis-parallel cubes, as NOTE §2 prescribes (I did not examine
+rotated squares for R). E1 (not in my scope) is orientation-free, since its (W1), (W3) hold for all sets by antisymmetry.
+
+## 8. Final adversarial pass
+
+After the complete draft I re-derived Lemma R1 and Lemma R2 (i)–(iii) a second time directly from the text (Good set,
+periodisation, step (3) of Lemma 4.2, maximal-node decomposition, integration by parts), re-checked every parameter against
+its definition (M_k least ≥ 6 with 2^{M_k} ≥ 1200k, η_k = 2^{−2M_kk}; M_n least ≥ 12 with 2^{M_n} ≥ 2^{14}n, η_n = 2^{−2M_nn};
+τ = min{m : |dW_m| ≥ ¼}), and checked that S′ uses Lemma 4.2 (l. 199) exactly in its untruncated regime with the same 1D
+objects (I = [−½,½), G_k, M_k ≥ 12; block mass 1, no spine). No new issue. Two refinements: (i) issue R-4 only bites for
+l* ≥ 2 (for l* = 1 there is no scale i = 0); (ii) the S′ (W1) inequality 48kη_k ≤ 192√2·k2^{−M_kk}·min(ℓ/2,½) is correct as
+written in §1 because η_k = 2^{−2M_kk}. The R-1 mechanism was confirmed numerically (`toy_A1.py`, §5). The 12 non-implications
+of §0 are covered as follows: E1 gives (W1)⇏(W2), (W1)⇏(W4), (W3)⇏(W2), (W3)⇏(W4); S gives (W3)⇏(W1), (W4)⇏(W1), (W4)⇏(W2);
+S′ gives (W1)⇏(W3), (W1)⇏(W4), (W2)⇏(W3), (W2)⇏(W4); R gives (W2)⇏(W1); R′ gives (W4)⇏(W3). Every ordered pair is covered.

@@ -23,7 +23,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 ## Papers in progress
 - dirichlet-convex (N137): writer running (bc-b2ae2859…).
 - two-point-bellman (N209): paper written (11 pp.; 00:06 PT); paper audits 1, 2 running (bc-b835e27d…, bc-d6062eb2… — audit 2 relaunched after a service error); Theorem B and remarks beyond the verified list split for blind checks.
-- random-sparse-zygmund (N233): writer running (bc-1cbc0235…).
+- random-sparse-zygmund (N233): paper written (17 pp.; 00:24 PT); paper audits 1, 2 running (bc-8fa68ab2…, bc-f528a4a5…); 8 beyond-the-list items split for blind checks.
 - green-potential (N006): paper written (18 pp.; 23:55 PT); paper audits 1, 2 running (bc-897d2c78…, bc-db48d1c8…); 12 beyond-the-list items split between them for blind checks.
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (00:14 PT; main.tex md5 da9fe8b1…; four flagged strengthenings: rate 7.2v in Prop. 6.5/Rem. 6.6, Rem. 6.6 for one cluster, §11 case D ≥ e^{Cs} covered, strict inequality in §11); re-reviews running.
 

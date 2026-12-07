@@ -4,7 +4,9 @@ Audited version: `main.tex` md5 383f2998ae9acf7055572f369b8f9257, `main.pdf` md5
 Auditor: paper auditor 1 (of two). Scope: blind checks of `STATUS.md` items 1, 2, 3, 4, 6, 10, 11 (and item 12 as "idea only"),
 line-by-line check of all other proofs, labelling, citations, build and hygiene.
 
-Status of this file: **in progress** (saved incrementally).
+Status of this file: **final**.
+
+**Verdict: PASS WITH MINOR REVISIONS** (required changes R1, R2 in Part VIII; no mathematical error found).
 
 ---
 
@@ -202,3 +204,173 @@ Every inequality and constant below was re-derived by hand; the numerical ones w
 No mathematical error found.
 
 ---
+
+## Part IV. Constants and code
+
+- `code/check_constants.py` rerun single-threaded (`OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1`), twice:
+  output identical to the committed `code/check_constants.txt` (empty diff), 47 checks `[OK ]`, 0 failures,
+  "ALL CHECKS PASSED", 0.87 s.
+- The checks are meaningful, not tautological: exact rational arithmetic for the constants of Lemmas 5.2–5.3, Thm 5.4,
+  Prop. 4.3, (G1)–(G4), Prop. 6.4, (7.1), Prop. 7.3, Lemma 7.4, (7.4), (7.5), Prop. 7.5, Lemma 8.1, Cor. 8.2; grid checks of
+  the elementary inequalities (x cot x decreasing, the (7.5) bound, the Cor. 8.2 bound); the commutator identities of
+  Lemma 5.1 and (3.1) on random trigonometric polynomials (errors 0 and 1.2e-14); and an independent location of the zeros of
+  ℋω in the 15 gaps of generations 0–3, using a generation-17 approximation of ω (sign change at a + c₀|G| and b − c₀|G|;
+  the observed min dist(z, ℝ∖G)/|G| = 0.3067 is far above c₀ = 3^{-6} ≈ 1.37e-3).
+- Every constant not covered by the script was re-derived by hand (Parts I–III). All agree with the paper.
+
+---
+
+## Part V. Citations, quotations, misprints, bibliography
+
+Sources used: `data/src/P011/main.tex` and `data/pdf/P011_arxiv.txt` (NTV97); arXiv sources of 1201.4319 (LSSU) and
+1001.4043 (LSUT) in `/tmp`; the arXiv source of 1003.1596 (NTV05), downloaded to `/tmp/audit1/ntv05`; arXiv metadata for all
+four preprints (`/tmp/audit1/arxiv_meta.xml`).
+
+- **Quotation (l. 97–98).** Verbatim against source l. 2024–2026, including the source's grammar ("our list represent",
+  "completely different of"). Location "Section 8, p. 29" correct (arXiv PDF p. 29; Theorems 8.2, 8.3 on p. 30, so "just
+  before the two theorems" is right). Context (l. 100: Zheng's η-condition with the Poisson-extension convention, Nazarov's
+  counterexample to Sarason's question, η = 0 not allowed) matches source l. 2009–2026.
+- **Numbering.** The source has `\setcounter{section}{-1}` and `\numberwithin{equation}{section}`; the two theorems carry the
+  only numbered displays of §8, printed (8.1)–(8.6) in the arXiv PDF. The paper's tags (8.1)–(8.6) and Theorems 8.2, 8.3
+  are correct; Theorem 0.3 (source l. 357–372) is the dyadic theorem for T₀. The paraphrase at l. 92 matches the source remark
+  (l. 2094–2101: "In the discrete case considered in Sections 1-7 ... we can immitate Theorem 0.3 and prove") and l. 2118
+  ("We leave Theorem 8.3 to the reader"). "Their proof of Theorem 8.2 works with continuous test functions" (l. 103): source
+  l. 2120. Correct.
+- **The two misprints (l. 94).** Confirmed: source l. 2030 prints the Poisson kernel with denominator |1 − z̄t| (no square),
+  and l. 2036 says ΔG(μ) = μ. With G(z,ζ) = log|(1−z̄ζ)/(z−ζ)| one has ΔG(μ) = −2πμ, as the paper says. Neither affects the
+  conditions (all carry a free constant C; the unsquared kernel is not harmonic, so the intended one is clear).
+- **Attribution of the M_v^{1/2}·M_w^{1/2} formulation (l. 103 and l. 231): inaccurate.** The introduction of NTV97
+  (source l. 232–247) states the reformulation "uniform boundedness of the operators M_v^{1/2} T_σ M_w^{1/2} in usual
+  (non-weighted) L²" for their dyadic Haar multipliers T_σ, not for H. In §8 the source defines H on trigonometric
+  polynomials (l. 1971–1972) and does not restate the problem in this form. The paper twice attributes
+  "M_v^{1/2} H M_w^{1/2}" to NTV97. The mathematics is unaffected; the wording must be corrected (R2).
+- **[LSSU, Theorem 1.3] (Theorem 6.3, l. 614–622).** In arXiv:1201.4319 the theorem counter is shared with equations:
+  (1.1) is the two-weight inequality, (1.2) the Poisson average, and the main theorem `t:main` is Theorem 1.3. Hypotheses:
+  σ, w locally finite positive Borel measures on ℝ with no common point masses. P(σ,I) = ∫|I|/(|I|² + dist(x,I)²) dσ is
+  identical to the paper's P(μ,I). The truncations H_{ε,δ}ν(x) = ∫_{ε<|y−x|<δ} dν(y)/(y−x) have the paper's sign
+  convention. The inequality is uniform over truncations; LSSU suppress the truncation parameters in the testing
+  conditions, and the paper assumes testing for every truncation, which is at least as strong, as the paper says at l. 622.
+  Conclusion 𝒩 ≈ 𝒜₂^{1/2} + 𝒯, so C₀ is absolute. "The sufficiency proof is divided between [LSSU] and [L]" agrees with the
+  LSSU abstract. Application in Cor. 6.5: σ purely atomic and ω non-atomic, so there are no common point masses. Correct.
+- **[LSUT, Theorem 10.1] (l. 156).** In arXiv:1001.4043, §10 is "A Counterexample to the Pivotal Conditions". The theorem
+  `t.example` is its first numbered item, hence Theorem 10.1 (shared counter). It gives a pair (ω, σ) satisfying
+  ‖H(σf)‖_{L²(ω)} ≲ ‖f‖_{L²(σ)} and failing the dual pivotal condition: ω is the Cantor measure,
+  σ = Σ s_j^k δ_{z_k^j}, s_j^k = (1/3)^k(2/3)^k = (2/9)^k, z_k^j the zero of Hω in the gap G_j^k. This is the paper's §6 pair,
+  with the same roles (μ = σ, ν = ω). "We prove this result by appealing to our Theorem [main]" supports "deduced ... from
+  their main theorem". LSUT attribute the pivotal condition to arXiv:1003.1596 = [NTV05]. Correct.
+- **[NTV05, Section 3] (l. 154).** §3 of arXiv:1003.1596 is "Necessity in the Main Theorem". For finite measures μ, ν on T
+  it considers T_{μ,a} = H_μ − M_{b̄_a} H_μ M_{b_a} (b_a a Blaschke factor), whose kernel is (1−|a|²)/((1−aζ̄)(1−āz)). It
+  shows that T_{μ,a} is rank one with norm (P_μ(a)P_ν(a))^{1/2}. This is the argument of Prop. 3.1 for measures, so the
+  credit is correct. The arXiv comment ("written in 2005 and subsequently lost", posted March 2010) supports
+  "preprint, 2005; arXiv:1003.1596, 2010".
+- **[Sa] (Treil's argument recorded by Sarason).** The book chapter is not available here, so not independently verified.
+  It is consistent with NTV05 §3 and with the target's literature audit (`targets/green-potential/AUDIT.md`).
+- **Other attributions.** Hunt–Muckenhoupt–Wheeden (H bounded on L²(v) iff v ∈ A₂) and Kolmogorov's weak (1,1) theorem in
+  [Ga, Ch. III] are standard. The Petermichl–Wittwer credit is "known in substance", which is how the target audit records
+  it. Hytönen [Hy] removed the no-common-point-mass restriction. All correct.
+- **Bibliography (14 items, l. 903–947).** All entries are plausible and internally consistent. Matches against the
+  metadata: LSSU journal reference "Duke Math. J. 163, no. 15 (2014), 2795–2820" (exact); NTV97 = arXiv:math/9711209
+  (Nov. 1997); NTV05 as above. [N] and [Zh] agree with NTV97's own bibliography (source l. 2493–2494, 2539–2542). [TVZ]
+  appears there as "to appear in Revista Mat. Iberoamericana", consistent with 13 (1997), 319–360. Standard data:
+  [HMW] Trans. AMS 176 (1973) 227–251; [L] Duke 163 (2014) 2821–2840; [LSUT] JFA 263 (2012) 305–363; [NTV99] JAMS 12 (1999)
+  909–928; [PW] Michigan Math. J. 50 (2002) 71–87; [Hy] PLMS 117 (2018) 483–526; [Ga] GTM 236 (2007); [Sa] LNM 1573 (1994).
+  These are correct as far as I know. Minor: the arXiv records of LSSU and LSUT have 11 and 7 versions (LSUT's v6 withdrew an
+  earlier claimed characterization). Naming the version would make "theorem numbers refer to the arXiv version" stable (O5).
+
+---
+
+## Part VI. Labelling versus the verified record
+
+Compared with `STATUS.md` and the verdict in `targets/green-potential/AUDIT.md`. That verdict verifies, by hostile audit
+and blind reconstruction: (1) (8.1) necessary (known); (2) one-weight A₂ pairs satisfy all conditions (known in substance);
+(3) (8.2), (8.3), (8.5), (8.6) not necessary, even for weights positive a.e.; (4) (8.4) not necessary in NTV's formulation
+with weights that may vanish; (5) bounded weights satisfy (8.4). It leaves open (8.4) for weights positive a.e. or doubling.
+
+- **Theorem A** = (1), credited as known (Treil, recorded by Sarason; NTV05 §3). Correct and not overstated.
+- **Theorem B(i)** = (2), with the more general hypothesis 1 ≤ wv ≤ Q and explicit constants (beyond-list item 3, VALID
+  here). Credited to Petermichl–Wittwer "in substance". Correct.
+- **Theorem B(ii)** (proved in Prop. 4.1) contains (5). Called "elementary", with no novelty claim. The record calls the (8.4) part new as
+  far as known, so the paper understates it, which is acceptable.
+- **Theorem C** = (3), using the blind-reconstructed pair. The memberships w ≥ c, log w, log v ∈ L¹ (classes (R3), (R5))
+  were auditor-only strengthenings in the record and beyond-list item 6 in `STATUS.md`. They are now blind-checked VALID (B6).
+- **Theorem D** = (4). The pair is credited to LSUT. The A₂ and testing verification on all intervals and truncations is
+  claimed as the paper's own (§6), and it was checked here line by line.
+- **Theorem E** is beyond the record's list (Cor. 5.6 for (8.2), (8.3); Prop. 7.5 with a single copy for H₀). It was
+  checked line by line (Part III), and it is consistent with the record's quantitative claim C5.
+- **Novelty.** "Theorems C, D and E are new as far as we can tell" and "as far as we can tell the necessity of the latter
+  has not been studied" (both l. 156) are supported by the target's literature check ("No prior work studies the
+  necessity question"; 273 citing works scanned, per `NOTE.md`). For Theorem D the novelty is correctly placed in the
+  failure of (8.4), not in the pair.
+- **Open problems.** Problems 8.3 and 8.4 are posed as questions. l. 151 ("We do not know whether ...") and the last sentence
+  of the abstract state the open part. The four-pair splitting (item 12) is presented as an approach that was not carried
+  out, and sketch S3 of the hostile audit is not used or claimed.
+- **Answer to the source's question.** Stated exactly as far as proved, by weight class (l. 151): (8.1) necessary in every
+  class; (8.2), (8.3), (8.5), (8.6) not necessary in (R1)–(R3) and (R5); (8.4) not necessary in (R1); open otherwise. The
+  abstract's "none of the other conditions is" is qualified two sentences later ("Here the weights vanish on sets of
+  positive measure", and the open question for weights positive a.e.). That is acceptable; O6 suggests tightening it.
+  The class definitions need R1 (the inclusion sentence l. 111 is false for (R3)); the claims by class are unaffected.
+- Nothing in the paper is stronger than what is proved or verified.
+
+---
+
+## Part VII. Build and hygiene
+
+- **Build.** Copied `main.tex` to `/tmp/audit1/build` and ran three LaTeX passes. No errors, no warnings, no undefined
+  references or citations, no over- or underfull boxes, no rerun request after pass 3, 18 pages. The rebuilt PDF agrees with
+  the committed `main.pdf` (text identical; files identical after removing creation dates and document IDs). So the
+  committed PDF is current.
+- **Metadata** (`pdfinfo main.pdf`): Author exactly "Curated by Paata Ivanisvili"; Creator and Producer empty; Title
+  correct. There is no engine banner in the file.
+- **Author line** (l. 40): exactly "Curated by Paata Ivanisvili".
+- **Acknowledgment** (l. 900–901): matches the required sentence exactly.
+- **Name scan.** I scanned `main.tex`, the PDF text, `code/` and this report for company, lab and product names and for
+  email domains. The only hits are the two words required in the acknowledgment sentence.
+- **Repository hygiene.** There are no auxiliary files (.aux, .log, .out, …) in `paper/green-potential/`. All files are
+  < 1 MB (`main.pdf` 479 kB). There are no third-party sources in the paper directory; my downloads are under `/tmp` only.
+  `main.tex` and `main.pdf` were not modified (md5 unchanged at the end of the audit), and no git write command was run.
+
+---
+
+## Part VIII. Verdict and changes
+
+**PASS WITH MINOR REVISIONS.**
+
+Blind checks: item 1 (Remark 3.2) VALID; item 2 (Prop. 4.2) VALID; item 3 (Prop. 4.3) VALID; item 4 (Prop. 4.4) VALID;
+item 6 (memberships, Remark 5.5 and the table) VALID, but the class-inclusion sentence needs R1; item 10 (Lemma 8.1,
+Cor. 8.2, remark) VALID; item 11 (Lemma 2.6) VALID; item 12 is an idea only, with no claim, which is OK. The other proofs
+(including auditor 2's items 5, 7, 8, 9, read after Part I) contain no error. The constants script reproduces exactly.
+
+### Required changes
+
+- **R1 (l. 111, class (R3) defined at l. 107).** "(R3) and (R5) are contained in (R2)" is false for (R3) as defined: the
+  condition w^{-1} ∈ L¹ says nothing about v. For example, w ≡ 1 and v = 1_J (J an arc) is a bounded pair in (R3) that is
+  not in (R2). Replace the sentence by:
+  "Clearly (R4) is contained in (R3) and in (R5), and (R5) is contained in (R2); in (R3) the weight $w$ is positive almost
+  everywhere."
+  Alternatively, define (R3) at l. 107 as "$w^{-1}\in L^1$ and $v>0$ almost everywhere". Either way the table
+  (l. 140–148), the summary (l. 151), Remark 5.5 (l. 533) and Problem 8.3 (l. 891) stay correct without change.
+- **R2 (l. 103 and l. 231).** The introduction of NTV97 states the M_v^{1/2}·M_w^{1/2} reformulation for the Haar
+  multipliers T_σ (source l. 232–247), not for H.
+  At l. 103, replace "In their introduction Nazarov, Treil and Volberg formulate the two-weight problem as the boundedness on
+  $L^2$ of $M_v^{1/2}HM_w^{1/2}$, where $M_u$ is multiplication by $u$; this makes sense for weights that vanish on sets of
+  positive measure." by:
+  "In their introduction Nazarov, Treil and Volberg formulate the two-weight problem for their dyadic model operators
+  $T_\sigma$ as the boundedness on $L^2$ of $M_v^{1/2}T_\sigma M_w^{1/2}$, where $M_u$ is multiplication by $u$; the same
+  formulation for $H$ makes sense for weights that vanish on sets of positive measure."
+  At l. 231, replace "which is the formulation of~\cite{NTV97}." by "which is the formulation used in the introduction of
+  \cite{NTV97} for their dyadic model operators."
+
+### Optional suggestions
+
+- **O1 (Prop. 4.2, l. 355 and 359).** The kernel of H is 2iξ/(x−ξ), of modulus 2/|x−ξ| ≤ 2/d. This gives
+  ‖H‖ ≤ (2/d)(‖w‖₁‖v‖₁)^{1/2}; the stated 1 + 2/d is correct but not sharp.
+- **O2 (Prop. 4.3(c)).** Taking ϱ = 1/w in Lemma 2.3 and using (wv)^{1/2} ≤ Q^{1/2} gives ‖H₀‖ ≤ (3π/2)Q^{5/2} instead of
+  (3π/2)Q³.
+- **O3 (Remark 5.5, l. 533).** Give the one-line reason for log w, log v ∈ L¹: log c₁ ≤ log w ≤ w, and
+  ∫ log sin²(θ/2) dm = −2 log 2.
+- **O4.** The tags (8.1)–(8.6) of NTV's conditions coexist with the paper's Lemma 8.1, Corollary 8.2 and Problems 8.3, 8.4
+  (for example "Problem 8.3" next to "(8.3)"). A short remark, or unnumbered or differently numbered §8 items, would avoid
+  confusion.
+- **O5 (l. 917–918 and l. 920–921).** Name the arXiv versions of [LSSU] and [LSUT] for which the theorem numbers are given.
+- **O6 (abstract, l. 46).** Consider "... and that none of the other conditions is, the last one for weights that may
+  vanish on sets of positive measure", so the scope sits in the same sentence as the claim.

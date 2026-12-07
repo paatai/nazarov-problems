@@ -125,10 +125,71 @@ Setting: f takes values in an interval J, M is defined on J × [0,∞), and (29)
 - **Blind verdict: VALID WITH FIXES** (one wording fix; see R-list).
 
 ### 1.6 Comparison with the paper's proofs
-(to be filled in after reading lines 326–357 and 497–499)
+
+- **Theorem B** (lines 326–357). Lemma 4.1 is exactly the envelope bound I used (Ψ(s) = sup_r(ψ(s + r) − r²), level-one part odd,
+  E f² − E|∇f|² ≤ x² − E r²). The paper uses only the inequality Ψ(s) ≤ −H_K(d(s)) (from d(s + r) ≥ (d(s) − |r|)₊), which suffices;
+  the minimisation of K(δ − u)₊ + u² (u ≥ δ gives u² ≥ δ²; on [0,δ] the minimum is at u = min{K/2, δ}) is correct. The three cases
+  v ∈ [0,1/4], [1/4,3/4], [3/4,∞) coincide with mine (in the middle case δ₁ + δ₂ = 1/2 gives δ₁² + δ₂² ≥ 1/8; in the last case
+  H_K(1/2) = 1/4 uses K ≥ 1). (b): same martingale 1{x₁ = x₂ = 1}, E S(g)² = 3/16 by (2.3), value 1/16, Corollary 2.3. The closing
+  sentence (line 359: E|∇f|² = 1/4 on the cube versus E S(f)² = 3/16 dyadically) is correct. **Final verdict: VALID.**
+- **Remark 4.2** (line 362): agrees with 1.2 (the identity |∇1_A|² = ¼w_A, E w_A ≥ 1 ⇔ |∂A| ≥ 2^{n−1}, Harper's bound at
+  density 1/4 with equality for codimension-2 subcubes, and the certified bound E w_A ≥ 1 − 4M(1/4,0) ≤ 3/4). The claim that the
+  proof of Theorem B(b) "uses the obstacle only at x ∈ {0,1}" is correct (only M(g,S(g)) ≥ g² − S(g)² with g ∈ {0,1} enters
+  Corollary 2.3). **Final verdict: VALID.**
+- **Remark 3.3** (lines 318–322): (1) "the martingales g of the proof with p = 0" are g = 2^k 1_{A_k} − 1 (K = |p| + 1 = 1 in the
+  proof of Theorem A), exactly my spikes, ratio E g₋²/E g₊² = 1/(2^k − 1) → 0. Values 25/16, 5/2, 8/5 confirmed. (2) confirmed;
+  "(3.3)" is applicable since 5/4 ≤ 4/3, and Theorem A(b) since 5/4 > 1. **Final verdict: VALID.**
+- **Proposition 7.1** (lines 493–499): the proof is the same two-line computation (it drops the term −2b², as I did). **Final
+  verdict: VALID** (optional wording point O1 on continuity of φ).
+- **Section 7.1(2)** (line 488): the stated justification is exactly the homogeneity/containment argument of 1.5; the bound
+  |x| ≤ 1 + 4 + 16 + 64 = 85 for all states of T₁(4,2) is stated after the proof of Theorem D(a) (line 442) and follows from
+  α_j = 4^{j−1}. **Final verdict: VALID WITH FIXES** — required change R1 (the claim "Theorem D persists" is false for the first
+  assertion of Theorem D(a) on bounded J; only the negative answer persists).
 
 ## Part 2. Line-by-line check of the other proofs
-(in progress)
+
+All verified items were re-checked line by line; no mathematical error found. Details:
+
+- **§1.1, lines 51–92.** Normalisation ∂_j f = ½(f − f∘S_j) gives ∂_j w_S = w_S 1{j ∈ S} (used throughout). The dyadic recollection
+  (25)–(27) matches the source (see Part 5). Question 1.1 (lines 83–89): see Part 4.
+- **Definition 1.2 and the paragraph after it (lines 121–133).** Cube pair and dyadic pair are relaxed pairs (the latter by (2.1));
+  |G| = √(y² + |∇f|²), resp. √(y² + S(f)²). Correct.
+- **§2 (lines 177–260).** (2.1) checked on Walsh functions (both sides are w_S if k = max S, else 0). (2.2), (2.3) standard.
+  Lemma 2.2: correct (averages in (−∞,+∞]). Corollary 2.3: d_{k+1}g = x_{k+1}a_k by (2.2) since E[d_{k+1}g|F_k] = 0; correct.
+  Lemma 2.4(a): a = y = 0 gives M(x,|b|) ≤ M(x,0); with a = 0, y = |t|, b = h sgn t one gets ||t| ± h sgn t| = |t ± h|, hence midpoint
+  concavity of φ(t) = M(x,|t|); the +∞ dichotomy (h = t₀ − t) is correct; the Bernstein–Doetsch argument (dyadic convex combinations,
+  local lower bound L from continuity of Õ, two-sided estimate |φ(t₀ + u) − φ(t₀)| ≤ 2^{−m}(φ(t₀) − L)) is correct; even + concave ⇒
+  non-increasing on [0,∞) correct. Lemma 2.4(b): Y = ½(u₊ + u₋) ≥ ‖y‖ by the triangle inequality, B = ½(u₊ − u₋); correct.
+- **Lemma 3.1, Proposition 3.2 (lines 264–300).** Checked every step: E|∇f|² ≥ 2 Var f − W₁; W₁ ≤ ½(U + W)² via
+  fℓ ≤ f₊ℓ₊ + f₋ℓ₋, E ℓ₊² = E ℓ₋² = W₁/2 and Cauchy–Schwarz; (c − 3/2)U² + UW − (3/2)W² ≤ −(1/6)(U − 3W)² for c ≤ 4/3;
+  the reduction μ < 0 ⇒ g = f − μ uses c ≥ 0 and f₊ ≤ g₊. Correct.
+- **Theorem A (lines 302–316).** E g = p; on A_k, g ≥ K(2^k − 1) − |p| ≥ K2^{k−1} since K(2^{k−1} − 1) ≥ K = |p| + 1 for k ≥ 2;
+  off A_k, g₋ = K − p ≤ 2|p| + 1; E Õ_c ≥ (c − 1)K²2^{k−2} − (2|p| + 1)² → ∞. The last sentence uses Lemma 2.4(a). Correct.
+  (Notation: the letter K is reused here for |p| + 1 and in Theorem B for the penalty constant; see O3.)
+- **Lemma 4.1** (lines 326–339): correct (see 1.6).
+- **Theorem C (lines 365–402).** Padding and the dummy coordinate (1.2 for j = 1 holds since ∂₁f̃ = 0 and E[G̃₁|F₁] = E G₀ = 0).
+  (i): G₀² + G₁² = (G₀^ε)² because (y + εb)² + a² = y_ε²; E G₀ = y in both cases y_ε > 0 and y_ε = 0 (then a = 0 = y + εb and
+  E G₀^ε = 0); (1.2) for j = 1 (both sides εa) and for j = 1 + i (conditioning on ε and z₁..z_i). (ii): X_k = X_{k−1} + x_k a,
+  E[G_k|F_k] = d_k f = x_k a by (1.2), (2.1), so ‖Y_k‖² = ‖Y_{k−1} + x_k b‖² + a², and (2.4) with N = k on each atom of F_{k−1}.
+  (iii): all four implications correct; (b) ⇒ (a) uses Lemma 2.4(a) for finiteness. Correct. (Notation: f_± here denotes the two
+  pairs, not positive/negative parts as in Proposition 3.2; see O3.)
+- **Remark 5.1** (auditor 2's blind item; I only checked consistency): (1)–(3) correct; in (3), 𝐌(1/4,0) ≤ 1/16 by Theorem C(ii)
+  applied to x² − y², and ≥ 1/16 by Theorem B(b) since 𝐌 is real-valued there.
+- **Lemma 6.1 (lines 416–436).** Re-derived: Y_{j+1}² = t²4^{kj} + 4^kY_j² = t²4^{kj}(j + 1); P(A_j∖A_{j+1}) = 2^{−k(j−1)}(1 − 2^{−k});
+  |X_{j−1}| ≤ t Σ_{i<j}α_i = t(2^{k(j−1)} − 1)/(2^k − 1) < tα_j, hence E|X_j| = tα_j; value t((m−1)(1 − 2^{−k}) + 1 − Λ√m). Correct.
+- **Theorem D(a) (lines 438–442).** m > 16Λ²/9 ⇒ (3/4)√m > Λ ⇒ V = (3m + 1)/4 − Λ√m > 0; translation of the tree by x₀ (the moves do
+  not depend on x) gives value ≥ tV − |x₀|; only the two instances (1.4) and a = b = 0 are used. Depth 1 + 3·3 = 10 and value
+  13/4 − π ≈ 0.10841 for T₁(4,2), states |x| ≤ 85. Correct.
+- **Remark 6.2 (lines 444–450).** Cycle: (±τY, cY), k splits, move (x, −2^k cY) to (2x,|x|) and (0, RY), R² = τ² + 4^{k+1}(1 + τ²);
+  α = τ(1 − 2^{−k−1}Λ) (from (1 − 2^{−k})τ + 2^{−k−1}(2τ − Λτ)), ρ = 2^{−k−1}R; closed form of the recursion correct; with
+  τ = 1/(2Λ), 2^{k+1} ≥ 4Λ: α ≥ (3/4)τ, ρ − 1 ≤ (5/8)τ² (from 4^{−k−1} ≤ 1/4 and √(1 + u) ≤ 1 + u/2), α/(ρ − 1) ≥ (12/5)Λ. Numerically
+  (τ = 1/π, k = 2): α = 0.25581, ρ = 1.050192, T₁₀ = 0.657. Correct. (The remark concludes only M(0,1) = +∞; this suffices for "no
+  real-valued two-point supersolution", and M ≡ +∞ follows by the split (a,b) = (0,y) and a dyadic move — fine as stated.)
+- **Theorem D(b) (lines 453–467).** Checked the derivative formula on Walsh functions (E[(ξ_j − ρ)ξ_j] = 1 − ρ²), the bound
+  E|Σc_j(ξ_j − ρ)| ≤ √(1 − ρ²), h = Σ_{S≠∅}|S|^{−1}ĝ(S)w_S, Σ_j E[∂_jf ∂_jh] = Σ_{S≠∅} f̂(S)ĝ(S), and
+  ∫₀^∞ e^{−t}(1 − e^{−2t})^{−1/2} dt = π/2. Correct, and credited to [BELP] and [ILvHV, §§2–3].
+- **Remarks 6.3–6.5, §7.1(1), (3), §7.3(2)** are auditor 2's blind items; I read them for consistency only and found nothing
+  wrong (in Remark 6.4, Õ(0,0) = 0 by homogeneity, so the bound also holds at the origin).
 
 ## Part 3. Code
 (in progress)
