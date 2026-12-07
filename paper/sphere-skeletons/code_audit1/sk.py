@@ -91,12 +91,16 @@ def crit_points(A, rng, nrot=4, ngrid=1500, tol=1e-10):
         if np.max(B[:, 2]) > 0.999:
             continue
         P, Q, a = chart_poly(B)
-        g = grid[grid[:, 2] < 0.6]  # starts with |z| <= 2
-        z0 = to_z(g)
-        z0 = np.concatenate([z0, a + 0.05 * np.exp(2j * np.pi * rng.random(len(a)))])
-        z, res, adR = newton_chart(P, Q, z0)
+        g = grid[grid[:, 2] < 0.8]  # starts with |z| <= 3
+        iu, ju = np.triu_indices(N, 1)
+        mid = B[iu] + B[ju]
+        mid = mid[np.linalg.norm(mid, axis=1) > 1e-9]
+        mid = mid / np.linalg.norm(mid, axis=1, keepdims=True)
+        mid = mid[mid[:, 2] < 0.8]
+        z0 = np.concatenate([to_z(g), to_z(mid), a + 0.05 * np.exp(2j * np.pi * rng.random(len(a)))])
+        z, res, adR = newton_chart(P, Q, z0, iters=100)
         dmin = np.min(np.abs(z[:, None] - a[None, :]), axis=1)
-        ok = (res < tol) & (np.abs(z) < 5) & (dmin > 1e-6)
+        ok = (res < tol) & (np.abs(z) < 10) & (dmin > 1e-6)
         xs = to_x(z[ok]) @ Rot  # back to original frame
         found_x.append(xs)
         found_d.append(adR[ok])

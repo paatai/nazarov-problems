@@ -162,4 +162,5 @@ produced a duplicate-destination warning `equation.1.1`); no text change. Curren
 round 1 (see `REVISIONS.md`): `main.tex` md5 d363057a89469acc5eb4055bff4d6b26, `main.pdf` md5 ffb9216c236d117a2eec3fe37a07f0cd (21 pp.).
 References (audit 2 O5): [FGu] Theorem 2 checked against its restatement in Fradelizi 2009, §4; the [Fra] attributions checked in full text;
 not inspected by the audits (hosting sites block automated access): [BM] "Lemma A.3" (published numbering; arXiv:1405.2961v1 Lemma 5.3),
-[Bor74] Theorem 2.2, [Bob07] Theorem 4.1. Re-review round 1: audit 1 PASS; audit 2 running.
+[Bor74] Theorem 2.2, [Bob07] Theorem 4.1. Re-review round 1: audit 1 PASS; audit 2 asked for "0<κ<1" in the abstract, applied in
+round 2 (`main.tex` md5 cdf69155c2b34a497ac3c6a865dbeadd, `main.pdf` md5 2f09aecbbaf9b194b729a0ad4c303c1d); audit 2's confirmation running.

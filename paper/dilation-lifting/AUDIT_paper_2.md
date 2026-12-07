@@ -261,3 +261,55 @@ underfull box, no undefined reference, and still 21 pages.
   4.1. If they cannot be checked by hand, cite [BM] primarily as Lemma 5.3 of arXiv:1405.2961v1.
 
 **Final verdict: PASS WITH MINOR REVISIONS** (required R1–R3; optional O1–O5).
+
+## Re-review (round 1)
+
+**Status: COMPLETE** (2026-12-07, 20:27–20:40 UTC). Checked files: `main.tex` md5 d363057a89469acc5eb4055bff4d6b26,
+`main.pdf` md5 ffb9216c236d117a2eec3fe37a07f0cd (21 pp.), and the pre-round source `/tmp/dl_before_rev.tex` md5
+726572534a34a98a71691c7f4a83aa7e. All three match the request.
+
+**Scope.** I ran a word diff of the pre-round source against `main.tex`. Sixteen source lines changed (51, 148, 154, 155, 171,
+177, 433, 503, 542, 606, 721, 748, 756, 772, 774, 813), the number of lines is the same, and nothing else changed. I checked
+only this inserted text. No number changed, so I did not re-run the script.
+
+**Inserted text.**
+- My R1(a) (Cor. 7.7, l. 606), R1(b) (after Theorem C, l. 148) and R2 (statement of [FGu, Theorem 2], l. 542) are in
+  verbatim. So are my optional O1 (l. 772) and O2 (§1.6, l. 177).
+- Auditor 1's sentence in place of my R3 (l. 774) makes the same correction, and I accept it. It says "follows from (LC)"
+  although the nondecreasing-density case uses only Lemma 3.4(b). That is the paper's usual sense (with the elementary steps,
+  compare l. 756), and in that case the truncated measure is covered directly by Proposition 7.5(a). No change needed.
+- Remark 6.3, last sentence (l. 503): correct. Example 8.6 is example (ii) (same K and V, b = δ = 1/100) and gives a (Mix⁺)
+  certificate. Corollary 8.9(ii) with ε = 1, a = 1/100, R = 10 is the derivation through a right extension, and is correctly
+  said not to be a (Mix⁺) certificate for that measure. This is now consistent with l. 756 and l. 774 (F8).
+- The label "numerically" (Theorem D(c), Example 8.6, Corollary 8.9(ii), l. 774) is accurate. These failures rest on
+  numerical integration, or on a numerical value of K₁ (Remark 6.3, Section 9). The exact rational value of the certificate in
+  Example 8.6 is rightly left unlabelled.
+- §1.5, last sentence (l. 171): accurate. By Theorems B and C, no derivation in the classes reaches (K_κ) for 0<κ<1, in
+  particular (1.3) for n ≥ 2. The earlier claim that a positive answer must use "one of these mechanisms" is gone.
+- Theorem D(b) (l. 154): G(−2) = 1 − ½·⅓ = 5/6, and φ₋₁(5/6) = (0.6 + 0.5)⁻¹ = 10/11 for δ = ½. This agrees with
+  Proposition 6.2 (l. 473). (G is first defined in §3.2, l. 300, as is (BG) itself. Optional: write $\mu([-2,\infty))$.)
+- Auditor 1's optional changes at l. 148 (first sentence), 433, 756 and 813 are correct. The guaranteed part of the relative
+  cores is the one used in the proof of Lemma 3.4(a) (l. 318). Lemma 2.2(b) gives the log-concavity of affine images. The
+  certificates behind Corollary 8.9 may contain a monotone part, so "(LC) and the elementary monotone bound" is right. Item 5
+  of §10 matches Remark 7.9(2)(ii).
+- **Abstract (l. 51): not correct as applied.** "and, for $\kappa>0$, answer it negatively within the precisely defined
+  classes" includes κ = 1. There, Remark 7.8(a) (l. 614) shows that the (Mix⁺) certificate λ_inc = μ|_J, λ_0 = μ|_{[b,1)}
+  reaches (BG) with equality. Theorem C is stated only for 0<κ<1, and the abstract itself says "For $0<\kappa<1$ … no
+  certificate reaches the sharp bound". Theorem B covers 0<κ≤1, so for (Cyl), (Lin), (Push) and (Mix⁺) together the negative
+  answer holds exactly for 0<κ<1. "The precisely defined classes" correctly leaves out the informal (1D+) (Remark 3.8(d)).
+  Fix: replace "for $\kappa>0$" by "for $0<\kappa<1$". A test compile with this change in `/tmp/dl_audit2_rr1_fix` was clean
+  (three passes, no warnings or boxes, 21 pp.).
+
+**Build.** Three `pdflatex` passes in the fresh directory `/tmp/dl_audit2_rr1`, each with exit code 0. `main.log` has no line
+matching Warning, Overfull, Underfull or undefined. The output has 21 pages and 484 682 bytes, the same size as the committed
+file.
+
+**PDF matches source.** The `pdftotext -layout` outputs of the rebuilt and committed PDFs are identical. The two files differ
+in 68 bytes, all inside /CreationDate, /ModDate and the trailer /ID.
+
+**Metadata, author line, acknowledgment.** The title is unchanged. Author is "Curated by Paata Ivanisvili"; Creator and
+Producer are empty; there are 21 pages. The diff touches neither `\hypersetup` (l. 5) nor
+`\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (l. 45). The acknowledgment subsection is unchanged: one sentence,
+directly before `\begin{thebibliography}`. The inserted text contains no company names.
+
+**Re-review verdict: one remaining change. In the abstract (l. 51), replace "for $\kappa>0$, answer it negatively" with "for $0<\kappa<1$, answer it negatively". Everything else passes.**

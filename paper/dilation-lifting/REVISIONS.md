@@ -19,3 +19,11 @@ d363057a89469acc5eb4055bff4d6b26, `main.pdf` md5 ffb9216c236d117a2eec3fe37a07f0c
 
 Not applied (optional): audit 1 O6, O7; audit 2 O3 (attribution in Theorem 1.1), O4 (script labels). Build: three pdflatex passes, 0 warnings,
 no over/underfull boxes; 21 pp.; metadata unchanged.
+
+## Round 2 (2026-12-07 12:34 PT), after the round-1 re-reviews (audit 1 PASS; audit 2: one remaining change)
+`main.tex` md5 cdf69155c2b34a497ac3c6a865dbeadd, `main.pdf` md5 2f09aecbbaf9b194b729a0ad4c303c1d (21 pp.).
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 2 re-review (required) | abstract | "for $\kappa>0$, answer it negatively" → "for $0<\kappa<1$, answer it negatively" (at κ = 1 a certificate reaches (BG), Remark 7.8(a); narrows audit 1's optional O2 text) |
+
