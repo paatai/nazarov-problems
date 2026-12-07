@@ -387,7 +387,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
   - Rectifiability results for \(k_t=(\Re z)^3/|z|^4+t\Re z/|z|^2\):
     - \(t\in(-\infty,-2]\cup(0,\infty)\): Chunaev, JGA 2017, doi 10.1007/s12220-017-9780-9;
     - \(t\in(-2,-\sqrt2)\): Chunaev–Mateu–Tolsa, J. Anal. Math. 2019, doi 10.1007/s11854-019-0043-5;
-    - \(t\in(-t_0,0)\): Chunaev–Mateu–Tolsa, Math. Z. 2019, doi 10.1007/s00209-019-02332-7, arXiv:1803.02854, including AD-regular \(\Rightarrow\) uniform rectifiability.
+    - \(t\in(-t_0,0)\): Chunaev–Mateu–Tolsa, Math. Z. 294 (2020), no. 3–4, 1283–1340 (online 2019), doi 10.1007/s00209-019-02332-7, arXiv:1803.02854, including AD-regular \(\Rightarrow\) uniform rectifiability.
   - \(\Re(\bar z/z^2)=4k_{-3/4}\) lies in the unresolved window \([-\sqrt2,-t_0]\).
   - Huovinen (PAMS 2001) has an AD-regular example for \(t=-1\). Chunaev–Mateu–Tolsa (arXiv:1607.07663) describe it as follows: "there exists an AD-regular purely unrectifiable set \(E\) with \(0<\mathcal H^1(E)<\infty\) such that the operator \(T_{K_t}\) with \(t=-1\) is \(L^2(\mathcal H^1\lfloor E)\)-bounded".
   - Chunaev–Mateu–Tolsa 2018 list exactly two counterexamples: "\(t=-1\) or \(t=-\tfrac34\Rightarrow\exists\) purely unrectifiable \(E\)" (Huovinen and Jaye–Nazarov).

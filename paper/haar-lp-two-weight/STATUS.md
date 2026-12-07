@@ -196,7 +196,8 @@ family. All checked statements are local, so they are tested with their local co
 The quadratic A_p constant is not computed: it is a supremum over sequences.
 
 ## Status
-**Paper audit 1: PASS WITH MINOR REVISIONS (R1, R2; O1–O7). Paper audit 2 running. Revisions after audit 2.**
+**Both paper audits PASS WITH MINOR REVISIONS; revised (round 1, see `REVISIONS.md`); re-reviews by both auditors running.**
+- Current files: `main.tex` md5 4ba251285e303b0e294b368172d04d6a, `main.pdf` md5 427405a6f1a2b0f6c857443b26f1221b (16 pp.).
 
 ## Audits
 - 2026-12-07 05:43 PT: paper audit 1 (bc-0911650e…) and paper audit 2 (bc-bccce590…) launched (time box ~3 h). Blind checks of the statements
@@ -206,4 +207,11 @@ The quadratic A_p constant is not computed: it is a supremum over sequences.
   arguments, constants right; `check_lemmas.py` reproduces the committed output (20/20); wording neutral; all quotations and theorem numbers
   check out, including the published [NTV99] sentence; clean build. Required R1 (l. 765: drop the leading "The" from the [NTV97] title), R2
   (l. 66: unmatched parenthesis); optional O1–O7.
+- 2026-12-07 06:16 PT: paper audit 2 (bc-bccce590…, `AUDIT_paper_2.md`): **PASS WITH MINOR REVISIONS.** Items 7–12 all VALID (item 9 matches
+  `constructor_C.md` §§1–3; item 11 checked against the published [NTV99] text); §§3–9 and constants correct; code reproduces; own checks in
+  `code_audit2/` pass; clean build. Required R1, R2 (swapped I₋/I₊ labels in the proofs of Lemmas 7.1 and 8.2; R1 is hostile C's fix F1, which had
+  not reached the paper), R3 (abstract: "two estimates, new as far as we can tell,"), R4 (= audit 1 R1); optional O1–O6. The hostile audit's
+  recommendation of an independent expert reading before any public claim still applies.
+- 2026-12-07 06:16 PT: revision round 1 applied by the coordinator (all required changes; optional changes except audit 1 O6, O7); see `REVISIONS.md`.
+  Re-reviews by both auditors launched.
 
