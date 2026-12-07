@@ -133,6 +133,6 @@ initial offset is integrated out exactly (its law is computed by FFT), and only 
 no proof depends on it.
 
 ## Status
-**Both paper audits PASS WITH MINOR REVISIONS** (audit 1: R1, R2; audit 2: R1, R2 — the same two changes); revised in round 1 (see
-`REVISIONS.md`): current `main.tex` md5 b0efa6cd8d493dcb0d84bb5a74190dd0, `main.pdf` md5 c53398fd180bec042ff5278feba535e1 (16 pp.).
-The seven citations marked "not re-read" above were checked by both paper audits. Re-review round 1: audit 1 PASS; audit 2 running.
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 b0efa6cd…, main.pdf md5 c53398fd…,
+16 pp.). The required changes of both audits (R1, R2, identical in both) are applied, with five optional ones (see `REVISIONS.md`). The
+seven citations marked "not re-read" above were checked by both paper audits. Marked final 2026-12-07 10:59 PT.

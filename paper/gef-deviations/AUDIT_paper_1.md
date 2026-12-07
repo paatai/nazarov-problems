@@ -1,6 +1,6 @@
 # Paper audit 1 — paper/gef-deviations (independent; started 2026-12-07 18:28 UTC)
 
-STATUS: IN PROGRESS (Duties 1, 3, 5, 6 written; saved 19:05 UTC).
+STATUS: IN PROGRESS (Duties 1–6 written, Duty 7 and verdict being written; saved 18:58 UTC).
 
 Version audited: `main.tex` md5 55084d3c5b3480d07de07b2d683b2145 (75728 bytes), `main.pdf` md5 867caaaad9739cf68d9c5c3f144b6e00
 (as recorded in `STATUS.md`; to be rechecked). Sources read: `targets/ROLES.md`, `targets/gef-deviations/{AUDIT,NOTE,constructor_A,
@@ -213,7 +213,13 @@ paper's 107–113 is the printed range); [So00] Math. Res. Lett. 7 (2000), no. 4
   deviations of smooth linear statistics, for random polynomials and sections. It is not about the GEF, has no lower bound and no
   constants, so the paper's sentence "we found no explicit statement for smooth h" stays correct for the GEF. Citing it next to
   [ST05, GN19] would give a reader the closest analogue (optional O5).
-- **Verdict: novelty claims are correctly hedged and consistent with the literature check.**
+- **[GN19, §8.5] (see Duty 3b and Duty 2, item 6).** An unconditional bound P{|n̄(r,φ)| ≥ λ} ≤ exp(−Cλ²/‖∇φ‖²₂ + O(r² log² r)),
+  stated there as derivable from the proof of [GN19, Theorem 8], is in a paper the authors cite but is not mentioned. It does not
+  affect the novelty of Theorems 1.1–1.3 and Cor 1.4, but it falsifies the claim that Sodin's bound was the only unconditional estimate
+  found. It also falsifies "no explicit statement for smooth h" (it gives −log P ≳ c²r⁴ at t = cr³), and it gives a λ² rate for t ≫ r³,
+  stronger than Remark 5.1's λ^{2−o(1)}.
+- **Verdict: the main novelty claims are correctly hedged and stand. Three sentences of §1.3 and the framing in §5.5 and Problem 7.3
+  must be corrected to account for [GN19, §8.5] (R5).**
 
 ## Duty 5 — numerics
 Reran both scripts on a copy in `/tmp/audit1_code` (all library thread counts = 1; Python 3, NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0).
@@ -256,8 +262,8 @@ The paper reads well. The abstract and §1 state precisely what is proved, the q
 and every theorem says where its constants come from. The proofs are complete and the constants are explicit and checked. Remark 1.5
 says exactly where the interpolation theorem is used, and the conditional Remark 5.1 is labelled in its heading. Sentences are clear,
 and I found no typographical errors in the formulas, no undefined symbols, no dangling references, and no overclaiming. The defects
-are four local slips (R1–R4 below: two notation clashes, one wrong asymptotic in an open problem, and one overstated sentence in §6)
-and some optional polish.
+are one gap in the literature discussion (R5, [GN19, §8.5]), four local slips (R1–R4 below: two notation clashes, one wrong
+asymptotic in an open problem, and one overstated sentence in §6), and some optional polish.
 
 Checks on the slips:
 - R1: in the proof of Lemma 3.4(b), M is first the number of points (`$\{w_1,\dots,w_M\}$ and $b\in\C^M$`) and then the open-mapping

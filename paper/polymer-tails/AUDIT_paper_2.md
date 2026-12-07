@@ -1,7 +1,7 @@
 # Paper audit 2 (independent) — paper/polymer-tails
 
-**Status: COMPLETE (started 2026-12-07 about 18:20 UTC; finished 18:54 UTC). All seven duties done; verdict at the end: PASS WITH
-MINOR REVISIONS (R1, R2).**
+**Status: COMPLETE (started 2026-12-07 about 18:20 UTC; finished 18:54 UTC). All seven duties done; verdict PASS WITH MINOR
+REVISIONS (R1, R2). Re-review round 1 (18:58 UTC): R1 and R2 applied correctly; PASS.**
 
 Paper audited: `paper/polymer-tails/main.tex` (md5 76e179850c66a64cc521dd50045157db) / `main.pdf` (md5
 bbe170b699968c7ce902aed115c58c0d, 16 pp.), "The right tail of the free energy of directed polymers in weak disorder", with
@@ -276,3 +276,43 @@ After R1 and R2, update `STATUS.md` (rows "Remark 4.3" and "Remark 5.7") and reb
 
 **PASS WITH MINOR REVISIONS** — required changes R1 (Remark 4.3: add "ξ non-degenerate") and R2 (Remark 5.7: the bound w ≥ e^{−D}
 is also used in the short-horizon case of the proof of Theorem 5.1); optional O1–O7.
+
+## Re-review (round 1)
+
+Checked 2026-12-07 18:58 UTC against `REVISIONS.md`, Round 1. Pre-round source `/tmp/pt_before_rev.tex` (md5
+76e179850c66a64cc521dd50045157db, identical to the source audited above); new `main.tex` md5 b0efa6cd8d493dcb0d84bb5a74190dd0,
+`main.pdf` md5 c53398fd180bec042ff5278feba535e1. I did not read `AUDIT_paper_1.md`.
+
+**Inserted text.** Both files have 709 lines; exactly six lines differ, and a token-level diff shows only the changes listed in
+`REVISIONS.md`:
+
+- Line 355, Remark 4.3 (R1): inserted "that $\xi$ is non-degenerate,", giving exactly the R1 text. Correct.
+- Line 601, Remark 5.7 (R2): contains the R2 insertion "and in the short-horizon case of the proof of Theorem~\ref{thm:upper}"
+  verbatim, preceded by "Apart from the boundedness of the coordinates required by Lemma~\ref{lem:T},". The added clause is
+  correct and makes the sentence more precise: since D = ln c(β) − βa, the bound w ≥ e^{−D} is the same as ξ ≥ a, which is also part
+  of the hypothesis ξ_I ∈ [a,b]^I of Lemma 2.7 (it enters c_D through b − a). No other use of the bound occurs in §5; D enters u_D
+  and (5.11) only through Lemma 5.2 and the short-horizon case.
+- Line 532, Lemma 5.5 (O4): inserted "deterministic initial value $\Delta_{t_0}$ and". Correct, and consistent with Corollary 5.6
+  and Remark 5.8, where Δ_n = y − y′ is fixed by the conditioning.
+- Line 116, §1.4: "For a fixed finite horizon $T$," became "For finite horizons $T\to\infty$,", which correctly describes BA09
+  (asymptotics of R_ε(T) as T → ∞); "\cite[Corollary~1]{BA09}" became "\cite[Corollary~1(ii)]{BA09}" (O7). Correct.
+- Line 124, §1.6: "after time $m$" became "from time $m$ on". Correct: M^t = E_{0,0}[∏_{j=m}^t w(γ_j, j)] includes time m, and the
+  light cone is 0 ≤ j < m.
+- Line 311, Remark 3.3: "of order $\beta^{-1-d/2}$" became "$O(\beta^{-1-d/2})$". Correct.
+
+O2 was not applied because the quoted string in O2 included math delimiters that are not adjacent in the source. The exact source
+substring is `f(\xi)+\la\nabla f(\xi),\xi'-\xi\ra` (proof of Lemma 2.7). O2 stays optional.
+
+**Build.** Fresh scratch copy `/tmp/pa2/build_r1/`, three `pdflatex -interaction=nonstopmode` passes, all exit 0. The final log has
+no warning, no undefined reference or citation, no rerun request, and no over- or underfull box. Output: 16 pages, 463738 bytes.
+
+**Committed PDF.** The rebuild has the same size as the committed `main.pdf`, and `pdftotext` output (layout and raw) is identical.
+The 66 differing bytes are only `/CreationDate`, `/ModDate` and the trailer `/ID`. So the committed PDF matches the source.
+
+**Metadata, author line, acknowledgment.** Lines 1–50 of the source (preamble, `hypersetup`, title and author block) are unchanged.
+`pdfinfo`: Author "Curated by Paata Ivanisvili", Creator and Producer empty (raw `/Creator()`, `/Producer()`), no XMP stream.
+`\author{\NoCaseChange{Curated by Paata Ivanisvili}}` is unchanged, and the running heads in the PDF carry the same string. The
+prescribed acknowledgment sentence is unchanged, verbatim, the only text of the Acknowledgments subsection, and directly followed by
+`\begin{thebibliography}` (in the PDF, directly followed by "References"). The inserted text contains no names.
+
+**Verdict (round 1): PASS.**
