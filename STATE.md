@@ -25,7 +25,7 @@ small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16),
 - respectable-interior (N152): paper written (16 pp.); paper audits 1, 2 running (bc-c7298059…, bc-b9e02b9d…).
 - turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2 running (bc-1120e03a…, bc-d62651f3…).
 - bellman-bump (N022): paper written (13 pp.); paper audits 1, 2 running (bc-b85dd173…, bc-6ecec683…).
-- polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2 running (bc-4a063836…, bc-feae83e6…).
+- polygon-lebesgue (N135, N136): paper written (20 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:48, 22:39 PT; all beyond-the-list statements blind-checked VALID); reviser running (bc-71799e2d…).
 - skeleton-topology (N068): paper written (25 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (22:44, 22:38 PT); reviser running (bc-b126c98b…).
 
 ## Fourth wave (launched 09:10 PT) — closed
@@ -73,7 +73,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   for μ(α) = 2 (golden ratio included) lim I_λ(α)/log²λ = 2/π³ and L_λ(W_α)/log²λ → 8/π³; the limit exists iff μ(α) = 2; hence ω = Ω = 2/π³ (N136);
   polygons with exponent-2 slopes. Hostile: no fatal error (20:44 PT); blind A VALID ⇒ VERIFIED (20:45 PT): triangle asymptotics, limit iff μ(α) = 2,
   **N136 SOLVED** (ω = Ω = 2/π³); blind B VALID ⇒ **N135 SOLVED** (20:53 PT): L_λ(W_α)/log²λ → 8/π³ for μ(α) = 2 (golden ratio). Corollary 5 (general
-  polygons) conditional on Theorem 2′ (hostile only). Paper written (20 pp.); paper audits running.
+  polygons) conditional on Theorem 2′ — now blind-checked by paper audit 2 (§7). Paper (20 pp.): both audits PASS WITH MINOR REVISIONS; reviser running.
 
 ## Eighth wave (launched 21:56 PT; note-writer + constructor A each, ~3 h, incremental saving, ≤ 2 cores)
 - weak-boundedness (P030-Q2 / N036, implications between four weak-boundedness conditions for CZOs on non-doubling measures): bc-4252a46c…
