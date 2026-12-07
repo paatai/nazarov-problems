@@ -1,0 +1,286 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{citedthm}{Theorem}
+\renewcommand{\thecitedthm}{\Alph{citedthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\Ha}{\mathcal{H}}
+\newcommand{\wb}{\overline{w}}
+\newcommand{\Sp}{S_{\perp}}
+\newcommand{\sip}{\sigma_{\perp}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\vol}{vol}
+\raggedbottom
+
+\begin{document}
+
+\title[Steiner point, centroid and boundary centroid]{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20, 52A40; Secondary 52A10}
+\keywords{Steiner point, centroid, boundary centroid, width, mean width, cross-sections, sharp constants}
+
+\begin{abstract}
+Let $K$ be a convex body in $\R^d$, $d\ge2$, with Steiner point $s(K)$, centroid $c(K)$ and boundary centroid $c(\partial K)$, and let $w_K(u)$ be the width of $K$ in the direction of a unit vector $u$. We prove that
+\[
+|\ip{s(K)-c(K)}{u}|<\tfrac{d-1}{d}\,w_K(u),
+\]
+and that the constant $\frac{d-1}d$ cannot be decreased; it is approached by thin wedges. The proof rests on a formula for the Steiner point in terms of the cross-sections of $K$ orthogonal to $u$, and on a lower bound for the volumes of these cross-sections. If $K$ projects onto $[0,1]$ along $u$ and $T$ is the largest time at which a width of the cross-sections stops increasing, then $\ip{s(K)}{u}\le\frac{1+T}2$ and $\ip{c(K)}{u}\ge\frac Td$. For the Steiner point and the boundary centroid the sharp constant is $\frac12$ in the plane, and it lies between $\frac{2d-3}{2d-2}$ and $1$ for $d\ge3$; we reduce the conjecture that $\frac{2d-3}{2d-2}$ is the right value to an inequality for boundary centroids. For bodies of revolution the sharp constant for the Steiner point and the centroid is $\frac12$ in every direction. Finally, for the question of how far apart $c(K)$ and $c(\partial K)$ can be relative to the mean width $\wb(K)$, we note that $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\wb(K)$, where $\gamma_d$ is the mean width of a unit segment and $D_d$ is the constant of Myroshnychenko, Tatarko and Yaskin. The constant cannot be decreased, and for $d\ge3$ the upper bound is conditional on a recent preprint of Myroshnychenko, Ryabogin, Tatarko and Yaskin; under this condition the sharp constant in $\R^3$ is $2-\frac23\sqrt6$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+A convex body is a compact convex set $K\subset\R^d$ with nonempty interior. Its centroid and the centroid of its boundary are
+\[
+c(K)=\frac1{|K|}\int_Kx\dd x,\qquad c(\partial K)=\frac1{\Ha^{d-1}(\partial K)}\int_{\partial K}x\dd\Ha^{d-1}(x),
+\]
+where $|K|$ is the volume of $K$ and $\Ha^{d-1}$ is the $(d-1)$-dimensional Hausdorff measure. Nazarov, Ryabogin and Yaskin begin their paper \cite{NRY} as follows (\S1, p.~1):
+\begin{quote}
+Let $\Omega$ be a compact convex set with non-empty interior in ${\mathbb R^d}$, $d\ge 2$. How far apart can the centers of mass $c(\Omega)$ and $c(\partial\Omega)$ of the body $\Omega$ and its boundary $\partial\Omega$ be relative to some natural linear size of $\Omega$?
+
+This question was posed in [CFG, A25, page 36] and still remains mostly unresolved. In this article we consider the case when $d=2$ and the ``size'' is the width $w_{\Omega}(\theta)$ of $\Omega$ in some fixed direction $\theta$.
+\end{quote}
+Here [CFG] is the book \cite{CFG} of Croft, Falconer and Guy. In their concluding remarks (\S7, p.~18 of the arXiv version) they add:
+\begin{quote}
+One can also consider other pairs of distinguished points and other notions of ``linear size'' of a convex body. In [E] and [S], for instance, a sharp upper bound for the distance between the center of mass and the circumcenter of a planar convex body was found in terms of the diameter and the circumradius respectively. However, as far as we know, many natural questions in this area still remain open even in dimension $2$.
+\end{quote}
+Here [E] and [S] are the papers \cite{Eg} of Eggleston and \cite{Sc} of Scott. In this paper we consider a pair of distinguished points that involves the Steiner point (Section~\ref{sec:results-steiner}), and the mean width as a size (Section~\ref{sec:results-mw}).
+
+\subsection{Notation}\label{sec:notation}
+We write $\ip\cdot\cdot$ and $|\cdot|$ for the Euclidean inner product and norm, $e_1,\dots,e_d$ for the standard basis, $S^{d-1}$ for the unit sphere and $\sigma$ for the rotation invariant probability measure on $S^{d-1}$. For a nonempty compact convex set $K$, $h_K(u)=\max_{x\in K}\ip xu$ is its support function, $F(K,u)=\{x\in K:\ip xu=h_K(u)\}$ its support set in the direction $u\ne0$, and
+\[
+w_K(u)=h_K(u)+h_K(-u)
+\]
+its width in the direction $u\in S^{d-1}$. The mean width is $\wb(K)=\int_{S^{d-1}}w_K\dd\sigma$. The \emph{Steiner point} of $K$ is
+\begin{equation}\label{eq:steiner}
+s(K)=d\int_{S^{d-1}}h_K(u)\,u\dd\sigma(u).
+\end{equation}
+Equivalently, $s(K)=\int_{S^{d-1}}x_K(u)\dd\sigma(u)$, where $x_K(u)$ is the point of $F(K,u)$, which is unique for $\sigma$-almost every $u$ (Lemma~\ref{lem:meansupport}); so $s(K)$ is the mean of the support points of $K$ over a uniformly distributed normal direction. For a polytope $P$ this gives $s(P)=\sum_v\sigma(N(P,v))\,v$, the sum over the vertices $v$ of $P$, where $N(P,v)$ is the set of outer unit normals of $P$ at $v$. The Steiner point is continuous in the Hausdorff metric, Minkowski additive and equivariant under rigid motions, and it is characterized by these three properties \cite{Sh66,Sch71}; see \cite[Sections~1.7 and~5.4]{Sch} for these facts and for its interpretation as a curvature centroid. Unlike the centroid, it is not equivariant under affine maps.
+
+For a pair $p,q$ of the points $s,c,c(\partial\cdot)$ we consider the sharp constants in inequalities of the form $|\ip{p(K)-q(K)}u|\le C\,w_K(u)$:
+\[
+S_d=\sup_{K,u}\frac{\ip{s(K)-c(K)}u}{w_K(u)},\qquad B_d=\sup_{K,u}\frac{\ip{s(K)-c(\partial K)}u}{w_K(u)},
+\]
+the suprema over all convex bodies $K\subset\R^d$ and all $u\in S^{d-1}$. Replacing $K$ by $-K$ changes the sign of the numerators and does not change the denominators, so $S_d$ and $B_d$ are also the suprema of the absolute values. For the mean width we put
+\[
+M_d=\sup_K\frac{|c(K)-c(\partial K)|}{\wb(K)}.
+\]
+Finally, $\gamma_d=\int_{S^{d-1}}|u_1|\dd\sigma(u)$ is the mean width of a segment of length $1$, and $\kappa_k$ is the volume of the unit ball of $\R^k$ ($\kappa_0=1$).
+
+\subsection{Known results}\label{sec:known}
+In the plane the question was answered for the width, the diameter and the perimeter.
+
+\begin{citedthm}[Nazarov, Ryabogin and Yaskin {\cite[\S1]{NRY}}]\label{thm:NRY}
+For every planar convex body $\Omega$ and every unit vector $\theta$,
+\[
+|\ip{c(\partial\Omega)-c(\Omega)}\theta|\le\tfrac16\,w_\Omega(\theta),
+\]
+and consequently $|c(\partial\Omega)-c(\Omega)|\le\frac16\diam\Omega\le\frac1{12}\Ha^1(\partial\Omega)$. None of the three constants can be improved; thin isosceles triangles show this.
+\end{citedthm}
+
+For an affine function $\ell\ge0$ on $[0,1]$, $\ell\not\equiv0$, and $d\ge2$, put $I_j(\ell)=\int_0^1t^j\ell(t)^{d-2}\dd t$ and
+\begin{equation}\label{eq:Dd}
+f_d(\ell)=\frac{I_2(\ell)}{I_1(\ell)}-\frac{I_1(\ell)}{I_0(\ell)},\qquad D_d=\max_\ell f_d(\ell).
+\end{equation}
+These constants were found by Myroshnychenko, Tatarko and Yaskin \cite{MTY}: $D_d$ is the sharp constant in the inequality $|P_Hc(K)-c(P_HK)|\le D_d\,w_K(u)$, where $H$ is a hyperplane through the origin, $P_H$ the orthogonal projection onto $H$ and $u$ the direction of $P_Hc(K)-c(P_HK)$ (we quote this from \cite[\S1]{MRTY}). As recalled in \cite[\S1]{MRTY}, the sequence $D_d$ increases, $D_2=\frac16$, $D_3=1-\sqrt{2/3}$ and $\lim_dD_d=0.2016\ldots$ \cite{MTY}; the values $D_2$ and $D_3$ are also derived in Lemma~\ref{lem:D3} below. In the concluding remarks of \cite{NRY} the authors suspected that $D_d$ is the sharp constant for the pair $c(K)$, $c(\partial K)$ and the width in $\R^d$. This is the main result of a recent preprint.
+
+\begin{citedthm}[Myroshnychenko, Ryabogin, Tatarko and Yaskin {\cite[Theorem~1.1]{MRTY}}]\label{thm:MRTY}
+For every convex body $K\subset\R^n$, $n\ge2$, and every $u\in S^{n-1}$,
+\[
+|\ip{c(\partial K)-c(K)}u|\le D_n\,w_K(u),
+\]
+and consequently $|c(\partial K)-c(K)|\le D_n\diam K$. The constant $D_n$ is optimal in both inequalities.
+\end{citedthm}
+
+The preprint \cite{MRTY} (arXiv:2611.11635) exists in a first version of 8 November 2026 and has, as far as we know, not been refereed. Its proof uses a localization lemma of Kannan, Lov\'asz and Simonovits \cite{KLS}. We do not use Theorem~\ref{thm:MRTY} in any unconditional statement. For $d\ge2$ we write
+\begin{itemize}
+\item[$(\mathrm{H}_d)$] for every convex body $K\subset\R^d$ and every $u\in S^{d-1}$, $|\ip{c(\partial K)-c(K)}u|\le D_d\,w_K(u)$;
+\item[$(\mathrm{H}'_d)$] for every convex body $K\subset\R^d$, $|c(\partial K)-c(K)|\le D_d\diam K$.
+\end{itemize}
+Taking $u$ in the direction of $c(\partial K)-c(K)$ and using $w_K(u)\le\diam K$ one sees that $(\mathrm H_d)$ implies $(\mathrm H'_d)$. Since $D_2=\frac16$, $(\mathrm H_2)$ is Theorem~\ref{thm:NRY}, which is published. For $d\ge3$, $(\mathrm H_d)$ and $(\mathrm H'_d)$ are the assertions of Theorem~\ref{thm:MRTY}, and \emph{every statement below that uses them for some $d\ge3$ is marked ``conditional on $(\mathrm H_d)$'' or ``conditional on $(\mathrm H'_d)$'' in the statement itself.} The optimality part of Theorem~\ref{thm:MRTY} is shown in \cite[\S4]{MRTY} by explicit bodies; we redo this computation in Proposition~\ref{prop:flat}, so the lower bounds below are unconditional.
+
+We shall also use a classical fact about the centroid, due to Minkowski and Radon \cite{Ra}; see also \cite{Gr}.
+
+\begin{citedthm}[Minkowski--Radon]\label{thm:MR}
+For every convex body $K\subset\R^d$ and every $u\in S^{d-1}$,
+\[
+\frac{w_K(u)}{d+1}\le\ip{c(K)}u-\min_{x\in K}\ip xu\le\frac{d\,w_K(u)}{d+1}.
+\]
+\end{citedthm}
+
+For completeness we include the short proof in Section~\ref{sec:mw}. Theorem~\ref{thm:MR} is sharp for cones. For the Steiner point there is no inequality of this kind: by Lemma~\ref{lem:wedge} below, $(h_K(u)-\ip{s(K)}u)/w_K(u)$ can be arbitrarily small. Combining this with Theorem~\ref{thm:MR} one gets only $S_d\le1-\frac1{d+1}=\frac d{d+1}$.
+
+As far as we can tell, the sharp constants for pairs of centres that involve the Steiner point have not been studied; we found no inequality between the Steiner point and the centroid or the boundary centroid in terms of widths. For the mean width in dimension $d\ge3$, the openness check that preceded this work found no result; we observe below that, given Theorem~\ref{thm:MRTY}, the answer follows at once from a classical inequality.
+
+\subsection{Results on the Steiner point}\label{sec:results-steiner}
+Our results are stated for bodies in a normalized position. Every similarity $x\mapsto\alpha\rho x+a$ ($\alpha>0$, $\rho$ orthogonal, $a\in\R^d$) maps $s(K)$, $c(K)$ and $c(\partial K)$ to the corresponding points of the image (Lemma~\ref{lem:equiv}). Given $K$ and $u$, a suitable similarity maps $u$ to $e_1$ and $K$ to a body $K'$ with
+\begin{equation}\label{eq:normalized}
+\{\ip x{e_1}:x\in K'\}=[0,1],
+\end{equation}
+and divides all distances by $w_K(u)$. Hence $\ip{p(K)-q(K)}u/w_K(u)=\ip{p(K')-q(K')}{e_1}$ for any two of the three points $p,q$. We call a body with \eqref{eq:normalized} \emph{normalized}. For a normalized body $K$ we write $s_1=\ip{s(K)}{e_1}$, $c_1=\ip{c(K)}{e_1}$ and $b_1=\ip{c(\partial K)}{e_1}$, all in $[0,1]$.
+
+Let $K$ be normalized. For $t\in[0,1]$ its cross-section at height $t$ is
+\[
+K_t=\{z\in e_1^\perp:te_1+z\in K\},
+\]
+a nonempty compact convex subset of $e_1^\perp$. Let $\Sp=S^{d-1}\cap e_1^\perp$, with its rotation invariant probability measure $\sip$ (for $d=2$, $\Sp=\{e_2,-e_2\}$ and $\sip$ gives mass $\frac12$ to each point). For $\omega\in\Sp$ the function
+\[
+w_\omega(t)=w_{K_t}(\omega),\qquad t\in[0,1],
+\]
+is concave and continuous (Lemma~\ref{lem:sections}). We call its smallest maximizer $\tau(\omega)$ the \emph{peak time} of the width in the direction $\omega$: $w_\omega$ is strictly increasing on $[0,\tau(\omega)]$ and nonincreasing on $[\tau(\omega),1]$. We put
+\[
+T=T(K)=\sup_{\omega\in\Sp}\tau(\omega),\qquad T^+=T^+(K)=\sup_{\omega\in\Sp}\tau^+(\omega),
+\]
+where $\tau^+(\omega)$ is the largest maximizer of $w_\omega$. So $T$ is the largest peak time of the widths of the cross-sections, and $0\le T\le T^+\le1$. For a cylinder $[0,1]\times L$ all widths are constant, $T=0$ and $T^+=1$.
+
+\begin{theorem}[Steiner point and centroid]\label{thm:main}
+Let $d\ge2$. For every convex body $K\subset\R^d$ and every $u\in S^{d-1}$,
+\begin{equation}\label{eq:main}
+|\ip{s(K)-c(K)}u|<\frac{d-1}d\,w_K(u).
+\end{equation}
+The constant $\frac{d-1}d$ cannot be decreased, that is, $S_d=\frac{d-1}d$, and the supremum $S_d$ is not attained. More precisely, if $K$ is normalized, then
+\begin{enumerate}
+\item[(a)] $s_1\le\frac{1+T}2$, with strict inequality if $T>0$;
+\item[(b)] $c_1\ge\frac\tau d$ for every $\omega\in\Sp$ and every maximizer $\tau$ of $w_\omega$; in particular $c_1\ge\frac{T^+}d\ge\frac Td$.
+\end{enumerate}
+Equality in \eqref{eq:main} is approached by the wedges $W_n$ of \eqref{eq:wedge}, for which $T=1$, $s_1\to1$ and $c_1\to\frac1d$.
+\end{theorem}
+
+Since $T\le T^+$, part (a) is stronger than the bound $s_1\le\frac{1+T^+}2$, and part (b) is stronger than the bound $c_1\ge\frac Td$. In (b) it is essential that the peak times are defined by the widths of the cross-sections: with their support functions in place of their widths, (b) fails (Remark~\ref{rem:widths}). For $d=2$, Theorem~\ref{thm:main} says that $|\ip{s(K)-c(K)}u|<\frac12w_K(u)$. For $d\ge3$, (a) and (b) give $s_1-c_1\le\frac12+\frac{(d-2)T}{2d}$, so a body with $s_1-c_1$ close to $\frac{d-1}d$ has $T$ close to $1$ and is close to equality in both (a) and (b); the wedges have these properties.
+
+\begin{theorem}[Steiner point and boundary centroid]\label{thm:boundary}
+\begin{enumerate}
+\item[(i)] For every planar convex body $K$ and every unit vector $u$,
+\[
+|\ip{s(K)-c(\partial K)}u|<\tfrac12\,w_K(u),
+\]
+and $B_2=\frac12$; the supremum is not attained. More precisely, for every normalized planar convex body, $b_1\ge\frac T2$.
+\item[(ii)] For every $d\ge3$, $\frac{2d-3}{2d-2}\le B_d\le1$.
+\item[(iii)] (Conditional on $(\mathrm H_d)$.) For every $d\ge3$, $|\ip{s(K)-c(\partial K)}u|<(\frac{d-1}d+D_d)\,w_K(u)$ for every convex body $K\subset\R^d$ and $u\in S^{d-1}$; hence $B_d\le\frac{d-1}d+D_d$. In particular $B_3\le\frac53-\sqrt{2/3}=0.8501701\ldots$.
+\item[(iv)] If the inequality of Problem~\ref{prob:MLB} holds in dimension $d\ge3$, then $B_d=\frac{2d-3}{2d-2}$, and the supremum is not attained.
+\end{enumerate}
+\end{theorem}
+
+So $\frac34\le B_3\le1$, and $B_3\le0.8501701\ldots$ under $(\mathrm H_3)$. Problem~\ref{prob:MLB} asks whether $b_1\ge\frac1{2(d-1)}$ for every normalized body with $T=1$; it holds for $d=2$, where it is the main step in the proof of (i), and it is an equality in the limit for the wedges of Proposition~\ref{prop:wedgeB}.
+
+\begin{theorem}[bodies of revolution]\label{thm:revolution}
+Let $K\subset\R^d$, $d\ge2$, be a convex body of revolution (Definition~\ref{def:revolution}). Then
+\[
+|\ip{s(K)-c(K)}u|<\tfrac12\,w_K(u)\qquad\text{for every }u\in S^{d-1},
+\]
+and the constant $\frac12$ cannot be decreased, already for $u$ parallel to the axis.
+\end{theorem}
+
+\subsection{Results on the mean width}\label{sec:results-mw}
+The openness check of the question suggested to test thin cones and double cones as extremal bodies for the mean width in $\R^3$. They are far from extremal (Proposition~\ref{prop:families}). Instead, the mean width is at least $\gamma_d$ times the diameter, with equality only in the limit of thin bodies close to a segment, and the extremal bodies of \cite{MRTY} are of this kind. This reduces the mean width to the diameter.
+
+\begin{theorem}[mean width]\label{thm:mw}
+Let $d\ge2$.
+\begin{enumerate}
+\item[(i)] $M_d\ge D_d/\gamma_d$.
+\item[(ii)] (Conditional on $(\mathrm H'_d)$ if $d\ge3$; unconditional for $d=2$.) For every convex body $K\subset\R^d$,
+\[
+|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\wb(K).
+\]
+Hence $M_d=D_d/\gamma_d$, and the supremum is not attained. In particular $M_2=\frac\pi{12}$, and, conditionally on $(\mathrm H'_3)$, $M_3=2D_3=2-\frac23\sqrt6=0.3670068\ldots$.
+\item[(iii)] $\frac{\sqrt d}6\le\frac1{6\gamma_d}\le M_d\le\frac d{(d+1)\gamma_d}<\sqrt{3d}$.
+\end{enumerate}
+\end{theorem}
+
+Here $\gamma_d=\Gamma(\frac d2)/(\sqrt\pi\,\Gamma(\frac{d+1}2))$, so $\gamma_2=\frac2\pi$, $\gamma_3=\frac12$ and $\gamma_d\sim\sqrt{2/(\pi d)}$. For $d=2$, (ii) is a restatement of the perimeter bound of Theorem~\ref{thm:NRY}, because the perimeter of a planar convex body is $\pi$ times its mean width. Conditionally on $(\mathrm H'_d)$ for all $d$ and on $\lim D_d=0.2016\ldots$, $M_d/\sqrt d\to\sqrt{\pi/2}\,\lim_dD_d=0.2527\ldots$. Proposition~\ref{prop:sizes} treats other size functionals: the circumradius and the $L^p$ means of the width for $p>-1$ reduce to the diameter in the same way, while the minimal width, the inradius, the intrinsic volumes $V_k^{1/k}$ with $2\le k\le d$ (for example the volume, and the surface area for $d\ge3$) and the $L^p$ means of the width for $p\le-1$ admit no bound at all.
+
+\subsection{Comments}\label{sec:comments}
+As far as we can tell, Theorems~\ref{thm:main}, \ref{thm:boundary} and~\ref{thm:revolution}, the formula of Theorem~\ref{thm:section} and the reduction in Proposition~\ref{prop:reduction} are new. Theorem~\ref{thm:mw} and Proposition~\ref{prop:sizes} are immediate consequences of known results (Theorems~\ref{thm:NRY}--\ref{thm:MR}, the monotonicity of the mean width, and the bodies of \cite[\S4]{MRTY}); we have not found them stated. Inequality~\eqref{eq:mwdiam} is classical.
+
+The proof of Theorem~\ref{thm:main} has two halves that meet in the same extremal bodies. The Steiner point is the mean support point. If the outer normal $v$ makes an angle $\psi$ with $e_1$ and $v=\cos\psi\,e_1+\sin\psi\,\omega$, the height of the support point in the direction $v$ is determined by the cross-sections in the direction $\omega$, and averaging over $\psi$ gives an exact formula for $s_1$ in terms of the derivatives of $t\mapsto h_{K_t}(\omega)$ (Theorem~\ref{thm:section}). Pairing $\omega$ with $-\omega$ shows that only the pairs $(\omega,t)$ at which $w_\omega$ increases can push $s_1$ above $\frac12$, and these have $t\le T$. For the centroid we show that the volume of the cross-sections cannot decrease faster than $(T-t)^{d-2}$ before $T$ (Corollary~\ref{cor:decay}), which places the centroid at height at least $\frac Td$. Thin wedges over an edge make both halves sharp at once. For the boundary centroid the analogous decay estimate is not available for $d\ge3$, and this is where Problem~\ref{prob:MLB} remains open.
+
+Sections~\ref{sec:prelim}--\ref{sec:centroid} contain the preliminaries, the formula for the Steiner point and the volume estimate. Theorems~\ref{thm:main} and~\ref{thm:revolution} are proved in Section~\ref{sec:proofmain}, Theorem~\ref{thm:boundary} in Section~\ref{sec:boundary}, and Theorem~\ref{thm:mw} in Section~\ref{sec:mw}, together with other size functionals and explicit families in $\R^3$. Section~\ref{sec:numerics} reports numerical evidence and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}[equivariance]\label{lem:equiv}
+Let $\Lambda x=\alpha\rho x+a$ with $\alpha>0$, $\rho$ orthogonal and $a\in\R^d$. For every convex body $K$, $p(\Lambda K)=\Lambda p(K)$ for $p\in\{s,c,c(\partial\,\cdot)\}$, and $w_{\Lambda K}(\rho u)=\alpha\,w_K(u)$.
+\end{lemma}
+
+\begin{proof}
+For $c$ and $c(\partial\,\cdot)$ this follows from the change of variables formula, since $\Lambda$ multiplies $d$-dimensional volume by $\alpha^d$ and $\Ha^{d-1}$ by $\alpha^{d-1}$. For the Steiner point, $h_{\Lambda K}(u)=\alpha h_K(\rho^{\mathsf T}u)+\ip au$. By the rotation invariance of $\sigma$, $d\int h_K(\rho^{\mathsf T}u)\,u\dd\sigma(u)=\rho\, d\int h_K(v)\,v\dd\sigma(v)=\rho\,s(K)$, and $d\int\ip au\,u\dd\sigma(u)=a$ because $\int u_iu_j\dd\sigma(u)=\delta_{ij}/d$. The formula for the width follows from that for $h_{\Lambda K}$.
+\end{proof}
+
+By Lemma~\ref{lem:equiv}, the similarity $x\mapsto e_1-x$ maps a normalized body $K$ to a normalized body $K'$ with $\ip{p(K')-q(K')}{e_1}=-\ip{p(K)-q(K)}{e_1}$. Thus, to prove an upper bound for $|\ip{p(K)-q(K)}u|/w_K(u)$ it suffices to bound $\ip{p(K)-q(K)}{e_1}$ from above for normalized $K$.
+
+\begin{lemma}[mean support point]\label{lem:meansupport}
+Let $K\subset\R^d$ be a nonempty compact convex set. For $\sigma$-almost every $u\in S^{d-1}$ the support function $h_K$ is differentiable at $u$; at every such $u$ the support set $F(K,u)$ consists of the single point $x_K(u)=\nabla h_K(u)$. Moreover
+\[
+s(K)=\int_{S^{d-1}}x_K(u)\dd\sigma(u).
+\]
+\end{lemma}
+
+\begin{proof}
+The function $h=h_K$ is convex and finite on $\R^d$, hence differentiable at almost every point \cite[Theorem~25.5]{Ro}. Since $h$ is positively homogeneous of degree $1$, $h$ is differentiable at $x\ne0$ if and only if it is differentiable at $x/|x|$, and then $\nabla h(x)=\nabla h(x/|x|)$. Integrating in polar coordinates, we see that the set of $u\in S^{d-1}$ at which $h$ is not differentiable is $\Ha^{d-1}$-null. If $h$ is differentiable at $u$, then $F(K,u)=\{\nabla h(u)\}$ \cite[Corollary~1.7.3]{Sch}.
+
+The function $h$ is Lipschitz with constant $r=\max_{x\in K}|x|$, so its distributional gradient is the almost everywhere gradient $\nabla h$, which is bounded by $r$. Let $h_\eps=h*\phi_\eps$ with a smooth mollifier $\phi_\eps$ supported in the ball of radius $\eps$. Then $h_\eps\to h$ uniformly on the closed unit ball $B$ and $\nabla h_\eps=(\nabla h)*\phi_\eps\to\nabla h$ in $L^1(B)$. The divergence theorem for $h_\eps$ on $B$ and the limit $\eps\to0$ give
+\[
+\int_B\nabla h(x)\dd x=\int_{S^{d-1}}h(u)\,u\dd\Ha^{d-1}(u).
+\]
+In polar coordinates the left-hand side equals $\int_0^1r^{d-1}\int_{S^{d-1}}\nabla h(r\theta)\dd\Ha^{d-1}(\theta)\dd r=\frac1d\int_{S^{d-1}}\nabla h\dd\Ha^{d-1}$, because $\nabla h(r\theta)=\nabla h(\theta)$. Dividing by $\Ha^{d-1}(S^{d-1})$ we get $\int\nabla h\dd\sigma=d\int h(u)\,u\dd\sigma(u)=s(K)$.
+\end{proof}
+
+\begin{lemma}[concave functions]\label{lem:concave}
+Let $f$ be concave and continuous on $[0,1]$, and let $\tau_0\le\tau_1$ be its smallest and its largest maximizer.
+\begin{enumerate}
+\item[(a)] $f$ is strictly increasing on $[0,\tau_0]$, and $f'(t)>0$ at every $t\in(0,\tau_0)$ at which $f$ is differentiable.
+\item[(b)] $f$ is nonincreasing on $[\tau_0,1]$, and $f'(t)\le0$ at every $t\in(\tau_0,1)$ at which $f$ is differentiable.
+\item[(c)] $f$ is nondecreasing on $[0,\tau]$ for every maximizer $\tau$, in particular on $[0,\tau_1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $0\le s<t\le\tau_0$. Then $f(s)<f(\tau_0)$, because $s$ is not a maximizer. If $t<\tau_0$, write $t=\lambda s+(1-\lambda)\tau_0$ with $\lambda\in(0,1)$; concavity gives $f(t)\ge\lambda f(s)+(1-\lambda)f(\tau_0)>f(s)$. For $t\in(0,\tau_0)$ the difference quotients $(f(r)-f(t))/(r-t)$, $r>t$, are nonincreasing in $r$, so the right derivative satisfies $f'_+(t)\ge(f(\tau_0)-f(t))/(\tau_0-t)>0$. (b) If $\tau_0\le s<r\le1$, then $s=\lambda\tau_0+(1-\lambda)r$ with $\lambda\in(0,1]$, and $f(s)\ge\lambda f(\tau_0)+(1-\lambda)f(r)\ge f(r)$. For $t\in(\tau_0,1)$ the left derivative satisfies $f'_-(t)\le(f(t)-f(\tau_0))/(t-\tau_0)\le0$. (c) If $0\le s<t\le\tau$, then $t=\lambda s+(1-\lambda)\tau$ with $\lambda\in[0,1)$, and $f(t)\ge\lambda f(s)+(1-\lambda)f(\tau)\ge f(s)$.
+\end{proof}
+
+\begin{lemma}[cross-sections]\label{lem:sections}
+Let $K\subset\R^d$ be a normalized convex body.
+\begin{enumerate}
+\item[(i)] For $t\in(0,1)$ the section $K_t$ contains a $(d-1)$-dimensional ball; in particular $A(t)=\vol_{d-1}(K_t)>0$ and $w_\omega(t)>0$ for all $\omega\in\Sp$.
+\item[(ii)] $K_{(1-\lambda)s+\lambda t}\supseteq(1-\lambda)K_s+\lambda K_t$ for $s,t,\lambda\in[0,1]$.
+\item[(iii)] For $\omega\in\Sp$ the function $G_\omega(t)=h_{K_t}(\omega)$ is concave and continuous on $[0,1]$, and so is $w_\omega=G_\omega+G_{-\omega}$. In particular $G_\omega$ is differentiable on $(0,1)$ outside a countable set.
+\item[(iv)] $|G_\omega(t)-G_{\omega'}(t)|\le r|\omega-\omega'|$ for all $t$, where $r=\max_{x\in K}|x|$. The map $(\omega,t)\mapsto G_\omega(t)$ is continuous on $\Sp\times[0,1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $B(p,\rho)\subset K$ be a closed ball with $\rho>0$; then $0<p_1<1$. If $p_1=t$ there is nothing to prove. If $p_1>t$, pick $q\in K$ with $q_1=0$ and put $\lambda=t/p_1\in(0,1)$. By convexity $K$ contains $\lambda B(p,\rho)+(1-\lambda)q=B(\lambda p+(1-\lambda)q,\lambda\rho)$, a ball whose centre has first coordinate $t$. If $p_1<t$, use $q\in K$ with $q_1=1$ and $\lambda=(1-t)/(1-p_1)$. (ii) If $z\in K_s$ and $z'\in K_t$, then $(1-\lambda)(se_1+z)+\lambda(te_1+z')\in K$. (iii) Concavity follows from (ii) and $h_{(1-\lambda)X+\lambda Y}=(1-\lambda)h_X+\lambda h_Y$. If $t_n\to t$ and $z_n\in K_{t_n}$ satisfy $\ip{z_n}\omega=G_\omega(t_n)$, a subsequence of $t_ne_1+z_n$ converges to a point $te_1+z\in K$, so $\limsup G_\omega(t_n)\le G_\omega(t)$. A concave function on $(0,1)$ is continuous, and at the end points concavity gives $\liminf_{t\to0}G_\omega(t)\ge G_\omega(0)$ and $\liminf_{t\to1}G_\omega(t)\ge G_\omega(1)$; so $G_\omega$ is continuous on $[0,1]$. A concave function is differentiable outside a countable set. (iv) The inequality holds because $K_t\subset\{|z|\le r\}$. Together with the continuity of each $G_\omega$ it gives the joint continuity.
+\end{proof}
+
+Since $\Sp$ is invariant under $\omega\mapsto-\omega$, the definitions of Section~\ref{sec:results-steiner} apply: $\tau(\omega)$ and $\tau^+(\omega)$ are the smallest and the largest maximizer of $w_\omega$, and $\tau(\omega)=\tau(-\omega)$ because $w_\omega=w_{-\omega}$. By Lemma~\ref{lem:sections}(i), $\max w_\omega>0$.
+
+We use the polar decomposition of $\sigma$ with respect to $e_1$. Every $v\in S^{d-1}\setminus\{\pm e_1\}$ can be written uniquely as $v=\cos\psi\,e_1+\sin\psi\,\omega$ with $\psi\in(0,\pi)$ and $\omega\in\Sp$, and with $W(\theta)=\int_0^\theta\sin^{d-2}\varphi\dd\varphi$,
+\begin{equation}\label{eq:polar}
+\int_{S^{d-1}}F\dd\sigma=\frac1{W(\pi)}\int_{\Sp}\int_0^\pi F(\cos\psi\,e_1+\sin\psi\,\omega)\sin^{d-2}\psi\dd\psi\dd\sip(\omega)
+\end{equation}
+for every nonnegative or integrable Borel function $F$. For $d=2$, \eqref{eq:polar} reads $\int F\dd\sigma=\frac1{2\pi}\int_0^\pi(F(\cos\psi,\sin\psi)+F(\cos\psi,-\sin\psi))\dd\psi$.
+
+\end{document}

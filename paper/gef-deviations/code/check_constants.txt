@@ -1,0 +1,43 @@
+[ok] Lemma 2.4: min phi/x^2 = 0.6713 >= 0, max phi/x^2 = 1.1350 <= zeta(2) = 1.6449
+       eps_L at L^2 = 3.14159: 1.014967
+       eps_L at L^2 = 3.17000: 0.997772
+       eps_L at L^2 = 3.20000: 0.979979
+       eps_L at L^2 = 4.00000: 0.616309
+       eps_L at L^2 = 9.00000: 0.044930
+[ok] Lemma 3.4(a), L^2 = 3.17: eps = 0.997772 < 1; threshold eps_L = 1 at L^2 = 3.1662866
+[ok] Lemma 3.4(a), hand bound at L^2 = 3.17: e^(-1.585) = 0.204948, (1 + 2(q + q^4 + 1e-6))^2 - 1 = 0.997774 < 1
+[ok] Lemma 3.4(a), eps_L <= 4.05 e^(-L^2/2) for L >= 3: max over a = L^2/2 >= 4.5 of eps e^a = 4.04444
+[ok] Lemma 3.4(a), analytic constant: 4(1+2e^(-3a)) + 4e^(-a)(1+2e^(-3a))^2 at a = 4.5: 4.04445
+[ok] Lemma 3.4(a), eps_3: eps_3 = 0.044930 <= 0.045
+[ok] Remark 1.5 / Cor. 3.6: pi/3.17 = 0.99104; pi/threshold = 0.99220
+[ok] Cor. 3.7, log((1+e)/(1-e)) <= 2.1 e: 2/(1-0.045) = 2.0942
+[ok] Cor. 3.7, pi^2/24 <= 0.42: pi^2/24 = 0.41123
+[ok] Cor. 3.7(a): (4pi/9)(2.6*0.045 + 0.42) = 0.74979 <= 0.75; 6.75/pi = 2.1486 <= 2.2
+[ok] Cor. 3.7(b): 10.4*3.36 = 34.944 <= 144/4.1 = 35.122
+[ok] Cor. 3.7(b), L^2 = 9 near the top of the range: 2 log(144/1.68^2) = 7.8645 < 9
+[ok] Section 4.1, n0 <= 2.125 rho^2, 2 sqrt(n0) < 3 rho: 2 sqrt(2.125) = 2.9155 < 3; 4*2.125 = 8.5 <= 9
+[ok] Lemma 4.1(P1): 27/8 >= 2
+[ok] Lemma 4.3(a), |b|^2 = 0.0: (1/2)E max(log|b|^2, log E) = -0.288607832451, formula = -0.288607832451
+[ok] Lemma 4.3(a), |b|^2 = 0.3: (1/2)E max(log|b|^2, log E) = -0.149148076325, formula = -0.149148076325
+[ok] Lemma 4.3(a), |b|^2 = 1.0: (1/2)E max(log|b|^2, log E) = 0.109691967198, formula = 0.109691967198
+[ok] Lemma 4.3(a), |b|^2 = 4.0: (1/2)E max(log|b|^2, log E) = 0.695036856765, formula = 0.695036856765
+[ok] Lemma 4.3(b): (log 2)^2 + (4/e)(log 2 + 1/2)/4 = 0.91939 <= 0.92; max_y y e^(-y/4) = 4/e = 1.47152
+[ok] Lemma 4.3(b), Monte Carlo (evidence): Var log|b+zeta| at |b| = 0, .5, 1, 2, 5: 0.4116, 0.4054, 0.3432, 0.1422, 0.0204  (pi^2/24 = 0.4112)
+[ok] Prop. 4.4 (E1): (3/2) log 2 + gamma/2 = 1.32833 <= 1.33
+[ok] Prop. 4.4 (E2): log 2 + gamma/2 = 0.98176 <= 0.99; 0.99*4*pi = 12.4407 <= 12.5
+[ok] Prop. 4.4 (E3): e^(-9/8) = 0.32465 < 1/2; 4 sqrt 2 = 5.6569 <= 6
+       n_*(G) for G = 0.1: 3
+       n_*(G) for G = 1: 7
+       n_*(G) for G = 10: 11
+       n_*(G) for G = 100: 15
+       n_*(G) for G = 10000: 24
+[ok] Cor. 4.5: 2.68 + log 2 = 3.37315 <= 3.4
+[ok] Prop. 4.8(ii): 2*(32 pi/9) = 22.3402 <= 23; 1 - e^(-0.2) = 0.1813 <= 1/2
+[ok] Prop. 4.8(iii): pi^4 e^0.2 / 24 = 4.95732 <= 5
+[ok] Cor. 4.9: f(0.1) = 0.098779 > 0.096 = 2*0.04*1.2; min f' on [0, 0.1] = 0.9609 > 0
+[ok] Cor. 4.9, constant: 8/(1 - 0.01 e^0.2)^2 = 8.19906 <= 8.21
+       sigma = sqrt(zeta(3)/(16 pi)) = 0.154642; 8 sigma = 1.23714
+[ok] Section 7, Gaussian rate below the tilt bound: 8/zeta(3) = 6.6553 <= 8.21 (uses ||Lap h||_2^2 >= pi eta^2 A_eta^2)
+[ok] Section 7, Gaussian rate above the Cor. 3.7(b) bound: pi/(3.36*9) = 0.1039 <= 8/zeta(3) = 6.6553 (uses ||Lap h||_2^2 <= pi R0^2 G^2)
+
+ALL CHECKS PASSED
