@@ -22,7 +22,7 @@ skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (1
 
 ## Papers in progress
 - sphere-skeletons (N069): writer running (bc-4e482457…).
-- dilation-lifting (N104): writer running (bc-8ea82c0c…).
+- dilation-lifting (N104): paper written (21 pp.; 13 beyond-the-list items); paper audits running (bc-4440c5f2…, bc-48504563…).
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
@@ -119,7 +119,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   gap-level certificate from (LC) reaches the target at the model; κ < 0: Lemma T, Combination Lemma, level splitting, two-piece V, half-lines
   suffice (settles both hostile counterexamples); open: Conjecture H. Blind B (10:29 PT): D1–D4 VALID, D5–D6 VALID WITH
   (wording) FIXES. Hostile B (10:52 PT): no fatal error, Thm 3.3 VALID; Remark 3.4(e) INVALID (withdrawn); Prop. 5.5 title fix ⇒ second
-  pass VERIFIED; N104 still partial (open: Conjecture H). Paper writer running (bc-8ea82c0c…).
+  pass VERIFIED; N104 still partial (open: Conjecture H). Paper written (21 pp.); paper audits running.
 - lattice-lebesgue (ATT / N223, Lebesgue constants ≳ lnⁿN for dilates of any bounded W containing a ball): **N223 VERIFIED partial**
   (06:53 PT; hostile + blind A + blind B; conjecture open): (C) ⟺ lattice statement (Q*_n) (counterexample cube ∪ countable rational set if
   it fails), descent n ⇒ n−1; n = 2 for a fat extreme (star-shaped w.r.t. a disc, Lipschitz domains, polynomial cusps; polygons known);
