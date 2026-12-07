@@ -155,6 +155,16 @@ def regions(name):
         return [Arc(0.0, 1.0, 0.0, np.pi / 2), Seg((0, 0), (0.5, 0))]
     if name == "annulus_disc":       # planar annulus + parallel small disc above its hole
         return [Seg((0.5, 0), (1.5, 0)), Seg((0, 0.4), (0.3, 0.4))]
+    if name == "nested_spheres":     # three concentric spheres (multi-scale, non-radial densities allowed)
+        return [Arc(0.0, 1.0, 0.0, np.pi), Arc(0.0, 0.5, 0.0, np.pi), Arc(0.0, 0.25, 0.0, np.pi)]
+    if name == "nested_hemis":       # three nested lower hemispheres
+        return [Arc(0.0, 1.0, 0.0, np.pi / 2), Arc(0.0, 0.6, 0.0, np.pi / 2), Arc(0.0, 0.36, 0.0, np.pi / 2)]
+    if name == "disc_stack":         # five coaxial unit discs
+        return [Seg((0, z), (1, z)) for z in (-0.4, -0.2, 0.0, 0.2, 0.4)]
+    if name == "double_cone":
+        return [Seg((0, 0), (1, 1)), Seg((0, 0), (1, -1))]
+    if name == "geometric_discs":    # discs of radii 2^-k at heights 2^-k (scale-invariant tower)
+        return [Seg((0, 2.0 ** -k), (2.0 ** -k, 2.0 ** -k)) for k in range(0, 4)]
     raise ValueError(name)
 
 

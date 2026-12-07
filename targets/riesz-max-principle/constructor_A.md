@@ -15,12 +15,13 @@ We work in a class slightly larger than 𝒜_d, so that singular "planar" measur
 **Definition.** 𝒢_d(s) is the set of finite positive compactly supported Borel measures μ ≠ 0 on ℝ^d such that
 * (G1) Λ_μ := sup_{w∈ℝ^d} ∫|y−w|^{−s}dμ(y) < ∞;
 * (G2) R^sμ is continuous on ℝ^d;
-* (G3) the set S_0(μ) := {z ∈ supp μ : lim_{t→0} μ(B(z,t))/μ(B(z,t/4)) exists and is < 2·4^d} is dense in supp μ.
+* (G3) the set S_0(μ) := {z ∈ supp μ : lim_{t→0} μ(B(z,t))/μ(B(z,t/4)) exists and is < 2·4^d} is dense in supp μ;
+* (G4) μ(∂B(z,τ)) = 0 for every z ∈ supp μ and τ > 0.
 
 (G1) gives θ_μ ≤ Λ_μ < ∞ (since μ(B(w,r))r^{−s} ≤ ∫_{B(w,r)}|y−w|^{−s}dμ) and absolute convergence of every integral below.
 𝒜_d ⊂ 𝒢_d(s) for 0 < s < d: (G1) because ρ is bounded with compact support; (G2) standard (dominated convergence; |y−w|^{−s}
 is locally integrable); (G3) with S_0 ⊃ {ρ > 0}, which is dense in supp μ, because μ(B(z,t)) = ρ(z)ω_d t^d(1+o(1)) as t → 0,
-so the ratio tends to 4^d.
+so the ratio tends to 4^d; (G4) by absolute continuity.
 
 **Lemma 1.1 (elementary kernel bounds).** Let 0 < s < d, μ positive with θ_μ ≤ θ.
 (a) If |a−b| ≤ |b|/2 then |K(a)−K(b)| ≤ C_K|a−b|/|b|^{s+1}, C_K := max(1,s)·2^{s+1}.
@@ -37,9 +38,9 @@ For s < 1: u^{1−s} ≤ t^{1−s} and G(t) ≤ θt^s. ∎
 A := sup_{supp μ}|R^sμ| and θ := θ_μ. Then for every x ∈ ℝ^d
   |R^sμ(x)| ≤ A + C_1θ,  C_1 = C_1(d,s) := 2·4^s + 2^s + 8·4^d·max(1,s) + C_K(s+1).
 
-*Proof.* For z ∈ ℝ^d and τ > 0 write R_τμ(z) := ∫_{|y−z|>τ}K(y−z)dμ(y). The map z ↦ R_τμ(z) is continuous (the integrand is
-bounded by τ^{−s} on the domain, and the domains {|y−z| > τ} vary continuously in measure because μ(∂B(z,τ)) = 0 — for μ ∈ 𝒢_d(s)
-this follows from (G1): μ charges no sphere? — see Remark 1.2′).
+*Proof.* For z ∈ ℝ^d and τ > 0 write R_τμ(z) := ∫_{|y−z|>τ}K(y−z)dμ(y). For fixed τ the map z ↦ R_τμ(z) is continuous at
+every z ∈ supp μ: if z_n → z, the integrands K(y−z_n)1_{|y−z_n|>τ} are bounded by τ^{−s} and converge to K(y−z)1_{|y−z|>τ} at
+every y ∉ ∂B(z,τ), i.e. μ-a.e. by (G4); dominated convergence (μ is finite).
 
 *Step 1: for z ∈ supp μ and τ > 0, |R_τμ(z)| ≤ A + C_0θ, C_0 := 2·4^s + 8·4^d·max(1,s) + C_K(s+1)/2.*
 By continuity of R_τμ and density of S_0(μ) it suffices to take z ∈ S_0(μ). Put b := 2·4^d, τ_k := 4^{−k}τ,
@@ -67,10 +68,11 @@ Every y ∈ supp μ has |y−x| ≥ r, so the first integral is ≤ r^{−s}μ(B
 so by Lemma 1.1(a),(b) it is ≤ C_K r(s+1)θ/(2r) = C_K(s+1)θ/2. With Step 1 at z = x*, τ = 2r:
 |R^sμ(x)| ≤ A + (C_0 + 2^s + C_K(s+1)/2)θ = A + C_1θ. For x ∈ supp μ the bound is trivial. ∎
 
-*Remark 1.2′.* The only place where "μ charges no sphere" is used is the continuity of z ↦ R_τμ(z) and the identity
-∫_{B′} = ∫_{B̄′}. For μ ∈ 𝒜_d it is obvious. For the planar measures of §2 (density f ∈ C_c on an m-plane, m ≥ 2... or m = 1)
-spheres meet the plane in (m−1)-spheres, which are null for H^m. In general, (G1) alone does not exclude mass on a sphere only
-when... we never need that generality: §§1–2 use Prop. 1.2 only for 𝒜_d and for planar measures.
+*Remark 1.2′.* (G4) is used only for the continuity of R_τμ at points of supp μ (Step 1). Open versus closed balls never matter
+for the growth bounds, since μ(B̄(x,r)) = lim μ(B(x,r+1/n)) ≤ θr^s. (G4) holds for 𝒜_d, for the planar measures of §2 (a sphere
+meets an m-plane in an (m−1)-sphere, a point or ∅, all H^m-null) and for the spherical measures of §4 (a sphere centred at a
+point of S² meets S² in a circle, a point or ∅). It can fail for a sphere centred off the support, e.g. ∂B(0,1) for
+μ = σ on S²; this is harmless.
 
 *Remark.* [EN18, p. 5] states this inequality (with an unspecified C in front of sup_{supp}) as a consequence of
 [NTV98, Thm 7.1]; the proof above is self-contained, has constant 1 in front of A, and needs no a priori growth hypothesis

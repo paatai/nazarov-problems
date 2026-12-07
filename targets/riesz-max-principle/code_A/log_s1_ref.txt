@@ -1,0 +1,1 @@
+{"region": "hemisphere", "s": 1.0, "panels": 51, "lp_value": 1.8242259132055132, "x0": [0.0, -1.25], "dir": [0, 1], "post_sup_supp": 1.402153311930036, "post_sup_off": 2.1483015518941664, "post_argmax": [0.0, -1.0999999999999992], "post_ratio": 1.5321445476864952, "n_active": 50, "seconds": 22.5}
