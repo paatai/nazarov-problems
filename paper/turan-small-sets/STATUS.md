@@ -88,7 +88,8 @@ Books [BE95], [Le], [Tu] and Remez's note [Re]: standard data, not re-checked.
 | `code/worst_case.py` → `code/worst_case.txt` | the search of §10 (second-order cone programs, at most two threads); evidence only |
 
 ## Status
-**Revisions applied, awaiting confirmation by both auditors.** Both paper audits returned PASS WITH MINOR REVISIONS. The
+**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 da9fe8b1…, main.pdf md5 08100088…, including
+the four flagged strengthenings, each re-derived by both auditors). Both paper audits returned PASS WITH MINOR REVISIONS. The
 required changes R1 (proof of Theorem C, one merged text for both audits) and R2 (Remark 7.3(a)) are applied. Of the optional
 suggestions, audit 1 O1–O4 and O6 and audit 2 O1–O8 are applied, and audit 1 O5 is declined. Four changes strengthen a
 statement and are flagged in `REVISIONS.md` for re-check:
@@ -121,4 +122,10 @@ statement and are flagged in `REVISIONS.md` for re-check:
   - Build clean: 3 passes, no warnings, boxes or undefined references; `constants.py` rerun gives identical output (33/33).
   - main.tex md5 da9fe8b1f101e442f827d5d53daa4550, main.pdf md5 08100088535a4db93e23919f0761a4ad (22 pp.). Awaiting
     confirmation by both auditors.
+- 2026-12-07 00:27 PT: re-reviews (round 1, main.tex md5 da9fe8b1…): paper audit 1 **PASS** and paper audit 2 **PASS**. Both re-derived the four strengthenings
+  independently, all VALID: (1) rate 7.2v in Prop. 6.5 / Remark 6.6 (Lemma 6.4's factor ≤ 4c_x r_A r_B; Theorem A applies to both parts since v ≤ ½);
+  (2) Remark 6.6 for a single κ-cluster (Cor. 3.2(a) with K = κ, x₀ < ⅛); (3) §11, x ≤ ⅛ and D ≥ e^{Cs} (Lemma 7.2's gap condition and |I∖G| ≤ ½ need
+  only D ≥ e^{O(s)}; Lemma 2.2 on G gives mΓ_m(2A_N)^{s−1}); (4) the strict inequality. Required changes of both audits applied correctly; the proof
+  of Theorem C reads correctly; optional edits add no other claim; declining audit 1 O5 sound; clean build, PDF bit-identical to a date-pinned rebuild,
+  metadata and writing rule fine; `constants.py` 33/33 PASS. Status: **FINAL** (passed two independent paper audits).
 

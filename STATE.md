@@ -13,19 +13,18 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces).
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 37
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 38
 abn-constant (7 pp.), backward-uniqueness v2 (21), basin-tails (13), beckner-cube (13), bellman-bump (13), bernoulli-factory (14), burgers-continuity (14), chemotaxis-bound (13),
 cww-constant (17), energy-chain (23), exp-sum-zeros (15), five-conditions (15), flotation-continuum (12), gef-basins (23), gef-normality (18), gradient-curve-tail (13),
 jlm-constants (16), large-spaces (13), lp-boundary (21), lp-consensus (14), lpp-weights (21), maximal-lower-bound (12), mini-observations (9), mps-inequality (10),
 nazarov-q9 (19), nazarov-q11 (14), nodal-concentration (19), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), polygon-lebesgue (20), respectable-interior (16),
-skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), zygmund-union (16).
+skeleton-topology (25), small-order-argument (13), smooth-backward-uniqueness (16), turan-constant (16), turan-small-sets (22), zygmund-union (16).
 
 ## Papers in progress
 - dirichlet-convex (N137): writer running (bc-b2ae2859…).
 - two-point-bellman (N209): paper written (11 pp.; 00:06 PT); paper audits 1, 2 running (bc-b835e27d…, bc-d6062eb2… — audit 2 relaunched after a service error); Theorem B and remarks beyond the verified list split for blind checks.
 - random-sparse-zygmund (N233): paper written (17 pp.; 00:24 PT); paper audits 1, 2 running (bc-8fa68ab2…, bc-f528a4a5…); 8 beyond-the-list items split for blind checks.
 - green-potential (N006): paper written (18 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS (00:24, 00:26 PT; all 12 beyond-the-list items blind-checked VALID; wording fixes only); reviser running (bc-059a66ef…).
-- turan-small-sets (N234): paper written (22 pp.); paper audits 1, 2: PASS WITH MINOR REVISIONS; revisions applied (00:14 PT; main.tex md5 da9fe8b1…; four flagged strengthenings: rate 7.2v in Prop. 6.5/Rem. 6.6, Rem. 6.6 for one cluster, §11 case D ≥ e^{Cs} covered, strict inequality in §11); re-reviews running.
 
 ## Fourth wave (launched 09:10 PT) — closed
 salem-lp (literature-solved), beckner-cube (final), nonsmooth-decay (final), gradient-curve-tail (final), turan-constant (final; consider N234 with
