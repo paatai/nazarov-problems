@@ -22,13 +22,13 @@ For every p > 2 there is Φ_p, finite on finite arguments, with C_LT ≤ Φ_p(C_
 ### Step 1 (12:30–12:33). Sources read
 `targets/ROLES.md`; `problems/N004-*/problem.tex`; `data/src/P011/main.tex` (NTV 1999: Theorems 0.1–0.3, the four-sum
 decomposition with disbalanced Haar functions, the operator T_0 with α_I = |p_I||q_I||I|). Notation used below:
-a_I = ½Δ_I v, b_I = ½Δ_I w (so ⟨v⟩_{I±} = ⟨v⟩_I ∓ ... precisely ⟨v⟩_{I−} = ⟨v⟩_I + a_I, ⟨v⟩_{I+} = ⟨v⟩_I − a_I, same for w),
+a_I = ½Δ_I v, b_I = ½Δ_I w (so ⟨v⟩_{I−} = ⟨v⟩_I + a_I, ⟨v⟩_{I+} = ⟨v⟩_I − a_I, and the same for w),
 V_I = ⟨v⟩_I, W_I = ⟨w⟩_I, p_I = 2a_I/V_I, q_I = 2b_I/W_I ∈ [−2,2], r = p/(p−2) > 1, r′ = p/2.
 The summand of C_LT is β_I := ¼|Δ_I w|² V_I/W_I = b_I² V_I/W_I = ¼ q_I² V_I W_I.
 
 ### Step 2 (12:33–12:42). Probabilistic reformulation and heuristics (evidence only)
 - On (J, dx/|J|) the maps x ↦ V_n(x), W_n(x) (averages over the generation-n dyadic interval containing x) are martingales.
-  Under the w-measure Q = (w/w(J))dx one has Q(I−|I) = (1+q_I/2)/2, so V has Q-drift a_I b_I/W_I = ¼|p_I q_I|V_I·sign,
+  Under the w-measure Q = (w/w(J))dx one has Q(I−|I) = (1+q_I/2)/2, so V has Q-drift a_I b_I/W_I = ¼ p_I q_I V_I,
   i.e. **(B5) is exactly the L^{p′}(Q) control of the total variation of the Q-drift of V**, and (B3) controls the square
   function of the Q-martingale part of V. Also V/W is a Q-martingale.
 - Scaling: v→λv, w→μw multiplies C_B1 by λμ^{p−1}, C_B3 and C_B5 by (λμ^{p−1})^{1/(p−1)}, C_LT by (λμ^{p−1})^{2/(p−2)}.
@@ -53,6 +53,13 @@ multiplicative cascades, sparse spikes, correlated pairs w = v^γ·noise; N = 3.
 max(C_M / bound) = 0.57, max(KX / bound) = 0.999998 (approached from below; equality case of Hölder when one interval carries
 everything and (B1) is attained there), max(K / bound) = 0.18, max(C_LT / ((r/4)K)^r) = 0.80 (random, p = 10) and 0.66
 (adversarial, p = 6). No violation of any inequality of the chain. These numbers are only a check of the algebra and constants.
+
+### Step 5 (12:55–13:00). Full proof written (below); `bruteforce_check.py` re-implements C_B1, C_B3, C_B5, C_LT with naive
+loops and agrees with `constants.py` to relative error 7·10^{−16} (40 random trees, N ≤ 4); chain example run (see check (3)).
+
+### Step 6 (13:00–13:10). Line-by-line re-check of the written proof (constants c1, c2, the exponent identities
+1/r′ = 2/p, 1/r = (p−2)/p, (p′−1)p = p′, 2/p − (p−2)/(p(p−1)) = p′−1, α+β = 3, and the simplification of (r/4)K in §6);
+scope/caveats and verdict added.
 
 ---------------------------------------------------------------------------------------------------------------------------
 
@@ -148,11 +155,42 @@ increasing in each argument. ∎
 **Consistency checks.** (1) Homogeneity: under v → λv, w → μw both sides scale by (λμ^{p−1})^{2/(p−2)} (C1 by λμ^{p−1};
 C3, C5, C_M by (λμ^{p−1})^{1/(p−1)}; K by (λμ^{p−1})^{2/p}). (2) Only the "v-side" data (B3), (B5) and (B1) enter; (B3) enters only
 through the maximal testing constant C_M, so in fact C_LT ≤ ((r/4)K)^r with K depending on (C1, C5, C_M) only.
-(3) Necessity of the ingredients: the chain example of Step 2 shows that (B1) alone does not bound C_LT (both C_LT and C_M grow
-like the number of levels), so some control of the growth of ⟨v⟩ seen from w (here C_M) is indispensable; in the proof it enters
-exactly once, through the Hölder pairing (B5) × C_M of the cross term of the potential Φ = V^{1+2/p}W^{2−2/p}.
+(3) Numerical evidence that (B1) alone does not bound C_LT [`code_blindC/chain_example.py`, output `chain_example_out.txt`]: nested
+J_k = [0,2^{−k}), ⟨v⟩_{J_k} = (2θ)^k, ⟨w⟩_{J_k} = (2θ)^{−k/(p−1)}, v, w constant on the rings J_k∖J_{k+1}, p = 3. Then C_B1 = 1
+for all θ, K, while (K = 320) θ = 0.8: C_LT = 0.008, C_M = 3.0, C_B3 = 5.2, C_B5 = 3.2; θ = 0.95: C_LT = 0.21, C_M = 12.7,
+C_B3 = 38.7, C_B5 = 35.7; θ = 0.99: C_LT = 1.43, C_M = 61.9, C_B3 = 211, C_B5 = 212 (C_LT keeps growing as θ → 1, in line with
+the heuristic C_LT ≍ number of effective levels ≍ (1−θ)^{−1} of Step 2). So some control of the growth of ⟨v⟩ seen from w is
+indispensable; in the proof it enters exactly once, through the Hölder pairing (B5) × C_M of the mixed term of the potential
+Φ = V^{1+2/p}W^{2−2/p}.
 
 **Mechanism in one sentence.** The bootstrap (Lemma D) converts the L^{p/(p−2)}(w)-testing condition into the linear Carleson
 sum Σ q_I² V_I^{1+2/p} W_I^{2−2/p} |I|, which is the second-difference budget of the potential V^{1+2/p}W^{2−2/p} ≤ C1^{2/p}V; its only
 negative (mixed) part is |p_I q_I| times the same potential, and that is bounded by Hölder between (B5) and the maximal-function
 testing condition, which in turn follows from (B3)+(B5)+(B1) by the Doob decomposition of ⟨v⟩_I under the w-measure.
+
+## Scope and caveats
+- What is verified is exactly the stated implication C_LT ≤ Φ_p(C_B1, C_B3, C_B5), with C_LT as defined in the task (weights χ_I).
+  If the condition (M2) used elsewhere in the project carries the squares of the v-adapted Haar functions
+  H_I = V_I^{−1}(V_{I+}χ_{I−} − V_{I−}χ_{I+}) instead of χ_I (which is what the second sum of the NTV four-sum decomposition
+  produces), it is also controlled, because H_I² ≤ 4χ_I gives that version ≤ 4^r C_LT. Whether (M2) is one of these two forms was
+  not checked (blindness rule).
+- No comparison with the project's written proof was made: under the blindness rule I opened no other file of this target. The
+  coordinator should compare this route (maximal testing → Carleson estimate for V^{1+2/p}W^{2−2/p} → bootstrap) with the written one.
+- Relation to the literature. The lemma is a statement about real-variable conditions only and does not by itself contradict
+  the 1999 remark of NTV (no proof given), Nazarov's unpublished example (a single operator related to Haar multipliers, as
+  reported by Vuorinen 2016) or the Hilbert-transform counterexample of Alexis–Sawyer–Uriarte-Tuero, which concern other
+  operators or single-operator testing. However, combined with the project's characterization (ii) and implication (iii) of
+  `problem.tex`, it would give a Sawyer-type characterization of sup_σ‖T_σ‖ for every p > 2 (and, by duality, for p < 2). That
+  would conflict with the NTV remark if that remark is read as being about the uniform family {T_σ}. This downstream combination is
+  outside the level-1 claim and was not audited here; a separate hostile audit of (ii), and of the identification of (M2) with C_LT,
+  is recommended before any such conclusion is stated.
+- Numerics (Steps 4–5 and check (3)) are evidence only; none of them is used in the proof.
+
+## Verdict (level 1)
+**VALID.** I reconstructed independently a complete proof of the claim from the hypotheses (B1), (B3), (B5) alone:
+C_LT ≤ Φ_p(C_B1, C_B3, C_B5) with the explicit Φ_p of §6, namely
+ Φ_p = [ (2^{2/p}p/(p−2)²)·( (p²/(p−1))·C_B1^{2/p} + (p+2)·C_B1^{(p−2)/(p(p−1))}·C_B5^{(p−1)/p}·M_p^{1/p} ) ]^{p/(p−2)},
+ M_p = 3^{1/(p−1)}[ C_B1^{1/(p−1)} + (p(p−1))^{p/(p−1)} C_B3 + 4^{−p/(p−1)} C_B5 ]  (bound for the maximal testing constant).
+Cited theorems: Doob's maximal inequality and Burkholder's square-function inequality (any finite constant suffices; sharp
+constant q*−1 used for explicitness). The comparison with the project's written proof is still to be done (blindness rule).
+Finished 13:10 UTC.

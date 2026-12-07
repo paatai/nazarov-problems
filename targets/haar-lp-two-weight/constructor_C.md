@@ -419,3 +419,7 @@ Code is in `code_C/`; outputs were kept in `/tmp` and are summarized here.
 - [Bu] D. L. Burkholder, Sharp inequalities for martingales and stochastic integrals, Astérisque 157–158 (1988) 75–94: the square-function inequality with constant $s^*-1$. Any filtration, real martingales.
 - Doob's maximal inequality, for dyadic martingales under a locally finite measure.
 - [Vu16], [Vu17]: E. Vuorinen, as in NOTE §3.
+
+## Post-audit fix (applied by the coordinator, 2026-12-07 04:57 PT; from `audit_hostile_C.md`)
+- **Prop. 2.1, step 1.** The ± labels on the two halves are flipped; swap them. The drift and everything downstream are unchanged.
+

@@ -140,4 +140,10 @@ Initial status = as planned at Step 1. Current status = after constructor A (poi
   (applied as post-audit fixes in `constructor_A.md`). Novelty: Theorem B, Theorem C and Corollary C.1 NEW AS FAR AS WE CAN TELL; Theorem A PARTLY
   KNOWN (p = 2 is NTV's reduction). Killer duty: no counterexample to M1, M2, M2′. Ambiguity 2 dual constants: (B3) C(p)[B1]^{p′−1}v(J).
 - Pending: blind reconstruction of Theorems B, C and Corollary C.1; constructor B on M1, M2 (running).
+- 2026-12-07 04:57 PT: hostile audit C (`audit_hostile_C.md`): Lemma 1 (+ Cor. 2) VALID; the §4/§7 chain VALID WITH FIXES (cosmetic, applied); M2 VALID;
+  Theorem 4 (copied list ⟺ uniform estimate, all 1 < p < ∞) VALID incl. duality; threshold VALID. The result contradicts only the unproved 1999
+  sentence (repeated without proof in AST 2025); Nazarov's example is a single multiplier, AST the Hilbert transform, Lai–Treil a paraproduct with
+  a free symbol; AST's construction moved to the sign family breaks (B3) and maximal testing. Killer: no counterexample (incl. the 2019
+  square-function counterexample, which fails (B3), (B5)). Novelty: Lemma 1, M2, Theorem 4 NEW AS FAR AS WE CAN TELL. Expert reading recommended
+  before any public claim. Pending: blind reconstruction of M2.
 

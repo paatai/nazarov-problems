@@ -106,3 +106,34 @@ Killer duty on (P$_a$), M2, M2′: no counterexample.
   refutation of the penalized-corona route (with fix).
 - Constructor C (`constructor_C.md`, unaudited) claims the packing condition (P_a) and hence M2 — a positive answer to N004; under audit.
 
+## Hostile audit C with literature-novelty and killer duties (2026-12-07)
+
+Curated by Paata Ivanisvili
+
+Audited: `constructor_C.md` as of 2026-12-07 12:27 UTC, with `code_C/`. Full report: `audit_hostile_C.md`; scratch code: `code_auditC/`.
+
+| Item | Verdict | Novelty |
+|---|---|---|
+| Lemma 1 (packing (P$_a$) for $a>\frac1{p-1}$) with Corollary 2 | VALID | NEW AS FAR AS WE CAN TELL |
+| §2–§3 chain: Prop. 2.1, Lemma 3.1, Props. 3.2, 3.3 (corrected Dubins count), 3.4 | VALID WITH FIXES (F1, cosmetic) | routine techniques, new combination |
+| M2 (Theorem 3: (B1)+(B3)+(B5) ⇒ (LT_p)) | VALID | NEW AS FAR AS WE CAN TELL |
+| Theorem 4 (copied list ⇔ uniform estimate, all $1<p<\infty$; duality for $p<2$) | VALID, conditional only on Theorem C (VERIFIED) and M1 (VERIFIED) | NEW AS FAR AS WE CAN TELL |
+| Threshold claim (Remark 3) | VALID | new model computation |
+
+Fix F1 (minor): in Prop. 2.1 step 1 replace $I_\pm$ by $I_\mp$ in both formulas ($P(I_-\mid I)=\frac12(1+\frac{q_I}2)$, increment
+$+\frac12\Delta_Iv$ on $I_-$). The drift $\frac14\Delta_Iv\,q_I$ and everything downstream are unchanged.
+
+Literature conflict: Theorem 4 contradicts no proved statement found. It contradicts, read literally, the unproved sentence [NTV, p. 911]
+and its relay [AST, Remark 2]. Nazarov's example (as stated in Vuorinen 2016, §4) concerns a single multiplier with single-operator
+testing; [AST] concerns the Hilbert transform; Lai–Treil §3 a free-symbol paraproduct. The AST mechanism transplanted to the family
+violates (B3) and maximal testing.
+
+Killer duty: no counterexample. AST transplant, Lai–Treil §3, the explicit square-function counterexample of a 2019 note
+(arXiv 1711.07114, §5.2; it violates (B3), (B5) and (MS) while (B1), (B2), (B4) stay bounded), free-depth spines and adversarial searches
+(8 values of $p$, depths 8–12) all fail. In the searches $C_{LT}^{(p-2)/(2p)}/(C_{B1}^{1/p}+C_{B3}^{1/p'}+C_{B5}^{1/p'})\le1.26$, with no growth in depth.
+
+Novelty: the $p=2$ case [NTV] and the two-weight dyadic square function for $p\ne2$ (Lai–Treil; Vuorinen 2017) are KNOWN. No
+characterization of the uniform family for $p\ne2$ by the copied list was found. Theorem C is PARTLY KNOWN (assembled from published
+theorems). Theorem 4 is NEW AS FAR AS WE CAN TELL and runs against the 1999 expectation; an expert's independent reading is recommended
+before any public claim.
+

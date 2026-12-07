@@ -7,7 +7,7 @@ Scratch code of this audit: `code_auditC/`. Third-party sources were read in `/t
 Conventions: those of `constructor_C.md` §0. Throughout $p>2$ unless stated, $r=p/2$, $r'=p/(p-2)$, $X_I=\langle v\rangle_I$,
 $Y_I=\langle w\rangle_I$, $\Lambda_I=X_IY_I$, $\eta_I=X_IY_I^{p-1}$, $C=C_{B1}$.
 
-Status of this file: IN PROGRESS (saved incrementally).
+Status of this file: FINAL (verdict table in §10).
 
 ---
 
@@ -214,4 +214,114 @@ $\{F_G>s\}$, and everything below them stays in $\mathrm{cor}(G)$ by convexity);
   is what the numerics use.
 
 **Verdict: threshold claim VALID.**
+
+## 7. Numerics (evidence only)
+
+All in `code_auditC/` (at most 2 cores, no file over 1 MB). The evaluator `ev.py` was written from the definitions and does not import
+`code_B`/`code_C`. Pairs are dyadic step pairs of depth $n$ on $[0,1)$, extended 1-periodically; every constant is a supremum over all
+dyadic $J$ of levels $0..n$, **leaves included**; $K_a$ and $\Sigma_R$ are computed by explicit top-down stopping (the test
+$\lceil\log_2m(Q)\rceil<\log_2\Lambda_Q$, and corona restarts when $Y$ leaves $[\frac12Y_G,2Y_G]$).
+
+**7.1 Cross-check.** On random cascades `ev.py` agrees with `code_B/conds.py` on $C_{B1},\dots,C_{B5},C_{LT}$ to $10^{-15}$; $C_{MT}$
+differs only by the leaf intervals that `code_B` omits (as noted in audit B). Constant weights give the exact values.
+
+**7.2 Chain on random cascades** (`check_chain_audit.py`, 24 cascades per $p$, depths 8–10, several correlations). Maximal ratios
+(each proved $\le1$ except the last column, which is only claimed $\le c_1(p)$):
+
+| $p$ | Lemma 1, $a=\frac1{p-1}+0.02$ | Lemma 1, mid-window | Lemma 1, $a=\frac2{p-2}$ | class bound (step 5) | Prop. 2.1 | Prop. 3.2 | Prop. 3.4 | $C_{MT}/(C^{\frac2{p-2}}\kappa)$ | Thm 3 ratio |
+|---|---|---|---|---|---|---|---|---|---|
+| 2.1 | 0.011 | 0.37 | 0.37 | 0.68 | 0.18 | 5e-43 | 8e-140 | 1 | 4.7e16 |
+| 3 | 0.010 | 0.14 | 0.21 | 0.48 | 0.11 | 3e-4 | 6e-12 | 1 | 40 |
+| 8 | 0.008 | 0.030 | 0.048 | 0.38 | 0.020 | 0.094 | 2e-4 | 1 | 1.6 |
+| 20 | 0.006 | 0.008 | 0.013 | 0.36 | 0.005 | 0.16 | 1e-3 | 1 | 0.72 |
+
+(The value 1 in the $C_{MT}$ column is attained when $C_{MT}$, $C_{MS}$ and $C$ all peak at the same leaf; since $C_{MT}\ge C^{2/(p-2)}$
+and $\kappa\ge1$ always, equality is possible.)
+
+**7.3 Adversarial search** (`search.py`, (1+6)-ES over cascades with entries up to $0.995$, 3 restarts; $p\in\{2.1,2.2,2.5,3,4,6,10,20\}$,
+depths 8 and 10, plus depth 12 at $p=2.5,3,4$). Best values found:
+- Lemma 1 at $a=\frac1{p-1}+0.02$: $\le0.034$. At $a=\frac2{p-2}$: $\le0.38$ (largest near $p=2$). Class bound: $\le0.73$.
+- Theorem 3 ratio $C_{LT}/(C^{2/(p-2)}(1+\kappa)^{9/8})$: $p=3$: 173 / 206 / 169 (depths 8/10/12); $p=4$: 17.7 / 17.6 / 17.4;
+  $p=6$: 5.9; $p=20$: 1.2. Compare $c_1(3)\approx9.3\cdot10^{19}$, $c_1(4)\approx1.9\cdot10^{12}$ (re-run of `code_C/constants.py`).
+  For $p\ge3$ the ratio does not grow with depth. At $p=2.1$ it reaches $3\cdot10^{25}$ (depth 8) and $2\cdot10^{26}$ (depth 10); this reflects
+  $r'=21$ (already $C_{LT}\le(4n)^{r'}C_{MT}$ allows $10^{33}$ at depth 10) and is far below $(32r')^{r'}\approx2.4\cdot10^{59}$, a single
+  factor of $c_1(2.1)$. At these extremizers Props. 3.2 and 3.4 hold with ratios $2\cdot10^{-41}$ and $10^{-136}$. So the numerics near
+  $p=2$ cannot test uniformity in depth; they test only the individual inequalities, which hold.
+- The quantity that matters for Theorem 4, $C_{LT}^{(p-2)/(2p)}/(C^{1/p}+C_{B3}^{1/p'}+C_{B5}^{1/p'})$, never exceeded **1.26**
+  (all $p$, all depths, no growth from depth 8 to 12). The enormous $c_1(p)$ is an artifact of the proof.
+
+**7.4 Threshold family** (`spine_audit.py 3.0 0.001 16`, generic evaluator on $2^N$ leaves). At $p=3$, $\eta=2^{-2},\dots,2^{-8}$
+($N=2,\dots,16$): $K=\max(C_{B1},C_{B2},C_{B3}^{p-1},C_{B4},C_{B5}^{p-1})\in[5.2,6.9]$; $K_{1/4}/K^{1/4}=0.44,0.73,0.64,0.79,0.92,1.13,1.31$
+(C reports $0.44,0.64,0.92,1.32$ at the even exponents); $K_{1/2}/K^{1/2}\in[0.19,0.27]$; $K_{3/4}/K^{3/4}$ decreases; $C_{B4}/\eta\to62.6$
+(C: $\to64$). Also $C_{LT}/C^{2/(p-2)}$ and $\kappa$ grow linearly in $N$ (12 and 11.2 at $N=16$), consistent with M2.
+
+**7.5 Re-run of constructor C's scripts.** `constants.py`, `check_indicator.py` (B's indicator fails 243 times out of $1.24\cdot10^6$, the
+corrected one never), `check_lemma1.py` (max class ratio 0.58, final ratios $\le0.46$), `check_chain.py` (Lemma 3.1 ratio $\le11.3$ against 32,
+no violation in Prop. 3.3 pathwise counts or Prop. 3.4 Step 1) and `spine_pack.py` reproduce the reported numbers. `spine_pack.py` prints
+$C_{LT}$ in constructor A's normalization ($4^{-r'}$ times C's), which is consistent with 7.4.
+
+## 8. Killer duty: attempts to break (b_p) ⇒ (E_p)
+
+A counterexample must have all five (b_p) constants finite and $C_{LT}=\infty$ (by Theorem C and M1), so it must defeat Prop. 2.1 or
+Theorem 3. Attempts:
+
+| # | Construction | Outcome |
+|---|---|---|
+| K1 | AST mechanism (point masses at zeros of one operator), transplanted to the dyadic family (§1.4) | (B3) and (MS) fail: $\int(M\omega)^{p'}d\sigma\approx\sum_k1=\infty$. SURVIVES |
+| K2 | Lai–Treil §3 (Lebesgue input, Cantor output, free symbol) | Not of our form: the paraproduct symbol is the input weight itself, so Lebesgue input means zero symbol. SURVIVES |
+| K3 | A 2019 note on the sharpness of a two-weight square-function bound (arXiv 1711.07114, §5.2): input weight $x^{1/(p-1)}$, output weight $1/(x(1-\log_2x)^{1-\alpha})$, $\alpha=2r-1\in(\frac2p-1,0)$; joint $A_p$ holds and the square function is unbounded, so (E_p) fails | Discretized with exact leaf averages (`kak_check.py`): at $p=3,r=0.4$, depths 8→18: $C_{B1}=1.54$, $C_{B2}=0.79$, $C_{B4}\to52$ stay bounded, while $C_{B3}$ 13→27, $C_{B5}$ 12→26, $C_{MS}$ 5→9, $C_{LT}$ 4.6→10.4 keep growing (same at $p=4,r=0.3$). By hand: each ring contributes $\asymp(m+1)^{\alpha p'}$ to (B3) with $\alpha p'>-1$, so $C_{B3}=\infty$. (b_p) fails, as Theorem 4 predicts. SURVIVES |
+| K4 | Spine C10 with free depth $N$ | $C_{LT}/C^{2/(p-2)}\asymp N\asymp\kappa$: linear against linear, inside M2's $(1+\kappa)^{9/8}$. SURVIVES |
+| K5 | Threshold family ($N\approx\eta^{-1/(p-1)}$): (b_p) bounded, $K_a\to\infty$ for $a<\frac1{p-1}$ | $K_a$ for $a$ in the window and $C_{LT}^{(p-2)/(2p)}\to0$ stay controlled; only the sub-threshold packing blows up, which Theorem 3 does not use. SURVIVES |
+| K6 | Adversarial search over general cascades (§7.3), objectives: Lemma 1, class bound, Theorem 3 ratio, final ratio | No violation of any proved inequality; the final ratio stays $\le1.26$ without growth in depth. SURVIVES |
+
+**Conclusion of the killer duty: no counterexample; every candidate fails (B3) (and (B5), (MS)), which is exactly where M1 and M2 put the
+weight of the proof.**
+
+## 9. Novelty (duty 4)
+
+Searched: [NTV] 1999; [Vu16] (well-localized operators, square-function testing); [Vu17] (families of shifts in the $\mathcal R$-bounded sense
+under the quadratic $\mathcal A_{p,q}$, and the dyadic square function by quadratic testing); Vuorinen's 2017 thesis (survey of the area,
+which describes Lai–Treil's conditions as "simpler than the quadratic testing"); [LT] (paraproducts and square functions: testing plus the
+adjoint condition (TestAdjPi)); [HV18] (positive forms on $L^p(\ell^2)$); Hänninen (Israel J. Math. 219 (2017), operator-valued positive
+dyadic operators, $L^\infty$ testing); Lacey–Li and the 2019 sharpness note (A_p–A_∞ bounds for square functions); a 2023 paper on
+$t$-Haar multipliers (only $L^2$); [AST] 2025. Findings:
+- **$p=2$**: the uniform family is characterized by the copied list [NTV]. KNOWN.
+- **Dyadic square function, two weights, $p\ne2$**: characterized by scalar (non-quadratic) testing conditions in [LT] (testing plus
+  (TestAdjPi)) and by quadratic testing in [Vu17]. KNOWN. Constructor C's M2 is a new *sufficient* condition for (TestAdjPi) with the
+  symbol $b=\Delta w$, not a new characterization of the square function.
+- **Uniform family of Haar multipliers, $p\ne2$**: no characterization by the copied list was found. The published literature asserts
+  failure of Sawyer-type theorems for *individual* multipliers ([Vu16] Remark relaying Nazarov) and states, without proof, failure for
+  $p\ne2$ in [NTV, p. 911] and [AST, Remark 2]. Theorem C (characterization with $[w,v]_{p,p}$ and (LT_p)) is assembled from published
+  theorems (Lai–Treil, Treil's positive-operator theorem, Vuorinen's Stein lemma, NTV's disbalanced Haar splitting): PARTLY KNOWN
+  (ingredients known, the assembled statement not found). **Theorem 4 (copied list ⇔ (E_p), all $p$): NEW AS FAR AS WE CAN TELL**, and
+  it goes against the expectation stated in 1999. This is the strongest reason to seek expert review before any claim is made.
+- **Lemma 1** (packing of the Λ-stopping family from (B1) and maximal testing): NEW AS FAR AS WE CAN TELL (elementary stopping-time
+  argument). **Prop. 2.1**: routine (Doob decomposition and Burkholder). **Props. 3.2–3.4**: routine techniques (corona Carleson embedding,
+  Dubins' inequality), new combination. **M2 (Theorem 3)**: NEW AS FAR AS WE CAN TELL. (For M1, audit B already notes that
+  $[w,v]_{p,p}$ has a vector-valued $L^\infty$-testing characterization through Hänninen's theorem; M1's scalar bound is not stated there.)
+
+## 10. Verdicts
+
+| Item | Verdict | Fix | Novelty |
+|---|---|---|---|
+| Lemma 1 (with Corollary 2) | VALID | — | NEW AS FAR AS WE CAN TELL |
+| §2–§3 chain (Prop. 2.1, Lemma 3.1, Props. 3.2, 3.3 with the corrected count, 3.4) | VALID WITH FIXES | F1 (cosmetic sign labels in Prop. 2.1 step 1) | routine techniques, new combination |
+| M2 (Theorem 3) | VALID | — | NEW AS FAR AS WE CAN TELL |
+| Theorem 4 (final theorem, all $1<p<\infty$, incl. duality for $p<2$) | VALID (conditional only on Theorem C, VERIFIED, and M1, VERIFIED) | — | NEW AS FAR AS WE CAN TELL |
+| Threshold claim (Remark 3) | VALID | — (remark: periodic extension implicit) | new model computation |
+| Numerics (C-10) | reproduced independently | — | — |
+
+**Fix F1.** In Prop. 2.1 step 1 replace $I_\pm$ by $I_\mp$ in both formulas: $P(I_-\mid I)=\frac12(1+\frac{q_I}2)$,
+$P(I_+\mid I)=\frac12(1-\frac{q_I}2)$, $X_{n+1}-X_n=+\frac12\Delta_Iv$ on $I_-$ and $-\frac12\Delta_Iv$ on $I_+$. Nothing else changes.
+
+**Literature conflict.** Theorem 4 contradicts no proved statement found. It contradicts, read literally, the unproved sentence
+[NTV, p. 911] and its relay [AST, Remark 2]. Nazarov's example ([Vu16] §4) concerns a single multiplier with single-operator testing;
+[AST] concerns the Hilbert transform; [LT] a free-symbol paraproduct; the 2019 square-function counterexample fails (B3). Transplanting
+[AST] to the family fails because (B3) and maximal testing fail (and M1 rules out the mechanism).
+
+**Overall.** I found no gap. With M1 and Theorem C, Theorem 4 gives a positive answer to N004 (P011-Q1). Because it runs against the
+1999 assertion, an expert's independent reading (in particular of Theorem C's assembly, which this audit only re-checked against its
+sources) is recommended before any public claim.
+
+Status of this file: FINAL.
 

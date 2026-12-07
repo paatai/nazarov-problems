@@ -41,7 +41,7 @@ def constants(theta, K):
 
 
 for theta in [0.8, 0.95, 0.99]:
-    for K in [10, 40, 160, 640]:
+    for K in [10, 40, 160, 320]:
         c = constants(theta, K)
         print(f"theta={theta:5.2f} K={K:4d}: C1={c['C1']:.3f} C3={c['C3']:9.3f} C5={c['C5']:9.3f} CM={c['CM']:9.3f} "
               f"CLT={c['CLT']:9.4f}")

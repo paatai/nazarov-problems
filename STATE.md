@@ -98,7 +98,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (entropy-A∞ w; depth-n loss); penalized-corona route refuted. Blind M1 VALID + hostile B VALID ⇒ **M1 VERIFIED**. Constructor C
   (04:30 PT, unaudited): (P_a) on the window (1/(p−1), 2/(p−2)) ⇒ M2 ⇒ POSITIVE answer for all 1 < p < ∞ (contradicts NTV's unproved
   1999 sentence; must be checked against Nazarov's unpublished example (Vuorinen 2016 §4) and AST Remark 2). Hostile C (bc-3b108175…) and
-  blind M2 level 1 (bc-19420486…): running. Paper after these return.
+  blind M2 level 1 (bc-19420486…): running. Hostile C: VALID (cosmetic fix applied; conflicts only with NTV's unproved sentence; novelty
+  new as far as we can tell; expert reading recommended). Paper after the blind check returns.
 - dilation-transport (P051-Q2 / N105, transport proof of the sharp dilation inequalities): constructor A (01:51 PT; unaudited): n = 1 sharp (1.5)
   by model transport (one monotone map ν_κ → μ per gap; transfer lemma L2; BN's reduction to single gaps); R^n via BN localization (not
   transport); cylindrical sets via Knothe; obstruction P7: the Bourgain–Bobkov information along the plan's own segments cannot give the sharp
